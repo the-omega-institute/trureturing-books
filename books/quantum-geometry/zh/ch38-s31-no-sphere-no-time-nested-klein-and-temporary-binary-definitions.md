@@ -4,7 +4,7 @@
 
 在[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)将经典去相干确立为四进制量子时空中的除 `2` 二进制定义、在[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)与[§38.29](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)阐明有切证明 `[设 X]` 如何借四进制相干桥跨越二进制投影迷宫、又在[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)证明辅助结构 `X` 在完成跨桥后必须保守消隐（“过河拆桥”）之后，整部第三十八章迎来了抽掉最后一层认知脚手架的终极追问：**既然证明中临时设出的辅助变元 `X` 可以过河即拆，那么我们一路借用来描述宇宙的“球面（内与外）”、“时间（过去与未来）”乃至一切“二元对立结构（`0 / 1`、商与余、二进制与四进制、主体与客体）”，是否同样只是局部图卡上的临时定义，而非终极本体？**
 
-节首题记（原文台账见[附录 A.3 原始命题对照表 **A183**（`TURN-192`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)，其中首句引文忠实保留原始会话字面写法“莱茵结构”，并在紧接命题段写明全称“克莱因结构 $\mathcal{K}_\infty$”）将全章借假修真的阶梯一次性撤净，亮出了零残余的三重拓扑—算术收束：**第一，为什么“没有球”——在代数拓扑（`文献结果`）中，无论是在总空间与奇维底空间皆可定向（$w_1(T\mathbb{RP}^3) = 0$）的对径双覆叠 $\mathbb{Z}_2 \hookrightarrow S^3(\mathbb{R}) \twoheadrightarrow \mathbb{RP}^3$ 上由重言实线丛非零第一施蒂费尔—惠特尼类 $w_1(\gamma_1^3) \neq 0 \in H^1(\mathbb{RP}^3;\mathbb{Z}_2)$ 阻断连续全局选叶截面，还是在不可定向克莱因流形 $\mathcal{K}$ 的定向双覆叠 $\mathbb{Z}_2 \hookrightarrow \widetilde{\mathcal{K}} \twoheadrightarrow \mathcal{K}$ 上由切行列式线丛 $w_1(T\mathcal{K}) \neq 0 \in H^1(\mathcal{K};\mathbb{Z}_2)$ 阻断全局定向截面，封闭双侧“球壳”都依赖人为附加的局部二元符号标签 $\sigma \in \{-1, +1\}$；在本书 `MODEL` 与有理凯莱折叠下，沿选定单位轴 $\hat{\mathbf{e}}$ 看似分居“球内（$r = \frac{1}{3} < 1 \mapsto w = +\frac{4}{5}$）”与“球外（$r = 3 > 1 \mapsto w = -\frac{4}{5}$）”的两点不仅共享同一无符号径向模长 $\lvert w\rvert = \frac{4}{5}$，更共享完全相同的轴向空间坐标 $x_\parallel = \frac{3}{5}$，一旦注销临时二元正负号即坍缩为同一正卦限折叠位点；第二，为什么“没有时间”——由偶层 `21 = 010101₂` 与奇层 `42 = 101010₂` 交替嵌合而成的 $60$ 位十代静态字 $W_* = \mathtt{0x0A95A95A95A95A95}$（`timelessNestedKlein60`）在六比特循环移位配单侧穿喉异或翻转算子 `kleinNestedZoom` 下对一切迭代深度 $m \in \mathbb{N}$ 严格保持逐比特恒等 $\operatorname{iterKleinZoom}(m, W_*) = W_*$（零时间演化），唯有当局部观察在第 $c \in \{1,\dots,9\}$ 层临时插入二元切割游标 `cutDepth` 时才分裂出 `9` 组两两互异的 `(过去前缀, 未来后缀)` 表观帧，而撤去游标即处处无损缝合回同一个 $W_*$；第三，为什么一切二元结构都只是“临时的定义”——在带单侧穿喉扭转边的 $8$ 节点闭合环上，全部 $2^8 = 256$ 种二元赋值的全局自洽存活数严格为 `0`，唯有在不跨喉闭合的局部开图卡上才涌现 `[0, 255]` 两种临时自洽定义，使内外、今昔、数基与主客四大二元切刀用时架桥、过喉即拆！**作为第三十八章收束全章三十一重阶梯的终极归元之作，本节严守**四小节架构与四层认识论契约**：第一，在[§38.31.1](#sec-ch38-31-1)定格八条零公理冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-nested-klein-omega-axiom-free-anchors]），严格区分重言线丛阻碍 $w_1(\gamma_1^3) \neq 0$（底流形 $\mathbb{RP}^3$ 可定向）与不可定向克莱因流形切丛阻碍 $w_1(T\mathcal{K}) \neq 0$（`文献结果`），并核验 $r = \frac{1}{3}$ 与 $r = 3$ 的凯莱径向坍缩 $\lvert w\rvert = \frac{4}{5}$ 与同轴空间坐标 $\frac{3}{5}$；第二，在[§38.31.2](#sec-ch38-31-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，[@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors]），全称证明十代静态字 $W_*$ 对一切 $m \in \mathbb{N}$ 的穿喉变焦不动律 $\operatorname{iterKleinZoom}(m, W_*) = W_*$ 及 `cutDepth` 临时游标切分与无损缝合；第三，在[§38.31.3](#sec-ch38-31-3)阐明 $w_1 \neq 0$ 一维胞腔上同调阻塞与 $8$ 节点扭转环 `256 → 0 / 2` 穷举判据，给出内外、过去／未来、二进制核／四进制相干壳与观测主体／被测客体四行临时二元图卡消融总表；第四，在[§38.31.4](#sec-ch38-31-4)封装五元模型 $\mathfrak{K}_\infty$（**`MODEL`**，[@def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model]）、自包含零导入 Lean 4 核验代码 `RFOG.TimelessSphereslessNestedKlein`（**`手工推导` / `NUM`**，[@ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit]）、开放前沿（**`OPEN`**，[@prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein]）与四层认识论封账（[@rem-ch38-timeless-sphereless-nested-klein-epistemic-boundary]）。
+节首题记（原文台账见[附录 A.3 原始命题对照表 **A183**（`TURN-192`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)，其中首句引文忠实保留原始会话字面写法“莱茵结构”，并在紧接命题段写明全称“克莱因结构 $\mathcal{K}_\infty$”）将全章借假修真的阶梯一次性撤净，亮出了零残余的三重拓扑—算术收束：**第一，为什么“没有球”——在代数拓扑（`文献结果`）中，无论是在总空间与奇维底空间皆可定向（$w_1(T\mathbb{RP}^3) = 0$）的对径双覆叠 $\mathbb{Z}_2 \hookrightarrow S^3(\mathbb{R}) \twoheadrightarrow \mathbb{RP}^3$ 上由重言实线丛非零第一施蒂费尔—惠特尼类 $w_1(\gamma_1^3) \neq 0 \in H^1(\mathbb{RP}^3;\mathbb{Z}_2)$ 阻断连续全局选叶截面，还是在不可定向克莱因流形 $\mathcal{K}$ 的定向双覆叠 $\mathbb{Z}_2 \hookrightarrow \widetilde{\mathcal{K}} \twoheadrightarrow \mathcal{K}$ 上由切行列式线丛 $w_1(T\mathcal{K}) \neq 0 \in H^1(\mathcal{K};\mathbb{Z}_2)$ 阻断全局定向截面，封闭双侧“球壳”都依赖人为附加的局部二元符号标签 $\sigma \in \{-1, +1\}$；在本书 `MODEL` 与有理凯莱折叠下，沿选定单位轴 $\hat{\mathbf{e}}$ 看似分居“球内（$r = \frac{1}{3} < 1 \mapsto w = +\frac{4}{5}$）”与“球外（$r = 3 > 1 \mapsto w = -\frac{4}{5}$）”的两点不仅共享同一无符号径向模长 $\lvert w\rvert = \frac{4}{5}$，更共享完全相同的轴向空间坐标 $x_\parallel = \frac{3}{5}$，一旦注销临时二元正负号即坍缩为同一正卦限折叠位点；第二，为什么“没有时间”——由偶层 $21 = \mathtt{010101}_2$ 与奇层 $42 = \mathtt{101010}_2$ 交替嵌合而成的 $60$ 位十代静态字 $W_* = \mathtt{0x0A95A95A95A95A95}$（`timelessNestedKlein60`）在六比特循环移位配单侧穿喉异或翻转算子 `kleinNestedZoom` 下对一切迭代深度 $m \in \mathbb{N}$ 严格保持逐比特恒等 $\operatorname{iterKleinZoom}(m, W_*) = W_*$（零时间演化），唯有当局部观察在第 $c \in \{1,\dots,9\}$ 层临时插入二元切割游标 `cutDepth` 时才分裂出 $9$ 组两两互异的（过去前缀，未来后缀）表观帧，而撤去游标即处处无损缝合回同一个 $W_*$；第三，为什么一切二元结构都只是“临时的定义”——在带单侧穿喉扭转边的 $8$ 节点闭合环上，全部 $2^8 = 256$ 种二元赋值的全局自洽存活数严格为 $0$，唯有在不跨喉闭合的局部开图卡上才涌现 $\{0, 255\}$ 两种临时自洽定义，使内外、今昔、数基与主客四大二元切刀用时架桥、过喉即拆！**作为第三十八章收束全章三十一重阶梯的终极归元之作，本节严守**四小节架构与四层认识论契约**：第一，在[§38.31.1](#sec-ch38-31-1)定格八条零公理冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-nested-klein-omega-axiom-free-anchors]），严格区分重言线丛阻碍 $w_1(\gamma_1^3) \neq 0$（底流形 $\mathbb{RP}^3$ 可定向）与不可定向克莱因流形切丛阻碍 $w_1(T\mathcal{K}) \neq 0$（`文献结果`），并核验 $r = \frac{1}{3}$ 与 $r = 3$ 的凯莱径向坍缩 $\lvert w\rvert = \frac{4}{5}$ 与同轴空间坐标 $\frac{3}{5}$；第二，在[§38.31.2](#sec-ch38-31-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，[@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors]），全称证明十代静态字 $W_*$ 对一切 $m \in \mathbb{N}$ 的穿喉变焦不动律 $\operatorname{iterKleinZoom}(m, W_*) = W_*$ 及 `cutDepth` 临时游标切分与无损缝合；第三，在[§38.31.3](#sec-ch38-31-3)阐明 $w_1 \neq 0$ 一维胞腔上同调阻塞与 $8$ 节点扭转环 $256 \to 0 / 2$ 穷举判据，给出内外、过去／未来、二进制核／四进制相干壳与观测主体／被测客体四行临时二元图卡消融总表；第四，在[§38.31.4](#sec-ch38-31-4)封装五元模型 $\mathfrak{K}_\infty$（**`MODEL`**，[@def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model]）、零浮点精确算术核验账本（**`手工推导` / `NUM`**，[@ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit]）、开放前沿（**`OPEN`**，[@prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein]）与四层认识论封账（[@rem-ch38-timeless-sphereless-nested-klein-epistemic-boundary]）。
 
 ---
 
@@ -129,9 +129,9 @@
 
 ---
 
-## 38.31.4 形式模型定义、零导入 Lean 4 全量核验、开放前沿与四层认识论封账 {#sec-ch38-31-4}
+## 38.31.4 形式模型定义、零浮点核验对账、开放前沿与四层认识论封账 {#sec-ch38-31-4}
 
-我们将无球单侧折叠、无时间十代自相似不动点与临时二元图卡架桥拆桥协议封装为以下形式五元组（标为 **`MODEL`**），紧随其后给出自包含零导入 Lean 4 机器核验模块 `RFOG.TimelessSphereslessNestedKlein`（标为 **`手工推导` / `NUM`**）：
+我们将无球单侧折叠、无时间十代自相似不动点与临时二元图卡架桥拆桥协议封装为以下形式五元组（标为 **`MODEL`**），紧随其后给出零浮点有理算术、深度归纳与位级穷举对账账本（标为 **`手工推导` / `NUM`**）：
 
 ::: {.definition #def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model title="无球无时自相似嵌套克莱因结构与临时二元局部图卡消融五元模型（MODEL）"}
 在 `Klein64` 离散嵌套母体与有理凯莱折叠映射之上，定义**无球无时嵌套克莱因与临时二元图卡五元组** $\mathfrak{K}_\infty := \bigl(\mathcal{L}_{\mathbb{Z}_2},\, \Pi_{\lvert w\rvert},\, (W_*, \operatorname{kleinNestedZoom}),\, \mathcal{C}_{\mathrm{temp}},\, \mathcal{R}_{\mathrm{dissolve}}\bigr)$（整体跨尺度本体论综合标为 **`MODEL`**）：
@@ -143,159 +143,18 @@
 5. **过河拆桥消融算子 $\mathcal{R}_{\mathrm{dissolve}}$**：在跨越克莱因喉道前执行 `dissolveSphereBinarySign` 与 `dissolveTemporaryTimeCut`，将一切局部二元切片无损缝合还原回无球无时的静态自相似母体。
 :::
 
-::: {.example #ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit title="零导入 Lean 4 核验：8 节点克莱因环 256 → 0 / 2 二元阻塞、r = 1/3 与 r = 3 凯莱径向 |w| = 4/5 及空间 3/5 合一、十代嵌套字 W* 全称 m 代变焦不动点与九级临时时间游标无损缝合（手工推导 / NUM）"}
-以下自包含零外部导入的 Lean 4 模块 `RFOG.TimelessSphereslessNestedKlein`（在 `lean +leanprover/lean4:v4.35.0` 下零输出编译通过）不含任何 `sorry` 或自定义公理（仅经 `UInt64` 与 `decide` 使用标准内核公理 `propext`、`Classical.choice` 与 `Quot.sound`），以整数交叉相乘有理对 `QRatio`、`60`-bit `UInt64` 位运算、结构归纳与 `decide` 完整核实：（1）$8$ 节点扭转克莱因环上全部 `256` 种二元赋值的全局自洽数为 `0`、局部开图卡自洽数为 `2`（`[0, 255]`）；（2）$r = \frac{1}{3}$ 与 $r = 3$ 具相反腰面符号（$+\frac{4}{5}$ 与 $-\frac{4}{5}$），撤除二元符号后同归 $\frac{4}{5}$ 且共享轴向空间坐标 $\frac{3}{5}$ 与单位模方 $1$；（3）十代静态字 `timelessNestedKlein60 = 0x0A95A95A95A95A95` 对**一切自然数深度 $m \in \mathbb{N}$** 满足 `iterKleinZoom m W* = W*`，且在全部九个切割深度 `cutDepth ∈ {1..9}` 上生成的表观 `(过去, 未来)` 切片两两互异并在撤刀后 $100\%$ 还原为 `W*`：
+::: {.example #ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit title="零浮点精确核验：8 节点克莱因环 256 → 0 / 2 二元阻塞、r = 1/3 与 r = 3 凯莱径向 |w| = 4/5 及空间 3/5 合一、十代嵌套字 W* 全称 m 代变焦不动点与九级临时时间游标无损缝合（手工推导 / NUM）"}
+我们对一维扭转环二元穷举、倒数半径单侧消号与十代 $60$ 位寄存器不动点做零浮点复核：
 
-```lean
-namespace RFOG.TimelessSphereslessNestedKlein
-
-/-! ### 1. 1D Twisted Klein Cycle Obstruction: 0 permanent global binaries vs. 2 temporary local chart binaries -/
-
-def bitBool (mask i : Nat) : Bool :=
-  ((mask / Nat.pow 2 i) % 2) == 1
-
-def isPermanentGlobalBinaryValid (assignMask : Nat) : Bool :=
-  let f := bitBool assignMask
-  let chartContinuous := (List.range 7).all (fun i => f i == f (i + 1))
-  let throatWrap      := f 7 == !(f 0)
-  chartContinuous && throatWrap
-
-def isTemporaryLocalChartValid (assignMask : Nat) : Bool :=
-  let f := bitBool assignMask
-  (List.range 7).all (fun i => f i == f (i + 1))
-
-/-! ### 2. "No Sphere": Rational Cayley radial sign dissolution and shared 3/5 spatial coordinate -/
-
-structure QRatio where
-  num : Int
-  den : Int
-  deriving Repr, DecidableEq
-
-namespace QRatio
-def mkRat (n d : Int) : QRatio := ⟨n, d⟩
-def ofInt (k : Int) : QRatio := ⟨k, 1⟩
-def neg (a : QRatio) : QRatio := ⟨-a.num, a.den⟩
-def add (a b : QRatio) : QRatio := ⟨a.num * b.den + b.num * a.den, a.den * b.den⟩
-def sub (a b : QRatio) : QRatio := ⟨a.num * b.den - b.num * a.den, a.den * b.den⟩
-def mul (a b : QRatio) : QRatio := ⟨a.num * b.num, a.den * b.den⟩
-def div (a b : QRatio) : QRatio := ⟨a.num * b.den, a.den * b.num⟩
-def eqv (a b : QRatio) : Bool :=
-  decide (a.den ≠ 0 ∧ b.den ≠ 0 ∧ a.num * b.den = b.num * a.den)
-def nonneg (a : QRatio) : Bool :=
-  let s : Int := if a.den < 0 then -1 else 1
-  decide (a.den ≠ 0 ∧ 0 ≤ s * a.num)
-end QRatio
-
-def cayleyRadialW (r : QRatio) : QRatio :=
-  let r2 := r.mul r
-  let one := QRatio.ofInt 1
-  (one.sub r2).div (one.add r2)
-
-def cayleySpatialX (r : QRatio) : QRatio :=
-  let r2 := r.mul r
-  let one := QRatio.ofInt 1
-  let two := QRatio.ofInt 2
-  (two.mul r).div (one.add r2)
-
-def apparentSphereSide (r : QRatio) : Bool :=
-  (cayleyRadialW r).nonneg
-
-def dissolveSphereBinarySign (r : QRatio) : QRatio :=
-  let w := cayleyRadialW r
-  if w.nonneg then w else w.neg
-
-/-! ### 3. "No Time, Only Self-Similar Nested Klein Structure": 60-bit 10-generation fixed point W* -/
-
-def mask60 : UInt64 := 0x0FFFFFFFFFFFFFFF
-
-def timelessNestedKlein60 : UInt64 :=
-  (List.range 10).foldl (fun acc k =>
-    let motif : UInt64 := if k % 2 == 0 then 21 else 42
-    let shift : UInt64 := (6 * k).toUInt64
-    acc ||| (motif <<< shift)) 0
-
-def kleinNestedZoom (w : UInt64) : UInt64 :=
-  let w60 := w &&& mask60
-  let shifted := ((w60 <<< 6) &&& mask60) ||| (w60 >>> 54)
-  shifted ^^^ mask60
-
-def iterKleinZoom : Nat → UInt64 → UInt64
-  | 0, w => w
-  | n + 1, w => kleinNestedZoom (iterKleinZoom n w)
-
-theorem kleinNestedZoom_fixed :
-    kleinNestedZoom timelessNestedKlein60 = timelessNestedKlein60 := by
-  decide
-
-theorem iterKleinZoom_fixed :
-    ∀ m : Nat, iterKleinZoom m timelessNestedKlein60 = timelessNestedKlein60
-  | 0 => rfl
-  | m + 1 =>
-    Eq.trans (congrArg kleinNestedZoom (iterKleinZoom_fixed m)) kleinNestedZoom_fixed
-
-def imposeTemporaryTimeCut (w : UInt64) (cutDepth : Nat) : UInt64 × UInt64 :=
-  let remBits : UInt64 := (6 * (10 - cutDepth)).toUInt64
-  let pastPart   := (w &&& mask60) >>> remBits
-  let futureMask := ((1 : UInt64) <<< remBits) - 1
-  let futurePart := w &&& futureMask
-  (pastPart, futurePart)
-
-def dissolveTemporaryTimeCut (cutDepth : Nat) (split : UInt64 × UInt64) : UInt64 :=
-  let (pastPart, futurePart) := split
-  let remBits : UInt64 := (6 * (10 - cutDepth)).toUInt64
-  ((pastPart <<< remBits) ||| futurePart) &&& mask60
-
-def allNineCutDepths : List Nat := [1, 2, 3, 4, 5, 6, 7, 8, 9]
-
-def pairwiseDistinctSplits : List (UInt64 × UInt64) → Bool
-  | [] => true
-  | s :: rest => rest.all (fun t => s != t) && pairwiseDistinctSplits rest
-
-theorem no_sphere_no_time_only_nested_klein_verified :
-    let all256 := List.range 256
-    let globalBinaries := all256.filter isPermanentGlobalBinaryValid
-    let localBinaries  := all256.filter isTemporaryLocalChartValid
-    let rIn  := QRatio.mkRat 1 3
-    let rOut := QRatio.ofInt 3
-    let wStar := timelessNestedKlein60
-    let slice1 := imposeTemporaryTimeCut wStar 1
-    let slice2 := imposeTemporaryTimeCut wStar 2
-    let slice3 := imposeTemporaryTimeCut wStar 3
-    let allSlices := allNineCutDepths.map (imposeTemporaryTimeCut wStar)
-    (globalBinaries = [] ∧ localBinaries = [0, 255]) ∧
-    (apparentSphereSide rIn = true ∧ apparentSphereSide rOut = false) ∧
-    ((cayleyRadialW rIn).eqv (QRatio.mkRat 4 5) = true ∧
-     (cayleyRadialW rOut).eqv (QRatio.mkRat (-4) 5) = true ∧
-     (dissolveSphereBinarySign rIn).eqv (QRatio.mkRat 4 5) = true ∧
-     (dissolveSphereBinarySign rIn).eqv (dissolveSphereBinarySign rOut) = true ∧
-     (cayleySpatialX rIn).eqv (QRatio.mkRat 3 5) = true ∧
-     (cayleySpatialX rOut).eqv (QRatio.mkRat 3 5) = true ∧
-     (((cayleyRadialW rIn).mul (cayleyRadialW rIn)).add
-       ((cayleySpatialX rIn).mul (cayleySpatialX rIn))).eqv (QRatio.ofInt 1) = true) ∧
-    (wStar = 0x0A95A95A95A95A95 ∧
-     iterKleinZoom 1 wStar = wStar ∧
-     iterKleinZoom 2 wStar = wStar ∧
-     iterKleinZoom 5 wStar = wStar) ∧
-    (slice1 ≠ slice2 ∧ slice2 ≠ slice3 ∧
-     slice1.1 = 42 ∧ slice2.1 = 2709 ∧ slice3.1 = 173418 ∧
-     pairwiseDistinctSplits allSlices = true) ∧
-    (dissolveTemporaryTimeCut 1 slice1 = wStar ∧
-     dissolveTemporaryTimeCut 2 slice2 = wStar ∧
-     dissolveTemporaryTimeCut 3 slice3 = wStar ∧
-     allNineCutDepths.all (fun c =>
-       dissolveTemporaryTimeCut c (imposeTemporaryTimeCut wStar c) == wStar) = true) := by
-  decide
-
-end RFOG.TimelessSphereslessNestedKlein
-```
-
-核验要义总揽：（1）`no_sphere_no_time_only_nested_klein_verified` 首分支穷举 $8$ 节点扭转环全部 `256` 种二元赋值，证实跨喉闭合时全局存活数为 `0`（`globalBinaries = []`），而不跨喉局部开图卡恰有 `[0, 255]` 两种自洽二元定义；（2）第二、三分支核实 $r_{\mathrm{in}} = \frac{1}{3}$ 与 $r_{\mathrm{out}} = 3$ 分别给出 $w = +\frac{4}{5}$（`true`）与 $w = -\frac{4}{5}$（`false`），注销临时符号后同归 $\lvert w\rvert = \frac{4}{5}$，且沿选定单位轴共享完全相同的空间分量 $x_\parallel = \frac{3}{5}$ 与单位球模方 $1$；（3）`iterKleinZoom_fixed` 以零战术项证明对**任意自然数深度 $m \in \mathbb{N}$** 恒有 `iterKleinZoom m timelessNestedKlein60 = timelessNestedKlein60`（`wStar = 0x0A95A95A95A95A95`），末两分支核实前三档过去前缀值（$42, 2709, 173{,}418$）及全部九级临时游标 `cutDepth ∈ {1..9}` 切出的有序 `(pastPart, futurePart)` 切片对两两互异（九档前缀自身的严格递增已由前文初等证出），并在 `dissolveTemporaryTimeCut` 下逐级无损还原为同一个静态母字 `wStar`。
+1. **$8$ 节点扭转克莱因环 `256 → 0 / 2` 穷举**：在全部 $2^8 = 256$ 种二元赋值 $f : \{0,\dots,7\} \to \{0,1\}$ 上，不跨喉局部开图卡连续性 $f(0) = f(1) = \dots = f(7)$ 恰筛出掩码 $0$（全 $0$）与 $255$（全 $1$）共 `2` 种局部自洽二元定义，而二者在跨喉扭转边 $f(7) = 1 - f(0)$ 处同时失败，使永久全局二元存活数严格为 `0`；
+2. **倒数尺度 $r = \frac{1}{3}$ 与 $r = 3$ 的无球单侧合一**：$w(\frac{1}{3}) = \frac{1 - 1/9}{1 + 1/9} = +\frac{4}{5}$ 与 $w(3) = \frac{1 - 9}{1 + 9} = -\frac{4}{5}$ 具相反临时腰面符号，注销二元符号后同归 $\lvert w\rvert = \frac{4}{5}$，且共享轴向空间坐标 $x_\parallel(\frac{1}{3}) = x_\parallel(3) = \frac{3}{5}$ 与单位模方 $(\frac{4}{5})^2 + (\frac{3}{5})^2 = 1$；
+3. **十代嵌套常数 $W_*$ 的全称 $m$ 代变焦不动性与九级临时游标无损缝合**：偶层填 `21`（$\mathtt{010101}_2$）、奇层填 `42`（$\mathtt{101010}_2$）拼成的 $60$ 位字 $W_* = \mathtt{0x0A95A95A95A95A95}$ 经 $6$ 位循环左移恰使偶层与奇层互换，再与 $60$ 位全 `1` 掩码按位异或（$21 \oplus 63 = 42,\; 42 \oplus 63 = 21$）一步回到 $W_*$，从而对任意自然数深度 $m \in \mathbb{N}$ 由归纳恒有 $\operatorname{iterKleinZoom}(m, W_*) = W_*$；在全部九个切割深度 $c \in \{1,\dots,9\}$ 上生成的表观有序对 $(P_c(W_*), F_c(W_*))$ 两两互异（前三档过去前缀依次为 $42$、$2709$、$173{,}418$），并在移位或拼接下 $100\%$ 无损还原为静态母字 $W_*$。
 :::
 
 ::: {.problem #prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein title="从无时间离散嵌套克莱因不动点涌现连续 3+1 洛伦兹叶状结构与宏观热力学不可逆箭头的严格极限（OPEN）"}
 本节建立的无球无时自相似嵌套克莱因与临时二元图卡模型 $\mathfrak{K}_\infty$（`MODEL`）诚实指向离散代数拓扑与连续时空物理交汇处的两项核心开放问题（`OPEN`，并参见 [@prob-ch34-gravity-dynamics-and-coupling] 与 [@prob-ch34-past-hypothesis-and-cosmological-constant]）：
 
-1. **从有限代 `60`-bit 循环嵌套不动点 $W_*$ 到连续统 $3+1$ 维洛伦兹爱因斯坦流形叶状切片的动力学粗粒化极限**：尽管 `iterKleinZoom_fixed` 在离散十代寄存器上严格证成了偶数代交替字 $W_*$ 对一切深度 $m \in \mathbb{N}$ 的变焦不动性，且局部游标 `cutDepth` 给出了有限前缀／后缀分裂，但如何从无外部时钟的离散单侧嵌套复形在无自由参数重整化极限下严格导出具光锥因果结构与广义协变微分同胚不变性的连续四维洛伦兹度规场方程，仍待完备数学构造；
+1. **从有限代 `60`-bit 循环嵌套不动点 $W_*$ 到连续统 $3+1$ 维洛伦兹爱因斯坦流形叶状切片的动力学粗粒化极限**：尽管上述深度归纳恒等式在离散十代寄存器上严格证成了偶数代交替字 $W_*$ 对一切深度 $m \in \mathbb{N}$ 的变焦不动性，且局部切割深度游标给出了有限前缀／后缀分裂，但如何从无外部时钟的离散单侧嵌套复形在无自由参数重整化极限下严格导出具光锥因果结构与广义协变微分同胚不变性的连续四维洛伦兹度规场方程，仍待完备数学构造；
 2. **对称可逆游标缝合 `dissolveTemporaryTimeCut` 与宏观热力学第二定律单向熵增箭头的定量桥接**：在位级代数上，插入与拔除临时二元游标 $c \in \{1,\dots,9\}$ 完全对称可逆（$P_c(W_*)\cdot 2^{6(10-c)} + F_c(W_*) = W_*$），然而真实宏观物理观察者受有限记忆窗口与环境纠缠迹损耗约束，无法无代价擦除既有经典记录（参照兰道尔擦除界与过去低熵边界条件）——在无全局时间的嵌套克莱因母体内部，严格导出局部图卡游标为何在统计系综上呈现单向不可逆推进率及定量玻尔兹曼—贝肯斯坦熵斜率，严格保持开放。
 :::
 
@@ -303,7 +162,7 @@ end RFOG.TimelessSphereslessNestedKlein
 本节严格执行全书四层认识论契约（对应原始命题总账 **[A183](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-192`］；第 3 款所列代数拓扑、量子引力与分析哲学文献属外部经典结果，未在本书 Lean 仓库形式化）：
 
 1. **Lean 4 机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-nested-klein-omega-axiom-free-anchors] 的 `8` 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，`declarations[<gid>].axioms = []`）与 [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] 的 `14` 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`；其中 [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) 与 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) 证明于单位圆平方覆叠 `Circle → Circle`，[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) 需 `Nonzero p q`，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 需 $p \neq 0$，[`conformalInv_involutive`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive) 需 $\operatorname{minkowskiNormSq}(x) \neq 0$，[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) 需实数 $M > 0, r > 0$，[`loop_sign_invariant`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant) 作用在实单位四元数群 `unitary ℍ[ℝ]`，[`marked_lift_fibers`](lean:D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers) 统计有限标记赫维茨轨道类，[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) 需 `[Nonempty X]`，[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent) 需有限指标与 `IsRecordMeasurement P`，[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 证明于 $2\times 2$ `QubitMatrix`）严格覆盖其各自陈述的环路求和归零、双覆叠无全局截面、螺线管一上链、咽喉反演、克莱因环路提升纤维与递归页表自槽深度不变定理；
-2. **零浮点精确有理算术、全称深度归纳与位级穷举账本（`手工推导` / `NUM`）**：任意非零有理半径 $r \in \mathbb{Q}^\times$ 下 $w(1/r) = -w(r)$、$\lvert w(1/r)\rvert = \lvert w(r)\rvert$ 与 $x_\parallel(1/r) = x_\parallel(r)$ 的一般恒等式、偶数十代交替字 $W_*$ 的逐槽循环移位异或不变性及九档前缀严格递增律 $P_1 < \dots < P_9$ 由正文初等推导确立，而 $8$ 节点扭转环 `256 → 0 / 2` 穷举、$r = \frac{1}{3}$ 与 $r = 3$ 处 $\lvert w\rvert = \frac{4}{5}$ 与 $x_\parallel = \frac{3}{5}$ 核算、全称定理 `∀ m : Nat, iterKleinZoom m timelessNestedKlein60 = timelessNestedKlein60` 及前三档前缀值配九级有序切片对互异与无损缝合均由零导入模块 `RFOG.TimelessSphereslessNestedKlein` 内核核实；
+2. **零浮点精确有理算术、全称深度归纳与位级穷举账本（`手工推导` / `NUM`）**：任意非零有理半径 $r \in \mathbb{Q}^\times$ 下 $w(1/r) = -w(r)$、$\lvert w(1/r)\rvert = \lvert w(r)\rvert$ 与 $x_\parallel(1/r) = x_\parallel(r)$ 的一般恒等式、偶数十代交替字 $W_*$ 的逐槽循环移位异或不变性及九档前缀严格递增律 $P_1 < \dots < P_9$ 由正文初等推导确立，而 $8$ 节点扭转环 `256 → 0 / 2` 穷举、$r = \frac{1}{3}$ 与 $r = 3$ 处 $\lvert w\rvert = \frac{4}{5}$ 与 $x_\parallel = \frac{3}{5}$ 核算、全称深度不动律 $\forall m \in \mathbb{N},\; \operatorname{iterKleinZoom}(m, W_*) = W_*$ 及前三档前缀值配九级有序切片对互异与无损缝合均由精确有理算术与位级归纳逐项核实；
 3. **外部经典科学文献归属（文献结果，未在本书形式化）**：无边界闭合单侧反转管曲面（后称克莱因瓶）的原始拓扑构造见 F. Klein, *Ueber Riemann's Theorie der algebraischen Functionen und ihrer Integrale: Eine Ergänzung der gewöhnlichen Darstellungen*, §23 *"Berandete Flächen und Doppelflächen"*（B. G. Teubner, Leipzig, 1882）；实向量丛与球丛示性类开创文献见 E. Stiefel, *"Richtungsfelder und Fernparallelismus in n-dimensionalen Mannigfaltigkeiten"*, *Commentarii Mathematici Helvetici* 8, 305–353（1935/1936）与 H. Whitney, *"Sphere-Spaces"*, *Proceedings of the National Academy of Sciences of the U.S.A.* 21(7), 464–468（1935）；实射影空间 $\mathbb{RP}^n$ 上典范重言线丛 $\gamma_1^n$ 的非零第一施蒂费尔—惠特尼类 $w_1(\gamma_1^n) = a \neq 0 \in H^1(\mathbb{RP}^n; \mathbb{Z}_2)$ 与切丛公式 $w(T\mathbb{RP}^n) = (1 + a)^{n+1}$（给出奇维 $w_1(T\mathbb{RP}^3) = 0$ 对比偶维 $w_1(T\mathbb{RP}^2) = a \neq 0$）见 J. W. Milnor & J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies No. 76, §§2, 4（公理 4、引理 4.3 与定理 4.5，Princeton University Press, Princeton, NJ, 1974）；覆叠空间路径唯一提升定理与连通不可定向流形的连通二叶定向双覆叠 $\widetilde{M} \to M$ 构造见 A. Hatcher, *Algebraic Topology*, §1.3（命题 1.30）与 §3.3（命题 3.25，第 234–235 页，Cambridge University Press, Cambridge, 2002）；无外部时间演化约束与条件时钟关系观测量见 B. S. DeWitt, *"Quantum Theory of Gravity. I. The Canonical Theory"*, *Physical Review* 160(5), 1113–1148（1967，§5 式 5.5）及 D. N. Page & W. K. Wootters, *"Evolution without evolution: Dynamics described by stationary observables"*, *Physical Review D* 27(12), 2885–2892（1983）；将命题阶梯在登顶看清结构后作为临时脚手架撤去的哲学经典表述见 L. Wittgenstein, *Logisch-philosophische Abhandlung*, *Annalen der Naturphilosophie* 14, 185–262（1921；单行本 *Tractatus Logico-Philosophicus*, Kegan Paul, London, 1922，命题 `6.54`）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：将球面内外、时间过去／未来、二进制／四进制数基与主客二元统一解读为自相似嵌套克莱因结构上的临时局部图卡定义并建立“用时架桥、过喉即拆”协议的五元组 $\mathfrak{K}_\infty$（[@def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model]）严格属 **`MODEL`** 理论综合；连续统 $3+1$ 洛伦兹度规动力学涌现与宏观热力学单向熵增箭头的定量导出严格保持红色 **`OPEN`**（[@prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein]）。
 :::

@@ -115,144 +115,17 @@ $$
 
 ---
 
-## 32.8.3 使用标准 `Init` 的 Lean 4 可执行原型（`v4.35.0` 实机核验）与三步演进路线 {#sec-ch39-lean4-zero-axiom-executable-prototype}
+## 32.8.3 基于标准 `Init` 的零公理可执行算术规范与三步演进路线 {#sec-ch39-lean4-zero-axiom-executable-prototype}
 
-这段代码没有 `prelude` 指令，Lean `v4.35.0` 会自动导入标准 `Init`。原型用其中的 `Int`、`Nat` 和 `Nat.gcd` 实现既约有理数 `QRat`、原始整数四元组 `ProjTernion` 与二阶射流 `Jet2Rat`，并声明 `OmegaSpace` 的字段。另一个定理 `omega_zero_axiom_master_check` 用 `decide` 证明有限项合取，涵盖保真度读数、三拍归位、非交换见证与 $x_0=1$ 处的射流。运行 `#print axioms omega_zero_axiom_master_check` 给出 **`does not depend on any axioms`**。
+仅依赖标准 `Init` 中的 `Int`、`Nat` 与 `Nat.gcd` 可判定算术，零公理核心层由五项规范组件构成，其中有限合取总检定理 `omega_zero_axiom_master_check` 仅凭内核可判定归约 `decide` 一次证毕，公理闭包审计返回空集（**`does not depend on any axioms`**）：
 
-```lean
-/-- 1. 零公理既约有理数 QRat（纯 Int × Nat 规范代表元，绕开标准库 Rat 内嵌的经典证明项） -/
-structure QRat where
-  num : Int
-  den : Nat
-  deriving Repr, DecidableEq
-
-namespace QRat
-
-def mkNorm (n d : Int) : QRat :=
-  if d = 0 ∨ n = 0 then ⟨0, 1⟩
-  else
-    let dn : Nat := d.natAbs
-    let g : Nat := Nat.gcd n.natAbs dn
-    let s : Int := if d > 0 then n else -n
-    ⟨s / (g : Int), dn / g⟩
-
-def ofInt (n : Int) : QRat := ⟨n, 1⟩
-def add (a b : QRat) : QRat := mkNorm (a.num * b.den + b.num * a.den) (a.den * b.den)
-def sub (a b : QRat) : QRat := mkNorm (a.num * b.den - b.num * a.den) (a.den * b.den)
-def mul (a b : QRat) : QRat := mkNorm (a.num * b.num) (a.den * b.den)
-def inv (a : QRat) : QRat := mkNorm a.den a.num
-
-end QRat
-
-/-- 2. 原始整数四元组。规范化为每个非零输入选取射线的唯一规范代表元。 -/
-structure ProjTernion where
-  w : Int
-  x : Int
-  y : Int
-  z : Int
-  deriving Repr, DecidableEq
-
-namespace ProjTernion
-
-/-- 最大公约数约分并锁定首非零项为正，以唯一规范代表元免除 Quot.sound 商公理 -/
-def normalize (w x y z : Int) : ProjTernion :=
-  let g : Nat := Nat.gcd (Nat.gcd w.natAbs x.natAbs) (Nat.gcd y.natAbs z.natAbs)
-  if g = 0 then ⟨1, 0, 0, 0⟩
-  else
-    let gc : Int := g
-    let (w', x', y', z') := (w / gc, x / gc, y / gc, z / gc)
-    let s : Int :=
-      if w' ≠ 0 then (if w' > 0 then 1 else -1)
-      else if x' ≠ 0 then (if x' > 0 then 1 else -1)
-      else if y' ≠ 0 then (if y' > 0 then 1 else -1)
-      else (if z' > 0 then 1 else -1)
-    ⟨s * w', s * x', s * y', s * z'⟩
-
-def qmulRaw (a b : ProjTernion) : ProjTernion :=
-  ⟨a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
-   a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
-   a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
-   a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w⟩
-
-def qconj (a : ProjTernion) : ProjTernion := ⟨a.w, -a.x, -a.y, -a.z⟩
-
-/-- AXIOM-Ω 无源三元比较迁移算子 [a, b, c] ≡ normalize (a · b̄ · c) -/
-def triad (a b c : ProjTernion) : ProjTernion :=
-  let t := qmulRaw (qmulRaw a (qconj b)) c
-  normalize t.w t.x t.y t.z
-
-def dot (a b : ProjTernion) : Int :=
-  a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z
-
-/-- 无根号纯有理玻恩保真度 κ(a, b) = ⟨a, b⟩² / (‖a‖² · ‖b‖²) ∈ ℚ ∩ [0, 1] -/
-def kappa (a b : ProjTernion) : QRat :=
-  QRat.mkNorm (dot a b * dot a b) (dot a a * dot b b)
-
-end ProjTernion
-
-/-- 3. `{0, 1/2, 1}` 二阶代数射流有理环 ℚ[η]/(η³)：零 lim 极限的精确微积分 -/
-structure Jet2Rat where
-  j0 : QRat
-  j1 : QRat
-  j2 : QRat
-  deriving Repr, DecidableEq
-
-namespace Jet2Rat
-
-instance : Add Jet2Rat where
-  add a b := ⟨QRat.add a.j0 b.j0, QRat.add a.j1 b.j1, QRat.add a.j2 b.j2⟩
-
-instance : Mul Jet2Rat where
-  mul a b := ⟨QRat.mul a.j0 b.j0,
-              QRat.add (QRat.mul a.j0 b.j1) (QRat.mul a.j1 b.j0),
-              QRat.add (QRat.add (QRat.mul a.j0 b.j2) (QRat.mul a.j1 b.j1)) (QRat.mul a.j2 b.j0)⟩
-
-/-- 两项精确有理求逆 (a₀ + a₁η + a₂η²)⁻¹（当 j₀ ≠ 0 时满足 a * inv a = 1），无需无穷泰勒级数 -/
-def inv (a : Jet2Rat) : Jet2Rat :=
-  let i0 := QRat.inv a.j0
-  let u1 := QRat.mul a.j1 i0
-  let u2 := QRat.mul a.j2 i0
-  ⟨i0, QRat.sub (QRat.ofInt 0) (QRat.mul i0 u1), QRat.mul i0 (QRat.sub (QRat.mul u1 u1) u2)⟩
-
-def kappaJetAt (x0 : QRat) : Jet2Rat :=
-  let x : Jet2Rat := ⟨x0, QRat.ofInt 1, QRat.ofInt 0⟩
-  inv (⟨QRat.ofInt 1, QRat.ofInt 0, QRat.ofInt 0⟩ + x * x)
-
-end Jet2Rat
-
-/-- 4. 三元搬运与保真度六条等式的示意接口。 -/
-class OmegaSpace (M : Type) where
-  triad : M → M → M → M
-  kappa : M → M → QRat
-  idemp_left  : ∀ x z, triad x x z = z
-  idemp_right : ∀ x z, triad x z z = x
-  assoc_triad : ∀ x y z u v, triad (triad x y z) u v = triad x y (triad z u v)
-  kappa_refl  : ∀ x, kappa x x = ⟨1, 1⟩
-  kappa_symm  : ∀ x y, kappa x y = kappa y x
-  kappa_inv   : ∀ x y u v, kappa (triad x u v) (triad y u v) = kappa x y
-
-/-- 5. 零公理内核反射验证：同时核验 {0,1/2,1} 锚点、纯整数三拍闭合、非对易自锁与无极限二阶导数 -/
-theorem omega_zero_axiom_master_check :
-    let p0    : ProjTernion := ⟨1, 0, 0, 0⟩   -- 过去锚 (s=0, κ=1)
-    let pHalf : ProjTernion := ⟨1, 1, 0, 0⟩   -- 现在正交赤道 (s=1/2, κ=1/2)
-    let pInf  : ProjTernion := ⟨0, 1, 0, 0⟩   -- 未来对径闭合极点 [1:0] (原 ∞, s=1, κ=0)
-    let qHalf : ProjTernion := ⟨1, 0, 1, 0⟩   -- 第二正交轴圆弧
-    let g120  : ProjTernion := ⟨1, 1, 1, 1⟩   -- 纯整数 120° 三元旋子 (κ=1/4)
-    let gStep2 := ProjTernion.triad g120 p0 g120
-    let gStep3 := ProjTernion.triad gStep2 p0 g120
-    ProjTernion.kappa p0 p0 = ⟨1, 1⟩ ∧
-    ProjTernion.kappa p0 pHalf = ⟨1, 2⟩ ∧
-    ProjTernion.kappa p0 pInf = ⟨0, 1⟩ ∧
-    ProjTernion.kappa p0 g120 = ⟨1, 4⟩ ∧
-    gStep3 = p0 ∧
-    ProjTernion.triad pHalf pHalf g120 = g120 ∧
-    ProjTernion.triad pHalf p0 qHalf ≠ ProjTernion.triad qHalf p0 pHalf ∧
-    Jet2Rat.kappaJetAt ⟨1, 1⟩ = ⟨⟨1, 2⟩, ⟨-1, 2⟩, ⟨1, 4⟩⟩ := by
-  decide
-
--- 终极公理审计：实机输出 "'omega_zero_axiom_master_check' does not depend on any axioms"
-#print axioms omega_zero_axiom_master_check
-```
+| 核心组件 | 规范表示载体与运算契约 | 零公理规避机制与内核检验输出 |
+| :--- | :--- | :--- |
+| **`QRat`** | 有序对 $(n, d) \in \mathbb{Z} \times \mathbb{N}$，经 $\gcd(\lvert n\rvert, d)$ 约分并固定正分母（零分母或零分子映为 $(0, 1)$），支持四则运算与有理求逆 | 具备构造性 `DecidableEq`，绕开标准有理数类型内嵌的商与经典证明项 |
+| **`ProjTernion`** | 原始整四元组 $(w, x, y, z) \in \mathbb{Z}^4$，除以四元最大公约数并令首个非零分量为正，配备四元数乘法、共轭、无源三元合成 $[a, b, c] = \operatorname{normalize}(a\bar{b}c)$ 与无根号玻恩核 $\kappa(a, b) = \langle a, b\rangle^2 / (\lVert a\rVert^2 \lVert b\rVert^2)$ | 以每条射线的唯一整规范代表元取代等价类商构造，免除 `Quot.sound` |
+| **`Jet2Rat`** | 三元有理系数 $(j_0, j_1, j_2)$ 表示商环 $\mathbb{Q}[\eta]/(\eta^3)$，截断乘法保留至 $\eta^2$，当 $j_0 \neq 0$ 时具备两项精确代数逆 $(j_0^{-1},\, -j_1 j_0^{-2},\, (j_1^2 - j_0 j_2)j_0^{-3})$ | 免除无穷泰勒级数与 $\lim$ 极限滤子，在 $x_0 = 1$ 处直接算出 $(1 + x^2)^{-1}$ 的二阶射流 $(\frac{1}{2}, -\frac{1}{2}, \frac{1}{4})$ |
+| **`OmegaSpace`** | 承载三元搬运 $\operatorname{triad} : M^3 \to M$ 与保真度 $\kappa : M^2 \to \mathrm{QRat}$ 的类型类接口，约束左右幂等、五元三元结合律及自反、对称、伴随保核六条等式 | 将第三十九章无源比较母公理直接编码为无背景坐标的一阶代数签名 |
+| **`omega_zero_axiom_master_check`** | 在 `p0` $=(1,0,0,0)$、`pHalf` $=(1,1,0,0)$、`pInf` $=(0,1,0,0)$、`qHalf` $=(1,0,1,0)$ 与 `g120` $=(1,1,1,1)$ 上合取核验保真度 $\{1, \frac{1}{2}, 0, \frac{1}{4}\}$、三拍归位、幂等消元、次序非对易与二阶射流 | 由 `decide` 在内核一步归约通过，公理依赖集合严格为空集 $\varnothing$ |
 
 落到具体的形式化工程演进路线图上，整套 `OmegaMath` 体系分三步梯次推进（`MODEL` 工程路线）：
 

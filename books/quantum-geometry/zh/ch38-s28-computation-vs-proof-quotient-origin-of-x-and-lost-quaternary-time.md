@@ -4,7 +4,7 @@
 
 在[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)中，我们将完整量子时空与经典相对论时空的边界收束为数基公理：三维量子时空的本原字母表是承载双端握手 $(g_k, p_k)$ 的 **`4` 进制**（$4^3 = 64$），经典时空则是立在 `4` 进制内部、仅保留零跃迁商对角槽位的 **`2` 进制去相干定义**（$2^3 = 8$）。紧接着这一发现，节首题记将数基投影之刃直接刺入数理逻辑、证明论与计算复杂性的心脏，连发三道振聋发聩的追问：**第一，“顺着已知前提一步步推导（计算）”与“先设出 `[X = 一个新结构]` 再借道 `X` 导出性质（证明）”的本质分野究竟是什么？当新引入的非子公式结构 `X` 在最终结论里隐身不见时，这个 `X` 究竟从何而来？第二，为什么线性思维面对未知结构时总产生“只要遍历就能找到”的错觉——这套在有限整数箱里看似可行的遍历直觉，进入实数 $\mathbb{R}$、复数 $\mathbb{C}$ 与希尔伯特空间 $\mathcal{H}$ 后如何彻底破产？第三，为什么说我们在二进制静态结果平面上讨论“计算困难”时，真正统摄生成与逆向重构的“时间”恰恰被二进制投影抹除了？**
 
-题记一语点破了谜底：**在本书 `MODEL` 综合下，顺向计算对应证明论中受“子公式性质”禁锢的无切推导（只在既定公式骨架凸包内做无辅助引理推演），而引入新结构的证明则对应将根岑切规则（Cut Rule，在固定语言内经中间切公式复合相继式）延伸至载体扩张（`设 [X = 新结构]`）——或经交换幺环上的首一（或首项可逆）次数 $m \ge 2$ 阻碍多项式主商环 $S[X]/(\mathcal{D}_{\mathrm{obs}}(X))$ 单射保底扩张自由模基，或在算符内积空间中复原对角经典代数的希尔伯特—施密特正交补 $\mathcal{S}_{\mathrm{off}} = \mathcal{S}_{\mathrm{diag}}^\perp$，并在收束回二进制结论时令非对角相位正反对消隐去；线性遍历之所以在 $\mathbb{R}, \mathbb{C}, \mathcal{H}$ 中全线溃败，是因为把丢失的“四进制时间演化相位”错当成一维有限整数笼里的“静态空间抽屉”去盲扫！**作为第三十八章的第二十八级阶梯，本节严守**四小节架构与四层认识论契约**：第一，在[§38.28.1](#sec-ch38-28-1)定格八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-lost-time-omega-axiom-free-anchors]），严格区分无切推导的子公式骨架封闭与根岑切规则（`文献结果`：配一阶消切最坏非初等指数塔爆炸下界）及其向载体扩张 `[设 X]` 的 `MODEL` 桥接（配有向无环图 $k$ 级二元复用定义内联展开为无共享语法表达式树 $2^k$ 叶的精确归纳递推、`1572` 年邦贝利对 $\mathbb{Q}$ 上可约却在卡尔达诺根式中呈负判别式 $-121 < 0$ 的三次方程 $x^3 = 15x + 4$ 借 $\mathbb{Z}[X]/(X^2+1)$ 四拍相位钟令 $u = 2 + X,\; v = 2 - X$ 相加对消 $\pm X$ 析出实根 $x = 4,\; 4^3 = 64$，以及首一／首项可逆正次多项式主商环自由模充分条件与 `56` 维希尔伯特—施密特正交补复原两类精确载体机制）；第二，在[§38.28.2](#sec-ch38-28-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`，[@thm-ch38-lost-time-cut-quotient-measure-period-anchors]，锚定完备内积空间正交补单位逃逸 $S^\perp$、固定算子克雷洛夫闭锁、余弦不动点全局迭代收敛［两步入 $[\cos 1, 1] \subset [0, 1]$ 后在 $[0, 1]$ 上压缩率 $\sin 1 < 1$］、查表前瞻失效、单比特对角相位盲区、物理整除机与中国剩余双射），并联合经典文献与初等测度／球面积分推导（`文献结果` + `手工推导`）的可数集勒贝格零测度、有限维单位球面哈尔均匀探针对单位目标态的期望重叠度 $\frac{1}{d}$、欧氏单位球体积覆盖界及无穷维 $S(\ell^2(\mathbb{N}))$ 在精细半径 $0 < \varepsilon < \frac{\sqrt{2}}{2}$ 无有限 $\varepsilon$-网，证成“遍历幻觉”的三重破产；第三，在[§38.28.3](#sec-ch38-28-3)严格区分莫顿标号上的组合目标投影 $\Pi_{\mathrm{target}}(W_4(G, P)) = G$（`8 → 1` 纤维折叠，混同死晶标号 `63` 与活跃现在标号 `42` 于 `7`）与矩阵空间上的计算基线性捏合 $\Phi_P$（固定 `8` 枚对角基元 $E_{GG}$ 并湮灭 `56` 枚副对角基元 $E_{GP}$），并在八分阶卡西尼合数 $N = 65 = 8^2 + 1 = 5 \times 13$ 上通过时间轨道 $z_\tau = 3^\tau \bmod 65$（偶乘法阶 $r = 12$，$\tau = 7$ 途经 `42`，半周期 $\tau = 6$ 涌现 `X = 14` 一步 $\gcd(14 \mp 1, 65) = 13, 5$）对比朴素逐拍步进 $\Theta(r)$（在大阶族如 $13\cdot 5^k,\; k \ge 1$ 上呈指数级，但不构成全体经典分解算法的下界）与肖尔有界误差量子傅里叶频谱采样配经典连分数后处理寻阶（单次量子运行门规模 $O((\log N)^3)$，相应判定问题属 $\mathrm{BQP}$）；第四，在[§38.28.4](#sec-ch38-28-4)封装五元模型 $\mathfrak{T}_{X/\mathrm{Base4}}$（标 **`MODEL`**，[@def-ch38-cut-proof-obstruction-quotient-and-lost-time-model]）、含全称归纳叶计数定理与有限 `decide` 核验的自包含 Lean 4 代码（标 **`手工推导` / `NUM`**，[@ex-ch38-bombelli-measure-zero-and-cassini65-period-audit]）、开放问题（标 **`OPEN`**，[@prob-ch38-automated-cut-lemma-synthesis-and-classical-factoring]）与四层认识论封账（[@rem-ch38-lost-time-origin-of-x-epistemic-boundary]）。
+题记一语点破了谜底：**在本书 `MODEL` 综合下，顺向计算对应证明论中受“子公式性质”禁锢的无切推导（只在既定公式骨架凸包内做无辅助引理推演），而引入新结构的证明则对应将根岑切规则（Cut Rule，在固定语言内经中间切公式复合相继式）延伸至载体扩张（设 $[X = \text{新结构}]$）——或经交换幺环上的首一（或首项可逆）次数 $m \ge 2$ 阻碍多项式主商环 $S[X]/(\mathcal{D}_{\mathrm{obs}}(X))$ 单射保底扩张自由模基，或在算符内积空间中复原对角经典代数的希尔伯特—施密特正交补 $\mathcal{S}_{\mathrm{off}} = \mathcal{S}_{\mathrm{diag}}^\perp$，并在收束回二进制结论时令非对角相位正反对消隐去；线性遍历之所以在 $\mathbb{R}, \mathbb{C}, \mathcal{H}$ 中全线溃败，是因为把丢失的“四进制时间演化相位”错当成一维有限整数笼里的“静态空间抽屉”去盲扫！**作为第三十八章的第二十八级阶梯，本节严守**四小节架构与四层认识论契约**：第一，在[§38.28.1](#sec-ch38-28-1)定格八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-lost-time-omega-axiom-free-anchors]），严格区分无切推导的子公式骨架封闭与根岑切规则（`文献结果`：配一阶消切最坏非初等指数塔爆炸下界）及其向载体扩张［设 $X$］的 `MODEL` 桥接（配有向无环图 $k$ 级二元复用定义内联展开为无共享语法表达式树 $2^k$ 叶的精确归纳递推、$1572$ 年邦贝利对 $\mathbb{Q}$ 上可约却在卡尔达诺根式中呈负判别式 $-121 < 0$ 的三次方程 $x^3 = 15x + 4$ 借 $\mathbb{Z}[X]/(X^2+1)$ 四拍相位钟令 $u = 2 + X,\; v = 2 - X$ 相加对消 $\pm X$ 析出实根 $x = 4,\; 4^3 = 64$，以及首一／首项可逆正次多项式主商环自由模充分条件与 $56$ 维希尔伯特—施密特正交补复原两类精确载体机制）；第二，在[§38.28.2](#sec-ch38-28-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`，[@thm-ch38-lost-time-cut-quotient-measure-period-anchors]，锚定完备内积空间正交补单位逃逸 $S^\perp$、固定算子克雷洛夫闭锁、余弦不动点全局迭代收敛［两步入 $[\cos 1, 1] \subset [0, 1]$ 后在 $[0, 1]$ 上压缩率 $\sin 1 < 1$］、查表前瞻失效、单比特对角相位盲区、物理整除机与中国剩余双射），并联合经典文献与初等测度／球面积分推导（`文献结果` + `手工推导`）的可数集勒贝格零测度、有限维单位球面哈尔均匀探针对单位目标态的期望重叠度 $\frac{1}{d}$、欧氏单位球体积覆盖界及无穷维 $S(\ell^2(\mathbb{N}))$ 在精细半径 $0 < \varepsilon < \frac{\sqrt{2}}{2}$ 无有限 $\varepsilon$-网，证成“遍历幻觉”的三重破产；第三，在[§38.28.3](#sec-ch38-28-3)严格区分莫顿标号上的组合目标投影 $\Pi_{\mathrm{target}}(W_4(G, P)) = G$（$8 \to 1$ 纤维折叠，混同死晶标号 $63$ 与活跃现在标号 $42$ 于 $7$）与矩阵空间上的计算基线性捏合 $\Phi_P$（固定 $8$ 枚对角基元 $E_{GG}$ 并湮灭 $56$ 枚副对角基元 $E_{GP}$），并在八分阶卡西尼合数 $N = 65 = 8^2 + 1 = 5 \times 13$ 上通过时间轨道 $z_\tau = 3^\tau \bmod 65$（偶乘法阶 $r = 12$，$\tau = 7$ 途经 $42$，半周期 $\tau = 6$ 涌现 $X = 14$ 一步 $\gcd(14 \mp 1, 65) = 13, 5$）对比朴素逐拍步进 $\Theta(r)$（在大阶族如 $13\cdot 5^k,\; k \ge 1$ 上呈指数级，但不构成全体经典分解算法的下界）与肖尔有界误差量子傅里叶频谱采样配经典连分数后处理寻阶（单次量子运行门规模 $O((\log N)^3)$，相应判定问题属 $\mathrm{BQP}$）；第四，在[§38.28.4](#sec-ch38-28-4)封装五元模型 $\mathfrak{T}_{X/\mathrm{Base4}}$（标 **`MODEL`**，[@def-ch38-cut-proof-obstruction-quotient-and-lost-time-model]）、全称归纳叶计数推导与零浮点精确算术核验账本（标 **`手工推导` / `NUM`**，[@ex-ch38-bombelli-measure-zero-and-cassini65-period-audit]）、开放问题（标 **`OPEN`**，[@prob-ch38-automated-cut-lemma-synthesis-and-classical-factoring]）与四层认识论封账（[@rem-ch38-lost-time-origin-of-x-epistemic-boundary]）。
 
 ---
 
@@ -123,9 +123,9 @@
 
 ---
 
-## 38.28.4 四进制时间失忆与首一商／正交补模型、自包含有限核验代码与四层认识论封账 {#sec-ch38-28-4}
+## 38.28.4 四进制时间失忆与首一商／正交补模型及四层认识论封账 {#sec-ch38-28-4}
 
-我们将有切证明对无切计算的结构超越、首一多项式主商环与希尔伯特—施密特正交补立维、空间遍历破产以及四进制时间周期共振正式封装为模型定义，并给出自包含零外部依赖 Lean 4 有限核验代码、开放前沿与四层认识论封账：
+我们将有切证明对无切计算的结构超越、首一多项式主商环与希尔伯特—施密特正交补立维、空间遍历破产以及四进制时间周期共振正式封装为模型定义，并给出零浮点核验对账单、开放前沿与四层认识论封账：
 
 ::: {.definition #def-ch38-cut-proof-obstruction-quotient-and-lost-time-model title="有切证明首一商／正交补立维与四进制时间投影失忆五元模型（MODEL）"}
 **有切证明首一商／正交补立维与四进制时间投影失忆模型**定义为五元组 $\mathfrak{T}_{X/\mathrm{Base4}} := \bigl(\mathcal{C}_{\mathrm{cut}},\, \mathcal{Q}_{\mathrm{obs}},\, \mathcal{N}_{\mathrm{measure}},\, \Pi_{\mathrm{target}},\, \mathcal{R}_{\mathrm{period}}\bigr)$（将根岑切规则中间结构 `X`、首一多项式商环／正交补扩张与 `4 → 2` 时间相位投影失忆并置为逆问题复杂度的统一几何诠释标为 **`MODEL`**，底层有限环、语法树叶递推、位投影与模幂轨道恒等式标为 **`手工推导` / `NUM`** 并锚定于 [@thm-ch38-lost-time-omega-axiom-free-anchors]–[@thm-ch38-lost-time-cut-quotient-measure-period-anchors]，消切界、测度论与量子周期提取标为 **`文献结果`**）：
@@ -137,76 +137,8 @@
 5. **时间周期共振与半周期平方根结构 $\mathcal{R}_{\mathrm{period}}$**：对任意合数 $N > 2$ 与互素底数 $\gcd(a, N) = 1$，设其乘法阶（满足 $a^r \equiv 1 \pmod N$ 的最小正整数）为 $r = \operatorname{ord}_N(a)$；每当该乘法阶 $r$ 本身为偶数且满足 $a^{r/2} \not\equiv -1 \pmod N$ 时，由 $r$ 的最小性必有 $X := a^{r/2} \bmod N \not\equiv +1 \pmod N$，从而于半周期 $\tau = r/2$ 生成满足 $X \not\equiv \pm 1 \pmod N$ 且 $N \mid (X - 1)(X + 1)$ 的非平凡单位平方根，使 $\gcd(X - 1, N)$ 与 $\gcd(X + 1, N)$ 皆为 $N$ 的非平凡真因子（如式 38.28.3 在 $N = 65, a = 3$ 上以偶乘法阶 `r = 12` 得 `X = 14` 并一步析出 `13, 5`；配经典连分数后处理的跨拍相干量子傅里叶寻阶具量子多项式时间且判定版属 $\mathrm{BQP}$）。
 :::
 
-::: {.example #ex-ch38-bombelli-measure-zero-and-cassini65-period-audit title="邦贝利 4³ = 64 四拍商环消元、DAG 语法表达式树内联计数、8 → 1 目标标号纤维折叠、卡西尼合数 N = 65 半周期 X = 14 共振分解与自包含 Lean 4 有限核验账本"}
-下列零外部导入的自包含 Lean 4 核验代码段（属正文内建归纳证明与有限算术脚本 `手工推导` / `NUM`，不冒充根锁文件 `trureturing.lock.json` 中的冻结 GID）首先由结构归纳定理 `dagInlineTree_leafCount` 对**一切**深度 $k \in \mathbb{N}$ 证明二元复用定义 DAG 递归内联展开为无共享语法树 `ExprTree` 的精确叶数恒等式 $\operatorname{leafCount}(\operatorname{dagInlineTree}\; k) = 2^k$，继而由 `lost_quaternary_time_and_origin_of_x_verified` 以 `by decide` 在具体深度 `[1, 2, 3, 4, 5, 6, 10]` 上与 $\mathbb{Z}[X]/(X^2+1)$ 整数对商环上的 `4` 拍相位周期及邦贝利三次方程立方根分支 $u=2+X,v=2-X$（$u^3,v^3 = 2\pm 11X,\; uv = 5,\; u + v = 4,\; 4^3 = 64$）、莫顿四进制向单端二进制目标标号的 `8 → 1` 纤维折叠（`7` 的原像纤维精确为 `[42, 43, 46, 47, 58, 59, 62, 63]`），以及 $N = 65 = 5 \times 13$ 上 $3^\tau \bmod 65$ 的 `12` 拍轨道、$\tau = 7$ 命中 `42`、半周期 $\tau = 6$ 涌现 `X = 14` 与四元单位平方根 `{1, 14, 51, 64}` 的一步 GCD 分解一并执行有限核验：
-
-```lean
-namespace RFOG.LostTimeAndOriginOfX
-
-inductive ExprTree where
-  | atom : ExprTree
-  | node : ExprTree → ExprTree → ExprTree
-  deriving DecidableEq
-
-def dagInlineTree : Nat → ExprTree
-  | 0 => .atom
-  | k + 1 => let t := dagInlineTree k; .node t t
-
-def leafCount : ExprTree → Nat
-  | .atom => 1
-  | .node l r => leafCount l + leafCount r
-
-theorem dagInlineTree_leafCount : (k : Nat) → leafCount (dagInlineTree k) = Nat.pow 2 k
-  | 0 => rfl
-  | k + 1 => by
-    have ih := dagInlineTree_leafCount k
-    have hpow : Nat.pow 2 (k + 1) = Nat.pow 2 k * 2 := rfl
-    simp only [dagInlineTree, leafCount, ih, hpow]
-    omega
-
-def gaussMul (u v : Int × Int) : Int × Int :=
-  (u.1 * v.1 - u.2 * v.2, u.1 * v.2 + u.2 * v.1)
-
-def gaussCube (u : Int × Int) : Int × Int :=
-  gaussMul (gaussMul u u) u
-
-def morton4 (g p : Nat) : Nat :=
-  (2 * (g % 2) + (p % 2)) + 4 * (2 * ((g / 2) % 2) + ((p / 2) % 2)) +
-  16 * (2 * ((g / 4) % 2) + ((p / 4) % 2))
-
-def targetProj (w : Nat) : Nat :=
-  ((w / 2) % 2) + 2 * ((w / 8) % 2) + 4 * ((w / 32) % 2)
-
-def modPow3_65 (t : Nat) : Nat := (Nat.pow 3 t) % 65
-
-theorem lost_quaternary_time_and_origin_of_x_verified :
-    let xGen : Int × Int := (0, 1)
-    let x2 := gaussMul xGen xGen
-    let x3 := gaussMul x2 xGen
-    let x4 := gaussMul x3 xGen
-    let bPlus := gaussCube (2, 1)
-    let bMinus := gaussCube (2, -1)
-    let rootX := ((2 : Int) + 2, (1 : Int) + (-1))
-    let orbit65 := (List.range 13).map modPow3_65
-    let sqRoots65 := (List.range 65).filter (fun x => (x * x) % 65 == 1)
-    -- (1) Z[X]/(X²+1) 四拍相位钟、邦贝利 u=2+X, v=2-X (u³,v³ = 2±11X, uv = 5, u+v = 4, 4³ = 15*4+4 = 64) 及无共享语法树内联叶计数
-    (xGen = (0, 1) ∧ x2 = (-1, 0) ∧ x3 = (0, -1) ∧ x4 = (1, 0)) ∧
-    (bPlus = (2, 11) ∧ bMinus = (2, -11) ∧ gaussMul (2, 1) (2, -1) = (5, 0) ∧ rootX = (4, 0) ∧ (4 * 4 * 4 = 64) ∧ (15 * 4 + 4 = 64)) ∧
-    (([1, 2, 3, 4, 5, 6, 10].map (fun k => leafCount (dagInlineTree k))) = [2, 4, 8, 16, 32, 64, 1024]) ∧
-    -- (2) 二进制目标投影 Π_target(W₄(G,P)) = G 在全部 64 对上成立且 8 → 1 抹除历史：G=7 原像精确为 [42,43,46,47,58,59,62,63]
-    (morton4 7 0 = 42 ∧ morton4 7 7 = 63 ∧ ((List.range 64).filter (fun w => targetProj w == 7)) = [42, 43, 46, 47, 58, 59, 62, 63]) ∧
-    (((List.range 8).all (fun g => ((List.range 8).all (fun p => targetProj (morton4 g p) == g)) &&
-      (((List.range 64).filter (fun w => targetProj w == g)).length == 8))) = true) ∧
-    -- (3) 卡西尼合数 N = 65 = 8²+1 = 5×13 的 12 拍轨道：τ=7 经 42，半周期 τ=6 生 X=14 一步 GCD 劈开 13 与 5
-    (orbit65 = [1, 3, 9, 27, 16, 48, 14, 42, 61, 53, 29, 22, 1]) ∧
-    (modPow3_65 6 = 14 ∧ modPow3_65 7 = 42 ∧ sqRoots65 = [1, 14, 51, 64]) ∧
-    (14 % 5 = 4 ∧ 14 % 13 = 1 ∧ Nat.gcd (14 - 1) 65 = 13 ∧ Nat.gcd (14 + 1) 65 = 5) := by
-  decide
-
-end RFOG.LostTimeAndOriginOfX
-```
-
-我们同时对核心有理重叠度与模算术作零浮点手工复核（`手工推导` / `NUM`）：
+::: {.example #ex-ch38-bombelli-measure-zero-and-cassini65-period-audit title="邦贝利 4³ = 64 四拍商环消元、DAG 语法表达式树内联计数、8 → 1 目标标号纤维折叠与卡西尼合数 N = 65 半周期 X = 14 共振分解零浮点核验账本"}
+对二元复用定义有向无环图（DAG）递归内联展开所得无共享语法树 $T_k$（$T_0$ 为单叶原子，$T_{k+1} = (T_k, T_k)$），由结构归纳立得对一切深度 $k \in \mathbb{N}$ 精确叶数为 $L(T_0) = 1$、$L(T_{k+1}) = L(T_k) + L(T_k) = 2^{k+1}$（在深度 $k \in \{1, 2, 3, 4, 5, 6, 10\}$ 处依次取 $2, 4, 8, 16, 32, 64, 1024$）；同时莫顿四进制向单端二进制目标标号的投影 $\Pi_{\mathrm{target}}(W_4(G, P)) = G$ 将每条 $8$ 态原像纤维压入单一目标（其中 $G = 7$ 的原像纤维精确为 $\{42, 43, 46, 47, 58, 59, 62, 63\}$）。我们对核心商环消元、球面重叠衰减与半周期模算术作零浮点手工复核（`手工推导` / `NUM`）：
 
 1. **邦贝利商环消元复核**：在 $\mathbb{Z}[X]/(X^2+1)$ 中，$u = 2+X$ 满足 $u^2 = 3 + 4X$ 与 $u^3 = 6 + 11X + 4(-1) = 2 + 11X$；共轭分支 $v = 2-X$ 满足 $v^3 = 2 - 11X$ 且 $uv = 5$，两分支和 $x = u + v = 4$ 代入得 $4^3 - 15(4) - 4 = 64 - 60 - 4 = 0$（且 $x^3 - 15x - 4 = (x - 4)(x^2 + 4x + 1)$）；
 2. **希尔伯特球面平均重叠衰减复核**：$d = 8$（$3$ 量子比特）时 $\frac{1}{d} = \frac{1}{8} = \varepsilon_{\mathrm{self}}$；$d = 64$（$6$ 量子比特）时 $\frac{1}{d} = \frac{1}{64}$；$d = 2^{64}$ 时 $\frac{1}{d} = \frac{1}{18{,}446{,}744{,}073{,}709{,}551{,}616}$；
@@ -230,7 +162,7 @@ end RFOG.LostTimeAndOriginOfX
 本节严格执行全书四层认识论契约（第 3 款所列外部数理逻辑、代数史、实分析、泛函几何与量子算法文献均未在本书形式化）：
 
 1. **Lean 4 机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-lost-time-omega-axiom-free-anchors] 的 `8` 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，`declarations[<gid>].axioms = []`）与 [@thm-ch38-lost-time-cut-quotient-measure-period-anchors] 的 `14` 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`；其中 [`finite_layer_projection_escape`](lean:D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape) 在完备内积空间 `[CompleteSpace V]` 前提下成立，[`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently) 针对固定线性算子 $T, C$，[`complete_diagonal_separationDeficit_nonempty`](lean:D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty) 在 `[Nonempty Address]` 前提下成立，[`diagonal_prime_observables_cannot_recover_relative_phase`](lean:D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 证明于单量子比特 $2 \times 2$ 矩阵）严格覆盖其各自陈述的射流幂零、查表前瞻失效、对角相位盲区、正交补逃逸、中国剩余双射、凯莱—哈密顿与四元词序分离定理；
-2. **零浮点精确算术与归纳树计数账本（`手工推导` / `NUM`）**：全称结构归纳定理 `dagInlineTree_leafCount`（$\forall k \in \mathbb{N},\; \operatorname{leafCount}(\operatorname{dagInlineTree}\; k) = 2^k$）连同深度 `[1,2,3,4,5,6,10]` 的 `decide` 取值、$\mathbb{Z}[X]/(X^2+1)$ 上的邦贝利三次展开 $u^3,v^3 = 2\pm 11X$ 与分支和 $x = u + v = 4$、莫顿 `8 → 1` 目标标号投影纤维计数、$N = 65$ 上 $3^\tau \bmod 65$ 的 `12` 拍轨道与半周期 `X = 14` GCD 分解均由 `RFOG.LostTimeAndOriginOfX` 及初等算术精确核实；
+2. **零浮点精确算术与归纳树计数账本（`手工推导` / `NUM`）**：全称结构归纳叶数恒等式 $\forall k \in \mathbb{N},\; L(T_k) = 2^k$（含深度 $\{1,2,3,4,5,6,10\}$ 的显式取值）、$\mathbb{Z}[X]/(X^2+1)$ 上的邦贝利三次展开 $u^3,v^3 = 2\pm 11X$ 与分支和 $x = u + v = 4$、莫顿 `8 → 1` 目标标号投影纤维计数，以及 $N = 65$ 上 $3^\tau \bmod 65$ 的 `12` 拍轨道与半周期 $X = 14$ 最大公因子分解均由初等整数算术逐项核实；
 3. **外部经典科学文献归属（文献结果，未在本书形式化）**：相继式演算切规则、子公式性质与消切主定理见 G. Gentzen（1934–1935, *Math. Z.* 39, 176 & 405），一阶消切非初等超指数塔下界见 R. Statman（1979, *Ann. Math. Logic* 15, 225）、V. P. Orevkov（1979, *Zap. Nauchn. Sem. LOMI* 88, 137）与 G. Boolos（1984, *J. Philos. Logic* 13, 373）；卡尔达诺负根号三次方程 $x^3 = 15x + 4$ 借虚单位配对消元见 R. Bombelli（1572, *L'Algebra*）；实数不可数与可数集勒贝格零测度见 G. Cantor（1874, *J. Reine Angew. Math.* 77, 258）、É. Borel（1898）与 H. Lebesgue（1902）；高维球面测度集中见 P. Lévy（1951）与 V. D. Milman（1971, *Funct. Anal. Appl.* 5, 288）；经典启发式亚指数广义数域筛法见 H. W. Lenstra Jr. 等人（1993, *Lecture Notes in Math.* 1554），有界误差量子傅里叶变换多项式时间周期寻找与因式分解算法见 P. W. Shor（1994, *Proc. 35th IEEE FOCS*, 124–134; 1997, *SIAM J. Comput.* 26, 1484）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：将有切证明 `[设 X]`、首一多项式主商环／正交补扩张与四进制时间相位向二进制投影的失忆并读为逆问题复杂性透镜的五元组 $\mathfrak{T}_{X/\mathrm{Base4}}$（[@def-ch38-cut-proof-obstruction-quotient-and-lost-time-model]）属 **`MODEL`** 理论综合（既不宣称经典计算机可多项式模拟量子周期提取，亦不以朴素逐拍寻阶开销充当全体经典分解算法的下界证明）；自动切引理合成复杂度与经典确定性大数分解下界严格保持红色 **`OPEN`**（[@prob-ch38-automated-cut-lemma-synthesis-and-classical-factoring]）。
 :::

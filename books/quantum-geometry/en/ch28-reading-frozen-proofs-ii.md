@@ -37,23 +37,7 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Observer/BornReduction.lean:27`, the frozen kernel proof is:
-
-```lean
-theorem rank_one_pure_state_modulus_square_reduction
-    (P : kappa -> Matrix n n ℂ) (rho : Matrix n n ℂ) (k : kappa)
-    (phi psi : n -> ℂ)
-    (hProjection : P k = Matrix.vecMulVec phi (star phi))
-    (hPureState : rho = Matrix.vecMulVec psi (star psi)) :
-    recordWeight P rho k = ((‖star phi ⬝ᵥ psi‖ ^ 2 : ℝ) : ℂ) := by
-  rw [recordWeight, D5.S3.Quantum.FiniteDimensional.bornProbability, hPureState, hProjection,
-    Matrix.vecMulVec_mul_vecMulVec, Matrix.trace_vecMulVec, dotProduct_smul,
-    dotProduct_comm psi (star phi), Matrix.star_dotProduct, smul_eq_mul]
-  simpa only [RCLike.star_def, Complex.normSq_eq_norm_sq] using
-    (Complex.normSq_eq_conj_mul_self (z := star phi ⬝ᵥ psi)).symm
-```
-
-Tracing the ten rewrites inside `rw [...]` step by step:
+In `D5/S3/Observer/BornReduction.lean:27`, the frozen kernel proof simplifies the left-hand side through a single ten-lemma `rw` chain and closes via `simpa` with the conjugate-product norm-squared identity; tracing those ten rewrites and final folding step by step:
 
 1. `recordWeight` and `bornProbability` unfold the left-hand side to $\Tr(\rho \cdot P_k)$;
 2. `hPureState` and `hProjection` substitute $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$ and $\operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$;

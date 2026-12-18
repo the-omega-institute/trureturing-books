@@ -32,14 +32,7 @@ $$
 :::
 
 ::: proof
-In `D5/S3/QuantumContext/ParallelogramNormLaw.lean:22`, the frozen declaration is proved by a single exact term application:
-
-```lean
-theorem inner_product_norm_parallelogram_law {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] (x y : E) :
-    ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
-  exact parallelogram_law_with_norm ℝ x y
-```
+In `D5/S3/QuantumContext/ParallelogramNormLaw.lean:22`, the frozen declaration is proved directly by a single exact application of `parallelogram_law_with_norm` specialized to $\mathbb{R}$ and the vectors $x, y \in E$.
 
 In the pinned Mathlib's `Mathlib.Analysis.InnerProductSpace.Basic`, `parallelogram_law_with_norm` rewrites squares as products with `sq` and calls `parallelogram_law_with_norm_mul`; the latter rewrites norm products as real parts of self-inner products and applies the inner-product identity `parallelogram_law`. For a manual derivation, one can instead expand $\norm{x + y}^2$ and $\norm{x - y}^2$ via `norm_add_sq_real` and `norm_sub_sq_real` into $\norm{x}^2 \pm 2\langle x, y\rangle_{\mathbb{R}} + \norm{y}^2$ and cancel the opposite inner-product cross terms $\pm 2\langle x, y\rangle_{\mathbb{R}}$. Line 26 of the source file runs `#print axioms inner_product_norm_parallelogram_law` to confirm that no unverified axioms enter. The full proof is checked by the Lean kernel.
 :::

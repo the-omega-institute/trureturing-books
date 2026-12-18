@@ -37,23 +37,7 @@ $$
 :::
 
 ::: proof
-在源码文件 `D5/S3/Observer/BornReduction.lean:27` 中，完整证明脚本为：
-
-```lean
-theorem rank_one_pure_state_modulus_square_reduction
-    (P : kappa -> Matrix n n ℂ) (rho : Matrix n n ℂ) (k : kappa)
-    (phi psi : n -> ℂ)
-    (hProjection : P k = Matrix.vecMulVec phi (star phi))
-    (hPureState : rho = Matrix.vecMulVec psi (star psi)) :
-    recordWeight P rho k = ((‖star phi ⬝ᵥ psi‖ ^ 2 : ℝ) : ℂ) := by
-  rw [recordWeight, D5.S3.Quantum.FiniteDimensional.bornProbability, hPureState, hProjection,
-    Matrix.vecMulVec_mul_vecMulVec, Matrix.trace_vecMulVec, dotProduct_smul,
-    dotProduct_comm psi (star phi), Matrix.star_dotProduct, smul_eq_mul]
-  simpa only [RCLike.star_def, Complex.normSq_eq_norm_sq] using
-    (Complex.normSq_eq_conj_mul_self (z := star phi ⬝ᵥ psi)).symm
-```
-
-让我们逐项追踪 `rw` 链条中的 10 个重写动作：
+在源码文件 `D5/S3/Observer/BornReduction.lean:27` 中，证明先由一条串联 10 个重写引理的 `rw` 链条化简左端，再由 `simpa` 调用共轭乘积模方恒等式收束；让我们逐项追踪这 10 个重写与折叠动作：
 
 1. `recordWeight` 与 `bornProbability` 展开目标左端为 $\Tr(\rho \cdot P_k)$；
 2. `hPureState` 与 `hProjection` 将 $\rho$ 与 $P_k$ 替换为两个秩一外积 $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$ 与 $\operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$；

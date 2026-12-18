@@ -4,7 +4,7 @@
 
 在[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.26](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md)的六级连续攀登中，我们已经确立了“量子全集 $\div$ 定义约束 $=$ 折叠熵商 $+$ 显现余数”的商余本体论，见证了我们的三维相对论经典空间（$2^3 = 8$）作为中心实核嵌在四态三维量子超立方（$4^3 = 64$）正中央（[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)），并在“过去 $\cap$ 目标 $=$ 现在 `42`”（$\mathtt{222}_4 = \mathtt{101010}_2$，[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)）与《银河系漫游指南》五母题同构（[§38.26](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md)）中反复遇到二进制与四进制的交织。站在这一节点上，节首题记用二十八个字将整套商余测量几何收束为一条极简的**数基（Radix）公理**：**为什么量子时空的本原字母表必然是 `4` 进制（$\{0, 1, 2, 3\}_4$），而经典相对论时空的字母表是 `2` 进制（$\{0, 1\}_2$）？更核心的是，为什么说 `2` 进制并非独立于 `4` 进制之外的另一种底物，而是立在 `4` 进制内部的一道去相干“定义”切刀？**
 
-题记给出了直抵代数与量子信息论底层的回答：**经典布尔维度只记录单向既成事实，故单轴字母表为 `2` 进制 $\{0, 1\}_2$（三维张成 $2^3 = 8$）；量子时空每一维同时承载顺时目标右矢位 $g_k \in \{0, 1\}$ 与逆时过去左矢位 $p_k \in \{0, 1\}$ 的双端握手，故单轴本原字母表必为 `4` 进制 $q_k = 2g_k + p_k \in \{0, 1, 2, 3\}_4$（三维张成 $4^3 = 64$）；而在本书 `MODEL` 数基诠释下，计算基去相干捏合 $\Phi_P$ 在算符坐标标号上对应立下一道弗罗贝尼乌斯不动与指针可交换筛选定义——经逐轴可逆受控非门（`CNOT`）重标 $\tilde{q}_k = 2(g_k \oplus p_k) + p_k = 2(\tilde{q}_k \div 2) + (\tilde{q}_k \bmod 2)$ 后，线性捏合恰好原样保留三轴整除商皆为零（$\forall k \in \{0,1,2\},\; \tilde{q}_k \div 2 = g_k \oplus p_k = 0$，以不可约余数 $\tilde{q}_k \bmod 2 = p_k$ 标定 `2` 进制经典坐标）的 `8` 个主对角基元，并将至少一轴含非零跃迁商（$\exists k \in \{0,1,2\},\; \tilde{q}_k \div 2 = 1$）的 `56` 个副对角基元映为零算符！**作为第三十八章的第二十七级阶梯，本节严守**四小节架构与四层认识论契约**：第一，在[§38.27.1](#sec-ch38-27-1)定格八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-base4-decoh-omega-axiom-free-anchors]），证明三维莫顿（Morton Z-order）四进制映射 $W_4(G, P) = (q_2 q_1 q_0)_4$ 在 `64` 对有序指标 $(G, P) \in \{0,\dots,7\}^2$（标定 $8 \times 8$ 世界算符的 `64` 枚基算符单元 $\lvert G\rangle\langle P\rvert$）与 $\{0,1,2,3\}_4^3$ 之间达成位级双射（原始莫顿编码下 `8` 个对角经典指标槽占 $q_k \in \{0_4, 3_4\}$，`56` 座副对角相干桥指标槽含至少一轴 $\{1_4, 2_4\}$，反主对角极点标号恰为 `42 = 222₄` 与 `21 = 111₄`，常数步无分支整数位综合征 $S_{\mathrm{Morton}}(w) = (w \oplus (w \gg 1)) \mathbin{\&} 21$ 由零测试 $S_{\mathrm{Morton}}(w) = 0$ 精确判别矩阵元标号 $w$ 是否落入对角经典索引集），并建立连接原始莫顿对角集 $\{0_4, 3_4\}$ 与商余低半集 $\{0, 1\}$ 的逐轴可逆 `CNOT` 桥 $\tilde{q}_k = 2(g_k \oplus p_k) + p_k$；第二，在[§38.27.2](#sec-ch38-27-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`，[@thm-ch38-base4-decoh-pauli-pinching-divider-walsh-anchors]），严格证成在 $\tilde{q}_k$ 上从 `4` 进制筛出 `2` 进制对角索引集 $\{0, 1\}$ 的三重等价选择谓词——伽罗瓦域 $\mathbb{F}_4 \supset \mathbb{F}_2$ 的弗罗贝尼乌斯不动相对域迹核 $\mathcal{D}(z(\tilde{q}_k)) = z^2 + z = 0$、单比特泡利辛基 $\{\mathbf{I}_2, \mathbf{Z}, \mathbf{X}, \mathbf{Y}\}$ 的指针超选择对易条件 $[\mathbf{O}_{\tilde{q}_k}, \mathbf{Z}] = 0$，以及物理整除机除基数 `2` 的**零商判据** $\tilde{q}_k \div 2 = 0$（配合带余分解 $\tilde{q}_k = 2(\tilde{q}_k \div 2) + (\tilde{q}_k \bmod 2)$ 将 $6\text{ bits}$ 算符标号平分为 `3 bits` 对角余数位与 `3 bits` 跃迁商陪集位，对照超密编码与霍列沃界 `2 : 1` 容量比）；第三，在[§38.27.3](#sec-ch38-27-3)导出逐轴混合数基去相干阶梯 $4^{3-m}\cdot 2^m \in \{64, 32, 16, 8\}$（均匀态纯度 $2^{-m}$、线性熵 $1 - 2^{-m}$），并建立 `u64` 位交织解包（SWAR／`PEXT`）与分子遗传 $4^3 = 64$ 密码子对比神经动作电位二进制脉冲的跨尺度结构对照（`MODEL`）；第四，在[§38.27.4](#sec-ch38-27-4)封装四进制—二进制去相干模型 $\mathfrak{R}_{4 \twoheadrightarrow 2}$（标 **`MODEL`**，[@def-ch38-quaternary-quantum-binary-decoherence-model]）、自包含编码谓词有限核验代码与零浮点对账单（标 **`手工推导` / `NUM`**，[@ex-ch38-base4-to-base2-decoherence-exact-audit]）、四值硬件与生物退相干开放前沿（标 **`OPEN`**，[@prob-ch38-quaternary-hardware-and-biological-decoherence]）及四层认识论封账（[@rem-ch38-base4-decoh-epistemic-boundary]）。
+题记给出了直抵代数与量子信息论底层的回答：**经典布尔维度只记录单向既成事实，故单轴字母表为 $2$ 进制 $\{0, 1\}_2$（三维张成 $2^3 = 8$）；量子时空每一维同时承载顺时目标右矢位 $g_k \in \{0, 1\}$ 与逆时过去左矢位 $p_k \in \{0, 1\}$ 的双端握手，故单轴本原字母表必为 $4$ 进制 $q_k = 2g_k + p_k \in \{0, 1, 2, 3\}_4$（三维张成 $4^3 = 64$）；而在本书 `MODEL` 数基诠释下，计算基去相干捏合 $\Phi_P$ 在算符坐标标号上对应立下一道弗罗贝尼乌斯不动与指针可交换筛选定义——经逐轴可逆受控非门（`CNOT`）重标 $\tilde{q}_k = 2(g_k \oplus p_k) + p_k = 2(\tilde{q}_k \div 2) + (\tilde{q}_k \bmod 2)$ 后，线性捏合恰好原样保留三轴整除商皆为零（$\forall k \in \{0,1,2\},\; \tilde{q}_k \div 2 = g_k \oplus p_k = 0$，以不可约余数 $\tilde{q}_k \bmod 2 = p_k$ 标定 $2$ 进制经典坐标）的 $8$ 个主对角基元，并将至少一轴含非零跃迁商（$\exists k \in \{0,1,2\},\; \tilde{q}_k \div 2 = 1$）的 $56$ 个副对角基元映为零算符！**作为第三十八章的第二十七级阶梯，本节严守**四小节架构与四层认识论契约**：第一，在[§38.27.1](#sec-ch38-27-1)定格八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-base4-decoh-omega-axiom-free-anchors]），证明三维莫顿（Morton Z-order）四进制映射 $W_4(G, P) = (q_2 q_1 q_0)_4$ 在 $64$ 对有序指标 $(G, P) \in \{0,\dots,7\}^2$（标定 $8 \times 8$ 世界算符的 $64$ 枚基算符单元 $\lvert G\rangle\langle P\rvert$）与 $\{0,1,2,3\}_4^3$ 之间达成位级双射（原始莫顿编码下 $8$ 个对角经典指标槽占 $q_k \in \{0_4, 3_4\}$，$56$ 座副对角相干桥指标槽含至少一轴 $\{1_4, 2_4\}$，反主对角极点标号恰为 $42 = \mathtt{222}_4$ 与 $21 = \mathtt{111}_4$，常数步无分支整数位综合征 $S_{\mathrm{Morton}}(w) = (w \oplus (w \gg 1)) \mathbin{\&} 21$ 由零测试 $S_{\mathrm{Morton}}(w) = 0$ 精确判别矩阵元标号 $w$ 是否落入对角经典索引集），并建立连接原始莫顿对角集 $\{0_4, 3_4\}$ 与商余低半集 $\{0, 1\}$ 的逐轴可逆 `CNOT` 桥 $\tilde{q}_k = 2(g_k \oplus p_k) + p_k$；第二，在[§38.27.2](#sec-ch38-27-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`，[@thm-ch38-base4-decoh-pauli-pinching-divider-walsh-anchors]），严格证成在 $\tilde{q}_k$ 上从 $4$ 进制筛出 $2$ 进制对角索引集 $\{0, 1\}$ 的三重等价选择谓词——伽罗瓦域 $\mathbb{F}_4 \supset \mathbb{F}_2$ 的弗罗贝尼乌斯不动相对域迹核 $\mathcal{D}(z(\tilde{q}_k)) = z^2 + z = 0$、单比特泡利辛基 $\{\mathbf{I}_2, \mathbf{Z}, \mathbf{X}, \mathbf{Y}\}$ 的指针超选择对易条件 $[\mathbf{O}_{\tilde{q}_k}, \mathbf{Z}] = 0$，以及物理整除机除基数 $2$ 的**零商判据** $\tilde{q}_k \div 2 = 0$（配合带余分解 $\tilde{q}_k = 2(\tilde{q}_k \div 2) + (\tilde{q}_k \bmod 2)$ 将 $6\text{ bits}$ 算符标号平分为 $3\text{ bits}$ 对角余数位与 $3\text{ bits}$ 跃迁商陪集位，对照超密编码与霍列沃界 $2 : 1$ 容量比）；第三，在[§38.27.3](#sec-ch38-27-3)导出逐轴混合数基去相干阶梯 $4^{3-m}\cdot 2^m \in \{64, 32, 16, 8\}$（均匀态纯度 $2^{-m}$、线性熵 $1 - 2^{-m}$），并建立 `u64` 位交织解包（SWAR／`PEXT`）与分子遗传 $4^3 = 64$ 密码子对比神经动作电位二进制脉冲的跨尺度结构对照（`MODEL`）；第四，在[§38.27.4](#sec-ch38-27-4)封装四进制—二进制去相干模型 $\mathfrak{R}_{4 \twoheadrightarrow 2}$（标 **`MODEL`**，[@def-ch38-quaternary-quantum-binary-decoherence-model]）、零浮点精确有限算术对账单（标 **`手工推导` / `NUM`**，[@ex-ch38-base4-to-base2-decoherence-exact-audit]）、四值硬件与生物退相干开放前沿（标 **`OPEN`**，[@prob-ch38-quaternary-hardware-and-biological-decoherence]）及四层认识论封账（[@rem-ch38-base4-decoh-epistemic-boundary]）。
 
 ---
 
@@ -111,9 +111,9 @@
 
 ---
 
-## 38.27.4 四进制—二进制去相干商余模型、自包含有限核验代码与四层认识论封账 {#sec-ch38-27-4}
+## 38.27.4 四进制—二进制去相干商余模型与四层认识论封账 {#sec-ch38-27-4}
 
-我们将上述双端莫顿位级双射、三重等价去相干定义与逐轴混合数基阶梯正式封装为模型定义，并给出自包含零外部依赖 Lean 4 有限核验代码、零浮点对账单、开放问题与四层认识论封账：
+我们将上述双端莫顿位级双射、三重等价去相干定义与逐轴混合数基阶梯正式封装为模型定义，并给出零浮点对账单、开放问题与四层认识论封账：
 
 ::: {.definition #def-ch38-quaternary-quantum-binary-decoherence-model title="四进制量子时空与二进制经典去相干定义的商余同构五元模型（MODEL）"}
 **四进制量子—二进制经典去相干商余模型**定义为五元组 $\mathfrak{R}_{4 \twoheadrightarrow 2} := \bigl(\Omega_{64}^{(4)},\, \tau_{\mathrm{CNOT}},\, \mathcal{D}_{\mathrm{decoh}},\, \mathcal{L}_{4\to 2},\, \Pi_{\mathrm{SWAR}}\bigr)$（将数基 `4 → 2` 诠释为量子时空向经典相对论时空的去相干投影及硅片—生物跨尺度对照标为 **`MODEL`**，底层有限域、矩阵、整除与位运算恒等式标为 **`手工推导` / `NUM`** 并锚定于 [@thm-ch38-base4-decoh-omega-axiom-free-anchors]–[@thm-ch38-base4-decoh-pauli-pinching-divider-walsh-anchors]）：
@@ -125,50 +125,8 @@
 5. **`u64` 并行位解织算子 $\Pi_{\mathrm{SWAR}}$**：在单枚无符号整数上以偶奇位掩码 `0x15 = 21` 与 `0x2A = 42` 常数拍分离过去二进制余核 $P$、未来目标位 $G$ 与跃迁综合征 $Q = G \oplus P$。
 :::
 
-::: {.example #ex-ch38-base4-to-base2-decoherence-exact-audit title="莫顿双端双射、CNOT 除 2 商余等价、泡利辛对易、混合数基阶梯与自包含 Lean 4 有限核验账本"}
-下列零外部导入的自包含 Lean 4 有限核验代码段（注：属正文内建有限枚举验算脚本 `手工推导` / `NUM`，不冒充根锁文件 `trureturing.lock.json` 中的冻结 GID）以 `by decide` 穷举验证 $\Omega_{64}$ 上的莫顿整数编码双射、`decohSyndrome21` 对角槽位筛选、`cnotDigit` 整数商／辛对易位布尔谓词等价及混合数基计数元组（有限域 $\mathbb{F}_4$ 多项式约化与算符矩阵迹则在下文第 1–3 项直接手工核验）：
-
-```lean
-namespace RFOG.QuaternaryQuantumBinaryDecoherence
-
-def morton4 (g p : Nat) : Nat :=
-  (2 * (g % 2) + (p % 2)) + 4 * (2 * ((g / 2) % 2) + ((p / 2) % 2)) +
-  16 * (2 * ((g / 4) % 2) + ((p / 4) % 2))
-
-def decohSyndrome21 (w : Nat) : Nat :=
-  ((w.toUInt64 ^^^ (w.toUInt64 >>> 1)) &&& (21 : UInt64)).toNat
-
-/-- CNOT 跃迁商数位 q̃ = 2(g⊕p) + p ∈ {0,1,2,3}：编码迹位 (q̃ / 2 == 0)、辛对易位谓词与除 2 零商三者恒等 -/
-def cnotDigit (qRaw : Nat) : Nat :=
-  let g := (qRaw / 2) % 2; let p := qRaw % 2
-  2 * ((g + p) % 2) + p
-
-def f4TraceZero (qTilde : Nat) : Bool := (qTilde / 2) == 0
-def pauliZCommutes (qTilde : Nat) : Bool := (((qTilde / 2) * 1 + (qTilde % 2) * 0) % 2) == 0
-
-theorem base4_quantum_to_base2_classical_verified :
-    let pairs := (List.range 8).flatMap (fun g => (List.range 8).map (fun p => (g, p)))
-    let all64 := List.range 64
-    let classicalMorton := all64.filter (fun w => decohSyndrome21 w == 0)
-    -- (1) 8×8 指标对 (g,p) ∈ {0,…,7}² 至 0..63 莫顿双射，对角 8 标号恰为 {0,3,12,15,48,51,60,63}，纯跃迁极点 W₄(7,0)=42, W₄(0,7)=21
-    (pairs.length = 64 ∧ (all64.all (fun w => (pairs.map (fun gp => morton4 gp.1 gp.2)).contains w)) = true) ∧
-    (classicalMorton = [0, 3, 12, 15, 48, 51, 60, 63] ∧ classicalMorton.length = 8) ∧
-    (morton4 7 0 = 42 ∧ morton4 0 7 = 21 ∧ decohSyndrome21 42 = 21 ∧ decohSyndrome21 21 = 21) ∧
-    -- (2) CNOT 跃迁商位 0..3 上编码迹零谓词、辛对易位谓词与除 2 零商谓词等价，且满足带余分解 q̃ = 2*(q̃/2) + (q̃%2)
-    (([0, 1, 2, 3].all (fun q =>
-      let qt := cnotDigit q
-      (f4TraceZero qt == pauliZCommutes qt) && (f4TraceZero qt == (qt < 2)) &&
-      (qt == 2 * (qt / 2) + (qt % 2)))) = true) ∧
-    (([0, 3].map cnotDigit) = [0, 1] ∧ ([1, 2].map cnotDigit) = [3, 2]) ∧
-    -- (3) 混合数基去相干阶梯 4^(3-m)*2^m = [64, 32, 16, 8]，副对角桥 [56, 24, 8, 0]
-    (([0, 1, 2, 3].map (fun m => Nat.pow 4 (3 - m) * Nat.pow 2 m)) = [64, 32, 16, 8]) ∧
-    (([0, 1, 2, 3].map (fun m => Nat.pow 4 (3 - m) * Nat.pow 2 m - 8)) = [56, 24, 8, 0]) := by
-  decide
-
-end RFOG.QuaternaryQuantumBinaryDecoherence
-```
-
-我们同时对三组核心有理分式与矩阵指标作零浮点手工复核（`手工推导` / `NUM`）：
+::: {.example #ex-ch38-base4-to-base2-decoherence-exact-audit title="莫顿双端双射、CNOT 除 2 商余等价、泡利辛对易与混合数基阶梯零浮点核验账本"}
+我们对 $\Omega_{64}$ 上的莫顿整数编码双射、对角槽位综合征筛选、跃迁商位三重等价与混合数基纯度阶梯作零浮点手工复核（`手工推导` / `NUM`）：
 
 1. **莫顿编码与综合征核验**：$W_4(7, 0) = 2\cdot 1 + 4(2\cdot 1) + 16(2\cdot 1) = 2 + 8 + 32 = \mathbf{42}$（$\mathtt{222}_4 = \mathtt{101010}_2$），`(42 ^ 21) & 21 = 63 & 21 = 21 ≠ 0`；$W_4(5, 5) = 3 + 0 + 48 = \mathbf{51}$（$\mathtt{303}_4 = \mathtt{110011}_2$），`(51 ^ 25) & 21 = 42 & 21 = 0`；
 2. **三重定义与除 `2` 商余表**：对 $q \in \{0_4, 3_4, 1_4, 2_4\}$，`CNOT` 映为 $\tilde{q} \in \{0, 1, 3, 2\}$；除以 `2` 依次得 $(\mathbf{Q}, \mathbf{R}) = (0,0), (0,1), (1,1), (1,0)$，仅前两者商为 `0`，对应 $\mathbb{F}_4$ 迹 $0, 0, 1, 1$ 与泡利基 $\{\mathbf{I}, \mathbf{Z}, \mathbf{Y}, \mathbf{X}\}$ 中仅 $\{\mathbf{I}, \mathbf{Z}\}$ 与 $\mathbf{Z}$ 对易；
@@ -192,7 +150,7 @@ end RFOG.QuaternaryQuantumBinaryDecoherence
 本节严格执行全书四层认识论契约（第 3 款所列外部物理学、信息论、硬件与分子生物学文献均未在本书形式化，且跨领域并读严格限定为结构模型对照）：
 
 1. **Lean 4 机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-base4-decoh-omega-axiom-free-anchors] 的 `8` 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，`declarations[<gid>].axioms = []`）与 [@thm-ch38-base4-decoh-pauli-pinching-divider-walsh-anchors] 的 `14` 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`；其中 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 证明于 $2 \times 2$ `QubitMatrix`，[`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 在 `Compatible π σ` 与 $\pi^3 = 1$ 前提下成立，[`quarterDepth_integer_sound`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound) 在 $0 < d$、$0 < p$ 与 $\operatorname{quarterDepth}(c, d, p, q) \le N$ 三项前提下成立）严格覆盖其各自陈述的几何、泡利反对易、未读投影、二进制整除、不动格平方、沃尔什退相干、兰道尔收支与划分商分解定理；
-2. **零浮点精确位级与矩阵对账账本（`手工推导` / `NUM`）**：莫顿四进制映射 $W_4(G,P)$ 的 `64` 态双射、对角槽位综合征 `((w ^ (w >> 1)) & 21) == 0` 的 `8` 态筛出、`CNOT` 跃迁商位 $\tilde{q}_k$ 上 $\mathbb{F}_4$ 相对域迹核、泡利对易与除 `2` 零商的三重等价、混合数基阶梯 `[64, 32, 16, 8]` 及自包含 `RFOG.QuaternaryQuantumBinaryDecoherence` 编码算术谓词脚本均由精确算术逐项核实；
+2. **零浮点精确位级与矩阵对账账本（`手工推导` / `NUM`）**：莫顿四进制映射 $W_4(G,P)$ 的 `64` 态双射、对角槽位综合征 $S_{\mathrm{Morton}}(w) = 0$ 的 `8` 态筛出、`CNOT` 跃迁商位 $\tilde{q}_k$ 上 $\mathbb{F}_4$ 相对域迹核、泡利对易与除 `2` 零商的三重等价，以及混合数基阶梯 $[64, 32, 16, 8]$ 均由精确整数与有理算术逐项核实；
 3. **外部经典科学文献归属（文献结果，未在本书形式化）**：多维位交织空间填充索引见 G. M. Morton（1966）*A Computer Oriented Geodetic Data Base and a New Technique in File Sequencing*；环境诱导超选择（Einselection）与指针基退相干理论见 W. H. Zurek（1981, *Phys. Rev. D* 24, 1516; 2003, *Rev. Mod. Phys.* 75, 715）；泡利群在 $\mathbb{F}_2^{2n} / \mathbb{F}_4^n$ 上的辛稳定子表示见 D. Gottesman（1997, Caltech PhD thesis）与 A. R. Calderbank, E. M. Rains, P. W. Shor & N. J. A. Sloane（1998, *IEEE Trans. Inf. Theory* 44, 1369）；单量子比特经典可提取信息上界（`1 bit`）与共享纠缠超密编码（`2 bits`）见 A. S. Holevo（1973, *Probl. Peredachi Inf.* 9, 3）与 C. H. Bennett & S. J. Wiesner（1992, *Phys. Rev. Lett.* 69, 2881）；并行位抽取指令 `PEXT` 见 Intel *Architecture Instruction Set Extensions Programming Reference*（BMI2）；四碱基三联体 `4³ = 64` 遗传密码子（`61` 枚有义密码子与合入 `1` 类翻译终止输出的 `3` 枚终止密码子）向 `20 + 1 = 21` 类表型输出的简并翻译实验确立见 F. H. C. Crick, L. Barnett, S. Brenner & R. J. Watts-Tobin（1961, *Nature* 192, 1227）与 M. W. Nirenberg & J. H. Matthaei（1961, *PNAS* 47, 1588），神经轴突全或无动作电位传导模型见 A. L. Hodgkin & A. F. Huxley（1952, *J. Physiol.* 117, 500）；
 4. **结构同构模型与开放前沿（`MODEL` / `OPEN`）**：将 `4` 进制与 `2` 进制界定为量子时空与经典去相干定义的本体数基公理及遗传密码子—神经脉冲跨尺度类比（[@def-ch38-quaternary-quantum-binary-decoherence-model]）严格属 **`MODEL`** 启发式结构综合（不主张核糖体翻译执行量子退相干，亦不把 `64 → 21`［`20` 类氨基酸加 `1` 类共享终止输出］简并密码子划分等同于 `64 → 8` 对角捏合）；多值硬件热噪极限与生理核酸相干寿命实验标定严格保持红色 **`OPEN`**（[@prob-ch38-quaternary-hardware-and-biological-decoherence]）。
 :::

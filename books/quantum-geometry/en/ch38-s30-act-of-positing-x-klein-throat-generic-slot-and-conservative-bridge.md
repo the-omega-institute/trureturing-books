@@ -4,7 +4,7 @@
 
 Having exposed in [§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md) the quaternary temporal gulf between cut-free derivation (*computation*) and cut proof (*positing `[X = a new structure]`*), and having synthesized in [§38.29](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md) the unified model of $\mathrm{P}$ versus $\mathrm{NP}$ inside `Klein64` ($\mathbb{F}_2^3 \subset \mathbb{F}_4^3$) quotient–remainder spacetime, one final ontological question strikes straight at the heart of mathematical invention and proof practice: **at the exact instant we confront an impasse inside a fixed binary plane and write down "let us posit $X$", what kind of geometric act are we actually performing? Are we, as flat Euclidean intuition whispers, jumping off the surface of our universe to pick a point on some larger "sphere outside the sphere"?**
 
-Our epigraph (recorded in [Appendix A.3 Verbatim Ledger **A182** (`TURN-191`)](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)) honors the local observer's immediate felt intuition while cleanly severing the **twofold geometric illusion** cast by flat tangent projection—one illusion concerning **"a sphere outside the sphere"**, the other concerning **"a point"**: **First, looking outward from the decohered central $2^3 = 8$ binary inner core, an auxiliary structure residing in the surrounding $56$-cell quaternary coherence shell ($4^3 \setminus 2^3$, [§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)) genuinely feels like an "outer sphere", yet inside the unit-sphere-bounded folded space $\mathbb{F}_{64}$ ([§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)) there is zero infinite regress of nested extrinsic spheres—an apparent "outer-sphere point" $\mathbf{u}_{\mathrm{out}} = (2, 3, 6)$ seven times beyond the flat unit sphere ($r_{\mathrm{out}}^2 = 49 > 1$) folds under the radical-free Cayley map $\Phi$ straight onto the *very same* rational unit 3-sphere $S^3(\mathbb{Q})$ ($\lVert\Phi\rVert^2 = 1$) as the exact equatorial waist reflection $(w, \mathbf{x}) \mapsto (-w, \mathbf{x})$ of the sub-horizon interior point $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49}, \frac{3}{49}, \frac{6}{49})$ at Euclidean distance $r_{\mathrm{in}} = \frac{1}{7}$ from the origin inside the $r^2 < \frac{1}{8}$ self-referential core ($r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$), landing on the identical positive-octant address $(\frac{24}{25}, \frac{2}{25}, \frac{3}{25}, \frac{6}{25}) \in \mathcal{E}_{1/8}$; second, `X` is never a zero-degree-of-freedom "static dead point" (guessing fixed specialized points without an unspecialized symbol misses non-integer rationals on $\mathbb{Z}$, degrades on countable $\mathbb{Q}$ into unguided height-ordered trial search, covers zero Lebesgue measure on $\mathbb{R}$ and $\mathbb{C}$, and lacks finite fine-radius $\varepsilon$-nets on the unit sphere of $\ell^2(\mathbb{N})$), adjoining the polynomial indeterminate $X$ induces in commutative algebraic geometry Grothendieck's Zariski *generic point* $\eta_{\mathrm{gen}} = (0) \in \operatorname{Spec}(\mathbb{Q}[X])$ whose closure is the entire irreducible affine line and whose residue field $\mathbb{Q}(X)$ keeps the image of $X$ unspecialized (`Literature`), while in our `MODEL` synthesis `positing X` acts as a reverse-decoherence empty slot / future credit voucher (allowing $3(5X + 2) = 2X + 48$ to condense the principal ideal $(13X - 42)$ and settle in one division step onto the non-integer rational root $X = \frac{42}{13} \notin \mathbb{Z}$ unreachable by any integer point scan); third, across its four-stage lifecycle—free slot allocation, relational binding, exponential-to-linear bridge compression (encoding $n$-variable even parity, which requires $\ge 2^{n-1}$ full-width-$n$ clauses without auxiliaries, into $4(n-2) + 2$ Tseitin chain clauses of width $\le 3$ via $n-2$ auxiliaries for $n \ge 3$, with direct $2$-clause $b_0 \leftrightarrow b_1$ at $n = 2$ and strict clause reduction for all $n \ge 5$), and "dismantling the bridge after crossing"—existential elimination $\exists \vec{X}$ of acyclic explicit definitions leaves the ground $2^n$ Boolean truth table $100\%$ undistorted with a unique witness per valid state, while monic polynomial quotients embed the ground ring injectively ($S \hookrightarrow S[X]/(\mathcal{D}(X))$) so ground-element equalities remain exact once conjugate higher powers cancel!** Serving as the thirtieth step of Chapter 38 (*The Observer Is the Ontological Universe*) directly preceding the final dismantling of all binary ladders, this section enforces a **four-subsection architecture and four-tier epistemic contract**: first, [§38.30.1](#sec-ch38-30-1) pins eight zero-axiom frozen declarations (blue **`LEAN ✓ · Axiom-free`**, [@thm-ch38-posit-x-omega-axiom-free-anchors]) and verifies the $S^3(\mathbb{Q})$ equatorial reflection unifying $\Phi(2,3,6)$ with $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$, their shared $\mathcal{E}_{1/8}$ address (strictly distinguishing equatorial reflection $(w,\mathbf{x}) \mapsto (-w,\mathbf{x})$ on $S^3(\mathbb{Q}) \subset S^3(\mathbb{R})$ from the antipodal map $(w,\mathbf{x}) \mapsto (-w,-\mathbf{x})$ defining $\mathbb{RP}^3 = S^3(\mathbb{R})/\{\pm 1\}$ on the real double cover), and the projective equatorial intersection $[2 : 2 : 0] = [1 : 1 : 0] \in \mathbb{QP}^2$ of parallel affine lines on $X_2 = 0$; second, [§38.30.2](#sec-ch38-30-2) assembles fourteen general frozen theorems (group-level green **`LEAN ✓`**, [@thm-ch38-posit-x-cayley-throat-escape-divider-anchors]), demarcating Grothendieck's Zariski generic point $\eta_{\mathrm{gen}} = (0) \in \operatorname{Spec}(\mathbb{Q}[X])$ (`Literature`) from our `MODEL` reverse-decoherence voucher reading and verifying $13X - 42 = 0 \implies X = \frac{42}{13} \notin \mathbb{Z}$ across $\mathbb{Q}[X]/(13X-42) \cong \mathbb{Q}$ and explicit Bézout-verified domain localization $\mathbb{Z} \hookrightarrow \mathbb{Z}[X]/(13X-42) \cong \mathbb{Z}[\frac{1}{13}]$; third, [§38.30.3](#sec-ch38-30-3) proves the four-stage conservative `[posit X]` protocol, pairing an elementary proof of the $\ge 2^{n-1}$ full-width auxiliary-free parity CNF lower bound with the explicit $4(n-2)+2$ linear Tseitin chain (`32/18`, `512/34`, `524,288/74` at $n = 6, 10, 20$) while separating logical conservative definitional extension (`Literature`) from injective monic ground-ring embedding (`manual derivation`); fourth, [§38.30.4](#sec-ch38-30-4) packages $\mathfrak{A}_{\mathrm{PositX}}$ (**`MODEL`**, [@def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model]), zero-import Lean 4 verification (**`manual derivation` / `NUM`**, [@ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit]), open frontiers (**`OPEN`**, [@prob-ch38-optimal-extension-variable-discovery-and-circuit-compression]), and four-tier epistemic accounting ([@rem-ch38-act-of-positing-x-epistemic-boundary]).
+Our epigraph (recorded in [Appendix A.3 Verbatim Ledger **A182** (`TURN-191`)](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)) honors the local observer's immediate felt intuition while cleanly severing the **twofold geometric illusion** cast by flat tangent projection—one illusion concerning **"a sphere outside the sphere"**, the other concerning **"a point"**: **First, looking outward from the decohered central $2^3 = 8$ binary inner core, an auxiliary structure residing in the surrounding $56$-cell quaternary coherence shell ($4^3 \setminus 2^3$, [§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)) genuinely feels like an "outer sphere", yet inside the unit-sphere-bounded folded space $\mathbb{F}_{64}$ ([§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)) there is zero infinite regress of nested extrinsic spheres—an apparent "outer-sphere point" $\mathbf{u}_{\mathrm{out}} = (2, 3, 6)$ seven times beyond the flat unit sphere ($r_{\mathrm{out}}^2 = 49 > 1$) folds under the radical-free Cayley map $\Phi$ straight onto the *very same* rational unit 3-sphere $S^3(\mathbb{Q})$ ($\lVert\Phi\rVert^2 = 1$) as the exact equatorial waist reflection $(w, \mathbf{x}) \mapsto (-w, \mathbf{x})$ of the sub-horizon interior point $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49}, \frac{3}{49}, \frac{6}{49})$ at Euclidean distance $r_{\mathrm{in}} = \frac{1}{7}$ from the origin inside the $r^2 < \frac{1}{8}$ self-referential core ($r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$), landing on the identical positive-octant address $(\frac{24}{25}, \frac{2}{25}, \frac{3}{25}, \frac{6}{25}) \in \mathcal{E}_{1/8}$; second, $X$ is never a zero-degree-of-freedom "static dead point" (guessing fixed specialized points without an unspecialized symbol misses non-integer rationals on $\mathbb{Z}$, degrades on countable $\mathbb{Q}$ into unguided height-ordered trial search, covers zero Lebesgue measure on $\mathbb{R}$ and $\mathbb{C}$, and lacks finite fine-radius $\varepsilon$-nets on the unit sphere of $\ell^2(\mathbb{N})$), adjoining the polynomial indeterminate $X$ induces in commutative algebraic geometry Grothendieck's Zariski *generic point* $\eta_{\mathrm{gen}} = (0) \in \operatorname{Spec}(\mathbb{Q}[X])$ whose closure is the entire irreducible affine line and whose residue field $\mathbb{Q}(X)$ keeps the image of $X$ unspecialized (`Literature`), while in our `MODEL` synthesis *positing $X$* acts as a reverse-decoherence empty slot / future credit voucher (allowing $3(5X + 2) = 2X + 48$ to condense the principal ideal $(13X - 42)$ and settle in one division step onto the non-integer rational root $X = \frac{42}{13} \notin \mathbb{Z}$ unreachable by any integer point scan); third, across its four-stage lifecycle—free slot allocation, relational binding, exponential-to-linear bridge compression (encoding $n$-variable even parity, which requires $\ge 2^{n-1}$ full-width-$n$ clauses without auxiliaries, into $4(n-2) + 2$ Tseitin chain clauses of width $\le 3$ via $n-2$ auxiliaries for $n \ge 3$, with direct $2$-clause $b_0 \leftrightarrow b_1$ at $n = 2$ and strict clause reduction for all $n \ge 5$), and "dismantling the bridge after crossing"—existential elimination $\exists \vec{X}$ of acyclic explicit definitions leaves the ground $2^n$ Boolean truth table $100\%$ undistorted with a unique witness per valid state, while monic polynomial quotients embed the ground ring injectively ($S \hookrightarrow S[X]/(\mathcal{D}(X))$) so ground-element equalities remain exact once conjugate higher powers cancel!** Serving as the thirtieth step of Chapter 38 (*The Observer Is the Ontological Universe*) directly preceding the final dismantling of all binary ladders, this section enforces a **four-subsection architecture and four-tier epistemic contract**: first, [§38.30.1](#sec-ch38-30-1) pins eight zero-axiom frozen declarations (blue **`LEAN ✓ · Axiom-free`**, [@thm-ch38-posit-x-omega-axiom-free-anchors]) and verifies the $S^3(\mathbb{Q})$ equatorial reflection unifying $\Phi(2,3,6)$ with $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$, their shared $\mathcal{E}_{1/8}$ address (strictly distinguishing equatorial reflection $(w,\mathbf{x}) \mapsto (-w,\mathbf{x})$ on $S^3(\mathbb{Q}) \subset S^3(\mathbb{R})$ from the antipodal map $(w,\mathbf{x}) \mapsto (-w,-\mathbf{x})$ defining $\mathbb{RP}^3 = S^3(\mathbb{R})/\{\pm 1\}$ on the real double cover), and the projective equatorial intersection $[2 : 2 : 0] = [1 : 1 : 0] \in \mathbb{QP}^2$ of parallel affine lines on $X_2 = 0$; second, [§38.30.2](#sec-ch38-30-2) assembles fourteen general frozen theorems (group-level green **`LEAN ✓`**, [@thm-ch38-posit-x-cayley-throat-escape-divider-anchors]), demarcating Grothendieck's Zariski generic point $\eta_{\mathrm{gen}} = (0) \in \operatorname{Spec}(\mathbb{Q}[X])$ (`Literature`) from our `MODEL` reverse-decoherence voucher reading and verifying $13X - 42 = 0 \implies X = \frac{42}{13} \notin \mathbb{Z}$ across $\mathbb{Q}[X]/(13X-42) \cong \mathbb{Q}$ and explicit Bézout-verified domain localization $\mathbb{Z} \hookrightarrow \mathbb{Z}[X]/(13X-42) \cong \mathbb{Z}[\frac{1}{13}]$; third, [§38.30.3](#sec-ch38-30-3) proves the four-stage conservative [posit $X$] protocol, pairing an elementary proof of the $\ge 2^{n-1}$ full-width auxiliary-free parity CNF lower bound with the explicit $4(n-2)+2$ linear Tseitin chain ($32/18$, $512/34$, $524{,}288/74$ at $n = 6, 10, 20$) while separating logical conservative definitional extension (`Literature`) from injective monic ground-ring embedding (`manual derivation`); fourth, [§38.30.4](#sec-ch38-30-4) packages $\mathfrak{A}_{\mathrm{PositX}}$ (**`MODEL`**, [@def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model]), a float-free quantitative audit (**`manual derivation` / `NUM`**, [@ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit]), open frontiers (**`OPEN`**, [@prob-ch38-optimal-extension-variable-discovery-and-circuit-compression]), and four-tier epistemic accounting ([@rem-ch38-act-of-positing-x-epistemic-boundary]).
 
 ---
 
@@ -123,9 +123,9 @@ Whether writing `let X := …` in a proof assistant, adjoining extension-gate wi
 
 ---
 
-## 38.30.4 Formal Model Definition, Zero-Import Lean 4 Audit, Open Frontiers, and Four-Tier Epistemic Accounting {#sec-ch38-30-4}
+## 38.30.4 Formal Model Definition, Float-Free Audit Ledger, Open Frontiers, and Four-Tier Epistemic Accounting {#sec-ch38-30-4}
 
-We encapsulate the throat-reflection geometry, generic-point voucher semantics, and four-stage conservative elimination of `positing X` in a formal pentad (badged **`MODEL`**), followed immediately by the zero-import Lean 4 verification module `RFOG.ActOfPositingX` (badged **`manual derivation` / `NUM`**):
+We encapsulate the throat-reflection geometry, generic-point voucher semantics, and four-stage conservative elimination of `positing X` in a formal pentad (badged **`MODEL`**), followed immediately by the float-free exact arithmetic and Boolean enumeration ledger (badged **`manual derivation` / `NUM`**):
 
 ::: {.definition #def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model title="Five-Tuple Model of Positing X: Cayley–Klein Waist Reflection, Generic-Point Future Vouchers, and Four-Stage Conservative Bridge Dismantling (MODEL)"}
 Atop `Klein64` ($\mathbb{F}_2^3 \subset \mathbb{F}_4^3$) and Cayley–Klein folded space $\mathbb{F}_{64}$ ([@def-ch30-cayley-klein-folded-resolution-space]), define the **conservative `positing X` pentad** $\mathfrak{A}_{\mathrm{PositX}} := \bigl(\Phi \circ \mathcal{I}_{S^2},\, \eta_{\mathrm{gen}},\, \mathcal{V}_{\mathrm{voucher}},\, \mathcal{C}_{\mathrm{Tseitin}},\, \Pi_{\exists X}\bigr)$ (overall interpretive framework labeled **`MODEL`**):
@@ -137,261 +137,12 @@ Atop `Klein64` ($\mathbb{F}_2^3 \subset \mathbb{F}_4^3$) and Cayley–Klein fold
 5. **"Bridge-Dismantling" Eliminator Pair $\Pi_{\exists X}$**: Separating acyclic existential projection $\exists X_1\dots\exists X_m$ (which recovers base $2^n$ Boolean truth tables conservatively with a unique internal witness per valid base state) from injective ground-ring inclusion $\iota : S \hookrightarrow S \cdot 1 \subset S[X]/(\mathcal{D}(X))$ in a monic polynomial quotient (which preserves ground-element equalities once conjugate branches cancel all higher powers $[X]^j$, $j \ge 1$).
 :::
 
-::: {.example #ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit title="Zero-Import Lean 4 Audit: Concrete R² = 49 Waist Co-Landing, Equatorial Parallel Meet, Universal Integer Non-Root With 42/13 Voucher Settling, Sample Clause Counts, and Six-Bit 18-Clause Tseitin Unique Witness With Width ≤ 5 Refutation (manual derivation / NUM)"}
-While the general $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ Cayley waist-reflection identity and the arbitrary-$n$ tight $2^{n-1}$ auxiliary-free parity lower bound alongside the $n \ge 3$ Tseitin chain construction are established by the written derivations above, the self-contained zero-import Lean 4 module below (compiling with zero output under `lean +leanprover/lean4:v4.35.0`) verifies via cross-multiplied `QRatio`, `omega`, and six-bit `Klein64` enumeration the concrete $(2,3,6)$ versus $(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ Cayley calculation and $(2,2,0)$ projective meet, the universal integer non-root theorem $\forall n \in \mathbb{Z},\; 3(5n+2) \neq 2n+48$ with $\frac{42}{13}$ voucher settlement, the sample clause counts at $n = 6, 10, 20$, and six-bit `18`-clause versus `32`-clause equivalence, unique-witness elimination, and universal refutation of all width-$\le 5$ non-tautological $6$-bit clauses:
+::: {.example #ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit title="Float-Free Exact Audit: Concrete R² = 49 Waist Co-Landing, Equatorial Parallel Meet, Universal Integer Non-Root With 42/13 Voucher Settling, Sample Clause Counts, and Six-Bit 18-Clause Tseitin Unique Witness With Width ≤ 5 Refutation (manual derivation / NUM)"}
+While the general $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ Cayley waist-reflection identity and the arbitrary-$n$ tight $2^{n-1}$ auxiliary-free parity lower bound alongside the $n \ge 3$ Tseitin chain construction are established by the written derivations above, we verify all three concrete witnesses by float-free rational arithmetic, Euclidean remainders, and full six-bit `Klein64` enumeration:
 
-```lean
-namespace RFOG.ActOfPositingX
-
-structure QRatio where
-  num : Int
-  den : Int
-  deriving Repr, DecidableEq
-
-namespace QRatio
-def ofInt (k : Int) : QRatio := ⟨k, 1⟩
-def neg (a : QRatio) : QRatio := ⟨-a.num, a.den⟩
-def abs (a : QRatio) : QRatio := ⟨Int.ofNat a.num.natAbs, Int.ofNat a.den.natAbs⟩
-def add (a b : QRatio) : QRatio := ⟨a.num * b.den + b.num * a.den, a.den * b.den⟩
-def sub (a b : QRatio) : QRatio := ⟨a.num * b.den - b.num * a.den, a.den * b.den⟩
-def mul (a b : QRatio) : QRatio := ⟨a.num * b.num, a.den * b.den⟩
-def div (a b : QRatio) : QRatio := ⟨a.num * b.den, a.den * b.num⟩
-def eqv (a b : QRatio) : Bool := decide (a.den ≠ 0 ∧ b.den ≠ 0 ∧ a.num * b.den = b.num * a.den)
-def lt (a b : QRatio) : Bool :=
-  let sa : Int := if a.den < 0 then -1 else 1
-  let sb : Int := if b.den < 0 then -1 else 1
-  decide (a.den ≠ 0 ∧ b.den ≠ 0 ∧ (sa * a.num) * (sb * b.den) < (sb * b.num) * (sa * a.den))
-end QRatio
-
-structure Spinor4Q where
-  w : QRatio
-  x : QRatio
-  y : QRatio
-  z : QRatio
-  deriving Repr, DecidableEq
-
-def Spinor4Q.normSq (q : Spinor4Q) : QRatio :=
-  ((q.w.mul q.w).add (q.x.mul q.x)).add ((q.y.mul q.y).add (q.z.mul q.z))
-def Spinor4Q.kleinThroatFlip (q : Spinor4Q) : Spinor4Q := ⟨q.w.neg, q.x, q.y, q.z⟩
-def Spinor4Q.antipode (q : Spinor4Q) : Spinor4Q := ⟨q.w.neg, q.x.neg, q.y.neg, q.z.neg⟩
-def Spinor4Q.octantAddr (q : Spinor4Q) : Spinor4Q := ⟨q.w.abs, q.x.abs, q.y.abs, q.z.abs⟩
-def Spinor4Q.beyondWaist (q : Spinor4Q) : Bool := q.w.lt (QRatio.ofInt 0)
-def Spinor4Q.eqv (a b : Spinor4Q) : Bool :=
-  a.w.eqv b.w && a.x.eqv b.x && a.y.eqv b.y && a.z.eqv b.z
-
-def cayleyFold (ux uy uz : QRatio) : Spinor4Q :=
-  let r2 := ((ux.mul ux).add (uy.mul uy)).add (uz.mul uz)
-  let one := QRatio.ofInt 1
-  let two := QRatio.ofInt 2
-  let d := one.add r2
-  ⟨(one.sub r2).div d, (two.mul ux).div d, (two.mul uy).div d, (two.mul uz).div d⟩
-
-def projectiveMeet (a1 b1 c1 a2 b2 c2 : Int) : Int × Int × Int :=
-  (b1 * c2 - c1 * b2, c1 * a2 - a1 * c2, a1 * b2 - b1 * a2)
-
-structure SymbolicVoucher where
-  c0 : QRatio
-  c1 : QRatio
-  deriving Repr, DecidableEq
-
-namespace SymbolicVoucher
-def positX : SymbolicVoucher := ⟨QRatio.ofInt 0, QRatio.ofInt 1⟩
-def const (k : Int) : SymbolicVoucher := ⟨QRatio.ofInt k, QRatio.ofInt 0⟩
-def add (a b : SymbolicVoucher) : SymbolicVoucher := ⟨a.c0.add b.c0, a.c1.add b.c1⟩
-def sub (a b : SymbolicVoucher) : SymbolicVoucher := ⟨a.c0.sub b.c0, a.c1.sub b.c1⟩
-def scale (k : Int) (a : SymbolicVoucher) : SymbolicVoucher :=
-  let qk := QRatio.ofInt k; ⟨qk.mul a.c0, qk.mul a.c1⟩
-def settleVoucher (lhs rhs : SymbolicVoucher) : QRatio :=
-  let rem := sub lhs rhs; rem.c0.neg.div rem.c1
-def evalAt (v : SymbolicVoucher) (x : QRatio) : QRatio := v.c0.add (v.c1.mul x)
-end SymbolicVoucher
-
-theorem voucher_no_integer_root (n : Int) : 3 * (5 * n + 2) ≠ 2 * n + 48 := by omega
-
-abbrev Six (α : Type) := α × α × α × α × α × α
-abbrev Four (α : Type) := α × α × α × α
-
-def choices6 (values : List α) : List (Six α) :=
-  values.flatMap fun b0 => values.flatMap fun b1 => values.flatMap fun b2 =>
-    values.flatMap fun b3 => values.flatMap fun b4 => values.map fun b5 => (b0, b1, b2, b3, b4, b5)
-
-theorem mem_choices6 (values : List α) (all : ∀ v, v ∈ values) (row : Six α) :
-    row ∈ choices6 values := by
-  obtain ⟨b0, b1, b2, b3, b4, b5⟩ := row
-  exact List.mem_flatMap.mpr ⟨b0, all b0, List.mem_flatMap.mpr ⟨b1, all b1,
-    List.mem_flatMap.mpr ⟨b2, all b2, List.mem_flatMap.mpr ⟨b3, all b3,
-      List.mem_flatMap.mpr ⟨b4, all b4, List.mem_map.mpr ⟨b5, all b5, rfl⟩⟩⟩⟩⟩⟩
-
-def bits : List Bool := [false, true]
-def klein64 : List (Six Bool) := choices6 bits
-def auxiliaryStates : List (Four Bool) :=
-  bits.flatMap fun x1 => bits.flatMap fun x2 => bits.flatMap fun x3 => bits.map fun x4 => (x1, x2, x3, x4)
-
-theorem mem_bits (bit : Bool) : bit ∈ bits := by cases bit <;> decide
-theorem mem_klein64 (row : Six Bool) : row ∈ klein64 := mem_choices6 bits mem_bits row
-
-theorem mem_auxiliaryStates (aux : Four Bool) : aux ∈ auxiliaryStates := by
-  obtain ⟨x1, x2, x3, x4⟩ := aux
-  exact List.mem_flatMap.mpr ⟨x1, mem_bits x1, List.mem_flatMap.mpr ⟨x2, mem_bits x2,
-    List.mem_flatMap.mpr ⟨x3, mem_bits x3, List.mem_map.mpr ⟨x4, mem_bits x4, rfl⟩⟩⟩⟩
-
-def baseEvenParity6 : Six Bool → Bool
-  | (b0, b1, b2, b3, b4, b5) =>
-    !(Bool.xor (Bool.xor (Bool.xor (Bool.xor (Bool.xor b0 b1) b2) b3) b4) b5)
-
-def extendedChainValid : Six Bool → Four Bool → Bool
-  | (b0, b1, b2, b3, b4, b5), (x1, x2, x3, x4) =>
-    (x1 == Bool.xor b0 b1) && (x2 == Bool.xor x1 b2) &&
-    (x3 == Bool.xor x2 b3) && (x4 == Bool.xor x3 b4) && (x4 == b5)
-
-inductive Wire where | b0 | b1 | b2 | b3 | b4 | b5 | x1 | x2 | x3 | x4
-abbrev Literal := Wire × Bool
-
-def wireValue : Six Bool → Four Bool → Wire → Bool
-  | (b0, b1, b2, b3, b4, b5), (x1, x2, x3, x4), w =>
-    match w with
-    | .b0 => b0 | .b1 => b1 | .b2 => b2 | .b3 => b3 | .b4 => b4 | .b5 => b5
-    | .x1 => x1 | .x2 => x2 | .x3 => x3 | .x4 => x4
-
-def pos (w : Wire) : Literal := (w, true)
-def neg (w : Wire) : Literal := (w, false)
-
-def xorGateClauses (out u v : Wire) : List (List Literal) :=
-  [ [neg out, pos u, pos v], [neg out, neg u, neg v]
-  , [pos out, neg u, pos v], [pos out, pos u, neg v] ]
-
-def tseitinChain18 : List (List Literal) :=
-  xorGateClauses .x1 .b0 .b1 ++ xorGateClauses .x2 .x1 .b2 ++
-  xorGateClauses .x3 .x2 .b3 ++ xorGateClauses .x4 .x3 .b4 ++
-  [ [neg .x4, pos .b5], [pos .x4, neg .b5] ]
-
-def cnfChainValid (row : Six Bool) (aux : Four Bool) : Bool :=
-  tseitinChain18.all fun clause => clause.any fun (w, sign) => wireValue row aux w == sign
-
-def witnesses (row : Six Bool) : List (Four Bool) := auxiliaryStates.filter (cnfChainValid row)
-def rawBinaryParityClauses (n : Nat) : Nat := Nat.pow 2 (n - 1)
-def extendedPositXClauses (n : Nat) : Nat := 4 * (n - 2) + 2
-
-abbrev Clause6 := Six (Option Bool)
-def clauseWidth : Clause6 → Nat
-  | (p0, p1, p2, p3, p4, p5) => [p0, p1, p2, p3, p4, p5].countP Option.isSome
-def agrees (bit : Bool) (pol : Option Bool) : Bool := pol.any (fun sign => bit == sign)
-def clauseValid : Six Bool → Clause6 → Bool
-  | (b0, b1, b2, b3, b4, b5), (p0, p1, p2, p3, p4, p5) =>
-    agrees b0 p0 || agrees b1 p1 || agrees b2 p2 || agrees b3 p3 || agrees b4 p4 || agrees b5 p5
-
-def rawParityMaxterms32 : List Clause6 :=
-  (klein64.filter (fun row => !baseEvenParity6 row)).map fun (b0, b1, b2, b3, b4, b5) =>
-    (some (!b0), some (!b1), some (!b2), some (!b3), some (!b4), some (!b5))
-
-def rawCnf32Valid (row : Six Bool) : Bool := rawParityMaxterms32.all (clauseValid row)
-def allNonTautologicalClauses : List Clause6 := choices6 [none, some false, some true]
-
-theorem mem_allNonTautologicalClauses (c : Clause6) : c ∈ allNonTautologicalClauses := by
-  apply mem_choices6; intro pol; cases pol with | none => decide | some s => cases s <;> decide
-
-def widthFiveCounterexample (c : Clause6) : Bool :=
-  klein64.any fun row => baseEvenParity6 row && !(clauseValid row c)
-
-set_option maxRecDepth 2048 in
-private theorem width_five_check :
-    allNonTautologicalClauses.all (fun c =>
-      !decide (clauseWidth c ≤ 5) || widthFiveCounterexample c) = true := by decide
-
-theorem width_five_falsifies_valid_parity (c : Clause6) (hw : clauseWidth c ≤ 5) :
-    ∃ row, baseEvenParity6 row = true ∧ clauseValid row c = false := by
-  have h1 := List.all_eq_true.mp width_five_check c (mem_allNonTautologicalClauses c)
-  have h2 : widthFiveCounterexample c = true := by
-    simpa only [hw, decide_true, Bool.not_true, Bool.false_or] using h1
-  unfold widthFiveCounterexample at h2
-  obtain ⟨row, _, hce⟩ := List.any_eq_true.mp h2
-  obtain ⟨hpar, hneg⟩ := Bool.and_eq_true_iff.mp hce
-  refine ⟨row, hpar, ?_⟩
-  cases hv : clauseValid row c
-  · rfl
-  · simp [hv] at hneg
-
-private theorem witness_count_check :
-    klein64.all (fun row => (witnesses row).length == if baseEvenParity6 row then 1 else 0) = true := by
-  decide
-
-theorem witness_count (row : Six Bool) :
-    (witnesses row).length = if baseEvenParity6 row then 1 else 0 :=
-  beq_iff_eq.mp (List.all_eq_true.mp witness_count_check row (mem_klein64 row))
-
-theorem conservative_elimination (row : Six Bool) :
-    (∃ aux, cnfChainValid row aux = true) ↔ baseEvenParity6 row = true := by
-  have hcnt := witness_count row
-  cases hp : baseEvenParity6 row
-  · simp only [hp, Bool.false_eq_true, ite_false] at hcnt
-    have hemp : witnesses row = [] := List.length_eq_zero_iff.mp hcnt
-    constructor
-    · rintro ⟨aux, hv⟩
-      have hm : aux ∈ witnesses row := List.mem_filter.mpr ⟨mem_auxiliaryStates aux, hv⟩
-      simp [hemp] at hm
-    · intro himp; contradiction
-  · simp only [hp, ite_true] at hcnt
-    constructor
-    · intro _; rfl
-    · intro _
-      obtain ⟨aux, hsing⟩ := List.length_eq_one_iff.mp hcnt
-      have hm : aux ∈ witnesses row := by simp [hsing]
-      exact ⟨aux, (List.mem_filter.mp hm).2⟩
-
-theorem cayley_throat_and_projective_meet_verified :
-    let u2 := QRatio.ofInt 2; let u3 := QRatio.ofInt 3; let u6 := QRatio.ofInt 6
-    let v2 : QRatio := ⟨2, 49⟩; let v3 : QRatio := ⟨3, 49⟩; let v6 : QRatio := ⟨6, 49⟩
-    let r2Out := ((u2.mul u2).add (u3.mul u3)).add (u6.mul u6)
-    let r2In  := ((v2.mul v2).add (v3.mul v3)).add (v6.mul v6)
-    let phiOut := cayleyFold u2 u3 u6; let phiIn := cayleyFold v2 v3 v6
-    let meet := projectiveMeet 1 (-1) 1 1 (-1) (-1)
-    (r2Out.eqv (QRatio.ofInt 49) = true ∧ (QRatio.ofInt 1).lt r2Out = true ∧
-     r2In.eqv ⟨1, 49⟩ = true ∧ r2In.lt ⟨1, 8⟩ = true) ∧
-    (phiOut.eqv ⟨⟨-24, 25⟩, ⟨2, 25⟩, ⟨3, 25⟩, ⟨6, 25⟩⟩ = true ∧
-     phiIn.eqv  ⟨⟨24, 25⟩,  ⟨2, 25⟩, ⟨3, 25⟩, ⟨6, 25⟩⟩ = true ∧
-     phiOut.normSq.eqv (QRatio.ofInt 1) = true ∧ phiIn.normSq.eqv (QRatio.ofInt 1) = true ∧
-     phiOut.eqv phiIn.kleinThroatFlip = true ∧ phiOut.eqv phiIn.antipode = false ∧
-     phiOut.octantAddr.eqv phiIn.octantAddr = true ∧
-     phiOut.beyondWaist = true ∧ phiIn.beyondWaist = false) ∧
-    (meet = (2, 2, 0) ∧ meet.2.2 = 0 ∧
-     1 * meet.1 + (-1) * meet.2.1 + 1 * meet.2.2 = 0 ∧
-     1 * meet.1 + (-1) * meet.2.1 + (-1) * meet.2.2 = 0) := by decide
-
-theorem voucher_42_div_13_settled :
-    let X := SymbolicVoucher.positX
-    let lhs := SymbolicVoucher.scale 3 (SymbolicVoucher.add (SymbolicVoucher.scale 5 X) (SymbolicVoucher.const 2))
-    let rhs := SymbolicVoucher.add (SymbolicVoucher.scale 2 X) (SymbolicVoucher.const 48)
-    let obstructionIdeal := SymbolicVoucher.sub lhs rhs
-    let xSettled := SymbolicVoucher.settleVoucher lhs rhs
-    (42 : Nat) % 13 = 3 ∧
-    ((List.range 100).all (fun n => decide (3 * (5 * (n : Int) + 2) ≠ 2 * (n : Int) + 48))) = true ∧
-    obstructionIdeal.c0.eqv (QRatio.ofInt (-42)) = true ∧
-    obstructionIdeal.c1.eqv (QRatio.ofInt 13) = true ∧
-    xSettled.eqv ⟨42, 13⟩ = true ∧
-    (lhs.evalAt xSettled).eqv (rhs.evalAt xSettled) = true := by decide
-
-theorem tseitin_chain_compression_verified :
-    (klein64.length = 64 ∧ klein64.Nodup ∧ auxiliaryStates.length = 16 ∧ auxiliaryStates.Nodup) ∧
-    (tseitinChain18.length = 18 ∧ tseitinChain18.all (fun c => c.length ≤ 3) = true ∧
-     rawParityMaxterms32.length = 32 ∧ rawParityMaxterms32.all (fun c => clauseWidth c == 6) = true) ∧
-    (rawBinaryParityClauses 6 = 32 ∧ extendedPositXClauses 6 = 18 ∧
-     rawBinaryParityClauses 10 = 512 ∧ extendedPositXClauses 10 = 34 ∧
-     rawBinaryParityClauses 20 = 524288 ∧ extendedPositXClauses 20 = 74) ∧
-    (klein64.all (fun row => rawCnf32Valid row == baseEvenParity6 row) = true) ∧
-    (klein64.all (fun row =>
-      auxiliaryStates.all (fun aux => cnfChainValid row aux == extendedChainValid row aux)) = true) := by decide
-
-theorem act_of_positing_X_verified :
-    (∀ n : Int, 3 * (5 * n + 2) ≠ 2 * n + 48) ∧
-    (∀ row : Six Bool, (∃ aux, cnfChainValid row aux = true) ↔ baseEvenParity6 row = true) ∧
-    (∀ row : Six Bool, (witnesses row).length = if baseEvenParity6 row then 1 else 0) ∧
-    (∀ c : Clause6, clauseWidth c ≤ 5 → ∃ row, baseEvenParity6 row = true ∧ clauseValid row c = false) :=
-  ⟨voucher_no_integer_root, conservative_elimination, witness_count, width_five_falsifies_valid_parity⟩
-
-end RFOG.ActOfPositingX
-```
-
-Verification summary: (1) `cayley_throat_and_projective_meet_verified` confirms that flat outer point $(2,3,6)$ ($r_{\mathrm{out}}^2 = 49 > 1$) and sub-horizon interior point $(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ ($r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$) both fold onto unit 3-sphere $S^3(\mathbb{Q})$ (squared norm `1`), form an equatorial reflection pair under $\operatorname{KleinFlip}$ distinct from projective `antipode`, and share octant address $(\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25}) \in \mathcal{E}_{1/8}$, while parallel lines $x-y\pm 1 = 0$ meet on projective equator $X_2 = 0$ at $(2,2,0) \sim [1:1:0]$; (2) `voucher_no_integer_root` and `voucher_42_div_13_settled` prove universally that no integer $n \in \mathbb{Z}$ solves $3(5n+2) = 2n+48$, whereas unspecialized `positX = ⟨0, 1⟩` condenses $13X - 42 = 0$ and redeems $X = \frac{42}{13}$; (3) `tseitin_chain_compression_verified` and `act_of_positing_X_verified` verify across all `64 × 16` base–auxiliary pairs that the `18` explicit Tseitin width-$\le 3$ clauses match `extendedChainValid` pointwise, and that existential elimination $\exists \mathrm{aux}$ matches the `32` width-$6$ maxterm clauses and `baseEvenParity6` across all `64` `Klein64` base states (with a unique internal bridge witness per even-parity state and `0` per odd-parity state), while every non-tautological clause of width $\le 5$ falsifies at least one valid even-parity state.
+1. **Outer $r_{\mathrm{out}}^2 = 49$ Waist Co-Landing and Equatorial Projective Meet**: Flat outer point $(2,3,6)$ ($r_{\mathrm{out}}^2 = 4 + 9 + 36 = 49 > 1$) and sub-horizon interior point $(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ ($r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$) fold via the Cayley map to $(-\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25})$ and $(+\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25})$ respectively, both carrying unit squared norm $\frac{576 + 4 + 9 + 36}{625} = 1$ on $S^3(\mathbb{Q})$, forming an equatorial reflection pair under $\operatorname{KleinFlip}$ (distinct from the full four-sign projective antipode), and sharing octant address $(\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25}) \in \mathcal{E}_{1/8}$, while the parallel lines $X_0 - X_1 \pm X_2 = 0$ have homogeneous cross product $(1,-1,1)\times(1,-1,-1) = (2,2,0) \sim [1:1:0]$ on projective equator $X_2 = 0$;
+2. **Universal Integer Non-Root and One-Step $\frac{42}{13}$ Voucher Settlement**: For every integer $n \in \mathbb{Z}$, $3(5n+2) = 2n+48$ is equivalent to $13n = 42$, which has no solution in $\mathbb{Z}$ because Euclidean division $42 = 3 \times 13 + 3$ leaves remainder $3 \neq 0$, whereas the unspecialized first-order voucher pair $(0, 1) \leftrightarrow X$ condenses the principal obstruction ideal $13X - 42 = 0$ and redeems $X = \frac{42}{13} \in \mathbb{Q} \setminus \mathbb{Z}$ in one division step (evaluating both sides to $\frac{236}{13}$);
+3. **Six-Bit `18`-Clause Unique-Witness Elimination and Width-$\le 5$ Non-Tautological Clause Refutation**: Auxiliary-free parity clause counts $2^{n-1}$ versus Tseitin chain counts $4(n-2)+2$ evaluate at $n = 6, 10, 20$ to $32$ vs. $18$, $512$ vs. $34$, and $524{,}288$ vs. $74$; across all $64 \times 16 = 1024$ base–auxiliary assignments on `Klein64`, the `18` explicit width-$\le 3$ clauses match the four-gate ripple chain $X_1 = b_0\oplus b_1,\; X_2 = X_1\oplus b_2,\; X_3 = X_2\oplus b_3,\; X_4 = X_3\oplus b_4 = b_5$ pointwise, yielding under existential elimination exactly `1` internal witness for each even-parity base state and `0` for each odd-parity base state (matching the `32` width-$6$ maxterms), while every width-$\le 5$ non-tautological $6$-bit clause omits at least one base variable $b_j$ and thus falsifies at least one valid even-parity state obtained by toggling $b_j$ on its falsifying assignment.
 :::
 
 ::: {.problem #prob-ch38-optimal-extension-variable-discovery-and-circuit-compression title="Polynomial Synthesis Bounds for Optimal Tseitin / Extended Frege Auxiliary Variables `[Posit X]` and Bridging Bounded-Depth Parity Bounds to General Circuits (OPEN)"}
@@ -405,7 +156,7 @@ The throat-reflection and four-stage conservative bridge-dismantling model $\mat
 This section enforces the monograph's four-tier epistemic contract (matching verbatim proposition **[A182](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)** [`TURN-191`]; external algebraic-geometric, logical, and circuit-complexity theorems in Clause 3 are classical literature results not formalized in this repository's Lean codebase):
 
 1. **Lean 4 Kernel-Verified Anchors (Commit Resolved by This Edition's Lockfile)**: The `8` zero-axiom declarations of [@thm-ch38-posit-x-omega-axiom-free-anchors] (blue **`LEAN ✓ · Axiom-free`**, `declarations[<gid>].axioms = []`) and the `14` general frozen declarations of [@thm-ch38-posit-x-cayley-throat-escape-divider-anchors] (group-level green **`LEAN ✓`**, rendered as `LEAN ✓ · Uses axioms`, where [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) requires `Nonzero p q`, [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) requires $p \neq 0$, [`conformalInv_involutive`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive) requires $\operatorname{minkowskiNormSq}(x) \neq 0$, [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) requires real $M > 0, r > 0$, [`finite_layer_projection_escape`](lean:D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape) requires `[CompleteSpace V]` and a closed linear subspace, [`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) requires `[Nonempty X]`, and [`diagonal_prime_observables_cannot_recover_relative_phase`](lean:D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase) alongside [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) are proved on $2\times 2$ single-qubit matrices) cover strictly their stated projective-circle closure, conformal and throat inversion, lookup non-anticipation, diagonal phase blindness, orthogonal escape, physical divider, and quaternion word-order separation theorems;
-2. **Float-Free Arithmetic, Universal Integer Non-Root, and Boolean Enumeration Ledger (`manual derivation` / `NUM`)**: The general $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ Cayley waist-reflection identity, the tight arbitrary-$n$ ($n \ge 1$) auxiliary-free parity CNF lower bound $2^{n-1}$, and the $n \ge 3$ Tseitin $4(n-2)+2$ ripple-chain construction are established by the written elementary derivations, while the concrete unit $S^3(\mathbb{Q})$ norms of $\Phi(2,3,6)$ and $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$, $\operatorname{KleinFlip}$ versus `antipode`, shared $\mathcal{E}_{1/8}$ landing, projective meet $(2,2,0)$, universal integer non-solvability `∀ n : Int, 3 * (5 * n + 2) ≠ 2 * n + 48` with `positX` settling onto $\frac{42}{13}$, sample clause counts at $n = 6, 10, 20$, and six-bit width-$\le 5$ clause refutation with unique-witness elimination of the `18`-clause Tseitin chain are kernel-verified by `RFOG.ActOfPositingX`;
+2. **Float-Free Arithmetic, Universal Integer Non-Root, and Boolean Enumeration Ledger (`manual derivation` / `NUM`)**: The general $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ Cayley waist-reflection identity, the tight arbitrary-$n$ ($n \ge 1$) auxiliary-free parity CNF lower bound $2^{n-1}$, and the $n \ge 3$ Tseitin $4(n-2)+2$ ripple-chain construction are established by the written elementary derivations, while the concrete unit $S^3(\mathbb{Q})$ norms of $\Phi(2,3,6)$ and $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$, $\operatorname{KleinFlip}$ versus the projective antipode, shared $\mathcal{E}_{1/8}$ landing, projective meet $(2,2,0)$, universal integer non-solvability $\forall n \in \mathbb{Z},\; 3(5n + 2) \neq 2n + 48$ with linear voucher redemption $\frac{42}{13}$, sample clause counts at $n = 6, 10, 20$, and six-bit width-$\le 5$ clause refutation with unique-witness elimination of the `18`-clause Tseitin chain are verified entry by entry via exact rational arithmetic and finite-table enumeration;
 3. **External Scientific Provenance (Literature Results, Not Formalized in This Book)**: Classical stereographic projection dates to antiquity (Ptolemy, *Planisphaerium*, 2nd century CE), while algebraic rational orthogonal parameterization and projective transformation-group geometry are developed in A. Cayley, *"Sur quelques propriétés des déterminants gauches"*, *Journal für die reine und angewandte Mathematik* 32, 119–123 (1846) and F. Klein, *Vergleichende Betrachtungen über neuere geometrische Forschungen* (*Erlanger Programm*, A. Deichert, Erlangen, 1872); prime spectra $\operatorname{Spec}(R)$, the Zariski topology, and the generic point $\eta_{\mathrm{gen}} = (0) \in \operatorname{Spec}(\mathbb{Q}[X])$ of an integral-domain spectrum (closure $\operatorname{Spec}(\mathbb{Q}[X])$, residue field $\mathbb{Q}(X)$) in A. Grothendieck & J. Dieudonné, *Éléments de géométrie algébrique: I. Le langage des schémas*, *Publications Mathématiques de l'IHÉS* 4, 5–228 (1960; Chap. 0 §2.1 pp. 21 ff., Chap. I §1.1 pp. 80 ff. and §§2.1–2.2 pp. 97 ff.); algebraic transposition and symbolic unknowns in Muḥammad ibn Mūsā al-Khwārizmī, *Al-Kitāb al-mukhtaṣar fī ḥisāb al-jabr wa-l-muqābala* (Baghdad, c. 820 CE) and F. Viète, *In artem analyticem isagoge* (J. Mettayer, Tours, 1591); the Conservative Definitional Extension Theorem of first-order logic in J. R. Shoenfield, *Mathematical Logic*, §4.6 *"Extensions by Definitions"* (Addison-Wesley, Reading, MA, 1967); linear equisatisfiable `3-CNF` circuit encoding via fresh gate variables in G. S. Tseitin, *"On the Complexity of Derivation in Propositional Calculus"*, *Zapiski Nauchnykh Seminarov LOMI* 8, 234–259 (1968; English transl. *Seminars in Mathematics* 8, 115–125, 1970); Extended Resolution and Extended Frege in S. A. Cook & R. A. Reckhow, *"The Relative Efficiency of Propositional Proof Systems"*, *The Journal of Symbolic Logic* 44(1), 36–50 (1979); and super-polynomial followed by $2^{\Omega(n^{1/(d-1)})}$ ($d \ge 2$) constant-depth $\mathrm{AC}^0$ parity circuit lower bounds in M. Furst, J. B. Saxe & M. Sipser, *"Parity, Circuits, and the Polynomial-Time Hierarchy"*, *Mathematical Systems Theory* 17(1), 13–27 (1984) and J. Håstad, *"Almost Optimal Lower Bounds for Small Depth Circuits"*, in *Proceedings of the Eighteenth Annual ACM Symposium on Theory of Computing (STOC '86)*, pp. 6–20 (ACM, New York, 1986);
 4. **Structural Synthesis Model and Open Frontiers (`MODEL` / `OPEN`)**: Interpreting the local "outer-sphere" phenomenology of `positing X` as $2^3 \hookrightarrow 4^3$ restoration and $\mathbb{F}_{64}$ waist reflection, reading unspecialized indeterminates as reverse-decoherence future credit vouchers, and uniting them with four-stage bridge dismantling in $\mathfrak{A}_{\mathrm{PositX}}$ ([@def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model]) carries strictly **`MODEL`** status, while automated optimal extension discovery and super-linear / super-polynomial unrestricted-depth fan-in-$2$ $B_2$ circuit lower bounds for explicit $\mathrm{NP}$ functions remain strictly red **`OPEN`** ([@prob-ch38-optimal-extension-variable-discovery-and-circuit-compression]).
 :::

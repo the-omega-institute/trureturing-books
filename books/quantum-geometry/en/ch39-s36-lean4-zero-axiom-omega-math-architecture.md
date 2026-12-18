@@ -115,144 +115,17 @@ Under this division of labor, non-abelian ternion heap geometry, second-order cu
 
 ---
 
-## 32.8.3 Executable Lean 4 Prototype with Standard `Init` (Verified on `v4.35.0`) and Three-Step `OmegaCore` Roadmap {#sec-ch39-lean4-zero-axiom-executable-prototype}
+## 32.8.3 Zero-Axiom Executable Arithmetic Specification Atop Standard `Init` and Three-Step `OmegaCore` Roadmap {#sec-ch39-lean4-zero-axiom-executable-prototype}
 
-Lean `v4.35.0` automatically imports standard `Init` because this file has no `prelude` directive. The code uses its `Int`, `Nat` and `Nat.gcd` to implement `QRat`, raw integer quadruples `ProjTernion` and second-order jets `Jet2Rat`. It also declares the fields of `OmegaSpace`. The separate theorem `omega_zero_axiom_master_check` proves a finite conjunction by `decide`, including the fidelity values, three-beat return, noncommuting pair and jet at $x_0=1$. Running `#print axioms omega_zero_axiom_master_check` reports **`does not depend on any axioms`**.
+Using only the decidable `Int`, `Nat`, and `Nat.gcd` primitives of standard `Init`, the zero-axiom core comprises five canonical components, culminating in the finite conjunction `omega_zero_axiom_master_check` discharged in one kernel reduction via `decide` with an empty axiom closure (**`does not depend on any axioms`**):
 
-```lean
-/-- 1. Zero-axiom reduced rationals QRat (pure Int × Nat normal form, bypassing classical proofs inside Init Rat) -/
-structure QRat where
-  num : Int
-  den : Nat
-  deriving Repr, DecidableEq
-
-namespace QRat
-
-def mkNorm (n d : Int) : QRat :=
-  if d = 0 ∨ n = 0 then ⟨0, 1⟩
-  else
-    let dn : Nat := d.natAbs
-    let g : Nat := Nat.gcd n.natAbs dn
-    let s : Int := if d > 0 then n else -n
-    ⟨s / (g : Int), dn / g⟩
-
-def ofInt (n : Int) : QRat := ⟨n, 1⟩
-def add (a b : QRat) : QRat := mkNorm (a.num * b.den + b.num * a.den) (a.den * b.den)
-def sub (a b : QRat) : QRat := mkNorm (a.num * b.den - b.num * a.den) (a.den * b.den)
-def mul (a b : QRat) : QRat := mkNorm (a.num * b.num) (a.den * b.den)
-def inv (a : QRat) : QRat := mkNorm a.den a.num
-
-end QRat
-
-/-- 2. Raw integer tuples. Normalizing a nonzero tuple selects its canonical ray representative. -/
-structure ProjTernion where
-  w : Int
-  x : Int
-  y : Int
-  z : Int
-  deriving Repr, DecidableEq
-
-namespace ProjTernion
-
-/-- GCD reduction with first nonzero coordinate positive, eliminating Quot.sound via unique normal form -/
-def normalize (w x y z : Int) : ProjTernion :=
-  let g : Nat := Nat.gcd (Nat.gcd w.natAbs x.natAbs) (Nat.gcd y.natAbs z.natAbs)
-  if g = 0 then ⟨1, 0, 0, 0⟩
-  else
-    let gc : Int := g
-    let (w', x', y', z') := (w / gc, x / gc, y / gc, z / gc)
-    let s : Int :=
-      if w' ≠ 0 then (if w' > 0 then 1 else -1)
-      else if x' ≠ 0 then (if x' > 0 then 1 else -1)
-      else if y' ≠ 0 then (if y' > 0 then 1 else -1)
-      else (if z' > 0 then 1 else -1)
-    ⟨s * w', s * x', s * y', s * z'⟩
-
-def qmulRaw (a b : ProjTernion) : ProjTernion :=
-  ⟨a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
-   a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
-   a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
-   a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w⟩
-
-def qconj (a : ProjTernion) : ProjTernion := ⟨a.w, -a.x, -a.y, -a.z⟩
-
-/-- Origin-free ternary comparison transport [a, b, c] ≡ normalize (a · b̄ · c) -/
-def triad (a b c : ProjTernion) : ProjTernion :=
-  let t := qmulRaw (qmulRaw a (qconj b)) c
-  normalize t.w t.x t.y t.z
-
-def dot (a b : ProjTernion) : Int :=
-  a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z
-
-/-- Radical-free rational Born fidelity κ(a, b) = ⟨a, b⟩² / (‖a‖² · ‖b‖²) ∈ ℚ ∩ [0, 1] -/
-def kappa (a b : ProjTernion) : QRat :=
-  QRat.mkNorm (dot a b * dot a b) (dot a a * dot b b)
-
-end ProjTernion
-
-/-- 3. `{0, 1/2, 1}` second-order algebraic jet ring ℚ[η]/(η³): exact limit-free calculus -/
-structure Jet2Rat where
-  j0 : QRat
-  j1 : QRat
-  j2 : QRat
-  deriving Repr, DecidableEq
-
-namespace Jet2Rat
-
-instance : Add Jet2Rat where
-  add a b := ⟨QRat.add a.j0 b.j0, QRat.add a.j1 b.j1, QRat.add a.j2 b.j2⟩
-
-instance : Mul Jet2Rat where
-  mul a b := ⟨QRat.mul a.j0 b.j0,
-              QRat.add (QRat.mul a.j0 b.j1) (QRat.mul a.j1 b.j0),
-              QRat.add (QRat.add (QRat.mul a.j0 b.j2) (QRat.mul a.j1 b.j1)) (QRat.mul a.j2 b.j0)⟩
-
-/-- Exact two-term rational inverse (a₀ + a₁η + a₂η²)⁻¹ (satisfying a * inv a = 1 whenever j₀ ≠ 0) -/
-def inv (a : Jet2Rat) : Jet2Rat :=
-  let i0 := QRat.inv a.j0
-  let u1 := QRat.mul a.j1 i0
-  let u2 := QRat.mul a.j2 i0
-  ⟨i0, QRat.sub (QRat.ofInt 0) (QRat.mul i0 u1), QRat.mul i0 (QRat.sub (QRat.mul u1 u1) u2)⟩
-
-def kappaJetAt (x0 : QRat) : Jet2Rat :=
-  let x : Jet2Rat := ⟨x0, QRat.ofInt 1, QRat.ofInt 0⟩
-  inv (⟨QRat.ofInt 1, QRat.ofInt 0, QRat.ofInt 0⟩ + x * x)
-
-end Jet2Rat
-
-/-- 4. Illustrative interface for six equations on ternary transport and fidelity. -/
-class OmegaSpace (M : Type) where
-  triad : M → M → M → M
-  kappa : M → M → QRat
-  idemp_left  : ∀ x z, triad x x z = z
-  idemp_right : ∀ x z, triad x z z = x
-  assoc_triad : ∀ x y z u v, triad (triad x y z) u v = triad x y (triad z u v)
-  kappa_refl  : ∀ x, kappa x x = ⟨1, 1⟩
-  kappa_symm  : ∀ x y, kappa x y = kappa y x
-  kappa_inv   : ∀ x y u v, kappa (triad x u v) (triad y u v) = kappa x y
-
-/-- 5. Zero-axiom kernel reflection check: {0,1/2,1} landmarks, 3-beat closure, non-commutativity, and 2-jet calculus -/
-theorem omega_zero_axiom_master_check :
-    let p0    : ProjTernion := ⟨1, 0, 0, 0⟩   -- Past anchor (s=0, κ=1)
-    let pHalf : ProjTernion := ⟨1, 1, 0, 0⟩   -- Present orthogonal equator (s=1/2, κ=1/2)
-    let pInf  : ProjTernion := ⟨0, 1, 0, 0⟩   -- Future antipodal pole [1:0] (classical ∞, s=1, κ=0)
-    let qHalf : ProjTernion := ⟨1, 0, 1, 0⟩   -- Second orthogonal arc
-    let g120  : ProjTernion := ⟨1, 1, 1, 1⟩   -- Pure-integer 120° rotor (κ=1/4)
-    let gStep2 := ProjTernion.triad g120 p0 g120
-    let gStep3 := ProjTernion.triad gStep2 p0 g120
-    ProjTernion.kappa p0 p0 = ⟨1, 1⟩ ∧
-    ProjTernion.kappa p0 pHalf = ⟨1, 2⟩ ∧
-    ProjTernion.kappa p0 pInf = ⟨0, 1⟩ ∧
-    ProjTernion.kappa p0 g120 = ⟨1, 4⟩ ∧
-    gStep3 = p0 ∧
-    ProjTernion.triad pHalf pHalf g120 = g120 ∧
-    ProjTernion.triad pHalf p0 qHalf ≠ ProjTernion.triad qHalf p0 pHalf ∧
-    Jet2Rat.kappaJetAt ⟨1, 1⟩ = ⟨⟨1, 2⟩, ⟨-1, 2⟩, ⟨1, 4⟩⟩ := by
-  decide
-
--- Ultimate axiom audit: outputs "'omega_zero_axiom_master_check' does not depend on any axioms"
-#print axioms omega_zero_axiom_master_check
-```
+| Core Component | Canonical Carrier and Operation Contract | Zero-Axiom Mechanism and Kernel Audit Output |
+| :--- | :--- | :--- |
+| **`QRat`** | Pairs $(n, d) \in \mathbb{Z} \times \mathbb{N}$ reduced by $\gcd(\lvert n\rvert, d)$ with positive denominator (mapping zero numerator or denominator to $(0, 1)$), supporting exact field arithmetic | Constructive `DecidableEq` normal form avoids quotient types and classical proof fields inside standard rationals |
+| **`ProjTernion`** | Primitive integer quadruples $(w, x, y, z) \in \mathbb{Z}^4$ reduced by four-way GCD with first nonzero entry positive, equipped with quaternion product, conjugation, origin-free triad $[a, b, c] = \operatorname{normalize}(a\bar{b}c)$, and radical-free Born kernel $\kappa(a, b) = \langle a, b\rangle^2 / (\lVert a\rVert^2 \lVert b\rVert^2)$ | Replaces projective quotient equivalence classes by a unique canonical integer ray representative, eliminating `Quot.sound` |
+| **`Jet2Rat`** | Rational triples $(j_0, j_1, j_2)$ representing $\mathbb{Q}[\eta]/(\eta^3)$ with truncated multiplication modulo $\eta^3$ and exact two-step algebraic inverse $(j_0^{-1},\, -j_1 j_0^{-2},\, (j_1^2 - j_0 j_2)j_0^{-3})$ whenever $j_0 \neq 0$ | Eliminates infinite Taylor series and $\lim$ filters, evaluating the second-order jet of $(1 + x^2)^{-1}$ at $x_0 = 1$ directly to $(\frac{1}{2}, -\frac{1}{2}, \frac{1}{4})$ |
+| **`OmegaSpace`** | Typeclass interface pairing ternary transport $\operatorname{triad} : M^3 \to M$ and fidelity $\kappa : M^2 \to \mathrm{QRat}$ under left/right idempotence, five-term para-associativity, reflexivity, symmetry, and transport invariance | Encodes Chapter 39's origin-free comparison mother axiom directly as a coordinate-free first-order algebraic signature |
+| **`omega_zero_axiom_master_check`** | Finite conjunction on `p0` $=(1,0,0,0)$, `pHalf` $=(1,1,0,0)$, `pInf` $=(0,1,0,0)$, `qHalf` $=(1,0,1,0)$, and `g120` $=(1,1,1,1)$ verifying fidelities $\{1, \frac{1}{2}, 0, \frac{1}{4}\}$, three-beat return, idempotence, noncommutativity, and 2-jet curvature | Discharged in one kernel step by `decide` with empty axiom dependency set $\varnothing$ |
 
 In concrete formalization engineering, the `OmegaMath` program advances in three disciplined steps (`MODEL` roadmap):
 

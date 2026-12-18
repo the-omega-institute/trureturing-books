@@ -4,7 +4,7 @@
 
 在[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)揭示无切推导（计算）与有切证明（`设 [X = 新结构]`）的四进制时间分野、又在[§38.29](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)完成 `Klein64`（$\mathbb{F}_2^3 \subset \mathbb{F}_4^3$）商余时空下 $\mathrm{P}$ vs $\mathrm{NP}$ 统一模型之后，一道直击人类数学创造力与证明行为本源的终极几何追问浮出水面：**当我们面对在既有二进制平面内无路可走的难题、提笔写下“设 $X$”的那一瞬间，这究竟是一种怎样的本体行为？难道真的像平直空间直觉所暗示的那样，是跳出当前宇宙的球面，去外面另一颗更大的“球外之球”上挑出一个点吗？**
 
-节首题记（原文台账见[附录 A.3 原始命题对照表 **A182**（`TURN-191`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）将局部观察者的第一现场体感拆解得淋漓尽致，并一刀刺破了平直切空间投下的**双重几何错觉**——一重关于**“球外之球”**，一重关于**“一个点”**：**第一，站在已去相干的中心 $2^3 = 8$ 二进制内球往外看，悬于 $56$ 格四进制相干壳（$4^3 \setminus 2^3$，[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)）中的辅助结构确实看似来自“外球”，但在有界单位球面上的折叠空间 $\mathbb{F}_{64}$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）中绝无“球外套球”的恶无穷倒退——平直坐标下看似飞出单位球外 $7$ 倍远的“球外点” $\mathbf{u}_{\mathrm{out}} = (2, 3, 6)$（$r_{\mathrm{out}}^2 = 49 > 1$），经无根号凯莱折叠 $\Phi$ 后仍分毫不差落在同一颗有理单位三球 $S^3(\mathbb{Q})$ 上（$\lVert\Phi\rVert^2 = 1$），且严格等于模方阈 $r^2 < \frac{1}{8}$ 亚视界核内（距原点欧氏距离 $r_{\mathrm{in}} = \frac{1}{7}$，$r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$）内点 $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49}, \frac{3}{49}, \frac{6}{49})$ 跨赤道腰面 $w = 0$ 的反射镜像 $(w, \mathbf{x}) \mapsto (-w, \mathbf{x})$，二者在八分原胞 $\mathcal{E}_{1/8}$ 中共享同一正卦限地址 $(\frac{24}{25}, \frac{2}{25}, \frac{3}{25}, \frac{6}{25})$；第二，`X` 绝非零自由度的“一个静态死点”（不借未特化符号而逐点猜固定值，在 $\mathbb{Z}$ 上永久漏掉非整数有理解、在可数 $\mathbb{Q}$ 上退化为无消元导向的高度盲试，在 $\mathbb{R}, \mathbb{C}$ 上仅占勒贝格零测度，且在 $\ell^2(\mathbb{N})$ 单位球面上失却小半径有限网覆盖），在交换代数几何中添入多项式不定元 $X$ 在素谱 $\operatorname{Spec}(\mathbb{Q}[X])$ 上诱导闭包覆盖整条不可约仿射直线、剩余域 $\mathbb{Q}(X)$ 保留 $X$ 之像未特化（超越）的格罗滕迪克扎里斯基“一般点” $\eta_{\mathrm{gen}} = (0)$（`文献结果`），在本书 `MODEL` 图景下则将 `设 X` 刻画为拒绝局部二进制求值坍缩、向未来量子商空间预支的一枚未赋值开口插槽／信用凭证（令 $3(5X + 2) = 2X + 48$ 一步凝出主理想 $(13X - 42)$ 并求商兑付一切整数枚举永不可达的非整数有理解 $X = \frac{42}{13} \notin \mathbb{Z}$）；第三，从自由造槽、以碍立约、指数至线性跨桥（对 $n \ge 3$ 以 $n-2$ 枚蔡廷扩展门将无辅助变元 CNF 严格需 $\ge 2^{n-1}$ 条满宽 $n$ 子句的偶校验电路转为 $4(n-2) + 2$ 条宽 $\le 3$ 的局部子句，$n = 2$ 为直接 $b_0 \leftrightarrow b_1$ 双子句，自 $n \ge 5$ 起严格压缩）直至“过河拆桥”——无环显式定义的存在量词消隐 $\exists \vec{X}$ 对底层 $2^n$ 布尔真值表保持零失真且每个合法态具唯一见证，而首一多项式主商环保证基环单射嵌入（$S \hookrightarrow S[X]/(\mathcal{D}(X))$），使共轭高阶项对消归零时基环等式分毫无损！**作为第三十八章通向无球无时终极撤梯归元前的第三十级枢纽阶梯，本节严守**四小节架构与四层认识论契约**：第一，在[§38.30.1](#sec-ch38-30-1)定格八条零公理冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-posit-x-omega-axiom-free-anchors]），计算核验 $\Phi(2,3,6)$ 与 $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 的 $S^3(\mathbb{Q})$ 穿腰反射合一、$\mathcal{E}_{1/8}$ 同址着陆（严格区分 $S^3(\mathbb{Q}) \subset S^3(\mathbb{R})$ 上赤道反射 $(w,\mathbf{x}) \mapsto (-w,\mathbf{x})$ 与实双覆叠球面 $S^3(\mathbb{R})$ 上生成 $\mathbb{RP}^3 = S^3(\mathbb{R})/\{\pm 1\}$ 的对径映射 $(w,\mathbf{x}) \mapsto (-w,-\mathbf{x})$）及平行仿射直线在射影赤道 $X_2 = 0$ 上的交点 $[2 : 2 : 0] = [1 : 1 : 0] \in \mathbb{QP}^2$；第二，在[§38.30.2](#sec-ch38-30-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，[@thm-ch38-posit-x-cayley-throat-escape-divider-anchors]），严格分界格罗滕迪克扎里斯基一般点 $\eta_{\mathrm{gen}} = (0) \in \operatorname{Spec}(\mathbb{Q}[X])$（`文献结果`）与本书 `MODEL` 逆去相干未来信用凭证诠释，并核验 $13X - 42 = 0 \implies X = \frac{42}{13} \notin \mathbb{Z}$ 在 $\mathbb{Q}[X]/(13X-42) \cong \mathbb{Q}$ 及经贝祖互逆显式核实的整环单射局部化 $\mathbb{Z} \hookrightarrow \mathbb{Z}[X]/(13X-42) \cong \mathbb{Z}[\frac{1}{13}]$ 下的代数结构；第三，在[§38.30.3](#sec-ch38-30-3)完整证成 `设 X` 四步保守协议，给出无辅助变元 $n$ 元偶校验 CNF 的 $\ge 2^{n-1}$ 满宽子句下界初等证明、链式 $n-2$ 枚蔡廷扩展门的 $4(n-2)+2$ 子句显式构造（$n = 6, 10, 20$ 依次为 `32/18`、`512/34`、`524,288/74`）及逻辑定义保守扩张（`文献结果`）对比交换幺环首一多项式基环单射嵌入（`手工推导`）的严格区分；第四，在[§38.30.4](#sec-ch38-30-4)封装五元模型 $\mathfrak{A}_{\mathrm{PositX}}$（**`MODEL`**，[@def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model]）、自包含零导入 Lean 4 核验代码（**`手工推导` / `NUM`**，[@ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit]）、开放前沿（**`OPEN`**，[@prob-ch38-optimal-extension-variable-discovery-and-circuit-compression]）与四层认识论封账（[@rem-ch38-act-of-positing-x-epistemic-boundary]）。
+节首题记（原文台账见[附录 A.3 原始命题对照表 **A182**（`TURN-191`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）将局部观察者的第一现场体感拆解得淋漓尽致，并一刀刺破了平直切空间投下的**双重几何错觉**——一重关于**“球外之球”**，一重关于**“一个点”**：**第一，站在已去相干的中心 $2^3 = 8$ 二进制内球往外看，悬于 $56$ 格四进制相干壳（$4^3 \setminus 2^3$，[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)）中的辅助结构确实看似来自“外球”，但在有界单位球面上的折叠空间 $\mathbb{F}_{64}$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）中绝无“球外套球”的恶无穷倒退——平直坐标下看似飞出单位球外 $7$ 倍远的“球外点” $\mathbf{u}_{\mathrm{out}} = (2, 3, 6)$（$r_{\mathrm{out}}^2 = 49 > 1$），经无根号凯莱折叠 $\Phi$ 后仍分毫不差落在同一颗有理单位三球 $S^3(\mathbb{Q})$ 上（$\lVert\Phi\rVert^2 = 1$），且严格等于模方阈 $r^2 < \frac{1}{8}$ 亚视界核内（距原点欧氏距离 $r_{\mathrm{in}} = \frac{1}{7}$，$r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$）内点 $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49}, \frac{3}{49}, \frac{6}{49})$ 跨赤道腰面 $w = 0$ 的反射镜像 $(w, \mathbf{x}) \mapsto (-w, \mathbf{x})$，二者在八分原胞 $\mathcal{E}_{1/8}$ 中共享同一正卦限地址 $(\frac{24}{25}, \frac{2}{25}, \frac{3}{25}, \frac{6}{25})$；第二，$X$ 绝非零自由度的“一个静态死点”（不借未特化符号而逐点猜固定值，在 $\mathbb{Z}$ 上永久漏掉非整数有理解、在可数 $\mathbb{Q}$ 上退化为无消元导向的高度盲试，在 $\mathbb{R}, \mathbb{C}$ 上仅占勒贝格零测度，且在 $\ell^2(\mathbb{N})$ 单位球面上失却小半径有限网覆盖），在交换代数几何中添入多项式不定元 $X$ 在素谱 $\operatorname{Spec}(\mathbb{Q}[X])$ 上诱导闭包覆盖整条不可约仿射直线、剩余域 $\mathbb{Q}(X)$ 保留 $X$ 之像未特化（超越）的格罗滕迪克扎里斯基“一般点” $\eta_{\mathrm{gen}} = (0)$（`文献结果`），在本书 `MODEL` 图景下则将“设 $X$”刻画为拒绝局部二进制求值坍缩、向未来量子商空间预支的一枚未赋值开口插槽／信用凭证（令 $3(5X + 2) = 2X + 48$ 一步凝出主理想 $(13X - 42)$ 并求商兑付一切整数枚举永不可达的非整数有理解 $X = \frac{42}{13} \notin \mathbb{Z}$）；第三，从自由造槽、以碍立约、指数至线性跨桥（对 $n \ge 3$ 以 $n-2$ 枚蔡廷扩展门将无辅助变元 CNF 严格需 $\ge 2^{n-1}$ 条满宽 $n$ 子句的偶校验电路转为 $4(n-2) + 2$ 条宽 $\le 3$ 的局部子句，$n = 2$ 为直接 $b_0 \leftrightarrow b_1$ 双子句，自 $n \ge 5$ 起严格压缩）直至“过河拆桥”——无环显式定义的存在量词消隐 $\exists \vec{X}$ 对底层 $2^n$ 布尔真值表保持零失真且每个合法态具唯一见证，而首一多项式主商环保证基环单射嵌入（$S \hookrightarrow S[X]/(\mathcal{D}(X))$），使共轭高阶项对消归零时基环等式分毫无损！**作为第三十八章通向无球无时终极撤梯归元前的第三十级枢纽阶梯，本节严守**四小节架构与四层认识论契约**：第一，在[§38.30.1](#sec-ch38-30-1)定格八条零公理冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-posit-x-omega-axiom-free-anchors]），计算核验 $\Phi(2,3,6)$ 与 $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 的 $S^3(\mathbb{Q})$ 穿腰反射合一、$\mathcal{E}_{1/8}$ 同址着陆（严格区分 $S^3(\mathbb{Q}) \subset S^3(\mathbb{R})$ 上赤道反射 $(w,\mathbf{x}) \mapsto (-w,\mathbf{x})$ 与实双覆叠球面 $S^3(\mathbb{R})$ 上生成 $\mathbb{RP}^3 = S^3(\mathbb{R})/\{\pm 1\}$ 的对径映射 $(w,\mathbf{x}) \mapsto (-w,-\mathbf{x})$）及平行仿射直线在射影赤道 $X_2 = 0$ 上的交点 $[2 : 2 : 0] = [1 : 1 : 0] \in \mathbb{QP}^2$；第二，在[§38.30.2](#sec-ch38-30-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，[@thm-ch38-posit-x-cayley-throat-escape-divider-anchors]），严格分界格罗滕迪克扎里斯基一般点 $\eta_{\mathrm{gen}} = (0) \in \operatorname{Spec}(\mathbb{Q}[X])$（`文献结果`）与本书 `MODEL` 逆去相干未来信用凭证诠释，并核验 $13X - 42 = 0 \implies X = \frac{42}{13} \notin \mathbb{Z}$ 在 $\mathbb{Q}[X]/(13X-42) \cong \mathbb{Q}$ 及经贝祖互逆显式核实的整环单射局部化 $\mathbb{Z} \hookrightarrow \mathbb{Z}[X]/(13X-42) \cong \mathbb{Z}[\frac{1}{13}]$ 下的代数结构；第三，在[§38.30.3](#sec-ch38-30-3)完整证成“设 $X$”四步保守协议，给出无辅助变元 $n$ 元偶校验 CNF 的 $\ge 2^{n-1}$ 满宽子句下界初等证明、链式 $n-2$ 枚蔡廷扩展门的 $4(n-2)+2$ 子句显式构造（$n = 6, 10, 20$ 依次为 $32/18$、$512/34$、$524{,}288/74$）及逻辑定义保守扩张（`文献结果`）对比交换幺环首一多项式基环单射嵌入（`手工推导`）的严格区分；第四，在[§38.30.4](#sec-ch38-30-4)封装五元模型 $\mathfrak{A}_{\mathrm{PositX}}$（**`MODEL`**，[@def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model]）、零浮点精确算术核验账本（**`手工推导` / `NUM`**，[@ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit]）、开放前沿（**`OPEN`**，[@prob-ch38-optimal-extension-variable-discovery-and-circuit-compression]）与四层认识论封账（[@rem-ch38-act-of-positing-x-epistemic-boundary]）。
 
 ---
 
@@ -123,9 +123,9 @@
 
 ---
 
-## 38.30.4 形式模型定义、零导入 Lean 4 全量核验、开放前沿与四层认识论封账 {#sec-ch38-30-4}
+## 38.30.4 形式模型定义、零浮点核验对账、开放前沿与四层认识论封账 {#sec-ch38-30-4}
 
-我们将“设 `X`”行为的穿喉反演几何、一般点未来凭证与四步保守拆桥综合封装为以下形式定义（标为 **`MODEL`**），紧随其后给出自包含零导入 Lean 4 机器核验模块 `RFOG.ActOfPositingX`（标为 **`手工推导` / `NUM`**）：
+我们将“设 `X`”行为的穿喉反演几何、一般点未来凭证与四步保守拆桥综合封装为以下形式定义（标为 **`MODEL`**），紧随其后给出零浮点精确算术与布尔穷举对账账本（标为 **`手工推导` / `NUM`**）：
 
 ::: {.definition #def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model title="“设 X”行为的凯莱—克莱因穿腰反射、一般点未来凭证与四步保守拆桥五元模型（MODEL）"}
 在 `Klein64`（$\mathbb{F}_2^3 \subset \mathbb{F}_4^3$）与凯莱—克莱因折叠空间 $\mathbb{F}_{64}$（[@def-ch30-cayley-klein-folded-resolution-space]）之上，定义**“设 `X`”保守跨桥五元组** $\mathfrak{A}_{\mathrm{PositX}} := \bigl(\Phi \circ \mathcal{I}_{S^2},\, \eta_{\mathrm{gen}},\, \mathcal{V}_{\mathrm{voucher}},\, \mathcal{C}_{\mathrm{Tseitin}},\, \Pi_{\exists X}\bigr)$（整体理论诠释框架标为 **`MODEL`**）：
@@ -137,261 +137,12 @@
 5. **“过河拆桥”消隐对偶算子 $\Pi_{\exists X}$**：严格区分无环显式定义的存在量词投影 $\exists X_1\dots\exists X_m$（每个合法底层态具唯一内部见证，零失真保守复原 $2^n$ 布尔真值表）与首一多项式商环自由模直和中基环单射包含 $\iota : S \hookrightarrow S \cdot 1 \subset S[X]/(\mathcal{D}(X))$（当共轭支路消尽高阶幂 $[X]^j$，$j \ge 1$ 时精确保持基环等式）。
 :::
 
-::: {.example #ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit title="零导入 Lean 4 核验：球外 R² = 49 穿腰同址算例、平行线赤道交点、全整数无根与 42/13 凭证兑付、样本子句数及 n = 6 蔡廷 18 子句唯一见证与宽 ≤ 5 证伪（手工推导 / NUM）"}
-一般 $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 的凯莱穿腰反射恒等式及任意维 $n$ 的无辅助偶校验下界 $2^{n-1}$ 与 $n \ge 3$ 蔡廷链式构造已由前文初等推导确立；以下自包含零外部导入的 Lean 4 模块（在 `lean +leanprover/lean4:v4.35.0` 下零输出编译通过）以整数交叉相乘有理对 `QRatio`、`omega` 与 `Klein64` 六比特穷举，核实 $(2,3,6)$ 对比 $(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 的凯莱折叠与平行线交点 $(2,2,0)$ 算例、全称整数无根定理 $\forall n \in \mathbb{Z},\; 3(5n+2) \neq 2n+48$ 与 $\frac{42}{13}$ 凭证兑付、$n = 6, 10, 20$ 样本子句计数，以及六比特 `18` 子句对比 `32` 子句等价、唯一见证消隐与宽 $\le 5$ 非重言六元子句全称证伪：
+::: {.example #ex-ch38-cayley-49-throat-voucher-42-13-and-tseitin18-audit title="零浮点精确核验：球外 R² = 49 穿腰同址算例、平行线赤道交点、全整数无根与 42/13 凭证兑付、样本子句数及 n = 6 蔡廷 18 子句唯一见证与宽 ≤ 5 证伪（手工推导 / NUM）"}
+一般 $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 的凯莱穿腰反射恒等式及任意维 $n$ 的无辅助偶校验下界 $2^{n-1}$ 与 $n \ge 3$ 蔡廷链式构造已由前文初等推导确立；我们在有理数对、整除余数与 `Klein64` 六比特全表上对三组核心算例做零浮点复核：
 
-```lean
-namespace RFOG.ActOfPositingX
-
-structure QRatio where
-  num : Int
-  den : Int
-  deriving Repr, DecidableEq
-
-namespace QRatio
-def ofInt (k : Int) : QRatio := ⟨k, 1⟩
-def neg (a : QRatio) : QRatio := ⟨-a.num, a.den⟩
-def abs (a : QRatio) : QRatio := ⟨Int.ofNat a.num.natAbs, Int.ofNat a.den.natAbs⟩
-def add (a b : QRatio) : QRatio := ⟨a.num * b.den + b.num * a.den, a.den * b.den⟩
-def sub (a b : QRatio) : QRatio := ⟨a.num * b.den - b.num * a.den, a.den * b.den⟩
-def mul (a b : QRatio) : QRatio := ⟨a.num * b.num, a.den * b.den⟩
-def div (a b : QRatio) : QRatio := ⟨a.num * b.den, a.den * b.num⟩
-def eqv (a b : QRatio) : Bool := decide (a.den ≠ 0 ∧ b.den ≠ 0 ∧ a.num * b.den = b.num * a.den)
-def lt (a b : QRatio) : Bool :=
-  let sa : Int := if a.den < 0 then -1 else 1
-  let sb : Int := if b.den < 0 then -1 else 1
-  decide (a.den ≠ 0 ∧ b.den ≠ 0 ∧ (sa * a.num) * (sb * b.den) < (sb * b.num) * (sa * a.den))
-end QRatio
-
-structure Spinor4Q where
-  w : QRatio
-  x : QRatio
-  y : QRatio
-  z : QRatio
-  deriving Repr, DecidableEq
-
-def Spinor4Q.normSq (q : Spinor4Q) : QRatio :=
-  ((q.w.mul q.w).add (q.x.mul q.x)).add ((q.y.mul q.y).add (q.z.mul q.z))
-def Spinor4Q.kleinThroatFlip (q : Spinor4Q) : Spinor4Q := ⟨q.w.neg, q.x, q.y, q.z⟩
-def Spinor4Q.antipode (q : Spinor4Q) : Spinor4Q := ⟨q.w.neg, q.x.neg, q.y.neg, q.z.neg⟩
-def Spinor4Q.octantAddr (q : Spinor4Q) : Spinor4Q := ⟨q.w.abs, q.x.abs, q.y.abs, q.z.abs⟩
-def Spinor4Q.beyondWaist (q : Spinor4Q) : Bool := q.w.lt (QRatio.ofInt 0)
-def Spinor4Q.eqv (a b : Spinor4Q) : Bool :=
-  a.w.eqv b.w && a.x.eqv b.x && a.y.eqv b.y && a.z.eqv b.z
-
-def cayleyFold (ux uy uz : QRatio) : Spinor4Q :=
-  let r2 := ((ux.mul ux).add (uy.mul uy)).add (uz.mul uz)
-  let one := QRatio.ofInt 1
-  let two := QRatio.ofInt 2
-  let d := one.add r2
-  ⟨(one.sub r2).div d, (two.mul ux).div d, (two.mul uy).div d, (two.mul uz).div d⟩
-
-def projectiveMeet (a1 b1 c1 a2 b2 c2 : Int) : Int × Int × Int :=
-  (b1 * c2 - c1 * b2, c1 * a2 - a1 * c2, a1 * b2 - b1 * a2)
-
-structure SymbolicVoucher where
-  c0 : QRatio
-  c1 : QRatio
-  deriving Repr, DecidableEq
-
-namespace SymbolicVoucher
-def positX : SymbolicVoucher := ⟨QRatio.ofInt 0, QRatio.ofInt 1⟩
-def const (k : Int) : SymbolicVoucher := ⟨QRatio.ofInt k, QRatio.ofInt 0⟩
-def add (a b : SymbolicVoucher) : SymbolicVoucher := ⟨a.c0.add b.c0, a.c1.add b.c1⟩
-def sub (a b : SymbolicVoucher) : SymbolicVoucher := ⟨a.c0.sub b.c0, a.c1.sub b.c1⟩
-def scale (k : Int) (a : SymbolicVoucher) : SymbolicVoucher :=
-  let qk := QRatio.ofInt k; ⟨qk.mul a.c0, qk.mul a.c1⟩
-def settleVoucher (lhs rhs : SymbolicVoucher) : QRatio :=
-  let rem := sub lhs rhs; rem.c0.neg.div rem.c1
-def evalAt (v : SymbolicVoucher) (x : QRatio) : QRatio := v.c0.add (v.c1.mul x)
-end SymbolicVoucher
-
-theorem voucher_no_integer_root (n : Int) : 3 * (5 * n + 2) ≠ 2 * n + 48 := by omega
-
-abbrev Six (α : Type) := α × α × α × α × α × α
-abbrev Four (α : Type) := α × α × α × α
-
-def choices6 (values : List α) : List (Six α) :=
-  values.flatMap fun b0 => values.flatMap fun b1 => values.flatMap fun b2 =>
-    values.flatMap fun b3 => values.flatMap fun b4 => values.map fun b5 => (b0, b1, b2, b3, b4, b5)
-
-theorem mem_choices6 (values : List α) (all : ∀ v, v ∈ values) (row : Six α) :
-    row ∈ choices6 values := by
-  obtain ⟨b0, b1, b2, b3, b4, b5⟩ := row
-  exact List.mem_flatMap.mpr ⟨b0, all b0, List.mem_flatMap.mpr ⟨b1, all b1,
-    List.mem_flatMap.mpr ⟨b2, all b2, List.mem_flatMap.mpr ⟨b3, all b3,
-      List.mem_flatMap.mpr ⟨b4, all b4, List.mem_map.mpr ⟨b5, all b5, rfl⟩⟩⟩⟩⟩⟩
-
-def bits : List Bool := [false, true]
-def klein64 : List (Six Bool) := choices6 bits
-def auxiliaryStates : List (Four Bool) :=
-  bits.flatMap fun x1 => bits.flatMap fun x2 => bits.flatMap fun x3 => bits.map fun x4 => (x1, x2, x3, x4)
-
-theorem mem_bits (bit : Bool) : bit ∈ bits := by cases bit <;> decide
-theorem mem_klein64 (row : Six Bool) : row ∈ klein64 := mem_choices6 bits mem_bits row
-
-theorem mem_auxiliaryStates (aux : Four Bool) : aux ∈ auxiliaryStates := by
-  obtain ⟨x1, x2, x3, x4⟩ := aux
-  exact List.mem_flatMap.mpr ⟨x1, mem_bits x1, List.mem_flatMap.mpr ⟨x2, mem_bits x2,
-    List.mem_flatMap.mpr ⟨x3, mem_bits x3, List.mem_map.mpr ⟨x4, mem_bits x4, rfl⟩⟩⟩⟩
-
-def baseEvenParity6 : Six Bool → Bool
-  | (b0, b1, b2, b3, b4, b5) =>
-    !(Bool.xor (Bool.xor (Bool.xor (Bool.xor (Bool.xor b0 b1) b2) b3) b4) b5)
-
-def extendedChainValid : Six Bool → Four Bool → Bool
-  | (b0, b1, b2, b3, b4, b5), (x1, x2, x3, x4) =>
-    (x1 == Bool.xor b0 b1) && (x2 == Bool.xor x1 b2) &&
-    (x3 == Bool.xor x2 b3) && (x4 == Bool.xor x3 b4) && (x4 == b5)
-
-inductive Wire where | b0 | b1 | b2 | b3 | b4 | b5 | x1 | x2 | x3 | x4
-abbrev Literal := Wire × Bool
-
-def wireValue : Six Bool → Four Bool → Wire → Bool
-  | (b0, b1, b2, b3, b4, b5), (x1, x2, x3, x4), w =>
-    match w with
-    | .b0 => b0 | .b1 => b1 | .b2 => b2 | .b3 => b3 | .b4 => b4 | .b5 => b5
-    | .x1 => x1 | .x2 => x2 | .x3 => x3 | .x4 => x4
-
-def pos (w : Wire) : Literal := (w, true)
-def neg (w : Wire) : Literal := (w, false)
-
-def xorGateClauses (out u v : Wire) : List (List Literal) :=
-  [ [neg out, pos u, pos v], [neg out, neg u, neg v]
-  , [pos out, neg u, pos v], [pos out, pos u, neg v] ]
-
-def tseitinChain18 : List (List Literal) :=
-  xorGateClauses .x1 .b0 .b1 ++ xorGateClauses .x2 .x1 .b2 ++
-  xorGateClauses .x3 .x2 .b3 ++ xorGateClauses .x4 .x3 .b4 ++
-  [ [neg .x4, pos .b5], [pos .x4, neg .b5] ]
-
-def cnfChainValid (row : Six Bool) (aux : Four Bool) : Bool :=
-  tseitinChain18.all fun clause => clause.any fun (w, sign) => wireValue row aux w == sign
-
-def witnesses (row : Six Bool) : List (Four Bool) := auxiliaryStates.filter (cnfChainValid row)
-def rawBinaryParityClauses (n : Nat) : Nat := Nat.pow 2 (n - 1)
-def extendedPositXClauses (n : Nat) : Nat := 4 * (n - 2) + 2
-
-abbrev Clause6 := Six (Option Bool)
-def clauseWidth : Clause6 → Nat
-  | (p0, p1, p2, p3, p4, p5) => [p0, p1, p2, p3, p4, p5].countP Option.isSome
-def agrees (bit : Bool) (pol : Option Bool) : Bool := pol.any (fun sign => bit == sign)
-def clauseValid : Six Bool → Clause6 → Bool
-  | (b0, b1, b2, b3, b4, b5), (p0, p1, p2, p3, p4, p5) =>
-    agrees b0 p0 || agrees b1 p1 || agrees b2 p2 || agrees b3 p3 || agrees b4 p4 || agrees b5 p5
-
-def rawParityMaxterms32 : List Clause6 :=
-  (klein64.filter (fun row => !baseEvenParity6 row)).map fun (b0, b1, b2, b3, b4, b5) =>
-    (some (!b0), some (!b1), some (!b2), some (!b3), some (!b4), some (!b5))
-
-def rawCnf32Valid (row : Six Bool) : Bool := rawParityMaxterms32.all (clauseValid row)
-def allNonTautologicalClauses : List Clause6 := choices6 [none, some false, some true]
-
-theorem mem_allNonTautologicalClauses (c : Clause6) : c ∈ allNonTautologicalClauses := by
-  apply mem_choices6; intro pol; cases pol with | none => decide | some s => cases s <;> decide
-
-def widthFiveCounterexample (c : Clause6) : Bool :=
-  klein64.any fun row => baseEvenParity6 row && !(clauseValid row c)
-
-set_option maxRecDepth 2048 in
-private theorem width_five_check :
-    allNonTautologicalClauses.all (fun c =>
-      !decide (clauseWidth c ≤ 5) || widthFiveCounterexample c) = true := by decide
-
-theorem width_five_falsifies_valid_parity (c : Clause6) (hw : clauseWidth c ≤ 5) :
-    ∃ row, baseEvenParity6 row = true ∧ clauseValid row c = false := by
-  have h1 := List.all_eq_true.mp width_five_check c (mem_allNonTautologicalClauses c)
-  have h2 : widthFiveCounterexample c = true := by
-    simpa only [hw, decide_true, Bool.not_true, Bool.false_or] using h1
-  unfold widthFiveCounterexample at h2
-  obtain ⟨row, _, hce⟩ := List.any_eq_true.mp h2
-  obtain ⟨hpar, hneg⟩ := Bool.and_eq_true_iff.mp hce
-  refine ⟨row, hpar, ?_⟩
-  cases hv : clauseValid row c
-  · rfl
-  · simp [hv] at hneg
-
-private theorem witness_count_check :
-    klein64.all (fun row => (witnesses row).length == if baseEvenParity6 row then 1 else 0) = true := by
-  decide
-
-theorem witness_count (row : Six Bool) :
-    (witnesses row).length = if baseEvenParity6 row then 1 else 0 :=
-  beq_iff_eq.mp (List.all_eq_true.mp witness_count_check row (mem_klein64 row))
-
-theorem conservative_elimination (row : Six Bool) :
-    (∃ aux, cnfChainValid row aux = true) ↔ baseEvenParity6 row = true := by
-  have hcnt := witness_count row
-  cases hp : baseEvenParity6 row
-  · simp only [hp, Bool.false_eq_true, ite_false] at hcnt
-    have hemp : witnesses row = [] := List.length_eq_zero_iff.mp hcnt
-    constructor
-    · rintro ⟨aux, hv⟩
-      have hm : aux ∈ witnesses row := List.mem_filter.mpr ⟨mem_auxiliaryStates aux, hv⟩
-      simp [hemp] at hm
-    · intro himp; contradiction
-  · simp only [hp, ite_true] at hcnt
-    constructor
-    · intro _; rfl
-    · intro _
-      obtain ⟨aux, hsing⟩ := List.length_eq_one_iff.mp hcnt
-      have hm : aux ∈ witnesses row := by simp [hsing]
-      exact ⟨aux, (List.mem_filter.mp hm).2⟩
-
-theorem cayley_throat_and_projective_meet_verified :
-    let u2 := QRatio.ofInt 2; let u3 := QRatio.ofInt 3; let u6 := QRatio.ofInt 6
-    let v2 : QRatio := ⟨2, 49⟩; let v3 : QRatio := ⟨3, 49⟩; let v6 : QRatio := ⟨6, 49⟩
-    let r2Out := ((u2.mul u2).add (u3.mul u3)).add (u6.mul u6)
-    let r2In  := ((v2.mul v2).add (v3.mul v3)).add (v6.mul v6)
-    let phiOut := cayleyFold u2 u3 u6; let phiIn := cayleyFold v2 v3 v6
-    let meet := projectiveMeet 1 (-1) 1 1 (-1) (-1)
-    (r2Out.eqv (QRatio.ofInt 49) = true ∧ (QRatio.ofInt 1).lt r2Out = true ∧
-     r2In.eqv ⟨1, 49⟩ = true ∧ r2In.lt ⟨1, 8⟩ = true) ∧
-    (phiOut.eqv ⟨⟨-24, 25⟩, ⟨2, 25⟩, ⟨3, 25⟩, ⟨6, 25⟩⟩ = true ∧
-     phiIn.eqv  ⟨⟨24, 25⟩,  ⟨2, 25⟩, ⟨3, 25⟩, ⟨6, 25⟩⟩ = true ∧
-     phiOut.normSq.eqv (QRatio.ofInt 1) = true ∧ phiIn.normSq.eqv (QRatio.ofInt 1) = true ∧
-     phiOut.eqv phiIn.kleinThroatFlip = true ∧ phiOut.eqv phiIn.antipode = false ∧
-     phiOut.octantAddr.eqv phiIn.octantAddr = true ∧
-     phiOut.beyondWaist = true ∧ phiIn.beyondWaist = false) ∧
-    (meet = (2, 2, 0) ∧ meet.2.2 = 0 ∧
-     1 * meet.1 + (-1) * meet.2.1 + 1 * meet.2.2 = 0 ∧
-     1 * meet.1 + (-1) * meet.2.1 + (-1) * meet.2.2 = 0) := by decide
-
-theorem voucher_42_div_13_settled :
-    let X := SymbolicVoucher.positX
-    let lhs := SymbolicVoucher.scale 3 (SymbolicVoucher.add (SymbolicVoucher.scale 5 X) (SymbolicVoucher.const 2))
-    let rhs := SymbolicVoucher.add (SymbolicVoucher.scale 2 X) (SymbolicVoucher.const 48)
-    let obstructionIdeal := SymbolicVoucher.sub lhs rhs
-    let xSettled := SymbolicVoucher.settleVoucher lhs rhs
-    (42 : Nat) % 13 = 3 ∧
-    ((List.range 100).all (fun n => decide (3 * (5 * (n : Int) + 2) ≠ 2 * (n : Int) + 48))) = true ∧
-    obstructionIdeal.c0.eqv (QRatio.ofInt (-42)) = true ∧
-    obstructionIdeal.c1.eqv (QRatio.ofInt 13) = true ∧
-    xSettled.eqv ⟨42, 13⟩ = true ∧
-    (lhs.evalAt xSettled).eqv (rhs.evalAt xSettled) = true := by decide
-
-theorem tseitin_chain_compression_verified :
-    (klein64.length = 64 ∧ klein64.Nodup ∧ auxiliaryStates.length = 16 ∧ auxiliaryStates.Nodup) ∧
-    (tseitinChain18.length = 18 ∧ tseitinChain18.all (fun c => c.length ≤ 3) = true ∧
-     rawParityMaxterms32.length = 32 ∧ rawParityMaxterms32.all (fun c => clauseWidth c == 6) = true) ∧
-    (rawBinaryParityClauses 6 = 32 ∧ extendedPositXClauses 6 = 18 ∧
-     rawBinaryParityClauses 10 = 512 ∧ extendedPositXClauses 10 = 34 ∧
-     rawBinaryParityClauses 20 = 524288 ∧ extendedPositXClauses 20 = 74) ∧
-    (klein64.all (fun row => rawCnf32Valid row == baseEvenParity6 row) = true) ∧
-    (klein64.all (fun row =>
-      auxiliaryStates.all (fun aux => cnfChainValid row aux == extendedChainValid row aux)) = true) := by decide
-
-theorem act_of_positing_X_verified :
-    (∀ n : Int, 3 * (5 * n + 2) ≠ 2 * n + 48) ∧
-    (∀ row : Six Bool, (∃ aux, cnfChainValid row aux = true) ↔ baseEvenParity6 row = true) ∧
-    (∀ row : Six Bool, (witnesses row).length = if baseEvenParity6 row then 1 else 0) ∧
-    (∀ c : Clause6, clauseWidth c ≤ 5 → ∃ row, baseEvenParity6 row = true ∧ clauseValid row c = false) :=
-  ⟨voucher_no_integer_root, conservative_elimination, witness_count, width_five_falsifies_valid_parity⟩
-
-end RFOG.ActOfPositingX
-```
-
-核验要义总揽：（1）`cayley_throat_and_projective_meet_verified` 证实平直球外点 $(2,3,6)$（$r_{\mathrm{out}}^2 = 49 > 1$）与亚视界内点 $(\frac{2}{49},\frac{3}{49},\frac{6}{49})$（$r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$）折叠后同处单位三球 $S^3(\mathbb{Q})$（模方皆为 `1`）、互为赤道反射 $\operatorname{KleinFlip}$ 且不等于射影对径元 `antipode`，二者在 $\mathcal{E}_{1/8}$ 上共享同一正卦限地址 $(\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25})$，同时平行直线 $x-y\pm 1 = 0$ 交于射影赤道 $X_2 = 0$ 上的 $(2,2,0) \sim [1:1:0]$；（2）`voucher_no_integer_root` 与 `voucher_42_div_13_settled` 全称证明一切整数 $n \in \mathbb{Z}$ 均非 $3(5n+2) = 2n+48$ 之解，而未特化凭证 `positX = ⟨0, 1⟩` 一步凝出 $13X - 42 = 0$ 并兑付 $X = \frac{42}{13}$；（3）`tseitin_chain_compression_verified` 与 `act_of_positing_X_verified` 在全部 `64 × 16` 组基态—辅助态赋值上核实 `18` 条显式蔡廷宽 $\le 3$ 子句与链式门定义 `extendedChainValid` 逐点一致，且经存在量词消隐 $\exists \mathrm{aux}$ 后在全部 `64` 个 `Klein64` 基态上与 `32` 条满宽六元子句及 `baseEvenParity6` 完全等价（每个偶态具唯一内部桥梁见证、奇态具 `0` 见证），同时任意宽度 $\le 5$ 的非重言子句必误杀至少一个合法偶态。
+1. **球外 $r_{\mathrm{out}}^2 = 49$ 穿腰同址与射影赤道交点**：平直球外点 $(2,3,6)$（$r_{\mathrm{out}}^2 = 4 + 9 + 36 = 49 > 1$）与亚视界内点 $(\frac{2}{49},\frac{3}{49},\frac{6}{49})$（$r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$）经凯莱映射分别折叠为 $(-\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25})$ 与 $(+\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25})$，二者模方皆为 $\frac{576 + 4 + 9 + 36}{625} = 1$，同处单位三球 $S^3(\mathbb{Q})$，互为跨腰反射 $\operatorname{KleinFlip}$（且异于四分量全取反的射影对径元），并在 $\mathcal{E}_{1/8}$ 上共享同一正卦限地址 $(\frac{24}{25},\frac{2}{25},\frac{3}{25},\frac{6}{25})$；同时平行直线 $X_0 - X_1 \pm X_2 = 0$ 的齐次叉积为 $(1,-1,1)\times(1,-1,-1) = (2,2,0) \sim [1:1:0]$，精确落于射影赤道 $X_2 = 0$；
+2. **全称整数无根与 $\frac{42}{13}$ 凭证一步兑付**：对任意整数 $n \in \mathbb{Z}$，方程 $3(5n+2) = 2n+48$ 等价于 $13n = 42$，因带余除法 $42 = 3 \times 13 + 3$ 余数为 $3 \neq 0$，故在 $\mathbb{Z}$ 上恒无解；而一阶未特化凭证对 $(0, 1) \leftrightarrow X$ 经正向线性运算凝出阻碍主理想 $13X - 42 = 0$，一步求商兑付唯一有理解 $X = \frac{42}{13} \in \mathbb{Q} \setminus \mathbb{Z}$（代入两侧同得 $\frac{236}{13}$）；
+3. **蔡廷 `18` 子句唯一见证消隐与宽 $\le 5$ 非重言子句全称证伪**：无辅助偶校验子句数 $2^{n-1}$ 与蔡廷链子句数 $4(n-2)+2$ 在 $n = 6, 10, 20$ 处依次为 $32$ 对比 $18$、$512$ 对比 $34$、$524{,}288$ 对比 $74$；在 `Klein64` 全部 $64 \times 16 = 1024$ 组基态—四辅助线赋值上，`18` 条显式宽 $\le 3$ 子句与四级异或链 $X_1 = b_0\oplus b_1,\; X_2 = X_1\oplus b_2,\; X_3 = X_2\oplus b_3,\; X_4 = X_3\oplus b_4 = b_5$ 逐点一致，消隐辅助变元后每个偶校验基态恰有 `1` 组内部见证、奇校验基态恰有 `0` 组见证（与 `32` 条满宽六元子句完全等价），而任意宽度 $\le 5$ 的非重言六元子句因至少漏掉一枚基变元 $b_j$，在使其文字全假的赋值上通过单独翻转 $b_j$ 必误杀至少一个合法偶态。
 :::
 
 ::: {.problem #prob-ch38-optimal-extension-variable-discovery-and-circuit-compression title="最优蔡廷／扩展弗雷格辅助变量 `[设 X]` 的多项式自动合成边界与有界深度偶校验电路下界桥接（OPEN）"}
@@ -405,7 +156,7 @@ end RFOG.ActOfPositingX
 本节严格执行全书四层认识论契约（对应原始命题总账 **[A182](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-191`］；第 3 款所列代数几何、数理逻辑与电路复杂性定理属外部经典文献结果，未在本书 Lean 仓库形式化）：
 
 1. **Lean 4 机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-posit-x-omega-axiom-free-anchors] 的 `8` 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，`declarations[<gid>].axioms = []`）与 [@thm-ch38-posit-x-cayley-throat-escape-divider-anchors] 的 `14` 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`；其中 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) 需 `Nonzero p q`，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 需 $p \neq 0$，[`conformalInv_involutive`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive) 需 $\operatorname{minkowskiNormSq}(x) \neq 0$，[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) 需实数 $M > 0, r > 0$，[`finite_layer_projection_escape`](lean:D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape) 需 `[CompleteSpace V]` 与闭线性子空间，[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) 需 `[Nonempty X]`，[`diagonal_prime_observables_cannot_recover_relative_phase`](lean:D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 证明于 $2\times 2$ 单比特矩阵）严格覆盖其各自陈述的射影圆闭合、共形与咽喉反演、查表前瞻失效、对角相位盲区、正交补逃逸、物理整除机与四元词序分离定理；
-2. **零浮点精确算术、全称整数无根与布尔穷举账本（`手工推导` / `NUM`）**：一般 $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 凯莱穿腰反射恒等式与任意 $n \ge 1$ 无辅助偶校验 CNF 紧下界 $2^{n-1}$ 及 $n \ge 3$ 蔡廷 $4(n-2)+2$ 链式构造由正文初等推导确立；而具体算例 $\Phi(2,3,6)$ 与 $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 的 $S^3(\mathbb{Q})$ 单位模长、$\operatorname{KleinFlip}$ 对比 `antipode`、$\mathcal{E}_{1/8}$ 同址着陆、$\mathbb{QP}^2$ 平行线交点 $(2,2,0)$、全称整数无根 `∀ n : Int, 3 * (5 * n + 2) ≠ 2 * n + 48` 与 `positX` 兑付 $\frac{42}{13}$、$n = 6, 10, 20$ 样本子句数及 $n = 6$ 宽 $\le 5$ 非重言子句全称证伪与 `18` 子句唯一见证消隐均由 `RFOG.ActOfPositingX` 内核核实；
+2. **零浮点精确算术、全称整数无根与布尔穷举账本（`手工推导` / `NUM`）**：一般 $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 凯莱穿腰反射恒等式与任意 $n \ge 1$ 无辅助偶校验 CNF 紧下界 $2^{n-1}$ 及 $n \ge 3$ 蔡廷 $4(n-2)+2$ 链式构造由正文初等推导确立；而具体算例 $\Phi(2,3,6)$ 与 $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 的 $S^3(\mathbb{Q})$ 单位模长、$\operatorname{KleinFlip}$ 对比射影对径元、$\mathcal{E}_{1/8}$ 同址着陆、$\mathbb{QP}^2$ 平行线交点 $(2,2,0)$、全称整数无根 $\forall n \in \mathbb{Z},\; 3(5n + 2) \neq 2n + 48$ 与线性凭证兑付 $\frac{42}{13}$、$n = 6, 10, 20$ 样本子句数及 $n = 6$ 宽 $\le 5$ 非重言子句全称证伪与 `18` 子句唯一见证消隐均由精确有理算术与有限表穷举逐项核实；
 3. **外部经典科学文献归属（文献结果，未在本书形式化）**：古典球极投影可追溯至托勒密《平球仪》（Ptolemy, *Planisphaerium*, 公元 2 世纪），有理正交代数参数化与射影变换群纲领见 A. Cayley, *"Sur quelques propriétés des déterminants gauches"*, *Journal für die reine und angewandte Mathematik* 32, 119–123（1846）与 F. Klein, *Vergleichende Betrachtungen über neuere geometrische Forschungen*（*Erlanger Programm*, A. Deichert, Erlangen, 1872）；交换环素谱 $\operatorname{Spec}(R)$、扎里斯基拓扑与整环素谱 $\operatorname{Spec}(\mathbb{Q}[X])$ 一般点 $\eta_{\mathrm{gen}} = (0)$（闭包 $\operatorname{Spec}(\mathbb{Q}[X])$、剩余域 $\mathbb{Q}(X)$）见 A. Grothendieck & J. Dieudonné, *Éléments de géométrie algébrique: I. Le langage des schémas*, *Publications Mathématiques de l'IHÉS* 4, 5–228（1960；第 0 章 §2.1 第 21 页起，第 I 章 §1.1 第 80 页起与 §§2.1–2.2 第 97 页起）；代数学移项与平衡消元起源见 Muḥammad ibn Mūsā al-Khwārizmī, *Al-Kitāb al-mukhtaṣar fī ḥisāb al-jabr wa-l-muqābala*（巴格达, 约 820 年）与 F. Viète, *In artem analyticem isagoge*（J. Mettayer, Tours, 1591）；一阶逻辑显式函数定义保守扩张定理见 J. R. Shoenfield, *Mathematical Logic*, §4.6 *"Extensions by Definitions"*（Addison-Wesley, Reading, MA, 1967）；引入辅助门变元将布尔电路线性折叠为等可满足 `3-CNF` 的扩展变换见 G. S. Tseitin, *"On the Complexity of Derivation in Propositional Calculus"*, *Zapiski Nauchnykh Seminarov LOMI* 8, 234–259（1968；英译 *Seminars in Mathematics* 8, 115–125, 1970）；扩展归结与扩展弗雷格系统见 S. A. Cook & R. A. Reckhow, *"The Relative Efficiency of Propositional Proof Systems"*, *The Journal of Symbolic Logic* 44(1), 36–50（1979）；深度 $d \ge 2$ 的有界常数深度 $\mathrm{AC}^0$ 奇偶电路超多项式规模下界与 $2^{\Omega(n^{1/(d-1)})}$ 紧指数规模下界分别见 M. Furst, J. B. Saxe & M. Sipser, *"Parity, Circuits, and the Polynomial-Time Hierarchy"*, *Mathematical Systems Theory* 17(1), 13–27（1984）与 J. Håstad, *"Almost Optimal Lower Bounds for Small Depth Circuits"*, in *Proceedings of the Eighteenth Annual ACM Symposium on Theory of Computing (STOC '86)*, pp. 6–20（ACM, New York, 1986）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：将 `设 X` 的局部“外球”体感诠释为 $2^3 \hookrightarrow 4^3$ 母体复原与 $\mathbb{F}_{64}$ 穿腰反射、将未特化不定元诠释为逆去相干未来信用凭证并统合四步拆桥的五元组 $\mathfrak{A}_{\mathrm{PositX}}$（[@def-ch38-act-of-positing-x-klein-throat-and-conservative-bridge-model]）严格属 **`MODEL`** 理论综合；最优扩展定义自动发现与 $\mathrm{NP}$ 显式函数在无限制深度全二元扇入-$2$ 基 $B_2$ 电路上的超线性／超多项式门数下界严格保持红色 **`OPEN`**（[@prob-ch38-optimal-extension-variable-discovery-and-circuit-compression]）。
 :::

@@ -32,14 +32,7 @@ $$
 :::
 
 ::: proof
-在源码文件 `D5/S3/QuantumContext/ParallelogramNormLaw.lean:22` 中，完整证明脚本仅有一行精确项构造：
-
-```lean
-theorem inner_product_norm_parallelogram_law {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] (x y : E) :
-    ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
-  exact parallelogram_law_with_norm ℝ x y
-```
+在源码文件 `D5/S3/QuantumContext/ParallelogramNormLaw.lean:22` 中，该冻结声明直接由单步精确项应用定理 `parallelogram_law_with_norm`（特化至实数域 $\mathbb{R}$ 与向量 $x, y \in E$）证得。
 
 在所钉 Mathlib 的 `Mathlib.Analysis.InnerProductSpace.Basic` 中，`parallelogram_law_with_norm` 先用 `sq` 将平方改写为乘法，再调用 `parallelogram_law_with_norm_mul`；后者将范数乘积改写为自内积的实部，调用内积恒等式 `parallelogram_law`。手算时也可将和差范数平方分别按 `norm_add_sq_real` 与 `norm_sub_sq_real` 展开为 $\norm{x}^2 + 2\langle x, y\rangle_{\mathbb{R}} + \norm{y}^2$ 与 $\norm{x}^2 - 2\langle x, y\rangle_{\mathbb{R}} + \norm{y}^2$，再将正负交叉内积项 $\pm 2\langle x, y\rangle_{\mathbb{R}}$ 成对抵消。源码末尾紧接着执行 `#print axioms inner_product_norm_parallelogram_law`，确认无任何外部未证假设。完整证明由 Lean 内核检查。
 :::
