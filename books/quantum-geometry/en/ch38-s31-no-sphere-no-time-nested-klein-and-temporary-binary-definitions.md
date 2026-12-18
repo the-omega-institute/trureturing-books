@@ -87,7 +87,7 @@ We now turn to the second breakthrough of our epigraph—**why "there is no time
 
    $$
    \begin{aligned}
-   W_* &\;:=\; \sum_{k=0}^{9} m_k \cdot 2^{6k} \;=\; \mathtt{0x0A95A95A95A95A95} \;=\; 762{,}701{,}695{,}551{,}683{,}221, \qquad m_k := \begin{cases} 21, & k \equiv 0 \pmod 2, \\ 42, & k \equiv 1 \pmod 2, \end{cases} \\
+   W_* &\;:=\; \sum_{k=0}^{9} m_k \cdot 2^{6k} \;=\; \mathtt{0x0A95A95A95A95A95} \;=\; 762{,}701{,}918{,}432{,}221{,}845, \qquad m_k := \begin{cases} 21, & k \equiv 0 \pmod 2, \\ 42, & k \equiv 1 \pmod 2, \end{cases} \\
    \operatorname{kleinNestedZoom}(w) &\;:=\; \Bigl(\bigl((w_{60} \ll 6) \mathbin{\&} \mathsf{M}_{60}\bigr) \;\mathbin{|}\; (w_{60} \gg 54)\Bigr) \;\oplus\; \mathsf{M}_{60}, \qquad \forall m \in \mathbb{N},\quad \operatorname{iterKleinZoom}(m, W_*) \;=\; W_*.
    \end{aligned} \tag{38.31.3}
    $$
@@ -144,7 +144,7 @@ Atop the `Klein64` nested carrier and rational Cayley folding map, define the **
 :::
 
 ::: {.example #ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit title="Zero-Import Lean 4 Audit: 8-Node Twisted Cycle 256 → 0 / 2 Binary Obstruction, r = 1/3 vs. r = 3 Cayley |w| = 4/5 and Spatial 3/5 Collapse, Universal m-Generation Zoom Fixed Point W*, and Nine-Depth Temporary Time-Cursor Rejoin (manual derivation / NUM)"}
-The self-contained zero-import Lean 4 module `RFOG.TimelessSphereslessNestedKlein` below (compiling with zero output under `lean +leanprover/lean4:v4.35.0`) uses zero axioms, cross-multiplied `QRatio` pairs, `60`-bit `UInt64` operations, structural induction, and `decide` to verify: (1) across all `256` binary assignments on the $8$-node twisted cycle, `0` global assignments survive whereas `[0, 255]` (`2` assignments) hold on the local open chart; (2) $r = \frac{1}{3}$ and $r = 3$ carry opposite waist signs ($+\frac{4}{5}$ and $-\frac{4}{5}$) yet collapse upon sign dissolution to $\frac{4}{5}$ while sharing axial spatial coordinate $\frac{3}{5}$ and unit squared norm $1$; (3) `timelessNestedKlein60 = 0x0A95A95A95A95A95` satisfies `iterKleinZoom m W* = W*` for **every natural depth $m \in \mathbb{N}$**, while all nine temporary cuts `cutDepth ∈ {1..9}` produce pairwise distinct `(pastPart, futurePart)` pairs that rejoin $100\%$ losslessly to `W*`:
+The self-contained zero-import Lean 4 module `RFOG.TimelessSphereslessNestedKlein` below (compiling with zero output under `lean +leanprover/lean4:v4.35.0`) uses zero `sorry` or custom axioms (relying solely on Lean 4's standard `Init` axioms `propext`, `Classical.choice`, and `Quot.sound` via `UInt64` and `decide`), together with cross-multiplied `QRatio` pairs, `60`-bit `UInt64` operations, structural induction, and `decide` to verify: (1) across all `256` binary assignments on the $8$-node twisted cycle, `0` global assignments survive whereas `[0, 255]` (`2` assignments) hold on the local open chart; (2) $r = \frac{1}{3}$ and $r = 3$ carry opposite waist signs ($+\frac{4}{5}$ and $-\frac{4}{5}$) yet collapse upon sign dissolution to $\frac{4}{5}$ while sharing axial spatial coordinate $\frac{3}{5}$ and unit squared norm $1$; (3) `timelessNestedKlein60 = 0x0A95A95A95A95A95` satisfies `iterKleinZoom m W* = W*` for **every natural depth $m \in \mathbb{N}$**, while all nine temporary cuts `cutDepth ∈ {1..9}` produce pairwise distinct `(pastPart, futurePart)` pairs that rejoin $100\%$ losslessly to `W*`:
 
 ```lean
 namespace RFOG.TimelessSphereslessNestedKlein

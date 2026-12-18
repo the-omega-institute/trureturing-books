@@ -87,7 +87,7 @@
 
    $$
    \begin{aligned}
-   W_* &\;:=\; \sum_{k=0}^{9} m_k \cdot 2^{6k} \;=\; \mathtt{0x0A95A95A95A95A95} \;=\; 762{,}701{,}695{,}551{,}683{,}221, \qquad m_k := \begin{cases} 21, & k \equiv 0 \pmod 2, \\ 42, & k \equiv 1 \pmod 2, \end{cases} \\
+   W_* &\;:=\; \sum_{k=0}^{9} m_k \cdot 2^{6k} \;=\; \mathtt{0x0A95A95A95A95A95} \;=\; 762{,}701{,}918{,}432{,}221{,}845, \qquad m_k := \begin{cases} 21, & k \equiv 0 \pmod 2, \\ 42, & k \equiv 1 \pmod 2, \end{cases} \\
    \operatorname{kleinNestedZoom}(w) &\;:=\; \Bigl(\bigl((w_{60} \ll 6) \mathbin{\&} \mathsf{M}_{60}\bigr) \;\mathbin{|}\; (w_{60} \gg 54)\Bigr) \;\oplus\; \mathsf{M}_{60}, \qquad \forall m \in \mathbb{N},\quad \operatorname{iterKleinZoom}(m, W_*) \;=\; W_*.
    \end{aligned} \tag{38.31.3}
    $$
@@ -144,7 +144,7 @@
 :::
 
 ::: {.example #ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit title="零导入 Lean 4 核验：8 节点克莱因环 256 → 0 / 2 二元阻塞、r = 1/3 与 r = 3 凯莱径向 |w| = 4/5 及空间 3/5 合一、十代嵌套字 W* 全称 m 代变焦不动点与九级临时时间游标无损缝合（手工推导 / NUM）"}
-以下自包含零外部导入的 Lean 4 模块 `RFOG.TimelessSphereslessNestedKlein`（在 `lean +leanprover/lean4:v4.35.0` 下零输出编译通过）不依赖任何公理，以整数交叉相乘有理对 `QRatio`、`60`-bit `UInt64` 位运算、结构归纳与 `decide` 完整核实：（1）$8$ 节点扭转克莱因环上全部 `256` 种二元赋值的全局自洽数为 `0`、局部开图卡自洽数为 `2`（`[0, 255]`）；（2）$r = \frac{1}{3}$ 与 $r = 3$ 具相反腰面符号（$+\frac{4}{5}$ 与 $-\frac{4}{5}$），撤除二元符号后同归 $\frac{4}{5}$ 且共享轴向空间坐标 $\frac{3}{5}$ 与单位模方 $1$；（3）十代静态字 `timelessNestedKlein60 = 0x0A95A95A95A95A95` 对**一切自然数深度 $m \in \mathbb{N}$** 满足 `iterKleinZoom m W* = W*`，且在全部九个切割深度 `cutDepth ∈ {1..9}` 上生成的表观 `(过去, 未来)` 切片两两互异并在撤刀后 $100\%$ 还原为 `W*`：
+以下自包含零外部导入的 Lean 4 模块 `RFOG.TimelessSphereslessNestedKlein`（在 `lean +leanprover/lean4:v4.35.0` 下零输出编译通过）不含任何 `sorry` 或自定义公理（仅经 `UInt64` 与 `decide` 使用标准内核公理 `propext`、`Classical.choice` 与 `Quot.sound`），以整数交叉相乘有理对 `QRatio`、`60`-bit `UInt64` 位运算、结构归纳与 `decide` 完整核实：（1）$8$ 节点扭转克莱因环上全部 `256` 种二元赋值的全局自洽数为 `0`、局部开图卡自洽数为 `2`（`[0, 255]`）；（2）$r = \frac{1}{3}$ 与 $r = 3$ 具相反腰面符号（$+\frac{4}{5}$ 与 $-\frac{4}{5}$），撤除二元符号后同归 $\frac{4}{5}$ 且共享轴向空间坐标 $\frac{3}{5}$ 与单位模方 $1$；（3）十代静态字 `timelessNestedKlein60 = 0x0A95A95A95A95A95` 对**一切自然数深度 $m \in \mathbb{N}$** 满足 `iterKleinZoom m W* = W*`，且在全部九个切割深度 `cutDepth ∈ {1..9}` 上生成的表观 `(过去, 未来)` 切片两两互异并在撤刀后 $100\%$ 还原为 `W*`：
 
 ```lean
 namespace RFOG.TimelessSphereslessNestedKlein
