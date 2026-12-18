@@ -49,6 +49,12 @@
 
    这正是矩阵迹恒等式 $\operatorname{Tr}(\mathbf{I}_3 - \mathbf{n}\mathbf{n}^\top) = 3 - \operatorname{Tr}(\mathbf{n}^\top\mathbf{n}) = 2$ 与 $\operatorname{Tr}(\mathbf{n}\mathbf{n}^\top) = 1$ 的几何真身：每根轴自身的横向投影平方长与纵向投影平方深恒满足 $(1 - n_i^2) + n_i^2 = 1$，而在旋转二进制观测方向 $\mathbf{n}$ 时，横向投影平方长在三根轴之间重新调配而总和恒锁死为 $\mathcal{L}_{\mathrm{lines}}(\mathbf{n}) \equiv 2$，纵向投影平方深亦在三根轴之间重新调配而总和独立锁死为 $\mathcal{P}_{\mathrm{point}}(\mathbf{n}) \equiv 1$，在永远残缺的局部视野里兑现了精确的旋转守恒律！
 
+::: {.theorem #thm-ch38-sightline-coordinate-projection title="视线正交投影、主轴坍缩和带符号轴可见数" lean="D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.principal_axis D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.projection_laws D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.visible_count"}
+设 $\mathbf v\ne0$ 是有限坐标标架上的视线向量，$S=\sum_j v_j^2$。第 $i$ 根单位轴在屏上的向量为 $\mathbf e_i-v_i\mathbf v/S$，它与 $\mathbf v$ 正交，平方长度为 $1-v_i^2/S$。纵向权重 $v_i^2/S$ 的总和为 $1$，横向权重的总和为轴数减 $1$。三维时这给出式（38.32.1）的 $2+1=3$，且各轴的屏上长度不能同时保持为 $1$。
+
+屏上的第 $i$ 根轴恰在 $\mathbf v$ 是 $\mathbf e_i$ 的非零倍数时坍缩为零。沿主轴观看时，其余两根单位轴保持不变。以 $\mathbf v\cdot\mathbf x>0$ 为可见条件，每个非零坐标恰贡献一个可见的带符号半轴，零坐标贡献零个。
+:::
+
 ---
 
 ## 38.32.2 十四项通用冻结锚点、四进制 4 × 3 = 12 三正交圆与 64 卦八场各向同性及极小圆弧体“边界即体”自对偶 {#sec-ch38-32-2}
