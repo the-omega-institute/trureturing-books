@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "502a94899a0b4abe8267047b48301b8b863ea7fc",
-  "pinned_at": "2026-12-18T09:57:22Z",
+  "commit": "fe1081782ad8b36d24b98b16299ee9af2799990a",
+  "pinned_at": "2026-12-18T10:56:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2415,6 +2415,19 @@
       "statement_id": "sha256:40c9e182f31ccee2eac4995d36b93b27e95d29201a640f555ba6212a7c1b6b2d",
       "line": 924,
       "signature": "theorem proper_time_tail_distance_le {a b β M p : ℝ} (ha : 0 < a) (hab : a < b) (hβ : 0 ≤ β) (hM : 0 ≤ M) (hp : 1 / 2 < p) (hp₂ : p < 2) : ∃ C : ℝ, 0 ≤ C ∧ ∀ ε, 0 ≤ ε → ∀ (Q₁ Q₂ : Measure (Icc a b)) [IsProbabilityMeasure Q₁] [IsProbabilityMeasure Q₂], (∀ t ∈ Icc a b, |survival Q₁ t - survival Q₂ t| ≤ ε) → (∀ᵐ w ∂Q₁, a < w.1) → (∀ᵐ w ∂Q₂, a < w.1) → Integrable (fun w => (w.1 - a) ^ (-p)) Q₁ → Integrable (fun w => (w.1 - a) ^ (-p)) Q₂ → (∫ w, (w.1 - a) ^ (-p) ∂Q₁) ≤ M → (∫ w, (w.1 - a) ^ (-p) ∂Q₂) ≤ M → IntegrableOn (properTimeTailDistanceDensity β Q₁ Q₂) (Ioc 0 (b - a)) ∧ (∫ x in Ioc 0 (b - a),",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples": {
+      "module": "D5/S3/Analytic/Interpolation/SeparatedTripleRecovery",
+      "name": "D5.S3.Analytic.Interpolation.SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples",
+      "kind": "theorem",
+      "statement_id": "sha256:816561d3ad8ae91c8f6e76fd5e005f5691bb8346da5ef37bdd0e48c33f97a286",
+      "line": 676,
+      "signature": "theorem exists_recovery_pair_of_separated_triples {I : Type*} {a b ε M : ℝ} (ha : 0 < a) (he : 0 ≤ ε) (cells : Finset I) (mass width : I → ℝ) (u v w : I → Icc a b) (base : Icc a b) {A : Set (Icc a b)} (hbase : base ∈ A) (hA : ∀ i ∈ cells, u i ∈ A ∧ v i ∈ A ∧ w i ∈ A) (hm : ∀ i ∈ cells, 0 ≤ mass i) (hmass : (∑ i ∈ cells, mass i) ≤ 1) (hwidth : ∀ i ∈ cells, 0 < width i ∧ width i / 8 ≤ (v i).1 - (u i).1 ∧ width i / 8 ≤ (w i).1 - (v i).1 ∧ (w i).1 - (u i).1 ≤ width i) (hsep : (cells : Set I).PairwiseDisjoint (fun i => Ico (u i).1 (w i).1)) (hpeak : ∀ i ∈ cells, mass i * (width i / a) ≤ ε) (moment ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
