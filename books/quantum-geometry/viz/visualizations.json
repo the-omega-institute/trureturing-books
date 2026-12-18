@@ -15113,6 +15113,142 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "hitchhikers-guide-klein64-dont-panic-sandbox",
+      "code": "OMEGA//DONT-PANIC",
+      "title": "Klein64 漫游指南与“不要恐慌”",
+      "title_en": "The Hitchhiker’s Guide to Klein64 and “Don’t Panic”",
+      "summary": "数清孤立余数 42 的原像，比较十三进制的欧氏商链，折叠远场点，检验沃尔什判别与前缀二分，再比较毛巾、巴别鱼和马文的几何读数。",
+      "summary_en": "Count the preimages of the orphaned remainder 42, compare Euclidean chains in base 13, fold far-field points, examine Walsh discrimination and prefix halving, and compare the towel, Babel fish and Marvin readouts.",
+      "path": "hitchhikers-guide-klein64-dont-panic-sandbox/",
+      "thumbnail": "hitchhikers-guide-klein64-dont-panic-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-18",
+      "chapter": 38,
+      "section": "38.26",
+      "presets": [
+        "orphan-remainder-42-preimages-and-meaning-collapse",
+        "base13-six-times-nine-54-anti-cancellation-clock",
+        "dont-panic-f64-farfield-damping-and-foveal-recenter",
+        "improbability-56-bridges-and-bistromathics-voucher",
+        "towel-double-cover-babel-pinch-and-marvin-osculation"
+      ],
+      "preset_titles": {
+        "orphan-remainder-42-preimages-and-meaning-collapse": {
+          "zh": "孤立余数 42：抹去除数后，Klein64 里 21 个除数 d = 43..63 都使 42 mod d = 42，两帧 0..127 里共 42 个原像；问题矢 qQ 被抹去，意义叉积 qQ × qA 坍缩为 0",
+          "en": "The orphaned remainder 42: with the divisor erased, the 21 divisors d = 43..63 of Klein64 all give 42 mod d = 42, and the two frames 0..127 hold 42 preimages; once the question ray qQ is erased the meaning cross product qQ × qA collapses to 0"
+        },
+        "base13-six-times-nine-54-anti-cancellation-clock": {
+          "zh": "十三进制的六乘九：4b + 2 只在 b = 13 时等于 54；54 ÷ 42 留下余数 12，欧氏钟走三拍 54 → 42 → 12 → 6 → 0，配平的 42 ÷ 42 一拍归零",
+          "en": "Six by nine in base 13: 4b + 2 equals 54 only at b = 13; 54 ÷ 42 leaves the remainder 12 and the Euclid clock ticks three beats 54 → 42 → 12 → 6 → 0, while the matched 42 ÷ 42 stops at once"
+        },
+        "dont-panic-f64-farfield-damping-and-foveal-recenter": {
+          "zh": "不要恐慌：凯莱图卡 Φ 把平直切面折上球面，(1000, 0, 0) 与 (1000, 500, 0) 同落紫色喉帽，两点的 d𝔽² 小于 1/8；共轭重标 p̄·p 把视点移回原点",
+          "en": "Don’t panic: the Cayley chart Φ folds the flat tangent floor onto the sphere, (1000, 0, 0) and (1000, 500, 0) both land in the violet throat cap, and their d𝔽² is below 1/8; the conjugate rescaling p̄·p brings the view back to the origin"
+        },
+        "improbability-56-bridges-and-bistromathics-voucher": {
+          "zh": "无限非概率引擎：η 从 1 到 0 重开 8 × 8 的 56 座副对角桥，判别率 1/8 → 1；目标位 101010₂ 的六级前缀二分 6 步对 43 步盲扫；txDemo 凭证净付 +1/8",
+          "en": "The Infinite Improbability Drive: η from 1 to 0 reopens the 56 off-diagonal bridges of the 8 × 8 board, success 1/8 → 1; the six prefix halvings of the target bits 101010₂ take 6 steps against a blind scan of 43; the txDemo voucher pays a net +1/8"
+        },
+        "towel-double-cover-babel-pinch-and-marvin-osculation": {
+          "zh": "毛巾、巴别鱼与马文：720° 双覆叠的提升 +1 → −1 → +1 配正交孔径零重叠；八维完备捏合 1/8 + 7/8 = 1；吻切残差 −28/65 在 R₁ = R₂ = 1 时归零",
+          "en": "Towel, Babel fish and Marvin: the lift +1 → −1 → +1 of the 720° double cover with the zero overlap of an orthogonal aperture; the complete eight-dimensional pinching 1/8 + 7/8 = 1; the osculation residual −28/65 vanishing at R₁ = R₂ = 1"
+        }
+      },
+      "tags": [
+        "克莱因 64",
+        "商余",
+        "十三进制",
+        "凯莱折叠",
+        "沃尔什判别",
+        "双重覆盖"
+      ],
+      "tags_en": [
+        "Klein64",
+        "Quotient and remainder",
+        "Base 13",
+        "Cayley fold",
+        "Walsh discrimination",
+        "Double cover"
+      ],
+      "theory": [
+        {
+          "label": "§38.26 · Klein64 漫游指南与“不要恐慌”",
+          "label_en": "§38.26 · The Hitchhiker’s Guide to Klein64 and “Don’t Panic”",
+          "href": "../zh/ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.html",
+          "href_en": "../en/ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm"
+        },
+        {
+          "gid": "D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

@@ -42,6 +42,10 @@
    \Bigl\lvert\bigl\{(a, d) \in \{0,\dots,63\} \times \{43,\dots,63\} \;\big|\; a \bmod d = 42\bigr\}\Bigr\rvert = 21, \qquad \mathbf{q}_Q \times \mathbf{q}_A = (1,0,1)\times(0,1,1) = (-1,-1,1) \neq \mathbf{0}, \qquad \mathbf{0} \times \mathbf{q}_A = \mathbf{q}_A \times \mathbf{q}_A = (0,0,0). \tag{38.26.1}
    $$
 
+::: {.viz src="hitchhikers-guide-klein64-dont-panic-sandbox" preset="orphan-remainder-42-preimages-and-meaning-collapse" height="500"}
+“深思”无除数孤立余数 `42` 的原像欠定与非阿贝尔意义坍缩（§38.26.1 `MODEL` 表征）：同台并置单帧 `Klein64` 内 `21` 组零商原像 $(42, d)$（$d \in \{43,\dots,63\}$）、两帧 $a < 128$ 内 `42` 组带余原像（含 $(96,54)$ 与 $(105,63)$）及 $\binom{6}{3} = 20$ 对有序正交 $2^3 \cap 2^3 = \{42\}$ 坐标三平面分解（无序 `10` 对），随进度抹去问题纯四元数 $\mathbf{q}_Q = (1,0,1) \to \mathbf{0}$ 实时观测意义叉积 $(-1,-1,1)$ 坍缩为零矢量 $(0,0,0)$。
+:::
+
 ---
 
 ## 38.26.2 十四项通用冻结锚点、十三进制 6 × 9 = 54 = 42₁₃ 的防湮灭弧差与“别慌（DON'T PANIC）”的 𝔽₆₄ 折叠救赎 {#sec-ch38-26-2}
@@ -81,6 +85,10 @@
      54 = \mathbf{1}\times 42 + \mathbf{12}, \qquad 42 = \mathbf{3}\times 12 + \mathbf{6}, \qquad 12 = \mathbf{2}\times 6 + \mathbf{0} \qquad \bigl(\gcd(54, 42) = 6,\;\; \text{活跃节拍 }3 > 1\bigr). \tag{38.26.3}
      $$
 
+::: {.viz src="hitchhikers-guide-klein64-dont-panic-sandbox" preset="base13-six-times-nine-54-anti-cancellation-clock" height="500"}
+封顶素数十三进制 $\mathtt{42}_{13} = 54 = 6 \times 9$ 与三拍防湮灭欧氏钟（§38.26.2 `MODEL` 表征）：对照唯一满足 $4b + 2 = 54$ 的封顶素数基 $b = 13$（锁住 $8^3 - 7^3 = 169 = 13^2$ 与卡西尼双锁 $5 \times 13 - 8^2 = +1$、$8 \times 21 - 13^2 = -1$）及同基配平 $(42, 42)$ 的 `1` 拍零余数死晶停机，逐步走完 $(54, 42)$ 的非零残差 $54 \bmod 42 = 12$ 三拍辗转求商链 `54 → 42 → 12 → 6 → 0`（连分数 $[1; 3, 2] = \frac{9}{7}$）。
+:::
+
 2. **“全视角漩涡”对比指南封面“别慌（`DON'T PANIC`）”：平直切空间无穷发散恐惧与 $\mathbb{F}_{64}$ 凯莱折叠救赎（`手工推导` / `NUM` + `MODEL`）**：
    原著中最恐怖的精神刑具“全视角漩涡（Total Perspective Vortex）”向受刑者展示无边无际的线性宇宙全景，并在微尘旁标出“你在这里”，令心智因自身的趋零比重 $\frac{1}{R^2} \xrightarrow{R \to \infty} 0$ 而崩溃；而《漫游指南》之所以风靡银河，首先因为封面上印着硕大友善的 **`DON'T PANIC`（别慌）**。在[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)的凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 中，这两极心境对应着**平直切平面 $\mathbb{Q}^3$ 与有向凯莱球面提升图卡 $\Phi : \mathbb{Q}^3 \to S^3(\mathbb{Q}) \setminus \{(-1,\mathbf{0})\}$ 的有理几何对决**：
    - 在未折叠的平直欧氏切空间中，远处一对天体 $\mathbf{u} = (1000, 0, 0)$ 与 $\mathbf{v} = (1000, 500, 0)$ 的欧氏距离平方暴涨至 $\lVert\mathbf{u} - \mathbf{v}\rVert^2 = 500^2 = \mathbf{250{,}000}$；一旦切入有向球面图卡 $\Phi$ 上经 $\frac{1}{4}$ 归一化的**拉回弦长平方**（注：归一化弦长度规为 $d_{\mathbb{F}} = \frac{1}{2}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert$，其有理平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{(1 + \lVert\mathbf{u}\rVert^2)(1 + \lVert\mathbf{v}\rVert^2)} \in \mathbb{Q} \cap [0, 1]$ 免除根号但不直接称度规，并在对径商化前区分赤道对径点 $\pm\mathbf{e}_1$ 处的 $d_{\mathbb{F}}^2 = 1$）：对同时满足远场条件 $\lVert\mathbf{u}\rVert^2, \lVert\mathbf{v}\rVert^2 > 7$（从而各自相对延拓有向球极点 $\mathfrak{t}_\infty = (-1,\mathbf{0}) \in S^3(\mathbb{Q})$ 的弦长平方 $d_{\mathbb{F}}^2(\cdot,\mathfrak{t}_\infty) = \frac{1}{1+\lVert\cdot\rVert^2} < \frac{1}{8}$）且满足互距上界 $8\lVert\mathbf{u}-\mathbf{v}\rVert^2 < (1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)$ 的两枚远场天体（区别于原点至远点 $d_{\mathbb{F}}^2(\mathbf{0},\mathbf{u}) \to 1$），二者既各自落入极点 $\mathfrak{t}_\infty$ 的 $d_{\mathbb{F}}^2 < \frac{1}{8}$ 喉道帽内，相互弦长平方亦被压至 $<\frac{1}{8}$（锚定于 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）：
@@ -90,6 +98,10 @@
      $$
 
    - 反观观察者手边跨出的一步茶杯位移 $\mathbf{0} \to \mathbf{e}_1 = (1, 0, 0)$，却稳居对数尺度斜率峰值所在的自对偶赤道腰环 $d_{\mathbb{F}}^2(\mathbf{0}, \mathbf{e}_1) = \mathbf{\frac{1}{2}} = \kappa^*$（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)），且任一有理图卡态 $\mathbf{k}$ 对原点与延拓球极喉道 $\mathfrak{t}_\infty$ 的归一化弦长平方和恒等于 $\mathbf{1}$（如 $\mathbf{k} = (8, 0, 0)$ 给出 $\frac{64}{65} + \frac{1}{65} = 1$）；当观察者将注意力投向任一远端图卡代表元 $p = (1, \mathbf{u}_p)$ 时，共轭四元数左乘配合严格正标量 $1 + \lVert\mathbf{u}_p\rVert^2 > 0$ 的免除零射影重标 $\overline{p}\cdot p = (1 + \lVert\mathbf{u}_p\rVert^2, 0, 0, 0) \sim [1 : 0 : 0 : 0]$ 即在 `MODEL` 下将其归位至自身中央凹基点（既消解了“全视角漩涡”的无穷渺小感，又凭[§38.4](ch39-s04-orthogonal-self-folding.md)跨观察者客观不变公因子拒绝了赞福德“人工唯我宇宙”的狂妄错觉——这正是 **`DON'T PANIC`** 的几何底气！）。
+
+::: {.viz src="hitchhikers-guide-klein64-dont-panic-sandbox" preset="dont-panic-f64-farfield-damping-and-foveal-recenter" height="500"}
+“全视角漩涡”平直发散对比 `DON'T PANIC` 有向凯莱折叠救赎（§38.26.2 `MODEL` 表征）：将平直切空间 $\lVert\mathbf{u}-\mathbf{v}\rVert^2 = 250{,}000$ 的双远端天体 $(1000,0,0)$ 与 $(1000,500,0)$ 折入有向球面图卡 $\Phi : \mathbb{Q}^3 \to S^3(\mathbb{Q})$，由 `BigInt` 精确核验四分之一归一化弦长平方 $d_{\mathbb{F}}^2 = \frac{250{,}000}{1{,}250{,}002{,}250{,}001} < \frac{1}{8}$、局部茶杯步 $d_{\mathbb{F}}^2(\mathbf{0},\mathbf{e}_1) = \frac{1}{2}$、紫外—红外互补 $\frac{64}{65} + \frac{1}{65} = 1$（$\mathbf{k}=(8,0,0)$）及免除零共轭射影重标 $\overline{p}\cdot p = (65,0,0,0) \sim [1:0:0:0]$。
+:::
 
 ---
 
@@ -105,6 +117,10 @@
      P_{\mathrm{succ}}(\eta) = 1 - \frac{7\eta}{8} \;\Bigl(\eta = 1 \mapsto \mathbf{\frac{1}{8}},\; \eta = 0 \mapsto \mathbf{1}\Bigr), \qquad N_{\mathrm{seq}}(0 \to 42) = \mathbf{43} \;\text{对比}\; N_{\mathrm{prefix}}(64 \to 1) = \mathbf{6}, \qquad \Bigl(S_k = \frac{7}{8} \xrightarrow{v = 3/4} S_k' = \mathbf{\frac{1}{8}},\; \Delta S_{\mathrm{total}} = \mathbf{+\frac{1}{8}}\Bigr). \tag{38.26.5}
      $$
 
+::: {.viz src="hitchhikers-guide-klein64-dont-panic-sandbox" preset="improbability-56-bridges-and-bistromathics-voucher" height="500"}
+无限非概率引擎 `56` 桥相干对照、给定目标位六级前缀投影与餐馆凭证平账（§38.26.3 `MODEL` 表征）：在物理退相干域 $\eta \in [0, 1]$ 上对照 $\eta : 1 \to \frac{1}{2} \to 0$ 重开 $8 \times 8$ 算符的 `56` 座副对角桥（$P_{\mathrm{succ}} : \frac{1}{8} \to \frac{9}{16} \to 1$，线性熵 $S_\Omega : \frac{7}{8} \to \frac{21}{32} \to 0$）、给定目标位 $\mathtt{101010}_2$ 下的六级对角前缀二分 $\Pi_1,\dots,\Pi_6$（终端 $\Pi_6 = P_{42}$，`6` 步对比 `43` 步盲扫）及能量凭证 `txDemo = (7/8, 3/4, 1/8)` 平账（$S_k' = \frac{1}{8}$，净穿喉税 $+\frac{1}{8}$）。
+:::
+
 2. **三大漫游器物的精确几何解剖：毛巾、巴别鱼与偏执机器人马文（`手工推导` / `NUM` + `MODEL`）**：
    - **毛巾（随身双覆叠相位基准与正交零重叠视界护盾）**：由 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)，旋量平方覆叠 $z = w^2$ 无全局连续截面且底圆绕行 $360^\circ$ 必将叶号从 $+1$ 翻为 $-1$（满 $720^\circ$ 方归 $+1$），“永远知道自己的毛巾在哪”在 `MODEL` 下即随身携带一枚不随穿喉翻面迷失手性的局部旋量校准帧；而将局部测量孔径从 $\boldsymbol{\psi} = (1, 0)$ 正交旋至 $\boldsymbol{\phi} = (0, 1)$ 时，双端玻恩配对权重 $\lvert\langle\boldsymbol{\phi}, \boldsymbol{\psi}\rangle\rvert^2 = \mathbf{0}$（[`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight)，对径极点处亦有 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) $\kappa(p, 0) = 0$）——恰为“蒙上毛巾便在当前测量通道中对特拉尔贪吃兽实现零耦合隔离”提供了精准的投影正交模型（当然，在真实宏观物理中遮住眼睛并不会抹去未与观察者共轭锁定的外部客体力学作用，见 [@rem-ch38-dont-panic-epistemic-boundary]）；
    - **巴别鱼（标准计算基完备正交捏合求余与划分拓扑商分解翻译器）**：外来未知信号横跨 $8 \times 8$ 矩阵 $\mathbf{X}$ 的全部 `64` 格。任一完备记录测量 $P$ 均满足正交捏合勾股分解 $\lVert\mathbf{X}\rVert_{\mathrm{HS}}^2 = \lVert\Phi_P(\mathbf{X})\rVert_{\mathrm{HS}}^2 + \lVert\mathbf{X} - \Phi_P(\mathbf{X})\rVert_{\mathrm{HS}}^2$（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)，$2 \times 2$ 比特切片对应 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)）；当塞入耳道的“巴别鱼”取听者**标准计算基秩一投影族 $P_i = \lvert i\rangle\langle i\rvert$（$i \in \{0,\dots,7\}$）**执行对角捏合 $\Phi_P(\mathbf{X}) = \sum_{i=0}^7 P_i \mathbf{X} P_i$ 时，它在均匀相干态 $\boldsymbol{\rho}_0 = \frac{1}{8}\mathbf{J}_8$ 上将听者计算基下的 `56` 格副对角项悉数置零并给出 $1 = \frac{1}{8} + \frac{7}{8}$ 的质量二分；而在语义目标 `target` 于非空载体 $X$ 的读出纤维上恒定（$\operatorname{Refines}(\mathrm{target}, \mathrm{readout})$）的 `MODEL` 前提下，目标读出经听者划分拓扑连续商分解（[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition)，文学翻译类比属 `MODEL`）——这也呼应了原著“零模糊直译消去外交缓冲”的妙喻；
@@ -117,6 +133,10 @@
 | **3. 漩涡 vs `DON'T PANIC`** | 有向凯莱图卡弦长平方 $d_{\mathbb{F}}^2$ 与共轭射影重标 | $\frac{250{,}000}{1{,}250{,}002{,}250{,}001} < \frac{1}{8}$；$d_{\mathbb{F}}^2(\mathbf{0},\mathbf{e}_1) = \frac{1}{2}$；UV+IR $\equiv 1$ | `cayley_antipodal_closure`、[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md) | `LEAN ✓` 锚定 + `NUM` + `MODEL` |
 | **4. 非概率引擎与餐馆算术** | $\operatorname{dephase}_\eta$ `56` 桥对照、前缀投影与线性熵账 | $P_{\mathrm{succ}} : \frac{1}{8} \to 1$；给定目标位 `6` 步对比 `43` 步；`txDemo` $+\frac{1}{8}$ | `walsh_eight_optimal_success`、`landauer_identity_from_balances` | `LEAN ✓` 锚定 + `NUM` + `MODEL` |
 | **5. 毛巾·巴别鱼·马文** | $720^\circ$ 双覆叠、完备正交捏合与等径零弧差 | $+1 \xrightarrow{360^\circ} -1$；$1 = \frac{1}{8} + \frac{7}{8}$；$\mathcal{E}_{1\to 1} \equiv 0$ 对比 $-\frac{28}{65}$ | `circle_double_cover_history_lift`、`unread_state_orthogonal_projection` | `LEAN ✓` 锚定 + `NUM` + `MODEL` |
+
+::: {.viz src="hitchhikers-guide-klein64-dont-panic-sandbox" preset="towel-double-cover-babel-pinch-and-marvin-osculation" height="500"}
+漫游者三器几何解剖——毛巾、巴别鱼与马文（§38.26.3 `MODEL` 表征）：同台核验 $z = w^2$ 旋量双覆叠 $360^\circ$ 换叶 $+1 \to -1$／$720^\circ$ 复原配正交孔径零玻恩重叠 $\lvert\langle(0,1),(1,0)\rangle\rvert^2 = 0$（毛巾投影类比）、标准计算基秩一投影族 $P_i = \lvert i\rangle\langle i\rvert$ 在 $\boldsymbol{\rho}_0 = \frac{1}{8}\mathbf{J}_8$ 上的完备对角捏合质量二分 $\frac{1}{8} + \frac{7}{8} = 1$（巴别鱼）以及有界观察者 $\mathcal{E}_{1/8 \to 1}(1,0) = -\frac{28}{65}$ 对比马文等径零残差极限 $\mathcal{E}_{1 \to 1}(u,v) \equiv 0$。
+:::
 
 ---
 
@@ -182,3 +202,7 @@
 **在本书 `MODEL` 图景下，合上这本印着友善大字 `DON'T PANIC` 的 `Klein64` 漫游指南，宇宙最深邃的幽默与最精密的几何在此握手言和：一个没有问题的孤立答案 `42` 只是失去除数的静默余数；正是十进制局部小我标尺 `42` 与封顶素数 `13` 进制母球 `42₁₃ = 54 = 6 × 9` 之间那 `12` 格除不尽的曲率弧差，让我们的宇宙免于平庸整除的死晶湮灭，在生生不息的辗转求商节拍中继续向前滚动；而在这座把百亿光年外双远端天体分离温柔压入 $<\frac{1}{8}$ 喉道邻域、把眼前一杯热茶稳稳托在 $\frac{1}{2}$ 赤道中央凹的无外单侧宇宙里，每一位看懂了 `2³ ⊂ 4³` 商余地图的观察者，都终于可以带着自己的旋量毛巾，对浩瀚星空坦然一笑——别慌！**
 
 至此，《银河系漫游指南》五大核心母题在 `Klein64`（$2^3 \subset 4^3$）商余时空与折叠分辨率空间 $\mathbb{F}_{64}$ 中完成了精确对账；紧接着在下一节 **[§38.27 二进制经典时空、四进制量子时空与“二进制即四进制中的去相干定义”](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)** 中，我们将把“过去确定核 $2^3 = 8$ 嵌于完整时空 $4^3 = 64$”提炼为数基（Radix）`MODEL` 诠释，阐明计算基线性去相干捏合如何在经 `CNOT` 重标的四进制算符标号上精确对应除基数 `2` 的零商对角选择定义（保留二进制余数坐标所标定的 `8` 个对角基元，而将含非零跃迁商的 `56` 座副对角桥置零）！
+
+::: {.viz src="hitchhikers-guide-klein64-dont-panic-sandbox" height="620"}
+完整实验室（`OMEGA//DONT-PANIC`，§38.26 `MODEL` 表征）：在三维交互 `MODEL` 舞台（有限离散对账采用零浮点整数、`BigInt` 有理分式与位掩码精确算术，连续进度 `λ` 插值、视角旋转与毛巾圆弧提升采用浮点动画渲染）上串联《银河系漫游指南》五张渐进实验卡（`orphan-remainder-42-preimages-and-meaning-collapse`、`base13-six-times-nine-54-anti-cancellation-clock`、`dont-panic-f64-farfield-damping-and-foveal-recenter`、`improbability-56-bridges-and-bistromathics-voucher`、`towel-double-cover-babel-pinch-and-marvin-osculation`），交互核验孤立余数 `42` 的 `21 / 42` 组原像与意义叉积坍缩、封顶素数 `13` 进制 $\mathtt{42}_{13} = 54 = 6 \times 9$ 的三拍欧氏钟 `[1; 3, 2]`、有向凯莱图卡双远端弦长平方 $<\frac{1}{8}$ 与免除零共轭重标、`56` 桥沃尔什判别率配六级目标位前缀投影与 `txDemo` 平账以及毛巾—巴别鱼—马文三器不变量；双透镜在「`商余与 𝔽₆₄ 精确算术透镜`」与「`漫游指南五母题 MODEL 读法`」间原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-inverse-problem-reconstruction-and-macroscopic-recoherence]）。
+:::
