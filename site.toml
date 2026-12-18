@@ -59,7 +59,7 @@ cited_figures = true
 host_paths = [
   "LICENSE", "README.md", "PROJECT.md", "site.toml", "trureturing.lock.json",
   "template.toml", "template-manifest.json", ".chrono-harness/filemap.*.json",
-  "docs/project/WORKFLOW.md", "publishing/compact-pages.mjs",
+  "docs/project/WORKFLOW.md", "docs/project/RESEARCH-DIRECTIONS.md", "publishing/compact-pages.mjs",
   "skills/local-*/SKILL.md", "skills/local-*/agents/openai.yaml", "skills/local-*/references/*.md",
   "skills/local-omega-migration/omega_inventory.py",
   "books/*/book.toml", "books/*/.gitignore", "books/*/zh/**/*.md", "books/*/en/**/*.md",
