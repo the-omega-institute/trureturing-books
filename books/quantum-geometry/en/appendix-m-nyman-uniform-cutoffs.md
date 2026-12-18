@@ -897,7 +897,19 @@ h_3^+-h_1^+&=z^2(3z-2)(1+z)\le0.
 \end{aligned}
 $$
 
-Retain every factor of the cubic S34 enclosure: order $126$ for $\Phi_{31}$, order $1$ for $\Phi_{32}$, order $3$ for $\Phi_{33},\Phi_{34}$, the signed $\Phi_{30}$ variable with its even eighth-power remainder, and both quadrature factors. Multiply the reciprocal products $H^\pm$ only by the new $h_\ell^\pm$. Reconstruct all objects below separately for each order, suppressing order superscripts and using each enclosure's own midpoint:
+The same Bernstein bound also permits $C_*=5313/1874$ for the cubic enclosure: put $h_{3,*}^+=h_3^-+C_*z^4$, so $fh_{3,*}^+-1=(C_*f-1)z^4\ge0$, with the lower endpoint unchanged. This is a sufficient constant, not asserted optimal. Set $\delta=3-C_*=309/1874$, let $H_{\mathrm{other}}^+$ be the product of all other upper reciprocal factors, and put $T(t)=k_+(t)H_{\mathrm{other}}^+(t^4)z(t^4)^4\ge0$. Subscripts $3$ and $*$ denote the cubic enclosures with constants $3$ and $C_*$, respectively. Then
+
+$$
+\begin{aligned}
+U_3-U_*&=\delta T,\\
+m_3-m_*&=D_3-D_*=\delta T/2,\\
+\widehat q_3-\widehat q_*&=b_3-b_*.
+\end{aligned}
+$$
+
+Thus $\widehat q_*-b_*=\widehat q_3-b_3$ is exactly invariant. Every Bernstein mass difference is nonnegative, but the midpoint moves too; neither the old center nor coordinatewise monotonicity of inverse-Gram energy may be assumed.
+
+Retain every factor of the cubic S34 enclosure: order $126$ for $\Phi_{31}$, order $1$ for $\Phi_{32}$, order $3$ for $\Phi_{33},\Phi_{34}$, the signed $\Phi_{30}$ variable with its even eighth-power remainder, and both quadrature factors. Multiply the reciprocal products $H^\pm$ only by the new $h_\ell^\pm$ or tightened cubic endpoints. Reconstruct all objects below separately for the three enclosures, suppressing enclosure superscripts and using each enclosure's own midpoint:
 
 $$
 \begin{aligned}
@@ -910,7 +922,7 @@ m&=(U+L)/2,&D&=(U-L)/2,\\
 \end{aligned}
 $$
 
-Every quotient is polynomial, with $\deg S=383$, $\deg Q_k=382$ and $S(1)=144403552893600$. The degrees are listed below; the cubic midpoint and half-width both have degree $44943$.
+Every quotient is polynomial, with $\deg S=383$, $\deg Q_k=382$ and $S(1)=144403552893600$. The degrees are listed below; both cubic constants give the same degrees, with midpoint and half-width of degree $44943$.
 
 | $\ell$ | $\deg H^-$ | $\deg H^+$ | Largest component integrand degree |
 | --- | --- | --- | --- |
@@ -940,12 +952,13 @@ $$
 <r\ell_{ih}\omega_h\qquad(i\ne h).
 $$
 
-| $\ell$ | $h$ | $r$ |
+| $(\ell,C)$ | $h$ | $r$ |
 | --- | --- | --- |
-| $1$ | $355$ | $83/1000$ |
-| $3$ | $348$ | $91/1000$ |
+| $(1,3)$ | $355$ | $83/1000$ |
+| $(3,3)$ | $348$ | $91/1000$ |
+| $(3,C_*)$ | $348$ | $23/250$ |
 
-The largest outward upper bound for the cubic liability ratio is below $0.090459325$.
+The largest outward upper bound for the cubic $C=3$ liability ratio is below $0.090459325$. For $C_*$, the recomputed conservative ratio lies in $(91/1000,0.091204064)$, below $23/250$. Narrower masses do not preserve the old $91/1000$ witness; this does not assert that the actual kernel requires a larger budget.
 
 All $218$ negative or unresolved ordered entries are charged. The preceding star-cut inequality $\delta_{ij}\le\delta_{ih}+\delta_{jh}$ and separate convexity give $\max_{e\in\mathcal B_{35}}e^\top\Lambda e=b^\top\Lambda b$; the same endpoints belong to the scalar class. With $\mathcal F_y$ denoting the complete error in this dimension at this midpoint,
 
@@ -958,7 +971,7 @@ $$
 \end{aligned}
 $$
 
-The minimax intervals below follow from each enclosure's $b^\top\Lambda_+b$ and $b^\top\Lambda_-b$. Each unique optimal center is its own $\Lambda\widehat q$. Both lower bounds exceed one, so the coherent-pair identity alone excludes a uniform squared-error bound below one at every center, hence at every invertible cutoff $M\ge35$, without assuming cutoff-error monotonicity.
+The minimax intervals below follow from each enclosure's $b^\top\Lambda_+b$ and $b^\top\Lambda_-b$. Each unique optimal center is its own $\Lambda\widehat q$. All three lower bounds exceed one, so the coherent-pair identity alone excludes a uniform squared-error bound below one at every center, hence at every invertible cutoff $M\ge35$, without assuming cutoff-error monotonicity.
 
 At the first cutoff, recertify positivity of all $383$ components of $g=Z^\top(J_{35}-\Lambda)\widehat q$ separately for each enclosure. Keeping the complete linear term gives $\mathcal F_{35}(Z\eta)\le\mathcal F_{35}(0)+2g^\top\omega+b^\top\Lambda b=\mathcal F_{35}(-b)$. With $y=J_{35}\widehat q$ and $u=\widehat q-b$, sandwich the endpoint by $y^\top A_\pm y-2y^\top u+u^\top\Lambda_\mp u$. The complete maximum and absolute width cost are
 
@@ -970,15 +983,15 @@ C_{35}^{\mathrm{abs}}&=\sum_{i,j}|(Z^\top J_{35}Z)_{ij}|\omega_i\omega_j.
 \end{aligned}
 $$
 
-| Strict open interval for | $\ell=1$ | $\ell=3$ |
-| --- | --- | --- |
-| $b^\top\Lambda b$ | $(1.17133850,1.17143737)$ | $(1.02208252,1.02216927)$ |
-| $\mathcal F_{35}(-b)$ | $(1.24855626,1.24877323)$ | $(1.09049381,1.09068123)$ |
-| $\mathcal F_{35}(b)$ | $(1.12704408,1.12763974)$ | $(0.98314206,0.98365978)$ |
-| $\mathcal F_{35}(0)$ | $(0.01646166,0.01676911)$ | $(0.01473541,0.01500124)$ |
-| $b^\top J_{35}b$ | $(1.19761929,1.19761930)$ | $(1.04468162,1.04468163)$ |
-| $C_{35}^{\mathrm{abs}}$ | $(1.19763509,1.19763510)$ | $(1.04469079,1.04469080)$ |
+| Strict open interval for | $(\ell,C)=(1,3)$ | $(3,3)$ | $(3,C_*)$ |
+| --- | --- | --- | --- |
+| $b^\top\Lambda b$ | $(1.17133850,1.17143737)$ | $(1.02208252,1.02216927)$ | $(1.01028055,1.01036648)$ |
+| $\mathcal F_{35}(-b)$ | $(1.24855626,1.24877323)$ | $(1.09049381,1.09068123)$ | $(1.07788820,1.07807400)$ |
+| $\mathcal F_{35}(b)$ | $(1.12704408,1.12763974)$ | $(0.98314206,0.98365978)$ | $(0.97186192,0.97237483)$ |
+| $\mathcal F_{35}(0)$ | $(0.01646166,0.01676911)$ | $(0.01473541,0.01500124)$ | $(0.01459451,0.01485794)$ |
+| $b^\top J_{35}b$ | $(1.19761929,1.19761930)$ | $(1.04468162,1.04468163)$ | $(1.03258485,1.03258486)$ |
+| $C_{35}^{\mathrm{abs}}$ | $(1.19763509,1.19763510)$ | $(1.04469079,1.04469080)$ | $(1.03259400,1.03259401)$ |
 
 The cubic positive endpoint below one cannot certify the whole error class. The cutoff kernel has $1500$ negative entries and no zeros, so the last two quantities differ; both also differ from complete displaced-center error and minimax energy. Each exact rational reconstruction retains every moment, mass and all $146689$ ordered weighted costs. A second algorithm first reconstructs $68$ components by validated integration of unexpanded factors, then rebuilds the native Gram, phases, signs and star liabilities. All masses are reconstructed from producer power moments by integer finite differences, and all ordered costs are separately replayed. Independent logical and rational-arithmetic review checks the endpoint polynomial, analytic argument and certificate. The numerical paths share flint/Arb; they are not independent numerical kernels and do not independently integrate all masses.
 
-These obstructions concern the fixed first-order and cubic $c=1,C=3$ enclosures separately. Synthetic endpoints do not determine the size of the actual error; the actual residual remains $\lVert\rho_1-Vy_M\rVert^2=\lVert\rho_1-V\Lambda q\rVert^2+\mathcal F_M(q-\widehat q)$. The result does not decide whether a higher reciprocal order succeeds, prove growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH. Earlier dimensions, midpoints and cutoff certificates retain their own scopes.
+These obstructions concern the fixed $c=1$, $(\ell,C)=(1,3),(3,3),(3,C_*)$ enclosures separately. Tightening the constant strictly lowers the minimax interval, which remains entirely above one. Synthetic endpoints do not determine the size of the actual error; the actual residual remains $\lVert\rho_1-Vy_M\rVert^2=\lVert\rho_1-V\Lambda q\rVert^2+\mathcal F_M(q-\widehat q)$. The result does not decide whether a higher reciprocal order succeeds, prove growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH. Earlier dimensions, midpoints and cutoff certificates retain their own scopes.
