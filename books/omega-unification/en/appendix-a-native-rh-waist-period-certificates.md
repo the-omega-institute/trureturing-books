@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Observations of the same plateau through lag $718$ rule out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding and the binary overlap bounds reduce the problem to a finite test of local occupancies. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Observations of the same plateau through lag $717$ rule out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding and the binary overlap bounds reduce the problem to a finite test of local occupancies. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -324,6 +324,111 @@ Short-gap subtrees can be bounded without completing every filling. For each pos
 The remaining long-gap equality branches require the binary overlap at lag ten. A distance-20 pair has a unique common center. If it is double, the two adjacent distance-ten pairs force both allowed binary overlaps, so both endpoints are single. Distinct doubled midpoints cannot share a forcing pair, since a shared pair would give a double endpoint. Thus at most one unit of pair weight can contribute a second midpoint copy. If $R_{20}=4-F_{\mathrm{fixed}}(20)$, replace the starting allowance $2R_{20}$ by $R_{20}+\min(1,R_{20})$. In the exact end corrections replace the distance-20 baseline two by one. The corrected pairs retain their exact center counts, and the extra allowance is charged only once.
 
 The 21 blocks give $1943$ second-window branches across the tested caps. Before applying the short-gap run-end and long-gap midpoint corrections, one block with six second windows can reach the upper bound 532. Its positive and double masks are $1886388224$ and $538968064$, with the leftmost site the low bit. The six second words are binary and have masks $733,749,1243,1466,1498,1753$. The run-end correction closes their short-gap cases, and the midpoint correction lowers their long-gap bounds to 531. The full final integer check has largest bound $531<532$. This excludes the doubled period from the lag-$718$ observations. The least period on the original lag-$363$ window remains open. [Exact enumeration and reproduction commands](https://github.com/the-omega-institute/trureturing-experiments/blob/36b222b0dfa468567fb5f6ab9e760033ce8afca6/experiments/omega-waist-lag-718/README.md)
+
+## Twelve-site windows exclude length 1458 at lag 717 {#sec-waist-lag-717-folded-rank}
+
+**ARGUED.** The mismatch fractions $2U_j/729$, with $U_j=14\min(j,1)+2\min(j,7)$, exclude every length-$1458$ binary word observed through lag $717$.
+
+Suppose a word realizes these observations. Complement it to weight $56\le w\le729$ and put $w=56+c$. The observed half-count at length $1458$ is $2U_j$. Filling the 23 unobserved lags with the plateau half-count $56$ gives a sum of $56\cdot1458-224$. The actual sum is $w(1458-w)$, and each missing half-count is between zero and $w$. Thus
+$$
+ -1288\le c(1346-c)-2912\le 23c .
+$$
+The first inequality excludes $c=0,1$. The function $c(1323-c)-2912$ is concave and positive at both endpoints of $[3,673]$, so the second inequality excludes that interval. Hence $w=58$.
+
+Fold the two halves to occupancies $n_i=x_i+x_{i+729}$ on the $729$-cycle. Their cyclic correlation is $F(d)=A(d)+A(729-d)$, where $A$ counts binary overlaps and $F(d)=\sum_{i\bmod729}n_i n_{i+d}$. At distances $12\le d\le364$, both terms are observed and equal two. The ordered near-pair total, including self-pairs, is therefore
+$$
+ K=\sum_{d=-11}^{11}F(d)=58^2-706\cdot4=540.
+$$
+Write $M$ for the maximum mass of a twelve-site window. We count both copies at doubled sites. In a linear window, occupancies $u,v$ at distance $d$ force at least $(u+v-2)_+$ same-layer overlaps. These bounds at $d=1,\ldots,11$ leave only $M\le16$ in the census of all $3^{12}$ windows. A reflection reverses the sites without affecting any of these tests.
+
+### The case $M\le7$
+
+Order the copies around the cycle and cut at gaps greater than eleven. There is a cut since $729>11\cdot58$. In a run, each copy outside the last twelve sites produces a distinct pair at distance $12,\ldots,22$ by taking its first later copy more than eleven sites away. The immediately preceding distance is at most eleven and the run step is at most eleven. If there are $r$ runs, there are at least $58-7r$ such pairs. The long correlation gives at most $44$, so $r\ge2$.
+
+For a center copy let $q$ be its radius-eleven neighborhood mass, including the center, and let $t$ count the pairs in that neighborhood at distances $12,\ldots,22$. In neighborhood rank order, copies at rank difference at least seven have distance at least twelve. Consequently $t\ge e(e+1)/2$, where $e=(q-7)_+$, and $t+24-3q\ge0$. At the two extreme copies in a run of at least four, $q\le7$, so each contributes slack at least three. At the next copies, $q\le8$, which contributes at least one each. Shorter runs also contribute at least eight. Thus the sum of the slacks is at least $16$.
+
+For a pair at distance $d$, its common centers together with one occupied endpoint fit in twelve sites. Their mass is at most $\min(6,2(23-d))$. The sum of the $t$'s is therefore at most $4\sum_{d=12}^{22}\min(6,2(23-d))=240$. At $d=22$ there is one possible midpoint. A doubled midpoint uses both binary overlaps allowed at lag eleven, since the two pairs from the midpoint to the endpoints each force one. The endpoints must both be single. Distinct doubled midpoints cannot share a forcing pair because one of the two endpoints of that pair would then be doubled. At most one of the four units of distance-22 pair weight can gain a second midpoint copy, reducing the bound by three to $237$. Hence $3K\le24\cdot58+237-16=1613$. The ordered mass $K$ is even because off-diagonal pairs occur in opposite orders and $\sum_i n_i^2\equiv\sum_i n_i=58\pmod 2$. Thus $K\le536$.
+
+### Binary overlap tests for separated windows
+
+Choose an anchor attaining $M$. Choose a cut outside the fixed windows and put the smaller start first when comparing a pair. If the windows have eleven or more intervening sites in both directions, their 23 alignment offsets give positive displacements in $[12,717]$. The opposite-layer displacement is accounted for by reflection at $729$. At each of the 23 offsets let $f$ be the folded product sum and let $s$ be the signed sum of aligned singleton pairs. The signs specify which layer carries a singleton. The same-layer and opposite-layer overlap sums are $(f+s)/2$ and $(f-s)/2$, and both must be at most two. For several disjoint windows use one assignment to their singletons and a common internal budget $30-4\min(d,7)$ at each short lag $d$.
+
+For $M=8$, two such mass-eight windows are impossible by the following finite check. Of the $27{,}668$ locally admissible mass-eight words, $3{,}444$ unordered pairs pass every folded cross test and $2{,}090$ also pass the common binary tests. Identical words are excluded by their aligned sum of squares. The two-block bounds with radius eleven leave $40$ pairs, each with third-window cap seven. Common binary lifts eliminate all mass-seven third words for $26$ of them. For each of the remaining $14$, there is exactly one such word. Two occurrences of this word at start distance at least twelve would contribute its aligned sum of squares to a long correlation, which exceeds four. All starts thus lie within eleven of one another, so the corresponding windows fit in 23 sites. This span has mass at most sixteen, since mass seventeen would force at least $9\cdot10/2=45$ long pairs and only $4(23-12)=44$ are available. In the rank bound, use baseline six and charge the span mass once. The center-pair budget still uses cap seven. The final bounds for the 40 pairs are $520$ for two long gaps and $539$ for a short gap. Consequently, in every $M=8$ case the greatest attained mass of a window separated from the anchor is at most seven.
+
+### The width-twelve rank calculation
+
+At an exterior center $i$, let $q_i$ count copies in its radius-eleven neighborhood, let $r_i$ be the largest mass of a twelve-site subwindow there, and let $t_i$ count the pairs in that neighborhood at distances $12,\ldots,22$. Pairs in neighborhood order whose ranks differ by at least $r_i$ have distance at least twelve. Hence, for $s=1,\ldots,4$,
+$$
+s q_i\le s r_i+\binom{s}{2}+t_i .
+$$
+The difference between the triangular bound $e(e+1)/2$ with $e=(q_i-r_i)_+$ and $se-\binom{s}{2}$ is $(e-s)(e-s+1)/2$, which is nonnegative for integer $e$.
+
+For one anchor, enumerate the eleven-site margin on each side and the next eleven sites. A width-twelve word allowed to start at distance $d$ from the anchor must pass every cross overlap that lies in the long-lag range. This gives the cap for each outward start by maximizing over the locally allowed words. Reject a partial extension when a known window exceeds its cap, a measured overlap is already exceeded, or the bound on $K$ is below 540. All occupancy and pair counts are nonnegative, so these cuts preserve every possible extension. Join the two sides to form a 56-site block and test common lifts before applying the full-block far cap. The first and last 22 sites of its complement each fit in two windows separated from the original anchor. Thus the four end windows can account for at most four times the anchor's far cap in the adjustment from the anchor cap to the full-block cap.
+
+For two known blocks separated by at least eleven sites on both sides, the near pairs of exterior sites lie entirely in one of the two complementary gaps. When both gaps have length at least 44, their four 22-site ends are disjoint. Count the first eleven center sites at each end exactly, and for the next eleven sites use the greatest possible mass over the nearby twelve-site windows containing the center. The other centers use the far cap. Near pairs with a known block carry weight two. For a long pair at distance $d=12,\ldots,22$, common interior centers fit in a twelve-site window with one endpoint. If the third-window cap is $f$, their mass is at most $\min(f-1,2(23-d))$, except for pairs with both endpoints in an end. Start with that weight on the remaining budget at distance $d$, subtract it for each consumed pair incident to a known block, and replace the weight for a pair wholly in an end by its exact eligible center mass. The resulting rank and center corrections add over the four ends, so independently maximizing the end contributions gives an upper bound.
+
+When one gap has length 11 through 43, enumerate its fillings in both orientations. Those sites and both known blocks form a hull, whose near pairs and long-lag budget contributions are exact. Maximize only the two end corrections of the other gap. For a prefix of a short-gap filling, each future copy sees a neighborhood bounded by both the sum of available site capacities and the caps of the two twelve-site windows meeting at its site, less one for the shared copy. Subtract fixed neighborhood mass before bounding the unknown part. Add twice the fixed interaction and subtract the displaced baseline, the slope intercept, and the known long-pair penalties. Keeping the largest positive rewards within the unassigned mass budget and dropping penalties between unassigned copies gives an upper bound on the prefix. Each slope divides its integer numerator with rounding down. We take the smallest of the four slope bounds within each placement case and the larger bound across placement cases.
+
+The baseline for exterior mass and the cap for common centers can differ. Suppose no two distinct admissible far words of attained mass seven can occur with starts at least 23 apart, under one assignment to the known blocks and both far words. Two copies of an identical far word are also impossible at such a separation because their aligned product exceeds four. Thus their pairwise circular distances are at most 22. Unwrap the starts about one of them in $[-22,22]$. The extreme separation is at most 44, so it equals circular distance and is at most 22. The starts are in one gap because two eligible starts in different gaps are separated by a known block and its two margins. Test both orders of the extreme words. If their separation $d<12$, overlap fixes the entire intervening word. For $12\le d\le22$ the union and its unassigned sites contribute at most $14+2(d-12)$ copies, and a span of mass $7+e$ forces $e(e+1)/2\le4d$. The smaller bound is used. If the resulting span has mass $b$, every exterior center outside the ends whose rank bound exceeds six belongs to that span. Charging $b$ once permits a baseline of six while the common-center cap remains seven.
+
+Two corrections close branches at the threshold. For the long-gap bound, only the midpoint can center a distance-22 pair. At most one unit of the remaining pair weight can have a doubled midpoint. If the fixed pairs consume $F_0(22)$ units of the lag-22 budget and $R=4-F_0(22)$, use $R+\min(1,R)$ in place of $2R$, and restore the exact contributions for pairs already corrected in an end. For slope three with equal baseline and cap, either at least one first eleven-site strip is nonempty, in which case maximize with that strip constrained, or all four are empty and their end adjustments are nonpositive. In the latter case the first occupied site of a nonempty gap lies past the exact strip. Its one-sided neighborhood fits in twelve sites, saving the intercept three.
+
+For a short gap of length at most 43, a width-twelve cap $c$ bounds its mass by $c+15$. Sixteen excess copies would force $136$ long pairs, but there are at most $4(43-12)=124$. If the remaining mass on the other line exceeds the two end capacities, some run meets its interior. No run can bridge both ends, since at most 49 copies and steps at most eleven cover less than the intervening span, which is at least 596 sites even for a 56-site known block. An interior endpoint of that run sees a one-sided neighborhood, saving three in the slope-three numerator. All these corrections preserve an equality candidate until the computed integer upper bound is strictly below 540.
+
+### Maximum window mass eight
+
+Enumerate words in increasing ternary code, with the leftmost digit least significant. Represent each word by the pair of bit masks for positive and doubled sites. Retain a word if its mask pair is lexicographically at most that of its reflection. For mass eight, the 27,668 local words give 13,876 reflection representatives. The following intervals use one-based indices in that order.
+
+The single-anchor scan stops at the first representative with a partial configuration whose upper bound can reach $540$. For that anchor, the separated-window result gives two exhaustive cases. When all separated windows have mass at most six, repeat the anchor calculation with cap six. Otherwise fix a separated window attaining seven and enumerate its possible words. For each choice apply the two-gap calculation with a common binary assignment to both known windows and any candidate third window. Any branch still reaching $540$ is tested using the span bound above. Resume scanning at the next representative only after both cases for the current one have upper bounds below $540$.
+
+| Interval | Representatives | Representatives tested by the two cases |
+| --- | ---: | ---: |
+| 1–1723 | 1723 | 11 |
+| 1724–4329 | 2606 | 15 |
+| 4330–5000 | 671 | 6 |
+| 5001–7430 | 2430 | 23 |
+| 7431–8500 | 1070 | 14 |
+| 8501–8629 | 129 | 5 |
+| 8630–10000 | 1371 | 28 |
+| 10001–11603 | 1603 | 18 |
+| 11604–12000 | 397 | 3 |
+| 12001–12434 | 434 | 1 |
+| 12435–13876 | 1442 | 52 |
+
+The interval and single-representative checks cover every index exactly once. The two-case computations cover 176 representatives, with largest final bound $539$. The other 13,700 representatives finish in the single-anchor scan without reaching $540$.
+
+### Maximum window mass nine
+
+The census of locally admissible words of mass nine gives $40{,}280$ words. Odd mass prevents a reflection-fixed word, leaving $20{,}140$ representatives. The ordinary rank computation excludes $20{,}132$ of these. Among cases that reached the final split test, the reported bounds are at most $531$. The remaining eight are handled individually. For representative $1262$, common lifts cap the far windows at seven and put the windows of mass seven in a span of mass at most eight. The largest bound at its final split test is $472$. For each of the other seven, two translates of the occupied anchor mask cover the twelve-site window. Each contributes at most four to an actual separated window, so its attained mass is at most eight. Test far mass at most six and the attained cases seven and eight separately.
+
+| Representative | Occupied mask | Covering shifts | At most six | Seven | Eight |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1570 | 511 | $0,3$ | 536 | 539 | 512 |
+| 3602 | 767 | $0,4$ | 536 | 539 | 516 |
+| 4721 | 1021 | $-2,2$ | 536 | 539 | 501 |
+| 4722 | 1022 | $-1,3$ | 536 | 539 | 505 |
+| 9052 | 1531 | $0,1$ | 536 | 539 | 485 |
+| 9055 | 1534 | $-1,3$ | 536 | 539 | 512 |
+| 10363 | 1789 | $0,1$ | 536 | 539 | 481 |
+
+All seven masks have zero doubled sites. The attained cases enumerate $631$ second windows of mass seven and $21$ of mass eight. For mass eight the compatible words fit in a span of mass eight, so an actual second window exhausts the span and the third cap can be reduced before testing common lifts. All reported bounds preserve the required value $540$ through every intermediate filter and exclude it in the final integer test.
+
+### Maximum window masses ten to sixteen
+
+At mass ten there are 24,680 reflection representatives. For indices 1–19,499 the rank scan leaves 44 distinct blocks. Joint binary lifts and the span refinement exclude all 44, with maximum $536$ in that refinement. The continuation covers 19,500–22,000 and 22,001–24,680, with no surviving blocks and final split maxima $499$ and $495$.
+
+For the higher masses the single-anchor enumeration covers the following full reflection censuses. The third column reports the largest bound among blocks passed to the split test. At mass sixteen every block closes before that test. The largest bound at the preceding distant-window refinement is $521$.
+
+| Maximum window mass | Representatives | Maximum at split test | Surviving blocks |
+| ---: | ---: | ---: | ---: |
+| 11 | 24,796 | 512 | 0 |
+| 12 | 20,142 | 506 | 0 |
+| 13 | 12,663 | 510 | 0 |
+| 14 | 5,928 | 533 | 0 |
+| 15 | 1,837 | 533 | 0 |
+| 16 | 310 | No blocks reached this test | 0 |
+
+The small-mass inequality and all finite cases give $K\le539$, contradicting $K=540$. The least replay period on the original lag-$363$ window remains open. [Exact enumeration and reproduction commands](https://github.com/the-omega-institute/trureturing-experiments/blob/ff81719fab19059d592021b8115f7a737a84b059/experiments/omega-waist-lag-717/README.md)
 
 ## Period constructions on the original observation window {#sec-waist-prime-power-period-witnesses}
 
