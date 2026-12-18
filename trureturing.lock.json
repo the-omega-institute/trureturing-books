@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1cd91485c1f498438a7a01d043dfcb469dd32fc6",
-  "pinned_at": "2026-12-18T18:52:32Z",
+  "commit": "63ac29c0b5b1f284e0df76f54c5c92bf9679476c",
+  "pinned_at": "2026-12-18T19:47:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -214,7 +214,8 @@
       "kind": "def",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 25,
-      "signature": "def IsEscaped (f : Y → Y) (g : A → A → Y) : Prop"
+      "signature": "def IsEscaped (f : Y → Y) (g : A → A → Y) : Prop",
+      "axioms": []
     },
     "D5/S0/Diagonal/EscapeCount.diagonal": {
       "module": "D5/S0/Diagonal/EscapeCount",
@@ -222,7 +223,8 @@
       "kind": "def",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 22,
-      "signature": "def diagonal (f : Y → Y) (g : A → A → Y) : A → Y"
+      "signature": "def diagonal (f : Y → Y) (g : A → A → Y) : A → Y",
+      "axioms": []
     },
     "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed": {
       "module": "D5/S0/Diagonal/EscapeCount",
@@ -230,7 +232,8 @@
       "kind": "theorem",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 28,
-      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀"
+      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀",
+      "axioms": []
     },
     "D5/S0/Diagonal/EscapeCount.escaped_listing_card": {
       "module": "D5/S0/Diagonal/EscapeCount",
@@ -238,7 +241,12 @@
       "kind": "theorem",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 140,
-      "signature": "theorem escaped_listing_card [Fintype A] [Fintype Y] (f : Y → Y) : Nat.card {g : A → A → Y // IsEscaped f g} = (Fintype.card Y ^ Fintype.card A - Nat.card {y : Y // f y = y}) ^ Fintype.card A"
+      "signature": "theorem escaped_listing_card [Fintype A] [Fintype Y] (f : Y → Y) : Nat.card {g : A → A → Y // IsEscaped f g} = (Fintype.card Y ^ Fintype.card A - Nat.card {y : Y // f y = y}) ^ Fintype.card A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package": {
       "module": "D5/S0/Diagonal/Lawvere/QualitativeEscape",
@@ -351,7 +359,12 @@
       "kind": "def",
       "statement_id": "sha256:c190651c86d391a700607d15e9ef7c3380a9bd16dc6b538e4c6769da0badbe3a",
       "line": 28,
-      "signature": "def fixedPolynomial (m : BinaryFractionalMap) (x : Rat) : Rat"
+      "signature": "def fixedPolynomial (m : BinaryFractionalMap) (x : Rat) : Rat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates": {
       "module": "D5/S0/Diagonal/SelfApplicationFates",
@@ -359,7 +372,12 @@
       "kind": "theorem",
       "statement_id": "sha256:c190651c86d391a700607d15e9ef7c3380a9bd16dc6b538e4c6769da0badbe3a",
       "line": 65,
-      "signature": "theorem self_application_four_fates (m : BinaryFractionalMap) (hm : Nondegenerate m) : (∃! fate, HasFate m fate) ∧ (HasFate m .live ↔ IsPhiFamily m) ∧ (HasFate m .live → fixedCoefficients m = (1, -1, -1) ∨ fixedCoefficients m = (1, 1, -1)) ∧ (HasFate m .live → discriminant m = 1 ^ 2 + 4)"
+      "signature": "theorem self_application_four_fates (m : BinaryFractionalMap) (hm : Nondegenerate m) : (∃! fate, HasFate m fate) ∧ (HasFate m .live ↔ IsPhiFamily m) ∧ (HasFate m .live → fixedCoefficients m = (1, -1, -1) ∨ fixedCoefficients m = (1, 1, -1)) ∧ (HasFate m .live → discriminant m = 1 ^ 2 + 4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Observation/BoundedPowerTraceCRTRecovery.power_trace_unique_of_crt_image": {
       "module": "D5/S0/Observation/BoundedPowerTraceCRTRecovery",
@@ -29369,6 +29387,149 @@
       "line": 77,
       "signature": "theorem least_feature_rank (n : ℕ) : IsLeast {r : ℕ | ∃ φ : (Fin n → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, productReading n x y = ⟪φ x, φ y⟫_ℝ} (5^n)"
     },
+    "D5/S3/Quantum/AURICOmega/Products/TensorReadingFeatureRank.tensorReading_least_feature_rank": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TensorReadingFeatureRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TensorReadingFeatureRank.tensorReading_least_feature_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:6c4cb238f4e9f5f2d6c672419a2127bfe780c4b4c4d20d1036cc3717a7f0dab4",
+      "line": 197,
+      "signature": "theorem tensorReading_least_feature_rank {N : ℕ} (hN : 1 ≤ N) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, tensorReading N x y = ⟪φ x, φ y⟫_ℝ} (1 + 4 ^ N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellComparison.exists_ternaryComparison_reading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellComparison",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellComparison.exists_ternaryComparison_reading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:007c688bfe5aaea683d89254d7e2acb9a006e489c8cf55b049d2c115958d8c4c",
+      "line": 65,
+      "signature": "theorem exists_ternaryComparison_reading_iff (ε : ℝ) : (∃ C : TernaryComparison (unitary ℍ[ℝ] × unitary ℍ[ℝ]), C.kappa = reading ε) ↔ 0 ≤ ε ∧ ε < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_eq_one_iff_of_lt_one": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_eq_one_iff_of_lt_one",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 171,
+      "signature": "theorem reading_eq_one_iff_of_lt_one {ε : ℝ} (hε : ε < 1) (x y : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x y = 1 ↔ y = x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_isLeast": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_isLeast",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 98,
+      "signature": "theorem reading_isLeast (ε : ℝ) : IsLeast (Set.range fun p : (unitary ℍ[ℝ] × unitary ℍ[ℝ]) × (unitary ℍ[ℝ] × unitary ℍ[ℝ]) => reading ε p.1 p.2) (min 0 ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_fst": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_fst",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 79,
+      "signature": "theorem reading_neg_fst (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (-x.1, x.2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_neg": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 70,
+      "signature": "theorem reading_neg_neg (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (-x.1, -x.2) = ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_snd": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_snd",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 88,
+      "signature": "theorem reading_neg_snd (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (x.1, -x.2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_one_eq_one_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_one_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 200,
+      "signature": "theorem reading_one_eq_one_iff (x y : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading 1 x y = 1 ↔ y = x ∨ y = (-x.1, -x.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_zero_set_of_pos": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_zero_set_of_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 141,
+      "signature": "theorem reading_zero_set_of_pos {ε : ℝ} (hε : 0 < ε) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : {y | reading ε x y = 0} = {(x.1, -x.2), (-x.1, x.2)} ∧ ((x.1, -x.2) : unitary ℍ[ℝ] × unitary ℍ[ℝ]) ≠ (-x.1, x.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank.gram_nonneg_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReadingFeatureRank.gram_nonneg_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:22035bad254a480ccb8bebb51bac1c2020d84681b56f55f4bb703281895375fe",
+      "line": 108,
+      "signature": "theorem gram_nonneg_iff (ε : ℝ) : (∀ (n : ℕ) (x : Fin n → unitary ℍ[ℝ] × unitary ℍ[ℝ]) (c : Fin n → ℝ), 0 ≤ ∑ i, ∑ j, c i * c j * reading ε (x i) (x j)) ↔ -1 ≤ ε ∧ ε ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank.least_feature_rank": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReadingFeatureRank.least_feature_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:22035bad254a480ccb8bebb51bac1c2020d84681b56f55f4bb703281895375fe",
+      "line": 302,
+      "signature": "theorem least_feature_rank {ε : ℝ} (hε₁ : -1 ≤ ε) (hε₂ : ε ≤ 1) : IsLeast {r : ℕ | ∃ φ : unitary ℍ[ℝ] × unitary ℍ[ℝ] → EuclideanSpace ℝ (Fin r), ∀ x y, reading ε x y = ⟪φ x, φ y⟫_ℝ} (if ε = -1 then 8 else if ε = 1 then 17 else 25)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum.shared_word_full_endpoint_optimum": {
       "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum",
       "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.FullEndpointOptimum.shared_word_full_endpoint_optimum",
@@ -51685,8 +51846,8 @@
       "module": "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw",
       "name": "D5.S3.Weil.ZetaTail.PositiveOrdinateLaw.referenceLaw_logMomentTail",
       "kind": "theorem",
-      "statement_id": "sha256:143b3f0b81537588bd8e7715b441a0ec2f4cf94dd483607c451cefa39a315d83",
-      "line": 333,
+      "statement_id": "sha256:cbf9c0ce6dd2ebae67db14f72fa9166c039ae73505d10c66f01fc15ad19b72ac",
+      "line": 338,
       "signature": "theorem referenceLaw_logMomentTail : (RiemannHypothesis → IsProbabilityMeasure referenceLaw) ∧ ∃ G : ℝ, 2 ≤ G ∧ ∀ g : ℝ, G ≤ g → ∀ s : ℝ, 0 ≤ s → let tail",
       "axioms": [
         "Classical.choice",
