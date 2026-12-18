@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "45079205e197d166c455d482998b83784478f3e3",
-  "pinned_at": "2026-12-18T14:31:58Z",
+  "commit": "bfed35efa55620326d9340b0b5bb0e1f2b5ce0e6",
+  "pinned_at": "2026-12-18T15:25:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -51547,6 +51547,19 @@
       "statement_id": "sha256:c5b50f00d5c9d3423de49e4e29cc57bd1d21c5adaa04dabd1c92385f6f2bb757",
       "line": 55,
       "signature": "theorem abs_ncount_sub_le_of_goodHeight {T₀ : ℝ} {M E : ℝ → ℝ} (hM : ∀ T ≥ T₀, ContinuousWithinAt M (Ioi T) T) (hE : ∀ T ≥ T₀, ContinuousWithinAt E (Ioi T) T) (hbound : ∀ T ≥ T₀, GoodHeight T → |(Ncount 0 T : ℝ) - M T| ≤ E T) {T : ℝ} (hT : T₀ ≤ T) : |(Ncount 0 T : ℝ) - M T| ≤ E T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/DyadicLogMoment.logMomentTail_of_dyadic_count": {
+      "module": "D5/S3/Weil/ZetaTail/DyadicLogMoment",
+      "name": "D5.S3.Weil.ZetaTail.DyadicLogMoment.logMomentTail_of_dyadic_count",
+      "kind": "theorem",
+      "statement_id": "sha256:a08ca0965f0c17bfa68e66ef41165bf71a824de9b8c7f5e857119a5c6c08fe86",
+      "line": 315,
+      "signature": "theorem logMomentTail_of_dyadic_count (ν : Measure ℝ) {s G c C : ℝ} (hs : 0 ≤ s) (hG : 2 ≤ G) (hc : 0 < c) (hcount : ∀ j : ℕ, let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
