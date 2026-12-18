@@ -144,7 +144,7 @@ $$
 
 沿用参考律和固定的双边权重比例。固定 $s>0$，当 $u\ge \exp(s+1)$ 时令 $F_s(u)=u/(\log u)^s$，在此阈值以下取非负、严格递增的 Lipschitz 延拓。当 $s>2$ 时，存活误差容许量 $\epsilon$ 趋于零时，$F_s$ 读出律之间的最坏 $W_1$ 误差为 $(\log(1/\epsilon))^{2-s}$ 阶。当 $0<s\le2$ 时，每条可行读出律的一阶矩都发散，且任意正的误差容许量下都存在一对可行律，其读出上尾差绝对值的积分为无穷。存活误差为零时，上文的精确反演确定原概率律。
 
-记 $\nu$ 为按重数计入的纵坐标计数测度。冻结定理 $\texttt{riemannHypothesis}$ 将计数涉及的临界带零点放在临界线上。对充分大的 $x$，$(x,2x]$ 上的计数为 $\Theta(x\log x)$。每次出现的参考质量为 $2/[M(u^2+1/4)]$，故参考律在 $u>G$ 上的 $F_s$ 矩，夹在 $1/[u(\log u)^s]$ 对 $\nu$ 的严格尾积分的两个正倍数之间。由二进带定理，$s>2$ 时该积分为 $(\log G)^{2-s}$ 阶，$s\le2$ 时发散。权重比例下界把发散传给每条可行律。 [累积计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [冻结临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+记 $\nu$ 为按重数计入的纵坐标计数测度。冻结定理 $\texttt{riemannHypothesis}$ 将计数涉及的临界带零点放在临界线上。对充分大的 $x$，$(x,2x]$ 上的计数为 $\Theta(x\log x)$。每次出现的参考质量为 $2/[M(u^2+1/4)]$，故参考律在 $u>G$ 上的 $F_s$ 矩，夹在 $1/[u(\log u)^s]$ 对 $\nu$ 的严格尾积分的两个正倍数之间。由二进带定理，$s>2$ 时该积分为 $(\log G)^{2-s}$ 阶，$s\le2$ 时发散。权重比例下界把发散传给每条可行律。 [二进带矩估计](lean:D5/S3/Weil/ZetaTail/DyadicLogMoment.logMomentTail_of_dyadic_count) · [累积计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [冻结临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 当 $s>2$ 时，把读出截到 $F_s(G)$ 得到上界。用同一纵坐标作耦合，将每条读出律替换为截断律的代价至多为 $q_+\int_{u>G} F_s(u)\,dP_0(u)$。若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。两条律的截断代价具有所求量级。
 
