@@ -1,0 +1,49 @@
+# RH Spectral Readouts from Native Gate Timing
+
+## Timing the first native gate transition
+
+`ARGUED` Use the original six waist sectors of angular width $\beta=\pi/3$, traversed in the repeating order $(1,910,462,1,910,462)$. Draw the ordinate $\Gamma$ and an independent uniform starting phase on each run. At fixed coordinate speed cap $B>0$, retain the same ordinate throughout the run and use angular speed $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$. Register the first transition of the native gate address after coordinate time zero and call its time $T$. The observation requires a recorded transition. Equality of addresses at two widely separated times can occur after several transitions around the circle.
+
+Let $W=\beta/\Omega$ be the duration of one full sector. Conditional on $W=w$, the angular distance to the first transition is uniform in $[0,\beta]$, so $T$ is uniform in $[0,w]$. Write $Q$ for the law of $W$ and put $a=\beta/B$. The ordinate lower bound $\Gamma>10$ in the classical application lets us take $b=\beta/\Omega(10)$, so $Q$ is supported in $(a,b]$. The same bound applies to positive reweightings on the actual ordinate support. [Ordinate bound](https://github.com/the-omega-institute/trureturing/blob/d5dc3ef2a26a8fe862f21dfddf2cef136575ad0e/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L796)
+
+The observed survival curve is
+$$
+S(t)=\Pr(T>t)=\int(1-t/w)_+\,dQ(w),\qquad t\ge0.
+$$
+In distributions on $(0,\infty)$, $S''(dw)=dQ(w)/w$. This follows by differentiating the piecewise linear function $(1-t/w)_+$ twice and integrating against $Q$. Extend $S$ by zero beyond $b$ when reconstructing an atom at $b$. Thus one exact survival curve on $[0,b]$ determines $Q$, and the relation $\Gamma=\beta/\sqrt{W^2-a^2}$ recovers the full proper-time spectral law. The reconstruction uses actual changes of the native address and their coordinate timestamps. It applies to the original proper-time spectral laws that agree on a finite window of Gram data.
+
+### Coordinate curvature from one timestamp per run
+
+Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
+$$
+m_2(B)=B^2-2B^2S(a)+2\beta^2\int_a^b S(t)t^{-3}\,dt.
+$$
+For fixed $w\ge a$, integrate $(1-t/w)t^{-3}$ from $a$ to $w$ to obtain $1/(2w^2)+1/(2a^2)-1/(aw)$, then average. For two survival curves with the same bounds, a uniform error $\epsilon$ on $[a,b]$ changes the curvature by at most $(3B^2-\beta^2/b^2)\epsilon$. The bound follows by integrating the absolute coefficient of the difference and adding the point evaluation at $a$.
+
+There is a direct score for a single completed timestamp
+$$
+Y(T)=
+\begin{cases}
+ B^2,&T\le a,\\
+ -\beta^2/T^2,&T>a.
+\end{cases}
+$$
+Conditional on $W=w$, uniform integration gives $\mathbb E(Y\mid W=w)=\beta^2/w^2$. The average of $n$ independent scores is unbiased for $m_2(B)$ and has error exceeding $e>0$ with probability at most $2\exp(-ne^2/(2B^4))$ by Hoeffding's inequality. With noiseless address reads on a grid of spacing $\Delta\le a$, consecutive changes are separated by at least $a$, so the first changed tag detects the first transition. The recorded time rounds up by at most $\Delta$. The first-transition time has density bounded by $1/a$ since it is a mixture of uniform laws with lengths at least $a$. Thus rounding changes the expected score by at most $3B^2\Delta/a$, using the survival identity. For the rounded score, extend the integral to $b+\Delta$. The same concentration bound applies about its mean.
+
+### Sensitivity of the finite synchronization coefficient
+
+Normalize the actual spectral law to a probability and fix $B$. For large $G$ move probability $\delta_G$, equal to one fourth of the smaller mass in $[G,2G]$ and $[4G,8G]$, from the first interval to the second. Within each interval scale the existing weights proportionally. All relative weights lie in $[3/4,5/4]$. Counting with multiplicity and summing the weight $a_\gamma/M$ on these intervals gives $\delta_G\asymp\log G/G$ by partial summation. The spectral change in each example has finite support and preserves the two leading cusp terms.
+
+At every ordinate involved, $W=a+O_B(G^{-2})$. For $w,w'\ge a$ one has $\sup_{t\ge0}|(1-t/w)_+-(1-t/w')_+|\le |w-w'|/a$, as the largest difference occurs at the smaller of the two sector times. Averaging over the removed and added laws gives a uniform change $O_B(\log G/G^3)$ in $S$. The change in $C_B/B$ is $M$ times the integral of $\gamma^2/\sqrt{\gamma^2+B^2}$ against the probability change. This function is increasing and asymptotic to $\gamma$. Its values in the second interval exceed those in the first by at least a positive constant times $G$ for large $G$. Hence the change of $C_B/B$ is at least a positive constant times $\log G$. The exact survival law identifies the finite coefficient, and arbitrarily small errors in that curve allow unbounded changes in it even under the stated relative weight bounds.
+
+The same example gives a lower bound for any fixed number $n$ of exact timestamps. The total variation distance between uniform laws on $[0,w]$ and $[0,w']$ is $|w-w'|/\max(w,w')$. Averaging across the two blocks bounds the total variation distance of the one-run laws by $O_B(\log G/G^3)$. For $n$ independent runs the product distance is at most $n$ times this bound by coupling. For any fixed accuracy, the success events of an estimator under the two models are disjoint as subsets of datasets once their coefficients are separated by more than twice that accuracy. The larger of the two error probabilities is then at least half of one minus the product distance.
+
+### One or two registered transitions per run
+
+For the block reweighting above, the number of independent runs needed to distinguish the two laws at a fixed error probability below $1/2$ is $\Theta_B(G^4/\log^2 G)$ with one exact first-transition timestamp per run. The density difference for that timestamp is $O_B(\delta_G/G^2)$ on $[0,a]$. Beyond $a$ it is $O_B(\delta_G)$ and supported in a band of width $O_B(G^{-2})$. On the interval between the largest sector time of the upper block and the smallest of the lower block the difference has order $\delta_G$ and the interval has length of order $G^{-2}$. A fixed low ordinate supplies a positive density floor throughout the affected interval for large $G$. Both densities are bounded above by $1/a$. The squared Hellinger distance, defined as the integral of the squared difference of square roots of the densities, is therefore of order $\delta_G^2/G^2$.
+
+With two consecutive exact transition timestamps in each run, their difference is $W$. Both transitions occur by time $2b$. The joint distribution decomposes over the distinct observable values of $W$, with a common conditional uniform law for the first timestamp at each $W$. Its squared Hellinger distance is the squared Hellinger distance of the two spectral laws. On the two changed blocks the relative weight changes are $\delta_G$ divided by the respective masses, which are both of order $\delta_G$. The squared Hellinger distance is thus of order $\delta_G$. The required number of runs in this mode is $\Theta(G/\log G)$.
+
+For either mode, the affinity is one minus half the squared Hellinger distance and multiplies across independent runs. The total variation bound in terms of affinity gives the lower sample order. A likelihood-ratio test has the sum of its two errors at most the affinity of the product laws, giving the upper order.
+
+The two-transition sample order is attained with grid timestamps when the spacing $\Delta$ is less than half of $W(2G)-W(4G)\sim 3aB^2/(32G^2)$. Two upward-rounded timestamps give a duration error at most $\Delta$. Threshold that duration at the midpoint of the gap. The two moved blocks lie on opposite sides even after rounding. The event of a recorded duration below the threshold has probability of order $\delta_G$ because it includes the upper block and can only occur for ordinates of order $G$ or larger. Its probability rises by exactly $\delta_G$ under the reweighting. The squared Hellinger distance for this Bernoulli readout is of order $\delta_G$, giving the stated sample order at this time resolution.

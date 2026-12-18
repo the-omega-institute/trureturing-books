@@ -225,6 +225,7 @@
       - [全局 RH 谱实现与观测](appendix-a-native-rh-global-observables.md)
         - [RH 同步系数的有限观测](appendix-a-native-rh-synchronization-window.md)
         - [实际 RH 零点支撑上的有限观测](appendix-a-native-rh-actual-zero-support.md)
+        - [原生门计时的 RH 谱读数](appendix-a-native-rh-gate-timing.md)
       - [平稳前向圆轨道的逼近与实际代价](appendix-a-native-rh-stationary-circle-cost.md)
         - [短视窗下赤道原生门的精确弧长代价](appendix-a-native-rh-waist-length-optimum.md)
         - [赤道弧长的有限间距临界比](appendix-a-native-rh-waist-finite-spacing.md)
