@@ -39,6 +39,8 @@ $$
 
 取 $\tau=e^{-\sqrt{\log q_n}}/q_n$。其任一固定倍数最终都小于 $\|q_{n-1}\alpha\|$，结合全尺度上界即可达到端点 $s=1$。对 $s_0<s<1$，取一条满足 $\log q_n/\log q_{n+1}<s-\eta$ 的子列，其中 $\eta>0$。取 $\tau=q_n^{-1/s}$，则任一固定倍数最终都位于 $\|q_n\alpha\|$ 与 $\|q_{n-1}\alpha\|$ 之间，从而 $Q(h\tau)=q_n$，指数趋于 $F(2+2s)$。用对角子列可达下端点。若 $s_0=1$，两界已经一致。[完整返回尺度证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297482829)
 
+`ARGUED` 对满足 $\sum_j u_j^2=1$ 的 $K\ge2$ 个正增益，固定高度的速率仍为 $d_g=g^2/4$。令 $\alpha=(u_2/u_1,\ldots,u_K/u_1)$、$Q_K(x)=\min\{k\ge1:\max_{j\ge2}\|k\alpha_j\|\le x\}$。返回带质量的上下界分别由 $\tau^2\log(1/\tau)/Q_K(h\tau)^2$ 控制，每个估计可取各自的固定正常数 $h$。在观测时长满足 $N\tau^2/\log(1/\tau)\to c\in(0,\infty)$ 时，令 $F(v)=\min(\kappa,\rho+v/c)$。若 $\omega,\hat\omega$ 分别是普通与一致同时逼近指数，则衰减速率的子列极限恰为 $[F(2+2/\omega),F(2+2/\hat\omega)]$。端点子列和 $\log Q_K(h\tau)/\log(1/\tau)$ 向下经过中间值的子列，都可对每个固定 $h>0$ 同时选取。坏逼近增益组给出唯一速率 $F(2K)$，在 $2K\ge c(\kappa-\rho)$ 时等于 $\kappa$。
+
 ## 重复试次中的小相位辨识 {#ou-native-phase-trials-details}
 
 `MODEL` 要将缩小的非零霍普夫相位与直达原路返回区分开，所需的实验记录数依赖于何时抽取纵标。对每次制备的路线相位 $J$，记 $\tau=2\lambda|\sin(J/2)|$，规定一个二元探测器在纵标 $g$ 下以条件概率 $p_g(\tau)=\sin^2(g\tau/2)$ 点击。直达原路返回时点击概率为零。在另一路径下以第一次点击作为检出，预先指定漏检概率 $0<\varepsilon<1$。
@@ -108,3 +110,5 @@ $$
 求反向界时，若 $\kappa>\rho$，取 $\rho<k<\kappa$ 和 $D>k-\rho$。由主带内的单调性，在 $G=B^c$ 上 $d_g^\tau$ 的下界为 $\min(D,d_1-o(1))>k-\rho$。在 $z=1-k\tau^2$ 处，压缩到 $G$ 的秩一方程左端由支配收敛趋于 $\rho A(\rho-k)<1$。故该压缩算子的范数至多为 $1-k\tau^2$。在 $B$ 上范数至多为 $1-r+r\delta$，两空间间耦合的范数至多为 $r\sqrt\delta$。每一步分别估计两个空间内的范数，得到 $S_N$ 的上界，为这三个元素组成的对称矩阵的 $(N-1)$ 次幂在向量 $(1,\sqrt\delta)$ 上的二次型。
 
 两对角元之差至少为 $(k-\rho)\tau^2$。较大本征值至多为 $1-r+C\tau^2\delta$，其单位本征向量与该向量重叠的模平方为 $O(\delta)$。当 $\tau$ 充分小时，较小本征值为正且不超过 $1-k\tau^2$。故 $S_N\le C[e^{-k(N-1)\tau^2}+\delta e^{-(\rho-C\delta)(N-1)\tau^2}]$。代入 $\delta$ 的界，令 $k\uparrow\kappa$，便得到所述指数的下极限。若 $\kappa\le\rho$，则对每个 $0<k<\kappa$，整个对角谱的上端均低于 $1-k\tau^2$，且全空间的秩一方程左端趋于 $\rho A(\rho-k)<1$。此时同一范数界在全空间成立。[同时极限证明与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297358749)
+
+`ARGUED` 记 $M_j=\mathbb E[(\rho-\kappa+d_g)^{-j}]$。根方程给出 $\kappa'=1-1/(\rho^2M_2)\in(0,1)$ 和 $\kappa''=-2(M_1M_3-M_2^2)/(\rho^4M_2^3)<0$。记 $m_1$ 为最低损失 $d_1$ 处的质量，$B_0=\mathbb E[(d_g-d_1)^{-1};d_g>d_1]$ 为其上的限制期望。刷新速率趋于零时，$\kappa=d_1+(1-m_1)\rho-m_1B_0\rho^2+O(\rho^3)$。泊松制备的平均损失发散。用 $\xi$ 的对数导数可得 $\kappa(\rho)=a\sqrt{\rho}\log\rho/(8Z(a))-a\log\pi\sqrt{\rho}/(4Z(a))+O_a(\log^2\rho)$。
