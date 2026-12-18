@@ -2,7 +2,7 @@
 
 > *“那理论上64位处理器特别适合这个空间的表达”*
 
-当 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md#sec-ch38-omega-fractran-observer-rational-isa) 将观察者原生机器语言确立为正交素数账本与四元整旋子驱动的 $\Omega\text{-FRACTRAN}$、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) 证成三维真太极 $8 \times 8 = 64$ 卦双侧有理旋子门与六素数阶乘基座 $M_6 = 30{,}030$、[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity) 解开 $64$ 格密度矩阵的 `56 + 8 = 64` 时间—熵复式账本，并与 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-quantum-spacetime-prototile-and-attention-operator) 的八分弧元 $\mathcal{Q}_\Omega$（`Octarcon`）及 [§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-cayley-klein-folded-resolution-space-f64) 的凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 交汇之后，题记这句直指硅基工程核心的洞察便水落石出：**为什么现代通用微处理器（`x86-64` 与 `ARM64`）的基础整数寄存器字宽恰为 $64 = 2^6$ 比特，而这个完全相同的数字 $64$ 又在量子几何原胞的五条独立轴线上同步闭合？原生无符号整数寄存器 `u64` 及其单周期按位与整数算术逻辑单元（`AND`/`XOR`/`SHL`/`SHR`/`ADD`/`SUB`/`POPCNT`），恰与 `Octarcon-64` 和 $\mathbb{F}_{64}$ 构成零废弃比特的硬件—几何同构！**
+当 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md#sec-ch38-omega-fractran-observer-rational-isa) 将观察者原生机器语言确立为正交素数账本与四元整旋子驱动的 $\Omega\text{-FRACTRAN}$、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) 证成三维真太极 $8 \times 8 = 64$ 卦双侧有理旋子门与六素数阶乘基座 $M_6 = 30{,}030$、[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity) 解开 $64$ 格密度矩阵的 `56 + 8 = 64` 时间—熵复式账本，并与 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-quantum-spacetime-prototile-and-attention-operator) 的八分弧元 $\mathcal{Q}_\Omega$（`Octarcon`）及 [§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-cayley-klein-folded-resolution-space-f64) 的凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 交汇之后，题记这句直指硅基工程核心的洞察便水落石出：**为什么现代通用微处理器（`x86-64` 与 `ARM64`）的基础整数寄存器字宽恰为 $64 = 2^6$ 比特，而这个完全相同的数字 $64$ 又在量子几何原胞的五条独立轴线上同步闭合？原生无符号整数寄存器 `u64` 及其按位与整数算术操作（`AND`/`XOR`/`SHL`/`SHR`/`ADD`/`SUB`/`POPCNT`），恰与 `Octarcon-64` 和 $\mathbb{F}_{64}$ 构成零废弃比特的硬件—几何同构！**
 
 我们先将数字 $64$ 在离散量子几何五条结构支脉与单枚物理 `u64` 寄存器 `[63:0]` 之间的同源对齐一览排开（`MODEL` + `手工推导`）：
 
@@ -26,7 +26,7 @@
 
 2. **远场网格线性撕裂与单位增量吞噬**：在正规数区间 $r \in [2^k, 2^{k+1})$（$-1022 \le k \le 1023$）内，相邻可表实数间距按末位精度 $\operatorname{ULP}(r) = 2^{\lfloor\log_2 r\rfloor - 52} = 2^{k-52} \propto r$ 随距离线性撕裂（[§30.13.1](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-13-1)）。当 $k = 36$（$r = 2^{36} = 68{,}719{,}476{,}736$）时，小数点以上占去 `36` 位、尚余 $52 - 36 = 16$ 位尾数精度，故 `(2^36 + 1.0) - 2^36 = 1.0` 仍能勉强保住单位步长；一旦越过 $k \ge 53$（$r \ge 2^{53} = 9{,}007{,}199{,}254{,}740{,}992$，$\operatorname{ULP}(r) \ge 2$），偶数舍入令 `2^k + 1.0` 当场坍缩回 `2^k`，对一切 $53 \le k \le 1023$ 恒有 `(2^k + 1.0) - 2^k = 0.0`；
 
-3. **加法结合律破缺与多周期浮点对齐气泡**：浮点加法 $\oplus$ 破坏代数结合律 $(a \oplus b) \oplus c \neq a \oplus (b \oplus c)$——例如 $\bigl((-2^{53}) \oplus 2^{53}\bigr) \oplus 1.0 = 1.0 \neq 0.0 = (-2^{53}) \oplus \bigl(2^{53} \oplus 1.0\bigr)$——导致并行归约结果随线程调度次序漂移，且每次浮点加乘都必须耗费 $3\text{–}4$ 个时钟周期执行阶码对齐移位、前导零规格化与粘滞位舍入：
+3. **浮点加法对归约顺序的依赖**：浮点加法 $\oplus$ 破坏代数结合律 $(a \oplus b) \oplus c \neq a \oplus (b \oplus c)$——例如 $\bigl((-2^{53}) \oplus 2^{53}\bigr) \oplus 1.0 = 1.0 \neq 0.0 = (-2^{53}) \oplus \bigl(2^{53} \oplus 1.0\bigr)$——因此改变并行归约顺序可能改变结果：
 
 $$
 \begin{aligned}
@@ -42,9 +42,9 @@ $$
 | 硬件评估维度 | 传统平直浮点 `IEEE 754 f64`（`1 + 11 + 52`） | `RFOG Octarcon-64` 原生整数寄存器（`native u64`） |
 | :--- | :--- | :--- |
 | **比特编码满载率与异常态** | 浪费 $2^{53}-2 \approx 9.01\times 10^{15}$ 个 `NaN`、`2` 个 `±Inf` 与 `1` 个 `-0.0` | **零废弃比特全编码**：位板／穿喉地址覆盖全部 $2^{64}$ 态，无穷远喉道 `[0:x:y:z]` 免除零闭合，零 `NaN`/`Inf` 硬件陷阱 |
-| **远场分辨率与跨尺度寻址** | $\operatorname{ULP}(r) = 2^{\lfloor\log_2 r\rfloor - 52} \propto r$ 线性撕裂，$r \ge 2^{53}$ 吞噬单位增量 | **$\mathbb{F}_{64}$ 折叠阻尼配十代穿喉变焦**：远场误差按 $r^{-2}$ 收敛入 $\frac{1}{8}$ 喉道槽，`2` 周期变焦横跨 $8\times 64^{10} = 2^{63}$ 个凸面片 |
+| **远场分辨率与跨尺度寻址** | $\operatorname{ULP}(r) = 2^{\lfloor\log_2 r\rfloor - 52} \propto r$ 线性撕裂，$r \ge 2^{53}$ 吞噬单位增量 | **$\mathbb{F}_{64}$ 折叠阻尼配十代穿喉变焦**：远场误差按 $r^{-2}$ 收敛入 $\frac{1}{8}$ 喉道槽，变焦地址横跨 $8\times 64^{10} = 2^{63}$ 个凸面片 |
 | **代数结合律与无根号精确性** | $(a\oplus b)\oplus c \neq a\oplus(b\oplus c)$，$\sqrt{2},\pi,\ln$ 引入不可逆截断漂移 | **严格结合与零截断整数闭合**：位代数 $\mathbb{F}_2^{64}$ 与模环 $\mathbb{Z}/2^{64}\mathbb{Z}$ 严格结合，二次贝尔元平方恒为 $8$，`i16×i16→i64` 零溢出 |
-| **ALU 指令流水延迟与能效** | 加乘需 $3\text{–}4$ 周期阶码对齐舍入，硬件除法／开方耗费 $12\text{–}20+$ 周期 | **单周期整数 ALU 直通**：`1` 周期捏合与 `POPCNT`、`2` 周期穿喉变焦、`3` 步无分支位转置、`4` 周期六素数并行整除 |
+| **算术操作** | 浮点运算按选定的舍入模式舍入 | 模型使用掩码、移位、置位计数和整数算术 |
 
 在逐一解剖 `u64` 的四种原生硬件工作模式之前，我们先在本版锁文件解析出的提交下，确立锚定八分球半步三射线四分之一余量、二次扩域贝尔平方恒八、自对偶腰环二阶射流与三阶幂零律、赫维茨十二晶核模方及优先级 FRACTRAN 可执行步进等价、单拍确定性与停机幂等稳定的八条严格零公理定理（`declarations[<gid>].axioms = []`，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章）：
 
@@ -92,7 +92,7 @@ $$
 
 立足于上述形式化基石，同一枚 $64$ 位通用整数寄存器 `w : u64`（比特位编号 `[63:0]`）无需外挂任何浮点协处理器，即可通过四组零浪费原生位域布局同构表达 `Octarcon-64` 与 $\mathbb{F}_{64}$ 的全部核心运算（`MODEL` + `手工推导`）：
 
-1. **模式 A（`OmegaMask64`：$8 \times 8 = 64$ 比特世界算符位板）**：将 $8 \times 8 = 64$ 格世界算符／射影密度矩阵（[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)、[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)、[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)）的行列指标 $(i, j) \in \{0,\dots,7\}^2$ 双射至比特位 $b = 8i + j \in \{0,\dots,63\}$（异或—泡利刀片底层对应 [`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)，见[铸器与圣殿](ch25-rewriting-and-xor.md)）。主对角线 $i = j$ 恰好占据步长为 $9$ 的八个比特位 $\{0, 9, 18, 27, 36, 45, 54, 63\}$，合成引力记忆核常量掩码 `GR_DIAG_MASK = 0x8040201008040201`（`POPCNT = 8`，精确占比 $\frac{8}{64} = \frac{1}{8}$），其按位反码 `QM_COH_MASK = ~GR_DIAG_MASK = 0x7FBFDFEFF7FBFDFE`（`POPCNT = 56`，精确占比 $\frac{56}{64} = \frac{7}{8}$）一字不差地覆盖全部 $56$ 条跨卦限相干桥。于是：$\eta = 1$ 完全注意力塌缩简化为 **`1` 个时钟周期**的按位与 `w_pinch = w & 0x8040201008040201`（天然满足硬件幂等律 `(w & M) & M == w & M`，直通 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）；活跃副对角相干与对角记忆计数简化为 **`1` 个时钟周期**的硬件 `POPCNT` 指令 `popcnt64(w & QM_COH_MASK)`；而 $8 \times 8$ 位矩阵转置 `transpose64(w)`（厄米对称校验 $W^\top = W$）则由三步无分支 $\Delta$-交换（位移 `7, 14, 28` 依次对调行列指标二进制位 $i_0\leftrightarrow j_0,\; i_1\leftrightarrow j_1,\; i_2\leftrightarrow j_2$，`文献结果` + `手工推导`）在寄存器内零内存访问完成：
+1. **模式 A（`OmegaMask64`：$8 \times 8 = 64$ 比特世界算符位板）**：将 $8 \times 8 = 64$ 格世界算符／射影密度矩阵（[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)、[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)、[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)）的行列指标 $(i, j) \in \{0,\dots,7\}^2$ 双射至比特位 $b = 8i + j \in \{0,\dots,63\}$（异或—泡利刀片底层对应 [`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)，见[铸器与圣殿](ch25-rewriting-and-xor.md)）。主对角线 $i = j$ 恰好占据步长为 $9$ 的八个比特位 $\{0, 9, 18, 27, 36, 45, 54, 63\}$，合成引力记忆核常量掩码 `GR_DIAG_MASK = 0x8040201008040201`（`POPCNT = 8`，精确占比 $\frac{8}{64} = \frac{1}{8}$），其按位反码 `QM_COH_MASK = ~GR_DIAG_MASK = 0x7FBFDFEFF7FBFDFE`（`POPCNT = 56`，精确占比 $\frac{56}{64} = \frac{7}{8}$）一字不差地覆盖全部 $56$ 条跨卦限相干桥。于是：$\eta = 1$ 完全注意力塌缩简化为 按位与操作 `w_pinch = w & 0x8040201008040201`（天然满足硬件幂等律 `(w & M) & M == w & M`，直通 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）；活跃副对角相干与对角记忆计数简化为 取掩码后的置位计数 `popcnt64(w & QM_COH_MASK)`；而 $8 \times 8$ 位矩阵转置 `transpose64(w)`（厄米对称校验 $W^\top = W$）则由三步无分支 $\Delta$-交换（位移 `7, 14, 28` 依次对调行列指标二进制位 $i_0\leftrightarrow j_0,\; i_1\leftrightarrow j_1,\; i_2\leftrightarrow j_2$，`文献结果` + `手工推导`）在寄存器内零内存访问完成：
 
 $$
 \begin{aligned}
@@ -104,7 +104,7 @@ $$
 
 其中 $(s_1, M_1) = (7, \mathtt{0x00AA00AA00AA00AA})$、$(s_2, M_2) = (14, \mathtt{0x0000CCCC0000CCCC})$、$(s_3, M_3) = (28, \mathtt{0x00000000F0F0F0F0})$。
 
-2. **模式 B（`KleinAddr64`：`4` 比特拓扑头 $+$ `10 × 6` 比特穿喉世代 $= 64$ 比特）**：由 [`inverse_discontinuous`](lean:D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous) 与 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)，任何闭合球壳都不能靠单张无符号连续实图卡无撕裂解码。`KleinAddr64` 将最高四位 `[63:60]`（`HEADER4_MASK = 0xF000000000000000`）划为拓扑头：最高位 `[63]`（`0x8000000000000000`）记录克莱因喉道 $360^\circ / 720^\circ$ 莫比乌斯旋量叶奇偶号 $\chi_{\mathrm{spin}} \in \{0, 1\}$，`[62:60]` 记录八卦限符号 $(\operatorname{sgn} x, \operatorname{sgn} y, \operatorname{sgn} z) \in \{0,\dots,7\}$；低六十位 `[59:0]`（`PAYLOAD60_MASK = 0x0FFFFFFFFFFFFFFF`）无缝排布 **$10$ 代 Base-64 穿喉地址** $g_0, \dots, g_9 \in \{0,\dots,63\}$（每代 `6` 比特对应 $L_{\max} = 3$ 三层四叉细分：两比特对 `00` 编码倒置中心鱼眼胞 $\det\mathbf{G}_3 = \frac{1}{2}$，非零对 `01, 10, 11` 编码三枚顶角子胞 $\det\mathbf{G}_3 = \frac{1}{4}$，[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）。单枚 `u64` 字由此在每一旋量叶上精确寻址 $8 \times 64^{10} = 2^{63} \approx 9.22 \times 10^{18}$ 块严格外凸圆弧面片（含旋量叶共 $2 \times 2^{63} = 2^{64}$ 态，立体角动态跨度达 $4^{30} = 2^{60} \approx 1.15 \times 10^{18}$，逾 $18$ 个数量级）！执行一次 `L = 3 ↦ L' = 0` 克莱因穿喉变焦 `aluKleinZoomStep(w, leaf6)` 仅需翻转位 `63` 并将 `[59:0]` 左移 `6` 位填入新叶（双整数管线并行延迟仅 **`2` 周期**）；而统计全部 $30$ 层四叉树中落入中心鱼眼胞 `00` 的层数 $n_0(w)$（给出鱼眼幂次因子 $4^{n_0(w)}$ 并确定 [`quarterDepth_integer_sound`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound) 在 $N = n_0(w)$ 处的四分深度上界 $4^{n_0(w)+1}$）仅需 **`3` 周期**无循环位归约：
+2. **模式 B（`KleinAddr64`：`4` 比特拓扑头 $+$ `10 × 6` 比特穿喉世代 $= 64$ 比特）**：由 [`inverse_discontinuous`](lean:D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous) 与 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)，任何闭合球壳都不能靠单张无符号连续实图卡无撕裂解码。`KleinAddr64` 将最高四位 `[63:60]`（`HEADER4_MASK = 0xF000000000000000`）划为拓扑头：最高位 `[63]`（`0x8000000000000000`）记录克莱因喉道 $360^\circ / 720^\circ$ 莫比乌斯旋量叶奇偶号 $\chi_{\mathrm{spin}} \in \{0, 1\}$，`[62:60]` 记录八卦限符号 $(\operatorname{sgn} x, \operatorname{sgn} y, \operatorname{sgn} z) \in \{0,\dots,7\}$；低六十位 `[59:0]`（`PAYLOAD60_MASK = 0x0FFFFFFFFFFFFFFF`）无缝排布 **$10$ 代 Base-64 穿喉地址** $g_0, \dots, g_9 \in \{0,\dots,63\}$（每代 `6` 比特对应 $L_{\max} = 3$ 三层四叉细分：两比特对 `00` 编码倒置中心鱼眼胞 $\det\mathbf{G}_3 = \frac{1}{2}$，非零对 `01, 10, 11` 编码三枚顶角子胞 $\det\mathbf{G}_3 = \frac{1}{4}$，[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）。单枚 `u64` 字由此在每一旋量叶上精确寻址 $8 \times 64^{10} = 2^{63} \approx 9.22 \times 10^{18}$ 块严格外凸圆弧面片（含旋量叶共 $2 \times 2^{63} = 2^{64}$ 态，立体角动态跨度达 $4^{30} = 2^{60} \approx 1.15 \times 10^{18}$，逾 $18$ 个数量级）！执行一次 `L = 3 ↦ L' = 0` 克莱因穿喉变焦 `aluKleinZoomStep(w, leaf6)` 仅需翻转位 `63` 并将 `[59:0]` 左移 `6` 位填入新叶；而统计全部 $30$ 层四叉树中落入中心鱼眼胞 `00` 的层数 $n_0(w)$（给出鱼眼幂次因子 $4^{n_0(w)}$ 并确定 [`quarterDepth_integer_sound`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound) 在 $N = n_0(w)$ 处的四分深度上界 $4^{n_0(w)+1}$）使用无循环的位运算表达式：
 
 $$
 \begin{aligned}
@@ -114,7 +114,7 @@ n_0(w) &\;=\; 30 \;-\; \operatorname{popcnt64}\!\Bigl(\bigl((p \mathbin{\vert} (
 \end{aligned} \tag{38.20.3}
 $$
 
-3. **模式 C（`PrimeSWAR64`：`4` 比特头 $+$ `6 × 10` 比特六素数 SWAR 整除通道 $= 64$ 比特）**：将 `[63:60]` 保留为共享 `4` 比特拓扑头，将低六十位 `[59:0]` 均分为 **$6$ 条 `10` 比特寄存器内并行（SWAR）通道**，一一映射 $L_{\max} = 3$ 连续六素数基 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（素数阶乘 $M_6 = 30{,}030$，锚定于 [`pnat_free_comm_monoid_on_primes`](lean:D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes) 与 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)，[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)）。第 $m \in \{0,\dots,5\}$ 条通道 `[10m+9 : 10m]` 以低九位 `[10m+8 : 10m]`（总值掩码 `PRIME_VALUE_MASK = 0x07FDFF7FDFF7FDFF`）存储无符号素指数 $e_m \in [0, 511]$，最高位 `10m+9`（比特位 `9, 19, 29, 39, 49, 59`，总守卫掩码 `PRIME_GUARD_MASK = 0x0802008020080200`）设为**`1` 比特借位隔离守卫位**。仅凭单枚 `u64` 字，它便能零误差精确编码高达 $30{,}030^{511} = (2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13)^{511} > 10^{2288}$（近 **$2{,}300$ 位十进制大整数**！）的平滑算术状态。更精妙的是，测试有理分式 $Q = A/B$ 的分母整除条件 $B \mid N \iff \forall m,\, e_m \ge d_m$ 彻底免除了多周期硬件除法器（对照 [`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)、[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff) 与 [`fractran_positive`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_positive)）：先置位守卫掩码令每条通道抬升为 $512 + e_m \in [512, 1023]$，再减去 $d_m \in [0, 511]$ 得差值 $512 + e_m - d_m \in [1, 1023] > 0$——**借位永远不会穿透相邻素数通道**，且六个守卫位保持全 `1` 当且仅当六颗素数同步整除（总延迟仅 **`4` 个整数周期**）：
+3. **模式 C（`PrimeSWAR64`：`4` 比特头 $+$ `6 × 10` 比特六素数 SWAR 整除通道 $= 64$ 比特）**：将 `[63:60]` 保留为共享 `4` 比特拓扑头，将低六十位 `[59:0]` 均分为 **$6$ 条 `10` 比特寄存器内并行（SWAR）通道**，一一映射 $L_{\max} = 3$ 连续六素数基 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（素数阶乘 $M_6 = 30{,}030$，锚定于 [`pnat_free_comm_monoid_on_primes`](lean:D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes) 与 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)，[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)）。第 $m \in \{0,\dots,5\}$ 条通道 `[10m+9 : 10m]` 以低九位 `[10m+8 : 10m]`（总值掩码 `PRIME_VALUE_MASK = 0x07FDFF7FDFF7FDFF`）存储无符号素指数 $e_m \in [0, 511]$，最高位 `10m+9`（比特位 `9, 19, 29, 39, 49, 59`，总守卫掩码 `PRIME_GUARD_MASK = 0x0802008020080200`）设为**`1` 比特借位隔离守卫位**。仅凭单枚 `u64` 字，它便能零误差精确编码高达 $30{,}030^{511} = (2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13)^{511} > 10^{2288}$（近 **$2{,}300$ 位十进制大整数**！）的平滑算术状态。更精妙的是，测试有理分式 $Q = A/B$ 的分母整除条件 $B \mid N \iff \forall m,\, e_m \ge d_m$ 可直接用指数比较判断（对照 [`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)、[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff) 与 [`fractran_positive`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_positive)）：先置位守卫掩码令每条通道抬升为 $512 + e_m \in [512, 1023]$，再减去 $d_m \in [0, 511]$ 得差值 $512 + e_m - d_m \in [1, 1023] > 0$——**借位永远不会穿透相邻素数通道**，且六个守卫位保持全 `1` 当且仅当六颗素数同步整除：
 
 $$
 \begin{aligned}
@@ -136,16 +136,16 @@ $$
 \end{aligned} \tag{38.20.5}
 $$
 
-在现代 `x86-64`（`RAX`–`R15`）与 `ARM64`（`X0`–`X30`）通用整数寄存器堆上，上述四种模式共存于同一组物理 `64` 位寄存器内：从模式 B 穿喉寻址切换至模式 C 六素数步进无需任何类型转换或浮点—整数跨簇搬运，且最高四位 `[63:60]` 的双覆叠旋量叶奇偶与卦限拓扑头在两模式间原位保持（零周期视图切换）。
+四种模式都使用 64 位整数。克莱因地址和素数账本各有自己的载荷位域，共用 `[63:60]` 的旋量叶奇偶与卦限头。实测延迟取决于处理器和生成的指令。
 
-我们将单枚 `u64` 寄存器的四种零冗余位域切分、核心十六进制掩码、硬件延迟与几何不变量汇总于下表：
+我们将单枚 `u64` 寄存器的四种零冗余位域切分、核心十六进制掩码、字运算和编码不变量汇总于下表：
 
-| 寄存器模式与代号 | 高位域切分 | 低位载荷切分 | 核心十六进制硬件掩码 | ALU 周期延迟 | 承载的几何与物理不变量 |
+| 寄存器模式与代号 | 高位域切分 | 低位载荷切分 | 核心十六进制硬件掩码 | 字运算 | 承载的几何与物理不变量 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **模式 A：`OmegaMask64`** | `[63:56]` 第 $7$ 行（位 `63` 为 $\rho_{77}$） | `[55:0]` 第 $6\dots 0$ 行（共 $8\times 8$ 位） | 对角 `0x8040201008040201`；相干 `0x7FBFDFEFF7FBFDFE` | `1`（捏合／计数）；`3` 步转置 | `64 = 56 + 8` 世界算符位板、幂等塌缩与厄米转置 |
-| **模式 B：`KleinAddr64`** | `[63]` 旋量奇偶；`[62:60]` 卦限号 | `[59:0]` $10 \times 6$ 位穿喉世代 $g_0\dots g_9$ | 头 `0xF000000000000000`；偶位 `0x0555555555555555` | `2`（穿喉变焦）；`3`（鱼眼计数） | $8\times 64^{10} = 2^{63}$ 凸面片、$720^\circ$ 闭环与四分深度 $4^{n_0}$ |
-| **模式 C：`PrimeSWAR64`** | `[63:60]` 共享拓扑头 | `[59:0]` $6 \times (1\text{ 守卫} + 9\text{ 指数})$ | 守卫 `0x0802008020080200`；数值 `0x07FDFF7FDFF7FDFF` | `4`（六素数并行整除步进） | $\mathcal{P}_3 = \{2\dots 13\}$ 零串扰并行整除，态域达 $30{,}030^{511} > 10^{2288}$ |
-| **模式 D：`Spinor64`** | `[63:48] w`、`[47:32] x`（`2×i16`） | `[31:16] y`、`[15:0] z`（`2×i16`） | 单通道 `0xFFFF`（有符号补码扩展至 `i64`） | `1–2`（四通道乘加点积） | 齐次旋量 $[w:x:y:z]$ 免除零联络 $\overline{a}\cdot p$，部分和 $\le 2^{32} \ll 2^{63}-1$ |
+| **模式 A：`OmegaMask64`** | `[63:56]` 第 $7$ 行（位 `63` 为 $\rho_{77}$） | `[55:0]` 第 $6\dots 0$ 行（共 $8\times 8$ 位） | 对角 `0x8040201008040201`；相干 `0x7FBFDFEFF7FBFDFE` | 掩码、置位计数和三次交换 | `64 = 56 + 8` 世界算符位板、幂等捏合与对合转置 |
+| **模式 B：`KleinAddr64`** | `[63]` 旋量奇偶；`[62:60]` 卦限号 | `[59:0]` $10 \times 6$ 位穿喉世代 $g_0\dots g_9$ | 头 `0xF000000000000000`；偶位 `0x0555555555555555` | 翻转头位、载荷移位和带掩码的置位计数 | $8\times 64^{10} = 2^{63}$ 凸面片、$720^\circ$ 闭环与四分深度 $4^{n_0}$ |
+| **模式 C：`PrimeSWAR64`** | `[63:60]` 共享拓扑头 | `[59:0]` $6 \times (1\text{ 守卫} + 9\text{ 指数})$ | 守卫 `0x0802008020080200`；数值 `0x07FDFF7FDFF7FDFF` | 守卫减法、比较和条件加法 | $\mathcal{P}_3 = \{2\dots 13\}$ 零串扰并行整除，态域达 $30{,}030^{511} > 10^{2288}$ |
+| **模式 D：`Spinor64`** | `[63:48] w`、`[47:32] x`（`2×i16`） | `[31:16] y`、`[15:0] z`（`2×i16`） | 单通道 `0xFFFF`（有符号补码扩展至 `i64`） | 每个输出分量使用四个有符号通道乘积 | 齐次旋量 $[w:x:y:z]$ 免除零联络 $\overline{a}\cdot p$，部分和 $\le 2^{32} \ll 2^{63}-1$ |
 
 ---
 
@@ -156,7 +156,7 @@ $$
 ::: {.definition #def-ch38-octarcon64-four-mode-u64-isa title="Octarcon-64 四模式零冗余原生 u64 寄存器与 ALU 架构（MODEL）"}
 在母公理 $\mathrm{AXIOM}\text{-}\Omega$、折叠分辨率空间 $\mathbb{F}_{64}$ 与无无穷有理数学 $\mathbf{Math}_\Omega$ 下，定义 **`Octarcon-64` 四模式原生 `u64` 硬件架构**（标定为 **`MODEL`**）为单字宽位向量空间 $\mathbb{W}_{64} := \{0, 1\}^{64} \cong \mathbb{Z}/2^{64}\mathbb{Z}$ 上的四视图无浮点算术逻辑体系 $\mathfrak{H}_{64} = (\mathbb{W}_{64}, \mathsf{Mode}_A, \mathsf{Mode}_B, \mathsf{Mode}_C, \mathsf{Mode}_D)$：
 
-1. **世界算符位板视图 $\mathsf{Mode}_A$（`OmegaMask64`）**：以双射 $(i, j) \mapsto 8i + j$ 将 $8 \times 8$ 算符支集编码入 $\mathbb{W}_{64}$，由正交掩码对 $(\mathtt{GR\_DIAG\_MASK}, \mathtt{QM\_COH\_MASK})$ 执行单拍幂等捏合、纯度／熵支集 `POPCNT` 计数及三步 $\Delta$-交换转置（式 38.20.2）；
+1. **世界算符位板视图 $\mathsf{Mode}_A$（`OmegaMask64`）**：以双射 $(i, j) \mapsto 8i + j$ 将 $8 \times 8$ 算符支集编码入 $\mathbb{W}_{64}$，由正交掩码对 $(\mathtt{GR\_DIAG\_MASK}, \mathtt{QM\_COH\_MASK})$ 执行幂等掩码捏合、纯度／熵支集 `POPCNT` 计数及三步 $\Delta$-交换转置（式 38.20.2）；
 
 2. **克莱因穿喉十代地址视图 $\mathsf{Mode}_B$（`KleinAddr64`）**：以 `[63]` 承载双覆叠旋量叶奇偶、`[62:60]` 承载卦限符号、`[59:0]` 承载十代 Base-64 球面四叉树地址，由无分支移位异或实现 `L = 3 ↦ L' = 0` 穿喉变焦与 $30$ 层鱼眼计数 $n_0(w)$（式 38.20.3）；
 
