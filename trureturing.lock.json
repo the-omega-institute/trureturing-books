@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "1cd91485c1f498438a7a01d043dfcb469dd32fc6",
-  "pinned_at": "2026-12-18T18:29:42Z",
+  "pinned_at": "2026-12-18T18:52:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10713,6 +10713,43 @@
       "statement_id": "sha256:891af8f5f46e6143ee4d9ac46ff0f8f6c232f8b6bf1bc6e599a7767025f025a4",
       "line": 259,
       "signature": "theorem subdivision (s : ℤ) (p : ℤ × ℤ × ℤ) : cell (2 * s) p ↔ ∃! a : Fin 8 × (ℤ × ℤ × ℤ), cell s a.2 ∧ place s a.1 a.2 = p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_fiber_card": {
+      "module": "D5/S3/Combinatorics/Polycubes/BareChairQuotient",
+      "name": "BareChair.blockQuotient_fiber_card",
+      "kind": "theorem",
+      "statement_id": "sha256:1553f0e78456f375347deadb40c5907c1817e0e6656a46a4e05d54474cff1dce",
+      "line": 62,
+      "signature": "theorem blockQuotient_fiber_card (h : ℕ) (hh : 0 < h) (q : ℤ × ℤ × ℤ) (hq : cell 1 q) : Nat.card {p // cell h p ∧ blockQuotient h p = q} = h ^ 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_mem": {
+      "module": "D5/S3/Combinatorics/Polycubes/BareChairQuotient",
+      "name": "BareChair.blockQuotient_mem",
+      "kind": "theorem",
+      "statement_id": "sha256:1553f0e78456f375347deadb40c5907c1817e0e6656a46a4e05d54474cff1dce",
+      "line": 29,
+      "signature": "theorem blockQuotient_mem (h : ℕ) (hh : 0 < h) (p : ℤ × ℤ × ℤ) : cell h p ↔ cell 1 (blockQuotient h p)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_recovery": {
+      "module": "D5/S3/Combinatorics/Polycubes/BareChairQuotient",
+      "name": "BareChair.blockQuotient_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:1553f0e78456f375347deadb40c5907c1817e0e6656a46a4e05d54474cff1dce",
+      "line": 92,
+      "signature": "theorem blockQuotient_recovery (h : ℕ) (hh : 0 < h) : (Nat.card {p : ℤ × ℤ × ℤ // cell h p} = 7 * h ^ 3) ∧ ∀ q : ℤ × ℤ × ℤ, cell 1 q ↔ ∃ p, cell h p ∧ blockQuotient h p = q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

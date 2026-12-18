@@ -100,7 +100,7 @@
 
 ## 38.32.3 L = 2 下 1（二进制可见角）+ 7（56 格无修饰二阶超椅骨架 / Superchair44）= 8 场与全尺度 B_L → C₃ 自相似重铺定理 {#sec-ch38-32-3}
 
-现在我们将 $4^3 = 64$ 还原为三维整格立方盒 $[0, 4)^3 = \{0, 1, 2, 3\}^3$——一座由 **$2 \times 2 \times 2 = \mathbf{8}$ 个 $2^3$-格极小圆弧体块** $O_{\epsilon_x, \epsilon_y, \epsilon_z} := [2\epsilon_x, 2\epsilon_x+2) \times [2\epsilon_y, 2\epsilon_y+2) \times [2\epsilon_z, 2\epsilon_z+2)$（$\boldsymbol{\epsilon} \in \{0, 1\}^3$，每块含 $2^3 = 8$ 态，合计 $8 \times 8 = 64$ 态）拼成的母立方体，揭开题记最震撼的空间拼接闭环（整格八子椅剖分见 [@thm-ch38-bare-chair-subdivision]，任意尺度 $L \ge 1$ 粗粒化还原属 **`手工推导` / `NUM`**，带浮雕非周期单砖 `Chair44` 定理属 **`文献结果`**，将右上前 $\frac{1}{8}$ 二进制块诠释为广义相对论可见宇宙角而余下 $\frac{7}{8}$ 诠释为自相似量子场本体属 **`MODEL`**）：
+现在我们将 $4^3 = 64$ 还原为三维整格立方盒 $[0, 4)^3 = \{0, 1, 2, 3\}^3$——一座由 **$2 \times 2 \times 2 = \mathbf{8}$ 个 $2^3$-格极小圆弧体块** $O_{\epsilon_x, \epsilon_y, \epsilon_z} := [2\epsilon_x, 2\epsilon_x+2) \times [2\epsilon_y, 2\epsilon_y+2) \times [2\epsilon_z, 2\epsilon_z+2)$（$\boldsymbol{\epsilon} \in \{0, 1\}^3$，每块含 $2^3 = 8$ 态，合计 $8 \times 8 = 64$ 态）拼成的母立方体，揭开题记最震撼的空间拼接闭环（整格八子椅剖分见 [@thm-ch38-bare-chair-subdivision]，任意尺度 $L \ge 1$ 的粗粒化见 [@thm-ch38-bare-chair-quotient]，带浮雕非周期单砖 `Chair44` 定理属 **`文献结果`**，将右上前 $\frac{1}{8}$ 二进制块诠释为广义相对论可见宇宙角而余下 $\frac{7}{8}$ 诠释为自相似量子场本体属 **`MODEL`**）：
 
 ::: {.theorem #thm-ch38-bare-chair-subdivision title="无修饰椅形的倍尺度唯一剖分" lean="D5/S3/Combinatorics/Polycubes/BareChair.BareChair.subdivision"}
 对整数 $s$，记 $C(s)=([0,2s)^3\setminus[s,2s)^3)\cap\mathbb{Z}^3$。用三位二进制编号标出八个子椅位置，最低位对应第一轴。编号 $7$ 将 $C(s)$ 平移 $(s,s,s)$，其余编号中，第 $j$ 位为 $1$ 时将第 $j$ 个坐标 $u_j$ 变为 $4s-1-u_j$，为 $0$ 时保持 $u_j$。整数格点 $p$ 属于 $C(2s)$，当且仅当它由唯一的子椅编号和唯一的该椅局部格点 $u\in C(s)$ 按上述放置得到。
@@ -124,13 +124,23 @@
    - **体素骨架层**：无表面浮雕的七连方多立方体 $C_3$ 是线性膨胀因子为 $2$ 的三维自相似 $8$-重铺砖（$8\text{-rep-tile}$，即分裂为 $8$ 枚半尺度全等副本），以原点为锚的倍增代换 $S : C_3 \mapsto 8\text{ 座 }C_3$ 有限迭代 $L$ 次在**非负第一卦限** $[0, 2^{L+1})^3 \setminus [2^L, 2^{L+1})^3$ 内生成含 $8^L$ 枚砖的有限代换补丁（`手工推导` / `NUM`）；由有限补丁延拓出铺满全空间 $\mathbb{R}^3$ 的非周期代换铺砌则需围绕原点配置跨八个卦限的中心种子或将补丁重中心化平移后取紧致铺砌闭包极限（`文献结果`，Golomb 1964；Baake & Grimm 2013 §6.4）；此外，若不施加代换层级或表面接触约束，无修饰多立方体 $C_3$ 单独亦可沿指标为 $7$ 的平移子格 $\Lambda_7 = \{(a,b,c)\in\mathbb{Z}^3 \mid a + 2b + 4c \equiv 0 \pmod 7\}$ 直接周期满铺整个 $\mathbb{Z}^3 = C_3 \oplus \Lambda_7$。每个格点唯一写成 $t+u$，其中 $t\in\Lambda_7$、$u\in C_3$，且 $(7,0,0)$ 是一个非零周期。见 [唯一铺砌](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.lattice_tiling)及[周期刻画](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.periods)。
    - **刚性浮雕单砖层（Tsiokos 2026 `Chair44`，`文献结果`）**：Tsiokos 在 $C_3$ 骨架的单位方面板上刻入刚性三维几何浮雕得到 `Chair44`（从 $2{,}388$ 种无重叠贴面位姿中筛出 $44$ 种合法浮雕接触 $A_{44}$，并在固定中心子椅位姿与七座外椅骨架载体位置后，从 $3^7 = 2{,}187$ 种保持骨架的保向标架指派中**唯一锁死**表 1 的同手性保向旋转代换 `Superchair44`），从而在允许全部欧氏等距摆放的前提下严格排除一切周期平移与无限阶螺旋对称，迫使任何铺满 $\mathbb{R}^3$ 的合法铺法全属单一手性且非周期！
 
-3. **任意尺度 $L \ge 1$ 的全称自相似本体恒等律：摘除 $\frac{1}{8}$ 二进制角，余下 $\frac{7}{8}$ 恒归同一枚 `Chair` 本体（`手工推导` / `NUM`）**：
-   对**任意正整数层级 $L \ge 1$**，令母盒边长为 $2^L$（总格数 $(2^L)^3 = 8^L$），半边长为 $h := 2^{L-1}$（右上前 $\frac{1}{8}$ 二进制角为 $K_L := [h, 2h)^3$，格数 $h^3 = 8^{L-1}$），余下体为 $\mathcal{B}_L := [0, 2h)^3 \setminus [h, 2h)^3$，并定义二进块粗粒化归一映射 $\pi_L : [0, 2h)^3 \to \{0, 1\}^3,\; \pi_L(x, y, z) := \bigl(\lfloor x / h\rfloor,\, \lfloor y / h\rfloor,\, \lfloor z / h\rfloor\bigr)$：
-   - **全称初等证明（对一切 $L \ge 1$ 成立，`手工推导`）**：由带余除法 $x = q_x h + r_x$（$q_x \in \{0, 1\},\; 0 \le r_x < h$），格点 $(x, y, z) \in [0, 2h)^3$ 落入被摘除角 $[h, 2h)^3$ 当且仅当 $(q_x, q_y, q_z) = (1, 1, 1)$。因此 $(x, y, z) \in \mathcal{B}_L \iff \pi_L(x, y, z) \in \{0, 1\}^3 \setminus \{(1, 1, 1)\} = C_3$！由于每个粗粒化商格 $(u, v, w) \in C_3$ 的原像纤维 $[u h, (u+1)h) \times [v h, (v+1)h) \times [w h, (w+1)h)$ 均精确包含 $h^3 = 8^{L-1}$ 颗整格点（非空且等势），立即对一切 $L \ge 1$ 同时证出：
+::: {.theorem #thm-ch38-bare-chair-quotient title="无修饰椅形的商映射、纤维与总格数" lean="D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_mem,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_fiber_card,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_recovery"}
+取正整数 $h$。沿用 [@thm-ch38-bare-chair-subdivision] 的整格椅形 $C(h)$，并令 $C_3=C(1)$。逐坐标取整数商所定义的映射 $\pi_h(x,y,z)=(\lfloor x/h\rfloor,\lfloor y/h\rfloor,\lfloor z/h\rfloor)$ 满足以下性质。
 
-   $$
-   \forall L \in \mathbb{N}_{\ge 1}, \qquad \bigl\lvert\mathcal{B}_L\bigr\rvert \;=\; 8^L - 8^{L-1} \;=\; \mathbf{7 \cdot 8^{L-1}} \;=\; \frac{7}{8}\cdot 8^L, \qquad \pi_L\bigl(\mathcal{B}_L\bigr) \;\equiv\; C_3 \qquad \bigl(L = 1,2,3,4:\; 8\to 7,\; 64\to 56,\; 512\to 448,\; 4096\to 3584\bigr). \tag{38.32.4}
-   $$
+- 对每个整格点 $p$，有 $p\in C(h)$ 当且仅当 $\pi_h(p)\in C_3$。
+- 每个 $q\in C_3$ 在 $C(h)$ 中恰有 $h^3$ 个原像。
+- $\lvert C(h)\rvert=7h^3$，且 $\pi_h(C(h))=C_3$。
+:::
+
+::: proof
+每个坐标写成 $x=qh+r$，其中 $0\le r<h$。三个商组成格块的地址，三个余数给出块内位置。地址全为 $1$ 的块被取走。其余七个地址各保留一整盒余数，所以格块可以由地址和位置唯一重建。完整证明由 Lean 内核检查。
+:::
+
+取 $h=2^{L-1}$，$C(h)$ 就是扣除右上前八分之一角块后的 $\mathcal{B}_L$，而 $\pi_h$ 在这个尺度下就是 $\pi_L$。每个保留格块含 $8^{L-1}$ 个细格，因而
+
+$$
+\forall L \in \mathbb{N}_{\ge 1}, \qquad \bigl\lvert\mathcal{B}_L\bigr\rvert \;=\; 8^L - 8^{L-1} \;=\; \mathbf{7 \cdot 8^{L-1}} \;=\; \frac{7}{8}\cdot 8^L, \qquad \pi_L\bigl(\mathcal{B}_L\bigr) \;\equiv\; C_3 \qquad \bigl(L = 1,2,3,4:\; 8\to 7,\; 64\to 56,\; 512\to 448,\; 4096\to 3584\bigr). \tag{38.32.4}
+$$
 
 | 几何与代数维度 | **二进制层（单场 · 广义相对论可见角）** | **四进制层（八场 · `Klein64` 完整母体）** |
 | :--- | :--- | :--- |
