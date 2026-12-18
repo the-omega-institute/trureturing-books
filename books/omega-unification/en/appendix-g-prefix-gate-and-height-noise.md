@@ -197,3 +197,57 @@ Here the upper quotient uses that $(d_2^0+t)/(A_0+t)$ increases with $t$. The in
 A noiseless binary gate tag has optimal success in $(0.910,0.925)$ for this same Poisson experiment. More generally, with arbitrary nonnegative gate weights and equal priors, let $m$ be the least weight of nine two-edge sets on the three axes. The sets are the two outgoing edges of an axis, its two incoming edges, and the two opposing edges joining the other axes. The optimal binary-tag error is $m/(2A)$.
 
 For a fixed decoder, each bit selects a subset of axes on which it predicts the three-leg route. The directed cut from this subset to its complement consists of the ordered pairs it classifies correctly for both hypotheses. A gate may receive either bit. Two disjoint cuts cover four edges, and their omitted two-edge set is one of the nine listed. If the two cuts overlap and differ, their union is a transitive tournament on three axes and is contained in a union of two disjoint cuts. A repeated or empty cut also extends to two disjoint cuts. This bounds the correctly classified weight for both hypotheses by $A-m$. Conversely, each of the nine two-edge sets is the complement of two disjoint cuts. With those cuts, a missed edge can choose a bit that correctly classifies one of its two hypotheses. This follows directly for two singleton cuts, two complements of singleton cuts, or a singleton and its own complement. The corresponding cost is half of the omitted edge's probability. Thus the lower bound is attained. For the certified catalogue, only the incoming edges of the middle axis and the outgoing edges of the first axis can minimize the omitted mass. Each beats the other seven even after adding the full unknown weight $U$. Bounding the smaller of their weights gives the displayed success interval.
+
+## Unknown gain in the scaled RH prefix measurement
+
+`ARGUED` Take the actual terminal-matched pair of routes with $A=2/3$, $C_*=1/3$, and $\langle U,k\rangle^2=1/2$. At $s=1/6$ their prefix clocks have the form $C_j(L)=L^2 a_j(L)$ with positive limits $a_j(0)$ and $a_3(0)>a_2(0)$. The limiting meridian direction cosines have squares $1/10$ for the triple and $2/5$ for the pair. The normal metric $K_t I+(2-K_t)U\otimes U$ gives
+$$
+\frac{a_3(0)}{a_2(0)}=\frac{9K_t+2}{6K_t+8},\qquad
+a_3(0)-a_2(0)=\frac{K_t-2}{240}.
+$$
+[Actual matched arcs and prefix clock](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence)
+
+Allow the nominal phase gain to be $h/L^2$, with a single unknown multiplicative calibration $g\in[g_-,g_+]$ where $0<g_-\le g_+$. Under the same critical-line Poisson law, the mean cosine at the prefix is $F(hg a_j(L))$. Choose $h>0$ so all such arguments lie in an interval on which $F$ is strictly decreasing. This is possible by the derivative in the small-delay formula.
+
+For a single unknown route and no known reference, the two possible product ranges are $[g_-a_2(L),g_+a_2(L)]$ and $[g_-a_3(L),g_+a_3(L)]$. If they overlap, one route at one admissible calibration and the other at another admissible calibration have identical phase statistics at every nominal gain. Conditional on any shared ordinate, all gains act on the same product. This also gives identical joint laws for adaptive gains chosen from previous phase observations. If the product ranges are disjoint, one scaled mean already separates them. Its exact interval gap is $F(hg_+a_2(L))-F(hg_-a_3(L))$, and a deterministic additive error less than half that gap suffices. The strict leading separation criterion is $g_+/g_-<(9K_t+2)/(6K_t+8)$. For a symmetric relative calibration budget $g_\pm=1\pm\delta$ this is
+$$
+\delta<\frac{3K_t-6}{15K_t+10}.
+$$
+For the fixed scaled $h$, equality in the leading criterion gives a limiting gap of zero.
+
+Now allow one known reference exposure $rL^2$ with $r>0$, subject to the same unknown $g$ and the same scaled nominal gain. Choose $h$ so the prefix and reference arguments all lie in a compact positive interval where $|F'|\ge D>0$. Compare the two means $(F(hgr),F(hg a_j(L)))$. Write $a=a_2(L)$ and $b=a_3(L)$ at the length under test. Before applying $F$, the exact minimum separation of the two product curves in maximum norm is
+$$
+d_*=\max\left\{\frac{g_-(b-a)r}{r+a},\ g_- b-g_+ a\right\}.
+$$
+For a pair calibration $g$ and a triple calibration $g'$, the two product differences are $r|g-g'|$ and $|g'b-ga|$. The lower bounds follow from $g'(b-a)\le|g'b-ga|+a|g-g'|$ and $g'b-ga\ge g_-b-g_+a$. For equality choose $g'=g_-$ and
+$$
+g=g_-+\min\left\{g_+-g_-,\frac{g_-(b-a)}{r+a}\right\}
+$$
+The mean value inequality gives a separation at least $Dh d_*$ for the two mean curves. This is uniformly positive as $L$ tends to zero. If $d_0$ is any common lower bound on their separation, error less than $d_0/2$ suffices by distance to the two feasible curves. For independent ordinate draws between trials, the two bounded cosines may use the same ordinate within each trial. Hoeffding's inequality and a union bound show that $18d_0^{-2}\log(4/\eta)$ draws suffice at failure probability $\eta$, using a per-mean tolerance $d_0/3$.
+
+If the reference coefficient is unknown in a band $[r_-,r_+]$ with $0<r_-\le r_+$, choose $h$ for the enlarged interval of arguments. The exact minimum product-coordinate distance becomes
+$$
+d_{\rm band}=\max\left\{0,\ g_-b-g_+a,\
+                   \frac{g_-(r_-b-r_+a)}{r_-+a}\right\}.
+$$
+For given calibrations $g,g'$, the reference products lie in $[gr_-,gr_+]$ and $[g'r_-,g'r_+]$. If both product discrepancies are at most $d$, then $gr_-\le g'r_++d$ and $g'b-ga\le d$. Their combination gives $g'(r_-b-r_+a)\le(r_-+a)d$. The direct prefix bound is $g_-b-g_+a$. For the reverse inequality, set $g'=g_-$ and take
+$$
+g=\min\left\{g_+,\,\frac{g_-b}{a},\,\frac{g_-(b+r_+)}{a+r_-}\right\}.
+$$
+This value is at least $g'$. Choose reference products at minimum interval distance. If the intervals are disjoint their gap is $gr_--g'r_+$, and otherwise it is zero. The chosen $g$ attains the largest of the three lower bounds. Exact ambiguity requires both $g_+/g_-\ge b/a$ and $r_+/r_-\ge b/a$. When one inequality is strict in the separating direction at the limit, the scaled mean has a uniform positive two-coordinate margin from $Dh d_{\rm band}$.
+
+For a finite height cutoff let $q_T$ be the omitted probability under the normalized positive-ordinate Poisson law. Its conditional cosine mean $F_T$ satisfies $\sup_x|F_T(x)-F(x)|\le 2q_T$, since the removed and retained means both lie in $[-1,1]$. If the positive-zero count satisfies $N(t)\le C_N t\log t$ for $t\ge T\ge2$, partial summation of the Poisson weights gives $q_T\le 2C_N(\log T+1)/(Z_\beta T)$, where $Z_\beta$ is the sum of the positive-ordinate Poisson weights. The truncated candidate curves are therefore separated by at least $Dh d_{\rm band}-4q_T$. Choosing a cutoff that keeps this bound positive preserves a uniform noise and sampling budget for small routes.
+
+The reference scale can be optimized for this guaranteed margin. Fix a reference ratio $\Lambda=r_+/r_-\ge1$ and an argument cap $X$ with $|F'|\ge D_X>0$ on $(0,X]$. With $h=X/(g_+\max(b,r_+))$, the guaranteed separation is $X D_X/g_+$ times $d_{\rm band}/\max(b,r_+)$. The direct prefix term is maximized whenever $r_+\le b$. For the reference term, the ratio $r_-/(r_-+a)$ grows up to $r_+=b$, while beyond this point dividing by $r_+=\Lambda r_-$ makes the ratio decrease. Thus $r_+=b$ maximizes the guaranteed separation simultaneously for both terms. Its value is
+$$
+\frac{X D_X}{g_+}
+\max\left\{0,\frac{g_-b-g_+a}{b},\frac{g_-(b-\Lambda a)}{b+\Lambda a}\right\}.
+$$
+The same choices at the limiting $b=a_3(0)$ give that limiting guarantee for shrinking routes.
+
+For the width-$1/2$ law there is an explicit common cap $X=1/64$ with $D_X=1/(4Z)$. Put $t=x/2$ in the exact formula for $F(x)$ before the first Mangoldt ramp. Differentiating gives
+$$
+4Z F'(x)= e^t(\gamma_{\rm E}-1-2t)+e^{-t}(1+\log(2\pi)-t)
+  +\cosh t\log(2\sinh t)-\sinh t\log(2\cosh t).
+$$
+For $0<x\le1/64$, the first and last terms are nonpositive, and the second is less than three. Moreover $2\sinh t\le x/(1-t)\le2/127<1/63$. Since $e^4<63$, the logarithm is less than $-4$. Multiplying it by $\cosh t\ge1$ preserves that upper bound. Thus $-F'(x)>1/(4Z)$ throughout the stated interval. [Exact pre-ramp phase formula](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
