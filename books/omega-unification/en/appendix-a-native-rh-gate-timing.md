@@ -172,7 +172,7 @@ $$
  \int_{u>G}\! |p_1(u)-p_2(u)|[F_s(u)-F_s(G)]\,dP_0(u)
  \le (q_+-q_-)\int_{u>G}[F_s(u)-F_s(G)]\,dP_0(u).
 $$
-The density difference accounts for the cancellation of mass shared by the two laws. The factor in front of the integral in the general clipping theorem is sharp, as witnessed by two point masses and their common reference. The sharp constant for the recovery problem also requires matching bounds on the clipped distance and a family of admissible laws. [Clipping with a common reference measure](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
+The density difference accounts for the cancellation of mass shared by the two laws. The factor in front of the integral in the general clipping theorem is sharp, as witnessed by two point masses and their common reference. [Clipping with a common reference measure](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
 
 If $L$ is a Lipschitz constant of $F_s$, the map $v\mapsto F_s(\min(v^2,G))$ on $v\ge0$ is $2L\sqrt G$-Lipschitz. The preceding square-root recovery bound therefore controls the clipped distance by $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$. At $G=\epsilon^{-1/6}$ this term is smaller than $(\log(1/\epsilon))^{2-s}$ for every fixed $s>2$. The common-reference penalty has the required order by the strict tail estimate.
 
@@ -189,6 +189,34 @@ $$
 The extended distance is the infimum of absolute-distance costs over all couplings and can take the value infinity. The additional term is finite and nonnegative. [Exact cost of ordered mass transfer](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
 
 For all sufficiently large $G$, $F_s(G^2)\ge 2 F_s(4G)$, so the reference excess moment in the first integral is at least half the strict reference moment above $G^2$. For $s\le2$ the moment diverges, and every coupling has infinite cost. For $s>2$ take $G=\epsilon^{-1/2}$ to satisfy the survival tolerance for small $\epsilon$. Then $\log(G^2)=\log(1/\epsilon)$ gives the matching lower order. The clipping, ratio and asymptotic estimates connecting the reference moment and exact transfer cost to the recovery rates are written derivations.
+
+#### Sharp constant for fixed weight bounds {#ou-rh-log-ordinate-sharp-constant}
+
+For fixed $s>2$, let $\mathcal E_s(\epsilon)$ be the supremum of the readout $W_1$ over the probability pairs and survival tolerance above. Put $L=\log(1/\epsilon)$, $\Delta=q_+-q_-$ and $C_s=\Delta 3^{s-2}/(\pi M(s-2))$. Then
+$$
+\mathcal E_s(\epsilon)
+=C_s L^{2-s}+C_s(2-s)L^{1-s}\log L+O(L^{1-s})
+$$
+as $\epsilon$ decreases to zero. The constants in the remainder can depend on the fixed model parameters, the weight bounds and the extension of $F_s$.
+
+For the upper estimate, use $G=(L/\epsilon)^{1/3}$. As a function of $v=\sqrt u$, the clipped readout $F_s(\min(v^2,G))$ has Lipschitz constant $O(\sqrt G/(\log G)^s)$. On a fixed bounded interval this follows from the Lipschitz extension. In the high-ordinate region, the absolute derivative before clipping is at most $2v/(\log(v^2))^s$, which is increasing once $\log(v^2)>2s$. The constant part beyond $\sqrt G$ preserves the bound. The square-root readout estimate therefore bounds the clipped distance by
+$$
+O\left(\frac{\sqrt G}{(\log G)^s}\epsilon^{1/6}L^{5/6}\right)=O(L^{1-s}).
+$$
+The common-reference clipping estimate adds at most $\Delta W_s(G)$. This bound is uniform over admissible pairs.
+
+For the lower estimate, let $H=(G,\infty)$ and $J=(cG,2cG]$ for a fixed $0<c<1/2$. Write $m=P_0(H)$, $n=P_0(J)$, $k=m/n$, $\alpha=1-q_-$ and $b_0=q_+-1$. We can choose $c$ small enough that $kb_0\le\alpha$ and $k\alpha\le b_0$ for all sufficiently large $G$. Indeed, the cumulative zero estimate and the reference weights give $P_0(H)\le C\log G/G$ and $P_0((x,2x])\ge c_0\log x/x$ for absolute-in-$G$ positive constants $C,c_0$ and sufficiently large $x$. With $x=cG$, the ratio is eventually at most $2Cc/c_0$.
+
+Give the two laws densities $q_-$ and $q_+$ on $H$, respectively, and $1+k\alpha$ and $1-kb_0$ on $J$. Both densities equal one elsewhere. The mass balance makes both laws probabilities, and the two inequalities for $k$ give the prescribed bounds. Their difference is a transfer of mass $\Delta m$ from the normalized restriction to $J$ to the normalized restriction to $H$. The Lean construction gives their common part and the two equal-mass residuals. [Asymmetric band saturation](lean:D5/S3/Geometry/ProbabilityTransport/AsymmetricBandSaturation.asymmetric_band_saturation)
+
+All sector times in the transfer lie between $a$ and $w(cG)$. The survival kernel has range at most $(w(cG)-a)/a$ there, uniformly in the threshold. Thus the discrepancy is $O(mG^{-2})=O(\log G/G^3)$. Taking $G=K(L/\epsilon)^{1/3}$ with a sufficiently large fixed $K$ makes this at most $\epsilon$. The readout orders the bands. Applying the exact cost for ordered transfer at the cut $F_s(G)$ bounds the readout distance below by
+$$
+\Delta\int_H [F_s(u)-F_s(G)]\,dP_0(u)
+=\Delta W_s(G)-O((\log G)^{1-s}),
+$$
+since $m F_s(G)=O((\log G)^{1-s})$. The other contribution, from the lower band, is nonnegative. [Exact cost of ordered transfer](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
+
+At both choices of $G$ we have $\log G=(L+\log L)/3+O(1)$. The strict reference moment gives $W_s(G)=(\log G)^{2-s}/(\pi M(s-2))+O(L^{1-s})$. Expanding the leading power yields the two displayed coefficients. The error bound leaves the coefficient of $L^{1-s}$ undetermined. Lean verifies the reference tail estimate, clipping inequality, probability construction and ordered transport identity. The matching cutoff and the expansion for the supremum are the written derivation above.
 
 ### Coordinate curvature from one timestamp per run
 
