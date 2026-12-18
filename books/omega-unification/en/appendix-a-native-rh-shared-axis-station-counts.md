@@ -412,3 +412,23 @@ $$
 \frac{Q_{r+1,t}}{Q_{r,t}}=\frac{(2r+3)^2}{(4r-2t+3)(4r-2t+5)}<1 .
 $$
 Along the even subsequence $r=2m$, the ratio of $Q_{2m+2,m+1}$ to $Q_{2m,m}$ has numerator $(4m+3)^2(4m+5)^2$ and denominator $(2m+1)(6m+3)(6m+5)(6m+7)$. Put $z=m-2$. The denominator minus the numerator is $176z^4+1680z^3+5744z^2+8124z+3776$, which is positive for $m\ge2$. Now $Q_{11,5}=96577/202275$ and $Q_{12,6}=2414425/3293037$ are both below one. The even-subsequence ratio handles all even $r\ge12$, and the fixed-$t$ ratio bounds the subsequent odd $r$ by the preceding even value. Any improvement beyond four stations at these degrees requires a constraint other than the contraction of repeated copies at a single station.
+
+## The minimum of six stations at degree sixteen {#ou-rh-axis-mixed-station-certificate}
+
+Six stations are necessary and sufficient to attain the unrestricted degree-sixteen gain $2835/221$. In the attaining construction each row has station multiplicities $(3,3,2)$. The lower bound follows because an attaining station belongs to only one row and occurs at most three times there, while each row contains eight slots. The construction below also covers a seven-station design. [Eight-station certificates and the fourfold obstruction](#ou-rh-axis-symmetric-station-certificates)
+
+### Cubic station harmonics
+
+At each triple-use station retain the spherical harmonic degrees one and three. Their odd parity makes the total mass zero. Each double-use station retains degrees zero and two. For a test function $f$, the homogeneous cubic representative of the first projection is
+$$
+(\Pi_1+\Pi_3)f(z)
+=\frac{35}{2}\mathbb E_w[f(w)(w\cdot z)^3]
+-\frac{15}{2}\|z\|^2\mathbb E_w[f(w)(w\cdot z)].
+$$
+Here $w$ is uniform on the real unit sphere. The formula follows from the spherical harmonic reproducing kernels, since $3P_1(t)+7P_3(t)=(35t^3-15t)/2$ with $P_j$ the Legendre polynomial. Gaussian pairing computes both expectations. A factor $\|z\|^2$ in a homogeneous test contracts two slots of the moment tensor. For station degree $d$ the normalized trace is $\Delta_z/(d(d-1))$. The quadratic station projection is the same as for the earlier repeated-pair constructions.
+
+### Exact full-data check
+
+For six stations the top multidegree is $(3,3,2,3,3,2)$, with the first three stations in one target row. For seven it is $(2,2,2,2,3,3,2)$, with the first four in one row. Polarize the balanced biform accordingly and add the exact rational correction from the replay. It uses Gram minor products averaged over permutations of stations of equal multiplicity within each target row. The minors preserve the planar biform and the entire raw target block. As in the preceding construction, subtract the target tensor of a common-direction reference, realize the difference by inverting the spherical moment map in the retained spaces, and add back the parity-projected reference. In the six-station case the reference multiplier is $26847/1000$.
+
+The projection formulas reduce every collateral raw test to traces and row assignments of the top tensor. The replay checks 81,884 distinct collateral expressions for the six-station design, with exact maximum absolute value $104390411/119070000$. For seven stations it checks 50,876 expressions and finds $17203/18900$. Both are below one. The replay also checks the balanced biform's raw maximum one and target value $2835/221$. The finite Gram realization gives two probability laws on arbitrarily small acute caps with this ratio of moment differences.
