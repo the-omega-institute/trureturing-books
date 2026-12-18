@@ -547,3 +547,126 @@ $$
 The extreme eigenvalues and the gamma ratio asymptotics give the stated condition number.
 
 Measured moments of two independent unit axes are Gaussianized by multiplying a monomial of row degrees $p,q$ by $b_p b_q$. Since $b_p b_q\le b_{p+q}$ by positive covariance of the two increasing powers of one $\chi_3$ variable, the Euclidean amplification of absolute error in degree $k$ relative to the unit-axis moments is at most $b_k/\lambda_{\min}(Q_k)$. This upper bound is asymptotic to $\sqrt{8/\pi}\,2^{k/2}/\sqrt k$. It governs the recovery of degree-$k$ orthogonal-plane moments before the subsequent Gram decoding.
+
+## Exponential rate of the full raw-axis inverse {#ou-rh-raw-axis-full-exponent}
+
+Let $A_k=Q_k^{-1}D_k$ on the degree-$k$ row tensor space with its ordinary Euclidean norm. Here $D_k$ multiplies a real row-degree component $(a,k-a)$ by $b_a b_{k-a}$ for the $\chi_3$ moments $b_a$. The full inverse has the exact exponential rate
+$$
+\lim_{k\to\infty}\|A_k\|_{2\to2}^{1/k}=\frac{3}{2\sqrt2}.
+$$
+More precisely,
+$$
+\lim_{k\to\infty} k(8/9)^k\|A_k\|_{2\to2}^2
+=\frac{2578473}{17920\pi\sqrt{10}}.
+$$
+The symmetric block attains the full norm for all sufficiently large $k$. [Row-polar spectrum](#ou-rh-two-axis-polar-spectrum)
+
+### Squared row norms from products of radii
+
+Let $U,V$ be independent, each the product of two independent $\chi_3$ variables. The operator $D_k^2$ is exactly the expectation of $\operatorname{diag}(U,V)^{\otimes k}$. In a Schur block $(\det)^j\otimes\operatorname{Sym}^{k-2j}$ the circular weight $(p,q)$ has $p+q=k-2j$. The squared norm of its row in the inverse, with circular output basis, is $d_{k,j,p}/\lambda_{j,p,q}^2$, where $d_{k,j,p}$ is the diagonal entry of $D_k^2$ in that circular basis. The operator norm of a block lies between its largest row norm and that row norm times $\sqrt{k+1}$. The Schur copies are orthogonal, so the largest block controls the full norm.
+
+For $u>0$ the product density is $(2/\pi)u^2\int_0^\infty e^{-u\cosh v}\,dv$. This follows by changing variables from the two radii to their product and log ratio. It is at most $C u^{3/2}e^{-u}$, using $\cosh v\ge1+v^2/2$, and is bounded below by a constant times that expression on $u\ge c>0$ for each fixed $c$. For the lower bound integrate over an interval of length proportional to $u^{-1/2}$ when $u\ge1$ and use continuity on the remaining compact interval.
+
+Order the two product radii and put $T=(U+V)/2$ and $x=((U-V)/(U+V))^2$. The joint Jacobian is proportional to $T/\sqrt x$. Rotating the real diagonal matrix to the circular basis gives equal diagonal entries $T$ and off-diagonal modulus $T\sqrt x$. Consequently the diagonal entry on weight $(p,q)$ uses the factor
+$$
+T^k(1-x)^j\sum_r\binom pr\binom qr x^r .
+$$
+Up to constant factors, the integral for $d_{k,j,p}$ is bounded above by the integral of this factor against $T^4e^{-2T}(1-x)^{3/2}\,dT\,dx/\sqrt x$. The reverse bound holds wherever both product radii exceed a fixed positive constant. The radial integral is $R_k=2^{-k-5}\Gamma(k+5)$. The denominator eigenvalue uses the already derived radial factor $G_k=\Gamma(3+k/2)$ and angular weight $2(1-x)(1+x)^{-3-k/2}$ multiplying the factor $(1-x)^j\sum_r\binom pr\binom qr x^r$. Stirling's formula gives $\log(\sqrt{R_k}/G_k)=O(\log(k+2))$.
+
+### Uniform entropy estimates
+
+Write $z=j/k$, $a=p/k$, $b=q/k$ and define the binary entropy $H(w)=-w\log w-(1-w)\log(1-w)$. For $0\le x\le1$ let
+$$
+F(x)=z\log(1-x)+\max_{0\le r\le\min(a,b)}
+\left\{aH(r/a)+bH(r/b)+r\log x\right\}.
+$$
+Use zero for an entropy term with zero multiplier and $0\log0=0$. Uniformly in all weights, the logarithm of the row norm equals
+$$
+k\left[\tfrac12\max_x F(x)-\max_x\bigl(F(x)-\tfrac12\log(1+x)\bigr)\right]
++O(\log(k+2)).
+$$
+Indeed the entropy type bounds estimate each binomial coefficient to within a polynomial factor, uniformly including the endpoints. For upper bounds take the maximum and sum at most $k+1$ terms. For lower bounds move a maximizing $x$ inside $[1/(k+2),1-1/(k+2)]$ by the affine map $x\mapsto(kx+1)/(k+2)$. Each of $x$ and $1-x$ changes by at most a constant-factor loss in its corresponding degree-$k$ power. The same is true of the denominator power of $1+x$. Round $kr$ to a feasible integer. The entropy terms in the exponent incur $O(\log(k+2))$ error by the modulus of continuity of $-w\log w$, and the power of $x$ incurs the same bound. An interval of length proportional to $(k+2)^{-2}$ around the moved point preserves these estimates. The extra angular weights cost only polynomial factors there. For the numerator restrict $T$ to $[k/4,k]$. This interval contains a fixed fraction of $R_k$ for large $k$, by the mean and variance of the gamma distribution. Both product radii are then bounded below by a fixed positive constant. This proves the uniform row estimate.
+
+### Comparing the determinant counts
+
+Put $t=1-2z$ and, for $t>0$, put $w=a/t$. Define
+$$
+S_w(x)=\max_{0\le r\le\min(w,1-w)}
+\{wH(r/w)+(1-w)H(r/(1-w))+r\log x\},
+\qquad A_w(u)=S_w(\tanh^2u)+\log\cosh u .
+$$
+The two maxima in the row estimate become
+$$
+N(t)=\sup_{u\ge0}(tA_w(u)-\log\cosh u),\qquad
+M(t)=\sup_{u\ge0}(tA_w(u)-\tfrac12\log\cosh(2u)).
+$$
+The quantity $N(t)/2-M(t)$ is nondecreasing on $[0,1]$ at each fixed $w$. To see this, the entropy saddle with $v=\tanh u$ satisfies $(1-v^2)r^2+v^2r=v^2w(1-w)$. Differentiating at that saddle gives
+$$
+A'_w(u)=\sqrt{v^2+4w(1-w)(1-v^2)}.
+$$
+Thus $A_w$ is increasing and convex, with $A_w(0)=0$. The cases $w=0,1$ give $N(t)=M(t)=0$. For $0<w<1$ and $0<t<1$ the maxima are finite and interior. The maximizer $u_N$ of $N(t)$ is unique because $\tanh u/A'_w(u)$ is strictly increasing. For any maximizer $u_M$ of $M(t)$, the stationary equation gives $tA'_w(u_M)=\tanh(2u_M)$. Since $A'_w$ is increasing, the derivative of the numerator objective at $2u_M$ is nonnegative. Hence $u_N\ge2u_M$. Convexity now gives $A_w(u_N)\ge2A_w(u_M)$. The two suprema are convex in $t$ and locally Lipschitz in the open interval. Their derivatives at differentiability points are the corresponding maximizing values of $A_w$, so the asserted difference is nondecreasing. At $t=1$ both suprema are their limits from below by monotone convergence of their objectives at each fixed $u$. At $t=0$ both are zero. This bounds all determinant counts by the symmetric block, which has $t=1$.
+
+### Evaluation in the symmetric block
+
+At $t=1$, $\max_x F(x)=H(w)$ by the binomial entropy saddle at $x=1$. For $0<w<1/2$ put $q=1-w$. The maximizing pair for the denominator satisfies $r^2=x(w-r)(q-r)$ and $r=x/[2(1+x)]$, giving $r=(3-\sqrt{9-32wq})/8$. This is the unique interior maximum, since the derivative after optimizing $r$ is positive near $x=0$ and negative at $x=1$, and the other root is outside the admissible range. The denominator maximum is
+$$
+w\log\frac{w}{w-r}+q\log\frac{q}{q-r}-\tfrac12\log(1+x).
+$$
+The amplification exponent has derivative $\tfrac32\log(q/w)-\log((q-r)/(w-r))$. Setting $v=\sqrt{q/w}>1$, its zero is equivalent to $(v^2-3v+1)(v+1)^2=0$ by substituting the saddle equation. Thus the maximum is at $w_*=(3-\sqrt5)/6$, with $r=1/12$ and $x=1/5$. The endpoint values at $w=0,1/2$ are zero. At the critical point both $(w-r)^2/w^3$ and $(q-r)^2/q^3$ equal $15/16$. Substitution gives the positive maximum $\tfrac12\log((15/16)(6/5))=\log(3/(2\sqrt2))$. Symmetry covers the other half. Taking $p$ nearest to $kw_*$ in the symmetric block loses only a bounded amount in the exponent. Together with the uniform row estimate and the block norm bound this proves the claimed full norm rate and polynomial bounds.
+
+### Sharp power of the degree
+
+Put $\kappa=3/(2\sqrt2)$ and $E_1(w)=H(w)/2-M(1)$. At either peak the second derivative of $E_1$ is $-45/14$. The second derivative in $x$ of the symmetric denominator objective at its saddle is $-175/144$. These values follow by differentiating the two saddle equations above. Both remain bounded away from zero in small fixed neighborhoods of the peaks or corresponding saddles. The exponent in the full estimate is continuous in the normalized weights, since the angular suprema extend continuously to the endpoints by the interior approximation in the entropy estimate. For $0<w<1$ with $w\ne1/2$, convexity of $A_w$ is strict, giving strict increase in the determinant comparison for $0<t<1$. Together with the zero endpoint values this gives a fixed exponential loss outside the two peak neighborhoods or for $j\ge\gamma k$ with any fixed $\gamma>0$. The uniform row bounds make those blocks or rows negligible.
+
+Let $n=k-2j$ and take $j\le\gamma k$ with $\gamma$ sufficiently small. For $w=p/n$ in the peak neighborhoods and $x$ on a fixed compact interval in $(0,1]$, the binomial sum is comparable to $k^{-1/2}e^{nS_w(x)}$. Indeed the entropy saddle in the exchange count stays in a compact interior interval and has strictly negative second derivative. Stirling's two binomial prefactors give $k^{-1}$, and summing over a band of width $\sqrt k$ gives $k^{-1/2}$. A Gaussian bound from the entropy's second derivative controls the other terms. For the numerator use $S_w(1)=H(w)$ and $S'_w(x)\ge c>0$ on $[1/2,1]$. The angular integral is bounded by
+$$
+C k^{-1/2}e^{nH(w)}
+\frac{\Gamma(j+5/2)}{(c k)^{j+5/2}}.
+$$
+Here the integral over $x<1/2$ has fixed exponential loss by monotonicity of the binomial sum. It is absorbed in the displayed bound by choosing $\gamma$ small, since the gamma factor divided by the power of $ck$ is bounded below by a polynomial times $e^{-C\gamma\log(1/\gamma)k}$.
+
+For the denominator integrate over an interval of width $k^{-1/2}$ about the symmetric saddle. The binomial estimate and bounded second derivative give a lower bound $cG_k k^{-1}e^{kM(1)-Cj}$. The change from the symmetric angular exponent is at most $Cj$ on this fixed interior range. At $j=0$ the matching upper bound follows from the nondegenerate saddle and exponential loss away from it. By duplication $\sqrt{R_k}/G_k\asymp k^{-1/4}$. Thus the row norm is at most
+$$
+C k^{-3/4}e^{kE_1(w)}\sqrt{\Gamma(j+5/2)}(C/k)^{j/2}.
+$$
+For small enough $\gamma$ the last factor decreases in $j$ on this range, since its successive ratio is $\sqrt{(j+5/2)C/k}$. For $j\ge1$ it is $O(k^{-1/2})$. The Gaussian sum of squared rows over $p$ costs a factor of order $\sqrt k$. Taking its square root proves the full upper bound and gives $O(k^{-1}\kappa^k)$ for every nonsymmetric block.
+
+For the lower bound take $e_1^{\otimes k}$, whose radial multiplier is $b_k$. Its circular coordinates in the symmetric block have absolute values $2^{-k/2}\sqrt{\binom kp}$. Stirling gives $b_k 2^{-k/2}/G_k\asymp k^{-3/2}$. The symmetric denominator upper bound then leaves each coordinate of the inverse image at least $c k^{-3/4}\kappa^k$ for $p$ within a fixed multiple of $\sqrt k$ of $kw_*$. Summing their squares yields the matching lower bound. It also exceeds the bound on every nonsymmetric block for sufficiently large $k$.
+
+### Leading constant from the two symmetric peaks
+
+On the symmetric block consider $A_kA_k^*$ in the circular basis. For weights $p,p'$ of opposite parity the entry vanishes by exchange of $U,V$. For weights of the same parity use $y=|U-V|/(U+V)$, $T=(U+V)/2$, and let $H_k$ be the Hamming distance between independent uniform words of weights $p,p'$. The matrix element of $D_k^2$ equals
+$$
+\sqrt{\binom kp\binom k{p'}}\,
+\mathbb E\!\left[T^k y^{H_k}\right].
+$$
+This follows by expanding the two normalized symmetric tensors as sums over words. Each mismatch inserts one off-diagonal factor. If $p/k\to w$ and $p'/k\to w'$ in neighborhoods of the two peaks, then $H_k/k$ converges in probability to $L=w+w'-2ww'$ by the hypergeometric variance bound.
+
+In the last expectation put $v=k(1-y)$. For fixed $v>0$, the larger product radius is asymptotic to $2T$ and the smaller is $Tv/k$. The density of the larger radius is asymptotic to $\sqrt{2/\pi}\,u^{3/2}e^{-u}$ by scaling the integral for $K_0(u)=\int_0^\infty e^{-u\cosh z}\,dz$. Keep the exact density $(2/\pi)u^2K_0(u)$ for the smaller radius. The ordered Jacobian including both orders is $4T$. After the substitution, the radial integral concentrates at $T/k=1/2$ with radial weight $T^{k+5/2}e^{-2T}\,dT$. Thus the normalized expectation satisfies
+$$
+\frac{\mathbb E[T^k y^{H_k}]}{G_k^2}
+\sim \frac{16}{\pi^2}k^{-3} J(L),\qquad
+J(L)=\int_0^\infty v^2 e^{v/2}K_0(v/2)e^{-Lv}\,dv .
+$$
+For the constant, the radial integral divided by $G_k^2$ is asymptotic to $2k^{-2}/\sqrt\pi$ by duplication and Stirling. The remaining factors are $8v^2/(\pi^{3/2}k)$ times $e^{v/2}K_0(v/2)$ and the Hamming factor. For fixed $v$ this radial limit follows from gamma concentration. The factor $(Tv/k)^2K_0(Tv/k)e^{Tv/k}$ is bounded by a constant depending on $v$ times $(T/k)^{3/2}$, which gives uniform integrability. To pass to the full $v$ integral, a Hamming ball of radius $ck$ contains at most $\sum_{i\le ck}\binom ki$ words. Dividing by $\binom k{p'}$ bounds the probability of this ball by $e^{-c'k}$ for fixed sufficiently small $c>0$, uniformly near the peaks. Hence the expectation of $y^{H_k}$ is at most $e^{-cv}+e^{-c'k}$. The product-density upper bound from above then dominates the scaled angular integrand by $C v^{3/2}(e^{-cv}+e^{-c'k})$ on $[0,k]$. The second term has vanishing integral. These estimates also give uniform convergence for weights in windows of fixed width times $\sqrt k$ around the peaks.
+
+At either peak let $C_\lambda=80/(3\sqrt{105})$. The two interior Laplace steps in the symmetric denominator give $\lambda/G_k\sim C_\lambda k^{-1}e^{kM(1)}$ uniformly in those windows. To compute the constant, the exchange saddle in the binomial sum gives the prefactor $(2\pi k)^{-1/2}$ times the square root of $w(1-w)/(r^2(w-r)(1-w-r)|f_{rr}|)$, where $f$ is the exchange entropy objective. The angular integration gives the factor $\sqrt{2\pi/k}/\sqrt{|F_{xx}|}$ and the angular weight $2(1-x)/(1+x)^3$. At the saddle $|f_{rr}|=48$ and $|F_{xx}|=175/144$. Substitution gives $C_\lambda$.
+
+Normalize the symmetric matrix by $k\kappa^{-2k}$ and set $a_0=45/14$. In each parity and each peak window centered at $kw_i$, the entries are, up to uniform $o(k^{-1/2})$ for fixed window width on the $\sqrt k$ scale,
+$$
+\frac{48}{\pi^2\sqrt{2\pi}\,C_\lambda^2}\,
+k^{-1/2}e^{-a_0(\xi^2+\xi'^2)/2}
+\begin{cases}J(2/9)&\text{on the same peak},\\ J(7/9)&\text{on opposite peaks},\end{cases}
+\qquad \xi=(p-kw_i)/\sqrt k .
+$$
+Here the binomial square roots give the prefactor $3/\sqrt{2\pi k}$, and the expansion of $E_1$ gives the Gaussian. The two values of $L$ follow from $w_*(1-w_*)=1/9$. On a fixed window the entry error tends to zero in Hilbert–Schmidt norm. The normalized diagonal bound from the preceding section gives a Gaussian tail on the trace outside the windows. Positivity bounds the norm of the off-diagonal part between a window and its complement by the geometric mean of the two compression norms. Thus the norm is obtained by taking the window width to infinity. On each parity the squared norm of the peak vector $k^{-1/4}e^{-a_0\xi^2/2}$ tends to $\sqrt{\pi/a_0}/2$ by the spacing of the parity lattice. The two peaks therefore give a $2\times2$ limit with eigenvalue proportional to $J(2/9)+J(7/9)$. Both parities give the same limit.
+
+The resulting squared constant is
+$$
+\frac{189}{160\pi^2}\sqrt{\frac75}\,[J(2/9)+J(7/9)].
+$$
+To evaluate it, use the integral for $K_0$, integrate $v^2$ first, and substitute $t=\tanh(z/2)$ to get $J(L)=4\int_0^1(1-t^2)^2/[L+(1-L)t^2]^3\,dt$. Substituting the reciprocal of $t$ in $J(1-L)$ extends this integral to $[0,\infty)$. Scaling $t$ by $\sqrt{L/(1-L)}$ and integrating the three terms gives
+$$
+J(L)+J(1-L)=\frac{\pi(3-8L(1-L))}{4(L(1-L))^{5/2}}.
+$$
+At $L=2/9$ the squared constant is $2578473/(17920\pi\sqrt{10})$. Eventual symmetric dominance makes this the full inverse constant.
