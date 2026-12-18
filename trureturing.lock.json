@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "0764474dd666dcb0f9646fead5a8ca1ea3d12584",
-  "pinned_at": "2026-12-18T19:43:51Z",
+  "pinned_at": "2026-12-18T20:04:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -51758,6 +51758,19 @@
       "statement_id": "sha256:cbf9c0ce6dd2ebae67db14f72fa9166c039ae73505d10c66f01fc15ad19b72ac",
       "line": 338,
       "signature": "theorem referenceLaw_logMomentTail : (RiemannHypothesis → IsProbabilityMeasure referenceLaw) ∧ ∃ G : ℝ, 2 ≤ G ∧ ∀ g : ℝ, G ≤ g → ∀ s : ℝ, 0 ≤ s → let tail",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail_twoTerms": {
+      "module": "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw",
+      "name": "D5.S3.Weil.ZetaTail.PositiveOrdinateLaw.referenceLaw_logMomentTail_twoTerms",
+      "kind": "theorem",
+      "statement_id": "sha256:cbf9c0ce6dd2ebae67db14f72fa9166c039ae73505d10c66f01fc15ad19b72ac",
+      "line": 919,
+      "signature": "theorem referenceLaw_logMomentTail_twoTerms {s : ℝ} (hs : 2 < s) : ∃ G₀ C : ℝ, 1 < G₀ ∧ 0 ≤ C ∧ ∀ G, G₀ ≤ G → |(∫ t in Ioi G, t / Real.log t ^ s ∂referenceLaw) - (1 / (Real.pi * firstLiMass)) * (Real.log G ^ (2 - s) / (s - 2) - Real.log (2 * Real.pi) * (Real.log G ^ (1 - s) / (s - 1)))| ≤ C * (Real.log G ^ (2 - s) / G)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

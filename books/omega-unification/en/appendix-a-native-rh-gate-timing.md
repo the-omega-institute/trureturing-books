@@ -148,6 +148,25 @@ Let $\nu$ count positive ordinates with analytic multiplicity. For $0\le x\le y$
 
 For all sufficiently large $G$, the theorem for the actual spectral measure gives upper and lower bounds for $\int_{u>G} F_s(u)\,dP_0(u)$. Both have order $(\log G)^{2-s}$ for $s>2$. For $s\le2$, the strict tail moment is infinite. The tail result follows from the unconditional zero count and the density estimate. The lower weight ratio transfers divergence to every admissible law. [Normalization and tail moment of the actual spectral measure](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail)
 
+The order estimate can be sharpened. Fix $s>2$ and write $W_s(G)=\int_{u>G}u/(\log u)^s\,dP_0(u)$. For sufficiently large cutoffs, this integral only uses the high-ordinate readout defined above. The two coefficients come from the cumulative zero count.
+
+::: {.theorem #thm-ou-rh-log-tail-two-terms title="Two-term asymptotic for the strict positive-ordinate tail moment" lean="D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail_twoTerms"}
+For each real $s>2$, there exist $G_0>1$ and $C\ge0$ such that every $G\ge G_0$ satisfies
+$$
+\begin{aligned}
+W_s(G)&=\frac{1}{\pi M}\left[\frac{(\log G)^{2-s}}{s-2}
+-\log(2\pi)\frac{(\log G)^{1-s}}{s-1}\right]+R_s(G),\\
+|R_s(G)|&\le C\,\frac{(\log G)^{2-s}}{G}.
+\end{aligned}
+$$
+:::
+
+::: proof
+Apply integration by parts to the counting measure with analytic multiplicities on $(G,V]$. The derivative of the smooth cumulative count is $\log(t/(2\pi))/(2\pi)$. Integrating its product with $1/[t(\log t)^s]$ gives the two terms. The cumulative count error controls the boundary term and the remainder integral. Restoring $t^2+1/4$ in place of $t^2$ changes the integral by at most $1/(4G^2)$ times the uncorrected tail integral. The full proof is checked by the Lean kernel.
+:::
+
+The integration by parts uses a strict lower cutoff, so $W_s(G)$ excludes the mass at $G$ even if $G$ is a zero ordinate. Brent, Platt and Trudgian use half weights at endpoints in Theorem 1 and Lemma 3. The unconditional zero count gives this expansion for the reference tail moment. The recovery rate below also depends on the weight constraints on admissible laws and the survival error. [Brent, Platt and Trudgian, Theorem 1 and Lemma 3](https://arxiv.org/abs/2009.13791v1)
+
 For the upper bound when $s>2$, clip the readout at $F_s(G)$. The cost of replacing each readout by its clipped version is at most $q_+\int_{u>G}F_s(u)\,dP_0(u)$, using the coupling given by the same ordinate. If $L$ is a Lipschitz constant of $F_s$, the map $v\mapsto F_s(\min(v^2,G))$ on $v\ge0$ is $2L\sqrt G$-Lipschitz. The preceding square-root recovery bound therefore controls the distance between the clipped laws by $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$. At $G=\epsilon^{-1/6}$ this term is smaller than $(\log(1/\epsilon))^{2-s}$ for every fixed $s>2$. The two clipping costs have the required order.
 
 For the lower bound, move mass from the normalized reference restriction to $(4G,\infty)$ into the one on $(G,2G]$, with the same choice of $\eta$ and $m$ as above. Both reference masses are of order $\log G/G$. This keeps the ratios and the survival discrepancy is $O(\log G/G^3)$. For $u>4G$ the strict ordinate-tail discrepancy is exactly $\kappa P_0((u,\infty))$, where $\kappa=m/P_0((4G,\infty))$ is bounded below by a positive constant independent of $G$. Its integrated readout discrepancy above $F_s(4G)$ is
