@@ -76,7 +76,7 @@ $$
 比较两档斜率区间并在 [§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md) OmegaMath 框架中执行零根号有理参数化：
 
 1. **亚临界缓坡区（$0 < \eta_{\mathrm{grad}} < 1$，视界外 $r > r_s$）**：沿 $\psi = 0,\; v_{\mathrm{local}} = c$ 向外发射的极限光信号仍具正爬升率 $\frac{dr}{dT_{\mathrm{GP}}} = c(1 - \eta_{\mathrm{grad}}) > 0$；然而一颗**无腿无推力的自由落体圆球**在局部雨滴系中初速为零（$v_{\mathrm{local}} = 0,\; a^\mu = 0$），单凭共同梯度牵引便已按 $\frac{dr}{dT_{\mathrm{GP}}} = -c\,\eta_{\mathrm{grad}} < 0$ 单调往山下滚落；
-2. **超临界倾倒视界坡（$\eta_{\mathrm{grad}} > 1$，视界内 $r < r_s$）**：局部 $1/2$ 因果未来光锥整体向山下倾倒越过铅垂线——在整个因果锥内部（对一切 $0 \le v_{\mathrm{local}} \le c$ 及**任意方向选择 $\psi \in [-\pi, \pi]$**），哪怕把局域速率推满至光速极限并正对山顶（$\psi = 0,\; v_{\mathrm{local}} = c$），锥顶最高母线依然满足 $\frac{dr}{dT_{\mathrm{GP}}} = c(1 - \eta_{\mathrm{grad}}) < 0$！纵向高度递减 $\Delta r < 0$（以及受内核验证的正交记录时长下界 [`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound) 与有限窗口计数上界 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound) 锁定的固有时步进 $\Delta\tau > 0$）被几何彻底锁死；
+2. **超临界倾倒视界坡（$\eta_{\mathrm{grad}} > 1$，视界内 $r < r_s$）**：局部 $1/2$ 因果未来光锥整体向山下倾倒越过铅垂线——在整个因果锥内部（对一切 $0 \le v_{\mathrm{local}} \le c$ 及**任意方向选择 $\psi \in [-\pi, \pi]$**），哪怕把局域速率推满至光速极限并正对山顶（$\psi = 0,\; v_{\mathrm{local}} = c$），锥顶最高母线依然满足 $\frac{dr}{dT_{\mathrm{GP}}} = c(1 - \eta_{\mathrm{grad}}) < 0$。因此，该点每个未来指向的因果切向量都给出严格负的径向速率。$v_{\mathrm{local}}<c$ 的类时切向量有正的固有时速率。$v_{\mathrm{local}}=c$ 的零测地线切向量的固有时速率为零。正交记录的时长界属于下文的记录模型。
 3. **OmegaMath 零根号有理斜率与有理偏航公式**：取有理陡峭度 $\eta_{\mathrm{grad}} = \frac{p}{q} \in \mathbb{Q}_{\ge 0}$、有理局域速率比 $\beta_{\mathrm{loc}} := \frac{v_{\mathrm{local}}}{c} \in \mathbb{Q} \cap [0, 1]$ 与有理半切偏航参数 $u \in \mathbb{Q}$（配对跖方向 $\psi = \pm\pi \mapsto (-1, 0)$），全程**无需半个平方根**：
 
 $$
