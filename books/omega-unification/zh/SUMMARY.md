@@ -233,6 +233,7 @@
       - [平稳前向圆轨道的逼近与实际代价](appendix-a-native-rh-stationary-circle-cost.md)
         - [短视窗下赤道原生门的精确弧长代价](appendix-a-native-rh-waist-length-optimum.md)
         - [赤道弧长的有限间距临界比](appendix-a-native-rh-waist-finite-spacing.md)
+        - [可逆赤道边上的最短精确回放周期](appendix-a-native-rh-waist-replay-periods.md)
       - [任意固定跨度的前向圆轨道对数代价](appendix-a-native-rh-all-horizon-circle-cost.md)
       - [高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)
       - [拼接下的内在传输](appendix-a-native-transport-concatenation.md)
