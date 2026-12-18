@@ -58,7 +58,33 @@ $$
 $$
 当 $p<2$，这三个壳层和都是几何和。取 $\delta=\min(b-a,\epsilon^{1/(p+1)})$，得到定理中的指数。
 
-若 $M>(b-a)^{-p}$，在任意扇区时间分布的模型类中该指数是尖锐的。固定 $0<k<M-(b-a)^{-p}$，对充分小的 $x>0$，两条分布都在 $b$ 保留质量 $1-kx^p$，剩余质量 $kx^p$ 分别放在 $a+x$ 和 $a+2x$。两条负阶矩都至多为 $(b-a)^{-p}+k$。精确存活误差在 $a+x$ 达到 $kx^{p+1}/(a+2x)$，两条谱律的距离为 $kx^p[\gamma(a+x)-\gamma(a+2x)]$，量级为 $x^{p-1/2}$。取 $x=(a\epsilon/k)^{1/(p+1)}$ 即得匹配下界。该下界为书面推导。固定算术支撑上的尖锐性和 $p=2$ 的最优速率仍开放。
+若 $M>(b-a)^{-p}$，在任意扇区时间分布的模型类中该指数是尖锐的。固定 $0<k<M-(b-a)^{-p}$，对充分小的 $x>0$，两条分布都在 $b$ 保留质量 $1-kx^p$，剩余质量 $kx^p$ 分别放在 $a+x$ 和 $a+2x$。两条负阶矩都至多为 $(b-a)^{-p}+k$。精确存活误差在 $a+x$ 达到 $kx^{p+1}/(a+2x)$，两条谱律的距离为 $kx^p[\gamma(a+x)-\gamma(a+2x)]$，量级为 $x^{p-1/2}$。取 $x=(a\epsilon/k)^{1/(p+1)}$ 即得匹配下界。该下界为书面推导。固定算术支撑上的尖锐性仍开放。
+
+### 负二阶矩条件下的临界恢复率
+
+::: {.theorem #thm-ou-proper-time-critical-moment title="固有时谱恢复的对数误差界" lean="D5/S3/Analytic/Interpolation/ProperTimeCriticalStability.proper_time_critical_tail_distance_le"}
+设 $0<a<b$、$\beta>0$，且 $(a,b]$ 上的两个概率律 $Q_i$ 均满足 $\int(w-a)^{-2}\,dQ_i(w)\le M$。若 $\sup_{[a,b]}|S_1-S_2|\le\epsilon$，其中 $0<\epsilon\le1$，则固有时变换所加权的尾差可积，并且
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\sqrt{\epsilon}\bigl(1+\sqrt{\log(1/\epsilon)}\bigr),
+$$
+其中 $C$ 仅依赖 $a,b,\beta,M$。
+:::
+
+记 $L=b-a$，令 $dV=(dQ_1+dQ_2)/w$。同一局部能量恒等式给出 $E(r)=\int_\delta^r H(a+x)^2\,dx\le 2\epsilon^2/a+3\epsilon V((a,a+r])$。在三角域 $\delta\le x\le r\le L$ 上换序可得
+$$
+ \int_\delta^L x^{-2}H(a+x)^2\,dx=L^{-2}E(L)+\int_\delta^L2r^{-3}E(r)\,dr.
+$$
+位于 $w$ 的质量对累计质量项贡献的权重为 $\max(\delta,w-a)^{-2}$，故加权能量至多为 $2\epsilon^2/(a\delta^2)+6M\epsilon/a$。在截点外，Cauchy–Schwarz 不等式用该能量的平方根乘以 $\sqrt{\log(L/\delta)}$ 控制 $\int_\delta^L x^{-3/2}|H(a+x)|\,dx$。由 $T_1-T_2=D+tH$，其中 $D$ 项的贡献至多为常数乘 $\epsilon\delta^{-1/2}$。在截点内，负二阶矩给出 $O(\delta^{3/2})$。取 $\delta=L\epsilon^{1/3}$ 即得上界。由有限一阶矩和一维 Wasserstein 公式，加权积分等于 $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$。
+
+当 $M>L^{-2}$ 时，$\sqrt{\epsilon\log(1/\epsilon)}$ 是任意扇区时间律类上 $\epsilon\downarrow0$ 时的最优量级。设 $J=\lfloor\log_2(1/\epsilon)/8\rfloor$，$h_j=L2^{-j-2}$，其中 $1\le j\le J$。固定 $0<k<M-L^{-2}$，使 $k\sum_{j\ge1}h_j^2<1$。两个概率律在壳层 $[a+h_j,a+2h_j]$ 各放入质量 $m_j=k h_j^2/J$，其余质量共同放在 $b$。把第 $j$ 个壳层分为 $n_j=\lceil\sqrt{m_jh_j/(4a\epsilon)}\rceil$ 个长度为 $2s_j=h_j/n_j$ 的小区间。对左端点为 $u$ 的小区间，取逆加权有符号差
+$$
+ c_j(\delta_u-2\delta_{u+s_j}+\delta_{u+2s_j}),\qquad
+ c_j=\frac{m_j}{n_j(2a+3h_j)}.
+$$
+各原子乘回它的坐标后得到两个概率律的壳层分量。两者的壳层质量均为 $m_j$，各壳层负矩至多为 $k/J$。每个小区间的逆加权总质量和一阶矩均相消，因此其存活曲线差只在该小区间内形成高 $c_js_j\le\epsilon$ 的三角形。所有小区间的内部互不相交。普通尾差在前半段为 $-c_ju$，后半段为 $c_j(u+2s_j)$，因此第 $j$ 个壳层的绝对尾差面积为 $m_js_j$。
+
+在该壳层内，$|\gamma'|\ge c_*h_j^{-3/2}$，其中 $c_*>0$ 固定。由 $h_J\ge (L/4)\epsilon^{1/8}$，最小的 $m_jh_j/(4a\epsilon)$ 随 $\epsilon\downarrow0$ 趋于无穷，故充分小的 $\epsilon$ 下有 $n_j\le 2\sqrt{m_jh_j/(4a\epsilon)}$。每层对加权积分的贡献至少为常数乘 $\sqrt{k\epsilon/J}$，求和得常数乘 $\sqrt{\epsilon J}$。这是下界的书面证明。固定算术支撑上的最优量级仍开放。
 
 ### 每次用一个时间戳估计坐标曲率
 
