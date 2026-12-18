@@ -284,6 +284,8 @@ $$
 
 当 $b'$ 在 $b>0$ 的紧邻域内时，这些密度有共同的可积指数控制函数。由控制收敛和有限截面公式，$q$ 连续，且只要 $N\to\infty$ 与 $b_N\to b>0$，便有 $q_N(b_N)\to q(b)$。又因 $0\le q_N\le2$，可得 $0\le q\le2$。
 
+Lean 由同一迹归一化相位平均的对数界验证了 [$q$ 在每个正格宽处连续](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_continuousAt)。
+
 ### 亏损态的一致比较 {#sec-ou-cauchy-crossover-defect}
 
 对 $m=m_{\mathrm d}$、$b=\ell$，上面的系数计算给出块核 $k_{\mathrm d}(u-v-p\ell)$。这些是对数深度定理中的同一组块。该定理的证明把越界卷积因子 $h(z)=1/(4\pi\cosh(z/2))$ 的乘子平方，得到 $m_{\mathrm d}$ 以及核 $k_{\mathrm d}(z)=z/(8\pi^2\sinh(z/2))$ 的连续延拓。因此本文的 $F_{\mathrm d,\ell}-C_{\mathrm d,\ell}$ 与该定理的非对角符号有相同的 Fourier 系数。Fejér 逼近给出它们在 Bochner $L^1$ 中相等，单格迹均为 $\ell k_{\mathrm d}(0)$，所以两处定义的 $d_\ell$ 相同。见 [@thm-ou-order-two-critical-depth-disturbance]。
@@ -405,6 +407,8 @@ $$
 单格压缩 $C_0(b)$ 是单射。若 $\langle u,C_0(b)u\rangle=0$，由正的秩一积分可知 $u$ 的零延拓之 Fourier 变换几乎处处在正频率上为零。零延拓有紧支撑，故其变换可在积分号下求导，延至整函数。连续性与恒等定理给出变换恒为零，再由 Plancherel 定理知 $u=0$。
 
 对正迹类算子 $U,V$，若 $\|U-V\|_1=\operatorname{Tr}U+\operatorname{Tr}V$，则其支撑正交。事实上，令 $S=\operatorname{sign}(U-V)$，取等要求 $\operatorname{Tr}((1-S)U)$ 与 $\operatorname{Tr}((1+S)V)$ 两个非负量均为零。这两个量是 $(1-S)^{1/2}U^{1/2}$ 与 $(1+S)^{1/2}V^{1/2}$ 的平方 Hilbert–Schmidt 范数，故支撑分别落在 $S$ 的 $1$ 与 $-1$ 特征空间。取 $U=F_b(\theta)$、$V=C_0(b)$。在 $0<\theta<2\pi$ 上，$U$ 非零而 $V$ 有全支撑，因此三角不等式处处严格，积分即得 $q(b)<2$。
+
+Lean 验证了迹归一化后的单位格相位平均[严格为正](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_pos)、[严格小于二](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_lt_two)，以及[格宽趋零时的右极限](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_tendsto_two)。形式证明把一个别名项与其邻近频率上的连续混合项作比较，得到严格上界。
 
 ### Schur 收缩与严格端点判据 {#sec-ou-cauchy-crossover-endpoints}
 

@@ -15,6 +15,8 @@ Why does one and the same universe wear two such different faces of time? This c
 1. **Quantum time is oriented bivector area**: The infinitesimal generator $G = -(i/\hbar)H_{\mathrm{op}}$ of any norm-preserving unitary flow $U(t) = \exp\bigl((-it/\hbar)H_{\mathrm{op}}\bigr)$ is necessarily **skew-adjoint** ($G^* = -G$); what the Hamiltonian $H_{\mathrm{op}} = i\hbar G$ measures is the **rate at which bivector rotation area is swept per unit time**;
 2. **Classical time is the one-dimensional idempotent projection line**: Only when an observer intercepts that sweeping area with an idempotent projector $P^2 = P$ — crossing a $90^\circ$ orthogonal wall ($\langle m_0, m_1\rangle = 0$) to register an unmistakable discrete tick — does continuous two-dimensional quantum area condense into a sequential one-dimensional timeline! (These two items are this book's readings, not the conclusion of any Lean theorem; the record-time lower bound below also takes two displacement bounds as hypotheses.)
 
+When several records share one anchor, their angular budgets also obey a joint scalar condition in [Section 7.2](#sec-quantum-speed-limit).
+
 ::: {.figure src="ch07-overview"}
 **Figure 7.** The chapter at a glance. Panel I: an amber arrow turns from $m_0$ to the perpendicular $m_1$, sweeping a magenta quarter disc; its two end points are two ticks. Panel II: against the turning angle $\omega t$, the grey dashed curve is the chance of still reading $\lvert 0\rangle$ when nobody looks, and the cyan curve the chance when $\lvert 0\rangle$ is measured $4$ times, with $0.531$ left at $180^\circ$. Panel III: the deposit $D_{\mathrm{freeze}} = \Delta E_{\mathrm{pass}} - \Delta S/\beta$ against the inverse temperature $\beta$, negative (magenta) left of $\beta_c$ and positive (cyan) to its right.
 :::
@@ -217,6 +219,34 @@ The three-level state arrives late but does reach the wall; once the two-level w
 **Uneven weights: the wall is out of reach.** Weight angle $\alpha = 30^\circ$: on the left a long cyan arrow of $0.75$ and a short one of $0.25$ never cancel, and the amber dot comes no closer to the magenta centre than $0.5 = \lvert\cos 2\alpha\rvert$. On the right the angle rises to $2\alpha = 60^\circ$ at most and never touches the magenta wall.
 :::
 
+### 7.2.1 When unequal angle budgets can be met together {#sec-unequal-record-angle-budgets}
+
+The two-record triangle controls a single pair of angle budgets. Three orthogonal records already give a different constraint. If their required overlaps with the anchor are $4/5$, $3/5$, and $1/5$, the sum of squared overlaps exceeds one. Each pair alone can meet its thresholds. The obstruction appears when all three shadows are cast by the same unit vector.
+
+::: {.theorem #thm-unequal-record-angle-budgets title="Exact feasibility of simultaneous record-angle budgets" lean="D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.record_overlap_feasibility"}
+Let $n$ be a nonnegative integer, let $c_i\in[0,1]$ for $1\le i\le n$, and let $0\le\gamma<1$. An angle cap $\alpha_i\in[0,\pi/2]$ corresponds to the overlap magnitude lower bound $c_i=\cos\alpha_i$. Write $d=1-\gamma$ and $(x)_+=\max(x,0)$. The equation $dt=\gamma\sum_i(c_i-t)_+$ has a unique solution $t\in[0,1]$. With this cutoff, the inequality
+$$
+Q=\frac{1}{d}\sum_i c_i(c_i-t)_+\le1
+$$
+holds if and only if there exist a unit anchor $a$ and $n$ unit records $m_i$ in the complex Euclidean space $\mathbb C^{\max(1,n)}$ with $\lvert\langle a,m_i\rangle\rvert\ge c_i$ for every $i$ and $\lvert\langle m_i,m_j\rangle\rvert\le\gamma$ for every $i\ne j$. For an empty family, $t=Q=0$ and the one-dimensional space accommodates the unit anchor.
+:::
+
+::: proof
+Both sides of the cutoff equation are continuous. As $t$ increases, the left side increases strictly and the right side is nonincreasing. The left side is no larger at $0$ and no smaller at $1$. Hence there is a unique cutoff. Set $w_i=(c_i-t)_+/d$. Align each record's phase with the anchor and form the real weighted sum $x=\sum_i w_i m_i$. The squared norm has diagonal contribution $\sum_i w_i^2$. Its remaining terms are bounded by $\gamma\sum_{i\ne j}w_iw_j$. Cauchy–Schwarz gives $Q\le\|x\|$, so
+$$
+Q^2\le\|x\|^2\le d\sum_i w_i^2+\gamma\Bigl(\sum_i w_i\Bigr)^2
+=\sum_i w_i(dw_i+t)=Q.
+$$
+The last equality holds since each positive weight has $dw_i+t=c_i$. Since $Q\ge0$, this gives $Q\le1$.
+
+To realize feasible budgets, choose records with Gram matrix $dI+\gamma\mathbf{1}\mathbf{1}^{\mathsf T}$. In dimension $m=\max(1,n)$, the records are $m_i=\sqrt d\,e_i+\beta\mathbf{1}$, with $\beta=(\sqrt{d+m\gamma}-\sqrt d)/m$. For this family $x$ has squared norm $Q$ and overlap $\max(c_i,t)$ with record $i$. When $0<Q\le1$, normalize $x$ to obtain an anchor that meets all thresholds. When $Q=0$, the thresholds are zero and any unit anchor works. The full proof is checked by the Lean kernel.
+:::
+
+In any complex inner product space, a unit anchor and unit records satisfying the same overlap inequalities must have $Q\le1$. With the cutoff weights $w_i$, the quadratic expression above equals $Q$, so $Q^2\le Q$ by the [weighted overlap bound](lean:D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound).
+
+At $\gamma=0$ this is the orthogonal shadow budget $\sum_i c_i^2\le1$. At $\gamma=1$, coincident records and anchor meet every budget. If all $c_i=c$ and $n\ge1$, the test reduces to $n(c^2-\gamma)\le1-\gamma$. Unequal thresholds matter even with two records. At $\gamma=1/2$ and $(c_1,c_2)=(1,0)$ we get $t=1/2$ and $Q=1$. The anchor can coincide with the first record and have overlap $1/2$ with the second. The positive part in the test reflects that the second record may exceed its threshold.
+
+The common anchor constrains which record configurations are possible. The next section follows one evolving state and asks how repeated measurements change its trajectory.
 
 ## 7.3 The Quantum Zeno Effect: Exterior-Area Evolution Frozen by High-Frequency Inner-Product Measurements {#sec-quantum-zeno-effect}
 
@@ -523,6 +553,22 @@ $$
 \end{pmatrix}
 $$
 Its columns are orthonormal, and the orbit reaches the last basis direction with coefficient $\sqrt{1-r}>0$ at step $m$. The squared overlap at that step is $r$.
+:::
+
+### When two directions survive the first possible return {#sec-monitored-three-probe-tail}
+
+In the same monitored protocol, take cyclic dimension $d=m+2$ with $m\ge1$. Suppose $\langle v,U^jv\rangle=0$ for $1\le j<m$. Write $p_n$ for the first-return probability at probe $n$. The probes before $m$ have zero probability, and two orthogonal directions are available for the surviving state at probe $m$.
+
+::: {.theorem #thm-monitored-three-probe-tail title="Three probes determine the first-return law" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.three_probes_determine"}
+Consider two such preparations with the same $m$. If their probabilities agree at probes $m$ and $m+1$, and also at probe $m+2$ whenever both earlier probabilities are positive, then they agree at every positive probe.
+:::
+
+::: {.proof #pf-monitored-three-probe-tail}
+The first $m$ free-orbit vectors are orthonormal. The last of them and the two remaining input directions are mapped onto the detected line and the two surviving directions. By choosing the surviving basis in this terminal block, the first three potentially nonzero return amplitudes can be written as $a$, $\rho^2 b$ and $\rho^2(s^2c-\overline a b^2)$, where $\rho^2=1-|a|^2>0$, $s^2=1-|b|^2>0$, and $|c|=1$. The first two probabilities fix $|a|$ and $|b|$. When both are positive, phase changes that preserve all probabilities make $a$ and $b$ positive real numbers. The third probability then fixes the real part of $c$. Any remaining choice of $c$ differs only by complex conjugation, which preserves the squared modulus at every step of the recurrence. When either of the first two probabilities vanishes, the remaining phase can also be removed. The full proof is checked by the Lean kernel.
+:::
+
+::: {.example #ex-monitored-two-probes-insufficient title="Two identical probes can conceal different tails" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.two_probes_insufficient"}
+In cyclic dimension three, set $a=b=1/2$ and choose $c=1$ or $c=-1$ in the terminal block. Both unitary models give $p_1=1/4$ and $p_2=9/64$. Their third return probabilities are $225/1024$ and $441/1024$. Thus two probes cannot determine the law uniformly over the family.
 :::
 
 ### When a finite deadline is certain {#sec-monitored-finite-deadline}

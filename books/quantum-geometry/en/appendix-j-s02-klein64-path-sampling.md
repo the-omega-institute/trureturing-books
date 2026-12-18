@@ -4,6 +4,44 @@ Suppose every ideal reading lies on the diagonal, while an instrument reports an
 
 Let $R$ be an unknown density matrix of dimension $d=8$, with populations $p_i=R_{ii}$. Fix the cumulative coherence retention $r_k\in[0,1]$ at each step $k$. The cell-selection model in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) assigns weight $p_i^2$ to a diagonal address and $r_k^2|R_{ij}|^2$ to an off-diagonal address. Dividing by the total weight $Z_k$ gives a distribution $q_k$. Independent draws give the product of these distributions on paths.
 
+## Robin margins along a single measured direction {#klein64-single-direction-robin-density}
+
+The derivation in this section was contributed by loning.
+
+Measure a direction once in the root octant, then subdivide the cell that contains it at each frame. To bound the probability of a small margin at a prescribed depth, first ask how much of each parent cell a specified tail can occupy.
+
+Intersect the cone of each cell with the plane $x+y+z=1$. Dividing the three integer columns that generate the cone by their coordinate sums gives the section's vertices. Call these sums the column heights, sort them as $a\le b\le c$, and write $\kappa=c/a$. If $V,W$ are the parent and child column matrices, the relative area of the child triangle is $|\det W/\det V|$ times the product of the parent heights, divided by the product of the child heights. The two tetrahedra with apex at the origin have the same altitude, so their volume ratio equals the ratio of the section areas.
+
+A corner cut adds the retained column to each of the other two columns and preserves the absolute determinant. A center cut replaces the columns by their three pairwise sums and doubles the absolute determinant. In either cut, the sorted middle and largest heights increase by at least the old minimum $a$, and the minimum cannot decrease. A center cut also at least doubles the minimum. Thus after $3r$ cuts in $r$ frames, with $\ell$ center cuts, the final heights are at least $2^\ell a,b+3ra,c+3ra$. The factors of $2^\ell$ cancel in the area formula, leaving the upper bound
+
+$$
+\frac{bc}{(b+3ra)(c+3ra)}\le \left(\frac{\kappa}{\kappa+3r}\right)^2
+$$
+
+for the area fraction of the specified tail. Retaining the same smallest corner at every cut attains the first expression. After nine cuts from the root, for instance, the largest area fraction is exactly $1/100$.
+
+The root heights satisfy the triangle inequalities, and both kinds of cut preserve them. A center cut gives $\kappa\le2$, and the next corner cut gives $\kappa\le3$. At a switch of corners, the newly retained height is at least the old middle height, and the old maximum is at most twice the middle height. Hence the switch also gives $\kappa\le3$. The first corner cut from the root satisfies the same bound. Each further cut retaining that corner increases the ratio by $1$. If a fixed depth ends with $l$ cuts at the same corner, then $\kappa\le l+2$. Conditional on the first cut of this run, the next $l-1$ cuts have area fraction at most $9/(l+2)^2$, by the area bound with $l-1$ in place of $3r$. Sum over the possible starts. At each start the eligible prefixes occupy at most the root area in total. For normalized planar area $\Pr_{\rm plane}$ and $x\ge2$, this gives
+
+$$
+\Pr_{\rm plane}(\kappa>x)\le \sum_{l+2>x}\frac{9}{(l+2)^2}\le\frac{18}{x},
+$$
+
+where $l\ge1$. The root and cells ending in a center cut have $\kappa\le2$. For $x<2$, use the probability bound of one. Now select at most one tail of $r$ frames per parent cell. With $f(x)=(x/(x+3r))^2$, the total planar probability of the selected cells is at most $\mathbb E f(\kappa)\le\int_0^\infty f'(x)(18/x)\,dx=6/r$.
+
+Radial projection onto the unit sphere has area Jacobian $1/(\sqrt3\|x\|^3)\le3$. The root planar triangle has area $\sqrt3/2$, while the root spherical octant $O$ has area $\pi/2$ and vector area $(\pi/4)(1,1,1)$. For any input Bloch vector $\mathbf s$, the weight $1+\mathbf s\cdot\omega$ is at most $2$, and its integral over $O$ is at least $\pi(2-\sqrt3)/4$. Thus root-conditioned Born probability is bounded by $12\sqrt3/[\pi(2-\sqrt3)]<25$ times normalized planar probability. The selected tails together have conditional probability at most $150/r$.
+
+Let $q_t$ be the sentinel address after $t$ frames. A zero-gate endpoint $n=64^kq_t>5040$ has margin $R(n)=C\ln\ln n-D(n)$, where $C=e^\gamma$ and $D(n)=\sigma(n)/n$. Put $P=\lfloor(\ln t)^3\rfloor$ and let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,P)$. If $M\nmid q_t$, some odd prime power $p^b\le P$ fails to divide every zero-gate endpoint. With $e=v_p(n)<b$, we have $D(pn)=(1+\delta)D(n)$ for $\delta=p^{-e-1}/D(p^e)\in[2/(3P),1/3]$. Write $y=\ln\ln n$ and $y'=\ln\ln(pn)$. [Axler's Theorem 1.1](https://doi.org/10.1017/S0004972717000624) gives
+
+$$
+R(n)\ge\frac{C\delta y-C(y'-y)-0.1209/(y')^2}{1+\delta}.
+$$
+
+For sufficiently large $t$, we have $y\ge\ln(t\ln64)>\ln t$. Hence $P\le y^3$ and $y'-y\le(\ln p)e^{-y}\le3(\ln y)e^{-y}$. Since $0.1209/C<1/3$, the error $C(y'-y)+0.1209/(y')^2$ is smaller than $C/(3y^2)\le Cy/(3P)$. Substitution yields $R(n)>Cy/(4P)>C/(4\ln^2 t)$ for every admissible endpoint on the ray.
+
+Take $r=\lfloor\log_{64}M\rfloor$. The prime number theorem gives $\ln M\sim P$, so $r$ is of order $(\ln t)^3$ and eventually $r<t$. For a fixed parent prefix, the arithmetic suffixes of length $r$ give $64^r$ consecutive addresses. The blueprint recoding puts those suffixes in bijection with the tail cells. Since $64^r\le M$, at most one tail per parent has $M\mid q_t$. The probability of some endpoint with margin at most $C/(4\ln^2 t)$ at depth $t$ is therefore $O((\ln t)^{-3})$, uniformly over input states.
+
+Let $N(T)$ count the exceptional depths up to $T$. Bound the probabilities up to $\sqrt T$ by one and sum over the remaining depths to get $\mathbb E N(T)=O(T/(\ln T)^3)$. For $T=2^j$ and fixed $0<\varepsilon<2$, Markov's inequality gives $\Pr[N(T)>T/(\ln T)^{2-\varepsilon}]=O(j^{-1-\varepsilon})$. By the Borel–Cantelli lemma the event occurs only finitely often almost surely. Monotonicity of $N(T)$ extends the bound between successive powers of two, so the exceptional depths have natural density zero almost surely.
+
 ## Mirror limits with unequal populations {#sec-klein64-weighted-mirror}
 
 In the normalized mirror coordinate $t\in[0,1]$, the center and the third corner act by $f_0(t)=(1-t)/2$ and $f_1(t)=1/(2-t)$. If address $i$ has bits $b_1b_2b_3$, its frame map is $g_i=f_{b_1}\circ f_{b_2}\circ f_{b_3}$. [Mirror coding and the fair dimension in §39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#ex-ch39-klein64-mirror-law)
@@ -11,10 +49,10 @@ In the normalized mirror coordinate $t\in[0,1]$, the center and the third corner
 For any basis populations $p_i$, take the diagonal frames independently with weights $a_i=p_i^2/\sum_j p_j^2$ and write $\mu_a$ for the mirror law. Define
 
 $$
-
-H=-\sum_i a_i\log a_i,\qquad
-\lambda=-\sum_i a_i\int\log|g_i'(t)|\,d\mu_a(t),\qquad 0\log0=0.
-
+\begin{aligned}
+H&=-\sum_i a_i\log a_i,\\
+\lambda&=-\sum_i a_i\int\log\lvert g_i'(t)\rvert\,d\mu_a(t),\qquad 0\log0=0.
+\end{aligned}
 $$
 
 For $q=a_7<1$, the local dimension at almost every point is $H/\lambda$. Grouping three bits in the cylinder argument of §39.11 gives the information and contraction per frame. The law of large numbers gives $H$ and the ergodic theorem applied to the derivative at successive tail points gives $\lambda\ge(1-q)\log2$. The denominator distortion at depth $n$ frames is polynomial in $3n$. A tail close to the right endpoint must begin with a long run of ones, and a tail close to the left endpoint begins with a zero followed by such a run. A run of $3m+3$ ones in either position requires at least $m$ consecutive complete frames of type 7, with total probability at most $2q^m$ for the two events. Taking $m=\lceil\sqrt n\rceil$ gives the same subexponential comparison between balls and cylinders. A single address repeated deterministically gives a point mass.
@@ -28,6 +66,41 @@ The exceptional corner is $q=1$, whose fixed point has dimension zero. As $\epsi
 For a general input $R$, put $P=\sum_i R_{ii}^2$ and $C_{\rm off}=\sum_{i\ne j}|R_{ij}|^2$. The off-diagonal probability is $C_{\rm off}r_n^2/(P+C_{\rm off}r_n^2)$. If some $i\ne7$ has positive population, two successive copies of diagonal frame $(i,i)$ have probability bounded away from zero. Their combined word contains at least two centers. The third-corner matrix is entrywise at least $I$, and the frame swaps commute with both diagonal digits. The two-frame matrix therefore dominates the strictly positive square of the center matrix. The ratio of its smallest to its largest entry gives a fixed positive fraction of shared barycentric weight, and this pair of frames sends the child into the interior of its parent. Independent disjoint pairs give infinitely many such contractions. The remaining input $R_{77}=1$ always converges to the corner. When the cells enter successive interiors infinitely often, the first unequal bit argument in §39.11 shows that the limit lies on a prefix mirror arc exactly when the frames are eventually all diagonal. By independence the union of prefix mirror arcs has probability one if $C_{\rm off}=0$ or $\sum r_n^2<\infty$, and zero otherwise. In the probability-one case the diagonal tail has independent **frames** with weights $a_i$. The three bits within a frame can be dependent. Countable prefix transport gives the same full-measure dimension as the weighted mirror law.
 
 A finite address can also determine the long-run precision across three labelings. See [the prefix test and memory bounds for whole-frame readers](appendix-j-s02-s01-klein64-lcm-prefix.md#klein64-lcm-prefix).
+
+## Joint residue frequencies for three labels {#klein64-robin-joint-residues}
+
+Use the [short control words in §30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-three-label-short-control). For odd $M$, the accessible states are $S=\{q: q_0+4q_1+7q_2\equiv3\pmod{\gcd(M,9)}\}$, and the control word supplies a full branch joining any two such states. Each cut acts by an invertible affine update on $S$, so the invariant simplex law times the uniform law on $S$ is invariant for the frame map.
+
+Loning derives the directional frequencies using the [bounded-distortion argument for the frame map](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-long-zero-threshold). A positive invariant fiber contains a density point with infinitely many balanced frame prefixes. Bounded distortion maps a subsequence of those prefixes to one state fiber of full measure. The full branches from the control argument then give full measure in every state fiber. Thus the joint map is ergodic. Along almost every root direction each state has frequency $\gcd(M,9)/M^3$. The product law also gives independence of the current residue state and the geometric suffix.
+
+For $M=9$, fixing one coordinate to zero leaves nine states, fixing two leaves one, and three cannot be zero. Among the $81$ states, $57,21,3$ have zero, one and two zero coordinates, respectively. In particular the divisibility test certifies all three rays at a fraction $19/27$ of the depths. If $n>5040$ and $9\nmid n$, then $D(3n)\ge(13/12)D(n)$ for $D(n)=\sigma(n)/n$. With $C=e^\gamma$, $y=\ln\ln n$, $y'=\ln\ln(3n)$, we have $y>21/10$, $y'-y<11/85$ and $C>7/4$. Axler's inequality gives
+$$
+\frac{D(n)}{Cy}
+<\frac{12}{13}\left(1+\frac{11/85+0.1209/((7/4)(21/10)^2)}{21/10}\right)
+<\frac{99}{100}.
+$$
+Zero frames preserve the exponent of $3$, so the margin bound $R(n)>C\ln\ln n/100$ holds at every endpoint above $5040$ on the ray. [Axler, Theorem 1.1](https://doi.org/10.1017/S0004972717000624)
+
+### A signed terminal at square depth {#klein64-robin-square-depth}
+
+Loning gives the calibration below. Start at depth $64$ with the root sentinel $1$. Put $W=64^{64}$ and $b=\operatorname{bitlength}(2W)=386$. Reserve $S=2^{18}$ in the product budget $W$. For each odd prime $p\le251$ and $p^j\le2W$, rank the available factor $p$ by the integer score $\lfloor b^3\ln(1+1/(p+\cdots+p^j))/\ln p\rfloor$. Admit the factors in decreasing score, breaking ties by increasing $p$ and then $j$. Stop before the first factor that would make the product with $S$ exceed $W$. This factor is $251$ with $j=1$. Double the resulting product with $S$ until it lies in $(W/2,W]$, and double once more to reach the root interval $[W,2W)$. The resulting parent is
+$$
+q=2^{23}3^65^47^3(11\cdot13\cdot17\cdot19)^2\prod_{\substack{23\le p\le241\\p\ \mathrm{prime}}}p.
+$$
+
+Use the sign order $(+,-)$ for the eight half-units $s_a=(1\pm i\pm j\pm k)/2$ and write $U_{8a+b}(x)=s_ax\bar s_b$. Multiply each successive gate on the left. Let $G_h$ be the product after $h$ steps of the repeated word below, with $G_0=I$.
+~~~
+21 41 28 52 55 47 50 58 27 42 54 7 51 4 25 45 34 33 10 25 42 48 47 44
+~~~
+The matrices $H_h=U_0^{-h}G_h$ for $0\le h<288$ are pairwise distinct as signed matrices. This follows by enumeration with the integer matrices $4U_d$, dividing by $4$ after each multiplication to keep the same scale. If $P$ is the gate product of the $64$ base-$64$ digits of $q$ after the leading $1$, the same multiplication gives $U_0^{-64}P=H_{199}$. At square depth $j^2$, put $r=j\bmod576$ and prescribe the signed reference $U_0^{j^2}H_{3\lfloor r/6\rfloor+(r\bmod3)}$. This assigns two positions to each $H_h$, with residues separated by three. The actual continuation $U_0^{j^2-64}P$ therefore matches first at $j=397$ and next at $j=400$, starting from $j=8$.
+
+Applying the corner cycle to each of the base-four digits of $q$ gives the initial residues $(0,29,16)$ modulo $45$. On the zero extension the three residue updates are $w\mapsto64w+21e$ for $e=0,1,2$. After $k=397^2-64=157545$ frames the residues are $(0,2,16)$. Both companion rays therefore satisfy the modulo-$45$ test at the first matching square.
+
+For $q=2^{23}m$ with $m$ odd, put $D=\prod_{p^\alpha\parallel m}(1+p^{-1}+\cdots+p^{-\alpha})$. Evaluate the margin at $64^\ell q$ as
+$$
+e^\gamma\ln(\ln q+\ell\ln64)-(2-2^{-23-6\ell})D .
+$$
+At $\ell=0$ and $\ell=k$, 160-bit outward interval evaluation places the two margins strictly in $(0.147710565,0.147710575)$ and $(14.051890665,14.051890675)$, respectively. These bounds give the eight-place readings in §39.11.
 
 ## Keeping the feedback frame while recording addresses {#klein64-addresses-and-feedback-frame}
 
@@ -255,17 +328,21 @@ If the readout is constant at $v$, the diagonal of the normalized output is prop
 Basis states and balanced pairs determine the freedom in $K$. In the unitary case, undo the common basis permutation. Every diagonal slot is fixed, and each pair of opposite slots has its own block $\bigl(\begin{smallmatrix}t&1-t\\1-t&t\end{smallmatrix}\bigr)$, $0\le t\le1$. In the fixed-state case every diagonal column is $v=q(\tau)$ and the two columns for each edge sum to $2v$. These column conditions suffice because the weights of opposite directions always agree.
 :::
 
-::: {.theorem #thm-klein64-finite-copy-child title="Finite-copy child dimension for cyclic shifts" status="written-proof" proof="pf-klein64-finite-copy-child" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Finite-copy child dimension for cyclic shifts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1508"}
-Mix $m$ distinct shifts $(i,j)\mapsto(i+t,j+t)\pmod d$ with positive weights $w_t$ summing to one. A device receives $N\ge1$ identical copies of a state on $d\ge2$ levels. Its completely positive, trace-nonincreasing success branch produces a joint state $Y$ on a $d$-level parent and an $h$-level child. It reads each parent block as $\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$. The smallest $h$ giving the exact mixture on every input with positive success probability is $m$, for every finite $N$. The lower bound already follows from exact readings on one basis state and $2N+1$ specified flat pure states.
+::: {.theorem #thm-klein64-finite-copy-child title="Finite-copy child dimension for cyclic shifts" lean="D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_child_bound_attained"}
+Mix $m$ distinct shifts $(i,j)\mapsto(i+t,j+t)\pmod d$ with positive weights $w_t$ summing to one. A device receives $N\ge1$ identical copies of a state on $d\ge2$ levels. Its completely positive, trace-nonincreasing success branch produces a joint state $Y$ on a $d$-level parent and an $h$-level child. It reads each parent block as $\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$. For every finite $N$, the smallest $h$ for a device that succeeds with positive probability on every input and gives the exact mixture on every input is $m$. The lower bound already follows from positive success probabilities and exact readings on one basis state and $2N+1$ specified flat pure states.
 :::
 
 ::: {.proof #pf-klein64-finite-copy-child}
+The phase probes force each parent block to have the same Kraus Gram matrix on the unit circle. The resulting rank bound extends to the basis probe, where each distinct shift requires a nonzero block. An orthogonal child label for each shift attains the bound with success probability one.
+
+The full proof is checked by the Lean kernel.
+:::
+
 For the upper bound, use one copy. Store distinct orthogonal child labels for the shifts and apply shift $t$ with probability $\sqrt{w_t}/\sum_s\sqrt{w_s}$. The squared block norm adds the squared probabilities of the orthogonal contributions, so normalization gives the desired weights.
 
 For the lower bound put $v(z)=e_0+z\sum_{i=1}^{d-1}e_i$. Use the normalized ray of $v(z)$ at each $(2N+1)$st root of unity and at $z=0$. For Kraus operators $A_a$ of the branch, form $B(z)$ with columns $A_av(z)^{\otimes N}$. Their common normalization cancels from the readout. Split $B$ into row blocks $B_i$ of height $h$ and put $G_i=B_i^* B_i$. The joint output is proportional to $BB^*$ and the squared norm of block $(i,j)$ is $\operatorname{tr}(G_iG_j)$ before normalization.
 
-Each phase probe has uniform cell probabilities. All shifts preserve that distribution. Equality of the weights on $(i,i),(j,j),(i,j)$ gives $\|G_i-G_j\|_F^2=0$. On the unit circle each entry of $G_i-G_j$ is a Laurent polynomial with powers between $-N$ and $N$. Multiplication by $z^N$ gives an ordinary polynomial of degree at most $2N$. The $2N+1$ roots therefore force equality on the entire circle. There $B^*B=dG_0$ has rank at most $h$. Every minor of order $h+1$ of $B(z)$ is an ordinary polynomial in $z$ and thus also vanishes at zero. Hence $B(0)$ has rank at most $h$. On the basis input $e_0$, the target forces the joint output to be block diagonal with $m$ nonzero positive blocks. Its rank is at least $m$ and equals the rank of $B(0)$. This gives $h\ge m$. [Finite set of phase probes and rank argument](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7426876142)
-:::
+Each phase probe has uniform cell probabilities. All shifts preserve that distribution. Equality of the weights on $(i,i),(j,j),(i,j)$ gives $\|G_i-G_j\|_F^2=0$. On the unit circle each entry of $G_i-G_j$ is a Laurent polynomial with powers between $-N$ and $N$. Multiplication by $z^N$ gives an ordinary polynomial of degree at most $2N$. The $2N+1$ roots therefore force equality on the entire circle. There $B^*B=dG_0$ has rank at most $h$. Every minor of order $h+1$ of $B(z)$ is an ordinary polynomial in $z$ and thus also vanishes at zero. Hence $B(0)$ has rank at most $h$. On the basis input $e_0$, the target forces the joint output to be block diagonal with $m$ nonzero positive blocks. Its rank is at least $m$ and equals the rank of $B(0)$. This gives $h\ge m$. [Finite set of phase probes and rank argument](lean:D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound)
 
 For Klein64, mixing two distinct cyclic shifts needs one retained qubit. Mixing all eight needs three. Even with ten copies, the basis input and 21 phase inputs suffice to impose this dimension bound on exact probabilities.
 
@@ -359,6 +436,46 @@ The minimum remains $q_*$ over all joint states with positive partial transpose 
 
 Rationality can be tested through denominators. The sum of the eight matching-label diagonal entries of a rational density matrix is rational. In the attaining family above, stationarity of the four amplitudes under the marginal constraint gives six integer polynomial equations after adjoining a Lagrange multiplier and the objective value. The Jacobian is invertible throughout the isolating box. Homogenizing and perturbing these equations gives a determinant and hence a nonzero integer polynomial vanishing at $q_*$, with coefficients of magnitude at most $225^{42504}<2^{340032}$. A rational $q_*$ would have reduced denominator below this bound. Interval arithmetic encloses $q_*$ between two Farey neighbors with determinant one whose denominators sum to a 340041-bit integer. Every rational strictly between them has denominator at least that sum. Thus $q_*$ is irrational. [Denominator bound, Farey interval and reproducible certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7419363735)
 
+## Initial minima under independent uniform gates {#klein64-fair-robin-minima}
+
+The derivation in this section was contributed by loning. Let $D(n)=\sigma(n)/n$ and $R(n)=e^\gamma\ln\ln n-D(n)$. Write $P_t$ for the probability that the address at frame $t$ minimizes its zero-padding ray.
+
+Choose each arithmetic gate independently and uniformly. Starting from sentinel $1$ gives an address $q_t$ uniform over the integers in $[64^t,2\cdot64^t)$. Write $q_t=2^a b$ with $b$ odd, and set $C=e^\gamma$, $h=\ln64$, and $H=64C/63$. The successive differences on a zero ray are
+$$
+R(64^{k+1}q_t)-R(64^kq_t)
+=C\ln\!\left(1+\frac h{\ln q_t+kh}\right)-\frac{63}{64}D(b)2^{-a-6k}.
+$$
+As $\ln q_t\ge h$, the positive log increment retains at least half its value at the next step. This follows from its integral $\int_0^h(\ln q_t+kh+u)^{-1}\,du$. The magnitude of the negative term shrinks by $1/64$ at each step. The starting address therefore minimizes the ray precisely when the first increment is nonnegative, and it is the unique minimum when the first increment is positive. The first-step threshold is $D(b)\le H2^a\ln(1+h/\ln q_t)=(H2^a/t)(1+O(1/t))$, uniformly across the layer.
+
+### Cumulative counts and the odd-part limit
+
+For $2^s\le t<2^{s+1}$ write $a=s+j$ and $x=t/2^s$. For fixed $j$, the probability of this valuation is $2^{-s-j-1}$. Given the valuation, the odd part is uniform on an interval of odd integers. By the Chinese remainder theorem, finite collections of odd-prime valuations converge to independent geometric variables $V_p$ with masses $(1-1/p)p^{-v}$. Truncate the odd divisor sum at $d\le L$. In an interval of $X$ odd integers with endpoint $O(X)$, the hit probability for odd $d$ is at most $1/d+1/X$. The expected truncation tail is thus $O(L^{-1}+\ln(2X)/X)$. The full odd-part variable converges in distribution to $Y=\prod_{p\ {\rm odd}}D(p^{V_p})$, with $\mathbb E Y=\sum_{d\ {\rm odd}}d^{-2}<\infty$. The event $E_M=\{V_p\ge v_p(M)\text{ for all }p\mid M\}$ can be retained for fixed odd $M$.
+
+In the depth sum, $D(b)\ge1$ truncates the negative end of $j$. The contribution of $j>J$ to a block expectation is $O(2^{-J})$. The single-block mean therefore tends to
+$$
+\sum_{j\in\mathbb Z}2^{-j-1}\int_1^2\Pr(E_M,\ Y\le H2^j/x)\,dx
+=\frac12\int_0^\infty\Pr(E_M,\ Y\le H/u)\,du
+=\frac H2\,\mathbb E[\mathbf1_{E_M}/Y].
+$$
+Substituting $u=x/2^j$ joins the integration intervals into the positive half-line. Equality at the threshold may be omitted in the integral because each given $Y$ gives a single equality point in $x$. Each block spans $\ln2$ in log depth, so the cumulative expected count divided by $\ln T$ tends to the displayed limit divided by $\ln2$.
+
+For the almost-sure result, discard the first $s^4$ frames of each block and the frames with $a>2s$. Both discarded counts have summable block expectations. Remaining candidates satisfy $s-O(1)\le a\le2s$. Use $L=s^2$ in the odd-divisor estimate. For each fixed $\varepsilon>0$, the expected number of candidates in a block with truncation error above $\varepsilon$ is $O_\varepsilon(s^{-2})$. Bracket the exact threshold by $(1\pm\varepsilon)H2^a/t$ and shift the truncated odd sum by $\pm\varepsilon$. These two counts eventually bracket the true count. Given the entire history at the block start, after the first $s^4$ frames the random tail is uniform on at least $64^{s^4}$ consecutive integers. The count conditions use only the residue modulo $2^{2s+1}M\,\operatorname{lcm}(1,\ldots,L)$. Its log size is $O(s^2\ln s)$, so the total variation distance from uniform residues times the block length tends to zero. The same integral gives the conditional means of the bounding counts, using $Y+\varepsilon$ with $(1-\varepsilon)H$ and $Y-\varepsilon$ with $(1+\varepsilon)H$.
+
+Each count requires $s-O(1)$ trailing zero bits. For a required width $u$, two frames $d$ steps apart satisfy both requirements with probability $2^{-u}64^{-d}$ if $6d<u$, and $2^{-2u}$ otherwise. Summation of single and paired probabilities bounds the block second moments uniformly. Subtracting the conditional block means gives martingale differences whose second moments after division by $s$ are summable. The accumulated deviation is therefore $o(s)$ almost surely. Let $\varepsilon$ decrease to zero and use monotonicity between successive block endpoints to obtain the limit for all $T$. The same squeeze applies when the first increment must be strictly positive.
+
+### The phase at a fixed depth
+
+The law of $Y$ has no atoms. By divergence of the sum of prime reciprocals, partition the odd primes into finite consecutive groups in which the probability that every valuation vanishes is between $1/3$ and $1/2$, after an optional finite initial segment. Two independent samples almost surely give infinitely many groups where exactly one sample is all zero. Conditional on the two unordered log contributions in every group, the swaps are independent and fair. In the first $n$ groups, choose the $k$ groups with a positive difference of this kind and fix all other contributions. To give a prescribed difference of the total logs, the choices of signs on these $k$ positive differences must form an antichain. Their probability is at most $2^{-k}\binom{k}{\lfloor k/2\rfloor}$. With increasing $n$, almost surely $k$ tends to infinity. Thus two independent copies of $Y$ coincide with probability zero.
+
+Along a subsequence with $t/2^{\lfloor\log_2t\rfloor}\to x$, the valuation decomposition gives $tP_t\to\sum_j x2^{-j-1}\Pr(Y\le H2^j/x)$. Sum the geometric tail for each fixed $Y$. With $v=\log_2t$ and $u=v+\log_2(Y/H)$, this gives
+$$
+B(v)=H\mathbb E[2^{u-\lceil u\rceil}/Y],\qquad
+\widehat B_\ell=\frac{H^{1-iw}\mathbb E[Y^{-1+iw}]}{2(\ln2-2\pi i\ell)},\qquad w=2\pi\ell/\ln2 .
+$$
+The absence of atoms and dominated convergence give continuity, and integer depths can approach every phase. The second formula integrates against $e^{-2\pi i\ell v}$ over one period. Each odd prime contributes a factor with real part at least $1-2/p>0$ and distance from one at most $|-1+iw|/[p(p-1)]$, so the complex product is nonzero.
+
+Compute local factors for $p\le10^6$, bounding the terms with $p^v\ge2^{80}$ by the full remaining geometric probability. For omitted primes, $\ln D(p^{V_p})\le1/(p-1)$ with nonzero probability $1/p$. The inequality $e^{-z}\cos(wz)\ge1-z-w^2z^2/2$ for $z\ge0$ bounds the modulus of each local factor between $1-1/[p(p-1)]-w^2/[2p(p-1)^2]$ and one. Summing the losses over the integer tail bounds the modulus of the omitted product below by $1-(1+w^2/(2\cdot10^6))/10^6$. Outward-rounded 160-bit intervals give the period mean in $(1.0929688,1.0929712)$ and $\pi|\widehat B_1|>0.13452$. Rotate the first coefficient to be real and bound the positive and negative half periods of the cosine by the extrema of $B$. This gives $\max B-\min B\ge\pi|\widehat B_1|$.
+
 ## One input attains the bound at every horizon
 
 The excess off-diagonal weight at step $k$ sums to $e_k=(d-1)r_k^2/(n-1)$. The observed law thus draws from the ideal law with probability $Z_k/(Z_k+e_k)$ and otherwise from the excess weights. Couple the ideal and observed draws by using the same sample in the first case. With $Z_k\ge\sum_i p_i^2\ge1/d$, this bounds the probability of any discrepancy in the first $T$ steps.
@@ -372,6 +489,30 @@ $$
 
 For countably many steps, the same coupling and the event of ever reporting an off-diagonal cell give the infinite product. Its associated error is strictly below one exactly when $\sum_k r_k^2/(n_k-1)<\infty$. For a fixed budget $n_k=n$ and square-summable retention, the entire path error is bounded by $d(d-1)\sum_k r_k^2/(n-1)$. For example, with $n=57$, full retention ($r_k=1$) gives worst-case error $1-2^{-T}$. Retaining half the coherence at each step gives $r_k=2^{-k}$, starting at $k=1$. Even on the infinite path the error is then at most $\sum_{k\ge1}4^{-k}=1/3$.
 
+## Robin probabilities when each frame samples the root octant {#klein64-adaptive-robin-probabilities}
+
+Loning derives the following sampling bounds. Suppose each frame starts with a fresh direction measurement in the root octant. For a particular cell, let $a,b$ be its area and vector area, and let $T,V$ be the corresponding quantities for the root. The conditional hit probability for a Bloch vector $r$ is $(a+b\cdot r)/(T+V\cdot r)$. Since $T>\|V\|$, this ratio is at most $x$ throughout the state ball exactly when $xT-a\ge\|b-xV\|$. Equality gives the larger root of
+$$
+(T^2-\|V\|^2)x^2-2(Ta-V\cdot b)x+a^2-\|b\|^2=0.
+$$
+Integrating over the integer-vertex cells and comparing all the roots gives the three maximizing gates in §39.11.1. The conditional probability of any prescribed sequence of $s$ consecutive gates is thus at most $\beta^s$, where $\beta=10709/100000$, even when the input states depend on the entire history.
+
+Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $y=\ln\ln n$, so that $R(n)=Cy-D(n)$. If an odd prime power $p^b\le P$ fails to divide $n$, let $e=v_p(n)<b$. Multiplying by $p$ increases the divisor ratio by the fraction $\delta=p^{-e-1}/D(p^e)\ge2/(3P)$, with $\delta\le1/3$. Put $y'=\ln\ln(pn)$. Axler's Theorem 1.1 gives
+$$
+(1+\delta)R(n)/C>\delta y-(y'-y)-0.1209/(C(y')^2).
+$$
+If $y\ge\max(8,P^{1/3})$, then $y'-y\le3\ln(y)e^{-y}$ and $3y^2\ln(y)e^{-y}+0.1209/C<1/3$. It follows that $R(n)>Cy/(4P)$. Morrill and Platt's Theorem 5 covers $n>5040$ with $y\le30$. For $y>30$ and a missing prime $5\le p\le300000$, we have $\delta=1/p$ and $(y'-y)/y+0.1209/(Cy(y')^2)<13e^{-30}/30+0.1209/(1.7\cdot30^3)<1/300000$, again giving a strictly positive margin. Zero extensions preserve odd prime valuations, so these tests can use the original address. [Axler, Theorem 1.1](https://doi.org/10.1017/S0004972717000624) · [Morrill–Platt, Theorem 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
+
+For a fixed prefix, arithmetic suffixes of length $s$ give a consecutive interval of $64^s$ addresses. If $64^s\le M$, at most one of them is divisible by $M$. The blueprint recoding is bijective once the prefix is fixed, so the conditional probability of divisibility is at most $\beta^s$. Taking $M$ to be the product of primes from $5$ through $300000$ gives $s=71905$. Every address at a smaller depth is less than $M$. For a growing modulus, let $P_i=\lfloor(\ln i)^3\rfloor$ and take $M_i$ to be the odd part of $\operatorname{lcm}(1,\ldots,P_i)$. If $M_i\nmid q_i$, then at sufficiently large $i$ every admissible extension has $y\ge\ln(i\ln64)>\ln i$, giving $R(n)>C/(4\ln^2 i)$. The prime number theorem gives $\ln M_i\sim(\ln i)^3$. Taking $s=\lfloor\log_{64}M_i\rfloor$ gives a bound that decays faster than every inverse power. The last exceptional depth consequently has finite moments of every positive order.
+
+Take the union over depths of the events $\{\exists k\ge0:\ n=64^kq_i>5040,\ R(n)\le0\}$. This union also covers stopping times and zero extensions chosen from the record whenever the selected endpoint exceeds $5040$. Through $2\cdot10^{29}$, use suffixes of $71905$ gates. Up to $10^{44}$ after that, we have $\ln i>67$, so the same comparison permits the product of primes from $5$ through $300763=67^3$, with suffixes of $72102$ gates. At larger depths put $x=\ln i>100$ and $z=\lfloor x^3\rfloor$. With $h=\lfloor z/2\rfloor$, the factorial valuation formula bounds each prime valuation of $\binom{2h}{h}$ by $\lfloor\log_p(2h)\rfloor$, so this binomial coefficient divides $\operatorname{lcm}(1,\ldots,z)$. Each factor $(h+j)/j$ for $1\le j\le h$ is at least $2$, so $\binom{2h}{h}\ge2^h$. Removing a power of two of size at most $z$ gives $M_i\ge2^{\lfloor z/2\rfloor}/z$. Since $x^3/156>2+\ln x/(2\ln2)$, the lower bound gives $\lfloor\log_{64}M_i\rfloor\ge x^3/13$. The upper bound $M_i\le z!$ ensures the suffix fits within $i$ frames. Since $\beta<e^{-2.2}$, each term in this range is below $i^{-1692}$. The three ranges yield
+$$
+2\cdot10^{29}\beta^{71905}+10^{44}\beta^{72102}+\frac{(10^{44})^{-1691}}{1691}<10^{-69736}.
+$$
+The interval replay checks all $64$ cells, both suffix lengths, and the last numerical inequality. [Interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/46bf3bbcbb5bfe1d553d9c6ddffb0dfda19242e6/experiments/quantum-geometry/replay/adaptive-octant-gates.py)
+
+Now draw nonempty blueprint blocks independently from a finite dictionary, with maximum block length $b$. Suppose two blocks $U,V$ with positive weights fail to commute. Pair the last $2s$ blocks, where $s=\lfloor\log_{64}M_i/(2b)\rfloor$. Here $i$ counts blocks, so the record has at least $i$ frames. Fix the earlier prefix and reveal the unordered types of the pairs, along with the order in every pair of a different type. Each pair of type $\{U,V\}$ still has two equally likely orders. These have equal lengths and reach the same offset because each blueprint corner adds its label minus one to the cyclic offset. Different orders give distinct gate words in the corresponding positions. All candidate suffixes have the same length, at most $2bs$, so at most one can pass the divisibility test. Averaging over the binomial number of pairs of type $\{U,V\}$ gives $(1-\pi_U\pi_V)^s$, where $\pi_U,\pi_V$ are the draw weights. Since $\ln M_i\sim(\ln i)^3$, the last exceptional block index again has finite moments of every positive order. If the blocks with positive weights commute pairwise, cancel the shorter word from the start of the longer one and iterate. The words are all powers of the same primitive word. Drawing these blocks from the sentinel gives a pure periodic stream to which the cutoff in §39.11.1 applies.
+
 ## When every memoryless sampler is distinguishable
 
 Suppose $\sum_k r_k^2=\infty$. Fix any finite uniform budget $n$ and any acceptance threshold $a>0$. Compare $R_0=I/8$ with $R_1=(I+J)/16$, where every entry of $J$ is one. Both are full rank and $R_1^{\otimes n}\le(9/2)^n R_0^{\otimes n}$. The joint event of success and an off-diagonal report has a positive measurement effect at each step. Taking its trace pairing with the two inputs and dividing by the respective success probabilities bounds the conditional off-diagonal probabilities by $v_k^1\le(9/2)^n v_k^0/a$. A device using fewer copies can ignore the extras.
@@ -382,6 +523,43 @@ Consequently, for $0<a<1$, a sequence of memoryless instruments can approximate 
 
 **Requiring an output on every attempt ($a=1$) changes the answer.** Restrict the inputs to $R_p=\operatorname{diag}(p,1-p,0,\ldots,0)$. At each step the probability $f_k(p)$ of reporting $(0,0)$ is a polynomial of degree at most $n$. Grouping the diagonal entries of the measurement effect by the number of zeros in the input basis word gives its degree-$n$ Bernstein coefficients, all in $[0,1]$. The Cesàro averages over the first $T$ steps thus admit a coefficientwise convergent subsequence with a polynomial limit $f$. The ideal frequency $g(p)=p^2/[p^2+(1-p)^2]$ is nonpolynomial, so $f(p)\ne g(p)$ for some rational $0<p<1$. Choose subsequence lengths $T_j\ge2^j$. The empirical average of the independent indicators has variance at most $1/(4T_j)$. Chebyshev's inequality and summability imply that the observed frequency along this subsequence converges almost surely to $f(p)$ under the instrument and to $g(p)$ under the ideal law. These frequency events distinguish the two paths with worst-case total variation one under every retention schedule.
 
+## Robin minima conditioned on the signed terminal {#klein64-terminal-robin-mean}
+
+The derivation in this section was contributed by loning.
+
+### Joint mixing of the group and odd residues
+
+Use the uniform gates and left-composition convention in §39.11. A bilateral operator is a pair $(l,r)$ of Hurwitz units, with simultaneous negation giving the same operator. Integer Hamilton multiplication with coordinates doubled gives the same signed terminal for words $(0,0)$, $(30,43)$, and $(51,29)$. The last two words have coprime two-digit values $1963$ and $3293$. Three frames reach all $288$ classes. Of the words that reach the identity, $189,262,189$ have addresses in residue classes $0,1,2$ modulo $3$.
+
+Fourier transform in the odd residue modulus $d$. At nonzero frequency $n$, the two-frame block operator averages $4096$ terms. The term for digits $a,b$ is group translation times $e^{2\pi i n(64a+b)/d}$. Pair the zero block with one of the two blocks having the same terminal. The norm is at most $1-(2/4096)(1-|\cos(\pi nA/d)|)$, where $A$ is chosen from $1963,3293$ with $nA$ nonzero modulo $d$. Concatenation of blocks multiplies the frequencies successively by $4096$. Within $1+\lceil\log_{4096} d\rceil$ consecutive blocks some $\|4096^j nA/d\|\ge1/(2\cdot4096)$, where the norm is distance to the nearest integer. Otherwise the nonzero distance starts at least $1/d$ and grows by a factor of $4096$ at each step. This gives a uniform strict contraction for each group of blocks. At frequency zero, three-frame convolution is bounded below on every group element and approaches uniformity exponentially. Fourier inversion gives the joint error $O(\exp[-ct/(1+\ln d)])$ for each residue and terminal. The inverse transform divides by $d$, absorbing the number of frequencies.
+
+### The saturated divisor ratio and integer minimum
+
+Let $h=\ln64$, $C=e^\gamma$, $a=v_2(q)$, and $H=2D(\operatorname{odd}q)$. Truncate the odd divisor sum at $\exp(\sqrt t)$ and apply the mixing bound termwise. The conditioning probability tends to $1/288$. The omitted weighted terms are bounded using the unconditional divisibility probability $1/d+64^{-t}$, multiplied by a bounded conditioning factor. Thus
+$$
+\mathbb E[H\mid G_t=g]=2\sum_{d\ {\rm odd}}d^{-2}+O(e^{-c'\sqrt t})
+=\pi^2/4+O(e^{-c'\sqrt t}).
+$$
+Write $x=\log_{64}q=t+\xi$ with $0\le\xi<1/6$, and set $b=H2^{-a-1}$. The exact margin is $C\ln[h(x+k)]-H+b64^{-k}$. The harmonic bound on the divisor sum gives $b=O(t)$. At sufficiently large $k=O(\ln t)$ the negative exponential increment is smaller than the positive logarithmic one, and the successive increment bounds preserve this order. Hence the minimum lies in this range. Taylor expansion there gives error $O((\ln t)^2/t^2)$. The dimensionless part of the linearized minimum is $\xi+\min_{k\ge0}(k+(tb/C)64^{-k})$, whose minimizer lies in the same range.
+
+Allow all integer $k$ temporarily and put $y=\log_{64}(63tb/(64C))$. Consecutive differences give a minimum at $k=\lceil y\rceil$ with value $y+f(\lceil y\rceil-y)$, where $f(w)=w+(64/63)64^{-w}$ for $0\le w\le1$. The endpoint values agree, giving a continuous periodic extension. Restoring $k\ge0$ changes the minimum by at most a constant times $(1+|y|)\mathbf1_{y<0}$. Since $H\ge2$ and the valuation in a uniform layer has a geometric tail, $\Pr(y<-u\mid g)=O(64^{-u}/t)$ uniformly for $u\ge0$. The expected clipping error in the original margin units is $O(t^{-2})$.
+
+### The common period and its first harmonic
+
+Fix a short leading word to approximate $\xi$ and a short final word to truncate $a$. Apply the joint mixing bound to the middle word, using that the fixed final word acts bijectively on odd residues and translates the group. Then remove the odd-divisor truncation using its expectation bound. Conditional on any terminal, $(\xi,a,H)$ converges jointly to $(\log_{64}(1+U),A,2Y)$. Here $U$ is uniform on $[0,1]$, $\Pr(A=j)=2^{-j-1}$, and $Y=\prod_{p\ {\rm odd}}D(p^{V_p})$ comes from independent valuations with $\Pr(V_p=v)=(1-1/p)p^{-v}$. The three variables are independent. The bounded first moments of $H$ give uniform integrability of $\ln H$, and $a$ has a uniform geometric tail. Setting $Z=\log_{64}[(63/(64C))Y2^{-A}]$ gives
+$$
+P(s)=(2\ln2-1)/h+\mathbb E Z+\mathbb E f(-s-Z).
+$$
+The periodic translates are uniformly continuous, so phase subsequences yield the margin expansion at all depths. Finiteness of the terminal group makes the remainder uniform.
+
+Put $\tau=2\pi$ and $\omega=\tau/h$. Integrating $w$ and $64^{-w}$ separately gives $|\widehat f_1|=h/(\tau\sqrt{h^2+\tau^2})$. The geometric law gives $|\mathbb E e^{i\omega A\ln2}|=1/\sqrt3$. Hence
+$$
+|\widehat P_1|
+=\frac{h}{\tau\sqrt{3(h^2+\tau^2)}}\prod_{p\ {\rm odd}}
+\left|(1-1/p)\sum_{v\ge0}p^{-v}\exp(i\omega\ln D(p^v))\right|.
+$$
+Use 192-bit intervals for $p\le10000$, bounding both components by the remaining geometric mass after it falls below $2^{-128}$. For the omitted primes, $\cos u\ge1-u^2/2$, $\ln D(p^{V_p})\le1/(p-1)$ and $\Pr(V_p>0)=1/p$ bound the tail modulus between $1-\omega^2/[4(10000-1)^2]$ and one. This gives $\pi|\widehat P_1|>0.1534874353$. Center the range of any continuous real periodic function at zero and integrate against a cosine with the phase of its first coefficient to obtain $\max P-\min P\ge\pi|\widehat P_1|$.
+
 ## Saving unused measurement records
 
 What changes if a device must report on every step but may carry unused labels forward? For the book's pure initial state and known retention schedule, measuring two independent copies in the computational basis supplies a candidate address. Another admissible case is an arbitrary initial state with $r_k=0$ for every $k$. In either case, accepting every match and accepting a mismatch with probability $r_k^2$ gives the desired conditional law.
@@ -389,6 +567,29 @@ What changes if a device must report on every step but may carry unused labels f
 Measure $2m$ fresh copies per step and append the $m$ label pairs to a queue. Inspect the oldest pairs until one is accepted. Output it and keep the uninspected pairs. If the queue runs dry, output a preset address immediately. Storage may grow with time. Couple the device to an ideal unlimited stream with the same labels and random coins. Their first discrepancy can occur only if the ideal sampler has demanded more than $mk$ pairs by step $k$.
 
 The ideal waiting times are independent geometric variables obtained from successive segments of the independent stream. Each success probability is at least $s=1/8$, so the waits are dominated by independent geometric waits of parameter $s$. Count successes in the corresponding Bernoulli trials. In each block of $m$ trials the success count $X_j$ is independently distributed as $\operatorname{Bin}(m,s)$. Supply suffices if $\sum_{j=1}^k X_j\ge k$ at every prefix. In this comparison process the first shortage brings $Y_k=1+\sum_{j=1}^k(X_j-1)$ to zero. Choose $0<\epsilon<1$ and $m$ such that $(1-s+s\epsilon)^m\le\epsilon$. Then $\mathbb E[\epsilon^{X_j-1}]\le1$. Stopping $\epsilon^{Y_k}$ when $Y_k$ first hits zero keeps its expectation at most its initial value $\epsilon$. Its value at a hit is one. Taking increasing horizons gives total variation at most $\epsilon$ for the infinite path. With $m=35$, the inequality $(701/800)^{35}<1/100$ gives a hard cap of **70 fresh copies per step** for whole-path error at most 1%.
+
+### Gate records with one known missing label {#klein64-robin-erasure-codes}
+
+On one frame let $V_i(g)=U(\rho^i g)$ for $i=0,1,2$, with $U(8a+b)=(\min(a,b),\max(a,b))$ and $\rho$ as in §39.11. Each reader encodes its own record. When the decoder receives two labeled messages, it must identify one of $64^t$ gate words. Its total budget is therefore at least $6t$ bits. Fixing one reader's record to the same off-diagonal slot at every frame still leaves $2^t$ words, so the other reader needs at least $t$ bits. Separately prepared quantum messages without prior entanglement obey the same bounds. Zero error requires mutually orthogonal supports in the other reader's space when one input record is fixed, and in the joint space for all words. Encoding classical labels as orthogonal basis states gives the corresponding quantum constructions.
+
+For two readers, use the bipartite graph whose vertices are the $36$ possible slots on each side and whose edges are $(V_0(g),V_1(g))$. Enumerating the $64$ gates gives four paths of length three, four isolated edges, three four-cycles, and three twelve-cycles. An encoding assigns one message to each vertex and maps all edges to distinct pairs in $K_{2^j,2^{6-j}}$. For $j=1,2,3$, pair the vertices on each side of this target graph to partition its edges into $16$ squares. The square grid has $1\times16$, $2\times8$, or $4\times4$ blocks. In each grid choose three disjoint groups of three squares, with the squares of each group in one row. Each group shares a left vertex, so traversing its three squares in succession uses twelve distinct edges in a closed walk. Place one source twelve-cycle on each walk. Of the seven remaining squares, three take the four-cycles and four take a three-edge path and its complementary edge. For $j=4,5$ exchange the sides. This realizes every single-frame split $(j,6-j)$. For $t$ frames choose a total for the first reader in $[t,5t]$ whose complementary budget fits the second, and split it into $t$ integers between $1$ and $5$.
+
+The table gives explicit single-frame encodings. Read each string in the lexicographic order of $(a,b)$ with $0\le a\le b\le7$. Each character is one message, using digits and letters A through V for the integers $0$ through $31$.
+
+| Bits per frame | Reader 0 | Reader 1 | Reader 2 |
+| --- | --- | --- | --- |
+| $(3,3)$ | 602042276434571610755613346135672606 | 123635765507443110006526213542771347 |  |
+| $(1,5,5)$ | 000000000010101010111111101111110001 | S0123456T789ABCSDEFGHTIJKLUMNOUPQVRV | S0123456S789ABCTDEFGHUIJKLTMNOUPQVRV |
+| $(2,4,4)$ | 010010000121213130333323313222220112 | B5F9D53CADB4367B20821A16A7EC04EE98F8 | 6551186764DBAC4CFD97EB209FCE03B328A8 |
+| $(3,3,3)$ | 532214120304755507173026606153664474 | Same as reader 0 | Same as reader 0 |
+
+For each row, enumerate $g=0,\ldots,63$ and look up the entry at index $a(17-a)/2+b-a$, counting from zero in each reader's slot. Every pair of columns in a three-reader row yields $64$ distinct pairs. The two-reader row also yields $64$ distinct pairs. With three readers the pairwise bounds imply $c_i\ge t$ and $c_i+c_j\ge6t$ for every surviving pair. If the shortest budget is at least $3t$, use the common three-bit table. Otherwise write that budget as a sum of $t$ integers between $1$ and $3$. Rotate the labels so the shortest budget uses the first column and choose the indicated row in each frame. The other two readers each use the complementary budget, which fits by the pairwise inequalities. Adding the three pairwise bounds gives the minimum total $9t$, attained by the common table.
+
+At depth $20$, the fixed interval replay gives exactly one parent $q_*$ whose zero-extension ray reaches $R<0.155$. Its first extension attains a margin in $(0.15452890,0.15452891)$. The next candidate has margin above $0.15535445$, and the uniform bound for two or more zero extensions is above $0.1655$. Each reader reports whether its entire $V_i$ record matches $q_*$. Two matches determine the actual ordered gate in every frame and hence determine the parent. The target has $18,17,19$ off-diagonal slots in the three views, respectively. Each single view therefore also occurs for a distinct parent. If one reader sends no bits, a surviving pair with that reader cannot always decide the threshold. One bit per reader attains the lower bound. [Fixed replay for the depth-20 margin](https://github.com/the-omega-institute/trureturing-experiments/blob/8e2d6b19d20e75f27d520b28017335cd6b963721/experiments/quantum-geometry/replay/robin-depth20-minimum.py)
+
+**Identified erasures (Loning).** Under a fair gate, any two messages from the common three-bit table are independent and uniform, and they determine the third. With separately framed messages, the missing label can vary by frame when the decoder is told its identity. For an unlocated replacement, gates $1,8$ give the same view to reader $0$. Combining reader $1$'s message for one gate and reader $2$'s for the other gives a triple one replacement away from either honest triple. No message length resolves this ambiguity. The same construction defeats the depth-$20$ threshold test by transposing one off-diagonal slot of $q_*$, preserving view $0$ while changing the threshold answer.
+
+**Adding one residue to view $0$.** Fix the unordered record of $q_*=2523759673263656795310646970031865500$ in view $0$. Its $18$ off-diagonal slots can be transposed independently. Transposing the ordered slot $(a,b)$ in frame $j$, counted from zero at the right, adds $\Delta_j=7(b-a)64^j$ to the parent address. Start with the list containing only $0$. For each $\Delta_j$ keep the old entries and append copies increased by $\Delta_j$, enumerating all $2^{18}$ differences. Reducing these integers modulo $21645$ gives remainder zero only for the empty choice, and $21645$ divides $q_*$. Every $2\le m<21645$ divides at least one nonzero difference. Thus $21645$ is the least modulus whose one additional residue identifies $q_*$ within this view.
 
 ### Estimating off-diagonal weights from separate measurements
 
@@ -411,6 +612,30 @@ $$
 counting the empty word as one. By Cayley–Hamilton the simulator's conditional mean given all preceding records is $\operatorname{tr}(H_p(T_p)\sigma)=0$. The readings on different windows are therefore uncorrelated and, for fixed $p$, uniformly bounded. Their mean over $N$ windows has variance $O(1/N)$, so along $N=2^j$ it converges almost surely to zero. The ideal windows are independent and their mean converges along this same subsequence to $H_p(g(p))$.
 
 Put $P=p^2$ and $Q=p^2+(1-p)^2$. Expansion in principal minors gives $\deg c_l\le n(L-l)$. Thus $Q^LH_p(P/Q)$ has degree at most $(n+2)L$ and reduces modulo $Q$ to $P^L$. Since $P$ and $Q$ are coprime, this polynomial is nonzero. Outside its finitely many roots, the distinct window limits make the path laws mutually singular. At a root this test is inconclusive. The bound assumes a time-homogeneous device and a hard cap per actual output. Finite automata that may keep tossing coins until they halt can simulate rational-function coins under a different input budget. [Mossel and Peres, *New coins from old*](https://arxiv.org/abs/math/0304143)
+
+### A Robin divisibility sieve for a recorded window {#klein64-robin-record-window}
+
+The derivation in this section was contributed by loning.
+
+An ordered address record allows a search for strictly negative margins within a measured window. Read the same blueprint over $W\ge1$ consecutive complete-frame depths under the three initial cyclic labelings. Each reader starts at sentinel $1$ at the beginning of the full blueprint, carries the prefix address into the selected window and updates $q\gets64q+g$ with its own arithmetic gate $g\in\{0,\ldots,63\}$. Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $R(n)=C\ln\ln n-D(n)$ for the Robin margin of a legal integer $n>5040$.
+
+First find a divisibility condition required for a nonpositive margin. Suppose $y=\ln\ln n\ge31$ and some prime $p$ satisfies $p^{e+1}\le106y^3$, where $e=v_p(n)$. Multiplying by $p^{12}$ changes just one local divisor factor, giving
+$$
+\frac{D(p^{12}n)}{D(n)}
+=1+\frac{1-p^{-12}}{p^{e+1}-1}>1+\frac{d}{y^3},
+\qquad d=\frac{4095}{4096\cdot106}.
+$$
+Set $y'=\ln\ln(p^{12}n)$. Since $\ln(1+u)\le u$, we have $y'-y\le12e^{-y}\ln(106y^3)$. Axler's Theorem 2 gives $D(p^{12}n)/C<y'+0.0094243/(y')^2$, so
+$$
+\frac{y^2 R(n)}C >
+\frac{d-0.0094243-12y^2e^{-y}\ln(106y^3)}{1+d/y^3}
+>\frac{1}{200000}.
+$$
+For the last inequality, $y^2e^{-y}\ln(106y^3)$ decreases on $y\ge31$, and twelve times its value at $31$ is less than $12\cdot31^2\cdot16/10^{13}$. For legal integers with $y<31$, Theorem 5 of Morrill and Platt directly gives $R(n)>0$. Thus if $R(n)\le0$, every prime power at most $Q=106\cdot31^3=3157846$ divides $n$. [Axler, Theorem 2](https://doi.org/10.1007/s11139-022-00683-0) · [Morrill and Platt, Theorem 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
+
+Let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,Q)$. Use the sieve of Eratosthenes to list the odd primes up to $Q$. For each prime $p$, start at $p$ and multiply by $p$ until the next multiplication would exceed $Q$. The integer product of the $227380$ resulting maximal powers has bit length $4555847$, giving $64^{759307}<M<64^{759308}$. Zero extensions multiply by powers of $64$, so retain only frames with $M\mid q$. For two such frames $h$ steps apart, the base-$64$ value $z$ of the intervening gates satisfies $0\le z<64^h$ and $M\mid z$. If $z=0$, the two addresses lie in one run of zeros. If $z>0$, then $z\ge M$ forces $h\ge759308$. Each labeling therefore contributes at most $\lceil W/759308\rceil$ retained runs.
+
+Let $b$ be the first address of a run inside the window, with observed addresses $b,64b,\ldots,64^s b$. Since $M\mid b$, we have $b>5040$. Use the integer comparison in §22.4. Put $u_j=\lfloor\log_2 b\rfloor+6j$ and take the first index $k$ with $63\sigma(\operatorname{odd} b)/(b64^{j+1})\le18/u_j$, where $\operatorname{odd} b$ is the largest odd divisor of $b$. The margin decreases strictly up to $k$ and increases strictly from $k+1$ onward. For the whole ray use $k,k+1$. For the observed endpoints use $\min(k,s),\min(k+1,s)$ and remove duplicates. Each list contains at most $6\lceil W/759308\rceil$ integers. A negative rational upper bound certifies a witness. If the true minimum is zero, the candidate list still terminates while sign refinement may continue. [Adjacent minima in §22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4)
 
 ### Giving the instrument a public clock
 
@@ -545,3 +770,121 @@ Set $T_j=j!$. The retention asymptotic gives $S_T\sim\kappa T/\log\log T$ by tak
 Write $E_j$ for this window event. The simulator assigns total probability at most one to the disjoint events on $R_0$, so along a subsequence $u_0(E_j)\le1/j$. All $R_h$ share the eigenvectors $(u\pm v)/\sqrt2$, with weights $(1\pm h)/2$. Every simulated event through $N=nT_j$ copies assigns an acceptance probability in $[0,1]$ to each length-$N$ sign string, given by the diagonal of its measurement effect in the product eigenbasis. Let $L_j$ be the likelihood ratio of those strings under $R_{h_j}$ relative to $R_0$. Under $R_{h_j}$, its logarithm is a sum of $N$ independent values $\log(1\pm h_j)$. Its mean is $N(h_j^2/2+O(h_j^4))\sim (ns/(8\kappa))\log j$ and its variance is $O(Nh_j^2)=O(\log j)$.
 
 For $ns<8\kappa$ choose $ns/(8\kappa)<a<1$. Chebyshev's inequality gives $\Pr_{h_j}(L_j>j^a)\to0$. Along the selected subsequence the simulated event probability is at most $j^a u_0(E_j)+\Pr_{h_j}(L_j>j^a)\to0$. Subtract this from the ideal window probability and let $s$ increase to $8\kappa/n$ to obtain the bound. Rational matrices also suffice as witnesses by choosing rational $h_j$ with $4h_j^2S_{T_j}\to s$.
+
+## Zero-run frequencies along one measured direction {#klein64-robin-zero-run-frequencies}
+
+Loning gives the following derivation. Fix one cyclic labeling and measure a direction once in the root octant. Subdivide along that direction with corner digits $0,1,2$ and central digit $3$. Each frame consists of three subdivision digits. Write $n_s$ for the integer address after $s$ cuts. Start with $n_0=1$ and append digit $d$ by replacing the address with $4n_s+d$. Then $q_t=n_{3t}$. We first compute conditional areas in the planar simplex $x_0+x_1+x_2=1$. The root-conditioned Born law is absolutely continuous with respect to planar area.
+
+### Fixed-length corner cylinders
+
+In the reference simplex, the inverse branch for corner $i$ sends a tail point to $(1,x_j,x_k)/(2-x_i)$, with the $1$ in position $i$. The central inverse branch is $((1-x_2),(1-x_0),(1-x_1))/2$. Their planar Jacobians are $(2-x_i)^{-3}$ and $1/4$, respectively. Put $\rho=\prod_i(1-x_i)^{-1}$ and $b_i=(1+x_i)/(1-x_i)$. Evaluate $\rho$ times the Jacobian on each inverse branch and divide by the original $\rho$. The four terms sum to $(\sum_i b_i+2)/\prod_i b_i=1$. This gives an invariant probability $\mu$ with density $A\rho$ relative to $dx_1\,dx_2$, where $A=4/\pi^2$. Integrating along $x_1+x_2=s$ gives the kernel $K(s)=-\ln(1-s)(1/s+1/(2-s))$. The two terms integrate to $\pi^2/6$ and $\pi^2/12$ by the logarithm series. The cylinder of $k$ consecutive zeros is $x_0>k(x_1+x_2)$, so its $\mu$ mass is
+
+$$
+p_k=A\int_0^{1/(k+1)}K(s)\,ds,\qquad k^2(p_k-p_{k+1})\longrightarrow A .
+$$
+
+The limit follows from $K(0)=1$ by continuity and the interval length $1/[(k+1)(k+2)]$. [Arnoux and Labbé on the invariant density of the Reverse algorithm](https://arxiv.org/abs/1508.07814)
+
+Fix an odd $M$ and extend the map by the residue $n_s\bmod M$. The affine update on each branch is a permutation, so the product of $\mu$ and the uniform residue law is invariant. To see ergodicity, track column heights, the coordinate sums of the three integer rays. All cuts preserve the triangle inequalities. The height ratio after a central cut is at most two and after a switch of retained corners is at most three. If the tail always retains one corner of height $a$, the relative area of $j$ additional cuts at that corner is $bc/[(b+ja)(c+ja)]$ for the other heights $b,c$. Its limit is zero. Thus almost every direction has infinitely many prefixes with height ratio at most three. At the next cut after such a prefix, any two normalized child vertices share at least $1/4$ of their barycentric weight on an old vertex, so their distance is at most $3/4$ of the old diameter. The cylinders therefore generate the planar measurable sets.
+
+For any invariant set of positive product measure, choose a cylinder density point in a positive-measure residue fiber with infinitely many such balanced prefixes. The inverse branch has Jacobian proportional to $(\sum_i h_i x_i)^{-3}$, where $h_i$ are the column heights. Its distortion ratio is at most $27$ at those prefixes. Mapping each balanced cylinder onto the reference simplex sends its vanishing relative complement to a complement of vanishing area in the terminal residue fiber. Pass to a subsequence with constant terminal residue to obtain a full-measure fiber. For $M>1$, an all-central word of length $r=\operatorname{ord}_M(4)$ acts as the identity. Replacing its last digit with $2$ translates the residue by $-1$. Such cylinders map onto the reference simplex, so invariance propagates the full-measure fiber to every residue. For $M=1$ the cylinder argument already gives ergodicity.
+
+Birkhoff's theorem now applies from the actual sentinel. For almost every direction the frequency of a nonzero digit followed by at least $k$ zeros, with the entrance address divisible by $M$, is $(p_k-p_{k+1})/M$. The difference subtracts cases where the preceding digit is also zero. The entrance residue is uniform and independent of the geometric word under the invariant product law, since each branch acts by a permutation. The full-measure sets for all fixed $k,M$ can be intersected.
+
+### Counting from the entrances to zero runs
+
+Let $s$ be the position of a nonzero digit and $L_s$ the number of consecutive zeros following it. Given the observed prefix $\mathcal F_s$, write $a$ for the height of corner zero and set $u_s=b/a$, $v_s=c/a$, $H_s=u_sv_s$. The last cut was central or retained a different corner, so $0<u_s,v_s\le2$. The repeated-corner area formula gives
+
+$$
+\Pr_{\rm plane}(L_s\ge k\mid\mathcal F_s)=\frac{H_s}{(k+u_s)(k+v_s)} .
+$$
+
+Center each indicator by its conditional expectation and multiply by $\mathbf1_{M\mid n_s}$. The whole run is revealed by the next nonzero digit, so the resulting bounded martingale differences have average tending to zero almost surely. Multiplying the fixed-$k$ frequency by $k^2$ and $(k+2)^2$ bounds the average of the entrance weights from below and above. Sending $k$ to infinity gives
+
+$$
+\frac1N\sum_{\substack{s\le N\\ s\ \text{is a nonzero position}\\M\mid n_s}}H_s\longrightarrow\frac{A}{M}.
+$$
+
+Take $N=3T$ and $m=\log_4 T$. For an age threshold $j=(\alpha+o(1))m$ with $\alpha>0$, an eligible entrance contributes a sufficiently long run with conditional expectation $(1+o(1))H_s/(\alpha m)^2$. For the count of complete frames beyond this age, sum the conditional tail over one phase modulo $3$ to obtain $(1+o(1))H_s/(3\alpha m)$. Truncate the run lengths at $B=\lceil N^{7/10}\rceil$. Each entrance has conditional probability at most $4/B^2$ of exceeding the cap. The probability of any such long run starting by $N$ is $O(N/B^2)$, summable along a geometric subsequence. The conditional expected frame count lost to truncation is $O(N/B)$. The run crossing $N$ affects at most $O(B)$ frames or one run start when all lengths are below the cap. The truncated conditional second moments are $O(\ln N)$ by the $O(k^{-2})$ tail bound. The event that an entrance has occurred by $N$ is known at that entrance, so the stopped martingale differences are orthogonal and the aggregate variance is $O(N\ln N)$. Chebyshev and Borel–Cantelli along a fixed geometric subsequence give an almost-sure error of $o(N/(\ln N)^2)$. The initial zero run is almost surely finite. Bounds at successive geometric endpoints sandwich the time horizon and the deterministic age thresholds. Taking a countable sequence of ratios tending to one extends the counts to all horizons. When the thresholds differ by $O(\ln\ln T)$, the same argument bounds the counts at both thresholds.
+
+### Initial minima, consecutive hits and score peaks
+
+Write $q_t=2^a b$ with $b$ odd, $C=e^\gamma$, $h=\ln64$, $y=\ln q_t$ and $D(n)=\sigma(n)/n$. For the margin $R(n)=C\ln\ln n-D(n)$, the difference between consecutive zero extensions is
+
+$$
+R(64^{k+1}q_t)-R(64^kq_t)
+=C\ln\!\left(1+\frac{h}{y+kh}\right)
+-\frac{63}{64}\,2^{-a}64^{-k}D(b).
+$$
+
+If the initial address is minimal, the first increment is nonnegative. Since $D(b)\ge1$, this requires $a\ge\log_2t-O(1)$. For a sufficiently large fixed $C_0$, the stronger bound $a\ge\log_2t+\log_2\ln t+C_0$ makes the first increment strictly positive, using $D(b)=O(\ln t)$. The subtracted term then falls by a factor of $64$ at each step. The positive term falls more slowly, since log concavity bounds the ratio of successive terms below by $(y+kh)/(y+(k+1)h)$. Under the stronger bound the initial minimum is unique. [Axler's divisor-ratio bound](https://doi.org/10.1017/S0004972717000624)
+
+For $T/(\ln T)^3\le t\le T$, both thresholds correspond to an age of $m+O(\ln\ln T)$, since each zero digit appends two binary zeros. Earlier frames are negligible for both leading counts. The frame count gives $AT/(Mm)$ as the leading term for either initial minima or unique initial minima. Within one run, once a frame hits the initial minimum and residue tests, continuing with zero gates maintains the hit. At late depths a nonzero frame ends it, since its new valuation is at most five. Each eligible zero run therefore supplies at most one consecutive hit segment, and the leading number of starts is $3AT/(Mm^2)$. A segment lasting at least $u\log_{64}T$ frames from its start requires a run of age at least $(1+u)m+O(\ln\ln T)$. The fraction among segment starts tends to $(1+u)^{-2}$. Sampling all hits instead counts the complete frame ends that remain beyond the raised threshold, giving $(1+u)^{-1}$. With independent uniform gates, a sufficiently late start is determined by the history through that frame. Each further hit requires a zero gate, giving the exact conditional length tail $64^{1-\ell}$ for integers $\ell\ge1$.
+
+The score peaks maximize $D(n)/(C\ln\ln n)$. One zero extension raises this ratio exactly when $2^{v_2(n)+1}<F(\ln n)$, where $F(y)=1+63\ln y/[64\ln(1+h/y)]$. The threshold is increasing, with consecutive-step ratio at most $(1+h/y)^2<64$ by log concavity. An endpoint with a predecessor is a peak exactly when $F(y)\le2^{v_2(n)+1}\le64F(y-h)$. Away from depths whose window $[F(th-h),F(th+\ln2)]$ contains a power of two, write $b_t=\lceil\log_2 F(th)\rceil$. The peaks then have exactly the six valuations $b_t-1\le v_2(q_t)\le b_t+4$. There are only $O(\ln T)$ exceptional depths or changes of this bin through $T$, since $F(th)=O(t\ln t)$ and a power of two belongs to at most two consecutive windows. Removing the $O(\ln T)$ substeps around each such depth affects at most $O((\ln T)^2)$ entrances or frames.
+
+In each remaining run, at age $k$ the valuation is $2k+e_s$ for $e_s\in\{0,1\}$. The six classes give exactly three consecutive ages, only one of which, $m_s$, ends a complete frame. This age is determined by the bin at entrance, and $m_s/m\to1$ uniformly over the late window. Fix $\lambda\ge1$. Hitting a peak and then reading at least $\lceil(\lambda-1)m_s\rceil$ more zeros is equivalent to $L_s\ge\lceil\lambda m_s\rceil$. The run count gives $3AT/(M\lambda^2m^2)$. At $M=\lambda=1$ this is $48T/[\pi^2(\log_2 T)^2]$. At $\lambda=2$ the ratio to that same count tends to $1/4$, the fraction of peaks followed by at least their current age in additional zeros. The full-measure conclusions transfer from planar area to each fixed input's conditional Born law.
+
+### Mean correction to the minimum frame {#klein64-robin-mean-frame}
+
+Loning gives the following derivation. For almost every direction, the odd part $b_t=\operatorname{odd}(q_t)$ satisfies $D(b_t)=O(\ln\ln t)$. To bound the contribution from large primes, mark each center cut, each first corner cut after a center, and each switch of retained corner. The column heights satisfy the triangle inequalities. After a center their largest ratio is at most two. After a switch the retained height is at least the old middle height, so the new ratio is at most three. From a marked prefix, waiting $j$ cuts without another mark has conditional probability $O(j^{-2})$ by the repeated-corner area formula. The gaps have uniformly bounded conditional means and conditional $3/2$ moments. Applying martingale convergence to the centered gaps divided by their indices, then Kronecker's lemma, gives a positive lower density of marks.
+
+Move each mark to the next frame boundary, passing at most two more cuts. This multiplies the height ratio by at most four, and at most three marks move to one boundary. At such a boundary the conditional probability of three consecutive center cuts has a uniform positive lower bound. The determinant grows by eight and each final column height is at most eight times the old maximum. The martingale strong law for the frame indicators shows that, almost surely, the first $r$ frames contain at least $c_0r$ all-center frames for all sufficiently large $r$, for some $c_0>0$.
+
+In the blueprint's own order, an all-center frame and a frame with two centers followed by the first corner have matrices
+$$
+B_0=\begin{pmatrix}2&3&3\\3&2&3\\3&3&2\end{pmatrix},
+\qquad
+B_1=\begin{pmatrix}1&2&3\\2&3&3\\1&3&2\end{pmatrix}.
+$$
+Both preserve the arithmetic offset. The determinants are $8,4$, and the ratio of corresponding entries lies in $[1/3,3]$. Multiplying on either side by nonnegative column matrices preserves the entrywise comparison, so switching one such frame changes the full word's planar area by a factor in $[1/54,54]$.
+
+Let $G_R$ be the event that each prefix of length $r\ge R$ contains at least $c_0r$ frames of either of these two kinds. The union of the $G_R$ has full measure. For odd $d$ with $64^R\le d<2\cdot64^t$, put $r=\lfloor\log_{64}d\rfloor$. Group the words of length $t$ by fixing the suffix after frame $r$ and all prefix digits except the choices between the two special frames. A group with $J$ free positions has distinct arithmetic prefixes in an interval of length $64^r$. Its suffix is fixed in arithmetic coordinates because changing a free frame preserves the offset. Since $d$ is odd, at most one member has $d\mid q_t$. On a group meeting $G_R$ there are at least $c_0r$ free positions. The combined area of the group is at least $(1+1/54)^J$ times the area of its divisible member, by summing over all flips. Consequently $\Pr_{\rm plane}(G_R\cap\{d\mid q_t\})\ll d^{-\alpha}$ for some $\alpha>0$. The event is empty when $d\ge2\cdot64^t$.
+
+Put $z=(\ln t)^2$ and $V_t=\sum_{p>z,\ p\mid q_t}1/p$. Expand the product of the factors $1+(e^{3\ln t/p}-1)\mathbf1_{p\mid q_t}$ for primes $p>z$. For each nonconstant term the product of its primes is an odd squarefree $d$. For large $t$ we have $e^{3\ln t/p}-1\le6\ln t/p$, so the divisibility estimate gives
+$$
+\mathbb E_{\rm plane}[\mathbf1_{G_R}e^{3(\ln t)V_t}]
+\ll \exp\!\left(O_\alpha((\ln t)z^{-\alpha})\right).
+$$
+Thus $\Pr_{\rm plane}(G_R\cap\{V_t>1\})\le t^{-3+o(1)}$. Borel–Cantelli and the union over $R$ bound the large-prime product almost surely. Mertens's product theorem gives $\prod_{p\le z}(1-1/p)^{-1}=O(\ln z)$, which yields the stated bound on $D(b_t)$.
+
+Now let $k_t$ be the first minimum frame. In the increment formula above the positive term is comparable to $1/t$ for $k=O(\ln t)$ and decreases more slowly than $64^{-k}$. Axler's bound $D(b_t)=O(\ln t)$ puts the first nonnegative increment within that range. Comparing the two terms gives
+$$
+k_t=\tfrac16[\log_2t-a+\log_2D(b_t)]_++O(1),\qquad a=v_2(q_t).
+$$
+If $\ell_t$ is the trailing age in zero digits, then $a=2\ell_t+O(1)$. Using the almost-sure upper bound for $D(b_t)$, the difference $\log_{64}t-k_t$ equals $\frac13\min(\ell_t,\log_4t)+O(1+\ln\ln\ln t)$.
+
+For a fixed horizon $N=3T$, cap the age at $m\sim\log_4T$. An eligible entrance at $s$ contributes $\min(j,m)$ for each $1\le j\le L_s$ with $s+j\equiv0\bmod3$. The conditional expectation is $H_s(\ln m/3+O(1))$. For $j\le m$ the tail formula gives $H_s/j+O(H_s/j^2)$, whose sum on one residue class gives the logarithm. The sum for $j>m$ is $O(H_s)$. The eligible entrance weights satisfy $N^{-1}\sum H_s\to A/M$ by the preceding strong law.
+
+Truncate $L_s$ at $B=\lceil N^{7/10}\rceil$. Per entrance the conditional expectation lost is $O(m/B)$ and the conditional second moment is $O(m^2\ln N)$. The truncated rewards, centered at their entrance times, are orthogonal martingale differences even when counting only entrances by $N$. Chebyshev and Borel–Cantelli give an almost-sure aggregate error $o(N)$ along each geometric subsequence. The chance that a run starting by $N$ exceeds $B$ is $O(N/B^2)$, also summable there. The run crossing the horizon contributes at most $mB=o(N)$ to the error. The initial zero run is almost surely finite. For nondecreasing caps $m\sim\log_4T$, cumulative observed rewards are monotone in the horizon. Taking a countable sequence of geometric ratios tending to one gives the asymptotic at every $T$.
+
+To recover $\log_4t$ in the reward, omit the first $T/(\ln T)^2$ frames at a total cost $O(T/\ln T)$ and bound the remaining caps between $\lfloor\log_4(T/(\ln T)^2)\rfloor$ and $\lceil\log_4T\rceil$. Both give the same main term $AT\ln\ln T/M$. Dividing by $3T$ converts ages in digits to the mean correction in frames, giving $A/(3M)=4/(3\pi^2M)$ as the coefficient of $\ln\ln T$. The almost-sure conclusions transfer to each fixed input's root-conditioned Born law.
+
+### Accuracy on one depth and throughout a window {#klein64-robin-residue-window}
+
+Loning gives the following derivation. Put $C=e^\gamma$, $D(n)=\sigma(n)/n$, $L_z=\operatorname{lcm}(1,\dots,\lfloor z\rfloor)$ and $g_z=\gcd(q_t,L_z)$. For the saturated odd-part truncation put $F_t(z)=2D(\operatorname{odd}q_t)-2D(\operatorname{odd}g_z)$. The ray estimate $\widehat m_t=C\ln(t\ln64)-2D(\operatorname{odd}g_z)$ satisfies $\widehat m_t-m_t=F_t(z)+O(\ln t/t)$ uniformly. Indeed, $C\ln(t\ln64)-2D(\operatorname{odd}q_t)$ is a lower bound on the whole ray, and appending $\lceil2\log_{64}(t+1)\rceil$ zero frames gives an upper bound within $O(\ln t/t)$ of it. The latter estimate uses $64^t\le q_t<2\cdot64^t$, $D(\operatorname{odd}q_t)=O(\ln t)$ and the geometric decay of the two-adic deficit.
+
+The odd-divisibility bound in the preceding proof gives $\Pr(G_R,\ d\mid q_t)\ll d^{-\alpha}$ for odd $d\ge64^R$, with an absolute $\alpha>0$ and $\bigcup_R G_R$ of full measure. Set $V=\sum_{p\mid q_t,\ p>z}1/p$ for prime $p$. The log of the omitted Euler factors is at most $2V+O(z^{-1/2})$. For the small-prime powers, each $p\le\sqrt z$ contributes $O(1/z)$, and for $\sqrt z<p\le z$ one can sum $O(p^{-2})$. If $s=(\alpha/2)z\ln z$, expansion over squarefree products and $e^{s/p}-1\le(s/p)z^{\alpha/2}$ give
+$$
+\mathbb E[\mathbf 1_{G_R}e^{sV}]
+\ll\exp(O(s z^{-\alpha/2})).
+$$
+For a prescribed $z=c\ln t$ and each $R$, the exponential bound and Borel–Cantelli give $V=O(z^{-\alpha/2}+\ln t/(z\ln z))$ eventually on $G_R$. Since $2D(\operatorname{odd}g_z)=O(\ln z)$ by the Mertens product, this bounds $\limsup F_t(c\ln t)$ by $K/c$ for an absolute $K$. Also $\mathbb E[\mathbf 1_{G_R}V]\ll z^{-\alpha}$. Along $t_j=\lceil\exp(2^j)\rceil$ the expectations of $\mathbf 1_{G_R}V\ln z$ are summable, so $F_{t_j}(c\ln t_j)\to0$ there. Taking rational $c>0$ and using monotonicity gives the bounds for all real $c>0$ on one full-measure set. It also gives $F_t(z_t)\to0$ whenever $z_t/\ln t\to\infty$.
+
+### Prime bands in short observation windows {#klein64-robin-short-window-band}
+
+Loning gives the following derivation. Mark central cuts, first corner cuts after a center, and changes of retained corner, as above. After a mark the column-height ratio is at most three. The conditional probability that the next gap $L$ exceeds an integer $v\ge1$ is at most $(3/(v+3))^2$ by the repeated-corner area formula. In particular its conditional mean is at most $1+9\int_3^\infty u^{-2}\,du=4$. Aligning marks to the next frame increases the height ratio to at most five and combines at most three marks.
+
+For nondecreasing $h$ with $\sum_t h(t)^{-2}<\infty$, take $N=2^j$, $H=\min(h(N),N)$, and $u=H/100$. Condensation gives $\sum_j N/H^2<\infty$ and hence $H/\sqrt N\to\infty$. Among the first $10N$ gaps the probability of one exceeding $u$ is $O(N/H^2)$. Truncated gaps $L\mathbf 1_{L\le u}$ have conditional mean at most four and second moment $O(\ln H)$. With $s=(\ln H)/(2u)$, the conditional exponential moment is at most $1+4s+O(s^2\sqrt H\ln H)$. For $m=\lfloor H/100\rfloor$ consecutive gaps, multiplying these bounds makes the probability of a truncated sum above $H/4$ at most $H^{-10}$ for large $H$. The exponent is at most $-10.5\ln H+o(1)$. Taking the union over the first $10N$ possible starts still gives a summable bound over $j$. Thus for all sufficiently late $N$ and every $T\in[N,2N]$, crossing the gap containing subdivision step $3T$ and then reading $m$ more gaps fits in the first half of the $H$-frame window. This supplies a number of aligned trial entrances proportional to $H$. The same argument applies with $h(T)=\lfloor T^\theta\rfloor$ for $1/2<\theta\le1$.
+
+Let $\lambda^3=\lambda^2+\lambda+1$, $\lambda>1$, and $\kappa=\ln64/(9\ln\lambda)$. Any prescribed tail of $r$ frames at an aligned entrance has conditional area $\gg\lambda^{-9r}$. For sorted heights $a\le b\le c$, every corner update is dominated by $(c,a+c,b+c)$, multiplying $a+\lambda b+\lambda^2c$ by at most $\lambda$. A center multiplies this sum by at most two and doubles the determinant. Dividing the sum by the cube root of the absolute determinant bounds its growth by $\lambda$ per cut since $2^{2/3}<\lambda$. The area formula $|\det|/(abc)$ and the bounded entrance ratio then give the stated lower bound.
+
+Fix $X=\ln T$, $Y=X/(\ln X)^2$ and a band parameter $\delta>0$. Use modulus $M=L_Y\prod_{c\ln(2T)<p\le(c+\delta)X}p$, where the product is over primes. The prime number theorem gives $\ln M=(\delta+o(1))\ln T$. Any block of $64^r$ consecutive possible extensions with $r=\lceil\log_{64} M\rceil$ contains a multiple of $M$. Its prescribed tail has conditional probability at least $T^{-\delta/\kappa+o(1)}$. Greedily spacing the entrances by $r$ frames gives order $H/r$ trials inside the window. To bound failure, run the first such number of trials without conditioning on their locations. Where the entrances are abundant, all of those trials fit. If $H\gg T^\theta$, for $\delta<\kappa\theta$ the probability of their all failing is bounded by $\exp(-T^{\theta-\delta/\kappa+o(1)})$, summable in integer $T$. For the arbitrary convergent-width case use $H\ge\sqrt N$ eventually and $\delta<\kappa/2$.
+
+At a successful depth the readout sees the odd part of $L_Y$, while every band prime lies beyond $c\ln t$ and divides $q_t$. The base divisor ratio $2D(\operatorname{odd}L_Y)$ is asymptotic to $C\ln X$, and the band multiplies it by at least $\prod_p(1+1/p)$. Partial summation gives $\sum_p1/p=(\ln(1+\delta/c)+o(1))/\ln X$ on this band. The missed divisor ratio is therefore at least $C\ln(1+\delta/c)-o(1)$. Letting $\delta$ approach $\kappa\theta$ gives the short-window lower bound, and $\theta=1$ gives the stated upper-limit lower bound. For the arbitrary convergent-width windows, letting $\delta$ approach $\kappa/2$ gives a strictly positive uniform lower bound on the limiting window maxima.
+
+### Windows with arbitrarily small error {#klein64-robin-residue-window-criterion}
+
+Loning gives the following derivation. Suppose instead $\sum_t h(t)^{-2}=\infty$. Put $a_t=h(t)^{-2}$, $A_t=\sum_{u\le t}a_u$, and $w_t=a_t/[(1+A_t)\ln(e+A_t)]$. The weights are nonincreasing and have divergent sum, with partial sums $O(\ln\ln(t+3))$ by integration in $A_t$. For fixed $c,\varepsilon>0$, the first-moment estimate for $V$ gives $\Pr(G_R,\ F_t(c\ln t)>\varepsilon)\ll(\ln\ln t)(\ln t)^{-\alpha}$. Partial summation using the bound on the weight sums makes the total $w_t$-weight of such bad frames finite almost surely on $G_R$. The union over $R$ has full measure.
+
+All-center frames occur with a positive lower density by the entrance argument above. Their successive indices $s_i$ obey $s_i=O(i)$, so they carry divergent total weight by monotonicity. Removing the bad frames leaves a divergent weight of entrances where $F_{s_i}(c\ln s_i)\le\varepsilon$. This is a test on the address already read. At each such frame, the conditional probability of $h(s_i)$ zero frames next is bounded below by a constant times $h(s_i)^{-2}\ge w_{s_i}$. By the next all-center frame this trial has been decided. Conditional Borel–Cantelli therefore gives infinitely many successful windows. Within one, the odd part is fixed and the cutoff increases, so $F_t(c\ln t)\le\varepsilon$ throughout. The uniform ray approximation gives the same conclusion up to $o(1)$ for the absolute error. Taking a countable sequence $\varepsilon\downarrow0$ proves the criterion. Rational values of $c$ and monotonicity in the cutoff give the criterion for all real $c>0$ on one full-measure set. The conclusions use planar area and transfer to every fixed root-conditioned Born law.

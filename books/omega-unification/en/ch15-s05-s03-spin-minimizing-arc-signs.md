@@ -215,6 +215,55 @@ $$
 
 Smaller even coordinate planes lie in one of these maximal planes. Principal-submatrix interlacing can only increase their two lowest covariance eigenvalues, so the maximal planes control the worst case. The rank condition $\operatorname{rank}(P_VP)\ge\dim V-1$ is both necessary and sufficient for noiseless uniform sign identification.
 
+## What two identical half steps preserve {#ou-spin-factor-halving}
+
+We excluded queries with no hidden sign. Their unique minimizing midpoint lets us ask a different question. When the operator travels halfway along its group arc, does it take the probe halfway along the shorter spherical arc?
+
+Consider a four-dimensional native gate. Here $A$ denotes the gate itself, and $\alpha,\beta$ are imaginary sign triples. At each of the 64 addresses the proposed `MODEL` halves both factor angles from $\pi/3$ to $\pi/6$, replacing $A$ by $M$,
+
+$$
+\begin{aligned}
+Aq&=\frac{(1+\alpha)q(1-\beta)}4,\\
+Mq&=\frac{(3+\alpha)q(3-\beta)}{12}.
+\end{aligned}
+$$
+
+**Manual argument `ARGUED`.** The gate $A$ fixes a two-plane and rotates its orthogonal complement by $2\pi/3$, so it has no eigenvalue $-1$. By the [classification of minimizing logarithms](#ou-spin-minimal-logarithms), $M$ is the unique group midpoint, and $M^2q=Aq$ preserves even the sign. Take $q=1$, $\alpha=i+j+k$ and $\beta=-i+j+k$. The first step gives $(5+3i+j-k)/6$, whereas the round midpoint is $(3+i+j-k)/\sqrt{12}$. The pair takes time $2\log(6/5)$ and the original step takes $\log2$.
+
+On every legal original edge, the probe's signed states differ halfway through the two paths' respective durations. Let $x$ be the squared length of the unit probe's projection onto the rotating plane. The original overlap is $c=1-3x/2$ and both legs have overlap $s=1-x/2$. The strict guard $0<c<1$ is equivalent to $0<x<2/3$. There $2s^2-1<c$ while $s^2>c$, so
+
+$$
+\begin{aligned}
+2\arccos s&>\arccos c,\\
+-2\log s&<-\log c.
+\end{aligned}
+$$
+
+The fixed component takes the path off the great circle. Multiplying overlaps makes the longer broken path take less time. The [comparison of three midpoints](appendix-a-native-factor-halving.md#ou-factor-half-midpoints) explains when these distinct states register at the same tip of the body. The [rational boundaries and clock](appendix-a-native-factor-halving.md#ou-factor-half-clock) also show that both half steps remain legal for $2/3\le x\le1$, where the original gate is forbidden.
+
+If we draw an address at each step using fresh randomness at the current state, the second draw can return by the inverse address. On the signed rational unit sphere the half steps enlarge finite orbits into countably infinite dense classes. The [total-degree criterion](appendix-a-native-factor-halving.md#ou-factor-half-degree) excludes stationary probability for constant weights, yet the [denominator construction](appendix-a-native-factor-halving.md#ou-factor-half-height) recovers the original per-point height law $\mu$ at a prescribed tilt.
+
+**Can we preserve the same height law whether we count instructions or measure elapsed time?** Draw one mark from the full zero law $p$, retaining signs and multiplicities. Fix a finite positive gain and use one overlap weight for all marks. At instruction epochs [no independent product is stationary](appendix-a-native-factor-halving.md#ou-factor-half-product). For every admissible zero preparation and gain, however, we can choose a weight for which [a correlated preparation preserves both marginals](appendix-a-native-factor-halving.md#ou-factor-half-margins) $\mu,p$.
+
+In [ordinary time](appendix-a-native-factor-halving.md#ou-factor-half-suspension) each legal half step displays its source $q$ throughout $[0,-\log s)$. Take any admissible weight and any stationary joint law with epoch marginals $\mu,p$. Weighting all paths together by duration necessarily changes the source marginal. Each source mass is multiplied by the mean duration $d(q)$ from that point and divided by the same global mean. Preserving $\mu$ would therefore require all the $d(q)$ to agree.
+
+At $1$ the shorter instructions all lead to points of height at least three. In stationarity each such point can receive at most $1/729$ of the mass $\mu(1)$, keeping the mean duration close to $\log2$. One step away at $q_*=(2+i+2j)/3$, even the longest instruction lasts only $\log(27/14)$. The [calculation over all addresses](appendix-a-native-factor-halving.md#ou-factor-half-global-clock) gives $d(q_*)\le\log(27/14)<d(1)$. The source marginal alone rules out preserving both.
+
+**What if the probe reports only the absolute ordinate of the zero?** Under the same global clock, for every such joint law at epochs, the probability of reading $|\gamma_\ell|\ge y/\kappa$ is strictly smaller than at epochs for every sufficiently high finite $y$. Here $\kappa$ is the fixed positive gain, and the threshold may depend on the common weight. [This mark reading](appendix-a-native-factor-halving.md#ou-factor-half-mark-clock) counts both signs and all multiplicities in the tail. The [proof](appendix-h-native-mark-tails.md#ou-mark-tail-law) compares the mean duration in the tail directly with the global mean, without observing the source.
+
+**How can we single out the epoch probability of one occurrence?** Suppose the reading distinguishes signs and multiplicity slots and also gives the full duration $r$ of the current instruction. Choose one slot in advance. Set $I=1$ if we see that slot and $I=0$ otherwise. With expectations taken in ordinary time, $\mathbb E(I/r)/\mathbb E(1/r)$ [recovers the slot's epoch probability exactly](appendix-h-native-mark-tails.md#ou-mark-duration-recovery). Take one reading from each of $N\ge1$ independent copies of the same stationary suspension. Replacing the two expectations by sample means gives [mean squared error](appendix-h-native-mark-tails.md#ou-mark-duration-risk) at most $45(\log 2)/N$. Repeated readings along one path still give only one mark.
+
+**What if we can tell only which bin contains the duration?** Fix $0<\epsilon\le\log 2$ in advance. Read only the occurrence $\ell$ and the full duration rounded up to $u=\epsilon\lceil r/\epsilon\rceil$. Write $p_*$ for the epoch probability of the same prespecified slot. Since that slot alone is an event, the [population error](appendix-h-native-mark-tails.md#ou-mark-rounded-loss) with weights $1/u$ satisfies
+
+$$
+\left|\frac{\mathbb E(I/u)}{\mathbb E(1/u)}-p_*\right|
+<\frac{45\epsilon}{4+45\epsilon}.
+$$
+
+Take one reading from each independent copy of the same stationary suspension. Dividing $\sum_i I_i/u_i$ by $\sum_i 1/u_i$ gives [mean squared error](appendix-h-native-mark-tails.md#ou-mark-rounded-risk) at most $45(\log 2)/N+4(45\epsilon/(4+45\epsilon))^2$. With just one bin this is the ordinary-time hit frequency. To approach the probability under sampling by count, let the bin width tend to zero and the number of copies to infinity [at any relative rates](appendix-h-native-mark-tails.md#ou-mark-rounded-limits).
+
+Returning to probe calibration, in three dimensions we can read the midpoint directly through the Hopf map.
+
 ## Spin(3), Hopf midpoints, and the TFT boundary {#ou-spin-hopf-tft}
 
 For $n=3$, a maximal negative plane has dimension two, so $m=1$ and one unit probe is enough. The equal-row construction is the single column $(1,1,1)/\sqrt3$, and both exact half-gaps are $\sqrt{2/3}$. If $R_t$ is the rotation through angle $2t$ under quaternion conjugation, its constant-speed half-arclength midpoint sends the calibrated vector to the same Hopf midpoint vector used in [the preceding midpoint analysis](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-budgets). The ordered-target count is the one in [the preceding ordered-sign section](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-targets). The factor of two between the $\mathrm{SO}(3)$ angle and the unit-round $\mathrm{Spin}(3)$ length changes lengths only; it does not change the midpoint vector or the threshold.

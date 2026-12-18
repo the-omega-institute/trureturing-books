@@ -1,0 +1,255 @@
+# RH Spectral Readouts from Native Gate Timing
+
+## Timing the first native gate transition
+
+`ARGUED` Use the original six waist sectors of angular width $\beta=\pi/3$, traversed in the repeating order $(1,910,462,1,910,462)$. Draw the ordinate $\Gamma$ and an independent uniform starting phase on each run. At fixed coordinate speed cap $B>0$, retain the same ordinate throughout the run and use angular speed $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$. Register the first transition of the native gate address after coordinate time zero and call its time $T$. The observation requires a recorded transition. Equality of addresses at two widely separated times can occur after several transitions around the circle.
+
+Let $W=\beta/\Omega$ be the duration of one full sector. Conditional on $W=w$, the angular distance to the first transition is uniform in $[0,\beta]$, so $T$ is uniform in $[0,w]$. Write $Q$ for the law of $W$ and put $a=\beta/B$. The ordinate lower bound $\Gamma>10$ in the classical application lets us take $b=\beta/\Omega(10)$, so $Q$ is supported in $(a,b]$. The same bound applies to positive reweightings on the actual ordinate support. [Ordinate bound](https://github.com/the-omega-institute/trureturing/blob/d5dc3ef2a26a8fe862f21dfddf2cef136575ad0e/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L796)
+
+The observed survival curve is
+$$
+S(t)=\Pr(T>t)=\int(1-t/w)_+\,dQ(w),\qquad t\ge0.
+$$
+In distributions on $(0,\infty)$, $S''(dw)=dQ(w)/w$. This follows by differentiating the piecewise linear function $(1-t/w)_+$ twice and integrating against $Q$. Extend $S$ by zero beyond $b$ when reconstructing an atom at $b$. Thus one exact survival curve on $[0,b]$ determines $Q$, and the relation $\Gamma=\beta/\sqrt{W^2-a^2}$ recovers the full proper-time spectral law. The reconstruction uses actual changes of the native address and their coordinate timestamps. It applies to the original proper-time spectral laws that agree on a finite window of Gram data.
+
+### Recovery with a uniform survival error
+
+::: {.theorem #thm-ou-first-transition-stability title="Sector-time law stability from first-transition survival" lean="D5/S3/Analytic/Interpolation/FirstTransitionStability.tail_area_le"}
+Let $Q_1,Q_2$ be laws of the sector time on the same interval $[a,b]$, where $0<a\le b$. Write $T_i(t)=Q_i((t,\infty))$. If the survival curves satisfy $\sup_{t\in[a,b]}|S_1(t)-S_2(t)|\le\epsilon$, then
+$$
+\int_a^b|T_1(t)-T_2(t)|\,dt
+\le (b-a)\epsilon+b\sqrt{\frac{2(b-a)\epsilon}{a}}.
+$$
+:::
+
+The left side is the one-dimensional $1$-Wasserstein distance between the sector-time laws. [Vallender](https://doi.org/10.1137/1118101)
+
+Set $d\nu(w)=w^{-1}\,d(Q_1-Q_2)(w)$ and $H(t)=\nu((t,\infty))$. Integrating the product of two upper-tail indicators in $t$ gives the kernel $\min(w,w')$. Since $\int w\,d\nu(w)=0$, the identity $\min(w,w')=w'-(w'-w)_+$ gives
+$$
+\int_0^b H(t)^2\,dt=-\int_a^b (S_1-S_2)(w)\,d\nu(w)\le 2\epsilon/a.
+$$
+The strict upper-tail difference is $S_1(t)-S_2(t)+tH(t)$. Integrating this bound and applying Cauchy–Schwarz yields the claimed error estimate.
+
+The exponent $1/2$ is sharp for arbitrary compactly supported sector-time laws. Fix $a<a'<b'\le b$, a positive integer $N$, and $h=(b'-a')/(2N)$. For each cell beginning at $x_i=a'+2ih$, use the weighted signed atoms $c(\delta_{x_i}-2\delta_{x_i+h}+\delta_{x_i+2h})$, with $c=1/[N(a'+b')]$. Multiplying each atom by its location gives a difference of two probability laws. Their survival difference vanishes outside the cells and forms a triangle of height $ch$ on each cell. Their strict tail difference is $-cx_i$ on the first half of the cell and $c(x_i+2h)$ on the second. Thus the survival error is $ch$ and the tail area is $h$. All these sector times correspond to finite proper-time ordinates. The section on actual zero support below gives the sharp rate for this carrier.
+
+Transferring the area bound to the law of the proper-time ordinate requires control near $a$, where $w\mapsto \beta/\sqrt{w^2-a^2}$ is singular. The finite synchronization coefficient has the separate instability described below.
+
+### Proper-time stability under a negative moment bound
+
+::: {.theorem #thm-ou-proper-time-negative-moment title="Error bound for proper-time spectral recovery from first-transition survival" lean="D5/S3/Analytic/Interpolation/ProperTimeMomentStability.proper_time_tail_distance_le"}
+Let $0<a<b$, $\beta>0$, and $1/2<p<2$. Suppose the two sector-time laws $Q_i$ are supported on $(a,b]$ and satisfy $\int(w-a)^{-p}\,dQ_i(w)\le M$. If $\sup_{[a,b]}|S_1-S_2|\le\epsilon$ with $\epsilon\ge0$, then for $\gamma(w)=\beta/\sqrt{w^2-a^2}$ there is a nonnegative constant $C$ depending only on $a,b,\beta,p,M$ such that
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\epsilon^{(p-1/2)/(p+1)}.
+$$
+:::
+
+For errors at least one, the moment bound alone gives a uniform bound on the weighted tail integral. At zero error, the recovered laws agree. Both pushforwards have finite first moments since $\gamma(a+x)\le\beta(2a)^{-1/2}(b-a)^{p-1/2}x^{-p}$. The one-dimensional Wasserstein formula and monotone change of variables identify the left side with $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$. The non-strict tails obtained directly from the decreasing change of variables differ from the strict tails at only countably many atoms. [Vallender](https://doi.org/10.1137/1118101) · [Peyré and Cuturi, Eq. (2.37)](https://arxiv.org/abs/1803.00567v4)
+
+Write $D=S_1-S_2$, $d\nu=d(Q_1-Q_2)/w$, and $H(t)=\nu((t,b])$. The two inverse-weighted measures have first moment $1$, so $D(a)=-a\nu((a,b])$. On $a\le l\le r\le b$, the truncated minimum kernel gives
+$$
+ \int_l^r H(t)^2\,dt=D(l)H(l)-D(r)H(r)-\int_{(l,r]}D\,d\nu .
+$$
+The interval $(l,r]$ includes an atom at the right endpoint. The moment bound gives $Q_i((a,a+x])\le Mx^p$, so the right side is at most $\epsilon(2\epsilon/a+6M(r-a)^p/a)$.
+
+Set $x=w-a$. Since $|\gamma'(a+x)|\le[\beta b/(2a)^{3/2}]x^{-3/2}$, integrating the moment bound for the tail difference over $x\le\delta$ gives a contribution bounded by a constant times $\delta^{p-1/2}$. Cover the rest with shells $h\le x\le\min(2h,b-a)$ for $h=2^j\delta$. The identity $T_1-T_2=D+tH$ and Cauchy–Schwarz bound each shell contribution by a constant times
+$$
+ \epsilon h^{-1/2}+\epsilon h^{-1}+\sqrt{\epsilon}\,h^{p/2-1}.
+$$
+All three shell sums are geometric when $p<2$. Taking $\delta=\min(b-a,\epsilon^{1/(p+1)})$ gives the exponent in the theorem.
+
+For $M>(b-a)^{-p}$, the exponent is sharp over arbitrary sector-time laws. Fix $0<k<M-(b-a)^{-p}$. For sufficiently small $x>0$, let the two laws share mass $1-kx^p$ at $b$ and put the remaining mass $kx^p$ at $a+x$ and $a+2x$, respectively. Both negative moments are at most $(b-a)^{-p}+k$. The exact survival error is $kx^{p+1}/(a+2x)$ at $a+x$. Their pushed-forward distance is $kx^p[\gamma(a+x)-\gamma(a+2x)]$, of order $x^{p-1/2}$. Taking $x=(a\epsilon/k)^{1/(p+1)}$ gives the matching lower bound. This lower bound has a written proof. The section below proves sharpness on the actual zero support.
+
+### Critical recovery under an inverse second moment
+
+::: {.theorem #thm-ou-proper-time-critical-moment title="Logarithmic recovery bound for the proper-time spectrum" lean="D5/S3/Analytic/Interpolation/ProperTimeCriticalStability.proper_time_critical_tail_distance_le"}
+Let $0<a<b$, $\beta>0$, and let each law $Q_i$ on $(a,b]$ satisfy $\int(w-a)^{-2}\,dQ_i(w)\le M$. If $\sup_{[a,b]}|S_1-S_2|\le\epsilon$ with $0<\epsilon\le1$, the proper-time weighted tail difference is integrable and
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\sqrt{\epsilon}\bigl(1+\sqrt{\log(1/\epsilon)}\bigr),
+$$
+where $C$ depends only on $a,b,\beta,M$.
+:::
+
+Put $L=b-a$ and $dV=(dQ_1+dQ_2)/w$. The same local energy identity bounds $E(r)=\int_\delta^r H(a+x)^2\,dx$ by $2\epsilon^2/a+3\epsilon V((a,a+r])$. Integrating over the triangle $\delta\le x\le r\le L$ gives
+$$
+ \int_\delta^L x^{-2}H(a+x)^2\,dx=L^{-2}E(L)+\int_\delta^L2r^{-3}E(r)\,dr.
+$$
+For each atom or mass element at $w$, its cumulative mass term contributes the weight $\max(\delta,w-a)^{-2}$. Thus the weighted energy is at most $2\epsilon^2/(a\delta^2)+6M\epsilon/a$. On the outer interval, Cauchy–Schwarz bounds $\int_\delta^L x^{-3/2}|H(a+x)|\,dx$ by the square root of this energy times $\sqrt{\log(L/\delta)}$. The $D$ term in $T_1-T_2=D+tH$ contributes at most a constant times $\epsilon\delta^{-1/2}$, and the moment bound gives a contribution of order at most $\delta^{3/2}$ below the cutoff. Use $\delta=L\epsilon^{1/3}$. The finite first moments and the one-dimensional Wasserstein formula identify the weighted integral with $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$.
+
+For $M>L^{-2}$ the rate $\sqrt{\epsilon\log(1/\epsilon)}$ is sharp as $\epsilon\downarrow 0$ over arbitrary sector-time laws. Let $J=\lfloor\log_2(1/\epsilon)/8\rfloor$ and $h_j=L2^{-j-2}$ for $1\le j\le J$. Choose a fixed $k>0$ with $k<M-L^{-2}$ and $k\sum_{j\ge1}h_j^2<1$. Give each law mass $m_j=k h_j^2/J$ in shell $[a+h_j,a+2h_j]$, sharing their remaining mass at $b$. Divide shell $j$ into $n_j=\lceil\sqrt{m_jh_j/(4a\epsilon)}\rceil$ cells of length $2s_j=h_j/n_j$. For a cell starting at $u$, use the inverse-weighted signed difference
+$$
+ c_j(\delta_u-2\delta_{u+s_j}+\delta_{u+2s_j}),\qquad
+ c_j=\frac{m_j}{n_j(2a+3h_j)}.
+$$
+Multiplying the atoms by their locations produces the shell components of the two probability laws. Each has mass $m_j$, and each shell uses at most $k/J$ of the negative moment budget. Every cell has zero total inverse-weighted mass and first moment, so its survival difference is a triangle supported on the cell with height $c_js_j\le\epsilon$. The interiors of all cells are disjoint. The ordinary signed tail differences on the two halves are $-c_ju$ and $c_j(u+2s_j)$, so the unsigned tail area in shell $j$ is $m_js_j$.
+
+On that shell $|\gamma'|\ge c_*h_j^{-3/2}$ for a fixed $c_*>0$. Since $h_J\ge (L/4)\epsilon^{1/8}$, the smallest value of $m_jh_j/(4a\epsilon)$ tends to infinity, and $n_j\le 2\sqrt{m_jh_j/(4a\epsilon)}$ for sufficiently small $\epsilon$. Each shell therefore contributes at least a constant times $\sqrt{k\epsilon/J}$ to the weighted integral. Summing gives a constant times $\sqrt{\epsilon J}$. This construction proves the lower bound in writing. The section below proves the same rate on the actual zero support.
+
+### Sharp rates on the actual zero support {#ou-rh-proper-time-fixed-support}
+
+Fix $B,\beta>0$ and $a=\beta/B$. Let the allowed sector times in $(a,b]$ be the images $w(\gamma)=a\sqrt{1+B^2/\gamma^2}$ of the actual positive zero ordinates. Fix an allowed time $b_*$ and an inverse-moment budget $M>(b_*-a)^{-p}$. For $1/2<p<2$ the sharp rate remains $\epsilon^{(p-1/2)/(p+1)}$, and for $p=2$ it remains $\sqrt{\epsilon\log(1/\epsilon)}$. The earlier upper bounds apply directly. The lower bounds below allow arbitrary probability weights subject to the budget, including weights that are positive at every allowed ordinate.
+
+The Lean short-window count gives an actual point in every $(G,G+K\log G]$ for all large $G$, with $K$ independent of $G$. The frozen critical-line theorem puts each counted strip zero on the critical line, so its positive height belongs to the carrier used here. At a target sector offset comparable to $h$, the inverse ordinate is comparable to $h^{-1/2}$ and $|w'(\gamma)|$ is bounded by a constant times $h^{3/2}$. Thus an actual point can be placed within $O(h^{3/2}\log(1/h))$ of the interior targets used below. [Short-window count](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.short_window_count_lower) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For $1/2<p<2$, take actual ordinates in $[G,2G]$ and $[4G,8G]$ and put mass $m=kG^{-2p}$ at one or the other, sharing $1-m$ at $b_*$. Their sector offsets are both comparable to $G^{-2}$. A sufficiently small fixed $k>0$ fits the two moment budgets. The survival discrepancy is at most a constant times $mG^{-2}$, while the spectral distance is at least $2Gm$. Taking $G$ proportional to $\epsilon^{-1/(2p+2)}$ yields the stated exponent.
+
+At $p=2$, take the dyadic shell widths $h\in[\epsilon^{7/24},\epsilon^{13/48}]$. Their number $J$ is of order $\log(1/\epsilon)$. Put mass $m_h=kh^2/J$ in each shell $[a+h,a+2h]$ and divide it into $n_h=\lceil\sqrt{m_hh/(a\epsilon)}\rceil$ cells of length $d=h/n_h$. The minimum ceiling argument before taking the square root grows at least as fast as a positive constant times $\epsilon^{-1/8}/J$. The ratio of the support mesh to $d$ is bounded by a constant times $h^2\log(1/h)/\sqrt{J\epsilon}$, which tends uniformly to zero. Choose three actual points within $d/16$ of the first quarter point, midpoint and third quarter point of each cell. The two half lengths are at least $d/8$ and the whole triple fits within length $d$.
+
+Apply the finite triple theorem with mass $m_h/n_h$ per triple, moment cost $h^{-2}$ in each shell and the proper-time Jacobian as the weight. The total shell mass is at most $k\epsilon^{13/24}<1$ for small $\epsilon$. The Jacobian is integrable on each cell, whose closure lies above $a$. The theorem constructs two laws on the prescribed carrier. Their moment charges are at most $(b_*-a)^{-2}+k$. The cell survival bound is at most $m_hh/(an_h^2)\le\epsilon$. The Jacobian is bounded below by a positive constant times $h^{-3/2}$ on the shell. The theorem's area lower bound therefore gives a shell contribution at least a constant times $m_hh^{-1/2}/n_h$, which is bounded below by a positive constant times $\sqrt{k\epsilon/J}$. Summing over the shells proves the critical rate. The choice of actual points and the asymptotic estimates are the written application of the finite Lean bound. [Finite triple theorem](lean:D5/S3/Analytic/Interpolation/SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples)
+
+To put positive mass at every allowed point, mix the two laws with the same fixed small fraction of a reference law that gives mass proportional to $2^{-j}(w_j-a)^p$ at the $j$-th distinct time $w_j$. This reference law has finite inverse moment. Choose $k$ with uniform slack before mixing. Both the survival difference and the one-dimensional Wasserstein distance are scaled by the unmixed fraction. If one imposes a positive uniform lower bound on the ratios to the original corrected spectral weights, the inverse $p$-moment diverges for $p\ge 1/2$ by the [dyadic estimate below](#ou-rh-relative-sector-time-recovery).
+
+### Sector-time recovery on the actual zero support {#ou-rh-actual-sector-time-recovery}
+
+Fix $B,\beta>0$ and $a<b$ as above, and allow sector times in $(a,b]$ given by the images $w(\gamma)$ of the actual positive zero ordinates. With uniform survival error at most $\epsilon$, the worst one-dimensional Wasserstein distance in sector time is of order $\epsilon^{3/4}\sqrt{\log(1/\epsilon)}$ as $\epsilon\downarrow0$. The probability weights can vary freely, including when each allowed time must receive positive mass.
+
+Use the cut $c=w(G)$ and insert all distinct allowed times in $(c,b)$ as knots. Both laws give zero mass to the interior of each of the resulting $N$ intervals. The Lean bound on the integral of the absolute difference of the strict upper tails is
+$$
+(c-a)\epsilon+c\sqrt{(c-a)(2\epsilon/a)}+2Nb\epsilon.
+$$
+Local energy controls the inverse-weighted tails below $c$. In each gap $[l,r)$ above $c$, the survival difference is affine and the ordinary-tail difference is constant. The survival endpoint values bound the absolute ordinary-tail integral there by $(l+r)\epsilon$. Cumulative zero counting gives $N=O(G\log G)$, and the sector-time formula gives $c-a=O(G^{-2})$. Taking $G$ proportional to $\epsilon^{-1/4}/\sqrt{\log(1/\epsilon)}$ gives the upper order. [Finite gap bound](lean:D5/S3/Analytic/Interpolation/SectorTimeGapPartition.tail_area_le_of_gap_partition) · [Cumulative count error](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error)
+
+Put $T=2G$ and $L=\log T$. The frozen $\texttt{riemannHypothesis}$ places the counted zeros on the critical line, so their heights belong to the carrier. In the normalization of Montgomery's pair-correlation theorem, the sum over ordered pairs is divided by $(T/(2\pi))\log T$. The integral of $F(\alpha)$ against $(1-|\alpha|)_+$ is bounded uniformly, including the contribution of $T^{-2|\alpha|}\log T$. For each ordered pair the test yields the nonnegative factor $[\sin(L(\gamma-\gamma')/2)/(L(\gamma-\gamma')/2)]^2$ times the Lorentz weight. Both factors are bounded below by positive constants on $|\gamma-\gamma'|\le1/L$. Hence there are $O(GL)$ such ordered pairs with $0<\gamma,\gamma'\le T$, counted with multiplicity and including coincident heights. [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Pair correlation and its normalization](https://arxiv.org/html/2306.04799v1#Thmtheorem1)
+
+Partition $(G,2G]$ into bins of length $1/L$ and let $n_i$ count the zeros in each bin. The pair bound gives $\sum_i n_i^2=O(GL)$, and the total count is $\Theta(GL)$. Cauchy–Schwarz gives $\Omega(GL)$ occupied bins. Keep the more numerous parity of occupied bins and one height from each. The retained heights are spaced at least $1/L$ apart. Group consecutive bins into blocks of $K$ bins with $K$ sufficiently large and fixed. If a block has no triple whose two gaps are each at least one quarter of its span, all its points lie within one quarter of the diameter of an extreme point. Recursing in the two end intervals and using the minimum spacing gives at most $4\sqrt K$ points per such block. Consequently $\Omega(GL)$ blocks each contain a triple with the required spacing.
+
+On $[G,2G]$ the magnitude of $w'$ is of order $G^{-3}$ and its maximum-to-minimum ratio on each block tends uniformly to one. The images of the triples have spans $d_i$ of order $G^{-3}/L$ and both gaps at least $d_i/8$. The half-open intervals from the first to the last point are pairwise disjoint. Assign mass $1/N$ to each of the $N$ triples and apply the finite triple theorem with zero moment function and unit weight. The survival error is at most a constant times $G^{-4}L^{-2}$ and the ordinary tail integral is at least a constant times $G^{-3}/L$. Setting the first expression to $\epsilon$ gives the matching order. The selection of actual points and the asymptotic estimates are written mathematics. A common mixture with a law positive at every allowed point gives both laws positive masses throughout and scales both discrepancies by the same factor. [Finite triple theorem](lean:D5/S3/Analytic/Interpolation/SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples)
+
+### Sector-time recovery with fixed spectral weight ratios {#ou-rh-relative-sector-time-recovery}
+
+Fix $B,\beta>0$, let $a=\beta/B$, and let $w(\gamma)=a\sqrt{1+B^2/\gamma^2}$. Let $Q_0$ be the normalized corrected spectrum on sector times. Its weight per positive ordinate occurrence is $2/[M(\gamma^2+1/4)]$, and weights at the same ordinate are added. Fix $0<q_-<1<q_+$ and vary the laws subject to $q_-Q_0\le Q_j\le q_+Q_0$. Under a uniform survival discrepancy at most $\epsilon$, the supremum of the ordinary sector-time Wasserstein distance $W_1$ has order $\epsilon^{4/5}(\log(1/\epsilon))^{4/5}$ as $\epsilon\downarrow0$.
+
+Set $c=w(G)$. The corrected reference mass at or below $c$ is $O(\log G/G)$. Indeed, on a dyadic ordinate band starting at $2^jG$ each occurrence has mass $O((2^jG)^{-2})$, and its count is $O(2^jG\log(2^jG))$. Summing gives the claim, including the threshold atom when present. The two inverse-weighted laws have combined mass $H=O(\log G/G)$ at or below $c$, using the common upper weight ratio and $1/x\le1/a$. Their first moments are both one. The survival discrepancy at $a$ bounds the absolute difference of their total masses by $\epsilon/a$. At a threshold $t\in[a,c]$, subtracting the mass at or below $t$ gives an inverse-weighted tail discrepancy at most $\epsilon/a+H$. The two boundary terms in the local energy inequality therefore cost at most $2\epsilon/a+2H$ and the two local mass terms at most $H$. Cauchy–Schwarz and the ordinary-tail decomposition bound the contribution below the cut by $(c-a)\epsilon+c\sqrt{(c-a)\epsilon(2\epsilon/a+3H)}$. [Centered mass](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.centered_mass_bound) · [Local energy](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.local_energy_le)
+
+Above the cut the ordinary-tail charge is at most $2Nb\epsilon$ with $N=O(G\log G)$ gaps, as in the preceding section. Since $c-a=O(G^{-2})$, choosing $G$ proportional to $\epsilon^{-1/5}(\log(1/\epsilon))^{-1/5}$ balances the contribution $O(\sqrt\epsilon G^{-3/2}\sqrt{\log G})$ below the cut with $O(\epsilon G\log G)$ above it.
+
+For the lower bound use the preceding section’s selection of separated triples from Montgomery’s close-pair bound. It selects distinct ordinates in disjoint blocks in $(G,2G]$. The frozen $\texttt{riemannHypothesis}$ places the counted strip zeros on the critical line, so their heights belong to the carrier. There are $\Theta(G\log G)$ triples with spans $d_i\asymp G^{-3}/\log G$ and each adjacent gap at least $d_i/8$. Fix $0<\eta<\min(1-q_-,q_+-1)$ and use mass $m_i=kG^{-2}$ per triple with a fixed $k>0$. Each selected atom of $Q_0$ has mass at least $c_0 G^{-2}$ for a constant $c_0>0$. The summed endpoint and middle-point measures $P+N$ assign at most $m_i$ to each selected atom because the endpoint coefficients are probabilities. Thus $P+N\le\eta Q_0$ when $k\le\eta c_0$. With the weight and its lower bound both set to one, the relative triple theorem constructs laws by adding $2P$ and $2N$ to the common residual $Q_0-(P+N)$. Their survival discrepancy is $O(G^{-5}/\log G)$, and the ordinary tail integral is bounded below by a constant times $\sum_i m_i d_i\asymp G^{-4}$. Setting the survival upper expression equal to $\epsilon$ yields the matching order. [Relative triple theorem](lean:D5/S3/Analytic/Interpolation/RelativeTripleRecovery.exists_relative_recovery_pair_of_separated_triples)
+
+The finite perturbation is verified in Lean. The atomic selection, upper estimate and asymptotic optimization are written derivations. For every law satisfying the lower comparison, the inverse moment $\mathbb E[(W-a)^{-p}]$ diverges for $p\ge 1/2$. On the dyadic ordinate band $(G,2G]$, the weight per occurrence is bounded below by a constant times $G^{-2}$, the integrand has order $G^{2p}$, and there are $\Theta(G\log G)$ occurrences. This band alone contributes $\Omega(G^{2p-1}\log G)$.
+
+### Recovery of a fractional power of the ordinate {#ou-rh-fractional-ordinate-recovery}
+
+Continue to fix $B,\beta>0$ and $0<q_-<1<q_+$. For laws $q_-Q_0\le Q_j\le q_+Q_0$, let $P_j$ be the ordinate laws obtained by the inverse $\gamma(w)=\beta/\sqrt{w^2-a^2}$, with $a=\beta/B$. Fix $0<r<1$. At uniform survival discrepancy at most $\epsilon$, the supremum of the $W_1$ distance between the laws of $\gamma^r$ is of order $\epsilon^{(1-r)/3}(\log(1/\epsilon))^{(2+r)/3}$ as $\epsilon\downarrow0$. At $r=1$, every positive survival tolerance allows a pair whose absolute ordinate-tail difference has infinite integral.
+
+Let $P_0$ be the reference ordinate law, and write $D(u)=P_1((u,\infty))-P_2((u,\infty))$. For fixed $0<c<d$, the cumulative zero count gives $\Theta(G\log G)$ occurrences in $(cG,dG]$. The frozen $\texttt{riemannHypothesis}$ puts the counted strip zeros on the critical line. Each occurrence has reference mass of order $G^{-2}$ there, so the mass in $(cG,dG]$ is of order $\log G/G$. The tail mass $P_0((G,\infty))$ has that same order by a dyadic sum and the first band lower bound. The fixed upper weight ratio gives finite moments of order $r<1$. The one-dimensional transport formula gives $W_1=\int_0^\infty r u^{r-1}|D(u)|\,du$. The reference comparison bounds the contribution from $u>G$ by $O(G^{r-1}\log G)$. [Ordinate lower bound](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten) · [Cumulative count](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Transport formula, Eq. (2.37)](https://arxiv.org/pdf/1803.00567v4#page=36)
+
+Set $z=1/a-1/w$ and let $\mu_j$ be the laws in this coordinate. For $s=1/a-1/t$ and $t\ge a$, the difference $L(s)$ of their stop-loss transforms $\int(z-s)_+\,d\mu_j(z)$ equals $(S_1(t)-S_2(t))/t$, so $|L|\le\epsilon/a$. On the interval between the images of $G$ and $2G$, the strict tail difference $H$ in $z$ agrees in absolute value with $D$ except at atoms, since the map from ordinate to $z$ decreases. Both endpoint readings of $|H|$ and the combined local mass are $O(\log G/G)$. For the endpoints, use equality of total mass to bound the tail difference by the difference of the complementary high-ordinate masses, including a possible endpoint atom. The bound follows from $P_0([G,\infty))\le P_0((G/2,\infty))$. Local energy then bounds the squared-tail integral by $O(\epsilon\log G/G)$. Here $z(u)=a^{-1}[1-(1+B^2/u^2)^{-1/2}]$, whose derivative has magnitude $B^2/[a u^3(1+B^2/u^2)^{3/2}]$. Thus the interval has length $O(G^{-2})$ in $z$ and $|d(u^r)/dz|=O(G^{r+2})$ there. Cauchy–Schwarz gives a weighted tail contribution $O(\sqrt\epsilon G^{r+1/2}\sqrt{\log G})$. All actual ordinates exceed $10$, so $D(u)=0$ for $u\le10$. The bounded range above $10$ contributes $O(\sqrt\epsilon)$ by the same local energy inequality on a fixed interval away from $z=0$. The dyadic sum up to $G$ has the order of its largest-scale bound. The near and far contributions balance at $G$ of order $(\log(1/\epsilon)/\epsilon)^{1/3}$. [Local energy](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.local_energy_le)
+
+For the lower bound, transfer mass from the normalized reference restriction in $(4G,8G]$ to the normalized restriction in $(G,2G]$. These are the left and right bands in sector time. Take $\eta=\min(1-q_-,q_+-1)$ and $m=\theta\min(P_0((G,2G]),P_0((4G,8G]))$ with fixed $0<\theta\le\eta$. Each scaled restriction is bounded by $\eta Q_0$. The finite theorem gives the perturbed probability by subtracting the scaled left restriction and adding the scaled right restriction. Its survival increase is between zero and $m[w(G)-w(8G)]/w(G)=O(\log G/G^3)$. Throughout the ordinate gap $[2G,4G)$ the removed band lies strictly above the threshold and the added band lies at or below it. The absolute tail difference equals $m$. Its contribution to the weighted integral on that gap is $m[(4G)^r-(2G)^r]$, of order $G^{r-1}\log G$. A sufficiently large constant in the cutoff above makes the survival discrepancy at most $\epsilon$ and yields the matching order. [Finite band transfer](lean:D5/S3/Analytic/Interpolation/RelativeBandRecovery.exists_relative_recovery_law_of_separated_bands)
+
+At $r=1$ the positive lower reference ratio forces each ordinate law to have infinite first moment. Replace $(4G,8G]$ by $(4G,\infty)$ in the same transfer and use $a$ as the left endpoint in sector time. The sector span remains $O(G^{-2})$, so the survival tolerance can be made arbitrarily small. Above $4G$ the absolute tail difference is $m/P_0((4G,\infty))$ times the reference tail, whose integral diverges. At zero survival error exact Williamson inversion determines the original law. Lean verifies the finite transfer, its survival ceiling, and the exact gap discrepancy. The ordinate estimates, change of variables and moment conclusions are written derivations. [Exact inversion, Proposition 3.1(ii)](https://arxiv.org/pdf/0908.3750#page=10)
+
+### Recovery of logarithmically damped ordinates {#ou-rh-log-ordinate-recovery}
+
+Keep the same reference law and fixed two-sided weight ratios. For fixed $s>0$, set $F_s(u)=u/(\log u)^s$ for $u\ge \exp(s+1)$ and choose a nonnegative, strictly increasing Lipschitz extension below that cutoff. For $s>2$ the worst $W_1$ error between the $F_s$ readout laws is of order $(\log(1/\epsilon))^{2-s}$ as the survival tolerance $\epsilon$ decreases to zero. For $0<s\le 2$ each admissible readout has infinite first moment, and at every positive tolerance some admissible pair has both infinite integrated absolute readout-tail discrepancy and infinite extended $W_1$. Zero survival error determines the law by the exact inversion above.
+
+Let $\nu$ count positive ordinates with analytic multiplicity. For $0\le x\le y$, its mass on $(x,y]$ is the zero count $N(x,y)$. The reference law $P_0$ weights $\nu$ by the density $2/[M(u^2+1/4)]$, where the paired normalization constant $M$ is twice the first Li coefficient. The frozen $\texttt{riemannHypothesis}$ gives real part $1/2$ for the counted zeros, so the order-zero Li kernel identity over positive ordinates gives $P_0$ total mass one. [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For all sufficiently large $G$, the theorem for the actual spectral measure gives upper and lower bounds for $\int_{u>G} F_s(u)\,dP_0(u)$. Both have order $(\log G)^{2-s}$ for $s>2$. For $s\le2$, the strict tail moment is infinite. The tail result follows from the unconditional zero count and the density estimate. The lower weight ratio transfers divergence to every admissible law. [Normalization and tail moment of the actual spectral measure](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail)
+
+The order estimate can be sharpened. Fix $s>2$ and write $W_s(G)=\int_{u>G}u/(\log u)^s\,dP_0(u)$. For sufficiently large cutoffs, this integral only uses the high-ordinate readout defined above. The two coefficients come from the cumulative zero count.
+
+::: {.theorem #thm-ou-rh-log-tail-two-terms title="Two-term asymptotic for the strict positive-ordinate tail moment" lean="D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail_twoTerms"}
+For each real $s>2$, there exist $G_0>1$ and $C\ge0$ such that every $G\ge G_0$ satisfies
+$$
+\begin{aligned}
+W_s(G)&=\frac{1}{\pi M}\left[\frac{(\log G)^{2-s}}{s-2}
+-\log(2\pi)\frac{(\log G)^{1-s}}{s-1}\right]+R_s(G),\\
+|R_s(G)|&\le C\,\frac{(\log G)^{2-s}}{G}.
+\end{aligned}
+$$
+:::
+
+::: proof
+Apply integration by parts to the counting measure with analytic multiplicities on $(G,V]$. The derivative of the smooth cumulative count is $\log(t/(2\pi))/(2\pi)$. Integrating its product with $1/[t(\log t)^s]$ gives the two terms. The cumulative count error controls the boundary term and the remainder integral. Restoring $t^2+1/4$ in place of $t^2$ changes the integral by at most $1/(4G^2)$ times the uncorrected tail integral. The full proof is checked by the Lean kernel.
+:::
+
+The integration by parts uses a strict lower cutoff, so $W_s(G)$ excludes the mass at $G$ even if $G$ is a zero ordinate. Brent, Platt and Trudgian use half weights at endpoints in Theorem 1 and Lemma 3. The unconditional zero count gives this expansion for the reference tail moment. The recovery rate below also depends on the weight constraints on admissible laws and the survival error. [Brent, Platt and Trudgian, Theorem 1 and Lemma 3](https://arxiv.org/abs/2009.13791v1)
+
+For the upper bound when $s>2$, clip the readout at $R=F_s(G)$. Let $p_1,p_2$ be densities of the two ordinate laws relative to $P_0$. Their readout laws have the same reference $(F_s)_\#P_0$. The readout densities are $p_j\circ F_s^{-1}$ on the image of the strictly increasing $F_s$. The first moment of the reference readout is finite. The common-reference clipping theorem bounds the original distance by the clipped distance plus
+$$
+ \int_{u>G}\! |p_1(u)-p_2(u)|[F_s(u)-F_s(G)]\,dP_0(u)
+ \le (q_+-q_-)\int_{u>G}[F_s(u)-F_s(G)]\,dP_0(u).
+$$
+The density difference accounts for the cancellation of mass shared by the two laws. The factor in front of the integral in the general clipping theorem is sharp, as witnessed by two point masses and their common reference. [Clipping with a common reference measure](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
+
+If $L$ is a Lipschitz constant of $F_s$, the map $v\mapsto F_s(\min(v^2,G))$ on $v\ge0$ is $2L\sqrt G$-Lipschitz. The preceding square-root recovery bound therefore controls the clipped distance by $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$. At $G=\epsilon^{-1/6}$ this term is smaller than $(\log(1/\epsilon))^{2-s}$ for every fixed $s>2$. The common-reference penalty has the required order by the strict tail estimate.
+
+For the lower bound, move mass from the normalized reference restriction to $(4G,\infty)$ into the one on $(G,2G]$, with the same choice of $\eta$ and $m$ as above. Both reference masses are of order $\log G/G$. This keeps the ratios and the survival discrepancy is $O(\log G/G^3)$. For $u>4G$ the strict ordinate-tail discrepancy is exactly $\kappa P_0((u,\infty))$, where $\kappa=m/P_0((4G,\infty))$ is bounded below by a positive constant independent of $G$. Its integrated readout discrepancy above $F_s(4G)$ is
+$$
+ \kappa\int_{u>4G} [F_s(u)-F_s(4G)]\,dP_0(u).
+$$
+Integrating the strict tails of the nonnegative excess above $F_s(4G)$ gives this identity.
+
+Let $L,H$ be the normalized reference restrictions to the lower and higher bands and set $C=P_0-mH$. The weight constraints make $C$ finite and nonnegative. The laws before and after the transfer are $C+mH$ and $C+mL$. Push all three components forward by the same $F_s$ and take $c=F_s(4G)$ as the cut on the readout axis. Readouts under $L$ lie below $c$, and those under $H$ lie above it. The ordered mass transfer theorem gives the exact extended $W_1$ distance between the readout laws. It equals the displayed tail discrepancy plus
+$$
+ m\int [F_s(4G)-F_s(u)]\,dL(u).
+$$
+The extended distance is the infimum of absolute-distance costs over all couplings and can take the value infinity. The additional term is finite and nonnegative. [Exact cost of ordered mass transfer](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
+
+For all sufficiently large $G$, $F_s(G^2)\ge 2 F_s(4G)$, so the reference excess moment in the first integral is at least half the strict reference moment above $G^2$. For $s\le2$ the moment diverges, and every coupling has infinite cost. For $s>2$ take $G=\epsilon^{-1/2}$ to satisfy the survival tolerance for small $\epsilon$. Then $\log(G^2)=\log(1/\epsilon)$ gives the matching lower order. The clipping, ratio and asymptotic estimates connecting the reference moment and exact transfer cost to the recovery rates are written derivations.
+
+#### Sharp constant for fixed weight bounds {#ou-rh-log-ordinate-sharp-constant}
+
+For fixed $s>2$, let $\mathcal E_s(\epsilon)$ be the supremum of the readout $W_1$ over the probability pairs and survival tolerance above. Put $L=\log(1/\epsilon)$, $\Delta=q_+-q_-$ and $C_s=\Delta 3^{s-2}/(\pi M(s-2))$. Then
+$$
+\mathcal E_s(\epsilon)
+=C_s L^{2-s}+C_s(2-s)L^{1-s}\log L+O(L^{1-s})
+$$
+as $\epsilon$ decreases to zero. The constants in the remainder can depend on the fixed model parameters, the weight bounds and the extension of $F_s$.
+
+For the upper estimate, use $G=(L/\epsilon)^{1/3}$. As a function of $v=\sqrt u$, the clipped readout $F_s(\min(v^2,G))$ has Lipschitz constant $O(\sqrt G/(\log G)^s)$. On a fixed bounded interval this follows from the Lipschitz extension. In the high-ordinate region, the absolute derivative before clipping is at most $2v/(\log(v^2))^s$, which is increasing once $\log(v^2)>2s$. The constant part beyond $\sqrt G$ preserves the bound. The square-root readout estimate therefore bounds the clipped distance by
+$$
+O\left(\frac{\sqrt G}{(\log G)^s}\epsilon^{1/6}L^{5/6}\right)=O(L^{1-s}).
+$$
+The common-reference clipping estimate adds at most $\Delta W_s(G)$. This bound is uniform over admissible pairs.
+
+For the lower estimate, let $H=(G,\infty)$ and $J=(cG,2cG]$ for a fixed $0<c<1/2$. Write $m=P_0(H)$, $n=P_0(J)$, $k=m/n$, $\alpha=1-q_-$ and $b_0=q_+-1$. We can choose $c$ small enough that $kb_0\le\alpha$ and $k\alpha\le b_0$ for all sufficiently large $G$. Indeed, the cumulative zero estimate and the reference weights give $P_0(H)\le C\log G/G$ and $P_0((x,2x])\ge c_0\log x/x$ for absolute-in-$G$ positive constants $C,c_0$ and sufficiently large $x$. With $x=cG$, the ratio is eventually at most $2Cc/c_0$.
+
+Give the two laws densities $q_-$ and $q_+$ on $H$, respectively, and $1+k\alpha$ and $1-kb_0$ on $J$. Both densities equal one elsewhere. The mass balance makes both laws probabilities, and the two inequalities for $k$ give the prescribed bounds. Their difference is a transfer of mass $\Delta m$ from the normalized restriction to $J$ to the normalized restriction to $H$. The Lean construction gives their common part and the two equal-mass residuals. [Asymmetric band saturation](lean:D5/S3/Geometry/ProbabilityTransport/AsymmetricBandSaturation.asymmetric_band_saturation)
+
+All sector times in the transfer lie between $a$ and $w(cG)$. The survival kernel has range at most $(w(cG)-a)/a$ there, uniformly in the threshold. Thus the discrepancy is $O(mG^{-2})=O(\log G/G^3)$. Taking $G=K(L/\epsilon)^{1/3}$ with a sufficiently large fixed $K$ makes this at most $\epsilon$. The readout orders the bands. Applying the exact cost for ordered transfer at the cut $F_s(G)$ bounds the readout distance below by
+$$
+\Delta\int_H [F_s(u)-F_s(G)]\,dP_0(u)
+=\Delta W_s(G)-O((\log G)^{1-s}),
+$$
+since $m F_s(G)=O((\log G)^{1-s})$. The other contribution, from the lower band, is nonnegative. [Exact cost of ordered transfer](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
+
+At both choices of $G$ we have $\log G=(L+\log L)/3+O(1)$. The strict reference moment gives $W_s(G)=(\log G)^{2-s}/(\pi M(s-2))+O(L^{1-s})$. Expanding the leading power yields the two displayed coefficients. The error bound leaves the coefficient of $L^{1-s}$ undetermined. Lean verifies the reference tail estimate, clipping inequality, probability construction and ordered transport identity. The matching cutoff and the expansion for the supremum are the written derivation above.
+
+### Coordinate curvature from one timestamp per run
+
+Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
+$$
+m_2(B)=B^2-2B^2S(a)+2\beta^2\int_a^b S(t)t^{-3}\,dt.
+$$
+For fixed $w\ge a$, integrate $(1-t/w)t^{-3}$ from $a$ to $w$ to obtain $1/(2w^2)+1/(2a^2)-1/(aw)$, then average. For two survival curves with the same bounds, a uniform error $\epsilon$ on $[a,b]$ changes the curvature by at most $(3B^2-\beta^2/b^2)\epsilon$. The bound follows by integrating the absolute coefficient of the difference and adding the point evaluation at $a$.
+
+There is a direct score for a single completed timestamp
+$$
+Y(T)=
+\begin{cases}
+ B^2,&T\le a,\\
+ -\beta^2/T^2,&T>a.
+\end{cases}
+$$
+Conditional on $W=w$, uniform integration gives $\mathbb E(Y\mid W=w)=\beta^2/w^2$. The average of $n$ independent scores is unbiased for $m_2(B)$ and has error exceeding $e>0$ with probability at most $2\exp(-ne^2/(2B^4))$ by Hoeffding's inequality. With noiseless address reads on a grid of spacing $\Delta\le a$, consecutive changes are separated by at least $a$, so the first changed tag detects the first transition. The recorded time rounds up by at most $\Delta$. The first-transition time has density bounded by $1/a$ since it is a mixture of uniform laws with lengths at least $a$. Thus rounding changes the expected score by at most $3B^2\Delta/a$, using the survival identity. For the rounded score, extend the integral to $b+\Delta$. The same concentration bound applies about its mean.
+
+### Sensitivity of the finite synchronization coefficient
+
+Normalize the actual spectral law to a probability and fix $B$. For large $G$ move probability $\delta_G$, equal to one fourth of the smaller mass in $[G,2G]$ and $[4G,8G]$, from the first interval to the second. Within each interval scale the existing weights proportionally. All relative weights lie in $[3/4,5/4]$. Counting with multiplicity and summing the weight $a_\gamma/M$ on these intervals gives $\delta_G\asymp\log G/G$ by partial summation. The spectral change in each example has finite support and preserves the two leading cusp terms.
+
+At every ordinate involved, $W=a+O_B(G^{-2})$. For $w,w'\ge a$ one has $\sup_{t\ge0}|(1-t/w)_+-(1-t/w')_+|\le |w-w'|/a$, as the largest difference occurs at the smaller of the two sector times. Averaging over the removed and added laws gives a uniform change $O_B(\log G/G^3)$ in $S$. The change in $C_B/B$ is $M$ times the integral of $\gamma^2/\sqrt{\gamma^2+B^2}$ against the probability change. This function is increasing and asymptotic to $\gamma$. Its values in the second interval exceed those in the first by at least a positive constant times $G$ for large $G$. Hence the change of $C_B/B$ is at least a positive constant times $\log G$. The exact survival law identifies the finite coefficient, and arbitrarily small errors in that curve allow unbounded changes in it even under the stated relative weight bounds.
+
+The same example gives a lower bound for any fixed number $n$ of exact timestamps. The total variation distance between uniform laws on $[0,w]$ and $[0,w']$ is $|w-w'|/\max(w,w')$. Averaging across the two blocks bounds the total variation distance of the one-run laws by $O_B(\log G/G^3)$. For $n$ independent runs the product distance is at most $n$ times this bound by coupling. For any fixed accuracy, the success events of an estimator under the two models are disjoint as subsets of datasets once their coefficients are separated by more than twice that accuracy. The larger of the two error probabilities is then at least half of one minus the product distance.
+
+### One or two registered transitions per run
+
+For the block reweighting above, the number of independent runs needed to distinguish the two laws at a fixed error probability below $1/2$ is $\Theta_B(G^4/\log^2 G)$ with one exact first-transition timestamp per run. The density difference for that timestamp is $O_B(\delta_G/G^2)$ on $[0,a]$. Beyond $a$ it is $O_B(\delta_G)$ and supported in a band of width $O_B(G^{-2})$. On the interval between the largest sector time of the upper block and the smallest of the lower block the difference has order $\delta_G$ and the interval has length of order $G^{-2}$. A fixed low ordinate supplies a positive density floor throughout the affected interval for large $G$. Both densities are bounded above by $1/a$. The squared Hellinger distance, defined as the integral of the squared difference of square roots of the densities, is therefore of order $\delta_G^2/G^2$.
+
+With two consecutive exact transition timestamps in each run, their difference is $W$. Both transitions occur by time $2b$. The joint distribution decomposes over the distinct observable values of $W$, with a common conditional uniform law for the first timestamp at each $W$. Its squared Hellinger distance is the squared Hellinger distance of the two spectral laws. On the two changed blocks the relative weight changes are $\delta_G$ divided by the respective masses, which are both of order $\delta_G$. The squared Hellinger distance is thus of order $\delta_G$. The required number of runs in this mode is $\Theta(G/\log G)$.
+
+For either mode, the affinity is one minus half the squared Hellinger distance and multiplies across independent runs. The total variation bound in terms of affinity gives the lower sample order. A likelihood-ratio test has the sum of its two errors at most the affinity of the product laws, giving the upper order.
+
+The two-transition sample order is attained with grid timestamps when the spacing $\Delta$ is less than half of $W(2G)-W(4G)\sim 3aB^2/(32G^2)$. Two upward-rounded timestamps give a duration error at most $\Delta$. Threshold that duration at the midpoint of the gap. The two moved blocks lie on opposite sides even after rounding. The event of a recorded duration below the threshold has probability of order $\delta_G$ because it includes the upper block and can only occur for ordinates of order $G$ or larger. Its probability rises by exactly $\delta_G$ under the reweighting. The squared Hellinger distance for this Bernoulli readout is of order $\delta_G$, giving the stated sample order at this time resolution.

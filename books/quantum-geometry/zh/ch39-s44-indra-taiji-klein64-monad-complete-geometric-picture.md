@@ -57,7 +57,7 @@
    \end{aligned}
    $$
 
-   每一枚观察者焦点 $a$ 都借精确整旋量乘法 $\overline{a}\cdot p$ 将全网其余单子无除零地重定心（再经有限分箱映射投映至自身 $64$ 胞视界），虚部末项 $-\mathbf{x}_a \times \mathbf{x}_p$ 原生承载托马斯—维格纳进动与黎曼潮汐张力——这正是华严“**一珠映一切珠、无外因陀罗网**”的精确代数真身！
+   每一枚观察者焦点 $a$ 都借精确整旋量乘法 $\overline{a}\cdot p$ 将全网其余单子无除零地重定心（再经有限分箱映射投映至自身 $64$ 胞视界），虚部末项 $-\mathbf{x}_a \times \mathbf{x}_p$ 记录两枚旋子的转动不可交换（[§39.12.1](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-1) 的吉布斯向量律；这条左平移规则沿闭路的复合为恒等，托马斯—维格纳转动与闭路输运分别见该节的滤波合成与 [§39.13.2](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2)）——这正是华严“**一珠映一切珠、无外因陀罗网**”的精确代数真身！
 
 2. **器官 1——$d=3$ 空间维数龙骨**：[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md) 给出各项条件的适用范围。同维旋度要求 $\binom{d}{2}=d$，在正整数维数中给出 $d=3$。在这个维数，结合的四元数旋量、三角形中点细分与 $\chi(\mathbb{RP}^3)=0$ 可分别计算。三层的 $64$ 胞和连续六素数来自所选的细分。再给定一个时间维，时空维数为 $D=4$，相应的无质量引力子偏振态有两个（[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)）。
 

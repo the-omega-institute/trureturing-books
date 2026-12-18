@@ -36,7 +36,231 @@ $$
 
 :::
 
-尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
+当输入从正阈值开始时，同一尾部算子在正则化参数经过零时仍为迹类。
+
+::: {.lemma #lem-ou-cauchy-tail-regularizer-trace-norm lean="D5/S3/Analytic/Fourier/CauchyCornerTailContinuity.cauchy_corner_tail_regularizer_trace_norm" title="Cauchy 尾部对正则化参数的迹范数连续性"}
+
+设 $m\ge0$、$N>0$，且 $a,c\in\mathbb R$。对 $r\in\{a,c\}$，令 $D_r$ 为复 Lebesgue 空间 $L^2(\mathbb R)$ 上的积分算子，其核在 $(0,m)\times(N,\infty)$ 上为 $(r-i(u+v))^{-1}$，在其余位置为零。两个核均平方可积，两个算子均为迹类。其差也是迹类，且满足
+
+$$
+\|D_a-D_c\|_1\le \frac{|a-c|}{2N}\sqrt{\frac{2m}{N+2m}}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-regularizer-trace-norm}
+
+在两个核的支撑集上，都有 $|(r-i(u+v))^{-1}|\le v^{-1}$，由此得到平方可积性。对算子之差，把正时间 $t$ 的 Laplace 被积函数写成两个特征 $\sqrt t\,e^{-(N/2+u)t}$、$\sqrt t\,e^{-(v-N/2)t}$ 与乘子 $i(e^{-iat}-e^{-ict})/t$ 的乘积。由单位圆上的弦长界，乘子的模不超过 $|a-c|$。未乘此乘子的两个特征的 Hilbert–Schmidt 范数平方分别为 $m/[N(N+2m)]$ 和 $1/(2N)$。乘积估计给出所述迹范数界。由可测尾部估计，$D_1$ 是迹类。再与 $D_1$ 比较，便知两个原算子均为迹类。完整证明由 Lean 内核检查。
+
+:::
+
+正则化参数为零时，迹范数的精确值只取决于比值 $m/N$。
+
+::: {.lemma #lem-ou-cauchy-tail-zero-trace-norm lean="D5/S3/Analytic/Fourier/CauchyCornerTailZero.cauchy_corner_tail_zero_trace_norm" title="Cauchy 尾部在零正则化时的精确迹范数"}
+
+设 $m\ge0$、$N>0$。令 $D_0$ 为复 Lebesgue 空间 $L^2(\mathbb R)$ 上的积分算子，其核在 $(0,m)\times(N,\infty)$ 上为 $i/(u+v)$，在其余位置为零。该核平方可积，$D_0$ 为迹类，且
+$$
+\|D_0\|_1=\log\!\left(\sqrt{1+m/N}+\sqrt{m/N}\right)=\operatorname{arsinh}\sqrt{m/N}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-zero-trace-norm}
+
+当 $m>0$ 时，令 $h=\sqrt{m(m+N)}$、$k=h-m$、$b=(h+m)/(h-m)$。代换 $r=2h/(u+k)-1$ 与 $s=2h/(v-k)+1$ 把两侧的支撑区间分别变为 $(1,b)$。对 $t>0$，用相应的雅可比平方根为拉普拉斯特征 $e^{-rt}$ 和 $e^{-st}$ 加权。所得特征算子 $F$、$G$ 满足 $D_0=iF^*G$。代换表明，时间变量上的两个 Gram 算子相等，即 $FF^*=GG^*$。因此 $(F^*G)^*(F^*G)=(G^*G)^2$，从而 $|D_0|=G^*G$。对输入特征的模平方先沿 $t$ 积分，再沿 $s$ 积分，得到 $\operatorname{tr}(G^*G)=\int_1^b(2s)^{-1}\,ds=\tfrac12\log b$。由 $b=(\sqrt{1+m/N}+\sqrt{m/N})^2$ 即得公式。当 $m=0$ 时，输出区间为空，迹范数为零。 完整证明由 Lean 内核检查。
+
+:::
+
+同一个尾算子的 Hilbert–Schmidt 范数平方给出了带符号频移之间的精确比较。
+
+::: {.lemma #lem-ou-cauchy-tail-first-squared-moment lean="D5/S3/Analytic/Fourier/CauchyCornerTailMoment.cauchy_corner_tail_first_squared_moment" title="Cauchy 尾的第一平方谱矩"}
+
+设 $m\ge0$，$N>0$，$a\in\mathbb R$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $D_a$ 的核在 $(0,m)\times(N,\infty)$ 上为 $1/(a-i(u+v))$，在矩形外延拓为零。对每个 $a$，该核都平方可积，Gram 算子 $D_a^*D_a$ 属于迹类。记 $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$，则
+$$
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
+\qquad E(0)=\log(1+m/N).
+$$
+对任意 $a,c\in\mathbb R$，成立
+$$
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{且}\ |a|<|c|,
+\qquad
+E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{或}\ |a|=|c|.
+$$
+对每个带符号频移，扣除二次项后的余项满足
+$$
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
+\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-first-squared-moment}
+
+Gram 算子的迹等于核的模平方积分。被积函数只通过 $a^2$ 依赖于频移。若 $|a|<|c|$，则矩形上对应于 $a$ 的被积函数严格较大。当 $m>0$ 时矩形的测度为正。当 $m=0$ 时，每个频移下的积分都是零。
+
+记 $h=u+v$。利用标量恒等式
+$$
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
++\frac{a^4}{h^4(h^2+a^2)}
+$$
+可将末项夹在 $0$ 与 $|a|^4/h^6$ 之间。对 $h^{-2}$、$h^{-4}$、$h^{-6}$ 先关于 $v$ 积分，再关于 $u$ 积分，即得到对数和两个端点差。完整证明由 Lean 内核检查。
+
+:::
+
+对非零的实平移 $a$，令 $b=|a|$。在循环迹积分中，每条边把两个相邻的输出坐标与同一个输入坐标配对。由 $a-i(u+v)=-i(u+v+ia)$，每条边的两个因子中的常数相位相消。沿边相加得到循环乘积的一支实值相位 $-\operatorname{sgn}(a)\Theta$，其中 $\Theta$ 如下定义。单条边的相位差的绝对值会随输入远离截点而减小。沿整个循环相加后，上升边与下降边的数量决定了可达到的相位范围。
+
+::: {.lemma #lem-ou-cauchy-tail-cycle-phase-range lean="D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range" title="半线 Cauchy 尾的精确循环相位范围"}
+
+设 $m,N,b>0$，且 $k\ge2$ 为整数。对 $1\le i\le k$，取 $0<u_i<m$ 和 $v_i>N$，并令 $u_{k+1}=u_1$。记
+$$
+\Theta(u,v)=\sum_{i=1}^k\left[
+\arctan\frac{b}{u_i+v_i}-\arctan\frac{b}{u_{i+1}+v_i}
+\right],
+\qquad
+q=\left\lfloor\frac{k}{2}\right\rfloor,\qquad
+R=\arctan\frac{b}{N}-\arctan\frac{b}{N+m}.
+$$
+当这些坐标在上述开区间中变化时，$\Theta$ 的值域恰为 $(-qR,qR)$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-cycle-phase-range}
+
+先把每条边的输入设为 $N$。此时相位差沿循环相消，正项与负项的绝对值总和相等。每条边的参考相位差的绝对值至多为 $R$。正负两类中较少的一类至多有 $q$ 条边。换回实际输入 $v_i>N$ 后，非零的边相位差保留符号，绝对值严格缩小。因此相位和位于开区间内。
+
+让输出在两个靠近 $0$ 和 $m$ 的水平之间交替，将 $q$ 条不跨循环末端的上升边赋予接近 $N$ 的输入，其余边赋予趋于无穷的输入。这样便逼近 $qR$，交换两组输入可逼近 $-qR$。奇数阶多出一条两端输出坐标相等的边。对开区间内任给的相位，取两个足够接近端点的内部配置，使它们的相位分居目标值两侧。逐坐标线性插值后，介值定理给出所求相位。完整证明由 Lean 内核检查。
+
+:::
+
+在虚平移下，交错乘积的两个延拓 Cauchy 因子给出一个实核。设 $N>0$，取 $a=i(N-\delta)$，其中 $0\le\delta\le N$，并写成 $v=N+w$。两个分母分别为 $u+w+\delta$ 和 $2N+x+w-\delta$。下面的分解给出这个核的有限子式怎样随坐标次序变号。
+
+::: {.lemma #lem-ou-cauchy-tail-ordered-minors lean="D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization" title="Cauchy 尾子式的符号分解"}
+
+设 $k\ge0$，$A,C$ 是两组长为 $k$ 的正实数，记 $V(Y)=\prod_{i<j}(Y_j-Y_i)$。则
+$$
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k} = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+$$
+其中
+$$
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}\frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}\,dW .
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-ordered-minors}
+
+把两个有限 Cauchy 行列式展开后逐项积分，所得等于左边行列式的 $k!$ 倍。有限 Cauchy 行列式公式给出两个外部差乘积和 $V(W)^2$。在 $2i-1<W_i<2i$ 的长方体内，$W$ 的坐标两两不同，因此正分母下的被积函数严格为正。完整证明由 Lean 内核检查。
+
+:::
+
+子式的符号因此等于 $V(A)V(C)$ 的符号。若任一坐标组含有重复值，子式为零。若输出和输入坐标 $U,X$ 各自严格递增且位于 $(0,m)$，取 $A_i=U_i+\delta$、$C_i=2N+X_i-\delta$，得到严格正子式。这个结论也覆盖 $\delta=0$ 和 $\delta=N$。
+
+### 有序子式的对数曲率 {#sec-ou-cauchy-tail-minor-curvature}
+
+把平移参数写成 $a=ib$，并让 $b$ 在整个闭区间 $[-N,N]$ 上变化。固定 $N,m>0$ 和整数 $k\ge1$，记 $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$。对 $U,X\in\Omega_k(m)$，设
+
+$$
+K_b(U,X)=\det\!\left[\int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}\right]_{i,j=1}^k,\qquad L_{U,X}(b)=\log K_b(U,X).
+$$
+
+子式的符号分解给出 $K_b(U,X)>0$。每组固定坐标在 $b=\pm N$ 处仍有正的分母偏移，因此端点的导数取实参数的普通导数。令 $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$。
+
+::: {.theorem #thm-ou-cauchy-compound-sharp-curvature lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_curvature_sInf" title="对数曲率的精确下确界"}
+
+在 $b\in[-N,N]$ 和 $U,X\in\Omega_k(m)$ 上，$L_{U,X}''(b)$ 的下确界为 $C_k$。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-tail-minor-curvature-sequences lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_minimizing_iff" title="趋近曲率下确界的序列"}
+
+若每个 $b_n\in[-N,N]$ 且 $U_n,X_n\in\Omega_k(m)$，则 $L_{U_n,X_n}''(b_n)\to C_k$ 当且仅当 $b_n\to0$，且两组坐标都逐坐标趋于 $m$。
+
+:::
+
+在紧化积分的加权分布下，曲率等于倒数因子乘积的对数对 $b$ 的二阶导数的均值，加上同一分布下该对数的一阶导数的方差。正的四阶矩控制偏移的平方和，迫使逼近下确界的坐标合拢。取两组相同的严格递增坐标，让它们在零平移时从下方趋于 $m$，就能逼近该下确界。
+
+::: {.theorem #thm-ou-cauchy-tail-minor-chord-modulus lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest" title="闭区间上的最佳共同凸性常数"}
+
+使每对 $U,X\in\Omega_k(m)$ 的函数 $b\mapsto L_{U,X}(b)-Cb^2/2$ 在 $[-N,N]$ 上凸的最大实数 $C$ 是 $C_k$。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-leading-spectral-products lean="D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts" title="领先特征值乘积及其严格对数凸性"}
+
+固定 $N,m>0$ 并取 $b\in[-N,N]$。记 $A_b$ 为复空间 $L^2(0,m)$ 上的积分算子，其标量核是 $K_b$ 的行列式中的积分。对 $k\ge1$，记 $T_{b,k}$ 为带 Lebesgue 测度的复空间 $L^2(\Omega_k(m))$ 上以 $K_b$ 为核的算子。零阶的有序区域 $\Omega_0(m)$ 只有空元组，赋予它单位质量，空行列式为 $1$，因此 $T_{b,0}$ 为恒等算子。$A_b$ 有严格递减的正特征值 $\lambda_0(b),\lambda_1(b),\ldots$。去掉前 $n$ 个这样的值后，其余谱值的模至多为 $\lambda_n(b)$。对每个 $k\ge0$，$T_{b,k}$ 的谱半径是 $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$，其中空乘积 $\Lambda_0(b)=1$。对每个 $k\ge1$，函数 $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ 在 $[-N,N]$ 上严格凸。
+
+:::
+
+同一曲率下界也控制领先特征值的乘积。证明用乘积空间的反对称子空间识别行列式算子，再依次分离领先标量特征直线。正的左、右特征函数把核不等式传给谱半径。
+
+下一个定理把标量核的对角积分识别为算子迹，且包含平移参数的两个端点。
+
+::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="延拓 Cauchy 窗算子的迹"}
+
+设 $N,m>0$、$b\in[-N,N]$。将标量核 $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ 在 $(0,m)^2$ 外延拓为零。复 Lebesgue 空间 $L^2(\mathbb R)$ 上的对应算子可分解为两个 Hilbert–Schmidt 算子的乘积 $B_-^*B_+$，是迹类，且其迹为 $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$。当 $b\ge0$ 时取 $e=1/4$，否则取 $e=-1/4$。以 $w$ 为输出坐标、$u$ 为输入坐标，$B_-$ 与 $B_+$ 的核在 $w>0$、$0<u<m$ 上分别为 $w^e/(N-b+u+w)$ 与 $w^{-e}/(N+b+u+w)$，其余位置均取零。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Cauchy 核对角积分的有限部分"}
+
+固定 $N,m>0$，记 $d=2N$ 和 $\delta=N-b$。令 $A_\delta$ 为 $b=N-\delta$ 时标量核沿 $0<u<m$ 的对角积分。按上一定理，它等于该平移参数下的算子迹。记 $I_0=m\log(1+d/m)+d\log(1+m/d)$。当 $\delta\downarrow0$ 时，
+$$
+A_0-A_\delta=\frac{\delta\log(N/\delta)}d +\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right) +O\!\left(\delta^2(1+\log(N/\delta))\right).
+$$
+
+:::
+
+部分分式分解给出对角核 $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$。对数项来自把原函数 $v\log v-v$ 代入平移后的自变量 $u+\delta$ 的下端点。在端点 $\delta=0$，对角核为 $d^{-1}\log(1+d/u)$，因此下面的变换可直接用于这一对角剖面。
+
+::: {.theorem #thm-ou-cauchy-positive-log-mellin lean="D5/S3/Analytic/Asymptotics/PositiveLogMellin.hasMellin_log_one_add_div" title="正比值对数的 Mellin 变换"}
+
+若 $a>0$ 且 $0<\operatorname{Re}s<1$，积分 $\int_0^\infty u^{s-1}\log(1+a/u)\,du$ 绝对收敛，其值为 $\pi a^s/[s\sin(\pi s)]$。这里 $a^s=\exp(s\log a)$。
+
+:::
+
+### Cauchy 割线跳跃的有限行列式 {#sec-ou-cauchy-bank-finite}
+
+记 $d=2N$、$\delta=N-b$、$A=u+\delta$ 与 $B=d+x-\delta$。用主值对数作部分分式积分，得标量核 $(\operatorname{Log}B-\operatorname{Log}A)/(B-A)$，在 $A=B$ 处按连续性取值。取 $0<t<\min(m/4,d/8)$，在两侧边值 $\delta=-t\pm i0$ 处，$B$ 保持为正。上侧减下侧时，$A$ 的对数恰在 $0<u<t$ 上增加 $2\pi i$。由此得到 loning 的跳跃公式，在 $0<u<t$、$0<x<m$ 上的核为 $-2\pi i/(d+x-u+2t)$，输出区间外取零。
+
+将输出限制在 $(0,t)$，用 $(1,2)$ 上的坐标 $p=2-u/t$。输入坐标 $y=(d+x)^{-1}$ 的范围是 $((d+m)^{-1},d^{-1})$。分母是 $y^{-1}+tp$。输出和输入的酉因子分别为 $\sqrt t$ 和 $1/y$。积分测度给出 $y^{-2}dy$，输入的逆酉变换给出因子 $y$，于是得到实核 $(1+tpy)^{-1}$ 乘以 $-2\pi i\sqrt t$。
+
+::: {.lemma #lem-ou-cauchy-bank-signed-minor lean="D5/S3/Arith/Lattices/HilbertSmith/CauchyProductDeterminant.signed_minor_factorization" title="带符号子式及其零点归一化"}
+
+对实 $k$ 元组 $p,y$，记 $V(z)=\prod_{i<j}(z_j-z_i)$ 与 $g(t)=\prod_{i,j}(1+tp_i y_j)^{-1}$。函数 $g$ 在 $0$ 连续，且 $g(0)=1$。若每个 $y_j$ 和每个分母均非零，则
+$$
+\det[(1+tp_i y_j)^{-1}]_{i,j=1}^k
+=(-t)^{k(k-1)/2} V(p)V(y)\,g(t).
+$$
+若 $p,y$ 严格递增且各分母均为正，则系数 $V(p)V(y)g(t)$ 严格为正。$k=0$ 时，空行列式和空乘积均为 $1$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-bank-signed-minor}
+
+对非零输入坐标取倒数并提出对应的行因子，转置后的矩阵即化为加法型 Cauchy 行列式。倒数坐标之差抵消余下的输入坐标幂。完整证明由 Lean 内核检查。
+
+:::
+
+由 $g'(0)=-(\sum_i p_i)(\sum_j y_j)$，每个 Vandermonde 行列式都乘上一个坐标和。从单项式到 Legendre 模态的三角换基表明，该 Vandermonde 行列式与已占据 Legendre 模态的行列式相差一个常数因子。记 $v_j$ 为中心 $c$、长度 $h>0$ 的区间上首项系数为正、$L^2$ 范数为一的 $j$ 阶平移 Legendre 模态。取 $a_0=0$，并对 $j\ge1$ 取 $a_j=j/(2\sqrt{4j^2-1})$。对实数 $x$，[中心化递推](lean:D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode)给出 $(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x)$。
+
+::: {.lemma #lem-ou-cauchy-bank-legendre-determinant lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_sum_mul_det" title="已占据 Legendre 模态行列式的单列替换"}
+
+对 $k\ge0$ 及实数 $x_0,\ldots,x_k$，令 $D_k$ 为 $(v_j(x_i))_{i,j=0}^k$ 的复行列式。令 $D_k^+$ 为把最后一列原位替换成 $(v_{k+1}(x_i))_{i=0}^k$ 所得的行列式。于是
+$$
+\left(\sum_{i=0}^k(x_i-c)\right)D_k=h a_{k+1}D_k^+.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-bank-legendre-determinant}
+
+将递推式依次作用于每一列。零阶模态的降阶项系数为零。其余降阶替换以及最后一列之前的升阶替换都与已有列重复。最后一列的升阶项给出已占据模态之外的第一个方向。完整证明由 Lean 内核检查。
+
+:::
+
+### 实正则化参数下的估计
+
+回到实正则化参数 $a>0$。尾部估计控制长边超出正方形的部分所带来的误差。在正方形上则以平移 Carleman 算子作比较。设 $m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$
 K_S(u,v)=\frac{1}{a-i(u+v)},\qquad K_{B_a}(u,v)=\frac{1}{a+u+v}.
@@ -74,6 +298,98 @@ $$
 ::: {.proof #pf-ou-cauchy-square-comparison}
 
 $S$ 与 $iB_a$ 的旋转 Laplace 表示共用空间指数因子。将系数之差分成等模的两个权重，得到两个 Hilbert–Schmidt 算子的乘积。系数估计与空间积分给出乘积的迹范数上界 $\sqrt2$，再由反三角不等式和 Carleman 迹范数公式得到对数估计。完整证明由 Lean 内核检查。
+
+:::
+
+把 Laplace 系数估计按固定的无量纲时间分段，可以收紧统一上界。
+
+::: {.lemma #lem-ou-cauchy-square-strict-upper lean="D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison_improved" title="Cauchy 正方形比较的显式改进上界"}
+
+设 $a>0$、$m\ge0$。$S$ 和 $B_a$ 的核平方可积，且 $S$ 与 $S-iB_a$ 都属于迹类。令 $U=\sqrt2(1-e^{-2}/2)$。则
+
+$$
+\|S-iB_a\|_1\le U,\qquad
+\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le U,\qquad U<\sqrt2.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-strict-upper}
+
+在旋转 Laplace 分解中取 $\rho=1/\sqrt2$。系数差的模至多为 $2e^{-\rho at}\min(\rho at,1)$。先对空间变量积分后，用 $a e^{-\rho at}$ 控制两个 Hilbert–Schmidt 范数平方的积分密度，并在 $t>2/(\rho a)$ 将该密度减半。积分得到 $U$，从而控制乘积的迹范数。反三角不等式给出对数误差界。完整证明由 Lean 内核检查。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-square-logarithmic-finite-part lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part" title="对称 Cauchy 角的对数有限部分"}
+
+在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $C_r$ 为正则化参数等于 $1$、核在 $(0,r)^2$ 上等于 $(1-i(u+v))^{-1}$ 且在其余部分为零的算子。以 $\|\cdot\|_1$ 记全迹范数，定义
+
+$$
+F(r)=\|C_r\|_1-\frac12\log(1+2r),\qquad
+h(x)=\frac{1}{\sqrt{1+4x^2}}-\frac{1}{1+2x}.
+$$
+
+有 $F(0)=0$。对任意 $0\le r\le R$，
+
+$$
+F(R)-F(r)\ge \int_r^R h(x)\,dx.
+$$
+
+若 $r<R$，则 $F(r)<F(R)$。当 $r\to\infty$ 时，$F(r)$ 收敛到某个 $d\in[0,\sqrt2]$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-logarithmic-finite-part}
+
+将 $C_R$ 分别压缩到 $(0,r)$ 与 $(r,R)$。这两个对角块的迹范数之和至多为 $\|C_R\|_1$。对新增区间的压缩乘以相位 $(1-2ix)/|1-2ix|$，旋转 Laplace 分解把乘相位后的算子写成两个 Hilbert–Schmidt 算子的乘积。对平方列和作实极化，再积分两个核的乘积，得到实迹 $\int_r^R(1+4x^2)^{-1/2}\,dx$。该相位乘子的算子范数至多为一，所以实迹不超过新增对角块的迹范数。减去比较算子的对数增量得到所述积分下界。由于 $h(x)>0$ 对每个 $x>0$ 成立，增长严格。方形比较给出上界 $\sqrt2$，由单调性得到有限极限。完整证明由 Lean 内核验证。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-finite-part-strict-upper lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part_improved" title="Cauchy 有限部分的改进上界"}
+
+中心化迹范数 $F(r)$ 在 $r\to\infty$ 时收敛到极限 $d$，且
+
+$$
+0\le d\le\sqrt2(1-e^{-2}/2).
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-part-strict-upper}
+
+有限部分收敛定理给出极限。取 $a=1$，改进的正方形比较对所有 $r\ge0$ 给出 $F(r)$ 的上界，该上界传到极限。完整证明由 Lean 内核检查。
+
+:::
+
+下面的显式界给出有限截断与极限之间仍有多少差距。
+
+::: {.theorem #thm-ou-cauchy-finite-part-residual lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual" title="Cauchy 角有限部分的显式余量下界"}
+
+沿用对数有限部分定理中的 $F(r)$ [@thm-ou-cauchy-square-logarithmic-finite-part]，令
+
+$$
+B(r)=\frac{\log 2-\operatorname{arsinh}(2r)+\log(1+2r)}{2}.
+$$
+
+存在 $d\in[\tfrac12\log 2,\sqrt2]$，使得 $F(r)\to d$ 当 $r\to\infty$。对每个 $r\ge0$，
+
+$$
+0<B(r)\le d-F(r),\qquad
+\lim_{r\to\infty}rB(r)=\frac14.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-part-residual}
+
+令 $G(r)=\tfrac12\log 2-B(r)$。求导得到对数有限部分定理中的增量密度，因此对 $0\le r\le R$，有 $G(R)-G(r)\le F(R)-F(r)$。对 $r\ge0$，不等式 $\sqrt{1+4r^2}<2+2r$ 给出 $G(r)<\tfrac12\log 2$。令 $t=1/(2r)$，则对 $r>0$，
+
+$$
+B(r)=H(t),\qquad
+H(t)=\frac12\log\frac{2(1+t)}{1+\sqrt{1+t^2}}.
+$$
+
+由 $H(0)=0$ 和 $H'(0)=1/2$，有 $G(r)\to\tfrac12\log 2$ 且 $rB(r)=H(t)/(2t)\to1/4$。在增量不等式中令 $R\to\infty$，得到 $B(r)\le d-F(r)$。再取 $r=0$ 得到 $d\ge\tfrac12\log 2$。完整证明由 Lean 内核检查。
 
 :::
 
@@ -186,6 +502,101 @@ n_N=\sqrt m\,N^{-1/2}-\frac{m^{3/2}}6N^{-3/2}+O_{a,m}(N^{-5/2}).
 $$
 
 当 $N\ge2\sqrt{a^2+m^2}$ 时，绝对余项至多为 $4\sqrt m(a^2+m^2)/(3N^{5/2})$。[@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-correction]
+
+再保留一项，便能看出短边宽度 $m$ 和正则化参数 $a$ 对第二阶系数的不同影响。
+
+::: {.lemma #lem-ou-cauchy-far-tail-second-correction lean="D5/S3/Analytic/Fourier/CauchyCornerTailSecondCorrection.cauchy_corner_far_tail_second_correction" title="Cauchy 远尾迹范数的第二阶相对修正"}
+
+设 $a,m,N>0$，且 $\delta=\sqrt{a^2+m^2}/N\le 1/8$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为以下核确定的积分算子。
+
+$$
+K(u,v)=\frac{\mathbf 1_{(0,m)}(u)\,\mathbf 1_{(N,\infty)}(v)}{a-i(u+v)}.
+$$
+
+该核平方可积，$T$ 属于迹类。其全迹范数 $n_N=\|T\|_1$ 满足
+
+$$
+\left|\frac{n_N}{\sqrt{m/N}}-
+\left(1-\frac{m}{6N}+\frac{3m^2/40-a^2/6}{N^2}\right)\right|
+\le 5\delta^3.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-far-tail-second-correction}
+
+在支撑矩形内令 $z=u+ia$。取零延拓核 $i/v-iz/v^2+iz^2/v^3$ 所定义的秩至多为三的算子 $F$。余项核 $R$ 满足
+
+$$
+R+\frac{z}{v}R=-\frac{iz^3}{v^4}.
+$$
+
+右端是秩一核，迹范数至多为 $\sqrt{m/N}\,\delta^3$。左端第二项对应乘以截断后的 $z$ 和 $1/v$，两个乘法算子的范数之积至多为 $\delta$。因此 $\|T-F\|_1/\sqrt{m/N}\le\delta^3/(1-\delta)\le 8\delta^3/7$。
+
+把 $F$ 除以 $\sqrt{m/N}$，将其前三个奇异值记为 $s_1,s_2,s_3$。记 $p=\sum_j s_j$、$q=\sum_{j<k}s_js_k$、$d=s_1s_2s_3$，并记 $U=\sum_j s_j^2$、$V=\sum_{j<k}s_j^2s_k^2$。直接展开得
+
+$$
+p^2=U+2q,\qquad q^2=V+2dp.
+$$
+
+对 $j=0,1,2$，在各自的支撑区间 $(0,m)$ 和 $(N,\infty)$ 上取分离因子
+
+$$
+f_j(u)=\frac{i}{\sqrt m}\left(\frac{z}{N}\right)^j,
+\qquad g_j(v)=\frac{(-1)^j\sqrt N\,N^j}{v^{j+1}}.
+$$
+
+将两组因子分别作零延拓，$F/\sqrt{m/N}$ 的核就是 $\sum_{j=0}^2 f_j(u)\overline{g_j(v)}$。令 $r=m/N$、$b=a/N$。在输出侧令 $t=u/m$，在输入侧令 $x=N/v$，得到两组因子的 Gram 矩阵元素
+
+$$
+(G_{\mathrm{out}})_{jk}=\int_0^1\overline{(rt+ib)^j}(rt+ib)^k\,dt,
+\qquad (G_{\mathrm{in}})_{jk}=\int_0^1(-x)^{j+k}\,dx=\frac{(-1)^{j+k}}{j+k+1}.
+$$
+
+令 $B=G_{\mathrm{in}}G_{\mathrm{out}}$，则 $U=\operatorname{Re}\operatorname{Tr}B$、$V=(U^2-\operatorname{Re}\operatorname{Tr}(B^2))/2$、$d^2=\det B$。将这些量代入上述两个恒等式作标量估计，得到 $|p-(1-r/6+3r^2/40-b^2/6)|\le 3\delta^3$。用反三角不等式加入余项，得到所述的 $5\delta^3$ 界。完整证明由 Lean 内核检查。
+
+:::
+
+**手工推导。** 由半直线截断的算子恒等式，固定 $a,m>0$ 时，截断误差 $n_N$ 满足
+
+$$
+n_N=\sqrt m\,N^{-1/2}-\frac{m^{3/2}}6N^{-3/2}
++\sqrt m\left(\frac{3m^2}{40}-\frac{a^2}{6}\right)N^{-5/2}
++O_{a,m}(N^{-7/2}).
+$$
+
+当 $N\ge8\sqrt{a^2+m^2}$ 时，绝对余项至多为 $5\sqrt m\,(a^2+m^2)^{3/2}N^{-7/2}$。[@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-second-correction]
+
+把短边坐标的原点移到中点，就能对每个有限秩给出明确的截断误差界。
+
+::: {.lemma #lem-ou-cauchy-centered-rank-approximation lean="D5/S3/Analytic/Fourier/CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation" title="Cauchy 远尾的中点有限秩逼近"}
+
+设 $a,m,N>0$，令 $k\ge0$ 为整数。令 $D$ 为复 Lebesgue 空间 $L^2(\mathbb R)$ 上的积分算子，其核在 $(0,m)\times(N,\infty)$ 上为 $1/(a-i(u+v))$，在支撑外为零。记
+
+$$
+S=N+\frac m2,\qquad q=\frac{m}{2\sqrt{a^2+S^2}},\qquad
+H=\sqrt{\frac ma\arctan\frac aS}.
+$$
+
+该核平方可积，$D$ 属于迹类，且 $q<1$。存在秩至多为 $k$ 的迹类算子 $Q$，使得
+
+$$
+\|D-Q\|_1\le\frac{H q^k}{\sqrt{2k+1}(1-q)}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-centered-rank-approximation}
+
+在支撑内令 $x=u-m/2$、$z=v+m/2+ia$。核为 $i/(z+x)$。取前 $k$ 个分离项 $i(-x)^jz^{-j-1}$ 的和，每项在支撑外置零。每项至多为秩一，因此其和给出所需的秩界。余项核 $R$ 满足
+
+$$
+R+\frac{x}{z}R=i(-x)^kz^{-k-1}.
+$$
+
+两个乘法算子的范数之积至多为 $q$。输出侧的平方矩是 $m(m/2)^{2k}/(2k+1)$，输入侧的逆平方积分为 $\arctan(a/S)/a$。再由 $|z|\ge\sqrt{a^2+S^2}$，等式右侧对应的迹范数至多为 $Hq^k/\sqrt{2k+1}$。应用迹范数的理想性质，将乘法项移到估计的左侧，得到所述误差界。完整证明由 Lean 内核检查。
+
+:::
 
 ::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Cauchy 角块短边情形的迹范数首项估计"}
 
@@ -387,7 +798,7 @@ $$
 
 对每个允许的长边，后一条引理给出同一个短边上限 $1/19200$。给定 $\ell$ 时，分离条件可允许较大的 $r$，例如 $\ell=1$ 时可取到 $1/960$。两条新引理均在 $a=1$ 的坐标中陈述。一般尺度和两边互换由下文书面证明中的“伸缩与转置”处理。 [@thm-ou-cauchy-unequal-corner]
 
-::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
+::: {.theorem #thm-ou-cauchy-unequal-corner lean="D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
 
@@ -429,6 +840,12 @@ $$
 
 ::: {.proof #pf-ou-cauchy-unequal-corner}
 
+先通过伸缩和转置把短边化为长度为 $r$ 的输出区间。旋转 Laplace 恒等式将角点算子分解为两个 Hilbert–Schmidt 算子的乘积，得到迹类性。与短边方形的比较给出对数下界，长边超出方形的部分由尾部估计控制。短边上的一阶 Taylor 展开给出两行。由它们的 Gram 矩阵和矩 $B,D,Z$ 求出线性项，再用迹范数估计控制余项。
+
+完整证明由 Lean 内核检查。
+
+:::
+
 本定理的书面证明由 loning 给出。
 
 ## 伸缩与转置
@@ -456,8 +873,7 @@ $$
 
 $$
 \|f_w\|_2\le\sqrt m,\qquad
-\|g_w\|_2\le
-\left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
+\|g_w\|_2\le \left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
 =\frac{e^{-\rho Nw}}{\sqrt{2\rho w}} .
 $$
 
@@ -484,9 +900,7 @@ $$
 向量在 $w>0$ 时连续，且被积算子的迹范数至多为 $me^{-aw}$。积分在迹类中收敛，核由同样的测试函数配对确定。被积算子为正，迹为 $e^{-aw}\|h_w\|_2^2$。由迹在迹范数下的连续性及 Tonelli 定理，
 
 $$
-\|B_a\|_1=\operatorname{Tr}B_a
-=\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du
-=\frac12\log(1+2m/a).
+\|B_a\|_1=\operatorname{Tr}B_a =\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du =\frac12\log(1+2m/a).
 $$
 
 由于 $\zeta/\overline\zeta=i$，系数 $\zeta e^{-a\overline\zeta w}$ 配上秩一核 $e^{-\overline\zeta(u+v)w}$，积分给出 $iB_a$。对 $S$ 使用前一节的表示，两者共用同一个秩一核。被积算子的范数至多为 $me^{-\rho aw}$，故前述收敛和核识别的论证仍适用。沿 $\overline\zeta$ 到 $\zeta$ 的线段对指数求导并积分，得到
@@ -507,8 +921,7 @@ $$
 在 $L^2(\mathbb R)$ 上，记 $P_I$ 为乘以区间 $I$ 的示性函数的正交投影。令 $C=C_{a,m,M}$。由 $S=CP_{(0,m)}$ 得 $\|S\|_1\le\|C\|_1$。这里用到正交投影对迹范数的收缩性，可将秩一范数公式逐项用于奇异值分解得到。取 $N=m$ 的尾部估计给出
 
 $$
-0\le\|C\|_1-\|S\|_1
-\le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
+0\le\|C\|_1-\|S\|_1 \le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
 $$
 
 由正方形比较、反三角不等式及 $\|iB_a\|_1=\|B_a\|_1$，即得定理中的对数估计。
@@ -575,61 +988,6 @@ $$
 
 当 $0<r\le s\to0$ 时，由 $0\le s-\arctan s\le s^3/3$ 得 $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$。当 $r\to0$ 且 $s\to\infty$ 时，有限 $s$ 满足 $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$，故 $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$，其中 $1/\infty=0$。固定 $s>0$ 时，$\sqrt r$ 的首项系数为随 $s$ 严格递增的 $\sqrt{\arctan s}$。
 
-:::
-
 ## 有限窗中实际格边的切割代价
 
-沿用先移除截断的精确二阶模型，窗宽参数为 $A>0$。令 $I=(-1,1)$，$P$ 为乘以 $I$ 的示性函数的投影，$K_A$ 为符号 $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$ 的全线协方差乘子。参考态是 $\sigma=X/W$，其中 $X=(K_AP)^*(K_AP)=PK_A^2P$，$W=\operatorname{Tr}X$。在 $v$ 坐标的 Lebesgue 测度下，酉 Fourier 约定给出 $X$ 在 $I$ 上的核。 [精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
-
-$$
-\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
-=\frac1{2\pi(4/A-i(v-v'))}.
-$$
-
-这是正秩一积分，向量 $v\mapsto e^{i\xi v}$ 在 $L^2(I,dv)$ 上连续依赖于 $\xi$，平方范数为 $2$。因此被积算子的全迹范数为 $(1/\pi)e^{-4\xi/A}$，积分即得 $W=A/(4\pi)$。作坐标变换 $t=Av/4$，对应的酉映射为 $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$。核乘上 Jacobian 因子 $4/A$ 并除以 $W$，得到 $\sigma$ 在宽度归一化坐标中的核
-
-$$
-\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
-$$
-
-在 $J_A$ 的一个子区间内于 $t=c$ 切割。令右侧长度为 $L$、左侧长度为 $R$。对右侧输出取 $u=t-c$，对左侧输入取 $v=c-t'$。平移和反射保持 Lebesgue 测度，且 $t-t'=u+v$。因此右上块除去系数 $2/A$ 后为 $C=C_{1,L,R}$。由参考态的自伴性，另一块是它的伴随。在右、左子空间组成的直和上，切割所删去的算子为
-
-$$
-\frac2A
-\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
-$$
-
-不带系数的矩阵的平方为 $\operatorname{diag}(CC^*,C^*C)$。取正平方根再取迹，得该次切割在参考态上的全迹范数代价恰为 $(4/A)\|C\|_1$，一侧长度为零时代价为零。 [Cauchy 切割与等长格](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-cuts)
-
-有限窗证明先在中心切开，再在一个半窗中选取舍弃端点区域的实际格边。令 $d=1-|v|$、$z=\sqrt d$、$h=\sqrt{\log(eA)/A}$。当 $0<\ell\le1$ 时，普通格的边界为 $z_j=e^{-j\ell/2}$（$0\le j\le n$），其中采用以下任一种取整。
-
-$$
-n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
-\qquad\text{或}\qquad
-n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
-$$
-
-充分大的 $A$ 满足 $z_0=1>10h$，且两种取整均给出 $z_n\le\sqrt{2e/A}<10h$。沿 $z_j$ 递减的顺序，记最后一个满足 $z_j\ge10h$ 的边界为 $z_*$。它的下一格边低于 $10h$，故 $10h\le z_*<10e^{\ell/2}h$。端点一侧 $z<z_*$ 的 $t$ 长度为 $m=Az_*^2/4$，半窗其余部分的长度为 $M=A(1-z_*^2)/4$。当 $A$ 充分大时，两者分别为短边与长边，且对 $0<\ell\le1$ 一致有
-
-$$
-25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
-$$
-
-因此这一次半窗切割的全迹范数代价为
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\frac2A\log(1+2m)+O(A^{-1})
-=\frac2A\log\log A+O(A^{-1}).
-$$
-
-也可在同一个半窗内取 $\ell=A^{-2}$，于首个普通格边 $d=e^{-\ell}$ 切割。充分大的 $A$ 下，两种取整均包含这条格边。与中心相邻的格长度为 $m=(A/4)(1-e^{-A^{-2}})$，半窗其余长度为 $M=(A/4)e^{-A^{-2}}$。由指数的 Taylor 展开，$m=(4A)^{-1}(1+O(A^{-2}))$，且 $M\sim A/4$。令 $r=m$、$s=M$，使用长边趋于无穷的短边估计，得到全迹范数代价
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
-$$
-
-这两个代价均针对参考态的一次格边切割。有限窗整体误差还涉及其余切割及交叉证明中的其他逼近误差。 [平方根距离网格与参考态误差](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-reference)
-
-两侧长度均有限时，还可使用[有限矩形的几何平均界](appendix-h-cauchy-finite-window.md#lem-ou-cauchy-corner-trace)。
+上面的不等长角块估计给出参考态单次切口的代价。端点格边与靠近中心的第一条格边分别产生不同的渐近尺度，见[有限窗中实际格边的切割代价](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-true-cell-edge-costs)。

@@ -84,6 +84,36 @@ Fix the common bond matrices and left boundary, and let $F$ send the right bound
 
 For the locus in [@thm-mps-normalized-interior-recovery], exact inversion is unique up to phase, yet no uniform modulus of continuity controls global trace error from proper marginal errors. At any positive noise tolerance, the single observation $\mathcal R(\sigma_n)$ is compatible with two generic inputs at trace distance one. At fixed chain length, equivalence of norms on the finite marginal data space also gives arbitrarily small errors in the maximum of the individual marginal trace distances.
 
+The two GHZ signs give the same proper-subsystem data. The computational-basis readouts of pairs can still tell us how much of the chain lies outside the two constant words. Let $n\ge2$ and set $C=\operatorname{span}\{|0^n\rangle,|1^n\rangle\}$. Give each pair of sites $i<j$ a weight $w_{ij}\ge0$, and write $e=\sum_{i<j}w_{ij}\Pr_\rho[X_i\ne X_j]$ for the observed disagreement. Here $X_i$ is the computational-basis bit. For two sites, the pair readout uses the whole system. Let $q$ be the probability of a nonconstant word and let $d_C(\rho)$ be the minimum trace distance to a density matrix supported on $C$. We use $D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$.
+
+::: {.theorem #thm-ghz-pair-marginal-joint-range title="Exact Range of Pair Disagreement, Leakage and Trace Distance" lean="D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.disagreement_eq_pairMarginals D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.disagreement_eq_zero_iff D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exists_cutExtrema D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exists_nearestDistance D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exact_joint_region"}
+The weight of a cut is the sum of the weights across it. Let $m$ and $M$ be the least and greatest weights of nontrivial cuts. Over all $n$-qubit density matrices, the exact attainable region for the triple $(e,q,d_C(\rho))$ is
+
+$$
+0\le q\le1,\qquad mq\le e\le Mq,\qquad q\le d_C(\rho)\le\sqrt q.
+$$
+
+The states with $e=0$ are exactly those supported on words that agree at the endpoints of every positive-weight edge. If the positive-weight graph is connected, these are the density matrices supported on $C$.
+:::
+
+::: proof
+Each word splits the sites into zeros and ones. Its weighted disagreement is the corresponding cut weight, so taking the mean gives $mq\le e\le Mq$. At zero disagreement every word with positive probability agrees on all positive-weight edges. Positivity makes the rows and columns of zero-probability words vanish. The test for membership in $C$ gives the distance lower bound $q$. For $0<q<1$, project a purification onto $C$ on the system factor and normalize. Its distance from the original purification is $\sqrt q$, and the partial trace can only decrease the distance. At $q=1$ the supports are orthogonal. For the converse with $q>0$, use the two extremal cuts to form a unit vector outside $C$ with mean cut weight $e/q$. Pair it with a constant word, with diagonal probabilities $1-q,q$ and real off-diagonal entry $\sqrt{d^2-q^2}$. The resulting two-dimensional density matrix is positive semidefinite. Compress every comparison state to that plane and send the omitted mass to the constant word. This gives the matching trace distance $d$. At $q=0$ take a constant word.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.corollary #cor-ghz-pair-marginal-budget title="Sharp Error Bounds under a Disagreement Budget" lean="D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.sharp_budget"}
+Suppose $e\le\varepsilon$ with $\varepsilon\ge0$. If $m>0$, set $p=\min(1,\varepsilon/m)$. If $m=0$, set $p=1$. Then $q\le p$ and $d_C(\rho)\le\sqrt p$. One density matrix attains both bounds simultaneously.
+:::
+
+::: proof
+The minimum cut weight bounds the leakage allowed by the budget. The joint region gives simultaneous equality at $(e,q,d)=(mp,p,\sqrt p)$. The two-dimensional density block then has determinant $p-d^2=0$ and rank one. It is the coherent superposition of a minimum-cut word and a constant word with probabilities $p$ and $1-p$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The bound controls distance to a support subspace. Within that subspace, the GHZ example above shows the remaining ambiguity in the relative phase from proper marginals.
+
 Across the width-three bridge network and one-dimensional homogeneous bond-dimension-$2$ open-boundary MPS chains, we have seen how cuts and marginal data constrain a network: under the ordered cone hypotheses, the bridge has maximal attainable rank $\min(ad, bc)$ ([@thm-bridge-quantum-maxflow-mincut]); on the observable chart, an unnormalized three-site prefix marginal determines the pure MPS state up to a single global unit phase ([@thm-mps-observable-phase-recovery]), while for chain lengths at least $5$ the same recovery holds on the principal locus from any contiguous interior three-site unnormalized marginal ([@thm-mps-generic-interior-recovery]). The recovery locus contains orthogonal pairs with arbitrarily close proper marginal data ([@thm-mps-no-uniform-recovery]). Rank saturation does not guarantee entropy saturation, as [@ex-bridge-two-five-flat-spectrum] shows exactly. Assuming in the model considered next that entanglement entropy has reached the bound given by the logarithm of the cut capacity remains a separate scenario assumption, and is not equivalent to thermal equilibrium. We now turn to circuit depth and gate count: what rigorous limits constrain them, and where do those results end and conjectures about holographic complexity begin? See [Chapter 20](ch20-complexity-and-spacetime.md), the closing chapter of Part V.
 
 ::: {.viz src="layered-network-cut" height="560"}

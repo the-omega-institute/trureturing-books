@@ -284,6 +284,8 @@ $$
 
 For $b'$ in a compact neighborhood of $b>0$, the densities have a common integrable exponential majorant. Dominated convergence and the finite-section formula give continuity of $q$ and $q_N(b_N)\to q(b)$ whenever $N\to\infty$ and $b_N\to b>0$. Since $0\le q_N\le2$, we also have $0\le q\le2$.
 
+Lean verifies [positive-width continuity of $q$](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_continuousAt) from the logarithmic bound for the same trace-normalized phase mean.
+
 ### Uniform Defect-State Comparison {#sec-ou-cauchy-crossover-defect}
 
 For $m=m_{\mathrm d}$ and $b=\ell$, the coefficient calculation above gives block kernels $k_{\mathrm d}(u-v-p\ell)$. These are the blocks in the logarithmic-depth theorem. Its proof squares the multiplier of the crossing convolution factor $h(z)=1/(4\pi\cosh(z/2))$ to obtain $m_{\mathrm d}$ and the continuously extended kernel $k_{\mathrm d}(z)=z/(8\pi^2\sinh(z/2))$. Thus $F_{\mathrm d,\ell}-C_{\mathrm d,\ell}$ and the off-diagonal symbol in that theorem have the same Fourier coefficients. Fejér approximation identifies them in Bochner $L^1$. The one-cell trace is $\ell k_{\mathrm d}(0)$ in both, so the coefficients $d_\ell$ agree. See [@thm-ou-order-two-critical-depth-disturbance].
@@ -405,6 +407,8 @@ Taking the trace of the difference gives $q(b)\ge b^{-1}\int|f_b-b|\,d\mu>0$ bec
 The one-cell compression $C_0(b)$ is injective. If $\langle u,C_0(b)u\rangle=0$, the positive rank-one integral shows that the Fourier transform of the zero extension of $u$ vanishes almost everywhere on the positive frequencies. The extension is compactly supported, so differentiation under the integral extends its transform to an entire function. Continuity and the identity theorem make that transform identically zero, and Plancherel gives $u=0$.
 
 For positive trace-class operators $U,V$, equality $\|U-V\|_1=\operatorname{Tr}U+\operatorname{Tr}V$ forces their supports to be orthogonal. Indeed, with $S=\operatorname{sign}(U-V)$, equality requires the two nonnegative quantities $\operatorname{Tr}((1-S)U)$ and $\operatorname{Tr}((1+S)V)$ to vanish. These are the squared Hilbert–Schmidt norms of $(1-S)^{1/2}U^{1/2}$ and $(1+S)^{1/2}V^{1/2}$, placing the supports in the $1$ and $-1$ eigenspaces of $S$. For $U=F_b(\theta)$ and $V=C_0(b)$, the first operator is nonzero for $0<\theta<2\pi$ and the second has full support. The triangle inequality is strict on that interval, and integrating gives $q(b)<2$.
+
+Lean verifies the [strictly positive phase mean](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_pos), the [strict upper bound](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_lt_two), and the [right-hand limit at zero width](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_tendsto_two) for the trace-normalized unit-cell field. The formal upper bound compares one alias to the continuous mixture over nearby frequencies.
 
 ### Schur Contraction and Strict Endpoint Criteria {#sec-ou-cauchy-crossover-endpoints}
 

@@ -273,6 +273,37 @@ chain consecutive modes together ($A_{00} = A_{11} = \cdots = A_{N-1,N-1} = c$) 
 **Clasp neighbours pairwise and the phases lock into one.** In the top row the six dials are the phases of a diagonal unitary $A$ on six modes, and the five cyan edges are the test rays $e_i + e_{i+1}$, linking the six modes into one chain; every pointer points the same way: $A = cI$ ([@thm-ray-phase-rigidity]). In the bottom row the edge between modes $2$ and $3$ is missing, and the two islands point two different ways, $c_2 \neq c_1$, while the four remaining tests still pass; this is a hand counterexample in which the theorem's connectivity premise fails, not part of the theorem.
 :::
 
+**How much phase difference can the chain hide?** Keep the assumption that the unitary preserves every coordinate ray exactly. Take $N+1$ coordinate phases $z_0,\dots,z_N$ of modulus one along a chain with $N$ edges. For the normalized adjacent superposition $(e_j+e_{j+1})/\sqrt{2}$, measure the probability of failing to return to its ray.
+
+::: {.theorem #thm-phase-chain-loss-range title="All attainable chain losses at fixed endpoints" lean="D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.balanced_failure_of_coordinate_tests D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.phase_chain_image"}
+The failure probability on edge $j$ is $1-|\frac{z_j+z_{j+1}}{2}|^2=|z_j-z_{j+1}|^2/4$. Let $E$ be the sum of these probabilities, let $\theta\in[0,\pi]$ be the principal angle between the two endpoint phases, and put $C_N(t)=N\sin^2(t/(2N))$. For fixed endpoints and $N\ge1$, the attainable values of $E$ form the whole closed interval
+
+$$
+[C_N(\theta),\ N-C_N(\theta')],\qquad
+\theta'=\begin{cases}\theta,&N\text{ even},\\ \pi-\theta,&N\text{ odd}.\end{cases}
+$$
+:::
+
+::: proof
+The overlap on one edge is the mean of its two phases. The absolute principal edge angles sum to at least $\theta$. If the sum exceeds $\theta$, scale the absolute angles by $\theta$ divided by their sum. Since $\sin^2(t/2)$ increases on $[0,\pi]$, this can only reduce the cost. At most one reduced angle exceeds $\pi/2$. The sum of that angle and any other is at most $\pi$, so the cosine addition formula shows that averaging the pair cannot increase the cost. Both averaged angles are at most $\pi/2$. On $[0,\pi/2]$ convexity then gives the minimum at equal increments. A shortest circular arc split into equal parts attains it, and with one edge the loss is fixed directly. Multiplying phase $j$ by $(-1)^j$ replaces each edge probability $p$ by $1-p$ and changes the last endpoint precisely when $N$ is odd. This gives the upper endpoint. The intermediate phases can move continuously between the two attaining configurations while the endpoints stay fixed, so every intermediate loss occurs. The full proof is checked by the Lean kernel.
+:::
+
+::: {.corollary #cor-phase-chain-loss-budget title="Sharp endpoint error from a chain loss budget" lean="D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.sharp_budget_attainment"}
+For $B\ge0$, among all $N$-edge chains with $E\le B$ the greatest endpoint infidelity $|z_0-z_N|^2/4$ is zero when $N=0$. When $N>0$, it is
+
+$$
+\sin^2\!\left(N\arcsin\sqrt{\frac{\min\{B,C_N(\pi)\}}{N}}\right).
+$$
+:::
+
+::: proof
+With zero edges the two ends coincide. For positive $N$, the lower endpoint $C_N(\theta)$ increases on $[0,\pi]$. Invert it there, capping $B$ at $C_N(\pi)$, and take equal increments for the resulting angle. The full proof is checked by the Lean kernel.
+:::
+
+The equal-increment minimum is the same cosine energy as in the classical Josephson ring.[^phase-chain-cosine-minimum] Here the alternating sign gives the opposite bound for the normalized ray tests. At $B=0$, all phases agree and the chain recovers the exact rigidity test in the figure.
+
+[^phase-chain-cosine-minimum]: Gianluca Rastelli, Ioan M. Pop, and Frank W. J. Hekking, *Quantum phase-slips in Josephson junction rings*, Phys. Rev. B 87 (2013), 174513, §III.2, Eqs. (5)–(8). [Paper](https://doi.org/10.1103/PhysRevB.87.174513) · [Full text](https://arxiv.org/html/1201.0539#S3.SS2)
+
 Within the standard pure-state ray description, [@thm-ray-phase-rigidity] characterizes the unitary freedom preserving these rays. For normalized $\lvert\psi\rangle$, replacing the column vector by its rank-one projector $\rho = \lvert\psi\rangle\langle\psi\rvert$ annihilates global phase automatically: for $c\in U(1)$, $(c\lvert\psi\rangle)(\bar{c}\langle\psi\rvert) = |c|^2 \lvert\psi\rangle\langle\psi\rvert = \lvert\psi\rangle\langle\psi\rvert$.
 
 Better still, for a single qubit, the traceless directional part of every such $2\times 2$ Hermitian matrix corresponds bijectively to an ordinary real vector $\vv{a} = (a_0, a_1, a_2) \in \mathbb{R}^3$. With the three Pauli matrices

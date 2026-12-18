@@ -1,0 +1,255 @@
+# 原生门计时的 RH 谱读数
+
+## 用原生门的首次切换计时
+
+`ARGUED` 沿原来的六段腰部圆弧运行，每段角宽为 $\beta=\pi/3$，门序循环为 $(1,910,462,1,910,462)$。每次独立抽取纵坐标 $\Gamma$ 和均匀起始相位。固定坐标角速度上限 $B>0$，同一次运行始终保留同一个纵坐标，角速度为 $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$。记录坐标时零点后第一次门地址变化的时刻 $T$。这里需要记录切换事件。相隔很远的两个读数可能在经过多次切换后看到同一个地址。
+
+设 $W=\beta/\Omega$ 为走完一整段弧的用时。给定 $W=w$，到下一切换点的角距离在 $[0,\beta]$ 上均匀分布，所以 $T$ 在 $[0,w]$ 上均匀分布。记 $W$ 的分布为 $Q$，设 $a=\beta/B$。经典应用中有纵坐标下界 $\Gamma>10$，可取 $b=\beta/\Omega(10)$。于是 $Q$ 支撑于 $(a,b]$，实际零点支撑上的正重加权也有此界。 [纵坐标下界](https://github.com/the-omega-institute/trureturing/blob/d5dc3ef2a26a8fe862f21dfddf2cef136575ad0e/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L796)
+
+观测到的生存函数为
+$$
+S(t)=\Pr(T>t)=\int(1-t/w)_+\,dQ(w),\qquad t\ge0.
+$$
+在 $(0,\infty)$ 上按分布求导两次，得到 $S''(dw)=dQ(w)/w$。这是因为折线函数 $(1-t/w)_+$ 的二阶导数为位于 $w$、质量为 $1/w$ 的原子。恢复 $b$ 处的原子时，把 $S$ 在 $b$ 之后延为零。因此 $[0,b]$ 上的一条精确生存曲线确定 $Q$，再由 $\Gamma=\beta/\sqrt{W^2-a^2}$ 恢复完整固有时谱分布。观测用到原生门的地址变化及其坐标时间戳，也能区分在有限固有时窗口内 Gram 数据一致的正谱。
+
+### 存活曲线有一致误差时的恢复
+
+::: {.theorem #thm-ou-first-transition-stability title="由首跳存活曲线控制扇区时间分布误差" lean="D5/S3/Analytic/Interpolation/FirstTransitionStability.tail_area_le"}
+设两个扇区时间分布 $Q_1,Q_2$ 均支撑于 $[a,b]$，其中 $0<a\le b$。记 $T_i(t)=Q_i((t,\infty))$。若两个存活曲线在该区间上满足 $\sup_{t\in[a,b]}|S_1(t)-S_2(t)|\le\epsilon$，则
+$$
+\int_a^b|T_1(t)-T_2(t)|\,dt
+\le (b-a)\epsilon+b\sqrt{\frac{2(b-a)\epsilon}{a}}.
+$$
+:::
+
+左端是一维扇区时间分布的 $1$-Wasserstein 距离。 [Vallender](https://doi.org/10.1137/1118101)
+
+令 $d\nu(w)=w^{-1}\,d(Q_1-Q_2)(w)$，$H(t)=\nu((t,\infty))$。对两个上尾指示函数的乘积作 $t$ 积分，得到核 $\min(w,w')$。由 $\int w\,d\nu(w)=0$ 及 $\min(w,w')=w'-(w'-w)_+$，可得
+$$
+\int_0^b H(t)^2\,dt=-\int_a^b (S_1-S_2)(w)\,d\nu(w)\le2\epsilon/a.
+$$
+普通严格上尾之差为 $S_1(t)-S_2(t)+tH(t)$。积分并应用 Cauchy–Schwarz 不等式即得所述误差界。
+
+当 $a<b$ 时，在支撑于 $[a,b]$ 的扇区时间分布类上，误差界的指数 $1/2$ 是锐利的。固定 $a<a'<b'\le b$ 和正整数 $N$，令 $h=(b'-a')/(2N)$。在起点为 $x_i=a'+2ih$ 的每个小区间内，取加权带符号原子 $c(\delta_{x_i}-2\delta_{x_i+h}+\delta_{x_i+2h})$，其中 $c=1/[N(a'+b')]$。将每个原子的质量乘以其位置，即得到两个概率分布之差。存活曲线之差在这些小区间之外为零，在每个小区间内形成高度为 $ch$ 的三角形。严格上尾之差在左半区间为 $-cx_i$，在右半区间为 $c(x_i+2h)$。因此存活误差为 $ch$，上尾面积为 $h$。这些扇区时间均对应有限的固有时谱参数。下文给出实际零点支撑上的最优速率。
+
+将面积误差界迁移到固有时谱分布，还需控制靠近 $a$ 的质量，因为映射 $w\mapsto \beta/\sqrt{w^2-a^2}$ 在该端点奇异。有限同步系数的不稳定性见下文。
+
+### 负阶矩条件下的固有时谱稳定性
+
+::: {.theorem #thm-ou-proper-time-negative-moment title="从首跳存活曲线恢复固有时谱的误差上界" lean="D5/S3/Analytic/Interpolation/ProperTimeMomentStability.proper_time_tail_distance_le"}
+设 $0<a<b$、$\beta>0$、$1/2<p<2$。两条扇区时间分布 $Q_i$ 支撑于 $(a,b]$，并满足 $\int(w-a)^{-p}\,dQ_i(w)\le M$。若 $\sup_{[a,b]}|S_1-S_2|\le\epsilon$ 且 $\epsilon\ge0$，则对 $\gamma(w)=\beta/\sqrt{w^2-a^2}$，存在只依赖于 $a,b,\beta,p,M$ 的非负常数 $C$，使得
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\epsilon^{(p-1/2)/(p+1)}.
+$$
+:::
+
+误差至少为一时，负阶矩直接给出带权尾积分的一致上界。零误差时，两条恢复律相同。两条推前律都有有限一阶矩，因为 $\gamma(a+x)\le\beta(2a)^{-1/2}(b-a)^{p-1/2}x^{-p}$。一维 Wasserstein 公式与单调换元将左端识别为 $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$。递减换元中的非严格尾函数与严格尾函数只在可数个原子处有差别。 [Vallender](https://doi.org/10.1137/1118101) · [Peyré 和 Cuturi，式 (2.37)](https://arxiv.org/abs/1803.00567v4)
+
+写 $D=S_1-S_2$、$d\nu=d(Q_1-Q_2)/w$、$H(t)=\nu((t,b])$。两条逆权测度的一阶矩均为 $1$，所以 $D(a)=-a\nu((a,b])$。在 $a\le l\le r\le b$ 上，截断最小值核给出
+$$
+ \int_l^r H(t)^2\,dt=D(l)H(l)-D(r)H(r)-\int_{(l,r]}D\,d\nu .
+$$
+区间 $(l,r]$ 保留右端原子。负阶矩条件给出 $Q_i((a,a+x])\le Mx^p$，故右端至多 $\epsilon(2\epsilon/a+6M(r-a)^p/a)$。
+
+设 $x=w-a$。由 $|\gamma'(a+x)|\le[\beta b/(2a)^{3/2}]x^{-3/2}$，在 $x\le\delta$ 上直接积分尾差的矩上界，贡献至多为常数乘 $\delta^{p-1/2}$。对其余区域采用 $h=2^j\delta$ 的壳层 $h\le x\le\min(2h,b-a)$。利用 $T_1-T_2=D+tH$ 和 Cauchy–Schwarz，每层的贡献至多为常数乘
+$$
+ \epsilon h^{-1/2}+\epsilon h^{-1}+\sqrt{\epsilon}\,h^{p/2-1}.
+$$
+当 $p<2$，这三个壳层和都是几何和。取 $\delta=\min(b-a,\epsilon^{1/(p+1)})$，得到定理中的指数。
+
+若 $M>(b-a)^{-p}$，在任意扇区时间分布的模型类中该指数是尖锐的。固定 $0<k<M-(b-a)^{-p}$，对充分小的 $x>0$，两条分布都在 $b$ 保留质量 $1-kx^p$，剩余质量 $kx^p$ 分别放在 $a+x$ 和 $a+2x$。两条负阶矩都至多为 $(b-a)^{-p}+k$。精确存活误差在 $a+x$ 达到 $kx^{p+1}/(a+2x)$，两条谱律的距离为 $kx^p[\gamma(a+x)-\gamma(a+2x)]$，量级为 $x^{p-1/2}$。取 $x=(a\epsilon/k)^{1/(p+1)}$ 即得匹配下界。该下界为书面推导。下节证明该指数在实际零点支撑上同样尖锐。
+
+### 负二阶矩条件下的临界恢复率
+
+::: {.theorem #thm-ou-proper-time-critical-moment title="固有时谱恢复的对数误差界" lean="D5/S3/Analytic/Interpolation/ProperTimeCriticalStability.proper_time_critical_tail_distance_le"}
+设 $0<a<b$、$\beta>0$，且 $(a,b]$ 上的两个概率律 $Q_i$ 均满足 $\int(w-a)^{-2}\,dQ_i(w)\le M$。若 $\sup_{[a,b]}|S_1-S_2|\le\epsilon$，其中 $0<\epsilon\le1$，则固有时变换所加权的尾差可积，并且
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\sqrt{\epsilon}\bigl(1+\sqrt{\log(1/\epsilon)}\bigr),
+$$
+其中 $C$ 仅依赖 $a,b,\beta,M$。
+:::
+
+记 $L=b-a$，令 $dV=(dQ_1+dQ_2)/w$。同一局部能量恒等式给出 $E(r)=\int_\delta^r H(a+x)^2\,dx\le 2\epsilon^2/a+3\epsilon V((a,a+r])$。在三角域 $\delta\le x\le r\le L$ 上换序可得
+$$
+ \int_\delta^L x^{-2}H(a+x)^2\,dx=L^{-2}E(L)+\int_\delta^L2r^{-3}E(r)\,dr.
+$$
+位于 $w$ 的质量对累计质量项贡献的权重为 $\max(\delta,w-a)^{-2}$，故加权能量至多为 $2\epsilon^2/(a\delta^2)+6M\epsilon/a$。在截点外，Cauchy–Schwarz 不等式用该能量的平方根乘以 $\sqrt{\log(L/\delta)}$ 控制 $\int_\delta^L x^{-3/2}|H(a+x)|\,dx$。由 $T_1-T_2=D+tH$，其中 $D$ 项的贡献至多为常数乘 $\epsilon\delta^{-1/2}$。在截点内，负二阶矩给出 $O(\delta^{3/2})$。取 $\delta=L\epsilon^{1/3}$ 即得上界。由有限一阶矩和一维 Wasserstein 公式，加权积分等于 $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$。
+
+当 $M>L^{-2}$ 时，$\sqrt{\epsilon\log(1/\epsilon)}$ 是任意扇区时间律类上 $\epsilon\downarrow0$ 时的最优量级。设 $J=\lfloor\log_2(1/\epsilon)/8\rfloor$，$h_j=L2^{-j-2}$，其中 $1\le j\le J$。固定 $0<k<M-L^{-2}$，使 $k\sum_{j\ge1}h_j^2<1$。两个概率律在壳层 $[a+h_j,a+2h_j]$ 各放入质量 $m_j=k h_j^2/J$，其余质量共同放在 $b$。把第 $j$ 个壳层分为 $n_j=\lceil\sqrt{m_jh_j/(4a\epsilon)}\rceil$ 个长度为 $2s_j=h_j/n_j$ 的小区间。对左端点为 $u$ 的小区间，取逆加权有符号差
+$$
+ c_j(\delta_u-2\delta_{u+s_j}+\delta_{u+2s_j}),\qquad
+ c_j=\frac{m_j}{n_j(2a+3h_j)}.
+$$
+各原子乘回它的坐标后得到两个概率律的壳层分量。两者的壳层质量均为 $m_j$，各壳层负矩至多为 $k/J$。每个小区间的逆加权总质量和一阶矩均相消，因此其存活曲线差只在该小区间内形成高 $c_js_j\le\epsilon$ 的三角形。所有小区间的内部互不相交。普通尾差在前半段为 $-c_ju$，后半段为 $c_j(u+2s_j)$，因此第 $j$ 个壳层的绝对尾差面积为 $m_js_j$。
+
+在该壳层内，$|\gamma'|\ge c_*h_j^{-3/2}$，其中 $c_*>0$ 固定。由 $h_J\ge (L/4)\epsilon^{1/8}$，最小的 $m_jh_j/(4a\epsilon)$ 随 $\epsilon\downarrow0$ 趋于无穷，故充分小的 $\epsilon$ 下有 $n_j\le 2\sqrt{m_jh_j/(4a\epsilon)}$。每层对加权积分的贡献至少为常数乘 $\sqrt{k\epsilon/J}$，求和得常数乘 $\sqrt{\epsilon J}$。这是下界的书面证明。下节在实际零点支撑上得到同样的最优量级。
+
+### 实际零点支撑上的最优速率 {#ou-rh-proper-time-fixed-support}
+
+固定 $B,\beta>0$，令 $a=\beta/B$。在 $(a,b]$ 内允许的扇区时间是实际正零点纵坐标经 $w(\gamma)=a\sqrt{1+B^2/\gamma^2}$ 得到的像。固定一个允许的扇区时间 $b_*$，设负矩预算 $M>(b_*-a)^{-p}$。当 $1/2<p<2$ 时，最优速率仍为 $\epsilon^{(p-1/2)/(p+1)}$。当 $p=2$ 时，最优速率仍为 $\sqrt{\epsilon\log(1/\epsilon)}$。前述上界直接适用。以下下界允许满足预算的任意概率权重，也适用于每个允许的纵坐标都分到正质量的情形。
+
+Lean 的短窗计数给出统一常数 $K$，使充分大的 $G$ 下 $(G,G+K\log G]$ 含有实际点。冻结的临界线定理把被计数的临界带零点放在临界线上，因此其正高度属于这里的载体。当目标扇区偏移量与 $h$ 同阶时，对应的纵坐标与 $h^{-1/2}$ 同阶，且 $|w'(\gamma)|$ 至多为常数乘 $h^{3/2}$。所以下文使用的壳层内部目标点在 $O(h^{3/2}\log(1/h))$ 的距离内有实际点。 [短窗计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.short_window_count_lower) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+在 $1/2<p<2$ 时，分别从 $[G,2G]$ 和 $[4G,8G]$ 各取一个实际纵坐标，把质量 $m=kG^{-2p}$ 放到其中一个，剩余质量 $1-m$ 共同放在 $b_*$。两个扇区偏移量均与 $G^{-2}$ 同阶。取足够小的固定 $k>0$ 即可满足两个负矩预算。存活曲线差至多为常数乘 $mG^{-2}$，谱律距离至少为 $2Gm$。取 $G$ 与 $\epsilon^{-1/(2p+2)}$ 成正比即得所述指数。
+
+在 $p=2$ 时，取 $h\in[\epsilon^{7/24},\epsilon^{13/48}]$ 内的二进壳层宽度。壳层数 $J$ 与 $\log(1/\epsilon)$ 同阶。在每个 $[a+h,a+2h]$ 中放入质量 $m_h=kh^2/J$，再切成 $n_h=\lceil\sqrt{m_hh/(a\epsilon)}\rceil$ 个长度为 $d=h/n_h$ 的小区间。根号内的最小量至少按常数乘 $\epsilon^{-1/8}/J$ 增长。支撑网格距离与 $d$ 的比值至多为常数乘 $h^2\log(1/h)/\sqrt{J\epsilon}$，一致趋零。在各小区间的四分之一处、中点和四分之三处的 $d/16$ 邻域各选一个实际点。两段间隔均至少为 $d/8$，三点的总跨度至多为 $d$。
+
+对每个三点组取质量 $m_h/n_h$，壳层负矩成本取 $h^{-2}$，权重取固有时变换的雅可比绝对值。充分小的 $\epsilon$ 下，各壳层总质量至多为 $k\epsilon^{13/24}<1$。每个小区间的闭包都在 $a$ 上方，因此雅可比绝对值在小区间上可积。有限三点定理构造两个支撑在指定载体上的概率律。两者的总负矩至多为 $(b_*-a)^{-2}+k$。各小区间的存活曲线差至多为 $m_hh/(an_h^2)\le\epsilon$。在壳层内，雅可比绝对值至少为某个正的常数乘 $h^{-3/2}$。该定理给出的每层加权面积下界至少为常数乘 $m_hh^{-1/2}/n_h$，进而至少为正的常数乘 $\sqrt{k\epsilon/J}$。沿各壳层求和即得临界速率。实际点的选择及渐近估计是有限 Lean 下界的书面应用。 [有限三点定理](lean:D5/S3/Analytic/Interpolation/SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples)
+
+若要求每个允许点都有正质量，让两条概率律都按同一个固定小比例混入参照律。参照律在第 $j$ 个相异扇区时间 $w_j$ 的质量正比于 $2^{-j}(w_j-a)^p$，故负矩有限。混合前选取留有统一预算余量的 $k$。存活曲线差和一维 Wasserstein 距离均乘以未混入部分的比例。若进一步要求权重与原修正谱权重之比有统一正下界，则 $p\ge 1/2$ 时逆矩发散，见[下节的二进带估计](#ou-rh-relative-sector-time-recovery)。
+
+### 实际零点支撑上的扇区时间恢复 {#ou-rh-actual-sector-time-recovery}
+
+固定上文的 $B,\beta>0$ 和 $a<b$。允许的扇区时间为实际正零点纵坐标的像 $w(\gamma)\in(a,b]$。对任意两条集中于这些时间的概率律，令 $\epsilon$ 控制存活曲线的一致误差。以扇区时间上的一维 Wasserstein 距离衡量的最坏恢复误差，当 $\epsilon\downarrow0$ 时为 $\epsilon^{3/4}\sqrt{\log(1/\epsilon)}$ 阶。概率权重可任意变化，包括要求每个允许点都有正质量的情形。
+
+取切点 $c=w(G)$，在 $[c,b]$ 插入所有允许的内点作为分割点。若共得到 $N$ 个区间，则每个开区间内两条律的质量均为零。Lean 给出上尾绝对差的积分上界
+$$
+(c-a)\epsilon+c\sqrt{(c-a)(2\epsilon/a)}+2Nb\epsilon.
+$$
+在近端 $[a,c]$，局部能量估计控制逆加权上尾。在每个无质量的区间 $[l,r)$ 内，存活曲线差是仿射函数，普通上尾差为常数。存活曲线在两端的差值给出该区间上尾绝对差的积分上界 $(l+r)\epsilon$。累计零点计数给出 $N=O(G\log G)$，变换公式给出 $c-a=O(G^{-2})$。取 $G$ 为 $\epsilon^{-1/4}/\sqrt{\log(1/\epsilon)}$ 的固定倍数，得到所述上界。 [有限间隙上界](lean:D5/S3/Analytic/Interpolation/SectorTimeGapPartition.tail_area_le_of_gap_partition) · [累计计数误差界](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error)
+
+取 $T=2G$、$L=\log T$。冻结的 $\texttt{riemannHypothesis}$ 将计数中的零点置于临界线上，使其纵坐标属于这里的载体。在 Montgomery 配对关联定理的归一化下，有序对总和以 $(T/(2\pi))\log T$ 归一化。将 $F(\alpha)$ 对 $(1-|\alpha|)_+$ 积分，得一致有界的量。其中 $T^{-2|\alpha|}\log T$ 的积分有界，各有序对带有非负因子 $[\sin(L(\gamma-\gamma')/2)/(L(\gamma-\gamma')/2)]^2$ 以及 Lorentz 权重。两项因子在 $|\gamma-\gamma'|\le1/L$ 上均有正的统一下界。因此 $0<\gamma,\gamma'\le T$ 中这类有序对的总数为 $O(GL)$，重数和重合纵坐标均计入。 [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [配对关联定理与归一化](https://arxiv.org/html/2306.04799v1#Thmtheorem1)
+
+将 $(G,2G]$ 划为宽 $1/L$ 的小格，令 $n_i$ 计各格内零点。配对上界给出 $\sum_i n_i^2=O(GL)$，而总计数为 $\Theta(GL)$。由 Cauchy–Schwarz，有 $\Omega(GL)$ 个非空格。保留较多的一组奇数格或偶数格，并从每个保留格取一点，得到间隔至少为 $1/L$ 的点。每 $K$ 格并为一组，其中 $K$ 是充分大的固定整数。若组内没有两段间隔均至少为总跨度四分之一的三点组，则所有点都在该组极端点附近的两个四分之一子区间内。迭代这个分割并用最小间隔，组内至多有 $4\sqrt K$ 点。故至少有 $\Omega(GL)$ 组各含一个满足间隔条件的三点组。
+
+在 $[G,2G]$ 内，$|w'|$ 与 $G^{-3}$ 同阶，且单组内 $|w'|$ 的最大值与最小值之比一致趋于一。三点组映到扇区时间后，跨度 $d_i$ 与 $G^{-3}/L$ 同阶，两段间隔均至少为 $d_i/8$。各组的半开区间互不相交。令每组获得相同质量，应用有限三点定理，取矩函数为零、面积权重为一。存活误差至多为常数乘 $G^{-4}L^{-2}$，上尾积分至少为常数乘 $G^{-3}/L$。将前一量取为 $\epsilon$ 得匹配下界。实际点选择和渐近估计是书面推导。混入同一条在每个允许点上都有正质量的概率律，即可让两条构造拥有全部允许点的正质量，并按同一比例缩放两种误差。 [有限三点定理](lean:D5/S3/Analytic/Interpolation/SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples)
+
+### 固定谱权重比例下的扇区时间恢复 {#ou-rh-relative-sector-time-recovery}
+
+固定 $B,\beta>0$，令 $a=\beta/B$，$w(\gamma)=a\sqrt{1+B^2/\gamma^2}$。令 $Q_0$ 为归一化后的修正谱在扇区时间上的像。每个正纵坐标的每次出现分到质量 $2/[M(\gamma^2+1/4)]$，重合纵坐标的质量合并。固定 $0<q_-<1<q_+$，允许概率律在 $q_-Q_0\le Q_j\le q_+Q_0$ 内变化。当存活曲线的一致误差至多为 $\epsilon$ 时，普通扇区时间 Wasserstein 距离 $W_1$ 的上确界在 $\epsilon\downarrow0$ 时为 $\epsilon^{4/5}(\log(1/\epsilon))^{4/5}$ 阶。
+
+取 $c=w(G)$。参考律在 $c$ 及以下的质量为 $O(\log G/G)$。从 $2^jG$ 开始的二进纵坐标带内，每个零点出现的质量为 $O((2^jG)^{-2})$，计数为 $O(2^jG\log(2^jG))$。对各带求和，并计入存在于阈值上的原子，即得这一估计。由权重比例上界和 $1/x\le1/a$，两条逆加权测度在 $c$ 及以下的总和质量 $H$ 为 $O(\log G/G)$。两测度的一阶矩均为一。在 $a$ 处，存活曲线误差将其总质量差的绝对值控制在 $\epsilon/a$。对 $t\in[a,c]$，从总质量减去 $t$ 及以下的质量，得逆加权上尾差至多为 $\epsilon/a+H$。因此局部能量不等式中的两项边界读数合计至多为 $2\epsilon/a+2H$，两项局部质量读数合计至多为 $H$。由 Cauchy–Schwarz 和普通上尾分解，切点以下的贡献至多为 $(c-a)\epsilon+c\sqrt{(c-a)\epsilon(2\epsilon/a+3H)}$。 [总质量差界](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.centered_mass_bound) · [局部能量](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.local_energy_le)
+
+切点以上沿用前节的间隙估计。普通上尾面积至多为 $2Nb\epsilon$，其中间隙数 $N=O(G\log G)$。由于 $c-a=O(G^{-2})$，取 $G$ 为 $\epsilon^{-1/5}(\log(1/\epsilon))^{-1/5}$ 的固定倍数，使切点以下的 $O(\sqrt\epsilon G^{-3/2}\sqrt{\log G})$ 与切点以上的 $O(\epsilon G\log G)$ 同阶。
+
+下界沿用前节从 Montgomery 近对计数选出三点组的构造。它在 $(G,2G]$ 的互不相交分组中选取互异纵坐标。冻结定理 $\texttt{riemannHypothesis}$ 将计数涉及的临界带零点放在临界线上，因此这些零点的纵坐标都属于所用载体。三点组数为 $\Theta(G\log G)$，跨度 $d_i\asymp G^{-3}/\log G$，两段间隔均至少为 $d_i/8$。固定 $0<\eta<\min(1-q_-,q_+-1)$，每组以固定的 $k>0$ 取质量 $m_i=kG^{-2}$。每个被选中的 $Q_0$ 原子质量至少为 $c_0G^{-2}$，其中 $c_0>0$ 为固定常数。由于两端的系数是概率，叠加的端点与内部点的测度 $P+N$ 在任一所选原子的质量至多为 $m_i$。所以 $k\le\eta c_0$ 即可保证 $P+N\le\eta Q_0$。相对三点定理中的积分权重及其下界皆取一。该定理在共同剩余测度 $Q_0-(P+N)$ 上分别加 $2P$ 与 $2N$。两条律的存活曲线误差为 $O(G^{-5}/\log G)$，普通上尾面积至少为 $\sum_i m_i d_i\asymp G^{-4}$ 乘一个正的常数。令存活误差上界等于 $\epsilon$，即得匹配的量级。 [相对三点定理](lean:D5/S3/Analytic/Interpolation/RelativeTripleRecovery.exists_relative_recovery_pair_of_separated_triples)
+
+有限扰动由 Lean 核验。原子选取、上界和渐近优化是书面推导。对满足权重下界的每条律，当 $p\ge 1/2$ 时，逆矩 $\mathbb E[(W-a)^{-p}]$ 发散。在二进纵坐标带 $(G,2G]$ 中，每次出现的质量至少为 $G^{-2}$ 的常数倍，被积函数为 $G^{2p}$ 阶，零点出现次数为 $\Theta(G\log G)$。该带本身的贡献为 $\Omega(G^{2p-1}\log G)$。
+
+### 零点纵坐标分数次幂的恢复 {#ou-rh-fractional-ordinate-recovery}
+
+仍固定 $B,\beta>0$ 和 $0<q_-<1<q_+$。对满足 $q_-Q_0\le Q_j\le q_+Q_0$ 的扇区时间律，用 $\gamma(w)=\beta/\sqrt{w^2-a^2}$ 恢复纵坐标律 $P_j$，其中 $a=\beta/B$。固定 $0<r<1$。当存活曲线的一致误差至多为 $\epsilon$ 时，两条 $\gamma^r$ 分布的 $W_1$ 距离上确界在 $\epsilon\downarrow0$ 时为 $\epsilon^{(1-r)/3}(\log(1/\epsilon))^{(2+r)/3}$ 阶。当 $r=1$ 时，任意正的存活误差容许量都允许一对律，其纵坐标上尾差绝对值的积分为无穷。
+
+记 $P_0$ 为参考纵坐标律，$D(u)=P_1((u,\infty))-P_2((u,\infty))$。对固定的 $0<c<d$，累积零点计数给出 $(cG,dG]$ 中的出现次数为 $\Theta(G\log G)$。冻结定理 $\texttt{riemannHypothesis}$ 将计数涉及的临界带零点放在临界线上。该带内每次出现的参考质量为 $G^{-2}$ 阶，所以 $(cG,dG]$ 的质量为 $\log G/G$ 阶。二进带求和给出 $P_0((G,\infty))$ 的上界，第一个带给出同阶下界。固定权重比例上界保证 $r<1$ 时的 $r$ 阶矩有限。一维输运公式给出 $W_1=\int_0^\infty r u^{r-1}|D(u)|\,du$。由参考权重比例可知，$u>G$ 的贡献为 $O(G^{r-1}\log G)$。 [纵坐标下界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten) · [累积计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [冻结临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [输运公式，式 (2.37)](https://arxiv.org/pdf/1803.00567v4#page=36)
+
+取 $z=1/a-1/w$，记两条律在此坐标下为 $\mu_j$。当 $t\ge a$ 且 $s=1/a-1/t$ 时，两条止损变换 $\int(z-s)_+\,d\mu_j(z)$ 的差 $L(s)$ 等于 $(S_1(t)-S_2(t))/t$，故 $|L|\le\epsilon/a$。在 $G$ 和 $2G$ 映射所得的区间内，从纵坐标到 $z$ 的映射递减，所以严格上尾差 $H$ 的绝对值与 $|D|$ 只在原子上有差异。两端的 $|H|$ 及两条律在该区间的总质量均为 $O(\log G/G)$。估计端点时，利用两条律的总质量相等，以上尾的补集所对应的高纵坐标质量控制尾差，其中可能包含端点原子。由 $P_0([G,\infty))\le P_0((G/2,\infty))$ 得到所需上界。局部能量不等式把尾差平方的积分控制在 $O(\epsilon\log G/G)$。由 $z(u)=a^{-1}[1-(1+B^2/u^2)^{-1/2}]$ 可知，其导数的绝对值为 $B^2/[a u^3(1+B^2/u^2)^{3/2}]$。因此该区间在 $z$ 坐标中的长度为 $O(G^{-2})$，且 $|d(u^r)/dz|=O(G^{r+2})$。由 Cauchy–Schwarz，带内加权尾差为 $O(\sqrt\epsilon G^{r+1/2}\sqrt{\log G})$。所有实际纵坐标都大于 $10$，所以 $u\le10$ 时 $D(u)=0$。$10$ 以上的有界范围对应远离 $z=0$ 的固定区间，同一局部能量不等式给出 $O(\sqrt\epsilon)$ 的贡献。对尺度不超过 $G$ 的二进带求和，量级由最大尺度的估计控制。取 $G$ 为 $(\log(1/\epsilon)/\epsilon)^{1/3}$ 阶，使近端与远端贡献同阶。 [局部能量](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.local_energy_le)
+
+为得下界，从 $(4G,8G]$ 上的归一化参考限制向 $(G,2G]$ 上的归一化参考限制转移质量。它们分别是扇区时间的左带和右带。取 $\eta=\min(1-q_-,q_+-1)$ 和 $m=\theta\min(P_0((G,2G]),P_0((4G,8G]))$，其中 $0<\theta\le\eta$ 固定。乘以 $m$ 的两条限制律分别以 $\eta Q_0$ 为上界。有限定理从参考律中减去乘以 $m$ 的左带限制律，再加上乘以 $m$ 的右带限制律。存活曲线的增量介于零与 $m[w(G)-w(8G)]/w(G)=O(\log G/G^3)$ 之间。对纵坐标间隙 $[2G,4G)$ 中的阈值，移出质量的带严格位于阈值上方，移入质量的带位于阈值及以下。因此尾差绝对值等于 $m$。该间隙对加权积分的贡献为 $m[(4G)^r-(2G)^r]$，即 $G^{r-1}\log G$ 阶。给上述 $G$ 取足够大的常数因子，可将存活误差压到 $\epsilon$ 以内并得到同阶下界。 [有限带转移](lean:D5/S3/Analytic/Interpolation/RelativeBandRecovery.exists_relative_recovery_law_of_separated_bands)
+
+当 $r=1$ 时，正的权重比例下界迫使每条纵坐标律的一阶矩发散。把转移中的 $(4G,8G]$ 换成 $(4G,\infty)$，取 $a$ 为扇区时间的左端点。扇区时间跨度仍为 $O(G^{-2})$，因此可满足任意正的存活误差容许量。在 $4G$ 以上，尾差绝对值等于参考尾概率乘以 $m/P_0((4G,\infty))$，其积分发散。存活误差为零时，Williamson 精确反演确定原概率律。Lean 核验有限质量转移、存活误差上界和间隙内的精确尾差。纵坐标计数、变量替换与矩结论由书面推导给出。 [精确反演，命题 3.1(ii)](https://arxiv.org/pdf/0908.3750#page=10)
+
+### 对数压低后的零点纵坐标恢复 {#ou-rh-log-ordinate-recovery}
+
+沿用参考律和固定的双边权重比例。固定 $s>0$，当 $u\ge \exp(s+1)$ 时令 $F_s(u)=u/(\log u)^s$，在此阈值以下取非负、严格递增的 Lipschitz 延拓。当 $s>2$ 时，存活误差容许量 $\epsilon$ 趋于零时，$F_s$ 读出律之间的最坏 $W_1$ 误差为 $(\log(1/\epsilon))^{2-s}$ 阶。当 $0<s\le2$ 时，每条可行读出律的一阶矩都发散，且任意正的误差容许量下都存在一对可行律，其读出上尾差绝对值的积分与扩展 $W_1$ 距离均为无穷。存活误差为零时，上文的精确反演确定原概率律。
+
+记 $\nu$ 为正纵坐标上的计数测度。对 $0\le x\le y$，在半开区间 $(x,y]$ 上，$\nu$ 的质量等于零点计数 $N(x,y)$，包含解析重数。以密度 $2/[M(u^2+1/4)]$ 对 $\nu$ 加权得到 $P_0$，其中 $M$ 是配对归一化常数，即第一 Li 系数的两倍。冻结定理 $\texttt{riemannHypothesis}$ 给出这些零点的实部为 $1/2$，从而可用正纵坐标上零阶 Li 核的求和恒等式，把 $P_0$ 的总质量算为 $1$。 [冻结临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+对充分大的 $G$，实际谱测度定理给出 $\int_{u>G} F_s(u)\,dP_0(u)$ 的上下界。当 $s>2$ 时，两界同为 $(\log G)^{2-s}$ 阶。当 $s\le 2$ 时，严格尾矩发散。尾矩结论由无条件零点计数和密度估计得到。权重比例下界把发散传给每条可行律。 [实际谱测度的归一化与尾矩](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail)
+
+这一阶估计还可以细化。固定 $s>2$，记 $W_s(G)=\int_{u>G}u/(\log u)^s\,dP_0(u)$。截点充分大时，它只用到上面定义的高纵坐标读出。主项的两个系数来自零点的累积计数。
+
+::: {.theorem #thm-ou-rh-log-tail-two-terms title="正纵坐标严格尾矩的两项渐近" lean="D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail_twoTerms"}
+对每个实数 $s>2$，存在 $G_0>1$ 和 $C\ge0$，使得每个 $G\ge G_0$ 都满足
+$$
+\begin{aligned}
+W_s(G)&=\frac{1}{\pi M}\left[\frac{(\log G)^{2-s}}{s-2}
+-\log(2\pi)\frac{(\log G)^{1-s}}{s-1}\right]+R_s(G),\\
+|R_s(G)|&\le C\,\frac{(\log G)^{2-s}}{G}.
+\end{aligned}
+$$
+:::
+
+::: proof
+对 $(G,V]$ 上带解析重数的计数测度分部积分。累积计数主项的导数为 $\log(t/(2\pi))/(2\pi)$，它与 $1/[t(\log t)^s]$ 相乘后积分，给出上式的两项。累积计数误差控制端点项和余项积分，分母从 $t^2$ 换回 $t^2+1/4$，修正量至多为未修正尾积分的 $1/(4G^2)$。完整证明由 Lean 内核检查。
+:::
+
+分部积分采用严格下端点，即使 $G$ 是零点纵坐标，$W_s(G)$ 也排除该处质量。Brent、Platt 和 Trudgian 的定理 1 与引理 3 采用端点半权重。参考律的尾矩渐近式由无条件计数推出。下面的恢复率还取决于可行律的权重约束与存活误差。 [Brent、Platt 与 Trudgian，定理 1、引理 3](https://arxiv.org/abs/2009.13791v1)
+
+当 $s>2$ 时，把读出截到 $R=F_s(G)$。记 $p_1,p_2$ 为两条纵坐标律相对于 $P_0$ 的密度。两条读出律共享参考律 $(F_s)_\#P_0$。由于 $F_s$ 严格递增，读出密度在其像集上等于 $p_j\circ F_s^{-1}$。参考读出的一阶矩有限。共同参考律的截断定理把原距离控制在截断后距离与下列罚项之和以内
+$$
+ \int_{u>G}\! |p_1(u)-p_2(u)|[F_s(u)-F_s(G)]\,dP_0(u)
+ \le (q_+-q_-)\int_{u>G}[F_s(u)-F_s(G)]\,dP_0(u).
+$$
+密度之差体现两条律共有质量的相消。截断定理中积分前的系数能在两点分布及其共同参考律上取到。[共同参考测度下的截断估计](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
+
+若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。共同参考律下的罚项由严格尾矩估计控制在所求量级。
+
+为得下界，沿用上文对 $\eta$ 与 $m$ 的取法，将质量从 $(4G,\infty)$ 上的归一化参考限制移到 $(G,2G]$ 上的归一化参考限制。两段参考质量均为 $\log G/G$ 阶。转移满足权重比例，存活误差为 $O(\log G/G^3)$。对 $u>4G$，纵坐标严格上尾差的绝对值恰为 $\kappa P_0((u,\infty))$，其中 $\kappa=m/P_0((4G,\infty))$ 有与 $G$ 无关的正下界。读出阈值在 $F_s(4G)$ 以上的尾差积分为
+$$
+ \kappa\int_{u>4G} [F_s(u)-F_s(4G)]\,dP_0(u).
+$$
+对截点 $F_s(4G)$ 以上的非负超额部分积分其严格上尾，即得这个等式。
+
+令 $L,H$ 分别为这两个带的归一化参考限制，取 $C=P_0-mH$。权重约束保证 $C$ 非负且有限。转移前后两条律为 $C+mH$ 与 $C+mL$。用同一个 $F_s$ 推前这三个分量，再在读出轴上取截点 $c=F_s(4G)$。$L$ 的读出位于 $c$ 左侧，$H$ 的读出位于 $c$ 右侧。有序质量转移定理给出两条读出律的扩展 $W_1$ 距离，等于上式加上
+$$
+ m\int [F_s(4G)-F_s(u)]\,dL(u).
+$$
+这里的扩展距离取所有耦合的绝对距离成本下确界，允许值为无穷。附加项非负且有限。 [有序质量转移的精确成本](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
+
+对充分大的 $G$，$F_s(G^2)\ge 2F_s(4G)$，所以上式中的参考超额矩至少为 $G^2$ 以上严格参考矩的一半。当 $s\le 2$ 时，该矩发散，因而每个耦合的成本都是无穷。当 $s>2$ 时取 $G=\epsilon^{-1/2}$，在充分小的 $\epsilon$ 下满足存活误差容许量。此时 $\log(G^2)=\log(1/\epsilon)$ 给出同阶下界。从参考尾矩和精确转移成本推出这些恢复率所用的截断、比值及渐近估计为书面推导。
+
+#### 固定权重界下的精确常数 {#ou-rh-log-ordinate-sharp-constant}
+
+固定 $s>2$，记 $\mathcal E_s(\epsilon)$ 为上述概率律对在生存函数容差 $\epsilon$ 下的读出 $W_1$ 上确界。令 $L=\log(1/\epsilon)$、$\Delta=q_+-q_-$、$C_s=\Delta 3^{s-2}/(\pi M(s-2))$。当 $\epsilon$ 趋于零时，
+$$
+\mathcal E_s(\epsilon)
+=C_s L^{2-s}+C_s(2-s)L^{1-s}\log L+O(L^{1-s}).
+$$
+余项中的常数可以依赖固定模型参数、权重界和 $F_s$ 的延拓。
+
+上界取 $G=(L/\epsilon)^{1/3}$。以 $v=\sqrt u$ 为变量，截断读出 $F_s(\min(v^2,G))$ 的 Lipschitz 常数为 $O(\sqrt G/(\log G)^s)$。在固定有界区间上使用读出的 Lipschitz 延拓。在高纵坐标区间，截断前的导数绝对值至多为 $2v/(\log(v^2))^s$，此上界在 $\log(v^2)>2s$ 后单调增加。超过 $\sqrt G$ 后函数为常数，故全域仍满足该界。平方根读出的恢复估计给出截断距离上界
+$$
+O\left(\frac{\sqrt G}{(\log G)^s}\epsilon^{1/6}L^{5/6}\right)=O(L^{1-s}).
+$$
+共同参考律的截断界至多再加 $\Delta W_s(G)$。该上界对所有可容许律对统一成立。
+
+下界取 $H=(G,\infty)$ 和 $J=(cG,2cG]$，其中 $0<c<1/2$ 固定。记 $m=P_0(H)$、$n=P_0(J)$、$k=m/n$、$\alpha=1-q_-$、$b_0=q_+-1$。可将 $c$ 取得足够小，使所有充分大的 $G$ 都满足 $kb_0\le\alpha$ 和 $k\alpha\le b_0$。事实上，累积零点计数和参考权重给出 $P_0(H)\le C\log G/G$，以及充分大的 $x$ 上 $P_0((x,2x])\ge c_0\log x/x$，其中 $C,c_0$ 为与 $G$ 无关的正数。取 $x=cG$，最终有 $m/n\le 2Cc/c_0$。
+
+令两条律在 $H$ 上的密度分别为 $q_-$ 和 $q_+$，在 $J$ 上分别为 $1+k\alpha$ 和 $1-kb_0$，其余处均为一。质量平衡保证两条律均为概率律，关于 $k$ 的两条不等式保证所给权重界。它们的差将质量 $\Delta m$ 从 $J$ 的归一化限制迁移至 $H$ 的归一化限制。Lean 构造给出共同部分和等质量的两个剩余部分。 [非对称权重界的达到构造](lean:D5/S3/Geometry/ProbabilityTransport/AsymmetricBandSaturation.asymmetric_band_saturation)
+
+迁移涉及的扇区时间均在 $a$ 与 $w(cG)$ 之间。对任意阈值，生存核在此区间的取值幅度至多为 $(w(cG)-a)/a$。因而生存函数之差为 $O(mG^{-2})=O(\log G/G^3)$。取 $G=K(L/\epsilon)^{1/3}$，其中固定的 $K$ 足够大，即可保证差至多为 $\epsilon$。读出保留两区间的次序。在 $F_s(G)$ 处应用有序质量迁移的精确代价，得到读出距离下界
+$$
+\Delta\int_H [F_s(u)-F_s(G)]\,dP_0(u)
+=\Delta W_s(G)-O((\log G)^{1-s}),
+$$
+其中 $m F_s(G)=O((\log G)^{1-s})$。较低区间产生的另一项为非负。 [有序质量迁移的精确代价](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
+
+两处所取的 $G$ 均满足 $\log G=(L+\log L)/3+O(1)$。严格参考尾矩给出 $W_s(G)=(\log G)^{2-s}/(\pi M(s-2))+O(L^{1-s})$。展开首项幂即得到所示两个系数。余项界留下 $L^{1-s}$ 的系数待定。Lean 核验了参考尾矩估计、截断不等式、概率律构造和有序迁移恒等式。匹配的截断尺度和上确界展开由上述书面推导给出。
+
+### 每次用一个时间戳估计坐标曲率
+
+由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
+$$
+m_2(B)=B^2-2B^2S(a)+2\beta^2\int_a^b S(t)t^{-3}\,dt.
+$$
+给定 $w\ge a$，把 $(1-t/w)t^{-3}$ 从 $a$ 积分到 $w$，得到 $1/(2w^2)+1/(2a^2)-1/(aw)$，再取平均。若两条曲线使用同样的端点界，在 $[a,b]$ 的一致误差至多为 $\epsilon$，则曲率变化至多为 $(3B^2-\beta^2/b^2)\epsilon$。该上界由积分系数的绝对值与 $a$ 处读数的系数相加得到。
+
+每个完整时间戳可直接给出一个估计量
+$$
+Y(T)=
+\begin{cases}
+ B^2,&T\le a,\\
+ -\beta^2/T^2,&T>a.
+\end{cases}
+$$
+给定 $W=w$，在均匀分布上积分得 $\mathbb E(Y\mid W=w)=\beta^2/w^2$。取 $n$ 次独立运行的平均即为曲率的无偏估计，由 Hoeffding 不等式，误差超过 $e>0$ 的概率不超过 $2\exp(-ne^2/(2B^4))$。以无噪声方式在间距 $\Delta\le a$ 的网格上读地址时，相邻切换间隔至少为 $a$，首次读到不同地址就能检出第一次切换。记录时间向上取整至多 $\Delta$。$T$ 是长度至少为 $a$ 的均匀分布的混合，密度上界为 $1/a$。因此取整使估计量的均值改变至多 $3B^2\Delta/a$，这里使用上面的生存函数恒等式。对取整后的估计量，把积分延到 $b+\Delta$。围绕其均值的集中界相同。
+
+### 同步有限部分的误差敏感性
+
+把实际谱律归一化为概率并固定 $B$。对充分大的 $G$，把 $[G,2G]$ 与 $[4G,8G]$ 的较小质量的四分之一记为 $\delta_G$。从前一段移出这部分概率，在后一段补入，在每一段内沿用已有权重的比例。各点相对权重都在 $[3/4,5/4]$ 内。按重数计数并对 $a_\gamma/M$ 作分部求和，得 $\delta_G\asymp\log G/G$。每个例子的谱权重仅在有限多个点发生变化，保留最前两项尖点项。
+
+涉及的纵坐标都满足 $W=a+O_B(G^{-2})$。对 $w,w'\ge a$，两条折线在较小的段弧用时处达到最大差，所以 $\sup_{t\ge0}|(1-t/w)_+-(1-t/w')_+|\le |w-w'|/a$。对移出与补入的分布作平均，得 $S$ 的一致变化为 $O_B(\log G/G^3)$。$C_B/B$ 的变化是 $\gamma^2/\sqrt{\gamma^2+B^2}$ 对概率变化的积分乘以 $M$。该函数递增且渐近于 $\gamma$，因此对充分大的 $G$，后一段的函数值比前一段至少大一个正的常数乘 $G$。所以 $C_B/B$ 的变化至少为一个正的常数乘 $\log G$。精确生存曲线确定有限部分，在上述相对权重界内，任意小的曲线误差也容许无界的有限部分变化。
+
+同一例子也给出固定次数 $n$ 的精确时间戳所能达到的误差下界。$[0,w]$ 与 $[0,w']$ 上均匀分布的总变差距离等于 $|w-w'|/\max(w,w')$。在两段上取平均，单次运行分布的总变差距离为 $O_B(\log G/G^3)$。用耦合可知 $n$ 次独立运行的乘积分布距离至多为该界的 $n$ 倍。给定任意精度，若两个系数之差超过两倍精度，同一估计量在两种模型下的成功事件便作为数据集合彼此不交。两者中较大的错误概率至少为一减去乘积分布距离再除以二。
+
+### 每次运行记录一次或两次切换
+
+对上述分段重加权，若每次只记录一个精确首次切换时间戳，要把两种谱律的区分错误率控制在固定的 $1/2$ 以下，所需独立运行次数为 $\Theta_B(G^4/\log^2 G)$。在 $[0,a]$ 上，首次切换时间的密度差为 $O_B(\delta_G/G^2)$。在 $a$ 之后，密度差为 $O_B(\delta_G)$，且支撑宽度为 $O_B(G^{-2})$。在高段最大段弧用时与低段最小段弧用时之间，密度差为 $\delta_G$ 阶，且该区间长度为 $G^{-2}$ 阶。对充分大的 $G$，一个固定低纵坐标在整个受影响区间提供正密度下界，两种密度的上界都为 $1/a$。因此平方 Hellinger 距离为 $\delta_G^2/G^2$ 阶。这里该距离指两种密度的平方根之差的平方积分。
+
+若每次记录相邻两次切换的精确时间戳，两者之差就是 $W$，且两次切换均在 $2b$ 内发生。可按读到的不同 $W$ 分解联合分布，给定 $W$ 后，两种谱律下的首次时间戳服从同一个均匀分布。联合分布的平方 Hellinger 距离即两个谱律的平方 Hellinger 距离。在两个改变的段上，相对权重变化等于 $\delta_G$ 除以各段质量，两个质量都是 $\delta_G$ 阶。因此平方 Hellinger 距离为 $\delta_G$ 阶，所需运行次数为 $\Theta(G/\log G)$。
+
+两种观测方式的亲和度都等于一减去一半平方 Hellinger 距离。独立运行时亲和度相乘。用亲和度控制总变差得到样本量下阶，似然比检验的两类错误概率之和不超过乘积分布的亲和度，给出上阶。
+
+若时间网格间距 $\Delta$ 小于 $W(2G)-W(4G)\sim 3aB^2/(32G^2)$ 的一半，记录两次切换仍达到同一运行次数阶。两个向上取整的时间戳之差至多偏离真实段弧用时 $\Delta$。以间隔中点作为阈值，两段经取整后仍落在阈值两侧。记录用时小于阈值的事件包含高段，且只可能来自至少为 $G$ 阶的纵坐标，所以其概率为 $\delta_G$ 阶。重加权使该概率恰好增加 $\delta_G$。这个伯努利读出的平方 Hellinger 距离为 $\delta_G$ 阶，因而在该时间分辨率下达到上述样本阶。

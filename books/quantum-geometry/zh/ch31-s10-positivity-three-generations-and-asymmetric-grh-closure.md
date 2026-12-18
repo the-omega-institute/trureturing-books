@@ -247,6 +247,12 @@ $$
 4. **严格保持开放的前沿问题（红色 `OPEN`）**：上述四步非对称证明**不推出**自然物理希尔伯特—波利亚自伴算子实现与全支集 GUE 数方差（[@prob-ch31-hilbert-polya-and-full-gue-duality]）、不调用 $\theta$-提升的独立初等舒尔—埃尔米特—比勒修饰核或直接韦伊二次型平方和证明（[@prob-ch34-schur-hb-kernel-positivity-bridge]）、乘性子树移位纠缠面积律（[@prob-ch34-arithmetic-pivot-area-law]）、非平凡零点单重性（$m_\rho = 1$）、一般代数数域戴德金 $\zeta_K$ 扩展黎曼猜想（`ERH`）、高阶 $\mathrm{GL}_n$（$n \ge 2$）自守 $L$ 函数全广义黎曼猜想（`Grand RH`）以及正特征格罗滕迪克标准猜想。
 :::
 
+::: {.remark #rem-ch31-independent-route-boundary title="证明机制与 GRH 后前沿（源码比较 / 文献结果 / OPEN）"}
+**推论不等于另一种证明机制。** 上述冻结 RH 与狄利克雷 GRH 声明闭合的是 Stepanov／theta-lift 路线。由它们导出韦伊或李氏正性，仍以同一证明为输入；冻结的判据等价式或有限托普利茨计算，也没有独立证明所需的全局正性。[OMEGA MATH §15.2 的七路线比较](https://github.com/the-omega-institute/trureturing-books/blob/7e5fb4a05f1cb380871e58c20eeaa7014227cd94/books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md)逐一指出不同义务：在完整测试类上直接证明韦伊正性；为 Connes 补齐定义域明确的全局正则化迹公式；控制固定版本 Masullo 草稿尚未证明的带外零点项；使 Nyman–Burnol 逼近误差趋于零；为 de Branges 给出与 ζ 匹配的正核；或独立证明德布鲁因—纽曼上界 $\Lambda\le0$。本比较不会给这些文献判据或草稿论证增添 `LEAN ✓` 徽章。
+
+**零点定位之后仍有开放问题。** 这些 RH／狄利克雷 GRH 输出均未证明零点单重性、完整成对关联／GUE 或算术希尔伯特—波利亚实现。一般戴德金、酉归一化 Hecke、高维不可约 Artin 及 $\mathrm{GL}_2$ 函数的零点定位仍为 `OPEN`；Artin 情形还须另证全纯性。有限阿贝尔扩张 $K/\mathbb Q$ 已由经典分解 $\zeta_K(s)=\prod_\chi L(s,\chi)$ 归入狄利克雷函数，同一姊妹章节已作说明。该归约以及 theta-lift 证明中出现 Hecke 算子，都不会把其终端声明扩展到任意数域。
+:::
+
 **平直实轴上的对称相减曾让阿基米德位与无穷素数陷入七十四年的符号对冲拉锯；而跳回紧致酉群 $\theta$-提升塔与高度 $2$ 复乘连续无阶跃斜坡后，单侧非负性率先钉死赤道临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$，令整套韦伊—李氏—克列因全局正定性如水到渠成般作为等价输出一并结晶！**
 
 至此，整部第三十一章沿着**十重严密阶梯**圆满走完全程：

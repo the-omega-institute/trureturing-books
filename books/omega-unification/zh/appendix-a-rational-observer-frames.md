@@ -865,6 +865,7 @@ D.7 的[原生三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.
 | 在全部 $\mathcal P$ 上保留原生词变换，要求满射堆记录 | $W\cong S_4$，二十四状态类 | 最大源核 $L_*$；每个有限或无限忠实堆记录都唯一映到 $W$，二十四类取等核唯一；$W$ 的精确有符号拉回为 $J$ |
 | 在全部 $\mathcal P$ 上只要求满射原生等变集合记录，且目标作用忠实 | [九状态目标 $Y_9$](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement)，一个不动点与两个四点因子轨道 | 精确最小值九；全部最小映射见 (15)–(20)，不同最小关系无忠实共同粗化；与 $W$ 无源交换因子，两个方向均不成立 |
 | 在每条 $\mathcal P$ 射线上精确保留任意两原生词的输出相等性，要求满射等变记录 | [三百三十六状态记录](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result)，六轨道大小为 $144,72,48,48,12,12$ | 精确最小值；全部有限映射、关系及全局重命名有完整分类；无最大有限关系；到九状态映射的因子有精确参数判据，每个最小关系都与固定 $W$ 关系不可比较 |
+| 在每个输入处保持原生词输出相等性时，给定中心周围多大的射影角球能保持同一标签？ | [逐点最优半径与达到条件](appendix-a-rational-native-angular-stability.md#ou-rational-native-angular-stability-result) | 最优半径为正时须区分临界开球与闭球，另见[固定映射的半径](appendix-a-rational-native-angular-stability.md#ou-rational-native-angular-stability-comparison) |
 | 将有符号 $M$ 关系精确延拓到 $\mathcal P$ | $Q_M$，一百九十二状态类 | 所有有限或无限精确 $M$ 延拓的最粗者 |
 | 将固定 $N$ 或 $N'$ 关系精确延拓到 $\mathcal P$ | 不存在 | 有理共轭交换这两个不同核 |
 | 将有符号 $R$ 关系精确延拓到 $\mathcal P$ | $S_3$，六状态类 | 最少六类；作用不忠实，丢失原生轴向 $V_4$ |

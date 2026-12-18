@@ -2,9 +2,9 @@
 
 > *“统一量子力学与广义相对论”*
 
-给定八个振幅，把它们的布居放在矩阵对角线上，相干项放在非对角线上。固定读出基底并削弱相干，布居不变，纯度不会升高。这一步把[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)的 `64 = 56 + 8` 槽位分解变成可以手算的密度矩阵。接下来的问题是，矩阵中保留下来的读数何时足以恢复几何，何时还须另给度规、物质耦合或观测规则。
+给定八个振幅，把它们的布居放在矩阵对角线上，相干项放在非对角线上。固定读出基底并削弱相干，布居不变，纯度不会升高。这一步把[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)的 `64 = 56 + 8` 槽位分解变成可以手算的密度矩阵。接下来的问题是，矩阵中保留下来的读数何时足以恢复几何，何时还须另给度规、物质耦合或观测规则。 这个三胞模型沿用[§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3)的共同门与逐因子复合条件。给定初态 $\boldsymbol\psi$、读出基底以及有理捏合强度 $\eta$，本节定义 $\mathbf{\Omega}(\boldsymbol\psi,\eta)$，再考察其读数与几何量的关系。将这些选择用于具体物理系统还需给出相应的测量或动力学条件。
 
-[§39.13.1](#sec-ch39-43-1)构造有理世界算符 $\mathbf{\Omega}$，计算固定基捏合下的纯度，并给出贝尔种子的互补圆和部分转置反例。[§39.13.2](#sec-ch39-43-2)把紫外、时间、等效原理、物质耦合与视界五个问题化为可检验的有限模型。[§39.13.3](#sec-ch39-43-3)汇总读数与证据。物质耦合、连续统爱因斯坦方程和跨视界动力学仍是开放问题，并延续到[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)。
+[§39.13.1](#sec-ch39-43-1)构造有理世界算符 $\mathbf{\Omega}$，计算固定基捏合下的纯度，并给出贝尔种子的互补圆和部分转置反例。[§39.13.2](#sec-ch39-43-2)把紫外、时间、等效原理、物质耦合与视界五个问题化为可检验的有限模型。[§39.13.3](#sec-ch39-43-3)汇总读数与证据。物质耦合、连续统爱因斯坦方程和跨视界动力学仍是开放问题，并延续到[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)。 本节使用的模型条件见 [@rem-ch39-world-operator-model-inputs]。
 
 ---
 
@@ -34,7 +34,7 @@
    \Omega_{ii}(\boldsymbol{\psi}, \eta) \;:=\; \frac{\psi_i^2}{N^2}, \qquad \Omega_{ij}(\boldsymbol{\psi}, \eta) \;:=\; (1 - \eta)\frac{\psi_i \psi_j}{N^2}\;\;(i \neq j), \qquad \operatorname{Tr}\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)\bigr) \;\equiv\; 1, \qquad \mathbf{64} \;=\; \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}.
    $$
 
-   矩阵的八个对角位置与五十六个非对角位置对应[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的 `Chair44` 槽位计数。设 $\rho=\boldsymbol{\psi}\boldsymbol{\psi}^{\mathsf T}/N^2$，则 $\mathbf{\Omega}=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 是两种密度矩阵的凸组合。
+   矩阵的八个对角位置与五十六个非对角位置对应[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的 `Chair44` 槽位计数。设 $\rho=\boldsymbol{\psi}\boldsymbol{\psi}^{\mathsf T}/N^2$，则 $\mathbf{\Omega}=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 是两种密度矩阵的凸组合。捏合基确定哪些矩阵元被压低。固定这组基与种子 $(1,1,0,\dots,0)$ 时，$|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 的投影概率是 $1-\eta/2$，所以 $\eta=1/3,2/3$ 可分别给出 $5/6,2/3$（手工推导）。选择其一需要另外给定衰减机制或概率权重。三胞整体的封闭幺正演化保持纯度。在三胞内部丢弃一胞可给出两胞的约化去相干，此时需指定相互作用和保留的子系统。若用更大复合的纯化同时保留三胞输出，丢弃的环境是额外资源。
 
    $$
    \mathbf{\Omega}(\boldsymbol{\psi}, \eta) \;=\; \frac{1}{N^2}\begin{bmatrix}
@@ -303,7 +303,7 @@ $$
 
 若要得到由物质自身维持的静态源，可以先指定一个非相对论的 Schrödinger–Poisson 模型。用同一开格点 Poisson 算子表述吸引势，对任意正耦合和给定正范数，都有指数局域的驻波。所有能量极小态都集中在一个空间奇偶子格，因而只在该子格产生库仑尾。若把势改由一个标量波方程驱动，并将初始势与速度匹配到 Poisson 值，则在固定网格和有限时间内，势和物质分别在一致范数和平方范数下以 $O(c^{-2})$ 收敛。势的误差阶可由单点算例达到。 [束缚态与奇偶选择](https://github.com/the-omega-institute/trureturing-experiments/tree/dcbb61cf96301664f42888c3ea7e08392385fa7e/experiments/quantum-geometry/centered-schrodinger-poisson) [动力学势的 Poisson 极限](https://github.com/the-omega-institute/trureturing-experiments/tree/a291d9e0335687456925e2c42fbc9d2bdd3a6696/experiments/quantum-geometry/centered-schrodinger-wave)
 
-固定步长下，具有同一 Poisson 成对势的线性多体 Hamilton 算子，在乘积初态和平均场缩放下给出这一 Schrödinger–Poisson 演化。两组相关初态可以有相同的单粒子态和全部奇偶占据概率，却在双模实验中保留不同的相干读数，差异在多体极限仍存在。这里的成对相互作用和标量波方程均由模型给定。量子度规和非线性相对论反作用仍为开放问题。 [乘积极限与相关初态](https://github.com/the-omega-institute/trureturing-experiments/tree/bdf849e4e45f27a14ec20e117ecf2c084109a246/experiments/quantum-geometry/centered-quantum-mean-field)
+固定步长下，具有同一 Poisson 成对势的线性多体 Hamilton 算子，在乘积初态和平均场缩放下给出这一 Schrödinger–Poisson 演化。两组相关初态可以有相同的单粒子态和全部奇偶占据概率，却在双模实验中保留不同的相干读数，差异在多体极限仍存在。这里的成对相互作用和标量波方程均由模型给定。 [乘积极限与相关初态](https://github.com/the-omega-institute/trureturing-experiments/tree/bdf849e4e45f27a14ec20e117ecf2c084109a246/experiments/quantum-geometry/centered-quantum-mean-field) 本节的线性自旋二方程给出指定源的响应，[附录 Q 的辐射约束](appendix-q.md)也在指定的几何与物质数据下求解（`MODEL`）。要从三胞态得到时空曲率，还需给出时空度规或离散联络、从态到局域守恒应力的映射、两者的耦合及初边值条件，并校准时钟或潮汐探针。由三胞态定出这些几何与源数据，并导出一般耦合演化，仍是 `OPEN`。
 
 在固定外源的标量波模型中，量子化的势场仍给出有限的 Poisson 能量。相对于自由场真空，要有 Fock 空间中的基态，每个空间奇偶子格的源量都必须为零。两个源的相对相干位移平方可积，当且仅当八个子格的源量逐一相同。同一单位源移到相邻点便能改变这一判据，即使总源量相同。若场从共同真空出发而两支奇偶源量不同，固定波速下的长时可见度趋零，固定时刻的快波极限则趋于一。 [量子标量源的红外复算](https://github.com/the-omega-institute/trureturing-experiments/tree/174b1ceb85d3b1fbb2cd5980c6d825a040789adc/experiments/quantum-geometry/centered-quantized-source)
 
@@ -642,9 +642,9 @@ $$
 
    两个相距四分之一圈的四元数相位等权时，所得平均与均匀制备相同。原三角形取权重 $3/4$ 和 $1/4$ 时，对同一射线换用两个相差四分之一圈的相位原点，平均读数的距离平方变为 $64/289$。逐拍套用均匀平均信道时，在模型中为每一拍重新制备条件相位。[相位偏差复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1741e09ae9d7dd318a579d2ba5bb45397fa803b6/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
 
-   若模型允许相位分布随输入射线变化，去掉左端旋转后，输入 Bloch 向量 $r$ 的所有相位读数都在圆心 $cr$、半径 $\sqrt{1-c^2}$ 的切向圆上。若平均读数对 $r$ 是仿射的，径向恒等式 $r\cdot M(r)=c$ 强制它具有形式 $M(r)=cr+a\times r$。比较 $r$ 与 $-r$ 先排除平移项，再由二次型恒定得到线性部分的对称分量为 $cI$。可以用均匀相位读数和指向 $a\times r$ 的圆周读数混合实现这个平均。后者的权重为 $|a\times r|/\sqrt{1-c^2}$，因此对所有射线可行的条件是 $|a|\le\sqrt{1-c^2}$。偏移为零时完全均匀取相位。半径为零时只能取 $a=0$。 [制备规则的推导](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7463794362)
+   若模型允许相位分布随输入射线变化，去掉左端旋转后，输入 Bloch 向量 $r$ 的所有相位读数都在圆心 $cr$、半径 $\sqrt{1-c^2}$ 的切向圆上。若平均读数对 $r$ 是仿射的，径向恒等式 $r\cdot M(r)=c$ 强制它具有形式 $M(r)=cr+a\times r$。比较 $r$ 与 $-r$ 先排除平移项，再由二次型恒定得到线性部分的对称分量为 $cI$。可以用均匀相位读数和指向 $a\times r$ 的圆周读数混合实现这个平均。后者的权重为 $|a\times r|/\sqrt{1-c^2}$，因此对所有射线可行的条件是 $|a|\le\sqrt{1-c^2}$。偏移为零时完全均匀取相位。半径为零时只能取 $a=0$。 [制备规则的推导](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7463794362) 在固定三角形及逆向的原生两步模型中，两次单独相位标定均完全退极化。保留提升态并关联两步符号时，射线仿射终点的振幅仍可非零。首步块概率只依赖射线时的尖锐上限是 $288/625$，允许依赖完整提升态时为 $72/125$。后一边界的归一化 Choi 最小特征值为 $-19/500$。 [相位配置与复算](https://github.com/the-omega-institute/trureturing-experiments/pull/3673) · [平衡矩盘的形式证明](https://github.com/the-omega-institute/trureturing/pull/43856)
 
-   沿非零的 $a$ 选取第三个 Bloch 轴。若 $a=0$，第三轴可任取。记 $w=|a|$，则统一的线性单比特映射把 $(x,y,z)$ 送到 $(cx-wy,wx+cy,cz)$。Lean 验证了它保持迹，并且完全正当且仅当 $-1/3\le c\le1$ 且 $4w^2\le(1-c)(1+3c)$。例如 $c=0$ 时，$w=1/2$ 恰在边界，$w=3/5$ 仍把 Bloch 球映入自身，但其归一化 Choi 矩阵有特征值 $-1/20$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec) · [六组有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/034348ffe944299c6f7ac8ea787ea890588e8bdd/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+   沿非零的 $a$ 选取第三个 Bloch 轴。若 $a=0$，第三轴可任取。记 $w=|a|$，则统一的线性单比特映射把 $(x,y,z)$ 送到 $(cx-wy,wx+cy,cz)$。Lean 验证了它保持迹，并且完全正当且仅当 $-1/3\le c\le1$ 且 $4w^2\le(1-c)(1+3c)$。例如 $c=0$ 时，$w=1/2$ 恰在边界，$w=3/5$ 仍把 Bloch 球映入自身，但其归一化 Choi 矩阵有特征值 $-1/20$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec) · [六组有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/034348ffe944299c6f7ac8ea787ea890588e8bdd/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md) 将此原生模型推广到 $n$ 个产品提升态，用乘积为正的均匀符号掩码关联第二步。各真子系统仍完全退极化。设局部斜转移幅度为 $\eta\le72/125$，则联合终点的线性延拓正性恰要求 $(2\eta)^n\le2$，完全正性恰要求 $\eta\le1/2$。折叠区域如何实现 Bell 读出仍开放。 [多原胞复算](https://github.com/the-omega-institute/trureturing-experiments/pull/3675)
 
    两个原胞即使各自测得同一个斜相位信道，也还需指定同次运行中两个误差标签的联合分布。这里取一个预制单态，两边先施加泡利门，再施加同一个固定旋转。令 $d=\sqrt{c^2+w^2}$，边缘概率均为 $(1+c+2d,1-c,1-c,1+c-2d)/4$（按 $I,X,Y,Z$ 排列）。各向同性输出的关联张量为 $-tI_3$ 时，在所有满足边缘条件的联合分布中，可达参数恰为 $\max(-1/3,2d-1)\le t\le1$。[固定泡利边缘下的冻结定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/WernerPauliCoupling.exists_hopfWernerTensor_iff)
 

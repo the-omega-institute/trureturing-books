@@ -143,6 +143,58 @@ $E_a$ 是在第 $a$ 行的顶点标架上的去相干（把那个标架下的非
 
 从一个顶点看，它所在的标架是一行 $b$，它被送到轴顶点当且仅当 $a_n=b$；这条链在“是不是 $b$”上的投影就是上面顶点类型的两状态链。
 
+**固定佩尔种子的读出（手工推导）。** 取佩尔种子 $(m,n)=(2,1)$，初始态只占据一叶。该叶的密度矩阵为 $ww^{\mathsf T}/10$，其中 $w=(2,1,1,-2)$，槽位顺序为 $(00,01,10,11)$。每拍选定 64 个原生门地址中的一个，按上述规则换叶、共轭、捏合，再取归一化平方。各拍共用同一个外给的 $\eta\in[0,1]$。在选择末端设置前，先确定制备门序列，或确定同一强度下对已完成序列的共同混合。固定的联合分析器忽略叶标签，读取叶内两个因子的四项泡利奇偶期望，得 $S=E_{ZZ}+E_{ZX}+E_{XZ}-E_{XX}$。[制备协议与末端奇偶读出](https://github.com/the-omega-institute/trureturing-experiments/blob/e41c48ef4f9d5df1d5f82a5d2092d49e9b3659ca/experiments/ch39-omega-research/replay/ch39-folded-pell-positive-pinching.md#L10-L76)
+
+::: {.theorem #thm-klein64-pell-fixed-retention-gap lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.score_gap"}
+对上述固定初态及实验室读出，每个固定强度 $0<\eta\le1$ 都存在 $\delta_\eta>0$，使该强度下任意有限原生门词满足 $|S|\le 2\sqrt{2}-\delta_\eta$。
+:::
+
+::: {.theorem #thm-klein64-pell-full-retention-bound lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.full_retention_score_bound"}
+在全保留 $\eta=0$ 时，对这个固定初态和实验室读出，任意有限原生门词都满足 $|S|\le14/5$。
+:::
+
+::: {.theorem #thm-klein64-pell-retention-nine-tenths lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellBellReadoutCap.realLaboratory_bound"}
+**保留率为 $9/10$ 时的 Bell 读出界。** 固定 Pell 初态与同一实验室 Bell 读出。每拍采用保留率 $9/10$ 时，每个有限原生词的得分满足 $|S|\le14121/5000$。
+:::
+
+在 $\eta=1/10$ 时，上确界落在 $(28211/10000,14121/5000]$ 内。同一地址重复五次给出 $S>28211/10000$。随动标架下，每拍捏合保持一行泡利系数，其余六项乘以 $1-\eta$。末端读出的十字形支撑也随标架输运。若十字中心错开，最多两项同时落在态的支撑上，故 $|S|\le2$。若中心对齐，标架固定第 3 行和第 3 列，末拍只可能保持第 1 行或第 2 行。此时正性约束和平方后的迹权重给出上述任意有限拍的界。[任意有限拍的推导与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ce293e97356239e8c27cf1cae76ebd9f42777dd1/experiments/ch39-omega-research/replay/ch39-folded-pell-all-depth.md)
+
+在同一模型中，当 $\eta\in[467799/2500000,1]$ 时，任一非空序列都满足 $|S|<14/5$，空序列取到 $14/5$。一个固定的 75 拍原生序列在整个区间 $[0.187100899,0.187100901]$ 上严格超过 $14/5$。另一个 2,358,603 拍序列在 $\eta=0.1871010966621$ 也严格超过该值。由有限序列得分的连续性、全深度上界及种子的统一隔离，使某个有限原生序列达到 $|S|>14/5$ 的正强度上确界 $\eta_{\sup}$ 满足 $0.1871010966621<\eta_{\sup}<0.1871196$。在比较区间 $[0.187068,0.18715]$ 内，满足 $|S|\ge14/5$ 的非空序列的末三拍保留行必为 132 或 231。在 $\eta_{\sup}$ 处，固定强度的接受闭包含有一个绝对分数为 $14/5$ 的非种子点。$\eta_{\sup}$ 的精确值及是否有非空有限序列取到阈值，仍是开放问题。用分离的探测器做物理检验，需要实现这里指定的制备、输运和各区域读出。 [全深度上界](https://github.com/the-omega-institute/trureturing-experiments/blob/4f259ea24a22c21c8ff4a58bcf144e2c9e1194ef/experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.md) · [75 拍见证](https://github.com/the-omega-institute/trureturing-experiments/blob/b351002a612af26d6a78d797a2f162a6f0a67286/experiments/ch39-omega-research/replay/ch39-folded-pell-period26.md#a-finite-entry-at-larger-strength) · [更长的有限见证](https://github.com/the-omega-institute/trureturing-experiments/blob/637633046c0d26469acb8da9ead648ead11d083b/experiments/ch39-omega-research/replay/ch39-folded-pell-finite-excess.md) · [固定强度闭包与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0b93823d856c5c4d7291a5e424328768638cdbb9/experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md#the-untagged-threshold-fibers)
+
+::: {.theorem #thm-klein64-pell-signed-threshold-divisibility lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold"}
+**恰好命中阈值时的整数整除。** 每个有限词采用同一保留率 $c=1-\eta$。整数矩阵多项式 $X(c)$ 从 $ww^{\mathsf T}$ 出发，每拍用原生门矩阵的两倍共轭，以 $c$ 为保留率变量捏合，再平方。记 $N(c)=\operatorname{tr}(X(c)B)$、$T(c)=\operatorname{tr}(X(c))$，其中 $B$ 为固定实验室读出。
+
+若在 $c\in[0,1]$ 处有 $S^2=196/25$，且 $M\in\mathbb Z[c]$ 为本原多项式，在有理系数域不可约，并在该保留率处满足 $M(c)=0$，则存在 $s\in\{-1,1\}$，使 $M$ 在整数多项式环中整除 $5N-14sT$。
+:::
+
+::: {.theorem #thm-klein64-pell-mod25-residue12 lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold.no_hit_at_mod25_root"}
+**余数 12 排除有限取等。** 固定上文的 Pell 初态、实验室读出和原生门。设 $W$ 是非空有限词，所有拍共用 $c\in[0,1]$。如果本原整数多项式 $Q$ 在 $\mathbb Q[X]$ 中不可约，且在实数 $X=(1-c)/2$ 和模 25 的余数 12 处都取零，则 $W$ 的分数满足 $S^2\ne196/25$。
+:::
+
+::: {.theorem #thm-klein64-pell-mod8-residue2 lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold.no_hit_at_mod8_root"}
+**余数 2 的模 8 障碍。** 固定同一 Pell 初态、实验室读出和原生门。令 $W$ 为非空有限词，所有拍共用 $c\in[0,1]$。若本原整数多项式 $Q$ 在有理系数域不可约，在实数 $X=(1-c)/2$ 处为零，并在模 8 的余数 2 处为零，则 $S(W,c)^2\ne196/25$。
+:::
+
+::: {.theorem #thm-klein64-pell-mod4-residue2 lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod4Threshold.no_hit_at_mod4_root"}
+**模 4 的余数 2 排除有限取等。** 固定同一 Pell 初态、实验室读出和原生门。设 $W$ 是各拍共用 $c\in[0,1]$ 的非空有限词。若本原整数多项式 $Q$ 在 $\mathbb Q$ 上不可约，在实数 $X=(1-c)/2$ 处取零，且 $Q(2)\equiv 0\pmod 4$，则 $S(W,c)^2\ne196/25$。
+:::
+
+模 8 的余数 2 根约化后仍是模 4 的余数 2 根，因此这条判据包含上一条判据。
+
+令 $\eta_T$ 为固定强度的全接受深度尾临界值。深度尾由门词长度趋于无穷时的接受载荷极限组成。定向舍入复算得到 $L<\eta_T<U$ 且 $\eta_T\le\eta_{\sup}\le B$，其中三个端点为
+
+$$
+\begin{aligned}
+L&=0.187101096662163536144233935499481236628340844468618, \\
+U&=0.187101096662163536144233935499481236628346385448, \\
+B&=0.187101096662163536144233935499481236628394184.
+\end{aligned}
+$$
+
+深度尾的严格超越经固定强度逼近给出有限门词。从 $B$ 到 $1$，任意深度的有限原生门词的平方分数都至多为 $196/25$。深度至少 $38$ 的词由带接受标签的末段覆盖控制。更短的词由原生根路径和闭区间算术排除。$\eta_T$ 与 $\eta_{\sup}$ 是否相等仍是开放问题。 [深度尾与有限词的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/5cc8078ebd60cd791d9b75e28456a9876910e1ca/experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/README.md)
+
+沿用固定 Pell 初态、每词同一强度和从根标签 $0$ 出发的原生词，重放中的匹配坐标与深度尾实现假设给出更紧的界。从 $U$ 到 $1$，每个非空有限词都满足 $S^2<196/25$，空词取到 $196/25$。在 $\eta_T$ 处，深度从 $119$ 到 $132$ 的每个接受词也都满足 $S^2<196/25$。深度 $124$ 的核验在闭相位区间中清点从根出发的路径，把可能取等的情形也算进去。深度 $125$ 与 $126$ 的剩余类，其终端比值区间都与取等或超越所需的闭窗分离。深度 $130$ 的有符号比较排除了全部 $1{,}566$ 个与闭窗相交的类别。深度 $131$ 与 $132$ 的所有终端比值区间都与闭窗分离。另一项在同一终端比值下的有符号比较给出条件差距 $0\le\eta_{\sup}-\eta_T<1.42\times10^{-81}$。两种临界强度是否相等仍是开放问题。 [从 $U$ 起的有限词界](https://github.com/the-omega-institute/trureturing-experiments/blob/848d236032a2f755bd3109edefb0a971b92e80d1/experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/README.md#rooted-finite-words-at-the-refined-upper-endpoint) · [深度 $124$ 的相位清点](https://github.com/the-omega-institute/trureturing-experiments/blob/848d236032a2f755bd3109edefb0a971b92e80d1/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/closure-124/README.md) · [闭终端比值窗核验](https://github.com/the-omega-institute/trureturing-experiments/blob/6b3378bcad7f268812667eca23768572ae2513d9/experiments/ch39-omega-research/replay/ch39-folded-pell-signed-endpoint/depth-119/README.md) · [深度 $130$ 的有符号比较](https://github.com/the-omega-institute/trureturing-experiments/blob/6b3378bcad7f268812667eca23768572ae2513d9/experiments/ch39-omega-research/replay/ch39-folded-pell-signed-endpoint/depth-130/README.md) · [条件差距及其假设](https://github.com/the-omega-institute/trureturing-experiments/blob/16fff8b63943d28b1ff98e084b078bd20be220f3/experiments/ch39-omega-research/replay/ch39-folded-pell-signed-endpoint/tight-gap.md)
+
 **六个标架上的本征值（手工推导）。** 系数只在一条线上的态，一拍之后仍只在那条线上：只支在第 $b$ 行（在那个顶点标架上对角）时只有行内项，只支在第 $k$ 列（在那个根标架上对角）时只有列内项。用本征值写，取那个标架的一个向量作标号 $0$，其余三个向量按“与向量 $0$ 只在第 $l$ 个矩阵上同号”标作 $l=1,2,3$（$l$ 沿着那条线走），记三个模
 
 $$

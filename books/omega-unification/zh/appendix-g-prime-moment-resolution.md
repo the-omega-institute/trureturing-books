@@ -563,3 +563,405 @@ $$
 其余记录取零。给定该零点记录及当前偏移，对 $-qZ$ 取期望得到 $y\sin(\lambda_{nk}x)\sin\lambda_{nk}$。对 $M$ 个积分级数取平均，得到读数均值 $y$。不同零点记录对应互斥事件，而 $p_{nk}\lambda_{nk}^2\gtrsim b^2$，故读数的二阶矩至多为 $C_m/(Mb^2)$。给定 $q,Z,\Gamma$ 对辅助编号取条件期望，可以保持均值并使二阶矩不增。
 
 乘以前面的素数权重，条件二阶矩为 $O_{f,L}(r^{-4}/[b\log(1/b)])$。有限读数表有同一二阶矩界，并可由一致收敛使条件偏差不超过 $\epsilon/2$。即使偏移随过去记录改变，条件 Chebyshev 不等式和分组中位数仍给出上界。之前在偏移为零时得到的逐次相对熵界对任意标称位置成立，因为其中的三角不等式对每个 $s$ 都成立。该界中的因子 $\mathbb E\sin^2(b\Gamma)=O(b\log(1/b))$ 给出匹配的下界。[完整谱序坐标下的相对熵界及分组估计](#ou-zeta-signed-window-ordinate-bit)
+
+## 公共标架未知时的带标号输运比较 {#ou-zeta-transport-common-frame}
+
+`MODEL / ARGUED` 设有两套给定的输运旋转 $(R_i^{(a)})_{i\in I}$，其中 $a\in\{0,1\}$，$I$ 是非空有限标号集。第 $a$ 种情形中，同一个未知旋转 $F_a\in SO(3)$ 左乘所有 $R_i^{(a)}$，且在全部调用中固定。每次可选一路 $i$、单位制备方向 $v$ 和单位分析轴 $n$，其 Hopf 投影为 $y=\langle n,F_aR_i^{(a)}v\rangle$。以 $d_{\rm rot}$ 记主转角距离，定义
+
+$$
+\Delta=\max_{i,j\in I}d_{\rm rot}\bigl((R_i^{(0)})^{-1}R_j^{(0)},(R_i^{(1)})^{-1}R_j^{(1)}\bigr).
+$$
+
+在下述幂权谱读出模型中，若 $\Delta>0$，使最坏情形误判概率至多为 $0<\alpha\le1/8$ 的最优确定性调用预算为
+
+$$
+\Theta\!\left(\frac{\log(1/\alpha)}{\Delta^2 b^2T_*}\right).
+$$
+
+在达到最大值的两条路上测量即可达到此阶。若 $\Delta=0$，两种情形允许完全相同的观测律，最坏情形误判概率至少为 $1/2$。
+
+令 $D_i=R_i^{(0)}(R_i^{(1)})^{-1}$。将两套相对旋转同时左乘 $R_i^{(0)}$、右乘 $(R_j^{(1)})^{-1}$，由度量的双不变性得 $d_{\rm rot}(D_i,D_j)$ 正是定义 $\Delta$ 时的对应项。同理，$d_{\rm rot}(F_0R_i^{(0)},F_1R_i^{(1)})=d_{\rm rot}(D_i,F_0^{-1}F_1)$。因此两套观测旋转的最小最大差异为最小包围球半径
+
+$$
+\delta_*=\min_{G\in SO(3)}\max_i d_{\rm rot}(D_i,G),\qquad \Delta/2\le\delta_*\le\Delta .
+$$
+
+紧致性保证取到最小值。直径端点与三角不等式给出左界，取任一 $D_i$ 为球心给出右界。两条路时，最短旋转弧的中点取到左界。若 $\Delta=0$，取 $F_0^{-1}F_1$ 为共同的 $D_i$，全部投影相同。
+
+右界也可取到。绕同一轴转过 $0,\pm 2\pi/3$ 的三个残余旋转直径为 $2\pi/3$。将其单位四元数提升视为标量与轴张成平面中的三条无向直线，相邻线夹角为 $\pi/3$。任一球心提升向该平面投影后的长度至多为一。若投影非零，可用三线组的对称将其方向归入 $\phi\in[0,\pi/6]$，则它与方向为 $-\pi/3$ 的直线代表的绝对内积至多为 $\cos(\phi+\pi/3)\le1/2$。零投影也满足此界。主转角公式给出最大距离至少为 $2\pi/3$，单位旋转取等。
+
+上界的构造取达到 $\Delta$ 的标号对。在每条路上用两个正交单位输入 $v_1,v_2$，将两根输出列的六个坐标各估到 $\varepsilon=\Delta/64$。将估计列作最小二乘旋转拟合，紧致性保证解存在。比较拟合与真实两列，合并欧氏误差至多为 $2\sqrt6\,\varepsilon$。两旋转相距 $t$、相对轴为 $u$ 时，两列之差的平方和为
+
+$$
+4\sin^2(t/2)\left(2-\sum_{\ell=1}^2\langle u,v_\ell\rangle^2\right)\ge4\sin^2(t/2).
+$$
+
+故每次拟合的转角误差至多为 $\pi\sqrt6\,\varepsilon$。取两路的相对旋转消去共同左因子。相对旋转误差小于 $\Delta/2$，选择更近的候选即可。十二个标量估计各用失败预算 $\alpha/12$。
+
+下界取 $F_0^{-1}F_1$ 为最小包围球的球心。每种情形都在所有调用中固定该情形的标架。每一允许查询的投影差至多为 $2\sin(\delta_*/2)\le\Delta$。采用下述均匀偏移比较，每次完整纵标记录的相对熵至多为 $C\Delta^2b^2T_*$。对自适应记录应用条件相对熵链式法则，再在最终判决上用数据处理不等式，得到总相对熵至少为 $(1-2\alpha)\log((1-\alpha)/\alpha)$。这给出匹配的下界。
+
+### 幂权谱上的逐次标量标定 {#ou-zeta-transport-power-weighted-calibration}
+
+`MODEL / ARGUED` 取冻结经典 RH 的正零点纵标，按解析重数逐个计入。固定 $\sigma>1$，每个出现的权重正比于 $(1+\gamma^2)^{-\sigma/2}$，可条件化到 $0<\gamma\le H$。每次选标称位置 $|s|\le M$ 后，隐藏偏移 $\beta\in[-b,b]$ 可依赖整段历史、当次位置和查询。此后独立抽取新纵标与公平移位符号 $q$，测量符号 $Z$ 的条件均值为
+
+$$
+\cos((s+\beta)\gamma)\cos(b\gamma)-qy\sin((s+\beta)\gamma)\sin(b\gamma).
+$$
+
+给定 $\sigma$、$M>0$ 和充分小的 $b$，固定 $y\in[-1,1]$ 可用测量符号与一个编码纵标位估到任意 $0<\varepsilon\le1/8$，预算为 $O(\log(1/\alpha)/(\varepsilon^2 b^2 T_*))$，其中全谱下
+
+$$
+T_*=\begin{cases}
+b^{-(3-\sigma)}\log(1/b),&1<\sigma<3,\\
+(\log(1/b))^2,&\sigma=3,\\
+1,&\sigma>3 .
+\end{cases}
+$$
+
+有限高度下令 $U=\min(H,1/(2b))$，临界情形 $\sigma=3$ 用 $T_*=(\log U)^2$。任取固定 $0<\theta<1$，充分的高度条件为 $H\ge C s^{-1}(\log(2/\varepsilon))^{1/\theta}$。构造取 $s=8b$（$1<\sigma<3$）、$s=U^{-1/2}$（$\sigma=3$，全谱令 $U=1/(2b)$），或取充分小的固定正 $s$（$\sigma>3$）。常数可依赖 $\sigma,\theta,M$，并取到使 $s\le M$ 与 $b/s\le1/8$。[经典 RH 的冻结输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+零点计数公式给出充分大的二进区间 $[V,2V]$ 约 $V\log V$ 个纵标。乘以每个纵标的权重再求和，就有
+
+$$
+T=\mathbb E[\gamma^2\mathbf 1_{\{s\gamma\le1/2\}}]\asymp T_*,
+\qquad \mathbb E\min((b\gamma)^2,1)\lesssim b^2T_* .
+$$
+
+第一式逐带累加 $V^{3-\sigma}\log V$ 至 $1/(2s)$。在次临界权重下，充分的高度条件包含这一段；临界权重下 $\log(1/s)=\tfrac12\log U$；超临界权重下二阶矩收敛且选定区间含正质量。第二式在 $1/b$ 以下同样分带，在其以上累加各带质量 $O(V^{1-\sigma}\log V)$。有限高度的归一化常数由一个固定低零点权重与全谱总权重夹住。完整纵标下的均匀偏移论证是逐纵标的，给出 Bernoulli 相对熵至多 $C|y-y'|^2\min((b\gamma)^2,1)$，因此在这里仅需用第二式换权求和。[均匀偏移的逐纵标界](appendix-g-native-hopf-nine-reads.md#ou-nine-hopf-single-bit-drifting)
+
+为构造上界，记 $a=b/s$、$z=s\gamma$、$t=(s+\beta)/s$，令 $B_0=\mathbf 1_{\{0<z\le1/2\}}$。用奇部得分 $X=q(1-Z)B_0$，条件均值为 $yD(t)$，其中
+
+$$
+D(t)=\mathbb E[B_0\sin(az)\sin(tz)]\asymp bsT
+$$
+
+在 $t\in[1-a,1+a]$ 上为正。公平符号使得 $qB_0$ 的条件均值为零。由上面的测量律，$1-\mathbb E[Z\mid q,\gamma,\beta]\le C z^2$ 在接受事件上逐点成立，因为 $1-\cos x\le x^2/2$、$|\sin x|\le |x|$，且 $|y|\le1$。于是 $\mathbb E[X^2\mid\beta]\le Cs^2T$。函数 $D$ 为奇函数，因为 $t$ 只出现在最后一个正弦里。由 $0<z\le1/2$，其在任一固定有界区间上的各阶导数均由 $CbsT$ 控制。
+
+取周期 $8$，频率 $\xi_n=n\pi/4$。取偶截断 $\chi$ 和奇截断 $\psi$，支撑于 $(-4,4)$，分别在 $[-2,2]$ 和 $[3/4,5/4]$ 上等于一。可使它们的 $j$ 阶导数界为 $C A^j(j!)^{1/\theta}$。一种构造是将半宽 $c j^{-1/\theta}$ 的均匀区间律无限卷积，得到支撑在任意小邻域的偶核，再与稍宽的区间指标卷积。逐个微分前 $j$ 个均匀核，其全变差的乘积乘以下一个核的密度上界至多为 $C A^j(j!)^{1/\theta}$。再留一个核卷积给出导数的连续性。对称区间给出 $\chi$，正区间所得函数减去其反射给出 $\psi$。
+
+令 $F=\psi D$。它是周期偶函数，并在偏移范围内等于 $D$。用加权傅里叶范数 $\|f\|_\kappa=\sum_n e^{\kappa|n|^\theta}|\widehat f_n|$。权重因 $|n+m|^\theta\le |n|^\theta+|m|^\theta$ 而具有次乘性。Leibniz 公式和上述导数界给出 $\|F\|_\kappa\lesssim bsT$ 及 $\|\chi(e^{iut}-1)\|_\kappa\lesssim |u|$（$|u|\le1$）。具体地，在频率 $n$ 处分部积分 $\lfloor c|n|^\theta\rfloor$ 次，取充分小的 $c$，得到 $Ce^{-c'|n|^\theta}$ 的衰减，前因子分别为 $bsT$ 和 $|u|$。取 $0<\kappa<c'$ 即可求和。
+
+取足够小的固定 $\delta>0$。在每个 $|\nu-\xi_n|\le\delta$（$1\le n\le N$）内选 $K\asymp s^{-1}\log(1/s)$ 个不同的实际纵标出现，记其缩放频率为 $\nu_{nk}=s\gamma_{nk}$。可以同时使 $|\cos(a\nu_{nk})|^{-1}\lesssim n+1$。若 $a\xi_n\le\pi/8$，余弦在整个窄带上远离零。否则 $n\gtrsim1/a$，窄带中有长度与 $\delta$ 同阶的子区间，与最近余弦零点相距至少 $\delta$ 的某个正常数倍，故余弦绝对值至少为 $c_\delta a$。未缩放的子区间长度与 $\delta/s$ 同阶，高度与 $(n+1)/s$ 同阶。Riemann–von Mangoldt 主项在该区间给出 $\gtrsim_\delta s^{-1}\log((n+1)/s)$ 个出现，端点误差为 $O(\log((n+1)/s))$。充分小的 $s$ 使主项控制误差。有限高度时须有 $(\xi_N+\delta)/s\le H$。
+
+令 $\nu_{0k}=0$、$\nu_{-n,k}=-\nu_{nk}$。对每个 $k$，把系数向量 $c=(c_n)_{|n|\le N}$ 送到
+
+$$
+\sum_{|n|\le N} c_n e^{i\xi_nt}\chi(t)\bigl(e^{i(\nu_{nk}-\xi_n)t}-1\bigr)
+$$
+
+的傅里叶系数，记为 $E_k c$。次乘性给出 $\|E_k c\|_\kappa\le C\delta\|c\|_\kappa$。令 $P_N$ 是频率截断，取 $C\delta<1/2$，以 Neumann 级数解 $(I+P_N E_k)c^{(k)}=P_N\widehat F$。有 $\|c^{(k)}\|_\kappa\lesssim bsT$。反射和共轭保持方程，故解的系数实且对称。在偏移范围内 $\chi=1$，所以
+
+$$
+D_k(t)=c_0^{(k)}+2\sum_{n=1}^N c_n^{(k)}\cos(\nu_{nk}t)
+$$
+
+在这里等于系数为 $(I+E_k)c^{(k)}$ 的周期函数。后者与 $F$ 之差在低频全为零，加权范数仍为 $O(bsT)$，故 $|D_k-D|\lesssim bsT e^{-\kappa N^\theta}$。取 $N$ 为 $(\log(2/\varepsilon))^{1/\theta}$ 的充分大倍数，可使偏差不超过 $\varepsilon D/32$，并满足所述高度条件。
+
+选中出现的概率为 $p_{nk}\asymp s^\sigma(n+1)^{-\sigma}$。若同一个纵标有重数，可在读到纵标后均匀抽取其中一个出现编号。以 $K^{-1}\sum_k c_0^{(k)}$ 作常数项，其余参考得分在选中处取 $Z w_{nk}$，其中 $w_{nk}=2c_n^{(k)}/(Kp_{nk}\cos(a\nu_{nk}))$，在非选中处取零。平均掉 $q$ 的奇部就得到参考均值 $K^{-1}\sum_k D_k(t)$。由系数衰减和余弦界，$|w_{nk}|\le A_b=CbsT/(Ks^\sigma)$，全部选中出现的概率为 $O(Ks^\sigma)$。
+
+在偏移确定后公平地选择奇部或参考支路，解码时用其概率的倒数作权。奇部保留 $B_0$。参考支路再共享一个公平符号和一个均匀随机数，若出现被选中、符号与权重同号且随机数不超过 $|w|/A_b$，就返回一位真值。当位为真时解码为共享符号乘 $2A_b$，否则为零。解码权的条件均值为 $w$，二阶矩在选中处至多为 $2A_b^2$。参考得分的条件方差因此至多为
+
+$$
+C A_b^2 K s^\sigma\ \lesssim\ s^2T\,\frac{b^2T}{s^{\sigma-1}\log(1/s)}\ \lesssim\ s^2T.
+$$
+
+最后的比值在次临界、临界、超临界三种情形分别为 $O((b/s)^2)$、$O(\log U/U)$ 和 $O(b^2)$。
+
+在一组调用中同时平均两支路的得分。其可预测均值分别是 $y$ 乘以平均 $D$，以及距该平均 $D$ 至多 $\varepsilon/32$ 倍的正参考值。由鞅差正交性和条件 Chebyshev 不等式，取 $O(1/(\varepsilon^2b^2T))$ 次调用可使两个平均值都在真实可预测平均值的 $c\varepsilon bsT$ 以内，概率至少为 $3/4$。充分小的 $c$ 保证分母为正且两者之比距 $y$ 至多 $\varepsilon$。异常分母可输出零。条件中位数放大只需 $O(\log(1/\alpha))$ 组，因为给定此前历史，每组失败概率仍至多为 $1/4$。这给出所需标量估计。
+
+### 固定原生轴读出能容忍多大的方向误差？ {#ou-zeta-transport-finite-signed-queries}
+
+`MODEL / ARGUED` 设 $\mathcal Q$ 是有限非空的询问集，每项指定标号、单位输入方向和有向单位分析轴 $(i,v,n)$。共同标架 $F_a$ 在每个世界内保持固定，允许集合为 $\mathcal F_r=\{F:d_{\rm rot}(F,I)\le r\}$，其中 $0\le r\le\pi$。每次公布询问和标称设置后，报告方向可在中心 $F_aR_i^{(a)}v$ 的闭 $\eta$ 帽内变化，时钟偏移可与它一同选择。新的位移符号、零点纵坐标与编码随机量均在这两个选择之后抽取。记候选极角 $p_a=\angle(n,F_aR_i^{(a)}v)$。在幂权全谱上，固定标称设置上限 $M>0$ 和谱指数 $\sigma>1$，并取充分小的正移位尺度 $b$。两世界能够让任意自适应控制器得到完全相同的记录律，当且仅当 $\eta$ 至少达到下列阈值。
+
+$$
+\rho_{\mathcal Q}(r)=\frac12\min_{F_0,F_1\in\mathcal F_r}
+                    \max_{(i,v,n)\in\mathcal Q}|p_0-p_1|.
+$$
+
+对一个中心，可能的报告极角恰是 $J_\eta(p)=[\max(0,p-\eta),\min(\pi,p+\eta)]$。球面三角不等式给出包含关系，沿过中心的经线移动便可取到区间内每个角度。令 $I_\eta(p)=\cos J_\eta(p)$ 为对应的有向标量区间，定义
+
+$$
+g_\eta=\min_{F_0,F_1\in\mathcal F_r}\max_{\mathcal Q}
+    \operatorname{dist}\bigl(I_\eta(p_0),I_\eta(p_1)\bigr),
+$$
+
+其中区间相交时距离为零。紧性保证两个极小值都达到。一对角区间相交当且仅当 $|p_0-p_1|\le 2\eta$，所以 $g_\eta=0$ 当且仅当 $\eta\ge\rho_{\mathcal Q}(r)$。此时固定一对实现极小值的标架，对每项询问取共同极角。两个世界各自沿经线实现该角度，并采用相同偏移。给定位移符号和纵坐标，测量律相同。按询问次数归纳，任意控制器产生的完整记录律都相同，包括等号处。
+
+若 $g_\eta>0$，在上述幂权全谱下，固定询问数、谱指数 $\sigma>1$ 和标称设置上限 $M>0$ 时，对充分小的 $b>0$，达到最坏错误概率 $0<\alpha\le1/8$ 的最优确定性调用量级为 $\log(1/\alpha)/(b^2T_*g_\eta^2)$。有限谱上界用[标定段](#ou-zeta-transport-power-weighted-calibration)在精度 $\varepsilon=g_\eta/16$ 下的截断条件。对一项询问重复标定时，报告的标量 $y$ 可以在其真区间内逐次变化，也可以和偏移相关。奇分数和参考分数的条件均值分别为 $yD(t)$ 和 $\widetilde D(t)$，其中 $D(t)>0$，参考项一致逼近 $D(t)$。给定过去并对当次选择取期望后，以精确 $D(t)$ 为分母的可预测分数和之比仍是区间内标量的正权平均。两个分数的条件均值都是 $O(bsT)$，而 $s^2T\le1/4$、$b\le s/8$，因此当次选择的随机性贡献的方差也在 $O(s^2T)$ 内。沿用标定段的分块中位数，所得估计以所需置信度距真区间至多 $\varepsilon$，每次只保留测量符号和一个纵坐标编码位，控制器使用已知位移符号和共享的编码随机量。对所有询问同时做到这一精度，再检验一个候选世界能否以同一标架使每个估计距对应区间至多 $\varepsilon$。真世界通过，两个世界若均通过就会有一对标架在所有询问上的区间距离至多 $2\varepsilon$，与 $g_\eta$ 的定义矛盾。也可用有限标架网实现这一检验，因标架角度移动至多 $\varepsilon$ 时，每个标量区间端点移动也至多 $\varepsilon$，把拟合容差增加至 $2\varepsilon$ 仍能分开两世界。
+
+下界取实现 $g_\eta$ 的一对标架，每次在两标量区间内选最近的一对值，并分别用报告方向实现。配以相互独立的均匀偏移，完整纵坐标观测的每次条件相对熵至多 $C g_\eta^2 b^2T_*$。对自适应记录使用相对熵链式法则及终端二元决策下界，便得同阶下界。写 $\rho=\rho_{\mathcal Q}(r)$。当 $0\le\eta<\rho$ 时，$2\sin\rho\,\sin(\rho-\eta)\le g_\eta\le2(\rho-\eta)$。上界来自余弦的 Lipschitz 性和阈值的极小标架对。对任意标架对，选一项满足 $|p_1-p_0|\ge2\rho$ 的询问，把这两个极角排序为 $p_-\le p_+$。面对的角区间端点未被截断，标量间隔为 $2\sin((p_-+p_+)/2)\sin((p_+-p_-)/2-\eta)$。由于极角中点距两极至少 $\rho$，得到所述下界。
+
+有限截断的作用可在仅保留一个相异正纵坐标 $\gamma$ 时看清。取已知标架和一个询问，两个中心极角分别为 $0,\pi/2$，故 $\rho=\pi/4$。令 $d=\cos(b\gamma)\in(0,1)$、$\eta=\arctan d$，取投影 $y_0=\cos\eta$ 与 $y_1=\sin\eta=d y_0$。给定 $v=s\gamma$，让两世界的 $\mathbb E e^{i(s+\beta)\gamma}$ 分别为 $d e^{iv}$ 和 $d\cos v+i\sin v$。两点都在圆弧 $e^{i[v-b\gamma,v+b\gamma]}$ 的凸包内，因为它们都在单位圆盘内且旋回后的实部至少为 $d$，这里取 $0<b\gamma<\pi/2$。因此可用合规的随机偏移实现。两点实部相同，虚部分别乘以 $y_0,y_1$ 后也相同，两个移位符号下的测量律均相同。这个例子有 $g_\eta>0$，却在该窄截断下不可区分。
+
+#### 固定坐标读出的最少项数 {#ou-zeta-transport-six-signed-entries}
+
+从 $q=1$ 出发，带严格钟守卫的第一步只给出 $\{\pm j,\pm k\}$，两步内可取全体六个有向坐标轴。这里的读出设计要求在每个标号下能独立选取并重复制备所用的输入、分析轴配对，重复过程中共同标架固定。反转输入或分析轴会反转标量投影，绝对极角差不变。故有向坐标读出可用有效旋转 $A=F_aR_i^{(a)}$ 的矩阵条目表示。 [原生轴的到达计算](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+一个固定条目集能确定任意 $SO(3)$ 旋转，当且仅当它含有两整行或两整列。两条完整的正交行或列通过叉积确定第三条。如果未读条目中有两个位于不同行和不同列，取一个在这两处都有非零条目的有号置换旋转。同时翻转这两个条目的符号，行列式保持为一，所有已读条目保持原值。若未读条目中没有这样一对，它们都在同一行或同一列内。确实，两个处于同一行而不同列的条目已迫使所有其余未读条目也在此行。若没有任何同一行的对，任选一个未读条目即迫使其余与它同列。于是最少需要六项固定读出，六项达到最少值时恰由两整行或两整列组成。
+
+若输入和分析轴都只准用第一步方向，精确读数就是 $j,k$ 的二阶子块 $B$。令 $J=\operatorname{diag}(-1,1,1)$。一个旋转 $A$ 的同读数集合恰为 $\{A,JAJ\}$，允许两项重合。两条已测列的 $i$ 坐标组成一行 $w$，由列正交性有 $w^{\mathsf T}w=I_2-B^{\mathsf T}B$。这一外积只留下整体符号自由度，补上两列后第三列由叉积确定。共轭 $JAJ$ 正好实现另一个符号。例如有理单位四元数 $(3\pm4j)/5$ 的共轭旋转均给出 $B=\operatorname{diag}(1,-7/25)$，而它们的 $i,k$ 非对角读数相差 $48/25$。要消除此歧义，可让输入或分析轴任意一侧取得第三个坐标轴。
+
+令 $\delta_r=\min_{F_0,F_1\in\mathcal F_r}\max_i d_{\rm rot}(F_0R_i^{(0)},F_1R_i^{(1)})$。在每个标号读取两整行或两整列时，两世界总有一项中心坐标差至少 $2\sin(\delta_r/2)/\sqrt6$。证明是对达到最大旋转距离的标号应用上文的两列范数不等式，或对转置旋转应用同一不等式。方向误差为 $\eta$ 的每端标量读数至多移动 $\eta$，于是
+
+$$
+\left(\frac{2\sin(\delta_r/2)}{\sqrt6}-2\eta\right)_+
+\le g_\eta\le 2\sin(\delta_r/2).
+$$
+
+这给出随运输差缩小时仍一致的误差与调用界。当 $\eta\le\sin(\delta_r/2)/(2\sqrt6)$ 时，$g_\eta$ 与 $\delta_r$ 同阶。因此即使报告方向与偏移都逐次变化，只要角误差低于运输间距的这个固定比例，下文正交折行和互补联络的调用幂次依然成立。
+
+### 直达弧、正交折行与互补联络 {#ou-zeta-transport-orthogonal-comparisons}
+
+`MODEL / ARGUED` 在圆球 $S^3$ 的共同终点比较直达弧与两条正交弧腿。保留原有对数钟，令 $h$ 为一腿弧长，$\lambda$ 为联络参数。对固定 $L\ge1$，当 $|\lambda|\le L$ 且 $h$ 充分小时，两路的相对转角为 $2|\lambda(1-\lambda)|h^2(1+O_L(h^2))$。以下把输运旋转用上述 Hopf 谱读出测量。检验 $\lambda\in\{0,1\}$ 对 $|\lambda(1-\lambda)|\ge\eta$，其中 $0<\eta$ 充分小。共同标架未知时，最优调用量与 $\log(1/\alpha)/(\eta^2h^4 b^2T_*)$ 同阶。已知标架时，与 $\log(1/\alpha)/(\eta^2h^2 b^2T_*)$ 同阶。 [直达弧与正交折行的转角界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-one-right-route-flatness)
+
+未知标架时，将两路相对旋转拟合到 $c_L\eta h^2$ 的精度，区分恒等旋转与远离恒等的情形。设 $\lambda_\eta=(1-\sqrt{1+4\eta})/2$，满足 $|\lambda_\eta(1-\lambda_\eta)|=\eta$。对 $\lambda=0$ 与 $\lambda_\eta$，由两标号比较的下界，调用量至少为上述未知标架阶。已知标架时在直达路上取输入 $i$、分析轴 $Fk$，得到标量 $\sin(2\lambda c)$，其中直达弧长 $c\asymp h$。其导数在 $[-L,L]$ 上至少为 $c$。备择参数距 $0$ 和 $1$ 分别至少为 $\eta/(L+1)$，故这一坐标即可作间距为 $c_L\eta h$ 的区分。对同一对参数 $0,\lambda_\eta$，任一路旋转相差 $O(\eta h)$，因为每条腿的输运旋子为 $e^{-\lambda h_\ell p_\ell}$，改变参数后用旋转度量的三角不等式即可对腿长求和。这给出已知标架的下界。
+
+#### 首步有向轴上的正交折行阈值 {#ou-zeta-transport-first-step-fold}
+
+`MODEL / ARGUED` 在直达弧与正向折行的两个标号下，把输入方向和分析轴都限为首步严格守卫可达的 $j,k$ 有向轴。每一标号上的四种轴对可独立选取并重复读出，输入基已知，每个世界有一个任意但固定的公共左标架。弧线及其输运作为给定的路线输入。对固定 $0<\lambda<1$，检验平直联络 $\lambda\in\{0,1\}$ 与此内点联络。两路线的端点与对数钟相同。判别的角度阈值及标量间距为
+
+$$
+\rho=\frac a2+O_\lambda(h^4),\qquad
+g_\eta=\frac{(a-2\eta)_+}{\sqrt2}+O_{\lambda,C}(h^4),
+\qquad
+a=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)}
+      \sin(\lambda c)
+ =\sqrt2\,\lambda^2(1-\lambda)h^3+O_\lambda(h^5).
+$$
+
+这里 $c$ 是直达弧长，满足 $\cos c=\cos^2h$，$a$ 是相对旋转的单位四元数提升在遗漏轴 $i$ 上的分量绝对值。标量展开对 $0\le\eta\le C a$ 一致，其中 $C$ 固定。对任意固定 $0<\epsilon_0<1/2$，当 $0\le\eta\le(1/2-\epsilon_0)a$ 且 $h$ 充分小时，幂权全谱上的最优确定性调用量与 $\log(1/\alpha)/(b^2T_*h^6)$ 同阶。有限谱沿用上述精度 $g_\eta/16$ 的充分高度条件。 [有限有向读出的间距与调用量](#ou-zeta-transport-finite-signed-queries) · [首步轴的可达性](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+令 $P$ 取 $j,k$ 两行，$S=\operatorname{diag}(1,-1,-1)$ 为绕遗漏轴的半转。由上文对遗漏分量的分析，$A$ 的 $j,k$ 块将旋转限制为 $A$ 或 $SAS$。设两世界的相对旋转分别为 $U_0,U_1$，则两组有效旋转可写为 $A,AU_0$ 与 $B,BU_1$，其中 $A,B$ 在 $SO(3)$ 中任取。逐标号选择是否共轭得到四种读数一致条件
+
+$$
+U_1=U_0,\qquad U_1=SU_0S,\qquad
+\operatorname{tr}(U_1SU_0^{-1})=-1,\qquad
+\operatorname{tr}(U_0U_1^{-1}S)=-1.
+$$
+
+只在第二标号共轭时，$B=A$ 且 $A^{-1}SA=U_1SU_0^{-1}$。只在第一标号共轭时，$B=SAS$ 且 $A^{-1}SA=U_0U_1^{-1}S$。$SO(3)$ 中迹为 $-1$ 的旋转恰为半转，均与 $S$ 共轭。平直情形 $U_0=I$ 下，四个条件合起来就是 $a=0$，因为迹 $-1$ 等价于单位四元数提升的实部为零，半转提升可取 $i$。
+
+**相对旋转及有限尺度界。** 沿用正向折行的约定，$M=e^{jc/2}$、$U_+=Me^{i\beta}$。两腿方向 $p,v$ 分别由 $Me^{i\beta}$ 和 $e^{-i\beta}M$ 的虚部归一化得到。其和在垂直于 $j$ 的平面内沿 $-k$，故 $p\times v$ 的垂直分量沿 $+k$。折行旋子 $T_\lambda$ 的垂直分量是 $d k$，其中 $d=\sin(\lambda h)\sin((1-\lambda)h)/\cos(c/2)$。相对提升 $e^{\lambda cj}T_\lambda$ 的 $i$ 分量为 $d\sin(\lambda c)$，在所述内点情形为正。 [镜像路线的输运公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs) · [等时与平直联络](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-one-right-route-flatness)
+
+对任意备择相对旋转 $U=U_1$，置 $W=(U-I)P^{\mathsf T}$。设 $U$ 的主转角为 $\theta$、单位轴为 $u$。由 $(U-I)^{\mathsf T}(U-I)=4\sin^2(\theta/2)(I-uu^{\mathsf T})$ 可知 $W$ 的较小奇异值为 $2a$，恒等旋转时同样成立。舍去最大的左奇异向量可取到 $\min_B\|PBW\|_{\mathrm F}=2a$。两标号上与平直块的最大条目差至少为 $\|PBW\|_{\mathrm F}/4$，因为两个备择块之差是 $PBW$，且 $2\times2$ 矩阵最大条目绝对值至少为 Frobenius 范数的一半。取达到最小范数的 $B$ 并令 $A=B$ 给出上界。因此 $a/2\le g_0\le2a$，且 $g_\eta\ge(g_0-2\eta)_+$。由余弦的 Lipschitz 性得 $\rho\ge a/4$。删去提升的 $i$ 分量并归一化，得到距 $U$ 为 $2\arcsin a$ 的歧义旋转。沿用该旋转的歧义标架，第二标号的极角移动至多 $2\arcsin a$，故 $\rho\le\arcsin a$。$a=1$ 时由通用界 $\rho\le\pi/2$ 得到同一上界。
+
+将正向折行的相对提升写为 $w+a i+y j+z k$。由 $c=\sqrt2h+O(h^3)$、$p_j=v_j=1/\sqrt2+O(h^2)$ 和 $(p\times v)_j=O(h)$，折行提升的 $j$ 分量为 $-\sqrt2\lambda h+O_\lambda(h^3)$。乘上直达弧的逆旋子后，一阶项抵消，所以 $y=O_\lambda(h^3)$。同时 $z=\lambda(1-\lambda)h^2+O_\lambda(h^4)$ 且 $w=1+O_\lambda(h^4)$。四元数共轭于是给出
+
+$$
+(U-I)j=-2z i+2a k+O_\lambda(h^4),\qquad
+(U-I)k=2y i-2a j+O_\lambda(h^4).
+$$
+
+取 $B$ 为绕 $i$ 转过 $\pi/4$ 的旋转，$A=BU^{1/2}$，平方根取短弧上的中点。因为 $PBi=0$ 且 $U^{1/2}-I=(U-I)/2+O_\lambda(h^4)$，两个标号上的各项标量差绝对值均为 $a/\sqrt2+O_\lambda(h^4)$。中心条目的绝对值为 $1/\sqrt2+O_\lambda(h^3)$，所以极角差为 $a+O_\lambda(h^4)$。每个面对的标量端点移动 $\eta/\sqrt2+O_{\lambda,C}(h^4)$，由此得到两个展开的上界。
+
+取使 $g_\eta$ 达到最小的标架。由上界及 $\eta=O(a)$，每个标量中心差都至多为 $g_\eta+2\eta=O_{\lambda,C}(a)$。故 $PB(U-I)j=O_{\lambda,C}(a)$，而 $z$ 与 $h^2$ 同阶，从而 $PBi=O_{\lambda,C}(h)$。旋转的正交性给出 $\|PBj\|_2,\|PBk\|_2=1+O_{\lambda,C}(h^2)$，于是 $\|PB(U-I)k\|_2=2a+O_{\lambda,C}(h^4)$。
+
+对 $X=PBk,PBUk,PAk$ 中任一投影，$\|X\|_2^2=1+O_{\lambda,C}(h^2)$，因为后两个投影与第一个至多相差 $O_{\lambda,C}(a)$。设 $p_n$ 为对应的两极角，则 $\sum_{n=j,k}\sin^2 p_n=2-\|X\|_2^2$。对余弦作 Taylor 展开，即使区间在极点被截断，两坐标从中心到任意报告的欧氏移动都至多为 $\eta(1+O_{\lambda,C}(h^2))+O(\eta^2)$。两备择区间分别距同一平直区间至多 $g_\eta$。从第一个备择中心经过平直中心连到第二个备择中心，需要四次中心与区间点之间的移动及两次区间间距，因而
+
+$$
+2a\le 2\sqrt2\,g_\eta+4\eta+O_{\lambda,C}(h^4).
+$$
+
+这给出标量下界。在 $\eta=\rho$ 时有 $g_\rho=0$，且由角度上界知 $\rho=O_\lambda(a)$，故同一不等式给出角度下界。对于固定 $\kappa>0$ 与 $3<\nu<4$，若 $\eta=a/2-\kappa h^\nu$，则 $g_\eta\sim\sqrt2\kappa h^\nu$，全谱调用量中的几何因子随之为 $h^{-2\nu}$。精确的歧义边界由 $\eta\ge\rho$ 给出。
+
+#### 逼近平直联络时的一致阈值 {#ou-zeta-transport-first-step-uniform}
+
+当备择参数逼近任一平直端点时，首步读出的结论在 $0<\lambda<1$ 上仍一致成立。沿用上节的 $a$，对固定 $C$ 与 $0\le\eta\le Ca$，
+
+$$
+\rho=\frac a2+O(ah),\qquad
+g_\eta=\frac{(a-2\eta)_+}{\sqrt2}+O_C(ah),\qquad
+a=\sqrt2\,\lambda^2(1-\lambda)h^3(1+O(h^2)).
+$$
+
+由正弦乘积得到 $a$ 的一致展开，且 $z=a\cot(\lambda c)=\lambda(1-\lambda)h^2(1+O(h^2))$。为控制 $y$，令 $\ell=\lambda h$、$s=\lambda c$、$D_0=p_j=v_j=1/\sqrt2+O(h^2)$、$E_0=(p\times v)_j=O(h)$。将两腿旋子与直达弧的逆旋子相乘，得到
+
+$$
+y=\sin s\cos^2\ell-\cos s(2D_0\sin\ell\cos\ell+E_0\sin^2\ell).
+$$
+
+按 $h$ 展开至一阶得到 $\lambda(c-2D_0h)$，余项在关于 $\lambda$ 的 $C^2([0,1])$ 范数下为 $O(h^3)$。因此 $\sup_\lambda |y''(\lambda)|=O(h^3)$。相对提升一致接近 $1$，由连续性可知小 $h$ 时两个平直端点的提升均为 $1$。由 $y(0)=y(1)=0$ 的插值界，得 $|y|\le\lambda(1-\lambda)\sup|y''|/2$。
+
+此时 $z^2=O(ah)$，且 $w=1+O(z^2)$。沿用上节两条测量列的线性式以及短弧平方根的线性近似，余项均为 $O(ah)$。同一平衡标架的保留条目远离极点，给出带此余项的上界。对使 $g_\eta$ 最小的标架，各中心差为 $O_C(a)$。由 $j$ 列得 $PBi=O_C(a/z)=O_C(\lambda h)$，所以 $yPBi=O_C(ah)$，而 $k$ 列测得的差在欧氏范数下为 $2a+O_C(ah)$。由正交性与三组 $k$ 投影之间的 $O_C(a)$ 差异，其范数平方均为 $1+O_C(h^2)$。按同样的四次中心移动和两次区间间距估计，得 $2a\le 2\sqrt2\,g_\eta+4\eta+O_C(ah)$。取 $\eta=\rho$ 即给出角度下界。
+
+对复合备择 $\lambda\in[\delta,1-\delta]$、$0<\delta\le1/2$，$a$ 的最小值为 $a_\delta$。两个正弦的乘积对称，并在 $1/2$ 以前递增，而 $\sin(\lambda c)$ 在全区间递增。当 $\eta\le Ca_\delta$ 时，对 $a\ge a_\delta$ 取 $(a-2\eta)_+/\sqrt2-O_C(ah)$ 的下确界。若 $a_\delta>2\eta$，小 $h$ 时此下界随 $a$ 递增。若 $a_\delta\le2\eta$，间距非负即给出所需下界。取 $\lambda=\delta$ 得上界。因此复合阈值与标量间距仍满足上述展开，其中 $a$ 换成 $a_\delta$。
+
+角误差低于 $a_\delta/2$ 的任一固定比例时，最优全谱调用量与下式同阶
+
+$$
+\frac{\log(1/\alpha)}{b^2T_*\,\delta^4(1-\delta)^2h^6}.
+$$
+
+该结论允许 $\delta$ 随 $h$ 变化。上界在整个复合备择内拟合有限测量坐标的报告区间，同时遍历标架与联络参数。下界取单个参数 $\delta$ 即得。有限谱沿用复合间距除以 $16$ 的充分高度条件。若备择取整个开区间 $(0,1)$，$g_0$ 在平直端点趋于零，因此在任一固定低于 $1/2$ 的错误率下，一致调用预算为无穷。
+
+##### 中点联络的临界偏移 {#ou-zeta-transport-first-step-central}
+
+取 $\lambda=1/2$，沿用首步有向轴读出，即使角误差达到五阶临界偏移，仍可区分这一联络与平直输运。置 $t=\sin(c/2)=\sin h/\sqrt2$、$d=\cos(c/2)$、$D=\sin^2(h/2)/d$、$a=Dt$、$\eta_0=a/2-at^2$。则
+
+$$
+\rho=\eta_0+\frac{a^2}{2}+o(h^6),\qquad
+g_\eta=\frac{(a-2\eta-2at^2+a^2)_+}{\sqrt2}+o(h^6)
+\quad\text{当 }\eta=\eta_0+O(h^6).
+$$
+
+对容许误差 $\eta=a/2-\kappa h^5$，临界常数为 $\kappa_*=1/(8\sqrt2)$，因为 $at^2=\kappa_*h^5+O(h^7)$。当 $\kappa=\kappa_*$ 时，剩余间距为 $g_\eta\sim a^2/\sqrt2\sim h^6/(32\sqrt2)$，全谱最优调用量的几何因子为 $h^{-12}$。对固定 $\kappa>\kappa_*$，间距渐近于 $\sqrt2(\kappa-\kappa_*)h^5$，对应因子 $h^{-10}$。若 $\kappa<\kappa_*$，则小 $h$ 时两世界可给出完全相同的记录。间距为正时，有限高度仍使用上文标量精度 $g_\eta/16$ 的充分条件。
+
+令 $v_0=ti+dk$，相对提升为 $w+Dv_0$，其中 $w=\sqrt{1-D^2}$。正向折行旋子的实部为 $r=\cos^2(h/2)$、垂直分量为 $Dk$，而由两腿乘积公式，其 $j$ 分量 $v$ 满足 $dv=-t[\cos h+\sin^2(h/2)]=-tr$。左乘直达弧的逆提升 $d+tj$ 即消去 $j$ 分量。
+
+设 $R$ 为备择相对旋转的短弧平方根。将备择的有效标架写作 $C R^{-1},C R$，平直世界的公共标架记为 $A$。置 $b_0=PCi$、$m=PCj$、$\ell=PCk$、$Y=db_0-t\ell$、$x=(Cj)_i$、$y=(Ck)_i$、$J=PAj$、$K=PAk$。备择的投影为
+
+$$
+wm\pm DY\quad\text{对应输入 }j,\qquad
+\ell+t(1-w)Y\pm am\quad\text{对应输入 }k.
+$$
+
+一列内交换两个符号的顺序不影响与公共平直中心的比较。两个备择列的平均分别记为 $M_j$ 和 $M_k$。
+
+**倾斜标架给出的上界。** 取 $e=(j+k)/\sqrt2$、$f=(k-j)/\sqrt2$、$\phi=2\arcsin(t)-D/2-2h^3$，令 $Ci=\cos\phi\,i+\sin\phi\,f$、$Cj=e$、$Ck=-\sin\phi\,i+\cos\phi\,f$。于是 $Y=\sin(\phi-\arcsin t)f$、$M_k=L f$，其中 $L=\cos\phi+t(1-w)\sin(\phi-\arcsin t)$。取 $J=e$。令 $L'/\sqrt2$ 为余弦值分别为 $(L+a)/\sqrt2$ 与 $(L-a)/\sqrt2$ 的两个极角中点的余弦，再令 $K=L'f$。另一坐标的极角互为反射，使用同一中点构造。由 $L'=L+O(a^2)$ 且 $1-L$ 与 $h^2$ 同阶，可取平直标架的 $j$ 列为 $e$，令 $k$ 列投影为 $L'f$、遗漏分量的绝对值为 $\sqrt{1-(L')^2}$，从而构造正旋转。
+
+$j$ 列与平直中心的最大极角差至多为 $1-w+D\sin(\phi-\arcsin t)+O(a^2)=a-2Dh^3+O(h^6)$。$k$ 列的最大差为两个备择极角之差的一半，即 $a/\sqrt{2-L^2}+O(a^3)=a-2at^2+a^2+O(h^7)$，这里用了 $\sin^2\phi=4t^2-2tD+O(h^4)$。由于 $2Dh^3/h^5\to1/2$、$2at^2/h^5\to1/(4\sqrt2)$，$j$ 列的差比 $k$ 列小五阶量，由此给出角阈值的上界。在六阶窗口中，$j$ 区间均有重叠。$k$ 列的角差减去 $2\eta$ 后取正部，再乘余弦斜率 $1/\sqrt2+O(h^2)$，给出标量上界。
+
+**最小化标架的约束。** 若 $\eta=a/2+O(h^5)$，同一构造给出上界 $(a-2\eta-2at^2)_+/\sqrt2+O(h^6)$。此时最大角差仍来自 $k$，两列都以 $1/\sqrt2+O(h^2)$ 的斜率将角差转成标量差。在使 $g_\eta$ 最小的标架下，标量中心差为 $O(a)$。由第一列的估计可得 $PCi=O(h)$，因为 $C=B R$ 且 $R-I=O(h^2)$。每列的三个标量中心都在相应的 $M_j$ 或 $M_k$ 的 $O(a)$ 邻域内。中心投影和它们的平均的范数都不超过一，所以两极角正弦组成的向量范数为 $\sqrt{2-\|M\|^2}+O(a)$。因此任一列的两个备择中心的差在欧氏范数下至多为
+
+$$
+4\eta\sqrt{2-\|M\|^2}+2\sqrt2\,g_\eta+O(a^2).
+$$
+
+对 $j$，该式控制 $2D\|Y\|$，给出 $\|Y\|\le t+O(h^3)$ 和 $\|b_0\|\le2t+O(h^3)$。对 $k$，它控制 $2a\sqrt{1-x^2}$，且 $M_k=\ell+O(h^6)$、$x^2+y^2=\|b_0\|^2$。展开得
+
+$$
+\sqrt2\,g_\eta\ge a-2\eta-\frac a2\|b_0\|^2-O(h^6).
+$$
+
+代入 $\|b_0\|\le2t+O(h^3)$ 并用 $g_\eta\ge0$，得到相合的五阶标量估计。特别地，对固定充分大的 $L_0$，取 $\eta=\eta_0-L_0 h^6$ 时，间距为正。角阈值的上界给出 $\rho\le\eta_0+O(h^6)$，故 $\rho=\eta_0+O(h^6)$。
+
+**六阶窗口内的下界。** 取 $\eta=\eta_0+O(h^6)$。上界给出 $g_\eta=O(h^6)$，所以上式迫使 $\|b_0\|^2\ge4t^2-O(h^3)$。结合 $\|db_0-t\ell\|\le t+O(h^3)$ 与 $\|\ell\|=1+O(h^2)$，展开平方范数可得 $b_0/(2t)=\ell+o(1)$。由正交性进一步得 $x=o(h)$、$y^2\sim4t^2$。
+
+即使在极点附近，由反余弦的 Hölder 界，每个备择极角与平直角之差仍至多为 $2\eta+O(\sqrt{g_\eta})=O(a)$。两个备择 $k$ 方向与 $Ck$ 的夹角均为 $O(a)$，因为平方根转角的正弦为 $D$，其轴与 $k$ 的叉积范数为 $t$。正弦关于角度为 1-Lipschitz，故平直和备择的极角正弦与 $\sqrt{1-\ell_n^2}$ 均相差 $O(a)$，极点处也成立。对余弦作 Taylor 展开，截断报告区间内的任意移动，其绝对标量位移至多为 $\eta$ 乘中心角的正弦再加 $O(\eta^2)$。故坐标 $n$ 的总移动至多为 $2\eta\sqrt{1-\ell_n^2}+O(\eta a+\eta^2)=2\eta\sqrt{1-\ell_n^2}+O(h^6)$。取两个符号下较大的中心差，得到
+
+$$
+a|m_n|+|K_n-\ell_n|\le 2\eta\sqrt{1-\ell_n^2}+O(h^6).
+$$
+
+舍去左边第二项后平方，用 $1-\ell_n^2=m_n^2+(b_0)_n^2$ 得 $(b_0)_n^2\ge4t^2m_n^2-O(h^3)$。由于 $b_0/(2t)=\ell+o(1)$，两个坐标均满足 $\ell_n^2\ge m_n^2-o(1)$。两列的范数平方均趋于一，且每行的 $m_n^2+\ell_n^2$ 也趋于一，故四个条目的绝对值均趋于 $1/\sqrt2$。在此范围内，$\sqrt{1-\ell_n^2}=|m_n|+O(h^2)$，上述坐标界给出 $K-\ell=O(h^5)$。
+
+令 $E=J-wm$。$j$ 列对应的界为 $D|Y_n|+|E_n|\le2\eta\sqrt{1-m_n^2}+O(h^6)$。以 $|Y_n|/\|Y\|$ 加权求和。由 Cauchy–Schwarz 不等式，加权正弦和至多为 $\sqrt{2-\|m\|^2}=\sqrt{1+x^2}$。由于 $2\eta=a+O(h^5)$、$x=O(h)$，加权右边至多为 $a+O(h^5)$。左边的 $D\|Y\|\ge D(t-O(h^2))=a-O(h^4)$。两个权重均趋于 $1/\sqrt2$，故 $E=O(h^4)$。平直标架的 Gram 行列式 $(1-\|J\|^2)(1-\|K\|^2)-(J\cdot K)^2$ 为零，因为遗漏的单行秩至多为一。在 $(wm,\ell)$ 时该式为 $D^2y^2$。在该点展开并用 $m\cdot\ell=-xy=o(h^2)$ 与 $K-\ell=O(h^5)$ 得 $0=D^2y^2-2w(m\cdot E)y^2+o(h^6)$。第二个对角因子的变化为 $O(h^5)$，乘以第一个因子的 $O(h^2)$。交叉项平方前的变化为 $O(h^4)$，乘以 $m\cdot\ell=o(h^2)$，而 $\|E\|^2y^2$ 更小。因而 $m\cdot E=D^2/2+o(h^4)$。权重与 $m$ 的相应坐标绝对值趋于同一极限，所以 $|E_n|$ 的加权贡献至少为 $D^2/2+o(h^4)$。由此 $\|Y\|\le t-D/2+o(h^2)$，且 $\|b_0\|^2\le4t^2-2tD+o(h^3)$。
+
+最后，将 $k$ 列上两个带相反符号的相向端点不等式相加并除以二，消去平直中心。备择的两个极角正弦的平均与 $\sqrt{1-\ell_n^2}$ 相差 $O(h^6)$，因为两中心的偏差以相反符号出现，平均中心的偏移为 $O(h^6)$。平直极角的正弦与之相差 $O(h^5)$。这些偏差均乘 $\sin\eta$，故 $a|m_n|\le g_\eta+2\eta\sqrt{1-\ell_n^2}+o(h^6)$。取范数并展开得 $\sqrt2\,g_\eta\ge a-2\eta-a\|b_0\|^2/2+o(h^6)\ge a-2\eta-2at^2+a^2+o(h^6)$。因间距非负，可取正部。五阶定位保证可在该式取 $\eta=\rho$，从而给出相合的角阈值下界。
+
+#### 原生整数平方的有向读出 {#ou-zeta-transport-native-square-fold}
+
+`MODEL / ARGUED` 原生行列交换给出一族缩小的直角折行。路线端点和两个有向读出设置都可由确切的门字实现。在同一双路线模型下比较平直输运与 Levi-Civita 输运，每个世界各有一个未知的固定公共左标架。记腿长为 $h$，相对转角为 $\Phi$，并置 $a=\sin(\Phi/2)$。则
+
+$$
+\rho=\frac{a}{2\sqrt3}+O(ah),\qquad
+g_\eta=\left(\frac a2-\sqrt3\,\eta\right)_++O_{C_0}(ah)
+\quad(0\le\eta\le C_0a),\qquad a\sim h^2/4.
+$$
+
+角误差小于 $a/(2\sqrt3)$ 的任一固定比例时，在沿用的频谱和计时条件下，最优全谱调用量级为 $\log(1/\alpha)/(b^2T_*h^4)$。有限高度沿用标量精度 $g_\eta/16$ 对应的充分条件。精确歧义从实际阈值 $\rho$ 开始。
+
+取整数平方 $x=n+1$、$y=n$、$n\ge1$、$M=x^2+y^2$，以及 $q=(x^2,xy,xy,y^2)/M$。记列交换为 $C_{\rm s}$，行交换为 $R_{\rm s}$。从 $P_0=C_{\rm s}q$ 到 $R_{\rm s}q$，比较直达端点字 $R_{\rm s}C_{\rm s}$ 与途经 $q$ 的两腿折行。折行依次执行 $C_{\rm s}$ 和 $R_{\rm s}$。每条记录腿取完整门字的端点短弧。两腿内积都是 $1-1/M=\cos h$，直达内积为 $\cos^2h$，故对数钟一致。整数平方还给出了各门字的实现和逐指令分别计费时的读数。 [原生整数平方与指令时钟](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-integer-square-observers)
+
+在 $q=e^{i\theta}e^{j\theta}$ 处，$2\theta=\pi/2-h$，朝列交换和行交换端点的体坐标切轴分别为 $p=i\sin h+k\cos h$ 与 $j$。法向量 $N=j\times p=i\cos h-k\sin h$ 给出沿三角形恒定的环境单位法向量 $qN$。在 $P_0=q e^{hp}$ 处，其体坐标为 $e^{-hp}N=\cos h\,N-\sin h\,j$。该法向量沿每条弧平行，由球面超额可知两次输运的相对旋转绕该轴，转角大小为 $\Phi=2\arctan(\tan^2(h/2))$。因此起点处的相对旋转 $U$ 的单位轴在允许反号后为 $i+O(h)$，且半角正弦 $a\sim h^2/4$。 [直角三角形的输运角](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+为制备读出设置，使用已校准起始旋子 $P_0$ 的独立副本。对每个副本执行左、右卦符号三元组为 $(-++,+--)$ 或 $(+++,++-)$ 的一个门。若门为 $G$，体坐标的轴取 $\bar P_0G(P_0)$ 的 Hopf 像。在极限 $P_*=(1+i+j+k)/2$，两轴分别为 $j,k$。这是因为种子 $1$ 上的地址 $(++-,+--)$ 与 $(+++,++-)$ 只需将左因子用 $P_*$ 共轭，右因子保持原值。在实际 $P_0$ 处，乘法给出两个门的内积均为 $1/2+xy(x+y)/M^2$。由 $xy\le M/2$、$x+y<M$，内积严格在零与一之间。由于 $P_0=P_*+O(h)$，所得轴 $v_j,v_k$ 与 $j,k$ 分别相差 $O(h)$。在已校准的名义标架中将这两根有向轴用作输入和分析轴，各路线标号上的轴对可独立选取并重复使用。 [种子 \(1\) 的守卫设置](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+在极小极大计算中，将平直世界的有效旋转写成 $A,A$，备择世界写成 $B U^{-1/2},B U^{1/2}$，其中 $A,B$ 在 $SO(3)$ 中独立任取，$U^{1/2}$ 为短弧平方根。平直输运在两个标号上相同，而各世界的公共左标架允许上述改写。令 $P$ 取 $j,k$ 两坐标，$V$ 的两列为 $v_j,v_k$。记 $L=PBP^{\mathsf T}$，$J$ 为 $j,k$ 平面中转过 $\pi/2$ 的旋转。备择块 $X_\pm=V^{\mathsf T}B U^{\pm1/2}V$ 满足
+
+$$
+X_\pm=V^{\mathsf T}BV\ \pm aLJ+O(ah),
+\qquad
+\|X_+-X_-\|_{\rm F}=2a\|L\|_{\rm F}+O(ah).
+$$
+
+这里按同一轴的符号约定有 $U^{\pm1/2}=I\pm a[i]_\times+O(ah)$，其中 $[i]_\times z=i\times z$，且 $V=P^{\mathsf T}+O(h)$。反转旋转轴会交换两个符号。这个两行两列的块恒满足 $1\le\|L\|_{\rm F}^2=1+B_{ii}^2\le2$。
+
+为得上界，取 $A=B$ 且 $L$ 的四个条目均为 $1/2$。这样的旋转固定 $(j+k)/\sqrt2$，并把 $(k-j)/\sqrt2$ 送到 $i$。每个标量中心差的绝对值为 $a/2+O(ah)$。中心值为 $1/2+O(h)$，所以每个极角差为 $a/\sqrt3+O(ah)$，每个相向端点移动 $(\sqrt3/2)\eta+O_{C_0}(ah)$，给出两个上界。
+
+在使 $g_\eta$ 最小的标架下，由上界及区间点与其标量中心相距至多 $\eta$，每个中心差为 $O_{C_0}(a)$。因此三个中心块各条目均为 $L+O_{C_0}(h)$。对任一中心块 $Z$，四个极角正弦组成的向量的欧氏范数为 $\sqrt{4-\|Z\|_{\rm F}^2}=\sqrt{4-\|L\|_{\rm F}^2}+O_{C_0}(h)$。将余弦按角度作 Taylor 展开，即使区间在极点截断，从中心块到报告块的移动也至多为 $\eta$ 乘该范数再加 $O(\eta^2)$。在每个标号上取两区间的最近点，经同一个平直中心连接两个备择中心。共需四次中心到报告的移动及两次标量区间间距，每次间距的 Frobenius 范数至多为 $2g_\eta$。所以
+
+$$
+2a\|L\|_{\rm F}\le4\eta\sqrt{4-\|L\|_{\rm F}^2}+4g_\eta+O_{C_0}(ah).
+$$
+
+代入 $\|L\|_{\rm F}\ge1$ 和 $g_\eta\ge0$ 得标量下界。由角上界可取 $\eta=\rho=O(a)$，此时 $g_\rho=0$，同一不等式给出角下界。这族原始整数制备满足 $h^2\sim2/M$，因此调用量的几何因子也与 $M^2$ 同阶。
+
+#### 一步门址的选择使盲 Cayley 折行可辨识 {#ou-zeta-transport-native-cayley-bend}
+
+`MODEL / ARGUED` 在校准后的双路线实验中，理想的 $j,k$ 读出无法区分 Cayley 方形中先走 $j$ 方向的折行和直达对角弧。两种实际一步门组合均能恢复可辨识性。取互素整数 $m>n>0$，令 $t=n/m\to0$ 及 $h=2\arctan t$。用 $(++-,+--)$ 产生趋于 $j$ 的读出，并以 $(+++,++-)$ 或 $(+--,++-)$ 产生趋于 $k$ 的读出。两组的角误差阈值分别为 $h^4/8+O(h^5)$ 和 $h^3/4+O(h^4)$。误差低于各自阈值的任意固定比例时，全谱调用量的几何因子分别为 $h^{-8}$ 和 $h^{-6}$。两条路线都取完整门字两端之间的短弧，对数钟相同。[原生 Cayley 方形](appendix-a-native-cayley-projections.md#ou-native-rational-cayley-square)
+
+从 $q=(1,t,t,t^2)/(1+t^2)$ 出发，折行先用 $i$ 共轭，第一条边的体坐标方向为 $-j$。设 $c=\cos h$、$s=\sin h$。对每条边，用起点的共轭左乘终点，可得体坐标增量 $c-sj$ 和 $c-csi+s^2k$。其乘积为 $c^2-si-csj$。两段的内积均为 $c$，对角弧的内积为 $c^2$，故接合处是直角。首段方向 $-j$ 与对角弧增量的虚部叉乘，得到 $-sk$。它提升到环境空间后沿三边平行，故由球面盈量得到 Levi-Civita 相对旋转 $U$ 的轴为 $k$（差一个整体符号），旋转角为 $\Phi=2\arctan(t^2)$。若 $V$ 的列为理想的 $j,k$，则 $(U-I)V$ 的像是一条直线。取左标架 $B$ 把该直线转到未读出的 $i$ 方向，此时 $V^{\mathsf T}BV=V^{\mathsf T}BUV$，平直模型也可用同一个 $B$ 拟合。[直角三角形的输运角](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+对实际左右三爻单位 $(L,R)$，令 $r=\bar qLq\bar R$，并以 $v=ri\bar r$ 作为有向读出。在 $t=0$，三个地址的重叠 $\operatorname{Re}r$ 均为 $1/2$。由 $L,R$ 的单位范数与三角不等式，每个重叠的改变量至多为 $2\|q-1\|=2\sqrt2\,t/\sqrt{1+t^2}$，在 $0<t\le1/6$ 严格小于 $1/2$，因此满足严格门限。按上述地址顺序记三个轴为 $v_j,v_k,v'_k$。写 $r=r_0+r_i i+r_j j+r_k k$。轴坐标依次为 $1-2(r_j^2+r_k^2)$、$2(r_i r_j+r_0 r_k)$ 和 $2(r_i r_k-r_0 r_j)$。代入 $q=1+t(i+j)+t^2(k-1)+O(t^3)$ 得到
+
+$$
+\begin{aligned}
+v_j&=2ti+(1-2t^2)j+4t^2k+O(t^3),\\
+v_k&=2tj+(1-2t^2)k+O(t^3),\\
+v'_k&=k-4ti+2tj+O(t^2).
+\end{aligned}
+$$
+
+其中 $v_k$ 的 $i$ 坐标无二次项。用两读出轴的单位叉积作为未读出法向量 $\nu$，与 $v_k$ 配对时其 $k$ 坐标为 $4t^2+O(t^3)$，与 $v'_k$ 配对时为 $4t+O(t^2)$。令 $d=\sin(\Phi/2)=t^2/\sqrt{1+t^4}$ 和 $a=d|\nu\cdot k|$，则 $a$ 分别为 $4t^4+O(t^5)$ 及 $4t^3+O(t^4)$，且 $a/d=O(t)$。每次从新的 $q$ 副本制备，使两个轴可分别选作输入或分析轴。在奇奇最小壳上，用相应 Hurwitz 单位左移时也用该单位共轭每个 $L$，从而保持 $r$ 和门限。[一步 Hopf 读出](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+对任一组轴，公共标架实验中的精确量 $\rho,g_\eta$ 满足
+
+$$
+\rho=a/2+O(at),\qquad
+g_\eta=(a-2\eta)_+/\sqrt2+O_{C_0}(at)
+\quad (0\le\eta\le C_0a).
+$$
+
+实际两轴并不正交。取它们张成平面内的标准正交基 $e,f$，令 $f$ 为 $k$ 在该平面上的单位投影，$e=j+O(t)$。于是 $f=k+O(t)$，实际列矩阵满足 $V=(e,f)(I+O(t))$。记 $D=U-I$，有 $D^{\mathsf T}D=4d^2(I-kk^{\mathsf T})$，故 $De,Df$ 正交，长度分别为 $2d,2a$。取 $U$ 对应的有向角 $\Phi$，代入 $D z=\sin\Phi\, k\times z+(1-\cos\Phi)(k(k\cdot z)-z)$，得 $De/(2d)=\pm\nu+O(t)$。对 $f$，第一项的方向为 $\pm e$，长度为 $|\sin\Phi|\,|\nu\cdot k|$。第二项的长度为 $(1-\cos\Phi)|\nu\cdot k|$，故 $Df/(2a)=\pm e+O(t)$。
+
+上界取 $B$ 把 $De/(2d)$ 送到 $\nu$，把 $Df/(2a)$ 送到 $(e+f)/\sqrt2$。这样 $Be,Bf$ 距分析平面内两条等分坐标且相互正交的轴均为 $O(t)$。把首条路线的旋转吸收到公共左标架后，另一模型的有效旋转为 $B,BU$。平直模型的两个旋转相同，取 $A=BS$，其中 $S$ 在该平面内旋转有向角 $a$，旋向使 $B(S-I)f=BDf/2+O(at)$。它在 $e$ 上的改变量沿 $Bf$，长度为 $a+O(a^2)$，方向误差对应的向量余项为 $O(a^2)$。因此换回实际的输入与分析轴后，各中心读数之差至多为 $a/\sqrt2+O(at)$，极角正弦均为 $1/\sqrt2+O(t)$。余弦区间的端点变化给出标量上界，极角差给出角度上界。
+
+在 $g_\eta$ 的最小化标架，每个另一模型的中心读数距平直中心为 $O_{C_0}(a)$。所以 $V^{\mathsf T}BDV=O_{C_0}(a)$，且 $V^{\mathsf T}BDe=O_{C_0}(a)$。单位向量 $BDe/(2d)$ 距 $\pm\nu$ 为 $O_{C_0}(t)$，由正交性，$BDf$ 的实测范数为 $2a+O_{C_0}(at)$。实际第二输入沿 $f$ 的系数为 $1+O(t)$，沿 $e$ 为 $O(t)$，因此实测改变量的范数仍为 $2a+O_{C_0}(at)$。施加 $B$ 前，该输入与 $De$ 的夹角为 $\pi/2+O(t)$。第一标签上的对应两坐标中心范数因而为 $1+O_{C_0}(t)$，另两个中心亦然，因为它们与这一中心相差 $O_{C_0}(a)$。三个中心所对应的极角正弦向量的范数均为 $1+O_{C_0}(t)$。经过平直中心连接另一模型的两中心时，共有四次由容差引起的移动，每次范数至多为 $\eta(1+O_{C_0}(t))+O(\eta^2)$，另有两次区间间距，每次范数至多为 $\sqrt2 g_\eta$。故 $2a\le4\eta+2\sqrt2 g_\eta+O_{C_0}(at)$。这给出标量下界。在 $\eta=\rho=O(a)$，零间距给出角度下界。精确阈值处，闭区间允许两个模型完全相容。低于阈值的固定比例时，既有谱比较采用 $g_\eta\asymp a$，有限谱高则取标量精度 $g_\eta/16$。[有向谱比较](#ou-zeta-transport-finite-signed-queries)
+
+在 $t\to0$ 时门限余量仍保持正值的一步设置中，三阶阈值已是最优量级。由种子的一步分类及有限门集的光滑性，每个这种轴与某一 $\pm j,\pm k$ 相差 $O(t)$。把另一模型的有效旋转对称写成 $BU^{-1/2},BU^{1/2}$。取 $A=B$ 为绕 $i$ 旋转 $\pi/4$，它保持极限测量平面，使各极限标量的绝对值均为 $1/\sqrt2$。$U^{\pm1/2}$ 的反对称部分为 $\pm d[k]_\times$，把极限输入平面送到未测方向 $i$，故其实测矩阵项为 $O(dt)$。对称部分与单位阵之差为 $O(d^2)$。因此整个设置集合的极角差同时为 $O(t^3)$。采用 $(+--,++-)$ 的读出组合达到了这一量级。
+
+在 Cayley 起点的 64 个门址上，可精确确定余量缩小时的分界及全部设置的最优首项。 [门限余量与分辨率](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+
+#### 镜像折行的互补联络
+
+对两条镜像折行，取 $\mu=1-\lambda$，其中 $0<\lambda<1$、$\lambda\ne1/2$。两种参数给出的相对旋转主转角相同，但带标号相对旋转相距
+
+$$
+2\arccos|1-4B^2 D^2|,\qquad
+B=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)},\quad D=\sin((2\lambda-1)h).
+$$
+
+小 $h$ 时，该距离为 $4\arcsin(\sqrt2 B|D|)$，与 $\lambda(1-\lambda)|2\lambda-1|h^3$ 同阶，常数在所述参数区间一致。代入带标号比较定理，未知公共标架时的尖锐调用阶为 $\log(1/\alpha)/([\lambda(1-\lambda)|2\lambda-1|]^2 h^6 b^2T_*)$。 [两种互补参数的精确相对转角距离](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
+
+已知标架时，单条折行的旋子是 $T(\lambda)=e^{-\lambda hv}e^{-\lambda hp}$，$p,v$ 是正交单位纯虚四元数。将乘积对 $\lambda$ 求导，在 $[0,1]$ 上一致得到 $T'(\lambda)=-h(p+v)+O(h^2)$。积分到 $\mu$，得旋子距离与 $|\lambda-\mu|h$ 同阶。两个旋子的内积对小 $h$ 为正，故其旋转距离同阶。从两根正交输出列可选一个有相应间距的标量坐标，给出上界。两路的任意查询都满足同阶的投影差上界，给出下界。因此已知标架时的调用阶为 $\log(1/\alpha)/((2\lambda-1)^2 h^2 b^2T_*)$。有限高度时在相应上界使用的标量精度处代入上节的充分高度条件。
+
+##### 首步轴区分互补联络 {#ou-zeta-transport-first-step-mirrors}
+
+沿用首步读出的条件，将输入和分析轴都限于有向的 $j,k$，两条镜像路线仍保留三次尺度的间距。令 $U_0,U_1$ 为参数 $\lambda,1-\lambda$ 下从负路线到正路线的相对旋转。在镜像路线的约定下，提升为 $w+a_s i+z_s k$，其中 $s=0,1$。将镜像旋子相乘，得 $w=1-2B^2$ 及
+
+$$
+\Delta=|a_1-a_0|=2B\sqrt{1+\cos^2h}|D|,\qquad
+|z_1-z_0|=2B\sin h\,|D|.
+$$
+
+镜像乘积公式中 $e=k$、$j\times e=i$。对参数 $\nu_s\in\{\lambda,1-\lambda\}$，有 $z_s=2B\cos^2(\nu_s h)$，而 $a_s$ 为 $-2B$ 乘正向旋子的 $j$ 分量，后者一致为 $O(h)$。于是 $z_s=2B(1+O(h^2))$、$a_s=O(Bh)$。对不同的互补内点参数及任意 $0<c<\pi/2$，有 $w>0$、$\Delta>0$。不同的 $i$ 分量同时排除 $U_1=U_0$ 和 $U_1=SU_0S$。两个混合乘积的提升实部绝对值都是 $w\Delta$，因而排除两个半转条件，四种完全歧义的情形均不成立。 [镜像旋子的乘积](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
+
+小 $h$ 时，对两个世界在负路线标号上取同一有效标架，由相对旋转距离的上界得 $g_0,\rho=O(\Delta)$。在使 $g_0$ 最小的标架下，设 $X=PA$、$Y=PB_1$ 为两个负路线标架的测量行。$Y-X$ 与 $YU_1-XU_0$ 的 $j,k$ 列范数都至多 $\sqrt2 g_0$。四元数共轭给出恒等式
+
+$$
+w(U_s-I)k=-a_s(U_s+I)j,\qquad
+(U_s-I)j=-2wz_s i+2(w^2-1)j+2wa_s k.
+$$
+
+若 $\|Xj\|\ge1/\sqrt2$，分别用 $Y,X$ 投影第一条恒等式并作差。两个标号的差异相加或相减，范数均至多为 $2\sqrt2 g_0$。因而 $\Delta\|X(U_0+I)j\|\le2\sqrt2(w+|a_1|)g_0$，左边的范数至少为 $\sqrt2-O(B)$。
+
+否则由测量行的正交性，$\|Xi\|,\|Xk\|\ge1/\sqrt2$。其余两列相差 $O(g_0)$，所以 $(Yi)(Yi)^{\mathsf T}=(Xi)(Xi)^{\mathsf T}+O(g_0)$。沿 $Xi$ 及其正交方向投影，得 $Yi=\sigma Xi+O(g_0)$，$\sigma\in\{-1,1\}$。第二条恒等式给出两组测量所得 $j$ 列增量之差
+
+$$
+2w[-(z_1\sigma-z_0)Xi+(a_1-a_0)Xk]+O(Bg_0).
+$$
+
+若 $\sigma=-1$，沿 $Xi$ 的项与 $B$ 同阶，而 $\Delta=O(Bh)$，与小 $h$ 时该增量差为 $O(g_0)=O(\Delta)$ 矛盾。若 $\sigma=1$，方括号的范数至少为 $\Delta(1/\sqrt2-\sin h/\sqrt{1+\cos^2h})$。两个可行情形均一致地给出 $g_0\gtrsim\Delta$，再由 $g_0\le2\rho$ 得到角度下界。
+
+因此阈值和零误差间距都与 $\Delta\asymp\lambda(1-\lambda)|2\lambda-1|h^3$ 同阶。参数重合或落在平直端点时，两者均为零。对低于 $\Delta$ 充分小固定比例的角误差，$g_\eta\ge(g_0-2\eta)_+$ 保持这个间距。幂权全谱调用量与 $\log(1/\alpha)/(b^2T_*\Delta^2)$ 同阶，有限谱沿用精度 $g_\eta/16$ 的充分高度条件。

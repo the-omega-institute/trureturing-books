@@ -147,8 +147,60 @@ The dimensions $d(c)$ and the real part of $\Tr S$ therefore determine the spect
 
 Under the two-point hypothesis $\operatorname{spectrum}_{\mathbb R}C\subseteq\{N,-N\}$ with $0<N\le 4$, the two sectors fill the whole space and each has dimension $D/2$. For $0<N<4$ the four roots each have multiplicity $D/4$. For $N=4$, zero has multiplicity $D/2$ and each of $\pm 2\sqrt 2$ has multiplicity $D/4$. For $D>0$ these multiplicities ensure occurrence. For $D=0$ all the dimensions vanish and the spectrum is empty. To obtain the characteristic polynomial, multiply the factors $X-s$ in the Hermitian eigenbasis, counting each eigenvalue with its multiplicity as in `Matrix.IsHermitian.charpoly_eq`. The paired quadratic factors are $X^2-(4+N)$ and $X^2-(4-N)$, with the latter equal to $X^2$ at $N=4$. The nonzero outer roots show that $4$ divides $D$ in positive dimension. The counts thus give $\chi_S(X)=((X^2-4)^2-N^2)^{D/4}$, with the empty product equal to $1$ at $D=0$.
 
+The endpoint counts can be computed directly from the two local pairs. Write $\{X,Y\}=XY+YX$ for the anticommutator.
+
+::: {.theorem #thm-chsh-signed-endpoint-multiplicities title="Multiplicity at the signed Tsirelson endpoints" lean="D5/S3/QuantumBounds/CHSHEndpointMultiplicity.endpointMultiplicity"}
+For the four finite-dimensional Hermitian involutions above, let $a=\dim_{\mathbb C}\ker\{A_0,A_1\}$ and $b=\dim_{\mathbb C}\ker\{B_0,B_1\}$. The local dimensions may differ and may be zero. Both $a$ and $b$ are even, and
+$$
+m(2\sqrt 2)=m(-2\sqrt 2)=\frac{a}{2}\frac{b}{2}.
+$$
+Thus each signed endpoint occurs exactly when both local anticommutators have a nonzero kernel.
+:::
+
+::: {.proof #pf-chsh-signed-endpoint-multiplicities}
+For a local pair $X,Y$, put $N=\{X,Y\}$ and $F=i[X,Y]$. The involution equations give $N^2+F^2=4I$. Since $N$ and $F$ are Hermitian, every eigenvalue of $F$ lies in $[-2,2]$, and $\ker N=E_F(2)\oplus E_F(-2)$. Conjugation by $X$ sends $F$ to $-F$, so the two summands have equal dimension. Apply this to both parties and write $G=i[B_0,B_1]$. The signed area is $C=F\otimes_{\mathrm K}G$. The eigenvalues of a tensor product multiply in the product eigenbasis. A product of two numbers from $[-2,2]$ equals $4$ only for the pairs $(2,2)$ and $(-2,-2)$. Consequently $d(4)=2(a/2)(b/2)$. The sign pairing in [@thm-chsh-sector-multiplicities] gives half that dimension to each CHSH endpoint. The full proof is checked by the Lean kernel.
+:::
+
+For example, take $A_0=Z\oplus I_1$, $A_1=X\oplus I_1$, $B_0=Z\oplus I_2$, and $B_1=X\oplus I_2$, where $X,Z$ are the Pauli matrices. The Pauli blocks anticommute and the identity blocks have anticommutator $2I$. Each local kernel has dimension $2$, so each endpoint has multiplicity $1$ on the $3\times 4$ tensor product. If either local pair commutes, its anticommutator is twice an invertible product, and both endpoint multiplicities vanish. The connection between maximal violation and the local anticommuting sector appears in the two-observable decomposition of Kiukas and Werner. [Kiukas and Werner, §III](https://arxiv.org/pdf/0912.3740v1#page=4)
 
 The two-qubit roots appear in the CHSH analysis of Valcarce, Zivy, Sangouard, and Sekatski. Kaniewski uses Jordan's lemma to reduce pairs of Hermitian involutions to blocks of size at most two. The argument here gives the multiplicities directly on the commutator eigenspaces. [Valcarce et al.](https://doi.org/10.1103/PhysRevResearch.4.013049) · [Kaniewski](https://doi.org/10.1103/PhysRevResearch.2.033420)
+
+The algebra behind the sign pairing also determines every odd trace of the CHSH operator. Write $\Tr$ for the ordinary matrix trace, so $\Tr I=D$. Use the same $S$ and $C=-K\otimes_{\mathrm K}L$ as above.
+
+::: {.theorem #thm-chsh-odd-trace-moments title="Odd CHSH traces and cancellation of mixed terms" lean="D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow_mul_area_pow D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow"}
+Let the local index types be finite with decidable equality. If $A_0^2=A_1^2=I$ and Bob’s matrices are arbitrary, then for all natural numbers $r,k$,
+$$
+\Tr(S^{2r+1}C^{k+1})=0 .
+$$
+If $B_0^2=B_1^2=I$ also holds, then for every natural number $r$,
+$$
+\Tr(S^{2r+1})=4^r\Tr S .
+$$
+:::
+
+::: {.proof #pf-chsh-odd-trace-moments}
+Use the lifted commutators $P=K\otimes_{\mathrm K}I$ and $Q=I\otimes_{\mathrm K}L$. Alice’s involution equations give $PS=-SP$, so $P$ anticommutes with $R=S^{2r+1}$. Also $PQ=QP=-C$ and hence $PC=CP$. Set $T=RQC^k$. The two multiplication orders give $PT=RC^{k+1}$ and $TP=-RC^{k+1}$. Their traces agree by cyclicity, which forces the mixed trace to vanish.
+
+The algebra in [@prop-landau-area-square] uses the four square-one equations and gives $S^{2r+3}=S^{2r+1}(4I+C)$. Its trace is $4\Tr(S^{2r+1})$ by the first identity at $k=0$. Induction from $r=0$ gives the second formula. The full proof is checked by the Lean kernel.
+:::
+
+For the Hermitian observables discussed above, on the $C=0$ sector, the roots $+2$ and $-2$ can have different multiplicities. Each odd power multiplies their trace contribution by $4^r$. For instance, take $A_0=B_0=Z\oplus 1$ and $A_1=B_1=X\oplus 1$ with the Pauli matrices $X,Z$. All four local traces are $1$, so the trace formula above gives $\Tr S=2$ and the theorem gives $\Tr(S^3)=8$.
+
+The even traces retain information about nonzero commutator sectors.
+
+::: {.theorem #thm-chsh-even-trace-moments title="Even CHSH traces from local commutators" lean="D5/S3/QuantumBounds/LandauIdentity/Involutions.trace_even_pow_of_sq_eq_one"}
+Under the four square-one equations, for each natural number $r$, let $E_r$ be the set of even integers from $0$ to $r$. Then
+$$
+\Tr(S^{2r})=\sum_{j\in E_r}
+\binom{r}{j}4^{r-j}\Tr(K^j)\Tr(L^j).
+$$
+:::
+
+::: {.proof #pf-chsh-even-trace-moments}
+Expand $(4I+C)^r$. Conjugation by $A_0$ sends $K$ to $-K$, and conjugation by $B_0$ sends $L$ to $-L$, so the local odd traces vanish. The Kronecker trace factors, and the sign in $C$ is positive at every surviving power. The full proof is checked by the Lean kernel.
+:::
+
+In equal local dimensions this is the ordinary-trace form of Yin et al.’s normalized expansion. [Yin et al., equation (8)](https://arxiv.org/pdf/1512.00223#page=3)
 
 ::: {.figure src="ch13-spectrum"}
 **Two-qubit CHSH roots as the area parameter varies.** The four magenta curves are $\pm\sqrt{4+N}$ and $\pm\sqrt{4-N}$. For $0<N<4$ each root occurs once in the two-qubit example. At $N=0$ the roots meet at $\pm2$, each twice for the traceless Pauli observables used here. At $N=4$ the inner roots meet at zero, of multiplicity two, while each outer root occurs once.

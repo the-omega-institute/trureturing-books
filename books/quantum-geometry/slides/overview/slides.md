@@ -97,9 +97,9 @@ section: "第一部 · 定理"
 ---
 
 <div class="body">
-  <p class="kicker">定理2.4 · 定理3.3</p>
+  <p class="kicker">定理2.8 · 定理3.3</p>
   <h2 class="t">玻恩权重是<em>内积的模方</em>，未读不动点是<em>块对角</em></h2>
-<TheoremCard class="compact mt-s" label="定理2.4" title="外积矩阵的记录权重模平方归约" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
+<TheoremCard class="compact mt-s" label="定理2.8" title="外积矩阵的记录权重模平方归约" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
 
 设 $\phi, \psi \in \mathbb{C}^n$。若 $P_k = \lvert\phi\rangle\langle\phi\rvert$，$\rho = \lvert\psi\rangle\langle\psi\rvert$，则该分支的记录权重 $\operatorname{recordWeight}(P, \rho, k) = \lvert\langle\phi\mid\psi\rangle\rvert^2$。
 
@@ -246,14 +246,14 @@ section: "第三部 · 定理"
 ---
 
 <div class="body">
-  <p class="kicker">定理9.2 · 定理10.11</p>
+  <p class="kicker">定理9.2 · 定理10.12</p>
   <h2 class="t">两根轴走遍所有旋转；格拉姆矩阵<em>决定一切相对几何</em></h2>
 <TheoremCard class="compact mt-s" label="定理9.2" title="两不共线轴生成特殊正交群的有限旋转字" gid="D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word" cite="thm-two-axis-finite-word">
 
 设 $a, b \in \mathbb{R}^3$ 满足 $\langle a, b\rangle^2 < \lVert a\rVert^2 \lVert b\rVert^2$。则每个行列式为 $1$ 的正交变换 $R$ 都是绕 $a$、$b$ 两轴旋转的某个有限字的乘积。
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="定理10.11" title="复格拉姆矩阵相等下的公共外围幺正重构" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
+<TheoremCard class="compact mt-s" label="定理10.12" title="复格拉姆矩阵相等下的公共外围幺正重构" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
 
 对复矩阵 $A, B \in M_{m\times n}(\mathbb{C})$，若 $B^*B = A^*A$，则存在幺正矩阵 $U$ 使 $B = UA$。
 
@@ -321,12 +321,12 @@ section: "第四部 · 定理"
 
 <div class="body">
   <h2 class="t">经典折线封顶于 <em>2</em>，固定的 CHSH 算子封顶于 <em>2√2</em></h2>
-<TheoremCard class="compact mt-s" label="定理13.16" title="有限确定性局域纤维模型的 CHSH 绝对值上界恰为 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
+<TheoremCard class="compact mt-s" label="定理13.25" title="有限确定性局域纤维模型的 CHSH 绝对值上界恰为 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
 
 设 $\mu$ 是有限纤维上的非负归一权重。对每个确定性纤维模型，$\lvert\operatorname{classicalCHSH}(\mu, \mathrm{model})\rvert \le 2$，且 $2$ 是这些绝对值组成的集合的最大元。
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="推论13.14" title="固定双比特 CHSH 算子的最大期望值为 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
+<TheoremCard class="compact mt-s" label="推论13.23" title="固定双比特 CHSH 算子的最大期望值为 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
 
 在全体双比特量子态 $\rho$ 上，$\operatorname{Re}\operatorname{Tr}(\rho \cdot \mathrm{chshOperator})$ 的取值集合以 $2\sqrt2$ 为最大元：有态取到 $2\sqrt2$，且对一切态不超过 $2\sqrt2$。
 
@@ -423,7 +423,7 @@ section: "第五部 · 依据"
       <p>边界区域的纠缠熵等于体时空极小曲面的面积除以 <Tex t="4G_N" />。本书只证明离散宽度三桥图上的最大流最小割，连续统公式与适用边界照文献引用。</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="猜想20.7" title="复杂度等于体积" status="open" cite="conj-complexity-equals-volume">
+      <TheoremCard class="compact" label="猜想20.8" title="复杂度等于体积" status="open" cite="conj-complexity-equals-volume">
         <p>边界态在时刻 <Tex t="t" /> 的电路复杂度，与锚定于该时刻的最大体积类空切片的重整化体积成正比。</p>
       </TheoremCard>
       <p class="lead mt-s">同章另有两条开放猜想：<span class="hl-warn">ER=EPR</span> 与 <span class="hl-warn">P≠NP</span>，都不带 Lean 引用。</p>

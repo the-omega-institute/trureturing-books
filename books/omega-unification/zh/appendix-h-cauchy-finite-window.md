@@ -1,6 +1,6 @@
 # 二阶 Cauchy 对照的有限窗误差 {#sec-ou-cauchy-finite-window-rate}
 
-上一章给出了交叉曲线在小乘积和大乘积端点的展开。在有限窗中，参考态的比较系数取实际乘积 $x=A\ell$ 处的 $Q(x)$，给定间距下的亏损态则保留 $d_\ell$。从等长格的有限截面入手，可以对这两项在二阶对照中的贡献给出一致误差界。
+上一章给出了交叉曲线在小乘积和大乘积端点的展开。在有限窗中，参考态的比较系数取实际乘积 $x=A\ell$ 处的 $Q(x)$，给定间距下的亏损态则保留 $d_\ell$。从等长格的有限截面入手，可以对这两项在二阶对照中的贡献给出一致误差界。在有限窗的迹范数估计之后，本章先讨论等切口处的有限端点展开和移动切口的左侧射流变分，再回到实际格边的切割代价。
 
 本章沿用[有限乘积交叉定理的模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)中的记号。
 
@@ -233,11 +233,366 @@ $$
 
 :::
 
+## 分离 Cauchy 核的坐标与微分交织 {#sec-ou-cauchy-chart-intertwining}
+
+等切口的端点展开源于分离的实 Cauchy 模型。取 $a,d,m>0$，物理核为 $-2\pi i/(d+x-u+2a)$，其中 $0<u<a$ 是输出坐标的范围，$0<x<m$ 是输入坐标的范围。令 $w=d+2a+x$，再取 $p=2-u/a$ 和 $y=(w-2a)^{-1}$。这把两个区间化为 $(1,2)$ 与 $((d+m)^{-1},d^{-1})$。换元时在输出侧乘以 $\sqrt a$、在输入侧乘以 $y^{-1}$，给出 $L^2$ 酉变换。变换后的积分核是 $-2\pi i\sqrt a\,K_a(p,y)$，其中 $K_a(p,y)=(1+apy)^{-1}$。
+
+令 $D_{P,V}$ 表示散度形式的微分表达式，其在变量 $z$ 上的作用为
+
+$$
+(D_{P,V}f)(z)=(P f')'(z)+V(z)f(z).
+$$
+
+输出与输入两侧的首项系数写成四个因子的乘积，与相应的势一并列为
+
+$$
+\begin{aligned}
+P_{\mathrm{out}}(z)&=(z-1)(z-2)(d+az)(d+m+az),\\
+P_{\mathrm{in}}(z)&=(dz-1)((d+m)z-1)(1+az)(1+2az),\\
+V_{\mathrm{out}}(z)&=a(2d+m)(z-3/4)+2a^2(z-3/4)^2,\\
+V_{\mathrm{in}}(z)&=3a\bigl(d(d+m)z-(2d+m)/4\bigr)\\
+&\quad+a^2\bigl(4d(d+m)z^2-2(2d+m)z+9/8\bigr).
+\end{aligned}
+$$
+
+在物理矩形上，同一个微分表达式分别变换到这两套坐标中，再各减去标量 $2((2d+m)/4)^2$，便得到上述系数，其中保留了公共因子 $d(d+m)$。将两侧各除以该因子，就得到首项系数分别以 $(p-1)(p-2)$ 和 $(y-(d+m)^{-1})(y-d^{-1})$ 为端点因子的表达式。
+
+::: {.theorem #thm-ou-cauchy-chart-kernel-intertwining title="归一化 Cauchy 坐标中的逐点微分交织" lean="D5/S3/Analytic/Fourier/CauchyDifferentialKernel.chartKernel_intertwines"}
+对任意实数 $a,d,m,p,y$，只需 $1+apy\ne0$，便有逐点恒等式
+
+$$
+\bigl(D_{P_{\mathrm{out}},V_{\mathrm{out}}}K_a(\cdot,y)\bigr)(p)
+=\bigl(D_{P_{\mathrm{in}},V_{\mathrm{in}}}K_a(p,\cdot)\bigr)(y).
+$$
+
+当 $y=0$ 时，分母为 $1$，恒等式仍成立。
+:::
+
+::: {.proof #pf-ou-cauchy-chart-kernel-intertwining}
+固定其中一个坐标时，核是另一个坐标的仿射函数的倒数。求导后将两侧通分到 $(1+apy)^3$，代入上述系数即得相同的多项式分子。
+
+完整证明由 Lean 内核检查。
+:::
+
+从逐点恒等式推到零通量定义域上的积分算子交织，需要用端点条件 $P f'\to0$ 消去格林公式的边界项，并验证积分算子及其伴随将各自的源定义域映入目标定义域。待形式化的还有输出侧 Gram 算子在该侧定义域上的交换关系、秩为 $k$ 的主左奇异子空间的不变性，以及该子空间在前 $k$ 个 Legendre 模态上所成的图的解析性。有限带状 Riccati 递推对该图泰勒系数的唯一确定、次数差超过泰勒阶数时系数为零的支撑界，以及比较结论向物理算子的转移，也属于[形式化请求 #2084](https://github.com/the-omega-institute/trureturing-requests/issues/2084)。
+
+下面的等切口端点指派讨论相应有限展开中各项的孔径次数。
+
+## 等切口的有限端点指派 {#sec-ou-cauchy-endpoint-assignment}
+
+在分离的实 Cauchy 模型中，等切口处的有限端点展开给出一组指派项，本节求这些项的最小孔径次数。
+
+在解析等切口上，有限子式的端点展开按孔径参数 $t$ 的幂次分级。每个指派项从互异的通道中选取一组，再将所选通道分别配给行偏移和列偏移。通道按分母层级排列，每层依次为 $L_m,U_m,O_m$。编号 $i\ge0$ 的层级与约化斜率分别为 $m(i)=\lfloor i/3\rfloor$ 和 $g(i)=\lfloor 2i/3\rfloor$，所以第 $m$ 层的斜率依次为 $2m,2m,2m+1$。
+
+令外幂阶数 $n$ 为非负整数，取严格递增的自然数列 $S,R,C$，分别记录所选通道编号、行偏移和列偏移。三个序列均以 $0\le a<n$ 为下标。置换 $\sigma,\tau$ 分别把行偏移和列偏移的位置映到 $S$ 中的位置，两者独立选取。单个指派项的孔径次数为
+
+$$
+\begin{aligned}
+\mathcal A(S,R,C,\sigma,\tau)
+&=2\sum_{a<n}m(S_a)
+ +\sum_{a<n}R_a\bigl(1+g(S_{\sigma(a)})\bigr)\\
+&\quad+\sum_{a<n}C_a\bigl(1+g(S_{\tau(a)})\bigr).
+\end{aligned}
+$$
+
+两侧因子 $1+g$ 中的 $1$ 计入外置偏移因子的孔径次数。以 $I_a=a$ 记长度为 $n$ 的初始序列，偏移超额和层级超额为
+
+$$
+E(R,C)=\sum_{a<n}\bigl((R_a-a)+(C_a-a)\bigr),
+\qquad
+B(S)=\sum_{a<n}m(S_a)-\sum_{a<n}m(a).
+$$
+
+减法按自然数截断。令 $n=3j+s$，其中 $j=\lfloor n/3\rfloor$，$s\in\{0,1,2\}$，并定义
+
+$$
+N(n)=
+\begin{cases}
+3j(j+1)(2j-1), & s=0,\\
+j(6j^2+9j+1), & s=1,\\
+6j^3+15j^2+9j+2, & s=2.
+\end{cases}
+$$
+
+::: {.theorem #thm-ou-cauchy-equal-cut-assignment-minimum title="等切口端点指派的最小孔径次数" lean="D5/S3/Analytic/Fourier/CauchyEqualCutEndpointAssignment.endpoint_assignment_minimum"}
+记 $\rho$ 为反序置换，$\rho(a)=n-1-a$。对上述任意严格递增的 $S,R,C$ 和任意两个置换 $\sigma,\tau$，
+
+$$
+N(n)+E(R,C)+2B(S)
+\le \mathcal A(S,R,C,\rho,\rho)
+\le \mathcal A(S,R,C,\sigma,\tau).
+$$
+
+规范通道前缀与两侧初始偏移取到全局最小值，即 $\mathcal A(I,I,I,\rho,\rho)=N(n)$。当 $n=0$ 时，序列为空，置换是空集上的唯一置换，次数与超额均为零。
+:::
+
+::: {.proof #pf-ou-cauchy-equal-cut-assignment-minimum}
+约化斜率随通道编号弱增。由重排不等式，两侧各自把递增的偏移与弱减的权重配对，得到反序指派的最小值。严格递增的自然数列逐项不小于 $I$，所以反序后的权重逐项不小于前缀对应的权重。权重至少为一，故偏移每超出一单位，次数至少增加一。层级总和每超出一单位，次数增加二。
+
+记规范指派的次数为 $P(n)$。加入下一个通道时，原有通道在两侧的偏移都增加一，新通道的偏移为零。因此 $P(n+1)-P(n)=2\bigl(m(n)+n+\sum_{a<n}g(a)\bigr)$。从 $P(0)=0$ 起，按层将斜率 $2m,2m,2m+1$ 分组求和，得到 $N(n)$ 的三个式子。
+
+完整证明由 Lean 内核检查。
+:::
+
+## 移动切口正射线上的有限通道指派 {#sec-ou-cauchy-positive-ray-channel-assignment}
+
+等切口模型用一个编号记录通道族与分母层级，按编号反排就能得到弱减的斜率。沿移动切口的正射线 $\varepsilon=tw$（$t\downarrow0$，$w>0$），区间平均的正交多项式展开为每一族、每一层再引入一个次数指标。两块右端窄条的半宽为 $wt^2$，左端窄条的半宽为 $wt/2$，因此同一次数在两类窄条上贡献的孔径幂次不同。
+
+以 $L_{m,h}$、$U_{m,h}$ 表示对应两个倒数端点的右侧通道族，以 $O_{m,h}$ 表示左侧窄条通道族。两个指标 $m,h\in\mathbb N$ 分别是分母展开层级和区间正交多项式次数。通道 $\gamma$ 的基项 $\beta(\gamma)$ 是与偏移无关的孔径次数，斜率 $q(\gamma)$ 是每单位行偏移或列偏移的完整孔径次数，包含等切口模型中外置因子所贡献的单位次数。
+
+| 通道 $\gamma$ | 基项 $\beta(\gamma)$ | 斜率 $q(\gamma)$ |
+| --- | --- | --- |
+| $L_{m,h},\,U_{m,h}$ | $2m+4h$ | $2m+1$ |
+| $O_{m,h}$ | $2m+2h$ | $2m+2$ |
+
+给定长度为自然数 $n$ 的通道表 $\gamma=(\gamma_a)_{0\le a<n}$，用严格递增的自然数列 $R,C$ 记录行偏移和列偏移。置换 $\pi,\tau$ 分别把两侧偏移的位置映到通道表中的位置。沿用初始偏移 $I_a=a$ 与上节的偏移超额 $E(R,C)=\sum_{a<n}((R_a-a)+(C_a-a))$。指派代价为
+
+$$
+\begin{aligned}
+\mathcal W_\gamma(R,C;\pi,\tau)
+&=\sum_{a<n}\beta(\gamma_a)+\sum_{a<n}R_a q(\gamma_{\pi(a)})\\
+&\quad+\sum_{a<n}C_a q(\gamma_{\tau(a)}).
+\end{aligned}
+$$
+
+记 $p$ 为斜率至少为三的通道数，$s$ 为斜率等于二的通道数，其余 $d=n-p-s$ 个通道的斜率均为一。对任意满足 $p+s\le n$ 的自然数 $p,s$，定义计数下界
+
+$$
+\begin{aligned}
+B_n(p,s)={}&2p+3p(p-1)\\
+&+s(s-1)+2s(2p+s-1)\\
+&+4\sum_{j<d}\left\lfloor\frac j2\right\rfloor+d(n+p+s-1).
+\end{aligned}
+$$
+
+减法按自然数截断，空和为零。
+
+::: {.theorem #thm-ou-cauchy-positive-ray-weighted-assignment-bound title="正射线上的加权指派下界" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.weighted_assignment_bound"}
+对任意 $n\in\mathbb N$，设 $\gamma$ 中的通道两两不同，$R,C$ 严格递增，$\pi,\tau$ 是任意两个置换。若置换 $\sigma$ 使 $a\mapsto q(\gamma_{\sigma(a)})$ 弱减，则有
+
+$$
+\begin{aligned}
+B_n(p,s)&\le \mathcal W_\gamma(I,I;\sigma,\sigma),\\
+\mathcal W_\gamma(I,I;\sigma,\sigma)+E(R,C)
+&\le \mathcal W_\gamma(R,C;\sigma,\sigma),\\
+\mathcal W_\gamma(R,C;\sigma,\sigma)&\le \mathcal W_\gamma(R,C;\pi,\tau).
+\end{aligned}
+$$
+
+第三个不等式取等当且仅当 $a\mapsto q(\gamma_{\pi(a)})$ 与 $a\mapsto q(\gamma_{\tau(a)})$ 都弱减。同一斜率的通道可在两侧各自重排。
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-weighted-assignment-bound}
+在任一侧，若较大的偏移配到严格较大的斜率，交换这两个通道会使代价减少，减少量是偏移差与斜率差的乘积。因此两侧分别按斜率弱减指派时，恰好取到该偏移下的最小值。严格递增的自然数列逐项不小于 $I$，而每个斜率至少为一，所以从初始偏移改用 $R,C$ 至少增加 $E(R,C)$。
+
+排序后的位置分成三个连续区段，斜率依次为至少三、等于二、等于一。第一组的每个基项至少为二，斜率至少为三。第二组只有 $O_{0,h}$，互异通道的最低基项依次为 $0,2,\ldots,2(s-1)$。第三组在每个基项 $4h$ 上恰有两个通道，故其基项和至少为 $4\sum_{j<d}\lfloor j/2\rfloor$。把各组的基项下界和两侧初始偏移带来的斜率贡献相加，得到 $B_n(p,s)$。
+
+完整证明由 Lean 内核检查。
+:::
+
+因而，在固定外幂阶数下寻找最小代价，可以先比较两类斜率的计数，再检验相应的通道能否占据这些位置。
+
+::: {.theorem #thm-ou-cauchy-positive-ray-exterior-assignment-minima title="六至十阶外幂的正射线指派最小值" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.exterior_assignment_minima"}
+令 $n\in\{6,7,8,9,10\}$。记 $M_n$ 及其对应的计数对如下。
+
+| 外幂阶数 $n$ | $M_n$ | 取等的 $(p,s)$ |
+| ---: | ---: | --- |
+| 6 | 42 | $(0,2),\ (1,1)$ |
+| 7 | 60 | $(1,2)$ |
+| 8 | 82 | $(1,2)$ |
+| 9 | 106 | $(1,2)$ |
+| 10 | 134 | $(1,3),\ (2,2)$ |
+
+1. 对任意自然数 $p,s$，若 $p+s\le n$，则 $M_n\le B_n(p,s)$，且 $B_n(p,s)=M_n$ 当且仅当 $(p,s)$ 在表中该阶数的行内。
+2. 对任意两两不同的通道表 $\gamma$、严格递增的自然数偏移列 $R,C$ 和置换 $\pi,\tau$，有 $M_n+E(R,C)\le\mathcal W_\gamma(R,C;\pi,\tau)$。
+3. 对表中每个计数对，都存在一个长度为 $n$ 的通道表 $\gamma$，其中通道两两不同，斜率弱减，斜率至少为三和等于二的通道数分别为 $p,s$，并且 $\mathcal W_\gamma(I,I;\mathrm{id},\mathrm{id})=M_n$。
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-exterior-assignment-minima}
+固定 $u=p+s$，在整数中将 $B_n(p,s)$ 写成关于 $p$ 的二次式。其依赖 $p$ 的项为 $2p(p+1-u)$，在 $0\le p\le u$ 中最接近 $(u-1)/2$ 的整数处取到最小值。对 $p$ 取最小值后，关于 $u$ 的相邻差为 $4u-2\lfloor u/2\rfloor-4\lfloor(n-u-1)/2\rfloor$，随 $u$ 严格递增。差分在最小点两边由负转正，五个阶数的最小点依次为 $u=2,3,3,3,4$。代回计数下界得到表中各行。对任意指派先按斜率排序，再用上一条下界，即得含偏移超额的估计。
+
+对表中每个 $(p,s)$，从 $(L_{1,0},U_{1,0})$ 取前 $p$ 项，接上 $O_{0,0},\ldots,O_{0,s-1}$，再从 $(L_{0,0},U_{0,0},L_{0,1},U_{0,1},\ldots)$ 取前 $d=n-p-s$ 项。所得序列的三个通道组分别具有斜率三、二、一。各组恰取到证明中的基项下界，故两侧使用初始偏移与恒等置换时，代价恰为 $B_n(p,s)=M_n$。
+
+完整证明由 Lean 内核检查。
+:::
+
+这些冻结结论给出有限指派项的孔径次数界及其取等实例。实际移动算子的通道展开、带符号的首项系数、算子范数展开与奇异子空间投影仍由更广的形式化请求跟踪。 [形式化请求 #2090](https://github.com/the-omega-institute/trureturing-requests/issues/2090)
+
+## 左侧 Legendre 射流的一阶变分 {#sec-ou-cauchy-left-jet-variation}
+
+端点指派确定了孔径次数，还要计算沿移动切口的一阶系数。对两侧共用同一偏移元组的斜率二左块，中心移动使每一列的射流升一阶。连续阶的列中，只有末列的替换可能留下非零行列式。
+
+令 $m=n+1$，其中 $n\in\mathbb N$，并以 $0,\ldots,m-1$ 为行列下标。对节点元组 $x=(x_i)_{0\le i<m}$，记
+
+$$
+F_h(x)=\frac{1}{h!}\prod_{v=0}^{h-1}\bigl(x-v(v+1)\bigr)
+\quad(h\in\mathbb N),\qquad E(x)_{ih}=F_h(x_i).
+$$
+
+以 $E(x)[h\gets y]$ 记将第 $h$ 列原位换成列向量 $y$ 后的矩阵。
+
+::: {.theorem #thm-ou-cauchy-left-jet-det-replace-last title="连续射流行列式的末列替换" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.det_replace_last"}
+对每个 $n\in\mathbb N$ 和任意 $x\in\mathbb R^m$，其中 $m=n+1$，有
+
+$$
+\det\bigl(E(x)[m-1\gets (F_m(x_i))_i]\bigr)
+=\left(\frac{1}{m}\sum_i x_i-\frac{m^2-1}{3}\right)\det E(x).
+$$
+
+节点可以重复。
+:::
+
+::: {.proof #pf-ou-cauchy-left-jet-det-replace-last}
+从 $m!F_m$ 中减去节点多项式 $\prod_i(X-x_i)$，再除以 $m!$。所得多项式在各节点上的取值与 $F_m$ 相同，次数至多为 $m-1$。其 $m-1$ 次项的系数为 $(\sum_i x_i-\sum_{v=0}^{m-1}v(v+1))/m!$。低于 $m-1$ 次的部分只贡献已有列的线性组合，$F_{m-1}$ 的首项系数为 $1/(m-1)!$。比较该阶系数即得等式，整个推导允许 $\det E(x)=0$。
+
+完整证明由 Lean 内核检查。
+:::
+
+给定实数 $k,w$ 和同一个实偏移元组 $j=(j_i)_{0\le i<m}$，行、列节点分别为
+
+$$
+x_i^+=(k+j_i)(k+j_i+1),\qquad x_i^-=(k-1-j_i)(k-j_i).
+$$
+
+记 $B_k(j)=\det E(x^+)\det E(x^-)$。对实速度 $a$，记单侧变分为 $V(x,a)=\sum_h\det\bigl(E(x)[h\gets (a F_{h+1}(x_i))_i]\bigr)$，其中 $0\le h<m$。相反速度下的乘积变分为
+
+$$
+M_{k,w}(j)=V(x^+,w/2)\det E(x^-)+\det E(x^+)V(x^-,-w/2).
+$$
+
+::: {.theorem #thm-ou-cauchy-left-midpoint-variation title="相反中点速度下的左块变分" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.left_midpoint_variation"}
+对每个 $n\in\mathbb N$、$k,w\in\mathbb R$ 和任意 $j\in\mathbb R^m$，其中 $m=n+1$，有
+
+$$
+M_{k,w}(j)=\frac{w}{2m}\left(\sum_i(x_i^+-x_i^-)\right)B_k(j).
+$$
+
+此乘积恒等式也适用于奇异块。
+:::
+
+::: {.proof #pf-ou-cauchy-left-midpoint-variation}
+替换非末列所得的列是下一列的倍数，故只剩两个末列项。对两项应用 [@thm-ou-cauchy-left-jet-det-replace-last]，两侧相同的 $(m^2-1)/3$ 乘以相反的速度后抵消。
+
+完整证明由 Lean 内核检查。
+:::
+
+沿 $\varepsilon=tw$ 令 $b(t)=1-wt$。左窄区间的 $v$ 中点为 $(1+b)/2$。行坐标为 $q=v/b$，列坐标为 $q=v$，因此两侧的精确中心与速度为
+
+$$
+\begin{aligned}
+c_+(t)&=\frac{1+b(t)}{2b(t)}, & c_+'(0)&=w/2,\\
+c_-(t)&=\frac{1+b(t)}2, & c_-'(0)&=-w/2.
+\end{aligned}
+$$
+
+在 $b(t)=0$ 处按 Lean 的约定取 $c_+(t)=0$。对自然数次数元组 $d=(d_i)_i$，取去相位的轮廓 $f_d(q)=P_d(2q-1)=(-1)^dP_d(1-2q)$，其中 $P_d(1)=1$。记射流矩阵 $G(d,c)_{ih}=f_{d_i}^{(h)}(c)$。这里固定 Legendre 标架，并提出投影矩、孔径及行因子，只让中心随 $t$ 变化。
+
+::: {.theorem #thm-ou-cauchy-moving-left-midpoint-derivative title="精确左侧中心处的射流乘积导数" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.moving_left_midpoint_derivative"}
+取任意 $n,k\in\mathbb N$、$w\in\mathbb R$ 及 $m=n+1$ 个自然数偏移 $j_i<k$。令 $d_i^+=k+j_i$，$d_i^-=k-1-j_i$，其中减法按自然数截断。实变量 $t$ 的函数
+
+$$
+t\longmapsto \det G(d^+,c_+(t))\,\det G(d^-,c_-(t))
+$$
+
+在 $t=0$ 可导，导数为 $M_{k,w}(j)$，其中 $k$ 和各偏移均从自然数视为实数。
+:::
+
+::: {.proof #pf-ou-cauchy-moving-left-midpoint-derivative}
+两中心在零点都等于 $1$。端点恒等式 $f_d^{(h)}(1)=F_h(d(d+1))$ 由 Legendre 多项式的端点展开得到。链式法则把第 $h$ 阶射流的导数写成中心速度乘以第 $h+1$ 阶射流。行列式的列多线性给出两侧的单列替换和，再对乘积求导即得 $M_{k,w}(j)$。
+
+完整证明由 Lean 内核检查。
+:::
+
+为计入给定的速率，设 $\ell_j=-(k+j+\tfrac12)w-\tfrac{3S}{2}(2j+1)$ 为式 (11) 的奇异因子比的对数变分。在原模型中，$S=L+U$ 是两个倒数端点之和。给定的对角标架、行伸缩与两侧密度分摊速率分别贡献 $Sm^2/2$、$wm(m-1)/2$ 和 $wm/2$。用这些输入定义中心化系数
+
+$$
+C_{k,S,w}(j)=M_{k,w}(j)+
+\left(\sum_i\ell_{j_i}+\frac{(S+w)m^2}{2}\right)B_k(j).
+$$
+
+::: {.theorem #thm-ou-cauchy-surviving-left-block-variations title="三射流与二射流左块的变分" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.surviving_left_block_variations"}
+对任意 $k,S,w\in\mathbb R$，令 $J_3=(1,2,3)$、$J_2=(2,3)$，有
+
+$$
+\begin{aligned}
+M_{k,w}(J_3)&=5kw\,B_k(J_3),\\
+M_{k,w}(J_2)&=6kw\,B_k(J_2),\\
+C_{k,S,w}(J_3)&=\bigl(-18S+(2k-3)w\bigr)B_k(J_3),\\
+C_{k,S,w}(J_2)&=\bigl(-16S+(4k-4)w\bigr)B_k(J_2).
+\end{aligned}
+$$
+:::
+
+::: {.proof #pf-ou-cauchy-surviving-left-block-variations}
+节点差为 $2k(2j_i+1)$。在两个元组上，$2j_i+1$ 的均值分别为 $5$ 和 $6$，代入 [@thm-ou-cauchy-left-midpoint-variation] 得到中点项。把给定的速率和分别加到两项上，得到两个中心化系数。
+
+完整证明由 Lean 内核检查。
+:::
+
+这些恒等式给出式 (10)–(11) 中斜率二左块的一部分输入。完整的外幂系数、消去射线与奇异模态属于更广的形式化问题。 [形式化请求 #2092](https://github.com/the-omega-institute/trureturing-requests/issues/2092)
+
+## 有限窗中实际格边的切割代价 {#sec-ou-cauchy-true-cell-edge-costs}
+
+沿用先移除截断的精确二阶模型，窗宽参数为 $A>0$。令 $I=(-1,1)$，$P$ 为乘以 $I$ 的示性函数的投影，$K_A$ 为符号 $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$ 的全线协方差乘子。参考态是 $\sigma=X/W$，其中 $X=(K_AP)^*(K_AP)=PK_A^2P$，$W=\operatorname{Tr}X$。在 $v$ 坐标的 Lebesgue 测度下，酉 Fourier 约定给出 $X$ 在 $I$ 上的核。 [精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
+=\frac1{2\pi(4/A-i(v-v'))}.
+$$
+
+这是正秩一积分，向量 $v\mapsto e^{i\xi v}$ 在 $L^2(I,dv)$ 上连续依赖于 $\xi$，平方范数为 $2$。因此被积算子的全迹范数为 $(1/\pi)e^{-4\xi/A}$，积分即得 $W=A/(4\pi)$。作坐标变换 $t=Av/4$，对应的酉映射为 $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$。核乘上 Jacobian 因子 $4/A$ 并除以 $W$，得到 $\sigma$ 在宽度归一化坐标中的核
+
+$$
+\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
+$$
+
+在 $J_A$ 的一个子区间内于 $t=c$ 切割。令右侧长度为 $L$、左侧长度为 $R$。对右侧输出取 $u=t-c$，对左侧输入取 $v=c-t'$。平移和反射保持 Lebesgue 测度，且 $t-t'=u+v$。因此右上块除去系数 $2/A$ 后为 $C=C_{1,L,R}$。由参考态的自伴性，另一块是它的伴随。在右、左子空间组成的直和上，切割所删去的算子为
+
+$$
+\frac2A
+\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
+$$
+
+不带系数的矩阵的平方为 $\operatorname{diag}(CC^*,C^*C)$。取正平方根再取迹，得该次切割在参考态上的全迹范数代价恰为 $(4/A)\|C\|_1$，一侧长度为零时代价为零。 [Cauchy 切割与等长格](#sec-ou-cauchy-finite-window-cuts)
+
+有限窗证明先在中心切开，再在一个半窗中选取舍弃端点区域的实际格边。令 $d=1-|v|$、$z=\sqrt d$、$h=\sqrt{\log(eA)/A}$。当 $0<\ell\le1$ 时，普通格的边界为 $z_j=e^{-j\ell/2}$（$0\le j\le n$），其中采用以下任一种取整。
+
+$$
+n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
+\qquad\text{或}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+充分大的 $A$ 满足 $z_0=1>10h$，且两种取整均给出 $z_n\le\sqrt{2e/A}<10h$。沿 $z_j$ 递减的顺序，记最后一个满足 $z_j\ge10h$ 的边界为 $z_*$。它的下一格边低于 $10h$，故 $10h\le z_*<10e^{\ell/2}h$。端点一侧 $z<z_*$ 的 $t$ 长度为 $m=Az_*^2/4$，半窗其余部分的长度为 $M=A(1-z_*^2)/4$。当 $A$ 充分大时，两者分别为短边与长边，且对 $0<\ell\le1$ 一致有
+
+$$
+25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
+$$
+
+由 [@thm-ou-cauchy-unequal-corner] 中的不等长角块估计，这次半窗切割的全迹范数代价为
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\frac2A\log(1+2m)+O(A^{-1})
+=\frac2A\log\log A+O(A^{-1}).
+$$
+
+也可在同一个半窗内取 $\ell=A^{-2}$，于首个普通格边 $d=e^{-\ell}$ 切割。充分大的 $A$ 下，两种取整均包含这条格边。与中心相邻的格长度为 $m=(A/4)(1-e^{-A^{-2}})$，半窗其余长度为 $M=(A/4)e^{-A^{-2}}$。由指数的 Taylor 展开，$m=(4A)^{-1}(1+O(A^{-2}))$，且 $M\sim A/4$。令 $r=m$、$s=M$，使用长边趋于无穷的短边估计，得到全迹范数代价
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
+$$
+
+这两个代价均针对参考态的一次格边切割。有限窗整体误差还涉及其余切割及交叉证明中的其他逼近误差。 [平方根距离网格与参考态误差](#sec-ou-cauchy-finite-window-reference)
+
+两侧长度均有限时，还可使用[有限矩形的几何平均界](#lem-ou-cauchy-corner-trace)。
+
 ## 等长格 Cauchy 曲线的严格递减 {#sec-ou-cauchy-cell-strict-decrease}
 
 有限窗估计在同一格长 $b$ 下比较有限截面的 $q_N(b)$ 与相位平均后的 $q(b)$。改变格长时，可以在取空间平均 $Q(x)=\int_0^1 q(xd/4)\,dd$ 之前，直接比较 $q(b_1)$ 和 $q(b_2)$。将同一组 Bloch 纤维缩放到单位格后，相位平移与调制的联合平均在每个相位都产生严格的迹范数损失，由此得到格长变化的局部双侧界。[精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
 
-::: {.theorem #thm-ou-cauchy-cell-strict-decrease status="written-proof" proof="pf-ou-cauchy-cell-strict-decrease" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Strict Decrease of the Equal-Cell Cauchy Profile and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1998" title="精确等长格 Cauchy 曲线的严格递减与斜率界"}
+::: {.theorem #thm-ou-cauchy-cell-strict-decrease lean="D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_apply_ae D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_contraction D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.modulatedPhaseSample_exponential_integrable D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.equalCellCircleField_scale_mixture D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthStrict.incoming_exponential_strict D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseTriangleGap_pos D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseGap_joint_continuous D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_drop_bounds D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_quantitative" title="精确等长格 Cauchy 曲线的严格递减与斜率界"}
 
 在 $H=L^2(0,1)$ 上取 Lebesgue 测度，内积对第二个变量线性。记 $\mathcal S_1(H)$ 为迹类，$\|\cdot\|_1$ 为全迹范数。在相位圆 $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ 上取代表元 $\theta\in[0,2\pi)$ 和概率测度 $d\mu(\theta)=d\theta/(2\pi)$。对算子场，记 $\|S\|_{L^1}=\int_{\mathbb T}\|S(\theta)\|_1\,d\mu(\theta)$。
 
@@ -251,7 +606,7 @@ S_b&=R_b-C_b,\qquad q(b)=\|S_b\|_{L^1}.
 \end{aligned}
 $$
 
-对 $c>0$，下式在 $L^1(\mathbb T;\mathcal S_1(H))$ 上定义一个收缩算子。
+对 $c>0$，按指数密度 $p_c$ 平均，在 $L^1(\mathbb T;\mathcal S_1(H))$ 上定义一个范数至多为一的有界实线性算子 $T_c$。对任意可积代表元 $S$，下式的 Bochner 积分在几乎每个相位给出 $T_c S$。
 
 $$
 (T_c S)(\theta)=\int_0^\infty p_c(t)M_t S(\theta-t\bmod 2\pi)M_t^*\,dt .
@@ -292,6 +647,11 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-cell-strict-decrease}
+Haar 测度的平移不变性与 Bochner 积分给出相位平均的收缩性。标准有符号算子场若取等号，反复出现的平衡相位样本就必须共用同一个取到迹范数的收缩算子。傅里叶分离排除了这一点。有符号的尺度混合把严格损失转为下界，密度随尺度的变化给出上界和局部斜率估计。
+
+完整证明由 Lean 内核检查。
+:::
+
 
 本证明由 loning 给出。
 
@@ -333,6 +693,8 @@ $$
 $$
 
 Bochner 版 Fubini 定理给出几乎处处定义的可测积分场，三角不等式给出收缩性。将同一估计用于两个代表元的差，所得 $L^1$ 元素相同。典范场 $R_b,C_b,S_b$ 一致有界，因而对每个 $\theta$ 的积分均存在。共轭和积分保持正性，且由 Haar 测度和迹的不变性，相位积分后的迹也保持不变。
+
+对任意正格宽和任意调制频率概率测度，Lean 验证了典范带符号场[在乘积测度下 Bochner 可积](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.modulatedPhaseSample_integrable)、[样本迹范数在相位和频率上积分等于原曲线值](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_integral_norm)，以及[平均场的相位平均迹范数上界](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_norm_le_profile)。
 
 对 $b_2>b_1>0$ 及 $r>0$，在频率轴上计算卷积。
 
@@ -396,7 +758,13 @@ Lean 验证了[连续核的变换公式](lean:D5/S3/Quantum/Analysis/Hankel/Cauc
 
 当 $b>0$ 时，两者模长不同。若两算子相等，则其 Hilbert–Schmidt 核几乎处处相等，由连续性在开方形上处处相等，再取极限也会在闭方形上相等。由此可知 $A_*=S_b(\phi_*)$ 是非零、迹为零的自伴迹类算子，其正部 $(A_*)_+$ 和负部 $(A_*)_-$ 的迹均为正。
 
-对任意可测集 $E\subset(0,1)$，令 $Q_E$ 为乘以 $\mathbf 1_E$ 的算子，则 $\operatorname{Tr}(Q_E P_t)=\langle e^{it\cdot},Q_Ee^{it\cdot}\rangle=|E|$。将此式用于混叠和与压缩积分，得到 $\operatorname{Tr}(Q_E A_*)=|E|(\operatorname{Tr}R_b(\phi_*)-1)=0$。令 $f_j,g_k$ 分别为正部与负部对应严格正特征值 $\lambda_j,\nu_k$ 的正交归一特征向量。特征值之和有限，故两个谱级数均在迹范数下收敛，可逐项与 $Q_E$ 作迹配对。由 Tonelli 定理，对角密度
+Lean 核对了任意实相位下的[带符号迹](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.trace_equalCellOscillation_eq)、[自伴性](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.equalCellOscillation_selfAdjoint)和[算子非零性](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe.equalCellOscillation_ne_zero)。在等迹相位，带符号迹为零。
+
+对任意可测集 $E\subset(0,1)$，令 $Q_E$ 为乘以 $\mathbf 1_E$ 的算子，则 $\operatorname{Tr}(Q_E P_t)=\langle e^{it\cdot},Q_Ee^{it\cdot}\rangle=|E|$。将此式用于混叠和与压缩积分，得到 $\operatorname{Tr}(Q_E A_*)=|E|(\operatorname{Tr}R_b(\phi_*)-1)=0$。
+
+Lean 也验证了任意可测集上的[局部化迹公式](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellLocalizedTrace.localized_trace_equalCellOscillation)。
+
+令 $f_j,g_k$ 分别为正部与负部对应严格正特征值 $\lambda_j,\nu_k$ 的正交归一特征向量。特征值之和有限，故两个谱级数均在迹范数下收敛，可逐项与 $Q_E$ 作迹配对。由 Tonelli 定理，对角密度
 
 $$
 \rho_+(u)=\sum_j\lambda_j|f_j(u)|^2,\qquad
@@ -461,6 +829,8 @@ $$
 
 在 $x=1$ 处分段，分别积分 $xe^{-x}$ 和 $-xe^{-x}$ 的导数，两段积分各为 $1/e$。由标量微积分基本定理及 Tonelli 定理，$\|p_{b_2}-p_{b_1}\|_{L^1(\mathbb R)}\le(2/e)\log(b_2/b_1)$。再用反三角不等式和第一个密度估计，得 $q(b_1)-q(b_2)$ 的对数上界。
 
+Lean 验证了[相位平均的场距离界](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.circleField_density_dist_le)、[密度的对数界](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellDensityVariation.density_L1_scale_bound)，以及相位平均的[有序](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le)与[对称](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le_abs)对数界。
+
 由收缩性和反三角不等式，
 
 $$
@@ -473,7 +843,6 @@ $$
 
 上界表明 $q$ 在每个此类区间上都是 Lipschitz 的，因而在该区间上绝对连续，在其内部几乎处处可导。在可导点对两侧差分界取极限，即得 $-q'$ 的上下界。
 
-:::
 
 ## 小乘积端点的高阶项 {#sec-ou-cauchy-small-product-cubic}
 
