@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d39993b4cea6589c13c3566891ca2b676ff8f4fb",
-  "pinned_at": "2026-12-18T02:08:24Z",
+  "commit": "9668c5ab67d4573b00aeaec64219059732fc1f81",
+  "pinned_at": "2026-12-18T03:47:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2156,6 +2156,19 @@
       "statement_id": "sha256:77b994f069d5e930e17888643ea935b6199b344b0d788a32bad8e66eaf0d5999",
       "line": 99,
       "signature": "theorem physical_window_kernel_sq_integral {A : ℝ} (hA : 0 < A) : (∫ p : ℝ × ℝ, (1 + ((p.1 - p.2) / 2) ^ 2)⁻¹ ∂((physicalMeasure A).prod (physicalMeasure A))) = 2 * Real.arctan A / A - Real.log (1 + A ^ 2) / A ^ 2 ∧ (∫ p : ℝ × ℝ, ‖(1 - Complex.I * (((p.1 - p.2) / 2 : ℝ) : ℂ))⁻¹‖ ^ 2 ∂((physicalMeasure A).prod (physicalMeasure A))) = 2 * Real.arctan A / A - Real.log (1 + A ^ 2) / A ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CosineWindowWeightedGap.cosine_window_near_weighted_gap": {
+      "module": "D5/S3/Analytic/Fourier/CosineWindowWeightedGap",
+      "name": "D5.S3.Analytic.Fourier.CosineWindowWeightedGap.cosine_window_near_weighted_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:0ac263744e55f0c0eb7196667ba26fddd17d96f0691960600b4ae215b22ba1b1",
+      "line": 405,
+      "signature": "theorem cosine_window_near_weighted_gap (base ρ : Measure ℝ) [IsFiniteMeasure base] [IsProbabilityMeasure ρ] {w : ℝ≥0} (hw : 0 < w) {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 < ε) : ∃ (c : ContDiffBump (R+1)) (a : ℝ) (positive negative : Measure ℝ), c.rOut = 1/2 ∧ 0 < a ∧ (∀ t, spectralCosine positive t - spectralCosine negative t = a*(c t + c (-t))) ∧ positive Set.univ = (base + (w : ℝ≥0∞) • ρ) Set.univ ∧ negative Set.univ = positive Set.univ ∧ (∀ t, |spectralCosine positive t - spectralCosine (base + (w : ℝ≥0∞) • ρ) t| < ε ∧ |spectralCosine negative t - spectralCosine (base + (w : ℝ≥0∞) • ρ) t| < ε) ∧ (",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
