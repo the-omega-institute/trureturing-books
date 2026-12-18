@@ -433,6 +433,7 @@
     - [Sharp Weak-Gap Curvature at a Fixed Cap](appendix-m-nyman-fixed-cap-weak-gap.md)
     - [Angular Branch Disagreement at a Moving Cap](appendix-m-nyman-angular-disagreement.md)
   - [Finite jets and the boundary of global simplicity](appendix-m-finite-jets-and-simplicity.md)
+  - [Pick matrices and zero localization](appendix-m-pick-localization.md)
   - [Signed poles at a fixed observation height](appendix-m-fixed-height-poles.md)
   - [Pick inertia and multiplicity recovery at heat collisions](appendix-m-heat-pick-collisions.md)
   - [Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md)

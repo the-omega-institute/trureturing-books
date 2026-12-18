@@ -248,6 +248,8 @@ $$
 
 这对每个 $F_n$ 也成立，无论插入的 $M$ 多大。有限个移位函数读数也可作为额外采样点纳入 $W$。严格 Hermite–Biehler 不等式与有限正定核都不单独要求未移位函数的零点单重。
 
+[Pick 矩阵与零点定位](appendix-m-pick-localization.md)给出完备次数界与根质量界下的精确有限检验，并说明已知零点带上方的全阶读数能判定什么。
+
 [固定高度的极点证书](appendix-m-fixed-height-poles.md)给出峰值射流的另一种精确检验，并量化所需读数精度。
 
 ## 无穷精确读数何时确定全部重数 {#sec-appm-infinite-pick-uniqueness}

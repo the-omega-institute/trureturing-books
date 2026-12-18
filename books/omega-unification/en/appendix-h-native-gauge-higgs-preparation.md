@@ -100,6 +100,8 @@ $$
 
 This is the zero-tilt row for $F$. Reversibility gives stationarity. After forgetting the mark, the whole $(q_i,a_i,q_{i+1})$ law agrees, including the factors and duration it determines. The mixture uses the **source posterior** $\pi_q$. Redrawing from the unconditional prior at every step would generally change it.
 
+**Does counting each zero occurrence equally select the whole history?** Keep both signs for $0<|\gamma_\ell|\le T$ and assign equal mass to every slot of the analytic multiplicity. At each cutoff fix $L$ and its overlap marginal $r$, then recalibrate the common weight for the new prior and finite positive gain $\kappa_T$. The [zero-counting limit theorem](appendix-h-native-zero-counting-limit.md#thm-ou-apph-native-zero-counting-limit) shows that after hiding the single draw the stationary history laws converge weakly if and only if $T\kappa_T$ converges in $[0,\infty]$. A zero limit gives the diagnostic here. Every legal address survives at a finite positive limit. At infinity the entire path uses a single overlap, allowing a [six-cycle component at signed returns](appendix-h-native-zero-counting-limit.md#ou-native-zero-cycle). The three regimes share the same one-edge law. The $22$-step preparation below distinguishes them by the [probability of perfect first-bond alignment](appendix-h-native-zero-counting-limit.md#ou-native-zero-preparation).
+
 ## H.7.2 Six sites and seven links from one history {#sec-ou-apph-native-box}
 
 For real coordinates use

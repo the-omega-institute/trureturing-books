@@ -248,6 +248,8 @@ $$
 
 This also holds for every $F_n$, however large the inserted $M$. Finitely many shifted-function readings can also be included as extra samples in $W$. Neither the strict Hermite–Biehler inequality nor finite positive definite kernels alone require the unshifted zeros to be simple.
 
+The companion chapter on [Pick matrices and zero localization](appendix-m-pick-localization.md) gives exact finite tests under a complete degree or mass bound and explains what can be inferred from all orders above a known strip.
+
 [The fixed-height pole certificate](appendix-m-fixed-height-poles.md) gives a complementary exact test using peak jets and quantifies the precision it needs.
 
 ## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}

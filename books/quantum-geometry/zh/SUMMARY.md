@@ -433,6 +433,7 @@
     - [固定深度上限下弱间距权重的尖锐曲率渐近](appendix-m-nyman-fixed-cap-weak-gap.md)
     - [移动深度上限下的角分支分歧](appendix-m-nyman-angular-disagreement.md)
   - [有限射流与全局单重性的边界](appendix-m-finite-jets-and-simplicity.md)
+  - [Pick 矩阵与零点定位](appendix-m-pick-localization.md)
   - [固定观察高度下的有号极点](appendix-m-fixed-height-poles.md)
   - [热碰撞的 Pick 惯性与重数恢复](appendix-m-heat-pick-collisions.md)
   - [典范乘积的热读出与规范校准](appendix-m-canonical-heat-calibration.md)

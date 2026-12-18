@@ -327,6 +327,8 @@ $$
 
 ## 适用范围与出处 {#sec-ou-apph-native-higgs-weyl-scope}
 
-对[问题二](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)，体积元给出选定域上的相位。Wilson 谱隙非零时投影已有定义，无质量 Weyl 映射仍可能有零模并需要源插入。H.3.1 中的规范标量拉回后无论取值如何都带平凡特征标。乘上它无法抵消稳定子特征标。镜像壁的双自旋 Fock 空间也没有给出与四分量自旋正谱子空间的等同。仍须由共同作用量选出 Higgs 场、真空、场的定义域与世代，给出局域测度流，并得到无镜像倍增的相互作用手征连续极限。固定的经典黎曼猜想输入保留其算术适用范围，以上有限维论证均未使用它。[四个问题的总账](ch15-unified-verdict-and-open-roadmap.md#sec-ch15)仍为 **4/4 MODEL，0/4 第一性原理**，其中电弱、味与质子、引力与暗能量方面的要求也仍待完成。
+在[问题二](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)中，这个体积元怎样随场变化？[@thm-ou-apph-native-higgs-current-locality] 沿用这里的路径和相位，将构造延拓到各边长至少为五的周期四维长方盒，允许任意共用实自旋边界符号。若 $\delta\le d_*<2$ 且整条路径的绝对谱隙至少为固定的 $g>0$，则单边与单点方向的测度流系数有与体积无关的界，所有边与单位列方向的一阶响应均随支集间距指数衰减。在上述周期磁场对 $(d^b,e_2)$ 上，对齐路径恒定，曲率积分为零。回到原标架的导数却给出 $\sum_x j_x(i n_x)=100$，其中 $\nabla\sigma=i j\sigma$。这个数值依赖周期 $5^4$ 的惯性输入，局域性证明与之无关。
+
+Wilson 谱隙非零时投影已有定义，无质量 Weyl 映射仍可能有零模并需要源插入。H.3.1 中的规范标量拉回后无论取值如何都带平凡特征标。乘上它无法抵消稳定子特征标。镜像壁的双自旋 Fock 空间也没有给出与四分量自旋正谱子空间的等同。仍须由共同作用量选出 Higgs 场、真空、场的定义域与世代，在所选域上建立物理测度，并得到无镜像倍增的相互作用手征连续极限。固定的经典黎曼猜想输入保留其算术适用范围，以上有限维论证均未使用它。[四个问题的总账](ch15-unified-verdict-and-open-roadmap.md#sec-ch15)仍为 **4/4 MODEL，0/4 第一性原理**，其中电弱、味与质子、引力与暗能量方面的要求也仍待完成。
 
 Auric 与 Lexa，《OMEGA 统一》，[《弱 Higgs 二重态与五步 Weyl 行列式线》中文原文，§1 及完整证明](https://github.com/the-omega-institute/trureturing-books/blob/a2e643103909a0512126dd32113537779a311598/books/omega-unification/zh/appendix-h-native-higgs-weyl-line.md)。周期磁场的数值输入见 [H.3.2 的磁场分块与惯性计数](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl)及其[计算来源](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-sources)。

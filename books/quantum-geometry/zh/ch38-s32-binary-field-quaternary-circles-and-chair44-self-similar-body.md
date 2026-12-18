@@ -83,7 +83,7 @@
    诚然，二维正交观测屏 $\Pi_{\mathbf{n}^\perp}$ 上的纵向缩短与正面开半空间 $H_+(\mathbf{n})$ 的裁剪由欧氏单一视线 $\mathbf{n}$ 本身决定（即便沿一整条直线或大圆的轴向正视，其纵向分量在 $\Pi_{\mathbf{n}^\perp}$ 上依然投影为零）；然而，在尚未选定单一视线之前，二进制单轴载体 $\{0, 1\}$ 自身还存在**开线段边界端点的内禀度亏损**（每个端点仅容许 $1$ 步内向跃迁，使 $\{0,1\}^3$ 每顶点邻接度仅为 $3$）。而在单条有理射影圆由 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) 与 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 证成单位模长及无穷远对 $(p, 0)$ 无除零对径闭合为 $(-1, 0)$ 的基础上，我们的组合／**`MODEL`** 构造进一步将三根正交坐标轴升级为三个两两正交的闭合圆，并把每圆均分为 **$4$ 段 $90^\circ$ 四分极小圆弧**、由四进制相位环 $\{0, 1, 2, 3\}_4$ 索引（对应传统“四象”与单轴四维泡利—莫顿字母表，[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)）：
    - **$4 \times 3 = 12$ 段正交圆弧骨架**：在读数二球面 $S^2$ 上，$X\text{-}Y$、$Y\text{-}Z$、$Z\text{-}X$ **三个两两正交的大圆**在 $V = 6$ 枚主轴极点 $\{\pm\mathbf{e}_1, \pm\mathbf{e}_2, \pm\mathbf{e}_3\}$ 处正交相交，将三圆精确切分为 **$E = 4 \times 3 = \mathbf{12}$ 段 $90^\circ$ 极小圆弧轴**，围出 $F = 2^3 = \mathbf{8}$ 枚三直角球面卦限三角形（欧拉示性数 $V - E + F = 6 - 12 + 8 = 2 = \chi(S^2)$，每段圆弧恰为相邻两卦限共享的公共边：$\frac{8 \times 3}{2} = \mathbf{12}$，同时与赫维茨十二射影晶核的 $4 + 8 = 12$ 枚代表元数同构呼应）；
    - **$4^3 = 64$ 卦 ＝ $8$ 个耦合场与两类离散四进制载体的精确各向同性**：三根四进制轴张成 $4 \times 4 \times 4 = \mathbf{64}$ 个四进制卦态（对应《周易》**六十四卦** $=$ 内八卦 $2^3$ $\times$ 外八卦 $2^3$，以及 `walsh_eight_channel_and_choi` 中 $8 \times 8 = 64$ 个迹正交算符分支；既然单个二进制 $2^3 = 8$ 极小圆弧体承载 $1$ 个局部场，$64 = 8 \times 8$ 在 **`MODEL`** 下即 **$8$ 个耦合的极小圆弧场**）。为严防将特征 $2$ 有限域 $\mathbb{F}_4$ 与模 $4$ 循环环 $\mathbb{Z}/4\mathbb{Z}$ 混为一谈，我们显式区分两者各自严格的对称传递性：
-     1. **循环四相圆环格 $(\mathbb{Z}/4\mathbb{Z})^3$ 的顶点—圆弧全同正则性（`手工推导` / `NUM`）**：将三圆记为模 $4$ 相位环 $\{0,1,2,3\}^3$，沿任一圆做 $\pm 1 \pmod 4$（$\pm 90^\circ$）步进时，圈积自同构群 $(D_4)^3 \rtimes S_3$（阶数 $8^3 \times 6 = 3{,}072$）在全部 $64$ 个卦态顶点及任一顶点发出的 $6$ 条四分圆弧步上传递作用——每一卦态的可达四分圆弧邻接度**处处恒等于 $2 \times 3 = \mathbf{6}$**，彻底消除了开线段端点的度亏损盲区；
+     1. **循环四相圆环格 $(\mathbb{Z}/4\mathbb{Z})^3$ 的顶点—圆弧全同正则性（`手工推导` / `NUM`）**：将三圆记为模 $4$ 相位环 $\{0,1,2,3\}^3$，沿任一圆做 $\pm 1 \pmod 4$（$\pm 90^\circ$）步进时，坐标对称子群 $(D_4)^3 \rtimes S_3$（阶数 $8^3 \times 6 = 3{,}072$）在全部 $64$ 个卦态顶点及任一顶点发出的 $6$ 条四分圆弧步上传递作用——每一卦态的可达四分圆弧邻接度**处处恒等于 $2 \times 3 = \mathbf{6}$**，彻底消除了开线段端点的度亏损盲区；
      2. **四元域三维空间 $\mathbb{F}_4^3$ 的 $21$ 射影方向线平权传递与 $S^3$ 等倾无盲点旋转（`手工推导` + `文献结果`）**：在唯一四元伽罗瓦域向量空间 $\mathbb{F}_4^3$（$\mathbb{F}_4 = \{0,1,\omega,\omega^2\}$）上，一般线性群 $\mathrm{GL}(3, \mathbb{F}_4)$（阶数 $(64-1)(64-4)(64-16) = 181{,}440$）在全部 $64 - 1 = 63$ 个非零卦态与全部 $\frac{4^3 - 1}{4 - 1} = \frac{63}{3} = \mathbf{21}$ 条穿过原点的射影方向线 $\mathbb{P}(\mathbb{F}_4^3) = \mathbb{F}_4\mathbb{P}^2$（每个非零一维子空间含 $\{v, \omega v, \omega^2 v\}$ 共 $3$ 个非零态，$21 \times 3 + 1 = 64$）上完全平权传递；而在连续旋量三球面 $S^3 \subset \mathbb{H}(\mathbb{R})$ 上，三个四元数虚基 $(\mathbf{i}, \mathbf{j}, \mathbf{k})$ 生成处处非零的克利福德等倾霍普夫大圆流（无不动点、无视线坍缩死点）。
 
 2. **“轴是边界，象限是体”：为什么在真凸球面三角形中唯独三直角极小圆弧体 $\mathcal{E}_{1/8}$（差正交变换）令边界与体极对偶合一？（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
@@ -95,6 +95,14 @@
    $$
 
    - **吉拉尔球面角超立体角与四分圆弧弧度的无量纲等值**：由吉拉尔球面角超定理（Girard 1629，`文献结果`），在半径为 $R > 0$ 的二球面 $S^2(R)$ 上，$\mathcal{E}_{1/8}(R)$ 的二维曲面面积为 $A(R) = (\frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{2} - \pi)R^2 = \frac{\pi}{2}R^2$（无量纲立体角测度 $\Omega = \frac{A(R)}{R^2} = \mathbf{\frac{\pi}{2}}\;\mathrm{sr} = \frac{1}{8}\cdot 4\pi$），而其每一条一维边界四分圆弧的弧长为 $s(R) = \frac{\pi}{2}R$（无量纲圆心弧度角测度 $\theta_{\mathrm{arc}} = \frac{s(R)}{R} = \mathbf{\frac{\pi}{2}}\;\mathrm{rad} = \frac{1}{4}\cdot 2\pi$；在归一化单位球 $R = 1$ 上数值同为 $\frac{\pi}{2}$）。在 **`MODEL`** 全息读法下，无需诉诸渐近无穷远共形边界，单枚极小圆弧体上“轴（边界法向／一维四分弧）与象限（三维卦限锥／二维立体角体）”本就是同一组正交三元组的正反两面！
+
+::: {.theorem #thm-ch38-spherical-simplex-polar title="球面单形等于其内极对偶的判据" lean="D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff"}
+设 $(b_i)_{i\in I}$ 是实内积空间的一组有限单位向量基。单位内法向量 $n_i$ 满足 $\langle n_i,b_j\rangle=0$（$j\ne i$）以及 $\langle n_i,b_i\rangle>0$。在单位球面上，以 $\langle n_i,x\rangle\ge0$ 定义 $\Delta$，以对所有 $x\in\Delta$ 成立的 $\langle x,y\rangle\ge0$ 定义 $\Delta^*$。那么 $\Delta^*=\Delta$ 作为点集成立，当且仅当每个 $n_i=b_i$ 且该基为标准正交基。
+:::
+
+::: {.theorem #thm-ch38-four-phase-graph title="四相坐标图的邻点数与有序边传递性" lean="D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.neighbor_count D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.coordinate_symmetry_count D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.ordered_edge_transitive"}
+在 $(\mathbb{Z}/4\mathbb{Z})^d$ 上，如果两个顶点只在一个坐标相差 $+1$ 或 $-1$，就用一条边连接它们。每个顶点恰有 $2d$ 个邻点，因而 $d=3$ 时 64 个顶点的度均为 6。三维的坐标置换、独立取负与平移给出恰好 3072 个不同的坐标变换。给定两条有序边，存在一个这样的变换保持邻接关系，并依序把第一条边的两个端点送到第二条边的端点。
+:::
 
 ---
 
