@@ -8643,6 +8643,71 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction.horiz_l1_le_wordLen": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction",
+      "name": "IntegralU5.MinimumObstruction.horiz_l1_le_wordLen",
+      "kind": "theorem",
+      "statement_id": "sha256:772f4c4015fd25193502bdf2aaed1dbcbd897e12d84f9689fc1ac4fe829a1a6f",
+      "line": 16,
+      "signature": "theorem horiz_l1_le_wordLen {k : ℕ} {X : U5} (hX : HasWordLenLe k X) : horizontalNorm X ≤ (k : ℤ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction.integral_u5_min_obstruction_size_three": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction",
+      "name": "IntegralU5.MinimumObstruction.integral_u5_min_obstruction_size_three",
+      "kind": "theorem",
+      "statement_id": "sha256:772f4c4015fd25193502bdf2aaed1dbcbd897e12d84f9689fc1ac4fe829a1a6f",
+      "line": 32,
+      "signature": "theorem integral_u5_min_obstruction_size_three : (∀ n : ℕ, n ≤ 2 → ∀ X : Fin n → U5, (∀ i j, WordDistLe 6 (X i) (X j)) → ∃ Z : U5, ∀ i, HasWordLenLe 3 (X i * Z)) ∧ (∃ X : Fin 3 → U5, (∀ i j, WordDistLe 6 (X i) (X j)) ∧ ¬ ∃ Z : U5, ∀ i, HasWordLenLe 3 (X i * Z))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction.three_row_witness_no_length_three_fit": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction",
+      "name": "IntegralU5.MinimumObstruction.three_row_witness_no_length_three_fit",
+      "kind": "theorem",
+      "statement_id": "sha256:772f4c4015fd25193502bdf2aaed1dbcbd897e12d84f9689fc1ac4fe829a1a6f",
+      "line": 27,
+      "signature": "theorem three_row_witness_no_length_three_fit : ¬ ∃ Z : U5, HasWordLenLe 3 (A * Z) ∧ HasWordLenLe 3 (B * Z) ∧ HasWordLenLe 3 (C * Z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction.three_row_witness_pairwise_dist_le_six": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction",
+      "name": "IntegralU5.MinimumObstruction.three_row_witness_pairwise_dist_le_six",
+      "kind": "theorem",
+      "statement_id": "sha256:772f4c4015fd25193502bdf2aaed1dbcbd897e12d84f9689fc1ac4fe829a1a6f",
+      "line": 23,
+      "signature": "theorem three_row_witness_pairwise_dist_le_six : WordDistLe 6 A B ∧ WordDistLe 6 A C ∧ WordDistLe 6 B C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction.two_rows_admit_length_three_fit": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/IntegralU5ThreeRowMinimumObstruction",
+      "name": "IntegralU5.MinimumObstruction.two_rows_admit_length_three_fit",
+      "kind": "theorem",
+      "statement_id": "sha256:772f4c4015fd25193502bdf2aaed1dbcbd897e12d84f9689fc1ac4fe829a1a6f",
+      "line": 19,
+      "signature": "theorem two_rows_admit_length_three_fit {X Y : U5} (hXY : WordDistLe 6 X Y) : ∃ Z : U5, HasWordLenLe 3 (X * Z) ∧ HasWordLenLe 3 (Y * Z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation.real_l4_four_point_upper": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation",
       "name": "SimpleGraph.QuarticJung.real_l4_four_point_upper",

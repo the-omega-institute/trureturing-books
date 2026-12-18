@@ -346,6 +346,7 @@
         - [E.8.1.18.8 An eleven-thirds rate near the pinned endpoint](appendix-e-s08-s01-s18-s08-local-eight-exponent.md)
       - [E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md)
       - [E.8.1.20 Sharp Real Jung Bounds and Schatten Separations](appendix-e-s08-s01-s20-lp-jung-and-schatten-separation.md)
+      - [E.8.1.21 The Smallest Three-Row Obstruction in the Integral Unitriangular Group](appendix-e-s08-s01-s21-integral-u5-three-row-obstruction.md)
     - [E.8.2 Born weights, dynamics, and ensembles](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 Orbits, observers, and complex structure](appendix-e-s08-s03-orbits-and-structure.md)
 - [Appendix F Exclusion Balls, Face Polarity, and Spin-Factor Orientation Classification](appendix-f.md)
