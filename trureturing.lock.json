@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9668c5ab67d4573b00aeaec64219059732fc1f81",
-  "pinned_at": "2026-12-18T03:47:22Z",
+  "commit": "8cb12c6491dbb93deeaa5bfb5aa216b2e1aebd72",
+  "pinned_at": "2026-12-18T04:54:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1374,6 +1374,19 @@
       "statement_id": "sha256:23b795b3c90631c822348f6dad0f5cf6c131feb4b2b01c5e804a11d2b22e2662",
       "line": 211,
       "signature": "theorem prime_versine_phases : (∀ σ : ℝ, 0 ≤ σ → (Summable (fun p : Nat.Primes => 1 - Real.cos ((p : ℝ) ^ (-σ))) ↔ 1 / 2 < σ)) ∧ (∀ σ : ℝ, (Summable (fun p : Nat.Primes => 1 - Real.cos ((p : ℝ) ^ (-σ)) - (p : ℝ) ^ (-(2 * σ)) / 2) ↔ 1 / 4 < σ)) ∧ (∀ σ : ℝ, σ ≤ 1 / 4 → Tendsto (fun x : ℝ => primeVersineSum σ x - ∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (p : ℝ) ^ (-(2 * σ)) / 2) atTop atBot) ∧ ∀ x : ℝ, (∑' p : Nat.Primes, (1 / (2 * (p : ℝ)) - (1 - Real.cos ((p : ℝ) ^ (-(1 / 2 : ℝ)))))) - 1 / (12 * ((⌊x⌋₊ : ℝ) + 1)) ≤ (∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, 1 / (2 * (p : ℝ))) - primeVersineSum (1 / 2)"
+    },
+    "D5/S3/Analytic/Bessel/FixedOrderAsymptotic.fixed_order_besselK_leading": {
+      "module": "D5/S3/Analytic/Bessel/FixedOrderAsymptotic",
+      "name": "D5.S3.Analytic.Bessel.FixedOrderAsymptotic.fixed_order_besselK_leading",
+      "kind": "theorem",
+      "statement_id": "sha256:b7b84052807a718f9cf4c646a5b876ff7ed7c86c1d3ca52b6888d9dab17ad9d9",
+      "line": 120,
+      "signature": "theorem fixed_order_besselK_leading (ν : ℝ) : Tendsto (fun z : ℝ => √z * exp z * besselK ν z) atTop (𝓝 (√(π / 2)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Characterizations/GoldenInverseBranchFixedPoint.golden_inverse_branch_positive_fixed_point_iff": {
       "module": "D5/S3/Analytic/Characterizations/GoldenInverseBranchFixedPoint",
