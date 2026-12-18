@@ -1,0 +1,149 @@
+# Sharp station counts for shared-axis recovery
+
+## Exponential amplification with full two-station data {#ou-rh-axis-two-station-joint}
+
+Two arbitrarily close acute stations retain the sharp single-block exponential rate when the reconstruction uses every raw moment through degree $k$. For $k=4r$ or $k=4r+2$, the worst entrywise gain $G_k^{(2)}$ satisfies
+$$
+c_1 r^{-1/2}(27/16)^r\le G_k^{(2)}\le c_2 r^{-1/2}(27/16)^r
+$$
+for absolute positive constants $c_1,c_2$ and sufficiently large $r$. The upper bound uses only single-axis raw moments of the target degree. At degree eight the separated orthogonal target with four powers at each station has exact gain $57/56$ against the full collection. [Entrywise inversion for one station block](appendix-a-native-rh-shared-axis-recovery.md#ou-rh-axis-entrywise-balanced)
+
+### A functional bounded on every raw moment
+
+Let $A,B$ be unit station vectors, $c=A\cdot B$, and $R_{a,b}(c)=\mathbb E[(u\cdot A)^a(u\cdot B)^b]$ for a uniform axis $u$ on the two-sphere. Multiplying the axis by an independent Gaussian radius and applying the Gaussian pairing formula shows that $R_{a,b}$ has nonnegative coefficients in $c$. It vanishes for odd $a+b$, and for even $a+b$ its coefficient sum is $R_{a,b}(1)=1/(a+b+1)$. Every two-axis raw test is a product $R_{a,b}R_{d,e}$ because the axes are independent.
+
+Use the real linear functional $L(P)=\operatorname{Re}P(i\sqrt3)-P(0)$. It kills constants and odd powers and sends $c^{2j}$ to $(-3)^j$ for $j\ge1$. To bound $R_{a,b}(i\sqrt3)$ use station exchange to take $a\ge b$ and put $N=a+b$. Let $\alpha^2=2/\sqrt3$, $\beta^2=\alpha^2-1$, and $\gamma^2=\alpha^2+1$ with positive roots. The complex vectors $(\alpha,i\beta,0)$ and $(i\alpha,\gamma,0)$ have bilinear squared lengths one and bilinear product $i\sqrt3$. Thus they compute the continued polynomial by the same pairing formula.
+
+For a real uniform axis $(X,Y,Z)$ put $S=X^2+Y^2$ and $\delta=Y^2/(\alpha^2 S)$ off the measure-zero set $S=0$. The squared moduli of its two complex projections are $\alpha^2S(1-\delta)$ and $\alpha^2S(1+\delta)$. When $b\le N/3$, the projections give the monomial bound
+$$
+\alpha^N S^{N/2}(1-\delta^2)^{b/2}(1-\delta)^{(a-b)/2}
+\le\alpha^N S^{N/2}\exp(-N\delta/6).
+$$
+Indeed $a-b\ge N/3$ and $\log(1-\delta)\le-\delta$. The azimuth $\phi$ is uniform and independent of $Z$, which is uniform on $[-1,1]$. Therefore $\delta=\sin^2\phi/\alpha^2$. The means of $S^{N/2}$ and $\exp(-N\delta/6)$ are each $O((N+1)^{-1/2})$ by Gaussian bounds in $Z$ and in the distance of $\phi$ to a multiple of $\pi$.
+
+When $N/3\le b\le N/2$ and $N>0$, use the complex vectors $(\sqrt{3/2},i/\sqrt2,0)$ and $(i/\sqrt2,\sqrt{3/2},0)$. Their bilinear Gram matrix is the same. The sum of squared moduli of their projections is $2S\le2$. Put $\theta=b/N$. Maximizing the product at fixed sum bounds the monomial modulus by $(2(1-\theta)^{1-\theta}\theta^\theta)^{N/2}$. On $1/3\le\theta\le1/2$ this is at most $(2(4/27)^{1/3})^{N/2}$. Since $2(4/27)^{1/3}<\alpha^2$, this bound has a strictly smaller exponential base. Together these cases give $|R_{a,b}(i\sqrt3)|\le C\alpha^N/(N+1)$ with $C$ independent of both powers.
+
+For a product of raw tests of combined degree $D\le k$, one row has degree at least $D/2$. Its continued product is accordingly bounded by $C'\alpha^D/(D+1)\le C''\alpha^k/(k+1)$. For the last inequality split at $D=k/2$ and use the exponential decay of $\alpha^{-k/2}$ below the split. The contribution from $P(0)$ is at most one and is absorbed by increasing $C''$. This gives the same bound for $L$ on the full raw collection.
+
+Any real linear functional on the finite polynomial space with $L(1)=0$ can be realized up to a common positive factor as the difference of two probability laws supported on any prescribed interval $(c_0,1)$, with $0<c_0<1$. On a closed subinterval of positive length, use the normalized uniform reference. Its polynomial Gram matrix is positive definite because a nonzero polynomial cannot vanish on an interval. Solve the Gram equations for a bounded polynomial density $h$ representing the functional. The densities $1+\epsilon h$ and $1-\epsilon h$ give the two laws for sufficiently small $\epsilon>0$. To lift them to station pairs, use a uniform first vector and a uniform azimuth for the second vector at the prescribed inner product. This construction preserves the ratios of moment differences. Taking $c_0$ close to one forces the desired station separation.
+
+### The orthogonal observation
+
+For Haar orthonormal axes $(u,v)$ define $Y_{r,s}(c)=\mathbb E[(v\cdot A)^{2r}(u\cdot B)^{2s}]$. Its exact polynomial is
+$$
+Y_{r,s}(c)=
+\frac{(2r-1)!!(2s-1)!!}{(2(r+s)+1)!!}
+\sum_{j=0}^{\min(r,s)}\binom rj\binom sj(1-c^2)^j .
+$$
+Here $(-1)!!=1$. Conditional on $u$, the circle average of $(v\cdot A)^{2r}$ is $\binom{2r}{r}4^{-r}(1-(u\cdot A)^2)^r$. Replace the sphere average by that of a standard three-dimensional Gaussian $G$, dividing by its radial moment of degree $2(r+s)$. In coordinates with $A=e_3$, write $H=G_1^2+G_2^2$. The Gaussian generating function, for the real parameters $x,y$ near zero, is
+$$
+\mathbb E\exp\big(x(G\cdot B)^2/2+yH/2\big)
+=(1-y)^{-1}\left(1-x\left(1+(1-c^2)\frac{y}{1-y}\right)\right)^{-1/2}.
+$$
+This follows by first tilting the Gaussian by $yH/2$, which multiplies the variances along the first two axes by $(1-y)^{-1}$. The coefficient of $x^s$ is proportional to $(1-y)^{-1}(1+(1-c^2)y/(1-y))^s$. Extracting $y^r$ gives the binomial sum because $[y^{r-j}](1-y)^{-1-j}=\binom rj$. The prefactor is the aligned value at $c=1$, where the two projections of the one station are two coordinates of a uniform sphere point. This derives the polynomial on real $c$ and justifies evaluation by $L$.
+
+Applying $L$ replaces each power $(1-c^2)^j$ by $4^j-1$. In the balanced case $s=r$, the aligned value is of order $4^{-r}/r$ by Stirling's formula. The sum $\sum_j\binom rj^2 4^j$ equals $9^r$ times the collision probability of two independent binomial variables with $r$ trials and success probability $2/3$. This probability is of order $r^{-1/2}$. The upper bound follows from the largest binomial atom, and the lower bound follows from Chebyshev's inequality on an interval of $O(\sqrt r)$ integers and Cauchy–Schwarz. The subtracted sum is $\binom{2r}{r}$ and is exponentially smaller. For $s=r+1$, each positive summand weakly increases while the aligned prefactor is multiplied by $(2r+1)/(4r+3)$. Dividing the resulting order $(9/4)^r r^{-3/2}$ lower bound by $C''\alpha^k/(k+1)$ gives the claimed gain since $\alpha^4=4/3$.
+
+### Matching upper bound from a single raw axis
+
+Fix one target plane monomial of total degree $k=4r+2\epsilon$ with $\epsilon\in\{0,1\}$, and let $P(c)$ be its average over the ordered orthonormal pair $(u,v)$. Explicitly, the integrand is
+$$
+(u\cdot A)^{a_1}(v\cdot A)^{a_2}(u\cdot B)^{b_1}(v\cdot B)^{b_2},
+\qquad a_1+a_2+b_1+b_2=k.
+$$
+The exponents are nonnegative integers. If the two station degrees have common parity $e$, then $P(c)=c^e\sum_j p_j c^{2j}$ with $j\le\lfloor m/2\rfloor$ and $m=2r+\epsilon-e$. To see the degree and parity, rotate real unit stations so the first is a coordinate vector and the second has coordinates $(c,\sqrt{1-c^2},0)$. Reflection in the transverse coordinate kills odd powers of the square root. Exchanging stations bounds the degree by the smaller station degree. This averaging formula also works for complex unit stations with the same bilinear Gram matrix. Indeed the real homogeneous average extends to a polynomial in the two squared lengths and the dot product. To verify this directly, start with the station of greater degree, normalize the vectors in the same coordinate calculation, and undo the normalization. The expansion has terms proportional to $(A\cdot A)^{(p-q)/2}(A\cdot B)^{q-2j}((A\cdot A)(B\cdot B)-(A\cdot B)^2)^j$ for station degrees $p\ge q$ of the same parity. The identity on real vectors then extends polynomially.
+
+**Coefficient bound.** For complex $c$ of modulus $t$, use the symmetric Gram representatives $(s,d,0)$ and $(d,s,0)$, where $s=(\sqrt{1+c}+\sqrt{1-c})/2$ and $d=(\sqrt{1+c}-\sqrt{1-c})/2$. Their bilinear squared lengths are one and their product is $c$. The squared Hermitian length of either vector is $g(c)=(|1+c|+|1-c|)/2$. For real directions the matrix of squared projection moduli has top eigenvalue $(1+g(c))/2$, with gap at least one to the remaining eigenvalues. This follows by writing the complex vector as real part plus $i$ times imaginary part. The two eigenvalues in that span have sum $g(c)$ and difference equal to the absolute bilinear squared length. Thus every projection modulus is at most $\lambda(t)^{1/2}$, where $\lambda(t)=(1+\sqrt{1+t^2})/2$.
+
+On any fixed compact interval of radii in $(0,\infty)$ the Cauchy integral has the stronger bound
+$$
+|[c^\ell]P(c)|\le C k^{-2}\lambda(t)^{k/2}t^{-\ell}.
+$$
+Here is the frame estimate giving the power of $k$. For $c=t e^{i\theta}$, concavity of the square root gives $(1+g(c))/2\le\lambda(t)-\eta\cos^2\theta$ for some uniform $\eta>0$ on the interval. On the compact interval $[t_-,t_+]$ take $\eta=t_-^2/(4(1+t_+)^3)$. Indeed the square root has second derivative at most $-1/(4(1+t_+)^3)$ on $(0,(1+t_+)^2]$. Applying this strong-concavity bound to the two points $1+t^2\pm2t\cos\theta$, and extending to zero by continuity, gives the stated deficit. Let $P_a,P_b$ be the top spectral projectors of the two real projection forms. Near the compact set $[t_-,t_+]\times\{\pi/2,3\pi/2\}$ they are continuous because the eigenvalue gap is one. On that set $s$ is real and $d$ is purely imaginary, with $s^2-|d|^2=1$. The two projection forms are diagonal with swapped first two entries, so their top projectors are orthogonal. Compactness supplies a single positive angular width in which $\operatorname{tr}(P_aP_b)\le1/4$, hence $|a_0\cdot b_0|\le1/2$. On the complement of these neighborhoods, $|\cos\theta|$ has a positive lower bound, so the spectral deficit gives an exponential gap.
+
+For a compact radius interval $[t_-,t_+]$, fix $M_*=\lambda(t_+)$ and choose $\nu>0$ with $(1+2t_+^2)^\nu<\lambda(t_-)$. If either station degree is at most $\nu k$, represent the other station by a real unit vector and the small-degree station by $(c,\sqrt{1-c^2},0)$. The resulting frame integral is at most $(1+2t_+^2)^{\nu k/2}$ and thus has a uniform exponential gap. Otherwise both $a_1+a_2$ and $b_1+b_2$ exceed $\nu k$. Choose the larger exponent from each of the two pairs of exponents. Each chosen row power is at least $\nu k/2$. With $M=(1+g(c))/2$, the squared projection onto a real unit direction $u$ is at most $M-\xi$ with $\xi=1-(u\cdot a_0)^2$ by the gap between the top eigenvalue and the other eigenvalues. Raising the squared modulus to $p/2$ gives $M^{p/2}(1-\xi/M)^{p/2}\le M^{p/2}\exp(-\nu k\xi/(4M_*))$. Applying this estimate twice and bounding each remaining power by the corresponding power of $M^{1/2}$ gives
+$$
+M^{k/2}\exp\!\left[-\frac{\nu k}{4M_*}
+\big(2-(u\cdot a_0)^2-(w\cdot b_0)^2\big)\right].
+$$
+Here $w=u$ when the selected powers share a row. Near the imaginary directions, $2-(u\cdot a_0)^2-(u\cdot b_0)^2\ge1/2$, since the sum of the two rank-one projectors has largest eigenvalue $1+|a_0\cdot b_0|$. This gives a uniform exponential bound in the same-row case. For the conditional estimate put $\alpha=\nu/(4M_*)$ and $\rho(u)=\|\operatorname{Proj}_{u^\perp}b_0\|$. In a circle coordinate whose first direction is the normalized projection when $\rho(u)>0$, one has $w\cdot b_0=\rho(u)\cos\phi$. If $\rho(u)=0$, any direction gives the same identity. Since $0\le\rho(u)\le1$ and $\sin\phi\ge 2\phi/\pi$ on $[0,\pi/2]$,
+$$
+\int_0^{2\pi} e^{-\alpha k(1-\rho(u)^2\cos^2\phi)}\,\frac{d\phi}{2\pi}
+\le\frac{2}{\pi}\int_0^{\pi/2}e^{-\alpha k(2\phi/\pi)^2}\,d\phi
+\le\frac{\sqrt{\pi}}{2\sqrt{\alpha k}}.
+$$
+The bound is uniform in $u$. Separately, the sphere marginal $u\cdot a_0$ is uniform on $[-1,1]$, so its average is bounded by $\int_0^1 e^{-\alpha k(1-z)}dz\le1/(\alpha k)$ using $1-z^2\ge1-|z|$. Integrating in that conditional order bounds the Haar integral by $\sqrt{\pi}/(2(\alpha k)^{3/2})$. These estimates apply with the same constants to all exponent splits. Finally $M^{k/2}\le\lambda(t)^{k/2}\exp(-c_* k\cos^2\theta)$ for a uniform $c_*>0$. Its integral in $\theta$ supplies $O(k^{-1/2})$. Angles outside the neighborhoods and the small-degree case contribute exponentially smaller terms.
+
+Write $H(x)=x\log x$ with $H(0)=0$. Let $B_j$ be the absolute coefficient of $c^{2j}$ in the balanced separated target $Y_{r,r}$, so
+$$
+B_j=Y_{r,r}(1)\frac{(2r-j)!}{j!(r-j)!^2},
+\qquad
+F_0(x)=H(2-x)-H(x)-2H(1-x)-2\log2 .
+$$
+The formula follows by expanding the binomial sum and applying Vandermonde's convolution. For $x=j/r$ in a compact subinterval of $(0,1)$, take $t^2=x(2-x)/(1-x)^2$. Direct substitution gives $\lambda(t)^{2r}t^{-2j}=\exp(rF_0(x))$. Stirling gives $B_j\asymp r^{-2}\exp(rF_0(x))$ on that subinterval. The Cauchy estimate and the bounded factors from $\epsilon,e$ show $|p_j|\le C B_j$ there. Uniformly up to the endpoints one has $|p_j|\le r^{O(1)}B_j$. For this use the pointwise bound $\lambda(t)^{k/2}$ and optimize $t$ with $x=(2j+e)/(2r+\epsilon)$, taking the limit at zero or one. The exponent is $(r+\epsilon/2)F_0(x)$, which differs from $rF_0(j/r)$ by $O(\log r)$ because the two arguments differ by at most $1/r$ and $H$ has modulus $O(\eta\log(2/\eta))$ for $0<\eta\le1/2$. This follows by integrating $1+\log x$, including near zero. Uniform Stirling gives $\log B_j=rF_0(j/r)+O(\log r)$.
+
+**Newton inversion.** Use the single-axis raw rows $R_{2(m-b)+e,\,2b+e}$ for $0\le b\le\lfloor m/2\rfloor$. Their coefficient of $c^{2j+e}$ is
+$$
+w_b\,\frac{\prod_{i=0}^{j-1}(x_b-x_i)}{(e+1/2)_j\,j!},
+\qquad
+x_b=b(m-b),\qquad
+w_b=\frac{2^{-e}(e+1/2)_b(e+1/2)_{m-b}}{(3/2)_{m+e}} .
+$$
+Here $(z)_j$ is the rising factorial. Put $U=m-b$ and $V=b$. For $0\le j\le V$, the Gaussian pairing count with $2j+e$ cross pairs, divided by the degree-$k$ Gaussian radial moment on $\mathbb R^3$, gives
+$$
+[c^{2j+e}]R_{2U+e,2V+e}
+=\frac{(2U+e)!(2V+e)!}
+{(2j+e)!\,2^{m-2j}(U-j)!(V-j)!\,(2m+2e+1)!!}.
+$$
+Indeed, choose the cross slots at each station, match the two chosen sets bijectively, and pair the remaining $2(U-j)$ and $2(V-j)$ slots within their stations. At $j=0$ use $(2U+e)!/(2^U U!)=2^U(e+1/2)_U$ and $(2m+2e+1)!!=2^{m+e}(3/2)_{m+e}$ to get $w_b$. Dividing by that value contributes $4^j e!/(2j+e)!=1/((e+1/2)_j j!)$ times $\prod_{i<j}(U-i)(V-i)$. Each product factor is $x_b-x_i$. For $j>V$ the pairing count and the Newton product both vanish. The nodes $x_b$ are distinct and increasing on this range. In coefficient space prescribe the linear functional that sends the $j$th Newton product to $(e+1/2)_j\,j!\,p_j$. Its values on the cardinal interpolation polynomials give weights at the nodes. Equivalently, the coefficient of the $j$th Newton product of any polynomial is its divided difference at $x_0,\ldots,x_j$. The explicit formula for these differences shows that the total absolute weight of the raw rows needed to recover $P$ is at most the sum over $0\le b\le j\le\lfloor m/2\rfloor$ of
+$$
+\frac{|p_j|(e+1/2)_j\,j!}{w_b\prod_{0\le i\le j,\,i\ne b}|x_b-x_i|}.
+$$
+This gives a linear upper bound for differences of any two laws, using raw data of total degree $k$.
+
+For the reference $\epsilon=e=0$, write $w_b^0$ for the row weight and let $\mathcal W_{r,\epsilon,e}(j,b)$ be the displayed summand with $|p_j|$ removed. Put $\delta=\epsilon-e$. Direct rising-factorial cancellation gives
+$$
+\frac{w_b}{w_b^0}=(2b+1)^e
+\frac{(2r-b+1/2)_\epsilon}{(2r+3/2)_\epsilon},
+\qquad
+\frac{\mathcal W_{r,\epsilon,e}(j,b)}{\mathcal W_{r,0,0}(j,b)}
+=\left(\frac{2j+1}{2b+1}\right)^e
+\frac{(2r+3/2)_\epsilon}{(2r-b+1/2)_\epsilon}
+\prod_{\substack{0\le i\le j\\i\ne b}}\frac{2r-b-i}{2r-b-i+\delta}.
+$$
+The first two factors together are at most $3(2r+1)$ globally since $b\le j\le r$, and bounded whenever $b/r$ is bounded away from zero. For $\delta\ge0$ the node product is at most one. For $\delta=-1$ one has $j\le r-1$ and $2r-b-j\ge2$. Restoring the omitted factor only increases the product, and the full consecutive product telescopes to $(2r-b)/(2r-b-j-1)\le2r$. In a fixed neighborhood of the interior maximum with $j/r+b/r<2$ bounded away from two, the denominator is bounded below by a positive multiple of $r$. Thus the complete ratio is $O((r+1)^2)$ globally and $O(1)$ there. Combining with the two coefficient estimates above gives the same local constant and global polynomial comparison with the reference summand using $B_j$.
+
+For $b<r$ the reference summand is exactly
+$$
+\frac{w_r}{w_b}\,
+\frac{(1/2)_j(2r-j)!(2r-b-j-1)!(2r-2b)}
+     {(r-j)!^2\,b!\,(j-b)!\,(2r-b)!},
+$$
+with reference weights. Here the product of the $|b-i|$ gives $b!(j-b)!$, and the remaining product excludes the factor $2r-2b$. The exceptional summand $b=j=r$ is $(1/2)_r/r!$. At $x=j/r$, $y=b/r$ the reference log summand is $rF(x,y)+O(\log r)$ uniformly. The required uniform estimate follows from Stirling's formula at every integer $1\le L\le 2r+2$,
+$$
+\log\Gamma(L+s)=H(L)-L+(s-\tfrac12)\log L+\tfrac12\log(2\pi)+O(1/L),
+\qquad s\in\{0,\tfrac12,1\}.
+$$
+At $L=0$ the admissible positive shifts give finite constants and $H(0)=0$. The shift zero in $(2r-b-j-1)!=\Gamma(2r-b-j)$ has $L\ge1$ for $b<r$. The remaining factor $2r-2b$ lies between $2$ and $2r$. In $w_r/w_b$, the common radial denominator cancels, leaving $\Gamma(r+1/2)^2/(\Gamma(b+1/2)\Gamma(2r-b+1/2))$. Substituting these expressions cancels the terms linear in $L$ and the terms in $r\log r$, giving
+$$
+F(x,y)=H(x)+H(2-x)-2H(1-x)+H(2-x-y)-2H(y)-H(x-y)-2H(2-y).
+$$
+On compact subsets of $0<y<x<1$, every unshifted gamma argument is comparable to $r$. The shifts contribute powers $r^0$ in the numerator and $r^{5/2}$ in the denominator, and $2r-2b$ contributes a factor of order $r$. Thus the summand is of order $r^{-3/2}\exp(rF(x,y))$. At $b=j=r$, the exceptional summand is of order $r^{-1/2}$ and $F(1,1)=0$. The maximum on the closed triangle is unique and interior. For fixed $0<x<1$, the second derivative is $F_{yy}=1/(2-x-y)-1/(x-y)-2/y-2/(2-y)<0$, since $2-x-y>x-y$. The first derivative vanishes when $(x-y)(2-y)^2=(2-x-y)y^2$. This gives $y=1-\sqrt{(1-x)/(1+x)}$. Substitution gives the ridge value
+$$
+-H(x)+H(2-x)-H(1-x)+H(1+x)-2\log2.
+$$
+Write $G(x)$ for this ridge value. For $0<x<1$, the $y$ derivative tends to positive infinity at $y=0$ and negative infinity at $y=x$. Strict concavity proves $F(x,y)\le G(x)$ on the entire closed vertical segment. By continuity this inequality also holds at $x=0,1$, including the corners. The derivative $G'(x)=\log((1-x)(1+x)/(x(2-x)))$ changes sign only at $x=1/2$, and $G(0)=G(1)=0$. Therefore on the entire closed triangle $F$ has a unique maximum $F_*=\log(27/16)$ at $(1/2,1-1/\sqrt3)$. The $y$ curvature and the ridge curvature are both strictly negative at the maximum. The Hessian is negative definite by its Schur complement.
+
+Choose a fixed small open ball about the maximum, with closure in the interior of the triangle. There $F\le F_*-\gamma((x-1/2)^2+(y-1+1/\sqrt3)^2)$ for a fixed $\gamma>0$. For every real $a$, monotonicity on either side of its center bounds $\sum_{i\in\mathbb Z}\exp(-\gamma(i-a)^2/r)\le 2+\sqrt{\pi r/\gamma}$. Thus the local sum is $O(r^{-1/2}e^{rF_*})$ after multiplying the interior prefactor $r^{-3/2}$. The complement of that ball in the closed triangle is compact, and the maximum there is at most $F_*-\kappa$ for some $\kappa>0$. This includes all boundary faces. The proved global coefficient and weight bounds and the uniform Stirling bound therefore give a total outside contribution at most $C(r+1)^A e^{r(F_*-\kappa)}$ for absolute constants $C,A$, absorbing the number of grid points. This is $O(r^{-1/2}e^{rF_*})$. Adding the two contributions proves the uniform upper bound $C r^{-1/2}(27/16)^r$.
+
+### Exact gain for one degree-eight target
+
+Modulo constants, the target with $r=s=2$ satisfies
+$$
+Y_{2,2}=\frac38 R_{4,4}-\frac9{14}R_{2,2}\pmod{\mathbb R}.
+$$
+Taking absolute coefficients gives the upper bound $57/56$. For the matching lower bound, take a functional vanishing on the constant with values $(-3,-15/2,18,495/8)$ on $(c,c^2,c^3,c^4)$. The raw values all have absolute value at most one, and $R_{4,4}$ and $R_{2,2}$ take values $1$ and $-1$. The finite check uses the exact coefficient of $c^j$ in $R_{a,b}$ for $a+b$ even and $0\le j\le\min(a,b)$ with $j\equiv a\bmod 2$,
+$$
+\frac{\binom aj\binom bj j!(a-j-1)!!(b-j-1)!!}{(a+b+1)!!}.
+$$
+The coefficient counts the $j$ cross pairs and the within-station pairs in a Gaussian pairing. Substitution in the products $R_{a,b}R_{d,e}$ with $a+b+d+e\le8$ gives the stated finite bound, checked by exact rational enumeration in the replay. The same Gram construction realizes this functional by acute pair laws.
