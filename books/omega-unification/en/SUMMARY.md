@@ -211,6 +211,7 @@
     - [Matched Clocks for Physical Geodesic Right Joins](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [Genus-one families of rational waist paths](appendix-a-waist-genus-one.md)
       - [Short waist matches and rational obstructions](appendix-a-waist-short-matches.md)
+      - [Rational Moving Targets for Three-to-Five Returns](appendix-a-waist-three-five-moving-section.md)
       - [Error bounds for three Bell readings of equal-time routes](appendix-a-waist-bell-error.md)
       - [The two one-corner coarsenings and their transported frames](appendix-a-two-coarsenings-clock-and-frame.md)
         - [Geometry of the fixed-base prefixes](appendix-a-fixed-base-prefix-geometry.md)
