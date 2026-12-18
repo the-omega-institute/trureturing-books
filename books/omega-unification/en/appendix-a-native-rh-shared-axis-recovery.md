@@ -731,3 +731,114 @@ $$
 =(r+1)2^r\frac{\binom{2r}{r}}{4^r}.
 $$
 The last identity follows by inserting the two half-integer Gamma formulas and summing $(2\ell+1)\binom r\ell$. One may exchange the two row labels so that $q\le k/2$. Thus a raw entrywise error bound $\eta$ yields a plane entrywise error at most $C\sqrt{k+1}\,2^{k/4}\eta$ by this particular triangular inversion.
+
+## Sharp entrywise inversion for equal row degrees {#ou-rh-axis-entrywise-balanced}
+
+Let $k=4r$ and $n=2r$. Fix an ordered block of $k$ station slots and a target orthogonal-plane moment with $n$ slots in each row. The largest ratio of its absolute difference to the maximum absolute raw moment difference in the block is exactly
+$$
+g_r=\frac{4^{r+1}}{\pi(2r+1)}
+\frac{\Gamma(r+3/2)^3\Gamma(3r+1)}
+{\Gamma(2r+3/2)\Gamma(2r+1)^2}.
+$$
+In particular $g_r\asymp \sqrt{r+1}(27/16)^r$. The upper bound uses only the raw moments with equal row degrees. Four acute stations can attain the ratio while satisfying all the raw row bounds in the block. For the maximum over all target rows and every even degree $k$, the optimal gain is of order $\sqrt{k+1}(27/16)^{k/4}$. [Invariant row inverse](#ou-rh-axis-invariant-inverse)
+
+### Alternating inverse weights on the Johnson graph
+
+Index the real balanced weight space by the second-row subsets $S$ of size $n$ among $2n$ slots. The Johnson graph joins two subsets by one exchange. Its positive Laplacian $L$ has eigenvalue $j(2n+1-j)$ in the Schur sector indexed by $j$. To see this, compose the row lowering and raising operators. In central weight their product is the adjacency plus $nI$, with eigenvalue $(n-j)(n-j+1)$ in the symmetric-power factor. Taking its difference from $n(n+1)I$ gives the stated Laplacian.
+
+Only even $j$ occur in the balanced restriction of the invariant plane tensor. Write $P_+$ for projection onto these sectors by averaging with the complement involution, which acts as $(-1)^j$ in central weight. Since the real radial multiplier in this weight is $b_n^2$, the exact inverse on balanced raw data is $f(L)P_+$, with multipliers $f_j=b_n^2/\lambda_{j,n-j,n-j}$. Define the same positive formula for odd $j$ before the projection. Put $c=(n+5/2)/2$ and $v_j=(n+1/2-j)/2$. The gamma evaluation from the invariant inverse shows that $f_j$ is proportional to $1/(\Gamma(c-v_j)\Gamma(c+v_j))$. Euler's gamma product expresses this, up to a positive constant independent of $j$, as
+$$
+\prod_{\ell\ge0}
+\left(1-\frac{(n+1/2)^2}{4(c+\ell)^2}
++\frac{j(2n+1-j)}{4(c+\ell)^2}\right).
+$$
+Fix the target subset and average the data over its stabilizer. This preserves its target estimate and the entrywise bound, and leaves functions of the Johnson distance $a$. In that radial basis $L$ is tridiagonal with nonpositive off-diagonal entries and nonnegative diagonal entries. Conjugate by the signs $(-1)^a$. Each affine factor of the gamma product then has nonnegative entries because its constant coefficient is positive. The convergent product has the same property. Complement sends $a$ to $n-a$ and preserves these signs for even $n$, so $P_+$ has nonnegative entries in the same signed basis. Consequently the maximum is obtained from balanced inputs $(-1)^a$, and its value is the absolute coefficient sum of this balanced-data inverse.
+
+### Feasibility on every raw row
+
+Let $v_0=e_1^{\otimes n}\otimes e_2^{\otimes n}$ be the target word and let $A,B$ denote its two slot groups. With $f_\pm=(e_1\pm i e_2)/\sqrt 2$, define the Gaussianized raw tensor
+$$
+W=(-1)^{n/2}2^n b_n^2\operatorname{Re}
+(f_+^{\otimes n}\otimes f_-^{\otimes n}).
+$$
+It has zero circular weight and is reflection invariant. In a real word with second-row set $J$ of size $s$, its coefficient vanishes for odd $s$. For even $s$ the raw coefficient of $D_k^{-1}W$ has absolute value $b_n^2/(b_s b_{2n-s})\le1$ by log convexity. At $s=n$ the sign is $(-1)^{|J\cap A|}$, the required Johnson-distance sign. Taking the plane tensor $Q_k^{-1}W$ attains the balanced upper bound even when every raw row is available.
+
+The plane tensor is invariant and symmetric within each of the two groups. Its polynomial in two dual vectors is a linear combination of $(A\cdot B)^{2j}(\|A\|^2\|B\|^2)^{n/2-j}$ for $0\le j\le n/2$. The circular expansion gives this invariant space dimension $n/2+1$, and the listed polynomials are independent by varying the inner product of two unit vectors. Use the same polynomials in three dimensions, and polarize one slot separately in each group to get four station multiplicities $(n-1,n-1,1,1)$. This gives a three-dimensional lift of the exact row tensor, with two singleton slots. The finite Gram linear system on an open acute cap from the preceding section realizes the lift as a scaled difference of two probability laws. Its mass condition uses the odd degree of either singleton. This proves attainment for actual acute station moment data in the selected block.
+
+### Evaluating the gain
+
+The balanced sign vector equals $2^n$ times the balanced restriction of the common rotation by $\pi/4$ applied to $v_0$. In sector $j$, that rotation's diagonal matrix element in real central weight is $P_{n-j}(0)$, where $P_\ell$ is the Legendre polynomial. This is the binomial expansion of the central coefficient of the rotated symmetric power. The squared length of the sector projection of $v_0$ is
+$$
+\frac{d_j}{\binom{2n}{n}},\qquad
+d_j=\binom{2n}{j}-\binom{2n}{j-1}.
+$$
+The symmetric group acts transitively on central words, so their squared projection lengths are constant and sum to the sector dimension $d_j$. Thus the gain is $2^n\sum_{j\ {\rm even}}d_j f_jP_{n-j}(0)/\binom{2n}{n}$.
+
+Write $j=n-2t$ and divide the summand by its $t=0$ value. The remaining finite sum has terms
+$$
+\frac{(4t+1)(1/2)_t(-r)_t^2(1/2-r)_t}
+{t!\,(r+1)_t(r+3/2)_t^2},
+\qquad 0\le t\le r,
+$$
+where $(x)_t$ is the rising factorial. This follows by inserting $P_{2t}(0)=(-1)^t(1/2)_t/t!$ and the gamma eigenvalue. Dougall's terminating very-well-poised $\,{}_5F_4(1)$ summation, with $a=1/2$, $b=-r$, $c=1/2-r$ and terminating index $r$, evaluates this normalized sum to $(3/2)_r(2r+1)_r/((r+3/2)_r(r+1)_r)$. Multiplying the term at zero and simplifying gives the displayed gamma formula. [Dougall summation](https://dlmf.nist.gov/16.4)
+
+The consecutive ratio of that formula is
+$$
+\frac{g_r}{g_{r-1}}=
+\frac{3(2r+1)^2(3r-2)(3r-1)}{2r(2r-1)(4r-1)(4r+1)}
+=\frac{27}{16}\left(1+\frac1{2r}+O(r^{-2})\right).
+$$
+This gives the exponential and polynomial factors for equal row degrees.
+
+### Uniform upper bound over row degrees
+
+For this part let $k=2n$ with arbitrary $n$. By exchanging rows, the target second-row size is some $q\le n$. Odd $q$ vanishes by reflection. For even $q$, use the $q$-subset Johnson graph, whose Laplacian has the same eigenvalues $\ell_j=j(2n+1-j)$ for $j\le q$. This follows from the same lowering and raising calculation at weight $q$. The raw multiplier is now $b_qb_{2n-q}$, so recover the target by applying $(b_qb_{2n-q}/b_n^2)f(L)$ to this slice. The chosen gamma extension in the odd sectors does not affect consistent input. On radial functions of distance $a$ the outward and inward rates are $(q-a)(2n-q-a)$ and $a^2$. The same sign conjugation gives alternating coefficients. Thus an upper bound comes from evaluating on the radial parity function.
+
+Write $(q)_{\underline s}$ for a falling factorial. On the basis $\binom a s$, the radial Laplacian is bidiagonal, acting by $\ell_s\binom a s-(q-s+1)(2n-q-s+1)\binom a {s-1}$. This is obtained by the two finite differences with the stated rates. The Newton interpolation formula for $f$ therefore gives the absolute coefficient sum of $f(L)$ on the $q$ slice as
+$$
+\sum_{s=0}^q 2^s(q)_{\underline s}(2n-q)_{\underline s} f[\ell_0,\ldots,\ell_s].
+$$
+Here the divided differences are nonnegative by the gamma product, since each finite product is a polynomial with nonnegative coefficients. The sum comes from expanding $(-1)^a$ as $\sum_s(-2)^s\binom a s$ and evaluating the Newton formula at distance zero.
+
+For the auxiliary central slice, allow all $j$ and define
+$$
+F_n(x)=\sum_{j=0}^n \frac{d_j f_j}{\binom{2n}{n}}P_{n-j}(x),
+\qquad
+G_n(\lambda)=\sum_{s=0}^n\lambda^s(n)_{\underline s}^2 f[\ell_0,\ldots,\ell_s].
+$$
+These are related by $G_n(\lambda)=\lambda^n F_n((2-\lambda)/\lambda)$. For $\lambda=\sec^2\theta$ this follows from the central coefficients of a rotated target word, which equal $\lambda^{-n}(1-\lambda)^a$. Polynomial identity extends the relation to all $\lambda$.
+
+The Taylor coefficients of $F_n$ satisfy
+$$
+\frac{F_n^{(e)}(0)}{(n)_{\underline e}F_n(0)}
+=\frac{\Gamma(n/2+1)\Gamma((3n-e)/2+1)}
+{\Gamma((n-e)/2+1)\Gamma(3n/2+1)}.
+$$
+To obtain this formula, put $b=(n-e)/2$ and $u=(n+e)/2$, substitute $j=n-e-2t$, and use $P_{e+2t}^{(e)}(0)=(-1)^t2^e(1/2)_{e+t}/t!$. Relative to the term at zero, the summation is again Dougall's, with $a=e+1/2$ and the remaining upper arguments $-b,-b,1/2-b$ besides the well-poised pair. If $b$ is an integer the sum is $(e+3/2)_b(n+1)_b/((u+3/2)_b(u+1)_b)$. If $b=d+1/2$ it is $(e+3/2)_d(n+3/2)_d/(u+3/2)_d^2$. After multiplying the zero term, duplication gives the same derivative formula in both cases. The same evaluation at zero gives $G_n(2)\asymp\sqrt{n+1}(27/16)^{n/2}$ by Stirling.
+
+The ratio on the right in the derivative formula is at most $C3^{-e/2}$. For even $e$ this is the product of falling-factor ratios starting at $1/3$ and decreasing. For odd $e$ log convexity of Gamma and its recurrence bound the extra half step by a constant times $1/\sqrt3$. Since the Taylor coefficients are positive, for $0\le\lambda\le2$ we obtain
+$$
+\frac{G_n(\lambda)}{G_n(2)}
+\le C\left(\frac1{\sqrt3}+\left(1-\frac1{\sqrt3}\right)\frac{\lambda}{2}\right)^n.
+$$
+
+Set $h=(n-q)/n$ and normalize the positive central Newton weights at $\lambda=2$ to a probability on $s$. For $s\le q$ the ratio of unbalanced and balanced falling products is $\prod_{i<s}(1-(nh)^2/(n-i)^2)$. When $h>0$, an integral lower bound on the sum of reciprocal squares gives
+$$
+\prod_{i<s}\left(1-\frac{(nh)^2}{(n-i)^2}\right)
+\le \exp\!\left(1-nh^2\frac{s/n}{1-s/n}\right).
+$$
+Indeed the error in replacing the sum by the integral is at most $(n-s)^{-2}$, and $nh\le n-s$. For $h=0$ no comparison is needed. Put $\rho=1-1/\sqrt3$. The convex function $v/(1-v)$ is at least its tangent $\sqrt3-1+3(v-\rho)$ there. Apply the generating bound with $\lambda=2e^{-3h^2}$. Hoeffding's inequality for a Bernoulli variable of mean $\rho$ bounds the expected falling-product ratio by $C\exp(n[-(\sqrt3-1)h^2+9h^4/8])$.
+
+For $0\le h\le1/4$, Stirling gives $b_qb_{2n-q}/b_n^2\le C e^{n I(h)}$, with $I(h)=((1-h)\log(1-h)+(1+h)\log(1+h))/2\le (8/15)h^2$ by the second derivative bound. Together with the preceding estimate the total exponent is nonpositive. Thus these rows cost at most $C G_n(2)$. For $q\le3n/4$ the triangular inverse already has upper bound $C\sqrt{n+1}\,2^{q/2}$, which is smaller in exponential order since $2^{3/4}<27/16$. This proves the required uniform upper bound.
+
+### Attaining the rate when the central row size is odd
+
+For odd $n$ take the same circular product used above, with factor $2^n b_n^2$ and real part. Its even raw coordinates have absolute value at most one. Choose the target word obtained from $v_0$ by changing one slot in the second group from $e_2$ to $e_1$, so it has even second-row size $n-1$. The circular change-of-basis matrix equals $\operatorname{diag}(1,i)R_{\pi/4}\operatorname{diag}(1,-1)$. Thus on this target weight it gives the same real coefficient as $R_{\pi/4}$ up to a fixed sign.
+
+Let the sector multiplier with eigenvalues $f_j$ act on the full tensor, temporarily including odd $j$. Its central matrix coefficient against $R_\theta v_0$ is $F_n(\cos(2\theta))$. Differentiate at $\theta=\pi/4$. The common rotation generator changes one slot of $v_0$, with opposite signs for the two groups. All changes within a group have the same coefficient. The coefficients for the two groups are opposite, because exchanging the groups and applying a common quarter turn acts on the original word by $(-1)^n$ and on the changed words by $(-1)^{n+1}$. Hence the absolute value at the selected changed word after inversion is $2^n F_n'(0)/n$. The derivative ratio formula gives $F_n'(0)/(nF_n(0))\to1/\sqrt3$. This attains the same order as $G_n(2)$ for odd $n$. The plane invariant biform lifts as before, now using odd dot-product powers and again polarizing one slot per group. Thus four acute stations realize the lower bound in every even degree.
+
+### Full degree-bounded data with distinct stations
+
+At degree twenty-four and with all lower raw degrees available, the unrestricted gain is $468468/10925$. The exact Newton sum over every even slice $0\le q\le n\le12$, omitting $(n,q)=(12,12)$, is at most $180310456917/4582277120$, attained as an upper estimate at $(12,10)$. Odd row sizes vanish. This bound is strictly below $g_6=468468/10925$. The full balanced witness therefore suffices to attain the unrestricted maximum with distinct stations, and any minimizing station design must saturate the balanced block.
+
+If the number of stations grows with $k$, the obstruction also applies to recovery from the entire collection of raw moments through degree $k$. Polarize the same three-dimensional biform into $k$ distinct station slots. On the full product of unit spheres, project a degree-bounded polynomial onto its component odd under sign reversal in every station. At total degree at most $k$, this component consists exactly of the multilinear part with one factor from each station. Prescribe its moment tensor to be the lifted witness and set the functional to zero on the other parity components. This prescription is well defined on the restricted polynomial space, since the parity projection acts on functions and the multilinear component has independent coefficients on the full product. It is also well defined on the acute open support by analytic continuation. The same finite Gram system gives two probabilities on that support. All block differences other than the chosen multilinear block and its slot permutations vanish through degree $k$, so access to those additional blocks cannot reduce the worst amplification in this family.
