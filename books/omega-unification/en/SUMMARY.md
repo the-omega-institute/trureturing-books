@@ -234,6 +234,7 @@
         - [The Exact Short-Window Waist Arc Cost](appendix-a-native-rh-waist-length-optimum.md)
         - [The Finite-Spacing Threshold for Waist Arc Cost](appendix-a-native-rh-waist-finite-spacing.md)
         - [Short Exact Periods on a Reversible Waist Edge](appendix-a-native-rh-waist-replay-periods.md)
+        - [Exact Replay Periods for Rational Mismatch Data](appendix-a-native-rh-waist-period-certificates.md)
       - [Logarithmic Cost for Forward Circle Paths on Every Fixed Horizon](appendix-a-native-rh-all-horizon-circle-cost.md)
       - [Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
       - [Intrinsic Transport Under Concatenation](appendix-a-native-transport-concatenation.md)
