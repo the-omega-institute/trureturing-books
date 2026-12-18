@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1ad56ed2a960014fe3514cfdcf0bb570d03e7ee7",
-  "pinned_at": "2026-12-18T12:55:05Z",
+  "commit": "45079205e197d166c455d482998b83784478f3e3",
+  "pinned_at": "2026-12-18T14:31:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2441,6 +2441,19 @@
       "statement_id": "sha256:5382464ad4333231a3fad7893f8c942d071408fdcdfd0e2db59f0dfa7b51564f",
       "line": 924,
       "signature": "theorem proper_time_tail_distance_le {a b β M p : ℝ} (ha : 0 < a) (hab : a < b) (hβ : 0 ≤ β) (hM : 0 ≤ M) (hp : 1 / 2 < p) (hp₂ : p < 2) : ∃ C : ℝ, 0 ≤ C ∧ ∀ ε, 0 ≤ ε → ∀ (Q₁ Q₂ : Measure (Icc a b)) [IsProbabilityMeasure Q₁] [IsProbabilityMeasure Q₂], (∀ t ∈ Icc a b, |survival Q₁ t - survival Q₂ t| ≤ ε) → (∀ᵐ w ∂Q₁, a < w.1) → (∀ᵐ w ∂Q₂, a < w.1) → Integrable (fun w => (w.1 - a) ^ (-p)) Q₁ → Integrable (fun w => (w.1 - a) ^ (-p)) Q₂ → (∫ w, (w.1 - a) ^ (-p) ∂Q₁) ≤ M → (∫ w, (w.1 - a) ^ (-p) ∂Q₂) ≤ M → IntegrableOn (properTimeTailDistanceDensity β Q₁ Q₂) (Ioc 0 (b - a)) ∧ (∫ x in Ioc 0 (b - a),",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/RelativeBandRecovery.exists_relative_recovery_law_of_separated_bands": {
+      "module": "D5/S3/Analytic/Interpolation/RelativeBandRecovery",
+      "name": "D5.S3.Analytic.Interpolation.RelativeBandRecovery.exists_relative_recovery_law_of_separated_bands",
+      "kind": "theorem",
+      "statement_id": "sha256:48a9dd3bc48aca344e1f557e8d618e3d625b89e41bf8e1c232a8c5fbd977f892",
+      "line": 82,
+      "signature": "theorem exists_relative_recovery_law_of_separated_bands {a b l₁ l₂ r₁ r₂ m : ℝ} (ha : 0 < a) (hLR : l₂ ≤ r₁) (hm : 0 ≤ m) (Q left right : Measure (Icc a b)) [IsProbabilityMeasure Q] [IsProbabilityMeasure left] [IsProbabilityMeasure right] {η : ℝ≥0∞} (hη : η ≠ ∞) (hL : ENNReal.ofReal m • left ≤ min η 1 • Q) (hR : ENNReal.ofReal m • right ≤ η • Q) (hLSupport : ∀ᵐ x ∂left, x.1 ∈ Icc l₁ l₂) (hRSupport : ∀ᵐ x ∂right, x.1 ∈ Icc r₁ r₂) : ∃ A : Measure (Icc a b), A = Q - ENNReal.ofReal m • left + ENNReal.ofReal m • right ∧ IsProbabilityMeasure A ∧ (1 - η) • Q ≤ A ∧ A ≤ (1 + η) • Q ∧ (∀ f : Icc a b → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

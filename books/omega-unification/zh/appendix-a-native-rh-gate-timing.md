@@ -128,6 +128,18 @@ $$
 
 有限扰动由 Lean 核验。原子选取、上界和渐近优化是书面推导。对满足权重下界的每条律，当 $p\ge 1/2$ 时，逆矩 $\mathbb E[(W-a)^{-p}]$ 发散。在二进纵坐标带 $(G,2G]$ 中，每次出现的质量至少为 $G^{-2}$ 的常数倍，被积函数为 $G^{2p}$ 阶，零点出现次数为 $\Theta(G\log G)$。该带本身的贡献为 $\Omega(G^{2p-1}\log G)$。
 
+### 零点纵坐标分数次幂的恢复 {#ou-rh-fractional-ordinate-recovery}
+
+仍固定 $B,\beta>0$ 和 $0<q_-<1<q_+$。对满足 $q_-Q_0\le Q_j\le q_+Q_0$ 的扇区时间律，用 $\gamma(w)=\beta/\sqrt{w^2-a^2}$ 恢复纵坐标律 $P_j$，其中 $a=\beta/B$。固定 $0<r<1$。当存活曲线的一致误差至多为 $\epsilon$ 时，两条 $\gamma^r$ 分布的 $W_1$ 距离上确界在 $\epsilon\downarrow0$ 时为 $\epsilon^{(1-r)/3}(\log(1/\epsilon))^{(2+r)/3}$ 阶。当 $r=1$ 时，任意正的存活误差容许量都允许一对律，其纵坐标上尾差绝对值的积分为无穷。
+
+记 $P_0$ 为参考纵坐标律，$D(u)=P_1((u,\infty))-P_2((u,\infty))$。对固定的 $0<c<d$，累积零点计数给出 $(cG,dG]$ 中的出现次数为 $\Theta(G\log G)$。冻结定理 $\texttt{riemannHypothesis}$ 将计数涉及的临界带零点放在临界线上。该带内每次出现的参考质量为 $G^{-2}$ 阶，所以 $(cG,dG]$ 的质量为 $\log G/G$ 阶。二进带求和给出 $P_0((G,\infty))$ 的上界，第一个带给出同阶下界。固定权重比例上界保证 $r<1$ 时的 $r$ 阶矩有限。一维输运公式给出 $W_1=\int_0^\infty r u^{r-1}|D(u)|\,du$。由参考权重比例可知，$u>G$ 的贡献为 $O(G^{r-1}\log G)$。 [纵坐标下界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten) · [累积计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [冻结临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [输运公式，式 (2.37)](https://arxiv.org/pdf/1803.00567v4#page=36)
+
+取 $z=1/a-1/w$，记两条律在此坐标下为 $\mu_j$。当 $t\ge a$ 且 $s=1/a-1/t$ 时，两条止损变换 $\int(z-s)_+\,d\mu_j(z)$ 的差 $L(s)$ 等于 $(S_1(t)-S_2(t))/t$，故 $|L|\le\epsilon/a$。在 $G$ 和 $2G$ 映射所得的区间内，从纵坐标到 $z$ 的映射递减，所以严格上尾差 $H$ 的绝对值与 $|D|$ 只在原子上有差异。两端的 $|H|$ 及两条律在该区间的总质量均为 $O(\log G/G)$。估计端点时，利用两条律的总质量相等，以上尾的补集所对应的高纵坐标质量控制尾差，其中可能包含端点原子。由 $P_0([G,\infty))\le P_0((G/2,\infty))$ 得到所需上界。局部能量不等式把尾差平方的积分控制在 $O(\epsilon\log G/G)$。由 $z(u)=a^{-1}[1-(1+B^2/u^2)^{-1/2}]$ 可知，其导数的绝对值为 $B^2/[a u^3(1+B^2/u^2)^{3/2}]$。因此该区间在 $z$ 坐标中的长度为 $O(G^{-2})$，且 $|d(u^r)/dz|=O(G^{r+2})$。由 Cauchy–Schwarz，带内加权尾差为 $O(\sqrt\epsilon G^{r+1/2}\sqrt{\log G})$。所有实际纵坐标都大于 $10$，所以 $u\le10$ 时 $D(u)=0$。$10$ 以上的有界范围对应远离 $z=0$ 的固定区间，同一局部能量不等式给出 $O(\sqrt\epsilon)$ 的贡献。对尺度不超过 $G$ 的二进带求和，量级由最大尺度的估计控制。取 $G$ 为 $(\log(1/\epsilon)/\epsilon)^{1/3}$ 阶，使近端与远端贡献同阶。 [局部能量](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.local_energy_le)
+
+为得下界，从 $(4G,8G]$ 上的归一化参考限制向 $(G,2G]$ 上的归一化参考限制转移质量。它们分别是扇区时间的左带和右带。取 $\eta=\min(1-q_-,q_+-1)$ 和 $m=\theta\min(P_0((G,2G]),P_0((4G,8G]))$，其中 $0<\theta\le\eta$ 固定。乘以 $m$ 的两条限制律分别以 $\eta Q_0$ 为上界。有限定理从参考律中减去乘以 $m$ 的左带限制律，再加上乘以 $m$ 的右带限制律。存活曲线的增量介于零与 $m[w(G)-w(8G)]/w(G)=O(\log G/G^3)$ 之间。对纵坐标间隙 $[2G,4G)$ 中的阈值，移出质量的带严格位于阈值上方，移入质量的带位于阈值及以下。因此尾差绝对值等于 $m$。该间隙对加权积分的贡献为 $m[(4G)^r-(2G)^r]$，即 $G^{r-1}\log G$ 阶。给上述 $G$ 取足够大的常数因子，可将存活误差压到 $\epsilon$ 以内并得到同阶下界。 [有限带转移](lean:D5/S3/Analytic/Interpolation/RelativeBandRecovery.exists_relative_recovery_law_of_separated_bands)
+
+当 $r=1$ 时，正的权重比例下界迫使每条纵坐标律的一阶矩发散。把转移中的 $(4G,8G]$ 换成 $(4G,\infty)$，取 $a$ 为扇区时间的左端点。扇区时间跨度仍为 $O(G^{-2})$，因此可满足任意正的存活误差容许量。在 $4G$ 以上，尾差绝对值等于参考尾概率乘以 $m/P_0((4G,\infty))$，其积分发散。存活误差为零时，Williamson 精确反演确定原概率律。Lean 核验有限质量转移、存活误差上界和间隙内的精确尾差。纵坐标计数、变量替换与矩结论由书面推导给出。 [精确反演，命题 3.1(ii)](https://arxiv.org/pdf/0908.3750#page=10)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
