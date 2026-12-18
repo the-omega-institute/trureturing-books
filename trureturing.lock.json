@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1f2d5cbfc13530afa192314326d74acf56961879",
-  "pinned_at": "2026-12-18T06:16:36Z",
+  "commit": "458ba9b37ba1f61cc96b5d54e14fec77bbe6179c",
+  "pinned_at": "2026-12-18T07:15:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2376,6 +2376,19 @@
       "statement_id": "sha256:a9514b71b6d691a2c5633c74771d131e4324736fe6234198e739d1f2c9aec30e",
       "line": 155,
       "signature": "theorem central_elementary_ne_zero {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (hunit : ¬ IsUnit (2:R)) (d : ℕ) (u : Fin (2*d) → R) : ∑ S ∈ (univ : Finset (Fin (2*d))).powersetCard d, (∏ i ∈ S, (1 + 4*u i)) ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/FirstTransitionStability.tail_area_le": {
+      "module": "D5/S3/Analytic/Interpolation/FirstTransitionStability",
+      "name": "D5.S3.Analytic.Interpolation.FirstTransitionStability.tail_area_le",
+      "kind": "theorem",
+      "statement_id": "sha256:60880afaecb861ff8b96f18d6a170b38c15df5f19596a4b2ec5bf7090d7a506b",
+      "line": 340,
+      "signature": "theorem tail_area_le {a b ε : ℝ} (ha : 0 < a) (hab : a ≤ b) (he : 0 ≤ ε) (μ ν : Measure (Icc a b)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hobs : ∀ t ∈ Icc a b, |survival μ t - survival ν t| ≤ ε) : (∫ t in Icc a b, |tail μ t - tail ν t|) ≤ (b - a) * ε + b * Real.sqrt (2 * (b - a) * ε / a)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
