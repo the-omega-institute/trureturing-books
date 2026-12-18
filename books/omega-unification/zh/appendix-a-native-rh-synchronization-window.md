@@ -1,0 +1,54 @@
+# RH 同步系数的有限观测
+
+## 时钟同步系数所需的观测窗口
+
+`ARGUED` 记重整化同步系数为 $J_B(K)=C_B/B$，坐标时钟曲率为 $m_2(K;B)$。考虑总质量同为 $M$、尖点主项相同、且定义 $J_B$ 时采用同一减项的两个正谱余弦核。记 $\Delta$ 为第二个值减第一个值。若在零点有 $\Delta K(t)=O(t^2)$，减去共同的尖点项后得到
+$$
+\Delta m_2=-\frac{B^3}{M}\int_0^\infty e^{-Bt}\Delta K(t)\,dt,\qquad
+\Delta J_B=-\int_0^\infty W_B(t)\Delta K(t)\,dt,
+$$
+其中
+$$
+W_B(t)=\frac2\pi\int_0^\infty \sqrt{B^2+u^2}\,e^{-t\sqrt{B^2+u^2}}\,du
+      =\frac{B^2}{\pi}\bigl(\mathcal K_0(Bt)+\mathcal K_2(Bt)\bigr).
+$$
+这里 $\mathcal K_j(z)=\int_0^\infty e^{-z\cosh v}\cosh(jv)\,dv$ 是第二类修正贝塞尔函数。把两个 $H$ 函数之差的拉普拉斯表达式代入 $J_B$，得到上式。由零点附近的 $|\Delta K(t)|=O(t^2)$、全局的 $|\Delta K|\le2M$、权重在零点附近为 $O_B(t^{-2})$ 且在无穷远可积，可用 Fubini 定理换序。权重的零点界用 $\sqrt{B^2+u^2}\le B+u$ 与 $\sqrt{B^2+u^2}\ge u$，无穷远界则先在 $[1,\infty)$ 对 $t$ 积分。代入 $u=B\sinh v$ 得到贝塞尔表达式。
+
+对任意 $R>0$，权重尾积分满足
+$$
+\int_R^\infty W_B(t)\,dt=\frac{2B}{\pi}\mathcal K_1(BR),\qquad
+\mathcal K_1(BR)\sim \sqrt{\frac{\pi}{2BR}}\,e^{-BR}\quad(R\to\infty).
+$$
+先对 $t$ 积分消去 $\sqrt{B^2+u^2}$，再代入 $u=B\sinh v$，得到 $\mathcal K_1$。对固定的 $j$，在 $\mathcal K_j(z)$ 的积分中代入 $v=w/\sqrt z$，提出 $e^{-z}$ 后，被积函数趋于 $e^{-w^2/2}$。当 $z\ge1$ 时，可用 $e^{-w^2/2+|j|w}$ 控制积分。故 $\mathcal K_j(z)\sim(\pi/(2z))^{1/2}e^{-z}$。
+
+若两个核在 $|t|\le R$ 上一致，且 $\|\Delta K\|_\infty\le D$，则
+$$
+|\Delta m_2|\le \frac{B^2D}{M}e^{-BR},\qquad
+|\Delta J_B|\le \frac{2BD}{\pi}\mathcal K_1(BR).
+$$
+对正谱余弦核可取 $D=2M$。若观测窗内的差不超过 $\epsilon$ 且满足 $|\Delta K(t)|\le Lt^2$，第二个上界增加至多 $(4/\pi)\sqrt{2L\epsilon}$，第一个增加至多 $B^2\epsilon/M$。对第二个上界，把 $\min(\epsilon,Lt^2)$ 延拓到整个半轴，作为 $[0,R]$ 上误差的积分上界。对 $W_B$ 换序积分即可用 $(2/\pi)\int_0^\infty\min(\epsilon,2L/(B^2+u^2))du$ 控制。
+
+### 锐利衰减率与相同的有限观测
+
+在正谱余弦核这一类内，即使限制在实际算术核的任一固定一致邻域，以上关于 $R$ 的两个衰减阶都是锐利的。取一个在 $(-1/2,1/2)$ 内有紧支撑的光滑非零偶函数 $\phi\ge0$，设
+$$
+\phi_R(t)=\phi(t-R-1)+\phi(t+R+1).
+$$
+它的傅里叶逆变换为实偶 Schwartz 密度。用 $\phi_R(t)=\int e^{itx}\,d\nu_R(x)$ 约定记对应的带符号测度为 $\nu_R$。逆变换是 $\phi$ 的逆变换乘以 $2\cos((R+1)x)$，故总变差有一个与 $R$ 无关的上界。总质量为 $\phi_R(0)=0$，正部与负部各有相同的质量 $a_R$。
+
+令 $\mu$ 为实际修正核的对称谱测度，总质量为 $M$。从 $\mu$ 的一对固定相反原子中取出 $\delta a_R$，然后分别补入 $\delta\nu_R^+$ 和 $\delta\nu_R^-$。取固定且足够小的 $\delta>0$，使两个测度对所有 $R$ 保持非负，并使两个余弦核都落在所选邻域中。两种扰动均有有限二阶矩，因而保留总质量 $M$ 和原尖点主项。两种扰动也均有有限一阶矩，所以硬截断有限部分的变化为绝对收敛的谱矩。两个核的差恰为 $\delta\phi_R$，因此对跨度至多 $R$ 的任意观测时刻组，两者给出同一个 Gram 矩阵。
+
+取 $\Delta K=\delta\phi_R$，两个同步系数之差满足
+$$
+\begin{aligned}
+\Delta m_2
+  &=-\frac{\delta B^3}{M}\,e^{-B(R+1)}
+       \int_{\mathbb R} e^{-By}\phi(y)\,dy,\\
+\Delta J_B
+  &\sim-\delta\sqrt{\frac{2B^3}{\pi R}}\,e^{-B(R+1)}
+       \int_{\mathbb R} e^{-By}\phi(y)\,dy .
+\end{aligned}
+$$
+第二式在有界的平移区间上一致应用 $\mathcal K_0$ 和 $\mathcal K_2$ 的大参数渐近式。这两个邻近的正谱分布共享有限观测。确定实际算术分布用到完整素数显式公式。
+
+允许一致距离变化时，乘在 $D$ 前的两个常数也都是最优的。改用支撑在 $|t|>R$、最大值为一并在该区域逐点趋于一的光滑偶截断函数。对每个截断函数沿用傅里叶反演和原子置换，并为每对核选取足够小的正系数。将系数差除以一致距离，由正时差权重上的控制收敛得出两个常数都能在极限达到。
