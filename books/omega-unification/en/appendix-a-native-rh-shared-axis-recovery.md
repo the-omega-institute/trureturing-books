@@ -53,3 +53,39 @@ $$
 =\frac{(t^{\mathsf T}Gt)^k(s^{\mathsf T}Gs)^j}{(2k+1)(2j+1)}.
 $$
 The full joint report therefore gives all moments of $t^{\mathsf T}Gt+s^{\mathsf T}Gs$ for each $t,s\in\mathbb R^4$. After subtracting the diagonal term, the weights of the six overlaps are proportional to $w_{ij}=t_it_j+s_is_j$. Write $p_i=(t_i,s_i)$. At $p_1=(1,0)$, $p_2=(0,1)$, $p_3=(1,1)$ and $p_4=(1,-1)$, the Jacobian minor of $(p_i\cdot p_j)_{i<j}$ in the six coordinates of $p_1,p_2,p_3$ has determinant $4$. Thus the available weights have open image. The same moment-polynomial argument recovers the whole four-vector Gram law in this paired-axis protocol.
+
+## The number of shared axes needed for random Gram laws {#ou-rh-gram-axis-count}
+
+At each observation draw an independent uniform axis on $S^2$ and use it across the same latent tuple of $m$ unit vectors in $\mathbb R^3$. Keep the signed coordinate for each vector, and retain the association between observations of the same tuple. For arbitrary ensemble laws the minimum number of axes is one for $2\le m\le3$, two for $m=4$, and three for $m\ge5$. At $m=1$ the Gram matrix is fixed. The one-axis threshold and the two-axis recovery at $m=4$ follow from the moment-weight calculation. [Shared-axis moment calculation](#ou-rh-shared-axis-gram-threshold)
+
+### Five vectors with two axes
+
+Let $\sigma$ be normalized spherical area and set $Q(n)=nn^{\mathsf T}-I/3$ in the five-dimensional Euclidean space $\mathcal S_0$ of trace-free symmetric $3\times3$ matrices with the Frobenius inner product. Fix an oriented orthonormal basis of $\mathcal S_0$ and use the alternating observable
+$$
+H(n_1,\ldots,n_5)=\det\nolimits_{\mathcal S_0}\big(Q(n_1),\ldots,Q(n_5)\big).
+$$
+Conjugation by any $O(3)$ matrix acts on $\mathcal S_0$ with determinant one. This follows from connectedness for $SO(3)$ and the trivial action of $-I$. Hence $H$ is invariant, and it is a function of the Gram matrix because a Gram matrix fixes its vector tuple up to an orthogonal map. Each column has norm $\sqrt{2/3}$, so $|H|\le(2/3)^{5/2}<1$. Each column also has mean zero under $\sigma$, and multilinearity gives $\int H\,d\sigma^5=0$. Thus
+$$
+d\mu_\pm=(1\pm H)\,d\sigma^5
+$$
+are smooth strictly positive probability laws. Integrating out any one vector makes the perturbation vanish. All proper vector marginals agree.
+
+Fix two axes and reflect in a plane containing them. Under the product law $\sigma^5$, the five vectors are conditionally independent given their two coordinates, and each conditional law is invariant under this reflection. The conditional mean of $Q(n_i)$ lies in the reflection-fixed subspace of $\mathcal S_0$. In a frame with the first two axes in the reflecting plane, the subspace consists of an in-plane symmetric block and a transverse scalar with the full trace zero. It has dimension three. By conditional independence, the conditional mean of $H$ is the determinant of these five mean columns, so it vanishes. Thus $\mu_+$ and $\mu_-$ give the same complete two-axis report law for every fixed pair of axes. Mixing the axes independently of the tuple preserves this equality.
+
+For trace-free symmetric matrices $B,C$, the fourth spherical moments give
+$$
+\mathbb E_\sigma[(B:Q)(C:Q)]=\frac{2}{15}\operatorname{tr}(BC).
+$$
+Indeed the fourth coordinate moment tensor is the sum of its three Kronecker pairings divided by $15$, and the trace pairing contributes zero. Independence and the determinant expansion now give $\mathbb E_{\sigma^5}H^2=5!(2/15)^5=256/50625$. Hence $\mathbb E_{\mu_\pm}H=\pm256/50625$, separating the Gram laws. Both laws have realized Gram rank three almost surely. Appending independent spherical vectors supplies the same two-axis obstruction for every $m>5$.
+
+### Calibration to a five-station RH mean
+
+The two indistinguishable laws can be chosen with any prescribed positive definite $5\times5$ mean Gram matrix $G_0$ of diagonal one. To see the necessary realizability, factor a correlation matrix of rank $r\ge4$ as the Gram matrix of spanning unit vectors $b_i$ in $\mathbb R^r$. Choose a nonzero symmetric $M$ with $b_i^{\mathsf T}M b_i=0$ for all five vectors, using $r(r+1)/2>5$. This $M$ is indefinite because a semidefinite form vanishing on a spanning set vanishes identically. Replacing the metric by $I+tM$ through its positive-semidefinite interval expresses the original Gram matrix as a convex combination of the two boundary Grams, each of lower rank. Iteration reduces the ranks to at most three. A positive definite matrix lies inside a small simplex of positive definite correlation matrices. Represent those vertices by the lower-rank combinations, then approximate their mean Grams by invariant smooth bumps around the realizing orbits in $(S^2)^5$. The original matrix lies inside the perturbed simplex and is still a convex combination of its vertices. This gives a smooth invariant ensemble of rank three almost surely with the exact desired mean.
+
+The two laws $\mu_\pm$ have common mean $I$. For small $\xi>0$ the residual $(G_0-\xi I)/(1-\xi)$ is positive definite of diagonal one. Mix the same smooth realization of that residual with weight $1-\xi$ into both laws. All proper marginals and the full two-axis reports still agree, and the difference of the two $H$ means is $512\xi/50625$. With RH as input, the normalized complete RH Gram on any sufficiently short strict five-station partition is positive definite. The short-time cusp estimate gives normalized correlations $O(1/\log(1/T))$ between its four disjoint increments, and the initial vector's correlations with the normalized increments tend to zero. The Gram of the initial vector and the four normalized increments therefore tends to the identity. This supplies the required $G_0$ at the five stations. [Short-interval increment estimate](appendix-a-native-rh-spectral-realization.md#a-uniform-four-station-rh-obstruction-to-one-join-transport)
+
+### Three axes for any finite tuple
+
+Let $N$ have columns $n_i$ and let $B$ have the three sampled axes as rows. Almost surely $B$ is invertible. The observed matrix $BN$ then gives the row space $S$ of $N$ exactly, and $S$ is the range of $G=N^{\mathsf T}N$. Use the joint law of $S$ and the reports to condition on $S$. The axes remain independent of the latent vectors given $S$, since $S$ depends only on those vectors.
+
+For each $s\in S$, the conditional report moments give every moment of $s^{\mathsf T}Gs$ as before. Joint moments of up to three such quadratic forms, each using one of the three report rows, follow from conditional independence given $G$. Every positive semidefinite operator on $S$ is a sum of at most three outer products $ss^{\mathsf T}$ because $\dim S\le3$. Therefore the conditional joint reports determine every moment of $\operatorname{tr}(GC)$ on the full positive definite cone of operators $C$ on $S$. This cone is open in the symmetric operators on $S$, so the moment polynomials determine all joint Gram moments there. Compact support determines the conditional law of $G$, and averaging over the observable $S$ determines the full law. One may first use rational test vectors in $\mathbb R^m$ on a common set of conditional probability one, then extend to all vectors by continuity. The proof includes rank one and rank two.
