@@ -55,7 +55,7 @@ $$
 \tag{3}
 $$
 
-We use the five-step Higgs current theorem in Appendix H of *Omega Unification* [1, (1)–(5)]. With $e_2=(0,1)^t$, align the fields and interpolate in the aligned frames by
+We use the notation of the five-step Higgs current theorem [@thm-ou-apph-native-higgs-current-locality] (see [1, (1)–(5)]). With $e_2=(0,1)^t$, align the fields and interpolate in the aligned frames by
 
 $$
 \begin{aligned}
@@ -116,12 +116,12 @@ $$
 
 **Reflection test.** Choose any coordinate $j$ of period $l$ and any $b_0\in\mathbb Z/l\mathbb Z$. Let $\vartheta$ replace it by $b_0-j\bmod l$ and leave the other coordinates fixed. The reflected fields are $n_{\vartheta x}$ and $U_{\vartheta x,\vartheta y}$ with inversion on reversed links. Write $\Theta F=\overline{F\circ\vartheta}$. Choose either closed half between the two reflection planes. The positive-half algebra consists of all bounded complex Borel functions of the site directions in that half and all links with both endpoints there. It includes directions and tangential links in fixed planes. Links crossing a plane are integrated out. Section 2.5 specifies the layers.
 
-### Theorem 1  Local weight, uniform gap and mixed reflection positivity {#thm-ou-apph-native-higgs-positive-weight}
+::: {.theorem #thm-ou-apph-native-higgs-positive-weight title="Local weight, uniform gap and mixed reflection positivity" status="written-proof" proof="pf-ou-apph-native-higgs-positive-weight" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2365"}
 
 For every such box, all positive radii and all common real spin signs, $1/1000<c_0\le1/40$ and (6)–(8) have the following properties.
 
 1. The law $\mu_p$ is a locally gauge-invariant probability with $0<Z_p<1$. Its positive-density set $\Omega$ is defined exactly by all $\epsilon_\square<a$ and $d_e<d$. It contains an open set with independent curvature and relative phase fluctuations. The support of the probability is exactly $\overline\Omega$.
-2. On the entire support, $\Delta(U)>g_0$, $\delta\le d<1$, the minimum distance from the transported columns to the receiving antipodes is at least $\sqrt{4-d^2}$, and $\gamma\ge\Delta(U)-b(\delta)>g>0$. At these common margins the equivariant unit section with its original phase, its current and locality bounds, the curvature identity and all loop identities apply, including paths with gauge-related endpoints.
+2. On the entire support, $\Delta(U)>g_0$, $\delta\le d<1$, the minimum distance from the transported unit columns $B_{xy}n_y$ to the antipodes $-n_x$ is at least $\sqrt{4-d^2}$, and $\gamma\ge\Delta(U)-b(\delta)>g>0$. At these common margins the equivariant unit section with its original phase, its current and locality bounds, the curvature identity and all loop identities apply, including paths with gauge-related endpoints.
 3. For every unrescaled Hermitian generator $X_A$, the Hessian of the gauge action at the identity per independent plaquette is $\kappa_{\rm arc}\operatorname{Tr}_{\rm Weyl}(X_A^2)$. The gauge part of the actual negative log density uses $\kappa_{\rm eff}$ in its place. Each quadratic Taylor coefficient is half the respective Hessian. The Higgs edge term is separate.
 4. For an even period with two fixed site planes, every $p>0$ gives
 
@@ -134,9 +134,13 @@ For an even period with two link planes or an odd period with one site and one l
 
 For fixed $a,d$ and adjustable inverse temperature the bare stiffness ranges over $(0,\infty)$. At given $\alpha$, two site planes allow all $\beta>0$, while the guarantee for a reflection with a link plane is $\beta\in[K/\alpha,\infty)$. The effective stiffness ranges over $(0,\infty)$ and $[KL^2/(Ca^2),\infty)$, respectively. Conversely, at fixed $\beta>0$ two site planes allow arbitrary positive bare stiffness. The stated range for a link plane is $\kappa_{\rm arc}\ge KL^2/(\beta Ca^2)$. For example $c=1/1000,\ a=a_*,\ d=g_0/8,\ \alpha=K,\ \beta=1$ attains both upper cutoff endpoints and the lower effective stiffness for link planes on all boxes simultaneously. These are the ranges proved for this construction. Optimality of the lower endpoint for link planes is open here.
 
-## 2. Proof {#pf-ou-apph-native-higgs-positive-weight}
+:::
 
-### 2.1 Locality and support of the probability
+::: {.proof #pf-ou-apph-native-higgs-positive-weight}
+
+The proof follows Auric and Lexa, *Omega Unification*, [original English text, Theorem 1 and proof §§2.1–2.6](https://github.com/the-omega-institute/trureturing-books/blob/053bcfaae2a67da4f81a8166fd7d5b632ccc7047/books/omega-unification/en/appendix-h-native-higgs-positive-weight.md#L119-L441).
+
+**2.1 Locality and support of the probability**
 
 Changing the starting point of a plaquette conjugates the transport, and reversing orientation also inverts it. Both preserve the norm in (1). A gauge change likewise conjugates each plaquette and multiplies the difference vector on an edge by a common unitary. Haar probability is bi-invariant, and round probability is invariant under $U(2)$. Thus both the action and the measure are gauge invariant. Each site starts four edges and six plaquettes in the chosen orientations. Each edge belongs to six plaquettes and one Higgs factor. All parameters can be fixed across volumes. Independent gauge frames at the endpoints also intertwine (2), since internal matrices cancel along the ordered product.
 
@@ -152,7 +156,7 @@ Indeed every neighborhood of a point of the closure meets $\Omega$ in a nonempty
 
 Start at identity links and constant direction $e_2$. Change just the color block of one link to $\operatorname{diag}(e^{i\xi},e^{-i\xi},1)$. In each incident plaquette the dual has two and the exterior square six nontrivial phases, giving defect $4\sqrt2|\sin(\xi/2)|$. Independently, change $e_2$ at one site to $e^{i\psi}e_2$. Every adjacent edge has defect $2|\sin(\psi/2)|$. With the modified site as $x$ on an outgoing edge, the gauge invariant $n_x^\dagger B_{xy}n_y=e^{-i\psi}$ detects even the sign of the phase. The two defects increase strictly for small positive angles and vary independently in open intervals. With both angles small and nonzero, the strict inequalities and nontrivial readings persist on a full open neighborhood, allowing nondiagonal perturbations. Pure gauges cannot give this curvature. Approaching the cutoffs from below realizes equality in either or both classes of bounds in (10) on the support.
 
-### 2.2 A quantitative lower bound for the free symbol
+**2.2 A quantitative lower bound for the free symbol**
 
 Replacing the shifts in (2) by the five phases $e^{i\theta_\mu}$ gives the spin matrix
 
@@ -174,7 +178,7 @@ $$
 
 The first inequality forces $k=4$ or $5$. Put $\omega_*=(2\pi j-(5-k)\pi)/q$. Since $|\omega|<\pi/2$ and $|\omega_*-\omega|<8e/q$, the possibilities are $\pm\pi/3$ for $k=4$ and $0,\pm2\pi/5$ for $k=5$. Thus $q\cos\omega_*$ belongs to $\{3/2,5,5(\sqrt5-1)/4\}$, the last value following by summing fifth roots of unity. Each value has distance greater than $1/50$ from $61/40$, using $\sqrt5>559/250$ for the last one. Yet the two inequalities give distance less than $17e<1/50$, a contradiction. Compactness now gives $c_0>1/1000$.
 
-### 2.3 From plaquettes to both interacting blocks
+**2.3 From plaquettes to both interacting blocks**
 
 Fix either $R$. The two paths $T_iT_j$ and $T_jT_i$ have the same endpoint permutation. Their wrap signs in each direction agree because the other step leaves that coordinate unchanged. The ratio of their transports is the plaquette transport up to conjugation and inversion. By (10),
 
@@ -239,7 +243,7 @@ $$
 
 Indeed $b'(u)=4+4(1-u^2/2)/\sqrt{1-u^2/4}>0$ for $0\le u<1$, and $b(u)<8u$ for $0<u<1$. In fact $g=(g_0-8d)+d^3/(1+\sqrt{1-d^2/4})$, strictly positive even at $8d=g_0$. Equation (14) controls the path gap without requiring the whole path to stay in the support of the law. At $\delta=0$ the path is constant. More generally, equality $8\delta=\Delta>0$ also suffices, since the hopping pair bounds give $\Delta\le261/40$ and hence $\delta<1$. Knowing only $b(\delta)=\Delta$ gives zero as a lower bound. One can still examine the actual $\gamma$ separately. The point $\delta=1$ is still in the logarithm chart. At $\delta=2$ some edge gives $S(z)=-I$. At $\gamma=0$ gapped transport breaks down, and $\Delta=0$ already precludes a gapped splitting at the input.
 
-### 2.4 Universal stiffness
+**2.4 Universal stiffness**
 
 For $X_A=\operatorname{diag}(X_V,X_W)$ with $X_A^\dagger=X_A$ and $\operatorname{Tr}_D X_A=0$, use radians and $U=\exp(i\vartheta X_A)$. Denote the corresponding Hermitian generator in $\mathcal R$ by $X_{\mathcal R}$, so $\mathcal R(U)=\exp(i\vartheta X_{\mathcal R})$. Let $x_1,\ldots,x_5$ be the eigenvalues of $X_A$. The Weyl trace over one complete generation is
 
@@ -276,7 +280,7 @@ $$
 
 The vector inside the norm is the first variation of the mismatch. Even with the directions fixed, this can contribute a weak-link response. We keep it separate from gauge stiffness. The normalized negative log density relative to $d\lambda$ is $\beta S+\log Z_p$, so where defined, the field derivatives acquire a factor $\beta$ and the log density itself has the opposite sign. The ranges follow by $\alpha=\kappa_{\rm arc}Ca^2/L^2$ and $p=\alpha\beta$. Taking $a=a_*$ attains the smallest effective stiffness $KL^2/(Ca_*^2)$ in the stated range for reflections with a link plane at fixed $c$.
 
-### 2.5 The actual weight across a reflection plane
+**2.5 The actual weight across a reflection plane**
 
 **An inner product for real powers.** The five unitary blocks of $\mathcal R$ are $V^*,W^*,\Lambda^2V,V\otimes W,\det W$ of dimensions $3,2,3,6,1$. Separating real and imaginary parts within each block realizes Hilbert–Schmidt distance as Euclidean distance in real dimension $2(9+4+9+36+1)=118$. Directions require just four real coordinates. We will show that $w_p(\|x-y\|)$ on $\mathbb R^{119}$ is an inner product of unit vectors whenever $p\ge K$. Pad smaller spaces by zeros and rescale the coordinates to rescale distance.
 
@@ -396,9 +400,9 @@ Boundedness justifies the integrations. In particular, the two halves integrate 
 
 For asymmetric radii, reflecting directions in the fixed sector sends the original column to $r_x\phi_{\vartheta x}/r_{\vartheta x}$. Direct exchange of columns changes sectors. Indeed if two reflected sites have different radii, choose $s$ strictly between them. The positive-side observable $\|\phi_x\|-s$ times its direct reflection is strictly negative everywhere. Thus the condition on radii is necessary for the original-column version.
 
-### 2.6 The Weyl volume and current on the same support
+**2.6 The Weyl volume and current on the same support**
 
-By (10), (13) and (14), the support lies in the open set $\mathcal N=\{\delta<1,\ b(\delta)<\Delta\}$ and hence in $\{\delta<2,\ \gamma>0\}$. We now apply [2, theorem, part 2] and [1, theorem and proof, §§3–7] with the original construction. The former treats $5^4$, the latter all the rectangular boxes and common real signs used here. Put
+By (10), (13) and (14), the support lies in the open set $\mathcal N=\{\delta<1,\ b(\delta)<\Delta\}$ and hence in $\{\delta<2,\ \gamma>0\}$. We use the original construction in part 2 of [@thm-ou-apph-native-higgs-weyl-line] (see [2]) and in [@thm-ou-apph-native-higgs-current-locality] and its proof (see [1, §§3–7]). The former treats $5^4$, the latter all the rectangular boxes and common real signs used here. Put
 
 $$
 \begin{aligned}
@@ -439,6 +443,8 @@ $$
 $$
 
 Take the constants $L_0,C_0,C_1$ of [1, §5, (13)–(16)], which depend only on these margins and the fixed stencil. Equation (25) covers all four ordered variations, including contact and wraps. At boundary points the derivatives are taken in the open domain. Equation (17) of [1, §6] also controls finite distant changes for the same box, signs and generators when each field satisfies the margins, with no connecting path needed. Radial components vanish. Set $\omega_\alpha=1$ on links and $\omega_\alpha=1/r_x$ for fixed unit variations of the original columns. Then the coefficient bound is $C_0 \omega_\alpha$ and the derivative bound replaces $C_1$ by $(C_1+4C_0)\omega_\alpha \omega_\beta$, including contact. One may impose $r_x\ge r_{\min}>0$ for uniform bounds in the original variables. A column of radius zero has no direction. As $g\downarrow0$ the stated rate tends to zero, and as $d_*\uparrow2$ the frame derivative estimates lose uniformity. Locality here bounds the current coefficients exponentially in their response to distant variations. It gives neither a volume-independent bound on the extensive current nor strict finite range for that current. This proves the theorem.
+
+:::
 
 ## 3. Choice of action and physical questions {#sec-ou-apph-native-higgs-positive-scope}
 

@@ -301,6 +301,7 @@
   - [H.3 十六槽镜像壁的欧氏正则化与外尔行列式线障碍](appendix-h-h16-euclidean-regulator.md)
     - [弱 Higgs 二重态与五步 Weyl 行列式线](appendix-h-native-higgs-weyl-line.md)
     - [五步 Weyl 行列式线上希格斯截面的指数局域测度流](appendix-h-native-higgs-current-locality.md)
+    - [反射正的规范–希格斯测度与五步 Wilson 算子的统一谱隙](appendix-h-native-higgs-positive-weight.md)
   - [H.4 十六槽镜像壁与外尔轻模能否共用一套源？](appendix-h-h16-common-sources.md)
   - [H.5 十六槽镜像壁在冻结链与动力学链上能否分出独立二次因子？](appendix-h-h16-quadratic-factor.md)
   - [H.6 十六槽镜像壁上谱希格斯场的配对输运与连通响应](appendix-h-h16-spectral-higgs.md)
