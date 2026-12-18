@@ -411,3 +411,80 @@ For two Grams $G,H$ with representative column matrices $X,Y$, set $s=\max(\sigm
 The $\tau^{-2}$ exponent is sharp when the inverse input is measured by the Lipschitz dual norm of the two Gram measures. In the near-planar family with first two columns $e_1,e_2$ and third column $(\sqrt{1-h^2},0,h)$, write $\pi_h$ for the oriented point mass and $G_h$ for its Gram. Take the signed difference $(\pi_\tau-\pi_{-\tau})-(\pi_{2\tau}-\pi_{-2\tau})/2$, normalizing its two parts by their common mass. Its unmarked Gram difference vanishes. Its weighted difference is proportional to $\tau(\delta_{G_\tau}-\delta_{G_{2\tau}})$, with Lipschitz dual norm $O(\tau^3)$. Testing the oriented difference by the determinant clipped to $[-\tau,\tau]$ gives separation of order $\tau$. This verifies the exponent for the conversion from Gram errors to oriented errors.
 
 For the first-positive-ordinate stations, the Bloch latitudes are $\pm7/25$, with a fixed sign within each route, so every within-route station overlap is at least $-527/625$. Use the ordered surviving triple from primes $2,3,5,7$ with the omitted station recorded independently of the axis draws and ancilla result conditional on the source. The existing interval bound for the smallest ideal imaginary trace is greater than $0.113134$. With timing offsets of magnitude at most $10^{-4}$ on each station, it decreases by at most $6(14.134726)10^{-4}$. The absolute triple volume is therefore greater than $2/5$. This supplies simultaneously a fixed anchor gap and a fixed volume lower bound for the binary-weighted experiment, conditional on the triple label. [Native ordered three-station trace](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
+
+### Exact binary sample cost at the four native stations {#ou-rh-native-binary-trace-cost}
+
+Use the calibrated complementary projectors on the ordered modes $(-\gamma,+\gamma)$ at the first positive ordinate, with $14.134724\le\gamma\le14.134726$. The station at prime $p$ has time $t_p=R+\log(p)/8+e_p$ for $p=2,3,5,7$. At most one station is missing and its identity is known. Each shot prepares fresh registers of the same route at three available stations and measures ancilla Pauli $Y$ after the controlled permutation $|a,b,c\rangle\mapsto|b,c,a\rangle$. Use the three primes in increasing order. The binary outcome has mean $\pm\mu$ on the two routes, where
+$$
+\mu=\frac{4032}{15625}\sin(\gamma(t_2-t_1))\sin(\gamma(t_3-t_2))
+\sin(\gamma(t_3-t_1)).
+$$
+Here $t_1,t_2,t_3$ denote the ordered times on the selected triple. The sign follows by contracting the cyclic permutation with the tensor product to get $\operatorname{Tr}(P_1P_2P_3)$, whose imaginary part the ancilla reads. The Bloch vectors are $(24\cos(2\gamma t),24\sin(2\gamma t),7)/25$ on the plus route and their negatives on the minus route. Their scalar triple product divided by four gives the displayed formula. [Calibrated native station formula](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
+
+With $|e_p|\le10^{-4}$ one has $\mu>0.11263662434380217$ on every triple, uniformly in the full ordinate interval. To check this, the three sine arguments lie in $(0,\pi)$ on every timing box. At fixed $\gamma$, $\log\mu$ is concave in the timing offsets, since the logarithm of the sine has second derivative $-\csc^2$. Its minimum is at a vertex. For fixed vertex the same reasoning puts the minimum in $\gamma$ at an endpoint. Arb checks the $64$ values over the triples, timing vertices and endpoints. The minimum is attained in the uncertainty box at $(3,5,7)$, the lower ordinate endpoint and timing signs $(+,+,-)$. In particular the absolute marked volume $4\mu$ exceeds $9/20$. For the converse testing bound, use this triple and these timing signs with any actual $\gamma$ in the interval. Direct interval evaluation gives $\mu<0.112637$ throughout. With ideal timing the corresponding universal lower and hard-experiment upper bounds are $0.113134$ and $0.113135$.
+
+For odd $n$ and mean magnitude $u>0$, majority on iid bits with means $\pm u$ has maximum error
+$$
+T_n(u)=\sum_{j=0}^{(n-1)/2}\binom nj
+\left(\frac{1+u}{2}\right)^j
+\left(\frac{1-u}{2}\right)^{n-j}.
+$$
+The likelihood ratio is monotone in the number of plus results, so this majority rule minimizes the equal-prior risk. Its two errors agree, giving the minimax risk as well. With $2k$ shots and fair tie-breaking the optimal risk is the same as with $2k-1$. Indeed the added bit changes the two central terms by equal amounts with opposite signs, since the adjacent middle counts in $2k-1$ trials have probability ratio $(1+u)/(1-u)$. The risk decreases as $u$ grows. Exact denominator clearing in the binomial sums gives
+$$
+\begin{aligned}
+T_{749}(0.11263662434380217)&<10^{-3}<T_{747}(0.112637),\\
+T_{741}(0.113134)&<10^{-3}<T_{739}(0.113135).
+\end{aligned}
+$$
+Thus the smallest fixed number of ancilla outcomes for worst-case error at most $10^{-3}$ is $749$ with timing uncertainty and $741$ with ideal timing. The upper bound also allows timing chosen from earlier outcomes within the per-shot bounds. Each new bit has success probability at least that of the worst allowed positive mean, so coupling it with a fresh uniform variable gives the stated binomial domination. The lower bound uses the fixed hard triple on every shot and applies throughout the actual ordinate enclosure. With timing uncertainty the optimal test uses $2247$ station-register preparations.
+
+### The worst timing configuration at every radius
+
+For a general symmetric error bound $|e_p|\le\varepsilon$, the exact radius at which uniform binary identification fails is
+$$
+\varepsilon_c=\frac{\log(7/5)}{16}.
+$$
+Below it every station order is strict, and the largest possible sine argument at $\varepsilon_c$ is $\gamma(\log(7/2)/8+2\varepsilon_c)<\pi$. Thus all means are positive on the plus route for $\varepsilon<\varepsilon_c$. At $\varepsilon_c$ an admissible offset choice $e_5=\varepsilon_c$, $e_7=-\varepsilon_c$ makes those two stations coincide. A triple containing both then has zero imaginary trace, with identical binary laws for the two routes. The same offsets remain admissible at every larger radius.
+
+For the entire range $0<\varepsilon<\varepsilon_c$, the worst timing vertex at every actual $\gamma$ is $(3,5,7)$ with offsets $(+\varepsilon,+\varepsilon,-\varepsilon)$. To verify this, write $x,y$ for the consecutive angular gaps at a timing vertex. Use
+$$
+4\sin x\sin y\sin(x+y)=\sin(2x)+\sin(2y)-\sin(2x+2y).
+$$
+Put $\theta=4\gamma\varepsilon$. A doubled angular gap at a vertex equals its unperturbed value plus $d\theta$ with $d\in\{-1,0,1\}$. Thus each vertex's difference in the sine sum from the claimed worst vertex has the form $C+A\cos\theta+B\sin\theta$. With $t=\tan(\theta/2)$ and $T=\tan(2\gamma\varepsilon_c)$, multiplying by $1+t^2$ gives
+$$
+P(t)=(C+A)+2Bt+(C-A)t^2.
+$$
+The coefficients of $P(Ts)$ on the basis $(1-s)^2,2s(1-s),s^2$ are $C+A$, $C+A+BT$ and $P(T)$. Arb verifies the $31$ comparisons across the full ordinate interval and gives $83$ strictly positive coefficients. The other ten are exact endpoint zeros, seven for the same triple at zero radius and three from collapse of stations $5,7$ at the critical radius. Every middle coefficient is positive, so each difference is strictly positive in the interior. Concavity of the log of the mean in the offsets places its minimum among these vertices.
+
+Write $\delta=\varepsilon_c-\varepsilon$ and $a=\gamma\log(5/3)/8$. The exact minimum on $0\le\varepsilon<\varepsilon_c$ is
+$$
+\mu_{\min}(\varepsilon,\gamma)=\frac{4032}{15625}\sin(a)\sin(2\gamma\delta)\sin(a+2\gamma\delta).
+$$
+All three arguments are at most $\gamma\log(7/3)/8<\pi/2$. Hence the minimum increases with $\gamma$ at fixed radius, and the uniform guarantee uses $\gamma=14.134724$. At each radius the minimum sample count is the first odd $n$ for which $T_n(\mu_{\min})\le10^{-3}$.
+
+### Two terms of the critical sample count
+
+Let $z_{0.999}$ be the $0.999$ standard normal quantile. As $u\downarrow0$, the first odd $n$ with $T_n(u)\le10^{-3}$ equals $z_{0.999}^2/u^2+O(1)$. Write $n=2m+1$. Differentiating the binomial sum in $u$ and telescoping shows that $T_n(u)$ is the upper tail at $u$ of the normalized density $(1-v^2)^m$ on $[-1,1]$. After setting $s=\sqrt n\,v$, the unnormalized density differs from $e^{-s^2/2}$ in $L^1$ by $O(1/n)$. On $|s|\le n^{1/8}$ the logarithmic error is $O((s^2+s^4)/n)$, and the resulting density error integrates to $O(1/n)$. Outside that interval, the scaled density is bounded by $e^{-s^2/4}$ for $n\ge3$, and both tails are smaller than any inverse power of $n$. Normalization gives $T_n(u)=\Phi(-\sqrt n\,u)+O(1/n)$ uniformly. Near $n=z_{0.999}^2/u^2$, changing $n$ by a sufficiently large fixed integer changes the normal tail by more than the error term. Bracketing by odd integers proves the claim.
+
+Expanding the exact mean gives $\mu_{\min}=\alpha(\gamma)\delta(1+2\gamma\cot(a)\delta+O(\delta^2))$, where $\alpha(\gamma)=(8064/15625)\gamma\sin^2(a)$. The minimum fixed number of samples has the uniform expansion
+$$
+\frac{z_{0.999}^2}{\alpha(\gamma)^2}
+\left(\frac{1}{\delta^2}-\frac{4\gamma\cot(a)}{\delta}\right)+O(1).
+$$
+For a guarantee over the ordinate enclosure take its lower endpoint for $\gamma$.
+
+The rounding error can also be located. Extend the density formula to real $n>1$ by using exponent $(n-1)/2$. For fixed $0<u<1$ the upper tail strictly decreases in this real parameter. The ratio of the two densities on $[0,1]$ for parameters $n'>n$ is strictly decreasing, and each density integrates to $1/2$, so the ratio crosses one once. Let $n_c(u)$ solve the real tail equation with right side $10^{-3}$ for small $u$. The sample count is exactly the least odd integer at least $n_c(u)$.
+
+Expanding the scaled normalized density through order $1/n$ adds $(1/4+s^2/2-s^4/4)e^{-s^2/2}/(\sqrt{2\pi}n)$ to the normal density. Its remainder is $O(n^{-2})$ in $L^1$, by the same central cutoff with logarithm expanded one order further and the same tail bound. At $w=\sqrt n\,u$, integration by parts gives
+$$
+T_n(u)=\Phi(-w)-\frac{\phi(w)(w^3+w)}{4n}+O(n^{-2}),
+\qquad
+n_c(u)=\frac{z_{0.999}^2}{u^2}-\frac{z_{0.999}^2+1}{2}+O(u^2),
+$$
+where $\phi$ is the normal density. In the second formula, insert $n=z_{0.999}^2/u^2+c$ in the first, cancel the coefficient of $u^2$, and bracket at shifts of order $u^2$ using monotonicity. The exact mean gives $\mu_{\min}/(\alpha\delta)=1+2\gamma\cot(a)\delta-8\gamma^2\delta^2/3+O(\delta^3)$. Consequently, after subtracting the two displayed divergent terms, the lower limit of the sample count remainder is
+$$
+\frac{z_{0.999}^2}{\alpha(\gamma)^2}
+\left(12\gamma^2\cot^2(a)+\frac{16\gamma^2}{3}\right)
+-\frac{z_{0.999}^2+1}{2}.
+$$
+The upper limit is this value plus two. The real threshold increases continuously to infinity as $\delta\downarrow0$, so rounding upward to an odd integer approaches both endpoints along sequences.
