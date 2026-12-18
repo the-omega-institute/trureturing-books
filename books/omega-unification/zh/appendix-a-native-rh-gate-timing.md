@@ -167,7 +167,14 @@ $$
 
 分部积分采用严格下端点，即使 $G$ 是零点纵坐标，$W_s(G)$ 也排除该处质量。Brent、Platt 和 Trudgian 的定理 1 与引理 3 采用端点半权重。参考律的尾矩渐近式由无条件计数推出。下面的恢复率还取决于可行律的权重约束与存活误差。 [Brent、Platt 与 Trudgian，定理 1、引理 3](https://arxiv.org/abs/2009.13791v1)
 
-当 $s>2$ 时，把读出截到 $F_s(G)$ 得到上界。用同一纵坐标作耦合，将每条读出律替换为截断律的代价至多为 $q_+\int_{u>G} F_s(u)\,dP_0(u)$。若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。两条律的截断代价具有所求量级。
+当 $s>2$ 时，把读出截到 $R=F_s(G)$。记 $p_1,p_2$ 为两条纵坐标律相对于 $P_0$ 的密度。两条读出律共享参考律 $(F_s)_\#P_0$。由于 $F_s$ 严格递增，读出密度在其像集上等于 $p_j\circ F_s^{-1}$。参考读出的一阶矩有限。共同参考律的截断定理把原距离控制在截断后距离与下列罚项之和以内
+$$
+ \int_{u>G}\! |p_1(u)-p_2(u)|[F_s(u)-F_s(G)]\,dP_0(u)
+ \le (q_+-q_-)\int_{u>G}[F_s(u)-F_s(G)]\,dP_0(u).
+$$
+密度之差体现两条律共有质量的相消。截断定理中积分前的系数能在两点分布及其共同参考律上取到。恢复问题的精确常数还需要匹配的截断后距离界与一族可行律。 [共同参考测度下的截断估计](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
+
+若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。共同参考律下的罚项由严格尾矩估计控制在所求量级。
 
 为得下界，沿用上文对 $\eta$ 与 $m$ 的取法，将质量从 $(4G,\infty)$ 上的归一化参考限制移到 $(G,2G]$ 上的归一化参考限制。两段参考质量均为 $\log G/G$ 阶。转移满足权重比例，存活误差为 $O(\log G/G^3)$。对 $u>4G$，纵坐标严格上尾差的绝对值恰为 $\kappa P_0((u,\infty))$，其中 $\kappa=m/P_0((4G,\infty))$ 有与 $G$ 无关的正下界。读出阈值在 $F_s(4G)$ 以上的尾差积分为
 $$

@@ -433,6 +433,7 @@
     - [Sharp Weak-Gap Curvature at a Fixed Cap](appendix-m-nyman-fixed-cap-weak-gap.md)
     - [Angular Branch Disagreement at a Moving Cap](appendix-m-nyman-angular-disagreement.md)
   - [Finite jets and the boundary of global simplicity](appendix-m-finite-jets-and-simplicity.md)
+  - [Pick matrices and zero localization](appendix-m-pick-localization.md)
   - [Heat Thresholds and Local Zero Multiplicity](appendix-m-heat-threshold-and-simplicity.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)
