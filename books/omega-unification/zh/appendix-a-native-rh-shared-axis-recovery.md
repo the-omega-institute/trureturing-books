@@ -487,3 +487,62 @@ $$
 -\frac{z_{0.999}^2+1}{2}.
 $$
 上极限比该值大二。当 $\delta\downarrow0$，实阈值连续增至无穷，故向上取奇数沿不同序列可分别趋近两个端点。
+
+## 双轴行极分解矩反演的谱 {#ou-rh-two-axis-polar-spectrum}
+
+在高斯化的双轴实验中，令 $B$ 为 $2\times3$ 标准高斯矩阵，$C=(BB^{\mathsf T})^{1/2}$。在张量次数 $k$，作用在行指标上的算子是 $Q_k=\mathbb E[C^{\otimes k}]$，站点指标只贡献恒等因子。$Q_k$ 的完整谱可以显式写出，欧氏条件数满足
+$$
+\kappa(Q_k)\sim \sqrt{\frac8\pi}\,\frac{2^{k/2}}{\sqrt{k}}\qquad(k\to\infty).
+$$
+
+将 $B$ 的奇异值写为 $t+\rho,t-\rho$，其中 $0\le\rho\le t$。复化的行张量幂经 Schur–Weyl 分解得到
+$$
+(\det)^j\otimes\operatorname{Sym}^{k-2j}\mathbb C^2,
+\qquad 0\le j\le\lfloor k/2\rfloor ,
+$$
+分量重数为 $\binom{k}{j}-\binom{k}{j-1}$，约定 $\binom{k}{-1}=0$。$C$ 的分布在旋转共轭下不变。在圆基下，每个分量的旋转权重由 $p,q\ge0$ 且 $p+q=k-2j$ 标记。该权重的特征值是
+$$
+\lambda_{j,p,q}=
+\mathbb E\!\left[(t^2-\rho^2)^j
+  \sum_{r=0}^{\min(p,q)}\binom pr\binom qr\,t^{k-2j-2r}\rho^{2r}\right].
+$$
+这是因为 $C$ 在圆基中的对角元均为 $t$，非对角元互为共轭且绝对值为 $\rho$。回到同一权重要求两种圆基向量各换出 $r$ 个。其相位互消，选择数给出两个二项式因子。
+
+固定 $j$ 后，最小权重值在 $p=0$ 或 $q=0$ 取得，最大值在 $|p-q|\le1$ 取得。这由 $\binom pr\binom qr$ 在总和固定而 $p,q$ 更接近时逐项增大得出。因为 $t^2-\rho^2\le t^2$，最小值随 $j$ 增大而下降。将每个行列式换为 $t^2$，并增大两个平衡的二项式指标，只会增大各项，所以全局最大值在 $j=0$ 取得。因此全局最小值取 $j=\lfloor k/2\rfloor$，全局最大值取 $j=0$、$p=\lfloor k/2\rfloor$、$q=\lceil k/2\rceil$。
+
+为计算这些期望，先对第一高斯行条件化。第一行长度平方服从 $\chi^2_3$。第二行的平行系数是标准正态，垂直部分长度平方服从 $\chi^2_2$，二者独立。变换到 $BB^{\mathsf T}$ 的三个独立矩阵元的雅可比等于第一行长度，恰好消去 $\chi^2_3$ 密度中的长度因子。将该矩阵对角化后，有序特征值的密度为
+$$
+\tfrac14(\lambda_1-\lambda_2)e^{-(\lambda_1+\lambda_2)/2}
+\quad(\lambda_1>\lambda_2>0).
+$$
+其中 $\lambda_1-\lambda_2$ 来自两个无迹坐标的径向雅可比，常数使密度归一。改用 $t,\rho$ 后得到密度 $8t\rho(t^2-\rho^2)e^{-t^2-\rho^2}$。固定 $x=(\rho/t)^2$ 积掉 $t$，得到
+$$
+\lambda_{j,p,q}
+=2\Gamma(3+k/2)\int_0^1
+\frac{(1-x)^{j+1}}{(1+x)^{3+k/2}}
+\sum_r\binom pr\binom qr x^r\,dx .
+$$
+代入 $w=(1-x)/(1+x)$，最小特征值为
+$$
+\lambda_{\min}(Q_{2m})=(m+1)!,
+\qquad
+\lambda_{\min}(Q_{2m+1})=\frac{\Gamma(m+7/2)}{\sqrt2}
+\int_0^1 w^{m+1}\sqrt{1+w}\,dw.
+$$
+归一密度 $(m+2)w^{m+1}$ 集中于一，所以后者渐近等于 $\Gamma(m+7/2)/(m+2)$。
+
+对最大特征值，令 $b_s=2^{s/2}\Gamma((s+3)/2)/\Gamma(3/2)$ 为 $\chi_3$ 的矩。次数 $2m$ 的平衡对称权重对应多项式 $f(x)=\|x\|^{2m}$。因为 $\|Cx\|=\|B^{\mathsf T}x\|$，其变换为 $\mathbb E[f(Cx)]=b_{2m}\|x\|^{2m}$。故精确地有 $\lambda_{\max}(Q_{2m})=b_{2m}=(2m+1)!!$。
+
+次数 $2m+1$ 的一对平衡权重在实数上由 $x_i\|x\|^{2m}$ 表示。取 $x=e_1$，得到特征值 $\mathbb E[C_{11}U^m]$，其中 $U=\|B^{\mathsf T}e_1\|^2$。记第二高斯行的平行系数为 $R\sim N(0,1)$，垂直部分长度平方为 $V\sim\chi^2_2$，两者都独立于 $U\sim\chi^2_3$。由 Cayley–Hamilton 恒等式及正定性，平方根可写成 $C=(BB^{\mathsf T}+\sqrt{\det(BB^{\mathsf T})}\,I_2)/\sqrt{\operatorname{tr}(BB^{\mathsf T})+2\sqrt{\det(BB^{\mathsf T})}}$。于是
+$$
+\frac{C_{11}}{\sqrt U}
+=\frac{\sqrt U+\sqrt V}{\sqrt{(\sqrt U+\sqrt V)^2+R^2}},
+\qquad 0\le1-\frac{C_{11}}{\sqrt U}\le\frac{R^2}{2U}.
+$$
+以 $U^{m+1/2}$ 重加权 $\chi^2_3$ 密度后得到 $\chi^2_{2m+4}$，其倒数均值为 $1/(2m+2)$。因此
+$$
+1-\frac1{4m+4}\le\frac{\lambda_{\max}(Q_{2m+1})}{b_{2m+1}}\le1.
+$$
+结合两端特征值及 Gamma 比值的渐近式，得到上述条件数。
+
+对两条独立单位轴的原始测量矩，高斯化将行次数分别为 $p,q$ 的单项式乘以 $b_p b_q$。同一 $\chi_3$ 变量的这两个递增幂具有非负协方差，故 $b_p b_q\le b_{p+q}$。因此以单位轴矩的绝对误差为输入，次数 $k$ 的欧氏误差放大倍数至多为 $b_k/\lambda_{\min}(Q_k)$。该上界渐近等于 $\sqrt{8/\pi}\,2^{k/2}/\sqrt{k}$，控制的是后续 Gram 解码之前的正交平面矩恢复。

@@ -488,3 +488,62 @@ $$
 -\frac{z_{0.999}^2+1}{2}.
 $$
 The upper limit is this value plus two. The real threshold increases continuously to infinity as $\delta\downarrow0$, so rounding upward to an odd integer approaches both endpoints along sequences.
+
+## Spectrum of two-axis row-polar moment inversion {#ou-rh-two-axis-polar-spectrum}
+
+In the Gaussianized two-axis experiment, let $B$ be the $2\times3$ standard Gaussian matrix and $C=(BB^{\mathsf T})^{1/2}$. At tensor degree $k$ the operator on row indices is $Q_k=\mathbb E[C^{\otimes k}]$. The station indices contribute an identity factor. The full spectrum of $Q_k$ is explicit, and its Euclidean condition number obeys
+$$
+\kappa(Q_k)\sim \sqrt{\frac8\pi}\,\frac{2^{k/2}}{\sqrt{k}}\qquad(k\to\infty).
+$$
+
+Write the singular values of $B$ as $t+\rho,t-\rho$, with $0\le\rho\le t$. The Schur–Weyl decomposition of the complexified row tensor power has summands
+$$
+(\det)^j\otimes\operatorname{Sym}^{k-2j}\mathbb C^2,
+\qquad 0\le j\le\lfloor k/2\rfloor ,
+$$
+each with multiplicity $\binom{k}{j}-\binom{k}{j-1}$, using $\binom{k}{-1}=0$. The law of $C$ is invariant under rotation conjugation. In a circular basis, the rotation weights within a summand are indexed by $p,q\ge0$ with $p+q=k-2j$. The eigenvalue on that weight is
+$$
+\lambda_{j,p,q}=
+\mathbb E\!\left[(t^2-\rho^2)^j
+  \sum_{r=0}^{\min(p,q)}\binom pr\binom qr\,t^{k-2j-2r}\rho^{2r}\right].
+$$
+Indeed, the diagonal entries of $C$ in the circular basis are $t$ and the off-diagonal entries are mutually conjugate with modulus $\rho$. Returning to the same weight requires exchanging $r$ copies of each circular basis vector. Their phases cancel and their choices supply the two binomial factors.
+
+For fixed $j$, the least weight has $p=0$ or $q=0$, and the greatest has $|p-q|\le1$. This follows term by term from the increase of $\binom pr\binom qr$ as $p,q$ move closer at constant sum. The least value decreases with $j$ since $t^2-\rho^2\le t^2$. The greatest value occurs at $j=0$, because replacing each determinant by $t^2$ and enlarging the balanced pair of binomial indices can only increase every term. Thus the minimum uses $j=\lfloor k/2\rfloor$ and the maximum uses $j=0$, $p=\lfloor k/2\rfloor$, $q=\lceil k/2\rceil$.
+
+To integrate these expressions, condition on the first Gaussian row. Its squared length has the $\chi^2_3$ law. The second row's parallel coefficient is a standard normal and its squared perpendicular length has the $\chi^2_2$ law, independently. The transformation to the three entries of $BB^{\mathsf T}$ has Jacobian equal to the first row's length. This cancels the length factor in the $\chi^2_3$ density. Diagonalizing that matrix then gives the ordered eigenvalue density
+$$
+\tfrac14(\lambda_1-\lambda_2)e^{-(\lambda_1+\lambda_2)/2}
+\quad(\lambda_1>\lambda_2>0).
+$$
+The factor $\lambda_1-\lambda_2$ is the radial Jacobian of its two traceless entries, and the constant normalizes the density. Changing variables to $t,\rho$ gives density $8t\rho(t^2-\rho^2)e^{-t^2-\rho^2}$. Integrate $t$ at fixed $x=(\rho/t)^2$ to obtain
+$$
+\lambda_{j,p,q}
+=2\Gamma(3+k/2)\int_0^1
+\frac{(1-x)^{j+1}}{(1+x)^{3+k/2}}
+\sum_r\binom pr\binom qr x^r\,dx .
+$$
+With $w=(1-x)/(1+x)$, the least eigenvalues become
+$$
+\lambda_{\min}(Q_{2m})=(m+1)!,
+\qquad
+\lambda_{\min}(Q_{2m+1})=\frac{\Gamma(m+7/2)}{\sqrt2}
+\int_0^1 w^{m+1}\sqrt{1+w}\,dw.
+$$
+The latter is asymptotic to $\Gamma(m+7/2)/(m+2)$ by concentration of the normalized density $(m+2)w^{m+1}$ at one.
+
+For the greatest eigenvalue, let $b_s=2^{s/2}\Gamma((s+3)/2)/\Gamma(3/2)$ be a $\chi_3$ moment. In degree $2m$ the balanced symmetric weight corresponds to the polynomial $f(x)=\|x\|^{2m}$. Its transform is $\mathbb E[f(Cx)]=b_{2m}\|x\|^{2m}$ because $\|Cx\|=\|B^{\mathsf T}x\|$. Thus $\lambda_{\max}(Q_{2m})=b_{2m}=(2m+1)!!$ exactly.
+
+In degree $2m+1$ use the balanced pair of weights represented over the reals by $x_i\|x\|^{2m}$. Evaluating at $x=e_1$ gives the eigenvalue $\mathbb E[C_{11}U^m]$, where $U=\|B^{\mathsf T}e_1\|^2$. Write the second Gaussian row using its parallel coefficient $R\sim N(0,1)$ and squared perpendicular length $V\sim\chi^2_2$. Both are independent of $U\sim\chi^2_3$. The square-root identity $C=(BB^{\mathsf T}+\sqrt{\det(BB^{\mathsf T})}\,I_2)/\sqrt{\operatorname{tr}(BB^{\mathsf T})+2\sqrt{\det(BB^{\mathsf T})}}$ follows from Cayley–Hamilton and positivity. It gives
+$$
+\frac{C_{11}}{\sqrt U}
+=\frac{\sqrt U+\sqrt V}{\sqrt{(\sqrt U+\sqrt V)^2+R^2}},
+\qquad 0\le1-\frac{C_{11}}{\sqrt U}\le\frac{R^2}{2U}.
+$$
+Tilting the $\chi^2_3$ density of $U$ by $U^{m+1/2}$ gives $\chi^2_{2m+4}$, whose mean inverse is $1/(2m+2)$. Consequently
+$$
+1-\frac1{4m+4}\le\frac{\lambda_{\max}(Q_{2m+1})}{b_{2m+1}}\le1.
+$$
+The extreme eigenvalues and the gamma ratio asymptotics give the stated condition number.
+
+Measured moments of two independent unit axes are Gaussianized by multiplying a monomial of row degrees $p,q$ by $b_p b_q$. Since $b_p b_q\le b_{p+q}$ by positive covariance of the two increasing powers of one $\chi_3$ variable, the Euclidean amplification of absolute error in degree $k$ relative to the unit-axis moments is at most $b_k/\lambda_{\min}(Q_k)$. This upper bound is asymptotic to $\sqrt{8/\pi}\,2^{k/2}/\sqrt k$. It governs the recovery of degree-$k$ orthogonal-plane moments before the subsequent Gram decoding.
