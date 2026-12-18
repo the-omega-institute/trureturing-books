@@ -34,6 +34,32 @@ The exponent $1/2$ is sharp for arbitrary compactly supported sector-time laws. 
 
 Transferring the area bound to the law of the proper-time ordinate requires control near $a$, where $w\mapsto \beta/\sqrt{w^2-a^2}$ is singular. The finite synchronization coefficient has the separate instability described below.
 
+### Proper-time stability under a negative moment bound
+
+::: {.theorem #thm-ou-proper-time-negative-moment title="Error bound for proper-time spectral recovery from first-transition survival" lean="D5/S3/Analytic/Interpolation/ProperTimeMomentStability.proper_time_tail_distance_le"}
+Let $0<a<b$, $\beta>0$, and $1/2<p<2$. Suppose the two sector-time laws $Q_i$ are supported on $(a,b]$ and satisfy $\int(w-a)^{-p}\,dQ_i(w)\le M$. If $\sup_{[a,b]}|S_1-S_2|\le\epsilon$ with $\epsilon\ge0$, then for $\gamma(w)=\beta/\sqrt{w^2-a^2}$ there is a nonnegative constant $C$ depending only on $a,b,\beta,p,M$ such that
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\epsilon^{(p-1/2)/(p+1)}.
+$$
+:::
+
+For errors at least one, the moment bound alone gives a uniform bound on the weighted tail integral. At zero error, the recovered laws agree. Both pushforwards have finite first moments since $\gamma(a+x)\le\beta(2a)^{-1/2}(b-a)^{p-1/2}x^{-p}$. The one-dimensional Wasserstein formula and monotone change of variables identify the left side with $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$. The non-strict tails obtained directly from the decreasing change of variables differ from the strict tails at only countably many atoms. [Vallender](https://doi.org/10.1137/1118101) · [Peyré and Cuturi, Eq. (2.37)](https://arxiv.org/abs/1803.00567v4)
+
+Write $D=S_1-S_2$, $d\nu=d(Q_1-Q_2)/w$, and $H(t)=\nu((t,b])$. The two inverse-weighted measures have first moment $1$, so $D(a)=-a\nu((a,b])$. On $a\le l\le r\le b$, the truncated minimum kernel gives
+$$
+ \int_l^r H(t)^2\,dt=D(l)H(l)-D(r)H(r)-\int_{(l,r]}D\,d\nu .
+$$
+The interval $(l,r]$ includes an atom at the right endpoint. The moment bound gives $Q_i((a,a+x])\le Mx^p$, so the right side is at most $\epsilon(2\epsilon/a+6M(r-a)^p/a)$.
+
+Set $x=w-a$. Since $|\gamma'(a+x)|\le[\beta b/(2a)^{3/2}]x^{-3/2}$, integrating the moment bound for the tail difference over $x\le\delta$ gives a contribution bounded by a constant times $\delta^{p-1/2}$. Cover the rest with shells $h\le x\le\min(2h,b-a)$ for $h=2^j\delta$. The identity $T_1-T_2=D+tH$ and Cauchy–Schwarz bound each shell contribution by a constant times
+$$
+ \epsilon h^{-1/2}+\epsilon h^{-1}+\sqrt{\epsilon}\,h^{p/2-1}.
+$$
+All three shell sums are geometric when $p<2$. Taking $\delta=\min(b-a,\epsilon^{1/(p+1)})$ gives the exponent in the theorem.
+
+For $M>(b-a)^{-p}$, the exponent is sharp over arbitrary sector-time laws. Fix $0<k<M-(b-a)^{-p}$. For sufficiently small $x>0$, let the two laws share mass $1-kx^p$ at $b$ and put the remaining mass $kx^p$ at $a+x$ and $a+2x$, respectively. Both negative moments are at most $(b-a)^{-p}+k$. The exact survival error is $kx^{p+1}/(a+2x)$ at $a+x$. Their pushed-forward distance is $kx^p[\gamma(a+x)-\gamma(a+2x)]$, of order $x^{p-1/2}$. Taking $x=(a\epsilon/k)^{1/(p+1)}$ gives the matching lower bound. This lower bound has a written proof. Sharpness on fixed arithmetic support and the optimal rate at $p=2$ remain open.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
