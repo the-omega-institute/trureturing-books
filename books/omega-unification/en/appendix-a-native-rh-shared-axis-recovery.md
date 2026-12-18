@@ -129,3 +129,67 @@ $$
 The last inequality follows from $2\theta<\arcsin g$. Therefore $w(G)\ge1-\cos\delta\ge\gamma^2/8$. In total variation, restriction and decoding are contractions, so the distance between two such Gram laws is at most $(1-\cos\delta)^{-1}$ times the distance between their orthogonal-plane report laws.
 
 For calibrated short RH station ensembles inside this acute support, the two-axis report can therefore distinguish different latent Gram laws even at the same expected Gram. Both laws in the unrestricted five-vector example give positive probability to negative anchor overlaps. [Unrestricted axis count](#ou-rh-gram-axis-count)
+
+## Sharp recovery rates from noisy shared-axis moments {#ou-rh-two-axis-moment-stability}
+
+Fix $m\ge2$. Use the same two independent uniform axes on each latent tuple, and suppose $g_{1j}\ge0$ for all $j\ge2$. Measure distance between Gram laws by $W_1$ in the maximum norm on overlap entries. Let $K\ge1$, and suppose the two report laws differ by at most $\eta$ on every raw monomial moment of total degree at most $K$. The largest compatible Gram-law distance has sharp order
+$$
+\frac{1}{1+\min\{K,\log(1/\eta)\}}
+\qquad (0\le\eta\le e^{-1}),
+$$
+with $\log(1/0)=+\infty$. The upper constant depends only on $m$, uniformly down to zero anchor overlap. The lower bound already holds on the class $g_{1j}\ge1/4$. [Exact positive-anchor recovery](#ou-rh-acute-two-axis-gram)
+
+### Conditioning of the row-polar moment inversion
+
+Use the Gaussian row polar factor $C=(BB^{\mathsf T})^{1/2}$ from the orthogonal-plane reduction, and let $K_k=\mathbb E[C^{\otimes k}]$ on the $k$ axis indices. Write $s_1\ge s_2>0$ for the singular values of $B$. The least eigenvalues are exactly
+$$
+\lambda_{\min}(K_{2q})=(q+1)!,
+\qquad
+\lambda_{\min}(K_{2q+1})
+=\mathbb E\!\left[(s_1s_2)^q\frac{s_1+s_2}{2}\right].
+$$
+Indeed conjugation by the quarter-turn $J$ preserves the law of $C$ and gives $JCJ^{\mathsf T}=(\det C)C^{-1}$. In a tensor eigenbasis of $C$, the average of the two tensor powers has eigenvalues $(s_1^p s_2^{k-p}+s_1^{k-p}s_2^p)/2$. Their minimum occurs at the most balanced integer $p$. This gives both lower bounds. The alternating tensor $\omega=e_1\otimes e_2-e_2\otimes e_1$ is sent to $(s_1s_2)\omega$. Thus $\omega^{\otimes q}$ attains the even lower bound. For odd degree the span of $\omega^{\otimes q}\otimes e_i$ attains it because $\mathbb E[(\det C)^q C]$ is a scalar matrix by rotational invariance.
+
+The determinant $(s_1s_2)^2$ is the squared area of two Gaussian rows. Its square root is a product of independent chi variables with three and two degrees of freedom, by projecting the second row perpendicular to the first. The gamma duplication formula gives $\mathbb E[(s_1s_2)^{k/2}]=\Gamma(2+k/2)$, which supplies the even value and a lower bound in every degree.
+
+Now fix the column indices of a degree-$k$ moment. Only its $2^k$ axis-index possibilities mix under $K_k$. Multiplying the two raw rows by independent $\chi_3$ radii scales a component using the first row $p$ times by $\mathbb E[\chi_3^p]\mathbb E[\chi_3^{k-p}]\le\mathbb E[\chi_3^k]$, by Hölder's inequality. Consequently the Euclidean error in that Gaussianized component block is at most $2^{k/2}\mathbb E[\chi_3^k]\eta$. The inverse has norm at most $1/\Gamma(2+k/2)$. Since $\mathbb E[\chi_3^k]/\Gamma(2+k/2)\le2^{k/2}$, by the chi moment formula and the monotonicity of the beta integral, the error in each orthogonal-plane monomial of degree $k$ is bounded by $2^k\eta$.
+
+### A polynomial weight near the anchor
+
+Let $Y$ be the orthogonal-plane report, and choose the plane normal $v$ with $v\cdot n_1\ge0$. Write $u=\|p_1\|^2$ and $z_i=v\cdot n_i$. Since $v=\sqrt{1-u}\,n_1+v_\perp$ with $\|v_\perp\|=\sqrt u$, every $z_i$ lies in $[-\sqrt u,1]$. The reconstructed entries using unsigned normal coordinates differ from the true ones by at most $2\sqrt u$:
+$$
+\bigl|\,|z_i||z_j|-z_iz_j\,\bigr|\le2\sqrt u.
+$$
+
+Put $u=(1-\cos\theta)/2$ for $0\le\theta\le\pi$. Conditional on any tuple, $\theta$ has density $\sin(\theta/2)/2$, since $v\cdot n_1$ is uniform on $[0,1]$. Let
+$$
+R_n(\theta)=\frac{\sin(n\theta/2)}{\sin(\theta/2)},\qquad
+w_n(u)=\frac{R_n(\theta)^6}{\mathbb E[R_n(\theta)^6]} .
+$$
+The square of $R_n$ is a cosine polynomial of degree $n-1$, so $w_n$ is a polynomial in $u$ of degree at most $3(n-1)$. Its conditional mean is one for every tuple. The denominator is at least $c n^4$ by integrating over $0\le\theta\le1/n$. On this interval $|R_n|\ge c n$ and the density is at least $c\theta$. Using $|R_n|\le\min(n,C/\theta)$ and splitting at $1/n$ gives $\mathbb E[uR_n(\theta)^6]\le C n^2$. Hence $\mathbb E[w_n(u)\sqrt u]\le C/n$ by Cauchy–Schwarz, uniformly in the tuple.
+
+### Polynomial approximation of the unsigned decoder
+
+Extend a centered $1$-Lipschitz Gram test $F$ to all matrices and clip it to $[-2,2]$. Define $H(Y,t)=F(Y^{\mathsf T}Y+(\sqrt{t_i t_j})_{ij})$ on the product cube with $|Y_{ai}|\le1$ and $0\le t_i\le1$. Substituting $Y_{ai}=\cos\alpha_{ai}$ and $t_i=(1+\cos\beta_i)/2$ makes $H$ even and periodic in every angle, with a Lipschitz constant depending only on $m$. Indeed $\sqrt{t_i}=|\cos(\beta_i/2)|$. Convolve in each angular coordinate with a normalized Jackson kernel. This gives a polynomial $P_n(Y,t)$ within $C_m/n$ of $H$, with Chebyshev degree at most $2(n-1)$ in each angular variable. The coefficients in the product basis of $T_j(Y_{ai})$ and $T_j(2t_i-1)$ are bounded by $2^{3m}\|H\|_\infty$.
+
+A Jackson kernel is a normalized multiple of $R_n(\theta)^4$ on $[-\pi,\pi]$. Its trigonometric degree is $2(n-1)$. Its normalization integral is at least $cn^3$, while its unnormalized first absolute angular moment is at most $Cn^2$, by splitting the integral at $1/n$ as above. Convolution therefore changes the angular Lipschitz function by at most $C_m/n$. Evenness eliminates sine terms, and the cosine coefficients are bounded using the uniform norm of the function and the nonnegative normalized kernel.
+
+In the orthogonal-plane reports, set $t_i=1-\|p_i\|^2$ and use the polynomial
+$$
+Q_n(Y)=w_n(\|p_1\|^2)P_n\bigl(Y,(1-\|p_i\|^2)_i\bigr).
+$$
+It has total degree at most $(8m+6)(n-1)$. Since the weight is nonnegative with conditional mean one, for the latent tuple matrix $N$ one has $\left|\mathbb E[Q_n(Y)\mid N]-F(G)\right|\le C_m/n$. This follows by adding the approximation error to the expected unsigned decoding error under the weight.
+
+For a polynomial $Q$, use the coefficient norm $\sum_\alpha 2^{|\alpha|}|[Y^\alpha]Q|$, which is submultiplicative. The Chebyshev inputs $Y_{ai}$, $1-2\|p_i\|^2$ each have norm at most $17$. The Chebyshev recurrence bounds the norm of the degree-$j$ composition by $35^j$. The cosine coefficients of the normalized cap polynomial are bounded by $2\|w_n\|_\infty=O(n^2)$, since $|R_n|\le n$. Together with the coefficient bound for $P_n$ and the polynomial number of terms, this gives $\|Q_n\|\le C_m A_m^{(8m+6)(n-1)}$ in the coefficient norm, for some $A_m>1$.
+
+The row-polar inversion bounds each degree-$k$ plane moment difference by $2^k\eta$. Thus the difference of the two expectations of $Q_n$ is bounded by $\eta\|Q_n\|$. For $1\le D\le K$, take $n=1+\lfloor D/(8m+6)\rfloor$ to obtain
+$$
+W_1(\mu,\nu)\le C_m(D^{-1}+A_m^D\eta).
+$$
+Optimizing $D$ proves the stated upper order.
+
+For the lower bound at any $0<\gamma<1$, let $g$ vary in $[\gamma,b_0]$, where $b_0=(1+\gamma)/2<1$. Take $n_1=e_3$, $n_2=(\sqrt{1-g^2},0,g)$, and all other vectors equal to $n_1$. The Gram maximum norm on this family is exactly scalar distance in $g$. With $L+2$ equally spaced points in the interval, take the positive and negative parts of the alternating binomial weights of order $L+1$, divided by $2^L$. They are two probability laws agreeing on scalar moments through degree $L$. Their $W_1$ distance is the spacing $(b_0-\gamma)/(L+1)$. Indeed the signed cumulative masses on the consecutive gaps are $2^{-L}(-1)^j\binom Lj$, and their absolute values sum to one.
+
+For one spherical axis every raw mixed moment on the two directions is a polynomial in $g$ with nonnegative coefficients and degree at most half the total monomial degree. This follows from spherical even-moment pairings, where each cross pairing contributes $g$ and each within-vector pairing contributes one. Odd total degree gives zero. The sum of the coefficients is at most one by evaluating at $g=1$. Independence of the two axes preserves the coefficient bound and degree bound for the product. Taking $L=\lfloor K/2\rfloor$ therefore gives identical moments up to degree $K$. At arbitrary degrees the terms of degree at most $L$ still cancel, and the rest contribute at most $2b_0^{L+1}$ to the moment difference. Taking $L$ of order $\log(1/\eta)$ supplies the noisy lower bound even for moments of all degrees. The two lower bounds together give the sharp order.
+
+If both laws satisfy the relaxed condition $g_{1j}\ge-\delta$ for $0\le\delta\le1$, then $z_i\ge-\delta-\sqrt u$. The unsigned decoding error increases to at most $2\delta+2\sqrt u$. Applying the same polynomial estimate to each law gives $W_1(\mu,\nu)\le4\delta+C_m(D^{-1}+A_m^D\eta)$.
