@@ -14,12 +14,21 @@ W_B(t)=\frac2\pi\int_0^\infty \sqrt{B^2+u^2}\,e^{-t\sqrt{B^2+u^2}}\,du
 $$
 这里 $\mathcal K_j(z)=\int_0^\infty e^{-z\cosh v}\cosh(jv)\,dv$ 是第二类修正贝塞尔函数。把两个 $H$ 函数之差的拉普拉斯表达式代入 $J_B$，得到上式。由零点附近的 $|\Delta K(t)|=O(t^2)$、全局的 $|\Delta K|\le2M$、权重在零点附近为 $O_B(t^{-2})$ 且在无穷远可积，可用 Fubini 定理换序。权重的零点界用 $\sqrt{B^2+u^2}\le B+u$ 与 $\sqrt{B^2+u^2}\ge u$，无穷远界则先在 $[1,\infty)$ 对 $t$ 积分。代入 $u=B\sinh v$ 得到贝塞尔表达式。
 
-对任意 $R>0$，权重尾积分满足
+当 $B,R>0$ 时，权重尾积分满足
 $$
 \int_R^\infty W_B(t)\,dt=\frac{2B}{\pi}\mathcal K_1(BR),\qquad
 \mathcal K_1(BR)\sim \sqrt{\frac{\pi}{2BR}}\,e^{-BR}\quad(R\to\infty).
 $$
-先对 $t$ 积分消去 $\sqrt{B^2+u^2}$，再代入 $u=B\sinh v$，得到 $\mathcal K_1$。对固定的 $j$，在 $\mathcal K_j(z)$ 的积分中代入 $v=w/\sqrt z$，提出 $e^{-z}$ 后，被积函数趋于 $e^{-w^2/2}$。当 $z\ge1$ 时，可用 $e^{-w^2/2+|j|w}$ 控制积分。故 $\mathcal K_j(z)\sim(\pi/(2z))^{1/2}e^{-z}$。
+权重的被积函数非负，由 Tonelli 定理可以先对 $t$ 积分。这一步消去 $\sqrt{B^2+u^2}$，再代入 $u=B\sinh v$ 即得 $\mathcal K_1$。尾积分的渐近等价式使用固定一阶的首项系数。
+
+::: {.theorem #thm-ou-native-fixed-bessel-leading title="修正贝塞尔积分的渐近首项系数" lean="D5/S3/Analytic/Bessel/FixedOrderAsymptotic.fixed_order_besselK_leading"}
+对每个固定实阶 $\nu$，积分 $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ 满足
+$$
+\lim_{z\to+\infty}\sqrt z\,e^z\mathcal K_\nu(z)=\sqrt{\pi/2}.
+$$
+:::
+
+作代换 $v=y/\sqrt z$ 后，重标度的积分核趋于 $e^{-y^2/2}$。当 $z\ge1$、$y>0$ 时，由 $\cosh v\ge1+v^2/2$ 与 $|\nu|y\le y^2/4+\nu^2$ 得到可积控制函数 $e^{\nu^2-y^2/4}$。应用控制收敛即得半直线高斯积分。 [DLMF §10.40(i)，式 10.40.2](https://dlmf.nist.gov/10.40.E2)
 
 若两个核在 $|t|\le R$ 上一致，且 $\|\Delta K\|_\infty\le D$，则
 $$
@@ -49,7 +58,7 @@ $$
        \int_{\mathbb R} e^{-By}\phi(y)\,dy .
 \end{aligned}
 $$
-第二式在有界的平移区间上一致应用 $\mathcal K_0$ 和 $\mathcal K_2$ 的大参数渐近式。这两个邻近的正谱分布共享有限观测。确定实际算术分布用到完整素数显式公式。
+对第二个渐近等价式，取 $t=R+1+y$。固定 $B>0$，当 $|y|\le1/2$ 且 $R\to\infty$ 时，所有参数 $Bt$ 最终都超过任意固定阈值。因此，归一化后的 $\mathcal K_0(Bt)$ 和 $\mathcal K_2(Bt)$ 关于 $y$ 一致趋于共同极限。同时，$\sqrt{R/t}$ 关于 $y$ 一致趋于一，得到式中以 $R$ 为分母的前因子。两个邻近的正谱分布共享有限观测。确定实际算术分布用到完整素数显式公式。
 
 允许一致距离变化时，乘在 $D$ 前的两个常数也都是最优的。改用支撑在 $|t|>R$、最大值为一并在该区域逐点趋于一的光滑偶截断函数。对每个截断函数沿用傅里叶反演和原子置换，并为每对核选取足够小的正系数。将系数差除以一致距离，由正时差权重上的控制收敛得出两个常数都能在极限达到。
 
