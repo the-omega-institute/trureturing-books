@@ -98,7 +98,7 @@ Lean 的短窗计数给出统一常数 $K$，使充分大的 $G$ 下 $(G,G+K\log
 
 对每个三点组取质量 $m_h/n_h$，壳层负矩成本取 $h^{-2}$，权重取固有时变换的雅可比绝对值。充分小的 $\epsilon$ 下，各壳层总质量至多为 $k\epsilon^{13/24}<1$。每个小区间的闭包都在 $a$ 上方，因此雅可比绝对值在小区间上可积。有限三点定理构造两个支撑在指定载体上的概率律。两者的总负矩至多为 $(b_*-a)^{-2}+k$。各小区间的存活曲线差至多为 $m_hh/(an_h^2)\le\epsilon$。在壳层内，雅可比绝对值至少为某个正的常数乘 $h^{-3/2}$。该定理给出的每层加权面积下界至少为常数乘 $m_hh^{-1/2}/n_h$，进而至少为正的常数乘 $\sqrt{k\epsilon/J}$。沿各壳层求和即得临界速率。实际点的选择及渐近估计是有限 Lean 下界的书面应用。 [有限三点定理](lean:D5/S3/Analytic/Interpolation/SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples)
 
-若要求每个允许点都有正质量，让两条概率律都按同一个固定小比例混入参照律。参照律在第 $j$ 个相异扇区时间 $w_j$ 的质量正比于 $2^{-j}(w_j-a)^p$，故负矩有限。混合前选取留有统一预算余量的 $k$。存活曲线差和一维 Wasserstein 距离均乘以未混入部分的比例。若进一步要求权重与原修正谱权重之比有统一正下界，则 $p>1/2$ 时有限负矩的可行类为空。因为 $[G,2G]$ 内每个零点权重至少为常数乘 $G^{-2}$，按重数计零点数与 $G\log G$ 同阶，且各点的负矩被积函数与 $G^{2p}$ 同阶。
+若要求每个允许点都有正质量，让两条概率律都按同一个固定小比例混入参照律。参照律在第 $j$ 个相异扇区时间 $w_j$ 的质量正比于 $2^{-j}(w_j-a)^p$，故负矩有限。混合前选取留有统一预算余量的 $k$。存活曲线差和一维 Wasserstein 距离均乘以未混入部分的比例。若进一步要求权重与原修正谱权重之比有统一正下界，则 $p\ge 1/2$ 时逆矩发散，见[下节的二进带估计](#ou-rh-relative-sector-time-recovery)。
 
 ### 实际零点支撑上的扇区时间恢复 {#ou-rh-actual-sector-time-recovery}
 
@@ -115,6 +115,18 @@ $$
 将 $(G,2G]$ 划为宽 $1/L$ 的小格，令 $n_i$ 计各格内零点。配对上界给出 $\sum_i n_i^2=O(GL)$，而总计数为 $\Theta(GL)$。由 Cauchy–Schwarz，有 $\Omega(GL)$ 个非空格。保留较多的一组奇数格或偶数格，并从每个保留格取一点，得到间隔至少为 $1/L$ 的点。每 $K$ 格并为一组，其中 $K$ 是充分大的固定整数。若组内没有两段间隔均至少为总跨度四分之一的三点组，则所有点都在该组极端点附近的两个四分之一子区间内。迭代这个分割并用最小间隔，组内至多有 $4\sqrt K$ 点。故至少有 $\Omega(GL)$ 组各含一个满足间隔条件的三点组。
 
 在 $[G,2G]$ 内，$|w'|$ 与 $G^{-3}$ 同阶，且单组内 $|w'|$ 的最大值与最小值之比一致趋于一。三点组映到扇区时间后，跨度 $d_i$ 与 $G^{-3}/L$ 同阶，两段间隔均至少为 $d_i/8$。各组的半开区间互不相交。令每组获得相同质量，应用有限三点定理，取矩函数为零、面积权重为一。存活误差至多为常数乘 $G^{-4}L^{-2}$，上尾积分至少为常数乘 $G^{-3}/L$。将前一量取为 $\epsilon$ 得匹配下界。实际点选择和渐近估计是书面推导。混入同一条在每个允许点上都有正质量的概率律，即可让两条构造拥有全部允许点的正质量，并按同一比例缩放两种误差。 [有限三点定理](lean:D5/S3/Analytic/Interpolation/SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples)
+
+### 固定谱权重比例下的扇区时间恢复 {#ou-rh-relative-sector-time-recovery}
+
+固定 $B,\beta>0$，令 $a=\beta/B$，$w(\gamma)=a\sqrt{1+B^2/\gamma^2}$。令 $Q_0$ 为归一化后的修正谱在扇区时间上的像。每个正纵坐标的每次出现分到质量 $2/[M(\gamma^2+1/4)]$，重合纵坐标的质量合并。固定 $0<q_-<1<q_+$，允许概率律在 $q_-Q_0\le Q_j\le q_+Q_0$ 内变化。当存活曲线的一致误差至多为 $\epsilon$ 时，普通扇区时间 Wasserstein 距离 $W_1$ 的上确界在 $\epsilon\downarrow0$ 时为 $\epsilon^{4/5}(\log(1/\epsilon))^{4/5}$ 阶。
+
+取 $c=w(G)$。参考律在 $c$ 及以下的质量为 $O(\log G/G)$。从 $2^jG$ 开始的二进纵坐标带内，每个零点出现的质量为 $O((2^jG)^{-2})$，计数为 $O(2^jG\log(2^jG))$。对各带求和，并计入存在于阈值上的原子，即得这一估计。由权重比例上界和 $1/x\le1/a$，两条逆加权测度在 $c$ 及以下的总和质量 $H$ 为 $O(\log G/G)$。两测度的一阶矩均为一。在 $a$ 处，存活曲线误差将其总质量差的绝对值控制在 $\epsilon/a$。对 $t\in[a,c]$，从总质量减去 $t$ 及以下的质量，得逆加权上尾差至多为 $\epsilon/a+H$。因此局部能量不等式中的两项边界读数合计至多为 $2\epsilon/a+2H$，两项局部质量读数合计至多为 $H$。由 Cauchy–Schwarz 和普通上尾分解，切点以下的贡献至多为 $(c-a)\epsilon+c\sqrt{(c-a)\epsilon(2\epsilon/a+3H)}$。 [总质量差界](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.centered_mass_bound) · [局部能量](lean:D5/S3/Analytic/Interpolation/ProperTimeMomentStability.local_energy_le)
+
+切点以上沿用前节的间隙估计。普通上尾面积至多为 $2Nb\epsilon$，其中间隙数 $N=O(G\log G)$。由于 $c-a=O(G^{-2})$，取 $G$ 为 $\epsilon^{-1/5}(\log(1/\epsilon))^{-1/5}$ 的固定倍数，使切点以下的 $O(\sqrt\epsilon G^{-3/2}\sqrt{\log G})$ 与切点以上的 $O(\epsilon G\log G)$ 同阶。
+
+下界沿用前节从 Montgomery 近对计数选出三点组的构造。它在 $(G,2G]$ 的互不相交分组中选取互异纵坐标。冻结定理 $\texttt{riemannHypothesis}$ 将计数涉及的临界带零点放在临界线上，因此这些零点的纵坐标都属于所用载体。三点组数为 $\Theta(G\log G)$，跨度 $d_i\asymp G^{-3}/\log G$，两段间隔均至少为 $d_i/8$。固定 $0<\eta<\min(1-q_-,q_+-1)$，每组以固定的 $k>0$ 取质量 $m_i=kG^{-2}$。每个被选中的 $Q_0$ 原子质量至少为 $c_0G^{-2}$，其中 $c_0>0$ 为固定常数。由于两端的系数是概率，叠加的端点与内部点的测度 $P+N$ 在任一所选原子的质量至多为 $m_i$。所以 $k\le\eta c_0$ 即可保证 $P+N\le\eta Q_0$。相对三点定理中的积分权重及其下界皆取一。该定理在共同剩余测度 $Q_0-(P+N)$ 上分别加 $2P$ 与 $2N$。两条律的存活曲线误差为 $O(G^{-5}/\log G)$，普通上尾面积至少为 $\sum_i m_i d_i\asymp G^{-4}$ 乘一个正的常数。令存活误差上界等于 $\epsilon$，即得匹配的量级。 [相对三点定理](lean:D5/S3/Analytic/Interpolation/RelativeTripleRecovery.exists_relative_recovery_pair_of_separated_triples)
+
+有限扰动由 Lean 核验。原子选取、上界和渐近优化是书面推导。对满足权重下界的每条律，当 $p\ge 1/2$ 时，逆矩 $\mathbb E[(W-a)^{-p}]$ 发散。在二进纵坐标带 $(G,2G]$ 中，每次出现的质量至少为 $G^{-2}$ 的常数倍，被积函数为 $G^{2p}$ 阶，零点出现次数为 $\Theta(G\log G)$。该带本身的贡献为 $\Omega(G^{2p-1}\log G)$。
 
 ### 每次用一个时间戳估计坐标曲率
 
