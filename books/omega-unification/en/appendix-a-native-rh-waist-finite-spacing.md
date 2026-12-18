@@ -668,6 +668,53 @@ A zero remainder requires no extra pieces. Summing lengths over the widths gives
 
 Divisibility alone can fail. Take $t\equiv2\pmod4$, $P=6t$, $m=3t$, and $q_j=1/3$ for $1\le j\le m$. Then $L=6$ divides $P$. Half-counts are symmetric under replacing $j$ by $P-j$, so every nonzero shift would have half-count $t$. If the word has $w$ ones, summing one-to-zero comparisons over the nonzero shifts gives $w(P-w)=(P-1)t$, or $(w-3t)^2=t(3t+1)$. The right-hand side is two modulo four, which is impossible for a square.
 
+#### Spectral obstructions and sparse cyclic periods {#sec-waist-finite-spacing-sparse-periods}
+
+**ARGUED.** Full cyclic lag data constrain Fourier norms and give square and Eisenstein norm tests at orders two and three. Sparse half-counts admit an exact criterion in terms of short binary patterns. Let $x_i\in\{0,1\}$ be indexed modulo an integer $P\ge2$. Write $w=\sum_i x_i$ and $A_x(j)=\sum_i x_i x_{i+j}$. The half-mismatch count is $M_j=w-A_x(j)$. Fix nonnegative integers $N_k$ and prescribe $M_j=\sum_{k=1}^{K}N_k\min(j,k)$ for $0\le j\le m$, with $1\le K\le m$.
+
+**Full cyclic lag data.** Assume $m\ge n=\lfloor P/2\rfloor$. Define the grouped coefficients $H_r=\sum_{\min(k,n)=r}N_k$ for $1\le r\le n$. For a nontrivial $P$th root of unity $z$, an exact realization satisfies
+
+$$
+\left|\sum_i x_i z^i\right|^2
+  =\sum_{r=1}^n H_r\left|\sum_{h=0}^{r-1}z^h\right|^2 .
+$$
+
+Indeed $M_{P-j}=M_j$ by autocorrelation symmetry, so the prescribed values through $n$ determine one full period. A consecutive block of $r\le n$ ones has cyclic autocorrelation $r-\min(r,j,P-j)$ for $0\le j<P$. It follows that $A_x(j)$ differs from the sum of the block autocorrelations weighted by $H_r$ by the constant $w-\sum_r rH_r$. This constant vanishes under the Fourier transform at $z\ne1$, and expansion of the product gives the displayed identity. Summing the half-counts over the whole cycle separately gives $w(P-w)=\sum_r H_r r(P-r)$.
+
+At $z=-1$ for even $P$, every odd block width contributes one and every even width contributes zero. Thus $\sum_{r\ \mathrm{odd}}H_r$ must equal the square of the difference between the numbers of ones at even and odd positions. When $3\mid P$, let $a,b,c$ count the ones in the three residue classes modulo three. At a primitive cube root, each block width indivisible by three contributes one and each width divisible by three contributes zero. The resulting necessary identity is $\sum_{3\nmid r}H_r=(a-c)^2-(a-c)(b-c)+(b-c)^2$.
+
+For even $g\ge2$, take $p=4g^2+4g-1$, $P=gp$, $m=P/2$, and prescribe $M_j=t=2g^2$ for $1\le j\le m$. Then $q_j=2t/P$, the reduced denominator of $q_j/2=2g/p$ is $L=p$, and $1-2q_m=(4g^2-4g-1)/p>0$. The quotient $P/L=g$ is unbounded. The weight equation $w(P-w)=t(P-1)$ has the integer roots $g(2g+1)$ and $P-g(2g+1)$. The alternating Fourier coefficient forces the nonsquare $2g^2$ to be an integer square, excluding this period.
+
+**Sparse half-counts.** Put $T=M_m=\sum_{k=1}^{K}kN_k$. Suppose $T\ge3$, $P>m$, $m\ge6T$, $m\ge2K-2$, and $\min(2m,P-1)>T(T+1)$. The prescribed half-counts have a realization if and only if a multiset of binary patterns satisfies the following conditions.
+
+- Each pattern has a one at each end and inclusive span $s\le K$.
+- Their total number of ones is $T$. For each $1\le j<K$, the sum of their internal forward one-to-one counts at lag $j$ equals $T-M_j$.
+- The sum of $s+m$ over the patterns is at most $P$.
+
+To prove necessity, complement the bits if needed so $w\le P/2$. This preserves all $M_j$ because the two mismatch directions have equal counts at every cyclic lag. Write $c=w-T\ge0$. The length-$m$ moving weights $U_i=\sum_{h=0}^{m-1}x_{i+h}$ have increments $x_{i+m}-x_i$. They have $T$ unit rises and $T$ unit falls. Their range is at most $T$, so each weight is at most $m/2+T$ since their mean is $mw/P\le m/2$. Count overlaps by summing over all starts at a one. This gives
+
+$$
+(m-1)c\le\sum_{j=1}^{m-1}A_x(j)=\sum_i x_i(U_i-1)
+    \le w(m/2+T-1).
+$$
+
+Hence $w\le (m-1)T/(m/2-T)<3T$. If $c\ge1$, then $(c-1)(c-T(T-1))\le0$ since $c<2T$ and $T\ge3$. Expanding gives $w(w-1)\le cT(T+1)$. Every distinct residue in $\{\pm1,\ldots,\pm m\}$ has overlap at least $c$, by symmetry and $M_j\le T$. There are $\min(2m,P-1)$ such residues. Their total overlap cannot exceed $w(w-1)$, contradicting the strict hypothesis. Thus $w=T$.
+
+There are no pairs of ones at lags $K,\ldots,m$, so consecutive ones on the cycle have forward gaps below $K$ or above $m$. A succession of gaps below $K$ cannot first reach distance $K$, since its first such distance would lie in $[K,2K-2]\subseteq[K,m]$. At least one gap exceeds $m$ because the full cycle has length $P>m$. Cutting at every long gap gives the claimed short patterns, with at least $m$ zeros between them. For $K=1$, each one already has a long gap on either side. Conversely, concatenate the patterns with $m$ zeros after each and place all surplus zeros in one gap. The internal counts give $A_x(j)=T-M_j$ for $j<K$. A pair of ones crossing any separating zero run, including the wrap around the word, requires a lag of at least $m+1$. Thus $A_x(j)=0$ for $K\le j\le m$. This proves the criterion at exact capacity as well.
+
+For $K=3$, the four patterns $1,11,111,101$ contribute $(1,0,0),(0,1,0),(0,0,1),(3,-2,1)$ in the $(N_1,N_2,N_3)$ coordinates. This follows by converting their weights and their two internal positive-lag overlaps. If $d$ is the number of $101$ patterns, the other multiplicities are $N_1-3d,N_2+2d,N_3-d$, so $0\le d\le\min(N_3,\lfloor N_1/3\rfloor)$. The spans sum to $T+d$ and the pattern count to $N_1+N_2+N_3-d$. The exact capacity condition within the stated regime is therefore
+
+$$
+P\ge T+m(N_1+N_2+N_3)
+      -(m-1)\min(N_3,\lfloor N_1/3\rfloor).
+$$
+
+For example, take $m=36$ and $(N_1,N_2,N_3)=(3,0,1)$. The minimum in this regime is $115$. The patterns $101,11,11$ separated by $36$ zeros each attain it. The three isolated ones and one consecutive triple would require $150$ ticks.
+
+The strict overlap hypothesis can matter. The set $\{0,1,3,12,20,34,38,81,88,94,104,109\}$ in $\mathbb Z/133\mathbb Z$ has one ordered difference of each nonzero residue. For the 66 pairs $a<b$ in the set, the values $\min(b-a,133-b+a)$ are the integers $1$ through $66$, each once. Its word has flat half-count $11$ through $m=66$, but its weight is $12$ and the singleton capacity would be $737$. Here $\min(2m,P-1)=132=T(T+1)$, at equality in the counting hypothesis.
+
+For the fixed reversible edge above, apply these tests to $M_j=Pq_j/2$. Each realizing word replays with lag deficit $Dq_j$ and zero positive gain under uniform phase. The sparse criterion therefore also decides feasibility at a prescribed clock period in this fixed-edge class.
+
 #### A lower bound for any attaining integer trajectory
 
 Let $J$ count the nonconstant gates in one period. At each such gate the deficit is at least $1/N$, since the unnormalized dot product is an integer strictly less than $N$. The one-gate formula at exact attainment gives $J/(NT)\le (u(\ell)+d_\ell)/\ell=O_H(\log(1/\ell))$. The period satisfies $T>H$ for sufficiently small $\ell$ by the preceding duration bound. Within $(0,T)$ the phase-averaged deficit $F$ is affine between the ordered nonzero differences of gate times modulo $T$. On each interval between such differences the pairs of states are fixed in each overlap piece, whose length has integer slope since its endpoints are fixed gate times or gate times shifted by the lag. Thus the slopes of $F$ lie in $a\mathbb Z$ with $a=1/(NT)$, and there are at most $J(J-1)$ breakpoints.
