@@ -14,12 +14,16 @@ W_B(t)=\frac2\pi\int_0^\infty \sqrt{B^2+u^2}\,e^{-t\sqrt{B^2+u^2}}\,du
 $$
 Here $\mathcal K_j(z)=\int_0^\infty e^{-z\cosh v}\cosh(jv)\,dv$ is the modified Bessel function of the second kind. The formula for $\Delta J_B$ follows by substituting the Laplace formula for the difference of the two $H$ functions. Fubini applies because $|\Delta K(t)|=O(t^2)$ near zero, $|\Delta K|\le2M$, and the weight is $O_B(t^{-2})$ near zero and integrable at infinity. For the latter two bounds use $\sqrt{B^2+u^2}\le B+u$ and $\sqrt{B^2+u^2}\ge u$, and integrate the weight on $[1,\infty)$ first. Substitution $u=B\sinh v$ gives the Bessel formula.
 
-For $B,R>0$ the tail is exactly
+::: {.theorem #thm-ou-native-synchronization-weight-tail title="Exact tail of the synchronization weight" lean="D5/S3/Analytic/Bessel/SynchronizationWeightTail.synchronizationWeight_tail"}
+For every $B>0$ and $R>0$, the weight $W_B$ defined by the speed integral above is integrable on $(R,\infty)$ and satisfies
 $$
-\int_R^\infty W_B(t)\,dt=\frac{2B}{\pi}\mathcal K_1(BR),\qquad
-\mathcal K_1(BR)\sim \sqrt{\frac{\pi}{2BR}}\,e^{-BR}\quad(R\to\infty).
+\int_R^\infty W_B(t)\,dt=\frac{2B}{\pi}\mathcal K_1(BR).
 $$
-Tonelli's theorem allows integration in $t$ first because the weight integrand is nonnegative. That integration cancels $\sqrt{B^2+u^2}$, and $u=B\sinh v$ gives $\mathcal K_1$. The tail equivalent uses the fixed-order leading coefficient at order one.
+:::
+
+Integrating the speed-lag kernel in $t$ cancels $\sqrt{B^2+u^2}$. The remaining exponential is bounded by $e^{-Ru}$ for $u>0$, which proves joint integrability and justifies changing the order. The substitution $u=B\sinh v$ then gives $\mathcal K_1$. The identity applies to the weight for any positive speed cap. Applying it to $\Delta J_B$ uses the common-subtraction formula above.
+
+For fixed $B>0$, the fixed-order limit at order one gives $\mathcal K_1(BR)\sim\sqrt{\pi/(2BR)}\,e^{-BR}$ as $R\to\infty$.
 
 ::: {.theorem #thm-ou-native-fixed-bessel-leading title="Leading coefficient of the modified Bessel integral" lean="D5/S3/Analytic/Bessel/FixedOrderAsymptotic.fixed_order_besselK_leading"}
 For every fixed real order $\nu$, the integral $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ satisfies

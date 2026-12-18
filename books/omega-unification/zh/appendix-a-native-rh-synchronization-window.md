@@ -14,12 +14,16 @@ W_B(t)=\frac2\pi\int_0^\infty \sqrt{B^2+u^2}\,e^{-t\sqrt{B^2+u^2}}\,du
 $$
 这里 $\mathcal K_j(z)=\int_0^\infty e^{-z\cosh v}\cosh(jv)\,dv$ 是第二类修正贝塞尔函数。把两个 $H$ 函数之差的拉普拉斯表达式代入 $J_B$，得到上式。由零点附近的 $|\Delta K(t)|=O(t^2)$、全局的 $|\Delta K|\le2M$、权重在零点附近为 $O_B(t^{-2})$ 且在无穷远可积，可用 Fubini 定理换序。权重的零点界用 $\sqrt{B^2+u^2}\le B+u$ 与 $\sqrt{B^2+u^2}\ge u$，无穷远界则先在 $[1,\infty)$ 对 $t$ 积分。代入 $u=B\sinh v$ 得到贝塞尔表达式。
 
-当 $B,R>0$ 时，权重尾积分满足
+::: {.theorem #thm-ou-native-synchronization-weight-tail title="同步权重的精确尾积分" lean="D5/S3/Analytic/Bessel/SynchronizationWeightTail.synchronizationWeight_tail"}
+对任意 $B>0$ 和 $R>0$，由上文速度积分定义的权重 $W_B$ 在 $(R,\infty)$ 上可积，且
 $$
-\int_R^\infty W_B(t)\,dt=\frac{2B}{\pi}\mathcal K_1(BR),\qquad
-\mathcal K_1(BR)\sim \sqrt{\frac{\pi}{2BR}}\,e^{-BR}\quad(R\to\infty).
+\int_R^\infty W_B(t)\,dt=\frac{2B}{\pi}\mathcal K_1(BR).
 $$
-权重的被积函数非负，由 Tonelli 定理可以先对 $t$ 积分。这一步消去 $\sqrt{B^2+u^2}$，再代入 $u=B\sinh v$ 即得 $\mathcal K_1$。尾积分的渐近等价式使用固定一阶的首项系数。
+:::
+
+先对速度与时差的积分核作 $t$ 积分，消去 $\sqrt{B^2+u^2}$。在 $u>0$ 上，剩下的指数函数以 $e^{-Ru}$ 为上界，从而得到联合可积性并可换序。再作代换 $u=B\sinh v$ 即得 $\mathcal K_1$。该恒等式适用于任意正速度上界下的权重。将它用于 $\Delta J_B$ 时，用到上文采用共同减项的差值公式。
+
+固定 $B>0$ 时，将固定阶极限应用于一阶可得 $R\to\infty$ 时的渐近式 $\mathcal K_1(BR)\sim\sqrt{\pi/(2BR)}\,e^{-BR}$。
 
 ::: {.theorem #thm-ou-native-fixed-bessel-leading title="修正贝塞尔积分的渐近首项系数" lean="D5/S3/Analytic/Bessel/FixedOrderAsymptotic.fixed_order_besselK_leading"}
 对每个固定实阶 $\nu$，积分 $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ 满足
