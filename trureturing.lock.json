@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dcd2267cca5730fd01fdff4feda9b224eedb89fd",
-  "pinned_at": "2026-12-18T11:58:02Z",
+  "commit": "1ad56ed2a960014fe3514cfdcf0bb570d03e7ee7",
+  "pinned_at": "2026-12-18T12:55:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2408,6 +2408,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Interpolation/ProperTimeMomentStability.centered_mass_bound": {
+      "module": "D5/S3/Analytic/Interpolation/ProperTimeMomentStability",
+      "name": "D5.S3.Analytic.Interpolation.ProperTimeMomentStability.centered_mass_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:5382464ad4333231a3fad7893f8c942d071408fdcdfd0e2db59f0dfa7b51564f",
+      "line": 537,
+      "signature": "theorem centered_mass_bound {a b ε : ℝ} (ha : 0 < a) (μ ν : Measure (Icc a b)) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hMean : (∫ x, (x.1 : ℝ) ∂μ) = ∫ x, (x.1 : ℝ) ∂ν) (hObs : |stopLoss μ a - stopLoss ν a| ≤ ε) : |μ.real univ - ν.real univ| ≤ ε / a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/ProperTimeMomentStability.local_energy_le": {
+      "module": "D5/S3/Analytic/Interpolation/ProperTimeMomentStability",
+      "name": "D5.S3.Analytic.Interpolation.ProperTimeMomentStability.local_energy_le",
+      "kind": "theorem",
+      "statement_id": "sha256:5382464ad4333231a3fad7893f8c942d071408fdcdfd0e2db59f0dfa7b51564f",
+      "line": 460,
+      "signature": "theorem local_energy_le {a b l r ε : ℝ} (hlr : l ≤ r) (μ ν : Measure (Icc a b)) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hObs : ∀ t ∈ Icc l r, |stopLoss μ t - stopLoss ν t| ≤ ε) : (∫ t in Icc l r, (tail μ t - tail ν t) ^ 2) ≤ ε * (|tail μ l - tail ν l| + |tail μ r - tail ν r| + μ.real (Subtype.val ⁻¹' Ioc l r) + ν.real (Subtype.val ⁻¹' Ioc l r))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Interpolation/ProperTimeMomentStability.proper_time_tail_distance_le": {
       "module": "D5/S3/Analytic/Interpolation/ProperTimeMomentStability",
       "name": "D5.S3.Analytic.Interpolation.ProperTimeMomentStability.proper_time_tail_distance_le",
@@ -2415,6 +2441,19 @@
       "statement_id": "sha256:5382464ad4333231a3fad7893f8c942d071408fdcdfd0e2db59f0dfa7b51564f",
       "line": 924,
       "signature": "theorem proper_time_tail_distance_le {a b β M p : ℝ} (ha : 0 < a) (hab : a < b) (hβ : 0 ≤ β) (hM : 0 ≤ M) (hp : 1 / 2 < p) (hp₂ : p < 2) : ∃ C : ℝ, 0 ≤ C ∧ ∀ ε, 0 ≤ ε → ∀ (Q₁ Q₂ : Measure (Icc a b)) [IsProbabilityMeasure Q₁] [IsProbabilityMeasure Q₂], (∀ t ∈ Icc a b, |survival Q₁ t - survival Q₂ t| ≤ ε) → (∀ᵐ w ∂Q₁, a < w.1) → (∀ᵐ w ∂Q₂, a < w.1) → Integrable (fun w => (w.1 - a) ^ (-p)) Q₁ → Integrable (fun w => (w.1 - a) ^ (-p)) Q₂ → (∫ w, (w.1 - a) ^ (-p) ∂Q₁) ≤ M → (∫ w, (w.1 - a) ^ (-p) ∂Q₂) ≤ M → IntegrableOn (properTimeTailDistanceDensity β Q₁ Q₂) (Ioc 0 (b - a)) ∧ (∫ x in Ioc 0 (b - a),",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/RelativeTripleRecovery.exists_relative_recovery_pair_of_separated_triples": {
+      "module": "D5/S3/Analytic/Interpolation/RelativeTripleRecovery",
+      "name": "D5.S3.Analytic.Interpolation.RelativeTripleRecovery.exists_relative_recovery_pair_of_separated_triples",
+      "kind": "theorem",
+      "statement_id": "sha256:5dd6cefd2ab589e94b0735c5aa276af38f5d3994886e1b00d9bd15b649f443e4",
+      "line": 106,
+      "signature": "theorem exists_relative_recovery_pair_of_separated_triples {I : Type*} {a b ε : ℝ} (ha : 0 < a) (he : 0 ≤ ε) (Q : Measure (Icc a b)) [IsProbabilityMeasure Q] {η : ℝ≥0∞} (hη : η ≤ 1) (cells : Finset I) (mass width : I → ℝ) (u v w : I → Icc a b) (hm : ∀ i ∈ cells, 0 ≤ mass i) (hwidth : ∀ i ∈ cells, 0 < width i ∧ width i / 8 ≤ (v i).1 - (u i).1 ∧ width i / 8 ≤ (w i).1 - (v i).1 ∧ (w i).1 - (u i).1 ≤ width i) (hsep : (cells : Set I).PairwiseDisjoint (fun i => Ico (u i).1 (w i).1)) (hpeak : ∀ i ∈ cells, 2 * (mass i * (((w i).1 - (v i).1) * ((v i).1 - (u i).1) / ((w i).1 - (u i).1) / (v i).1)) ≤ ε) ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2438,7 +2477,7 @@
       "module": "D5/S3/Analytic/Interpolation/SeparatedTripleRecovery",
       "name": "D5.S3.Analytic.Interpolation.SeparatedTripleRecovery.exists_recovery_pair_of_separated_triples",
       "kind": "theorem",
-      "statement_id": "sha256:816561d3ad8ae91c8f6e76fd5e005f5691bb8346da5ef37bdd0e48c33f97a286",
+      "statement_id": "sha256:853e3aa56487fb74d73c84f2d9885f08d55bdc65bb7ae0f45fdfaadeb7254871",
       "line": 676,
       "signature": "theorem exists_recovery_pair_of_separated_triples {I : Type*} {a b ε M : ℝ} (ha : 0 < a) (he : 0 ≤ ε) (cells : Finset I) (mass width : I → ℝ) (u v w : I → Icc a b) (base : Icc a b) {A : Set (Icc a b)} (hbase : base ∈ A) (hA : ∀ i ∈ cells, u i ∈ A ∧ v i ∈ A ∧ w i ∈ A) (hm : ∀ i ∈ cells, 0 ≤ mass i) (hmass : (∑ i ∈ cells, mass i) ≤ 1) (hwidth : ∀ i ∈ cells, 0 < width i ∧ width i / 8 ≤ (v i).1 - (u i).1 ∧ width i / 8 ≤ (w i).1 - (v i).1 ∧ (w i).1 - (u i).1 ≤ width i) (hsep : (cells : Set I).PairwiseDisjoint (fun i => Ico (u i).1 (w i).1)) (hpeak : ∀ i ∈ cells, mass i * (width i / a) ≤ ε) (moment ",
       "axioms": [
