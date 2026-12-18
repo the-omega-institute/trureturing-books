@@ -8097,6 +8097,97 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.real_l3_attainment": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation",
+      "name": "SimpleGraph.CubicAndQuarticSchattenExactSeparation.real_l3_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:4f940453b0d5e70b919ad2736a2c26f4e63dda061c01d6eca37482e2472b18ac",
+      "line": 32,
+      "signature": "theorem real_l3_attainment {k : ℕ} (hk : 2 ≤ k) : ∃ X : Fin k → CoordinateSpace 3 (k * (k - 1)), (∀ i, ‖X i‖ ^ 3 = 2 * ((k : ℝ) - 1)) ∧ (∀ i j, i ≠ j → ‖X i - X j‖ ^ 3 = 4 * ((k : ℝ) + 2)) ∧ (∀ t, ∑ i, X i t * |X i t| = 0) ∧ ∀ z, ((k : ℝ) - 1) / (2 * ((k : ℝ) + 2)) * finiteDiameter (fun x y => ‖x - y‖ ^ 3) X ≤ finiteRadius (fun x y => ‖x - y‖ ^ 3) X z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.real_l3_upper": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation",
+      "name": "SimpleGraph.CubicAndQuarticSchattenExactSeparation.real_l3_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:4f940453b0d5e70b919ad2736a2c26f4e63dda061c01d6eca37482e2472b18ac",
+      "line": 25,
+      "signature": "theorem real_l3_upper {k d : ℕ} (hk : 2 ≤ k) (X : Fin k → CoordinateSpace 3 d) : ∃ z : CoordinateSpace 3 d, ∀ i, ‖X i - z‖ ^ 3 ≤ ((k : ℝ) - 1) / (2 * ((k : ℝ) + 2)) * finiteDiameter (fun x y => ‖x - y‖ ^ 3) X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.real_l4_five_point_attainment": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation",
+      "name": "SimpleGraph.CubicAndQuarticSchattenExactSeparation.real_l4_five_point_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:4f940453b0d5e70b919ad2736a2c26f4e63dda061c01d6eca37482e2472b18ac",
+      "line": 49,
+      "signature": "theorem real_l4_five_point_attainment : ∃ X : Fin 5 → CoordinateSpace 4 20, (∀ i, ‖X i‖ ^ 4 = 8) ∧ (∀ i j, i ≠ j → ‖X i - X j‖ ^ 4 = 44) ∧ (∀ t, ∑ i, (X i t) ^ 3 = 0) ∧ ∀ z, (2 / 11 : ℝ) * finiteDiameter (fun x y => ‖x - y‖ ^ 4) X ≤ finiteRadius (fun x y => ‖x - y‖ ^ 4) X z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.real_l4_five_point_upper": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation",
+      "name": "SimpleGraph.CubicAndQuarticSchattenExactSeparation.real_l4_five_point_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:4f940453b0d5e70b919ad2736a2c26f4e63dda061c01d6eca37482e2472b18ac",
+      "line": 43,
+      "signature": "theorem real_l4_five_point_upper {d : ℕ} (X : Fin 5 → CoordinateSpace 4 d) : ∃ z : CoordinateSpace 4 d, ∀ i, ‖X i - z‖ ^ 4 ≤ (2 / 11 : ℝ) * finiteDiameter (fun x y => ‖x - y‖ ^ 4) X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.real_l6_four_point_upper": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation",
+      "name": "SimpleGraph.CubicAndQuarticSchattenExactSeparation.real_l6_four_point_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:4f940453b0d5e70b919ad2736a2c26f4e63dda061c01d6eca37482e2472b18ac",
+      "line": 60,
+      "signature": "theorem real_l6_four_point_upper {d : ℕ} (X : Fin 4 → CoordinateSpace 6 d) : ∃ z : CoordinateSpace 6 d, ∀ i, ‖X i - z‖ ^ 6 ≤ (3 / 64 : ℝ) * finiteDiameter (fun x y => ‖x - y‖ ^ 6) X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.schatten4_four_by_four_lower": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation",
+      "name": "SimpleGraph.CubicAndQuarticSchattenExactSeparation.schatten4_four_by_four_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:4f940453b0d5e70b919ad2736a2c26f4e63dda061c01d6eca37482e2472b18ac",
+      "line": 66,
+      "signature": "theorem schatten4_four_by_four_lower : (∀ Z : Matrix4, (9 / 56 : ℝ) * finiteDiameter (fun a b => schatten4Pow (a - b)) schattenFourByFourSite ≤ finiteRadius (fun a b => schatten4Pow (a - b)) schattenFourByFourSite Z) ∧ (3 / 20 : ℝ) < 85153 / 532832 ∧ (85153 / 532832 : ℝ) < 9 / 56",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.schatten6_four_by_four_lower": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation",
+      "name": "SimpleGraph.CubicAndQuarticSchattenExactSeparation.schatten6_four_by_four_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:4f940453b0d5e70b919ad2736a2c26f4e63dda061c01d6eca37482e2472b18ac",
+      "line": 80,
+      "signature": "theorem schatten6_four_by_four_lower : (∀ Z : Matrix4, (27 / 416 : ℝ) * finiteDiameter (fun a b => schatten6Pow (a - b)) schattenFourByFourSite ≤ finiteRadius (fun a b => schatten6Pow (a - b)) schattenFourByFourSite Z) ∧ (3 / 64 : ℝ) < 27 / 416",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant.octagon_chordal_reconstruction_gt_sub_eps": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant",
       "name": "OctagonReconstruction.octagon_chordal_reconstruction_gt_sub_eps",
@@ -8546,6 +8637,58 @@
       "statement_id": "sha256:a0b448f9fa2a44ee51c61df72dbdd7f1eb54044043093c7eab7b59beac53f27c",
       "line": 885,
       "signature": "theorem IsChordal.exists_hilbert_gain_potential_sub_jung (hG : G.IsChordal) (g : V → V → E) (D : ℝ) (hD : 0 ≤ D) (hg : Skew g) (ht : ∀ i j k, Triangle G i j k → ‖holonomy g i j k‖ ≤ D) : (∃ p : V → E, ∀ i j, G.Adj i j → ‖g i j + p i - p j‖ ≤ (241361 / 100000) * D) ∧ ((241361 / 100000 : ℝ) < 2414 / 1000 ∧ (2414 / 1000 : ℝ) < 1 + Real.sqrt 2 ∧ (3 / 5000 : ℝ) < 1 + Real.sqrt 2 - 241361 / 100000)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation.real_l4_four_point_upper": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation",
+      "name": "SimpleGraph.QuarticJung.real_l4_four_point_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:83ccf2220f7a2d2054f9977f6df1cb758f197c253003e978b2545597c551d3f1",
+      "line": 88,
+      "signature": "theorem real_l4_four_point_upper {d : ℕ} (X : Fin 4 → CoordinateSpace 4 d) : ∃ z : CoordinateSpace 4 d, ∀ i : Fin 4, ‖X i - z‖ ^ 4 ≤ (3 / 20 : ℝ) * fourPointDiameter realCost X ∧ ‖X i - z‖ ≤ (3 / 20 : ℝ) ^ (1 / 4 : ℝ) * fourPointDiameter (fun a b : CoordinateSpace 4 d => ‖a - b‖) X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation.real_l4_twelve_four_point_exact": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation",
+      "name": "SimpleGraph.QuarticJung.real_l4_twelve_four_point_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:83ccf2220f7a2d2054f9977f6df1cb758f197c253003e978b2545597c551d3f1",
+      "line": 98,
+      "signature": "theorem real_l4_twelve_four_point_exact (c : ℝ) : FourPointBound (@realCost 12) c ↔ 3 / 20 ≤ c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation.schatten4_six_four_point_lower": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation",
+      "name": "SimpleGraph.QuarticJung.schatten4_six_four_point_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:83ccf2220f7a2d2054f9977f6df1cb758f197c253003e978b2545597c551d3f1",
+      "line": 124,
+      "signature": "theorem schatten4_six_four_point_lower : ∃ X : Fin 4 → Matrix (Fin 6) (Fin 6) ℂ, fourPointDiameter schattenCost X = 49953 / 64 ∧ fourPointRadiusAt schattenCost X 0 = 255459 / 2048 ∧ ∀ Z : Matrix (Fin 6) (Fin 6) ℂ, (85153 / 532832 : ℝ) * fourPointDiameter schattenCost X ≤ fourPointRadiusAt schattenCost X Z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation.schatten4_six_strict_real_l4_separation": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/J4L4ExactAndQuantumSeparation",
+      "name": "SimpleGraph.QuarticJung.schatten4_six_strict_real_l4_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:83ccf2220f7a2d2054f9977f6df1cb758f197c253003e978b2545597c551d3f1",
+      "line": 152,
+      "signature": "theorem schatten4_six_strict_real_l4_separation : IsLeast {c : ℝ | ∀ d : ℕ, FourPointBound (@realCost d) c} (3 / 20) ∧ (85153 / 532832 : ℝ) > 3 / 20 ∧ (85153 / 532832 : ℝ) ≤ sInf {c : ℝ | FourPointBound schattenCost c}",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
