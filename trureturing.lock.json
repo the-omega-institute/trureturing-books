@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "08d0c70166cd137f526276cea13edf4170b50094",
-  "pinned_at": "2026-12-18T21:24:00Z",
+  "commit": "459d2ffd837fba830570f49209a3baf905f556aa",
+  "pinned_at": "2026-12-18T22:48:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52050,7 +52050,7 @@
       "module": "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw",
       "name": "D5.S3.Weil.ZetaTail.PositiveOrdinateLaw.referenceLaw_logMomentTail",
       "kind": "theorem",
-      "statement_id": "sha256:cbf9c0ce6dd2ebae67db14f72fa9166c039ae73505d10c66f01fc15ad19b72ac",
+      "statement_id": "sha256:908041c39677721967ca6a3a333435e90b93ab3e40d6ebbcc1ffb9f8f149e630",
       "line": 338,
       "signature": "theorem referenceLaw_logMomentTail : (RiemannHypothesis → IsProbabilityMeasure referenceLaw) ∧ ∃ G : ℝ, 2 ≤ G ∧ ∀ g : ℝ, G ≤ g → ∀ s : ℝ, 0 ≤ s → let tail",
       "axioms": [
@@ -52063,9 +52063,22 @@
       "module": "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw",
       "name": "D5.S3.Weil.ZetaTail.PositiveOrdinateLaw.referenceLaw_logMomentTail_twoTerms",
       "kind": "theorem",
-      "statement_id": "sha256:cbf9c0ce6dd2ebae67db14f72fa9166c039ae73505d10c66f01fc15ad19b72ac",
+      "statement_id": "sha256:908041c39677721967ca6a3a333435e90b93ab3e40d6ebbcc1ffb9f8f149e630",
       "line": 919,
       "signature": "theorem referenceLaw_logMomentTail_twoTerms {s : ℝ} (hs : 2 < s) : ∃ G₀ C : ℝ, 1 < G₀ ∧ 0 ≤ C ∧ ∀ G, G₀ ≤ G → |(∫ t in Ioi G, t / Real.log t ^ s ∂referenceLaw) - (1 / (Real.pi * firstLiMass)) * (Real.log G ^ (2 - s) / (s - 2) - Real.log (2 * Real.pi) * (Real.log G ^ (1 - s) / (s - 1)))| ≤ C * (Real.log G ^ (2 - s) / G)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/PositiveOrdinateStrictMass.referenceLaw_strictMass_twoTerms": {
+      "module": "D5/S3/Weil/ZetaTail/PositiveOrdinateStrictMass",
+      "name": "D5.S3.Weil.ZetaTail.PositiveOrdinateStrictMass.referenceLaw_strictMass_twoTerms",
+      "kind": "theorem",
+      "statement_id": "sha256:146c79190dbdd27fdc6d77d1395c1db69b2ab9e49d96d8469f52ea71bd8bd6b3",
+      "line": 305,
+      "signature": "theorem referenceLaw_strictMass_twoTerms : ∃ G₀ C : ℝ, 1 < G₀ ∧ 0 ≤ C ∧ ∀ G, G₀ ≤ G → |referenceLaw.real (Ioi G) - (Real.log (G / (2 * Real.pi)) + 1) / (Real.pi * firstLiMass * G)| ≤ C * (Real.log G ^ 2 / G ^ 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
