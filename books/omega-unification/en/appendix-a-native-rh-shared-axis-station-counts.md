@@ -265,3 +265,33 @@ This is a polynomial with the same plane restriction and contraction $V$. By pol
 To impose the full raw bounds, restrict to the station parity even at $P$ and odd at every singleton. Begin with the signed functional of mass $s(4r-1)$ obtained by putting all stations at the same uniform vector and projecting to this parity. On all its tests through degree $4r$ the normalized raw value at row degrees $p,q$ has absolute value at most $|s|$. Indeed the only possible total degrees in this parity are $4r-2$ and $4r$, and for even $p,q$ the absolute raw value is $|s|(4r-1)/((p+1)(q+1))$. This is bounded by $|s|$ since $(p+1)(q+1)\ge p+q+1\ge4r-1$. Other parities and odd rows vanish. Now replace the tensor in the block with two $P$ occurrences by $U$. Its difference from the initial tensor is traceless in $P$ and linear in every singleton. Such a tensor changes exactly this block through degree $4r$. For instance, pair it with the corresponding station monomial to get a signed density on the product of uniform spheres. Orthogonality to constants in $P$ eliminates all the other blocks in this parity. Normalization of the sphere moment map recovers the tensor, since the second-degree traceless factor has nonzero multiplier $2/15$ and each linear factor has multiplier $1/3$. The functional has zero mass and can be realized up to scale on an arbitrarily small acute cap by the finite Gram construction. The replaced block is bounded by one, and $|s|=T_r<1$ in the other blocks. This proves attainment with one repeated pair.
 
 At degrees sixteen and twenty the balanced values are $2835/221$ and $7623/323$. They exceed the triangular bounds $10$ and $175/8$ for all other rows and lower degrees. Consequently the full unrestricted gains are attained with fifteen and nineteen stations, respectively. The replay checks the trace correction and every raw row of the prescribed block exactly at both degrees.
+
+## Two repeated pairs at degrees sixteen and twenty {#ou-rh-axis-two-pair-lift}
+
+Fourteen stations attain the full-data degree-sixteen gain $2835/221$. Eighteen stations attain the degree-twenty gain $7623/323$. In each construction two stations occur twice and every other station occurs once. The repeated stations can lie in the same target row or in opposite target rows. [The unrestricted gains and the single-pair lift](#ou-rh-axis-balanced-station-minimum)
+
+Put $n=2r$ and $k=4r$. Let $P,Q$ be the arguments for the repeated pairs, and group the remaining singleton slots by the two target rows into arguments $X,Y$. For repeats in opposite rows, the multidegrees in $(P,Q,X,Y)$ are $(2,2,n-2,n-2)$. For repeats in one row they are $(2,2,n-4,n)$. Let $U_0$ be the polarization of the balanced witness biform at this multidegree. It has the prescribed planar restriction, with balanced raw values $\sigma(S)$ and all raw values of that block bounded by one.
+
+Take the reference tensor $V$ at the same multidegree from a common uniform unit direction, scaled by $s(k-1)$ with $s=(-1)^{r+1}T_r$. In the two degrees considered here the bounds $|s|(k-1)/(k-3)$ are respectively $945/1859$ and $693/3757$. We choose a polynomial $C$ with
+$$
+C|_{\mathrm{plane}}=0,\qquad
+\frac12\Delta_P C=\frac12\Delta_P(V-U_0),\qquad
+\frac12\Delta_Q C=\frac12\Delta_Q(V-U_0).
+$$
+
+### Exact simultaneous contraction
+
+Use the symmetric Gram matrix $G$ of $(P,Q,X,Y)$. For each pair of three-index sets $I,J$, generate columns by multiplying $\det G_{I,J}$ by every Gram monomial of the residual multidegree. These columns vanish on planar tuples. Their contraction is computed entirely in the Gram variables. In a quadratic argument the trace sends a squared length to $3$ and a product of two dot products to the dot product of their other arguments. Comparing polynomial coefficients gives the simultaneous system above. The replay solves it over the rationals and substitutes the solution into both identities. The sizes of the exact systems are as follows.
+
+| Degree | Repeats in opposite rows | Repeats in one row |
+| --- | ---: | ---: |
+| $16$ | $28\times58$ | $22\times40$ |
+| $20$ | $36\times82$ | $30\times64$ |
+
+The polarization used to form the right-hand side starts with the basis $(A\cdot B)^{2j}(A^2B^2)^{r-j}$ of the two-group biform, where $A^2=A\cdot A$ and $B^2=B\cdot B$. The coefficients are obtained by imposing the alternating balanced raw values using the exact tilt integral. The replay verifies every other row coordinate of the resulting block as well.
+
+### Realizing the full collection of moments
+
+Use station parity even at the two repeated stations and odd at each of the $k-4$ singletons. The common-direction reference functional has mass multiplier $s(k-1)$ before parity projection. For a raw test in the selected parity with even row degrees $p,q$, its value has magnitude $|s|(k-1)/((p+1)(q+1))$. Since $p+q\ge k-4$, this is bounded by $|s|(k-1)/(k-3)<1$.
+
+The tensor $U_0+C-V$ is traceless in each of $P,Q$ and linear in every singleton after polarization. As a density against independent uniform spheres it has zero pairing with tests that omit either repeated station. Every test through degree $k$ which has the selected parity and uses both repeated stations belongs to the target block. Scaling the density by the inverse spherical moment multipliers therefore changes that entire block from $V$ to $U_0+C$. The raw values there equal those of the planar witness, because each raw pair of axes lies in a common plane and $C$ vanishes on it. Other parity components and constants have zero pairing. The finite Gram construction realizes the resulting mass-zero functional on arbitrarily small acute caps, up to a common positive scale. This proves attainment under the complete raw moment bounds.
