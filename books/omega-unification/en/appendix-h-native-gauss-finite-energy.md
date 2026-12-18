@@ -35,7 +35,7 @@ $$
 The calibration of H.7.3 uses $R=\log(3/2)/C_*$ with the explicit generator bound (14) below. Its strict range is
 
 $$
-K>0,\qquad 0<\beta\le R/2,\qquad 24(\log 2)\beta^2<K R^6. \tag{1}
+K>0,\qquad 0<\beta\le R/2,\qquad 24(\log 2)\beta^2< K R^6. \tag{1}
 $$
 
 ::: {.theorem #thm-ou-apph-native-gauss-finite-energy title="Normal Gauss states, kinetic cost and threshold frequencies for the native preparations" status="written-proof" proof="pf-ou-apph-native-gauss-finite-energy" repository="https://github.com/the-omega-institute/trureturing-books" source="Native normal Gauss-state theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2295"}

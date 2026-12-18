@@ -35,7 +35,7 @@ $$
 H.7.3 的标定用 $R=\log(3/2)/C_*$，其中生成元界见下文式 (14)。原来的严格条件为
 
 $$
-K>0,\qquad 0<\beta\le R/2,\qquad 24(\log 2)\beta^2<K R^6. \tag{1}
+K>0,\qquad 0<\beta\le R/2,\qquad 24(\log 2)\beta^2< K R^6. \tag{1}
 $$
 
 ::: {.theorem #thm-ou-apph-native-gauss-finite-energy title="原生制备律的正规高斯约束态实现、动能代价与越阈频率" status="written-proof" proof="pf-ou-apph-native-gauss-finite-energy" repository="https://github.com/the-omega-institute/trureturing-books" source="Native normal Gauss-state theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2295"}
