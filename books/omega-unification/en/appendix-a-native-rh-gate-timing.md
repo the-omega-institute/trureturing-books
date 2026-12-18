@@ -58,7 +58,33 @@ $$
 $$
 All three shell sums are geometric when $p<2$. Taking $\delta=\min(b-a,\epsilon^{1/(p+1)})$ gives the exponent in the theorem.
 
-For $M>(b-a)^{-p}$, the exponent is sharp over arbitrary sector-time laws. Fix $0<k<M-(b-a)^{-p}$. For sufficiently small $x>0$, let the two laws share mass $1-kx^p$ at $b$ and put the remaining mass $kx^p$ at $a+x$ and $a+2x$, respectively. Both negative moments are at most $(b-a)^{-p}+k$. The exact survival error is $kx^{p+1}/(a+2x)$ at $a+x$. Their pushed-forward distance is $kx^p[\gamma(a+x)-\gamma(a+2x)]$, of order $x^{p-1/2}$. Taking $x=(a\epsilon/k)^{1/(p+1)}$ gives the matching lower bound. This lower bound has a written proof. Sharpness on fixed arithmetic support and the optimal rate at $p=2$ remain open.
+For $M>(b-a)^{-p}$, the exponent is sharp over arbitrary sector-time laws. Fix $0<k<M-(b-a)^{-p}$. For sufficiently small $x>0$, let the two laws share mass $1-kx^p$ at $b$ and put the remaining mass $kx^p$ at $a+x$ and $a+2x$, respectively. Both negative moments are at most $(b-a)^{-p}+k$. The exact survival error is $kx^{p+1}/(a+2x)$ at $a+x$. Their pushed-forward distance is $kx^p[\gamma(a+x)-\gamma(a+2x)]$, of order $x^{p-1/2}$. Taking $x=(a\epsilon/k)^{1/(p+1)}$ gives the matching lower bound. This lower bound has a written proof. Sharpness on fixed arithmetic support remains open.
+
+### Critical recovery under an inverse second moment
+
+::: {.theorem #thm-ou-proper-time-critical-moment title="Logarithmic recovery bound for the proper-time spectrum" lean="D5/S3/Analytic/Interpolation/ProperTimeCriticalStability.proper_time_critical_tail_distance_le"}
+Let $0<a<b$, $\beta>0$, and let each law $Q_i$ on $(a,b]$ satisfy $\int(w-a)^{-2}\,dQ_i(w)\le M$. If $\sup_{[a,b]}|S_1-S_2|\le\epsilon$ with $0<\epsilon\le1$, the proper-time weighted tail difference is integrable and
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\sqrt{\epsilon}\bigl(1+\sqrt{\log(1/\epsilon)}\bigr),
+$$
+where $C$ depends only on $a,b,\beta,M$.
+:::
+
+Put $L=b-a$ and $dV=(dQ_1+dQ_2)/w$. The same local energy identity bounds $E(r)=\int_\delta^r H(a+x)^2\,dx$ by $2\epsilon^2/a+3\epsilon V((a,a+r])$. Integrating over the triangle $\delta\le x\le r\le L$ gives
+$$
+ \int_\delta^L x^{-2}H(a+x)^2\,dx=L^{-2}E(L)+\int_\delta^L2r^{-3}E(r)\,dr.
+$$
+For each atom or mass element at $w$, its cumulative mass term contributes the weight $\max(\delta,w-a)^{-2}$. Thus the weighted energy is at most $2\epsilon^2/(a\delta^2)+6M\epsilon/a$. On the outer interval, Cauchy–Schwarz bounds $\int_\delta^L x^{-3/2}|H(a+x)|\,dx$ by the square root of this energy times $\sqrt{\log(L/\delta)}$. The $D$ term in $T_1-T_2=D+tH$ contributes at most a constant times $\epsilon\delta^{-1/2}$, and the moment bound gives a contribution of order at most $\delta^{3/2}$ below the cutoff. Use $\delta=L\epsilon^{1/3}$. The finite first moments and the one-dimensional Wasserstein formula identify the weighted integral with $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$.
+
+For $M>L^{-2}$ the rate $\sqrt{\epsilon\log(1/\epsilon)}$ is sharp as $\epsilon\downarrow 0$ over arbitrary sector-time laws. Let $J=\lfloor\log_2(1/\epsilon)/8\rfloor$ and $h_j=L2^{-j-2}$ for $1\le j\le J$. Choose a fixed $k>0$ with $k<M-L^{-2}$ and $k\sum_{j\ge1}h_j^2<1$. Give each law mass $m_j=k h_j^2/J$ in shell $[a+h_j,a+2h_j]$, sharing their remaining mass at $b$. Divide shell $j$ into $n_j=\lceil\sqrt{m_jh_j/(4a\epsilon)}\rceil$ cells of length $2s_j=h_j/n_j$. For a cell starting at $u$, use the inverse-weighted signed difference
+$$
+ c_j(\delta_u-2\delta_{u+s_j}+\delta_{u+2s_j}),\qquad
+ c_j=\frac{m_j}{n_j(2a+3h_j)}.
+$$
+Multiplying the atoms by their locations produces the shell components of the two probability laws. Each has mass $m_j$, and each shell uses at most $k/J$ of the negative moment budget. Every cell has zero total inverse-weighted mass and first moment, so its survival difference is a triangle supported on the cell with height $c_js_j\le\epsilon$. The interiors of all cells are disjoint. The ordinary signed tail differences on the two halves are $-c_ju$ and $c_j(u+2s_j)$, so the unsigned tail area in shell $j$ is $m_js_j$.
+
+On that shell $|\gamma'|\ge c_*h_j^{-3/2}$ for a fixed $c_*>0$. Since $h_J\ge (L/4)\epsilon^{1/8}$, the smallest value of $m_jh_j/(4a\epsilon)$ tends to infinity, and $n_j\le 2\sqrt{m_jh_j/(4a\epsilon)}$ for sufficiently small $\epsilon$. Each shell therefore contributes at least a constant times $\sqrt{k\epsilon/J}$ to the weighted integral. Summing gives a constant times $\sqrt{\epsilon J}$. This construction proves the lower bound in writing. Sharpness on a prescribed arithmetic support remains open.
 
 ### Coordinate curvature from one timestamp per run
 
