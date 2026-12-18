@@ -263,3 +263,97 @@ Each rejected cap has $\sigma^5$ mass $(1-\delta)/2$. The unrestricted report di
 For the report $W_1$ distance and for every raw monomial moment, cap cancellation improves the bound to $O((1-\delta)^2)$, uniformly over the monomial degree. Expand the rejected union by inclusion and exclusion. On each cap intersection, condition on $n_1$ and the other columns and integrate one cap coordinate $n_j$. Its average $Q(n_j)$ is proportional to $Q(n_1)$ by axial symmetry, so the conditional integral of $H$ vanishes. Subtract the report test evaluated at $n_j=-n_1$ inside that integral. A $1$-Lipschitz report test gains $O(\sqrt{1-\delta})$, since the report changes by at most the angular distance from $n_j$ to $-n_1$.
 
 An axis-averaged raw monomial is uniformly $2$-Lipschitz in the angular distance of a single column. Along a unit-speed motion of that column, the term differentiated in one row is bounded in expectation by $e\,\mathbb E|a\cdot n_j|^{e-1}=1$ when its exponent $e\ge1$, because the absolute overlap with the uniform axis $a$ is uniform on $[0,1]$. The other factors have absolute value at most one. Adding the two rows gives the Lipschitz bound. Thus both types of test gain the same factor, and each intersection has mass at most $(1-\delta)/2$. This proves the improved error bound.
+
+## Sharp noisy-moment recovery for a fixed anchor gap {#ou-rh-fixed-anchor-gap-stability}
+
+Fix $m\ge2$ and $0\le\delta<1$. For two Gram laws supported on $g_{1j}\ge-\delta$, let the signed two-axis report moments through degree $K$ agree to accuracy $\eta$. The largest compatible Gram-law distance in $W_1$ has order
+$$
+\frac{1}{1+\min\{K,\log(1/\eta)\}}\qquad (0\le\eta\le e^{-1}),
+$$
+with constants depending only on $m,\delta$ and with $\log(1/0)=+\infty$. The lower bound is the alternating binomial construction on a positive interval. The task for the upper bound is to keep the degree and logarithmic error cost proportional to the desired resolution through both angular separations. [Nonnegative-anchor stability](#ou-rh-two-axis-moment-stability)
+
+### From raw moments to a family of fixed-plane moments
+
+Work with the invariant anchored lift and the plane rows $A_c(\theta)=t\cos\theta+X\sin\theta$, $Z_c=Z$. For a signed measure $\nu$ on anchored tuples, let $E_D(\nu)$ be the supremum of the absolute mixed monomial integrals in these two rows through degree $D$ over all $c,\theta$. Let $L_D(\nu)$ be the maximum for the ambient Cartesian coordinates through degree $D$. The elementary coefficient bound for a product of linear forms gives $E_D(\nu)\le e^{CD}L_D(\nu)$.
+
+For the signed difference of invariant lifts, row-polar inversion gives errors at most $2^k\eta$ in orthogonal-plane monomials of degree $k$. Let $p_j$ be the projected columns and put $\rho=\|p_1\|$, $u=\rho^2$. Then $\rho A_j=p_1\cdot p_j$ and $\rho Z_j=\det(p_1,p_j)$ are polynomial observations. For mixed degrees $p$ in the first row and $q$ in the second, the anchored moment has the form $\rho^{p\bmod 2}P(u)$ with $\deg P\le\lfloor p/2\rfloor$. Indeed reflection holding the second axis fixed eliminates the terms with an odd number of $X$ coordinates. Multiplying the two polynomial rows and $u^\ell$ gives the moments of $P$ against $u^\ell v(u)\,du$, where $v(u)=u^{(p+q+(p\bmod2))/2}/(2\sqrt{1-u})$. For all required $\ell$ the observations have degree $O(p+q)$ and coefficient sum $e^{O(p+q)}$.
+
+For $D\ge p+q$, this weight is bounded below by $e^{-CD}$ on $[1/4,3/4]$. Expansion in Legendre polynomials scaled to that interval bounds the coefficient sum of $P$ by $e^{CD}\|P\|_{L^2(v)}$. The identity $\|P\|_{L^2(v)}^2=\sum_\ell [u^\ell]P\int u^\ell Pv\,du$ thus controls the coefficient sum linearly by $e^{CD}$ times the largest measured error. It follows that $E_D(\nu)\le e^{CD}\eta$ from raw moments through degree $CD$. The symmetry and invariance used in this step apply to the initial difference.
+
+### Stable separation in proper angular arcs
+
+Fix a tangent frame. Suppose the columns in a set $C$ have $|Z_j|\le b<1$ and their residual angles $\psi_j$ lie in fixed compact proper arcs. The other columns, indexed by $B$, may have arbitrarily small radii. Assume total variation at most two. Given the projected moments in this frame for all $\theta$, one can estimate integrals of ambient monomials in the columns of $C$ times plane monomials in the columns of $B$ at any angle. For total degree at most $n$, the absolute value of each integral is bounded by
+$$
+e^{C_0(n+h)}e_{C_0(n+h)}+e^{-h}\qquad(h\ge1),
+$$
+where $e_a$ is the largest absolute projected moment through degree $a$ in this frame. Constants depend on the arcs, the bound $b$ and the number of columns.
+
+Here is the degree and error estimate. For one compact proper arc, choose a polynomial $P_0(z)$ with $P_0(0)=1$ and $|P_0|\le r<1$ on the arc. To construct it, center a Fejér kernel of mean one in the complementary gap. For sufficiently high fixed degree the kernel is less than $1/2$ on the arc. The kernel minus one is the real part of a holomorphic polynomial vanishing at zero. Truncating the exponential of that polynomial gives $P_0$. For $|q|\le n$ and $M>n$, approximate $z^q$ on the arc by a polynomial supported on the consecutive frequencies from $M$ to $M+O(M+n+h)$. Use
+$$
+z^q=z^M\left(\frac{1-P_0(z)}{z}\right)^{M-q}
+\sum_{\ell\ge0}\binom{M-q+\ell-1}{\ell}P_0(z)^\ell .
+$$
+At any fixed intermediate radius $r<r'<1$, the binomial series is bounded in absolute sum by $(1-r')^{-(M-q)}$. Hence truncation at order $O(M+n+h)$ gives error at most $e^{-h}$ after enlarging the constant to absorb the preceding polynomial factor. The coefficient sum of the resulting polynomial is at most $e^{O(M+n+h)}$.
+
+Choose the blocks in the columns of $C$ successively so that each lower endpoint exceeds the sum of the preceding upper endpoints plus twice the total degree in $B$. All frequencies and block lengths are then $O(n+h)$ because the number of columns is fixed. For any carriers in these blocks, the signs of the frequencies in $C$ are uniquely determined in the cosine expansion by their sum together with a free frequency from a plane monomial in $B$. Two different sign patterns in $C$ differ in the largest block where they disagree, and the smaller blocks and free sum cannot cancel that difference. At fixed $Z$, the Chebyshev tests $T_k(A_j(\theta)/r_j)$ in $C$, multiplied by the plane monomial in $B$, therefore give each chosen carrier times each Fourier coefficient of the free plane monomial. Extract the coefficient by integrating in $\theta$ and recombine to evaluate the free monomial at the requested angle. This step never divides a column of $B$ by its radius.
+
+An ambient monomial in $C$ is a linear combination of products of $Z_j^a r_j^b e^{iq\psi_j}$ with coefficient sum $e^{O(n)}$, by writing the other two coordinates as $r_j\cos\psi_j$ and $r_j\sin\psi_j$. Insert the carrier approximants just constructed. In the Chebyshev tests the additional factors are powers of $r_j=(1-Z_j^2)^{1/2}$ with exponents of magnitude $O(n+h)$. On $|Z_j|\le b$ all these powers have Taylor polynomial approximants of degree $O(n+h)$ and coefficient sum $e^{O(n+h)}$. Indeed the analytic branch on a fixed disk of radius between $b$ and one is bounded by $e^{O(n+h)}$, and the geometric Taylor tail can be made smaller than any prescribed $e^{-C_1(n+h)}$ with proportional degree. Choose this tail after the carrier and Chebyshev coefficient bounds, and choose the arc errors to cover the initial monomial expansion. The resulting estimator uses degree $O(n+h)$ projected moments, coefficient sum $e^{O(n+h)}$, and total error $e^{-h}$. This proves the separation estimate.
+
+### Polynomial localization at finitely many directions
+
+Put $d=m-1$ and choose fixed thresholds $0<T_0<T_1<\cdots<T_{d+1}<\sqrt{1-\delta^2}$. At level $s$, consider the compact set of tuples having some tangent direction with at least $s$ values $|c\cdot n_j|\le T_s$. Each such tuple has a patch determined by ambient coordinates in a chosen set $C$ of $s$ columns. On a slightly larger patch these same columns satisfy $|c\cdot n_j|<T_{s+1}$ throughout a short interval of directions, with a positive margin. Their angular supports on the perpendicular interval stay in compact proper arcs and their radii stay uniformly positive. These properties follow by perturbing the reference direction to avoid its finitely many perpendicular polar directions, and shrinking the patch and interval by continuity. Select a finite subcover of the compact set by the inner patches. At level zero use the whole space.
+
+For each patch, use a polynomial mask $\chi_i$ in its $C$ coordinates, valued in $[0,1]$ on the entire coordinate cube. It is within $e^{-cM_i}$ of one on the inner patch and within $e^{-cM_i}$ of zero outside the outer patch, with degree $O(M_i)$ and coefficient sum $e^{O(M_i)}$. To construct such masks, take the patches to be nested rectangular coordinate neighborhoods and apply a one-dimensional binomial probability of being below a threshold to each upper or lower coordinate bound, with threshold strictly between the inner and outer endpoints. A coordinate is first translated and scaled to $[0,1]$. Binomial tail bounds give the estimates, and a fixed product of these polynomials gives the mask. All chart constants and the number of patches are fixed by $m,\delta$.
+
+Order the patches by decreasing level. Define $\nu_i=\prod_{j<i}(1-\chi_j)\nu$ and $\rho_i=\chi_i\nu_i$. The level-zero mask is one, so the $\rho_i$ sum to $\nu$ exactly. At a level-$s$ outer patch, if any other column has $|c\cdot n_j|\le T_{s+1}$ for any direction in the short interval, the tuple belongs to the level-$s+1$ compact set. Some preceding mask is therefore exponentially close to one there. Away from this exponentially small residual and the mask tail outside the patch, the perpendicular interval has a uniform positive radius and a proper angular arc for every column. In the additional columns this follows from $|X_j|>T_{s+1}$ in the perpendicular frame. The total variation discarded for this conclusion is at most $2e^{-cM_i}+2e^{-c\min_{j<i} M_j}$. At the highest level there are no additional columns.
+
+First estimate the projected moments of $\rho_i$ on the short interval. On the outer patch the $C$ columns have the proper arcs given by the anchor bound, with radii uniformly above $\delta$. Use a separate polynomial window in the observed $Z_C$ alone. It is exponentially close to one on all $Z_C$ of the outer patch and exponentially small beyond a slightly larger $Z_C$ box whose radii are still uniformly above $\delta$. The same binomial construction applies. Multiply $\nu_i$ by this window and restrict to that larger box for use in the separation estimate. Its projected moments are bounded by the window coefficient sum times the corresponding moments of $\nu_i$, plus the exponentially small removed mass. The estimate recovers the projected monomials of $\rho_i$ by using the mask polynomial as part of the test in $C$. The error from replacing the mask-weighted measure by its windowed version is bounded by the mask tail plus the window tail, since the mask and window are bounded by one. Take the window degree large enough, independently of the mask, to absorb the first separation's coefficient growth.
+
+For any such projected monomial and fixed $\theta$, its integral in $\rho_i$ is a trigonometric polynomial in the direction. Its supremum on the full tangent circle is at most $e^{CD}$ times its supremum on the chart interval at degree $D$. For example multiply by an appropriate frequency shift and interpolate at equally spaced points of an interior arc. The product of the distances in each interpolation denominator is bounded below by the corresponding factorial product times the spacing to the power of the degree. The factorial bound yields an exponential cost for the fixed arc. Continue to the perpendicular interval. There use the separation estimate with every column in the constrained set, after discarding the small total variation just bounded. This estimates ambient monomials of $\rho_i$.
+
+In particular, to reach ambient degree $n$ and error $e^{-h}$ on a patch, all degrees used and the logarithms of all coefficient bounds can be taken to be $O(n+h)$. To check the order of these choices, start with the second separation at precision $e^{-h}/4$. Its required projected error and its allowed discarded mass are both $e^{-O(n+h)}$. Choose the mask size and the needed sizes of earlier masks to meet that tail tolerance. The first separation then has a test of degree $O(n+h)$, including the mask, and must reach the precision required by continuation and the second separation. Choose the independent observed window last to meet this first separation tolerance. This gives, for suitable fixed $a_i,b_i$ and earlier sizes at least $a_i(n+h)$,
+$$
+L_n(\rho_i)\le e^{b_i(n+h)} E_{\lceil b_i(n+h)\rceil}(\nu_i)+e^{-h},
+\qquad M_i=\lceil a_i(n+h)\rceil .
+$$
+Earlier patch outputs supply the required moments of $\nu_i=\nu-\sum_{j<i}\rho_j$. Choose the output degrees, error exponents, and mask sizes in reverse patch order. Each earlier output degree must cover the input degrees of all later patches. Each earlier error exponent must dominate the sum of the logarithms of the coefficient bounds in the later steps plus the desired final error exponent. Enlarge earlier mask sizes at the same time, as allowed by increasing their degree and precision targets. There are finitely many patches, so all these choices remain proportional to the final degree and precision exponent. The bound $E_D\le e^{CD}L_D$ accounts for the change back to projections during subtraction. It follows that for any prescribed constant $a>0$,
+$$
+L_n(\nu)\le e^{C_an}E_{\lceil C_an\rceil}(\nu)+e^{-an}.
+$$
+
+### The Wasserstein bound
+
+The Gram map is Lipschitz in the anchored Cartesian coordinates. A centered $1$-Lipschitz Gram test, composed with this map, has a Lipschitz extension to the ambient cube with constant depending only on $m$. Product Jackson approximation gives a polynomial of total degree $O(n)$ with uniform error $O(1/n)$ and coefficient sum $e^{O(n)}$. Choose the precision exponent in the ambient moment bound large enough to absorb this coefficient sum. Together with the initial raw-to-plane estimate this gives $W_1\le C/n+e^{Cn}\eta$ using raw moments through degree $Cn$. Optimizing $n$ proves the asserted sharp order.
+
+### Up to two unrestricted columns
+
+The upper bound also applies when each restricted overlap omits a specified open interval containing $\gamma_j\in(-1,1)$ and at most two non-anchor columns are unrestricted. Choose the chart thresholds below $\min_j\sqrt{1-\gamma_j^2}$ over restricted columns and count only those columns in selecting the patches. In the first separation their proper arcs follow from $r_j>|\gamma_j|$. In the perpendicular interval use the second separation on all restricted columns, leaving the unrestricted ones as plane outputs. Continue these weighted projected moments to every tangent direction at the same exponential cost.
+
+For a degree-$a$ coordinate monomial in an unrestricted vector $v$, polarization expresses it as a sum of powers $(\zeta\cdot v)^a$ with coefficient sum at most $a^a/a!\le e^a$ and $\|\zeta\|\le1$. Indeed for coordinate factors $x_1,\ldots,x_a$ the polarization sum is
+$$
+\prod_{j=1}^a x_j
+=\frac{a^a}{2^a a!}\sum_{\epsilon\in\{-1,1\}^a}
+\left(\prod_{j=1}^a\epsilon_j\right)
+\left(\frac1a\sum_{j=1}^a\epsilon_j x_j\right)^a.
+$$
+Two dual vectors lie in a common plane. Thus each pair of such powers is a plane polynomial with coefficient sum at most exponential in the total degree. This recovers the required ambient monomials of a patch with the same type of estimate. If no columns are restricted the only patch is the whole space, and the two-vector polarization argument applies directly. The constants in the upper bound may depend on the fixed omitted intervals.
+
+### Oriented recovery with a recorded triple sign
+
+Suppose one fixed ordered triple has absolute determinant at least $\tau>0$. Record its determinant sign together with both row reports. Assume that the moment error bound holds for the raw monomials multiplied by the indicator of either sign. With the distance between oriented tuples given by the infimum over common proper rotations of the maximum column distance, the two oriented laws satisfy
+$$
+W_1^{\mathrm{or}}\le C_{m,\delta}\tau^{-1}\bigl(n^{-1}+e^{C_{m,\delta}n}\eta\bigr).
+$$
+from raw moments through degree $C_{m,\delta}n$.
+
+To compare two tuples on the same sign, align their column matrices $X,Y$ by an orthogonal Procrustes minimizer, so $XY^{\mathsf T}$ is symmetric positive semidefinite. Put $S=(X+Y)/2$, $D=X-Y$ and $s=\max(\sigma_{\min}(X),\sigma_{\min}(Y))$. The matrix $SD^{\mathsf T}$ is symmetric, and $SS^{\mathsf T}$ dominates a quarter of each of $XX^{\mathsf T}$ and $YY^{\mathsf T}$. Thus
+$$
+\|X^{\mathsf T}X-Y^{\mathsf T}Y\|_{\mathrm F}^2
+=2\operatorname{tr}(DD^{\mathsf T}SS^{\mathsf T})+2\operatorname{tr}((SD^{\mathsf T})^2)
+\ge s^2\|D\|_{\mathrm F}^2/2.
+$$
+The marked volume bound gives $s\ge\tau/3$ by the product of the three singular values of the marked unit columns. If the minimizing alignment was improper, the marked determinants after alignment differ by at least $2\tau$. Multilinearity on unit columns bounds this difference by $3\|D\|_{\mathrm F}$. Reflecting the matrix attaining $s$ in its weakest singular direction corrects the alignment at extra cost $2s$. The two inequalities above bound both $\|D\|_{\mathrm F}$ and this extra cost by $C_m\tau^{-1}$ times the maximum Gram-entry difference. Hence an oriented Lipschitz test reduces to two Gram tests with that Lipschitz bound. Apply the moment estimate to the unnormalized signed differences on the two signs. Their total variations are at most two, and no division by either sign probability is required.
+
+The geometric exponent is attained by the triples with first two columns $e_1,e_2$ and last column $(\sqrt{1-h^2},0,h)$ at heights $h=\tau,2\tau$. The Gram change is $O(\tau^2)$, while the same multilinearity bound and the volume difference $\tau$ give proper-orbit distance at least $\tau/3$.
+
+The bit is necessary for this model. A tuple and its reflected tuple give identical shared-axis laws by isotropy. For an orthonormal triple the two proper-rotation orbits are separated by $2/\sqrt3$ in maximum column distance. Any improper orthogonal matrix has eigenvalue $-1$, so its difference from identity has operator norm at least two and one column difference at least $2/\sqrt3$. Reflection in the plane perpendicular to the vector with all three coordinates equal attains that distance.
