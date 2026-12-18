@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8b3e9cbfec2b385547e9469dbf0be0263746edfd",
-  "pinned_at": "2026-12-18T19:28:12Z",
+  "commit": "a6f65d04d898136256c54a2d6890fa34093fb05d",
+  "pinned_at": "2026-12-18T20:15:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20999,6 +20999,19 @@
       "statement_id": "sha256:947180cbb89bd620c04a81b82ad367476c6f3809388e5632bb756ca4ae039b59",
       "line": 291,
       "signature": "theorem paired_certificate_iff_candidates {I : Type*} [Fintype I] {n : ℕ} (rate : Fin n → ℝ) (b : ℝ) (cmd : I → Fin n × Fin 2) (w readings : I → ℝ) (τ l r : ℝ) (hl : -b ≤ l) (hr : r ≤ b) (hlr : l ≤ r) (hb : 0 < b) (hpos : ∀ i, 0 < rate i) (hgap : ∀ i j, i < j → 4 * b ≤ activation rate j - activation rate i) : (∀ u ∈ Icc l r, Separates (fun j i => coeff rate (pairedCommand rate b (cmd i)) u j) readings w τ) ↔ ∀ (j : Fin n) u, u ∈ Icc l r → EndpointOrCritical (signedParts rate b cmd w j).1 (signedParts rate b cmd w j).2 (rate j) l r u → expScore (signedParts rate b cmd w j).1 (signedParts rate b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/DensityClippingCost",
+      "name": "CostTransport.coupling_clipping_density_difference",
+      "kind": "theorem",
+      "statement_id": "sha256:5e8858649fe372905b8d2ac66d2a26c6c21bd65ec04ad0c5d550bded16495777",
+      "line": 143,
+      "signature": "theorem coupling_clipping_density_difference (P : Measure ℝ) [IsProbabilityMeasure P] (hm : Integrable (fun x : ℝ => |x|) P) (p q : ℝ → ℝ) (R B : ℝ) (hp : Measurable p) (hq : Measurable q) (hp0 : ∀ x, 0 ≤ p x) (hq0 : ∀ x, 0 ≤ q x) (hpb : ∀ᵐ x ∂P, |p x| ≤ B) (hqb : ∀ᵐ x ∂P, |q x| ≤ B) [IsProbabilityMeasure (P.withDensity (fun x => ENNReal.ofReal (p x)))] [IsProbabilityMeasure (P.withDensity (fun x => ENNReal.ofReal (q x)))] : let μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
