@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8cb12c6491dbb93deeaa5bfb5aa216b2e1aebd72",
-  "pinned_at": "2026-12-18T04:54:57Z",
+  "commit": "1f2d5cbfc13530afa192314326d74acf56961879",
+  "pinned_at": "2026-12-18T06:16:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1382,6 +1382,19 @@
       "statement_id": "sha256:b7b84052807a718f9cf4c646a5b876ff7ed7c86c1d3ca52b6888d9dab17ad9d9",
       "line": 120,
       "signature": "theorem fixed_order_besselK_leading (ν : ℝ) : Tendsto (fun z : ℝ => √z * exp z * besselK ν z) atTop (𝓝 (√(π / 2)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Bessel/SynchronizationWeightTail.synchronizationWeight_tail": {
+      "module": "D5/S3/Analytic/Bessel/SynchronizationWeightTail",
+      "name": "D5.S3.Analytic.Bessel.SynchronizationWeightTail.synchronizationWeight_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:571058575969b40cf4ba7ee47877ece048b52776b23bc8b10b7b5802f372453e",
+      "line": 122,
+      "signature": "theorem synchronizationWeight_tail {B R : ℝ} (hB : 0 < B) (hR : 0 < R) : IntegrableOn (synchronizationWeight B) (Ioi R) ∧ (∫ t in Ioi R, synchronizationWeight B t) = (2 * B / π) * besselK 1 (B * R)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
