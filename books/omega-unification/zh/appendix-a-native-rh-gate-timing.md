@@ -148,6 +148,25 @@ $$
 
 对充分大的 $G$，实际谱测度定理给出 $\int_{u>G} F_s(u)\,dP_0(u)$ 的上下界。当 $s>2$ 时，两界同为 $(\log G)^{2-s}$ 阶。当 $s\le 2$ 时，严格尾矩发散。尾矩结论由无条件零点计数和密度估计得到。权重比例下界把发散传给每条可行律。 [实际谱测度的归一化与尾矩](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail)
 
+这一阶估计还可以细化。固定 $s>2$，记 $W_s(G)=\int_{u>G}u/(\log u)^s\,dP_0(u)$。截点充分大时，它只用到上面定义的高纵坐标读出。主项的两个系数来自零点的累积计数。
+
+::: {.theorem #thm-ou-rh-log-tail-two-terms title="正纵坐标严格尾矩的两项渐近" lean="D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail_twoTerms"}
+对每个实数 $s>2$，存在 $G_0>1$ 和 $C\ge0$，使得每个 $G\ge G_0$ 都满足
+$$
+\begin{aligned}
+W_s(G)&=\frac{1}{\pi M}\left[\frac{(\log G)^{2-s}}{s-2}
+-\log(2\pi)\frac{(\log G)^{1-s}}{s-1}\right]+R_s(G),\\
+|R_s(G)|&\le C\,\frac{(\log G)^{2-s}}{G}.
+\end{aligned}
+$$
+:::
+
+::: proof
+对 $(G,V]$ 上带解析重数的计数测度分部积分。累积计数主项的导数为 $\log(t/(2\pi))/(2\pi)$，它与 $1/[t(\log t)^s]$ 相乘后积分，给出上式的两项。累积计数误差控制端点项和余项积分，分母从 $t^2$ 换回 $t^2+1/4$，修正量至多为未修正尾积分的 $1/(4G^2)$。完整证明由 Lean 内核检查。
+:::
+
+分部积分采用严格下端点，即使 $G$ 是零点纵坐标，$W_s(G)$ 也排除该处质量。Brent、Platt 和 Trudgian 的定理 1 与引理 3 采用端点半权重。参考律的尾矩渐近式由无条件计数推出。下面的恢复率还取决于可行律的权重约束与存活误差。 [Brent、Platt 与 Trudgian，定理 1、引理 3](https://arxiv.org/abs/2009.13791v1)
+
 当 $s>2$ 时，把读出截到 $F_s(G)$ 得到上界。用同一纵坐标作耦合，将每条读出律替换为截断律的代价至多为 $q_+\int_{u>G} F_s(u)\,dP_0(u)$。若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。两条律的截断代价具有所求量级。
 
 为得下界，沿用上文对 $\eta$ 与 $m$ 的取法，将质量从 $(4G,\infty)$ 上的归一化参考限制移到 $(G,2G]$ 上的归一化参考限制。两段参考质量均为 $\log G/G$ 阶。转移满足权重比例，存活误差为 $O(\log G/G^3)$。对 $u>4G$，纵坐标严格上尾差的绝对值恰为 $\kappa P_0((u,\infty))$，其中 $\kappa=m/P_0((4G,\infty))$ 有与 $G$ 无关的正下界。读出阈值在 $F_s(4G)$ 以上的尾差积分为
