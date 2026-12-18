@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fe1081782ad8b36d24b98b16299ee9af2799990a",
-  "pinned_at": "2026-12-18T10:56:07Z",
+  "commit": "dcd2267cca5730fd01fdff4feda9b224eedb89fd",
+  "pinned_at": "2026-12-18T11:58:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2386,7 +2386,7 @@
       "module": "D5/S3/Analytic/Interpolation/FirstTransitionStability",
       "name": "D5.S3.Analytic.Interpolation.FirstTransitionStability.tail_area_le",
       "kind": "theorem",
-      "statement_id": "sha256:e2fbacc409d3c1c9d9d1a39a5200969500e15e409294df03256ea56c338e6744",
+      "statement_id": "sha256:6cc06ac09dbd3544fdba5289f3c6fc428c1f1d12d20cdc5a095b65cd55d225fd",
       "line": 340,
       "signature": "theorem tail_area_le {a b ε : ℝ} (ha : 0 < a) (hab : a ≤ b) (he : 0 ≤ ε) (μ ν : Measure (Icc a b)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hobs : ∀ t ∈ Icc a b, |survival μ t - survival ν t| ≤ ε) : (∫ t in Icc a b, |tail μ t - tail ν t|) ≤ (b - a) * ε + b * Real.sqrt (2 * (b - a) * ε / a)",
       "axioms": [
@@ -2412,9 +2412,22 @@
       "module": "D5/S3/Analytic/Interpolation/ProperTimeMomentStability",
       "name": "D5.S3.Analytic.Interpolation.ProperTimeMomentStability.proper_time_tail_distance_le",
       "kind": "theorem",
-      "statement_id": "sha256:40c9e182f31ccee2eac4995d36b93b27e95d29201a640f555ba6212a7c1b6b2d",
+      "statement_id": "sha256:5382464ad4333231a3fad7893f8c942d071408fdcdfd0e2db59f0dfa7b51564f",
       "line": 924,
       "signature": "theorem proper_time_tail_distance_le {a b β M p : ℝ} (ha : 0 < a) (hab : a < b) (hβ : 0 ≤ β) (hM : 0 ≤ M) (hp : 1 / 2 < p) (hp₂ : p < 2) : ∃ C : ℝ, 0 ≤ C ∧ ∀ ε, 0 ≤ ε → ∀ (Q₁ Q₂ : Measure (Icc a b)) [IsProbabilityMeasure Q₁] [IsProbabilityMeasure Q₂], (∀ t ∈ Icc a b, |survival Q₁ t - survival Q₂ t| ≤ ε) → (∀ᵐ w ∂Q₁, a < w.1) → (∀ᵐ w ∂Q₂, a < w.1) → Integrable (fun w => (w.1 - a) ^ (-p)) Q₁ → Integrable (fun w => (w.1 - a) ^ (-p)) Q₂ → (∫ w, (w.1 - a) ^ (-p) ∂Q₁) ≤ M → (∫ w, (w.1 - a) ^ (-p) ∂Q₂) ≤ M → IntegrableOn (properTimeTailDistanceDensity β Q₁ Q₂) (Ioc 0 (b - a)) ∧ (∫ x in Ioc 0 (b - a),",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/SectorTimeGapPartition.tail_area_le_of_gap_partition": {
+      "module": "D5/S3/Analytic/Interpolation/SectorTimeGapPartition",
+      "name": "D5.S3.Analytic.Interpolation.SectorTimeGapPartition.tail_area_le_of_gap_partition",
+      "kind": "theorem",
+      "statement_id": "sha256:2e497fc8263415f8d6e15114405c10386a2214a0e5f80439129ed77826a86e70",
+      "line": 203,
+      "signature": "theorem tail_area_le_of_gap_partition {a b cut ε : ℝ} (ha : 0 < a) (hac : a ≤ cut) (μ ν : Measure (Icc a b)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (N : ℕ) (endpoint : ℕ → ℝ) (hmono : Monotone endpoint) (hfirst : endpoint 0 = cut) (hlast : endpoint N = b) (hμ : ∀ i < N, μ (Subtype.val ⁻¹' Ioo (endpoint i) (endpoint (i + 1))) = 0) (hν : ∀ i < N, ν (Subtype.val ⁻¹' Ioo (endpoint i) (endpoint (i + 1))) = 0) (hobs : ∀ t ∈ Icc a b, |survival μ t - survival ν t| ≤ ε) : (∫ t in Icc a b, |tail μ t - tail ν t|) ≤ (cut - a) * ε + cut * Real.sqrt ((cut - a) * (2 * ε / a)) + N * (2 * b * ε)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
