@@ -223,6 +223,7 @@
       - [Full RH spectral Gram data and native realizations](appendix-a-native-rh-spectral-realization.md)
         - [Axial Spin crossover at four RH stations](appendix-a-native-rh-axial-crossover.md)
       - [Global RH spectral realizations and observations](appendix-a-native-rh-global-observables.md)
+        - [Finite Observations for the RH Synchronization Coefficients](appendix-a-native-rh-synchronization-window.md)
       - [Stationary forward-circle approximation and actual cost](appendix-a-native-rh-stationary-circle-cost.md)
         - [The Exact Short-Window Waist Arc Cost](appendix-a-native-rh-waist-length-optimum.md)
         - [The Finite-Spacing Threshold for Waist Arc Cost](appendix-a-native-rh-waist-finite-spacing.md)
