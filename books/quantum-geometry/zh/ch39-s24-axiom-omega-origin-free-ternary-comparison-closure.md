@@ -297,13 +297,13 @@ $$
 
 论证分四步。第一步，双侧迁移不变给出 $\kappa(x,y)=f(x^{-1}y)$，$f$ 是类函数。第二步，读数的秩有限。取格拉姆特征映射 $\Phi$，左平移在特征张成空间上作用为等距，不同因子的平移彼此交换。只动第一个因子所得特征向量的格拉姆核是 $K_1$，它们张成五维空间，取其中五个 $\Phi(h_k,1,\dots,1)$ 作基。于是每个 $\Phi(x_1,x_2,\dots,x_N)$ 都是 $\Phi(h_k,x_2,\dots,x_N)$ 的线性组合，后者是 $h_k$ 的左平移作用于 $\Phi(1,x_2,\dots,x_N)$。逐个因子重复，特征张成空间的维数不超过 $5^N$，这一步不用连续性。第三步，有限秩的半正定类函数是有限个互不等价的不可约酉表示特征标的正组合。[有限秩正定类函数的特征标展开](lean:D5/S3/FiniteGroups/GroupAlgebra/PositiveDefiniteClassFunction.exists_sum_character_of_finiteDimensional) 乘积群的有限维不可约复表示是各因子不可约表示的张量积，互不等价的不可约表示的特征标线性无关。把 $f$ 限制到第 $a$ 个因子，与 $\frac{1+\operatorname{Re}q}{2}=\frac12\chi_0(q)+\frac14\chi_{1/2}(q)$ 比较系数，可知每个因子上只出现平凡表示与二维表示，按归一化特征标计各占 $\frac12$。支撑表示于是由取二维表示的因子集 $S$ 标记，归一化特征标为 $\prod_{a\in S}n_a$，维数为 $2^{\lvert S\rvert}$。第四步，秩等于支撑上的维数平方和。[特征标核的秩公式](lean:D5/S3/FiniteGroups/GroupAlgebra/CharacterKernelRank.finrank_span_sum_character_kernel) 实核复化保持其秩，所以这也是最小的实特征维数。反过来，每个 $n_a$ 是内积，内积之积的正权和保持格拉姆半正定，上式的每个读数都满足全部条件。
 
-**两个胞（手工推导）。** $N=2$ 时公平比特的联合分布只剩一个参数，读数化为
+**两个胞（化到这一族是手工推导，族内各条性质由 Lean 内核验证）。** $N=2$ 时公平比特的联合分布只剩一个参数，读数化为
 
 $$
 \kappa_\varepsilon=k_1k_2+\varepsilon\,(1-k_1)(1-k_2),\qquad -1\le\varepsilon\le1,\qquad \varepsilon=\hat c(\{1,2\})=4c_{\{1,2\}}-1.
 $$
 
-$\varepsilon$ 是同时翻转两个因子的读数。取 $x=(1,1)$：对 $y=(-1,-1)$ 读 $\varepsilon$，对 $y=(-1,1)$ 读 $0$。法则 (II) 要求读数非负，故 $0\le\varepsilon\le1$。
+$\kappa_\varepsilon$ 对任意实数 $\varepsilon$ 都有定义，它的每个有限格拉姆型非负当且仅当 $-1\le\varepsilon\le1$（[`gram_nonneg_iff`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank.gram_nonneg_iff)）。$\varepsilon$ 是同时翻转两个因子的读数：对每个构型 $x$，$y=(-x_1,-x_2)$ 读 $\varepsilon$（[`reading_neg_neg`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_neg)），只翻转一个因子读 $0$（[`reading_neg_fst`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_fst)、[`reading_neg_snd`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_snd)）。$\kappa_\varepsilon$ 在全体构型对上的最小值是 $\min(0,\varepsilon)$，并且取得到（[`reading_isLeast`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_isLeast)）。法则 (II) 要求读数非负，故 $0\le\varepsilon\le1$。
 
 | $\varepsilon$ | 读数 | 特征秩 | 并点后的载体 | 一个构型的零伴 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -311,13 +311,15 @@ $\varepsilon$ 是同时翻转两个因子的读数。取 $x=(1,1)$：对 $y=(-1,
 | $0<\varepsilon<1$ | $\kappa_\varepsilon$ | $25$ | $S^3\times S^3$ | 恰两个：只翻转第一个因子，或只翻转第二个 |
 | $1$ | $\frac{1+n_1n_2}{2}$ | $17$ | $(S^3\times S^3)/\{\pm(1,1)\}\cong\mathrm{SO}(4)$ | 恰一个 |
 
-零伴一栏的依据是：$\varepsilon>0$ 时 $\kappa_\varepsilon$ 的两项都非负，读数为零当且仅当 $(k_1,k_2)$ 等于 $(0,1)$ 或 $(1,0)$。$\varepsilon=1$ 时 $(-x_1,-x_2)$ 与 $(x_1,x_2)$ 的读数为一，两者并为一点，上述两个零伴也随之并为一个。此时读数等于 $\frac{1+\langle x_1\otimes x_2,\,y_1\otimes y_2\rangle}{2}$，是实张量积构型的读数。构型 $(x_1,x_2)$ 可认作单胞的双侧平移 $v\mapsto x_1vx_2^{-1}$，两对系数给出同一平移当且仅当它们相等或相差公共符号（[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)），所以并点后的载体就是单胞的全体双侧平移。
+特征秩一栏是最小的实特征维数：在 $-1\le\varepsilon\le1$ 上，$\varepsilon=-1$ 时为 $8$，$\varepsilon=1$ 时为 $17$，其余为 $25$（[`least_feature_rank`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank.least_feature_rank)）。载体一栏的依据是：$\varepsilon<1$ 时读数为一当且仅当 $y=x$（[`reading_eq_one_iff_of_lt_one`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_eq_one_iff_of_lt_one)），$\varepsilon=1$ 时当且仅当 $y=x$ 或 $y=(-x_1,-x_2)$（[`reading_one_eq_one_iff`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_one_eq_one_iff)）。所以在未并点的 $S^3\times S^3$ 上，存在以 $\kappa_\varepsilon$ 为读数的三元比较结构（[@def-ch39-ternary-comparison-structure]）当且仅当 $0\le\varepsilon<1$（[`exists_ternaryComparison_reading_iff`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellComparison.exists_ternaryComparison_reading_iff)）；$\varepsilon=1$ 要先并点。
+
+零伴一栏的依据是：$\varepsilon>0$ 时 $\kappa_\varepsilon$ 的两项都非负，读数为零当且仅当 $(k_1,k_2)$ 等于 $(0,1)$ 或 $(1,0)$，即零点集恰是两个只翻转一个因子的构型，且二者不同（[`reading_zero_set_of_pos`](lean:D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_zero_set_of_pos)）。$\varepsilon=1$ 时 $(-x_1,-x_2)$ 与 $(x_1,x_2)$ 的读数为一，两者并为一点，上述两个零伴也随之并为一个。此时读数等于 $\frac{1+\langle x_1\otimes x_2,\,y_1\otimes y_2\rangle}{2}$，是实张量积构型的读数。构型 $(x_1,x_2)$ 可认作单胞的双侧平移 $v\mapsto x_1vx_2^{-1}$，两对系数给出同一平移当且仅当它们相等或相差公共符号（[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)），所以并点后的载体就是单胞的全体双侧平移。
 
 **各条件选出哪一个读数（手工推导）。** 三条性质给出不同的答案。
 
 其一，**零继承**：对每个因子，$k_a=0$ 都推出 $\kappa=0$。令 $n_a=-1$ 并比较其余变量各单项式的系数，得 $c_{S\cup\{a\}}=c_S$。对所有 $a$ 成立时 $c$ 是均匀分布，读数是 $K_N$，秩 $5^N$。反之 $K_N$ 显然零继承。
 
-其二，**唯一零伴**：每个构型恰有一个读数为零的伙伴。只翻转一个因子的读数是 $\hat c(\{a\})=0$，所以这 $N$ 个构型都是零伴。它们并为一点，当且仅当同时翻转任意两个因子的读数为一，即支撑中的 $S$ 与每个二元集的交都有偶数个元素。这样的 $S$ 只有空集与全集，权重各为 $\frac12$，读数是 $\frac{1+\prod_a n_a}{2}$，秩 $1+4^N$。反之，这个读数为零当且仅当 $y$ 由 $x$ 翻转奇数个因子得到，而这些构型已并为一点。
+其二，**唯一零伴**：每个构型恰有一个读数为零的伙伴。只翻转一个因子的读数是 $\hat c(\{a\})=0$，所以这 $N$ 个构型都是零伴。它们并为一点，当且仅当同时翻转任意两个因子的读数为一，即支撑中的 $S$ 与每个二元集的交都有偶数个元素。这样的 $S$ 只有空集与全集，权重各为 $\frac12$，读数是 $\frac{1+\prod_a n_a}{2}$，秩 $1+4^N$（$N\ge1$ 时它的最小实特征维数恰为此值，[`tensorReading_least_feature_rank`](lean:D5/S3/Quantum/AURICOmega/Products/TensorReadingFeatureRank.tensorReading_least_feature_rank)）。反之，这个读数为零当且仅当 $y$ 由 $x$ 翻转奇数个因子得到，而这些构型已并为一点。
 
 其三，**固定 $N$ 上的极小秩**，并要求读数非负。由 $\hat c\ge0$ 与反演公式 $c_S=2^{-N}\sum_A\hat c(A)(-1)^{\lvert S\cap A\rvert}$ 得 $c_S\le c_\emptyset$ 且 $c_\emptyset\ge2^{-N}$；公平性给出 $\sum_S c_S\lvert S\rvert=\frac N2$。$N=2$ 时支撑只能是 $\{\emptyset,\{1,2\}\}$ 或全部四个子集，最小秩 $17$ 由 $\varepsilon=1$ 唯一取到。$N=3$ 时，秩低于 $49$ 的支撑不含三元集且至多含两个二元集，记二元集的总质量为 $d$，则 $d=\frac12+c_\emptyset$，又 $d\le2c_\emptyset$ 且 $d+c_\emptyset\le1$，矛盾。秩恰为 $49$ 的支撑只能是空集与三个二元集，公平性定出四个权都是 $\frac14$，所以秩 $49$ 由 $\frac{1+n_1n_2+n_1n_3+n_2n_3}{4}$ 唯一取到，低于三重张量读数的 $65$。但把第三个因子取成相同后，它给出 $k_1k_2$，秩 $25$，不是两个胞的最小者。所以在固定的 $N$ 上取极小秩，得不到一条对各个 $N$ 相容的规则。
 
@@ -329,7 +331,7 @@ $$
 
 其中 $\mu$ 是 $[-1,1]$ 上的概率测度。同时翻转 $m$ 个因子的读数是 $\mu$ 的 $m$ 阶矩，$\varepsilon$ 是二阶矩；读数非负当且仅当各阶矩非负。$q\equiv0$ 给出 $K_N$，$q=\pm1$ 各占一半给出 $\frac{1+\prod_a n_a}{2}$。只要 $\mu$ 在开区间 $(-1,1)$ 内有质量，所有 $c_S$ 都为正，秩为 $5^N$。因此这类规则的秩只取 $1+4^N$ 与 $5^N$ 两个值，取到较小值的只有实张量读数。在这类规则中，极小秩与唯一零伴选出同一个读数，零继承选出 $K_N$。
 
-**后果与边界（模型与手工推导）。** 第一，[@rem-ch39-two-rotor-energy-scale] 的能级依赖组合规则。$\varepsilon=1$ 时载体是 $\mathrm{SO}(4)$，其上的标量波函数是 $S^3\times S^3$ 上在 $(x_1,x_2)\mapsto(-x_1,-x_2)$ 下不变的函数，只含 $\ell+m$ 为偶数的模式。沿用那里的 $H=a(-\Delta_1)+b(-\Delta_2)$ 与 $0<a\le b$，最低正能值由 $3a$ 变为 $\min(8a,\,3a+3b)$，候选来自 $(2,0)$ 与 $(1,1)$，只激发一个因子的 $(1,0)$ 不出现。第二，实张量读数 $\frac{1+\prod_a n_a}{2}$ 是把单胞读数公式用于实多线性构型 $x_1\otimes\cdots\otimes x_N$ 所得的读数。把复合读数写成 $\frac{1+\langle\Phi(x),\Phi(y)\rangle}{2}$，其中 $\Phi$ 是乘积构型。在本评注的条件下，[@rem-ch39-axiom-omega-one-clock-for-composites] 输入 (1) 中的保范与实多线性与唯一零伴等价；环面等变与时钟读出仍是那里的输入。第三，零继承、唯一零伴与极小秩是三条不同的模型条件。这里只列出各自选出的读数，不判定物理系统适用哪一条，也不涉及类空分离的两个胞之间的关联。形式化需求登记于[请求 #2371](https://github.com/the-omega-institute/trureturing-requests/issues/2371)、[请求 #2372](https://github.com/the-omega-institute/trureturing-requests/issues/2372) 与[请求 #2373](https://github.com/the-omega-institute/trureturing-requests/issues/2373)。
+**后果与边界（模型与手工推导）。** 第一，[@rem-ch39-two-rotor-energy-scale] 的能级依赖组合规则。$\varepsilon=1$ 时载体是 $\mathrm{SO}(4)$，其上的标量波函数是 $S^3\times S^3$ 上在 $(x_1,x_2)\mapsto(-x_1,-x_2)$ 下不变的函数，只含 $\ell+m$ 为偶数的模式。沿用那里的 $H=a(-\Delta_1)+b(-\Delta_2)$ 与 $0<a\le b$，最低正能值由 $3a$ 变为 $\min(8a,\,3a+3b)$，候选来自 $(2,0)$ 与 $(1,1)$，只激发一个因子的 $(1,0)$ 不出现。第二，实张量读数 $\frac{1+\prod_a n_a}{2}$ 是把单胞读数公式用于实多线性构型 $x_1\otimes\cdots\otimes x_N$ 所得的读数。把复合读数写成 $\frac{1+\langle\Phi(x),\Phi(y)\rangle}{2}$，其中 $\Phi$ 是乘积构型。在本评注的条件下，[@rem-ch39-axiom-omega-one-clock-for-composites] 输入 (1) 中的保范与实多线性与唯一零伴等价；环面等变与时钟读出仍是那里的输入。第三，零继承、唯一零伴与极小秩是三条不同的模型条件。这里只列出各自选出的读数，不判定物理系统适用哪一条，也不涉及类空分离的两个胞之间的关联。两个胞的族内性质与实张量读数的秩已有上面引用的冻结声明。全部读数的分类、并点后载体与 $\mathrm{SO}(4)$ 的等同，以及各条件选出的读数仍是手工推导，形式化需求登记于[请求 #2371](https://github.com/the-omega-institute/trureturing-requests/issues/2371)、[请求 #2372](https://github.com/the-omega-institute/trureturing-requests/issues/2372) 与[请求 #2373](https://github.com/the-omega-institute/trureturing-requests/issues/2373)。
 :::
 
 第 5 款只给出单射，原因在于结构可以只占单位四元数的一部分：有理单位四元数组成的可数子群满足第 5 款的全部假设，却不可能与 $\mathrm{Sp}(1)$ 一一对应（具体反例为手工推导；一般可数稠密未完备子群的存在性已由 [`exists_subgroupModel_not_readingComplete`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonCompletion.exists_subgroupModel_not_readingComplete) 内核验证），不过所占的部分总在 $\mathrm{Sp}(1)$ 中稠密（[`denseRange_iff`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonCompletion.denseRange_iff)，见 §39.1.2）。补上读数完备，单射就成为双射：
