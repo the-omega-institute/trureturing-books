@@ -270,6 +270,7 @@
   - [38.28 计算（无切推导）与证明（设 `[X = 新结构]`）、新结构 X 的首一阻碍商与正交补生成、遍历幻觉的零测度破产与被二进制投影抹除的四进制时间](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)
   - [38.29 Klein64（𝔽₂³ ⊂ 𝔽₄³）商余时空与有切证明本体论下的 P vs NP 统一理论：行列式与积和式同态对比、32 子句 Now = 42 对比 w = 21 护城河伪吸引子、库克—雷克豪 `[设 X]` 双天堑、三级复杂性阶梯 n = 6 临界交叉与三大元屏障](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)
   - [38.30 “设 X”究竟是什么行为：破“球外之球”穿喉合一、格罗滕迪克一般点与未来信用凭证 42/13、四步商余保守消隐与过河拆桥](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)
+  - [38.31 没有球，没有时间，只有自相似嵌套克莱因结构，所有二元结构都只是一种临时的定义](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
