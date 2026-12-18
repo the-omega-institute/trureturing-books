@@ -14,12 +14,14 @@ W_B(t)=\frac2\pi\int_0^\infty \sqrt{B^2+u^2}\,e^{-t\sqrt{B^2+u^2}}\,du
 $$
 Here $\mathcal K_j(z)=\int_0^\infty e^{-z\cosh v}\cosh(jv)\,dv$ is the modified Bessel function of the second kind. The formula for $\Delta J_B$ follows by substituting the Laplace formula for the difference of the two $H$ functions. Fubini applies because $|\Delta K(t)|=O(t^2)$ near zero, $|\Delta K|\le2M$, and the weight is $O_B(t^{-2})$ near zero and integrable at infinity. For the latter two bounds use $\sqrt{B^2+u^2}\le B+u$ and $\sqrt{B^2+u^2}\ge u$, and integrate the weight on $[1,\infty)$ first. Substitution $u=B\sinh v$ gives the Bessel formula.
 
-For any $R>0$ the tail is exactly
+For $B,R>0$ the tail is exactly
 $$
 \int_R^\infty W_B(t)\,dt=\frac{2B}{\pi}\mathcal K_1(BR),\qquad
 \mathcal K_1(BR)\sim \sqrt{\frac{\pi}{2BR}}\,e^{-BR}\quad(R\to\infty).
 $$
-Indeed, integration in $t$ cancels $\sqrt{B^2+u^2}$ and $u=B\sinh v$ gives $\mathcal K_1$. For fixed $j$, set $v=w/\sqrt z$ in the integral for $\mathcal K_j(z)$. The integrand after factoring $e^{-z}$ converges to $e^{-w^2/2}$ because $\cosh v=1+v^2/2+O(v^4)$. For $z\ge1$ it is bounded by $e^{-w^2/2+|j|w}$, which is integrable. Thus $\mathcal K_j(z)\sim(\pi/(2z))^{1/2}e^{-z}$.
+Tonelli's theorem allows integration in $t$ first because the weight integrand is nonnegative. That integration cancels $\sqrt{B^2+u^2}$, and $u=B\sinh v$ gives $\mathcal K_1$. The tail equivalent uses the fixed-order leading coefficient at order one.
+
+For every fixed real order $\nu$, the integral $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ satisfies $\sqrt z\,e^z\mathcal K_\nu(z)\to\sqrt{\pi/2}$ as $z\to+\infty$. With $v=y/\sqrt z$, the rescaled kernel tends to $e^{-y^2/2}$. For $z\ge1$ and $y>0$, the inequalities $\cosh v\ge1+v^2/2$ and $|\nu|y\le y^2/4+\nu^2$ give the integrable bound $e^{\nu^2-y^2/4}$. Dominated convergence gives the half-line Gaussian integral. [DLMF §10.40(i), Eq. 10.40.2](https://dlmf.nist.gov/10.40.E2)
 
 Two kernels that agree for $|t|\le R$ and satisfy $\|\Delta K\|_\infty\le D$ obey
 $$
@@ -49,7 +51,7 @@ $$
        \int_{\mathbb R}e^{-By}\phi(y)\,dy .
 \end{aligned}
 $$
-Use the large-argument formula for $\mathcal K_0$ and $\mathcal K_2$ uniformly over the compact range of shifts. These examples compare nearby positive spectral laws which share finite observations. The arithmetic identification of one law uses the complete prime formula.
+For the second equivalent, put $t=R+1+y$. For fixed $B>0$ and $|y|\le1/2$, the arguments $Bt$ all exceed any fixed threshold as $R\to\infty$. The normalized $\mathcal K_0(Bt)$ and $\mathcal K_2(Bt)$ therefore approach their common limit uniformly in $y$. Also $\sqrt{R/t}$ tends to one uniformly in $y$. Together these give the stated prefactor with $R$ in its denominator. The examples compare nearby positive spectral laws that share finite observations. Identifying the arithmetic law uses the complete prime formula.
 
 The constants multiplying $D$ are also optimal when the uniform distance may vary. Choose instead even smooth cutoffs supported in $|t|>R$ with maximum one and tending pointwise to one there. Use each cutoff in the same Fourier inversion and the same atom replacement, choosing a sufficiently small positive coefficient for each pair. Divide the two changes by the uniform kernel distance and apply dominated convergence to the positive lag weights. Both constants are attained in the limit.
 
