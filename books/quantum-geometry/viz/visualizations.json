@@ -15956,6 +15956,138 @@
       "capture_lock": "links"
     },
     {
+      "id": "ouroboros-4096-closure-fractal-klein-chair44-sandbox",
+      "code": "OMEGA//OUROBOROS-4096",
+      "title": "三轴克莱因—Chair44 衔尾海绵",
+      "title_en": "Three-axis Klein–Chair44 Sponge",
+      "summary": "沿四相闭合探索 4096 个微态的迹投影、核壳原胞、平衡对流、五环寄存器和椅形重铺。",
+      "summary_en": "Follow 4,096 microstates through the trace projection, then explore the core and shell, balanced flow, five-ring register, and chair rep-tiling.",
+      "path": "ouroboros-4096-closure-fractal-klein-chair44-sandbox/",
+      "thumbnail": "ouroboros-4096-closure-fractal-klein-chair44-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.35",
+      "presets": [
+        "ouroboros-four-phase-scrubber",
+        "unit-cell-core-shell-throat-s1",
+        "convection-448-cassini-x65-hub",
+        "five-ring-u64-register-inspector",
+        "fractal-klein-chair44-sponge-zoom"
+      ],
+      "preset_titles": {
+        "ouroboros-four-phase-scrubber": {
+          "zh": "四相衔尾闭合",
+          "en": "Four-phase closure"
+        },
+        "unit-cell-core-shell-throat-s1": {
+          "zh": "单尺度核—壳—喉",
+          "en": "Core, shell and throat"
+        },
+        "convection-448-cassini-x65-hub": {
+          "zh": "双向对流与卡西尼枢纽",
+          "en": "Paired flow and Cassini hub"
+        },
+        "five-ring-u64-register-inspector": {
+          "zh": "五环寄存器",
+          "en": "Five-ring register"
+        },
+        "fractal-klein-chair44-sponge-zoom": {
+          "zh": "分形海绵变焦",
+          "en": "Fractal sponge zoom"
+        }
+      },
+      "tags": [
+        "衔尾闭合",
+        "有限域迹",
+        "克莱因喉道",
+        "Chair44"
+      ],
+      "tags_en": [
+        "Ouroboros closure",
+        "Finite field trace",
+        "Klein throats",
+        "Chair44"
+      ],
+      "theory": [
+        {
+          "label": "§38.35 · 四相衔尾闭合与分形克莱因—Chair44 海绵",
+          "label_en": "§38.35 · Four-phase closure and the fractal Klein–Chair44 sponge",
+          "href": "../zh/ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.html",
+          "href_en": "../en/ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "timeless-sphereless-nested-klein-sandbox",
       "code": "OMEGA//NESTED-KLEIN",
       "title": "无球无时：嵌套克莱因与临时二元定义",
