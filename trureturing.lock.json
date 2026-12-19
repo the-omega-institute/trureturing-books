@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ef2c46f63bd98773f45b91a293ec86c3e4c1ed71",
-  "pinned_at": "2026-12-19T04:06:51Z",
+  "commit": "aac27a568edc4c8ff460583bf459dda44c9a0707",
+  "pinned_at": "2026-12-19T05:17:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21236,8 +21236,8 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/CompactSignedProfileTransfer",
       "name": "CostTransport.CompactSignedProfileTransfer.exists_feasible_transfer_of_uniform_cdf_error",
       "kind": "theorem",
-      "statement_id": "sha256:bf094e112e5bf81229aab69c4c0397d23b06cb8b434756aa2514b9ef0670a4c7",
-      "line": 388,
+      "statement_id": "sha256:705b0ca86f6562b2fa7a18d720e0c99051ef43b52441b52696f31474da59b97f",
+      "line": 389,
       "signature": "theorem exists_feasible_transfer_of_uniform_cdf_error (μ : Measure ℝ) [IsProbabilityMeasure μ] {A ε : ℝ} (hA : 0 < A) (hsupp : ∀ᵐ x ∂μ, x ∈ Icc (0 : ℝ) A) (hCDF : ∀ x ∈ Icc (0 : ℝ) A, |μ.real (Iic x) - x / A| ≤ ε) (P Q : Measure ℝ) (hPQ : (P = μ ∧ Q = ENNReal.ofReal (A⁻¹) • volume.restrict (Icc 0 A)) ∨ (P = ENNReal.ofReal (A⁻¹) • volume.restrict (Icc 0 A) ∧ Q = μ)) (h : ℝ → ℝ) (hm : Measurable h) (lo hi : ℝ≥0) (h0 : ∫ x, h x ∂P = 0) (hcap : ∀ᵐ x ∂P, |h x| ≤ (hi : ℝ) - (lo : ℝ)) (hpos : (∫ x, max (h x) 0 ∂P) ≤ min (1 - (lo : ℝ)) ((hi : ℝ) - 1)) : ∃ k : ℝ → ℝ, Measurable k ∧ (∫ x, k x ∂Q) = 0 ∧ ",
       "axioms": [
         "Classical.choice",
@@ -21382,6 +21382,19 @@
       "statement_id": "sha256:f90dbc0b35c3bdbc537dfcb72f340babf1ac55dc4329af1a2965f0b4abce37dc",
       "line": 169,
       "signature": "theorem ordered_transfer_cost (C L H : Measure ℝ) [IsFiniteMeasure C] [IsProbabilityMeasure L] [IsProbabilityMeasure H] (m : ℝ≥0) (c : ℝ) (hL : ∀ᵐ x ∂L, x ≤ c) (hH : ∀ᵐ y ∂H, c ≤ y) : CostTransport.wassersteinCostCoupling (fun x y : ℝ => |x - y|) (C + m • L) (C + m • H) = (m : ℝ≥0∞) * ((∫⁻ x, ENNReal.ofReal (c - x) ∂L) + ∫⁻ y, ENNReal.ofReal (y - c) ∂H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport.exists_paired_signed_transport": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport",
+      "name": "CostTransport.PairedSignedTransport.exists_paired_signed_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:e02e36c6d686ba3d374a2cc062501ca86d90215d621e1b4406f246fb5310d452",
+      "line": 132,
+      "signature": "theorem exists_paired_signed_transport {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (π : Measure (X × Y)) (P : Measure X) (Q : Measure Y) [IsFiniteMeasure P] (hπ : CostTransport.IsCoupling π P Q) (h : X → ℝ) (hm : AEMeasurable h P) (Δ : ℝ≥0) (hcap : ∀ᵐ x ∂P, |h x| ≤ Δ) : ∃ k : Y → ℝ, Measurable k ∧ (∀ᵐ y ∂Q, |k y| ≤ Δ) ∧ (∫ y, k y ∂Q) = (∫ x, h x ∂P) ∧ (∫ y, max (k y) 0 ∂Q) ≤ (∫ x, max (h x) 0 ∂P) ∧ (∫ y, max (-k y) 0 ∂Q) ≤ (∫ x, max (-h x) 0 ∂P) ∧ (∀ g : Y → ℝ, Integrable g Q → (∫ y, k y * g y ∂Q) = ∫ z : X × Y, h z.1 * g z.2 ∂π) ∧ ∀ (f : X → ℝ) (g : Y → ℝ), Integrable f P → Integrab",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
