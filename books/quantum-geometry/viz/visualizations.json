@@ -16606,6 +16606,138 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "dualism-projection-4096-omniverse-logic-sandbox",
+      "code": "OMEGA//DUALISM-4096",
+      "title": "二元论作为 4096 态投影",
+      "title_en": "Dualism as a Projection of 4,096 States",
+      "summary": "折叠秩一投影的两个纤维，检查时空双射与可见、视界、暗海分区，探索四级逻辑和两种编码。",
+      "summary_en": "Fold the two fibers of a rank-one projection, inspect the spacetime bijection and visible, horizon and dark sectors, and explore four logic tiers and two encodings.",
+      "path": "dualism-projection-4096-omniverse-logic-sandbox/",
+      "thumbnail": "dualism-projection-4096-omniverse-logic-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.37",
+      "presets": [
+        "rank-one-projection",
+        "spacetime-bijection",
+        "visible-dark-tripartition",
+        "four-tier-logic",
+        "formal-audit"
+      ],
+      "preset_titles": {
+        "rank-one-projection": {
+          "zh": "秩一投影",
+          "en": "Rank-one projection"
+        },
+        "spacetime-bijection": {
+          "zh": "时空双射",
+          "en": "Spacetime bijection"
+        },
+        "visible-dark-tripartition": {
+          "zh": "可见与暗域",
+          "en": "Visible and dark sectors"
+        },
+        "four-tier-logic": {
+          "zh": "四级逻辑",
+          "en": "Four-tier logic"
+        },
+        "formal-audit": {
+          "zh": "形式核算",
+          "en": "Formal audit"
+        }
+      },
+      "tags": [
+        "秩一投影",
+        "时空双射",
+        "端点分区",
+        "四级逻辑"
+      ],
+      "tags_en": [
+        "Rank-one projection",
+        "Spacetime bijection",
+        "Endpoint partition",
+        "Four-tier logic"
+      ],
+      "theory": [
+        {
+          "label": "§38.37 · 二元论作为 4096 态投影",
+          "label_en": "§38.37 · Dualism as a Projection of 4,096 States",
+          "href": "../zh/ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.html",
+          "href_en": "../en/ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_matrix_algebra_has_no_character"
+        },
+        {
+          "gid": "D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
