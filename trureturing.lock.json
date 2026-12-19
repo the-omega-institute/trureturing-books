@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ef7374197b5dfa585417502cdc39d2e87c7cd780",
-  "pinned_at": "2026-12-19T01:35:51Z",
+  "commit": "26e5b0c829b31566253d8e0ab31e897578bb49a0",
+  "pinned_at": "2026-12-19T01:59:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52115,6 +52115,19 @@
       "statement_id": "sha256:b909e864cd61dc7e325dbaf34c760d2d8fc6c2df3573d24f17533ae48bbf1883",
       "line": 22,
       "signature": "theorem referenceLaw_inverseOrdinateMass_twoTerms {A : ℝ} (hA : 0 < A) : ∃ G₀ C : ℝ, 1 < G₀ ∧ 0 ≤ C ∧ ∀ G, G₀ ≤ G → ∀ x ∈ Icc 0 A, |G / Real.log G * referenceLaw.real {u : ℝ | 0 < u ∧ G / u < x} - x / (Real.pi * firstLiMass) - (x * (1 - Real.log (2 * Real.pi)) - x * Real.log x) / (Real.pi * firstLiMass * Real.log G)| ≤ C * (Real.log G / G)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/InverseOrdinateSurvivalKernel.scaled_survivalKernel_sub_quadratic_bound": {
+      "module": "D5/S3/Weil/ZetaTail/InverseOrdinateSurvivalKernel",
+      "name": "D5.S3.Weil.ZetaTail.InverseOrdinateSurvivalKernel.scaled_survivalKernel_sub_quadratic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:ed9298b7259469c160b28353e0201355dee5f384dda178795e939a21747b2482",
+      "line": 25,
+      "signature": "theorem scaled_survivalKernel_sub_quadratic_bound {A a B G x y : ℝ} (ha : 0 < a) (hG : 1 ≤ G) (hx : 0 ≤ x) (hxA : x ≤ A) (hy : 0 ≤ y) : |G^2 * max (1 - sectorTime a B G y / sectorTime a B G x) 0 - B^2 / 2 * max (x^2 - y^2) 0| ≤ B^4 * A^4 / (2 * G^2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
