@@ -15645,6 +15645,142 @@
       "capture_lock": "links"
     },
     {
+      "id": "pnp-quotient-homomorphism-3sat-grover-sandbox",
+      "code": "OMEGA//PNP-UNIFIED",
+      "title": "Klein64 商余时空里的 P vs NP",
+      "title_en": "P vs NP in the Klein64 Quotient Spacetime",
+      "summary": "折叠 Klein64 商余晶格，比较行列式与积和式，探索 32 子句实例、经典与格罗弗查询以及复杂性相图。",
+      "summary_en": "Fold the Klein64 quotient lattice, compare determinants and permanents, and explore a 32-clause instance, classical and Grover queries, and a complexity phase map.",
+      "path": "pnp-quotient-homomorphism-3sat-grover-sandbox/",
+      "thumbnail": "pnp-quotient-homomorphism-3sat-grover-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.29",
+      "presets": [
+        "quotient-decoherence-asymmetry",
+        "det-vs-perm-phase-boundary",
+        "3sat-32clause-landscape-42-21",
+        "classical-vs-grover-search",
+        "p-vs-np-phase-diagram"
+      ],
+      "preset_titles": {
+        "quotient-decoherence-asymmetry": {
+          "zh": "商余折叠与去相干",
+          "en": "Quotient folding and dephasing"
+        },
+        "det-vs-perm-phase-boundary": {
+          "zh": "行列式与积和式的分界",
+          "en": "Determinant and permanent under multiplication"
+        },
+        "3sat-32clause-landscape-42-21": {
+          "zh": "三十二子句的 3-SAT 地形：42 与 21",
+          "en": "The 32-clause 3-SAT landscape at 42 and 21"
+        },
+        "classical-vs-grover-search": {
+          "zh": "经典盲搜与格罗弗搜索",
+          "en": "Classical blind search and Grover search"
+        },
+        "p-vs-np-phase-diagram": {
+          "zh": "P 与 NP 的复杂性相图",
+          "en": "The P vs NP complexity phase map"
+        }
+      },
+      "tags": [
+        "克莱因 64",
+        "商余",
+        "行列式",
+        "积和式",
+        "3-SAT",
+        "格罗弗搜索"
+      ],
+      "tags_en": [
+        "Klein64",
+        "Quotient and remainder",
+        "Determinant",
+        "Permanent",
+        "3-SAT",
+        "Grover search"
+      ],
+      "theory": [
+        {
+          "label": "§38.29 · Klein64 商余时空里的 P vs NP",
+          "label_en": "§38.29 · P vs NP in the Klein64 Quotient Spacetime",
+          "href": "../zh/ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.html",
+          "href_en": "../en/ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "timeless-sphereless-nested-klein-sandbox",
       "code": "OMEGA//NESTED-KLEIN",
       "title": "无球无时：嵌套克莱因与临时二元定义",
