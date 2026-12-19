@@ -16220,6 +16220,132 @@
       "capture_lock": "links"
     },
     {
+      "id": "triad-radix-hexadecimal-4096-yilin-superoperator-sandbox",
+      "code": "OMEGA//TRIAD-4096",
+      "title": "三层自指平方数基环与 4096 易林超算符",
+      "title_en": "The Three-Tier Squaring Radix Loop and the 4096 Yilin Superoperator",
+      "summary": "在五个三维场景中探索平方数基、八面体上链、伽罗瓦塔、易林四通道和 2730 冯·施陶特锁。",
+      "summary_en": "Explore the squaring radices, octahedral cochains, Galois tower, four Yilin channels, and the 2730 Von Staudt lock in five 3D scenes.",
+      "path": "triad-radix-hexadecimal-4096-yilin-superoperator-sandbox/",
+      "thumbnail": "triad-radix-hexadecimal-4096-yilin-superoperator-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.33",
+      "presets": [
+        "squaring-radix-triad-jet-cap",
+        "octahedral-3-6-12-cochains",
+        "galois-frobenius-b4-tower",
+        "yilin-four-channels-4096",
+        "von-staudt-0xaaa-2730-lock"
+      ],
+      "preset_titles": {
+        "squaring-radix-triad-jet-cap": {
+          "zh": "自指平方数基与射流封顶",
+          "en": "The squaring radix and the jet cap"
+        },
+        "octahedral-3-6-12-cochains": {
+          "zh": "八面体 3、6、12 上链",
+          "en": "The octahedral 3, 6, 12 cochains"
+        },
+        "galois-frobenius-b4-tower": {
+          "zh": "伽罗瓦塔与基映射 𝓑₄",
+          "en": "The Galois tower and the basis map 𝓑₄"
+        },
+        "yilin-four-channels-4096": {
+          "zh": "易林四通道",
+          "en": "The four Yilin channels"
+        },
+        "von-staudt-0xaaa-2730-lock": {
+          "zh": "0xAAA = 2730 冯·施陶特锁",
+          "en": "The 0xAAA = 2730 Von Staudt lock"
+        }
+      },
+      "tags": [
+        "凯莱折叠"
+      ],
+      "tags_en": [
+        "Cayley fold"
+      ],
+      "theory": [
+        {
+          "label": "§38.33",
+          "label_en": "§38.33",
+          "href": "../zh/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.html",
+          "href_en": "../en/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "hexadecimal-klein-bottle-quantum-gravity-sandbox",
       "code": "OMEGA//KLEIN16-QG",
       "title": "十六进制克莱因瓶与量子引力时空",
