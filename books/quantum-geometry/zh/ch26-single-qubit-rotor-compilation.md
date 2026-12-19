@@ -99,7 +99,7 @@ $$
   $$
   \norm{\operatorname{bloch}(M)}^2 = 4\operatorname{Re}(M_{01})^2 + 4\operatorname{Im}(M_{01})^2 + \bigl(\operatorname{Re}(M_{00}) - \operatorname{Re}(M_{11})\bigr)^2 = 1,
   $$
-  结合范数非负性 `norm_nonneg (bloch M)` 由非线性实算术推出 $\norm{\operatorname{bloch}(M)} = 1$。
+  结合范数非负性 $\norm{\operatorname{bloch}(M)} \ge 0$ 由非线性实算术推出 $\norm{\operatorname{bloch}(M)} = 1$。
 
 完整证明由 Lean 内核检查。
 :::

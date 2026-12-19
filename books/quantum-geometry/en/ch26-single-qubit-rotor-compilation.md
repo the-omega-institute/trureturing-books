@@ -97,7 +97,7 @@ In `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:68`, Hermiticity $M^*
   $$
   \norm{\operatorname{bloch}(M)}^2 = 4\operatorname{Re}(M_{01})^2 + 4\operatorname{Im}(M_{01})^2 + \bigl(\operatorname{Re}(M_{00}) - \operatorname{Re}(M_{11})\bigr)^2 = 1,
   $$
-  and nonlinear real arithmetic together with `norm_nonneg (bloch M)` concludes $\norm{\operatorname{bloch}(M)} = 1$.
+  and nonlinear real arithmetic together with norm nonnegativity $\norm{\operatorname{bloch}(M)} \ge 0$ concludes $\norm{\operatorname{bloch}(M)} = 1$.
 
 The full proof is checked by the Lean kernel.
 :::
