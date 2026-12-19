@@ -423,6 +423,29 @@ d_s(H)=\frac{(\log H)^{2-s}}{\pi M(s-2)}+O\big((\log H)^{1-s}\big).
 $$
 记 $L=\log(1/\epsilon)$。若 $H=\epsilon^{-\kappa}$ 且 $\kappa>0$ 固定，则最优代价的量级为 $L^{2-s}$，故该截点下单个尾站点无法把绝对读出失真压至 $o(L^{1-s})$。对任意满足 $H=H(\epsilon)\to\infty$ 的选法，最优单站点代价为 $o(L^{1-s})$ 当且仅当 $\log H/L^{(s-1)/(s-2)}\to\infty$。这是因为主项除以 $L^{1-s}$ 后等于正常数乘以 $\big(\log H/L^{(s-1)/(s-2)}\big)^{-(s-2)}$。上述带内的允许站点可达到同阶上界。估计适用于高度尾部上的正参考测度。联合存活误差、多尾站点和带约束的有符号剖面最优值仍需各自估计。
 
+#### 尾站点数的必要下界
+
+仍固定 $s>2$。对非空有限读出集合 $\Gamma\subset\mathbb R$，记 $n=|\Gamma|$，令 $D_s(H,\Gamma)=\int_{u>H}\min_{r\in\Gamma}|F_s(u)-r|\,dP_0(u)$。逐点选择最近读出使被积函数最小，因此这是尾部使用这些读出所能达到的最小代价。
+
+::: {.theorem #thm-ou-rh-strict-tail-finite-sites title="严格尾部有限读出网格的一致下界" lean="D5/S3/Weil/ZetaTail/TailFiniteSites.referenceLaw_tail_finite_sites_lower"}
+存在常数 $C_s>0$，使对所有充分大的 $H$ 和所有非空有限 $\Gamma$，
+$$
+D_s(H,\Gamma)\ge W_s(H)-C_s n\,(\log H)^{1-s}.
+$$
+:::
+
+::: proof
+对读出 $r$，用 $g_r(u)=(F_s(u)-|F_s(u)-r|)_+$ 表示相对于零读出的正节省量。$r\le0$ 时，$g_r$ 在尾部为零。$r>0$ 时，节省量至多为 $r$，且只有 $F_s(u)>r/2$ 时才可能为正。置 $R=r/2$、$B=\max(H,R)$、$T=\max(H,R(\log B)^s)$。当 $H$ 充分大，由 $(\log u)^s\ge1$，$u>H$ 且 $F_s(u)>R$ 蕴含 $u>R$。因此 $u>B$，进而 $u>R(\log B)^s$，故 $u>T$。严格尾质量界给出 $\int_{u>H}g_r\,dP_0\le r\,m(T)=O(r\log T/T)$。若 $T=H$，用 $R(\log B)^s\le H$ 和 $B\ge H$。否则 $T=R(\log B)^s$，且 $\log T=\log R+s\log\log B\le(1+s)\log B$。两种情形中，节省量均有对 $r$ 一致的上界 $C_s(\log H)^{1-s}$。逐点选择最近读出的节省量至多为各个读出正节省量之和。对该和积分即得所需下界。
+:::
+
+置 $a_s=1/(\pi M(s-2))$ 和 $\ell=\log H$。由尾矩展开，$D_s(H,\Gamma)/\ell^{1-s}\ge a_s\ell-C_s n-O(1)$。如果站点预算至少为一且按 $o(\ell)$ 增长，预算内各允许网格的失真下确界渐近于 $a_s\ell^{2-s}$。下界适用于所有网格，前面的单站点构造给出同阶同系数的上界。若 $H=\epsilon^{-\kappa}$ 且 $\kappa>0$ 固定，任何使 $D_s(H,\Gamma)=o((\log(1/\epsilon))^{1-s})$ 的网格都必须满足 $\liminf_{\epsilon\downarrow0}n/\log(1/\epsilon)\ge a_s\kappa/C_s$。
+
+同一估计还可用于更远的尾部。取 $B_s\ge0$ 控制归一化不等式的余项，置
+$$
+\ell_*=\max\left\{\ell,\ 1+\frac{2(C_s n+B_s)}{a_s}\right\}.
+$$
+在 $T=\exp(\ell_*)\ge H$ 以上使用同一网格。此时 $C_s n+B_s\le a_s\ell_*/2$，且 $T$ 以下的被积函数非负，故 $D_s(H,\Gamma)\ge(a_s/2)\ell_*^{\,2-s}$。取 $H=\epsilon^{-\kappa}$ 和 $L=\log(1/\epsilon)$，必要条件可加强为 $n/L^{(s-1)/(s-2)}\to\infty$。上述下界除以 $L^{1-s}$ 后，等于正常数乘以 $(\ell_*/L^{(s-1)/(s-2)})^{2-s}$，而定义 $\ell_*$ 的最大值算式中，第二项为 $(2C_s/a_s)n+O(1)$。达到这一精度的充分站点预算和同时成立的存活误差界仍待估计。
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
