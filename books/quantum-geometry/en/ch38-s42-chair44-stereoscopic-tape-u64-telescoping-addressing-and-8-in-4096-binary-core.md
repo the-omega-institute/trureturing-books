@@ -244,7 +244,7 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 
 With the formal computation theory ([§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)), its numerically audited engineering prototypes ([§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)), and the native-`u64` `Chair44` stereoscopic addressing tape (§38.42) all in place, Chapter 38 now hands the baton to **[Chapter 39, *Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models (AXIOM-Ω)*](ch39-axiom-omega-grand-unification.md)**, culminating in the folded-Octarcon sequence [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md).
 
-[]{#chair-tape64-full-lab}
+<a id="chair-tape64-full-lab"></a>
 
 ::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" height="620"}
 Full interactive laboratory (`OMEGA//CHAIR-TAPE64`): unites all five native-`u64` `Chair44` stereoscopic addressing experiments—`chairtile64-u64-folding-bit42-socket` (`56 + 8` chair body and `bit 42` socket), `luban-keystone-7arms-inward-flip` (central Luban keystone `0x0000026006600000` and seven inward-flipped arms $8 \times 7 = 56$), `chairaddr64-20level-telescoping-zoom` (`4 + 20 × 3` twenty-level telescoping bijection and `(524289, 262145, 131073)` round-trip), `telescoping-4096-peeler-73chairs-plus-8` (`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` four-shell peeler and `8` escape codes), and `f16-boolean-idempotent-8-core-vs-turing` ($\mathbb{F}_{16}^3$ Boolean idempotent `8`-core vs. 1D Turing `+1` carry crosstalk)—with 3D orbit controls, `NUM`/`MODEL` lenses, and the silicon-cache `OPEN` evidence drawer.

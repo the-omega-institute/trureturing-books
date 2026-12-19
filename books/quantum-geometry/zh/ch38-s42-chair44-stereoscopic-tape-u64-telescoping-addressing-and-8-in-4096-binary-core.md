@@ -244,7 +244,7 @@ $$
 
 随着正式计算理论（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)）、经数值核验的工程原型（[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)）以及原生 `u64` `Chair44` 立体寻址纸带（§38.42）全部收束，第三十八章正式将接力棒递向全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**，并在折叠弧元系列 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md) 收束。
 
-[]{#chair-tape64-full-lab}
+<a id="chair-tape64-full-lab"></a>
 
 ::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" height="620"}
 完整实验室（`OMEGA//CHAIR-TAPE64`）：串联五大 `Chair44` 原生 64 位立体寻址实验卡——`chairtile64-u64-folding-bit42-socket`（`56 + 8` 椅身与 `bit 42` 插槽）、`luban-keystone-7arms-inward-flip`（鲁班中心拱心石 `0x0000026006600000` 与七外臂向心翻转 $8 \times 7 = 56$）、`chairaddr64-20level-telescoping-zoom`（`4 + 20 × 3` 二十级望远镜双射与深点 `(524289, 262145, 131073)` 往返）、`telescoping-4096-peeler-73chairs-plus-8`（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 四壳剥离与 `8` 枚逃逸码）及 `f16-boolean-idempotent-8-core-vs-turing`（$\mathbb{F}_{16}^3$ 布尔幂等 `8` 核对比图灵纸带 `+1` 进位串扰）；支持三维自由旋转、`NUM`／`MODEL` 双透镜切换及硬件缓存 `OPEN` 边界抽屉核查。
