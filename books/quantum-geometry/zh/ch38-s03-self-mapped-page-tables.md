@@ -50,7 +50,7 @@ $$
 :::
 
 ::: proof
-第 1 款在函数相等假设 $g(a_0) = \operatorname{diagonal}(f, g)$ 两端同时对同一地址参数 $a_0$ 求值（`congrFun`），左端得 $g(a_0, a_0)$，右端按定义展开为 $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$，对称即得 $f(g(a_0, a_0)) = g(a_0, a_0)$。第 2 款前两项直接由 `diagonal` 与 `IsEscaped` 定义展开；第三项用反证法，倘若某张表 $h$ 未被逃逸，则存在落点地址 $a_0$ 使 $h(a_0) = \operatorname{diagonal}(f, h)$，由第 1 款立得 $f(h(a_0, a_0)) = h(a_0, a_0)$，与 $\forall y,\; f(y) \neq y$ 矛盾；第四项显式取恒等自映射 $f_0 = \mathrm{id}_{\mathrm{Bool}}$ 与常值表 $g_0(\mathrm{unit}, \mathrm{unit}) = \mathrm{false}$，在唯一自寻址槽位 `unit` 处捕获不动点而证伪逃逸。第 3 款由 $\sqrt{5} > 0$ 得 $\varphi > 0$，并在 $x > 0$ 时去分母将 $1 + 1/x = x$ 化为二次因式分解 $(x - \varphi)(x + \varphi - 1) = 0$，由 $x + \varphi - 1 > 0$ 消去负根，唯一锁定 $x = \varphi$。完整证明由 Lean 内核检查。
+第 1 款在函数相等假设 $g(a_0) = \operatorname{diagonal}(f, g)$ 两端同时对同一地址参数 $a_0$ 逐点求值，左端得 $g(a_0, a_0)$，右端按定义展开为 $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$，对称即得 $f(g(a_0, a_0)) = g(a_0, a_0)$。第 2 款前两项直接由 `diagonal` 与 `IsEscaped` 定义展开；第三项用反证法，倘若某张表 $h$ 未被逃逸，则存在落点地址 $a_0$ 使 $h(a_0) = \operatorname{diagonal}(f, h)$，由第 1 款立得 $f(h(a_0, a_0)) = h(a_0, a_0)$，与 $\forall y,\; f(y) \neq y$ 矛盾；第四项显式取恒等自映射 $f_0 = \mathrm{id}_{\mathrm{Bool}}$ 与常值表 $g_0(\mathrm{unit}, \mathrm{unit}) = \mathrm{false}$，在唯一自寻址槽位 `unit` 处捕获不动点而证伪逃逸。第 3 款由 $\sqrt{5} > 0$ 得 $\varphi > 0$，并在 $x > 0$ 时去分母将 $1 + 1/x = x$ 化为二次因式分解 $(x - \varphi)(x + \varphi - 1) = 0$，由 $x + \varphi - 1 > 0$ 消去负根，唯一锁定 $x = \varphi$。完整证明由 Lean 内核检查。
 :::
 
 为了让读者亲手触摸“把页表自己的基址写进零号槽位”如何将 `p = *p` 化为最具体的有限离散代数，我们在下框中完整推演一座 $N$ 槽位页目录的多级解引用算术：
