@@ -48,6 +48,10 @@
 
      严格满足 $M_{\mathrm{bin8}} \mathbin{\&} M_{\mathrm{body56}} = \mathtt{0x0000000000000000}$ 与 $M_{\mathrm{bin8}} \mathbin{|} M_{\mathrm{body56}} = \mathtt{0xFFFFFFFFFFFFFFFF}$。
 
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="chairtile64-u64-folding-bit42-socket" height="500"}
+原生 `u64` 折叠为 `ChairTile64` 立体原胞与 `bit 42` 插槽（`OMEGA//CHAIR-TAPE64` · `chairtile64-u64-folding-bit42-socket`）：在 $[0,4)^3$ 四进制三维位序 $\operatorname{idx}(x,y,z)=x+4y+16z$ 下将 64 个触发器比特位折叠为 `56-bit` 椅形体 $M_{\mathrm{body56}} = \mathtt{0x33FF33FFFFFFFFFF}$ 与右上前 `8-bit` 二进制读写窗 $M_{\mathrm{bin8}} = \mathtt{0xCC00CC0000000000}$（在当下焦点 `bit 42` 严密插接，`NUM` / `MODEL`）。
+:::
+
 2. **鲁班锁中心拱心石（`bit 21` 至缺口 `bit 42`）与七外臂向心翻转：根治常规八叉树中心断层（`手工推导` / `NUM` + `MODEL`）**：
    为什么常规三维八叉树（把 $[0,4)^3$ 切成 $8$ 块互不交叠的 $2\times 2\times 2$ 小立方体）不能充当无缝的“立体纸带”？因为在常规八叉树中，$8$ 块子立方体的闭包共同交于母体中心 $(2,2,2)$，两块的闭包也可以共面或共棱。对于没有邻接链接的指针树，游标跨过子块边界时需要经由共同祖先切换分支。而在 `ChairTile64` 中，`56-bit` 椅形本体 $M_{\mathrm{body56}}$ 依然精确分裂为**整整 $8 = 2^3$ 座半尺度 $7$-格基础子椅**（$56 = 8 \times 7$，完美对齐 `3-bit` 八进制槽位 `0..7`），却改用**三维鲁班锁式的中心拱心石咬合**：
    - **`1` 座中心鲁班拱心石子椅 $\mathcal{K}_{\mathrm{center}} := [1, 3)^3 \setminus \{(2, 2, 2)\}$（槽位 `d = 7`，`popcount = 7`）**：横跨母体正中央，从其余 $7$ 个外卦限 $e \in \{0,1\}^3 \setminus \{(1,1,1)\}$ 中**各咬入 $1$ 颗内角体素** $(1+e_x, 1+e_y, 1+e_z)$（位索引 `{21, 22, 25, 26, 37, 38, 41}`），将七个空间方向在中心三维实体锁死：
@@ -69,6 +73,10 @@
      $$
 
      八枚 `7-bit` 子椅掩码加一枚 `8-bit` 二进制读写窗掩码两两按位与恒为 `0`，按位或精确拼满整枚 `u64`（$7 + 7\times 7 + 8 = 56 + 8 = 64$）。
+
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="luban-keystone-7arms-inward-flip" height="500"}
+鲁班中心拱心石与七外臂向心翻转咬合（`OMEGA//CHAIR-TAPE64` · `luban-keystone-7arms-inward-flip`）：将 `56-bit` 椅身不交拆分为 `1` 座中心鲁班拱心石子椅 $M_{\mathrm{center7}} = \mathtt{0x0000026006600000}$（横跨内极 `bit 21` 至缺口插槽 `bit 42`）加 `7` 座缺口向心翻转 $m \mapsto 7 \oplus m$ 的外臂子椅（各 `7 bits`，$8 \times 7 = 56$），消除常规八叉树中心断层（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -118,6 +126,10 @@
 
      `ChairAddr64` 的低 60 位可用逻辑移位移除最低八进制槽位或为一个新槽位留出空间。操作时单独保留头部并记录有效深度，所得地址的几何位置由壳规则确定。
 
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="chairaddr64-20level-telescoping-zoom" height="500"}
+二十级无指针望远镜地址字 `ChairAddr64`（`OMEGA//CHAIR-TAPE64` · `chairaddr64-20level-telescoping-zoom`）：以高 `4 bits` 顶层手性帧头配低 `60 bits` 的 `20` 枚 `3-bit` 八进制槽位，经手性递推 $\operatorname{stepOrient}(o,d)$ 与角区望远镜剥壳全双射覆盖 $2^{60}$ 体素，并逐级核验深点 $(524{,}289, 262{,}145, 131{,}073)$ 的精确编解码往返（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.42.3 为什么 `4096` 中只有 `8` 位属于传统二进制：`73 × 56 + 8` 望远镜剥壳、$\mathbb{F}_{16}^3$ 布尔幂等核与超算符静态交集的三路合龙 {#sec-ch38-42-3}
@@ -143,6 +155,10 @@
 
      注意前 $7$ 枚外卦限逃逸码满足 $512 d_3 + 73(7 - d_3) = 511 + 439 d_3$（$d_3 = 0, \dots, 6$），相邻公差恒为**素数 $439 = 512 - 73$**，第 $8$ 枚中心轴逃逸码则直达顶极点 $(7,7,7,7)_8 = \mathbf{4095} = \mathtt{0xFFF}_{16}$！
 
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="telescoping-4096-peeler-73chairs-plus-8" height="500"}
+`12-bit`（`4096`）四壳望远镜剥离与 `73 × 56 + 8` 全双射（`OMEGA//CHAIR-TAPE64` · `telescoping-4096-peeler-73chairs-plus-8`）：逐层剥开 $[0,16)^3$ 立方体的四层嵌套壳 `[3584, 448, 56, 8]`——前三壳合为 `4088 = 73 × 56` 非二元椅形立体场，唯有 `8` 枚三重穿喉逃逸码 `{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}` 抵达角落 `[14,16)³` 的 `8` 格二进制核（`NUM`）。
+:::
+
 2. **路径二 · 十六进制伽罗瓦空间 $\mathbb{F}_{16}^3$ 的布尔幂等不动点定理（$z^2 = z \iff z \in \mathbb{F}_2$，`手工推导` / `NUM` + `文献结果`）**：
    从代数逻辑本源看，什么叫“传统二元就是二进制”？乔治·布尔（Boole 1854）赋予传统二元论（非真即假、幂等落锁、无中间叠加相位）的定义公理正是**乘法幂等律 $z^2 = z$**。在十六进制单轴伽罗瓦域 $\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4 + \zeta + 1)$ 中（Lidl & Niederreiter 1997）：
    - 二次多项式 $z^2 - z = z(z + 1) = 0$ 在域 $\mathbb{F}_{16}$ 上至多有两个根，恰为素域 $\mathbb{F}_2 = \{0, 1\}$（对比 $z^4 = z$ 筛出 $4$ 元量子子域 $\mathbb{F}_4$，而余下 $16 - 4 = 12$ 枚纯十六进制穿喉元满足 $z^4 \neq z,\; z^{16} = z$）；
@@ -165,6 +181,10 @@
    | **跨中心邻接与进位串扰** | `+1` 触发最坏 $64$ 位跨轴级联进位污染 | 在指针树中经共同祖先寻找邻点，或在莫顿索引上执行坐标运算 | 中心拱心石 `0x0000026006600000`（`bit 21..41`）实体咬合七外臂；各 `3-bit` 槽位独立装填，坐标偏移按整数相加 |
    | **单字寻址范围与变焦** | $1\text{D}$ 线性偏移，无内生多尺度手性结构 | 指针八叉树每个有八个子节点的内部节点使用 `64-bit × 8` 堆指针；线性八叉树缺中心拱心石 | 单枚 `u64`（`20 × 3 + 4 bits`）无指针全双射寻址 $2^{60}$ 体素；低 60 位可用逻辑移位操作八进制槽位 |
    | **`4096`（`12-bit`）传统二进制占比** | 全 `4096` 视作同质一维二进制地址槽 | 全 `4096` 视作同质立方体素，无二元／非二元内禀分层 | 仅 **`8 / 4096`（`1/512 ≈ 0.195%`）** 为传统二进制核（`z² = z` / Shell 0）；**`4088 = 73 × 56`** 为立体椅场 |
+
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="f16-boolean-idempotent-8-core-vs-turing" height="500"}
+$\mathbb{F}_{16}^3$ 布尔幂等 `8` 核与一维图灵进位串扰对照（`OMEGA//CHAIR-TAPE64` · `f16-boolean-idempotent-8-core-vs-turing`）：对照十六进制伽罗瓦空间 $\mathbb{F}_{16}^3$ 中布尔幂等定义 $z^2 = z$ 唯一筛出的 `8 / 4096`（`1/512`）传统二进制不动点与一维图灵纸带 `+1` 指针进位跨轴串扰（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -223,3 +243,9 @@ $$
 **把图灵机的一维进位纸带换作原生 `u64` 嵌套的 `Chair44` 三维立体寻址带，计算机存储与宇宙几何底座在同一枚 64 位字内完成了最后的榫卯合拢：中心鲁班拱心石（`0x0000026006600000`）从对径内极 `bit 21` 伸展至当下焦点凹槽 `bit 42`，稳稳锁住 `7` 座向心翻转的外臂子椅与 `8-bit` 二进制读写窗（`0xCC00CC0000000000`）；而在完整的 `4096`（$16^3$）变易包络里，传统非此即彼的二进制布尔核（$z^2 = z$ / Shell 0）不过是角落里仅占 `8 / 4096 = 1/512` 的极薄读数窗口，余下 `4088 = 73 × 56` 的浩瀚腹地全由跨尺度自相似咬合的三维椅形立体场生生不息地铺满。**
 
 随着正式计算理论（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)）、经数值核验的工程原型（[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)）以及原生 `u64` `Chair44` 立体寻址纸带（§38.42）全部收束，第三十八章正式将接力棒递向全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**，并在折叠弧元系列 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md) 收束。
+
+[]{#chair-tape64-full-lab}
+
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" height="620"}
+完整实验室（`OMEGA//CHAIR-TAPE64`）：串联五大 `Chair44` 原生 64 位立体寻址实验卡——`chairtile64-u64-folding-bit42-socket`（`56 + 8` 椅身与 `bit 42` 插槽）、`luban-keystone-7arms-inward-flip`（鲁班中心拱心石 `0x0000026006600000` 与七外臂向心翻转 $8 \times 7 = 56$）、`chairaddr64-20level-telescoping-zoom`（`4 + 20 × 3` 二十级望远镜双射与深点 `(524289, 262145, 131073)` 往返）、`telescoping-4096-peeler-73chairs-plus-8`（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 四壳剥离与 `8` 枚逃逸码）及 `f16-boolean-idempotent-8-core-vs-turing`（$\mathbb{F}_{16}^3$ 布尔幂等 `8` 核对比图灵纸带 `+1` 进位串扰）；支持三维自由旋转、`NUM`／`MODEL` 双透镜切换及硬件缓存 `OPEN` 边界抽屉核查。
+:::
