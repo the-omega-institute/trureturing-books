@@ -1438,6 +1438,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.36.2 第 2 条末（$64 \times 64$ 刘维尔转移秩 `64 → 8 → 1` 对比崔秩段之后、第 3 条之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `liouville-choi-64-8-1-duality` |
 | 第三十八章 | §38.36.3 末（秩—零度商余总账与条件性零空间质量诠释对照表之后、§38.36.4 之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `jet-nilpotent-rank-nullspace-mass` |
 | 第三十八章 | §38.36 末（转入 §38.37 过渡段之后） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` 完整实验室 |
+| 第三十八章 | §38.38.1 第 1 条（一维标量 `+1` 跨轴进位串扰对比无进位 $\operatorname{flip}_X$ 段之后、第 2 条之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `carry-crosstalk` |
+| 第三十八章 | §38.38.1 末（第 2 条 $\mathbb{F}_2^3$ 纯布尔叉积与特征 $2$ 对称边界段之后、§38.38.2 之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `boolean-cross-product` |
+| 第三十八章 | §38.38.2 第 2 条（二阶 $(\mathbf{2}\times\mathbf{2})^3 \cong \mathbf{2}^3\times\mathbf{2}^3$ 拆线与 `42 / 21` 去魅段之后、第 3 条之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `tier2-unzip` |
+| 第三十八章 | §38.38.2 末（第 3 条三阶 $(\mathbf{2}^3\times\mathbf{2})^3$ 拆线、右投影 $\pi_2$ 与 `2730 / 1365` 段之后、§38.38.3 之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `tier3-projection` |
+| 第三十八章 | §38.38.4 例题（跨轴进位、纯布尔叉积、二三阶纯连线分配与 $\binom{d}{2}=d$ 账本之后、开放问题之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `dimension-three` |
+| 第三十八章 | §38.38 末（转入 §38.39 过渡段之后） | `bare-binary-3d-orthogonality-wiring-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
