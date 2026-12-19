@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { playsAfter, session, stageFirstChecks, solidPixels } from '../../../../tools/node/viz-testkit.mjs';
+import { playsAfter, session, stageFirstChecks, solidPixels, settle } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'chair44-stereoscopic-tape-u64-addressing-sandbox';
@@ -79,6 +79,29 @@ async function exactChecks() {
     '01111111 → 10000000\n8 bit flips',
     '(1, 1, 1) → (2, 1, 1)\n(21 & ~3) | 2 = 22',
   ]);
+  for (const [fraction, caption, expected] of [
+    [0, 'Initial addresses', '01111111'],
+    [0.1, 'Initial addresses', '01111111'],
+    [0.12, 'Ripple carry', '01111110'],
+    [0.25, 'Ripple carry', '01111100'],
+    [0.35, 'Ripple carry', '01111000'],
+    [0.45, 'Ripple carry', '01110000'],
+    [0.56, 'Ripple carry', '01100000'],
+    [0.67, 'Ripple carry', '01000000'],
+    [0.78, 'Ripple carry', '00000000'],
+    [0.89, 'Read result', '10000000'],
+    [1, 'Read result', '10000000'],
+  ]) {
+    await scrub(fraction);
+    await settle(page);
+    const digits = (await page.locator('#stage .tags .tag:visible').allTextContents())
+      .filter(text => /^[01]$/.test(text)).reverse().join('');
+    equal('Carry phase matches displayed tape at ' + fraction, [
+      await page.locator('#stageSub').textContent(),
+      await page.locator('#phases .current').textContent(),
+      digits,
+    ], [caption, caption, expected]);
+  }
 }
 
 async function controlChecks(label, lang) {

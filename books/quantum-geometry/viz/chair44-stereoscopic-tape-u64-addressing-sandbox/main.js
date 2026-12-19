@@ -445,10 +445,14 @@ function drawPeeler(view, phase) {
   return uniform((remainingSide / 2 - 0.5) * unit);
 }
 
+function carryStepsShown(t) {
+  return Math.min(ripple.steps.length, Math.floor(t * (ripple.steps.length + 1)));
+}
+
 function drawBoolean(view, t) {
   const left = across(-0.97, comparisonCamera[0]);
   const right = across(0.57, comparisonCamera[0]);
-  const shownSteps = Math.min(ripple.steps.length, Math.floor(t * (ripple.steps.length + 1)));
+  const shownSteps = carryStepsShown(t);
   for (const step of ripple.steps) {
     const changed = step.position < shownSteps;
     const current = step.position === shownSteps - 1;
@@ -557,7 +561,14 @@ function mount() {
   const scrub = $('scrubHandle');
   const sampleSelect = $('sample');
   const scene = kit.solid(stage, { canvas: $('cv'), radius: 0.32, cy: 0.52, wheel: false, onChange: () => paint() });
-  const phase = () => Math.min(cardsData[state.preset].phases.length - 1, Math.floor(state.t * cardsData[state.preset].phases.length));
+  const phase = () => {
+    if (state.preset === booleanId) {
+      const shown = carryStepsShown(state.t);
+      if (shown === 0) return 0;
+      return shown === ripple.steps.length ? 2 : 1;
+    }
+    return Math.min(cardsData[state.preset].phases.length - 1, Math.floor(state.t * cardsData[state.preset].phases.length));
+  };
   const level = () => Math.min(LEVELS - 1, Math.floor(state.t * LEVELS));
 
   let fit = 1;
