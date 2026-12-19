@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e5546008845fffc4869731aa6422927ed39985f3",
-  "pinned_at": "2026-12-19T20:40:41Z",
+  "commit": "5a8d6d3369eebc4672c5a64142ea1cd3f84a3efe",
+  "pinned_at": "2026-12-19T21:43:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21392,7 +21392,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/GeometricSurvivalQuantization",
       "name": "CostTransport.GeometricSurvivalQuantization.geometric_quantization_stability",
       "kind": "theorem",
-      "statement_id": "sha256:d5530b2cd1c260a2571a522214b4a8e7de01fcb4438aa6ba2eb428fd40908b41",
+      "statement_id": "sha256:6ba9de28a00473c4516f7868e388c88ebc86479379eed4650b4cf9d4b07969dc",
       "line": 235,
       "signature": "theorem geometric_quantization_stability (μ : Measure ℝ) [IsFiniteMeasure μ] {a q : ℝ} (ha : 0 < a) (hq : 1 < q) (n : ℕ) (hμ : ∀ᵐ w ∂μ, a ≤ w) (Δ : NNReal) (d pos neg : ℝ) (hf : (feasible μ Δ d pos neg).Nonempty) (R : ℝ → ℝ) {M : ℝ} (hR : ∀ t, 0 ≤ t → |R t| ≤ M) : let B",
       "axioms": [
@@ -21405,7 +21405,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/GeometricSurvivalQuantization",
       "name": "CostTransport.GeometricSurvivalQuantization.geometric_radius_lower_bound",
       "kind": "theorem",
-      "statement_id": "sha256:d5530b2cd1c260a2571a522214b4a8e7de01fcb4438aa6ba2eb428fd40908b41",
+      "statement_id": "sha256:6ba9de28a00473c4516f7868e388c88ebc86479379eed4650b4cf9d4b07969dc",
       "line": 97,
       "signature": "theorem geometric_radius_lower_bound {a q : ℝ} (ha : 0 < a) (hq : 1 < q) (n : ℕ) (v : Fin n → ℝ) (hv : ∀ i, 0 < v i) : ∃ w ∈ Icc a (a*q^(2*n)), ∀ i, 1-1/q ≤ cost w (v i)",
       "axioms": [
@@ -21496,7 +21496,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization",
       "name": "CostTransport.OrderedJointQuantization.exists_geometric_graph",
       "kind": "theorem",
-      "statement_id": "sha256:9d82108938f412c1b0fa3d0c9b8ad4bb15b5998047ee67ef54e8df741167250b",
+      "statement_id": "sha256:f0b7aa1d03ac9363f7f8ee62bc3ff7064d9534512c8baa1a2c402d6c996255b2",
       "line": 278,
       "signature": "theorem exists_geometric_graph (μ : Measure ℝ) [IsFiniteMeasure μ] (S : Set ℝ) (hS : MeasurableSet S) (hμ : ∀ᵐ w ∂μ, w ∈ S) (hpos : ∀ w ∈ S, 0 < w) (F : ℝ → ℝ) (hF : Measurable F) (hFi : Integrable F μ) (a q b η : ℝ) (ha : 0 < a) (hq : 1 ≤ q) (n m : ℕ) (v : ℝ) (hv : v ∈ S) : let A",
       "axioms": [
@@ -52398,7 +52398,7 @@
       "module": "D5/S3/Weil/ZetaTail/TailCriticalJointSites",
       "name": "D5.S3.Weil.ZetaTail.TailCriticalJointSites.referenceLaw_tail_critical_sites_joint",
       "kind": "theorem",
-      "statement_id": "sha256:ced8e89c162019b98504066cbdb5578efe4b9ac8f1c108285d478f316e3a8e1e",
+      "statement_id": "sha256:529dbe71a790653d674d6dd546523590d2e64bc1450c85d3efaea719203a4397",
       "line": 689,
       "signature": "theorem referenceLaw_tail_critical_sites_joint (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) (n : ℝ → ℕ) (hn : Tendsto (fun L => (n L : ℝ)/(L^2*(Real.log L)^2)) atTop atTop) {a B : ℝ} (ha : 0 < a) : ∀ δ > (0 : ℝ), ∀ᶠ L : ℝ in atTop, let H",
       "axioms": [
@@ -52437,9 +52437,22 @@
       "module": "D5/S3/Weil/ZetaTail/TailFiniteSites",
       "name": "D5.S3.Weil.ZetaTail.TailFiniteSites.referenceLaw_tail_finite_sites_lower",
       "kind": "theorem",
-      "statement_id": "sha256:cf0c26057cacf457bb0b81132a8b92eb87f94849ff7abcb0574f630df30346e7",
+      "statement_id": "sha256:9a1fa4284b71f0468fafe1a82644652dad1a5568b84f2438b80c6fb8f0e02150",
       "line": 207,
       "signature": "theorem referenceLaw_tail_finite_sites_lower (s : ℝ) (hs : 2 < s) : ∃ C : ℝ, 0 < C ∧ ∀ᶠ H : ℝ in atTop, ∀ (Γ : Finset ℝ) (hne : Γ.Nonempty), let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailSubcriticalJointSites.referenceLaw_tail_subcritical_sites_joint_iff": {
+      "module": "D5/S3/Weil/ZetaTail/TailSubcriticalJointSites",
+      "name": "D5.S3.Weil.ZetaTail.TailSubcriticalJointSites.referenceLaw_tail_subcritical_sites_joint_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4a8d0e14057a475bb2f2d0514fdf203d068ad389eb7f02d553e5faec3aff63bc",
+      "line": 513,
+      "signature": "theorem referenceLaw_tail_subcritical_sites_joint_iff (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) {κ a B : ℝ} (hκ₀ : 1/4 < κ) (hκ₁ : κ < 1/3) (ha : 0 < a) (hB : 0 < B) (n : ℝ → ℕ) : (∀ δ > (0 : ℝ), ∀ᶠ L : ℝ in atTop, let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
