@@ -423,6 +423,29 @@ d_s(H)=\frac{(\log H)^{2-s}}{\pi M(s-2)}+O\big((\log H)^{1-s}\big).
 $$
 For $L=\log(1/\epsilon)$ and $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, the optimal cost has order $L^{2-s}$, so a single tail site at this cutoff cannot give $o(L^{1-s})$ absolute readout distortion. For any choice $H=H(\epsilon)\to\infty$, the best one-site cost is $o(L^{1-s})$ exactly when $\log H/L^{(s-1)/(s-2)}\to\infty$. Indeed the normalized leading term is a positive constant times $\big(\log H/L^{(s-1)/(s-2)}\big)^{-(s-2)}$. An allowed site in the stated band achieves the same order of cost. The estimate concerns the positive reference measure on the ordinate tail. Joint survival error, multiple tail sites and the constrained signed-profile optimum require separate estimates.
 
+#### A necessary number of tail sites
+
+Fix the same $s>2$. For a nonempty finite set $\Gamma\subset\mathbb R$ of marks, let $n=|\Gamma|$ and write $D_s(H,\Gamma)=\int_{u>H}\min_{r\in\Gamma}|F_s(u)-r|\,dP_0(u)$. This is the smallest readout cost for a map using those marks on the tail, since the nearest mark minimizes the integrand at each ordinate.
+
+::: {.theorem #thm-ou-rh-strict-tail-finite-sites title="Uniform lower bound for finite strict-tail grids" lean="D5/S3/Weil/ZetaTail/TailFiniteSites.referenceLaw_tail_finite_sites_lower"}
+There is a constant $C_s>0$ such that for all sufficiently large $H$ and every nonempty finite $\Gamma$,
+$$
+D_s(H,\Gamma)\ge W_s(H)-C_s n\,(\log H)^{1-s}.
+$$
+:::
+
+::: proof
+For a mark $r$, bound its positive saving over the zero mark by $g_r(u)=(F_s(u)-|F_s(u)-r|)_+$. For $r\le0$ this is zero on the tail. For $r>0$ it is at most $r$ and can be positive only when $F_s(u)>r/2$. Put $R=r/2$, $B=\max(H,R)$ and $T=\max(H,R(\log B)^s)$. For large $H$ the condition $F_s(u)>R$ with $u>H$ implies $u>R$, since $(\log u)^s\ge1$. Thus $u>B$ and $u>R(\log B)^s$, so $u>T$. The strict mass bound gives $\int_{u>H}g_r\,dP_0\le r\,m(T)=O(r\log T/T)$. When $T=H$, use $R(\log B)^s\le H$ and $B\ge H$. Otherwise $T=R(\log B)^s$, and $\log T=\log R+s\log\log B\le(1+s)\log B$. Both cases bound the saving by $C_s(\log H)^{1-s}$ uniformly in $r$. The sum of the positive savings dominates the gain from choosing the nearest mark. Integrating that sum gives the bound.
+:::
+
+Write $a_s=1/(\pi M(s-2))$ and $\ell=\log H$. The moment expansion now gives $D_s(H,\Gamma)/\ell^{1-s}\ge a_s\ell-C_s n-O(1)$. If the site budget is at least one and grows as $o(\ell)$, the infimal distortion over allowed grids within that budget is asymptotic to $a_s\ell^{2-s}$. The lower bound holds for all grids and the preceding one-site construction supplies a matching upper bound. For $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, any grids meeting $D_s(H,\Gamma)=o((\log(1/\epsilon))^{1-s})$ must satisfy $\liminf_{\epsilon\downarrow0}n/\log(1/\epsilon)\ge a_s\kappa/C_s$.
+
+The same estimate can be applied on a farther tail. Choose $B_s\ge0$ to bound the remainder in the normalized inequality and put
+$$
+\ell_*=\max\left\{\ell,\ 1+\frac{2(C_s n+B_s)}{a_s}\right\}.
+$$
+Use the same grid above $T=\exp(\ell_*)\ge H$. There $C_s n+B_s\le a_s\ell_*/2$, and the integrand is nonnegative on the portion below $T$. This gives $D_s(H,\Gamma)\ge (a_s/2)\ell_*^{\,2-s}$. With $H=\epsilon^{-\kappa}$ and $L=\log(1/\epsilon)$, the necessary condition strengthens to $n/L^{(s-1)/(s-2)}\to\infty$. Indeed the lower bound divided by $L^{1-s}$ is a positive constant times $(\ell_*/L^{(s-1)/(s-2)})^{2-s}$, and the second argument of the maximum defining $\ell_*$ is $(2C_s/a_s)n+O(1)$. A sufficient site budget for this accuracy and a simultaneous survival estimate remain open here.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives

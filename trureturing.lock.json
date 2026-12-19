@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "668f6931dafc72ab740d561a3ef0fa0978f1e557",
-  "pinned_at": "2026-12-19T14:07:06Z",
+  "commit": "a30eb65a15e746a9a13061198366c66a701e2756",
+  "pinned_at": "2026-12-19T14:49:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52375,6 +52375,19 @@
       "statement_id": "sha256:e99fac77b7cc346cd6f16762b237ac9fc2e250da9680f5c47004db607800ebc6",
       "line": 262,
       "signature": "theorem referenceLaw_tail_anchor_bounds (s : ℝ) (hs : 2 < s) (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) : ∀ᶠ H : ℝ in atTop, let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailFiniteSites.referenceLaw_tail_finite_sites_lower": {
+      "module": "D5/S3/Weil/ZetaTail/TailFiniteSites",
+      "name": "D5.S3.Weil.ZetaTail.TailFiniteSites.referenceLaw_tail_finite_sites_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:5e91b29d5953bf9a5a2ecc57e25162ca3df7a41646552b08f2bfe20e7ae1bbd4",
+      "line": 207,
+      "signature": "theorem referenceLaw_tail_finite_sites_lower (s : ℝ) (hs : 2 < s) : ∃ C : ℝ, 0 < C ∧ ∀ᶠ H : ℝ in atTop, ∀ (Γ : Finset ℝ) (hne : Γ.Nonempty), let F",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
