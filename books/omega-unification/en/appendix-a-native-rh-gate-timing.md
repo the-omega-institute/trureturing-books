@@ -321,7 +321,20 @@ At zero capacity, feasibility forces $d_{\mathrm{out}}=0$, and the interval is $
 
 For $t\in[t_0,t_1]$ the complement contributes exactly $d_{\mathrm{out}}-tr$ to survival. Its largest magnitude on the window is $\max(|d_{\mathrm{out}}-t_0r|,|d_{\mathrm{out}}-t_1r|)$. Clip $2d_{\mathrm{out}}/(t_0+t_1)$ to the attainable interval to obtain $r_*$. The minimum uniform contribution is $\max(|d_{\mathrm{out}}-t_0r_*|,|d_{\mathrm{out}}-t_1r_*|)$, and one correction realizes it for the entire window. Writing this minimum as $E_*$, a feasible profile with moment $r$ reaches magnitude at least $E_*+t_0|r-r_*|$ at some threshold in the window. Thus every optimal profile has moment $r_*$. This minimizes the magnitude of the complement's contribution itself. The combined in-window and complement discrepancy also depends on the transported profile's in-window contribution. [Optimal window correction](lean:D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.exists_minimax_correction)
 
-At a threshold $t>t_1$, the complement contributes the truncated mass $\int_{w>t}h\,d\mu$ minus $t$ times the truncated reciprocal moment $\int_{w>t}h(w)/w\,d\mu(w)$. For example, on unit atoms at $t_1,2t_1,3t_1$, the zero profile and $(1/4,-1,3/4)$ both have $d_{\mathrm{out}}=r=0$ and fit the cap and both budgets equal to one. Their survival contributions at $2t_1$ are $0$ and $1/4$. The coefficient of $L^{1-s}$ in the recovery expansion still requires global control of these truncated moments for the same correction.
+At a threshold $t>t_1$, the complement contributes the truncated mass $\int_{w>t}h\,d\mu$ minus $t$ times the truncated reciprocal moment $\int_{w>t}h(w)/w\,d\mu(w)$. For example, on unit atoms at $t_1,2t_1,3t_1$, the zero profile and $(1/4,-1,3/4)$ both have $d_{\mathrm{out}}=r=0$ and fit the cap and both budgets equal to one. Their survival contributions at $2t_1$ are $0$ and $1/4$.
+
+Replacing the complement reference measure by a finite atomic measure still allows one transported profile to control the error beyond the window. Write $K_t(w)=\max(1-t/w,0)$ and let $\mu$ and $\nu$ be the original and atomic reference measures. Assume both are finite, carried by $[a,\infty)$ for $a>0$, and coupled by $\pi$. For every feasible profile $h$ on $\mu$ with $|h|\le\Delta$ almost everywhere, there is a profile $k$ on $\nu$ with the same cap and signed mass. Its positive and negative part masses each weakly decrease. The same $k$ satisfies, for every $t\ge0$,
+
+$$
+\left|\int K_t h\,d\mu-\int K_t k\,d\nu\right|
+\le \Delta\int \frac{|w-v|}{\max(w,v)}\,d\pi(w,v).
+$$
+
+[Uniform survival transport](lean:D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization.exists_uniform_survival_transport)
+
+For $w\le v$, the kernel difference reaches its maximum $(v-w)/v$ at $t=w$, where one of the two affine pieces clips to zero. Swapping the marginals gives the reverse comparison. After adding any common bounded residual $R(t)$, the absolute difference of the two optimal uniform errors, each defined as an infimum over profiles with the same cap, signed mass and part budgets, is bounded by the same right-hand side. [Stability of the optimum](lean:D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization.infimal_error_stability) requires feasibility on at least one side and allows the infima to be unattained. The relative cost is at most one, so the estimate holds for finite measures without a first moment. If $|w-v|$ is integrable, $(\Delta/a)\int |w-v|\,d\pi$ gives a coarser bound.
+
+For example, map the unit atoms at $1$ and $3$ to $2$ and take profile values $1,-1$ on the original atoms. The value at the target atom is zero, the signed mass is still zero, and each part mass decreases from one to zero. The coupling bounds the error across all thresholds by $1/2+1/3=5/6$. To apply this estimate to the $L^{1-s}$ term of the recovery expansion, one still needs a coupling for the weighted reference measure in that problem and control of its relative cost and the remaining error at that scale.
 
 ### Coordinate curvature from one timestamp per run
 

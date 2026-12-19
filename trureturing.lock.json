@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "eef3ea0d8d9dc6c56bbd835007151debade88e97",
-  "pinned_at": "2026-12-19T06:52:45Z",
+  "commit": "6defecba35cff97ec202f4aab0be173fb9455c3d",
+  "pinned_at": "2026-12-19T08:06:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2529,8 +2529,8 @@
       "module": "D5/S3/Analytic/Interpolation/RelativeBandRecovery",
       "name": "D5.S3.Analytic.Interpolation.RelativeBandRecovery.exists_relative_recovery_law_of_separated_bands",
       "kind": "theorem",
-      "statement_id": "sha256:48a9dd3bc48aca344e1f557e8d618e3d625b89e41bf8e1c232a8c5fbd977f892",
-      "line": 82,
+      "statement_id": "sha256:9685efaaf884fa353ccf227c26f168079bb324ea7b5982bf55aba1f0d9552953",
+      "line": 83,
       "signature": "theorem exists_relative_recovery_law_of_separated_bands {a b l₁ l₂ r₁ r₂ m : ℝ} (ha : 0 < a) (hLR : l₂ ≤ r₁) (hm : 0 ≤ m) (Q left right : Measure (Icc a b)) [IsProbabilityMeasure Q] [IsProbabilityMeasure left] [IsProbabilityMeasure right] {η : ℝ≥0∞} (hη : η ≠ ∞) (hL : ENNReal.ofReal m • left ≤ min η 1 • Q) (hR : ENNReal.ofReal m • right ≤ η • Q) (hLSupport : ∀ᵐ x ∂left, x.1 ∈ Icc l₁ l₂) (hRSupport : ∀ᵐ x ∂right, x.1 ∈ Icc r₁ r₂) : ∃ A : Measure (Icc a b), A = Q - ENNReal.ofReal m • left + ENNReal.ofReal m • right ∧ IsProbabilityMeasure A ∧ (1 - η) • Q ≤ A ∧ A ≤ (1 + η) • Q ∧ (∀ f : Icc a b → ℝ",
       "axioms": [
         "Classical.choice",
@@ -21356,6 +21356,32 @@
       "statement_id": "sha256:7196af63d93c5f920546ac2c9fd09178444420789b15053974a33d6ec08a3fb2",
       "line": 60,
       "signature": "public theorem exactly_two {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) \\ commonOffsetSet rates d t₀ t₁ = certificateRegion rates b d t₀ t₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization.exists_uniform_survival_transport": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization",
+      "name": "CostTransport.GlobalSurvivalQuantization.exists_uniform_survival_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:c80983022969db6f18595d794989a71648f374f3e8e07d2905e2b00e58a7978f",
+      "line": 50,
+      "signature": "theorem exists_uniform_survival_transport (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (π : Measure (ℝ × ℝ)) (hπ : IsCoupling π μ ν) {a : ℝ} (ha : 0 < a) (hμ : ∀ᵐ w ∂μ, a ≤ w) (hν : ∀ᵐ v ∂ν, a ≤ v) (h : ℝ → ℝ) (hm : AEMeasurable h μ) (Δ : ℝ≥0) (hcap : ∀ᵐ w ∂μ, |h w| ≤ Δ) : ∃ k : ℝ → ℝ, Measurable k ∧ (∀ᵐ v ∂ν, |k v| ≤ Δ) ∧ (∫ v, k v ∂ν) = (∫ w, h w ∂μ) ∧ (∫ v, max (k v) 0 ∂ν) ≤ (∫ w, max (h w) 0 ∂μ) ∧ (∫ v, max (-k v) 0 ∂ν) ≤ (∫ w, max (-h w) 0 ∂μ) ∧ ∀ t, 0 ≤ t → |correction μ h t - correction ν k t| ≤ (Δ : ℝ) * ∫ z, |z.1-z.2| / max z.1 z.2 ∂π",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization.infimal_error_stability": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization",
+      "name": "CostTransport.GlobalSurvivalQuantization.infimal_error_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:c80983022969db6f18595d794989a71648f374f3e8e07d2905e2b00e58a7978f",
+      "line": 144,
+      "signature": "theorem infimal_error_stability (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (π : Measure (ℝ × ℝ)) (hπ : IsCoupling π μ ν) {a : ℝ} (ha : 0 < a) (hμ : ∀ᵐ w ∂μ, a ≤ w) (hν : ∀ᵐ v ∂ν, a ≤ v) (Δ : ℝ≥0) (d pos neg : ℝ) (hf : (feasible μ Δ d pos neg).Nonempty) (R : ℝ → ℝ) {M : ℝ} (hR : ∀ t, 0 ≤ t → |R t| ≤ M) : |sInf (errors μ Δ d pos neg R) - sInf (errors ν Δ d pos neg R)| ≤ (Δ : ℝ) * ∫ z, |z.1-z.2| / max z.1 z.2 ∂π",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
