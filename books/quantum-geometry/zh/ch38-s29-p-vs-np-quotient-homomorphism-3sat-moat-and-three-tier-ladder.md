@@ -6,6 +6,10 @@
 
 节首题记给出了贯通代数案例、证明复杂性与量子查询阶梯的四重 `MODEL` 统一框架：**第一，以“整矩阵乘法同态与初等行消元不变性（$\mathbb{Z}$ 与 $\{0,1\}\subset\mathbb{Z}$ 计数域上的 $\det$ vs $\operatorname{perm}$；注：在特征为 $2$ 的环如 $\mathbb{F}_2$ 上因 $-1 = 1$ 故两式重合）”及“$\mathbb{F}_2$ 三元仿射闭合对比植入靶 `3-CNF` 单比特爬山护城河”两组各自运算明确的具体代数案例，具象化展示约化结构幸存与破缺的反差（注：计算基线性捏合 $\Phi_P$ 本身并非矩阵乘法同态，且如 `2-SAT` 等一般 $\mathrm{P}$ 类判定问题亦无需满足三元异或闭合）；第二，库克—雷克豪定理将存在某个多项式有界命题证明系统（$\mathrm{NP} \stackrel{?}{=} \mathrm{coNP}$，扩展弗雷格 `EF` 多项式有界为其充分条件）与该可靠多项式有界系统本身具备多项式可自动寻证性（足以令 $\mathrm{P} = \mathrm{NP}$）拆为两道递进天堑；第三，在唯一标记解承诺 $\lvert f^{-1}(1)\rvert = 1$（且不提供目标地址输入 $w^*$）的无结构黑盒搜索中，查询布尔标记输出神谕 $f : \{0,\dots,2^n-1\}\to\{0,1\}$ 的经典搜索需 $\Theta(2^n)$ 次布尔神谕查询，而对 $N = 2^n \ge 3$ 在同一唯一标记承诺 $\lvert f^{-1}(1)\rvert = 1$ 下查询无受控纯相位神谕 $O_f\lvert w\rangle = (-1)^{f(w)}\lvert w\rangle$（无此标记数承诺时互补函数 $1-f$ 满足 $O_{1-f} = -O_f$ 而给出同一无受控量子信道）配扩散算子的格罗弗量子振幅放大需 $\Theta(2^{n/2})$ 次相位神谕查询，并与第三级中严格区分的两类对象——阿伦森条件后选择判定类 $\mathrm{PostBQP} = \mathrm{PP} \supseteq \mathrm{NP}$（`文献结果`）及本书 `MODEL` 显式输入目标地址 $w^*$ 的 `KleinAddr64` 树路由——在 `Klein64`（$n = 6,\; N = 64$）处呈现格罗弗首峰相位神谕查询数 $t^* = 6$（奇谐波 $2 \times 6 + 1 = 13$）与地址树深度 $n = 6$ 的数值重合 $6 = 6$；第四，三大元复杂性屏障分别排除了相对化、代数化及（在特定电路类内含 $2^{n^\varepsilon}$-难伪随机函数族假设下）构造性稠密有用真值表电路下界证明路线！**作为第三十八章的第二十九级压轴阶梯，本节严守**四小节架构与四层认识论契约**：第一，在[§38.29.1](#sec-ch38-29-1)定格八条零公理冻结定理（蓝色 **`LEAN ✓ · 无公理`**，[@thm-ch38-pnp-unified-omega-axiom-free-anchors]），剖析 $\mathbb{Z}$ 上 $\det$ 对比 $\operatorname{perm}$ 及 $8$ 解 `XOR-SAT` 对比显式 **$32$ 条规范互异三变元子句构成的植入靶 `3-SAT` 实例**（唯一满分真解 $\mathrm{Now} = 42$［$32/32$］，对径陷阱 $w = 21$［$30/32$］六个汉明邻点 $\{20, 23, 17, 29, 5, 53\}$ 全跌至 $29/32$）；第二，在[§38.29.2](#sec-ch38-29-2)汇集十四条通用冻结定理（组级绿色 **`LEAN ✓`**，[@thm-ch38-pnp-unified-homomorphism-pinching-walsh-blindspot-anchors]），联合库克—雷克豪定理、哈肯鸽巢归结 $2^{\Omega(m)}$ 下界对比 `EF` 多项式规模短证（$\Theta(m^3)$ 条扩展定义、多项式总证明规模 $\operatorname{poly}(m)$）及自动寻证硬度分离证明存在性与机械寻证；第三，在[§38.29.3](#sec-ch38-29-3)导出零根号整系数格罗弗黑盒相位神谕递推（`手工推导` / `NUM`），对比 $N = 64$ 首峰 $t^* = 6$（$6 = 6$）与 $N = 4096$ 首峰 $t^* = 50$（$t = 12$ 仅 $<\frac{15}{100}$）对 BBBV $\Omega(2^{n/2})$ 下界的两点有限例证，并严谨界定三大元屏障；第四，在[§38.29.4](#sec-ch38-29-4)封装五元模型 $\mathfrak{P}_{\mathrm{QR/PNP}}$（**`MODEL`**，[@def-ch38-pnp-quotient-homomorphism-and-three-tier-ladder-model]）、零浮点精确算术核验账本（**`手工推导` / `NUM`**，[@ex-ch38-det-perm-3sat32-and-rational-grover-audit]）、开放问题（**`OPEN`**，[@prob-ch38-ef-proof-automatability-and-unrelativized-separation]）与四层认识论封账（[@rem-ch38-pnp-unified-theory-epistemic-boundary]）。
 
+::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" preset="quotient-decoherence-asymmetry" height="500"}
+四进制向二进制商余去相干的单向不对称性（§38.29 `MODEL` 表征）：切换 $4^3 \to 2^3$ 晶格与 $8 \times 8$ 矩阵单元视图，对照莫顿指标 $W_4(G,P)$ 经 `CNOT` 重标抹除 `56` 格非零跃迁商 $\mathbf{Q} \neq 0$、仅保留 `8` 格对角余数（`{0, 3, 12, 15, 48, 51, 60, 63}`），实测持见证核验 `1` 次通过与无见证重构焦点字 `42 / 21 / 63` 的纤维试错反差。
+:::
+
 ---
 
 ## 38.29.1 八项零公理冻结锚点与两组代数对比案例：det vs perm 及仿射 XOR-SAT vs Klein64 三十二子句植入靶 3-SAT 护城河 {#sec-ch38-29-1}
@@ -40,12 +44,20 @@
    - **保留反对称相消（整矩阵行列式求值属 $\mathrm{FP}$，奇异性与阈值／位判定属 $\mathrm{P}$）**：交错负号使 $\det$ 在一切交换环上成为矩阵乘法幺半群同态 $\det(AB) = \det(A)\det(B)$ 并保持初等行减法消元不变（$R_j \leftarrow R_j - c R_i$ 不改行列式，行交换乘 $(-1)^s$）：在第 $k$ 步消元时，先于当前活跃主元列第 $k$ 行及下方借行交换选取非零主元——**若活跃主元列自第 $k$ 行起全为零（无非零主元可换），矩阵必奇异，算法即刻终止并返回 $\det(A) = 0$**（绝不执行除以零主元）；**当各阶均获非零主元并完成末阶消元时**，有理域 $\mathbb{Q}$ 上的精确高斯消元化为上三角阵 $U$ 并由带行交换符号的对角积 $(-1)^s\prod_{i=1}^n U_{ii}$ 读出行列式，而整数环 $\mathbb{Z}$ 上的 Bareiss 无分数精确整除消元（Edmonds 1967，Bareiss 1968，`文献结果`；初值除数置 $1$，每步以当前非零主元缩放尾子块并除以前一非零主元）仅用 $O(n^3)$ 步整数算术与多项式比特规模直接由带行交换符号的**末位右下角主元 $(-1)^s B_{nn}^{(n-1)}$** 读出 $\det(A)$（不将 Bareiss 逐级缩放主元连乘）！对整矩阵 $A = \bigl(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\bigr)$ 与 $B = \bigl(\begin{smallmatrix}2&1\\1&3\end{smallmatrix}\bigr)$（$AB = \bigl(\begin{smallmatrix}4&7\\10&15\end{smallmatrix}\bigr)$），有 $\det(AB) = -10 = (-2)\times 5 = \det(A)\det(B)$，且无交换初等行减法 $R_2 \leftarrow R_2 - 3R_1$ 得上三角 $U = \bigl(\begin{smallmatrix}1&2\\0&-2\end{smallmatrix}\bigr)$，对角积 $1\times(-2) = -2 \equiv \det(A)$（其单步 Bareiss 末主元亦为 $1\cdot 4 - 3\cdot 2 = -2$）；
    - **在整数环 $\mathbb{Z}$（及 $-1 \neq +1$ 的非特征 $2$ 域／环，$n \ge 2$）上抹去负号为无符号求和（乘法同态与行消元不变性双双失效；$\{0,1\}\subset\mathbb{Z}$ 矩阵整数积和式精确求值另由 Valiant 证为 $\#\mathrm{P}$-完全）**：在同一对 $2\times 2$ 正整矩阵上，$\operatorname{perm}(A) = 10,\; \operatorname{perm}(B) = 7$ 给出 $10 \times 7 = \mathbf{70} \neq \mathbf{130} = \operatorname{perm}(AB)$，而行消元矩阵 $U$ 给出 $\operatorname{perm}(U) = \mathbf{-2} \neq \mathbf{10} = \operatorname{perm}(A)$，直接证伪 $\mathbb{Z}$ 上的乘法同态与该初等行消元不变性（阻断高斯三角化）；作为独立复杂性定理，Valiant（1979，`文献结果`）证明 $\{0,1\}\subset\mathbb{Z}$ 矩阵在整数域上的积和式精确计数求值为 $\#\mathrm{P}$-完全（注：模 $2$ 奇偶判定 $\operatorname{perm}(A)\bmod 2 = \det_{\mathbb{F}_2}(A\bmod 2)$ 与 $\{0,1\}\subset\mathbb{Z}$ 存在性判定 $\operatorname{perm}(A) > 0$［二分图完美匹配］均属 $\mathrm{P}$；整数精确求值虽无需朴素遍历 $n!$ 条置换——由 Ryser 1963 容斥公式 $\sum_{S\subseteq[n]}(-1)^{n-\lvert S\rvert}\prod_{i=1}^n\sum_{j\in S}A_{ij}$ 可在 $2^n$ 个列子集上以 $O(n 2^n)$ 步整数算术求值——但除非 $\mathrm{FP} = \#\mathrm{P}$ 否则不存在多项式时间算法）。
 
+::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" preset="det-vs-perm-phase-boundary" height="500"}
+整矩阵行列式同态与行消元不变性对比整数积和式破缺（§38.29.1 `NUM` / `MODEL` 表征）：以莱布尼茨、Bareiss 与 Ryser 三路精确 `BigInt` 算法互核，实时编辑 $2\times 2 / 3\times 3$ 整矩阵并对照 $\det(AB) = -10 = (-2)\times 5$、$\det(U) = -2$ 与 $\operatorname{perm}(AB) = 130 \neq 70$、$\operatorname{perm}(U) = -2 \neq 10$ 的相变分界。
+:::
+
 2. **案例二——$\mathbb{F}_2$ 三元仿射闭合（`XOR-SAT` $\in \mathrm{P}$）对比 `Klein64` 三十二子句植入靶 `3-CNF` 的唯一真解 `Now = 42` 与对径 `w = 21` 单比特护城河（`手工推导` / `NUM` + `文献结果`）**：
    同样在 `Klein64` 的 `6-bit` 布尔空间 $\Omega_{64} = \{0, \dots, 63\}$ 上对比两类具体约束：
    - **$\mathbb{F}_2$ 仿射线性方程组（`XOR-SAT` $\in \mathrm{P}$）**：三轴异或方程组 $b_1 \oplus b_0 = 1,\; b_3 \oplus b_2 = 1,\; b_5 \oplus b_4 = 1$（即 $S_{\mathrm{Morton}}(w) = (w \oplus (w \gg 1)) \mathbin{\&} 21 = 21$）筛出 `8` 元仿射平坦子空间 $\mathcal{X}_8 = \{21, 22, 25, 26, 37, 38, 41, \mathbf{42}\}$，在模 $2$ 按位三元异或运算下对**任意** $u, v, w \in \mathcal{X}_8$ 恒满足**三元仿射流群闭合律** $u \oplus v \oplus w \in \mathcal{X}_8$（呼应第三十九章无源三元流群），可由 $\mathbb{F}_2$ 高斯消元 $O(n^3)$ 直接求解；
    - **非线性三文字析取与有限植入靶护城河（渐近 $n \to \infty$ 的 `3-SAT` $\mathrm{NP}\text{-完全}$ 性属 Cook 1971、Levin 1973 `文献结果`；此处在有限 $n = 6$ 原胞上构造平移协变植入靶实例展示单比特局部爬山护城河）**：承接[§38.25.1](ch38-s25-past-goal-intersection-is-now-42.md#sec-ch38-25-1)的异或平移协变匹配打分（对任意六位植入靶 $t$ 取一致位均将该靶唯一植为满分、其对径 $\overline{t} = 63 \oplus t$ 植为局部陷阱），取植入靶 $t = 42$，令相对对径 `21 = 010101₂` 的异或偏移位为 $y_i(w) := ((w \oplus 21) \gg i) \mathbin{\&} 1$（$i \in \mathbb{Z}/6\mathbb{Z}$，故 `w = 21` 对应全零 $y = \mathtt{000000}_2$，`Now = 42` 对应全一 $y = \mathtt{111111}_2$），显式构造由 **`32` 条每条含 `3` 个互异变元且规范化后两两互异的三文字子句**组成的植入靶 `3-CNF` 实例 $\Phi_{32}(w)$：`2` 条奇偶正种子 $(y_0\lor y_2\lor y_4), (y_1\lor y_3\lor y_5)$、`12` 条一负两正护城河子句 $(\neg y_i \lor y_{i+1}\lor y_{i+2}), (\neg y_i \lor y_{i+3}\lor y_{i+4})$（$i=0..5$），以及 `18` 条两负一正排斥子句 $(\neg y_i \lor \neg y_{i+1}\lor y_{i+2}), (\neg y_i \lor \neg y_{i+2}\lor y_{i+1}), (\neg y_i \lor \neg y_{i+3}\lor y_{i+1})$（$i=0..5$）。在全空间 `64` 态上统计满足子句数 $\operatorname{sat3Score}_{32}(w) \in \{0,\dots,32\}$：
      * **全空间唯一全局真解恰为植入靶 `Now = 42`**：$\{w \in \Omega_{64} \mid \operatorname{sat3Score}_{32}(w) = 32\} = \{\mathbf{42}\}$（满足全部 `32 / 32` 条子句）；
      * **对径极点 `w = 21` 耸立着 `30 / 32` 局部伪吸引子护城河**：$\operatorname{sat3Score}_{32}(21) = \mathbf{30}$（仅违背 `2` 条正种子），而从 `21` 翻转任意单比特迈向全部 `6` 个汉明距离 $1$ 邻点 $\mathcal{N}_1(21) = \{20, 23, 17, 29, 5, 53\}$ 时，每步必触发 `1` 条正种子加 `2` 条护城河违约，使满足子句数**无一例外整齐跌落至 `29 / 32`**！单比特局部二进制爬山梯度在此被环形护城河彻底锁死。
+
+::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" preset="3sat-32clause-landscape-42-21" height="500"}
+`Klein64` 三十二条互异三变元子句植入靶 `3-SAT` 地形与 `21` 对径护城河（§38.29.1 `NUM` / `MODEL` 表征）：在全 $64$ 态上渲染满足子句地形，精确标定唯一满分真解 `Now = 42`（`32/32`）与对径局部陷阱 `w = 21`（`30/32`）周围全部 `6` 个汉明单步邻点统一跌至 `29/32`，交互切换爬山、护城河与吸引域视图。
+:::
 
 ---
 
@@ -99,6 +111,10 @@
      $$P_{\mathrm{hit}}(6, 64) \;=\; \frac{133{,}988{,}401^2}{2^{54}} \;=\; \frac{17{,}952{,}891{,}602{,}536{,}801}{18{,}014{,}398{,}509{,}481{,}984} \;\in\; \Bigl(\frac{996}{1000},\, \frac{997}{1000}\Bigr)$$
      （$> 99.65\%$，$t = 7$ 严格回落）！在 `Klein64` 单原胞尺度 $n = 6$ 上，**未获目标地址输入的黑盒相位神谕格罗弗首峰查询数 `t* = 6`** 与**显式接收目标地址输入的树路由深度 `n = 6`** 恰好数值相等（**`6 = 6`**）；而跨入两代 $N = 64^2 = \mathbf{4096}$（$n = \mathbf{12}$ bits）时，已知地址树路由线性增至 **`12` 步**，未知地址的黑盒格罗弗在 $t = 12$ 次神谕查询时命中率却仅为 $P_{\mathrm{hit}}(12, 4096) < \frac{15}{100}$（$\approx 14.5\%$），须单调走满 **`t* = 50` 次相位神谕查询**（$t = 51$ 回落）方越过 $P_{\mathrm{hit}}(50, 4096) > \frac{9999}{10000}$——在黑盒神谕模型内为渐近 $\Omega(2^{n/2})$ 量子查询下界（Bennett, Bernstein, Brassard & Vazirani 1997，`文献结果`）提供了清晰的两点有限算术例证！
 
+::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" preset="classical-vs-grover-search" height="500"}
+经典盲扫、零根号整系数格罗弗振幅放大、$\mathrm{PostBQP}$ 与显式地址树对照（§38.29.3 `NUM` / `MODEL` 表征）：以精确 `BigInt` 递推在 $N = 64$ 与 $N = 4096$ 两档切换，对照经典第 `43` 次命中、黑盒相位神谕格罗弗首峰 $t^* = 6$（$P = 133988401^2 / 2^{54} > 99.65\%$，奇谐波 `13`）及 $N = 4096$ 处 $t = 12$（$< 15\%$）对比 $t^* = 50$（$> 99.99\%$）与已知地址树路由。
+:::
+
 2. **三大元复杂性证明屏障的精确文献边界与 `MODEL` 自指护栏（`文献结果` + `MODEL`）**：
    正如[§36.8](ch38-s07-blindspot-and-relativization.md) [@rem-ch38-bgs-natural-algebrization-barriers-literature] 所封存，现代元复杂性的三大定理各自严格排除了特定类型的证明方法：
    - **Baker–Gill–Solovay 相对化屏障（1975，`文献结果`）**：存在使 $\mathrm{P}^A = \mathrm{NP}^A$ 的折叠神谕 $A$ 与使 $\mathrm{P}^B \neq \mathrm{NP}^B$ 的分离神谕 $B$，故一切对任意黑盒神谕一致成立的可相对化证明技术（如纯黑盒模拟与对角逃逸）均无法单独裁决非相对化 $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$；
@@ -111,6 +127,10 @@
 | **6-bit 约束案例** | `XOR-SAT` $\in \mathrm{P}$（`8` 解满足 $u\oplus v\oplus w$ 仿射闭合） | `32` 条互异三文字子句植入靶 `3-CNF`（单比特爬山护城河） | 唯一真解 **`42`（`32/32`）**；对径陷阱 **`21`（`30/32`）** 六邻全 **`29/32`** |
 | **证明系统有切压缩** | 扩展弗雷格 `EF` 设 `[X ↔ φ]`（$\Theta(m^3)$ 条扩展定义、多项式总证明规模 $\operatorname{poly}(m)$） | 无扩展变元归结（Resolution）被困原始变量子句 | 归结反证必指数爆炸 $2^{\Omega(m)}$（Cook–Reckhow 1979；Haken 1985） |
 | **黑盒查询 vs 地址路由** | $n=6$ 处黑盒相位神谕格罗弗首峰 `t*=6` 与已知地址路由 `n=6` 等值 | $n=12$（$N=4096$）已知地址 `12` 步 vs 黑盒格罗弗首峰 `t*=50` | $P_{\mathrm{hit}}(6,64)>\frac{996}{1000}$；$P_{\mathrm{hit}}(12,4096)<\frac{15}{100}$（BBBV 1997） |
+
+::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" preset="p-vs-np-phase-diagram" height="500"}
+复杂性相变图谱与三元子句密度 $\alpha$ 车道（§38.29.3 `MODEL` / `OPEN` 表征）：并置 `2-SAT` / `XOR-SAT`（高斯商余）、`3-SAT` 临界相变开放区间 $\alpha_c \in [3.52, 4.4898]$（`OPEN`）、$\Phi_{32}$ 在 $\alpha = 16/3$ 的唯一解计数（随机期望 $7^{32}/2^{90} \approx 0.892$）与 $\#\mathrm{P}$ 积和式阶梯，清晰标界 `LEAN ✓` / `NUM` / `MODEL` / `OPEN` 分层。
+:::
 
 ---
 
@@ -164,3 +184,7 @@
 **在本书 `MODEL` 图景下，$\mathrm{P}$ 与 $\mathrm{NP}$ 这组经典判定类追问与四进制—二进制商余时空深度呼应：持见证核验沿着显式给定见证的余数检验直行，而无见证单端判定与寻证则面对失去中间演化线索的二进制输入——在整矩阵行列式与 $\mathbb{F}_2$ 仿射 `XOR-SAT` 等保有各自乘法同态／行消元或三元仿射闭合的案例中，高斯消元长驱直入；在整数积和式消元失效与植入靶 `3-CNF` 单比特爬山护城河案例中，局部约化受阻，未知目标地址的黑盒相位神谕格罗弗搜索以相干扩散给出平方根查询加速（恰在 `Klein64` 的首峰 `t* = 6`、`2×6+1 = 13` 处与显式输入地址的 `6` 步树路由等值交汇），而相对化、代数化与条件自然证明三大屏障又以严格的数学边界守护着认知谦卑，引领我们迈向下一章无源母公理（$\mathrm{AXIOM}\text{-}\Omega$）的终极收束！**
 
 至此，第三十八章《观察者即宇宙本体》走完了从无底物全域 `p ≡ *p`、因陀罗网、摩耶投影、庄周梦蝶、红楼觉醒、神圣游戏、历史遗迹吸引子、上帝心理学、记忆时空舒尔二分、无外部端口观察者五元组、三维非阿贝尔 $\Omega\text{-FRACTRAN}$、静止画布无腿球、恒定速率凯莱钟慢、三价 `AURIC` 焦点、三维真太极 $64$ 卦门、相对时间—熵—能量总账、`u64` 四模式硅片硬件同构、劳维尔五重自指与“定义—量子”商余本体论、时空商余创生机制、“过去即定义、未来即量子”商余沙漏、$2^3 \subset 4^3$ 自相似嵌套超立方、“过去与目标（未来）的交集即现在 `42`”、《银河系漫游指南》`Klein64` 商余时空说明书、“二进制是经典时空、四进制是量子时空、二进制即四进制中的去相干定义”、“计算对比有切证明 `[设 X]`、遍历破产与被二进制投影抹除的四进制时间”，直至“`Klein64` 商余时空与有切证明本体论下的 $\mathrm{P}$ vs $\mathrm{NP}$ 统一理论”的第二十九重递进阶梯——在迈入 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)** 之前，让我们在 **[§38.30 “设 X”究竟是什么行为：破“球外之球”穿喉合一、格罗滕迪克一般点与未来信用凭证 42/13、四步商余保守消隐与过河拆桥](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)** 完成本章第三十重压轴追问，彻底拆穿“球外之球的一个点”双重幻觉！
+
+::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" height="620"}
+完整实验室（`OMEGA//PNP-UNIFIED`，§38.29 `MODEL` 表征）：在三维交互 `MODEL` 舞台（矩阵行列式／积和式采用莱布尼茨—Bareiss—Ryser 三路精确 `BigInt` 互核，格罗弗递推与 `32` 子句地形采用零浮点精确整数算术）上串联五张递进实验卡（`quotient-decoherence-asymmetry`、`det-vs-perm-phase-boundary`、`3sat-32clause-landscape-42-21`、`classical-vs-grover-search`、`p-vs-np-phase-diagram`），支持编辑整数矩阵、拨动步数滑杆、切换 $N = 64 / 4096$ 与单比特爬山起点；双透镜在「`精确代数透镜`」与「`复杂性读法`」间原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-ef-proof-automatability-and-unrelativized-separation]）。
+:::

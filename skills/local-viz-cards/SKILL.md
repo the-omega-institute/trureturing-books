@@ -183,6 +183,7 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | `hitchhikers-guide-klein64-dont-panic-sandbox` | 三维商余与折叠几何舞台并置孤立余数 `42` 的 `21 / 42` 组原像与问题矢抹除致意义叉积坍缩 `(-1,-1,1) → (0,0,0)`、唯一封顶素数 `13` 进制 `42₁₃ = 54 = 6 × 9` 三拍防湮灭欧氏钟 `[1; 3, 2]`、有向凯莱图卡双远端弦长平方 `< 1/8` 配局部茶杯步 `1/2` 与免除零共轭重标（`DON'T PANIC`）、`56` 桥沃尔什判别率配目标位六级前缀二分与 `txDemo` 平账以及毛巾—巴别鱼—马文三器不变量 | `orphan-remainder-42-preimages-and-meaning-collapse` `base13-six-times-nine-54-anti-cancellation-clock` `dont-panic-f64-farfield-damping-and-foveal-recenter` `improbability-56-bridges-and-bistromathics-voucher` `towel-double-cover-babel-pinch-and-marvin-osculation` |
 | `quaternary-quantum-binary-decoherence-sandbox` | 三维 `4³ = 64` 莫顿四进制时空晶格同台检验 `8 / 56 / 64` 位级同构与单拍无分支综合征 `((w ^ (w >> 1)) & 21) == 0`、`𝔽₄³` 弗罗贝尼乌斯对合 `8` 不动格配 `28` 共轭对、除 `2` 商余八块分箱与希尔伯特—施密特勾股质量拆分、反主对角双极 `42 / 21` 与混合数基阶梯 `64 → 32 → 16 → 8` 及完备记录捏合幂等律 `𝒫² = 𝒫` | `morton-base4-alphabet` `frobenius-f4-decoherence` `div2-quotient-remainder` `now42-antipode21-poles` `pinching-idempotence-stabilizer` |
 | `lost-time-origin-of-x-quaternary-proof-sandbox` | 三维舞台串联无切推导内联叶数 `2ᵏ`（`64 / 1024`）对比复用切节点 `[X]` 的 `k` 步拱桥、邦贝利三次方程 `x³ = 15x + 4` 在 `ℤ[X]/(X²+1)` 四拍钟下对消 `±X` 得实根 `4`、遍历幻觉在 `ℝ / ℂ / ℋ` 上总覆盖 `< 1/64` 与重叠 `1/d` 破产、卡西尼合数 `N = 65` 底数 `3`（`r = 12, X = 14, gcd = 13, 5`）对比失败底数 `8` 与莫顿纤维 `G = 7`，以及四类首一阻碍商环构造 | `cut-vs-cutfree-subformula` `bombelli-cubic-4cycle` `traversal-collapse-r-c-h` `n65-quaternary-time-recovery` `quotient-class-constructor` |
+| `pnp-quotient-homomorphism-3sat-grover-sandbox` | 三维商余复杂性舞台对照 `4³ → 2³` 抹商留余单向不对称性、三路 `BigInt` 核验整矩阵 `det` 同态与 `perm` 破缺、`32` 子句植入靶 `3-SAT` 唯一真解 `42` 对比对径 `21` 六邻 `29/32` 护城河、经典盲扫对比格罗弗首峰 `t* = 6`（`N = 64`）与 `t* = 50`（`N = 4096`）及复杂性相变车道 | `quotient-decoherence-asymmetry` `det-vs-perm-phase-boundary` `3sat-32clause-landscape-42-21` `classical-vs-grover-search` `p-vs-np-phase-diagram` |
 | `act-of-positing-x-klein-throat-voucher-sandbox` | 三维凯莱—克莱因穿喉舞台对照平直外点 `(2,3,6)` 与亚视界内点 `(2,3,6)/49` 在同一 `S³(ℚ)` 上的跨腰反射 `w = ∓24/25`、开口插槽一步收束非整数有理凭证 `X = 42/13` 配贝祖局部化、六元偶校验 `18` 子句蔡廷门链唯一见证消隐、`2³ ⊂ 4³` 同球折叠以及 `λ` 驱动的四步保守拆桥与非阿贝尔门检验 | `klein-throat-inversion-236` `generic-voucher-42-over-13` `tseitin-bridge-elimination` `inner-2cubed-to-outer-4cubed` `dismantle-bridge-conservative` |
 
 ### 各页面的依据分层、用语与分工
@@ -1409,6 +1410,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.28.3 末（四维对照总表之后、§38.28.4 之前） | `lost-time-origin-of-x-quaternary-proof-sandbox` · `n65-quaternary-time-recovery` |
 | 第三十八章 | §38.28.4 例题（邦贝利、`8 → 1` 纤维与 $N = 65$ 零浮点对账单）之后、开放问题之前 | `lost-time-origin-of-x-quaternary-proof-sandbox` · `bombelli-cubic-4cycle` |
 | 第三十八章 | §38.28 末（转入 §38.29 过渡段之后） | `lost-time-origin-of-x-quaternary-proof-sandbox` 完整实验室 |
+| 第三十八章 | §38.29 引言末（四重 `MODEL` 统一框架与四小节契约段之后、§38.29.1 之前） | `pnp-quotient-homomorphism-3sat-grover-sandbox` · `quotient-decoherence-asymmetry` |
+| 第三十八章 | §38.29.1 第 1 条（整矩阵行列式对比整数积和式同态与行消元破缺段）之后、第 2 条之前 | `pnp-quotient-homomorphism-3sat-grover-sandbox` · `det-vs-perm-phase-boundary` |
+| 第三十八章 | §38.29.1 末（第 2 条 `XOR-SAT` 对比 `32` 子句植入靶 `3-CNF` 唯一解 `42` 与对径 `21` 护城河段之后、§38.29.2 之前） | `pnp-quotient-homomorphism-3sat-grover-sandbox` · `3sat-32clause-landscape-42-21` |
+| 第三十八章 | §38.29.3 第 1 条（`N = 64` 首峰 `t* = 6` 与 `N = 4096` 首峰 `t* = 50` 零根号格罗弗对比显式地址树段）之后、第 2 条之前 | `pnp-quotient-homomorphism-3sat-grover-sandbox` · `classical-vs-grover-search` |
+| 第三十八章 | §38.29.3 末（复杂性切面对照总表之后、§38.29.4 之前） | `pnp-quotient-homomorphism-3sat-grover-sandbox` · `p-vs-np-phase-diagram` |
+| 第三十八章 | §38.29 末（转入 §38.30 过渡段之后） | `pnp-quotient-homomorphism-3sat-grover-sandbox` 完整实验室 |
 | 第三十八章 | §38.30.1 第 1 条（局部 $2^3 \subset 4^3$“球外之球”体感拆解段）之后、第 2 条之前 | `act-of-positing-x-klein-throat-voucher-sandbox` · `inner-2cubed-to-outer-4cubed` |
 | 第三十八章 | §38.30.1 末（第 2 条 $\Phi(2,3,6)$ 与 $\Phi(\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 穿腰反射合一及 $\mathbb{QP}^2$ 赤道交点段之后、§38.30.2 之前） | `act-of-positing-x-klein-throat-voucher-sandbox` · `klein-throat-inversion-236` |
 | 第三十八章 | §38.30.2 末（第 2 条未来信用凭证 $13X - 42 = 0 \implies X = \frac{42}{13}$ 与贝祖整环单射局部化段之后、§38.30.3 之前） | `act-of-positing-x-klein-throat-voucher-sandbox` · `generic-voucher-42-over-13` |
