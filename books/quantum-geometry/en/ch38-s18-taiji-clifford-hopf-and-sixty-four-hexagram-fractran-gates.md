@@ -95,6 +95,42 @@ For example, take $R_1=R_2=1$, $L_1=-k$, $L_2=j$ and $B_1=B_2=1/2$. Then $x=(3j-
 Changing only $L_2$ to $(1-i+j+k)/2$ gives $c=-1/2$ and $s=3/4$: the real unit point $(-i+2j-k)/\sqrt6$ still satisfies both strict caps, but a primitive denominator argument modulo $3$ rules out the two-squares representation, hence any common rational unit state.
 The criterion requires independent normals, strict caps and known frames, and uses no RH; the unit-representative obstruction does not exclude common rational homogeneous rays.
 
+**Input-dependent rational transport (hand derivation).** The same chart also transports supplied maps $f,g:\mathbb Q^2\to\mathbb Q^2$. Write $U=\|u\|^2$. The identity $(1-U)^2+4U=(1+U)^2$ makes $C(u)$ a rational unit quaternion, so define
+
+$$
+\begin{aligned}
+A_f(u)&=C(f(u))\overline{C(u)},\\
+A_f(u)C(u)&=C(f(u)),\\
+A_g(f(u))A_f(u)&=A_{g\circ f}(u).
+\end{aligned}
+$$
+
+Every factor is again a rational unit quaternion. The last line uses only associativity and $\overline{C(f(u))}C(f(u))=1$: the later action multiplies on the left, with no interchange of factors. For a finite word, use the actual intermediate inputs $u_j=f_j(u_{j-1})$. Successive cancellation gives
+
+$$
+A_{f_N}(u_{N-1})\cdots A_{f_1}(u_0)
+=C(u_N)\overline{C(u_0)}.
+$$
+
+If $u_N=u_0$, the accumulated factor is exactly $1$. For example, for positive rational $r$, supply the Cauchy-data map
+
+$$
+\begin{aligned}
+M_r&=\frac12\begin{pmatrix}r+r^{-1}&r-r^{-1}\\r-r^{-1}&r+r^{-1}\end{pmatrix},\\
+M_sM_r&=M_{sr}\qquad(r,s\in\mathbb Q_{>0}).
+\end{aligned}
+$$
+
+It multiplies the directions $(1,1)$ and $(1,-1)$ by $r$ and $r^{-1}$, respectively, so the same formula applies to $f_j=M_{r_j}$. When using bounded charts with rational bounds $0\le B_j<1$, every $j=0,\ldots,N$ must satisfy $\|u_j\|^2<B_j$ for strict interiors; closed charts require $\|u_j\|^2\le B_j$ there. The composition identity does not establish these conditions.
+
+For a Cauchy-transport interpretation of scalar traces, take two solutions of $G''-G/4=F$ on $y>0$ in the distributional sense, with the same complete forcing $F$. For these solutions $G_1,G_2$, separately supply exact rational difference data $u_0=(\Delta G(y_0),2\Delta G'(y_0))$, where $\Delta G=G_1-G_2$, and require at every step
+
+$$
+y_j=y_0+2\log(r_1\cdots r_j)>0\qquad(0\le j\le N),
+$$
+
+with empty product $1$. Exact rationality of the actual trace data is an additional input; the rational algebraic identities alone need no positive-domain condition. Each factor is evaluated at its current input and transports an already supplied map. This does not identify it with one input-independent word in the fixed $64$ gates.
+
 **Closing a single-axis fiber under bilateral gates (manual derivation).** Can the [native bilateral gates](#sec-ch38-18-3) act on the classes obtained by identifying states with the same single-axis reading? Each gate must send states in one class to states in one class. Take $\mathbb F=\mathbb R$ or $\mathbb Q$ and work in $G_{\mathbb F}=\{q\in\mathbb H(\mathbb F):\|q\|^2=1\}$. For each axis $a\in\{i,j,k\}$, its rotor circle is $T_a=G_{\mathbb F}\cap\operatorname{span}_{\mathbb F}(1,a)$. The three circles generate a subgroup $K$. The native gate $q\mapsto u q\bar u$, with $u=(1+i+j+k)/2$, cycles the three axes. It therefore sends the fibers $qT_i$ of the first reading to both other families of fibers under iteration. Transitivity forces each class to contain $qK$. Conversely, the gate $q\mapsto Lq\bar R$ takes the relative rotor $\bar q r$ to $R\bar q r\bar R$. Every native right factor $R$ cycles the coordinate axes up to sign and hence preserves $K$. The cosets $qK$ are exactly the smallest classes on which all these gates act.
 
 Every real unit quaternion is a product of three circle factors about $i,j,i$, so all real states belong to one class. For rational unit quaternions, the primitive integer coordinates of a circle factor satisfy $A^2+B^2=C^2$. If $3$ divides $C$, it must also divide $A$ and $B$. Thus the circle factors and their products have coordinate denominators coprime to $3$. The unit rotor $(1+2i+2j)/3$ has denominator $3$ and lies in a different class from $1$. The rational points are dense in each real axis circle, so every rational coset is dense in the chord metric and every continuous metric-valued readout that is constant on each class is globally constant. [Axis cycles and the denominator witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288470666)
