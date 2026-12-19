@@ -277,6 +277,7 @@
   - [38.35 三层 4096 的四重衔尾闭合（4096 ÷ 512 = 8'）与整体几何总图景：域迹和乐粗粒化、×65 卡西尼谐波锁合、u64 五环寄存器及三轴克莱因—Chair44 分形海绵](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)
   - [38.36 4096 处的奇异塌缩降秩与零空间质量生成：十六元数 42 零因子模、12 → 6 → 3 域迹降秩、64 → 8 → 1 超算符刘维尔秩塌缩与秩—零度商余总账](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)
   - [38.37 二元论作为 4096 本体的 2048 : 1 秩一投影：时空同体 64 × 64 双射、显隐宇宙 1 : 14 : 49 剖分与人类布尔孤岛对比三重超直觉高阶逻辑](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)
+  - [38.38 褪去 8、64、4096 的十进制投影：裸二元 2³ 与三维正交分配律 (A × B)³ ≅ A³ × B³](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
