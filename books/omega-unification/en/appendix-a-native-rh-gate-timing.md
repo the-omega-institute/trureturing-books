@@ -336,6 +336,22 @@ For $w\le v$, the kernel difference reaches its maximum $(v-w)/v$ at $t=w$, wher
 
 For example, map the unit atoms at $1$ and $3$ to $2$ and take profile values $1,-1$ on the original atoms. The value at the target atom is zero, the signed mass is still zero, and each part mass decreases from one to zero. The coupling bounds the error across all thresholds by $1/2+1/3=5/6$. To apply this estimate to the $L^{1-s}$ term of the recovery expansion, one still needs a coupling for the weighted reference measure in that problem and control of its relative cost and the remaining error at that scale.
 
+A finite atomic approximation also allows the atomic optimum in this comparison to be evaluated exactly. Take distinct positive sites $w_i$ with masses $m_i>0$ and a finite threshold grid containing zero, every $w_i$, and the residual knots. Assume the common residual $R$ is affine between consecutive knots and constant after the last one. Introduce nonnegative positive and negative masses $p_i,n_i$ and an error level $e\ge0$ satisfying
+
+$$
+\begin{aligned}
+p_i+n_i&\le\Delta m_i, &\sum_i(p_i-n_i)&=d_{\mathrm{out}},\\
+\sum_i p_i&\le M_+, &\sum_i n_i&\le M_-,\\
+\left|R(t_j)+\sum_i (p_i-n_i)K_{t_j}(w_i)\right|&\le e &&(\text{each nonnegative knot }t_j).
+\end{aligned}
+$$
+
+Each feasible vector gives $h(w_i)=(p_i-n_i)/m_i$. Any overlap of positive and negative mass at a site cancels in the difference, reducing the actual use of both budgets. Conversely, multiplying the two parts of a feasible profile by the corresponding atom masses gives feasible variables. The signed error is affine on each grid interval, so its absolute value is bounded by the two endpoint values. The survival contribution vanishes at and beyond the final knot. Thus the finite constraints are equivalent to an error bound over all thresholds.
+
+Split the absolute value and signed-mass equality into pairs of linear inequalities. The program minimizes $c^\mathsf T x=e$ subject to $x\ge0$ and $Ax\le b$. When it is feasible, a profile attains the optimal error and there is a vector $y\ge0$ with $-A^\mathsf T y\le c$ for which $-b^\mathsf T y$ equals that error. Any vector satisfying the dual inequalities supplies a lower bound. Enlarging either end of an atomic certificate interval by the coupling error above gives an interval for the original reference measure.
+
+For unit masses at $w_1=1,w_2=2$, let $\Delta=1$, $d_{\mathrm{out}}=0$, $M_+=1$, and $M_-=1/2$. Let $R$ interpolate the values $0,0,1,0$ at $0,1,3/2,2$ with a zero tail. The choice $p_1=n_2=1/2$ and zero elsewhere gives absolute knot errors $0,1/4,7/8,0$. At $3/2$ every feasible profile has $1+(p_2-n_2)/4\ge7/8$ because $p_2\ge0$ and $n_2\le1/2$. The optimum is exactly $7/8$. The interior residual knot and the negative-part budget both enter the lower bound. The third recovery coefficient still requires control of the atomic approximation and residual errors at the $L^{1-s}$ scale for the actual weighted reference measure.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
