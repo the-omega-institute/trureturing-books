@@ -1425,6 +1425,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.30.3 第 2 条（无辅助偶校验 CNF 下界 $2^{n-1}$ 对比链式蔡廷 $4(n-2)+2$ 子句折叠段）之后、第 3 条之前 | `act-of-positing-x-klein-throat-voucher-sandbox` · `tseitin-bridge-elimination` |
 | 第三十八章 | §38.30.3 末（三种认知与证明操作范式对照总表之后、§38.30.4 之前） | `act-of-positing-x-klein-throat-voucher-sandbox` · `dismantle-bridge-conservative` |
 | 第三十八章 | §38.30 末（转入 §38.31 过渡段之后） | `act-of-positing-x-klein-throat-voucher-sandbox` 完整实验室 |
+| 第三十八章 | §38.37.1 末（第 2 条二元论 2048 : 2048 秩一剪影段之后、§38.37.2 之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `rank-one-projection` |
+| 第三十八章 | §38.37.2 第 1 条（时空同体 64 × 64 可逆线性双射段之后、第 2 条之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `spacetime-bijection` |
+| 第三十八章 | §38.37.2 末（第 2 条可见 64、视界桥 896 与暗海 3136 三分剖分段之后、§38.37.3 之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `visible-dark-tripartition` |
+| 第三十八章 | §38.37.3 末（四维逻辑对照总表之后、§38.37.4 之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `four-tier-logic` |
+| 第三十八章 | §38.37.4 例题（二元论、时空双射、显隐三分与四重逻辑零浮点账本之后、开放问题之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `formal-audit` |
+| 第三十八章 | §38.37 末（转入 §38.38 过渡段之后） | `dualism-projection-4096-omniverse-logic-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |

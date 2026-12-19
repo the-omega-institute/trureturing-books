@@ -43,6 +43,10 @@ Building on these zero-axiom anchors (where [`mod_five_rank_one`](lean:D5/S3/Qua
 2. **Dualism Is Not Pure Illusion, But a Silhouette Missing $11\text{ bits}$ (`MODEL`)**:
    More generally, every nonzero linear binary classifier $\ell \in (\mathbb{F}_2^{12})^* \setminus \{0\}$ (all $2^{12} - 1 = 4095$ distinct linear binary blades!) executes an exact **$2048 : 2048$** equinumerous rank-one collapse. Within **`MODEL`**, this resolves the paradox of dualism cleanly: dualism is a genuine parity shadow rather than a baseless fiction, yet every binary "true" or "false" verdict crushes **$2048$ distinct states**—differing in spatial layout, temporal direction, throat chirality, and non-associative parenthesization—into one flat drawer. Virtually all classical binary antinomies mistake this $2048\times$-compressed `Rank-1` silhouette for the uncropped manifold.
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="rank-one-projection" height="500"}
+Interactive 3D view (`OMEGA//DUALISM-4096`): the rank-1 dualism functional $\ell_{\mathrm{dual}}(h_{\mathrm{axis}}) = b_{0,3}\oplus b_{1,3}\oplus b_{2,3}$ folds all $4096$ states of $\mathbb{F}_2^{12}$ (`nullity = 11`) onto two equinumerous fibers of $2048$ states each (`0` vs. `1`, witness $\mathtt{0x008}_{16}\mapsto 1$). Drag the stage handle to fold or unfold the fibers, or open the full lab for exact bit-level readouts and the `MODEL` lens.
+:::
+
 ---
 
 ## 38.37.2 Fourteen General Frozen Anchors and Two Exact Partitions Inside 4096: Spacetime 64 × 64 Bijection and Visible-vs.-Dark 64 : 896 : 3136 Accounting {#sec-ch38-37-2}
@@ -72,6 +76,10 @@ Grounded in these frozen anchors, unfold $4096$ in the **block-packed transition
    - **Dynamic time transition sector ($w_{\mathrm{in}} \neq w_{\mathrm{out}}$, $4032 = 96 \times 42$ states)**: Nonzero cross-hexagram transitions ($\Delta w \neq 0$) encode the sequential **temporal quotient flow $\mathbf{Q}_{\mathrm{Time}}$** (matching the $4096 - 64 = 4032$ affine real dimension of Hermiticity-preserving trace-preserving superoperators in [§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md));
    - **Lossless invertible $\mathbb{F}_2$-linear coordinate bijection $\Psi_{\mathrm{ST}}$**: Setting $\Psi_{\mathrm{ST}}(h_{\mathrm{pair}}) := \bigl(\mathbf{R}_{\mathrm{Space}},\, \mathbf{Q}_{\mathrm{Time}}\bigr) = \bigl(w_{\mathrm{out}},\, w_{\mathrm{in}} \oplus w_{\mathrm{out}}\bigr) \in \{0,\dots,63\}^2$ has exact two-sided inverse $\Psi_{\mathrm{ST}}^{-1}(R, Q) = 64 R + (R \oplus Q)$ across all $4096$ states ($R \oplus (w_{\mathrm{in}} \oplus R) \equiv w_{\mathrm{in}}$), defining an invertible $\mathbb{F}_2$-linear coordinate change on $\mathbb{F}_2^{12}$. Within **`MODEL`**, space and time are not external containers holding $4096$, but two independent $6\text{-bit}$ coordinate axes of $4096$ itself.
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="spacetime-bijection" height="500"}
+Interactive 3D view (`OMEGA//DUALISM-4096`): the invertible $\mathbb{F}_2$-linear bijection $\Psi_{\mathrm{ST}}(h_{\mathrm{pair}}) = (w_{\mathrm{out}},\, w_{\mathrm{in}}\oplus w_{\mathrm{out}})$ decomposes $4096$ into $64$ static space fixed points ($\Delta w = 0$, hub $42\to 42 \mapsto \mathtt{0xAAA}_{16} = 2730$) and $4032 = 96 \times 42$ dynamic time chords ($\Delta w \neq 0$). Use the stage shortcuts to compare `42 → 42` with `7 → 42`, or open the full lab for complete inverse-map readouts.
+:::
+
 2. **Visible vs. Invisible Universe Partition: $(8 + 56)^2 = 64 + 896 + 3136 = 4096$ ($1 : 14 : 49$, `manual derivation` / `NUM` + `MODEL` + `literature results`)**:
    Using the single-cycle classical binary predicate $\operatorname{isClassical}_8(w) \iff ((w \oplus (w \gg 1)) \mathbin{\&} 21) = 0$ of [§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md) (separating the $8$ idempotent classical slots $D = \{0, 3, 12, 15, 48, 51, 60, 63\}$ from the $56$ quaternary coherent shell slots $Q = \{0,\dots,63\} \setminus D$), classifying every transition $(w_{\mathrm{in}}, w_{\mathrm{out}})$ by endpoint membership in $D$ partitions $4096$ completely:
 
@@ -82,6 +90,10 @@ Grounded in these frozen anchors, unfold $4096$ in the **block-packed transition
    - **Visible classical universe ($8 \to 8 = 64$ states, $\frac{1}{64} = 1.5625\%$)**: Both endpoints lock inside the decohered binary core $D$, spanning classical light-cone propagation, macroscopic collisions, and direct electromagnetic imaging;
    - **Cross-horizon interactive bridge ($56 \to 8$ decoherence $448$ $+$ $8 \to 56$ posit-$X$ $448 = 896$ states, $\frac{14}{64} = 21.875\%$)**: One endpoint anchors in $D$ while the other dips into $Q$, mediating measurement collapse and vacuum fluctuations;
    - **Pure invisible `Chair44` dark sea ($56 \to 56 = 3136$ states, $\frac{49}{64} = 76.5625\%$)**: Both endpoints stay strictly inside the off-diagonal $56$-cell quantum shell without ever touching a classical binary readout slot, rendering it optically dark to classical diagonal probes; importantly, this $64 / 896 / 3136$ endpoint classification is distinct from the $512$-element linear trace kernel $\ker\operatorname{Tr}_{16/2}^{\times 3}$ of [§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)–[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md) (for example, $(42, 42) \in Q \times Q$ encodes the input word $\mathtt{0xAAA}_{16}$ whose three-axis trace is $(1, 1, 1) \neq (0, 0, 0)$, so $\mathtt{0xAAA}_{16} \notin \ker\operatorname{Tr}_{16/2}^{\times 3}$). Under an independent `MODEL` physical hypothesis, this $>75\%$ non-classical sector corresponds to the surrounding gravitational curvature and inertial rest-mass background (echoing qualitatively observational cosmology's small visible baryon fraction versus dominant dark sector—while strictly respecting our epistemic boundary by NOT claiming the static discrete ratio $1 : 14 : 49$ as a derived dynamical fit to $\Omega_b, \Omega_c, \Omega_\Lambda$, which stays `OPEN` in [@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge]).
+
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="visible-dark-tripartition" height="500"}
+Interactive 3D view (`OMEGA//DUALISM-4096`): the endpoint partition $(8 + 56)^2 = 64 + 896 + 3136 = 4096$ separates the $64$ classical-endpoint states ($\frac{1}{64}$), $896$ cross-horizon bridges ($\frac{14}{64}$), and $3136$ shell-internal states ($\frac{49}{64}$), kept distinct from the $512$-state trace kernel. Switch to the `MODEL` lens in the full lab to inspect the conditional cosmological analogy alongside its `OPEN` boundary.
+:::
 
 ---
 
@@ -119,6 +131,10 @@ We now face the epigraph's sharpest cognitive question: **Why does $4096$ contai
 | **Visible & Invisible** | Visible classical universe $8 \to 8$ ($64$ states, $\frac{1}{64} = 1.5625\%$) | Horizon bridge $896$ ($\frac{14}{64}$) $+$ dark sea $56 \to 56$ of $3136$ ($\frac{49}{64}$) | $(8 + 56)^2 = 64 + 896 + 3136 = 4096$ (distinct from $512$-state trace kernel; `MODEL` dark echo) |
 | **Logical Intelligibility** | Classical Boolean logic ($2^{2^2} = 16$ connectives, all $4$ laws) | Orthomodular non-distributivity · Klein $42 = \neg 42$ ($\mathcal{T}_{\mathrm{des}}$ non-explosive) · Sedenion $(AA)B \neq A(AB)$ | Boolean logic matches the $\frac{1}{64}$ classical-endpoint sector $D\times D$ (`MODEL`); all $4$ logics coexist & compute cleanly |
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="four-tier-logic" height="500"}
+Interactive 3D view (`OMEGA//DUALISM-4096`): switch across all four logic tiers on the stage—Boolean ($16$ connectives), 2D rational orthomodular non-distributivity at $P_X$ ($1 \neq 0$), Klein bilateral negation ($8$ fixed points including $42 = \neg 42$ and non-explosive $\mathcal{T}_{\mathrm{des}}$), and sedenion non-alternativity contrasting $(AA)B = -2B$ against $A(AB) = 0$.
+:::
+
 ---
 
 ## 38.37.4 The Dualism 2048 : 1 Projection & 4096 Omniverse Pentad Model, Float-Free Exact Audit, and Four-Tier Epistemic Accounting {#sec-ch38-37-4}
@@ -151,6 +167,10 @@ We verify every quantitative assertion of this section directly via float-free e
 2. **Term-by-Term Hand Check of Sedenion Non-Alternativity**: Under the low-half-first Cayley–Dickson rule of [§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md), $(a, b)\cdot(a, b) = (a^2 - \bar{b}b,\; b a + b\bar{a})$; for $a = e_1, b = e_2$ ($A = e_1 + e_{10}$), $e_1^2 = -e_0$, $\bar{e}_2 e_2 = +e_0$, and $e_2 e_1 + e_2(-e_1) = 0$ yield $A\cdot A = (-2e_0, 0) = -2e_0$, whence $(A\cdot A)\cdot B = -2B = -2e_4 + 2e_{15} \neq \mathbf{0}$, whereas Eq. (38.36.1) proved $A\cdot B = \mathbf{0}$, forcing $A\cdot(A\cdot B) = A\cdot\mathbf{0} = \mathbf{0}$ and refuting alternativity directly.
 :::
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="formal-audit" height="500"}
+Interactive 3D view (`OMEGA//DUALISM-4096`): cross-check the per-axis encoding $h_{\mathrm{axis}}$ against the block-packed transition encoding $h_{\mathrm{pair}}$ under $T_{\mathrm{axis}} \circ T_{\mathrm{pair}}^{-1}$ alongside live dualism parity, spacetime delta $\Delta w$, and visible/bridge/dark sector classification; open the full lab to inspect every transition coordinate and frozen Lean anchor.
+:::
+
 ::: {.problem #prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge title="Parameter-Free Renormalization From the Discrete 1 : 14 : 49 Partition to Empirical Cosmological Density Fractions (Ω_b, Ω_c, Ω_Λ) and Neuro-Computational Bridging to Non-Boolean Logics (OPEN)"}
 The dualism-projection and $4096$-omniverse pentad $\mathfrak{D}_{4096\twoheadrightarrow 2}$ (`MODEL`) identifies two open frontiers explicitly (`OPEN`; cf. [@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding] and [@prob-ch34-past-hypothesis-and-cosmological-constant]):
 
@@ -172,3 +192,8 @@ This section enforces the monograph's four-tier epistemic contract (matching ver
 **Standing before this panorama of dualistic projection and the $4096$ omniverse dissolves both cynicism and mysticism at once: we need neither mock everyday dualism—crushing $12\text{-bit}$ $4096$ into $1\text{-bit}$ `0 / 1` ($2048 : 1$) is a remarkably efficient biological survival shortcut—nor surrender to agnosticism when facing quantum non-distributivity, self-referential $42 = \neg 42$, or sedenion bracket annihilation $(A\cdot A)\cdot B \neq A\cdot(A\cdot B)$. Though biological intuition dwells on that $\frac{1}{64}$ visible Boolean island, the symbolic algebra, `posit X` throat vouchers, and zero-axiom proof kernels forged by human reason serve as exact navigational compasses sailing safely across the remaining $\frac{63}{64}$ of invisible spacetime and super-intuitive logic!**
 
 We have now located human dualism as the $2048 : 1$ rank-one projection of $4096$ and united spacetime, visible/dark sectors, and the fourfold logic hierarchy on one carrier. Before ascending to Chapter 39, however, one final subtle veil of notation remains to be stripped away: **are the very numbers `8`, `64`, `4096`—along with `42`, `512`, and `2730`—merely flattened decimal shadows cast when we multiply unflattened bare binary and three-dimensional orthogonal wiring into scalars?** Let us remove that final numerical shell in Chapter 38's true closing section, **[§38.38 Stripping Away the Decimal Projections 8, 64, and 4096: Bare Binary 2³ and Three-Dimensional Orthogonal Distributivity (A × B)³ ≅ A³ × B³](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)**, before advancing to **[Chapter 39, *Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models (AXIOM-Ω)*](ch39-axiom-omega-grand-unification.md)**!
+
+[]{#dualism-4096-full-lab}
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" height="620"}
+Full interactive 3D laboratory (`OMEGA//DUALISM-4096`): explore all five experiments—rank-one $2048 : 2048$ dualism folding, $64 + 4032$ spacetime bijection, $64 + 896 + 3136$ visible/dark tripartition, the four-tier logic ladder (Boolean, orthomodular $P_X$, Klein $\neg 42 = 42$, sedenion $(AA)B \neq A(AB)$), and the live $h_{\mathrm{axis}} \leftrightarrow h_{\mathrm{pair}}$ formal audit—with `NUM` vs. `MODEL` lens switching and all 22 frozen Lean anchors.
+:::
