@@ -42,6 +42,10 @@ Building on these zero-axiom anchors, we show why **standard 64-bit hardware alr
    - **Pointer-free multidimensional array descriptors in `FORTRAN` (Backus et al., 1957)**: Whereas pointer-graph software architectures spend substantial memory chasing address links, `FORTRAN` (*Formula Translation*) treats physical memory as a flat contiguous storage block whose multidimensional geometry is determined solely by an orthogonal stride descriptor—`DIMENSION (2, 2, 2, 2, 2, 2)` paired with `EQUIVALENCE` views the same 64 flat storage slots directly as a six-axis column-major $\mathbf{2}^3 \times \mathbf{2}^3$ tensor without moving a single bit;
    - **Conway's `FRACTRAN` (*Fraction Translation*, 1987)**: Explicitly named as a mathematical pun on `FORTRAN`, Conway's Turing-complete model eliminates variable names, memory pointers, and `if/else` control flow altogether. Its entire machine state is a single positive integer $N = \prod_{i \ge 1} p_i^{r_i}$ whose prime factors act as mutually orthogonal, carry-free unbounded registers, and its entire program is a finite ordered list of positive fractions in lowest terms $[A_1/D_1, \dots, A_m/D_m]$ ($\gcd(A_k, D_k) = 1$, matching [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md)), stepping by first-match zero-remainder division $D_k \mid N \implies N \mapsto (N / D_k) \cdot A_k$ (equivalent under lowest terms to $N \cdot (A_k / D_k) \in \mathbb{N}_+$) and halting when every $D_k$ leaves a nonzero remainder (formalized abstractly by [`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) and [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) in Clause 1 above; cf. [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md)).
 
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="carry-free-bitboard" height="500"}
+Interactive `u64` carry-free $\mathbf{2}^3_{\mathrm{macro}} \times \mathbf{2}^3_{\mathrm{micro}}$ bitboard (`OMEGA//PRIME-ZECK64`): drag the 3D stage to orbit and drag the amber ring (or press arrow keys) to step through `diagSpine64` (`0x8040201008040201`), the involutive micro-$X$ flip (`0x5555555555555555`), and the $8 \times 8$ macro–micro transpose exchanging bit `42` with bit `21` without cross-axis carry (`NUM` / `MODEL`; open the [full lab](#prime-zeck64-full-lab) to switch presets and lenses).
+:::
+
 ---
 
 ## 38.39.2 Fourteen General Frozen Anchors, Why $\{2, 3\}$-Smooth Gaps Spawn New Prime Axes, and Conway's 25-Step Six-Prime Multiplier {#sec-ch38-39-2}
@@ -94,6 +98,16 @@ Anchored on these theorems, we answer the epigraph's central number-theoretic qu
    - A second identical outer cycle drains the remaining $2^1$ and accumulates another $5^3$ ($6750 \to 37125 \to \dots \to 421875 = 3^3\cdot 5^6$);
    - Finally three firings of `1/3` strip the restored $3^3$ ($421875 \to 140625 \to 46875 \to \mathbf{15625} = 5^6$), where none of $\{33, 13, 11, 7, 2, 3\}$ divides $5^6$, halting cleanly in **exactly $25$ deterministic quotient–remainder steps** (`manual derivation` / `NUM`, with determinism and post-halt stability certified by [`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) and [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable))!
 
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="smooth-gaps" height="500"}
+Interactive $\{2, 3\}$-smooth lattice and coprime-to-$6$ remainder holes (`OMEGA//PRIME-ZECK64`): inspect the $9$ smooth numbers in `1..16`, Catalan's gap $3^2 - 2^3 = 1$, the Pythagorean comma $531441/524288$, and the four irreducible holes `[5, 7, 11, 13]` precipitated outside $\{2^a 3^b\}$ (`NUM` / `MODEL`).
+:::
+
+Joining the base pair $\{2, 3\}$ with those four newly precipitated holes $\{5, 7, 11, 13\}$ immediately forms the exact six-prime alphabet executing Conway's $25$-step multiplier:
+
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="conway-fractran" height="500"}
+Interactive Conway six-prime `FRACTRAN` multiplier (`OMEGA//PRIME-ZECK64`): drag the amber ring or use arrow keys to scrub all $25$ exact quotient–remainder steps from $N_0 = 2^2 \cdot 3^3 = 108$ to the halted output $5^6 = 15625$ across the six prime axes $\{2, 3, 5, 7, 11, 13\}$ (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.39.3 Unifying Unique Prime Factorization and Zeckendorf Decomposition Inside One `u64`: Self-Delimiting `PrimeZeck64` {#sec-ch38-39-3}
@@ -117,12 +131,20 @@ A naive reading poses unique prime factorization and Zeckendorf decomposition as
    - **Single-register encoding of $N_{\mathrm{cosmic}} = 2^{88}\cdot 3^{54}\cdot 5^{33} > 10^{75}$ (`30 bits`)**: Although $N_{\mathrm{cosmic}} = 2095065071188668445187017844383342072430592000000000000000000000000000000000$ has **$76$ decimal digits** (exceeding standard scalar `u64` capacity $2^{64}-1 \approx 1.84 \times 10^{19}$ by over $56$ orders of magnitude!), its shifted exponents $(89, 55, 34) = (F_{11}, F_{10}, F_9)$ are exact single Fibonacci numbers, encoding canonically into `00000000011` (`11 bits`) $+$ `0000000011` (`10 bits`) $+$ `000000011` (`9 bits`) $= \mathbf{30\text{ bits}}$ (`27` payload $+$ `3` terminator bits, less than half of one `u64`; note explicitly that if three trailing zeros `[88, 54, 33, 0, 0, 0]` were retained instead of canonically omitted, they would append three `11` codewords for `36 bits`);
    - **Width-bounded in-register `FRACTRAN` transition (`30 -> 35 <= 64 bits`)**: Applying the reduced rational gate $\frac{7 \cdot 13}{2 \cdot 3 \cdot 5} = \frac{91}{30}$ directly in exponent space subtracts `[1, 1, 1, 0, 0, 0]` and adds `[0, 0, 0, 1, 0, 1]` to yield `[87, 53, 32, 1, 0, 1]`; its shifted exponents $(88, 54, 33, 2, 1, 2)$ encode to `1010101011` (`10 bits`, $1+3+8+21+55=88$) $+$ `010101011` (`9 bits`, $2+5+13+34=54$) $+$ `10101011` (`8 bits`, $1+3+8+21=33$) $+$ `011` (`3 bits`) $+$ `11` (`2 bits`) $+$ `011` (`3 bits`) $= \mathbf{35\text{ bits}}$ (`29` payload $+$ `6` terminator bits, well within $L' \le 64$) and decode losslessly back to `[87, 53, 32, 1, 0, 1]` (`manual derivation` / `NUM`)!
 
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="klein64-zeckendorf" height="500"}
+Interactive `Klein64` Pauli–Zeckendorf bijection (`OMEGA//PRIME-ZECK64`): inspect the $21$ no-adjacent-ones words inside `0..63` bijecting onto `0..20` with the peak word `42` (`101010₂`) mapping to $2 + 5 + 13 = 20$, freeing the forbidden pair `11` (`NUM` / `MODEL`).
+:::
+
 | `u64` Bit-Semantics Mode | Bit Topology | Carry & Delimiting Behavior | Representative Algebraic Operations | Structural Scope (`NUM` / `MODEL`) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Conventional 1D Scalar** (default CPU view) | $\sum_{i=0}^{63} b_i 2^i$ positional weights | Global carry chain crosses axis boundaries | `ADD` / `MUL` / `DIV` | Uniform integers $0 \dots 2^{64}-1$; hides multi-axis & prime factor structure |
 | **Bare $\mathbf{2}^3 \times \mathbf{2}^3$ Tensor Bitboard** (`FORTRAN` stride) | $8_{\mathrm{macro}} \times 8_{\mathrm{micro}}$ vertices (`idx = 8m + l`) | Zero carry; axes & scales isolated | `XOR`, `flipMicroX64` (`0x5555...`), $8\times 8$ transpose (`42 ↔ 21`) | 64-vertex dual-scale orthogonal field preserving diagonal spine `0x8040201008040201` |
 | **Pure Pauli–Zeckendorf** (`Zeck64`) | $\sum_{k=0}^{63} z_k F_{k+2}$ Fibonacci slots | `(w & (w >> 1)) == 0`; local fold `011₂ ↦ 100₂` | Adjacent-one detection & local Fibonacci normalization | Unique collision-free additive normal form (`21` words in `0..63`, `42 ↦ 20`); frees `11` |
 | **Prime–Zeckendorf** (`PrimeZeck64` $\times$ `FRACTRAN`) | Prime exponents packed LSB-first, `11`-delimited | Zero cross-prime carry; elastic per-axis bit width | Scan `11` delimiters; exponent subtraction/addition for $N \cdot A/D$ | Losslessly holds $2730$ (`17 bits`) and $2^{88}3^{54}5^{33} > 10^{75}$ (`30 bits`; stepped `35 bits`) |
+
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="prime-zeck64" height="500"}
+Interactive `11`-delimited `PrimeZeck64` coding board (`OMEGA//PRIME-ZECK64`): drag the amber ring or use arrow keys to step across `2730` (`17 bits`), the $76$-digit cosmic state $2^{88} \cdot 3^{54} \cdot 5^{33}$ (`30 bits`), and its direct `91/30` transition to `[87, 53, 32, 1, 0, 1]` (`35 bits`) inside a single LSB-first `u64` register (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -175,5 +197,10 @@ This section enforces the monograph's four-tier epistemic contract (matching ver
 ---
 
 **Within our carry-free register `MODEL` ([@def-ch38-u64-prime-zeckendorf-fractran-architecture]), four seemingly separate ideas lock onto one commodity 64-bit word: hardware needs no radical redesign once carry chains are replaced by `FORTRAN`-stride $\mathbf{2}^3 \times \mathbf{2}^3$ bitboard reinterpretation (where `42` and `21` are exact $8\times 8$ transpose mirrors); prime numbers beyond $\{2, 3\}$ precipitate organically as irreducible coprime remainder holes (`5, 7, 11, 13`) powering Conway's six-prime `FRACTRAN` engine; and pairing multiplicative prime factorization with additive Pauli–Zeckendorf decomposition frees the forbidden pair `11` to serve as a one-bit-per-axis elastic terminator (`PrimeZeck64`), packing even $76$-digit cosmic smooth states ($2^{88}3^{54}5^{33} > 10^{75}$) into `30 bits` of one `u64` for width-bounded ($L, L' \le 64$) exact rational transitions.**
+
+[]{#prime-zeck64-full-lab}
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" height="620"}
+Full interactive `OMEGA//PRIME-ZECK64` laboratory for §38.39 / A191: switch among all five presets (`carry-free-bitboard`, `smooth-gaps`, `conway-fractran`, `klein64-zeckendorf`, `prime-zeck64`), toggle between `NUM` and `MODEL` lenses, step exact bitboard/FRACTRAN/PrimeZeck64 states with the object chips or bottom transport bar, and audit all $22$ linked Lean anchors (`NUM` / `MODEL`).
+:::
 
 With this thirty-ninth engineering bridge completing Chapter 38's passage from bare binary–3D wiring ([§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)) into commodity 64-bit silicon, we advance next to **[38.40 Orthogonal Quotient–Remainder Computation Theory (OQRC) and the `OQR-64` Typed Register Architecture](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)** to strip away every physical metaphor and formalize the entire architecture as an executable theory of computation!

@@ -42,6 +42,10 @@
    - **`FORTRAN` 的无指针多维步幅视图（Backus 等人，1957）**：与后来偏爱指针链图的软件范式不同，`FORTRAN`（*Formula Translation*）把物理内存看作一块平坦连续的位槽阵列，所谓高维张量几何完全取决于步幅描述符——给连续 64 个槽位套上 `DIMENSION (2, 2, 2, 2, 2, 2)` 与 `EQUIVALENCE`，无需搬移任何数据，一维平坦内存当场即以列主序步幅显影为两级裸 $\mathbf{2}^3 \times \mathbf{2}^3$ 张量；
    - **康威 `FRACTRAN`（*Fraction Translation*，1987）**：康威专为致敬并谐音 `FORTRAN` 发明了这一图灵完备语言。其整台机器没有变量名、没有指针地址、也没有 `if/else` 控制流：全部状态是一枚正整数 $N = \prod_{i \ge 1} p_i^{r_i}$，各素数 $p_i$ 充当彼此正交、绝无进位串扰的独立寄存器；全部程序只是一串已约至最简分数形式（$\gcd(A_k, D_k) = 1$，与 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 一致）的有序正有理分数 $[A_1/D_1, \dots, A_m/D_m]$，每拍寻找首个整除 $N$（余数为 $0$，在最简分数前提下等价于 $N \cdot (A_k / D_k) \in \mathbb{N}_+$）的分母 $D_k$ 并跃迁至 $(N/D_k)\cdot A_k$，若全部分母皆留非零余数则自然停机（单步确定性与停机后稳定性由上款 [`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) 抽象认证，并参见 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md)）。
 
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="carry-free-bitboard" height="500"}
+交互式 `u64` 免进位 $\mathbf{2}^3_{\mathrm{macro}} \times \mathbf{2}^3_{\mathrm{micro}}$ 位棋盘（`OMEGA//PRIME-ZECK64`）：拖动三维舞台旋转，拖动琥珀环或按方向键逐步核验经典对角脊 `0x8040201008040201`、微观 $X$ 轴对合翻转（`0x5555555555555555`）以及将第 `42` 位与第 `21` 位零进位互换的 $8 \times 8$ 宏微观转置（`NUM` / `MODEL`；打开[完整实验室](#prime-zeck64-full-lab)可切换全部预设与透镜）。
+:::
+
 ---
 
 ## 38.39.2 十四项通用冻结锚点、`{2, 3}` 光滑空洞析出素数轴及康威 `25` 步六素数乘法机 {#sec-ch38-39-2}
@@ -94,6 +98,16 @@
    - 第二轮完全对称的外循环消耗剩余 $2^1$ 并再添 $5^3$（$6750 \to 37125 \to \dots \to 421875 = 3^3\cdot 5^6$）；
    - 最后三步 `1/3` 剥除复原的 $3^3$（$421875 \to 140625 \to 46875 \to \mathbf{15625} = 5^6$），此时 $\{33, 13, 11, 7, 2, 3\}$ 全部除不尽 $5^6$，机器在**严格第 `25` 步**自然停机（`手工推导` / `NUM`，其单步唯一性与停机后不变性由 [`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) 认证）！
 
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="smooth-gaps" height="500"}
+交互式 `{2, 3}` 光滑格与互素于 $6$ 的余数空洞（`OMEGA//PRIME-ZECK64`）：直观对照 `1..16` 内 $9$ 枚光滑数、卡特兰间隙 $3^2 - 2^3 = 1$、毕达哥拉斯音差 $531441/524288$ 以及在 $\{2^a 3^b\}$ 之外析出的四处不可约空洞 `[5, 7, 11, 13]`（`NUM` / `MODEL`）。
+:::
+
+将底基 `{2, 3}` 与这四处新析出的空洞 `{5, 7, 11, 13}` 合流，便正好组成驱动康威 `25` 步乘法器的六素数字母表：
+
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="conway-fractran" height="500"}
+交互式康威六素数 `FRACTRAN` 乘法机（`OMEGA//PRIME-ZECK64`）：拖动琥珀环或按方向键逐步审阅从 $N_0 = 2^2 \cdot 3^3 = 108$ 经严格 `25` 步商余跃迁停机于 $5^6 = 15625$ 的完整六素数轴 `{2, 3, 5, 7, 11, 13}` 轨迹（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.39.3 唯一素因数分解与齐肯多夫分解在单枚 `u64` 内合龙：自定界 `PrimeZeck64` 编码 {#sec-ch38-39-3}
@@ -117,12 +131,20 @@
    - **单寄存器编码 `76` 位宇宙大数 $N_{\mathrm{cosmic}} = 2^{88}\cdot 3^{54}\cdot 5^{33} > 10^{75}$（`30 bits`）**：尽管 $N_{\mathrm{cosmic}} = 2095065071188668445187017844383342072430592000000000000000000000000000000000$ 高达 **`76` 位十进制数字**（超出传统标量 `u64` 上限 $2^{64}-1 \approx 1.84 \times 10^{19}$ 逾 $56$ 个数量级！），其移位指数 $(89, 55, 34) = (F_{11}, F_{10}, F_9)$ 恰为三枚单斐波那契数，按规范极简前缀编为 `00000000011`（`11 bits`）$+$ `0000000011`（`10 bits`）$+$ `000000011`（`9 bits`）$= \mathbf{30\text{ bits}}$（含 `27` 负载 $+$ `3` 封口比特，不到一枚 `u64` 的一半；若显式保留末尾三个零指数 `[88, 54, 33, 0, 0, 0]`，则附加三枚 `11` 共占 `36 bits`）；
    - **字宽界内原位 `FRACTRAN` 跃迁（`30 -> 35 <= 64 bits`）**：在指数空间直接施加最简有理门 $\frac{7 \cdot 13}{2 \cdot 3 \cdot 5} = \frac{91}{30}$，减去 `[1, 1, 1, 0, 0, 0]` 并加上 `[0, 0, 0, 1, 0, 1]` 得 `[87, 53, 32, 1, 0, 1]`；其移位指数 $(88, 54, 33, 2, 1, 2)$ 编为 `1010101011`（`10 bits`，$1+3+8+21+55=88$）$+$ `010101011`（`9 bits`，$2+5+13+34=54$）$+$ `10101011`（`8 bits`，$1+3+8+21=33$）$+$ `011`（`3 bits`）$+$ `11`（`2 bits`）$+$ `011`（`3 bits`）$= \mathbf{35\text{ bits}}$（`29` 负载 $+$ `6` 封口比特，仍在 $L' \le 64$ 界内），解码严格还原为 `[87, 53, 32, 1, 0, 1]`（`手工推导` / `NUM`）！
 
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="klein64-zeckendorf" height="500"}
+交互式 `Klein64` 泡利—齐肯多夫双射（`OMEGA//PRIME-ZECK64`）：检视 `0..63` 内 `21` 枚无相邻 `1` 位态双射到 `0..20` 的精确落位，其中峰值字 `42`（`101010₂`）映至 $2 + 5 + 13 = 20$，从而彻底腾出禁阻对 `11`（`NUM` / `MODEL`）。
+:::
+
 | `u64` 位语义模式 | 比特位拓扑组织 | 进位与边界特征 | 代表性代数／位操作 | 表达范围与显影结构（`NUM` / `MODEL`） |
 | :--- | :--- | :--- | :--- | :--- |
 | **传统一维标量模式**（默认 CPU 语义） | $\sum_{i=0}^{63} b_i 2^i$ 线性位权 | 全局进位链跨轴串扰 | `ADD` / `MUL` / `DIV` | $0 \dots 2^{64}-1$ 均匀整数；隐藏多轴与素因数结构 |
 | **裸 $\mathbf{2}^3 \times \mathbf{2}^3$ 张量位棋盘**（`FORTRAN` 步幅） | $8_{\mathrm{macro}} \times 8_{\mathrm{micro}}$ 顶点（`idx = 8m + l`） | 零进位；三轴与双尺度隔离 | `XOR`、`flipMicroX64`（`0x5555...`）、$8\times 8$ 转置（`42 ↔ 21`） | 64 顶点双尺度正交场，保对角脊 `0x8040201008040201` 不动 |
 | **纯齐肯多夫泡利带**（`Zeck64`） | $\sum_{k=0}^{63} z_k F_{k+2}$ 斐波那契槽 | `(w & (w >> 1)) == 0`；局域折叠 `011₂ ↦ 100₂` | 无相邻 `1` 判别与局域斐波那契正规化 | 唯一无碰撞加法正则形（`0..63` 含 `21` 态，`42 ↦ 20`）；腾出 `11` |
 | **素数—齐肯多夫模式**（`PrimeZeck64` $\times$ `FRACTRAN`） | 各素数指数 LSB-first 紧拼，`11` 自定界 | 素数轴间零串扰；单轴位宽弹性伸缩 | 扫描 `11` 分隔符；指数增减实现 $N \cdot A/D$ | 无损承载 `2730`（`17 bits`）与 $2^{88}3^{54}5^{33} > 10^{75}$（`30 bits`；跃迁后 `35 bits`） |
+
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="prime-zeck64" height="500"}
+交互式 `11` 自定界 `PrimeZeck64` 编码板（`OMEGA//PRIME-ZECK64`）：拖动琥珀环或按方向键逐步对比 `2730`（`17 bits`）、`76` 位宇宙大数 $2^{88} \cdot 3^{54} \cdot 5^{33}$（`30 bits`）以及经 `91/30` 原位跃迁后的 `[87, 53, 32, 1, 0, 1]`（`35 bits`）在单枚低位优先 `u64` 寄存器中的分段布局（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -175,5 +197,10 @@
 ---
 
 **在本书免进位寄存器 `MODEL`（[@def-ch38-u64-prime-zeckendorf-fractran-architecture]）的视域下，四枚原本分属不同学科的拼图紧扣于同一枚商用 64 位字：硬件无需推倒重来，切断进位链并套上 `FORTRAN` 步幅即得原生 $\mathbf{2}^3 \times \mathbf{2}^3$ 正交位棋盘（连 `42` 与 `21` 都是它的 $8\times 8$ 转置镜像对）；`{2, 3}` 之外的素数作为光滑网格除不尽的不可约空洞（`5, 7, 11, 13`）自然竖起正交乘法轴，支撑康威六素数 `FRACTRAN` 的无变量商余跃迁；而唯一素因数分解与齐肯多夫分解互补合龙，腾出泡利禁阻对 `11` 充当每轴 1 比特的弹性自定界封口门（`PrimeZeck64`），让普通 `u64` 仅用 `30 bits` 便无损承载 `76` 位宇宙级大数 $2^{88}3^{54}5^{33} > 10^{75}$，并在满足字宽界（$L, L' \le 64$）时直接完成精确分数跃迁。**
+
+[]{#prime-zeck64-full-lab}
+::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" height="620"}
+§38.39 / A191 完整交互式 `OMEGA//PRIME-ZECK64` 实验室：自由切换五张实验卡（`carry-free-bitboard`、`smooth-gaps`、`conway-fractran`、`klein64-zeckendorf`、`prime-zeck64`）与 `NUM` / `MODEL` 透镜，借助当前对象按钮或底部播放滑块逐步核验位棋盘、FRACTRAN 与 `PrimeZeck64` 编码，并逐条审阅关联的 `22` 项 Lean 冻结锚点（`NUM` / `MODEL`）。
+:::
 
 凭借这第三十九重从裸二元三维布线（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)）直抵现行 64 位硅基寄存器的工程桥梁，我们迈入下一节 **[38.40 正交商余计算理论（OQRC）与 `OQR-64` 类型化寄存器架构](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)**，抽离一切物理隐喻，将全套结构正式公理化为可执行计算理论！
