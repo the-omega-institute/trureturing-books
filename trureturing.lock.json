@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3e744b758e9ff9921517a5140cb8bf437178948d",
-  "pinned_at": "2026-12-19T18:29:59Z",
+  "commit": "d7aeea5a7fd52c2e3a9b7b46c449160e2569ace3",
+  "pinned_at": "2026-12-19T19:28:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52388,6 +52388,19 @@
       "statement_id": "sha256:e99fac77b7cc346cd6f16762b237ac9fc2e250da9680f5c47004db607800ebc6",
       "line": 262,
       "signature": "theorem referenceLaw_tail_anchor_bounds (s : ℝ) (hs : 2 < s) (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) : ∀ᶠ H : ℝ in atTop, let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailCriticalJointSites.referenceLaw_tail_critical_sites_joint": {
+      "module": "D5/S3/Weil/ZetaTail/TailCriticalJointSites",
+      "name": "D5.S3.Weil.ZetaTail.TailCriticalJointSites.referenceLaw_tail_critical_sites_joint",
+      "kind": "theorem",
+      "statement_id": "sha256:ffd3f7121b175dbece0a67a348aa4853fa3c9ec8c1782890dc0bc00675f2faa6",
+      "line": 689,
+      "signature": "theorem referenceLaw_tail_critical_sites_joint (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) (n : ℝ → ℕ) (hn : Tendsto (fun L => (n L : ℝ)/(L^2*(Real.log L)^2)) atTop atTop) {a B : ℝ} (ha : 0 < a) : ∀ δ > (0 : ℝ), ∀ᶠ L : ℝ in atTop, let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
