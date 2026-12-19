@@ -1,10 +1,10 @@
-# 38.45 从麦卡锡 1958 年 LISP（`CAR`/`CDR` 与二元 `cons` 指针追逐）到 `OrthoLisp-64`：单枚 `u64` 内的 `52 + 12 = 64 bits` 无指针 13 节点三维同像语法树、`bit 3` 克莱因单比特 `quote`/`eval` 翻转与非结合括号手性 {#sec-ch38-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64}
+# 38.45 从麦卡锡 1958 年 LISP（`CAR`/`CDR` 与二元 `cons` 指针追逐）到 `OrthoLisp-64`：单枚 `u64` 内的 `52 + 12 = 64 bits` 无指针 13 节点三维同像语法树、`bit 3` 克莱因单比特 `quote`/`unquote` 编码和受限的 `META_EVAL` 分派与非结合括号手性 {#sec-ch38-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64}
 
 > “想到 LISP 非常自然——麦卡锡 1958 年设计的 LISP 是经典范式中最接近正交代数本体的语言，却在落地最后一公里被二元链表指针（`cons` 指针追逐）拖回一维纸带机；将底层载体替换为裸 `(2, ^3)` 三端口正交砖 `Ortho3(X, Y, Z)` 与 `uint64` 位域嵌套，即铸成单枚 `u64`（`52 + 12 = 64 bits`）无指针零 GC 三维同像语言 `OrthoLisp-64`。”
 
 在[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)中，我们打通了将传统命令式代码（`for` 循环、`if-else` 跳转与串行进位加法）经四步去序列化空间升维编译到 `OQR-64`／`ChairTile64` 的路径。然而，那终究是在替面向一维纸带机书写的旧语言“刮骨脱壳”。一个顺理成章的语言学追问随即浮现：**倘若不再迁就图灵纸带，而是直接为 `OQR-64` 与 `ChairTile64` 设计一门供人类与 AI 共同书写的原生高层源语言，它在计算机科学史上的最近亲究竟是谁，又曾在哪一处物理落地上功亏一篑？**
 
-卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A198**（`TURN-207`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）直指 1958 年约翰·麦卡锡（John McCarthy）创立的 **LISP**：**LISP 之所以天然亲近 $\mathbf{OQRC}$，是因为它从诞生第一天起就踩中了三条正交代数公理——（一）`CAR` 与 `CDR` 字面上源自对 IBM 704 大型机 36 位物理寄存器位域的结构化重赋义；（二）纯函数式 S-表达式抹去了显式全局程序计数器（`PC`），让互不干扰的子树空间并存、让语法树嵌套深度直接对齐不可压缩的因果深度 $D_{\mathrm{causal}}$；（三）“代码即数据（同像性 Homoiconicity）”在单轴 16 态（`4-bit` 克莱因微胞 `0x0..0xF`）中字面上就是最高位 `bit 3` 的单比特穿喉翻转（`0..7` 自求值静态 `Brick1` 数据原子 $\leftrightarrow$ `8..15` 活跃变易算子），而 `let*` 词法绑定正是 `Posit[X]` 的开槽架桥与出作用域保守消隐！** 经典 LISP 唯一也是最致命的退步，在于当年只迈出了“二元对 `cons(car, cdr)`”这一步，被迫把多端口对称结构拆成右倾 `nil` 单链表 `(op . (x . (z . nil)))` 并用随机堆内存指针串联——一棵仅两层深的三分支表达式就要耗费 **`16` 个双指针 `cons` 单元（64 位机 `256 Bytes`）** 与 **`16` 次串行堆指针追逐**，在最后一公里重新跌回了一维纸带机。将底层载体升级为裸 `(2, \cdot^3)` 的三端口正交砖 `Ortho3(X, Y, Z)` 后，整棵二层完备三叉抽象语法树（$3^0 + 3^1 + 3^2 = 1 + 3 + 9 = \mathbf{13} = \lvert\mathrm{PG}(2,\mathbb{F}_3)\rvert$ 个 `4-bit` 节点 $= \mathbf{52\text{ bits}}$）连同 `3` 枚 `Posit[X,Y,Z]` 局部绑定帧（$3 \times 4 = \mathbf{12\text{ bits}}$）分毫不差锁入**单枚 `u64`（`52 + 12 = 64 bits = 8 Bytes`，`0` 指针，`0` GC）**，铸成无指针三维正交同像寄存器语言 **`OrthoLisp-64`**！循本章四小节体例与四层认识论契约，[§38.45.1](#sec-ch38-45-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），剖析麦卡锡 LISP 与 $\mathbf{OQRC}$ 的三重同构及二元 `cons` 指针追逐瓶颈；[§38.45.2](#sec-ch38-45-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），定义 `OrthoLisp-64` 的 `52 + 12 = 64 bits` 位域布局、`4-bit` 克莱因同像指令表与元循环求值语义（含 `META_EVAL` `0xF` 动态唤醒算子与 `LET_POSIT` `0xE` 链式架桥）；[§38.45.3](#sec-ch38-45-3) 逐比特对账四大定量实证（`256 Bytes / 16 跳` 对比 `8 Bytes / 0 跳`、`Code == Data` 动态算子合成、$\mathbb{F}_2^3$ 布尔叉积非结合左右括号手性分离、`let*` 保守消隐）及经典堆 LISP 对比 `OrthoLisp-64` 五维架构总表；[§38.45.4](#sec-ch38-45-4) 汇总语言模型 $\mathfrak{L}_{\mathrm{Ortho64}}$、零浮点精确核验账本、超深树溢出与卫生宏开放课题及四层认识论封账。
+卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A198**（`TURN-207`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）直指 1958 年约翰·麦卡锡（John McCarthy）创立的 **LISP**：**LISP 之所以天然亲近 $\mathbf{OQRC}$，是因为它从诞生第一天起就踩中了三条正交代数公理——（一）`CAR` 与 `CDR` 字面上源自对 IBM 704 大型机 36 位物理寄存器位域的结构化重赋义；（二）纯函数式 S-表达式抹去了显式全局程序计数器（`PC`），让互不干扰的子树空间并存、求值深度由所选执行图中的数据依赖决定；（三）“代码即数据（同像性 Homoiconicity）”在单轴 16 态（`4-bit` 克莱因微胞 `0x0..0xF`）中字面上就是最高位 `bit 3` 的单比特穿喉翻转，实际求值还取决于槽位与分派规则，而 `let*` 词法绑定正是 `Posit[X]` 的开槽架桥与出作用域保守消隐！** 经典 LISP 唯一也是最致命的退步，在于当年只迈出了“二元对 `cons(car, cdr)`”这一步，被迫把多端口对称结构拆成右倾 `nil` 单链表 `(op . (X . (Y . (Z . nil))))` 并用随机堆内存指针串联——一棵仅两层深的三分支表达式就要耗费 **`16` 个双指针 `cons` 单元（64 位机 `256 Bytes`）** 与 **完整遍历所需的 `16` 次单元访问**。将底层载体升级为裸 `(2, \cdot^3)` 的三端口正交砖 `Ortho3(X, Y, Z)` 后，整棵二层完备三叉抽象语法树（$3^0 + 3^1 + 3^2 = 1 + 3 + 9 = \mathbf{13} = \lvert\mathrm{PG}(2,\mathbb{F}_3)\rvert$ 个 `4-bit` 节点 $= \mathbf{52\text{ bits}}$）连同 `3` 枚 `Posit[X,Y,Z]` 局部绑定帧（$3 \times 4 = \mathbf{12\text{ bits}}$）分毫不差锁入**单枚 `u64`（`52 + 12 = 64 bits = 8 Bytes`，`0` 指针，`0` GC）**，铸成无指针三维正交同像寄存器语言 **`OrthoLisp-64`**！循本章四小节体例与四层认识论契约，[§38.45.1](#sec-ch38-45-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），剖析麦卡锡 LISP 与 $\mathbf{OQRC}$ 的三重同构及二元 `cons` 指针追逐瓶颈；[§38.45.2](#sec-ch38-45-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），定义 `OrthoLisp-64` 的 `52 + 12 = 64 bits` 位域布局、`4-bit` 克莱因同像指令表与元循环求值语义（含 `META_EVAL` `0xF` 动态唤醒算子与 `LET_POSIT` `0xE` 链式架桥）；[§38.45.3](#sec-ch38-45-3) 逐比特对账四大定量实证（`256 Bytes` 与 `8 Bytes` 的表示开销对比、`Code == Data` 动态算子合成、$\mathbb{F}_2^3$ 布尔叉积非结合左右括号手性分离、`let*` 保守消隐）及经典堆 LISP 对比 `OrthoLisp-64` 五维架构总表；[§38.45.4](#sec-ch38-45-4) 汇总语言模型 $\mathfrak{L}_{\mathrm{Ortho64}}$、零浮点精确核验账本、超深树溢出与卫生宏开放课题及四层认识论封账。
 
 ---
 
@@ -24,22 +24,22 @@
 第 1 款在自应用对角元 $a \mapsto f(h(a)(a))$ 上反证；第 2 款对优先级表与停机后步数作归纳；第 3 款逐项核验三槽射流交叉相乘、正交半步格拉姆行列式、赫维茨晶核模方与单纯交错和。完整证明已由 Lean 内核检验。
 :::
 
-立足上述零公理锚点，我们把麦卡锡 1958–1960 年的经典 LISP 放到 $\mathbf{OQRC}$ 显微镜下解剖，立即看清其**三重代数同构**与**一处致命物理退化**（IBM 704 `CAR`/`CDR` 历史与 S-表达式语义［McCarthy 1960］属 **`文献结果`**；`ConsCell` 堆单元与指针追逐精确计数属 **`手工推导` / `NUM`**；将 `quote`/`eval` 对齐至 `4-bit` 克莱因微胞第 3 位翻转属 **`MODEL`**）：
+立足上述零公理锚点，我们把麦卡锡 1958–1960 年的经典 LISP 放到 $\mathbf{OQRC}$ 显微镜下解剖，立即看清其**三重代数同构**与**一处致命物理退化**（IBM 704 `CAR`/`CDR` 历史与 S-表达式语义［McCarthy 1960］属 **`文献结果`**；`ConsCell` 单元数、表示字节数与完整遍历访问数属 **`手工推导` / `NUM`**；用 `4-bit` 半字节的第 3 位编码 `quote` 与 `unquote`属 **`MODEL`**）：
 
 1. **LISP 早已触及的三重 $\mathbf{OQRC}$ 正交公理（`文献结果` + `MODEL`）**：
    - **寄存器位域重赋几何意义**：`CAR`（*Contents of the Address part of Register*）与 `CDR`（*Contents of the Decrement part of Register*）诞生于麦卡锡把 IBM 704 的 36 位物理机器字拆成正交结构插槽（外加 *Prefix* 与 *Tag* 位段）以直接承载符号树，拒绝将机器字仅仅视为一维进位整数——这正是[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)–[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)给现代 `u64` 切断进位链重赋张量语义的先声；
-   - **无全局 `PC` 的因果树时间**：纯函数式 S-表达式 `(op X Y Z)` 不设一维递增程序计数器 `PC`——互不共享可变状态的兄弟子树在代数上天然空间并存（对应 $\mathcal{M}_{\mathrm{QR}}$ 互素支撑并行），唯有父子节点之间的树嵌套高度才构成不可压缩的真实因果深度 $D_{\mathrm{causal}}$（[§38.43.1](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#sec-ch38-43-1)）；
-   - **`Code == Data` 同像性即 16 态克莱因微胞的 `bit 3` 穿喉翻转**：在单轴十六进制微胞 $\{0,\dots,15\} \cong \mathbb{B}^4$（[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)）中，低半区 **`0x0..0x7`**（`bit 3 = 0`，共 `8` 态）天然是自求值的静态一阶原砖 $\mathcal{B}_1$ 数据原子（名词／$360^\circ$ 脊），高半区 **`0x8..0xF`**（`bit 3 = 1`，共 `8` 态）则是驱动归约的活跃原语算子（动词／$720^\circ$ 穿喉壁）：
+   - **由数据依赖决定的求值深度。** 纯函数式 S-表达式 `(op X Y Z)` 无需在表示中编码全局 `PC`，相互独立的子树可以并行求值。逻辑深度取决于所选求值图中最长的数据依赖链。例如，`(xor (xor 5 2) 0)` 的内层结果已是三比特值，外层异或可以消去，因而语法树高度只描述逐层直接求值的调度。见[§38.43.1](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#sec-ch38-43-1)。
+   - **用 `bit 3` 编码 `quote` 与 `unquote`。** 单轴十六进制微胞 $\{0,\dots,15\} \cong \mathbb{B}^4$ 的低三位保存数据码，最高位区分低半区与高半区。高半区的码可能表示算子、帧引用或字面量，取决于槽位。参见[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)。
 
      $$
      \operatorname{quote}(u) \;:=\; u \mathbin{\&} \mathtt{0x7} \quad (\text{抹除 }\mathtt{bit\;3}:\;\text{动词冻结为名词}), \qquad \operatorname{unquote}(a) \;:=\; (a \mathbin{\&} \mathtt{0x7}) \mathbin{|} \mathtt{0x8} \quad (\text{点亮 }\mathtt{bit\;3}:\;\text{名词唤醒为动词})! \tag{38.45.1}
      $$
 
-2. **二元 `cons(car, cdr)` 堆指针链表的退化账本（`16` 单元 / `256 Bytes` / `16` 次串行解引用，`手工推导` / `NUM`）**：
+2. **二元 `cons(car, cdr)` 堆指针链表的退化账本（`16` 单元 / `256 Bytes` / 完整遍历访问 `16` 次单元，`手工推导` / `NUM`）**：
    麦卡锡当年受限于只有 **2** 个指针槽的 `cons(car, cdr)`，未能引入三维正交积 $\mathcal{T}_3$。结果任意三分支形式 `(op X Y Z)` 都被迫拉长为一串不对称右倾 `nil` 单链表 `(op . (X . (Y . (Z . nil))))`：
    - 对一棵最基础的二层条件几何表达式 `(cond (xor 5 2) (cross 1 2) (and 7 3))`（为与四槽正规表对齐记作 `(0xC (0x9 5 0 2) (0xB 1 0 2) (0xA 7 0 3))`），每条四元正规表 `[f, a, b, c]` 需分配 $4$ 个 `ConsCell`，三棵子表加顶层四元表合计必须分配 **$4 + 4 + 4 + 4 = \mathbf{16}$ 个 `ConsCell`**；
    - 在标准 64 位运行时中，每个无压缩双指针 `ConsCell`（`car: 8B`, `cdr: 8B`，尚未计入 GC 对象头）至少占用 `16 Bytes`，整棵小树膨胀至 **$16 \times 16 = \mathbf{256\text{ Bytes}}$**；
-   - 更致命的是求值器遍历该树时必须沿 `cdr` 与子表指针执行 **`16` 次串行内存指针解引用（Pointer Chases）**——下一次访存的地址藏在上一次访存读回的 `cdr` 里，把现代超标量 CPU 的并行流水线硬生生堵回了一条等待内存总线的单读写头纸带机！
+   - 完整结构遍历访问这 `16` 个单元各一次。沿地址从根走到任一单元的路径至多经过 `4` 个外层单元和 `4` 个子表单元。遍历的总访问数与具体求值器的依赖深度是两个量。
 
 ---
 
@@ -50,10 +50,10 @@
 ::: {.theorem #thm-ch38-ortholisp64-page-cross-pinching-anchors title="递归自映射页表遍历、事后查表失效与物理二进制除法器；四元数 FRACTRAN 顺序分离、齐肯多夫自动机与实线程单射；行列式乘性、有限记录捏合幂等、未读正交投影与相干质量；及沃尔什八通道崔矩阵、轴置换不动槽平方律、凯莱单位圆与划分商分解" lean="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk,D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure,D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation,D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes,D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection,D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass,D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi,D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"}
 依据本版 `trureturing.lock.json` 所记录的冻结声明签名，下列按四个主题编排的十四项数学定理在其显式假设下同时成立：
 
-1. **递归自映射页表遍历、全表拷贝非预期失效与物理二进制商余机**（[`recursive_page_table_walk`](lean:D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk)、[`lookup_copy_zero_loss_and_nonanticipating_failure`](lean:D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure)、[`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)）：自映射根页表支持 `[i,j]` 数据读取、`[selfSlot,i]` 自省与任意深度重复 `selfSlot` 回根；全表预拷贝违背非预期性；`divMachine` 在有界步内算出精确余数与商；
+1. **递归自映射页表遍历、全表拷贝非预期失效与物理二进制商余机**（[`recursive_page_table_walk`](lean:D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk)、[`lookup_copy_zero_loss_and_nonanticipating_failure`](lean:D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure)、[`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)）：若 `lookup root selfSlot = root`、`lookup root i = leaf` 且 `lookup leaf j = data`，则从 `root` 出发，`pageWalk` 沿 `[i,j]` 到达 `data`、沿 `[selfSlot,i]` 到达 `leaf`，沿任意有限次重复的 `selfSlot` 回到 `root`。在冻结声明的有限查表比较中，表拷贝的事后损失为零。含该拷贝的承诺在每个索引处都违反非预期性，且零损失不足以推出所有收益函数都给出正的事前收益。对满足 $a < 2^w$、$0 < d$、$d < 2^w$ 的自然数 $w,a,d$，从 `some (divInitialCfg (fixedBits w a).reverse (fixedBits (w + 1) d) (fixedBits (w + 1) 0))` 出发，迭代 `fun o : Option divMachine.Cfg => o.bind divMachine.step` 恰好 `divPositiveRunTime w` 次，得到 `some (divDoneCfg true (fixedBits (w + 1) d) (fixedBits (w + 1) (a % d)) (fixedBits w (a / d)))`，其中编码了余数和商。
 2. **四元数 `FRACTRAN` 顺序分离、齐肯多夫无相邻 `1` 判据与黄金实线程单射**（[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)、[`base_success_iff_noAdjacentOnes`](lean:D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes)、[`zeckendorf_real_thread_injective`](lean:D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective)）：反序四元数字 `psiXY` 与 `psiYX` 模方相等而在 `gateUnwindY` 门下分离先后顺序；二进制齐肯多夫字求值成功当且仅当无相邻 `11`；且 `zeckendorfRealThread` 单射；
-3. **行列式乘法同态、有限记录捏合幂等、未读正交投影与副对角相干质量**（[`mat2_det_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)）：$2\times 2$ 矩阵行列式保持乘法同态，完备记录未读捏合幂等且正交剥离副对角相干权重；
-4. **沃尔什八通道崔矩阵、轴置换不动槽平方律、凯莱单位圆与划分商分解**（[`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi)、[`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count)、[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition)）：计算基接沃尔什基捏合给出秩 $64$ 崔矩阵 $\frac{1}{8}\mathbf{I}_{64}$，三阶相容对置换不动槽数等于基不动点数平方，有理凯莱参数落于单位圆，且目标读出商分解等价于划分连续性。
+3. **行列式乘法同态、有限记录捏合幂等、未读正交投影与副对角相干质量**（[`mat2_det_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)）：$2\times 2$ 矩阵行列式保持乘法。在完备记录测量假设下，未读捏合算子是幂等、自伴的正交投影，并满足希尔伯特—施密特平方范数分解。单比特捏合丢弃部分的平方范数等于两个副对角元模方之和。
+4. **沃尔什八通道崔矩阵、轴置换不动槽平方律、凯莱单位圆与划分商分解**（[`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi)、[`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count)、[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition)）：计算基接沃尔什基捏合给出秩 $64$ 崔矩阵 $\frac{1}{8}\mathbf{I}_{64}$，三阶相容对置换不动槽数等于基不动点数平方，由非零整数对得到的有理凯莱参数位于单位圆，且目标读出商分解等价于从读出的划分拓扑到离散目标空间的连续性。
 :::
 
 ::: proof
@@ -66,30 +66,30 @@
    考察一棵完备的二层三叉正交抽象语法树（`1` 个根节点 $+$ `3` 个正交分支算子节点 `X, Y, Z` $+$ $3 \times 3 = 9$ 个叶节点）：
    - 节点总数精确等于 **$3^0 + 3^1 + 3^2 = 1 + 3 + 9 = \mathbf{13}$**（恰与三元射影平面点数 $\lvert\mathrm{PG}(2, \mathbb{F}_3)\rvert = 13$ 及三阶结晶素数 $8^3 - 7^3 = 169 = 13^2$ 同源）；
    - 每个节点分配 `1` 枚 **`4-bit` 十六进制克莱因同像半字节（Nibble）**：每棵一阶正交子树 `sub = [op:4 | leafX:4 | leafY:4 | leafZ:4]` 占 $4 \times 4 = \mathbf{16\text{ bits}}$，根算子 `rootOp`（`bits 0..3`）加三棵正交子树 `subX`（`bits 4..19`）、`subY`（`bits 20..35`）、`subZ`（`bits 36..51`）合计精确占用 $4 + 3 \times 16 = 13 \times 4 = \mathbf{52\text{ bits}}$；
-   - `64-bit` 物理寄存器剩余的 $64 - 52 = \mathbf{12\text{ bits}}$（`bits 52..63`，恰为 $2^{12} = 4096$ 超算符位宽）分毫不差容纳 **`3` 枚 `4-bit` 的 `let*`／`Posit[X,Y,Z]` 局部环境绑定槽** `(envX, envY, envZ)`（分别驻留 `bits 52..55`、`bits 56..59`、`bits 60..63`）：
+   - 剩余 `12` 位是 `Posit[X,Y,Z]` 词法帧。对输入 `u64` 字 `w`，初始帧 `(e0,e1,e2)` 分别为 `(w >> 52) & 0xF`、`(w >> 56) & 0xF`、`(w >> 60) & 0xF`，依次对应 `envX`、`envY`、`envZ`。每槽的 `0x0..0xF` 都是有效输入，共 `4096` 种帧。
 
      $$
      \underbrace{\mathtt{bits\;0..3}}_{\text{根算子 } \mathrm{rootOp}\;(4\mathrm{b})} \;\Big|\; \underbrace{\mathtt{bits\;4..19}}_{\text{X 正交子树}\;(16\mathrm{b})} \;\Big|\; \underbrace{\mathtt{bits\;20..35}}_{\text{Y 正交子树}\;(16\mathrm{b})} \;\Big|\; \underbrace{\mathtt{bits\;36..51}}_{\text{Z 正交子树}\;(16\mathrm{b})} \;\Big|\; \underbrace{\mathtt{bits\;52..63}}_{\mathsf{Posit}[X,Y,Z]\text{ 帧}\;(12\mathrm{b})} \;\equiv\; \mathbf{64\text{ bits}}! \tag{38.45.2}
      $$
 
-   - 经典 LISP 的内存指针追逐 `car / cadr / caddr` 当场退化为三条**单周期零访存位移掩码指令**：
+   - 对已驻留的字 `w`，以下固定移位与掩码提取子树，无须沿堆指针读取。指令选择和延迟由目标实现决定。
 
      $$
      \operatorname{projX}_{16}(w) = (w \gg 4) \mathbin{\&} \mathtt{0xFFFF}, \quad \operatorname{projY}_{16}(w) = (w \gg 20) \mathbin{\&} \mathtt{0xFFFF}, \quad \operatorname{projZ}_{16}(w) = (w \gg 36) \mathbin{\&} \mathtt{0xFFFF}. \tag{38.45.3}
      $$
 
 2. **`4-bit` 克莱因同像原语与元循环求值规则（`手工推导` / `NUM` + `MODEL`）**：
-   在每一枚 `4-bit` 槽位中：
-   - **低半区 `0x0..0x7`（`bit 3 = 0`）**：自求值静态 $\mathcal{B}_1 \cong \mathbb{F}_2^3$ 布尔三维矢量原子（其中基矢 $\mathbf{e}_x = \mathtt{1}, \mathbf{e}_y = \mathtt{2}, \mathbf{e}_z = \mathtt{4}$，全掩码 $\mathbf{1} = \mathtt{7}$）；
-   - **叶节点环境引用与算子高半区 `0x8..0xF`（`bit 3 = 1`）**：在叶槽位置，`0x8, 0x9, 0xA` 分别无指针读取顶部 `12-bit` 环境帧中的 `envX, envY, envZ`（其余高半字节回退为 $\operatorname{quote}$ 字面量）；算子位置按下列规则求值，其中 `0xE` 与 `0xF` 有各自的位置限制：
+   任意 `u64` 字均可按式（38.45.2）解码，根码为 `w & 0xF`。子树字 `s` 的低四位为算子码，叶槽 `X`、`Y`、`Z` 分别从偏移 `4`、`8`、`12` 右移后用 `0xF` 掩码提取。`evalSub16` 按子树算子规则解释这四槽，整字求值则按根规则解释 `rootOp`。每次求值的结果为 `0x0..0xF` 中的一值或求值错误。
+   - **低半区 `0x0..0x7`（`bit 3 = 0`）。** 这些码在根、子树算子或叶槽位置都直接返回自身。作为根或子树算子时，忽略其子槽。三比特数据的基矢为 $\mathbf{e}_x = \mathtt{1}$、$\mathbf{e}_y = \mathtt{2}$、$\mathbf{e}_z = \mathtt{4}$。
+   - **高半区 `0x8..0xF`（`bit 3 = 1`）。** 在叶槽中，`0x8`、`0x9`、`0xA` 分别返回当前帧的 `envX`、`envY`、`envZ`，保留全部四位。叶码 `0xB..0xF` 返回 `quote(code) = code & 0x7`。下列普通算子在根处对子树求值，在子树内对叶码求值。按 `X`、`Y`、`Z` 顺序只求值算子使用的槽。`ID` 只用 `X`，`COND` 使用三槽，其余普通算子使用 `X`、`Z`。特殊算子按各自规则求值。 该顺序规定错误传播。对成功且彼此独立的操作数，可并行求值。
      * `0x8`（`ID`，可提升的数据码 **`0`**）：恒等投影 $v_x \mathbin{\&} \mathtt{0x7}$；
      * `0x9`（`XOR`，对应未唤醒数据码 **`1`**）：三维逐位异或 $(v_x \oplus v_z) \mathbin{\&} \mathtt{0x7}$；
      * `0xA`（`AND`，对应数据码 **`2`**）：三维逐位合取 $(v_x \mathbin{\&} v_z) \mathbin{\&} \mathtt{0x7}$；
-     * `0xB`（`CROSS`，对应数据码 **`3`**）：$\mathbb{F}_2^3$ 霍奇布尔叉积 $v_x \times_{\mathbb{B}} v_z$（其中 $(a \times_{\mathbb{B}} b)_x = (a_y\land b_z)\oplus(a_z\land b_y)$ 轮换闭合）；
-     * `0xC`（`COND`，对应数据码 **`4`**，仅显式调用）：接受三个已求值的操作数，执行无跳转逐位条件混合 $((v_x \mathbin{\&} v_y) \mathbin{|} ((v_x \oplus \mathtt{0x7}) \mathbin{\&} v_z)) \mathbin{\&} \mathtt{0x7}$（即[§38.44.1](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md#sec-ch38-44-1)的三比特版 `MUX`）；
-     * `0xD`（`EQ`，对应数据码 **`5`**）：相等谓词，若 $v_x = v_z$ 输出全掩码 `0x7`，否则输出 `0x0`；
-     * `0xE`（`LET_POSIT`）：在根算子位执行链式 **`Posit[X, Y]` 词法架桥**——先算 `xBound := evalSub16(subX, e0, e1, e2)` 写入 `envX`，再算 `yBound := evalSub16(subY, xBound, e1, e2)` 写入 `envY`，最后在扩域帧 `(xBound, yBound, e2)` 下归约主体 `subZ`，求值返回时临时寄存器帧随字消隐，**零堆闭包分配、零 GC 扫描**。在子树算子位置，`0xE` 表示 `ENV_X`，直接读取 `envX`，无须求值子槽。读取 `envX` 的叶码为 `0x8`。
-     * `0xF`（`META_EVAL`）是根表达式。先在当前帧中求出中间子树的数据码 `opData`。接受 `0`、`1`、`2`、`3`、`5`，由 `unquote` 依次提升为 `ID`、`XOR`、`AND`、`CROSS`、`EQ`。数据码有效时，在当前帧中求出左右子树的值。`ID` 投影左值，其余算子使用两个值。拒绝数据码 `4`、`6`、`7`，返回求值错误。`COND` 需要三个值，`LET_POSIT` 需要未求值的子树与词法帧。数据码 `7` 禁止递归调用 `META_EVAL`，子树算子位置出现 `0xF` 也返回求值错误。任何已求值操作数中的错误传播到外层表达式。
+     * `0xB`（`CROSS`，对应数据码 **`3`**）：取两个输入的低三位，计算 $\mathbb{F}_2^3$ 霍奇布尔叉积 $v_x \times_{\mathbb{B}} v_z$（其中 $(a \times_{\mathbb{B}} b)_x = (a_y\land b_z)\oplus(a_z\land b_y)$ 轮换闭合）；
+     * `0xC`（`COND`，对应数据码 **`4`**，仅显式调用）：接受三个先求值的操作数（均取低三位），执行无跳转逐位条件混合 $((v_x \mathbin{\&} v_y) \mathbin{|} ((v_x \oplus \mathtt{0x7}) \mathbin{\&} v_z)) \mathbin{\&} \mathtt{0x7}$（即[§38.44.1](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md#sec-ch38-44-1)的三比特版 `MUX`）；
+     * `0xD`（`EQ`，对应数据码 **`5`**）：比较完整四位值，若 $v_x = v_z$ 输出全掩码 `0x7`，否则输出 `0x0`；
+     * `0xE` 在根处表示 `LET_POSIT`。先在帧 `(e0,e1,e2)` 下对 `subX` 求值得到 `xBound`，再在 `(xBound,e1,e2)` 下对 `subY` 求值得到 `yBound`，最后返回帧 `(xBound,yBound,e2)` 下的 `subZ` 求值结果。绑定保留完整四位，局部帧随返回释放，无需堆分配。子树算子 `0xE` 表示 `ENV_X`，直接返回当前 `envX` 的四位值，忽略三个叶槽。
+     * `0xF` 在根处表示 `META_EVAL`。先在当前帧中对 `subY` 求值得到完整四位值 `opData`。仅接受 `0`、`1`、`2`、`3`、`5`，由 `unquote` 依次映射到 `ID`、`XOR`、`AND`、`CROSS`、`EQ`。若接受，依次在同一帧下对 `subX`、`subZ` 求值，再应用分派出的值算子。动态 `ID` 也先对两个槽求值，然后取左值的低三位。其他数据码 `4`、`6`、`7`、`8..15` 均立即报错。子树算子 `0xF` 被求值时也报错。任一实际求值的操作数出错即停止并传播错误，忽略的槽不会引发错误。这两类拒绝及其传播覆盖全部求值错误。
 
 ---
 
@@ -97,7 +97,7 @@
 
 我们在零浮点 64 位整数运算下逐位核验 `OrthoLisp-64` 的四项标志性能力，并与经典 `ConsCell` 堆指针解释器精确对账（`手工推导` / `NUM`）：
 
-1. **核验一 · 零指针压缩与求值等价（`1` 枚 `u64 = 8 Bytes` / `0` 指针跳 vs. `16` 个 `ConsCell = 256 Bytes` / `16` 跳）**：
+1. **核验一 · 无指针表示与求值等价（单字 `8 Bytes` 与 `16` 个 `ConsCell` 的 `256 Bytes`）**：
    编译二层三分支条件几何表达式 `(cond (xor 5 2) (cross 1 2) (and 7 3))`：
    - 三棵 `16-bit` 正交子树分别为 $\mathrm{subX} = \operatorname{packSub16}(\mathtt{0x9}, 5, 0, 2) = \mathtt{0x2059}$（求值 $5 \oplus 2 = \mathbf{7}$）、$\mathrm{subY} = \operatorname{packSub16}(\mathtt{0xB}, 1, 0, 2) = \mathtt{0x201B}$（求值 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y = \mathbf{e}_z = \mathbf{4}$）、$\mathrm{subZ} = \operatorname{packSub16}(\mathtt{0xA}, 7, 0, 3) = \mathtt{0x307A}$（求值 $7 \mathbin{\&} 3 = \mathbf{3}$）；
    - 连同根算子 `0xC`（`COND`）与空环境帧 `0x000` 打包为单枚 64 位机器字：
@@ -106,12 +106,14 @@
      w_{\mathrm{ortho}} \;=\; \mathtt{0x000307A201B2059C} \;\in\; \mathrm{u64} \qquad (\text{仅占 }\mathbf{8\text{ Bytes}},\;\mathbf{0}\text{ 次指针解引用}), \tag{38.45.4}
      $$
 
-     三棵子树在第一拍同步并行归约出 `(7, 4, 3)`，第二拍经根 `COND` 合拢 $(7 \mathbin{\&} 4) \mathbin{|} ((7 \oplus 7) \mathbin{\&} 3) = \mathbf{4}$，与耗费 **`16` 个 `ConsCell`（`256 Bytes`）** 及 **`16` 次堆指针解引用**的经典 `evalConsHeap` 输出恒等（压缩比 **`32 : 1`**）！
+     在所示调度中，第一逻辑阶段求出三棵独立子树的值 `(7, 4, 3)`，第二阶段经根 `COND` 得到 $(7 \mathbin{\&} 4) \mathbin{|} ((7 \oplus 7) \mathbin{\&} 3) = \mathbf{4}$，与该 `ConsCell` 表示的求值结果相同。`32 : 1` 是表示字节数之比。
 
 2. **核验二 · `Code == Data` 克莱因单比特翻转动态合成算子（`META_EVAL = 0xF`）**：
    首先 $\operatorname{quote}(\mathtt{0xB}) = \mathtt{0xB} \mathbin{\&} \mathtt{0x7} = \mathbf{3}$ 将三维叉积算子冻结为纯数据 `3`，而 $\operatorname{unquote}(3) = (3 \mathbin{\&} \mathtt{0x7}) \mathbin{|} \mathtt{0x8} = \mathtt{0xB}$ 将数据 `3` 重新唤醒为 `CROSS` 算子。现固定左右输入为 $\mathrm{subX} = \mathtt{0x0001}$（$\mathbf{e}_x = 1$）与 $\mathrm{subZ} = \mathtt{0x0002}$（$\mathbf{e}_y = 2$），令根算子为 `0xF`（`META_EVAL`）：
    - 当中间 `Y` 分支取数据表达式 `(xor 1 2)`（$\mathrm{subY} = \mathtt{0x2019}$，整字 $w_{\mathrm{metaCross}} = \mathtt{0x000000220190001F}$）时，`Y` 分支算出纯数据 $1 \oplus 2 = \mathbf{3}$，经 `bit 3` 穿喉唤醒为 `0xB`（`CROSS`），输出 $1 \times_{\mathbb{B}} 2 = \mathbf{4}$；
    - 当仅将 `Y` 分支的数据表达式改为 `(xor 0 1)`（$\mathrm{subY} = \mathtt{0x1009}$，整字 $w_{\mathrm{metaXor}} = \mathtt{0x000000210090001F}$）时，`Y` 分支算出纯数据 $0 \oplus 1 = \mathbf{1}$，经 `bit 3` 唤醒为 `0x9`（`XOR`），输出 $1 \oplus 2 = \mathbf{3}$！**程序无需任何字符串解析或 JIT 重编译，仅靠翻转一枚比特就把算出的结果直接变成了下一拍的几何定律。**
+   - 边界输入 `0x0080000000E0000F` 的 `subY = 0x000E` 返回 `envX = 8`，故根 `META_EVAL` 报错。`0x0000000000F0000F` 在求值中间子树时因算子 `0xF` 报错。把后一字的根改为字面量 `0x1` 得到 `0x0000000000F00001`，此时直接返回 `1`。
+   - 帧为 `(9,10,11)` 时，`0xBA9000200880001F`、`0xBA9000200980001F`、`0xBA9000200A80001F` 分别用子树 `ID` 读取 `X`、`Y`、`Z`。该算子取低三位，分派码依次为 `1`、`2`、`3`，对外层操作数 `(1,2)` 得到 `3`、`0`、`4`。
 
 3. **核验三 · 原生三维非结合括号手性显影（左倾树 `= 0` vs. 右倾树 `= 2`）**：
    三维叉积天生满足非结合性（雅可比恒等式取代结合律）。在 `OrthoLisp-64` 中，括号的左结合与右结合直接体现为三叉树的空间几何左右倾角而无需 `nil` 链表转义：
@@ -119,7 +121,8 @@
    - **右结合树 `(cross 1 (cross 1 2))`**（即 $\mathbf{e}_x \times_{\mathbb{B}} (\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y)$，整字 $w_{\mathrm{right}} = \mathtt{0x000201B00000001B}$）：右子树 `subZ = 0x201B` 先算出 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y = \mathbf{e}_z = 4$，根部再在特征 $2$ 布尔域 $\mathbb{F}_2^3$（$-1 \equiv +1 \pmod 2$）上算出 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z = \mathbf{e}_y = \mathbf{2} \neq 0$！
 
 4. **核验四 · `let*` 作为 `Posit[X, Y]` 寄存器内链式架桥与零 GC 消隐**：
-   编译带两级顺序依赖的词法绑定 `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`：根取 `0xE`（`LET_POSIT`），`subX = 0x201B`（算出 $X = 1 \times_{\mathbb{B}} 2 = \mathbf{4}$ 暂存入 `envX` 槽），`subY = 0x1089`（以叶码 `0x8` 引用 `envX = 4`，算出 $Y = 4 \oplus 1 = \mathbf{5}$ 暂存入 `envY` 槽），`subZ = 0x298C`（同时引用 `0x8 -> 4` 与 `0x9 -> 5`，求值 `cond(4, 5, 2) = (4 & 5) | ((4 ^ 7) & 2) = 4 | 2`），整棵 `let*` 程序仅占单字 **$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$**，一步归约出精确结果 **`6`**，出作用域时辅助绑定 `(X, Y)` 随值寄存器自然消隐！
+   编译带两级顺序依赖的词法绑定 `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`：根取 `0xE`（`LET_POSIT`），`subX = 0x201B`（算出 $X = 1 \times_{\mathbb{B}} 2 = \mathbf{4}$ 暂存入 `envX` 槽），`subY = 0x1089`（以叶码 `0x8` 引用 `envX = 4`，算出 $Y = 4 \oplus 1 = \mathbf{5}$ 暂存入 `envY` 槽），`subZ = 0x298C`（同时引用 `0x8 -> 4` 与 `0x9 -> 5`，求值 `cond(4, 5, 2) = (4 & 5) | ((4 ^ 7) & 2) = 4 | 2`），整棵 `let*` 程序仅占单字 **$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$**，按上述绑定顺序求值得到 **`6`**，出作用域时辅助绑定 `(X, Y)` 随值寄存器自然消隐！
+   - `0x008000E000E000EE` 的三个子树均为 `ENV_X`。根 `LET_POSIT` 保留 `X` 的四位值，依次绑定 `X = 8`、`Y = 8` 并返回 `8`。把第一棵子树的算子改为 `0xF`，即 `0x008000E000E000FE`，求值在第一次绑定前报错。
 
 5. **经典超两层深树的无指针扩展与两代同像语言五维架构对照表（`手工推导` / `NUM` + `MODEL`）**：
    当真实工程中的 S-表达式深度超过单字两层（`13` 节点）时，`OrthoLisp-64` 仍绝不退回双指针 `ConsCell` 堆：在空间侧，多枚 `u64` 作为“13 节点两层小波宏砖”连续排布在 **`ChairTile64`／`ChairAddr64` 立体无指针数组**中（每跨一字推进 `2` 层树高，免除 `16B` 双指针开销与碎片化 GC）；在纯代数侧，任意深度的嵌套三元树可按 **`PrimeZeck64`** 递归编码为自定界素数幂 $2^{\ulcorner X \urcorner} \cdot 3^{\ulcorner Y \urcorner} \cdot 5^{\ulcorner Z \urcorner}$（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）。
@@ -128,8 +131,8 @@
    | :--- | :--- | :--- |
    | **最小组合结构原语** | 二元对 `cons(car, cdr)`（2 端口，多分支须串成右倾 `nil` 链表） | **三维正交砖 `Ortho3(X, Y, Z)`**（3 端口对称，原生承载非结合括号手性） |
    | **物理存储与位宽布局** | 随机堆分配双 64 位指针单元（二层三分支树需 **`16` 单元 `= 256 Bytes`**） | **单枚 `u64` 直装 `13` 节点二层三叉树 `52b` $+$ `12b` 环境帧（`8 Bytes` 值类型）** |
-   | **子树投影与求值调度** | 沿 `cdr` 串行执行 **`16` 次内存指针追逐**（易触发缓存未命中） | **单周期位移掩码 `>> 4 / 20 / 36`（`0` 指针）**，三棵正交子树同拍并行归约 |
-   | **同像性（`quote` $\leftrightarrow$ `eval`）** | 解释器 AST 符号表查找、装箱标签分发或运行时重编译 | **`bit 3` 编码 `quote` 与 `unquote`**。`META_EVAL` 仅分派数据码 `0`、`1`、`2`、`3`、`5` |
+   | **子树投影与求值调度** | 完整结构遍历访问 `16` 个单元 | 对驻留字按 `4`、`20`、`36` 位固定右移并掩码，无须指针解引用 |
+   | **同像性（`quote`, `unquote`, `META_EVAL`）** | 解释器 AST 符号表查找、装箱标签分发或运行时重编译 | **`bit 3` 编码 `quote` 与 `unquote`**。`META_EVAL` 仅接受完整四位值 `0`、`1`、`2`、`3`、`5`，其余值报错 |
    | **`let*` 绑定与生命周期** | 堆分配词法环境闭包链，依赖追踪式垃圾回收器（GC）停顿扫描 | **高 `12-bit` `Posit[X,Y,Z]` 帧寄存器原位暂存**，求值毕自动消隐（有界窗口零 GC） |
 
 ---
@@ -148,19 +151,19 @@ $$
 其中：
 
 1. **`52 + 12 = 64 bits` 正交三叉字布局 $\mathcal{W}_{52+12}$**：按式（38.45.2）将 `1 + 3 + 9 = 13` 个 `4-bit` 克莱因同像节点（`52 bits` 完备二层三叉 AST）与 `3` 个 `4-bit` 局部词法环境槽 `(envX, envY, envZ)`（`12 bits`）无指针封装入单枚值类型 `u64`；
-2. **零指针单周期子树投影 $(\operatorname{projX}_{16}, \operatorname{projY}_{16}, \operatorname{projZ}_{16})$**：以式（38.45.3）的固定右移掩码取代堆内存 `car`/`cdr` 指针解引用；
+2. **驻留字无指针子树投影 $(\operatorname{projX}_{16}, \operatorname{projY}_{16}, \operatorname{projZ}_{16})$**：以式（38.45.3）的固定移位与掩码进行子树提取，无需堆内存 `car`/`cdr` 指针解引用。
 3. **克莱因 `bit 3` 同像对偶 $(\operatorname{quote}_{\&\mathtt{7}}, \operatorname{unquote}_{|\mathtt{8}})$**：在 `4-bit` 槽内以 `bit 3 = 0`（`0..7` 静态 $\mathcal{B}_1$ 数据原子）与 `bit 3 = 1`（`8..15` 活跃原语算子／环境槽引用）编码代码与数据的转换。求值还取决于槽位与操作数规则。
-4. **词法架桥与元循环唤醒原语 $(\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}})$**：分别在顶部 `12-bit` 帧内实现有界窗口免 GC 的 `Posit[X, Y]` 顺序绑定消隐，以及将 `subY` 算出的 `0`、`1`、`2`、`3`、`5` 提升为值算子。`META_EVAL` 拒绝数据码 `4`、`6`、`7`；
+4. **词法架桥与元循环唤醒原语 $(\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}})$**：分别在顶部 `12-bit` 帧内实现有界窗口免 GC 的 `Posit[X, Y]` 顺序绑定消隐，以及将 `subY` 算出的 `0`、`1`、`2`、`3`、`5` 提升为值算子。`META_EVAL` 仅在根处执行，拒绝其余完整四位值。被求值的子树算子 `0xF` 也报错。
 5. **跨字无指针扩展层 $\mathcal{A}_{\mathrm{Chair}/\mathrm{PZ}}$**：将超两层深树映射为 `ChairTile64`／`ChairAddr64` 连续宏砖数组或 `PrimeZeck64` 素数幂编码。
 :::
 
-::: {.example #ex-ch38-ortholisp64-vs-cons-heap-audit title="52+12=64 位锁合、256B/16 跳对比 8B/0 跳压缩、META_EVAL 单比特动态造算子、F_2^3 非结合左右手性及 let* 架桥的零浮点精确账本（手工推导 / NUM）"}
+::: {.example #ex-ch38-ortholisp64-vs-cons-heap-audit title="52+12=64 位锁合、256B 与 8B 的表示开销对比、META_EVAL 单比特动态造算子、F_2^3 非结合左右手性及 let* 架桥的零浮点精确账本（手工推导 / NUM）"}
 本节全部 `OrthoLisp-64` 机器字编码、元循环求值输出及与经典 `ConsCell` 堆解释器的对照均经零浮点精确 64 位整数算术核实（`手工推导` / `NUM`）：
 
 | 同像语言核验维度 | 显式 `OrthoLisp-64` 字与对照输入 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |
-| **13 节点位宽锁合与零指针压缩** | `(cond (xor 5 2) (cross 1 2) (and 7 3))`<br>$w_{\mathrm{ortho}} = \mathtt{0x000307A201B2059C}$ | $(1+3+9)\times 4 + 12 = \mathbf{52 + 12 = 64\text{ bits}}$（`1` 枚 `u64 = 8B`，`0` 指针跳）vs. 经典堆 **`16` `ConsCell`（`256B`，`16` 跳）**，双机同出 **`4`** |
-| **`Code == Data` `bit 3` 同像翻转** | $\operatorname{quote}(\mathtt{0xB}),\;\operatorname{unquote}(3)$；`META_EVAL` `0xF`<br>$\mathtt{0x000000220190001F}$ vs. $\mathtt{0x000000210090001F}$ | $\operatorname{quote}(\mathtt{0xB}) = \mathbf{3}$，$\operatorname{unquote}(3) = \mathtt{0xB}$；`Y` 算出 `3` 唤醒 `CROSS` 得 **`4`**，`Y` 算出 `1` 唤醒 `XOR` 得 **`3`** |
+| **13 节点位宽锁合与零指针压缩** | `(cond (xor 5 2) (cross 1 2) (and 7 3))`<br>$w_{\mathrm{ortho}} = \mathtt{0x000307A201B2059C}$ | $(1+3+9)\times 4 + 12 = \mathbf{52 + 12 = 64\text{ bits}}$（`1` 枚 `u64 = 8B`，无指针解引用）vs. 经典堆 **`16` `ConsCell`（`256B`，完整遍历访问 `16` 个单元）**，双机同出 **`4`** |
+| **`Code == Data` `bit 3` 同像翻转** | $\operatorname{quote}(\mathtt{0xB}),\;\operatorname{unquote}(3)$；`META_EVAL` `0xF`<br>$\mathtt{0x000000220190001F}$ vs. $\mathtt{0x000000210090001F}$ | $\operatorname{quote}(\mathtt{0xB}) = \mathbf{3}$，$\operatorname{unquote}(3) = \mathtt{0xB}$；`Y` 算出 `3` 唤醒 `CROSS` 得 **`4`**，`Y` 算出 `1` 唤醒 `XOR` 得 **`3`**。`0x0080000000E0000F` 读得 `envX = 8` 并报错 |
 | **$\mathbb{F}_2^3$ 三维叉积非结合括号手性** | 左倾 `((e_x × e_x) × e_y)`：$\mathtt{0x00000020000101BB}$<br>右倾 `(e_x × (e_x × e_y))`：$\mathtt{0x000201B00000001B}$ | 左结合树因幂零自湮灭输出 **`0`**；右结合树在 $\mathbb{F}_2^3$ 上经 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z$ 输出 **`2`**（$\mathbf{e}_y$），手性零歧义分离 |
 | **`let*`／`Posit[X, Y]` 寄存器内架桥** | `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`<br>$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$ | $X = \mathbf{4} \to \mathrm{envX}$，$Y = 4\oplus 1 = \mathbf{5} \to \mathrm{envY}$，主体 `cond(4,5,2)` 输出 **`6`**，出作用域零堆残留 |
 :::
@@ -177,13 +180,13 @@ $$
 本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A198](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-207`］；外部编程语言史与编译器文献归属第 3 款，跨字高阶闭包生命周期与百万节点级工业吞吐基准保持第 4 款及 [@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill] 的 `OPEN` 状态）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-ortholisp64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-ortholisp64-page-cross-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
-2. **零浮点精确 `OrthoLisp-64` 位级编码与元循环求值账本（`手工推导` / `NUM`）**：`52 + 12 = 64 bits`（$13 \times 4 + 3 \times 4 = 64$）位域锁合、`0x000307A201B2059C`（`8 Bytes`，`0` 指针跳）与经典 `16` `ConsCell` 堆（`256 Bytes`，`16` 指针跳）同出 `4`、`quote(0xB) = 3` 与 `unquote(3) = 0xB` 及 `META_EVAL` 动态合成算子（`0x000000220190001F -> 4`、`0x000000210090001F -> 3`）、$\mathbb{F}_2^3$ 布尔叉积非结合左右手性（`0x00000020000101BB -> 0` vs. `0x000201B00000001B -> 2`）以及 `LET_POSIT` 链式绑定 `0x000298C1089201BE -> 6`（[@ex-ch38-ortholisp64-vs-cons-heap-audit]）均由精确 64 位整数算术直接核实；
+2. **零浮点精确 `OrthoLisp-64` 位级编码与元循环求值账本（`手工推导` / `NUM`）**：`52 + 12 = 64 bits`（$13 \times 4 + 3 \times 4 = 64$）位域锁合、`0x000307A201B2059C`（`8 Bytes`，无指针解引用）与经典 `16` `ConsCell` 堆（`256 Bytes`，完整遍历访问 `16` 个单元）同出 `4`、`quote(0xB) = 3` 与 `unquote(3) = 0xB` 及 `META_EVAL` 动态合成算子（`0x000000220190001F -> 4`、`0x000000210090001F -> 3`）、$\mathbb{F}_2^3$ 布尔叉积非结合左右手性（`0x00000020000101BB -> 0` vs. `0x000201B00000001B -> 2`）以及 `LET_POSIT` 链式绑定 `0x000298C1089201BE -> 6`（[@ex-ch38-ortholisp64-vs-cons-heap-audit]）均由精确 64 位整数算术直接核实；
 3. **外部编程语言与体系结构文献归属（文献结果，未在本书形式化）**：LISP 语言、S-表达式元循环求值器 `eval`/`apply` 及 IBM 704 36 位字 `CAR`/`CDR` 位段起源归属 J. McCarthy（*Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I*, *CACM* 3(4), 1960）；词法作用域、`let*` 绑定与λ演算闭包语义归属 G. L. Steele Jr. & G. J. Sussman（*Scheme: An Interpreter for Extended Lambda Calculus*, MIT AI Memo 349, 1975；*Lambda: The Ultimate Imperative*, 1976）；紧凑链表编码（CDR-coding）与免追踪式 GC 线性 LISP 探索归属 W. J. Hansen（1969）、G. L. Steele Jr.（1977）与 H. G. Baker（*Lively Linear Lisp — 'Look Ma, No Garbage!'*, *ACM SIGPLAN Notices* 27(8), 1992）；嵌套数据并行函数式树扁平化编译与寄存器位运算技巧分别归属 G. E. Blelloch（*NESL*, 1990/1994）与 H. S. Warren Jr.（*Hacker's Delight*, 2012）；
 4. **`OrthoLisp-64` 三维同像寄存器语言模型与开放语言工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{L}_{\mathrm{Ortho64}}$（[@def-ch38-ortholisp64-homoiconic-register-language-model]）将麦卡锡同像 S-表达式从二元 `cons` 指针堆提升至单枚 `u64` 的 `52 + 12 = 64 bits` 三叉正交砖与 `bit 3` 克莱因翻转属 **`MODEL`**；跨字逃逸高阶闭包所有权、位级卫生宏展开与大规模通用符号负载基准严格保持红色 **`OPEN`**（[@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill]）。
 :::
 
 ---
 
-**至此，从底层硅片触发器到高层人类与 AI 同像源语言的整条计算闭环彻底合龙：麦卡锡 1958 年关于“给物理寄存器位域赋结构之义、代码与数据一体同构、计算即符号树归约”的先驱洞见，在剪断二元 `cons` 堆指针追逐这根一维纸带脐带、换上 `52 + 12 = 64 bits` 的无指针三维正交寄存器砖与 `Chair44` 立体铺砌场之后，终于与现代 64 位芯片的并行位逻辑铜线严丝合缝地咬合在了一起。**
+`OrthoLisp-64` 的单字模型把麦卡锡的两项思想结合起来，用机器字的位域表达结构，让代码与数据共享表示。子树之间的数据依赖决定逻辑调度。实际的指令选择与延迟取决于目标硬件。
 
-随着无指针三维同像寄存器语言 `OrthoLisp-64`（§38.45）打通高层同像表达与 `u64` 位域铜线的直接映射，[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)与[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)中负责守护编译与电路等价性的形式化检验层还留着最后一根传统逻辑的公理化尾巴——无论是显式声明领域公理的 `.mm0` 外壳，还是硬编码 Tseitin 门子句表与归结传播规则的 `DRAT`／`ER-LRAT` 检验器。下一节（[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)）将彻底撤除一切未解释公理、子句表与逻辑推理规则，仅凭单枚 `u64` 作为二阶原砖 $\mathcal{B}_2 = (2\times 2)^3$ 的 `6` 线 $64$ 态并行物理真值表与唯一与非门原语 `NAND`，构建纯求值零公理验证微内核 **`OQR-0`**。
+[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md) 和[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)涉及证明检查与翻译验证。`.mm0` 证明可使用显式领域公理。在基于 CNF 的电路验证中，编码器生成 Tseitin 子句，`DRAT`／`LRAT` 检查器接收 CNF 并检查证书。[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) 提出的 `OQR-0` 直接对 `u64` 中的有界真值表执行 `NAND` 求值和切口合并。

@@ -284,7 +284,7 @@
   - [38.42 将图灵一维纸带升级为 `Chair44` 三维铺砌立体寻址带：原生 64 位鲁班拱心石嵌套、`ChairAddr64` 二十级望远镜双射与 `4096` 中仅 `8` 位的传统二进制核](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)
   - [38.43 `ChairTile64` 程序究竟怎么跑：“纸带机即空间序列化伪时间”的三重时间分解、原生 `u64` 全场并行状态机与 `bit 42` 母子穿喉中断执行](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md)
   - [38.44 从传统命令式程序到 `OQR-64` 的空间升维编译：四步去序列化管线、`Posit[X]` 进位暂存与超算符平方倍增、零公理翻译等价验证及 $\mathbf{NC}$ 对比 $\mathbf{P}$-完全可并行化边界](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)
-  - [38.45 从麦卡锡 1958 年 LISP（`CAR`/`CDR` 与二元 `cons` 指针追逐）到 `OrthoLisp-64`：单枚 `u64` 内的 `52 + 12 = 64 bits` 无指针 13 节点三维同像语法树、`bit 3` 克莱因单比特 `quote`/`eval` 翻转与非结合括号手性](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)
+  - [38.45 从麦卡锡 1958 年 LISP（`CAR`/`CDR` 与二元 `cons` 指针追逐）到 `OrthoLisp-64`：单枚 `u64` 内的 `52 + 12 = 64 bits` 无指针 13 节点三维同像语法树、`bit 3` 克莱因单比特 `quote`/`unquote` 编码和受限的 `META_EVAL` 分派与非结合括号手性](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)
   - [38.46 告别 MM0 公理外壳与子句归结：纯求值零公理 `NAND` 微内核 `OQR-0`、`u64` 六线 64 态并行真值表、`EvalMerge6` 切口合并与 `64-bit`（$2^{192}$ 态）进位暂存加法器等价核验](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)
   - [38.47 迈向非冯·诺依曼空间代数计算机体系结构：五项架构对照、`OQR-0` 真值字与逻辑 `6-LUT` `INIT`（`0x82D7D7D77D282828`）及拟议的无 `PC` `ChairTile64` 网格](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
