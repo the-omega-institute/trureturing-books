@@ -15643,6 +15643,138 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "timeless-sphereless-nested-klein-sandbox",
+      "code": "OMEGA//NESTED-KLEIN",
+      "title": "无球无时：嵌套克莱因与临时二元定义",
+      "title_en": "No Sphere, No Time: Nested Klein and Temporary Binary Definitions",
+      "summary": "探索扭曲闭环的二元阻碍、互为倒数的凯莱坐标、在变焦下不动的 60 位字、可无损拼回的九刀游标，以及过河后可拆的四座脚手架。",
+      "summary_en": "Explore a binary obstruction on a twisted cycle, reciprocal Cayley coordinates, a 60-bit word fixed by zooming, nine lossless cursor cuts, and four scaffolds that come down after crossing.",
+      "path": "timeless-sphereless-nested-klein-sandbox/",
+      "thumbnail": "timeless-sphereless-nested-klein-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.31",
+      "presets": [
+        "twisted-cycle-w1-obstruction",
+        "cayley-radial-collapse-four-fifths",
+        "timeless-klein60-zoom-fixedpoint",
+        "temporary-binary-cursor-nine-cuts",
+        "four-temporary-scaffolds-dismantled"
+      ],
+      "preset_titles": {
+        "twisted-cycle-w1-obstruction": {
+          "zh": "扭曲闭环的二元阻碍",
+          "en": "Binary obstruction on the twisted cycle"
+        },
+        "cayley-radial-collapse-four-fifths": {
+          "zh": "凯莱径向折叠至四分之五",
+          "en": "Cayley radial collapse to four fifths"
+        },
+        "timeless-klein60-zoom-fixedpoint": {
+          "zh": "无时 Klein60 变焦不动点",
+          "en": "The timeless Klein60 zoom fixed point"
+        },
+        "temporary-binary-cursor-nine-cuts": {
+          "zh": "临时二元游标的九刀",
+          "en": "Nine cuts of the temporary binary cursor"
+        },
+        "four-temporary-scaffolds-dismantled": {
+          "zh": "拆除四座临时脚手架",
+          "en": "Dismantling the four temporary scaffolds"
+        }
+      },
+      "tags": [
+        "扭曲闭环",
+        "凯莱投影",
+        "嵌套克莱因",
+        "临时二元定义"
+      ],
+      "tags_en": [
+        "Twisted cycle",
+        "Cayley projection",
+        "Nested Klein",
+        "Temporary binary definitions"
+      ],
+      "theory": [
+        {
+          "label": "§38.31 · 无球无时、嵌套克莱因与临时二元定义",
+          "label_en": "§38.31 · No Sphere, No Time, Nested Klein and Temporary Binary Definitions",
+          "href": "../zh/ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.html",
+          "href_en": "../en/ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law"
+        },
+        {
+          "gid": "D5/S3/Observer/AgencyHolonomy/ActionLoopRequiresMemory.policy_change_implies_memory_change"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S1/Solenoid/ThroatTransitionCocycle.three_lift_difference_cocycle"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
