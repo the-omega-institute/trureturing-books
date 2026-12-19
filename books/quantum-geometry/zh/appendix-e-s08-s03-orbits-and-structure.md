@@ -381,6 +381,28 @@ E.8.2.3 之后台账仍把三项写成单纯的输入：`H7` 的中心复结构�
 
 下面的代数取有限直和 $\mathcal{A}=M_{n_1}(F_1)\oplus\cdots\oplus M_{n_m}(F_m)$，$F_k\in\{\mathbb{R},\mathbb{C},\mathbb{H}\}$，$n_k\ge1$，对合取逐块的共轭转置。记 $\operatorname{Sa}(\mathcal{A})=\{a:a^*=a\}$（求同部分），$\operatorname{Skew}(\mathcal{A})=\{a:a^*=-a\}$（求异部分），$U(\mathcal{A})=\{u:u^*u=uu^*=\mathbf{1}\}$（公平元）。$a=\frac12(a+a^*)+\frac12(a-a^*)$ 就是 E.8.1.1 的 $S$ 与 $A$。
 
+<a id="appe-one-clock-by-count"></a>
+
+设共同门 $S^3$ 连续地按保持 $*$ 的自同构作用于一层，且该层的自伴读数为 $1\oplus3$。按有限维实 $C^*$-代数分类，自伴部分为四维时，候选为 $M_2(\mathbb C)$、$M_2(\mathbb R)$ 加一个一维自伴块，或四个一维自伴块。连通的门群逐块作用。一维自伴部分由单位元张成，$M_2(\mathbb R)$ 的连通自同构群是圆，$S^3$ 到圆的连续同态平凡。故这层取 $M_2(\mathbb C)$，非平凡作用由自旋 $1/2$ 共轭给出。 [有限维实代数分类，Kuzma 与 Singla 第 2 节](https://arxiv.org/html/2407.21582v1#S2)
+
+设有 $L\ge1$ 层这样的含幺子代数，两两对易并生成全体 $\mathcal A$。乘法把它们的实张量积满射到 $\mathcal A$。在张量积中记第 $j$ 层的中心虚单位为 $i_j$。对每个符号组 $\epsilon_2,\ldots,\epsilon_L\in\{-1,1\}$，自伴中心投影 $\prod_{j=2}^L(1-\epsilon_j i_1 i_j)/2$ 选出 $i_j=\epsilon_j i_1$ 的块。每块为 $M_{2^L}(\mathbb C)$，而满射只会删去整块。若保留 $k$ 块，全部自伴读数的维数为 $k4^L$。每块上的泡利串构成自伴元基，各层乘积在全体上有 $4^L$ 个基向量，所以它们张成全体恰当 $k=1$。这里允许多个块，层析计数决定留下几块。 [固定单块时的参数计数](appendix-e-s08-s02-born-dynamics-ensembles.md#rem-appe-tomography-count)
+
+若只给出三层读数表示 $(1\oplus3)^{\otimes3}$，就有四种可能的代数。求自伴元特征标时，设 $\chi$ 是实现共同门在单块上作用的表示的复特征标。实、复、四元数块分别使用对称平方、$\chi^2$ 与外平方。目标的自旋 $0,1,2,3$ 重数为 $(5,9,5,1)$。单块的自伴部分至多 64 维，因此三种矩阵阶数分别至多 $10,8,5$。最高自旋至多 $3/2$。更高自旋在实、复块的平方中给出超过 3 的自旋，在四元数块中，最高自旋 $j$ 若为半整数，其外平方含自旋 $2j-1$，若为整数则因重数为偶数而有自旋 $2j$。枚举这些范围内的重数时，实表示的半整数自旋重数须为偶数，四元数表示的整数自旋重数须为偶数。逐项合计候选块的自伴特征标，与目标重数相等的恰有四组（精确枚举）。
+
+$$
+\begin{gathered}
+M_8(\mathbb C),\\
+M_6(\mathbb C)\oplus M_3(\mathbb H)\oplus M_3(\mathbb C)\oplus M_2(\mathbb C),\\
+M_6(\mathbb C)\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)\oplus M_4(\mathbb R),\\
+M_4(\mathbb C)\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)\oplus
+M_3(\mathbb H)\oplus M_3(\mathbb H).
+\end{gathered}
+$$
+
+再取与共同门对易的母模型点，并要求每个中心分量都给出母模型读数 $\tfrac12(1+\langle x,y\rangle)$。三个多块候选中都含一个按不可约自旋 1 作用的 $M_3(\mathbb C)$ 块。该块中与门对易的幺正元都是单位模标量，它们的归一化迹配对无法取零。母模型的对径点恰要求零读数。$M_8(\mathbb C)$ 上的门表示为 $[3/2]\oplus2[1/2]$，点可取 $I_4\oplus(I_2\otimes x)$，其中 $x$ 是二阶复矩阵表示的单位四元数，归一化迹给出所需读数。
+
+两个因子若保留两个符号块，$M_4(\mathbb C)\oplus M_4(\mathbb C)$ 有 32 个自伴读数。中心的 $i_1 i_2$ 直接读出相对定向。检验正性可用交换对合的 $\mathbb H\oplus\mathbb H$。取 $(a,b)^*=(\bar b,\bar a)$ 时，自伴元 $(a,\bar a)$ 在同时共轭下按 $1\oplus3$ 作用，但 $(a,0)^*(a,0)=0$。只取母模型读数时也可用 $M_2(\mathbb H)$，共同门为 $\operatorname{diag}(u,1)$，点为 $\operatorname{diag}(1,x)$。对易代数 $\mathbb R\oplus\mathbb H$ 由点的实线性组合张成，归一化实迹给出相同读数，整个自伴空间有六维。
+
 ::: {.remark #rem-appe-agreement-difference-count title="求同部分与求异部分的维数：单个矩阵代数中只在复情形相等（手工推导）"}
 **手工推导。** 记 $d=\dim_{\mathbb{R}}F\in\{1,2,4\}$。$M_n(F)$ 中自伴矩阵的对角元是实数，反自伴矩阵的对角元是纯虚的（每个 $d-1$ 个参数），每对 $i<j$ 在两种情形下都有一个 $F$ 中的自由元。所以
 
