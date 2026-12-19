@@ -41,6 +41,10 @@
    - **非子公式有切证明（`设 X`）的隐身拱心石与最坏消切代价**：审视式（38.28.1）左端，当切公式 $\mathbf{X}$ 取终相继式之外的非子公式辅助引理时，$\mathbf{X}$ 撑起了整座推理拱桥，**却在最终写定于二进制黑板上的结论 $\Gamma \vdash C$ 中彻底隐去**（注：若切在终相继式原有公式上如对恒等式作平凡切，消切反而缩短推导）！在一阶谓词逻辑中，存在显式定理族使得强行消去非子公式切引理、仅凭无切推导从 $\Gamma$ 推至 $C$ 会触发**最坏非初等超指数塔下界爆炸**（阶高随公式规模增长为 $2^{2^{\cdot^{\cdot^2}}}$，Statman 1979，Orevkov 1979，Boolos 1984，`文献结果`）；与之平行的初等语法共享层面上，在始于基础原子 $X_0$ 的 $k$ 级二元复用定义有向无环图（DAG）$X_j := F(X_{j-1}, X_{j-1})$（$j = 1, \dots, k$）中，保留中间定义节点仅需 $k$ 步定义，而将其**内联展开为无共享语法表达式树**（区别于相继式证明树，叶数满足初等归纳递推 $L_0 = 1,\; L_j = 2L_{j-1}$）时原子叶节点出现次数对一切 $k \in \mathbb{N}$ 精确倍增为 **$L_k = 2^k$**（如 $k = 6 \mapsto \mathbf{64}$，$k = 10 \mapsto \mathbf{1024}$，`手工推导` / `NUM`；命题证明系统有无辅助扩展定义 `[设 X ↔ φ]` 的最坏多项式等价性则直通扩展弗雷格证明系统前沿）；
    - **邦贝利 `1572` 年三次方程 $x^3 = 15x + 4$ 的四进制相位桥原型（`文献结果` + `手工推导` / `NUM`）**：尽管多项式 $x^3 - 15x - 4 = (x - 4)(x^2 + 4x + 1)$ 在 $\mathbb{Q}$ 上本身**可约**并具实整数根 $x = 4$（满足 $4^3 = 15\times 4 + 4 = \mathbf{64}$！），直接代入卡尔达诺求根公式 $x = \sqrt[3]{2 + \sqrt{-121}} + \sqrt[3]{2 - \sqrt{-121}}$ 却在途中撞上实数轴上无平方根的负根号量 $(2)^2 + (-5)^3 = 4 - 125 = -121 < 0$（十六世纪代数史称需借复中间量穿透的三实根卡尔达诺负根号情形）。拉斐尔·邦贝利（Bombelli 1572）并未在实轴上盲目试探，而是立下 **`[设 X : X² + 1 = 0]`**——在首一主商环 $\mathbb{Z}[X]/(X^2 + 1)$ 中，`X` 的幂次 $\{1, X, X^2 = -1, X^3 = -X\}$ 恰好构成一座 **`4` 拍四进制旋转相位钟**（$X^4 = 1$）！借道共轭立方根分支 $u = 2 + X$ 与 $v = 2 - X$，式（38.28.1）右端在 $\mathbb{Z}[X]/(X^2 + 1)$ 内精确满足 $u^3 = 2 + 11X$、$v^3 = 2 - 11X$ 与乘积 $uv = 4 - X^2 = 5 = \frac{15}{3}$；当两支立方根重新汇合求根 $x = u + v = (2 + X) + (2 - X)$ 时，非对角相位项 $+X$ 与 $-X$ 正反对消归零（正如 $u^3 + v^3 = 4$ 中 $\pm 11X$ 正反对消），不留痕迹地析出二进制实根 $\mathbf{4}$（满足 $x^3 = (u^3 + v^3) + 3uv(u + v) = 4 + 15\times 4 = \mathbf{64}$）。
 
+::: {.viz src="lost-time-origin-of-x-quaternary-proof-sandbox" preset="cut-vs-cutfree-subformula" height="500"}
+无切计算受困于子公式凸包对比有切证明 `设 [X]`（§38.28.1 `NUM` / `MODEL`）：在三维舞台上拖动进度 $\lambda$ 并切换深度 $k \in \{6, 10\}$，直接对照无共享语法表达式树内联展开叶数 $2^k$（$k = 6 \mapsto 64$、$k = 10 \mapsto 1024$）与保留中间复用切节点 `[X]` 的线性 $k$ 步有向无环图拱桥。
+:::
+
 2. **核心追问：“`X` 究竟是怎么来的？”——首一正次阻碍多项式主商环与希尔伯特—施密特正交补复原（`手工推导` / `NUM` + `MODEL`）**：
    当目标代数条件在旧载体 $S$ 内部确实不存在见证元时（例如在 $\mathbb{R}$ 中无 $X^2+1=0$ 之根，或在约化域 $\mathbb{Q}$ 中无非零幂零元；反之若在 $\mathbb{C}$ 上则 $\pm i$ 早已存在于旧载体中），无法在 $S$ 内靠逐点搜寻找到 `X`，而必须扩张载体。在[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)商余本体论基础上，必须严格分清两类精确的载体扩张机制（`手工推导`）：其一，在任意**交换幺环 $S$** 上，**只要**多项式 $\mathcal{D}_{\mathrm{obs}}(X) \in S[X]$ **为首一（或首项系数属可逆单位群 $S^\times$）且次数 $m \ge 1$**（充分条件），主商环 $\mathcal{U}_{\mathrm{new}} := S[X] / \bigl(\mathcal{D}_{\mathrm{obs}}(X)\bigr)$ 即由带余除法构成以 $\{1, [X], \dots, [X]^{m-1}\}$ 为基的**秩 $m$ 自由 $S$-模**并单射保底嵌入 $S \hookrightarrow \mathcal{U}_{\mathrm{new}}$（$s \mapsto s\cdot 1$；其中 $m = 1$ 时如 $\mathbb{Q}[X]/(X-1) \cong \mathbb{Q}$ 保持秩 $1$ 不扩维，**$m \ge 2$** 时严格添入 $m-1$ 个 $S$-线性独立新基类 $[X], \dots, [X]^{m-1} \notin S\cdot 1$；反之若首项系数不可逆，即便多项式无根仍可塌缩旧环，如 $(\mathbb{Z}/4\mathbb{Z})[X]/(1+2X) = \{0\}$ 或 $(\mathbb{Z}/6\mathbb{Z})[X]/(3X^2+3X+5)$ 湮灭余类 `2`），而要在几何上称 $[X]$ 为“与 $1$ 正交的新方向”，则需在 $m \ge 2$ 的实／复商空间上进一步赋予满足 $\langle 1, [X]\rangle = 0$ 的内积（例如作为标准充分构造，取使幂基 $\{1, [X], \dots, [X]^{m-1}\}$ 正交或标准正交的内积）；其二，在有限维算符内积空间中，则通过直和复原被投影抹零的正交补子空间。本书三大基石构造分别对应这两条严格通道：
 
@@ -49,6 +53,10 @@
    - **首一无实根二次阻碍 $(X^2 + 1)$ $\mapsto$ 四拍复相位钟**：在交换域 $\mathbb{R}$ 上对首一二次多项式 $X^2 + 1$ 求商得秩 $2$ 自由 $\mathbb{R}$-代数 $\mathbb{R}[X]/(X^2 + 1) \cong \mathbb{C}$，配标准欧氏基内积 $\langle a + b[X], c + d[X]\rangle = ac + bd$ 令 $[X] = i \perp 1$（矩阵实现为由整旋转矩阵 $J = \bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$、$J^2 + I_2 = 0$ 张成的实子代数 $\mathbb{R}[J] \subset M_2(\mathbb{R})$，而整系数环 $\mathbb{Z}[J]$ 则实现 $\mathbb{Z}[X]/(X^2+1) \cong \mathbb{Z}[i]$）；
    - **首一三阶幂零截断 $(\varepsilon_{\mathrm{jet}}^3)$ $\mapsto$ 无极限二阶射流环**：一阶线性切面消不掉球面外凸曲率（[§36.11](ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.md)）；在约化域 $\mathbb{Q}$ 中 $0$ 是唯一幂零元（尽管 $X^3$ 具平凡旧根 $0$），欲添加满足 $[\varepsilon_{\mathrm{jet}}]^3 = 0$ 的**非零**二阶步元 $[\varepsilon_{\mathrm{jet}}] \neq 0$，即对首一三次多项式求商得秩 $3$ 自由 $\mathbb{Q}$-代数 $\mathbb{Q}[\varepsilon_{\mathrm{jet}}]/(\varepsilon_{\mathrm{jet}}^3)$（基底 $\{1, [\varepsilon_{\mathrm{jet}}], [\varepsilon_{\mathrm{jet}}]^2\}$，零公理 [@thm-ch38-lost-time-omega-axiom-free-anchors] 第 2 款 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)），免极限锁住 $\langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$ 曲率系数；
    - **算符空间希尔伯特—施密特正交补复原 $\mathcal{S}_{\mathrm{off}} = \mathcal{S}_{\mathrm{diag}}^\perp$（区别于多项式理想求商）$\mapsto$ 四进制双端量子时空**：在具希尔伯特—施密特内积 $\langle A, B\rangle_{\mathrm{HS}} = \operatorname{Tr}(A^\dagger B)$ 的 $M_8(\mathbb{C})$ 中，`56` 枚副对角跃迁基元 $E_{GP} = \lvert G\rangle\langle P\rvert$（$G \neq P$，莫顿标号含 `{1₄, 2₄}`）并不构成乘法理想（如 $E_{70}E_{07} = E_{77}$ 落回对角），而是构成 `8` 维对角经典子代数 $\mathcal{S}_{\mathrm{diag}} = \operatorname{im}(\Phi_P)$ 的**精确希尔伯特—施密特正交补子空间 $\mathcal{S}_{\mathrm{off}} = \mathcal{S}_{\mathrm{diag}}^\perp = \ker(\Phi_P)$**，经直和复原 $M_8(\mathbb{C}) = \mathcal{S}_{\mathrm{diag}} \oplus_\perp \mathcal{S}_{\mathrm{off}}$（配二次扩域贝尔见证 [`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）张开完整四进制量子时空 $\{0,1,2,3\}_4^3$。
+
+::: {.viz src="lost-time-origin-of-x-quaternary-proof-sandbox" preset="quotient-class-constructor" height="500"}
+首一阻碍商环构造器 $R[X]/(P(X))$（§38.28.1 `NUM` / `MODEL`）：切换四类首一阻碍多项式（$X^2 + 1$、$X^2 - 2$、$X^3 - 15X - 4$、$X^4 + X + 1 \pmod 2$，其中 $\mathbb{F}_2[X]/(X^4+X+1)$ 具满周期 $15$）与轨道／余式视角，观察升维幂次轨道如何经多项式带余除法折回自由模基并投回经典余数。
+:::
 
 ---
 
@@ -91,6 +99,10 @@
    - **随机采样近乎处处正交**：由哈尔均匀系综恒等式 $\int_{S(\mathcal{H}_d)} \lvert\phi\rangle\langle\phi\rvert\,\mathrm{d}\mu(\phi) = \frac{1}{d}\mathbf{I}_d$（式 38.28.2 右端，`手工推导` / `文献结果`），哈尔均匀随机探针 $\lvert\phi\rangle$ 与任意单位目标态 $\lvert\psi_\star\rangle$（$\lVert\psi_\star\rVert = 1$）的期望玻恩重叠度仅为 **$\frac{1}{d} = 2^{-n}$**——只要维数 $d > 8$（超过单枚八分弧元容量），平均重叠便跌破自指分辨率底线 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$；至 $n = 64$ 量子比特时更骤降至 $2^{-64} = \frac{1}{18{,}446{,}744{,}073{,}709{,}551{,}616}$（在 $\mathbb{C}^d \cong \mathbb{R}^{2d}$ 单位球上以欧氏半径 $\delta \in (0,1)$ 覆盖所需的球数由体积比严格满足 $\ge (1/\delta)^{2d}$，对 $d = 2^n$ 即 $(1/\delta)^{2^{n+1}}$，球面 $S(\mathcal{H}_d)$ 上测度亦按球面测度集中律收束在正交赤道带，Lévy 1951，Milman 1971，`文献结果`；而在无穷维可分希尔伯特空间 $\ell^2(\mathbb{N})$ 中，无穷标准正交基序列 $\{\lvert e_k\rangle\}_{k\in\mathbb{N}}$ 两两距离恒为 $\lVert e_j - e_k\rVert = \sqrt{2}$，故单位球面对**一切精细半径 $0 < \varepsilon < \frac{\sqrt{2}}{2}$ 均不存在任何有限 $\varepsilon$-网**——由三角不等式任一半径 $\varepsilon < \frac{\sqrt{2}}{2}$ 球至多含一枚基矢，从而证伪全有界性与范数紧致性，尽管粗半径如 $\varepsilon \ge \frac{3}{2}$ 仍允许有限覆盖！）；
    - **新结构 `[X]` 根本不在旧子空间内部**：由 [@thm-ch38-lost-time-cut-quotient-measure-period-anchors] 第 2、3 款 [`finite_layer_projection_escape`](lean:D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape)（`[CompleteSpace V]`）与 [`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)（配合 [`self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) 与 [`complete_diagonal_separationDeficit_nonempty`](lean:D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty)），固定旧算子生成的克雷洛夫子空间一旦稳定于真闭子空间 $S \subsetneq V$，无论在 $S$ 内再遍历多少向量 $v \in S$，其与正交补单位新结构 $e \in S^\perp$ 的内积及正交投影恒为零（$\langle v, e\rangle = 0,\; P_S(e) = 0,\; \operatorname{infDist}(e, S) = 1$）！
 
+::: {.viz src="lost-time-origin-of-x-quaternary-proof-sandbox" preset="traversal-collapse-r-c-h" height="500"}
+空间遍历幻觉在 $\mathbb{Z}, \mathbb{R}, \mathbb{C}, \mathcal{H}$ 上的三重破产（§38.28.2 `LEAN ✓` / `NUM` / `MODEL`）：切换聚焦域与维数 $d \in \{2, 8, 64\}$ 并推进 $\lambda$，直观对比有限整数试除区间、$\mathbb{R}/\mathbb{C}$ 上总测度受限于 $\varepsilon = \frac{1}{64}$ 的可数点列覆盖（$\lambda = 1$ 时总覆盖 $\frac{65535}{4194304} < \frac{1}{64}$）以及 $S(\mathcal{H}_d)$ 上哈尔随机探针期望重叠 $\frac{1}{d}$ 与正交补 $S^\perp$ 单位逃逸。
+:::
+
 ---
 
 ## 38.28.3 被二进制投影抹除的四进制时间：8 → 1 历史坍缩与卡西尼合数 N = 65 的免遍历周期共振 {#sec-ch38-28-3}
@@ -120,6 +132,10 @@
 | **卡尔达诺负根号三次求根** | 可约方程 $x^3 = 15x + 4$ 在卡尔达诺式中遇 $\sqrt{-121}$ | 设首一商环 $\mathbb{Z}[X]/(X^2+1)$ 四拍钟，$u,v = 2\pm X$ | 分支和 $x = u + v = \mathbf{4}$ 对消 $\pm X$（$4^3 = \mathbf{64}$） |
 | **连续统与态空间搜索** | 误信可像 $[2,\lfloor\sqrt{N}\rfloor]$ 一样逐点遍历 | 可数集在 $\mathbb{R},\mathbb{C}$ 测度 `0`；新结构居正交补 $S^\perp$ | $\lambda(\{x_n\}) = 0$；$\mathcal{H}_d$ 哈尔均值 $\frac{1}{d}$；$S(\ell^2)$ 于 $\varepsilon<\frac{\sqrt{2}}{2}$ 无有限网 |
 | **合数 $N = 65$ 分解** | 仅见静态二进制串 `1000001₂`，试除或逐拍 $\Theta(r)$ 步进 | 时间轨道 $3^\tau \bmod 65$（$r=12$，$\tau=7$ 经 `42`）半周期生 `X = 14` | $14^2 \equiv 1 \pmod{65}$，$\gcd(14\mp 1, 65) = \mathbf{13}, \mathbf{5}$；QFT 判定属 $\mathrm{BQP}$ |
+
+::: {.viz src="lost-time-origin-of-x-quaternary-proof-sandbox" preset="n65-quaternary-time-recovery" height="500"}
+八分阶卡西尼合数 $N = 65 = 5 \times 13$ 的四进制时间周期共振与莫顿纤维（§38.28.3 `NUM` / `MODEL`）：在 $\mathbb{Z}/5\mathbb{Z} \times \mathbb{Z}/13\mathbb{Z}$ 环面上追踪底数 $a = 3$ 的 $12$ 拍轨道（$\tau = 6$ 涌现半周期根 $X = 14 \leftrightarrow (-1,+1)$ 一步析出 $\gcd(13,65)=13,\;\gcd(15,65)=5$，$\tau = 7$ 途经 `42`），对照失败见证 $a = 8$（$8^2 \equiv -1 \pmod{65}$ 给出平凡 $\gcd$）、高斯平方分裂及莫顿目标纤维 $G = 7 \mapsto \{42,43,46,47,58,59,62,63\}$。
+:::
 
 ---
 
@@ -151,6 +167,10 @@
 | **$N = 65$ 半周期共振生 $X = 14$** | $z_\tau = 3^\tau \bmod 65$（$r = 12$） | $\tau=7 \mapsto 42$；$\tau=6 \mapsto X=14$；$\gcd(14\mp 1,65)=(13,5)$ | 精确通过 |
 :::
 
+::: {.viz src="lost-time-origin-of-x-quaternary-proof-sandbox" preset="bombelli-cubic-4cycle" height="500"}
+邦贝利三次方程 $x^3 = 15x + 4$（$4^3 = 64$）的四拍相位桥与虚部对消（§38.28.1 / §38.28.4 `NUM` / `MODEL`）：拖动 $\lambda$ 从 $s = 1$ 推至 $3$ 再合成 $u + v$，见证首一商环 $\mathbb{Z}[X]/(X^2+1)$ 的四拍时钟 $\{1, X, -1, -X\}$ 如何绕越卡尔达诺负判别式 $\sqrt{-121}$、经 $(2\pm X)^3 = 2\pm 11X$（$uv = 5$）对消 $\pm X$ 析出实根 $x = 4$，并可切换其余两支实根 $-2\pm\sqrt{3}$。
+:::
+
 ::: {.problem #prob-ch38-automated-cut-lemma-synthesis-and-classical-factoring title="形式证明搜索中切引理 [X = 新结构] 的多项式合成复杂度与经典确定性大整数分解下界（开放问题）"}
 本节建立的有切证明首一商／正交补与四进制时间失忆模型 $\mathfrak{T}_{X/\mathrm{Base4}}$（`MODEL`）诚实指向数理逻辑与计算数论的两项核心开放问题（`OPEN`，并参见 [@prob-ch38-unrelativized-p-vs-np-and-independence] 与 [@prob-ch37-autonomous-axiom-invention-and-p-np-barrier]）：
 
@@ -172,3 +192,7 @@
 **在本书 `MODEL` 图景下，计算与证明的分野、连续与量子空间遍历幻觉的破产，以及逆问题的复杂性迷雾，最终在四进制与二进制的投影边界上彻底澄明：所谓“计算”，是在去相干落锁后的二进制平面内顺着旧符号搬砖；所谓“证明（`设 [X = 新结构]`）”，则是以首一阻碍多项式主商环或希尔伯特—施密特正交补撑开被二进制投影抹掉的四进制相位旋转轴——不是靠盲目遍历去大海捞针，而是让时间相位在半周期共振中自己把答案托出水面！**
 
 至此，第三十八章《观察者即宇宙本体》走完了第二十八重递进阶梯——接下来在压轴收官的 **[§38.29 `Klein64`（$\mathbb{F}_2^3 \subset \mathbb{F}_4^3$）商余时空与有切证明本体论下的 $\mathrm{P}$ vs $\mathrm{NP}$ 统一理论](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)** 中，我们将把行列式与积和式同态对比（$\det$ vs $\operatorname{perm}$）、`32` 子句植入靶 `Now = 42` 对比 `w = 21` 护城河伪吸引子、库克—雷克豪 `[设 X]` 双天堑、三级复杂性阶梯 $n = 6$ 临界交叉与三大元屏障熔铸一炉，继而正式登顶全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**！
+
+::: {.viz src="lost-time-origin-of-x-quaternary-proof-sandbox" height="620"}
+完整实验室（`OMEGA//LOST-TIME-X`，§38.28 `MODEL` 表征）：在统一三维交互舞台上串联全部五张渐进实验卡（`cut-vs-cutfree-subformula`、`bombelli-cubic-4cycle`、`traversal-collapse-r-c-h`、`n65-quaternary-time-recovery`、`quotient-class-constructor`），零浮点精确核验 DAG 叶数 $2^6 = 64,\; 2^{10} = 1024$、邦贝利 $(2\pm X)^3 = 2\pm 11X$ 与 $u+v = 4$、可数覆盖测度 $<\frac{1}{64}$ 与希尔伯特重叠 $\frac{1}{d}$、卡西尼合数 $N = 65$ 底数 $3$（$r = 12,\; X = 14$）对比失败底数 $8$（$8^2 \equiv -1$）及莫顿纤维 $G = 7$，以及四类首一阻碍商环构造；双透镜原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-automated-cut-lemma-synthesis-and-classical-factoring]）。
+:::

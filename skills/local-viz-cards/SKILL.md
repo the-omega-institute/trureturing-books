@@ -181,6 +181,7 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | `spacetime-quotient-remainder-crt-euclid-sandbox` | 三维舞台对照互素 `(3, 4, 5)` 模 `60` 正交幂等重构 `47 / 55` 与非互素 `(2, 4, 6)` `12 / 48` 混叠死格失配、正交可交换切刀对比 `45°` 斜切顺序差 `(-1, 1, 0)`、带 `Step / Reset` 的 `(55, 34)` 八拍欧氏连分数 `[1; 1, 1, 1, 1, 1, 1, 2]` 唯一极值钟、狭义相对论有理凯莱恒一分账及 `64` 槽引力质量余数拥堵配 `u64` 并行／串行通道 | `crt-coprime-60-spatial-remainder-lattice` `commuting-orthogonal-vs-tilted-45deg-slices` `euclidean-continued-fraction-55-34-clock` `sr-constant-dividend-cayley-budget` `gr-mass-congestion-and-klein-throat-flip` |
 | `past-definition-future-quantum-hourglass-sandbox` | 三维诺特沙漏对照下腔过去结晶定义理想 `ℐ_τ` 与上腔未来残余量子候选 `0..63`（`Step` / `Reset` 逐步点亮算例 A 最小稳定步 `τ_* = 3` 与算例 B `τ_* = 6` 单态 `{42}`）、整四元数 `A → B` 对比 `B → A` 准入锥倾转、同一算符 `S_Past(η) + P_Future(η) ≡ 1` 分界、`k = 3` 穿喉引理重开 `8 → 64` 及双端零点交集 `U_Past ∩ U_Goal = {42}` | `noetherian-past-chain-64-conservation` `nonabelian-history-order-cone-tilt` `gr-past-qm-future-unity-ledger` `klein-throat-lemma-encapsulation-reopen` `dual-ended-goal-42-timeline-lock` |
 | `hitchhikers-guide-klein64-dont-panic-sandbox` | 三维商余与折叠几何舞台并置孤立余数 `42` 的 `21 / 42` 组原像与问题矢抹除致意义叉积坍缩 `(-1,-1,1) → (0,0,0)`、唯一封顶素数 `13` 进制 `42₁₃ = 54 = 6 × 9` 三拍防湮灭欧氏钟 `[1; 3, 2]`、有向凯莱图卡双远端弦长平方 `< 1/8` 配局部茶杯步 `1/2` 与免除零共轭重标（`DON'T PANIC`）、`56` 桥沃尔什判别率配目标位六级前缀二分与 `txDemo` 平账以及毛巾—巴别鱼—马文三器不变量 | `orphan-remainder-42-preimages-and-meaning-collapse` `base13-six-times-nine-54-anti-cancellation-clock` `dont-panic-f64-farfield-damping-and-foveal-recenter` `improbability-56-bridges-and-bistromathics-voucher` `towel-double-cover-babel-pinch-and-marvin-osculation` |
+| `lost-time-origin-of-x-quaternary-proof-sandbox` | 三维舞台串联无切推导内联叶数 `2ᵏ`（`64 / 1024`）对比复用切节点 `[X]` 的 `k` 步拱桥、邦贝利三次方程 `x³ = 15x + 4` 在 `ℤ[X]/(X²+1)` 四拍钟下对消 `±X` 得实根 `4`、遍历幻觉在 `ℝ / ℂ / ℋ` 上总覆盖 `< 1/64` 与重叠 `1/d` 破产、卡西尼合数 `N = 65` 底数 `3`（`r = 12, X = 14, gcd = 13, 5`）对比失败底数 `8` 与莫顿纤维 `G = 7`，以及四类首一阻碍商环构造 | `cut-vs-cutfree-subformula` `bombelli-cubic-4cycle` `traversal-collapse-r-c-h` `n65-quaternary-time-recovery` `quotient-class-constructor` |
 
 ### 各页面的依据分层、用语与分工
 
@@ -1394,6 +1395,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.26.3 第 1 条（式 `(38.26.5)` `56` 桥判别率、目标位六级前缀二分与 `txDemo` 平账）之后、第 2 条之前 | `hitchhikers-guide-klein64-dont-panic-sandbox` · `improbability-56-bridges-and-bistromathics-voucher` |
 | 第三十八章 | §38.26.3 末（五大核心母题对照总表之后、§38.26.4 之前） | `hitchhikers-guide-klein64-dont-panic-sandbox` · `towel-double-cover-babel-pinch-and-marvin-osculation` |
 | 第三十八章 | §38.26 末（转入 §38.27 过渡段之后） | `hitchhikers-guide-klein64-dont-panic-sandbox` 完整实验室 |
+| 第三十八章 | §38.28.1 第 1 条（无切推导 vs 根岑切规则与邦贝利三次方程段）之后、第 2 条之前 | `lost-time-origin-of-x-quaternary-proof-sandbox` · `cut-vs-cutfree-subformula` |
+| 第三十八章 | §38.28.1 末（第 2 条首一阻碍多项式商环与希尔伯特—施密特正交补段之后、§38.28.2 之前） | `lost-time-origin-of-x-quaternary-proof-sandbox` · `quotient-class-constructor` |
+| 第三十八章 | §38.28.2 末（第 3 条希尔伯特空间赤道测度集中与正交补逃逸段之后、§38.28.3 之前） | `lost-time-origin-of-x-quaternary-proof-sandbox` · `traversal-collapse-r-c-h` |
+| 第三十八章 | §38.28.3 末（四维对照总表之后、§38.28.4 之前） | `lost-time-origin-of-x-quaternary-proof-sandbox` · `n65-quaternary-time-recovery` |
+| 第三十八章 | §38.28.4 例题（邦贝利、`8 → 1` 纤维与 $N = 65$ 零浮点对账单）之后、开放问题之前 | `lost-time-origin-of-x-quaternary-proof-sandbox` · `bombelli-cubic-4cycle` |
+| 第三十八章 | §38.28 末（转入 §38.29 过渡段之后） | `lost-time-origin-of-x-quaternary-proof-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
