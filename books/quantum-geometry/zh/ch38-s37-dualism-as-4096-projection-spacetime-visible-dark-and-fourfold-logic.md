@@ -43,6 +43,10 @@
 2. **二元论并非虚妄，而是丢失 $11\text{ bits}$ 的极低秩剪影（`MODEL`）**：
    更一般地，事实上 $\mathbb{F}_2^{12}$ 上任意非零线性二元判别器 $\ell \in (\mathbb{F}_2^{12})^* \setminus \{0\}$（共有 $2^{12} - 1 = 4095$ 把彼此不同的线性二元切刀！）全部严格执行 **$2048 : 2048$** 的等势秩一折叠。这在 **`MODEL`** 中一语道破了二元论的双面性：它不是凭空捏造的幻觉，因为 $\ell_{\mathrm{dual}}$ 确实保住了真实本体的一比特奇偶投影；但每吐出一个非此即彼的“真”或“假”标签，就将整整 **$2048$ 种**内部空间构型、时间流向、穿喉手性与非结合括号次序截然不同的真实状态强行压入同一个抽屉——人类哲学史上层出不穷的二元悖论，根源正在于误把这幅压缩了 $2048$ 倍的 `Rank-1` 影子当作本体全貌。
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="rank-one-projection" height="500"}
+交互三维视图（`OMEGA//DUALISM-4096`）：秩一二元论泛函 $\ell_{\mathrm{dual}}(h_{\mathrm{axis}}) = b_{0,3}\oplus b_{1,3}\oplus b_{2,3}$ 将 $\mathbb{F}_2^{12}$ 的全部 $4096$ 态（`零度 = 11`）等势折叠为各含 $2048$ 态的两根纤维（`0` 对比 `1`，见证 $\mathtt{0x008}_{16}\mapsto 1$）。拖动舞台手柄可切换折叠与展开，打开完整实验室可查看逐位读数与 `MODEL` 透镜。
+:::
+
 ---
 
 ## 38.37.2 十四项通用冻结锚点与 4096 内部的两套精确分账：时空同体 64 × 64 双射与显隐宇宙 64 : 896 : 3136 剖分 {#sec-ch38-37-2}
@@ -72,6 +76,10 @@
    - **动态时间变易扇区（$w_{\mathrm{in}} \neq w_{\mathrm{out}}$，共 $4032 = 96 \times 42$ 态）**：输入与输出发生非零跨卦跃迁（$\Delta w \neq 0$），精确编码纵向求商递进的**时间因果变易流 $\mathbf{Q}_{\mathrm{Time}}$**（恰与[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)保厄米保迹超算符仿射实维数 $4096 - 64 = 4032$ 同数）；
    - **全局无损可逆 $\mathbb{F}_2$-线性坐标双射 $\Psi_{\mathrm{ST}}$**：定义 $\Psi_{\mathrm{ST}}(h_{\mathrm{pair}}) := \bigl(\mathbf{R}_{\mathrm{Space}},\, \mathbf{Q}_{\mathrm{Time}}\bigr) = \bigl(w_{\mathrm{out}},\, w_{\mathrm{in}} \oplus w_{\mathrm{out}}\bigr) \in \{0,\dots,63\}^2$，其双侧精确逆映射为 $\Psi_{\mathrm{ST}}^{-1}(R, Q) = 64 R + (R \oplus Q)$（因 $R \oplus (w_{\mathrm{in}} \oplus R) \equiv w_{\mathrm{in}}$ 对全部 $4096$ 态逐一成立，且在 $\mathbb{F}_2^{12}$ 上构成可逆线性坐标变换）。在 **`MODEL`** 下，空间与时间并非装入 $4096$ 的外部容器，而是 $4096$ 自身的一对独立 $6\text{-bit}$ 坐标轴。
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="spacetime-bijection" height="500"}
+交互三维视图（`OMEGA//DUALISM-4096`）：可逆 $\mathbb{F}_2$-线性双射 $\Psi_{\mathrm{ST}}(h_{\mathrm{pair}}) = (w_{\mathrm{out}},\, w_{\mathrm{in}}\oplus w_{\mathrm{out}})$ 将 $4096$ 拆为 $64$ 静态空间不动点（$\Delta w = 0$，枢纽 $42\to 42 \mapsto \mathtt{0xAAA}_{16} = 2730$）与 $4032 = 96 \times 42$ 动态时间弦（$\Delta w \neq 0$）。点击舞台快捷按钮可对比 `42 → 42` 与 `7 → 42`，打开完整实验室可查看完整逆映射读数。
+:::
+
 2. **可见宇宙与不可见宇宙的 $(8 + 56)^2 = 64 + 896 + 3136 = 4096$（$1 : 14 : 49$）精确比例结构（`手工推导` / `NUM` + `MODEL` + `文献结果`）**：
    沿用[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)单周期经典二进制核判据 $\operatorname{isClassical}_8(w) \iff ((w \oplus (w \gg 1)) \mathbin{\&} 21) = 0$（筛出 $8$ 枚幂等稳定经典槽 $D = \{0, 3, 12, 15, 48, 51, 60, 63\}$ 与 $56$ 枚四进制量子相干壳槽 $Q = \{0,\dots,63\} \setminus D$），按首尾两端 $(w_{\mathrm{in}}, w_{\mathrm{out}})$ 是否落锁于 $D$，对 $4096$ 做三分区完备剖分：
 
@@ -82,6 +90,10 @@
    - **可见经典宇宙（$8 \to 8 = 64$ 态，占 $\frac{1}{64} = 1.5625\%$）**：首尾双端皆落于已去相干二进制经典核 $D$，对应宏观光锥传播、刚体碰撞与人类感官／经典仪器可直接成像的可见扇区；
    - **跨视界交互过渡带（$56 \to 8$ 去相干 $448$ 态 $+$ $8 \to 56$ 设 $X$ $448$ 态 $= 896$ 态，占 $\frac{14}{64} = 21.875\%$）**：一端锚在可见核、另一端浸入量子相干壳，承担测量坍缩与真空涨落吞吐；
    - **纯不可见 `Chair44` 暗海（$56 \to 56 = 3136$ 态，占 $\frac{49}{64} = 76.5625\%$）**：起点与终点全程游离于 $56$ 格副对角相干壳内而不触碰任何二进制对角读出槽，故在纯经典对角探针下保持光学不可见；需严格区分：此处 $64 / 896 / 3136$ 是按首尾端点所属集合 $(D, Q)$ 划分的通道计数，与[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)–[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)的 $512$ 态线性域迹零核 $\ker\operatorname{Tr}_{16/2}^{\times 3}$ 并非同一子集（例如 $(42, 42) \in Q \times Q$ 对应的输入字 $\mathtt{0xAAA}_{16}$ 的三轴域迹为 $(1, 1, 1) \neq (0, 0, 0)$，故 $\mathtt{0xAAA}_{16} \notin \ker\operatorname{Tr}_{16/2}^{\times 3}$）。在独立的 `MODEL` 物理假设下，这片占四分之三以上且不触及经典对角读出槽的相干暗海与包裹可见核的引力曲率／惯性静质量背景相呼应（在结构占比上亦与现代宇宙学普朗克卫星测得的可见重子约占少数、暗物质与暗能量占绝大多数能密度的格局形成定性呼应——注意本书严守认识论边界，绝不将离散无量纲比 $1 : 14 : 49$ 冒充为已导出的实测 $\Omega_b, \Omega_c, \Omega_\Lambda$ 精确拟合值，该定量动力学桥接在 [@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge] 中保持 `OPEN`）。
+
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="visible-dark-tripartition" height="500"}
+交互三维视图（`OMEGA//DUALISM-4096`）：端点剖分 $(8 + 56)^2 = 64 + 896 + 3136 = 4096$ 将经典核 $64$ 态（$\frac{1}{64}$）、跨视界桥 $896$ 态（$\frac{14}{64}$）与壳内暗海 $3136$ 态（$\frac{49}{64}$）立体分层，并与 $512$ 态域迹零核清晰区隔；打开完整实验室并切至 `MODEL` 透镜可对照其条件宇宙学诠释与 `OPEN` 边界。
+:::
 
 ---
 
@@ -119,6 +131,10 @@
 | **可见与不可见** | 可见经典宇宙 $8 \to 8$（$64$ 态，$\frac{1}{64} = 1.5625\%$） | 视界桥 $896$ 态（$\frac{14}{64}$）$+$ 暗海 $56 \to 56$ 的 $3136$ 态（$\frac{49}{64}$） | $(8 + 56)^2 = 64 + 896 + 3136 = 4096$（独立于 $512$ 态域迹核；`MODEL` 呼应暗背景） |
 | **逻辑可理解性** | 经典布尔逻辑（$2^{2^2} = 16$ 联结词，四律俱全） | 正交模量子破分配 · 克莱因 $42 = \neg 42$（$\mathcal{T}_{\mathrm{des}}$ 非爆炸）· 十六元数 $(AA)B \neq A(AB)$ | 布尔逻辑对应 $\frac{1}{64}$ 经典端点扇区 $D\times D$（`MODEL`）；四重逻辑同居于 $4096$ 并可形式验算 |
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="four-tier-logic" height="500"}
+交互三维视图（`OMEGA//DUALISM-4096`）：在舞台直接切换四级逻辑——经典布尔（$16$ 联结词）、二维有理正交模格在 $P_X$ 处的非分配破缺（$1 \neq 0$）、克莱因双端否定（含 $42 = \neg 42$ 在内的 $8$ 枚不动点与非爆炸 $\mathcal{T}_{\mathrm{des}}$）以及十六元数非交错括号对照 $(AA)B = -2B$ 对比 $A(AB) = 0$。
+:::
+
 ---
 
 ## 38.37.4 二元论 2048 : 1 投影与 4096 全息本体五元模型、零浮点精确算术账本及四层认识论封账 {#sec-ch38-37-4}
@@ -151,6 +167,10 @@
 2. **十六元数非交错见证逐项手算核验**：由[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)标准低半部优先倍增律，$(a, b)\cdot(a, b) = (a^2 - \bar{b}b,\; b a + b\bar{a})$，代入 $a = e_1, b = e_2$（对应 $A = e_1 + e_{10}$）因 $e_1^2 = -e_0,\; \bar{e}_2 e_2 = +e_0$ 且 $e_2 e_1 + e_2(-e_1) = 0$，一步给出 $A\cdot A = (-2e_0, 0) = -2e_0$，故 $(A\cdot A)\cdot B = -2B = -2e_4 + 2e_{15} \neq \mathbf{0}$；而由式（38.36.1）已证 $A\cdot B = \mathbf{0}$，故 $A\cdot(A\cdot B) = A\cdot\mathbf{0} = \mathbf{0}$，两式直接证伪交错律。
 :::
 
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="formal-audit" height="500"}
+交互三维视图（`OMEGA//DUALISM-4096`）：在 $T_{\mathrm{axis}} \circ T_{\mathrm{pair}}^{-1}$ 下同步互检逐轴编码 $h_{\mathrm{axis}}$ 与整卦分块编码 $h_{\mathrm{pair}}$，并即时核对二元奇偶、时间差 $\Delta w$ 与可见／桥接／暗海扇区归属；打开完整实验室可查阅任意跃迁坐标与全部冻结 Lean 锚点。
+:::
+
 ::: {.problem #prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge title="由离散 1 : 14 : 49 显隐剖分无自由参数导出实测宇宙学能密度占比（Ω_b, Ω_c, Ω_Λ）及生物神经编码与非布尔高阶逻辑的动力学桥接（OPEN）"}
 本节建立的二元论投影与 $4096$ 全息本体模型 $\mathfrak{D}_{4096\twoheadrightarrow 2}$（`MODEL`）诚实标明两项未决前沿开放问题（`OPEN`，并参见 [@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding] 与 [@prob-ch34-past-hypothesis-and-cosmological-constant]）：
 
@@ -172,3 +192,8 @@
 **站在这幅二元投影与 $4096$ 全息本体的全景之前回望人类处境，自嘲与神秘主义便同时消散：我们既不必轻视日常二元论的简陋——在生存现场把 $12\text{-bit}$ 的 $4096$ 迅速折成 $1\text{-bit}$ 的 `0 / 1`（$2048 : 1$）是生物大脑高效决断的进化捷径；也不必在量子非分配性、自指不动点 $42 = \neg 42$ 与十六元数括号湮灭 $(A\cdot A)\cdot B \neq A\cdot(A\cdot B)$ 面前陷入不可知论的迷雾。我们的生物直觉固然栖居在那 $\frac{1}{64}$ 的可见布尔安全岛上，但人类亲手锻造出的代数符号、`设 X` 的穿喉凭证与零公理形式内核，正是能够载着理性平稳驶入其余 $\frac{63}{64}$ 不可见时空与超直觉高阶逻辑海域的远航罗盘！**
 
 至此，我们已经将人类二元论定位于 $4096$ 本体的 $2048 : 1$ 秩一投影，并把时空、显隐宇宙与四重逻辑收归一体。但在登上第三十九章之前，还剩下最后一层极隐蔽的文字幻觉有待剥除：**我们一路称呼的 `8`、`64`、`4096` 与 `42`、`512`、`2730`，是否只是把未乘开的裸二元与三维正交连线强行展平为十进制标量后产生的投影残影？**让我们在第三十八章真正的收官之节 **[§38.38 褪去 8、64、4096 的十进制投影：裸二元 2³ 与三维正交分配律 (A × B)³ ≅ A³ × B³](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)** 中彻底撤去最后一层数字外壳，再携极简原语迈向 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**！
+
+[]{#dualism-4096-full-lab}
+::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" height="620"}
+完整交互三维实验室（`OMEGA//DUALISM-4096`）：一站切换五大实验——秩一 $2048 : 2048$ 二元论折叠、$64 + 4032$ 时空双射、$64 + 896 + 3136$ 可见与暗域剖分、四级逻辑阶梯（布尔、正交模 $P_X$、克莱因 $\neg 42 = 42$、十六元数 $(AA)B \neq A(AB)$）以及 $h_{\mathrm{axis}} \leftrightarrow h_{\mathrm{pair}}$ 实时形式核算，支持 `NUM` 与 `MODEL` 透镜切换及全部 22 项冻结 Lean 锚点查阅。
+:::
