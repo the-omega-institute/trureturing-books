@@ -252,7 +252,16 @@ F_G(x)=\frac{x}{\pi M}
  +\frac{x(1-\log(2\pi))-x\log x}{\pi M\log G}
  +O_A\!\left(\frac{\log G}{G}\right),
 $$
-余项在整个 $[0,A]$ 上一致，零点处取 $x\log x=0$。当 $x>0$ 时，事件恰是 $(G/x,\infty)$，截点 $G/x$ 处的原子不计入。严格尾余项经缩放后受 $(x\log G-x\log x)^2/(G\log G)$ 的常数倍控制，而 $x\log x$ 在 $[0,A]$ 上有界。$x=0$ 时事件为空。因此每个固定区间 $[b,c)\subseteq[0,A]$ 的缩放参考质量趋于 $(c-b)/(\pi M)$。要确定恢复误差的第三项系数，还需要在生存函数容差下控制随 $G$ 变化的带符号密度。 [高度倒数坐标下的一致质量估计](lean:D5/S3/Weil/ZetaTail/InverseOrdinateMass.referenceLaw_inverseOrdinateMass_twoTerms)
+余项在整个 $[0,A]$ 上一致，零点处取 $x\log x=0$。当 $x>0$ 时，事件恰是 $(G/x,\infty)$，截点 $G/x$ 处的原子不计入。严格尾余项经缩放后受 $(x\log G-x\log x)^2/(G\log G)$ 的常数倍控制，而 $x\log x$ 在 $[0,A]$ 上有界。$x=0$ 时事件为空。因此每个固定区间 $[b,c)\subseteq[0,A]$ 的缩放参考质量趋于 $(c-b)/(\pi M)$。 [高度倒数坐标下的一致质量估计](lean:D5/S3/Weil/ZetaTail/InverseOrdinateMass.referenceLaw_inverseOrdinateMass_twoTerms)
+
+在此坐标下，扇区时间为 $w_G(x)=a\sqrt{1+B^2x^2/G^2}$。当 $a>0$、$G\ge1$、$0\le x\le A$ 且 $y\ge0$ 时，首跳存活核满足
+$$
+\left|G^2(1-w_G(y)/w_G(x))_+-\frac{B^2}{2}(x^2-y^2)_+\right|
+\le \frac{B^4A^4}{2G^2}.
+$$
+当 $y\ge x$ 时，两项正部均为零。当 $y<x$ 时，令 $r(t)=\sqrt{1+B^2t^2/G^2}$。对根式比值作有理化可得缩放后的精确核 $B^2(x^2-y^2)/(r(x)(r(x)+r(y)))$。分母介于 $2$ 与 $2(1+B^2x^2/G^2)$ 之间。 [存活核的一致二次逼近](lean:D5/S3/Weil/ZetaTail/InverseOrdinateSurvivalKernel.scaled_survivalKernel_sub_quadratic_bound)
+
+对 $G>1$，令 $\mu_G=(u\mapsto G/u)_\#((G/\log G)P_0)$。若 $|h_G|\le\Delta$ 在 $[0,A]$ 上关于 $\mu_G$ 几乎处处成立，则用 $h_G\,d\mu_G$ 积分时，绝对误差至多为 $\Delta\,\mu_G([0,A])B^4A^4/(2G^2)$。闭窗口的质量受 $A+1$ 处的严格累积质量控制，因此该误差在充分大的 $G$ 上对密度与阈值一致。不同参考律下的可行带符号密度如何比较，以及恢复误差的第三项系数，仍待确定。
 
 ### 每次用一个时间戳估计坐标曲率
 
