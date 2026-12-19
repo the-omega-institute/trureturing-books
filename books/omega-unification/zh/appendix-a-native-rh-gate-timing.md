@@ -246,6 +246,14 @@ $$
 
 若 $h$ 支持于 $(G,\infty)$，其正部积分至多为 $\Delta P_0((G,\infty))$。固定的严格界 $q_-<1<q_+$ 给出正的归一化余量。严格尾质量趋于零，因此对充分大的 $G$，此类均值为零且满足 $|h|\le\Delta$ 的可测密度差都能实现。生存函数的容差仍约束 $h\,dP_0$ 的变换。在 $L^{1-s}$ 阶匹配该变换约束和输运积分的最优值仍是开放问题。
 
+为了在固定区间上比较端点附近的密度分布，取高度倒数坐标 $x=G/u$。固定 $A>0$，对 $x\in[0,A]$ 定义 $F_G(x)=(G/\log G)P_0\{u>0:G/u<x\}$。严格尾质量估计给出
+$$
+F_G(x)=\frac{x}{\pi M}
+ +\frac{x(1-\log(2\pi))-x\log x}{\pi M\log G}
+ +O_A\!\left(\frac{\log G}{G}\right),
+$$
+余项在整个 $[0,A]$ 上一致，零点处取 $x\log x=0$。当 $x>0$ 时，事件恰是 $(G/x,\infty)$，截点 $G/x$ 处的原子不计入。严格尾余项经缩放后受 $(x\log G-x\log x)^2/(G\log G)$ 的常数倍控制，而 $x\log x$ 在 $[0,A]$ 上有界。$x=0$ 时事件为空。因此每个固定区间 $[b,c)\subseteq[0,A]$ 的缩放参考质量趋于 $(c-b)/(\pi M)$。要确定恢复误差的第三项系数，还需要在生存函数容差下控制随 $G$ 变化的带符号密度。 [高度倒数坐标下的一致质量估计](lean:D5/S3/Weil/ZetaTail/InverseOrdinateMass.referenceLaw_inverseOrdinateMass_twoTerms)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得

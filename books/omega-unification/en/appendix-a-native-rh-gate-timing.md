@@ -246,6 +246,14 @@ Indeed, the positive part is bounded by each of $p_1-q_-$ and $q_+-p_2$. Convers
 
 If $h$ is supported on $(G,\infty)$, its positive mass is at most $\Delta P_0((G,\infty))$. With the fixed strict bounds $q_-<1<q_+$, the positive-mass budget is positive. The strict tail mass tends to zero, so for all sufficiently large $G$ every such measurable profile with mean zero and $|h|\le\Delta$ has a realization. The survival tolerance still constrains the transform of $h\,dP_0$. The optimization of that transform and the transport integral at order $L^{1-s}$ remains open.
 
+To compare endpoint profiles on a fixed interval, use the inverse ordinate $x=G/u$. For a fixed $A>0$, set $F_G(x)=(G/\log G)P_0\{u>0:G/u<x\}$ on $[0,A]$. The strict tail estimate gives
+$$
+F_G(x)=\frac{x}{\pi M}
+ +\frac{x(1-\log(2\pi))-x\log x}{\pi M\log G}
+ +O_A\!\left(\frac{\log G}{G}\right)
+$$
+uniformly for $x\in[0,A]$, with $x\log x=0$ at zero. For $x>0$, the event is $(G/x,\infty)$, so the atom at $G/x$ is excluded. The rescaled remainder from the strict tail is bounded by a constant times $(x\log G-x\log x)^2/(G\log G)$. The boundedness of $x\log x$ on $[0,A]$ makes this a common estimate. At $x=0$ the event is empty. Thus the limiting reference mass of each fixed interval $[b,c)\subseteq[0,A]$ is $(c-b)/(\pi M)$ after rescaling. To obtain the third recovery coefficient one still needs to control signed profiles varying with $G$ under the survival constraint. [Uniform inverse-ordinate mass](lean:D5/S3/Weil/ZetaTail/InverseOrdinateMass.referenceLaw_inverseOrdinateMass_twoTerms)
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
