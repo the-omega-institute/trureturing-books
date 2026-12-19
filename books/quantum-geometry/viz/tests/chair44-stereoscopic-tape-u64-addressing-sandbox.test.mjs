@@ -31,9 +31,12 @@ async function exactChecks() {
   await choose('preset', PRESETS[1]);
   let rows = await readouts();
   equal('Luban lock has a seven-cell keystone and seven disjoint seven-cell arms',
-    [rows[0], rows[1], rows[2].split('\n').map(row => row.split(' · ')[0]), rows[3], rows[4]],
+    [rows[0], rows[1], rows[2].split('\n'), rows[3], rows[4]],
     ['8 × 7 = 56', '0x0000026006600000\n{21, 22, 25, 26, 37, 38, 41}',
-      ['0 → 7', '1 → 6', '2 → 5', '3 → 4', '4 → 3', '5 → 2', '6 → 1'], 'Pass', '0D · (2, 2, 2)']);
+      ['0 → 7 · 0x0000000000130033', '1 → 6 · 0x00000000008C00CC',
+        '2 → 5 · 0x0000000031003300', '3 → 4 · 0x00000000C800CC00',
+        '4 → 3 · 0x0033001300000000', '5 → 2 · 0x00CC008C00000000',
+        '6 → 1 · 0x3300310000000000'], 'Pass', '0D · (2, 2, 2)']);
 
   await choose('preset', PRESETS[2]);
   rows = await readouts();
