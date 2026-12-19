@@ -876,3 +876,19 @@ For \(K=16\), the station-capped basis has 1,241 independent observations. The 1
 \frac{52762222983791159384128153439}{110653805091709258250940579840}<\frac{477}{1000}.
 \]
 The completion argument gives a rational tensor with these readings and the prescribed degree-32 planar restriction. In particular it retains the saturated balanced block and the gain \(123981/899\) for the indicated family of collateral observations. Mixed collateral degrees above 16 still have to be bounded for the unrestricted six-station claim.
+
+## Rational feasibility at the degree-18 mixed cutoff
+
+For the six-station layout \((2,7,7,2,7,7)\), the balanced degree-32 block can be retained while imposing all zero- and two-slot collateral bounds through degree 32 and every mixed bound through degree 18.
+
+The 298 independent degree-18 mixed observations extend the capped basis to 1,539 coordinates. Impose the 17 planar compatibility equations and retain the reference mass in the excess-cap projection. The resulting rational assignment satisfies all 153,125 collateral bounds in this range. The maximum absolute value in the exact replay is
+\[
+\frac{1930606124643569146536205461173}{4048899036917112507618400665600}<\frac{477}{1000}.
+\]
+The high-profile planar completion applies with cutoff 18. It gives a rational tensor with the assigned observations and the prescribed planar restriction, preserving both the saturated balanced block and the gain \(123981/899\).
+
+### Higher bounds inherited from the accepted readings
+
+Keep the verified degree-18 observations and the reference mass fixed. They imply another 1,787,555 raw mixed bounds of degrees 20 through 32. On these rows the common rational upper bound is less than \(778/1000\).
+
+For a raw factor of degree \(d_i=a_i+b_i\) at station \(i\), a Laplacian reduces the degree there by two and leaves all other station degrees fixed. Its nonnegative coefficients have sum at most \(d_i(d_i-1)\). The pure derivatives contribute \(a_i(a_i-1)+b_i(b_i-1)\), and the mixed term has weight at most \(2a_i b_i\) because the other marked slots contribute \((q-1)/(q+1)\). Thus the trace term of order \(t_i\) has coefficient norm at most \(d_i!/(d_i-2t_i)!\), before multiplication by the cap coefficient. After \(T=\sum_i t_i\) traces, the second-axis order can only lie between \(\max(0,q-2T)\) and \(\min(q,d-2T)\). On this interval the reference moment is bounded by its maximum at an endpoint. Combine these bounds with the verified degree-18 maximum, using the reference subtraction before projection and adding the raw reference term afterwards. Count the admissible station and axis exchange orbits by cycle type.
