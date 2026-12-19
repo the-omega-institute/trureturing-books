@@ -401,7 +401,7 @@ $$
 C_0=\Delta\big[(1-q^{-2})\mu(A)+\int_{A^c}\frac{|w-v|}{\max(w,v)}\,d\mu(w)\big],\qquad
 D_0=\Delta\left[\eta\mu(A)+\int_{A^c}|F(w)-F(v)|\,d\mu(w)\right].
 $$
-在固定正容差 $\epsilon$ 下，齐次存活约束的读出最优值误差至多为 $D_0+\dfrac{C_0}{\epsilon+C_0}\max(M_{\mathrm{read}}-D_0,0)$。在前面的同容差比较中先把 $D$ 增至 $D_0$，将结果改写成 $D_0+[C/(\epsilon+C)](M_{\mathrm{read}}-D_0)$，再用 $C\le C_0$ 控制第二项的正部。[原始站点上的有限图耦合](lean:D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization.exists_geometric_graph)
+在固定正容差 $\epsilon$ 下，齐次存活约束的读出最优值误差至多为 $D_0+\dfrac{C_0}{\epsilon+C_0}\max(M_{\mathrm{read}}-D_0,0)$。在前面的同容差比较中先把 $D$ 增至 $D_0$，将结果改写成 $D_0+\frac{C}{\epsilon+C}\bigl(M_{\mathrm{read}}-D_0\bigr)$，再用 $C\le C_0$ 控制第二项的正部。[原始站点上的有限图耦合](lean:D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization.exists_geometric_graph)
 
 取时间格 $[1,4)$、$[4,16]$，读出格 $[0,1)$、$[1,2]$。给允许时间 $1,3,16,32$ 分配单位质量，取 $F(w)=\min(2,(w-1)/2)$。前三个时间的读出分别为 $0,1,2$，占用的格对为 $(0,0),(0,1),(1,1)$。要求这三个时间各自留在原格对的映射至少使用三个站点。窗外固定时间取 $3$ 时，三个中央原子留在原位，时间 $32$ 的原子移到 $3$。相对时间成本的积分为 $29/32$，绝对读出成本的积分为 $1$。三个站点的下界适用于保留格对的映射。仍需沿实际加权测度族估计站点预算和两项误差，使之达到所需精度。
 
