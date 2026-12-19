@@ -30,6 +30,10 @@
    在自动化定理证明、EDA 硬件乘法器／ALU 等价性检验与验证编译器后端中，可信计算基（TCB）面临复杂指针图与大整数库的审计成本，而仅用原始变量的偶校验 CNF 又需要指数级子句数。在 `OQR-64` 的“搜索—核验分离”模式下：
    - 外部不可信搜索器（SAT/SMT 求解器或证明生成模型）离线产出辅助扩域定义 **`[设 X]`**（如扩展弗雷格引理、`.ocirc` 扩展门或 `ER-LRAT` 证书）；
    - 极小微内核将每条局部三端口正交契约 $\mathcal{D}_X(w, X) = 0$ 编译为有限寄存器视界上的 `TENSOR_2C2C` 位棋盘操作，无需动态指针遍历即可确定性完成校验，并在导出目标结论后执行保守 $\exists X$ 消隐。对于 $n = 12$ 的偶校验公式，精确 CNF 表示规模为原生编码的 `2048` 条子句与引入前缀异或 `[设 X]` 辅助变量后的 `42` 条子句（`NUM`，[§38.40.3](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md#sec-ch38-40-3)）。将该扩域方法用于含大量异或链与进位树的电路证明检查、压缩实际证明证书并保持可信校验器紧凑可审计，均属 `MODEL` 工程设想。
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="posit-x-circuit-microkernel" height="500"}
+`Posit[X]` 电路等价性证明检查微内核（`OMEGA//OQRC-APP` · `posit-x-circuit-microkernel`）：对照 $n = 12$ 偶校验原生无切 CNF（`2048` 条子句）与引入局部前缀异或辅助变量 `[设 X]` 后的扩域证书（`42` 条三元子句，精确压缩比 `2048 : 42`，`NUM`），展示极小 `TENSOR_2C2C` 位棋盘微内核如何在有限视界上确定性校验局部契约并执行保守 $\exists X$ 消隐（`MODEL`）。
+:::
 2. **场景 2——可形式化验证的离散逻辑门神经网络（`MODEL` + `文献结果`）与原型 1（`Bitboard LogicNet`，`手工推导` / `NUM`）**：
    标准浮点神经网络（`FP16` / `BF16` 矩阵乘加配 `Softmax`）在安全关键场景存在两项固有短板：浮点加法不满足结合律导致跨芯片、跨批次推理难以逐比特一致；连续稠密权重构成黑盒，难以对全输入域给出穷举式安全证明。以**离散逻辑门网络**取代浮点稠密层——训练期通过连续松弛在 $16$ 种二元布尔门（单轴十六进制算子，[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)）上学习路由，部署期硬化为纯粹无进位 `u64` 位指令流——可同时收获跨平台逐比特确定性与全输入域穷举审计能力。
 
@@ -57,6 +61,10 @@
    - **精确激活集合（`popcount = 8`）**：$\mathrm{pred}_{64}$ 仅在 $\{21, 22, 25, 26, 37, 38, 41, 42\}$ 这 $8$ 个纯三轴跃迁索引上置 `1`——恰好是三根四进制轴均取 $\{1_4, 2_4\}$ 的全部 $8$ 态（涵盖鲜活当下 `42 = 222₄` 与其对径核 `21 = 111₄`）；
    - **经典静态核零误报**：经典静态对角核 $\Delta = \{0, 3, 12, 15, 48, 51, 60, 63\}$ 的位掩码为 $M_{\mathrm{static}} = \mathtt{0x9009000000009009}$，严格满足 $\mathrm{pred}_{64} \mathbin{\&} M_{\mathrm{static}} = \mathtt{0x0000000000000000}$（`0` 误触发）；
    - **`64 / 64` 全域规格等价**：对全部 $w \in \{0, \dots, 63\}$，$\mathrm{pred}_{64}$ 的第 $w$ 位与标量安全规约 $((w \oplus (w \gg 1)) \mathbin{\&} 21) = 21$（其中 $21 = \mathtt{010101}_2$）逐位恒等，在全输入宇宙上实现穷举安全认证，而非依赖抽样测试集。
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="bitboard-logicnet-64-safety-audit" height="500"}
+可形式化验证的 64 样本并行位板逻辑网（`OMEGA//OQRC-APP` · `bitboard-logicnet-64-safety-audit`）：在六枚特征位板 $f_0 \dots f_5$ 上以三次异或与两次合取一步输出 $\mathrm{pred}_{64} = \mathtt{0x0000066006600000}$（`popcount = 8`，激活 `{21, 22, 25, 26, 37, 38, 41, 42}`），对经典静态核 $M_{\mathrm{static}} = \mathtt{0x9009000000009009}$ 实现 `0` 误报并通过 `64 / 64` 全域规格等价审计（`NUM`）。
+:::
 
 ---
 
@@ -98,6 +106,10 @@
    - **共享素数 $p_2 = 5$ 的因果顺序险象**：在 $\mathbf{s}_0$ 上（$s_{0,2} = 1 < 2$），单独执行 $\mathrm{tx}_3$ 因资源不足成为空操作（$\operatorname{exec}(\mathrm{tx}_3, \mathbf{s}_0) = [3, 2, 1, 2, 0, 1]$），故 $\mathrm{tx}_3 \to \mathrm{tx}_1$ 终态为 $\mathbf{[2, 2, 2, 2, 0, 1]}$；反序 $\mathrm{tx}_1 \to \mathrm{tx}_3$ 先将 $p_2$ 补足至 $2$ 再触发 $\mathrm{tx}_3$，终态变为 $\mathbf{[2, 2, 0, 3, 0, 1]} \neq [2, 2, 2, 2, 0, 1]$；
    - **第 2 波串行派发（$\mathrm{Wave}_1 \to \mathrm{tx}_3$）**：第 1 波完成后执行 $\mathrm{tx}_3$，确定性提交为 $\mathbf{[2, 1, 0, 3, 1, 1]}$。
 
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="mqr-prime-mask-lockfree-waves" height="500"}
+素数支集掩码无锁波次调度器（`OMEGA//OQRC-APP` · `mqr-prime-mask-lockfree-waves`）：在六素数池 $\mathbf{s}_0 = [3, 2, 1, 2, 0, 1]$ 上静态核对掩码交集——$\mathtt{0x05} \mathbin{\&} \mathtt{0x12} = 0$ 使 $\mathrm{tx}_1 = 5/2$ 与 $\mathrm{tx}_2 = 11/3$ 在第 1 波可交换并提交为 `[2, 1, 2, 2, 1, 1]`，而 $\mathtt{0x05} \mathbin{\&} \mathtt{0x0C} = \mathtt{0x04} \neq 0$ 检出共享素数 $p_2 = 5$ 的顺序分叉（`[2,2,0,3,0,1]` 对比 `[2,2,2,2,0,1]`）并将 $\mathrm{tx}_3 = 7/25$ 隔入第 2 波确定性提交为 `[2, 1, 0, 3, 1, 1]`（`NUM` / `MODEL`）。
+:::
+
 2. **场景 4——零漂移有理射流几何与无指针 `u64` 八叉树宽相裁剪（`MODEL`）与原型 3（`Jet3Q` + 八叉树裁剪，`手工推导` / `NUM`）**：
    IEEE-754 浮点有限差分 $(f(t+h)-f(t))/h$ 在 $h \to 0$ 时遭遇灾难性相消、在 $h$ 偏大时引入截断偏差，而指针型八叉树遍历在碰撞宽相检测中频繁触发缓存未命中。将 $\mathbb{Q}[\eta]/(\eta^3)$ 精确有理 2-射流（$a_0 \neq 0$ 时逆元为 $(a_0 + a_1\eta + a_2\eta^2)^{-1} = \bigl(\frac{1}{a_0},\, -\frac{a_1}{a_0^2},\, \frac{a_1^2 - a_0 a_2}{a_0^3}\bigr)$）与 $64$ 体素 `u64` 宏观卦限位板合二为一，可同时消除浮点漂移与指针跳转。
 
@@ -116,6 +128,10 @@
    - **无指针 `u64` 八叉树宽相裁剪**：将 $4\times 4\times 4$ 体素占据字 `u64` 划分为八个 $8$ 位宏观卦限（$8 \times 8 = 64$ 体素），并把任意占据字 $W$ 压为 $8$ 位宏观摘要字节 $S_8(W)$（第 $m \in \{0,\dots,7\}$ 位为 `1` 当且仅当 $W$ 的第 $m$ 字节非零）。对障碍物场 $O_{64} = \mathtt{0x00FFFFFFFFFFFFFF}$（第 $0\dots 6$ 卦限全占、第 $7$ 卦限全空），有 $S_8(O_{64}) = \mathtt{0x7F}$：
      - 安全轨迹 $P_{\mathrm{safe}} = \mathtt{0x1800000000000000}$ 摘要为 $S_8(P_{\mathrm{safe}}) = \mathtt{0x80}$；宏观判据 $\mathtt{0x7F} \mathbin{\&} \mathtt{0x80} = \mathtt{0x00}$ 当场跳过全部 $64$ 次细粒度检测；
      - 碰撞轨迹 $P_{\mathrm{coll}} = \mathtt{0x0000000000000400}$ 摘要为 $S_8(P_{\mathrm{coll}}) = \mathtt{0x02}$；宏观判据 $\mathtt{0x7F} \mathbin{\&} \mathtt{0x02} = \mathtt{0x02} \neq 0$ 触发窄相核验，精确锁定交集 $O_{64} \mathbin{\&} P_{\mathrm{coll}} = \mathtt{0x0000000000000400}$，即第 **`10`** 号体素碰撞。
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="jet3-cayley-curvature-octree-broadphase" height="500"}
+零漂移 `Jet3Q` 凯莱曲率与无指针 `u64` 八叉树宽相裁剪（`OMEGA//OQRC-APP` · `jet3-cayley-curvature-octree-broadphase`）：在 $\mathbb{Q}[\eta]/(\eta^3)$ 中零步长调参算出 $t = 1$ 处凯莱弧精确射流 $z_{\mathrm{arc}} = (1, 0, -\frac{1}{2})$ 与 $(z, z', z'', \kappa) = (1, 0, -1, -1)$，并同步演示障碍物摘要 `0x7F` 对安全轨迹 `0x80` 的单字跳过（`0x7F & 0x80 = 0`）及对碰撞轨迹 `0x02` 精确命中第 `10` 号体素（`NUM`）。
+:::
 
 ---
 
@@ -149,6 +165,10 @@
    | **精确低阶有理几何与八叉树宽相裁剪** | **`OQR-64`（`Jet3Q` + `u64` 八叉树）** | $\mathbb{Q}[\eta]/(\eta^3)$ 零浮点相消漂移配合单字宏观卦限裁剪（原型 3） |
    | **光滑数符号代数与 SI 物理量纲校验** | **`OQR-64`（`PRIME_ZECK64`）** | 自定界指数流避开光滑数标量溢出（$2^{88}3^{54}5^{33}$ 仅 `30 bits`）并保持量纲正交 |
    | **稠密连续 PDE、GEMM、FFT、大素数密码、动态指针图** | **常规标量 / 浮点 / 向量 ALU** | 高动态范围连续实数、稠密张量乘加、任意大素数与动态指针跳转超出固定宽无进位视图优势区 |
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="primezeck64-si-dimension-hybrid-dispatch" height="500"}
+`PrimeZeck64` 光滑数、带符号 ZigZag SI 物理量纲编码与混合双轨派发（`OMEGA//OQRC-APP` · `primezeck64-si-dimension-hybrid-dispatch`）：逐位检验超标量光滑数 $2^{88}\cdot 3^{54}\cdot 5^{33}$ 的精确 `30 bits` 规范位流与力学量纲 $\mathrm{N} = \mathrm{kg}\cdot\mathrm{m}\cdot\mathrm{s}^{-2}$ 的 `20 bits`（全 7 轴显式）／`12 bits`（省尾零）位流，并在 `MODEL` 透镜下对照 `OQR-64` 协处理轨与常规标量／浮点 ALU 的适用边界。
+:::
 
 ---
 
@@ -209,3 +229,9 @@ $$
 **将 $\mathbf{OQRC}$ 与 `OQR-64` 落回商用 64 位处理器，得出的是一种务实而非替代性的混合协处理范式：连续稠密计算继续交由传统标量／浮点／SIMD ALU，而有限视界证明检查（`Posit[X]`）、逐比特确定且全域可审计的逻辑门 AI（`0x0000066006600000` 上 `64/64`）、独占独立存储槽位条件下的无锁素数掩码波次调度（`0x05 & 0x12 = 0` 对比 `0x05 & 0x0C = 0x04`）、零漂移 $\mathbb{Q}[\eta]/(\eta^3)$ 曲率射流（`(1, 0, -1, -1)`）配 `u64` 八叉树宽相裁剪，以及自定界 `PrimeZeck64` 光滑数（`30 bits`）与带符号 ZigZag SI 物理量纲流（`20` / `12 bits`），全部直接映射到现行 `u64` 寄存器的保结构视图上执行。**
 
 随着正式计算理论（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)）及其三大实证工程原型（§38.41）全部落定，本章现将接力棒正式递向全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)，并在 [§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md) 完成与 $\mathbf{OQRC}$ 逐层对偶的正交克莱因自相似时空几何 $\mathbf{OKSG}$）。
+
+[]{#oqrc-app-full-lab}
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" height="620"}
+完整实验室（`OMEGA//OQRC-APP`）：串联五大 `OQR-64` 工程原型实验卡——`posit-x-circuit-microkernel`（$n = 12$ 偶校验 `2048 : 42` 扩域证书与位棋盘微内核）、`bitboard-logicnet-64-safety-audit`（`0x0000066006600000` 上 64 样本并行逻辑网与 `64/64` 零误报安全审计）、`mqr-prime-mask-lockfree-waves`（六素数资源池 `0x05 & 0x12 = 0` 第 1 波并行对比 `0x05 & 0x0C = 0x04` 因果屏障）、`jet3-cayley-curvature-octree-broadphase`（$\mathbb{Q}[\eta]/(\eta^3)$ 精确凯莱曲率 `(1, 0, -1, -1)` 配 `u64` 八叉树单字宽相裁剪命中第 `10` 位）与 `primezeck64-si-dimension-hybrid-dispatch`（光滑数 `30 bits`、ZigZag SI 牛顿量纲 `20 / 12 bits` 及混合双轨分工）；支持输入样本 $w$ 逐点检视、`NUM`／`MODEL` 双透镜切换及真实硅片基准 `OPEN` 边界抽屉（[@prob-ch38-oqrc-silicon-benchmarks-and-compiler-synthesis]）。
+:::

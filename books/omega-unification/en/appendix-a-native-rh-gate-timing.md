@@ -464,7 +464,25 @@ Double the band starts $b_j=2^j\log H$ up to the first terminal height $b_N\ge Y
 For $w\ge s$, the derivative of $\log F_s(e^w)=w-s\log w$ lies in $[0,1]$. In a cell of width $d_j\le1$, the error is at most $(e^{d_j}-1)F_s(u)\le2d_jF_s(u)$. The first moment above $e^{b_j}$ bounds the band's cost by $O_s(d_jb_j^{2-s})$. There are at most $2b_j/d_j$ cells, since $b_j\ge1$. Both $b_j/d_j=(Y^r/\theta)b_j^p$ and $d_jb_j^{2-s}=(\theta/Y^r)b_j^p$ use $p=(3-s)/2>0$. The finite sum of $b_j^p$ is $O_s(Y^p)$, giving both bounds.
 :::
 
-At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, put $L=\log(1/\epsilon)$. If the budget $n$ satisfies $n/L^{(s-1)/(s-2)}\to\infty$, take $\theta=1$ and $Y=n/(2K_s)$. Eventually $Y\ge\log H$ and $K_sY+1\le n$. The error divided by $L^{1-s}$ is bounded by $2K_s(Y/L^{(s-1)/(s-2)})^{2-s}$, which tends to zero. Together with the farther-tail lower bound, this gives a necessary and sufficient budget condition for the stated absolute readout precision when $2<s<3$. The endpoint $s=3$, joint survival error, and the constrained signed-profile optimum require further estimates.
+At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, put $L=\log(1/\epsilon)$. If the budget $n$ satisfies $n/L^{(s-1)/(s-2)}\to\infty$, take $\theta=1$ and $Y=n/(2K_s)$. Eventually $Y\ge\log H$ and $K_sY+1\le n$. The error divided by $L^{1-s}$ is bounded by $2K_s(Y/L^{(s-1)/(s-2)})^{2-s}$, which tends to zero. Together with the farther-tail lower bound, this gives a necessary and sufficient budget condition for the stated absolute readout precision when $2<s<3$. The next subsection treats the endpoint $s=3$. Joint survival error and the constrained signed-profile optimum require further estimates.
+
+#### The critical exponent $s=3$
+
+::: {.theorem #thm-ou-rh-strict-tail-critical-sites title="An upper bound at the critical exponent" lean="D5/S3/Weil/ZetaTail/TailCriticalSites.referenceLaw_tail_critical_sites_upper"}
+Let $S$ have full $P_0$ measure. For all sufficiently large $H$ and every $Y\ge\log H$, put $J=\lceil\log_2(Y/\log H)\rceil$. There is a measurable map into at most $C Y(1+J)^2+1$ sites in $S\cap(H,\infty)$ with
+$$
+\int_{u>H}|F_3(u)-F_3(Q(u))|\,dP_0(u)\le C/Y.
+$$
+The constant $C$ is uniform in $S,H,Y$. The threshold for $H$ can depend on $S$.
+:::
+
+As in the subcritical case, intersect $S$ with the original ordinate set to require every site to be an original ordinate. The intersection still has full $P_0$ measure.
+
+::: proof
+As in the subcritical construction, use logarithmic bands with starts $b_j=2^j\log H$. The $J$ bands end at the first $b_J\ge Y$. For $0\le j<J$ take cell widths bounded by $d_j=b_j/[Y(1+J)]\le1$. Rounding the cell count up costs at most $2Y(1+J)$ sites per band. The strict first moment above $\exp(b_j)$ is $O(b_j^{-1})$, so the bound $2d_j F_3(u)$ within a cell gives error $O(1/[Y(1+J)])$ per band. Select representatives in the allowed set, use left-open and right-closed cells, and use one tail anchor above $\exp(b_J)$. Its error is $O(b_J^{-1})\le O(Y^{-1})$. When $J=0$, this anchor covers the entire strict tail.
+:::
+
+At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, let $L=\log(1/\epsilon)$ and $q=n/[L^2(\log L)^2]$. If $q\to\infty$, choose $Y=L^2\min(L,\sqrt q)$. Since $Y\le L^3$, the band count is $O(\log L)$. The required site count divided by $n$ is $O(q^{-1/2})+1/n$, and the distortion divided by $L^{-2}$ tends to zero since $\min(L,\sqrt q)\to\infty$. The farther-tail lower bound still forces $n/L^2\to\infty$. The necessity of the logarithmic factor and the joint survival bound remain open.
 
 ### Coordinate curvature from one timestamp per run
 
