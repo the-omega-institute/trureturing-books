@@ -124,6 +124,8 @@ $$
 1. **汇合支柱三：六因子有序完备二元括号树与十步非负闭合路径数 $C_5 = \mathbf{42}$（`手工推导` / `NUM` + `MODEL`）**：
    在单帧 `Klein64` 的 $6$ 个顺序算子槽位 $(A_1, A_2, A_3, A_4, A_5, A_6)$ 上，施加 $n = 5$ 次有序二元配对运算的完备二元括号树总数（按有序二元树结构逐棵区分全部 $42$ 种括号形态）——组合上双射等价于从原点 $0$ 出发执行 $5$ 步向未来敞开（$+1$）与 $5$ 步向过去收束（$-1$）、中途部分和恒不跌破零底线（$\sum_{j=1}^m s_j \ge 0$）并于第 $10$ 步精确回到“现在”零位（$\sum_{j=1}^{10} s_j = 0$，类比 [@thm-ch38-now-42-omega-axiom-free-anchors] 第 3 款 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 回路归零）的闭合格路数——由递推 $C_0 = 1,\; C_n = \sum_{k=0}^{n-1} C_k C_{n-1-k}$（前六项 `1, 1, 2, 5, 14, 42`）精确给出 $C_5 = \frac{1}{5+1}\binom{10}{5} = \frac{252}{6} = \mathbf{42}$（拆分为 $14 + 5 + 4 + 5 + 14 = 42$）。
 
+固定版本的 Mathlib 将二叉树内部节点数与 Dyck 路径的步对数对应起来。六个有序叶子对应五个内部节点，由中心二项式公式可得两个有限集的基数均为 $C_5=42$。 [二叉树与 Dyck 路径的双射](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/DyckWord.lean#L538) · [卡特兰数公式](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Catalan/Basic.lean#L102)
+
 ::: {.viz src="past-goal-intersection-now-42-sandbox" preset="catalan-c5-dyck-parenthesization-tree-42" height="500"}
 六因子有序完备二元括号树与十步非负闭合路径 $C_5 = 42$（§38.25.3 `MODEL` 表征）：按根部分裂位 $14 + 5 + 4 + 5 + 14 = 42$ 排列全部 $C_5 = \frac{1}{6}\binom{10}{5} = 42$ 棵有序完备二元树，并与 $5$ 步上行、$5$ 步下行且部分和恒非负归零的 $10$ 步戴克回路一一同步对读。
 :::
