@@ -193,6 +193,63 @@ async function probeReadoutChecks(page, label, degrees, u, phase) {
   equal(label + ' strip shows the current coordinate', await page.locator('#plotMeta').textContent(), readout);
 }
 
+async function monodromyChecks(page, label) {
+  const progress = page.locator('#now');
+  await choose(page, label, 'scene', 'monodromy');
+  await choose(page, label, 'u0', 3);
+  await progress.fill('0.4995');
+  await settle(page);
+  await probeReadoutChecks(page, label + ' just before 360°', 359, 3, '1');
+  await progress.fill('0.5');
+  await settle(page);
+  equal(label + ' the odd probe flips at 360 degrees',
+    fields((await state(page)).probe, ['deg', 'vertex']), [360, [1, 0]]);
+  await probeReadoutChecks(page, label + ' at 360°', 360, 1, '−1');
+  await progress.fill('0.5005');
+  await settle(page);
+  await probeReadoutChecks(page, label + ' just after 360°', 360, 1, '−1');
+  await progress.fill('0.9995');
+  await settle(page);
+  await probeReadoutChecks(page, label + ' just before 720°', 719, 1, '−1');
+  await progress.press('End');
+  await settle(page);
+  equal(label + ' the odd probe returns at 720 degrees',
+    fields((await state(page)).probe, ['deg', 'vertex']), [720, [3, 0]]);
+  await probeReadoutChecks(page, label + ' at 720°', 720, 3, '1');
+
+  await choose(page, label, 'u0', 0);
+  const view = () => page.evaluate(() => {
+    const { scene, u0, camera, playing } = window.__VIZ_API__.state;
+    return { scene, u0, camera, playing, scrollX, scrollY };
+  });
+  for (const [start, checkpoints] of [
+    [0.25, [0.30]],
+    [0.75, [0.80]],
+    [0.47, [0.49, 0.50, 0.52, 0.58, 0.64, 0.70, 0.76]],
+  ]) {
+    await progress.fill(String(start));
+    await settle(page);
+    await page.locator('#stageHandle').scrollIntoViewIfNeeded();
+    const { handle, targets } = await page.evaluate((values) => {
+      const lab = window.__VIZ_API__;
+      return { handle: lab.handleBox(), targets: values.map((lambda) => lab.anchorPoint(lambda)) };
+    }, checkpoints);
+    const before = await view();
+    await page.mouse.move(handle.x, handle.y);
+    await page.mouse.down();
+    for (const [i, target] of targets.entries()) {
+      await page.mouse.move(target.x, target.y);
+      const lambda = (await state(page)).lambda;
+      check(`${label} fixed probe dragged from λ=${start} reaches λ≈${checkpoints[i]}`,
+        Math.abs(lambda - checkpoints[i]) < 0.01, String(lambda));
+    }
+    await page.mouse.up();
+    await settle(page);
+    equal(`${label} fixed probe drag from λ=${start} keeps the camera and scroll position fixed and playback paused`,
+      await view(), { ...before, playing: false });
+  }
+}
+
 async function labChecks(page, lang) {
   const label = lang + ' standalone';
   equal(label + ' opens the trilogy at rest',
@@ -252,20 +309,7 @@ async function labChecks(page, lang) {
       await page.locator('#roKey').textContent()], [[[0, 0, 0, 0], 0, true], '2']);
   await handleChecks(page, label);
 
-  await choose(page, label, 'scene', 'monodromy');
-  await page.locator('#now').fill('0.5');
-  await choose(page, label, 'u0', 3);
-  equal(label + ' the odd probe flips at 360 degrees',
-    fields((await state(page)).probe, ['deg', 'vertex']), [360, [1, 0]]);
-  await probeReadoutChecks(page, label + ' at 360°', 360, 1, '−1');
-  await page.locator('#now').fill('0.9995');
-  await settle(page);
-  await probeReadoutChecks(page, label + ' just before 720°', 720, 1, '−1');
-  await page.locator('#now').press('End');
-  await settle(page);
-  equal(label + ' the odd probe returns at 720 degrees',
-    fields((await state(page)).probe, ['deg', 'vertex']), [720, [3, 0]]);
-  await probeReadoutChecks(page, label + ' at 720°', 720, 3, '1');
+  await monodromyChecks(page, label);
   await choose(page, label, 'scene', 'vierbein');
   await choose(page, label, 'focus', 'clifford');
   equal(label + ' Clifford inspector displays eight even and eight odd basis elements',

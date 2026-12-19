@@ -472,7 +472,7 @@
   }
   function probeNow(lam) {
     const u0 = Number(S.u0), s8 = 8 * clamp(lam, 0, 1), lap = s8 < 4 ? 0 : 1, vc = s8 - 4 * lap, u = lap ? MATH.M4(u0) : u0;
-    return { u0, u, lap, vc, deg: Math.round(720 * clamp(lam, 0, 1)), vertex: lam >= 1 ? [u0, 0] : [u, Math.min(3, Math.floor(vc + 1e-9))] };
+    return { u0, u, lap, vc, deg: Math.floor(720 * clamp(lam, 0, 1)), vertex: lam >= 1 ? [u0, 0] : [u, Math.min(3, Math.floor(vc + 1e-9))] };
   }
   function model() {
     return {
@@ -900,8 +900,27 @@
   }
   function pointerXY(ev) { const b = stageEl.getBoundingClientRect(); return [ev.clientX - b.left - stageEl.clientLeft, ev.clientY - b.top - stageEl.clientTop]; }
   function valueAtPoint(x, y) {
-    let best = S.lam, bd = Infinity;
-    for (let k = 0; k <= 200; k++) { const a = anchorAt(k / 200); if (!a) continue; const q = sc.p(a), dd = Math.hypot(q[0] - x, q[1] - y); if (dd < bd - 1e-9) { bd = dd; best = k / 200; } }
+    const current = S.lam, steps = 200;
+    const distances = Array.from({ length: steps + 1 }, (_, k) => {
+      const anchor = anchorAt(k / steps);
+      if (!anchor) return Infinity;
+      const [qx, qy] = sc.p(anchor);
+      return Math.hypot(qx - x, qy - y);
+    });
+    const nearest = Math.min(...distances);
+    if (!Number.isFinite(nearest)) return current;
+
+    // Coincident projections can differ by floating-point noise.
+    let best = current, bestDelta = Infinity;
+    for (let k = 0; k <= steps; k++) {
+      if (distances[k] > nearest + 1e-9) continue;
+      const lambda = k / steps;
+      const delta = Math.abs(lambda - current);
+      if (delta < bestDelta) {
+        best = lambda;
+        bestDelta = delta;
+      }
+    }
     return best;
   }
   const endDrag = (ev) => {
