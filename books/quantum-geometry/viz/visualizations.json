@@ -16606,6 +16606,138 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "bare-binary-3d-orthogonality-wiring-sandbox",
+      "code": "OMEGA//BARE-2CUBED",
+      "title": "裸二元正交布线",
+      "title_en": "Binary orthogonality and wiring",
+      "summary": "比较跨轴进位与局部翻转，再用三维立方体探索布尔叉积、拆线和迹投影。",
+      "summary_en": "Compare integer carry with a local bit flip, then explore Boolean cross products, regrouped wires, and trace projection in 3D.",
+      "path": "bare-binary-3d-orthogonality-wiring-sandbox/",
+      "thumbnail": "bare-binary-3d-orthogonality-wiring-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.38",
+      "presets": [
+        "carry-crosstalk",
+        "boolean-cross-product",
+        "tier2-unzip",
+        "tier3-projection",
+        "dimension-three"
+      ],
+      "preset_titles": {
+        "carry-crosstalk": {
+          "zh": "跨轴进位",
+          "en": "Carry crosses axes"
+        },
+        "boolean-cross-product": {
+          "zh": "纯布尔叉积",
+          "en": "Boolean cross product"
+        },
+        "tier2-unzip": {
+          "zh": "二阶拆线与对角线",
+          "en": "Tier 2 wiring and diagonal"
+        },
+        "tier3-projection": {
+          "zh": "三阶拆线与右投影",
+          "en": "Tier 3 wiring and projection"
+        },
+        "dimension-three": {
+          "zh": "轴与平面的配对",
+          "en": "Axes and coordinate planes"
+        }
+      },
+      "tags": [
+        "二元立方体",
+        "布尔叉积",
+        "指数分配律",
+        "有限域迹"
+      ],
+      "tags_en": [
+        "Binary cube",
+        "Boolean cross product",
+        "Exponent distributivity",
+        "Finite field trace"
+      ],
+      "theory": [
+        {
+          "label": "§38.38 · 裸二元三维正交性与指数分配律",
+          "label_en": "§38.38 · Bare binary 3D orthogonality and exponent distributivity",
+          "href": "../zh/ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.html",
+          "href_en": "../en/ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_matrix_algebra_has_no_character"
+        },
+        {
+          "gid": "D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
