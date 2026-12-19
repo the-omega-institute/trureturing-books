@@ -218,18 +218,29 @@ async function monodromyChecks(page, label) {
   await probeReadoutChecks(page, label + ' at 720°', 720, 3, '1');
 
   await choose(page, label, 'u0', 0);
+  const stageHandle = page.locator('#stageHandle');
+  await progress.fill('0.2505');
+  await settle(page);
+  await stageHandle.scrollIntoViewIfNeeded();
+  const pickup = await page.evaluate(() => window.__VIZ_API__.handleBox());
+  await page.mouse.move(pickup.x, pickup.y);
+  await page.mouse.down();
+  await page.mouse.move(pickup.x, pickup.y);
+  await page.mouse.up();
+  equal(label + ' stationary pickup preserves off-grid progress', (await state(page)).lambda, 0.2505);
+
   const view = () => page.evaluate(() => {
     const { scene, u0, camera, playing } = window.__VIZ_API__.state;
     return { scene, u0, camera, playing, scrollX, scrollY };
   });
-  for (const [start, checkpoints] of [
+  for (const [start, checkpoints, returnAt] of [
     [0.25, [0.30]],
     [0.75, [0.80]],
-    [0.47, [0.49, 0.50, 0.52, 0.58, 0.64, 0.70, 0.76]],
+    [0.47, [0.49, 0.50, 0.52, 0.58, 0.64, 0.70, 0.76, 0.82, 0.88, 0.94, 0.965], 0.97],
   ]) {
     await progress.fill(String(start));
     await settle(page);
-    await page.locator('#stageHandle').scrollIntoViewIfNeeded();
+    await stageHandle.scrollIntoViewIfNeeded();
     const { handle, targets } = await page.evaluate((values) => {
       const lab = window.__VIZ_API__;
       return { handle: lab.handleBox(), targets: values.map((lambda) => lab.anchorPoint(lambda)) };
@@ -243,8 +254,16 @@ async function monodromyChecks(page, label) {
       check(`${label} fixed probe dragged from λ=${start} reaches λ≈${checkpoints[i]}`,
         Math.abs(lambda - checkpoints[i]) < 0.01, String(lambda));
     }
+    if (returnAt !== undefined) {
+      await page.mouse.move(handle.x, handle.y);
+      equal(`${label} fixed probe returns to the pickup pixel one lap later`, (await state(page)).lambda, returnAt);
+    }
     await page.mouse.up();
     await settle(page);
+    if (returnAt !== undefined) {
+      equal(`${label} releasing at the pickup pixel keeps second-lap progress`, (await state(page)).lambda, returnAt);
+      await probeReadoutChecks(page, label + ' after the fixed probe circuit', 698, 0, '1');
+    }
     equal(`${label} fixed probe drag from λ=${start} keeps the camera and scroll position fixed and playback paused`,
       await view(), { ...before, playing: false });
   }

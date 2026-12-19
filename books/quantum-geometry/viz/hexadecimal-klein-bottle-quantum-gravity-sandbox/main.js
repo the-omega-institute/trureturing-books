@@ -933,7 +933,7 @@
     ev.preventDefault(); ev.stopPropagation();
     leave();
     const [px, py] = pointerXY(ev), a = anchorAt(S.lam), qa = a ? sc.p(a) : [px, py];
-    dragging = { pointer: ev.pointerId, startX: px, startY: py, startLam: S.lam, offsetX: qa[0] - px, offsetY: qa[1] - py };
+    dragging = { pointer: ev.pointerId, startX: px, startY: py, moved: false, offsetX: qa[0] - px, offsetY: qa[1] - py };
     handle.classList.add('dragging');
     try { handle.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic events carry no capture */ }
   });
@@ -941,8 +941,12 @@
     if (!dragging || ev.pointerId !== dragging.pointer) return;
     ev.preventDefault();
     const [px, py] = pointerXY(ev);
-    if (Math.hypot(px - dragging.startX, py - dragging.startY) < 0.5) clock.set(dragging.startLam);
-    else clock.set(Math.round(valueAtPoint(px + dragging.offsetX, py + dragging.offsetY) * 200) / 200);
+    // Suppress pickup jitter only until movement starts. A later lap can cross the pickup point.
+    if (!dragging.moved) {
+      if (Math.hypot(px - dragging.startX, py - dragging.startY) < 0.5) return;
+      dragging.moved = true;
+    }
+    clock.set(Math.round(valueAtPoint(px + dragging.offsetX, py + dragging.offsetY) * 200) / 200);
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) handle.addEventListener(type, endDrag);
   handle.addEventListener('keydown', (ev) => {
