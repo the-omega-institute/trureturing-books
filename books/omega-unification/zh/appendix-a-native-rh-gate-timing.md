@@ -292,16 +292,20 @@ $$
 先把两个窗口分别归一化为概率律。设 $P,Q$ 是这两个概率律，$\pi$ 是它们的一个耦合，在 $P$ 下几乎处处可测的源剖面 $h$ 在 $P$ 下几乎处处满足 $|h|\le\Delta$。沿同一个耦合迁移密度分别为 $h_+$ 与 $h_-$ 的测度，取其目标密度 $p',n'$。两者在 $Q$ 下几乎处处属于 $[0,\Delta]$，并各自保留源质量。差 $k=p'-n'$ 的绝对值至多为 $\Delta$，带符号均值与 $h$ 相等。由 $k_+\le p'$ 与 $k_-\le n'$，$k$ 的正部和负部质量分别不超过 $h$ 的对应质量。 [任意均值的带符号迁移](lean:D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport.exists_paired_signed_transport)
 
 对源侧和目标侧各自可积的测试函数 $f,g$，目标积分 $\int kg\,dQ$ 等于 $\int h(x)g(y)\,d\pi(x,y)$。将它从源积分中减去得到
+
 $$
 \left|\int hf\,dP-\int kg\,dQ\right|
 \le \int |h(x)|\,|f(x)-g(y)|\,d\pi(x,y).
 $$
+
 同一个 $k$ 适用于所有测试对。在紧窗口上，若两侧使用同一个 $[0,A]$ 上的 $L$-Lipschitz 函数，上文的共同秩耦合给出误差界 $LA\varepsilon\int |h|\,dP$。两端点有原子以及 $\Delta=0$ 时也适用。对于二次存活测试，可对所有 $y\ge0$ 统一取 $L=B^2A$。
 
 设 $\lambda,\rho>0$ 分别是两个窗口的原始质量。由迁移保留的均值 $d=\int h\,dP=\int k\,dQ$，恢复未归一化后的带符号积分分别为 $\lambda d$ 与 $\rho d$。原测度下两侧的测试差异至多为
+
 $$
 \lambda LA\varepsilon\int|h|\,dP+|\lambda-\rho|\left|\int kf\,dQ\right|.
 $$
+
 使用扩展判据时，须代入目标正部质量 $\rho\int k_+\,dQ$、负部质量 $\rho\int k_-\,dQ$ 和目标补集质量。该补集的带权贡献与恢复式中 $L^{1-s}$ 项的系数仍待求出。
 
 ### 每次用一个时间戳估计坐标曲率
