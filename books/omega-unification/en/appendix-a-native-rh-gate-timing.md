@@ -552,6 +552,26 @@ The interval $(H,2H]$ has mass bounded below by a positive multiple of $(\log H)
 
 A relative sector-time error of $o(e^{-L}/L)$ therefore requires $n/[e^{(1-3\kappa)L}L^2]\to\infty$. The same bound applies to assignments that also meet the absolute readout error requirement. The optimum with a prescribed external residual has its own lower-bound question.
 
+#### A joint site budget below the critical cutoff
+
+Below the critical cutoff, the sector-time error determines the required budget. On a bounded height interval, a common refinement of the logarithmic and reciprocal-square grids controls both costs on the same assignment.
+
+::: {.theorem #thm-ou-rh-strict-tail-subcritical-joint title="The joint error budget below the critical cutoff" lean="D5/S3/Weil/ZetaTail/TailSubcriticalJointSites.referenceLaw_tail_subcritical_sites_joint_iff"}
+Fix $1/4<\kappa<1/3$ and $a,B>0$. Set $H=e^{\kappa L}$ and let the allowed site set $S$ have full $P_0$ measure. For every $\delta>0$ and all sufficiently large $L$, there is a measurable assignment to at most $n(L)$ sites in $S\cap(H,\infty)$ whose absolute readout distortion is at most $\delta/L^2$ and whose integrated relative sector-time error is at most $\delta e^{-L}/L$ if and only if
+
+$$
+\frac{n(L)}{e^{(1-3\kappa)L}L^2}\longrightarrow\infty .
+$$
+
+The relative sector-time integrand is $|w(u)-w(Q(u))|/\max(w(u),w(Q(u)))$. Both integrals use the unnormalized strict tail of $P_0$. The allowed set $S$ can be the original ordinates.
+:::
+
+::: proof
+Necessity follows from the sector-time lower bound. For sufficiency split the strict tail at $R=e^{L/3}$. On $(H,R]$, use a logarithmic grid of width $L^{-2}$ for the readout and a uniform grid in $H^2/u^2$ for sector time. Both labels can be ordered monotonically by height, so the number of occupied intersections is bounded by the sum of the cell counts up to a fixed additive constant. Choose an allowed point in each occupied intersection. The logarithmic grid costs $O(L^3)$ sites. A reciprocal-square grid with $m$ cells bounds the near sector-time error by a constant times $(\log H)/(mH^3)$. With $m=\lfloor n(L)/3\rfloor$, this is $o(e^{-L}/L)$. Relative readout variation within a cell is $O(L^{-2})$. Multiplying by the near first readout moment gives absolute distortion $O(L^{-3})$. On $(R,\infty)$ apply the critical cutoff theorem with the same budget of $m$ sites. That budget eventually also covers the near logarithmic cells, so the combined assignment meets the total budget. The full proof is checked by the Lean kernel.
+:::
+
+The budget controls both absolute coupling costs for $1/4<\kappa<1/3$ and $B>0$. The optimum with a prescribed external residual and the budget for $\kappa\le 1/4$ require separate estimates.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
