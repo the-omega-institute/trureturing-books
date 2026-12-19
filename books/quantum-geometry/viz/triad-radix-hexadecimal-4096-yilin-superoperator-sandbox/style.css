@@ -158,6 +158,7 @@ dl.ro .lines { font-family: var(--font-data); letter-spacing: 0.04em; }
 
 /* 桌面整页与宽于 1080px 的完整实验室嵌入：条带随标题长高，小图的画布至少留 132px */
 @media (min-width: 1081px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .center > .stage { min-height: max(425px, var(--hud-min-height, 0px)); }
   :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .strip { height: auto; }
   :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .strip canvas,
   :root[data-embed]:not([data-figure]) .lab .strip canvas { flex: 1 0 132px; min-height: 132px; }

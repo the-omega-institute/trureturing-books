@@ -24,6 +24,11 @@ async function matches(name, selector, pattern) {
   check(name, pattern.test(value), value);
 }
 
+async function shadedGeometry(name) {
+  const pixels = await solidPixels(page);
+  check(name + ' displays shaded 3D geometry', pixels?.share >= 0.08 && pixels.spread >= 0.04, JSON.stringify(pixels));
+}
+
 async function exactChecks(lang) {
   const { tower, cochain, field, channels, code, antipode, mixed, full } = await page.evaluate(() => {
     const lab = window.__VIZ_API__;
@@ -198,8 +203,7 @@ async function embeds(lang) {
     await matches(name + ' scopes the note to the opening frame', '#tour .tour-note', noteScope);
     equal(name + ' fits without scrolling',
       [await overflowX(page), await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)], [0, 0]);
-    const pixels = await solidPixels(page);
-    check(name + ' displays shaded 3D geometry', pixels?.share >= 0.04 && pixels.spread >= 0.04, JSON.stringify(pixels));
+    await shadedGeometry(name);
     if (lang === 'en') equal(name + ' has no untranslated visible text', await cjkLeftovers(page), []);
     if (card.scene === 'galois') {
       check(name + ' playing advances the cut from its opening frame', await playsAfter(page, () => click(transport)));
@@ -212,6 +216,24 @@ async function embeds(lang) {
   await matches(lang + ' playing the cited figure keeps the opening-frame scope', '#tour .tour-note', noteScope);
   await click(transport);
   check(lang + ' the cited figure pauses using its visible control', !(await state()).playing);
+}
+
+async function framing(lang) {
+  const views = [
+    { width: 1440, height: 900, mode: 'standalone' },
+    { width: 1440, height: 500, mode: 'standalone' },
+    { width: 390, height: 844, mode: 'standalone' },
+    { width: 334, height: 500, mode: 'embed' },
+  ];
+  for (const { width, height, mode } of views) {
+    await page.setViewportSize({ width, height });
+    for (const card of CARDS) {
+      const embed = mode === 'embed' ? '&embed=1' : '';
+      await T.goto(BOOK, ID, '?preset=' + card.id + '&lang=' + lang + embed);
+      await settle(page);
+      await shadedGeometry(`${lang} ${mode} ${width}×${height} ${card.id}`);
+    }
+  }
 }
 
 const external = new Set();
@@ -232,6 +254,7 @@ try {
     await exactChecks(lang);
     await controls(lang);
     await embeds(lang);
+    await framing(lang);
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await stageFirstChecks(T, BOOK, ID, { solid: true });

@@ -24,7 +24,7 @@
   const PI = Math.PI;
   const O3 = [0, 0, 0];
   const SCENES = ['tower', 'coch', 'galois', 'yilin', 'staudt'];
-  const VIEWS = { tower: [-0.5, 0.34], coch: [-0.62, 0.36], galois: [-0.6, 0.42], yilin: [-0.5, 0.66], staudt: [-0.16, 0.2] };
+  const VIEWS = { tower: [-0.5, 0.34], coch: [-0.62, 0.36], galois: [-0.28, 1.05], yilin: [-0.5, 0.66], staudt: [-0.16, 0.75] };
   const SUBS = '₀₁₂₃₄₅₆₇₈₉', SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const sub = (n) => String(n).split('').map((c) => (c >= '0' && c <= '9' ? SUBS[+c] : c)).join('');
   const sup = (n) => String(n).split('').map((c) => (c >= '0' && c <= '9' ? SUPS[+c] : c)).join('');
@@ -522,7 +522,7 @@
   }
 
   /* ---------- scene 2: the octahedral cochains on S² ---------- */
-  const CO = { R: 1, gauge: { x: 1.62, z0: -0.95, z1: 0.95 } };
+  const CO = { R: 1, axis: 1.38, gauge: { x: 1.62, z0: -0.95, z1: 0.95 } };
   const COCH_PH = (lam) => ({ axes: smooth(lam / 0.28), poles: smooth((lam - 0.3) / 0.28), arcs: smooth((lam - 0.62) / 0.33) });
   const slerpUnit = (a, b, t) => { const th = PI / 2, s = Math.sin(th); return v3.add(v3.scale(a, Math.sin((1 - t) * th) / s), v3.scale(b, Math.sin(t * th) / s)); };
   const arcPts = (j, r, upto) => { const [a, b] = EDGES[j], n = 24, out = []; for (let i = 0; i <= n; i++) { const t = upto * i / n; out.push(v3.scale(slerpUnit(POLE_V[a], POLE_V[b], t), r)); } return out; };
@@ -546,7 +546,7 @@
       });
     }
     if (ph.axes > 0.02) for (let a = 0; a < 3; a++) {
-      const v = [0, 0, 0]; v[a] = 1.38 * ph.axes;
+      const v = [0, 0, 0]; v[a] = CO.axis * ph.axes;
       sc.line([v3.scale(v, -1), v], { color: P.ink, width: 1.3, alpha: 0.75 });
       at(v, ['x', 'y', 'z'][a], 'raw c-ik small', 3, null, true);
     }
@@ -708,18 +708,48 @@
   }
 
   /* ---------- fitting and the frame ---------- */
+  // Bound the separate parts so empty corners of one large box do not set the scale.
   const FIT = {
-    tower: () => boxFit(-1.38, 1.24, -0.62, 0.62, -0.05, TW_LID.z + 0.49),
-    coch: () => boxFit(-1.38, CO.gauge.x + 0.1, -1.38, 1.38, -1.38, 1.38),
-    galois: () => boxFit(GA.gx - 0.1, 0.8, -0.84, 0.72, -0.05, GA.c[2] + GA.E / 2 + 0.08),
-    yilin: () => boxFit(-1.72, 0.9, -0.9, 0.9, 0, 0.6),
-    staudt: () => boxFit(-1.78, 1.72, -0.46, 0.46, -0.05, ST.zTop + 0.3)
+    tower: () => [
+      ...TW.flatMap(({ s, x, E, z }) => [
+        ...boxFit(s[0], s[1], -0.62, 0.62, -0.05, z),
+        ...boxFit(x - E / 2 - 0.05, x + E / 2 + 0.05, -E / 2 - 0.05, E / 2 + 0.05, z, z + E)
+      ]),
+      ...boxFit(TW[2].x - 0.57, TW[2].x + 0.57, -0.57, 0.57, TW_LID.z, TW_LID.z + 0.035),
+      ...boxFit(TW[2].x - 0.18, TW[2].x + 0.18, -0.18, 0.18, TW_LID.z + 0.09, TW_LID.z + 0.45)
+    ],
+    coch: () => [
+      ...POLE_V.map((p) => v3.scale(p, CO.axis)),
+      ...boxFit(CO.gauge.x - 0.06, CO.gauge.x + 0.06, 0, 0, CO.gauge.z0, CO.gauge.z1)
+    ],
+    galois: () => [
+      ...boxFit(-1.12, 0.8, -0.84, 0.72, -0.05, 0),
+      ...boxFit(-GA.E / 2, GA.E / 2, -GA.E / 2, GA.E / 2, GA.c[2] - GA.E / 2, GA.c[2] + GA.E / 2),
+      ...boxFit(GA.gx - 0.06, GA.gx + 0.06, -GA.E / 2, -GA.E / 2, gaugeZ(1), gaugeZ(0))
+    ],
+    yilin: () => [
+      ...boxFit(-1.72, 0.9, -0.9, 0.9, -0.05, 0),
+      ...boxFit(-0.86, 0.86, -0.86, 0.86, 0, Math.max(...Object.values(YI.H))),
+      ...boxFit(YI.nb.x - 0.26, YI.nb.x + 0.26, YI.nb.y - 0.26, YI.nb.y + 0.26, 0, 0.21),
+      yilinAnchor(0), yilinAnchor(1)
+    ],
+    staudt: () => [
+      ...boxFit(-1.78, 1.72, -0.46, 0.46, -0.05, 0),
+      ...boxFit(stX(11) - 0.12, stX(0) + 0.12, -0.12, 0.12, 0, ST.zTop + 0.24),
+      ...boxFit(ST.pr - 0.045, ST.pr + 0.045, -0.305, 0.305, 0, 0.8),
+      ...boxFit(ST.iso - 0.045, ST.iso + 0.045, -0.045, 0.045, 0, 1.2)
+    ]
   };
   const fitCache = new Map();
   const fitPts = () => { if (!fitCache.has(S.scene)) fitCache.set(S.scene, FIT[S.scene]()); return fitCache.get(S.scene); };
   function fitTo(area, W, H) {
     const { R, U } = camAxes();
+    // Project the sphere as a disc, including the arcs and the pole markers.
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    if (S.scene === 'coch') {
+      x1 = y1 = CO.R * 1.12;
+      x0 = y0 = -x1;
+    }
     for (const p of fitPts()) { const x = v3.dot(p, R), y = v3.dot(p, U); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     const px = 0.03 * (x1 - x0), py = 0.03 * (y1 - y0);
     const unit = Math.max(16, Math.min(area.w / (x1 - x0 + 2 * px), area.h / (y1 - y0 + 2 * py)));
@@ -729,7 +759,6 @@
     options.cy = (area.y + area.h / 2 + u * (y0 + y1) / 2) / Math.max(1, H);
     return unit;
   }
-  function sceneCentre() { const pts = fitPts(); return v3.scale(pts.reduce((s, p) => v3.add(s, p), O3), 1 / pts.length); }
   const DRAW = { tower: drawTower, coch: drawCoch, galois: drawGalois, yilin: drawYilin, staudt: drawStaudt };
   const ANCHOR = { tower: towerAnchor, coch: cochAnchor, galois: galoisAnchor, yilin: yilinAnchor, staudt: staudtAnchor };
 
@@ -749,7 +778,8 @@
     if (hq) OBST.push({ x: hq[0] - 18, y: hq[1] - 18, w: 36, h: 36 });
     placeHandle(hq);
     if (!thumb) {
-      const cen = sc.p(sceneCentre());
+      const { x, y, w, h } = FITTED.area;
+      const cen = [x + w / 2, y + h / 2];
       tags.forEach((t, k) => {
         const q = sc.p(t.p), dir = t.dir ? [t.dir[0], t.dir[1]] : [q[0] - cen[0] || 0.01, q[1] - cen[1] || -1];
         LB.push({ key: `t${k}`, q, html: t.html, cls: t.cls, pri: t.pri || 0, dir, r: 10, near: !!t.near });
