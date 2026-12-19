@@ -55,6 +55,10 @@
 屏上的第 $i$ 根轴恰在 $\mathbf v$ 是 $\mathbf e_i$ 的非零倍数时坍缩为零。沿主轴观看时，其余两根单位轴保持不变。以 $\mathbf v\cdot\mathbf x>0$ 为可见条件，每个非零坐标恰贡献一个可见的带符号半轴，零坐标贡献零个。
 :::
 
+::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="binary-one-point-two-lines-field"}
+**实验卡 38.32a · 二进制 $2^3$ 八卦“一点两线”场投影与 $2 + 1 \equiv 3$ 旋转守恒（`LEAN ✓` / `NUM` / `MODEL`）。** 六条精确有理视线包括三条主轴（静帧默认 $\mathbf{e}_1$）和三条斜视线 $(\frac{3}{5},\frac{4}{5},0)$、$(\frac{2}{3},\frac{2}{3},\frac{1}{3})$、$(\frac{2}{7},\frac{3}{7},\frac{6}{7})$。也可用浮点滑块改变自由视线。即使三轴的屏上投影均非零，投影算子 $\Pi_{\mathbf{n}^\perp}$ 的秩与迹仍恒为 $2$，纵深平方和恒为 $1$，合为 $2 + 1 = 3$。开正面半空间最多可见 $6$ 个极点中的 $3$ 个。
+:::
+
 ---
 
 ## 38.32.2 十四项通用冻结锚点、四进制 4 × 3 = 12 三正交圆与 64 卦八场各向同性及极小圆弧体“边界即体”自对偶 {#sec-ch38-32-2}
@@ -88,6 +92,10 @@
 
         射影计数、标量纤维、传递作用与群阶使用固定版本 Mathlib 的有限域结果。大圆流使用其中的四元数指数公式、范数和导数。 [射影计数与标量纤维](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Projectivization/Cardinality.lean#L37) · [传递作用](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Projectivization/Action.lean#L96) · [一般线性群阶数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Card.lean#L121) · [四元数指数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Algebra/QuaternionExponential.lean#L97) · [指数导数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Exponential.lean#L386)
 
+::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="quaternary-12-arcs-64-isotropy"}
+**实验卡 38.32b · 四进制 $4 \times 3 = 12$ 三正交圆与 $4^3 = 64$ 六十四卦八场各向同性（`LEAN ✓` / `NUM` / `MODEL`）。** 三个两两正交大圆在 $V = 6$ 极点切出 $E = 12$ 段 $90^\circ$ 四分圆弧并围成 $F = 8$ 卦限（$V - E + F = 2$）；切换检视循环四相格 $(\mathbb{Z}/4\mathbb{Z})^3$ 全 $64$ 卦恒定图度 $6$（对比开格 $\{0..3\}^3$ 度分布 $8 / 24 / 24 / 8$，对称群阶 $3{,}072$）与严格区分的 $\mathbb{F}_4^3$ 的 $21$ 条射影方向线（$|\mathrm{GL}(3,\mathbb{F}_4)| = 181{,}440$）。
+:::
+
 2. **“轴是边界，象限是体”：为什么在真凸球面三角形中唯独三直角极小圆弧体 $\mathcal{E}_{1/8}$（差正交变换）令边界与体极对偶合一？（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    在一般长方体或斜交真凸球面三角形中，边界边法向极点与顶点彼此分离（注：若放宽至非多边形球冠，半顶角 $\frac{\pi}{4}$ 的球冠亦自极对偶）；而在真凸球面三角形类中，对标准正交基定向的第一卦限三直角球面单形 $\mathcal{E}_{1/8} = \{\mathbf{x} \in S^2 \mid x_1, x_2, x_3 \ge 0\}$（三个内角与三条边界弧均为 $\frac{\pi}{2}$），**边界与体通过内向极对偶集不动点与三维霍奇星算子严格合一**：
    - **真凸球面三角形内向极对偶点集不动点（差 $\mathrm{O}(3)$ 唯一）$\mathcal{E}_{1/8}^* = \mathcal{E}_{1/8}$ 与三维霍奇星叉积同构**：在单位二球面 $S^2$ 上，设真凸球面三角形 $\Delta = \{\mathbf{x}\in S^2 \mid \forall i\in\{1,2,3\},\;\mathbf{n}_i\cdot\mathbf{x}\ge 0\}$ 的三顶点为 $\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3 \in S^2$，第 $i$ 条对边大圆弧的内向单位极点为 $\mathbf{n}_i \in S^2$（满足 $j\neq i$ 时 $\mathbf{n}_i\cdot\mathbf{v}_j = 0$ 且 $\mathbf{n}_i\cdot\mathbf{v}_i > 0$；经典球面几何［`文献结果`］给出极三角形 $\Delta^* := \{\mathbf{y}\in S^2 \mid \forall\mathbf{x}\in\Delta,\;\mathbf{x}\cdot\mathbf{y}\ge 0\}$ 以 $\mathbf{n}_1,\mathbf{n}_2,\mathbf{n}_3$ 为三顶点，边长为 $\pi-\alpha,\pi-\beta,\pi-\gamma$，内角为 $\pi-a,\pi-b,\pi-c$）。要求 $\Delta^* = \Delta$ **作为 $S^2$ 上的点集重合**，极点集必须等于顶点集 $\{\mathbf{n}_1,\mathbf{n}_2,\mathbf{n}_3\} = \{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}$；因 $j\neq i$ 时 $\mathbf{n}_i\cdot\mathbf{v}_j = 0 \neq 1 = \mathbf{v}_j\cdot\mathbf{v}_j$，$\mathbf{n}_i$ 绝不可能等于任一邻接边端点 $\mathbf{v}_j$，从而必有 **$\mathbf{n}_i = \mathbf{v}_i$（$i=1,2,3$）且 $\mathbf{v}_i\cdot\mathbf{v}_j = \delta_{ij}$**——即差一个 $\mathrm{O}(3)$ 正交变换，唯一真凸自极球面三角形恰为三直角卦限 $\mathcal{E}_{1/8}$（$\alpha=\beta=\gamma=a=b=c=\frac{\pi}{2}$，在正半轴标架下唯一锁定为 $\mathcal{E}_{1/8}$）！在有理向量代数（`手工推导` / `NUM`）中，有向三维欧氏霍奇星同构 $\star : \Lambda^1(\mathbb{Q}^3) \xrightarrow{\sim} \Lambda^2(\mathbb{Q}^3)$ 直接把每一根**一维顶点坐标轴基矢 $\mathbf{e}_i$** 映射为张成对面**二维边界四分圆弧扇面的有向双矢 $\star\mathbf{e}_i = \mathbf{e}_j \wedge \mathbf{e}_k$**（而逆星算子／右手叉积 $\star(\mathbf{e}_j \wedge \mathbf{e}_k) = \mathbf{e}_j \times \mathbf{e}_k = \mathbf{e}_i$ 则将该二维扇面还原为其内向单位法矢 $\mathbf{e}_i$），同时把边界正交条件直接锁死为单位体元格拉姆行列式：
@@ -110,6 +118,10 @@
 
 ::: {.theorem #thm-ch38-four-phase-graph title="四相坐标图的邻点数与有序边传递性" lean="D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.neighbor_count D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.coordinate_symmetry_count D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.ordered_edge_transitive"}
 在 $(\mathbb{Z}/4\mathbb{Z})^d$ 上，如果两个顶点只在一个坐标相差 $+1$ 或 $-1$，就用一条边连接它们。每个顶点恰有 $2d$ 个邻点，因而 $d=3$ 时 64 个顶点的度均为 6。三维的坐标置换、独立取负与平移给出恰好 3072 个不同的坐标变换。给定两条有序边，存在一个这样的变换保持邻接关系，并依序把第一条边的两个端点送到第二条边的端点。
+:::
+
+::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="minimal-arc-body-polar-hodge-duality"}
+**实验卡 38.32c · 极小圆弧体 $\mathcal{E}_{1/8}$ 内向极对偶不动点与三维霍奇星自对偶（`LEAN ✓` / `NUM` / `ARGUED` / `MODEL`）。** 拖动斜交偏角滑块 $\delta \in [0, 0.45]$：当 $\delta = 0$ 时真凸球面三角形 $\Delta$ 与其内向极对偶 $\Delta^*$ 精确重合（$\det\mathbf{G}_3 = 1$，$\mathbf{e}_i = \mathbf{e}_j \times \mathbf{e}_k$，$\Omega = \theta_{\mathrm{arc}} = \frac{\pi}{2}$）；一旦 $\delta > 0$（如 $\delta = 0.45$ 时 $\det\mathbf{G}_3 \approx 0.350$），$\Delta^*$ 立刻与 $\Delta$ 分离，直观印证 $\mathcal{E}_{1/8}$ 差 $\mathrm{O}(3)$ 唯一自极。
 :::
 
 ---
@@ -140,6 +152,10 @@
    - **体素骨架层**：无表面浮雕的七连方多立方体 $C_3$ 是线性膨胀因子为 $2$ 的三维自相似 $8$-重铺砖（$8\text{-rep-tile}$，即分裂为 $8$ 枚半尺度全等副本），以原点为锚的倍增代换 $S : C_3 \mapsto 8\text{ 座 }C_3$ 有限迭代 $L$ 次在**非负第一卦限** $[0, 2^{L+1})^3 \setminus [2^L, 2^{L+1})^3$ 内生成含 $8^L$ 枚砖的有限代换补丁（`手工推导` / `NUM`）；由有限补丁延拓出铺满全空间 $\mathbb{R}^3$ 的非周期代换铺砌则需围绕原点配置跨八个卦限的中心种子或将补丁重中心化平移后取紧致铺砌闭包极限（`文献结果`，Golomb 1964；Baake & Grimm 2013 §6.4）；此外，若不施加代换层级或表面接触约束，无修饰多立方体 $C_3$ 单独亦可沿指标为 $7$ 的平移子格 $\Lambda_7 = \{(a,b,c)\in\mathbb{Z}^3 \mid a + 2b + 4c \equiv 0 \pmod 7\}$ 直接周期满铺整个 $\mathbb{Z}^3 = C_3 \oplus \Lambda_7$。每个格点唯一写成 $t+u$，其中 $t\in\Lambda_7$、$u\in C_3$，且 $(7,0,0)$ 是一个非零周期。见 [唯一铺砌](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.lattice_tiling)及[周期刻画](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.periods)。
    - **刚性浮雕单砖层（Tsiokos 2026 `Chair44`，`文献结果`）**：Tsiokos 在 $C_3$ 骨架的单位方面板上刻入刚性三维几何浮雕得到 `Chair44`（从 $2{,}388$ 种无重叠贴面位姿中筛出 $44$ 种合法浮雕接触 $A_{44}$，并在固定中心子椅位姿与七座外椅骨架载体位置后，从 $3^7 = 2{,}187$ 种保持骨架的保向标架指派中**唯一锁死**表 1 的同手性保向旋转代换 `Superchair44`），从而在允许全部欧氏等距摆放的前提下严格排除一切周期平移与无限阶螺旋对称，迫使任何铺满 $\mathbb{R}^3$ 的合法铺法全属单一手性且非周期！
 
+::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="superchair-56-eight-subchairs"}
+**实验卡 38.32d · $L = 2$ 下 $1$（二进制可见角）$+ 7$（$56$ 格超椅零重叠八分裂 $1 \times 7 + 7 \times 7$）$= 8$ 场（`LEAN ✓` / `NUM` / `ARGUED` / `MODEL`）。** 拖动揭角与爆炸剖分滑块，将 $[0,4)^3$ 右上前 $\frac{1}{8}$ 二进制块 $\{2,3\}^3$（$8$ 格，`MODEL` 可见广义相对论角）缓缓提起，并把余下 $56$ 格无修饰超椅骨架 $\mathcal{C}^{(2)}$ 无重叠无漏格展开为 $1$ 座中心 $7$-格椅 $\mathcal{C}_{\mathrm{center}}$ 加 $7$ 座外卦限 $7$-格椅（显式区分无修饰 $C_3$ 骨架与 Tsiokos 浮雕单砖 `Chair44`／`Superchair44`）。
+:::
+
 ::: {.theorem #thm-ch38-bare-chair-quotient title="无修饰椅形的商映射、纤维与总格数" lean="D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_mem,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_fiber_card,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_recovery"}
 取正整数 $h$。沿用 [@thm-ch38-bare-chair-subdivision] 的整格椅形 $C(h)$，并令 $C_3=C(1)$。逐坐标取整数商所定义的映射 $\pi_h(x,y,z)=(\lfloor x/h\rfloor,\lfloor y/h\rfloor,\lfloor z/h\rfloor)$ 满足以下性质。
 
@@ -165,6 +181,10 @@ $$
 | **方向观测与传递对称性** | 主轴呈 **“$1$ 点 $+$ $2$ 线”**；斜视不见全貌但 **$\mathbf{2 + 1 \equiv 3}$ 守恒** | $(\mathbb{Z}/4\mathbb{Z})^3$ 全点度恒为 $6$；$\mathrm{GL}(3,\mathbb{F}_4)$ 平权传递 $21$ 射影线 |
 | **边界与体的全息关系** | $\mathcal{E}_{1/8}^* = \mathcal{E}_{1/8}$ 极—面自对偶，$\star\mathbf{e}_i = \mathbf{e}_j \wedge \mathbf{e}_k$，$\det\mathbf{G}_3 = 1$ | $12$ 段四分圆弧与 $8$ 枚极小圆弧体按 $\frac{8 \times 3}{2} = 12$ 欧拉互锁 |
 | **$\frac{1}{8} + \frac{7}{8}$ 跨尺度嵌套** | 被揭下的 **$\frac{1}{8}$ 可见角**（$8^{L-1}$ 格，$L=2$ 为 $8$ 态二进制角） | 余下的 **$\frac{7}{8}$ 无修饰椅骨架 $\mathcal{B}_L$**（$7\cdot 8^{L-1}$ 格，满射归 $C_3$；$L=2$ 时 $\mathcal{C}^{(2)}$ 呈 $56 = 1\times 7 + 7\times 7$ 八分裂，单枚 $7$-格 $C_3$ 刻浮雕成 `Chair44` 并组为 `Superchair44`） |
+
+::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="cross-scale-chair-quotient-bl"}
+**实验卡 38.32e · 跨尺度 $L \in \{1,2,3,4\}$ 无修饰椅骨架 $\mathcal{B}_L \twoheadrightarrow C_3$ 商映射与 $\Lambda_7$ 周期对照（`LEAN ✓` / `NUM` / `ARGUED` / `MODEL`）。** 切换尺度 $L = 1, 2, 3, 4$（$8 \to 7,\; 64 \to 56,\; 512 \to 448,\; 4096 \to 3584$），核验每枚粗格恒携等势纤维 $8^{L-1}$ 经 $\pi_L$ 满射归回同一 $7$-格椅 $C_3$，并切换对照指标 $7$ 平移子格 $\Lambda_7$ 的周期满铺与 `Chair44` 浮雕强制非周期边界。
+:::
 
 ---
 
@@ -210,6 +230,10 @@ $$
 2. **零浮点精确有理代数、全称尺度证明与有限组合核验账本（`手工推导` / `NUM`）**：任意单位视线 $\mathbf{n} \in S^2$ 上的“永不见全貌”与横向双线加纵向单点独立迹守恒 $\mathcal{L}_{\mathrm{lines}}(\mathbf{n}) + \mathcal{P}_{\mathrm{point}}(\mathbf{n}) = 2 + 1 = 3$、真凸球面三角形内向极对偶点集不动点差 $\mathrm{O}(3)$ 唯一性、循环四相格 $(\mathbb{Z}/4\mathbb{Z})^3$ 全 $64$ 卦邻接点两两互异且图度恒为 $6$、$\mathbb{F}_4\mathbb{P}^2$ 射影线商计数 $(64 - 1)/(4 - 1) = 21$、极小圆弧体霍奇星双矢与叉积自对偶以及一切整数尺度 $L \ge 1$（含 [@ex-ch38-one-point-two-lines-twelve-arcs-chair44-audit] 中 $L \in \{1, 2, 3\}$ 与 $6$ 条显式有理视线账本）下 $\lvert\mathcal{B}_L\rvert = \frac{7}{8}\cdot 8^L$ 与 $\pi_L(\mathcal{B}_L) = C_3$ 均由正文初等推导与精确算术直接核实；
 3. **外部经典科学与思想史文献归属（文献结果，未在本书形式化）**：三爻八卦（$2^3 = 8$）重卦为六爻六十四卦（$8 \times 8 = 64$）的二元分层体系见《周易·系辞上／说卦》与邵雍《皇极经世书》先天六十四卦方圆图（及 G. W. Leibniz, *"Explication de l'Arithmétique Binaire"*, *Mémoires de l'Académie Royale des Sciences*, 85–89, 1703）；真空电磁横波 $\mathbf{E} \perp \mathbf{B} \perp \mathbf{k}$ 与线性化引力波横向无迹双偏振见 J. C. Maxwell, *"A Dynamical Theory of the Electromagnetic Field"*, *Philosophical Transactions of the Royal Society of London* 155, 459–512（1865）与 A. Einstein, *"Über Gravitationswellen"*, *Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften*, 154–167（1918）；球面极对偶三角形与球面角超面积公式见 F. Viète, *Variorum de rebus mathematicis responsorum, Liber VIII*（1593）、W. Snellius, *Doctrinae triangulorum canonicae libri quatuor*（1627）及 A. Girard, *Invention nouvelle en l'algèbre*（Amsterdam, 1629）；外形式星对偶算子见 W. V. D. Hodge, *The Theory and Applications of Harmonic Integrals*（Cambridge University Press, 1941）；黑洞熵面积律与量子引力全息原理背景见 J. D. Bekenstein（*Phys. Rev. D* 7, 2333, 1973）、G. 't Hooft（`arXiv:gr-qc/9310026`, 1993）与 L. Susskind（*J. Math. Phys.* 36, 6377, 1995）；多立方体自相似重铺（线性膨胀因子为 $2$ 的 $8$-重铺砖，$8$-rep-tile）与代换准晶全空间极限见 S. W. Golomb, *"Replicating Figures in the Plane"*, *Mathematical Gazette* 48, 403–412（1964）及 M. Baake & U. Grimm, *Aperiodic Order, Vol. 1: A Mathematical Invitation*（Cambridge University Press, 2013，§6.4 椅形拼砖）；带刚性浮雕的三维严格手性非周期欧氏单砖 `Chair44`（$44$ 种合法接触 $A_{44}$ 与固定中心位姿及七外椅载体位置后表 1 `Superchair44` 的唯一保向八子椅代换）见 I. Tsiokos, *"A Strictly Chiral Aperiodic Monotile in Three-Dimensional Euclidean Space"*（`arXiv:2609.19214v1`, 2026）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：将二进制主轴正视下的“一点两线”图像配对任意单位视线 $\mathbf{n} \in S^2$ 的秩 $1 + 2 = 3$ 投影分解及横向平方总迹 $\mathcal{L}_{\mathrm{lines}}(\mathbf{n}) \equiv 2$、纵向平方总深 $\mathcal{P}_{\mathrm{point}}(\mathbf{n}) \equiv 1$ 独立旋转守恒读作局部守恒场、将四进制三正交圆 $64$ 卦读作八耦合极小圆弧场、并将右上前 $\frac{1}{8}$ 二进制块对比余下 $\frac{7}{8}$ 无修饰椅骨架 $\mathcal{B}_L$（以及 $L = 2$ 时由单枚 $7$-格浮雕单砖 `Chair44` 按 $A_{44}$ 拼成的八砖 `Superchair44` 对应）读作广义相对论可见角与跨尺度自相似量子母体的五元组 $\mathfrak{F}_{8/\mathrm{Chair44}}$（[@def-ch38-binary-field-quaternary-circles-chair44-model]）严格属 **`MODEL`** 理论综合；连续四维规范—引力耦合动力学导出与太极克莱因原胞全空间 `Chair44` 展开构造严格保持红色 **`OPEN`**（[@prob-ch38-chair44-gauge-field-continuum-and-klein-unfolding]）。
+:::
+
+::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox"}
+**完整交互实验室 `OMEGA//CHAIR44-8F` · 二进制一点两线守恒场、四进制十二弧八场、极小圆弧体边体自对偶与 `Chair44` 跨尺度 $\frac{1}{8}+\frac{7}{8}$ 重铺（§38.32 / A184）。** 在五幕预设间切换。选六条有理视线之一做精确投影计算，或用浮点滑块探索自由视线。即使三轴的屏上投影均非零，投影的秩与迹仍为 $2$。还可比较 $(\mathbb{Z}/4\mathbb{Z})^3$ 与 $\mathbb{F}_4^3$ 的对称性、调节极对偶偏角 $\delta$、查看 $56 = 8 \times 7$ 的八子椅剖分，并在依据抽屉查阅本节的 $37$ 条冻结 Lean 锚点及证据分层。
 :::
 
 ---
