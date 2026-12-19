@@ -444,7 +444,25 @@ $$
 $$
 \ell_*=\max\left\{\ell,\ 1+\frac{2(C_s n+B_s)}{a_s}\right\}.
 $$
-在 $T=\exp(\ell_*)\ge H$ 以上使用同一网格。此时 $C_s n+B_s\le a_s\ell_*/2$，且 $T$ 以下的被积函数非负，故 $D_s(H,\Gamma)\ge(a_s/2)\ell_*^{\,2-s}$。取 $H=\epsilon^{-\kappa}$ 和 $L=\log(1/\epsilon)$，必要条件可加强为 $n/L^{(s-1)/(s-2)}\to\infty$。上述下界除以 $L^{1-s}$ 后，等于正常数乘以 $(\ell_*/L^{(s-1)/(s-2)})^{2-s}$，而定义 $\ell_*$ 的最大值算式中，第二项为 $(2C_s/a_s)n+O(1)$。达到这一精度的充分站点预算和同时成立的存活误差界仍待估计。
+在 $T=\exp(\ell_*)\ge H$ 以上使用同一网格。此时 $C_s n+B_s\le a_s\ell_*/2$，且 $T$ 以下的被积函数非负，故 $D_s(H,\Gamma)\ge(a_s/2)\ell_*^{\,2-s}$。取 $H=\epsilon^{-\kappa}$ 和 $L=\log(1/\epsilon)$，必要条件可加强为 $n/L^{(s-1)/(s-2)}\to\infty$。上述下界除以 $L^{1-s}$ 后，等于正常数乘以 $(\ell_*/L^{(s-1)/(s-2)})^{2-s}$，而定义 $\ell_*$ 的最大值算式中，第二项为 $(2C_s/a_s)n+O(1)$。下一小节给出 $2<s<3$ 时匹配的充分预算。
+
+#### $2<s<3$ 时匹配的站点预算
+
+::: {.theorem #thm-ou-rh-strict-tail-adaptive-sites title="由原始尾部纵坐标组成的自适应网格" lean="D5/S3/Weil/ZetaTail/TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper"}
+固定 $2<s<3$，设允许集合 $S$ 包含 $P_0$ 几乎处处的纵坐标。存在与 $S$ 无关的常数 $C_s>0$。对充分大的 $H$、任意 $Y\ge\log H$ 和 $0<\theta\le1$，存在取值于 $S\cap(H,\infty)$ 中至多 $C_sY/\theta+1$ 个原始站点的可测指派 $Q$，满足
+$$
+\int_{u>H}|F_s(u)-F_s(Q(u))|\,dP_0(u)
+\le C_s(1+\theta)Y^{2-s}.
+$$
+:::
+
+::: proof
+在对数高度上将带起点 $b_j=2^j\log H$ 逐次加倍，直到第一个终点 $b_N\ge Y$，此时 $b_N\le2Y$。令 $r=(s-1)/2$，把每个带 $(b_j,2b_j]$ 划分成宽度至多 $d_j=\theta(b_j/Y)^r$ 的小区间。小区间左开右闭，即使右端点是原子，它也归入该区间。在每个与 $S$ 相交的小区间选取一个允许的纵坐标。在 $\exp(b_N)$ 以上的严格尾部使用单站点上界给出的锚点。指派在各小区间内为常值，未选到站点的小区间的 $P_0$ 质量为零。外层尾部的锚点误差为 $O_s(Y^{2-s})$。
+
+当 $w\ge s$ 时，$\log F_s(e^w)=w-s\log w$ 的导数介于 $0$ 和 $1$ 之间。在宽度 $d_j\le1$ 的小区间内，读数误差至多为 $(e^{d_j}-1)F_s(u)\le2d_j F_s(u)$。用 $e^{b_j}$ 以上的一阶矩控制整带，得到该带误差为 $O_s(d_jb_j^{2-s})$。由于 $b_j\ge1$，小区间数至多为 $2b_j/d_j$。$b_j/d_j=(Y^r/\theta)b_j^p$ 与 $d_jb_j^{2-s}=(\theta/Y^r)b_j^p$ 使用同一指数 $p=(3-s)/2>0$。对 $b_j^p$ 的有限和为 $O_s(Y^p)$，由此同时得到站点数和误差上界。
+:::
+
+取 $H=\epsilon^{-\kappa}$，其中 $\kappa>0$ 固定，并记 $L=\log(1/\epsilon)$。若站点预算 $n$ 满足 $n/L^{(s-1)/(s-2)}\to\infty$，取 $\theta=1$ 及 $Y=n/(2C_s)$。最终有 $Y\ge\log H$ 且 $C_sY+1\le n$。误差除以 $L^{1-s}$ 后至多为 $2C_s(Y/L^{(s-1)/(s-2)})^{2-s}$，因而趋于零。结合更远尾部的下界，这给出了 $2<s<3$ 时绝对读数失真达到目标精度的充要预算条件。端点 $s=3$、联合存活误差和带约束的有符号剖面最优值仍需各自的估计。
 
 ### 每次用一个时间戳估计坐标曲率
 
