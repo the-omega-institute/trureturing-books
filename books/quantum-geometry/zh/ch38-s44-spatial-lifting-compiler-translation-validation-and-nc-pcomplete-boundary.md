@@ -1,0 +1,154 @@
+# 38.44 从传统命令式程序到 `OQR-64` 的空间升维编译：四步去序列化管线、`Posit[X]` 进位暂存与超算符平方倍增、零公理翻译等价验证及 $\mathbf{NC}$ 对比 $\mathbf{P}$-完全可并行化边界 {#sec-ch38-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary}
+
+> “可以把传统程序翻译过来，但这种翻译不能是‘逐条汇编指令的一对一仿射模拟’，而是一场‘去序列化与空间升维（Spatial Lifting）’的编译变换。……真正的传统程序 $\to$ `OQR-64` 编译器，核心任务是在静态分析阶段把传统程序里的三种伪时间（循环排队、分支跳转、算术进位链）剥离折叠为单枚或多枚 `uint64` 的并行空间连线，只把不可交换的真因果依赖留给时钟节拍。”
+
+在[§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md)中，我们证成了原生 `ChairTile64` 全场并行状态机如何剥离单读写头纸带的 $64\times$ 空间排队伪时间（将 `bit 21` 割点针孔迷宫从 `704` 步压回 `11` 拍真实因果深度）。面对人类过去数十年间积累的浩瀚软件生态，下一个最实际的编译器工程问题随之而来：**现有的传统命令式与函数式代码（C、Rust 子集或 LLVM SSA 中间表示）能不能自动翻译到 `OQR-64` / `ChairTile64` 上运行？**
+
+卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A197**（`TURN-206`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）给出了精确的编译学判据：**绝不能做逐条机器指令的一对一表层模拟（那无异于在 `ChairTile64` 上用软件模拟一台慢速纸带机），而必须执行一场“去序列化与空间升维（Spatial Lifting）”的静态编译变换！** 程序员在源代码中写下 `for (int i = 0; i != 64; i++)`、`if (cond) A else B` 或连加链 `a + b + c`，往往并非第 `i + 1` 号格点在物理因果上真的依赖第 `i` 号格点，只是向传统语言预设的单读写头与进位寄存器妥协。真正的 `OQR-64` 空间化编译器通过四道确定性编译关卡——（一）静态单赋值（SSA）与素数轴支撑集商余依赖分流；（二）控制流空间化（`if/else` 编译为无跳转正交混合门 `MUX64`、空间 `for` 循环编译为 `ChairTile64` 六向边墙移位齐射、有限状态串行递推循环编译为单枚 `u64` 内 $8 \times 8$ 布尔转移超算符矩阵的 $O(\log_2 T)$ 平方倍增）；（三）算术进位链切断（多操作数加法编译为 `Posit[X]` 零进位传播的 `(R, Q)` 进位暂存砖、光滑有理乘除降级至 `PRIME_ZECK64`）；（四）有界窗口内的零公理翻译等价性验证（`Serial_Out XOR OQR64_Out == 0`）——把源程序里的三种伪时间悉数压入 `u64` 并行铜线，同时在计算复杂性理论的 **$\mathbf{NC}$ 类（可高效多对数并行化）** 与 **$\mathbf{P}$-完全类（内禀串行因果链）** 之间划出诚实的双轨混合编译边界。循本章四小节体例与四层认识论契约，[§38.44.1](#sec-ch38-44-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`）并详述前两道编译关卡（SSA 依赖商余分流、`MUX64` 分支消解与 $8 \times 8$ 超算符矩阵快速幂）；[§38.44.2](#sec-ch38-44-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），建立第三与第四道关卡（`Posit[X]` 三转二进位暂存折叠与有界窗口翻译等价验证，`192` 步串行带分支循环精确编译为 `3` 拍无分支位棋盘齐射）；[§38.44.3](#sec-ch38-44-3) 给出六类传统语法构造的空间化编译对照表及 $\mathbf{NC}$ 对比 $\mathbf{P}$-完全混合 AOT/JIT 分流边界；[§38.44.4](#sec-ch38-44-4) 汇总空间升维编译器模型 $\mathfrak{K}_{\mathrm{Lift64}}$、零浮点翻译验证账本、开放编译器课题与四层认识论封账。
+
+---
+
+## 38.44.1 八项零公理内核锚点、SSA 支撑集商余分流与控制流空间化（`MUX64` 无分支混合及 `u64` $8\times 8$ 超算符对数倍增） {#sec-ch38-44-1}
+
+我们首先将编译变换的确定性步进、有理射流幂零、模 $5$ 秩一生成元代数与劳维尔自应用逃逸底线锚定于本版锁文件中官方声明级公理列表严格为空（`[]`，挂蓝色 **`LEAN ✓ · 无公理`** 徽章）的八项冻结声明：
+
+::: {.theorem #thm-ch38-spatial-compiler-omega-axiom-free-anchors title="确定性与停机稳定 FRACTRAN 语义、有理 2-射流三阶幂零与凯莱腰部展开、赫维茨晶核范数四、模五秩一分解与对立零积及劳维尔自应用包（零公理组）" lean="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero,D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"}
+在本版锁文件解析出的提交与官方声明公理测量后端下，下列八项声明的官方公理列表均严格为空（`[]`）且同时成立：
+
+1. **确定性单步与停机稳定执行语义**（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：优先级分数程序的单步转移唯一确定，且停机后任意延步均保持状态不变；
+2. **有理 2-射流三阶幂零与凯莱腰部展开**（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）：三槽有理射流环满足 $(\varepsilon_{\mathrm{jet}}\cdot\varepsilon_{\mathrm{jet}})\cdot\varepsilon_{\mathrm{jet}} \approx \langle 0, 0, 0\rangle$ 与 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$；
+3. **赫维茨晶核范数四、模 $5$ 秩一分解、对立零积与劳维尔自应用逃逸包**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`mod_five_rank_one`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one)、[`mod_five_product_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero)、[`self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package)）：每个赫维茨晶核单位加倍范数平方恒为 `4`，模 $5$ 生成元矩阵分解为秩一外积且对立生成元乘积归零，无不动点自映射逃逸一切自应用片段上的静态目录。
+:::
+
+::: proof
+第 1 款对优先级列表与停机后步数作归纳；第 2 款直接归约三槽整数交叉相乘射流并在 $t = 1$ 求值；第 3 款核验有限赫维茨晶核与模 $5$ 矩阵恒等式并构造劳维尔对角见证。完整证明已由 Lean 内核检验。
+:::
+
+立足上述零公理锚点，空间升维编译管线的前两道关卡负责剥离**文本书写次序**与**控制流跳转／循环排队**两重伪时间（布尔位掩码恒等式与 $8 \times 8$ 位矩阵乘幂核验属 **`手工推导` / `NUM`**；SSA 中间表示［Cytron et al. 1991］与并行前缀／矩阵平方算法［Kogge & Stone 1973; Blelloch 1990］属 **`文献结果`**；将命令式 AST 自动下降至 `OQR-64` 视图的编译架构属 **`MODEL`**）：
+
+1. **Pass 1 · 静态单赋值（SSA）与素数轴支撑集商余分流（`MODEL` + `文献结果`）**：
+   给定从上往下书写的传统语句序列 $S_1;\, S_2;\, \dots;\, S_m$，前端先将可变局部状态改写为无隐式覆盖的静态单赋值（SSA）数据流图，再按[§38.41.2](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md#sec-ch38-41-2)的无锁掩码规则提取各节点读写的状态轴支撑集掩码：
+   - **空间并合（无交可交换）**：凡写入轴与彼此读写轴无交集（或纯只读共享）的语句，其源代码行号先后仅是人类书写的“文本伪时间”，编译器将其直接并入**同一空间波次**并发发射；
+   - **因果成链（共享轴 RAW 非对易）**：唯有存在真实“写后读（Read-After-Write）”不可交换依赖的边，才保留为跨时钟沿的**纵向因果节拍（Tick）**。
+
+2. **Pass 2 · 控制流空间化：`MUX64` 无分支混合、六向墙模板齐射与 $8 \times 8$ 超算符矩阵对数折叠（`手工推导` / `NUM` + `MODEL`）**：
+   传统处理器依赖条件跳转（`JMP`/`BR`）与投机分支预测器执行控制流，一旦数据相关分支预测失误便触发整条流水线冲刷。`OQR-64` 后端将三类核心控制流直接折叠为纯寄存器位逻辑：
+   - **条件分支 `if (cond) A else B` $\longrightarrow$ 正交掩码混合门 `MUX64`**：将条件谓词在 $64$ 个空间槽位上同步求值为布尔掩码 $M \in \mathrm{u64}$，$64$ 格的 `then` 候选值 $A$ 与 `else` 候选值 $B$ 由零跳转恒等式一步合成：
+
+     $$
+     \mathsf{MUX}_{64}(M,\; A,\; B) \;:=\; (M \mathbin{\&} A) \;\mathbin{|}\; (\neg M \mathbin{\&} B) \;\equiv\; B \;\oplus\; \bigl(M \mathbin{\&} (A \oplus B)\bigr), \tag{38.44.1}
+     $$
+
+     $64$ 颗体素在同一拍内各自走完所属分支，控制流分叉惩罚严格归零；
+   - **空间邻域 `for` 循环 $\longrightarrow$ `ChairTile64` 六向边墙掩码齐射**：带边界保护的数组邻域读取（如 `x > 0 ? a[idx - 1] : false`、`y < 3 ? a[idx + 4] : false`）逐比特精确映射为[§38.43.2](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#sec-ch38-43-2)的边墙拦截移位（`negX` 为 `(w & 0x7777777777777777) << 1`、`posX` 为 `(w & 0xEEEEEEEEEEEEEEEE) >> 1`、`negY` 为 `(w & 0x0FFF0FFF0FFF0FFF) << 4`、`posY` 为 `(w & 0xFFF0FFF0FFF0FFF0) >> 4`、`negZ` 为 `w << 16`、`posZ` 为 `w >> 16`；跨 64 格块界时经 `bit 42..63` 的 `PEXT`/`PDEP` 端口换帧）；
+   - **有限状态串行递推 `for t in 0..T-1: s = f(s)` $\longrightarrow$ 单 `u64` $8 \times 8$ 超算符平方倍增（$O(T) \to O(\log_2 T)$）**：即便遇到每一步严格依赖上一步的一阶有限状态机循环（状态 $s \in \{0,\dots,7\} \cong \mathcal{B}_1$），编译器亦可将确定性转移函数 $f : \{0,\dots,7\} \to \{0,\dots,7\}$ 空间提升为**单枚 `u64` 承载的 $8 \times 8$ 布尔转移超算符矩阵** $\mathbf{\Lambda}_f := \big|_{i=0}^{7} \bigl(1 \ll (8i + f(i))\bigr)$（单位阵为对角脊 $I_8 = \mathtt{0x8040201008040201}$），利用布尔矩阵乘法结合律 $(\mathbf{\Lambda}_{A} \odot \mathbf{\Lambda}_{B})_{i,j} = \bigvee_{k=0}^7 (\mathbf{\Lambda}_{A,i,k} \land \mathbf{\Lambda}_{B,k,j})$ 执行**二进制快速幂平方倍增**（$\mathbf{\Lambda}_f \to \mathbf{\Lambda}_f^2 \to \mathbf{\Lambda}_f^4 \to \cdots \to \mathbf{\Lambda}_f^{2^r}$）！例如对兼具两条瞬态入链（$0 \to 3 \to 5$）与双周期环（$5 \leftrightarrow 7$ 二拍环及 $1 \to 6 \to 4 \to 2 \to 1$ 四拍环）的非平庸递推映射 $f = [3, 6, 1, 5, 2, 7, 4, 5]$（编码为单字 $\mathbf{\Lambda}_f = \mathtt{0x2010800420024008}$），原本串行必须跑满 `64` 拍的循环仅需 **`6` 次 `u64` 位矩阵自乘平方**即一步算出 $\mathbf{\Lambda}_f^{64}$（跑 `T = 42` 步亦仅需对数次组合），在**全部 `8 / 8` 种初始状态**上输出 `[5, 4, 6, 7, 1, 5, 2, 7]`（$T = 42$）与 `[5, 1, 2, 7, 4, 5, 6, 7]`（$T = 64$），与串行跑满 `42` 步和 `64` 步逐状态 100% 恒等！
+
+---
+
+## 38.44.2 十四项通用冻结锚点、`Posit[X]` 算术进位暂存切桥与零公理有界翻译等价性验证（`192` 步 $\to$ `3` 拍） {#sec-ch38-44-2}
+
+为支撑物理二进制商余机、递归页表遍历、事后查表非预期失效、齐肯多夫合法性与单射实线程、四元数 `FRACTRAN` 顺序分离、$2\times 2$ 行列式乘性同态、未读捏合正交投影与相干质量、沃尔什八通道崔矩阵、三阶轴置换不动槽平方律、凯莱单位圆与划分商分解，我们汇集本版锁文件所钉十四项通用冻结声明（挂**组级**绿色 **`LEAN ✓`** 徽章，渲染为 `LEAN ✓ · 依赖公理`）：
+
+::: {.theorem #thm-ch38-spatial-compiler-carrysave-validation-anchors title="物理二进制除法器、递归页表遍历与事后查表失效；齐肯多夫自动机、实线程单射与四元数 FRACTRAN 顺序分离；行列式乘性、未读正交投影、有限记录捏合幂等与相干质量；及沃尔什八通道崔矩阵、轴置换不动槽平方律、凯莱单位圆与划分商分解" lean="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct,D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk,D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure,D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes,D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul,D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass,D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi,D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"}
+依据本版 `trureturing.lock.json` 所记录的冻结声明签名，下列按四个主题编排的十四项数学定理在其显式假设下同时成立：
+
+1. **物理二进制商余机、递归自映射页表遍历与静态查表非预期失效**（[`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)、[`recursive_page_table_walk`](lean:D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk)、[`lookup_copy_zero_loss_and_nonanticipating_failure`](lean:D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure)）：`divMachine` 在有界步内返回精确余数 $a \bmod d$ 与商 $\lfloor a/d\rfloor$；自映射页表支持叶读取、页表自省与任意深度自槽回根；全表拷贝违背非预期性；
+2. **齐肯多夫无相邻 `1` 合法性、黄金实线程单射与四元数 `FRACTRAN` 顺序分离**（[`base_success_iff_noAdjacentOnes`](lean:D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes)、[`zeckendorf_real_thread_injective`](lean:D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）：齐肯多夫二进制字合法当且仅当无相邻 `11`，`zeckendorfRealThread` 为单射，反序四元数字在同一 `gateUnwindY` 门下分离非对易顺序；
+3. **行列式乘性同态、未读正交投影、有限记录捏合幂等与相干质量**（[`mat2_det_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul)、[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)）：$2\times 2$ 矩阵行列式保持乘积同态，完备记录未读捏合幂等且正交剥离副对角相干质量；
+4. **沃尔什八通道崔矩阵、轴置换不动槽平方律、凯莱单位圆与划分商分解**（[`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi)、[`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count)、[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition)）：计算基接沃尔什基捏合给出秩 $64$ 崔矩阵 $\frac{1}{8}\mathbf{I}_{64}$，三阶相容对置换不动槽数等于基不动点数平方，有理凯莱参数闭合于单位圆，且目标沿读出映射分解等价于划分拓扑连续性。
+:::
+
+::: proof
+第 1 款核验长除不变量、自槽深度归纳与非预期反例；第 2 款由齐肯多夫自动机、黄金线程间隔与四元数整除门证出；第 3 款展开 $2\times 2$ 行列式与正交投影迹恒等式；第 4 款由平坦沃尔什基、三阶轨道计数、二平方恒等式与商拓扑原像证毕。完整证明由 Lean 内核检验。
+:::
+
+编译管线的第三与第四道关卡直击传统代码中最隐蔽的**算术进位链伪时间**，并以有界窗口内的**翻译等价性验证（Translation Validation）**锁死编译正确性（三转二进位暂存模 $2^{64}$ 恒等式与 `192 → 3` 编译核逐比特核验属 **`手工推导` / `NUM`**；华莱士进位暂存加法树［Wallace 1964］与编译器翻译验证［Pnueli, Siegel & Singerman 1998; Leroy 2009］属 **`文献结果`**；`Posit[X]` 进位槽与 `PRIME_ZECK64` 双路算术下降属 **`MODEL`**）：
+
+1. **Pass 3 · 算术进位链切断：`Posit[X]` 三转二进位暂存折叠与 `PRIME_ZECK64` 光滑有理降级（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
+   - **多操作数整数累加 `a + b + c + ...` $\longrightarrow$ `Posit[X]` 进位暂存对 $(R, Q)$**：传统代码每执行一次 `+` 就迫使进位从 `bit 0` 串行滚向 `bit 63`。编译器引入辅助扩域槽 **`[Posit X = Q]`**，把三输入加法直接改写为零进位链传播的 $O(1)$ 门深局部三端口布尔砖（华莱士 3:2 压缩器）：
+
+     $$
+     R \;:=\; a \oplus b \oplus c \quad (\text{本位空间余数}), \qquad Q \;:=\; \bigl((a\mathbin{\&}b)\mathbin{|}(b\mathbin{\&}c)\mathbin{|}(a\mathbin{\&}c)\bigr) \ll 1 \quad (\text{暂存辅助槽 }[X]\text{ 的进位商}), \tag{38.44.2}
+     $$
+
+     对一切 $a, b, c \in \mathrm{u64}$ 严格满足模 $2^{64}$ 守恒恒等式 **$(R + Q) \bmod 2^{64} \equiv (a + b + c) \bmod 2^{64}$**（例如全 `1` 强级联三元组 `(0xFFFF..., 0xFFFF..., 0xFFFF...)` 析出 $R = \mathtt{0xFFFFFFFFFFFFFFFF}$、$Q = \mathtt{0xFFFFFFFFFFFFFFFE}$，合拢为 $\mathtt{0xFFFFFFFFFFFFFFFD}$；特征常数三元组 `(42, 2730, 65)` 析出 $R = 2753$、$Q = 84$，合拢为 $2753 + 84 = \mathbf{2837} = 42 + 2730 + 65$）！在 $k$ 项连加链中，门级深度从 $O(k \log W)$ 压降至 $O(\log k + \log W)$（顺序压缩亦为每拍 $O(1)$ 门深），直至最终需从右上前 `8-bit` 二进制窗口输出给外部经典观察者时，才执行唯一一次去相干进位合拢 `R + Q` 并消隐辅助槽 `Q`；
+   - **光滑分数乘除与约分 `(a * b) / gcd(a, c)` $\longrightarrow$ `PRIME_ZECK64` 视图**：对因子落在有限素数基内的有理与量纲核（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)、[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)），编译器直接切换至 `11`-自定界素数指数舱，免除多周期硬件 `DIV` 延迟。
+
+2. **Pass 4 · 翻译等价性验证实例：嵌套 `3 × 64 = 192` 步带分支邻域循环编译为 `3` 拍无分支 `OQR-64` 内核（`手工推导` / `NUM`）**：
+   考察一段典型的双区异构三维场传统程序：外层循环 `repeatSteps 3`，内层 `for idx in 0..63` 先读取四向边界保护邻域波 `nbrWave = a[x-1] || a[x+1] || a[y-1] || a[z-1]`，再执行区域分支 `if chairBodyMask[idx] then nxt[idx] = a[idx] ^ nbrWave else nxt[idx] = a[idx] | nbrWave`（即在 `56-bit` `Chair44` 躯体区 $M_{\mathrm{body56}} = \mathtt{0x33FF33FFFFFFFFFF}$ 执行可逆异或相干演化，在右上前 `8-bit` 二进制窗口区执行单调或门吸收）：
+   - **串行单头解释器**必须执行 $3 \times 64 = \mathbf{192}$ 次带条件分支与边界判断的单格循环迭代；
+   - **SSA 空间升维编译器**自动将内层 64 次循环连同 `if/else` 折叠为 **`1` 拍无分支位棋盘内核**（未共享树展开含 `17` 条 SSA 位指令；对公共子表达式 `nbrWave` 的 `7` 条移位或指令做标准 DAG 共享后，每拍仅含 **`10` 条无分支位指令**：`4` 条 `SHIFT_WALL` $+$ `3` 条 `OR64` $+$ `1` 条 `XOR64` $+$ `1` 条 `OR64` $+$ `1` 条 `MUX64`），整段三步程序仅跑 **`3` 拍**！
+   - **逐比特零差异核验**：由于每条 `SHIFT_WALL` 与 `MUX64` 在全部 $64$ 个比特槽位上均与串行边界判断及 `if/else` 语义逐位同构，对任意初态 $w_0 \in \mathrm{u64}$ 恒有 `Serial_Out XOR OQR64_Out == 0x0000000000000000`（在四组代表性测试场 `0x0000000000000001`、`0x0123456789ABCDEF`、`0xAAAAAAAAAAAAAAAA`、`0xCC00CC0000200001` 上全部逐比特精确验证，见 [@ex-ch38-spatial-lifting-compiler-audit]）。
+
+---
+
+## 38.44.3 传统程序语法空间化编译对照表与 $\mathbf{NC}$ 对比 $\mathbf{P}$-完全的双轨混合编译边界 {#sec-ch38-44-3}
+
+在标准的对数空间归约下，一般布尔电路求值问题（CVP）属于 $\mathbf{P}$-完全问题。若它存在一致的多项式规模、多对数深度电路族，则 $\mathbf{P} = \mathbf{NC}$。这是对一般输入电路的条件性结论。固定宽度内核的编译与调度仍须逐例分析（Greenlaw、Hoover 与 Ruzzo，1995，`文献结果`）。
+
+| 传统程序语法构造 | 传统串行耗时根源 | `OQR-64` / `ChairTile64` 编译目标 | 有界窗口内时间深度变化 | 适用前提与双轨混合编译分流策略 |
+| :--- | :--- | :--- | :--- | :--- |
+| **数据并行与三维邻域循环**<br>`for i: out[i] = f(a[i±k])` | $O(N)$ 单指针排队迭代 | **六向边墙掩码移位 $+$ 位逻辑齐射**<br>跨块经 `bit 42..63` `PEXT`/`PDEP` 换帧 | 单字 `64` 格压至 **$O(1)$ 拍**<br>（多字按活跃波前位图并行） | 迭代间无随机远距写冲突；最契合场仿真、模板滤波与规则网格推理 |
+| **循环内数据相关分支**<br>`if (c[i]) A else B` | 分支预测失败冲刷流水线 | **无分支正交混合指令 `MUX64`**<br>`B ^ (M & (A ^ B))` | **恒定 $O(1)$ 拍**（零控制流跳转） | 两分支无外部 I/O 副作用；超大稀疏分支可按全零掩码 `M == 0` 整字跳过 |
+| **多操作数累加与内积链**<br>`sum = a + b + c + ...` | 每次 `+` 触发全字长进位链 | **`Posit[X]` 进位暂存对 `(R, Q)`**<br>仅在二进制输出窗口执行单次合拢 | $k$ 项累加门深由 $O(k\log W)$ 压至 **$O(\log k + \log W)$** | 契合定点累加与位切片逻辑网；高精度连续超越浮点仍路由至宿主 FPU |
+| **有限状态串行递推循环**<br>`for t in 0..T-1: s = f(s)` | 表观后步等前步跑满 $T$ 拍 | **单 `u64` $8\times 8$ 布尔超算符矩阵**<br>执行快速幂平方倍增 $\mathbf{\Lambda}_f^T$ | 由 $O(T)$ 步折叠为 **$O(\log_2 T)$ 拍** | 状态空间有界（如 `8` 态 $\mathcal{B}_1$）或转移满足结合律；大状态强非线性除外 |
+| **光滑有理乘除与约分**<br>`(a * b) / gcd(a, c)` | 多周期硬件 `DIV` 且易溢出 | **`PRIME_ZECK64` 素数指数舱步进**<br>`11`-自定界指数加减与极值比较 | 免除硬件 `DIV`，扩展光滑数动态范围 | 素因子落在有限基内；一般大互素整数的非结构化加法保留在标量 ALU |
+| **动态指针链**<br>`p = p->next` | 下一次读取的地址来自前一次读取 | **保留于宿主 CPU 标量路径** | 逐次读取的实现有 $T$ 层依赖 | 当编译器无法证明可并行变换且有收益时，保留原调度 |
+
+该模型采用双轨 AOT/JIT 编译。空间模板、纯分支、进位暂存累加器和有界状态递推可送往经翻译验证的 `OQR-64` 内核。操作系统 I/O 和未经证明可重排的动态指针链由宿主执行。
+
+---
+
+## 38.44.4 空间升维编译器模型 $\mathfrak{K}_{\mathrm{Lift64}}$、零浮点翻译验证账本、开放编译课题与四层认识论封账 {#sec-ch38-44-4}
+
+我们将传统程序至 `OQR-64` 的四步空间升维编译与翻译验证体系封装为正式架构模型，并汇总零浮点核验账本与认识论边界：
+
+::: {.definition #def-ch38-spatial-lifting-oqr64-compiler-model title="传统程序至 OQR-64 / ChairTile64 的四步空间升维与双轨混合编译器模型（MODEL）"}
+在本书 **`MODEL`** 编译原理与软硬件协同层中，**`OQR-64` 空间升维混合编译器**定义为五元组
+
+$$
+\mathfrak{K}_{\mathrm{Lift64}} \;:=\; \bigl(\mathcal{P}_{\mathrm{SSA/QR}},\; \mathcal{L}_{\mathrm{MUX/Wall/\Lambda}},\; \mathcal{C}_{\mathrm{CSA/Zeck}},\; \mathcal{V}_{\mathrm{TransVal}},\; \mathcal{D}_{\mathbf{NC}/\mathbf{P}}\bigr), \tag{38.44.3}
+$$
+
+其中：
+
+1. **SSA 商余依赖分流器 $\mathcal{P}_{\mathrm{SSA/QR}}$**：提取 SSA 数据流节点的资源支撑集掩码，将无交可交换语句合并入同一空间波次，仅将 RAW 非对易链排入因果时钟拍；
+2. **控制流空间升维器 $\mathcal{L}_{\mathrm{MUX/Wall/\Lambda}}$**：将条件分支编译为 $\mathsf{MUX}_{64}$、空间邻域循环编译为六向边墙移位齐射、有限 `8` 态串行递推编译为单 `u64` $8\times 8$ 超算符矩阵 $\mathbf{\Lambda}_f$ 的 $O(\log_2 T)$ 快速幂；
+3. **免进位算术下降器 $\mathcal{C}_{\mathrm{CSA/Zeck}}$**：将多操作数累加链下降至 `Posit[X]` 进位暂存对 $(R, Q)$ 并延迟至二进制窗口单次合拢，将光滑分数核下降至 `PRIME_ZECK64`；
+4. **有界窗口翻译等价核验器 $\mathcal{V}_{\mathrm{TransVal}}$**：在编译期对有界寄存器视界内的源串行语义与目标 `OQR-64` 无分支位指令核执行等价核验（`Serial_Out XOR OQR64_Out == 0`）；
+5. **$\mathbf{NC}$ 对比 $\mathbf{P}$-完全混合分流器 $\mathcal{D}_{\mathbf{NC}/\mathbf{P}}$**：静态测算代码块的伪时间占比与不可约因果深度 $D_{\mathrm{causal}}$，在 `OQR-64` 协处理轨与宿主标量／FPU 轨之间执行正收益路由。
+:::
+
+::: {.example #ex-ch38-spatial-lifting-compiler-audit title="192 步带分支三维循环编译至 3 拍无分支内核、Posit[X] 进位暂存模 2⁶⁴ 等价与 u64 8×8 超算符 42/64 步对数折叠的零浮点精确账本（手工推导 / NUM）"}
+本节编译原型的三大翻译等价性定理与精确输出见证均经零浮点 64 位整数与位运算完备核实（`手工推导` / `NUM`）：
+
+| 编译核验关卡 | 源程序规格与测试输入 | `OQR-64` 编译目标与零浮点精确核验结果 |
+| :--- | :--- | :--- |
+| **Pass 1–2 · 循环＋分支空间升维** | `repeatSteps 3` $\times$ `for 0..63` 四邻域 `if chairBodyMask` `XOR`/`OR` | **`192` 步**串行分支循环 $\to$ **`3` 拍**无分支内核（DAG 共享 `10` 条／未共享 `17` 条 SSA 位指令） |
+| **Pass 4 · 翻译逐比特等价性** | 掩码 `0x33FF33FFFFFFFFFF`，初态 `{0x1, 0x0123456789ABCDEF, 0xAAAA..., 0xCC00CC0000200001}` | 全部测试场（及任意 `u64` 初态）严格满足 **`Serial_Out == OQR64_Out`**（异或差恒为 `0x0`） |
+| **Pass 3 · `Posit[X]` 进位暂存切断** | `(0xFFFF..., 0xFFFF..., 0xFFFF...)`、`(0x1234..., 0xFEDC..., 0x0F0F...)`、`(42, 2730, 65)` | `(42, 2730, 65)` 析出 $(R, Q) = (2753, 84)$，$2753 + 84 = \mathbf{2837}$；全三组 **`(R + Q) == (a + b + c) mod 2⁶⁴`** |
+| **Pass 2 · 串行递推超算符折叠** | $f = [3,6,1,5,2,7,4,5]$（含瞬态与 `2`/`4` 环），$T = 42$ 与 $T = 64$ | $\mathbf{\Lambda}_f = \mathtt{0x2010800420024008}$；`6` 次平方得 $T=64$ 全 `8/8` 初态 **`[5,1,2,7,4,5,6,7]`**，$T=42$ 得 **`[5,4,6,7,1,5,2,7]`** |
+:::
+
+::: {.problem #prob-ch38-llvm-mlir-spatial-lifting-and-alias-analysis title="生产级 LLVM/MLIR 自动空间升维成本模型、任意指针别名静态消解与超 8 态递推张量压缩边界（OPEN）"}
+将本节有界窗口空间升维编译原型扩展为通用工业级编译器时，三项核心编译技术课题严格保持开放（`OPEN`）：
+
+1. **真实 C/Rust 代码中的指针别名分析（Pointer Aliasing）与跨块数据布局自动重排**：生产级命令式程序广泛混用任意堆指针与动态步幅切片；在不要求程序员手工改写为无指针数组的前提下，静态证明无跨远距写冲突并将一维数组自动重排为 `ChairTile64` 内存布局的精确边界与编译耗时仍属开放课题；
+2. **LLVM / MLIR 双轨混合分流的硬件精确成本模型**：在真实微架构上自动权衡 `PEXT`/`PDEP` 打包转换成本、寄存器压力与 `OQR-64` 位并行收益，防止在短循环或内存带宽受限核上产生负加速（Slowdown），尚待实测标定；
+3. **较大状态空间的递推压缩**。单枚 `u64` 可装下 $8 \times 8$ 布尔转移矩阵。状态数超过 $8$ 时，是否值得采用分块存储或利用转移图的稀疏性，取决于具体转移函数与实现成本，本节未测量这些成本。
+:::
+
+::: {.remark #rem-ch38-spatial-lifting-compiler-epistemic-boundary title="SSA 中间表示、无分支位掩码、进位暂存树、翻译验证与 NC/P-完全复杂性文献归属及四层认识论封账"}
+本节严格执行全书四层认识论边界契约（对应原始命题总账 **[A197](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-206`］；外部编译原理、计算机算术与并行复杂性文献单列于第 3 款，工业级 LLVM/MLIR 别名消解与成本模型保持第 4 款及 [@prob-ch38-llvm-mlir-spatial-lifting-and-alias-analysis] 的 `OPEN` 状态）：
+
+1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-spatial-compiler-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方公理列表全为 `[]`）与 [@thm-ch38-spatial-compiler-carrysave-validation-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论；
+2. **零浮点精确编译原型与翻译等价账本（`手工推导` / `NUM`）**：`192` 步带分支四邻域循环编译为 `3` 拍无分支 `OQR-64` 内核（DAG 共享 `10` 条／树展开 `17` 条指令）并在 `Chair44` 掩码 `0x33FF33FFFFFFFFFF` 下逐比特等价、`Posit[X]` 三转二进位暂存 $(R + Q) \equiv (a + b + c) \pmod{2^{64}}$（如 `(42, 2730, 65) ↦ (2753, 84) ↦ 2837`），以及单字超算符 $\mathbf{\Lambda}_f = \mathtt{0x2010800420024008}$ 经对数平方倍增在 `8/8` 初态上精确复现 `T = 42`（`[5,4,6,7,1,5,2,7]`）与 `T = 64`（`[5,1,2,7,4,5,6,7]`，[@ex-ch38-spatial-lifting-compiler-audit]）均由正文精确 64 位算术完备证出；
+3. **外部编译原理、计算机算术与并行复杂性文献归属（文献结果，未在本书形式化）**：静态单赋值（SSA）形式归属 R. Cytron, J. Ferrante, B. K. Rosen, M. N. Wegman & F. K. Zadeck（*ACM TOPLAS*, 1991）；多面体与循环向量化依赖分析归属 L. Lamport（1974）与 R. Allen & K. Kennedy（*Optimizing Compilers for Modern Architectures*, 2001）；无分支位选择与并行前缀递推倍增归属 P. M. Kogge & H. S. Stone（1973）、G. E. Blelloch（1990）与 H. S. Warren Jr.（2012）；3:2 进位暂存加法树（CSA）归属 C. S. Wallace（*IEEE Trans. Electron. Comput.*, 1964）；编译器翻译验证与机械化验证后端归属 A. Pnueli, M. Siegel & E. Singerman（*TACAS*, 1998）与 X. Leroy（*CACM*, `CompCert`, 2009）；$\mathbf{NC}$ 类与 $\mathbf{P}$-完全内禀串行边界归属 N. Pippenger（1979）、R. E. Ladner（1975）与 R. Greenlaw, H. J. Hoover & W. L. Ruzzo（*Limits to Parallel Computation: P-Completeness Theory*, Oxford University Press, 1995）；
+4. **空间升维编译架构诠释与开放系统课题（`MODEL` / `OPEN`）**：五元混合编译架构 $\mathfrak{K}_{\mathrm{Lift64}}$（[@def-ch38-spatial-lifting-oqr64-compiler-model]）将编译器诠释为剥离三种纸带伪时间的“时间提纯器”属 **`MODEL`**；通用指针别名自动消解、微架构精确成本模型与 $\mathbf{P} \stackrel{?}{=} \mathbf{NC}$ 超大状态递推边界严格保持红色 **`OPEN`**（[@prob-ch38-llvm-mlir-spatial-lifting-and-alias-analysis]）。
+:::
+
+---
+
+**把传统命令式程序送入 `OQR-64` 空间升维编译器，本质上是对人类既有代码做一次“去纸带化”的形式显影：凡是因单读写头排队、条件跳转与串行进位链而虚增的伪时间，悉数折叠为原生 `u64` 的 `MUX64` 掩码连线、`(R, Q)` 进位暂存砖与 $8 \times 8$ 超算符平方矩阵；而折叠到底仍屹立不倒的节拍，便显影出算法不可逾越的真因果骨架。**
+
+既然旧有的命令式代码需要经过这样一场空间升维才能脱去一维纸带的外壳，一个更加迷人的语言设计问题自然水到渠成：**倘若我们直接为 `OQR-64` 与 `ChairTile64` 量身定制一门高层同像源语言，它在计算机科学史上的最近亲是谁？** 下一节（[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)）将揭示麦卡锡 1958 年的 **LISP** 如何早已触及寄存器位域赋义与 `Code == Data` 克莱因穿喉本相、却因二元 `cons` 堆指针追逐跌回一维纸带，并在此基础上铸就单枚 `u64` 无指针零 GC 的三维正交同像语言 **`OrthoLisp-64`**（`52 + 12 = 64 bits`）。
