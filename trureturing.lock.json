@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9168ec90ca09bb60ddcca612a4a9ce0c3fa58e30",
-  "pinned_at": "2026-12-19T03:19:39Z",
+  "commit": "ef2c46f63bd98773f45b91a293ec86c3e4c1ed71",
+  "pinned_at": "2026-12-19T04:06:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21382,6 +21382,19 @@
       "statement_id": "sha256:f90dbc0b35c3bdbc537dfcb72f340babf1ac55dc4329af1a2965f0b4abce37dc",
       "line": 169,
       "signature": "theorem ordered_transfer_cost (C L H : Measure ℝ) [IsFiniteMeasure C] [IsProbabilityMeasure L] [IsProbabilityMeasure H] (m : ℝ≥0) (c : ℝ) (hL : ∀ᵐ x ∂L, x ≤ c) (hH : ∀ᵐ y ∂H, c ≤ y) : CostTransport.wassersteinCostCoupling (fun x y : ℝ => |x - y|) (C + m • L) (C + m • H) = (m : ℝ≥0∞) * ((∫⁻ x, ENNReal.ofReal (c - x) ∂L) + ∫⁻ y, ENNReal.ofReal (y - c) ∂H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/RestrictedSignedProfileExtension.extension_characterization": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/RestrictedSignedProfileExtension",
+      "name": "CostTransport.RestrictedSignedProfileExtension.extension_characterization",
+      "kind": "theorem",
+      "statement_id": "sha256:f758a38d21206a9dd92a41b36af5ba01e727735dc130a7d1422725cd72f4be9a",
+      "line": 47,
+      "signature": "theorem extension_characterization (P : Measure X) [IsProbabilityMeasure P] (S : Set X) (hS : MeasurableSet S) (h : X → ℝ) (hm : Measurable h) {Δ m : ℝ} (hΔ : 0 ≤ Δ) (hcap : ∀ᵐ x ∂P.restrict S, |h x| ≤ Δ) : let p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
