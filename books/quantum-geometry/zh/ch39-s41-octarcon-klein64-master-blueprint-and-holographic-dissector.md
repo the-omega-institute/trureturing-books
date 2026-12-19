@@ -93,9 +93,9 @@ $$
 | $2\cdot4^m$ | $m+2$ 或 $m+3$ |
 | $3\cdot4^m$ | $m+3$ |
 
-中间一行在 $m=212$ 时恰需 $214$ 位，到了 $m=213$ 就恰需 $216$ 位。对每一个允许的前缀和标号，这两个深度的 $2^m B_P(s)$ 分别落在 $(0.50242,0.51138)$ 和 $(0.48896,0.49790)$，位于 $1/2$ 两侧。证明以 Nicolas 的显式约数和估计、前 $1000$ 个非平凡零点的正纵标及其余项界包住两次读数。[前缀极小值推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425837582) · [显式界与数值证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426225850)。
+中间一行在 $m=212$ 时恰需 $214$ 位，到了 $m=213$ 就恰需 $216$ 位。对每一个允许的前缀和标号，这两个深度的 $2^m B_P(s)$ 分别落在 $(0.50242,0.51138)$ 和 $(0.48896,0.49790)$，位于 $1/2$ 两侧。计算把 Nicolas 对一般整数和巨大丰数的约数和估计代入前缀界，再用前 $1000$ 个非平凡零点的正纵标及尾权重界给余量做区间包围。[Nicolas 原文](https://doi.org/10.1007/s11139-021-00491-y) · [精度区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a1e2b2fb50c4e620866ee40bacb3416a00be6957/experiments/quantum-geometry/replay/robin-prefix-precision.py#L54)。
 
-从任意非负指数开始，在连续 $10^{20}$ 个指数中，超过 $80\%$ 的指数对所有这些前缀和标号都恰需 $m+2$ 位，超过 $10^{-8}$ 的指数对它们都恰需 $m+3$ 位。[窗口界推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426001025) · [区间计算](https://github.com/the-omega-institute/trureturing-experiments/pull/742)。
+从任意非负指数开始，在连续 $10^{20}$ 个指数中，超过 $80\%$ 的指数对所有这些前缀和标号都恰需 $m+2$ 位，超过 $10^{-8}$ 的指数对它们都恰需 $m+3$ 位。低档比例由截断零点和的窗口均值、二阶矩及单侧切比雪夫不等式给出。高档比例用七个频率的非负傅里叶权重估计。复算用有限频率分离界控制窗口误差，并扣除至多 $60000$ 个未覆盖的早期指数。[窗口界复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a1e2b2fb50c4e620866ee40bacb3416a00be6957/experiments/quantum-geometry/replay/robin-prefix-precision.py#L123)。
 
 **一段实测记录要验几个整数？** 让三种初始循环标号各自解读同一份蓝图。记 $Q=106\cdot31^3=3157846$，$M$ 为 $\operatorname{lcm}(1,\ldots,Q)$ 的奇部。若 $M\nmid q$，从 $q$ 补任意个算术零门得到的合法整数 $n=64^kq>5040$ 都满足 Robin 严格不等式。因为补零保持奇素数的赋值，而任何非正端点必须含 $Q$ 以内的每个奇素数幂。这个整除筛由已验证的初段和 Axler 对约数和的显式上界得到。[Morrill–Platt 定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6) · [Axler 定理 2](https://doi.org/10.1007/s11139-022-00683-0)
 
