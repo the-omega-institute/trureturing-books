@@ -1,0 +1,379 @@
+import { isDeepStrictEqual } from 'node:util';
+import { cjkLeftovers, overflowX, session, settle, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
+
+const BOOK = 'quantum-geometry';
+const ID = 'u64-fractran-prime-zeckendorf-sandbox';
+const PRIMES = [2, 3, 5, 7, 11, 13];
+const FRACTIONS = [[455, 33], [11, 13], [1, 11], [3, 7], [11, 2], [1, 3]];
+const WORDS = Array.from({ length: 64 }, (_, i) => i);
+const WEIGHTS = [1, 2, 3, 5, 8, 13];
+const COSMIC = 2n ** 88n * 3n ** 54n * 5n ** 33n;
+const CODES = [
+  { exponents: [1, 1, 1, 1, 0, 1], fields: ['011', '011', '011', '011', '11', '011'], length: 17, value: 2730n },
+  { exponents: [88, 54, 33], fields: ['00000000011', '0000000011', '000000011'], length: 30, value: COSMIC },
+  { exponents: [87, 53, 32, 1, 0, 1], fields: ['1010101011', '010101011', '10101011', '011', '11', '011'], length: 35, value: COSMIC * 91n / 30n },
+];
+const CARDS = [
+  { id: 'carry-free-bitboard', step: 3, max: 4, lead: '42 → 21', detail: '0x8040201008240201' },
+  { id: 'smooth-gaps', step: 0, max: 3, lead: '[5, 7, 11, 13]', detail: / = 9$/u },
+  { id: 'conway-fractran', step: 25, max: 25, lead: '15625', detail: /× 1\/3 · (Halt|停机)$/u },
+  { id: 'klein64-zeckendorf', step: 42, max: 63, lead: '42 ↦ 20', detail: '101010₂ · 2 + 5 + 13 = 20' },
+  { id: 'prime-zeck64', step: 2, max: 2, lead: /35 (bits|位)$/u, detail: '[87, 53, 32, 1, 0, 1]' },
+];
+
+const T = await session();
+const { page, check } = T;
+const equal = (label, actual, expected) => check(label, isDeepStrictEqual(actual, expected),
+  'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
+const state = () => page.evaluate(() => window.__VIZ_API__.state);
+const readout = async () => [
+  await page.locator('#readout').textContent(),
+  await page.locator('#readoutDetail').textContent(),
+];
+const strip = () => page.locator('#stripData code').allTextContents();
+const external = new Set();
+T.context.on('request', (request) => {
+  if (new URL(request.url()).origin !== T.origin) external.add(request.url());
+});
+
+async function mathematics() {
+  const audit = await page.evaluate(() => window.__VIZ_API__.audit());
+  const { bitboard, smooth, fractran, klein64, primeZeck64 } = audit;
+  equal('micro-X mask flips odd/even bits and is involutive',
+    [bitboard.evenMask, bitboard.flippedMask, bitboard.maskRoundTrip],
+    ['0x5555555555555555', '0xaaaaaaaaaaaaaaaa', '0x5555555555555555']);
+  equal('diagonal spine and its micro-X image, fixed under macro/micro transpose',
+    [bitboard.diagonal, bitboard.flippedDiagonal, bitboard.transposedDiagonal],
+    ['0x8040201008040201', '0x4080102004080102', '0x8040201008040201']);
+  equal('micro-X permutes each of the 64 individual bits', bitboard.flipIndices, WORDS.map(i => i ^ 1));
+  equal('macro/micro transpose permutes each of the 64 individual bits', bitboard.transposeIndices,
+    WORDS.map(i => 8 * (i % 8) + Math.floor(i / 8)));
+  equal('transpose swaps bits 42 and 21', [bitboard.transposeIndices[42], bitboard.transposeIndices[21]], [21, 42]);
+
+  equal('nine smooth values in 1..16', smooth.lattice.map(({ value }) => value), [1, 2, 3, 4, 6, 8, 9, 12, 16]);
+  check('every smooth point has the correct exponent coordinates', smooth.lattice.every(({ a, b, value }) =>
+    Number.isInteger(a) && a >= 0 && Number.isInteger(b) && b >= 0 && 2 ** a * 3 ** b === value));
+  equal('four holes coprime to six', smooth.holes, [5, 7, 11, 13]);
+  equal('Catalan gap', smooth.catalanGap, 1);
+  equal('Pythagorean comma', smooth.comma, { numerator: 531441, denominator: 524288, difference: 7153 });
+
+  equal('Conway six-prime program and 25 transitions', [fractran.primes, fractran.fractions, fractran.steps, fractran.trace.length],
+    [PRIMES, FRACTIONS, 25, 26]);
+  let integer = 108n;
+  let applied = null;
+  for (const [step, entry] of fractran.trace.entries()) {
+    // Select the first fraction whose product divided by the denominator is integral.
+    const next = FRACTIONS.findIndex(([n, d]) => integer * BigInt(n) % BigInt(d) === 0n);
+    const product = entry.exponents.reduce((p, e, i) => p * BigInt(PRIMES[i]) ** BigInt(e), 1n);
+    equal('FRACTRAN state ' + step, [entry.value, entry.applied, entry.next, product.toString()],
+      [integer.toString(), applied, next < 0 ? null : next, integer.toString()]);
+    if (next >= 0) {
+      const [n, d] = FRACTIONS[next];
+      integer = integer * BigInt(n) / BigInt(d);
+      applied = next;
+    }
+  }
+  equal('FRACTRAN final state is halted at 5^6', fractran.trace.at(-1),
+    { value: '15625', applied: 5, next: null, exponents: ['0', '0', '6', '0', '0', '0'] });
+
+  const legal = WORDS.filter(word => !word.toString(2).includes('11')).map(word => ({
+    word, value: WEIGHTS.reduce((sum, weight, i) => sum + ((word >> i) & 1) * weight, 0),
+  }));
+  equal('Klein64 accepts exactly the 21 no-adjacent-ones words', [klein64.count, klein64.valid], [21, legal]);
+  equal('Klein64 values biject onto 0..20', klein64.valid.map(({ value }) => value).sort((a, b) => a - b),
+    Array.from({ length: 21 }, (_, i) => i));
+  equal('Klein64 ceiling 42 maps to 20', [klein64.ceilingWord, klein64.valid.at(-1), klein64.ceilingTerms],
+    [42, { word: 42, value: 20 }, [2, 5, 13]]);
+
+  for (const [index, key] of ['pivot', 'cosmic', 'transition'].entries()) {
+    const code = primeZeck64[key];
+    const expected = CODES[index];
+    const stream = expected.fields.join('');
+    const word = BigInt('0b' + [...stream].reverse().join('')).toString();
+    equal(key + ' exact LSB-first code and lossless round trip',
+      [code.exponents, code.fields, code.stream, code.word, code.length, code.terminators, code.value],
+      [expected.exponents.map(String), expected.fields, stream, word, expected.length, expected.fields.length, expected.value.toString()]);
+    check(key + ' each field ends at its first 11 delimiter', code.fields.every(field =>
+      field.endsWith('11') && !field.slice(0, -1).includes('11')));
+  }
+  equal('2730 occupies 11 payload and 6 terminator bits', [primeZeck64.pivot.length - primeZeck64.pivot.terminators, primeZeck64.pivot.terminators], [11, 6]);
+  equal('cosmic integer is 76 decimal digits and exceeds 10^75', [primeZeck64.cosmic.decimalDigits, primeZeck64.cosmic.above10To75], [76, true]);
+  equal('prime-exponent transition applies 91/30', [primeZeck64.transition.numerator, primeZeck64.transition.denominator], [91, 30]);
+}
+
+async function encodingBoundaries() {
+  const result = await page.evaluate(async () => {
+    const { packPrimeZeck64: pack, unpackPrimeZeck64: unpack, primeZeckTransition: transition } =
+      await import(new URL('./main.js', location.href));
+    const rejects = (fn) => {
+      try { fn(); return false; } catch (error) { return error instanceof RangeError; }
+    };
+    // All small exponent vectors on the first three axes, including internal and trailing zeroes.
+    let mismatch = null;
+    for (let a = 0n; a <= 8n; a++) for (let b = 0n; b <= 8n; b++) for (let c = 0n; c <= 8n; c++) {
+      const input = [a, b, c];
+      const canonical = input.slice(0, input.findLastIndex(e => e !== 0n) + 1);
+      if (String(unpack(pack(input).word)) !== String(canonical)) mismatch = input.map(String);
+    }
+    return {
+      mismatch,
+      empty: [String(pack([0n, 0n]).word), unpack(0n)],
+      blocked: transition(pack([1n]).word, 91n, 30n),
+      invalid: [
+        rejects(() => pack([-1n])), rejects(() => pack(Array(7).fill(1n))),
+        rejects(() => pack([10n ** 30n])), rejects(() => unpack(-1n)),
+        rejects(() => unpack(1n << 64n)), rejects(() => unpack(1n)),
+        rejects(() => unpack(3n)),
+      ],
+    };
+  });
+  equal('729 small exponent vectors round trip canonically', result.mismatch, null);
+  equal('integer one uses the empty code and inapplicable transition is disabled', [result.empty, result.blocked], [['0', []], null]);
+  equal('invalid and out-of-width codes reject', result.invalid, Array(7).fill(true));
+}
+
+async function cardReadout(label, card) {
+  const [lead, detail] = await readout();
+  for (const [name, actual, expected] of [['lead', lead, card.lead], ['detail', detail, card.detail]]) {
+    check(label + ' exact ' + name, expected instanceof RegExp ? expected.test(actual) : actual === expected, actual);
+  }
+}
+
+async function bitboardColors(label, step) {
+  // Inspect the top faces sent to the real scene, in board order, independently of mesh grouping.
+  const tiles = await page.evaluate(() => {
+    const scene = TRV.solids[0];
+    const poly = scene.poly;
+    const tops = [];
+    scene.poly = (key, mesh, style) => {
+      for (const face of mesh.faces) {
+        const points = face.map(i => mesh.vertices[i]);
+        if (points[0][2] < 0 || !points.every(p => p[2] === points[0][2])) continue;
+        const [x, y] = [0, 1].map(axis => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
+        tops.push({ x, y, color: style.color });
+      }
+      return poly(key, mesh, style);
+    };
+    try {
+      scene.refresh();
+      TRV.kit.flush();
+    } finally {
+      scene.poly = poly;
+    }
+    const colors = tops.sort((a, b) => b.y - a.y || a.x - b.x).map(tile => tile.color);
+    return {
+      count: colors.length,
+      diagonal: colors.flatMap((color, i) => color === TRV.palette.violet ? [i] : []),
+      focus: colors.flatMap((color, i) => color === TRV.palette.magenta ? [i] : []),
+    };
+  });
+  const diagonal = step === 1 ? 0x4080102004080102n : 0x8040201008040201n;
+  equal(label + ' scene diagonal and permuted bit at step ' + step, tiles, {
+    count: 64,
+    diagonal: WORDS.filter(i => (diagonal & (1n << BigInt(i))) !== 0n),
+    focus: [[42, 43, 42, 21, 42][step]],
+  });
+}
+
+async function pauseWithSpace(label, target) {
+  await target.focus();
+  // Capture both sides of the actual key event, including the exact slider value.
+  const paused = await page.evaluate(() => {
+    const before = [scrollX, scrollY];
+    document.addEventListener('keydown', (event) => {
+      window.__pauseObservation = [before, [scrollX, scrollY], window.__VIZ_API__.state.playing,
+        document.querySelector('#now').value, event.defaultPrevented, document.activeElement.id];
+    }, { once: true });
+    return before;
+  });
+  await page.keyboard.press('Space');
+  const pause = await page.evaluate(() => window.__pauseObservation);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const targetId = await target.getAttribute('id');
+  equal(label + ' Space pauses without scrolling or moving the clock',
+    [pause, await page.evaluate(() => [scrollX, scrollY]), (await state()).playing, await page.locator('#now').inputValue(),
+      await page.locator('#play').getAttribute('aria-pressed'), await page.evaluate(() => document.activeElement.id)],
+    [[paused, paused, false, pause[3], true, targetId], paused, false, pause[3], 'false', targetId]);
+}
+
+async function controls(lang) {
+  const label = lang + ' standalone';
+  const choose = async (id) => {
+    await page.locator('#presets [data-preset="' + id + '"]').click();
+    await settle(page);
+  };
+  const jump = async (value) => {
+    await page.locator('#choices [data-jump="' + value + '"]').click();
+    await settle(page);
+  };
+  equal(label + ' opens at the stopped bitboard transpose', await state(),
+    { preset: CARDS[0].id, lens: 'num', step: 3, max: 4, playing: false });
+  equal(label + ' all five preset buttons exist', await page.locator('#presets [data-preset]').evaluateAll(nodes => nodes.map(n => n.dataset.preset)), CARDS.map(c => c.id));
+  equal(label + ' 22 unique Lean evidence links', await page.evaluate(() => new Set(window.__VIZ_API__.leanGids).size), 22);
+  await cardReadout(label, CARDS[0]);
+  await bitboardColors(label, 3);
+  const exact = await readout();
+  const caption = await page.locator('#stageDetail').textContent();
+  await page.locator('#lensToggle [data-lens="model"]').click();
+  await settle(page);
+  equal(label + ' model lens keeps arithmetic and step', [(await state()).lens, (await state()).step, await readout()], ['model', 3, exact]);
+  check(label + ' model lens changes the caption', await page.locator('#stageDetail').textContent() !== caption);
+  await page.locator('#lensToggle [data-lens="num"]').click();
+  await settle(page);
+  equal(label + ' NUM restores exact caption', await page.locator('#stageDetail').textContent(), caption);
+
+  await jump(0);
+  await bitboardColors(label, 0);
+  const handle = page.locator('#stageHandle');
+  await handle.press('ArrowRight');
+  await settle(page);
+  equal(label + ' stage handle advances to micro-X flip', [(await state()).step, ...(await readout())],
+    [1, '42 → 43', '0x4080182004080102']);
+  await bitboardColors(label, 1);
+  await handle.press('ArrowRight');
+  await settle(page);
+  equal(label + ' second flip restores the bitboard', [ (await state()).step, ...(await readout()) ],
+    [2, '43 → 42', '0x8040241008040201']);
+  await bitboardColors(label, 2);
+  await page.locator('#now').press('End');
+  await settle(page);
+  equal(label + ' timeline reaches second transpose', [(await state()).step, ...(await readout())],
+    [4, '21 → 42', '0x8040241008040201']);
+  await bitboardColors(label, 4);
+
+  await choose(CARDS[1].id);
+  await cardReadout(label, CARDS[1]);
+  equal(label + ' exact smooth lattice strip', await strip(), ['1', '2', '3', '4', '6', '8', '9', '12', '16']);
+  await jump(2);
+  equal(label + ' Catalan gap readout', await readout(), ['9 − 8 = 1', '2³ · 3² · Δ = 1']);
+  await jump(3);
+  equal(label + ' comma readout', await readout(), ['531441 / 524288', '2¹⁹ · 3¹² · Δ = 7153']);
+
+  await choose(CARDS[2].id);
+  await cardReadout(label, CARDS[2]);
+  await jump(0);
+  equal(label + ' start FRACTRAN at 108', [(await state()).step, (await readout())[0]], [0, '108']);
+  await jump('next');
+  equal(label + ' next FRACTRAN step', [(await state()).step, (await readout())[0]], [1, '594']);
+  await jump('previous');
+  equal(label + ' previous FRACTRAN step', [(await state()).step, (await readout())[0]], [0, '108']);
+  await handle.click();
+  equal(label + ' pointer use leaves the handle focused', await page.evaluate(() => document.activeElement.id), 'stageHandle');
+  await page.keyboard.press('Space');
+  const started = await state();
+  check(label + ' Space on the focused handle starts and advances playback', started.playing &&
+    await until(page, () => window.__VIZ_API__.state.playing && window.__VIZ_API__.state.step > 0));
+  await jump(0);
+  await page.locator('#play').click();
+  check(label + ' clock advances before handle pause', await until(page, () => {
+    const s = window.__VIZ_API__.state;
+    return s.playing && s.step > 0;
+  }));
+  await pauseWithSpace(label + ' focused handle', handle);
+  await jump(0);
+  await page.locator('#play').click();
+  check(label + ' play advances the clock', await until(page, () => {
+    const s = window.__VIZ_API__.state;
+    return s.playing && s.step > 0;
+  }));
+  await pauseWithSpace(label, page.locator('#stage'));
+
+  await choose(CARDS[3].id);
+  await cardReadout(label, CARDS[3]);
+  await jump(3);
+  check(label + ' illegal word 3 is marked as adjacent ones', /3 · (Adjacent ones|含相邻的 1)/u.test((await readout())[0]));
+  await choose(CARDS[4].id);
+  for (const [i, code] of CODES.entries()) {
+    await jump(i);
+    equal(label + ' PrimeZeck64 frame ' + i,
+      [(await state()).step, ...(await readout()), await strip()],
+      [i, code.length + (lang === 'en' ? ' bits' : ' 位'), '[' + code.exponents.join(', ') + ']',
+        code.fields.map((field, axis) => PRIMES[axis] + ' · ' + field)]);
+  }
+  await page.locator('#infoBtn').click();
+  check(label + ' theory drawer opens', await page.locator('#drawer').isVisible());
+  await page.keyboard.press('Escape');
+  check(label + ' Escape closes theory drawer', await page.locator('#drawer').isHidden());
+  if (lang === 'en') equal(label + ' no visible Chinese', await cjkLeftovers(page), []);
+}
+
+async function embed(lang, card) {
+  const label = lang + ' embed ' + card.id;
+  await T.goto(BOOK, ID, '?lang=' + lang + '&embed=1&preset=' + card.id);
+  await settle(page);
+  equal(label + ' loads linked stopped frame', await state(),
+    { preset: card.id, lens: 'num', step: card.step, max: card.max, playing: false });
+  check(label + ' embed mode', await page.locator('html').getAttribute('data-embed') !== null);
+  check(label + ' shows experiment caption', await page.locator('.tour-note').isVisible());
+  await cardReadout(label, card);
+  const caption = page.locator('#stageDetail');
+  const frames = {
+    'carry-free-bitboard': [[0, '0x8040241008040201', '0x8040201008040201'],
+      [1, '0x4080182004080102', '0x4080102004080102'], [3, '42 → 21', '0x8040201008240201']],
+    'smooth-gaps': [[0, '[5, 7, 11, 13]', '= 9'], [2, '9 − 8 = 1'], [3, '531441 / 524288', 'Δ = 7153']],
+    'conway-fractran': [[0, '108', '0/25'], [25, '15625', '25/25']],
+    'klein64-zeckendorf': [[42, '42 ↦ 20', '2 + 5 + 13 = 20']],
+    'prime-zeck64': [[0, '2730', '17', '(11+6)'], [1, '30', '[88, 54, 33]'], [2, '35', '[87, 53, 32, 1, 0, 1]']],
+  };
+  for (const [step, ...values] of frames[card.id]) {
+    await page.locator('#now').fill(String(step));
+    await settle(page);
+    const text = await caption.innerText();
+    check(label + ' visible exact caption at step ' + step,
+      await caption.isVisible() && values.every(value => text.includes(value)), text);
+    if (card.id === 'carry-free-bitboard') await bitboardColors(label, step);
+  }
+  if (card.id === 'carry-free-bitboard') {
+    const slider = page.locator('#now');
+    await slider.press('Home');
+    await page.evaluate(() => {
+      const samples = [];
+      const observer = new MutationObserver(() => {
+        const current = window.__VIZ_API__.state;
+        if (current.playing) samples.push([current.step, Number(document.querySelector('#now').value)]);
+      });
+      observer.observe(document.querySelector('#tau'), { childList: true, subtree: true });
+      window.__stopSliderWatch = () => { observer.disconnect(); return samples; };
+    });
+    await page.locator('#play').click();
+    check(label + ' playback advances', await until(page, () => window.__VIZ_API__.state.step >= 1));
+    await page.locator('#stage').focus();
+    await page.keyboard.press('Space');
+    const samples = await page.evaluate(() => window.__stopSliderWatch());
+    check(label + ' slider and scene stay synchronized during playback',
+      samples.length > 0 && samples.every(([step, sliderStep]) => step === sliderStep), JSON.stringify(samples));
+    const pausedStep = (await state()).step;
+    equal(label + ' paused slider matches the scene', Number(await slider.inputValue()), pausedStep);
+    await slider.press('ArrowRight');
+    await settle(page);
+    equal(label + ' next arrow moves one visible step', (await state()).step, Math.min(pausedStep + 1, card.max));
+  }
+  equal(label + ' fits the book frame', [await overflowX(page),
+    await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)], [0, 0]);
+  if (lang === 'en') equal(label + ' no visible Chinese', await cjkLeftovers(page), []);
+}
+
+try {
+  await T.goto(BOOK, ID, '?lang=en');
+  await settle(page);
+  await mathematics();
+  await encodingBoundaries();
+  if (T.results.every(({ ok }) => ok)) {
+    for (const lang of ['zh', 'en']) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await T.goto(BOOK, ID, '?lang=' + lang);
+      await settle(page);
+      await controls(lang);
+      await page.setViewportSize({ width: 334, height: 500 });
+      for (const card of CARDS) await embed(lang, card);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await stageFirstChecks(T, BOOK, ID, { solid: true });
+  }
+} catch (error) {
+  check('browser suite completes', false, error.stack || String(error));
+} finally {
+  equal('no console errors, page errors or failed requests', T.errors, []);
+  equal('no external requests in standalone labs or linked cards', [...external], []);
+  await T.finish();
+}
