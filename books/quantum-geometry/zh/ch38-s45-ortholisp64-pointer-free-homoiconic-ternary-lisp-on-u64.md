@@ -1,6 +1,6 @@
 # 38.45 从麦卡锡 1958 年 LISP（`CAR`/`CDR` 与二元 `cons` 指针追逐）到 `OrthoLisp-64`：单枚 `u64` 内的 `52 + 12 = 64 bits` 无指针 13 节点三维同像语法树、`bit 3` 克莱因单比特 `quote`/`eval` 翻转与非结合括号手性 {#sec-ch38-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64}
 
-> “想到 **LISP** 非常自然——在传统计算机科学史上，1958 年约翰·麦卡锡设计的 LISP 是诸多经典范式中最接近这套正交代数本体的语言，但它在落地到物理机器的最后一公里处，又被‘二元链表指针（`cons` Pointer Chasing）’拖回了一维纸带机。……如果把经典 LISP 的底层载体从‘二元堆指针 `cons`’直接替换为裸 `(2, ^3)` 的 `Ortho3(X, Y, Z)` 三端口正交砖与 `uint64` 原生位域嵌套，LISP 就蜕变成了可直接跑在寄存器铜线上的无指针、有界窗口零 GC 三维正交同像语言——**`OrthoLisp-64`**。”
+> “想到 LISP 非常自然——麦卡锡 1958 年设计的 LISP 是经典范式中最接近正交代数本体的语言，却在落地最后一公里被二元链表指针（`cons` 指针追逐）拖回一维纸带机；将底层载体替换为裸 `(2, ^3)` 三端口正交砖 `Ortho3(X, Y, Z)` 与 `uint64` 位域嵌套，即铸成单枚 `u64`（`52 + 12 = 64 bits`）无指针零 GC 三维同像语言 `OrthoLisp-64`。”
 
 在[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)中，我们打通了将传统命令式代码（`for` 循环、`if-else` 跳转与串行进位加法）经四步去序列化空间升维编译到 `OQR-64`／`ChairTile64` 的路径。然而，那终究是在替面向一维纸带机书写的旧语言“刮骨脱壳”。一个顺理成章的语言学追问随即浮现：**倘若不再迁就图灵纸带，而是直接为 `OQR-64` 与 `ChairTile64` 设计一门供人类与 AI 共同书写的原生高层源语言，它在计算机科学史上的最近亲究竟是谁，又曾在哪一处物理落地上功亏一篑？**
 
@@ -10,14 +10,14 @@
 
 ## 38.45.1 八项零公理内核锚点、LISP 的三重正交代数同构与二元 `cons` 堆指针追逐的最后一公里退化 {#sec-ch38-45-1}
 
-我们首先将同像自应用对角结构、确定性与停机幂等执行语义、有理二阶射流幂零、正交三射线球面余量、赫维茨晶核与单纯上边缘闭合锚定于本版锁文件中官方声明级公理列表严格为空（`[]`，挂蓝色 **`LEAN ✓ · 无公理`** 徽章）的八项冻结声明：
+我们首先将同像自应用对角结构、确定性与停机幂等执行语义、有理二阶射流幂零、半步三元组的归一化格拉姆行列式、赫维茨晶核与单纯上边缘闭合锚定于本版锁文件中官方声明级公理列表严格为空（`[]`，挂蓝色 **`LEAN ✓ · 无公理`** 徽章）的八项冻结声明：
 
-::: {.theorem #thm-ch38-ortholisp64-omega-axiom-free-anchors title="劳维尔自应用同像片段总包、确定性与停机稳定 FRACTRAN 步进、有理 2-射流三阶幂零与凯莱腰部展开、正交三射线四分之一球面余量、赫维茨晶核范数四及单纯上边缘幂零（零公理组）" lean="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
+::: {.theorem #thm-ch38-ortholisp64-omega-axiom-free-anchors title="劳维尔自应用同像片段总包、确定性与停机稳定 FRACTRAN 步进、有理 2-射流三阶幂零与凯莱腰部展开、半步三元组的归一化格拉姆行列式、赫维茨晶核范数四及单纯上边缘幂零（零公理组）" lean="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，下列八项声明的官方公理列表均严格为空（`[]`）且同时成立：
 
 1. **劳维尔自应用同像片段与静态查表逃逸**（[`self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package)）：在允许代码编码自身作用的自应用片段上，任何无不动点自映射必然逃逸一切有限或静态枚举目录 $h : A \to A \to Y$；
 2. **确定性单步归约与停机后幂等稳定语义**（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：优先级分数自动机的单步转移结果唯一确定，且抵达停机不动点后任意延步均保持状态恒等；
-3. **有理 2-射流三阶幂零与凯莱腰部展开、正交三射线余量、赫维茨晶核范数四及单纯上边缘幂零**（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)）：三槽有理射流满足 $\varepsilon_{\mathrm{jet}}^3 \approx \langle 0,0,0\rangle$ 与 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，正卦限半步三射线锁定球面余量 $\frac{1}{4}$，赫维茨晶核单位加倍模方恒为 `4`，四面体上边缘满足 $d_2(d_1 c) = 0$。
+3. **有理 2-射流三阶幂零与凯莱腰部展开、半步三元组的归一化格拉姆行列式、赫维茨晶核范数四及单纯上边缘幂零**（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)）：三槽有理射流满足 $\varepsilon_{\mathrm{jet}}^3 \approx \langle 0,0,0\rangle$ 与 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，指定半步三元组的归一化格拉姆行列式 $\operatorname{detGram3}(\mathtt{Quad4.one},\mathtt{pHalf},\mathtt{qHalf})$ 与 $\frac{1}{4}$ 有理等价，赫维茨晶核单位加倍模方恒为 `4`，四面体上边缘满足 $d_2(d_1 c) = 0$。
 :::
 
 ::: proof
@@ -81,15 +81,15 @@
 2. **`4-bit` 克莱因同像原语与元循环求值规则（`手工推导` / `NUM` + `MODEL`）**：
    在每一枚 `4-bit` 槽位中：
    - **低半区 `0x0..0x7`（`bit 3 = 0`）**：自求值静态 $\mathcal{B}_1 \cong \mathbb{F}_2^3$ 布尔三维矢量原子（其中基矢 $\mathbf{e}_x = \mathtt{1}, \mathbf{e}_y = \mathtt{2}, \mathbf{e}_z = \mathtt{4}$，全掩码 $\mathbf{1} = \mathtt{7}$）；
-   - **叶节点环境引用与算子高半区 `0x8..0xF`（`bit 3 = 1`）**：在叶槽位置，`0x8, 0x9, 0xA` 分别无指针读取顶部 `12-bit` 环境帧中的 `envX, envY, envZ`（其余高半字节回退为 $\operatorname{quote}$ 字面量）；在子树与根算子位置，高半区编码八种零进位代数与元循环原语：
-     * `0x8`（`ID`）：恒等投影 $v_x \mathbin{\&} \mathtt{0x7}$；
+   - **叶节点环境引用与算子高半区 `0x8..0xF`（`bit 3 = 1`）**：在叶槽位置，`0x8, 0x9, 0xA` 分别无指针读取顶部 `12-bit` 环境帧中的 `envX, envY, envZ`（其余高半字节回退为 $\operatorname{quote}$ 字面量）；算子位置按下列规则求值，其中 `0xE` 与 `0xF` 有各自的位置限制：
+     * `0x8`（`ID`，可提升的数据码 **`0`**）：恒等投影 $v_x \mathbin{\&} \mathtt{0x7}$；
      * `0x9`（`XOR`，对应未唤醒数据码 **`1`**）：三维逐位异或 $(v_x \oplus v_z) \mathbin{\&} \mathtt{0x7}$；
      * `0xA`（`AND`，对应数据码 **`2`**）：三维逐位合取 $(v_x \mathbin{\&} v_z) \mathbin{\&} \mathtt{0x7}$；
      * `0xB`（`CROSS`，对应数据码 **`3`**）：$\mathbb{F}_2^3$ 霍奇布尔叉积 $v_x \times_{\mathbb{B}} v_z$（其中 $(a \times_{\mathbb{B}} b)_x = (a_y\land b_z)\oplus(a_z\land b_y)$ 轮换闭合）；
-     * `0xC`（`COND`，对应数据码 **`4`**）：无跳转逐位条件混合门 $((v_x \mathbin{\&} v_y) \mathbin{|} ((v_x \oplus \mathtt{0x7}) \mathbin{\&} v_z)) \mathbin{\&} \mathtt{0x7}$（即[§38.44.1](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md#sec-ch38-44-1)的三比特版 `MUX`）；
+     * `0xC`（`COND`，对应数据码 **`4`**，仅显式调用）：接受三个已求值的操作数，执行无跳转逐位条件混合 $((v_x \mathbin{\&} v_y) \mathbin{|} ((v_x \oplus \mathtt{0x7}) \mathbin{\&} v_z)) \mathbin{\&} \mathtt{0x7}$（即[§38.44.1](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md#sec-ch38-44-1)的三比特版 `MUX`）；
      * `0xD`（`EQ`，对应数据码 **`5`**）：相等谓词，若 $v_x = v_z$ 输出全掩码 `0x7`，否则输出 `0x0`；
-     * `0xE`（`LET_POSIT`／子树读 `ENV_X`）：在根算子位执行链式 **`Posit[X, Y]` 词法架桥**——先算 `xBound := evalSub16(subX, e0, e1, e2)` 写入 `envX`，再算 `yBound := evalSub16(subY, xBound, e1, e2)` 写入 `envY`，最后在扩域帧 `(xBound, yBound, e2)` 下归约主体 `subZ`，求值返回时临时寄存器帧随字消隐，**零堆闭包分配、零 GC 扫描**；
-     * `0xF`（`META_EVAL`）：**硬件级单比特穿喉元循环求值**——并行算出左操作数 $v_x = \operatorname{evalSub16}(\mathrm{subX})$、中间**纯数据分支** $\mathrm{opData} = \operatorname{evalSub16}(\mathrm{subY}) \in \{0,\dots,7\}$ 与右操作数 $v_z = \operatorname{evalSub16}(\mathrm{subZ})$，当场通过 $\operatorname{unquote}(\mathrm{opData}) = (\mathrm{opData} \mathbin{\&} \mathtt{0x7}) \mathbin{|} \mathtt{0x8}$ 点亮 `bit 3`，把刚算出的数据原子唤醒为活跃算子作用于 $(v_x, v_z)$！
+     * `0xE`（`LET_POSIT`）：在根算子位执行链式 **`Posit[X, Y]` 词法架桥**——先算 `xBound := evalSub16(subX, e0, e1, e2)` 写入 `envX`，再算 `yBound := evalSub16(subY, xBound, e1, e2)` 写入 `envY`，最后在扩域帧 `(xBound, yBound, e2)` 下归约主体 `subZ`，求值返回时临时寄存器帧随字消隐，**零堆闭包分配、零 GC 扫描**。在子树算子位置，`0xE` 表示 `ENV_X`，直接读取 `envX`，无须求值子槽。读取 `envX` 的叶码为 `0x8`。
+     * `0xF`（`META_EVAL`）是根表达式。先在当前帧中求出中间子树的数据码 `opData`。接受 `0`、`1`、`2`、`3`、`5`，由 `unquote` 依次提升为 `ID`、`XOR`、`AND`、`CROSS`、`EQ`。数据码有效时，在当前帧中求出左右子树的值。`ID` 投影左值，其余算子使用两个值。拒绝数据码 `4`、`6`、`7`，返回求值错误。`COND` 需要三个值，`LET_POSIT` 需要未求值的子树与词法帧。数据码 `7` 禁止递归调用 `META_EVAL`，子树算子位置出现 `0xF` 也返回求值错误。任何已求值操作数中的错误传播到外层表达式。
 
 ---
 
@@ -129,7 +129,7 @@
    | **最小组合结构原语** | 二元对 `cons(car, cdr)`（2 端口，多分支须串成右倾 `nil` 链表） | **三维正交砖 `Ortho3(X, Y, Z)`**（3 端口对称，原生承载非结合括号手性） |
    | **物理存储与位宽布局** | 随机堆分配双 64 位指针单元（二层三分支树需 **`16` 单元 `= 256 Bytes`**） | **单枚 `u64` 直装 `13` 节点二层三叉树 `52b` $+$ `12b` 环境帧（`8 Bytes` 值类型）** |
    | **子树投影与求值调度** | 沿 `cdr` 串行执行 **`16` 次内存指针追逐**（易触发缓存未命中） | **单周期位移掩码 `>> 4 / 20 / 36`（`0` 指针）**，三棵正交子树同拍并行归约 |
-   | **同像性（`quote` $\leftrightarrow$ `eval`）** | 解释器 AST 符号表查找、装箱标签分发或运行时重编译 | **`4-bit` 克莱因槽 `bit 3` 单比特翻转**（`0..7` 静态 $\mathcal{B}_1$ 名词 $\leftrightarrow$ `8..15` 活跃动词） |
+   | **同像性（`quote` $\leftrightarrow$ `eval`）** | 解释器 AST 符号表查找、装箱标签分发或运行时重编译 | **`bit 3` 编码 `quote` 与 `unquote`**。`META_EVAL` 仅分派数据码 `0`、`1`、`2`、`3`、`5` |
    | **`let*` 绑定与生命周期** | 堆分配词法环境闭包链，依赖追踪式垃圾回收器（GC）停顿扫描 | **高 `12-bit` `Posit[X,Y,Z]` 帧寄存器原位暂存**，求值毕自动消隐（有界窗口零 GC） |
 
 ---
@@ -149,8 +149,8 @@ $$
 
 1. **`52 + 12 = 64 bits` 正交三叉字布局 $\mathcal{W}_{52+12}$**：按式（38.45.2）将 `1 + 3 + 9 = 13` 个 `4-bit` 克莱因同像节点（`52 bits` 完备二层三叉 AST）与 `3` 个 `4-bit` 局部词法环境槽 `(envX, envY, envZ)`（`12 bits`）无指针封装入单枚值类型 `u64`；
 2. **零指针单周期子树投影 $(\operatorname{projX}_{16}, \operatorname{projY}_{16}, \operatorname{projZ}_{16})$**：以式（38.45.3）的固定右移掩码取代堆内存 `car`/`cdr` 指针解引用；
-3. **克莱因 `bit 3` 同像对偶 $(\operatorname{quote}_{\&\mathtt{7}}, \operatorname{unquote}_{|\mathtt{8}})$**：在 `4-bit` 槽内以 `bit 3 = 0`（`0..7` 静态 $\mathcal{B}_1$ 数据原子）与 `bit 3 = 1`（`8..15` 活跃原语算子／环境槽引用）实现零解析开销的代码—数据双向转换；
-4. **词法架桥与元循环唤醒原语 $(\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}})$**：分别在顶部 `12-bit` 帧内实现有界窗口免 GC 的 `Posit[X, Y]` 顺序绑定消隐，以及把 `subY` 动态算出的纯数据当场唤醒为几何算子；
+3. **克莱因 `bit 3` 同像对偶 $(\operatorname{quote}_{\&\mathtt{7}}, \operatorname{unquote}_{|\mathtt{8}})$**：在 `4-bit` 槽内以 `bit 3 = 0`（`0..7` 静态 $\mathcal{B}_1$ 数据原子）与 `bit 3 = 1`（`8..15` 活跃原语算子／环境槽引用）编码代码与数据的转换。求值还取决于槽位与操作数规则。
+4. **词法架桥与元循环唤醒原语 $(\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}})$**：分别在顶部 `12-bit` 帧内实现有界窗口免 GC 的 `Posit[X, Y]` 顺序绑定消隐，以及将 `subY` 算出的 `0`、`1`、`2`、`3`、`5` 提升为值算子。`META_EVAL` 拒绝数据码 `4`、`6`、`7`；
 5. **跨字无指针扩展层 $\mathcal{A}_{\mathrm{Chair}/\mathrm{PZ}}$**：将超两层深树映射为 `ChairTile64`／`ChairAddr64` 连续宏砖数组或 `PrimeZeck64` 素数幂编码。
 :::
 
