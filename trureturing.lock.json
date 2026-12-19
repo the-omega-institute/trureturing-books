@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "00bff9f736415d5ac8b78853c288d760eaa37db0",
-  "pinned_at": "2026-12-19T11:49:32Z",
+  "commit": "a516467419a25a2bbf2400f9efd1955034d8e415",
+  "pinned_at": "2026-12-19T13:03:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21486,6 +21486,19 @@
       "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
       "line": 301,
       "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization.exists_geometric_graph": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization",
+      "name": "CostTransport.OrderedJointQuantization.exists_geometric_graph",
+      "kind": "theorem",
+      "statement_id": "sha256:9d82108938f412c1b0fa3d0c9b8ad4bb15b5998047ee67ef54e8df741167250b",
+      "line": 278,
+      "signature": "theorem exists_geometric_graph (μ : Measure ℝ) [IsFiniteMeasure μ] (S : Set ℝ) (hS : MeasurableSet S) (hμ : ∀ᵐ w ∂μ, w ∈ S) (hpos : ∀ w ∈ S, 0 < w) (F : ℝ → ℝ) (hF : Measurable F) (hFi : Integrable F μ) (a q b η : ℝ) (ha : 0 < a) (hq : 1 ≤ q) (n m : ℕ) (v : ℝ) (hv : v ∈ S) : let A",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
