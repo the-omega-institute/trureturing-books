@@ -1438,6 +1438,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.36.2 第 2 条末（$64 \times 64$ 刘维尔转移秩 `64 → 8 → 1` 对比崔秩段之后、第 3 条之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `liouville-choi-64-8-1-duality` |
 | 第三十八章 | §38.36.3 末（秩—零度商余总账与条件性零空间质量诠释对照表之后、§38.36.4 之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `jet-nilpotent-rank-nullspace-mass` |
 | 第三十八章 | §38.36 末（转入 §38.37 过渡段之后） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` 完整实验室 |
+| 第三十八章 | §38.40.1 末（$\mathcal{K}_{2,3}$ 三阶包络与 $\pi_{\mathrm{macro}}$ $8 \times 512$ 纤维段之后、§38.40.2 之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `tensor-fibers` |
+| 第三十八章 | §38.40.2 末（`PrimeZeck64` `13` 位编码段之后、桥接段之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `qr-spacetime` |
+| 第三十八章 | §38.40.2 末（`reg0` 桥接段之后、§38.40.3 之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `prime-zeck64` |
+| 第三十八章 | §38.40.3 末（`32` 子句 `3-CNF` 护城河段之后、§38.40.4 之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `posit-x` |
+| 第三十八章 | §38.40.4 四视图表与携带证明验证段之后、定义 `def-ch38-oqrc-formal-computation-and-oqr64-model` 之前 | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `oqr64-register` |
+| 第三十八章 | §38.40 末（全节总结段之后、转入 §38.41 过渡段之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
