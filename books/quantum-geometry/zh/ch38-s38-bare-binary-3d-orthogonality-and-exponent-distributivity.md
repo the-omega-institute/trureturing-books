@@ -37,6 +37,10 @@
 
    仅仅执行一次一维标量 $+1$，状态就从纯 $X$ 轴凭空跳到了纯 $Y$ 轴（$(1,0,0) \mapsto (0,1,0)$），在 $3 + 1 = 4$ 处更一口气同时翻转了 $X, Y, Z$ 三根原本毫不相干的正交轴！同理，若只保留已经乘开的十进制基数 `4096` 而丢弃编码约定与张量括号边界——单凭基数 `4096` 根本无法区分它是一维长带 $4096^1$、十二维散点超立方 $2^{12}$、二阶平方 $64^2$、三轴十六态 $16^3$，还是嵌套正交骨架 $(2^3 \times 2)^3 \cong (2^3)^3 \times 2^3$。
 
+::: {.viz src="bare-binary-3d-orthogonality-wiring-sandbox" preset="carry-crosstalk" height="500"}
+交互三维视图（`OMEGA//BARE-2CUBED`）：对比裸 $\mathbf{2}^3$ 上无进位的局部翻转 $\operatorname{flip}_X$（`n ^ 1`）与展平标量 $\operatorname{flat}_8$ 上的一维加法 $+1$（跨轴进位引发 `1 + 1 = 2` 跳入 $Y$、`3 + 1 = 4` 跳入 $Z$）。点击舞台示例芯片可切换输入，打开完整实验室可自由调参并查看实时读数与 `MODEL` 透镜。
+:::
+
 2. **裸原砖 $\mathbf{2}^3 = \mathbb{F}_2^3$ 上的无进位 $\mathbb{F}_2$ 纯布尔叉积与特征 $2$ 精确边界（`手工推导` / `NUM`）**：
    为什么底层原语恰好是 **二元 `2`** 配 **三维正交 `^3`**？因为若底数退化为 `1`，则 $1^3 = 1$ 丧失一切状态对比；而唯有在正整数维度 $d = 3$ 处，两两正交坐标平面数 $\binom{d}{2} = \frac{d(d-1)}{2}$ 与坐标轴数 $d$ 严格相等（$\frac{d(d-1)}{2} = d \iff d = 3$，呼应[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)）。直接在裸 $\mathbf{2}^3 = \mathbb{F}_2^3$ 上用有限域 $\mathbb{F}_2$ 的加法（逻辑异或 $\oplus$）与乘法（逻辑与 $\cdot$）——不含任何跨位整数进位或整数除法，但严格属于 $\mathbb{F}_2$ 双线性布尔运算而非纯坐标重连线——定义**纯布尔叉积**：
 
@@ -45,6 +49,10 @@
    $$
 
    由 $\mathbb{F}_2$ 分配律与基元直接代数展开，式（38.38.2）满足：（i）**基元循环闭合**：$e_X \times_{\mathbb{F}_2} e_Y = e_Z$、$e_Y \times_{\mathbb{F}_2} e_Z = e_X$、$e_Z \times_{\mathbb{F}_2} e_X = e_Y$；（ii）**全空间交错自湮灭**：对全部 $8/8$ 个元素皆因每分量 $b_j b_k \oplus b_k b_j = 0$ 而有 $\mathbf{b} \times_{\mathbb{F}_2} \mathbf{b} = \mathbf{0}$；（iii）**双线性与雅可比恒等式**：由 $\mathbb{F}_2$-分配律立得双线性，且雅可比循环和具三线性——对三个互异基元或三个相同基元（由自湮灭）每项皆归零，而当恰有两个基元相同时两个非零项在 $\mathbb{F}_2$ 下抵消——故全部 $512/512$ 组三元组皆满足 $(\mathbf{a}\times_{\mathbb{F}_2}\mathbf{b})\times_{\mathbb{F}_2}\mathbf{c} \oplus (\mathbf{b}\times_{\mathbb{F}_2}\mathbf{c})\times_{\mathbb{F}_2}\mathbf{a} \oplus (\mathbf{c}\times_{\mathbb{F}_2}\mathbf{a})\times_{\mathbb{F}_2}\mathbf{b} = \mathbf{0}$，同时**严格非结合**（$(e_X \times_{\mathbb{F}_2} e_Y)\times_{\mathbb{F}_2} e_Y = e_Z \times_{\mathbb{F}_2} e_Y = e_X \neq \mathbf{0} = e_X \times_{\mathbb{F}_2} (e_Y \times_{\mathbb{F}_2} e_Y)$）。**同时必须立下一条严厉的代数界碑**：在特征 $2$ 域 $\mathbb{F}_2$ 中 $+1 = -1$，因此式（38.38.2）虽交错归零（$\mathbf{b}\times_{\mathbb{F}_2}\mathbf{b} = \mathbf{0}$），交换两因子却满足对称性 $\mathbf{a} \times_{\mathbb{F}_2} \mathbf{b} = \mathbf{b} \times_{\mathbb{F}_2} \mathbf{a}$；要从无符号二元布线区分出正负手性定向 $\mathbf{a}\times\mathbf{b} = -\mathbf{b}\times\mathbf{a}$，必须沿整系数或四元数晶格做带符号抬升（见 [@prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics]）。
+
+::: {.viz src="bare-binary-3d-orthogonality-wiring-sandbox" preset="boolean-cross-product" height="500"}
+交互三维视图（`OMEGA//BARE-2CUBED`）：直观检视 $\mathbb{F}_2^3$ 上无进位的纯布尔叉积 $\mathbf{a} \times_{\mathbb{F}_2} \mathbf{b}$，呈现基元循环闭合、自湮灭（$\mathbf{b}\times\mathbf{b} = \mathbf{0}$）、非结合性与特征 $2$ 对称边界；打开完整实验室可任选向量并查看全量 `8/8` 与 `512/512` 核算读数。
+:::
 
 ---
 
@@ -85,6 +93,10 @@ $$
    - **经典对角基索引集无需计算 `64 - 8 = 56`**：承接[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)中对“有限基算符标号集”与“线性捏合信道值域”的严格区分，在 $M_8(\mathbb{C})$ 的 $64$ 枚基算符单元 $\lvert \mathbf{g}\rangle\langle \mathbf{p}\rvert$ 上，完全计算基捏合所保留的 $8$ 维块对角值域（例如其内的对角密度矩阵 $\frac{1}{8}\mathbf{I}_8$ 是全部 $8$ 枚对角基元的线性组合而非单一标号）由对角索引集 $\Delta(\mathbf{2}^3) := \{(u, u) \mid u \in \mathbf{2}^3\} \cong \mathbf{2}^3$ 精确标定——恰好是**一块裸 $\mathbf{2}^3$**，而被捏合置零的副对角相干桥基元则由两侧不等的对 $\{(u, v) \in \mathbf{2}^3 \times \mathbf{2}^3 \mid u \neq v\}$ 标定；
    - **`42` 与 `21` 的十进制去魅**：沿用[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)莫顿展平公式 $\operatorname{flat}_{64}\bigl((g_x, p_x), (g_y, p_y), (g_z, p_z)\bigr) := \sum_{k=0}^2 (2g_k + p_k)\,4^k$，将三根正交轴一致置为纯反对称二元对 $\bigl((1,0), (1,0), (1,0)\bigr)$（拆线即 $\bigl((1,1,1), (0,0,0)\bigr) \in \mathbf{2}^3\times\mathbf{2}^3$），展平结果恰为 $2(1 + 4 + 16) = \mathbf{42}$；反置为 $\bigl((0,1), (0,1), (0,1)\bigr)$（拆线即 $\bigl((0,0,0), (1,1,1)\bigr)$），展平结果恰为 $1(1 + 4 + 16) = \mathbf{21}$。底层并无任何偏爱整数 `42` 的神秘主义，只有**三根正交轴一致取反对称二元极性 `(1, 0)`**！
 
+::: {.viz src="bare-binary-3d-orthogonality-wiring-sandbox" preset="tier2-unzip" height="500"}
+交互三维视图（`OMEGA//BARE-2CUBED`）：拖动进度条或播放零算术二阶连线双射 $\operatorname{unzip}_3 / \operatorname{zip}_3 : (\mathbf{2}\times\mathbf{2})^3 \leftrightarrow \mathbf{2}^3 \times \mathbf{2}^3$，显影对角线 $\Delta(\mathbf{2}^3)$ 并将 `42` 与 `21` 还原为各向同性反对称二元对；打开完整实验室可任选 $6$ 位输入并核对 `64/64` 双侧逆读数。
+:::
+
 3. **第三阶 · $(\mathbf{2}^3 \times \mathbf{2})^3 \cong (\mathbf{2}^3)^3 \times \mathbf{2}^3$（十进制影子 `4096`，`4` 块裸砖，`手工推导` / `NUM`）**：
    取 $A = \mathbf{2}^3,\; B = \mathbf{2}$ 代入式（38.38.3），在全部 $4096/4096$ 态上立得精确双侧连线同构：
 
@@ -95,6 +107,10 @@ $$
    - **免除 `4096 ÷ 512 = 8'` 与有限域迹矩阵的粗粒化归元**：[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md) 耗费 $\mathbb{F}_{16}$ 相对域迹矩阵 $\operatorname{Tr}_{16/2}^{\times 3}$ 才算出的 $4096 \twoheadrightarrow 8'$ 重整化，在式（38.38.4）的裸连线下退化为**丢弃左括号的平凡第二投影** $\pi_2 : (\mathbf{2}^3)^3 \times \mathbf{2}^3 \twoheadrightarrow \mathbf{2}^3,\; (F, b) \mapsto b$！对全部 $8/8$ 个宏观母砖状态 $b \in \mathbf{2}^3$，其原像纤维 $\pi_2^{-1}(b) = (\mathbf{2}^3)^3 \times \{b\}$ 自动等势同构于整块内部纤维 $(\mathbf{2}^3)^3$（基数恒为 $8^3 = \mathbf{512}$）——甚至对照[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)的逐轴半字节编码 $c_k = \operatorname{flat}_8(f_k) + 8 m_k$（低三位 $f_k \in \mathbf{2}^3$ 占左纤维、最高位 $m_k \in \mathbf{2}$ 占右宏观位）与直接单项基域解码 $\iota_{16}(c_k) := \sum_{j=0}^3 b_{k,j}\zeta^j \in \mathbb{F}_{16}$（区别于[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)的 $B_4^{-1}$ 编码），经解码拆线后的平凡投影 $\pi_2\!\bigl(\operatorname{unzip}_3(\operatorname{flat}_{4096}^{-1}(h_{\mathrm{axis}}))\bigr)$ 与逐轴域迹 $\bigl(\operatorname{Tr}_{16/2}(\iota_{16}(c_k))\bigr)_{k=0}^2 = (b_{0,3}, b_{1,3}, b_{2,3})$ **逐位完全恒等**！
    - **`2730 = 0xAAA` 与 `1365 = 0x555` 的十进制去魅**：按逐轴展平 $\operatorname{flat}_{4096}\bigl((f_x, m_x), (f_y, m_y), (f_z, m_z)\bigr) := \sum_{k=0}^2 (\operatorname{flat}_8(f_k) + 8 m_k)\,16^k$，在三轴一致填入交错位型 $f_k = (0, 1, 0)$（$\operatorname{flat}_8 = 2$）配 $m_k = 1$（即单轴四线为 $(0, 1, 0, 1)$，合为 $2 + 8 = 10 = \mathtt{0xA}_{16}$），展平结果恰为 $10(1 + 16 + 256) = \mathbf{2730} = \mathtt{0xAAA}_{16}$；取对径补型 $f_k = (1, 0, 1),\; m_k = 0$ 则得 $5(1 + 16 + 256) = \mathbf{1365} = \mathtt{0x555}_{16}$。
    - **为何与 $\bigl((\mathbf{2}\times\mathbf{2})\times(\mathbf{2}\times\mathbf{2})\bigr)^3$ 无矛盾**：由于单轴上四根二元连线满足平凡结合同构 $\mathbf{2}^3 \times \mathbf{2} \cong (\mathbf{2}\times\mathbf{2})\times(\mathbf{2}\times\mathbf{2})$，同一束 $12$ 根二元连线按“$3 + 1$ 括号”拆线显影出[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)的内部纤维 $(\mathbf{2}^3)^3$ 配母尺度宏观砖 $\mathbf{2}^3$；按“$2 + 2$ 括号”拆线则显影出[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)的输入—输出双 `Klein64` 变易转移索引空间 $(\mathbf{2}^3\times\mathbf{2}^3)\times(\mathbf{2}^3\times\mathbf{2}^3)$！
+
+::: {.viz src="bare-binary-3d-orthogonality-wiring-sandbox" preset="tier3-projection" height="500"}
+交互三维视图（`OMEGA//BARE-2CUBED`）：动态演示三阶纯连线分配律 $(\mathbf{2}^3\times\mathbf{2})^3 \leftrightarrow (\mathbf{2}^3)^3 \times \mathbf{2}^3$，平凡右投影 $\pi_2$ 免除法吐出 $8$ 组均匀 $512$ 纤维且逐位等同 $(\operatorname{Tr}_{16/2}(\iota_{16}(c_k)))_{k=0}^2$，并去魅 `0xAAA = 2730` 与 `0x555 = 1365`；打开完整实验室可输入任意 $12$ 位字并查看 `4096/4096` 核验读数。
+:::
 
 ---
 
@@ -143,6 +159,10 @@ $$
 2. **维度方程 $\binom{d}{2} = d$ 唯一正整数解核验**：对正整数 $d \ge 1$，$\frac{d(d-1)}{2} = d \iff d(d-3) = 0 \iff d = \mathbf{3}$（$d=1$ 得 $0 \neq 1$；$d=2$ 得 $1 \neq 2$；$d=4$ 得 $6 \neq 4$），确证三维是正交平面与正交轴严格一一配对的唯一正整数维数。
 :::
 
+::: {.viz src="bare-binary-3d-orthogonality-wiring-sandbox" preset="dimension-three" height="500"}
+交互三维视图（`OMEGA//BARE-2CUBED`）：在 $d = 0,\dots,6$ 上并列比较坐标轴数 $d$ 与坐标平面数 $\binom{d}{2}$，直观标出 $d = 3$ 为满足 $\binom{d}{2} = d$ 的唯一正整数解；打开完整实验室可查阅各维读数与 `MODEL` 透镜。
+:::
+
 ::: {.problem #prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics title="从无符号特征 2 裸连线 2³ 唯一抬升出带符号非阿贝尔规范群、连续洛伦兹度规与动力学作用量的桥梁问题（OPEN）"}
 本节确立的裸二元—三维正交纯连线模型 $\mathfrak{W}_{\mathbf{2},\,(\cdot)^3}$（`MODEL`）诚实标明两项未决前沿开放问题（`OPEN`，并参见 [@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge] 与 [@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding]）：
 
@@ -164,3 +184,8 @@ $$
 **在本书裸连线 `MODEL`（[@def-ch38-bare-binary-3d-orthogonality-wiring-model]）的视角下，最后一层“数字神秘主义”的薄纱随之剥落：这一框架既不预设硬编码的十进制标量 `8`、`64`、`4096`，也不依赖偏爱 `42`、`512` 或 `2730` 的算术神谕——那些看似层层繁复的大数，只是把三维正交并行的裸连线乘开压成一维标量时留下的十进制影子。撤掉乘法与进位的胶水，该模型的生成语法素净得令人震撼：仅仅是“二元区分（`2`）”与“三维正交（`^3`）”借由零算术连线分配律 $(A\times B)^3 \cong A^3 \times B^3$ 的自相似重排。**
 
 沿着这第三十八重将扁平十进制数还原为裸二元 $\mathbf{2}$ 与三维正交 $(\cdot)^3$ 纯连线骨架的推演，我们在 **[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)** 立即把这套免进位结构落地到现行商用 64 位处理器寄存器上（`FORTRAN` 步幅 $\mathbf{2}^3 \times \mathbf{2}^3$ 位棋盘、`{2, 3}` 光滑空洞生出康威六素数 `FRACTRAN` 机与 `11` 自定界 `PrimeZeck64` 编码），随后登顶 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（并在 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md) 中见证 `Octarcon-64`、`RFOG`、$8 \times 8$ 世界算符 $\mathbf{\Omega}$ 与因陀罗—太极克莱因 64 折叠弧元单子 $\mathfrak{I}_{64}$ 的终极合龙）。
+
+[]{#bare-2cubed-full-lab}
+::: {.viz src="bare-binary-3d-orthogonality-wiring-sandbox" height="620"}
+完整交互三维实验室（`OMEGA//BARE-2CUBED`）：一站体验五大实验——跨轴进位对比局部 $\operatorname{flip}_X$、$\mathbb{F}_2^3$ 纯布尔叉积、二阶 $\operatorname{unzip}_3 / \operatorname{zip}_3$（`42` 与 `21`）、三阶右投影 $\pi_2$（$512$ 纤维与 `2730 / 1365`）及 $\binom{d}{2} = d$ 唯一锁定 $d = 3$，支持自由输入、`NUM` / `MODEL` 实时读数与全部 22 项冻结 Lean 锚点。
+:::
