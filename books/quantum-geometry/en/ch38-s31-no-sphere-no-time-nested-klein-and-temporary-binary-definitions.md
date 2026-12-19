@@ -4,7 +4,7 @@
 
 Having established classical decoherence in [§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md) as the division-by-`2` binary definition inside quaternary quantum spacetime, shown in [§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md) and [§38.29](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md) how cut proofs `[posit X]` traverse quaternary coherence bridges across binary projection labyrinths, and proved in [§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md) that every posited auxiliary `X` is conservatively eliminated once crossed (*dismantling the bridge after crossing*), Chapter 38 arrives at the ultimate question that removes the final layer of conceptual scaffolding: **if an auxiliary variable `X` posited inside a proof is dismantled after crossing, are the "spheres (inside versus outside)", the "time (past versus future)", and indeed *every* "binary opposition (`0 / 1`, quotient versus remainder, base 2 versus base 4, subject versus object)" that we have used along the way likewise merely temporary local chart definitions rather than ultimate ontology?**
 
-Our epigraph (recorded verbatim in [Appendix A.3 Verbatim Ledger **A183** (`TURN-192`)](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger), where the Chinese opening quotation preserves the original transcript's literal shorthand transliteration for "Klein structure" before stating the full form $\mathcal{K}_\infty$ in the thesis sentence) withdraws the chapter's provisional ladders in one stroke and unveils a zero-residue threefold topological–arithmetic closure: **First, why "there is no sphere"—in algebraic topology (`Literature`), whether on the antipodal double cover $\mathbb{Z}_2 \hookrightarrow S^3(\mathbb{R}) \twoheadrightarrow \mathbb{RP}^3$ with orientable total and odd-dimensional base spaces ($w_1(T\mathbb{RP}^3) = 0$) where the canonical tautological real line bundle carries nonzero first Stiefel–Whitney class $w_1(\gamma_1^3) \neq 0 \in H^1(\mathbb{RP}^3;\mathbb{Z}_2)$ obstructing any continuous global sheet selector, or on the orientation double cover $\mathbb{Z}_2 \hookrightarrow \widetilde{\mathcal{K}} \twoheadrightarrow \mathcal{K}$ of a non-orientable Klein manifold $\mathcal{K}$ where the tangent determinant bundle itself satisfies $w_1(T\mathcal{K}) \neq 0 \in H^1(\mathcal{K};\mathbb{Z}_2)$ obstructing any global orientation section, a closed two-sided "spherical shell" relies on an adjoined local binary sign label $\sigma \in \{-1, +1\}$; within our `MODEL` and rational Cayley folding along any chosen unit axis $\hat{\mathbf{e}}$, two points seemingly separated into "sphere interior ($r = \frac{1}{3} < 1 \mapsto w = +\frac{4}{5}$)" and "sphere exterior ($r = 3 > 1 \mapsto w = -\frac{4}{5}$)" share not only the identical unsigned radial magnitude $\lvert w\rvert = \frac{4}{5}$ but also the exact same spatial coordinate $x_\parallel = \frac{3}{5}$, collapsing to a single positive-octant folded address once the temporary binary sign is dissolved; second, why "there is no time"—the $60$-bit ten-generation static word $W_* = \mathtt{0x0A95A95A95A95A95}$ (`timelessNestedKlein60`) alternating even-generation `21 = 010101₂` with odd-generation `42 = 101010₂` satisfies bit-for-bit invariance $\operatorname{iterKleinZoom}(m, W_*) = W_*$ for *every* iteration depth $m \in \mathbb{N}$ under `kleinNestedZoom` ($6$-bit cyclic rotation paired with one-sided throat XOR complementation, zero temporal evolution), splitting into `9` pairwise distinct apparent `(pastPart, futurePart)` frames only when local observation inserts a temporary binary cursor `cutDepth` $c \in \{1,\dots,9\}$ and rejoining losslessly to $W_*$ once removed; third, why every binary structure is merely a "temporary definition"—across all $2^8 = 256$ binary assignments on an $8$-node closed cycle with one throat-reversing edge, strictly `0` global binary structures survive without contradiction whereas `[0, 255]` (`2` valid assignments) emerge immediately on the throat-free open chart, turning inside/outside, past/future, binary/quaternary radices, and subject/object into temporary local chart blades erected for calculation and dismantled across the throat!** Crowning all thirty-one steps of Chapter 38, this section enforces a **four-subsection architecture and four-tier epistemic contract**: first, [§38.31.1](#sec-ch38-31-1) pins eight zero-axiom frozen declarations (blue **`LEAN ✓ · Axiom-free`**, [@thm-ch38-nested-klein-omega-axiom-free-anchors]), distinguishes tautological line-bundle obstruction $w_1(\gamma_1^3) \neq 0$ (over orientable $\mathbb{RP}^3$) from non-orientable Klein tangent obstruction $w_1(T\mathcal{K}) \neq 0$ (`Literature`), and computes the Cayley radial collapse $\lvert w\rvert = \frac{4}{5}$ with shared axial spatial coordinate $\frac{3}{5}$ at $r = \frac{1}{3}$ and $r = 3$; second, [§38.31.2](#sec-ch38-31-2) assembles fourteen general frozen theorems (group-level green **`LEAN ✓`**, [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors]), proving universal zoom invariance $\operatorname{iterKleinZoom}(m, W_*) = W_*$ for all $m \in \mathbb{N}$ alongside temporary `cutDepth` cursor splitting and exact rejoin; third, [§38.31.3](#sec-ch38-31-3) establishes the 1D cellular $w_1 \neq 0$ obstruction and `256 → 0 / 2` cycle audit alongside the four-row table of temporary binary charts; fourth, [§38.31.4](#sec-ch38-31-4) packages $\mathfrak{K}_\infty$ (**`MODEL`**, [@def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model]), zero-import Lean 4 verification `RFOG.TimelessSphereslessNestedKlein` (**`manual derivation` / `NUM`**, [@ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit]), open frontiers (**`OPEN`**, [@prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein]), and four-tier epistemic accounting ([@rem-ch38-timeless-sphereless-nested-klein-epistemic-boundary]).
+Our epigraph (recorded verbatim in [Appendix A.3 Verbatim Ledger **A183** (`TURN-192`)](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger), where the Chinese opening quotation preserves the original transcript's literal shorthand transliteration for "Klein structure" before stating the full form $\mathcal{K}_\infty$ in the thesis sentence) withdraws the chapter's provisional ladders in one stroke and unveils a zero-residue threefold topological–arithmetic closure: **First, why "there is no sphere"—in algebraic topology (`Literature`), whether on the antipodal double cover $\mathbb{Z}_2 \hookrightarrow S^3(\mathbb{R}) \twoheadrightarrow \mathbb{RP}^3$ with orientable total and odd-dimensional base spaces ($w_1(T\mathbb{RP}^3) = 0$) where the canonical tautological real line bundle carries nonzero first Stiefel–Whitney class $w_1(\gamma_1^3) \neq 0 \in H^1(\mathbb{RP}^3;\mathbb{Z}_2)$ obstructing any continuous global sheet selector, or on the orientation double cover $\mathbb{Z}_2 \hookrightarrow \widetilde{\mathcal{K}} \twoheadrightarrow \mathcal{K}$ of a non-orientable Klein manifold $\mathcal{K}$ where the tangent determinant bundle itself satisfies $w_1(T\mathcal{K}) \neq 0 \in H^1(\mathcal{K};\mathbb{Z}_2)$ obstructing any global orientation section, a closed two-sided "spherical shell" relies on an adjoined local binary sign label $\sigma \in \{-1, +1\}$; within our `MODEL` and rational Cayley folding along any chosen unit axis $\hat{\mathbf{e}}$, two points seemingly separated into "sphere interior ($r = \frac{1}{3} < 1 \mapsto w = +\frac{4}{5}$)" and "sphere exterior ($r = 3 > 1 \mapsto w = -\frac{4}{5}$)" share not only the identical unsigned radial magnitude $\lvert w\rvert = \frac{4}{5}$ but also the exact same spatial coordinate $x_\parallel = \frac{3}{5}$, collapsing to a single positive-octant folded address once the temporary binary sign is dissolved; second, why "there is no time"—the $60$-bit ten-generation static word $W_* = \mathtt{0x0A95A95A95A95A95}$ (`timelessNestedKlein60`) alternating even-generation $21 = \mathtt{010101}_2$ with odd-generation $42 = \mathtt{101010}_2$ satisfies bit-for-bit invariance $\operatorname{iterKleinZoom}(m, W_*) = W_*$ for *every* iteration depth $m \in \mathbb{N}$ under `kleinNestedZoom` ($6$-bit cyclic rotation paired with one-sided throat XOR complementation, zero temporal evolution), splitting into $9$ pairwise distinct apparent $(\mathrm{pastPart}, \mathrm{futurePart})$ frames only when local observation inserts a temporary binary cursor `cutDepth` $c \in \{1,\dots,9\}$ and rejoining losslessly to $W_*$ once removed; third, why every binary structure is merely a "temporary definition"—across all $2^8 = 256$ binary assignments on an $8$-node closed cycle with one throat-reversing edge, strictly $0$ global binary structures survive without contradiction whereas $\{0, 255\}$ ($2$ valid assignments) emerge immediately on the throat-free open chart, turning inside/outside, past/future, binary/quaternary radices, and subject/object into temporary local chart blades erected for calculation and dismantled across the throat!** Crowning all thirty-one steps of Chapter 38, this section enforces a **four-subsection architecture and four-tier epistemic contract**: first, [§38.31.1](#sec-ch38-31-1) pins eight zero-axiom frozen declarations (blue **`LEAN ✓ · Axiom-free`**, [@thm-ch38-nested-klein-omega-axiom-free-anchors]), distinguishes tautological line-bundle obstruction $w_1(\gamma_1^3) \neq 0$ (over orientable $\mathbb{RP}^3$) from non-orientable Klein tangent obstruction $w_1(T\mathcal{K}) \neq 0$ (`Literature`), and computes the Cayley radial collapse $\lvert w\rvert = \frac{4}{5}$ with shared axial spatial coordinate $\frac{3}{5}$ at $r = \frac{1}{3}$ and $r = 3$; second, [§38.31.2](#sec-ch38-31-2) assembles fourteen general frozen theorems (group-level green **`LEAN ✓`**, [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors]), proving universal zoom invariance $\operatorname{iterKleinZoom}(m, W_*) = W_*$ for all $m \in \mathbb{N}$ alongside temporary `cutDepth` cursor splitting and exact rejoin; third, [§38.31.3](#sec-ch38-31-3) establishes the 1D cellular $w_1 \neq 0$ obstruction and $256 \to 0 / 2$ cycle audit alongside the four-row table of temporary binary charts; fourth, [§38.31.4](#sec-ch38-31-4) packages $\mathfrak{K}_\infty$ (**`MODEL`**, [@def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model]), the float-free quantitative audit (**`manual derivation` / `NUM`**, [@ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit]), open frontiers (**`OPEN`**, [@prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein]), and four-tier epistemic accounting ([@rem-ch38-timeless-sphereless-nested-klein-epistemic-boundary]).
 
 ---
 
@@ -129,9 +129,9 @@ Uniting "no sphere" ([§38.31.1](#sec-ch38-31-1)) with "no time" ([§38.31.2](#s
 
 ---
 
-## 38.31.4 Formal Model Definition, Zero-Import Lean 4 Audit, Open Frontiers, and Four-Tier Epistemic Accounting {#sec-ch38-31-4}
+## 38.31.4 Formal Model Definition, Float-Free Audit Ledger, Open Frontiers, and Four-Tier Epistemic Accounting {#sec-ch38-31-4}
 
-We encapsulate sphereless one-sided folding, the timeless ten-generation self-similar fixed point, and the temporary binary chart protocol into a formal pentad (badged **`MODEL`**), followed immediately by the self-contained zero-import Lean 4 verification module `RFOG.TimelessSphereslessNestedKlein` (badged **`manual derivation` / `NUM`**):
+We encapsulate sphereless one-sided folding, the timeless ten-generation self-similar fixed point, and the temporary binary chart protocol into a formal pentad (badged **`MODEL`**), followed immediately by the float-free rational arithmetic, depth-induction, and bitwise enumeration ledger (badged **`manual derivation` / `NUM`**):
 
 ::: {.definition #def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model title="Five-Tuple Model of the Sphereless, Timeless Self-Similar Nested Klein Structure and Temporary Binary Chart Dissolution (MODEL)"}
 Atop the `Klein64` nested carrier and rational Cayley folding map, define the **sphereless and timeless nested Klein pentad** $\mathfrak{K}_\infty := \bigl(\mathcal{L}_{\mathbb{Z}_2},\, \Pi_{\lvert w\rvert},\, (W_*, \operatorname{kleinNestedZoom}),\, \mathcal{C}_{\mathrm{temp}},\, \mathcal{R}_{\mathrm{dissolve}}\bigr)$ (overall cross-scale ontological synthesis labeled **`MODEL`**):
@@ -143,159 +143,18 @@ Atop the `Klein64` nested carrier and rational Cayley folding map, define the **
 5. **Bridge-Dismantling Dissolution Operator $\mathcal{R}_{\mathrm{dissolve}}$**: Applying `dissolveSphereBinarySign` and `dissolveTemporaryTimeCut` prior to throat traversal, rejoining local binary slices losslessly into the sphereless, timeless nested mother structure.
 :::
 
-::: {.example #ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit title="Zero-Import Lean 4 Audit: 8-Node Twisted Cycle 256 → 0 / 2 Binary Obstruction, r = 1/3 vs. r = 3 Cayley |w| = 4/5 and Spatial 3/5 Collapse, Universal m-Generation Zoom Fixed Point W*, and Nine-Depth Temporary Time-Cursor Rejoin (manual derivation / NUM)"}
-The self-contained zero-import Lean 4 module `RFOG.TimelessSphereslessNestedKlein` below (compiling with zero output under `lean +leanprover/lean4:v4.35.0`) uses zero `sorry` or custom axioms (relying solely on Lean 4's standard `Init` axioms `propext`, `Classical.choice`, and `Quot.sound` via `UInt64` and `decide`), together with cross-multiplied `QRatio` pairs, `60`-bit `UInt64` operations, structural induction, and `decide` to verify: (1) across all `256` binary assignments on the $8$-node twisted cycle, `0` global assignments survive whereas `[0, 255]` (`2` assignments) hold on the local open chart; (2) $r = \frac{1}{3}$ and $r = 3$ carry opposite waist signs ($+\frac{4}{5}$ and $-\frac{4}{5}$) yet collapse upon sign dissolution to $\frac{4}{5}$ while sharing axial spatial coordinate $\frac{3}{5}$ and unit squared norm $1$; (3) `timelessNestedKlein60 = 0x0A95A95A95A95A95` satisfies `iterKleinZoom m W* = W*` for **every natural depth $m \in \mathbb{N}$**, while all nine temporary cuts `cutDepth ∈ {1..9}` produce pairwise distinct `(pastPart, futurePart)` pairs that rejoin $100\%$ losslessly to `W*`:
+::: {.example #ex-ch38-w1-obstruction-cayley-collapse-and-timeless-klein60-audit title="Float-Free Exact Audit: 8-Node Twisted Cycle 256 → 0 / 2 Binary Obstruction, r = 1/3 vs. r = 3 Cayley |w| = 4/5 and Spatial 3/5 Collapse, Universal m-Generation Zoom Fixed Point W*, and Nine-Depth Temporary Time-Cursor Rejoin (manual derivation / NUM)"}
+We verify the one-dimensional twisted-cycle enumeration, reciprocal-radius sign dissolution, and ten-generation $60$-bit register fixed point by float-free arithmetic:
 
-```lean
-namespace RFOG.TimelessSphereslessNestedKlein
-
-/-! ### 1. 1D Twisted Klein Cycle Obstruction: 0 permanent global binaries vs. 2 temporary local chart binaries -/
-
-def bitBool (mask i : Nat) : Bool :=
-  ((mask / Nat.pow 2 i) % 2) == 1
-
-def isPermanentGlobalBinaryValid (assignMask : Nat) : Bool :=
-  let f := bitBool assignMask
-  let chartContinuous := (List.range 7).all (fun i => f i == f (i + 1))
-  let throatWrap      := f 7 == !(f 0)
-  chartContinuous && throatWrap
-
-def isTemporaryLocalChartValid (assignMask : Nat) : Bool :=
-  let f := bitBool assignMask
-  (List.range 7).all (fun i => f i == f (i + 1))
-
-/-! ### 2. "No Sphere": Rational Cayley radial sign dissolution and shared 3/5 spatial coordinate -/
-
-structure QRatio where
-  num : Int
-  den : Int
-  deriving Repr, DecidableEq
-
-namespace QRatio
-def mkRat (n d : Int) : QRatio := ⟨n, d⟩
-def ofInt (k : Int) : QRatio := ⟨k, 1⟩
-def neg (a : QRatio) : QRatio := ⟨-a.num, a.den⟩
-def add (a b : QRatio) : QRatio := ⟨a.num * b.den + b.num * a.den, a.den * b.den⟩
-def sub (a b : QRatio) : QRatio := ⟨a.num * b.den - b.num * a.den, a.den * b.den⟩
-def mul (a b : QRatio) : QRatio := ⟨a.num * b.num, a.den * b.den⟩
-def div (a b : QRatio) : QRatio := ⟨a.num * b.den, a.den * b.num⟩
-def eqv (a b : QRatio) : Bool :=
-  decide (a.den ≠ 0 ∧ b.den ≠ 0 ∧ a.num * b.den = b.num * a.den)
-def nonneg (a : QRatio) : Bool :=
-  let s : Int := if a.den < 0 then -1 else 1
-  decide (a.den ≠ 0 ∧ 0 ≤ s * a.num)
-end QRatio
-
-def cayleyRadialW (r : QRatio) : QRatio :=
-  let r2 := r.mul r
-  let one := QRatio.ofInt 1
-  (one.sub r2).div (one.add r2)
-
-def cayleySpatialX (r : QRatio) : QRatio :=
-  let r2 := r.mul r
-  let one := QRatio.ofInt 1
-  let two := QRatio.ofInt 2
-  (two.mul r).div (one.add r2)
-
-def apparentSphereSide (r : QRatio) : Bool :=
-  (cayleyRadialW r).nonneg
-
-def dissolveSphereBinarySign (r : QRatio) : QRatio :=
-  let w := cayleyRadialW r
-  if w.nonneg then w else w.neg
-
-/-! ### 3. "No Time, Only Self-Similar Nested Klein Structure": 60-bit 10-generation fixed point W* -/
-
-def mask60 : UInt64 := 0x0FFFFFFFFFFFFFFF
-
-def timelessNestedKlein60 : UInt64 :=
-  (List.range 10).foldl (fun acc k =>
-    let motif : UInt64 := if k % 2 == 0 then 21 else 42
-    let shift : UInt64 := (6 * k).toUInt64
-    acc ||| (motif <<< shift)) 0
-
-def kleinNestedZoom (w : UInt64) : UInt64 :=
-  let w60 := w &&& mask60
-  let shifted := ((w60 <<< 6) &&& mask60) ||| (w60 >>> 54)
-  shifted ^^^ mask60
-
-def iterKleinZoom : Nat → UInt64 → UInt64
-  | 0, w => w
-  | n + 1, w => kleinNestedZoom (iterKleinZoom n w)
-
-theorem kleinNestedZoom_fixed :
-    kleinNestedZoom timelessNestedKlein60 = timelessNestedKlein60 := by
-  decide
-
-theorem iterKleinZoom_fixed :
-    ∀ m : Nat, iterKleinZoom m timelessNestedKlein60 = timelessNestedKlein60
-  | 0 => rfl
-  | m + 1 =>
-    Eq.trans (congrArg kleinNestedZoom (iterKleinZoom_fixed m)) kleinNestedZoom_fixed
-
-def imposeTemporaryTimeCut (w : UInt64) (cutDepth : Nat) : UInt64 × UInt64 :=
-  let remBits : UInt64 := (6 * (10 - cutDepth)).toUInt64
-  let pastPart   := (w &&& mask60) >>> remBits
-  let futureMask := ((1 : UInt64) <<< remBits) - 1
-  let futurePart := w &&& futureMask
-  (pastPart, futurePart)
-
-def dissolveTemporaryTimeCut (cutDepth : Nat) (split : UInt64 × UInt64) : UInt64 :=
-  let (pastPart, futurePart) := split
-  let remBits : UInt64 := (6 * (10 - cutDepth)).toUInt64
-  ((pastPart <<< remBits) ||| futurePart) &&& mask60
-
-def allNineCutDepths : List Nat := [1, 2, 3, 4, 5, 6, 7, 8, 9]
-
-def pairwiseDistinctSplits : List (UInt64 × UInt64) → Bool
-  | [] => true
-  | s :: rest => rest.all (fun t => s != t) && pairwiseDistinctSplits rest
-
-theorem no_sphere_no_time_only_nested_klein_verified :
-    let all256 := List.range 256
-    let globalBinaries := all256.filter isPermanentGlobalBinaryValid
-    let localBinaries  := all256.filter isTemporaryLocalChartValid
-    let rIn  := QRatio.mkRat 1 3
-    let rOut := QRatio.ofInt 3
-    let wStar := timelessNestedKlein60
-    let slice1 := imposeTemporaryTimeCut wStar 1
-    let slice2 := imposeTemporaryTimeCut wStar 2
-    let slice3 := imposeTemporaryTimeCut wStar 3
-    let allSlices := allNineCutDepths.map (imposeTemporaryTimeCut wStar)
-    (globalBinaries = [] ∧ localBinaries = [0, 255]) ∧
-    (apparentSphereSide rIn = true ∧ apparentSphereSide rOut = false) ∧
-    ((cayleyRadialW rIn).eqv (QRatio.mkRat 4 5) = true ∧
-     (cayleyRadialW rOut).eqv (QRatio.mkRat (-4) 5) = true ∧
-     (dissolveSphereBinarySign rIn).eqv (QRatio.mkRat 4 5) = true ∧
-     (dissolveSphereBinarySign rIn).eqv (dissolveSphereBinarySign rOut) = true ∧
-     (cayleySpatialX rIn).eqv (QRatio.mkRat 3 5) = true ∧
-     (cayleySpatialX rOut).eqv (QRatio.mkRat 3 5) = true ∧
-     (((cayleyRadialW rIn).mul (cayleyRadialW rIn)).add
-       ((cayleySpatialX rIn).mul (cayleySpatialX rIn))).eqv (QRatio.ofInt 1) = true) ∧
-    (wStar = 0x0A95A95A95A95A95 ∧
-     iterKleinZoom 1 wStar = wStar ∧
-     iterKleinZoom 2 wStar = wStar ∧
-     iterKleinZoom 5 wStar = wStar) ∧
-    (slice1 ≠ slice2 ∧ slice2 ≠ slice3 ∧
-     slice1.1 = 42 ∧ slice2.1 = 2709 ∧ slice3.1 = 173418 ∧
-     pairwiseDistinctSplits allSlices = true) ∧
-    (dissolveTemporaryTimeCut 1 slice1 = wStar ∧
-     dissolveTemporaryTimeCut 2 slice2 = wStar ∧
-     dissolveTemporaryTimeCut 3 slice3 = wStar ∧
-     allNineCutDepths.all (fun c =>
-       dissolveTemporaryTimeCut c (imposeTemporaryTimeCut wStar c) == wStar) = true) := by
-  decide
-
-end RFOG.TimelessSphereslessNestedKlein
-```
-
-Verification summary: (1) the first conjunct of `no_sphere_no_time_only_nested_klein_verified` exhausts all `256` binary assignments on the $8$-node twisted cycle, confirming `0` globally consistent assignments (`globalBinaries = []`) alongside `[0, 255]` (`2` valid assignments) on the throat-free open chart; (2) the second and third conjuncts verify that $r_{\mathrm{in}} = \frac{1}{3}$ and $r_{\mathrm{out}} = 3$ give $w = +\frac{4}{5}$ (`true`) and $w = -\frac{4}{5}$ (`false`), collapse to $\lvert w\rvert = \frac{4}{5}$ upon sign dissolution, and share axial spatial coordinate $x_\parallel = \frac{3}{5}$ with unit squared norm $1$; (3) `iterKleinZoom_fixed` proves by tactic-free term induction that `iterKleinZoom m timelessNestedKlein60 = timelessNestedKlein60` holds for **every $m \in \mathbb{N}$** (`wStar = 0x0A95A95A95A95A95`), while the final two conjuncts confirm the first three prefix values ($42, 2709, 173{,}418$) alongside pairwise distinctness of all nine ordered `(pastPart, futurePart)` split pairs across `cutDepth ∈ {1..9}` (strict growth of all nine prefixes having been proved manually above) and lossless rejoin of all nine cuts to `wStar`.
+1. **$8$-Node Twisted Cycle $256 \to 0 / 2$ Enumeration**: Across all $2^8 = 256$ binary assignments $f : \{0,\dots,7\} \to \{0,1\}$, local open-chart constancy $f(0) = f(1) = \dots = f(7)$ selects exactly masks $0$ (all-$0$) and $255$ (all-$1$) ($2$ locally valid assignments), both of which fail the throat twist $f(7) = 1 - f(0)$, leaving strictly $0$ permanent global binary assignments;
+2. **Sphereless Collapse of Reciprocal Scales $r = \frac{1}{3}$ and $r = 3$**: Evaluating $w(\frac{1}{3}) = \frac{1 - 1/9}{1 + 1/9} = +\frac{4}{5}$ and $w(3) = \frac{1 - 9}{1 + 9} = -\frac{4}{5}$ yields opposite temporary waist signs that collapse upon sign dissolution to $\lvert w\rvert = \frac{4}{5}$, while sharing axial spatial coordinate $x_\parallel(\frac{1}{3}) = x_\parallel(3) = \frac{3}{5}$ and unit squared norm $(\frac{4}{5})^2 + (\frac{3}{5})^2 = 1$;
+3. **Universal $m$-Generation Zoom Fixedness of $W_*$ and Nine-Depth Cursor Rejoin**: Packing $21$ ($\mathtt{010101}_2$) in even slots and $42$ ($\mathtt{101010}_2$) in odd slots forms the $60$-bit word $W_* = \mathtt{0x0A95A95A95A95A95}$, on which $6$-bit cyclic left rotation swaps even and odd slots and bitwise XOR with the $60$-bit all-ones mask ($21 \oplus 63 = 42,\; 42 \oplus 63 = 21$) restores $W_*$ in one step, proving by induction $\operatorname{iterKleinZoom}(m, W_*) = W_*$ for every $m \in \mathbb{N}$, while all nine cut depths $c \in \{1,\dots,9\}$ produce pairwise distinct ordered `(past, future)` pairs (first three prefixes $42$, $2709$, $173{,}418$) that rejoin $100\%$ losslessly to $W_*$.
 :::
 
 ::: {.problem #prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein title="Rigorous Continuum Limit for Emergent 3+1 Lorentzian Foliations and the Macroscopic Thermodynamic Arrow From Timeless Nested Klein Fixed Points (OPEN)"}
 The sphereless, timeless self-similar nested Klein and temporary binary chart model $\mathfrak{K}_\infty$ (`MODEL`) points honestly toward two open frontiers at the interface between discrete algebraic topology and continuum spacetime physics (`OPEN`; cf. [@prob-ch34-gravity-dynamics-and-coupling] and [@prob-ch34-past-hypothesis-and-cosmological-constant]):
 
-1. **Dynamical Coarse-Graining Limit From the Finite-Generation `60`-Bit Cyclic Fixed Point $W_*$ to Continuum $3+1$ Lorentzian Einstein Foliations**: Although `iterKleinZoom_fixed` establishes universal zoom invariance across all $m \in \mathbb{N}$ for the ten-generation alternating word $W_*$ and `cutDepth` models finite prefix/suffix splits, deriving continuum four-dimensional Lorentzian metric field equations with light-cone causal structure and full diffeomorphism covariance from a clock-free discrete one-sided nested complex in a parameter-free renormalization limit remains open;
+1. **Dynamical Coarse-Graining Limit From the Finite-Generation $60\text{-Bit}$ Cyclic Fixed Point $W_*$ to Continuum $3+1$ Lorentzian Einstein Foliations**: Although the depth-induction identity above establishes universal zoom invariance across all $m \in \mathbb{N}$ for the ten-generation alternating word $W_*$ and the local cut-depth cursor models finite prefix/suffix splits, deriving continuum four-dimensional Lorentzian metric field equations with light-cone causal structure and full diffeomorphism covariance from a clock-free discrete one-sided nested complex in a parameter-free renormalization limit remains open;
 2. **Quantitative Bridge Between Symmetrically Reversible Cursor Rejoin `dissolveTemporaryTimeCut` and the Macroscopic Second-Law Thermodynamic Arrow**: At the bit-algebraic level, inserting and removing the temporary binary cursor $c \in \{1,\dots,9\}$ is symmetrically reversible ($P_c(W_*)\cdot 2^{6(10-c)} + F_c(W_*) = W_*$), whereas macroscopic physical observers constrained by finite memory windows and environmental entanglement cannot erase recorded classical histories without thermodynamic cost (cf. Landauer erasure bounds and low-entropy Past-Hypothesis boundary conditions)—deriving quantitatively inside a timeless nested Klein carrier why local chart cursors exhibit an irreversible statistical drift rate and Boltzmann–Bekenstein entropy slope remains strictly open.
 :::
 
@@ -303,7 +162,7 @@ The sphereless, timeless self-similar nested Klein and temporary binary chart mo
 This section enforces the monograph's four-tier epistemic contract (matching verbatim proposition **[A183](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)** [`TURN-192`]; external algebraic-topological, quantum-gravitational, and philosophical results in Clause 3 are classical literature results not formalized in this repository's Lean codebase):
 
 1. **Lean 4 Kernel-Verified Anchors (Commit Resolved by This Edition's Lockfile)**: The `8` zero-axiom declarations of [@thm-ch38-nested-klein-omega-axiom-free-anchors] (blue **`LEAN ✓ · Axiom-free`**, `declarations[<gid>].axioms = []`) and the `14` general frozen declarations of [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] (group-level green **`LEAN ✓`**, rendered as `LEAN ✓ · Uses axioms`, where [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) and [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) are proved on the unit-circle squaring cover `Circle → Circle`, [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) requires `Nonzero p q`, [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) requires $p \neq 0$, [`conformalInv_involutive`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive) requires $\operatorname{minkowskiNormSq}(x) \neq 0$, [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) requires real $M > 0, r > 0$, [`loop_sign_invariant`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant) acts on `unitary ℍ[ℝ]`, [`marked_lift_fibers`](lean:D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers) classifies finite marked Hurwitz orbit quotients, [`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) requires `[Nonempty X]`, [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent) requires finite indices with `IsRecordMeasurement P`, and [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) is proved on $2\times 2$ `QubitMatrix`) cover strictly their stated closed-loop telescoping, double-cover non-sectionability, solenoid cocycle, throat inversion, Klein loop lift fiber, and recursive self-slot depth-invariance theorems;
-2. **Float-Free Rational Arithmetic, Universal Depth Induction, and Bitwise Enumeration Ledger (`manual derivation` / `NUM`)**: The general $r \in \mathbb{Q}^\times$ reciprocal identities $w(1/r) = -w(r)$, $\lvert w(1/r)\rvert = \lvert w(r)\rvert$, and $x_\parallel(1/r) = x_\parallel(r)$, slotwise invariance of the even-$10$-generation alternating word $W_*$, and strict growth $P_1 < \dots < P_9$ of all nine prefixes are established by the written elementary derivations, while the $8$-node twisted-cycle `256 → 0 / 2` audit, $\lvert w\rvert = \frac{4}{5}$ and $x_\parallel = \frac{3}{5}$ at $r = \frac{1}{3}$ and $r = 3$, universal `∀ m : Nat, iterKleinZoom m timelessNestedKlein60 = timelessNestedKlein60`, and the first three prefix values alongside nine-depth distinct ordered split pairs and exact rejoin are kernel-verified by `RFOG.TimelessSphereslessNestedKlein`;
+2. **Float-Free Rational Arithmetic, Universal Depth Induction, and Bitwise Enumeration Ledger (`manual derivation` / `NUM`)**: The general $r \in \mathbb{Q}^\times$ reciprocal identities $w(1/r) = -w(r)$, $\lvert w(1/r)\rvert = \lvert w(r)\rvert$, and $x_\parallel(1/r) = x_\parallel(r)$, slotwise invariance of the even-$10$-generation alternating word $W_*$, and strict growth $P_1 < \dots < P_9$ of all nine prefixes are established by the written elementary derivations, while the $8$-node twisted-cycle $256 \to 0 / 2$ audit, $\lvert w\rvert = \frac{4}{5}$ and $x_\parallel = \frac{3}{5}$ at $r = \frac{1}{3}$ and $r = 3$, universal depth invariance $\forall m \in \mathbb{N},\; \operatorname{iterKleinZoom}(m, W_*) = W_*$, and the first three prefix values alongside nine-depth distinct ordered split pairs and exact rejoin are verified entry by entry via exact rational arithmetic and bitwise induction;
 3. **External Scientific Provenance (Literature Results, Not Formalized in This Book)**: The original topological construction of the closed boundaryless one-sided everted-tube surface (later termed the Klein bottle) appears in F. Klein, *Ueber Riemann's Theorie der algebraischen Functionen und ihrer Integrale: Eine Ergänzung der gewöhnlichen Darstellungen*, §23 *"Berandete Flächen und Doppelflächen"* (B. G. Teubner, Leipzig, 1882); foundational characteristic-class papers for vector and sphere bundles in E. Stiefel, *"Richtungsfelder und Fernparallelismus in n-dimensionalen Mannigfaltigkeiten"*, *Commentarii Mathematici Helvetici* 8, 305–353 (1935/1936) and H. Whitney, *"Sphere-Spaces"*, *Proceedings of the National Academy of Sciences of the U.S.A.* 21(7), 464–468 (1935); the nonzero first Stiefel–Whitney class $w_1(\gamma_1^n) = a \neq 0 \in H^1(\mathbb{RP}^n; \mathbb{Z}_2)$ of the canonical tautological line bundle $\gamma_1^n \to \mathbb{RP}^n$ alongside $w(T\mathbb{RP}^n) = (1 + a)^{n+1}$ (yielding odd-dimensional $w_1(T\mathbb{RP}^3) = 0$ vs. even-dimensional $w_1(T\mathbb{RP}^2) = a \neq 0$) in J. W. Milnor & J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies No. 76, §§2, 4 (Axiom 4, Lemma 4.3 & Theorem 4.5, Princeton University Press, Princeton, NJ, 1974); unique covering-space path lifting and the connected $2$-sheeted orientation double cover $\widetilde{M} \to M$ of a connected non-orientable manifold in A. Hatcher, *Algebraic Topology*, §1.3 (Proposition 1.30) and §3.3 (Proposition 3.25, pp. 234–235, Cambridge University Press, Cambridge, 2002); timeless quantum-gravity constraints and conditional clock observables in B. S. DeWitt, *"Quantum Theory of Gravity. I. The Canonical Theory"*, *Physical Review* 160(5), 1113–1148 (1967, §5 Eq. 5.5) and D. N. Page & W. K. Wootters, *"Evolution without evolution: Dynamics described by stationary observables"*, *Physical Review D* 27(12), 2885–2892 (1983); and the classical philosophical formulation of discarding conceptual ladders after climbing them in L. Wittgenstein, *Logisch-philosophische Abhandlung*, *Annalen der Naturphilosophie* 14, 185–262 (1921; book ed. *Tractatus Logico-Philosophicus*, Kegan Paul, London, 1922, proposition `6.54`);
 4. **Structural Synthesis Model and Open Frontiers (`MODEL` / `OPEN`)**: Unifying inside/outside sphere shells, past/future temporal cuts, binary/quaternary radices, and subject/object dualities as temporary local chart definitions on a self-similar nested Klein structure under the bridge-dismantling protocol in $\mathfrak{K}_\infty$ ([@def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model]) carries strictly **`MODEL`** status, while continuum $3+1$ Lorentzian metric emergence and quantitative Second-Law irreversible drift rates remain strictly red **`OPEN`** ([@prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein]).
 :::
