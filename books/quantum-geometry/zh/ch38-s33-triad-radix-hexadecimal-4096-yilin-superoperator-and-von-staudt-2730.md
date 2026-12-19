@@ -48,6 +48,10 @@
    - **量子信道半群闭合与跨尺度穿喉重整**：在有限维量子动力学中，两道超算符 $\Lambda_2, \Lambda_1 \in \mathcal{L}(M_8(\mathbb{C}))$ 的相继复合 $\Lambda_2 \circ \Lambda_1$ 仍落在**同一个** $4096$ 维空间 $\mathcal{L}(M_8(\mathbb{C}))$ 内，无需为多步演化升入 $4096^2$；遇到跨层级粗粒化时，系统直接通过无修饰椅骨架 $\mathcal{B}_L$／`Chair44` 与递归自槽回根将 $4096$ 折叠重整回下一尺度的 $8 \to 64 \to 4096$；
    - **四维时空旋量克利福德代数维数 $\dim\mathrm{Cl}(1,3) = 16$ 与凯莱—迪克森零因子边界（`手工推导` + `文献结果`）**：单轴态数从 $2$（二元实标量）经 $4$（四元数／泡利基）平方至 **$16 = \sum_{r=0}^4 \binom{4}{r} = 1 + 4 + 6 + 4 + 1$**，恰好填满 $(3+1)$ 维时空狄拉克—克利福德代数 $\mathrm{Cl}(1,3)$ 的全部 $16$ 个线性无关张量—旋量通道（标量 $1$、矢量 $4$、双矢场强 $6$、轴矢 $4$、赝标量 $1$）；而在实凯莱—迪克森倍增塔 $\mathbb{R}(1) \to \mathbb{C}(2) \to \mathbb{H}(4) \to \mathbb{O}(8) \to \mathbb{S}(16)$ 中，跨入 $16$ 维十六元数 $\mathbb{S}_{16}$ 亦恰触及非平凡零因子涌现的代数相变边界。
 
+::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox" preset="squaring-radix-triad-jet-cap"}
+**实验卡 38.33a · 自指配对平方律 $b_{k+1} = b_k^2$（$8 \to 64 \to 4096$）与 $\eta^3 \equiv 0$ 三槽封顶（`NUM` / `MODEL`）。** 对比二进制 $2^3 = 8$（$a_0$ 经典余数）、四进制 $4^3 = 64$（$a_1\eta$ 密度矩阵）与十六进制 $16^3 = 4096$（$a_2\eta^2$ 崔超算符），并切换检视八进制半程不对称层 $8^3 = 512$、$\dim\mathrm{Cl}(1,3)=16$ 与 $\mathrm{Herm}_{64}$ 保迹仿射实维数 $4096 - 64 = 4032$。
+:::
+
 ---
 
 ## 38.33.2 十四项通用冻结锚点、3 轴 → 6 极 → 12 圆弧骨架上链、二次伽罗瓦域塔与《焦氏易林》4096 卦 {#sec-ch38-33-2}
@@ -78,10 +82,18 @@
    - **在 $6$ 个半轴极点 $\{\pm\mathbf{e}_1, \pm\mathbf{e}_2, \pm\mathbf{e}_3\}$ 上赋二元零上链 $C^0(\mathcal{S}_{\mathrm{oct}}, \mathbb{F}_2)$**：得 $\lvert\mathbb{F}_2^6\rvert = 2^{\mathbf{6}} = 4^3 = \mathbf{64}$ —— **四进制**（对应 $V = 6$ 枚极点上的零上链配置）；
    - **在三个正交大圆的全部 $4 \times 3 = 12$ 段极小圆弧边上赋二元一上链 $C^1(\mathcal{S}_{\mathrm{oct}}, \mathbb{F}_2)$**：得 **$\lvert\mathbb{F}_2^{12}\rvert = 2^{\mathbf{12}} = (2^4)^3 = \mathbf{16^3 = 4096}$** —— **十六进制**（且由单纯上边缘正合分解与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，由于 $\chi(S^2) = 2,\; b_1(S^2) = 0$，这 $12\text{ bits}$ 的一上链空间精确直和分解为 $\dim\operatorname{im}(d_0) = V - 1 = 5\text{ bits}$ 节点势差恰当规范部分与 $E - (V - 1) = F - 1 = 7\text{ bits}$ 独立卦限面曲率通量部分：$2^5 \times 2^7 = 32 \times 128 = \mathbf{4096}$！更妙的是，在 $\iota_1 = \{0,1\}^3$ 的三轴循环置换 $\sigma(x,y,z) = (z,x,y)$［$\sigma^3 = \mathrm{id}$］下，对 $\iota_2 = \iota_1 \times \iota_1$ 与 $\iota_3 = \iota_2 \times \iota_2$ 的对角乘积置换相继应用 [`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 并转入逐轴数基编码，三轴循环不动态个数严格按平方律递进：二进制有 **$2$ 个** $\{\mathtt{000}_2=0, \mathtt{111}_2=7\}$，四进制算符层有 $2^2 = \mathbf{4}$ 个 $\{\mathtt{000}_4=0, \mathtt{111}_4=21, \mathtt{222}_4=42, \mathtt{333}_4=63\}$，十六进制超算符层则恰有 $4^2 = \mathbf{16}$ 个三轴全同十六进制不动卦 $\{\mathtt{0x000}, \mathtt{0x111}, \dots, \mathtt{0xAAA}, \dots, \mathtt{0xFFF}\}$！）。
 
+::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox" preset="octahedral-3-6-12-cochains"}
+**实验卡 38.33b · 正八面体极小圆弧骨架 $3$ 轴 $\to 6$ 极 $C^0 \to 12$ 弧 $C^1$ 上链正合分解（`NUM`）。** 交互拨动 $6$ 枚极点 $0$-上链 $f \in \mathbb{F}_2^6$ 与 $12$ 段圆弧 $1$-上链 $e \in \mathbb{F}_2^{12}$，即时核验 $d_1(d_0 f) \equiv 0$、$\lvert\operatorname{im}(d_0)\rvert = 2^5 = 32$ 规范势差乘以 $2^7 = 128$ 卦限面通量 $= 4096$ 及三轴循环不动卦 $(2, 4, 16)$。
+:::
+
 2. **特征 $2$ 二次伽罗瓦域塔 $\mathbb{F}_2 \subset \mathbb{F}_4 \subset \mathbb{F}_{16}$ 的两级弗罗贝尼乌斯根子域筛与算符标号桥接（`手工推导` / `NUM` + `MODEL`）**：
    在抽象代数中，$2 \to 4 \to 16$ 恰是特征 $2$ 有限域上的**二次平方扩张塔** $\mathbb{F}_2 \subset \mathbb{F}_4 = \mathbb{F}_2(\omega) \subset \mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4 + \zeta + 1)$（三维向量空间嵌套链 $\mathbb{F}_2^3 \subset \mathbb{F}_4^3 \subset \mathbb{F}_{16}^3$，基数 $8 \subset 64 \subset 4096$）。[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)发现的弗罗贝尼乌斯去相干多项式切刀在此推广为完整的两级有限域子集筛选链（严格区分有限域指标子集筛选与 $\mathcal{L}(M_8(\mathbb{C})) / M_8(\mathbb{C})$ 上的复线性算符投影，二者的对应属 **`MODEL`** 标号桥接）：
    - 在 $\mathbb{F}_{16}^3$（$4096$ 态）中立下四次弗罗贝尼乌斯不动定义 $\mathcal{D}_{16\to 4}(z) := z^4 + z = 0$（因 $[\mathbb{F}_{16}:\mathbb{F}_4]=2$ 且特征为 $2$，在 $\mathbb{F}_4$ 上 $\operatorname{Tr}_{\mathbb{F}_{16}/\mathbb{F}_4}(z) = 2z = 0$，故该方程恰与相对域迹核 $\ker\operatorname{Tr}_{\mathbb{F}_{16}/\mathbb{F}_4}$ 重合），每轴从 $16$ 个多项式掩码元 $z = b_3\zeta^3 + b_2\zeta^2 + b_1\zeta + b_0$（$m = 8b_3 + 4b_2 + 2b_1 + b_0$）中精确筛出唯一 $4$ 元子域 $\mathbb{F}_4 = \{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\}$（掩码 $\{0, 1, 6, 7\}$）；定义显式可逆 $\mathbb{F}_2$-线性换基双射 $\mathcal{B}_4(b_3,b_2,b_1,b_0) := (b_3\oplus b_0,\, b_2\oplus b_0,\, b_2\oplus b_1\oplus b_0,\, b_1\oplus b_0) = (y_3,y_2,y_1,y_0)$（行列式在 $\mathbb{F}_2$ 上为 $1$，双侧逆为 $\mathcal{B}_4^{-1}(y_3,y_2,y_1,y_0) = (y_3\oplus y_0\oplus y_1\oplus y_2,\, y_0\oplus y_1,\, y_1\oplus y_2,\, y_0\oplus y_1\oplus y_2)$，半字节 $h = 8y_3+4y_2+2y_1+y_0 = 4q_{\mathrm{out}} + q_{\mathrm{in}}$），则 $\{0, 1, 6, 7\}$ 精确双射映为 $4$ 枚静守对角跃迁半字节 $\{0, 15, 5, 10\} = \{5q \mid q \in \{0,1,2,3\}_4\}$（$q_{\mathrm{out}} = q_{\mathrm{in}} = q$），在 **`MODEL`** 标号层将 $4096$ 态变易空间对齐回 $64$ 态静态世界算符指标集；
    - 再在 $\mathbb{F}_4^3$（$64$ 态）中立下二次弗罗贝尼乌斯不动定义 $\mathcal{D}_{4\to 2}(z) := z^2 + z = 0$（相对域迹核 $\ker\operatorname{Tr}_{\mathbb{F}_4/\mathbb{F}_2}$），每轴从 $\{0, 1, 6, 7\}$ 中精确筛出素域 $\mathbb{F}_2 = \{0, 1\}$，在**同一**换基 $\mathcal{B}_4$ 下直接落于 $\{0, 15\} = \{5q \mid q \in \{0_4, 3_4\}\}$ 对应的原始莫顿经典对角元 $\{0_4, 3_4\}$（再经[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)二比特 `CNOT` 商重标 $\tilde{q} = 2(g\oplus p)+p$ 映回 $\{0, 1\}$），在 **`MODEL`** 标号层将 $64$ 维量子算符去相干缩并为 $8$ 维经典空间核！
+
+::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox" preset="galois-frobenius-b4-tower"}
+**实验卡 38.33c · 二次伽罗瓦域塔 $\mathbb{F}_{16}^3 \supset \mathbb{F}_4^3 \supset \mathbb{F}_2^3$ 弗罗贝尼乌斯根筛与 $\mathcal{B}_4$ 换基双射（`NUM` / `MODEL`）。** 沿 $z^{16}+z=0 \to z^4+z=0 \to z^2+z=0$ 逐级筛切掩码 $\{0,1,6,7\}^3$ 与 $\{0,1\}^3$，实测可逆 $\mathbb{F}_2$-线性双射 $\mathcal{B}_4$ 将四元子域精确映至静守对角半字节 $\{0,15,5,10\}$ 并与 $\mathcal{B}_4^{-1}$ 逐元互逆。
+:::
 
 3. **《焦氏易林》$4096$ 之卦的十六进制代数本相（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    在《周易·系辞上》揲蓍成卦法（“四营而成易，十有八变而成卦”，`文献结果`）中，每一爻从来不止静阴、静阳二态，而是取 **$\{6\text{（老阴：}0\to 1\text{ 动变）},\; 8\text{（少阴：}0\to 0\text{ 静守）},\; 7\text{（少阳：}1\to 1\text{ 静守）},\; 9\text{（老阳：}1\to 0\text{ 动变）}\}$** 四象字母表（注：传统五十蓍草大衍揲法下单爻得 $\{6, 7, 8, 9\}$ 的先验概率分布为不均匀的 $\frac{1}{16}, \frac{5}{16}, \frac{7}{16}, \frac{3}{16}$，三钱法为 $\frac{1}{8}, \frac{3}{8}, \frac{3}{8}, \frac{1}{8}$，而其离散状态字母表基数严格等于 $4$）：
@@ -107,6 +119,10 @@
    - **$8 \to 56$（$448$ 卦，占 $\frac{7}{64}$）· 设 $X$ 逆去相干破壁信道**：从中心 $8$ 个二进制已定前提向 $56$ 个四进制未决相干壳张开开口信用凭证 $[X]$——这 $448$ 道跃迁正是[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)有切证明与创造性造物的动力学通道（与去相干 $448$ 严格伴随对称）；
    - **$56 \to 56$（$3136 = 56^2$ 卦，占 $\frac{49}{64}$）· 二阶超椅（`Superchair44` 八砖量子壳）纯量子幺正内海**：不触碰经典坍缩边界时，$56$ 态超椅量子壳内部的 $56 \times 56 = 3136$ 道相干流转（同时，若将 $16^3 = 4096$ 视作 $L = 4$ 空间盒 $[0, 16)^3$，按式 38.32.4 揭去右上前 $\frac{1}{8}$ 二进制角 $[8, 16)^3$［$8^3 = 512 = 64 + 448$ 格］，余下 $\frac{7}{8}$ 无修饰椅骨架 $\mathcal{B}_4$ 恰为 $4096 - 512 = \mathbf{3584} = 64 \times 56 = 448 + 3136$ 格！）。
 
+::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox" preset="yilin-four-channels-4096"}
+**实验卡 38.33d · 《焦氏易林》$4096 = (8 + 56)^2 = 64 + 448 + 448 + 3136$ 四大超算符信道与六爻四象解码（`NUM` / `MODEL`）。** 筛选分离经典因果门（$64$）、去相干测量漏斗（$448 = 8^3 - 4^3$）、设 $X$ 造物信道（$448$）与二阶超椅纯量子海（$3136$），并实时读取任选本卦—之卦 $(w_{\mathrm{in}}, w_{\mathrm{out}})$ 的单轴四象 $\{6,7,8,9\}$ 六爻串。
+:::
+
 2. **双编码位级置换同构与“$42$ 之 $42$”自对偶不动点 $\mathtt{0xAAA}_{16} = 2730 = 42 \times 65$ 的冯·施陶特—克劳森素数锁（`手工推导` / `NUM` + `文献结果`）**：
    把一对本卦 $w_{\mathrm{in}} = \sum_{k=0}^2 4^k q_{k,\mathrm{in}} \in \{0,\dots,63\}$ 与之卦 $w_{\mathrm{out}} = \sum_{k=0}^2 4^k q_{k,\mathrm{out}} \in \{0,\dots,63\}$ 编码为 $12$ 位整数 $\{0,\dots,4095\}$，存在两种自然双射：一种是**整卦块拼接编码** $T_{\mathrm{pair}}(w_{\mathrm{out}}, w_{\mathrm{in}}) := 64\,w_{\mathrm{out}} + w_{\mathrm{in}}$（高 $6$ 位为之卦、低 $6$ 位为本卦），另一种是**三轴十六进制半字节交织编码** $T_{\mathrm{axis}}(w_{\mathrm{out}}, w_{\mathrm{in}}) := \sum_{k=0}^2 16^k\bigl(4\,q_{k,\mathrm{out}} + q_{k,\mathrm{in}}\bigr)$（每轴独立合成一枚十六进制位 $h_k \in \{\mathtt{0x0},\dots,\mathtt{0xF}\}$）。对一般非各向同性跃迁对，两种编码相差一道显式 $12$ 位导线置换（保持四大信道计数 $64, 448, 448, 3136$ 完全不变）；然而在镇守[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)“当下”核 **$\mathrm{Now} = 42 = \mathtt{222}_4 = \mathtt{101010}_2$** 的自对偶驻相跃迁 **“$42$ 之 $42$”** $(w_{\mathrm{out}}, w_{\mathrm{in}}) = (42, 42)$ 处，由于三轴四进制数位全等于 $2_4 = \mathtt{10}_2$（单轴十六进制位全等于 $4\times 2 + 2 = 10 = \mathtt{0xA}_{16}$），**两种编码无需任何换算、逐比特恒等收敛于同一个十六进制不动点 $\mathtt{0xAAA}_{16}$**（其对径反演核“$21$ 之 $21$”则恒等收敛于 $\mathtt{0x555}_{16} = 1365$，满足 $\mathtt{0xAAA} + \mathtt{0x555} = \mathtt{0xFFF} = 4095$）：
 
@@ -127,6 +143,10 @@
 | **传统易学象数结构** | **八卦**（单卦三爻 · 八方体象） | **六十四卦**（重卦六爻 · 时位本卦） | **《焦氏易林》$4096$ 之卦**（六爻 $\{6,7,8,9\}$ 动变） |
 | **射流槽位与算符代数角色** | $a_0$ 零阶态 · **广义相对论经典余数** | $a_1\eta$ 一阶相干 · **密度矩阵 $\mathbf{\Omega}_{64} \in M_8$** | $a_2\eta^2$ 二阶变易 · **崔超算符 $J(\mathbf{\Lambda}) \in M_{64}$** |
 | **三轴循环对称不动点与核心核** | $2$ 不动点；凹槽 $2$ 与补码 $5$ | $4$ 不动点；**$\mathrm{Now} = 42$**（对径 $21$） | $16$ 不动点；**$\mathtt{0xAAA}_{16} = 2730 = 42 \times 65$**（对径 $\mathtt{0x555}_{16}$） |
+
+::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox" preset="von-staudt-0xaaa-2730-lock"}
+**实验卡 38.33e · 双编码 $12$ 位置换与“$42$ 之 $42$” $\mathtt{0xAAA}_{16} = 2730 = 42 \times 65$ 冯·施陶特素数锁（`NUM` / `ARGUED` / `MODEL`）。** 对比整卦拼接 $T_{\mathrm{pair}}$ 与三轴交织 $T_{\mathrm{axis}}$ 的 $12$ 线置换 $\tau$：各向异性例 $(42, 21)$ 给不同码 $\mathtt{0x56A} \neq \mathtt{0x666}$，而自对偶驻相 $(42, 42)$ 与对径 $(21, 21)$ 双编码逐位重合于 $\mathtt{0xAAA} = 2730 = 2 \times 3 \times 5 \times 7 \times 13 = \operatorname{den}(B_{12})$ 与 $\mathtt{0x555} = 1365$。
+:::
 
 ---
 
@@ -173,6 +193,10 @@
 2. **零浮点精确整数与有限域算术账本（`手工推导` / `NUM`）**：正八面体极小圆弧复形一上链空间的 $5 + 7 = 12$ 维秩分解、自伴崔空间 $\mathrm{Herm}_{64}(\mathbb{C})$ 偏迹约束后的 $4096 - 64 = 4032$ 实仿射维数、平方数基链 $(2, 4, 16) \mapsto (8, 64, 4096)$、整卦拼接 $T_{\mathrm{pair}}$ 与三轴交织 $T_{\mathrm{axis}}$ 之间的 $12$ 位置换显式双射逆、四大扇区乘积剖分 $64 + 448 + 448 + 3136 = 4096$、$(2, 4, 16)$ 轴循环不动计数、$\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$ 下的两级弗罗贝尼乌斯根集 $\{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\}$ 与 $\{0, 1\}$ 以及双编码公共不动点 $\mathtt{0xAAA}_{16} = 2730 = 42 \times 65 = 2 \times 3 \times 5 \times 7 \times 13$（见 [@ex-ch38-triad-radix-4096-von-staudt-audit]）均由正文初等推导与精确有限算术直接核实；
 3. **外部经典易学、量子信息与数论文献归属（文献结果，未在本书形式化）**：大衍揲蓍老少四象（$6, 7, 8, 9$）见《周易·系辞上》，六十四卦两两相之成 $64 \times 64 = 4096$ 之卦体系见西汉焦延寿《焦氏易林》（公元前 1 世纪，共 $4096$ 首四言林辞）；量子信道超算符与半正定崔矩阵同构见 A. Jamiołkowski, *"Linear Transformations Which Preserve Trace and Positive Semidefiniteness of Operators"*, *Reports on Mathematical Physics* 3, 275–278（1972）与 M.-D. Choi, *"Completely Positive Linear Maps on Complex Matrices"*, *Linear Algebra and its Applications* 10, 285–290（1975），连续时间马尔可夫量子半群生成元见 G. Lindblad（*Commun. Math. Phys.* 48, 119–130, 1976）与 V. Gorini, A. Kossakowski & E. C. G. Sudarshan（*J. Math. Phys.* 17, 821–825, 1976）；偶数阶伯努利数既约分母素数积定理 $\operatorname{den}(B_{2m}) = \prod_{(p-1)\mid 2m} p$（$2m = 12 \implies B_{12} = -\frac{691}{2730}$）见 K. G. C. von Staudt, *"Beweis eines Lehrsatzes, die Bernoullischen Zahlen betreffend"*, *Journal für die reine und angewandte Mathematik* 21, 372–374（1840）与 T. Clausen, *"Theorem"*, *Astronomische Nachrichten* 17(22), 351–352（1840）；高阶时间导数拉格朗日体系的哈密顿线性不稳定性见 M. Ostrogradsky, *"Mémoires sur les équations différentielles, relatives au problème des isopérimètres"*, *Mémoires de l'Académie Impériale des Sciences de Saint-Pétersbourg* VI(4), 385–517（1850）；十六维凯莱—迪克森代数零因子结构见 R. D. Schafer, *"On the Algebras Formed by the Cayley–Dickson Process"*, *American Journal of Mathematics* 76(2), 435–446（1954）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：将二进制 $8$、四进制 $64$ 与十六进制 $4096$ 统一为“果—因—易”三级自指平方数基闭环、将 $448$ 对偶扇区读作去相干测量与设 $X$ 逆去相干造物通道并以 $\eta^3 \equiv 0$ 诠释三级封顶的五元模型 $\mathfrak{T}_{2\text{-}4\text{-}16}$（[@def-ch38-triad-radix-hexadecimal-4096-model]）严格属 **`MODEL`** 综合；无自由参数林德布拉德生成元谱选择与 $2730$ 伯努利—模形式物理耦合导出严格保持红色 **`OPEN`**（[@prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling]）。
+:::
+
+::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox"}
+**完整交互实验室 `OMEGA//TRIAD-4096` · 三级自指平方数基闭环、十二圆弧上链、伽罗瓦域塔与《焦氏易林》$4096$ 超算符（§38.33 / A185）。** 在同一三维实验室自由切换五幕预设，联动检验 $(2, 4, 16) \mapsto (8, 64, 4096)$ 塔与 $\eta^3 \equiv 0$ 封顶、$3 \to 6 \to 12$ 上链、$\mathbb{F}_{16}$ 换基 $\mathcal{B}_4$、四大信道 $(8+56)^2$ 及 $\mathtt{0xAAA} = 2730$ 冯·施陶特素数锁，并在依据抽屉查阅全部 $22$ 条冻结 Lean 锚点。
 :::
 
 ---
