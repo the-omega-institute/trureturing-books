@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "26e5b0c829b31566253d8e0ab31e897578bb49a0",
-  "pinned_at": "2026-12-19T01:59:11Z",
+  "commit": "9168ec90ca09bb60ddcca612a4a9ce0c3fa58e30",
+  "pinned_at": "2026-12-19T03:19:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3912,7 +3912,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/CancellationRay",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FirstVariation.CancellationRay.moving_cap_fixed_reference_cancellation_ray",
       "kind": "theorem",
-      "statement_id": "sha256:792906e62152ebd2e4321aea2c82f3721770c772bed1f7c4c2a56f6a1e517124",
+      "statement_id": "sha256:a02d0e4b08258bfbb948421d216c6598e6103e86dbed7f008354b631c153dd51",
       "line": 255,
       "signature": "theorem moving_cap_fixed_reference_cancellation_ray : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -21226,6 +21226,19 @@
       "statement_id": "sha256:947180cbb89bd620c04a81b82ad367476c6f3809388e5632bb756ca4ae039b59",
       "line": 291,
       "signature": "theorem paired_certificate_iff_candidates {I : Type*} [Fintype I] {n : ℕ} (rate : Fin n → ℝ) (b : ℝ) (cmd : I → Fin n × Fin 2) (w readings : I → ℝ) (τ l r : ℝ) (hl : -b ≤ l) (hr : r ≤ b) (hlr : l ≤ r) (hb : 0 < b) (hpos : ∀ i, 0 < rate i) (hgap : ∀ i j, i < j → 4 * b ≤ activation rate j - activation rate i) : (∀ u ∈ Icc l r, Separates (fun j i => coeff rate (pairedCommand rate b (cmd i)) u j) readings w τ) ↔ ∀ (j : Fin n) u, u ∈ Icc l r → EndpointOrCritical (signedParts rate b cmd w j).1 (signedParts rate b cmd w j).2 (rate j) l r u → expScore (signedParts rate b cmd w j).1 (signedParts rate b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CompactSignedProfileTransfer.exists_feasible_transfer_of_uniform_cdf_error": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CompactSignedProfileTransfer",
+      "name": "CostTransport.CompactSignedProfileTransfer.exists_feasible_transfer_of_uniform_cdf_error",
+      "kind": "theorem",
+      "statement_id": "sha256:bf094e112e5bf81229aab69c4c0397d23b06cb8b434756aa2514b9ef0670a4c7",
+      "line": 388,
+      "signature": "theorem exists_feasible_transfer_of_uniform_cdf_error (μ : Measure ℝ) [IsProbabilityMeasure μ] {A ε : ℝ} (hA : 0 < A) (hsupp : ∀ᵐ x ∂μ, x ∈ Icc (0 : ℝ) A) (hCDF : ∀ x ∈ Icc (0 : ℝ) A, |μ.real (Iic x) - x / A| ≤ ε) (P Q : Measure ℝ) (hPQ : (P = μ ∧ Q = ENNReal.ofReal (A⁻¹) • volume.restrict (Icc 0 A)) ∨ (P = ENNReal.ofReal (A⁻¹) • volume.restrict (Icc 0 A) ∧ Q = μ)) (h : ℝ → ℝ) (hm : Measurable h) (lo hi : ℝ≥0) (h0 : ∫ x, h x ∂P = 0) (hcap : ∀ᵐ x ∂P, |h x| ≤ (hi : ℝ) - (lo : ℝ)) (hpos : (∫ x, max (h x) 0 ∂P) ≤ min (1 - (lo : ℝ)) ((hi : ℝ) - 1)) : ∃ k : ℝ → ℝ, Measurable k ∧ (∫ x, k x ∂Q) = 0 ∧ ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
