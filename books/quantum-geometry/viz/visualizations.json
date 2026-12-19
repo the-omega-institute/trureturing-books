@@ -16870,6 +16870,138 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "oqrc-oqr64-engineering-applications-sandbox",
+      "code": "OMEGA//OQRC-APP",
+      "title": "OQRC 与 OQR-64：精确工程原型",
+      "title_en": "OQRC and OQR-64: Exact Engineering Prototypes",
+      "summary": "用五张交互实验卡对照电路等价、64 样本位板逻辑网、素数掩码调度、凯莱射流与八叉树检测，以及 SI 量纲编码。",
+      "summary_en": "Compare circuit equivalence, a 64-sample bitboard logic network, prime-mask scheduling, Cayley jets and octree collision checks, and SI dimension encoding across five interactive cards.",
+      "path": "oqrc-oqr64-engineering-applications-sandbox/",
+      "thumbnail": "oqrc-oqr64-engineering-applications-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 38,
+      "section": "38.41",
+      "presets": [
+        "posit-x-circuit-microkernel",
+        "bitboard-logicnet-64-safety-audit",
+        "mqr-prime-mask-lockfree-waves",
+        "jet3-cayley-curvature-octree-broadphase",
+        "primezeck64-si-dimension-hybrid-dispatch"
+      ],
+      "preset_titles": {
+        "posit-x-circuit-microkernel": {
+          "zh": "电路等价微内核",
+          "en": "Circuit microkernel"
+        },
+        "bitboard-logicnet-64-safety-audit": {
+          "zh": "位板逻辑网",
+          "en": "Bitboard LogicNet"
+        },
+        "mqr-prime-mask-lockfree-waves": {
+          "zh": "素数掩码波次",
+          "en": "Prime-mask waves"
+        },
+        "jet3-cayley-curvature-octree-broadphase": {
+          "zh": "凯莱曲率与八叉树",
+          "en": "Cayley jets and octree"
+        },
+        "primezeck64-si-dimension-hybrid-dispatch": {
+          "zh": "光滑数与 SI 量纲",
+          "en": "Smooth numbers and SI units"
+        }
+      },
+      "tags": [
+        "精确计算",
+        "位板",
+        "素数掩码",
+        "量纲编码"
+      ],
+      "tags_en": [
+        "Exact computation",
+        "Bitboards",
+        "Prime masks",
+        "Dimension encoding"
+      ],
+      "theory": [
+        {
+          "label": "§38.41",
+          "label_en": "§38.41",
+          "href": "../zh/ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.html",
+          "href_en": "../en/ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
