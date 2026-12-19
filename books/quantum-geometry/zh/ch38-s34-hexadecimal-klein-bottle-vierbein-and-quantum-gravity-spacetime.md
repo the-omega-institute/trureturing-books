@@ -38,6 +38,10 @@
    - **消除了端点边界，却竖起了“球内／球外”双侧隔离壁**：给 $8$ 枚卦限三角形统一赋予外向右手定向 $\varepsilon_f \in \{\pm 1\}$，每条四分圆弧恰被相邻两枚卦限以相反诱导方向共享一次，整系数二维基本链 $C_{\mathcal{S}} = \sum_{f=1}^8 f$ 严格无边 $\partial_2[C_{\mathcal{S}}] = 0$（连通无边可定向闭曲面共有 **$\mathbf{2}$ 种全局相容整系数定向** $\pm C_{\mathcal{S}}$，$H_2(S^2; \mathbb{Z}) \cong \mathbb{Z}$，欧拉示性数 $\chi(\mathcal{S}_{\mathrm{oct}}) = 6 - 12 + 8 = \mathbf{2}$）；
    - 由拓扑学**若尔当—布劳威尔分离定理**（`文献结果`），嵌入 $\mathbb{R}^3$ 的闭球面 $S^2$ 具有平凡法丛（双侧曲面）并将环境空间严格劈为互不连通的**有界球内**与**无界球外**。映射到 `Klein64` 的 $64 = 8 + 56$ 结构（`MODEL`）：停留在四进制球面视角时，**球心内部的 $8$ 格二进制广义相对论实核**与**球壳外围的 $56$ 格四进制量子相干云**被双侧球壁隔成了内外两界——这正是困扰现代物理学的“海森堡切口（Heisenberg Cut）”与引力—量子割裂的几何根源！
 
+::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" preset="three-tier-boundary-trilogy" height="500"}
+三维交互视图（`OMEGA//KLEIN16-QG`，预设 1，`MODEL` / `NUM`）：$2 \to 4 \to 16$ 几何消界三部曲，并置二进制开十字 $\mathcal{X}_2$（$\chi = 1$、$\partial_1 \neq 0$、一点两线投影）、四进制三圆双侧球 $\mathcal{S}_{\mathrm{oct}}$（$\chi = 2$、整系数定向数 $= 2$、隔离球内 $8$ 核与球外 $56$ 壳）及十六进制扭转 $4 \times 4$ 克莱因瓶 $\mathcal{K}_{16}$（$\chi = 0$、模 $2$ 闭合、整系数定向数 $= 0$）。
+:::
+
 3. **第三级 · 十六进制（$b_3 = 4^2 = 16$）：四进制圆扫掠扭转四进制圆 ＝ 零欧拉数、无内无外的“单侧克莱因瓶 $\mathcal{K}_{16}$”（$\chi = 0$，基本二维链 $\partial_2[C_{\mathcal{K}}] \equiv 0 \pmod 2$，整系数全局定向数 $= 0$，`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    如何在不撕开任何新边界（保持每条边恰被 $2$ 个面片共享）的前提下，把“球内”与“球外”彻底贯通为同一张面？在四进制数基 $N = 4$ 上，令一个四进制截面纬圆 $u \in \mathbb{Z}/4\mathbb{Z} = \{0, 1, 2, 3\}_4$ 沿着另一个正交的四进制喉道经圆 $v \in \{0, 1, 2, 3\}_4$ 扫掠一圈，铺出 **$4 \times 4 = \mathbf{16}$ 块单位方格面片** $f_{u,v} = [u, u+1] \times [v, v+1]$（横向周期闭合 $(u + 4, v) \sim (u, v)$）：
    - **未扭转粘合 $(u, 4) \sim (u, 0)$ 仍困于双侧圆环 $\mathcal{T}_{16} \cong T^2$**：固定每块方格沿四角回路 $((u,v)\to(u,v+1)\to(u+1,v+1)\to(u+1,v)\to(u,v))$ 的定向基准 $\partial f_{u,v} = e^{\mathrm{V}}_{u,v} + e^{\mathrm{H}}_{u,v+1} - e^{\mathrm{V}}_{u+1,v} - e^{\mathrm{H}}_{u,v}$（顶边诱导 $+e^{\mathrm{H}}_{u,v+1}$、底边诱导 $-e^{\mathrm{H}}_{u,v}$）；若纵向走满一圈原样粘合，得到 $V = 16, E = 32, F = 16$（$\chi = 16 - 32 + 16 = 0$）的简单方格圆环面 $\mathcal{T}_{16}$，因有向几何顶边 $e^{\mathrm{H}}_{u,4} \equiv +e^{\mathrm{H}}_{u,0}$ 与底边同向贴合，均匀定向 $\varepsilon_{u,v} \equiv \varepsilon_{0,0} \in \{\pm 1\}$ 下行 $v = 3$ 诱导的顶边项 $+\varepsilon_{0,0} e^{\mathrm{H}}_{u,0}$ 与行 $v = 0$ 诱导的底边项 $-\varepsilon_{0,0} e^{\mathrm{H}}_{u,0}$ 正负抵消（$+e^{\mathrm{H}}_{u,0} - e^{\mathrm{H}}_{u,0} = 0$），整系数全局定向数依然等于 **$\mathbf{2}$**（$H_2(T^2;\mathbb{Z}) \cong \mathbb{Z}$，嵌入 $\mathbb{R}^3$ 时仍分管内与管外）；
@@ -48,6 +52,10 @@
    $$
 
    式（38.34.1）一行同时证毕两桩大事：在模 $2$ 同调下 $-2 \equiv 0 \pmod 2$，故 $\mathcal{K}_{16}$ **严格闭合无外边界**（$H_2(K^2; \mathbb{Z}/2\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}$）；而在整系数下对 $\varepsilon_{0,0} = \pm 1$ 皆有 $-2\varepsilon_{0,0} \neq 0$，故 **全局整系数定向数严格等于 $0$**（$H_2(K^2; \mathbb{Z}) = 0$，第一施蒂费尔—惠特尼类 $w_1(TK^2) \neq 0$，内禀不可定向；注：在可定向三维空间 $\mathbb{R}^3$ 或 $S^3$ 中作余维 $1$ 浸入时，由法丛示性类关系 $w_1(\nu) = w_1(TK^2) \neq 0$，`文献结果`，$K^2$ 必经瓶颈自交而呈**无内外之分的单侧曲面**，在 $\mathbb{R}^4$ 中方可无自交嵌入——沿瓶颈走一圈，原本关在“球内”的度规核无需击碎球壳便直接翻面流成了“球外”的量子壳！）。
+
+::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" preset="klein16-orientation-obstruction" height="500"}
+三维交互视图（`OMEGA//KLEIN16-QG`，预设 2，`MODEL` / `NUM`）：$4 \times 4 = 16$ 格克莱因瓶 $\mathcal{K}_{16}$（粘合 $(u,4)\sim((4-u)\bmod 4,0)$）对比未扭转圆环 $\mathcal{T}_{16}$ 的胞腔定向障碍，穷举全部 $2^{16} = 65{,}536$ 种面片符号指派，直观显示 $\mathcal{K}_{16}$ 在接缝留下 $-2\varepsilon_{0,0} \equiv 0 \pmod 2$ 通量而整系数定向数严格为 $0$（$\mathcal{T}_{16}$ 为 $2$）。
+:::
 
 ---
 
@@ -83,6 +91,10 @@
    - **显式微分满秩证明与规范边界校准（`手工推导` + `LEAN ✓` + `文献结果`）**：对度规映射 $\pi : \mathrm{GL}(4,\mathbb{R}) \to \mathrm{Sym}_4(\mathbb{R})$，$\pi(e) = e\eta e^\top$，其在任意可逆标架 $e \in \mathrm{GL}(4,\mathbb{R})$ 处的微分 $D\pi_e(H) = H\eta e^\top + e\eta H^\top$ 以显式右逆 $H = \frac{1}{2} S (e^\top)^{-1}\eta^{-1}$（任意 $S \in \mathrm{Sym}_4(\mathbb{R})$）严格满射于 $10$ 维对称度规空间（对照 [`admMetric_congruence_factorization`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization) 的 $1$ 流逝 $+ 3$ 移位 $+ 6$ 空间分量 $= 10$），而其零空间核 $H = e A$ 由 $A\eta + \eta A^\top = 0$（即 $A \in \mathfrak{so}(1,3)$）刻画，维数严格等于 [`finrank_lorentz_real`](lean:D5/S3/Geometry/Lorentz/HodgeChiralLie.finrank_lorentz_real) 机器证出的 $\dim_{\mathbb{R}}\mathfrak{so}(1,3) = \mathbf{6}$！（在纯度规广义相对论中，这 $6$ 项为保持 $g_{\mu\nu}$ 不变的局域 $\mathrm{SO}^+(1,3)$ 规范冗余；在一阶爱因斯坦—嘉当—夏马—基布尔［ECSK］引力中，独立自旋联络 $\omega_\mu^{\;ab} \in \Omega^1(M,\mathfrak{so}(1,3))$［$24$ 分量］耦合费米子自旋流与挠率；而在度规等价远平行引力的魏岑伯克规范 $\omega_\mu^{\;ab} = 0$ 下，因挠率张量依赖余标架导数［在 $e_\mu^{\;a}$ 与 $\omega_\mu^{\;ab}$ 联合局域洛伦兹变换下协变］，固定联络后该 $6$ 项局域标架取向不再纯属度规规范冗余）；
    - **旋量算符基与五荷权双射／单代 $\mathrm{Spin}(10)$ 表示的双重 $16$ 锁定（`LEAN ✓` + `文献结果`）**：由 [`clifford16_components`](lean:D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components) 与 [`clifford16_linearIndependent`](lean:D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent)（`LEAN ✓`），$(3+1)$ 维狄拉克代数 $\mathrm{Cl}(1,3)$ 的复化算符基正好由 **$1 + 4 + 6 + 4 + 1 = \mathbf{16}$** 枚线性无关 $4 \times 4$ 矩阵张成（偶次子代数 $1 + 6 + 1 = \mathbf{8}$ $+$ 奇次空间 $4 + 4 = \mathbf{8}$）；同时，[`ps16_left_right_dims`](lean:D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims) 与 [`ps16_matches_so10_spinor16`](lean:D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_matches_so10_spinor16)（`LEAN ✓`）严格证成了有限集 `PSState` 的 $8 + 8 = 16$ 基数、左右同位旋互斥及与 $\mathfrak{so}(10)$ 偶占据十六维旋量权的 $(T_{3L}, T_{3R}, B-L, Y, Q_{\mathrm{em}})$ 五荷双射（其中右支对应反色、相反 $B-L$ 的电荷共轭左手态 $f_{\mathrm{R}}^c$），而将含右手单态中微子电荷共轭态 $\nu_{\mathrm{R}}^c$ 在内的整整一代左手外尔费米子 $(\mathbf{4},\mathbf{2},\mathbf{1})_{\mathrm{L}} \oplus (\overline{\mathbf{4}},\mathbf{1},\mathbf{2})_{\mathrm{L}}$ 嵌入单枚不可约 $\mathrm{Spin}(10)$ 十六维手征外尔旋量表示 $\mathbf{16}_{\mathrm{L}}$ 的完整李群表示论构造则由 Georgi（1975）与 Fritzsch–Minkowski（1975）大统一文献（`文献结果`）给出！
 
+::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" preset="vierbein-clifford-spin10-16" height="500"}
+三维交互视图（`OMEGA//KLEIN16-QG`，预设 4，`MODEL` / `NUM`）：三块并列的 $4 \times 4 = 16$ 分块板同台对照可逆四足标架的秩—零度分解 $16 = 10_{\mathrm{Sym}_4} + 6_{\mathfrak{so}(1,3)}$、狄拉克代数 $\mathrm{Cl}(1,3)$ 的分级剖分 $1 + 4 + 6 + 4 + 1 = 8_{\text{偶}} + 8_{\text{奇}}$ 以及帕蒂—萨拉姆／$\mathfrak{so}(10)$ 的 $8_{\mathrm{L}} + 8_{\mathrm{R}} = 16$ 五荷费米子多重态。
+:::
+
 2. **$16$ 格克莱因瓶 $\mathcal{K}_{16}$ 上的“引力舞台 $+$ 物质旋量”同体分化：$8$ 格 $360^\circ$ 玻色度规瓶脊 $+$ $8$ 格 $720^\circ$ 费米旋量瓶壁（`手工推导` / `NUM` + `LEAN ✓` + `MODEL`）**：
    更惊人的几何对应直接发生在[§38.34.1](#sec-ch38-34-1)建成的 $4 \times 4 = 16$ 格克莱因瓶 $\mathcal{K}_{16}$ 的 **$16$ 顶点状态集 $V(\mathcal{K}_{16}) \cong (\mathbb{Z}/4\mathbb{Z})^2$** 之上！考察任意顶点态 $(u, v) \in V(\mathcal{K}_{16})$ 沿着纵向喉道经圆巡航整整 **$1$ 圈（$\Delta v = 4$，对应 $360^\circ$ 闭合回路）**时的离散穿喉单值传输算子 $M_{360^\circ}(u, v) := \bigl((4 - u) \bmod 4,\, v\bigr)$（注：在 $16$ 块开方格二维面片 $f_{u,v} = [u,u+1]\times[v,v+1]$ 上反射映射将面指标平移为 $u \mapsto (3 - u)\bmod 4$ 故无不动开面片，而在 $16$ 个格顶点 $(u,v) \in V(\mathcal{K}_{16})$ 上则产生精确二分；对照 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) 的 $360^\circ$ 反号提升 $1 \mapsto -1$ 与 [`loop_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff) 的克莱因回路旋量符号提升 $\operatorname{liftSign}(\mathrm{negative}, q) = \pm q$）：
    - **瓶脊不动顶点集 $V^{\mathrm{bos}}(\mathcal{K}_{16}) = \{0, 2\}_4 \times \{0, 1, 2, 3\}_4$（$2 \times 4 = \mathbf{8}$ 态，$360^\circ$ 单圈归元）**：因为 $-0 \equiv 0 \pmod 4$ 且 $-2 \equiv 2 \pmod 4$，这 **$8$ 枚顶点态**满足 $M_{360^\circ}(u, v) = (u, v)$，穿喉走 **$1$ 圈（$360^\circ$）即严格原位复原**（周期为 $1$），在本节 **`MODEL`** 下对应克莱因瓶三维自交喉道上的**整数自旋玻色／相对论度规龙骨**；
@@ -93,6 +105,10 @@
    $$
 
    在四进制双侧球面上还被当作“背景几何舞台（玻色度规）”与“舞台上外加演员（费米物质）”分立看待的两类实体，在本节 `MODEL` 的十六进制单侧克莱因瓶顶点晶格 $V(\mathcal{K}_{16})$ 上还原为**同一张不可定向曲面的二阶反射不动脊线（$8$ 态）与翻转侧翼（$8$ 态）**！
+
+::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" preset="throat-monodromy-boson-fermion" height="500"}
+三维交互视图（`OMEGA//KLEIN16-QG`，预设 3，`MODEL` / `NUM`）：$V(\mathcal{K}_{16}) \cong (\mathbb{Z}/4\mathbb{Z})^2$ 上的纵向穿喉单值传输 $M_{360^\circ}(u,v)=((4-u)\bmod 4, v)$，直观区分单圈（$360^\circ$）不动的 $8$ 格玻色度规脊 $\{0,2\}_4 \times \mathbb{Z}_4$ 与单圈翻转、双圈（$720^\circ$）归元的 $8$ 格费米旋量壁 $\{1,3\}_4 \times \mathbb{Z}_4$。
+:::
 
 ---
 
@@ -113,6 +129,10 @@
 | **对应时空物理本体（`MODEL`）** | **相对论时空（广义相对论）** · 因果光锥与局域场 | **量子时空（量子力学）** · $8$ 核 $+$ $56$ 桥叠加球 | **量子引力—观察者自指旋量变易时空** |
 | **基础物理代数与旋量同构** | 三维正交标架 $(\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3)$ · 八卦 | 泡利四元基 $\{I,X,Y,Z\}^{\otimes 3}$ · 六十四卦八场 | **四足标架 $e_\mu^{\;a}$（$10+6=16$）· $\mathrm{Cl}(1,3)$ 与 $\mathrm{Spin}(10)$（$8+8=16$）** |
 | **穿喉单值性与观察者动作** | 静态承受过去既定余数（经典果） | 维持球壁两侧相干潜能（海森堡切口） | **$8$ 玻色脊（$360^\circ$）$+$ $8$ 费米壁（$720^\circ$）**；$448 \leftrightarrow 448$ 对流 |
+
+::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" preset="triple-klein-4096-convection" height="500"}
+三维交互视图（`OMEGA//KLEIN16-QG`，预设 5，`MODEL` / `NUM`）：$16^3 = 4096$ 顶点三重克莱因超流形 $V(\mathcal{K}_{16})^3$（$\chi = 0$、$64^3 = 262{,}144$ 胞腔）的 $4096 = 512 + 3584 = 64 + 448 + 448 + 3136$ 剖分，演示锚定于 $\mathtt{0xAAA}_{16} = 2730 = 42 \times 65$ 的 $448 \leftrightarrow 448$ 双向穿喉对流。
+:::
 
 ---
 
@@ -143,6 +163,12 @@
 
 1. **$\mathcal{K}_{16}$ 全部 $16$ 块方格无退化与 $2^{16} = 65{,}536$ 种定向空间唯一解为零的初等闭合核验**：在粘合 $(u, 4) \sim ((4-u)\bmod 4, 0)$ 下，非接缝行 $v \in \{0,1,2\}$ 的方格四角 $((u,v),(u,v+1),(u+1,v+1),(u+1,v))$ 因 $v \neq v+1$ 且 $u \not\equiv u+1 \pmod 4$ 两两互异；接缝行 $v = 3$ 的四角 $((u,3),((4-u)\bmod 4,0),((3-u)\bmod 4,0),((u+1)\bmod 4,3))$ 因第二坐标 $3 \neq 0$ 且 $4-u \not\equiv 3-u \pmod 4$ 亦严格两两互异，同时 $16$ 条纬向边与 $16$ 条经向边无任何重边或自环（每条边恰出现在 $2$ 块方格边界中，模 $2$ 关联度恒为 $2$）。在全部 $\{\pm 1\}^{16}$ 共 $65{,}536$ 种面片定向指派中，令 $16$ 条经向边与 $12$ 条非接缝纬向边的整系数通量归零唯一筛出 $2$ 种全瓶常符号指派 $\varepsilon_{u,v} \equiv +1$ 与 $\varepsilon_{u,v} \equiv -1$，而二者在接缝行 $e^{\mathrm{H}}_{u,0}$（$u=0,1,2,3$）上的通量均为 $-2\varepsilon_{0,0} \in \{-2, +2\} \neq 0$，严格证明全局相容整系数定向数等于 $0$；
 2. **$M_{360^\circ}$ 周期剖分与可逆四足标架微分秩／旋量计数对账**：在 $(\mathbb{Z}/4\mathbb{Z})^2$ 的 $16$ 个格点上，$u \equiv -u \pmod 4 \iff 2u \equiv 0 \pmod 4 \iff u \in \{0, 2\}$，精确筛出 $2 \times 4 = 8$ 个单圈（$360^\circ$）不动态与 $16 - 8 = 8$ 个单圈构成 $4$ 组互换对 $(1,v) \leftrightarrow (3,v)$、双圈（$720^\circ$）归元的壁态；在 $e \in \mathrm{GL}(4,\mathbb{R})$ 上，$D\pi_e(H) = H\eta e^\top + e\eta H^\top$ 的满射像维数 $\binom{4+1}{2} = 10$ 与核维数 $\dim\mathfrak{so}(1,3) = \binom{4}{2} = 6$ 给出秩—零度恒等式 $10 + 6 = 16$，与 $\sum_{r=0}^4 \binom{4}{r} = (1+6+1) + (4+4) = 8 + 8 = 16$ 及三维三轴 $(8 + 8)^3 = 8^3 + (4096 - 8^3) = 512 + 3584 = 64 + 448 + 448 + 3136 = 4096$ 逐项恒等闭合。
+:::
+
+<a id="klein16-qg-full-lab"></a>
+
+::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" height="560"}
+完整三维交互实验台（`OMEGA//KLEIN16-QG`，`MODEL` / `NUM`）：自由切换 §38.34 全部五组视图（$2 \to 4 \to 16$ 消界三部曲、$65{,}536$ 种符号指派克莱因瓶定向障碍、$360^\circ/720^\circ$ 穿喉单值、$10+6$ 四足标架／$\mathrm{Cl}(1,3)$／$\mathrm{Spin}(10)$ 三联板与 $4096$ 态三重克莱因 $448 \leftrightarrow 448$ 双向对流），并配有 22 项 Lean 依据抽屉与代数／几何透镜切换。
 :::
 
 ::: {.problem #prob-ch38-klein16-einstein-cartan-holst-action-and-chiral-fermion-doubling title="从 16 格单侧克莱因瓶与三重克莱因超流形 K³_{4096} 严格导出连续四维爱因斯坦—嘉当—霍尔斯特引力作用量及免除尼尔森—二宫费米子加倍定理的手征耦合极限（OPEN）"}
