@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//KLEIN16-QG · The Hexadecimal Klein Bottle and Quantum-Gravity Spacetime (§38.34)">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//KLEIN16-QG · 十六进制克莱因瓶与量子引力时空（§38.34）</title>
+  <meta name="description"
+    content="§38.34 的五项实验：从开十字、双侧球到 4 × 4 克莱因瓶，比较扭转粘合与环面粘合、追踪 360° 与 720° 回返、查看标架和旋量的三种十六维分解，并探索三重克莱因瓶的 4096 态。"
+    data-content-en="Five experiments from §38.34: build an open cross, a two-sided sphere and a 4 × 4 Klein bottle, compare twisted and torus gluings, trace 360° and 720° returns, compare three splits of 16 in the coframe and spinor calculations, and explore the 4096 triple-Klein states.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="hexadecimal-klein-bottle-quantum-gravity-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//KLEIN16-QG">OMEGA<span>//</span>KLEIN16-QG</h1>
+      <div class="tagline">
+        <span class="zh">§38.34 · 从端点外露的十字到闭合的球面，再到无法全局定向的克莱因瓶。沿喉缝走一圈，看哪些顶点要走第二圈才能回到起点。</span>
+        <span class="en">§38.34 · From a cross with exposed ends to a closed sphere and a Klein bottle with no global orientation. Follow the throat seam to see which vertices take a second turn to return.</span>
+      </div>
+    </div>
+    <div class="status">
+      <span class="pill hot" id="targetPill"><strong>χ 1 → 2 → 0</strong></span>
+      <span class="pill" id="lensPill"><span class="zh">精确代数透镜</span><span class="en">EXACT ALGEBRA LENS</span></span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false" aria-label="英文版" data-aria-en="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="col deck" id="rail" aria-label="实验卡与透镜" data-aria-en="Experiments and lenses">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="three-tier-boundary-trilogy" aria-pressed="false">
+          <span class="code">X₂ → S<span class="ix">oct</span> → K₁₆ · χ 1 → 2 → 0</span>
+          <span class="cn zh">边界三级</span>
+          <span class="cn en">Three boundary tiers</span>
+          <span class="mrep">§38.34.1 · NUM / MODEL</span>
+        </button>
+        <button class="preset" type="button" data-preset="klein16-orientation-obstruction" aria-pressed="false">
+          <span class="code">K₁₆ / T₁₆ · −2ε₀₀ / 0</span>
+          <span class="cn zh">定向阻碍</span>
+          <span class="cn en">The orientation obstruction</span>
+          <span class="mrep">§38.34.1 · NUM / MODEL</span>
+        </button>
+        <button class="preset" type="button" data-preset="throat-monodromy-boson-fermion" aria-pressed="false">
+          <span class="code">M₃₆₀ · 8 + 8 = 16</span>
+          <span class="cn zh">喉缝单值</span>
+          <span class="cn en">Throat monodromy</span>
+          <span class="mrep">§38.34.2 · NUM / MODEL</span>
+        </button>
+        <button class="preset" type="button" data-preset="vierbein-clifford-spin10-16" aria-pressed="false">
+          <span class="code">16 = 10 + 6 = 8 + 8</span>
+          <span class="cn zh">十六的三种分法</span>
+          <span class="cn en">Three splits of sixteen</span>
+          <span class="mrep">§38.34.2 · NUM / MODEL</span>
+        </button>
+        <button class="preset" type="button" data-preset="triple-klein-4096-convection" aria-pressed="false">
+          <span class="code">16³ = 64 + 448 + 448 + 3136</span>
+          <span class="cn zh">三重克莱因瓶</span>
+          <span class="cn en">Triple Klein</span>
+          <span class="mrep">§38.34.3 · NUM / MODEL</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="lensPanel">
+      <h2><span class="zh">双透镜</span><span class="en">Two lenses</span></h2>
+      <button class="lens-toggle" id="lensToggleBtn" type="button" aria-pressed="false" aria-label="切换几何读法透镜" data-aria-en="Toggle the geometry reading lens">
+        <span class="seg off" data-lens="algebra"><span class="zh">精确代数 · 边界、周期与维数</span><span class="en">Exact algebra · boundaries, periods and dimensions</span></span>
+        <span class="seg on" data-lens="geometry"><span class="zh">几何读法 · 场、球壁与喉缝（MODEL）</span><span class="en">Geometry reading · field, sphere wall and throat seam (MODEL)</span></span>
+      </button>
+      <p class="note"><span class="zh">切换透镜可用两套术语读同一状态。</span><span class="en">Switch lenses to read the same state in two vocabularies.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb aria-label="三维舞台。拖动空白处旋转视角。拖动琥珀圆环改变进度。" data-aria-en="3D stage. Drag empty space to orbit. Drag the amber ring to change progress.">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div>
+      <div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl" id="hudTl">
+        <span class="mrep" id="hudTag"></span>
+        <span class="big" id="hudBig"></span>
+        <span class="sub" id="hudSub"></span>
+      </div>
+      <div class="hud-tr" id="choiceChips">
+        <span class="grp chips" id="tierChips" data-for="trilogy" role="group" aria-label="级别" data-aria-en="Tier">
+          <button class="chip" type="button" data-tier="x2" aria-pressed="false" aria-label="开十字" data-aria-en="Open cross">X₂</button>
+          <button class="chip" type="button" data-tier="soct" aria-pressed="false" aria-label="三圆球" data-aria-en="Three-circle sphere">S<span class="ix">oct</span></button>
+          <button class="chip" type="button" data-tier="k16" aria-pressed="true" aria-label="克莱因瓶" data-aria-en="Klein bottle">K₁₆</button>
+        </span>
+        <span class="grp chips" id="twistChips" data-for="klein" role="group" aria-label="粘合方式" data-aria-en="Gluing" hidden>
+          <button class="chip" type="button" data-twist="klein" aria-pressed="true" aria-label="扭转粘合，克莱因瓶" data-aria-en="Twisted gluing, Klein bottle">K₁₆</button>
+          <button class="chip" type="button" data-twist="torus" aria-pressed="false" aria-label="平行粘合，环面" data-aria-en="Parallel gluing, torus">T₁₆</button>
+        </span>
+        <span class="grp chips" id="signChips" data-for="klein" role="group" aria-label="面符号 ε₀₀" data-aria-en="Face sign ε₀₀" hidden>
+          <button class="chip" type="button" data-sign="1" aria-pressed="true">ε₀₀ = +1</button>
+          <button class="chip" type="button" data-sign="-1" aria-pressed="false">ε₀₀ = −1</button>
+        </span>
+        <span class="grp chips" id="u0Chips" data-for="monodromy" role="group" aria-label="探针起点 u₀" data-aria-en="Probe start u₀" hidden>
+          <button class="chip" type="button" data-u0="0" aria-pressed="false">u₀ = 0</button>
+          <button class="chip" type="button" data-u0="1" aria-pressed="true">u₀ = 1</button>
+          <button class="chip" type="button" data-u0="2" aria-pressed="false">u₀ = 2</button>
+          <button class="chip" type="button" data-u0="3" aria-pressed="false">u₀ = 3</button>
+        </span>
+        <span class="grp chips" id="focusChips" data-for="vierbein" role="group" aria-label="代数读数" data-aria-en="Algebra readout" hidden>
+          <button class="chip" type="button" data-focus="vierbein" aria-pressed="true"><span class="zh">标架</span><span class="en">Coframe</span></button>
+          <button class="chip" type="button" data-focus="clifford" aria-pressed="false"><span class="zh">克利福德</span><span class="en">Clifford</span></button>
+          <button class="chip" type="button" data-focus="spin10" aria-pressed="false">Spin(10)</button>
+        </span>
+        <span class="grp chips" id="tmodeChips" data-for="triple" role="group" aria-label="4096 态视图" data-aria-en="4096-state view" hidden>
+          <button class="chip" type="button" data-tmode="sectors" aria-pressed="true"><span class="zh">内流与外流</span><span class="en">Inflow / outflow</span></button>
+          <button class="chip" type="button" data-tmode="spine" aria-pressed="false"><span class="zh">不动脊</span><span class="en">Fixed spine</span></button>
+          <button class="chip" type="button" data-tmode="hex" aria-pressed="false">0xAAA / 0x555</button>
+        </span>
+      </div>
+      <button class="handle" type="button" id="stageHandle" aria-label="拖动或按方向键改变进度 λ" data-aria-en="Drag or use the arrow keys to change progress λ" hidden></button>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <span class="tour-l">
+        <button class="tbtn" id="prevBtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+        <button class="tbtn tour-clock" id="rewindBtn" type="button" aria-label="回到 λ = 0" data-aria-en="Back to λ = 0">⏮</button>
+        <button class="tbtn tour-clock" id="playBtn" type="button" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▷</button>
+      </span>
+      <div class="what" id="tourBody"></div>
+      <button class="tbtn" id="nextBtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel" id="stripPanel">
+        <div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div>
+        <canvas id="plot" aria-labelledby="plotTitle" aria-describedby="plotMeta"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" id="evidence" aria-label="参数、读数与依据" data-aria-en="Controls, readouts and evidence">
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">
+      <span class="zh">理论与依据</span><span class="en">Theory and evidence</span>
+    </button>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">场景与进度</span><span class="en">Scene and progress</span></h2>
+      <div class="ctl">
+        <div class="chips" id="sceneChips" role="group" aria-label="场景" data-aria-en="Scene">
+          <button class="chip" type="button" data-scene="trilogy" aria-pressed="true" aria-label="边界三级" data-aria-en="Three boundary tiers">2 → 4 → 16</button>
+          <button class="chip" type="button" data-scene="klein" aria-pressed="false" aria-label="定向阻碍" data-aria-en="Orientation obstruction">K₁₆ / T₁₆</button>
+          <button class="chip" type="button" data-scene="monodromy" aria-pressed="false" aria-label="喉缝单值" data-aria-en="Throat monodromy">360° / 720°</button>
+          <button class="chip" type="button" data-scene="vierbein" aria-pressed="false" aria-label="十六的三种分法" data-aria-en="Three splits of sixteen">10 + 6</button>
+          <button class="chip" type="button" data-scene="triple" aria-pressed="false" aria-label="三重克莱因瓶" data-aria-en="Triple Klein">16³</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lamField"><span class="zh">进度 λ</span><span class="en">Progress λ</span></label>
+        <output for="lamField">1.00</output>
+        <input id="lamField" type="range" min="0" max="1" step="any" value="1">
+      </div>
+      <p class="note" id="ctlNote"></p>
+    </section>
+    <section class="panel sec" id="readouts">
+      <h2><span class="zh">实时读数</span><span class="en">Live readouts</span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="roKeyLabel"></dt><dd><b><output id="roKey" aria-live="off">—</output></b><span id="roKeySub"></span></dd></div>
+        <div class="wide gridrow"><dt id="roGridLabel"></dt><dd><div class="grid64" id="grid64" data-cols="8" aria-hidden="true"></div><output id="roGrid" aria-live="off">—</output></dd></div>
+        <div class="c wide"><dt><span class="zh">边界三级</span><span class="en">Three boundary tiers</span></dt><dd><output id="roTrilogy" aria-live="off">—</output></dd></div>
+        <div class="m wide"><dt><span class="zh">整数定向与缝通量</span><span class="en">Integer orientation and seam flux</span></dt><dd><output id="roKlein" aria-live="off">—</output></dd></div>
+        <div class="v wide"><dt><span class="zh">喉缝单值与相位</span><span class="en">Throat monodromy and phase</span></dt><dd><output id="roMono" aria-live="off">—</output></dd></div>
+        <div class="c wide"><dt><span class="zh">标架、克利福德与半旋量</span><span class="en">Coframe, Clifford and half-spinor</span></dt><dd><output id="roVier" aria-live="off">—</output></dd></div>
+        <div class="v wide"><dt><span class="zh">三重克莱因瓶的 4096 态</span><span class="en">4096 triple-Klein states</span></dt><dd><output id="roTriple" aria-live="off">—</output></dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+    </section>
+    <section class="panel sec" id="basis">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span></h2>
+      <p class="note">
+        <span class="zh">蓝色标记表示锁文件记录的 Lean 声明公理列表为空。绿色标记链接本节其余冻结声明。两类标记均限于所链接的定理。</span>
+        <span class="en">Blue marks a Lean declaration whose axiom list is empty in the edition lockfile. Green links the section’s other frozen declarations. Each mark applies to the linked theorem.</span>
+      </p>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">余边界 d₁d₀ = 0</span>
+          <span class="en">The simplicial coboundary satisfies d₁d₀ = 0 over an additive commutative group.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a>
+        </span>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">余边界 d₂d₁ = 0</span>
+          <span class="en">The simplicial coboundary satisfies d₂d₁ = 0 over an additive commutative group.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a>
+        </span>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">d₀f 沿闭合顶点链的和为 0。</span>
+          <span class="en">The sum of d₀f along a closed vertex chain is zero.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a>
+        </span>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">选定基点后，锥收缩给出 d₀H₁e + H₂d₁e = e。</span>
+          <span class="en">With a chosen basepoint, the cone homotopy gives d₀H₁e + H₂d₁e = e.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1" href="#" target="_blank" rel="noopener"><code>d0_H1_add_H2_d1</code></a>
+        </span>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">在有基点的单纯上链复形中，2-上链 F 满足 d₂F = 0 当且仅当 F = d₁e。</span>
+          <span class="en">In the based simplicial cochain complex, a 2-cochain F satisfies d₂F = 0 exactly when F = d₁e.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff" href="#" target="_blank" rel="noopener"><code>d2_eq_zero_iff</code></a>
+        </span>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">给定三条正交半步射线的归一化格拉姆行列式为 1/4。</span>
+          <span class="en">The specified orthogonal half-step triad has normalized Gram determinant 1/4.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a>
+        </span>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">十二个赫尔维茨核心代表加倍后的四平方范数为 4。</span>
+          <span class="en">The twelve doubled Hurwitz core representatives each have squared norm 4.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a>
+        </span>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓<span class="af"><span class="sep"> · </span><span class="zh">无公理</span><span class="en">Axiom-free</span></span></span>
+        <span>
+          <span class="zh">若回路改变同一问题下的策略行动，则回路也改变了记忆。</span>
+          <span class="en">If loop transport changes the policy’s action for the same question, it changes the memory.</span>
+          <a data-lean-gid="D5/S3/Observer/AgencyHolonomy/ActionLoopRequiresMemory.policy_change_implies_memory_change" href="#" target="_blank" rel="noopener"><code>policy_change_implies_memory_change</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">非零整数对给出的有理凯莱圆坐标满足 x² + y² = 1。</span>
+          <span class="en">The rational Cayley coordinates from a nonzero integer pair satisfy x² + y² = 1.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">圆的平方覆盖有唯一路径提升。从 1 提升一周得到 −1。</span>
+          <span class="en">The circle squaring cover has unique path lifts. One turn lifted from 1 ends at −1.</span>
+          <a data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift" href="#" target="_blank" rel="noopener"><code>circle_double_cover_history_lift</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">单位实四元数上的克莱因回路词等于全局符号作用，当且仅当满足共轭与交换子条件。</span>
+          <span class="en">The Klein loop word acts by a global sign on unit real quaternions exactly when the conjugacy and commutator conditions hold.</span>
+          <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" href="#" target="_blank" rel="noopener"><code>loop_iff</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">在 SL(2, ℂ) 中，两个元素的洛伦兹像相同，当且仅当两者相等或互为负元。</span>
+          <span class="en">Two elements of SL(2, ℂ) have the same Lorentz image exactly when they agree up to sign.</span>
+          <a data-lean-gid="D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.lorentzOfSL2C_eq_iff" href="#" target="_blank" rel="noopener"><code>lorentzOfSL2C_eq_iff</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">SL(2, ℂ) 的 z 轴旋转提升映到相应的空间旋转矩阵。</span>
+          <span class="en">The SL(2, ℂ) lift of a z-axis rotation maps to the corresponding spatial rotation matrix.</span>
+          <a data-lean-gid="D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.lorentzOfSL2C_rotZ" href="#" target="_blank" rel="noopener"><code>lorentzOfSL2C_rotZ</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">任意推进函数 N、平移向量 β 与实 3 × 3 矩阵 γ 给出的 ADM 矩阵具有合同分解。</span>
+          <span class="en">The ADM matrix factors by congruence for any real lapse N, shift β and 3 × 3 real matrix γ.</span>
+          <a data-lean-gid="D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization" href="#" target="_blank" rel="noopener"><code>admMetric_congruence_factorization</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">实洛伦兹李代数 so(1, 3) 的维数是 6。</span>
+          <span class="en">The real Lorentz Lie algebra so(1, 3) has dimension 6.</span>
+          <a data-lean-gid="D5/S3/Geometry/Lorentz/HodgeChiralLie.finrank_lorentz_real" href="#" target="_blank" rel="noopener"><code>finrank_lorentz_real</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">外尔基 γ 矩阵满足 {γμ, γν} = 2ημνI₄，η = diag(1, −1, −1, −1)。</span>
+          <span class="en">The Weyl-basis gamma matrices satisfy {γμ, γν} = 2ημνI₄ with η = diag(1, −1, −1, −1).</span>
+          <a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford_anticommutator" href="#" target="_blank" rel="noopener"><code>clifford_anticommutator</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">十六个狄拉克矩阵按标量、向量、双向量、轴向量、赝标量排列，组数为 1、4、6、4、1。</span>
+          <span class="en">The 16 Dirac matrices are ordered as scalar, vector, bivector, axial vector and pseudoscalar, in groups of 1, 4, 6, 4 and 1.</span>
+          <a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components" href="#" target="_blank" rel="noopener"><code>clifford16_components</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">十六个狄拉克基矩阵在 ℂ 上线性无关。</span>
+          <span class="en">The 16 Dirac basis matrices are linearly independent over ℂ.</span>
+          <a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent" href="#" target="_blank" rel="noopener"><code>clifford16_linearIndependent</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">有限的帕蒂–萨拉姆态集分成左右两支，每支 8 个。</span>
+          <span class="en">The finite Pati–Salam state set has two branches of eight states each.</span>
+          <a data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims" href="#" target="_blank" rel="noopener"><code>ps16_left_right_dims</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">显式双射将十六个态的五个荷配到 so(10) 半旋量的偶占据权重。</span>
+          <span class="en">An explicit bijection matches all five charges of the 16 states to even-occupation so(10) half-spinor weights.</span>
+          <a data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_matches_so10_spinor16" href="#" target="_blank" rel="noopener"><code>ps16_matches_so10_spinor16</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">八模计算基与沃尔什基的连续未读测量给出完全去极化通道，崔矩阵 I₆₄/8 的秩为 64。</span>
+          <span class="en">Sequential unread measurements in the computational and Walsh bases give the eight-mode depolarizing channel with rank-64 Choi matrix I₆₄/8.</span>
+          <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a>
+        </span>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓</span>
+        <span>
+          <span class="zh">在根表自槽与叶表查找条件下，自槽可重复任意深度，最终仍读到根表。</span>
+          <span class="en">Under the root self-slot and leaf lookup hypotheses, taking the self-slot at any depth returns the root.</span>
+          <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a>
+        </span>
+      </div>
+      <div class="lean num">
+        <span class="ok">NUM</span>
+        <div>
+          <span class="zh">页面计算的有限核对</span><span class="en">Finite checks computed on this page</span>
+          <ul class="bench">
+            <li><span class="zh"><b>边界三级。</b> <span data-bench="trilogy"></span></span><span class="en"><b>Three boundary tiers.</b> <span data-bench="trilogy"></span></span></li>
+            <li><span class="zh"><b>克莱因瓶与环面。</b> <span data-bench="klein"></span></span><span class="en"><b>Klein bottle and torus.</b> <span data-bench="klein"></span></span></li>
+            <li><span class="zh"><b>喉缝单值。</b> <span data-bench="mono"></span></span><span class="en"><b>Throat monodromy.</b> <span data-bench="mono"></span></span></li>
+            <li><span class="zh"><b>标架与旋量。</b> <span data-bench="vier"></span></span><span class="en"><b>Coframe and spinors.</b> <span data-bench="vier"></span></span></li>
+            <li><span class="zh"><b>三重克莱因瓶。</b> <span data-bench="triple"></span></span><span class="en"><b>Triple Klein.</b> <span data-bench="triple"></span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="lean argued">
+        <span class="ok"><span class="zh">文献</span><span class="en">Literature</span></span>
+        <span>
+          <span class="zh">克莱因瓶的非定向性、Jordan–Brouwer 分离定理、海森堡切口、爱因斯坦–嘉当标架、狄拉克代数以及帕蒂–萨拉姆和 Spin(10) 的物理背景见 <a href="../../zh/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html#rem-ch38-base16-klein-qg-epistemic-boundary" target="_top">§38.34.4 文献出处</a>。</span>
+          <span class="en">See the <a href="../../en/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html#rem-ch38-base16-klein-qg-epistemic-boundary" target="_top">references in §38.34.4</a> for Klein-bottle nonorientability, Jordan–Brouwer separation, the Heisenberg cut, Einstein–Cartan coframes, Dirac algebra, and the Pati–Salam and Spin(10) physics background.</span>
+        </span>
+      </div>
+      <div class="lean argued model">
+        <span class="ok">MODEL</span>
+        <span>
+          <span class="zh">三级时空对应、玻色脊与费米壁、以及将内流与外流读作去相干与设 X，都是 §38.34 的模型。三维瓶身是有自交的浸入图，λ 过渡是浮点示意。</span>
+          <span class="en">The three spacetime correspondences, bosonic spine and fermionic wall, and the readings of inflow as decoherence and outflow as positing X are models from §38.34. The 3D bottle is a self-intersecting immersion and the λ transitions are floating-point illustrations.</span>
+        </span>
+      </div>
+      <div class="lean argued open">
+        <span class="ok">OPEN</span>
+        <span>
+          <span class="zh"><a href="../../zh/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html#prob-ch38-klein16-einstein-cartan-holst-action-and-chiral-fermion-doubling" target="_top">本节的开放问题</a>包括从离散喉缝推导四维爱因斯坦–嘉当–霍尔斯特作用量和 Barbero–Immirzi 参数，以及在非定向格点上处理费米子倍增并导出恰好三代手征费米子。</span>
+          <span class="en">The <a href="../../en/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html#prob-ch38-klein16-einstein-cartan-holst-action-and-chiral-fermion-doubling" target="_top">section’s open problems</a> include deriving the 4D Einstein–Cartan–Holst action and Barbero–Immirzi parameter from discrete throat data, and handling lattice fermion doubling on a nonorientable lattice while deriving exactly three chiral generations.</span>
+        </span>
+      </div>
+    </section>
+  </aside>
+
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="rew" aria-label="回到 λ = 0" data-aria-en="Back to λ = 0">⏮</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+        <button class="chip" type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button class="chip" type="button" data-speed="2" aria-pressed="false">2×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="any" value="1" aria-label="进度 λ" data-aria-en="Progress λ">
+    </div>
+    <div class="keys"><span id="hint"></span><span id="formula"></span></div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">§38.34 的理论与依据</span><span class="en">Theory and evidence for §38.34</span></h2>
+      <button class="chip" type="button" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
+    </div>
+    <div class="zh">
+      <p class="lede">数值图展示有限实例。要判断一般结论的依据是不是证明，请查阅所链接的定理和正文推导。</p>
+      <p class="lede">NUM 读数来自有限枚举、整数运算或 BigInt 分数。LEAN ✓ 链接本节所引冻结声明，蓝色标记采用版次锁文件的 <code>declarations[gid].axioms = []</code>。来源见 <code data-lock-commit>trureturing.lock.json</code>。</p>
+      <p class="lede">两种粘合共享 16 个顶点、32 条边和 16 个面。环面的缝边方向相消，克莱因瓶的四条缝边各留下 −2ε₀₀，在模 2 下归零。圆的双覆盖、标架与旋量定理为各自的数学陈述提供依据。把这些对象读成统一的量子引力时空属于 MODEL。</p>
+      <p class="lede refs"><a href="../../zh/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html" target="_top">§38.34 十六进制克莱因瓶与量子引力时空（A186）</a></p>
+    </div>
+    <div class="en">
+      <p class="lede">The numerical views illustrate finite examples. Consult the linked theorems and derivations to see whether or not a proof covers a general claim.</p>
+      <p class="lede">NUM readouts come from finite enumeration, integer arithmetic or BigInt fractions. LEAN ✓ links to the frozen declarations cited by the section. Blue marks use <code>declarations[gid].axioms = []</code> in the edition lockfile. See <code data-lock-commit>trureturing.lock.json</code>.</p>
+      <p class="lede">The two gluings share counts of 16 vertices, 32 edges and 16 faces. The torus seam orientations cancel. Each of the four Klein seam edges keeps −2ε₀₀, which vanishes mod 2. The circle-cover, coframe and spinor theorems support their stated mathematical results. The proposed quantum-gravity spacetime is a MODEL.</p>
+      <p class="lede refs"><a href="../../en/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html" target="_top">§38.34 The Hexadecimal Klein Bottle and Quantum-Gravity Spacetime (A186)</a></p>
+    </div>
+    <div class="drawer-evidence" id="drawerEvidence"></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

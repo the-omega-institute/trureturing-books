@@ -16088,6 +16088,138 @@
       "capture_lock": "links"
     },
     {
+      "id": "hexadecimal-klein-bottle-quantum-gravity-sandbox",
+      "code": "OMEGA//KLEIN16-QG",
+      "title": "十六进制克莱因瓶与量子引力时空",
+      "title_en": "The Hexadecimal Klein Bottle and Quantum-Gravity Spacetime",
+      "summary": "比较开十字、三圆球与克莱因瓶的边界，检查扭缝的整数定向阻碍和两圈返回，查看 16 个分量的三种分法及三重克莱因瓶的 4096 态。",
+      "summary_en": "Compare the open cross, sphere and Klein bottle, measure the twisted seam and its two-turn return, and explore three splits of 16 components and the 4096 states of the triple Klein model.",
+      "path": "hexadecimal-klein-bottle-quantum-gravity-sandbox/",
+      "thumbnail": "hexadecimal-klein-bottle-quantum-gravity-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.34",
+      "presets": [
+        "three-tier-boundary-trilogy",
+        "klein16-orientation-obstruction",
+        "throat-monodromy-boson-fermion",
+        "vierbein-clifford-spin10-16",
+        "triple-klein-4096-convection"
+      ],
+      "preset_titles": {
+        "three-tier-boundary-trilogy": {
+          "zh": "边界三级",
+          "en": "Three boundary tiers"
+        },
+        "klein16-orientation-obstruction": {
+          "zh": "定向阻碍",
+          "en": "The orientation obstruction"
+        },
+        "throat-monodromy-boson-fermion": {
+          "zh": "喉缝单值",
+          "en": "Throat monodromy"
+        },
+        "vierbein-clifford-spin10-16": {
+          "zh": "十六的三种分法",
+          "en": "Three splits of sixteen"
+        },
+        "triple-klein-4096-convection": {
+          "zh": "三重克莱因瓶",
+          "en": "Triple Klein"
+        }
+      },
+      "tags": [
+        "克莱因瓶",
+        "整数定向",
+        "喉缝单值",
+        "标架与半旋量"
+      ],
+      "tags_en": [
+        "Klein bottle",
+        "Integer orientation",
+        "Throat monodromy",
+        "Coframes and half-spinors"
+      ],
+      "theory": [
+        {
+          "label": "§38.34 · 十六进制克莱因瓶与量子引力时空",
+          "label_en": "§38.34 · The Hexadecimal Klein Bottle and Quantum-Gravity Spacetime",
+          "href": "../zh/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html",
+          "href_en": "../en/ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Observer/AgencyHolonomy/ActionLoopRequiresMemory.policy_change_implies_memory_change"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.lorentzOfSL2C_eq_iff"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.lorentzOfSL2C_rotZ"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/HodgeChiralLie.finrank_lorentz_real"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford_anticommutator"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_matches_so10_spinor16"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "rank-collapse-4096-sedenion-nullspace-mass-sandbox",
       "code": "OMEGA//RANK-4096",
       "title": "4096 级的秩坍缩：十六元数零因子与零空间质量",

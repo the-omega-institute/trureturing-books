@@ -279,6 +279,7 @@
   - [38.37 二元论作为 4096 本体的 2048 : 1 秩一投影：时空同体 64 × 64 双射、显隐宇宙 1 : 14 : 49 剖分与人类布尔孤岛对比三重超直觉高阶逻辑](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)
   - [38.38 褪去 8、64、4096 的十进制投影：裸二元 2³ 与三维正交分配律 (A × B)³ ≅ A³ × B³](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)
   - [38.39 现代 64 位寄存器的免进位重赋义：FORTRAN 步幅 2³ × 2³ 位棋盘、{2, 3} 光滑空洞与康威六素数 FRACTRAN 及自定界素数—齐肯多夫编码（`PrimeZeck64`）](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)
+  - [38.40 正交商余计算理论（OQRC）与 `OQR-64` 类型化寄存器架构：裸 `(2, ·³)` 张量代数、素数幺半群时空并发、`Posit[X]` 扩域压缩与携带证明的 64 位多视图](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
