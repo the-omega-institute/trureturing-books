@@ -390,6 +390,21 @@ The survival condition here is homogeneous in the profile. A prescribed residual
 
 When $L=\log(1/\epsilon)$ and $M_{\mathrm{read}}=O(L^{2-s})$, sufficient rates for replacing this homogeneous optimization at precision $o(L^{1-s})$ are $D=o(L^{1-s})$ and $C=o(\epsilon/L)$. The actual weighted reference measures still require a coupling that meets these two rates together, and the optimization with a residual requires control of its error at the requested precision.
 
+#### A finite approximation with original readouts
+
+Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
+
+For every occupied pair of bins choose one representative time in that cell. Assign each point of $A$ to its cell's representative, and use a single fixed time $v\in S$ outside $A$. This gives a measurable map $Q$ and a graph coupling of $\mu$ with its image $Q_\#\mu$. The readout at each image site is its original value under $F$. Assume that whenever two occupied cells have strictly increasing time indices, their readout indices are ordered in one consistent direction. Monotone and antitone readouts on $A$ satisfy this condition. For decreasing order, reverse the numbering of the readout bins so that the readout indices are nondecreasing across distinct time bins. Thus the sum of the two indices distinguishes occupied cells. It ranges from zero to at most $N+M-2$, so there are at most $N+M-1$ central representatives and at most $N+M$ sites including the fixed outside time.
+
+In one time bin, the ratio of the smaller time to the larger one is at least $q^{-2}$. The absolute readout difference in one readout bin is at most $\eta$. The same coupling therefore gives the bounds
+$$
+C_0=\Delta\big[(1-q^{-2})\mu(A)+\int_{A^c}\frac{|w-v|}{\max(w,v)}\,d\mu(w)\big],\qquad
+D_0=\Delta\left[\eta\mu(A)+\int_{A^c}|F(w)-F(v)|\,d\mu(w)\right].
+$$
+A fixed positive tolerance $\epsilon$ gives an error at most $D_0+\dfrac{C_0}{\epsilon+C_0}\max(M_{\mathrm{read}}-D_0,0)$ in the homogeneous readout optimum. First increase $D$ to $D_0$ in the preceding same-tolerance bound. Write the result as $D_0+\frac{C}{\epsilon+C}\bigl(M_{\mathrm{read}}-D_0\bigr)$ and bound the positive part of its second term using $C\le C_0$. [Finite graph coupling on original sites](lean:D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization.exists_geometric_graph)
+
+For time bins $[1,4)$ and $[4,16]$ and readout bins $[0,1)$ and $[1,2]$, give unit masses to the allowed times $1,3,16,32$ and use $F(w)=\min(2,(w-1)/2)$. The first three times have readouts $0,1,2$ and the occupied pairs are $(0,0),(0,1),(1,1)$. Every map that keeps each of these three times in its own joint cell uses at least three sites. With fixed outside time $3$, each of the central atoms stays in place and the atom at $32$ moves to $3$. The integrated relative time cost is $29/32$ and the integrated absolute readout cost is $1$. The three-site lower bound applies to cell-preserving maps. The site budget and the two distortion bounds still have to be estimated along the actual weighted family at the required precision.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
