@@ -504,7 +504,32 @@ For the $m$ sites inside a band, remove their windows with $r=\min(1/4,\eta b/(m
 Take $J=\lfloor\log_2 L\rfloor$ bands with starts $b_j=\kappa L\,2^j$ for $0\le j<J$. Their starting heights sum to at most $\kappa L^2$, and the site counts $m_j$ sum to at most the total budget $n$. The sum of $1/(b_j+m_j+1)$ is at least $J^2/(\kappa L^2+n+J)$ by Cauchy–Schwarz. Under the stated budget this is bounded below by a positive multiple of $L^{-2}$. The Lean kernel checks the full proof.
 :::
 
-The upper bound and this lower bound give a necessary and sufficient budget condition $n/[L^2(\log L)^2]\to\infty$ for absolute distortion $o(L^{-2})$ at $s=3$. For necessity, failure of divergence gives a subsequence with bounded budget ratio and hence normalized distortion bounded away from zero. The joint survival error and constrained signed-profile optimum still require separate estimates.
+The upper bound and this lower bound give a necessary and sufficient budget condition $n/[L^2(\log L)^2]\to\infty$ for absolute distortion $o(L^{-2})$ at $s=3$. For necessity, failure of divergence gives a subsequence with bounded budget ratio and hence normalized distortion bounded away from zero. The next estimate controls readout distortion and survival error together at the critical cutoff.
+
+#### Joint errors at the critical cutoff
+
+Let $w(u)=a\sqrt{1+B^2/u^2}$ be the sector time for $a,B>0$. One assignment $Q$ sends each tail ordinate to both the readout $F_3(Q(u))$ and the sector time $w(Q(u))$. The same graph coupling then controls absolute readout distortion and the survival error.
+
+::: {.theorem #thm-ou-rh-strict-tail-critical-sites-joint title="One finite grid meets both critical error requirements" lean="D5/S3/Weil/ZetaTail/TailCriticalJointSites.referenceLaw_tail_critical_sites_joint"}
+Put $\epsilon=e^{-L}$ and $H=e^{L/3}$. Let the allowed set of sites $S$ have full $P_0$ measure. Suppose the integer budget $n(L)$ satisfies $n(L)/[L^2(\log L)^2]\to\infty$. For each $\delta>0$ and all sufficiently large $L$, there is one measurable assignment $Q$ taking values in at most $n(L)$ sites in $S\cap(H,\infty)$ and satisfying both
+
+$$
+\int_{u>H}|F_3(u)-F_3(Q(u))|\,dP_0(u)\le\delta/L^2,
+\qquad
+\int_{u>H}\frac{|w(u)-w(Q(u))|}{\max(w(u),w(Q(u)))}\,dP_0(u)
+\le\delta\epsilon/L .
+$$
+
+The source ordinate set is an admissible choice of $S$. The sector-time bound also holds for $B=0$, when the sector time is constant at $a$.
+:::
+
+::: proof
+Split the strict tail at $R=HL$. Cover $(H,R]$ with left-open, right-closed logarithmic cells of width at most $d=1/[L^2\log L]$ and select a representative in each cell that contains an allowed site. The near mesh uses $O(L^2(\log L)^2)$ sites and the within-cell readout bound gives error $O(d/\log H)$. Use the critical readout grid on $(R,\infty)$. With $q=n(L)/[L^2(\log L)^2]$ and $Y=L^2\min(L,\sqrt q)$, the far readout error is $O(1/Y)$ and the two site counts together eventually fit within $n(L)$.
+
+Rationalizing the square-root difference bounds the relative sector-time error by $(B^2/2)|u^{-2}-Q(u)^{-2}|$. This is at most $B^2d/H^2$ in a near cell and $B^2/(2R^2)$ in the far tail. Multiply each bound by its strict tail mass using $P_0((v,\infty))=O(\log v/v)$. Their sum is $O_B(\epsilon/(L\log L))$. The Lean kernel checks the full proof.
+:::
+
+Use the unnormalized strict-tail measure $\mu=P_0|_{(H,\infty)}$. Push $\mu$ forward by $u\mapsto(w(u),w(Q(u)))$ to couple the marginals $w_\#\mu$ and $(w\circ Q)_\#\mu$. For $B>0$, the readout on both marginals is $F_3$ composed with the inverse $u=aB/\sqrt{w^2-a^2}$. With fixed cap $\Delta$ and nonnegative part budgets, the same-tolerance comparison bounds the difference of the two values with homogeneous constraints and zero signed mass by $D+(C/\epsilon)M$. Here $D,C$ are the two distortion integrals scaled by $\Delta$, and $M$ is the larger first absolute readout moment scaled by $\Delta$. The source moment is $O(L^{-1})$, and the target moment is at most the source moment plus the absolute distortion. Thus $M=O(L^{-1})$, and the two distortion rates yield a value difference of $o(L^{-2})$ at tolerance $\epsilon$. A prescribed external residual and lower cutoffs require additional estimates. [Same-tolerance comparison](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
 
 ### Coordinate curvature from one timestamp per run
 
