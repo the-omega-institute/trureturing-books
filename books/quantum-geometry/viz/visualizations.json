@@ -15385,6 +15385,132 @@
       "capture_lock": "links"
     },
     {
+      "id": "act-of-positing-x-klein-throat-voucher-sandbox",
+      "code": "OMEGA//POSIT-X-ACT",
+      "title": "“设 X”是什么行为",
+      "title_en": "What Kind of Act Is Positing X?",
+      "summary": "喉道反演、一般点凭证、蔡廷桥与拆桥。",
+      "summary_en": "Throat inversion, the generic voucher, the Tseitin bridge and its dismantling.",
+      "path": "act-of-positing-x-klein-throat-voucher-sandbox/",
+      "thumbnail": "act-of-positing-x-klein-throat-voucher-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.30",
+      "presets": [
+        "klein-throat-inversion-236",
+        "generic-voucher-42-over-13",
+        "tseitin-bridge-elimination",
+        "inner-2cubed-to-outer-4cubed",
+        "dismantle-bridge-conservative"
+      ],
+      "preset_titles": {
+        "klein-throat-inversion-236": {
+          "zh": "穿腰反射",
+          "en": "The waist reflection"
+        },
+        "generic-voucher-42-over-13": {
+          "zh": "一般点凭证",
+          "en": "The generic-point voucher"
+        },
+        "tseitin-bridge-elimination": {
+          "zh": "蔡廷桥与消元",
+          "en": "The Tseitin bridge and elimination"
+        },
+        "inner-2cubed-to-outer-4cubed": {
+          "zh": "2³ 内核与 4³ 母体",
+          "en": "The 2³ core and the 4³ body"
+        },
+        "dismantle-bridge-conservative": {
+          "zh": "过河拆桥",
+          "en": "Dismantling the bridge"
+        }
+      },
+      "tags": [
+        "凯莱折叠"
+      ],
+      "tags_en": [
+        "Cayley fold"
+      ],
+      "theory": [
+        {
+          "label": "§38.30",
+          "label_en": "§38.30",
+          "href": "../zh/ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.html",
+          "href_en": "../en/ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "pnp-quotient-homomorphism-3sat-grover-sandbox",
       "code": "OMEGA//PNP-UNIFIED",
       "title": "Klein64 商余时空里的 P vs NP",
