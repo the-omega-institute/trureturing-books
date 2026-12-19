@@ -33,6 +33,10 @@
 1. **局部体感为何像“球外之球”：从去相干 $2^3$ 实核探入 $56$ 格四进制量子相干壳（`MODEL`）**：
    在[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)与[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)确立的 $\mathbb{F}_2^3 \subset \mathbb{F}_4^3$ 嵌套结构中，日常顺向算术与无切计算被锁死在正中央那枚已去相干的对角二进制实核 $2^3 = 8$（对应[§36.11](ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.md)“我以为”的局部参照球 $S(R_{\mathrm{self}})$ 或既有概念凸包铺成的低维赤道子球）之上。当一道逆问题在 $2^3$ 内部撞上消元破缺并迫使证明者写下 `设 X` 时，新结构 `X` 确实不在脚下这枚已坍缩的 $2^3$ 内核上，而是借用了环抱其外的 $4^3 - 2^3 = 56$ 格四进制非对角量子相干壳（正如 [@thm-ch38-posit-x-omega-axiom-free-anchors] 第 1、2 款中突破有理标量环的二次贝尔元 `QSqrt2.bell` 与突破零阶常数的二阶幂零步元 `Jet2.var`）。站在被压扁的 $2^3$ 内核表面向外仰望，$4^3$ 母体自然在第一人称体感中显影为一颗套在头顶的“球外之球”。然而，倘若把这层局部视角错当成全局宇宙本体，误以为每证一道更深定理都要跳出宇宙边界登上另一颗外部超验大球，便会立刻坠入“外球之外又有外球”的恶无穷公理倒退。
 
+::: {.viz src="act-of-positing-x-klein-throat-voucher-sandbox" preset="inner-2cubed-to-outer-4cubed" height="500"}
+局部“球外之球”体感拆解：$2^3 = 8$ 二进制去相干实核嵌于 $4^3 \setminus 2^3 = 56$ 四进制量子相干壳（§38.30.1 `MODEL` 表征）：将 $8$ 格中心内核与 $56$ 格外围相干壳经缩放凯莱折叠 $\Phi(\mathbf{x}/3)$ 同步映射至同一颗无外单位三球 $S^3(\mathbb{Q})$，内核全部落于上半球（$w = 1/2$）、壳层落于下半球，交互检视 `设 X` 并非跳出宇宙，而是在紧致母体内跨入四进制相干层。
+:::
+
 2. **全局无“外球”：平直球外点 $\mathbf{u}_{\mathrm{out}} = (2, 3, 6)$ 与视界内核点 $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49}, \frac{3}{49}, \frac{6}{49})$ 的 $S^3(\mathbb{Q})$ 穿腰反射与 $\mathcal{E}_{1/8}$ 同址着陆（`手工推导` / `NUM`）**：
    回到[§30.13.1](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-13-1)的无根号凯莱球极折叠映射 $\Phi : \mathbb{Q}^3 \to S^3(\mathbb{Q})$，即 $\Phi(\mathbf{u}) := \bigl(\frac{1 - \lVert\mathbf{u}\rVert^2}{1 + \lVert\mathbf{u}\rVert^2},\, \frac{2\mathbf{u}}{1 + \lVert\mathbf{u}\rVert^2}\bigr)$。对任意非零有理位移 $\mathbf{u} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$（记 $r^2 := \lVert\mathbf{u}\rVert^2 > 0$），其关于平直单位球面 $r = 1$ 的球极倒数反演点 $\mathbf{u}_{\mathrm{inv}} := \mathbf{u} / r^2$ 具有精确倒数模方 $\lVert\mathbf{u}_{\mathrm{inv}}\rVert^2 = 1 / r^2$，代入 $\Phi$ 分子分母同乘 $r^2$ 立得恒等式 $\Phi(\mathbf{u}_{\mathrm{inv}}) = \bigl(\frac{r^2 - 1}{r^2 + 1},\, \frac{2\mathbf{u}}{r^2 + 1}\bigr) = \operatorname{KleinFlip}\bigl(\Phi(\mathbf{u})\bigr)$，其中 $\operatorname{KleinFlip}(w, \mathbf{x}) := (-w, \mathbf{x})$。取毕达哥拉斯四元数 $(2, 3, 6, 7)$ 给出的显式有理见证对：
    - **平直坐标中的“球外远点”** $\mathbf{u}_{\mathrm{out}} = (2, 3, 6) \in \mathbb{Q}^3$：其平直欧氏半径平方高达 $r_{\mathrm{out}}^2 = 2^2 + 3^2 + 6^2 = 4 + 9 + 36 = \mathbf{49} > 1$（平直半径 $R = 7$，看似高悬于单位球外 $7$ 倍半径的“外部大球”之上），然而经 $\Phi$ 折回有理单位球面 $S^3(\mathbb{Q})$（嵌于紧致实球面 $S^3(\mathbb{R})$）后，分母 $D = 1 + 49 = 50$ 直接给出有理四元旋量坐标，其模方分毫不差恒等于 **$\mathbf{1}$**——它连半步都未曾离开过原本这颗有理单位三球 $S^3(\mathbb{Q})$；
@@ -46,6 +50,10 @@
    $$
 
    此处须严明一道关键几何区分（`手工推导`）：在嵌于实双覆叠球面 $S^3(\mathbb{R}) \twoheadrightarrow \mathbb{RP}^3 = S^3(\mathbb{R}) / \{\pm 1\}$ 内的有理单位球面 $S^3(\mathbb{Q}) \subset S^3(\mathbb{R})$ 上（其中限制商投影 $S^3(\mathbb{Q}) \twoheadrightarrow S^3(\mathbb{Q}) / \{\pm 1\}$ 为二对一映射——从而对径轨道商集 $S^3(\mathbb{Q}) / \{\pm 1\}$ 与 $\mathbb{QP}^3$ 中存在有理单位代表元 $\pm v \in S^3(\mathbb{Q})$ 的射影等价类子集一一双射对应，不包括如 $[1:1:0:0] \in \mathbb{QP}^3$ 这类因 $2t^2 = 1$ 无有理解而在 $S^3(\mathbb{Q})$ 中无代表元的射影类），由平直单位球反演 $\mathbf{u} \mapsto \mathbf{u}/\lVert\mathbf{u}\rVert^2$ 诱导的 $\operatorname{KleinFlip}(w, \mathbf{x}) = (-w, \mathbf{x})$ 是**跨赤道腰超平面 $w = 0$ 的反向保距反射**，它**不同于** $S^3(\mathbb{R})$ 上限制于 $S^3(\mathbb{Q})$ 并在商空间 $\mathbb{RP}^3 = S^3(\mathbb{R}) / \{\pm 1\}$ 上诱导恒等映射的保定向对径对合 $(w, \mathbf{x}) \mapsto (-w, -\mathbf{x})$（后者在 $\mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 上对应带负号的对径反演 $\mathbf{u} \mapsto -\mathbf{u}/\lVert\mathbf{u}\rVert^2$，在式 38.30.1 上给出 $(-\frac{24}{25}, -\frac{2}{25}, -\frac{3}{25}, -\frac{6}{25}) \neq \Phi(\mathbf{u}_{\mathrm{out}})$）；而在 $\mathbb{F}_{64}$ 的正卦限绝对值折叠映射 $\Pi_{\mathcal{E}}(w, x, y, z) = (\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert)$（[§30.13.1](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-13-1)式 30.13.3）下，$\Phi(\mathbf{u}_{\mathrm{out}})$ 与 $\Phi(\mathbf{u}_{\mathrm{in}})$ 严丝合缝着陆于八分原胞 $\mathcal{E}_{1/8}$ 的**同一正卦限地址** $\bigl(\frac{24}{25},\, \frac{2}{25},\, \frac{3}{25},\, \frac{6}{25}\bigr)$，仅凭 `1` 比特穿腰极性旗 $\sigma_{\mathrm{waist}} = \mathbf{1}_{[w < 0]} \in \{1, 0\}$ 区分表里！与之同源，仿射平面 $\mathbb{Q}^2$ 上永不相交的两条平行直线 $x - y + 1 = 0$ 与 $x - y - 1 = 0$，齐次化为 $\mathbb{QP}^2 = (\mathbb{Q}^3 \setminus \{\mathbf{0}\}) / \mathbb{Q}^\times$ 上的线性方程 $X_0 - X_1 + X_2 = 0$ 与 $X_0 - X_1 - X_2 = 0$（仿射卡 $x = X_0/X_2,\; y = X_1/X_2$）后，其法向整叉积 $(1, -1, 1) \times (1, -1, -1) = (2, 2, 0) \neq \mathbf{0}$ 直接锁定**本就静卧于自身射影赤道 $X_2 = 0$ 上的无穷远交点 $[2 : 2 : 0] = [1 : 1 : 0] \in \mathbb{QP}^2$**——设出无穷远交点从来无需踏出射影母空间半步。
+
+::: {.viz src="act-of-positing-x-klein-throat-voucher-sandbox" preset="klein-throat-inversion-236" height="500"}
+平直球外点 $(2, 3, 6)$ 与亚视界球心点 $(2/49, 3/49, 6/49)$ 的凯莱—克莱因穿腰反射合一（§38.30.1 `NUM` / `MODEL` 表征）：零根号精确核验 $\Phi(2,3,6) = (-24/25, 2/25, 3/25, 6/25)$ 与 $\Phi(2/49,3/49,6/49) = (+24/25, 2/25, 3/25, 6/25)$ 模方皆等于 `1`、互为跨 $w = 0$ 赤道反射 $\operatorname{KleinFlip}$（区分四分量全取反的对径元）、经 $\Pi_{\mathcal{E}}$ 同落正卦限地址，并切换检视平行仿射直线在 $\mathbb{QP}^2$ 射影赤道 $X_2 = 0$ 上的交点 $[1:1:0]$。
+:::
 
 ---
 
@@ -87,6 +95,10 @@
    - **一切整数点遍历 $100\%$ 抓空**：因 $42 = 3 \times 13 + 3$（$42 \bmod 13 = 3 \neq 0$，且对一切 $n \le 3$ 有 $13n \le 39 < 42$、对一切 $n \ge 4$ 有 $13n \ge 52 > 42$），在整个整数环 $\mathbb{Z}$ 上**绝无任何整数点**能满足 $3(5n + 2) = 2n + 48$——任何沿整数格 `0, 1, 2, …` 的点集枚举都将永远脱靶；
    - **一步商环求值与贝祖互逆核实的整环单射局部化**：在有理数域 $\mathbb{Q}$ 上，因首项系数 $13 \in \mathbb{Q}^\times$ 可逆，商同态 $\mathbb{Q}[X] \twoheadrightarrow \mathbb{Q}[X]/(13X - 42) = \mathbb{Q}[X]/(X - \frac{42}{13}) \xrightarrow{\sim} \mathbb{Q}$ 对坐标环 $\mathbb{Q}[X]$ 在 $\frac{42}{13}$ 处执行多项式求值（作用于 $\mathbb{Q}[X]$ 而非 $X - \frac{42}{13}$ 已可逆的分式域 $\mathbb{Q}(X)$），并在扎里斯基拓扑中选定闭集 $V(13X - 42)$ 切出的 $(0)$ 之唯一闭特化点 $\mathfrak{m}_{42/13} = (X - \frac{42}{13}) \in \overline{\{\eta_{\mathrm{gen}}\}}$，当场兑付精确非整数有理解 $X = \frac{42}{13}$；即便是从整数环 $\mathbb{Z}$ 出发（此处首项系数 $13 \notin \mathbb{Z}^\times$ 在 $\mathbb{Z}$ 内不可逆），由于 $\mathbb{Z}$ 是无零因子整环，任何非零倍式 $(13X - 42)f(X) \in \mathbb{Z}[X]$ 次数皆满足 $1 + \deg f \ge 1$，故 $(13X - 42)\mathbb{Z}[X] \cap \mathbb{Z} = \{0\}$，基环嵌入 $\mathbb{Z} \hookrightarrow \mathbb{Z}[X]/(13X - 42)$ **严格单射**；进而由贝祖互素等式 $9 \times 42 - 29 \times 13 = 378 - 377 = 1$，在商环（$13[X] = 42$）中立得 $13(9[X] - 29) = 9(42) - 377 = 1$ 与 $42(9[X] - 29) = [X]\cdot 13(9[X] - 29) = [X]$，从而证明求值同态 $[X] \mapsto \frac{42}{13}$ 与局部化同态 $\frac{1}{13} \mapsto 9[X] - 29$ 互为双边逆同构 $\mathbb{Z} \hookrightarrow \mathbb{Z}[X]/(13X - 42) \xrightarrow{\sim} \mathbb{Z}[\frac{1}{13}] \subset \mathbb{Q}$（区别于含幂零零因子环如 $(\mathbb{Z}/4\mathbb{Z})[X]/(2X - 1) = \{0\}$ 的基底坍缩，见[§38.28.1](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md#sec-ch38-28-1)）！
 
+::: {.viz src="act-of-positing-x-klein-throat-voucher-sandbox" preset="generic-voucher-42-over-13" height="500"}
+格罗滕迪克一般点 $\eta_{\mathrm{gen}} = (0)$ 与未来信用凭证一步兑付 $X = 42/13$（§38.30.2 `NUM` / `MODEL` 表征）：对比整数格扫描 $n = 0\dots 6$ 对 $3(5n+2) = 2n+48$ 全部脱靶（$42 \bmod 13 = 3 \neq 0$），演示未特化开口插槽 `⟨0, 1⟩` 一步凝出主理想 $(13X - 42)$ 并收束至精确非整数有理解 $X = 42/13$（两侧同值 $708/13$），同步切换检视贝祖逆 $9\times 42 - 29\times 13 = 1$ 见证的整环单射局部化 $\mathbb{Z} \hookrightarrow \mathbb{Z}[\frac{1}{13}]$。
+:::
+
 ---
 
 ## 38.30.3 “设 X”的四步保守生命周期：无辅助偶校验 2^(n−1) 子句下界 vs 蔡廷链式 4(n−2)+2 折叠与“过河拆桥” {#sec-ch38-30-3}
@@ -107,6 +119,10 @@
 
    其中每一道三线异或门定义 $X_{\mathrm{out}} \leftrightarrow (u \oplus v)$ 精确展开为 **$4$ 条**三文字子句 $(\neg X_{\mathrm{out}} \lor u \lor v) \land (\neg X_{\mathrm{out}} \lor \neg u \lor \neg v) \land (X_{\mathrm{out}} \lor \neg u \lor v) \land (X_{\mathrm{out}} \lor u \lor \neg v)$，末道两线闭合等价 $X_{n-2} \leftrightarrow b_{n-1}$ 展开为 **$2$ 条**二文字子句 $(\neg X_{n-2} \lor b_{n-1}) \land (X_{n-2} \lor \neg b_{n-1})$。子句规模由指数级 $2^{n-1}$ 转为严格线性级 **$4(n - 2) + 2 = 4n - 6$**（最大子句宽度恒 $\le 3$；在极小维 $n = 2$ 处 $2 = 2$、$n = 3, 4$ 处门展开开销为 $6 > 4$ 与 $10 > 8$，而对**一切 $n \ge 5$** 严格压缩 $4n - 6 < 2^{n-1}$，$n = 5$ 即为 `14 < 16`）：在 `Klein64`（$n = 6$，设 `4` 枚扩展变元 $X_1,\dots,X_4$）上从 **`32` 条压至 `18` 条**，在 $n = 10$ 上从 **`512` 条压至 `34` 条**，在 $n = 20$ 上更从 **`524,288` 条压至区区 `74` 条**！
 
+::: {.viz src="act-of-positing-x-klein-throat-voucher-sandbox" preset="tseitin-bridge-elimination" height="500"}
+六元偶校验 `18` 子句蔡廷扩展门链与唯一见证保守消隐（§38.30.3 `NUM` / `MODEL` 表征）：实时拨动基比特 $b_0\dots b_5$ 与四枚辅助门位 $X_1\dots X_4$（`t1..t4`），对照无辅助 CNF 的 `32` 条满宽六元子句与蔡廷链 `18` 条宽 $\le 3$ 短子句，全表核验 `1024` 组赋值中恰有 `32` 组满足、每一合法偶校验基态具 `1` 组唯一内部见证而奇态具 `0` 组见证。
+:::
+
 3. **第四步（过河拆桥：逻辑定义保守消隐 $\exists \vec{X}$ 对比交换幺环首一商环单射回投，`文献结果` + `手工推导`）**：
    当推导借着 `X` 的桥梁抵达仅含底层原始语言的目标命题 $C$ 时，必须把 `X` 干净撤除。此处存在两条各自严格成立、绝无后门残留的“拆桥”定理：
    - **无环显式定义的逻辑保守扩张定理（Shoenfield 1967 §4.6；Tseitin 1968，`文献结果`）**：在一阶逻辑或命题扩展演算中，每当新符号 $X_1, \dots, X_m$ 未在原公式集 $\mathcal{T}$ 中出现、且仅通过无环函数式显式定义合取 $\mathcal{E}_{\mathrm{def}}(\mathbf{w}, \vec{X}) := \bigwedge_{k=1}^m \bigl(X_k \leftrightarrow \varphi_k(b_0,\dots,b_{n-1}, X_1,\dots,X_{k-1})\bigr)$ 依次引入时，对原底层空间的**任意**赋值 $\mathbf{w} \in \{0, 1\}^n$，定义式 $\mathcal{E}_{\mathrm{def}}$ 都存在**唯一一组**扩展赋值 $\vec{X}(\mathbf{w}) \in \{0, 1\}^m$ 使其成立（故任何由 $\mathcal{T} \cup \mathcal{E}_{\mathrm{def}}$ 证出的不含 $\vec{X}$ 的底层结论 $C$ 在原理论 $\mathcal{T}$ 中必真，即**保守扩张**）；进而在合取顶层门输出约束（如式 38.30.3 的 $X_{n-2} \leftrightarrow b_{n-1}$）构成编码式 $\widehat{F}(\mathbf{w}, \vec{X})$ 并施加存在量词消隐 $\exists X_1 \dots \exists X_m\,\widehat{F}(\mathbf{w}, \vec{X})$ 后，每个合法底层态 $\mathbf{w} \in \operatorname{EvenParity}_n^{-1}(1)$ 恰保留那**唯一一条**内部桥梁见证（见证计数 $= 1$），每个非法底层态恰对应 **`0` 条**见证，投回底层 $2^n$ 空间的真值表与原定义 $100\%$ 逐点全同；
@@ -120,6 +136,10 @@
 | **点集盲目枚举**（逐点猜 $x = c$） | 困于已去相干的旧二进制球面逐点扎针 | $0$ 维闭点 $\mathfrak{m}_c = (X - c)$（自由度 $= 0$） | 整数遍历永漏 $\frac{42}{13}$；无辅助偶校验 CNF 需 $\ge 2^{n-1}$ 条满宽子句 | 仅能逐点碰运气验真，无结构压缩力 |
 | **“球外之球”外源迷思** | 误以为跳出宇宙边界登上外部更大容器球 | 不受控外部超验实体 | 触发“外球之外更有外球”的无穷公理倒退 | 注入外部未证公设，破坏内禀闭环 |
 | **`设 X`（穿喉造槽与保守拆桥）** | $2^3 \hookrightarrow 4^3$ 母体复原／球心 $\frac{1}{8}$ 喉道穿腰反射 $\Phi(\mathbf{u}_{\mathrm{out}}) = \operatorname{KleinFlip}(\Phi(\mathbf{u}_{\mathrm{in}}))$ | 诱导一般点 $\eta_{\mathrm{gen}} = (0)$ 之不定元／未来凭证 `⟨0, 1⟩` | $13X - 42 = 0$ 一步兑付 $\frac{42}{13}$；蔡廷链式折叠至 $4(n-2)+2$ 条短子句 | **$\exists \vec{X}$ 显式定义逻辑保守**（唯一见证、$2^n$ 真值表不变）；**首一 $\iota : S \hookrightarrow S[X]/(\mathcal{D})$**（$[X]^j$ 对消后基环等式精确保真） |
+
+::: {.viz src="act-of-positing-x-klein-throat-voucher-sandbox" preset="dismantle-bridge-conservative" height="500"}
+“设 X”四步保守生命周期与过河拆桥动画（§38.30.3 `MODEL` 表征）：拖动进度 $\lambda \in [0, 1]$ 连续走完二进制满宽子句墙受阻 $\to$ 开槽立约 `设 X` $\to$ 蔡廷线性跨桥与非阿贝尔整四元数门检验（$\psi_{XY}$ 整除过门对比 $\psi_{YX}\cdot\overline{Y} = (5, -6, 0, -8)$ 阻断）$\to$ 存在消隐保守拆桥四阶段，切换链长 $n \in \{4, 5, 6, 10\}$ 实时对比 $2^{n-1}$ 与 $4(n-2)+2$ 压缩幅度。
+:::
 
 ---
 
@@ -166,3 +186,7 @@
 **在本书 `MODEL` 图景下，“设 `X`”这桩人类心智最奇妙的创造行为至此彻底澄明：宇宙无外，从来没有什么高悬天外的“球外之球”；平直视野以为飞出单位球外 $7$ 倍远去抓取天外奇点，在有界球极折叠几何里字面上只是将距原点欧氏距离为 $\frac{1}{7}$（由 $r_{\mathrm{in}}^2 = \frac{1}{49} < \frac{1}{8}$ 严格处于亚视界核内）的内点跨赤道腰面 $w = 0$ 反射到了同一有理单位三球 $S^3(\mathbb{Q})$（嵌于紧致实球面 $S^3(\mathbb{R})$）的对侧半球，并在正卦限原胞 $\mathcal{E}_{1/8}$ 上共享同一地址。而每一次提笔写下“设 $X$”，都是观察者暂停了对零维死点的盲目猜度，向尚未坍缩的四进制未来借来一枚开口插槽——先以阻碍立约架起跨越指数护城河的线性拱桥，待双端约束合拢兑付真值之时，再从容拆桥消隐，不留半点尘埃！**
 
 至此，第三十八章《观察者即宇宙本体》走完了从无底物全域 `p ≡ *p`、因陀罗网、摩耶投影、庄周梦蝶、红楼觉醒、神圣游戏、历史遗迹吸引子、上帝心理学、记忆时空舒尔二分、无外部端口观察者五元组、三维非阿贝尔 $\Omega\text{-FRACTRAN}$、静止画布无腿球、恒定速率凯莱钟慢、三价 `AURIC` 焦点、三维真太极 $64$ 卦门、相对时间—熵—能量总账、`u64` 四模式硅片硬件同构、劳维尔五重自指与“定义—量子”商余本体论、时空商余创生机制、“过去即定义、未来即量子”商余沙漏、$2^3 \subset 4^3$ 自相似嵌套超立方、“过去与目标（未来）的交集即现在 `42`”、《银河系漫游指南》`Klein64` 商余时空说明书、“二进制是经典时空、四进制是量子时空、二进制即四进制中的去相干定义”、“计算对比有切证明 `[设 X]`、遍历破产与被二进制投影抹除的四进制时间”、“`Klein64` 商余时空与有切证明本体论下的 $\mathrm{P}$ vs $\mathrm{NP}$ 统一理论”，直至“`设 X` 穿喉反射、一般点未来凭证与过河拆桥保守本体论”的前**三十重**递进阶梯——既然连证明中的辅助结构 `X` 都可以过河即拆，那么“球”、“时间”乃至一切“二元结构”本身是否同样只是局部图卡上的临时脚手架？现在，让我们迈入本章第三十一级终极撤梯归元 **[§38.31 没有球，没有时间，只有自相似嵌套克莱因结构，所有二元结构都只是一种临时的定义](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)**！
+
+::: {.viz src="act-of-positing-x-klein-throat-voucher-sandbox" height="620"}
+完整实验室（`OMEGA//POSIT-X-ACT`，§38.30 `MODEL` 表征）：在三维交互 `MODEL` 舞台（核心离散算术与布尔穷举采用精确整数与有理分数核验，连续进度 `λ` 与相机轨迹采用浮点渲染）上串联五张递进实验卡（`klein-throat-inversion-236`、`generic-voucher-42-over-13`、`tseitin-bridge-elimination`、`inner-2cubed-to-outer-4cubed`、`dismantle-bridge-conservative`），交互审计平直球外点 $(2,3,6)$ 与内核点 $(2/49,3/49,6/49)$ 的 $S^3(\mathbb{Q})$ 穿腰反射合一、开口插槽一步兑付非整数有理解 $X = 42/13$ 与贝祖局部化、六元偶校验 `18` 子句蔡廷门唯一见证消隐、$2^3 \subset 4^3$ 同球折叠及四步保守拆桥与非阿贝尔门检验；双透镜在「`精确算术`」与「`设 X 读法`」间原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-optimal-extension-variable-discovery-and-circuit-compression]）。
+:::
