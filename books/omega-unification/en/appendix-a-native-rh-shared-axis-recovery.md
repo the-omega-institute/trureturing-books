@@ -954,3 +954,15 @@ Keep the capped readings through degree 16 and the reference mass of the accepte
 The replay rebuilds the capped moments from the exact source coordinates, subtracts the reference contribution there, and encloses each resulting rational, cap coefficient, and reference mass in finite binary64 endpoints. It checks the two endpoint inequalities by rational comparison. Each subsequent arithmetic operation rounds outwards by stepping to the adjacent representable endpoint. Addition and positive integer division are monotone, and a product of two intervals has its extrema among the four endpoint products. Consequently the repeated station Laplacians enclose the exact cap projection, including the signed cap weights and the reference term added back at the raw row. If an interval does not itself establish the required unit bound, the replay evaluates that row over the rationals.
 
 Every one of the 1,851,434 mixed rows of raw degree 20 through 32 and clipped degree at most 16 is enclosed within the unit bounds. The largest endpoint magnitude is \(6459762966173923/9007199254740992<718/1000\). The replay also cross-checks 228 of those intervals directly over the rationals. Together with the accepted degree-18 baseline, this certifies the entire clipped-degree-at-most-16 portion at the original reference mass.
+
+### Higher mixed rows on the unmodified degree-18 profiles
+
+Keep the observations and mass of the accepted degree-18 certificate. For raw mixed degrees 20 through 32 clipped to degree 18, exclude the station profiles below and their permutations.
+\[
+\begin{gathered}
+(0,1,1,2,7,7),\ (0,1,3,2,5,7),\ (0,1,5,2,3,7),\ (0,1,7,2,1,7),\ (0,1,7,2,3,5),\\
+(0,3,3,2,3,7),\ (0,3,5,0,3,7),\ (0,3,5,2,1,7),\ (0,3,7,2,1,5),\ (0,5,7,2,1,3),\\
+(0,7,7,2,1,1),\ (2,1,1,2,5,7),\ (2,1,3,2,3,7),\ (2,1,5,2,1,7),\ (2,1,7,2,3,3).
+\end{gathered}
+\]
+Burnside counting by raw degree gives 8,476, 16,788, 28,996, 45,858, 68,108, 96,512, and 131,796 mixed rows in the retained profiles. The same outward-rounded trace replay encloses all 396,534 rows with common absolute upper bound \(4058123060092519/4503599627370496<902/1000\). It cross-checks 53 intervals by rational evaluation. These certified rows depend only on their own clipped profile and lower-degree data, so repairs on the listed degree-18 profiles preserve their bounds.
