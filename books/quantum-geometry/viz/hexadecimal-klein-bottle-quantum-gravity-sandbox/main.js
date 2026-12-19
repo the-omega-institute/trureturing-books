@@ -471,8 +471,12 @@
     return { n, eps, coef: c, nonzero: c.filter((x) => x !== 0).length, max: Math.max(...c.map(Math.abs)), seam, inner: c.slice(4).every((x) => x === 0), closed: c.every((x) => x === 0) };
   }
   function probeNow(lam) {
-    const u0 = Number(S.u0), s8 = 8 * clamp(lam, 0, 1), lap = s8 < 4 ? 0 : 1, vc = s8 - 4 * lap, u = lap ? MATH.M4(u0) : u0;
-    return { u0, u, lap, vc, deg: Math.floor(720 * clamp(lam, 0, 1)), vertex: lam >= 1 ? [u0, 0] : [u, Math.min(3, Math.floor(vc + 1e-9))] };
+    const progress = clamp(lam, 0, 1);
+    const u0 = Number(S.u0), s8 = 8 * progress, lap = s8 < 4 ? 0 : 1, vc = s8 - 4 * lap, u = lap ? MATH.M4(u0) : u0;
+    const nearestDegree = Math.round(720 * progress);
+    // Compare in slider units to avoid rounding across the whole-degree boundary.
+    const deg = progress < nearestDegree / 720 ? nearestDegree - 1 : nearestDegree;
+    return { u0, u, lap, vc, deg, vertex: progress === 1 ? [u0, 0] : [u, Math.min(3, Math.floor(vc + 1e-9))] };
   }
   function model() {
     return {

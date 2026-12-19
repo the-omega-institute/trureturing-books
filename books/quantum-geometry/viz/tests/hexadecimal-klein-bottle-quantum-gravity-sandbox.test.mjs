@@ -195,6 +195,7 @@ async function probeReadoutChecks(page, label, degrees, u, phase) {
 
 async function monodromyChecks(page, label) {
   const progress = page.locator('#now');
+  const stageHandle = page.locator('#stageHandle');
   await choose(page, label, 'scene', 'monodromy');
   await choose(page, label, 'u0', 3);
   await progress.fill('0.4995');
@@ -208,6 +209,32 @@ async function monodromyChecks(page, label) {
   await progress.fill('0.5005');
   await settle(page);
   await probeReadoutChecks(page, label + ' just after 360°', 360, 1, '−1');
+  await progress.fill('0.5125');
+  await settle(page);
+  await probeReadoutChecks(page, label + ' slider at λ=0.5125', 369, 1, '−1');
+
+  await progress.fill('0.57');
+  await settle(page);
+  await stageHandle.scrollIntoViewIfNeeded();
+  const { start, target } = await page.evaluate(() => {
+    const lab = window.__VIZ_API__;
+    return { start: lab.handleBox(), target: lab.anchorPoint(0.575) };
+  });
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(target.x, target.y);
+  await page.mouse.up();
+  await settle(page);
+  equal(label + ' odd probe drag reaches λ=0.575', (await state(page)).lambda, 0.575);
+  await probeReadoutChecks(page, label + ' after dragging to λ=0.575', 414, 1, '−1');
+
+  await progress.fill('0.72');
+  await settle(page);
+  await stageHandle.press('ArrowLeft');
+  await settle(page);
+  equal(label + ' stage handle Left Arrow reaches λ=0.70', (await state(page)).lambda, 0.70);
+  await probeReadoutChecks(page, label + ' after a Left Arrow to λ=0.70', 504, 1, '−1');
+
   await progress.fill('0.9995');
   await settle(page);
   await probeReadoutChecks(page, label + ' just before 720°', 719, 1, '−1');
@@ -218,7 +245,6 @@ async function monodromyChecks(page, label) {
   await probeReadoutChecks(page, label + ' at 720°', 720, 3, '1');
 
   await choose(page, label, 'u0', 0);
-  const stageHandle = page.locator('#stageHandle');
   await progress.fill('0.2505');
   await settle(page);
   await stageHandle.scrollIntoViewIfNeeded();
