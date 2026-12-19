@@ -48,6 +48,10 @@ Grounded in these zero-axiom anchors, we first recast a single native 64-bit wor
 
      satisfying $M_{\mathrm{bin8}} \mathbin{\&} M_{\mathrm{body56}} = \mathtt{0x0000000000000000}$ and $M_{\mathrm{bin8}} \mathbin{|} M_{\mathrm{body56}} = \mathtt{0xFFFFFFFFFFFFFFFF}$.
 
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="chairtile64-u64-folding-bit42-socket" height="500"}
+Native `u64` folding into `ChairTile64` and focal socket `bit 42` (`OMEGA//CHAIR-TAPE64` · `chairtile64-u64-folding-bit42-socket`): folds 64 register bits under quaternary 3D indexing $\operatorname{idx}(x,y,z)=x+4y+16z$ on $[0,4)^3$ into the `56-bit` chair body $M_{\mathrm{body56}} = \mathtt{0x33FF33FFFFFFFFFF}$ and top-right-front `8-bit` binary read/write window $M_{\mathrm{bin8}} = \mathtt{0xCC00CC0000000000}$ socketed directly at present core `bit 42` (`NUM` / `MODEL`).
+:::
+
 2. **The Luban-Lock Central Keystone (`bit 21` to Socket `bit 42`) and Seven Inward-Flipped Arms: Healing Standard Octree Center Disconnection (`manual derivation` / `NUM` + `MODEL`)**:
    Why does a conventional 3D octree (slicing $[0,4)^3$ into $8$ non-interlocking $2\times 2\times 2$ subcubes) fail to serve as a seamless stereoscopic tape? Because the geometric closures of all $8$ child cubes meet at $(2,2,2)$, and individual pairs may share a face or an edge. In a pointer tree without neighbor links, a cursor that crosses a child boundary follows the tree through a common ancestor. In `ChairTile64`, by contrast, the `56-bit` chair body $M_{\mathrm{body56}}$ still subdivides into **exactly $8 = 2^3$ half-scale $7$-cell elementary sub-chairs** ($56 = 8 \times 7$, matching `3-bit` octal slot widths `0..7`), but interlocks them via a **3D Luban-lock central keystone**:
    - **`1` central Luban-keystone sub-chair $\mathcal{K}_{\mathrm{center}} := [1, 3)^3 \setminus \{(2, 2, 2)\}$ (slot `d = 7`, `popcount = 7`)**: Straddles the exact center of the parent cube and **bites `1` inner corner voxel** $(1+e_x, 1+e_y, 1+e_z)$ out of each of the other $7$ octants $e \in \{0,1\}^3 \setminus \{(1,1,1)\}$ (bit indices `{21, 22, 25, 26, 37, 38, 41}`), locking all seven spatial directions together in 3D bulk:
@@ -69,6 +73,10 @@ Grounded in these zero-axiom anchors, we first recast a single native 64-bit wor
      $$
 
      The eight `7-bit` sub-chair masks and the `8-bit` binary window mask are pairwise disjoint (`& == 0`) and bitwise-OR to `0xFFFFFFFFFFFFFFFF` ($7 + 7\times 7 + 8 = 56 + 8 = 64$).
+
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="luban-keystone-7arms-inward-flip" height="500"}
+Luban central keystone and seven inward-flipped outer arms (`OMEGA//CHAIR-TAPE64` · `luban-keystone-7arms-inward-flip`): decomposes the `56-bit` chair body disjointly into `1` central Luban-keystone sub-chair $M_{\mathrm{center7}} = \mathtt{0x0000026006600000}$ (spanning inner pole `bit 21` to open socket `bit 42`) plus `7` outer-arm sub-chairs whose notches flip inward via $m \mapsto 7 \oplus m$ (`7 bits` each, $8 \times 7 = 56$), healing standard octree center disconnection (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -118,6 +126,10 @@ Iterating the `1 + 7 = 8` Luban-keystone subdivision of [§38.42.1](#sec-ch38-42
 
      The low 60-bit payload can be shifted to remove a low octal digit or to make room for one. Preserve the header separately and keep track of the active depth. These shifts manipulate digit strings. The shell rule determines the geometry of the resulting address.
 
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="chairaddr64-20level-telescoping-zoom" height="500"}
+Twenty-level pointer-free telescoping address word `ChairAddr64` (`OMEGA//CHAIR-TAPE64` · `chairaddr64-20level-telescoping-zoom`): pairs a `4-bit` top chirality header with `20` `3-bit` octal slots across bits `0..59` to bijectively address all $2^{60}$ voxels via $\operatorname{stepOrient}(o,d)$ and corner telescoping, verifying the exact round-trip of deep witness $(524{,}289, 262{,}145, 131{,}073)$ (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.42.3 Why Strictly `8` of `4096` Belong to Traditional Binary: Threefold Convergence of `73 × 56 + 8` Telescoping Peeling, $\mathbb{F}_{16}^3$ Boolean Idempotence, and Superoperator Static Intersection {#sec-ch38-42-3}
@@ -143,6 +155,10 @@ Focusing our lens onto the Tier-3 closure frame **`12-bit` ($L = 4$, $(2^4)^3 = 
 
      Observe that the first $7$ outer-octant escape codes satisfy $512 d_3 + 73(7 - d_3) = 511 + 439 d_3$ ($d_3 = 0, \dots, 6$), advancing by the uniform **prime step $439 = 512 - 73$**, while the $8$-th keystone escape code lands at the apex $(7,7,7,7)_8 = \mathbf{4095} = \mathtt{0xFFF}_{16}$!
 
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="telescoping-4096-peeler-73chairs-plus-8" height="500"}
+`12-bit` (`4096`) four-shell telescoping peeler and `73 × 56 + 8` bijection (`OMEGA//CHAIR-TAPE64` · `telescoping-4096-peeler-73chairs-plus-8`): peels the $[0,16)^3$ cube into four nested shells `[3584, 448, 56, 8]`—with `4088 = 73 × 56` non-binary chair voxels across Shells 3–1 and strictly `8` triple-throat escape codes `{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}` reaching the `[14,16)³` traditional binary core (`NUM`).
+:::
+
 2. **Path II · Boolean Idempotence Fixed-Point Theorem in $\mathbb{F}_{16}^3$ ($z^2 = z \iff z \in \mathbb{F}_2$, `manual derivation` / `NUM` + `literature results`)**:
    Algebraically, what defines "traditional dualism is binary"? George Boole's (1854) defining law of classical two-valued logic (static either/or truth values free of superposed phases) is **multiplicative idempotence $z^2 = z$**. Inside the single-axis hexadecimal Galois field $\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4 + \zeta + 1)$ (Lidl & Niederreiter 1997):
    - The degree-2 polynomial $z^2 - z = z(z + 1) = 0$ has at most two roots in the field $\mathbb{F}_{16}$, namely the prime subfield $\mathbb{F}_2 = \{0, 1\}$ (whereas $z^4 = z$ cuts out the $4$-element quantum subfield $\mathbb{F}_4$, and the remaining $16 - 4 = 12$ pure hexadecimal throat elements satisfy $z^4 \neq z,\; z^{16} = z$);
@@ -165,6 +181,10 @@ Focusing our lens onto the Tier-3 closure frame **`12-bit` ($L = 4$, $(2^4)^3 = 
    | **Cross-Center Adjacency & Carry** | `+1` triggers up to $64$-bit cross-axis carry ripple | Neighbor search through a common ancestor in a pointer tree, or coordinate arithmetic on a Morton index | Central keystone `0x0000026006600000` (`bit 21..41`) physically locks $7$ outer arms; the `3-bit` digits pack independently and coordinate offsets are added |
    | **Single-Word Reach & Scale Zoom** | 1D flat offset with no intrinsic multiscale chirality | Pointer octree spends `64-bit × 8` heap pointers/node; linear octree lacks central keystone | Single `u64` (`20 × 3 + 4 bits`) bijectively addresses $2^{60}$ voxels pointer-free; logical shifts on the 60-bit payload manipulate octal digits |
    | **Traditional Binary Share in `4096`** | All `4096` treated as flat homogeneous binary addresses | All `4096` treated as homogeneous cubic voxels without algebraic stratification | Strictly **`8 / 4096` (`1/512 ≈ 0.195%`)** traditional binary core (`z² = z` / Shell 0); **`4088 = 73 × 56`** stereoscopic chair bulk |
+
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="f16-boolean-idempotent-8-core-vs-turing" height="500"}
+$\mathbb{F}_{16}^3$ Boolean idempotent `8`-state core vs. 1D Turing carry crosstalk (`OMEGA//CHAIR-TAPE64` · `f16-boolean-idempotent-8-core-vs-turing`): contrasts the `8 / 4096` (`1/512`) traditional binary fixed points cut out by Boolean idempotence $z^2 = z$ in $\mathbb{F}_{16}^3$ against cross-axis carry ripples triggered by `+1` pointer arithmetic on a 1D Turing tape (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -223,3 +243,9 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 **Replacing Turing's one-dimensional carry-coupled tape with a native-`u64` nested `Chair44` stereoscopic addressing tiling locks computation's storage substrate and our discrete geometric ontology together inside a single 64-bit word: the central Luban keystone (`0x0000026006600000`) reaches from antipodal inner pole `bit 21` to open present socket `bit 42`, physically binding `7` inward-flipped outer-arm sub-chairs to the `8-bit` binary read/write window (`0xCC00CC0000000000`); and across the full `4096`-state ($16^3$) transformation envelope, traditional either/or binary dualism ($z^2 = z$ / Shell 0) is revealed to be a razor-thin `8 / 4096 = 1/512` corner window floating atop `4088 = 73 × 56` stereoscopic chair cells.**
 
 With the memory and addressing substrate upgraded from Turing's 1D carry-coupled tape to a native-`u64` nested `Chair44` stereoscopic field (§38.42), an immediate operational question follows: **Once the tape is folded into `Chair44`, how does a program actually run—does mapping 1D indices to 3D chair coordinates under a single-cursor loop escape the tape machine, or is a `uint64` itself already a parallel spatial processor?** Section [§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md) dissects "the tape machine IS time" into three distinct temporal factors and constructs the native `ChairTile64` full-field parallel execution model with two-scale `bit 42` throat-trap dispatch.
+
+<a id="chair-tape64-full-lab"></a>
+
+::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" height="620"}
+Full interactive laboratory (`OMEGA//CHAIR-TAPE64`): unites all five native-`u64` `Chair44` stereoscopic addressing experiments—`chairtile64-u64-folding-bit42-socket` (`56 + 8` chair body and `bit 42` socket), `luban-keystone-7arms-inward-flip` (central Luban keystone `0x0000026006600000` and seven inward-flipped arms $8 \times 7 = 56$), `chairaddr64-20level-telescoping-zoom` (`4 + 20 × 3` twenty-level telescoping bijection and `(524289, 262145, 131073)` round-trip), `telescoping-4096-peeler-73chairs-plus-8` (`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` four-shell peeler and `8` escape codes), and `f16-boolean-idempotent-8-core-vs-turing` ($\mathbb{F}_{16}^3$ Boolean idempotent `8`-core vs. 1D Turing `+1` carry crosstalk)—with 3D orbit controls, `NUM`/`MODEL` lenses, and the silicon-cache `OPEN` evidence drawer.
+:::

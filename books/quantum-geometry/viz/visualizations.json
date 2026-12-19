@@ -17396,6 +17396,144 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "chair44-stereoscopic-tape-u64-addressing-sandbox",
+      "code": "OMEGA//CHAIR-TAPE64",
+      "title": "Chair44 立体纸带与 u64 伸缩寻址",
+      "title_en": "Chair44 Stereoscopic Tape and u64 Telescoping Addressing",
+      "summary": "五张交互实验卡展示椅身与读写头、鲁班锁、二十层伸缩寻址、4096 格剥壳及八格布尔核心与图灵纸带的对照。",
+      "summary_en": "Explore the chair body and read/write head, Luban interlock, twenty-level addressing, 4,096-voxel shell peeling and the eight-cell Boolean core alongside a Turing tape.",
+      "path": "chair44-stereoscopic-tape-u64-addressing-sandbox/",
+      "thumbnail": "chair44-stereoscopic-tape-u64-addressing-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 38,
+      "section": "38.42",
+      "presets": [
+        "chairtile64-u64-folding-bit42-socket",
+        "luban-keystone-7arms-inward-flip",
+        "chairaddr64-20level-telescoping-zoom",
+        "telescoping-4096-peeler-73chairs-plus-8",
+        "f16-boolean-idempotent-8-core-vs-turing"
+      ],
+      "preset_titles": {
+        "chairtile64-u64-folding-bit42-socket": {
+          "zh": "椅身与 42 号插口",
+          "en": "Chair body and socket 42"
+        },
+        "luban-keystone-7arms-inward-flip": {
+          "zh": "鲁班锁与七根外臂",
+          "en": "Luban lock and seven arms"
+        },
+        "chairaddr64-20level-telescoping-zoom": {
+          "zh": "二十层伸缩寻址",
+          "en": "Twenty levels of addressing"
+        },
+        "telescoping-4096-peeler-73chairs-plus-8": {
+          "zh": "逐层剥开 4096 格",
+          "en": "Peel the 4,096-voxel cube"
+        },
+        "f16-boolean-idempotent-8-core-vs-turing": {
+          "zh": "布尔核心与图灵纸带",
+          "en": "Boolean core and Turing tape"
+        }
+      },
+      "tags": [
+        "立体寻址",
+        "位板",
+        "伸缩分解",
+        "布尔核心"
+      ],
+      "tags_en": [
+        "Spatial addressing",
+        "Bitboards",
+        "Telescoping decomposition",
+        "Boolean core"
+      ],
+      "theory": [
+        {
+          "label": "§38.42",
+          "label_en": "§38.42",
+          "href": "../zh/ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.html",
+          "href_en": "../en/ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.html"
+        },
+        {
+          "label": "A195",
+          "label_en": "A195",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

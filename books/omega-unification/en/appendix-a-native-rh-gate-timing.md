@@ -531,6 +531,27 @@ Rationalizing the square-root difference bounds the relative sector-time error b
 
 Use the unnormalized strict-tail measure $\mu=P_0|_{(H,\infty)}$. Push $\mu$ forward by $u\mapsto(w(u),w(Q(u)))$ to couple the marginals $w_\#\mu$ and $(w\circ Q)_\#\mu$. For $B>0$, the readout on both marginals is $F_3$ composed with the inverse $u=aB/\sqrt{w^2-a^2}$. With fixed cap $\Delta$ and nonnegative part budgets, the same-tolerance comparison bounds the difference of the two values with homogeneous constraints and zero signed mass by $D+(C/\epsilon)M$. Here $D,C$ are the two distortion integrals scaled by $\Delta$, and $M$ is the larger first absolute readout moment scaled by $\Delta$. The source moment is $O(L^{-1})$, and the target moment is at most the source moment plus the absolute distortion. Thus $M=O(L^{-1})$, and the two distortion rates yield a value difference of $o(L^{-2})$ at tolerance $\epsilon$. A prescribed external residual and lower cutoffs require additional estimates. [Same-tolerance comparison](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
 
+#### A sector-time error floor below the critical cutoff
+
+Lowering the cutoff retains more variation in sector time. The first fixed-ratio interval of the tail already supplies a lower bound for the sector-time error of any joint assignment.
+
+::: {.theorem #thm-ou-rh-strict-tail-subcritical-sector-lower title="A fixed budget multiple leaves a positive normalized sector-time error" lean="D5/S3/Weil/ZetaTail/TailSubcriticalSectorLower.referenceLaw_tail_subcritical_sector_lower"}
+Fix $1/4<\kappa<1/3$ and $a,B,K>0$. Set $H=e^{\kappa L}$ and $w(u)=a\sqrt{1+B^2/u^2}$. There is a constant $C>0$ such that for all sufficiently large $L$, every integer budget $n\le K e^{(1-3\kappa)L}L^2$ and every measurable assignment $Q$ to at most $n$ sites in $[H,\infty)$ satisfy
+
+$$
+\int_{u>H}\frac{|w(u)-w(Q(u))|}{\max(w(u),w(Q(u)))}\,dP_0(u)
+\ge C\,e^{-L}/L .
+$$
+
+The integral uses the strict tail with its original mass. Sites may be chosen from the original ordinates.
+:::
+
+::: proof
+The interval $(H,2H]$ has mass bounded below by a positive multiple of $(\log H)/H$. Remove a window of radius proportional to $H/(n+1)$ around each site. After summing, the discrete count remainder divided by the band mass is bounded by a constant times $(n+1)\log H/H$. This ratio tends to zero under the budget because $4\kappa-1>0$. The surviving mass still has order $(\log H)/H$, and each surviving ordinate is separated from its assigned site. The difference of reciprocal squares and rationalization of the square roots bound the relative sector-time difference below pointwise by a positive multiple of $1/[H^2(n+1)]$. Multiplication gives the floor of order $(\log H)/[H^3(n+1)]$. The full proof is checked by the Lean kernel.
+:::
+
+A relative sector-time error of $o(e^{-L}/L)$ therefore requires $n/[e^{(1-3\kappa)L}L^2]\to\infty$. The same bound applies to assignments that also meet the absolute readout error requirement. The optimum with a prescribed external residual has its own lower-bound question.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
