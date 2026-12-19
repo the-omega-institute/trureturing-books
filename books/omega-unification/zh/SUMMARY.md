@@ -230,6 +230,7 @@
         - [原生门计时的 RH 谱读数](appendix-a-native-rh-gate-timing.md)
       - [随机 Gram 分布的共享轴恢复](appendix-a-native-rh-shared-axis-recovery.md)
         - [共享轴恢复的尖锐站点数](appendix-a-native-rh-shared-axis-station-counts.md)
+        - [共享轴恢复的混合坐标修正](appendix-a-native-rh-shared-axis-mixed-repair.md)
       - [平稳前向圆轨道的逼近与实际代价](appendix-a-native-rh-stationary-circle-cost.md)
         - [短视窗下赤道原生门的精确弧长代价](appendix-a-native-rh-waist-length-optimum.md)
         - [赤道弧长的有限间距临界比](appendix-a-native-rh-waist-finite-spacing.md)
