@@ -230,6 +230,7 @@
         - [RH Spectral Readouts from Native Gate Timing](appendix-a-native-rh-gate-timing.md)
       - [Shared-axis recovery of random Gram laws](appendix-a-native-rh-shared-axis-recovery.md)
         - [Sharp station counts for shared-axis recovery](appendix-a-native-rh-shared-axis-station-counts.md)
+        - [Mixed-coordinate repairs for shared-axis recovery](appendix-a-native-rh-shared-axis-mixed-repair.md)
       - [Stationary forward-circle approximation and actual cost](appendix-a-native-rh-stationary-circle-cost.md)
         - [The Exact Short-Window Waist Arc Cost](appendix-a-native-rh-waist-length-optimum.md)
         - [The Finite-Spacing Threshold for Waist Arc Cost](appendix-a-native-rh-waist-finite-spacing.md)

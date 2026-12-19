@@ -570,7 +570,33 @@ The relative sector-time integrand is $|w(u)-w(Q(u))|/\max(w(u),w(Q(u)))$. Both 
 Necessity follows from the sector-time lower bound. For sufficiency split the strict tail at $R=e^{L/3}$. On $(H,R]$, use a logarithmic grid of width $L^{-2}$ for the readout and a uniform grid in $H^2/u^2$ for sector time. Both labels can be ordered monotonically by height, so the number of occupied intersections is bounded by the sum of the cell counts up to a fixed additive constant. Choose an allowed point in each occupied intersection. The logarithmic grid costs $O(L^3)$ sites. A reciprocal-square grid with $m$ cells bounds the near sector-time error by a constant times $(\log H)/(mH^3)$. With $m=\lfloor n(L)/3\rfloor$, this is $o(e^{-L}/L)$. Relative readout variation within a cell is $O(L^{-2})$. Multiplying by the near first readout moment gives absolute distortion $O(L^{-3})$. On $(R,\infty)$ apply the critical cutoff theorem with the same budget of $m$ sites. That budget eventually also covers the near logarithmic cells, so the combined assignment meets the total budget. The full proof is checked by the Lean kernel.
 :::
 
-The budget controls both absolute coupling costs for $1/4<\kappa<1/3$ and $B>0$. The optimum with a prescribed external residual and the budget for $\kappa\le 1/4$ require separate estimates.
+The budget controls both coupling costs for $1/4<\kappa<1/3$ and $B>0$.
+
+#### A joint site budget at and below the quarter cutoff
+
+At lower cutoffs, retaining the actual low ordinates exactly gives a sufficient budget with a different dependence on $L$.
+
+::: {.theorem #thm-ou-rh-strict-tail-quarter-joint-upper title="A sufficient joint site budget at and below the quarter cutoff" lean="D5/S3/Weil/ZetaTail/TailQuarterJointSites.referenceLaw_tail_quarter_sites_joint_upper"}
+Fix $0<\kappa\le 1/4$, $a>0$, and real $B$. Let $S$ be a measurable set of full $P_0$ measure. If
+$$
+\frac{n(L)}{e^{L/4}L^{5/4}}\longrightarrow\infty ,
+$$
+then for each $\delta>0$ and all sufficiently large $L$, one measurable assignment $Q$ to at most $n(L)$ sites in $S\cap(e^{\kappa L},\infty)$ attains absolute readout distortion at most $\delta/L^2$ and integrated relative sector-time error at most $\delta e^{-L}/L$. Both costs use the same integrands as above and the original mass of the strict tail.
+:::
+
+::: proof
+Write $H=e^{\kappa L}$, $R=e^{L/4}L^{1/4}$, and $m=\lfloor n(L)/9\rfloor$. Fix each actual ordinate in $(H,R]$. The cumulative zero count bounds the number of these ordinates by $O(R\log R)$, which is $O(e^{L/4}L^{5/4})$. On $(R,e^{L/3}]$, refine logarithmic cells of width $L^{-2}$ with $m$ equal cells in $R^2/u^2$. The readout error is $O(L^{-3})$. The sector-time error is $O((\log R)/(mR^3))$. Since $R^4=e^LL$ and $m/(R\log R)\to\infty$, the latter is $o(e^{-L}/L)$. Above $e^{L/3}$, the critical joint theorem applies with $m$ sites. The three ranges assemble into one measurable assignment within budget.
+:::
+
+::: {.theorem #thm-ou-rh-strict-tail-quarter-joint-iff title="The sharp joint budget under separation of actual ordinates" lean="D5/S3/Weil/ZetaTail/TailQuarterJointSites.referenceLaw_tail_quarter_sites_joint_iff"}
+Fix $0<\kappa\le 1/4$ and $a,B>0$. Suppose some $s>0$ gives at least $sR\log R$ actual ordinates in $(R,2R]$ with pairwise distance at least $1/\log R$ for every sufficiently large $R$. Then the budget condition above is necessary and sufficient for both errors, with any allowed set of full $P_0$ measure.
+:::
+
+::: proof
+If the budget ratio stays bounded along an unbounded sequence, take $R=Ae^{L/4}L^{1/4}$ with a sufficiently large fixed $A$. In the coordinate $u^{-2}$ the selected ordinates have pairwise separation bounded below by a positive multiple of $R^{-3}/\log R$. Give each site a neighborhood of less than half that radius in this coordinate. Each site can cover at most one selected ordinate, so a positive fraction remain outside all the neighborhoods. Each contributes a mass bounded below by a positive multiple of $R^{-2}$ and a relative time error bounded below by a positive multiple of $R^{-3}/\log R$. Their total contribution is at least a positive multiple of $R^{-4}$, which has order $e^{-L}/L$ along that sequence. For sufficiency, any full-measure allowed set contains a measurable full-measure subset, to which the upper bound applies.
+:::
+
+The mean-spacing ordered-pair estimate in [sector-time recovery](#ou-rh-actual-sector-time-recovery) supplies the separation in written mathematics. In $(R,2R]$, bins of width $1/\log(2R)$ have total multiplicity $\Theta(R\log R)$ and a sum of squared multiplicities $O(R\log R)$. Cauchy–Schwarz yields $\Omega(R\log R)$ occupied bins. Keep one of the three index classes modulo three and choose one height per occupied bin. Their spacing is at least $2/\log(2R)\ge 1/\log R$ for $R\ge2$. The Lean equivalence retains this separation as a premise. The optimum with a prescribed external residual requires a separate estimate.
 
 ### Coordinate curvature from one timestamp per run
 
