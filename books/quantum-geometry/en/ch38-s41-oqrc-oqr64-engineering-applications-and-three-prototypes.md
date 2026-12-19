@@ -30,6 +30,10 @@ The first two engineering domains turn $\mathbf{OQRC}$'s proof-carrying calculus
    In automated theorem proving, electronic design automation (EDA) multiplier/ALU equivalence checking, and verified compiler backends, complex pointer-graph and arbitrary-precision libraries increase the cost of auditing the Trusted Computing Base (TCB), while the even-parity CNF over the original variables alone requires exponentially many clauses. Under the `OQR-64` split-trust pattern:
    - Untrusted external searchers (SAT/SMT solvers or proof-generating models) synthesize auxiliary extension definitions **`[Posit X]`** (such as Extended-Frege lemmas, `.ocirc` extension gates, or `ER-LRAT` proof certificates) offline;
    - The tiny microkernel compiles each local three-port orthogonal contract $\mathcal{D}_X(w, X) = 0$ into `TENSOR_2C2C` bitboard operations over a bounded register window, verifies deterministic contract satisfaction without dynamic pointer chasing, and performs conservative $\exists X$ elimination once the target conclusion is reached. For the $n = 12$ even-parity formula, the exact CNF representation sizes are `2048` clauses in the raw encoding and `42` clauses in the extended encoding with auxiliary prefix-XOR `[Posit X]` variables (`NUM`, [§38.40.3](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md#sec-ch38-40-3)). Applying this extension method to proof checking for parity-heavy and arithmetic carry-tree circuits, reducing actual proof certificate sizes, and keeping the trusted verifier compact and auditable are proposed engineering benefits under `MODEL`.
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="posit-x-circuit-microkernel" height="500"}
+`Posit[X]` circuit-equivalence proof-checking microkernel (`OMEGA//OQRC-APP` · `posit-x-circuit-microkernel`): contrasts the raw $n = 12$ even-parity cut-free CNF (`2048` clauses) against the extended prefix-XOR `[Posit X]` certificate (`42` ternary clauses, exact `2048 : 42` compression, `NUM`), showing how a compact `TENSOR_2C2C` bitboard microkernel checks local three-port contracts deterministically before conservative $\exists X$ elimination (`MODEL`).
+:::
 2. **Domain 2 — Verifiable Discrete Logic-Gate Neural Networks (`MODEL` + `literature results`) & Prototype 1 (`Bitboard LogicNet`, `manual derivation` / `NUM`)**:
    Standard floating-point neural networks (`FP16` / `BF16` GEMM with `Softmax`) suffer from two structural limitations in safety-critical systems: non-associative floating-point summation breaks cross-chip bit-exact determinism across batch schedules, and continuous dense weights obstruct exhaustive formal safety proofs. Replacing dense float layers with **discrete logic-gate networks** trained via continuous relaxation over the $16$ binary Boolean connectives (single-axis hexadecimal operators, [§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)) and hardened at deployment into pure carry-free `u64` bitwise instructions yields both bit-exact portability and exhaustive finite-domain auditing.
 
@@ -57,6 +61,10 @@ The first two engineering domains turn $\mathbf{OQRC}$'s proof-carrying calculus
    - **Exact active set (`popcount = 8`)**: $\mathrm{pred}_{64}$ fires on the exact $8$ pure three-axis active transition indices $\{21, 22, 25, 26, 37, 38, 41, 42\}$—precisely the $8$ states where every quaternary axis lies in $\{1_4, 2_4\}$ (including both the active present `42 = 222₄` and its antipode `21 = 111₄`);
    - **Zero false positives on the classical static core**: The $8$-bitmask of the classical static diagonal $\Delta = \{0, 3, 12, 15, 48, 51, 60, 63\}$ is $M_{\mathrm{static}} = \mathtt{0x9009000000009009}$, satisfying $\mathrm{pred}_{64} \mathbin{\&} M_{\mathrm{static}} = \mathtt{0x0000000000000000}$ (`0` false triggers);
    - **`64 / 64` exhaustive specification equivalence**: Across all $w \in \{0, \dots, 63\}$, bit $w$ of $\mathrm{pred}_{64}$ agrees identically with the scalar safety specification $((w \oplus (w \gg 1)) \mathbin{\&} 21) = 21$ (where $21 = \mathtt{010101}_2$), certifying global network equivalence over its entire input universe rather than a statistical test split.
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="bitboard-logicnet-64-safety-audit" height="500"}
+Verifiable 64-sample parallel Bitboard LogicNet (`OMEGA//OQRC-APP` · `bitboard-logicnet-64-safety-audit`): evaluates all $64$ input samples across feature bitboards $f_0 \dots f_5$ via three XOR and two AND operations to yield $\mathrm{pred}_{64} = \mathtt{0x0000066006600000}$ (`popcount = 8`, active `{21, 22, 25, 26, 37, 38, 41, 42}`), certifying `0` false positives against $M_{\mathrm{static}} = \mathtt{0x9009000000009009}$ and `64 / 64` exhaustive specification agreement (`NUM`).
+:::
 
 ---
 
@@ -98,6 +106,10 @@ Domains 3 and 4 directly deploy $\mathcal{M}_{\mathrm{QR}}$'s coprime commutativ
    - **Causal order hazard on shared prime $p_2 = 5$**: On $\mathbf{s}_0$ (where $s_{0,2} = 1 < 2$), $\mathrm{tx}_3$ alone is a no-op ($\operatorname{exec}(\mathrm{tx}_3, \mathbf{s}_0) = [3, 2, 1, 2, 0, 1]$), so $\mathrm{tx}_3 \to \mathrm{tx}_1$ yields $\mathbf{[2, 2, 2, 2, 0, 1]}$, whereas $\mathrm{tx}_1 \to \mathrm{tx}_3$ replenishes $p_2$ to $2$ and fires $\mathrm{tx}_3$, yielding $\mathbf{[2, 2, 0, 3, 0, 1]} \neq [2, 2, 2, 2, 0, 1]$;
    - **Wave 2 serial dispatch ($\mathrm{Wave}_1 \to \mathrm{tx}_3$)**: Executing $\mathrm{tx}_3$ after Wave 1 commits deterministically to $\mathbf{[2, 1, 0, 3, 1, 1]}$.
 
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="mqr-prime-mask-lockfree-waves" height="500"}
+Prime-support bitmask lock-free wave scheduler (`OMEGA//OQRC-APP` · `mqr-prime-mask-lockfree-waves`): statically inspects masks over the six-prime pool $\mathbf{s}_0 = [3, 2, 1, 2, 0, 1]$—disjoint $\mathtt{0x05} \mathbin{\&} \mathtt{0x12} = 0$ dispatches $\mathrm{tx}_1 = 5/2$ and $\mathrm{tx}_2 = 11/3$ in Wave 1 with commuting result `[2, 1, 2, 2, 1, 1]`, while $\mathtt{0x05} \mathbin{\&} \mathtt{0x0C} = \mathtt{0x04} \neq 0$ catches the shared-$p_2 = 5$ order hazard (`[2,2,0,3,0,1]` vs. `[2,2,2,2,0,1]`) and serializes $\mathrm{tx}_3 = 7/25$ into Wave 2 `[2, 1, 0, 3, 1, 1]` (`NUM` / `MODEL`).
+:::
+
 2. **Domain 4 — Zero-Drift Rational Jet Geometry & Pointer-Free `u64` Octree Broadphase (`MODEL`) & Prototype 3 (`Jet3Q` + Octree Culling, `manual derivation` / `NUM`)**:
    Numerical finite differences $(f(t+h)-f(t))/h$ in IEEE-754 floating point suffer from catastrophic cancellation as $h \to 0$ and truncation bias at large $h$, while pointer-based octree traversals suffer cache misses during collision broadphase. Combining exact rational 2-jets in $\mathbb{Q}[\eta]/(\eta^3)$ (where $(a_0 + a_1\eta + a_2\eta^2)^{-1} = \bigl(\frac{1}{a_0},\, -\frac{a_1}{a_0^2},\, \frac{a_1^2 - a_0 a_2}{a_0^3}\bigr)$ for $a_0 \neq 0$) with a $64$-voxel `u64` macro-octant bitboard eliminates both floating-point drift and pointer chasing.
 
@@ -116,6 +128,10 @@ Domains 3 and 4 directly deploy $\mathcal{M}_{\mathrm{QR}}$'s coprime commutativ
    - **Pointer-free `u64` octree broadphase**: Partition a $4\times 4\times 4$ `u64` occupancy word into eight $8$-bit macro-octants ($8 \times 8 = 64$ voxels) and project any word $W$ to an $8$-bit macro summary byte $S_8(W)$ whose bit $m \in \{0,\dots,7\}$ is $1$ iff byte $m$ of $W$ is nonzero. For obstacle volume $O_{64} = \mathtt{0x00FFFFFFFFFFFFFF}$ (octants $0\dots 6$ occupied, octant $7$ clear), $S_8(O_{64}) = \mathtt{0x7F}$:
      - Safe trajectory $P_{\mathrm{safe}} = \mathtt{0x1800000000000000}$ summarizes to $S_8(P_{\mathrm{safe}}) = \mathtt{0x80}$; the macro check $\mathtt{0x7F} \mathbin{\&} \mathtt{0x80} = \mathtt{0x00}$ skips all $64$ fine-voxel collision checks immediately;
      - Colliding trajectory $P_{\mathrm{coll}} = \mathtt{0x0000000000000400}$ summarizes to $S_8(P_{\mathrm{coll}}) = \mathtt{0x02}$; the macro check $\mathtt{0x7F} \mathbin{\&} \mathtt{0x02} = \mathtt{0x02} \neq 0$ triggers narrowphase verification, pinpointing exact overlap $O_{64} \mathbin{\&} P_{\mathrm{coll}} = \mathtt{0x0000000000000400}$ at voxel index **`10`**.
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="jet3-cayley-curvature-octree-broadphase" height="500"}
+Zero-drift `Jet3Q` Cayley curvature and pointer-free `u64` octree broadphase (`OMEGA//OQRC-APP` · `jet3-cayley-curvature-octree-broadphase`): evaluates the exact rational jet $z_{\mathrm{arc}} = (1, 0, -\frac{1}{2})$ and $(z, z', z'', \kappa) = (1, 0, -1, -1)$ at $t = 1$ in $\mathbb{Q}[\eta]/(\eta^3)$ without step-size tuning, alongside macro summary `0x7F` skipping all `64` fine checks on safe ray `0x80` (`0x7F & 0x80 = 0`) while pinpointing voxel `10` on colliding ray `0x02` (`NUM`).
+:::
 
 ---
 
@@ -149,6 +165,10 @@ Domain 5 applies the self-delimiting `PrimeZeck64` register view of [§38.39](ch
    | **Exact low-order rational geometry & octree broadphase** | **`OQR-64` (`Jet3Q` + `u64` octree)** | Zero floating-point cancellation drift in $\mathbb{Q}[\eta]/(\eta^3)$ plus single-word macro-octant culling (Prototype 3) |
    | **Smooth-number symbolic algebra & SI unit checking** | **`OQR-64` (`PRIME_ZECK64`)** | Self-delimiting exponent streams avoid scalar overflow on smooth numbers (`30 bits` for $2^{88}3^{54}5^{33}$) and keep SI axes decoupled |
    | **Dense continuous PDEs, GEMM, FFT, large-prime crypto, pointer graphs** | **Conventional Scalar / FP / Vector ALU** | High-dynamic-range real continua, dense inner-product tensor cores, arbitrary large primes, and dynamic graph pointers exceed fixed-width carry-free views |
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="primezeck64-si-dimension-hybrid-dispatch" height="500"}
+`PrimeZeck64` smooth numbers, signed-ZigZag SI physical units, and hybrid dual-track dispatch (`OMEGA//OQRC-APP` · `primezeck64-si-dimension-hybrid-dispatch`): inspects the lossless `30`-bit canonical stream of $2^{88}\cdot 3^{54}\cdot 5^{33}$ and the `20`-bit (explicit 7-axis) / `12`-bit (trailing-zero-elided) stream of mechanical force $\mathrm{N} = \mathrm{kg}\cdot\mathrm{m}\cdot\mathrm{s}^{-2}$, contrasting the `OQR-64` coprocessor track against conventional scalar/FP ALUs under the `MODEL` lens.
+:::
 
 ---
 
@@ -209,3 +229,9 @@ This section enforces the monograph's four-tier epistemic contract (matching ver
 **Bringing $\mathbf{OQRC}$ and `OQR-64` down to commodity 64-bit processors yields a concrete, non-disruptive hybrid coprocessor pattern: keep scalar/FP/SIMD ALUs for continuous dense arithmetic, and route finite proof checking (`Posit[X]`), bit-exact exhaustively auditable logic-gate AI (`64/64` on `0x0000066006600000`), lock-free prime-mask wave scheduling with exclusive access to independently stored slots (`0x05 & 0x12 = 0` vs. `0x05 & 0x0C = 0x04`), zero-drift $\mathbb{Q}[\eta]/(\eta^3)$ curvature jets (`(1, 0, -1, -1)`) with `u64` octree broadphase culling, and self-delimiting `PrimeZeck64` smooth-number (`30 bits`) and signed-ZigZag SI-dimension (`20` / `12 bits`) streams onto structure-preserving `u64` views.**
 
 With both the formal computation theory ([§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)) and its audited engineering prototypes (§38.41) complete, we now hand the baton directly to **[Chapter 39, *Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models (AXIOM-Ω)*](ch39-axiom-omega-grand-unification.md)** (culminating in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)).
+
+[]{#oqrc-app-full-lab}
+
+::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" height="620"}
+Complete laboratory (`OMEGA//OQRC-APP`): unites five `OQR-64` engineering prototype cards—`posit-x-circuit-microkernel` ($n = 12$ even-parity `2048 : 42` extended certificate and bitwise microkernel), `bitboard-logicnet-64-safety-audit` (64-sample parallel LogicNet on `0x0000066006600000` with `0` false positives and `64/64` spec audit), `mqr-prime-mask-lockfree-waves` (six-prime pool `0x05 & 0x12 = 0` Wave-1 commutativity vs. `0x05 & 0x0C = 0x04` causal barrier), `jet3-cayley-curvature-octree-broadphase` (exact $\mathbb{Q}[\eta]/(\eta^3)$ Cayley curvature `(1, 0, -1, -1)` paired with `u64` octree broadphase hitting voxel `10`), and `primezeck64-si-dimension-hybrid-dispatch` (`30`-bit smooth number, `20 / 12`-bit signed-ZigZag SI Newton unit, and hybrid dual-track dispatch)—with per-sample $w$ inspection, `NUM` / `MODEL` lens switching, and the evidence drawer isolating unmeasured real-silicon `OPEN` boundaries ([@prob-ch38-oqrc-silicon-benchmarks-and-compiler-synthesis]).
+:::
