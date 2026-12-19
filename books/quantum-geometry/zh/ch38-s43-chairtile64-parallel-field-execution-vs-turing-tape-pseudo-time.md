@@ -30,11 +30,11 @@
    对固定宽度、逐格扫描、每格工作相同的实现，可用三个量组织成本估计。式 (38.43.1) 是该模型的成本分解。扫描次数、组合门深与逻辑迭代轮数使用不同单位，实际时延取决于实现。
 
    $$
-   T_{\mathrm{tape}} \;\sim\; \underbrace{V_{\mathrm{space}}}_{\text{单读写头空间扫描伪时间}} \;\times\; \underbrace{C_{\mathrm{carry}}}_{\text{字内串行进位链伪时间}} \;\times\; \underbrace{D_{\mathrm{causal}}}_{\textbf{局部依赖深度}}. \tag{38.43.1}
+   T_{\mathrm{tape}} \;\sim\; \underbrace{V_{\mathrm{space}}}_{\text{单读写头空间扫描伪时间}} \;\times\; \underbrace{C_{\mathrm{carry}}}_{\text{字内进位传播伪时间}} \;\times\; \underbrace{D_{\mathrm{causal}}}_{\textbf{局部依赖深度}}. \tag{38.43.1}
    $$
 
    - **第一重伪时间 · 单读写头空间排队扫描 $V_{\mathrm{space}}$**：面对一块同时并存的 $4 \times 4 \times 4 = 64$ 格三维场，宽度为 `1` 的图灵读写头（或单指针 `for (idx = 0..63)` 循环）每推进一代，都必须逐格访问更新 `64` 次（在严格的一维图灵纸带上还需追加在 $\pm 1, \pm 4, \pm 16$ 邻域跨距之间来回倒带的机械移动步）。即便把数组下标换成了精巧的 `Chair44` 立体寻址双射 $\pi : \{0,\dots,63\} \xrightarrow{\sim} [0,4)^3$，只要执行器仍是单指针逐格更新，这 **$64\times$ 的排队伪时间**便一拍也不会减少！
-   - **第二重伪时间 · 标量加法器字内进位波纹 $C_{\mathrm{carry}}$**：在物理电路中，一枚 `u64` 寄存器原本由 $64$ 个并排触发器构成；但一旦调用一维标量算术 `ADD`/`MUL`，低位向高位的进位依赖（`bit 0 → bit 1 → ... → bit 63`，无论采用行波进位链还是超前进位树门延迟）就在单个字内部又重演了一遍从右向左的一维串行因果传递，并把跨轴进位污染注入高维正交槽位（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)）。
+   - **第二重伪时间 · 标量加法器字内进位传播 $C_{\mathrm{carry}}$**：一枚 `u64` 寄存器可同步保存 $64$ 位。在行波进位 `ADD` 中，进位逐级串行传给相邻高位（`bit 0 → bit 1 → ... → bit 63`），在 ALU 内部重演一维串行纸带。超前进位加法器并行计算各位的进位生成与传播信号，再通过分组组合求出进位，采用树形结构可实现对数级逻辑深度。标量 `MUL` 的时延也取决于实现，例如部分积的归约与末级加法器。无论进位电路采用何种拓扑，算术进位均可能跨越正交槽位边界（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)）。
    - **局部更新的因果深度 $D_{\mathrm{causal}}$**。每轮只读取上一轮的开放格状态。初始种子先与开放格掩码相交，信息每轮最多沿一条开放边传播。到达某格所需的最少轮数是该格到最近开放种子的开放路径距离。
 
 2. **免进位 `u64` 的 64 路同步逻辑更新**：
@@ -189,7 +189,7 @@ $$
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-chair-exec64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方公理列表全为 `[]`）与 [@thm-ch38-chair-exec64-page-divider-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论；
 2. **零浮点精确位棋盘执行与串并竞速账本（`手工推导` / `NUM`）**：原点卦限移位恒等式 `0x0000000000330033 << 42 = 0xCC00CC0000000000`（$2 \times 21 = 42$）、`256 / 256` 态 $\operatorname{pext}_8/\operatorname{pdep}_8$ 互逆、六向边界保护（五枚 `popcount = 48` 的显式掩码及 $-Z$ 方向的无符号右移截断）、自由三维光锥里程碑（第 `3` 轮 `bit 21`、第 `6` 轮 `bit 42`、第 `9` 轮满铺 `64` 格对比单头寻址纸带 `576` 步）、`bit 21` 真割点针孔迷宫 `0x0000000F0FD000F0`（封孔仅达 `8` 格，开孔 `11`  轮逻辑更新填满 `49` 格 `0xFFFFFFF0F02FFF0F` 对比单头寻址纸带 `704` 步）以及双尺度母子穿喉回写 `0xF7` 且母字 `56-bit` 躯体零污染（[@ex-ch38-chairtile64-parallel-vs-turing-tape-audit]）均由正文精确 64 位整数位运算完备核实；
 3. **外部计算理论、元胞自动机与微处理器指令集文献归属（文献结果，未在本书形式化）**：单读写头一维纸带串行图灵机与线性存储程序总线瓶颈分别归属 A. M. Turing（1936）与 J. von Neumann（1945，以及 J. Backus 1977 图灵奖演说对“冯·诺依曼瓶颈”的经典界定）；同步空间并行元胞自动机与专用硬件元胞自动机（CAM）归属 J. von Neumann（1966）、J. H. Conway（1970）与 T. Toffoli & N. Margolus（*Cellular Automata Machines*, MIT Press, 1987）；寄存器内并行 SWAR 与无进位位棋盘邻域掩码移位算法归属 R. J. Fisher & H. G. Dietz（1998）、D. E. Knuth（*TAOCP* Vol. 4A, 2011）与 H. S. Warren Jr.（*Hacker's Delight*, 2012）；硬件位域并行抽取与投射指令 `PEXT` / `PDEP` 遵循 Intel `BMI2` 指令集架构规范（*Intel 64 and IA-32 Architectures Software Developer's Manual*）；
-4. **“纸带即伪时间”与 `ChairTile64` 并行因果时间模型及开放工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{X}_{\mathrm{ChairExec64}}$（[@def-ch38-chairtile64-parallel-execution-model]）将图灵单头扫描与进位链诠释为被序列化的空间伪时间、以 `ChairTile64` 的逻辑更新衡量局部依赖深度，并给出 `bit 42` 穿喉交换规则属 **`MODEL`**；超寄存器规模下的主存带宽瓶颈、跨块洗牌延迟与三维存算一体流片实测严格保持红色 **`OPEN`**（[@prob-ch38-chair-exec64-memory-wall-and-pim-fabric]）。
+4. **“纸带即伪时间”与 `ChairTile64` 并行因果时间模型及开放工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{X}_{\mathrm{ChairExec64}}$（[@def-ch38-chairtile64-parallel-execution-model]）将图灵单头扫描与行波进位链诠释为被序列化的空间伪时间、以 `ChairTile64` 的逻辑更新衡量局部依赖深度，并给出 `bit 42` 穿喉交换规则属 **`MODEL`**；超寄存器规模下的主存带宽瓶颈、跨块洗牌延迟与三维存算一体流片实测严格保持红色 **`OPEN`**（[@prob-ch38-chair-exec64-memory-wall-and-pim-fabric]）。
 :::
 
 ---

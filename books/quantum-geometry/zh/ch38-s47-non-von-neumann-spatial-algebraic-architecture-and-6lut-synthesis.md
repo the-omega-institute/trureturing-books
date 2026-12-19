@@ -119,9 +119,9 @@
    | :--- | :--- | :--- | :--- | :--- | :--- |
    | **时间与控制驱动** | 全局 `PC` 顺序取指与分支预测（含大量扫描伪时间） | 静态配置同步时钟网或令牌数据流 | 异步脉冲事件／模拟电流弛豫 | 外部经典控制器编排脉冲门序列 | **无 `PC` 商余自定时数据流**（`(next ⊕ curr) == 0` 表示当前输入下局部稳定） |
    | **存储与寻址几何** | 一维无类型线性字节地址 $+$ 中央总线搬运（五指令虚拟机每轮 `385` 次） | 分布式 BRAM 块 $+$ 二维曼哈顿布线岛 | 交叉阵列模拟电导权重矩阵 | 低温受控物理量子比特阵列 | **`Chair44`／`ChairAddr64` 三维自相似无指针原位立体场** |
-   | **基本算术与逻辑** | `64-bit` 串行进位链加法器与 IEEE 754 近似浮点 | 任意 `6-LUT` 布尔表 $+$ 硬化进位链 | 模拟基尔霍夫乘加（受热噪声与漂移限制） | 连续复幺正门演化与投影坍缩 | **裸 `(2, ·³)` 正交连线、`Posit[X]` 进位暂存与免进位 `PrimeZeck64`** |
+   | **基本算术与逻辑** | `64-bit` 行波／超前进位加法器与 IEEE 754 近似浮点 | 任意 `6-LUT` 布尔表 $+$ 硬化进位链 | 模拟基尔霍夫乘加（受热噪声与漂移限制） | 连续复幺正门演化与投影坍缩 | **裸 `(2, ·³)` 正交连线、`Posit[X]` 进位暂存与免进位 `PrimeZeck64`** |
    | **同像性与安全边界** | 代码与数据共享无类型地址空间，须强制分离 | 静态硬件比特流与用户数据硬隔离，难自举 | 权重与激活物理分离，无符号同像性 | 量子态不可克隆，无经典同像自省 | **`OrthoLisp-64` 单字 `52+12b` 无指针树配 `bit 3` 克莱因受控同像** |
-   | **验证与综合合一性** | 盲目运行，事后依赖庞大外部证明器与慢速 EDA 综合 | RTL 综合漫长，等价验证需外部 SAT／BDD | 模拟误差不可逐比特重现，极难形式化验证 | 稠密状态的经典模拟所需内存和完整量子态层析所需样本数均可随量子比特数呈指数增长。稳定子电路可以高效地进行经典模拟。见[第 25 章的 Gottesman–Knill 定理](ch25-rewriting-and-xor.md#rem-clifford-stabilizer-literature) | **`OQR-0` 真值字等于相同输入顺序下的逻辑 `6-LUT` `INIT`** |
+   | **验证与综合合一性** | 盲目运行，事后依赖庞大外部证明器与慢速 EDA 综合 | 布局布线成本取决于目标 FPGA 器件、电路设计与工具链。等价验证可采用 SAT、BDD，或在输入规模有界时直接枚举全部输入组合（本例为 64 种） | 模拟误差不可逐比特重现，极难形式化验证 | 稠密状态的经典模拟所需内存和完整量子态层析所需样本数均可随量子比特数呈指数增长。稳定子电路可以高效地进行经典模拟。见[第 25 章的 Gottesman–Knill 定理](ch25-rewriting-and-xor.md#rem-clifford-stabilizer-literature) | **`OQR-0` 真值字等于相同输入顺序下的逻辑 `6-LUT` `INIT`** |
 
 ---
 
@@ -167,7 +167,7 @@ $$
 本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A200](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-209`］；外部计算机体系结构、异步电路与可重构逻辑文献归属第 3 款，三维堆叠晶圆流片版图、非单调亚稳态异步仲裁与线速外设转换桥保持第 4 款及 [@prob-ch38-non-vn-asic-routing-and-io-bridge] 的 `OPEN` 状态）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-non-vn-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-non-vn-lut6-confluence-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
-2. **零浮点精确总线计量、`6-LUT` 逻辑 `INIT` 与异步汇流账本（`手工推导` / `NUM`）**：`VonNeumannVM` 扫 64 格单轮的 `385` 次总线传输、`257` 次取指、`256` 次 `PC` 地址跳变、`cone1`（`14` 门）与 `cone2`（`18` 门）同出 `0x82D7D7D77D282828` 并在 `64/64` 输入上匹配相同输入顺序的逻辑 `6-LUT`，以及 `SpatialMesh3` 在 `schedA`（`4` 活跃）与 `schedB`（`3` 活跃）下双双汇流至 `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`（及对照墙 `0xFF0FFF0FFF2FFF0F`）且最终状态下各砖后续更新无变化（[@ex-ch38-non-vn-bus-6lut-confluence-audit]）均由精确 64 位整数算术直接核实；
+2. **零浮点精确总线计量、`6-LUT` 逻辑 `INIT` 与异步汇流账本（`手工推导` / `NUM`）**：`VonNeumannVM` 扫 64 格单轮的 `385` 次总线传输、`257` 次取指、`256` 次 `PC` 地址跳变、`cone1`（`14` 门）与 `cone2`（`18` 门）同出 `0x82D7D7D77D282828` 并在 `64/64` 输入上匹配相同输入顺序的逻辑 `6-LUT`，以及 `SpatialMesh3` 在 `schedA`（`4` 活跃）与 `schedB`（`3` 活跃）下双双汇流至 `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`（对照墙 `0x00F000F000D000F0` 下砖 $C$ 的最终占据掩码为 `0xFF0FFF0FFF2FFF0F`）且最终状态下各砖后续更新无变化（[@ex-ch38-non-vn-bus-6lut-confluence-audit]）均由精确 64 位整数算术直接核实；
 3. **外部计算机体系结构、数据流、自定时电路与 FPGA 文献归属（文献结果，未在本书形式化）**：存储程序架构归属 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；“冯·诺依曼瓶颈”批判与函数式代数编程宣言归属 J. Backus（*Can Programming Be Liberated from the von Neumann Style?*, *CACM* 21(8), 1978）；数据流架构与确定性异步进程网络汇流定理分别归属 J. B. Dennis（1974）、M. H. A. Newman（1942）与 G. Kahn（*The Semantics of a Simple Language for Parallel Programming*, *IFIP 1974*）；不依赖全局时钟的自定时速度无关电路与微流水线归属 D. E. Muller & W. S. Bartky（1959）与 I. E. Sutherland（*Micropipelines*, *CACM* 32(6), 1989）；基于 SRAM 查找表的现场可编程门阵列（FPGA）与 `6-LUT` 架构以及神经形态计算分别归属 R. H. Freeman（US Patent `4,870,302`, 1988／Xilinx Virtex-5 `6-LUT` 架构, 2006）与 C. Mead（*Neuromorphic Electronic Systems*, *Proc. IEEE* 78(10), 1990）；
 4. **非冯·诺依曼空间代数架构综合模型与开放物理芯片边界（`MODEL` / `OPEN`）**：五元体系结构模型 $\mathfrak{A}_{\mathrm{NonVN}}$（[@def-ch38-non-von-neumann-spatial-fabric-model]）将 `ChairTile64` 立体原位场、`OrthoLisp-64` 同像语言、无 `PC` 商余自定时汇流以及相同输入顺序下的 `OQR-0` 真值字与 `6-LUT` 逻辑 `INIT` 恒等式融为一炉属 **`MODEL`**；FPGA 集成、物理自定时网格、三维堆叠硅片物理布线帕累托边界、非单调异步亚稳态仲裁门与外部字节流线速折叠 I/O 桥严格保持红色 **`OPEN`**（[@prob-ch38-non-vn-asic-routing-and-io-bridge]）。
 :::
