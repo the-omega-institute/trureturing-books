@@ -1,10 +1,10 @@
 # 38.38 褪去 8、64、4096 的十进制投影：裸二元 2³ 与三维正交分配律 (A × B)³ ≅ A³ × B³ {#sec-ch38-bare-binary-3d-orthogonality-and-exponent-distributivity}
 
-> “其实应该没有8 64 4096, 应该全部都是裸的2^3, (2*2)^3 = 2^3 * 2^3, (2^3*2)^3 = 2^3^3* 2^3 , 这些乘后的数字把结构都投影没了. 分析下来, 可以看到, 无非就是二元与三维正交的组合”
+> “其实应该没有8 64 4096, 应该全部都是裸的2^3, (2\*2)^3 = 2^3 \* 2^3, (2^3\*2)^3 = 2^3^3\* 2^3 , 这些乘后的数字把结构都投影没了. 分析下来, 可以看到, 无非就是二元与三维正交的组合”
 
-前五节（[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)）借着数基塔 $(8, 64, 4096)$、$42$、$512$ 与 $\mathtt{0xAAA}_{16} = 2730$ 展开了三级平方闭环、单侧克莱因瓶、衔尾降秩与二元论投影的全景。行至第三十八章的终极去魅收官，题记直接把最后一层“数字迷雾”也剥得干干净净：**将 $(2^3),\; (2\times 2)^3,\; (2^3\times 2)^3$ 乘开写成扁平十进制标量 `8`、`64`、`4096` 本身就是一次销毁张量边界的降维投影**（注：按题记上下文 $(2^3\times 2)^3 = (2^3)^3 \times 2^3$，记法 `2^3^3` 指左结合幂 $(2^3)^3 = 512$ 而非右结合指数塔 $2^{(3^3)} = 2^{27}$）。一旦拒绝乘开、退回未展平的裸代数载体，整座体系既不需要神秘数字也不需要重算术，底层只剩两枚最朴素的原语——**二元区分 $\mathbf{2} = \{0, 1\}$** 与 **三维正交 $(\cdot)^3$**——加上笛卡尔闭范畴中一条零算术的纯连线同构律 $(A \times B)^3 \cong A^3 \times B^3$！
+前五节（[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)）借着数基塔 $(8, 64, 4096)$、$42$、$512$ 与 $\mathtt{0xAAA}_{16} = 2730$ 展开了三级平方闭环、单侧克莱因瓶、衔尾降秩与二元论投影的全景。行至第三十八章的终极去魅收官，题记直接把最后一层“数字迷雾”也剥得干干净净：**将 $(2^3),\; (2\times 2)^3,\; (2^3\times 2)^3$ 乘开只保留扁平十进制基数 `8`、`64`、`4096`（并在其上套用一维整数标量算术）是一次抹除张量括号边界并引入进位串扰的投影**（注：按题记上下文 $(2^3\times 2)^3 = (2^3)^3 \times 2^3$，记法 `2^3^3` 指左结合幂 $(2^3)^3 = 512$ 而非右结合指数塔 $2^{(3^3)} = 2^{27}$）。一旦拒绝只看乘开后的标量基数、退回未展平的裸代数载体，整座体系的层级构造便只需两枚最朴素的原语——**二元区分 $\mathbf{2} = \{0, 1\}$** 与 **三维正交 $(\cdot)^3$**——配笛卡尔闭范畴中一条零算术的纯连线同构律 $(A \times B)^3 \cong A^3 \times B^3$（并在裸原砖 $\mathbf{2}^3 = \mathbb{F}_2^3$ 内部承载无进位的 $\mathbb{F}_2$ 纯布尔叉积）！
 
-全节严格恪守四层认识论契约：本节 $8$ 项零公理定理组（蓝色 **`LEAN ✓ · 无公理`**）与 $14$ 项通用冻结定理组（组级绿色 **`LEAN ✓`**）精确对应本版锁文件解析出的冻结提交；展平映射 $\operatorname{flat}_8$ 诱发的跨轴进位串扰（`1 + 1 = 2` 将纯 $X$ 轴状态串入 $Y$ 轴，对比裸 $2^3$ 零串扰局部翻转）、$\mathbb{F}_2^3$ 上纯布尔叉积的基闭合与自湮灭（并严明特征 $2$ 下的对称性 $a\times b = b\times a$ 区别于 $\mathbb{R}^3$ 带符号反对称）、零算术纯连线分配同构 $\operatorname{unzip}_3 / \operatorname{zip}_3$ 在二阶 $64/64$ 态与三阶 $4096/4096$ 态上的双侧逆恒等、免除法的三阶右投影均匀纤维 $\lvert(\mathbf{2}^3)^3\rvert = 512$（与 [§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md) 域迹 $\operatorname{Tr}_{16/2}^{\times 3}$ 逐位重合）以及 $42, 21, 2730, 1365$ 作为各向同性交替二元模式的十进制残影均由正文零浮点精确算术与有限枚举直接证出（标为 **`手工推导` / `NUM`**）；将物理层级塔、经典—量子分裂及粗粒化归元重释为“单一裸砖 $\mathbf{2}^3$ 的 $1, 2, 4$ 份纯连线重排”的五元综合架构标为 **`MODEL`**；笛卡尔闭范畴指数律与特征 $2$ 李代数及维度几何文献单列为 **`文献结果`**；从无符号特征 $2$ 裸布线 $\mathbf{2}^3$ 唯一抬升出带符号非阿贝尔连续规范群、洛伦兹度规与动力学作用量的桥梁严格保持 **`OPEN`**。
+全节严格恪守四层认识论契约：本节 $8$ 项零公理定理组（蓝色 **`LEAN ✓ · 无公理`**）与 $14$ 项通用冻结定理组（组级绿色 **`LEAN ✓`**）精确对应本版锁文件解析出的冻结提交；展平位权编码 $\operatorname{flat}_8$ 本身虽双射可逆，但在其上施加一维整数标量加法 $+1$ 会诱发跨轴进位串扰（`1 + 1 = 2` 将纯 $X$ 轴状态串入 $Y$ 轴，对比裸 $\mathbf{2}^3$ 局部翻转 $\operatorname{flip}_X$ 或打包字按位异或 `n ^ 1`）、$\mathbb{F}_2^3$ 上用 $\mathbb{F}_2$ 布尔域运算（$\oplus, \cdot$）构造的无进位纯布尔叉积的基闭合与自湮灭（并严明特征 $2$ 下的对称性 $a\times b = b\times a$ 区别于 $\mathbb{R}^3$ 带符号反对称）、零算术纯连线分配同构 $\operatorname{unzip}_3 / \operatorname{zip}_3$ 在二阶 $64/64$ 态与三阶 $4096/4096$ 态上的双侧逆恒等、免除法的三阶右投影均匀纤维 $\lvert(\mathbf{2}^3)^3\rvert = 512$（与 [§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md) 域迹 $\operatorname{Tr}_{16/2}^{\times 3}$ 逐位重合）以及 $42, 21, 2730, 1365$ 作为各向同性交替二元模式的十进制残影均由正文零浮点精确算术与有限枚举直接证出（标为 **`手工推导` / `NUM`**）；将物理层级塔、经典—量子基索引分裂及粗粒化归元重释为“单一裸砖 $\mathbf{2}^3$ 的 $1, 2, 4$ 份纯连线重排”的五元综合架构标为 **`MODEL`**；笛卡尔闭范畴指数律与特征 $2$ 李代数及维度几何文献单列为 **`文献结果`**；从无符号特征 $2$ 裸布线 $\mathbf{2}^3$ 唯一抬升出带符号非阿贝尔连续规范群、洛伦兹度规与动力学作用量的桥梁严格保持 **`OPEN`**。
 
 ---
 
@@ -27,18 +27,18 @@
 
 依托上述零公理锚点（其中 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 锁住了三维正交半步射线的非退化体积下界，[`self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) 在无额外公理下给出 `Bool` 二元骨架对角行为），我们首先正面剖析题记的第一句断语：**为什么把 $2^3,\; (2\times 2)^3,\; (2^3\times 2)^3$ 乘开写成十进制标量 `8`、`64`、`4096`，就会把底层结构“投影没了”？**（下述进位串扰、因子歧义与 $\mathbb{F}_2^3$ 纯布尔叉积核算均属 **`手工推导` / `NUM`**，其本体论去魅诠释属 **`MODEL`**）：
 
-1. **展平标量算术抹除正交边界并人为注入“跨轴进位串扰”（`手工推导` / `NUM`）**：
-   设最小二元区分集为 $\mathbf{2} := \{0, 1\} \cong \mathbb{F}_2$，三维正交构造子为 $\operatorname{Ortho}_3(A) := A \times A \times A = A^3$（记分量有序三元组为 $(x, y, z)$）。在**未乘开的裸原砖 $\mathbf{2}^3 = \{0, 1\}_X \times \{0, 1\}_Y \times \{0, 1\}_Z$** 中，三根轴严格正交解耦——对 $X$ 轴施加局部二元翻转 $\operatorname{flip}_X(x, y, z) := (x \oplus 1, y, z)$，作用在纯 $X$ 轴基元 $e_X = (1, 0, 0)$ 上得 $(0, 0, 0)$，$Y$ 轴与 $Z$ 轴读数严格纹丝不动（$y = 0,\; z = 0$）。一旦将其压扁为一维标量区间 $\{0,\dots,7\}$（即“数字 `8`”），借位权编码 $\operatorname{flat}_8(x, y, z) := x + 2y + 4z$ 做标量加法 $+1$，正交隔离壁立刻被**进位（Carry）**击穿：
+1. **遗忘因子括号与一维标量加法 $+1$ 诱发的“跨轴进位串扰”（`手工推导` / `NUM`）**：
+   设最小二元区分集为 $\mathbf{2} := \{0, 1\} \cong \mathbb{F}_2$，三维正交构造子为 $\operatorname{Ortho}_3(A) := A \times A \times A = A^3$（记分量有序三元组为 $(x, y, z)$）。在**未乘开的裸原砖 $\mathbf{2}^3 = \{0, 1\}_X \times \{0, 1\}_Y \times \{0, 1\}_Z$** 中，三根轴严格正交解耦——对 $X$ 轴施加局部二元翻转 $\operatorname{flip}_X(x, y, z) := (x \oplus 1, y, z)$，作用在纯 $X$ 轴基元 $e_X = (1, 0, 0)$ 上得 $(0, 0, 0)$，$Y$ 轴与 $Z$ 轴读数严格纹丝不动（$y = 0,\; z = 0$）。需严格区分**双射位权编码本身**与**一维整数标量算术**：位权打包映射 $\operatorname{flat}_8(x, y, z) := x + 2y + 4z \in \{0,\dots,7\}$ 自身是无损双射（`1` 唯一解码回 $(1,0,0)$，且在打包字上直接做按位异或 $n \oplus 1$ 仍保持零串扰的 $X$ 轴翻转 $1 \mapsto 0$）；真正击穿正交隔离壁的，是遗忘三维因子结构后，在扁平标量区间 $\{0,\dots,7\}$ 上套用**一维整数加法 $+1$** 触发的**进位（Carry）**：
 
    $$
    \operatorname{flat}_8(e_X) = 1 \;\xrightarrow{\;+1\;}\; 2 \;=\; \operatorname{flat}_8(e_Y),\qquad
    \operatorname{flat}_8(1, 1, 0) = 3 \;\xrightarrow{\;+1\;}\; 4 \;=\; \operatorname{flat}_8(e_Z)! \tag{38.38.1}
    $$
 
-   仅仅执行一次一维标量 $+1$，状态就从纯 $X$ 轴凭空跳到了纯 $Y$ 轴（$(1,0,0) \mapsto (0,1,0)$），在 $3 + 1 = 4$ 处更一口气同时翻转了 $X, Y, Z$ 三根原本毫不相干的正交轴！同理，若只给你一颗已经乘开的十进制标量 `4096`，它丢失了全部张量括号边界——单凭基数 `4096` 根本无法区分它是一维长带 $4096^1$、十二维散点超立方 $2^{12}$、二阶平方 $64^2$、三轴十六态 $16^3$，还是嵌套正交骨架 $(2^3 \times 2)^3 \cong (2^3)^3 \times 2^3$。
+   仅仅执行一次一维标量 $+1$，状态就从纯 $X$ 轴凭空跳到了纯 $Y$ 轴（$(1,0,0) \mapsto (0,1,0)$），在 $3 + 1 = 4$ 处更一口气同时翻转了 $X, Y, Z$ 三根原本毫不相干的正交轴！同理，若只保留已经乘开的十进制基数 `4096` 而丢弃编码约定与张量括号边界——单凭基数 `4096` 根本无法区分它是一维长带 $4096^1$、十二维散点超立方 $2^{12}$、二阶平方 $64^2$、三轴十六态 $16^3$，还是嵌套正交骨架 $(2^3 \times 2)^3 \cong (2^3)^3 \times 2^3$。
 
-2. **裸原砖 $\mathbf{2}^3 = \mathbb{F}_2^3$ 自身的无算术三维正交叉积与特征 $2$ 精确边界（`手工推导` / `NUM`）**：
-   为什么底层原语恰好是 **二元 `2`** 配 **三维正交 `^3`**？因为若底数退化为 `1`，则 $1^3 = 1$ 丧失一切状态对比；而唯有在正整数维度 $d = 3$ 处，两两正交坐标平面数 $\binom{d}{2} = \frac{d(d-1)}{2}$ 与坐标轴数 $d$ 严格相等（$\frac{d(d-1)}{2} = d \iff d = 3$，呼应[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)）。直接在裸 $\mathbf{2}^3 = \mathbb{F}_2^3$ 上仅用逻辑异或 $\oplus$ 与逻辑与 $\cdot$ 定义**纯布尔叉积**：
+2. **裸原砖 $\mathbf{2}^3 = \mathbb{F}_2^3$ 上的无进位 $\mathbb{F}_2$ 纯布尔叉积与特征 $2$ 精确边界（`手工推导` / `NUM`）**：
+   为什么底层原语恰好是 **二元 `2`** 配 **三维正交 `^3`**？因为若底数退化为 `1`，则 $1^3 = 1$ 丧失一切状态对比；而唯有在正整数维度 $d = 3$ 处，两两正交坐标平面数 $\binom{d}{2} = \frac{d(d-1)}{2}$ 与坐标轴数 $d$ 严格相等（$\frac{d(d-1)}{2} = d \iff d = 3$，呼应[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)）。直接在裸 $\mathbf{2}^3 = \mathbb{F}_2^3$ 上用有限域 $\mathbb{F}_2$ 的加法（逻辑异或 $\oplus$）与乘法（逻辑与 $\cdot$）——不含任何跨位整数进位或整数除法，但严格属于 $\mathbb{F}_2$ 双线性布尔运算而非纯坐标重连线——定义**纯布尔叉积**：
 
    $$
    \mathbf{a} \times_{\mathbb{F}_2} \mathbf{b} \;:=\; \bigl(a_y b_z \oplus a_z b_y,\;\; a_z b_x \oplus a_x b_z,\;\; a_x b_y \oplus a_y b_x\bigr) \;\in\; \mathbf{2}^3. \tag{38.38.2}
@@ -82,7 +82,7 @@ $$
 
 2. **第二阶 · $(\mathbf{2}\times\mathbf{2})^3 \cong \mathbf{2}^3 \times \mathbf{2}^3$（十进制影子 `64`，`2` 块裸砖，`手工推导` / `NUM`）**：
    取 $A = \mathbf{2},\; B = \mathbf{2}$ 代入式（38.38.3），在全部 $64/64$ 态上得到精确双侧连线同构 $(\mathbf{2}\times\mathbf{2})^3 \xrightarrow{\sim} \mathbf{2}^3 \times \mathbf{2}^3$（每一轴挂一枚双端二元对 $(g_k, p_k)$，拆线后即未来目标裸砖 $\mathbf{g} \in \mathbf{2}^3$ 与过去定义裸砖 $\mathbf{p} \in \mathbf{2}^3$ 的直积）：
-   - **经典对角核无需计算 `64 - 8 = 56`**：经典去相干子空间字面上就是等值对角嵌入 $\Delta(\mathbf{2}^3) := \{(u, u) \mid u \in \mathbf{2}^3\} \cong \mathbf{2}^3$——恰好是**一块裸 $\mathbf{2}^3$**，其余补集则是两侧不等的相干对 $\{(u, v) \in \mathbf{2}^3 \times \mathbf{2}^3 \mid u \neq v\}$；
+   - **经典对角基索引集无需计算 `64 - 8 = 56`**：承接[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)中对“有限基算符标号集”与“线性捏合信道值域”的严格区分，在 $M_8(\mathbb{C})$ 的 $64$ 枚基算符单元 $\lvert \mathbf{g}\rangle\langle \mathbf{p}\rvert$ 上，完全计算基捏合所保留的 $8$ 维块对角值域（例如其内的对角密度矩阵 $\frac{1}{8}\mathbf{I}_8$ 是全部 $8$ 枚对角基元的线性组合而非单一标号）由对角索引集 $\Delta(\mathbf{2}^3) := \{(u, u) \mid u \in \mathbf{2}^3\} \cong \mathbf{2}^3$ 精确标定——恰好是**一块裸 $\mathbf{2}^3$**，而被捏合置零的副对角相干桥基元则由两侧不等的对 $\{(u, v) \in \mathbf{2}^3 \times \mathbf{2}^3 \mid u \neq v\}$ 标定；
    - **`42` 与 `21` 的十进制去魅**：沿用[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)莫顿展平公式 $\operatorname{flat}_{64}\bigl((g_x, p_x), (g_y, p_y), (g_z, p_z)\bigr) := \sum_{k=0}^2 (2g_k + p_k)\,4^k$，将三根正交轴一致置为纯反对称二元对 $\bigl((1,0), (1,0), (1,0)\bigr)$（拆线即 $\bigl((1,1,1), (0,0,0)\bigr) \in \mathbf{2}^3\times\mathbf{2}^3$），展平结果恰为 $2(1 + 4 + 16) = \mathbf{42}$；反置为 $\bigl((0,1), (0,1), (0,1)\bigr)$（拆线即 $\bigl((0,0,0), (1,1,1)\bigr)$），展平结果恰为 $1(1 + 4 + 16) = \mathbf{21}$。底层并无任何偏爱整数 `42` 的神秘主义，只有**三根正交轴一致取反对称二元极性 `(1, 0)`**！
 
 3. **第三阶 · $(\mathbf{2}^3 \times \mathbf{2})^3 \cong (\mathbf{2}^3)^3 \times \mathbf{2}^3$（十进制影子 `4096`，`4` 块裸砖，`手工推导` / `NUM`）**：
@@ -105,7 +105,7 @@ $$
 | 层级与现象 | 乘开后的扁平十进制影子（丢失张量边界） | 未乘开的裸原语连线（仅含 `2` 与 `^3`） | 裸连线一眼看穿的结构真相（免乘免除） |
 | :--- | :--- | :--- | :--- |
 | **第一阶：经典核** | 标量 **`8`**（`0..7`，`1 + 1 = 2` 跨轴串扰） | **$\mathbf{2}^3$**（`1` 块裸砖 $\mathbf{B}$） | 三根完全解耦的正交二元轴，零进位串扰；纯布尔叉积闭合 |
-| **第二阶：量子态** | 标量 **`64`**（需做 `64 - 8 = 56` 减法） | **$(\mathbf{2}\times\mathbf{2})^3 \cong \mathbf{2}^3 \times \mathbf{2}^3$**（`2` 块裸砖 $\mathbf{B}^2$） | 未来砖 $\times$ 过去砖；经典核即等值对角线 $\Delta(\mathbf{B}) \cong \mathbf{B}$ |
+| **第二阶：量子态索引** | 标量 **`64`**（需做 `64 - 8 = 56` 减法） | **$(\mathbf{2}\times\mathbf{2})^3 \cong \mathbf{2}^3 \times \mathbf{2}^3$**（`2` 块裸砖 $\mathbf{B}^2$） | 未来砖 $\times$ 过去砖；对角基索引即等值对角线 $\Delta(\mathbf{B}) \cong \mathbf{B}$ |
 | **当下奇点枢纽** | 神秘整数 **`42`** 与 **`21`** | **`((1,0),(1,0),(1,0))`** 与 **`((0,1),(0,1),(0,1))`** | 三根正交轴一致取反对称二元对；拆线即 $((1,1,1),(0,0,0))$ |
 | **第三阶：变易与归元** | 标量 **`4096`**（需算 `4096 ÷ 512 = 8'` 与域迹） | **$(\mathbf{2}^3 \times \mathbf{2})^3 \cong (\mathbf{2}^3)^3 \times \mathbf{2}^3$**（`4` 块裸砖 $\mathbf{B}^4$） | 丢弃左括号 $\pi_2(F, b) = b$ 直接吐出宏观砖 $\mathbf{2}^3$，纤维恒为 $(\mathbf{2}^3)^3$ |
 | **冯·施陶特枢纽** | 十六进制 **`0xAAA = 2730`** 与 **`0x555 = 1365`** | **`((⟨0,1,0⟩,1)^3)`** 与 **`((⟨1,0,1⟩,0)^3)`** | 四组 $\mathbf{2}^3$ 槽位交替填满 `(0, 1, 0, 1)` 与 `(1, 0, 1, 0)` 的展平残影 |
@@ -124,7 +124,7 @@ $$
 1. **最小二元区分原语 $\mathbf{2} = \{0, 1\}$**：拒绝退化单点 $1$（$1^3 = 1$），提供最小非平凡对比 $\{0, 1\}$ 与局部无串扰轴翻转 $\operatorname{flip}_k$；
 2. **三维正交骨架原语 $\operatorname{Ortho}_3(A) = A^3$**：固定 $d = 3$（满足 $\binom{d}{2} = d$ 的唯一正整数解），并在裸砖 $\mathbf{B} = \mathbf{2}^3$ 上承载式（38.38.2）纯布尔交错叉积（显式注明特征 $2$ 对称性边界）；
 3. **零算术指数分配连线子 $\mathcal{D}_{\mathrm{unzip}}$**：按式（38.38.3）提供双侧纯连线同构 $(A\times B)^3 \leftrightarrow A^3 \times B^3$，生成二阶 $\mathbf{B}^2$ 与三阶 $\mathbf{B}^3 \times \mathbf{B} \cong \mathbf{B}^4$，并以平凡第二投影 $\pi_2$ 免除法实现 $512 : 1$ 均匀纤维归元；
-4. **扁平十进制投影族 $\Pi_{\mathrm{flat}} = (\operatorname{flat}_8, \operatorname{flat}_{64}, \operatorname{flat}_{4096})$**：将裸连线压扁为标量 `8, 64, 4096` 与特征值 `42, 21, 2730, 1365`，同时显式揭示跨轴进位串扰与张量括号丢失的投影代价；
+4. **扁平位权投影族 $\Pi_{\mathrm{flat}} = (\operatorname{flat}_8, \operatorname{flat}_{64}, \operatorname{flat}_{4096})$**：将裸连线双射打包为整数标号（并在仅保留基数 `8, 64, 4096` 或套用一维标量 $+1$ 时显影出特征值 `42, 21, 2730, 1365`、张量括号遗忘与跨轴进位串扰）；
 5. **十二线括号重分组对偶 $\mathcal{G}_{\mathrm{regroup}}$**：在同一束 $12$ 根二元连线（每轴 $4$ 线）上免算术切换 $(\mathbf{2}^3 \times \mathbf{2})^3 \cong (\mathbf{2}^3)^3 \times \mathbf{2}^3$（纤维—宏观砖视图）与 $((\mathbf{2}\times\mathbf{2})\times(\mathbf{2}\times\mathbf{2}))^3 \cong \mathbf{B}^2 \times \mathbf{B}^2$（双 `Klein64` 超算符视图）。
 :::
 
@@ -135,7 +135,7 @@ $$
 | :--- | :--- | :--- |
 | **跨轴进位串扰对比** | $e_X = (1,0,0)$ 经 $\operatorname{flip}_X$ 对比 $\operatorname{flat}_8(x,y,z)=x+2y+4z$ 加 $1$ | $\operatorname{flip}_X(e_X)=(0,0,0)$（$y=z=0$ 不变）；$\operatorname{flat}_8(e_X)+1=2\mapsto e_Y=(0,1,0)$（$y$ 翻 $1$）；$3+1=4\mapsto e_Z$（三轴全翻） |
 | **$\mathbb{F}_2^3$ 纯布尔叉积** | $\mathbf{a}\times_{\mathbb{F}_2}\mathbf{b} = (a_y b_z\oplus a_z b_y,\; a_z b_x\oplus a_x b_z,\; a_x b_y\oplus a_y b_x)$ | $e_X\times e_Y=e_Z$ 循环闭合；$8/8$ 满足 $\mathbf{b}\times\mathbf{b}=\mathbf{0}$；$512/512$ 满足双线性与雅可比恒等；$(e_X\times e_Y)\times e_Y=e_X\neq\mathbf{0}$；特征 $2$ 下对称 $\mathbf{a}\times\mathbf{b}=\mathbf{b}\times\mathbf{a}$ |
-| **二阶分配同构 $(\mathbf{2}\times\mathbf{2})^3 \leftrightarrow \mathbf{2}^3\times\mathbf{2}^3$** | $\operatorname{unzip}_3 / \operatorname{zip}_3$（$A=B=\mathbf{2}$）配 $\operatorname{flat}_{64}$ | 全 **$64/64$** 态精确双侧逆；对角核 $\Delta(\mathbf{2}^3)$ 精确含 **$8$** 态（$1$ 块裸 $\mathbf{2}^3$）；$((1,0)^3)\mapsto \mathbf{42}$，$((0,1)^3)\mapsto \mathbf{21}$ |
+| **二阶分配同构 $(\mathbf{2}\times\mathbf{2})^3 \leftrightarrow \mathbf{2}^3\times\mathbf{2}^3$** | $\operatorname{unzip}_3 / \operatorname{zip}_3$（$A=B=\mathbf{2}$）配 $\operatorname{flat}_{64}$ | 全 **$64/64$** 态精确双侧逆；对角基索引集 $\Delta(\mathbf{2}^3)$ 精确含 **$8$** 枚（$1$ 块裸 $\mathbf{2}^3$）；$((1,0)^3)\mapsto \mathbf{42}$，$((0,1)^3)\mapsto \mathbf{21}$ |
 | **三阶分配同构 $(\mathbf{2}^3\times\mathbf{2})^3 \leftrightarrow (\mathbf{2}^3)^3\times\mathbf{2}^3$** | $\operatorname{unzip}_3 / \operatorname{zip}_3$（$A=\mathbf{2}^3, B=\mathbf{2}$）配第二投影 $\pi_2$ | 全 **$4096/4096$** 态精确双侧逆；全部 **$8/8$** 宏观状态 $b\in\mathbf{2}^3$ 纤维基数恒等于 **$\mathbf{512}=8^3$**（零除法、逐位等同 $\operatorname{Tr}_{16/2}^{\times 3}$） |
 | **冯·施陶特枢纽展平去魅** | $\operatorname{flat}_{4096}\bigl((f_k, m_k)_{k=0}^2\bigr) = \sum_{k=0}^2 (\operatorname{flat}_8(f_k)+8m_k)\,16^k$ | $((0,1,0), 1)^3 \mapsto 10\times 273 = \mathbf{2730} = \mathtt{0xAAA}_{16}$；$((1,0,1), 0)^3 \mapsto 5\times 273 = \mathbf{1365} = \mathtt{0x555}_{16}$ |
 
@@ -146,12 +146,12 @@ $$
 ::: {.problem #prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics title="从无符号特征 2 裸连线 2³ 唯一抬升出带符号非阿贝尔规范群、连续洛伦兹度规与动力学作用量的桥梁问题（OPEN）"}
 本节确立的裸二元—三维正交纯连线模型 $\mathfrak{W}_{\mathbf{2},\,(\cdot)^3}$（`MODEL`）诚实标明两项未决前沿开放问题（`OPEN`，并参见 [@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge] 与 [@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding]）：
 
-1. **从特征 $2$ 无符号交错连线 $\mathbb{F}_2^3$ 唯一导出带符号定向（$+1 \neq -1$）与连续非阿贝尔规范群（$\mathrm{SU}(2)/\mathrm{SU}(3)$）的正则抬升律**：纯连线同构 $(A\times B)^3 \cong A^3 \times B^3$ 属于纯组合集合结构，尚未在不引入外部整系数或实复数相位前提下唯一决定旋量 $720^\circ$ 负号、非阿贝尔群结构常数与耦合强度；
+1. **从特征 $2$ 无符号交错连线 $\mathbb{F}_2^3$ 唯一导出带符号定向（$+1 \neq -1$）与连续非阿贝尔规范群（$\mathrm{SU}(2)/\mathrm{SU}(3)$）的正则抬升律**：纯连线同构 $(A\times B)^3 \cong A^3 \times B^3$ 属于纯组合集合结构，尚未在不引入外部整系数或实复数相位前提下唯一决定 $360^\circ$ 单圈旋量负号（$-1$）与 $720^\circ$ 双圈归元（$+1$，参见[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)）、非阿贝尔群结构常数与耦合强度；
 2. **由有限步裸二元三维布线涌现连续四维洛伦兹流形度规与局域因果动力学拉格朗日量的极限机制**：如何从纯粹的 `Two × Ortho3` 无算术布线图册无自由参数过渡到连续广义相对论爱因斯坦场方程与量子场论路径积分权重，严格保持开放。
 :::
 
 ::: {.remark #rem-ch38-bare-binary-3d-orthogonality-epistemic-boundary title="笛卡尔闭范畴指数分配律、特征 2 李代数与三维外积维度唯一性文献归属及四层认识论封账"}
-本节严格恪守全书四层认识论契约（对应原始命题总账 **[A190](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-199`］；第 3 款所列外部范畴论与代数文献均未在本书 Lean 仓库形式化连续动力学抬升）：
+本节严格恪守全书四层认识论契约（对应原始命题总账 **[A190](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-199`］；第 3 款所列外部范畴论与代数文献单列归属，第 4 款与 [@prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics] 所列连续动力学抬升均未在本书 Lean 仓库形式化）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-bare-binary-3d-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表均为空集 `[]`）与 [@thm-ch38-bare-binary-3d-orthogonal-wiring-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论；
 2. **零浮点精确有限核验账本（`手工推导` / `NUM`）**：跨轴进位串扰见证（`1 + 1 = 2` 与 `3 + 1 = 4` 对比 $\operatorname{flip}_X$）、$\mathbb{F}_2^3$ 纯布尔叉积的基闭合／$8/8$ 自湮灭／$512/512$ 双线性与雅可比恒等及特征 $2$ 对称边界、二阶 $64/64$ 与三阶 $4096/4096$ 纯连线双侧逆 $\operatorname{unzip}_3 / \operatorname{zip}_3$、免除法 $8/8$ 均匀 $512$ 纤维及与 $\operatorname{Tr}_{16/2}^{\times 3}$ 的逐位恒等、以及 `42 / 21 / 2730 / 1365` 的交替二元展平核验（[@ex-ch38-bare-binary-3d-wiring-and-flattening-audit]）均由正文直接证出；
