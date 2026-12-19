@@ -1,0 +1,190 @@
+/* OMEGA//CHAIR44-8F（§38.32）：版式与颜色由共享主题提供；这里只放本页自己的东西：舞台指针、琥珀手柄、双透镜开关、
+   舞台右上角的当前场景选择（视线、ℤ/4ℤ 或 𝔽₄ 读法与顶点、极对偶或霍奇星、高亮的椅子、尺度 L 与 Λ₇）、证据小标、
+   巡览条里的时钟按钮、8 × 8 读数格、随场景显隐的参数滑块、读数与舞台标签的颜色角色、无公理 LEAN ✓ 的蓝色小标、
+   抽屉里克隆的依据框，以及下标字母 .ix（ℰ_1/8、B_L、π_L、O_ε 这类没有 Unicode 下标的字母）。
+   颜色只来自令牌（var(--cyan) 之类），不写色值；舞台与条带小图的颜色由脚本在每一帧从同一组令牌读取。
+   舞台角色：青 = 线与留下的（屏上的投影与横向尺、可见极点、走过的四分弧与 6 个邻居、正卦限 Δ 与 bᵢ、外椅与纤维、Λ₇ 副本）；
+   品红 = 面积与逃出去的（缩成一点的轴与纵深尺、卦限、内向极集 Δ* 与 bⱼ ∧ bₖ、1/8 角块与挖去的 1/8）；
+   紫 = 轴、极与体（视线 n、球面极点、𝔽₄ 射影线、bⱼ × bₖ、中心椅）；墨 = 框架、格线与说明；暗 = 观察屏、球体与背面的极点；
+   琥珀只给当前：激活的实验卡、透镜的激活半段、舞台上按下的选择、当前顶点与高亮的椅子、时间轴与 #stageHandle。
+   红色只出现在依据栏与抽屉的 OPEN 框里，绿色只给 LEAN ✓ 框，蓝色（axiom-free 令牌）只标锁文件里 axioms = [] 的 LEAN ✓。 */
+#stage { container-type: inline-size; }
+/* 只有活舞台接管指针；静态图（封面、引用图）让触摸直接滚过 */
+.stage:not(.still) #cv { cursor: grab; touch-action: none; }
+.stage:not(.still) #cv:active { cursor: grabbing; }
+.stage.still #cv { cursor: default; touch-action: auto; }
+
+/* 琥珀只给“当前”：标语、抽屉粗体与舞台标题用别的颜色 */
+.logo span { color: var(--cyan); font-weight: 700; }
+.tagline em, .sheet li b { color: var(--cyan); }
+.hud-tl .big { color: var(--sigma); }
+.hud-tl .big, .hud-tl .sub, .strip .head h2, .strip .head span, .tau, .preset .code { text-transform: none; }
+.hud-tl .sub { line-height: 1.4; color: var(--ink); }
+.nm { font-family: var(--font-data); font-weight: 400; }
+
+/* 下标字母（ℰ_1/8、B_L、π_L、O_ε、𝔉_8/Chair44）：不用 sub 元素，小一号、略下沉、不撑高行距 */
+.ix { font-size: 0.74em; vertical-align: -0.2em; line-height: 0; text-transform: none; letter-spacing: 0; }
+
+/* 证据小标：每个视图（舞台左上）与每张实验卡写明它的证据层（手工推导、NUM、MODEL、文献）；中性的墨色细框，不用琥珀 */
+.mrep { display: inline-block; align-self: flex-start; font-family: var(--font-data); font-size: 9.5px; line-height: 1.3; letter-spacing: 0.02em;
+  color: var(--dim); border: 1px solid var(--line-hot); padding: 0 5px; text-transform: none; }
+.mrep:empty { display: none; }
+.preset .mrep { margin-top: 3px; }
+.hud-tl .mrep { margin-bottom: 2px; background: var(--stage, var(--stage-bg)); }
+
+/* 舞台右上角：当前场景的选择，只显示当前场景的组；按下的一枚是当前选择，用琥珀；静态图里不出现 */
+.hud-tr .grp { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.hud-tr .grp[hidden] { display: none; }
+.hud-tr .chip { text-transform: none; letter-spacing: 0; font-family: var(--font-data); }
+.hud-tr .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--on-accent); }
+.hud-tr #pieceChips .chip, .hud-tr #vertChips .chip { min-width: 2.6em; text-align: center; }
+.stage.still .hud-tr { display: none; }
+
+/* 双透镜开关：上段是精确算术透镜，下段是八场读法；当前选中的一段用琥珀。左栏较窄，两段上下排列 */
+.lens-toggle { display: flex; flex-direction: column; width: 100%; margin: 0 0 10px; padding: 0; border: 1px solid var(--line-hot);
+  background: none; cursor: pointer; font: inherit; color: var(--ink); }
+.lens-toggle .seg { flex: 1 1 auto; min-width: 0; padding: 7px 8px; font-size: 11.5px; line-height: 1.35; text-align: left; color: var(--dim); overflow-wrap: anywhere; }
+.lens-toggle .seg.on { border-top: 1px solid var(--line-hot); }
+.lens-toggle[aria-pressed="false"] .seg.off, .lens-toggle[aria-pressed="true"] .seg.on { background: var(--amber); color: var(--on-accent); font-weight: 600; }
+.lens-toggle:hover { border-color: var(--cyan); }
+.lens-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* 右栏：理论按钮在最上面，然后是场景与进度、读数与依据。参数滑块随场景显隐（主题给 .field 的 grid 会盖过 hidden） */
+.side > #infoBtn { flex: none; align-self: stretch; text-align: center; padding: 7px 9px; }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 8px; }
+.ctl .lab { flex: 1 0 100%; font-size: 12px; color: var(--dim); }
+.ctl .chips { margin: 0; flex-wrap: wrap; gap: 4px; }
+.ctl .chip { text-transform: none; letter-spacing: 0; padding: 4px 7px; line-height: 1.3; }
+#ctlPanel .field { margin-bottom: 8px; }
+#ctlPanel .field[hidden] { display: none; }
+
+/* 舞台上的手柄：当前的量；它是按钮，所以拖它不会转动相机。淡琥珀填充是一层不透明度 12%（拖动时 28%）的纯琥珀 */
+.handle { position: absolute; z-index: 3; width: 30px; height: 30px; padding: 0; margin: 0; border: 2px solid var(--amber); border-radius: 50%;
+  background: none; transform: translate(-50%, -50%); cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none; box-shadow: var(--glow-amber); }
+.handle::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--amber); opacity: 0.12; pointer-events: none; }
+.handle:active, .handle.dragging { cursor: grabbing; }
+.handle:active::before, .handle.dragging::before { opacity: 0.28; }
+.handle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.handle[hidden] { display: none; }
+.stage.still .handle { pointer-events: none; }
+:root[data-thumb-mode] .handle, :root[data-shot] .handle { display: none; }
+
+/* 巡览条：◀ 与（引用图里）⏮ ▷ 在左，卡名居中，▶ 在右。时钟按钮只在被引用的图里出现，那里时间轴不再重复它们 */
+.tour .tour-l { grid-column: 1; grid-row: 1; display: flex; gap: 4px; }
+.tour .tour-clock { display: none; }
+:root[data-embed][data-figure] .tour .tour-clock { display: inline-grid; }
+:root[data-embed][data-figure] footer.rail #rew, :root[data-embed][data-figure] footer.rail #play { display: none; }
+/* 窄的引用图（手机上的正文）：卡名需要整行宽度，时钟按钮回到时间轴；舞台只留主角，不放选择按钮 */
+@media (max-width: 480px) {
+  :root[data-embed][data-figure] .tour .tour-clock { display: none; }
+  :root[data-embed][data-figure] footer.rail #rew, :root[data-embed][data-figure] footer.rail #play { display: inline-grid; }
+  :root[data-embed][data-figure] .stage .hud-tr { display: none; }
+}
+
+/* 时间轴右侧：一行提示、一行公式 */
+.keys #hint, .keys #formula { display: block; }
+.keys #formula { font-family: var(--font-data); color: var(--ink); font-size: 10.5px; margin-top: 2px; }
+
+/* 读数按角色着色：青 = 线与留下的，紫 = 体积与商，主读数与舞台标题同用 sigma。琥珀只给当前选择与可拖手柄 */
+dl.ro .v dd { color: var(--violet); }
+dl.ro .c dd { color: var(--cyan); }
+dl.ro .m dd { color: var(--magenta); }
+dl.ro .key dd output { color: var(--sigma); }
+dl.ro dd output { font: inherit; color: inherit; }
+dl.ro dd { overflow-wrap: anywhere; }
+dl.ro .gridrow[hidden] { display: none; }
+dl.ro .gridrow dd { font-size: 12px; color: var(--ink); }
+
+/* 8 × 8 读数格：随场景换内容（(ℤ/4ℤ)³ 或 𝔽₄³ 的 64 个顶点、4³ 母体里的角块与九把椅子、L = 2 的块地址、Λ₇ 的余数）。
+   按角色着色，亮底 = 当前集合，琥珀细框 = 当前选中；视线与极对偶场景不显示这一行 */
+.grid64 { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; margin: 4px 0 5px; padding: 2px; }
+.grid64 .b { font-family: var(--font-data); font-size: 9.5px; line-height: 1.5; text-align: center; color: var(--dim); min-width: 0; overflow: hidden; }
+.grid64 .b.cy { color: var(--cyan); }
+.grid64 .b.mg { color: var(--magenta); }
+.grid64 .b.vi { color: var(--violet); }
+.grid64 .b.ik { color: var(--ink); }
+.grid64 .b.dm { color: var(--dim); opacity: 0.45; }
+.grid64 .b.on { font-weight: 600; }
+.grid64 .b.cy.on { background: color-mix(in srgb, var(--cyan) 16%, var(--stage, var(--stage-bg))); }
+.grid64 .b.mg.on { background: color-mix(in srgb, var(--magenta) 16%, var(--stage, var(--stage-bg))); }
+.grid64 .b.vi.on { background: color-mix(in srgb, var(--violet) 16%, var(--stage, var(--stage-bg))); }
+.grid64 .b.sel { box-shadow: inset 0 0 0 1px var(--amber); }
+
+/* 依据栏：锁文件里 axioms = [] 的 LEAN ✓ 徽章改用蓝色（axiom-free 令牌，书中无公理定理框的同一颜色），
+   框线保留主题的线色、左缘加一道蓝；徽章写作「LEAN ✓ · 无公理」。窄的右栏里「无公理」另起一行；抽屉里宽，排在同一行 */
+.lean .ok:has(.af) { color: var(--tr-axiom-free, var(--ok)); }
+.lean:has(.ok .af) { border-color: var(--line-hot); border-left: 2px solid var(--tr-axiom-free, var(--ok)); }
+#basis .lean .ok .af { display: block; }
+#basis .lean .ok .af .sep { display: none; }
+#basis .lean, #drawer .lean { overflow-wrap: anywhere; }
+/* MODEL 框：共享主题给它的徽章与边框着琥珀色，本页的琥珀只留给当前选择，所以改用中性的墨色；类名照旧是标准的 .lean.model */
+.lean.model { border-color: var(--line-hot); }
+.lean.model .ok { color: var(--ink); }
+
+/* 抽屉：说明之后附上依据栏的全部依据框（启动时克隆） */
+.drawer-evidence { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.drawer-evidence:empty { display: none; }
+
+/* 舞台标签保留大小写（eᵢ、Π、ℰ、B_L）；颜色只用这几种角色，不用红色与绿色 */
+.stage .tag.raw { text-transform: none; text-align: center; white-space: nowrap; }
+.stage .tag.c-vi { color: var(--violet); }
+.stage .tag.c-cy { color: var(--cyan); }
+.stage .tag.c-mg { color: var(--magenta); }
+.stage .tag.c-ik { color: var(--ink); }
+.stage .tag.c-dm { color: var(--dim); }
+.stage .tag.small { font-size: 10.5px; }
+
+/* 宽舞台：标题块给右上角的选择按钮留出位置，选择按钮不越过这一栏 */
+@container (min-width: 621px) {
+  .hud-tl { max-width: calc(100% - 320px); }
+  .hud-tr { max-width: 308px; }
+}
+
+@container (max-width: 620px) {
+  .hud-tr { gap: 3px; right: 12px; max-width: calc(100% - 24px); }
+  .hud-tr .grp { gap: 3px; }
+  .hud-tr .chip { padding: 3px 5px; font-size: 9.5px; }
+  .hud-tl { left: 12px; max-width: calc(100% - 24px); }
+  .hud-tl .big { font-size: 12px; }
+  .hud-tl .sub { font-size: 10.5px; line-height: 1.35; }
+  .hud-tl .mrep { font-size: 9px; }
+  .hud-bl { left: 12px; right: 12px; bottom: 9px; gap: 2px 10px; font-size: 10px; }
+  .stage .tag.raw { font-size: 10.5px; }
+  .stage .tag.small { font-size: 9.5px; }
+  .handle { width: 26px; height: 26px; }
+}
+
+/* 正文里嵌入的完整实验室（?embed=1，不带 preset）：条带随内容长高，它排在舞台与巡览条之后，第一屏不受影响 */
+:root[data-embed]:not([data-figure]) .lab .strip { height: auto; }
+:root[data-embed]:not([data-figure]):not([data-thumb-mode]):not([data-shot]) .lab .tour { padding: 5px 8px; }
+:root[data-embed]:not([data-figure]):not([data-thumb-mode]):not([data-shot]) .lab .tour .tour-note {
+  max-height: 4.2em; max-height: 3lh; overflow-x: hidden; overflow-y: auto; overflow-wrap: break-word;
+  scrollbar-width: thin; scrollbar-color: var(--line-hot) transparent;
+}
+
+/* 桌面整页与宽于 1080px 的完整实验室嵌入：条带随标题长高，小图的画布至少留 132px */
+@media (min-width: 1081px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .strip { height: auto; }
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .strip canvas,
+  :root[data-embed]:not([data-figure]) .lab .strip canvas { flex: 1 0 132px; min-height: 132px; }
+}
+
+/* 单栏的整页（窄窗口、短屏）：给舞台一个更高的高度，页面照常向下滚动 */
+@media (max-width: 1080px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .center { grid-template-rows: minmax(min-content, max(460px, 66vh)) auto auto; }
+}
+/* 手机：舞台仍至少 440px，巡览条留在 390 × 844 的第一屏里 */
+@media (max-width: 520px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .center { grid-template-rows: minmax(min-content, max(440px, 58vh)) auto auto; }
+  .status .pill { white-space: normal; }
+  #basis .lean { display: block; }
+  #basis .lean .ok { float: left; margin-right: 8px; }
+  .grid64 .b { font-size: 8.5px; }
+}
+/* 最窄的手机（320px）：读数格与选择按钮再收紧一档，不溢出 */
+@media (max-width: 360px) {
+  .grid64 { gap: 1px; padding: 1px; }
+  .grid64 .b { font-size: 8px; }
+  .hud-tr .chip { padding: 2px 4px; font-size: 9px; }
+}
