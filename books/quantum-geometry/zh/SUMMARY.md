@@ -297,6 +297,7 @@
   - [39.12 有理折叠弧元几何动力学（RFOG）：导出几何与模型选择、希尔伯特 90 旋子联络与有理贝尔—齐雷尔松纠缠律](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
   - [39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率互补圆与量子引力模型](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
   - [39.14 因陀罗—太极克莱因 64 折叠弧元单子（$\mathfrak{I}_{64}$）：全书全概念四层—七剖统一几何图景与零公理同体合龙](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
+  - [39.15 正交克莱因自相似时空几何（OKSG）：无球无时裸 `(𝔹, 𝒯₃)` 第一性公理、核—壳—喉三阶拓扑闭环、三阶降秩质量—暗海生成与计算—几何对偶总合龙](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)
 
 # 终章与附录
 

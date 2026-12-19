@@ -482,7 +482,29 @@ As in the subcritical case, intersect $S$ with the original ordinate set to requ
 As in the subcritical construction, use logarithmic bands with starts $b_j=2^j\log H$. The $J$ bands end at the first $b_J\ge Y$. For $0\le j<J$ take cell widths bounded by $d_j=b_j/[Y(1+J)]\le1$. Rounding the cell count up costs at most $2Y(1+J)$ sites per band. The strict first moment above $\exp(b_j)$ is $O(b_j^{-1})$, so the bound $2d_j F_3(u)$ within a cell gives error $O(1/[Y(1+J)])$ per band. Select representatives in the allowed set, use left-open and right-closed cells, and use one tail anchor above $\exp(b_J)$. Its error is $O(b_J^{-1})\le O(Y^{-1})$. When $J=0$, this anchor covers the entire strict tail.
 :::
 
-At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, let $L=\log(1/\epsilon)$ and $q=n/[L^2(\log L)^2]$. If $q\to\infty$, choose $Y=L^2\min(L,\sqrt q)$. Since $Y\le L^3$, the band count is $O(\log L)$. The required site count divided by $n$ is $O(q^{-1/2})+1/n$, and the distortion divided by $L^{-2}$ tends to zero since $\min(L,\sqrt q)\to\infty$. The farther-tail lower bound still forces $n/L^2\to\infty$. The necessity of the logarithmic factor and the joint survival bound remain open.
+At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, let $L=\log(1/\epsilon)$ and $q=n/[L^2(\log L)^2]$. If $q\to\infty$, choose $Y=L^2\min(L,\sqrt q)$. Since $Y\le L^3$, the band count is $O(\log L)$. The required site count divided by $n$ is $O(q^{-1/2})+1/n$, and the distortion divided by $L^{-2}$ tends to zero since $\min(L,\sqrt q)\to\infty$. To test necessity, the lower bound must account for the distortion across logarithmic bands that share one site budget.
+
+#### The matching lower bound at $s=3$
+
+::: {.theorem #thm-ou-rh-strict-tail-critical-sites-lower title="Necessity of the logarithmic factor" lean="D5/S3/Weil/ZetaTail/TailCriticalSitesLower.referenceLaw_tail_critical_sites_lower"}
+Fix $\kappa,K>0$. There is a constant $c_{\kappa,K}>0$ such that, with $L=\log(1/\epsilon)$ and $H=\epsilon^{-\kappa}$, every measurable map $Q$ taking values in a set of at most $K L^2(\log L)^2$ real sites strictly above $H$ satisfies the following bound for all sufficiently small $\epsilon$.
+
+$$
+\int_{u>H}|F_3(u)-F_3(Q(u))|\,dP_0(u)\ge c_{\kappa,K}L^{-2}.
+$$
+
+This includes the case where every site must be an original ordinate.
+:::
+
+::: proof
+Write $M_3(E)=\int_E F_3(u)\,dP_0(u)$. The cumulative zero count with its $O((\log u)^2)$ remainder bounds the count on $(u,v]$ by a constant times $(v-u)\log u+(\log u)^2$ for sufficiently large $u$ and $u\le v\le2u$. Each unit of that count contributes at most a constant times $1/[u(\log u)^3]$ to $M_3$. In a log-height band $(b,2b]$, a window of radius $r\le1/4$ around a site's log height therefore has weighted mass $O(r/b^2+e^{-b/2}/b)$. The core $(5b/4,7b/4]$ in log height has weighted mass at least a constant times $1/b$, by subtracting the two strict tail moments at its endpoints.
+
+For the $m$ sites inside a band, remove their windows with $r=\min(1/4,\eta b/(m+1))$, where $\eta>0$ is sufficiently small. The widths remove at most a quarter of the lower bound on core mass. The count remainder removes at most another quarter for large $L$, since $b\ge \kappa L$ and the total site budget is polynomial in $L$. Points in the remaining core are separated by at least $r$ in log height from every site. Sites outside the band are separated by the core's margin. For log heights above 6, the derivative of $\log F_3(e^w)$ is at least $1/2$, which gives pointwise error at least $rF_3(u)/4$ on the remaining core. The band's contribution is thus bounded below by a constant times $1/(b+m+1)$.
+
+Take $J=\lfloor\log_2 L\rfloor$ bands with starts $b_j=\kappa L\,2^j$ for $0\le j<J$. Their starting heights sum to at most $\kappa L^2$, and the site counts $m_j$ sum to at most the total budget $n$. The sum of $1/(b_j+m_j+1)$ is at least $J^2/(\kappa L^2+n+J)$ by Cauchy–Schwarz. Under the stated budget this is bounded below by a positive multiple of $L^{-2}$. The Lean kernel checks the full proof.
+:::
+
+The upper bound and this lower bound give a necessary and sufficient budget condition $n/[L^2(\log L)^2]\to\infty$ for absolute distortion $o(L^{-2})$ at $s=3$. For necessity, failure of divergence gives a subsequence with bounded budget ratio and hence normalized distortion bounded away from zero. The joint survival error and constrained signed-profile optimum still require separate estimates.
 
 ### Coordinate curvature from one timestamp per run
 

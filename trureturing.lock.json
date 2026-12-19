@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "008ebe54a9cda67593416a22d292d462bdeededb",
-  "pinned_at": "2026-12-19T17:29:44Z",
+  "commit": "3e744b758e9ff9921517a5140cb8bf437178948d",
+  "pinned_at": "2026-12-19T18:29:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52401,6 +52401,19 @@
       "statement_id": "sha256:c9780fb7d5675b1050d2dc614701091602e8c9b6539680285b9bbd924addf739",
       "line": 154,
       "signature": "theorem referenceLaw_tail_critical_sites_upper : ∃ C : ℝ, 0 < C ∧ ∀ (S : Set ℝ), (∀ᵐ x ∂referenceLaw, x ∈ S) → ∀ᶠ H : ℝ in atTop, ∀ Y : ℝ, Real.log H ≤ Y → let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailCriticalSitesLower.referenceLaw_tail_critical_sites_lower": {
+      "module": "D5/S3/Weil/ZetaTail/TailCriticalSitesLower",
+      "name": "D5.S3.Weil.ZetaTail.TailCriticalSitesLower.referenceLaw_tail_critical_sites_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:70c5a3926a0cdcd545d0e4991bcf9780583a3f674e8e6a4fb39be55ab56d0db2",
+      "line": 827,
+      "signature": "theorem referenceLaw_tail_critical_sites_lower (κ K : ℝ) (hκ : 0 < κ) (hK : 0 < K) : ∃ C : ℝ, 0 < C ∧ ∀ᶠ L : ℝ in atTop, ∀ (sites : Finset ℝ) (Q : ℝ → ℝ), Measurable Q → (sites.card : ℝ) ≤ K*L^2*(Real.log L)^2 → (∀ v ∈ sites, v ∈ Ioi (Real.exp (κ*L))) → (∀ x, Q x ∈ sites) → C/L^2 ≤ ∫ x in Ioi (Real.exp (κ*L)), |x/Real.log x^(3:ℝ) - Q x/Real.log (Q x)^(3:ℝ)| ∂referenceLaw",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

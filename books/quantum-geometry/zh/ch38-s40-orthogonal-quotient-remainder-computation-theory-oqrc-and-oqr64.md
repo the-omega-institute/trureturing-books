@@ -43,6 +43,10 @@
    - **二阶双端转移核 (`Brick2`) $\mathcal{B}_2 := \mathcal{T}_3(\mathbb{B} \times \mathbb{B}) \xrightarrow{\sim} \mathcal{B}_1^{\mathrm{out}} \times \mathcal{B}_1^{\mathrm{in}}$**（$\mathbb{F}_2$-维数 $6$，$64$ 态）：对角集 $\Delta := \{(u, u) \mid u \in \mathcal{B}_1\} \cong \mathcal{B}_1$ 有 $8$ 个元素，补集有 $56$ 个元素。按行索引 $8m+\ell$ 将 $(101_2,010_2)$ 映至 $42$，将 $(010_2,101_2)$ 映至 $21$。在顶点 $(m,111_2)$ 上，用 $\ell \oplus 1$ 翻转最低位轴得到 $(m,110_2)$。若对展平索引加 $1$，当 $0 \le m < 7$ 时得到 $(m+1,000_2)$，进位传入宏观坐标。
    - **三阶粗粒化超算符包络 (`Brick3`) $\mathcal{B}_3 := \mathcal{T}_3(\mathcal{B}_1 \times \mathbb{B}) \xrightarrow{\sim} \mathcal{T}_3(\mathcal{B}_1) \times \mathcal{B}_1$**（$\mathbb{F}_2$-维数 $12$，$4096$ 态）：右连线投影 $\pi_{\mathrm{macro}} : \mathcal{B}_3 \twoheadrightarrow \mathcal{B}_1$ 为精确 $\mathbb{F}_2$-线性满射，其秩 $\operatorname{rank}_{\mathbb{F}_2}(\pi_{\mathrm{macro}}) = \mathbf{3}$、零度 $\dim_{\mathbb{F}_2}\ker(\pi_{\mathrm{macro}}) = \mathbf{9}$（`3 + 9 = 12`），将全部 $4096$ 微态均匀折叠为 $8$ 条大小恒为 $2^9 = \mathbf{512}$ 的等势纤维（$4096 = 8 \times 512$，在单项基半字节解码下与[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)及[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)逐位一致）！
 
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="tensor-fibers" height="500"}
+交互式 $\mathcal{K}_{2,3}$ 正交张量与 $\pi_{\mathrm{macro}}$ 纤维舞台（`OMEGA//OQRC-64`）：拖动三维模型旋转，拖动圆环手柄或按方向键逐步检视 $8$ 条均匀 $512$ 态纤维（$\operatorname{rank}_{\mathbb{F}_2} = 3$、$\operatorname{nullity} = 9$、$8 \times 512 = 4096$）（`NUM` / `MODEL`；打开[完整实验室](#oqrc-64-full-lab)可切换全部实验与透镜）。
+:::
+
 ---
 
 ## 38.40.2 十四项通用冻结锚点与商余操作语义（$\mathcal{M}_{\mathrm{QR}}$） {#sec-ch38-40-2}
@@ -82,6 +86,16 @@
 3. **规范 `PrimeZeck64` 存储律（`[2, 2, 0, 1]` 精确占 `13 bits`，`手工推导` / `NUM`）**：
    沿用[§38.39.3](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md#sec-ch38-39-3)确立的 LSB-first `11` 自定界规范极简前缀斐波那契普适编码（素数序 `[2, 3, 5, 7, ...]`，每轴附 `1` 比特封口位，省略尾部零指数），`encodePZ64` 将状态 $s = [e_1, \dots, e_k]$ 经平移 $m_i = e_i + 1$ 编码的总位宽为 $L(s) = \sum_{i=1}^k (\lvert\operatorname{Zeck}(e_i+1)\rvert + 1)$。当且仅当 $L(s) \le 64$，编码能存入单字。`decodePZ64` 逐字段读至首个 `11`，去掉封口位，再将所得斐波那契数值减 $1$。对 $\mathrm{reg}_0 = [2, 2, 0, 1]$，平移向量 $[3, 3, 1, 2]$ 逐轴编为 `0011`（`4 bits`，$3 = F_4$）$+$ `0011`（`4 bits`）$+$ `11`（`2 bits`，$1 = F_2$）$+$ `011`（`3 bits`，$2 = F_3$）$= \mathtt{0011001111011}$——精确占用 **`13 bits`**（`9` 载荷 $+$ `4` 封口位，在 `64` 位上限以内）并逐位无损解码还原为 `[2, 2, 0, 1]`！
 
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="qr-spacetime" height="500"}
+交互式 $\mathcal{M}_{\mathrm{QR}}$ 规则次序舞台（`OMEGA//OQRC-64`）：在舞台右上角切换“互素”（`5/2` 与 `7/3` 对易同落 `[1, 1, 1, 2]`）、“共享 5”（`5/2` 与 `3/5` 分叉 `[1, 3, 0, 1] != [1, 2, 1, 1]`）与“加法”（`9` 步免进位 `[4, 5, 0] -> [0, 0, 9]`）模式，并拖动圆环手柄逐步步进（`NUM` / `MODEL`）。
+:::
+
+将同一基准状态 $\mathrm{reg}_0 = [2, 2, 0, 1]$ 装入规范 `11` 自定界 `PrimeZeck64` 位布局，即可直观审视 $\mathcal{M}_{\mathrm{QR}}$ 状态如何在单枚 $64$ 位字内无损往返：
+
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="prime-zeck64" height="500"}
+交互式规范 `PrimeZeck64` `13` 位编码舞台（`OMEGA//OQRC-64`）：拖动圆环手柄逐步追踪平移指数 `[3, 3, 1, 2]` 编成 `0011001111011`（`9` 载荷 $+$ `4` 封口位）并逐字段无损解码还原 `[2, 2, 0, 1]` 的全过程（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.40.3 有切扩域证明语义（$\mathsf{Posit}[X]$）与商余同态复杂性分离 {#sec-ch38-40-3}
@@ -97,6 +111,10 @@
    - **行列式同态对比积和式破缺**：在整数环 $\mathbb{Z}$ 上，行列式满足乘法同态 $\det(AB) = \det(A)\det(B)$（[`mat2_det_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul)），且初等行求余消元 $R_2 \leftarrow R_2 - 3R_1$ 将 $A = \bigl(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\bigr)$ 化为上三角阵 $U = \bigl(\begin{smallmatrix}1&2\\0&-2\end{smallmatrix}\bigr)$ 时严格保持 $\det(A) = \mathbf{-2} = \det(U)$——支撑多项式时间高斯／巴雷斯三角化；抹除交错负号后行求余不变性当场坍塌（$\operatorname{perm}(A) = \mathbf{10} \neq \mathbf{-2} = \operatorname{perm}(U)$，整数 $\{0,1\}$ 矩阵积和式精确求值为 `#P`-完全见 Valiant 1979，`文献结果`；如[§38.29.1](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md#sec-ch38-29-1)明示，此结构诊断并不主张充当 $\mathrm{P}$ 与 $\mathrm{NP}$ 的充要刻画）；
    - **`Klein64` 上 `32` 子句植入 `3-CNF` 护城河（`42` 对比 `21`）**：沿用[§38.29.1](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md#sec-ch38-29-1)显式构造的 `32` 子句植入公式 $\Phi_{32}(w)$（以 $y_i(w) = ((w \oplus 21) \gg i)\mathbin{\&}1$ 定义），全 `64` 态穷举核实 **`w = 42`** 是唯一满足全部 `32/32` 子句的全局真解，而对径 **`w = 21`** 构成 `30/32` 伪局部极大值，其全部 `6` 个海明距离 $1$ 邻居 $\{20, 23, 17, 29, 5, 53\}$ 一律跌至 **`29/32`**，将单比特局部爬山彻底困死！
 
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="posit-x" height="500"}
+交互式 $\mathsf{Posit}[X]$ 保守扩域与复杂性分离舞台（`OMEGA//OQRC-64`）：在舞台右上角切换“奇偶”（`64/64` 见证等价与 `2048 -> 42` CNF 压缩）、`det / perm`（行求余下 `-2 = -2` 对比 `10 != -2`）与“陷阱”（`w = 42` 处 `32/32` 对比 `w = 21` 陷于 `30/32`）模式（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.40.4 `OQR-64` 类型化寄存器架构、五元模型 $\mathfrak{C}_{\mathrm{OQRC}}$、零浮点账本、开放前沿与四层认识论封账 {#sec-ch38-40-4}
@@ -111,6 +129,10 @@
 | **`SUPEROP_12x5`** | $5 \times 12\text{-bit}$ $\mathcal{B}_3$ 环 $+$ $4\text{-bit}$ 克莱因帧头（`60 + 4 = 64`） | 静态无损 `pack64`/`unpack64`；环移位配 $\pi_{\mathrm{macro}}$（`12 → 3 + 9`）异或折入帧头 | 五代滑窗，对移出环做 `512 : 1` 投影 |
 
 依托该类型化寄存器层，$\mathbf{OQRC}$ 天然确立了一种**携带证明的有限视界验证模型**（`MODEL`）：非受信任外部求解器或启发式搜索器离线寻获辅助见证 $X$，而极小零公理确定性微内核直接在 `OQR-64` 寄存器字内逐位核验 $\mathcal{D}_X(w, X) = 0$ 与目标结论，并在验证通过后保守消隐 $X$。
+
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="oqr64-register" height="500"}
+交互式四视图 `OQR-64` 类型化寄存器舞台（`OMEGA//OQRC-64`）：在舞台右上角切换“张量”（`TENSOR_2C2C`）、“双局域”（`BILOCAL_Q64`）、`Zeck`（`PRIME_ZECK64`）与“超算符”（`SUPEROP_12x5`）视图，直观对照同一枚商用 `u64` 字的零拷贝位分组（`NUM` / `MODEL`）。
+:::
 
 ::: {.definition #def-ch38-oqrc-formal-computation-and-oqr64-model title="正交商余计算理论（OQRC）与 OQR-64 类型化寄存器架构五元模型（MODEL）"}
 **正交商余计算理论（$\mathbf{OQRC}$）** 封装为正式五元组 $\mathfrak{C}_{\mathrm{OQRC}} := \bigl(\mathcal{K}_{2,3},\; \mathcal{M}_{\mathrm{QR}},\; \mathsf{Posit}[X],\; \mathfrak{R}_{\mathrm{OQR\text{-}64}},\; \mathcal{V}_{\mathrm{TCB}}\bigr)$（将裸正交类型、素数幺半群跃迁、保守扩域证明、四视图 `OQR-64` 寄存器架构与有限视界携带证明核验统一为正式计算体系标为 **`MODEL`**；全部有限维数、秩—零度、对易轨迹、`13` 位 `PrimeZeck64` 编码、`64/64` 偶校验等价、行列式／积和式求值及 `32` 子句 `3-CNF` 计数标为 **`手工推导` / `NUM`** 并锚定于 [@thm-ch38-oqrc-omega-axiom-free-anchors]–[@thm-ch38-oqrc-quotient-machine-complexity-anchors]）：
@@ -157,5 +179,11 @@ $\mathbf{OQRC}$ 诚实标明三项开放计算机科学与系统工程前沿（`
 ---
 
 **抽离一切物理隐喻之后，正交商余计算理论（$\mathbf{OQRC}$）在四根正式支柱上巍然自立：以无进位 $(\mathbf{2}, (\cdot)^3)$ 张量代数 $\mathcal{K}_{2,3}$ 闭合秩 $3$／零度 $9$（$512$ 纤维）粗粒化；以素数幺半群商余语义 $\mathcal{M}_{\mathrm{QR}}$ 切分互素空间并发与共享素数因果序，并在 `PrimeZeck64` 中以 `13 bits` 无损编码 `[2,2,0,1]`；以保守扩域 $\mathsf{Posit}[X]$ 将指数偶校验 CNF（`2048 → 42`）压缩至线性并配以同态／护城河复杂性诊断；以四视图 `OQR-64` 类型化寄存器架构支撑有限视界携带证明验证。**
+
+<a id="oqrc-64-full-lab"></a>
+
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" height="620"}
+§38.40 / A192 完整交互式 `OMEGA//OQRC-64` 实验室：自由切换五组实验（`tensor-fibers`、`qr-spacetime`、`prime-zeck64`、`posit-x`、`oqr64-register`）与 `NUM` / `MODEL` 透镜，通过圆环手柄或底部播放栏逐步步进，并同步查验实时读数与全部 `22` 项关联 Lean 锚点（`NUM` / `MODEL`）。
+:::
 
 随着 $\mathbf{OQRC}$ 与 `OQR-64` 确立起正式理论计算机科学基石，我们即将在 **[§38.41 正交商余计算理论（OQRC）与 `OQR-64` 在商用 64 位芯片上的工程落地](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)** 中将其直接推进至五大软件与系统工程场景、混合双轨分工及三大实证原型，随后迈入**[第三十九章](ch39-axiom-omega-grand-unification.md)**。
