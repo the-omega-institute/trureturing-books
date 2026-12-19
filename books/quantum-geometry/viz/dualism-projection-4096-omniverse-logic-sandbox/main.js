@@ -202,6 +202,7 @@ if (typeof window !== 'undefined') {
   }
   const tick = (i) => -1.04 + (i + 0.5) * 2.08 / 64;
   const untick = (x) => clamp(Math.floor((x + 1.04) * 64 / 2.08), 0, 63);
+  const chordPickPrefix = 'time-chord:';
   const sectorColor = (k) => [P.cyan, P.magenta, P.violet][k];
   const selected = (point, r = 0.045) => sc.bead(point, { color: P.amber, r, key: 'selected' });
   const classes = exact.partition.classical;
@@ -247,7 +248,7 @@ if (typeof window !== 'undefined') {
         const u = i / 24;
         return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + .68 * Math.sin(Math.PI * u)];
       });
-      sc.tube('time-chord', path, { r: .023, color: P.magenta, pick: false });
+      sc.tube('time-chord', path, { r: .023, color: P.magenta, id: chordPickPrefix + row.hPair });
       sc.line([a, cell, b], { color: P.amber, dash: [4, 3] });
     }
     selected(b);
@@ -367,7 +368,10 @@ if (typeof window !== 'undefined') {
     const hit = sc.hit(event);
     if (!hit) return false;
     const [x, y, z] = hit.point;
-    if (isScene('spacetime-bijection') && hit.id === 'pair-grid' && z > -.38) {
+    if (isScene('spacetime-bijection') && hit.id.startsWith(chordPickPrefix)) {
+      const { wOut, wIn } = math.inspect(Number(hit.id.slice(chordPickPrefix.length)));
+      choosePair(wOut, wIn);
+    } else if (isScene('spacetime-bijection') && hit.id === 'pair-grid' && z > -.38) {
       choosePair(untick(y), untick(x));
     } else if (isScene('formal-audit') && hit.id.startsWith('sector-') && z > -.26) {
       seek(math.packPair(endpoints[untick(y)], endpoints[untick(x)]) / 4095);
@@ -415,7 +419,7 @@ if (typeof window !== 'undefined') {
     readouts(title, row.wIn + ' → ' + row.wOut,
       'ΨST = (' + row.space + ', ' + row.time + ') · ' + encoding,
       L('对角线与其余跃迁', 'Diagonal and off-diagonal'), fixed + ' + ' + dynamic + ' = 4096 · ' + dynamic + ' = 96 × 42',
-      stagePickHelp(), [['cy', fixed + L(' 个固定点', ' fixed points')], ['vi', dynamic + L(' 个时间弦', ' time chords')],
+      stagePickHelp(), [['cy', fixed + L(' 个固定点', ' fixed points')], ['mg', dynamic + L(' 个时间弦', ' time chords')],
         ['am', L('所选跃迁', 'Selection')]]);
   }
 
@@ -528,7 +532,8 @@ if (typeof window !== 'undefined') {
     handle.style.left = clamp(x, 17, sc.W - 17) + 'px';
     const top = stage.querySelector('.hud-tl').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 16;
     handle.style.top = clamp(y + offset, top, Math.max(top, sc.H - 38)) + 'px';
-    handle.setAttribute('aria-label', L('拖动或按方向键调整', 'Drag or use arrow keys to adjust') + ' · ' + railLabel());
+    handle.setAttribute('aria-label', railLabel() + ' · ' + L('拖动或按方向键调整，按空格播放或暂停',
+      'Drag or use arrow keys to adjust. Press Space to play or pause.'));
     handle.setAttribute('aria-valuetext', railCaption(clock.t));
   }
 
@@ -609,6 +614,9 @@ if (typeof window !== 'undefined') {
     seek(grab.t + (event.clientX - grab.x) / Math.max(110, sc.W * .50));
   });
   handle.addEventListener('lostpointercapture', () => { grab = null; });
+  handle.addEventListener('click', (event) => {
+    if (event.detail === 0) clock.toggle();
+  });
   handle.addEventListener('keydown', (event) => {
     const delta = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
     if (delta == null) return;

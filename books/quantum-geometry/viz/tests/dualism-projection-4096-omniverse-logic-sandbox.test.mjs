@@ -156,9 +156,57 @@ async function pauseAndDrag(label) {
   const dragged = await state();
   check(label + ' stage handle drags the paused projection from 0.25 to 0.50',
     !dragged.playing && Math.abs(dragged.progress - 0.5) < 0.005, String(dragged.progress));
-  await handle.press('ArrowLeft');
+  await spacePlayback(label + ' after dragging the projection handle');
+  equal(label + ' playback shortcuts keep focus on the projection handle',
+    await handle.evaluate((el) => el === document.activeElement), true);
+  const paused = await state();
+  await page.keyboard.press('ArrowLeft');
   check(label + ' stage handle keyboard adjusts by 0.05',
-    Math.abs((await state()).progress - (dragged.progress - 0.05)) < 1e-9);
+    Math.abs((await state()).progress - (paused.progress - 0.05)) < 1e-9);
+}
+
+async function spacetimePointerChecks(label) {
+  const project = (wIn, wOut, z) => page.locator('#cv').evaluate((canvas, [input, output, level]) => {
+    const cellCenter = (word) => ((word + 0.5) / 64 - 0.5) * 2.08;
+    const [x, y] = TRV.solids[0].p([cellCenter(input), cellCenter(output), level]);
+    const { left, top } = canvas.getBoundingClientRect();
+    return [left + x, top + y];
+  }, [wIn, wOut, z]);
+  const transition = async () => fields((await state()).transition, ['wIn', 'wOut', 'space', 'time', 'hPair']);
+  const chord = [7, 42, 42, 45, 0xA87];
+  // The apex of the cited 7 → 42 chord projects over a different matrix cell.
+  const midpoint = (7 + 42) / 2;
+  const [x, y] = await project(midpoint, midpoint, -.37 + .022 + .68);
+  await page.mouse.click(x, y);
+  await settle(page);
+  equal(label + ' clicking the visible chord selects its displayed endpoints', await transition(), chord);
+  equal(label + ' clicked chord keeps its endpoint and ΨST readouts',
+    [await text('hudValue'), await text('hudDetail')], ['7 → 42', 'ΨST = (42, 45) · 0xA87']);
+
+  const swatch = page.locator('#legend span').filter({ hasText: /4032 (?:个时间弦|time chords)/u }).locator('.sw');
+  const [legendColor, magenta] = await swatch.evaluate((el) => {
+    const sample = document.createElement('span');
+    sample.style.color = TRV.palette.magenta;
+    return [getComputedStyle(el).backgroundColor, sample.style.color];
+  });
+  equal(label + ' time-chord legend uses magenta', legendColor, magenta);
+
+  const yaw = () => page.evaluate(() => TRV.solids[0].cam.yaw);
+  const beforeDrag = await yaw();
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 32, y - 10, { steps: 4 });
+  await page.mouse.up();
+  await settle(page);
+  check(label + ' dragging from the chord still orbits the stage', Math.abs((await yaw()) - beforeDrag) > 0.1);
+  equal(label + ' orbit drag keeps the selected chord', await transition(), chord);
+
+  const [matrixX, matrixY] = await project(47, 12, -.37);
+  await page.mouse.click(matrixX, matrixY);
+  await settle(page);
+  equal(label + ' clicking an uncovered matrix cell selects its transition',
+    await transition(), [47, 12, 12, 35, 0x32F]);
+  equal(label + ' picked matrix cell updates the endpoint readout', await text('hudValue'), '47 → 12');
 }
 
 async function labChecks(lang) {
@@ -185,6 +233,7 @@ async function labChecks(lang) {
     if (card.id === 'spacetime-bijection') {
       const controls = page.locator('#spacetimeControls');
       check(label + ' spacetime controls visible', await controls.isVisible());
+      await spacetimePointerChecks(label + ' spacetime');
       await page.locator('#spineBtn').click();
       await settle(page);
       await readouts(label + ' fixed hub', '42 → 42', /ΨST = \(42, 0\) · 0xAAA = 2730 = 42 × 65/u, /64 \+ 4032 = 4096/u);
@@ -269,6 +318,7 @@ async function embedChecks(lang, card) {
   check(label + ' displays a caption', await page.locator('.tour-note').isVisible());
   const pixels = await solidPixels(page);
   check(label + ' renders a lit solid', pixels && pixels.share > 0.01 && pixels.spread >= 0.04, JSON.stringify(pixels));
+  if (card.id === 'spacetime-bijection') await spacetimePointerChecks(label);
   for (const width of [320, 820]) {
     await page.setViewportSize({ width, height: 500 });
     await settle(page);
