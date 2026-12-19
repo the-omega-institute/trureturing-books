@@ -148,13 +148,7 @@ $$
 
 原生定理 `GlobalTheory.EX.G4.w_of` 把逐族第一定理估计、$\mathrm{La}>0$ 和窗口对数界合起来，为该族给出一个门槛 $x_0$。在每个 $x\ge x_0$ 的尺度上，该族的每个指标都有一个权重向量。于是，`BookRangeOneWeights.closed_weights_of_range_one` 只需范围一的统一估计就能推出 `DC.WClosed`。具体地，存在 $T_0>0$ 以及函数 $T_2,C$，使每个 $C_0\ge T_0$ 都满足 $T_2(C_0)>0$、$C(C_0)>0$，且对所有 $CH\ge T_2(C_0)$ 和每个 `D : D7`，都有 `flipOneThree.Conclusion2 D C₀ CH (C C₀)`。Lean 4.33.1 参考证明中的 `GlobalTheory.EX.RangeOne.rangeOne_abs` 给出这项估计。原生入口 `BookRangeOneWeights.rh_of_unit_range_one` 以它为前提，还用到宿主存在性、算术对象、闭合的规模界、在所有充分晚的尺度上提供的递归记录，以及九项联结估计。[从范围一估计构造权重的内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7068577494)
 
-原库和本书的整数块路线共用原始伽罗瓦行。原库先证明 `EveryCharacter`，即所有正整数模的狄利克雷特征标在 $\operatorname{Re}(s)>1/2$ 的 $L$ 函数非消失性（主特征标除去 $s=1$），再由 `rh_of_every` 得到 RH。本书从该算术行取出模一族，再由 `BookIntegerHostBlocks.of_reference` 得到整数块。其算术模块只向这一论证提供 `TopG`。在参考库的 Lean 4.33.1 环境中，`leanchecker` 已分别重放算术模块、最终结论模块与独立审计模块。审计文件 `IntegerBlockAudit.lean` 确认声明 `BookReference.riemannHypothesis_via_integer_blocks` 的类型为 Mathlib 的 `RiemannHypothesis`，并打印出以下证明项。[原库从全体特征标推出 RH 的声明](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Supplements/Kernels/MainTheorems.lean#L7-L9)
-
-```lean
-BookIntegerHostBlocks.rh_of_blocks
-  (BookReference.integer_blocks_of_row
-    UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter)
-```
+原库和本书的整数块路线共用原始伽罗瓦行。原库先证明 `EveryCharacter`，即所有正整数模的狄利克雷特征标在 $\operatorname{Re}(s)>1/2$ 的 $L$ 函数非消失性（主特征标除去 $s=1$），再由 `rh_of_every` 得到 RH。本书从该算术行取出模一族，再由 `BookIntegerHostBlocks.of_reference` 得到整数块。其算术模块只向这一论证提供 `TopG`。在参考库的 Lean 4.33.1 环境中，`leanchecker` 已分别重放算术模块、最终结论模块与独立审计模块。审计文件 `IntegerBlockAudit.lean` 确认声明 `BookReference.riemannHypothesis_via_integer_blocks` 的类型为 Mathlib 的 `RiemannHypothesis`，其闭合证明项由 `UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter` 经 `BookReference.integer_blocks_of_row` 送入 `BookIntegerHostBlocks.rh_of_blocks` 复合而成。[原库从全体特征标推出 RH 的声明](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Supplements/Kernels/MainTheorems.lean#L7-L9)
 
 在 Lean 4.33.1 中，本书引用已由多方重放的参考算术，模一整数块路线由此给出无附加假设的 RH 证明。上文所列的算术输入属于 Lean 4.35.0 原生移植的条件定理。该闭合声明的公理仅为 `propext`、`Classical.choice` 和 `Quot.sound`，入口未导入原库的 `Main` 与 `MainConclusion`。本节四次幂窗口判据的冻结声明来自书库所引的 Lean 4.35 环境。[参考证明的公开重放](https://github.com/the-omega-institute/riemann-hypothesis/blob/1ef6c4e2e944fb2784ecf3168a84810bf50ca6db/README.md#public-kernel-replay-results) · [完整整数块证明与内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7063096204)
 
@@ -175,12 +169,7 @@ $$
 \le 135M(k^3,k^4)+C\ln k\le (k^{12})^\eta
 $$
 
-其中 $C\ge0$ 与 $k$ 无关，第二个不等式对所选的充分晚的块成立。取 $Y=k^{12}$，则 $Y^{4/3}=k^{16}$，故 [@thm-ch31-prime-window-rh] 的素数窗口判据给出 RH。外部声明 `BookPrimeMass433.riemannHypothesis_via_weighted_samples` 的类型就是 Mathlib 的 `RiemannHypothesis`，其闭合证明项为
-
-```lean
-BookPrimeMass433.rh_of_weighted_samples
-  BookArithmeticWeightedBlocks.subpower_from_reference_arithmetic
-```
+其中 $C\ge0$ 与 $k$ 无关，第二个不等式对所选的充分晚的块成立。取 $Y=k^{12}$，则 $Y^{4/3}=k^{16}$，故 [@thm-ch31-prime-window-rh] 的素数窗口判据给出 RH。外部声明 `BookPrimeMass433.riemannHypothesis_via_weighted_samples` 的类型就是 Mathlib 的 `RiemannHypothesis`，其闭合证明项由 `BookPrimeMass433.rh_of_weighted_samples` 直接作用在 `BookArithmeticWeightedBlocks.subpower_from_reference_arithmetic` 上给出。
 
 这一证明从参考伽罗瓦行取得加权和上界。仅用本书的素数估计独立推出该上界，仍是开放的算术问题。[加权和、素数窗口与闭合证明项的内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7068410601)
 

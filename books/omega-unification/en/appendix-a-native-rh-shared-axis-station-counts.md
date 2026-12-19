@@ -450,3 +450,25 @@ $$
 \frac{2225977038361}{2298646350000}<1.
 $$
 The finite Gram construction realizes the resulting mass-zero functional, up to a common positive scale, by the difference of two probability laws on arbitrarily small acute caps. Restriction to the cap preserves all linear relations among these tests by analytic continuation, and the Gram matrix of a basis on the cap is positive definite. The target ratio thus holds for actual acute station laws. The exact witness certificate has SHA-256 4ef9fd6e31a7927ddf6c3088144f6af3b723cbbdba61f762bdb8779ec562345a.
+
+## The minimum of six stations at degree twenty-four {#ou-rh-axis-degree-twenty-four}
+
+Six stations attain the unrestricted gain $468468/10925$ with the complete raw moments of degree at most twenty-four. Each target row uses three stations with multiplicities $(4,4,4)$. [The unrestricted block bound](appendix-a-native-rh-shared-axis-recovery.md#ou-rh-axis-entrywise-balanced) · [Repeated-station contractions](#ou-rh-axis-symmetric-station-certificates)
+
+At saturation the two rows have twelve slots apiece. Every balanced raw assignment has a prescribed alternating sign. Sharing a station across the rows would identify the raw tests obtained by swapping its two occurrences between different observed axes, although their prescribed signs are opposite. Marking six occurrences of a station within either target row and taking the normalized contraction forces a degree-eighteen raw value of magnitude
+$$
+\frac{(13!!)^2}{5!!\,19!!}=\frac{3003}{1615}>1.
+$$
+Thus a station occurs at most five times, and each target row requires at least three distinct stations.
+
+For the upper construction, let $U$ be the balanced biform polarized at multidegree $(4,4,4,4,4,4)$ plus an exact linear combination of products of three-by-three Gram minors and complementary monomials. Average the products under the station permutations within each target row. The corrections vanish on any common plane, so the highest block has raw bound one and orthogonal target value $468468/10925$.
+
+Let $V$ denote the tensor of the common-direction reference with multiplier $-2384923/20000$. Use the product of the even station harmonic spaces of degrees zero, two and four. This space is represented by homogeneous quartics at every station. Their restrictions to the product of spheres are injective, and the finite Gram pairing realizes $U-V$ there by a signed density. Add back the reference to realize $U$. The total mass equals the completely contracted top tensor, which the certificate enforces as exactly zero. Hence the reference and density together obey the mass condition.
+
+The full replay enumerates the even station powers of total degree at most twenty-four, splits them between the two independent raw axes, and identifies assignments under station permutations in each row. Odd axis row totals vanish by reflection. Each lower test of the density is computed by projecting stationwise onto degrees zero, two and four, with reproducing kernel $(315z^4-210z^2+15)/8$. The resulting tests use normalized traces and row assignments. The $k$th moment of the dot product of the independent raw axes is zero for odd $k$ and $1/(k+1)$ for even $k$. The reference contributes its multiplier divided by $(p+1)(q+1)$ for row degrees $p,q$.
+
+The exact witness uses 1,655 minor coefficients with common denominator 8,437,500,000. The replay uses 1,719 Gram monomial orbits and 58,467 projected features. Exchanging the observation axes interchanges their slots at every station and preserves the angular power and the reference value. Canonicalizing within each row gives an involution on the 581,918 collateral representatives. Of these, 2,134 are fixed, so it suffices to evaluate 292,026 orbits. The replay checks equality of the exchanged feature values over the rationals and counts each orbit with its original multiplicity. The greatest absolute value of the collateral readings is
+$$
+\frac{765222361245791498201}{773724361410000000000}<1.
+$$
+To realize actual acute station laws, restrict the resulting finite moment functional to the polynomial space on a product of small acute caps. This restriction preserves the linear relations by real analyticity on the connected product of spheres. The finite Gram matrix of a restricted basis is positive definite. Solving its Gram system gives a bounded signed density of mass zero on the caps. Adding and subtracting a sufficiently small equal multiple from the normalized cap measure gives two probability laws with the same ratio of differences. The exact witness certificate has SHA-256 aaa9b2cc9d47f0b415319b49c6c6e3cc7ecd282c5b795a95a45bf2e087c1f214.
