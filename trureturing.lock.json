@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6defecba35cff97ec202f4aab0be173fb9455c3d",
-  "pinned_at": "2026-12-19T08:06:40Z",
+  "commit": "e40653c3d2b7d7a6f198e2ecb7b56436527c5e11",
+  "pinned_at": "2026-12-19T09:29:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21037,6 +21037,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph.atomic_lp_certificate": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph",
+      "name": "CostTransport.AtomicSurvivalEpigraph.atomic_lp_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:9a01577bca9f80b6dd9b6cf10a9b53533f108fee99b405b38234e171f0d48d43",
+      "line": 457,
+      "signature": "theorem atomic_lp_certificate {ι : Type*} [Fintype ι] [DecidableEq ι] (knots : Finset ℝ) (zero_knot : (0 : ℝ) ∈ knots) (w : ι → ℝ) (m : ι → ℝ≥0) (distinct : Function.Injective w) (hm : ∀ i, m i ≠ 0) (positive : ∀ i, 0 < w i) (support_knots : ∀ i, w i ∈ knots) (R : ℝ → ℝ) (affineOnGap : ∀ a ∈ knots, ∀ b ∈ knots, a ≤ b → (∀ x ∈ knots, x ≤ a ∨ b ≤ x) → ∀ θ : ℝ, 0 ≤ θ → θ ≤ 1 → R ((1-θ)*a+θ*b) = (1-θ)*R a + θ*R b) (constantTail : ∀ b ∈ knots, (∀ x ∈ knots, x ≤ b) → ∀ t ≥ b, R t = R b) (Δ : ℝ≥0) (d pos neg : ℝ) (hf : (feasible (atomicMeasure w m) Δ d pos neg).Nonempty) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph.atomic_sup_epigraph": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph",
+      "name": "CostTransport.AtomicSurvivalEpigraph.atomic_sup_epigraph",
+      "kind": "theorem",
+      "statement_id": "sha256:9a01577bca9f80b6dd9b6cf10a9b53533f108fee99b405b38234e171f0d48d43",
+      "line": 244,
+      "signature": "theorem atomic_sup_epigraph {ι : Type*} [Fintype ι] (knots : Finset ℝ) (zero_knot : (0 : ℝ) ∈ knots) (w : ι → ℝ) (m : ι → ℝ≥0) (distinct : Function.Injective w) (hm : ∀ i, m i ≠ 0) (positive : ∀ i, 0 < w i) (support_knots : ∀ i, w i ∈ knots) (R : ℝ → ℝ) (affineOnGap : ∀ a ∈ knots, ∀ b ∈ knots, a ≤ b → (∀ x ∈ knots, x ≤ a ∨ b ≤ x) → ∀ θ : ℝ, 0 ≤ θ → θ ≤ 1 → R ((1-θ)*a+θ*b) = (1-θ)*R a + θ*R b) (constantTail : ∀ b ∈ knots, (∀ x ∈ knots, x ≤ b) → ∀ t ≥ b, R t = R b) (Δ : ℝ≥0) (d pos neg e : ℝ) : (∃ h ∈ feasible (atomicMeasure w m) Δ d pos neg, sSup ((fun t => |R t + correction (atomicMeasure w m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference.exists_bounded_density_difference_iff": {
       "module": "D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference",
       "name": "CostTransport.exists_bounded_density_difference_iff",
@@ -21366,8 +21392,8 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization",
       "name": "CostTransport.GlobalSurvivalQuantization.exists_uniform_survival_transport",
       "kind": "theorem",
-      "statement_id": "sha256:c80983022969db6f18595d794989a71648f374f3e8e07d2905e2b00e58a7978f",
-      "line": 50,
+      "statement_id": "sha256:dbd00979f71b7b370a73a94f555a8c7989eb42a7f1b0713c56d4ca138940ce1e",
+      "line": 51,
       "signature": "theorem exists_uniform_survival_transport (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (π : Measure (ℝ × ℝ)) (hπ : IsCoupling π μ ν) {a : ℝ} (ha : 0 < a) (hμ : ∀ᵐ w ∂μ, a ≤ w) (hν : ∀ᵐ v ∂ν, a ≤ v) (h : ℝ → ℝ) (hm : AEMeasurable h μ) (Δ : ℝ≥0) (hcap : ∀ᵐ w ∂μ, |h w| ≤ Δ) : ∃ k : ℝ → ℝ, Measurable k ∧ (∀ᵐ v ∂ν, |k v| ≤ Δ) ∧ (∫ v, k v ∂ν) = (∫ w, h w ∂μ) ∧ (∫ v, max (k v) 0 ∂ν) ≤ (∫ w, max (h w) 0 ∂μ) ∧ (∫ v, max (-k v) 0 ∂ν) ≤ (∫ w, max (-h w) 0 ∂μ) ∧ ∀ t, 0 ≤ t → |correction μ h t - correction ν k t| ≤ (Δ : ℝ) * ∫ z, |z.1-z.2| / max z.1 z.2 ∂π",
       "axioms": [
         "Classical.choice",
@@ -21379,8 +21405,8 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/GlobalSurvivalQuantization",
       "name": "CostTransport.GlobalSurvivalQuantization.infimal_error_stability",
       "kind": "theorem",
-      "statement_id": "sha256:c80983022969db6f18595d794989a71648f374f3e8e07d2905e2b00e58a7978f",
-      "line": 144,
+      "statement_id": "sha256:dbd00979f71b7b370a73a94f555a8c7989eb42a7f1b0713c56d4ca138940ce1e",
+      "line": 145,
       "signature": "theorem infimal_error_stability (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (π : Measure (ℝ × ℝ)) (hπ : IsCoupling π μ ν) {a : ℝ} (ha : 0 < a) (hμ : ∀ᵐ w ∂μ, a ≤ w) (hν : ∀ᵐ v ∂ν, a ≤ v) (Δ : ℝ≥0) (d pos neg : ℝ) (hf : (feasible μ Δ d pos neg).Nonempty) (R : ℝ → ℝ) {M : ℝ} (hR : ∀ t, 0 ≤ t → |R t| ≤ M) : |sInf (errors μ Δ d pos neg R) - sInf (errors ν Δ d pos neg R)| ≤ (Δ : ℝ) * ∫ z, |z.1-z.2| / max z.1 z.2 ∂π",
       "axioms": [
         "Classical.choice",
