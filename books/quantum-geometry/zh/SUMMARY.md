@@ -281,6 +281,7 @@
   - [38.39 现代 64 位寄存器的免进位重赋义：FORTRAN 步幅 2³ × 2³ 位棋盘、{2, 3} 光滑空洞与康威六素数 FRACTRAN 及自定界素数—齐肯多夫编码（`PrimeZeck64`）](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)
   - [38.40 正交商余计算理论（OQRC）与 `OQR-64` 类型化寄存器架构：裸 `(2, ·³)` 张量代数、素数幺半群时空并发、`Posit[X]` 扩域压缩与携带证明的 64 位多视图](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)
   - [38.41 正交商余计算理论（OQRC）与 `OQR-64` 在商用 64 位芯片上的工程落地：五大系统场景、混合双轨分工与三大实证原型](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)
+  - [38.42 将图灵一维纸带升级为 `Chair44` 三维铺砌立体寻址带：原生 64 位鲁班拱心石嵌套、`ChairAddr64` 二十级望远镜双射与 `4096` 中仅 `8` 位的传统二进制核](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
