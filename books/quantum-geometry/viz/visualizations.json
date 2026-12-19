@@ -17266,6 +17266,138 @@
       "capture_lock": "links"
     },
     {
+      "id": "oksg-orthogonal-klein-spacetime-geometry-sandbox",
+      "code": "OMEGA//OKSG-COSMOS",
+      "title": "正交克莱因自相似时空几何",
+      "title_en": "Orthogonal Klein Self-Similar Spacetime Geometry",
+      "summary": "五张三维实验卡展示凯莱腰折、核心与球壳、克莱因喉、秩塌缩及宇宙扇区，并用精确读数对照 OKSG 与 OQRC。",
+      "summary_en": "Explore the Cayley waist, core and shell, Klein throat, rank collapse and cosmological sectors in five 3D experiments with exact readouts and OKSG–OQRC correspondences.",
+      "path": "oksg-orthogonal-klein-spacetime-geometry-sandbox/",
+      "thumbnail": "oksg-orthogonal-klein-spacetime-geometry-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 39,
+      "section": "39.15",
+      "presets": [
+        "sphereless-cayley-waist-and-3d-duality",
+        "core-field-and-shell-chair44-now42",
+        "throat-klein16-spinor-wall-breaking",
+        "rank-collapse-12to3plus9-and-sedenion42",
+        "sectors-1-14-49-primes-logics-oqrc-duality"
+      ],
+      "preset_titles": {
+        "sphereless-cayley-waist-and-3d-duality": {
+          "zh": "三维对偶与凯莱腰折",
+          "en": "3D duality and the Cayley fold"
+        },
+        "core-field-and-shell-chair44-now42": {
+          "zh": "截面、球壳与 Chair44",
+          "en": "Field, shell and Chair44"
+        },
+        "throat-klein16-spinor-wall-breaking": {
+          "zh": "克莱因喉与旋子",
+          "en": "Klein throat and spinors"
+        },
+        "rank-collapse-12to3plus9-and-sedenion42": {
+          "zh": "秩塌缩与十六元数",
+          "en": "Rank collapse and sedenions"
+        },
+        "sectors-1-14-49-primes-logics-oqrc-duality": {
+          "zh": "宇宙分区、素数与逻辑",
+          "en": "Sectors, primes and logics"
+        }
+      },
+      "tags": [
+        "时空几何",
+        "克莱因曲面",
+        "秩与零空间",
+        "精确计算"
+      ],
+      "tags_en": [
+        "Spacetime geometry",
+        "Klein surface",
+        "Rank and nullspace",
+        "Exact computation"
+      ],
+      "theory": [
+        {
+          "label": "§39.15",
+          "label_en": "§39.15",
+          "href": "../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html",
+          "href_en": "../en/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "chair44-stereoscopic-tape-u64-addressing-sandbox",
       "code": "OMEGA//CHAIR-TAPE64",
       "title": "Chair44 立体纸带与 u64 伸缩寻址",
