@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "00bff9f736415d5ac8b78853c288d760eaa37db0",
-  "pinned_at": "2026-12-19T11:49:32Z",
+  "commit": "1dedd71c81940e80cf46d513e2a743f21c5ae0ad",
+  "pinned_at": "2026-12-19T16:18:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21486,6 +21486,19 @@
       "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
       "line": 301,
       "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization.exists_geometric_graph": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization",
+      "name": "CostTransport.OrderedJointQuantization.exists_geometric_graph",
+      "kind": "theorem",
+      "statement_id": "sha256:9d82108938f412c1b0fa3d0c9b8ad4bb15b5998047ee67ef54e8df741167250b",
+      "line": 278,
+      "signature": "theorem exists_geometric_graph (μ : Measure ℝ) [IsFiniteMeasure μ] (S : Set ℝ) (hS : MeasurableSet S) (hμ : ∀ᵐ w ∂μ, w ∈ S) (hpos : ∀ w ∈ S, 0 < w) (F : ℝ → ℝ) (hF : Measurable F) (hFi : Integrable F μ) (a q b η : ℝ) (ha : 0 < a) (hq : 1 ≤ q) (n m : ℕ) (v : ℝ) (hv : v ∈ S) : let A",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -52349,6 +52362,45 @@
       "statement_id": "sha256:146c79190dbdd27fdc6d77d1395c1db69b2ab9e49d96d8469f52ea71bd8bd6b3",
       "line": 305,
       "signature": "theorem referenceLaw_strictMass_twoTerms : ∃ G₀ C : ℝ, 1 < G₀ ∧ 0 ≤ C ∧ ∀ G, G₀ ≤ G → |referenceLaw.real (Ioi G) - (Real.log (G / (2 * Real.pi)) + 1) / (Real.pi * firstLiMass * G)| ≤ C * (Real.log G ^ 2 / G ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper": {
+      "module": "D5/S3/Weil/ZetaTail/TailAdaptiveSites",
+      "name": "D5.S3.Weil.ZetaTail.TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:0a4d0e46ab3229eddd0e5abfbb0e5f2c89d625242e72c4bec62be9225da8d750",
+      "line": 590,
+      "signature": "theorem referenceLaw_tail_adaptive_sites_upper (s : ℝ) (hs : 2 < s) (hs3 : s < 3) : ∃ C : ℝ, 0 < C ∧ ∀ (S : Set ℝ), (∀ᵐ x ∂referenceLaw, x ∈ S) → ∀ᶠ H : ℝ in atTop, ∀ (Y θ : ℝ), Real.log H ≤ Y → 0 < θ → θ ≤ 1 → let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailAnchorDistortion.referenceLaw_tail_anchor_bounds": {
+      "module": "D5/S3/Weil/ZetaTail/TailAnchorDistortion",
+      "name": "D5.S3.Weil.ZetaTail.TailAnchorDistortion.referenceLaw_tail_anchor_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:e99fac77b7cc346cd6f16762b237ac9fc2e250da9680f5c47004db607800ebc6",
+      "line": 262,
+      "signature": "theorem referenceLaw_tail_anchor_bounds (s : ℝ) (hs : 2 < s) (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) : ∀ᶠ H : ℝ in atTop, let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailFiniteSites.referenceLaw_tail_finite_sites_lower": {
+      "module": "D5/S3/Weil/ZetaTail/TailFiniteSites",
+      "name": "D5.S3.Weil.ZetaTail.TailFiniteSites.referenceLaw_tail_finite_sites_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:5e91b29d5953bf9a5a2ecc57e25162ca3df7a41646552b08f2bfe20e7ae1bbd4",
+      "line": 207,
+      "signature": "theorem referenceLaw_tail_finite_sites_lower (s : ℝ) (hs : 2 < s) : ∃ C : ℝ, 0 < C ∧ ∀ᶠ H : ℝ in atTop, ∀ (Γ : Finset ℝ) (hne : Γ.Nonempty), let F",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

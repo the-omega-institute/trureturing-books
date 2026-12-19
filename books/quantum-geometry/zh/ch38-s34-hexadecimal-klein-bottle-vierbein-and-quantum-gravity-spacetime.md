@@ -175,7 +175,7 @@
 本节建立的十六进制单侧克莱因瓶与量子引力自指旋量变易时空模型 $\mathfrak{K}_{16/\mathrm{QG}}$（`MODEL`）诚实指向离散不可定向拓扑与连续统四维量子引力交汇处的两项核心未决开放问题（`OPEN`，并参见 [@prob-ch38-chair44-gauge-field-continuum-and-klein-unfolding]、[@prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling]、[@prob-ch34-gravity-dynamics-and-coupling] 与 [@prob-ch34-sm-generations-and-couplings]）：
 
 1. **从 $\mathcal{K}_{16}$／$\mathcal{K}^3_{4096}$ 离散穿喉上链无自由参数导出连续四维爱因斯坦—嘉当—霍尔斯特（Einstein–Cartan–Holst）一阶四足标架作用量与巴贝罗—伊米尔齐参数**：虽然式（38.34.2）与冻结锚点精确对齐了四足标架的 $10 + 6 = 16$ 实分量维数与 $\dim_{\mathbb{R}}\mathfrak{so}(1,3) = 6$，但在一阶规范引力中独立自旋联络 $\omega_\mu^{\;ab}$ 还携带 $4 \times 6 = 24$ 个联络分量；如何从 $\mathcal{K}^3_{4096}$ 的离散圆弧曲率上链在连续重整化极限下严格导出帕拉蒂尼—霍尔斯特作用量 $\int \varepsilon_{abcd} e^a \wedge e^b \wedge R^{cd} + \frac{1}{\gamma} e_a \wedge e_b \wedge R^{ab}$ 并内禀锁死伊米尔齐参数 $\gamma$ 与牛顿常数，仍待完备构造；
-2. **在单侧 $\mathcal{K}_{16}$ 格点上绕开尼尔森—二宫（Nielsen–Ninomiya）格点手征费米子加倍定理并导出三代 $\mathrm{Spin}(10)$ 物质谱**：在常规可定向周期环面格点 $\mathcal{T}$ 上，局域厄米平移不变格点狄拉克算符受欧拉数与庞加莱—霍普夫指标约束必然出现左右手费米子成对加倍；单侧不可定向克莱因格点 $\mathcal{K}_{16}$（定向数 $= 0$，$1_4 \leftrightarrow 3_4$ 穿喉手性翻转）能否在不破坏规范反常相消的前提下提供自洽的格点手征投射机制，并由三维三轴 $\mathcal{K}^3_{4096}$ 严格导出恰好**三代** $16$ 维物质费米子及其汤川质量层级，严格保持开放。
+2. **在单侧 $\mathcal{K}_{16}$ 格点上绕开尼尔森—二宫（Nielsen–Ninomiya）格点手征费米子加倍定理并导出三代 $\mathrm{Spin}(10)$ 物质谱**：在常规可定向周期环面格点 $\mathcal{T}$ 上，局域厄米平移不变格点狄拉克算符受动量空间布里渊区环面的欧拉数与庞加莱—霍普夫指标约束必然出现左右手费米子成对加倍；单侧不可定向克莱因格点 $\mathcal{K}_{16}$（定向数 $= 0$，$1_4 \leftrightarrow 3_4$ 穿喉手性翻转）能否在不破坏规范反常相消的前提下提供自洽的格点手征投射机制，并由三维三轴 $\mathcal{K}^3_{4096}$ 严格导出恰好**三代** $16$ 维物质费米子及其汤川质量层级，严格保持开放。
 :::
 
 ::: {.remark #rem-ch38-base16-klein-qg-epistemic-boundary title="克莱因瓶不可定向拓扑、海森堡切口、爱因斯坦—嘉当四足标架、狄拉克克利福德代数与帕蒂—萨拉姆／Spin(10) 大统一文献归属及四层认识论封账"}

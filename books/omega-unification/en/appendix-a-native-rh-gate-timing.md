@@ -390,6 +390,82 @@ The survival condition here is homogeneous in the profile. A prescribed residual
 
 When $L=\log(1/\epsilon)$ and $M_{\mathrm{read}}=O(L^{2-s})$, sufficient rates for replacing this homogeneous optimization at precision $o(L^{1-s})$ are $D=o(L^{1-s})$ and $C=o(\epsilon/L)$. The actual weighted reference measures still require a coupling that meets these two rates together, and the optimization with a residual requires control of its error at the requested precision.
 
+#### A finite approximation with original readouts
+
+Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
+
+For every occupied pair of bins choose one representative time in that cell. Assign each point of $A$ to its cell's representative, and use a single fixed time $v\in S$ outside $A$. This gives a measurable map $Q$ and a graph coupling of $\mu$ with its image $Q_\#\mu$. The readout at each image site is its original value under $F$. Assume that whenever two occupied cells have strictly increasing time indices, their readout indices are ordered in one consistent direction. Monotone and antitone readouts on $A$ satisfy this condition. For decreasing order, reverse the numbering of the readout bins so that the readout indices are nondecreasing across distinct time bins. Thus the sum of the two indices distinguishes occupied cells. It ranges from zero to at most $N+M-2$, so there are at most $N+M-1$ central representatives and at most $N+M$ sites including the fixed outside time.
+
+In one time bin, the ratio of the smaller time to the larger one is at least $q^{-2}$. The absolute readout difference in one readout bin is at most $\eta$. The same coupling therefore gives the bounds
+$$
+C_0=\Delta\big[(1-q^{-2})\mu(A)+\int_{A^c}\frac{|w-v|}{\max(w,v)}\,d\mu(w)\big],\qquad
+D_0=\Delta\left[\eta\mu(A)+\int_{A^c}|F(w)-F(v)|\,d\mu(w)\right].
+$$
+A fixed positive tolerance $\epsilon$ gives an error at most $D_0+\dfrac{C_0}{\epsilon+C_0}\max(M_{\mathrm{read}}-D_0,0)$ in the homogeneous readout optimum. First increase $D$ to $D_0$ in the preceding same-tolerance bound. Write the result as $D_0+\frac{C}{\epsilon+C}\bigl(M_{\mathrm{read}}-D_0\bigr)$ and bound the positive part of its second term using $C\le C_0$. [Finite graph coupling on original sites](lean:D5/S3/Geometry/ProbabilityTransport/OrderedJointQuantization.exists_geometric_graph)
+
+For time bins $[1,4)$ and $[4,16]$ and readout bins $[0,1)$ and $[1,2]$, give unit masses to the allowed times $1,3,16,32$ and use $F(w)=\min(2,(w-1)/2)$. The first three times have readouts $0,1,2$ and the occupied pairs are $(0,0),(0,1),(1,1)$. Every map that keeps each of these three times in its own joint cell uses at least three sites. With fixed outside time $3$, each of the central atoms stays in place and the atom at $32$ moves to $3$. The integrated relative time cost is $29/32$ and the integrated absolute readout cost is $1$. The three-site lower bound applies to cell-preserving maps. The site budget and the two distortion bounds still have to be estimated along the actual weighted family at the required precision.
+
+#### Readout distortion on a strict tail with one site
+
+Use the reference ordinate law $P_0$ from [logarithmically damped ordinate recovery](#ou-rh-log-ordinate-recovery). Fix $s>2$ and let $S$ contain $P_0$-almost every ordinate. The strict tail $u>H$ is sent to one site, so its readout cost for a mark $r$ is $A_s(H,r)=\int_{u>H}|F_s(u)-r|\,dP_0(u)$. Use the original $P_0$ weights. Write $W_s(H)=\int_{u>H}F_s(u)\,dP_0(u)$ and $E_s(H)=5(\log H)^{1-s}/(\pi M)$, where $M$ is the paired Li normalization above.
+
+::: {.theorem #thm-ou-rh-strict-tail-anchor title="One-site absolute readout cost on the strict reference tail" lean="D5/S3/Weil/ZetaTail/TailAnchorDistortion.referenceLaw_tail_anchor_bounds"}
+For all sufficiently large $H$, every real $r$ satisfies $A_s(H,r)\ge W_s(H)-E_s(H)$. There is an allowed $v\in S\cap(H,4H]$ with $A_s(H,F_s(v))\le W_s(H)+E_s(H)$.
+:::
+
+::: proof
+The strict mass $m(H)=P_0((H,\infty))$ satisfies $m(4H)/m(H)\to1/4$. Thus for large $H$, at least half the mass is in $(H,4H]$. The readout increases on this tail. Set $b=F_s(4H)$ and compare the absolute deviation about $r$ with the excess $(F_s-b)_+$. For $r\le b$ the absolute deviation dominates pointwise. For $r>b$ it exceeds the excess by at least $r-b$ where $F_s\le b$ and by at least $-(r-b)$ elsewhere. Integrating and using the half-mass bound gives $A_s(H,r)\ge W_s(H)-b\,m(H)$. The band $(H,4H]$ has positive mass and meets $S$. Its selected readout lies in $[0,b]$, so the triangle inequality gives $A_s(H,F_s(v))\le W_s(H)+b\,m(H)$. For large $H$, the strict mass expansion gives $m(H)\le(5/4)\log H/(\pi M H)$. Since $F_s(4H)\le 4H/(\log H)^s$, the product $b\,m(H)$ is at most $E_s(H)$.
+:::
+
+Let $d_s(H)$ be the infimum of $A_s(H,F_s(v))$ over allowed sites $v\in S$, using the extension of $F_s$ below the high-ordinate range. The bounds and the [strict tail moment expansion](#thm-ou-rh-log-tail-two-terms) give
+$$
+d_s(H)=\frac{(\log H)^{2-s}}{\pi M(s-2)}+O\big((\log H)^{1-s}\big).
+$$
+For $L=\log(1/\epsilon)$ and $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, the optimal cost has order $L^{2-s}$, so a single tail site at this cutoff cannot give $o(L^{1-s})$ absolute readout distortion. For any choice $H=H(\epsilon)\to\infty$, the best one-site cost is $o(L^{1-s})$ exactly when $\log H/L^{(s-1)/(s-2)}\to\infty$. Indeed the normalized leading term is a positive constant times $\big(\log H/L^{(s-1)/(s-2)}\big)^{-(s-2)}$. An allowed site in the stated band achieves the same order of cost. The estimate concerns the positive reference measure on the ordinate tail. Joint survival error, multiple tail sites and the constrained signed-profile optimum require separate estimates.
+
+#### A necessary number of tail sites
+
+Fix the same $s>2$. For a nonempty finite set $\Gamma\subset\mathbb R$ of marks, let $n=|\Gamma|$ and write $D_s(H,\Gamma)=\int_{u>H}\min_{r\in\Gamma}|F_s(u)-r|\,dP_0(u)$. This is the smallest readout cost for a map using those marks on the tail, since the nearest mark minimizes the integrand at each ordinate.
+
+::: {.theorem #thm-ou-rh-strict-tail-finite-sites title="Uniform lower bound for finite strict-tail grids" lean="D5/S3/Weil/ZetaTail/TailFiniteSites.referenceLaw_tail_finite_sites_lower"}
+There is a constant $C_s>0$ such that for all sufficiently large $H$ and every nonempty finite $\Gamma$,
+$$
+D_s(H,\Gamma)\ge W_s(H)-C_s n\,(\log H)^{1-s}.
+$$
+:::
+
+::: proof
+For a mark $r$, bound its positive saving over the zero mark by $g_r(u)=(F_s(u)-|F_s(u)-r|)_+$. For $r\le0$ this is zero on the tail. For $r>0$ it is at most $r$ and can be positive only when $F_s(u)>r/2$. Put $R=r/2$, $B=\max(H,R)$ and $T=\max(H,R(\log B)^s)$. For large $H$ the condition $F_s(u)>R$ with $u>H$ implies $u>R$, since $(\log u)^s\ge1$. Thus $u>B$ and $u>R(\log B)^s$, so $u>T$. The strict mass bound gives $\int_{u>H}g_r\,dP_0\le r\,m(T)=O(r\log T/T)$. When $T=H$, use $R(\log B)^s\le H$ and $B\ge H$. Otherwise $T=R(\log B)^s$, and $\log T=\log R+s\log\log B\le(1+s)\log B$. Both cases bound the saving by $C_s(\log H)^{1-s}$ uniformly in $r$. The sum of the positive savings dominates the gain from choosing the nearest mark. Integrating that sum gives the bound.
+:::
+
+Write $a_s=1/(\pi M(s-2))$ and $\ell=\log H$. The moment expansion now gives $D_s(H,\Gamma)/\ell^{1-s}\ge a_s\ell-C_s n-O(1)$. If the site budget is at least one and grows as $o(\ell)$, the infimal distortion over allowed grids within that budget is asymptotic to $a_s\ell^{2-s}$. The lower bound holds for all grids and the preceding one-site construction supplies a matching upper bound. For $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, any grids meeting $D_s(H,\Gamma)=o((\log(1/\epsilon))^{1-s})$ must satisfy $\liminf_{\epsilon\downarrow0}n/\log(1/\epsilon)\ge a_s\kappa/C_s$.
+
+The same estimate can be applied on a farther tail. Choose $B_s\ge0$ to bound the remainder in the normalized inequality and put
+$$
+\ell_*=\max\left\{\ell,\ 1+\frac{2(C_s n+B_s)}{a_s}\right\}.
+$$
+Use the same grid above $T=\exp(\ell_*)\ge H$. There $C_s n+B_s\le a_s\ell_*/2$, and the integrand is nonnegative on the portion below $T$. This gives $D_s(H,\Gamma)\ge (a_s/2)\ell_*^{\,2-s}$. With $H=\epsilon^{-\kappa}$ and $L=\log(1/\epsilon)$, the necessary condition strengthens to $n/L^{(s-1)/(s-2)}\to\infty$. Indeed the lower bound divided by $L^{1-s}$ is a positive constant times $(\ell_*/L^{(s-1)/(s-2)})^{2-s}$, and the second argument of the maximum defining $\ell_*$ is $(2C_s/a_s)n+O(1)$. The next subsection gives a matching budget when $2<s<3$.
+
+#### A matching site budget for $2<s<3$
+
+::: {.theorem #thm-ou-rh-strict-tail-adaptive-sites title="An adaptive grid of original tail sites" lean="D5/S3/Weil/ZetaTail/TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper"}
+Fix $2<s<3$ and let $S$ contain $P_0$-almost every ordinate. There is a constant $K_s>0$, uniform over $S$, such that for all sufficiently large $H$, all $Y\ge\log H$ and $0<\theta\le1$, a measurable map $Q$ on the real line taking values in at most $K_sY/\theta+1$ sites in $S\cap(H,\infty)$ satisfies
+$$
+\int_{u>H}|F_s(u)-F_s(Q(u))|\,dP_0(u)
+\le K_s(1+\theta)Y^{2-s}.
+$$
+:::
+
+The threshold for $H$ may depend on $S$. To require actual zero ordinates as sites, intersect $S$ with their set. The reference law is a reweighted sum of point masses at those ordinates, so this intersection still has full measure. All selected sites lie above the positive cutoff.
+
+::: proof
+Double the band starts $b_j=2^j\log H$ up to the first terminal height $b_N\ge Y$, so $b_N\le2Y$. In each band $(b_j,2b_j]$ in log height, use cells of width at most $d_j=\theta(b_j/Y)^r$, where $r=(s-1)/2$. A cell is open on the left and closed on the right, including when the right endpoint is an atom. Select an allowed ordinate in each cell that meets $S$ and use the anchor from the one-site bound for the strict tail beyond $\exp(b_N)$. The assignment is constant on each cell, and unrepresented cells have zero $P_0$ mass. The anchor costs $O_s(Y^{2-s})$ on the outer tail.
+
+For $w\ge s$, the derivative of $\log F_s(e^w)=w-s\log w$ lies in $[0,1]$. In a cell of width $d_j\le1$, the error is at most $(e^{d_j}-1)F_s(u)\le2d_jF_s(u)$. The first moment above $e^{b_j}$ bounds the band's cost by $O_s(d_jb_j^{2-s})$. There are at most $2b_j/d_j$ cells, since $b_j\ge1$. Both $b_j/d_j=(Y^r/\theta)b_j^p$ and $d_jb_j^{2-s}=(\theta/Y^r)b_j^p$ use $p=(3-s)/2>0$. The finite sum of $b_j^p$ is $O_s(Y^p)$, giving both bounds.
+:::
+
+At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, put $L=\log(1/\epsilon)$. If the budget $n$ satisfies $n/L^{(s-1)/(s-2)}\to\infty$, take $\theta=1$ and $Y=n/(2K_s)$. Eventually $Y\ge\log H$ and $K_sY+1\le n$. The error divided by $L^{1-s}$ is bounded by $2K_s(Y/L^{(s-1)/(s-2)})^{2-s}$, which tends to zero. Together with the farther-tail lower bound, this gives a necessary and sufficient budget condition for the stated absolute readout precision when $2<s<3$. The endpoint $s=3$, joint survival error, and the constrained signed-profile optimum require further estimates.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
