@@ -1,0 +1,246 @@
+import { isDeepStrictEqual } from 'node:util';
+import { playsAfter, session, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+
+const BOOK = 'quantum-geometry';
+const ID = 'oqrc-formal-computation-and-oqr64-architecture-sandbox';
+const REG0 = [2, 2, 0, 1];
+const STREAM = '0011001111011';
+const WORD = '0x0000000000001bcc';
+const VIEWS = ['TENSOR_2C2C', 'BILOCAL_Q64', 'PRIME_ZECK64', 'SUPEROP_12x5'];
+const CARDS = [
+  { id: 'tensor-fibers', step: 0, subtitle: '8 {macro} × 512 {micro}' },
+  { id: 'qr-spacetime', step: 2, subtitle: '[1, 1, 1, 2] = [1, 1, 1, 2]' },
+  { id: 'prime-zeck64', step: 0, subtitle: STREAM + ' · {bits}' },
+  { id: 'posit-x', step: 42, subtitle: '64/64 · 2048 → 42' },
+  { id: 'oqr64-register', step: 0, subtitle: WORD },
+];
+const T = await session();
+const { page, check } = T;
+const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
+  'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
+const state = () => page.evaluate(() => window.__VIZ_API__.getState());
+const choose = (group, attribute, value) => page.locator(group + ' [data-' + attribute + '="' + value + '"]').click();
+const preset = (id) => choose('#presets', 'preset', id);
+const mode = (group, value) => choose(group, 'mode', value);
+const readouts = () => page.locator('#readouts dd').allTextContents();
+const subtitle = () => page.locator('#stageSub').textContent();
+const seek = (step) => page.locator('#time').fill(String(step));
+
+async function exactChecks() {
+  const { tensor, machine, zeck, parity, matrix, moat, register } = await page.evaluate(() => window.__VIZ_API__.audit());
+  equal('tensor dimensions, rank, nullity, basis images and uniform fibers', tensor, {
+    dimensions: [3, 6, 12], tiers: [8, 64, 4096], rank: 3, nullity: 9,
+    basisImages: [1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0],
+    fiberSizes: Array(8).fill(512), total: 4096,
+  });
+  equal('eight uniform fibers recover all 4096 microstates', tensor.fiberSizes.reduce((sum, n) => sum + n, 0), 8 * 512);
+  equal('QR machine starts with the four prime exponents', machine.reg0, REG0);
+  equal('coprime rules commute, including both intermediate states',
+    machine.coprime.map(({ states, final, steps }) => [states, final, steps.map(({ ratio, fired }) => [ratio, fired])]), [
+      [[REG0, [1, 2, 1, 1], [1, 1, 1, 2]], [1, 1, 1, 2], [['5/2', true], ['7/3', true]]],
+      [[REG0, [2, 1, 0, 2], [1, 1, 1, 2]], [1, 1, 1, 2], [['7/3', true], ['5/2', true]]],
+    ]);
+  equal('shared-prime rules diverge when 3/5 starts disabled',
+    machine.shared.map(({ states, final, steps }) => [states, final, steps.map(({ ratio, fired }) => [ratio, fired])]), [
+      [[REG0, [1, 2, 1, 1], [1, 3, 0, 1]], [1, 3, 0, 1], [['5/2', true], ['3/5', true]]],
+      [[REG0, REG0, [1, 2, 1, 1]], [1, 2, 1, 1], [['3/5', false], ['5/2', true]]],
+    ]);
+  equal('nine carry-free addition steps conserve the exponent sum',
+    [machine.addition.states, machine.addition.final, machine.addition.steps.map(({ ratio, fired }) => [ratio, fired])],
+    [[[4, 5, 0], [3, 5, 1], [2, 5, 2], [1, 5, 3], [0, 5, 4], [0, 4, 5],
+      [0, 3, 6], [0, 2, 7], [0, 1, 8], [0, 0, 9]], [0, 0, 9],
+      [...Array(4).fill(['5/2', true]), ...Array(5).fill(['5/3', true])]]);
+  equal('canonical PrimeZeck64 encoding and lossless decode', zeck, {
+    input: REG0, shifted: [3, 3, 1, 2], fields: ['0011', '0011', '11', '011'],
+    stream: STREAM, width: 13, payloadBits: 9, terminatorBits: 4, decoded: REG0, wordHex: '0x1bcc',
+  });
+
+  equal('parity equivalence and CNF compression counts',
+    [parity.equivalent, parity.unique, parity.zero, parity.raw12, parity.extension12], [64, 32, 32, 2048, 42]);
+  // The auxiliary variables encode successive prefix parities independently of the CNF implementation.
+  const expectedWords = Array.from({ length: 64 }, (_, word) => {
+    const bits = Array.from({ length: 6 }, (_, i) => (word >> i) & 1);
+    const even = bits.reduce((sum, bit) => sum + bit, 0) % 2 === 0;
+    const mask = bits.slice(1, 5).reduce((out, _, i) =>
+      out + ((bits.slice(0, i + 2).reduce((sum, bit) => sum + bit, 0) % 2) << i), 0);
+    return { word, even, witnesses: even ? [mask] : [] };
+  });
+  equal('all 64 inputs have exactly their expected prefix witness or none', parity.words, expectedWords);
+  equal('row remainder preserves determinant but changes permanent', matrix,
+    { A: [[1, 2], [3, 4]], U: [[1, 2], [0, -2]], multiplier: 3, det: [-2, -2], perm: [10, -2] });
+  equal('planted 32-clause moat has a unique root and a strict six-neighbor trap',
+    [moat.clauses.length, moat.roots, moat.trap, moat.scores[42], moat.scores[21], moat.neighbors, moat.neighbors.map(w => moat.scores[w])],
+    [32, [42], 21, 32, 30, [20, 23, 17, 29, 5, 53], Array(6).fill(29)]);
+  const scores = Array.from({ length: 64 }, (_, word) => {
+    const assignment = (word ^ 21).toString(2).padStart(6, '0').split('').reverse();
+    return moat.clauses.filter(clause => clause.some(literal => assignment[Math.abs(literal) - 1] === (literal > 0 ? '1' : '0'))).length;
+  });
+  equal('all moat scores agree with independent Boolean evaluation', moat.scores, scores);
+  check('moat consists of 32 distinct three-variable clauses',
+    moat.clauses.every(c => c.length === 3 && new Set(c.map(Math.abs)).size === 3 && c.every(l => Math.abs(l) >= 1 && Math.abs(l) <= 6)) &&
+    new Set(moat.clauses.map(c => [...c].sort((a, b) => a - b).join(','))).size === 32);
+
+  equal('four register views share one eight-byte word and round-trip losslessly', register, {
+    word: WORD, byteLength: 8, zeroCopy: true,
+    views: [
+      { id: VIEWS[0], word: WORD, shape: [8, 8], flip: '0x00000000000027cc', transpose: '0x0101000203010202' },
+      { id: VIEWS[1], word: WORD, mask: '0x8040201008040201', diagonal: '0x0000000000000200', offDiagonal: '0x00000000000019cc' },
+      { id: VIEWS[2], word: WORD, stream: STREAM, exponents: REG0 },
+      { id: VIEWS[3], word: WORD, rings: [3020, 1, 0, 0, 0], header: 0, macro: 4, repacked: WORD },
+    ],
+  });
+}
+
+async function standaloneChecks(lang) {
+  const initial = await state();
+  equal(lang + ' standalone opens paused on the first preset',
+    [initial.lang, initial.preset, initial.step, initial.lens, initial.playing], [lang, CARDS[0].id, 0, 'num', false]);
+  equal(lang + ' five presets in order',
+    await page.locator('#presets [data-preset]').evaluateAll(buttons => buttons.map(b => b.dataset.preset)), CARDS.map(c => c.id));
+  equal(lang + ' tensor readouts', await readouts(), ['8 → 64 → 4096', '3 + 9 = 12', '000₂', '512', '8 × 512 = 4096']);
+  await choose('#lenses', 'lens', 'model');
+  equal(lang + ' model lens selects the localized interpretation',
+    [(await state()).lens, await page.locator('#lensReadout').textContent(), await subtitle()],
+    ['model', 'MODEL', lang === 'zh' ? '从三块残余坐标中读出母态' : 'Read one macro bit from each residual axis']);
+  await choose('#lenses', 'lens', 'num');
+  equal(lang + ' numeric lens restores numeric readout', [(await state()).lens, await page.locator('#lensReadout').textContent()], ['num', 'NUM']);
+
+  const handle = page.locator('#stageHandle');
+  await handle.press('End');
+  equal(lang + ' handle End reaches the last fiber', [(await state()).step, await handle.getAttribute('aria-valuenow'), (await readouts())[2]], [7, '7', '111₂']);
+  await handle.press('Home');
+  const box = await handle.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 112, box.y + box.height / 2);
+  await page.mouse.up();
+  equal(lang + ' negative handle drag clamps at zero', (await state()).step, 0);
+  await seek(7);
+  const endBox = await handle.boundingBox();
+  await page.mouse.move(endBox.x + endBox.width / 2, endBox.y + endBox.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(endBox.x + endBox.width / 2 - 48, endBox.y + endBox.height / 2);
+  await page.mouse.up();
+  equal(lang + ' pointer scrubs three fibers backwards', [(await state()).step, (await readouts())[2]], [4, '100₂']);
+  for (let step = 0; step < 8; step++) {
+    await seek(step);
+    equal(lang + ' tensor fiber ' + step, [(await state()).step, ...(await readouts()).slice(2)],
+      [step, step.toString(2).padStart(3, '0') + '₂', '512', '8 × 512 = 4096']);
+  }
+
+  await preset(CARDS[1].id);
+  equal(lang + ' coprime final readout', await subtitle(), '[1, 1, 1, 2] = [1, 1, 1, 2]');
+  await mode('#machineModes', 'shared');
+  equal(lang + ' shared-prime final readout', await subtitle(), '[1, 3, 0, 1] ≠ [1, 2, 1, 1]');
+  await seek(1);
+  equal(lang + ' disabled shared-prime transition', (await readouts())[2],
+    '[2, 2, 0, 1] · 3/5 · ' + (lang === 'zh' ? '未启用' : 'Disabled'));
+  await mode('#machineModes', 'add');
+  equal(lang + ' addition final and slider limit', [await subtitle(), await page.locator('#time').getAttribute('max')],
+    ['[4, 5, 0] → [0, 0, 9]', '9']);
+  await seek(4);
+  equal(lang + ' addition intermediate readout', await subtitle(), '[4, 5, 0] → [0, 5, 4]');
+  await page.locator('#rew').click();
+  equal(lang + ' rewind returns to addition input', [(await state()).step, await subtitle()], [0, '[4, 5, 0] → [4, 5, 0]']);
+
+  await preset(CARDS[2].id);
+  for (const [step, field] of ['0011', '0011', '11', '011'].entries()) {
+    await seek(step);
+    equal(lang + ' Zeck field ' + step, await readouts(), ['[2, 2, 0, 1]', '[3, 3, 1, 2]', field, STREAM, '9 + 4', '[2, 2, 0, 1]']);
+  }
+
+  await preset(CARDS[3].id);
+  equal(lang + ' parity card starts on word 42', await readouts(), ['101010', '∅', '64/64', '32 / 32', '2048 → 42']);
+  await seek(3);
+  equal(lang + ' even word has its unique witness', (await readouts()).slice(0, 2), ['000011', '0000']);
+  await seek(1);
+  equal(lang + ' odd word has no witness', (await readouts()).slice(0, 2), ['000001', '∅']);
+  await mode('#proofModes', 'row');
+  await seek(1);
+  equal(lang + ' row-reduction readouts', await readouts(), ['U = [[1, 2], [0, −2]]', 'R₂ ← R₂ − 3R₁', '[-2, -2]', '[10, -2]']);
+  await mode('#proofModes', 'moat');
+  equal(lang + ' local moat readouts', await readouts(), ['32/32', '30/32', '[20, 23, 17, 29, 5, 53]', '[29, 29, 29, 29, 29, 29]']);
+  for (const [step, word] of [21, 20, 23, 17, 29, 5, 53, 42].entries()) {
+    await seek(step);
+    equal(lang + ' moat candidate ' + word, await subtitle(), 'w = ' + word + ' · ' + (step === 0 ? 30 : step === 7 ? 32 : 29) + ' / 32');
+  }
+
+  await preset(CARDS[4].id);
+  const registers = [
+    ['0x0101000203010202', '0x00000000000027cc'],
+    ['0x8040201008040201', '0x0000000000000200 / 0x00000000000019cc'],
+    [STREAM, '[2, 2, 0, 1]'],
+    ['[3020, 1, 0, 0, 0] / 0', '4'],
+  ];
+  await seek(2);
+  for (const [index, readings] of registers.entries()) {
+    await mode('#registerModes', index);
+    equal(lang + ' register view ' + VIEWS[index],
+      [(await state()).registerView, (await state()).word, (await state()).step, await page.locator('#stageTitle').textContent(), await readouts()],
+      [VIEWS[index], WORD, 2, VIEWS[index], [WORD, '2 → 1', ...readings]]);
+  }
+  await page.locator('#infoBtn').click();
+  check(lang + ' evidence drawer opens with 22 Lean links', await page.locator('#drawer').isVisible() && await page.locator('#drawer [data-lean-gid]').count() === 22);
+  await page.keyboard.press('Escape');
+  check(lang + ' evidence drawer closes on Escape', !(await page.locator('#drawer').isVisible()));
+}
+
+async function embeddedChecks(lang) {
+  await page.setViewportSize({ width: 740, height: 620 });
+  await T.goto(BOOK, ID, '?embed=1&lang=' + lang);
+  await preset(CARDS[4].id);
+  check(lang + ' full embedded lab plays', await playsAfter(page, () => page.locator('#play').click(),
+    () => window.__VIZ_API__.getState()));
+  const scroll = await page.locator('#stage').evaluate(stage => {
+    stage.focus({ preventScroll: true });
+    window.addEventListener('keydown', event => { window.spaceCanceled = event.key === ' ' && event.defaultPrevented; }, { once: true });
+    return [scrollX, scrollY];
+  });
+  await page.keyboard.press('Space');
+  const paused = await state();
+  const after = await page.evaluate(async () => {
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const { playing, t } = window.__VIZ_API__.getState();
+    return [playing, t, [scrollX, scrollY], window.spaceCanceled];
+  });
+  equal(lang + ' Space pauses without advancing or scrolling', after, [false, paused.t, scroll, true]);
+
+  await page.setViewportSize({ width: 740, height: 500 });
+  for (const { id, step, subtitle: text } of CARDS) {
+    await T.goto(BOOK, ID, '?embed=1&preset=' + id + '&lang=' + lang);
+    const expected = text.replace('{macro}', lang === 'zh' ? '个母态' : 'macrostates')
+      .replace('{micro}', lang === 'zh' ? '个微态' : 'microstates').replace('{bits}', lang === 'zh' ? '13 位' : '13 bits');
+    const current = await state();
+    equal(lang + ' embedded figure ' + id,
+      [current.lang, current.preset, current.step, current.playing, await page.locator('html').getAttribute('data-figure'), await subtitle()],
+      [lang, id, step, false, '1', expected]);
+  }
+  await choose('#tour', 'tour', 'next');
+  equal(lang + ' figure tour wraps to the first experiment', (await state()).preset, CARDS[0].id);
+}
+
+const external = new Set();
+T.context.on('request', request => {
+  if (new URL(request.url()).origin !== T.origin) external.add(request.url());
+});
+
+try {
+  await T.goto(BOOK, ID, '?lang=zh');
+  await exactChecks();
+  // Fail promptly on an invariant violation before running the more expensive rendering checks.
+  if (T.results.every(result => result.ok)) {
+    await stageFirstChecks(T, BOOK, ID, { solid: true });
+    for (const lang of ['zh', 'en']) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await T.goto(BOOK, ID, '?lang=' + lang);
+      await standaloneChecks(lang);
+      await embeddedChecks(lang);
+    }
+  }
+} catch (error) {
+  check('browser suite completes', false, error.stack || String(error));
+} finally {
+  equal('no external browser requests', [...external], []);
+  equal('no browser console, page or HTTP errors', T.errors, []);
+  await T.finish();
+}
