@@ -242,7 +242,7 @@ $$
 \int h\,dP_0=0,\qquad |h|\le\Delta\quad P_0\text{-几乎处处},
 \qquad \int \max(h,0)\,dP_0\le \min(1-q_-,q_+-1).
 $$
-必要性来自 $h$ 的正部同时受 $p_1-q_-$ 和 $q_+-p_2$ 控制。反过来，记 $m=\int\max(h,0)\,dP_0$。几乎处处在区间 $[q_-,q_+-|h|]$ 内按固定比例取共同部分，其积分可取遍从 $q_-$ 到 $q_+-2m$ 的区间。最后一个不等式保证 $1-m$ 落在其中。分别向共同部分加上 $h$ 的正部和负部，即得两条密度。 [共同界下的联合归一化](lean:D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference.exists_bounded_density_difference_iff)
+必要性来自 $h$ 的正部同时受 $p_1-q_-$ 和 $q_+-p_2$ 控制。反过来，记 $m=\int\max(h,0)\,dP_0$。均值为零使负部的积分也等于 $m$，因此 $\int|h|\,dP_0=2m$。几乎处处在区间 $[q_-,q_+-|h|]$ 内按固定比例取共同部分，其积分可取遍从 $q_-$ 到 $q_+-2m$ 的区间。最后一个不等式保证 $1-m$ 落在其中。分别向共同部分加上 $h$ 的正部和负部，即得两条密度。 [共同界下的联合归一化](lean:D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference.exists_bounded_density_difference_iff)
 
 若 $h$ 支持于 $(G,\infty)$，其正部积分至多为 $\Delta P_0((G,\infty))$。固定的严格界 $q_-<1<q_+$ 给出正的归一化余量。严格尾质量趋于零，因此对充分大的 $G$，此类均值为零且满足 $|h|\le\Delta$ 的可测密度差都能实现。生存函数的容差仍约束 $h\,dP_0$ 的变换。在 $L^{1-s}$ 阶匹配该变换约束和输运积分的最优值仍是开放问题。
 
