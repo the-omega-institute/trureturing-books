@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a30eb65a15e746a9a13061198366c66a701e2756",
-  "pinned_at": "2026-12-19T14:49:06Z",
+  "commit": "1dedd71c81940e80cf46d513e2a743f21c5ae0ad",
+  "pinned_at": "2026-12-19T16:18:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52362,6 +52362,19 @@
       "statement_id": "sha256:146c79190dbdd27fdc6d77d1395c1db69b2ab9e49d96d8469f52ea71bd8bd6b3",
       "line": 305,
       "signature": "theorem referenceLaw_strictMass_twoTerms : ∃ G₀ C : ℝ, 1 < G₀ ∧ 0 ≤ C ∧ ∀ G, G₀ ≤ G → |referenceLaw.real (Ioi G) - (Real.log (G / (2 * Real.pi)) + 1) / (Real.pi * firstLiMass * G)| ≤ C * (Real.log G ^ 2 / G ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper": {
+      "module": "D5/S3/Weil/ZetaTail/TailAdaptiveSites",
+      "name": "D5.S3.Weil.ZetaTail.TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:0a4d0e46ab3229eddd0e5abfbb0e5f2c89d625242e72c4bec62be9225da8d750",
+      "line": 590,
+      "signature": "theorem referenceLaw_tail_adaptive_sites_upper (s : ℝ) (hs : 2 < s) (hs3 : s < 3) : ∃ C : ℝ, 0 < C ∧ ∀ (S : Set ℝ), (∀ᵐ x ∂referenceLaw, x ∈ S) → ∀ᶠ H : ℝ in atTop, ∀ (Y θ : ℝ), Real.log H ≤ Y → 0 < θ → θ ≤ 1 → let F",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
