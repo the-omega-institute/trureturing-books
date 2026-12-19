@@ -289,7 +289,7 @@ $$
 
 ### 迁移均值非零的截窗剖面
 
-先把两个窗口分别归一化为概率律。设 $P,Q$ 是这两个概率律，$\pi$ 是它们的一个耦合，在 $P$ 下几乎处处可测的源剖面 $h$ 在 $P$ 下几乎处处满足 $|h|\le\Delta$。沿同一个耦合迁移密度分别为 $h_+$ 与 $h_-$ 的测度，取其目标密度 $p',n'$。两者在 $Q$ 下几乎处处属于 $[0,\Delta]$，并各自保留源质量。差 $k=p'-n'$ 的绝对值至多为 $\Delta$，带符号均值与 $h$ 相等。由 $k_+\le p'$ 与 $k_-\le n'$，$k$ 的正部和负部质量分别不超过 $h$ 的对应质量。 [任意均值的带符号迁移](https://github.com/the-omega-institute/trureturing/blob/467eabef67e6a04a793ffaa8f34b719db2986a77/D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport.lean#L132)
+先把两个窗口分别归一化为概率律。设 $P,Q$ 是这两个概率律，$\pi$ 是它们的一个耦合，在 $P$ 下几乎处处可测的源剖面 $h$ 在 $P$ 下几乎处处满足 $|h|\le\Delta$。沿同一个耦合迁移密度分别为 $h_+$ 与 $h_-$ 的测度，取其目标密度 $p',n'$。两者在 $Q$ 下几乎处处属于 $[0,\Delta]$，并各自保留源质量。差 $k=p'-n'$ 的绝对值至多为 $\Delta$，带符号均值与 $h$ 相等。由 $k_+\le p'$ 与 $k_-\le n'$，$k$ 的正部和负部质量分别不超过 $h$ 的对应质量。 [任意均值的带符号迁移](lean:D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport.exists_paired_signed_transport)
 
 对源侧和目标侧各自可积的测试函数 $f,g$，目标积分 $\int kg\,dQ$ 等于 $\int h(x)g(y)\,d\pi(x,y)$。将它从源积分中减去得到
 $$

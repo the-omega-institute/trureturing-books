@@ -289,14 +289,14 @@ The bounded-density difference theorem realizes the extended profile as the diff
 
 ### Transporting a restricted profile with nonzero mean
 
-Normalize each window to a probability before coupling. Let $P$ and $Q$ be these probabilities, let $\pi$ be their coupling, and suppose the $P$-almost-everywhere measurable source profile $h$ satisfies $|h|\le\Delta$ $P$-almost everywhere. Transport the measures with densities $h_+$ and $h_-$ through the same coupling and take their target densities $p'$ and $n'$. Each lies in $[0,\Delta]$ $Q$-almost everywhere and retains its source mass. The difference $k=p'-n'$ has absolute value at most $\Delta$ and the same signed mean as $h$. Its positive and negative masses are separately bounded by those of $h$, since $k_+\le p'$ and $k_-\le n'$. [Signed transport with arbitrary mean](https://github.com/the-omega-institute/trureturing/blob/467eabef67e6a04a793ffaa8f34b719db2986a77/D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport.lean#L132)
+Normalize each window to a probability before coupling. Let $P$ and $Q$ be these probabilities, let $\pi$ be their coupling, and suppose the $P$-almost-everywhere measurable source profile $h$ satisfies $|h|\le\Delta$ $P$-almost everywhere. Transport the measures with densities $h_+$ and $h_-$ through the same coupling and take their target densities $p'$ and $n'$. Each lies in $[0,\Delta]$ $Q$-almost everywhere and retains its source mass. The difference $k=p'-n'$ has absolute value at most $\Delta$ and the same signed mean as $h$. Its positive and negative masses are separately bounded by those of $h$, since $k_+\le p'$ and $k_-\le n'$. [Signed transport with arbitrary mean](lean:D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport.exists_paired_signed_transport)
 
 For every pair of integrable tests $f,g$ on the source and target respectively, the target integral $\int kg\,dQ$ equals $\int h(x)g(y)\,d\pi(x,y)$. Subtracting it from the source integral gives
 $$
 \left|\int hf\,dP-\int kg\,dQ\right|
 \le \int |h(x)|\,|f(x)-g(y)|\,d\pi(x,y).
 $$
-The same $k$ works for every test pair. On the compact window, the common-rank coupling above gives error at most $LA\varepsilon\int |h|\,dP$ when both tests are an $L$-Lipschitz function on $[0,A]$. This applies with atoms at either endpoint and with $\Delta=0$. For the quadratic survival test one may use $L=B^2A$, uniformly over $y\ge0$.
+The same $k$ works for every test pair. On the compact window, the common-rank coupling above gives error at most $LA\varepsilon\int |h|\,dP$ when both tests use the same $L$-Lipschitz function on $[0,A]$. This applies with atoms at either endpoint and with $\Delta=0$. For the quadratic survival test one may use $L=B^2A$, uniformly over $y\ge0$.
 
 Let $\lambda,\rho>0$ be the original masses of the two windows. The preserved mean $d=\int h\,dP=\int k\,dQ$ yields unnormalized signed integrals $\lambda d$ and $\rho d$. The actual test discrepancy is bounded by
 $$
