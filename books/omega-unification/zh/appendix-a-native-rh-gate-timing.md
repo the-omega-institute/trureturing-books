@@ -346,9 +346,9 @@ p_i+n_i&\le\Delta m_i, &\sum_i(p_i-n_i)&=d_{\mathrm{out}},\\
 \end{aligned}
 $$
 
-每组可行变量给出 $h(w_i)=(p_i-n_i)/m_i$。若同一原子的两项质量同时为正，取差后再分解成正负部会减少两项预算的实际用量。反过来，任何可行剖面的正负部乘以原子质量即可给出这组变量。每个阈值区间内，被估计的有符号误差是仿射函数，绝对值由两个端点控制。最后一个节点处及其后存活贡献为零。故有限约束与全阈值误差上界完全等价。
+每组可行变量给出 $h(w_i)=(p_i-n_i)/m_i$。若同一原子的两项质量同时为正，取差后再分解成正负部会减少两项预算的实际用量。反过来，任何可行剖面的正负部乘以原子质量即可给出这组变量。每个阈值区间内，被估计的有符号误差是仿射函数，绝对值由两个端点控制。最后一个节点处及其后存活贡献为零。故有限约束与全阈值误差上界完全等价。[全阈值上图等价](lean:D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph.atomic_sup_epigraph)
 
-按 Chebyshev 逼近的上图写法，将每条绝对值约束拆成一对线性不等式。带符号质量等式也拆成两行，整个问题写为在 $x\ge0$、$Ax\le b$ 下最小化 $c^\mathsf T x=e$。问题可行时，存在达到最优误差的剖面，也存在 $y\ge0$、$-A^\mathsf T y\le c$，使 $-b^\mathsf T y$ 等于该误差。任意满足对偶不等式的 $y$ 都给出下界。因此，原子问题的证书区间两端各放宽上面的耦合误差，就能夹住原参考测度的最优值。[Boyd 与 Vandenberghe，§6.1.1](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=307)
+按 Chebyshev 逼近的上图写法，将每条绝对值约束拆成一对线性不等式。带符号质量等式也拆成两行，整个问题写为在 $x\ge0$、$Ax\le b$ 下最小化 $c^\mathsf T x=e$。问题可行时，存在达到最优误差的剖面，也存在 $y\ge0$、$-A^\mathsf T y\le c$，使 $-b^\mathsf T y$ 等于该误差。任意满足对偶不等式的 $y$ 都给出下界。因此，原子问题的证书区间两端各放宽上面的耦合误差，就能夹住原参考测度的最优值。[最优值达到与对偶证书](lean:D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph.atomic_lp_certificate) ·[Boyd 与 Vandenberghe，§6.1.1](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=307)
 
 取 $w_1=1,w_2=2$，两个单位质量，$\Delta=1$、$d_{\mathrm{out}}=0$、$M_+=1$、$M_-=1/2$。令 $R$ 在 $0,1,3/2,2$ 的值为 $0,0,1,0$，在各段上仿射，尾部为零。取 $p_1=n_2=1/2$，其余分量为零，节点误差的绝对值依次为 $0,1/4,7/8,0$。将 $3/2$ 处的上侧误差约束 $(p_2-n_2)/4-e\le-1$ 与乘以 $1/4$ 的负部预算约束 $n_1+n_2\le1/2$ 相加，得 $(p_2+n_1)/4-e\le-7/8$。由非负性得 $e\ge7/8$，与上述可行剖面的误差相等。这两行的权重 $1,1/4$ 给出对偶证书。对实际带权参考测度，第三恢复系数仍需原子化误差及残差误差在 $L^{1-s}$ 尺度上的控制。
 
