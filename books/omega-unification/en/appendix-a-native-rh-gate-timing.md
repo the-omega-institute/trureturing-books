@@ -252,7 +252,30 @@ F_G(x)=\frac{x}{\pi M}
  +\frac{x(1-\log(2\pi))-x\log x}{\pi M\log G}
  +O_A\!\left(\frac{\log G}{G}\right)
 $$
-uniformly for $x\in[0,A]$, with $x\log x=0$ at zero. For $x>0$, the event is $(G/x,\infty)$, so the atom at $G/x$ is excluded. The rescaled remainder from the strict tail is bounded by a constant times $(x\log G-x\log x)^2/(G\log G)$. The boundedness of $x\log x$ on $[0,A]$ makes this a common estimate. At $x=0$ the event is empty. Thus the limiting reference mass of each fixed interval $[b,c)\subseteq[0,A]$ is $(c-b)/(\pi M)$ after rescaling. To obtain the third recovery coefficient one still needs to control signed profiles varying with $G$ under the survival constraint. [Uniform inverse-ordinate mass](lean:D5/S3/Weil/ZetaTail/InverseOrdinateMass.referenceLaw_inverseOrdinateMass_twoTerms)
+uniformly for $x\in[0,A]$, with $x\log x=0$ at zero. For $x>0$, the event is $(G/x,\infty)$, so the atom at $G/x$ is excluded. The rescaled remainder from the strict tail is bounded by a constant times $(x\log G-x\log x)^2/(G\log G)$. The boundedness of $x\log x$ on $[0,A]$ makes this a common estimate. At $x=0$ the event is empty. Thus the limiting reference mass of each fixed interval $[b,c)\subseteq[0,A]$ is $(c-b)/(\pi M)$ after rescaling. [Uniform inverse-ordinate mass](lean:D5/S3/Weil/ZetaTail/InverseOrdinateMass.referenceLaw_inverseOrdinateMass_twoTerms)
+
+In these coordinates the sector time is $w_G(x)=a\sqrt{1+B^2x^2/G^2}$. For $a>0$, $G\ge1$, $0\le x\le A$ and $y\ge0$, the first-transition kernel satisfies
+$$
+\left|G^2(1-w_G(y)/w_G(x))_+-\frac{B^2}{2}(x^2-y^2)_+\right|
+\le \frac{B^4A^4}{2G^2}.
+$$
+At $y\ge x$ both positive parts vanish. At $y<x$, put $r(t)=\sqrt{1+B^2t^2/G^2}$. Rationalization gives the exact scaled kernel $B^2(x^2-y^2)/(r(x)(r(x)+r(y)))$. Its denominator lies between $2$ and $2(1+B^2x^2/G^2)$. [Uniform survival-kernel approximation](lean:D5/S3/Weil/ZetaTail/InverseOrdinateSurvivalKernel.scaled_survivalKernel_sub_quadratic_bound)
+
+For $G>1$, let $\mu_G=(u\mapsto G/u)_\#((G/\log G)P_0)$. If $|h_G|\le\Delta$ on $[0,A]$ almost everywhere with respect to $\mu_G$, integration against $h_G\,d\mu_G$ costs at most $\Delta\,\mu_G([0,A])B^4A^4/(2G^2)$ in absolute error. The mass of the closed window is bounded by the strict cumulative mass at $A+1$, so this error is uniform in the profile and threshold for large $G$.
+
+### Feasible profiles under a change of reference law
+
+Let $P,Q$ be the uniform probability on $[0,A]$ and a probability $\nu$ supported there, in either order. Suppose $\sup_{0\le x\le A}|\nu((-\infty,x])-x/A|\le\varepsilon$. Fix $0\le l\le1\le u$ and write $m=\min(1-l,u-1)$. A feasible profile relative to $P$ is a measurable $h$ with zero mean, $|h|\le u-l$ almost everywhere, and $\int h_+\,dP\le m$. Every feasible $h$ has a $Q$-feasible counterpart $k$ such that
+$$
+\left|\int fh\,dP-\int fk\,dQ\right|\le 2mLA\varepsilon
+$$
+for every $L$-Lipschitz test $f$ on the window, with the same $k$ for all tests. The closed-ray comparison includes atoms at either endpoint. [Bidirectional transfer](lean:D5/S3/Geometry/ProbabilityTransport/CompactSignedProfileTransfer.exists_feasible_transfer_of_uniform_cdf_error)
+
+The common-rank coupling moves each coordinate by at most $A\varepsilon$. Write $h$ as the difference of two normalized densities in $[l,u]$. Weight the coupling by those densities and take the target marginals, which preserve normalization and the density bounds. Their density difference is $k$. The integral discrepancy is controlled by the source absolute mass $\int|h|\,dP=2\int h_+\,dP\le2m$. [Peyré–Cuturi, §2.6, equations (2.35)–(2.36)](https://arxiv.org/pdf/1803.00567#page=35)
+
+The test $f_y(x)=\tfrac{B^2}{2}(x^2-y^2)_+$ has Lipschitz constant at most $B^2A$ on $[0,A]$, since positive part is 1-Lipschitz and $|x^2-z^2|\le 2A|x-z|$ there. The test error is at most $2mB^2A^2\varepsilon$ uniformly in $y\ge0$. Replacing the source quadratic test by the exact scaled survival kernel adds at most $mB^4A^4/G^2$, by integrating the pointwise approximation against $|h|\,dP$.
+
+For the inverse-ordinate reference, take $\nu=\mu_G|_{[0,A]}/\mu_G([0,A])$ for sufficiently large $G$. The strict cumulative estimate on $[0,A+1]$ gives the corresponding closed-ray estimate by taking the argument down to $x$ from above, including at $x=A$. Its leading term is $x/(\pi M)$, and the error after that term is uniformly $O_A(1/\log G)$. Dividing by the positive window mass, which tends to $A/(\pi M)$, gives $\varepsilon=O_A(1/\log G)$. This comparison uses profiles feasible under the normalized window law. Global mean compensation outside the window and the third coefficient of the recovery error remain open.
 
 ### Coordinate curvature from one timestamp per run
 
