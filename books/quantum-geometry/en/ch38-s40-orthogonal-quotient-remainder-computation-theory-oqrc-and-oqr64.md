@@ -43,6 +43,10 @@ Traditional computation models—one-dimensional Turing tapes and von Neumann po
    - **Tier-2 Bilocal Transition Core (`Brick2`) $\mathcal{B}_2 := \mathcal{T}_3(\mathbb{B} \times \mathbb{B}) \xrightarrow{\sim} \mathcal{B}_1^{\mathrm{out}} \times \mathcal{B}_1^{\mathrm{in}}$** ($\mathbb{F}_2$-dimension $6$, $64$ states): the diagonal $\Delta := \{(u, u) \mid u \in \mathcal{B}_1\} \cong \mathcal{B}_1$ has $8$ elements and its complement has $56$. The row-major index $8m+\ell$ maps $(101_2,010_2)$ to $42$ and $(010_2,101_2)$ to $21$. At a vertex $(m,111_2)$, flipping the least significant axis by $\ell \oplus 1$ gives $(m,110_2)$. Adding $1$ to the flat index gives $(m+1,000_2)$ for $0 \le m < 7$, carrying into the macro coordinate.
    - **Tier-3 Coarse-Graining Superoperator Envelope (`Brick3`) $\mathcal{B}_3 := \mathcal{T}_3(\mathcal{B}_1 \times \mathbb{B}) \xrightarrow{\sim} \mathcal{T}_3(\mathcal{B}_1) \times \mathcal{B}_1$** ($\mathbb{F}_2$-dimension $12$, $4096$ states): the right wiring projection $\pi_{\mathrm{macro}} : \mathcal{B}_3 \twoheadrightarrow \mathcal{B}_1$ is an $\mathbb{F}_2$-linear surjection of exact rank $\operatorname{rank}_{\mathbb{F}_2}(\pi_{\mathrm{macro}}) = \mathbf{3}$ and nullity $\dim_{\mathbb{F}_2}\ker(\pi_{\mathrm{macro}}) = \mathbf{9}$ (`3 + 9 = 12`), partitioning all $4096$ microstates uniformly into $8$ equinumerous fibers of size $2^9 = \mathbf{512}$ ($4096 = 8 \times 512$, matching [§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md) and [§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md) bit-for-bit under monomial nibble decoding)!
 
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="tensor-fibers" height="500"}
+Interactive $\mathcal{K}_{2,3}$ orthogonal tensor and $\pi_{\mathrm{macro}}$ fiber stage (`OMEGA//OQRC-64`): drag the 3D scene to orbit and drag the ring handle (or press arrow keys) to step through the $8$ uniform $512$-state fibers ($\operatorname{rank}_{\mathbb{F}_2} = 3$, $\operatorname{nullity} = 9$, $8 \times 512 = 4096$) (`NUM` / `MODEL`; open the [full lab](#oqrc-64-full-lab) to switch presets and lenses).
+:::
+
 ---
 
 ## 38.40.2 Fourteen General Frozen Anchors and Quotient–Remainder Operational Semantics ($\mathcal{M}_{\mathrm{QR}}$) {#sec-ch38-40-2}
@@ -82,6 +86,16 @@ Building on these anchors, we define the **Quotient–Remainder Abstract Machine
 3. **Canonical `PrimeZeck64` Storage Law (`13 bits` on `[2, 2, 0, 1]`, `manual derivation` / `NUM`)**:
    Adopting [§38.39.3](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md#sec-ch38-39-3)'s canonical LSB-first `11`-terminated Fibonacci universal code (fixed prime order `[2, 3, 5, 7, ...]`, one closing terminator bit per encoded axis, trailing zero exponents omitted), `encodePZ64` encodes a state $s = [e_1, \dots, e_k]$ via shifted values $m_i = e_i + 1$ with total width $L(s) = \sum_{i=1}^k (\lvert\operatorname{Zeck}(e_i+1)\rvert + 1)$. The encoding fits in one word exactly when $L(s) \le 64$. `decodePZ64` consumes each field through its first `11`, removes the final bit and subtracts $1$ from the decoded Fibonacci value. On $\mathrm{reg}_0 = [2, 2, 0, 1]$, the shifted vector $[3, 3, 1, 2]$ encodes as `0011` (`4 bits`, $3 = F_4$) $+$ `0011` (`4 bits`) $+$ `11` (`2 bits`, $1 = F_2$) $+$ `011` (`3 bits`, $2 = F_3$) $= \mathtt{0011001111011}$—occupying exactly **`13 bits`** (`9` payload $+$ `4` terminator bits, within the `64`-bit limit) and decoding losslessly back to `[2, 2, 0, 1]`!
 
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="qr-spacetime" height="500"}
+Interactive $\mathcal{M}_{\mathrm{QR}}$ rule-order stage (`OMEGA//OQRC-64`): switch among the on-stage `Coprime` (`5/2` and `7/3` commuting to `[1, 1, 1, 2]`), `Shared 5` (`5/2` and `3/5` diverging `[1, 3, 0, 1] != [1, 2, 1, 1]`), and `Add` (`9`-step carry-free `[4, 5, 0] -> [0, 0, 9]`) modes and scrub with the ring handle (`NUM` / `MODEL`).
+:::
+
+Packing the same baseline state $\mathrm{reg}_0 = [2, 2, 0, 1]$ into the canonical `11`-delimited `PrimeZeck64` bit layout demonstrates how $\mathcal{M}_{\mathrm{QR}}$ states live losslessly inside a single $64$-bit word:
+
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="prime-zeck64" height="500"}
+Interactive canonical `PrimeZeck64` `13`-bit encoding stage (`OMEGA//OQRC-64`): scrub the ring handle through the shifted exponents `[3, 3, 1, 2]` packed as `0011001111011` (`9` payload $+$ `4` terminator bits) and verify exact lossless decoding back to `[2, 2, 0, 1]` (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.40.3 Cut-Extension Proof Semantics ($\mathsf{Posit}[X]$) and Quotient–Homomorphism Complexity Separation {#sec-ch38-40-3}
@@ -97,6 +111,10 @@ In $\mathbf{OQRC}$, **computation** and **proof** are cleanly separated by wheth
    - **Determinant Homomorphism vs. Permanent Breakdown**: Over $\mathbb{Z}$, $\det(AB) = \det(A)\det(B)$ ([`mat2_det_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul)) and elementary row-remainder reduction $R_2 \leftarrow R_2 - 3R_1$ maps $A = \bigl(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\bigr)$ to upper-triangular $U = \bigl(\begin{smallmatrix}1&2\\0&-2\end{smallmatrix}\bigr)$ preserving $\det(A) = \mathbf{-2} = \det(U)$ identically—enabling polynomial-time Gaussian/Bareiss triangularization—whereas erasing alternating signs breaks row-remainder invariance at once ($\operatorname{perm}(A) = \mathbf{10} \neq \mathbf{-2} = \operatorname{perm}(U)$, with exact integer $\{0,1\}$-matrix permanent evaluation `#P`-complete by Valiant 1979, `literature results`; cf. [§38.29.1](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md#sec-ch38-29-1) noting that this structural diagnostic does *not* claim a complete characterization of $\mathrm{P}$ vs. $\mathrm{NP}$);
    - **Planted `32`-Clause `3-CNF` Landscape on `Klein64` (`42` vs. `21` Moat)**: On the explicit `32`-clause planted `3-CNF` formula $\Phi_{32}(w)$ of [§38.29.1](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md#sec-ch38-29-1) (defined via $y_i(w) = ((w \oplus 21) \gg i)\mathbin{\&}1$), exhaustive audit across all `64` assignments confirms that **`w = 42`** is the unique `32/32` global satisfying assignment, while its antipode **`w = 21`** sits at a `30/32` deceptive local maximum whose all `6` Hamming-1 neighbors $\{20, 23, 17, 29, 5, 53\}$ drop uniformly to **`29/32`**, trapping single-bit hill-climbing!
 
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="posit-x" height="500"}
+Interactive $\mathsf{Posit}[X]$ conservative extension and complexity-separation stage (`OMEGA//OQRC-64`): switch among the on-stage `Parity` (`64/64` witness equivalence and `2048 -> 42` CNF compression), `det / perm` (`-2 = -2` vs. `10 != -2` under row reduction), and `Moat` (`w = 42` at `32/32` vs. `w = 21` trapped at `30/32`) modes (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.40.4 The `OQR-64` Typed Register Architecture, Pentad Model $\mathfrak{C}_{\mathrm{OQRC}}$, Float-Free Audit, Open Frontiers, and Four-Tier Epistemic Accounting {#sec-ch38-40-4}
@@ -111,6 +129,10 @@ We assemble $\mathcal{K}_{2,3}$, $\mathcal{M}_{\mathrm{QR}}$, and $\mathsf{Posit
 | **`SUPEROP_12x5`** | $5 \times 12\text{-bit}$ $\mathcal{B}_3$ rings $+$ $4\text{-bit}$ Klein header (`60 + 4 = 64`) | Lossless `pack64`/`unpack64`; ring shift with $\pi_{\mathrm{macro}}$ (`12 → 3 + 9`) XOR header fold | Five-generation window with a `512 : 1` projection of the evicted ring |
 
 Inside this typed register layer, $\mathbf{OQRC}$ naturally supports a **proof-carrying finite-horizon verification model** (`MODEL`): untrusted external solvers or heuristic searchers discover candidate witnesses $X$ offline, while a tiny, zero-axiom deterministic verifier checks $\mathcal{D}_X(w, X) = 0$ and the final consequence strictly inside `OQR-64` register words before conservatively eliminating $X$.
+
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" preset="oqr64-register" height="500"}
+Interactive four-view `OQR-64` typed register stage (`OMEGA//OQRC-64`): switch among the on-stage `Tensor` (`TENSOR_2C2C`), `Bilocal` (`BILOCAL_Q64`), `Zeck` (`PRIME_ZECK64`), and `Superop` (`SUPEROP_12x5`) views to compare how one commodity `u64` word regroups bits without copying (`NUM` / `MODEL`).
+:::
 
 ::: {.definition #def-ch38-oqrc-formal-computation-and-oqr64-model title="Pentad Model of Orthogonal Quotient–Remainder Computation Theory (OQRC) and the OQR-64 Typed Register Architecture (MODEL)"}
 **Orthogonal Quotient–Remainder Computation Theory ($\mathbf{OQRC}$)** is packaged as the formal five-tuple $\mathfrak{C}_{\mathrm{OQRC}} := \bigl(\mathcal{K}_{2,3},\; \mathcal{M}_{\mathrm{QR}},\; \mathsf{Posit}[X],\; \mathfrak{R}_{\mathrm{OQR\text{-}64}},\; \mathcal{V}_{\mathrm{TCB}}\bigr)$ (unifying bare orthogonal types, prime-monoid transitions, conservative extension proofs, the four-view `OQR-64` register architecture, and proof-carrying finite-horizon verification carries **`MODEL`** status; all finite dimensions, ranks, commutativity traces, `13`-bit `PrimeZeck64` coding, `64/64` parity-extension equivalence, `det`/`perm` evaluations, and `32`-clause `3-CNF` counts carry **`manual derivation` / `NUM`** status anchored in [@thm-ch38-oqrc-omega-axiom-free-anchors]–[@thm-ch38-oqrc-quotient-machine-complexity-anchors]):
@@ -157,5 +179,11 @@ This section enforces the monograph's four-tier epistemic contract (matching ver
 ---
 
 **Stripped of every physical metaphor, Orthogonal Quotient–Remainder Computation Theory ($\mathbf{OQRC}$) stands cleanly on four formal pillars: carry-free $(\mathbf{2}, (\cdot)^3)$ tensor algebra $\mathcal{K}_{2,3}$ closing with exact rank-$3$ / nullity-$9$ ($512$-fiber) coarse-graining; prime-monoid quotient–remainder semantics $\mathcal{M}_{\mathrm{QR}}$ separating coprime spatial concurrency from shared-prime causal time and packing states cleanly in `PrimeZeck64` (`13 bits` for `[2,2,0,1]`); conservative $\mathsf{Posit}[X]$ extension proofs compressing exponential parity CNF (`2048 → 42`) alongside homomorphism vs. moat diagnostics; and the four-view `OQR-64` typed register architecture for proof-carrying finite-horizon verification.**
+
+<a id="oqrc-64-full-lab"></a>
+
+::: {.viz src="oqrc-formal-computation-and-oqr64-architecture-sandbox" height="620"}
+Full interactive `OMEGA//OQRC-64` laboratory for §38.40 / A192: switch among all five presets (`tensor-fibers`, `qr-spacetime`, `prime-zeck64`, `posit-x`, `oqr64-register`), toggle `NUM` and `MODEL` lenses, scrub steps with the ring handle or bottom transport bar, and inspect the live readouts and all $22$ linked Lean anchors (`NUM` / `MODEL`).
+:::
 
 With $\mathbf{OQRC}$ and `OQR-64` established as a formal theoretical computer science foundation, we translate them directly into five software and systems engineering domains, hybrid dual-track dispatch, and three audited executable prototypes in **[§38.41, *Engineering Applications of OQRC and `OQR-64` on Commodity 64-Bit Silicon*](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)** before proceeding to **[Chapter 39](ch39-axiom-omega-grand-unification.md)**.

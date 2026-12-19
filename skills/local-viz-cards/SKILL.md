@@ -1090,6 +1090,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.11.3 第 2 条（普适主频 ν<sub>0</sub> 四场勾股负载与爱因斯坦场方程收口）之后、第 3 条之前 | `af-gut-arc-field-unification-sandbox` · `einstein-pythagorean-clock-balance` |
 | 第三十九章 | §39.11.4 三种大统一范式六维可证伪对照表之后、末段分隔线 `---` 之前 | `af-gut-arc-field-unification-sandbox` · `afgut-ledger-split-vs-unify` |
 | 第三十九章 | §39.11 末（全章收官段之后） | `af-gut-arc-field-unification-sandbox` 完整实验室 |
+| 第三十八章 | §38.40.1 末（$\mathcal{K}_{2,3}$ 三阶包络与 $\pi_{\mathrm{macro}}$ $8 \times 512$ 纤维段之后、§38.40.2 之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `tensor-fibers` |
+| 第三十八章 | §38.40.2 末（`PrimeZeck64` `13` 位编码段之后、桥接段之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `qr-spacetime` |
+| 第三十八章 | §38.40.2 末（`reg0` 桥接段之后、§38.40.3 之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `prime-zeck64` |
+| 第三十八章 | §38.40.3 末（`32` 子句 `3-CNF` 护城河段之后、§38.40.4 之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `posit-x` |
+| 第三十八章 | §38.40.4 四视图表与携带证明验证段之后、定义 `def-ch38-oqrc-formal-computation-and-oqr64-model` 之前 | `oqrc-formal-computation-and-oqr64-architecture-sandbox` · `oqr64-register` |
+| 第三十八章 | §38.40 末（全节总结段之后、转入 §38.41 过渡段之前） | `oqrc-formal-computation-and-oqr64-architecture-sandbox` 完整实验室 |
 | 第三十八章 | §38.41.1 第 1 条末（`Posit[X]` 证明检查微内核与 $n = 12$ 偶校验 `2048 : 42` 扩域段之后、第 2 条之前） | `oqrc-oqr64-engineering-applications-sandbox` · `posit-x-circuit-microkernel` |
 | 第三十八章 | §38.41.1 末（原型 1 `Bitboard LogicNet` 的 `64 / 64` 全域规格等价段之后、§38.41.2 之前） | `oqrc-oqr64-engineering-applications-sandbox` · `bitboard-logicnet-64-safety-audit` |
 | 第三十八章 | §38.41.2 第 1 条末（原型 2 六素数资源池与第 2 波串行提交 `[2, 1, 0, 3, 1, 1]` 段之后、第 2 条之前） | `oqrc-oqr64-engineering-applications-sandbox` · `mqr-prime-mask-lockfree-waves` |

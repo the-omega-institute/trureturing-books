@@ -978,3 +978,22 @@ annihilates all four degree-20 directions. The sum of absolute coefficients is o
 Allow the two mixed directions in the degree-18 profile \((0,3,5,0,5,5)\) as well. A joint rational assignment satisfies all 118 mixed constraints on that profile and all 65 on the degree-20 profile. The exact maxima are less than \(477/1000\) and \(929/1000\), respectively. This joint assignment preserves the original reference mass and all zero- and two-slot readings. Its effect on a higher clipped profile can only arise when the changed degree-18 profile belongs to that profile's downward closure under station traces.
 
 The same change was replayed on the previously certified degree-20 profiles \((0,3,5,2,5,5)\) and \((0,5,5,2,3,5)\), keeping their degree-20 source coordinates. Each contributes 7,854 higher or nominal mixed bounds. All 15,708 pass, with exact maxima below \(837/1000\).
+
+### A second degree-20 obstruction with the reference mass free
+
+Consider the clipped profile \((0,1,5,2,5,7)\) at the lower readings of the recorded degree-18 assignment. Write \(d(u)=(0,1,5,2,5,u)\). The eight raw rows and signed numerators of their weights are as follows. Divide each numerator by \(2729581\).
+
+| \(u\) | Second-axis split | Signed numerator |
+| ---: | :--- | ---: |
+| 19 | \((0,1,1,1,1,0)\) | 34500 |
+| 19 | \((0,0,1,2,1,0)\) | 43125 |
+| 19 | \((0,1,0,2,1,0)\) | -251850 |
+| 13 | \((0,1,1,2,0,0)\) | -330106 |
+| 19 | \((0,1,2,1,0,0)\) | -310500 |
+| 19 | \((0,1,0,2,3,0)\) | -724500 |
+| 19 | \((0,1,0,1,2,0)\) | -310500 |
+| 19 | \((0,1,3,2,0,0)\) | -724500 |
+
+The weight absolute values sum to one. Exact station projection and harmonic lifting give a combination that annihilates all nine mixed directions at the clipped profile. Its value exceeds \(101/100\) at the recorded mass and lower readings. Its reference mass coefficient is \(-83361792/22129764055685\).
+
+The degree-eight single-axis row with station multidegree \((4,1,1,0,1,1)\) has mass coefficient \(64/11025\). Subtract its multiple \(-2872074240/4425952811137\) from the eight-row combination. The resulting form is independent of the reference mass, and the unit bounds imply an upper bound of \(4428824885377/4425952811137\). At the recorded lower readings it exceeds that bound by more than \(102/10000\). With all remaining source coordinates fixed, the sixteen degree-18 mixed coordinates in this form must therefore move by more than \(86/10^7\) in maximum norm.
