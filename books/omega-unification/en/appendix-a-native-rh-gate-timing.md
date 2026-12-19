@@ -275,7 +275,17 @@ The common-rank coupling moves each coordinate by at most $A\varepsilon$. Write 
 
 The test $f_y(x)=\tfrac{B^2}{2}(x^2-y^2)_+$ has Lipschitz constant at most $B^2A$ on $[0,A]$, since positive part is 1-Lipschitz and $|x^2-z^2|\le 2A|x-z|$ there. The test error is at most $2mB^2A^2\varepsilon$ uniformly in $y\ge0$. Replacing the source quadratic test by the exact scaled survival kernel adds at most $mB^4A^4/G^2$, by integrating the pointwise approximation against $|h|\,dP$.
 
-For the inverse-ordinate reference, take $\nu=\mu_G|_{[0,A]}/\mu_G([0,A])$ for sufficiently large $G$. The strict cumulative estimate on $[0,A+1]$ gives the corresponding closed-ray estimate by taking the argument down to $x$ from above, including at $x=A$. Its leading term is $x/(\pi M)$, and the error after that term is uniformly $O_A(1/\log G)$. Dividing by the positive window mass, which tends to $A/(\pi M)$, gives $\varepsilon=O_A(1/\log G)$. This comparison uses profiles feasible under the normalized window law. Global mean compensation outside the window and the third coefficient of the recovery error remain open.
+For the inverse-ordinate reference, take $\nu=\mu_G|_{[0,A]}/\mu_G([0,A])$ for sufficiently large $G$. The strict cumulative estimate on $[0,A+1]$ gives the corresponding closed-ray estimate by taking the argument down to $x$ from above, including at $x=A$. Its leading term is $x/(\pi M)$, and the error after that term is uniformly $O_A(1/\log G)$. Dividing by the positive window mass, which tends to $A/(\pi M)$, gives $\varepsilon=O_A(1/\log G)$. This comparison uses profiles feasible under the normalized window law.
+
+### Extending a restricted profile to the full reference law
+
+Let $P$ now be the full reference probability and $S$ a measurable window. Compute the window masses $p=\int_S h_+\,dP$ and $n=\int_S h_-\,dP$ against the unnormalized restriction of $P$. Fix bounds $0\le l\le1\le u$. Write $b=P(S^c)$, $\Delta=u-l$ and $m=\min(1-l,u-1)$. A measurable profile $h$ with $|h|\le\Delta$ almost everywhere on $S$ extends to a globally feasible profile precisely when
+$$
+\max(p,n)\le m,\qquad |p-n|\le\Delta b .
+$$
+Any mean-zero extension has equal positive and negative masses. These must dominate $p$ and $n$, and the complement must carry signed mass $n-p$. If $b>0$, the constant $(n-p)/b$ realizes that mass, stays within the absolute density cap and attains the minimum global positive mass $\max(p,n)$. If $b=0$, the criterion forces $p=n$ and the constant can be zero. This construction uses the original reference law and works when it has atoms. [Exact extension criterion](lean:D5/S3/Geometry/ProbabilityTransport/RestrictedSignedProfileExtension.extension_characterization)
+
+The bounded-density difference theorem realizes the extended profile as the difference of two normalized densities in $[l,u]$. For a test $K$ integrable over the complement and $b>0$, the outside term for this choice of extension is $(n-p)\int_{S^c}K\,dP/b$. Control of that term at the scale of the third recovery coefficient requires a further estimate on the weighted reference law. [Bounded-density difference](lean:D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference.exists_bounded_density_difference_iff)
 
 ### Coordinate curvature from one timestamp per run
 
