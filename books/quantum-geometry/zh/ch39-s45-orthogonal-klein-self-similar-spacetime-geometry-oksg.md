@@ -166,7 +166,7 @@ $$
 :::
 
 ::: {.problem #prob-ch39-oksg-continuum-action-mass-and-cosmology title="从离散 OKSG 导出连续爱因斯坦—嘉当—霍尔斯特作用量、无自由参数标准模型质量谱与实测宇宙学密度参数（OPEN）"}
-$\mathbf{OKSG}$ 形式时空模型 $\mathfrak{G}_{\mathrm{OKSG}}$（`MODEL`）诚实划定三道尚未闭合的理论物理与宇宙学前沿（`OPEN`，并参见 [@prob-ch38-klein16-einstein-cartan-holst-action-and-chiral-fermion-doubling]、[@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding]、[@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-logic] 与 [@prob-ch34-gravity-dynamics-and-coupling]）：
+$\mathbf{OKSG}$ 形式时空模型 $\mathfrak{G}_{\mathrm{OKSG}}$（`MODEL`）诚实划定三道尚未闭合的理论物理与宇宙学前沿（`OPEN`，并参见 [@prob-ch38-klein16-einstein-cartan-holst-action-and-chiral-fermion-doubling]、[@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding]、[@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge] 与 [@prob-ch34-gravity-dynamics-and-coupling]）：
 
 1. **连续统四维洛伦兹度规叶状涌现与爱因斯坦—嘉当—霍尔斯特作用量导出**：从无时间单侧离散复形 $\mathcal{K}_{16}^3$ 与有理折叠空间 $\mathfrak{M}_{\mathcal{K}}$ 严格取连续重整化极限，无自由参数导出含独立自旋联络的帕拉蒂尼—霍尔斯特引力—规范耦合作用量、牛顿引力常数 $G_N$ 及巴贝罗—伊米尔齐参数 $\gamma$，仍属未决开放问题；
 2. **单侧克莱因格点上的三代手征费米子谱与零空间静质量比**：利用 $\mathcal{K}_{16}$ 的零全局定向性绕开动量空间布里渊区环面上的尼尔森—二宫费米子加倍禁戒，并从 $9$-bit（$512$ 态）零空间与十六元数零因子流形 $G_2$ 无自由参数算出三代夸克与轻子的实测静质量比，严格保持开放；
