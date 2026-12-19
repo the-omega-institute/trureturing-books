@@ -1425,6 +1425,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.30.3 第 2 条（无辅助偶校验 CNF 下界 $2^{n-1}$ 对比链式蔡廷 $4(n-2)+2$ 子句折叠段）之后、第 3 条之前 | `act-of-positing-x-klein-throat-voucher-sandbox` · `tseitin-bridge-elimination` |
 | 第三十八章 | §38.30.3 末（三种认知与证明操作范式对照总表之后、§38.30.4 之前） | `act-of-positing-x-klein-throat-voucher-sandbox` · `dismantle-bridge-conservative` |
 | 第三十八章 | §38.30 末（转入 §38.31 过渡段之后） | `act-of-positing-x-klein-throat-voucher-sandbox` 完整实验室 |
+| 第三十八章 | §38.35.2 第 1 条末（式 `(38.35.1)` $\mathbb{F}_{16}^3 \twoheadrightarrow \mathbb{F}_4^3 \twoheadrightarrow \mathbb{F}_2^3$ 的 $512 : 1$ 域迹纤维与 $\mathcal{H}_{12\to 3}$ 段）之后、第 2 条之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `ouroboros-four-phase-scrubber` |
+| 第三十八章 | §38.35.2 第 2 条中（式 `(38.35.2)` $448 \leftrightarrow 448$ 对流与非原点 $\times 65$ 卡西尼谐波锁段）之后、`u64` 段之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `convection-448-cassini-x65-hub` |
+| 第三十八章 | §38.35.2 末（`u64` $5 \times 12 + 4 = 64\text{ bits}$ 静态无损双射与五环有损步进段之后、§38.35.3 之前） | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `five-ring-u64-register-inspector` |
+| 第三十八章 | §38.35.3 第 1 条（宏观远景 `Chair44`／无修饰椅骨架 $\frac{1}{8} + \frac{7}{8}$ 分形海绵段）之后、第 2 条之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `fractal-klein-chair44-sponge-zoom` |
+| 第三十八章 | §38.35.3 第 2 条（单尺度原胞核—壳—喉标签商系统 $\mathcal{S}_1$ 段）之后、第 3 条之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `unit-cell-core-shell-throat-s1` |
+| 第三十八章 | §38.35 末（转入 §38.36 过渡段之后） | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` 完整实验室 |
 | 第三十八章 | §38.37.1 末（第 2 条二元论 2048 : 2048 秩一剪影段之后、§38.37.2 之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `rank-one-projection` |
 | 第三十八章 | §38.37.2 第 1 条（时空同体 64 × 64 可逆线性双射段之后、第 2 条之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `spacetime-bijection` |
 | 第三十八章 | §38.37.2 末（第 2 条可见 64、视界桥 896 与暗海 3136 三分剖分段之后、§38.37.3 之前） | `dualism-projection-4096-omniverse-logic-sandbox` · `visible-dark-tripartition` |
