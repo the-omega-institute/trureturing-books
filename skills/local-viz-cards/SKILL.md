@@ -1090,6 +1090,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.11.3 第 2 条（普适主频 ν<sub>0</sub> 四场勾股负载与爱因斯坦场方程收口）之后、第 3 条之前 | `af-gut-arc-field-unification-sandbox` · `einstein-pythagorean-clock-balance` |
 | 第三十九章 | §39.11.4 三种大统一范式六维可证伪对照表之后、末段分隔线 `---` 之前 | `af-gut-arc-field-unification-sandbox` · `afgut-ledger-split-vs-unify` |
 | 第三十九章 | §39.11 末（全章收官段之后） | `af-gut-arc-field-unification-sandbox` 完整实验室 |
+| 第三十八章 | §38.41.1 第 1 条末（`Posit[X]` 证明检查微内核与 $n = 12$ 偶校验 `2048 : 42` 扩域段之后、第 2 条之前） | `oqrc-oqr64-engineering-applications-sandbox` · `posit-x-circuit-microkernel` |
+| 第三十八章 | §38.41.1 末（原型 1 `Bitboard LogicNet` 的 `64 / 64` 全域规格等价段之后、§38.41.2 之前） | `oqrc-oqr64-engineering-applications-sandbox` · `bitboard-logicnet-64-safety-audit` |
+| 第三十八章 | §38.41.2 第 1 条末（原型 2 六素数资源池与第 2 波串行提交 `[2, 1, 0, 3, 1, 1]` 段之后、第 2 条之前） | `oqrc-oqr64-engineering-applications-sandbox` · `mqr-prime-mask-lockfree-waves` |
+| 第三十八章 | §38.41.2 末（原型 3 `Jet3Q` 凯莱曲率与 `u64` 八叉树宽相命中第 `10` 号体素段之后、§38.41.3 之前） | `oqrc-oqr64-engineering-applications-sandbox` · `jet3-cayley-curvature-octree-broadphase` |
+| 第三十八章 | §38.41.3 末（场景 5 光滑数 `30 bits`、ZigZag SI 牛顿 `20 / 12 bits` 与混合双轨边界表之后、§38.41.4 之前） | `oqrc-oqr64-engineering-applications-sandbox` · `primezeck64-si-dimension-hybrid-dispatch` |
+| 第三十八章 | §38.41 末（转入第三十九章过渡段之后） | `oqrc-oqr64-engineering-applications-sandbox` 完整实验室 |
 | 第三十九章 | §39.12.1 第 3 条（全息干板对照与零微观条纹量子精化）之后、定义 `def-ch39-uniform-field-and-moire-slice` 之前 | `uniform-field-observer-slice-sandbox` · `isotropic-singlet-ontology` |
 | 第三十九章 | §39.12.2 第 2 条（多三维场莫尔超晶格拍频与亮峰／暗谷显影）之后、第 3 条之前 | `uniform-field-observer-slice-sandbox` · `tilted-slice-moire-emergence` |
 | 第三十九章 | §39.12.2 第 3 条（无底物搬运的相位扫掠与群速度护栏）之后、注记 `rem-ch39-haar-hologram-page-wootters-moire-literature` 之前 | `uniform-field-observer-slice-sandbox` · `phase-sweep-motionless-flow` |
