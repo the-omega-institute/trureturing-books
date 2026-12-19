@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "459d2ffd837fba830570f49209a3baf905f556aa",
-  "pinned_at": "2026-12-18T22:48:06Z",
+  "commit": "c962913e091c42d73363deac524d40392886f225",
+  "pinned_at": "2026-12-19T00:17:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20982,6 +20982,19 @@
       "statement_id": "sha256:a710bfe87914319a8255bff2f8b9c7a8de438e868f118a992acb2b5981789c2b",
       "line": 33,
       "signature": "theorem asymmetric_band_saturation {X : Type*} [MeasurableSpace X] (P remainder low high : Measure X) [IsProbabilityMeasure P] [IsFiniteMeasure remainder] [IsFiniteMeasure low] [IsFiniteMeasure high] (hsplit : remainder + low + high = P) (a b k : ℝ≥0) (ha : a ≤ 1) (hdown : k * b ≤ a) (hup : k * a ≤ b) (hbalance : (k : ℝ) * low.real univ = high.real univ) : ∃ common : Measure X, IsFiniteMeasure common ∧ common = remainder + (1 - k * b) • low + (1 - a) • high ∧ let down",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference.exists_bounded_density_difference_iff": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference",
+      "name": "CostTransport.exists_bounded_density_difference_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:99cb8d55c160e07b95b74d747c9a6283f1eb6afe476f7e342a6c568d83b52269",
+      "line": 25,
+      "signature": "theorem exists_bounded_density_difference_iff {X : Type*} [MeasurableSpace X] (P : Measure X) [IsProbabilityMeasure P] (h : X → ℝ) (hm : Measurable h) {lo upp : ℝ} : (∃ p q : X → ℝ, Measurable p ∧ Measurable q ∧ (∫ x, p x ∂P) = 1 ∧ (∫ x, q x ∂P) = 1 ∧ (∀ᵐ x ∂P, (lo ≤ p x ∧ p x ≤ upp) ∧ (lo ≤ q x ∧ q x ≤ upp)) ∧ (∀ᵐ x ∂P, p x - q x = h x)) ↔ (∫ x, h x ∂P) = 0 ∧ (∀ᵐ x ∂P, |h x| ≤ upp - lo) ∧ (∫ x, max (h x) 0 ∂P) ≤ min (1 - lo) (upp - 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
