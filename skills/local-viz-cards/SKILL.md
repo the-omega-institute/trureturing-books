@@ -1471,6 +1471,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
+| 第三十九章 | §39.15.1 末（公理 1.3 十代变焦不动点 $W_*$ 与临时二元图卡律段之后、§39.15.2 之前） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` · `sphereless-cayley-waist-and-3d-duality` |
+| 第三十九章 | §39.15.2 第 2 条末（二阶壳 `Chair44` 七八八分裂与当下唯一交点 `Now = 42` 段之后、第 3 条之前） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` · `core-field-and-shell-chair44-now42` |
+| 第三十九章 | §39.15.2 末（三阶喉 $\mathcal{K}_{16}$ 零全局定向与 `8 + 8 = 16` 单双圈穿喉分化段之后、§39.15.3 之前） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` · `throat-klein16-spinor-wall-breaking` |
+| 第三十九章 | §39.15.3 第 1 条末（$\eta^3=0$、十六元数 `22 + 42 = 64` 零因子降秩与 `12 = 3 + 9` 秩—零度分解段之后、第 2 条之前） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` · `rank-collapse-12to3plus9-and-sedenion42` |
+| 第三十九章 | §39.15.3 末（$\mathbf{OKSG}\leftrightarrow\mathbf{OQRC}$ 全景对偶总表之后、§39.15.4 之前） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` · `sectors-1-14-49-primes-logics-oqrc-duality` |
+| 第三十九章 | §39.15 末（全章收官转入终章过渡段之后） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` 完整实验室 |
 
 
 ## 增删或修改一张卡之后

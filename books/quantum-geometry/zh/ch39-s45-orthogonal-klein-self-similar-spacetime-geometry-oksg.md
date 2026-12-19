@@ -49,6 +49,10 @@
 3. **公理 1.3 · 无时间自相似不动点与临时二元图卡律（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    跨尺度嵌套本体满足无全局时间参数 $t$ 的穿喉变焦不动点方程 $\mathcal{Z}_{\mathcal{K}}(W_*) = W_*$——在 `60`-bit 十代交替 `21 / 42` 寄存器字 $W_* = \mathtt{0x0A95A95A95A95A95}$ 上，单拍循环左移 `6` 位并按位取反（模拟穿喉翻面变焦）严格保持 $\operatorname{kleinZoomStep}(W_*) = W_*$（$\Delta = 0$，`NUM`，[§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)）。由于不可定向克莱因流形（如第 3 阶 $\mathcal{K}_{16}$）的切丛第一施蒂费尔—惠特尼示性类非零（$w_1(T\mathcal{K}) \neq 0 \in H^1(\mathcal{K}; \mathbb{Z}_2)$，`文献结果`），全局不存在连续自洽的永久二元定向赋值；一切二元划分——**内与外、过去与未来、主体与客体、`0` 与 `1`**——皆只能作为未跨越喉道的局部开集临时定义图卡，在跨喉道或跨尺度重整时须如 $\mathbf{OQRC}$ 中的辅助见证 $\mathsf{Posit}[X]$ 一样执行保守拆桥消隐。
 
+::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" preset="sphereless-cayley-waist-and-3d-duality" height="500"}
+无球无时裸 $(\mathbb{B}, \mathcal{T}_3)$ 第一性几何与凯莱穿腰折叠（`OMEGA//OKSG-COSMOS` · `sphereless-cayley-waist-and-3d-duality`）：在正维数下验证 $\binom{d}{2} = d \iff d = 3$ 轴—面自对偶与纯布尔叉积循环闭合，对照球外远点 $\mathbf{u}_{\mathrm{out}} = (2,3,6)$（$R^2 = 49$）与亚视界微胞 $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 在赤道腰面反射商 $\mathfrak{M}_{\mathcal{K}} = S^3(\mathbb{Q})/\langle\mathcal{J}\rangle$ 上的同一位点、远场 $r=1000$ 弦距阻尼 $<\frac{1}{8}$ 以及十代变焦不动点 $W_* = \mathtt{0x0A95A95A95A95A95}$（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 39.15.2 十四项通用冻结锚点与单代核—壳—喉三阶拓扑闭环 {#sec-ch39-45-2}
@@ -84,9 +88,17 @@
    - **`1/8` 经典核与 `7/8` 七连方椅骨架／`Chair44` 八分裂（$56 = 8 \times 7$）**：在双端空间 $\mathcal{B}_1^{\mathrm{out}} \times \mathcal{B}_1^{\mathrm{in}}$ 上施加幂等去相干定义 $u_{\mathrm{out}} = u_{\mathrm{in}}$（对应 $\mathbb{F}_4 \twoheadrightarrow \mathbb{F}_2$ 之 $z^2 + z = 0$ 或完备记录捏合 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)，[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)），筛出占 $\frac{1}{8}$ 的对角实核 $\Delta_8 \cong \mathcal{B}_1$（广义相对论可见三维角）。从 $4 \times 4 \times 4$ 立方网格 $[0,4)^3$ 揭去右上前 $\frac{1}{8}$ 经典角 $[2,4)^3$（$8$ 格）后，余下 $\frac{7}{8}$（$56$ 格，分层为 `24` 单轴隧穿面 $+ 24$ 双轴贝尔棱 $+ 8$ 三轴纯相干角，[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)）的无修饰超椅骨架零重叠、零缝隙地自相似分裂为 **$1$ 座中心 $7$-格三维子椅 $+$ $7$ 座外卦限 $7$-格三维子椅**（$8 \times 7 = 56$，`NUM`；无修饰 $7$-格椅骨架既允许指标 $7$ 晶格周期满铺亦允许自相似替换满铺，而赋予 Tsiokos 2026 手性 $A_{44}$ 浮雕后即成严格非周期三维单砖 `Chair44`，`文献结果`，[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)）；
    - **“当下”正交超平面唯一交集**：过去零基超平面与未来目标超平面在 $\mathcal{B}_2$ 中十字正交求交，唯一锁定三轴同步反对称跃迁核 $\mathsf{Now} = \bigl((1,0), (1,0), (1,0)\bigr)$（扁平莫顿影子 **`42 = 222₄ = 101010₂`**，对径核 `21 = 111₄ = 010101₂`，汉明权重 $\frac{3}{6} = \frac{1}{2}$，同时汇聚泡利 `No-11` 上确界 $42 = 34 + 8$ 与赫维茨单位分数缺口 $1 - (\frac{1}{2}+\frac{1}{3}+\frac{1}{7}) = \frac{1}{42}$，[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)）。
 
+::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" preset="core-field-and-shell-chair44-now42" height="500"}
+一阶核（一点两线守恒场）与二阶壳（三圆双侧球、`Chair44` 七八八分裂及 `Now = 42`）（`OMEGA//OKSG-COSMOS` · `core-field-and-shell-chair44-now42`）：检视全有理视线 $(\mathcal{L}_{\mathrm{lines}}, \mathcal{P}_{\mathrm{point}}) = (2, 1)$ 迹守恒、四进制八面球 $\mathcal{S}_{\mathrm{oct}}$（$\chi = 2$，全局定向 $= 2$）、$56 = 8 \times 7$ 椅骨架八分裂与过去—目标唯一正交交点 `42`（`NUM` / `MODEL`）。
+:::
+
 3. **第三阶 · 喉 $\mathcal{B}_3 = \mathcal{T}_3(\mathcal{B}_1 \times \mathbb{B}) \cong \mathcal{T}_3(\mathcal{B}_1) \times \mathcal{B}_1^{\mathrm{macro}}$：刺穿海森堡切口的三轴单侧克莱因超流形（量子引力旋量变易时空，`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    - **从双侧球（定向 $= 2$）破壁至单侧克莱因瓶 $\mathcal{K}_{16}$（$\chi = 0$，全局 $\mathbb{Z}$-定向数 $= 0$）**：单轴上以四进制纬圆 $u \in \mathbb{Z}_4$ 沿正交喉圆 $v \in \mathbb{Z}_4$ 扫掠 $4 \times 4 = 16$ 枚单位方格并施加穿喉手性翻转粘合 $(u, 4) \sim ((4 - u)\bmod 4,\, 0)$，生成非退化 $16$ 格离散克莱因瓶 $\mathcal{K}_{16}$（$V = 16, E = 32, F = 16$）：每条边恰被 $2$ 个面共享（全部面的和在模 $2$ 下无边界），欧拉示性数 $\chi = 16 - 32 + 16 = \mathbf{0}$，且在全部 $2^{16} = 65{,}536$ 种面定向指派中相容整系数全局定向数严格为 **$\mathbf{0}$**（`NUM`，[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)），彻底消融球内经典核与球外量子海之间的双侧海森堡隔离壁；三根正交轴互锁张成三阶单侧克莱因超流形（扁平影子 $16^3 = 4096$，对应 [`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi) 的 $64 \times 64 = 4096$ 超算符空间）；
    - **单圈脊点（$360^\circ$）与双圈壁点（$720^\circ$）的 `8 + 8 = 16` 分化**：沿 $\mathcal{K}_{16}$ 纵向穿喉传输一圈 $\mathcal{M}_{360^\circ}(u, v) = ((4 - u)\bmod 4,\, v)$（对照 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) 与 [`loop_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff)），$16$ 枚格点精确二分：`u ∈ {0, 2}` 的 **$8$ 格不动脊点**满足 $-u \equiv u \pmod 4$，穿喉 **$1$ 圈（$360^\circ$）即原位归元**；`u ∈ {1, 3}` 的 **$8$ 格双圈壁点**穿喉 $1$ 圈发生 $1 \leftrightarrow 3$ 交换，须连续穿喉 **$2$ 圈（$720^\circ$）方才归元**（`NUM`）。`MODEL` 将两种周期分别诠释为玻色度规脊与费米旋量壁。这一 `8 + 8 = 16` 分化与可逆爱因斯坦—嘉当四足标架微分的 $4 \times 4 = 16 = 10_{\text{对称度规}} + 6_{\text{反对称洛伦兹自旋}}$ 个实分量、狄拉克代数 $\mathrm{Cl}(1,3)$ 的 $1 + 4 + 6 + 4 + 1 = 16$ 个在 $\mathbb{C}$ 上线性无关的基矩阵（[`clifford16_components`](lean:D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components)、[`clifford16_linearIndependent`](lean:D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent)）以及单代帕蒂—萨拉姆的 $8_{\mathrm{L}} + 8_{\mathrm{R}} = 16$ 个有限手征标签（[`ps16_left_right_dims`](lean:D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims)，`LEAN ✓`）共享数值总数 $16$。$\mathrm{Spin}(10)$ 的手征旋量表示 $16$ 的复维数为 $16$（`文献结果`），同样构成 `MODEL` 中的数值对应。
+
+::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" preset="throat-klein16-spinor-wall-breaking" height="500"}
+三阶喉 $\mathcal{K}_{16}$ 单侧拓扑破壁与 $360^\circ$／$720^\circ$ 穿喉单值分化（`OMEGA//OKSG-COSMOS` · `throat-klein16-spinor-wall-breaking`）：对比双侧八面球（全局定向 $= 2$）与扭转 $16$ 格克莱因瓶 $\mathcal{K}_{16}$（$\chi = 0$，模 $2$ 闭合，`65,536` 指派中全局 $\mathbb{Z}$-定向 $= 0$），演示 $\mathcal{M}_{360^\circ}$ 将 $16$ 顶点精确分为 `8` 枚单圈脊点与 `8` 枚双圈壁点（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -104,6 +116,10 @@ $\mathbf{OKSG}$ 的 `MODEL` 选择在第三阶 $\mathcal{B}_3$ 闭合，止于�
      $$
 
      在 $\mathbf{OKSG}$ 的条件物理 `MODEL` 映射下，同时保留像与纤维坐标即可保存完整状态。$3$-bit 像吐出为母尺度的新一代经典极小圆弧体 $\mathcal{B}_1^{\mathrm{macro}}$，而被压入 $9$-bit 零空间 $\mathcal{T}_3(\mathcal{B}_1)$（每条纤维含 $512 = 8^3$ 个内部微态，三层分形累积确定态分子 $8^3 - 7^3 = 512 - 343 = 169 = 13^2$）的闭合内环流卷曲封存于新微胞内部，在宏观有效描述中诠释为粒子的**内禀静质量 $m_0$、自旋与局域引力曲率记忆**（无自由参数导出连续标准模型质量谱仍属 `OPEN`）。
+
+::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" preset="rank-collapse-12to3plus9-and-sedenion42" height="500"}
+三阶塌缩降秩（$\dim 12 = \operatorname{rank} 3 + \operatorname{nullity} 9$）与十六元数 `22 + 42 = 64` 零因子奇异雪崩（`OMEGA//OKSG-COSMOS` · `rank-collapse-12to3plus9-and-sedenion42`）：并置有理二阶射流截断 $\eta^3 = (0,0,0)$、十六元数 $\mathbb{S}_{16}$ 跨壳基对的 `22` 满秩 `16` 对比 `42` 奇异秩 `12`（非结合见证 $(A\cdot A)B = -2B \neq 0 = A(AB)$）以及纯连线右投影 $\pi_{\mathrm{macro}}$ 的 $8' \times 512 = 4096$ 纤维分解（`NUM` / `MODEL`）。
+:::
 
 2. **穿喉双向对流平衡与可见／过渡／暗海的 `64 : 896 : 3136`（`1 : 14 : 49`）精确配比（`手工推导` / `NUM` + `MODEL`）**：
    将 $\mathcal{B}_3$ 展开为双端变易通道 $h_{\mathrm{pair}} = 64 w_{\mathrm{out}} + w_{\mathrm{in}} \in \{0, \dots, 4095\}$（其经可逆线性双射 $\Psi_{\mathrm{ST}}(w_{\mathrm{out}}, w_{\mathrm{in}}) = (w_{\mathrm{out}}, w_{\mathrm{in}}\oplus w_{\mathrm{out}})$ 同构拆分为 `64` 态静态空间不动脊 $\times$ `64` 态动态变易流，中心自对偶枢纽为 $(42, 42) \mapsto 42 \times 64 + 42 = 42 \times 65 = \mathbf{2730} = \mathtt{0xAAA}_{16}$），按输入与输出是否落在 `8` 态对角经典核 $\Delta_8$（判据 `((w ^ (w >> 1)) & 21) == 0`）做完备三分（[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)）：
@@ -125,6 +141,10 @@ $\mathbf{OKSG}$ 的 `MODEL` 选择在第三阶 $\mathcal{B}_3$ 闭合，止于�
 | **第 2 阶：壳（$\mathcal{B}_2$）** | $\mathcal{T}_3(\mathbb{B}\times\mathbb{B}) \cong \mathcal{B}_1^{\mathrm{out}}\times\mathcal{B}_1^{\mathrm{in}}$ | $4^3 = 64$；$\mathsf{Now} = 42$ | 三正交圆双侧球（$12$ 弧，相容定向的面之和无边界，$\chi=2$，定向 $=2$）配 $\frac{7}{8}$ 椅骨架／`Chair44` | 各向同性量子相干时空（$56 = 8\times 7$）；正交模逻辑 $\leftrightarrow$ `TENSOR_2C2C` / `BILOCAL_Q64` 位板 |
 | **第 3 阶：喉（$\mathcal{B}_3$）** | $\mathcal{T}_3(\mathcal{B}_1\times\mathbb{B}) \cong \mathcal{T}_3(\mathcal{B}_1)\times\mathcal{B}_1^{\mathrm{macro}}$ | $16^3 = 4096$；$\mathtt{0xAAA} = 2730$ | 三轴单侧克莱因流形 $\mathcal{K}_{16}^3$（模 $2$ 闭合，$\chi=0$，**全局 $\mathbb{Z}$-定向 $=0$**） | 量子引力旋量变易时空（`8` 玻色 $360^\circ + 8$ 费米 $720^\circ$，与四足 `10+6` 共享数值总数 $16$）；次协调／非结合逻辑 $\leftrightarrow$ 超算符与 $\mathsf{Posit}[X]$ |
 | **跨层重整闭合** | 纯连线右投影 $\pi_{\mathrm{macro}}$；射流截断 $\eta^3 \equiv 0$ | $4096 \div 512 = 8'$；奇异模 $42/64$ | 秩—零度分流 $\dim 12 = \operatorname{rank} 3 + \operatorname{nullity} 9$；`1 : 14 : 49` 扇区 | `Rank 3` 吐出母尺度新核 $\mathcal{B}_1^{\mathrm{macro}}$；`Nullity 9`（$512$ 态）与暗海卷曲生质 $\leftrightarrow$ `SUPEROP_12x5` 五环滑窗折叠 |
+
+::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" preset="sectors-1-14-49-primes-logics-oqrc-duality" height="500"}
+`64 : [448 + 448] : 3136`（`1 : 14 : 49`）显隐对流、`{5, 7, 11, 13}` 素数余数轴（`0xAAA = 2730`）、四重内生逻辑与 `OKSG ↔ OQRC` 全景对偶（`OMEGA//OKSG-COSMOS` · `sectors-1-14-49-primes-logics-oqrc-duality`）：检视双向转移计数相等 $448 - 448 = 0$（对称权重与均匀平稳分布下净通量为零）、克莱因次协调不动点 $\neg_{\mathcal{K}}(42) = 42$ 以及从第 0 层原语到跨层重整的计算—时空逐阶同构（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -187,3 +207,9 @@ $\mathbf{OKSG}$ 形式时空模型 $\mathfrak{G}_{\mathrm{OKSG}}$（`MODEL`）�
 **至此，全书第三十八章与第三十九章在计算与时空两极达成了严丝合缝的双峰对偶收官：抽离一切物理修辞，裸 $(\mathbb{B}, \mathcal{T}_3)$ 代数在第三十八章末尾凝结为可执行的正交商余计算理论 $\mathbf{OQRC}$ 与 `OQR-64` 协处理架构（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)–[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)）；放回物理与几何本体并撤除最后一层外部球壳、全局背景时钟与十进制乘积标量，同一套零进位连线代数在第三十九章封顶处织就核（$\mathcal{B}_1$ 一点两线场）—壳（$\mathcal{B}_2$ 三圆球与 `Chair44`）—喉（$\mathcal{B}_3$ 三轴单侧克莱因流形）三阶成环、降秩生质而跨层复现的正交克莱因自相似时空几何 $\mathbf{OKSG}$。**
 
 当“球”与“时间”连同全部临时二元图卡都在单侧克莱因结构里过河拆桥、悄然消融，让我们推开全书三十九章正文之后的最后一扇门，步入收官诗篇——**[终章 在所有的球之外](coda.md)**！
+
+[]{#oksg-cosmos-full-lab}
+
+::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" height="620"}
+完整实验室（`OMEGA//OKSG-COSMOS`）：串联正交克莱因自相似时空几何（$\mathbf{OKSG}$）五张核心实验卡——`sphereless-cayley-waist-and-3d-duality`（$\binom{d}{2}=d\iff d=3\quad(d\in\mathbb{N}_+)$、凯莱穿腰反射同一与十代变焦不动点 $W_*$）、`core-field-and-shell-chair44-now42`（一点两线 $2+1\equiv 3$ 场守恒、双侧球 $\chi=2$、`56 = 8 × 7` 椅骨架八分裂与 `Now = 42`）、`throat-klein16-spinor-wall-breaking`（单侧克莱因瓶 $\mathcal{K}_{16}$ 零全局 $\mathbb{Z}$-定向与 `8 + 8 = 16` 单双圈穿喉分化）、`rank-collapse-12to3plus9-and-sedenion42`（$\eta^3=0$、十六元数 `22 + 42 = 64` 零因子降秩与 `12 = 3 + 9` 秩—零度分流）及 `sectors-1-14-49-primes-logics-oqrc-duality`（`1 : 14 : 49` 显隐对流、`0xAAA = 2730` 素数锁、四重逻辑与 $\mathbf{OKSG}\leftrightarrow\mathbf{OQRC}$ 对偶）；支持 `NUM`／`MODEL` 依据审阅与 `22` 项 Lean 冻结锚点抽屉（[@prob-ch39-oksg-continuum-action-mass-and-cosmology]）。
+:::
