@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a516467419a25a2bbf2400f9efd1955034d8e415",
-  "pinned_at": "2026-12-19T13:03:50Z",
+  "commit": "668f6931dafc72ab740d561a3ef0fa0978f1e557",
+  "pinned_at": "2026-12-19T14:07:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52362,6 +52362,19 @@
       "statement_id": "sha256:146c79190dbdd27fdc6d77d1395c1db69b2ab9e49d96d8469f52ea71bd8bd6b3",
       "line": 305,
       "signature": "theorem referenceLaw_strictMass_twoTerms : ∃ G₀ C : ℝ, 1 < G₀ ∧ 0 ≤ C ∧ ∀ G, G₀ ≤ G → |referenceLaw.real (Ioi G) - (Real.log (G / (2 * Real.pi)) + 1) / (Real.pi * firstLiMass * G)| ≤ C * (Real.log G ^ 2 / G ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailAnchorDistortion.referenceLaw_tail_anchor_bounds": {
+      "module": "D5/S3/Weil/ZetaTail/TailAnchorDistortion",
+      "name": "D5.S3.Weil.ZetaTail.TailAnchorDistortion.referenceLaw_tail_anchor_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:e99fac77b7cc346cd6f16762b237ac9fc2e250da9680f5c47004db607800ebc6",
+      "line": 262,
+      "signature": "theorem referenceLaw_tail_anchor_bounds (s : ℝ) (hs : 2 < s) (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) : ∀ᶠ H : ℝ in atTop, let F",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

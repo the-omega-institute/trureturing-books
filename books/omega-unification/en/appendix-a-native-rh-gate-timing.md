@@ -405,6 +405,24 @@ A fixed positive tolerance $\epsilon$ gives an error at most $D_0+\dfrac{C_0}{\e
 
 For time bins $[1,4)$ and $[4,16]$ and readout bins $[0,1)$ and $[1,2]$, give unit masses to the allowed times $1,3,16,32$ and use $F(w)=\min(2,(w-1)/2)$. The first three times have readouts $0,1,2$ and the occupied pairs are $(0,0),(0,1),(1,1)$. Every map that keeps each of these three times in its own joint cell uses at least three sites. With fixed outside time $3$, each of the central atoms stays in place and the atom at $32$ moves to $3$. The integrated relative time cost is $29/32$ and the integrated absolute readout cost is $1$. The three-site lower bound applies to cell-preserving maps. The site budget and the two distortion bounds still have to be estimated along the actual weighted family at the required precision.
 
+#### Readout distortion on a strict tail with one site
+
+Use the reference ordinate law $P_0$ from [logarithmically damped ordinate recovery](#ou-rh-log-ordinate-recovery). Fix $s>2$ and let $S$ contain $P_0$-almost every ordinate. The strict tail $u>H$ is sent to one site, so its readout cost for a mark $r$ is $A_s(H,r)=\int_{u>H}|F_s(u)-r|\,dP_0(u)$. Use the original $P_0$ weights. Write $W_s(H)=\int_{u>H}F_s(u)\,dP_0(u)$ and $E_s(H)=5(\log H)^{1-s}/(\pi M)$, where $M$ is the paired Li normalization above.
+
+::: {.theorem #thm-ou-rh-strict-tail-anchor title="One-site absolute readout cost on the strict reference tail" lean="D5/S3/Weil/ZetaTail/TailAnchorDistortion.referenceLaw_tail_anchor_bounds"}
+For all sufficiently large $H$, every real $r$ satisfies $A_s(H,r)\ge W_s(H)-E_s(H)$. There is an allowed $v\in S\cap(H,4H]$ with $A_s(H,F_s(v))\le W_s(H)+E_s(H)$.
+:::
+
+::: proof
+The strict mass $m(H)=P_0((H,\infty))$ satisfies $m(4H)/m(H)\to1/4$. Thus for large $H$, at least half the mass is in $(H,4H]$. The readout increases on this tail. Set $b=F_s(4H)$ and compare the absolute deviation about $r$ with the excess $(F_s-b)_+$. For $r\le b$ the absolute deviation dominates pointwise. For $r>b$ it exceeds the excess by at least $r-b$ where $F_s\le b$ and by at least $-(r-b)$ elsewhere. Integrating and using the half-mass bound gives $A_s(H,r)\ge W_s(H)-b\,m(H)$. The band $(H,4H]$ has positive mass and meets $S$. Its selected readout lies in $[0,b]$, so the triangle inequality gives $A_s(H,F_s(v))\le W_s(H)+b\,m(H)$. For large $H$, the strict mass expansion gives $m(H)\le(5/4)\log H/(\pi M H)$. Since $F_s(4H)\le 4H/(\log H)^s$, the product $b\,m(H)$ is at most $E_s(H)$.
+:::
+
+Let $d_s(H)$ be the infimum of $A_s(H,F_s(v))$ over allowed sites $v\in S$, using the extension of $F_s$ below the high-ordinate range. The bounds and the [strict tail moment expansion](#thm-ou-rh-log-tail-two-terms) give
+$$
+d_s(H)=\frac{(\log H)^{2-s}}{\pi M(s-2)}+O\big((\log H)^{1-s}\big).
+$$
+For $L=\log(1/\epsilon)$ and $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, the optimal cost has order $L^{2-s}$, so a single tail site at this cutoff cannot give $o(L^{1-s})$ absolute readout distortion. For any choice $H=H(\epsilon)\to\infty$, the best one-site cost is $o(L^{1-s})$ exactly when $\log H/L^{(s-1)/(s-2)}\to\infty$. Indeed the normalized leading term is a positive constant times $\big(\log H/L^{(s-1)/(s-2)}\big)^{-(s-2)}$. An allowed site in the stated band achieves the same order of cost. The estimate concerns the positive reference measure on the ordinate tail. Joint survival error, multiple tail sites and the constrained signed-profile optimum require separate estimates.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
