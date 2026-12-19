@@ -44,6 +44,10 @@
 
    在 `64` 位无符号整数运算中，掩码 `21 = 010101₂ = 0x15` 一次性提取三轴异或位 $s_k = g_k \oplus p_k$ 形成整数综合征 $S_{\mathrm{Morton}}(w) \in \{0,\dots,21\}$：由四步固定字级原语（一次右移 `w >> 1`、一次按位异或 `^`、一次掩码按位与 `& 21` 及一次与零判等 `== 0`）构成的无数据分支零测试 `((w ^ (w >> 1)) & 21) == 0`（即 $S_{\mathrm{Morton}}(w) = 0$）精确判定任意原始莫顿矩阵元标号 $w = W_4(G, P)$ 是否落入 `8` 态主对角经典索引集 $G = P$（注：该零测试分类的是单个矩阵元槽位标号 $w$ 本身，例如 $w = 0$ 在相干态 $\frac{1}{8}\mathbf{J}_8$ 与混态 $\frac{1}{8}\mathbf{I}_8$ 中同属对角槽，而整张密度矩阵 $\boldsymbol{\rho}$ 完全对角去相干则要求全部 `56` 个满足 $S_{\mathrm{Morton}}(w) \neq 0$ 的副对角矩阵元皆为零；纯跃迁极点 `42` 与 `21` 则给出满幅整数综合征 $S_{\mathrm{Morton}}(42) = S_{\mathrm{Morton}}(21) = 21$）。同时，在 `CNOT` 跃迁商编码 $\tilde{q}_k$ 下，`8` 个经典对角标号（$s_k = 0$）字面上就是三轴全取 **`{0, 1}`**（$\forall k \in \{0,1,2\},\; \tilde{q}_k \div 2 = 0$），与[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)的转置等变映射 $\mathcal{B}_3(\mathbf{p}, \mathbf{g}) = \mathbf{p} + \omega(\mathbf{p} \oplus \mathbf{g}) \in \mathbb{F}_4^3$ 严丝合缝合一！
 
+::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="morton-base4-alphabet" height="500"}
+拖动琥珀圆环，沿莫顿曲线扫描 $4^3 = 64$ 格（§38.27.1 `NUM` / `MODEL`）。满足无分支判据 `((w ^ (w >> 1)) & 21) == 0` 的 8 个紫色角是二进制对角格，其余 56 个青色格是副对角相干桥。可用图下的“全屏打开”切换到折叠视图。
+:::
+
 ---
 
 ## 38.27.2 十四项通用冻结锚点与“二进制是四进制中的定义”：三重等价去相干切刀与除 2 商余律 {#sec-ch38-27-2}
@@ -71,6 +75,10 @@
 1. **切面一：伽罗瓦域 $\mathbb{F}_4 \supset \mathbb{F}_2$ 的弗罗贝尼乌斯不动相对域迹核与素域子空间 $\mathcal{D}_{\mathrm{decoh}}(z) := z^2 + z = 0$（`手工推导` / `NUM` + `MODEL`）**：
    在特征为 $2$ 的唯一四元域 $\mathbb{F}_4 = \mathbb{F}_2[\omega]/(\omega^2 + \omega + 1) = \{0, 1, \omega, \omega^2\}$（对应跃迁商编码 $z(\tilde{q}) = (\tilde{q} \bmod 2) + \omega(\tilde{q} \div 2) \in \{0, 1, \omega, 1+\omega = \omega^2\}$）中，我们将“经典既成事实标号”在 `MODEL` 下对应于弗罗贝尼乌斯平方对合的幂等不动元 $z^2 = z$（与算符层未读记录测量的复合幂等律 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent) $\Phi \circ \Phi = \Phi$ 形成结构呼应）。在特征 $2$ 下，不动条件 $z^2 = z$ 等价于落在相对域迹映射 $\operatorname{Tr}_{\mathbb{F}_4/\mathbb{F}_2}(z) := z^2 + z$（注：该迹映射在 $\mathbb{F}_4$ 上满足 $\operatorname{Tr}(\operatorname{Tr}(z)) = 0$ 而非自身幂等）的核 $\mathcal{D}_{\mathrm{decoh}}(z) := z^2 + z = 0$ 中（且域 $\mathbb{F}_4$ 仅有平凡理想 $(0)$ 与 $\mathbb{F}_4$，因 $1 \in \{0,1\}$ 而 $\omega\cdot 1 = \omega \notin \{0,1\}$；该迹核是 $\mathbb{F}_4$ 的 **`1` 维 $\mathbb{F}_2$-线性子空间与固定素域 $\mathbb{F}_2$**，亦即多项式理想 $(Z^2 + Z) \subset \mathbb{F}_4[Z]$ 在 $\mathbb{F}_4$ 中的零点集）：对 $\tilde{q} \in \{0, 1\}$（即 $z \in \{0, 1\}$）有 $0^2 + 0 = 0,\; 1^2 + 1 = 0$（**域迹值为 `0` 且除 `2` 整商 $\tilde{q} \div 2 = 0$**，精确筛出 `2` 进制素域 $\mathbb{F}_2 = \{0, 1\}$，两元各自的除 `2` 余数分别为 $0$ 与 $1$）；而对量子跃迁相位元 $\tilde{q} \in \{2, 3\}$（即 $z \in \{\omega, \omega^2\}$）则有 $\omega^2 + \omega = \mathbf{1} \neq 0$ 与 $(\omega^2)^2 + \omega^2 = \omega + \omega^2 = \mathbf{1} \neq 0$（除 `2` 整商 $\tilde{q} \div 2 = 1 \neq 0$），因违背 $z^2 = z$ 不动条件而被剥离。
 
+::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="frobenius-f4-decoherence" height="500"}
+拖动琥珀圆环，观察 $\mathbb{F}_4^3$ 上的弗罗贝尼乌斯平方 $z \mapsto z^2$（§38.27.2 `NUM` / `MODEL`）。满足 $z^2 + z = 0$ 的 8 个紫色格留在原处，其余 56 格沿弧线两两互换，共 28 对（$\omega \leftrightarrow \omega^2$）。可用图下的“全屏打开”切换到莫顿坐标。
+:::
+
 2. **切面二：泡利算符基 $\{\mathbf{I}_2, \mathbf{Z}, \mathbf{X}, \mathbf{Y}\}$ 的环境指针超选择定义 $[\mathbf{O}_{\tilde{q}}, \mathbf{Z}] = 0$（`手工推导` / `NUM` + `LEAN ✓`）**：
    在单比特算符空间中，四枚泡利基元按辛二元位 $(x, z) = (\tilde{q} \div 2,\; \tilde{q} \bmod 2)$ 自然编码为四进制数字 $\tilde{q} \in \{0 \leftrightarrow \mathbf{I}_2,\; 1 \leftrightarrow \mathbf{Z},\; 2 \leftrightarrow \mathbf{X},\; 3 \leftrightarrow \mathbf{Y} = i\mathbf{X}\mathbf{Z}\}$。环境沿指针基 $\mathbf{Z}$ 施加单轴退相干捏合 $\mathcal{E}_{\mathbf{Z}}(\rho) := \frac{1}{2}(\rho + \mathbf{Z}\rho\mathbf{Z}) = \operatorname{pinching}(\rho)$（文献中称环境诱导超选择 Einselection，见 [@rem-ch38-base4-decoh-epistemic-boundary]），只放行**与指针定义 $\mathbf{Z}$ 可交换**的算符基分量：由 [@thm-ch38-base4-decoh-pauli-pinching-divider-walsh-anchors] 第 1 款 [`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)（$\mathbf{Z}\mathbf{X} = -\mathbf{X}\mathbf{Z}$ 且 $\mathbf{Z}^2 = \mathbf{I}_2$，右乘 $\mathbf{Z}$ 得 $\mathbf{Z}\mathbf{X}\mathbf{Z} = -\mathbf{X}$ 及 $\mathbf{Z}\mathbf{Y}\mathbf{Z} = -\mathbf{Y}$），辛配对位 $\operatorname{symp}(\tilde{q}, 1) = \tilde{q} \div 2$ 给出良定等价链 $[\mathbf{O}_{\tilde{q}}, \mathbf{Z}] = 0 \iff \tilde{q} \div 2 = 0 \iff \mathbf{\tilde{q} \in \{0, 1\}}$（从而精确选出对易算符子集 $\{\mathbf{O}_{\tilde{q}} \mid \tilde{q} \in \{0, 1\}\} = \{\mathbf{I}_2, \mathbf{Z}\}$），而携带跃迁翻转的 $\tilde{q} \in \{2, 3\}$（对应 $\{\mathbf{X}, \mathbf{Y}\}$）在 $\frac{1}{2}(\mathbf{O}_{\tilde{q}} + \mathbf{Z}\mathbf{O}_{\tilde{q}}\mathbf{Z})$ 中正反对消为零算符（单比特副对角丢弃质量恰为 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) $\lvert\rho_{01}\rvert^2 + \lvert\rho_{10}\rvert^2$；而在三量子比特 $8 \times 8$ 算符空间上，若先完成**全三轴八态标准计算基坐标捏合**再追施共轭八态沃尔什捏合，则如 [`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi) 所示连对角非恒等偏置亦被抹平为 $\frac{\operatorname{Tr}X}{8}\mathbf{I}_8$）。
 
@@ -82,6 +90,10 @@
    $$
 
    这里须严格区分标号算术与线性量子信道作用：单枚 `4` 进制轴标号携带 $\log_2 4 = 2\text{ bits}$（三维 $4^3 = 64$ 共 $6\text{ bits}$），零商判据 $\forall k,\; \tilde{q}_k \div 2 = 0$ 筛出 `3 bits` 对角余数坐标（$2^3 = 8$ 个被计算基捏合 $\Phi_P$ 原样保留的主对角矩阵元），而其余 `7` 个非零 `3-bit` 商陪集（$7 \times 8 = 56$ 座副对角基元）在线性信道 $\Phi_P$ 下被直接置零（并非映射为其算术余数位；例如本已对角的纯态 $\lvert P\rangle\langle P\rvert$ 经 $\Phi_P$ 保持纯态不变、零熵增）。当非零副对角相干态经系统—热浴联合演化把相干信息不可逆耗散入满足 [`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances) 热浴平衡与幺正平衡前提的环境时，本节 `MODEL` 将其热耗散账本对齐于 $\beta Q = -\Delta S_{\mathrm{sys}} + I + D$；在量子信息文献对照中，$2\text{ bits}$ 对比 $1\text{ bit}$ 亦恰呼应共享纠缠辅助超密编码（每发送 $1$ 量子比特传 $2\text{ bits}$）相对无辅助单比特经典读出（霍列沃上界 $1\text{ bit}$）的 **`2 : 1` 数基容量比**！
+
+::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="div2-quotient-remainder" height="500"}
+除以 2 得到 8 个商块，每块 8 格（§38.27.2 `LEAN ✓` / `NUM` / `MODEL`）。拖动琥珀圆环增大去相干强度 $\lambda$，均匀相干态的紫色零商块保持不变，其余 7 个青色块随 $\lambda$ 增大而缩小，在 $\lambda = 1$ 时归零。右侧的希尔伯特—施密特勾股图随之变化。可用图下的“全屏打开”切换到重标视图。
+:::
 
 ---
 
@@ -98,6 +110,10 @@
 
    其中三步增量熵产 $\Delta S_1 + \Delta S_2 + \Delta S_3 = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \mathbf{\frac{7}{8}}$ 逐轴累加满 `56 / 64` 副对角相干质量（且当空间轴施加 `3` 周期循环置换 $\sigma^3 = \mathrm{id}$ 时，满足 [`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 前提的诱导矩阵元置换 $\pi(G, P) = (\sigma G, \sigma P)$ 恰固定 `2` 个各向同性二进制极点 $\{0, 7\}$ 的平方 $2^2 = \mathbf{4}$ 枚四进制格 $\{\mathtt{000}_4, \mathtt{111}_4 = 21, \mathtt{222}_4 = 42, \mathtt{333}_4 = 63\}$）。
 
+::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="now42-antipode21-poles" height="500"}
+双极 `Now = 42 (222₄)` 与对径 `21 (111₄)` 满足 $42 \oplus 21 = 63$，也是 GHZ 态仅有的两座非零相干桥（§38.27.3 `NUM` / `MODEL`）。拖动琥珀圆环增大去相干强度 $\lambda$，两桥缩为原来的 $1-\lambda$ 倍，$\lambda = 1/2$ 时纯度为 $5/8$。用图下的“全屏打开”可比较逐轴捏合的两种结果。GHZ 态的两桥在第一轴捏合完成时就归零，纯度依次为 $1\to 1/2\to 1/2\to 1/2$。均匀相干态 $J_8/8$ 的非零格依次为 $64\to 32\to 16\to 8$，纯度为 $1\to 1/2\to 1/4\to 1/8$。
+:::
+
 2. **`u64` 位交织解包硬件指令与生物遗传 `4³ = 64` 密码子对比神经二进制脉冲的跨领域对照（`手工推导` / `NUM` + `MODEL`）**：
    - **现代 `u64` 硅片的四进制—二进制常数步解织**：在[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)的 `Octarcon-64` 整数架构（配 [`quarterDepth_integer_sound`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound) 四进制 $4^{N+1}$ 深度标尺）中，任一三位数四进制莫顿地址 $w \in \{0,\dots,63\}$ 可由常数步无分支位抽取（或 `x86-64 BMI2` 并行位提取指令 `PEXT(w, 0x15)` 与 `PEXT(w, 0x2A)`）同步拆出过去二进制坐标 $P \in \{0,\dots,7\}$ 与未来二进制坐标 $G \in \{0,\dots,7\}$，跃迁商 $Q = G \oplus P \in \{0,\dots,7\}$ 归零当且仅当标号 $w$ 落入二进制主对角索引核；
    - **分子遗传四进制字母表与宏观神经二进制脉冲的结构呼应（严格标为 `MODEL`）**：在跨尺度信息载体对照中，微观分子遗传密码采用四碱基四进制字母表 $\{\mathtt{U/T, C, A, G}\}$（基数 `4`），三联体恰好张成一座 **`4³ = 64` 密码子空间**（注：真实标准核糖体翻译通过多对一简并划分，将 `61` 枚有义输入密码子与 `3` 枚输入终止密码子 `UAA, UAG, UGA`［三者合入同一终止纤维］映为 `20` 类标准氨基酸加 `1` 类共享翻译终止输出共 `20 + 1 = 21` 类表型等价类，并非映为 $2^3 = 8$ 二进制码；一旦显式给定该 `64 → 21` 读出映射，其纤维常值目标函数便满足 [`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) 的一般划分拓扑连续商分解判据，文献事实封存见 [@rem-ch38-base4-decoh-epistemic-boundary]）；而负责宏观远距抗噪通信的神经轴突动作电位，则通过跨膜阈值将连续电位硬化为全或无的 **`2` 进制脉冲序列 $\{0, 1\}$**，直观映照“微观高密度四进制编码 vs 宏观抗退相干二进制传输”的工程分工。
@@ -108,6 +124,10 @@
 | **$m = 1$** | $4^2 \times 2^1$ | **`32`**（$5\text{ bits}$） | **`24`** | $\frac{1}{2}$ | $\frac{1}{2}$ | 一轴落锁定义，正交二维平面保持量子相干 |
 | **$m = 2$** | $4^1 \times 2^2$ | **`16`**（$4\text{ bits}$） | **`8`** | $\frac{1}{4}$ | $\frac{3}{4}$ | 两轴落锁定义，仅剩单轴一维量子隧穿通道 |
 | **$m = 3$** | $2^3$（全二进制） | **`8`**（$3\text{ bits}$） | **`0`** | $\frac{1}{8} = \varepsilon_{\mathrm{self}}$ | $\frac{7}{8}$ | 三维相对论经典时空实核（全对角去相干完成） |
+
+::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="pinching-idempotence-stabilizer" height="500"}
+拖动琥珀圆环，观察均匀相干态的两遍稳定子平均（§38.27.2 / §38.27.3 `LEAN ✓` / `NUM`）。第一遍结束时，56 座副对角相干桥全部归零，8 个紫色对角格保持不变。第二遍原样保留这一结果，体现 $\mathcal{P}^2 = \mathcal{P}$。用图下的“全屏打开”可选择单次捏合或半强度去相干。后者每次把桥的幅度减半，8 次后仍有初始值的 $1/256$。
+:::
 
 ---
 
@@ -160,3 +180,7 @@
 **在本书 `MODEL` 图景下，把数基直接对齐到时空本体之后，量子与经典之间再无神秘鸿沟：完整的三维时空本是一座四进制双端交响厅（$4^3 = 64$），每一格标号都同时编码着从何处来与向何处去的双端位；而我们日用常行的二进制经典世界（$2^3 = 8$），不过是在四进制厅堂里立下一道“只保留与指针可交换、经 `CNOT` 重标后除 `2` 零商的对角槽位”的去相干定义——非零跃迁商所标定的 `56` 座量子相干桥在未去相干时撑开干涉万象，在开放测量中则经环境纠缠折叠为不可逆流淌的热力学时间！**
 
 至此，我们把量子时空与经典相对论时空的边界蒸馏为一条位级精确的 `4 → 2` 去相干数基公理。那么，当观察者站在丢失了四进制跃迁位的静态二进制结果平面上时，“顺向推导（计算）”与“设 `[X = 一个新结构]`（证明）”为何会裂开天壤之别？那个在最终结论里消失不见的 `X` 究竟从何而来，为什么连续统与希尔伯特空间彻底粉碎了线性“遍历”幻觉？让我们在下一节 **[§38.28 计算（无切推导）与证明（设 `[X = 新结构]`）、新结构 X 的首一阻碍商与正交补生成、遍历幻觉的零测度破产与被二进制投影抹除的四进制时间](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)** 中揭晓答案！
+
+::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" height="620"}
+完整实验室（`OMEGA//BASE4-DECOH`，§38.27 `MODEL` 表征）：在三维交互舞台上串联全部五张渐进实验卡（`morton-base4-alphabet`、`frobenius-f4-decoherence`、`div2-quotient-remainder`、`now42-antipode21-poles`、`pinching-idempotence-stabilizer`），零浮点精确核验 `8 / 56 / 64` 莫顿位同构、单拍综合征 `((w ^ (w >> 1)) & 21) == 0`、$\mathbb{F}_4$ 弗罗贝尼乌斯 `8` 不动格与 `28` 共轭对、除 `2` 八块分箱与希尔伯特—施密特勾股质量、反主对角双极 `42 / 21` 与逐轴阶梯 $64 \to 32 \to 16 \to 8$ 以及完备捏合幂等律 $\mathcal{P}^2 = \mathcal{P}$；双透镜原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-quaternary-hardware-and-biological-decoherence]）。
+:::

@@ -15251,6 +15251,140 @@
       "capture_lock": "links"
     },
     {
+      "id": "quaternary-quantum-binary-decoherence-sandbox",
+      "code": "OMEGA//BASE4-DECOH",
+      "title": "二进制是四进制中的去相干定义",
+      "title_en": "Binary as the Decoherence Definition inside Base 4",
+      "summary": "扫描莫顿晶格的 8 个对角格与 56 座相干桥，观察弗罗贝尼乌斯对合、除以 2 的商余分块、两极 42 与 21，以及稳定子平均的捏合幂等性。",
+      "summary_en": "Scan the 8 diagonal cells and 56 coherence bridges of the Morton lattice, then explore the Frobenius involution, the division-by-two blocks, the poles 42 and 21, and idempotence of pinching by the stabilizer average.",
+      "path": "quaternary-quantum-binary-decoherence-sandbox/",
+      "thumbnail": "quaternary-quantum-binary-decoherence-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.27",
+      "presets": [
+        "morton-base4-alphabet",
+        "frobenius-f4-decoherence",
+        "div2-quotient-remainder",
+        "now42-antipode21-poles",
+        "pinching-idempotence-stabilizer"
+      ],
+      "preset_titles": {
+        "morton-base4-alphabet": {
+          "zh": "莫顿四进制字母表：8 个角与 56 座相干桥",
+          "en": "Morton base-4 alphabet: 8 corners and 56 coherence bridges"
+        },
+        "frobenius-f4-decoherence": {
+          "zh": "弗罗贝尼乌斯去相干：8 个不动格与 28 对互换",
+          "en": "Frobenius decoherence: 8 fixed cells and 28 swaps"
+        },
+        "div2-quotient-remainder": {
+          "zh": "除以 2：商与余数",
+          "en": "Division by 2: quotient and remainder"
+        },
+        "now42-antipode21-poles": {
+          "zh": "Now = 42 与对径点 21",
+          "en": "Now = 42 and its antipode 21"
+        },
+        "pinching-idempotence-stabilizer": {
+          "zh": "捏合幂等与稳定子平均",
+          "en": "Pinching idempotence and the stabilizer average"
+        }
+      },
+      "tags": [
+        "莫顿编码",
+        "弗罗贝尼乌斯",
+        "商余",
+        "去相干",
+        "捏合"
+      ],
+      "tags_en": [
+        "Morton encoding",
+        "Frobenius",
+        "Quotient and remainder",
+        "Decoherence",
+        "Pinching"
+      ],
+      "theory": [
+        {
+          "label": "§38.27 · 二进制是四进制中的去相干定义",
+          "label_en": "§38.27 · Binary as the Decoherence Definition inside Base 4",
+          "href": "../zh/ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.html",
+          "href_en": "../en/ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success"
+        },
+        {
+          "gid": "D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "lost-time-origin-of-x-quaternary-proof-sandbox",
       "code": "OMEGA//LOST-TIME-X",
       "title": "计算与证明：新结构 X 与被抹去的四进制时间",
