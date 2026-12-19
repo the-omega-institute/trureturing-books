@@ -1,4 +1,4 @@
-# 38.44 从传统命令式程序到 `OQR-64` 的空间升维编译：四步去序列化管线、`Posit[X]` 进位暂存与超算符平方倍增、零公理翻译等价验证及 $\mathbf{NC}$ 对比 $\mathbf{P}$-完全可并行化边界 {#sec-ch38-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary}
+# 38.44 从传统命令式程序到 `OQR-64` 的空间升维编译：四步去序列化管线、`Posit[X]` 进位暂存与超算符平方倍增、有界窗口翻译等价验证及 $\mathbf{NC}$ 对比 $\mathbf{P}$-完全可并行化边界 {#sec-ch38-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary}
 
 > “可以把传统程序翻译过来，但这种翻译不能是‘逐条汇编指令的一对一仿射模拟’，而是一场‘去序列化与空间升维（Spatial Lifting）’的编译变换：在静态分析阶段把传统程序里的三种伪时间（循环排队、分支跳转、算术进位链）剥离折叠为单枚或多枚 `uint64` 的并行空间连线，只把不可交换的真因果依赖留给时钟节拍。”
 

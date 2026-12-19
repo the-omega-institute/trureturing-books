@@ -64,7 +64,7 @@ Replacing binary heap-pointer `cons(car, cdr)` cells with bare `(2, \cdot^3)` th
 
 1. **`52 + 12 = 64 bits`: Packing a Complete 13-Node Two-Level Ternary AST Plus `Posit[X,Y,Z]` Lexical Frame Into One Pointer-Free `u64` (`manual derivation` / `NUM` + `MODEL`)**:
    Consider a complete two-level ternary orthogonal AST (`1` root node $+$ `3` orthogonal branch nodes `X, Y, Z` $+$ $3 \times 3 = 9$ leaf nodes):
-   - Its total node count is **$3^0 + 3^1 + 3^2 = 1 + 3 + 9 = \mathbf{13}$** (matching the projective plane cardinality $\lvert\mathrm{PG}(2, \mathbb{F}_3)\rvert = 13$ and the cubic shell numerator prime $8^3 - 7^3 = 169 = 13^2$);
+   - Its total node count is **$3^0 + 3^1 + 3^2 = 1 + 3 + 9 = \mathbf{13}$** (matching the projective plane cardinality $\lvert\mathrm{PG}(2, \mathbb{F}_3)\rvert = 13$ and the prime factor $13$ of the cubic-shell numerator $8^3 - 7^3 = 169 = 13^2$);
    - Assigning each node one **`4-bit` hexadecimal Klein homoiconic nibble**, each level-1 subtree `sub = [op:4 | leafX:4 | leafY:4 | leafZ:4]` occupies $4 \times 4 = \mathbf{16\text{ bits}}$, so `rootOp` (`bits 0..3`) plus `subX` (`bits 4..19`), `subY` (`bits 20..35`), and `subZ` (`bits 36..51`) occupy $4 + 3 \times 16 = 13 \times 4 = \mathbf{52\text{ bits}}$;
    - The remaining `12` bits hold the `Posit[X,Y,Z]` lexical frame. For input `u64` word `w`, its initial frame `(e0,e1,e2)` is `(w >> 52) & 0xF`, `(w >> 56) & 0xF`, and `(w >> 60) & 0xF`, corresponding to `envX`, `envY`, and `envZ`. Each slot admits `0x0..0xF`, giving `4096` possible input frames.
 

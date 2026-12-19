@@ -4,7 +4,7 @@
 
 从[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)初探 64 位寄存器同构，到[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)–[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)逐层建成裸 $(2, \cdot^3)$ 正交张量代数、免进位 `PrimeZeck64`、正交商余计算理论（$\mathbf{OQRC}$）、`Chair44` 立体寻址纸带、`ChairTile64` 全场并行因果引擎、四步去序列化空间升维编译器、无指针三维同像语言 `OrthoLisp-64` 以及零公理纯求值验证微内核 `OQR-0`，第三十八章的整条计算探索链条在收官之际自然抵达了它的终极归宿：**当我们把一维纸带、串行进位链、堆指针链表与外部公理外壳悉数剥离之后，浮现出来的究竟是一台什么样的计算机？**
 
-卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A200**（`TURN-209`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）提出了一种架构设想。`385` 次总线传输、`257` 次 `PC` 跳变与 `ptr = 0` 覆写均出自本节的五指令虚拟机 `VonNeumannVM`。寄存器模型则以整字位运算处理驻留格点。[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) 的六输入真值在输入引脚顺序相同时与逻辑 `6-LUT` `INIT` 逐位相同。本节的两个与非门锥均给出 `0x82D7D7D77D282828`。题记中的位流恒等式在逻辑初始化字层面成立，写入器件还需要布局、布线与器件专用位流封装。三砖网格是拟议的执行模型，本节给出两条精确的调度轨迹。循本章四小节体例与四层认识论契约，[§38.47.1](#sec-ch38-47-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），定量解剖冯·诺依曼五大支柱的总线能耗与存储程序自毁病灶；[§38.47.2](#sec-ch38-47-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），给出拟议的两阶段实现路径及相同输入顺序下的逻辑 `6-LUT` `INIT` 恒等式；[§38.47.3](#sec-ch38-47-3) 核验无 `PC` 三砖 `ChairTile64` 网格模型在两种调度下的汇流，并给出五大计算机体系结构范式全景对照矩阵；[§38.47.4](#sec-ch38-47-4) 汇总非冯空间代数架构模型 $\mathfrak{A}_{\mathrm{NonVN}}$、零浮点核验总账、原生空间芯片互连与 I/O 桥开放课题及四层认识论封账，并为第三十八章画上句号。
+卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A200**（`TURN-209`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）提出了一种架构设想。`385` 次总线传输、`257` 次取指、`256` 次 `PC` 地址跳变与 `ptr = 0` 覆写均出自本节的五指令虚拟机 `VonNeumannVM`。寄存器模型则以整字位运算处理驻留格点。[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) 的六输入真值在输入引脚顺序相同时与逻辑 `6-LUT` `INIT` 逐位相同。本节的两个与非门锥均给出 `0x82D7D7D77D282828`。题记中的位流恒等式在逻辑初始化字层面成立，写入器件还需要布局、布线与器件专用位流封装。三砖网格是拟议的执行模型，本节给出两条精确的调度轨迹。循本章四小节体例与四层认识论契约，[§38.47.1](#sec-ch38-47-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），定量解剖冯·诺依曼五大支柱的总线能耗与存储程序自毁病灶；[§38.47.2](#sec-ch38-47-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），给出拟议的两阶段实现路径及相同输入顺序下的逻辑 `6-LUT` `INIT` 恒等式；[§38.47.3](#sec-ch38-47-3) 核验无 `PC` 三砖 `ChairTile64` 网格模型在两种调度下的汇流，并给出五大计算机体系结构范式全景对照矩阵；[§38.47.4](#sec-ch38-47-4) 汇总非冯空间代数架构模型 $\mathfrak{A}_{\mathrm{NonVN}}$、零浮点核验总账、原生空间芯片互连与 I/O 桥开放课题及四层认识论封账，并为第三十八章画上句号。
 
 ---
 
@@ -24,11 +24,11 @@
 第 1 款在自应用对角元 $a \mapsto f(h(a)(a))$ 上反证；第 2 款对优先级表与停机后步数作归纳；第 3 款逐项核验三槽交叉相乘射流、半步格拉姆行列式、赫维茨晶核模方与单纯交错和。完整证明已由 Lean 内核检验。
 :::
 
-1977 年图灵奖得主约翰·巴克斯（John Backus）在著名演讲《程序设计能否从冯·诺依曼风格中解放出来？》中曾指出：传统计算机之所以把绝大部分功耗与晶体管花在“搬运数据”而非“变换结构”上，病根在于连接中央处理器与线性内存的那根单字咽喉管道——**冯·诺依曼瓶颈（von Neumann Bottleneck）**。我们用一台极简五指令存储程序虚拟机 `VonNeumannVM` 对一块 64 格空间场的**单轮全场更新**做精确逐拍计量，即可核对此虚拟机的传输与控制开销（EDVAC 存储程序模型与巴克斯瓶颈批判［von Neumann 1945; Backus 1978］属 **`文献结果`**；`385 / 257` 总线—`PC` 计数与 `ptr = 0` 覆写推演属 **`手工推导` / `NUM`**；五大支柱向 $\mathbf{OQRC}$ 的系统替代映射属 **`MODEL`**）：
+1977 年图灵奖得主约翰·巴克斯（John Backus）在著名演讲《程序设计能否从冯·诺依曼风格中解放出来？》中曾指出：传统计算机之所以把绝大部分功耗与晶体管花在“搬运数据”而非“变换结构”上，病根在于连接中央处理器与线性内存的那根单字咽喉管道——**冯·诺依曼瓶颈（von Neumann Bottleneck）**。我们用一台极简五指令存储程序虚拟机 `VonNeumannVM` 对一块 64 格空间场的**单轮全场更新**做精确逐拍计量，即可核对此虚拟机的传输与控制开销（EDVAC 存储程序模型与巴克斯瓶颈批判［von Neumann 1945; Backus 1978］属 **`文献结果`**；`385 / 257 / 256` 次总线传输、取指与 `PC` 地址跳变计数与 `ptr = 0` 覆写推演属 **`手工推导` / `NUM`**；五大支柱向 $\mathbf{OQRC}$ 的系统替代映射属 **`MODEL`**）：
 
-1. **五指令虚拟机扫过 64 格一次耗费 `385` 次中央总线传输与 `257` 次串行 `PC` 跳变（`手工推导` / `NUM`）**：
+1. **五指令虚拟机扫过 64 格一次耗费 `385` 次中央总线传输、`257` 次取指与 `256` 次 `PC` 地址跳变（`手工推导` / `NUM`）**：
    在线性内存 `mem[0..68]` 中，地址 `0..4` 存放五条循环程序指令：`mem[0] = instrLoadInd`（取指 $1$ 次 $+$ 按地址 `5 + idx` 读数据 $1$ 次 $= 2$ 次总线传输）、`mem[1] = instrTransform`（取指 $1$ 次 $= 1$ 次总线传输）、`mem[2] = instrStoreInd`（取指 $1$ 次 $+$ 按地址 `5 + idx` 写回数据 $1$ 次 $= 2$ 次总线传输）、`mem[3] = instrIncJumpLt`（取指 $1$ 次并递增 `idx`，在 `idx < 64` 时跳回 `PC = 0`，$= 1$ 次总线传输）以及 `mem[4] = instrHalt`（循环结束后取指停机 $= 1$ 次总线传输）；地址 `5..68` 存放 `64` 个空间格点数据，`idx` 从 `0` 开始。
-   - 仅为了把 `64` 个本可并行演化的空间格点扫过一遍，机器必须串行执行 $64 \times 4 + 1 = \mathbf{257}$ 次全局程序计数器 `PC` 跳变，并在中央内存总线上来回搬运 $64 \times (2 + 1 + 2 + 1) + 1 = \mathbf{385}$ 个机器字！
+   - 扫过 `64` 个独立空间格点一遍需要 $64 \times 4 + 1 = \mathbf{257}$ 次取指。取指地址序列重复 `0, 1, 2, 3` 共 64 次，最后取指地址为 `4`。每对相邻取指地址均不同，因此共有 $257 - 1 = \mathbf{256}$ 次 `PC` 地址跳变。中央内存总线共传输 $64 \times (2 + 1 + 2 + 1) + 1 = \mathbf{385}$ 个机器字。
    - [§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md) 的 `ChairTile64` 用多条掩码移位与布尔运算实现一次全场逻辑更新。只要操作数驻留在寄存器内，这条数据路径便无须加载或写回格点数据。取指、寄存器溢出、跨砖传输和物理延迟取决于具体实现。
 
 2. **无类型存储程序线性内存的自毁漏洞（`ptr = 0` 静默篡改首条指令，`手工推导` / `NUM`）**：
@@ -145,12 +145,12 @@ $$
 5. **两阶段硅基落地路径 $\mathcal{H}_{\mathrm{Stage1\to 2}}$**：第一阶段采用驻留寄存器的整字运算，第二阶段拟集成到 FPGA。物理网格的设计与实现仍待完成。
 :::
 
-::: {.example #ex-ch38-non-vn-bus-6lut-confluence-audit title="冯·诺依曼 385 总线 / 257 PC 瓶颈与 ptr=0 自毁、OQR-0 双锥逻辑 6-LUT INIT 0x82D7D7D77D282828 恒等及三砖无 PC 异步汇流的零浮点账本（手工推导 / NUM）"}
+::: {.example #ex-ch38-non-vn-bus-6lut-confluence-audit title="冯·诺依曼扫描（385 次总线传输 / 257 次取指 / 256 次 PC 地址跳变）与 ptr=0 自毁、OQR-0 双锥逻辑 6-LUT INIT 0x82D7D7D77D282828 恒等及三砖无 PC 异步汇流的零浮点账本（手工推导 / NUM）"}
 本节全部冯·诺依曼虚拟机总线计数、`6-LUT` 逻辑初始化字 `INIT` 与三砖异步乱序汇流轨迹均经零浮点精确 64 位整数算术核实（`手工推导` / `NUM`）：
 
 | 非冯体系结构核验维度 | 显式机器模型、门网或异步调度输入 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |
-| **冯·诺依曼总线与自毁解剖** | `5` 指令 `mem[0..4]` 扫 `64` 数据字 `mem[5..68]`；越界 `ptr = 0` | 五指令虚拟机单轮耗费 **`385` 次总线传输**与 **`257` 次 `PC` 跳变**。`ChairTile64` 的寄存器内数据路径执行 `1` 次逻辑更新。`ptr = 0` 将 `mem[0]` 覆写为 `rawData(99)` 致取指崩溃 |
+| **冯·诺依曼总线与自毁解剖** | `5` 指令 `mem[0..4]` 扫 `64` 数据字 `mem[5..68]`；越界 `ptr = 0` | 五指令虚拟机单轮耗费 **`385` 次总线传输**、**`257` 次取指**与 **`256` 次 `PC` 地址跳变**。`ChairTile64` 的寄存器内数据路径执行 `1` 次逻辑更新。`ptr = 0` 将 `mem[0]` 覆写为 `rawData(99)` 致取指崩溃 |
 | **`OQR-0` $\equiv$ `6-LUT` 逻辑 `INIT` 恒等** | $f = \operatorname{MUX}(i_0, i_1\oplus i_2, i_3\land i_4)\oplus i_5$<br>`cone1`（`14` 门，导线 `21`）与 `cone2`（`18` 门，导线 `25`） | 双锥 `OQR-0` 求值同出 **`0x82D7D7D77D282828`**（置位数 `32`），与相同输入顺序的逻辑 `6-LUT` 在 **`64 / 64` 种输入**上逐比特恒等 |
 | **无 `PC` 三砖异步乱序汇流** | $(W_A^{(0)}, W_B^{(0)}, W_C^{(0)}) = (\mathtt{1\ll 43}, \mathtt{0}, \mathtt{1\ll 21})$<br>轮转 `schedA` vs. 乱序批处理 `schedB` | `schedA`（`4` 活跃 $+$ `5` 静默）与 `schedB`（`3` 活跃 $+$ `6` 静默）100% 汇流至 **`(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`**，后续活跃数 `= 0` |
 :::
@@ -167,7 +167,7 @@ $$
 本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A200](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-209`］；外部计算机体系结构、异步电路与可重构逻辑文献归属第 3 款，三维堆叠晶圆流片版图、非单调亚稳态异步仲裁与线速外设转换桥保持第 4 款及 [@prob-ch38-non-vn-asic-routing-and-io-bridge] 的 `OPEN` 状态）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-non-vn-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-non-vn-lut6-confluence-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
-2. **零浮点精确总线计量、`6-LUT` 逻辑 `INIT` 与异步汇流账本（`手工推导` / `NUM`）**：`VonNeumannVM` 扫 64 格单轮的 `385` 次总线传输、`257` 次 `PC` 跳变与 `ptr = 0` 指令覆写、`cone1`（`14` 门）与 `cone2`（`18` 门）同出 `0x82D7D7D77D282828` 并在 `64/64` 输入上匹配相同输入顺序的逻辑 `6-LUT`，以及 `SpatialMesh3` 在 `schedA`（`4` 活跃）与 `schedB`（`3` 活跃）下双双汇流至 `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`（及对照墙 `0xFF0FFF0FFF2FFF0F`）且最终状态下各砖后续更新无变化（[@ex-ch38-non-vn-bus-6lut-confluence-audit]）均由精确 64 位整数算术直接核实；
+2. **零浮点精确总线计量、`6-LUT` 逻辑 `INIT` 与异步汇流账本（`手工推导` / `NUM`）**：`VonNeumannVM` 扫 64 格单轮的 `385` 次总线传输、`257` 次取指、`256` 次 `PC` 地址跳变与 `ptr = 0` 指令覆写、`cone1`（`14` 门）与 `cone2`（`18` 门）同出 `0x82D7D7D77D282828` 并在 `64/64` 输入上匹配相同输入顺序的逻辑 `6-LUT`，以及 `SpatialMesh3` 在 `schedA`（`4` 活跃）与 `schedB`（`3` 活跃）下双双汇流至 `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`（及对照墙 `0xFF0FFF0FFF2FFF0F`）且最终状态下各砖后续更新无变化（[@ex-ch38-non-vn-bus-6lut-confluence-audit]）均由精确 64 位整数算术直接核实；
 3. **外部计算机体系结构、数据流、自定时电路与 FPGA 文献归属（文献结果，未在本书形式化）**：存储程序架构归属 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；“冯·诺依曼瓶颈”批判与函数式代数编程宣言归属 J. Backus（*Can Programming Be Liberated from the von Neumann Style?*, *CACM* 21(8), 1978）；数据流架构与确定性异步进程网络汇流定理分别归属 J. B. Dennis（1974）、M. H. A. Newman（1942）与 G. Kahn（*The Semantics of a Simple Language for Parallel Programming*, *IFIP 1974*）；不依赖全局时钟的自定时速度无关电路与微流水线归属 D. E. Muller & W. S. Bartky（1959）与 I. E. Sutherland（*Micropipelines*, *CACM* 32(6), 1989）；基于 SRAM 查找表的现场可编程门阵列（FPGA）与 `6-LUT` 架构以及神经形态计算分别归属 R. H. Freeman（US Patent `4,870,302`, 1988／Xilinx Virtex-5 `6-LUT` 架构, 2006）与 C. Mead（*Neuromorphic Electronic Systems*, *Proc. IEEE* 78(10), 1990）；
 4. **非冯·诺依曼空间代数架构综合模型与开放物理芯片边界（`MODEL` / `OPEN`）**：五元体系结构模型 $\mathfrak{A}_{\mathrm{NonVN}}$（[@def-ch38-non-von-neumann-spatial-fabric-model]）将 `ChairTile64` 立体原位场、`OrthoLisp-64` 同像语言、无 `PC` 商余自定时汇流以及相同输入顺序下的 `OQR-0` 真值字与 `6-LUT` 逻辑 `INIT` 恒等式融为一炉属 **`MODEL`**；FPGA 集成、物理自定时网格、三维堆叠硅片物理布线帕累托边界、非单调异步亚稳态仲裁门与外部字节流线速折叠 I/O 桥严格保持红色 **`OPEN`**（[@prob-ch38-non-vn-asic-routing-and-io-bridge]）。
 :::
