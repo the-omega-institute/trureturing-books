@@ -16086,6 +16086,136 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "rank-collapse-4096-sedenion-nullspace-mass-sandbox",
+      "code": "OMEGA//RANK-4096",
+      "title": "4096 级的秩坍缩：十六元数零因子与零空间质量",
+      "title_en": "Rank Collapse at 4096: Sedenion Zero Divisors and Nullspace Mass",
+      "summary": "五张实验卡展示十六元数的秩普查、三轴张量降秩、有限域迹的纤维、量子映射的两种秩和幂零射流。",
+      "summary_en": "Five experiments show the sedenion rank census, tensor rank collapse across three axes, finite-field trace fibers, the two ranks of quantum maps, and nilpotent jets.",
+      "path": "rank-collapse-4096-sedenion-nullspace-mass-sandbox/",
+      "thumbnail": "rank-collapse-4096-sedenion-nullspace-mass-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.36",
+      "presets": [
+        "sedenion-42-zero-divisor-grid",
+        "tensor-4096-to-1728-and-512",
+        "galois-trace-12-6-3-rank-stairs",
+        "liouville-choi-64-8-1-duality",
+        "jet-nilpotent-rank-nullspace-mass"
+      ],
+      "preset_titles": {
+        "sedenion-42-zero-divisor-grid": {
+          "zh": "十六元数零因子",
+          "en": "Sedenion zero divisors"
+        },
+        "tensor-4096-to-1728-and-512": {
+          "zh": "张量积降秩",
+          "en": "Tensor rank collapse"
+        },
+        "galois-trace-12-6-3-rank-stairs": {
+          "zh": "伽罗瓦域迹阶梯",
+          "en": "Galois trace staircase"
+        },
+        "liouville-choi-64-8-1-duality": {
+          "zh": "刘维尔秩与乔伊秩",
+          "en": "Liouville and Choi ranks"
+        },
+        "jet-nilpotent-rank-nullspace-mass": {
+          "zh": "幂零射流与商余账本",
+          "en": "Nilpotent jets and the ledger"
+        }
+      },
+      "tags": [
+        "零因子",
+        "秩与零度",
+        "有限域迹"
+      ],
+      "tags_en": [
+        "zero divisors",
+        "rank and nullity",
+        "finite-field trace"
+      ],
+      "theory": [
+        {
+          "label": "§38.36",
+          "label_en": "§38.36",
+          "href": "../zh/ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.html",
+          "href_en": "../en/ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_norm_mul"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

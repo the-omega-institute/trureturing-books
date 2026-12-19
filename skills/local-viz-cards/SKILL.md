@@ -1424,6 +1424,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.30.3 第 2 条（无辅助偶校验 CNF 下界 $2^{n-1}$ 对比链式蔡廷 $4(n-2)+2$ 子句折叠段）之后、第 3 条之前 | `act-of-positing-x-klein-throat-voucher-sandbox` · `tseitin-bridge-elimination` |
 | 第三十八章 | §38.30.3 末（三种认知与证明操作范式对照总表之后、§38.30.4 之前） | `act-of-positing-x-klein-throat-voucher-sandbox` · `dismantle-bridge-conservative` |
 | 第三十八章 | §38.30 末（转入 §38.31 过渡段之后） | `act-of-positing-x-klein-throat-voucher-sandbox` 完整实验室 |
+| 第三十八章 | §38.36.1 第 2 条中（`22 = 1 + 21` 满秩 $16$ 跨壳基对段之后、`42` 奇异模段之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `sedenion-42-zero-divisor-grid` |
+| 第三十八章 | §38.36.1 末（三维 $4096 \to 1728$ 及 $336$ 有序零积对非结合复合降至 $512$ 段之后、§38.36.2 之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `tensor-4096-to-1728-and-512` |
+| 第三十八章 | §38.36.2 第 1 条末（式 `(38.36.2)` $\mathbb{F}_2^{12}$ 域迹秩 `12 → 6 → 3` 与零度 `0 → 6 → 9` 段之后、第 2 条之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `galois-trace-12-6-3-rank-stairs` |
+| 第三十八章 | §38.36.2 第 2 条末（$64 \times 64$ 刘维尔转移秩 `64 → 8 → 1` 对比崔秩段之后、第 3 条之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `liouville-choi-64-8-1-duality` |
+| 第三十八章 | §38.36.3 末（秩—零度商余总账与条件性零空间质量诠释对照表之后、§38.36.4 之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `jet-nilpotent-rank-nullspace-mass` |
+| 第三十八章 | §38.36 末（转入 §38.37 过渡段之后） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
