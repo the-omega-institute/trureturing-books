@@ -59,7 +59,7 @@ Across the frozen diagonal-escape and self-application-fate modules of `truretur
 :::
 
 ::: proof
-For Conjunct 1, evaluating $h : g(a_0) = \operatorname{diagonal}(f, g)$ at $a_0$ via `congrFun h a₀`, unfolding $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$, and taking `.symm` yields $f(g(a_0, a_0)) = g(a_0, a_0)$. For Conjunct 2, destructive case analysis `fin_cases` over $a, b, c, d \in \operatorname{Fin} 2$ discharges all $10$ singular tuples via `norm_num [Nondegenerate, determinant]` and verifies by decidable arithmetic on the $6$ nonsingular tuples that each satisfies a unique `SelfApplicationFate` predicate, with `.live` ($\operatorname{discriminant}(m) = 5$) holding if and only if `IsPhiFamily m`, where $\operatorname{fixedCoefficients}(m) \in \{(1, -1, -1), (1, 1, -1)\}$ and $\operatorname{discriminant}(m) = 1^2 + 4 = 5$. The full proof is checked by the Lean kernel.
+For Conjunct 1, evaluating $h : g(a_0) = \operatorname{diagonal}(f, g)$ pointwise at $a_0$, unfolding $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$, and taking symmetry yields $f(g(a_0, a_0)) = g(a_0, a_0)$. For Conjunct 2, exhaustive case analysis over $a, b, c, d \in \operatorname{Fin} 2$ discharges all $10$ singular tuples by direct determinant evaluation and verifies by decidable arithmetic on the $6$ nonsingular tuples that each satisfies a unique `SelfApplicationFate` predicate, with `.live` ($\operatorname{discriminant}(m) = 5$) holding if and only if `IsPhiFamily m`, where $\operatorname{fixedCoefficients}(m) \in \{(1, -1, -1), (1, 1, -1)\}$ and $\operatorname{discriminant}(m) = 1^2 + 4 = 5$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch39-four-fates"}

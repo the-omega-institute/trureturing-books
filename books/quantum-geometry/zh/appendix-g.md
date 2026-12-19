@@ -201,7 +201,7 @@ $$
   \kappa(d, n, \Psi, T) := \operatorname{Tr}\bigl(R(d, n, T) \cdot \operatorname{stateCube}(\Psi)\bigr) \in \mathbb{C}.
   $$
 
-- **被证伪的逐点普遍界命题 `claim`**：在 `open scoped ComplexOrder` 作用域下（复数偏序 $z \le w$ 定义为 $\operatorname{Re}(z) \le \operatorname{Re}(w) \land \operatorname{Im}(z) = \operatorname{Im}(w)$，故 $0 \le \kappa \le 1$ **同时强制 $\operatorname{Im}(\kappa) = 0$ 与 $0 \le \operatorname{Re}(\kappa) \le 1$**），`claim` 断言：对一切素数 $d \neq 2$、一切 $n \in \mathbb{N}$、一切满足 $\sum_x \|\Psi(x)\|^2 = 1$ 的 $\Psi$ 及一切满足 `IsStochasticLagrangian d T` 的子模 $T$，均有 $0 \le \kappa(d, n, \Psi, T) \land \kappa(d, n, \Psi, T) \le 1$。
+- **被证伪的逐点普遍界命题 `claim`**：在复数偏序 `ComplexOrder` 作用域下（复数偏序 $z \le w$ 定义为 $\operatorname{Re}(z) \le \operatorname{Re}(w) \land \operatorname{Im}(z) = \operatorname{Im}(w)$，故 $0 \le \kappa \le 1$ **同时强制 $\operatorname{Im}(\kappa) = 0$ 与 $0 \le \operatorname{Re}(\kappa) \le 1$**），`claim` 断言：对一切素数 $d \neq 2$、一切 $n \in \mathbb{N}$、一切满足 $\sum_x \|\Psi(x)\|^2 = 1$ 的 $\Psi$ 及一切满足 `IsStochasticLagrangian d T` 的子模 $T$，均有 $0 \le \kappa(d, n, \Psi, T) \land \kappa(d, n, \Psi, T) \le 1$。
 
 源码在奇素数维 $d = 11$、单模 $n = 1$ 上给出了一组完全显式的算术反例，我们可以逐项手算验证其前提：
 

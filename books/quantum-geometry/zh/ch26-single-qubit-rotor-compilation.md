@@ -41,13 +41,13 @@ $$
 :::
 
 ::: proof
-在 `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:58` 中，证明调用 `simp [blochMatrix, Matrix.trace, Fin.sum_univ_two]` 将 $2\times 2$ 矩阵迹展开为两个对角元之和：
+在 `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:58` 中，证明按 `blochMatrix` 与 `Matrix.trace` 定义将 $2\times 2$ 矩阵迹展开为两个对角元之和：
 
 $$
 \Tr\bigl(\operatorname{blochMatrix}(a, r)\bigr) = \frac{(a : \mathbb{C}) + (r_2 : \mathbb{C})}{2} + \frac{(a : \mathbb{C}) - (r_2 : \mathbb{C})}{2},
 $$
 
-随后由环消去策略 `ring` 直接消去 $\pm (r_2 : \mathbb{C})/2$ 项，得到 $(a : \mathbb{C})$。完整证明由 Lean 内核检查。
+随后由复数环代数直接消去 $\pm (r_2 : \mathbb{C})/2$ 项，得到 $(a : \mathbb{C})$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.lemma #lemma-bloch-coordinate-recovery title="布洛赫重构矩阵的三维坐标向量还原引理" lean="D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_blochMatrix"}
@@ -59,7 +59,7 @@ $$
 :::
 
 ::: proof
-在 `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:63` 中，证明对三维向量分量下标调用 `ext i` 与 `fin_cases i <;> (simp [blochMatrix, bloch]; ring)`：
+在 `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:63` 中，证明对三维向量分量下标 $i \in \{0, 1, 2\}$ 逐一展开 `blochMatrix` 与 `bloch` 并化简：
 
 - 当 $i = 0$ 时，$2\operatorname{Re}\bigl(\frac{r_0 - i r_1}{2}\bigr) = r_0$；
 - 当 $i = 1$ 时，$-2\operatorname{Im}\bigl(\frac{r_0 - i r_1}{2}\bigr) = -2\bigl(-\frac{r_1}{2}\bigr) = r_1$；
@@ -94,12 +94,12 @@ $$
 ::: proof
 在 `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:68` 中，证明首先从厄米条件 $M^* = M$ 提取出四个实虚部约束：对角元虚部为零 $\operatorname{Im}(M_{00}) = 0$（`h00`）、$\operatorname{Im}(M_{11}) = 0$（`h11`），以及非对角元共轭对称 $\operatorname{Re}(M_{10}) = \operatorname{Re}(M_{01})$（`h10r`）、$\operatorname{Im}(M_{10}) = -\operatorname{Im}(M_{01})$（`h10i`）。
 
-- 对第一合取项，调用 `ext i j`、`fin_cases i <;> fin_cases j` 与复数实虚部外延性 `Complex.ext`，代入上述四条约束后由 `simp` 与 `ring` 直接核实 $M$ 的四个矩阵元与 $\operatorname{blochMatrix}(\operatorname{Re}(\Tr M), \operatorname{bloch}(M))$ 恒等；
+- 对第一合取项，按矩阵下标 $(i, j) \in \operatorname{Fin} 2 \times \operatorname{Fin} 2$ 逐元拆开并与复数实虚部外延性 `Complex.ext` 联立，代入上述四条约束后直接代数化简核实 $M$ 的四个矩阵元与 $\operatorname{blochMatrix}(\operatorname{Re}(\Tr M), \operatorname{bloch}(M))$ 恒等；
 - 对第二合取项，设 `ht : Matrix.trace M = 1` 且 `hp : M * M = M`。对两式取迹的实部并展开 $2\times 2$ 矩阵乘法，得 $\operatorname{Re}(M_{00}) + \operatorname{Re}(M_{11}) = 1$ 以及 $\operatorname{Re}(M_{00})^2 + \operatorname{Re}(M_{11})^2 + 2\bigl(\operatorname{Re}(M_{01})^2 + \operatorname{Im}(M_{01})^2\bigr) = 1$。代入欧氏范数平方公式 `EuclideanSpace.real_norm_sq_eq`：
   $$
   \norm{\operatorname{bloch}(M)}^2 = 4\operatorname{Re}(M_{01})^2 + 4\operatorname{Im}(M_{01})^2 + \bigl(\operatorname{Re}(M_{00}) - \operatorname{Re}(M_{11})\bigr)^2 = 1,
   $$
-  结合范数非负性 `norm_nonneg (bloch M)` 由 `nlinarith` 推出 $\norm{\operatorname{bloch}(M)} = 1$。
+  结合范数非负性 `norm_nonneg (bloch M)` 由非线性实算术推出 $\norm{\operatorname{bloch}(M)} = 1$。
 
 完整证明由 Lean 内核检查。
 :::
@@ -121,7 +121,7 @@ $$
 \operatorname{Re}(\det M) = \frac{\bigl(\operatorname{Re}(\Tr M)\bigr)^2 - \norm{\operatorname{bloch}(M)}^2}{4}.
 $$
 
-由于 $\operatorname{Re}(\det M) \ge 0$，必有 $\norm{\operatorname{bloch}(M)}^2 \le \bigl(\operatorname{Re}(\Tr M)\bigr)^2$；再结合 $\operatorname{Re}(\Tr M) \ge 0$ 与 $\norm{\operatorname{bloch}(M)} \ge 0$，由非线性算术决策过程 `nlinarith` 推出 $\norm{\operatorname{bloch}(M)} \le \operatorname{Re}(\Tr M)$（特别地，对迹为 $1$ 的混态密度矩阵有 $\norm{\operatorname{bloch}(\rho)} \le 1$）。完整证明由 Lean 内核检查。
+由于 $\operatorname{Re}(\det M) \ge 0$，必有 $\norm{\operatorname{bloch}(M)}^2 \le \bigl(\operatorname{Re}(\Tr M)\bigr)^2$；再结合 $\operatorname{Re}(\Tr M) \ge 0$ 与 $\norm{\operatorname{bloch}(M)} \ge 0$，由非线性实算术推出 $\norm{\operatorname{bloch}(M)} \le \operatorname{Re}(\Tr M)$（特别地，对迹为 $1$ 的混态密度矩阵有 $\norm{\operatorname{bloch}(\rho)} \le 1$）。完整证明由 Lean 内核检查。
 :::
 
 ::: {.figure src="ch26-det-sign"}

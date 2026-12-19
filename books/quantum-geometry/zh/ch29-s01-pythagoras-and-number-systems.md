@@ -68,7 +68,7 @@ $$
 :::
 
 ::: proof
-两条递推一起对 $n$ 归纳。$n = 0$ 时 $P_1 = 1 = P_0 + Q_0$，$Q_1 = 1 = 2P_0 + Q_0$。归纳步先按定义展开 $P_{n+2}$ 与 $Q_{n+2}$，再代入归纳假设，两边化成 $P_n, Q_n$ 的同一个线性组合，由线性算术（`omega`）收尾。互素也对 $n$ 归纳：$\gcd(0, 1) = 1$；归纳步用刚证的递推把这一对数写成 $\bigl(P_n + Q_n,\ P_n + (P_n + Q_n)\bigr)$，从第二个数减去第一个数、再从第一个数减去 $P_n$，最大公因数都不变，问题退回 $\gcd(Q_n, P_n) = 1$——辗转相除倒着走了一步。完整证明由 Lean 内核检查。
+两条递推一起对 $n$ 归纳。$n = 0$ 时 $P_1 = 1 = P_0 + Q_0$，$Q_1 = 1 = 2P_0 + Q_0$。归纳步先按定义展开 $P_{n+2}$ 与 $Q_{n+2}$，再代入归纳假设，两边化成 $P_n, Q_n$ 的同一个线性组合，由线性整数算术收尾。互素也对 $n$ 归纳：$\gcd(0, 1) = 1$；归纳步用刚证的递推把这一对数写成 $\bigl(P_n + Q_n,\ P_n + (P_n + Q_n)\bigr)$，从第二个数减去第一个数、再从第一个数减去 $P_n$，最大公因数都不变，问题退回 $\gcd(Q_n, P_n) = 1$——辗转相除倒着走了一步。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-ch29-silver-pell-remainder title="银斜率的佩尔余项：精确误差、$\pm 1$ 行列式与相位质量" lean="D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.silverPell_error_formula D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.silverPell_determinant D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.silver_phase_mass"}
