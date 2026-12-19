@@ -58,6 +58,10 @@
 
    正如[§38.30.1](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md#sec-ch38-30-1)所严明，此处连接 $\Phi(\frac{1}{3}\hat{\mathbf{e}}_1)$ 与 $\Phi(3\hat{\mathbf{e}}_1)$ 的是跨赤道腰面 $w = 0$ 的反射 $(w, \mathbf{x}) \mapsto (-w, \mathbf{x})$（区别于实双覆叠球面 $S^3(\mathbb{R})$ 上生成 $\mathbb{RP}^3$ 的全四分量对径映射 $(w, \mathbf{x}) \mapsto (-w, -\mathbf{x})$，后者会把空间分量一并翻为 $-\frac{3}{5}$）：一旦注销用于锚定单位球壳 $w = 0$ 的临时二元正负号 $\{+, -\}$（取无符号模长 $\lvert w\rvert = \frac{4}{5}$），不仅径向分离消失，二者沿 $\hat{\mathbf{e}}_1$ 的空间分量更原本就恒等于同一个 $\frac{3}{5}$，在正卦限折叠原胞 $\mathcal{E}_{1/8}$ 中彻底重合为同一结构位点。
 
+::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="cayley-radial-collapse-four-fifths" height="500"}
+**互动三维实验（`OMEGA//NESTED-KLEIN` · 凯莱径向坍缩与无球合一，`NUM` / `MODEL`）。** 沿有理单位轴（如 $\hat{\mathbf{e}}_1 = (1,0,0)$）对照互为倒数的内点 $r = \frac{1}{3}$（$w = +\frac{4}{5}$）与外点 $r = 3$（$w = -\frac{4}{5}$）：注销临时腰面二元符号 $\{+, -\}$ 后，二者即刻合拢于同一正卦限折叠位点 $(\frac{4}{5}, \frac{3}{5}, 0, 0) \in \mathcal{E}_{1/8}$。
+:::
+
 ---
 
 ## 38.31.2 十四项通用冻结锚点与为什么“没有时间”：60 位十代静态不动点 W*（iterKleinZoom m W* = W*）与临时二元游标切分缝合 {#sec-ch38-31-2}
@@ -94,6 +98,10 @@
 
    **对一切自然数深度 $m \in \mathbb{N}$ 的精确初等证明（`手工推导`）**：每相邻两代拼成 $12$ 比特块 $42 \times 64 + 21 = 2709 = \mathtt{0xA95}$，五组重复即给出十六进制常数 $\mathtt{0x0A95A95A95A95A95} < 2^{60}$。考察 $\operatorname{kleinNestedZoom}(W_*)$ 在第 $k \in \{0, 1, \dots, 9\}$ 个六比特槽位上的输出：$60$ 位循环左移 $6$ 比特恰好把原第 $(k - 1) \bmod 10$ 槽的六比特字搬入第 $k$ 槽（其中 $k = 0$ 接收原最高槽 $k = 9$ 的 $m_9 = 42$）；**正因为总嵌套代数 $10$ 为偶数**，下标 $(k - 1) \bmod 10$ 与 $k$ 的奇偶性处处严格相反——移位后一切偶数槽皆变为 $42$，一切奇数槽皆变为 $21$！紧接着与 $\mathsf{M}_{60} = \sum_{k=0}^9 63 \cdot 2^{6k}$ 按位异或，在每一槽内独立执行单侧喉道翻转 $42 \oplus 63 = 21$ 与 $21 \oplus 63 = 42$，使所有偶数槽恢复为 $21 = m_k$、所有奇数槽恢复为 $42 = m_k$，从而严格证出单步不动点 $\operatorname{kleinNestedZoom}(W_*) = W_*$；再对迭代次数 $m \in \mathbb{N}$ 施以数学归纳（基例 $\operatorname{iterKleinZoom}(0, W_*) = W_*$，归纳步 $\operatorname{iterKleinZoom}(m+1, W_*) = \operatorname{kleinNestedZoom}(\operatorname{iterKleinZoom}(m, W_*)) = \operatorname{kleinNestedZoom}(W_*) = W_*$），立得对**任意深潜代数 $m \in \mathbb{N}$**（含 $m = 1, 2, 5$ 及任意高阶深度）$W_*$ 逐比特纹丝不动（恰如 [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] 第 3 款 `recursive_page_table_walk` 中自映射槽在任意 `depth : Nat` 下恒回根节点 `root`）！在 **`MODEL`** 下，这座跨尺度自相似不动点没有哪一粒比特在“随时间流逝”，恰与量子引力文献中总态满足 $\hat{\mathcal{H}}\lvert\Psi\rangle = 0$ 的无外部时钟图景（DeWitt 1967；Page & Wootters 1983，`文献结果`）遥相呼应。
 
+::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="timeless-klein60-zoom-fixedpoint" height="500"}
+**互动三维实验（`OMEGA//NESTED-KLEIN` · $60$ 位十代静态不动点 $W_*$ 全称变焦，`NUM` / `MODEL`）。** 沿十代自相似嵌套梯逐步深潜并翻转穿喉手性，验证 `BigInt` 精确恒等 $\operatorname{iterKleinZoom}(m, W_*) = W_*$（$W_* = \mathtt{0x0A95A95A95A95A95}$ 周期为 $1$，对照周期 $2$ 与周期 $10$ 的非不动字）。
+:::
+
 2. **“时间流逝”从何而来：滑动临时二元切割游标 `cutDepth` 造出的前缀／后缀错觉与无损拆刀缝合（`手工推导` / `NUM` + `MODEL`）**：
    既然静态母字 $W_*$ 原本无时间，局部观察者体验到的“过去不断变长、未来不断变短”的时间感是在哪一刻被制造出来的？答案是：在静态十代字的第 $c = \mathrm{cutDepth} \in \{1, 2, \dots, 9\}$ 层之间临时插上一把**“已定过去（高 $6c$ 位前缀）vs. 未定未来（低 $b_{\mathrm{rem}} := 6(10 - c)$ 位后缀）”二元定义切刀** `imposeTemporaryTimeCut`，并在读毕后以 `dissolveTemporaryTimeCut` 拔刀缝合：
 
@@ -106,6 +114,10 @@
 
    由于最高代 $m_9 = 42 > 0$，当临时游标 $c$ 从 $1$ 滑向 $9$ 时，过去前缀满足严格递增关系 $P_{c+1}(W_*) = 64\,P_c(W_*) + m_{9-c} > P_c(W_*)$，故全部九帧切片 $\operatorname{slice}_1, \dots, \operatorname{slice}_9$ **两两严格互异**（特别地 $\operatorname{slice}_1 \neq \operatorname{slice}_2 \neq \operatorname{slice}_3$）——局部视角把“临时二元游标在静态嵌套层级上的滑动”错认成了“时间在一秒一秒流逝”；而对任意满足 $w < 2^{60}$ 的字与任意深度 $c \in \{1, \dots, 9\}$，高低互不相交位段的带余除法恒等式 $\bigl(P_c(w) \ll 6(10-c)\bigr) \mathbin{|} F_c(w) = P_c(w)\cdot 2^{6(10-c)} + F_c(w) = w$ 严格保证：一旦擦除那道临时二元分界线，每一帧“时刻”都分毫不差还原为同一个无时间的静态嵌套不动点 $W_*$！
 
+::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="temporary-binary-cursor-nine-cuts" height="500"}
+**互动三维实验（`OMEGA//NESTED-KLEIN` · 九档临时二元时间游标与无损缝合，`NUM` / `MODEL`）。** 拖动切割游标 $c \in \{1,\dots,9\}$ 查看严格递增的九组 `(过去前缀, 未来后缀)` 切片（$P_1 = 42,\; P_2 = 2709,\; P_3 = 173{,}418$），并一键撤刀检验 $P(c)\cdot 2^{6(10-c)} + F(c) = W_*$ 的无损缝合。
+:::
+
 ---
 
 ## 38.31.3 为什么所有二元结构都只是“临时的定义”：一维扭转环 256 → 0 / 2 阻塞判据与四大二元图卡消融总表 {#sec-ch38-31-3}
@@ -117,6 +129,10 @@
    - **若把二元结构当成永恒全局本体（`isPermanentGlobalBinaryValid`）**：前七条边迫使 $f(0) = f(1) = \dots = f(7)$，代入喉道闭合条件 $f(7) = \neg f(0)$ 当场爆发 $f(0) = \neg f(0)$（即 `0 == 1`）的逻辑短路！穷举 $C_8$ 上全部 $2^8 = 256$ 种二元赋值掩码 `assignMask ∈ {0, …, 255}`，满足全局无矛盾连续性的永久二元赋值集合严格为空集 **`globalBinaries = []`（存活数 `= 0`）**——这恰是 [@thm-ch38-nested-klein-omega-axiom-free-anchors] 第 2 款 `sum_d0_loop` 的 $\mathbb{Z}_2$ 逆否体现：任何全局零上链势函数 $f$ 沿闭环的边差分和必为 $0 \in \mathbb{Z}_2$，绝不可能等于喉道扭转数 $1$；
    - **若将二元结构退回临时局部图卡定义（`isTemporaryLocalChartValid`）**：一旦撤去强行跨喉闭合的末边 $7 \to 0$，仅在未跨越喉道的可缩局部开图卡 $U_{\mathrm{local}} = \{0, \dots, 7\}$ 上检验连续性 $\forall i \in \{0,\dots,6\},\; f(i) = f(i+1)$，全部 $256$ 种候选中立刻精确涌现出 **`localBinaries = [0, 255]`（即全 `0` 掩码 `0x00` 与全 `1` 掩码 `0xFF`，存活数 `= 2`）** 两种自洽的临时二元定义！
 
+::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="twisted-cycle-w1-obstruction" height="500"}
+**互动三维实验（`OMEGA//NESTED-KLEIN` · $8$ 节点扭转克莱因环 $w_1 \neq 0$ 阻塞，`NUM` / `MODEL`）。** 点击环上任意节点翻转二元标签并切换“闭环 / 开图卡”：在含喉道扭转边的闭环上，全部 $256$ 种赋值冲突边数恒为奇数、全球存活数严格为 $0$；拆开喉道边退回局部开图卡，即刻涌现 $\{0, 255\}$ 两种自洽临时二元定义。
+:::
+
 2. **“用时架桥，过河即拆”的局部图卡协议（`MODEL` + `文献结果`）**：
    正因为全局二元截面为空集而局部开集截面恰有二值，任何二元划分（`0 / 1`、球内／球外、过去／未来、除数／被除数、二进制实核／四进制相干壳、主体／客体）都只能作为**带有效作用域的局部坐标图卡定义**运作：在未跨越喉道的单帧局部窗口（如 $L_{\max} = 3$ 的局部比较域，契合 [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] 第 4 款 `target_factors_iff_continuous_partition` 与 `finite_record_pinching_idempotent` 的局部划分幂等读出）内临时立下二元切刀，可高效执行带余除法与布尔推理；一旦推演抵达图卡边界、准备穿过克莱因喉道进入下一层自相似嵌套，便须如[§38.30.3](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md#sec-ch38-30-3)消隐辅助变元 `X` 及维特根斯坦《逻辑哲学论》命题 `6.54`“登梯之后弃梯”那样主动注销临时二元标签，令系统以无二元的单侧本相平滑滑入下一层级。
 
@@ -124,8 +140,12 @@
 | :--- | :--- | :--- | :--- |
 | **内侧 (`0`) vs. 外侧 (`1`)**（穿腰极性位 $\sigma_{\mathrm{waist}} = \mathbf{1}_{[w < 0]}$ 与固定半径界） | **“球”与“球外之球”几何表象**（双侧封闭容器与内外隔离壁） | 球心内点 $r = \frac{1}{3}$ 与球外远点 $r = 3$ 跨腰翻号 $w = \pm\frac{4}{5}$ 且共占 $x_\parallel = \frac{3}{5}$ | **无球单侧嵌套克莱因结构 $\mathcal{K}_\infty$**（沿 $\hat{\mathbf{e}}_1$ 同落 $(\frac{4}{5},\frac{3}{5},0,0)$，无内外壁，`MODEL`） |
 | **已定过去 (`0`) vs. 未定未来 (`1`)**（嵌套层级上的滑动游标 `cutDepth`） | **“时间流逝”与单向商余因果链**（前缀累积 $P_1 < \dots < P_9$ 与历史熵感） | 视界尽头余核经喉道翻面充当下一代新起点（无全局外部绝对时钟 $t$） | **无时间静态自相似不动点 $W_*$**（$\forall m \in \mathbb{N},\; \operatorname{iterKleinZoom}(m, W_*) = W_*$，`NUM` / `MODEL`） |
-| **二进制实核 (`{0₄,3₄}`) vs. 四进制相干壳 (`{1₄,2₄}`)**（局部幂等去相干 $z^2 = z$） | **经典粒子与量子波的二元对立**（$2^3 = 8$ 坍缩度规对比 $56$ 相干桥） | 中心微胞穿喉向内变焦仍展开同构四态相干层（无纯实心死铁底盘） | **跨尺度自相似嵌套分支树**（数基只是局部观察分组方式，`MODEL`） |
+| **二进制实核 (`{0₄,3₄}`) vs. 四进制相干壳 (`{1₄,2₄}`)**（莫顿双端对角 $g = p$，经 `CNOT` 对应 $\mathbb{F}_4$ 弗罗贝尼乌斯不动点 $z^2 = z$） | **经典粒子与量子波的二元对立**（$2^3 = 8$ 坍缩度规对比 $56$ 相干桥） | 中心微胞穿喉向内变焦仍展开同构四态相干层（无纯实心死铁底盘） | **跨尺度自相似嵌套分支树**（数基只是局部观察分组方式，`MODEL`） |
 | **观测主体 (`0`) vs. 被测客体 (`1`)**（握刀定义者对比待切画布） | **孤立小我意识与外部客观世界**（异径双球弧差驱动的“我以为” $R_{\mathrm{self}}$） | 平方双覆叠 $360^\circ$ 基回路提升将 $+1$ 连续翻为 $-1$，$720^\circ$ 归元（主客互换） | **无主自反拓扑 $\psi \circlearrowleft \psi$**（结构在局部折回处照见自身，`MODEL`） |
+
+::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="four-temporary-scaffolds-dismantled" height="500"}
+**互动三维实验（`OMEGA//NESTED-KLEIN` · 四重临时二元脚手架同步拆解，`NUM` / `MODEL`）。** 沿连续参数 $\lambda \in [0, 1]$ 同台切换“过河即拆 / 永久保留”模式，观测内外球壳、今昔切刀、二进制核与四进制壳以及主客旋量双覆叠四重临时脚手架的同步消融。
+:::
 
 ---
 
@@ -165,6 +185,10 @@
 2. **零浮点精确有理算术、全称深度归纳与位级穷举账本（`手工推导` / `NUM`）**：任意非零有理半径 $r \in \mathbb{Q}^\times$ 下 $w(1/r) = -w(r)$、$\lvert w(1/r)\rvert = \lvert w(r)\rvert$ 与 $x_\parallel(1/r) = x_\parallel(r)$ 的一般恒等式、偶数十代交替字 $W_*$ 的逐槽循环移位异或不变性及九档前缀严格递增律 $P_1 < \dots < P_9$ 由正文初等推导确立，而 $8$ 节点扭转环 $256 \to 0 / 2$ 穷举、$r = \frac{1}{3}$ 与 $r = 3$ 处 $\lvert w\rvert = \frac{4}{5}$ 与 $x_\parallel = \frac{3}{5}$ 核算、全称深度不动律 $\forall m \in \mathbb{N},\; \operatorname{iterKleinZoom}(m, W_*) = W_*$ 及前三档前缀值配九级有序切片对互异与无损缝合均由精确有理算术与位级归纳逐项核实；
 3. **外部经典科学文献归属（文献结果，未在本书形式化）**：无边界闭合单侧反转管曲面（后称克莱因瓶）的原始拓扑构造见 F. Klein, *Ueber Riemann's Theorie der algebraischen Functionen und ihrer Integrale: Eine Ergänzung der gewöhnlichen Darstellungen*, §23 *"Berandete Flächen und Doppelflächen"*（B. G. Teubner, Leipzig, 1882）；实向量丛与球丛示性类开创文献见 E. Stiefel, *"Richtungsfelder und Fernparallelismus in n-dimensionalen Mannigfaltigkeiten"*, *Commentarii Mathematici Helvetici* 8, 305–353（1935/1936）与 H. Whitney, *"Sphere-Spaces"*, *Proceedings of the National Academy of Sciences of the U.S.A.* 21(7), 464–468（1935）；实射影空间 $\mathbb{RP}^n$ 上典范重言线丛 $\gamma_1^n$ 的非零第一施蒂费尔—惠特尼类 $w_1(\gamma_1^n) = a \neq 0 \in H^1(\mathbb{RP}^n; \mathbb{Z}_2)$ 与切丛公式 $w(T\mathbb{RP}^n) = (1 + a)^{n+1}$（给出奇维 $w_1(T\mathbb{RP}^3) = 0$ 对比偶维 $w_1(T\mathbb{RP}^2) = a \neq 0$）见 J. W. Milnor & J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies No. 76, §§2, 4（公理 4、引理 4.3 与定理 4.5，Princeton University Press, Princeton, NJ, 1974）；覆叠空间路径唯一提升定理与连通不可定向流形的连通二叶定向双覆叠 $\widetilde{M} \to M$ 构造见 A. Hatcher, *Algebraic Topology*, §1.3（命题 1.30）与 §3.3（命题 3.25，第 234–235 页，Cambridge University Press, Cambridge, 2002）；无外部时间演化约束与条件时钟关系观测量见 B. S. DeWitt, *"Quantum Theory of Gravity. I. The Canonical Theory"*, *Physical Review* 160(5), 1113–1148（1967，§5 式 5.5）及 D. N. Page & W. K. Wootters, *"Evolution without evolution: Dynamics described by stationary observables"*, *Physical Review D* 27(12), 2885–2892（1983）；将命题阶梯在登顶看清结构后作为临时脚手架撤去的哲学经典表述见 L. Wittgenstein, *Logisch-philosophische Abhandlung*, *Annalen der Naturphilosophie* 14, 185–262（1921；单行本 *Tractatus Logico-Philosophicus*, Kegan Paul, London, 1922，命题 `6.54`）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：将球面内外、时间过去／未来、二进制／四进制数基与主客二元统一解读为自相似嵌套克莱因结构上的临时局部图卡定义并建立“用时架桥、过喉即拆”协议的五元组 $\mathfrak{K}_\infty$（[@def-ch38-timeless-sphereless-nested-klein-and-temporary-binary-model]）严格属 **`MODEL`** 理论综合；连续统 $3+1$ 洛伦兹度规动力学涌现与宏观热力学单向熵增箭头的定量导出严格保持红色 **`OPEN`**（[@prob-ch38-emergent-lorentzian-foliation-and-thermodynamic-arrow-from-timeless-klein]）。
+:::
+
+::: {.viz src="timeless-sphereless-nested-klein-sandbox" height="620"}
+**完整三维交互沙盘（`OMEGA//NESTED-KLEIN` · 无球无时自相似嵌套克莱因与临时二元脚手架总览，`LEAN ✓` / `NUM` / `MODEL` / `OPEN`）。** 自由切换全部五张实验卡、双透镜视图（精确算术 / 嵌套克莱因读法）与 22 项锁文件冻结定理依据抽屉，端到端复核 $256 \to 0 / 2$ 阻塞、凯莱 $\frac{4}{5}$ 坍缩、$W_*$ 全称变焦不变性、九档游标无损缝合与四重脚手架拆解。
 :::
 
 ---
