@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e40653c3d2b7d7a6f198e2ecb7b56436527c5e11",
-  "pinned_at": "2026-12-19T09:29:59Z",
+  "commit": "937f6db6e79c4ec94cb401861760554d6968a7d9",
+  "pinned_at": "2026-12-19T10:20:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21382,6 +21382,32 @@
       "statement_id": "sha256:7196af63d93c5f920546ac2c9fd09178444420789b15053974a33d6ec08a3fb2",
       "line": 60,
       "signature": "public theorem exactly_two {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) \\ commonOffsetSet rates d t₀ t₁ = certificateRegion rates b d t₀ t₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/GeometricSurvivalQuantization.geometric_quantization_stability": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/GeometricSurvivalQuantization",
+      "name": "CostTransport.GeometricSurvivalQuantization.geometric_quantization_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:d5530b2cd1c260a2571a522214b4a8e7de01fcb4438aa6ba2eb428fd40908b41",
+      "line": 235,
+      "signature": "theorem geometric_quantization_stability (μ : Measure ℝ) [IsFiniteMeasure μ] {a q : ℝ} (ha : 0 < a) (hq : 1 < q) (n : ℕ) (hμ : ∀ᵐ w ∂μ, a ≤ w) (Δ : NNReal) (d pos neg : ℝ) (hf : (feasible μ Δ d pos neg).Nonempty) (R : ℝ → ℝ) {M : ℝ} (hR : ∀ t, 0 ≤ t → |R t| ≤ M) : let B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/GeometricSurvivalQuantization.geometric_radius_lower_bound": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/GeometricSurvivalQuantization",
+      "name": "CostTransport.GeometricSurvivalQuantization.geometric_radius_lower_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:d5530b2cd1c260a2571a522214b4a8e7de01fcb4438aa6ba2eb428fd40908b41",
+      "line": 97,
+      "signature": "theorem geometric_radius_lower_bound {a q : ℝ} (ha : 0 < a) (hq : 1 < q) (n : ℕ) (v : Fin n → ℝ) (hv : ∀ i, 0 < v i) : ∃ w ∈ Icc a (a*q^(2*n)), ∀ i, 1-1/q ≤ cost w (v i)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
