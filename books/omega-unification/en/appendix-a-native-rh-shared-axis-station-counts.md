@@ -511,3 +511,479 @@ $$
 In a raw test where one axis uses just one station, remove its positive even power and multiply by its spherical mean. When that axis uses two stations with $p>q>0$, express $K_{p,q}$ in the triangular basis $K_{q,q},K_{q-2,q-2},\ldots$. If the sum of absolute coefficients is at most one, the original bound follows from the strict lower-degree bounds while the other axis is held fixed. This removes 13,003 representatives.
 
 In a top test where one axis uses two stations with $p>q>0$, solve the same identity for the $K_{q,q}$ term with the other axis fixed. Taking the exact top value and the lower terms with unit bounds gives a bound below one for 16 further representatives. The largest of these bounds is $2145/2261$. Every used collateral bound has strictly smaller degree than the one it replaces. Induction in the total degree therefore leaves 53,397 inequalities and the prescribed top equations.
+
+## A strict five-station gap at degree thirty-two
+
+With the full raw observations through degree 32, the unrestricted gain is \(G=123981/899\). The balanced 16-by-16 block attains it by the witness with distinct stations. The rational Newton sum bounds every competing block by \(7498626933969197/57917633986560<G\), with its maximum at row sizes 14 and 18. Every design using at most five stations has gain at most
+\[
+\frac{21970083477823}{159307517952}
+=G-\frac{374465}{159307517952}.
+\]
+The upper bound for five stations uses the raw data at degrees 32 and 24. A construction attaining \(G\) with six stations remains open.
+
+An attaining six-station design must have three distinct stations in each row, with no shared stations. Every multiplicity is at most seven, so the unordered row patterns are \((2,7,7),(3,6,7),(4,5,7),(4,6,6),(5,5,6)\).
+
+Let \(B\) be the second row of the balanced target word and \(S\) the second row of a balanced raw assignment. Put \(d=|S\cap B|\) and \(\sigma_S=(-1)^d\). Normalize the raw maximum to one and choose the overall sign of the target to be positive. If \(x_S\) is the raw value, set \(e_S=1-\sigma_Sx_S\ge0\). The balanced inverse has positive per-assignment magnitudes \(c_d\) and signs \(\sigma_S\). The raw value stays the same on exchanging the two observation axes. Since \(16\) is even, this exchange preserves the signs and allows averaging the coefficients at \(d\) and \(16-d\). Use these averaged \(c_d\) throughout. The deficit of the balanced target is exactly \(\sum_S c_d e_S\). The replay evaluates the Newton polynomial of the Johnson Laplacian on the distance-zero row and divides each radial coefficient by \(\binom{16}{d}^2\). The coefficients satisfy \(\sum_d\binom{16}{d}^2c_d=G\).
+
+If a station occurs in both target rows, choose one copy in each row. Pair the assignments that send one chosen copy to each raw axis by swapping the two copies. The raw values agree within each pair, and the signs are opposite. Thus the sum of the two deficits \(e_S\) is two. At distances \(d,d+1\) there are \(\binom{15}{d}^2\) such pairs. The balanced gain loses at least
+\[
+2\sum_{d=0}^{15}\binom{15}{d}^2\min(c_d,c_{d+1})
+=\frac{187609961513}{12873334784}.
+\]
+
+If the two target rows have disjoint station sets and use at most five stations in all, one row uses at most two stations. Some station therefore occupies at least eight slots in that row. By exchanging the target rows, take these slots outside \(B\) and mark eight of them. For \(h\) marked slots assigned to \(S\), use coefficients symmetric under \(h\mapsto8-h\), with
+\[
+ (w_0,w_1,w_2,w_3,w_4)
+ =\left(\frac1{2730},-\frac2{15015},\frac1{15015},-\frac2{45045},\frac1{25740}\right).
+\]
+Wick expansion of a raw reading uses the matchings with each edge internal to one raw axis. For a matching with \(j\) edges internal to the marked slots, the generating polynomial for assigning eight of the sixteen edges to the second raw axis is
+\[
+[z^8](1+zy^2)^j(1+zy)^{8-2j}(1+z)^{8+j}.
+\]
+The sum of its \(y^h\) coefficients against \(w_h\) equals one for \(j=4\) and zero for \(j=0,1,2,3\). This leaves all four marked pairs internal. Each has inner product one, and the eight marks have \(7!!\) internal matchings. The residual matchings give the single-axis degree-24 reading \(M\) on the other slots. Gaussian radial separation gives
+\[
+\sum_S w_{|S\cap\mathrm{marks}|}x_S
+=\frac{7!!25!!}{(17!!)^2}\,M .
+\]
+The coefficient is \(15295/21879\) and \(|M|\le1\). At the alternating balanced values, the left side is one, as is checked by the signed assignment count
+\[
+\sum_{h,d} w_h(-1)^d \binom8h\binom8{16-h-d}\binom{16}d=1.
+\]
+Hence \(\sum_{S:w_h\sigma_S>0} w_h\sigma_S e_S\ge1-15295/21879\). Taking the minimum of \(c_d/(w_h\sigma_S)\) over the positive terms that occur gives the claimed deficit \(374465/159307517952\). Both strict losses exceed zero, and the competing-block bound is below the resulting five-station bound.
+
+### Contraction weights at every balanced degree
+
+At total degree \(4r\), mark \(2t\) slots for \(1\le t<r\) and put \(a=r-t\). The weights selecting the matchings with all marks paired internally are
+\[
+w_h=\frac a2(-1)^h\mathrm B(a+h,a+2t-h)
+=\frac{a(-1)^h(a+h-1)!(a+2t-h-1)!}{2(2r-1)!}.
+\]
+For a matching with \(j\) internal marked edges, the edge-assignment polynomial comes from
+\[
+(1+zy^2)^j(1+z)^{2a+j}(1+zy)^{2t-2j}
+=(1+z)^{2a}\sum_{i=0}^j\binom ji z^i(1-y)^{2i}(1+zy)^{2t-2i}.
+\]
+This expansion follows from \((1+zy^2)(1+z)-(1+zy)^2=z(1-y)^2\). Extract \([z^r]\) and integrate against the beta weights by substituting \(y=-x/(1-x)\) and multiplying by \(x^{a-1}(1-x)^{a+2t-1}\) on \([0,1]\). With \(\ell=t-i\), each term gives \(a/2\) times
+\[
+ \sum_{k=0}^{2\ell}(-1)^k\binom{2\ell}k\mathrm B(a+k,a)\binom{2a+k}{a+\ell}.
+\]
+For \(\ell>0\), the product of beta and binomial factors equals
+\[
+\frac{(a-1)!}{(a+\ell)!}(2a+k)
+\prod_{v=1}^{\ell-1}(a+k-v).
+\]
+The falling product also gives zero when the binomial coefficient vanishes. Its polynomial degree after multiplication by \(2a+k\) is \(\ell<2\ell\), so the alternating sum vanishes. For \(\ell=0\) the beta and binomial product is \(2/a\). Thus only the term \(i=t\) contributes and the weights select exactly \(j=t\). Including radial normalization, the surviving single-axis reading on \(4r-2t\) slots has coefficient \((2t-1)!!(4r-2t+1)!!/((2r+1)!!)^2\). When \(t=r\), the two assignments placing all marks on a single axis give the same identity with weights \(w_0=w_{2r}=1/2\) and all other weights zero.
+
+### Reducing a high power against several other stations
+
+On one observation axis let one station \(e\) have power \(p\), with the powers at all other sites summing to \(q<p\). Only \(p+q\) even gives a nonzero reading. Conditional on \(x=u\cdot e\) for the uniform axis \(u\), write \(u=xe+\sqrt{1-x^2}v\), where \(v\) is uniform on the perpendicular unit circle. The conditional moment of the other factors is a polynomial of degree at most \(q\) and parity \(q\). Odd transverse powers integrate to zero, and every term with transverse degree \(2j\) is proportional to \(x^{q-2j}(1-x^2)^j\).
+
+Project \(x^p\) onto the powers \(k= q\bmod 2, q\bmod 2+2,\ldots,q\) in the uniform measure on \([-1,1]\). For each such \(l\) the projection coefficients solve
+\[
+\sum_k \frac{a_k}{1+k+l}=\frac1{1+p+l}.
+\]
+The Gram matrix is positive definite. After replacing the power \(p\) by \(k\), keep every other station power and the other observation axis fixed. The original raw reading is exactly the combination with coefficients \(a_k\) of these lower-degree readings. If \(\sum_k|a_k|\le1\), unit bounds on the lower readings prove the original bound. For a prescribed top reading, the same identity bounds the \(k=q\) reading by the top magnitude plus the sum of the other absolute coefficients, divided by \(|a_q|\).
+
+For the degree-28 four-station pattern \((7,7,7,7)\), the replay combines this identity with the two-site reductions. Of the 66,416 collateral representatives, 17,623 follow from lower-degree readings and another 38 follow using the prescribed top block. The largest bound in the latter group is \(2145/2261\). The remaining system has 48,755 collateral tests and the prescribed top equations.
+
+### A six-station witness for the full single-axis constraints
+
+At degree 32 take two disjoint target rows, each with station multiplicities \((2,7,7)\). A rational tensor satisfies the full prescribed top block and all 6,667 single-axis collateral tests after symmetry. Its largest absolute collateral reading is
+\[
+ \frac{1768234553112602930647}{4767883552162500000000}
+ < \frac{371}{1000}.
+\]
+The six-copy contraction at either seven-copy station forces a reading of magnitude \(2431/6555\). The certificate lies within \(1.7\cdot10^{-6}\) of this necessary lower bound for the single-axis maximum.
+
+Polarize the balanced biform at multidegree \((2,7,7,2,7,7)\). Add 198 rational products of three-by-three Gram minors and complementary monomials. Average under exchange of the two equal sites in each row and exchange of the rows. The minors vanish on any common plane, so the top raw readings and the target gain \(123981/899\) are preserved.
+
+Subtract the matching tensor of the common-direction reference with multiplier \(370312966/10^8\). Realize the difference in the tensor product of the corresponding station harmonic spaces and add the reference back. The odd parity at the four seven-copy sites gives zero total mass. The finite Gram realization on small acute caps gives the corresponding scaled difference of probability laws. The exact replay contracts the rational tensor and includes the four independent rational contraction comparisons.
+
+For a single observation axis, a power \(p\) at a site of nominal degree \(d\) is represented by itself for \(p\le d\). For \(p>d\), project \(x^p\) onto powers \(k\le d\) of the same parity in the uniform measure on \([-1,1]\). For each projected power \(k\), evaluate \((d-k)/2\) normalized contractions. The reference contributes \(1/(1+\sum_i p_i)\) before subtracting the projected tensor. This accounts for all exponents of the prescribed station parities and total degree at most 32. The other parities vanish.
+
+For the full two-axis problem, encode a raw assignment by the two powers at each station. Permuting equal sites, exchanging target rows and exchanging observation axes gives a group of order 16. In a station cycle of length \(L\), a fixed assignment without axis exchange repeats the ordered pair \((a,b)\). With exchange, an even cycle alternates \((a,b)\) and \((b,a)\), and an odd cycle requires \(a=b\). Counting fixed assignments with even axis totals, then averaging, gives 1,518 prescribed top orbits and 12,379,050 collateral orbits. The mixed-axis bounds remain open for this layout.
+
+### A second single-axis witness with station multiplicities \((6,5,5)\)
+
+Use two disjoint target rows with multiplicities \((6,5,5)\) in each row. Polarize the same balanced biform at this multidegree. The rational certificate adds 292 products of three-by-three Gram minors and complementary monomials, with the same station averaging. Each minor vanishes in a common plane, so the full prescribed top block and gain \(123981/899\) are preserved. The reference multiplier is \(2123689415/10^8\). The four odd stations give zero total mass in the parity component and allow the same finite acute-cap realization.
+
+The single-axis projection has 299 contraction labels. The replay contracts all 6,667 single-axis collateral tests exactly, checks four independent rational contractions, and obtains maximum
+\[
+\frac{3785272951600575575204969}{4941065295624744000000000}<\frac{767}{1000}.
+\]
+The six-copy contraction forces a reading of magnitude \(2431/6555\). Burnside counting gives 2,778 prescribed top orbits and 12,377,790 collateral orbits for the full two-axis system. Joint two-axis feasibility remains open.
+
+### A concrete six-station witness through degree fourteen
+
+In the \((2,7,7)\) layout, add 1,053 products of three-by-three Gram minors and complementary monomials to the balanced biform, using a common coefficient denominator of \(10^9\). The reference mass is \(520528639/10^9\). The minors vanish on coplanar station tuples, preserving the prescribed top block and gain \(123981/899\).
+
+The rational replay evaluates 105,928 collateral readings. It covers all 6,667 single-axis and 93,603 two-slot readings through degree 32, with respective maxima \(2431/6555\) and \(7293/15295\). The 2,631 four-slot and 3,027 six-slot readings through degree fourteen have maxima \(9072892084223479/1485618750000000000\) and \(20801537039682563/2836181250000000000\), respectively. Thus the maximum on this collection is \(7293/15295\), attaining the lower bound from the forced seven-copy two-slot reading. An independent rational contraction agrees at the extremal nominal two-slot reading.
+
+For this particular tensor, the degree-fourteen bounds also imply 2,689 of 3,336 four-slot bounds, 4,705 of 5,888 six-slot bounds, and 2,918 of 3,569 eight-slot bounds at degree exactly sixteen. In each conditional reduction, multiply the absolute coefficient of a lower reading by the maximum for its smaller-axis order. For the station projections, add the absolute reference mass term \( |m(R(W)-\sum_i c_i R(W_i))| \), where \(R\) is the common-direction reading. Every degree-sixteen row with a station power above its cap is covered by these bounds. The remaining 647 four-slot, 1,183 six-slot, and 651 eight-slot rows lie within the station caps.
+
+### Exact two-axis moments by counting internal edges
+
+Write a homogeneous Gram monomial as a product of labelled edges, where an edge \(ij\) denotes one factor \(z_i\cdot z_j\). Let \(d_i\) be the number of endpoints at station \(i\), counting a loop twice. Assign \(q_i\) of these endpoints to the second raw axis and the remaining endpoints to the first. Put \(q=\sum_i q_i\). If \(q\) is odd, the raw moment vanishes by sign symmetry. For even \(q\), use axis exchange if needed to make it the smaller axis degree.
+
+For a choice of the assigned endpoints, let \(K\) be the number of edges with both endpoints on the second axis. There are \(q-2K\) crossing edges. The dot product of two independent uniform axes on the sphere is uniform on \([-1,1]\), so the raw moment of this assignment is \(g(K)=1/(q-2K+1)\). The polarized raw value is the uniform average over \(N=\prod_i\binom{d_i}{q_i}\) assignments. The finite differences obey
+\[
+ \Delta^j g(0)=\frac{2^j j!}{(q+1)(q-1)\cdots(q-2j+1)}.
+\]
+This follows by subtracting the two fractions with successive arguments, starting at \(g\). Newton's finite-difference identity gives
+\[
+ \mathbb E[g(K)]
+ =\frac1N\sum_{j=0}^{q/2}\Delta^j g(0)
+    \sum_{\substack{F\subseteq E\\|F|=j}}
+       \prod_i\binom{d_i-d_i(F)}{q_i-d_i(F)} ,
+\]
+where \(d_i(F)\) counts incident endpoints of the chosen internal edges and a binomial coefficient is zero outside its range. For each \(F\), all its endpoints are required in the second axis and the displayed product counts all remaining choices. For repeated edges with multiplicity \(m\), choosing \(a\) of them contributes \(\binom ma\). The formula thus evaluates the polarized raw value from the multiplicities and endpoint counts, and only sets of at most \(q/2\) edges enter.
+
+For \(q=2\) the two terms reduce to \((N+2m)/(3N)\), with \(m\) the multiplicity of the edge between the two selected slots. For \(q=4\) the three finite differences are \(1/5,2/15,8/15\). The replay compares the formula with explicit labelled endpoint assignments on 704 exact cases through degree 32, including smaller axis degrees \(0,2,4,6,8\), and checks invariance under axis exchange.
+
+### Three additional mixed directions at degree eight
+
+For the six-station layout with target multiplicities \((2,7,7)\) in each row, consider every raw reading of total degree at most eight in the prescribed parity, including degrees above a station's nominal multiplicity. Averaging under the station permutations gives 10 single-axis orbits, 57 orbits with smaller axis degree two, and 42 with smaller axis degree four. Their cumulative linear ranks are \(9,24,27\), respectively. The last three directions can be represented at total station degrees \((2,1,1,2,1,1)\) by second-axis degrees
+\[
+ (0,0,0,2,1,1),\qquad (0,0,1,1,1,1),\qquad (0,1,1,0,1,1).
+\]
+
+For the rank upper bounds, apply Wick pairing on each axis and use \(z_i\cdot z_i=1\). Exact elimination works on the resulting formally distinct off-diagonal Gram monomials. The dimension of the corresponding functions on unit vectors is at least as large as the rank of their evaluations at any rational configurations. The replay evaluates at 40 stereographic configurations over the field of order 1009. Every selected stereographic denominator is a unit there, so these rows lift to rational unit-vector configurations. The ranks agree at all three steps. Polynomial identities on an open product of acute caps extend to the full product of spheres by real analyticity, so the ranks also hold on the acute domains.
+
+With the Wick radial factors restored, 18 of the 42 four-slot readings are exact combinations of zero- or two-slot readings with sum of absolute coefficients at most \(149/225\). The replay checks each rational identity coefficient by coefficient. The triangle inequality transfers the unit bounds to those 18 readings. For each of the remaining 24, a rational functional on the 27-dimensional space satisfies all other inequalities while its value on the chosen reading exceeds one. These certificates use the coordinates of the pivot monomials in the exact elimination. The constant is independent of the chosen parity, so each functional extends with zero mass. The finite Gram construction on acute caps realizes it up to common scaling. Thus each retained inequality is needed in the degree-eight system of raw bounds.
+
+### Three-dimensional Gram relations at degree ten
+
+Through total degree ten, the same three groups comprise 24, 175 and 296 raw orbits. In formal Gram coordinates their cumulative ranks are \(21,62,82\). To respect the three-dimensional station space, take the four-by-four Gram minors, and also their products with one off-diagonal Gram entry. Keep the prescribed station parity and average under the station permutations. These polynomials supply seven independent relations after setting the diagonal entries to one.
+
+Adjoin these relations before eliminating the three groups of raw polynomials. Subtracting the relation rank gives upper bounds \(21,62,78\). Evaluation at 112 stereographic configurations modulo 1009 gives the same lower bounds, so these are the exact cumulative ranks on the spheres and on open acute caps. In particular the four-slot group at degree ten adds sixteen independent directions to the first two groups.
+
+Through degree ten, the replay verifies 122 four-slot bounds as combinations of zero- and two-slot bounds modulo the seven Gram relations. Each combination uses at most seven readings and has sum of absolute coefficients at most \(174/175\). These identities leave 174 four-slot inequalities to check in this reduction.
+
+### Recovering angular moments from collinear readings
+
+Fix a trace pattern and a normalized polarization with \(q\) slots on the second axis. Write its Gram polynomial as \(P(c)\), with \(c=u\cdot v\) for the two unit observation axes. Each mixed pairing consumes at least one slot of the second axis, so \(P\) has degree at most \(q\) and parity \(q\bmod 2\). At \(c=1\) the axes coincide. The normalized coefficient for every split then equals the corresponding single-axis reading \(Z=P(1)\). The same identities hold for sums of Gram monomials and after tracing or averaging over station permutations.
+
+Set \(M_p=\tfrac12\int_{-1}^{1} c^pP(c)\,dc\) and \(s=q\bmod 2\). If \(q=0\) or \(1\), then \(M_p=Z/(p+s+1)\) for \(p\equiv s\bmod 2\). If \(q=2\) or \(3\), write \(P(c)=a c^s+b c^{s+2}\). Solving \(Z=a+b\) together with \(M_s=a/(2s+1)+b/(2s+3)\) gives
+\[
+ M_p=\frac{(2s+1)(2s+3)M_s+(p-s)Z}{(p+s+1)(p+s+3)}.
+\]
+Moments of the opposite parity vanish. This lets the degree-32 \((2,7,7)\) fit express 53 four- and six-slot projection coordinates with its other coordinates. Its constraints retain their original exact readings. The replay checks the rational formulas by labelled endpoint enumeration.
+
+Through degree twelve, the zero- and two-slot readings together with the 174 retained four-slot and 279 retained six-slot readings span all 238 directions in the Gram quotient. Exact elimination expresses the other 1,038 mixed readings in these sources. Each identity is checked by reconstructing its coefficients in the quotient, and direct contraction of a signed minor tensor agrees on all 1,038 values. This lets the fit impose all 1,491 mixed bounds using its existing projection columns. Each reconstructed reading keeps its own unit bound.
+
+### Five additional mixed directions at degree twelve
+
+For the symmetric six-station layout with target multiplicities \((2,7,7)\) in each row, take all raw readings of total degree at most twelve in the target station parity. After averaging over the swaps of equal-multiplicity stations and the exchange of the two target rows, the groups with smaller axis degree \(0,2,4,6\) contain \(55,454,1005,486\) readings. Their cumulative ranks on the product of unit spheres are \(46,162,233,238\). In particular the six-slot readings add five directions to the data from the three earlier groups.
+
+For the upper bounds, expand each raw reading by Wick pairing separately on the two axes. Set Gram diagonal entries to one and use the coefficient of one representative from each orbit of off-diagonal monomials as coordinates. Every polynomial has constant coefficients on each orbit. The resulting formal cumulative ranks are \(46,162,245,265\). The four-by-four Gram minors vanish in dimension three. Multiply each minor by off-diagonal Gram monomials of degree zero, one or two, retain the target station parity, and average over the same station permutations. Exact elimination gives 49 independent relations. Adjoining the relations to each cumulative group and subtracting 49 gives the upper bounds \(46,162,233,238\).
+
+For the matching lower bounds, evaluate the raw polynomials at 320 six-station configurations obtained by stereographic projection modulo 1009. The stereographic denominators are units there, so these evaluations are reductions of evaluations at rational unit vectors. The four cumulative evaluation matrices have ranks \(46,162,233,238\) over that field. The same ranks hold on an open product of acute caps by real analyticity.
+
+Exact elimination gives five representatives with station degrees \((2,1,3,2,1,3)\). Their second-axis degrees are
+\[
+\begin{gathered}
+(0,0,0,2,1,3),\quad (0,0,1,1,1,3),\quad (0,0,1,2,0,3),\\
+(0,0,2,0,1,3),\quad (0,1,0,1,1,3).
+\end{gathered}
+\]
+Their classes form a basis modulo the span of the readings with smaller axis degree at most four. This basis determines the other six-slot readings linearly. Transferring unit bounds requires control of the coefficients of each such combination.
+
+Reducing each of the 486 six-slot polynomials against that span and the Gram relations leaves 28 nonzero remainders. After dividing each remainder by its first nonzero coefficient, 19 distinct vectors remain. These are the 19 projective directions represented by the six-slot data in the five-dimensional quotient.
+
+For 204 of the 486 six-slot readings the unit bounds already follow from smaller axis degrees at most four. In these readings at least one station has power at least four on one of the two axes, which both have degree six. Apply the conditional high-power projection above. For powers four, five and six the replacement polynomials are respectively \((6/7)x^2-3/35\), \((3/7)x\), and \(1/7\). Their coefficient norms are \(33/35,3/7,1/7\). The maximum station power across the two axes is four in 137 orbits, five in 58, and six in nine. In each case the projected axis has degree at most four, and the exact replay verifies the identity in the normalized raw polynomials.
+
+Six more bounds, all with station powers at most three on both axes, follow from rational combinations of the earlier groups modulo the 49 Gram relations. The exact certificate uses at most 14 readings per combination and has coefficient norm at most \(21853/22050\). The two reductions leave 276 six-slot inequalities to test.
+
+These 210 deductions exhaust the implications from the first three groups alone. Each of the 28 readings outside their span has a linear functional that vanishes on that span and exceeds one on the chosen reading. For each of the other 248 readings the replay verifies a rational functional on the 233 pivot coordinates after imposing the Gram relations. Dividing by its largest absolute reading in the first three groups gives a functional satisfying every earlier bound. The smallest normalized value on the 248 selected readings is \(26177307/25819045>1\). These separations use only the earlier groups as constraints.
+
+The six-slot test can also be added to the search that already includes all zero- and two-slot data and four-slot data through degree ten. The 204 dominant-power reductions use only those earlier tests, because each projected reading has total degree at most ten. Three of the six additional rational certificates use only those tests as well. The replay identifies these three certificates by their source degrees. With this smaller earlier data set the six-slot check uses 279 explicit inequalities.
+
+### What top-block weights can extract from a marked group
+
+Give each labelled slot \(i\) its own variable \(y_i\). For a perfect matching \(P\), put
+\[
+ F_P(z,\boldsymbol y)=\prod_{\{i,j\}\in P}(1+z y_i y_j).
+\]
+For a raw cut \(S\) of size \(2r\), the coefficient of \(z^r\prod_{i\in S}y_i\) is one if every edge lies wholly in \(S\) or wholly in its complement, and zero otherwise. Thus linear combinations of top raw cuts give linear evaluations of \(F_P\). The Wick radial factors can be absorbed into the weights of the cuts.
+
+Fix a proper nonempty even marked group \(A\). Suppose an evaluation annihilates every matching that has an edge between \(A\) and its complement. Then its value is constant on the matchings with all edges internal to the two groups. To prove this, take a pair \(ab\) in \(A\) and two pairs \(ij,kl\) in the complement. Write \(E_{xy}=1+z y_x y_y\). The matrix of these factors with rows \((a,i,k)\) and columns \((b,j,l)\) has rank at most two, since it is a sum of two rank-one matrices. Expanding its determinant expresses
+\[
+E_{ab}(E_{ij}E_{kl}-E_{il}E_{kj})
+\]
+as a signed sum of four products, each with edges crossing the marked boundary. Multiply by the factors of every other edge and apply the evaluation. The switch \((ij,kl)\mapsto(il,kj)\) preserves the value. Interchanging the roles of the two groups gives the same fact for a switch in \(A\), using a pair from its complement. All matchings within either group are connected by such switches. In particular, a desired edge can be inserted by switching the two current edges that meet its endpoints.
+
+Consequently the single-axis contraction is the only direction after isolating internal pairing of one marked group in the labelled matching coefficients. For three or more nonempty even groups, any evaluation supported on matchings internal to every group is zero. Applying the two-group result to one group shows constancy on its complement, which contains both matchings respecting all the other groups and matchings crossing between two of them. This restriction applies to formal matching coefficients before using relations between three-dimensional Gram monomials.
+
+For a partition into three nonempty even groups, the indicator of simultaneous internal pairing has exact uniform distance \(1/6\) from the span of the balanced top cuts. For the lower bound fix all pairs except one pair in each group and apply the same six-slot determinant. The target indicator contributes one on the term with all three pairs internal and zero on the other five terms. The determinant annihilates any combination of top cuts, so the sum of the six absolute errors is at least one. For the upper bound let \(I_A,I_B,I_C\) indicate internal pairing in each group. The balanced contraction weights give each indicator, by marking the group or its complement according to which has fewer slots. The constant is available by summing all balanced cuts with equal weights and dividing by their count on a single matching. The attainable coefficient \((I_A+I_B+I_C)/3-1/6\) has error \(1/6\) on every matching. Indeed the number of internally paired groups is zero, one, or three.
+
+### Forced collateral readings and the odd-cut identity
+
+In a degree-32 design attaining the balanced gain, the saturated top reading for an even cut of size \(s\), with \(b\) slots from the second target row, is
+\[
+(-1)^{8+s/2+b}\frac{(17!!)^2}{(s+1)!!(33-s)!!}.
+\]
+The even-sector inverse determines the planar restriction from the balanced cuts. Evaluating its biform gives this formula. The replay compares the formula with the biform in all 145 even pairs of target row counts.
+
+At a seven-copy station put seven slots on the short observation axis and put one slot of another station on that axis. Conditional projection replaces \(x^7\) at the first station by \(x/3\). The resulting degree-26 collateral reading with two slots on that axis is therefore forced to have magnitude \(7293/15295\). Its sign is positive for a partner in the same target row and negative for a partner in the other row. The six-copy contraction forces a degree-26 single-axis reading of magnitude \(2431/6555\).
+
+The first number is the maximum norm lower bound from an individual saturated top equation obtained by repeatedly projecting a dominating station power on either observation axis, over all six-station layouts with a seven-copy site. For the remaining layouts the maximum is \(2431/6555\). Indeed if the dominating power is \(p\le7\), the other powers add to \(q<p\) and \(p+q\) is even. The other axis then has at least twenty slots. Recursively project the short axis whenever a station dominates, collecting equal terms. The recursion strictly reduces the degree and finishes with an exact combination of collateral readings. The magnitude of the known top value divided by the sum of absolute final coefficients is the resulting lower bound. For each \((p,q)\) it suffices to partition \(q\) into the other station powers. The replay covers the twelve pairs and all their partitions. The maximizing patterns are \((7,1)\) and \((6)\), respectively. The full mixed system couples further readings across cuts and is still open.
+
+For a fixed multiset of \(N\) labelled slots, write \(M(S)\) for the raw reading obtained by assigning the even subset \(S\) to the second observation axis. Let \(A\) have odd size \(k\). In a perfect matching, exactly one of the cuts \(A\cup\{j\}\) with \(j\notin A\) is a union of edges if the matching has exactly one edge crossing \(A\). The same is true of the cuts \(A\setminus\{i\}\) with \(i\in A\). If there is more than one crossing, neither sum has a contribution. Restoring the Wick radial factors yields
+\[
+\sum_{j\notin A} M(A\cup\{j\})
+=\frac{N-k+2}{k+2}\sum_{i\in A}M(A\setminus\{i\}).
+\]
+This gives exact equations between consecutive even slices of the same multidegree. For a single slot at station \(i\), if the station multiplicities are \(d_j\), the identity becomes
+\[
+3(d_i-1)M_{ii}+3\sum_{j\ne i}d_jM_{ij}=(N+1)M(\varnothing),
+\]
+where \(M_{ij}\) places two slots on the second axis. At the degree-26 trace of a seven-copy station, the nine same-row and sixteen cross-row partner slots give the first sum with signed values \(7293/15295\) and \(-7293/15295\), in agreement with the forced single-axis reading \(-2431/6555\).
+
+For the symmetric \((2,7,7)\) layout there are 209 nominal single-axis and 2296 nominal two-slot collateral coordinates after station and target row symmetries. The partner equations provide 838 independent relations in these coordinates, leaving at most 1667 dimensions. The replay forms every equation with multiplicities and verifies its rank by exact rational elimination.
+
+The saturated top cuts also fix 16 individual values. For a smaller axis supported at one station with even power \(p\), the replacement is \(1/(p+1)\). For axis powers \((p,1)\) with odd \(p\ge3\), the replacement of \(x^p\) is \(3x/(p+2)\). The replay checks the resulting fixed values against the direct biform contractions. Adjoining the 16 equations to the partner equations gives rank 853. Thus a perturbation preserving the top block needs at most 1652 nominal zero- and two-slot coordinates for this layout.
+
+For \((6,5,5)\) in each target row, the corresponding raw coordinate count is 4009. The 1294 independent partner equations and 19 fixed values have combined rank 1312, leaving at most 2697 perturbation coordinates.
+
+### The exact span of formal matching cuts
+
+Fix \(N\) labelled slots of even total size. Multiply each raw reading by its two Wick radial factors. For a single perfect matching the resulting formal cut vector is one on unions of its edges and zero on other cuts. The odd-cut equations and equality under complementation characterize the linear span of those vectors. In particular this characterization applies before any two Gram monomials are identified.
+
+On the space \(V_k\) of functions of \(k\)-subsets, let \(U_k\) sum over deletions to reach layer \(k+1\), and let \(D_k\) sum over additions to reach layer \(k-1\). These are transposes in the counting inner products. Counting the two ways to add and delete a slot gives
+\[
+D_{k+1}U_k-U_{k-1}D_k=(N-2k)I.
+\]
+It follows from the norm identity that \(U_k\) is injective for \(k<N/2\). Write \(H_j=\ker D_j\), taking \(H_0=V_0\). Up through layer \(N/2\), repeated lifting decomposes \(V_k\) into the images of \(H_j\) for \(j\le k\). Use the lift \(E_{k,j}h(S)=\sum_{T\subset S,\,|T|=j}h(T)\). Its up coefficient is \(k+1-j\) and its down coefficient is \(N-k-j+1\). The latter follows by exchanging which slot is added in the sum and using \(D_j h=0\).
+
+The unnormalized odd-cut equation is \(D_{k+1}F_{k+1}=U_{k-1}F_{k-1}\) for odd \(k\). At a new even layer \(q\le N/2\), the equation determines every lifted coefficient of degree \(j<q\) from the preceding even layer. The new odd component \(j=q-1\) vanishes and the free component belongs to \(H_q\). For matching layers on opposite sides of \(N/2\), complementing the cut multiplies a lifted harmonic component by \((-1)^j\). Indeed inclusion-exclusion in \(\sum_{T\subset S^c}h(T)\) kills every subset of size less than \(j\), because the kernels of the iterated down maps contain \(h\). Thus the even components respect the midpoint symmetry. At an odd midpoint the two adjacent even layers satisfy the odd-cut equation by complementing and using the same up and down multiplier there.
+
+To see that every free component is attainable formally, take an even \(j=2r\) and disjoint pairs \((a_i,b_i)\) for \(1\le i\le j\). A harmonic function on the \(j\)-subsets is \(\prod_i(\boldsymbol 1_{a_i\in S}-\boldsymbol 1_{b_i\in S})\). Such products span \(H_j\). To verify this, order the slots and take every \(j\)-subset \(s_1<\cdots<s_j\) with \(s_i\ge2i\). Pair \(s_i\) with a distinct earlier slot outside the subset, which is possible by greedy choice. The corresponding products have distinct leading subset indicators, so are independent. The reflection count of these subsets is \(\binom Nj-\binom N{j-1}=\dim H_j\).
+
+Construct a perfect matching using the edges \(a_{2i-1}a_{2i}\) and \(b_{2i-1}b_{2i}\), and pair the other slots arbitrarily. Apply the alternating sum of the swaps of the \(j\) disjoint pairs \((a_i,b_i)\) to its cut vector. Every layer smaller than \(j\) vanishes. At layer \(j\) the result is \(2^r\) times the harmonic product, since the surviving subsets choose one entire edge from each four-slot block and every choice has positive sign at the all-\(a\) subset. This produces each free harmonic component with all earlier components zero. Induction gives the claimed span.
+
+For station symmetries, let \(c_j\) count the orbits of \(j\)-subsets before any complementation, and let \(c_{-1}=0\). Averaging the decomposition over the station permutations gives the exact formal dimension increment \(c_j-c_{j-1}\) at each even \(j\le N/2\). For the nominal collateral multidegrees of \((2,7,7)\) in each target row, summing the increments over multidegrees gives \(209,1458,3385,4653\) at smaller-axis sizes \(0,2,4,6\). The corresponding raw counts are \(209,2296,7992,16237\). Thus the 26,734 raw coordinates have a 9,705-dimensional formal matching span. For all powers through total degree twelve, the formal increments are \(55,261,295,67\). Their cumulative dimensions are \(55,316,611,678\). Further identities in dimension three give the spherical cumulative ranks \(46,162,233,238\) established above.
+
+For the complete nominal system, compute the orbit counts without enumerating all cuts. A stabilizing station permutation has cycles of lengths \(m\), with a common degree \(d\) along each cycle. Its fixed cuts are counted by the polynomial product of \(1+x^m+\cdots+x^{md}\) over cycles. For a permutation followed by complementation, each even cycle contributes \(d+1\) choices and each odd cycle requires even \(d\), with one choice. These fixed cuts are central. Burnside averaging, followed by summing \(c_j-c_{j-1}\), gives the figures below for equal target rows. The replay also checks every pair of distinct row patterns.
+
+| Target multiplicities in each row | Nominal collateral orbits | Formal matching dimension |
+| --- | ---: | ---: |
+| \((2,7,7)\) | 87,202 | 18,188 |
+| \((3,6,7)\) | 455,376 | 98,345 |
+| \((4,5,7)\) | 576,960 | 126,152 |
+| \((4,6,6)\) | 185,942 | 41,008 |
+| \((5,5,6)\) | 192,678 | 42,089 |
+
+### Exact optimum of the necessary system through degree twelve
+
+For the \((2,7,7)\) six-station layout, first use the saturated top identities and the odd-cut equations to express the 2,505 nominal zero- and two-slot coordinates in 1,652 free coordinates. Include the reference mass in the formula for the 100,270 raw readings with smaller-axis degree zero or two.
+
+Separately, eliminate the degree-twelve raw reading polynomials modulo the three-dimensional Gram relations, with unit diagonal entries. The replay reconstructs all 2,000 polynomials in 238 coordinates. Equating the 509 shared zero- and two-slot readings in these two representations gives affine equations of rank 262. Exact elimination leaves 1,629 free coordinates. The constraints on these coordinates are the 100,270 raw zero- and two-slot bounds and the 1,491 four- and six-slot bounds through degree twelve.
+
+A rational assignment satisfies all 101,761 bounds with maximum \(7293/15295\). The fixed two-slot reading at a seven-copy station already has this magnitude, so it is the exact minimax value of this necessary system. The stored assignment is verified by rational substitution after rebuilding the equations. Realizing the joint constraints by one six-station design remains open.
+
+### Spherical ranks and conditional bounds through degree fourteen
+
+At total degree at most fourteen the smaller-axis groups \(0,2,4,6\) contain 109, 1,018, 2,631, and 3,027 readings. Multiply the four-by-four Gram minors by monomials of Gram degree up to three, project to the prescribed station parity, and average over station permutations. With the diagonal entries set to one, these relations span 198 dimensions. Over the rationals the cumulative quotient ranks of the observation polynomials are 91, 347, 577, and 606. Evaluation of the independent rows at 670 stereographic configurations modulo 1009 gives the same cumulative ranks. The denominators are units modulo 1009, so these evaluations lift to rational unit vectors and prove the lower bounds for the spherical ranks.
+
+At total degree exactly fourteen the four- and six-slot groups have 1,626 and 2,541 readings. Applying the conditional degree reduction on either observation axis, including the two-site formula, proves 496 of the four-slot bounds and 805 of the six-slot bounds from the data through degree twelve. Every term in each identity has lower total degree and the coefficient norms are at most \(23/33\) and \(33/35\), respectively. The replay checks the target ranges and coefficient norms for all reductions and reconstructs 80 sampled Gram polynomials in each group.
+
+The zero- and two-slot data through fourteen together with all mixed data through twelve have rank 423. The upper bound is \(347+(238-162)=423\) because the degree-fourteen zero- and two-slot span contains its degree-twelve counterpart. The same stereographic evaluations attain rank 423 and show that 183 selected degree-fourteen readings extend it to the full rank 606. After computing the projection columns for these 183 readings, exact linear combinations suffice to impose the remaining individual bounds.
+
+Joining the 606 Gram coordinates to the same 1,652 nominal coordinates and the reference mass gives 1,127 matching equations of rank 543. Eliminating the equations leaves 1,716 free coordinates. A saved rational assignment satisfies all 105,928 constraints, comprising the 100,270 zero- and two-slot bounds and all 5,658 mixed bounds through degree fourteen. Its maximum is \(7293/15295\), the same forced magnitude as at degree twelve. This gives the exact minimax value of the enlarged necessary system.
+
+### Dimension of the coplanar restriction kernel
+
+For a row of station degrees \(d=(d_1,d_2,d_3)\), let \(W_n(d)\) be the subspace of \(\bigotimes_i\operatorname{Sym}^{d_i}(\mathbb R^n)\) fixed by permutations of equal-degree sites. For two equal rows the station-invariant space is \(\operatorname{Sym}^2 W_n(d)\), since the last symmetry exchanges the two copies of \(W_n(d)\).
+
+Average the character of the row over its site permutations. A cycle of length \(\ell\) with degree \(m\) contributes \(\operatorname{tr}(g^\ell\mid \operatorname{Sym}^{m}(\mathbb R^n))\). This follows by contracting the indices around the cycle. For \(n=3\) compute the rotation weights using the vector weights \(-1,0,1\). If \(w_j\) is the weight multiplicity in \(W_3(d)\), the multiplicity of spin \(j\) is \(w_j-w_{j+1}\). The total degree of the two rows is 32, so the central inversion acts trivially and the \(SO(3)\) invariants are also \(O(3)\) invariants. For \(n=2\) use vector weights \(-1,1\). Each positive weight multiplicity gives that of the corresponding real two-dimensional \(O(2)\) representation. At weight zero the sum and difference of the weight multiplicity and the reflection trace, divided by two, give the two one-dimensional multiplicities. A reflected cycle has trace \(m+1\) for even length and \(1-(m\bmod 2)\) for odd length.
+
+All the irreducible representations used here have symmetric invariant forms. An irreducible with multiplicity \(a\) therefore contributes \(\binom{a+1}{2}\) invariants to the symmetric square. The orthogonal first fundamental theorem generates the planar invariant polynomials by dot products. Extending such a Gram expression to three dimensions and averaging over the station symmetries gives a preimage under coplanar restriction. Thus the spatial dimension minus the planar dimension gives the kernel dimension.
+
+| Station degrees in each row | Planar dimension | Spatial dimension | Kernel dimension |
+| --- | ---: | ---: | ---: |
+| \((2,7,7)\) | 260 | 4,242 | 3,982 |
+| \((3,6,7)\) | 1,119 | 28,876 | 27,757 |
+| \((4,5,7)\) | 1,301 | 38,200 | 36,899 |
+| \((4,6,6)\) | 447 | 11,256 | 10,809 |
+| \((5,5,6)\) | 497 | 12,915 | 12,418 |
+
+For the \( (2,7,7) \) layout the replay selects 3,982 products of three-by-three Gram minors and complementary monomials with the prescribed station degrees. Every selected column vanishes on coplanar configurations. The columns have rank 3,982 on 4,046 rationally liftable configurations modulo 1009. This reaches the kernel dimension and gives a complete rational basis of the station-symmetrized coplanar correction space.
+
+### Exact degree reduction for the full zero- and two-slot search
+
+The conditional high-power projection has a closed form. On one observation axis put \(p=2P+\epsilon\) at a dominating station and let the other station powers add to \(q=2Q+\epsilon<p\), where \(\epsilon\) is zero or one. Write \(a=\epsilon+1/2\) and
+\[
+A=\prod_{j=0}^Q\frac{P-j}{P+a+j}.
+\]
+The coefficient of \(x^{2k+\epsilon}\) in the projection of \(x^p\) is
+\[
+c_k=(-1)^{Q-k}A\frac{\prod_{j=0}^Q(k+a+j)}{(P-k)k!(Q-k)!},\qquad 0\le k\le Q.
+\]
+To verify it, consider the rational function
+\[
+\frac{1}{z+P+a}-\sum_{k=0}^Q\frac{c_k}{z+k+a}
+= A\frac{\prod_{j=0}^Q(z-j)}{(z+P+a)\prod_{j=0}^Q(z+j+a)}.
+\]
+Taking residues gives the stated coefficients. Evaluating at \(z=0,\dots,Q\) gives the conditional moment equations. The replay compares this formula with the original rational solver in all 136 such systems through total degree 32.
+
+If \(\sum_k|c_k|\le1\), insert the projection on either observation axis and keep the other axis fixed. Every resulting reading has strictly smaller total degree. An axis supported at two stations also permits the earlier two-site kernel expansion, provided its coefficient norm is at most one. These are identities of the raw reading polynomials, so the triangle inequality transfers any common bound from the retained readings. Iterating by total degree proves the same minimax bound for the original data whenever the retained set is closed under this argument together with the dropped rows.
+
+With all powers allowed and smaller axis size zero or two, the parity and station symmetries give 6,667 single-axis and 93,603 two-slot collateral tests for either symmetric layout. In both layouts the reduction removes seven single-axis and 25,679 two-slot tests, leaving 74,584. The replay checks that every replacement term belongs to the original data at strictly smaller total degree. The numerical fit uses these reductions and the final exact check evaluates every original reading.
+
+For the complete nominal system, there is a further implication from a saturated top cut. In a conditional or two-site projection written as \(T=\sum_k c_k M_k\), let \(M_j\) be the term of highest total degree. Saturation prescribes \(T\) and the other terms have strictly smaller degree than \(M_j\). The bound
+\[
+|M_j|\le \frac{|T|+\sum_{k\ne j}|c_k|}{|c_j|}
+\]
+uses their unit bounds. If it is less than one, omit the constraint for \(M_j\). The replay enumerates these implications together with the universal degree reductions and counts their union by the station and axis symmetries.
+
+| Each target row | Nominal collateral orbits | Universal reductions | Further top consequences | Remaining |
+| --- | ---: | ---: | ---: | ---: |
+| \((2,7,7)\) | 87,202 | 8,584 | 178 | 78,440 |
+| \((6,5,5)\) | 192,678 | 13,594 | 116 | 178,968 |
+
+The largest additional bounds from saturation are \(83015/92169\) and \(16907/27531\), respectively. In both cases strict degree descent allows the implications to be applied together.
+
+### Which contractions can receive a planar correction
+
+Write a planar-vanishing column as \(C=\det(Z_I)\det(Z_J)P\), where \(I,J\) are triples, \(Z_I\) is the matrix of their three station vectors, and \(P\) is a Gram monomial. Put \(z_i=w_i+n_i\nu\) for planar vectors \(w_i\) and a unit normal \(\nu\). Each determinant is linear in the normal coordinates. Choosing its normal coordinate at site \(i\) leaves the signed planar area \(A_{I,i}\) of the two other vectors. Each Gram factor in \(P\) is a planar dot product plus \(n_u n_v\).
+
+Let \(S\) consist of the sites with positive trace order. In the expansion of the product of Laplacians, every surviving normal monomial must be supported in \(S\) and even at every site, since each normal derivative occurs in a pair. If the determinant normal choices are at distinct sites \(i\in I\) and \(j\in J\), the selected normal factors from \(P\) form a multigraph with odd degrees at exactly \(i,j\). They belong to the same connected component. If both normal choices are at the same site, that site belongs to \(I\cap J\cap S\). Therefore the entire contraction vanishes on the plane whenever the multiplier graph induced on \(S\) has no component meeting both \(I\) and \(J\). The same conclusion holds after station averaging whenever the test fails for every image of its trace support.
+
+The slot allocation gives another necessary condition. Suppose a determinant triple meets \(S\) at exactly one station. Its normal coordinate must come from that station, leaving the planar area of the other two vectors as a factor. Neither of those stations is differentiated. For observation axes \(u,v\), write \(w_a=x_a u+y_a v\) and \(w_b=x_b u+y_b v\). The signed area is \(\det_{\Pi}(u,v)(x_a y_b-y_a x_b)\), with the sign fixed by the order of the two sites. At least one of these two assignments must fit the prescribed numbers of slots on the two axes. If both triples leave such an area, the two assignments must fit jointly. In particular, assigning the same axis at the same station twice requires at least two slots there. Applying this test and the connectivity test on each station image gives a further vanishing criterion, valid for every angle of the two axes. For each layout the replay checks 102 additional polynomials with two slots on the second axis. Such a polynomial has the form \(a+b c^2\) in \(c=u\cdot v\), so its integrals against \(1\) and \(c^2\) over \([-1,1]\) determine it. The replay verifies both integrals over the rationals.
+
+If only site \(i\) is traced, the correction can contribute only for \(i\in I\cap J\). In that case its restriction with all other vectors in the plane is \(n_i^2 A_{I,i}A_{J,i}P\). For any trace depth \(r\ge1\), its planar traced value is
+\[
+A_{I,i} A_{J,i}
+\sum_{s=1}^r \binom{r}{s}(2s)(2s-1)
+\left.\Delta_{\Pi,i}^{r-s}\partial_{n_i}^{2s-2}P\right|_{\Pi} .
+\]
+Here \(\Delta_{\Pi,i}\) is the two-dimensional Laplacian at site \(i\). Both area factors omit site \(i\). In the polarized two-axis reading each area consumes one slot of each axis from other sites. Consequently the saturated top tensor fixes every one-site trace reading in which at least one axis has at most one slot outside the traced site.
+
+The last conclusion also follows directly for any orthogonally invariant correction that vanishes on coplanar tuples. Put every untraced station on the same line \(\mathbb Ru\) and leave \(z_i\) arbitrary. The tuple is coplanar, so the correction is zero as a polynomial in \(z_i\). To place a single slot from the other axis at an untraced station, differentiate once in that station variable. For any fixed \(z_i\), the part of the derivative in a plane containing \(u,z_i\) vanishes by coplanarity. The normal part vanishes by reflection invariance in the same plane. The resulting derivative is identically zero as a function of \(z_i\), and hence remains zero after applying the trace at site \(i\). This proves the fixed-reading claim for the whole invariant planar kernel.
+
+In the \((2,7,7)\) layout this fixes 31 nominal cut orbits, including nine four-slot and four six-slot readings. Their largest absolute values within those latter groups are \(21879/76475\) and \(21879/107065\). For \((6,5,5)\) it fixes 30 orbits, including eight four-slot readings of maximum \(2431/32775\). The replay enumerates the station and axis symmetries and evaluates the prescribed biform over the rationals. It also checks the graph criterion against direct planar contractions of sampled columns.
+
+### Conditional bounds at total degree sixteen
+
+For an even exponent list \(a\), write \(W_a\) for its Wick pairing polynomial with the unit Gram diagonal, divided by \((|a|+1)!!\). The raw two-axis polynomial for exponents \(a,b\) is the station-orbit average of \(W_aW_b\). To check a conditional lowering identity, sort the occupied stations of its active exponent list and expand each one-axis polynomial by pairings. The replay matches the coefficients of every resulting one-axis identity over the rationals. Multiplication by the fixed factor and averaging then give the identities for all affected two-axis readings. After combining equal target readings, every target has total degree at most fourteen.
+
+At degree exactly sixteen, this proves 978 of the 3,336 four-slot inequalities, 1,659 of the 5,888 six-slot inequalities, and 611 of the 3,569 eight-slot inequalities from unit bounds through degree fourteen. Choosing the lower coefficient norm when both axes admit a reduction gives maximum norms \(87/143\), \(33/35\), and \(17/21\), respectively. Eight is the first additional smaller-axis degree beyond six and occurs here only for the balanced \(8+8\) split.
+
+### A formal spanning set for the eight-slot readings
+
+Write \(F_k(s)\) for the raw polynomial of the cut with \(k\) marked slots and station counts \(s\), after multiplying by the two Wick radial factors. For a fixed degree vector \(d\) and an odd cut with station counts \(p\) and total \(k-1\), the odd-cut identity reads
+\[
+\sum_{i:p_i<d_i}(d_i-p_i)F_k(p+e_i)
+=
+\sum_{i:p_i>0}p_iF_{k-2}(p-e_i).
+\]
+At each station the coefficient is the number of labelled choices for adding or removing that slot. Quotient by station symmetry and by cut complementation at the midpoint. At layer \(k\), eliminate the coefficient matrix on the left over the rationals. Solving for its pivot readings expresses them in the nonpivot readings and the preceding even layer. For all powers through degree sixteen the selected counts at layers zero, two, four, six and eight are 206, 1,258, 2,149, 1,668 and 315. The latter 315 readings and the data through smaller-axis order six span all 3,569 eight-slot readings. These are linear span statements, while the conditional bounds above also control coefficient norms.
+
+### Two additional spherical directions at eight slots
+
+Set each diagonal Gram entry to one. The degree-four Gram minors vanish for six unit vectors in three dimensions. Multiply the minors by Gram monomials of degree at most four, keep the prescribed station parity, and average over the station symmetries. These relations have exact rank 751. Eliminate the formal spanning rows against the relations in ascending smaller-axis order. The cumulative quotient ranks are 168, 720, 1,334, 1,500 and 1,502.
+
+For the matching lower bounds, evaluate the independent rows on 1,566 six-station configurations given by stereographic coordinates over the field of 1,009 elements. Every selected denominator is a unit in that field, so each configuration is the reduction of a rational configuration on the unit spheres. The five cumulative evaluation ranks equal the quotient ranks. The change from six to eight slots therefore adds exactly two independent spherical directions. The complete eight-slot unit-bound problem retains all its individual inequalities.
+
+### Additional mixed readings through degree sixteen
+
+The zero- and two-slot span through degree sixteen has rank 720. The full span through fourteen has rank 606 and includes its zero- and two-slot span of rank 347. The union therefore has rank at most \(720+606-347=979\). Evaluation modulo 1009 on 2,200 rationally liftable configurations attains 979 and shows that 523 additional mixed readings extend the union to rank 1,502. The selected readings comprise 384 four-slot, 137 six-slot and two eight-slot cases. The replay verifies the stored labels and both ranks.
+
+For fitting the tensor, the degree-sixteen columns can be computed from those 523 readings and the existing lower-degree columns. Exact linear combinations then recover every mixed reading through sixteen. The acceptance problem consists of 100,270 zero- and two-slot inequalities through degree 32 and 18,451 mixed inequalities through degree sixteen.
+
+### Station caps and the two eight-slot directions
+
+Project to the pure spherical harmonic multidegree at the six stations. The profiles \((2,3,3,2,3,3)\) and \((4,1,3,4,1,3)\) have ranks 24 and 36 through smaller-axis order six and ranks 25 and 37 through order eight. These ranks use homogeneous Gram relations for the upper bounds and rationally liftable evaluations for the lower bounds. Orthogonal harmonic projection to either profile kills every polynomial of lower total degree and every other harmonic profile of total degree sixteen. Thus each of the two profiles contributes one independent new direction.
+
+In the \((2,7,7)\) tensor the first site in each row has degree two. Write an actual reading as \(T(\Pi W)+m(R(W)-R(\Pi W))\), where \(\Pi\) projects at each station, \(m\) is the reference mass and \(R\) evaluates the stations at a common unit vector. If one axis alone occupies a site above its degree cap, use its univariate Legendre projection. For replacement coefficients \(c_i\) this gives the affine identity
+\[
+F(W)=\sum_i c_iF(W_i)+m\bigl(R(W)-\sum_i c_iR(W_i)\bigr).
+\]
+Among the 523 spherical directions this operation reconstructs 153 from the through-fourteen columns and the mass. Only 370 new tensor projections are required. The fit retains the original inequalities and the final replay tests all raw rows.
+
+Apply the same identity at both even stations with single-axis powers \((12,1,1,12,1,3)\). The resulting coefficient norm is \(49/169\) and the mass coefficient is \(1856/93093\). The single-axis unit bounds imply \(|m|\le 780549/12064\). In the balanced eight-slot row of the second profile, the pure fourth powers at both even stations project by \(t^4\mapsto -3/35+(6/7)t^2\). The three distinct child coefficients are \(9/1225,-36/245,36/49\), and the mass coefficient is \(152704/121550625\). Combining the mass bound with the unit bounds on the children gives \(2117233393/2182123125<1\) for this row. The one-site projection and mass bound prove 360 four-slot, 534 six-slot, and 659 eight-slot inequalities in the degree-sixteen shell. These include 212, 171, and 477 beyond the earlier conditional reductions.
+
+### Exact optimum of the necessary system through degree sixteen
+
+The same 100,270 zero- and two-slot inequalities through degree 32 join the 1,502 spherical Gram coordinates through degree sixteen. Equating the two representations on their shared observations gives 2,285 equations of exact rank 1,008. The nominal coordinates and reference mass together contribute 1,653 starting variables. Eliminating the equations gives 2,147 free coordinates.
+
+The rational readback satisfies all 118,721 inequalities. These comprise the zero- and two-slot data and all 18,451 mixed inequalities through degree sixteen. The maximum is \(7293/15295\). A fixed seven-copy two-slot reading has this magnitude, proving the exact optimum of the necessary system. The complete six-station tensor construction remains open.
+
+### Exact spans after all station projections
+
+The one-site rule extends to mixed occupation by an exact Laplacian identity. For station \(i\), write \(a_i,b_i\) for the two powers and \(B=\sum_j b_j\). In addition to the two same-axis contractions, the cross term in \(\Delta_i W(a,b)\) is
+\[
+\frac{2a_i b_i}{B+1}\sum_j (b_j-\delta_{ij})
+ W(a-e_i+e_j,b-e_i-e_j).
+\]
+Pair the extra factor \(U\cdot V\) against a remaining \(V\)-slot to obtain this term. Every term lowers the total degree by two and leaves the smaller axis order at most its original value. The homogeneous harmonic projector uses powers of the Laplacian with radial factors. On the unit stations the radial factors equal one. It follows that station-cap projection preserves the raw span at each cutoff.
+
+Rational elimination after projection gives cumulative ranks 84, 323, 571, 625 and 626 through smaller axis orders zero, two, four, six and eight. The projected base consisting of all readings through fourteen and the zero- and two-slot readings through sixteen has rank 458. Exactly 168 new mixed columns extend it to 626, with one of the columns at order eight. The two requirements are independent of the original formal count of 523 spherical columns. An independent exact computation through the oracle broker obtained the same ranks.
+
+If projected readings satisfy \(\Pi W=\sum_i c_i\Pi W_i\), the full affine relation uses the mass coefficient \(R(W)-\sum_i c_i R(W_i)\). The fitting program uses this coefficient in the reconstructed rows and keeps their inequalities. It separately tests every original raw reading during acceptance. The four- and six-slot mixed extension through fourteen similarly needs 83 projected columns over a projected base of rank 234.
+
+The complete degree-32 zero- and two-slot inventory contains 100,278 labels. The one zero-slot and seven two-slot labels at the nominal degree vector belong to the prescribed top block. The collateral count is 100,270.
+
+Assembling the necessary system directly in these 626 projected Gram coordinates gives the same exact optimum. The 2,285 shared-reading equations have rank 611 after station projection, leaving 1,668 free coordinates after including the nominal coordinates and reference mass. The independently replayed rational assignment satisfies all 118,721 original bounds with maximum \(7293/15295\).
+
+### Highest harmonic parts of the remaining degree-sixteen inequalities
+
+For the concrete degree-fourteen tensor, the 2,481 degree-sixteen rows left after conditional and cap bounds belong to 30 station-degree profiles. In each profile, quotient the highest harmonic parts by those of the zero- and two-slot rows. The remaining parts have combined rank 168. Of the 2,481 rows, 789 have zero image in this quotient. The other 1,692 give 1,606 distinct projective directions. An inequality retains the lower-degree terms and its own normalization when its highest harmonic part shares a direction with another row.
+
+For the 789 rows, solve the highest harmonic identity on the null grid and lift it to a full spherical identity. At a station of degree \(d\), its homogeneous harmonic projection is
+\[
+\sum_{k=0}^{\lfloor d/2\rfloor}
+\frac{(-1)^k |x|^{2k}\Delta^k}{\prod_{j=1}^k 2j(2d-2j+1)}.
+\]
+After restricting to the sphere, every non-leading term is a rational combination of lower readings by the station Laplacian formula. Subtract the corresponding lower terms of the zero- and two-slot basis rows to obtain the correction to the null-grid identity. This reconstructs all 789 rows from the zero- and two-slot data and lower total degrees. Twelve lifted identities agree with direct Wick evaluation at a rational spherical configuration. Bounding each summand separately with the four maxima of the degree-fourteen tensor is insufficient to certify a unit bound for these 789 rows.
+
+### Planar restriction of the highest harmonic component
+
+For the \((2,7,7)\) layout, the highest component is harmonic in each station separately, with respective degrees \((2,7,7,2,7,7)\). Its space of spatial invariants, after symmetrizing the two degree-seven stations in each row and exchanging the rows, has dimension 61. Planar restriction has rank 61 on this component. Hence a coplanar-vanishing correction supported entirely in the highest harmonic component is zero.
+
+Write \(H_d\) for the degree-\(d\) harmonic representation of rotations. The two row factors are copies of \(H_2\otimes \operatorname{Sym}^2 H_7\). The weights of \(H_d\) are \(-d,\ldots,d\). Averaging the identity and transposition traces on the two \(H_7\) factors gives the row weight multiplicities. Subtracting consecutive weight multiplicities gives the spin multiplicities \(m_0,\ldots,m_{16}\). Each integral spin has a symmetric invariant pairing, so the row-exchange invariant dimension is \(\sum_j \binom{m_j+1}{2}=61\). Simultaneous inversion acts trivially because the total degree is even.
+
+To test planar restriction, set \(u=x+\mathrm i y\) and \(v=x-\mathrm i y\). On the chart of the complex null cone with \(u=-2t^2\), \(v=2\) and \(z=2t\), a degree-\(d\) harmonic term of rotation weight \(m\) contributes to the coefficient of \(t^{d+m}\). Its \(z\)-parity is \(d+m\bmod 2\). A nonzero harmonic term of even \(z\)-parity has a nonzero coefficient at \(z^0\), since a lowest positive power of \(z\) would contribute an uncancelled term to the Laplacian. Consequently, on each station the even powers of \(t\) encode the planar restriction up to nonzero changes of scale. Restricting all six stations amounts to keeping the monomials even in each \(t_i\).
+
+The exact replay averages products of binary brackets over the station permutations. These products have degree \(2d\) in the spinor for a station of harmonic degree \(d\), as required by the null-cone parametrization. The replay finds 61 independent polynomials modulo 1009. Averaging over the sign changes of all \(t_i\) selects their even powers. The resulting evaluations have rank 61 over the same field, so the restrictions are independent in characteristic zero. This attains the spatial dimension bound.
+
+The projection of the entire space of coplanar-vanishing corrections onto the highest harmonic component has dimension 58. The other harmonic profiles have positive trace order at some station. Their combined image on the plane is the span of the planar invariant monomial orbits that have both \(u_i\) and \(v_i\) at some station \(i\). Indeed, each lower profile carries a station norm factor, which restricts to \(u_i v_i\). In the other direction, divide any such planar monomial and its reflected partner by \(u_i v_i\). The resulting planar orthogonal invariant extends to a spatial invariant by writing it in planar dot products and using the same polynomial in spatial dot products. Multiplying by the spatial station norm and averaging over station permutations gives the original planar orbit as the restriction of a lower harmonic contribution.
+
+The planar orbit count is 260. Exactly three orbits use only one of \(u_i,v_i\) at every station, with absolute rotation weights \(2,12,16\) on the first row. Thus the lower profiles account for 257 planar directions. A highest harmonic vector is the top projection of a coplanar-vanishing correction precisely when its planar image lies in those 257 directions and can be cancelled by a lower contribution. The whole spatial invariant space surjects onto the planar invariant space by the same dot-product extension. The induced map from the 61-dimensional top component to the planar quotient therefore has rank three, giving the claimed dimension \(61-3=58\).
+
+These three quotient coordinates can be read by evaluating at the two circular null directions in the plane. At each station choose the direction that retains its sole \(u_i\) or \(v_i\) variable. Equivalently, use the homogeneous spinors \((1,0)\) and \((0,1)\). The three resulting evaluations on the highest component have independent rows modulo 1009. Their common kernel is the exact space of top changes attainable by coplanar-vanishing corrections.
+
+### Recovering the highest harmonic reading from balanced data
+
+For nominal station degrees \((2,7,7,2,7,7)\), the 260 balanced 16-by-16 readings span the dual of the 61-dimensional highest harmonic component. Once the lower harmonic components are fixed, 61 independent balanced readings therefore determine the entire highest component. The exact cumulative dimensions at smaller-axis orders \(0,2,4,6,8,10,12,14,16\) are
+\[
+1,\ 4,\ 14,\ 25,\ 43,\ 55,\ 61,\ 61,\ 61.
+\]
+At each cutoff the readings of that single order already have the corresponding cumulative rank. Order twelve is the first to recover all 61 directions.
+
+For powers \(\mathbf a+\mathbf b=(2,7,7,2,7,7)\), use the Fischer pairing between the station tensor and the product of the two spherical moment polynomials. This pairing is nondegenerate on each harmonic component, and distinct harmonic components are orthogonal. On the highest component the moment polynomial is represented by its restriction to the station null cones. There the Gram entries are proportional to squared binary brackets. The replay evaluates the resulting station-averaged Wick polynomials at 75 integer spinor tuples. The balanced evaluations have rank 61 modulo 1009. Since the whole invariant harmonic space has dimension 61, evaluation on these tuples is injective over the rationals. For the lower ranks, invert a square modular pivot minor over the rationals and check the resulting rational coordinates against the entire evaluation matrix. This verifies both the spanning bounds and the independence results.
+
+The same null evaluations applied to the 3,982 certified coplanar-vanishing correction columns give rank 58. A complementary monomial with a diagonal Gram factor vanishes on the station null cones. Of the other columns, 135 have nonzero evaluations modulo 1009 and their rank attains the bound of 58 from the three extreme planar readings. Thus the existing correction basis provides explicit representatives for every attainable top change. On an actual coplanar-vanishing correction, the balanced readings of the full tensor are zero. Its highest component can therefore be reconstructed by negating the lower components' contributions to the independent balanced readings and solving the resulting system.
+
+### What the unrestricted two-axis readings detect
+
+At any fixed station multidegree, the common kernel of the complete two-axis readings on spatial orthogonal invariants equals the kernel of planar restriction. Let \(P\) denote the planar restriction of a tensor polynomial. For two unit directions with inner product \(\rho\), substitute their linear combinations at all stations. On the plane the matrix of the two directions has Gram matrix
+\[
+G_\rho=\begin{pmatrix}1&\rho\\ \rho&1\end{pmatrix}.
+\]
+Polar decomposition and planar orthogonal invariance identify this substitution with applying \(G_\rho^{1/2}\) to the two coordinates of each station. The complete readings are the coefficients of the resulting polynomial after averaging \(\rho\) uniformly on \([-1,1]\), up to the nonzero factors from polarization.
+
+Every \(G_\rho^{1/2}\) uses the same two eigenvectors, proportional to \((1,1)\) and \((1,-1)\). A monomial of total degree \(N\) using \(r\) slots on the first eigenvector is multiplied after averaging by
+\[
+\frac12\int_{-1}^1(1+\rho)^{r/2}(1-\rho)^{(N-r)/2}\,d\rho
+=2^{N/2}\mathrm B\!\left(1+\frac r2,1+\frac{N-r}2\right)>0.
+\]
+The averaged substitution is therefore invertible on homogeneous planar polynomials. Its kernel on the original spatial tensors is exactly the planar restriction kernel. The same argument applies after restricting to any individual station harmonic component. Thus full two-axis data recover a pure harmonic tensor precisely to the extent that its planar restriction recovers it.
+
+### Null directions across the station-capped harmonic profiles
+
+For the \((2,7,7)\) layout, the 210 station-capped harmonic profiles have total spatial dimension 4,242 and total two-axis rank 4,220. The 22 invisible directions occur in 19 profiles. Sixteen have a one-dimensional kernel and three have a two-dimensional kernel. Every deficient profile has degree two at both of the two-copy stations.
+
+The rank replay computes each stabilizer's harmonic character from its station cycles and subtracts the weight-one multiplicity from the weight-zero multiplicity. For a profile of total degree \(N\), the maximal even layer at or below \(N/2\) spans the other layers. In the odd-cut identity \(D_k F_k=U_{k-2}F_{k-2}\), the up operator \(U_{k-2}\) is injective for \(k-2<N/2\). Hence one recovers every smaller even layer from the maximal one. At each profile the replay tests that layer on the null cone modulo 1009. When the modular rank attains the character dimension this proves exact rank. For the deficient profiles it gives the exact upper bound by evaluating on the full interpolation grid over the integers.
+
+The full set of station-capped data includes the nominal profile, whose two-axis kernel equals the planar restriction kernel. The 22 directions invisible across all profiles therefore lie in the 3,982-dimensional space of coplanar-vanishing corrections. The image of that correction space in the complete station-capped readings has dimension \(3982-22=3960\).
