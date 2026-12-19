@@ -100,6 +100,10 @@
 
    - **吉拉尔球面角超立体角与四分圆弧弧度的无量纲等值**：由吉拉尔球面角超定理（Girard 1629，`文献结果`），在半径为 $R > 0$ 的二球面 $S^2(R)$ 上，$\mathcal{E}_{1/8}(R)$ 的二维曲面面积为 $A(R) = (\frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{2} - \pi)R^2 = \frac{\pi}{2}R^2$（无量纲立体角测度 $\Omega = \frac{A(R)}{R^2} = \mathbf{\frac{\pi}{2}}\;\mathrm{sr} = \frac{1}{8}\cdot 4\pi$），而其每一条一维边界四分圆弧的弧长为 $s(R) = \frac{\pi}{2}R$（无量纲圆心弧度角测度 $\theta_{\mathrm{arc}} = \frac{s(R)}{R} = \mathbf{\frac{\pi}{2}}\;\mathrm{rad} = \frac{1}{4}\cdot 2\pi$；在归一化单位球 $R = 1$ 上数值同为 $\frac{\pi}{2}$）。在 **`MODEL`** 全息读法下，无需诉诸渐近无穷远共形边界，单枚极小圆弧体上“轴（边界法向／一维四分弧）与象限（三维卦限锥／二维立体角体）”本就是同一组正交三元组的正反两面！
 
+::: {.theorem #thm-ch38-spherical-wall-chambers title="与坐标壁相接的两个卦限" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_sub_chamber_iff D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_chambers"}
+在有限维实坐标空间的单位球面上，固定一个坐标为零，并为其余坐标各指定一个符号，由此得到一面坐标壁。一个闭符号区域包含该壁，当且仅当其余坐标的符号都与该壁一致。垂直于壁的坐标的两种符号标签给出两个不同的闭区域，交集恰是该壁。在三维情形，每面坐标壁由这两个卦限共享。
+:::
+
 ::: {.theorem #thm-ch38-spherical-simplex-polar title="球面单形等于其内极对偶的判据" lean="D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff"}
 设 $(b_i)_{i\in I}$ 是实内积空间的一组有限单位向量基。单位内法向量 $n_i$ 满足 $\langle n_i,b_j\rangle=0$（$j\ne i$）以及 $\langle n_i,b_i\rangle>0$。在单位球面上，以 $\langle n_i,x\rangle\ge0$ 定义 $\Delta$，以对所有 $x\in\Delta$ 成立的 $\langle x,y\rangle\ge0$ 定义 $\Delta^*$。那么 $\Delta^*=\Delta$ 作为点集成立，当且仅当每个 $n_i=b_i$ 且该基为标准正交基。
 :::

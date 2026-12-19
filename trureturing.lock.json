@@ -14512,6 +14512,32 @@
       "line": 364,
       "signature": "theorem result (α : GaloisField p 3) (hα : orderOf α = p ^ 3 - 1) : (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0).card = p + 1 ∧ (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (2 * i.val)) = 0).card = p + 1 ∧ (∀ r : Fin (p ^ 2 + p + 1), r ≠ 0 → (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0 ∧ Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (i + r).val) = 0).card = 1) ∧ (∀ i : Fin (p ^ 2 + p + 1), Algebra.trace (ZMod p) (Galo"
     },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_chambers": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces",
+      "name": "SphericalCoordinateFaces.wall_chambers",
+      "kind": "theorem",
+      "statement_id": "sha256:dfe4c92fea8c63f64c8b328dc49b71b9970b6cb964dca9e9668b15c240d76a4b",
+      "line": 92,
+      "signature": "theorem wall_chambers {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι) (a : {j // j ≠ i} → Bool) : let split",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_sub_chamber_iff": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces",
+      "name": "SphericalCoordinateFaces.wall_sub_chamber_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:dfe4c92fea8c63f64c8b328dc49b71b9970b6cb964dca9e9668b15c240d76a4b",
+      "line": 46,
+      "signature": "theorem wall_sub_chamber_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι) (a : {j // j ≠ i} → Bool) (s : ι → Bool) : wall i a ⊆ chamber s ↔ ∀ j : {j // j ≠ i}, a j = s j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff": {
       "module": "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar",
       "name": "SphericalSimplexPolar.self_polar_iff",
