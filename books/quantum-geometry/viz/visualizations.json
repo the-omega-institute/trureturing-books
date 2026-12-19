@@ -15249,6 +15249,140 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "lost-time-origin-of-x-quaternary-proof-sandbox",
+      "code": "OMEGA//LOST-TIME-X",
+      "title": "计算与证明：新结构 X 与被抹去的四进制时间",
+      "title_en": "Computation Versus Proof: The New Structure X and Lost Quaternary Time",
+      "summary": "比较无切推导与切公式，通过四拍钟观察邦贝利三次方程的共轭相消，检验可数覆盖与希尔伯特重叠，查看 N = 65 的固定轨道及首一多项式商环的余式。",
+      "summary_en": "Compare cut-free derivations and cut formulas, trace conjugate cancellation in Bombelli’s cubic, examine countable covers and Hilbert-space overlap, and explore the fixed N = 65 orbit and monic polynomial remainders.",
+      "path": "lost-time-origin-of-x-quaternary-proof-sandbox/",
+      "thumbnail": "lost-time-origin-of-x-quaternary-proof-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.28",
+      "presets": [
+        "cut-vs-cutfree-subformula",
+        "bombelli-cubic-4cycle",
+        "traversal-collapse-r-c-h",
+        "n65-quaternary-time-recovery",
+        "quotient-class-constructor"
+      ],
+      "preset_titles": {
+        "cut-vs-cutfree-subformula": {
+          "zh": "无切与设 [X]：无切推导只在子公式凸包的平板上走，把 k 级二元复用定义内联展开要 2ᵏ 片叶；切公式 X 抬起一座拱桥，保留定义只要 k 步，结论 Γ ⊢ C 里 X 隐去。",
+          "en": "Cut-free versus positing [X]: a cut-free derivation walks only on the plate of the subformula hull, and inlining k levels of binary reuse costs 2ᵏ leaves; the cut formula X lifts a bridge that keeps the definitions in k steps and vanishes from the conclusion Γ ⊢ C."
+        },
+        "bombelli-cubic-4cycle": {
+          "zh": "邦贝利的三次方程：卡尔达诺公式撞上 √−121；设 X² + 1 = 0，X 的幂走四拍钟 1, X, −1, −X，共轭两支 (2 ± X)³ = 2 ± 11X、uv = 5，虚部对消，落回实根 4（4³ = 64）。",
+          "en": "Bombelli’s cubic: Cardano’s formula hits √−121; positing X² + 1 = 0 sends the powers of X round the four-beat clock 1, X, −1, −X, the conjugate branches (2 ± X)³ = 2 ± 11X with uv = 5 cancel their X parts and land on the real root 4 (4³ = 64)."
+        },
+        "traversal-collapse-r-c-h": {
+          "zh": "遍历的破产：ℤ 里试除 65 至多 7 次就停；ℝ 与 ℂ 里任何可数枚举都能被总长或总面积不超过 ε 的小块盖住；d 维希尔伯特球面上随机探针的平均重叠只有 1/d，样本挤向与目标正交的赤道。",
+          "en": "The collapse of enumeration: trial division of 65 in ℤ stops after at most 7 checks; any countable enumeration in ℝ or ℂ is covered by pieces of total length or area at most ε; on the sphere of a d-dimensional Hilbert space a random probe overlaps the target by 1/d on average, and the samples crowd onto the equator orthogonal to it."
+        },
+        "n65-quaternary-time-recovery": {
+          "zh": "N = 65 的四进制时间：3^τ mod 65 在 ℤ/5 × ℤ/13 的环面上走 12 拍，半周期 X = 14 ↔ (−1, +1)，一次 gcd 析出 13 与 5；高斯分裂 8² + 1² = 7² + 4² 给出同一对因子；底数 8 有 8² ≡ −1，gcd 平凡；莫顿纤维把 8 个标号压成目标 7。",
+          "en": "The quaternary time of N = 65: 3^τ mod 65 walks 12 beats on the torus ℤ/5 × ℤ/13, the half period X = 14 ↔ (−1, +1) splits off 13 and 5 with one gcd; the Gaussian split 8² + 1² = 7² + 4² gives the same pair; base 8 has 8² ≡ −1 and only trivial gcds; the Morton fibre presses 8 labels onto the target 7."
+        },
+        "quotient-class-constructor": {
+          "zh": "商环构造器：选一个首一多项式 P，看 X 的幂在余式坐标里的相位轨道（X² + 1 四拍闭合，X² − 2 两拍成标量，X³ − 15X − 4 被实根 4 拉直，X⁴ + X + 1 模 2 走满 15 拍），再看长除法把抬升的高次项投影回余式。",
+          "en": "The quotient constructor: pick a monic P and watch the phase orbit of the powers of X in remainder coordinates (X² + 1 closes in four beats, X² − 2 turns scalar in two, X³ − 15X − 4 is straightened by its real root 4, X⁴ + X + 1 runs all 15 beats mod 2), then watch long division project the lifted high terms back to the remainder."
+        }
+      },
+      "tags": [
+        "消切",
+        "邦贝利三次方程",
+        "可数覆盖",
+        "四进制时间",
+        "多项式商环"
+      ],
+      "tags_en": [
+        "Cut elimination",
+        "Bombelli’s cubic",
+        "Countable covers",
+        "Quaternary time",
+        "Polynomial quotient rings"
+      ],
+      "theory": [
+        {
+          "label": "§38.28 · 计算与证明、新结构 X 与被抹去的四进制时间",
+          "label_en": "§38.28 · Computation Versus Proof, the New Structure X and Lost Quaternary Time",
+          "href": "../zh/ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.html",
+          "href_en": "../en/ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
