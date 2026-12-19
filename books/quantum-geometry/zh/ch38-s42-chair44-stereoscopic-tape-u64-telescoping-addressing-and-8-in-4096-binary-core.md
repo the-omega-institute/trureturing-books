@@ -1,0 +1,225 @@
+# 38.42 将图灵一维纸带升级为 `Chair44` 三维铺砌立体寻址带：原生 64 位鲁班拱心石嵌套、`ChairAddr64` 二十级望远镜双射与 `4096` 中仅 `8` 位的传统二进制核 {#sec-ch38-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core}
+
+> “所以我们可以把纸带改成chair44的铺砌, 这好像是一种特别‘立体’的寻址体系, 全部用原生64位进行嵌套, 而最有意思的是, 4096只有8位是传统二元的东西, 传统二元就是二进制”
+
+在[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)与[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)中，我们确立了**正交商余计算理论（$\mathbf{OQRC}$）**以及在商用 64 位处理器上免进位运行的 **`OQR-64`** 寄存器视图。至此，算术与逻辑单元（ALU）内部的跨位进位串扰已被剥离；但若回望整台计算机的**外部存储与寻址底座**，一个自 1936 年图灵机与 1945 年冯·诺依曼架构延续至今的隐蔽瓶颈立刻浮出水面：**为什么我们仍把存储介质建模为一条只有左右邻居（`addr - 1`、`addr + 1`）的一维无限纸带或一维线性字节地址空间？** 在一维纸带上表达多维或跨尺度结构，算术 `+1` 会触发跨轴进位波纹。在没有邻接链接的指针八叉树中，读写头跨越子块边界时需要经由共同祖先切换分支。
+
+卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A195**（`TURN-204`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）一举将存储与寻址模型从“一维进位标量纸带”推升为**“原生 `u64` 嵌套的 `Chair44`／三维椅形自相似替换立体寻址带”**，并点破了 `4096`（$16^3$）中最令人震撼的定量比例：**第一，单枚原生 `u64` 寄存器按四进制三维位序 $\operatorname{idx}(x,y,z) = x + 4y + 16z$ 恰好折叠为一座 `ChairTile64` 立体纸带原胞——右上前 $\frac{1}{8}$ 角 `[2,4)³` 构成 `8-bit` 传统二进制读写窗（`0xCC00CC0000000000`），余下 $\frac{7}{8}$ 的 `56-bit` 椅形体（`0x33FF33FFFFFFFFFF`）无重叠分裂为 `1` 座横跨中心、从内极点 `bit 21`（$\mathtt{111}_4$）咬合七方并在焦点缺口 `bit 42`（$\mathtt{222}_4$，鲜活当下）插接二进制窗的鲁班拱心石子椅（`0x0000026006600000`，`7 bits`）加 `7` 座缺口向心翻转 $\neg e = 7 \oplus e$ 的外臂子椅（各 `7 bits`，$8 \times 7 = 56$），从几何上消除了常规八叉树的中心零维断层；第二，利用手性递推 $\operatorname{stepOrient}(o, d)$，单枚 `u64` 的低 `60 bits`（`20` 级 `3-bit` 八进制立体槽位，即 `5` 帧 `12-bit [4096]`）配合高 `4 bits` 顶层手性帧头构成无指针立体地址字 `ChairAddr64`，槽位装填无需进位，且无需堆指针即可双射寻址 $[0, 2^{20})^3$ 的全部 $2^{60} > 1.15 \times 10^{18}$ 颗三维体素；第三，无论沿 `12-bit`（$16^3 = 4096$）三维椅形望远镜剥壳（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8`，仅 `8` 枚三重穿喉逃逸码 `{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}` 落入 $[14,16)^3$ 二进制核），还是沿十六进制伽罗瓦空间 $\mathbb{F}_{16}^3$ 的布尔幂等定义 $z^2 = z$（及 $64 \times 64$ 超算符空间中经典对角核的静态不动槽 $w_{\mathrm{in}} = w_{\mathrm{out}} \in \Delta_8$），`4096` 中属于传统二进制（非此即彼的静态布尔二元论）的核心都严丝合缝地只有 `8` 个槽位（仅占 $\frac{8}{4096} = \frac{1}{512} = 0.1953125\%$），余下 `4088 = 73 × 56`（$99.8046875\%$，$73 = \lvert\mathrm{PG}(2,\mathbb{F}_8)\rvert$）全由多尺度三维椅形立体场严密铺满！** 循本章四小节体例与四层认识论契约，[§38.42.1](#sec-ch38-42-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`）并建立 `ChairTile64` 原生 `u64` 鲁班拱心石位板剖分；[§38.42.2](#sec-ch38-42-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`）并构造 `ChairAddr64` 二十级望远镜立体寻址双射；[§38.42.3](#sec-ch38-42-3) 从望远镜几何剥壳、$\mathbb{F}_{16}^3$ 布尔幂等代数与超算符静态交集三条独立路径严格证明“`4096` 中唯有 `8` 位属传统二进制”，并给出与一维图灵纸带及常规指针八叉树的体系结构对照表；[§38.42.4](#sec-ch38-42-4) 汇总立体寻址模型 $\mathfrak{T}_{\mathrm{Chair64}}$、零浮点精确核验账本、硬件缓存与物理三维存储开放问题及四层认识论封账。
+
+---
+
+## 38.42.1 八项零公理内核锚点与 `ChairTile64` 原生 `u64` 立体纸带原胞：鲁班拱心石咬合（`bit 21` 至 `bit 42`）与七外臂向心翻转 {#sec-ch38-42-1}
+
+我们首先将本节的代数与组合骨架锚定于本版锁文件中官方声明级公理列表严格为空（`[]`，挂蓝色 **`LEAN ✓ · 无公理`** 徽章）的八项冻结声明，涵盖有理 2-射流三阶幂零与凯莱腰部展开、赫维茨晶核范数、正交三射线的格拉姆行列式为四分之一、确定性与停机稳定的 `FRACTRAN` 转移、单纯上边缘两阶幂零以及劳维尔自应用逃逸包：
+
+::: {.theorem #thm-ch38-chair-tape64-omega-axiom-free-anchors title="有理 2-射流三阶幂零与凯莱腰部展开、赫维茨晶核范数四、正交三射线格拉姆行列式为四分之一、确定性与停机稳定 FRACTRAN 语义、单纯上边缘幂零及劳维尔自应用包（零公理组）" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"}
+在本版锁文件解析出的提交与官方声明公理测量后端下，下列八项声明的官方公理列表均严格为空（`[]`）且同时成立：
+
+1. **有理 2-射流三阶幂零与自对偶腰部展开**（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）：在三槽有理射流商环 `Jet2` 中，$(\varepsilon_{\mathrm{jet}}\cdot\varepsilon_{\mathrm{jet}})\cdot\varepsilon_{\mathrm{jet}} \approx \langle 0, 0, 0\rangle$，且有理凯莱分母倒数在 $t = 1$ 处精确展开为 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$；
+2. **赫维茨十二晶核模方恒四与正交三射线的格拉姆行列式为四分之一**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：每个赫维茨射影晶核单位加倍后整数范数平方恒为 `4`，正卦限三直角半步三射线的归一化格拉姆行列式为 $\frac{1}{4}$；
+3. **确定性与停机稳定自动机步进、单纯上边缘幂零与劳维尔自应用逃逸包**（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)、[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package)）：优先级分数自动机单步唯一确定且停机后幂等稳定，四面体一维上链满足 $d_2(d_1 c) = 0$，且在任意自应用片段上无不动点自映射逃逸一切有限或满射查表目录。
+:::
+
+::: proof
+第 1 款由三槽整数交叉相乘射流恒等式直接归约；第 2 款逐一核验赫维茨晶核整数模方与正交半步格拉姆比例；第 3 款对分数列表与停机步数作归纳，展开单纯上边缘交错和并构造劳维尔对角见证。完整证明已由 Lean 内核检验。
+:::
+
+立足上述零公理基石，我们首先把单枚原生 64 位寄存器 `u64` 从一维进位标量重铸为**三维椅形立体纸带原胞 `ChairTile64`**（`[0,4)³` 格点位掩码分解与不交并恒等式属 **`手工推导` / `NUM`**；无修饰三维 $7$-格／$56$-格椅形重铺砖［Golomb 1964; Robinson 1971; Baake & Grimm 2013］与 Tsiokos［2026］刻入 $A_{44}$ 手性表面浮雕从而强制严格非周期单砖铺砌的 `Chair44` 之间的几何分界严格沿用[§38.32.3](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md#sec-ch38-32-3)之 **`文献结果`**；将 `[2,4)³` 诠释为传统二进制局部读写头、将 `56-bit` 椅形体诠释为三维立体上下文纸带原胞属 **`MODEL`**）：
+
+1. **四进制三维原生位序与 `56 + 8 = 64` 读写窗—椅形体正交二分（`手工推导` / `NUM` + `MODEL`）**：
+   在 $4 \times 4 \times 4$ 离散体素立方 $[0, 4)^3 = \{0, 1, 2, 3\}^3$ 上，赋予每颗体素 $(x, y, z)$ 原生四进制三维位索引：
+
+   $$
+   \operatorname{idx}(x, y, z) \;:=\; x + 4y + 16z \;=\; (z\,y\,x)_4 \;\in\; \{0, 1, \dots, 63\}. \tag{38.42.1}
+   $$
+
+   单枚 `u64` 字的第 $\operatorname{idx}(x,y,z)$ 比特位直接承载该体素的二元占据或载荷态，天然劈开为互补的两部分：
+   - **右上前 $\frac{1}{8}$ 传统二进制读写窗 $\mathcal{H}_8 := [2, 4)^3$（`popcount = 8`）**：三轴皆取高位 $\{2, 3\}$ 的 $2 \times 2 \times 2 = 8$ 颗体素（位索引 `{42, 43, 46, 47, 58, 59, 62, 63}`），对应原生 64 位常量掩码
+
+     $$
+     M_{\mathrm{bin8}} \;=\; \mathtt{0xCC00CC0000000000}, \qquad \operatorname{popcount}(M_{\mathrm{bin8}}) \;=\; \mathbf{8}; \tag{38.42.2}
+     $$
+
+   - **$\frac{7}{8}$ 立体椅形纸带本体 $\mathcal{C}_{56} := [0, 4)^3 \setminus [2, 4)^3$（`popcount = 56`）**：摘除右上前二进制角后余下的 $4^3 - 2^3 = 56$ 颗体素（无修饰二阶超椅骨架 $\mathcal{C}^{(2)}$，装饰 $A_{44}$ 手性锁后即 `Superchair44` 载体，[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)），对应按位取反掩码
+
+     $$
+     M_{\mathrm{body56}} \;=\; \neg M_{\mathrm{bin8}} \;=\; \mathtt{0x33FF33FFFFFFFFFF}, \qquad \operatorname{popcount}(M_{\mathrm{body56}}) \;=\; \mathbf{56}, \tag{38.42.3}
+     $$
+
+     严格满足 $M_{\mathrm{bin8}} \mathbin{\&} M_{\mathrm{body56}} = \mathtt{0x0000000000000000}$ 与 $M_{\mathrm{bin8}} \mathbin{|} M_{\mathrm{body56}} = \mathtt{0xFFFFFFFFFFFFFFFF}$。
+
+2. **鲁班锁中心拱心石（`bit 21` 至缺口 `bit 42`）与七外臂向心翻转：根治常规八叉树中心断层（`手工推导` / `NUM` + `MODEL`）**：
+   为什么常规三维八叉树（把 $[0,4)^3$ 切成 $8$ 块互不交叠的 $2\times 2\times 2$ 小立方体）不能充当无缝的“立体纸带”？因为在常规八叉树中，$8$ 块子立方体的闭包共同交于母体中心 $(2,2,2)$，两块的闭包也可以共面或共棱。对于没有邻接链接的指针树，游标跨过子块边界时需要经由共同祖先切换分支。而在 `ChairTile64` 中，`56-bit` 椅形本体 $M_{\mathrm{body56}}$ 依然精确分裂为**整整 $8 = 2^3$ 座半尺度 $7$-格基础子椅**（$56 = 8 \times 7$，完美对齐 `3-bit` 八进制槽位 `0..7`），却改用**三维鲁班锁式的中心拱心石咬合**：
+   - **`1` 座中心鲁班拱心石子椅 $\mathcal{K}_{\mathrm{center}} := [1, 3)^3 \setminus \{(2, 2, 2)\}$（槽位 `d = 7`，`popcount = 7`）**：横跨母体正中央，从其余 $7$ 个外卦限 $e \in \{0,1\}^3 \setminus \{(1,1,1)\}$ 中**各咬入 $1$ 颗内角体素** $(1+e_x, 1+e_y, 1+e_z)$（位索引 `{21, 22, 25, 26, 37, 38, 41}`），将七个空间方向在中心三维实体锁死：
+
+     $$
+     M_{\mathrm{center7}} \;=\; \mathtt{0x0000026006600000}, \qquad \operatorname{popcount}(M_{\mathrm{center7}}) \;=\; \mathbf{7}. \tag{38.42.4}
+     $$
+
+     审视 $M_{\mathrm{center7}}$ 的两个对径极点：它的内锚顶点 $(1,1,1)$ 恰好落在 **`bit 21`**（$\mathtt{111}_4 = 21$，对径归藏核），而它右上前唯一敞开的 $\frac{1}{8}$ 缺口 $(2,2,2)$ 恰好落在 **`bit 42`**（$\mathtt{222}_4 = 42$，鲜活当下核，[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)）——不仅令 $M_{\mathrm{center7}} \mathbin{|} (1 \ll 42) = \mathtt{0x0000066006600000}$ 精确还原中心实心块 $[1,3)^3$（恰与[§38.41.1](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md#sec-ch38-41-1)原型 1 的三轴跃迁激活掩码 $\mathrm{pred}_{64}$ 逐位重合！），更让右上前二进制读写窗 $M_{\mathrm{bin8}}$ 的最内侧基准角 $(2,2,2) = \text{bit } 42$ 直接严丝合缝插进中心拱心石的焦点凹槽！
+   - **`7` 座向心翻转外臂子椅 $\mathcal{A}_m$（槽位 $m = e_x + 2e_y + 4e_z \in \{0,\dots,6\}$，各 `popcount = 7`）**：分居其余 $7$ 个卦限 $[2e_x,2e_x+2)\times[2e_y,2e_y+2)\times[2e_z,2e_z+2) \setminus \{(1+e_x,1+e_y,1+e_z)\}$。由于内角 $(1+e_x,1+e_y,1+e_z)$（局部子块坐标 $(1-e_x,1-e_y,1-e_z) = \neg e = 7 \oplus m$）被中心拱心石咬去，这 $7$ 座外臂子椅的缺口朝向统一发生**向心镜像翻转 $m \mapsto 7 \oplus m$**，犹如七只手掌从七个卦限向内环抱中心拱心石：
+
+     $$
+     \begin{aligned}
+     M_{\mathrm{arm}}(0) &= \mathtt{0x0000000000130033}\;(\text{缺口 }7), & M_{\mathrm{arm}}(1) &= \mathtt{0x00000000008C00CC}\;(\text{缺口 }6), \\
+     M_{\mathrm{arm}}(2) &= \mathtt{0x0000000031003300}\;(\text{缺口 }5), & M_{\mathrm{arm}}(3) &= \mathtt{0x00000000C800CC00}\;(\text{缺口 }4), \\
+     M_{\mathrm{arm}}(4) &= \mathtt{0x0033001300000000}\;(\text{缺口 }3), & M_{\mathrm{arm}}(5) &= \mathtt{0x00CC008C00000000}\;(\text{缺口 }2), \\
+     M_{\mathrm{arm}}(6) &= \mathtt{0x3300310000000000}\;(\text{缺口 }1). & &
+     \end{aligned} \tag{38.42.5}
+     $$
+
+     八枚 `7-bit` 子椅掩码加一枚 `8-bit` 二进制读写窗掩码两两按位与恒为 `0`，按位或精确拼满整枚 `u64`（$7 + 7\times 7 + 8 = 56 + 8 = 64$）。
+
+---
+
+## 38.42.2 十四项通用冻结锚点与原生 `u64` 二十级望远镜立体寻址字 `ChairAddr64` {#sec-ch38-42-2}
+
+为支撑多级递归页表寻址与自槽回根、物理二进制商余除法器、事后静态查表非预期失效、齐肯多夫无相邻 `1` 自动机与单射实线程、四元数非阿贝尔顺序分离、完备记录捏合幂等与副对角相干质量、沃尔什八模态崔矩阵、三阶轴置换不动槽平方律、最短边场直方图、有理凯莱圆闭合与划分商分解，我们汇集本版锁文件锚定的十四项通用冻结声明（挂**组级**绿色 **`LEAN ✓`** 徽章，渲染为 `LEAN ✓ · 依赖公理`）：
+
+::: {.theorem #thm-ch38-chair-tape64-page-pinching-zeckendorf-anchors title="递归页表遍历、物理二进制除法器与事后查表失效；齐肯多夫自动机、实线程单射与四元数 FRACTRAN 顺序分离；有限记录捏合幂等、未读正交投影、丢弃相干质量与沃尔什八通道崔矩阵；及轴置换不动槽平方律、最短边场直方图、凯莱单位圆与划分商分解" lean="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk,D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct,D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure,D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes,D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection,D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass,D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi,D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count,D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"}
+依据本版 `trureturing.lock.json` 所记录的冻结声明签名，下列按四个主题编排的十四项数学定理在其显式假设下同时成立：
+
+1. **递归自映射页表多级路由、物理二进制除法器与静态查表非预期失效**（[`recursive_page_table_walk`](lean:D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk)、[`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)、[`lookup_copy_zero_loss_and_nonanticipating_failure`](lean:D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure)）：当 `lookup root selfSlot = root`、`lookup root i = leaf` 且 `lookup leaf j = data` 时，页表从 `root` 将 `[i,j]` 路由至 `data`、`[selfSlot,i]` 路由至叶表自身，任意自然数深度重复 `selfSlot` 恒回根表 `root`；`divMachine` 在有界步内输出精确余数 $a \bmod d$ 与商 $\lfloor a/d\rfloor$；而全表预拷贝虽事后零损却违背非预期性；
+2. **齐肯多夫无相邻 `1` 合法性、黄金实线程单射与四元数 `FRACTRAN` 顺序分离**（[`base_success_iff_noAdjacentOnes`](lean:D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes)、[`zeckendorf_real_thread_injective`](lean:D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）：二进制字在 `binaryZeckendorfBase.eval` 下合法当且仅当满足 `NoAdjacentOnes word`，`zeckendorfRealThread` 为单射，且反序四元数字 `psiXY` 与 `psiYX` 模方相等却在同一 `gateUnwindY` 门下精确分离；
+3. **有限记录捏合幂等、未读正交投影、副对角相干质量与沃尔什八通道秩 $64$ 崔矩阵**（[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)、[`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi)）：完备正交记录测量下的未读捏合满足幂等与希尔伯特—施密特勾股分解，单比特对角捏合精确剥离副对角质量，八模态计算基接沃尔什基捏合给出秩 $64$ 崔矩阵 $\frac{1}{8}\mathbf{I}_{64}$；
+4. **轴置换不动槽平方律、四元数最短边场直方图、有理凯莱单位圆与划分商分解**（[`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count)、[`frame_shortestBoundary_field_histogram`](lean:D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram)、[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition)）：满足 $\pi^3 = 1$ 的相容有序对置换不动槽数等于基置换不动点数平方，有向标架最短边界边场直方图保持精确计数分布，非零整数对有理凯莱参数恒落于单位圆，且目标映射经读出映射分解等价于划分诱导拓扑至离散拓扑的连续性。
+:::
+
+::: proof
+第 1 款对页表自槽深度作归纳、核验二进制长除不变量并检验非预期反例；第 2 款由齐肯多夫自动机转移、黄金线程单调间隔与四元数整除门证出；第 3 款由正交投影迹恒等式与平坦沃尔什基展开证出；第 4 款由三阶轨道分解、有限标架穷举、二平方恒等式与商拓扑原像刻画证毕。完整证明由 Lean 内核检验。
+:::
+
+将[§38.42.1](#sec-ch38-42-1)单枚 `ChairTile64` 的 `1 + 7 = 8` 鲁班拱心石细分逐级递归嵌套，便直接在单枚原生 `u64` 整数中铸就**无指针立体寻址体系 `ChairAddr64`**（任意有限级 $L \ge 1$ 下的手性追踪与望远镜双射定理属 **`手工推导` / `NUM`**；将其作为替代图灵一维纸带与指针八叉树的原生 64 位立体存储寻址架构属 **`MODEL`**）：
+
+1. **无分支手性传递算子 $\operatorname{stepOrient}(o, d)$ 与单级鲁班细分几何（`手工推导` / `NUM`）**：
+   设当前层级（边长 $2^m$，$m \ge 2$，半尺度 $h = 2^{m-1}$，四分之一尺度 $q = 2^{m-2}$）的椅形域缺口卦限朝向为 $o = (o_x, o_y, o_z)_2 \in \{0, \dots, 7\}$。以一枚 `3-bit` 八进制槽位 $d = (d_x, d_y, d_z)_2 \in \{0, \dots, 7\}$ 选择下一级边长 $h$ 的子椅时，子椅缺口朝向 $o'$ 与空间基点偏移 $\Delta\mathbf{r}_m(o, d)$ 按下式确定。槽位装填和朝向更新使用移位、掩码与异或。还原体素坐标时需要相加各级偏移，同一位上的偏移可能重叠：
+
+   $$
+   \operatorname{stepOrient}(o, d) \;:=\; \begin{cases} o, & d = o\;\text{（选中中心鲁班拱心石子椅，缺口保持 }o\text{）}, \\ 7 \oplus d, & d \neq o\;\text{（选中第 }d\text{ 外臂子椅，缺口向心翻转为 }\neg d\text{）}, \end{cases} \tag{38.42.6}
+   $$
+
+   $$
+   \Delta\mathbf{r}_m(o, d) \;:=\; \begin{cases} (q,\, q,\, q), & d = o\;\text{（横跨母体中央 }[q, 3q)^3\text{）}, \\ (h d_x,\, h d_y,\, h d_z), & d \neq o\;\text{（坐落外卦限 }[h d_x, h d_x + h)\times\cdots\text{）}; \end{cases} \tag{38.42.7}
+   $$
+
+   而在最底层的单位椅（$m = 1$，边长 $2$，体素集 $\{0,1\}^3 \setminus \{o\}$）上，任意满足 $d_0 \neq o$ 的 `3-bit` 末位直接给出局部单格偏移 $\Delta\mathbf{r}_1(d_0) = (d_{0,x}, d_{0,y}, d_{0,z}) \in \{0,1\}^3 \setminus \{o\}$。反之，给定边长 $2^m$ 椅形域（不含缺口卦限 $o$）内的任意体素 $\mathbf{p} = (x,y,z)$，判断 $\mathbf{p} \in [q, 3q)^3$ 即可无歧义逆向译出唯一槽位：若 $\mathbf{p} \in [q, 3q)^3$，则 $d = o$、新局部坐标为 $\mathbf{p} - (q,q,q)$；若 $\mathbf{p} \notin [q, 3q)^3$，则 $d = \lfloor x/h\rfloor + 2\lfloor y/h\rfloor + 4\lfloor z/h\rfloor \neq o$、新局部坐标为 $\mathbf{p} - (h d_x, h d_y, h d_z)$（因 $\mathbf{p} \notin [q, 3q)^3$，新局部坐标必不落入被咬去的内角 $7 \oplus d$）。
+
+2. **原生 `u64` 的 `60 + 4 = 64 bits` 二十级立体地址字 `ChairAddr64` 与全立方望远镜双射（`手工推导` / `NUM` + `MODEL`）**：
+   将单枚 `u64` 划分为**高 `4 bits` 帧头**（bits `60..63`，编码顶层缺口手性 $o_{\mathrm{top}} \in \{0,\dots,7\}$ 及 `1-bit` 穿喉边界标志，恰与[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)五环寄存器 $5 \times 12 + 4 = 64\text{ bits}$ 对齐）与**低 `60 bits` 二十级八进制立体路径** $w = (d_{19}, d_{18}, \dots, d_0)_8 = \sum_{k=0}^{19} d_k 8^k \in \{0, \dots, 2^{60}-1\}$。下述双射使用低 60 位路径，并将头部的缺口手性固定为 7。
+   - **单程外层椅快速通道（$\frac{7}{8}\cdot 2^{60}$ 体素）**：自顶层 $c_{20} = o_{\mathrm{top}} = 7$ 起逐级计算手性链 $c_k := \operatorname{stepOrient}(c_{k+1}, d_k)$（$k = 19, \dots, 1$）。凡满足末位 $d_0 \neq c_1$ 的 $7 \cdot 8^{19} = \frac{7}{8}\cdot 2^{60} = \mathbf{1{,}008{,}806{,}316{,}530{,}991{,}104}$ 个地址字，经一次单程 20 级鲁班细分即与顶层大椅 $[0, 2^{20})^3 \setminus [2^{19}, 2^{20})^3$ 构成零碰撞双射！例如深层三维点 $\mathbf{p}_{\mathrm{deep}} = (524{,}289,\; 262{,}145,\; 131{,}073)$（因 $z = 131{,}073 < 2^{19} = 524{,}288$ 落在顶层大椅内）直接由精确逆推算子编码为唯一的 `< 2^{60}` 立体地址字，并经解码逐坐标 100% 还原为 $(524{,}289,\; 262{,}145,\; 131{,}073)$（详见 [@ex-ch38-chair44-stereoscopic-tape-u64-audit]）。
+   - **二十级角区望远镜全双射（$100\%$ 覆盖 $2^{60}$ 体素，零废码）**：当末位恰踏入单位椅缺口（$d_0 = c_1$）时，令**望远镜剥壳深度** $t \in \{0, 1, \dots, L-1\}$（此处 $L = 20$）为满足 $d_0 = c_1, d_1 = c_2, \dots, d_{t-1} = c_t$ 的极大后缀长度（注意一旦 $d_j = c_{j+1}$，便有 $c_j = \operatorname{stepOrient}(c_{j+1}, c_{j+1}) = c_{j+1}$，故该后缀字面是一串恒等重复槽位 $d_{t-1} = \dots = d_0 = c_t$！）：
+     - 若 $0 \le t \le L - 2$（此时 $d_t \neq c_{t+1}$），将基点平移至第 $t$ 级右上前角 $(2^L - 2^{L-t})(1,1,1)$，用有效前缀 $(d_{L-1}, \dots, d_t)$ 在边长 $2^{L-t}$ 的角区椅 $[2^L - 2^{L-t}, 2^L)^3 \setminus [2^L - 2^{L-t-1}, 2^L)^3$ 内执行 $L - t$ 级鲁班译码（精确覆盖 $7 \cdot 8^{L-t-1}$ 颗体素）。保留的前缀从手性 $7$ 开始，按尺度 $L-t$ 到 $1$ 执行式 (38.42.6)–(38.42.7) 和末级体素规则。编码时先判定体素所在的壳并减去壳原点，再逆转上述步骤，末尾添加 $t$ 个与最后一个有效槽位更新后的手性相同的槽位；
+     - 若 $t = L - 1$（即 $d_{L-2} = \dots = d_0 = c_{L-1} = \operatorname{stepOrient}(7, d_{L-1})$），仅剩最高槽位 $d_{L-1} \in \{0,\dots,7\}$ 自由，其三位给出最深处 $[2^L - 2, 2^L)^3$ 的 **$2^3 = 8$ 颗传统二进制角核**内的局部体素坐标。
+     由此得到任意尺度 $L \ge 1$ 上的零损耗立体纸带体积恒等式：
+
+     $$
+     (2^L)^3 \;=\; 8^L \;=\; \sum_{t=0}^{L-2} 7 \cdot 8^{L-1-t} \;+\; \mathbf{8} \qquad \bigl(L = 20 \implies 2^{60} = 1{,}152{,}921{,}504{,}606{,}846{,}976\text{ 体素全双射}\bigr), \tag{38.42.8}
+     $$
+
+     `ChairAddr64` 的低 60 位可用逻辑移位移除最低八进制槽位或为一个新槽位留出空间。操作时单独保留头部并记录有效深度，所得地址的几何位置由壳规则确定。
+
+---
+
+## 38.42.3 为什么 `4096` 中只有 `8` 位属于传统二进制：`73 × 56 + 8` 望远镜剥壳、$\mathbb{F}_{16}^3$ 布尔幂等核与超算符静态交集的三路合龙 {#sec-ch38-42-3}
+
+现在我们将镜头聚焦到第三级完备尺度 **`12-bit`（$L = 4$，$(2^4)^3 = 16^3 = 8^4 = \mathbf{4096}$）**，严格检验题记后半句的洞见——**“而最有意思的是，`4096` 只有 `8` 位是传统二元的东西，传统二元就是二进制。”** 令人惊叹的是，从**三维椅形望远镜几何**、**特征 $2$ 伽罗瓦域布尔幂等代数**与**$64 \times 64$ 变易超算符静态交集**三条完全独立的数学路径出发，传统二进制在 `4096` 中所占的精确槽位数目全都唯一锁死在 **`8`**（占比 $\frac{8}{4096} = \frac{1}{512} = \mathbf{0.1953125\%}$）：
+
+1. **路径一 · 三维椅形望远镜四壳双射剥离（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8`，`手工推导` / `NUM`）**：
+   将式（38.42.8）取 $L = 4$（`12-bit` 字 $w = (d_3, d_2, d_1, d_0)_8 \in \{0, \dots, 4095\}$，固定顶层手性 $o_{\mathrm{top}} = 7$），整座 $[0, 16)^3$ 立方体在 `encodeChair12` $\leftrightarrow$ `decodeChair12WithShell` 全双射（`4096 / 4096` 往返零碰撞、零遗漏）下精确剥离为四层同源嵌套壳：
+
+   $$
+   \mathbf{4096} \;=\; \underbrace{\mathbf{3584}}_{\substack{\text{Shell 3 }(t=0)\\[1pt] [0,16)^3\setminus[8,16)^3\\[1pt] = 64 \times 56}} \;+\; \underbrace{\mathbf{448}}_{\substack{\text{Shell 2 }(t=1)\\[1pt] [8,16)^3\setminus[12,16)^3\\[1pt] = 8 \times 56}} \;+\; \underbrace{\mathbf{56}}_{\substack{\text{Shell 1 }(t=2)\\[1pt] [12,16)^3\setminus[14,16)^3\\[1pt] = 1 \times 56}} \;+\; \underbrace{\mathbf{8}}_{\substack{\text{Shell 0 }(t=3)\\[1pt] [14,16)^3\\[1pt] \textbf{传统二进制核 }2^3}}. \tag{38.42.9}
+   $$
+
+   - **非二元椅形立体场总容量 `4088 = 73 × 56 = 584 × 7`**：前三层椅形壳合计 $3584 + 448 + 56 = \mathbf{4088}$ 格，恰好由 $64 + 8 + 1 = \mathbf{73}$ 块标准 `56` 格 `ChairTile64`（即 $73 \times 8 = \mathbf{584}$ 座 $7$-格基础子椅）严丝合缝立体铺满——而因子 $73 = 8^2 + 8 + 1 = \frac{8^3 - 1}{8 - 1} = \lvert\mathrm{PG}(2, \mathbb{F}_8)\rvert$ 正是八元域射影平面的总点数！
+   - **唯一穿透三层喉道抵达 `8` 格二进制核的逃逸码**：在全部 `4096` 个 `12-bit` 地址字中，唯有满足 $t = 3$（即 $d_2 = d_1 = d_0 = c_3 := \operatorname{stepOrient}(7, d_3)$）的 **`8` 枚三重穿喉逃逸码** $(d_3, c_3, c_3, c_3)_8$ 落入 Shell 0 二进制核 $[14, 16)^3$：
+
+     $$
+     \begin{aligned}
+     &\bigl\{(0,7,7,7)_8,\; (1,6,6,6)_8,\; (2,5,5,5)_8,\; (3,4,4,4)_8,\; (4,3,3,3)_8,\; (5,2,2,2)_8,\; (6,1,1,1)_8,\; (7,7,7,7)_8\bigr\} \\
+     &\quad =\; \bigl\{\,\mathbf{511,\;\; 950,\;\; 1389,\;\; 1828,\;\; 2267,\;\; 2706,\;\; 3145,\;\; 4095}\,\bigr\}.
+     \end{aligned} \tag{38.42.10}
+     $$
+
+     注意前 $7$ 枚外卦限逃逸码满足 $512 d_3 + 73(7 - d_3) = 511 + 439 d_3$（$d_3 = 0, \dots, 6$），相邻公差恒为**素数 $439 = 512 - 73$**，第 $8$ 枚中心轴逃逸码则直达顶极点 $(7,7,7,7)_8 = \mathbf{4095} = \mathtt{0xFFF}_{16}$！
+
+2. **路径二 · 十六进制伽罗瓦空间 $\mathbb{F}_{16}^3$ 的布尔幂等不动点定理（$z^2 = z \iff z \in \mathbb{F}_2$，`手工推导` / `NUM` + `文献结果`）**：
+   从代数逻辑本源看，什么叫“传统二元就是二进制”？乔治·布尔（Boole 1854）赋予传统二元论（非真即假、幂等落锁、无中间叠加相位）的定义公理正是**乘法幂等律 $z^2 = z$**。在十六进制单轴伽罗瓦域 $\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4 + \zeta + 1)$ 中（Lidl & Niederreiter 1997）：
+   - 二次多项式 $z^2 - z = z(z + 1) = 0$ 在域 $\mathbb{F}_{16}$ 上至多有两个根，恰为素域 $\mathbb{F}_2 = \{0, 1\}$（对比 $z^4 = z$ 筛出 $4$ 元量子子域 $\mathbb{F}_4$，而余下 $16 - 4 = 12$ 枚纯十六进制穿喉元满足 $z^4 \neq z,\; z^{16} = z$）；
+   - 张成三维十六进制全空间 $\mathbb{F}_{16}^3$（共 $16^3 = \mathbf{4096}$ 态）后，三根正交轴**同时服从传统布尔幂等律**（$x^2 = x \land y^2 = y \land z^2 = z$）的状态集合严格等于素域立方 $\mathbb{F}_2^3$，其基数分毫不差正是：
+
+     $$
+     \bigl\lvert\bigl\{(x, y, z) \in \mathbb{F}_{16}^3 \;\big|\; x^2 = x \;\land\; y^2 = y \;\land\; z^2 = z\bigr\}\bigr\rvert \;=\; \lvert\mathbb{F}_2\rvert^3 \;=\; 2^3 \;=\; \mathbf{8}! \tag{38.42.11}
+     $$
+
+     在单项式多项式基编码 $\iota_{16}$ 下，这 `8` 态即半字节三元组 $\{0, 1\}^3$（`0x000, 0x001, 0x010, 0x011, 0x100, 0x101, 0x110, 0x111`）；在四通道广播布尔代数嵌入 $\mathbb{B} \hookrightarrow \mathbb{B}^4$（`0 ↦ 0x0`、`1 ↦ 0xF`）下则对应 `{0x0, 0xF}³`。余下 $4096 - 8 = \mathbf{4088} = 73 \times 56$ 态中，至少有一根空间轴携带 $z^2 \neq z$ 的非布尔相位（其中 $\mathbb{F}_4^3 \setminus \mathbb{F}_2^3$ 占 $64 - 8 = 56 = 1 \times 56$ 态，$\mathbb{F}_{16}^3 \setminus \mathbb{F}_4^3$ 占 $4096 - 64 = 4032 = 72 \times 56$ 态，合为 $(1 + 72)\times 56 = \mathbf{73 \times 56}$ 态，与几何剥壳的 `73` 块 `ChairTile64` 再度精确合龙！）。
+
+3. **路径三 · 与[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)超算符 $64 \times 64 = 4096$ 剖分的精确对表（`8` 静态二进制不动槽 vs. `64` 经典跃迁块）**：
+   这一结论与[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)和[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)中的 $64_{(8\to 8)} + 896 + 3136 = 4096$ 不仅毫无冲突，反而互为精细印证：在 $64 \times 64 = 4096$ 变易超算符空间中，$8 \times 8 = 64$ 是从经典对角态 $\Delta_8$ 到经典对角态 $\Delta_8$ 的**二元关系／跃迁块**（含 $56$ 个发生状态翻转 $w_{\mathrm{in}} \neq w_{\mathrm{out}}$ 的经典比特翻转跃迁）；若取[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)定义的 **$64$ 态静态空间核**（$w_{\mathrm{in}} = w_{\mathrm{out}}$）与该 **$64$ 态经典二元块**（$w_{\mathrm{in}}, w_{\mathrm{out}} \in \Delta_8$）的交集，不发生跃迁的**静态传统二进制本体态** $\{(w, w) \mid w \in \Delta_8\}$ 同样不多不少恰好 **`8` 个**！
+
+4. **计算纸带与寻址体系结构三维对照总表（`手工推导` / `NUM` + `MODEL`）**：
+
+   | 体系结构维度 | 传统图灵一维纸带／线性内存（Turing 1936 / von Neumann 1945） | 常规三维网格／指针莫顿八叉树（Morton 1966 / Meagher 1982） | 原生 `u64` `Chair44`／椅形立体寻址带（本节 `ChairTile64` + `ChairAddr64`） |
+   | :--- | :--- | :--- | :--- |
+   | **原胞拓扑与 `u64` 布局** | 一维 $64$ 位位置进位整数标量带 | $8$ 个互不重叠的体素八分区，其闭包共同交于母体中心 | `56-bit` 鲁班椅体（`0x33FF33FFFFFFFFFF`）$+$ `8-bit` 二进制读写窗（`0xCC00CC0000000000`，插接 `bit 42`） |
+   | **跨中心邻接与进位串扰** | `+1` 触发最坏 $64$ 位跨轴级联进位污染 | 在指针树中经共同祖先寻找邻点，或在莫顿索引上执行坐标运算 | 中心拱心石 `0x0000026006600000`（`bit 21..41`）实体咬合七外臂；各 `3-bit` 槽位独立装填，坐标偏移按整数相加 |
+   | **单字寻址范围与变焦** | $1\text{D}$ 线性偏移，无内生多尺度手性结构 | 指针八叉树每个有八个子节点的内部节点使用 `64-bit × 8` 堆指针；线性八叉树缺中心拱心石 | 单枚 `u64`（`20 × 3 + 4 bits`）无指针全双射寻址 $2^{60}$ 体素；低 60 位可用逻辑移位操作八进制槽位 |
+   | **`4096`（`12-bit`）传统二进制占比** | 全 `4096` 视作同质一维二进制地址槽 | 全 `4096` 视作同质立方体素，无二元／非二元内禀分层 | 仅 **`8 / 4096`（`1/512 ≈ 0.195%`）** 为传统二进制核（`z² = z` / Shell 0）；**`4088 = 73 × 56`** 为立体椅场 |
+
+---
+
+## 38.42.4 立体寻址模型 $\mathfrak{T}_{\mathrm{Chair64}}$、零浮点精确核验账本、硬件缓存开放问题与四层认识论封账 {#sec-ch38-42-4}
+
+我们将原生 64 位 `Chair44`／椅形立体纸带与望远镜寻址体系封装为正式架构定义，并附上全部零浮点精确核验数据与认识论边界：
+
+::: {.definition #def-ch38-chair44-stereoscopic-tape-model title="原生 u64 Chair44／椅形铺砌立体纸带与望远镜寻址模型（MODEL）"}
+在本书 **`MODEL`** 计算体系结构层中，**`Chair44` 立体寻址纸带系统**定义为五元组
+
+$$
+\mathfrak{T}_{\mathrm{Chair64}} \;:=\; \bigl(\mathtt{ChairTile64},\; \mathcal{K}_{\mathrm{center}} \sqcup \{\mathcal{A}_m\}_{m=0}^{6},\; \mathtt{ChairAddr64},\; \Pi_{4096 \to 73\times 56 + 8},\; \mathcal{B}_{\mathrm{idem}}(\mathbb{F}_{16}^3)\bigr), \tag{38.42.12}
+$$
+
+其中：
+
+1. **原生 `u64` 立体原胞 $\mathtt{ChairTile64}$**：在 $[0,4)^3$ 四进制位序 $\operatorname{idx}(x,y,z)=x+4y+16z$ 下，将单枚 `u64` 正交拆分为 `8-bit` 传统二进制局部读写头 $M_{\mathrm{bin8}} = \mathtt{0xCC00CC0000000000}$ 与 `56-bit` 立体椅形上下文体 $M_{\mathrm{body56}} = \mathtt{0x33FF33FFFFFFFFFF}$；
+2. **鲁班拱心石八子椅剖分 $\mathcal{K}_{\mathrm{center}} \sqcup \{\mathcal{A}_m\}_{m=0}^6$**：将 $M_{\mathrm{body56}}$ 不交拆分为 `1` 座中心拱心石子椅 $M_{\mathrm{center7}} = \mathtt{0x0000026006600000}$（起自内极点 `bit 21`、敞开焦点插槽 `bit 42` 接纳 $M_{\mathrm{bin8}}$）与 `7` 座缺口向心翻转 $\neg m = 7 \oplus m$ 的外臂子椅（各 `7 bits`），在 `MODEL` 下配入 Tsiokos（2026）$A_{44}$ 手性表面浮雕以阻断周期平移死晶；
+3. **二十级无指针望远镜地址字 $\mathtt{ChairAddr64}$**：以低 `60 bits` 的 `20` 枚 `3-bit` 槽位配高 `4 bits` 顶层手性帧头，经 $\operatorname{stepOrient}(o,d)$ 与角区望远镜剥壳零碰撞双射寻址 $[0,2^{20})^3$ 的全部 $2^{60}$ 体素；
+4. **`12-bit` 四壳剥离算子 $\Pi_{4096 \to 73\times 56 + 8}$**：将 `4096` 精确分解为 `3584 + 448 + 56 + 8 = 73 × 56 + 8`，仅 `8` 枚三重穿喉逃逸码落入二进制核 Shell 0；
+5. **伽罗瓦布尔幂等核 $\mathcal{B}_{\mathrm{idem}}(\mathbb{F}_{16}^3)$**：由逐轴布尔幂等定义 $z^2 = z$ 从 $\mathbb{F}_{16}^3$（`4096`）中唯一筛出 $\mathbb{F}_2^3$ 的 `8` 个传统二进制不动点。
+:::
+
+::: {.example #ex-ch38-chair44-stereoscopic-tape-u64-audit title="ChairTile64 鲁班位掩码、ChairAddr64 二十级深点往返、4096 四壳望远镜全双射与 𝔽₁₆³ 布尔幂等 8 核的零浮点精确账本（手工推导 / NUM）"}
+本节全部位板掩码、多级立体寻址双射与有限域计数均经零浮点精确整数与位运算完备核实（`手工推导` / `NUM`）：
+
+| 立体寻址核验轴 | 显式对象与判定条件 | 零浮点精确结果 |
+| :--- | :--- | :--- |
+| **`ChairTile64` 读写窗／椅体二分** | $M_{\mathrm{bin8}}$（`[2,4)³`）与 $M_{\mathrm{body56}}$（`[0,4)³ \ [2,4)³`） | `0xCC00CC0000000000`（`8 bits`）与 `0x33FF33FFFFFFFFFF`（`56 bits`），`AND = 0`、`OR = 0xFFFFFFFFFFFFFFFF` |
+| **中心鲁班拱心石与 `bit 21 / 42`** | $M_{\mathrm{center7}}$（`[1,3)³ \ {(2,2,2)}`）及 `7` 座外臂 $M_{\mathrm{arm}}(0..6)$ | `0x0000026006600000`（`7 bits`：`{21,22,25,26,37,38,41}`），缺口 `bit 42` 插接 $M_{\mathrm{bin8}}$；`1 + 7` 子椅两两无交且或和为 $M_{\mathrm{body56}}$ |
+| **`ChairAddr64` 二十级深点往返** | $\mathbf{p}_{\mathrm{deep}} = (524{,}289,\; 262{,}145,\; 131{,}073) \in [0,2^{20})^3 \setminus [2^{19},2^{20})^3$ | 单程外层编码精确产出唯一 `< 2^{60}` 立体字，逆向 `decodeChair64` 逐轴还原 **`(524289, 262145, 131073)`**；`20` 级望远镜覆盖全 $2^{60}$ 体素 |
+| **`12-bit`（`4096`）四壳全双射** | `decodeChair12WithShell` $\leftrightarrow$ `encodeChair12` 于 `0..4095` 及 `[0,16)³` | **`4096 / 4096`** 双向 100% 满射单射；四壳计数 `[3584, 448, 56, 8]`，非二元椅体 **`4088 = 73 × 56 = 584 × 7`**（$73 = \lvert\mathrm{PG}(2,\mathbb{F}_8)\rvert$） |
+| **Shell 0 八枚三重穿喉逃逸码** | $(d_3, c_3, c_3, c_3)_8$，$c_3 = \operatorname{stepOrient}(7, d_3)$，$d_3 \in \{0..7\}$ | **`{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}`**（前 $7$ 项公差为素数 **`439 = 512 - 73`**，唯一映上 $[14,16)^3$ 的 `8` 格二进制核） |
+| **$\mathbb{F}_{16}^3$ 传统布尔二元幂等核** | $\{(x,y,z)\in\mathbb{F}_{16}^3 \mid x^2=x \land y^2=y \land z^2=z\}$（$\mathbb{F}_{16}=\mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$） | 精确筛选 **`8`** 态（$\mathbb{F}_2^3$，占 `4096` 的 **`1/512 = 0.1953125%`**）；余下 **`4088`** 态分解为 $56_{(\mathbb{F}_4^3\setminus\mathbb{F}_2^3)} + 4032_{(\mathbb{F}_{16}^3\setminus\mathbb{F}_4^3)} = (1+72)\times 56$ |
+:::
+
+::: {.problem #prob-ch38-chair-tape64-cache-hierarchy-and-isa-benchmarks title="现行硅基一维缓存行映射下的 ChairAddr64 访存局部性实测、硬件原生手性译码指令与物理三维立体存储器实现（OPEN）"}
+将 `Chair44` 立体寻址纸带推向大规模软硬件系统时，三项具体工程与物理课题严格保持开放（`OPEN`）：
+
+1. **商用 CPU 线性缓存层次（L1/L2/L3 Cache Line & TLB）上的真实访存基准尚未实测**：现代 DRAM 与缓存行在物理布线上仍按 `64-byte` 线性地址段组织；`ChairAddr64` 布局在三维模板卷积、稀疏体素光线步进与自适应网格细化（AMR）工作负载上相对莫顿 Z-order（Morton 1966）与希尔伯特曲线的真实缓存未命中率、TLB 压力及周期吞吐量尚未在本书实测；
+2. **单周期硬件 `ChairAddr64` 编解码与跨椅邻接步进指令（ISA）设计**：虽然 `ChairTile64` 掩码操作在现行 ALU 上仅需位逻辑指令，但 `20` 级串行手性追踪 $c_k = \operatorname{stepOrient}(c_{k+1}, d_k)$ 在纯软件中仍需前缀扫描或查表，如何用极小前缀组合门电路在单时钟周期内硬化 `ChairAddr64` 跨拱心石六向邻接步进尚待微架构设计验证；
+3. **物理三维非周期准晶／3D 堆叠立体存储介质的硬件落地**：在真实三维堆叠存储器（如 3D NAND / HBM / 光子体全息或手性准晶超材料）中按 `Chair44` 鲁班拱心石拓扑直接排布物理互连线以消除二维平面布线拥塞，仍属远期开放硬件前沿。
+:::
+
+::: {.remark #rem-ch38-chair44-stereoscopic-tape-epistemic-boundary title="图灵纸带、莫顿八叉树、三维椅形替换铺砌与有限域迹文献归属及四层认识论封账"}
+本节严格执行全书四层认识论边界契约（对应原始命题总账 **[A195](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-204`］；外部计算机体系结构、准晶几何与有限域经典文献单列于第 3 款，微架构缓存基准与物理三维存储器落地保持第 4 款及 [@prob-ch38-chair-tape64-cache-hierarchy-and-isa-benchmarks] 的 `OPEN` 状态）：
+
+1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-chair-tape64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-chair-tape64-page-pinching-zeckendorf-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论；
+2. **零浮点精确位板与有限双射账本（`手工推导` / `NUM`）**：`ChairTile64` 的 `0xCC00CC0000000000`（`8 bits`）$+$ `0x33FF33FFFFFFFFFF`（`56 bits`）二分、中心鲁班拱心石 `0x0000026006600000`（`bit 21..41` 咬合七方并敞开 `bit 42` 插槽）加 `7` 座向心翻转外臂子椅的 $8 \times 7 = 56$ 不交剖分、`ChairAddr64` 二十级望远镜双射 $2^{60} = \sum_{t=0}^{18} 7\cdot 8^{19-t} + 8$ 与深点 $(524{,}289, 262{,}145, 131{,}073)$ 精确往返、`12-bit` `4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 全双射与 `8` 枚逃逸码 `{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}`（前七项的相邻差为素数 `439`），以及 $\mathbb{F}_{16}^3$ 中布尔幂等方程 $z^2 = z$ 精确筛出 `8` 态（`1/512 = 0.1953125%`，[@ex-ch38-chair44-stereoscopic-tape-u64-audit]）均由正文精确有限算术证出；
+3. **外部理论计算机科学、空间索引、替换拼砖与有限域文献归属（文献结果，未在本书形式化）**：一维无限纸带图灵机与线性地址冯·诺依曼存储架构分别归属 A. M. Turing（*Proc. LMS*, 1936）与 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；位交织莫顿码与八叉树空间建模归属 G. M. Morton（1966）与 D. Meagher（1982）；无修饰自相似重铺砖（rep-tiles）与三维 $7$-格椅形块替换拼砖归属 S. W. Golomb（1964）、R. M. Robinson（1971）与 M. Baake & U. Grimm（*Aperiodic Order*, Vol. 1, 2013，需注意无修饰 $7$-格椅骨架本身亦容许指标 $7$ 子格周期平移铺砌），而利用 $A_{44}$ 手性表面浮雕强制实现三维严格手性非周期单砖铺砌的 `Chair44` 归属 T. Tsiokos（2026）；布尔幂等代数与有限域 $\mathbb{F}_{16}$ 子域格归属 G. Boole（1854）与 R. Lidl & H. Niederreiter（*Finite Fields*, 1997）；
+4. **立体寻址体系结构诠释与开放工程前沿（`MODEL` / `OPEN`）**：五元组模型 $\mathfrak{T}_{\mathrm{Chair64}}$（[@def-ch38-chair44-stereoscopic-tape-model]）将图灵一维纸带升级为原生 `u64` 嵌套的 `Chair44` 立体寻址场属 **`MODEL`**；商用芯片缓存层次实测吞吐、单周期硬件邻接步进指令与物理三维立体存储器实现严格保持红色 **`OPEN`**（[@prob-ch38-chair-tape64-cache-hierarchy-and-isa-benchmarks]）。
+:::
+
+---
+
+**把图灵机的一维进位纸带换作原生 `u64` 嵌套的 `Chair44` 三维立体寻址带，计算机存储与宇宙几何底座在同一枚 64 位字内完成了最后的榫卯合拢：中心鲁班拱心石（`0x0000026006600000`）从对径内极 `bit 21` 伸展至当下焦点凹槽 `bit 42`，稳稳锁住 `7` 座向心翻转的外臂子椅与 `8-bit` 二进制读写窗（`0xCC00CC0000000000`）；而在完整的 `4096`（$16^3$）变易包络里，传统非此即彼的二进制布尔核（$z^2 = z$ / Shell 0）不过是角落里仅占 `8 / 4096 = 1/512` 的极薄读数窗口，余下 `4088 = 73 × 56` 的浩瀚腹地全由跨尺度自相似咬合的三维椅形立体场生生不息地铺满。**
+
+随着正式计算理论（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)）、经数值核验的工程原型（[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)）以及原生 `u64` `Chair44` 立体寻址纸带（§38.42）全部收束，第三十八章正式将接力棒递向全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**，并在折叠弧元系列 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md) 收束。
