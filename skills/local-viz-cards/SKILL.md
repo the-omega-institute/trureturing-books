@@ -1431,6 +1431,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.35.3 第 1 条（宏观远景 `Chair44`／无修饰椅骨架 $\frac{1}{8} + \frac{7}{8}$ 分形海绵段）之后、第 2 条之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `fractal-klein-chair44-sponge-zoom` |
 | 第三十八章 | §38.35.3 第 2 条（单尺度原胞核—壳—喉标签商系统 $\mathcal{S}_1$ 段）之后、第 3 条之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `unit-cell-core-shell-throat-s1` |
 | 第三十八章 | §38.35 末（转入 §38.36 过渡段之后） | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` 完整实验室 |
+| 第三十八章 | §38.38.1 第 1 条（一维标量 `+1` 跨轴进位串扰对比无进位 $\operatorname{flip}_X$ 段之后、第 2 条之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `carry-crosstalk` |
+| 第三十八章 | §38.38.1 末（第 2 条 $\mathbb{F}_2^3$ 纯布尔叉积与特征 $2$ 对称边界段之后、§38.38.2 之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `boolean-cross-product` |
+| 第三十八章 | §38.38.2 第 2 条（二阶 $(\mathbf{2}\times\mathbf{2})^3 \cong \mathbf{2}^3\times\mathbf{2}^3$ 拆线与 `42 / 21` 去魅段之后、第 3 条之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `tier2-unzip` |
+| 第三十八章 | §38.38.2 末（第 3 条三阶 $(\mathbf{2}^3\times\mathbf{2})^3$ 拆线、右投影 $\pi_2$ 与 `2730 / 1365` 段之后、§38.38.3 之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `tier3-projection` |
+| 第三十八章 | §38.38.4 例题（跨轴进位、纯布尔叉积、二三阶纯连线分配与 $\binom{d}{2}=d$ 账本之后、开放问题之前） | `bare-binary-3d-orthogonality-wiring-sandbox` · `dimension-three` |
+| 第三十八章 | §38.38 末（转入 §38.39 过渡段之后） | `bare-binary-3d-orthogonality-wiring-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
