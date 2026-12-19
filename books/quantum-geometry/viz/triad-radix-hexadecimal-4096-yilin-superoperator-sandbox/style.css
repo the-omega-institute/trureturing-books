@@ -77,6 +77,8 @@ sup { line-height: 0; }
 .tour .tour-l { grid-column: 1; grid-row: 1; display: flex; gap: 4px; }
 .tour .tour-clock { display: none; }
 :root[data-embed][data-figure] .tour .tour-clock { display: inline-grid; }
+/* The figure note supplies the details below the card title. Keep both from taking up stage height. */
+:root[data-embed][data-figure] .tour .preset-detail { display: none; }
 :root[data-embed][data-figure] footer.rail #rew, :root[data-embed][data-figure] footer.rail #play { display: none; }
 /* 窄的引用图（手机上的正文）：卡名需要整行宽度，时钟按钮回到时间轴；舞台只留主角，不放选择按钮 */
 @media (max-width: 480px) {
