@@ -472,3 +472,42 @@ $$
 \frac{765222361245791498201}{773724361410000000000}<1.
 $$
 To realize actual acute station laws, restrict the resulting finite moment functional to the polynomial space on a product of small acute caps. This restriction preserves the linear relations by real analyticity on the connected product of spheres. The finite Gram matrix of a restricted basis is positive definite. Solving its Gram system gives a bounded signed density of mass zero on the caps. Adding and subtracting a sufficiently small equal multiple from the normalized cap measure gives two probability laws with the same ratio of differences. The exact witness certificate has SHA-256 aaa9b2cc9d47f0b415319b49c6c6e3cc7ecd282c5b795a95a45bf2e087c1f214.
+
+## Four stations are necessary and sufficient at degree twenty-eight {#ou-rh-axis-degree-twenty-eight-four-stations}
+
+At degree twenty-eight the unrestricted gain with the complete degree-bounded raw data is $51480/667$. The exact Newton sums of the equal-row inverse bound every other block by $351323546167/4895801344$, including the unbalanced degree-twenty-eight slice with row sizes twelve and sixteen. The distinct-station lift realizes the balanced value since all other blocks of the lifted functional vanish.
+
+Any attaining design must saturate the fourteen-by-fourteen block. The strictly alternating inverse excludes sharing a station across the two rows. The single-station formula with $r=7$ and $t=4$ forces the absolute degree-twenty raw value $6435/2261>1$ when a station occupies eight slots in either row. Thus each row needs at least two stations. With four stations in all, the only possible multiplicity pair in either row is $(7,7)$. The same formula gives $6435/7429<1$ for six copies.
+
+### A four-station witness for the full raw data
+
+Polarize the balanced biform at multidegree $(7,7,7,7)$ and add the correction in the rational certificate. The correction uses 346 products of three-by-three Gram minors and complementary monomials, averaged independently in the two target rows. Since each product vanishes on a common plane, this preserves the full top raw block with maximum one and the orthogonal target $51480/667$.
+
+Subtract the all-odd projection of the common-direction reference tensor with multiplier $-7801968641/10000000$. The remaining top tensor is realized by a signed density in the product of the station harmonic spaces of degrees one, three, five and seven. Each space has reproducing kernel $(-315z+3465z^3-9009z^5+6435z^7)/16$. The moment pairing is invertible because the separately homogeneous degree-seven polynomials restrict injectively to the product of spheres. Add back the projected reference. The resulting functional annihilates the constant by its odd station parities.
+
+The verifier uses the full independent-axis split enumeration, with total degree at most twenty-eight and odd station parities. Any test in another station parity vanishes. A test whose observation axis has odd total degree also vanishes. At any remaining multidegree other than $(7,7,7,7)$, at least one station has degree below seven and supplies a trace. At stations of degree above seven the reproducing kernel projects onto the retained harmonic space. The angular contraction integrates the $k$th power of the axis dot product as $1/(k+1)$ for even $k$ and zero for odd $k$. The reference contributes its multiplier divided by $(p+1)(q+1)$ when the two axis totals are $p,q$.
+
+The exact replay evaluates 109,644 projected features on 406 averaged Gram monomials and bounds all 264,682 collateral representatives. Their maximum is
+$$
+\frac{35854698937693}{36211957031250}<1.
+$$
+The correction coefficients have common denominator $10^7$. The full witness certificate has SHA-256 93d38f41cb55cd86efc74eae71ca07b24281b825b48d10cac1c597e256f9d7d2. The sign-parity functional therefore meets the whole raw bound. The finite Gram realization on a product of arbitrarily small acute caps realizes it, up to common scaling, as a difference of two probability laws. This proves attainment in the actual acute station model with four stations.
+
+### A forced two-axis reading and a reduction of the tests
+
+In either target row, assign seven copies of its first station and one copy of its second station to the first observation axis. Assign all remaining copies to the second axis. At saturation the first axis has eight slots, and the circular-product tensor gives this degree-twenty-eight raw value as
+$$
+-\frac{(15!!)^2}{9!!\,21!!}=-\frac{715}{2261}.
+$$
+For two fixed unit vectors $z_i,z_j$ and a uniform axis $u$, the spherical moment $\mathbb E(u\cdot z_i)^7(u\cdot z_j)$ equals $(z_i\cdot z_j)/9$, while its $(1,1)$ counterpart equals $(z_i\cdot z_j)/3$. This follows by resolving $z_j$ into its components parallel and perpendicular to $z_i$, then using the even eighth moment of the uniform coordinate on $[-1,1]$. Hence reducing the first-axis power at the first station from seven to one forces the corresponding degree-twenty-two raw value to be $-2145/2261$. The full collateral maximum of any attaining four-station construction is therefore at least $2145/2261$.
+
+For the feasibility search, changing the signs of individual stations lets us project the signed functional onto the all-odd station parity. Averaging permutations of the two sites within each target row and exchange of the target rows preserves the saturated top data and the target value. Each operation permutes raw tests or changes their signs, so it preserves all unit bounds under averaging. Swapping the two independent observation axes is an identity of the raw probes. The two exchanges reduce the 264,682 within-row collateral representatives to 66,416.
+
+For even $p+q$ let $K_{p,q}(c)$ be the spherical moment of two unit vectors with dot product $c$. Wick expansion followed by Gaussian radial separation gives
+$$
+K_{p,q}(c)=\sum_{\substack{0\le j\le\min(p,q)\\j\equiv p\pmod 2}}
+\frac{\binom pj\binom qj j!(p-j-1)!!(q-j-1)!!}{(p+q+1)!!}c^j.
+$$
+In a raw test where one axis uses just one station, remove its positive even power and multiply by its spherical mean. When that axis uses two stations with $p>q>0$, express $K_{p,q}$ in the triangular basis $K_{q,q},K_{q-2,q-2},\ldots$. If the sum of absolute coefficients is at most one, the original bound follows from the strict lower-degree bounds while the other axis is held fixed. This removes 13,003 representatives.
+
+In a top test where one axis uses two stations with $p>q>0$, solve the same identity for the $K_{q,q}$ term with the other axis fixed. Taking the exact top value and the lower terms with unit bounds gives a bound below one for 16 further representatives. The largest of these bounds is $2145/2261$. Every used collateral bound has strictly smaller degree than the one it replaces. Induction in the total degree therefore leaves 53,397 inequalities and the prescribed top equations.
