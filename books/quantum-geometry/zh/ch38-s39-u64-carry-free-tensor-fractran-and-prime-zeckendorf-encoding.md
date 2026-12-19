@@ -176,4 +176,4 @@
 
 **在本书免进位寄存器 `MODEL`（[@def-ch38-u64-prime-zeckendorf-fractran-architecture]）的视域下，四枚原本分属不同学科的拼图紧扣于同一枚商用 64 位字：硬件无需推倒重来，切断进位链并套上 `FORTRAN` 步幅即得原生 $\mathbf{2}^3 \times \mathbf{2}^3$ 正交位棋盘（连 `42` 与 `21` 都是它的 $8\times 8$ 转置镜像对）；`{2, 3}` 之外的素数作为光滑网格除不尽的不可约空洞（`5, 7, 11, 13`）自然竖起正交乘法轴，支撑康威六素数 `FRACTRAN` 的无变量商余跃迁；而唯一素因数分解与齐肯多夫分解互补合龙，腾出泡利禁阻对 `11` 充当每轴 1 比特的弹性自定界封口门（`PrimeZeck64`），让普通 `u64` 仅用 `30 bits` 便无损承载 `76` 位宇宙级大数 $2^{88}3^{54}5^{33} > 10^{75}$，并在满足字宽界（$L, L' \le 64$）时直接完成精确分数跃迁。**
 
-凭借这第三十九重从裸二元三维布线（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)）直抵现行 64 位硅基寄存器的工程桥梁，第三十八章将接力棒正式递向全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)）。
+凭借这第三十九重从裸二元三维布线（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)）直抵现行 64 位硅基寄存器的工程桥梁，我们迈入下一节 **[38.40 正交商余计算理论（OQRC）与 `OQR-64` 类型化寄存器架构](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)**，抽离一切物理隐喻，将全套结构正式公理化为可执行计算理论！
