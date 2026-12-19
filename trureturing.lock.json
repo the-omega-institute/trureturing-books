@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5a8d6d3369eebc4672c5a64142ea1cd3f84a3efe",
-  "pinned_at": "2026-12-19T21:43:03Z",
+  "commit": "f86fbd8448a3f4c5be5eb58b0d058822e09b41a1",
+  "pinned_at": "2026-12-19T23:01:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52446,11 +52446,37 @@
         "propext"
       ]
     },
+    "D5/S3/Weil/ZetaTail/TailQuarterJointSites.referenceLaw_tail_quarter_sites_joint_iff": {
+      "module": "D5/S3/Weil/ZetaTail/TailQuarterJointSites",
+      "name": "D5.S3.Weil.ZetaTail.TailQuarterJointSites.referenceLaw_tail_quarter_sites_joint_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:339855439ffa462164a7648169eee56370d7a2bd9513dd74535de3c09004b20e",
+      "line": 685,
+      "signature": "theorem referenceLaw_tail_quarter_sites_joint_iff (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) {κ a B s : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1 / 4) (ha : 0 < a) (hB : 0 < B) (hs : 0 < s) (hpack : ∀ᶠ R : ℝ in atTop, ∃ atoms : Finset ℝ, s * R * Real.log R ≤ atoms.card ∧ (∀ x ∈ atoms, x ∈ Ioc R (2 * R)) ∧ (∀ x ∈ atoms, ∃ k : ℕ, (zetaZeroData.zero k).im = x) ∧ (∀ x ∈ atoms, ∀ y ∈ atoms, x ≠ y → 1 / Real.log R ≤ |x - y|)) (n : ℝ → ℕ) : (∀ δ > (0 : ℝ), ∀ᶠ L : ℝ in atTop, let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailQuarterJointSites.referenceLaw_tail_quarter_sites_joint_upper": {
+      "module": "D5/S3/Weil/ZetaTail/TailQuarterJointSites",
+      "name": "D5.S3.Weil.ZetaTail.TailQuarterJointSites.referenceLaw_tail_quarter_sites_joint_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:339855439ffa462164a7648169eee56370d7a2bd9513dd74535de3c09004b20e",
+      "line": 185,
+      "signature": "theorem referenceLaw_tail_quarter_sites_joint_upper (S : Set ℝ) (hS : MeasurableSet S) (hFull : ∀ᵐ x ∂referenceLaw, x ∈ S) {κ a B : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1 / 4) (ha : 0 < a) (n : ℝ → ℕ) (hn : Tendsto (fun L => (n L : ℝ) / (Real.exp (L / 4) * L ^ ((5 : ℝ) / 4))) atTop atTop) : ∀ δ > (0 : ℝ), ∀ᶠ L : ℝ in atTop, let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Weil/ZetaTail/TailSubcriticalJointSites.referenceLaw_tail_subcritical_sites_joint_iff": {
       "module": "D5/S3/Weil/ZetaTail/TailSubcriticalJointSites",
       "name": "D5.S3.Weil.ZetaTail.TailSubcriticalJointSites.referenceLaw_tail_subcritical_sites_joint_iff",
       "kind": "theorem",
-      "statement_id": "sha256:4a8d0e14057a475bb2f2d0514fdf203d068ad389eb7f02d553e5faec3aff63bc",
+      "statement_id": "sha256:c8f308d1e9fab044beaa0b9f7ce6b53c1fc95c33ebec5fc2929c1669e1b2006c",
       "line": 513,
       "signature": "theorem referenceLaw_tail_subcritical_sites_joint_iff (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) {κ a B : ℝ} (hκ₀ : 1/4 < κ) (hκ₁ : κ < 1/3) (ha : 0 < a) (hB : 0 < B) (n : ℝ → ℕ) : (∀ δ > (0 : ℝ), ∀ᶠ L : ℝ in atTop, let H",
       "axioms": [
@@ -52463,7 +52489,7 @@
       "module": "D5/S3/Weil/ZetaTail/TailSubcriticalSectorLower",
       "name": "D5.S3.Weil.ZetaTail.TailSubcriticalSectorLower.referenceLaw_tail_subcritical_sector_lower",
       "kind": "theorem",
-      "statement_id": "sha256:25b5f6cd5948ddfb80e63ba2d92e43d128a934ba88dd729de990c07bd3b6b23d",
+      "statement_id": "sha256:b8ce759eacf2d68e76499f211aa673e0caa903692af03f8e196bf391fc93d990",
       "line": 439,
       "signature": "theorem referenceLaw_tail_subcritical_sector_lower {κ K a B : ℝ} (hκ₀ : 1/4 < κ) (hκ₁ : κ < 1/3) (hK : 0 < K) (ha : 0 < a) (hB : 0 < B) : ∃ C : ℝ, 0 < C ∧ ∀ᶠ L : ℝ in atTop, ∀ n : ℕ, (n : ℝ) ≤ K*(Real.exp ((1-3*κ)*L)*L^2) → ∀ (Q : ℝ → ℝ) (sites : Finset ℝ), Measurable Q → (∀ x, Q x ∈ sites) → (∀ x ∈ sites, Real.exp (κ*L) ≤ x) → sites.card ≤ n → let w",
       "axioms": [
