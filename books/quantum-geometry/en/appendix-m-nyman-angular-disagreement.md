@@ -735,8 +735,16 @@ At contact the separation is positive. The radical correction begins above degre
 
 The formula gives the coefficient for the expansion along the fixed above-contact ray, including the cancelling ray.
 
-::: {.problem #prob-app-m-nyman-cancelling-cutoff-bound title="The quadratic coefficient bound on the cancelling ray"}
-Certify the finite sum in [@thm-app-m-nyman-cutoff-coefficient-series] to decide whether $95<B_0(\lambda_*)<96$, where $\lambda_*$ is the slope that cancels the linear term.
+::: {.theorem #prob-app-m-nyman-cancelling-cutoff-bound title="The quadratic coefficient bound on the cancelling ray" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/CancellationRayCertified.cancellation_ray_certified"}
+Take the radial root and its corresponding balanced depth. Let $\lambda_*$ be the slope that cancels the linear term and set $d=k+\lambda_*t-W(t)$. Then $\lambda_*>W'(0)$ and
+$$
+95<B_0(\lambda_*)<96.
+$$
+For rescaled cutoffs $\ell$ in a fixed bounded interval, the normalized volume $V(\ell)/(td^3)$ is $C_0+[B_0(\lambda_*)+16k\sqrt{a}\,\ell/(G_0\sqrt{H})]t^2+o(t^2)$. The remainder is uniform over the interval, the energy-minimizing references and their face minima.
+:::
+
+::: proof
+Use the common stationary reference and normalized face level in [@thm-app-m-nyman-cutoff-coefficient-series]. Enclose the radial root and balanced depth in rational intervals. Evaluate the stationary-depth coefficients through degree three and the face-level coefficients through degree two. At each of the four cosine nodes, use both signs of the sine and both radial nodes. Evaluate the weight along the implicit radial root, take the signed difference, divide by $\sqrt{1-c^2}$, and sum with the angular weights. The interval calculations bound each step. At $\ell=0$, the normalized volume therefore strictly exceeds $C_0$ for sufficiently small positive times.
 :::
 
 ## The deficit before saturation
