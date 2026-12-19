@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1dedd71c81940e80cf46d513e2a743f21c5ae0ad",
-  "pinned_at": "2026-12-19T16:18:39Z",
+  "commit": "008ebe54a9cda67593416a22d292d462bdeededb",
+  "pinned_at": "2026-12-19T17:29:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52372,8 +52372,8 @@
       "module": "D5/S3/Weil/ZetaTail/TailAdaptiveSites",
       "name": "D5.S3.Weil.ZetaTail.TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper",
       "kind": "theorem",
-      "statement_id": "sha256:0a4d0e46ab3229eddd0e5abfbb0e5f2c89d625242e72c4bec62be9225da8d750",
-      "line": 590,
+      "statement_id": "sha256:3e400b402615c884e2f75aac97430e1881b1ff411fb75ed055b7b67cdafc8222",
+      "line": 255,
       "signature": "theorem referenceLaw_tail_adaptive_sites_upper (s : ℝ) (hs : 2 < s) (hs3 : s < 3) : ∃ C : ℝ, 0 < C ∧ ∀ (S : Set ℝ), (∀ᵐ x ∂referenceLaw, x ∈ S) → ∀ᶠ H : ℝ in atTop, ∀ (Y θ : ℝ), Real.log H ≤ Y → 0 < θ → θ ≤ 1 → let F",
       "axioms": [
         "Classical.choice",
@@ -52388,6 +52388,19 @@
       "statement_id": "sha256:e99fac77b7cc346cd6f16762b237ac9fc2e250da9680f5c47004db607800ebc6",
       "line": 262,
       "signature": "theorem referenceLaw_tail_anchor_bounds (s : ℝ) (hs : 2 < s) (S : Set ℝ) (hS : ∀ᵐ x ∂referenceLaw, x ∈ S) : ∀ᶠ H : ℝ in atTop, let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaTail/TailCriticalSites.referenceLaw_tail_critical_sites_upper": {
+      "module": "D5/S3/Weil/ZetaTail/TailCriticalSites",
+      "name": "D5.S3.Weil.ZetaTail.TailCriticalSites.referenceLaw_tail_critical_sites_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:c9780fb7d5675b1050d2dc614701091602e8c9b6539680285b9bbd924addf739",
+      "line": 154,
+      "signature": "theorem referenceLaw_tail_critical_sites_upper : ∃ C : ℝ, 0 < C ∧ ∀ (S : Set ℝ), (∀ᵐ x ∂referenceLaw, x ∈ S) → ∀ᶠ H : ℝ in atTop, ∀ Y : ℝ, Real.log H ≤ Y → let F",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
