@@ -15645,6 +15645,181 @@
       "capture_lock": "links"
     },
     {
+      "id": "eight-fields-quaternary-circles-chair44-sandbox",
+      "code": "OMEGA//CHAIR44-8F",
+      "title": "八场：一点两线、四进制三圆、自极卦限与自相似椅骨架",
+      "title_en": "Eight Fields: One Point and Two Lines, Three Quaternary Circles, the Self-Polar Octant and the Self-Similar Chair Skeleton",
+      "summary": "视线投影、四分弧与四进制格、球面极对偶、56 格超椅和跨尺度块商。",
+      "summary_en": "Sightline projection, quarter-arcs and quaternary lattices, spherical polarity, the 56-cell superchair and its block quotient across scales.",
+      "path": "eight-fields-quaternary-circles-chair44-sandbox/",
+      "thumbnail": "eight-fields-quaternary-circles-chair44-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.32",
+      "presets": [
+        "binary-one-point-two-lines-field",
+        "quaternary-12-arcs-64-isotropy",
+        "minimal-arc-body-polar-hodge-duality",
+        "superchair-56-eight-subchairs",
+        "cross-scale-chair-quotient-bl"
+      ],
+      "preset_titles": {
+        "binary-one-point-two-lines-field": {
+          "zh": "一点两线",
+          "en": "One point and two lines"
+        },
+        "quaternary-12-arcs-64-isotropy": {
+          "zh": "四进制三圆",
+          "en": "Three quaternary circles"
+        },
+        "minimal-arc-body-polar-hodge-duality": {
+          "zh": "边界即体",
+          "en": "Boundary is bulk"
+        },
+        "superchair-56-eight-subchairs": {
+          "zh": "超椅的八把子椅",
+          "en": "Eight chairs in the superchair"
+        },
+        "cross-scale-chair-quotient-bl": {
+          "zh": "跨尺度椅子块商",
+          "en": "The chair quotient across scales"
+        }
+      },
+      "tags": [
+        "投影",
+        "四进制",
+        "椅子铺砌"
+      ],
+      "tags_en": [
+        "projection",
+        "quaternary",
+        "chair tiling"
+      ],
+      "theory": [
+        {
+          "label": "§38.32",
+          "label_en": "§38.32",
+          "href": "../zh/ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.html",
+          "href_en": "../en/ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.principal_axis"
+        },
+        {
+          "gid": "D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.projection_laws"
+        },
+        {
+          "gid": "D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.visible_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_sub_chamber_iff"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_chambers"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.neighbor_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.coordinate_symmetry_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.ordered_edge_transitive"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.subdivision"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_mem"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_fiber_card"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_recovery"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.lattice_tiling"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.periods"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "pnp-quotient-homomorphism-3sat-grover-sandbox",
       "code": "OMEGA//PNP-UNIFIED",
       "title": "Klein64 商余时空里的 P vs NP",
