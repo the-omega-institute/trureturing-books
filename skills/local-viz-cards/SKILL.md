@@ -1438,6 +1438,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.36.2 第 2 条末（$64 \times 64$ 刘维尔转移秩 `64 → 8 → 1` 对比崔秩段之后、第 3 条之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `liouville-choi-64-8-1-duality` |
 | 第三十八章 | §38.36.3 末（秩—零度商余总账与条件性零空间质量诠释对照表之后、§38.36.4 之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `jet-nilpotent-rank-nullspace-mass` |
 | 第三十八章 | §38.36 末（转入 §38.37 过渡段之后） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` 完整实验室 |
+| 第三十八章 | §38.41.1 第 1 条末（`Posit[X]` 证明检查微内核与 $n = 12$ 偶校验 `2048 : 42` 扩域段之后、第 2 条之前） | `oqrc-oqr64-engineering-applications-sandbox` · `posit-x-circuit-microkernel` |
+| 第三十八章 | §38.41.1 末（原型 1 `Bitboard LogicNet` 的 `64 / 64` 全域规格等价段之后、§38.41.2 之前） | `oqrc-oqr64-engineering-applications-sandbox` · `bitboard-logicnet-64-safety-audit` |
+| 第三十八章 | §38.41.2 第 1 条末（原型 2 六素数资源池与第 2 波串行提交 `[2, 1, 0, 3, 1, 1]` 段之后、第 2 条之前） | `oqrc-oqr64-engineering-applications-sandbox` · `mqr-prime-mask-lockfree-waves` |
+| 第三十八章 | §38.41.2 末（原型 3 `Jet3Q` 凯莱曲率与 `u64` 八叉树宽相命中第 `10` 号体素段之后、§38.41.3 之前） | `oqrc-oqr64-engineering-applications-sandbox` · `jet3-cayley-curvature-octree-broadphase` |
+| 第三十八章 | §38.41.3 末（场景 5 光滑数 `30 bits`、ZigZag SI 牛顿 `20 / 12 bits` 与混合双轨边界表之后、§38.41.4 之前） | `oqrc-oqr64-engineering-applications-sandbox` · `primezeck64-si-dimension-hybrid-dispatch` |
+| 第三十八章 | §38.41 末（转入第三十九章过渡段之后） | `oqrc-oqr64-engineering-applications-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
