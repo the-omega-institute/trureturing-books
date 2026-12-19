@@ -1432,6 +1432,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.35.3 第 1 条（宏观远景 `Chair44`／无修饰椅骨架 $\frac{1}{8} + \frac{7}{8}$ 分形海绵段）之后、第 2 条之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `fractal-klein-chair44-sponge-zoom` |
 | 第三十八章 | §38.35.3 第 2 条（单尺度原胞核—壳—喉标签商系统 $\mathcal{S}_1$ 段）之后、第 3 条之前 | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` · `unit-cell-core-shell-throat-s1` |
 | 第三十八章 | §38.35 末（转入 §38.36 过渡段之后） | `ouroboros-4096-closure-fractal-klein-chair44-sandbox` 完整实验室 |
+| 第三十八章 | §38.36.1 第 2 条中（`22 = 1 + 21` 满秩 $16$ 跨壳基对段之后、`42` 奇异模段之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `sedenion-42-zero-divisor-grid` |
+| 第三十八章 | §38.36.1 末（三维 $4096 \to 1728$ 及 $336$ 有序零积对非结合复合降至 $512$ 段之后、§38.36.2 之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `tensor-4096-to-1728-and-512` |
+| 第三十八章 | §38.36.2 第 1 条末（式 `(38.36.2)` $\mathbb{F}_2^{12}$ 域迹秩 `12 → 6 → 3` 与零度 `0 → 6 → 9` 段之后、第 2 条之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `galois-trace-12-6-3-rank-stairs` |
+| 第三十八章 | §38.36.2 第 2 条末（$64 \times 64$ 刘维尔转移秩 `64 → 8 → 1` 对比崔秩段之后、第 3 条之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `liouville-choi-64-8-1-duality` |
+| 第三十八章 | §38.36.3 末（秩—零度商余总账与条件性零空间质量诠释对照表之后、§38.36.4 之前） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` · `jet-nilpotent-rank-nullspace-mass` |
+| 第三十八章 | §38.36 末（转入 §38.37 过渡段之后） | `rank-collapse-4096-sedenion-nullspace-mass-sandbox` 完整实验室 |
 | 第三十八章 | §38.39.1 末（`FORTRAN` 步幅与康威 `FRACTRAN` 双重呼应段之后、§38.39.2 之前） | `u64-fractran-prime-zeckendorf-sandbox` · `carry-free-bitboard` |
 | 第三十八章 | §38.39.2 末（康威六素数乘法器 `25` 步轨迹段之后、桥接段之前） | `u64-fractran-prime-zeckendorf-sandbox` · `smooth-gaps` |
 | 第三十八章 | §38.39.2 末（六素数字母表桥接段之后、§38.39.3 之前） | `u64-fractran-prime-zeckendorf-sandbox` · `conway-fractran` |

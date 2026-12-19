@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "937f6db6e79c4ec94cb401861760554d6968a7d9",
-  "pinned_at": "2026-12-19T10:20:17Z",
+  "commit": "00bff9f736415d5ac8b78853c288d760eaa37db0",
+  "pinned_at": "2026-12-19T11:49:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21434,6 +21434,45 @@
       "statement_id": "sha256:dbd00979f71b7b370a73a94f555a8c7989eb42a7f1b0713c56d4ca138940ce1e",
       "line": 145,
       "signature": "theorem infimal_error_stability (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (π : Measure (ℝ × ℝ)) (hπ : IsCoupling π μ ν) {a : ℝ} (ha : 0 < a) (hμ : ∀ᵐ w ∂μ, a ≤ w) (hν : ∀ᵐ v ∂ν, a ≤ v) (Δ : ℝ≥0) (d pos neg : ℝ) (hf : (feasible μ Δ d pos neg).Nonempty) (R : ℝ → ℝ) {M : ℝ} (hR : ∀ t, 0 ≤ t → |R t| ≤ M) : |sInf (errors μ Δ d pos neg R) - sInf (errors ν Δ d pos neg R)| ≤ (Δ : ℝ) * ∫ z, |z.1-z.2| / max z.1 z.2 ∂π",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.joint_transport": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout",
+      "name": "CostTransport.JointSurvivalReadout.joint_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:612ddac005218957a19e7691b6f79800607006d6fecf52d8d97d025dbd015854",
+      "line": 334,
+      "signature": "theorem joint_transport (P Q : Measure ℝ) [IsFiniteMeasure P] (π : Measure (ℝ × ℝ)) (hπ : CostTransport.IsCoupling π P Q) (hsP : ∀ᵐ w ∂P, 0 < w) (hsQ : ∀ᵐ w ∂Q, 0 < w) (h F G : ℝ → ℝ) (hh : AEMeasurable h P) (hFi : Integrable F P) (hGi : Integrable G Q) (Δ : ℝ≥0) (hcap : ∀ᵐ w ∂P, |h w| ≤ Δ) (hzero : ∫ w, h w ∂P = 0) : ∃ k : ℝ → ℝ, Measurable k ∧ (∀ᵐ v ∂Q, |k v| ≤ Δ) ∧ (∫ v, k v ∂Q) = 0 ∧ (∫ v, max (k v) 0 ∂Q) ≤ (∫ w, max (h w) 0 ∂P) ∧ (∫ v, max (-k v) 0 ∂Q) ≤ (∫ w, max (-h w) 0 ∂P) ∧ Integrable (tail P h F) ∧ Integrable (tail Q k G) ∧ (∫ r, |tail P h F r - tail Q k G r|) ≤ ∫ z, |h z.1| * |F z.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout",
+      "name": "CostTransport.JointSurvivalReadout.same_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:612ddac005218957a19e7691b6f79800607006d6fecf52d8d97d025dbd015854",
+      "line": 589,
+      "signature": "theorem same_tolerance (P Q : Measure ℝ) [IsFiniteMeasure P] (π : Measure (ℝ × ℝ)) (hπ : CostTransport.IsCoupling π P Q) (hsP : ∀ᵐ w ∂P, 0 < w) (hsQ : ∀ᵐ w ∂Q, 0 < w) (F G : ℝ → ℝ) (hFi : Integrable F P) (hGi : Integrable G Q) (Δ : ℝ≥0) (pos neg ε : ℝ) (hε : 0 < ε) (hp : 0 ≤ pos) (hn : 0 ≤ neg) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.shifted_both": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout",
+      "name": "CostTransport.JointSurvivalReadout.shifted_both",
+      "kind": "theorem",
+      "statement_id": "sha256:612ddac005218957a19e7691b6f79800607006d6fecf52d8d97d025dbd015854",
+      "line": 491,
+      "signature": "theorem shifted_both (P Q : Measure ℝ) [IsFiniteMeasure P] (π : Measure (ℝ × ℝ)) (hπ : CostTransport.IsCoupling π P Q) (hsP : ∀ᵐ w ∂P, 0 < w) (hsQ : ∀ᵐ w ∂Q, 0 < w) (F G : ℝ → ℝ) (hFi : Integrable F P) (hGi : Integrable G Q) (Δ : ℝ≥0) (pos neg ε : ℝ) (hp : 0 ≤ pos) (hn : 0 ≤ neg) (he : 0 ≤ ε) : let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

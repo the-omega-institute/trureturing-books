@@ -364,6 +364,32 @@ By the stability bound above, if $[l,u]$ contains the atomic optimum and $C$ bou
 
 For unit masses at $w_1=1,w_2=2$, let $\Delta=1$, $d_{\mathrm{out}}=0$, $M_+=1$, and $M_-=1/2$. Let $R$ interpolate the values $0,0,1,0$ at $0,1,3/2,2$ with a zero tail. The choice $p_1=n_2=1/2$ and zero elsewhere gives absolute knot errors $0,1/4,7/8,0$. Add the upper error row $(p_2-n_2)/4-e\le-1$ at $3/2$ to one quarter of the negative-part budget row $n_1+n_2\le1/2$. This gives $(p_2+n_1)/4-e\le-7/8$. Nonnegativity yields $e\ge7/8$, matching the error of the feasible profile above. The two row weights $1,1/4$ are a dual certificate. The third recovery coefficient still requires control of the atomic approximation and residual errors at the $L^{1-s}$ scale for the actual weighted reference measure.
 
+### Joint approximation of survival and readout
+
+Let $P$ and $Q$ be finite reference measures carried by positive times, with coupling $\pi$. Let $F$ and $G$ be readouts integrable under their respective measures. A $P$-almost everywhere measurable profile $h$ has zero signed mass, satisfies $|h|\le\Delta$ $P$-almost everywhere for $\Delta\ge0$, and has separate bounds on its positive and negative part masses. At a real readout threshold $r$, define the signed tail $T_{P,F,h}(r)=\int \mathbf{1}_{r<F(w)}h(w)\,dP(w)$ and write $J_{P,F}(h)=\int_{\mathbb R}|T_{P,F,h}(r)|\,dr$.
+
+The paired signed transport theorem gives one measurable profile $k$ with zero signed mass, $|k|\le\Delta$ $Q$-almost everywhere, and positive and negative part masses no larger than those of $h$. The strict indicators $\mathbf{1}_{r<F(w)}$ and $\mathbf{1}_{r<G(v)}$ disagree on $[\min(F(w),G(v)),\max(F(w),G(v)))$. The interval length is $|F(w)-G(v)|$, including when an endpoint is an atom of a readout law. Integrating over thresholds and applying the coupling identity gives
+$$
+\left|J_{P,F}(h)-J_{Q,G}(k)\right|\le \int_{\mathbb R} |T_{P,F,h}(r)-T_{Q,G,k}(r)|\,dr\le \int |h(w)|\,|F(w)-G(v)|\,d\pi(w,v)\le D,\qquad
+D=\Delta\int|F(w)-G(v)|\,d\pi(w,v).
+$$
+Zero signed mass makes the strict tail the negative of the cumulative signed mass at the same threshold. Its integrated absolute value therefore has the form of the cumulative integral in the one-dimensional transport formula. [Peyré–Cuturi, §2.6, equations (2.37)–(2.38)](https://arxiv.org/pdf/1803.00567v4#page=36)
+
+The zero signed mass cancels the constant readout $0$ in each tail. Comparing with that readout bounds each tail integral by the cap times its first absolute readout moment. The same $k$ controls the survival difference at every nonnegative threshold with bound $C=\Delta\int |w-v|/\max(w,v)\,d\pi(w,v)$. [Joint transport](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.joint_transport)
+
+For example, couple unit masses at times $1,2$ to a single atom at time $1$ of mass two. Give the source profile values $-1,1$, use $F(w)=w-1$, and take $G=0$. The source tail equals one on $[0,1)$ and zero elsewhere. The target tail vanishes by zero signed mass. With cap one, the absolute difference of the integrals and $D$ both equal one.
+
+For fixed cap and part budgets, write $V_{P,F}(\epsilon)$ for the supremum of $J_{P,F}$ over profiles satisfying the preceding measurability, cap, signed-mass and part-budget conditions, with $|\int K_t(w)h(w)\,dP(w)|\le\epsilon$ for every $t\ge0$. Nonnegative part budgets and tolerance admit the zero profile on both sides. The preceding transport gives $V_{P,F}(\epsilon)\le V_{Q,G}(\epsilon+C)+D$. Exchanging the marginals gives the reverse comparison with the same $C,D$. [Comparison with enlarged tolerance](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.shifted_both)
+
+When $\epsilon>0$, multiply any profile feasible at $\epsilon+C$ by $\epsilon/(\epsilon+C)$. Its signed mass stays zero, its part masses and absolute values weakly decrease, and its uniform survival error falls to at most $\epsilon$. Its readout integral scales by the same factor. Multiply the shifted comparisons by this factor to also reduce the contribution of $D$. If $M_{\mathrm{read}}$ denotes the cap times the larger first absolute readout moment, this gives
+$$
+|V_{P,F}(\epsilon)-V_{Q,G}(\epsilon)|
+\le \frac{\epsilon}{\epsilon+C}D+\frac{C}{\epsilon+C}M_{\mathrm{read}}.
+$$
+The survival condition here is homogeneous in the profile. A prescribed residual requires its own bound before using a comparison at the same tolerance. [Comparison at the same tolerance](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
+
+When $L=\log(1/\epsilon)$ and $M_{\mathrm{read}}=O(L^{2-s})$, sufficient rates for replacing this homogeneous optimization at precision $o(L^{1-s})$ are $D=o(L^{1-s})$ and $C=o(\epsilon/L)$. The actual weighted reference measures still require a coupling that meets these two rates together, and the optimization with a residual requires control of its error at the requested precision.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
