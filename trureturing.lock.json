@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "71044d3541271d7ef9e94d4279804acb5a6d4f24",
-  "pinned_at": "2026-12-19T01:01:44Z",
+  "commit": "ef7374197b5dfa585417502cdc39d2e87c7cd780",
+  "pinned_at": "2026-12-19T01:35:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -6907,7 +6907,10 @@
       "kind": "theorem",
       "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
       "line": 39,
-      "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p"
+      "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_period": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
@@ -6915,7 +6918,12 @@
       "kind": "theorem",
       "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
       "line": 126,
-      "signature": "theorem long_division_period {b p q : ℕ} (hb : 1 < b) (hp : p < q) (L : ℕ) (hL : q ∣ b ^ L - 1) : Function.Periodic (digit b p q) L ∧ ((b : ℝ) ^ L - 1) * ((p : ℝ) / q) = (longDivisionPrefix b p q L : ℝ)"
+      "signature": "theorem long_division_period {b p q : ℕ} (hb : 1 < b) (hp : p < q) (L : ℕ) (hL : q ∣ b ^ L - 1) : Function.Periodic (digit b p q) L ∧ ((b : ℝ) ^ L - 1) * ((p : ℝ) / q) = (longDivisionPrefix b p q L : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_value": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
@@ -6923,7 +6931,12 @@
       "kind": "theorem",
       "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
       "line": 89,
-      "signature": "theorem long_division_value {b p q : ℕ} (hb : 1 < b) (hp : p < q) : HasSum (fun n => (digit b p q n : ℝ) / (b : ℝ) ^ (n + 1)) ((p : ℝ) / q) ∧ Tendsto (fun n => (longDivisionPrefix b p q n : ℝ) / (b : ℝ) ^ n) atTop (𝓝 ((p : ℝ) / q))"
+      "signature": "theorem long_division_value {b p q : ℕ} (hb : 1 < b) (hp : p < q) : HasSum (fun n => (digit b p q n : ℝ) / (b : ℝ) ^ (n + 1)) ((p : ℝ) / q) ∧ Tendsto (fun n => (longDivisionPrefix b p q n : ℝ) / (b : ℝ) ^ n) atTop (𝓝 ((p : ℝ) / q))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/Robin/CompleteMertensPeak.U": {
       "module": "D5/S3/Arith/Robin/CompleteMertensPeak",
@@ -11781,7 +11794,12 @@
       "kind": "theorem",
       "statement_id": "sha256:ccc9572bd218e8cdd478ed57c079d4c8012e632e59a0aa2a7ac7533e4f9bf20b",
       "line": 36,
-      "signature": "theorem circle_double_cover_history_lift : let square : Circle → Circle"
+      "signature": "theorem circle_double_cover_history_lift : let square : Circle → Circle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section": {
       "module": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection",
@@ -11789,7 +11807,12 @@
       "kind": "theorem",
       "statement_id": "sha256:f5e0857a6af4673b8e6b849c8e3f46c5021a9c9fa548482a34028639cba1d5e0",
       "line": 28,
-      "signature": "theorem no_continuous_global_section : ¬ ∃ s : Circle → Circle, Continuous s ∧ ∀ z : Circle, s z ^ 2 = z"
+      "signature": "theorem no_continuous_global_section : ¬ ∃ s : Circle → Circle, Continuous s ∧ ∀ z : Circle, s z ^ 2 = z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Constants/InnerProducts/FractionalReciprocalInnerProduct.fractional_reciprocal_inner_product": {
       "module": "D5/S3/Constants/InnerProducts/FractionalReciprocalInnerProduct",
