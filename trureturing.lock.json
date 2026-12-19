@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aac27a568edc4c8ff460583bf459dda44c9a0707",
-  "pinned_at": "2026-12-19T05:17:12Z",
+  "commit": "eef3ea0d8d9dc6c56bbd835007151debade88e97",
+  "pinned_at": "2026-12-19T06:52:45Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21395,6 +21395,32 @@
       "statement_id": "sha256:e02e36c6d686ba3d374a2cc062501ca86d90215d621e1b4406f246fb5310d452",
       "line": 132,
       "signature": "theorem exists_paired_signed_transport {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (π : Measure (X × Y)) (P : Measure X) (Q : Measure Y) [IsFiniteMeasure P] (hπ : CostTransport.IsCoupling π P Q) (h : X → ℝ) (hm : AEMeasurable h P) (Δ : ℝ≥0) (hcap : ∀ᵐ x ∂P, |h x| ≤ Δ) : ∃ k : Y → ℝ, Measurable k ∧ (∀ᵐ y ∂Q, |k y| ≤ Δ) ∧ (∫ y, k y ∂Q) = (∫ x, h x ∂P) ∧ (∫ y, max (k y) 0 ∂Q) ≤ (∫ x, max (h x) 0 ∂P) ∧ (∫ y, max (-k y) 0 ∂Q) ≤ (∫ x, max (-h x) 0 ∂P) ∧ (∀ g : Y → ℝ, Integrable g Q → (∫ y, k y * g y ∂Q) = ∫ z : X × Y, h z.1 * g z.2 ∂π) ∧ ∀ (f : X → ℝ) (g : Y → ℝ), Integrable f P → Integrab",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.exists_minimax_correction": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection",
+      "name": "CostTransport.ReciprocalMomentCorrection.exists_minimax_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:6b9f826f9b1f15c4bfefbdd005dac2241570ed93b41e0ea38c885e8bbb0268f7",
+      "line": 909,
+      "signature": "theorem exists_minimax_correction (μ : Measure ℝ) [IsFiniteMeasure μ] (Δ : ℝ≥0) {a b d pos neg : ℝ} (ha : 0 < a) (hab : a < b) (hs : ∀ᵐ w ∂μ, b ≤ w) (hp : 0 ≤ pos) (hn : 0 ≤ neg) (hF : |d| ≤ (Δ : ℝ)*μ.real univ ∧ d ≤ pos ∧ -d ≤ neg) : let lower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.reciprocal_moment_iff": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection",
+      "name": "CostTransport.ReciprocalMomentCorrection.reciprocal_moment_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6b9f826f9b1f15c4bfefbdd005dac2241570ed93b41e0ea38c885e8bbb0268f7",
+      "line": 670,
+      "signature": "theorem reciprocal_moment_iff (μ : Measure ℝ) [IsFiniteMeasure μ] (Δ : ℝ≥0) {b d pos neg : ℝ} (hb : 0 < b) (hs : ∀ᵐ w ∂μ, b ≤ w) (hp : 0 ≤ pos) (hn : 0 ≤ neg) (r : ℝ) : (∃ h : ℝ → ℝ, Measurable h ∧ (∀ᵐ w ∂μ, |h w| ≤ Δ) ∧ (∫ w, h w ∂μ) = d ∧ (∫ w, max (h w) 0 ∂μ) ≤ pos ∧ (∫ w, max (-h w) 0 ∂μ) ≤ neg ∧ (∫ w, w⁻¹*h w ∂μ) = r) ↔ (|d| ≤ (Δ : ℝ)*μ.real univ ∧ d ≤ pos ∧ -d ≤ neg) ∧ r ∈ Icc (-momentEndpoint μ Δ (-d) neg pos) (momentEndpoint μ Δ d pos neg)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
