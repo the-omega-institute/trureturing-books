@@ -139,6 +139,63 @@ async function cardReadout(label, card) {
   }
 }
 
+async function bitboardColors(label, step) {
+  // Inspect the top faces sent to the real scene, in board order, independently of mesh grouping.
+  const tiles = await page.evaluate(() => {
+    const scene = TRV.solids[0];
+    const poly = scene.poly;
+    const tops = [];
+    scene.poly = (key, mesh, style) => {
+      for (const face of mesh.faces) {
+        const points = face.map(i => mesh.vertices[i]);
+        if (points[0][2] < 0 || !points.every(p => p[2] === points[0][2])) continue;
+        const [x, y] = [0, 1].map(axis => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
+        tops.push({ x, y, color: style.color });
+      }
+      return poly(key, mesh, style);
+    };
+    try {
+      scene.refresh();
+      TRV.kit.flush();
+    } finally {
+      scene.poly = poly;
+    }
+    const colors = tops.sort((a, b) => b.y - a.y || a.x - b.x).map(tile => tile.color);
+    return {
+      count: colors.length,
+      diagonal: colors.flatMap((color, i) => color === TRV.palette.violet ? [i] : []),
+      focus: colors.flatMap((color, i) => color === TRV.palette.magenta ? [i] : []),
+    };
+  });
+  const diagonal = step === 1 ? 0x4080102004080102n : 0x8040201008040201n;
+  equal(label + ' scene diagonal and permuted bit at step ' + step, tiles, {
+    count: 64,
+    diagonal: WORDS.filter(i => (diagonal & (1n << BigInt(i))) !== 0n),
+    focus: [[42, 43, 42, 21, 42][step]],
+  });
+}
+
+async function pauseWithSpace(label, target) {
+  await target.focus();
+  // Capture both sides of the actual key event, including the exact slider value.
+  const paused = await page.evaluate(() => {
+    const before = [scrollX, scrollY];
+    document.addEventListener('keydown', (event) => {
+      window.__pauseObservation = [before, [scrollX, scrollY], window.__VIZ_API__.state.playing,
+        document.querySelector('#now').value, event.defaultPrevented, document.activeElement.id];
+    }, { once: true });
+    return before;
+  });
+  await page.keyboard.press('Space');
+  const pause = await page.evaluate(() => window.__pauseObservation);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const targetId = await target.getAttribute('id');
+  equal(label + ' Space pauses without scrolling or moving the clock',
+    [pause, await page.evaluate(() => [scrollX, scrollY]), (await state()).playing, await page.locator('#now').inputValue(),
+      await page.locator('#play').getAttribute('aria-pressed'), await page.evaluate(() => document.activeElement.id)],
+    [[paused, paused, false, pause[3], true, targetId], paused, false, pause[3], 'false', targetId]);
+}
+
 async function controls(lang) {
   const label = lang + ' standalone';
   const choose = async (id) => {
@@ -154,6 +211,7 @@ async function controls(lang) {
   equal(label + ' all five preset buttons exist', await page.locator('#presets [data-preset]').evaluateAll(nodes => nodes.map(n => n.dataset.preset)), CARDS.map(c => c.id));
   equal(label + ' 22 unique Lean evidence links', await page.evaluate(() => new Set(window.__VIZ_API__.leanGids).size), 22);
   await cardReadout(label, CARDS[0]);
+  await bitboardColors(label, 3);
   const exact = await readout();
   const caption = await page.locator('#stageDetail').textContent();
   await page.locator('#lensToggle [data-lens="model"]').click();
@@ -165,19 +223,23 @@ async function controls(lang) {
   equal(label + ' NUM restores exact caption', await page.locator('#stageDetail').textContent(), caption);
 
   await jump(0);
+  await bitboardColors(label, 0);
   const handle = page.locator('#stageHandle');
   await handle.press('ArrowRight');
   await settle(page);
   equal(label + ' stage handle advances to micro-X flip', [(await state()).step, ...(await readout())],
     [1, '42 → 43', '0x4080182004080102']);
+  await bitboardColors(label, 1);
   await handle.press('ArrowRight');
   await settle(page);
   equal(label + ' second flip restores the bitboard', [ (await state()).step, ...(await readout()) ],
     [2, '43 → 42', '0x8040241008040201']);
+  await bitboardColors(label, 2);
   await page.locator('#now').press('End');
   await settle(page);
   equal(label + ' timeline reaches second transpose', [(await state()).step, ...(await readout())],
     [4, '21 → 42', '0x8040241008040201']);
+  await bitboardColors(label, 4);
 
   await choose(CARDS[1].id);
   await cardReadout(label, CARDS[1]);
@@ -195,26 +257,26 @@ async function controls(lang) {
   equal(label + ' next FRACTRAN step', [(await state()).step, (await readout())[0]], [1, '594']);
   await jump('previous');
   equal(label + ' previous FRACTRAN step', [(await state()).step, (await readout())[0]], [0, '108']);
+  await handle.click();
+  equal(label + ' pointer use leaves the handle focused', await page.evaluate(() => document.activeElement.id), 'stageHandle');
+  await page.keyboard.press('Space');
+  const started = await state();
+  check(label + ' Space on the focused handle starts and advances playback', started.playing &&
+    await until(page, () => window.__VIZ_API__.state.playing && window.__VIZ_API__.state.step > 0));
+  await jump(0);
+  await page.locator('#play').click();
+  check(label + ' clock advances before handle pause', await until(page, () => {
+    const s = window.__VIZ_API__.state;
+    return s.playing && s.step > 0;
+  }));
+  await pauseWithSpace(label + ' focused handle', handle);
+  await jump(0);
   await page.locator('#play').click();
   check(label + ' play advances the clock', await until(page, () => {
     const s = window.__VIZ_API__.state;
     return s.playing && s.step > 0;
   }));
-  await page.locator('#stage').focus();
-  // Capture both sides of the actual key event, including the exact slider value.
-  const paused = await page.evaluate(() => {
-    const before = [scrollX, scrollY];
-    document.addEventListener('keydown', () => {
-      window.__pauseObservation = [before, [scrollX, scrollY], window.__VIZ_API__.state.playing, document.querySelector('#now').value];
-    }, { once: true });
-    return before;
-  });
-  await page.keyboard.press('Space');
-  const pause = await page.evaluate(() => window.__pauseObservation);
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  equal(label + ' Space pauses without scrolling or moving the clock',
-    [pause, await page.evaluate(() => [scrollX, scrollY]), (await state()).playing, await page.locator('#now').inputValue(), await page.locator('#play').getAttribute('aria-pressed')],
-    [[paused, paused, false, pause[3]], paused, false, pause[3], 'false']);
+  await pauseWithSpace(label, page.locator('#stage'));
 
   await choose(CARDS[3].id);
   await cardReadout(label, CARDS[3]);
@@ -259,6 +321,7 @@ async function embed(lang, card) {
     const text = await caption.innerText();
     check(label + ' visible exact caption at step ' + step,
       await caption.isVisible() && values.every(value => text.includes(value)), text);
+    if (card.id === 'carry-free-bitboard') await bitboardColors(label, step);
   }
   if (card.id === 'carry-free-bitboard') {
     const slider = page.locator('#now');

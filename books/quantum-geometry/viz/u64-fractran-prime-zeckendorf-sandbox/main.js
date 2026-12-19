@@ -189,6 +189,7 @@ const BIT_FRAMES = [
   swapMM64(BIT_WORD), swapMM64(swapMM64(BIT_WORD))
 ];
 const BIT_FOCUS = [42, 42 ^ 1, 42, transposeIndex(42), 42];
+const BIT_DIAGONALS = [DIAGONAL, flipMicroX64(DIAGONAL), DIAGONAL, DIAGONAL, DIAGONAL];
 const PAIR_SYMBOLS = ['2³ · 3²', '2¹⁹ · 3¹²'];
 const PRESETS = {
   'carry-free-bitboard': {
@@ -343,7 +344,7 @@ function start(TRV) {
     for (const i of words) {
       const [x, y] = boardPoint(i);
       const top = hasBit(BIT_FRAMES[step], i) ? 0.62 : 0.04;
-      const color = i === focus ? 'magenta' : hasBit(BIT_FRAMES[step], i) ? (hasBit(DIAGONAL, i) ? 'violet' : 'cyan') : 'dim';
+      const color = i === focus ? 'magenta' : hasBit(BIT_FRAMES[step], i) ? (hasBit(BIT_DIAGONALS[step], i) ? 'violet' : 'cyan') : 'dim';
       tile(color, x, y, 0.94, 0.94, -0.16, top);
       if (i === focus) anchor = [x, y, top + 0.10];
       if (i === mirror && i !== focus) addLabel('mirror', [x, y, top + 0.04], i);
@@ -507,7 +508,7 @@ function start(TRV) {
           lead: movement, detail: hex(BIT_FRAMES[step]),
           label: L('当前寄存器字', 'Current register word'),
           caption: movement + ' · ' + hex(BIT_FRAMES[step]) + '\n' +
-            L('对角脊', 'Diagonal') + ' ' + hex(step === 1 ? flipMicroX64(DIAGONAL) : DIAGONAL),
+            L('对角脊', 'Diagonal') + ' ' + hex(BIT_DIAGONALS[step]),
           strip: [hex(EVEN_X), hex(DIAGONAL)],
           legend: [['vi', '对角脊', 'Diagonal'], ['cy', ...legendBit], ['mg', '重排位', 'Permuted bit']]
         };
@@ -617,6 +618,11 @@ function start(TRV) {
   });
   handle.addEventListener('keydown', (event) => {
     const key = event.key;
+    if (key === ' ') {
+      event.preventDefault();
+      clock.toggle();
+      return;
+    }
     if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return;
     event.preventDefault();
     const step = currentStep();
