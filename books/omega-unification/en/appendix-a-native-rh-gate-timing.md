@@ -476,6 +476,8 @@ $$
 The constant $C$ is uniform in $S,H,Y$. The threshold for $H$ can depend on $S$.
 :::
 
+As in the subcritical case, intersect $S$ with the original ordinate set to require every site to be an original ordinate. The intersection still has full $P_0$ measure.
+
 ::: proof
 As in the subcritical construction, use logarithmic bands with starts $b_j=2^j\log H$. The $J$ bands end at the first $b_J\ge Y$. For $0\le j<J$ take cell widths bounded by $d_j=b_j/[Y(1+J)]\le1$. Rounding the cell count up costs at most $2Y(1+J)$ sites per band. The strict first moment above $\exp(b_j)$ is $O(b_j^{-1})$, so the bound $2d_j F_3(u)$ within a cell gives error $O(1/[Y(1+J)])$ per band. Select representatives in the allowed set, use left-open and right-closed cells, and use one tail anchor above $\exp(b_J)$. Its error is $O(b_J^{-1})\le O(Y^{-1})$. When $J=0$, this anchor covers the entire strict tail.
 :::
