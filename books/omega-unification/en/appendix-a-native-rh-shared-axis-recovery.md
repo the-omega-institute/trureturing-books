@@ -906,3 +906,31 @@ Write \(d\) for the nominal station degrees and put \(s_i=(d_i-h_i)/2\). To expr
 This is the factor from taking \(s_i\) Laplacians of \(|x_i|^{2s_i}H_{h_i}\) and normalizing the polarized slots. The harmonic part of each capped reading is obtained by subtracting its lower trace terms. Sum the transported rows over profiles, with the size of each profile orbit as its multiplicity. The targets are the rows of \(L\) evaluated on the prescribed polarized biform. This gives all 83 equations on the station-capped observation space.
 
 The degree-30 basis suffices to test all raw collateral through total degree 32. For any raw multidegree other than the nominal \(d\), at least one station has power below its cap. Its parity agrees with that cap, so the sum of the clipped degrees is at most 30. The nominal block is prescribed by the planar restriction. Thus the full system can use the 203 compatibility equations at cutoff 30, together with exact evaluation of every raw collateral bound and its reference mass term.
+
+### Bounds from the centered degree-18 readings
+
+Fix the accepted capped readings and their reference mass \(m\). For each station profile and smaller even axis order, take the minimum and maximum of the exact centered values \(M-mR\) over its splits. There are 518 such intervals through capped degree 18. By reflection of the axis labels, it is enough to store the interval for the smaller order.
+
+For a trace tuple \(\mathbf t\), apply the interval for its target profile and take the hull over the accessible axis orders. Include zero in that hull because the sum of the nonnegative contraction weights can be smaller than \(\prod_i d_i!/(d_i-2t_i)!\). Multiply the resulting interval by that factorial bound and the signed cap coefficient. Adding these intervals and the raw reference term \(mR\) encloses the exact raw observation.
+
+Of the 3,792,026 mixed rows of raw degree above 18 whose clipped degree is at most 18, the interval test certifies 2,014,742. Its largest absolute upper bound on the certified subset is
+\[
+\frac{1792478629974364789301527}{1793323463699751292108800}<1.
+\]
+
+The same fixed prefix has an obstruction at raw degree 32. For station multidegree \((0,1,1,2,13,15)\) and second-axis split \((0,1,1,2,0,0)\), both excess station degrees lie on the first axis. Capping them at seven gives ten distinct capped terms after symmetry, all of degree at most 18. The exact replay reconstructs those terms from the accepted coordinates and evaluates the raw reading as
+\[
+-\frac{40355805546958322478535813}{17550063012410075295776768}<-1.
+\]
+
+Take also the single-axis row of station multidegree \((4,1,1,0,1,1)\). The coefficients of the reference mass in the degree-32 row and this degree-eight row are \(16384/487112101\) and \(64/11025\). Subtract \(403200/69587443\) times the degree-eight row from the degree-32 row to eliminate the mass. The two unit bounds then imply a bound of \(69990643/69587443\) on the resulting linear form in twelve capped readings. Its exact absolute value at the accepted coordinates is larger, and the sum of absolute coefficients is \(361817343/3662497\). The triangle inequality gives a necessary displacement of at least \(22744361616115864133898373/1733767199982085847428104192>131/10000\) in one of those readings, for any choice of reference mass.
+
+For the capped profile \((0,1,1,2,7,7)\), its four independent observations include three at zero or two slots and the split \((0,0,0,0,2,2)\). Increase the last observation by \(1/3072\) at fixed reference mass. Transport the change through the exact harmonic interpolation relations with all lower profiles fixed. This changes 36 capped readings on the same profile, all with at least four slots on each axis. The seventeen planar equations for the degree-18 cutoff use only zero- and two-slot readings, so the original completion still applies.
+
+Every raw row of clipped degree at most 18 that can see the change has clipped profile \((0,1,1,2,7,7)\) up to station permutation. This follows because the traces lower each station degree and the changed profile has total degree 18. The same argument separates all degree-18 profile changes when the lower readings and the reference mass are fixed. The exact replay checks all 34,002 mixed rows of the first profile through raw degree 32. Their maximum absolute value is \(1314837630833840094113/2443833301796325949440<1\).
+
+After this first change, the row with station multidegree \((0,1,3,2,5,21)\) and second-axis split \((0,1,1,2,0,0)\) still has value \(3067468150526223760151/865123474019362799616>1\). Its clipped profile is \((0,1,3,2,5,7)\). In the order of source splits \((0,0,0,0,2,2)\), \((0,0,0,1,1,2)\), \((0,0,0,1,2,1)\), \((0,0,0,2,0,2)\), \((0,0,1,0,1,2)\), and \((0,0,1,0,2,1)\), add
+\[
+\left(-\frac{7888}{671221},-\frac{24262}{964797},\frac{757}{12397},\frac{15598}{39273},\frac{4457}{305916},-\frac{2251}{252729}\right).
+\]
+The 38,052 mixed rows of the second profile then have exact maximum absolute value \(35464465570373157097466075377170809/41759154889262445343066589180723200<1\). The two profile changes can be applied together at the same reference mass and with the same seventeen planar equations.
