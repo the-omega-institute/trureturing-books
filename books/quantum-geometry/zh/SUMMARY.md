@@ -393,7 +393,7 @@
     - [J.5.22 保留率很小时纯态的门槛恰为 $\tfrac15$](appendix-j-s05-s22-klein64-threshold-small-retention.md)
     - [J.5.23 第二份只占一格时保留率到 $\tfrac9{20}$ 的纯态门槛](appendix-j-s05-s23-klein64-threshold-one-cell.md)
     - [J.5.24 保留率到 $\tfrac38$ 的纯态门槛](appendix-j-s05-s24-klein64-threshold-retention-fifth.md)
-    - [J.5.25 第二份只占一格时保留率在 $\tfrac{23}{40}$ 到 $\tfrac{619}{800}$ 之间的纯态门槛](appendix-j-s05-s25-klein64-threshold-one-cell-high.md)
+    - [J.5.25 第二份只占一格时保留率在 $\tfrac{23}{40}$ 到 $\tfrac{39}{40}$ 之间的纯态门槛](appendix-j-s05-s25-klein64-threshold-one-cell-high.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)
