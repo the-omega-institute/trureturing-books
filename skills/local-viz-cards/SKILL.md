@@ -1478,6 +1478,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.15.3 末（$\mathbf{OKSG}\leftrightarrow\mathbf{OQRC}$ 全景对偶总表之后、§39.15.4 之前） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` · `sectors-1-14-49-primes-logics-oqrc-duality` |
 | 第三十九章 | §39.15 末（全章收官转入终章过渡段之后） | `oksg-orthogonal-klein-spacetime-geometry-sandbox` 完整实验室 |
 
+| 第三十八章 | §38.42.1 第 1 条末（`ChairTile64` `56 + 8 = 64` 读写窗—椅身正交二分段之后、第 2 条之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `chairtile64-u64-folding-bit42-socket` |
+| 第三十八章 | §38.42.1 末（第 2 条鲁班中心拱心石 `0x0000026006600000` 与七外臂向心翻转 $8 \times 7 = 56$ 段之后、§38.42.2 之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `luban-keystone-7arms-inward-flip` |
+| 第三十八章 | §38.42.2 末（`ChairAddr64` `20 × 3 + 4 = 64 bits` 望远镜双射与深点往返段之后、§38.42.3 之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `chairaddr64-20level-telescoping-zoom` |
+| 第三十八章 | §38.42.3 第 1 条末（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 四壳剥离与 `8` 枚三重穿喉逃逸码段之后、第 2 条之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `telescoping-4096-peeler-73chairs-plus-8` |
+| 第三十八章 | §38.42.3 末（计算纸带与寻址体系结构三维对照总表之后、§38.42.4 之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `f16-boolean-idempotent-8-core-vs-turing` |
+| 第三十八章 | §38.42 末（转入第三十九章过渡收束段之后） | `chair44-stereoscopic-tape-u64-addressing-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
