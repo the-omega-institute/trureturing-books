@@ -216,6 +216,29 @@ async function lab(lang, embed) {
       const exact = await readouts();
       await choose('lens', 'model');
       equal(label + ' MODEL keeps numerical readouts', [await page.locator('#model').isVisible(), await readouts()], [true, exact]);
+      if (index === 2) {
+        equal(label + ' topology label describes the finite calculation',
+          await page.locator('#readouts dt').first().textContent(),
+          lang === 'zh' ? '球面与克莱因面的拓扑对照' : 'Sphere and Klein surface topology');
+        check(label + ' Heisenberg cut interpretation belongs to MODEL',
+          (await page.locator('#modelNote').textContent()).includes(lang === 'zh' ? '海森堡切口模型' : 'Heisenberg cut model'));
+      }
+      if (index === 3) {
+        const fibers = await page.evaluate(() => {
+          const scene = TRV.solids[0];
+          const tube = scene.tube;
+          const result = [];
+          scene.tube = (key, points, style) => {
+            if (key.startsWith('fiber-')) result.push({ points: points.length, radius: style.r });
+            return tube(key, points, style);
+          };
+          try { window.__VIZ_API__.renderNow(); }
+          finally { scene.tube = tube; }
+          return result;
+        });
+        equal(label + ' MODEL draws three helical fibers with world-space radii',
+          fibers, Array.from({ length: 3 }, () => ({ points: 45, radius: 0.018 })));
+      }
       await choose('lens', 'num');
     }
   }

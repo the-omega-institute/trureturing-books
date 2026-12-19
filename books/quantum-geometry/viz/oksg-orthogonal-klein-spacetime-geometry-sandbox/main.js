@@ -332,7 +332,7 @@ const stages = {
     title: ['克莱因喉', 'Klein throat'], still: 1,
     note: ['沿喉移动，青色脊点一圈回位，品红壁点两圈回位。', 'Follow the throat. Cyan spine points return after one turn and magenta wall points after two.'],
     phases: [['球壳', 'Sphere'], ['一圈后换壁', 'One turn swaps the wall'], ['二圈后回位', 'Two turns return']],
-    model: ['四维克莱因曲面的三维浸入可自交。仅网格端的反射粘合定义同一格点。', 'The 3D immersion of the Klein surface can self-intersect. The reflected gluing at the grid ends defines which vertices coincide.']
+    model: ['四维克莱因曲面的三维浸入可自交。反射粘合定义同一格点，品红平面示意章中的海森堡切口模型。', 'The 3D immersion of the Klein surface can self-intersect. The reflected gluing identifies vertices, and the magenta plane depicts the chapter’s Heisenberg cut model.']
   },
   [rankId]: {
     title: ['秩与零空间', 'Rank and nullspace'], still: 1,
@@ -497,7 +497,7 @@ function drawRanks(scene, color, t, lens, box) {
         const angle = 3 * tau * p * projection;
         return [x + 0.11 * Math.cos(angle), mix(-0.75, 0.75, p), z + 0.13 * Math.sin(angle)];
       });
-      scene.tube('fiber-' + i, points, { color: color('violet'), width: 0.036 });
+      scene.tube('fiber-' + i, points, { color: color('violet'), r: 0.018 });
     }
   }
   return [(-2.5) * span, (-1.5) * span, mix(0.31, 0, projection)];
@@ -566,7 +566,7 @@ function readouts(id, audit, sample, L) {
     ];
   }
   if (id === throatId) return [
-    [L('球壳跨过海森堡切口', 'Shell crosses the Heisenberg cut'), 'χ: ' + throat.klein.chi + ' ← ' + shell.sphere.chi +
+    [L('球面与克莱因面的拓扑对照', 'Sphere and Klein surface topology'), 'χ: ' + throat.klein.chi + ' ← ' + shell.sphere.chi +
       '\n' + L('整系数定向数', 'Integral orientations') + ': ' + shell.sphere.orientations + ' → ' + throat.klein.orientations],
     [L('扭接与边界', 'Twist and boundary'), 'K₁₆ · (u, 4) ∼ ((4 − u) mod 4, 0)\n' + topologyText(throat.klein) +
       '\n∂ΣF mod 2 = ' + (throat.klein.mod2Closed ? '0' : '≠ 0')],
@@ -596,7 +596,7 @@ function readouts(id, audit, sample, L) {
     ];
   }
   return [
-    [L('可见 · 桥 · 暗海', 'Visible · bridge · dark sea'), sectors.visible + ' : [' + sectors.outward + ' + ' + sectors.inward + '] : ' +
+    [L('对角 · 混合 · 非对角端点', 'Diagonal · mixed · off-diagonal endpoints'), sectors.visible + ' : [' + sectors.outward + ' + ' + sectors.inward + '] : ' +
       sectors.dark + '\n' + sectors.ratio.join(' : ') + ' · ' + sectors.outward + ' − ' + sectors.inward + ' = ' + sectors.balance],
     [L('光滑数缺口与余项素数', 'Smooth-number gap and remainder primes'), '3² − 2³ = ' + sectors.catalanGap + '\n{' + sectors.remainderPrimes.join(', ') + '} ∩ [2,16]'],
     [L('冯·施陶特–克劳森枢纽', 'Von Staudt–Clausen hub'), shell.now + ' × ' + sectors.endpointMultiplier + ' = ' +
