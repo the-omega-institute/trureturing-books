@@ -158,4 +158,4 @@ $\mathbf{OQRC}$ 诚实标明三项开放计算机科学与系统工程前沿（`
 
 **抽离一切物理隐喻之后，正交商余计算理论（$\mathbf{OQRC}$）在四根正式支柱上巍然自立：以无进位 $(\mathbf{2}, (\cdot)^3)$ 张量代数 $\mathcal{K}_{2,3}$ 闭合秩 $3$／零度 $9$（$512$ 纤维）粗粒化；以素数幺半群商余语义 $\mathcal{M}_{\mathrm{QR}}$ 切分互素空间并发与共享素数因果序，并在 `PrimeZeck64` 中以 `13 bits` 无损编码 `[2,2,0,1]`；以保守扩域 $\mathsf{Posit}[X]$ 将指数偶校验 CNF（`2048 → 42`）压缩至线性并配以同态／护城河复杂性诊断；以四视图 `OQR-64` 类型化寄存器架构支撑有限视界携带证明验证。**
 
-随着 $\mathbf{OQRC}$ 与 `OQR-64` 确立起正式理论计算机科学基石，本章将接力棒正式递向全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)）。
+随着 $\mathbf{OQRC}$ 与 `OQR-64` 确立起正式理论计算机科学基石，我们即将在 **[§38.41 正交商余计算理论（OQRC）与 `OQR-64` 在商用 64 位芯片上的工程落地](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)** 中将其直接推进至五大软件与系统工程场景、混合双轨分工及三大实证原型，随后迈入**[第三十九章](ch39-axiom-omega-grand-unification.md)**。
