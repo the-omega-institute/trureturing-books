@@ -444,7 +444,7 @@ Both implementations pass on all $15$ rectangles of the table below, with no fai
 | $[0.77125,0.7725]$ | $6$ | $\tfrac{189}{256}$ | $\tfrac{5695}{1024}$ | $\tfrac{601}{64}$ | $1565798$ | $254$ | $41$ |
 | $[0.7725,0.77375]$ | $6$ | $\tfrac{95}{128}$ | $\tfrac{22765}{4096}$ | $\tfrac{597}{64}$ | $1425424$ | $226$ | $36$ |
 
-In total $11727704$ boxes and $1964$ seconds; the maximum depth is $43$.
+In total $11727704$ boxes and $1964$ seconds; the maximum depth is $43$. The sources of both implementations, the records of the runs on these $15$ rectangles, and the exact checks of coverage and side conditions, together with commands to rebuild and rerun them, are kept at a fixed commit of the experiments repository. [Verification bundle for the extension](https://github.com/the-omega-institute/trureturing-experiments/tree/625bcb93471a4abc40b4fcdf201ddff4470c10fa/experiments/quantum-geometry/archives/klein64-one-cell-high-619-800)
 
 **Covering (exact rational arithmetic).** The $15$ segments join end to end and cover $[\tfrac7{10},\tfrac{619}{800}]$ without gaps; the subintervals $J$ of the extended segment are these $15$ segments, and one value of $c$ uses only one set of constants. $c=\tfrac7{10}$ belongs both to the last segment of the previous table and to the first segment of this table, and either set of constants can be used.
 
