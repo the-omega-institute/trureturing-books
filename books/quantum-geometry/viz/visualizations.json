@@ -16872,6 +16872,138 @@
       "capture_lock": "links"
     },
     {
+      "id": "u64-fractran-prime-zeckendorf-sandbox",
+      "code": "OMEGA//PRIME-ZECK64",
+      "title": "64 位寄存器的布线与编码",
+      "title_en": "Wiring and coding a 64-bit register",
+      "summary": "探索免进位位棋盘、光滑数空洞、六素数 FRACTRAN、Klein64 双射和自定界素数指数编码。",
+      "summary_en": "Explore the carry-free bitboard, smooth-number holes, six-prime FRACTRAN, Klein64 bijection and self-delimiting prime-exponent coding.",
+      "path": "u64-fractran-prime-zeckendorf-sandbox/",
+      "thumbnail": "u64-fractran-prime-zeckendorf-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-19",
+      "chapter": 38,
+      "section": "38.39",
+      "presets": [
+        "carry-free-bitboard",
+        "smooth-gaps",
+        "conway-fractran",
+        "klein64-zeckendorf",
+        "prime-zeck64"
+      ],
+      "preset_titles": {
+        "carry-free-bitboard": {
+          "zh": "免进位位棋盘",
+          "en": "Carry-free bitboard"
+        },
+        "smooth-gaps": {
+          "zh": "光滑格与空洞",
+          "en": "Smooth lattice and gaps"
+        },
+        "conway-fractran": {
+          "zh": "康威六素数 FRACTRAN",
+          "en": "Conway’s six-prime FRACTRAN"
+        },
+        "klein64-zeckendorf": {
+          "zh": "Klein64 齐肯多夫双射",
+          "en": "Klein64–Zeckendorf bijection"
+        },
+        "prime-zeck64": {
+          "zh": "PrimeZeck64 编码",
+          "en": "PrimeZeck64 coding"
+        }
+      },
+      "tags": [
+        "64 位寄存器",
+        "光滑数",
+        "FRACTRAN",
+        "齐肯多夫编码"
+      ],
+      "tags_en": [
+        "64-bit register",
+        "Smooth numbers",
+        "FRACTRAN",
+        "Zeckendorf coding"
+      ],
+      "theory": [
+        {
+          "label": "§38.39 · 免进位张量、FRACTRAN 与素数—齐肯多夫编码",
+          "label_en": "§38.39 · Carry-free tensors, FRACTRAN and prime–Zeckendorf encoding",
+          "href": "../zh/ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.html",
+          "href_en": "../en/ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm"
+        },
+        {
+          "gid": "D5/S0/Tower/DBonacci/Names.dbonacci_name_card"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase"
+        },
+        {
+          "gid": "D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "oqrc-oqr64-engineering-applications-sandbox",
       "code": "OMEGA//OQRC-APP",
       "title": "OQRC 与 OQR-64：精确工程原型",
