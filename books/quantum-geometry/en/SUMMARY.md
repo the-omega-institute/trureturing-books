@@ -296,6 +296,7 @@
   - [39.12 Rational Folded-Octarcon Geometrodynamics (RFOG): Derived Geometry and Model Choices, Hilbert-90 Spinor Connection, and the Rational Bell–Tsirelson Law](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
   - [39.13 The $8 \times 8$ Rational World Operator $\mathbf{\Omega}$, the Entanglement–Curvature Circle, and Quantum-Gravity Models](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
   - [39.14 The Indra–Taiji Klein-64 Folded-Octarcon Monad ($\mathfrak{I}_{64}$): Four-Tier Seven-Organ Complete Geometric Picture and Zero-Axiom Monadic Synthesis](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
+  - [39.15 Orthogonal Klein Self-Similar Spacetime Geometry (OKSG): Sphereless Timeless Bare `(𝔹, 𝒯₃)` Axioms, Core–Shell–Throat Three-Tier Topological Closure, Rank-Collapse Mass–Dark-Sea Genesis, and Computation–Geometry Duality](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)
 
 # Coda and Appendices
 
