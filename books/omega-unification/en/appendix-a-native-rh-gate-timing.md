@@ -449,12 +449,14 @@ Use the same grid above $T=\exp(\ell_*)\ge H$. There $C_s n+B_s\le a_s\ell_*/2$,
 #### A matching site budget for $2<s<3$
 
 ::: {.theorem #thm-ou-rh-strict-tail-adaptive-sites title="An adaptive grid of original tail sites" lean="D5/S3/Weil/ZetaTail/TailAdaptiveSites.referenceLaw_tail_adaptive_sites_upper"}
-Fix $2<s<3$ and let $S$ contain $P_0$-almost every ordinate. There is a constant $C_s>0$, uniform over $S$, such that for all sufficiently large $H$, all $Y\ge\log H$ and $0<\theta\le1$, a measurable assignment $Q$ to at most $C_sY/\theta+1$ original sites in $S\cap(H,\infty)$ satisfies
+Fix $2<s<3$ and let $S$ contain $P_0$-almost every ordinate. There is a constant $K_s>0$, uniform over $S$, such that for all sufficiently large $H$, all $Y\ge\log H$ and $0<\theta\le1$, a measurable map $Q$ on the real line taking values in at most $K_sY/\theta+1$ sites in $S\cap(H,\infty)$ satisfies
 $$
 \int_{u>H}|F_s(u)-F_s(Q(u))|\,dP_0(u)
-\le C_s(1+\theta)Y^{2-s}.
+\le K_s(1+\theta)Y^{2-s}.
 $$
 :::
+
+The threshold for $H$ may depend on $S$. To require actual zero ordinates as sites, intersect $S$ with their set. The reference law is a reweighted sum of point masses at those ordinates, so this intersection still has full measure. All selected sites lie above the positive cutoff.
 
 ::: proof
 Double the band starts $b_j=2^j\log H$ up to the first terminal height $b_N\ge Y$, so $b_N\le2Y$. In each band $(b_j,2b_j]$ in log height, use cells of width at most $d_j=\theta(b_j/Y)^r$, where $r=(s-1)/2$. A cell is open on the left and closed on the right, including when the right endpoint is an atom. Select an allowed ordinate in each cell that meets $S$ and use the anchor from the one-site bound for the strict tail beyond $\exp(b_N)$. The assignment is constant on each cell, and unrepresented cells have zero $P_0$ mass. The anchor costs $O_s(Y^{2-s})$ on the outer tail.
@@ -462,7 +464,7 @@ Double the band starts $b_j=2^j\log H$ up to the first terminal height $b_N\ge Y
 For $w\ge s$, the derivative of $\log F_s(e^w)=w-s\log w$ lies in $[0,1]$. In a cell of width $d_j\le1$, the error is at most $(e^{d_j}-1)F_s(u)\le2d_jF_s(u)$. The first moment above $e^{b_j}$ bounds the band's cost by $O_s(d_jb_j^{2-s})$. There are at most $2b_j/d_j$ cells, since $b_j\ge1$. Both $b_j/d_j=(Y^r/\theta)b_j^p$ and $d_jb_j^{2-s}=(\theta/Y^r)b_j^p$ use $p=(3-s)/2>0$. The finite sum of $b_j^p$ is $O_s(Y^p)$, giving both bounds.
 :::
 
-At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, put $L=\log(1/\epsilon)$. If the budget $n$ satisfies $n/L^{(s-1)/(s-2)}\to\infty$, take $\theta=1$ and $Y=n/(2C_s)$. Eventually $Y\ge\log H$ and $C_sY+1\le n$. The error divided by $L^{1-s}$ is bounded by $2C_s(Y/L^{(s-1)/(s-2)})^{2-s}$, which tends to zero. Together with the farther-tail lower bound, this gives a necessary and sufficient budget condition for the stated absolute readout precision when $2<s<3$. The endpoint $s=3$, joint survival error, and the constrained signed-profile optimum require further estimates.
+At $H=\epsilon^{-\kappa}$ with fixed $\kappa>0$, put $L=\log(1/\epsilon)$. If the budget $n$ satisfies $n/L^{(s-1)/(s-2)}\to\infty$, take $\theta=1$ and $Y=n/(2K_s)$. Eventually $Y\ge\log H$ and $K_sY+1\le n$. The error divided by $L^{1-s}$ is bounded by $2K_s(Y/L^{(s-1)/(s-2)})^{2-s}$, which tends to zero. Together with the farther-tail lower bound, this gives a necessary and sufficient budget condition for the stated absolute readout precision when $2<s<3$. The endpoint $s=3$, joint survival error, and the constrained signed-profile optimum require further estimates.
 
 ### Coordinate curvature from one timestamp per run
 
