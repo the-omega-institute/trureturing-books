@@ -934,3 +934,15 @@ After this first change, the row with station multidegree \((0,1,3,2,5,21)\) and
 \left(-\frac{7888}{671221},-\frac{24262}{964797},\frac{757}{12397},\frac{15598}{39273},\frac{4457}{305916},-\frac{2251}{252729}\right).
 \]
 The 38,052 mixed rows of the second profile then have exact maximum absolute value \(35464465570373157097466075377170809/41759154889262445343066589180723200<1\). The two profile changes can be applied together at the same reference mass and with the same seventeen planar equations.
+
+### Conditional lowering across the full six-station inventory
+
+For the layout \((2,7,7,2,7,7)\), the conditional and two-site reductions extend to every smaller even axis order through total degree 32. Use a reduction when the sum of the absolute values of its coefficients is at most one. Each replacement preserves the parity of every station degree and the even degree on each axis. It strictly lowers total degree, so every replacement is itself a collateral row, including the zero- and two-slot rows when the smaller axis degree falls below four. A common absolute bound on the retained rows therefore implies the same bound on every original collateral row, by induction on total degree.
+
+Fix a station multidegree and let \(G\) be its stabilizer in the station permutation group. For smaller axis degree \(b\) below half the total degree, use \(G\) on the splits with that smaller axis in the second position. At equal axis degrees use \(G\) together with axis exchange. The property of admitting a decrease is invariant under these actions, so Burnside's lemma applies to the removed subset.
+
+At an ordinary permutation fixed point, the powers on each axis are constant on every cycle. A dominant power strictly exceeds the sum of all other powers on its axis and must belong to a singleton cycle. Once the other powers are chosen, the one-site coefficient norm depends only on their sum and the dominant power. The two-site norm is also available when exactly one other station has positive power. Count splits admitting a decrease on the larger axis first. Count a decrease on the smaller axis only when the complementary split fails the same test. At equal axis degrees the ordinary fixed-point count keeps both labels, with the same union count for the two axes.
+
+For a permutation composed with axis exchange, the two exponents alternate along its cycles. An odd cycle forces the local split to be half the local degree, which requires an even local degree. An even cycle allows one initial exponent from zero through the local degree. The two axis multisets are identical at these fixed points, so a single test suffices. The exact replay also enumerates the split orbits directly through total degree 16 and for every clipped degree above 26 to check the discarded counts independently.
+
+There are 796,632 mixed bounds implied by this reduction. With the 25,686 reductions at smaller axis order zero or two, the full inventory of 12,379,050 collateral bounds reduces to 11,556,732.
