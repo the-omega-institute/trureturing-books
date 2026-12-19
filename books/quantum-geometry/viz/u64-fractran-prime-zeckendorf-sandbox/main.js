@@ -138,8 +138,7 @@ const TRACE = fractranTrace(108n);
 const KLEIN = words.filter((word) => noAdjacentOnes(BigInt(word)))
   .map((word) => ({ word, value: Number(zeckSum(BigInt(word), 6)) }));
 const PAULI = KLEIN.at(-1).word;
-const PAULI_WEIGHTS = Array.from(zeckPayload(BigInt(PAULI)), (b, i) => b === '1' ? Number(POWERS[i]) : 0)
-  .filter(Boolean).reverse();
+const PAULI_WEIGHTS = POWERS.slice(0, 6).filter((_, i) => hasBit(BigInt(PAULI), i)).map(Number);
 const COSMIC = [88n, 54n, 33n];
 const ENCODINGS = [
   packPrimeZeck64(factorExponents(2730n)),
@@ -268,9 +267,13 @@ function start(TRV) {
   const paint = kit.painter(draw, [stage, title.parentElement, legend]);
 
   const clock = kit.clock({
-    range, play: $('play'), label: $('tau'), rangeStep: '1', step: 1,
+    range, play: $('play'), label: $('tau'), rangeStep: '1', step: 1, keys: false,
     format: (value, max) => Math.floor(value) + ' <small>/ ' + max + '</small>',
-    onChange: () => { sc.refresh(); }
+    onChange: (value) => {
+      // Show the same completed step in the integer slider and on the stage.
+      range.value = String(Math.floor(value));
+      sc.refresh();
+    }
   });
 
   const cards = kit.cards($('presets'), {
@@ -283,7 +286,7 @@ function start(TRV) {
   });
   const jumps = kit.chips(choices, 'jump', (value) => {
     if (value === 'previous' || value === 'next') {
-      clock.stepBy(value === 'previous' ? -1 : 1);
+      seek(currentStep() + (value === 'previous' ? -1 : 1));
     } else seek(Number(value));
   });
 
@@ -503,7 +506,8 @@ function start(TRV) {
         return {
           lead: movement, detail: hex(BIT_FRAMES[step]),
           label: L('当前寄存器字', 'Current register word'),
-          caption: step >= 3 ? movement + ' · ' + L('对角脊不动', 'Diagonal fixed') : movement,
+          caption: movement + ' · ' + hex(BIT_FRAMES[step]) + '\n' +
+            L('对角脊', 'Diagonal') + ' ' + hex(step === 1 ? flipMicroX64(DIAGONAL) : DIAGONAL),
           strip: [hex(EVEN_X), hex(DIAGONAL)],
           legend: [['vi', '对角脊', 'Diagonal'], ['cy', ...legendBit], ['mg', '重排位', 'Permuted bit']]
         };
@@ -515,7 +519,8 @@ function start(TRV) {
         return {
           lead: grouping, label: L('当前算例', 'Current example'),
           detail: step >= 2 ? PAIR_SYMBOLS[step - 2] + ' · Δ = ' + (b - a) : L('格内光滑数', 'Smooth values in range') + ' = ' + SMOOTH.length,
-          caption: grouping,
+          caption: step === 3 ? grouping + ' · Δ = ' + (b - a)
+            : step < 2 ? grouping + ' · ' + L('光滑数', 'Smooth') + ' = ' + SMOOTH.length : grouping,
           strip: step >= 2 ? [a, b, 'Δ ' + (b - a)] : SMOOTH.map(({ value }) => value),
           legend: step >= 2 ? [['cy', '2 的幂', 'Power of 2'], ['mg', '3 的幂', 'Power of 3']]
             : [['cy', '光滑数', 'Smooth'], ['mg', '互素空洞', 'Coprime holes']]
@@ -541,8 +546,8 @@ function start(TRV) {
         const lead = valid ? step + ' ↦ ' + sum : step + ' · ' + L('含相邻的 1', 'Adjacent ones');
         return {
           lead, label: L('六位字', 'Six-bit word'),
-          detail: step === PAULI ? binary + '₂ · ' + PAULI + ' = ' + PAULI_WEIGHTS.join(' + ') : binary + '₂',
-          caption: lead + (step === PAULI ? ' · ' + PAULI + ' = ' + PAULI_WEIGHTS.join(' + ') : ''),
+          detail: step === PAULI ? binary + '₂ · ' + PAULI_WEIGHTS.join(' + ') + ' = ' + sum : binary + '₂',
+          caption: lead + (step === PAULI ? ' · ' + PAULI_WEIGHTS.join(' + ') + ' = ' + sum : ''),
           strip: Array.from(binary).reverse().map((b, i) => b + ' × ' + POWERS[i]),
           legend: [['cy', '21 个合法字', '21 valid words'], ['dm', '含相邻的 1', 'Adjacent ones']]
         };
@@ -554,7 +559,9 @@ function start(TRV) {
         return {
           lead: length, label: name,
           detail: '[' + code.exponents.join(', ') + ']',
-          caption: name + ' · ' + length + ' · [' + code.exponents.join(', ') + ']',
+          caption: name + ' · ' + length +
+            (step === 0 ? ' (' + (code.length - code.terminators) + '+' + code.terminators + ')' : '') +
+            ' · [' + code.exponents.join(', ') + ']',
           strip: code.fields.map((field, i) => PRIMES[i] + ' · ' + field),
           legend: [['cy', '指数负载', 'Exponent payload'], ['vi', '相邻字段', 'Alternate field'], ['mg', '追加位', 'Terminator'], ['dm', '空位', 'Free']]
         };
@@ -617,7 +624,14 @@ function start(TRV) {
   });
 
   $('rew').addEventListener('click', () => seek(0));
-  kit.keys({ l: () => lenses.set(lens === 'num' ? 'model' : 'num') });
+  kit.keys({
+    ' ': () => clock.toggle(),
+    ArrowRight: () => seek(currentStep() + 1),
+    ArrowLeft: () => seek(currentStep() - 1),
+    Home: () => seek(0),
+    End: () => seek(clock.max),
+    l: () => lenses.set(lens === 'num' ? 'model' : 'num')
+  });
   TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('drawerClose') });
   if (TRV.still) stage.classList.add('still');
 

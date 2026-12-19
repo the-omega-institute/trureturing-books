@@ -3,6 +3,7 @@
 .hud-tl .big, .preset .code, .tile-label, .tour .what b { text-transform: none; }
 .hud-tl .big { letter-spacing: 0.04em; }
 .hud-tl .sub, .hud-bl { line-height: 1.35; }
+.hud-tl .sub { white-space: pre-line; overflow-wrap: anywhere; }
 .hud-bl > span { white-space: nowrap; }
 
 .presets.cards { grid-template-columns: minmax(0, 1fr); }

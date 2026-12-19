@@ -17,7 +17,7 @@ const CARDS = [
   { id: 'carry-free-bitboard', step: 3, max: 4, lead: '42 → 21', detail: '0x8040201008240201' },
   { id: 'smooth-gaps', step: 0, max: 3, lead: '[5, 7, 11, 13]', detail: / = 9$/u },
   { id: 'conway-fractran', step: 25, max: 25, lead: '15625', detail: /× 1\/3 · (Halt|停机)$/u },
-  { id: 'klein64-zeckendorf', step: 42, max: 63, lead: '42 ↦ 20', detail: '101010₂ · 42 = 34 + 8' },
+  { id: 'klein64-zeckendorf', step: 42, max: 63, lead: '42 ↦ 20', detail: '101010₂ · 2 + 5 + 13 = 20' },
   { id: 'prime-zeck64', step: 2, max: 2, lead: /35 (bits|位)$/u, detail: '[87, 53, 32, 1, 0, 1]' },
 ];
 
@@ -83,7 +83,7 @@ async function mathematics() {
   equal('Klein64 values biject onto 0..20', klein64.valid.map(({ value }) => value).sort((a, b) => a - b),
     Array.from({ length: 21 }, (_, i) => i));
   equal('Klein64 ceiling 42 maps to 20', [klein64.ceilingWord, klein64.valid.at(-1), klein64.ceilingTerms],
-    [42, { word: 42, value: 20 }, [34, 8]]);
+    [42, { word: 42, value: 20 }, [2, 5, 13]]);
 
   for (const [index, key] of ['pivot', 'cosmic', 'transition'].entries()) {
     const code = primeZeck64[key];
@@ -244,6 +244,47 @@ async function embed(lang, card) {
   check(label + ' embed mode', await page.locator('html').getAttribute('data-embed') !== null);
   check(label + ' shows experiment caption', await page.locator('.tour-note').isVisible());
   await cardReadout(label, card);
+  const caption = page.locator('#stageDetail');
+  const frames = {
+    'carry-free-bitboard': [[0, '0x8040241008040201', '0x8040201008040201'],
+      [1, '0x4080182004080102', '0x4080102004080102'], [3, '42 → 21', '0x8040201008240201']],
+    'smooth-gaps': [[0, '[5, 7, 11, 13]', '= 9'], [2, '9 − 8 = 1'], [3, '531441 / 524288', 'Δ = 7153']],
+    'conway-fractran': [[0, '108', '0/25'], [25, '15625', '25/25']],
+    'klein64-zeckendorf': [[42, '42 ↦ 20', '2 + 5 + 13 = 20']],
+    'prime-zeck64': [[0, '2730', '17', '(11+6)'], [1, '30', '[88, 54, 33]'], [2, '35', '[87, 53, 32, 1, 0, 1]']],
+  };
+  for (const [step, ...values] of frames[card.id]) {
+    await page.locator('#now').fill(String(step));
+    await settle(page);
+    const text = await caption.innerText();
+    check(label + ' visible exact caption at step ' + step,
+      await caption.isVisible() && values.every(value => text.includes(value)), text);
+  }
+  if (card.id === 'carry-free-bitboard') {
+    const slider = page.locator('#now');
+    await slider.press('Home');
+    await page.evaluate(() => {
+      const samples = [];
+      const observer = new MutationObserver(() => {
+        const current = window.__VIZ_API__.state;
+        if (current.playing) samples.push([current.step, Number(document.querySelector('#now').value)]);
+      });
+      observer.observe(document.querySelector('#tau'), { childList: true, subtree: true });
+      window.__stopSliderWatch = () => { observer.disconnect(); return samples; };
+    });
+    await page.locator('#play').click();
+    check(label + ' playback advances', await until(page, () => window.__VIZ_API__.state.step >= 1));
+    await page.locator('#stage').focus();
+    await page.keyboard.press('Space');
+    const samples = await page.evaluate(() => window.__stopSliderWatch());
+    check(label + ' slider and scene stay synchronized during playback',
+      samples.length > 0 && samples.every(([step, sliderStep]) => step === sliderStep), JSON.stringify(samples));
+    const pausedStep = (await state()).step;
+    equal(label + ' paused slider matches the scene', Number(await slider.inputValue()), pausedStep);
+    await slider.press('ArrowRight');
+    await settle(page);
+    equal(label + ' next arrow moves one visible step', (await state()).step, Math.min(pausedStep + 1, card.max));
+  }
   equal(label + ' fits the book frame', [await overflowX(page),
     await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)], [0, 0]);
   if (lang === 'en') equal(label + ' no visible Chinese', await cjkLeftovers(page), []);
