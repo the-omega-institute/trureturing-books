@@ -193,7 +193,7 @@ Every bitboard mask, multiscale stereoscopic bijection, and finite-field count i
 
 | Stereoscopic Audit Axis | Explicit Object & Criterion | Float-Free Exact Result |
 | :--- | :--- | :--- |
-| **`ChairTile64` Head / Body Split** | $M_{\mathrm{bin8}}$ (`[2,4)³`) vs. $M_{\mathrm{body56}}$ (`[0,4)³ \ [2,4)³`) | `0xCC00CC0000000000` (`8 bits`) & `0x33FF33FFFFFFFFFF` (`56 bits`), `& == 0`, `| == 0xFFFFFFFFFFFFFFFF` |
+| **`ChairTile64` Head / Body Split** | $M_{\mathrm{bin8}}$ (`[2,4)³`) vs. $M_{\mathrm{body56}}$ (`[0,4)³ \ [2,4)³`) | `0xCC00CC0000000000` (`8 bits`) & `0x33FF33FFFFFFFFFF` (`56 bits`), `AND = 0`, `OR = 0xFFFFFFFFFFFFFFFF` |
 | **Luban Keystone & `bit 21 / 42`** | $M_{\mathrm{center7}}$ (`[1,3)³ \ {(2,2,2)}`) & `7` outer arms $M_{\mathrm{arm}}(0..6)$ | `0x0000026006600000` (`7 bits`: `{21,22,25,26,37,38,41}`), socket `bit 42` receives $M_{\mathrm{bin8}}$; `1 + 7` sub-chairs pairwise disjoint, OR `= M_body56` |
 | **`ChairAddr64` 20-Level Deep Witness** | $\mathbf{p}_{\mathrm{deep}} = (524{,}289,\; 262{,}145,\; 131{,}073) \in [0,2^{20})^3 \setminus [2^{19},2^{20})^3$ | Single-pass outer encoder yields unique `< 2^{60}` word; `decodeChair64` recovers **`(524289, 262145, 131073)`**; 20-stage telescoping covers all $2^{60}$ voxels |
 | **`12-bit` (`4096`) Four-Shell Bijection** | `decodeChair12WithShell` $\leftrightarrow$ `encodeChair12` over `0..4095` & `[0,16)³` | **`4096 / 4096`** 100% bijective round-trip; shells `[3584, 448, 56, 8]`, non-binary chair bulk **`4088 = 73 × 56 = 584 × 7`** ($73 = \lvert\mathrm{PG}(2,\mathbb{F}_8)\rvert$) |
