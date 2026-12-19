@@ -306,7 +306,22 @@ $$
 \lambda LA\varepsilon\int|h|\,dP+|\lambda-\rho|\left|\int kf\,dQ\right|.
 $$
 
-Apply the extension criterion with the target masses $\rho\int k_+\,dQ$ and $\rho\int k_-\,dQ$ and the target complement mass. The weighted contribution of that complement and the coefficient of $L^{1-s}$ in the recovery expansion remain open.
+To optimize the outside term, suppose the unnormalized complement measure on sector times, $\mu$, is carried by $[t_1,\infty)$ for a threshold window $0<t_0<t_1$. For the inverse-ordinate window $x\le A$, the sector-time map is increasing in $x$, so the complement satisfies this support condition with $t_1=w_G(A)$. Write $d_{\mathrm{out}}=-\rho\int k\,dQ$ for the signed mass required to restore zero mean. The remaining part budgets are $M_+=m-\rho\int k_+\,dQ$ and $M_-=m-\rho\int k_-\,dQ$. Put $C=\Delta\mu(\mathbb R)$. Feasibility is equivalent to $|d_{\mathrm{out}}|\le C$, $d_{\mathrm{out}}\le M_+$ and $-d_{\mathrm{out}}\le M_-$. Assume these inequalities in the construction below.
+
+For $C>0$, write $q_\mu$ for the quantile function of the law of $1/w$ under $\mu/\mu(\mathbb R)$. The attainable values of $r=\int h(w)/w\,d\mu(w)$ form the closed interval $[-U(-d_{\mathrm{out}},M_-,M_+),U(d_{\mathrm{out}},M_+,M_-)]$, where
+
+$$
+\begin{aligned}
+p&=\min\{M_+,M_-+d_{\mathrm{out}},(C+d_{\mathrm{out}})/2\},\qquad n=p-d_{\mathrm{out}},\\
+U(d_{\mathrm{out}},M_+,M_-)&=C\left(\int_{1-p/C}^{1}q_\mu(v)\,dv-\int_0^{n/C}q_\mu(v)\,dv\right).
+\end{aligned}
+$$
+
+At zero capacity, feasibility forces $d_{\mathrm{out}}=0$, and the interval is $\{0\}$. The cutoff comparison for a bounded density allocates positive mass to the highest reciprocal ranks and negative mass to the lowest. At an atom the resulting density averages contributions on its rank interval, so the construction works for atomic complements and the actual positive and negative masses can decrease. Changing sign gives the lower endpoint, and convex mixtures give all intermediate moments. [Attainable reciprocal moments](lean:D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.reciprocal_moment_iff)
+
+For $t\in[t_0,t_1]$ the complement contributes exactly $d_{\mathrm{out}}-tr$ to survival. Its largest magnitude on the window is $\max(|d_{\mathrm{out}}-t_0r|,|d_{\mathrm{out}}-t_1r|)$. Clip $2d_{\mathrm{out}}/(t_0+t_1)$ to the attainable interval to obtain $r_*$. The minimum uniform contribution is $\max(|d_{\mathrm{out}}-t_0r_*|,|d_{\mathrm{out}}-t_1r_*|)$, and one correction realizes it for the entire window. Writing this minimum as $E_*$, a feasible profile with moment $r$ reaches magnitude at least $E_*+t_0|r-r_*|$ at some threshold in the window. Thus every optimal profile has moment $r_*$. This minimizes the magnitude of the complement's contribution itself. The combined in-window and complement discrepancy also depends on the transported profile's in-window contribution. [Optimal window correction](lean:D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.exists_minimax_correction)
+
+At a threshold $t>t_1$, the complement contributes the truncated mass $\int_{w>t}h\,d\mu$ minus $t$ times the truncated reciprocal moment $\int_{w>t}h(w)/w\,d\mu(w)$. For example, on unit atoms at $t_1,2t_1,3t_1$, the zero profile and $(1/4,-1,3/4)$ both have $d_{\mathrm{out}}=r=0$ and fit the cap and both budgets equal to one. Their survival contributions at $2t_1$ are $0$ and $1/4$. The coefficient of $L^{1-s}$ in the recovery expansion still requires global control of these truncated moments for the same correction.
 
 ### Coordinate curvature from one timestamp per run
 

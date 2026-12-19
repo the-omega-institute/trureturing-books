@@ -306,7 +306,22 @@ $$
 \lambda LA\varepsilon\int|h|\,dP+|\lambda-\rho|\left|\int kf\,dQ\right|.
 $$
 
-使用扩展判据时，须代入目标正部质量 $\rho\int k_+\,dQ$、负部质量 $\rho\int k_-\,dQ$ 和目标补集质量。该补集的带权贡献与恢复式中 $L^{1-s}$ 项的系数仍待求出。
+为优化窗外项，设扇区时间上的未归一化补集测度 $\mu$ 集中在 $[t_1,\infty)$，阈值窗为 $0<t_0<t_1$。对于倒数纵坐标窗 $x\le A$，扇区时间随 $x$ 递增，故取 $t_1=w_G(A)$ 时补集满足该支撑条件。恢复零均值所需的带符号质量为 $d_{\mathrm{out}}=-\rho\int k\,dQ$，余下的两项预算为 $M_+=m-\rho\int k_+\,dQ$ 和 $M_-=m-\rho\int k_-\,dQ$。置 $C=\Delta\mu(\mathbb R)$。可行性等价于 $|d_{\mathrm{out}}|\le C$、$d_{\mathrm{out}}\le M_+$ 和 $-d_{\mathrm{out}}\le M_-$。下文假设这三个可行性不等式均成立。
+
+当 $C>0$ 时，令 $q_\mu$ 为 $1/w$ 在归一化测度 $\mu/\mu(\mathbb R)$ 下所得分布的分位数函数。倒数矩 $r=\int h(w)/w\,d\mu(w)$ 的可达值构成闭区间 $[-U(-d_{\mathrm{out}},M_-,M_+),U(d_{\mathrm{out}},M_+,M_-)]$，其中
+
+$$
+\begin{aligned}
+p&=\min\{M_+,M_-+d_{\mathrm{out}},(C+d_{\mathrm{out}})/2\},\qquad n=p-d_{\mathrm{out}},\\
+U(d_{\mathrm{out}},M_+,M_-)&=C\left(\int_{1-p/C}^{1}q_\mu(v)\,dv-\int_0^{n/C}q_\mu(v)\,dv\right).
+\end{aligned}
+$$
+
+容量为零时，可行性迫使 $d_{\mathrm{out}}=0$，区间为 $\{0\}$。有界密度的截点比较把正质量配到最大的倒数秩、负质量配到最小的倒数秩。原子上的密度取相应秩区间内贡献的平均，因此有原子的补集也可实现端点，实际正、负部质量可以因抵消而减少。换号得到下端点，凸组合实现其间的所有倒数矩。[可达倒数矩](lean:D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.reciprocal_moment_iff)
+
+当 $t\in[t_0,t_1]$ 时，补集对存活函数的贡献恰为 $d_{\mathrm{out}}-tr$。其窗内最大绝对值为 $\max(|d_{\mathrm{out}}-t_0r|,|d_{\mathrm{out}}-t_1r|)$。把 $2d_{\mathrm{out}}/(t_0+t_1)$ 截到可达区间得到 $r_*$。最小一致贡献为 $\max(|d_{\mathrm{out}}-t_0r_*|,|d_{\mathrm{out}}-t_1r_*|)$，同一个补偿剖面在整个阈值窗实现这个界。记此最小值为 $E_*$。倒数矩为 $r$ 的可行剖面在窗内某个阈值处的绝对贡献至少为 $E_*+t_0|r-r_*|$，因此每个最优剖面的倒数矩均为 $r_*$。这个优化针对补集项自身的幅度。窗内项与补集项相加后的误差还取决于迁移剖面的窗内贡献。[窗口最优补偿](lean:D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.exists_minimax_correction)
+
+当阈值 $t>t_1$ 时，补集的贡献变为截断质量 $\int_{w>t}h\,d\mu$ 减去 $t$ 倍的截断倒数矩 $\int_{w>t} h(w)/w\,d\mu(w)$。例如，在 $t_1,2t_1,3t_1$ 的单位原子上，零剖面与 $(1/4,-1,3/4)$ 均有 $d_{\mathrm{out}}=r=0$，两者均满足上限为一、两项预算各为一的限制。在 $2t_1$ 处，它们对存活函数的贡献分别为 $0$ 和 $1/4$。恢复展开式的 $L^{1-s}$ 项系数仍须对同一补偿剖面的这两个截断矩给出全局控制。
 
 ### 每次用一个时间戳估计坐标曲率
 
