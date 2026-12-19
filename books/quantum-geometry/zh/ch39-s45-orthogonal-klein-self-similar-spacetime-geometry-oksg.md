@@ -50,7 +50,7 @@
    跨尺度嵌套本体满足无全局时间参数 $t$ 的穿喉变焦不动点方程 $\mathcal{Z}_{\mathcal{K}}(W_*) = W_*$——在 `60`-bit 十代交替 `21 / 42` 寄存器字 $W_* = \mathtt{0x0A95A95A95A95A95}$ 上，单拍循环左移 `6` 位并按位取反（模拟穿喉翻面变焦）严格保持 $\operatorname{kleinZoomStep}(W_*) = W_*$（$\Delta = 0$，`NUM`，[§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)）。由于不可定向克莱因流形（如第 3 阶 $\mathcal{K}_{16}$）的切丛第一施蒂费尔—惠特尼示性类非零（$w_1(T\mathcal{K}) \neq 0 \in H^1(\mathcal{K}; \mathbb{Z}_2)$，`文献结果`），全局不存在连续自洽的永久二元定向赋值；一切二元划分——**内与外、过去与未来、主体与客体、`0` 与 `1`**——皆只能作为未跨越喉道的局部开集临时定义图卡，在跨喉道或跨尺度重整时须如 $\mathbf{OQRC}$ 中的辅助见证 $\mathsf{Posit}[X]$ 一样执行保守拆桥消隐。
 
 ::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" preset="sphereless-cayley-waist-and-3d-duality" height="500"}
-无球无时裸 $(\mathbb{B}, \mathcal{T}_3)$ 第一性几何与凯莱穿腰折叠（`OMEGA//OKSG-COSMOS` · `sphereless-cayley-waist-and-3d-duality`）：验证 $\binom{d}{2} = d \iff d = 3$ 轴—面自对偶与纯布尔叉积循环闭合，对照球外远点 $\mathbf{u}_{\mathrm{out}} = (2,3,6)$（$R^2 = 49$）与亚视界微胞 $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 在赤道腰面反射商 $\mathfrak{M}_{\mathcal{K}} = S^3(\mathbb{Q})/\langle\mathcal{J}\rangle$ 上的同一位点、远场 $r=1000$ 弦距阻尼 $<\frac{1}{8}$ 以及十代变焦不动点 $W_* = \mathtt{0x0A95A95A95A95A95}$（`NUM` / `MODEL`）。
+无球无时裸 $(\mathbb{B}, \mathcal{T}_3)$ 第一性几何与凯莱穿腰折叠（`OMEGA//OKSG-COSMOS` · `sphereless-cayley-waist-and-3d-duality`）：在正维数下验证 $\binom{d}{2} = d \iff d = 3$ 轴—面自对偶与纯布尔叉积循环闭合，对照球外远点 $\mathbf{u}_{\mathrm{out}} = (2,3,6)$（$R^2 = 49$）与亚视界微胞 $\mathbf{u}_{\mathrm{in}} = (\frac{2}{49},\frac{3}{49},\frac{6}{49})$ 在赤道腰面反射商 $\mathfrak{M}_{\mathcal{K}} = S^3(\mathbb{Q})/\langle\mathcal{J}\rangle$ 上的同一位点、远场 $r=1000$ 弦距阻尼 $<\frac{1}{8}$ 以及十代变焦不动点 $W_* = \mathtt{0x0A95A95A95A95A95}$（`NUM` / `MODEL`）。
 :::
 
 ---
@@ -143,7 +143,7 @@ $\mathbf{OKSG}$ 的 `MODEL` 选择在第三阶 $\mathcal{B}_3$ 闭合，止于�
 | **跨层重整闭合** | 纯连线右投影 $\pi_{\mathrm{macro}}$；射流截断 $\eta^3 \equiv 0$ | $4096 \div 512 = 8'$；奇异模 $42/64$ | 秩—零度分流 $\dim 12 = \operatorname{rank} 3 + \operatorname{nullity} 9$；`1 : 14 : 49` 扇区 | `Rank 3` 吐出母尺度新核 $\mathcal{B}_1^{\mathrm{macro}}$；`Nullity 9`（$512$ 态）与暗海卷曲生质 $\leftrightarrow$ `SUPEROP_12x5` 五环滑窗折叠 |
 
 ::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" preset="sectors-1-14-49-primes-logics-oqrc-duality" height="500"}
-`64 : [448 + 448] : 3136`（`1 : 14 : 49`）显隐对流、`{5, 7, 11, 13}` 素数余数轴（`0xAAA = 2730`）、四重内生逻辑与 `OKSG ↔ OQRC` 全景对偶（`OMEGA//OKSG-COSMOS` · `sectors-1-14-49-primes-logics-oqrc-duality`）：检视双向零净通量穿喉对流 $448 - 448 = 0$、克莱因次协调不动点 $\neg_{\mathcal{K}}(42) = 42$ 以及从第 0 层原语到跨层重整的计算—时空逐阶同构（`NUM` / `MODEL`）。
+`64 : [448 + 448] : 3136`（`1 : 14 : 49`）显隐对流、`{5, 7, 11, 13}` 素数余数轴（`0xAAA = 2730`）、四重内生逻辑与 `OKSG ↔ OQRC` 全景对偶（`OMEGA//OKSG-COSMOS` · `sectors-1-14-49-primes-logics-oqrc-duality`）：检视双向转移计数相等 $448 - 448 = 0$（对称权重与均匀平稳分布下净通量为零）、克莱因次协调不动点 $\neg_{\mathcal{K}}(42) = 42$ 以及从第 0 层原语到跨层重整的计算—时空逐阶同构（`NUM` / `MODEL`）。
 :::
 
 ---

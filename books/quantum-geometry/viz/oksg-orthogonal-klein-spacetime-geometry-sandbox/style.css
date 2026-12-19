@@ -3,7 +3,7 @@
 .lab .presets.cards { grid-template-columns: minmax(0, 1fr); }
 .preset { gap: 4px; padding: 10px; }
 .preset .code, #stageTitle, .tour .what b { text-transform: none; }
-.lens-toggle .chip[aria-pressed="true"], #palette[aria-pressed="true"] {
+.lens-toggle .chip[aria-pressed="true"] {
   color: var(--on-accent);
   background: var(--amber);
   border-color: var(--amber);
@@ -79,6 +79,7 @@
 }
 .audit-list div:first-child dd { color: var(--cyan); font-size: 14px; }
 #model p { margin: 0; }
+#dualityNote { margin: 0; white-space: pre-line; }
 .basis { display: grid; gap: 6px; }
 .lean { overflow-wrap: anywhere; }
 .lean[data-axiom-free] { border-left-color: var(--tr-axiom-free); }

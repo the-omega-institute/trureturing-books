@@ -23,7 +23,6 @@
         <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
         <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
       </div>
-      <button class="chip" id="palette" type="button" aria-pressed="false"><span class="zh">亮色</span><span class="en">Light</span></button>
     </div>
   </header>
   <aside class="col deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
@@ -80,6 +79,10 @@
       <h2>MODEL</h2>
       <p id="modelNote"></p>
     </section>
+    <section class="lean model" id="duality" hidden>
+      <h2>MODEL · <span id="dualityTitle"></span></h2>
+      <p id="dualityNote"></p>
+    </section>
   </aside>
   <footer class="rail">
     <div class="transport">
@@ -98,6 +101,7 @@
     <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
     <h2 id="drawerTitle"><span class="zh">§39.15 · 依据与开放问题</span><span class="en">§39.15 · Evidence and open questions</span></h2>
     <p><span class="zh">这个实验室不是证明。下列声明支持正文中各自对应的结论。</span><span class="en">This lab is not a proof. Each declaration supports its corresponding result in the chapter.</span></p>
+    <p><span class="zh">以下八项无公理标记依据所钉提交的冻结状态片官方声明级测量 </span><span class="en">The eight axiom-free badges use the official declaration-level measurement in the pinned frozen state </span><code>declarations[].axioms = []</code><span class="zh">，受检范围为各自所链接的声明。</span><span class="en"> for each linked declaration.</span> <code id="axiomCommit"></code></p>
     <p class="source-links">
       <a class="zh" href="../../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html">§39.15 正文</a>
       <a class="en" href="../../en/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html">Read §39.15</a>

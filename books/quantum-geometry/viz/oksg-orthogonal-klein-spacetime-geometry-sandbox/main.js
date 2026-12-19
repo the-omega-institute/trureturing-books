@@ -65,6 +65,29 @@ const present = past.filter((word) => goal.includes(word));
 const now = present[0];
 const antipode = packMorton(unpackMorton(now).map((d) => d ^ 3));
 
+function zip3([[ax, ay, az], [bx, by, bz]]) {
+  return [[ax, bx], [ay, by], [az, bz]];
+}
+
+function unzip3([[ax, bx], [ay, by], [az, bz]]) {
+  return [[ax, ay, az], [bx, by, bz]];
+}
+
+function wiringAudit(leftSize, rightSize) {
+  let groupInverse = 0;
+  let axisInverse = 0;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const left of cube(leftSize)) for (const right of cube(rightSize)) {
+    const grouped = [left, right];
+    if (same(unzip3(zip3(grouped)), grouped)) groupInverse++;
+  }
+  for (const digits of cube(leftSize * rightSize)) {
+    const pairs = digits.map(d => [d % leftSize, Math.floor(d / leftSize)]);
+    if (same(zip3(unzip3(pairs)), pairs)) axisInverse++;
+  }
+  return { total: (leftSize * rightSize) ** 3, groupInverse, axisInverse };
+}
+
 function auditWaist() {
   const outer = rational([2, 3, 6]);
   const outerNorm = norm2(outer);
@@ -85,6 +108,7 @@ function auditWaist() {
   const word = range(generations).reduce((w, i) => (w << 6n) | BigInt(i % 2 ? antipode : now), 0n);
   const stepped = kleinZoomStep(word, generations);
   return {
+    wiring: [wiringAudit(2, 2), wiringAudit(8, 2)],
     dimensions, quarterArc, excess, octant, crossBasis, outer, inner, outerNorm, innerNorm: norm2(inner),
     outerImage, innerImage, imageNorms: [norm2(outerImage), norm2(innerImage)],
     identified: innerImage.every((v, i) => textQ(v) === textQ(i ? outerImage[i] : neg(outerImage[i]))),
@@ -419,7 +443,8 @@ function drawShell(scene, color, t, sample, box) {
 
 // v is the base-circle angle. Its half-angle flips the cross-section after one full turn.
 function kleinPoint(u, v) {
-  const radial = 0.72 + 0.33 * (Math.cos(v / 2) * Math.sin(u) - Math.sin(v / 2) * Math.sin(2 * u));
+  // The even cosine separates the two fixed spine circles and preserves the reflected seam.
+  const radial = 0.72 + 0.16 * Math.cos(u) + 0.33 * (Math.cos(v / 2) * Math.sin(u) - Math.sin(v / 2) * Math.sin(2 * u));
   const z = 0.45 * (Math.sin(v / 2) * Math.sin(u) + Math.cos(v / 2) * Math.sin(2 * u));
   return [radial * Math.cos(v), radial * Math.sin(v), z];
 }
@@ -446,7 +471,9 @@ function drawThroat(scene, color, t, lens) {
   }
   const marker = shape(tau / 4, angle);
   scene.bead(marker, { color: color('amber'), r: 5.5 });
-  scene.tube('spine-route', range(45).map((i) => shape(0, tau * i / 44)), { color: color('cyan'), r: 0.019 });
+  for (const u of [0, Math.PI]) {
+    scene.tube('spine-route-' + u, range(45).map((i) => shape(u, tau * i / 44)), { color: color('cyan'), r: 0.019 });
+  }
   return marker;
 }
 
@@ -511,7 +538,9 @@ const zoomHex = (word) => '0x' + word.toString(16).toUpperCase().padStart(16, '0
 function readouts(id, audit, sample, L) {
   const { waist, shell, throat, rank, sectors } = audit;
   if (id === waistId) return [
-    [L('轴与坐标平面', 'Axes and coordinate planes'), 'C(d,2) = d ⇔ d = ' + waist.dimensions.find(({ d, pairs }) => d === pairs).d],
+    [L('轴与坐标平面', 'Axes and coordinate planes'), 'd > 0: C(d,2) = d ⇔ d = ' + waist.dimensions.find(({ d, pairs }) => d === pairs).d],
+    [L('纯连线往返', 'Wiring round trips'), waist.wiring.map(({ total, groupInverse, axisInverse }) =>
+      'unzip₃ ∘ zip₃: ' + groupInverse + '/' + total + '\nzip₃ ∘ unzip₃: ' + axisInverse + '/' + total).join('\n')],
     [L('八分体边界与体角', 'Octant edge and solid angle'), 'E₁/₈ · ' + textQ(waist.octant) + ' · S²\n' + textQ(waist.quarterArc) + ' π = (' + textQ(add(waist.excess, unit)) + ' − 1) π = ' + textQ(waist.excess) + ' π\n' +
       axes.map((i) => 'e' + 'xyz'[i] + ' ×ᴮ e' + 'xyz'[(i + 1) % 3] + ' = e' + 'xyz'[waist.crossBasis[i].indexOf(1)]).join('\n')],
     [L('外图与内图', 'Outer and inner charts'), 'uₒ = ' + tupleQ(waist.outer) + ', ‖uₒ‖² = ' + textQ(waist.outerNorm) +
@@ -577,7 +606,6 @@ function readouts(id, audit, sample, L) {
       '\n' + L('次协调', 'Paraconsistent') + ' · ¬ₖ(' + shell.now + ') = ' + sectors.negNow +
       '\n' + L('不动点 ', 'Fixed points ') + sectors.fixedNegations.length + ' · ' + L('经典 ', 'classical ') + sectors.classicalFixed.length +
       '\n' + L('非结合 · (AA)B ≠ A(AB)', 'Non-associative · (AA)B ≠ A(AB)')],
-    ['OKSG ↔ OQRC · ' + L(...duality[sample].title), 'OKSG · ' + L(...duality[sample].geometry) + '\nOQRC · ' + L(...duality[sample].computation)]
   ];
 }
 
@@ -666,7 +694,7 @@ function mount() {
     $('stageTitle').textContent = L(...data.title);
     const key = state.preset === shellId ? state.sightline : state.tier;
     const legend = state.preset === sectorsId ?
-      L(...duality[key].geometry) + ' ↔ ' + L(...duality[key].computation) : L(...legends[state.preset]);
+      'MODEL · ' + L(...duality[key].geometry) + ' ↔ ' + L(...duality[key].computation) : L(...legends[state.preset]);
     const legendText = document.createElement('span');
     legendText.textContent = legend;
     $('legend').replaceChildren(legendText);
@@ -681,6 +709,9 @@ function mount() {
     }));
     $('model').hidden = state.lens !== 'model';
     $('modelNote').textContent = L(...data.model);
+    $('duality').hidden = state.preset !== sectorsId;
+    $('dualityTitle').textContent = 'OKSG ↔ OQRC · ' + L(...duality[state.tier].title);
+    $('dualityNote').textContent = 'OKSG · ' + L(...duality[state.tier].geometry) + '\nOQRC · ' + L(...duality[state.tier].computation);
     $('phases').replaceChildren(...data.phases.map((names) => {
       const label = document.createElement('span');
       label.textContent = L(...names);
@@ -736,13 +767,6 @@ function mount() {
     if (state.preset === shellId) setSightline(Number(inspect.value));
     else setTier(Number(inspect.value));
   });
-  function setPalette(palette) {
-    if (palette !== 'screen' && palette !== 'paper') return;
-    document.documentElement.dataset.trPalette = palette;
-    $('palette').setAttribute('aria-pressed', String(palette === 'paper'));
-    scene.refresh();
-  }
-  $('palette').addEventListener('click', () => setPalette(document.documentElement.dataset.trPalette === 'paper' ? 'screen' : 'paper'));
   $('rew').addEventListener('click', () => setTime(0));
 
   function updateHandle() {
@@ -777,6 +801,8 @@ function mount() {
   });
   scrub.addEventListener('lostpointercapture', () => { drag = null; });
   const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+  const pinnedLink = $('drawer').querySelector('[data-axiom-free] a[data-lean-gid]');
+  $('axiomCommit').textContent = pinnedLink.href.match(/\/blob\/([0-9a-f]{40})\//)?.[1] || '';
   $('infoBtn').addEventListener('click', () => clock.pause());
   kit.keys({ e: () => { clock.pause(); drawer.open(); } });
   $('drawer').addEventListener('keydown', (event) => {
@@ -800,7 +826,6 @@ function mount() {
   TRV.onLang(() => { updateInspect(); updateHandle(); content(); });
   if (TRV.still) stage.classList.add('still');
   setPreset(cards.initial(waistId));
-  if (new URLSearchParams(location.search).get('palette') === 'paper') setPalette('paper');
   TRV.hudFit();
 
   window.__VIZ_API__ = Object.freeze({
@@ -809,7 +834,7 @@ function mount() {
     getLeanGids: () => Array.from($('drawer').querySelectorAll('[data-lean-gid]'), (link) => ({
       gid: link.dataset.leanGid, axiomFree: Boolean(link.closest('[data-axiom-free]'))
     })),
-    setPreset, setTime, setSightline, setTier, setLens, setPalette, setLang: TRV.setLang,
+    setPreset, setTime, setSightline, setTier, setLens, setLang: TRV.setLang,
     renderNow() { scene.refresh(); paint.now(); }
   });
   window.TRV_THUMB = () => { setPreset(cards.initial(waistId)); paint.now(); };

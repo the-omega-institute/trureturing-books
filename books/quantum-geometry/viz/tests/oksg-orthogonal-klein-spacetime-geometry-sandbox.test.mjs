@@ -45,6 +45,8 @@ async function mathematics() {
   const { waist, shell, throat, rank, sectors } = await page.evaluate(() =>
     JSON.parse(JSON.stringify(window.__VIZ_API__.mathAudit(), (_, v) => typeof v === 'bigint' ? String(v) : v)));
   const rational = (n, d = 1) => [String(n), String(d)];
+  equal('both carry-free wiring round trips exhaust tier 2 and tier 3',
+    waist.wiring, [64, 4096].map(total => ({ total, groupInverse: total, axisInverse: total })));
   equal('positive-dimensional self-duality holds only at d=3',
     waist.dimensions.filter(({ d, pairs }) => d === pairs), [{ d: 3, pairs: 3 }]);
   equal('octant spherical excess, area fraction and cyclic Boolean cross products',
@@ -68,6 +70,15 @@ async function mathematics() {
     [shell.diagonalWords, shell.coreFraction, shell.chairFraction, shell.present, shell.now, shell.antipode],
     [[0, 3, 12, 15, 48, 51, 60, 63], rational(1, 8), rational(7, 8), [42], 42, 21]);
   equal('eight chairs each contain seven distinct cells', shell.chairGroups.map(c => c.length), Array(8).fill(7));
+  const corner = Array.from({ length: 8 }, (_, i) => [2 + (i & 1), 2 + ((i >> 1) & 1), 2 + (i >> 2)]);
+  equal('removed core is exactly the upper binary corner', shell.coreCells, corner);
+  for (const [i, chair] of shell.chairGroups.entries()) {
+    const minimum = [0, 1, 2].map(axis => Math.min(...chair.map(cell => cell[axis])));
+    const normalized = chair.map(cell => cell.map((coordinate, axis) => coordinate - minimum[axis]));
+    check('chair ' + i + ' is a 2×2×2 cube with one missing corner',
+      new Set(normalized.map(cell => cell.join(','))).size === 7 &&
+      normalized.every(cell => cell.every(coordinate => coordinate === 0 || coordinate === 1)));
+  }
   const cells = [...shell.coreCells, ...shell.chairGroups.flat()];
   equal('chairs and removed corner partition the 4-cube lattice',
     cells.map(([x, y, z]) => x + 4 * y + 16 * z).sort((a, b) => a - b), Array.from({ length: 64 }, (_, i) => i));
@@ -101,7 +112,9 @@ async function mathematics() {
 async function exactReadouts(label, index, lang) {
   const rows = await readouts();
   const expected = [
-    ['C(d,2) = d ⇔ d = 3', 'E₁/₈ · 1/8 · S²\n1/2 π = (3/2 − 1) π = 1/2 π\nex ×ᴮ ey = ez\ney ×ᴮ ez = ex\nez ×ᴮ ex = ey',
+    ['d > 0: C(d,2) = d ⇔ d = 3',
+      'unzip₃ ∘ zip₃: 64/64\nzip₃ ∘ unzip₃: 64/64\nunzip₃ ∘ zip₃: 4096/4096\nzip₃ ∘ unzip₃: 4096/4096',
+      'E₁/₈ · 1/8 · S²\n1/2 π = (3/2 − 1) π = 1/2 π\nex ×ᴮ ey = ez\ney ×ᴮ ez = ex\nez ×ᴮ ex = ey',
       'uₒ = (2, 3, 6), ‖uₒ‖² = 49\nuᵢ = (2/49, 3/49, 6/49), ‖uᵢ‖² = 1/49',
       'Mₖ = S³(ℚ)/⟨J⟩ · J(w,x) = (−w,x)\nΦ(uₒ) = (-24/25, 2/25, 3/25, 6/25)\nΦ(uᵢ) = (24/25, 2/25, 3/25, 6/25)\n‖Φ(uₒ)‖² = 1 = ‖Φ(uᵢ)‖²\nJ(Φ(uₒ)) = Φ(uᵢ)',
       '(1000, 0, 0) ↔ (1000, 500, 0)\nd_F² = 250000/1250002250001 < 1/8',
@@ -121,17 +134,18 @@ async function exactReadouts(label, index, lang) {
       lang === 'zh' ? '布尔：16 个二元联结词\n正交模：分配律两侧维数 1 ≠ 0\n次协调 · ¬ₖ(42) = 42\n不动点 8 · 经典 0\n非结合 · (AA)B ≠ A(AB)' :
         'Boolean · 16 binary connectives\nOrthomodular · distributivity dimensions 1 ≠ 0\nParaconsistent · ¬ₖ(42) = 42\nFixed points 8 · classical 0\nNon-associative · (AA)B ≠ A(AB)'],
   ][index];
-  equal(label + ' exact displayed arithmetic', rows.slice(0, expected.length), expected);
+  equal(label + ' exact displayed arithmetic', rows, expected);
   if (index === 1) for (const [i, n] of SIGHTLINES.entries()) {
     await page.locator('#inspect').selectOption(String(i));
     equal(label + ' unit sightline ' + n, (await readouts())[0], 'n = ' + n + '\n(L_lines, P_point) = (2, 1)\n2 + 1 = 3');
   }
   if (index === 4) for (const [i, [title, geometry, computation]] of DUALITY.entries()) {
     await page.locator('#inspect').selectOption(String(i));
-    const row = (await readouts())[4];
+    const row = await page.locator('#dualityNote').textContent();
     if (lang === 'en') equal(label + ' duality ' + title, row, 'OKSG · ' + geometry + '\nOQRC · ' + computation);
     else check(label + ' Chinese duality tier ' + i, /^OKSG · .+\nOQRC · .+$/u.test(row) && /[㐀-鿿]/u.test(row), row);
-    check(label + ' duality stage legend ' + i, (await page.locator('#legend').textContent()).includes(' ↔ '));
+    check(label + ' duality stage legend ' + i, /^MODEL · .+ ↔ .+$/u.test(await page.locator('#legend').textContent()));
+    equal(label + ' duality stays outside the NUM ledger', await readouts(), expected);
   }
 }
 
@@ -166,6 +180,10 @@ async function evidence(label) {
     [await drawer.isVisible(), new Set(links.map(([gid]) => gid)).size, links.length,
       links.every(([, href]) => /\/blob\/[0-9a-f]{40}\//.test(href)), await drawer.locator('[data-axiom-free]').count()],
     [true, 22, 22, true, 8]);
+  const commit = links[0][1].match(/\/blob\/([0-9a-f]{40})\//)?.[1];
+  equal(label + ' eight empty axiom lists identify the pinned commit and official backend',
+    [await page.locator('#axiomCommit').textContent(), await drawer.locator('code').filter({ hasText: 'declarations[].axioms = []' }).count()],
+    [commit, 1]);
   await page.keyboard.press('Escape');
   check(label + ' Escape closes evidence', await drawer.isHidden());
 }
@@ -218,9 +236,23 @@ async function figures(lang) {
     const pixel = await solidPixels(page);
     check(label + ' shaded solid pixels cover at least 12% of the stage',
       pixel && pixel.share >= 0.12 && pixel.spread >= 0.04, JSON.stringify(pixel));
-    // The numerical ledger is reused in the full lab; check its initial values in each figure as well.
-    const rows = await readouts();
-    check(label + ' exact ledger is populated', rows.length >= 5 && rows.every(Boolean));
+    await exactReadouts(label, index, lang);
+    if (index === 2) {
+      const positions = await page.evaluate(() => {
+        const scene = TRV.solids[0];
+        const bead = scene.bead;
+        const vertices = [];
+        scene.bead = (point, style) => {
+          if (style.r === 4.2) vertices.push(point);
+          return bead(point, style);
+        };
+        try { window.__VIZ_API__.renderNow(); }
+        finally { scene.bead = bead; }
+        return vertices;
+      });
+      equal(label + ' 16 Klein vertex markers occupy distinct world positions',
+        [positions.length, new Set(positions.map(p => p.map(x => Math.round(x * 1e6)).join(','))).size], [16, 16]);
+    }
     if (index === 0) {
       await tour(label);
       await keyboard(label, page.locator('#scrubHandle'));
