@@ -966,3 +966,15 @@ Keep the observations and mass of the accepted degree-18 certificate. For raw mi
 \end{gathered}
 \]
 Burnside counting by raw degree gives 8,476, 16,788, 28,996, 45,858, 68,108, 96,512, and 131,796 mixed rows in the retained profiles. The same outward-rounded trace replay encloses all 396,534 rows with common absolute upper bound \(4058123060092519/4503599627370496<902/1000\). It cross-checks 53 intervals by rational evaluation. These certified rows depend only on their own clipped profile and lower-degree data, so repairs on the listed degree-18 profiles preserve their bounds.
+
+### A degree-20 obstruction at fixed lower readings and its joint repair
+
+Consider the station profile \((0,5,5,0,5,5)\). Its 65 mixed rows lie within the station caps, and four independent mixed coordinates are available once the lower data and the zero- and two-slot data are fixed. Use the second-axis splits \((0,0,0,0,5,5)\), \((0,0,4,0,1,5)\), \((0,0,2,0,4,4)\), \((0,0,5,0,0,5)\), and \((0,0,5,0,2,3)\). The signed linear combination with coefficients
+\[
+\frac{1}{13663}(1317,4850,-2000,-2096,-3400)
+\]
+annihilates all four degree-20 directions. The sum of absolute coefficients is one. At the fixed degree-18 data its value is \(590980351607377141718524301/580274355756143723478515712>1\), so the five unit bounds cannot hold with those lower readings. Among the eleven lower mixed source coordinates in the combination, at least one must move by \(10705995851233418240008589/17547282237798557618798592000\) or more if the zero- and two-slot data stay fixed.
+
+Allow the two mixed directions in the degree-18 profile \((0,3,5,0,5,5)\) as well. A joint rational assignment satisfies all 118 mixed constraints on that profile and all 65 on the degree-20 profile. The exact maxima are less than \(477/1000\) and \(929/1000\), respectively. This joint assignment preserves the original reference mass and all zero- and two-slot readings. Its effect on a higher clipped profile can only arise when the changed degree-18 profile belongs to that profile's downward closure under station traces.
+
+The same change was replayed on the previously certified degree-20 profiles \((0,3,5,2,5,5)\) and \((0,5,5,2,3,5)\), keeping their degree-20 source coordinates. Each contributes 7,854 higher or nominal mixed bounds. All 15,708 pass, with exact maxima below \(837/1000\).
