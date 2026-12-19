@@ -385,7 +385,7 @@
     - [J.5.20 The Pure-State Threshold Is Exactly $\tfrac15$ When the Retention Rate Is Close to $1$](appendix-j-s05-s20-klein64-threshold-near-one.md)
     - [J.5.21 Arbitrary Cells Each Beat: The Two-Beat Extremum and the Structure near the Tying Orbit](appendix-j-s05-s21-klein64-two-beat-extremum.md)
     - [J.5.22 The Pure-State Threshold Is Exactly $\tfrac15$ When the Retention Rate Is Small](appendix-j-s05-s22-klein64-threshold-small-retention.md)
-    - [J.5.23 The Pure-State Threshold up to Retention $\tfrac{21}{50}$ When the Second Share Occupies One Cell](appendix-j-s05-s23-klein64-threshold-one-cell.md)
+    - [J.5.23 The Pure-State Threshold up to Retention $\tfrac9{20}$ When the Second Share Occupies One Cell](appendix-j-s05-s23-klein64-threshold-one-cell.md)
     - [J.5.24 The Pure-State Threshold up to Retention $\tfrac38$](appendix-j-s05-s24-klein64-threshold-retention-fifth.md)
     - [J.5.25 The Pure-State Threshold with One Cell in the Second Share for Retention between $\tfrac{23}{40}$ and $\tfrac7{10}$](appendix-j-s05-s25-klein64-threshold-one-cell-high.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
