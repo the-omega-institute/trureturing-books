@@ -336,6 +336,24 @@ For $w\le v$, the kernel difference reaches its maximum $(v-w)/v$ at $t=w$, wher
 
 For example, map the unit atoms at $1$ and $3$ to $2$ and take profile values $1,-1$ on the original atoms. The value at the target atom is zero, the signed mass is still zero, and each part mass decreases from one to zero. The coupling bounds the error across all thresholds by $1/2+1/3=5/6$. To apply this estimate to the $L^{1-s}$ term of the recovery expansion, one still needs a coupling for the weighted reference measure in that problem and control of its relative cost and the remaining error at that scale.
 
+A finite atomic approximation also allows the atomic optimum in this comparison to be evaluated exactly. Take distinct positive sites $w_i$ with masses $m_i>0$ and a finite threshold grid containing zero, every $w_i$, and the residual knots. Assume the common residual $R$ is affine on each closed interval between consecutive knots and equals its value at the final knot from that knot onward. Introduce nonnegative positive and negative masses $p_i,n_i$ and an error level $e\ge0$ satisfying
+
+$$
+\begin{aligned}
+p_i+n_i&\le\Delta m_i, &\sum_i(p_i-n_i)&=d_{\mathrm{out}},\\
+\sum_i p_i&\le M_+, &\sum_i n_i&\le M_-,\\
+\left|R(t_j)+\sum_i (p_i-n_i)K_{t_j}(w_i)\right|&\le e &&(\text{each nonnegative knot }t_j).
+\end{aligned}
+$$
+
+Each feasible vector gives $h(w_i)=(p_i-n_i)/m_i$. Any overlap of positive and negative mass at a site cancels in the difference, reducing the actual use of both budgets. Conversely, multiplying the two parts of a feasible profile by the corresponding atom masses gives feasible variables. The signed error is affine on each grid interval, so its absolute value is bounded by the two endpoint values. The survival contribution vanishes at and beyond the final knot. Thus the finite constraints are equivalent to an error bound over all thresholds. [Exact epigraph over all thresholds](lean:D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph.atomic_sup_epigraph)
+
+Use the Chebyshev epigraph to split each absolute value bound into two linear inequalities. Split the signed-mass equality into two rows as well. The program minimizes $c^\mathsf T x=e$ subject to $x\ge0$ and $Ax\le b$. When it is feasible, a profile attains the optimal error and there is a vector $y\ge0$ with $-A^\mathsf T y\le c$ for which $-b^\mathsf T y$ equals that error. Any vector satisfying the dual inequalities supplies a lower bound. [Attainment and dual certificate](lean:D5/S3/Geometry/ProbabilityTransport/AtomicSurvivalEpigraph.atomic_lp_certificate) · [Boyd and Vandenberghe, §6.1.1](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=307)
+
+By the stability bound above, if $[l,u]$ contains the atomic optimum and $C$ bounds the coupling error, then $[l-C,u+C]$ contains the infimal error for the original reference measure.
+
+For unit masses at $w_1=1,w_2=2$, let $\Delta=1$, $d_{\mathrm{out}}=0$, $M_+=1$, and $M_-=1/2$. Let $R$ interpolate the values $0,0,1,0$ at $0,1,3/2,2$ with a zero tail. The choice $p_1=n_2=1/2$ and zero elsewhere gives absolute knot errors $0,1/4,7/8,0$. Add the upper error row $(p_2-n_2)/4-e\le-1$ at $3/2$ to one quarter of the negative-part budget row $n_1+n_2\le1/2$. This gives $(p_2+n_1)/4-e\le-7/8$. Nonnegativity yields $e\ge7/8$, matching the error of the feasible profile above. The two row weights $1,1/4$ are a dual certificate. The third recovery coefficient still requires control of the atomic approximation and residual errors at the $L^{1-s}$ scale for the actual weighted reference measure.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
