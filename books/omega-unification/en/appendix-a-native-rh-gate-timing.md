@@ -287,6 +287,23 @@ Any mean-zero extension has equal positive and negative masses. These must domin
 
 The bounded-density difference theorem realizes the extended profile as the difference of two normalized densities in $[l,u]$. For a test $K$ integrable over the complement and $b>0$, the outside term for this choice of extension is $(n-p)\int_{S^c}K\,dP/b$. Control of that term at the scale of the third recovery coefficient requires a further estimate on the weighted reference law. [Bounded-density difference](lean:D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference.exists_bounded_density_difference_iff)
 
+### Transporting a restricted profile with nonzero mean
+
+Normalize each window to a probability before coupling. Let $P$ and $Q$ be these probabilities, let $\pi$ be their coupling, and suppose the $P$-almost-everywhere measurable source profile $h$ satisfies $|h|\le\Delta$ $P$-almost everywhere. Transport the measures with densities $h_+$ and $h_-$ through the same coupling and take their target densities $p'$ and $n'$. Each lies in $[0,\Delta]$ $Q$-almost everywhere and retains its source mass. The difference $k=p'-n'$ has absolute value at most $\Delta$ and the same signed mean as $h$. Its positive and negative masses are separately bounded by those of $h$, since $k_+\le p'$ and $k_-\le n'$. [Signed transport with arbitrary mean](https://github.com/the-omega-institute/trureturing/blob/467eabef67e6a04a793ffaa8f34b719db2986a77/D5/S3/Geometry/ProbabilityTransport/PairedSignedTransport.lean#L132)
+
+For every pair of integrable tests $f,g$ on the source and target respectively, the target integral $\int kg\,dQ$ equals $\int h(x)g(y)\,d\pi(x,y)$. Subtracting it from the source integral gives
+$$
+\left|\int hf\,dP-\int kg\,dQ\right|
+\le \int |h(x)|\,|f(x)-g(y)|\,d\pi(x,y).
+$$
+The same $k$ works for every test pair. On the compact window, the common-rank coupling above gives error at most $LA\varepsilon\int |h|\,dP$ when both tests are an $L$-Lipschitz function on $[0,A]$. This applies with atoms at either endpoint and with $\Delta=0$. For the quadratic survival test one may use $L=B^2A$, uniformly over $y\ge0$.
+
+Let $\lambda,\rho>0$ be the original masses of the two windows. The preserved mean $d=\int h\,dP=\int k\,dQ$ yields unnormalized signed integrals $\lambda d$ and $\rho d$. The actual test discrepancy is bounded by
+$$
+\lambda LA\varepsilon\int|h|\,dP+|\lambda-\rho|\left|\int kf\,dQ\right|.
+$$
+Apply the extension criterion with the target masses $\rho\int k_+\,dQ$ and $\rho\int k_-\,dQ$ and the target complement mass. The weighted contribution of that complement and the coefficient of $L^{1-s}$ in the recovery expansion remain open.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
