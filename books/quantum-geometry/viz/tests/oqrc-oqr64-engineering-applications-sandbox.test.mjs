@@ -151,9 +151,34 @@ async function exactChecks() {
   equal('Exact obstacle and clear path masks in the lab', rows[6], '0x00FFFFFFFFFFFFFF\n0x1800000000000000');
   equal('Exact obstacle and clear path words', [audit.cayley.obstacle, audit.cayley.safe.word],
     ['0x00FFFFFFFFFFFFFF', '0x1800000000000000']);
+  const octreeState = async () => [await page.locator('#tau').textContent(), await subtitle(),
+    await page.locator('#probe').textContent(), (await readouts())[4], await page.locator('#stripCount').textContent()];
+  const clear = ['1 / 1', 'NUM · 0x7F & 0x80 = 0x00', 'All 64 fine checks skipped', 'All 64 skipped', '0x00'];
+  equal('The clear path ends as soon as the macro masks are disjoint', await octreeState(), clear);
+  const replay = await playsAfter(page, async () => {
+    const restart = await page.locator('#play').evaluate(button => {
+      button.click();
+      return ['tau', 'stageSub', 'probe'].map(id => document.getElementById(id).textContent);
+    });
+    equal('Play restarts at obstacles before reporting the clear path', restart, ['0 / 1', 'NUM · S₈(O) = 0x7F', '']);
+    await page.locator('#play[aria-pressed="false"]').waitFor({ timeout: 15000 });
+  });
+  check('Clear path plays from obstacle to path', replay);
+  await settle(page);
+  equal('Replay ends at the single broadphase check', await octreeState(), clear);
   await select('experiment', 'collision');
   equal('Octree collision reaches exactly voxel 10', [(await readouts())[4], await subtitle()],
     ['0x0000000000000400 → bit 10', 'NUM · O & P = 0x0000000000000400']);
+  await scrub(0);
+  equal('Before the path enters, only the obstacle mask is tested', await octreeState(),
+    ['0 / 2', 'NUM · S₈(O) = 0x7F', '', 'Pending', '0x00FFFFFFFFFFFFFF']);
+  await scrub(1);
+  equal('A candidate octant still needs the fine check', await octreeState(),
+    ['1 / 2', 'NUM · 0x7F & 0x02 = 0x02', 'Fine check needed', 'Pending', '0x02']);
+  await scrub(2);
+  equal('The second collision step identifies the fine voxel', await octreeState(),
+    ['2 / 2', 'NUM · O & P = 0x0000000000000400', '0x7F & 0x02 = 0x02 → bit 10',
+      '0x0000000000000400 → bit 10', '0x0000000000000400']);
   await select('experiment', 'jet');
   equal('Jet arc coefficients', await subtitle(), 'NUM · z = [1, 0, -1/2]');
   const visibleReadings = () => page.locator('#readouts dd:visible').allTextContents();
@@ -206,6 +231,21 @@ async function exactChecks() {
     if (mode.startsWith('force')) {
       equal('Signed force fields and decoding in ' + mode, [rows[3].split(' | ').join(''), rows[5]],
         ['001100111011' + (mode === 'forceFull' ? '11111111' : ''), '[1, 1, -2, 0, 0, 0, 0]']);
+      const transform = mode === 'forceFull' ?
+        'ZigZag [2, 2, 3, 0, 0, 0, 0] → +1 [3, 3, 4, 1, 1, 1, 1]' : 'ZigZag [2, 2, 3] → +1 [3, 3, 4]';
+      await scrub(0);
+      for (const lang of ['zh', 'en']) {
+        await choose('lang-set', lang);
+        equal(lang + ' ' + mode + ' applies ZigZag before adding one to each stored exponent',
+          [await subtitle(), (await readouts())[2], (await page.locator('#readouts dt').allTextContents())[2]],
+          ['NUM · ' + transform, transform, lang === 'zh' ? '编码轴先经 ZigZag 再加一' : 'Stored axes · ZigZag, then add one']);
+      }
+    } else {
+      const shifted = JSON.parse(rows[1]).map(n => n + 1);
+      await scrub(0);
+      equal(mode + ' adds one directly to unsigned exponents', [await subtitle(), JSON.parse(rows[2])],
+        ['NUM · +1 [' + shifted.join(', ') + ']', shifted]);
+      check(mode + ' has no signed transform', !(await page.locator('#legend').innerText()).includes('ZigZag'));
     }
   }
   await select('experiment', 'routes');
@@ -288,7 +328,7 @@ async function stillChecks() {
     ['A ∩ B = 0x00', 'A ∩ C = 0x04', '[2, 1, 2, 2, 1, 1]', '[2, 1, 0, 3, 1, 1]',
       '[2, 2, 0, 3, 0, 1]', '[2, 2, 2, 2, 0, 1]'],
     ['0x7F & 0x80 = 0x00', '64 fine checks skipped', '0x7F & 0x02 = 0x02', 'bit 10', '(z, z′, z″, κ) = (1, 0, -1, -1)'],
-    ['20 bits', 'Full 20', 'Elided 12', '30 bits']
+    ['20 bits', 'Full 20', 'Elided 12', '30 bits', 'ZigZag(-2) = 3 → 3 + 1 = 4']
   ];
   async function visibleStage(p, label, expected) {
     const visible = await p.locator('#stage .hud-tl, #stage #legend').evaluateAll(els => els

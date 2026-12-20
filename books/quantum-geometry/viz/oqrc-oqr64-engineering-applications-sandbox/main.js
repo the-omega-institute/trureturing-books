@@ -401,7 +401,7 @@ const dispatch = [
 ];
 const lastStep = {
   parity: 4, cnf: 2, network: 4, routes: 7, features: 5, flip: 2, transpose: 2,
-  safe: 2, collision: 2, jet: jetLabels.length - 1, rotation: rotations.length - 1,
+  safe: 1, collision: 2, jet: jetLabels.length - 1, rotation: rotations.length - 1,
   ...Object.fromEntries(Object.entries(waveRuns).map(([id, run]) => [id, run.length - 1])),
   ...Object.fromEntries(Object.keys(primeCases).map((id) => [id, 2]))
 };
@@ -765,9 +765,21 @@ function mount() {
       title = L('素数 5 的指数如何变化？', 'How does the exponent of 5 change?');
       current = step;
     } else if (mode in paths) {
-      values = indices.map(i => has(paths[mode], i) ? (has(obstacle, i) ? -1 : 2) : Number(has(obstacle, i)));
-      title = L('路径与障碍在哪里相交？', 'Where do path and obstacle meet?');
-      count = hex(paths[mode] & obstacle);
+      const path = audit.cayley[mode];
+      if (step === 0) {
+        values = indices.map(i => Number(has(obstacle, i)));
+        title = L('障碍体素', 'Obstacle voxels');
+        count = audit.cayley.obstacle;
+      } else if (step === 1) {
+        const candidate = BigInt(path.candidate);
+        values = range(8).map(i => Number(has(candidate, i)));
+        title = L('候选宏块', 'Candidate octants');
+        count = path.candidate;
+      } else {
+        values = indices.map(i => has(paths[mode], i) ? (has(obstacle, i) ? -1 : 2) : Number(has(obstacle, i)));
+        title = L('路径与障碍在哪里相交？', 'Where do path and obstacle meet?');
+        count = path.fineOverlap;
+      }
     } else if (mode === 'jet') {
       values = jetValues.map(v => { const [n, d = 1] = v[2].split('/').map(Number); return n / d; });
       title = L('二次项系数', 'Quadratic coefficient');
@@ -903,9 +915,10 @@ function mount() {
       const { jet, rotation } = cayley;
       const tuple = [jet.position, jet.slope, jet.secondDerivative, jet.signedCurvature];
       if (mode === 'jet' && step === lastStep.jet) result = '(z, z′, z″, κ) = (' + tuple.join(', ') + ')';
-      if (mode in paths) result = path.skipsNarrowphase ?
+      if (mode in paths && step === lastStep[mode]) result = path.skipsNarrowphase ?
         L('跳过全部 64 个细体素', 'All 64 fine checks skipped') :
         cayley.obstacleSummary + ' & ' + path.pathSummary + ' = ' + path.candidate + ' → ' + L('位 ', 'bit ') + path.hits.join(', ');
+      if (mode === 'collision' && step === 1) result = L('需要细体素检查', 'Fine check needed');
       detail = mode === 'rotation' ? 'x² + y² + z² = ' + rotation[step].normSquared + ' · ' + step + ' / 32' :
         mode === 'jet' ? jetLabels[step] + ' = ' + list(jetValues[step]) :
         step === 0 ? 'S₈(O) = ' + cayley.obstacleSummary :
@@ -916,7 +929,8 @@ function mount() {
           mode === 'collision' && step === 2 ?
             L('放大宏块 1，品红标出碰撞位 10。', 'Octant 1 enlarged. Magenta marks collision bit 10.') :
             L('青色为障碍，琥珀为路径。', 'Cyan obstacles, amber path.');
-      if (mode === 'safe') legend = '(z, z′, z″, κ) = (' + tuple.join(', ') + ')' +
+      if (mode in paths && step === 0) legend = L('青色为障碍体素。', 'Cyan marks obstacle voxels.');
+      if (mode === 'safe' && step === lastStep.safe) legend = '(z, z′, z″, κ) = (' + tuple.join(', ') + ')' +
         '\n' + L('碰撞路径 ', 'Collision ') + cayley.obstacleSummary + ' & ' + cayley.collision.pathSummary +
         ' = ' + cayley.collision.candidate + ' → ' + L('位 ', 'bit ') + cayley.collision.hits.join(', ');
       if (mode === 'rotation') {
@@ -941,8 +955,9 @@ function mount() {
         } else {
           rows.push(
             texts('障碍宏摘要', 'Obstacle summary', cayley.obstacleSummary),
-            texts('路径宏摘要', 'Path summary', path.pathSummary),
-            texts('细体素检查', 'Fine check', path.skipsNarrowphase ? L('跳过全部 64 个', 'All 64 skipped') :
+            texts('路径宏摘要', 'Path summary', step === 0 ? '—' : path.pathSummary),
+            texts('细体素检查', 'Fine check', step < lastStep[mode] ? L('待检查', 'Pending') :
+              path.skipsNarrowphase ? L('跳过全部 64 个', 'All 64 skipped') :
               path.fineOverlap + ' → ' + L('位 ', 'bit ') + path.hits.join(', ')),
             texts('旋转后的范数平方', 'Squared norm after rotation', rotation.at(-1).normSquared),
             texts('障碍与路径位板', 'Obstacle and path masks', cayley.obstacle + '\n' + path.word)
@@ -959,14 +974,21 @@ function mount() {
       ];
     } else {
       const code = prime[mode];
-      if (mode.startsWith('force')) result = L('显式', 'Full') + ' ' + prime.forceFull.width + ' → ' +
+      const signed = mode.startsWith('force');
+      const fieldInputs = list(code.shifted.slice(0, code.fields.length));
+      const transform = signed ? 'ZigZag ' + list(code.raw.slice(0, code.fields.length)) + ' → +1 ' + fieldInputs :
+        '+1 ' + fieldInputs;
+      if (signed) result = L('显式', 'Full') + ' ' + prime.forceFull.width + ' → ' +
         L('省尾零', 'Elided') + ' ' + prime.forceElided.width + ' · 2⁸⁸3⁵⁴5³³ ' + prime.cosmic.width + L(' 位', ' bits');
-      detail = step === 0 ? list(code.shifted) : step === 1 ? code.width + ' ' + L('位', 'bits') : list(code.decoded);
+      detail = step === 0 ? transform : step === 1 ? code.width + ' ' + L('位', 'bits') : list(code.decoded);
       legend = L('青色是载荷 1，紫色是封口位。', 'Cyan payload ones, violet terminators.');
+      if (signed) legend = 'ZigZag(' + code.values[2] + ') = ' + code.raw[2] + ' → ' +
+        code.raw[2] + ' + 1 = ' + code.shifted[2] + '\n' + legend;
       rows = [
         texts('已用／空余位', 'Used / free bits', code.width + ' / ' + code.freeBits),
         texts('原指数', 'Original exponents', list(code.values)),
-        texts('平移之后', 'After shifting', list(code.shifted)),
+        signed ? texts('编码轴先经 ZigZag 再加一', 'Stored axes · ZigZag, then add one', transform) :
+          texts('各指数加一', 'Add one to each exponent', fieldInputs),
         texts('封口字段', 'Terminated fields', code.fields.join(' | ')),
         texts('载荷 + 封口', 'Payload + terminators', code.payload + ' + ' + code.terminators),
         texts('解码后的指数', 'Decoded exponents', list(code.decoded))
