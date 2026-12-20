@@ -31,3 +31,25 @@ The next extension adds profile \( (2,3,3,2,3,7) \). It moves 53 degree-18 mixed
 The next extension adds profile \((2,1,3,2,5,7)\). Independent rational replay reproduces all four exact maxima across the 550,792 affected rows, including 335,916 rows on the new profile. The common assignment now covers 1,993,658 rows of clipped degree 20 and 5,838,539 mixed rows through raw degree 32.
 
 The last joint extension adds \((2,1,5,2,3,7)\) and \((2,1,7,2,3,5)\). Independent rational replay checks 965,332 rows across five affected profiles and reproduces all five maxima. Each new profile contributes 335,916 rows. The resulting common assignment covers all 30 clipped degree-20 profiles and their 2,665,490 mixed rows. Including the clipped degrees at most 18 gives 6,510,371 mixed rows through raw degree 32.
+
+### Mass cancellation at a single over-cap station
+
+Suppose a mixed row has a single station above its cap and that station is purely long-axis. Write \(n\) for its raw degree, \(c<n\) for its cap of the same parity, \(k\) for the long-axis degree of the other stations, and \(S\) for the total short-axis degree. With \(r=n\bmod 2\), the retained degrees form \(D=\{r,r+2,\ldots,c\}\). The reference mass coefficient \(\beta\) satisfies
+\[
+(S+1)\beta=
+\left(\prod_{d\in D}\frac{n-d}{n+d+1}\right)
+\frac{\prod_{d\in D}(k-d)}
+     {(k+n+1)\prod_{d\in D}(k+d+1)}.
+\]
+For a pure-axis monomial \(x^n\) on the unit sphere, the cap trace retains the harmonic components of degrees in \(D\). The components are zonal about the long axis. Their restrictions to the sphere are the Legendre polynomials in \(x\), orthogonal for uniform measure on \([-1,1]\). The residual therefore has zero integral against \(x^k\) at each \(k\in D\). The common-direction reading gives \(1/(k+n+1)\) for the original monomial after multiplying by \(S+1\). The projected monomials give terms with denominators \(k+d+1\). Clearing these denominators leaves a numerator of degree at most \(|D|\) with the stated roots. The residue at \(k=-n-1\) equals one and fixes the product factor.
+
+Consider a mixed row with only one station above its cap. Suppose that station has degree 15, cap 7 and short-axis exponent zero. Write \(k\) for the total long-axis degree at the other stations and \(S\) for the total short-axis degree. Each Laplacian at the occupied station reduces its long degree by two. The cap trace therefore replaces \(x^{15}\) at that station by
+\[
+\frac{-900x+11550x^3-36036x^5+32175x^7}{7429}.
+\]
+The reference mass coefficient is the difference of the common-direction readings before and after projection. Multiply that coefficient by \(S+1\). The result is
+\[
+\frac{640(k-1)(k-3)(k-5)(k-7)}
+     {7429(k+16)(k+2)(k+4)(k+6)(k+8)}.
+\]
+For these four long-axis degrees, the mixed constraint is independent of the reference mass. Exact replay checks all 256 same-parity degree/cap pairs through raw degree 32. Three degree-20 and one degree-22 fixed-prefix obstruction rows have \(k=5\). The five rows in the degree-22 joint obstruction also have \(k=5\), with raw station degrees 13 and 15 at cap 7.
