@@ -529,3 +529,46 @@ It follows from the regular inverse-Gauss metric. For the carrying leg the domin
 An attaining split within $O(\epsilon^2)$ of that order's maximum has length loss $O(\alpha\epsilon^4)$. Every better candidate must therefore lie on the same split scale by strict local concavity, and in the same order by the larger interorder gap. The length Hessian and $\delta_{\max}=-(R-1)\epsilon^2/4+o(\epsilon^2)$ now give the sharp price. For the native asymptotic, the chord formulas on the cubic-middle branch give $\alpha\sim\sqrt2\,x$ and $\beta\sim x^3$. The proper-time conversion multiplies the length price by $(2\mu/\mathcal T+o(1))\alpha$.
 
 The smallest subset preserving both the exact axial radius and the sharp leading length price has five addresses. One such subset is $12,18,79,118,142$. The first four are the real-factor directions with third sign $+1$, giving the full length lower bound for every roll through their maximum. The address $142$ fixes the radius, and the full-prefix witness works for the subset. A subset without a doubled axial row has strictly smaller optimum radius. Indeed the split minimizing the transverse gap and a coordinate-aligned roll give all nonaxial rows a margin of order $d\epsilon^{2/3}$, which dominates their $O(Kd)$ even terms. With a doubled axial row and fewer than four corner classes up to sign, use the length-maximizing split and roll the transverse difference to the diagonal whose signs select a missing class. The three other corner types, doubled transverse rows and two-coordinate rows all have leading half-gap strictly below $2d$. Their even terms are lower order, leaving zero length price for that subset. These two obstructions prove minimality throughout the stated prefix range.
+
+### Common-frame tilt and the five-address length price {#ou-rh-waist-one-join-tilt-price}
+
+Keep the thin middle-axis geometry with fixed signed endpoints, height axis and direct clock. Allow both instruments to use one common frame whose measured third axis is within angle $\eta$ of the departure chord $n$, with free roll. Hold the attainable-error budget at the calibrated value $2d$, where $d>0$ is the projection of the weighted Spin difference on the true chord. The tilt is a choice of common calibration and the question is feasibility at that fixed budget.
+
+Let $L_{5,\eta}$ be the greatest one-join length attainable at this budget with the five forward addresses $12,18,79,118,142$. For $\eta=O(\epsilon)$, its length price is
+$$
+L_{\max}-L_{5,\eta}
+=\mu\alpha
+\left(\tfrac{R+1}{4}\epsilon^2+d-\tfrac12\eta^2\right)_+^2
++o(\alpha\epsilon^4),
+$$
+where $(x)_+=\max(x,0)$, $\epsilon=\beta/\alpha$ and $R=(\lambda/\mu)^2$. On the cubic-middle native schedule, where $d/\epsilon^2\to1/2$, a tilt budget with $\eta/\epsilon>\sqrt{(R+3)/2}$ by a fixed positive amount allows the longest one-join route itself. If $\eta=o(\epsilon)$ the calibrated ninth-order price persists.
+
+The forward prefix through $142$, and every prefix through $286$ containing it, retains the calibrated length price even when the common frame may rotate freely. The eleven addresses $5,12,13,18,19,20,22,59,79,118,142$ suffice for this conclusion.
+
+For a fixed split let $\Delta U$ be the weighted Spin difference, with axial component $d$ and transverse norm $g$ at the matching waypoint sign. Set $\rho=|\Delta U|$ and $T=\operatorname{tr}M$ for the difference of the two imaginary outer products. In a common frame with measured axial component $z$, the four real-factor directions with third sign $+1$ have maximum absolute forward half-gap $|X|+|Y|+|z+T|$. The axial address gives $2|z|$. For a fixed measured third axis, roll attains $|X|+|Y|=\sqrt{\rho^2-z^2}$. The axial projections reachable under a sufficiently small tilt budget form the interval
+$$
+I_\eta=[d\cos\eta-g\sin\eta,\ d\cos\eta+g\sin\eta].
+$$
+This follows by rotating the measured third axis toward or away from the transverse difference in its plane with $n$. Thus the five-address radius for the split is exactly
+$$
+\min_{z\in I_\eta}\max\{2|z|,\sqrt{\rho^2-z^2}+|z+T|\}.
+$$
+Both the trace and the norm in this formula are invariant under common rotation.
+
+The calibrated witness already gives length loss $O(\alpha\epsilon^4)$. Any better competitor therefore has $\delta=O(\epsilon^2)$ by the length Hessian near the unique leading maximum. The opposite waypoint sign creates transverse gap of order $K\asymp\alpha^2$, which the four corner rows exclude at budget $2d=O(K\epsilon)$. For the matching sign on the localized scale,
+$$
+\frac gd=1+\epsilon^2-2\delta+o(\epsilon^2),
+\qquad T=2d^2+o(d^2),\qquad d\asymp\epsilon^2.
+$$
+For $\eta=O(\epsilon)$ the axial component remains positive, and admissibility at radius $2d$ requires $z\le d$. The function $\sqrt{\rho^2-z^2}+z+T$ is concave, so its minimum on $[d\cos\eta-g\sin\eta,d]$ occurs at an endpoint. The left endpoint gives
+$$
+(d+g)\cos\eta+(d-g)\sin\eta+T
+=d+g+T-d\eta^2+o(d\epsilon^2).
+$$
+The other endpoint gives $d+g+T$. The two-endpoint test therefore gives the split threshold $\delta=\epsilon^2/2+d-\eta^2/2+o(\epsilon^2)$, with strict feasibility above it by any fixed positive multiple of $\epsilon^2$. The maximizing split is at this threshold or at the unconstrained length maximum $\delta_{\max}=-(R-1)\epsilon^2/4+o(\epsilon^2)$. The loss $(\mu+o(1))\alpha(\delta-\delta_{\max})^2$ in each order gives the stated positive-part formula. The leading coefficients are the same in both orders.
+
+For the eleven-address bound, the eight directed real-factor corners have maximum absolute forward half-gap $\|\Delta U\|_1+|T|$ in every common frame. The three doubled coordinate rows force each component to have absolute value at most $d$. Near the length maximum, $T>0$ and $T=o(d)$. If the radius is at most $2d$, the three component magnitudes have sum at most $2d-T$. Their squared sum is therefore at most
+$$
+d^2+(d-T)^2.
+$$
+To maximize the squared sum under the coordinate cap and sum bound, move mass from a smaller positive component to a larger one until the latter reaches $d$ or the smaller vanishes. This gives the extremal component magnitudes $(d,d-T,0)$ up to permutation. Since $\rho^2=d^2+g^2$ in the true frame, the bound implies $g\le d-T$. The calibrated witness at the fine split threshold attains the leading price under the full prefix, so the lower bound is sharp even with unrestricted common tilt. The replay certifies the eleven actual addresses with interval arithmetic and evaluates the tilted five-address formula on both sides of its predicted threshold.
