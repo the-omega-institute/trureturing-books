@@ -646,3 +646,55 @@ $$
 \frac{\pi}{4}+\left(\frac{u}{2}-\frac{s_3h}{\sqrt2}\right)d+o(d).
 $$
 对每个 $\nu>1$，取固定且足够小的 $h>0$，两种第三符号的见证均在倾角预算内。故缺失任一有向实因子角点都会降低弧长代价首项，十一址不可再减。复算在有限 Spin 公式上核验了轴向端点阈值和两种第三符号的缺行倾角。
+
+### 七址弧长代价首次松动和饱和的精确倾角 {#ou-rh-waist-one-join-exact-tilt}
+
+固定细尺度中轴安装、正向预算 $2d$ 和七个地址 $12,13,18,22,79,118,142$。对低阶拆分取匹配的中间点符号，记横向差为 $g$，$\rho^2=d^2+g^2$，虚部外积差的迹为 $T$。跨度足够短时 $0<T<d/2$。该拆分能满足预算的最小共同倾角上界是
+$$
+\begin{cases}
+0,&g\le d-T,\\[2pt]
+\displaystyle\arctan(d/g)+\arcsin\!\left(
+\frac{\sqrt{2g^2-(d-T)^2}-(d-T)}{2\rho}\right),
+&d-T<g\le\sqrt{d^2+T^2}.
+\end{cases}
+$$
+当 $g>\sqrt{d^2+T^2}$ 时，任何共同旋转均无法满足预算。
+
+在携带高度的段在前的顺序中，分别记 $g=d-T$ 和 $g^2=d^2+T^2$ 的唯一低阶拆分为 $\delta_{\mathrm{cal}}$ 与 $\delta_{\mathrm{sat}}$。倾角上界在 $\eta_{\mathrm{on}}=\arctan(d/g(\delta_{\mathrm{cal}}))$ 及以下时，最长可行路线取 $\delta_{\mathrm{cal}}$。在首次松动与饱和之间，取上述第二分支上所需倾角等于上界的唯一拆分。从饱和倾角 $\eta_{\mathrm{sat}}$ 起，取 $\delta_{\mathrm{sat}}$。在立方中段的原生钟安排上，两个倾角的弧度值满足
+$$
+\eta_{\mathrm{on}}=\frac{\pi}{4}+d+\frac{19}{2}d^2+o(d^2),
+\qquad
+\eta_{\mathrm{sat}}=\frac{\pi}{4}+\sqrt2\,d+
+\left(\frac5{\sqrt2}-1\right)d^2+o(d^2).
+$$
+
+七行约束每个坐标模长至多为 $d$，并给出 $|X|+|Y|+|z+T|\le2d$。若 $z\ge0$，坐标上限与模长和约束合并得到 $g\le d-T$。当 $g\le d-T$ 时，取真实轴方向并令横向差沿一条坐标轴，七行均满足预算。对 $g>d-T$，可行投影因此必须为 $z=-x<0$，$x\le d$。在 $x\le g$ 时，满足横向坐标上限的最小横向模长和是 $d+\sqrt{g^2-x^2}$，因而预算条件是
+$$
+\sqrt{g^2-x^2}+|T-x|\le d .
+$$
+该不等式也保证横向坐标上限可达。在低阶尺度 $0\le x\le T$ 时，$x<g$。条件等价于 $g^2\le x^2+(d-T+x)^2$。右侧严格递增，因此对于 $d-T<g\le\sqrt{d^2+T^2}$，首次达到预算的负投影深度为
+$$
+x_*=\frac{\sqrt{2g^2-(d-T)^2}-(d-T)}2 .
+$$
+若 $g>\sqrt{d^2+T^2}$，则 $g>d$，整个可能区间都有 $x<g$。对 $T\le x\le d$，平方上界是 $x^2+(d+T-x)^2$，其区间最大值为 $d^2+T^2$，故无法满足预算。令测量轴在真实轴与横向差张成的平面内向远离横向差的方向旋转，可得到投影 $\rho\sin(\arctan(d/g)-\eta)$。使投影首次达到 $-x_*$ 的倾角即为所述公式。
+
+由长度 Hessian，比完全校准见证更长的路线必在低阶拆分尺度。相反的中间点符号被坐标上限排除。携带高度的段在前，长度比另一顺序多 $\alpha^3\epsilon^2$ 阶，高于完全校准的 $\alpha\epsilon^4$ 阶损失，因此最优取该顺序。在相关拆分区间，拆分在长度最大点的右边，长度严格下降，而 $g'(\delta)=-2d+o(d)$。三角形的标量部关于 $\delta$ 为偶函数，且 $T'(\delta)=O(K^2|\delta|)$，其中 $K=-\log c$。故 $\delta_{\mathrm{cal}}$ 与 $\delta_{\mathrm{sat}}$ 的方程在附近均有唯一根。在第二分支，所需倾角对 $g$ 的偏导为 $(1/\sqrt2-1/2+o(1))/d$，对 $T$ 的偏导为 $O(1/d)$。因此所需倾角随 $\delta$ 严格下降，得到有限跨度的分段最优规则。
+
+为计算下一项，记 $C=\cos\alpha$、$B=\cos\beta$、$t=1-C^2$，$c=C^2B$。由端点轴向行列式和乘积 Gram 标量式，四站回运的标量平方和加权轴向坐标平方分别是
+$$
+w_{\mathrm D}^2=\frac{(1+C)^2(1+B)}{4(1+c)},\qquad
+d^2=\frac{t^2(1-B^2)}{16(1-c^2)}.
+$$
+均分三角形的标量平方为 $(1+\sqrt c)^2/[2(1+c)]$。取 $k=1-B$，这两个标量平方之差 $T_{\mathrm{bal}}$ 满足
+$$
+\frac{T_{\mathrm{bal}}}{d^2}
+=\frac4{2-k}\left(1+\frac{C^2 k}{t}\right)
+\left(1-\frac{2Ck}{t(1+\sqrt B)^2}\right)
+=2+\tfrac12\epsilon^2+o(\epsilon^2).
+$$
+这里 $k/t\sim\epsilon^2/2$。三角形的精确半径式又给出 $T(\delta)-T_{\mathrm{bal}}=(K^2/4)\delta^2(1+o(1))$。由 $d\sim K\epsilon/(4\sqrt2)$，它对 $T/d^2$ 的首项贡献为 $8\delta^2/\epsilon^2$。原生尺度上 $d/\epsilon^2\to1/2$，$\delta_{\mathrm{cal}}\sim\epsilon^2$，$\delta_{\mathrm{sat}}\sim\epsilon^2/2$，故
+$$
+\frac{T_{\mathrm{cal}}}{d^2}=2+17d+o(d),\qquad
+\frac{T_{\mathrm{sat}}}{d^2}=2+5d+o(d).
+$$
+首次松动的角度是 $\arctan(d/(d-T_{\mathrm{cal}}))$，饱和角度是 $\arctan(d/\sqrt{d^2+T_{\mathrm{sat}}^2})+\arcsin(T_{\mathrm{sat}}/\sqrt{2d^2+T_{\mathrm{sat}}^2})$。展开即得前述两个下一项。高精度有限 Spin 复算核验了标量、行列式、中间阈值方程和两角度系数。
