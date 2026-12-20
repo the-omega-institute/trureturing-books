@@ -155,9 +155,47 @@ async function exactChecks() {
     ['0x0000000000000400 → bit 10', 'NUM · O & P = 0x0000000000000400']);
   await select('experiment', 'jet');
   equal('Jet arc coefficients', await subtitle(), 'NUM · z = [1, 0, -1/2]');
+  const visibleReadings = () => page.locator('#readouts dd:visible').allTextContents();
+  const floatLabels = () => page.locator('#readouts dt:visible').allTextContents();
+  // In exact arithmetic the symmetric quotient at t = 1 is −(4 + 2h²)/(4 + h⁴).
+  // These binary64 cases include truncation, roundoff and complete cancellation.
+  const differences = [
+    ['1e-1', '-1.00497', '-4.975e-3'], ['1e-2', '-1.00005', '-5.000e-5'],
+    ['1e-3', '-1.00000', '-5.000e-7'], ['1e-5', '-1.00000', '-1.193e-6'],
+    ['1e-7', '-1.01030', '-1.030e-2'], ['1e-9', '0.00000', '1.000e+0']
+  ];
+  for (const [i, values] of differences.entries()) {
+    await scrub(i);
+    equal('Exact jet and IEEE-754 estimate at h = ' + values[0], await visibleReadings(),
+      ['[1, 0, -1, -1]', '[1, 0, -1/2]',
+        'h = ' + values[0] + ' · z″ ≈ ' + values[1] + ' · Δ = ' + values[2]]);
+  }
+  for (const lang of ['zh', 'en']) {
+    await choose('lang-set', lang);
+    check(lang + ' jet identifies the floating-point comparison', (await floatLabels())[2]?.includes('IEEE-754'));
+  }
   await select('experiment', 'rotation');
   check('32 rational rotations preserve the unit sphere', audit.cayley.rotation.length === 33 &&
     audit.cayley.rotation.every(p => p.normSquared === '1') && (await subtitle()).endsWith('1 · 32 / 32'));
+  // Round each entry of the reduced matrix once before the first rotation.
+  const unit = 1 / 9;
+  let x = 1, y = 0, z = 0;
+  for (const i of bits(33)) {
+    if ([0, 2, 16, 25, 32].includes(i)) {
+      await scrub(i);
+      equal('Exact norm and signed IEEE-754 squared norm error after ' + i + ' rotations',
+        await visibleReadings(), ['1', (x * x + y * y + z * z - 1).toExponential(3)]);
+    }
+    [x, y, z] = [
+      unit * x - (4 / 9) * y + (8 / 9) * z,
+      (8 / 9) * x + (4 / 9) * y + unit * z,
+      -(4 / 9) * x + (7 / 9) * y + (4 / 9) * z
+    ];
+  }
+  for (const lang of ['zh', 'en']) {
+    await choose('lang-set', lang);
+    check(lang + ' rotation identifies the floating-point error', (await floatLabels())[1]?.includes('IEEE-754'));
+  }
 
   await choose('preset', PRESETS[4]);
   for (const [mode, width] of Object.entries({ cosmic: 30, forceFull: 20, forceElided: 12, hub: 17, stepped: 35 })) {

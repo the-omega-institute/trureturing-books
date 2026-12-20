@@ -193,6 +193,52 @@ async function bitboardColors(label, step, front = 15) {
   equal(label + ' exact rendered bit values at step ' + step, WORDS.map(i => colors[i]), expected);
 }
 
+async function probeBitboard(label, point, expected) {
+  const position = await page.evaluate(point => {
+    const box = document.querySelector('#cv').getBoundingClientRect();
+    const [x, y] = TRV.solids[0].p(point);
+    return [box.left + x, box.top + y];
+  }, point);
+  await page.mouse.move(...position);
+  equal(label + ' hover text', (await page.locator('#probe').innerText()).replace(/\s+/gu, ' '), expected);
+}
+
+async function fractionalClock() {
+  const result = await page.evaluate(() => {
+    const api = window.__VIZ_API__;
+    api.setPreset('conway-fractran');
+    api.setStep(3);
+    TRV.kit.flush();
+    const play = document.querySelector('#play'), slider = document.querySelector('#now');
+    const sample = () => [api.state.step, slider.valueAsNumber, api.state.playing];
+    const raf = window.requestAnimationFrame, frames = [];
+    try {
+      window.requestAnimationFrame = callback => frames.push(callback);
+      play.click();
+      // FRACTRAN runs at 5 steps/s. Two frames of 100 and 50 ms reach 3.75.
+      const base = performance.now();
+      for (const elapsed of [100, 150]) {
+        for (const frame of frames.splice(0)) frame(base + elapsed);
+      }
+      const running = sample();
+      TRV.setLang('zh');
+      const relabeled = sample();
+      play.click();
+      const paused = sample();
+      TRV.setLang('en');
+      return [running, relabeled, paused, sample()];
+    } finally {
+      window.requestAnimationFrame = raf;
+      for (const frame of frames) window.requestAnimationFrame(frame);
+    }
+  });
+  equal('3.75 stays on step 3 during playback, pause and language changes', result,
+    [[3, 3, true], [3, 3, true], [3, 3, false], [3, 3, false]]);
+  const slider = page.locator('#now');
+  await slider.press('ArrowRight');
+  equal('ArrowRight from paused 3.75 advances one step', [(await state()).step, await slider.inputValue()], [4, '4']);
+}
+
 async function carryFrames() {
   // Enter ADD from the already unfolded XYZ clusters. Control just the tween
   // input so even a 1 fps browser paints both sides of the cluster boundary.
@@ -294,21 +340,26 @@ async function controls(lang) {
   equal(label + ' stage handle advances to micro-X flip', [(await state()).step, ...(await readout())],
     [1, '42 → 43', '0x4080182004080102']);
   await bitboardColors(label, 1);
+  const bit45 = [2.25, -2.25, 2.25], bit44 = [1.25, -2.25, 2.25];
+  await probeBitboard(label + ' Micro-X', bit45, '45 = 8 × 5 + 5 ↔ 44');
   await handle.press('ArrowRight');
   await settle(page);
   equal(label + ' second flip restores the bitboard', [ (await state()).step, ...(await readout()) ],
     [2, '43 → 42', '0x8040241008040201']);
   await bitboardColors(label, 2);
+  await probeBitboard(label + ' second Micro-X', bit44, '44 = 8 × 5 + 4 ↔ 45');
   await jump(4);
   await settle(page);
   equal(label + ' timeline reaches second transpose', [(await state()).step, ...(await readout())],
     [4, '21 → 42', '0x8040241008040201']);
   await bitboardColors(label, 4);
+  await probeBitboard(label + ' transpose', [0.5, -1.5, 0], '44 = 8 × 5 + 4 ↔ 37');
   for (const [step, word] of [[5, '0x0000000000008000'], [6, '0x5555555555552aaa']]) {
     await page.selectOption('#operation', String(step));
     await settle(page);
     equal(label + ' value operation ' + step, [(await state()).step, (await readout())[1], await strip()], [step, word, ['0x0000000000007fff', '→', word]]);
     await bitboardColors(label, step);
+    await probeBitboard(label + ' value operation ' + step, bit44, '44 = 8 × 5 + 4 · 0 → ' + (step === 5 ? 0 : 1));
   }
   if (lang === 'en') await carryFrames();
 
@@ -479,6 +530,7 @@ try {
   await settle(page);
   await mathematics();
   await encodingBoundaries();
+  await fractionalClock();
   if (T.results.every(({ ok }) => ok)) {
     for (const lang of ['zh', 'en']) {
       await page.setViewportSize({ width: 1440, height: 900 });

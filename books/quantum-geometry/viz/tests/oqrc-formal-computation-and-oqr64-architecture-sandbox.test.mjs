@@ -28,6 +28,7 @@ const preset = (id) => choose('#presets', 'preset', id);
 const mode = (group, value) => choose(group, 'mode', value);
 const readouts = () => page.locator('#readouts dd').allTextContents();
 const subtitle = () => page.locator('#stageSub').textContent();
+const moatProbe = () => page.locator('#probe').textContent();
 const seek = async (step) => {
   await page.locator('#time').fill(String(step));
   await settle(page);
@@ -347,8 +348,20 @@ async function standaloneChecks(lang) {
   equal(lang + ' local moat readouts', await readouts(), ['32/32', '30/32', '[20, 23, 17, 29, 5, 53]', '[29, 29, 29, 29, 29, 29]']);
   for (const [step, word] of [21, 20, 23, 17, 29, 5, 53, 42].entries()) {
     await seek(step);
-    equal(lang + ' moat candidate ' + word, await subtitle(), 'w = ' + word + ' · ' + (step === 0 ? 30 : step === 7 ? 32 : 29) + ' / 32');
+    const expected = 'w = ' + word + ' · ' + (step === 0 ? 30 : step === 7 ? 32 : 29) + ' / 32';
+    equal(lang + ' moat candidate ' + word, [await subtitle(), await moatProbe()], [expected, expected]);
   }
+  await choose('#lenses', 'lens', 'model');
+  await seek(1);
+  equal(lang + ' model lens keeps the moat explanation and updates the probe', [await subtitle(), await moatProbe()],
+    [lang === 'zh' ? '从 21 翻转任一位都少满足一个子句。' : 'Any single-bit flip from 21 loses one satisfied clause.', 'w = 20 · 29 / 32']);
+  const trap = (await geometry()).sites.find(site => site.step === 0);
+  const canvas = await page.locator('#cv').boundingBox();
+  await page.mouse.move(canvas.x + trap.x, canvas.y + trap.y);
+  equal(lang + ' hovering the trap previews its own score', await moatProbe(), 'w = 21 · 30 / 32');
+  await page.locator('#lenses').hover();
+  equal(lang + ' leaving the moat restores the selected neighbor', await moatProbe(), 'w = 20 · 29 / 32');
+  await choose('#lenses', 'lens', 'num');
 
   await preset(CARDS[4].id);
   const registers = [
@@ -390,6 +403,12 @@ async function embeddedChecks(lang) {
   });
   equal(lang + ' Space pauses without advancing or scrolling', after, [false, paused.t, scroll, true]);
 
+  await preset(CARDS[3].id);
+  await mode('#proofModes', 'moat');
+  await choose('#lenses', 'lens', 'model');
+  await seek(1);
+  equal(lang + ' embedded model lens tracks the moat neighbor', await moatProbe(), 'w = 20 · 29 / 32');
+
   await page.setViewportSize({ width: 740, height: 500 });
   for (const { id, step, subtitle: text } of CARDS) {
     await T.goto(BOOK, ID, '?embed=1&preset=' + id + '&lang=' + lang);
@@ -403,6 +422,13 @@ async function embeddedChecks(lang) {
     equal(lang + ' chapter still and matching live figure agree for ' + id,
       await still.locator('#stageSub').textContent(), expected);
     await still.context().close();
+    if (id === 'posit-x') {
+      await mode('#proofModes', 'moat');
+      equal(lang + ' embedded figure opens the moat on the trap', await moatProbe(), 'w = 21 · 30 / 32');
+      await page.locator('#stageHandle').press('ArrowRight');
+      await settle(page);
+      equal(lang + ' embedded figure handle selects the first neighbor', await moatProbe(), 'w = 20 · 29 / 32');
+    }
   }
   await choose('#tour', 'tour', 'next');
   equal(lang + ' figure tour wraps to the first experiment', (await state()).preset, CARDS[0].id);

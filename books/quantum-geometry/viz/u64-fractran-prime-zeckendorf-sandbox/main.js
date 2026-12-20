@@ -273,12 +273,12 @@ function start(TRV) {
 
   let lastStep = 0;
   const clock = kit.clock({
-    range, play: $('play'), label: $('tau'), rangeStep: '1', step: 1, keys: false,
+    play: $('play'), label: $('tau'), step: 1, keys: false,
     format: (value, max) => Math.floor(value) + ' <small>/ ' + max + '</small>',
     onChange: (value) => {
-      // Show the same completed step in the integer slider and on the stage.
-      range.value = String(Math.floor(value));
+      // The native integer slider would round the clock's fractional time up.
       const step = Math.floor(value);
+      range.value = String(step);
       if (step !== lastStep) {
         move?.cancel();
         source = lastStep;
@@ -291,6 +291,7 @@ function start(TRV) {
       sc.refresh();
     }
   });
+  range.addEventListener('input', () => seek(range.valueAsNumber));
 
   const notes = Object.fromEntries(ids.map((id) => [id, PRESETS[id].note]));
   const cards = kit.cards($('presets'), {
@@ -312,6 +313,7 @@ function start(TRV) {
     const preset = PRESETS[id];
     clock.pause();
     clock.setMax(preset.max, true);
+    range.max = String(preset.max);
     clock.rate = preset.rate;
     lastStep = preset.still;
     move?.cancel();
@@ -351,6 +353,7 @@ function start(TRV) {
 
   function drawBitboard(step, width, height, top) {
     const face = flat(step);
+    const microX = step === 1 || step === 2;
     const fold = Number(flat(source)) + (Number(face) - Number(flat(source))) * progress;
     const points = crystal.map((v, i) => mix(v, matrix[i], fold));
     // Fit the projected vertices at the current angle, with room for the moving bit.
@@ -380,7 +383,8 @@ function start(TRV) {
       }
       targets.get(role).push({
         text: i + ' = 8 × ' + (i >> 3) + ' + ' + (i & 7) + (step >= 5 ?
-          '   ·   ' + Number(hasBit(SAMPLE, i)) + ' → ' + Number(hasBit(BIT_FRAMES[step], i)) : '   ↔   ' + transposeIndex(i)),
+          '   ·   ' + Number(hasBit(SAMPLE, i)) + ' → ' + Number(hasBit(BIT_FRAMES[step], i))
+          : '   ↔   ' + (microX ? i ^ 1 : transposeIndex(i))),
         step: i === 21 ? 3 : i === 42 ? 4 : i === 43 ? 1 : undefined
       });
       // An eight-sided socket at each address, separated even in the unfolded view.
@@ -422,7 +426,7 @@ function start(TRV) {
     } else {
       for (const i of words) for (const axis of [1, 2, 4]) {
         if (i & axis) continue;
-        const parallel = axis === 1 && (step === 1 || step === 2);
+        const parallel = axis === 1 && microX;
         sc.line([points[i], points[i | axis]], {
           color: parallel ? P.cyan : P.dim, width: parallel ? 2.6 : 1.4, alpha: parallel ? 1 : 0.58
         });

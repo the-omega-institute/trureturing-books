@@ -917,16 +917,36 @@ function mount() {
       if (mode === 'safe') legend = '(z, z′, z″, κ) = (' + tuple.join(', ') + ')' +
         '\n' + L('碰撞路径 ', 'Collision ') + cayley.obstacleSummary + ' & ' + cayley.collision.pathSummary +
         ' = ' + cayley.collision.candidate + ' → ' + L('位 ', 'bit ') + cayley.collision.hits.join(', ');
-      rows = [
-        texts('曲率 (z, z′, z″, κ)', 'Curvature (z, z′, z″, κ)', list(tuple)),
-        texts('射流系数', 'Jet coefficients', list(jet.arc)),
-        texts('障碍宏摘要', 'Obstacle summary', cayley.obstacleSummary),
-        texts('路径宏摘要', 'Path summary', path.pathSummary),
-        texts('细体素检查', 'Fine check', path.skipsNarrowphase ? L('跳过全部 64 个', 'All 64 skipped') :
-          path.fineOverlap + ' → ' + L('位 ', 'bit ') + path.hits.join(', ')),
-        texts('旋转后的范数平方', 'Squared norm after rotation', rotation[mode === 'rotation' ? step : 32].normSquared),
-        texts('障碍与路径位板', 'Obstacle and path masks', cayley.obstacle + '\n' + path.word)
-      ];
+      if (mode === 'rotation') {
+        const exact = rotation[step];
+        const normError = norm(rotations[step].float, 0) - Number(exact.normSquared);
+        rows = [
+          texts('有理旋转的范数平方', 'Exact squared norm', exact.normSquared),
+          texts('IEEE-754 范数平方误差', 'IEEE-754 squared norm error', normError.toExponential(3))
+        ];
+      } else {
+        rows = [
+          texts('曲率 (z, z′, z″, κ)', 'Curvature (z, z′, z″, κ)', list(tuple)),
+          texts('射流系数', 'Jet coefficients', list(jet.arc))
+        ];
+        if (mode === 'jet') {
+          const h = [1e-1, 1e-2, 1e-3, 1e-5, 1e-7, 1e-9][step];
+          const arcFloat = t => 2 * t / (1 + t * t);
+          const estimate = (arcFloat(1 + h) - 2 * arcFloat(1) + arcFloat(1 - h)) / (h * h);
+          rows.push(texts('IEEE-754 二阶差分对照 · t = 1', 'IEEE-754 second difference at t = 1',
+            'h = ' + h.toExponential() + ' · z″ ≈ ' + estimate.toPrecision(6) +
+            ' · Δ = ' + (estimate - Number(jet.secondDerivative)).toExponential(3)));
+        } else {
+          rows.push(
+            texts('障碍宏摘要', 'Obstacle summary', cayley.obstacleSummary),
+            texts('路径宏摘要', 'Path summary', path.pathSummary),
+            texts('细体素检查', 'Fine check', path.skipsNarrowphase ? L('跳过全部 64 个', 'All 64 skipped') :
+              path.fineOverlap + ' → ' + L('位 ', 'bit ') + path.hits.join(', ')),
+            texts('旋转后的范数平方', 'Squared norm after rotation', rotation.at(-1).normSquared),
+            texts('障碍与路径位板', 'Obstacle and path masks', cayley.obstacle + '\n' + path.word)
+          );
+        }
+      }
     } else if (mode === 'routes') {
       detail = work[step];
       legend = L('青色走离散协处理轨，紫色走标量与浮点轨。', 'Cyan OQR, violet scalar and floating point.');

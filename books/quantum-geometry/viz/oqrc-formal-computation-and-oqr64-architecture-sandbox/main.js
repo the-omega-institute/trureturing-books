@@ -310,6 +310,7 @@ function mount() {
     parity: parityAudit(), matrix: matrixAudit(), moat: moatAudit()
   };
   const { tensor, machine, zeck, parity, matrix, moat } = content;
+  const moatLabel = (word) => 'w = ' + word + ' · ' + moat.scores[word] + ' / 32';
   const [tensorID, machineID, zeckID, proofID, registerID] = PRESETS;
   const storage = new BigUint64Array([SAMPLE_WORD]);
   const views = registerViews(storage);
@@ -621,7 +622,7 @@ function mount() {
         if (k > 0 && k < 7) g.line([mix([0.35 * W, H / 2], [x, y], 0.31), mix([0.35 * W, H / 2], [x, y], 0.73)], color);
         chip(x, y, r * 1.4, w, color, k === step);
         text(x, y + r * 1.6 + size, moat.scores[w] + '/32', color);
-        mark(x, y, r * 1.45, k, 'w = ' + w);
+        mark(x, y, r * 1.45, k, moatLabel(w));
       });
       return;
     }
@@ -863,7 +864,7 @@ function mount() {
     if (preset === proofID && mode === 'moat') {
       const word = [moat.trap, ...moat.neighbors, moat.roots[0]][step];
       return {
-        title: L('32 子句局部陷阱', 'The 32-clause moat'), sub: 'w = ' + word + ' · ' + moat.scores[word] + ' / 32',
+        title: L('32 子句局部陷阱', 'The 32-clause moat'), sub: moatLabel(word),
         model: L('从 21 翻转任一位都少满足一个子句。', 'Any single-bit flip from 21 loses one satisfied clause.'),
         legend: [['cy', L('唯一解', 'Unique solution')], ['mg', L('单比特邻点', 'One-bit neighbors')]],
         rows: [
@@ -925,7 +926,8 @@ function mount() {
     summary = state.preset === tensorID ? 'π · 8 × 64 → ' + binary(state.step, 3) + '₂' :
       state.preset === registerID ? 'b' + view.rows[1][1] :
         state.preset === zeckID ? 'p = ' + [2, 3, 5, 7][state.step] + ' · ' + zeck.fields[state.step] :
-          state.preset === machineID ? 't = ' + state.step : view.rows[0][1];
+          state.preset === machineID ? 't = ' + state.step :
+            state.mode === 'moat' ? view.sub : view.rows[0][1];
     inspect(null);
     $('stageTitle').textContent = view.title;
     $('stageSub').textContent = state.lens === 'num' ? view.sub : view.model;
