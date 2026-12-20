@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ce93ede7ce59fce1af9f2fea339c7c601e9c5720",
-  "pinned_at": "2026-12-20T15:03:28Z",
+  "commit": "b31c6190697af5e49d2b324c57b648906b985df6",
+  "pinned_at": "2026-12-20T16:42:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21699,6 +21699,19 @@
       "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
       "line": 301,
       "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/OneSidedSurvivalCorrection.exists_optimal_cutoff": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/OneSidedSurvivalCorrection",
+      "name": "CostTransport.OneSidedSurvivalCorrection.exists_optimal_cutoff",
+      "kind": "theorem",
+      "statement_id": "sha256:da7ffc4e76604a95fbe0cb723b8187874b662c5b154fc58b705fc67fd1f58d6d",
+      "line": 201,
+      "signature": "theorem exists_optimal_cutoff (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (Δ : ℝ≥0) {c : ℝ} (hc : 0 < c) (hμ : ∀ᵐ w ∂μ, 0 < w ∧ w ≤ c) (hν : ∀ᵐ w ∂ν, c ≤ w) (hcapacity : ν.real univ ≤ (Δ : ℝ) * μ.real univ) : ∃ q ∈ Icc 0 c, ∃ a ∈ Icc 0 (Δ : ℝ), let f : ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -46523,6 +46536,32 @@
       "statement_id": "sha256:57cc9a889359338519752b60e6a22a42e6fa08232e9f2df6eac8f7541d530263",
       "line": 488,
       "signature": "theorem pell_family_attains (n : ℕ) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_completion_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.ThreeBitPhaseCone.phase_completion_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:00a33cb802c2de356595496a444a7aedf5e85da074cecbb3a938384554111f55",
+      "line": 69,
+      "signature": "theorem phase_completion_iff (a b c d e f t : ℝ) : (∃ u v w x y z k : ℝ, (0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ w ∧ 0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z ∧ 0 ≤ k) ∧ a = u + w + y + k ∧ b = v + w + z + k ∧ c = u + v + y + z ∧ d = x + y + z + k ∧ e = u + w + x + z ∧ f = v + w + x + y ∧ t = u + v + x + k) ↔ max (max (b + d + f - a - c - e) (a + d + e - b - c - f)) (max (a + b + c - d - e - f) (c + e + f - a - b - d)) ≤ t ∧ t ≤ min (a + b + e + f - c - d) (min (a + c + d + f - b - e) (b + c + d + e - a - f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_spectrum_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.ThreeBitPhaseCone.phase_spectrum_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:00a33cb802c2de356595496a444a7aedf5e85da074cecbb3a938384554111f55",
+      "line": 28,
+      "signature": "theorem phase_spectrum_iff (a b c d e f t u v w x y z k : ℝ) : ((0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ w ∧ 0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z ∧ 0 ≤ k) ∧ a = u + w + y + k ∧ b = v + w + z + k ∧ c = u + v + y + z ∧ d = x + y + z + k ∧ e = u + w + x + z ∧ f = v + w + x + y ∧ t = u + v + x + k) ↔ ((b + d + f - a - c - e ≤ t ∧ a + d + e - b - c - f ≤ t ∧ a + b + c - d - e - f ≤ t ∧ c + e + f - a - b - d ≤ t ∧ t ≤ a + b + e + f - c - d ∧ t ≤ a + c + d + f - b - e ∧ t ≤ b + c + d + e - a - f) ∧ u = (a + c + e + t - b - d - f) / 4 ∧ v = (b + c + f + t - a - d - e) / 4 ∧ w = (a + b + e + f - c - d - t) / 4 ∧ x = (d + e + f + t - a -",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
