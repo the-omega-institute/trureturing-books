@@ -204,13 +204,21 @@ r_s=\sum_{m\cdot s=1}w_m,\qquad
 4w_m=-\sum_{s=1}^7(-1)^{m\cdot s}r_s\quad(m\ne0).
 $$
 
-A short count gives the inverse (hand derivation). Each mask reverses four signs. Two distinct nonzero masks reverse exactly two signs in common. The signed sum keeps four copies of the selected weight and cancels two positive against two negative copies of every other weight. Exchanging differences and masks gives the same count, so substitution recovers every rate. Write $A_m=-\sum_{s=1}^6(-1)^{m\cdot s}r_s$. Nonnegativity of the seven weights gives exactly four lower bounds and three upper bounds,
+::: {.theorem #thm-ch38-three-bit-phase-cone title="Inverting the three-bit phase weights and completing the rates" lean="D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_spectrum_iff,D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_completion_iff"}
+Use the three-bit expansions of $1,\ldots,7$ as indices. For arbitrary real $r_1,\ldots,r_7$, put $A_m=-\sum_{s=1}^6(-1)^{m\cdot s}r_s$. Nonnegative real weights $w_m$ satisfying the first equation above exist if and only if
 
 $$
 \max_{m\cdot7=1}(-A_m)\le r_7\le\min_{m\ne0,\ m\cdot7=0}A_m .
 $$
 
-If the left endpoint exceeds the right, the data rule out this model. If the first six rates are all $1$, masks with an odd number of ones give $4w_m=r_7$, and the remaining nonzero masks give $4w_m=2-r_7$. Every point in $0\le r_7\le2$ is attainable. At $t=\log 2$ the six classes retain half their coherence, while a simultaneous flip of all three bits can retain anything from $1/4$ to $1$. The incidence of the twelve arcs leaves the choice of dynamics open.
+When these conditions hold, the unique solution is given by $4w_m=A_m-(-1)^{m\cdot7}r_7$.
+:::
+
+::: proof
+Each nonzero mask reverses four signs. Two distinct nonzero masks reverse exactly two signs in common. The signed sum keeps four copies of the selected weight and cancels two positive against two negative copies of every other weight. Exchanging masks and differences gives the same count, so substitution recovers all seven rates. The four odd-weight masks give lower bounds and the three even-weight masks give upper bounds. Zero weights are allowed at the endpoints. The full proof is checked by the Lean kernel.
+:::
+
+**Hand derivation.** If the left endpoint exceeds the right, the data rule out this model. If the first six rates are all $1$, masks with an odd number of ones give $4w_m=r_7$, and the remaining nonzero masks give $4w_m=2-r_7$. Every point in $0\le r_7\le2$ is attainable. At $t=\log 2$ the six classes retain half their coherence, while a simultaneous flip of all three bits can retain anything from $1/4$ to $1$. The incidence of the twelve arcs leaves the choice of dynamics open.
 
 **What can a snapshot tell us?** Try $r_7=3$. Put $q=e^{-t}$ and arrange the retention factors in the matrix $C_{ij}=q^{r_{i\oplus j}}$. Applying it to the eight Walsh sign vectors gives eigenvalues $1+6q+q^3$, $1-q^3$ (fourfold) and $1-2q+q^3$ (threefold). At $q=1/2$ all are positive. Dividing them by eight gives the mixing probabilities of the eight phase gates. Earlier, at $q=3/4$, the last eigenvalue is $-5/64$. Even a uniform superposition would then give an output with a negative eigenvalue. A valid channel at one instant therefore need not give a valid exponential trajectory (hand derivation).
 
