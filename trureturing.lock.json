@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6cd5bd955099baf84a578b746afab951645a2901",
-  "pinned_at": "2026-12-20T11:43:57Z",
+  "commit": "0ea173a1e57c0a178b190658d2f1f29a0d2628ea",
+  "pinned_at": "2026-12-20T12:44:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -25760,7 +25760,12 @@
       "kind": "theorem",
       "statement_id": "sha256:aa98f3d97aefae1bd76833f5e8f63d71879209a9a35f8af5d9afd5f31ebb96f7",
       "line": 30,
-      "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P"
+      "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/FourLabelledThroatInverse.sharp_four_output_floor": {
       "module": "D5/S3/Observer/Conditioning/FourLabelledThroatInverse",
@@ -25867,7 +25872,12 @@
       "kind": "theorem",
       "statement_id": "sha256:3f5c4b4b02725207465bb0c62306aff4a64749dd34ba2d0ddc22474594f18b1c",
       "line": 148,
-      "signature": "theorem unread_state_orthogonal_projection (hP : IsRecordMeasurement P) : (forall X, unreadState P (unreadState P X) = unreadState P X) /\\ (forall X Y, Matrix.trace ((unreadState P X)ᴴ * Y) = Matrix.trace (Xᴴ * unreadState P Y)) /\\ Set.range (unreadState P) = {X | forall i j, i ≠ j -> P i * X * P j = 0} /\\ (forall X, X = unreadState P X + (X - unreadState P X) /\\ Matrix.trace ((unreadState P X)ᴴ * (X - unreadState P X)) = 0) /\\ (forall X, hilbertSchmidtSquare X = hilbertSchmidtSquare (unreadState P X) + hilbertSchmidtSquare (X - unreadState P X))"
+      "signature": "theorem unread_state_orthogonal_projection (hP : IsRecordMeasurement P) : (forall X, unreadState P (unreadState P X) = unreadState P X) /\\ (forall X Y, Matrix.trace ((unreadState P X)ᴴ * Y) = Matrix.trace (Xᴴ * unreadState P Y)) /\\ Set.range (unreadState P) = {X | forall i j, i ≠ j -> P i * X * P j = 0} /\\ (forall X, X = unreadState P X + (X - unreadState P X) /\\ Matrix.trace ((unreadState P X)ᴴ * (X - unreadState P X)) = 0) /\\ (forall X, hilbertSchmidtSquare X = hilbertSchmidtSquare (unreadState P X) + hilbertSchmidtSquare (X - unreadState P X))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective": {
       "module": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread",
@@ -52489,7 +52499,7 @@
       "module": "D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula",
       "name": "D5.S3.Weil.ZetaExplicit.MontgomeryFullFormula.full_montgomery_explicit_formula",
       "kind": "theorem",
-      "statement_id": "sha256:a375da2f18ec0db2c45a3ca92bb12460b6d721c511f431d173cc09c10353c12d",
+      "statement_id": "sha256:1ee4cd99df2872270fe8ac2634fecc6c7c7d219c18865d9e0644a5a3deaaefe5",
       "line": 826,
       "signature": "theorem full_montgomery_explicit_formula (x t : ℝ) (hx : 1 ≤ x) : let L",
       "axioms": [
@@ -52502,9 +52512,35 @@
       "module": "D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder",
       "name": "D5.S3.Weil.ZetaExplicit.MontgomeryGammaRemainder.centered_gamma_integral_bound",
       "kind": "theorem",
-      "statement_id": "sha256:c58f460abfdd9bae4ba7e79627b674234ac4855cf8f2f878b4765286d4a259cf",
-      "line": 150,
+      "statement_id": "sha256:eae119aadd892b03656755fb2934c6801ef619c05261d4186227a6a85e3e1bbe",
+      "line": 146,
       "signature": "theorem centered_gamma_integral_bound (x t : ℝ) (hx : 1 ≤ x) : ‖centeredGammaResidual x t‖ ≤ gammaRemainderBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.pole_pair_bound": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryPoleReflection.pole_pair_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:8d6c83ef6a9a6f8bd224b32887750f904fc9e8a9f00f945c60aadc8373e58f9f",
+      "line": 148,
+      "signature": "theorem pole_pair_bound (x t : ℝ) (hx : 1 ≤ x) : ‖Zeta23.paperFT (montgomeryTest x t) (I / 2) + Zeta23.paperFT (montgomeryTest x t) (-I / 2)‖ ≤ 2 * (Real.sqrt x + 1 / Real.sqrt x) / (t ^ 2 + 3 / 4) ∧ ‖Zeta23.paperFT (montgomeryTest x 0) (I / 2) + Zeta23.paperFT (montgomeryTest x 0) (-I / 2)‖ = 8 * (Real.sqrt x + 1 / Real.sqrt x) / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.reflected_prime_bound": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryPoleReflection.reflected_prime_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:8d6c83ef6a9a6f8bd224b32887750f904fc9e8a9f00f945c60aadc8373e58f9f",
+      "line": 195,
+      "signature": "theorem reflected_prime_bound (x t : ℝ) (hx : 1 ≤ x) : ‖∑' n, negativePrimeTerm x t n‖ ≤ (-deriv riemannZeta (3 / 2) / riemannZeta (3 / 2)).re / x ∧ ‖∑' n, negativePrimeTerm x 0 n‖ = (-deriv riemannZeta (3 / 2) / riemannZeta (3 / 2)).re / x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
