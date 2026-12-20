@@ -139,12 +139,14 @@ summary { cursor: pointer; color: var(--cyan); }
   #phases { flex-wrap: nowrap; gap: 6px; }
   #phases span { flex: 1 1 0; }
   .tour .what { font-size: 12px; }
+  :root[data-embed][data-figure] .lab .tour { padding-block: 2px; row-gap: 2px; }
+  :root[data-embed][data-figure] .lab .center { gap: 4px; }
 }
 @container (max-width: 500px) {
   .stage .hud-tl { top: 4px; left: 6px; line-height: 1.2; }
   .stage .hud-tr { top: 4px; right: 6px; }
   .stage .hud-tl .big, .stage .hud-tl .sub, .stage .hud-bl { font-size: 12px; }
-  .stage select.chip { max-width: 156px; padding-inline: 2px; font-size: 11px; }
+  .stage select.chip { min-height: 38px; max-width: 156px; padding-inline: 2px; font-size: 11px; }
   #stage:has(select:not([hidden])) .hud-tl { max-width: calc(100% - 174px); }
   .stage .hud-bl:has(#stageDuality:not([hidden])) {
     left: 6px;
