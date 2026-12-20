@@ -493,4 +493,4 @@
   - [P.3 Signed Fourier records and address dereferencing](ch38-s01-s03-signed-fourier-records.md)
 - [Appendix Q Marked ADM Radiation Constraints and Critical Quantum Dynamics](appendix-q.md)
 - [Appendix R. Orbit distance and retained moments of product-flat Gram matrices](appendix-r.md)
-- [Appendix S Proof Strength of OQR-0, Counting-Network Multiplier Certificates and Sequential Induction Certificates](appendix-s.md)
+- [Appendix S Proof Strength of OQR-0 and Certificate Constructions: Multipliers, Sequential Circuits and Cellular Automata](appendix-s.md)
