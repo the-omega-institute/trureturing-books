@@ -112,6 +112,14 @@
 在有限维实坐标空间的单位球面上，固定一个坐标为零，并为其余坐标各指定一个符号，由此得到一面坐标壁。一个闭符号区域包含该壁，当且仅当其余坐标的符号都与该壁一致。垂直于壁的坐标的两种符号标签给出两个不同的闭区域，交集恰是该壁。在三维情形，每面坐标壁由这两个卦限共享。
 :::
 
+::: {.theorem #thm-ch38-spherical-coordinate-counts title="六个极点、十二面坐标壁与八个卦限" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.pole_count D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.chamber_wall_counts D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.coordinate_circle_intersection"}
+在三维实坐标空间的单位球面上，六个带符号的单位轴向量给出六个互异极点。遍历三种省略轴的选择并指定其余两轴的符号，得到十二面互异的闭坐标壁。为三条轴都指定符号，得到八个互异的闭卦限。两个不同的坐标大圆相交于余下轴上的两个相反极点。
+:::
+
+::: {.theorem #thm-ch38-spherical-coordinate-arc-length title="闭坐标壁的四分圆弧参数化与弧长" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.wall_eq_arc D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.arc_injective D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.unit_speed D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.scaled_arc_length"}
+固定一面闭坐标壁。它等于沿两条保留轴作带符号的余弦和正弦参数化在 $[0,\pi/2]$ 上的像。参数化在该区间单射，在整个实轴上的导数模为一。对任意 $R\ge 0$，把参数曲线乘以 $R$ 后，其速度在 $[0,\pi/2]$ 上的积分为 $R\pi/2$。
+:::
+
 ::: {.theorem #thm-ch38-spherical-simplex-polar title="球面单形等于其内极对偶的判据" lean="D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff"}
 设 $(b_i)_{i\in I}$ 是实内积空间的一组有限单位向量基。单位内法向量 $n_i$ 满足 $\langle n_i,b_j\rangle=0$（$j\ne i$）以及 $\langle n_i,b_i\rangle>0$。在单位球面上，以 $\langle n_i,x\rangle\ge0$ 定义 $\Delta$，以对所有 $x\in\Delta$ 成立的 $\langle x,y\rangle\ge0$ 定义 $\Delta^*$。那么 $\Delta^*=\Delta$ 作为点集成立，当且仅当每个 $n_i=b_i$ 且该基为标准正交基。
 :::

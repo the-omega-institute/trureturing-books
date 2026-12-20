@@ -112,6 +112,14 @@ Anchored on these declarations, the second and third theses of our epigraph—**
 On the unit sphere of a finite-dimensional real coordinate space, fix a wall by setting one coordinate to zero and assigning a sign to each remaining coordinate. A closed sign chamber contains that wall exactly when it agrees with every assigned sign. The two sign labels for the coordinate normal to the wall give two distinct chambers. Their intersection is precisely the wall. In three coordinates this gives the two octants sharing each coordinate wall.
 :::
 
+::: {.theorem #thm-ch38-spherical-coordinate-counts title="Six poles, twelve coordinate walls, and eight chambers" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.pole_count D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.chamber_wall_counts D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.coordinate_circle_intersection"}
+On the unit sphere in real three-dimensional coordinate space, the signed coordinate vectors give six distinct poles. Omitting one axis and assigning signs on the other two gives twelve distinct closed walls. Assigning signs on all three axes gives eight distinct closed chambers. Two different coordinate great circles meet in the two opposite poles of the remaining axis.
+:::
+
+::: {.theorem #thm-ch38-spherical-coordinate-arc-length title="Quarter-arc parameterization and length of a closed coordinate wall" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.wall_eq_arc D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.arc_injective D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.unit_speed D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.scaled_arc_length"}
+Fix a closed coordinate wall. It is the image on $[0,\pi/2]$ of the signed cosine and sine parameterization along the two retained axes. The parameterization is injective on this interval and its derivative has norm one for every real parameter. For every $R\ge 0$, the integral of the speed of the curve scaled by $R$ over $[0,\pi/2]$ is $R\pi/2$.
+:::
+
 ::: {.theorem #thm-ch38-spherical-simplex-polar title="When a spherical simplex equals its inward polar" lean="D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff"}
 Let $(b_i)_{i\in I}$ be a finite basis of unit vectors in a real inner-product space. Assume the unit inward normal $n_i$ satisfies $\langle n_i,b_j\rangle=0$ for $j\ne i$ and $\langle n_i,b_i\rangle>0$. Define $\Delta$ by the inequalities $\langle n_i,x\rangle\ge0$ on the unit sphere, and $\Delta^*$ by the inequalities $\langle x,y\rangle\ge0$ for all $x\in\Delta$, with $y$ on the same sphere. Then $\Delta^*=\Delta$ as sets if and only if every $n_i=b_i$ and the basis is orthonormal.
 :::
