@@ -201,6 +201,7 @@ async function probeBitboard(label, point, expected) {
   }, point);
   await page.mouse.move(...position);
   equal(label + ' hover text', (await page.locator('#probe').innerText()).replace(/\s+/gu, ' '), expected);
+  return position;
 }
 
 async function fractionalClock() {
@@ -405,6 +406,10 @@ async function controls(lang) {
     equal(label + ' value operation ' + step, [(await state()).step, (await readout())[1], await strip()], [step, word, ['0x0000000000007fff', '→', word]]);
     await bitboardColors(label, step);
     await probeBitboard(label + ' value operation ' + step, bit44, '44 = 8 × 5 + 4 · 0 → ' + (step === 5 ? 0 : 1));
+    const bit43 = await probeBitboard(label + ' unchanged odd bit at step ' + step,
+      [2.25, -1.25, 1.25], '43 = 8 × 5 + 3 · 0 → 0');
+    await page.mouse.click(...bit43);
+    equal(label + ' tapping bit 43 keeps operation ' + step, (await state()).step, step);
     await page.locator('#lensToggle [data-lens="model"]').click();
     await settle(page);
     const model = await page.locator('#stageDetail').textContent();
@@ -432,12 +437,19 @@ async function controls(lang) {
 
   await choose(CARDS[2].id);
   await cardReadout(label, CARDS[2]);
+  const pressedJumps = () => page.locator('#choices [aria-pressed="true"]').evaluateAll(nodes => nodes.map(n => n.dataset.jump));
+  await choose(CARDS[2].id);
+  equal(label + ' reselecting FRACTRAN keeps halt selected', [(await state()).step, await pressedJumps()], [25, ['25']]);
+  await jump('next');
+  equal(label + ' next at halt keeps halt selected', [(await state()).step, await pressedJumps()], [25, ['25']]);
   await jump(0);
   equal(label + ' start FRACTRAN at 108', [(await state()).step, (await readout())[0]], [0, '108']);
-  await jump('next');
-  equal(label + ' next FRACTRAN step', [(await state()).step, (await readout())[0]], [1, '594']);
   await jump('previous');
-  equal(label + ' previous FRACTRAN step', [(await state()).step, (await readout())[0]], [0, '108']);
+  equal(label + ' previous at zero selects the start chip only', [(await state()).step, await pressedJumps()], [0, ['0']]);
+  await jump('next');
+  equal(label + ' next FRACTRAN step', [(await state()).step, (await readout())[0], await pressedJumps()], [1, '594', []]);
+  await jump('previous');
+  equal(label + ' previous FRACTRAN step', [(await state()).step, (await readout())[0], await pressedJumps()], [0, '108', ['0']]);
   await handle.click();
   equal(label + ' pointer use leaves the handle focused', await page.evaluate(() => document.activeElement.id), 'stageHandle');
   await page.keyboard.press('Space');

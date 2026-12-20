@@ -1125,15 +1125,22 @@ function mount() {
     tap = null;
     const bounds = $('cv').getBoundingClientRect();
     const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+    let nearest, nearestDistance = Infinity;
     for (const target of targets) {
       if (target.pitch) {
         const u = Math.floor((x - target.x) / target.pitch), v = Math.floor((y - target.y) / target.pitch);
         if (u >= 0 && u < 8 && v >= 0 && v < 8) return setSample(u + 8 * v);
-      } else if (Math.hypot(x - target.x, y - target.y) <= target.r) {
-        if (target.bit != null) return setSample(state.sample ^ (1 << target.bit));
-        return setStep(target.step);
+      } else {
+        const distance = Math.hypot(x - target.x, y - target.y);
+        if (distance <= target.r && distance < nearestDistance) {
+          nearest = target;
+          nearestDistance = distance;
+        }
       }
     }
+    if (!nearest) return;
+    if (nearest.bit != null) return setSample(state.sample ^ (1 << nearest.bit));
+    return setStep(nearest.step);
   });
 
   function updateHandle() {

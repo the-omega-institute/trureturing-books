@@ -305,11 +305,14 @@ function start(TRV) {
   const jumps = kit.chips(choices, 'jump', (value) => {
     if (value === 'previous' || value === 'next') {
       seek(currentStep() + (value === 'previous' ? -1 : 1));
+      // These commands are momentary, even when the clock stays at an endpoint.
+      jumps.set(currentStep(), true);
     } else seek(Number(value));
   });
 
   function showPreset(id) {
     presetId = id;
+    cachedReadout = ''; // Rebuilding the choices also replaces their pressed states.
     const preset = PRESETS[id];
     clock.pause();
     clock.setMax(preset.max, true);
@@ -388,7 +391,7 @@ function start(TRV) {
         text: i + ' = 8 × ' + (i >> 3) + ' + ' + (i & 7) + (step >= 5 ?
           '   ·   ' + Number(hasBit(SAMPLE, i)) + ' → ' + Number(hasBit(BIT_FRAMES[step], i))
           : '   ↔   ' + (microX ? i ^ 1 : transposeIndex(i))),
-        step: i === 21 ? 3 : i === 42 ? 4 : i === 43 ? 1 : undefined
+        step: step >= 5 ? undefined : i === 21 ? 3 : i === 42 ? 4 : i === 43 ? 1 : undefined
       });
       // An eight-sided socket at each address, separated even in the unfolded view.
       const { vertices, faces } = groups.get(role);

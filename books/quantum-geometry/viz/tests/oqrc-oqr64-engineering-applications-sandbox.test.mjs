@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+import { openStill, playsAfter, routeLocalFonts, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'oqrc-oqr64-engineering-applications-sandbox';
@@ -142,6 +142,7 @@ async function exactChecks() {
       equal('Insufficient 5 slots skip the entire transaction', (await readouts()).slice(0, 2), ['[3, 2, 1, 2, 0, 1]', 'tx₃ skipped']);
     }
   }
+  await additionTapChecks();
 
   await choose('preset', PRESETS[3]);
   rows = await readouts();
@@ -254,6 +255,30 @@ async function exactChecks() {
         [String(to), to + ' / 7', 'MODEL · ' + workloads[to], 'false']);
     }
   }
+}
+
+async function additionTapChecks() {
+  const touchContext = await T.browser.newContext({ viewport: { width: 640, height: 280 }, hasTouch: true, locale: 'en-US' });
+  await routeLocalFonts(touchContext, T.origin);
+  const touch = await touchContext.newPage();
+  await T.goto(BOOK, ID, '?lang=en&preset=' + PRESETS[2], touch);
+  await settle(touch);
+  await touch.locator('#experiment').selectOption('addition');
+  await settle(touch);
+  await touch.locator('#stageHandle').tap();
+  await settle(touch);
+  const canvas = touch.locator('#stage.is-expanded #cv');
+  const targets = await touch.evaluate(() => window.__VIZ_API__.getTargets());
+  equal('Short landscape exposes all nine addition arrows', targets.length, 9);
+  for (const [i, { x, y }] of targets.entries()) {
+    await canvas.tap({ position: { x, y } });
+    await settle(touch);
+    const step = i + 1;
+    equal('Short landscape arrow ' + step + ' selects its pool',
+      [await touch.locator('#lam').inputValue(), JSON.parse(await touch.locator('#readouts .key dd').textContent())],
+      [String(step), [Math.max(4 - step, 0), Math.min(5, 9 - step), step]]);
+  }
+  await touchContext.close();
 }
 
 async function stillChecks() {
