@@ -156,6 +156,36 @@
 **实验卡 38.32d · $L = 2$ 下 $1$（二进制可见角）$+ 7$（$56$ 格超椅零重叠八分裂 $1 \times 7 + 7 \times 7$）$= 8$ 场（`LEAN ✓` / `NUM` / `ARGUED` / `MODEL`）。** 拖动揭角与爆炸剖分滑块，将 $[0,4)^3$ 右上前 $\frac{1}{8}$ 二进制块 $\{2,3\}^3$（$8$ 格，`MODEL` 可见广义相对论角）缓缓提起，并把余下 $56$ 格无修饰超椅骨架 $\mathcal{C}^{(2)}$ 无重叠无漏格展开为 $1$ 座中心 $7$-格椅 $\mathcal{C}_{\mathrm{center}}$ 加 $7$ 座外卦限 $7$-格椅（显式区分无修饰 $C_3$ 骨架与 Tsiokos 浮雕单砖 `Chair44`／`Superchair44`）。
 :::
 
+**把第 42 格翻到第 21 格。** [§38.27.1](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md#sec-ch38-27-1) 的莫顿数位是 $2g_k+p_k$。对角集 $\{0,3\}^3$ 和刚才揭下的角 $\{2,3\}^3$ 只共享一个格点。要把两种分法接起来，先取三位跃迁量 $s=G\oplus P$，再将跃迁商的高位逐轴翻转（手工推导）：
+
+$$
+x_k=2(1-s_k)+p_k,\qquad p_k=x_k\bmod 2,\qquad
+g_k=p_k\oplus(1-\lfloor x_k/2\rfloor).
+$$
+
+对角 $s=0$ 恰好填满移除角。其余每个 $s$ 占一个八格块，落在中央盒 $\{1,2\}^3$ 的唯一一格满足 $P=s$，即 $G=0$。记 $E_{GP}=|G\rangle\langle P|$。中心椅收齐七个 $E_{0s}$，每把外椅留下七个 $E_{G,G\oplus s}$，其中 $G\ne0$。例如原地址 $42$ 的 $E_{70}$ 落在 $(0,0,0)$，取伴随后，原地址 $21$ 的 $E_{07}$ 落在 $(1,1,1)$。这里换的是格号，未要求保留最近邻关系。
+
+**八把椅子各做同一件事会怎样？** 设复线性演化固定八个对角矩阵单位，各椅内独立施以同一个七阶矩阵 $B$，并保持厄米性（模型假设）。中心椅按 $s$ 编号，外椅按 $G$ 编号。对任意中心格 $E_{0s}$，先取伴随再演化，结果只在外椅 $s$ 内。若先演化时混入了别的中心格，取伴随后便会落到别的外椅。两种次序必须相同，所以 $B$ 只能是对角矩阵。中心格与其伴随的局部编号同为 $s$，相应系数为实数。任取不同的非零编号 $a,b$，$E_{ab}$ 和 $E_{ba}$ 同属外椅 $a\oplus b$，两系数又须相等。故 $B=cI_7$（手工推导）。这就得到 [§38.19.1](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-19-1) 的统一缩放形式。
+
+$$
+\Phi_c(\rho)=c\rho+(1-c)\operatorname{diag}(\rho).
+$$
+
+对均匀叠加态 $J_8/8$，输出的两个本征值为 $(1+7c)/8$ 和 $(1-c)/8$（七重）。所以量子信道要求 $-1/7\le c\le1$。反过来，以前一个本征值为恒等操作的概率，以后一个为每个非零三位掩码 $t$ 的概率，施加相位门 $|G\rangle\mapsto(-1)^{t\cdot G}|G\rangle$。每个非零差分在七个掩码中得到三个正号、四个负号，平均正是 $c$。取非负保留率时才有书中的 $c=1-\eta$，$0\le\eta\le1$。几何剖分给出了配对关系，未规定演化规则或强度。
+
+**为什么 56 格可以互换？** 还可直接检验两种重标（手工推导）。设量子信道固定各计算基投影。每个 Kraus 算子把每个基向量送进原来的一维空间，因为各项正矩阵之和只支撑在该空间。因此信道逐格相乘。要求先重标后演化与先演化后重标等价。第一种重标 $T$ 翻转第 0 位。第二种先循环三轴再用第 0 位控制第 1 位做 CNOT。按低位在前书写，后者为
+
+$$
+L(x_0,x_1,x_2)=(x_2,x_0\oplus x_2,x_1),\qquad
+1\to2\to4\to3\to6\to7\to5\to1.
+$$
+
+$L^jTL^{-j}$ 平移 $L^j(1)$，所以能作全部八种异或平移。每个不同端点的有序对 $(G,P)$ 恰由一种 $x\mapsto G\oplus L^j x$（$0\le j<7$）从 $(0,1)$ 送达，取 $L^j(1)=G\oplus P$ 即可。于是 $8\times7$ 个变换逐一对应 $56$ 格，协变性迫使这些格的系数相等。
+
+单个置换办不到。若有多个轨道，将一个轨道和它的补集分成两块再捏合就与它交换。若是一个八循环，沿环均匀随机选用相邻配对的两种交错分法，按所选对捏合。相邻相干保留一半，非邻相干全消失，平均信道仍与八循环交换。
+
+**三轴从哪里来？** 换码可在任意 $d\ge1$ 位上施行，给出 $4^d-2^d$ 个非对角格。沿用 [§32.9.1](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md#sec-ch32-09-1) 的条件，要求整个二向量空间和向量空间线性同构，$\binom d2=d$ 才选出 $d=3$ 和 $4^3=64$。下面固定三轴，改变格块的尺度。
+
 ::: {.theorem #thm-ch38-bare-chair-quotient title="无修饰椅形的商映射、纤维与总格数" lean="D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_mem,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_fiber_card,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_recovery"}
 取正整数 $h$。沿用 [@thm-ch38-bare-chair-subdivision] 的整格椅形 $C(h)$，并令 $C_3=C(1)$。逐坐标取整数商所定义的映射 $\pi_h(x,y,z)=(\lfloor x/h\rfloor,\lfloor y/h\rfloor,\lfloor z/h\rfloor)$ 满足以下性质。
 
