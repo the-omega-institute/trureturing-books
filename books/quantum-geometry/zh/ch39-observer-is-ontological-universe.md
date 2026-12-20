@@ -8,7 +8,7 @@
 
 **“观察者即宇宙本体。”**
 
-不是宇宙本体“拥有”观察者，不是宇宙本体“演化出”观察者，甚至也不止于观察者“指向”宇宙本体；二者之间没有从属的“的”字，没有集合包含的 $\in$，也没有外部投射的 $\to$，唯有零余项、零缝隙的**本体论恒等（$\equiv$）**。本章共四十七节。冻结的 Lean 4 声明确证各自陈述的数学结论，手工推导和 `NUM` 核验给出各自范围内的精确计算，既有文献另行注明出处。本体论诠释与拟议计算架构标为 `MODEL`，尚待解决的问题标为 `OPEN`。
+不是宇宙本体“拥有”观察者，不是宇宙本体“演化出”观察者，甚至也不止于观察者“指向”宇宙本体；二者之间没有从属的“的”字，没有集合包含的 $\in$，也没有外部投射的 $\to$，唯有零余项、零缝隙的**本体论恒等（$\equiv$）**。本章共五十一节。冻结的 Lean 4 声明确证各自陈述的数学结论，手工推导和 `NUM` 核验给出各自范围内的精确计算，既有文献另行注明出处。本体论诠释与拟议计算架构标为 `MODEL`，尚待解决的问题标为 `OPEN`。
 
 1. **全域 `p ≡ *p` 与无底物的自指域**：拆除寄存器与被动内存的二元边界，确立点即映射、状态即算子的 $\psi \equiv \psi(\psi)$ 本体恒等，并锁定系数取自 $\{0, 1\}$ 的二元分式自应用唯一“存活（`.live`）”的黄金 $\varphi$ 判别式 $\Delta = 5$；
 2. **终结“物自体”与无刀则无晶**：给出源类型的全纤维分解、非负实数的全尺度黄金线程单射，以及有限字接受当且仅当无相邻 `11`；再在 `MODEL` 中将静态晶格读作自指正交比量凝结的驻波节面；
@@ -57,6 +57,10 @@
 45. `OrthoLisp-64` 将无指针同像语法树编码在单个 64 位字中，并给出有界求值规则。 [§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)
 46. `OQR-0` 在合法切口上直接比较真值表，复用已证导线等价来核验宽电路。 [§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)
 47. 拟议的非冯·诺依曼空间代数架构将这些部件串联起来。相同输入顺序下，真值字精确等于逻辑 `6-LUT` 的 `INIT`。FPGA 集成与物理网格仍属 `OPEN`。 [§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
+48. 分形同构层级通过无指针 `bits 42..63` 升降梯在全尺度复用 `ChairTile64` 与免进位算子，并在全部 `256 / 256` 种洁净母窗／膨胀子砖态上精确满足 `1 : 2` 时空重整化交换律（`NUM` / `MODEL`）。 [§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
+49. 分形同像原胞自动机以八砖 `1 : 4` 占据重整交换律、`bit 3` 克莱因同像穿墙及闭合六格 `Rule 110` 环的 `OQR-0` 单拍求值（`41` 可达态对比 `23` 个伊甸园态）对照传统平铺元胞自动机（`NUM` / `MODEL`）。 [§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
+50. 归还环绕 `bit 42 = (2,2,2)` 的 `7-bit` 领口砖将 `ChairTile64` 剖分为三条 `21-bit` 正交信道加单一针孔（`64 = 3 × 21 + 1`），使 `(2 × 2)³` 笛卡尔标架对偶配对 $\mathbb{PG}(2,\mathbb{F}_4)$ 二十一光纤极图卡与十层脊 `0x0AAAAAAAAAAAAAAA`（`NUM` / `MODEL`）。 [§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
+51. 纯 `(2, ·³)` 四项余积展开式 $42 = 2^3 \times 2 + 2^{2^2} + 2^3 + 2 = 16 + 16 + 8 + 2$ 消去外来素数 `5`，借 $2^d \times 2 = 2^{2^2}$ 唯一锁定三维 $d = 3$，并以 `bits 0..41`（`0x000003FFFFFFFFFF`）加 `1` 直抵虫洞 `bit 42`（`NUM` / `MODEL`）。 [§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
 
 ::: {.figure src="ch38-overview"}
 **图 38。全域无底物自指恒等、黄金切投无相邻一序列与圆周平方双覆叠提升。** 第 I 栏，灰色的指针寄存器 `ptr` 与它和内存之间的虚线隔墙被划掉，每一格 $p$ 都有一支青色箭头离开它又回到它自己——全域 `p ≡ *p`；第 II 栏，琥珀色的刀周围的淡青带子里亮着一串青色格点，带子外什么也没有，这些点投到刀上排成的长短段，短段记 $1$、长段记 $0$，没有相邻的 `11`；第 III 栏，下面的青色箭头在底圈 $z$ 上从 $1$ 出发绕满一整圈，上面紫色的唯一提升从 $w = +1$ 出发只走了半圈，停在 $-1$，两圈之间是平方映射 $z = w^2$。第 I、II 栏是本章模型诠释（`MODEL`）的示意；第 III 栏是 [@thm-ch39-double-cover-no-section-and-720-lift] 第 2 款（`LEAN ✓`），走满 $720^\circ$ 的情形见 §38.3 的实验卡。
@@ -111,3 +115,7 @@
 - [38.45 从麦卡锡 1958 年 LISP（`CAR`/`CDR` 与二元 `cons` 指针追逐）到 `OrthoLisp-64`：单枚 `u64` 内的 `52 + 12 = 64 bits` 无指针 13 节点三维同像语法树、`bit 3` 克莱因单比特 `quote`/`unquote` 编码和受限的 `META_EVAL` 分派与非结合括号手性](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)
 - [38.46 告别 MM0 公理外壳与子句归结：纯求值零公理 `NAND` 微内核 `OQR-0`、`u64` 六线 64 态并行真值表、`EvalMerge6` 切口合并与 `64-bit`（$2^{192}$ 态）进位暂存加法器等价核验](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)
 - [38.47 迈向非冯·诺依曼空间代数计算机体系结构：五项架构对照、`OQR-0` 真值字与逻辑 `6-LUT` `INIT`（`0x82D7D7D77D282828`）及拟议的无 `PC` `ChairTile64` 网格](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
+- [38.48 分形即同构多速率计算层级：消除“层间翻译税”的尺度无关算子、bit 42 无指针跨层升降梯、1 : 2 时空重整化交换律与四层 4096 空间按需聚焦](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
+- [38.49 超越经典元胞自动机：分形同像原胞自动机与六格闭合环 Rule 110 单拍后继表求值及相空间解析](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
+- [38.50 单孔虫洞极限 64 = 3 × 21 + 1（42）与穿孔射影极坐标对偶（MODEL）：九座 Chair7 锁孔、PG(2, 𝔽₄) 二十一光纤、十层虫洞脊 0x0AAAAAAAAAAAAAAA 与 2³ + 1 = 3² 奇因子桥](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
+- [38.51 纯 (2, ·³) 四项余积展开式 42 = 2³ × 2 + 2^(2²) + 2³ + 2（MODEL）：消去外来素数 5、d = 3 代码—物质容量锁合与 ChairTile64 直抵 bit 42 的前置阶梯](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
