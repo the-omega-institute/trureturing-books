@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f205b49b7ad6c1f2bf0ecbbad4eebc82d04eab46",
-  "pinned_at": "2026-12-20T09:39:55Z",
+  "commit": "988ae8e05cf9bc2862d75a68038e78b226809883",
+  "pinned_at": "2026-12-20T10:27:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11840,7 +11840,12 @@
       "kind": "theorem",
       "statement_id": "sha256:54fbe84e633a6079f45ef103bf95a7e5fc6d8971612eefcde6b1ec5950155c7b",
       "line": 73,
-      "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target"
+      "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/RefinementGeometry/RefinementUltrametric.refinementDistance_ultrametric": {
       "module": "D5/S3/ConceptDynamics/RefinementGeometry/RefinementUltrametric",
@@ -52318,6 +52323,19 @@
       "statement_id": "sha256:a375da2f18ec0db2c45a3ca92bb12460b6d721c511f431d173cc09c10353c12d",
       "line": 826,
       "signature": "theorem full_montgomery_explicit_formula (x t : ℝ) (hx : 1 ≤ x) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryGammaRemainder.centered_gamma_integral_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:c58f460abfdd9bae4ba7e79627b674234ac4855cf8f2f878b4765286d4a259cf",
+      "line": 150,
+      "signature": "theorem centered_gamma_integral_bound (x t : ℝ) (hx : 1 ≤ x) : ‖centeredGammaResidual x t‖ ≤ gammaRemainderBound",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

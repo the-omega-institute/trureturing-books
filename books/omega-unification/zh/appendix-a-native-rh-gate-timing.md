@@ -633,6 +633,13 @@ $$
 $$
 有限 Dirichlet 多项式的估计以 $T+n$ 加权 $|a_x(n)|^2$。用切比雪夫的冯·芒戈尔特累积和上界分别控制 $n\le x$ 与各二进区间 $2^k x<n\le2^{k+1}x$，得到带 $k$ 的一次因子的收敛几何级数。由绝对收敛，积分区间上的所有部分和共有一个可积上界，从而把有限截断的估计传给整个级数。当 $T$ 充分大且 $1\le x\le T$ 时，式 (2.19) 给出了完整能量更精细的渐近式。 [正向素数项均方](lean:D5/S3/Weil/ZetaExplicit/MontgomeryForwardPrimeEnergy.positive_prime_mean_square) · [式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
 
+对伽马积分，记 $g(r)=\Re\psi(1/4+ir/2)-\log\pi$。对每个实数高度 $t$ 和每个尺度 $x\ge1$，有
+$$
+\left|\frac{1}{2\pi}\int_{\mathbb R}h(r)g(r)\,dr-\frac{g(t)}{x}\right|
+\le \frac{1}{\pi}\int_{\mathbb R}\frac{8+\log(1+2|u|)}{1+u^2}\,du.
+$$
+傅里叶反演将 $h$ 对 $dr/(2\pi)$ 的积分化为 $k_{x,t}(0)=\exp(-|\log x|)=1/x$。在 $x\ge1$ 时，这一步把差 $g(r)-g(t)$ 移入积分。Binet 余项界与双伽马函数两个参数模长的双向比值，把该差的绝对值控制在 $8+\log(1+2|r-t|)$。再用精确模长 $|h(r)|=2/(1+(r-t)^2)$ 并平移 $t$，得到共同的可积上界。余项界与尺度和高度无关。要估计完整算术能量，还需控制两个极点取值和反射素数项。 [中心化伽马项的界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound) · [双伽马函数渐近式](https://dlmf.nist.gov/5.11.E2)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得

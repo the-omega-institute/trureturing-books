@@ -633,6 +633,13 @@ $$
 $$
 The finite Dirichlet bound weights $|a_x(n)|^2$ by $T+n$. Chebyshev's cumulative von Mangoldt bound controls the head $n\le x$ and each shell $2^k x<n\le2^{k+1}x$. The shell bounds form a convergent geometric sum with a linear factor in $k$. Absolute convergence gives one integrable majorant for all partial polynomials on the interval, which transfers the finite-cutoff estimate to the series. Equation (2.19) gives a more precise asymptotic for the full energy when $T$ is large and $1\le x\le T$. [Forward prime mean square](lean:D5/S3/Weil/ZetaExplicit/MontgomeryForwardPrimeEnergy.positive_prime_mean_square) · [Equation (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
 
+For the Gamma integral, write $g(r)=\Re\psi(1/4+ir/2)-\log\pi$. At every real height $t$ and scale $x\ge1$,
+$$
+\left|\frac{1}{2\pi}\int_{\mathbb R}h(r)g(r)\,dr-\frac{g(t)}{x}\right|
+\le \frac{1}{\pi}\int_{\mathbb R}\frac{8+\log(1+2|u|)}{1+u^2}\,du.
+$$
+Fourier inversion evaluates the integral of $h$ against $dr/(2\pi)$ as $k_{x,t}(0)=\exp(-|\log x|)=1/x$. This identity at $x\ge1$ puts the difference $g(r)-g(t)$ inside the integral. The Binet bound and the two ratios of the digamma argument norms bound this difference by $8+\log(1+2|r-t|)$. The exact modulus $|h(r)|=2/(1+(r-t)^2)$ gives the common integrable majorant after translating by $t$. The remainder bound is uniform in scale and height. The pole evaluations and reflected prime term still require estimates for the full arithmetic energy. [Centered Gamma bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound) · [Digamma asymptotics](https://dlmf.nist.gov/5.11.E2)
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
