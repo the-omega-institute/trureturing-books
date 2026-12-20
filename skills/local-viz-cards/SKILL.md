@@ -1484,6 +1484,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.42.3 第 1 条末（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 四壳剥离与 `8` 枚三重穿喉逃逸码段之后、第 2 条之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `telescoping-4096-peeler-73chairs-plus-8` |
 | 第三十八章 | §38.42.3 末（计算纸带与寻址体系结构三维对照总表之后、§38.42.4 之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `f16-boolean-idempotent-8-core-vs-turing` |
 | 第三十八章 | §38.42 末（转入第三十九章过渡收束段之后） | `chair44-stereoscopic-tape-u64-addressing-sandbox` 完整实验室 |
+| 第三十八章 | §38.43.1 末（第 2 条免进位 `u64` 的 64 路同步逻辑更新段之后、§38.43.2 之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `tape-pseudo-time-vs-u64-swar-lightcone` |
+| 第三十八章 | §38.43.2 第 2 条末（五枚 `popcount = 48` 显式掩码配 $-Z$ 无符号右移截断的 `288` 有向邻边模板段之后、第 3 条之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `six-wall-antibleed-384-stencil` |
+| 第三十八章 | §38.43.2 第 3 条末（`0x0000000000330033 << 42` 窗口移位与 `PEXT`/`PDEP` 母子穿喉段之后、第 4 条之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `bit42-window-shift-pext-pdep-throat` |
+| 第三十八章 | §38.43.2 末（第 4 条 `(next ^ curr) == 0` 单砖不动点检测与活跃波前位图段之后、§38.43.3 之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `xor-fixedpoint-halt-and-active-wavefront` |
+| 第三十八章 | §38.43.3 末（三类执行架构运行机制总对照表之后、§38.43.4 之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `bit21-cutvertex-pinhole-maze-11vs704` |
+| 第三十八章 | §38.43 末（转入 §38.44 过渡段之后） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
