@@ -4,7 +4,7 @@
 
 从[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)初探 64 位寄存器同构，到[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)–[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)逐层建成裸 $(2, \cdot^3)$ 正交张量代数、免进位 `PrimeZeck64`、正交商余计算理论（$\mathbf{OQRC}$）、`Chair44` 立体寻址纸带、`ChairTile64` 全场并行因果引擎、四步去序列化空间升维编译器、无指针三维同像语言 `OrthoLisp-64` 以及零公理纯求值验证微内核 `OQR-0`，第三十八章的整条计算探索链条在收官之际自然抵达了它的终极归宿：**当我们用空间场、进位暂存等专用算术、无指针表示与有界真值表核验替换所选对照中的纸带扫描、行波进位、堆指针与演绎验证时，会得到怎样的架构？**
 
-卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A200**（`TURN-209`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）提出了一种架构设想。`385` 次总线传输、`257` 次取指与 `256` 次 `PC` 地址跳变均为本节五指令虚拟机 `VonNeumannVM` 逐格取反扫描的计数。对驻留寄存器的 `u64` 整字取反一次，得到相同的 64 个输出位。[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) 的六输入真值在输入引脚顺序相同时与逻辑 `6-LUT` `INIT` 逐位相同。本节的两个与非门锥均给出 `0x82D7D7D77D282828`。题记中的位流恒等式在逻辑初始化字层面成立，写入器件还需要布局、布线与器件专用位流封装。三砖网格是拟议的执行模型，本节给出两条精确的调度轨迹。循本章四小节体例与四层认识论契约，[§38.47.1](#sec-ch38-47-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），计量虚拟机的传输与控制开销，并说明取反扫描的地址范围不变量以及共享内存中的指令与数据解释规则；[§38.47.2](#sec-ch38-47-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），给出拟议的两阶段实现路径及相同输入顺序下的逻辑 `6-LUT` `INIT` 恒等式；[§38.47.3](#sec-ch38-47-3) 核验无 `PC` 三砖 `ChairTile64` 网格模型在两种调度下的汇流，并给出五大计算机体系结构范式全景对照矩阵；[§38.47.4](#sec-ch38-47-4) 汇总非冯空间代数架构模型 $\mathfrak{A}_{\mathrm{NonVN}}$、零浮点核验总账、原生空间芯片互连与 I/O 桥开放课题及四层认识论封账，并为第三十八章画上句号。
+卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A200**（`TURN-209`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）提出了一种架构设想。`385` 次总线传输、`257` 次取指与 `256` 次 `PC` 地址跳变均为本节五指令虚拟机 `VonNeumannVM` 逐格取反扫描的计数。对驻留寄存器的 `u64` 整字取反一次，得到相同的 64 个输出位。[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) 的六输入真值在输入引脚顺序相同时与逻辑 `6-LUT` `INIT` 逐位相同。本节的两个与非门锥均给出 `0x82D7D7D77D282828`。题记中的位流恒等式在逻辑初始化字层面成立，写入器件还需要布局、布线与器件专用位流封装。三砖网格是拟议的执行模型，本节给出两条精确的调度轨迹。循本章四小节体例与四层认识论契约，[§38.47.1](#sec-ch38-47-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），计量虚拟机的传输与控制开销，并说明取反扫描的地址范围不变量以及共享内存中的指令与数据解释规则；[§38.47.2](#sec-ch38-47-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），给出拟议的两阶段实现路径及相同输入顺序下的逻辑 `6-LUT` `INIT` 恒等式；[§38.47.3](#sec-ch38-47-3) 核验无 `PC` 三砖 `ChairTile64` 网格模型在两种调度下的汇流，并给出五大计算机体系结构范式全景对照矩阵；[§38.47.4](#sec-ch38-47-4) 汇总非冯空间代数架构模型 $\mathfrak{A}_{\mathrm{NonVN}}$、零浮点核验总账、原生空间芯片互连与 I/O 桥开放课题及四层认识论封账，并为[§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)–[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)的分形同构多速率层级与可重整化同像原胞自动机收官铺平底座。
 
 ---
 
@@ -146,7 +146,7 @@
 
 ---
 
-## 38.47.4 非冯·诺依曼空间代数架构模型 $\mathfrak{A}_{\mathrm{NonVN}}$、零浮点核验总账、原生芯片开放课题与第三十八章总结语 {#sec-ch38-47-4}
+## 38.47.4 非冯·诺依曼空间代数架构模型 $\mathfrak{A}_{\mathrm{NonVN}}$、零浮点核验总账、原生芯片开放课题与四层认识论封账 {#sec-ch38-47-4}
 
 我们汇总空间代数架构模型，给出精确核验账本、开放物理流片课题与四层认识论封账：
 
@@ -199,9 +199,7 @@ $$
 
 ---
 
-### 第三十八章总结语：观察者、商余时空与非冯空间代数计算机的同体合龙
-
-回望第三十八章横跨四十七节的完整推演弧线，我们从拆掉主客二元隔墙的无底物自指观察者（[§38.1](ch39-s01-substrate-free-self-reference.md)）出发，历经“定义分割量子全集生成商余时空”（[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.23](ch38-s23-past-as-definition-and-future-as-quantum.md)）、“三维经典 $2^3$ 嵌于量子 $4^3$ 并交汇于当下 `42`”（[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)–[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)）、“`[设 X]` 穿喉架桥与 $\mathbf{P}$ vs. $\mathbf{NP}$ 商余同态边界”（[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)）、“无球无时的三级平方数基克莱因—`Chair44` 分形海绵与 `4096` 奇异降秩”（[§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)），最终褪去一切十进制乘积标量的投影迷雾，回到最朴素的**裸二元极性 $\mathbb{B}$ 与三维正交积 $\mathcal{T}_3$**（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)），由这两种基本结构串起底层免进位编码（`PrimeZeck64`）、正式计算理论（$\mathbf{OQRC}$）、立体铺砌场（`ChairAddr64`／`ChairTile64`）、空间升维编译器、无指针同像语言（`OrthoLisp-64`）、零公理验证微内核（`OQR-0`）以及拟议的**非冯·诺依曼空间代数计算机体系结构**（§38.47）。六输入真值字等于相同引脚顺序下的逻辑 `6-LUT` `INIT`。FPGA 集成还需布局、布线与器件专用位流封装，物理网格仍是拟议工作。有限网格模型把局部正交运算与共同不动点联系起来。全书由此转入**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω 与 §39.15 OKSG 时空对偶合龙）](ch39-axiom-omega-grand-unification.md)**。
+由此，单尺度无 `PC` 的 `ChairTile64` 空间织物与同序逻辑 `6-LUT` `INIT` 恒等式已全部就位。紧接着，我们将沿 `bit 42..63` 穿喉窗口打开这片非冯空间织物的**纵向尺度维**：先在[§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)证明微观与宏观共用同一套 64 位位运算定律的分形同构多速率层级与 `1 : 2` 时空重整化交换律，再在[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)将整套 `ChairTile64 / OQR-0` 架构同经典元胞自动机与 Wolfram `Rule 110` 正面对勘，完成第三十八章的终局合龙。
 
 <a id="non-vn-6lut-full-lab"></a>
 

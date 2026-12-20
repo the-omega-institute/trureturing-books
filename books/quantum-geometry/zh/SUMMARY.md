@@ -287,6 +287,8 @@
   - [38.45 从麦卡锡 1958 年 LISP（`CAR`/`CDR` 与二元 `cons` 指针追逐）到 `OrthoLisp-64`：单枚 `u64` 内的 `52 + 12 = 64 bits` 无指针 13 节点三维同像语法树、`bit 3` 克莱因单比特 `quote`/`unquote` 编码和受限的 `META_EVAL` 分派与非结合括号手性](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)
   - [38.46 告别 MM0 公理外壳与子句归结：纯求值零公理 `NAND` 微内核 `OQR-0`、`u64` 六线 64 态并行真值表、`EvalMerge6` 切口合并与 `64-bit`（$2^{192}$ 态）进位暂存加法器等价核验](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)
   - [38.47 迈向非冯·诺依曼空间代数计算机体系结构：五项架构对照、`OQR-0` 真值字与逻辑 `6-LUT` `INIT`（`0x82D7D7D77D282828`）及拟议的无 `PC` `ChairTile64` 网格](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
+  - [38.48 分形即同构多速率计算层级：消除“层间翻译税”的尺度无关算子、bit 42 无指针跨层升降梯、1 : 2 时空重整化交换律与四层 4096 空间按需聚焦](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
+  - [38.49 超越经典元胞自动机：分形同像原胞自动机与六格闭合环 Rule 110 单拍后继表求值及相空间解析](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
