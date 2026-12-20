@@ -224,6 +224,7 @@
       - [物理重叠纤维折叠与条件性](appendix-a-native-overlap-fold-geometry.md)
       - [完整 RH 谱 Gram 数据与原生实现](appendix-a-native-rh-spectral-realization.md)
         - [RH 四站路径的轴向 Spin 交叉](appendix-a-native-rh-axial-crossover.md)
+      - [原生门计时的稳定性](appendix-a-native-rh-timing-stability.md)
       - [全局 RH 谱实现与观测](appendix-a-native-rh-global-observables.md)
         - [RH 同步系数的有限观测](appendix-a-native-rh-synchronization-window.md)
         - [实际 RH 零点支撑上的有限观测](appendix-a-native-rh-actual-zero-support.md)

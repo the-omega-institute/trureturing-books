@@ -108,6 +108,10 @@
 
      在所示调度中，第一逻辑阶段求出三棵独立子树的值 `(7, 4, 3)`，第二阶段经根 `COND` 得到 $(7 \mathbin{\&} 4) \mathbin{|} ((7 \oplus 7) \mathbin{\&} 3) = \mathbf{4}$，与采用相同规则对补齐式 `cons` 链表求值的结果相同。`32 : 1` 比较链表单元的 `256 Bytes` 与寄存器字的 `8 Bytes`。
 
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="cons-vs-ortho64" height="500"}
+补齐式 `cons` 链表与 `OrthoLisp-64` 驻留单字对照（`OMEGA//ORTHOLISP-64` · `cons-vs-ortho64`）：对照 `16` 个双指针 `ConsCell`（`256 Bytes`，未计对象头，完整遍历访问 `16` 个单元）与单枚无指针 `u64` 字 `0x000307A201B2059C`（`52 + 12 = 64 bits = 8 Bytes`），两种表示按同一套有界算子规则求值均得 `4`（`NUM` / `MODEL`）。
+:::
+
 2. **核验二 · `Code == Data` 克莱因单比特翻转动态合成算子（`META_EVAL = 0xF`）**：
    首先 $\operatorname{quote}(\mathtt{0xB}) = \mathtt{0xB} \mathbin{\&} \mathtt{0x7} = \mathbf{3}$ 将三维叉积算子冻结为纯数据 `3`，而 $\operatorname{unquote}(3) = (3 \mathbin{\&} \mathtt{0x7}) \mathbin{|} \mathtt{0x8} = \mathtt{0xB}$ 将数据 `3` 重新唤醒为 `CROSS` 算子。现固定左右输入为 $\mathrm{subX} = \mathtt{0x0001}$（$\mathbf{e}_x = 1$）与 $\mathrm{subZ} = \mathtt{0x0002}$（$\mathbf{e}_y = 2$），令根算子为 `0xF`（`META_EVAL`）：
    - 当中间 `Y` 分支取数据表达式 `(xor 1 2)`（$\mathrm{subY} = \mathtt{0x2019}$，整字 $w_{\mathrm{metaCross}} = \mathtt{0x000000220190001F}$）时，`Y` 分支算出纯数据 $1 \oplus 2 = \mathbf{3}$，经 `bit 3` 穿喉唤醒为 `0xB`（`CROSS`），输出 $1 \times_{\mathbb{B}} 2 = \mathbf{4}$；
@@ -115,14 +119,26 @@
    - 边界输入 `0x0080000000E0000F` 的 `subY = 0x000E` 返回 `envX = 8`，故根 `META_EVAL` 报错。`0x0000000000F0000F` 在求值中间子树时因算子 `0xF` 报错。把后一字的根改为字面量 `0x1` 得到 `0x0000000000F00001`，此时直接返回 `1`。
    - 帧为 `(9,10,11)` 时，`0xBA9000200880001F`、`0xBA9000200980001F`、`0xBA9000200A80001F` 分别用子树 `ID` 读取 `X`、`Y`、`Z`。该算子取低三位，分派码依次为 `1`、`2`、`3`，对外层操作数 `(1,2)` 得到 `3`、`0`、`4`。
 
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="klein-meta-eval" height="500"}
+`bit 3` 克莱因 `quote`/`unquote` 编码与受限 `META_EVAL` 分派（`OMEGA//ORTHOLISP-64` · `klein-meta-eval`）：根 `0xF` 仅接受原始数据码 `0, 1, 2, 3, 5`（如 `0x000000220190001F → 4`、`0x000000210090001F → 3`），对其余完整四位值（如读得 `envX = 8` 的 `0x0080000000E0000F`）立即报错（`NUM` / `MODEL`）。
+:::
+
 3. **核验三 · 原生三维非结合括号手性显影（左倾树 `= 0` vs. 右倾树 `= 2`）**：
    三维叉积天生满足非结合性（雅可比恒等式取代结合律）。在 `OrthoLisp-64` 中，括号的左结合与右结合直接体现为三叉树的空间几何左右倾角而无需 `nil` 链表转义：
    - **左结合树 `(cross (cross 1 1) 2)`**（即 $(\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_x) \times_{\mathbb{B}} \mathbf{e}_y$，整字 $w_{\mathrm{left}} = \mathtt{0x00000020000101BB}$）：左子树 `subX = 0x101B` 因幂零自湮灭 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_x = \mathbf{0}$ 归零，整树输出 **`0`**；
    - **右结合树 `(cross 1 (cross 1 2))`**（即 $\mathbf{e}_x \times_{\mathbb{B}} (\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y)$，整字 $w_{\mathrm{right}} = \mathtt{0x000201B00000001B}$）：右子树 `subZ = 0x201B` 先算出 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y = \mathbf{e}_z = 4$，根部再在 $\mathbb{F}_2$ 上的三维向量空间 $\mathbb{F}_2^3$（$-1 \equiv +1 \pmod 2$）上算出 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z = \mathbf{e}_y = \mathbf{2} \neq 0$！
 
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="chirality-cross" height="500"}
+$\mathbb{F}_2^3$ 三维布尔叉积非结合括号手性（`OMEGA//ORTHOLISP-64` · `chirality-cross`）：左结合树 `0x00000020000101BB` 因 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_x = \mathbf{0}$ 归零输出 `0`，右结合树 `0x000201B00000001B` 在 $\mathbb{F}_2^3$ 上算出 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z = \mathbf{e}_y = 2$（`NUM` / `MODEL`）。
+:::
+
 4. **核验四 · 将 `let*` 示例编译为 `LET_POSIT`，以 `Posit[X, Y]` 槽顺序绑定**
    编译带两级顺序依赖的词法绑定 `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`：根取 `0xE`（`LET_POSIT`），`subX = 0x201B`（算出 $X = 1 \times_{\mathbb{B}} 2 = \mathbf{4}$ 暂存入 `envX` 槽），`subY = 0x1089`（以叶码 `0x8` 引用 `envX = 4`，算出 $Y = 4 \oplus 1 = \mathbf{5}$ 暂存入 `envY` 槽），`subZ = 0x298C`（同时引用 `0x8 -> 4` 与 `0x9 -> 5`，计算逐位掩码混合 `cond(4, 5, 2) = (4 & 5) | ((4 ^ 7) & 2) = 4 | 2`），整棵 `let*` 程序仅占单字 **$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$**，按上述绑定顺序求值得到 **`6`**，出作用域时辅助绑定 `(X, Y)` 随值寄存器自然消隐！
    - `0x008000E000E000EE` 的三个子树均为 `ENV_X`。根 `LET_POSIT` 保留 `X` 的四位值，依次绑定 `X = 8`、`Y = 8` 并返回 `8`。把第一棵子树的算子改为 `0xF`，即 `0x008000E000E000FE`，求值在第一次绑定前报错。
+
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="let-posit-frame" height="500"}
+`LET_POSIT` 寄存器内顺序词法绑定（`OMEGA//ORTHOLISP-64` · `let-posit-frame`）：单字 `0x000298C1089201BE` 在高 `12-bit` `Posit[X,Y,Z]` 帧中顺序绑定 `X = 4`、`Y = 5`，主体经逐位掩码混合 `cond(4, 5, 2)` 返回 `6`，有界单字求值返回时直接丢弃局部帧而无需堆回收（`NUM` / `MODEL`）。
+:::
 
 5. **拟议的多字布局与单字模型的五维架构对照（`MODEL` / `OPEN`）**
    对于超过单字两层（`13` 节点）的 S-表达式，拟用 `ChairTile64`／`ChairAddr64` 连续数组存放多个 `u64`，每个字保存一块两层三叉树。叶槽编码给出字面值或从当前帧取值。如何把操作数绑定到另一字中的计算并求值，仍属 `OPEN`。素数幂乘积 $2^{\ulcorner X \urcorner} \cdot 3^{\ulcorner Y \urcorner} \cdot 5^{\ulcorner Z \urcorner}$ 用三个素数的指数编码有序子节点 $(X,Y,Z)$，其指数向量可按 **`PrimeZeck64`** 打包（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）。完整的代数 AST 编码仍是开放问题，尚需节点类型标签、算子标签、解码器，以及超出式（38.39.5）中 $L \le 64$ 位宽限制时的多字处理方案。
@@ -134,6 +150,10 @@
    | **子树投影与求值调度** | 完整遍历所示补齐链表访问 `16` 个单元 | 对驻留字按 `4`、`20`、`36` 位固定右移并掩码，无须指针解引用 |
    | **同像性（`quote`, `unquote`, `META_EVAL`）** | 解释器 AST 符号表查找、装箱标签分发或运行时重编译 | **`bit 3` 编码 `quote` 与 `unquote`**。`META_EVAL` 仅接受完整四位值 `0`、`1`、`2`、`3`、`5`，其余值报错 |
    | **`let*` 绑定与生命周期** | Scheme 的 `let*` 按顺序引入词法绑定，存储与回收方式取决于实现 | **高 `12-bit` `Posit[X,Y,Z]` 帧寄存器原位暂存**，单字求值返回时丢弃局部帧，无需堆回收 |
+
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="multiscale-wavelet" height="500"}
+拟议的多字 `ChairTile64` 树块布局与单字模型对照（`OMEGA//ORTHOLISP-64` · `multiscale-wavelet`）：展示超两层深树在连续 `ChairTile64`／`ChairAddr64` 数组上的拟议分块排布，同时标明跨字操作数绑定、跨字求值与完整代数 AST 编码保持 `OPEN`（`MODEL` / `OPEN`）。
+:::
 
 ---
 
@@ -190,3 +210,9 @@ $$
 `OrthoLisp-64` 的单字模型借鉴早期 LISP 用位域表达结构、让代码和数据共享 S-表达式表示的做法。模型还用自己的寄存器帧实现了 Scheme 式的顺序词法绑定示例。子树之间的数据依赖决定逻辑调度。实际的指令选择与延迟取决于目标硬件。
 
 [§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md) 和[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)涉及证明检查与翻译验证。`.mm0` 证明可使用显式领域公理。在基于 CNF 的电路验证中，编码器生成 Tseitin 子句，`DRAT`／`LRAT` 检查器接收 CNF 并检查证书。[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) 提出的 `OQR-0` 直接对 `u64` 中的有界真值表执行 `NAND` 求值和切口合并。
+
+<a id="ortholisp64-full-lab"></a>
+
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" height="620"}
+完整实验室（`OMEGA//ORTHOLISP-64`）：串联五大无指针三维同像语言实验卡——`cons-vs-ortho64`（`16` 单元 `256B` 补齐链表对比 `8B` 单字 `0x000307A201B2059C` 求值 `= 4`）、`klein-meta-eval`（`bit 3` `quote`/`unquote` 与受限 `META_EVAL` 数据码 `{0,1,2,3,5}` 分派）、`chirality-cross`（$\mathbb{F}_2^3$ 布尔叉积非结合左右手性 `0` vs. `2`）、`let-posit-frame`（`LET_POSIT` 单字帧绑定 `0x000298C1089201BE → 6`）及 `multiscale-wavelet`（拟议多字深树布局与 `OPEN` 跨字求值边界）；支持三维旋转、逐步归约追踪与依据抽屉核查。
+:::

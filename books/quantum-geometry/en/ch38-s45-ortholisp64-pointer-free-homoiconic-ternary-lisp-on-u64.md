@@ -108,6 +108,10 @@ The four audits use exact float-free 64-bit integer arithmetic (`manual derivati
 
      The displayed schedule evaluates the three independent subtrees to `(7, 4, 3)` in the first logical stage. In the second, the root `COND` yields $(7 \mathbin{\&} 4) \mathbin{|} ((7 \oplus 7) \mathbin{\&} 3) = \mathbf{4}$, matching the result of applying the same rules to the padded cons lists. The `32 : 1` ratio compares their `256 Bytes` of cell storage with the `8 Bytes` of the register word.
 
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="cons-vs-ortho64" height="500"}
+Padded `cons` lists vs. the resident `OrthoLisp-64` word (`OMEGA//ORTHOLISP-64` · `cons-vs-ortho64`): contrasts `16` two-pointer `ConsCell`s (`256 Bytes` before headers, `16` cell visits in a full traversal) against one pointer-free `u64` word `0x000307A201B2059C` (`52 + 12 = 64 bits = 8 Bytes`), with both yielding `4` under the same bounded operator rules (`NUM` / `MODEL`).
+:::
+
 2. **Audit 2 · `Code == Data` Single-Bit Klein-Throat Operator Synthesis (`META_EVAL = 0xF`)**:
    Verifying $\operatorname{quote}(\mathtt{0xB}) = \mathbf{3}$ and $\operatorname{unquote}(3) = \mathtt{0xB}$, fix $\mathrm{subX} = \mathtt{0x0001}$ ($\mathbf{e}_x = 1$), $\mathrm{subZ} = \mathtt{0x0002}$ ($\mathbf{e}_y = 2$), and `rootOp = 0xF` (`META_EVAL`):
    - With `Y` set to `(xor 1 2)` ($\mathrm{subY} = \mathtt{0x2019}$, word $w_{\mathrm{metaCross}} = \mathtt{0x000000220190001F}$), `Y` computes pure data $1 \oplus 2 = \mathbf{3}$, wakes `bit 3` into `0xB` (`CROSS`), and outputs $1 \times_{\mathbb{B}} 2 = \mathbf{4}$;
@@ -115,14 +119,26 @@ The four audits use exact float-free 64-bit integer arithmetic (`manual derivati
    - In `0x0080000000E0000F`, `subY = 0x000E` returns `envX = 8`, so root `META_EVAL` raises an error. The word `0x0000000000F0000F` raises an error when evaluation reaches `0xF` in the middle subtree. Replacing that word’s root by literal `0x1` gives `0x0000000000F00001`, which returns `1`.
    - With frame `(9,10,11)`, the words `0xBA9000200880001F`, `0xBA9000200980001F`, and `0xBA9000200A80001F` use subtree `ID` to read `X`, `Y`, and `Z`, respectively. `ID` keeps the low three bits, giving dispatch codes `1`, `2`, and `3` and results `3`, `0`, and `4` for outer operands `(1,2)`.
 
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="klein-meta-eval" height="500"}
+`bit 3` Klein `quote`/`unquote` encoding and restricted `META_EVAL` dispatch (`OMEGA//ORTHOLISP-64` · `klein-meta-eval`): root `0xF` accepts only raw data codes `0, 1, 2, 3, 5` (`0x000000220190001F → 4`, `0x000000210090001F → 3`) and immediately rejects every other raw four-bit value such as `envX = 8` in `0x0080000000E0000F` (`NUM` / `MODEL`).
+:::
+
 3. **Audit 3 · Native 3D Non-Associative Parenthesis Chirality (Left-Leaning `= 0` vs. Right-Leaning `= 2`)**:
    Because 3D cross products are non-associative, left versus right parenthesization maps directly onto left (`subX`) versus right (`subZ`) geometric tilt without `nil`-list escaping:
    - **Left-associated `(cross (cross 1 1) 2)`** ($(\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_x) \times_{\mathbb{B}} \mathbf{e}_y$, word $w_{\mathrm{left}} = \mathtt{0x00000020000101BB}$): `subX = 0x101B` self-annihilates ($\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_x = \mathbf{0}$), returning **`0`**;
    - **Right-associated `(cross 1 (cross 1 2))`** ($\mathbf{e}_x \times_{\mathbb{B}} (\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y)$, word $w_{\mathrm{right}} = \mathtt{0x000201B00000001B}$): `subZ = 0x201B` evaluates to $\mathbf{e}_z = 4$, and over characteristic-$2$ $\mathbb{F}_2^3$ ($-1 \equiv +1 \pmod 2$) the root evaluates $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z = \mathbf{e}_y = \mathbf{2} \neq 0$!
 
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="chirality-cross" height="500"}
+$\mathbb{F}_2^3$ Boolean cross-product non-associative parenthesis chirality (`OMEGA//ORTHOLISP-64` · `chirality-cross`): left-associated `0x00000020000101BB` self-annihilates to `0`, whereas right-associated `0x000201B00000001B` evaluates $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z = \mathbf{e}_y = 2$ over $\mathbb{F}_2^3$ (`NUM` / `MODEL`).
+:::
+
 4. **Audit 4 · Compiling a `let*` Example to `LET_POSIT` With Sequential Bindings in `Posit[X, Y]`**
    Compile `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))` under `rootOp = 0xE` (`LET_POSIT`): `subX = 0x201B` binds $X = \mathbf{4}$ into `envX`, `subY = 0x1089` reads leaf `0x8` (`envX = 4`) to bind $Y = 4 \oplus 1 = \mathbf{5}$ into `envY`, and `subZ = 0x298C` reads `0x8 -> 4` and `0x9 -> 5` to compute the bitwise mask blend `cond(4, 5, 2) = (4 & 5) | ((4 ^ 7) & 2) = 4 | 2 = 6` inside the single word **$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$** (`= 6`), vanishing cleanly on scope exit!
    - In `0x008000E000E000EE`, each subtree is `ENV_X`. Root `LET_POSIT` preserves the four-bit value, binds `X = 8` and `Y = 8` in order, and returns `8`. Changing the first subtree operator to `0xF` gives `0x008000E000E000FE`, which raises an error before the first binding.
+
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="let-posit-frame" height="500"}
+`LET_POSIT` sequential lexical frame binding (`OMEGA//ORTHOLISP-64` · `let-posit-frame`): word `0x000298C1089201BE` sequentially binds `X = 4` and `Y = 5` inside the top `12-bit` `Posit[X,Y,Z]` register frame and returns `cond(4, 5, 2) = 6`, discarding the local frame on return with no heap reclamation needed in the bounded one-word model (`NUM` / `MODEL`).
+:::
 
 5. **Proposed Multiword Layout and Comparison with the One-Word Model (`MODEL` / `OPEN`)**
    For expressions deeper than the two levels (`13` nodes) in one word, the proposed layout stores `u64` words in contiguous `ChairTile64` / `ChairAddr64` arrays, with each word holding a two-level tree fragment. A leaf code yields a literal or a value from the current frame. Binding operands to computations in another word and evaluating them remain `OPEN`. The prime-power product $2^{\ulcorner X \urcorner} \cdot 3^{\ulcorner Y \urcorner} \cdot 5^{\ulcorner Z \urcorner}$ encodes the ordered children $(X,Y,Z)$ as three prime exponents, which **`PrimeZeck64`** can pack ([§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)). A full algebraic AST encoding remains open and requires node-kind and operator tags, a decoder, and multiword handling for codes that exceed the $L \le 64$ bit bound in Eq. (38.39.5).
@@ -134,6 +150,10 @@ The four audits use exact float-free 64-bit integer arithmetic (`manual derivati
    | **Subtree Projection and Scheduling** | Full structural traversal of the displayed padded lists visits `16` cells | Fixed shifts by `4`, `20`, and `36` and masks on a resident word, with zero pointer dereferences |
    | **Homoiconicity (`quote`, `unquote`, `META_EVAL`)** | AST tag dispatch, symbol-table lookup, or runtime JIT parsing | **`bit 3` encodes `quote` and `unquote`**. `META_EVAL` accepts only raw codes `0`, `1`, `2`, `3`, and `5` and rejects all others |
    | **`let*` Binding & Reclamation** | Scheme's `let*` introduces lexical bindings in sequence. Storage and reclamation depend on the implementation. | **Top `12-bit` `Posit[X,Y,Z]` register frame**. One-word evaluation discards the local frame on return without heap reclamation |
+
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" preset="multiscale-wavelet" height="500"}
+Proposed multiword `ChairTile64` tree-fragment layout vs. the bounded one-word model (`OMEGA//ORTHOLISP-64` · `multiscale-wavelet`): illustrates the proposed contiguous `ChairTile64` / `ChairAddr64` fragment layout for deeper trees while marking cross-word operand binding, cross-word evaluation, and full algebraic AST encoding `OPEN` (`MODEL` / `OPEN`).
+:::
 
 ---
 
@@ -190,3 +210,9 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 The single-word `OrthoLisp-64` model draws on early LISP's use of bitfields for structure and S-expressions for both code and data. The model uses its own register frame to implement the example of Scheme-style sequential lexical binding. Data dependencies between subtrees determine the logical schedule. Instruction selection and latency depend on the target hardware.
 
 Proof checking and translation validation arise in [§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md) and [§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md). An `.mm0` proof may use explicit domain axioms. In CNF-based circuit verification, the encoder generates Tseitin clauses and the `DRAT` or `LRAT` checker receives the CNF and checks the certificate. [§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) proposes `OQR-0`, which evaluates bounded truth tables in `u64` words with `NAND` and merges equivalent wires via cuts.
+
+<a id="ortholisp64-full-lab"></a>
+
+::: {.viz src="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox" height="620"}
+Full interactive laboratory (`OMEGA//ORTHOLISP-64`): unites all five pointer-free 3D homoiconic language experiments—`cons-vs-ortho64` (`16`-cell `256B` padded `cons` lists vs. `8B` resident word `0x000307A201B2059C` evaluating to `4`), `klein-meta-eval` (`bit 3` `quote`/`unquote` and restricted `META_EVAL` dispatch on raw codes `{0,1,2,3,5}`), `chirality-cross` ($\mathbb{F}_2^3$ non-associative left/right chirality `0` vs. `2`), `let-posit-frame` (`LET_POSIT` sequential register-frame binding `0x000298C1089201BE → 6`), and `multiscale-wavelet` (proposed multiword tree layout and `OPEN` cross-word evaluation boundary)—with 3D orbit controls, step-by-step reduction tracing, and the evidence drawer.
+:::
