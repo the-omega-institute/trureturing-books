@@ -27,6 +27,61 @@ const scrub = (fraction) => page.locator('#lam').fill(String(fraction));
 const text = (selector) => page.locator(selector).textContent();
 const captions = () => page.locator('.lane-caption').allTextContents();
 
+async function overlayText(target) {
+  return target.locator('canvas.solid-overlay').evaluate(canvas => {
+    const ctx = canvas.getContext('2d');
+    const original = ctx.fillText;
+    const labels = [];
+    ctx.fillText = (...args) => {
+      labels.push(args[0]);
+      original.apply(ctx, args);
+    };
+    try { TRV.kit.flush(); } finally { ctx.fillText = original; }
+    return labels;
+  });
+}
+
+async function checkTapeLabels(target, label) {
+  const labels = await overlayText(target);
+  equal(label + ' shows the tape digits, landmarks and head address', [
+    labels.filter(s => s === '1').length, labels.filter(s => s.startsWith('bit ')).sort(),
+  ], [64, ['bit 21', 'bit 42', 'bit 58']]);
+}
+
+// Observe one real renderer pass. Keep all checks independent of the view model.
+async function geometry() {
+  await settle(page);
+  return page.evaluate(() => {
+    const sc = TRV.solids[0];
+    const calls = { bead: [], ring: [], tube: [], poly: [], arrow: [], fan: [] };
+    const original = {};
+    for (const name of Object.keys(calls)) {
+      original[name] = sc[name];
+      sc[name] = (...args) => {
+        calls[name].push(args);
+        return original[name](...args);
+      };
+    }
+    try { TRV.kit.flush(); } finally { Object.assign(sc, original); }
+    const slots = calls.poly.filter(([id]) => id.startsWith('tape-'))
+      .flatMap(([, mesh]) => mesh.vertices.filter((_, i) => i % 8 === 0).map(v => sc.p(v).map(Math.round)));
+    const field = calls.bead.filter(([, s]) => s.key?.startsWith('field'));
+    const levels = [0, 1, 2].map(k => [...new Set(field.map(([v]) => v[k]))].sort((a, b) => a - b));
+    const window = calls.fan.flatMap(([corners]) => corners);
+    return {
+      tape: [new Set(slots.map(p => p[0])).size, new Set(slots.map(p => p[1])).size],
+      shape: levels.map(l => l.length),
+      portals: calls.ring.map(([v]) => levels.map((l, k) => l.indexOf(v[k]))),
+      window: field.flatMap(([v], i) => v.every((x, k) => window.some(p => p[k] < x) && window.some(p => p[k] > x)) ? [i] : []),
+      shells: calls.tube.filter(([key]) => key.startsWith('shell-')).length,
+      walls: field.filter(([, s]) => s.color === TRV.palette.magenta).length,
+      reached: field.filter(([, s]) => [TRV.palette.ink, TRV.palette.cyan].includes(s.color)).length,
+      child: calls.bead.filter(([, s]) => s.key?.startsWith('child')).length,
+      returned: calls.arrow.some(([, to]) => calls.bead.some(([v, s]) => s.key === 'parent42' && v === to)),
+    };
+  });
+}
+
 async function exactChecks() {
   equal('Free light cone reaches the three Manhattan milestones in 9 rounds and 576 cell steps', await readouts(), [
     '9 / 576', 'π(i) = (13i + 7) mod 64\nbit 58 = (2, 2, 3)',
@@ -58,8 +113,23 @@ async function exactChecks() {
   await scrub(0);
   await page.locator('#scrubHandle').press('ArrowRight');
   equal('The first keyboard step exposes the expected address-map head', (await readouts())[1],
-    'π(i) = (13i + 7) mod 64\nbit 14 = (2, 3, 0)');
+    'π(i) = (13i + 7) mod 64\nbit 7 = (3, 1, 0)');
 
+  await page.locator('#step').click();
+  equal('One more visit advances one slot in tape order', [await captions(), (await readouts())[1]],
+    [['Tape · 2/576', 'Field · 1/9'], 'π(i) = (13i + 7) mod 64\nbit 20 = (0, 1, 1)']);
+  await scrub(1);
+  const field = await geometry();
+  await checkTapeLabels(page, 'Free light cone lab');
+  equal('The tape has one row and the lattice has four levels on each axis', [field.tape, field.shape], [[64, 1], [4, 4, 4]]);
+  equal('Both rings, the eight-bit corner and the eight non-degenerate shell outlines are drawn',
+    [field.portals, field.window, field.shells], [[[1, 1, 1], [2, 2, 2]], [42, 43, 46, 47, 58, 59, 62, 63], 8]);
+  const visual = await page.evaluate(() => {
+    const cv = document.getElementById('frontier');
+    const pixels = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    return { plotPixels: pixels.filter((v, i) => i % 4 === 3 && v > 220).length, stageWidth: document.getElementById('cv').clientWidth };
+  });
+  check('The 64-cell tape and lattice have a visible frontier strip', visual.plotPixels > 20 && visual.stageWidth > 200, JSON.stringify(visual));
   await choose('preset', WALLS);
   equal('All six face guards account for 384 probes with 288 directed in-bounds edges', await readouts(), [
     '384 / 96 / 288', WALL_MASKS, '−Z · w >> 16 · 48 in-bounds edges', '0', '0', '15/15 · 1',
@@ -82,12 +152,19 @@ async function exactChecks() {
     'bit 21 → unreached\nbit 42 → unreached\nbit 11 → unreached', '0x00000000000F000F · 8/64',
     'XOR remainder 0x00 · +1 / +64', '0x0000000F0FF000F0 · 16',
   ]]);
+  const closed = await geometry();
+  equal('The closed diaphragm has 16 walls and only eight reached beads',
+    [closed.walls, closed.reached, await page.locator('#phases .current').allTextContents()], [16, 8, ['Blocked at eight cells']]);
   await pinhole.click();
   equal('Reopening bit 21 restores the open-maze comparison', [
     await pinhole.getAttribute('aria-pressed'), await captions(), (await readouts())[3],
   ], ['true', ['Tape · 704/704', 'Field · 11/11'], '0xFFFFFFF0F02FFF0F · 49/64']);
 
   await choose('preset', THROAT);
+  await scrub(0.5);
+  equal('The child waits before the trap tick', await overlayText(page), ['Waiting for bit 42']);
+  await page.locator('#step').click();
+  equal('The trap tick extracts the window byte before seeding the child', await overlayText(page), ['Extracting window byte']);
   equal('Parent–child window round-trips every byte and deposits 0xF7 after three child rounds', await readouts(), [
     WINDOW_SHIFT, '256 / 256', '6 · 0x00 → 0x01', '0x0000000000330033\n0x00000000CC00CC00',
     'r_child = 3\n0x037737FF33FF33FF', '7/8 · 0xF7\n0xCC004C0000000000', '0/56',
@@ -100,6 +177,8 @@ async function exactChecks() {
     equal('Throat scrubs from trap through writeback at ' + fraction, await captions(),
       ['Parent · ' + parent, 'Child · ' + child]);
   }
+  const throat = await geometry();
+  equal('Writeback shows the full child lattice returning through the parent window', [throat.child, throat.returned], [64, true]);
   const blockedSeed = await page.evaluate(() => {
     const { inflateWindowToChild64, parallelTrace } = window.__VIZ_API__.math;
     const trace = parallelTrace(0x00000000CC00CC00n, inflateWindowToChild64(0x08n));
@@ -173,11 +252,15 @@ async function controlChecks(label, lang) {
     await choose('preset', preset);
     equal(label + ' opens ' + preset + ' in NUM', [await activePreset(), await model.isVisible()], [preset, false]);
     const values = await readouts();
+    equal(label + ' concise measurements for ' + preset, [
+      await page.locator('#readouts .key').count(), await page.locator('#readouts > :not(.key)').count() <= 6
+    ], [1, true]);
     await choose('lens', 'model');
     equal(label + ' MODEL retains exact readouts for ' + preset, [await model.isVisible(), await readouts()], [true, values]);
     await choose('lens', 'num');
     equal(label + ' restores NUM for ' + preset, [await model.isVisible(),
       await page.locator('[data-lens="num"]').getAttribute('aria-pressed')], [false, 'true']);
+    await settle(page);
     const pixels = await solidPixels(page);
     check(label + ' draws a lit solid for ' + preset, pixels && pixels.share > 0.01 && pixels.spread > 0.01, JSON.stringify(pixels));
   }
@@ -211,7 +294,8 @@ async function controlChecks(label, lang) {
     ['纸带 · 0/576', '并行 · 0/9'] : ['Tape · 0/576', 'Field · 0/9']);
   const handle = page.locator('#scrubHandle');
   await handle.press('ArrowRight');
-  equal(label + ' amber scrubber accepts keyboard input', Number(await page.locator('#lam').inputValue()), 1 / 16);
+  equal(label + ' amber scrubber accepts keyboard input', await captions(), lang === 'zh' ?
+    ['纸带 · 1/576', '并行 · 1/9'] : ['Tape · 1/576', 'Field · 1/9']);
   check(label + ' transport plays', await playsAfter(page, () => page.locator('#play').click()));
   await page.locator('#rew').click();
   equal(label + ' rewind pauses playback', await page.locator('#play').getAttribute('aria-pressed'), 'false');
@@ -258,6 +342,7 @@ async function stillChecks(lang) {
     const still = await openStill(T, BOOK, ID, preset, lang);
     try {
       equal(lang + ' still shows the captioned result for ' + preset, (await readouts(still))[index], expected);
+      if (preset === FREE) await checkTapeLabels(still, lang + ' still');
     } finally {
       await still.context().close();
     }
@@ -275,6 +360,13 @@ try {
         frames.map(frame => frame.height).sort((a, b) => a - b), [600, 620]);
     }
     await dragScrubber();
+    const cover = await T.open(BOOK, ID, '?thumb=1', { viewport: { width: 1280, height: 720 } });
+    try {
+      await cover.evaluate(() => window.TRV_THUMB());
+      equal('The cover paints no canvas labels or tape digits', await overlayText(cover), []);
+    } finally {
+      await cover.context().close();
+    }
     await stageFirstChecks(T, BOOK, ID, { solid: true });
     for (const [size, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
       await page.setViewportSize({ width, height });

@@ -16,7 +16,7 @@
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
       <h1 class="logo">OMEGA<b>//</b>ORTHOLISP-64</h1>
-      <p class="tagline"><span class="zh">对比填充 cons 链表和单字 OrthoLisp-64，逐步查看求值。</span><span class="en">Compare padded cons lists with one-word OrthoLisp-64 and trace each evaluation.</span></p>
+      <p class="tagline"><span class="zh">同一个表达式，16 个堆单元和一个 64 位字都算出 4。</span><span class="en">Sixteen heap cells and one 64-bit word give the same answer, 4.</span></p>
     </div>
     <div class="status">
       <span class="pill">§38.45 · A198 · TURN-207</span>
@@ -38,11 +38,7 @@
         <button type="button" class="preset" data-preset="multiscale-wavelet"><span class="code">5 · ChairTile64</span><span class="cn zh">多字布局提案</span><span class="cn en">Proposed multiword layout</span></button>
       </div>
     </section>
-    <section class="panel sec evidence-key">
-      <h2><span class="zh">依据等级</span><span class="en">Evidence levels</span></h2>
-      <div class="badges"><span>LEAN ✓</span><span>NUM</span><span>MODEL</span><span>OPEN</span></div>
-      <p class="note"><span class="zh">拖动画布可旋转。播放或拖动时间轴可追踪每一次读取。</span><span class="en">Drag the scene to orbit. Play or scrub to trace each read.</span></p>
-    </section>
+    <section class="panel sec"><p class="note" id="cardNote"></p></section>
   </aside>
 
   <main class="center">
@@ -55,19 +51,19 @@
       </div>
       <div class="hud-tr" id="stageControls">
         <div class="choices" id="metaControls" hidden>
-          <label for="synthesis"><span class="zh">选择 Y 表达式</span><span class="en">Choose a Y expression</span></label>
+          <label for="synthesis">Y</label>
           <select id="synthesis" class="chip">
             <option value="cross">(xor 1 2) → 3</option>
             <option value="xor">(xor 0 1) → 1</option>
             <option value="and">(and 7 2) → 2</option>
             <option value="reject">(env-x) → 8</option>
           </select>
-          <button class="chip" type="button" id="quoteToggle" aria-pressed="false"><span class="zh">查看 quote</span><span class="en">Inspect quote</span></button>
+          <button class="chip" type="button" id="quoteToggle" aria-pressed="false">quote</button>
         </div>
         <div class="choices" id="basisControls" hidden>
-          <label for="basisA"><span class="zh">重复基向量</span><span class="en">Repeated basis</span></label>
+          <label for="basisA"><span class="zh">重复向量</span><span class="en">Repeated</span></label>
           <select id="basisA" class="chip"><option value="1">eₓ = 1</option><option value="2">eᵧ = 2</option><option value="4">e𝓏 = 4</option></select>
-          <label for="basisB"><span class="zh">末端基向量</span><span class="en">Final basis</span></label>
+          <label for="basisB"><span class="zh">末向量</span><span class="en">Last</span></label>
           <select id="basisB" class="chip"><option value="1">eₓ = 1</option><option value="2" selected>eᵧ = 2</option><option value="4">e𝓏 = 4</option></select>
         </div>
       </div>
@@ -79,9 +75,10 @@
       <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
     </div>
     <div class="strip">
-      <section class="panel sec">
-        <h2><span class="zh">表达式</span><span class="en">Expression</span></h2>
-        <code id="expression"></code>
+      <section class="panel sec packed-word">
+        <h2><span class="zh">这 64 位存了什么？</span><span class="en">What fits in 64 bits?</span><span class="aside">52 + 12 = 64</span></h2>
+        <div id="ribbon"></div>
+        <div class="word-key"><span><b id="wordName"></b> · 0 · AST (1 + 3 + 9) × 4</span><span>Posit[X,Y,Z] · 63</span></div>
       </section>
     </div>
   </main>
@@ -89,7 +86,11 @@
   <aside class="col side" id="evidence" aria-label="精确读数" data-aria-en="Exact readouts">
     <section class="panel sec">
       <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="aside">NUM</span></h2>
-      <dl id="readouts"></dl>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">表达式</span><span class="en">Expression</span></h2>
+      <code id="expression"></code>
     </section>
   </aside>
   <footer class="rail">
@@ -97,7 +98,7 @@
       <button class="tbtn" type="button" id="reset" aria-label="归零" data-aria-en="Reset">↺</button>
       <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
       <button class="tbtn" type="button" id="step" aria-label="步进" data-aria-en="Step">▹|</button>
-      <button class="chip" type="button" id="infoBtn" aria-controls="drawer" aria-haspopup="dialog" aria-label="依据" data-aria-en="Evidence">E</button>
+      <button class="tbtn" type="button" id="infoBtn" aria-controls="drawer" aria-haspopup="dialog" aria-label="依据" data-aria-en="Evidence">E</button>
     </div>
     <div class="clock">
       <span class="tau" id="tick"></span>
@@ -116,6 +117,7 @@
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">字、掩码、求值与字节数均以整数运算计算。</span><span class="en">Packed words, masks, reductions and byte counts use exact integer arithmetic.</span></span></div>
       <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">堆布局、逻辑阶段、Klein 环和连续 ChairTile64 / ChairAddr64 数组属于模型。</span><span class="en">The heap layout, logical stages, Klein ring and contiguous ChairTile64 / ChairAddr64 arrays are models.</span></span></div>
       <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">跨字操作数绑定、跨字求值及完整代数 AST 编码仍开放。</span><span class="en">Cross-word operand binding, cross-word evaluation and full algebraic AST encoding remain open.</span></span></div>
+      <p class="note"><span class="zh">早期 LISP（McCarthy 1960）使用 S 表达式，CAR/CDR 得名于 IBM 704 的位字段。后来的 Scheme（Steele 与 Sussman 1975/1976）使用词法作用域，let* 按顺序绑定。</span><span class="en">Early LISP (McCarthy 1960) uses S-expressions. CAR and CDR take their names from IBM 704 bitfields. Later Scheme (Steele &amp; Sussman 1975/1976) uses lexical scope. The let* form binds sequentially.</span></p>
     </div>
     <h3><span class="zh">Lean 声明</span><span class="en">Lean declarations</span></h3>
     <p class="note" id="axiomEvidence">
