@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dcc291b54c81092a53e9dbbf9ca00347910879cf",
-  "pinned_at": "2026-12-20T19:31:32Z",
+  "commit": "900637a3c6df64cc46948bac782897f224ff656b",
+  "pinned_at": "2026-12-20T22:23:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -50301,6 +50301,19 @@
       "statement_id": "sha256:3a219ac2d68657b46c6067072d2f1d5d152d8cad1f42dfce21aecb571cf9a3a0",
       "line": 121,
       "signature": "theorem eigenvalue_lt_of_pos (a : E) (hB : B.IsPositive) (hBa : B a ≠ 0) (hn : finrank ℂ E = n) (k : Fin n) {s t : ℝ} (hst : s < t) (hpos : 0 < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k) : ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (s : ℂ) = (s : ℂ)))).eigenvalues hn k < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/Rule110/PeriodicColumns.read_evolve": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/Rule110/PeriodicColumns",
+      "name": "Rule110PeriodicColumns.read_evolve",
+      "kind": "theorem",
+      "statement_id": "sha256:823db17e7024ddc529296b34c0710d141e25dc6aef863af6f1049da3c874e3cc",
+      "line": 31,
+      "signature": "theorem read_evolve : let read",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
