@@ -641,7 +641,8 @@ function start(TRV) {
       for (let i = 0; i < 16; i++) {
         const color = HOLES.includes(i+1) ? P.magenta : SMOOTH.some(p => p.value === i+1) ? P.cyan : P.faint;
         g.rect(4*i, 0.32, 4*i+3.7, 1.68, color, { alpha: 0.75 });
-        g.text(4*i+1.85, 1, String(i+1), P.void, { align: 'center', base: 'middle', size: 11 });
+        const textColor = HOLES.includes(i+1) || SMOOTH.some(p => p.value === i+1) ? P.void : P.ink;
+        g.text(4*i+1.85, 1, String(i+1), textColor, { align: 'center', base: 'middle', size: 11 });
       }
       return;
     }
