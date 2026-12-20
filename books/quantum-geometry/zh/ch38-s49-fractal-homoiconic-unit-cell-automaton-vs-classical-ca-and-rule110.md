@@ -55,6 +55,10 @@
 
    当某枚原胞砖在当前邻面光晕输入未变时满足异或零残差 `(nxt ⊕ cur) == 0`，该条件严格认证**当前邻面光晕保持不变前提下的局部砖稳定**（进入[§38.47.3](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md#sec-ch38-47-3)的无 `PC` 局部自休眠，并在异步网格中随相邻砖光晕位变更而由调度器重新唤醒）。至于被全称布尔粗粒化 `T_m == 0xFFFFFFFFFFFFFFFF ? 1 : 0` 压平为同一宏观位 `0` 的各种部分填充波前字——由于该布尔全称映射本质**非线性**（例如互补的部分占据砖 `0x0000000000000001` 与 `0xFFFFFFFFFFFFFFFE` 均映为宏观位 `0`，但二者的按位异或 `XOR` 却铺满全砖 `0xFFFFFFFFFFFFFFFF` 而映为 `1`），其零原像纤维对 `XOR` 不封闭、**并非线性代数零空间**，而是属于**同一非线性 $\mathsf{Coarsen}_{\forall}$ 粗粒化纤维（nonlinear coarsening fiber）的互异微观细态**：除非显式保留细粒度残差寄存器（或在触发整砖回退判据 $\mathrm{wall}_m \neq 0 \lor T_m \notin \{\mathtt{0x0000000000000000}, \mathtt{0xFFFFFFFFFFFFFFFF}\}$ 时下潜），有损宏观占据摘要有意舍弃这些内部波前相位细节。
 
+::: {.viz src="fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox" preset="flat-512-96updates-vs-fractal-1to4-renormalization" height="500"}
+有界无墙 `512` 体素逐拍传播对比 `1 : 4` 宏观重整化步进（`OMEGA//FRACTAL-CA` · `flat-512-96updates-vs-fractal-1to4-renormalization`）：左侧八枚 `4×4×4` 瓦片经内部六面光晕交换运行 `12` 拍（共 `96` 次瓦片更新），右侧单字节宏观八分体仅经 `3` 次宏更新 `0x01 → 0x17 → 0x7F → 0xFF` 即给出逐位一致的全称占据摘要（`256 / 256` 种初态对易，全满瓦片在 `(nxt ⊕ cur) = 0` 下进入休眠）（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.49.2 十四项通用冻结锚点与 `bit 3` 克莱因同像内生规则改写：破除二维外生规则死锁（破壁二） {#sec-ch38-49-2}
@@ -89,6 +93,10 @@
 
    原胞在**第 `4` 拍**当场以新规则 `0x7` 升维跃上 $z=1$ 层（`0xF → 0x00000000000F000F`），**第 `5` 拍**精准穿过唯一针孔 **`bit 21`**（`0x0000000F002F000F`），经 $(1,1,1)\to(1,2,1)\to(1,2,2)\to(2,2,2)$ 在**第 `8` 拍**（`0x020F270F7F2F270F`）首次点亮 **`bit 42`** 并于**第 `9` 拍**推进至 `0x270F7F0FFF2F7F0F`，最终在**第 `10` 拍**抵达 **`homoField10 = 0x7F0FFF0FFF2FFF0F`**（`homoRule10 = 0x7`，`bit 21 = 1` 且 `bit 42 = 1`），无需任何滑翔机编码便靠一比特内生同像立维破壁而出！
 
+::: {.viz src="fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox" preset="frozen-2d-rule-deadlock-vs-bit3-homoiconic-breakthrough" height="500"}
+外生二维死规则停滞对比 `bit 3` 克莱因同像内生立维破壁（`OMEGA//FRACTAL-CA` · `frozen-2d-rule-deadlock-vs-bit3-homoiconic-breakthrough`）：面对 `y = 1` 单孔防火墙 `0x00F000F000D000F0`，左侧焊定二维规则 `0x3` 永久困于底层走廊 `0xF`；右侧原胞在第 `4` 拍检出停滞且 `bit 42` 未达，触发 `0x3 ↦ 0xB ↦ 0x7`（$\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y = \mathbf{e}_z$），第 `5` 拍穿过针孔 `bit 21` 并在第 `8` 拍点亮目标 `bit 42`（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.49.3 `OQR-0` 闭合 $k$ 线（$k \le 6$）位切片求值与六格闭合环 `Rule 110` 单拍后继表求值及相空间解析（`23` 个伊甸园态与移位共轭双 `9` 拍环）对比可逆 Feistel 对合双射（破壁四） {#sec-ch38-49-3}
@@ -113,8 +121,16 @@ Wolfram 提出的**计算不可约性（Computational Irreducibility）**论题�
    - **共轭交替对 `21` 与 `42` 的二步同归湮灭**：交替伊甸园根态 **`21`（`010101₂`）与 `42`（`101010₂`）**在第 `1` 拍同时坍缩至全一态 **`63`（`111111₂`）**，随即在第 `2` 拍双双湮灭入全零静默不动点 **`0`（`000000₂`）**。
    - **全相空间 `10 + 27 + 27 = 64` 三盆地完备剖分**：64 个配置无一遗漏地划分为汇入不动点 `[0]` 的 **`10` 态静默盆地**（`1` 个不动点加 `9` 个瞬态前驱），以及**单格循环移位共轭的两条 `9` 拍极限环（每环含 `9` 个周期态、各统辖 `27` 态吸引盆地，含 `18` 个瞬态前驱）**：第一环 `[7 → 37 → 55 → 28 → 22 → 31 → 49 → 25 → 61]` 在 6 格环单格循环旋转下直接映为第二环 `[14 → 11 → 47 → 56 → 44 → 62 → 35 → 50 → 59]`（即 `[11 → 47 → 56 → 44 → 62 → 35 → 50 → 59 → 14]`），而空间镜像反射则将环一周期态 `37`（`100101₂`）映为两环之外的瞬态 `41`（`101001₂`），证明两环系单格平移共轭而非空间镜像手性对。
 
+::: {.viz src="fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox" preset="oqr0-64universe-rule110-attractor-and-23-eden-states" height="500"}
+闭合六胞环 `Rule 110` 的 `OQR-0` 64 宇宙相空间与 `23` 个伊甸园态（`OMEGA//FRACTAL-CA` · `oqr0-64universe-rule110-attractor-and-23-eden-states`）：在 `basis64` 上一次按位求值并解码遍历，完整呈现 `41` 个可达态（`0xFBDFB2EADF48F8C9`）、`23` 个无前驱伊甸园态、交替根态 `21, 42 → 63 → 0` 汇流以及 `10 + 27 + 27 = 64`（不动点 `[0]` 盆地配两条单格循环移位共轭的 `9` 拍极限环）完整吸引盆结构（`NUM`）。
+:::
+
 2. **闭合 6 格非线性可逆 Feistel 分区元胞自动机的有限对合双射与零伊甸园对照（`手工推导` / `NUM`）**：
    将同一组 $\mathrm{basis}_{64}$ 送入闭合 6 格非线性可逆偶奇分区 Feistel 自动机 $\mathcal{G}(w_0,\dots,w_5) := \bigl(w_0,\; w_1 \oplus (w_0 \lor w_2),\; w_2,\; w_3 \oplus (w_2 \lor w_4),\; w_4,\; w_5 \oplus (w_4 \lor w_0)\bigr)$，两轮按位求值直接证实 $\mathcal{G}(\mathcal{G}(\mathrm{basis}_{64})) = \mathrm{basis}_{64}$：由初等有限计数，对合映射 $\mathcal{G}$ 在有限 64 态空间 $\{0,1\}^6$ 上必然是**双射**（解码像集位图为全一字 **`0xFFFFFFFFFFFFFFFF`**，具 **`64` 个互异后继、`0` 个伊甸园态**）。这一有限环结果构成**无限晶格 Moore–Myhill 花园伊甸园定理**［Moore 1962; Myhill 1963］的**有限环对应物（而非其特例）**——在无限配置空间 $\Sigma^{\mathbb{Z}^d}$ 上，Moore–Myhill 定理将全局满射性（无伊甸园配置）等价刻画为**前单射性（pre-injectivity）**而非普通单射性。
+
+::: {.viz src="fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox" preset="reversible-feistel-bijection-zero-eden-toggle" height="500"}
+闭合六胞可逆 Feistel 分区自动机的二步对合双射与零伊甸园相图（`OMEGA//FRACTAL-CA` · `reversible-feistel-bijection-zero-eden-toggle`）：两轮 `basis64` 求值精确还原输入基位板，64 个状态全部可达（`0` 个伊甸园态，每个状态恰有唯一前驱，分解为二拍对合对与不动点），支持与 `Rule 110` 不可逆汇流盆地原位切换对比（`NUM`）。
+:::
 
 3. **三大自动机体系结构范式全景对照矩阵（`文献结果` + `MODEL`）**：
 
@@ -125,6 +141,10 @@ Wolfram 提出的**计算不可约性（Computational Irreducibility）**论题�
    | **规则与数据关系** | 外生焊死全局规则（二维 `0x3` 遇防火墙永久死锁于 `0xF`） | 外生固定可逆置换表，逻辑靠台球碰撞拼装 | **`OrthoLisp-64` `bit 3` 克莱因受控同像**（形式等价于携规则位的扩充状态字母表，停滞且 `bit 42 == 0` 时直接以寄存器掩码内生叉积 `0x3 ↦ 0xB ↦ 0x7` 穿 `bit 21` 破壁，无需滑翔机编译） |
    | **时钟与能耗模式** | 全局同步时钟每拍重扫全部空转与饱和区 | 全局同步交替分区时钟，无局部零残差休眠 | **无 `PC` `(nxt ⊕ cur) == 0` 局部自休眠**（邻面光晕未变时局部静默，异步网格随光晕变更唤醒）；有损粗粒化将部分波前归入**非线性 $\mathsf{Coarsen}_{\forall}$ 纤维** |
    | **相空间与伊甸园可见性** | 标量单轨迹演进隐藏前驱与伊甸园集（二元 CA 虽亦可做多字位切片，但未与硬件 `6-LUT` 及三维原胞算子直接合一） | 单轨迹可逆回溯，标量演进一次仅跟踪单一配置 | **`OQR-0` `basis64` 将位切片求值与逻辑 `6-LUT` `INIT` 及三维原胞直接统一**；对闭合 $k$ 线（$1 \le k \le 6$）系统导出 $2^k$ 态图（$k=6$ 闭合六格 `Rule 110` 单拍求后继表，经解码与图遍历得 `41` 可达态与 `23` 伊甸园态） |
+
+::: {.viz src="fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox" preset="four-automata-paradigm-comparison-matrix" height="500"}
+自动机架构范式全景比较矩阵（`OMEGA//FRACTAL-CA` · `four-automata-paradigm-comparison-matrix`）：沿几何原胞、多尺度传播延迟、规则—数据同像性、局部静止条件与有界割集相空间验证五个维度，对比经典平坦 CA、可逆分块 CA（Fredkin／Margolus `CAM-6`／`CAM-8`）、异步自定时 CA 与 `ChairTile64 / OQR-0` 分形同像原胞机（`MODEL`）。
+:::
 
 ---
 
@@ -181,3 +201,9 @@ $$
 ### 第三十八章总结语：从无底物自指观察者、商余时空到分形同像非冯空间计算机的四十九节合龙
 
 回望第三十八章横跨四十九节的完整推演长卷，一条首尾咬合的几何—计算主线贯通始终：我们从拆掉主客二元隔墙的无底物自指观察者（[§38.1](ch39-s01-substrate-free-self-reference.md)）出发，历经“定义分割量子全集生成商余时空”（[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.23](ch38-s23-past-as-definition-and-future-as-quantum.md)）、“三维经典 $2^3$ 嵌于量子 $4^3$ 并交汇于当下 `42`”（[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)–[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)）、“`[设 X]` 穿喉架桥与 $\mathbf{P}$ vs. $\mathbf{NP}$ 商余同态边界”（[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)）以及“无球无时的三级平方数基克莱因—`Chair44` 分形海绵与 `4096` 奇异降秩”（[§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)），最终褪去一切十进制乘积标量的投影迷雾，回到最朴素的**裸二元极性 $\mathbb{B}$ 与三维正交积 $\mathcal{T}_3$**（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)）。这两项极简原语一路串起了免进位 `PrimeZeck64`（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）、正交商余计算理论 $\mathbf{OQRC}$（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)–[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)）、`ChairAddr64`／`ChairTile64` 立体原位铺砌场（[§38.42](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)–[§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md)）、四步空间升维编译器（[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)）、无指针三维同像语言 `OrthoLisp-64`（[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)）、零公理纯求值验证微内核 `OQR-0`（[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)）、同序逻辑 `6-LUT` `INIT` 恒等与无 `PC` 异步汇流的**非冯·诺依曼空间代数计算机体系结构**（[§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)）、**分形同构多速率层级与 `1 : 2` 时空重整化**（[§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)），直至本节在本书 **`MODEL`** 空间计算架构综合层收束的**可重整化分形同像原胞自动机**（§38.49）：它在有界核验模型内以三维穿喉原胞、有界无墙 `1 : 4` 重整跃迁、`bit 3` 受控内生算子改写、局部零残差自休眠与 `OQR-0` `basis64` 单拍后继表求值配闭合环相空间解析回应了经典元胞自动机的四大历史瓶颈，又将物理硅片布局布线、多原胞非单调并发仲裁与宽切口渐近界诚实地立为开放工程前沿（`OPEN`）。作为本书 **`MODEL`** 层的统一概念综合，“观察者—时空—计算—证明”由此在单枚 64 位正交折叠晶核的理论框架内收束，全书正式迈入终极母公理收束之章——**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω 与 §39.15 OKSG 时空对偶合龙）](ch39-axiom-omega-grand-unification.md)**。
+
+<a id="fractal-ca-full-lab"></a>
+
+::: {.viz src="fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox" height="620"}
+完整实验室（`OMEGA//FRACTAL-CA`）：串联五大分形同像原胞自动机实验卡——`flat-512-96updates-vs-fractal-1to4-renormalization`（有界无墙 `512` 体素 `96` 次瓦片更新对比 `3` 次 `1 : 4` 宏步 `0x01 → 0x17 → 0x7F → 0xFF`）、`frozen-2d-rule-deadlock-vs-bit3-homoiconic-breakthrough`（焊定二维规则 `0x3` 死锁对比 `bit 3` 同像叉积穿 `bit 21` 抵 `bit 42`）、`oqr0-64universe-rule110-attractor-and-23-eden-states`（闭合六胞 `Rule 110` 的 `41` 可达态、`23` 伊甸园态与 `10 + 27 + 27` 吸引盆）、`reversible-feistel-bijection-zero-eden-toggle`（闭合六胞可逆 Feistel 二步对合零伊甸园对照）及 `four-automata-paradigm-comparison-matrix`（四类自动机范式比较矩阵）；支持三维旋转、初始宇宙探针与依据抽屉核查。
+:::

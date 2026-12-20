@@ -1515,6 +1515,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.47.3 末（五大计算机体系结构范式全景对照矩阵之后、§38.47.4 之前） | `non-von-neumann-oqr-spatial-6lut-fabric-sandbox` · `five-paradigm-architecture-comparison-matrix` |
 | 第三十八章 | §38.47.4 例 `ex-ch38-non-vn-bus-6lut-confluence-audit` 之后、开放问题 `prob-ch38-non-vn-asic-routing-and-io-bridge` 之前 | `non-von-neumann-oqr-spatial-6lut-fabric-sandbox` · `two-stage-enclave-to-3d-chair44-fabric` |
 | 第三十八章 | §38.47 末（全章总结语转入第三十九章段落之后） | `non-von-neumann-oqr-spatial-6lut-fabric-sandbox` 完整实验室 |
+| 第三十八章 | §38.49.1 末（第 2 条有界无墙 `512` 体素 `96` 次细更新对比 `3` 步 `1 : 4` 宏步与局部休眠段之后、§38.49.2 之前） | `fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox` · `flat-512-96updates-vs-fractal-1to4-renormalization` |
+| 第三十八章 | §38.49.2 末（第 2 条 `bit 3` 克莱因同像内生立维破壁穿过针孔 `bit 21` 段之后、§38.49.3 之前） | `fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox` · `frozen-2d-rule-deadlock-vs-bit3-homoiconic-breakthrough` |
+| 第三十八章 | §38.49.3 第 1 条末（闭合六格 `Rule 110` 的 `41` 可达态、`23` 伊甸园态与 `10 + 27 + 27` 盆地剖分段之后、第 2 条之前） | `fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox` · `oqr0-64universe-rule110-attractor-and-23-eden-states` |
+| 第三十八章 | §38.49.3 第 2 条末（闭合六格可逆 Feistel 二步对合双射与零伊甸园对照段之后、第 3 条之前） | `fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox` · `reversible-feistel-bijection-zero-eden-toggle` |
+| 第三十八章 | §38.49.3 末（三大自动机体系结构范式全景对照矩阵之后、§38.49.4 之前） | `fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox` · `four-automata-paradigm-comparison-matrix` |
+| 第三十八章 | §38.49 末（第三十八章终局总结语之后） | `fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
