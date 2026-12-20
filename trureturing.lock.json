@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8d88898953ecc451f899784e60e7f52a6bf1b926",
-  "pinned_at": "2026-12-20T17:22:51Z",
+  "pinned_at": "2026-12-20T17:45:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10985,6 +10985,19 @@
       "statement_id": "sha256:88347d5751320999e4ca8ab95bbc39187b7fa5b2702e6428273fb395bd2cdec4",
       "line": 601,
       "signature": "theorem unique_address (header : BitVec 4) (p : Point) : inBox (2 ^ 20) p ↔ ∃! word : BitVec 64, word.extractLsb' 60 4 = header ∧ decodeAddress word = p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OctantDilation.coarsen_reached_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/OctantDilation",
+      "name": "OctantDilation.coarsen_reached_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d38730bac55a30d4bc945450ac7391b1582c2292013ac73b4ed1fb66b18b9100",
+      "line": 175,
+      "signature": "theorem coarsen_reached_iff (width : Nat) (hw : 0 < width) (source : Octant → Prop) (n : Nat) (u : Octant) : (∀ p, inBlock width u p → reached width source n p) ↔ ∃ v, source v ∧ blockCost width u v ≤ n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
