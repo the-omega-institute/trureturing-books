@@ -14,7 +14,9 @@
     viewURL.searchParams.set('embed', '1');
     history.replaceState(history.state, '', viewURL);
   }
-  document.documentElement.dataset.theme = viewURL.searchParams.get('theme') === 'light' ? 'light' : 'dark';
+  const light = viewURL.searchParams.get('theme') === 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  document.documentElement.classList.toggle('tr-paper', light);
 </script>
 <script src="../assets/shell.js"></script>
 <script src="../assets/kit.js"></script>
@@ -25,7 +27,7 @@
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
       <h1>OMEGA<span>//</span>NON-VN-6LUT</h1>
-      <p class="tagline"><span class="zh">从中央总线到原位六输入查找表。</span><span class="en">From a central bus to in-place six-input lookup tables.</span></p>
+      <p class="tagline"><span class="zh">64 个格点，逐次搬运或原位翻转。</span><span class="en">Flip 64 bits one by one or all at once in place.</span></p>
     </div>
     <div class="status">
       <span class="reference">§38.47 / A200 <code>TURN-209</code></span>
@@ -66,9 +68,11 @@
       <div id="laneB" class="lane-caption" aria-hidden="true"></div>
       <div id="laneC" class="lane-caption" aria-hidden="true"></div>
       <div class="hud-bl" id="legend"></div>
+      <button id="kleinRing" type="button" aria-label="翻转 Klein 位 3" data-aria-en="Flip Klein bit 3" aria-pressed="false" hidden></button>
       <button class="handle thumb-hide" id="lutHandle" type="button" aria-controls="lam" aria-label="用方向键改变 INIT 地址" data-aria-en="Use arrow keys to change the INIT address" hidden></button>
       <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
     </div>
+    <div class="strip" hidden><canvas id="traffic" role="img" aria-label="虚拟机与驻留字的累计传输" data-aria-en="Cumulative transfers for the VM and the resident word"></canvas></div>
     <div class="formula-rail">
       <div id="equation" class="equation"></div>
       <output id="stageResult" class="stage-result"></output>
@@ -89,13 +93,13 @@
       <h2 id="inspectorTitle"><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
       <div id="vmControls">
         <button class="chip" id="corruptPtr" type="button" aria-pressed="false"><span class="zh">注入故障 · 向 mem[0] 写入 99</span><span class="en">Inject fault · Store 99 at mem[0]</span></button>
-        <button class="chip" id="kleinToggle" type="button" aria-pressed="false"><span class="zh">翻转 Klein 位 3</span><span class="en">Flip Klein bit 3</span></button>
       </div>
       <div id="lutControls" hidden>
         <label class="input-row" for="lutAddress"><span class="zh">六位地址 m</span><span class="en">Six-bit address m</span><output id="addressValue"></output></label>
         <input id="lutAddress" type="range" min="0" max="63" step="1" value="63">
         <div id="addressBits" class="choices" aria-label="输入位" data-aria-en="Input bits"></div>
       </div>
+      <button class="chip" id="kleinToggle" type="button" aria-pressed="false"><span class="zh">翻转 Klein 位 3</span><span class="en">Flip Klein bit 3</span></button>
       <div id="meshControls" hidden>
         <button class="chip" id="wallToggle" type="button" aria-pressed="false"><span class="zh">切换 C 墙体</span><span class="en">Toggle wall C</span></button>
         <div class="choices" id="scheduleChoices">
@@ -117,7 +121,7 @@
     </section>
     <section class="panel sec readouts-panel">
       <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="lean num" id="readoutTier"><span class="ok">NUM</span></span></h2>
-      <dl id="readouts"></dl>
+      <dl class="ro" id="readouts"></dl>
     </section>
   </aside>
 
@@ -138,6 +142,7 @@
       <div><p class="reference">§38.47 / A200</p><h2 id="drawerTitle"><span class="zh">证据与开放问题</span><span class="en">Evidence and open questions</span></h2></div>
       <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence" autofocus>✕</button>
     </header>
+    <dl id="details"></dl>
     <div class="basis">
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">以 BigInt 逐步复算虚拟机、两条 NAND 锥与异步网格。</span><span class="en">BigInt evaluates the VM, both NAND cones and the asynchronous mesh.</span></span></div>
       <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">三维布局是逻辑模型，不是证明。</span><span class="en">The 3D layout is a logical model, not a proof.</span></span></div>
