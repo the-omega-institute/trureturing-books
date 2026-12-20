@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { openStill, playsAfter, session, settle, solidPixels, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+import { openStill, playsAfter, session, settle, solidPixels, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox';
@@ -25,7 +25,21 @@ page.setDefaultTimeout(5000);
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
 const text = (selector) => page.locator(selector).textContent();
-const readouts = () => page.locator('#readouts dd').allTextContents();
+async function readouts(p = page) {
+  const rows = await p.locator('#readouts dd').allTextContents();
+  const extra = await p.locator('#ledger span').allTextContents();
+  const card = PRESETS.indexOf(await p.evaluate(() => window.__VIZ_API__.getState().preset));
+  if (card === 0) rows.splice(1, 0, ...extra);
+  if (card === 1) rows.splice(5, 0, ...extra);
+  if (card === 2) rows.push(...extra);
+  if (card === 3) {
+    rows.splice(1, 0, extra[0]);
+    rows.splice(5, 0, extra[1]);
+    rows.push(...extra.slice(2));
+  }
+  if (card === 4) return [...extra, rows[5]];
+  return rows;
+}
 const press = (selector) => page.locator(selector).click();
 const preset = (i) => press('[data-preset="' + PRESETS[i] + '"]');
 const selectedPreset = () => page.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset');
@@ -49,11 +63,42 @@ function sliceWords(first) {
 
 async function exactChecks() {
   await T.goto(BOOK, ID, '?lang=en');
+  // Inspect the actual rendered polygons, independently of the readout words.
+  await page.evaluate(() => {
+    const scene = TRV.solids[0], draw = scene.poly;
+    scene.poly = (key, mesh, style) => {
+      if (key === 'states') {
+        window.crystal = Array.from({length:64}, (_, m) => {
+          const vertices = mesh.vertices.slice(m*12, m*12+12);
+          const point = [0,1,2].map(j => vertices.reduce((s,p) => s+p[j], 0)/12);
+          return {point, xy:scene.p(point), color:style.colors[14*m]};
+        });
+      }
+      return draw(key, mesh, style);
+    };
+  });
   equal('six basis words have distinct columns and 32 set bits each', (await readouts()).slice(0, 2), [
     '64/64', BASIS_WORDS.map((word, i) => 'B' + i + ' = ' + word + ' · 32').join('\n'),
   ]);
   for (const [i, word] of [...BASIS_WORDS, '0x7777777777777777'].entries()) {
     await choose('#basis', i);
+    await settle(page);
+    const sites = await page.evaluate(() => window.crystal);
+    equal('crystal assigns each lit lane for basis ' + i, sites.map(s => s.color === screen.cyan),
+      sites.map((_, m) => i === 6 ? m % 4 !== 3 : Math.floor(m / 2**i) % 2 === 1));
+    if (i === 0) {
+      const step = sites[1].point[0] - sites[0].point[0];
+      check('three pairs of input bits address a 4 × 4 × 4 crystal',
+        step > 0 && sites.every((s,m) => s.point.every((v,j) =>
+          Math.abs((v-sites[0].point[j])/step - Math.floor(m/4**j)%4) < 1e-8)));
+      const box = await page.locator('#cv').boundingBox();
+      await page.mouse.click(box.x + sites[0].xy[0], box.y + sites[0].xy[1]);
+      await settle(page);
+      equal('clicking the zero site selects lane 0',await page.locator('#lane').inputValue(),'0');
+      await choose('#lane',63);
+      await settle(page);
+      equal('lane picker exposes all six coordinates', await text('#laneValue'), 'B₅…B₀ = 111111 · u64[63] = 1');
+    }
     equal('basis picker evaluates word ' + i, [(await readouts())[2], await text('#tick')],
       [word + ' · popcount = ' + (i === 6 ? 48 : 32), i + ' / 6']);
   }
@@ -73,6 +118,29 @@ async function exactChecks() {
   equal('Modus Ponens steps to the implication merge', await text('#stagePhase'), '2 / 2 · stages');
 
   await preset(2);
+  await settle(page);
+  equal('all 16 repeated OR/XOR disagreements are red',await page.evaluate(() =>
+    window.crystal.flatMap(({color},i) => color === TRV.css('--warn') ? [i] : [])),
+    Array.from({length:16},(_,i) => i*4+3));
+  const spotlight = () => page.evaluate(() => {
+    const scene = TRV.solids[0], [x,y] = window.crystal[3].xy;
+    const overlay = scene.overlay();
+    const alpha = overlay.getContext('2d').getImageData(x*overlay.width/overlay.clientWidth,
+      y*overlay.height/overlay.clientHeight,1,1).data[3];
+    return [Math.floor(scene.hitAt(x,y).face / 14), alpha > 0, document.querySelector('#stageAudit').textContent];
+  });
+  const witness = 'ctz(Δ) = 3 · (c₀, c₁) = (1, 1)';
+  equal('the visible first counterexample is lit', await spotlight(), [3,true,witness]);
+  const box = await page.locator('#stage').boundingBox();
+  await page.mouse.move(box.x + 310, box.y + 270);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 171, box.y + 242);
+  await page.mouse.up();
+  await settle(page);
+  equal('orbit hides lane 3 behind lane 0 without painting lane 0 as a fault', await spotlight(), [0,false,witness]);
+  await press('#reset');
+  await settle(page);
+  equal('returning to the initial view restores the spotlight', await spotlight(), [3,true,witness]);
   equal('OR versus XOR exposes the lowest cut counterexample', (await readouts()).slice(0, 8), [
     'Merge rejected · 48/64', '2 / 6', '0xEEEEEEEEEEEEEEEE', '0x6666666666666666',
     '0x8888888888888888', '3 · 0b11', '(c₀, c₁) = (1, 1)',
@@ -96,6 +164,22 @@ async function exactChecks() {
   equal('reopening the legal cut restores the ctz witness', (await readouts())[5], '3 · 0b11');
 
   await preset(3);
+  await page.evaluate(() => {
+    const plot = TRV.kit.plot;
+    TRV.kit.plot = (canvas, opts) => {
+      const graph = plot(canvas, opts);
+      if (canvas !== TRV.solids[0].overlay()) return graph;
+      const dot = graph.dot, poly = graph.poly, label = graph.text;
+      const glyphs = window.overview = {reps:0, fans:0, verdict:''};
+      graph.dot = (...args) => { glyphs.reps++; return dot(...args); };
+      graph.poly = (...args) => {
+        if (args[0][1][1] < graph.H / 2) glyphs.fans++;
+        return poly(...args);
+      };
+      graph.text = (...args) => { glyphs.verdict = args[2]; return label(...args); };
+      return graph;
+    };
+  });
   for (const [width, expected] of [
     [64, ['66/66', '192 inputs · 2^192\n6277101735386680763835789423207666416102355444464034512896',
       '3,840 / 4,034', '128 calls · 2 / slice']],
@@ -104,25 +188,43 @@ async function exactChecks() {
     await choose('#width', width);
     const rows = await readouts();
     equal('W = ' + width + ' exact verification ledger', rows.slice(0, 4),
-      [expected[0], expected[1], expected[2] + '\n23 + 23 + 14 = 60 / slice', expected[3]]);
+      ['0/' + (width+2), expected[1], expected[2] + '\n23 + 23 + 14 = 60 / slice', expected[3]]);
     equal('W = ' + width + ' widened identity and carry retention', [await text('#equation'), ...rows.slice(6)],
       ['A + B + C = R + Q_wide', '14 NAND · (sxᵢ, saᵢ)\ni = 0: 3 wires · i ≥ 1: 5 wires',
         'Q_wide · retains q_' + width + ' · ' + (width + 1) + ' bits',
         ...(width === 64 ? ['Q = Q_wide mod 2^64\n(A + B + C) mod 2^64 = (R + Q) mod 2^64'] : [])]);
     equal('W = ' + width + ' first slice binds three inputs on each side',
       [rows[4], rows[5], await text('#tick')],
-      ['i = 0 · 3 wires · LHS\nw2, w3, w4', sliceWords(true), '0 / ' + (2 * width)]);
-    for (const [tick, slice, side] of [[2, 0, 'RHS'], [3, 1, 'LHS'], [2 * width, width - 1, 'RHS']]) {
+      ['i = 0 · 3 wires · LHS\nw2, w3, w4', 'LHS check pending', '0 / ' + (2 * width)]);
+    for (const [tick, slice, side] of [[0,0,'LHS'], [1,0,'LHS'], [2, 0, 'RHS'], [3, 1, 'LHS'],
+      [width,width/2-1,'RHS'],[2*width-1,width-1,'LHS'],[2 * width, width - 1, 'RHS']]) {
       await scrub(tick);
+      await settle(page);
       const current = await readouts();
       const wires = slice === 0 ? 3 : 5;
+      const complete = Math.floor(tick / 2);
+      equal('W = ' + width + ' completed pairs and pending cones after ' + tick + ' checks',
+        [current[0], ...await page.evaluate(() => {
+          const {reps, fans, verdict} = window.overview;
+          return [reps, fans, verdict.startsWith('Δ = 0'), TRV.solids[0].marks().some(m => m.key === 'merged')];
+        })], [complete === width ? expected[0] : complete+'/'+(width+2),
+          complete,2*(width-complete),tick>0,tick>0]);
+      equal('cut and NAND cones at call ' + tick,await page.evaluate(() => {
+        const keys = TRV.solids[0].marks().map(m => m.key);
+        return ['wire-', 'cone-0-', 'cone-1-', 'cone-2-'].map(prefix => keys.filter(k => k.startsWith(prefix)).length);
+      }),[wires,23,14,23]);
+      equal('zipper progress labels match the active slice',await text('#expression'),
+        'Slice ' + (slice+1) + '/' + width + ' · ' + tick + '/' + (2*width) + ' checks · ' + (60*width).toLocaleString('en-US') + ' NAND');
       equal('W = ' + width + ' timeline cut at call ' + tick,
         [current[4].split('\n')[0], current[4].split('\n')[1].split(', ').length, current[5], await text('#tick')],
-        ['i = ' + slice + ' · ' + wires + ' wires · ' + side, wires, sliceWords(slice === 0), tick + ' / ' + (2 * width)]);
+        ['i = ' + slice + ' · ' + wires + ' wires · ' + side, wires, tick ? sliceWords(slice === 0) : 'LHS check pending', tick + ' / ' + (2 * width)]);
     }
   }
 
   await preset(4);
+  equal('TCB gives zero supplied domain axioms and names the remaining trust boundary',
+    await page.locator('#readouts.ro dd').allTextContents(), ['0', 'Check a proof against a theory',
+      'Check a CNF refutation', 'Evaluate all cut assignments', 'Circuit spec, input binding, evaluator', 'MODEL · ARGUED']);
   equal('TCB distinguishes the supplied proof theory, CNF encoder, certificate checker and Boolean evaluator', await readouts(), [
     'Checks definition unfolding and axiom and theorem applications against a supplied theory.',
     'Generates Tseitin clauses from the circuit. A circuit conclusion depends on correct encoding.',
@@ -131,6 +233,51 @@ async function exactChecks() {
     '0 supplied domain axioms. Trusts the circuit specification, input binding and evaluator implementation.',
     'MODEL · ARGUED',
   ]);
+}
+
+async function playbackChecks() {
+  const query = '?embed=1&lang=en&preset=' + PRESETS[0];
+  const cited = await T.newPage();
+  try {
+    await cited.setViewportSize({width:740,height:500});
+    await cited.addInitScript(() => {
+      document.addEventListener('readystatechange', () => {
+        if (document.readyState === 'interactive') document.querySelector('#stage').style.transform = 'translateY(200vh)';
+      });
+    });
+    await T.goto(BOOK,ID,query,cited);
+    await settle(cited);
+    equal('offscreen citation waits at the first basis', await cited.evaluate(() => {
+      const {playing, tick} = window.__VIZ_API__.getState();
+      return [playing,tick];
+    }), [false,0]);
+    await cited.evaluate(() => {
+      const scene = TRV.solids[0], draw = scene.poly;
+      window.phases = [];
+      scene.poly = (key,mesh,style) => {
+        if (key === 'states' && window.__VIZ_API__.getState().tick === 6) {
+          const colors = style.colors.filter((_,i) => i%14 === 0);
+          const phase = colors.map(c => c === TRV.css('--cyan') ? '1' : c === TRV.css('--violet') ? 'v' : '0').join('');
+          if (window.phases.at(-1) !== phase) window.phases.push(phase);
+        }
+        return draw(key,mesh,style);
+      };
+    });
+    check('the cited cube plays on entry',await playsAfter(cited, () =>
+      cited.locator('#stage').evaluate(el => { el.style.transform = ''; })));
+    // Observe the actual sequence. settle() here would skip the transient intersection.
+    check('clock reaches the NAND complement',await until(cited, () => window.phases.length >= 2));
+    equal('one pulse marks the 16 intersections, then lights all other lanes',
+      await cited.evaluate(() => window.phases), ['000v'.repeat(16),'111v'.repeat(16)]);
+  } finally { await cited.close(); }
+  const reduced = await T.open(BOOK,ID,query,{reducedMotion:'reduce'});
+  try {
+    await settle(reduced);
+    equal('reduced motion opens the citation on the paused NAND result',await reduced.evaluate(() => {
+      const {playing,tick} = window.__VIZ_API__.getState();
+      return [playing,tick];
+    }),[false,6]);
+  } finally { await reduced.context().close(); }
 }
 
 async function stillChecks(lang) {
@@ -167,18 +314,18 @@ async function stillChecks(lang) {
   for (const [i, id] of PRESETS.entries()) {
     const still = await openStill(T, BOOK, ID, id, lang);
     try {
-      const { tick, audit, phase, readouts } = frames[i];
+      const { tick, audit, phase, readouts: expected } = frames[i];
       const [actualTick, playing] = await still.evaluate(() => {
         const state = window.__VIZ_API__.getState();
         return [state.tick, state.playing];
       });
-      const rows = await still.locator('#readouts dd').allTextContents();
+      const rows = await readouts(still);
       equal(lang + ' still shows the captioned result for ' + id, [
         await still.locator('html').getAttribute('lang'), actualTick, playing,
         await still.locator('#stageAudit').textContent(),
         ...(phase ? [await still.locator('#stagePhase').textContent()] : []),
-        ...Object.keys(readouts).map(row => rows[row]),
-      ], [en ? 'en' : 'zh-CN', tick, false, audit, ...(phase ? [phase] : []), ...Object.values(readouts)]);
+        ...Object.keys(expected).map(row => rows[row]),
+      ], [en ? 'en' : 'zh-CN', tick, false, audit, ...(phase ? [phase] : []), ...Object.values(expected)]);
     } finally {
       await still.context().close();
     }
@@ -268,7 +415,8 @@ async function controlChecks(lang) {
 try {
   await exactChecks();
   if (T.results.every(result => result.ok)) {
-    await stageFirstChecks(T, BOOK, ID, { solid: true });
+    await playbackChecks();
+    await stageFirstChecks(T, BOOK, ID, { solid: {preset: PRESETS[0]} });
     for (const lang of ['zh', 'en']) {
       await controlChecks(lang);
       await stillChecks(lang);
