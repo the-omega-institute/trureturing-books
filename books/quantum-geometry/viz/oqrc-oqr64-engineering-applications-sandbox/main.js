@@ -849,7 +849,8 @@ function mount() {
     } else if (preset === logicId) {
       const net = infer(state.gate), mask = boardMask(state);
       const count = indices.filter(i => has(net.output, i)).length;
-      const falseAlarms = indices.filter(i => has(net.output & staticCore, i)).length;
+      const falseAlarms = indices.filter(i => has(net.output & net.mismatch, i)).length;
+      const staticHits = indices.filter(i => has(net.output & staticCore, i)).length;
       if (mode === 'network') result = count + L(' 个激活', ' active') + ' · ' + net.agreement + '/64' +
         L(' 符合', ' match') + ' · ' + falseAlarms + L(' 误报', ' false alarms');
       const label = mode === 'network' ? ['hₓ', 'hᵧ', 'h𝓏', 'hₓ ∧ hᵧ', L('输出', 'Output')][step] :
@@ -861,7 +862,7 @@ function mount() {
       rows = [
         texts('符合规格的样本', 'Samples matching the spec', net.agreement + ' / 64'),
         texts('激活样本数', 'Active samples', count),
-        texts('静态核上的误报', 'False alarms on the static core', falseAlarms),
+        texts('静态核命中数', 'Static core hits', staticHits),
         texts('预测位板', 'Prediction mask', hex(net.output)),
         texts('静态核位板', 'Static core mask', hex(staticCore)),
         texts('样本 ' + sample + ' 的输入与输出', 'Sample ' + sample + ' in and out', featuresFor(sample).join(' ') + ' → ' + Number(has(net.output, sample))),

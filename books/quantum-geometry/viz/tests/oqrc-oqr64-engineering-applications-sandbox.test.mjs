@@ -82,11 +82,21 @@ async function exactChecks() {
   equal('Output bit selects the same sample across all planes', await page.locator('#sample').inputValue(), '21');
   equal('Static-core mask available in the lab', (await readouts())[4], '0x9009000000009009');
   const baseline = await snapshot();
-  for (const gate of bits(16)) {
-    await select('gate', gate);
-    rows = await readouts();
-    equal('Gate ' + gate + ' on all 64 input triples matches scalar evaluation',
-      [rows[0], rows[3]], [words.filter(w => scalar(w, gate) === scalar(w, 6)).length + ' / 64', hex(w => scalar(w, gate))]);
+  for (const lang of ['zh', 'en']) {
+    await choose('lang-set', lang);
+    for (const gate of bits(16)) {
+      await select('gate', gate);
+      rows = await readouts();
+      const active = words.filter(w => scalar(w, gate));
+      const positive = active.filter(w => !scalar(w, 6)).length;
+      const matches = words.filter(w => scalar(w, gate) === scalar(w, 6)).length;
+      const probe = page.locator('#stage #probe:visible');
+      const expected = lang === 'zh' ? active.length + ' 个激活 · ' + matches + '/64 符合 · ' + positive + ' 误报' :
+        active.length + ' active · ' + matches + '/64 match · ' + positive + ' false alarms';
+      equal(lang + ' gate ' + gate + ' stage counts false positives over all inputs', await probe.innerText(), expected);
+      if (lang === 'en') equal('Gate ' + gate + ' on all 64 input triples matches scalar evaluation',
+        [rows[0], rows[3]], [matches + ' / 64', hex(w => scalar(w, gate))]);
+    }
   }
   check('Changing the hidden gate repaints the activation planes', baseline !== await snapshot());
   await select('gate', 6);
