@@ -12,12 +12,12 @@ const presets = {
   },
   [LUT]: {
     title: ['两条 NAND 锥与逻辑 6-LUT', 'Two NAND cones, one logical 6-LUT'],
-    note: ['点选或拖过 INIT 方格，也可翻转地址位。比较同一引脚顺序下两条 NAND 锥与逻辑 INIT 的输出。', 'Click or drag across INIT cells, or toggle the address bits. Compare both NAND cones with the logical INIT in the same pin order.'],
+    note: ['两条锥指向同一地址。下方独立的 Klein 环只改变算符极性，地址和真值均不变。', 'Both cones feed one address. The separate Klein ring changes operator polarity while the address and truth table stay fixed.'],
     figureNote: ['点选或拖过 INIT 方格，也可拖动进度条。比较两条 NAND 锥与逻辑 INIT 的输出。', 'Click or drag across INIT cells, or scrub the timeline to compare both NAND cones with the logical INIT.'],
     still: 'end'
   },
   [MESH]: {
-    title: ['无 PC 的三瓦片异步合流', 'PC-free asynchronous three-tile confluence'],
+    title: ['无 PC 的三砖合流', 'PC-free tile confluence'],
     note: ['在可靠传递与公平调度的模型中，两种唤醒次序抵达共同不动点。切换 C 的墙体查看结果。', 'Trace two wake orders to a common fixed point in the model with reliable delivery and fair scheduling. Toggle wall C to compare outcomes.'],
     figureNote: ['拖动进度条，沿 schedA 逐步观察三个瓦片如何到达共同不动点。', 'Scrub through schedA to see the three tiles reach the shared fixed point.'],
     still: 'end'
@@ -29,7 +29,7 @@ const presets = {
     still: 'end'
   },
   [MATRIX]: {
-    title: ['五种计算范式 · 五个维度', 'Five computing paradigms · five dimensions'],
+    title: ['五种架构的差异', 'Five architectures'],
     note: ['选择维度，比较五种架构的控制、几何、算术、同像性与验证。', 'Select a dimension to compare control, geometry, arithmetic, homoiconicity and verification across five architectures.'],
     figureNote: ['拖动进度条，逐列比较五种架构的控制、几何、算术、同像性与验证。', 'Scrub across columns to compare the five architectures by control, geometry, arithmetic, homoiconicity and verification.'],
     still: 'end'
@@ -69,6 +69,7 @@ class VonNeumannVM {
     this.halted = false;
     this.fault = false;
     this.lastAccess = 0n;
+    this.transfer = 'READY';
   }
 
   read(address) {
@@ -85,10 +86,15 @@ class VonNeumannVM {
 
   step() {
     if (this.halted || this.fault) return;
+    this.transfer = 'FETCH';
     const opcode = this.read(this.pc);
     if (this.lastFetchedPC !== null && this.lastFetchedPC !== this.pc) this.pcTransitions++;
     this.lastFetchedPC = this.pc;
     this.fetches++;
+    if (opcode.kind === 'instrLoadInd' || opcode.kind === 'instrStoreInd') {
+      this.emit();
+      this.transfer = opcode.kind === 'instrLoadInd' ? 'LOAD' : 'STORE';
+    }
     switch (opcode.kind) {
       case 'instrLoadInd': {
         const word = this.read(this.ptr);
@@ -125,7 +131,9 @@ class VonNeumannVM {
   corruptPointer() {
     this.ptr = 0n;
     this.acc = 99n;
+    this.transfer = 'STORE';
     this.store(this.ptr, this.acc);
+    this.emit();
     this.pc = 0n;
     this.halted = false;
     this.step();
@@ -135,7 +143,7 @@ class VonNeumannVM {
     return {
       pc: this.pc, ptr: this.ptr, acc: this.acc, bus: this.bus,
       fetches: this.fetches, pcTransitions: this.pcTransitions,
-      lastAccess: this.lastAccess, halted: this.halted, fault: this.fault,
+      transfer: this.transfer, fetched: this.lastFetchedPC, lastAccess: this.lastAccess, halted: this.halted, fault: this.fault,
       instruction: this.mem[0], word: pack(this.mem.slice(5).map((cell) => cell.value))
     };
   }
@@ -144,6 +152,7 @@ class VonNeumannVM {
 function runVM(corrupt) {
   const vm = new VonNeumannVM();
   const frames = [vm.snapshot()];
+  vm.emit = () => frames.push(vm.snapshot());
   while (!vm.halted && !vm.fault) {
     vm.step();
     frames.push(vm.snapshot());
@@ -302,7 +311,7 @@ const dimensions = [
 ];
 const architectures = [
   {
-    name: ['经典冯·诺依曼', 'Classical Von Neumann'], short: 'VN', role: 'gold',
+    name: ['经典冯·诺依曼', 'Classical Von Neumann'], short: 'VN', role: 'white',
     values: [
       ['串行 PC／取指译码', 'Serial PC / fetch-decode'],
       ['一维存储与中央总线', 'Linear memory and central bus'],
@@ -361,7 +370,6 @@ const cubeCorners = [
 ];
 const cubeFaces = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
 const add = (a, b) => a.map((value, axis) => value + b[axis]);
-const sub = (a, b) => a.map((value, axis) => value - b[axis]);
 const scale = (a, factor) => a.map((value) => value * factor);
 const midpoint = (a, b) => scale(add(a, b), 0.5);
 
@@ -383,321 +391,182 @@ function geometry() {
   function box(role, center, [width, depth, height], address) {
     prism(role, center, [[width / 2, 0, 0], [0, depth / 2, 0], [0, 0, height / 2]], address);
   }
-  function link(role, from, to, width = 0.12) {
-    const delta = sub(to, from);
-    const length = Math.hypot(...delta);
-    if (!length) return;
-    const lateral = Math.abs(delta[1]) < length * 0.9 ? [delta[2], 0, -delta[0]] : [0, -delta[2], delta[1]];
-    const across = scale(lateral, width / (2 * Math.hypot(...lateral)));
-    const cross = [
-      delta[1] * across[2] - delta[2] * across[1],
-      delta[2] * across[0] - delta[0] * across[2],
-      delta[0] * across[1] - delta[1] * across[0]
-    ];
-    prism(role, midpoint(from, to), [scale(delta, 0.5), across, scale(cross, 1 / length)]);
-  }
-  return { batches, box, link };
+  return { batches, box };
 }
 
-function board(g, center, width, depth, role = 'base') {
-  g.box(role, add(center, [0, 0, -0.16]), [width, depth, 0.32]);
-  for (const x of [-1, 1]) {
-    for (const y of [-1, 1]) {
-      g.box('edge', add(center, [x * (width / 2 - 0.2), y * (depth / 2 - 0.2), 0.06]), [0.24, 0.24, 0.14]);
-    }
-  }
-}
-
-// A 4³ tile. Slice gaps expose the 64 individual sites, including walls.
-function tile(g, center, size, word, walls = 0n, ports = [], changed = 0n) {
-  const spacing = size / 4;
-  board(g, add(center, [0, 0, -spacing * 2]), size + spacing * 0.4, size + spacing * 0.4);
-  const points = [];
-  for (const i of indices) {
-    const [x, y, z] = coordinates(i);
-    const p = add(center, [(x - 1.5) * spacing, (y - 1.5) * spacing, (z - 1.5) * spacing]);
-    points.push(p);
-    const role = has(walls, i) ? 'red' : ports.includes(i) ? 'gold' : has(changed, i) ? 'white' : has(word, i) ? 'active' : 'idle';
-    const edge = spacing * (has(walls, i) ? 0.64 : 0.87);
-    g.box(role, p, [edge, edge, edge]);
-    if (ports.includes(i)) {
-      g.box(has(word, i) ? 'active' : 'base', add(p, [0, 0, edge / 2 + 0.035]), [edge * 0.48, edge * 0.48, 0.07]);
-    }
-  }
-  return points;
-}
-
-function vmGeometry(g, frame) {
-  board(g, [0, 0, 0], 8.2, 8.5);
-  for (const i of indices) {
-    const p = [(i % 8 - 3.5) * 0.83, (Math.floor(i / 8) - 2) * 0.68, 0.24];
-    const current = BigInt(i + 5) === frame.lastAccess;
-    g.box(current ? 'gold' : has(frame.word, i) ? 'cyan' : 'idle', p, [0.71, 0.57, 0.36]);
-  }
-  const cpu = [0, -3.15, 0.75];
-  g.box('violet', cpu, [3.2, 1.38, 1.25]);
+function processor(g, current, queue, waiting, width, top, height, C, text, L) {
+  const narrow = width < 240;
+  const mid = width / 2, span = width * 0.84, left = mid - span / 2;
+  const y = f => top + f * height;
+  const radius = Math.min(span / 14, height * 0.066);
+  const selected = Number(current.fetched ?? current.pc);
+  const pc = i => left + (i + 0.5) * span / 5;
+  const address = Number(current.lastAccess);
+  const target = address < 5 ? pc(address) : left + (address - 4.5) * span / 64;
+  const end = address < 5 ? y(0.31) : y(0.82);
+  const line = (pts,color,width = 1.5) => g.line(pts,color,{width});
+  const label = narrow ? 10 : 12;
+  text(mid, y(0.055), 'PC ' + selected + ' · ' + current.pcTransitions + L(' 次变化', ' changes'), C.white);
+  line([[pc(0), y(0.19)], [pc(4), y(0.19)]], C.violet, 2.5);
   for (let i = 0; i < 5; i++) {
-    const selected = BigInt(i) === frame.pc;
-    g.box(i === 0 && frame.fault ? 'red' : selected ? 'gold' : 'violet',
-      [(i - 2) * 1.25, 3.15, 0.48], [1.07, 0.85, 0.82]);
+    const color = current.fault && i === 0 ? C.red : selected === i ? C.gold : C.violet;
+    g.dot(pc(i), y(0.19), color, radius, {ring:true, width:2.3});
+    g.dot(pc(i), y(0.19), C.base, radius - 1);
+    text(pc(i), y(0.19), i, color, label);
   }
-  for (let i = 0; i < 4; i++) {
-    const y = -2.28 + i * 0.12;
-    g.link(frame.fault ? 'red' : 'gold', [-3.6, y, 0.6], [3.6, y, 0.6], 0.07);
+  text(mid, y(0.315), 'mem[0…4]', C.violet);
+  const busX = mid - span * 0.19;
+  const packetY = y(0.55);
+  const color = current.fault ? C.red : C.gold;
+  for (const sign of [-1, 1]) {
+    const edge = mid + sign * span / 2;
+    const rim = busX + sign * Math.min(11, span * 0.06);
+    line([[edge,y(0.39)], [rim,y(0.445)], [rim,y(0.69)], [edge,y(0.785)]], C.cyan, 1.7);
+    line([[edge,y(0.39)], [edge,y(0.19)], [pc(sign > 0 ? 4 : 0),y(0.19)]], C.violet, 1.5);
   }
-  g.link('gold', cpu, [0, -2.12, 0.6], 0.28);
-  g.link('gold', [-3.6, -2.12, 0.6], [-3.6, 3.15, 0.6], 0.25);
-  for (let i = 0; i < 8; i++) {
-    g.link('edge', [(i - 3.5) * 0.83, -2.12, 0.6], [(i - 3.5) * 0.83, 2.55, 0.6], 0.06);
+  line([[left,y(0.39)],[left+span,y(0.39)]], C.violet);
+  line([[left,y(0.785)],[left+span,y(0.785)]], C.cyan);
+  line([[busX,y(0.385)], [busX,y(0.74)]], C.edge, 7);
+  line([[busX,y(0.385)], [busX,y(0.74)]], C.white, 1);
+  const outbound = current.transfer === 'STORE';
+  g.arrow([busX,packetY], [busX,y(outbound ? 0.74 : 0.385)], { color, width: 2.3 });
+  if (current.bus) {
+    const route = address < 5 ? [[busX,y(0.385)], [target,y(0.385)], [target,end]]
+      : [[busX,y(0.74)], [target,y(0.74)], [target,end]];
+    if (address >= 5) line(route, color);
+    g.rect(busX-6,packetY-6,busX+6,packetY+6,color,{alpha:1});
   }
-  for (let i = 0; i < 6; i++) {
-    g.box('white', [(-2.5 + i) * 0.4, -3.15, 1.41], [0.21, 0.65, 0.07]);
-  }
-}
-
-function inPlaceGeometry(g, frame, operator) {
-  const word = frame > 0 ? chairOut : initialWord;
-  tile(g, [0, 0.65, 2.35], 5, word);
-  board(g, [0, -3.2, 0], 5.8, 1.18);
-  for (let i = 0; i < 4; i++) {
-    const value = klein(operator).value;
-    g.box(i === 3 ? 'violet' : has(value, i) ? 'active' : 'idle', [(i - 1.5) * 1.25, -3.2, i === 3 ? 0.6 : 0.32], [1.05, 0.9, i === 3 ? 1.2 : 0.64]);
-  }
-  g.link('violet', [1.875, -3.2, 1.2], [1.875, -2.12, 2.1], 0.16);
-}
-
-// Draw each logical INIT bit and every MUX in the illustrative selector.
-function lutGeometry(g, address, interactive) {
-  board(g, [0, 0, 0], 8, 8);
-  const evalTree = logicalLUT(lutInit, BigInt(address));
-  let points = indices.map((i) => {
-    const p = [(i % 8 - 3.5) * 0.91, (Math.floor(i / 8) - 3.5) * 0.91, 0.25];
-    g.box(i === address ? 'gold' : has(lutInit, i) ? 'cyan' : 'idle', p, [0.77, 0.77, 0.41], interactive ? i : undefined);
-    return p;
+  const x = mid + span * 0.18;
+  text(x, y(0.48), current.transfer + ' [' + address + ']', color, label);
+  queue.forEach(({transfer}, i) => {
+    const a = x + (i - 4) * span * 0.052;
+    g.rect(a,y(0.56),a+span*0.037,y(0.62),transfer === 'FETCH' ? C.violet : C.cyan,{alpha:waiting ? 0.95 : 0.65});
   });
-  for (let level = 1; level <= 6; level++) {
-    const next = [];
-    for (let i = 0; i < points.length / 2; i++) {
-      const p = add(midpoint(points[2 * i], points[2 * i + 1]), [0, 0, 0.65]);
-      const selected = i === address >> level;
-      const child = (address >> (level - 1)) & 1;
-      for (let branch = 0; branch < 2; branch++) {
-        g.link(selected && branch === child ? 'gold' : 'edge', points[2 * i + branch], p, selected && branch === child ? 0.13 : 0.055);
+  text(x, y(0.67), waiting ? L('待传 ', 'Queued ') + waiting : L('最近 ', 'Last ') + queue.length, C.white, label);
+  for (const i of indices) {
+    const x = left + i * span / 64;
+    const selected = address === i + 5;
+    g.rect(x,y(selected ? 0.76 : 0.80), x + span * 0.012, y(0.9), selected ? color : has(current.word,i) ? C.cyan : C.edge, {alpha:1});
+  }
+  text(mid, y(0.958), 'RAM · mem[5…68]', C.cyan);
+}
+
+function trafficPlot(cv, sweep, current, C, L) {
+  if (!cv.clientWidth) return;
+  const max = Number(sweep.at(-1).bus), n = Number(sweep.at(-1).fetches);
+  const g = TRV.kit.plot(cv, {x:[0,n], y:[0,max], pad:[32,82,11,14]});
+  const path = sweep.map(s => [Number(s.fetches), Number(s.bus)]);
+  g.axes({yTicks:[0,max], frame:false});
+  g.line(path, C.cyan,{width:2});
+  g.hline(0,C.active,{width:3});
+  const [x,y] = path[Math.min(max, Number(current.bus))];
+  g.vline(x,C.gold);
+  g.dot(x,y,C.gold,3.5);
+  g.text(n,max,'VM · ' + max,C.cyan,{dx:10});
+  g.text(n,0,'~w · 0',C.active,{dx:10});
+  g.text(0,max,L('累计传输 / 取指','Words / fetches'),C.white,{dx:6,dy:7});
+  g.text(n,0,n,C.white,{align:'right',dy:9});
+}
+
+// NAND gates use wire numbers from the evaluator. The first two rows of
+// each fan start at i1/i2 and i3/i4, the selector and i5 enter separately.
+function coneLayout(cone, side) {
+  const base = [[0,0],[0,4],[0,2],[0,-2],[0,-4],[0,-0.95],
+    [1,3],[2,4],[2,2],[3,3],[1,-3],[2,-3]];
+  const tail = cone === cone1
+    ? [[4,2.3],[3,0],[4,-2.2],[5,0.8],[6,-0.5],[7,0.8],[7,-1.85],[8,0]]
+    : [[4,1.8],[5,3.3],[5,0.9],[6,2.3],[4,-1.8],[5,-0.9],[5,-3.3],[6,-2.3],[7,1.9],[6,0],[7,-1.9],[8,0]];
+  const layout = [];
+  base.concat(tail).forEach(([depth,z], i) => {
+    layout[i+2] = [side * (4-depth), (i%2 ? 1 : -1)*0.35, z];
+  });
+  return layout;
+}
+
+function architecturePlot(g, id, frame, top, h, C, text, caption, L) {
+  const W = g.W, small = W < 500;
+  if (id === FABRIC) {
+    const a = W * 0.25, b = W * 0.75;
+    caption(0,a,L('阶段 1 · 寄存器','1 · Registers'),W*0.45);
+    caption(1,b,L('拟议阶段 2 · FPGA','2 · FPGA proposal'),W*0.47);
+    const y = top + h * 0.56;
+    const span = W * 0.39;
+    const spacing = Math.min(21,h*0.064);
+    const lanes = frame === 0 ? 1 : 8;
+    text(a, y - 5 * spacing, lanes === 1 ? 'u64 · 1 × 64' : 'AVX-512 · 8 × 64',frame < 2 ? C.gold : C.white);
+    for (let j = 0; j < 8; j++) {
+      const py = y + spacing * (j-3.5);
+      const word = u64(initialWord << BigInt(j));
+      for (const i of indices) {
+        const px = a + (i-32)*span/64;
+        g.rect(px,py-spacing*0.35,px+span/84,py+spacing*0.35,has(word,i) ? C.cyan : C.edge,{alpha:j < lanes ? 1 : 0.16});
       }
-      const role = selected ? 'gold' : evalTree.levels[level][i] ? 'active' : 'idle';
-      g.box(role, p, [0.38, 0.38, 0.35]);
-      // Mark the two inputs to the logical selector.
-      for (const dx of [-0.19, 0.19]) {
-        g.box(selected ? 'gold' : 'violet', add(p, [dx, 0, -0.16]), [0.14, 0.30, 0.14]);
-      }
-      next.push(p);
     }
-    points = next;
+    text(a, y+5*spacing,'AND · XOR · NOT',C.cyan);
+    g.arrow([0.46*W,y],[0.56*W,y], {color:frame === 2 ? C.gold : C.edge, width:3});
+    const unit = Math.min(W*0.11,h*0.16);
+    const sites = Array.from({length:7},(_,i) => {
+      const x = (i&1)-0.5, v = ((i>>1)&1)-0.5, z = (i>>2)-0.5;
+      return [b+unit*(x-0.63*v),y+unit*(z+0.35*x+0.38*v)];
+    });
+    sites.forEach((p,i) => {
+      for (const n of [1,2,4]) if (!(i&n) && sites[i+n]) g.line([p,sites[i+n]],C.violet,{width:3});
+    });
+    sites.forEach(([x,py],i) => {
+      const r = unit * 0.16;
+      g.dot(x,py,C.active,r,{glow:frame===2 ? 6 : 0});
+      g.dot(x,py,frame === 2 ? C.gold : C.white,r+2,{ring:true});
+    });
+    text(b, y-1.34*unit,'Chair44 · 2³ − 1',frame === 2 ? C.gold : C.white);
+    text(b, y+1.34*unit,'6-LUT · x± y± z±',C.active);
+    return;
   }
-  g.box(evalTree.out ? 'active' : 'idle', add(points[0], [0, 0, 0.45]), [0.74, 0.74, 0.43]);
-}
-
-// The gate layout is topologically layered and each of its edges is an
-// actual NAND operand in the same gate list used by the evaluator.
-function coneGeometry(g, cone, address) {
-  const inputWires = 8;
-  const depths = Array(inputWires).fill(0);
-  for (const { a, b, output } of cone.gates) depths[output] = 1 + Math.max(depths[a], depths[b]);
-  const layers = Array.from({ length: Math.max(...depths) + 1 }, () => []);
-  depths.forEach((depth, i) => layers[depth].push(i));
-  const points = [];
-  const width = 5.3;
-  board(g, [0, 0, 0], width, 2.7);
-  for (const [depth, layer] of layers.entries()) {
-    for (const [index, node] of layer.entries()) {
-      const x = (index - (layer.length - 1) / 2) * Math.min(0.95, width / layer.length);
-      points[node] = [x, (node % 2 ? 0.28 : -0.28), 0.55 + depth * 1.02];
-    }
-  }
-  for (const { a, b, output } of cone.gates) {
-    for (const input of new Set([a, b])) g.link(has(cone.wires[input], address) ? 'cyan' : 'edge', points[input], points[output], 0.085);
-  }
-  points.forEach((p, i) => {
-    const isGate = i >= inputWires;
-    const role = i === cone.output ? 'gold' : has(cone.wires[i], address) ? 'active' : isGate ? 'violet' : 'idle';
-    g.box(role, p, isGate ? [0.69, 0.61, 0.55] : [0.65, 0.70, 0.44]);
-    if (isGate) g.box('white', add(p, [0, -0.3, 0]), [0.18, 0.08, 0.18]);
-  });
-}
-
-function meshGeometry(g, frame, simulation, schedule) {
-  const centers = [[-3.7, -0.85, 1.68], [0, 1.85, 1.68], [3.7, -0.85, 1.68]];
-  board(g, [0, 0, -0.25], 11.6, 6.9);
-  const points = centers.map((p, i) =>
-    tile(g, p, 3.15, frame.words[i], simulation.walls[i], i === 1 ? [42] : [0, 42], frame.tile === i ? frame.remainder : 0n));
-  for (const [a, b, port] of meshEdges) {
-    const p = points[a][port], q = points[b][port];
-    const role = has(frame.words[a], port) && has(frame.words[b], port) ? 'gold' : 'edge';
-    const pa = add(p, [0, 0, 1.25]), qa = add(q, [0, 0, 1.25]);
-    g.link(role, p, pa, 0.13);
-    g.link(role, pa, qa, 0.13);
-    g.link(role, qa, q, 0.13);
-  }
-  schedule.forEach((tileId, i) => {
-    const event = simulation.frames[i + 1];
-    const role = i >= Number(frame.active + frame.silent) ? 'idle' : event.remainder ? 'active' : 'violet';
-    g.box(role, [(i - 4) * 1.13, -2.9, 0.12 + tileId * 0.12], [0.9, 0.44, 0.22 + tileId * 0.24]);
-  });
-  if (frame.tile >= 0) g.box(frame.remainder ? 'gold' : 'violet', add(centers[frame.tile], [0, 0, -1.71]), [3.4, 3.4, 0.13]);
-}
-
-function enclaveGeometry(g, stage) {
-  board(g, [0, 0, 0], 8.8, 5.4);
-  const count = stage === 0 ? 1 : 8;
-  for (let lane = 0; lane < 8; lane++) {
-    const p = [(lane % 4 - 1.5) * 2, (Math.floor(lane / 4) - 0.5) * 2.1, 1.12];
-    if (lane < count) tile(g, p, 1.83, u64(initialWord << BigInt(lane)));
-    else g.box('idle', add(p, [0, 0, -0.86]), [1.85, 1.85, 0.25]);
-  }
-  for (let i = 0; i < 8; i++) {
-    g.box(i < count ? 'gold' : 'idle', [(i - 3.5) * 0.85, -2.45, 0.18], [0.65, 0.28, 0.36]);
-  }
-}
-
-// A schematic six-face LUT contact on each seven-cell chair skeleton.
-// Keys illustrate local interlocking contacts; no physical placement claim.
-function chairFabricGeometry(g, stage) {
-  board(g, [0, 0, 0], 8.9, 7.6);
-  const colors = ['cyan', 'active', 'violet', 'gold'];
-  const pitch = 1.58;
-  for (let octant = 0; octant < 8; octant++) {
-    const [ox, oy, oz] = [octant & 1, (octant >> 1) & 1, (octant >> 2) & 1];
-    const offset = stage < 2 ? [0, 0, 1.55] : [(ox - 0.5) * 4.05, (oy - 0.5) * 3.65, 1.55 + oz * 3.5];
-    if (stage < 2 && octant !== 0) continue;
-    for (let cell = 0; cell < 7; cell++) {
-      const local = [(cell & 1) - 0.5, ((cell >> 1) & 1) - 0.5, ((cell >> 2) & 1) - 0.5];
-      const p = add(offset, scale(local, pitch));
-      const role = colors[(octant + Math.floor(octant / 4)) % colors.length];
-      g.box(role, p, [1.43, 1.43, 1.43]);
-      for (const axis of [0, 1, 2]) {
-        const d = [0, 0, 0];
-        d[axis] = 0.77;
-        const size = [0.46, 0.46, 0.46];
-        size[axis] = 0.20;
-        g.box('gold', add(p, d), size);
-      }
-      if (cell === 6) {
-        g.box('white', add(p, [0, 0, 0.76]), [0.56, 0.56, 0.12]);
-        for (const i of [-1, 0, 1]) {
-          g.box('gold', add(p, [i * 0.2, -0.39, 0.77]), [0.12, 0.19, 0.1]);
-          g.box('gold', add(p, [i * 0.2, 0.39, 0.77]), [0.12, 0.19, 0.1]);
+  const width = W / 5;
+  const names = [['控制','Control'],['几何','Memory'],['逻辑','Logic'],['同像','Code'],['验证','Verify']];
+  const terms = [
+    ['PC','RAM','ALU','I + D','EDA'],
+    ['CLK','BRAM','LUT','CFG','SAT'],
+    ['Δt','Gᵢⱼ','MAC','W / x','ΔG'],
+    ['RF','|q⟩','U','|ψ⟩','ρ'],
+    ['Δ=0','4³','XOR','bit 3','INIT']
+  ];
+  const mid = top + h * 0.54;
+  const radius = Math.min(width*0.34,h*0.19);
+  for (let i=0; i<5; i++) {
+    const x = width*(i+0.5), color = C[architectures[i].role];
+    const px = dx => x + dx*radius, py = dy => mid + dy*radius;
+    const line = pts => g.line(pts.map(([x,y])=>[px(x),py(y)]),color,{width:1.7});
+    const dot = (u,v) => g.dot(px(u),py(v),color,Math.max(2.4,radius*0.105));
+    const chosen = i===frame;
+    text(x,top+12,L(...names[i]),chosen ? C.gold : C.white);
+    g.line([[x-width*0.4,top+25],[x+width*0.4,top+25]],chosen ? C.gold : C.edge,{width:chosen?3:1});
+    text(x,mid-radius*1.37,architectures[i].short,color,small?11:15);
+    if (i===0) {
+      for (let j=0;j<7;j++) line([[-0.95+j*0.31,0.5],[-0.95+j*0.31,0.95]]);
+      g.arrow([px(0),py(-0.45)],[px(0),py(0.45)],{color,width:2.5});
+      line([[-0.7,-0.5],[-0.7,-1],[0.7,-1],[0.7,-0.5],[-0.7,-0.5]]);
+    } else if (i===1 || i===2) {
+      for (const u of [-0.84,0,0.84]) {
+        line([[u,-1],[u,1]]);
+        line([[-1,u],[1,u]]);
+        for (const v of [-0.84,0,0.84]) {
+          if (i===1) g.rect(px(u-0.16),py(v-0.16),px(u+0.16),py(v+0.16),color,{alpha:1});
+          else if (u!==v) dot(u,v);
         }
       }
+    } else if (i===3) {
+      for(const v of [-0.6,0,0.6]) line([[-1,v],[1,v]]);
+      line([[-0.6,-0.6],[-0.6,0],[0.6,0],[0.6,0.6]]);
+      dot(-0.6,-0.6); dot(0.6,0);
+      for (const [u,v] of [[-0.6,0],[0.6,0.6]]) g.dot(px(u),py(v),color,radius*0.2,{ring:true});
+    } else {
+      for (const v of [-0.78,0,0.78]) {
+        line([[-1,v],[0,v-0.24],[1,v],[0,v+0.24],[-1,v]]);
+        for (const u of [-1,0,1]) dot(u,v);
+      }
     }
+    text(x,mid+radius*1.46,terms[i][frame],color,small?12:16);
   }
-}
-
-function matrixGeometry(g, selected) {
-  // A categorical 5×5 comparison, with one row per architecture.
-  // The slab heights carry selection only, never a numerical ranking.
-  board(g, [0, 0, 0], 12.65, 9.3);
-  architectures.forEach((arch, row) => {
-    for (let dim = 0; dim < 5; dim++) {
-      const p = [(dim - 2) * 2.17, (row - 2) * 1.64, 0.33];
-      const active = dim === selected;
-      g.box(active ? arch.role : 'idle', p, [1.92, 1.38, active ? 0.58 : 0.35]);
-      const z = active ? 0.55 : 0.43;
-      if (row === 0) {
-        g.box(arch.role, add(p, [-0.44, 0, z]), [0.55, 0.83, 0.28]);
-        g.box(arch.role, add(p, [0.48, 0, z]), [0.65, 0.9, 0.22]);
-        g.link('gold', add(p, [-0.17, 0, z]), add(p, [0.16, 0, z]), 0.13);
-      } else if (row === 1 || row === 2) {
-        for (const x of [-0.43, 0, 0.43]) {
-          for (const y of [-0.25, 0.25]) {
-            g.box(arch.role, add(p, [x, y, z]), [0.30, 0.32, row === 1 ? 0.31 : 0.13]);
-          }
-          if (row === 2) g.link(arch.role, add(p, [x, -0.42, z]), add(p, [x, 0.42, z]), 0.06);
-        }
-        if (row === 2) {
-          for (const y of [-0.25, 0.25]) g.link('red', add(p, [-0.61, y, z]), add(p, [0.61, y, z]), 0.06);
-        }
-      } else if (row === 3) {
-        for (const x of [-0.45, 0.45]) g.box(arch.role, add(p, [x, 0, z]), [0.31, 0.31, 0.38]);
-        g.link(arch.role, add(p, [-0.45, 0, z]), add(p, [0.45, 0, z]), 0.10);
-      } else {
-        for (let k = 0; k < 7; k++) {
-          g.box(arch.role, add(p, [((k & 1) - 0.5) * 0.5, (((k >> 1) & 1) - 0.5) * 0.5, z + (k >> 2) * 0.31]), [0.45, 0.45, 0.29]);
-        }
-      }
-      if (active) g.box('white', add(p, [0, -0.5, 0.64]), [1.2, 0.12, 0.08]);
-    }
-    const y = (row - 2) * 1.64;
-    g.box(arch.role, [-5.8, y, 0.35], [0.65, 1.38, 0.70]);
-    g.link(arch.role, [-5.8, y, 0.35], [5.3, y, 0.35], 0.11);
-  });
-}
-
-// Fit each of the compared objects to its own part of the stage while
-// keeping a common orbit camera and preserving the geometry's proportions.
-function drawScenes(sc, scenes, colors, stage, captions) {
-  const { W, H, unit, cx, cy } = sc;
-  const { yaw, pitch } = sc.cam;
-  const right = [Math.cos(yaw), -Math.sin(yaw), 0];
-  const up = [Math.sin(yaw) * Math.sin(pitch), Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch)];
-  const top = TRV.thumbMode ? 4 : stage.querySelector('.hud-tl').offsetHeight + 16;
-  const bottom = TRV.thumbMode ? 4 : Math.max(34, stage.querySelector('.hud-bl').offsetHeight + 13);
-  const height = Math.max(50, H - top - bottom);
-  const stacked = W < 460 && height > W * 0.9;
-  const gap = 8;
-  let handlePoints = [];
-  let slots;
-  if (scenes.length === 3 && !stacked) {
-    // The full INIT/MUX hierarchy occupies half the view. Each cone
-    // receives a dedicated, tall view alongside it.
-    slots = [[0, top, W * 0.50, height], [W * 0.50, top, W * 0.25, height], [W * 0.75, top, W * 0.25, height]];
-  } else {
-    slots = scenes.map((_, i) => stacked
-      ? [0, top + i * height / scenes.length, W, height / scenes.length]
-      : [i * W / scenes.length, top, W / scenes.length, height]);
-  }
-  captions.forEach((caption, i) => { caption.hidden = i >= scenes.length; });
-  scenes.forEach((scene, i) => {
-    const [left, y, width, slotHeight] = slots[i];
-    const x = left + width / 2;
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const { vertices } of scene.geometry.batches.values()) {
-      for (const p of vertices) {
-        const [px, py] = sc.p(p);
-        minX = Math.min(minX, px);
-        maxX = Math.max(maxX, px);
-        minY = Math.min(minY, py);
-        maxY = Math.max(maxY, py);
-      }
-    }
-    const labelHeight = TRV.thumbMode ? 0 : 24;
-    const factor = Math.min((width - gap) / (maxX - minX), Math.max(20, slotHeight - labelHeight - 4) / (maxY - minY));
-    const centerY = y + (slotHeight + labelHeight) / 2;
-    const shift = add(
-      scale(right, (x - cx - factor * ((minX + maxX) / 2 - cx)) / unit),
-      scale(up, (cy - centerY + factor * ((minY + maxY) / 2 - cy)) / unit)
-    );
-    const transform = (p) => add(shift, scale(p, factor));
-    for (const [role, batch] of scene.geometry.batches) {
-      const vertices = batch.vertices.map(transform);
-      sc.poly(i + '-' + role, { vertices, faces: batch.faces }, { color: colors[role] });
-      if (role === 'gold' && batch.addresses) {
-        const firstFace = batch.addresses.indexOf(scene.address) * cubeFaces.length;
-        const faces = batch.faces.slice(firstFace, firstFace + cubeFaces.length);
-        // Prefer the top face and fall back to a visible side when the board turns.
-        handlePoints = [faces[1], ...faces.slice(2), faces[0]].map(([a, , b]) => sc.p(midpoint(vertices[a], vertices[b])));
-      }
-    }
-    captions[i].style.left = x + 'px';
-    captions[i].style.top = y + 10 + 'px';
-    captions[i].style.maxWidth = Math.max(50, width - 4) + 'px';
-    captions[i].textContent = scene.caption;
-    if (!TRV.thumbMode) {
-      for (const [key, p, text] of scene.labels || []) {
-        sc.tag(i + '-' + key, transform(p), text, 'backed');
-      }
-    }
-  });
-  return handlePoints;
 }
 
 function mount() {
@@ -709,11 +578,11 @@ function mount() {
   const range = $('lam');
   const tau = $('tau');
   const root = document.documentElement;
-  const camera = { yaw: -0.40, pitch: 0.82 };
+  const camera = { yaw: -0.52, pitch: 0.29 };
   const captions = [$('laneA'), $('laneB'), $('laneC')];
   const colorNames = {
-    gold: '--amber', cyan: '--cyan', active: '--scene-active', violet: '--violet', red: '--magenta',
-    white: '--ink', idle: '--scene-idle', base: '--scene-base', edge: '--scene-edge'
+    gold: '--amber', cyan: '--cyan', active: '--tr-blue', violet: '--violet', red: '--magenta',
+    white: '--ink', idle: '--line-hot', base: '--stage-bg', edge: '--line-hot'
   };
   const colors = Object.fromEntries(Object.entries(colorNames).map(([role, name]) => [role, TRV.css(name)]));
   const state = { preset: EDVAC, corrupt: false, operator: false, alternateWall: false, schedule: 'A' };
@@ -724,6 +593,8 @@ function mount() {
   let meshA = runMesh(false, schedA);
   let meshB = runMesh(false, schedB);
   let displayed = -1;
+  let pulseThrough = 0;
+  const kleinButton = $('kleinRing');
   let previousFocus;
   let lutBatches;
   function hitAddress(hit) {
@@ -732,7 +603,7 @@ function mount() {
   }
   const sc = kit.solid(stage, {
     ...camera, canvas: $('cv'), wheel: false, onChange: () => paint(),
-    onPick: (ev) => state.preset === LUT && !!lutBatches && hitAddress(sc.hit(ev)) !== undefined,
+    onPick: (ev) => !sc.active() || state.preset === LUT && !!lutBatches && hitAddress(sc.hit(ev)) !== undefined,
     onDrag(ev) {
       const address = state.preset === LUT && lutBatches ? hitAddress(sc.hit(ev)) : undefined;
       if (address !== undefined) setFrame(address);
@@ -759,78 +630,222 @@ function mount() {
   const selectedMesh = () => state.schedule === 'A' ? meshA : meshB;
   const meshWord = (words) => words.map(hex).join('\n');
 
+
   function drawFrame() {
-    const frame = displayed;
-    const a = geometry();
-    const b = geometry();
-    const c = geometry();
-    let scenes;
+    const id = state.preset, m = displayed, C = colors;
+    const solid = id !== FABRIC && id !== MATRIX;
+    sc.active(solid);
+    stage.classList.toggle('still', !solid || TRV.still);
+    const overlay = sc.overlay();
+    overlay.hidden = !solid;
+    const cv = solid ? overlay : $('cv');
+    const W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    const g = kit.plot(cv, { x: [0, W], y: [H, 0], pad: [0, 0, 0, 0] });
+    const thumb = TRV.thumbMode, narrow = W < 510;
+    const top = thumb ? 0 : stage.querySelector('.hud-tl').offsetHeight + 21;
+    const h = Math.max(96, H - top - (thumb ? 0 : Math.max(36, $('legend').offsetHeight + 18)));
+    const text = (x, y, value, color = C.white, size = narrow ? 10 : 12, align = 'center') => {
+      if (!thumb) g.text(x, y, String(value), color, { size, align });
+    };
+    captions.forEach(el => { el.hidden = true; });
+    function caption(i, x, label, width, y = top + 10) {
+      const el = captions[i];
+      el.hidden = false;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.maxWidth = width + 'px';
+      el.textContent = label;
+    }
+    lutHandle.hidden = true;
+    kleinButton.hidden = !TRV.figure || TRV.still || ![EDVAC,LUT].includes(id);
     lutBatches = null;
-    if (state.preset === EDVAC) {
-      const vmFrame = vm[Math.min(frame, vm.length - 1)];
-      vmGeometry(a, vmFrame);
-      inPlaceGeometry(b, frame, state.operator);
-      scenes = [
-        { geometry: a, caption: 'VonNeumannVM', labels: [
-          ['cpu', [0, -3.15, 1.5], 'CPU'], ['code', [0, 3.15, 1.02], 'mem[0…4]'],
-          ['data', [0, 1.1, 0.64], 'mem[5…68]']
-        ] },
-        { geometry: b, caption: 'ChairTile64 · OrthoLisp-64', labels: [
-          ['bit3', [1.875, -3.2, 1.3], 'bit 3']
-        ] }
-      ];
-    } else if (state.preset === LUT) {
-      lutGeometry(a, frame, !TRV.still);
-      if (!TRV.still) lutBatches = a.batches;
-      coneGeometry(b, cone1, frame);
-      coneGeometry(c, cone2, frame);
-      scenes = [
-        { geometry: a, address: frame, caption: 'INIT · 64:1 MUX' },
-        { geometry: b, caption: 'cone1 · ' + L('线 ', 'wire ') + cone1.output },
-        { geometry: c, caption: 'cone2 · ' + L('线 ', 'wire ') + cone2.output }
-      ];
-    } else if (state.preset === MESH) {
-      const sim = selectedMesh();
-      meshGeometry(a, sim.frames[frame], sim, state.schedule === 'A' ? schedA : schedB);
-      scenes = [{ geometry: a, caption: 'SpatialMesh3 · sched' + state.schedule, labels: [
-        ['A', [-3.7, -0.85, 3.5], 'tileA'],
-        ['B', [0, 1.85, 3.5], 'tileB'],
-        ['C', [3.7, -0.85, 3.5], 'tileC']
-      ] }];
-    } else if (state.preset === FABRIC) {
-      enclaveGeometry(a, frame);
-      chairFabricGeometry(b, frame);
-      scenes = [
-        { geometry: a, caption: L('阶段 1 · 寄存器', 'Stage 1 · Registers') },
-        { geometry: b, caption: L('拟议阶段 2 · Chair44', 'Stage 2 proposal · Chair44') }
-      ];
-    } else {
-      matrixGeometry(a, frame);
-      scenes = [{ geometry: a, caption: L(...dimensions[frame]), labels: [
-        ...architectures.map((arch, row) => [arch.short, [-5.8, (row - 2) * 1.64, 0.86], arch.short]),
-        ...[['控制', 'Control'], ['几何', 'Geometry'], ['算术', 'Logic'], ['同像', 'Code'], ['验证', 'Verify']].map((name, dim) => ['dim' + dim, [(dim - 2) * 2.17, -4.3, 0.12], L(...name)])
-      ] }];
+    if (!solid) {
+      architecturePlot(g, id, m, top, h, C, text, caption, L);
+      return;
     }
     sc.begin();
-    const handlePoints = drawScenes(sc, scenes, colors, stage, captions);
+    const { yaw, pitch } = sc.cam;
+    // One common orbit, independent centres in the screen plane. All wires,
+    // hit targets and addresses use the same world coordinates as the solids.
+    const right = [Math.cos(yaw), -Math.sin(yaw), 0];
+    const up = [Math.sin(yaw) * Math.sin(pitch), Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch)];
+    const at = (x, y) => add(scale(right, (x - sc.cx) / sc.unit), scale(up, (sc.cy - y) / sc.unit));
+    function fit(points, x, y, w, h, pad) {
+      const r = Math.max(...points.map(p => Math.abs(sc.p(p)[0] - sc.cx))) + sc.unit * pad;
+      const s = Math.max(...points.map(p => Math.abs(sc.p(p)[1] - sc.cy))) + sc.unit * pad;
+      const factor = Math.min(w / r, h / s) / 2;
+      const center = at(x, y);
+      return { pos: p => add(center, scale(p, factor)), unit: factor };
+    }
+    function drawParts(shape, key, alpha = {}, quiet = false) {
+      for (const [role, batch] of shape.batches) {
+        const dim = quiet && role === 'active';
+        sc.poly(key + '-' + role, batch, {
+          color: dim ? C.edge : C[role], alpha: alpha[role], edges: dim ? C.active : undefined
+        });
+      }
+    }
+    function crystal(key, x, y, w, height, word, walls = 0n, delta = 0n, quiet = false) {
+      const shape = geometry();
+      const grid = indices.map(i => {
+        const [u, v, layer] = coordinates(i);
+        return [u - 1.5, v - 1.5, (layer - 1.5) * 1.86];
+      });
+      const { pos, unit } = fit(grid, x, y, w, height, 0.58);
+      const points = grid.map(pos);
+      for (const i of indices) {
+        const wall = has(walls, i), select = id === LUT && m === i;
+        const role = select ? 'gold' : wall ? 'red' : has(delta, i) ? 'white'
+          : has(word, i) ? (id === LUT ? 'cyan' : 'active') : 'idle';
+        const edge = wall ? [0.34, 0.82, 0.93] : select ? [0.77, 0.77, 0.56] : [0.72, 0.72, 0.52];
+        shape.box(role, points[i], scale(edge, unit), i);
+      }
+      drawParts(shape, key, { idle: quiet ? 0.24 : 0.58, red: 0.78, active: quiet ? 0.84 : 1 }, quiet);
+      if (id === LUT && !TRV.still) lutBatches = shape.batches;
+      for (let layer = 0; layer < 4; layer++) {
+        const border = [[-2,-2], [2,-2], [2,2], [-2,2]].map(([a,b]) => pos([a,b,(layer-1.5)*1.86-0.23]));
+        sc.line(border, { close: true, color: C.cyan, width: 1, alpha: quiet ? 0.25 : 0.48 });
+      }
+      return points;
+    }
+
+    const margin = thumb ? 0 : 24;
+    const foot = thumb ? 0 : Math.min(56, h * 0.19);
+    const mid = top + (h + margin - foot) / 2;
+    const room = Math.max(40, h - margin - foot - 10);
+    if (id === EDVAC) {
+      const current = vm[m];
+      const c = W * 0.762;
+      caption(0, W * 0.255, 'CPU · ' + current.bus + '/' + sweep.at(-1).bus, W * 0.48);
+      caption(1, c, 'ChairTile64 · ' + Number(m > 0) + ' × ~w', W * 0.47);
+      processor(g, current, m === vm.length-1 ? vm.slice(-9,-1) : vm.slice(m + 1, m + 9), vm.length - m - 1, W * 0.51, top + margin, h - margin, C, text, L);
+      const pulse = !TRV.still && !TRV.reduceMotion && (m === 1 || m > 0 && m <= pulseThrough);
+      const resident = crystal(0, c, mid, W * 0.405, room, m ? chairOut : initialWord, 0n, pulse ? ALL : 0n);
+      if (m) {
+        const pulseX = W * 0.539;
+        const centers = [0,16,32,48].map(i => sc.p(midpoint(resident[i],resident[i+15]))[1]);
+        const color = pulse ? C.white : C.cyan;
+        g.line([[pulseX,centers[0]],[pulseX,centers[3]]], color,{ width:2 });
+        for (const y of centers) {
+          g.dot(pulseX,y,color,pulse ? 5 : 3,{glow:pulse ? 8 : 0});
+          g.arrow([pulseX,y],[W * 0.585,y],{ color, width:1.7,headSize:6 });
+        }
+      }
+      if (!thumb) text(c, top + h - foot + 3, L('64 位 · 搬运 0', '64 bits · 0 moves'), C.active);
+      trafficPlot($('traffic'), sweep, current, C, L);
+    } else if (id === LUT) {
+      const width = W * 0.34;
+      caption(1, W / 2, 'SRAM · m=' + m, width);
+      const bits = crystal(0, W / 2, mid, width, room, lutInit);
+      for (const [side, cone] of [[-1, cone1], [1, cone2]]) {
+        const x = W / 2 + side * W * 0.35;
+        caption(side < 0 ? 0 : 2, x, cone.gates.length + (narrow ? 'N · w' : ' NAND · w') + cone.output, W * 0.31);
+        const network = geometry();
+        const layout = coneLayout(cone, side);
+        const { pos, unit } = fit(layout.slice(2), x, mid, W * 0.28 - 12, room, 0.38);
+        const nodes = layout.map(pos);
+        for (const { a, b, output } of cone.gates) {
+          for (const input of new Set([a,b])) {
+            sc.line([nodes[input], nodes[output]], {
+              color: has(cone.wires[input], m) ? C.cyan : C.violet,
+              alpha: has(cone.wires[input], m) ? 0.92 : 0.51, width: narrow ? 1 : 1.8
+            });
+          }
+        }
+        nodes.forEach((p, wire) => {
+          const high = has(cone.wires[wire], m);
+          const role = wire < 8 ? (high ? 'cyan' : 'idle') : high ? 'active' : 'violet';
+          network.box(role, p, scale(wire < 8 ? [0.37,0.41,0.44] : [0.56,0.56,0.46], unit));
+        });
+        drawParts(network, side < 0 ? 'cone1' : 'cone2');
+        const output = nodes[cone.output], target = bits[m];
+        const bend = add(midpoint(output, target), scale(up, -side * room * 0.13 / sc.unit));
+        sc.tube('wire' + cone.output, [output, bend, target], { color: C.gold, width: narrow ? 2 : 3.2, glow: 0.5 });
+      }
+    } else {
+      const sim = selectedMesh(), current = sim.frames[m];
+      const centers = [0.15, 0.5, 0.85].map(fraction => W * fraction);
+      const points = centers.map((x, i) => {
+        const changed = current.tile === i ? current.remainder : 0n;
+        caption(i, x, ['A · x=1', L('B · 开放', 'B · open'), 'C · bit 21'][i], W * 0.30);
+        return crystal(i, x, mid, W * 0.285, room * 0.81, current.words[i], sim.walls[i], changed, m && !changed);
+      });
+      const pinhole = points[2][21];
+      const [holeX,holeY] = sc.p(pinhole);
+      g.dot(holeX,holeY,C.white,narrow ? 4 : 7,{ring:true,width:2});
+      g.dot(holeX,holeY,C.white,narrow ? 1.5 : 3);
+      for (const [a,b,port] of meshEdges) {
+        const p = points[a][port], q = points[b][port];
+        const enabled = (current.tile === a || current.tile === b) && has(current.remainder, port);
+        const color = !enabled ? C.edge : port ? C.cyan : C.violet;
+        const height = mid + (port ? -1 : 1) * room * 0.43;
+        const path = [p, at(centers[a], height), at(centers[b], height), q];
+        const signal = { color, alpha: enabled ? 1 : 0.72, glow: enabled ? 0.8 : 0 };
+        sc.tube('port-' + a, path, { ...signal, width: enabled ? (narrow ? 2.5 : 4) : 1.8 });
+        for (const point of [p, q]) sc.bead(point, { r: narrow ? 3 : 5, ...signal });
+        text((centers[a] + centers[b]) / 2, height + (port ? -9 : 9), 'bit ' + port, C.white);
+      }
+      if (!thumb) {
+        for (const [i, run] of [meshA,meshB].entries()) {
+          const label = 'sched' + 'AB'[i];
+          const y = top + h - foot * (i ? 0.23 : 0.72);
+          const size = narrow ? 10 : 12;
+          const span = Math.min(380, W - 150);
+          const left = W / 2 - span / 2;
+          text(left - 8, y, label, state.schedule === 'AB'[i] ? C.gold : C.white, size, 'right');
+          run.frames.slice(1).forEach(({tile, remainder}, j) => {
+            const x = left + (j + 0.5) * span / 9;
+            if (j + 1 === m && run === sim) g.dot(x, y, C.gold, size * 0.75, { ring: true });
+            text(x, y, 'ABC'[tile], remainder ? C.cyan : C.violet, size);
+          });
+          text(left + span + 8, y, run.final.active + ' / ' + run.final.silent, C.white, size, 'left');
+        }
+      }
+    }
+    if ((id === LUT || id === EDVAC) && !thumb) {
+      // A separate polarity demonstration. The half twist carries bit 3
+      // only and is independent of the 6-LUT address.
+      const x = id === LUT ? W / 2 : W * 0.745;
+      const y = top + h - foot * 0.37;
+      const radius = Math.min(foot * 0.42, W * 0.042);
+      const position = at(x - (narrow ? 43 : 62), y);
+      const strand = Array.from({ length: 97 }, (_, i) => {
+        const t = Math.PI * i / 48;
+        return add(position, scale([Math.cos(t), Math.sin(t), state.operator ? Math.sin(2*t) * 0.8 : 0], radius / sc.unit));
+      });
+      sc.tube('klein', strand, { color: state.operator ? C.cyan : C.violet, width: 3 });
+      const value = klein(state.operator).value.toString(16).toUpperCase().padStart(2,'0');
+      text(x + 16, y, 'Klein · 0x' + value, C.white);
+      if (!kleinButton.hidden) {
+        kleinButton.style.left = x + 'px';
+        kleinButton.style.top = y + 'px';
+        kleinButton.style.height = Math.max(24,foot * 0.72) + 'px';
+        kleinButton.style.width = (narrow ? 122 : 164) + 'px';
+        kleinButton.title = L('翻转 Klein 位 3','Flip Klein bit 3');
+      }
+    }
     sc.end();
-    const point = handlePoints.find(([x, y, depth]) => {
-      const hit = sc.hitAt(x, y);
-      return hitAddress(hit) === frame && Math.abs(hit.depth - depth) < 0.001;
-    });
-    lutHandle.hidden = !point;
-    if (point) {
-      lutHandle.style.left = point[0] + 'px';
-      lutHandle.style.top = point[1] + 'px';
+    if (lutBatches) {
+      const { faces, vertices } = lutBatches.get('gold');
+      const point = faces.map(([a,,b]) => sc.p(midpoint(vertices[a], vertices[b]))).find(([x,y,d]) => {
+        const hit = sc.hitAt(x, y);
+        return hitAddress(hit) === m && Math.abs(hit.depth - d) < 0.001;
+      });
+      lutHandle.hidden = !point;
+      if (point) {
+        lutHandle.style.left = point[0] + 'px';
+        lutHandle.style.top = point[1] + 'px';
+      }
     }
   }
 
-  const paint = kit.painter(drawFrame);
+  const paint = kit.painter(drawFrame, [stage, $('traffic')]);
   const leg = {
-    [EDVAC]: [['gold', '总线 / PC', 'Bus / PC'], ['cyan', '数据位', 'Data bit'], ['active', '原位置位', 'In-place bit'], ['violet', '指令 / Klein 位 3', 'Instruction / Klein bit 3'], ['red', '损坏', 'Corruption']],
-    [LUT]: [['gold', '选中路径', 'Selected path'], ['cyan', 'INIT 置位', 'INIT bit 1'], ['active', '门输出 1', 'Gate output 1'], ['violet', '选择器输入 / 门输出 0', 'Selector input / gate output 0']],
-    [MESH]: [['active', '活跃位', 'Active bit'], ['red', '墙体', 'Wall'], ['gold', '端口 0 / 42', 'Port 0 / 42'], ['violet', '静默唤醒', 'Silent wake']],
-    [FABRIC]: [['cyan', '局部状态', 'Local state'], ['active', '计算位', 'Compute bit'], ['gold', '榫卯端口', 'Keystone port']],
+    [EDVAC]: [['gold','当前传输','Current transfer'],['cyan','数据位','Data bit'],['active','原位置位','In-place bit'],['violet','指令','Code']],
+    [LUT]: [['gold','同一地址','One address'],['cyan','置位','Bit 1'],['active','门输出 1','Gate output 1'],['violet','门输出 0','Gate output 0']],
+    [MESH]: [['active','活跃位','Active bit'],['red','墙','Wall'],['cyan','活跃','Fire'],['violet','静默','Silent']],
+    [FABRIC]: [['cyan','寄存器','Register'],['active','计算位','Compute bit'],['violet','局部连接','Links']],
     [MATRIX]: architectures.map((arch) => [arch.role, ...arch.name])
   };
 
@@ -855,7 +870,14 @@ function mount() {
 
   // Each key has a stable DOM ID for inspecting the precise simulation value.
   function showRows(rows) {
-    $('readouts').replaceChildren(...rows.map(([id, label, value]) => {
+    const visible = {
+      [EDVAC]: ['vmProgress', 'vmPointer', 'vmStatus', 'vmWord', 'chairWord', 'kleinPolarity'],
+      [LUT]: ['lutMatches', 'cone1Word', 'cone2Word', 'lutInit', 'popcount', 'lutOut'],
+      [MESH]: ['meshFixed', 'schedA', 'schedB', 'meshCurrent', 'remainder', 'wallC'],
+      [FABRIC]: ['fabricStage', 'simdTiles', 'carryFree', 'chairCells', 'lutConfig', 'fabricPorts'],
+      [MATRIX]: architectures.map((_, i) => 'architecture' + i)
+    }[state.preset];
+    const entries = new Map(rows.map(([id, label, value]) => {
       const entry = document.createElement('div');
       const dt = document.createElement('dt');
       const dd = document.createElement('dd');
@@ -863,8 +885,11 @@ function mount() {
       dd.id = id;
       dd.textContent = String(value);
       entry.append(dt, dd);
-      return entry;
+      if (id === (state.preset === MATRIX ? 'architecture4' : visible[0])) entry.className = 'key';
+      return [id, entry];
     }));
+    $('readouts').replaceChildren(...visible.map(id => entries.get(id)));
+    $('details').replaceChildren(...[...entries].filter(([id]) => !visible.includes(id)).map(([, entry]) => entry));
   }
 
   function render(frame, force = false) {
@@ -889,13 +914,13 @@ function mount() {
         ['instructionFetches', L('取指次数', 'Instruction fetches'), base.fetches],
         ['pcTransitions', L('PC 地址转换次数', 'PC address transitions'), base.pcTransitions],
         ['vmMemory', L('取反扫描的不相交地址区间', 'Disjoint ranges in the complement sweep'), 'mem[0..4] · 5\nmem[5..68] · 64'],
-        ['vmProgress', L('当前总线传输 / 取指 / PC 地址转换', 'Current bus transfers / fetches / PC address transitions'), current.bus + ' / ' + current.fetches + ' / ' + current.pcTransitions],
+        ['vmProgress', L('传输 / 取指 / PC 跳变', 'Words / fetches / PC changes'), current.bus + ' / ' + current.fetches + ' / ' + current.pcTransitions],
         ['vmPointer', 'ptr / PC / ACC', current.ptr + ' / ' + current.pc + ' / ' + current.acc],
         ['mem0', 'mem[0]', current.instruction.kind === 'rawData' ? 'rawData(' + current.instruction.value + ')' : current.instruction.kind],
         ['vmStatus', L('虚拟机状态', 'VM state'), current.fault ? L('取指失败', 'Decode fault') : current.halted ? L('停机', 'Halted') : L('执行', 'Executing')],
-        ['chairOps', L('驻留字按位取反 ~w', 'Resident word complements ~w'), 1],
+        ['chairOps', L('驻留字按位取反 ~w', 'Resident word complements ~w'), Number(frame > 0)],
         ['chairBus', L('驻留格数据加载与存储', 'Resident cell data loads and stores'), 0],
-        ['chairWord', 'ChairTile64 ' + L('输出', 'output'), hex(chairOut)],
+        ['chairWord', 'ChairTile64 ' + L('输出', 'output'), hex(frame ? chairOut : initialWord)],
         ['vmWord', L('虚拟机当前数据', 'Current VM data'), hex(current.word)],
         ['kleinPolarity', 'Klein bit 3', '0x' + selected.value.toString(16).toUpperCase().padStart(2, '0') + ' · ' + (state.operator ? L('算符', 'operator') : L('数据', 'data'))],
         ['kleinPayload', L('位 0–2 保持', 'Bits 0–2 preserved'), '0x' + selected.datum.toString(16)]
@@ -931,9 +956,16 @@ function mount() {
       const sim = selectedMesh();
       const current = sim.frames[frame];
       const equal = meshA.final.words.every((word, i) => word === meshB.final.words[i]);
-      equation = L('(next ^ curr) == 0 · 当前输入下局部稳定', '(next ^ curr) == 0 · Local stability for current inputs');
-      result = equal ? L('合流 · ', 'Confluence · ') + sim.after + L(' 后续活跃', ' subsequent active') : L('终态差异', 'Final state mismatch');
-      failure = !equal;
+      const wake = current.tile < 0 ? L('初始状态', 'Initial state')
+        : 'ABC'[current.tile] + (current.remainder ? L(' · 活跃', ' · Active') : L(' · 静默', ' · Silent'));
+      equation = 'sched' + state.schedule + ' · ' + wake + (current.tile < 0 ? '' :
+        ' · (next ^ curr) ' + (current.remainder ? '≠' : '=') + ' 0');
+      result = current.active + L(' 活跃 · ', ' active · ') + current.silent + L(' 静默',' silent');
+      failure = current === sim.final && (!equal || sim.after !== 0n);
+      if (current === sim.final) {
+        result = failure ? L('终态差异', 'Final state mismatch')
+          : L('合流 · ', 'Confluence · ') + sim.after + L(' 后续活跃', ' subsequent active');
+      }
       rows = [
         ['meshFixed', L('共同不动点 A / B / C', 'Shared fixed point A / B / C'), meshWord(sim.final.words)],
         ['schedA', L('schedA 活跃 / 静默', 'schedA active / silent'), meshA.final.active + ' / ' + meshA.final.silent],
@@ -981,7 +1013,14 @@ function mount() {
   // the same completed frame, so the native range never rounds time ahead.
   const clock = kit.clock({
     play: $('play'), max: lengths[EDVAC], keys: false, rate: 32,
-    onChange: (value) => render(Math.floor(value))
+    onChange(value, timer) {
+      const frame = Math.floor(value);
+      // The first callback can cross several transfers. Hold the single
+      // complement pulse for 300 ms of clock progress without slowing the VM.
+      if (state.preset !== EDVAC || !timer.playing || frame === 0) pulseThrough = 0;
+      else if (displayed === 0) pulseThrough = frame + Math.floor(timer.rate * 0.3);
+      render(frame);
+    }
   });
 
   function setFrame(frame) {
@@ -1001,8 +1040,11 @@ function mount() {
 
   function controls() {
     for (const id of Object.values(controlIds)) $(id).hidden = id !== controlIds[state.preset];
+    $('kleinToggle').hidden = ![EDVAC, LUT].includes(state.preset);
+    $('traffic').parentElement.hidden = state.preset !== EDVAC;
     $('corruptPtr').setAttribute('aria-pressed', String(state.corrupt));
     $('kleinToggle').setAttribute('aria-pressed', String(state.operator));
+    kleinButton.setAttribute('aria-pressed', String(state.operator));
     $('wallToggle').setAttribute('aria-pressed', String(state.alternateWall));
     choose('scheduleChoices', 'schedule', state.schedule);
     $('dimensionSelect').replaceChildren(...dimensions.map((dimension, i) => new Option(L(...dimension), i)));
@@ -1029,6 +1071,7 @@ function mount() {
 
   $('corruptPtr').addEventListener('click', () => {
     clock.pause();
+    pulseThrough = 0;
     state.corrupt = !state.corrupt;
     vm = runVM(state.corrupt);
     controls();
@@ -1036,11 +1079,13 @@ function mount() {
     clock.set(vm.length - 1, true);
     render(vm.length - 1, true);
   });
-  $('kleinToggle').addEventListener('click', () => {
+  function flipKlein() {
     state.operator = !state.operator;
     controls();
     render(displayed, true);
-  });
+  }
+  $('kleinToggle').addEventListener('click', flipKlein);
+  kleinButton.addEventListener('click', flipKlein);
   $('lutAddress').addEventListener('input', (event) => setFrame(Number(event.target.value)));
   $('wallToggle').addEventListener('click', () => {
     clock.pause();
