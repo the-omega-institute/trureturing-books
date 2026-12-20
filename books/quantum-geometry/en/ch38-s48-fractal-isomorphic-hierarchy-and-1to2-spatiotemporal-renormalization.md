@@ -78,16 +78,24 @@ Clause 1 verifies shift-subtract invariants, self-slot depth induction, and the 
 Let $w$ be a positive integer and partition a cubic grid of side $2w$ into eight octants of side $w$. Start with all sites lit in an arbitrary set of seed octants. At each step, retain the lit sites and light their face neighbors inside the grid. For any step count $n$ and target octant, the target is fully lit after $n$ steps if and only if some seed octant has a coordinate label whose Hamming distance from the target label, multiplied by $w$, is at most $n$.
 :::
 
-Parent and child levels store zero heap pointers; instead, they couple through the **pointer-free `bits 42..63` inter-level elevator** and **three-bit octal telescopic shifts**, obeying an exact **`1 : 2` spatiotemporal renormalization commutation law** (all operator identities and `256 / 256` exhaustive audits below carry **`manual derivation` / `NUM`** status):
+Parent and child levels store zero heap pointers; instead, they couple through the **pointer-free `bits 42..63` inter-level elevator** and **three-bit octal telescopic shifts**, obeying an exact **`1 : 2` spatiotemporal renormalization commutation law** (the labeled derivations and `256 / 256` exhaustive audits below carry **`manual derivation` / `NUM`** status):
 
-1. **The `bits 42..63` Inter-Level Elevator Operators and Three-Bit Octal Telescopic Shift (`manual derivation` / `NUM`)**:
+**Window extraction and deposit**. The operators $\mathsf{PEXT}_{42} : \mathrm{u64} \to \mathbb{B}^8$ and $\mathsf{PDEP}_{42} : \mathbb{B}^8 \to \mathrm{u64}$ gather and scatter at positions $42 + \mathrm{off}_k$. The summands occupy distinct bits, so their sum has no carries. The offsets above bit $42$ are $\mathrm{off}=[0,1,4,5,16,17,20,21]$.
+
+$$
+\mathsf{PEXT}_{42}(w) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((w \gg (42 + \mathrm{off}_k))\mathbin{\&} 1\bigr)\ll k\Bigr), \qquad \mathsf{PDEP}_{42}(W_8) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((W_8 \gg k)\mathbin{\&} 1\bigr)\ll (42 + \mathrm{off}_k)\Bigr); \tag{38.48.2}
+$$
+
+::: {.theorem #thm-ch38-chairtile64-window-roundtrips title="Extraction and deposit on the eight-bit window" lean="D5/S3/Combinatorics/Polycubes/ChairTile64Window.pext_pdep D5/S3/Combinatorics/Polycubes/ChairTile64Window.pdep_pext"}
+The window takes bits $42,43,46,47,58,59,62,63$ in that order, starting with the least significant bit. For every eight-bit word $W_8$, $\mathsf{PEXT}_{42}(\mathsf{PDEP}_{42}(W_8))=W_8$. For every 64-bit word $w$, $\mathsf{PDEP}_{42}(\mathsf{PEXT}_{42}(w))=w\mathbin{\&}\mathtt{0xCC00CC0000000000}$.
+:::
+
+::: proof
+Deposit places each byte bit at a distinct position, and extraction reads the positions in the same order. In the other direction, deposit restores the bits selected by the mask and clears the rest. The two maps are inverse when the 64-bit words are restricted to those with zeros outside the window. The full proof is checked by the Lean kernel.
+:::
+
+1. **The `bits 42..63` Inter-Level Elevator Operators and Three-Bit Octal Telescopic Shift**:
    Let $\mathrm{off} = [0, 1, 4, 5, 16, 17, 20, 21]$ list the eight window offsets above `bit 42`, let $\mathrm{originOct8} := \mathtt{0x0000000000330033}$ be the origin octant `[0,2)³` mask, and let $M_k := \mathrm{originOct8} \ll 2\mathrm{off}_k$ be the mask of child $2\times 2\times 2$ octant $k \in \{0,\dots,7\}$ (for $k = 7,\; \mathrm{off}_7 = 21$, $2 \times 21 = 42$ maps $M_7$ onto $\mathtt{0xCC00CC0000000000} = \mathrm{window42\_8}$):
-   - **Window extraction and deposit**: $\mathsf{PEXT}_{42} : \mathrm{u64} \to \mathbb{B}^8$ and $\mathsf{PDEP}_{42} : \mathbb{B}^8 \to \mathrm{u64}$ gather and scatter across bit positions $42 + \mathrm{off}_k$, satisfying $\mathsf{PEXT}_{42}(\mathsf{PDEP}_{42}(W_8)) = W_8$ on $\mathbb{B}^8$ and $\mathsf{PDEP}_{42}(\mathsf{PEXT}_{42}(w)) = w \mathbin{\&} \mathrm{window42\_8}$ on $\mathrm{u64}$ (forming a mutually inverse bijection between $\mathbb{B}^8$ and the window subspace $\{w \in \mathrm{u64} : (w \mathbin{\&} \neg\mathrm{window42\_8}) = 0\}$):
-
-     $$
-     \mathsf{PEXT}_{42}(w) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((w \gg (42 + \mathrm{off}_k))\mathbin{\&} 1\bigr)\ll k\Bigr), \qquad \mathsf{PDEP}_{42}(W_8) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((W_8 \gg k)\mathbin{\&} 1\bigr)\ll (42 + \mathrm{off}_k)\Bigr); \tag{38.48.2}
-     $$
-
    - **Zoom-in inflation and dual zoom-out coarsenings**: Pushing into a child level expands each active window bit $k$ into its $2\times 2\times 2$ child octant $M_k$, whereas returning to the parent admits dual existential ($\mathsf{Coarsen}_{\exists}$, any-hit) and universal ($\mathsf{Coarsen}_{\forall}$, full-octant) coarsenings:
 
      $$

@@ -78,16 +78,24 @@
 令 $w$ 为正整数，将边长 $2w$ 的立方格划成八个边长为 $w$ 的八分体。任取种子八分体集合，起始时点亮这些八分体的全部格子。每步保留已点亮的格子，并点亮立方格内与它们共面的相邻格。对任意步数 $n$ 和目标八分体，目标八分体在 $n$ 步后完全点亮，当且仅当存在一个种子八分体，使得两者坐标标签的汉明距离乘以 $w$ 不超过 $n$。
 :::
 
-在分形同构层级中，母层与子层之间不存放内存指针，而是依靠 **`bits 42..63` 无指针跨层升降梯**与**三比特八进制望远镜移位**耦合，并严格服从 **`1 : 2` 时空重整化交换律**（以下全部算子恒等式与 `256 / 256` 穷举审计属 **`手工推导` / `NUM`**）：
+在分形同构层级中，母层与子层之间不存放内存指针，而是依靠 **`bits 42..63` 无指针跨层升降梯**与**三比特八进制望远镜移位**耦合，并严格服从 **`1 : 2` 时空重整化交换律**（下文标注的推导与 `256 / 256` 穷举审计属 **`手工推导` / `NUM`**）：
 
-1. **`bits 42..63` 跨层升降梯算子簇与三比特八进制望远镜移位（`手工推导` / `NUM`）**：
+**窗口抽取与原位回写**。位抽取 $\mathsf{PEXT}_{42} : \mathrm{u64} \to \mathbb{B}^8$ 与位回写 $\mathsf{PDEP}_{42} : \mathbb{B}^8 \to \mathrm{u64}$ 按位位置 $42 + \mathrm{off}_k$ 定义。各求和项占据不同的位，因此相加时没有进位。 相对于第 $42$ 位的偏移表为 $\mathrm{off}=[0,1,4,5,16,17,20,21]$。
+
+$$
+\mathsf{PEXT}_{42}(w) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((w \gg (42 + \mathrm{off}_k))\mathbin{\&} 1\bigr)\ll k\Bigr), \qquad \mathsf{PDEP}_{42}(W_8) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((W_8 \gg k)\mathbin{\&} 1\bigr)\ll (42 + \mathrm{off}_k)\Bigr); \tag{38.48.2}
+$$
+
+::: {.theorem #thm-ch38-chairtile64-window-roundtrips title="八位窗口的抽取与回写" lean="D5/S3/Combinatorics/Polycubes/ChairTile64Window.pext_pdep D5/S3/Combinatorics/Polycubes/ChairTile64Window.pdep_pext"}
+窗口按低位到高位取 $42,43,46,47,58,59,62,63$。对任意八位字 $W_8$，$\mathsf{PEXT}_{42}(\mathsf{PDEP}_{42}(W_8))=W_8$。对任意六十四位字 $w$，$\mathsf{PDEP}_{42}(\mathsf{PEXT}_{42}(w))=w\mathbin{\&}\mathtt{0xCC00CC0000000000}$。
+:::
+
+::: proof
+回写把字节的八位各放到一个不同的位置，抽取按同一顺序读回。另一方向只恢复掩码选中的位，其余位置置零。把六十四位字限制为窗口外全为零的字，这两个算子便互为逆映射。完整证明由 Lean 内核检查。
+:::
+
+1. **`bits 42..63` 跨层升降梯算子簇与三比特八进制望远镜移位**：
    记八位窗口相对 `bit 42` 的位偏移表为 $\mathrm{off} = [0, 1, 4, 5, 16, 17, 20, 21]$，原点第 $0$ 卦限 `[0,2)³` 的八比特基掩码为 $\mathrm{originOct8} := \mathtt{0x0000000000330033}$，子层第 $k \in \{0,\dots,7\}$ 个 $2\times 2\times 2$ 卦限掩码为 $M_k := \mathrm{originOct8} \ll 2\mathrm{off}_k$（在 $k = 7,\; \mathrm{off}_7 = 21$ 时因 $2 \times 21 = 42$ 精确映回母层窗口掩码 $M_7 = \mathtt{0xCC00CC0000000000} = \mathrm{window42\_8}$）：
-   - **窗口抽取与原位回写**：$\mathsf{PEXT}_{42} : \mathrm{u64} \to \mathbb{B}^8$ 与 $\mathsf{PDEP}_{42} : \mathbb{B}^8 \to \mathrm{u64}$ 沿位位置 $42 + \mathrm{off}_k$ 执行聚合抽取与散布回写，在 $\mathbb{B}^8$ 上满足 $\mathsf{PEXT}_{42}(\mathsf{PDEP}_{42}(W_8)) = W_8$，在 $\mathrm{u64}$ 上满足 $\mathsf{PDEP}_{42}(\mathsf{PEXT}_{42}(w)) = w \mathbin{\&} \mathrm{window42\_8}$（即在 $\mathbb{B}^8$ 与窗口子空间 $\{w \in \mathrm{u64} : (w \mathbin{\&} \neg\mathrm{window42\_8}) = 0\}$ 之间构成互逆双射）：
-
-     $$
-     \mathsf{PEXT}_{42}(w) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((w \gg (42 + \mathrm{off}_k))\mathbin{\&} 1\bigr)\ll k\Bigr), \qquad \mathsf{PDEP}_{42}(W_8) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((W_8 \gg k)\mathbin{\&} 1\bigr)\ll (42 + \mathrm{off}_k)\Bigr); \tag{38.48.2}
-     $$
-
    - **下潜膨胀与对偶上浮粗粒化**：推门进入子层时，膨胀算子将母窗每个活跃位 $k$ 展开为对应的 $2\times 2\times 2$ 实心子卦限；退回母层时，存在量词粗粒化 $\mathsf{Coarsen}_{\exists}$（触及即置位）与全称量词粗粒化 $\mathsf{Coarsen}_{\forall}$（满铺方置位）构成对偶读出：
 
      $$
