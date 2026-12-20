@@ -239,3 +239,77 @@ The same three original letters starting at the unit normalization of $(-66303,-
 The original letters $30030,165,462$ starting from the unit normalization of $(668379,361536,292208,580668)$ give a tighter certified bound $C_{\rm native}<0.164331$. Their signed endpoint deficit exceeds $0.68519$. The exact replay `native-word-three-gate-length-improved.py` verifies the rational quaternion states, strict regularity on every integration box and the upper length quotient.
 
 The word $462,70,30030$ from the unit normalization of $(6819543,-2639900,-3785200,5674243)$ improves the certified global upper bound to $C_{\rm native}<0.1549$. The signed endpoint deficit exceeds $0.6439$. The exact replay `native-word-three-gate-length-1549.py` gives a ratio enclosure with upper bound $0.154842$.
+
+## Small-deficit native words and exact stationary actual arclength
+
+`ARGUED / CERT` Let W be a word in the original 64 bilateral Hurwitz gates, executed on unit quaternion normals along strictly regular acute minor inverse-Gauss arcs. Write L(W) for total actual arclength and D(W)=1−⟨q_start,q_end⟩ for the signed endpoint overlap deficit. Then
+
+  lim_(d↓0) inf_{0<D(W)≤d} L(W)/D(W)=1/(2√2).
+
+The original gate 10010 approaches this constant. In particular, with C_native=inf_{D(W)>0} L(W)/D(W), some d₀>0 bounds the deficit of every sufficiently near-minimizing transfer from below. This follows from the certified three-letter transfer 3, 30030, 130 with quotient less than 0.1902270554 and from 0.1902270554<1/(2√2).
+
+Consider a sequence of words whose endpoint deficits are ε²→0 and whose quotients stay bounded. Loop deletion weakly decreases cost and leaves at most 287 gates, since a bilateral Hurwitz orbit has at most 288 states. Pass to a subsequence with fixed letters and initial normal limit Q*. The uniform positive single-arc length/deficit bound implies that every edge chord is O(ε). All vertices converge to Q*, and every gate in the selected word fixes Q*. Write the initial normal as Q*(w+v) with v imaginary. A fixed gate (l,r) obeys l=Q*r(Q*)⁻¹ and hence acts on v by R=Ad(r), an order-three tetrahedral rotation. Let R_j be the cumulative rotations, with R₀ the identity. The linear map v↦((R_j−I)v)_j has kernel F, the common fixed subspace of the R_j. All its components are O(ε), so the projection v_perp onto F^⊥ is O(ε). After extraction v_perp/ε→y, and
+
+  ||R_m y−y||²=2,
+  2D_j/ε²→||R_j y−R_(j−1)y||²,
+
+where D_j is the deficit of the j-th arc.
+
+Let h(t) be the scalar height on an arc with normal angle parameter t and put r_h=1−h². Its actual speed satisfies
+
+  V≥|h'|/√(2r_h),    V≥1/√2−1/(2√r_h).
+
+If Q* were in the interior of the regular belt, the second bound would imply a positive multiple of the endpoint normal chord length as a lower bound for total actual length. Bounded quotient forces |Re Q*|=1/√2. The first speed bound makes the difference between consecutive scalar heights O(ε²). Since the scalar height of the j-th vertex is (Re Q*)w−(Im Q*)·R_jv, all limiting tangent vertices R_jy lie on one level plane (Im Q*)·z=k′.
+
+The fixing letters impose a restriction on this plane. Write n=Im Q*/||Im Q*||. The rotation Ad(Q*) is a signed quarter-turn about n. It sends the imaginary directions of the right rotors of the fixing letters to the imaginary directions of their left rotors. Both sets consist of signed cube diagonals. If two nonparallel right directions occur, their signed dot product is ±1/3. The 24 proper signed coordinate permutations act freely on either set of 24 ordered pairs with that dot product. The group therefore acts transitively on each set. A proper rotation is determined by its action on two nonparallel vectors, so Ad(Q*) is a proper signed coordinate permutation. For a signed permutation, trace 1 forces the underlying permutation to be a transposition whose unused coordinate is fixed with positive sign. The quarter-turn axis is therefore a coordinate axis. When the right directions have a common unoriented axis, their rotations generate a group of order three. Its distinct tangent orbit points are equidistant, and the sum of squared edge chords dominates the squared endpoint chord.
+
+In the coordinate-axis case write the plane as z₁=k. The tetrahedral rotations are even sign changes followed by cyclic permutations. Each letter changes the cumulative cyclic permutation label. The available labels are exactly the cyclic permutations that bring an input coordinate of absolute value |k| to the first slot. One label permits only a constant path. With three labels, either y=0 or all absolute values agree and the level-plane orbit lies in a single antipodal pair centered at (k,0,0), because the sign of the first coordinate fixes the planar sign product. In either case the squared edge sum dominates the squared endpoint chord. With two labels, the points under each label form at most an antipodal pair centered at (k,0,0), and both pairs have the same radius. For k≠0 the planar sign product is fixed when both planar coordinates are nonzero, and a zero planar coordinate leaves at most two choices. For k=0 two coordinates of y vanish, giving at most two opposite points per label.
+
+Every edge in the two-label case crosses between the two labelled antipodal pairs. In the complete bipartite graph on these pairs, the squared weights out of a vertex are c and d with c+d equal to the squared diameter. After deleting repeated labelled vertices, a same-pair antipodal path uses two edges and has squared-weight sum equal to the diameter squared. A cross-pair path either uses the direct edge or has three edges with total weight equal to the direct weight plus twice its complementary weight. Coinciding geometric vertices can retain their labels and zero weights. Thus
+
+  Σ_j ||R_j y−R_(j−1)y||² ≥ ||R_m y−y||²=2.
+
+All arcs of the sequence approach the same belt boundary, so r_h→1/2 and |h|→1/√2 uniformly. On each arc, g=|h| has g''=−g. Given a positive lower bound b for g and normal angle θ, midpoint concavity yields
+
+  TV(h)≥2g(θ/2)−g(0)−g(θ)≥bθ²/4.
+
+The radial speed bound and 1−cos θ≤θ²/2 then give L_j≥[1/(2√2)−o(1)]D_j uniformly over the fixed word. Summing and using the tangent chord inequality proves the lower limit.
+
+For an approaching sequence let Q*=(1+i)/√2 and use the gate with r=(1+i+j+k)/2 and l=Q*r(Q*)⁻¹=(1+i−j+k)/2. The signs encode original address 10010. It maps Q*(√(1−ε²)+εj) to Q*(√(1−ε²)+εk). The two heights equal h₀=√(1−ε²)/√2, the overlap is 1−ε², and the squared crest is h₀²/(1−ε²/2)<1/2. Thus each sufficiently small ε>0 gives a strictly regular acute arc. Along it r_h=1/2+O(ε²), so the radial length contribution is (1+O(ε²))·2h₀[sec(θ/2)−1]. The angular speed contribution is O(ε²) because the transverse metric factor is 1/√2−1/(2√r_h). Its integral is O(ε³) since θ=O(ε). The actual length therefore has leading term θ²/(4√2), yielding the claimed limit after division by 1−cos θ.
+
+Exact stationary cost in the entire regular belt
+
+Let K be the corrected RH kernel, M=K(0), U=M−K, and take a short span H with U′>0 and K″>0 on (0,H]. Assume 2U(H)/M≤d₀, which holds for all sufficiently small H. For globally stationary native trajectories whose expected signed Gram kernel has uniform error at most δ on [0,H]², the infimum of expected actual arclength on this span is
+
+  H C_native B_H(δ),    B_H(δ)=sup_(0<x≤H) (U(x)/M−δ)_+/x.
+
+Here stationarity refers to the law of the marked trajectory on the real station-time line. Each interval's word costs at least C_native times its endpoint deficit. By stationarity and additivity, its expected length is x/H times the expectation on span H when the latter is finite. This proves the lower bound.
+
+To approach it, use one near-minimizing transfer with deficit D≥d₀ and quotient L/D as close to C_native as desired. The reverse word uses complemented addresses, reverses each prescribed arc, and preserves length. On a uniformly shifted grid of width a, assign independent fair endpoint labels to the cells. Execute the word or its reverse on every changed label. At lag x, the expected deficit is λ min(x/a,1), where λ=D/2. The expected length on span H is HL/(2a).
+
+Set δ(t)=[U(t)−tU′(t)]/M. For 0<δ<δ(H) take η∈(0,H) such that δ(η)=δ. Mix widths a∈[η,H) with density aK″(a)/(Mλ) and place mass HU′(H)/(Mλ) at H. Use a constant path for the remaining probability. The total nonconstant probability is at most U(H)/(Mλ)≤1 because λ≥d₀/2. The removed small widths give a nonnegative residual attaining δ at x≥η. The expected cost is HL U′(η)/(MD). Differentiating (U(x)/M−δ)/x gives (δ−δ(x))/x², so B_H(δ)=U′(η)/M. For δ(H)≤δ<U(H)/M, use a width-H atom of mass (U(H)/M−δ)/λ and constant paths otherwise. Its residual increases up to δ and yields B_H(δ)=(U(H)/M−δ)/H. For δ≥U(H)/M a constant path gives zero. Letting L/D tend to C_native proves the formula. At δ=0 the same mixture with all positive widths realizes the exact kernel, with locally finite paths on each sample. The logarithmic cusp U(x)/x→∞ forces infinite expected actual length.
+
+The finite rotation facts and original address witness are checked by native-word-small-deficit-cost.py. The value of C_native at positive deficits remains an open variational problem.
+
+### A lower bound from the signed Hurwitz overlap levels
+
+For every strictly regular acute native word \(W\), the signed edge deficits \(D_j=1-\langle q_{j-1},q_j\rangle\) satisfy
+\[
+\sum_j D_j\ \ge\ \frac{1-\langle q_0,q_{\rm end}\rangle}{67}.
+\]
+Consequently \(C_{\rm native}\ge C_{\rm arc}/67>0.00485\). In the short-span stationary model above, the expected actual length is at least \(H C_{\rm arc} B_H(\delta)/67\).
+
+Write each bilateral action as a real orthogonal matrix \(G\). The 288 actions give exactly 135 distinct symmetric parts \((G+G^\mathsf T)/2\). The zero form occurs, and the nonzero forms occur in opposite pairs. The replay verifies the count with integer columns for \(4G\). For any fixed \(q_0\) this gives at most 67 positive values of \(\langle q_0,Gq_0\rangle\), including \(1\). The distinct angular levels \(\arccos\langle q_0,Gq_0\rangle\) include \(0,\pi/2,\pi\), are symmetric about \(\pi/2\), and give at most 67 gaps on the first half.
+
+Let \(\theta\) be the endpoint angular level. Every gap in \([0,\theta]\) is crossed by at least one edge of the word. The spherical triangle inequality bounds the change of level across an edge by its angle. Since \(f(s)=1-\cos s\) is increasing and superadditive on the acute interval, the deficit of that edge bounds the sum of \(f(\lambda)\) over the gaps of widths \(\lambda\) it crosses. Thus the edge deficit sum bounds the sum of \(f(\lambda)\) over all gaps in \([0,\theta]\).
+
+If \(\theta\le\pi/2\), there are at most 67 gaps. Convexity of \(f\) and concavity of sine give \(\sum_\lambda f(\lambda)\ge m f(\theta/m)\ge f(\theta)/m\) for \(m\) gaps. For \(\theta>\pi/2\), a crossed gap of width at least \(1/4\) contributes more than \(2/67\), which suffices. Otherwise on all crossed gaps \(f(\lambda)\ge(99/100)\lambda^2/2\). Put \(x=\theta-\pi/2\). The gaps from \(0\) to \(\pi/2-x\) occur once, while those from \(\pi/2-x\) to \(\pi/2\) occur again in reflection. Weighted Cauchy–Schwarz with the at most 67 first-half gaps yields
+\[
+\sum_{\lambda\subset[0,\theta]}\lambda^2
+\ \ge\ \frac{(\pi/2+(\sqrt2-1)x)^2}{67}.
+\]
+The tangent bound \(\sin x\le(1+x-\pi/4)/\sqrt2\) on \([0,\pi/2]\) gives
+\[
+\frac{99}{100}\bigl(\pi/2+(\sqrt2-1)x\bigr)^2\ge 2(1+\sin x)=2f(\theta).
+\]
+The replay checks a rational quadratic lower bound for this inequality by its negative discriminant and positive leading coefficient. This proves the deficit bound. The single-arc estimate \(L_j\ge C_{\rm arc}D_j\) then gives the actual-length bound.
