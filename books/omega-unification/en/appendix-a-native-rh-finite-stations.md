@@ -321,3 +321,62 @@ The two triangle factor formulas give a smooth extension of the target projectiv
 Every competitor at distance $O(\alpha\beta)$ must have an asymptotically balanced split, since its leading transverse radius must attain the balanced maximum. Here $h\sim\beta/(\sqrt2\alpha)$, so its forced $|q|$ is $\alpha\beta/(4\sqrt2)+o(\alpha\beta)$ in either order. The axial and $u$ gaps give the lower bound. For the upper bound take $x=y=\sqrt c$, feasible in both orders, and choose the matching sign of $p$. The change of $c$ from $\beta=0$ is $O(\beta^2)$. The loss of $|p|$ from the balanced radius is $O(q^2/\alpha^2)=O(\beta^2)$. This gives the matching angle. The argument uses the fixed signed endpoints and the shared height axis throughout.
 
 For either outer height axis the sharp angle is $\alpha\beta/(2\sqrt2)+o(\alpha\beta)$. The axial lower bound is unchanged. At $\epsilon=0$ the balanced shortcut is at the feasibility endpoint with $p=0$. It uses the second-angular order for $E_1$ and the first-angular order for $E_3$. Under reflection of $E_2$, the target's $q$ is even and $p$ is odd in $\epsilon$ because the height axis is now fixed by the reflection. The target's $q$ therefore moves by $O(\beta^2)$ and its $p$ is $O(\alpha\beta)$. At the continuing feasibility endpoint, $q$ also changes by $O(\beta^2)$, since $c$ and $H$ are even in $\epsilon$. In the appropriate order use $X=(1-\cos(\text{angular leg angle}))/(1-c)$ as the split variable. The radicand for $p^2$ divided by $\alpha^4$ has a simple zero at the feasibility endpoint uniformly for small $\alpha,\epsilon$. Indeed, its smooth extension at $\alpha=\epsilon=0$ is $(X-2X^2)/4$, with derivative $-1/4$ at $X=1/2$. Moving $X$ inward by $O(\epsilon^2)$ attains the target's exact $p$ with the appropriate sign. The $q$ coordinate then still agrees to $O(\beta^2)$. Thus the axial gap gives the full leading coefficient for both outer mounts.
+
+### Actual zero addresses that distinguish one and two waist joins {#ou-rh-waist-one-join-prime-panel}
+
+Keep the same signed endpoints, height axis and direct reset clock as above. Calibrate the two instruments in a common frame with third axis $n$ along the signed departure chord. A common roll of the two instruments about $n$ is free. This rotates the registered difference without independently rotating the routes relative to the height axis. Let $U=w\mathbf v=S/(1+|S|^2)$ for a signed Spin lift $(w,\mathbf v)$. Write $d=|U_{\mathrm{double}}\cdot n|$ and let $g$ be the least transverse norm of $U_{\mathrm{double}}-U_{\mathrm{single}}$ over the two acute split orders. Every single-join return has zero axial coordinate. The full odd collision radius is exactly
+$$
+\Phi(d,g)=\begin{cases}
+2d&g\le d,\\
+d+\sqrt{2g^2-d^2}&g>d .
+\end{cases}
+$$
+Indeed at transverse norm $G$ a common roll gives $(G\cos\psi,G\sin\psi)$. The four signed corners and the three doubled coordinates from $5,12,18,19,13,22,142$ give the exact envelope $\max(2|X|,2|Y|,2d,|X|+|Y|+d)$. Minimizing over rotations gives $\Phi(d,G)$ by balancing the larger doubled transverse term against the corner term when $G>d$. Monotonicity in $G$ allows minimization over the split. [Actual zero rows and collision convention](appendix-g-matched-clock-prime-readouts.md)
+
+For comparable legs, $2d/e\to 1/(4\sqrt2)$ and $2g/e$ tends to the distance from the target to the corresponding ellipse above. For the outer height axes this distance is $0.0575172000\ldots<1/(4\sqrt2)$. For the middle height axis it is $0.2547212005\ldots>1/(4\sqrt2)$, and the full radius divided by $e$ tends to $0.2453244652\ldots$. The strict inequalities also follow geometrically. For an outer axis the point with $X=3/5$ on the positive ellipse lies at distance less than $1/(4\sqrt2)$. For the middle axis the maximum ordinate is $1/(2\sqrt2)$, attained only at the nonzero abscissa $1/4$. The target's ordinate exceeds that maximum by $1/(4\sqrt2)$.
+
+For the thin branch let $\epsilon=\beta/\alpha$. On both outer axes $g=O(\beta^2)=o(d)$ by the split that matches the transverse $m$ coordinate. On the middle axis the leading transverse and axial gaps agree, and the strict comparison at the next scale is
+$$
+g=d\left(1-\frac34\epsilon^{2/3}+o(\epsilon^{2/3})\right),
+\qquad
+\frac12-\frac{\tau_{\rm angular}}{-\log c}
+=\left(\frac12+o(1)\right)\epsilon^{2/3}
+$$
+for every transverse minimizer. Here $\tau_{\rm angular}$ is the log clock of the leg whose height derivative vanishes at the join.
+
+To see the correction, put $L=-\log c\sim\alpha^2$ and $\delta=1/2-\tau_{\rm angular}/L$. In the middle mount $d=L\epsilon(1+O(L+\epsilon^2))/(4\sqrt2)$. The target $u$ coordinate is $O(Ld)$ because its normalized extension is even in $\alpha$, odd in $\epsilon$ and vanishes at $\alpha=0$. The magnitude of its $m$ coordinate differs from the balanced triangle radius at the same $c$ by $O(L\epsilon^2)$ by the even reflection parity and the exact match when $\beta=0$. In either split order the exact rational $q$ formula therefore gives a weighted $u$ discrepancy of magnitude $d(1-2\delta+O(L+\epsilon^2))$ uniformly near $\delta=0$. Near that split the matched sign of $p$ minimizes the discrepancy.
+
+The squared projective radius of the triangle is
+$$
+\rho^2=\tanh\!\left(\frac L2(1/2-\delta)\right)
+        \tanh\!\left(\frac L2(1/2+\delta)\right).
+$$
+Its weighted radius is $\rho/(1+\rho^2)$. The loss from the balanced weighted radius is $L\delta^2(1+O(L^2+\delta^2))/2$ by the even Taylor expansion in $\delta$. Passing to the magnitude of the $m$ coordinate adds only $O(L\epsilon^2)$, since the weighted $u$ coordinate is $O(L\epsilon)$ and the radius is of order $L$. Thus the squared transverse gap divided by $d^2$, evaluated at $\delta=k\epsilon^{2/3}$, is
+$$
+1+\epsilon^{2/3}(-4k+8k^4)+o(\epsilon^{2/3}),
+$$
+uniformly for bounded $k$. The estimate uses $L=o(\epsilon^{2/3})$, which holds because $\beta\asymp\alpha^3$.
+
+Every minimizing split tends to balance at leading order because its transverse vector must approach the maximal balanced radius in scale $L$. If $|\delta|/\epsilon^{2/3}$ were unbounded along such a split, the squared $m$ discrepancy divided by $d^2$ would be at least a constant times $\delta^4/\epsilon^2$. This dominates the possible improvement of order $|\delta|+L+\epsilon^2$ in the squared $u$ term. It contradicts the upper bound from $\delta=\epsilon^{2/3}/2$, which is feasible in both orders because $H=o(\sqrt{1-c^2})$. The expansion on the bounded scale now applies. The quartic $-4k+8k^4$ has unique global minimum $-3/2$ at $k=1/2$. Taking the square root proves both correction formulas.
+
+On both outer axes and on the thin middle axis, the single address $142$ attains the exact full radius $2d$ for the odd and paired raw panels. Its two gate factors are a pure axial quaternion and the identity, so the even term vanishes. Choose a transverse-minimizing split and roll its transverse difference onto the first coordinate. All other row types then have odd half-gap at most $\max(2g,d+g)$. The margin to $2d$ is at least $d-g$. The even half-gap is $O(e\|U_{\mathrm{double}}-U_{\mathrm{single}}\|)=O(ed)$ uniformly over the finite gate family. This follows by differentiating the even trace in the chart $U$, where its derivative vanishes at the identity. The margin dominates the even term, including on the thin middle axis since $e\asymp L=o(\epsilon^{2/3})$.
+
+The shortest exact prefix on these three cases is $142$, since the same rolled witness gives a strictly smaller radius on every earlier prefix. On either outer axis, $142$ is also the shortest prefix at leading order. On the thin middle axis, the shortest leading prefix is $19$. The four corners by $19$ give the lower bound $d+g\sim 2d$, even with paired traces. By $18$, the corner at $19$ is absent. Choose the signs of $(X,Y,d)$ to match that missing corner and set $|X|=|Y|=g/\sqrt2$. The three present corners and all other rows through $18$ have limiting half-gap at most $\sqrt2\,d$. The even terms have lower order on this witness.
+
+For the comparable middle axis the shortest prefix is $22$ for the exact odd radius and at leading order for paired traces. Before $22$, aligning the transverse difference on the first coordinate gives at most $d+g<\Phi(d,g)$ in the odd panel. At $22$ the four corners and both doubled transverse coordinates give the full radius because $g>d$. These six row types are necessary for exact odd attainment and for leading paired attainment. If one doubled transverse type is absent, align along its coordinate. If a corner is absent, choose the signs at a minimizing roll so the missing corner is the unique largest corner. At that roll one doubled transverse term ties it. Moving toward equal transverse magnitudes reduces the larger doubled term while the retained rows are still strictly below the optimum. All even half-gaps on these witnesses have lower order. The ordinal witnesses and the pure axial trace at $142$ are checked with interval arithmetic.
+
+#### The two retained-station shortcuts on the thin middle axis
+
+If the waypoint is required to be one of the two original interior stations, let $g_*$ be the lesser of the resulting transverse differences. Both shortcuts have
+$$
+\frac{g_*}{d}=1+\frac12\epsilon^2+o(\epsilon^2).
+$$
+Their angular leg has clock $\tau_\alpha=-\log\cos\alpha$, so the normalized split displacement is $\delta=\tau_\beta/(2L)=O(\epsilon^2)$. With this waypoint constraint the shortest exact odd prefix is $22$. Its full odd radius exceeds $2d$ by $d\epsilon^2+o(d\epsilon^2)$, and the shortest leading prefix is still $19$.
+
+To get the sign of the shortcut correction, first fix $\alpha$ and differentiate at $\beta=0$. Write $C=\cos\alpha$, $s_\alpha=\sin\alpha$, $D_0=\sqrt{1+C^2}$, $\rho_0=(1-C)/(1+C)$ and $F=s_\alpha/[2D_0(1+\rho_0^2)]$. The weighted $u$ derivatives of the target and the two shortcuts, divided by $F$, are respectively
+$$
+\frac{1-C}{1+C},\qquad
+-\frac{2C^2}{(1+C)^2},\qquad
+\frac{2}{(1+C)^2}.
+$$
+The target derivative follows by multiplying the two triangle factors. Its projective vector derivative before weighting is $(s_\alpha,0,s_\alpha)/[2(1+C)]$ and $u=(1,0,-C)/D_0$ has zero derivative. The shortcut derivatives follow from the rational split formulas. The target axial derivative divided by $F$ is $(1+C^2)/(1+C)^2$, using the derivative of $n$ as well. Each transverse derivative difference has exactly this magnitude, since the $m$ component is even. Thus the squared transverse-to-axial ratio equals one at $\epsilon=0$ for all small $\alpha$ after removing their common squared zero. This ratio extends smoothly and is even in $\epsilon$. On $\alpha=0$, the scaled target minus shortcut vectors are $(\epsilon,0,0)/4$ and $(0,0,\epsilon)/4$ respectively, with $n=(1,\epsilon,1)/\sqrt{2+\epsilon^2}$. Each squared ratio there is exactly $1+\epsilon^2$. Taylor expansion in $\epsilon$ now gives the positive correction along the thin branch for each shortcut.
