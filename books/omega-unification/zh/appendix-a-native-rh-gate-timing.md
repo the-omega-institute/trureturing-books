@@ -526,6 +526,8 @@ s\le l\qquad\text{或}\qquad
 \left(q\ge s\ \text{且}\ \rho\le\int_{\{s\}}\frac{g(w)}{w}\,dQ_*(w)\right).
 $$
 
+
+[Lean 等价判据](https://github.com/the-omega-institute/trureturing/blob/6d37c2aaaf979a443cb225c32dcca0782f30186e/D5/S3/Geometry/ProbabilityTransport/ResidualSupportEndpoint.lean#L147)
 若 $s\le l$，所有阈值的铰链在载体上均为零。若 $q<s$，取 $q<t<s$。未扰动残差在区间上单调不增，而 $\rho M_q(t)>0$，所需的差值界无法成立。若 $q\ge s>l$，余下的比较只涉及 $t<s$，要求 $R_g(t)/(s-t)\ge\rho$。对 $t<s$，归一化铰链 $(w-t)_+/(s-t)$ 几乎处处以一为上界，且当 $t$ 从左趋近 $s$ 时趋于单点集 $\{s\}$ 的示性函数。区间上的非负性保证每个商均包含端点原子的全部贡献，支配收敛给出取等的极限。这对应止损函数导数中的闭尾一侧。[Rockafellar 与 Uryasev，定理 10 及式 (31)–(32)](https://doi.org/10.1016/S0378-4266(02)00271-6)
 
 在 $[1,3]$ 上，若只有 $s=2$ 处的单位原子，权重为 $4$，则区间内每个 $q\ge2$ 的精确预算均为 $2$。若 $s>l$ 且端点无原子，则无法承受任何正预算。这也涵盖上射线质量为零且 $s=r$ 的情形。预算为零时，上述一般判据化为 $R_g$ 的通常极小性条件。例如 $g=0$ 时，所有阈值都是未扰动残差的最小点，包括低于 $s$ 的阈值。

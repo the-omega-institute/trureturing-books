@@ -526,6 +526,8 @@ s\le l\qquad\text{or}\qquad
 \left(q\ge s\ \text{ and }\ \rho\le\int_{\{s\}}\frac{g(w)}{w}\,dQ_*(w)\right).
 $$
 
+
+[Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/6d37c2aaaf979a443cb225c32dcca0782f30186e/D5/S3/Geometry/ProbabilityTransport/ResidualSupportEndpoint.lean#L147)
 If $s\le l$, all hinges vanish on the carrier. If $q<s$, take $q<t<s$. The unperturbed residual is nonincreasing on the band, while $\rho M_q(t)>0$, so the required gap fails. If $q\ge s>l$, the remaining comparisons are against $t<s$. They require $R_g(t)/(s-t)\ge\rho$. For $t<s$, the normalized hinge $(w-t)_+/(s-t)$ is bounded by one almost everywhere and converges to the indicator of $\{s\}$ as $t$ increases to $s$. Nonnegativity on the band gives the atom's full contribution to every quotient, and dominated convergence gives equality in the limit. This is the closed-tail side of the stop-loss derivative. [Rockafellar and Uryasev, Theorem 10 and equations (31)–(32)](https://doi.org/10.1016/S0378-4266(02)00271-6)
 
 For the unit atom at $s=2$ with weight $4$ on the band $[1,3]$, the exact budget is $2$ for every $q\ge2$ in the band. An atom-free endpoint above $l$ rules out every positive budget, including the case $s=r$ under the zero upper-ray assumption. At budget zero the general comparison above reduces to ordinary minimization of $R_g$. For example, if $g=0$, every threshold minimizes the unperturbed residual, including thresholds below $s$.
