@@ -1515,6 +1515,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.47.3 末（五大计算机体系结构范式全景对照矩阵之后、§38.47.4 之前） | `non-von-neumann-oqr-spatial-6lut-fabric-sandbox` · `five-paradigm-architecture-comparison-matrix` |
 | 第三十八章 | §38.47.4 例 `ex-ch38-non-vn-bus-6lut-confluence-audit` 之后、开放问题 `prob-ch38-non-vn-asic-routing-and-io-bridge` 之前 | `non-von-neumann-oqr-spatial-6lut-fabric-sandbox` · `two-stage-enclave-to-3d-chair44-fabric` |
 | 第三十八章 | §38.47 末（全章总结语转入第三十九章段落之后） | `non-von-neumann-oqr-spatial-6lut-fabric-sandbox` 完整实验室 |
+| 第三十八章 | §38.48.1 末（第 2 条传统异构分层对比 `ChairTile64` 同构层级五维对照表之后、§38.48.2 之前） | `fractal-isomorphic-hierarchy-1to2-renormalization-sandbox` · `heterogeneous-stack-vs-isomorphic-chairtile64-tower` |
+| 第三十八章 | §38.48.2 末（第 2 条 `256 / 256` 态 `1 : 2` 重整化交换恒等式与 `72 / 256` 存在分岔段之后、§38.48.3 之前） | `fractal-isomorphic-hierarchy-1to2-renormalization-sandbox` · `one-to-two-renormalization-commutation-256` |
+| 第三十八章 | §38.48.3 第 1 条末（分形粗糙度综合征 $\Sigma_{\mathrm{rough}}$ 与 `bit 34` 微缺陷探针段之后、第 2 条之前） | `fractal-isomorphic-hierarchy-1to2-renormalization-sandbox` · `roughness-syndrome-adaptive-refinement` |
+| 第三十八章 | §38.48.3 第 2 条末（四层 $L_3 \to L_0$ 按需聚焦与四种向上 $\mathsf{PDEP}_{42}$ 回写口径段之后、第 3 条之前） | `fractal-isomorphic-hierarchy-1to2-renormalization-sandbox` · `four-level-4096-cascade-4words-vs-64words` |
+| 第三十八章 | §38.48.3 末（第 3 条“抽象（Abstraction）”的三重几何统一段之后、§38.48.4 之前） | `fractal-isomorphic-hierarchy-1to2-renormalization-sandbox` · `abstraction-as-rank-nullity-hierarchy-matrix` |
+| 第三十八章 | §38.48 末（转入 §38.49 过渡段之后） | `fractal-isomorphic-hierarchy-1to2-renormalization-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
