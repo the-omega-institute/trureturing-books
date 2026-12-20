@@ -1,6 +1,6 @@
 # Appendix S Proof Strength of OQR-0, Counting-Network Multiplier Certificates and Sequential Induction Certificates {#sec-appendix-s}
 
-This appendix gives the constructions and step-by-step arguments behind several results of [§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2) and [§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3); the main text keeps the results, their evidence labels and the intuition. S.1 is the shadow-gate construction by which write-once certificates simulate conflict-mask certificates at linear cost. S.2 gives the three directions of the mutual polynomial simulation between the two rules and the Extended Frege system `EF`. S.3 is the counterexample showing incompleteness once the cut width drops to `2`. S.4 is the counting-network certificate for multipliers given as adder cells, with its execution record. S.5 is the induction certificate for the carry-save accumulator. Notation, the two primitives and the conflict-mask variant are those of [§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2). Bibliographic details for the works cited are in [@rem-ch38-oqr0-epistemic-boundary].
+This appendix gives the constructions and step-by-step arguments behind several results of [§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2) and [§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3); the main text keeps the results, their evidence labels and the intuition. S.1 is the shadow-gate construction by which write-once certificates simulate conflict-mask certificates at linear cost. S.2 gives the three directions of the mutual polynomial simulation between the two rules and the Extended Frege system `EF`. S.3 is the counterexample showing incompleteness once the cut width drops to `2`. S.4 is the counting-network certificate for multipliers given as adder cells, with its execution record. S.5 is the two-part certificate for unsigned radix-4 Booth multipliers, with its execution record. S.6 is the induction certificate for the carry-save accumulator. Notation, the two primitives and the conflict-mask variant are those of [§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2). Bibliographic details for the works cited are in [@rem-ch38-oqr0-epistemic-boundary].
 
 ## S.1 The Shadow-Gate Construction: Write-Once Certificates Simulate Conflict-Mask Certificates {#sec-appendix-s-1}
 
@@ -61,9 +61,79 @@ Swapping the order in which the two sides are processed, or processing only one 
 
 The shadow-gate construction of [§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2), modified to give shadow gates only to gates that later meet a conflict, rewrites these into certificates under the write-once rule. Counting the conflict-free calls, $3 + 2c + 2p$ for each conflicting call and one shadow call per conflicting gate, the number of calls at $n = 64$ is at most $6.5 \times 10^6$ (obtained from the counting formula, `manual derivation`; the rewriting was not executed).
 
-One control case each at $n = 8$: if the carry of one full adder is changed to a three-input OR, or its sum bit and carry are swapped, the certificate is rejected at the call where the gates of that cell first enter the cone; if the second side uses its own copy of the partial products and one AND gate in it is changed to an OR gate, the certificate is rejected at the call that merges this copy into the shared partial products; if the group-propagate signal of a prefix-adder node that contributes to a sum is changed from AND to OR, the certificate is rejected at the call for that node. Compared with the `73,344` calls at $n = 64$ when the grouping into triples is known (write-once rule), the conflict-mask rule needs about `40` times as many calls here. This is the price of a general counting network compared with a dedicated certificate that uses a known grouping, and the multiplier structures being compared also differ (a word-level carry-save tree versus bit-level Wallace and Dadda trees). The partition into cells must still come with the netlist, the multiplier is unsigned, and each partial product is a single AND gate. Cases outside these preconditions are the subject of item 1 of [@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb].
+One control case each at $n = 8$: if the carry of one full adder is changed to a three-input OR, or its sum bit and carry are swapped, the certificate is rejected at the call where the gates of that cell first enter the cone; if the second side uses its own copy of the partial products and one AND gate in it is changed to an OR gate, the certificate is rejected at the call that merges this copy into the shared partial products; if the group-propagate signal of a prefix-adder node that contributes to a sum is changed from AND to OR, the certificate is rejected at the call for that node. Compared with the `73,344` calls at $n = 64$ when the grouping into triples is known (write-once rule), the conflict-mask rule needs about `40` times as many calls here. This is the price of a general counting network compared with a dedicated certificate that uses a known grouping, and the multiplier structures being compared also differ (a word-level carry-save tree versus bit-level Wallace and Dadda trees). The partition into cells must still come with the netlist, the multiplier is unsigned, and each partial product is a single AND gate. Among the cases outside these preconditions, unsigned radix-4 Booth multipliers are treated in S.5; the others are the subject of item 1 of [@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb].
 
-## S.5 The Induction Certificate for the Carry-Save Accumulator {#sec-appendix-s-5}
+## S.5 The Certificate for Radix-4 Booth Multipliers {#sec-appendix-s-5}
+
+This section gives the certificate for the unsigned $n \times n$ radix-4 Booth multiplier ($n$ even), with the encoding and row layout of item 4 of [§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3).
+
+The notation is that of item 4 of [§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3): $W = 2n$, the partial-product rows are $P_m = (a \cdot b_m) \ll m$ (equal to $0$ for $m < 0$ or $m \ge n$), the word that the array multiplier has after accumulating $k$ rows is $M_k = \sum_{m<k} P_m$ (with $M_k = M_n$ for $k > n$), and all words are taken modulo $2^W$.
+
+**S.5.1 Encoding and row sums.** The digit of row $j$ ($0 \le j < n/2$) is $d_j = x + y - 2\beta \in \{-2, \dots, 2\}$. We have $\mathit{one} = 1$ exactly when $\lvert d_j \rvert = 1$ and $\mathit{two} = 1$ exactly when $\lvert d_j \rvert = 2$; for $(x, y, \beta) = (1, 1, 1)$ both are $0$. Hence the bits of $m := \lvert d_j \rvert \cdot a < 2^{n+1}$ are $m_i = (\mathit{one} \wedge a_i) \vee (\mathit{two} \wedge a_{i-1})$. For $\beta = 0$ the value of the row is $m \cdot 4^j$. For $\beta = 1$ the bits in columns $2j$ to $W - 1$ are the ones' complement of $m$, and adding the correction bit gives $\bigl((2^{W-2j} - 1 - m) + 1\bigr) \cdot 4^j = 2^W - m \cdot 4^j$. So the row always equals $d_j \cdot a \cdot 4^j$. In the sum, $b_{2j}$ gets weight $4^j$, while $b_{2j+1}$ gets $-2 \cdot 4^j$ in row $j$ and $4^{j+1}$ as the $x$ of row $j + 1$, for a total of $2^{2j+1}$. Only $b_{n-1}$ has no next row, and the last row $b_{n-1} \cdot a \cdot 2^n$ supplies the missing $2^n$. Therefore
+$$
+\sum_{j < n/2} d_j\, 4^j + b_{n-1}\, 2^n = b,
+$$
+and the rows sum to $a \cdot b \bmod 2^W$ (`manual derivation`). The last row is the same row formula with $x = b_{n-1}$ and $y = \beta = 0$, and is called row $n/2$; the bits of row $j$ are denoted $R_j$.
+
+**S.5.2 Part I.** On the same Booth leaves the certificate sets up a row-by-row ripple-carry multiplier: $Q_0 = 0$ and $Q_{j+1} = Q_j + R_j$ ($j = 0, \dots, n/2$). The counting network takes the Booth leaves as its initial leaves, processes the cells of the row-by-row multiplier first and then the cells of the multiplier under verification, and at the end every output bit of the latter is in the same class as the corresponding bit of $Q_{n/2+1}$. For $n = 4, 8, 16, 32, 64$ we have $d = 2, 3, 4, 5, 6$.
+
+**S.5.3 Part II: induction over the rows.** Write $X_j = P_{2j-1}$. The induction hypothesis $H_j$ states that each output bit of the adder $Q_j + P_{2j-1}$ set up by the certificate is in the same class as the corresponding bit of $M_{2j-1}$. $H_0$ holds because all the words involved are $0$. The steps from $H_j$ to $H_{j+1}$ are:
+
+1. Association: $(Q_j + R_j) + P_{2j+1} \equiv Q_j + (R_j + P_{2j+1})$; the left-hand side is exactly the adder $Q_{j+1} + P_{2j+1}$ of $H_{j+1}$.
+2. Row exchange: $R_j + P_{2j+1} \equiv 2X_j + P_{2j}$, since both sides equal $(x + y) \cdot a \cdot 4^j$.
+3. Association: $Q_j + (2X_j + P_{2j}) \equiv (Q_j + 2X_j) + P_{2j}$.
+4. Doubling and association: $X_j + X_j$ is merged bit by bit into $2X_j$, and $Q_j + (X_j + X_j) \equiv (Q_j + X_j) + X_j$.
+5. Congruence: by $H_j$, $(Q_j + X_j) + X_j$ is in the same classes, slice by slice, as $M_{2j-1} + P_{2j-1} = M_{2j}$ in the array; then, with step 4, $(Q_j + 2X_j) + P_{2j}$ is in the same classes as $M_{2j} + P_{2j} = M_{2j+1}$.
+
+Chaining these gives $H_{j+1}$. For $j = 0$ and $j = n/2$ the additions involved are pass-throughs, compared by class without any call. Finally $P_{n+1} = 0$, so $Q_{n/2+1}$ is in the same classes as $M_n$; together with part I, the outputs of the two multipliers are in the same classes and no closing call is needed. Each association step uses the zipper of item 3 of [§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3), with two calls per column, left and right; congruence takes one call per column, with cuts of at most three wires.
+
+**S.5.4 The row-exchange step.** Call $R_j + P_{2j+1}$ the left adder and $2X_j + P_{2j}$ the right adder. In column $c = 2j + i$ the operands of the left adder are $r_i$ (together with the correction bit when $i = 0$), $\beta a_{i-1}$ and the carry into this column; the operands of the right adder are $x a_i$, $y a_i$ and the carry $c^U_i$. Define $T(a) := T(x, y, \beta, a)$:
+
+| $T(a)$ | $\beta = 0$ | $\beta = 1$ |
+| :--- | :--- | :--- |
+| $x = y = 0$ | $0$ | $1$ |
+| $x \oplus y = 1$ | $0$ | $1 - a$ |
+| $x = y = 1$ | $-a$ | $1 - a$ |
+
+Substituting the six cases one by one gives the slice identity
+$$
+r_i + \beta a_{i-1} + T(a_{i-1}) = a_i (x + y) + 2\,T(a_i),
+$$
+
+| Case | $r_i$ | Left-hand side | Right-hand side |
+| :--- | :--- | :--- | :--- |
+| $\beta = 0$, $x = y = 0$ | $0$ | $0$ | $0$ |
+| $\beta = 0$, $x \oplus y = 1$ | $a_i$ | $a_i$ | $a_i$ |
+| $\beta = 0$, $x = y = 1$ | $a_{i-1}$ | $0$ | $0$ |
+| $\beta = 1$, $x = y = 0$ | $1 - a_{i-1}$ | $2$ | $2$ |
+| $\beta = 1$, $x \oplus y = 1$ | $1 - a_i$ | $2 - a_i$ | $2 - a_i$ |
+| $\beta = 1$, $x = y = 1$ | $1$ | $2$ | $2$ |
+
+For $i > n$ we have $a_i = a_{i-1} = 0$ and $r_i = \beta$, and the identity still holds; for $i = 0$ the correction bit $\beta$ is exactly $T(0)$. The certificate sets up gates that compute the bridge quantity $g_i = c^U_i + T(x, y, \beta, a_{i-1})$. If the left carry into the column is in the same class as $g_i$, the two column sums differ by exactly $2\,T(a_i)$, so the two sum bits are equal and the left carry out equals $g_{i+1}$. Each slice takes one call: the cut is $x, y, \beta, a_{i-1}, a_i$ and the carry of the right adder into column $c - 1$; the cone contains the encoder, $r_i$, the slice of the right adder at column $c - 1$, the slices of both adders at column $c$, and $g_i$, $g_{i+1}$; the target pairs are the two sum bits and (left carry, $g_{i+1}$). $c^U_i$ is computed inside the cone: it equals $a_{i-1}$ when $x = y = 1$, is $0$ when $x = y = 0$, and is at most $a_{i-1}$ when $x \oplus y = 1$. So $c^U_i + T(a_{i-1})$ is a single bit in all $64$ lanes, and both target pairs are equal in all lanes: every row-exchange call is a tautology on its six-wire cut, and its mask is empty (`manual derivation`).
+
+**S.5.5 Call ledger.** The sums run over $j = 0, \dots, n/2$; the first column of each adder that has gates is determined by sparsity (a column has gates only if it has at least two operand bits).
+
+| Step | Derivation | Calls |
+| :--- | :--- | :--- |
+| Association (step 1) | first column $2j$, $2(2n - 2j)$ per row | $3n(n+2)/2$ |
+| Row exchange | $2n - 2j$ per row | $3n(n+2)/4$ |
+| Association (step 3) | no calls for $j = 0$; first column $2j$ for $j \ge 1$ | $3n(n+2)/2 - 4n$ |
+| Doubling | $n/2$ rows of $n$ columns | $n^2/2$ |
+| Association (step 4) | $\sum_{j=1}^{n/2} 2(2n - 2j + 1)$ | $3n^2/2$ |
+| Congruence | $\sum_{j=1}^{n/2} (2n - 2j + 1) + \sum_{j=1}^{n/2-1} (2n - 2j)$ | $3n^2/2 - 3n/2$ |
+| Total | | $29n^2/4 + 2n$ |
+
+For $n = 4, 8, 16, 32, 64$ the totals are `124`, `480`, `1,888`, `7,488` and `29,824` calls, independent of the structure of the multiplier under verification. Six-wire cuts occur only in the row-exchange calls of rows $1$ to $n/2 - 1$ with $2 \le i \le n - 1$, $(n/2 - 1)(n - 2)$ calls in all, that is `2`, `18`, `98`, `450` and `1,922`: for $i = 1$ there is no carry into column $2j$, for $i = n$ we have $a_n = 0$, row $0$ has $x = 0$, and row $n/2$ has $y = \beta = 0$. All other cuts have at most five wires.
+
+**S.5.6 Rules and order.** Part II can be executed unchanged under the write-once rule, provided that the calls of step 4 for all $j$ are issued before any call of the induction; they do not depend on the induction hypothesis. If they are placed after step 3 for each $j$, the write-once rule first rejects at the call of the step-4 association for $j = 1$ at column $n$ of the right side: the conflicting gate is bit $n$ of the adder $Q_1 + P_1$, which the association and row exchange for $j = 0$ have already merged into the $\mathsf{Const}_0$ class. This order is accepted under the conflict-mask rule, with $n^2/4 + 1$ calls with a nonzero mask (`5`, `17`, `65`, `257`) for $n = 4, 8, 16, 32$. Encoding wires missing from the zipper are taken as a freshly made zero gate $\operatorname{NAND}(\mathsf{Const}_1, \mathsf{Const}_1)$, not as $\mathsf{Const}_0$. Part I is a conflict-mask certificate: at $n = 64$ it has `196,886` calls with a nonzero mask for the Wallace tree with ripple carry, and `193,012` each for the Dadda tree with ripple carry and with Kogge–Stone. Without rewriting, part I is rejected under the write-once rule: at $n = 4$, `619` of `1,958` calls are rejected, and only `1` of the `8` output bits is merged. The shadow-gate rewriting of [§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2) applies in principle but was not executed.
+
+**S.5.7 Range executed.** For $n = 4, 8, 16, 32, 64$ the three pairings Wallace tree with ripple carry, Dadda tree with ripple carry and Dadda tree with Kogge–Stone were executed, and for $n = 6, 10, 12, 14, 20, 24$ these three and the Wallace tree with Brent–Kung. Every call was accepted, and all $2n$ output bits of the multiplier under verification were merged with the output bits of the array multiplier; two independently written checkers agree on the verdict of every call and on every count. Simulation is exhaustive for $n \le 10$ and uses `10,240` random inputs at the other sizes: both outputs equal $a \cdot b$, and every wire takes the same value as its representative; apart from the input wires, the output cones of the two multipliers share no gate. Four further combinations of tree and final adder (including a Sklansky final adder) were accepted at $n = 8, 16, 32$, with only one checker (`NUM`).
+
+**S.5.8 Controls.** The injected faults are: swapping $\mathit{one}$ and $\mathit{two}$, removing or altering the correction bit, removing sign-extension bits, changing one AND gate of the last row or of the array partial products into an OR gate, and altering gates of a compression-tree cell. Every fault that changes the function is rejected: faults in the encoder, the leaves and the array partial products are rejected at the row-exchange call of the first affected column of the affected row (part I accepts them), and faults in the compression tree are rejected in part I at the call where the gates of that cell first enter the cone. If $\mathit{neg}$ is changed to $\beta \wedge \neg(x \wedge y)$, the multiplier is still correct, yet the certificate is rejected at a row-exchange call, and the lanes that differ are exactly those with $x = y = \beta = 1$: the certificate depends on this one encoding (`NUM`).
+
+**S.5.9 Cases not covered.** Signed operands; odd $n$ and $n = 2$; radix 8 and higher (the row-exchange step of radix 4 already uses all six wires, so higher radices need a different decomposition); other Booth encodings, including the variant that replaces full sign extension by constant $1$s and an inverted sign bit; $n > 64$ (not executed); netlists that do not give the Booth leaves and the adder cells.
+
+## S.6 The Induction Certificate for the Carry-Save Accumulator {#sec-appendix-s-6}
 
 This section gives the details of the certificate for the accumulator example of item 5 of [§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3), in the notation of that item: $I_j$ is the AND of the low $j + 1$ bitwise `XNOR`s, and $B$, $S$, $Q$ are the wires for the initial state, the induction step and the property.
 
