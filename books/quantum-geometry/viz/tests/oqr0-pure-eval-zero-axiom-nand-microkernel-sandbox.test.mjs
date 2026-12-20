@@ -1,0 +1,282 @@
+import { readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+import { openStill, playsAfter, session, settle, solidPixels, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+
+const BOOK = 'quantum-geometry';
+const ID = 'oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox';
+const PRESETS = [
+  'u64-six-basis-64state-truth-cube',
+  'pure-eval-modus-ponens-emergence',
+  'evalmerge6-ctz3-counterexample-hunter',
+  'posit-x-64bit-carrysave-zipper-128evals',
+  'three-gen-tcb-mm0-drat-vs-oqr0',
+];
+const BASIS_WORDS = [
+  '0xAAAAAAAAAAAAAAAA', '0xCCCCCCCCCCCCCCCC', '0xF0F0F0F0F0F0F0F0',
+  '0xFF00FF00FF00FF00', '0xFFFF0000FFFF0000', '0xFFFFFFFF00000000',
+];
+const ZERO = '0x0000000000000000';
+const ONES = '0xFFFFFFFFFFFFFFFF';
+const { screen, paper } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
+
+const T = await session();
+const { page, check } = T;
+page.setDefaultTimeout(5000);
+const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
+  'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
+const text = (selector) => page.locator(selector).textContent();
+const readouts = () => page.locator('#readouts dd').allTextContents();
+const press = (selector) => page.locator(selector).click();
+const preset = (i) => press('[data-preset="' + PRESETS[i] + '"]');
+const selectedPreset = () => page.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset');
+const scrub = (tick) => page.locator('#timeline').fill(String(tick));
+const choose = (selector, value) => page.locator(selector).selectOption(String(value));
+
+function sliceWords(first) {
+  // Scalar addition gives the expected sum and outgoing carry bits at each lane.
+  const words = [0n, 0n, 0n];
+  for (let lane = 0; lane < 64; lane++) {
+    const inputs = first ? 3 : 5;
+    let sum = 0;
+    for (let bit = 0; bit < inputs; bit++) sum += (lane >> bit) & 1;
+    for (let bit = 0; bit < 3; bit++) {
+      if ((sum >> bit) & 1) words[bit] |= 1n << BigInt(lane);
+    }
+  }
+  return words.map((word, i) => ['sum', 'sx', 'sa'][i] + ' · 0x' +
+    word.toString(16).toUpperCase().padStart(16, '0') + '\nΔ = ' + ZERO).join('\n');
+}
+
+async function exactChecks() {
+  await T.goto(BOOK, ID, '?lang=en');
+  equal('six basis words have distinct columns and 32 set bits each', (await readouts()).slice(0, 2), [
+    '64/64', BASIS_WORDS.map((word, i) => 'B' + i + ' = ' + word + ' · 32').join('\n'),
+  ]);
+  for (const [i, word] of [...BASIS_WORDS, '0x7777777777777777'].entries()) {
+    await choose('#basis', i);
+    equal('basis picker evaluates word ' + i, [(await readouts())[2], await text('#tick')],
+      [word + ' · popcount = ' + (i === 6 ? 48 : 32), i + ' / 6']);
+  }
+
+  await preset(1);
+  equal('Modus Ponens merges the tautology and implication with two NAND gates per stage', await readouts(), [
+    '0', ONES, BASIS_WORDS[0],
+    'repr(P) = repr(Const1) = 1\nrepr(P → Q) = repr(Q) = 3',
+    'Per stage: 1 wire for a nonconstant, empty 0-wire cut for a constant',
+    'Q = 0 · ' + ZERO + '\nQ = 1 · ' + ONES, '2 + 2 = 4',
+  ]);
+  await press('#reset');
+  equal('Modus Ponens resets before either merge', await text('#stagePhase'), '0 / 2 · stages');
+  await press('#step');
+  equal('Modus Ponens steps to the tautology merge', await text('#stagePhase'), '1 / 2 · stages');
+  await page.keyboard.press('s');
+  equal('Modus Ponens steps to the implication merge', await text('#stagePhase'), '2 / 2 · stages');
+
+  await preset(2);
+  equal('OR versus XOR exposes the lowest cut counterexample', (await readouts()).slice(0, 8), [
+    'Merge rejected · 48/64', '2 / 6', '0xEEEEEEEEEEEEEEEE', '0x6666666666666666',
+    '0x8888888888888888', '3 · 0b11', '(c₀, c₁) = (1, 1)',
+    'The circuit also fails if primary inputs realize the assignment. Here c₀ and c₁ are primary inputs.',
+  ]);
+  await press('#fault');
+  equal('fault toggle merges equivalent OR cones', (await readouts()).slice(0, 8), [
+    'Merged · 64/64', '2 / 6', '0xEEEEEEEEEEEEEEEE', '0xEEEEEEEEEEEEEEEE', ZERO, '—', '—', '—',
+  ]);
+  const guard = page.locator('#guard');
+  await guard.press('Space');
+  equal('Space activates the focused seven-wire button and leaves the clock stopped', [
+    await guard.getAttribute('aria-pressed'), await guard.evaluate(button => button === document.activeElement),
+    await page.locator('#play').getAttribute('aria-pressed'),
+  ], ['true', true, 'false']);
+  equal('the seven-wire guard rejects before reading any evaluated words', (await readouts()).slice(0, 8),
+    ['Rejected · 7 > 6', '7 / 6', '—', '—', '—', '—', '—', '—']);
+  await press('#fault');
+  equal('the guard still rejects with the fault active', (await readouts())[0], 'Rejected · 7 > 6');
+  await guard.press('Enter');
+  equal('reopening the legal cut restores the ctz witness', (await readouts())[5], '3 · 0b11');
+
+  await preset(3);
+  for (const [width, expected] of [
+    [64, ['66/66', '192 inputs · 2^192\n6277101735386680763835789423207666416102355444464034512896',
+      '3,840 / 4,034', '128 calls · 2 / slice']],
+    [6, ['8/8', '18 inputs · 2^18 = 262,144', '360 / 380', '12 calls · 2 / slice']],
+  ]) {
+    await choose('#width', width);
+    const rows = await readouts();
+    equal('W = ' + width + ' exact verification ledger', rows.slice(0, 4),
+      [expected[0], expected[1], expected[2] + '\n23 + 23 + 14 = 60 / slice', expected[3]]);
+    equal('W = ' + width + ' widened identity and carry retention', [await text('#equation'), ...rows.slice(6)],
+      ['A + B + C = R + Q_wide', '14 NAND · (sxᵢ, saᵢ)\ni = 0: 3 wires · i ≥ 1: 5 wires',
+        'Q_wide · retains q_' + width + ' · ' + (width + 1) + ' bits',
+        ...(width === 64 ? ['Q = Q_wide mod 2^64\n(A + B + C) mod 2^64 = (R + Q) mod 2^64'] : [])]);
+    equal('W = ' + width + ' first slice binds three inputs on each side',
+      [rows[4], rows[5], await text('#tick')],
+      ['i = 0 · 3 wires · LHS\nw2, w3, w4', sliceWords(true), '0 / ' + (2 * width)]);
+    for (const [tick, slice, side] of [[2, 0, 'RHS'], [3, 1, 'LHS'], [2 * width, width - 1, 'RHS']]) {
+      await scrub(tick);
+      const current = await readouts();
+      const wires = slice === 0 ? 3 : 5;
+      equal('W = ' + width + ' timeline cut at call ' + tick,
+        [current[4].split('\n')[0], current[4].split('\n')[1].split(', ').length, current[5], await text('#tick')],
+        ['i = ' + slice + ' · ' + wires + ' wires · ' + side, wires, sliceWords(slice === 0), tick + ' / ' + (2 * width)]);
+    }
+  }
+
+  await preset(4);
+  equal('TCB distinguishes the supplied proof theory, CNF encoder, certificate checker and Boolean evaluator', await readouts(), [
+    'Checks definition unfolding and axiom and theorem applications against a supplied theory.',
+    'Generates Tseitin clauses from the circuit. A circuit conclusion depends on correct encoding.',
+    'Checks the supplied CNF and refutation certificate, validating RUP / RAT additions and processing deletions.',
+    'Evaluates directly on B₀…B₅ with NAND64 under the stated Boolean circuit semantics. EvalMerge6 merges equivalent wires on legal cuts.',
+    '0 supplied domain axioms. Trusts the circuit specification, input binding and evaluator implementation.',
+    'MODEL · ARGUED',
+  ]);
+}
+
+async function stillChecks(lang) {
+  const en = lang === 'en';
+  const frames = [
+    {
+      tick: 6,
+      audit: (en ? 'Distinct columns ' : '独立列 ') + '64/64 · popcount = 48',
+      readouts: { 1: BASIS_WORDS.map((word, i) => 'B' + i + ' = ' + word + ' · 32').join('\n'), 3: '0x7777777777777777' },
+    },
+    {
+      tick: 2,
+      audit: en ? '2 NAND gates per stage · 1 wire nonconstant / 0 wires constant' : '每阶段 2 枚 NAND 门 · 非常量 1 线 / 常量 0 线',
+      readouts: { 1: ONES, 2: BASIS_WORDS[0], 3: 'repr(P) = repr(Const1) = 1\nrepr(P → Q) = repr(Q) = 3' },
+    },
+    {
+      tick: 3,
+      audit: 'ctz(Δ) = 3 · (c₀, c₁) = (1, 1)',
+      readouts: { 1: '2 / 6', 2: '0xEEEEEEEEEEEEEEEE', 3: '0x6666666666666666', 4: '0x8888888888888888', 5: '3 · 0b11' },
+    },
+    {
+      tick: 128,
+      audit: en ? '192 inputs · 2^192 · 3,840 NAND · 4,034 nodes · 128 evals · 66/66' : '192 线 · 2^192 · 3,840 NAND · 4,034 节点 · 128 次求值 · 66/66',
+      phase: en ? 'W = 64 · i = 63 · RHS · 5 wires' : 'W = 64 · i = 63 · RHS · 5 线',
+      readouts: { 5: sliceWords(false) },
+    },
+    {
+      tick: 3,
+      audit: en ? 'OQR-0 · 0 supplied domain axioms' : 'OQR-0 · 0 条给定领域公理',
+      readouts: { 4: en ? '0 supplied domain axioms. Trusts the circuit specification, input binding and evaluator implementation.' :
+        '0 条给定领域公理。信任电路规格、输入绑定和求值器实现。', 5: 'MODEL · ARGUED' },
+    },
+  ];
+  for (const [i, id] of PRESETS.entries()) {
+    const still = await openStill(T, BOOK, ID, id, lang);
+    try {
+      const { tick, audit, phase, readouts } = frames[i];
+      const [actualTick, playing] = await still.evaluate(() => {
+        const state = window.__VIZ_API__.getState();
+        return [state.tick, state.playing];
+      });
+      const rows = await still.locator('#readouts dd').allTextContents();
+      equal(lang + ' still shows the captioned result for ' + id, [
+        await still.locator('html').getAttribute('lang'), actualTick, playing,
+        await still.locator('#stageAudit').textContent(),
+        ...(phase ? [await still.locator('#stagePhase').textContent()] : []),
+        ...Object.keys(readouts).map(row => rows[row]),
+      ], [en ? 'en' : 'zh-CN', tick, false, audit, ...(phase ? [phase] : []), ...Object.values(readouts)]);
+    } finally {
+      await still.context().close();
+    }
+
+    await T.goto(BOOK, ID, '?lang=' + lang + '&preset=' + id);
+    equal(lang + ' full-screen link opens the paused telling frame for ' + id, await page.evaluate(() => {
+      const { preset, tick, playing } = window.__VIZ_API__.getState();
+      return [preset, tick, playing];
+    }), [id, frames[i].tick, false]);
+  }
+}
+
+async function controlChecks(lang) {
+  const en = lang === 'en';
+  await T.goto(BOOK, ID, '?lang=' + lang + (en ? '&theme=light' : ''));
+  equal(lang + ' opens with all five cards and the requested palette', [
+    await page.locator('html').getAttribute('lang'),
+    await page.locator('[data-preset]').evaluateAll(buttons => buttons.map(button => button.dataset.preset)),
+    await selectedPreset(), await page.locator('html').getAttribute('data-theme'),
+  ], [en ? 'en' : 'zh-CN', PRESETS, PRESETS[0], en ? 'light' : 'dark']);
+
+  const cubeHistograms = [];
+  for (const theme of [en ? 'light' : 'dark', en ? 'dark' : 'light']) {
+    const light = theme === 'light';
+    const tokens = light ? paper : screen;
+    equal(lang + ' applies ' + theme + ' styles and palette control', await page.evaluate(() => [
+      document.documentElement.dataset.theme, getComputedStyle(document.documentElement).colorScheme,
+      getComputedStyle(document.documentElement).getPropertyValue('--stage-bg').trim(),
+      getComputedStyle(document.documentElement).getPropertyValue('--cyan').trim(),
+      document.querySelector('#palette').getAttribute('aria-pressed'),
+    ]), [theme, theme, tokens.stage, tokens.cyan, String(light)]);
+    for (const [i, id] of PRESETS.entries()) {
+      await preset(i);
+      equal(lang + ' ' + theme + ' selects ' + id, await selectedPreset(), id);
+      await settle(page);
+      const pixels = await solidPixels(page);
+      check(lang + ' ' + theme + ' draws a shaded canvas for ' + id,
+        pixels && pixels.share > 0.01 && pixels.spread > 0.01, JSON.stringify(pixels));
+      if (i === 0) cubeHistograms.push(pixels?.hist);
+    }
+    await press('#palette');
+  }
+  check(lang + ' switches the WebGL truth cube palette with the page', !isDeepStrictEqual(...cubeHistograms));
+
+  await preset(0);
+  const title = en ? 'Six wires · 64-state truth cube' : '六线 · 64 态真值立方体';
+  equal(lang + ' localizes the stage and readout heading',
+    [await text('#stageTitle'), await page.locator('#readouts dt').first().textContent()],
+    [title, en ? 'Distinct columns' : '独立列']);
+  await press('[data-lang-set="' + (en ? 'zh' : 'en') + '"]');
+  equal(lang + ' switches in place and preserves the selected preset',
+    [await page.locator('html').getAttribute('lang'), await selectedPreset(), await text('#stageTitle')],
+    [en ? 'zh-CN' : 'en', PRESETS[0], en ? '六线 · 64 态真值立方体' : 'Six wires · 64-state truth cube']);
+  await press('[data-lang-set="' + lang + '"]');
+
+  check(lang + ' play advances the timeline', await playsAfter(page, () => press('#play')));
+  await press('#reset');
+  equal(lang + ' reset stops playback', [await text('#tick'), await page.locator('#play').getAttribute('aria-pressed')],
+    ['0 / 6', 'false']);
+  await press('#stageHandle');
+  equal(lang + ' expands the stage', await page.locator('#stageHandle').getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Escape');
+  equal(lang + ' collapses the stage with Escape', await page.locator('#stageHandle').getAttribute('aria-expanded'), 'false');
+
+  await press('#infoBtn');
+  const drawer = page.locator('#drawer');
+  const axiomScope = await drawer.locator('#axiomScope').innerText();
+  check(lang + ' attributes the eight axiom-free declarations to the pinned official measurement',
+    (en ? ['pinned by this edition’s lockfile', 'official Lean declaration axiom-measurement backend', 'eight declarations marked Axiom-free'] :
+      ['本版锁文件解析出的提交', 'Lean 官方声明公理测量后端', '标有「无公理」的八条声明'])
+      .every(phrase => axiomScope.includes(phrase)) && axiomScope.includes('declarations[].axioms'), axiomScope);
+  const chapter = readFileSync(new URL('../../' + lang + '/ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md', import.meta.url), 'utf8');
+  const expectedGroups = [...chapter.matchAll(/\blean="([^"]+)"/g)].map(match => match[1].split(','));
+  equal(lang + ' drawer shows the chapter’s 8 zero-axiom and 14 general GIDs in order', [
+    await drawer.isVisible(), await page.locator('#closeInfo').evaluate(button => document.activeElement === button),
+    await drawer.locator('.open .ok').textContent(),
+    ...await drawer.locator('#leanAnchors .lean').evaluateAll(boxes => [true, false].map(axiomFree =>
+      boxes.filter(box => box.hasAttribute('data-axiom-free') === axiomFree).map(box => box.querySelector('a').dataset.leanGid))),
+  ], [true, true, 'OPEN', ...expectedGroups]);
+  await page.keyboard.press('Shift+Tab');
+  equal(lang + ' keeps backward tab focus inside the drawer', await drawer.locator('a').last().evaluate(a => a === document.activeElement), true);
+  await page.keyboard.press('Escape');
+  equal(lang + ' closes the drawer and returns focus', [await drawer.isVisible(), await page.locator('#infoBtn').evaluate(b => b === document.activeElement)],
+    [false, true]);
+}
+
+try {
+  await exactChecks();
+  if (T.results.every(result => result.ok)) {
+    await stageFirstChecks(T, BOOK, ID, { solid: true });
+    for (const lang of ['zh', 'en']) {
+      await controlChecks(lang);
+      await stillChecks(lang);
+    }
+  }
+} catch (error) {
+  check('browser suite completes', false, error.stack || String(error));
+} finally {
+  equal('no browser console, page, request or HTTP errors', T.errors, []);
+  await T.finish();
+}

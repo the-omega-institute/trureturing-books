@@ -46,10 +46,18 @@ Standing on these zero-axiom anchors, we compare axiomatic proof checking, CNF r
    \operatorname{NAND}_{64}(a,\; b) \;:=\; \neg(a \mathbin{\&} b) \;=\; (a \mathbin{\&} b) \oplus \mathtt{0xFFFFFFFFFFFFFFFF}. \tag{38.46.2}
    $$
 
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="u64-six-basis-64state-truth-cube" height="500"}
+Tier-2 $\mathcal{B}_2 = (2 \times 2)^3$ `u64` six-wire 64-state parallel truth cube (`OMEGA//OQR-0` · `u64-six-basis-64state-truth-cube`): the six orthogonal basis bitboards $B_0\dots B_5$ enumerate all $2^6 = 64$ six-wire Boolean input assignments across one `u64`, evaluating each gate via one word-level `NAND_64` (`NUM` / `MODEL`).
+:::
+
 3. **Modus Ponens by two `NAND` evaluations per stage (`manual derivation` / `NUM`)**.
    Define $\neg w := \operatorname{NAND}(w,w)$ and $(u\to v):=\operatorname{NAND}(u,\operatorname{NAND}(v,v))$. For either wire $U=X$ or $U=Q$, use the cut $[U]$ and seed $\sigma[\operatorname{repr}(U)]=B_0$ if $\operatorname{repr}(U)$ differs from both constant representatives. If it is a constant representative, use the empty cut $[]$ and read its seeded constant value.
    - **Tautology $P$**. Set $P=\operatorname{NAND}(X,\operatorname{NAND}(X,X))$. For a nonconstant representative of $X$, the words for $X$ and $\neg X$ are $B_0=\mathtt{0xAAAAAAAAAAAAAAAA}$ and $\mathtt{0x5555555555555555}$. They are complementary in the constant cases as well. The second NAND thus gives the all-ones word, so merge $P$ into the $\mathsf{Const}_1$ class.
    - **From $P$ and $P\to Q$ to $Q$**. With $P$ in the $\mathsf{Const}_1$ class, $\operatorname{NAND}(P,\operatorname{NAND}(Q,Q))$ complements the word for $\neg Q$. It returns $B_0$ for a nonconstant $Q$ representative and the seeded constant word for a constant one. Merge $P\to Q$ into the class of $Q$.
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="pure-eval-modus-ponens-emergence" height="500"}
+Zero-axiom pure-evaluation Modus Ponens (`OMEGA//OQR-0` · `pure-eval-modus-ponens-emergence`): evaluates two `NAND` gates per stage over a one-wire nonconstant cut (or an empty constant cut), first merging tautology $P$ into $\mathsf{Const}_1$ and then merging $P \to Q$ into the equivalence class of $Q$ (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -84,6 +92,10 @@ Clause 1 verifies binary shift-subtract invariants, self-slot depth induction, a
    - **Bit-exact merge or $\operatorname{ctz}$ counterexample extraction**: For every $(u, v) \in \mathcal{P}$, computes residual $\Delta = \sigma[\operatorname{repr}(u)] \oplus \sigma[\operatorname{repr}(v)]$:
      * If $\Delta = \mathtt{0x0000000000000000}$ (`64/64` truth-table agreement), commits $\operatorname{union}(u, v)$ so downstream cuts treat $u$ and $v$ as **one shared wire**;
      * If $\Delta \neq \mathtt{0}$, rejects the merge and extracts $m^\star = \operatorname{ctz}(\Delta) \in \{0,\dots,63\}$, the zero-based index of the least significant set bit of $\Delta$. It returns the exact falsifying assignment $\bigl((m^\star \gg j)\mathbin{\&} 1\bigr)_{j=0}^{k-1}$! For instance, testing the false claim $\operatorname{OR}(c_0, c_1) \stackrel{?}{=} \operatorname{XOR}(c_0, c_1)$ on cut $[c_0, c_1]$ produces $\sigma[\operatorname{OR}] = \mathtt{0xEEEEEEEEEEEEEEEE}$ versus $\sigma[\operatorname{XOR}] = \mathtt{0x6666666666666666}$, whose XOR residual $\Delta = \mathtt{0x8888888888888888}$ has lowest set bit **$m^\star = \mathbf{3}$ (`0b11`)**, immediately pinpointing $(c_0, c_1) = (1, 1)$ ($1 \lor 1 = 1 \neq 0 = 1 \oplus 1$)! This assignment is a counterexample for the cut. It also refutes the full circuit equivalence if some primary input realizes it.
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="evalmerge6-ctz3-counterexample-hunter" height="500"}
+`EvalMerge6` six-wire capacity gate and $\operatorname{ctz}$ cutset counterexample extraction (`OMEGA//OQR-0` · `evalmerge6-ctz3-counterexample-hunter`): performs write-once evaluation over legal cuts of at most six distinct nonconstant canonical wire classes, and pinpoints cut counterexample $(c_0, c_1) = (1, 1)$ via $\operatorname{ctz}(\mathtt{0x8888888888888888}) = 3$ on $\operatorname{OR}(c_0, c_1) \stackrel{?}{=} \operatorname{XOR}(c_0, c_1)$ (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -122,6 +134,10 @@ How does a microkernel whose physical register evaluates at most `6` cut wires (
      * At bounded audit width **$W = 6$ bits** (`18` input wires, $2^{18} = \mathbf{262{,}144}$ states, `8` output bits), **$6 \times 60 = \mathbf{360}$ `NAND` gates** and **$6 \times 2 = \mathbf{12}$ `EvalMerge6` calls** complete the proof;
      * At full **$W = 64$ bits** (`192` input wires, **$2^{192} \approx 6.277 \times 10^{57}$ states**, all `64` sum bits plus `2` overflow carry bits = **`66` output wires**), **$64 \times 60 = \mathbf{3{,}840}$ `NAND` gates** (`4,034` total wire nodes) and **$64 \times 2 = \mathbf{128}$ `EvalMerge6` calls** establish $\operatorname{repr}(\mathrm{lhs\_out}_k) = \operatorname{repr}(\mathrm{rhs\_out}_k)$ across all `66 / 66` outputs with zero axioms. The resulting `66`-bit equality includes the top half-adder output from $q_{64}$ and $c_{3,64}$, and its low `64` bits give Eq. (38.44.2).
 
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="posit-x-64bit-carrysave-zipper-128evals" height="500"}
+The `Posit[X]` carry-sum zipper across $2^{192}$ states (`OMEGA//OQR-0` · `posit-x-64bit-carrysave-zipper-128evals`): zips $23 + 23 + 14 = 60$ `NAND` gates per slice (`14`-gate 2-bit carry-sum bridge `(sx_i, sa_i)`) across `3`-wire (`i = 0`) and `5`-wire (`i >= 1`) cuts, proving all `66 / 66` outputs of the widened integer identity $A + B + C = R + Q_{\mathrm{wide}}$ at $W = 64$ (`192` inputs, `3,840` gates, `128` `EvalMerge6` calls) (`NUM` / `MODEL`).
+:::
+
 4. **Three-Generation Verification Microkernel TCB Comparison (`literature results` + `MODEL`)**:
 
    | Verification Kernel Paradigm | Primitives & Postulated Axiom Layer | Deduction / Reduction Engine | Poisoning Surface & Counterexamples |
@@ -129,6 +145,10 @@ How does a microkernel whose physical register evaluates at most `6` cut wires (
    | **MM0 Theory Checking**<br>(`.mm0`/`.mmb`) | Supplied theory with `term` symbols, `def` definitions, axioms, and theorems | Checks definition unfolding and applications of declared axioms and available theorems | Soundness for the intended interpretation depends on the supplied theory. Proof checking itself does not search for concrete input counterexamples |
    | **Clause-Refutation Checker**<br>(`DRAT` or `LRAT`) | Supplied CNF and refutation certificate | Checks RUP/RAT additions and processes deletions | Establishes unsatisfiability of the supplied CNF. Applying that result to a circuit requires a correct encoding |
    | **Pure-Eval Zero-Axiom Kernel**<br>**`OQR-0`** (This Section) | **`0` supplied domain axioms** under the stated Boolean circuit semantics, with `u64` basis $B_0\dots B_5$ and `NAND`. No CNF encoding or resolution calculus | Acyclic `PositNand` defines bridge wires. `EvalMerge6` merges wires by direct truth-table equality on legal cuts of at most six nonconstant canonical wire classes and reuses established equivalence through shared representatives | **Trusts the circuit specification, input binding, and evaluator**. A mismatch identifies a failing cut assignment via $\operatorname{ctz}(v_u \oplus v_v)$ |
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="three-gen-tcb-mm0-drat-vs-oqr0" height="500"}
+Three-generation verification microkernel TCB comparison (`OMEGA//OQR-0` · `three-gen-tcb-mm0-drat-vs-oqr0`): contrasts MM0 proof checking against a supplied theory, CNF encoding plus `DRAT`/`LRAT` refutation checking, and `OQR-0` cutset truth-table evaluation with zero supplied domain axioms while trusting the circuit specification, input binding, and evaluator (`MODEL`).
+:::
 
 ---
 
@@ -184,3 +204,9 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 ---
 
 The `OQR-0` truth-table word from a legal six-wire cut also serves as the logical `INIT` word for a `6-LUT` when the evaluator and LUT use the same input pin order. Programming an FPGA requires placement, routing, and device-specific bitstream packing. [§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md) works through the exact `INIT` example and presents a proposed architecture with a `PC`-free `ChairTile64` mesh.
+
+<a id="oqr0-full-lab"></a>
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" height="620"}
+Full interactive laboratory (`OMEGA//OQR-0`): unites all five pure-evaluation zero-axiom microkernel experiments—`u64-six-basis-64state-truth-cube` ($B_0\dots B_5$ `64/64` six-wire truth cube), `pure-eval-modus-ponens-emergence` (two-`NAND`-per-stage Modus Ponens), `evalmerge6-ctz3-counterexample-hunter` (`<= 6`-wire cut gate and $\operatorname{ctz} = 3$ cut counterexample extraction), `posit-x-64bit-carrysave-zipper-128evals` ($W = 6 / 64$ widened identity $A + B + C = R + Q_{\mathrm{wide}}$ via the `14`-gate `Posit[X]` zipper, `3,840` gates, `128` `EvalMerge6` calls, `66/66` outputs merged), and `three-gen-tcb-mm0-drat-vs-oqr0` (three-generation verification trust boundaries)—with 3D orbit controls, fault injection, and the evidence drawer.
+:::
