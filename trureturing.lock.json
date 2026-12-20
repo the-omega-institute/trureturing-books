@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "988ae8e05cf9bc2862d75a68038e78b226809883",
-  "pinned_at": "2026-12-20T11:05:28Z",
+  "commit": "6cd5bd955099baf84a578b746afab951645a2901",
+  "pinned_at": "2026-12-20T11:43:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -27466,6 +27466,71 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.all_iterations_fixed": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
+      "name": "NestedKleinWord.all_iterations_fixed",
+      "kind": "theorem",
+      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
+      "line": 66,
+      "signature": "theorem all_iterations_fixed (count : Nat) (seed : BitVec 6) : zoom^[count] (alternating seed) = alternating seed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
+      "name": "NestedKleinWord.fixed_word_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
+      "line": 70,
+      "signature": "theorem fixed_word_iff (w : BitVec 64) : zoom w = w ↔ ∃ seed : BitVec 6, w = alternating seed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.rejoin_split": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
+      "name": "NestedKleinWord.rejoin_split",
+      "kind": "theorem",
+      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
+      "line": 32,
+      "signature": "theorem rejoin_split (w : BitVec 64) (n : Nat) (hn : n ≤ 10) : rejoin n (split w n) = w &&& mask60",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.split_injective_of_top_bit": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
+      "name": "NestedKleinWord.split_injective_of_top_bit",
+      "kind": "theorem",
+      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
+      "line": 126,
+      "signature": "theorem split_injective_of_top_bit (w : BitVec 64) (top : w.getLsbD 59 = true) : Function.Injective (fun n : {n : Nat // n ≤ 10} => split w n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.zoom_ten": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
+      "name": "NestedKleinWord.zoom_ten",
+      "kind": "theorem",
+      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
+      "line": 47,
+      "signature": "theorem zoom_ten (w : BitVec 64) : zoom^[10] w = w &&& mask60",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
       "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.fixed_cell_count",
@@ -53688,71 +53753,6 @@
       "statement_id": "sha256:d42c4a0a6d7c0e9779156a97b715482e15a2795cac7aabc19ec834f7af06ef2e",
       "line": 25,
       "signature": "theorem riemann_zeta_dirichlet_sum_eq_euler_product (s : ℂ) (hs : 1 < s.re) : (∑' n : ℕ, (n : ℂ) ^ (-s)) = ∏' p : Nat.Primes, (1 - (p : ℂ) ^ (-s))⁻¹"
-    },
-    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.all_iterations_fixed": {
-      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
-      "name": "NestedKleinWord.all_iterations_fixed",
-      "kind": "theorem",
-      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
-      "line": 66,
-      "signature": "theorem all_iterations_fixed (count : Nat) (seed : BitVec 6) : zoom^[count] (alternating seed) = alternating seed",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff": {
-      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
-      "name": "NestedKleinWord.fixed_word_iff",
-      "kind": "theorem",
-      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
-      "line": 70,
-      "signature": "theorem fixed_word_iff (w : BitVec 64) : zoom w = w ↔ ∃ seed : BitVec 6, w = alternating seed",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.rejoin_split": {
-      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
-      "name": "NestedKleinWord.rejoin_split",
-      "kind": "theorem",
-      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
-      "line": 32,
-      "signature": "theorem rejoin_split (w : BitVec 64) (n : Nat) (hn : n ≤ 10) : rejoin n (split w n) = w &&& mask60",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.split_injective_of_top_bit": {
-      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
-      "name": "NestedKleinWord.split_injective_of_top_bit",
-      "kind": "theorem",
-      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
-      "line": 126,
-      "signature": "theorem split_injective_of_top_bit (w : BitVec 64) (top : w.getLsbD 59 = true) : Function.Injective (fun n : {n : Nat // n ≤ 10} => split w n)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.zoom_ten": {
-      "module": "D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord",
-      "name": "NestedKleinWord.zoom_ten",
-      "kind": "theorem",
-      "statement_id": "sha256:97681b89e9c927851f1b295256dda939e1b68799a2b68bfb639ff4045d3ddcdd",
-      "line": 47,
-      "signature": "theorem zoom_ten (w : BitVec 64) : zoom^[10] w = w &&& mask60",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
     }
   }
 }
