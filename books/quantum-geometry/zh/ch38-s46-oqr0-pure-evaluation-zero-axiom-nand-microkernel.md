@@ -46,10 +46,18 @@
    \operatorname{NAND}_{64}(a,\; b) \;:=\; \neg(a \mathbin{\&} b) \;=\; (a \mathbin{\&} b) \oplus \mathtt{0xFFFFFFFFFFFFFFFF}. \tag{38.46.2}
    $$
 
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="u64-six-basis-64state-truth-cube" height="500"}
+二阶原砖 $\mathcal{B}_2 = (2 \times 2)^3$ 的 `u64` 六线 64 态并行真值立方体（`OMEGA//OQR-0` · `u64-six-basis-64state-truth-cube`）：六枚正交基位棋盘 $B_0\dots B_5$ 在单枚 `u64` 的 `64` 个比特位上遍历全部 $2^6 = 64$ 种六线布尔输入指派，每枚门仅执行一次整字 `NAND_64`（`NUM` / `MODEL`）。
+:::
+
 3. **每步用两枚 `NAND` 门求值的假言推理（`手工推导` / `NUM`）**。
    定义 $\neg w:=\operatorname{NAND}(w,w)$ 与 $(u\to v):=\operatorname{NAND}(u,\operatorname{NAND}(v,v))$。对导线 $U=X$ 或 $U=Q$，若 $\operatorname{repr}(U)$ 与两个常量代表元均不同，则用切口 $[U]$，赋 $\sigma[\operatorname{repr}(U)]=B_0$。若其代表元属于常量类，则用空切口 $[]$，直接读取预置的常量值。
    - **重言式 $P$**。令 $P=\operatorname{NAND}(X,\operatorname{NAND}(X,X))$。当 $X$ 的代表元非常量时，$X$ 和 $\neg X$ 的真值字分别为 $B_0=\mathtt{0xAAAAAAAAAAAAAAAA}$ 和 $\mathtt{0x5555555555555555}$。若 $X$ 属常量类，两字仍逐位互补。第二枚与非门因此给出全一字，将 $P$ 合并入 $\mathsf{Const}_1$ 类。
    - **由 $P$ 与 $P\to Q$ 得出 $Q$**。$P$ 已属 $\mathsf{Const}_1$ 类，因此 $\operatorname{NAND}(P,\operatorname{NAND}(Q,Q))$ 对 $\neg Q$ 的真值字再次取反。$Q$ 的代表元非常量时得到 $B_0$，属于常量类时得到预置的常量字。将 $P\to Q$ 合并入 $Q$ 所属的类。
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="pure-eval-modus-ponens-emergence" height="500"}
+零外加公理的纯求值假言推理涌现（`OMEGA//OQR-0` · `pure-eval-modus-ponens-emergence`）：每阶段以两枚 `NAND` 门在单线非常量切口（或空常量切口）上直接求值，先将重言式 $P$ 并入 $\mathsf{Const}_1$ 类，再将 $P \to Q$ 并入 $Q$ 所属等价类（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -84,6 +92,10 @@
    - **位级全等裁决与 $\operatorname{ctz}$ 精确反例吐出**：对每对 $(u, v) \in \mathcal{P}$ 读取 $v_u = \sigma[\operatorname{repr}(u)]$ 与 $v_v = \sigma[\operatorname{repr}(v)]$，计算异或残差 $\Delta = v_u \oplus v_v$：
      * 若 $\Delta = \mathtt{0x0000000000000000}$（`64/64` 个真值表槽位逐比特全等），内核正式执行 $\operatorname{union}(u, v)$ 将二者焊入同一代表元——**由布尔函数复合的单值替换性，此前已合并的等价导线在后续切口中可直接作为单一共享切口线使用！**
      * 若 $\Delta \neq \mathtt{0}$，内核立即拒绝合并，并取 $m^\star = \operatorname{ctz}(\Delta) \in \{0,\dots,63\}$，其中 $\operatorname{ctz}(\Delta)$ 为非零残差 $\Delta$ 的最低置位从 $0$ 起算的位编号。由此**取得编号最小的切口反例指派** $\bigl((m^\star \gg j)\mathbin{\&} 1\bigr)_{j=0}^{k-1}$！例如在 2 线切口 $[c_0, c_1]$ 上误判 $\operatorname{OR}(c_0, c_1) \stackrel{?}{=} \operatorname{XOR}(c_0, c_1)$ 时，$\sigma[\operatorname{OR}] = \mathtt{0xEEEEEEEEEEEEEEEE}$ 而 $\sigma[\operatorname{XOR}] = \mathtt{0x6666666666666666}$，残差 $\Delta = \mathtt{0x8888888888888888}$ 的最低置位恰为 **第 $m^\star = \mathbf{3}$ 位（二进制 `0b11`）**，当场指认反例 $(c_0, c_1) = (1, 1)$（$1 \lor 1 = 1 \neq 0 = 1 \oplus 1$）！ 只有原始输入能够诱导该切口指派时，它才是整个电路的反例。
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="evalmerge6-ctz3-counterexample-hunter" height="500"}
+`EvalMerge6` 六线切口门禁与 $\operatorname{ctz}$ 反例定位（`OMEGA//OQR-0` · `evalmerge6-ctz3-counterexample-hunter`）：在至多含六个互异非常量规范导线类的合法切口上执行单次写入求值；误判 $\operatorname{OR}(c_0, c_1) \stackrel{?}{=} \operatorname{XOR}(c_0, c_1)$ 时由 $\operatorname{ctz}(\mathtt{0x8888888888888888}) = 3$ 定位切口反例 $(c_0, c_1) = (1, 1)$（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -122,6 +134,10 @@
      * 在教学有界核 **$W = 6$ 位**（`18` 根输入线，$2^{18} = \mathbf{262{,}144}$ 态，`8` 根输出线）上，仅用 **$6 \times 60 = \mathbf{360}$ 枚 `NAND` 门**与 **$6 \times 2 = \mathbf{12}$ 次 `EvalMerge6`** 即完成全证；
      * 在工业全位宽 **$W = 64$ 位**（`192` 根输入线，**$2^{192} \approx 6.277 \times 10^{57}$ 态**，全部 `64` 位和加 `2` 位顶层溢出进位共 **`66` 根输出线**）上，仅用 **$64 \times 60 = \mathbf{3{,}840}$ 枚 `NAND` 门**（总导线节点 $2 + 192 + 3{,}840 = \mathbf{4{,}034}$）与 **$64 \times 2 = \mathbf{128}$ 次 `EvalMerge6` 调用**，零公理核验全部 `66 / 66` 个输出端 $\operatorname{repr}(\mathrm{lhs\_out}_k) = \operatorname{repr}(\mathrm{rhs\_out}_k)$！所得 66 位等式包括 $q_{64}$ 与 $c_{3,64}$ 的顶层半加器输出，投影至低 64 位即为式（38.44.2）。
 
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="posit-x-64bit-carrysave-zipper-128evals" height="500"}
+`Posit[X]` 进位和拉链跨越 $2^{192}$ 状态深渊（`OMEGA//OQR-0` · `posit-x-64bit-carrysave-zipper-128evals`）：每切片以 $23 + 23 + 14 = 60$ 枚 `NAND` 门（含 `14` 门二比特进位和桥 `(sx_i, sa_i)`）沿首片 `3` 线、余片 `5` 线切口逐层推进，在 $W = 64$（`192` 线、`3,840` 门、`128` 次 `EvalMerge6`）上核验精确整数恒等式 $A + B + C = R + Q_{\mathrm{wide}}$ 的全部 `66 / 66` 个输出位（`NUM` / `MODEL`）。
+:::
+
 4. **三代形式化验证微内核受信任计算基（TCB）对照总表（`文献结果` + `MODEL`）**：
 
    | 验证微内核范式 | 底层原语与预设公理层 | 推理／归约机制 | 规范投毒风险与反例能力 |
@@ -129,6 +145,10 @@
    | **MM0 理论的证明检查**<br>（`.mm0`／`.mmb`） | 所给理论的 `term`、`def`、公理与定理 | 检查定义展开与对已声明公理、已获准使用的定理的应用 | 结论的预期语义取决于所给理论。证明检查本身不搜索具体输入反例 |
    | **子句反驳检查器**<br>（`DRAT`／`LRAT`） | 输入为 CNF 与反驳证书 | 核验 RUP／RAT 子句添加，处理证书中的删除 | 验证输入 CNF 的不可满足性。从电路得出该结论还需验证编码的正确性 |
    | **纯求值零公理微内核**<br>**`OQR-0`**（本节） | **`0` 条外加领域公理**，采用所述布尔电路语义、`u64` 六基棋盘 $B_0\dots B_5$ 与 `NAND`。无需 CNF 编码或归结演算 | 无环 `PositNand` 定义桥接导线。`EvalMerge6` 在至多含六个非常量规范导线类的合法切口上直接比较真值表，相等即合并，并按共同代表元复用已证等价 | **信任电路规格、输入绑定与求值实现**。切口不等价时由 $\operatorname{ctz}(v_u \oplus v_v)$ 定位该切口上 k 根导线（k ≤ 6）的反例指派 |
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" preset="three-gen-tcb-mm0-drat-vs-oqr0" height="500"}
+三代验证微内核受信任计算基（TCB）对照（`OMEGA//OQR-0` · `three-gen-tcb-mm0-drat-vs-oqr0`）：对照所给理论上的 MM0 证明检查、编码器生成 CNF 后的 `DRAT`／`LRAT` 反驳证书检查，以及在信任电路规格、输入绑定与求值实现前提下零外加领域公理的 `OQR-0` 切口真值求值（`MODEL`）。
+:::
 
 ---
 
@@ -184,3 +204,9 @@ $$
 ---
 
 当求值器与 `6-LUT` 采用相同的输入引脚顺序时，`OQR-0` 在合法六线切口上求得的真值字可直接用作该 LUT 的逻辑初始化字 `INIT`。实际写入 FPGA 仍需布局、布线与器件专用位流封装。[§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md) 给出精确的 `INIT` 实例，并以无 `PC` 的 `ChairTile64` 网格提出一种架构模型。
+
+<a id="oqr0-full-lab"></a>
+
+::: {.viz src="oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox" height="620"}
+完整实验室（`OMEGA//OQR-0`）：串联五大纯求值零公理微内核实验卡——`u64-six-basis-64state-truth-cube`（$B_0\dots B_5$ 六基 `64/64` 正交真值立方体）、`pure-eval-modus-ponens-emergence`（两枚 `NAND` 门每步的纯求值假言推理）、`evalmerge6-ctz3-counterexample-hunter`（$\le 6$ 线切口门禁与 $\operatorname{ctz} = 3$ 切口反例定位）、`posit-x-64bit-carrysave-zipper-128evals`（$W = 6 / 64$ 扩宽恒等式 $A + B + C = R + Q_{\mathrm{wide}}$ 的 `14` 门 `Posit[X]` 滑窗拉链，`3,840` 门、`128` 次 `EvalMerge6`、`66/66` 输出合并）及 `three-gen-tcb-mm0-drat-vs-oqr0`（三代验证微内核信任面比较）；支持三维旋转、故障注入与依据抽屉核查。
+:::

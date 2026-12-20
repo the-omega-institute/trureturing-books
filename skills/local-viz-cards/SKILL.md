@@ -1484,6 +1484,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.42.3 第 1 条末（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 四壳剥离与 `8` 枚三重穿喉逃逸码段之后、第 2 条之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `telescoping-4096-peeler-73chairs-plus-8` |
 | 第三十八章 | §38.42.3 末（计算纸带与寻址体系结构三维对照总表之后、§38.42.4 之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `f16-boolean-idempotent-8-core-vs-turing` |
 | 第三十八章 | §38.42 末（转入第三十九章过渡收束段之后） | `chair44-stereoscopic-tape-u64-addressing-sandbox` 完整实验室 |
+| 第三十八章 | §38.46.1 第 2 条末（式 (38.46.2) `NAND_64` 与六基棋盘 $B_0\dots B_5$ 段之后、第 3 条之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `u64-six-basis-64state-truth-cube` |
+| 第三十八章 | §38.46.1 末（第 3 条每步两枚 `NAND` 门的纯求值假言推理段之后、§38.46.2 之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `pure-eval-modus-ponens-emergence` |
+| 第三十八章 | §38.46.2 末（`EvalMerge6` 六线门禁与 $\operatorname{ctz} = 3$ 切口反例定位段之后、§38.46.3 之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `evalmerge6-ctz3-counterexample-hunter` |
+| 第三十八章 | §38.46.3 第 3 条末（`3,840` 枚 `NAND` 门与 `128` 次 `EvalMerge6` 核验 `66` 输出位段之后、第 4 条之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `posit-x-64bit-carrysave-zipper-128evals` |
+| 第三十八章 | §38.46.3 末（三代形式化验证微内核 TCB 对照总表之后、§38.46.4 之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `three-gen-tcb-mm0-drat-vs-oqr0` |
+| 第三十八章 | §38.46 末（转入 §38.47 过渡段之后） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
