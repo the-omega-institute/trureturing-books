@@ -125,7 +125,7 @@
    - `0x008000E000E000EE` 的三个子树均为 `ENV_X`。根 `LET_POSIT` 保留 `X` 的四位值，依次绑定 `X = 8`、`Y = 8` 并返回 `8`。把第一棵子树的算子改为 `0xF`，即 `0x008000E000E000FE`，求值在第一次绑定前报错。
 
 5. **经典超两层深树的无指针扩展与两代同像语言五维架构对照表（`手工推导` / `NUM` + `MODEL`）**：
-   当真实工程中的 S-表达式深度超过单字两层（`13` 节点）时，`OrthoLisp-64` 仍绝不退回双指针 `ConsCell` 堆：在空间侧，多枚 `u64` 作为“13 节点两层小波宏砖”连续排布在 **`ChairTile64`／`ChairAddr64` 立体无指针数组**中（每跨一字推进 `2` 层树高，免除 `16B` 双指针开销与碎片化 GC）；在纯代数侧，任意深度的嵌套三元树可按 **`PrimeZeck64`** 递归编码为自定界素数幂 $2^{\ulcorner X \urcorner} \cdot 3^{\ulcorner Y \urcorner} \cdot 5^{\ulcorner Z \urcorner}$（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）。
+   当真实工程中的 S-表达式深度超过单字两层（`13` 节点）时，`OrthoLisp-64` 仍绝不退回双指针 `ConsCell` 堆：在空间侧，多枚 `u64` 作为“13 节点两层小波宏砖”连续排布在 **`ChairTile64`／`ChairAddr64` 立体无指针数组**中（每跨一字推进 `2` 层树高，免除 `16B` 双指针开销与碎片化 GC）。素数幂乘积 $2^{\ulcorner X \urcorner} \cdot 3^{\ulcorner Y \urcorner} \cdot 5^{\ulcorner Z \urcorner}$ 用三个素数的指数编码有序子节点 $(X,Y,Z)$，其指数向量可按 **`PrimeZeck64`** 打包（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）。完整的代数 AST 编码仍是开放问题，尚需节点类型标签、算子标签、解码器，以及超出式（38.39.5）中 $L \le 64$ 位宽限制时的多字处理方案。
 
    | 语言与硬件架构维度 | 经典堆指针 LISP（McCarthy 1960 `cons` Heap） | `OrthoLisp-64`（`OQR-64` 无指针三维正交同像语言） |
    | :--- | :--- | :--- |
@@ -154,7 +154,7 @@ $$
 2. **驻留字无指针子树投影 $(\operatorname{projX}_{16}, \operatorname{projY}_{16}, \operatorname{projZ}_{16})$**：以式（38.45.3）的固定移位与掩码进行子树提取，无需堆内存 `car`/`cdr` 指针解引用。
 3. **克莱因 `bit 3` 同像对偶 $(\operatorname{quote}_{\&\mathtt{7}}, \operatorname{unquote}_{|\mathtt{8}})$**：在 `4-bit` 槽内以 `bit 3 = 0`（`0..7` 静态 $\mathcal{B}_1$ 数据原子）与 `bit 3 = 1`（`8..15` 活跃原语算子／环境槽引用）编码代码与数据的转换。求值还取决于槽位与操作数规则。
 4. **词法架桥与元循环唤醒原语 $(\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}})$**：分别在顶部 `12-bit` 帧内实现有界窗口免 GC 的 `Posit[X, Y]` 顺序绑定消隐，以及将 `subY` 算出的 `0`、`1`、`2`、`3`、`5` 提升为值算子。`META_EVAL` 仅在根处执行，拒绝其余完整四位值。被求值的子树算子 `0xF` 也报错。
-5. **跨字无指针扩展层 $\mathcal{A}_{\mathrm{Chair}/\mathrm{PZ}}$**：将超两层深树映射为 `ChairTile64`／`ChairAddr64` 连续宏砖数组或 `PrimeZeck64` 素数幂编码。
+5. **跨字无指针扩展层 $\mathcal{A}_{\mathrm{Chair}/\mathrm{PZ}}$**：将超两层深树映射为 `ChairTile64`／`ChairAddr64` 连续宏砖数组。`PrimeZeck64` 素数幂形式提供有序子节点编码，完整的代数 AST 编码仍是开放问题。
 :::
 
 ::: {.example #ex-ch38-ortholisp64-vs-cons-heap-audit title="52+12=64 位锁合、256B 与 8B 的表示开销对比、META_EVAL 单比特动态造算子、F_2^3 非结合左右手性及 let* 架桥的零浮点精确账本（手工推导 / NUM）"}
