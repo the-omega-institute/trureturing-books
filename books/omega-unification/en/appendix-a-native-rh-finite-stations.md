@@ -433,3 +433,39 @@ $$
 {\sqrt{\mathcal T^2-L_{2d}^{\,2}}+\sqrt{\mathcal T^2-L_{\max}^{\,2}}}
 $$
 and $L_{\max},L_{2d}\sim 2\mu\alpha$ give the asserted additional delay. In a fixed signed gate orbit where the retained-station classification applies, its two admissible one-join waypoints therefore have the shortcut cost and the strictly larger odd radius.
+
+### Exact raw-panel radius and its length cost {#ou-rh-waist-one-join-raw-price}
+
+In the thin middle-axis mount use the same fixed endpoints, height axis, direct clock and common roll. Include both raw traces at each selected zero address. Write $K=-\log c\sim\alpha^2$, $\epsilon=\beta/\alpha\asymp K$, and $\delta=1/2-\tau_{\rm angular}/K$. The full paired panel still has least radius $2d$. The longest one-join route that attains it has
+$$
+\delta_{\rm raw}=(1/4+o(1))K,\qquad
+L_{\max}-L_{\rm raw}=(\mu/16+o(1))\alpha^5.
+$$
+For the prefix through zero $142$, the corresponding split is $(1/8+o(1))K$ and the cost is $(\mu/64+o(1))\alpha^5$. This prefix price holds through zero $445$. Zero $446$ is the first prefix to attain the full leading price. At constant body speed with a common fixed ultrastatic arrival $\mathcal T$, the extra least proper-time difference for the full paired panel is $(\mu^2/(8\mathcal T)+o(1))\alpha^6$.
+
+For $\delta=O(K)$ the transverse gap at the matching waypoint sign satisfies $g/d=1-2\delta+o(K)$. Indeed the signed rational $q$ formula gives slope $-2+o(1)$ in its normalized discrepancy on this scale. The $m$ discrepancy is $O(K(\epsilon^2+\delta^2))$, so its square contributes $O(K^2)$ after division by $d^2$, using $d\asymp K\epsilon$. At the retained-station split $\delta_* = O(\epsilon^2)$ the ratio is $1+O(\epsilon^2)$. The opposite waypoint sign gives a transverse discrepancy of order $K$ and is excluded by the doubled transverse rows.
+
+For a gate with unit factors $a=(a_0,\mathbf a)$ and $b=(b_0,\mathbf b)$, the paired half-gap is
+$$
+|b_j\cdot\Delta U|+
+\left|2\big(\mathbf a^{\mathsf T}M\mathbf b-a_0b_0\operatorname{tr}M\big)\right|,
+\qquad
+M=\mathbf v_{\rm double}\mathbf v_{\rm double}^{\mathsf T}
+ -\mathbf v_{\rm single}\mathbf v_{\rm single}^{\mathsf T}.
+$$
+Here $b_j=-2(a_0\mathbf b+b_0\mathbf a)$ and $\Delta U$ is the weighted Spin difference. Write its rotated coordinates as $(X,Y,d)$ with positive axial sign. Since the four odd corners are present by zero $19$, a roll achieving radius $2d$ must have $|X|+|Y|\le d$. With $g/d=1+O(K)$ it follows that the smaller transverse coordinate is $O(Kd)$ and the larger has magnitude $g+O(K^2d)$. Suppose the larger coordinate is the first. The leading common Spin vector is $\pm r e_2$, where $r=(1/4+o(1))K$. Its direction follows from the $m$ component in the fixed height frame and $\Delta U_{\perp}$ being within $O(K)$ of the perpendicular $u$ axis. The same argument applies with the two transverse axes exchanged. Since the lift is near identity, replacing imaginary differences by weighted differences changes the leading covariance by $o(Kd)$. Thus the leading entries of $M$ are the mixed entries between the second direction and the two active coordinates, with magnitudes $rd$ and $\operatorname{tr}M=o(Kd)$.
+
+Among the rows whose odd half-gap approaches $2d$, the doubled coordinates are purely odd. A real factor paired with a half-unit gives a corner with even half-gap $o(Kd)$. Two half-units with the same signed normalized imaginary direction $\mathbf a/a_0=\mathbf b/b_0$ give a corner. If its signs agree on the two active coordinates up to an overall sign, its even half-gap is $(1/2+o(1))Kd$. Indeed its even term is, up to sign, $\tfrac12(\mathbf s^{\mathsf T}M\mathbf s-\operatorname{tr}M)$ with three signs in $\mathbf s$. The two mixed entries then add. Two half-units that agree on the two active signs and disagree on the other give a two-coordinate row and their mixed contributions cancel. These cases exhaust the active rows. The two-beat factor family has only real units, pure coordinate units and half-units. A pure coordinate unit paired with a half-unit has just a single odd coefficient of absolute value one. The remaining inactive rows have a leading gap below $2d$ and even terms $O(Kd)$.
+
+The actual corner witnesses with both factors half-units occur first, modulo an overall corner sign, at
+$$
+(1,1,1)\!:\!48,\quad (1,-1,-1)\!:\!82,\quad
+(1,1,-1)\!:\!88,\quad (1,-1,1)\!:\!446 .
+$$
+The four real-factor corners already occur at $5,12,18,19$. The address $142$ is the purely odd doubled axial coordinate. The replay verifies all phase signs through $446$ with interval arithmetic and checks the active even coefficients over the full finite two-beat family.
+
+For the full panel, whichever axis and sign the larger transverse coordinate has, both signs on the smaller coordinate occur among the active half-unit corners. Choose the sign adding its magnitude to the odd half-gap. The resulting lower bound is $d+g+(1/2+o(1))Kd$. Conversely, align the transverse difference with one coordinate. The same bound, to $o(Kd)$, is then an upper bound on the active corner half-gaps. The doubled axes are bounded by $2d$ whenever $g\le d$. It follows that $\delta\ge (1/4+o(1))K$ is necessary on this scale, and $\delta=(1/4+\eta)K$ achieves the exact radius $2d$ for every fixed $\eta>0$ and all sufficiently short spans. The exact axial row gives equality.
+
+For every prefix from $142$ through $445$, exactly one of the four half-unit corner classes is absent. Set $Y$ to be the smaller transverse coordinate. The real-factor corners give the lower bound $d+g+|Y|+o(Kd)$, and at least one active half-unit corner gives $d+g-|Y|+(1/2+o(1))Kd$. Their maximum is at least $d+g+(1/4+o(1))Kd$. For the upper bound choose the axis and its sign to make the missing corner active. Roll toward its sign on the smaller coordinate with $|Y|=(1/4+o(1))Kd$. The surviving half-unit corner loses $|Y|$ and the real-factor corner gains it. The two-coordinate rows have no leading even term. This gives the same upper bound to $o(Kd)$ and the threshold $(1/8+o(1))K$. All phase addresses beyond $446$ obey the full-family upper bound, so the full price already holds at that prefix.
+
+In either angular order the length expansion near balance gives loss $(\mu+o(1))\alpha(\delta-\delta_{\max})^2$ with $\delta_{\max}=O(\epsilon^2)=o(K)$. The explicit feasible splits give loss $O(\alpha K^2)$, so any longer competitor must have $\delta=O(K)$ by strict concavity and the unique leading length maximum. The necessary thresholds and the witnesses with arbitrarily small positive slack give the two sharp prices. Taking the longer of the two orders preserves their leading coefficients. Earlier prefixes have at most the $142$-prefix price because removing observations enlarges the feasible class at radius $2d$. Finally the rationalized proper-time difference multiplies the length price by $(2\mu/\mathcal T+o(1))\alpha$.
