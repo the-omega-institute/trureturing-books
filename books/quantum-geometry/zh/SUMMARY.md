@@ -289,6 +289,8 @@
   - [38.47 迈向非冯·诺依曼空间代数计算机体系结构：五项架构对照、`OQR-0` 真值字与逻辑 `6-LUT` `INIT`（`0x82D7D7D77D282828`）及拟议的无 `PC` `ChairTile64` 网格](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
   - [38.48 分形即同构多速率计算层级：消除“层间翻译税”的尺度无关算子、bit 42 无指针跨层升降梯、1 : 2 时空重整化交换律与四层 4096 空间按需聚焦](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
   - [38.49 超越经典元胞自动机：分形同像原胞自动机与六格闭合环 Rule 110 单拍后继表求值及相空间解析](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
+  - [38.50 单孔虫洞极限 64 = 3 × 21 + 1（42）与穿孔射影极坐标对偶（MODEL）：九座 Chair7 锁孔、PG(2, 𝔽₄) 二十一光纤、十层虫洞脊 0x0AAAAAAAAAAAAAAA 与 2³ + 1 = 3² 奇因子桥](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
+  - [38.51 纯 (2, ·³) 四项余积展开式 42 = 2³ × 2 + 2^(2²) + 2³ + 2（MODEL）：消去外来素数 5、d = 3 代码—物质容量锁合与 ChairTile64 直抵 bit 42 的前置阶梯](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -305,6 +307,9 @@
   - [39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率互补圆与量子引力模型](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
   - [39.14 因陀罗—太极克莱因 64 折叠弧元单子（$\mathfrak{I}_{64}$）：全书全概念四层—七剖统一几何图景与零公理同体合龙](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
   - [39.15 正交克莱因自相似时空几何（OKSG）：无球无时裸 `(𝔹, 𝒯₃)` 第一性公理、核—壳—喉三阶拓扑闭环、三阶降秩质量—暗海生成与计算—几何对偶总合龙](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)
+  - [39.16 单层有限离散与跨层无限嵌套的原胞宇宙（MODEL）：引力、量子相干与自指观察者的多尺度时空几何类比综合](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)
+  - [39.17 离散无限嵌套时空几何的候选可检验签名与条件证伪边界（MODEL）：对比标准模型连续场论与单层平铺晶格的自洽校核及区分窗口](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)
+  - [39.18 静止枢纽 42、六拍牛角环面外翻流与时间流动、黑洞蒸发及亚稳态衰变射线的统一穿喉动力学类比（MODEL）](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)
 
 # 终章与附录
 
