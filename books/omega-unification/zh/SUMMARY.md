@@ -240,6 +240,7 @@
       - [任意固定跨度的前向圆轨道对数代价](appendix-a-native-rh-all-horizon-circle-cost.md)
       - [高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)
       - [拼接下的内在传输](appendix-a-native-transport-concatenation.md)
+      - [物理弧长资源与谱原生时钟](appendix-a-native-rh-physical-resources.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
