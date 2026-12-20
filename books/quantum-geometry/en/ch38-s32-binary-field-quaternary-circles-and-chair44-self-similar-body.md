@@ -172,6 +172,40 @@ For a parent cell in the central box $[s,3s)^3$, subtract $s$ in each coordinate
 **Interactive Card 38.32d · Scale $L = 2$ Split $1$ (Binary Visible Corner) $+ 7$ ($56$-Cell Superchair Disjoint $1 \times 7 + 7 \times 7$ Partition) $= 8$ Fields (`LEAN ✓` / `NUM` / `ARGUED` / `MODEL`).** Slide corner lift-out and subdivision explode controls to raise the upper-right-front $\frac{1}{8}$ binary corner $\{2,3\}^3$ ($8$ cells, `MODEL` visible GR sector) out of $[0,4)^3$ and dissect the remaining $56$-cell unmarked superchair $\mathcal{C}^{(2)}$ without overlap or gap into $1$ central $7$-cell chair $\mathcal{C}_{\mathrm{center}}$ plus $7$ outer octant $7$-cell chairs (demarcating unmarked $C_3$ from relief-decorated `Chair44` / `Superchair44`).
 :::
 
+**Turning cell 42 into cell 21.** In [§38.27.1](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md#sec-ch38-27-1), the Morton digit is $2g_k+p_k$. The diagonal set $\{0,3\}^3$ shares just one cell with the removed corner $\{2,3\}^3$. To align the two partitions, form the three-bit difference $s=G\oplus P$ and flip the high bit of each recoded digit (hand derivation).
+
+$$
+x_k=2(1-s_k)+p_k,\qquad p_k=x_k\bmod 2,\qquad
+g_k=p_k\oplus(1-\lfloor x_k/2\rfloor).
+$$
+
+The diagonal $s=0$ fills the removed corner. Each remaining $s$ occupies an eight-cell block. Its only cell in the central box $\{1,2\}^3$ has $P=s$, hence $G=0$. Write $E_{GP}=|G\rangle\langle P|$. The central chair takes all seven $E_{0s}$. Each outer chair retains the seven $E_{G,G\oplus s}$ with $G\ne0$. For example, $E_{70}$ at Morton address $42$ lands at $(0,0,0)$. Its adjoint $E_{07}$ at address $21$ lands at $(1,1,1)$. This relabelling need not preserve nearest neighbours.
+
+::: {.theorem #thm-ch38-chair-coherence title="Adjoint criterion for a repeated local matrix" lean="D5/S3/Quantum/AURICOmega/Klein64/ChairCoherence.adjoint_iff_scalar"}
+Let $n$ be a natural number, $f$ a map on a set $S$ fixing $z$, and $B$ an $S$-valued table indexed by pairs of natural numbers. For a slot $x=(g,p)$ with $0\le g,p\le n$ and $g\ne p$, write $x^*=(p,g)$. Its block and local labels $(b(x),l(x))$ are $(0,p)$ if $g=0$ and $(g\oplus p,g)$ otherwise. Put $K(x,y)=B_{l(x),l(y)}$ for slots in the same block and $K(x,y)=z$ otherwise. Then $K(x,y)=f(K(x^*,y^*))$ for all slot pairs if and only if there exists $c$ with $f(c)=c$ such that on indices $1$ through $n$ the diagonal of $B$ is $c$ and all other entries are $z$.
+:::
+
+**What if each chair applies the same rule?** Take $n=7$, $S=\mathbb C$, $z=0$ and complex conjugation for $f$. Assume a complex-linear evolution fixes the eight diagonal matrix units, acts separately on each chair by the same seven-by-seven matrix $B$, and preserves Hermiticity (model assumptions). Index the central chair by $s$ and each outer chair by $G$. Taking the adjoint of a central cell $E_{0s}$ before evolving gives an output supported on outer chair $s$ alone. If evolving first mixed in another central cell, taking the adjoint would send that component to a different outer chair. The two orders agree, so $B$ is diagonal. Each central cell and its adjoint share the local index $s$, forcing a real coefficient. For distinct nonzero $a,b$, the units $E_{ab}$ and $E_{ba}$ lie in the same outer chair $a\oplus b$, so their coefficients agree. Thus $B=cI_7$ (hand derivation). This gives the uniform scaling of [§38.19.1](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-19-1).
+
+$$
+\Phi_c(\rho)=c\rho+(1-c)\operatorname{diag}(\rho).
+$$
+
+On the uniform superposition $J_8/8$, the output eigenvalues are $(1+7c)/8$ and $(1-c)/8$ (multiplicity seven). A quantum channel therefore requires $-1/7\le c\le1$. Conversely, use the first eigenvalue as the probability of the identity and the second as the probability of each phase gate $|G\rangle\mapsto(-1)^{t\cdot G}|G\rangle$ for nonzero three-bit masks $t$. Every nonzero difference gives three plus signs and four minus signs among the seven masks, yielding the average $c$. Nonnegative retention gives the convention $c=1-\eta$, $0\le\eta\le1$. The geometry supplies the pairings. The rule and its strength require further input.
+
+**What connects all 56 cells?** Two relabellings suffice for an independent test (hand derivation). Suppose a quantum channel fixes all computational basis projections. Each Kraus operator sends every basis vector into its own span, since the positive terms in the output sum to a matrix supported on that line. The channel therefore acts entrywise. Require that relabelling commute with evolution. The first relabelling $T$ flips bit 0. The second cycles the axes and then applies CNOT from bit 0 to bit 1. With the low bit first this gives
+
+$$
+L(x_0,x_1,x_2)=(x_2,x_0\oplus x_2,x_1),\qquad
+1\to2\to4\to3\to6\to7\to5\to1.
+$$
+
+Since $L^jTL^{-j}$ translates by $L^j(1)$, all eight XOR translations are available. Exactly one map $x\mapsto G\oplus L^j x$ with $0\le j<7$ sends $(0,1)$ to a given ordered pair of distinct endpoints $(G,P)$. Take $L^j(1)=G\oplus P$. The $8\times7$ maps thus correspond bijectively to the $56$ cells, and covariance forces all their coefficients to agree.
+
+One permutation cannot suffice. If it has several orbits, pinching into one orbit and its complement commutes with it. For a single eight-cycle, choose uniformly between the two alternating pairings of neighbours and pinch by the chosen pairs. The average channel commutes with the cycle while retaining half the adjacent coherences and erasing all others.
+
+**Why three axes?** The relabelling works for any $d\ge1$ bits, with $4^d-2^d$ off-diagonal cells. The extra condition in [§32.9.1](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md#sec-ch32-09-1) requires a linear isomorphism between the entire bivector space and the vector space. Then $\binom d2=d$ selects $d=3$ and $4^3=64$. We now keep three axes and vary the block scale.
+
 ::: {.theorem #thm-ch38-bare-chair-quotient title="Block quotient, fibers, and total cell count for the bare chair" lean="D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_mem,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_fiber_card,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_recovery"}
 Let $h$ be a positive integer. Use the lattice chair $C(h)$ of [@thm-ch38-bare-chair-subdivision] and put $C_3=C(1)$. Define the block quotient by coordinatewise division, $\pi_h(x,y,z)=(\lfloor x/h\rfloor,\lfloor y/h\rfloor,\lfloor z/h\rfloor)$.
 

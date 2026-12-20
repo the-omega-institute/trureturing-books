@@ -269,3 +269,55 @@ The fourth plane has $k_2=D_2=0$, exactly the condition that both interior heigh
 For the fourth plane on the thin branch use the Schur complement over the two zero interior heights. Reversal diagonalizes it on the symmetric and antisymmetric endpoint directions. With spectral outer, crossed, and middle overlaps $p=K(a)/M$, $q=K(a+b)/M$, $w=K(b)/M$ and direct overlap $c=1-e$, the two eigenvalues are $\sigma_\pm=1\pm c-(p\pm q)^2/(1\pm w)$. The product repair, with outer overlap $u$, middle $v$, crossed $uv$ and $c=u^2v$, has both eigenvalues equal to $1-u^2$.
 
 The symmetric difference is $\sigma_+-(1-u^2)=2(u^2-p^2)+O(e^3)>0$, since $u-p\sim(\log2)e/(2\ell)$. The antisymmetric difference is exactly $u^2(1-v)-(p-q)^2/(1-w)$. The thin cusp has $1-w\sim1-v\sim e^3/16$ and $(p-q)/(1-w)\to1/3$, so this difference is asymptotic to $8(1-v)/9$. For a unit mounted axis the spectral height deficit is the weighted average of the two deficits $(\sigma_\pm-(1-u^2))/\sigma_\pm$. The symmetric deficit has order $1/\ell$, while the antisymmetric one is asymptotic to $e^2/18$. The latter is attained by $h_0=-h_3=\sqrt{(1-u^2)/2}$ and $h_1=h_2=0$, a regular mounting since all heights and normal angles tend to zero. The other three planes have larger deficits of order $1/\ell$.
+
+### Signed Spin of a waist-start one-join route {#ou-rh-waist-one-join-spin}
+
+Fix signed normal endpoints $A,D$ with overlap $c\in(0,1)$, and let $f$ be the unit height axis with $f\cdot A=0$. Set $s=\sqrt{1-c^2}$, $n=(D-cA)/s$, $H=f\cdot D$, $h=H/s$, and assume $0<|h|<1$. In the oriented tangent frame at $A$ put $m=(f-hn)/\sqrt{1-h^2}$, $u=m\times n$ and $\gamma=h/\sqrt{1-h^2}$. Write the signed Spin return of $A\to B\to D\to A$ as $(w,\mathbf v)$ with positive scalar part and set $S=\mathbf v/w$. A positive acute split $x=A\cdot B,\ y=B\cdot D$ has the same direct reset clock exactly when $xy=c$. This equality makes the two normal tangents at $B$ orthogonal. For $B$ in the regular belt the inverse-Gauss metric makes them orthogonal in the body precisely when the first or second tangent has zero height derivative. The respective conditions are $f\cdot B=0$ and $f\cdot B=H/y$.
+
+The attainable one-join returns have $S\cdot n=0$. Write $q=S\cdot u$, $p=S\cdot m$. The first-angular and second-angular orders have the respective exact descriptions
+$$
+\begin{array}{c|c|c}
+ & q & \text{range of }y\\ \hline
+\text{first angular} & -\gamma(y-c)/(1+y) & c<y\le\sqrt{1-H^2}\\
+\text{second angular} & \gamma(1-y)/(y+c) & \sqrt{c^2+H^2}\le y<1 .
+\end{array}
+\qquad
+p=\pm\sqrt{\frac{(1-x)(1-y)}{(1+x)(1+y)}-q^2},\quad x=c/y.
+$$
+For sufficiently short spans this describes the entire set because every acute split and both minor arcs stay in the regular belt. The sign of $q/\gamma$ determines the order. With $b=|q/\gamma|$, the inverse split is $y=(c+b)/(1-b)$ in the first order and $y=(1-cb)/(1+b)$ in the second. The sign of $p$ then distinguishes the reflected waypoints except at a zero radicand, where they coincide.
+
+To verify the formulas, identify $A$ with the unit quaternion $1$. Write the imaginary part of $B$ as $an+v$, with $a=(y-cx)/s$ and $v\perp n$. The triangle Hamilton factor has projective vector
+$$
+S=\frac{s\,v\times n}{1+x+y+c},\qquad
+s^2|v|^2=(1-x^2)(1-y^2).
+$$
+In the two orders the coefficient $v\cdot m$ is $(f\cdot B-ha)/\sqrt{1-h^2}$ with the two prescribed values of $f\cdot B$. Substitution gives $q$ and the stated radicand. The respective inequalities $H^2\le 1-y^2$ and $H^2\le y^2-c^2$ are exactly nonnegativity of that radicand. They also follow by intersecting the split circle with the required height. This construction gives both signs of $p$.
+
+For the comparable RH repair let $e=1-c$ and $(r_1,r_2,r_3)=(1/4,1/2,1/4)$ be the limiting fractions of squared normal leg angles. Take one of the six waist body-right mounts with height axis $\pm E_j$. The least relative principal angle from this repair to any jointly right one-join route with the same signed endpoints and direct clock is asymptotic to $C_j e$, where
+$$
+C_1=C_3=0.185898435442381\ldots,\qquad C_2=0.310053043823842\ldots .
+$$
+Here is an exact definition of the coefficients. Let $a=1-h_0^2$ and $\gamma_0=|h_0|/\sqrt a$, where $h_0^2=r_j$. Let $\mathcal E_j$ be the ellipse centered at $(\gamma_0 a/2,0)$ with semiaxes $(\gamma_0 a/2,\sqrt a/2)$. Set $z_1=z_3=(\sqrt3/4,\sqrt6/8)$ and $z_2=(0,3/(4\sqrt2))$. Then
+$$
+C_j=\sqrt{1/32+\operatorname{dist}(z_j,\mathcal E_j)^2}.
+$$
+Indeed, scale the projective triangle coordinates by $2/e$. With $X$ the squared angular leg angle divided by $2e$, the limit is $q=\pm\gamma_0 X$, $p=\pm\sqrt{X-X^2/a}$ for $0\le X\le a$. The exact feasibility endpoints converge and the coordinate formulas converge uniformly after parametrizing each interval by its fractional position. The closed limiting set consists of the two reflected ellipse boundaries. The same limit applies to the infimum over positive splits since the endpoints with a zero-length leg are limits of positive splits.
+
+In the same scaling, the four-station projective vector tends to
+$$
+(\sqrt{r_2r_3},-\sqrt{r_1r_3},\sqrt{r_1r_2}),\qquad
+n\to(\sqrt{r_1},\sqrt{r_2},\sqrt{r_3}).
+$$
+This follows by splitting the loop into two triangles based at $A$ and using their cross-product numerators. Its axial coordinate has magnitude $1/(4\sqrt2)$. Its other coordinates, after reflections of the two transverse axes, are the stated $z_j$. For the target with nonnegative $q$, the positive ellipse is at least as close as its reflected copy. If the center and semiaxes of that ellipse are $(q_0,0)$ and $(A_1,A_2)$, write $k=z_j-(q_0,0)$. The target lies outside. Its nearest point has displacement $(A_i^2 k_i/(A_i^2+\lambda))_i$ from the center, where $\lambda>0$ is the unique root of $\sum_i A_i^2 k_i^2/(A_i^2+\lambda)^2=1$. The root is unique by strict decrease. The strictly convex squared distance plus $\lambda$ times the defining ellipse constraint attains its minimum there, which proves the distance formula. The relative principal angle is $2|\Delta S|(1+o(1))$ uniformly as all returns tend to identity, giving the factor $e$.
+
+For the thin RH repair with equal outer angles $\alpha$ and middle angle $\beta\asymp\alpha^3$, take the middle height axis $\pm E_2$. The sharp least relative principal angle is $\alpha\beta/2+o(\alpha\beta)$. To prove this, put $\epsilon=\beta/\alpha$ and use $E_1,E_2,E_3$ as the oriented basis. For positive height axis the imaginary parts of the three successive vertices are
+$$
+(\sin\alpha,0,0),\quad
+(\sin\alpha\cos\beta,\sin\beta,0),\quad
+(\sin\alpha\cos\beta\cos\alpha,\sin\beta\cos\alpha,\sin\alpha).
+$$
+The two triangle factor formulas give a smooth extension of the target projective vector divided by $\alpha^2$ to $(\alpha,\epsilon)=(0,0)$. On $\alpha=0$ the vector is $(\epsilon,-1,\epsilon)/4$, while $n=(1,\epsilon,1)/\sqrt{2+\epsilon^2}$. Reflection of $E_2$ sends $\epsilon$ to $-\epsilon$. As a result the target's $u$-coordinate is odd and its $m$-coordinate is even in $\epsilon$. In the smooth extension the limiting $u$-coordinate vanishes for every small $\epsilon$, and the axial coordinate has derivative $1/(4\sqrt2)$ there at $\epsilon=0$. Thus the unscaled $u$-coordinate is $o(\alpha\beta)$, the axial coordinate has magnitude $\alpha\beta/(4\sqrt2)+o(\alpha\beta)$, and the $m$-coordinate differs by $O(\beta^2)$ from its exact balanced value at $\beta=0$.
+
+Every competitor at distance $O(\alpha\beta)$ must have an asymptotically balanced split, since its leading transverse radius must attain the balanced maximum. Here $h\sim\beta/(\sqrt2\alpha)$, so its forced $|q|$ is $\alpha\beta/(4\sqrt2)+o(\alpha\beta)$ in either order. The axial and $u$ gaps give the lower bound. For the upper bound take $x=y=\sqrt c$, feasible in both orders, and choose the matching sign of $p$. The change of $c$ from $\beta=0$ is $O(\beta^2)$. The loss of $|p|$ from the balanced radius is $O(q^2/\alpha^2)=O(\beta^2)$. This gives the matching angle. The argument uses the fixed signed endpoints and the shared height axis throughout.
+
+For either outer height axis the sharp angle is $\alpha\beta/(2\sqrt2)+o(\alpha\beta)$. The axial lower bound is unchanged. At $\epsilon=0$ the balanced shortcut is at the feasibility endpoint with $p=0$. It uses the second-angular order for $E_1$ and the first-angular order for $E_3$. Under reflection of $E_2$, the target's $q$ is even and $p$ is odd in $\epsilon$ because the height axis is now fixed by the reflection. The target's $q$ therefore moves by $O(\beta^2)$ and its $p$ is $O(\alpha\beta)$. At the continuing feasibility endpoint, $q$ also changes by $O(\beta^2)$, since $c$ and $H$ are even in $\epsilon$. In the appropriate order use $X=(1-\cos(\text{angular leg angle}))/(1-c)$ as the split variable. The radicand for $p^2$ divided by $\alpha^4$ has a simple zero at the feasibility endpoint uniformly for small $\alpha,\epsilon$. Indeed, its smooth extension at $\alpha=\epsilon=0$ is $(X-2X^2)/4$, with derivative $-1/4$ at $X=1/2$. Moving $X$ inward by $O(\epsilon^2)$ attains the target's exact $p$ with the appropriate sign. The $q$ coordinate then still agrees to $O(\beta^2)$. Thus the axial gap gives the full leading coefficient for both outer mounts.

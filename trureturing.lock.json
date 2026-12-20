@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0b7e9a006f2072cf3acb36f75c40758586601e6b",
-  "pinned_at": "2026-12-20T13:26:05Z",
+  "commit": "06fd92791962c101df7b8e1d7a8c60dc65916091",
+  "pinned_at": "2026-12-20T13:40:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -27472,6 +27472,18 @@
       "line": 214,
       "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/ChairCoherence.adjoint_iff_scalar": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/ChairCoherence",
+      "name": "ChairCoherence.adjoint_iff_scalar",
+      "kind": "theorem",
+      "statement_id": "sha256:c67a999d8d9988d11df3c4c768069bf47c4f31ae189b4144d7f41ef2c33a1cc8",
+      "line": 68,
+      "signature": "theorem adjoint_iff_scalar (n : Nat) (z : S) (conj : S → S) (hz : conj z = z) (B : Nat → Nat → S) : (∀ g p u v, g ≤ n → p ≤ n → u ≤ n → v ≤ n → g ≠ p → u ≠ v → entry z B g p u v = conj (entry z B p g v u)) ↔ ∃ c, conj c = c ∧ ∀ i j, i ≤ n → j ≤ n → i ≠ 0 → j ≠ 0 → B i j = if i = j then c else z",
+      "axioms": [
+        "Quot.sound",
         "propext"
       ]
     },
