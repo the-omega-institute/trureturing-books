@@ -242,7 +242,7 @@ $$
 
 **把图灵机的一维进位纸带换作原生 `u64` 嵌套的 `Chair44` 三维立体寻址带，计算机存储与宇宙几何底座在同一枚 64 位字内完成了最后的榫卯合拢：中心鲁班拱心石（`0x0000026006600000`）从对径内极 `bit 21` 伸展至当下焦点凹槽 `bit 42`，稳稳锁住 `7` 座向心翻转的外臂子椅与 `8-bit` 二进制读写窗（`0xCC00CC0000000000`）；而在完整的 `4096`（$16^3$）变易包络里，传统非此即彼的二进制布尔核（$z^2 = z$ / Shell 0）不过是角落里仅占 `8 / 4096 = 1/512` 的极薄读数窗口，余下 `4088 = 73 × 56` 的浩瀚腹地全由跨尺度自相似咬合的三维椅形立体场生生不息地铺满。**
 
-随着正式计算理论（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)）、经数值核验的工程原型（[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)）以及原生 `u64` `Chair44` 立体寻址纸带（§38.42）全部收束，第三十八章正式将接力棒递向全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**，并在折叠弧元系列 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md) 收束。
+随着存储与寻址底座从一维进位纸带升级为原生 `u64` 嵌套的 `Chair44` 立体寻址场（§38.42），一个紧随其后的执行动力学核心问题自然浮出水面：**把纸带折成 `Chair44` 之后，程序究竟该怎么跑？如果只是把一维索引映射成三维椅形坐标、却仍用单指针循环一格一格扫描，能否真正跳出纸带机？** 下一节（[§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md)）将揭示“纸带机即空间序列化伪时间”的三重时间分解，并构建每轮逻辑更新覆盖 64 格并配合 `bit 42` 母子穿喉中断的原生 `ChairTile64` 并行因果状态机。
 
 <a id="chair-tape64-full-lab"></a>
 
