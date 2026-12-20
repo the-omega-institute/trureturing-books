@@ -638,7 +638,18 @@ $$
 \left|\frac{1}{2\pi}\int_{\mathbb R}h(r)g(r)\,dr-\frac{g(t)}{x}\right|
 \le \frac{1}{\pi}\int_{\mathbb R}\frac{8+\log(1+2|u|)}{1+u^2}\,du.
 $$
-Fourier inversion evaluates the integral of $h$ against $dr/(2\pi)$ as $k_{x,t}(0)=\exp(-|\log x|)=1/x$. This identity at $x\ge1$ puts the difference $g(r)-g(t)$ inside the integral. The Binet bound and the two ratios of the digamma argument norms bound this difference by $8+\log(1+2|r-t|)$. The exact modulus $|h(r)|=2/(1+(r-t)^2)$ gives the common integrable majorant after translating by $t$. The remainder bound is uniform in scale and height. The pole evaluations and reflected prime term still require estimates for the full arithmetic energy. [Centered Gamma bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound) · [Digamma asymptotics](https://dlmf.nist.gov/5.11.E2)
+Fourier inversion evaluates the integral of $h$ against $dr/(2\pi)$ as $k_{x,t}(0)=\exp(-|\log x|)=1/x$. This identity at $x\ge1$ puts the difference $g(r)-g(t)$ inside the integral. The Binet bound and the two ratios of the digamma argument norms bound this difference by $8+\log(1+2|r-t|)$. The exact modulus $|h(r)|=2/(1+(r-t)^2)$ gives the common integrable majorant after translating by $t$. The remainder bound is uniform in scale and height. [Centered Gamma bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound) · [Digamma asymptotics](https://dlmf.nist.gov/5.11.E2)
+
+For the two pole values, the denominators of $h(i/2)$ and $h(-i/2)$ are $t^2+3/4-it$ and $t^2+3/4+it$. The numerator amplitudes are $2x^{-1/2}$ and $2x^{1/2}$, multiplied by the common unit-modulus factor $e^{-it\log x}$. The common real part bounds both denominator moduli from below. Thus, for $x\ge1$ and all real $t$,
+
+$$
+|h(i/2)+h(-i/2)|
+\le \frac{2(\sqrt x+1/\sqrt x)}{t^2+3/4}.
+$$
+
+At $t=0$ both summands are positive real numbers with denominator $3/4$, so equality holds. [Pole pair bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.pole_pair_bound)
+
+The full explicit formula subtracts the reflected prime series. Its nonnegative coefficients are $\Lambda(n)/(xn\sqrt n)$, and the phases are $e^{it\log n}$. The norm of the series is at most the coefficient sum, which is attained at $t=0$. The identity $n^{3/2}=n\sqrt n$ evaluates this sum as $\Re(-\zeta'(3/2)/\zeta(3/2))/x$ by the von Mangoldt Dirichlet series. This bound applies to every real $t$ and $x\ge1$. The separate component bounds leave the cross terms and sharp asymptotic of the complete energy in equation (2.19) for further analysis. [Reflected prime bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.reflected_prime_bound) · [Equation (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
 
 ### Coordinate curvature from one timestamp per run
 
