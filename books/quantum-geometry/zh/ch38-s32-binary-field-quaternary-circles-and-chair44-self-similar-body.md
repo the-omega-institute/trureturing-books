@@ -108,8 +108,24 @@
 
    - **吉拉尔球面角超立体角与四分圆弧弧度的无量纲等值**：由吉拉尔球面角超定理（Girard 1629，`文献结果`），在半径为 $R > 0$ 的二球面 $S^2(R)$ 上，$\mathcal{E}_{1/8}(R)$ 的二维曲面面积为 $A(R) = (\frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{2} - \pi)R^2 = \frac{\pi}{2}R^2$（无量纲立体角测度 $\Omega = \frac{A(R)}{R^2} = \mathbf{\frac{\pi}{2}}\;\mathrm{sr} = \frac{1}{8}\cdot 4\pi$），而其每一条一维边界四分圆弧的弧长为 $s(R) = \frac{\pi}{2}R$（无量纲圆心弧度角测度 $\theta_{\mathrm{arc}} = \frac{s(R)}{R} = \mathbf{\frac{\pi}{2}}\;\mathrm{rad} = \frac{1}{4}\cdot 2\pi$；在归一化单位球 $R = 1$ 上数值同为 $\frac{\pi}{2}$）。在 **`MODEL`** 全息读法下，无需诉诸渐近无穷远共形边界，单枚极小圆弧体上“轴（边界法向／一维四分弧）与象限（三维卦限锥／二维立体角体）”本就是同一组正交三元组的正反两面！
 
+::: {.theorem #thm-ch38-unit-spherical-octant-area title="闭正八分体在单位球面上的面积" lean="D5/S3/Geometry/FiniteGeometry/SphericalOctantArea.SphericalOctantArea.positiveOctant_area"}
+在 $\mathbb R^3$ 的欧氏单位球面上，取闭正八分体 $\{x:x_1,x_2,x_3\ge0\}$。用欧氏体积通过径向锥定义的球面测度下，它的面积为 $\pi/2$。单位球面上可测集合的该测度，是其径向参数在 $(0,1)$ 内的锥的体积的三倍。
+:::
+
+::: {.proof}
+坐标变号保持欧氏体积，并置换单位球内的八个卦限。去掉的坐标平面与球面边界的体积为零。因此该锥占单位球体积的八分之一，按径向公式得到 $\frac{3}{8}\cdot\frac{4\pi}{3}=\frac{\pi}{2}$。完整证明由 Lean 内核检查。
+:::
+
 ::: {.theorem #thm-ch38-spherical-wall-chambers title="与坐标壁相接的两个卦限" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_sub_chamber_iff D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_chambers"}
 在有限维实坐标空间的单位球面上，固定一个坐标为零，并为其余坐标各指定一个符号，由此得到一面坐标壁。一个闭符号区域包含该壁，当且仅当其余坐标的符号都与该壁一致。垂直于壁的坐标的两种符号标签给出两个不同的闭区域，交集恰是该壁。在三维情形，每面坐标壁由这两个卦限共享。
+:::
+
+::: {.theorem #thm-ch38-spherical-coordinate-counts title="六个极点、十二面坐标壁与八个卦限" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.pole_count D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.chamber_wall_counts D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.coordinate_circle_intersection"}
+在三维实坐标空间的单位球面上，六个带符号的单位轴向量给出六个互异极点。遍历三种省略轴的选择并指定其余两轴的符号，得到十二面互异的闭坐标壁。为三条轴都指定符号，得到八个互异的闭卦限。两个不同的坐标大圆相交于余下轴上的两个相反极点。
+:::
+
+::: {.theorem #thm-ch38-spherical-coordinate-arc-length title="闭坐标壁的四分圆弧参数化与弧长" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.wall_eq_arc D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.arc_injective D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.unit_speed D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.scaled_arc_length"}
+固定一面闭坐标壁。它等于沿两条保留轴作带符号的余弦和正弦参数化在 $[0,\pi/2]$ 上的像。参数化在该区间单射，在整个实轴上的导数模为一。对任意 $R\ge 0$，把参数曲线乘以 $R$ 后，其速度在 $[0,\pi/2]$ 上的积分为 $R\pi/2$。
 :::
 
 ::: {.theorem #thm-ch38-spherical-simplex-polar title="球面单形等于其内极对偶的判据" lean="D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff"}
@@ -155,6 +171,40 @@
 ::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="superchair-56-eight-subchairs"}
 **实验卡 38.32d · $L = 2$ 下 $1$（二进制可见角）$+ 7$（$56$ 格超椅零重叠八分裂 $1 \times 7 + 7 \times 7$）$= 8$ 场（`LEAN ✓` / `NUM` / `ARGUED` / `MODEL`）。** 拖动揭角与爆炸剖分滑块，将 $[0,4)^3$ 右上前 $\frac{1}{8}$ 二进制块 $\{2,3\}^3$（$8$ 格，`MODEL` 可见广义相对论角）缓缓提起，并把余下 $56$ 格无修饰超椅骨架 $\mathcal{C}^{(2)}$ 无重叠无漏格展开为 $1$ 座中心 $7$-格椅 $\mathcal{C}_{\mathrm{center}}$ 加 $7$ 座外卦限 $7$-格椅（显式区分无修饰 $C_3$ 骨架与 Tsiokos 浮雕单砖 `Chair44`／`Superchair44`）。
 :::
+
+**把第 42 格翻到第 21 格。** [§38.27.1](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md#sec-ch38-27-1) 的莫顿数位是 $2g_k+p_k$。对角集 $\{0,3\}^3$ 和刚才揭下的角 $\{2,3\}^3$ 只共享一个格点。要把两种分法接起来，先取三位跃迁量 $s=G\oplus P$，再将跃迁商的高位逐轴翻转（手工推导）：
+
+$$
+x_k=2(1-s_k)+p_k,\qquad p_k=x_k\bmod 2,\qquad
+g_k=p_k\oplus(1-\lfloor x_k/2\rfloor).
+$$
+
+对角 $s=0$ 恰好填满移除角。其余每个 $s$ 占一个八格块，落在中央盒 $\{1,2\}^3$ 的唯一一格满足 $P=s$，即 $G=0$。记 $E_{GP}=|G\rangle\langle P|$。中心椅收齐七个 $E_{0s}$，每把外椅留下七个 $E_{G,G\oplus s}$，其中 $G\ne0$。例如原地址 $42$ 的 $E_{70}$ 落在 $(0,0,0)$，取伴随后，原地址 $21$ 的 $E_{07}$ 落在 $(1,1,1)$。这里换的是格号，未要求保留最近邻关系。
+
+::: {.theorem #thm-ch38-chair-coherence title="重复局部矩阵的伴随判据" lean="D5/S3/Quantum/AURICOmega/Klein64/ChairCoherence.adjoint_iff_scalar"}
+设 $n$ 为自然数，集合 $S$ 上的映射 $f$ 固定元素 $z$，$B$ 为以自然数对作指标的 $S$ 值表。对 $0\le g,p\le n$、$g\ne p$ 的槽 $x=(g,p)$，记其反向为 $x^*=(p,g)$。若 $g=0$，块号和局部号为 $(b(x),l(x))=(0,p)$，否则为 $(g\oplus p,g)$。同块时令 $K(x,y)=B_{l(x),l(y)}$，异块时取 $z$。则所有槽对都满足 $K(x,y)=f(K(x^*,y^*))$，当且仅当存在 $f(c)=c$ 的元素 $c$，使 $B$ 在 $1$ 到 $n$ 的方块内对角为 $c$，其余为 $z$。
+:::
+
+**八把椅子各做同一件事会怎样？** 取 $n=7$、$S=\mathbb C$、$z=0$，令 $f$ 为复共轭。设复线性演化固定八个对角矩阵单位，各椅内独立施以同一个七阶矩阵 $B$，并保持厄米性（模型假设）。中心椅按 $s$ 编号，外椅按 $G$ 编号。对任意中心格 $E_{0s}$，先取伴随再演化，结果只在外椅 $s$ 内。若先演化时混入了别的中心格，取伴随后便会落到别的外椅。两种次序必须相同，所以 $B$ 只能是对角矩阵。中心格与其伴随的局部编号同为 $s$，相应系数为实数。任取不同的非零编号 $a,b$，$E_{ab}$ 和 $E_{ba}$ 同属外椅 $a\oplus b$，两系数又须相等。故 $B=cI_7$（手工推导）。这就得到 [§38.19.1](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-19-1) 的统一缩放形式。
+
+$$
+\Phi_c(\rho)=c\rho+(1-c)\operatorname{diag}(\rho).
+$$
+
+对均匀叠加态 $J_8/8$，输出的两个本征值为 $(1+7c)/8$ 和 $(1-c)/8$（七重）。所以量子信道要求 $-1/7\le c\le1$。反过来，以前一个本征值为恒等操作的概率，以后一个为每个非零三位掩码 $t$ 的概率，施加相位门 $|G\rangle\mapsto(-1)^{t\cdot G}|G\rangle$。每个非零差分在七个掩码中得到三个正号、四个负号，平均正是 $c$。取非负保留率时才有书中的 $c=1-\eta$，$0\le\eta\le1$。几何剖分给出了配对关系，未规定演化规则或强度。
+
+**为什么 56 格可以互换？** 还可直接检验两种重标（手工推导）。设量子信道固定各计算基投影。每个 Kraus 算子把每个基向量送进原来的一维空间，因为各项正矩阵之和只支撑在该空间。因此信道逐格相乘。要求先重标后演化与先演化后重标等价。第一种重标 $T$ 翻转第 0 位。第二种先循环三轴再用第 0 位控制第 1 位做 CNOT。按低位在前书写，后者为
+
+$$
+L(x_0,x_1,x_2)=(x_2,x_0\oplus x_2,x_1),\qquad
+1\to2\to4\to3\to6\to7\to5\to1.
+$$
+
+$L^jTL^{-j}$ 平移 $L^j(1)$，所以能作全部八种异或平移。每个不同端点的有序对 $(G,P)$ 恰由一种 $x\mapsto G\oplus L^j x$（$0\le j<7$）从 $(0,1)$ 送达，取 $L^j(1)=G\oplus P$ 即可。于是 $8\times7$ 个变换逐一对应 $56$ 格，协变性迫使这些格的系数相等。
+
+单个置换办不到。若有多个轨道，将一个轨道和它的补集分成两块再捏合就与它交换。若是一个八循环，沿环均匀随机选用相邻配对的两种交错分法，按所选对捏合。相邻相干保留一半，非邻相干全消失，平均信道仍与八循环交换。
+
+**三轴从哪里来？** 换码可在任意 $d\ge1$ 位上施行，给出 $4^d-2^d$ 个非对角格。沿用 [§32.9.1](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md#sec-ch32-09-1) 的条件，要求整个二向量空间和向量空间线性同构，$\binom d2=d$ 才选出 $d=3$ 和 $4^3=64$。下面固定三轴，改变格块的尺度。
 
 ::: {.theorem #thm-ch38-bare-chair-quotient title="无修饰椅形的商映射、纤维与总格数" lean="D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_mem,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_fiber_card,D5/S3/Combinatorics/Polycubes/BareChairQuotient.BareChair.blockQuotient_recovery"}
 取正整数 $h$。沿用 [@thm-ch38-bare-chair-subdivision] 的整格椅形 $C(h)$，并令 $C_3=C(1)$。逐坐标取整数商所定义的映射 $\pi_h(x,y,z)=(\lfloor x/h\rfloor,\lfloor y/h\rfloor,\lfloor z/h\rfloor)$ 满足以下性质。

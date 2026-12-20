@@ -624,7 +624,21 @@ $$
 $$
 The Fejér kernel at scale $1/T$ is at least $1/(8\pi T)$ on $[0,T]$. Its triangular Fourier transform removes pairs with $|\log m-\log n|>1/T$. For a fixed positive integer $n$, a contributing $m$ satisfies $|m-n|\le2n/T$, so the row contains at most $1+4n/T$ integers. Pair symmetry and $2|a_ma_n|\le |a_m|^2+|a_n|^2$ give the length weight. [Finite Dirichlet mean-square bound](lean:D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare.length_weighted_mean_square)
 
-If $\sum_{n\ge1}|a_n|$ and $\sum_{n\ge1}(T+n)|a_n|^2$ are finite, the first sum bounds the norms of all partial polynomials on $[0,T]$. Dominated convergence passes the inequality to the infinite series. For the forward prime term, the coefficients are $a_n=\Lambda(n)\min(n/x,x/n)/\sqrt n$ with $x\ge1$. The sum with weight $T+n$ requires an arithmetic bound uniform in the intended range of $x$. The other terms of the explicit formula require separate estimates to bound the whole energy. For large $T$ and $1\le x\le T$, equation (2.19) gives a more precise asymptotic for the full right-hand energy $R(x,T)$. [Equation (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+If $\sum_{n\ge1}|a_n|$ and $\sum_{n\ge1}(T+n)|a_n|^2$ converge, the first sum bounds all partial polynomials on $[0,T]$. Dominated convergence passes the finite inequality to the full series.
+
+For the positive log-prime series, put $a_x(n)=\Lambda(n)\min(n/x,x/n)/\sqrt n$ for $n\ge1$. The uniform estimate is
+$$
+\int_0^T\left|\sum_{n\ge1}a_x(n)e^{-it\log n}\right|^2\,dt
+\le 288\pi(\log 4+4)(T+x)\log(2x),\qquad x\ge1,\ T\ge2.
+$$
+The finite Dirichlet bound weights $|a_x(n)|^2$ by $T+n$. Chebyshev's cumulative von Mangoldt bound controls the head $n\le x$ and each shell $2^k x<n\le2^{k+1}x$. The shell bounds form a convergent geometric sum with a linear factor in $k$. Absolute convergence gives one integrable majorant for all partial polynomials on the interval, which transfers the finite-cutoff estimate to the series. Equation (2.19) gives a more precise asymptotic for the full energy when $T$ is large and $1\le x\le T$. [Forward prime mean square](lean:D5/S3/Weil/ZetaExplicit/MontgomeryForwardPrimeEnergy.positive_prime_mean_square) · [Equation (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+
+For the Gamma integral, write $g(r)=\Re\psi(1/4+ir/2)-\log\pi$. At every real height $t$ and scale $x\ge1$,
+$$
+\left|\frac{1}{2\pi}\int_{\mathbb R}h(r)g(r)\,dr-\frac{g(t)}{x}\right|
+\le \frac{1}{\pi}\int_{\mathbb R}\frac{8+\log(1+2|u|)}{1+u^2}\,du.
+$$
+Fourier inversion evaluates the integral of $h$ against $dr/(2\pi)$ as $k_{x,t}(0)=\exp(-|\log x|)=1/x$. This identity at $x\ge1$ puts the difference $g(r)-g(t)$ inside the integral. The Binet bound and the two ratios of the digamma argument norms bound this difference by $8+\log(1+2|r-t|)$. The exact modulus $|h(r)|=2/(1+(r-t)^2)$ gives the common integrable majorant after translating by $t$. The remainder bound is uniform in scale and height. The pole evaluations and reflected prime term still require estimates for the full arithmetic energy. [Centered Gamma bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound) · [Digamma asymptotics](https://dlmf.nist.gov/5.11.E2)
 
 ### Coordinate curvature from one timestamp per run
 

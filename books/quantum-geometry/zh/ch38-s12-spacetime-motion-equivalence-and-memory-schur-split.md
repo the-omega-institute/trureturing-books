@@ -291,11 +291,27 @@ $$
 
 令 $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$，则 $R=VV^\top$。由 $BB^\top=A(I-A)$，$V^\top V$ 是到 $\operatorname{ran}A$ 的投影，故 $R$ 幂等。实数辅助空间最小维数是缺陷矩阵秩。讨论有理实现时，在 $K\oplus L$ 中固定标准正交坐标，假设 $A$ 的元素有理，并要求 $R$ 在这些坐标中的元素有理。由有理满秩分解得 $A^+$ 也有理，此时最小辅助维数等于有理 Gram 因子的最少列数。有理 $LDL^\top$ 分解将缺陷矩阵化为正有理主元。对正整数 $a,b$ 所给的主元 $a/b$，把 $ab$ 写成四个整数平方之和，再除以 $b^2$，每个主元至多用四列，故有理最小维数至多是实数最小维数的四倍。$A=1/8$ 时四倍达到：此时 $A(I-A)=7/64$，可用 $(2,1,1,1)/8$ 的四个有理平方表示；若能用三个平方表示，清除分母并逐次约掉四的因子后，会得到模八为七的三个整数平方和，这是不可能的。先投影到 $e_1$，再投影到有理射线 $(1,2,1,1,1)$，即在首坐标射线得到 $1/8$ 的能量（参见 [§23.5.1.1 四平方计数](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)）。
 
+::: {.theorem #thm-ch38-window-compression-gram title="投影压缩与缺陷矩阵的 Gram 因子" lean="D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.compression_gram_iff D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.real_projection_dimension"}
+设 $A$ 是线性有序域上以有限集合 $I$ 编号的对称矩阵。对任一有限辅助指标集 $J$，在 $I$ 与 $J$ 的不交和上存在以 $A$ 为 $I\times I$ 块的对称幂等矩阵，当且仅当存在 $I\times J$ 矩阵 $B$ 使 $BB^\top=A(1-A)$。在实数域上，若正半定序下 $0\le A\le 1$，则辅助维数为 $n$ 的扩张存在，当且仅当 $\operatorname{rank}(A(1-A))\le n$。
+:::
+
+::: {.proof}
+幂等条件的左上块给出 Gram 因子。反过来，利用对称压缩的反身广义逆补全其余矩阵块。在实数域上，谱分解构造的 Gram 因子所用的列数等于正半定缺陷矩阵的秩。完整证明由 Lean 内核检查。
+:::
+
 ### 有理辅助维数的准确最坏上界 {#sec-ch38-12-rational-memory-overhead}
 
 手工推导表明，记 $r=\operatorname{rank}(A(I-A))>0$，最小有理辅助维数至多为 $r+3$，且每个正秩都可达到这个上界。在缺陷的有理 $LDL^\top$ 分解中，设正对角部分为 $r$ 阶矩阵 $H$。二次型 $\langle1\rangle^{r+3}\oplus(-H)$ 的签名为 $(r+3,r)$。Meyer 定理保证维数至少五的不定有理二次型有非零有理各向同性向量。每去掉一个有理双曲平面，剩余签名为 $(r+3-j,r-j)$，最后一次之前恰为 $(4,1)$。这 $r$ 条两两正交的各向同性方向张成一个子空间。它到负分量的投影是单射，因为正分量没有非零各向同性向量。因此该子空间是有理线性映射 $J$ 的图，满足 $J^\top J=H$，进而给出列数至多 $r+3$ 的缺陷有理 Gram 因子。
 
 取 $r$ 阶 $A=\operatorname{diag}(1/2,\ldots,1/2,1/8)$，则缺陷为 $\operatorname{diag}(1/4,\ldots,1/4,7/64)$。任一 Gram 因子的前 $r-1$ 行乘二后是两两正交的有理单位向量。有理 Householder 反射把它们依次送到前 $r-1$ 个坐标轴，保持长度与内积。由 $7/64$ 的三平方障碍，最后一行在其余坐标中至少需要四维，故任何有理因子至少有 $r+3$ 列。该 $A$ 由双窗块直和产生。对各 $1/2$ 块先作坐标投影，再投影到 $(1,1)$。末块的第二个投影取射线 $(1,2,1,1,1)$。
+
+::: {.theorem #thm-ch38-window-rational-sharp-family title="有理对角矩阵族的精确辅助维数" lean="D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.sharp_projection_dimension"}
+对任意 $m,n\in\mathbb N$，设 $A$ 是 $(m+1)\times(m+1)$ 有理对角矩阵，前 $m$ 个对角元素是 $1/2$，末项是 $1/8$。存在以 $A$ 为左上块、辅助维数为 $n$ 的有理对称幂等矩阵，当且仅当 $m+4\le n$。
+:::
+
+::: {.proof}
+投影判据将问题化为对角缺陷矩阵的 Gram 分解。前 $m$ 行缩放为单位向量后，可用有理反射把它们送到坐标向量。末行还需四个坐标，因为 $7/64$ 可以写成四个有理平方之和，却无法写成三个有理平方之和。完整证明由 Lean 内核检查。
+:::
 
 ### 原生门字的最小深度与均匀转移谱 {#sec-ch38-12-memory-native-uniform-gate-walk}
 

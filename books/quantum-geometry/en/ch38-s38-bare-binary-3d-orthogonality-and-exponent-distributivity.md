@@ -83,7 +83,9 @@ $$
 \operatorname{zip}_3\!\bigl((a_x, a_y, a_z), (b_x, b_y, b_z)\bigr) \;:=\; \bigl((a_x, b_x), (a_y, b_y), (a_z, b_z)\bigr). \tag{38.38.3}
 $$
 
-By bare coordinate rearrangement alone, $\operatorname{zip}_3 \circ \operatorname{unzip}_3 \equiv \mathrm{id}_{(A\times B)^3}$ and $\operatorname{unzip}_3 \circ \operatorname{zip}_3 \equiv \mathrm{id}_{A^3\times B^3}$ without a single addition, product, or division! Substituting our epigraph's three bare expressions into Eq. (38.38.3) immediately demystifies every "magic number" and rank-collapse division from the preceding sections:
+For any index type $I$ and dependent families $A_i,B_i$, the pinned Mathlib equivalence `Equiv.arrowProdEquivProdArrow` gives $\prod_{i\in I}(A_i\times B_i)\simeq(\prod_{i\in I} A_i)\times(\prod_{i\in I} B_i)$. The forward map projects pointwise and the inverse pairs pointwise. Constant families and $I=\{x,y,z\}$ give the maps in Eq. (38.38.3). [Pinned Mathlib equivalence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L346-L353)
+
+By bare coordinate rearrangement alone, $\operatorname{zip}_3 \circ \operatorname{unzip}_3 \equiv \mathrm{id}_{(A\times B)^3}$ and $\operatorname{unzip}_3 \circ \operatorname{zip}_3 \equiv \mathrm{id}_{A^3\times B^3}$ without a single addition, product, or division! In any category with finite products, the same projection components characterize the two maps. The product universal property gives the two inverse identities. Substituting our epigraph's three bare expressions into Eq. (38.38.3) immediately demystifies every "magic number" and rank-collapse division from the preceding sections:
 
 1. **Tier 1 · Bare Brick $\mathbf{2}^3$ (Decimal Shadow `8`, `1` Brick)**:
    The sole building block is $\mathbf{B} := \mathbf{2}^3 = \{0, 1\}_X \times \{0, 1\}_Y \times \{0, 1\}_Z$. Within **`MODEL`**, its three decoupled binary axes form the native carrier of the "one-point, two-lines" field ([§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)) and our 3D relativistic classical core.

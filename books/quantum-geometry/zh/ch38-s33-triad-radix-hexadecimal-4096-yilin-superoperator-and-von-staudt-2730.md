@@ -133,7 +133,13 @@
    \end{aligned} \tag{38.33.3}
    $$
 
-   审视式（38.33.3）第二行：首先，因子分解 $2730 = 42 \times 65$ 直接将[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)的当下交点 **$42$** 与[§38.26](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md)的凯莱 $k = 8$ 折叠分母／卡西尼双锁常数 **$65 = 8^2 + 1 = 5 \times 13$** 熔铸为单一乘积；其次，由数论中的**冯·施陶特—克劳森定理**（Von Staudt & Clausen 1840，`文献结果`：对任意正偶数 $2m$，第 $2m$ 阶伯努利数 $B_{2m}$ 加上全体满足 $(p - 1) \mid 2m$ 的素数倒数之和恒为整数，故 $B_{2m}$ 的既约分母严格等于这组无平方因子素数之积），对应 **$12$ 段极小圆弧／$12$ 位易林超算符**的阶数 $2m = \mathbf{12}$ 满足 $(p - 1) \mid 12$ 的全体素数（因子 $p - 1 \in \{1, 2, 3, 4, 6, 12\}$ 中加 $1$ 为素数者）分毫不差正是 **$\{2, 3, 5, 7, 13\}$**（第 $12$ 阶伯努利数 $B_{12} = -\frac{691}{2730}$；同时在模算术与弦论／模形式文献中，$\frac{B_{12}}{2\times 12} = -\frac{691}{65520}$ 与权 $12$ 尖形式拉马努金 $\Delta$ 函数的艾森斯坦级数同余模 $691$ 紧密相连），其乘积**一分不差等于 $2730 = \mathtt{0xAAA}_{16}$**！
+   审视式（38.33.3）第二行：首先，因子分解 $2730 = 42 \times 65$ 直接将[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)的当下交点 **$42$** 与[§38.26](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md)的凯莱 $k = 8$ 折叠分母／卡西尼双锁常数 **$65 = 8^2 + 1 = 5 \times 13$** 熔铸为单一乘积；其次，由数论中的**冯·施陶特—克劳森定理**（Von Staudt & Clausen 1840，`文献结果`：对任意正偶数 $2m$，第 $2m$ 阶伯努利数 $B_{2m}$ 加上全体满足 $(p - 1) \mid 2m$ 的素数倒数之和恒为整数，故 $B_{2m}$ 的既约分母严格等于这组无平方因子素数之积），对应 **$12$ 段极小圆弧／$12$ 位易林超算符**的阶数 $2m = \mathbf{12}$ 满足 $(p - 1) \mid 12$ 的全体素数（因子 $p - 1 \in \{1, 2, 3, 4, 6, 12\}$ 中加 $1$ 为素数者）分毫不差正是 **$\{2, 3, 5, 7, 13\}$**（第 $12$ 阶伯努利数 $B_{12} = -\frac{691}{2730}$；同时在模算术与弦论／模形式文献中，$\frac{B_{12}}{2\times 12} = -\frac{691}{65520}$ 与权 $12$ 尖形式拉马努金 $\Delta$ 函数的艾森斯坦级数同余模 $691$ 紧密相连），其乘积**一分不差等于 $2730 = \mathtt{0xAAA}_{16}$**！钉版 Mathlib 的 `Bernoulli.vonStaudt_clausen` 给出整数性，素数和取遍满足条件且 $p<2m+2$ 的素数。对任意正整数 $m$，既约分母的素数乘积公式见[冻结声明](lean:D5/S3/Arith/McKeanTodaPrimes/Result.denominatorFormula)。 [钉版 Mathlib 定理](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Bernoulli.lean#L660-L665)
+
+::: {.theorem #thm-ch38-paired-radix-addresses title="整卦拼接、逐轴交织与四个索引扇区" lean="D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.block_partition"}
+取正整数基数 $b$，把三位输入 $i$ 与输出 $o$ 的各位按从低到高记为 $x,y,z$。整卦拼接先排输入三位，再排输出三位。逐轴交织把每轴的输入数字置于低位、输出数字置于高位。两种编码都是到 $\{0,\ldots,b^6-1\}$ 的双射，所得编码相同当且仅当 $i_y=i_z=o_x=o_y$。
+
+取 $b=4$，把每位都属于 $\{0,3\}$ 的字标为对角。每对输入输出恰属由两个对角标志指定的一个扇区。对角到对角、非对角到对角、对角到非对角、非对角到非对角四个扇区分别含 $64$、$448$、$448$ 和 $3136$ 对。
+:::
 
 | 体系维度 | **第 1 级：二进制（Base-2）** | **第 2 级：四进制（Base-4）** | **第 3 级：十六进制（Base-16）** |
 | :--- | :--- | :--- | :--- |
