@@ -52,6 +52,13 @@ async function exactChecks() {
   equal('All three races have the expected round counts and committed endpoints',
     traces.map(({ tape }) => [tape.length - 1, tape.at(-1)]),
     [[9, 'ffffffffffffffff'], [11, 'fffffff0f02fff0f'], [4, 'f000f']]);
+  const tapeOrder = await page.evaluate(() => window.__VIZ_API__.audit.tapeOrder);
+  equal('The address permutation matches pi(i) = (13i + 7) mod 64 at every slot', tapeOrder,
+    Array.from({ length: 64 }, (_, i) => (13 * i + 7) % 64));
+  await scrub(0);
+  await page.locator('#scrubHandle').press('ArrowRight');
+  equal('The first keyboard step exposes the expected address-map head', (await readouts())[1],
+    'π(i) = (13i + 7) mod 64\nbit 14 = (2, 3, 0)');
 
   await choose('preset', WALLS);
   equal('All six face guards account for 384 probes with 288 directed in-bounds edges', await readouts(), [
@@ -136,6 +143,23 @@ async function exactChecks() {
     }));
   equal('All scheduled tile words agree with the global wavefront across both shared axes',
     receivingWords, expectedWords);
+  const faceTransfers = await page.evaluate(() => {
+    const { audit, math } = window.__VIZ_API__;
+    return audit.walls.walls.slice(0, 4).map(wall => Array.from({ length: 64 }, (_, i) =>
+      math.transferFace(1n << BigInt(i), wall).toString(16)));
+  });
+  for (const [direction, axis, from, to] of [
+    ['+X', 0, 3, 0], ['−X', 0, 0, 3], ['+Y', 1, 3, 0], ['−Y', 1, 0, 3],
+  ]) {
+    const expected = Array.from({ length: 64 }, (_, i) => {
+      const cell = [i % 4, Math.floor(i / 4) % 4, Math.floor(i / 16)];
+      if (cell[axis] !== from) return '0';
+      cell[axis] = to;
+      const [x, y, z] = cell;
+      return (1n << BigInt(x + 4 * y + 16 * z)).toString(16);
+    });
+    equal(direction + ' sends every face slot to its opposite coordinate', faceTransfers.shift(), expected);
+  }
 }
 
 async function controlChecks(label, lang) {

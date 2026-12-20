@@ -39,6 +39,10 @@ function stencil(word, obstacles = 0n) {
   return next & (FULL ^ obstacles);
 }
 
+function transferFace(word, wall) {
+  return shift(word & (FULL ^ wall.mask), -3n * wall.shift);
+}
+
 function neighbor(i, { axis, delta }) {
   const target = coords[i].slice();
   target[axis] += delta;
@@ -181,7 +185,7 @@ function runTiles() {
     const target = [x, y];
     target[wall.axis] += wall.delta;
     const j = tileOrigins.findIndex(([u, v]) => u === target[0] && v === target[1]);
-    return j < 0 ? [] : [{ j, boundary: FULL ^ wall.mask, distance: -3n * wall.shift }];
+    return j < 0 ? [] : [{ j, wall }];
   }));
   let words = [bit(pack(3, 3, 0)), 0n, 0n, 0n];
   let dirty = words.slice();
@@ -189,7 +193,7 @@ function runTiles() {
   for (;;) {
     const incoming = words.map(() => 0n);
     dirty.forEach((word, i) => {
-      for (const port of ports[i]) incoming[port.j] |= shift(word & port.boundary, port.distance);
+      for (const { j, wall } of ports[i]) incoming[j] |= transferFace(word, wall);
     });
     const inbound = incoming.map((word, i) => word & (FULL ^ words[i]));
     const active = toTileMask(dirty) | toTileMask(inbound);
@@ -204,7 +208,7 @@ const tiles = runTiles();
 const lanes = { u64: CELLS, avx512: (512 / 64) * CELLS, warp: 32 * CELLS };
 
 export const audit = { free, maze, walls, add, throat, tiles, lanes, tapeOrder, inner, socket, culDeSac };
-export const math = { stencil, parallelTrace, tapeTrace, pextWindow8, pdepWindow8, inflateWindowToChild64, reduceChildToWindow8 };
+export const math = { stencil, parallelTrace, tapeTrace, transferFace, pextWindow8, pdepWindow8, inflateWindowToChild64, reduceChildToWindow8 };
 
 const cardsData = {
   [FREE]: {
