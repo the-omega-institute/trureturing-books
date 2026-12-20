@@ -195,6 +195,33 @@
 2. **$\mathbb{F}_{16}$ 弗罗贝尼乌斯根、显式 $\mathcal{B}_4$ 换基双射与冯·施陶特素数完备枚举**：在 $\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$ 中，$\zeta^4 = \zeta + 1$ 给出 $(\zeta^2+\zeta)^4 = \zeta^8 + \zeta^4 = (\zeta^2+1) + (\zeta+1) = \zeta^2+\zeta$，故 $z^4 + z = 0$ 的 $4$ 个根恰为 $\{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\} \cong \mathbb{F}_4$（位掩码 $m \in \{0, 1, 6, 7\}$）；将 $\mathcal{B}_4(b_3,b_2,b_1,b_0) = (b_3\oplus b_0,\, b_2\oplus b_0,\, b_2\oplus b_1\oplus b_0,\, b_1\oplus b_0)$ 逐点作用于四根得 $0 \mapsto 0 = 5\cdot 0$、$1 \mapsto 15 = 5\cdot 3$、$6 \mapsto 5 = 5\cdot 1$、$7 \mapsto 10 = 5\cdot 2$（且 $\mathcal{B}_4^{-1}\circ\mathcal{B}_4 = \mathrm{id}_{\mathbb{F}_2^4}$），其中 $z^2 + z = 0$ 筛出的 $\mathbb{F}_2 = \{0, 1\}$ 直接映至 $\{0, 15\} = \{5\cdot 0_4, 5\cdot 3_4\}$；同时 $12$ 的全部正因子 $d \in \{1, 2, 3, 4, 6, 12\}$ 给出候选 $d + 1 \in \{2, 3, 4, 5, 7, 13\}$，剔除唯一合数 $4 = 2^2$ 后全体满足 $(p-1)\mid 12$ 的素数严格为 $\{2, 3, 5, 7, 13\}$，乘积恒等于 $2 \times 3 \times 5 \times 7 \times 13 = 42 \times 65 = 2730 = \mathtt{0xAAA}_{16}$（对径码 $T_{\mathrm{pair}}(21,21) = T_{\mathrm{axis}}(21,21) = 21 \times 65 = 1365 = \mathtt{0x555}_{16}$，$2730 + 1365 = 4095 = \mathtt{0xFFF}_{16}$）。
 :::
 
+**量过十二条弧，还漏了哪一种相干？** 相邻的两个球面八分体只差一个符号。把八分体当顶点、公共弧当边，就得到立方体。若用三位串标顶点，十二条边只测到翻一位的三类差。再测翻两位的三类面对角线，能否预报翻三位的体对角线？
+
+取一个可检验的模型（MODEL）。固定八个布居，保留上节的异或平移对称，放开七循环对称和八把椅子共用同一矩阵的要求。令 $E_{ij}$ 的相干保留率为 $\exp(-t r_s)$，$s=i\oplus j$，$r_0=0$。这把 $56$ 格分成七组，每组八格。给每个非零三位掩码 $m$ 配一个以强度 $w_m/2$ 独立跳跃的相位门，给地址 $i$ 乘上 $(-1)^{m\cdot i}$，点积按模二计算。若 $m\cdot s=1$，一次跳跃把该格反号，变化量为原值的负两倍。于是
+
+$$
+r_s=\sum_{m\cdot s=1}w_m,\qquad
+4w_m=-\sum_{s=1}^7(-1)^{m\cdot s}r_s\quad(m\ne0).
+$$
+
+::: {.theorem #thm-ch38-three-bit-phase-cone title="三位相位权重的反演与可行区间" lean="D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_spectrum_iff,D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_completion_iff"}
+用 $1,\ldots,7$ 的三位展开作指标。给定任意实数 $r_1,\ldots,r_7$，令 $A_m=-\sum_{s=1}^6(-1)^{m\cdot s}r_s$。存在七个非负实数 $w_m$ 满足上述第一式，当且仅当
+
+$$
+\max_{m\cdot7=1}(-A_m)\le r_7\le\min_{m\ne0,\ m\cdot7=0}A_m .
+$$
+
+条件成立时，解唯一，由 $4w_m=A_m-(-1)^{m\cdot7}r_7$ 给出。
+:::
+
+::: proof
+每个非零掩码在四处反号，两个不同的非零掩码恰在两处同时反号。取带符号的和，自己的四份留下，别人的两正两负抵消。交换差与掩码，计数相同，代回便还原全部七个速率。四个奇重量掩码给出下界，三个偶重量掩码给出上界，端点也允许权重为零。完整证明由 Lean 内核检查。
+:::
+
+**手工推导。** 左端大于右端就排除这个模型。若前六个速率都是 $1$，含奇数个 $1$的掩码给出 $4w_m=r_7$，其余非零掩码给出 $4w_m=2-r_7$。故 $0\le r_7\le2$，每一点都可实现。取 $t=\log 2$，六类相干都剩一半，三位同时翻转的相干却可以剩 $1/4$ 到 $1$。十二弧的邻接关系尚未给出选定一点的动力学依据。
+
+**只拍一张快照会怎样？** 试把 $r_7$ 提到 $3$。令 $q=e^{-t}$，把保留系数排成矩阵 $C_{ij}=q^{r_{i\oplus j}}$。用八个沃尔什符号向量逐行相乘求和，得到本征值 $1+6q+q^3$、$1-q^3$（四重）及 $1-2q+q^3$（三重）。在 $q=1/2$ 时三者皆正，除以八后正好是八个相位门的混合概率。可在更早的 $q=3/4$ 时，最后一项变成 $-5/64$，连均匀叠加态也会被送到有负本征值的矩阵。一次合法的信道快照并不能保证整条指数轨道都合法（手工推导）。
+
 ::: {.problem #prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling title="4096 超算符空间上无自由参数林德布拉德生成元谱选择及 0xAAA = 2730 伯努利—模形式耦合动力学（OPEN）"}
 本节建立的三级自指平方数基与易林 $4096$ 超算符闭环模型 $\mathfrak{T}_{2\text{-}4\text{-}16}$（`MODEL`）诚实指向离散量子信道理论与数论物理交汇处的两项未决开放问题（`OPEN`，并参见 [@prob-ch38-inverse-problem-reconstruction-and-macroscopic-recoherence] 与 [@prob-ch38-chair44-gauge-field-continuum-and-klein-unfolding]）：
 
