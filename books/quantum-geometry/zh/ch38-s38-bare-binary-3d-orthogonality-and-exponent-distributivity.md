@@ -76,16 +76,16 @@
 第 1 款由平坦沃尔什基展开与正交投影幂等迹循环证出；第 2 款由 $2\times 2$ 矩阵直算、复数乘法交换律与标量分量反证消去证出；第 3 款由三阶轨道计数、$64$ 枚三角形最小中间域度数枚举与单位四元数双侧符号对消证出；第 4 款由有限域迹线性超平面交计数、二阶多项式行列式恒等式与离散单点原像开集定义证毕。完整证明由 Lean 内核检查。
 :::
 
-现在彻底禁用整数乘法与除法，只动用笛卡尔闭范畴里唯一一条**纯连线指数分配同构（`手工推导` / `NUM` + `文献结果`）**：对任意两对象 $A, B$，定义零算术的拆线与合线映射 $\operatorname{unzip}_3 : (A \times B)^3 \to A^3 \times B^3$ 与 $\operatorname{zip}_3 : A^3 \times B^3 \to (A \times B)^3$：
+现在彻底禁用整数乘法与除法，只动用由积投影确定的**纯连线指数分配同构（`手工推导` / `NUM` + `文献结果`）**：对任意两对象 $A, B$，定义零算术的拆线与合线映射 $\operatorname{unzip}_3 : (A \times B)^3 \to A^3 \times B^3$ 与 $\operatorname{zip}_3 : A^3 \times B^3 \to (A \times B)^3$：
 
 $$
 \operatorname{unzip}_3\!\bigl((a_x, b_x), (a_y, b_y), (a_z, b_z)\bigr) \;:=\; \bigl((a_x, a_y, a_z),\; (b_x, b_y, b_z)\bigr), \qquad
 \operatorname{zip}_3\!\bigl((a_x, a_y, a_z), (b_x, b_y, b_z)\bigr) \;:=\; \bigl((a_x, b_x), (a_y, b_y), (a_z, b_z)\bigr). \tag{38.38.3}
 $$
 
-对任意坐标类型 $I$，钉版 Mathlib 的 `Equiv.arrowProdEquivProdArrow` 给出 $(I\to A\times B)\simeq(I\to A)\times(I\to B)$。正向映射取第一、第二坐标函数，逆向映射逐点配对。取 $I=\{x,y,z\}$ 就得到式（38.38.3）的两张映射。 [钉版 Mathlib 等价](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L346-L353)
+对任意坐标类型 $I$ 和依赖于 $i\in I$ 的类型族 $A_i,B_i$，钉版 Mathlib 的 `Equiv.arrowProdEquivProdArrow` 给出 $\prod_{i\in I}(A_i\times B_i)\simeq(\prod_{i\in I} A_i)\times(\prod_{i\in I} B_i)$。正向映射逐点取两个分量，逆向映射逐点配对。取常值类型族和 $I=\{x,y,z\}$，就得到式（38.38.3）的两张映射。 [钉版 Mathlib 等价](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L346-L353)
 
-显而易见，仅凭坐标元组重排便恒有 $\operatorname{zip}_3 \circ \operatorname{unzip}_3 \equiv \mathrm{id}_{(A\times B)^3}$ 与 $\operatorname{unzip}_3 \circ \operatorname{zip}_3 \equiv \mathrm{id}_{A^3\times B^3}$，全程未做一次加法、乘法或除法！将这条纯连线律逐级代回题记的三重裸结构，前几节所有的“神秘常数”与“降秩除法”瞬间水落石出：
+显而易见，仅凭坐标元组重排便恒有 $\operatorname{zip}_3 \circ \operatorname{unzip}_3 \equiv \mathrm{id}_{(A\times B)^3}$ 与 $\operatorname{unzip}_3 \circ \operatorname{zip}_3 \equiv \mathrm{id}_{A^3\times B^3}$，全程未做一次加法、乘法或除法！在任意有有限积的范畴中，分别用同一组投影分量刻画这两张映射。积的泛性质给出相同的互逆恒等式。将这条纯连线律逐级代回题记的三重裸结构，前几节所有的“神秘常数”与“降秩除法”瞬间水落石出：
 
 1. **第一阶 · 裸原砖 $\mathbf{2}^3$（十进制影子 `8`，`1` 块裸砖）**：
    系统唯一起点就是一块 $\mathbf{B} := \mathbf{2}^3 = \{0, 1\}_X \times \{0, 1\}_Y \times \{0, 1\}_Z$。在 `MODEL` 中，它的三根解耦二元轴正是[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)“一点两线”场与三维相对论经典核的原生载体。

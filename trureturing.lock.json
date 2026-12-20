@@ -248,6 +248,32 @@
         "propext"
       ]
     },
+    "D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas": {
+      "module": "D5/S0/Conventions/PairedRadixAddresses",
+      "name": "PairedRadixAddresses.address_formulas",
+      "kind": "theorem",
+      "statement_id": "sha256:447ee8623b3eaa1471e1c5dbf08c12d984eaf6a6c3d47362598e93c6678e31ce",
+      "line": 51,
+      "signature": "theorem address_formulas : let blockAddress",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.block_partition": {
+      "module": "D5/S0/Conventions/PairedRadixAddresses",
+      "name": "PairedRadixAddresses.block_partition",
+      "kind": "theorem",
+      "statement_id": "sha256:447ee8623b3eaa1471e1c5dbf08c12d984eaf6a6c3d47362598e93c6678e31ce",
+      "line": 155,
+      "signature": "theorem block_partition : let size",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Diagonal/EscapeCount.IsEscaped": {
       "module": "D5/S0/Diagonal/EscapeCount",
       "name": "D5.S0.Diagonal.EscapeCount.IsEscaped",
