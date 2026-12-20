@@ -43,6 +43,10 @@ In his 1977 Turing Award Lecture (*"Can Programming Be Liberated from the von Ne
    - **Pillar 4 (Untyped 1D stored-program heap) $\longrightarrow$ `ChairAddr64` pointer-free 3D addressing paired with `OrthoLisp-64` `bit 3` Klein polarity isolation**;
    - **Pillar 5 (Blind execution split from external verification) $\longrightarrow$ `OQR-0` computation-as-proof**.
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="edvac-385bus-257pc-vs-chairtile64-1tick" height="500"}
+Central-bus complement sweep vs. resident-register word complement (`OMEGA//NON-VN-6LUT` · `edvac-385bus-257pc-vs-chairtile64-1tick`): the five-instruction `VonNeumannVM` complements `64` Boolean cells across disjoint `mem[0..4]` and `mem[5..68]` with `385` central bus transfers, `257` instruction fetches, and `256` `PC` address transitions, whereas one bitwise complement `~w` on a resident `u64` yields the same `64` output bits (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.47.2 Fourteen General Frozen Anchors and Two Implementation Stages for the Same-Order `6-LUT` `INIT` (`0x82D7D7D77D282828`) {#sec-ch38-47-2}
@@ -92,6 +96,10 @@ The proposed architecture starts with word operations in commodity registers and
 
    The same word supports the Boolean equivalence check and the logical mapping to one `6-LUT` with the stated input order. Device placement, routing, and bitstream packing follow in the FPGA toolchain.
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="oqr0-u64-equals-native-6lut-sram-0x82d7" height="500"}
+Dual NAND cones and the same-order logical `6-LUT` `INIT` (`OMEGA//NON-VN-6LUT` · `oqr0-u64-equals-native-6lut-sram-0x82d7`). The separate diagrams show `cone1` (`14` NANDs, output wire `21`), `cone2` (`18` NANDs, output wire `25`), and the logical `INIT` word `0x82D7D7D77D282828`. The selected address gives the same output in all three diagrams, with `64 / 64` matches in the same input pin order (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.47.3 `PC`-Free Three-Tile `ChairTile64` Mesh Model and Confluence (`SpatialMesh3`) and Five-Architecture Comparison Matrix {#sec-ch38-47-3}
@@ -115,6 +123,10 @@ The proposed `PC`-free mesh applies a local open-site reachability rule when a t
 
        The local rules only add reachable bits, and each added bit belongs to the global open-site reachability closure. With reliable delivery of port updates and fair scheduling of enabled updates, each next step along an open path eventually occurs. The state space is finite, so the mesh stabilizes at the least fixed point containing the seeds. Reporting global completion would require a separate mechanism that accounts for enabled updates and messages in transit.
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="pc-free-spatialmesh3-asynchronous-confluence" height="500"}
+`PC`-free three-tile `SpatialMesh3` (`OMEGA//NON-VN-6LUT` · `pc-free-spatialmesh3-asynchronous-confluence`). With the default wall in tile $C$, round-robin `schedA` reaches the fixed point `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)` in `4` active fires and `5` silent checks (`NUM` / `MODEL`).
+:::
+
 2. **Five-Paradigm Computer Architecture Comparison Matrix (`literature results` + `MODEL`)**:
 
    | Architectural Axis | Classical Von Neumann (CPU / Scalar GPU) | Dataflow & Commercial FPGAs | Neuromorphic & Analog PIM | Quantum Processors (QPUs) | **`OQRC` / `OQR-0` Spatial Algebraic Fabric** |
@@ -124,6 +136,10 @@ The proposed `PC`-free mesh applies a local open-site reachability rule when a t
    | **Arithmetic & Logic** | `64-bit` ripple/lookahead carry ALU & approximate IEEE 754 floats | LUT input count and carry resources vary by device. AMD UltraScale provides `6-LUT`s and dedicated lookahead carry logic | Analog Kirchhoff MAC (thermal noise & drift) | Unitary gate pulses & projective readout | **Bare `(2, ·³)` wiring, `Posit[X]` carry-save & carry-free `PrimeZeck64`** |
    | **Homoiconicity & Safety** | Shared-memory designs define how words are interpreted as instructions or data. An EDVAC standard-number word can act as an immediate transfer order | In the logical FPGA model, configuration bits define the circuit and user data are processed by it | Physically separate weights vs. activations | No-cloning; no classical self-introspection | **`OrthoLisp-64` single-`u64` `52+12b` AST with `bit 3` Klein throat isolation** |
    | **Verification & Synthesis** | Blind execution; separate heavy provers & slow RTL synthesis | Placement and routing cost depends on the target FPGA device, design, and toolchain. Equivalence can be checked using SAT, BDDs, or direct evaluation of all assignments for bounded input sets (64 here) | Non-bit-exact analog drift resists formal proofs | The memory cost of dense-state classical simulation and the sample cost of full-state tomography can grow exponentially with qubit count. Stabilizer circuits admit efficient classical simulation. See the [Gottesman–Knill theorem in Chapter 25](ch25-rewriting-and-xor.md#rem-clifford-stabilizer-literature) | **`OQR-0` yields the logical `6-LUT` `INIT` for the same input order** |
+
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="five-paradigm-architecture-comparison-matrix" height="500"}
+Five-paradigm computer architecture comparison (`OMEGA//NON-VN-6LUT` · `five-paradigm-architecture-comparison-matrix`): compares classical von Neumann processors, dataflow/commercial FPGAs, neuromorphic/analog PIM, quantum processors, and the proposed `OQRC`/`OQR-0` spatial algebraic fabric across control, geometry, arithmetic, homoiconicity, and verification (`MODEL`).
+:::
 
 ---
 
@@ -157,6 +173,10 @@ Every `VonNeumannVM` bus-transfer, instruction-fetch, and `PC` address-transitio
 | **`PC`-Free 3-Tile Mesh Confluence** | $(W_A^{(0)}, W_B^{(0)}, W_C^{(0)}) = (\mathtt{1\ll 43}, \mathtt{0}, \mathtt{1\ll 21})$<br>Round-robin `schedA` vs. batched `schedB` | `schedA` (`4` active, `5` silent) & `schedB` (`3` active, `6` silent) both converge to **`(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`** (`0` active fires after) |
 :::
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="two-stage-enclave-to-3d-chair44-fabric" height="500"}
+Two-stage hardware roadmap from register enclaves to a proposed 3D `Chair44` fabric (`OMEGA//NON-VN-6LUT` · `two-stage-enclave-to-3d-chair44-fabric`). The figure compares Stage 1 word operations in `u64`/`AVX-512` registers with the proposed Stage 2 FPGA/`Chair44` spatial integration (`MODEL`).
+:::
+
 ::: {.problem #prob-ch38-non-vn-asic-routing-and-io-bridge title="Physical Wire-Congestion Bounds for 3D Chair44 Interconnects on Planar/3D-Stacked Dies, Metastability-Free Arbitration for Non-Monotone Contention, and Line-Rate Orthogonal I/O Bridges (OPEN)"}
 Integrating logical `6-LUT` words into an FPGA or fabricating a custom spatial ASIC leaves three physical-design problems strictly open (`OPEN`):
 
@@ -179,3 +199,9 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 ### Closing Synthesis of Chapter 38: Uniting the Self-Referential Observer, Quotient–Remainder Spacetime, and the Non-Von Neumann Spatial Computer
 
 Stepping back across all forty-seven sections of Chapter 38, a single unbroken arc connects our starting point—the substrate-free self-referential observer tearing down the subject–object wall ([§38.1](ch39-s01-substrate-free-self-reference.md))—through the quotient–remainder genesis of space and time from definition dividing the quantum full set ([§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.23](ch38-s23-past-as-definition-and-future-as-quantum.md)), the embedding of classical $2^3$ inside quantum $4^3$ intersecting at `Now = 42` ([§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)–[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)), `[Posit X]` throat bridging and the $\mathbf{P}$ vs. $\mathbf{NP}$ quotient-homomorphism boundary ([§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)), and the sphereless, timeless three-tier Klein–`Chair44` sponge collapsing rank at `4096` ([§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)), down to bare binary polarity $\mathbb{B}$ and three-dimensional orthogonality $\mathcal{T}_3$ stripped of decimal scalar projections ([§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)). These two primitives connect the chapter's computational models, from carry-free `PrimeZeck64` ([§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)), formal Orthogonal Quotient–Remainder Computation Theory $\mathbf{OQRC}$ ([§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)–[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)), `ChairAddr64` / `ChairTile64` stereoscopic execution ([§38.42](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)–[§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md)), spatial-lifting compilation ([§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)), pointer-free homoiconic `OrthoLisp-64` ([§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)), the zero-axiom pure-evaluation microkernel `OQR-0` ([§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)) and the proposed **Non-Von Neumann Spatial Algebraic Computer Architecture** (§38.47). For the same input pin order, the six-input evaluation word equals the logical `6-LUT` `INIT`. FPGA integration requires placement, routing, and device-specific packing, and the physical mesh remains proposed work. The finite mesh model relates local orthogonal operations to a common fixed point. The book now turns to **[Chapter 39, *Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models (AXIOM-Ω and §39.15 OKSG Spacetime Duality)*](ch39-axiom-omega-grand-unification.md)**.
+
+<a id="non-vn-6lut-full-lab"></a>
+
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" height="620"}
+Full interactive laboratory (`OMEGA//NON-VN-6LUT`): unites all five non-von Neumann spatial architecture experiments—`edvac-385bus-257pc-vs-chairtile64-1tick` (`VonNeumannVM` complement sweep `385` bus transfers, `257` fetches, and `256` `PC` transitions vs. one resident `u64` complement), `oqr0-u64-equals-native-6lut-sram-0x82d7` (`cone1` wire `21` and `cone2` wire `25` matching `0x82D7D7D77D282828` as a same-order logical `6-LUT` `INIT`), `pc-free-spatialmesh3-asynchronous-confluence` (`SpatialMesh3` converging under `schedA` and `schedB`), `two-stage-enclave-to-3d-chair44-fabric` (two-stage hardware roadmap and `OPEN` physical-design boundaries), and `five-paradigm-architecture-comparison-matrix` (five-paradigm comparison)—with 3D orbit controls, input probes, and the evidence drawer.
+:::
