@@ -408,6 +408,14 @@ For a specified $\delta>0$, both correcting laws admit that margin exactly when 
 
 For the strict-tail quantization below, take $c=w(H)$. If the quantization sites also satisfy $u>H$, both sector-time laws are supported on $(0,c]$. A fixed residual from the retained part $u\le H$ is carried by times in $[c,\infty)$. These are the support conditions required to test the margin in the same-tolerance comparison.
 
+#### A nonnegative residual prescribes the correcting mass
+
+Let the finite correcting measure $P$ be carried by $(0,c]$ and the finite nonnegative residual measure $Q_*$ by $[c,\infty)$, with $c>0$. Write $R(t)=\int K_t\,dQ_*$ and $d=Q_*(\mathbb R)$. If $d\le\Delta P(\mathbb R)$, one measurable profile among those satisfying $0\le h\le\Delta$ and $\int h\,dP=d$ minimizes $|\int K_t h\,dP-R(t)|$ at every $t\ge0$. It takes the full cap above a cutoff $q\in[0,c]$, vanishes below it, and takes a value in $[0,\Delta]$ at $q$ that gives the exact mass $d$. This includes an atom at the cutoff. [Optimal cutoff for one-sided corrections](lean:D5/S3/Geometry/ProbabilityTransport/OneSidedSurvivalCorrection.exists_optimal_cutoff)
+
+At each fixed threshold, $K_t$ is nondecreasing on positive times. Extend it to be zero at zero, then subtract its value at $q$. The centered kernel and the difference between the cutoff profile and any competitor have the same weak sign. Both profiles have the same mass, so centering preserves the difference of their reads. Meanwhile every feasible correction reads at most $dK_t(c)$, and $R(t)\ge dK_t(c)$. The largest correction read therefore gives the smallest absolute error, and the same cutoff minimizes the uniform error.
+
+The largest error can lie inside the interval. Take $c=1$, let $P$ be unit mass at $1/2$, let $Q_*$ be unit mass at $1$, and set $\Delta=1$. The mass condition forces the correction to take its cap at the single atom. The error is zero at $t=0$ and for $t\ge1$, and is $1/2$ at $t=1/2$. For mixed-sign residuals from the retained portion, the sign of the error and the choice of an optimal profile still require analysis.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.

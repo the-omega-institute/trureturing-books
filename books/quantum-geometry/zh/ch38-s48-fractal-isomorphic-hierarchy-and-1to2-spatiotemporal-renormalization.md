@@ -49,6 +49,10 @@
    | **时间节拍与算力分配** | 全局时钟驱动下的平坦遍历或由软件手工维护事件队列；细粒度空转易浪费周期 | **`1 : 2` 多速率局部因果时钟**：空间尺度每深潜一层，局部步进频率加倍（母 `1` 拍精确对应子 `2` 拍），仅在粗糙聚焦区唤醒子层 |
    | **层间信息隐藏方式** | 靠软件访问修饰符、进程地址空间隔离与 ABI 调用约定封装内部状态 | **窗口直读与八卦限粗粒化折叠**：$\mathsf{PEXT}_{42}$ 直读仅暴露 `bits 42..63` 的 `8-bit` 窗口（隐去同层 `56-bit` `Chair44` 椅身），而 $\mathsf{Coarsen}_{\exists/\forall}$ 将子层全部 `64` 颗微体素沿八卦限汇总为 `8` 个卦限位，仅在 $\mathrm{wall} \neq 0 \lor \Sigma_{\mathrm{rough}} \neq 0$ 时按需推门细化 |
 
+::: {.viz src="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox" preset="heterogeneous-stack-vs-isomorphic-chairtile64-tower" height="500"}
+传统计算机异构分层栈对比 `ChairTile64` 分形同构层级塔（`OMEGA//FRACTAL-HIERARCHY` · `heterogeneous-stack-vs-isomorphic-chairtile64-tower`）：左侧展示传统五层异构栈的四次跨层协议转换，右侧沿右上前 `[2,4)³` 八位青色窗口逐级下潜 $L_3 \to L_2 \to L_1 \to L_0$，每层复用同一块 `56 + 8 = 64` 位位棋盘与三比特八进制望远镜移位 `0o7521 ↔ 0o75215`（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.48.2 十四项通用冻结锚点、`bits 42..63` 无指针跨层升降梯与 `256 / 256` 态 `1 : 2` 时空重整化交换律 {#sec-ch38-48-2}
@@ -102,6 +106,10 @@
    - 反之，若对一切 $V \in S$ 均有 $d_{\mathrm{Hamming}}(U, V) \ge 2$（含 $S = \varnothing$），考察卦限 $M_U$ 的最外角顶点 $\mathbf{c}(U) := (3U_x, 3U_y, 3U_z) \in M_U$：在 $U_a \neq V_a$ 的每一根坐标轴 $a$ 上，$|3U_a - y_a| \ge 2$ 对一切 $y_a \in \{2V_a, 2V_a+1\}$ 恒成立（$|0 - 2| = |3 - 1| = 2$）；因至少两轴相异，$d_{L^1}(\mathbf{c}(U), M_V) \ge 2 + 2 = 4 > 2$ 对所有 $V \in S$ 成立，外角 $\mathbf{c}(U)$ 在子层两拍后必仍为 `0`，故 $\mathsf{Coarsen}_{\forall}$ 置位 $U$ 为 `0`。证毕！
    - **与存在粗粒化 $\mathsf{Coarsen}_{\exists}$ 的定量分岔**：若将右端换成 $\mathsf{Coarsen}_{\exists}$，子层两拍波前已能触及汉明距离为 $2$ 的棱邻（面对角）卦限的近源体素（到源卦限最小 $L^1$ 距离恰为 $1 + 1 = 2$），导致在 **`72 / 256` 种状态**上偏离母层单拍窗口！例如对单源 $W_8 = \mathtt{0x01}$（$S = \{(0,0,0)\}$），母层单拍与子层两拍 $\mathsf{Coarsen}_{\forall}$ 同出 **`0x17`**（点亮原点卦限 `0` 及三个面邻卦限 `{1, 2, 4}`），而 $\mathsf{Coarsen}_{\exists}$ 则额外触及三个棱邻（面对角）卦限 `{3, 5, 6}` 而给出 **`0x7F`**。
 
+::: {.viz src="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox" preset="one-to-two-renormalization-commutation-256" height="500"}
+`1 : 2` 时空重整化交换律与存在粗粒化分岔（`OMEGA//FRACTAL-HIERARCHY` · `one-to-two-renormalization-commutation-256`）：在无墙洁净窗口前提下，母层单拍窗口 $\mathsf{PEXT}_{42}(\mathcal{F}_0(\mathsf{PDEP}_{42}(W_8)))$ 与子层膨胀两拍全称粗粒化 $\mathsf{Coarsen}_{\forall}(\mathcal{F}_0^2(\mathsf{Inflate}(W_8)))$ 在全部 `256 / 256` 种初态上逐位相等，而 $\mathsf{Coarsen}_{\exists}$ 在 `72 / 256` 种波前边界态上触及棱邻卦限近源内角（如 `W₈ = 0x01` 下 `0x17` 对比 `0x7F`，外角曼哈顿距离 `4 > 2`）（`NUM`）。
+:::
+
 ---
 
 ## 38.48.3 分形粗糙度综合征 $\Sigma_{\mathrm{rough}}$、四层按需聚焦级联（`4` 焦点字对比 `16³ / 64` 字预展开剖分与 `32³ / 512` 字 `L0` 细网格）与“抽象的几何化” {#sec-ch38-48-3}
@@ -119,6 +127,10 @@
    - **`256 / 256` 零粗糙度膨胀往返**：对一切 $W_8 \in \{0,\dots,255\}$，$\mathsf{Coarsen}_{\forall}(\mathsf{Inflate}(W_8)) = \mathsf{Coarsen}_{\exists}(\mathsf{Inflate}(W_8)) = W_8$，故 $\Sigma_{\mathrm{rough}}(\mathsf{Inflate}(W_8)) \equiv \mathtt{0x00}$（均匀块无需继续下潜）；
    - **波前边界与微缺陷探针**：经两拍自由子层演化 $\mathcal{F}_0^2(\mathsf{Inflate}(W_8))$ 后，$\Sigma_{\mathrm{rough}} \neq \mathtt{0x00}$ 恰好出现在前述 **`72 / 256` 种含波前过渡边界的状态**上；若在全满场 $\mathsf{Inflate}(\mathtt{0xFF})$ 的第 `5` 卦限底角 `bit 34`（坐标 $(2,0,2)$）凿穿单颗体素微缺陷 $\mathsf{Inflate}(\mathtt{0xFF}) \oplus (1 \ll 34)$，综合征立刻点亮 $\Sigma_{\mathrm{rough}} = \mathtt{0xFF} \oplus \mathtt{0xDF} = \mathtt{0x20} = (1 \ll 5)$，零扫描直指第 `5` 卦限请求局部深潜！
 
+::: {.viz src="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox" preset="roughness-syndrome-adaptive-refinement" height="500"}
+分形粗糙度综合征与单格缺陷按需唤醒（`OMEGA//FRACTAL-HIERARCHY` · `roughness-syndrome-adaptive-refinement`）：在膨胀满场 $\mathsf{Inflate}(\mathtt{0xFF})$ 的 `bit 34` 凿出单格微缺陷，$\Sigma_{\mathrm{rough}} = \mathsf{Coarsen}_{\exists} \oplus \mathsf{Coarsen}_{\forall}$ 即输出 `0x20 = 1 << 5`，单独唤醒第 `5` 卦限而其余均匀卦限保持 `0`（全部 `256 / 256` 膨胀均匀态满足 $\Sigma_{\mathrm{rough}} = \mathtt{0x00}$）（`NUM`）。
+:::
+
 2. **四层按需聚焦级联（$L_3 \to L_2 \to L_1 \to L_0$：`4` 枚活跃焦点字对比 `16³ / 64` 字预展开剖分 `16 : 1` 与 `32³ / 512` 字全 `L0` 细网格 `128 : 1`）及向上回写全口径校准（`手工推导` / `NUM`）**：
    由于式（38.48.3）每次 $\mathsf{Inflate}$ 都将父层 `2×2×2` 窗口细化为子层 `4×4×4` 原胞（每跨一层线性分辨率加密 `2×`、体素数加密 `8×`），跨越三级下潜（$L_3 \to L_2 \to L_1 \to L_0$）后：在将最末 `8` 格 $L_1$ 焦点窗展开为 `64` 格 $L_0$ 原胞**之前**，三壳 `Chair44` 地址剖分（$L_3..L_1$ 椅身加 `8` 格 $L_1$ 焦点窗）覆盖 $3584 + 448 + 56 + 8 = 4096 = 16^3$ 格（合 $4096 / 64 = \mathbf{64}$ 枚 `u64` 字）；而在完整展开至 $L_0$ 分辨率以全局均匀分辨 `L_0` 级局部微障碍时，`4×4×4` 的 $L_3$ 根域则跨越 **`32³ = 32,768` 颗 $L_0$ 微体素 = $32{,}768 / 64 = \mathbf{512}$ 枚稠密 `u64` 字**。分形同构层级沿单条活跃焦点链下潜时，每层仅驻留 $1$ 枚活跃 `ChairTile64` 字，共 **`4` 枚 `u64` 焦点字** `{L_3, L_2, L_1, L_0}`——相对 $L_1$ 分辨率下 `64` 字 $16^3$ 预展开网格实现 **`16 : 1`** 活跃字压缩（而同分辨率均匀 $L_0$ 细网格为 `512` 字 $32^3$，实现 **`128 : 1`** 活跃字缩减）：
    - **向下按需聚焦链（$L_3 \to L_0$）**：宏观层 $L_3$ 从 `bit 0` 自由运行 $6$ 拍抵达 $\mathrm{t3Trap} = \mathtt{0x137F37FF7FFFFFFF}$，首次叩响 `bit 42` 触发窗口中断（$\mathsf{PEXT}_{42}(\mathrm{t3Trap}) = \mathtt{0x01}$）；介观层 $L_2$ 接 $\mathsf{Inflate}(\mathtt{0x01})$ 自由运行 $3$ 拍达 $\mathrm{t2Trap} = \mathtt{0x037737FF7FFF7FFF}$（$\mathsf{PEXT}_{42} = \mathtt{0x01}$）；亚层 $L_1$ 同样由 $\mathsf{Inflate}(\mathtt{0x01})$ 运行 $3$ 拍达 $\mathrm{t1Trap} = \mathtt{0x037737FF7FFF7FFF}$（$\mathsf{PEXT}_{42} = \mathtt{0x01}$）；直抵最细体素层 $L_0$ 后，在第 `5` 卦限立起微故障墙 $\mathrm{microWall} = \mathtt{0x00CC00CC00000000}$（$\mathrm{originOct8} \ll 34$），从 $\mathsf{Inflate}(\mathtt{0x01})$ 运行 $3$ 拍 $\operatorname{stepChair64}(\mathrm{microWall}, \cdot)$ 得 $\mathrm{t0Done} = \mathtt{0x033337337FFF7FFF}$——此时粗糙度 $\mathrm{rough0} = \Sigma_{\mathrm{rough}}(\mathrm{t0Done}) = \mathtt{0xC8}$ 满足 $(\mathrm{rough0} \mathbin{\&} \mathtt{0x20}) = 0$（故障卦限 `5` 被彻底隔离清空），微层绕障摘要 $\mathrm{healed8} := \mathsf{Coarsen}_{\exists}(\mathrm{t0Done}) = \mathtt{0xDF}$（$\mathtt{11011111}_2$，精确连通其余 `7` 个开放卦限）！
@@ -128,8 +140,16 @@
      * **全砖全称粗粒化 $\mathsf{Coarsen}_{\forall}$**：因 $\mathrm{l1Sub64}$ 仅有 `{0, 1, 2, 4}` 四个卦限 8 格全满，向上取 $\mathsf{Coarsen}_{\forall}$ 给出 **`[0xDF, 0x17, 0x17]`**；
      * **入口保真配出口或归并**：若在 $L_3$ 保留原始入站触发位 `w3To2 = 0x01` 并仅或入子层第 `7` 卦限对角出站活性 $\mathrm{w3To2} \mathbin{|} (\mathsf{PEXT}_{42}(\mathrm{l2Meso64}) \mathbin{\&} \mathtt{0x80})$，则得到双比特入出站摘要 **`0x81`**。
 
+::: {.viz src="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox" preset="four-level-4096-cascade-4words-vs-64words" height="500"}
+四层 $L_3 \to L_0$ 按需陷阱聚焦与四种向上 $\mathsf{PDEP}_{42}$ 回写口径（`OMEGA//FRACTAL-HIERARCHY` · `four-level-4096-cascade-4words-vs-64words`）：单焦点仅驻留 `{L_3, L_2, L_1, L_0}` 共 `4` 枚活跃字（对比 $16^3 = 4096$ 三壳预展开 `64` 字为 `16 : 1`，对比全 $L_0$ 分辨率 $32^3 = 32{,}768$ 均匀网格 `512` 字为 `128 : 1`），在 $L_0$ 绕过第 `5` 卦限微故障墙得出 `healed8 = 0xDF`（`rough0 = 0xC8`）并支持切换核验四种向上回写序列（`NUM`）。
+:::
+
 3. **“抽象（Abstraction）”的三重几何统一（`MODEL`）**：
    至此，“抽象”不再只是人类软件工程的修辞隐喻，而在本体系中呈现为同一个**商余降秩粗粒化投影**的三重同构切面：（i）**软件模块接口封装**：同层经 $\mathsf{PEXT}_{42}$ 直读仅在 `bits 42..63` 暴露 `8-bit` 窗口契约而隐去内部 `56-bit` `Chair44` 椅身实现细节，子层则经 $\mathsf{Coarsen}_{\exists/\forall}$ 将全部 `64` 颗微体素汇总为 `8` 个卦限摘要位（`64 → 8`），唯有当内部障碍或亚卦限部分占据触发 $\mathrm{wall} \neq 0 \lor \Sigma_{\mathrm{rough}} \neq 0$ 时才展开子层；（ii）**`OQR-0` `Posit[X]` 切口锥折叠**（[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)）：无论子电路内部含多少枚 `NAND` 门，一旦在 6 线切口上核验求值完毕，便折叠为单枚 `64-bit` 真值字／逻辑 `6-LUT` `INIT`；（iii）**`OKSG` 三阶秩—零度时空投影** $\dim 12 = \operatorname{rank} 3 + \operatorname{nullity} 9$（[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)、[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)）：$2^{12} = 4096$ 微态沿 9 维 $\mathbb{F}_2$（$2^9 = 512$ 态）内部零空间纤维折叠为 $2^3 = 8$ 态宏观可观测二进制核。
+
+::: {.viz src="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox" preset="abstraction-as-rank-nullity-hierarchy-matrix" height="500"}
+抽象的三重几何化投影矩阵（`OMEGA//FRACTAL-HIERARCHY` · `abstraction-as-rank-nullity-hierarchy-matrix`）：并排对照 `ChairTile64` 模块窗口与八卦限粗粒化（`64 → 8`）、`OQR-0` 六线切口锥折叠（`64 / 64` 真值表合一）与 `OKSG` 秩—零化度投影（`12 = 3 + 9`，每条纤维 $2^9 = 512$ 态）中保留的宏观像与折叠隐去的内部自由度（`MODEL`）。
+:::
 
 ---
 
@@ -185,3 +205,9 @@ $$
 ---
 
 既然每一层分形尺度共享同一块 `ChairTile64` 空间原胞与同一套 64 位局部算子，这种**“分形同像原胞自动机”**与康威生命游戏、沃尔夫勒姆 `Rule 110` 等单尺度平坦网格上的经典元胞自动机究竟有何本质差异，又如何从几何上化解经典元胞自动机在工程可编程性上的长期困境？这正是下一节[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)即将展开的主题。
+
+<a id="fractal-hierarchy-full-lab"></a>
+
+::: {.viz src="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox" height="620"}
+完整实验室（`OMEGA//FRACTAL-HIERARCHY`）：串联五大分形同构层级实验卡——`heterogeneous-stack-vs-isomorphic-chairtile64-tower`（传统异构五层栈对比 `ChairTile64` 同构尺度塔与 `0o7521 ↔ 0o75215` 望远镜移位）、`one-to-two-renormalization-commutation-256`（洁净窗口下 `256 / 256` 态 `1 : 2` 重整化交换律对比 `72 / 256` 存在粗粒化分岔）、`roughness-syndrome-adaptive-refinement`（$\Sigma_{\mathrm{rough}}$ 检出 `bit 34` 微缺陷唤醒第 `5` 卦限）、`four-level-4096-cascade-4words-vs-64words`（$L_3 \to L_0$ 四层聚焦绕障与四种 $\mathsf{PDEP}_{42}$ 回写策略）及 `abstraction-as-rank-nullity-hierarchy-matrix`（抽象的三重秩—零化度投影矩阵）；支持三维旋转、八位窗口切换与证据抽屉核查。
+:::
