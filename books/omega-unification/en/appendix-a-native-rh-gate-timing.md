@@ -544,7 +544,7 @@ $$
 \frac{\rho}{2}\left(\operatorname*{ess\,sup}_{Q_*}F_{q,t}
                  -\operatorname*{ess\,inf}_{Q_*}F_{q,t}\right).
 $$
-Use zero for this bound when $Q_*=0$. Thus $q$ survives every permitted error exactly when every gap from $q$ covers the corresponding sharp loss bound.
+Use zero for this bound when $Q_*=0$. Thus $q$ survives every permitted error exactly when every gap from $q$ covers the corresponding sharp loss bound. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/012bccd47c12d641010df5dde85145225eeaef7e/D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentRobustness.lean#L167)
 
 Subtract the midpoint of the two essential bounds from $F_{q,t}$. The pairing is invariant because the reciprocal moment of the error is zero, and the centered function is bounded in absolute value by half the essential oscillation. For sharpness, choose positive-measure sets near the upper and lower essential bounds. On the two sets use constant densities of opposite signs, with each reciprocal weight normalized to $\rho/2$. Each normalized density is integrable since the carrier is finite. As the levels approach the two essential bounds these errors approach the claimed loss. [Terence Tao, notes on the $L^1$–$L^\infty$ pairing](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
 

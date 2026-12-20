@@ -544,7 +544,7 @@ $$
 \frac{\rho}{2}\left(\operatorname*{ess\,sup}_{Q_*}F_{q,t}
                  -\operatorname*{ess\,inf}_{Q_*}F_{q,t}\right).
 $$
-零载体时该界取零。因此 $q$ 在每个允许的扰动下保持为最小点，当且仅当 $q$ 与每个竞争阈值之间的原残差差值都至少为相应的锐界。
+零载体时该界取零。因此 $q$ 在每个允许的扰动下保持为最小点，当且仅当 $q$ 与每个竞争阈值之间的原残差差值都至少为相应的锐界。 [Lean 等价判据](https://github.com/the-omega-institute/trureturing/blob/012bccd47c12d641010df5dde85145225eeaef7e/D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentRobustness.lean#L167)
 
 从 $F_{q,t}$ 中减去本质上、下界的中点。由于误差的倒数加权积分为零，配对积分不变，且中心化后的绝对值以上、下界之差的一半为上界。为验证锐性，在本质上界和下界附近各取一个正测度集合，分别采用符号相反的常量密度，使各自的倒数加权大小都为 $\rho/2$。有限载体保证两个密度可积。让所取水平分别趋近上、下界，这些误差能使差值减少量任意接近该界。[陶哲轩，$L^1$ 与 $L^\infty$ 的配对积分讲义](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
 
