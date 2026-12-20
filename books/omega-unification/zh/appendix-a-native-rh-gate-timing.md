@@ -606,6 +606,14 @@ $$
 
 应用到 zeta 零点时，共轭配对正负纵坐标并保留解析多重度。取 $x\ge1$ 和 $y=\log x$，冻结的临界线定理令引理 4 中的 $\delta=\Re\rho-1/2$ 为零。因此，原文的完整零点和等于正负纵坐标密度和的 $2\pi$ 倍。若 $L(x,T)$ 是原文完整零点和的平方模在 $[0,T]$ 上的积分，则未归一化的 Lorentz 对和 $\sum_{0<\gamma,\gamma'\le T}m_\gamma m_{\gamma'}\cos((\gamma-\gamma')\log x)\,4/(4+(\gamma-\gamma')^2)$ 与 $L(x,T)/(2\pi)$ 的差的绝对值至多为 $\log^3(T+3)$ 的常数倍，常数与 $x$ 无关。单位频带的上界还需要通过素数侧均方估计 $L(x,T)$。 [完整零点和的能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
+在单位频带估计的算术一侧，任取自然数截断 $N$、实数 $T\ge2$ 和复系数 $a_n$。有限多项式 $P_N(t)=\sum_{n=1}^N a_n e^{-it\log n}$ 满足
+$$
+\int_0^T |P_N(t)|^2\,dt\le 32\pi\sum_{n=1}^N(T+n)|a_n|^2.
+$$
+尺度为 $1/T$ 的 Fejér 核在 $[0,T]$ 上至少为 $1/(8\pi T)$。它的三角形傅里叶变换消去 $|\log m-\log n|>1/T$ 的配对。固定正整数 $n$，有贡献的 $m$ 满足 $|m-n|\le2n/T$，因此这一行最多含 $1+4n/T$ 个整数。配对的对称性与不等式 $2|a_ma_n|\le |a_m|^2+|a_n|^2$ 给出长度权重。[有限 Dirichlet 均方上界](lean:D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare.length_weighted_mean_square)
+
+若 $\sum_{n\ge1}|a_n|$ 与 $\sum_{n\ge1}(T+n)|a_n|^2$ 都有限，则第一项和控制 $[0,T]$ 上各个部分多项式的模。由支配收敛，不等式传到无穷级数。对正向素数项，系数取 $a_n=\Lambda(n)\min(n/x,x/n)/\sqrt n$，其中 $x\ge1$。带权 $T+n$ 的和需要在所用的 $x$ 范围内给出一致的算术上界。还需分别估计显式公式的其余各项，才能控制整个能量。当 $T$ 充分大且 $1\le x\le T$ 时，式 (2.19) 给出了完整右端能量 $R(x,T)$ 更精细的渐近式。[式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
