@@ -313,3 +313,108 @@ The tangent bound \(\sin x\le(1+x-\pi/4)/\sqrt2\) on \([0,\pi/2]\) gives
 \frac{99}{100}\bigl(\pi/2+(\sqrt2-1)x\bigr)^2\ge 2(1+\sin x)=2f(\theta).
 \]
 The replay checks a rational quadratic lower bound for this inequality by its negative discriminant and positive leading coefficient. This proves the deficit bound. The single-arc estimate \(L_j\ge C_{\rm arc}D_j\) then gives the actual-length bound.
+
+## Continuous native trajectories for the corrected RH kernel
+
+`ARGUED / CERT` Let K be the complete corrected RH kernel, M=K(0)>0, and U=M−K. On a sufficiently short fixed span H, assume U′>0, K″(a)>0, and K″(a)=1/(2a)+O(1) for 0<a≤H. A continuous native path may wait at a vertex and execute an original gate along its prescribed strictly regular acute minor inverse-Gauss arc. Observations use the same parameter as traversal. The infimum of expected actual arclength at uniform signed Gram error δ on [0,H]² is of order Θ_H(log(1/δ)) as δ↓0 over this full regular-belt class. Globally stationary realizations also have this optimal order. One construction simultaneously attains the optimal length order and has a uniform actual speed bound O_H(1/δ).
+
+Put ρ₀=1/√2−1/2. For any D∈(0,1), choose two scalar-zero unit normals q₀ and q₁ at signed deficit D. They can be chosen so that address 30030 sends q₀ to q₁ and address 1 returns q₁ to q₀. Indeed, conjugation by b=(1+i+j+k)/2 cycles i,j,k and fixes n=(i+j+k)/√3. For a unit e perpendicular to n in imaginary space, take q₀=√(1−2D/3)n+√(2D/3)e and q₁=b q₀ b⁻¹. The planar rotation is 2π/3, so ⟨q₀,q₁⟩=1−D. Their common waist arc has actual length
+
+  ℓ(D)=ρ₀ arccos(1−D) ≤ C√D.
+
+A width a has a uniformly shifted grid with independent fair labels at its cells. Its pairwise conditional expected deficit at lag x≥0 is [D(a)/2] min(x/a,1). Use the width density 2aK″(a)/(MD(a)) on (0,H) and the atom 2HU′(H)/(MD(H)) at H. Provided this mass is at most one, assign its complement to a constant path. Omitting widths below η and putting their mass on constant paths adds uniform signed Gram error
+
+  δ_cut(η)=[U(η)−ηU′(η)]/M
+            =(1/M)∫₀^η aK″(a) da
+            =η/(2M)+O(η²).
+
+Traverse the native waist arc after each changed cell boundary at a common actual speed V. The traversal lasts s(a)=ℓ(D(a))/V. If s(a)≤a then every traversal ends by the next boundary. Uniform phase and independent labels yield a globally stationary continuous path. Couple it with the jump path using exactly the same phase and labels. At a fixed observation time the probability of an active traversal is s(a)/(2a). This is the probability s(a)/a of a boundary in the preceding s(a) time units times the probability 1/2 of a changed label. Both observations agree with their jump states whenever neither falls during traversal. Every state of both paths lies on the same short waist arc, where every pair has signed overlap in [1−D(a),1]. A union bound thus limits the conditional Gram discrepancy by D(a)s(a)/a at any pair of times. Integrating this estimate against the original width density and atom gives the additional uniform error bound
+
+  δ_motion ≤ (2/(MV))[∫_η^H K″(a)ℓ(D(a)) da + U′(H)ℓ(D(H))].
+
+For the uniform speed bound, fix d∈(0,1) and set D(a)=d(a/H)^(2/3). Using bounded aK″(a) and ∫₀ᴴ(a/H)^(−2/3) da=3H, the uncut nonconstant probability is at most a constant times [H+HU′(H)]/d. The derivative asymptotic U′(H)=(1/2)log(1/H)+O(1) makes this less than one for sufficiently small H. The integrand in the motion bound is O_H(a^(−2/3)), hence integrable at zero. Choose η with δ_cut(η)=δ/2, so η is comparable to δ. A speed V of order 1/δ with a sufficiently large H-dependent constant makes δ_motion≤δ/2. It also ensures s(a)≤a for a≥η since sup_(a≥η) ℓ(D(a))/a=O_H(η^(−2/3)).
+
+For the length upper bound take the fixed deficit D(a)=d and H short enough for 2U(H)/(Md)≤1. At cutoff η comparable to δ the motion integral is O_H(log(1/δ)). A speed of order log(1/δ)/δ with a sufficiently large H-dependent constant meets both the motion tolerance and the nonoverlap condition. The expected actual speed at each time conditional on a is V·s(a)/(2a)=ℓ(d)/(2a). Integrating in time counts fractional arcs at both ends of [0,H]. Integrating again against the width law gives the exact expected actual length of this construction,
+
+  E L_[0,H] = (H/M)(ℓ(d)/d)[∫_η^H K″(a) da+U′(H)]
+            = (H/M)(ℓ(d)/d) U′(η),
+
+which has order O_H(log(1/δ)).
+
+The speed and length orders can be achieved by the same full-belt path. Use the small-deficit gate 10010 and its inverse, address 3. In the cusp construction Q*=(1+i)/√2, the initial and final normals are Q*(√(1−D)+√D j) and Q*(√(1−D)+√D k). They have deficit D and the same scalar height √(1−D)/√2. The squared crest lies below 1/2 by D/(4−2D). The actual arc length satisfies
+
+  ℓ_c(D)=D/(2√2)+O(D^(3/2)).
+
+Indeed, the radial length is (1+O(D)) times the total height variation 2√((1−D)/2)[(1−D/2)^(−1/2)−1], and the integrated transverse speed is O(D^(3/2)). The forward and inverse arcs occupy the same geometric arc, so all of the conditional phase and error estimates above apply with ℓ_c in place of ℓ.
+
+Fix a sufficiently small d>0 and set D(a)=d(a/H)^(1/2). The uncut probability bound now uses ∫₀ᴴ(a/H)^(−1/2) da=2H, and it is below one for sufficiently short H. Since ℓ_c(D)=O(D), the integrand K″(a)ℓ_c(D(a)) is O_H(a^(−1/2)). The inequality s(a)≤a only requires V≥sup_(a≥η)ℓ_c(D(a))/a=O_H(η^(−1/2)). At δ_cut(η)=δ/2, a common speed V=O_H(1/δ) therefore gives the required tolerance. Its expected actual length is exactly
+
+  (H/M)[∫_η^H K″(a)ℓ_c(D(a))/D(a) da + U′(H)ℓ_c(D(H))/D(H)].
+
+Here ℓ_c(D(a))/D(a)=1/(2√2)+O_H(a^(1/4)), so this particular construction has expected actual length [H/(4√2 M)]log(1/δ)+O_H(1). In particular, it reaches the optimal order in actual length while keeping the stated uniform speed bound.
+
+For a universal lower bound, let an interval contain observations on a continuous native path anywhere in the regular belt. If both lie on one execution, the intervening path is one partial arc. In the general case, retain at most two end fragments and the full gate word between them. Repeated unit-normal vertices in the full word can be removed with no increase in length and no change in the endpoint normals of the full word. The full word belongs to a single bilateral Hurwitz orbit of size at most 288, leaving at most 287 full arcs and at most 289 arcs including the fragments. For a gate itinerary with infinitely many nonconstant full arcs on an interval, each has length bounded below by the smallest positive arc length in the fixed orbit. The interval length is then infinite.
+
+The single-arc estimate L≥C_arc(1−cos θ) also holds for a partial acute regular arc. Apply the squared chord inequality to the sum of the at most 289 chord vectors after loop deletion. For any interval I, with signed deficit D_I of its observations, this gives
+
+  D_I ≤ (289/C_arc)L_I.
+
+For an equal n-partition of [0,H], the uniform Gram tolerance implies
+
+  E L_[0,H] ≥ (C_arc/289)n[U(H/n)/M−δ].
+
+The cusp gives U(x)=(x/2)log(1/x)+O(x). Taking n=⌊1/δ⌋ proves the lower bound [H C_arc/(578 M)]log(1/δ)−O_H(1). This argument applies without stationarity. Together with the stationary constructions, this proves the sharp logarithmic order for synchronized continuous native paths.
+
+A bound using C_native holds for the leading coefficient of the continuous length infimum. Fix a native word with deficit D_*>0 and length L_* such that L_*/D_*<C_native+ε. For grid widths a≤a₀ use this word between its two endpoint labels, and use the inverse word on the reverse transition. At larger widths and at the H atom use a fixed short waist arc of deficit d with 2U(H)/M<d<1. For sufficiently small a₀>0 the width law still has mass at most one, since replacing the background transfer changes the mass by
+
+  (2/M)(1/D_*−1/d)∫₀^a₀ aK″(a) da,
+
+which tends to zero with a₀. Observe the word continuously along all its component arcs at one actual speed V when the label changes. The coupling again has probability at most s(a)/a that either observation lies in traversal, where s(a) is its total traversal length divided by V. Signed overlaps lie in [−1,1], so the conditional overlap discrepancy is at most 2s(a)/a. In the integrated bound the carrier deficits are fixed positive constants at their respective ranges. The integrated error is O_{H,W}(log(1/η)/V), and nonoverlap requires V=Ω_{H,W}(1/η). Choose η with δ_cut(η)=δ/2 and V a sufficiently large constant times log(1/δ)/δ. This makes the discrepancy at most δ/2 and ensures nonoverlap.
+
+Under this continuous construction the expected length for η<a₀ equals
+
+  (H/M)[(L_*/D_*)∫_η^a₀ K″(a) da + (ℓ(d)/d)(∫_a₀^H K″(a) da + U′(H))].
+
+The leading coefficient is HL_*/(2MD_*). Letting δ tend to zero for each fixed word, then taking ε to zero, shows that for the infimum L_cont(δ) over stationary continuous native paths,
+
+  H C_arc/(578M) ≤ liminf_(δ↓0) L_cont(δ)/log(1/δ)
+                 ≤ limsup_(δ↓0) L_cont(δ)/log(1/δ)
+                 ≤ H C_native/(2M).
+
+The same bounds hold for the infimum over all synchronized continuous native paths. The sharp coefficient with observation points in arc interiors remains open.
+
+### The squared overlap sum strengthens the native length bound
+
+Every strictly regular acute native word satisfies
+\[
+\sum_j(1-\langle q_{j-1},q_j\rangle)\ \ge\ \frac{1-\langle q_0,q_{\rm end}\rangle}{49}.
+\]
+Thus \(C_{\rm native}\ge C_{\rm arc}/49>0.00663\). In the continuous and stationary short-span costs this supplies an explicit lower bound for the coefficient \(C_{\rm native}\).
+
+Let \(\mathcal F\) be the 135 distinct signed overlap forms \(Q\mapsto Q^\mathsf T GQ\) for the bilateral Hurwitz actions. Exact multiplication of the rational matrix coefficients gives
+\[
+\sum_{f\in\mathcal F} f(Q)^2=\frac{73}{2}(Q^\mathsf T Q)^2.
+\]
+The nonzero forms occur in opposite pairs. Hence for a unit \(q_0\) the squared sum of the distinct positive overlaps is at most \(73/4\).
+
+Use the angular levels and gap crossing inequality from the signed overlap bound. Denote the sum of edge deficits by \(E\), the endpoint angle by \(\theta\), and the endpoint deficit by \(D=1-\cos\theta\). Write \(f_0(\lambda)=1-\cos\lambda\). For a gap \([a,b]\) in the first half of the angle range, with width \(\lambda\) and midpoint \(m\), the exact identity
+\[
+\int_a^b\cos t\,dt=\sqrt{2f_0(\lambda)}\cos m
+\]
+allows Cauchy–Schwarz without a small-angle approximation. If \(\theta\le\pi/2\), sum over the gaps up to \(\theta\). The squared cosines of the midpoints sum to at most \(73/4\), by comparison to their left endpoints. Thus \(E\ge 2\sin^2\theta/73\ge 2D/73\).
+
+Suppose \(\theta>\pi/2\) and put \(x=\theta-\pi/2\). Assign weight \(1\) to each first-half gap before \(\pi/2-x\) and weight \(2\) to each later first-half gap. The second occurrence is its reflected gap in the second half. The crossing inequality gives \(E\ge\sum w f_0(\lambda)\). The weighted integral with weight \(\sqrt w\) is
+\[
+V=\int_0^{\pi/2-x}\cos t\,dt+\sqrt2\int_{\pi/2-x}^{\pi/2}\cos t\,dt
+=\sqrt2-(\sqrt2-1)\cos x.
+\]
+The midpoint square sum improves here because the complete half range is covered. On each gap
+\[
+\cos^2m=\frac{\cos^2 a+\cos^2 b}{2}
++\tfrac12\cos(a+b)f_0(\lambda).
+\]
+The endpoint mean telescopes to the left-endpoint square sum minus \(1/2\). The correction is at most \(E/2\). Consequently Cauchy–Schwarz gives
+\[
+E(71/2+E)\ \ge\ V^2.
+\]
+The replay verifies \(V^2/(1+\sin x)>73/100\) on the full range, using dyadic intervals in \(\sin x\) and monotonicity of \(V\). If \(E<D/49\), then \(D\le2\) gives \(E(71/2+E)<D(71/2+2/49)/49<73D/100\), contradicting the preceding estimate. This proves the stated bound for the entire signed range.
