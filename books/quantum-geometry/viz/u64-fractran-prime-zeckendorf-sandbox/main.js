@@ -368,6 +368,7 @@ function start(TRV) {
     const focus = BIT_FOCUS[step];
     const changed = SAMPLE ^ BIT_FRAMES[step];
     const front = Math.floor(progress * 15);
+    let ringRadius;
     const groups = new Map();
     for (const i of words) {
       const [x, y, z] = points[i];
@@ -377,6 +378,8 @@ function start(TRV) {
         : i === focus ? 'magenta' : hasBit(BIT_DIAGONALS[step], i) ? 'violet' : 'faint';
       const r = (role === 'faint' ? 0.154 : 0.228) + fold * 0.232;
       const h = r * (1 - fold * 0.7);
+      // The ring's inner radius is 72% of its CSS-pixel radius.
+      if (step === 5 && i === front) ringRadius = Math.max(6, sc.unit * Math.hypot(r, h) / 0.72);
       if (!groups.has(role)) {
         groups.set(role, { vertices: [], faces: [] });
         targets.set(role, []);
@@ -421,7 +424,7 @@ function start(TRV) {
       });
       sc.line(path, { color: P.magenta, width: 3, dash: [6, 4] });
       sc.arrow(path[48], path[58], { color: P.magenta, width: 3 });
-      if (progress < 1) sc.bead(path[Math.round(63 * progress)], { color: P.amber, r: 0.14 });
+      if (progress < 1) sc.bead(path[Math.round(63 * progress)], { color: P.amber, r: kit.clamp(sc.unit * 0.14, 4, 8) });
       if (!TRV.thumbMode) sc.tag('mirror', path[0], String(transposeIndex(focus)), 'num tile-label backed');
     } else {
       for (const i of words) for (const axis of [1, 2, 4]) {
@@ -432,12 +435,12 @@ function start(TRV) {
         });
         if (parallel && progress < 1) {
           const t = step === 1 ? progress : 1 - progress;
-          sc.bead(mix(points[i], points[i | axis], t), { r: 0.072, color: P.cyan });
+          sc.bead(mix(points[i], points[i | axis], t), { r: kit.clamp(sc.unit * 0.072, 2.5, 5), color: P.cyan });
         }
       }
       if (step === 5) {
         if (front > 0) sc.line(points.slice(0, front + 1), { color: P.magenta, width: 3.5 });
-        sc.ring(points[front], { normal: sc.facing(), r: 0.38, color: P.amber });
+        sc.ring(points[front], { normal: sc.facing(), r: ringRadius, color: P.amber });
       } else if (step === 6) {
         for (let i = 0; i < 64; i += 8) {
           sc.fan([0, 2, 6, 4].map(k => points[i+k]), { fill: P.cyan, alpha: 0.18 });
@@ -673,6 +676,8 @@ function start(TRV) {
           return {
             lead: count + L(' 位变化', ' bits changed'), label: add ? 'ADD +1' : 'XOR',
             detail: hex(BIT_FRAMES[step]),
+            model: add ? L('加一时，低 15 位清零，进位到第 15 位。', 'ADD clears bits 0-14 and sets bit 15.')
+              : L('XOR 同时翻转 32 个偶数位。', 'XOR flips all 32 even bits.'),
             caption: '0x7fff ' + (add ? '+ 1' : 'XOR ' + hex(EVEN_X)) + '\n= ' + hex(BIT_FRAMES[step]),
             strip: [hex(SAMPLE), '→', hex(BIT_FRAMES[step])],
             legend: [['mg', '清零', '1 → 0'], ['cy', '置位', '0 → 1'], ['vi', '保留 1', 'Unchanged 1']]
@@ -779,7 +784,7 @@ function start(TRV) {
     }
     title.textContent = presetId === ids[0] ? (flat(step) ? L('转置 · 8 × 8', 'Transpose · 8 × 8') : 'FORTRAN · 2³ × 2³') : L(...preset.title);
     const model = presetId === ids[0] && !flat(step)
-      ? (step >= 5 ? data.caption : L('八组各有八位，最低位给出微观 X。', 'Eight clusters of eight bits. The low address bit gives micro-X.'))
+      ? (data.model ? data.model + '\n' + data.caption : L('八组各有八位，最低位给出微观 X。', 'Eight clusters of eight bits. The low address bit gives micro-X.'))
       : L(...preset.model);
     $('stageDetail').textContent = lens === 'model' ? model : data.caption;
     $('readout').textContent = data.lead;

@@ -694,9 +694,11 @@ function mount() {
   }
 
   const work = ['Posit[X]', 'LogicNet', 'M_QR', 'Jet3Q', 'PrimeZeck64', 'PDE', 'GEMM', 'FFT'];
+  const track = i => i < dispatch.length ? 'OQR-64' : L('标量 / 浮点', 'Scalar / FP');
+  const route = i => work[i] + ' → ' + track(i);
   function drawDispatch({ g, W, span, x, y, size, label, wire }) {
     const { step } = state;
-    const lines = [[0.29, P.cyan, 'OQR-64'], [0.73, P.violet, 'Scalar / FP']];
+    const lines = [[0.29, P.cyan, track(0)], [0.73, P.violet, track(dispatch.length)]];
     const branch = step < dispatch.length ? 0 : 1;
     lines.forEach(([f, color, name], i) => {
       const v = y(f), live = i === branch;
@@ -951,7 +953,7 @@ function mount() {
       detail = work[step];
       legend = L('青色走离散协处理轨，紫色走标量与浮点轨。', 'Cyan OQR, violet scalar and floating point.');
       rows = [
-        texts('执行轨道', 'Execution track', step < dispatch.length ? 'OQR-64' : L('标量 / 浮点', 'Scalar / FP')),
+        texts('执行轨道', 'Execution track', track(step)),
         texts('负载', 'Workload', work[step]),
         texts('分工依据', 'Dispatch criterion', step < dispatch.length ? L(...dispatch[step]) : L('稠密连续计算', 'Dense continuous data'))
       ];
@@ -977,7 +979,8 @@ function mount() {
     $('stageTitle').textContent = L(...cardsData[preset].title);
     $('stageSub').textContent = (mode === 'routes' ? 'MODEL · ' : 'NUM · ') + detail;
     $('readouts').previousElementSibling.querySelector('.aside').textContent = mode === 'routes' ? 'MODEL' : 'NUM';
-    $('legend').textContent = lens === 'model' ? 'MODEL · ' + L(...dispatch[PRESETS.indexOf(preset)]) : legend;
+    const workload = mode === 'routes' ? step : PRESETS.indexOf(preset);
+    $('legend').textContent = lens === 'model' ? 'MODEL · ' + route(workload) : legend;
     $('readouts').replaceChildren(...rows.map(([label, value], index) => {
       const div = document.createElement('div');
       if (index === 0) div.className = 'key';
@@ -992,10 +995,10 @@ function mount() {
     $('sample').value = String(sample);
     $('architecture').hidden = lens !== 'model';
     if (lens === 'model') {
-      $('domainList').replaceChildren(...dispatch.map((domain, i) => {
+      $('domainList').replaceChildren(...work.map((_, i) => {
         const li = document.createElement('li');
-        li.textContent = L(...domain);
-        li.classList.toggle('current', PRESETS[i] === preset);
+        li.textContent = route(i) + (dispatch[i] ? ' · ' + L(...dispatch[i]) : '');
+        li.classList.toggle('current', i === workload);
         return li;
       }));
       $('conventional').textContent = L('标量、浮点和向量 ALU 继续处理稠密 PDE、GEMM、FFT 和动态图。', 'Scalar, floating-point and vector ALUs handle dense PDEs, GEMM, FFT and dynamic graphs.');
@@ -1003,7 +1006,7 @@ function mount() {
   }
 
   const clock = kit.clock({
-    range: $('lam'), play: $('play'), label: $('tau'), rate: 2.5, step: 1,
+    range: $('lam'), play: $('play'), label: $('tau'), rate: 2.5, step: 1, keys: false,
     format: (t, max) => Math.floor(t) + ' / ' + max,
     onChange(t) {
       const step = Math.floor(t);
@@ -1026,6 +1029,23 @@ function mount() {
     clock.pause();
     clock.set(step);
   }
+
+  // The playhead can stop between ticks. Step from the integer shown on the stage.
+  const stepKeys = {
+    ArrowLeft: () => setStep(Math.max(0, state.step - 1)),
+    ArrowRight: () => setStep(Math.min(lastStep[state.mode], state.step + 1)),
+    Home: () => setStep(0),
+    End: () => setStep(lastStep[state.mode])
+  };
+  kit.keys({ ' ': clock.toggle, ...stepKeys });
+  // kit.keys leaves focused inputs to native controls. A continuous range needs the same step size.
+  $('lam').addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const key = event.key === 'ArrowUp' ? 'ArrowRight' : event.key === 'ArrowDown' ? 'ArrowLeft' : event.key;
+    if (!Object.hasOwn(stepKeys, key)) return;
+    event.preventDefault();
+    stepKeys[key]();
+  });
 
   function setMode(mode) {
     if (!Object.hasOwn(cardsData[state.preset].modes, mode)) return;

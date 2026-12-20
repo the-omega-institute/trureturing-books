@@ -214,6 +214,46 @@ async function exactChecks() {
     equal('Workload ' + i + ' takes its dedicated track', (await readouts())[0], i < 5 ? 'OQR-64' : 'Scalar / FP');
   }
   check('Changing the workload switches the highlighted lane', oqr !== await snapshot());
+  await choose('lens', 'model');
+  const workloads = ['Posit[X]', 'LogicNet', 'M_QR', 'Jet3Q', 'PrimeZeck64', 'PDE', 'GEMM', 'FFT'];
+  for (const lang of ['zh', 'en']) {
+    await choose('lang-set', lang);
+    const track = i => i < 5 ? 'OQR-64' : lang === 'zh' ? '标量 / 浮点' : 'Scalar / FP';
+    async function checkModel(i, mode) {
+      const route = workloads[i] + ' → ' + track(i);
+      const current = await page.locator('#domainList .current:visible').allTextContents();
+      equal(lang + ' ' + mode + ' MODEL highlights ' + route,
+        [await page.locator('#legend').innerText(), current.map(text => text.split(' · ')[0])],
+        ['MODEL · ' + route, [route]]);
+    }
+    await select('experiment', 'routes');
+    for (const [i, name] of workloads.entries()) {
+      await scrub(i);
+      equal(lang + ' ' + name + ' takes its dedicated track', (await readouts()).slice(0, 2), [track(i), name]);
+      await checkModel(i, 'routes');
+    }
+    await select('experiment', 'hub');
+    await checkModel(4, 'hub');
+    for (const [i, preset] of PRESETS.entries()) {
+      await choose('preset', preset);
+      await checkModel(i, preset);
+    }
+  }
+  await choose('lens', 'num');
+  await select('experiment', 'routes');
+  for (const id of ['stage', 'lam']) {
+    for (const [from, key, to] of [[1.25, 'ArrowLeft', 0], [1.75, 'ArrowRight', 2],
+      [6, 'ArrowLeft', 5], [4, 'ArrowRight', 5], [3, 'Home', 0], [3, 'End', 7],
+      [0, 'ArrowLeft', 0], [7, 'ArrowRight', 7]]) {
+      await scrub(from);
+      await page.locator('#' + id).press(key);
+      await settle(page);
+      equal(id + ' ' + key + ' from ' + from + ' selects step ' + to,
+        [await page.locator('#lam').inputValue(), await page.locator('#tau').textContent(),
+          await subtitle(), await page.locator('#play').getAttribute('aria-pressed')],
+        [String(to), to + ' / 7', 'MODEL · ' + workloads[to], 'false']);
+    }
+  }
 }
 
 async function stillChecks() {

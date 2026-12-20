@@ -239,6 +239,51 @@ async function fractionalClock() {
   equal('ArrowRight from paused 3.75 advances one step', [(await state()).step, await slider.inputValue()], [4, '4']);
 }
 
+async function movingMarkers() {
+  const counts = await page.evaluate(() => {
+    const api = window.__VIZ_API__, kit = TRV.kit, scene = TRV.solids[0];
+    const gl = scene.el.querySelector('canvas.solid-gl');
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    ctx.canvas.width = gl.width;
+    ctx.canvas.height = gl.height;
+    const pixels = () => {
+      kit.flush();
+      ctx.clearRect(0, 0, gl.width, gl.height);
+      ctx.drawImage(gl, 0, 0);
+      return ctx.getImageData(0, 0, gl.width, gl.height).data;
+    };
+    // Compare identical frames with and without the marker. A buried or
+    // sub-pixel primitive contributes too few visible pixels.
+    return [[0, 1, 'bead'], [3, 4, 'bead'], [6, 5, 'ring']].map(([from, to, marker]) => {
+      api.setStep(from);
+      kit.flush();
+      const tween = kit.tween, drawMarker = scene[marker];
+      try {
+        kit.tween = (duration, draw) => { draw(0.5); return { cancel() {} }; };
+        api.setStep(to);
+        kit.flush();
+        const withMarker = pixels();
+        scene[marker] = () => {};
+        const without = pixels();
+        let count = 0;
+        for (let i = 0; i < withMarker.length; i += 4) {
+          if (Math.abs(withMarker[i] - without[i]) + Math.abs(withMarker[i+1] - without[i+1]) +
+            Math.abs(withMarker[i+2] - without[i+2]) > 60) count++;
+        }
+        return count;
+      } finally {
+        scene[marker] = drawMarker;
+        kit.tween = tween;
+        api.setStep(from);
+        kit.flush();
+      }
+    });
+  });
+  for (const [i, name] of ['Micro-X', 'transpose', 'ADD carry'].entries()) {
+    check(name + ' markers visibly change the rendered frame', counts[i] >= 12, counts[i] + ' pixels');
+  }
+}
+
 async function carryFrames() {
   // Enter ADD from the already unfolded XYZ clusters. Control just the tween
   // input so even a 1 fps browser paints both sides of the cluster boundary.
@@ -360,8 +405,20 @@ async function controls(lang) {
     equal(label + ' value operation ' + step, [(await state()).step, (await readout())[1], await strip()], [step, word, ['0x0000000000007fff', '→', word]]);
     await bitboardColors(label, step);
     await probeBitboard(label + ' value operation ' + step, bit44, '44 = 8 × 5 + 4 · 0 → ' + (step === 5 ? 0 : 1));
+    await page.locator('#lensToggle [data-lens="model"]').click();
+    await settle(page);
+    const model = await page.locator('#stageDetail').textContent();
+    const phrase = step === 5 ? (lang === 'en' ? /clears.*sets bit 15/ : /清零.*进位到第 15 位/)
+      : (lang === 'en' ? /flips.*32 even bits/ : /翻转.*32 个偶数位/);
+    check(label + ' MODEL explains operation ' + step,
+      phrase.test(model) && model.includes('0x7fff') && model.includes(word) && (await state()).step === step, model);
+    await page.locator('#lensToggle [data-lens="num"]').click();
+    await settle(page);
   }
-  if (lang === 'en') await carryFrames();
+  if (lang === 'en') {
+    await movingMarkers();
+    await carryFrames();
+  }
 
   await choose(CARDS[1].id);
   await cardReadout(label, CARDS[1]);
@@ -483,6 +540,10 @@ async function embed(lang, card) {
       for (const lens of ['model', 'num']) {
         await page.evaluate(lens => window.__VIZ_API__.setLens(lens), lens);
         await settle(page);
+        if (step >= 5 && lens === 'model') {
+          check(label + ' MODEL leaves room for the bitboard at step ' + step, await caption.evaluate(el =>
+            el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().bottom < document.querySelector('#legend').getBoundingClientRect().top));
+        }
         const note = await page.locator('.tour-note').innerText();
         check(label + ' ' + lens + ' note matches operation ' + step,
           pattern.test(note) && note === await page.locator('#presetNote').textContent(), note);

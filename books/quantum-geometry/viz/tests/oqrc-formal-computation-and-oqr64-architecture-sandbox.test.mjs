@@ -34,6 +34,52 @@ const seek = async (step) => {
   await settle(page);
 };
 
+async function fractionalKeys() {
+  await preset('prime-zeck64');
+  for (const [target, t, key, next] of [
+    ['#stage', 1.25, 'ArrowLeft', 0], ['#stage', 0.75, 'ArrowRight', 2],
+    ['#stageHandle', 1.25, 'ArrowLeft', 0], ['#time', 0.75, 'ArrowRight', 2]
+  ]) {
+    const samples = await page.evaluate(t => {
+      const api = window.__VIZ_API__, play = document.querySelector('#play');
+      const sample = () => {
+        const { step, playing, t } = api.getState();
+        return [Math.round(100 * t) / 100, playing, step, document.querySelector('#time').valueAsNumber,
+          document.querySelector('#stageHandle').getAttribute('aria-valuenow'), document.querySelector('#tau').textContent];
+      };
+      api.setStep(0);
+      const raf = window.requestAnimationFrame, frames = [];
+      try {
+        window.requestAnimationFrame = fn => frames.push(fn);
+        play.click();
+        // Three steps per second, with the runtime capping each frame at 100 ms.
+        const start = performance.now();
+        for (const ms of t === 0.75 ? [100, 200, 250] : [100, 200, 300, 400, 1250 / 3]) {
+          for (const frame of frames.splice(0)) frame(start + ms);
+        }
+        const running = sample();
+        api.setLang('en');
+        const translated = sample();
+        play.click();
+        api.setLang('zh');
+        return [running, translated, sample()];
+      } finally {
+        window.requestAnimationFrame = raf;
+        for (const frame of frames.splice(0)) frame(performance.now());
+      }
+    }, t);
+    const shown = [1, 1, '1', '1 / 3'];
+    equal(target + ' agrees at ' + t + ' during playback, translation and pause', samples,
+      [[t, true, ...shown], [t, true, ...shown], [t, false, ...shown]]);
+    await page.locator(target).press(key);
+    await settle(page);
+    const { step, playing } = await state();
+    equal(target + ' ' + key + ' from ' + t + ' moves once from displayed step 1',
+      [step, playing, await page.locator('#time').inputValue(), await page.locator('#stageHandle').getAttribute('aria-valuenow')],
+      [next, false, String(next), String(next)]);
+  }
+}
+
 async function exactChecks() {
   const { tensor, machine, zeck, parity, matrix, moat, register } = await page.evaluate(() => window.__VIZ_API__.audit());
   equal('tensor dimensions, rank, nullity, basis images and uniform fibers', tensor, {
@@ -221,6 +267,7 @@ async function diagramChecks() {
     equal('shared rule motion at tick ' + tick, mid.links.filter(e => e.pulse).map(e => e.rule),
       tick === 1 ? ['A'] : ['C', 'A']);
   }
+  await fractionalKeys();
   await preset('oqr64-register');
   const beads = () => page.evaluate(() => TRV.solids[0].marks().filter(m => m.kind === 'bead'));
   for (const [id, name] of [['2', 'ribbon'], ['4', 'truth cube'], ['5', 'tree']]) {

@@ -729,7 +729,7 @@ function mount() {
   };
 
   const clock = kit.clock({
-    range: $('time'), play: $('play'), label: $('tau'), max: 7, step: 1, rangeStep: 1, rate: 3,
+    range: $('time'), play: $('play'), label: $('tau'), max: 7, step: 1, rangeStep: 1, rate: 3, keys: false,
     format: (t, max) => Math.round(t) + ' / ' + max,
     onChange(t) {
       const step = Math.round(t);
@@ -969,6 +969,12 @@ function mount() {
     clock.pause();
     clock.set(Math.max(0, Math.min(limits(), Math.round(step))));
   }
+
+  // Playback time can be fractional. Step from the integer shown on the rail and handle.
+  kit.keys({
+    ' ': clock.toggle, ArrowLeft: () => setStep(state.step - 1), ArrowRight: () => setStep(state.step + 1),
+    Home: () => setStep(0), End: () => setStep(limits())
+  });
 
   // The projected sites also serve the flat diagrams once the GPU is parked.
   let tap;
