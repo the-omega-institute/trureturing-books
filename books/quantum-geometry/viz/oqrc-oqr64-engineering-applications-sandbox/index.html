@@ -16,7 +16,7 @@
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo">OMEGA<span>//</span>OQRC-APP</h1>
-      <p class="tagline"><span class="zh">翻动位块和素数槽，查看哪些结果能精确复现。</span><span class="en">Move bits and prime slots to see which results stay exact.</span></p>
+      <p class="tagline"><span class="zh">翻动一位，看 64 个输入如何同时接受检验。</span><span class="en">Flip one bit and watch the circuit check all 64 inputs at once.</span></p>
     </div>
     <div class="status">
       <span class="pill">§38.41 · A193</span>
@@ -24,10 +24,10 @@
         <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
         <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
       </div>
-      <button class="chip" id="palette" type="button" aria-pressed="false"><span class="zh">亮色</span><span class="en">Light</span></button>
+
     </div>
   </header>
-  <aside class="col deck" aria-label="实验卡" data-aria-en="Experiments">
+  <aside class="col deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
     <section class="panel sec">
       <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
       <div class="presets cards" id="presets">
@@ -55,18 +55,25 @@
         <button class="chip" type="button" data-lens="num" aria-pressed="true">NUM</button>
         <button class="chip" type="button" data-lens="model" aria-pressed="false">MODEL</button>
       </div>
-      <p class="note"><span class="zh">拖动舞台旋转。移动滑尺重放步骤。</span><span class="en">Drag to orbit. Scrub the slider to replay the steps.</span></p>
+      <p class="note"><span class="zh">拨动输入位，切换逻辑门，或拖动八叉树。</span><span class="en">Toggle inputs, change a gate or drag the octree.</span></p>
     </section>
   </aside>
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="-1">
-      <canvas class="fill" id="cv" role="img" aria-label="可旋转的三维工程原型" data-aria-en="Rotatable 3D engineering prototype"></canvas>
-      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
+      <canvas class="fill" id="cv" role="img" aria-label="工程原型" data-aria-en="Engineering prototype"></canvas>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span><output id="probe" aria-live="off"></output></div>
       <div class="hud-tr">
+        <select class="chip thumb-hide" id="gate" aria-label="第一道隐藏门" data-aria-en="First hidden gate" hidden></select>
         <select class="chip thumb-hide" id="experiment" aria-label="实验视图" data-aria-en="Experiment view"></select>
       </div>
       <div class="hud-bl" id="legend"></div>
       <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="stripTitle"></h2><span id="stripCount"></span></div>
+        <canvas id="trace" aria-labelledby="stripTitle stripCount"></canvas>
+      </section>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -74,14 +81,15 @@
       <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
     </div>
   </main>
-  <aside class="col side" aria-label="读数和依据" data-aria-en="Readouts and evidence">
+  <aside id="evidence" class="col side" aria-label="读数和依据" data-aria-en="Readouts and evidence">
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
     <section class="panel sec" id="samplePicker">
       <h2><span class="zh">输入样本</span><span class="en">Input sample</span></h2>
       <label class="inspect">w <select id="sample" aria-label="输入样本 w" data-aria-en="Input sample w"></select></label>
     </section>
     <section class="panel sec">
       <h2><span class="zh">实时读数</span><span class="en">Live readouts</span><span class="aside">NUM</span></h2>
-      <dl class="audit-list" id="readouts"></dl>
+      <dl class="ro" id="readouts"></dl>
     </section>
     <section class="panel sec" id="architecture" hidden>
       <h2><span class="zh">混合双轨</span><span class="en">Hybrid dispatch</span><span class="aside">MODEL</span></h2>
@@ -89,7 +97,7 @@
       <p class="note" id="conventional"></p>
       <div class="lean open"><span class="ok">OPEN</span><span class="zh">芯片延迟、能耗和吞吐量，逻辑网扩展，以及编译器自动降级与 ABI 集成。</span><span class="en">Silicon latency, energy and throughput, LogicNet scaling, and automatic compiler lowering with ABI integration.</span></div>
     </section>
-    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
+
   </aside>
   <footer class="rail">
     <div class="transport">
@@ -115,9 +123,9 @@
       <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A193 · Original proposition</a>
     </p>
     <div class="basis">
-      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">整数、位运算与有理数复现有限原型。浮点对照单独列示。</span><span class="en">Integer, bitwise and rational arithmetic reproduce the finite prototypes. The floating-point comparison is shown separately.</span></span></div>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">原型用整数、位运算和有理数给出精确结果。Jet3Q 另列 IEEE-754 浮点对照，射流模式比较 t = 1 处的二阶差分，旋转模式显示每一步的范数平方误差。</span><span class="en">The prototypes use integer, bitwise and rational arithmetic for exact results. Jet3Q lists IEEE-754 comparisons separately. The jet view compares the second difference at t = 1 with the exact derivative. The rotation view shows the squared norm error at each step.</span></span></div>
       <div class="lean argued"><span class="ok"><span class="zh">文献</span><span class="en">Literature</span></span><span><span class="zh">正文列出扩展归结、逻辑门网络、自动微分、八叉树与编码的来源。</span><span class="en">The chapter cites extended resolution, logic-gate networks, automatic differentiation, octrees and the coding schemes.</span></span></div>
-      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">三维部件表示位、素数槽和协处理器分工。</span><span class="en">The 3D components represent bits, prime slots and the proposed coprocessor layout.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">二维图展示电路、位板、素数槽、射流系数、编码和拟议的双轨分工。三维图展示八叉树中的路径和球面上的旋转。</span><span class="en">The 2D diagrams show circuits, bitboards, prime slots, jet coefficients, encoding and proposed workload dispatch. The 3D views show paths through the octree and rotations on the sphere.</span></span></div>
       <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">真实芯片测试、可扩展逻辑网和生产编译器仍待完成。</span><span class="en">Silicon benchmarks, scalable logic networks and production compiler integration remain open.</span></span></div>
       <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a></div>
       <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a></div>

@@ -499,3 +499,76 @@ The last first occurrence among the eight pairs of amplifying directions is $730
 If a configuration has no amplifying corner, roll onto the dominant coordinate axis. The active rows then fit below $2d$ at $\delta=\eta K$ for every fixed $\eta>0$ and all sufficiently short spans. If every configuration has at least one amplifying corner, and one has exactly one, call the small transverse coordinate $Y$. The real-factor corners give $d+g+|Y|+o(Kd)$ and an amplifying corner gives at least $d+g-|Y|+(1/2+o(1))Kd$. Their maximum is bounded below by $d+g+(1/4+o(1))Kd$. A configuration with exactly one amplifier attains that bound to $o(Kd)$ by taking $|Y|\sim Kd/4$ with the sign that lowers its odd term. A possible second active half-unit corner is attenuating and stays below the bound at this roll. Finally, if every configuration contains both amplifiers, one of them has the increasing sign on the small coordinate. The lower bound becomes $d+g+(1/2+o(1))Kd$, attained to that order by axis alignment. In the last two cases the axial radius is achieved by taking $\delta/K$ above $1/8$ or $1/4$ with any fixed positive slack. The pure doubled horizontal traces fit under $2d$ at these splits.
 
 The one-join length loss in either order is $(\mu+o(1))\alpha(\delta-\delta_{\max})^2$ near the maximum, with $\delta_{\max}=o(K)$. The feasible splits with positive slack localize every better competitor to $\delta=O(K)$. The three forward thresholds then give the stated prices. This argument also covers the full forward panel, since all further actual phase addresses belong to the same finite two-beat family.
+
+### The smaller forward price through zero 286 {#ou-rh-waist-one-join-forward-short-price}
+
+Keep the thin middle-axis mount with fixed signed endpoints, height axis and direct clock. For every forward prefix $142\le J\le286$, attaining radius $2d$ costs
+$$
+\delta_{\mathrm f}=\tfrac12\epsilon^2+d+o(\epsilon^2),\qquad
+L_{\max}-L_J^{\mathrm f}=(\mu+o(1))\alpha
+\left(\tfrac{R+1}{4}\epsilon^2+d\right)^2 ,
+$$
+where $R=(\lambda/\mu)^2$, $\lambda=1/\sqrt2$ and $d\sim K\epsilon/(4\sqrt2)$. Here $\delta_{\mathrm f}$ belongs to a maximum-length route for that prefix. On the exact cubic-middle native schedule $\beta/\alpha^3\to1/(2\sqrt2)$, so $\delta_{\mathrm f}\sim\epsilon^2$ and the price is $(\mu(R+3)^2/1024+o(1))\alpha^9$. At constant body speed and common arrival time $\mathcal T$, the additional least proper-time difference on that schedule is $(\mu^2(R+3)^2/(512\mathcal T)+o(1))\alpha^{10}$.
+
+For $\delta=O(\epsilon^2)$ the minimum transverse gap at the fixed split is $g/d=1+\epsilon^2-2\delta+o(\epsilon^2)$. Let $M$ again be the difference of imaginary outer products in the raw trace, and choose the signed frame with positive axial difference. At this split scale,
+$$
+\operatorname{tr}M=2d^2+o(d^2).
+$$
+To check the trace, scale the projective Spin vectors by $\alpha^{-2}$. Their squared norms extend smoothly and evenly in $\epsilon$ and agree at $\epsilon=\delta=0$ for all small $\alpha$. The first split derivative of each norm vanishes at balance, since the target is fixed and the triangle norm is even in $\delta$. At $\alpha=0$ the target squared norm is $(1+2\epsilon^2)/16$. The balanced triangle squared norm is $(1+\epsilon^2/2)^2/16$. Their difference is $\epsilon^2/16+o(\epsilon^2)$, while $d^2/\alpha^4\sim\epsilon^2/32$. Normalization to the imaginary part leaves the difference unchanged to leading order because the derivative of the squared-norm normalization tends to one. It follows also that the difference of squared transverse norms is $d^2+o(d^2)$, since only the target has an axial component.
+
+All eight directed real-factor corners are present by $118$. For those with normalized third sign $+1$, the odd and even terms have the same sign when the two transverse signs maximize the corner. The exact half-gap at this selected row is $d+|X|+|Y|+\operatorname{tr}M$, for $(X,Y,d)$ the rotated weighted difference. This yields the lower bound $d+g+(2+o(1))d^2$ at any roll and hence the necessary split $\delta\ge\epsilon^2/2+d+o(\epsilon^2)$ for radius $2d$.
+
+For attainment, place the transverse difference on the negative second coordinate and take the height-carrying leg first. Then the large common component is on the positive first coordinate. The two amplifying half-unit directions are $(-1,-1,1)$ and $(-1,1,-1)$, whose first addresses are $287$ and $446$. This roll is available throughout the prefix range and all active half-unit corners present there have a negative correction of order $Kd$. The surviving active two-coordinate rows have even half-gap $(1+o(1))d^2$. In fact let $e$ be the signed direction of the transverse difference and put $D=e+n$. The projection of the mean imaginary vector onto $\operatorname{span}(e,n)$ is $(d/2+o(d))D$. This follows from the transverse squared-norm difference and from the zero axial component of the triangle. At the aligned roll the mixed entries between that plane and its orthogonal axis cancel in the even term of each active two-coordinate row. On the plane $M=d^2 DD^{\mathsf T}+o(d^2)$. Each normalized sign vector has inner product $2$ or $-2$ with $D$, with the same sign for both factors. Subtracting the trace leaves an even half-gap of $d^2+o(d^2)$. The inactive rows have a strict leading margin, and the doubled coordinate rows are purely odd. Thus the real-factor bound is attained up to $o(d^2)$ among the nonaxial rows at this roll. Any split exceeding $\epsilon^2/2+d$ by a fixed positive multiple of $\epsilon^2$ attains exact radius $2d$ at sufficiently short spans.
+
+At near-balanced splits the height-carrying-first route is longer than the angular-first route by $(\lambda/(4\mu)+o(1))\alpha H^2$, with $H=\cos\alpha\sin\beta$. To verify this sign, write $a$ for the angular leg angle and $b$ for the height-carrying leg angle. The height profile on the carrying leg scales by $\sec a$ when that leg comes first. The length of an arc with small height profile $h(t)$ has quadratic correction
+$$
+\int\left(-h(t)^2/4+\frac{\lambda^2-\mu^2}{2\mu}h'(t)^2\right)\,dt .
+$$
+It follows from the regular inverse-Gauss metric. For the carrying leg the dominant correction is $(\lambda^2-\mu^2)H^2/(2\mu b)$, so its change under scaling is asymptotic to $(\lambda^2-\mu^2)\alpha H^2/(2\mu)$. The angular leg in the height-carrying-first order has near-constant height $H$ and costs $-\alpha H^2/4$ in this difference. The integrated quartic remainder is $O(\alpha\epsilon^4)=o(\alpha H^2)$. The two coefficients combine to $\lambda/(4\mu)$. This comparison holds on both orderwise maximizing splits, placing the global length maximum in the order that supplies the attaining roll.
+
+An attaining split within $O(\epsilon^2)$ of that order's maximum has length loss $O(\alpha\epsilon^4)$. Every better candidate must therefore lie on the same split scale by strict local concavity, and in the same order by the larger interorder gap. The length Hessian and $\delta_{\max}=-(R-1)\epsilon^2/4+o(\epsilon^2)$ now give the sharp price. For the native asymptotic, the chord formulas on the cubic-middle branch give $\alpha\sim\sqrt2\,x$ and $\beta\sim x^3$. The proper-time conversion multiplies the length price by $(2\mu/\mathcal T+o(1))\alpha$.
+
+The smallest subset preserving both the exact axial radius and the sharp leading length price has five addresses. One such subset is $12,18,79,118,142$. The first four are the real-factor directions with third sign $+1$, giving the full length lower bound for every roll through their maximum. The address $142$ fixes the radius, and the full-prefix witness works for the subset. A subset without a doubled axial row has strictly smaller optimum radius. Indeed the split minimizing the transverse gap and a coordinate-aligned roll give all nonaxial rows a margin of order $d\epsilon^{2/3}$, which dominates their $O(Kd)$ even terms. With a doubled axial row and fewer than four corner classes up to sign, use the length-maximizing split and roll the transverse difference to the diagonal whose signs select a missing class. The three other corner types, doubled transverse rows and two-coordinate rows all have leading half-gap strictly below $2d$. Their even terms are lower order, leaving zero length price for that subset. These two obstructions prove minimality throughout the stated prefix range.
+
+### Common-frame tilt and the five-address length price {#ou-rh-waist-one-join-tilt-price}
+
+Keep the thin middle-axis geometry with fixed signed endpoints, height axis and direct clock. Allow both instruments to use one common frame whose measured third axis is within angle $\eta$ of the departure chord $n$, with free roll. Hold the attainable-error budget at the calibrated value $2d$, where $d>0$ is the projection of the weighted Spin difference on the true chord. The tilt is a choice of common calibration and the question is feasibility at that fixed budget.
+
+Let $L_{5,\eta}$ be the greatest one-join length attainable at this budget with the five forward addresses $12,18,79,118,142$. For $\eta=O(\epsilon)$, its length price is
+$$
+L_{\max}-L_{5,\eta}
+=\mu\alpha
+\left(\tfrac{R+1}{4}\epsilon^2+d-\tfrac12\eta^2\right)_+^2
++o(\alpha\epsilon^4),
+$$
+where $(x)_+=\max(x,0)$, $\epsilon=\beta/\alpha$ and $R=(\lambda/\mu)^2$. On the cubic-middle native schedule, where $d/\epsilon^2\to1/2$, a tilt budget with $\eta/\epsilon>\sqrt{(R+3)/2}$ by a fixed positive amount allows the longest one-join route itself. If $\eta=o(\epsilon)$ the calibrated ninth-order price persists.
+
+The forward prefix through $142$, and every prefix through $286$ containing it, retains the calibrated length price even when the common frame may rotate freely. The eleven addresses $5,12,13,18,19,20,22,59,79,118,142$ suffice for this conclusion.
+
+For a fixed split let $\Delta U$ be the weighted Spin difference, with axial component $d$ and transverse norm $g$ at the matching waypoint sign. Set $\rho=|\Delta U|$ and $T=\operatorname{tr}M$ for the difference of the two imaginary outer products. In a common frame with measured axial component $z$, the four real-factor directions with third sign $+1$ have maximum absolute forward half-gap $|X|+|Y|+|z+T|$. The axial address gives $2|z|$. For a fixed measured third axis, roll attains $|X|+|Y|=\sqrt{\rho^2-z^2}$. The axial projections reachable under a sufficiently small tilt budget form the interval
+$$
+I_\eta=[d\cos\eta-g\sin\eta,\ d\cos\eta+g\sin\eta].
+$$
+This follows by rotating the measured third axis toward or away from the transverse difference in its plane with $n$. Thus the five-address radius for the split is exactly
+$$
+\min_{z\in I_\eta}\max\{2|z|,\sqrt{\rho^2-z^2}+|z+T|\}.
+$$
+Both the trace and the norm in this formula are invariant under common rotation.
+
+The calibrated witness already gives length loss $O(\alpha\epsilon^4)$. Any better competitor therefore has $\delta=O(\epsilon^2)$ by the length Hessian near the unique leading maximum. The opposite waypoint sign creates transverse gap of order $K\asymp\alpha^2$, which the four corner rows exclude at budget $2d=O(K\epsilon)$. For the matching sign on the localized scale,
+$$
+\frac gd=1+\epsilon^2-2\delta+o(\epsilon^2),
+\qquad T=2d^2+o(d^2),\qquad d\asymp\epsilon^2.
+$$
+For $\eta=O(\epsilon)$ the axial component remains positive, and admissibility at radius $2d$ requires $z\le d$. The function $\sqrt{\rho^2-z^2}+z+T$ is concave, so its minimum on $[d\cos\eta-g\sin\eta,d]$ occurs at an endpoint. The left endpoint gives
+$$
+(d+g)\cos\eta+(d-g)\sin\eta+T
+=d+g+T-d\eta^2+o(d\epsilon^2).
+$$
+The other endpoint gives $d+g+T$. The two-endpoint test therefore gives the split threshold $\delta=\epsilon^2/2+d-\eta^2/2+o(\epsilon^2)$, with strict feasibility above it by any fixed positive multiple of $\epsilon^2$. The maximizing split is at this threshold or at the unconstrained length maximum $\delta_{\max}=-(R-1)\epsilon^2/4+o(\epsilon^2)$. The loss $(\mu+o(1))\alpha(\delta-\delta_{\max})^2$ in each order gives the stated positive-part formula. The leading coefficients are the same in both orders.
+
+For the eleven-address bound, the eight directed real-factor corners have maximum absolute forward half-gap $\|\Delta U\|_1+|T|$ in every common frame. The three doubled coordinate rows force each component to have absolute value at most $d$. Near the length maximum, $T>0$ and $T=o(d)$. If the radius is at most $2d$, the three component magnitudes have sum at most $2d-T$. Their squared sum is therefore at most
+$$
+d^2+(d-T)^2.
+$$
+To maximize the squared sum under the coordinate cap and sum bound, move mass from a smaller positive component to a larger one until the latter reaches $d$ or the smaller vanishes. This gives the extremal component magnitudes $(d,d-T,0)$ up to permutation. Since $\rho^2=d^2+g^2$ in the true frame, the bound implies $g\le d-T$. The calibrated witness at the fine split threshold attains the leading price under the full prefix, so the lower bound is sharp even with unrestricted common tilt. The replay certifies the eleven actual addresses with interval arithmetic and evaluates the tilted five-address formula on both sides of its predicted threshold.

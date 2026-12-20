@@ -17,7 +17,7 @@
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo">OMEGA<span>//</span>PRIME-ZECK64</h1>
-      <p class="tagline"><span class="zh">同一个 64 位字，可以重排位、记录素数指数，也可以用 11 分段。</span><span class="en">The same 64-bit word can permute bits, store prime exponents, and use 11 to mark field ends.</span></p>
+      <p class="tagline"><span class="zh">加一能越过多条轴，换线和分段却能让各轴互不干扰。</span><span class="en">Adding one can cross axes. Rewiring bits and separating fields keeps them independent.</span></p>
     </div>
     <div class="status">
       <span class="pill">§38.39 / A191</span>
@@ -51,9 +51,10 @@
   </aside>
 
   <main class="center">
-    <div class="stage" id="stage" data-thumb aria-label="可旋转的三维算术舞台" data-aria-en="Rotatable 3D arithmetic stage">
+    <div class="stage" id="stage" data-thumb aria-label="位晶格和素数指数" data-aria-en="Bit lattice and prime exponents">
       <canvas class="fill" id="cv" aria-hidden="true"></canvas>
-      <div class="hud-tl"><div class="big" id="stageTitle"></div><div class="sub" id="stageDetail"></div></div>
+      <div class="hud-tl"><div class="big" id="stageTitle"></div><div class="sub" id="stageDetail"></div><output id="probe" aria-live="off"></output></div>
+      <div class="hud-tr"><select id="operation" aria-label="运算" data-aria-en="Operation"></select></div>
       <button type="button" class="handle" id="stageHandle" aria-label="拖动或用方向键调整步数" data-aria-en="Drag or use the arrow keys to change steps" hidden></button>
       <div class="hud-bl" id="legend"></div>
     </div>
@@ -65,6 +66,7 @@
     <div class="strip">
       <section class="panel">
         <div class="head"><h2 id="stripTitle"></h2></div>
+        <canvas id="timeline" aria-hidden="true"></canvas>
         <div id="stripData" class="strip-data"></div>
       </section>
     </div>
@@ -82,7 +84,7 @@
     <section class="panel sec" id="basis">
       <h2><span class="zh">依据</span><span class="en">Evidence</span></h2>
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">位运算、整数轨迹和编解码由页面精确计算。</span><span class="en">The page computes the bit operations, integer trace and code round trips exactly.</span></span></div>
-      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">三维高度、颜色和布线是 §38.39 五元架构的示意。</span><span class="en">Heights, colors and wiring depict the five-part architecture of §38.39.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">八个小立方体各有八个顶点，合起来表示 64 个位地址。转置时，组号与组内编号互换。</span><span class="en">Eight cubes with eight vertices each represent 64 bit addresses. Transposition swaps the cube index and the vertex index within it.</span></span></div>
       <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">文献结果，未在本书形式化。包括 Backus 等人的 FORTRAN 步幅、Conway 的 FRACTRAN、Mihăilescu 的幂差定理，以及 Fraenkel–Klein 的斐波那契编码。</span><span class="en">Literature results covered in §38.39 include FORTRAN strides (Backus et al.), FRACTRAN (Conway), consecutive perfect powers (Mihăilescu), and Fibonacci coding (Fraenkel–Klein). The book cites these as external results.</span></span></div>
       <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">真实芯片的吞吐量与稀疏素数下标的编码界限。</span><span class="en">Chip throughput and coding bounds for sparse prime indices remain open here.</span></span></div>
       <p class="note"><span class="zh">§38.39.1 的 8 条无公理定理和 §38.39.2 的 14 条一般冻结定理各自担保下列陈述。</span><span class="en">The 8 axiom-free theorems in §38.39.1 and 14 general frozen theorems in §38.39.2 attest to the statements below.</span></p>
@@ -131,7 +133,8 @@
       <button type="button" class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
     </div>
     <p class="lede"><span class="zh">这是 §38.39 的数值沙盘，不是证明。Lean 标签仅担保所链接的冻结定理。</span><span class="en">This is a numerical sandbox for §38.39 and not a proof. Each Lean label covers its linked frozen theorem.</span></p>
-    <p><span class="zh">拖动画布旋转。拖动琥珀环、按方向键，或操作底部滑块逐步查看。编码板逐行从低位读到高位。</span><span class="en">Drag the canvas to orbit. Drag the amber ring, press an arrow key, or scrub the bottom slider to step. Read the coding board in rows from low to high bits.</span></p>
+    <p><span class="zh">拖动晶格旋转。点击六位字的一格可切换它。拖动琥珀环、按方向键，或操作底部滑块逐步查看。编码板逐行从低位读到高位。</span><span class="en">Drag the lattice to orbit. Tap a digit of the six-bit word to toggle it. Drag the amber ring, press an arrow key, or scrub the bottom slider to step. Read the coding board in rows from low to high bits.</span></p>
+    <p><span class="zh">加一和 XOR 都从 0x7fff 开始。XOR 翻转偶数位置的值，微观 X 换线则交换每一对相邻的位置。编码时，每个指数加一后按斐波那契权写成无相邻 1 的负载，追加一个 1 构成首个 11，读到这里就换轴。图中 00 是示意隔板，不写入寄存器。</span><span class="en">ADD and XOR both start at 0x7fff. XOR toggles values at even indices. The micro-X swap exchanges adjacent positions in pairs. Each exponent plus one becomes a Fibonacci payload without adjacent ones. Appending a single 1 makes the first 11 and resets the decoder for the next axis. The 00 spacers are visual guides outside the word.</span></p>
     <p class="refs zh"><a href="../../zh/ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.html" target="_top">§38.39 · 免进位位棋盘、FRACTRAN 与 PrimeZeck64</a></p>
     <p class="refs en"><a href="../../en/ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.html" target="_top">§38.39 · Carry-free bitboards, FRACTRAN and PrimeZeck64</a></p>
   </div>
