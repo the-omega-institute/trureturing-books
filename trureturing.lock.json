@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0ea173a1e57c0a178b190658d2f1f29a0d2628ea",
-  "pinned_at": "2026-12-20T12:44:41Z",
+  "commit": "0b7e9a006f2072cf3acb36f75c40758586601e6b",
+  "pinned_at": "2026-12-20T13:26:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14748,6 +14748,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGeometry/SphericalOctantArea.SphericalOctantArea.positiveOctant_area": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalOctantArea",
+      "name": "SphericalOctantArea.positiveOctant_area",
+      "kind": "theorem",
+      "statement_id": "sha256:8a4710a2efd37b65c38c046de81e7eede63c2ee5f20876e211500d0a9ac04370",
+      "line": 191,
+      "signature": "theorem positiveOctant_area : (volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere positiveOctant = ENNReal.ofReal (Real.pi / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff": {
       "module": "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar",
       "name": "SphericalSimplexPolar.self_polar_iff",
@@ -26301,6 +26314,45 @@
       "statement_id": "sha256:b6d4bd6cde95c727efecb6595ae12bf4280fef94c483489b44ce60fcbc3b3517",
       "line": 74,
       "signature": "theorem observable_krylov_once_stable_permanently (T : V →ₗ[K] V) (C : V →ₗ[K] Y) (m : Nat) (hStable : observableKrylov T C m = observableKrylov T C (m + 1)) : forall r : Nat, observableKrylov T C (m + r) = observableKrylov T C m"
+    },
+    "D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.compression_gram_iff": {
+      "module": "D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation",
+      "name": "RationalCompressionDilation.compression_gram_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4cf3267e52ab58c7901e874276d62e7877e7ec70c6a43de46d89e1c5ef023ee5",
+      "line": 447,
+      "signature": "theorem compression_gram_iff (A : Matrix m m K) (hA : A.transpose = A) : (∃ R : Matrix (m ⊕ n) (m ⊕ n) K, R.transpose = R ∧ R * R = R ∧ R.toBlocks₁₁ = A) ↔ ∃ B : Matrix m n K, B * B.transpose = A * (1 - A)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.real_projection_dimension": {
+      "module": "D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation",
+      "name": "RationalCompressionDilation.real_projection_dimension",
+      "kind": "theorem",
+      "statement_id": "sha256:4cf3267e52ab58c7901e874276d62e7877e7ec70c6a43de46d89e1c5ef023ee5",
+      "line": 529,
+      "signature": "theorem real_projection_dimension {m : Type*} [Fintype m] [DecidableEq m] (A : Matrix m m ℝ) (h₀ : 0 ≤ A) (h₁ : A ≤ 1) (n : ℕ) : (∃ R : Matrix (m ⊕ Fin n) (m ⊕ Fin n) ℝ, R.transpose = R ∧ R * R = R ∧ R.toBlocks₁₁ = A) ↔ (A * (1 - A)).rank ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.sharp_projection_dimension": {
+      "module": "D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation",
+      "name": "RationalCompressionDilation.sharp_projection_dimension",
+      "kind": "theorem",
+      "statement_id": "sha256:4cf3267e52ab58c7901e874276d62e7877e7ec70c6a43de46d89e1c5ef023ee5",
+      "line": 456,
+      "signature": "theorem sharp_projection_dimension (m n : ℕ) : (∃ R : Matrix (Fin (m + 1) ⊕ Fin n) (Fin (m + 1) ⊕ Fin n) ℚ, R.transpose = R ∧ R * R = R ∧ R.toBlocks₁₁ = sharpCompression m) ↔ m + 4 ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ObserverMemory/FourierFibers/GoldenScaleCharacterDeckBlindness.golden_helix_fourier_readout_step": {
       "module": "D5/S3/ObserverMemory/FourierFibers/GoldenScaleCharacterDeckBlindness",
