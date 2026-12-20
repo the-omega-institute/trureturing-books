@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b522977d4e70da2710ad5eb8e0c3c80e165aaddf",
-  "pinned_at": "2026-12-20T02:49:59Z",
+  "commit": "7236d479d37514c69a5ad08118bd3ad6f076b225",
+  "pinned_at": "2026-12-20T06:57:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1418,6 +1418,19 @@
       "statement_id": "sha256:0c8b01a121d53c2dc4ba3fbe5f7be2296bd116abb06ce4386e4d1ba1802b7a31",
       "line": 103,
       "signature": "theorem accumulated_sagitta_phases (σ T α : ℝ) (hT : 0 < T) : (1 / 2 < α → Tendsto (accumulatedSagitta σ T α) atTop (𝓝 0)) ∧ (α = 1 / 2 → Tendsto (accumulatedSagitta σ T α) atTop (𝓝 (σ ^ 2 * T / 2))) ∧ (σ ≠ 0 → 0 < α → α < 1 / 2 → Tendsto (accumulatedSagitta σ T α) atTop atTop)"
+    },
+    "D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare.length_weighted_mean_square": {
+      "module": "D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare",
+      "name": "D5.S3.Analytic.Asymptotics.DirichletLengthMeanSquare.length_weighted_mean_square",
+      "kind": "theorem",
+      "statement_id": "sha256:ab86c83a72037206b4f7bbc28aa28bab2b606a546d3a91b8983b068fe44bf6cc",
+      "line": 261,
+      "signature": "theorem length_weighted_mean_square (N : ℕ) (a : ℕ → ℂ) {T : ℝ} (hT : 2 ≤ T) : (∫ t in (0 : ℝ)..T, ‖polynomial N a t‖ ^ 2) ≤ 32 * Real.pi * ∑ n ∈ Icc 1 N, (T + n) * ‖a n‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Asymptotics/NormalizedSignedHeatTrace.normalized_cutoff_heat_strictMono": {
       "module": "D5/S3/Analytic/Asymptotics/NormalizedSignedHeatTrace",
@@ -2858,7 +2871,7 @@
       "module": "D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization",
       "name": "D5.S3.Analytic.Oscillation.MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy",
       "kind": "theorem",
-      "statement_id": "sha256:25f4b85cb0fe0450802ace2bdc989bff8375f58b76890316738c22198e806fde",
+      "statement_id": "sha256:a6a8a46a873f0fee9745c1678773f9bdd7aaf7ebbddbc4ffa574a9afbe71ac35",
       "line": 316,
       "signature": "theorem montgomery_sub_cauchy_cutoff_energy (S : Spectrum) {A : ℝ} (hA : 1 ≤ A) (hcount : ∀ t : ℝ, 0 ≤ t → (S.N (t + 1) : ℝ) - (S.N t : ℝ) ≤ A * Real.log (t + 3)) : ∀ T > 1, ∀ y : ℝ, let E (u : ℝ)",
       "axioms": [
