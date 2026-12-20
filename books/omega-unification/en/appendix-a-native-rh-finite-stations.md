@@ -572,3 +572,38 @@ $$
 d^2+(d-T)^2.
 $$
 To maximize the squared sum under the coordinate cap and sum bound, move mass from a smaller positive component to a larger one until the latter reaches $d$ or the smaller vanishes. This gives the extremal component magnitudes $(d,d-T,0)$ up to permutation. Since $\rho^2=d^2+g^2$ in the true frame, the bound implies $g\le d-T$. The calibrated witness at the fine split threshold attains the leading price under the full prefix, so the lower bound is sharp even with unrestricted common tilt. The replay certifies the eleven actual addresses with interval arithmetic and evaluates the tilted five-address formula on both sides of its predicted threshold.
+
+### Minimal forward panel under unrestricted common rotation {#ou-rh-waist-one-join-rotation-minimum}
+
+On the thin middle-axis geometry with fixed signed endpoints, height axis and clock, let both instruments use any common oriented frame. Keep the attainable-error budget at $2d$ for the true axial difference $d$. For each prefix from $142$ through $286$, the minimum number of selected addresses preserving the calibrated leading length price is eleven. Every such subset must contain each of the three pure doubled coordinate types and each of the eight directed real-factor corner types. An attaining set is $5,12,13,18,19,20,22,59,79,118,142$.
+
+The eleven-address lower bound on length comes from the trace and difference norm. Write $g$ for the transverse gap, $\rho^2=d^2+g^2$, and $T=\operatorname{tr}M$ for the difference of the imaginary outer products. The eight directed real-factor rows bound $\|\Delta U\|_1+|T|$, and each doubled coordinate row imposes a coordinate cap $d$. Thus for radius at most $2d$, in the fine split regime $T>0$ one has $\rho^2\le d^2+(d-T)^2$ and $g\le d-T$. The calibrated witness in the fine split regime works for the entire prefix. This proves sufficiency.
+
+If a doubled coordinate type is absent, take the longest one-join route and orient the difference along the missing axis. Its norm is $(\sqrt2+o(1))d$. Every remaining row is either doubled in a different coordinate or has coefficient magnitude at most one on the selected axis. All even half-differences are $O(Kd)=o(d)$, since the two lifts are near the identity with imaginary parts $O(K)$ and difference $O(d)$. Thus the radius is strictly below $2d$ on this route, at zero length price.
+
+Now suppose a directed real-factor corner $\mathbf s=(s_1,s_2,s_3)$ is absent. Choose the height-carrying-first order, which supplies the unrestricted length maximum. For any fixed $\gamma>0$ choose a split
+$$
+\delta=\tfrac12\epsilon^2+\left(\tfrac34+\tfrac\gamma2\right)d .
+$$
+For the matching waypoint sign, $g=d-(3/2+\gamma)d^2+o(d^2)$ and $T=2d^2+o(d^2)$. Rotate the weighted difference so that its first two components are $s_1a,s_2a$ and its third component is $s_3d^2/2$, with $a=\sqrt{(\rho^2-d^4/4)/2}$. Thus
+$$
+a=d-\left(\tfrac34+\tfrac\gamma2\right)d^2+o(d^2).
+$$
+The caps on the first two coordinates are satisfied with a strict margin at scale $d^2$. The third coordinate is $o(d)$.
+
+Use the remaining freedom to rotate the part of the common mean imaginary vector $V=(\mathbf v_{\rm double}+\mathbf v_{\rm single})/2$ perpendicular to $\Delta U$ along $(s_1,-s_2,0)$. That direction is exactly orthogonal to the chosen difference. An oriented rotation exists because the unit difference and the unit perpendicular component of the mean extend to an oriented orthonormal basis. In this frame set $D=(s_1,s_2,0)$. With $K=-\log c$, the imaginary difference is $\Delta U+O(K^2d)$, since the imaginary norms are $O(K)$ and their squared-norm difference is $T=O(d^2)$. Consequently $V\cdot\Delta U=T/2+o(d^2)$ and the component of $V$ along the difference is $(d/2+o(d))D$. At the $d^2$ scale, the even matrix
+$$
+M=V(\Delta U)^{\mathsf T}+\Delta U V^{\mathsf T}+o(d^2)
+$$
+has contribution $d^2 DD^{\mathsf T}$ from this parallel mean component. The remaining mixed contribution comes from the rotated perpendicular mean.
+
+Every row whose leading odd half-gap is $2d$ is either a pure doubled coordinate, a real-factor corner, or a pair of half-units whose normalized imaginary signs agree on the first two coordinates with $\pm(s_1,s_2)$. For real-factor rows the even term uses only the trace. For the active half-unit pairs the normalized directions are orthogonal to the perpendicular mean, so the mixed contribution vanishes. Evaluating the surviving $d^2 DD^{\mathsf T}$ and subtracting $T$ gives an absolute even correction of at most $(1+o(1))d^2$ for these pairs. The same bound applies when they disagree on the third sign and give a two-coordinate row. Pure doubled coordinates have no even term.
+
+The only active directed real-factor corner that receives both the positive trace correction $T$ and the positive small-coordinate contribution $d^2/2$ is $\mathbf s$. It is absent. The other active real-factor rows contribute at most $(3/2+o(1))d^2$ in addition to $2a$. A half-unit pair contributes at most the same amount, since its small-coordinate term is at most $d^2/2$ and its absolute even correction at most $(1+o(1))d^2$. All inactive rows retain a strict leading margin. Thus the rotated witness fits budget $2d$ on every remaining row. The replay checks the finite active-row coefficients with exact integer arithmetic and evaluates this rotation after omitting each directed real corner from the actual prefix through $286$.
+
+The leading length price of the witness is
+$$
+\mu\alpha\left(\tfrac{R+1}{4}\epsilon^2+
+   \left(\tfrac34+\tfrac\gamma2\right)d\right)^2+o(\alpha\epsilon^4).
+$$
+Taking, for instance, $\gamma=1/4$ makes this strictly smaller at leading order than the full-prefix price, since $d\asymp\epsilon^2$. Thus a missing directed real-factor corner cannot preserve the length price under common rotation. Together with the necessity of the three doubled coordinate types, this proves minimality.
