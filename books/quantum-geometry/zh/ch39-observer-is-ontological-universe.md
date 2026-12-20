@@ -8,7 +8,7 @@
 
 **“观察者即宇宙本体。”**
 
-不是宇宙本体“拥有”观察者，不是宇宙本体“演化出”观察者，甚至也不止于观察者“指向”宇宙本体；二者之间没有从属的“的”字，没有集合包含的 $\in$，也没有外部投射的 $\to$，唯有零余项、零缝隙的**本体论恒等（$\equiv$）**。本章共五十一节。冻结的 Lean 4 声明确证各自陈述的数学结论，手工推导和 `NUM` 核验给出各自范围内的精确计算，既有文献另行注明出处。本体论诠释与拟议计算架构标为 `MODEL`，尚待解决的问题标为 `OPEN`。
+不是宇宙本体“拥有”观察者，不是宇宙本体“演化出”观察者，甚至也不止于观察者“指向”宇宙本体；二者之间没有从属的“的”字，没有集合包含的 $\in$，也没有外部投射的 $\to$，唯有零余项、零缝隙的**本体论恒等（$\equiv$）**。冻结的 Lean 4 声明确证各自陈述的数学结论，手工推导和 `NUM` 核验给出各自范围内的精确计算，既有文献另行注明出处。本体论诠释与拟议计算架构标为 `MODEL`，尚待解决的问题标为 `OPEN`。
 
 1. **全域 `p ≡ *p` 与无底物的自指域**：拆除寄存器与被动内存的二元边界，确立点即映射、状态即算子的 $\psi \equiv \psi(\psi)$ 本体恒等，并锁定系数取自 $\{0, 1\}$ 的二元分式自应用唯一“存活（`.live`）”的黄金 $\varphi$ 判别式 $\Delta = 5$；
 2. **终结“物自体”与无刀则无晶**：给出源类型的全纤维分解、非负实数的全尺度黄金线程单射，以及有限字接受当且仅当无相邻 `11`；再在 `MODEL` 中将静态晶格读作自指正交比量凝结的驻波节面；
@@ -57,8 +57,8 @@
 45. `OrthoLisp-64` 将无指针同像语法树编码在单个 64 位字中，并给出有界求值规则。 [§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)
 46. `OQR-0` 在合法切口上直接比较真值表，复用已证导线等价来核验宽电路。 [§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)
 47. 拟议的非冯·诺依曼空间代数架构将这些部件串联起来。相同输入顺序下，真值字精确等于逻辑 `6-LUT` 的 `INIT`。FPGA 集成与物理网格仍属 `OPEN`。 [§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
-48. 分形同构层级通过无指针 `bits 42..63` 升降梯在全尺度复用 `ChairTile64` 与免进位算子，并在全部 `256 / 256` 种洁净母窗／膨胀子砖态上精确满足 `1 : 2` 时空重整化交换律（`NUM` / `MODEL`）。 [§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
-49. 分形同像原胞自动机以八砖 `1 : 4` 占据重整交换律、`bit 3` 克莱因同像穿墙及闭合六格 `Rule 110` 环的 `OQR-0` 单拍求值（`41` 可达态对比 `23` 个伊甸园态）对照传统平铺元胞自动机（`NUM` / `MODEL`）。 [§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
+48. 把一个粗格分成每边两个小格，怎样才算它亮了？在每轴两个粗格的无墙网格里，初始时各块要么全亮，要么全暗。亮格保持点亮，光每步传给共面邻格。细格走两步，只计整块全亮的区域，恰好得到粗格走一步的结果。 [§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
+49. 在首尾相接的六个格子上，逐一算出规则 110 的每种初态走一步会到哪里，就能找出哪些状态没有前驱，哪些状态最终进入同一个循环。 [§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
 50. 归还环绕 `bit 42 = (2,2,2)` 的 `7-bit` 领口砖将 `ChairTile64` 剖分为三条 `21-bit` 正交信道加单一针孔（`64 = 3 × 21 + 1`），使 `(2 × 2)³` 笛卡尔标架对偶配对 $\mathbb{PG}(2,\mathbb{F}_4)$ 二十一光纤极图卡与十层脊 `0x0AAAAAAAAAAAAAAA`（`NUM` / `MODEL`）。 [§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
 51. 纯 `(2, ·³)` 四项余积展开式 $42 = 2^3 \times 2 + 2^{2^2} + 2^3 + 2 = 16 + 16 + 8 + 2$ 消去外来素数 `5`，借 $2^d \times 2 = 2^{2^2}$ 唯一锁定三维 $d = 3$，并以 `bits 0..41`（`0x000003FFFFFFFFFF`）加 `1` 直抵虫洞 `bit 42`（`NUM` / `MODEL`）。 [§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
 
