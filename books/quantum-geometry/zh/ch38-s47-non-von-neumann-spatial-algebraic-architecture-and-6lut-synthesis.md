@@ -2,7 +2,7 @@
 
 > “系统性推翻 1945 年《EDVAC 报告初稿》冯·诺依曼架构五大支柱，贯通商用寄存器寄生非冯飞地与原生空间硅片恒等式——`OQR-0` 算出的 6 线 `uint64` 真值表字在可重构硅片上逐比特即为硬件 `6-LUT` 空间单元的 `64-bit` SRAM 配置比特流（`0x82D7D7D77D282828`），并由无 `PC` 自定时 `ChairTile64` 网格乱序汇流收官。”
 
-从[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)初探 64 位寄存器同构，到[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)–[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)逐层建成裸 $(2, \cdot^3)$ 正交张量代数、免进位 `PrimeZeck64`、正交商余计算理论（$\mathbf{OQRC}$）、`Chair44` 立体寻址纸带、`ChairTile64` 全场并行因果引擎、四步去序列化空间升维编译器、无指针三维同像语言 `OrthoLisp-64` 以及零公理纯求值验证微内核 `OQR-0`，第三十八章的整条计算探索链条在收官之际自然抵达了它的终极归宿：**当我们把一维纸带、串行进位链、堆指针链表与外部公理外壳悉数剥离之后，浮现出来的究竟是一台什么样的计算机？**
+从[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)初探 64 位寄存器同构，到[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)–[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)逐层建成裸 $(2, \cdot^3)$ 正交张量代数、免进位 `PrimeZeck64`、正交商余计算理论（$\mathbf{OQRC}$）、`Chair44` 立体寻址纸带、`ChairTile64` 全场并行因果引擎、四步去序列化空间升维编译器、无指针三维同像语言 `OrthoLisp-64` 以及零公理纯求值验证微内核 `OQR-0`，第三十八章的整条计算探索链条在收官之际自然抵达了它的终极归宿：**当我们用空间场、进位暂存等专用算术、无指针表示与有界真值表核验替换所选对照中的纸带扫描、行波进位、堆指针与演绎验证时，会得到怎样的架构？**
 
 卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A200**（`TURN-209`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）提出了一种架构设想。`385` 次总线传输、`257` 次取指与 `256` 次 `PC` 地址跳变均为本节五指令虚拟机 `VonNeumannVM` 的单轮扫描计数。寄存器模型则以整字位运算处理驻留格点。[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) 的六输入真值在输入引脚顺序相同时与逻辑 `6-LUT` `INIT` 逐位相同。本节的两个与非门锥均给出 `0x82D7D7D77D282828`。题记中的位流恒等式在逻辑初始化字层面成立，写入器件还需要布局、布线与器件专用位流封装。三砖网格是拟议的执行模型，本节给出两条精确的调度轨迹。循本章四小节体例与四层认识论契约，[§38.47.1](#sec-ch38-47-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），计量虚拟机的传输与控制开销，并说明共享地址空间中代码与数据的分离要求；[§38.47.2](#sec-ch38-47-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），给出拟议的两阶段实现路径及相同输入顺序下的逻辑 `6-LUT` `INIT` 恒等式；[§38.47.3](#sec-ch38-47-3) 核验无 `PC` 三砖 `ChairTile64` 网格模型在两种调度下的汇流，并给出五大计算机体系结构范式全景对照矩阵；[§38.47.4](#sec-ch38-47-4) 汇总非冯空间代数架构模型 $\mathfrak{A}_{\mathrm{NonVN}}$、零浮点核验总账、原生空间芯片互连与 I/O 桥开放课题及四层认识论封账，并为第三十八章画上句号。
 
@@ -37,7 +37,7 @@
 3. **五项架构特征及其拟议替代方案（`MODEL`）**：
    - **支柱一（CPU–内存分离总线）$\longrightarrow$ 计算即存储的 `ChairTile64` 原位并行场**（逻辑更新期间格点数据驻留寄存器）；
    - **支柱二（全局顺序 `PC`）$\longrightarrow$ 无 `PC` 商余自定时数据流**（`(next ⊕ curr) == 0` 检查局部状态是否稳定）；
-   - **支柱三（串行进位标量 ALU）$\longrightarrow$ 裸 `(2, ·³)` 正交连线、`MUX64`、`Posit[X]` 进位暂存与 `PrimeZeck64`**：切断字内 $64$ 级进位波纹串扰；
+   - **支柱三（以所选行波进位标量 ALU 为对照）$\longrightarrow$ 裸 `(2, ·³)` 正交连线、`MUX64`、`Posit[X]` 进位暂存与 `PrimeZeck64`**：在逐位并行阶段避免沿整字串行传播进位；
    - **支柱四（无类型一维存储程序）$\longrightarrow$ `ChairAddr64` 三维榫卯无指针寻址配 `OrthoLisp-64` `bit 3` 克莱因同像极性隔离**；
    - **支柱五（盲算执行与事后外部验证分裂）$\longrightarrow$ `OQR-0` 计算即零公理物理真值证明**。
 
@@ -60,13 +60,13 @@
 第 1 款由移位减法不变量、自槽深度归纳与非预期见证证出；第 2 款由齐肯多夫自动机、黄金间隔与四元数整除门导出；第 3 款展开 $2\times 2$ 行列式与正交投影迹恒等式；第 4 款由平坦沃尔什基、相容性与 $\pi^3=\mathrm{id}$ 下的不动有序对刻画、二平方恒等式与商拓扑原像证毕。完整证明由 Lean 内核检验。
 :::
 
-拟议架构先在商用寄存器内执行整字运算，再考虑 FPGA 实现。基于 SRAM 的 FPGA `6-LUT` 架构［Freeman 1988，Xilinx Virtex-5/UltraScale］属 **`文献结果`**。双锥 `64/64` 逻辑 `INIT` 核验属 **`手工推导` / `NUM`**，两阶段硬件方案属 **`MODEL`**：
+拟议架构先在商用寄存器内执行整字运算，再考虑 FPGA 实现。AMD UltraScale 的 `6-LUT` 资源见器件文档，属 **`文献结果`**。双锥 `64/64` 逻辑 `INIT` 核验属 **`手工推导` / `NUM`**，两阶段硬件方案属 **`MODEL`**：
 
 1. **阶段一 · 寄生在现行商用芯片寄存器文件内的“非冯并行飞地”（`MODEL`）**：
    `AND`、`XOR`、`NOT` 和掩码移位等免进位运算可在 CPU 或 GPU 寄存器内更新驻留的砖块字。模型按这条寄存器内数据路径的逻辑更新计数。实际指令数、传输量和耗时取决于目标硬件与寄存器分配。
 
 2. **阶段二 · 相同输入顺序下的六线真值字与逻辑 `6-LUT` `INIT` 恒等式（`手工推导` / `NUM` + `MODEL`）**：
-   在现代现场可编程门阵列（FPGA，自 Virtex-5 起全面采用 6 输入查找表架构）及可重构空间计算织物中，最底层的物理计算原子既不是算术加法器也不是指令译码器，而是**6 输入查找表（`6-LUT`）**：一块拥有 $2^6 = \mathbf{64}$ 个静态随机存储位（`64-bit` Configuration SRAM）外加一棵 64 选 1 传输门多路选择器树的物理硅片宏单元。当 6 根输入引脚施加布尔信号 $(i_0, i_1, i_2, i_3, i_4, i_5) \in \mathbb{B}^6$ 时，硬件多路树直接将 6 位地址 $m = \sum_{j=0}^5 i_j 2^j \in \{0,\dots,63\}$ 指向的那 1 比特 SRAM 配置值送到输出端：
+   AMD UltraScale 的逻辑块提供可实现任意六输入布尔函数的 `6-LUT`。本例将其输出行为建模为 64 选 1 逻辑选择器，其真值表是一个 $2^6 = 64$ 位的逻辑 `INIT` 字 $\mathrm{cfg}_{64}$。六个布尔输入 $(i_0, i_1, i_2, i_3, i_4, i_5) \in \mathbb{B}^6$ 按 $m = \sum_{j=0}^5 i_j 2^j \in \{0,\dots,63\}$ 选择输出位。该模型描述输入到输出的映射，物理实现由器件决定。[AMD，UG574 v1.6，Look-Up Table](https://docs.amd.com/r/en-US/ug574-ultrascale-clb/Look-Up-Table)。
 
    $$
    \mathsf{LUT}_6\bigl(\mathrm{cfg}_{64};\;\; i_0, i_1, i_2, i_3, i_4, i_5\bigr) \;:=\; \bigl(\mathrm{cfg}_{64} \gg (i_0 + 2i_1 + 4i_2 + 8i_3 + 16i_4 + 32i_5)\bigr) \mathbin{\&} 1. \tag{38.47.1}
@@ -119,7 +119,7 @@
    | :--- | :--- | :--- | :--- | :--- | :--- |
    | **时间与控制驱动** | 全局 `PC` 顺序取指与分支预测（含大量扫描伪时间） | 静态配置同步时钟网或令牌数据流 | 异步脉冲事件／模拟电流弛豫 | 外部经典控制器编排脉冲门序列 | **无 `PC` 商余自定时数据流**（`(next ⊕ curr) == 0` 表示当前输入下局部稳定） |
    | **存储与寻址几何** | 一维无类型线性字节地址 $+$ 中央总线搬运（五指令虚拟机每轮 `385` 次） | 分布式 BRAM 块 $+$ 二维曼哈顿布线岛 | 交叉阵列模拟电导权重矩阵 | 低温受控物理量子比特阵列 | **`Chair44`／`ChairAddr64` 三维自相似无指针原位立体场** |
-   | **基本算术与逻辑** | `64-bit` 行波／超前进位加法器与 IEEE 754 近似浮点 | 任意 `6-LUT` 布尔表 $+$ 硬化进位链 | 模拟基尔霍夫乘加（受热噪声与漂移限制） | 连续复幺正门演化与投影坍缩 | **裸 `(2, ·³)` 正交连线、`Posit[X]` 进位暂存与免进位 `PrimeZeck64`** |
+   | **基本算术与逻辑** | `64-bit` 行波／超前进位加法器与 IEEE 754 近似浮点 | LUT 输入数与进位资源随器件而异。AMD UltraScale 提供 `6-LUT` 与专用超前进位逻辑 | 模拟基尔霍夫乘加（受热噪声与漂移限制） | 连续复幺正门演化与投影坍缩 | **裸 `(2, ·³)` 正交连线、`Posit[X]` 进位暂存与免进位 `PrimeZeck64`** |
    | **同像性与安全边界** | 代码与数据共享无类型地址空间，须强制分离 | 静态硬件比特流与用户数据硬隔离，难自举 | 权重与激活物理分离，无符号同像性 | 量子态不可克隆，无经典同像自省 | **`OrthoLisp-64` 单字 `52+12b` 无指针树配 `bit 3` 克莱因受控同像** |
    | **验证与综合合一性** | 盲目运行，事后依赖庞大外部证明器与慢速 EDA 综合 | 布局布线成本取决于目标 FPGA 器件、电路设计与工具链。等价验证可采用 SAT、BDD，或在输入规模有界时直接枚举全部输入组合（本例为 64 种） | 模拟误差不可逐比特重现，极难形式化验证 | 稠密状态的经典模拟所需内存和完整量子态层析所需样本数均可随量子比特数呈指数增长。稳定子电路可以高效地进行经典模拟。见[第 25 章的 Gottesman–Knill 定理](ch25-rewriting-and-xor.md#rem-clifford-stabilizer-literature) | **`OQR-0` 真值字等于相同输入顺序下的逻辑 `6-LUT` `INIT`** |
 
@@ -168,7 +168,7 @@ $$
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-non-vn-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-non-vn-lut6-confluence-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
 2. **零浮点精确总线计量、`6-LUT` 逻辑 `INIT` 与异步汇流账本（`手工推导` / `NUM`）**：`VonNeumannVM` 扫 64 格单轮的 `385` 次总线传输、`257` 次取指、`256` 次 `PC` 地址跳变、`cone1`（`14` 门）与 `cone2`（`18` 门）同出 `0x82D7D7D77D282828` 并在 `64/64` 输入上匹配相同输入顺序的逻辑 `6-LUT`，以及 `SpatialMesh3` 在 `schedA`（`4` 活跃）与 `schedB`（`3` 活跃）下双双汇流至 `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`（对照墙 `0x00F000F000D000F0` 下砖 $C$ 的最终占据掩码为 `0xFF0FFF0FFF2FFF0F`）且最终状态下各砖后续更新无变化（[@ex-ch38-non-vn-bus-6lut-confluence-audit]）均由精确 64 位整数算术直接核实；
-3. **外部计算机体系结构、数据流、自定时电路与 FPGA 文献归属（文献结果，未在本书形式化）**：存储程序架构归属 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；“冯·诺依曼瓶颈”批判与函数式代数编程宣言归属 J. Backus（*Can Programming Be Liberated from the von Neumann Style?*, *CACM* 21(8), 1978）；数据流架构与确定性异步进程网络汇流定理分别归属 J. B. Dennis（1974）、M. H. A. Newman（1942）与 G. Kahn（*The Semantics of a Simple Language for Parallel Programming*, *IFIP 1974*）；不依赖全局时钟的自定时速度无关电路与微流水线归属 D. E. Muller & W. S. Bartky（1959）与 I. E. Sutherland（*Micropipelines*, *CACM* 32(6), 1989）；基于 SRAM 查找表的现场可编程门阵列（FPGA）与 `6-LUT` 架构以及神经形态计算分别归属 R. H. Freeman（US Patent `4,870,302`, 1988／Xilinx Virtex-5 `6-LUT` 架构, 2006）与 C. Mead（*Neuromorphic Electronic Systems*, *Proc. IEEE* 78(10), 1990）；
+3. **外部计算机体系结构、数据流、自定时电路与 FPGA 文献归属（文献结果，未在本书形式化）**：存储程序架构归属 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；“冯·诺依曼瓶颈”批判与函数式代数编程宣言归属 J. Backus（*Can Programming Be Liberated from the von Neumann Style?*, *CACM* 21(8), 1978）；数据流架构与确定性异步进程网络汇流定理分别归属 J. B. Dennis（1974）、M. H. A. Newman（1942）与 G. Kahn（*The Semantics of a Simple Language for Parallel Programming*, *IFIP 1974*）；不依赖全局时钟的自定时速度无关电路与微流水线归属 D. E. Muller & W. S. Bartky（1959）与 I. E. Sutherland（*Micropipelines*, *CACM* 32(6), 1989）；基于 SRAM 查找表的 FPGA 先例见 R. H. Freeman（US Patent `4,870,302`, 1988），神经形态计算见 C. Mead（*Neuromorphic Electronic Systems*, *Proc. IEEE* 78(10), 1990）。本节所举 AMD UltraScale 的六输入资源与专用超前进位逻辑见 UG574 v1.6 的 [Look-Up Table](https://docs.amd.com/r/en-US/ug574-ultrascale-clb/Look-Up-Table) 与 [Carry Logic](https://docs.amd.com/r/en-US/ug574-ultrascale-clb/Carry-Logic)。
 4. **非冯·诺依曼空间代数架构综合模型与开放物理芯片边界（`MODEL` / `OPEN`）**：五元体系结构模型 $\mathfrak{A}_{\mathrm{NonVN}}$（[@def-ch38-non-von-neumann-spatial-fabric-model]）将 `ChairTile64` 立体原位场、`OrthoLisp-64` 同像语言、无 `PC` 商余自定时汇流以及相同输入顺序下的 `OQR-0` 真值字与 `6-LUT` 逻辑 `INIT` 恒等式融为一炉属 **`MODEL`**；FPGA 集成、物理自定时网格、三维堆叠硅片物理布线帕累托边界、非单调异步亚稳态仲裁门与外部字节流线速折叠 I/O 桥严格保持红色 **`OPEN`**（[@prob-ch38-non-vn-asic-routing-and-io-bridge]）。
 :::
 
