@@ -40,17 +40,18 @@ async function exactChecks() {
   }
   const traces = await page.evaluate(() => {
     const { free, maze } = window.__VIZ_API__.audit;
-    return [free, maze.open, maze.closed].map(({ parallel, tape, sweepAgreement }) => ({
-      sweepAgreement,
-      words: parallel.words.length,
-      final: tape.words[tape.steps].toString(16),
+    return [free, maze.open, maze.closed].map(({ parallel, tape }) => ({
+      field: parallel.words.map(word => word.toString(16)),
+      tape: tape.words.slice(0, tape.steps + 1)
+        .filter((_, step) => step % 64 === 0).map(word => word.toString(16)),
     }));
   });
-  equal('Tape and field commit equal words at each full sweep', traces, [
-    { sweepAgreement: true, words: 10, final: 'ffffffffffffffff' },
-    { sweepAgreement: true, words: 12, final: 'fffffff0f02fff0f' },
-    { sweepAgreement: true, words: 5, final: 'f000f' },
-  ]);
+  for (const [i, label] of ['Free light cone', 'Open maze', 'Closed maze'].entries()) {
+    equal(label + ' tape and field commit equal words at every full sweep', traces[i].tape, traces[i].field);
+  }
+  equal('All three races have the expected round counts and committed endpoints',
+    traces.map(({ tape }) => [tape.length - 1, tape.at(-1)]),
+    [[9, 'ffffffffffffffff'], [11, 'fffffff0f02fff0f'], [4, 'f000f']]);
 
   await choose('preset', WALLS);
   equal('All six face guards account for 384 probes with 288 directed in-bounds edges', await readouts(), [
@@ -111,6 +112,10 @@ async function exactChecks() {
   ], ['(next ^ curr) ≠ 0', '0x8000000000000000', '0x01 / 0x00 / 0x01']);
   await scrub(0.1);
   equal('Same-scale face inputs activate adjacent tiles', (await readouts())[2], '0x07 / 0x06 / 0x07');
+  await scrub(15 / 16);
+  equal('The last scheduled tile receives no face inputs and changes no cells', [
+    (await readouts())[2], await text('#stageSub'), await text('#legend'),
+  ], ['0x08 / 0x00 / 0x00', 'Active tiles 0x08', 'Amber · scan position. Cyan · changed cells and face inputs.']);
   const receivingWords = await page.evaluate(() => window.__VIZ_API__.audit.tiles
     .map(frame => frame.words.map(word => word.toString(16))));
   equal('The first east and south face deliveries light bits 12 and 3', receivingWords[1].slice(1),
@@ -152,6 +157,8 @@ async function controlChecks(label, lang) {
     const pixels = await solidPixels(page);
     check(label + ' draws a lit solid for ' + preset, pixels && pixels.share > 0.01 && pixels.spread > 0.01, JSON.stringify(pixels));
   }
+  equal(label + ' names changed cells and face inputs in the scheduler legend', await text('#legend'),
+    lang === 'zh' ? '琥珀色：扫描格。青色：变化格与面输入。' : 'Amber · scan position. Cyan · changed cells and face inputs.');
 
   await choose('preset', MAZE);
   const pinhole = page.locator('#pinhole');

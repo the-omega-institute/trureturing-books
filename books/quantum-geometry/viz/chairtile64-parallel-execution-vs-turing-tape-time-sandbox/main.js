@@ -63,9 +63,8 @@ function parallelTrace(obstacles, seed = SEED) {
 
 function tapeTrace(obstacles) {
   const words = [SEED];
-  const sweeps = [SEED];
   for (;;) {
-    const curr = sweeps.at(-1);
+    const curr = words.at(-1);
     let next = curr;
     let dirtyReads = 0;
     for (const i of tapeOrder) {
@@ -74,17 +73,14 @@ function tapeTrace(obstacles) {
       dirtyReads += Number(lit !== has(curr, i));
       words.push(next);
     }
-    if (dirtyReads === 0) return { words, sweeps, steps: words.length - 1 - CELLS, haltReads: CELLS };
-    sweeps.push(next);
+    if (dirtyReads === 0) return { words, steps: words.length - 1 - CELLS, haltReads: CELLS };
   }
 }
 
 function race(obstacles) {
   const parallel = parallelTrace(obstacles);
   const tape = tapeTrace(obstacles);
-  const sweepAgreement = parallel.words.length === tape.sweeps.length &&
-    parallel.words.every((word, i) => word === tape.sweeps[i]);
-  return { obstacles, parallel, tape, obstacleCount: count(obstacles), voxels: count(parallel.final), sweepAgreement };
+  return { obstacles, parallel, tape, obstacleCount: count(obstacles), voxels: count(parallel.final) };
 }
 const openObstacles = 0x0000000F0FD000F0n;
 const free = race(0n);
@@ -249,7 +245,7 @@ const cardsData = {
     note: ['左侧比较一次异或和逐格扫描。右侧追踪本地变化与输入面如何唤醒邻块。', 'Compare one XOR with a cell-by-cell scan. Follow local changes and incoming faces as they wake adjacent tiles.'],
     phases: [['最后一拍的差异', 'Last changing tick'], ['扫描固定点', 'Scan the fixed point'], ['队列清空', 'Queue drains']],
     model: ['障碍与外部输入固定时，异或余项为零表示单块稳定。跨块调度还要跟踪面输入。', 'With fixed obstacles and external inputs, a zero XOR remainder means a single tile is stable. Multi-tile scheduling also tracks incoming face updates.'],
-    legend: ['琥珀色：当前扫描格。青色：活跃块。', 'Amber · scan position. Cyan · active tiles.']
+    legend: ['琥珀色：扫描格。青色：变化格与面输入。', 'Amber · scan position. Cyan · changed cells and face inputs.']
   }
 };
 const presets = Object.keys(cardsData);
