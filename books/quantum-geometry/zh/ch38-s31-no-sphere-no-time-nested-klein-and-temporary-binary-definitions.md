@@ -114,6 +114,10 @@
 
    由于最高代 $m_9 = 42 > 0$，当临时游标 $c$ 从 $1$ 滑向 $9$ 时，过去前缀满足严格递增关系 $P_{c+1}(W_*) = 64\,P_c(W_*) + m_{9-c} > P_c(W_*)$，故全部九帧切片 $\operatorname{slice}_1, \dots, \operatorname{slice}_9$ **两两严格互异**（特别地 $\operatorname{slice}_1 \neq \operatorname{slice}_2 \neq \operatorname{slice}_3$）——局部视角把“临时二元游标在静态嵌套层级上的滑动”错认成了“时间在一秒一秒流逝”；而对任意满足 $w < 2^{60}$ 的字与任意深度 $c \in \{1, \dots, 9\}$，高低互不相交位段的带余除法恒等式 $\bigl(P_c(w) \ll 6(10-c)\bigr) \mathbin{|} F_c(w) = P_c(w)\cdot 2^{6(10-c)} + F_c(w) = w$ 严格保证：一旦擦除那道临时二元分界线，每一帧“时刻”都分毫不差还原为同一个无时间的静态嵌套不动点 $W_*$！
 
+::: {.theorem #thm-ch38-nested-klein-word-operations title="六十位字的切分、重拼与左移换相" lean="D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.rejoin_split D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.zoom_ten D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.all_iterations_fixed D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.split_injective_of_top_bit"}
+对任意 64 位字和 $0\le n\le 10$，把最高的 $n$ 个六位槽划入前缀再重拼，结果是原字的低 60 位。低 60 位循环左移六位并逐位取反，执行十次也恢复原字的低 60 位。每个不动字恰由一个六位种子和它的逐位补码交替铺成十个槽，高四位为零。这样的字在任意次数的迭代下保持不变。最低有效位编号为 0，若原字的第 59 位为一，十一种切分给出的前后两段序对互不相同。
+:::
+
 ::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="temporary-binary-cursor-nine-cuts" height="500"}
 **互动三维实验（`OMEGA//NESTED-KLEIN` · 九档临时二元时间游标与无损缝合，`NUM` / `MODEL`）。** 拖动切割游标 $c \in \{1,\dots,9\}$ 查看严格递增的九组 `(过去前缀, 未来后缀)` 切片（$P_1 = 42,\; P_2 = 2709,\; P_3 = 173{,}418$），并一键撤刀检验 $P(c)\cdot 2^{6(10-c)} + F(c) = W_*$ 的无损缝合。
 :::
