@@ -380,3 +380,56 @@ $$
 \frac{2}{(1+C)^2}.
 $$
 The target derivative follows by multiplying the two triangle factors. Its projective vector derivative before weighting is $(s_\alpha,0,s_\alpha)/[2(1+C)]$ and $u=(1,0,-C)/D_0$ has zero derivative. The shortcut derivatives follow from the rational split formulas. The target axial derivative divided by $F$ is $(1+C^2)/(1+C)^2$, using the derivative of $n$ as well. Each transverse derivative difference has exactly this magnitude, since the $m$ component is even. Thus the squared transverse-to-axial ratio equals one at $\epsilon=0$ for all small $\alpha$ after removing their common squared zero. This ratio extends smoothly and is even in $\epsilon$. On $\alpha=0$, the scaled target minus shortcut vectors are $(\epsilon,0,0)/4$ and $(0,0,\epsilon)/4$ respectively, with $n=(1,\epsilon,1)/\sqrt{2+\epsilon^2}$. Each squared ratio there is exactly $1+\epsilon^2$. Taylor expansion in $\epsilon$ now gives the positive correction along the thin branch for each shortcut.
+
+### Arc length at the axial odd-panel radius {#ou-rh-waist-one-join-time-price}
+
+On the thin middle-axis mount keep the signed endpoints, height axis, direct clock and common roll convention. Let $L_{\max}$ be the greatest induced body length of a jointly right one-join route. Let $L_{2d}$ be the greatest such length among routes whose odd panel can attain radius $2d$ under common roll. Let $L_*$ be the greater length of the two retained-station shortcuts. Put $\epsilon=\beta/\alpha$, $\lambda=1/\sqrt2$, $\mu=\lambda-1/2$ and $R=(\lambda/\mu)^2$. As $\beta\asymp\alpha^3$,
+$$
+L_{\max}-L_{2d}=\left(\frac{\mu(R+1)^2}{16}+o(1)\right)\alpha\epsilon^4,
+\qquad
+L_{\max}-L_*=\left(\frac{\mu R^2}{16}+o(1)\right)\alpha\epsilon^4 .
+$$
+The two retained-station shortcuts have odd radius strictly greater than $2d$. For each order, the angular clock deficit below its balanced share, $\delta=1/2-\tau_{\rm angular}/(-\log c)$, has the respective asymptotics
+$$
+\delta_{\max}=-\frac{R-1}{4}\epsilon^2+o(\epsilon^2),\qquad
+\delta_{2d}=\frac12\epsilon^2+o(\epsilon^2),\qquad
+\delta_*=\frac14\epsilon^2+o(\epsilon^2).
+$$
+For a constant induced body speed and common fixed ultrastatic arrival time $\mathcal T$, the least proper-time difference from the double-join route in the class of odd radius $2d$ exceeds the unconstrained least difference by
+$$
+\left(\frac{\mu^2(R+1)^2}{8\mathcal T}+o(1)\right)\alpha^2\epsilon^4 .
+$$
+Here the one-join clock records the larger proper time. This comparison uses the constant-speed traversal of the prescribed inverse-Gauss arcs.
+
+Let $\mathcal L(\delta)$ denote the one-join length in one specified order, let $K=-\log c$, and write the angular fraction as $1/2-\delta$. The two angles are $\arccos \exp(-K(1/2\mp\delta))$. Near balance their ratios to $\alpha$ extend smoothly, with values
+$$
+A_\pm=\sqrt{(1+\epsilon^2/2)(1\pm2\delta)}
+$$
+at $\alpha=0$. In that limit the heights divided by $\alpha$ change by $\epsilon$ on the height-carrying leg and by zero on the angular leg. This holds in the second-angular order too, where the waypoint height is $H/y$ and $y\to1$. To obtain the length limit, use sine interpolation of the normal height on a fixed unit integration interval. The metric at the waist is $\mu^2$ on the angular directions and $\lambda^2$ on the meridional direction. Thus $\mathcal L/\alpha$ at $\alpha=0$ is
+$$
+\mu A_-+\sqrt{\mu^2 A_+^2+(\lambda^2-\mu^2)\epsilon^2}.
+$$
+The extension is smooth near balance in $(\alpha,\epsilon,\delta)$ and even in $\epsilon$. For this, the scaled heights and angles have smooth extensions, the sine interpolation quotients extend smoothly, and the scaled speed stays positive on the fixed integration interval. At any $\alpha$ and $\epsilon=0$ both legs stay on the waist and balance is stationary. Differentiating the limiting expression therefore gives, uniformly near balance,
+$$
+\frac{\mathcal L'(\delta)}{\alpha}
+=-2\mu\delta-\frac{\lambda^2-\mu^2}{2\mu}\epsilon^2
++o(|\delta|+\epsilon^2),\qquad
+\frac{\mathcal L''(\delta)}{\alpha}\to-2\mu .
+$$
+The normalized sum of the normal angles has its strict maximum at balance in the short-span limit. Across the feasible interval the body length differs from $\mu$ times this sum by $O(|H|)$, using the metric and the height variation along sine interpolants. Thus a length maximizer lies near balance and in the interior for both orders. Strict local concavity gives the unique maximizer in each order and its stated expansion. Uniformly for $\delta=O(\epsilon^2)$ the length loss from that order's maximum is $(\mu+o(1))\alpha(\delta-\delta_{\max})^2$. Conversely, any route within $O(\alpha\epsilon^4)$ of that maximum lies on this split scale by strict concavity.
+
+For the exact panel condition let $g(\delta)$ be the transverse discrepancy with the matching sign of the $m$ coordinate. For both orders on $\delta=O(\epsilon^2)$,
+$$
+\frac{g(\delta)}d=1+\epsilon^2-2\delta+o(\epsilon^2),
+\qquad
+\partial_\delta\big(g(\delta)/d\big)=-2+o(1).
+$$
+Indeed the magnitude of the $u$ discrepancy divided by $d$ has derivative $-2+o(1)$ by the exact rational $q$ formula. The $m$ discrepancy and its derivative on this scale are both $O(\alpha^2\epsilon^2)$ by the weighted radius expansion. After division by $d\asymp\alpha^2\epsilon$ their product contributes $O(\epsilon^2)$ to the derivative of the squared norm. The reference value at $\delta_*=-\log(\cos\beta)/(2K)$ is the retained-station result $g(\delta_*)/d=1+\epsilon^2/2+o(\epsilon^2)$. The matching sign minimizes the transverse discrepancy. Thus the unique threshold $g=d$ near $\delta=\epsilon^2/2$ is admissible in either order, and $g\le d$ on its increasing-$\delta$ side. By the odd envelope, this is exactly the local condition for attaining radius $2d$.
+
+Each order has a threshold witness within $O(\alpha\epsilon^4)$ of its length maximum. Every competitor that could improve it must lie on the same $\delta=O(\epsilon^2)$ scale, where length decreases to the right of $\delta_{\max}$ and $g\le d$ first occurs at the threshold. This proves the cost $\mu(R+1)^2/16$ in each order. Evaluating instead at $\delta_*$ gives $\mu R^2/16$ in each order. Taking the better order preserves both coefficients because the two orderwise estimates are uniform. For proper time the identity
+$$
+\sqrt{\mathcal T^2-L_{2d}^{\,2}}-\sqrt{\mathcal T^2-L_{\max}^{\,2}}
+=\frac{(L_{\max}-L_{2d})(L_{\max}+L_{2d})}
+{\sqrt{\mathcal T^2-L_{2d}^{\,2}}+\sqrt{\mathcal T^2-L_{\max}^{\,2}}}
+$$
+and $L_{\max},L_{2d}\sim 2\mu\alpha$ give the asserted additional delay. In a fixed signed gate orbit where the retained-station classification applies, its two admissible one-join waypoints therefore have the shortcut cost and the strictly larger odd radius.

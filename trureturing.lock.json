@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "06fd92791962c101df7b8e1d7a8c60dc65916091",
-  "pinned_at": "2026-12-20T13:40:18Z",
+  "commit": "969bb6e2e9138a1d46b168056c6d3b0ad74ce507",
+  "pinned_at": "2026-12-20T14:22:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10972,6 +10972,19 @@
       "statement_id": "sha256:1553f0e78456f375347deadb40c5907c1817e0e6656a46a4e05d54474cff1dce",
       "line": 92,
       "signature": "theorem blockQuotient_recovery (h : ℕ) (hh : 0 < h) : (Nat.card {p : ℤ × ℤ × ℤ // cell h p} = 7 * h ^ 3) ∧ ∀ q : ℤ × ℤ × ℤ, cell 1 q ↔ ∃ p, cell h p ∧ blockQuotient h p = q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ChairTelescopingAddresses.unique_address": {
+      "module": "D5/S3/Combinatorics/Polycubes/ChairTelescopingAddresses",
+      "name": "ChairTelescopingAddresses.unique_address",
+      "kind": "theorem",
+      "statement_id": "sha256:88347d5751320999e4ca8ab95bbc39187b7fa5b2702e6428273fb395bd2cdec4",
+      "line": 601,
+      "signature": "theorem unique_address (header : BitVec 4) (p : Point) : inBox (2 ^ 20) p ↔ ∃! word : BitVec 64, word.extractLsb' 60 4 = header ∧ decodeAddress word = p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -47528,6 +47541,32 @@
       "statement_id": "sha256:f79f576d5866ef0a9ca47bfa42907f4e34a07288c58478c9c35f5361fbda13ea",
       "line": 432,
       "signature": "theorem evenGridFixedTail_strictMonoOn_and_continuousOn (n N : ℕ) (hN : 0 < N) (hQ : N < 2 * 2 ^ n) : StrictMonoOn (evenGridFixedTail (2 ^ n) N) (Icc 0 (1 / 2)) ∧ ContinuousOn (evenGridFixedTail (2 ^ n) N) (Icc 0 (1 / 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QuantumChannels/ChoiTracePreservingAffineDimension.choi_partial_trace_eq_one_iff": {
+      "module": "D5/S3/Quantum/QuantumChannels/ChoiTracePreservingAffineDimension",
+      "name": "ChoiTracePreservingAffineDimension.choi_partial_trace_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5f2087d39901e0a8b499e4c0404e48e469c19988ecdfa8a09ae55d30ea45f36c",
+      "line": 98,
+      "signature": "theorem choi_partial_trace_eq_one_iff {a b : Type*} [Fintype a] [Fintype b] [DecidableEq a] (F : MatrixMap a b ℂ) : F.choi_matrix.traceLeft = 1 ↔ ∀ X : Matrix a a ℂ, (F X).trace = X.trace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QuantumChannels/ChoiTracePreservingAffineDimension.trace_preserving_choi_fiber": {
+      "module": "D5/S3/Quantum/QuantumChannels/ChoiTracePreservingAffineDimension",
+      "name": "ChoiTracePreservingAffineDimension.trace_preserving_choi_fiber",
+      "kind": "theorem",
+      "statement_id": "sha256:5f2087d39901e0a8b499e4c0404e48e469c19988ecdfa8a09ae55d30ea45f36c",
+      "line": 112,
+      "signature": "theorem trace_preserving_choi_fiber {a b : Type*} [Fintype a] [Fintype b] [Nonempty b] [DecidableEq a] : let T",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

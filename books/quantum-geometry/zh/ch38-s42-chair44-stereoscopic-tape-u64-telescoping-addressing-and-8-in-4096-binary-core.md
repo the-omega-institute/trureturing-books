@@ -130,6 +130,14 @@
 二十级无指针望远镜地址字 `ChairAddr64`（`OMEGA//CHAIR-TAPE64` · `chairaddr64-20level-telescoping-zoom`）：以高 `4 bits` 顶层手性帧头配低 `60 bits` 的 `20` 枚 `3-bit` 八进制槽位，经手性递推 $\operatorname{stepOrient}(o,d)$ 与角区望远镜剥壳全双射覆盖 $2^{60}$ 体素，并逐级核验深点 $(524{,}289, 262{,}145, 131{,}073)$ 的精确编解码往返（`NUM` / `MODEL`）。
 :::
 
+::: {.theorem #thm-ch38-chairaddr64-unique-address title="固定帧头的 ChairAddr64 地址唯一性" lean="D5/S3/Combinatorics/Polycubes/ChairTelescopingAddresses.unique_address"}
+固定初始朝向为 7，采用上文只读取低 60 位的二十级解码。对任意四位帧头和任意整数坐标点 $p$，$p\in [0,2^{20})^3$ 当且仅当存在唯一的 64 位字，使其第 60 至 63 位等于该帧头且解码地址为 $p$。
+:::
+
+::: proof
+剥壳规则将立方体分成逐层的裸椅壳和最后八格角核。子椅剖分给每个壳内体素唯一的地址，末级有效槽位给角核体素唯一的地址。将二十枚槽位装入低 60 位并拼接固定帧头，即得唯一地址字。反向解码时，每个字都落在立方体内。完整证明由 Lean 内核检查。
+:::
+
 ---
 
 ## 38.42.3 为什么 `4096` 中只有 `8` 位属于传统二进制：`73 × 56 + 8` 望远镜剥壳、$\mathbb{F}_{16}^3$ 布尔幂等核与超算符静态交集的三路合龙 {#sec-ch38-42-3}
@@ -232,7 +240,7 @@ $$
 ::: {.remark #rem-ch38-chair44-stereoscopic-tape-epistemic-boundary title="图灵纸带、莫顿八叉树、三维椅形替换铺砌与有限域迹文献归属及四层认识论封账"}
 本节严格执行全书四层认识论边界契约（对应原始命题总账 **[A195](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-204`］；外部计算机体系结构、准晶几何与有限域经典文献单列于第 3 款，微架构缓存基准与物理三维存储器落地保持第 4 款及 [@prob-ch38-chair-tape64-cache-hierarchy-and-isa-benchmarks] 的 `OPEN` 状态）：
 
-1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-chair-tape64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-chair-tape64-page-pinching-zeckendorf-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论；
+1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-chair-tape64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-chair-tape64-page-pinching-zeckendorf-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）覆盖各自陈述的定理结论。固定帧头的二十级双射见 [@thm-ch38-chairaddr64-unique-address]。
 2. **零浮点精确位板与有限双射账本（`手工推导` / `NUM`）**：`ChairTile64` 的 `0xCC00CC0000000000`（`8 bits`）$+$ `0x33FF33FFFFFFFFFF`（`56 bits`）二分、中心鲁班拱心石 `0x0000026006600000`（`bit 21..41` 咬合七方并敞开 `bit 42` 插槽）加 `7` 座向心翻转外臂子椅的 $8 \times 7 = 56$ 不交剖分、`ChairAddr64` 二十级望远镜双射 $2^{60} = \sum_{t=0}^{18} 7\cdot 8^{19-t} + 8$ 与深点 $(524{,}289, 262{,}145, 131{,}073)$ 精确往返、`12-bit` `4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 全双射与 `8` 枚逃逸码 `{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}`（前七项的相邻差为素数 `439`），以及 $\mathbb{F}_{16}^3$ 中布尔幂等方程 $z^2 = z$ 精确筛出 `8` 态（`1/512 = 0.1953125%`，[@ex-ch38-chair44-stereoscopic-tape-u64-audit]）均由正文精确有限算术证出；
 3. **外部理论计算机科学、空间索引、替换拼砖与有限域文献归属（文献结果，未在本书形式化）**：一维无限纸带图灵机与线性地址冯·诺依曼存储架构分别归属 A. M. Turing（*Proc. LMS*, 1936）与 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；位交织莫顿码与八叉树空间建模归属 G. M. Morton（1966）与 D. Meagher（1982）；无修饰自相似重铺砖（rep-tiles）与三维 $7$-格椅形块替换拼砖归属 S. W. Golomb（1964）、R. M. Robinson（1971）与 M. Baake & U. Grimm（*Aperiodic Order*, Vol. 1, 2013，需注意无修饰 $7$-格椅骨架本身亦容许指标 $7$ 子格周期平移铺砌），而利用 $A_{44}$ 手性表面浮雕强制实现三维严格手性非周期单砖铺砌的 `Chair44` 归属 T. Tsiokos（2026）；布尔幂等代数与有限域 $\mathbb{F}_{16}$ 子域格归属 G. Boole（1854）与 R. Lidl & H. Niederreiter（*Finite Fields*, 1997）；
 4. **立体寻址体系结构诠释与开放工程前沿（`MODEL` / `OPEN`）**：五元组模型 $\mathfrak{T}_{\mathrm{Chair64}}$（[@def-ch38-chair44-stereoscopic-tape-model]）将图灵一维纸带升级为原生 `u64` 嵌套的 `Chair44` 立体寻址场属 **`MODEL`**；商用芯片缓存层次实测吞吐、单周期硬件邻接步进指令与物理三维立体存储器实现严格保持红色 **`OPEN`**（[@prob-ch38-chair-tape64-cache-hierarchy-and-isa-benchmarks]）。
