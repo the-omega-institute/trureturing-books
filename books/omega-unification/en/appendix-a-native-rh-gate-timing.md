@@ -436,6 +436,19 @@ A bound $\epsilon$ on the absolute error for all nonnegative thresholds is equiv
 
 For unit correcting mass at $1/2$ and unit residual at $1$, take $c=1$ and $h=g=1$. Then $m=2$ and $b=1$. The normalized weighted law is a unit atom at $1/2$, and the median $q=1/2$ gives error $1/2$. The correction is zero for $t\ge1/2$, and both reads vanish for $t\ge1$.
 
+#### A finite tail when the reciprocal weight has infinite mass
+
+Suppose $h$ is nonnegative and integrable under $P$, while $d\rho(w)=(h(w)/w)\,dP(w)$ has infinite total mass. For positive $b$, every tail $(a,\infty)$ with $a>0$ has finite mass, because its density is at most $h(w)/a$. As $a$ decreases to zero, these tails exhaust the support of $\rho$. Choose $a>0$ with $m_a=\rho((a,\infty))>b$. The $(1-b/m_a)$-quantile of the normalized tail is at some $q\in(a,c]$. In the original measure it satisfies
+$$
+\rho((q,\infty))\le b\le\rho([q,\infty)).
+$$
+
+[Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/61b98d82a087aaf69ee01db124857a035074dd0b/D5/S3/Geometry/ProbabilityTransport/InfiniteReciprocalSurvival.lean#L266).
+
+The correcting integral still equals $C_h(t)=\int(w-t)_+\,d\rho(w)$ for $t\ge0$. Truncating $\rho$ to $(a,\infty)$ preserves this integral for $t\ge a$. For $0\le t<a$, each retained hinge increases by $a-t$ as its threshold moves from $a$ down to $t$. The remaining hinges have nonnegative increments, so $C_h(t)-C_h(a)\ge(a-t)m_a$. Adding $bt$ preserves the minimum at $q$. The signed peak at $q$ and the separate absolute residual test for $t\ge c$ therefore give the same exact uniform tolerance criterion.
+
+Lebesgue measure on $(0,1)$ with $h=1$ gives an integrable correction and an infinite reciprocal mass. For $Q_*$ a unit atom at $1$ with $g=1$, the masses match and $b=1$. The open and closed tails agree, with mass $-\log q$ for $q\in(0,1]$. The crossing is $q=e^{-1}$.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
