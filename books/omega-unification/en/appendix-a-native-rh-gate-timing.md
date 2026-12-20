@@ -507,7 +507,7 @@ Use the nonnegative essential supremum, which is zero for the zero measure. A re
 $$
 R_g(t)-R_g(q)\ge\rho M_q(t)\qquad(t\in[l,r]).
 $$
-The integrable density $g$ can have either sign throughout the band. The condition compares the two residuals using the same carrier and allows ties at the budget boundary.
+The integrable density $g$ can have either sign throughout the band. The condition compares the two residuals using the same carrier and allows ties at the budget boundary. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/4cdfb0dd7519c3d6949eb7802afaa37cbf940750/D5/S3/Geometry/ProbabilityTransport/CarrierResidualRobustness.lean#L145)
 
 For a fixed $t$, the error can decrease the difference by at most $\rho M_q(t)$. Conversely, a positive-measure set where the hinge difference is close to its essential supremum supports a signed constant density change with reciprocal norm $\rho$. The sign is chosen to decrease the difference. This realizes errors arbitrarily close to the bound and suffices to rule out a failed comparison. [Integration against an essentially bounded function](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
 

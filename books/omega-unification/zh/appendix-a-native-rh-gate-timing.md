@@ -507,7 +507,7 @@ $$
 $$
 R_g(t)-R_g(q)\ge\rho M_q(t)\qquad(t\in[l,r]).
 $$
-可积密度 $g$ 在区间内可以取任意符号。比较时使用同一载体，预算取等时也允许极小点并列。
+可积密度 $g$ 在区间内可以取任意符号。比较时使用同一载体，预算取等时也允许极小点并列。 [Lean 等价判据](https://github.com/the-omega-institute/trureturing/blob/4cdfb0dd7519c3d6949eb7802afaa37cbf940750/D5/S3/Geometry/ProbabilityTransport/CarrierResidualRobustness.lean#L145)
 
 对固定的 $t$，扰动至多把残差差值减少 $\rho M_q(t)$。反过来，可在铰链差接近本质上确界的正测度集合上，取倒数加权范数为 $\rho$ 的带号常数密度扰动。选择使差值减小的符号，就能任意接近该界。因此，只要有一项比较失败，就能找到使原点失去极小性的扰动。[与本质有界函数配对积分](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
 
