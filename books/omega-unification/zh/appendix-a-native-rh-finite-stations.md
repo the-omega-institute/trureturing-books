@@ -356,3 +356,45 @@ $$
 \frac{2}{(1+C)^2}.
 $$
 目标导数由两个三角形因子相乘得到。其加权前投影向量的导数为 $(s_\alpha,0,s_\alpha)/[2(1+C)]$，且 $u=(1,0,-C)/D_0$ 的导数为零。捷径导数直接来自有理拆分式。计入 $n$ 的导数，目标轴向导数除以 $F$ 等于 $(1+C^2)/(1+C)^2$。两个横向导数差的模长恰等于这一值，因为 $m$ 分量为偶函数。消去共同的二阶零点后，横向与轴向差的平方比在 $\epsilon=0$ 等于一，并光滑延拓且关于 $\epsilon$ 为偶函数。在 $\alpha=0$，目标与两捷径的归一化差分别为 $(\epsilon,0,0)/4$ 和 $(0,0,\epsilon)/4$，而 $n=(1,\epsilon,1)/\sqrt{2+\epsilon^2}$。两个平方比在此都精确为 $1+\epsilon^2$。对 $\epsilon$ 展开即得各捷径的正修正。
+
+### 达到轴向奇面板半径时的弧长 {#ou-rh-waist-one-join-time-price}
+
+固定细尺度中轴安装的有符号端点、高度轴、直达钟和仪器共同滚转约定。记 $L_{\max}$ 为一次正交路线的最大实际体弧长，$L_{2d}$ 为奇面板可达到半径 $2d$ 的路线中的最大弧长，$L_*$ 为两条保留原站点的捷径中的较大弧长。设 $\epsilon=\beta/\alpha$、$\lambda=1/\sqrt2$、$\mu=\lambda-1/2$、$R=(\lambda/\mu)^2$。当 $\beta\asymp\alpha^3$ 时，
+$$
+L_{\max}-L_{2d}=\left(\frac{\mu(R+1)^2}{16}+o(1)\right)\alpha\epsilon^4,
+\qquad
+L_{\max}-L_*=\left(\frac{\mu R^2}{16}+o(1)\right)\alpha\epsilon^4 .
+$$
+两条保留原站点的捷径，其奇半径均严格大于 $2d$。以 $\delta=1/2-\tau_{\rm angular}/(-\log c)$ 记高度导数为零那段的钟相对于均分的亏损。两种拼接顺序均有
+$$
+\delta_{\max}=-\frac{R-1}{4}\epsilon^2+o(\epsilon^2),\qquad
+\delta_{2d}=\frac12\epsilon^2+o(\epsilon^2),\qquad
+\delta_*=\frac14\epsilon^2+o(\epsilon^2).
+$$
+若在共同固定到达时刻 $\mathcal T$ 下沿实际体弧以恒定速度行进，一次正交路线记录的固有时较大。将比较限制在奇半径为 $2d$ 的路线后，相对双直角路线的最小固有时差额外增加
+$$
+\left(\frac{\mu^2(R+1)^2}{8\mathcal T}+o(1)\right)\alpha^2\epsilon^4 .
+$$
+
+记指定拼接顺序的实际长度为 $\mathcal L(\delta)$，$K=-\log c$。两段法向角为 $\arccos\exp(-K(1/2\mp\delta))$。在均分附近，将它们除以 $\alpha$ 后可光滑延拓，在 $\alpha=0$ 的延拓值为 $A_\pm=\sqrt{(1+\epsilon^2/2)(1\pm2\delta)}$。在此极限下，高度除以 $\alpha$ 后在携带高度的那段总共变化 $\epsilon$，在另一段保持不变。若次段在接点处高度导数为零，中间点高度为 $H/y$，由于 $y\to1$，仍得到同一极限。腰面度量在角向和子午向分别为 $\mu^2$ 与 $\lambda^2$。用正弦插值在固定单位参数区间积分可知，$\mathcal L/\alpha$ 在 $\alpha=0$ 的值为
+$$
+\mu A_-+\sqrt{\mu^2 A_+^2+(\lambda^2-\mu^2)\epsilon^2}.
+$$
+均分附近的缩放角、高度、插值商均光滑延拓，缩放后的速度有正下界，因此该延拓光滑并关于 $\epsilon$ 为偶函数。在任意 $\alpha$ 和 $\epsilon=0$ 时，两段均在腰面，均分为驻点。对上述极限求导便得
+$$
+\frac{\mathcal L'(\delta)}{\alpha}
+=-2\mu\delta-\frac{\lambda^2-\mu^2}{2\mu}\epsilon^2+o(|\delta|+\epsilon^2),
+\qquad
+\frac{\mathcal L''(\delta)}{\alpha}\to-2\mu .
+$$
+在整个可行拆分区间，实际体弧长与法向总角乘 $\mu$ 的差为 $O(|H|)$，这由度量和正弦插值下的高度总变差得到。短跨度下首项法向总角唯一在均分取得最大值，因此每种顺序的最长路线均在均分附近。由严格局部凹性得唯一最大点及上述 $\delta_{\max}$。在 $\delta=O(\epsilon^2)$ 尺度，同一顺序内部的弧长损失为 $(\mu+o(1))\alpha(\delta-\delta_{\max})^2$。反过来，弧长距该最大值为 $O(\alpha\epsilon^4)$ 的拆分都落在这个尺度。
+
+取使 $m$ 分量同号的中间点，记该拆分的实际加权横向差为 $g(\delta)$。在 $\delta=O(\epsilon^2)$ 上，两种顺序均有
+$$
+\frac{g(\delta)}d=1+\epsilon^2-2\delta+o(\epsilon^2),
+\qquad
+\partial_\delta\big(g(\delta)/d\big)=-2+o(1).
+$$
+精确有理式给出归一化 $u$ 差模长的导数 $-2+o(1)$。在这一尺度，$m$ 差及其导数均为 $O(\alpha^2\epsilon^2)$，除以 $d\asymp\alpha^2\epsilon$ 后，两者的乘积对平方范数导数只贡献 $O(\epsilon^2)$。再用上一节对保留原站点的结论，在 $\delta_*=-\log(\cos\beta)/(2K)$ 有 $g(\delta_*)/d=1+\epsilon^2/2+o(\epsilon^2)$。由此在两种顺序中都得到唯一阈值 $\delta_{2d}=(1/2+o(1))\epsilon^2$，且向较大 $\delta$ 一侧有 $g\le d$。奇面板包络给出达到 $2d$ 的充要条件。
+
+阈值拆分给出距同顺序最大长度为 $O(\alpha\epsilon^4)$ 的见证，任何更长的可行路线也必须落在该尺度。在此尺度，长度自 $\delta_{\max}$ 向右严格下降，且 $g\le d$ 首次发生在阈值处。因此在每种顺序中的最小弧长代价为 $\mu(R+1)^2/16$，而直接代入捷径的 $\delta_*$ 得代价 $\mu R^2/16$，两者均以 $\alpha\epsilon^4$ 为单位。两种顺序的系数相同，取较长者仍保留该系数。对 $\sqrt{\mathcal T^2-L_{2d}^2}-\sqrt{\mathcal T^2-L_{\max}^2}$ 有理化，并用 $L_{2d},L_{\max}\sim2\mu\alpha$，即得固有时增加量。在已证明只准保留原站点的固定有符号门轨道内，这两条捷径因而都有上述弧长代价及严格较大的奇面板半径。
