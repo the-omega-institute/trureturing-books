@@ -386,9 +386,19 @@ $$
 |V_{P,F}(\epsilon)-V_{Q,G}(\epsilon)|
 \le \frac{\epsilon}{\epsilon+C}D+\frac{C}{\epsilon+C}M_{\mathrm{read}}.
 $$
-这里的存活条件对剖面齐次。若含给定的残差项，则要另行控制该项，才能在同一容差下比较。 [同容差比较](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
+这里的存活条件对剖面齐次。 [同容差比较](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
 
 当 $L=\log(1/\epsilon)$、$M_{\mathrm{read}}=O(L^{2-s})$ 时，若 $D=o(L^{1-s})$ 且 $C=o(\epsilon/L)$，替换这一齐次优化所产生的误差便为 $o(L^{1-s})$。对实际加权参考测度仍需构造同时满足两条速率的耦合，并把含残差的优化误差控制到所需精度。
+
+给定共同的外部残差 \(R(t)\)，记 \(V_{P,F,R}(\epsilon)\) 为将生存约束改为对每个 \(t\ge0\) 有 \(|R(t)+\int K_t h\,dP|\le\epsilon\) 后的同一最优值。假设两个边缘测度各有一个剖面，在容差 \(\epsilon-\delta\) 下满足相同的幅度上界、零带号总质量和两侧质量预算，其中 \(\delta>0\)。记 \(M=\Delta(\int |F|\,dP+\int |G|\,dQ)\)，沿用同一耦合代价 \(C,D\)，则
+$$
+\bigl|V_{P,F,R}(\epsilon)-V_{Q,G,R}(\epsilon)\bigr|
+\le \frac{\delta}{\delta+C}D + \frac{C}{\delta+C}M .
+$$
+
+把容差为 \(\epsilon\) 的源剖面输运到目标边缘，所得剖面的容差为 \(\epsilon+C\)。再与目标边缘上容差为 \(\epsilon-\delta\) 的剖面混合，权重分别为 \(\delta/(\delta+C)\) 和 \(C/(\delta+C)\)。两项含有相同残差，混合后恢复原容差。零带号总质量由线性保持，幅度上界与两侧质量预算由凸性保持。带号尾部绝对值积分的反三角不等式，以加入剖面的矩界和原目标值被缩去的比例控制损失。取上确界并交换两个边缘测度，即得双向比较。 [预设残差下的同容差比较](lean:D5/S3/Geometry/ProbabilityTransport/PrescribedSurvivalResidual.same_tolerance_of_slack)
+
+严格尾部的应用中，若可行余量满足 \(\delta\ge c\epsilon\)，其中 \(c>0\) 固定，则 \(D=o(L^{-2})\)、\(C=o(\epsilon/L)\) 与 \(M=O(L^{-1})\) 给出 \(o(L^{-2})\) 的最优值差。对给定残差，两个边缘测度上的可行余量仍待建立。
 
 #### 保留原始读出的有限近似
 

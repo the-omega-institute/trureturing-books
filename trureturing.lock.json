@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6741f0bc988f46797e178030fe81ca20ea8596f1",
-  "pinned_at": "2026-12-20T12:13:14Z",
+  "commit": "06fd92791962c101df7b8e1d7a8c60dc65916091",
+  "pinned_at": "2026-12-20T13:33:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21731,6 +21731,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/PrescribedSurvivalResidual.same_tolerance_of_slack": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/PrescribedSurvivalResidual",
+      "name": "CostTransport.PrescribedSurvivalResidual.same_tolerance_of_slack",
+      "kind": "theorem",
+      "statement_id": "sha256:39ccd5fcff2cb66543544154a80eaa472e7007f144fa09427e4e544b6799d53e",
+      "line": 295,
+      "signature": "theorem same_tolerance_of_slack (P Q : Measure ℝ) [IsFiniteMeasure P] [IsFiniteMeasure Q] (π : Measure (ℝ × ℝ)) (hπ : CostTransport.IsCoupling π P Q) (hsP : ∀ᵐ w ∂P, 0 < w) (hsQ : ∀ᵐ w ∂Q, 0 < w) (F G residual : ℝ → ℝ) (hF : Integrable F P) (hG : Integrable G Q) (Δ : ℝ≥0) (pos neg ε δ : ℝ) (hδ : 0 < δ) (hP : (admissibleWithResidual P residual Δ pos neg (ε - δ)).Nonempty) (hQ : (admissibleWithResidual Q residual Δ pos neg (ε - δ)).Nonempty) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection.exists_minimax_correction": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentCorrection",
       "name": "CostTransport.ReciprocalMomentCorrection.exists_minimax_correction",
@@ -25773,7 +25786,12 @@
       "kind": "theorem",
       "statement_id": "sha256:aa98f3d97aefae1bd76833f5e8f63d71879209a9a35f8af5d9afd5f31ebb96f7",
       "line": 30,
-      "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P"
+      "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/FourLabelledThroatInverse.sharp_four_output_floor": {
       "module": "D5/S3/Observer/Conditioning/FourLabelledThroatInverse",
@@ -25880,7 +25898,12 @@
       "kind": "theorem",
       "statement_id": "sha256:3f5c4b4b02725207465bb0c62306aff4a64749dd34ba2d0ddc22474594f18b1c",
       "line": 148,
-      "signature": "theorem unread_state_orthogonal_projection (hP : IsRecordMeasurement P) : (forall X, unreadState P (unreadState P X) = unreadState P X) /\\ (forall X Y, Matrix.trace ((unreadState P X)ᴴ * Y) = Matrix.trace (Xᴴ * unreadState P Y)) /\\ Set.range (unreadState P) = {X | forall i j, i ≠ j -> P i * X * P j = 0} /\\ (forall X, X = unreadState P X + (X - unreadState P X) /\\ Matrix.trace ((unreadState P X)ᴴ * (X - unreadState P X)) = 0) /\\ (forall X, hilbertSchmidtSquare X = hilbertSchmidtSquare (unreadState P X) + hilbertSchmidtSquare (X - unreadState P X))"
+      "signature": "theorem unread_state_orthogonal_projection (hP : IsRecordMeasurement P) : (forall X, unreadState P (unreadState P X) = unreadState P X) /\\ (forall X Y, Matrix.trace ((unreadState P X)ᴴ * Y) = Matrix.trace (Xᴴ * unreadState P Y)) /\\ Set.range (unreadState P) = {X | forall i j, i ≠ j -> P i * X * P j = 0} /\\ (forall X, X = unreadState P X + (X - unreadState P X) /\\ Matrix.trace ((unreadState P X)ᴴ * (X - unreadState P X)) = 0) /\\ (forall X, hilbertSchmidtSquare X = hilbertSchmidtSquare (unreadState P X) + hilbertSchmidtSquare (X - unreadState P X))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective": {
       "module": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread",
@@ -52541,7 +52564,7 @@
       "module": "D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula",
       "name": "D5.S3.Weil.ZetaExplicit.MontgomeryFullFormula.full_montgomery_explicit_formula",
       "kind": "theorem",
-      "statement_id": "sha256:a375da2f18ec0db2c45a3ca92bb12460b6d721c511f431d173cc09c10353c12d",
+      "statement_id": "sha256:1ee4cd99df2872270fe8ac2634fecc6c7c7d219c18865d9e0644a5a3deaaefe5",
       "line": 826,
       "signature": "theorem full_montgomery_explicit_formula (x t : ℝ) (hx : 1 ≤ x) : let L",
       "axioms": [
@@ -52554,8 +52577,8 @@
       "module": "D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder",
       "name": "D5.S3.Weil.ZetaExplicit.MontgomeryGammaRemainder.centered_gamma_integral_bound",
       "kind": "theorem",
-      "statement_id": "sha256:c58f460abfdd9bae4ba7e79627b674234ac4855cf8f2f878b4765286d4a259cf",
-      "line": 150,
+      "statement_id": "sha256:eae119aadd892b03656755fb2934c6801ef619c05261d4186227a6a85e3e1bbe",
+      "line": 146,
       "signature": "theorem centered_gamma_integral_bound (x t : ℝ) (hx : 1 ≤ x) : ‖centeredGammaResidual x t‖ ≤ gammaRemainderBound",
       "axioms": [
         "Classical.choice",

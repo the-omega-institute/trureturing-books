@@ -386,9 +386,19 @@ $$
 |V_{P,F}(\epsilon)-V_{Q,G}(\epsilon)|
 \le \frac{\epsilon}{\epsilon+C}D+\frac{C}{\epsilon+C}M_{\mathrm{read}}.
 $$
-The survival condition here is homogeneous in the profile. A prescribed residual requires its own bound before using a comparison at the same tolerance. [Comparison at the same tolerance](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
+The survival condition here is homogeneous in the profile. [Comparison at the same tolerance](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
 
 When $L=\log(1/\epsilon)$ and $M_{\mathrm{read}}=O(L^{2-s})$, sufficient rates for replacing this homogeneous optimization at precision $o(L^{1-s})$ are $D=o(L^{1-s})$ and $C=o(\epsilon/L)$. The actual weighted reference measures still require a coupling that meets these two rates together, and the optimization with a residual requires control of its error at the requested precision.
+
+For a common prescribed residual \(R(t)\), put \(V_{P,F,R}(\epsilon)\) for the same optimum with survival constraint \(|R(t)+\int K_t h\,dP|\le\epsilon\) for every \(t\ge0\). Suppose both marginals have a profile satisfying the same cap, zero signed mass and part budgets at tolerance \(\epsilon-\delta\) for one \(\delta>0\). Write \(M=\Delta(\int |F|\,dP+\int |G|\,dQ)\). With the same coupling costs \(C,D\),
+$$
+\bigl|V_{P,F,R}(\epsilon)-V_{Q,G,R}(\epsilon)\bigr|
+\le \frac{\delta}{\delta+C}D + \frac{C}{\delta+C}M .
+$$
+
+Transport a source profile at tolerance \(\epsilon\) to obtain a target profile at tolerance \(\epsilon+C\). Mix it with the target profile at tolerance \(\epsilon-\delta\), using weights \(\delta/(\delta+C)\) and \(C/(\delta+C)\). Both terms share the same residual, so the mixture satisfies the original tolerance. Zero signed mass is linear, and convexity preserves the cap and both part budgets. The reverse triangle inequality bounds the loss in the integrated absolute tail by the moment bound for the inserted profile and the fraction removed from the original objective. Taking suprema and exchanging the marginals gives the comparison. [Same tolerance with a prescribed residual](lean:D5/S3/Geometry/ProbabilityTransport/PrescribedSurvivalResidual.same_tolerance_of_slack)
+
+In the strict-tail application, if the feasible margins satisfy \(\delta\ge c\epsilon\) with fixed \(c>0\), then \(D=o(L^{-2})\), \(C=o(\epsilon/L)\) and \(M=O(L^{-1})\) give a value difference of \(o(L^{-2})\). Establishing the feasible margin for a given residual on both marginals remains open.
 
 #### A finite approximation with original readouts
 
