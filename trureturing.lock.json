@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8d88898953ecc451f899784e60e7f52a6bf1b926",
-  "pinned_at": "2026-12-20T17:45:40Z",
+  "commit": "c75e67f122b75b559b3c316b3bc8dbf0183da682",
+  "pinned_at": "2026-12-20T17:52:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21829,19 +21829,6 @@
       "statement_id": "sha256:e102a612a44c24b939c7a6b0d05997221a33bc01f9b238ed4cb6c74183fe1001",
       "line": 34,
       "signature": "theorem admissible_iff_cutoff_tests (P Q : Measure ℝ) (g : ℝ → ℝ) (hg : Integrable g Q) {c : ℝ} (hc : 0 < c) (hP : ∀ᵐ w ∂P, 0 < w ∧ w ≤ c) (hQ : ∀ᵐ w ∂Q, c ≤ w) (Δ : ℝ≥0) {pos neg e : ℝ} (hp : 0 ≤ pos) (hn : 0 ≤ neg) : (admissibleWithResidual P (correction Q g) Δ pos neg e).Nonempty ↔ |correction Q g 0| ≤ e ∧ ∀ t ≥ c, |correction Q g t| ≤ e",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Geometry/ProbabilityTransport/SignedSurvivalUniform.exists_signed_uniform_cutoff": {
-      "module": "D5/S3/Geometry/ProbabilityTransport/SignedSurvivalUniform",
-      "name": "CostTransport.SignedSurvivalUniform.exists_signed_uniform_cutoff",
-      "kind": "theorem",
-      "statement_id": "sha256:823e6f0bbf7a337c284d9de3eba40147179be42dcb06ab5377b5ac1a85f1387d",
-      "line": 72,
-      "signature": "theorem exists_signed_uniform_cutoff (μ Q : Measure ℝ) [IsFiniteMeasure μ] (g : ℝ → ℝ) (hg : Integrable g Q) (Δ : ℝ≥0) {c : ℝ} (hc : 0 < c) (hμ : ∀ᵐ w ∂μ, 0 < w ∧ w ≤ c) (hQ : ∀ᵐ w ∂Q, c ≤ w) (hd : 0 ≤ ∫ w, g w ∂Q) (hcapacity : (∫ w, g w ∂Q) ≤ (Δ : ℝ) * μ.real univ) : ∃ q ∈ Icc 0 c, ∃ a ∈ Icc 0 (Δ : ℝ), let f : ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -46367,6 +46354,19 @@
       "statement_id": "sha256:a7ab6167de6113fbb13ef15d48d9640829426667ebf94637045a0081912b1f26",
       "line": 285,
       "signature": "theorem physical_two_copy_iff (c : ℝ) : (∃ (m : ℕ) (K : Fin m → Matrix Bit Pair ℂ), ((1 : Matrix Pair Pair ℂ) - ∑ k, (K k)ᴴ * K k).PosSemidef ∧ ∀ p z, (rebit p z).PosSemidef → Conditioned K c p z) ↔ c = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/CubeEdgePhaseRates.edge_power_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/CubeEdgePhaseRates",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.CubeEdgePhaseRates.edge_power_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:023cf3bc117bd0e2ca6127deee531b6580515c759a0201e71f1ab855016e944f",
+      "line": 26,
+      "signature": "theorem edge_power_iff (a b c r : ℝ) : (∃ p q u v x y : ℝ, (0 ≤ p ∧ 0 ≤ q ∧ 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ x ∧ 0 ≤ y) ∧ r = p + q + u + v + x + y ∧ a = r - p + q ∧ b = r - u + v ∧ c = r - x + y) ↔ a ≤ b + c ∧ b ≤ a + c ∧ c ≤ a + b ∧ max ((a + b + c) / 4) ((a + b + c) / 2 - min a (min b c)) ≤ r ∧ r ≤ (a + b + c) / 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

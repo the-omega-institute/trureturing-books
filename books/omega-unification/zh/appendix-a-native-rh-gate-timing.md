@@ -418,7 +418,7 @@ $$
 
 #### 带号残差的一致最优截点
 
-仍设有限校正测度 $P$ 集中在 $(0,c]$，其中 $c>0$。现在令 $R(t)=\int K_t(w)g(w)\,dQ_*(w)$，其中 $Q_*$ 集中在 $[c,\infty)$，$g$ 可积且可以变号。设净质量 $d=\int g\,dQ_*$ 满足 $0\le d\le\Delta P(\mathbb R)$。在满足 $0\le h\le\Delta$、$\int h\,dP=d$ 的可测校正中，仍有一个上侧截点剖面达到最小一致误差。截点可以部分填充原子。 [带号残差的一致最优截点](lean:D5/S3/Geometry/ProbabilityTransport/SignedSurvivalUniform.exists_signed_uniform_cutoff)
+仍设有限校正测度 $P$ 集中在 $(0,c]$，其中 $c>0$。现在令 $R(t)=\int K_t(w)g(w)\,dQ_*(w)$，其中 $Q_*$ 集中在 $[c,\infty)$，$g$ 可积且可以变号。设净质量 $d=\int g\,dQ_*$ 满足 $0\le d\le\Delta P(\mathbb R)$。在满足 $0\le h\le\Delta$、$\int h\,dP=d$ 的可测校正中，仍有一个上侧截点剖面达到最小一致误差。截点可以部分填充原子。 [带号残差的一致最优截点](https://github.com/the-omega-institute/trureturing/blob/8d88898953ecc451f899784e60e7f52a6bf1b926/D5/S3/Geometry/ProbabilityTransport/SignedSurvivalUniform.lean#L72)
 
 用集中在 $c$ 的非负质量 $d$ 选出使各非负阈值校正读出最大的剖面 $h_*$。写 $C_h(t)=\int K_t h\,dP$。当 $0\le t\le c$，取 $\theta=t/c$，支撑条件给出 $C_{h_*}(t)\le(1-\theta)d$，且 $R(t)=(1-\theta)d+\theta R(c)$。因此 $R(t)-C_{h_*}(t)\ge\theta R(c)$。任何容差为 $\epsilon$ 的可行校正都满足 $|R(c)|\le\epsilon$，因为校正在 $c$ 及以后为零。这样就得到 $R-C_{h_*}$ 的下界 $-\epsilon$。上界 $\epsilon$ 由 $C_{h_*}$ 逐阈值支配竞争剖面的读出得出。
 
