@@ -602,6 +602,14 @@ $$
 
 单位频带估计的一个环节可以先由单位高度窗口计数完成。取 $T>1$ 和任意实数 $y$。记 $P_{T,y}(t)=\sum_{0<\gamma_j\le T}m_j e^{iy\gamma_j}p_{\gamma_j}(t)$，其中 $p_\gamma(t)=1/(\pi(1+(t-\gamma)^2))$。在 $[0,T]$ 外，从靠近 $t$ 的端点起按单位长度分箱，再用相邻倒数的差控制各箱的 Cauchy 核。距区间 $d$ 处的范数因此至多为 $O(\log(T+3)/(1+d))$，与 $y$ 无关。平方积分后，完整 Lorentz 对和与 $2\pi\int_0^T|P_{T,y}(t)|^2\,dt$ 的差介于零与 $O(\log^2(T+3))$ 之间。若单位窗口 $(t,t+1]$ 的多重度至多为 $A\log(t+3)$，其中对每个 $t\ge0$ 同用 $A\ge1$，则该差值至多为 $4\pi(4A/\pi)^2\log^2(T+3)$。这一步保留截断的上端点和零点的解析多重度。对 zeta 零点谱，单位窗口计数提供所需的上界，冻结的临界线定理将引理 4 的复分母化为这里的实 Cauchy 分母。将区间内的有限和换成含正负纵坐标的全和，以及估计对应的素数侧均方，仍需各自的证明。 [有限截断的 Cauchy 能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 3–4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
+在单位频带估计的算术一侧，任取自然数截断 $N$、实数 $T\ge2$ 和复系数 $a_n$。有限多项式 $P_N(t)=\sum_{n=1}^N a_n e^{-it\log n}$ 满足
+$$
+\int_0^T |P_N(t)|^2\,dt\le 32\pi\sum_{n=1}^N(T+n)|a_n|^2.
+$$
+尺度为 $1/T$ 的 Fejér 核在 $[0,T]$ 上至少为 $1/(8\pi T)$。它的三角形傅里叶变换消去 $|\log m-\log n|>1/T$ 的配对。固定正整数 $n$，有贡献的 $m$ 满足 $|m-n|\le2n/T$，因此这一行最多含 $1+4n/T$ 个整数。配对的对称性与不等式 $2|a_ma_n|\le |a_m|^2+|a_n|^2$ 给出长度权重。[有限 Dirichlet 均方上界](lean:D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare.length_weighted_mean_square)
+
+若 $\sum_{n\ge1}|a_n|$ 与 $\sum_{n\ge1}(T+n)|a_n|^2$ 都有限，则第一项和控制 $[0,T]$ 上各个部分多项式的模。由支配收敛，不等式传到无穷级数。对正向素数项，系数取 $a_n=\Lambda(n)\min(n/x,x/n)/\sqrt n$，其中 $x\ge1$。带权 $T+n$ 的和需要在所用的 $x$ 范围内给出一致的算术上界。还需分别估计显式公式的其余各项，才能控制整个能量。式 (2.19) 给出了该能量更精细的渐近式。[式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
