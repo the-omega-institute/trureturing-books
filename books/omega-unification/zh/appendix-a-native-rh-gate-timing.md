@@ -596,15 +596,15 @@ $$
 若预算比值在一条无界序列上有界，取 $R=Ae^{L/4}L^{1/4}$，其中 $A$ 为足够大的常数。在 $u^{-2}$ 坐标中，所选纵坐标的两两距离至少为 $R^{-3}/\log R$ 的正倍数。以该间距下界的一半以内为半径，每个站点的邻域至多容纳一个所选纵坐标。因此有固定正比例的所选纵坐标在所有邻域之外。每一点的质量至少为 $R^{-2}$ 的正倍数，相对扇区时间误差至少为 $R^{-3}/\log R$ 的正倍数。求和得 $R^{-4}$ 量级的下界，在该序列上与 $e^{-L}/L$ 同阶。对于充分性，任一全测度集合内含可测的全测度子集，应用上界即可。
 :::
 
-上述分离条件可通过两条 Lean 定理从已发表的平均间距估计推出。先把 \(0\le\alpha\le1\) 上的一致上界按 \(2(1-\alpha)\) 加权积分。指数峰的宽度为 \(1/\log T\) 量级，抵消其对数高度，因而积分一致有界。证明沿用正纵坐标谱上已定义的归一化 Montgomery 和。冻结的 \(\texttt{riemannHypothesis}\) 将计数中的零点置于临界线上，使复零点差等于纵坐标差乘以 \(i\)。[定理 1 的一致上界](https://arxiv.org/html/2306.04799v1#Thmtheorem1) · [三角加权平均上界](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.bounded_triangular_average_of_uniform_pair_upper) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+下文证明的单位频带一致上界可解除这里的分离前提。记 $L=\log T>0$。在 $[0,1]$ 上，三角权重 $2(1-\alpha)$ 介于 $0$ 和 $2$ 之间。因此指数项 $CLe^{-2L\alpha}$ 对加权积分的贡献至多为 $C(1-e^{-2L})\le C$，三角权重的积分为 $1$，故常数项贡献 $C$。每个 $T\ge2$ 的三角平均因此至多为 $2C$。
 
-取 \(T=2R\)，积分把每个余弦化成非负的平方 sinc。它与 Lorentz 权重之积在 \(|\gamma-\gamma'|\le2/\log R\) 内有一致正下界。因此三角平均将带多重度的近邻有序对数控制在 \(O(R\log R)\)。在 \((R,2R]\) 的纵坐标中取极大的 \(1/\log R\) 分离集，其余纵坐标距某个中心至多 \(1/\log R\)。分到同一中心的两个零点间距至多为两倍。Cauchy–Schwarz 不等式将总多重度的平方控制在中心数与近邻对数的乘积以内。结合倍增区间的零点计数，得到 \(\Omega(R\log R)\) 个不同中心，恰好供给上文所需的分离条件。Lean 保留一致解析上界作为前提。给定外部余项下的最优值仍需单独估计。[实际纵坐标分离](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.actual_ordinate_packing_of_bounded_triangular_average)
+取 \(T=2R\)，积分把每个余弦化成非负的平方 sinc。它与 Lorentz 权重之积在 \(|\gamma-\gamma'|\le2/\log R\) 内有一致正下界。因此三角平均将带多重度的近邻有序对数控制在 \(O(R\log R)\)。在 \((R,2R]\) 的纵坐标中取极大的 \(1/\log R\) 分离集，其余纵坐标距某个中心至多 \(1/\log R\)。分到同一中心的两个零点间距至多为两倍。Cauchy–Schwarz 不等式将总多重度的平方控制在中心数与近邻对数的乘积以内。结合倍增区间的零点计数，得到 \(\Omega(R\log R)\) 个不同中心，恰好供给上文所需的分离条件。给定外部余项下的最优值仍需单独估计。[实际纵坐标分离](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.actual_ordinate_packing_of_bounded_triangular_average)
 
 单位频带估计的一个环节可以先由单位高度窗口计数完成。取 $T>1$ 和任意实数 $y$。记 $P_{T,y}(t)=\sum_{0<\gamma_j\le T}m_j e^{iy\gamma_j}p_{\gamma_j}(t)$，其中 $p_\gamma(t)=1/(\pi(1+(t-\gamma)^2))$。在 $[0,T]$ 外，从靠近 $t$ 的端点起按单位长度分箱，再用相邻倒数的差控制各箱的 Cauchy 核。距区间 $d$ 处的范数因此至多为 $O(\log(T+3)/(1+d))$，与 $y$ 无关。平方积分后，完整 Lorentz 对和与 $2\pi\int_0^T|P_{T,y}(t)|^2\,dt$ 的差介于零与 $O(\log^2(T+3))$ 之间。若单位窗口 $(t,t+1]$ 的多重度至多为 $A\log(t+3)$，其中对每个 $t\ge0$ 同用 $A\ge1$，则该差值至多为 $4\pi(4A/\pi)^2\log^2(T+3)$。这一步保留截断的上端点和零点的解析多重度。对 zeta 零点谱，单位窗口计数提供所需的上界，冻结的临界线定理将引理 4 的复分母化为这里的实 Cauchy 分母。[有限截断的 Cauchy 能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 3–4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
 区间内的计算可以使用含正负纵坐标的完整零点和。取 $T\ge2$。对 $T$ 到 $2T$ 之间被截去的正纵坐标，按距 $T$ 的距离分箱。对绝对高度不超过 $2T$ 的负纵坐标，按距 $0$ 的距离分箱。在 $0\le t\le T$ 内，两端近项分别由 $\log(T+3)/(1+T-t)$ 和 $\log(T+3)/(1+t)$ 的常数倍控制。绝对高度更大的纵坐标由反平方尾界控制，贡献为 $O(\log(T+3)/T)$。有限和在区间内一致为 $O(\log(T+3))$。将逐点误差乘以两个范数之和，再积分，得到 $O(\log^3(T+3))$ 的能量误差。两侧可以分别取复系数，条件是每个系数的范数不超过对应的多重度。 [正负纵坐标的 Cauchy 能量比较](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.signed_cauchy_cutoff_energy)
 
-应用到 zeta 零点时，共轭配对正负纵坐标并保留解析多重度。取 $x\ge1$ 和 $y=\log x$，冻结的临界线定理令引理 4 中的 $\delta=\Re\rho-1/2$ 为零。因此，原文的完整零点和等于正负纵坐标密度和的 $2\pi$ 倍。若 $L(x,T)$ 是原文完整零点和的平方模在 $[0,T]$ 上的积分，则未归一化的 Lorentz 对和 $\sum_{0<\gamma,\gamma'\le T}m_\gamma m_{\gamma'}\cos((\gamma-\gamma')\log x)\,4/(4+(\gamma-\gamma')^2)$ 与 $L(x,T)/(2\pi)$ 的差的绝对值至多为 $\log^3(T+3)$ 的常数倍，常数与 $x$ 无关。单位频带的上界还需要通过素数侧均方估计 $L(x,T)$。 [完整零点和的能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
+应用到 zeta 零点时，共轭配对正负纵坐标并保留解析多重度。取 $x\ge1$ 和 $y=\log x$，冻结的临界线定理令引理 4 中的 $\delta=\Re\rho-1/2$ 为零。因此，原文的完整零点和等于正负纵坐标密度和的 $2\pi$ 倍。若 $L(x,T)$ 是原文完整零点和的平方模在 $[0,T]$ 上的积分，则未归一化的 Lorentz 对和 $\sum_{0<\gamma,\gamma'\le T}m_\gamma m_{\gamma'}\cos((\gamma-\gamma')\log x)\,4/(4+(\gamma-\gamma')^2)$ 与 $L(x,T)/(2\pi)$ 的差的绝对值至多为 $\log^3(T+3)$ 的常数倍，常数与 $x$ 无关。下文以显式公式的四项能量估计 $L(x,T)$。[完整零点和的能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
 算术表达式使用平移后的测试函数 $k_{x,t}(u)=e^{-|u-\log x|}e^{-itu}$，其中 $x\ge1$ 且 $t$ 为实数。在下式用到的条带内，记 $h(z)=\int_{\mathbb R}k_{x,t}(u)e^{izu}\,du$。已冻结的临界线定理将每个非平凡零点的谱参数化为其实纵坐标 $\gamma$，因此 $h(\gamma)=2e^{i(\gamma-t)\log x}/(1+(\gamma-t)^2)$。按解析重数求和后，该表达式与上面的带符号零点和相差公共相位 $e^{-it\log x}$，两者的模平方相同。[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
@@ -650,6 +650,16 @@ $$
 当 $t=0$ 时，两项都是正实数，分母均为 $3/4$，所以等号成立。 [极点对的界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.pole_pair_bound)
 
 完整显式公式减去反射素数级数。该级数的系数 $\Lambda(n)/(xn\sqrt n)$ 非负，相位为 $e^{it\log n}$。级数的模长至多为系数和，并在 $t=0$ 取到该值。用 $n^{3/2}=n\sqrt n$ 将系数和写成冯·芒戈尔特 Dirichlet 级数，得到 $\Re(-\zeta'(3/2)/\zeta(3/2))/x$。此界适用于任意实数 $t$ 和 $x\ge1$。式 (2.19) 的完整能量还涉及交叉项和更精细的渐近估计。 [反射素数项的界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.reflected_prime_bound) · [式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+
+对实际零点的 Montgomery 对相关函数 \(F(\alpha,T)\)，存在绝对常数 \(C>0\)，使得对所有实数 \(T\ge2\) 和 \(0\le\alpha\le1\)，
+$$
+F(\alpha,T)\le C\left(1+\log T\,e^{-2\alpha\log T}\right).
+$$
+取 \(x=e^{\alpha\log T}\)，故 \(1\le x\le T\)。在完整 Weil 公式与 Cauchy 定位公式之间，通过零点的无重复枚举重排全和，两边保留同一解析重数。已冻结的 `riemannHypothesis` 将谱参数识别为实纵坐标。两和只差公共相位 \(e^{-it\log x}\)，所以平方模逐点相同。
+
+四项平方范数在 \([0,T]\) 上可积。平方范数不等式将全零点能量控制为各项能量之和的四倍。正向素数项为 \(O(T\log T)\)，两个极点合计为 \(O(x)\)，反射素数项为 \(O(T/x^2)\)，中心化估计和双伽马函数的增长界给出伽马项为 \(O(T(1+\log^2(T+2)/x^2))\)。完整零点和到有限正纵坐标截断的误差为 \(O(\log^3(T+3))\)，而 \(\log^3(T+3)\le108 T\log T\)。除以定位公式中的 \(T\log T\) 尺度即得上界。[Lean 上界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryUnitBandUpper.actual_montgomery_unit_band_upper) · [临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [引理 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
+
+原论文给出了单位频带上更强的一致渐近式。首项系数和精确的交叉项估计仍待形式化。 [原论文定理 1](https://arxiv.org/html/2306.04799v1#Thmtheorem1)
 
 ### 每次用一个时间戳估计坐标曲率
 

@@ -52406,19 +52406,6 @@
         "propext"
       ]
     },
-    "D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.bounded_triangular_average_of_uniform_pair_upper": {
-      "module": "D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking",
-      "name": "D5.S3.Weil.ZeroData.MeanSpacingOrdinatePacking.bounded_triangular_average_of_uniform_pair_upper",
-      "kind": "theorem",
-      "statement_id": "sha256:11ebd9b9ce6211fbc7c1cc80677cb655512bd6780cef179430b2cd26b91346b4",
-      "line": 428,
-      "signature": "theorem bounded_triangular_average_of_uniform_pair_upper (hUpper : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ᶠ T : ℝ in atTop, ∀ α ∈ Icc (0 : ℝ) 1, montgomery (zetaSpectrum rh) α T ≤ Real.exp (-(2 * Real.log T) * α) * (Real.log T + A) + α + B / Real.sqrt (Real.log T)) : ∃ C > (0 : ℝ), ∀ᶠ T : ℝ in atTop, (∫ α in (0 : ℝ)..1, 2 * (1 - α) * montgomery (zetaSpectrum rh) α T) ≤ C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
     "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.zetaZeroData_representation_iff": {
       "module": "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData",
       "name": "D5.S3.Weil.ZeroData.UnconditionalCanonicalZeroData.zetaZeroData_representation_iff",
@@ -52605,6 +52592,19 @@
       "statement_id": "sha256:8d6c83ef6a9a6f8bd224b32887750f904fc9e8a9f00f945c60aadc8373e58f9f",
       "line": 195,
       "signature": "theorem reflected_prime_bound (x t : ℝ) (hx : 1 ≤ x) : ‖∑' n, negativePrimeTerm x t n‖ ≤ (-deriv riemannZeta (3 / 2) / riemannZeta (3 / 2)).re / x ∧ ‖∑' n, negativePrimeTerm x 0 n‖ = (-deriv riemannZeta (3 / 2) / riemannZeta (3 / 2)).re / x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryUnitBandUpper.actual_montgomery_unit_band_upper": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryUnitBandUpper",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryUnitBandUpper.actual_montgomery_unit_band_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:2ae86c68c91985feb9e34be4d20bfe986dfd07db6ecc595213622f61cd1d6b2d",
+      "line": 504,
+      "signature": "theorem actual_montgomery_unit_band_upper : ∃ C : ℝ, 0 < C ∧ ∀ T ≥ (2 : ℝ), ∀ α ∈ Set.Icc (0 : ℝ) 1, montgomery (zetaSpectrum riemannHypothesis) α T ≤ C * (1 + Real.log T * Real.exp (-2 * α * Real.log T))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
