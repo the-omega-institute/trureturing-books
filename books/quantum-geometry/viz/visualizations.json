@@ -17674,6 +17674,144 @@
       "capture_lock": "links"
     },
     {
+      "id": "imperative-to-oqr64-spatial-compiler-sandbox",
+      "code": "OMEGA//OQR-COMPILER",
+      "title": "OQR-64 空间提升编译器",
+      "title_en": "OQR-64 Spatial Lifting Compiler",
+      "summary": "五张交互实验卡展示循环与分支提升、进位暂存、单字布尔矩阵乘幂、有界翻译验证及混合内核派发。",
+      "summary_en": "Explore loop and branch lifting, carry-save folding, single-word Boolean matrix powering, bounded translation validation and hybrid kernel dispatch.",
+      "path": "imperative-to-oqr64-spatial-compiler-sandbox/",
+      "thumbnail": "imperative-to-oqr64-spatial-compiler-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 38,
+      "section": "38.44",
+      "presets": [
+        "cfg-spatial-lift",
+        "posit-carry-save",
+        "superop-squaring",
+        "translation-verifier",
+        "nc-pcomplete-dispatch"
+      ],
+      "preset_titles": {
+        "cfg-spatial-lift": {
+          "zh": "循环与分支提升",
+          "en": "Loop and branch lifting"
+        },
+        "posit-carry-save": {
+          "zh": "三转二进位暂存",
+          "en": "3-to-2 carry-save folding"
+        },
+        "superop-squaring": {
+          "zh": "布尔超算子平方",
+          "en": "Boolean superoperator squaring"
+        },
+        "translation-verifier": {
+          "zh": "有界翻译验证",
+          "en": "Bounded translation validation"
+        },
+        "nc-pcomplete-dispatch": {
+          "zh": "混合内核派发",
+          "en": "Hybrid kernel dispatch"
+        }
+      },
+      "tags": [
+        "空间提升",
+        "位板",
+        "进位暂存",
+        "翻译验证"
+      ],
+      "tags_en": [
+        "Spatial lifting",
+        "Bitboards",
+        "Carry-save arithmetic",
+        "Translation validation"
+      ],
+      "theory": [
+        {
+          "label": "§38.44",
+          "label_en": "§38.44",
+          "href": "../zh/ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.html",
+          "href_en": "../en/ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.html"
+        },
+        {
+          "label": "A197",
+          "label_en": "A197",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox",
       "code": "OMEGA//ORTHOLISP-64",
       "title": "OrthoLisp-64 无指针三元 Lisp",
@@ -17783,6 +17921,144 @@
         },
         {
           "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox",
+      "code": "OMEGA//OQR-0",
+      "title": "OQR-0 纯求值零公理 NAND 微内核",
+      "title_en": "OQR-0 Pure-Evaluation Zero-Axiom NAND Microkernel",
+      "summary": "五张实验卡展示六线真值字、肯定前件、切集反例、进位和拉链及三代核验器的信任边界。",
+      "summary_en": "Explore six-wire truth words, Modus Ponens, cut counterexamples, the carry-sum zipper and three verification trust boundaries.",
+      "path": "oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox/",
+      "thumbnail": "oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 38,
+      "section": "38.46",
+      "presets": [
+        "u64-six-basis-64state-truth-cube",
+        "pure-eval-modus-ponens-emergence",
+        "evalmerge6-ctz3-counterexample-hunter",
+        "posit-x-64bit-carrysave-zipper-128evals",
+        "three-gen-tcb-mm0-drat-vs-oqr0"
+      ],
+      "preset_titles": {
+        "u64-six-basis-64state-truth-cube": {
+          "zh": "六线真值立方体",
+          "en": "Six-wire truth cube"
+        },
+        "pure-eval-modus-ponens-emergence": {
+          "zh": "纯求值肯定前件",
+          "en": "Pure-eval Modus Ponens"
+        },
+        "evalmerge6-ctz3-counterexample-hunter": {
+          "zh": "切集反例定位",
+          "en": "Cutset counterexample"
+        },
+        "posit-x-64bit-carrysave-zipper-128evals": {
+          "zh": "进位和拉链",
+          "en": "Carry-sum zipper"
+        },
+        "three-gen-tcb-mm0-drat-vs-oqr0": {
+          "zh": "三代信任边界",
+          "en": "Three trust boundaries"
+        }
+      },
+      "tags": [
+        "真值表",
+        "切集求值",
+        "进位保留加法",
+        "可信计算基"
+      ],
+      "tags_en": [
+        "Truth tables",
+        "Cut evaluation",
+        "Carry-save addition",
+        "Trusted computing base"
+      ],
+      "theory": [
+        {
+          "label": "§38.46",
+          "label_en": "§38.46",
+          "href": "../zh/ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.html",
+          "href_en": "../en/ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.html"
+        },
+        {
+          "label": "A199",
+          "label_en": "A199",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
