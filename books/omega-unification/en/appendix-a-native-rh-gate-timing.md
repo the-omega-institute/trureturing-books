@@ -449,6 +449,19 @@ The correcting integral still equals $C_h(t)=\int(w-t)_+\,d\rho(w)$ for $t\ge0$.
 
 Lebesgue measure on $(0,1)$ with $h=1$ gives an integrable correction and an infinite reciprocal mass. For $Q_*$ a unit atom at $1$ with $g=1$, the masses match and $b=1$. The open and closed tails agree, with mass $-\log q$ for $q\in(0,1]$. The crossing is $q=e^{-1}$.
 
+#### Two tests for the fixed residual with a single sign split
+
+The absolute residual bound above still ranges over every $t\ge c$. Suppose the integrable density $g$ under $Q_*$, carried by $[c,\infty)$ with $c>0$, is nonnegative on $[c,a]$ and nonpositive on $(a,\infty)$ almost everywhere, for some $a\ge c$. Put $d\rho(w)=(g(w)/w)\,d(Q_*|_{[c,a]})(w)$ and $b=-\int_{(a,\infty)}g(w)/w\,dQ_*(w)$. Both reciprocal weights are finite because $w\ge c$.
+
+On $[c,a]$, the low part of $R(t)=\int K_t g\,dQ_*$ becomes $\int(w-t)_+\,d\rho(w)$, and the high part is affine with slope $b$. Choose $q\in[c,a]$ so that $\rho((q,\infty))\le b$ and, if $q>c$, also $b\le\rho([q,\infty))$. These inequalities locate a minimum of the convex function on the window, including an atom at $q$ or a boundary minimum at $c$. The maximum on the window is attained at an endpoint. For $t\ge a$, the low part vanishes and the high part gives $R(a)\le R(t)\le0$, so $q$ also minimizes $R$ on the whole tail. For $\epsilon\ge0$ this gives
+$$
+\bigl(\forall t\ge c,\ |R(t)|\le\epsilon\bigr)
+\quad\Longleftrightarrow\quad R(c)\le\epsilon\ \text{and}\ -R(q)\le\epsilon.
+$$
+The sign split may occur at $a=c$, and the high part may have unbounded support. Reversing both signs applies the same criterion to $-R$. In the uniform correction criterion, these two tests take the place of the fixed residual bound for $t\ge c$. The signed deficit on the correction window still requires its own bound. [Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/a7b4df98a7e82986c7101a89942fa4a2b5a10448/D5/S3/Geometry/ProbabilityTransport/SignedResidualTailCheck.lean#L226)
+
+For $c=1$, $a=2$ and signed weights $(4,-3)$ at times $(2,3)$, we have $q=2$, $R(c)=0$ and $R(q)=-1$. The negative value at $q$ decides the tail tolerance. With weights $(6,-1)$, the same $q$ gives $R(c)=7/3$ and $R(q)=-1/3$, so the value at $c$ decides it.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.

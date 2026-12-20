@@ -229,8 +229,16 @@ async function controlsChecks(page, lang) {
   await page.locator('#matReset').click();
   await page.locator('[data-dmode="product"]').click();
   await page.locator('[data-dsize="3"]').click();
+  await settle(page);
+  equal(lang + ' switching to dimension three renders all matrix A inputs',
+    await page.locator('#matA input').count(), 9);
   await entry.fill('0');
+  await settle(page);
   await page.locator('#matA input[data-i="1"][data-j="0"]').fill('0');
+  await settle(page);
+  equal(lang + ' editing the three-dimensional matrix clears its first column',
+    await page.locator('#matA input[data-j="0"]').evaluateAll((inputs) => inputs.map(({ value }) => value)),
+    ['0', '0', '0']);
   await page.locator('[data-dmode="elim"]').click();
   await rail.press('End');
   await settle(page);
