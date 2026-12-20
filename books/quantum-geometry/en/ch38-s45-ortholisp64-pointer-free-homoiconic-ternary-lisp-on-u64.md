@@ -36,7 +36,7 @@ Inspecting McCarthy's 1958–1960 LISP through these zero-axiom anchors exposes 
      $$
 
 2. **Padded Binary `cons(car, cdr)` Representation (`16` Cells / `256 Bytes` / `16` Cell Visits for a Full Traversal, `manual derivation` / `NUM`)**
-   Each node in the comparison uses a four-entry proper list with an opcode and three operand slots, like `(op . (X . (Y . (Z . nil))))`.
+   Each operator occurrence in the comparison uses a padded four-entry proper list with an opcode and three operand slots, like `(op . (X . (Y . (Z . nil))))`. Leaf codes occupy operand slots as atoms.
    - The two-level mask-blend expression `(cond (xor 5 2) (cross 1 2) (and 7 3))` is represented by `(0xC (0x9 5 0 2) (0xB 1 0 2) (0xA 7 0 3))`. The middle `0` in each child list pads its unused `Y` slot. Each list uses $4$ `ConsCell`s, totaling **$4 + 4 + 4 + 4 = \mathbf{16}$ `ConsCell`s**.
    - At `16 Bytes` per uncompressed two-pointer cell (`8 Bytes` each for `car` and `cdr`), the displayed lists occupy **$16 \times 16 = \mathbf{256\text{ Bytes}}$** of cell storage before headers.
    - A full structural traversal visits each of the `16` cells once. A root-to-cell address path crosses at most `4` outer-list cells and `4` child-list cells. The evaluator’s dependency depth depends on its traversal and scheduling rules.
