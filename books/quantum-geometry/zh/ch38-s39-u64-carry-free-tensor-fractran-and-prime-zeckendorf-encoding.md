@@ -131,6 +131,70 @@
    - **单寄存器编码 `76` 位宇宙大数 $N_{\mathrm{cosmic}} = 2^{88}\cdot 3^{54}\cdot 5^{33} > 10^{75}$（`30 bits`）**：尽管 $N_{\mathrm{cosmic}} = 2095065071188668445187017844383342072430592000000000000000000000000000000000$ 高达 **`76` 位十进制数字**（超出传统标量 `u64` 上限 $2^{64}-1 \approx 1.84 \times 10^{19}$ 逾 $56$ 个数量级！），其移位指数 $(89, 55, 34) = (F_{11}, F_{10}, F_9)$ 恰为三枚单斐波那契数，按规范极简前缀编为 `00000000011`（`11 bits`）$+$ `0000000011`（`10 bits`）$+$ `000000011`（`9 bits`）$= \mathbf{30\text{ bits}}$（含 `27` 负载 $+$ `3` 封口比特，不到一枚 `u64` 的一半；若显式保留末尾三个零指数 `[88, 54, 33, 0, 0, 0]`，则附加三枚 `11` 共占 `36 bits`）；
    - **字宽界内原位 `FRACTRAN` 跃迁（`30 -> 35 <= 64 bits`）**：在指数空间直接施加最简有理门 $\frac{7 \cdot 13}{2 \cdot 3 \cdot 5} = \frac{91}{30}$，减去 `[1, 1, 1, 0, 0, 0]` 并加上 `[0, 0, 0, 1, 0, 1]` 得 `[87, 53, 32, 1, 0, 1]`；其移位指数 $(88, 54, 33, 2, 1, 2)$ 编为 `1010101011`（`10 bits`，$1+3+8+21+55=88$）$+$ `010101011`（`9 bits`，$2+5+13+34=54$）$+$ `10101011`（`8 bits`，$1+3+8+21=33$）$+$ `011`（`3 bits`）$+$ `11`（`2 bits`）$+$ `011`（`3 bits`）$= \mathbf{35\text{ bits}}$（`29` 负载 $+$ `6` 封口比特，仍在 $L' \le 64$ 界内），解码严格还原为 `[87, 53, 32, 1, 0, 1]`（`手工推导` / `NUM`）！
 
+**位宽界（`手工推导` / `NUM`）。** 记 $\ell(m)$ 为 $m \ge 1$ 的码字长度（齐肯多夫位串加封口位）：$F_{t+2} \le m < F_{t+3}$ 时 $\ell(m) = t + 2$，于是 $\log_\varphi m < \ell(m) \le \log_\varphi m + 2$。$\pi(x)$ 是不超过 $x$ 的素数个数，$P^+(N)$ 是 $N$ 的最大素因子，$\omega(N)$ 是 $N$ 的不同素因子个数。上面规定的编码称为稠密码，其长度记作 $L_d(N) = \sum_{i \le \pi(P^+(N))} \ell(e_i + 1)$。
+
+- **(a) 稠密码恰好是以 `011` 结尾的位串。** $N \ge 2$ 的码字（按流的次序）与以 `0`、`1`、`1` 结尾的有限位串一一对应。证明：规范码的末字段 $m \ge 2$，所以以 `011` 结尾；反过来，设位串以 `011` 结尾，逐字段消费时没有字段能在倒数第二、第三位结束（倒数第三位是 `0`），所以含倒数第三位的那个字段恰好在串尾结束，整串被消费完，末字段长度至少 $3$，即 $e \ge 1$；先解码再编码是恒等。于是码长恰为 $n$ 的整数有 $2^{n-3}$ 个（$n \ge 3$）；一个 $W$ 位字是规范码字，当且仅当它是 $0$，或其最高置位位 $h \ge 2$ 且第 $h - 1$ 位为 $1$、第 $h - 2$ 位为 $0$。连同 $N = 1$ 的空字，单个 `u64` 恰好表示 $2^{62}$ 个整数，即全部 $2^{64}$ 个字的四分之一。
+- **(b) 码长公式与单字范围。** 零指数的字段占 $2$ 位，指数 $1$ 的字段占 $3$ 位，所以
+
+  $$
+  L_d(N) = 2\,\pi\bigl(P^+(N)\bigr) + \omega(N) + \sum_{e_i \ge 2} \bigl(\ell(e_i + 1) - 3\bigr).
+  $$
+
+  素数 $p$ 的码长是 $2\pi(p) + 1$。$L_d \le 64$ 迫使 $\pi(P^+) \le 31$，而第 $31$ 个素数是 $127$：能装进一个字的整数都是 $127$-光滑的。$1, \dots, 130$ 都能装进一个字（$127$ 占 $63$ 位），$131$ 需要 $65$ 位，是最小的装不下的正整数；$127$-光滑而装不下的最小整数是 $508 = 4 \cdot 127$（$65$ 位）。能装下的最大整数是 $2^{F_{65} - 2}$，$F_{65} - 2 = 17{,}167{,}680{,}177{,}563$。
+- **(c) 稠密码的最坏情形是精确的。** 对一切 $X \ge 2$，
+
+  $$
+  \max_{2 \le N \le X} L_d(N) = 2\,\pi(X) + 1,
+  $$
+
+  在不超过 $X$ 的最大素数处取到。证明：记 $p = P^+(N)$、$M = N / p$。由 (b)，$L_d(N) - (2\pi(p) + 1)$ 是各素因子的贡献之和：$N$ 中 $p$ 以外的素因子 $q$ 若指数为 $e$，贡献 $1$（$e = 1$）或 $\ell(e + 1) - 2$（$e \ge 2$）；$p$ 自身在指数 $e \ge 2$ 时贡献 $\ell(e + 1) - 3$。由 $\ell(m) \le \log_\varphi m + 2$，前者不超过 $2e \le 2\lfloor \log_2 q^e \rfloor$，后者不超过 $2(e - 1) \le 2\lfloor \log_2 p^{e-1} \rfloor$，合计不超过 $2\lfloor \log_2 M \rfloor$。由伯特兰—切比雪夫定理（`文献结果`），$(2^i p,\ 2^{i+1} p]$ 中各有一个素数，所以 $\pi(X) - \pi(p) \ge \pi(pM) - \pi(p) \ge \lfloor \log_2 M \rfloor$。两式相加即得 $L_d(N) \le 2\pi(X) + 1$（`NUM`：$X \le 10^8$ 逐个核对，无例外）。由素数定理（`文献结果`），稠密码在最坏情形下需要约 $2X / \ln X$ 位，而二进制只需 $\log_2 X$ 位。
+- **(d) 稀疏码。** 开放问题第 2 款所说的“素数下标差与指数配对”定为：$N \ge 2$ 的素因子为 $p_{i_1} < \dots < p_{i_r}$、指数 $e_j \ge 1$，记 $g_j = i_j - i_{j-1}$（$i_0 = 0$），依次写出 $g_1, e_1, \dots, g_r, e_r$ 的码字，码长 $L_s(N) = \sum_j \bigl(\ell(g_j) + \ell(e_j)\bigr)$。它与“偶数个（至少两个）码字的拼接”一一对应。长度为 $\ell$ 的码字有 $F_{\ell - 1}$ 个，生成函数为 $C(x) = x^2 / (1 - x - x^2)$，所以码长恰为 $n$ 的整数的个数是 $x^n$ 在 $C^2 / (1 - C^2)$ 中的系数：
+
+  $$
+  \left\lfloor \frac{2^{n-2}}{3} \right\rfloor \qquad (n \ge 4).
+  $$
+
+  单个 `u64` 表示的 $N \ge 2$ 恰有 $\sum_{n=4}^{64} \lfloor 2^{n-2} / 3 \rfloor = (2^{63} - 95)/3$ 个。
+- **(e) 稀疏码的最坏情形。** 对一切 $N \ge 2$，
+
+  $$
+  L_s(N) \le \log_\varphi N + 4\,\omega(N).
+  $$
+
+  证明：$g_j \le i_j \le p_{i_j}$，$e \le 2^{e-1} \le p^{e-1}$，所以 $g_j e_j \le p_{i_j}^{e_j}$，$\ell(g_j) + \ell(e_j) \le \log_\varphi (g_j e_j) + 4$，对 $j$ 求和。由 $\omega(N) = O(\ln N / \ln\ln N)$（`文献结果`）得 $\limsup_{N \to \infty} L_s(N) / \log_2 N \le \log_\varphi 2 \approx 1.4404$；素数 $p_k$ 的码长 $\ell(k) + 2 > \log_\varphi k + 2$，而 $k = \pi(p_k)$，所以上极限恰为 $\log_\varphi 2$：最坏情形下稀疏码比二进制长约 $44\%$，这个倍数来自码字本身（$\ell(m) \approx \log_\varphi m$）。收敛很慢（`NUM`）：$N \le 10^8$ 时不等式无例外，余量最小为 $1.283$（$N = 3$）；$[10^7, 10^8)$ 内 $L_s / \log_2 N$ 的最大值仍是 $1.677$，在 $10{,}007{,}790 = 2 \cdot 3 \cdot 5 \cdot 13 \cdot 67 \cdot 383$ 处取到；各十进区间的最大者从 $[10, 100)$ 起都是无平方因子的合数。
+- **(f) 平均码长（`手工推导`；所用的素数分布估计为 `文献结果`）。** 记 $M_s(X)$、$M_d(X)$ 为两种码长在 $2 \le N \le X$ 上之和除以 $X$。对一切 $X$ 成立的显式下界：码长不超过 $n$ 的 $N \ge 2$ 少于 $2^{n-1}/3$ 个（由 (d)），对 $n = 0, \dots, \lfloor \log_2 X \rfloor + 1$ 累计码长大于 $n$ 的个数，得 $M_s(X) > \log_2 X - \tfrac{2}{3}$。渐近地，
+
+  $$
+  M_s(X) = \log_\varphi X - \frac{(\ln\ln X)^2}{2 \ln\varphi} + O(\ln\ln X),
+  $$
+
+  于是 $M_s(X) / \log_2 X \to \log_\varphi 2 \approx 1.4404$：平均码长的主项常数与最坏情形相同，稀疏码平均也比二进制长约 $44\%$；次级项是负的，收敛很慢。
+
+  证明。上界：$g_j \le i_j = \pi(p_{i_j})$，$\ell(m) \le \log_\varphi m + 2$，所以 $L_s(N) \le \sum_{p \mid N} \log_\varphi \pi(p) + 4\omega(N) + \sum_j \log_\varphi e_j$。对任何函数 $h \ge 0$，$\sum_{N \le X} \sum_{p \mid N} h(p) = \sum_{p \le X} h(p) \lfloor X / p \rfloor$，所以 $\sum_{p \mid N} h(p)$ 的平均在 $\sum_{p \le X} h(p)/p - \tfrac{1}{X}\sum_{p \le X} h(p)$ 与 $\sum_{p \le X} h(p)/p$ 之间。取 $h = \ln \pi$：由切比雪夫估计，$\ln \pi(p) = \ln p - \ln\ln p + O(1)$，且 $\tfrac{1}{X}\sum_{p \le X} \ln \pi(p) \le \pi(X) \ln X / X = O(1)$；由默滕斯定理，$\sum_{p \le X} \ln p / p = \ln X + O(1)$，$\sum_{p \le X} 1/p = \ln\ln X + B + O(1/\ln X)$（$B$ 为常数），分部求和得 $\sum_{p \le X} \ln\ln p / p = \tfrac12 (\ln\ln X)^2 + O(1)$。所以 $\sum_{p \mid N} \ln \pi(p)$ 的平均是 $\ln X - \tfrac12(\ln\ln X)^2 + O(\ln\ln X)$。$\omega$ 的平均是 $\sum_{p \le X} 1/p + O(1) = \ln\ln X + O(1)$；$\sum_j \log_\varphi e_j$ 的平均不超过 $\sum_p \sum_{e \ge 2} \log_\varphi e / p^e = O(1)$。下界：$\ell(m) > \log_\varphi m$，所以 $L_s(N) > \sum_j \log_\varphi g_j$。设 $p' < p$ 是 $N$ 的相邻素因子（或 $p$ 是最小素因子、$p'$ 不存在），$g = \pi(p) - \pi(p')$。若 $p' \le p/2$ 或 $p'$ 不存在，由切比雪夫估计有与 $p$ 无关的常数 $c > 0$ 使 $g \ge \pi(p) - \pi(p/2) \ge c\,\pi(p)$；否则只用 $g \ge 1$，损失不超过 $\ln \pi(p) \le \ln p$。于是
+
+  $$
+  \sum_j \ln g_j \ \ge\ \sum_{p \mid N} \ln \pi(p) - \omega(N) \ln\tfrac{1}{c} - \sum_{\substack{p' p \mid N \\ p/2 < p' < p}} \ln p ,
+  $$
+
+  最后一项对一切满足条件的素数对求和（非负项多算不影响不等式），其平均不超过 $\sum_{p \le X} \tfrac{\ln p}{p} \sum_{p/2 < p' < p} \tfrac{1}{p'} \le \sum_{p \le X} \tfrac{\ln p}{p} \cdot \tfrac{2\pi(p)}{p}$；由切比雪夫估计 $\pi(p) \ln p = O(p)$，这是 $O\bigl(\sum_{p \le X} 1/p\bigr) = O(\ln\ln X)$。两边合起来即得。
+
+  稠密码：
+
+  $$
+  M_d(X) \sim \zeta(2)\, \frac{X}{\ln^2 X}.
+  $$
+
+  证明。由 (b)，$L_d(N) = 2\pi(P^+(N)) + O(\log N)$。第 $k$ 个素数的下标是 $k$，所以 $\sum_{p \le y} \pi(p) = \pi(y)(\pi(y) + 1)/2$，从而
+
+  $$
+  \sum_{p \le X} \pi(p) \left\lfloor \frac{X}{p} \right\rfloor = \sum_{m \le X} \frac{\pi(X/m)\,\bigl(\pi(X/m) + 1\bigr)}{2} =: U(X).
+  $$
+
+  $P^+(N) = p$ 的 $N \le X$ 至多 $\lfloor X/p \rfloor$ 个，$p > \sqrt{X}$ 时恰为 $\lfloor X/p \rfloor$ 个（$N = pm$，$m \le X/p < p$）；又 $\pi(p) \le p$，所以 $\sum_{p \le \sqrt{X}} \pi(p) \lfloor X/p \rfloor \le X\,\pi(\sqrt{X})$，于是 $U(X) - X\,\pi(\sqrt{X}) \le \sum_{2 \le N \le X} \pi(P^+(N)) \le U(X)$。由素数定理（`文献结果`），$m \le \ln^3 X$ 的各项一致地是 $(1 + o(1))\, X^2 / (2 m^2 \ln^2 X)$；其余各项用 $\pi(y)(\pi(y) + 1)/2 \le y^2/2$ 估计，和为 $O(X^2 / \ln^3 X)$。所以 $U(X) \sim \zeta(2) X^2 / (2 \ln^2 X)$，而 $X\,\pi(\sqrt{X})$ 与 $O(X \log X)$ 都是低阶量。
+
+  `NUM`（精确整数计算，分母为 $X$）：$X = 10^4, 10^6, 10^8, 10^9$ 时，$M_s$ 依次为 `18.5988`、`27.2606`、`36.0055`、`40.4103`，$\log_\varphi X - (\ln\ln X)^2/(2\ln\varphi)$ 依次为 `14.0176`、`21.5459`、`29.4600`、`33.5175`，两者之差与 $\ln\ln X$ 之比依次为 `2.063`、`2.176`、`2.247`、`2.274`（在 $10^2$ 到 $10^9$ 上由 `1.836` 单调上升）；$X = 10^8$ 时 $M_s / \log_2 X \approx 1.355$。稠密码 $M_d$ 依次为 `301.92`、`11,380.01`、`590,830.54`、`4,551,625.30`，$2U(X)/X$ 依次为 `308.07`、`11,404.91`、`590,926.93`、`4,551,824.24`（$10^9$ 处相对差 $4.4 \times 10^{-5}$），$\zeta(2) X / \ln^2 X$ 依次为 `193.91`、`8,618.16`、`484,771.57`、`3,830,293.90`；$M_d / (\zeta(2) X / \ln^2 X)$ 依次为 `1.557`、`1.320`、`1.219`、`1.188`，自 $10^2$ 处的 `2.078` 单调下降，收敛很慢。
+- **(g) 两种码的对照。** 本节的三个算例上稀疏码都更长：$2730$ 是 `21` 位对 `17` 位，$2^{88} \cdot 3^{54} \cdot 5^{33}$ 是 `33` 对 `30`，`[87, 53, 32, 1, 0, 1]` 是 `42` 对 `35`；稠密码赢在小下标的光滑数，稀疏码赢在大素因子。
+
 ::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="klein64-zeckendorf" height="500"}
 交互式 `Klein64` 泡利—齐肯多夫双射（`OMEGA//PRIME-ZECK64`）：检视 `0..63` 内 `21` 枚无相邻 `1` 位态双射到 `0..20` 的精确落位，其中峰值字 `42`（`101010₂`）映至 $2 + 5 + 13 = 20$，从而彻底腾出禁阻对 `11`（`NUM` / `MODEL`）。
 :::
@@ -182,16 +246,16 @@
 本节确立的免进位 `u64` 架构 $\mathfrak{Z}_{64}$（`MODEL`）诚实标明两项工程与算法开放前沿（`OPEN`，并参见 [@prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics] 与 [@prob-ch39-tft-scale-and-seams]）：
 
 1. **真实 `x86_64` / `ARM64` 处理器微架构的端到端周期与吞吐实测基准**：尽管位棋盘变换（`flipMicroX64`、`swapMM64`）与 `11` 分隔符扫描完全规避进位算术，但 `PrimeZeck64` 在真实 `x86_64`（`BMI2`/`GFNI`）与 `ARM64`（`SVE2`）核心上相对常规 `SIMD` 及大整数库的实际指令延迟、吞吐率与内存带宽权衡尚未实测，严格保持开放；
-2. **任意非光滑稀疏大素数态的多字间隙编码最优界**：稠密顺序素数表 `[2, 3, 5, 7, 11, 13, ...]` 对光滑与半光滑态高度紧凑，但面对含超大素因子 $p_m$ 的稀疏数则需将素数下标差 $\Delta i$ 与指数配对作齐肯多夫编码或跨多字 `List u64` 溢写；混合稀疏 `PrimeZeck` 编解码的最坏与平均位宽界限仍待系统刻画。
+2. **多字间隙编码的平均常数与溢写格式**：稠密顺序素数表与“素数下标差配指数”的稀疏码的最坏位宽已经刻画（[§38.39.3](#sec-ch38-39-3) 的位宽界，`手工推导` / `NUM`）：稠密码在 $N \le X$ 上的最大码长恰为 $2\pi(X) + 1$，单个 `u64` 恰好表示 $2^{62}$ 个整数、都是 $127$-光滑数；稀疏码满足 $L_s(N) \le \log_\varphi N + 4\omega(N)$，$L_s / \log_2 N$ 的上极限是 $\log_\varphi 2 \approx 1.44$，平均码长是 $\log_\varphi X - (\ln\ln X)^2/(2\ln\varphi) + O(\ln\ln X)$，主项常数是 $\log_\varphi 2$；稠密码的平均码长渐近于 $\zeta(2) X/\ln^2 X$。仍然开放的是：稀疏码平均码长中 $\ln\ln X$ 一项的系数与常数项；以一位标志在两种码之间切换、或以别的自定界码代替齐肯多夫码时的最优界；以及跨多字 `List u64` 溢写时的编解码成本，后者有待实测。
 :::
 
 ::: {.remark #rem-ch38-u64-prime-zeckendorf-epistemic-boundary title="FORTRAN 步幅、康威 FRACTRAN、卡特兰—米哈伊列斯库、齐肯多夫与斐波那契普适编码文献归属及四层认识论封账"}
 本节严格恪守全书四层认识论契约（对应原始命题总账 **[A191](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-200`］；第 3 款所列外部计算机体系结构、数论与信息论文献单列归属，第 4 款与 [@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits] 所列硬件基准与稀疏编码界均未在本书 Lean 仓库形式化）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-u64-prime-zeckendorf-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-u64-prime-zeckendorf-fibonacci-divider-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`，注明其中 `lps_norm_five` 官方公理为空且四项声明在锁文件无官方记录）严格覆盖其各自陈述的定理结论；
-2. **零浮点精确位运算、整数与大整数推导（`手工推导` / `NUM`）**：`flipMicroX64` 对合、`swapMM64` 固定 `0x8040201008040201` 并互换第 `42 ↔ 21` 位、$3^2 - 2^3 = 1$ 与毕达哥拉斯音差 `531441/524288`、`2..16` 互素于 $6$ 的空洞 `[5, 7, 11, 13]`、康威六素数 `FRACTRAN` 经 `25` 步由 `108` 停机于 `15625`、`Klein64` 的 `21` 态齐肯多夫双射（`42 ↦ 20`）以及 `17 / 30 / 35` 位 `PrimeZeck64` 往返编码（含 $2^{88}3^{54}5^{33}$ 的 `76` 位精确量级，[@ex-ch38-u64-bitboard-fractran-prime-zeckendorf-audit]）均由正文直接有限算术证出；
-3. **外部文献归属（文献结果，未在本书形式化）**：`FORTRAN` 连续数组步幅与 `EQUIVALENCE` 视图源于 J. W. Backus 等人（*The FORTRAN Automatic Coding System*, 1957）；`FRACTRAN` 及其六素数乘法器由 J. H. Conway 提出（*"FRACTRAN: A Simple Universal Programming Language for Arithmetic"*, *Open Problems in Communication and Computation*, Springer, 1987）；卡特兰猜想（$3^2 - 2^3 = 1$ 唯一性）由 P. Mihăilescu 证成（*J. Reine Angew. Math.* 572, 2004）；齐肯多夫定理见 C. G. Lekkerkerker（1952）与 E. Zeckendorf（*Bull. Soc. Roy. Sci. Liège* 41, 1972）；`11` 自定界斐波那契普适编码源于 A. Apostolico & A. S. Fraenkel（*IEEE Trans. Inform. Theory* 33(2), 238–245, 1987），并见 A. S. Fraenkel & S. T. Klein（*Discrete Appl. Math.* 64, 1996）；`x86_64` `BMI2`/`GFNI` 与位矩阵转置技术见 Intel SDM 及 H. S. Warren（*Hacker's Delight*, 2nd ed., 2012）；
-4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：整合 `FORTRAN` 步幅位棋盘、`{2,3}` 空洞生素数、`FRACTRAN` 与 `PrimeZeck64` 的五元架构 $\mathfrak{Z}_{64}$（[@def-ch38-u64-prime-zeckendorf-fractran-architecture]）严格属 **`MODEL`** 综合；真实芯片微架构吞吐实测与稀疏大素数间隙编码最优界保持红色 **`OPEN`**（[@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits]）。
+2. **零浮点精确位运算、整数与大整数推导（`手工推导` / `NUM`）**：`flipMicroX64` 对合、`swapMM64` 固定 `0x8040201008040201` 并互换第 `42 ↔ 21` 位、$3^2 - 2^3 = 1$ 与毕达哥拉斯音差 `531441/524288`、`2..16` 互素于 $6$ 的空洞 `[5, 7, 11, 13]`、康威六素数 `FRACTRAN` 经 `25` 步由 `108` 停机于 `15625`、`Klein64` 的 `21` 态齐肯多夫双射（`42 ↦ 20`）以及 `17 / 30 / 35` 位 `PrimeZeck64` 往返编码（含 $2^{88}3^{54}5^{33}$ 的 `76` 位精确量级，[@ex-ch38-u64-bitboard-fractran-prime-zeckendorf-audit]）均由正文直接有限算术证出；稠密码与稀疏码的位宽界及两种码平均码长的渐近式（[§38.39.3](#sec-ch38-39-3) 末段）同属 `手工推导` / `NUM`，所用素数分布估计为 `文献结果`，执行范围在该段逐条写明；
+3. **外部文献归属（文献结果，未在本书形式化）**：`FORTRAN` 连续数组步幅与 `EQUIVALENCE` 视图源于 J. W. Backus 等人（*The FORTRAN Automatic Coding System*, 1957）；`FRACTRAN` 及其六素数乘法器由 J. H. Conway 提出（*"FRACTRAN: A Simple Universal Programming Language for Arithmetic"*, *Open Problems in Communication and Computation*, Springer, 1987）；卡特兰猜想（$3^2 - 2^3 = 1$ 唯一性）由 P. Mihăilescu 证成（*J. Reine Angew. Math.* 572, 2004）；齐肯多夫定理见 C. G. Lekkerkerker（1952）与 E. Zeckendorf（*Bull. Soc. Roy. Sci. Liège* 41, 1972）；`11` 自定界斐波那契普适编码源于 A. Apostolico & A. S. Fraenkel（*IEEE Trans. Inform. Theory* 33(2), 238–245, 1987），并见 A. S. Fraenkel & S. T. Klein（*Discrete Appl. Math.* 64, 1996）；位宽界与平均码长所用的素数分布估计见 P. L. Chebyshev（伯特兰公设与切比雪夫估计，*J. Math. Pures Appl.* 17, 1852）、F. Mertens（*J. Reine Angew. Math.* 78, 1874）以及 J. Hadamard 与 C. de la Vallée Poussin 的素数定理（1896）；`x86_64` `BMI2`/`GFNI` 与位矩阵转置技术见 Intel SDM 及 H. S. Warren（*Hacker's Delight*, 2nd ed., 2012）；
+4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：整合 `FORTRAN` 步幅位棋盘、`{2,3}` 空洞生素数、`FRACTRAN` 与 `PrimeZeck64` 的五元架构 $\mathfrak{Z}_{64}$（[@def-ch38-u64-prime-zeckendorf-fractran-architecture]）严格属 **`MODEL`** 综合；真实芯片微架构吞吐实测与稀疏码平均码长的低阶项及溢写成本保持红色 **`OPEN`**（[@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits]）。
 :::
 
 ---
