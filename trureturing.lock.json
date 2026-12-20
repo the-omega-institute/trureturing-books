@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2417634b0885a4245f5a89985e569148f5f95d1d",
-  "pinned_at": "2026-12-20T00:11:56Z",
+  "commit": "b522977d4e70da2710ad5eb8e0c3c80e165aaddf",
+  "pinned_at": "2026-12-20T02:49:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2848,6 +2848,19 @@
       "statement_id": "sha256:9dac3c74b398c863a140ab412780a4ff993c58d6c36e9790a26ac0b941359251",
       "line": 59,
       "signature": "theorem eventually_montgomery_gt_of_phase_alignment (S : Spectrum) (hN : CountAsymptotic S) {κ : ℝ} (hκ : κ < threshold) : ∀ᶠ Y : ℝ in atTop, ∀ t : ℝ, (∀ i ∈ S.cut Y, ∀ j ∈ S.cut Y, Real.cos ((S.gamma i - S.gamma j) * t) = 1) → κ * (Y * Real.log Y ^ 2) < Y * Real.log Y / (2 * Real.pi) * montgomery S (t / Real.log Y) Y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy": {
+      "module": "D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization",
+      "name": "D5.S3.Analytic.Oscillation.MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:25f4b85cb0fe0450802ace2bdc989bff8375f58b76890316738c22198e806fde",
+      "line": 316,
+      "signature": "theorem montgomery_sub_cauchy_cutoff_energy (S : Spectrum) {A : ℝ} (hA : 1 ≤ A) (hcount : ∀ t : ℝ, 0 ≤ t → (S.N (t + 1) : ℝ) - (S.N t : ℝ) ≤ A * Real.log (t + 3)) : ∀ T > 1, ∀ y : ℝ, let E (u : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
