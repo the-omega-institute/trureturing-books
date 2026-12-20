@@ -113,3 +113,15 @@ The third inequality has value \(1.01347334209253\ldots\) at the original data. 
 \frac{60988319946899841968507288923311289049397}{157027140113102274955849138704970885520949248}.
 \]
 The third inequality gives the lower bound by its one-norm. Assign the opposing sign on each of its coordinates, and use the common opposing sign of the first two inequalities on the other coordinates. This attains the bound and satisfies all three inequalities. The full raw unit system still imposes the other constraints.
+
+### Four low-order inequalities and their exact displacement
+
+At the assignment satisfying the first three inequalities, a normalized combination of 16 signed rows from the eight mixed profiles has value $1.000465253009\ldots$. Its mass and mixed coefficients vanish exactly. The resulting fourth inequality has 20 zero-slot and 22 two-slot coefficients and has value $b_4=1.013856834275\ldots$ at the original assignment. With coefficient vector $a_4$, every displacement satisfying that inequality has maximum norm at least $(b_4-1)/\lVert a_4\rVert_1$.
+
+Rescale the certified three-inequality direction until the fourth value equals one. The change saturates the dual norm bound, the three earlier values are below one, and the 26 normalized observations and 17 planar equations are preserved. The exact minimum for the four inequalities with the low-order system is
+\[
+\frac{6673523962530852010993904648796101019805}{16483128924423648269019247246626457301024768}.
+\]
+The 100,270 original low-order rows have uniform absolute bound $0.955783782348\ldots$, obtained by applying the triangle inequality to the original and displaced readings.
+
+A displacement with slack in the fourth inequality has the uniform low-order bound $0.966122408364\ldots$. On that input, exact replay checks a rational mixed assignment over 31 directions. All 17,004 rows of the eight local profiles have absolute values at most $0.999901$. The full earlier mixed prefix requires a separate compatibility check.
