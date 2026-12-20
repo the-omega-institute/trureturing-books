@@ -493,3 +493,4 @@
   - [P.3 带符号 Fourier 记录与地址解引用](ch38-s01-s03-signed-fourier-records.md)
 - [附录 Q 标记 ADM 辐射约束与临界量子动力学](appendix-q.md)
 - [附录 R 乘积平坦 Gram 矩阵的轨道距离与保留矩](appendix-r.md)
+- [附录 S OQR-0 的证明强度与证书构造：乘法器、时序电路与元胞自动机](appendix-s.md)
