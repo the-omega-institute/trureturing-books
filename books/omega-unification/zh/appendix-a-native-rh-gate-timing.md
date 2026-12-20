@@ -648,7 +648,18 @@ $$
 \left|\frac{1}{2\pi}\int_{\mathbb R}h(r)g(r)\,dr-\frac{g(t)}{x}\right|
 \le \frac{1}{\pi}\int_{\mathbb R}\frac{8+\log(1+2|u|)}{1+u^2}\,du.
 $$
-傅里叶反演将 $h$ 对 $dr/(2\pi)$ 的积分化为 $k_{x,t}(0)=\exp(-|\log x|)=1/x$。在 $x\ge1$ 时，这一步把差 $g(r)-g(t)$ 移入积分。Binet 余项界与双伽马函数两个参数模长的双向比值，把该差的绝对值控制在 $8+\log(1+2|r-t|)$。再用精确模长 $|h(r)|=2/(1+(r-t)^2)$ 并平移 $t$，得到共同的可积上界。余项界与尺度和高度无关。要估计完整算术能量，还需控制两个极点取值和反射素数项。 [中心化伽马项的界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound) · [双伽马函数渐近式](https://dlmf.nist.gov/5.11.E2)
+傅里叶反演将 $h$ 对 $dr/(2\pi)$ 的积分化为 $k_{x,t}(0)=\exp(-|\log x|)=1/x$。在 $x\ge1$ 时，这一步把差 $g(r)-g(t)$ 移入积分。Binet 余项界与双伽马函数两个参数模长的双向比值，把该差的绝对值控制在 $8+\log(1+2|r-t|)$。再用精确模长 $|h(r)|=2/(1+(r-t)^2)$ 并平移 $t$，得到共同的可积上界。余项界与尺度和高度无关。 [中心化伽马项的界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound) · [双伽马函数渐近式](https://dlmf.nist.gov/5.11.E2)
+
+两个极点取值 $h(i/2)$ 和 $h(-i/2)$ 的分母分别为 $t^2+3/4-it$ 和 $t^2+3/4+it$。分子振幅分别为 $2x^{-1/2}$ 和 $2x^{1/2}$，两项同乘模长为一的因子 $e^{-it\log x}$。共同的实部为两个分母的模长给出下界。因此，对 $x\ge1$ 和任意实数 $t$，
+
+$$
+|h(i/2)+h(-i/2)|
+\le \frac{2(\sqrt x+1/\sqrt x)}{t^2+3/4}.
+$$
+
+当 $t=0$ 时，两项都是正实数，分母均为 $3/4$，所以等号成立。 [极点对的界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.pole_pair_bound)
+
+完整显式公式减去反射素数级数。该级数的系数 $\Lambda(n)/(xn\sqrt n)$ 非负，相位为 $e^{it\log n}$。级数的模长至多为系数和，并在 $t=0$ 取到该值。用 $n^{3/2}=n\sqrt n$ 将系数和写成冯·芒戈尔特 Dirichlet 级数，得到 $\Re(-\zeta'(3/2)/\zeta(3/2))/x$。此界适用于任意实数 $t$ 和 $x\ge1$。式 (2.19) 的完整能量还涉及交叉项和更精细的渐近估计。 [反射素数项的界](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.reflected_prime_bound) · [式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
 
 ### 每次用一个时间戳估计坐标曲率
 

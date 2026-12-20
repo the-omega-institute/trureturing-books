@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "06fd92791962c101df7b8e1d7a8c60dc65916091",
-  "pinned_at": "2026-12-20T13:33:05Z",
+  "commit": "e18b737abf158aa72c625adc3c8695743c5b8091",
+  "pinned_at": "2026-12-20T14:13:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -27488,6 +27488,18 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64/ChairCoherence.adjoint_iff_scalar": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/ChairCoherence",
+      "name": "ChairCoherence.adjoint_iff_scalar",
+      "kind": "theorem",
+      "statement_id": "sha256:c67a999d8d9988d11df3c4c768069bf47c4f31ae189b4144d7f41ef2c33a1cc8",
+      "line": 68,
+      "signature": "theorem adjoint_iff_scalar (n : Nat) (z : S) (conj : S → S) (hz : conj z = z) (B : Nat → Nat → S) : (∀ g p u v, g ≤ n → p ≤ n → u ≤ n → v ≤ n → g ≠ p → u ≠ v → entry z B g p u v = conj (entry z B p g v u)) ↔ ∃ c, conj c = c ∧ ∀ i j, i ≤ n → j ≤ n → i ≠ 0 → j ≠ 0 → B i j = if i = j then c else z",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/AdjacentShift.adjacent_pair_shift_minimum": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/AdjacentShift",
       "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.AdjacentShift.adjacent_pair_shift_minimum",
@@ -52580,6 +52592,32 @@
       "statement_id": "sha256:eae119aadd892b03656755fb2934c6801ef619c05261d4186227a6a85e3e1bbe",
       "line": 146,
       "signature": "theorem centered_gamma_integral_bound (x t : ℝ) (hx : 1 ≤ x) : ‖centeredGammaResidual x t‖ ≤ gammaRemainderBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.pole_pair_bound": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryPoleReflection.pole_pair_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:8d6c83ef6a9a6f8bd224b32887750f904fc9e8a9f00f945c60aadc8373e58f9f",
+      "line": 148,
+      "signature": "theorem pole_pair_bound (x t : ℝ) (hx : 1 ≤ x) : ‖Zeta23.paperFT (montgomeryTest x t) (I / 2) + Zeta23.paperFT (montgomeryTest x t) (-I / 2)‖ ≤ 2 * (Real.sqrt x + 1 / Real.sqrt x) / (t ^ 2 + 3 / 4) ∧ ‖Zeta23.paperFT (montgomeryTest x 0) (I / 2) + Zeta23.paperFT (montgomeryTest x 0) (-I / 2)‖ = 8 * (Real.sqrt x + 1 / Real.sqrt x) / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.reflected_prime_bound": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryPoleReflection.reflected_prime_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:8d6c83ef6a9a6f8bd224b32887750f904fc9e8a9f00f945c60aadc8373e58f9f",
+      "line": 195,
+      "signature": "theorem reflected_prime_bound (x t : ℝ) (hx : 1 ≤ x) : ‖∑' n, negativePrimeTerm x t n‖ ≤ (-deriv riemannZeta (3 / 2) / riemannZeta (3 / 2)).re / x ∧ ‖∑' n, negativePrimeTerm x 0 n‖ = (-deriv riemannZeta (3 / 2) / riemannZeta (3 / 2)).re / x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
