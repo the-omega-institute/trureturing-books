@@ -201,3 +201,41 @@ $$
 V_{\max}\ge (1+o(1))\frac{\rho_0\log(1/\delta)}{2\sqrt2\,M\sqrt\delta}.
 $$
 This bound refers to paths continuously read in the same time parameter.
+
+## The sharp actual length of one acute inverse-Gauss arc
+
+`ARGUED / CERT` For a strictly regular acute minor normal arc of angle φ let L denote actual inverse-Gauss arclength and D=1−cos φ its signed normal overlap deficit. The scalar height has the form h(t)=√P cos(t−τ) with P=h²+(h')². In the regular belt r=1−h²>1/2, put
+
+  G(r)=(√r/√2−1/4)/r²,    V²=1/2−(1−P)G(r).
+
+With φ=2a, the sharp fixed-angle minimum of L is
+
+  L_min(2a)=min_(0≤P≤1/2) 2∫₀^a √[1/2−(1−P)G(1−P cos² t)] dt.
+
+Indeed, G decreases, so at fixed P≤1/2 the speed is smallest near a scalar-height peak and the centered interval minimizes the integral. For P>1/2, a regular arc must lie inside one connected allowed phase interval. At angle x from its initial point the two belt boundaries give |h(x)|≤cos(min(x,2a−x))/√2. At equal r the speed increases with P, so integrating this bound gives a strictly higher length than the centered limiting P=1/2 profile. Each fixed-angle minimum occurs at an interior amplitude.
+
+The sharp constant over all strictly regular acute arcs is L≥C_arc D, where
+
+  C_arc=2∫₀^(π/4) √[1/2−(1−P_*)G(1−P_* cos² t)] dt,
+
+and P_* is the unique stationary point of the right side as a function of amplitude on [0,27/200]. Outward interval certificates give 0.0448<P_*<0.0452 and
+
+  0.32517110336445<C_arc<0.32517279557694.
+
+The reduction to the right-angle limit follows from strict decrease of the centered quotient in a for P≤27/200, a direct small-angle bound, and an interval cover excluding the remaining amplitudes. The endpoint amplitude objective is strictly convex on [0,27/200]. Acute arcs attain arbitrarily close quotients as a→π/4 from below.
+
+Native words and expected actual length
+
+Unrestricted chains have endpoint cost ratio infimum zero. Fine acute chords approximate regular constant-height latitudes whose actual length tends to zero at the belt boundary while their endpoint normal deficit stays positive. A native orbit has at most 288 states from the bilateral Hurwitz action. After deleting loops, at most 287 original gate arcs remain. Cauchy-Schwarz and the single-arc estimate give L(W)≥(C_arc/287)D(W).
+
+A three-gate counterexample gives an upper bound on the sharp native constant C_native=inf_W L(W)/D(W). Start from the unit normalization of (-641,-713,167,-229) and use addresses 3, 30030, 130 in chronological order. The consecutive unnormalized states are (-646,-708,-162,-234), (-646,-234,-708,-162), and (-641,229,-713,-167). Exact quaternion multiplication and outward interval arclength bounds certify strict regularity and acuteness, and give
+
+  C_arc/287 ≤ C_native < 0.1902270554.
+
+The sharp native transfer ratio is therefore strictly smaller than the single-arc constant. In the corrected RH trajectory model of short span H and spectral mass M, the minimum expected actual arclength at uniform signed Gram error δ is asymptotic to [H C_native/(2M)] log(1/δ). The exact determination of C_native remains open.
+
+The same three original letters starting at the unit normalization of $(-66303,-66741,24844,-23073)$ yield the stronger certified upper bound $C_{\rm native}<879/5000=0.1758$. The common endpoint deficit is greater than $3/4$. The replay `native-word-three-gate-length-upper.py` computes the consecutive rational states exactly and checks strict regularity and an outward upper integral on all three arcs. The total length divided by the endpoint deficit is certified below $0.175749$.
+
+The original letters $30030,165,462$ starting from the unit normalization of $(668379,361536,292208,580668)$ give a tighter certified bound $C_{\rm native}<0.164331$. Their signed endpoint deficit exceeds $0.68519$. The exact replay `native-word-three-gate-length-improved.py` verifies the rational quaternion states, strict regularity on every integration box and the upper length quotient.
+
+The word $462,70,30030$ from the unit normalization of $(6819543,-2639900,-3785200,5674243)$ improves the certified global upper bound to $C_{\rm native}<0.1549$. The signed endpoint deficit exceeds $0.6439$. The exact replay `native-word-three-gate-length-1549.py` gives a ratio enclosure with upper bound $0.154842$.
