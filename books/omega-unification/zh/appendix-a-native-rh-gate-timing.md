@@ -600,6 +600,8 @@ $$
 
 取 \(T=2R\)，积分把每个余弦化成非负的平方 sinc。它与 Lorentz 权重之积在 \(|\gamma-\gamma'|\le2/\log R\) 内有一致正下界。因此三角平均将带多重度的近邻有序对数控制在 \(O(R\log R)\)。在 \((R,2R]\) 的纵坐标中取极大的 \(1/\log R\) 分离集，其余纵坐标距某个中心至多 \(1/\log R\)。分到同一中心的两个零点间距至多为两倍。Cauchy–Schwarz 不等式将总多重度的平方控制在中心数与近邻对数的乘积以内。结合倍增区间的零点计数，得到 \(\Omega(R\log R)\) 个不同中心，恰好供给上文所需的分离条件。Lean 保留一致解析上界作为前提。给定外部余项下的最优值仍需单独估计。[实际纵坐标分离](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.actual_ordinate_packing_of_bounded_triangular_average)
 
+单位频带估计的一个环节可以先由单位高度窗口计数完成。取 $T>1$ 和任意实数 $y$。记 $P_{T,y}(t)=\sum_{0<\gamma_j\le T}m_j e^{iy\gamma_j}p_{\gamma_j}(t)$，其中 $p_\gamma(t)=1/(\pi(1+(t-\gamma)^2))$。在 $[0,T]$ 外，从靠近 $t$ 的端点起按单位长度分箱，再用相邻倒数的差控制各箱的 Cauchy 核。距区间 $d$ 处的范数因此至多为 $O(\log(T+3)/(1+d))$，与 $y$ 无关。平方积分后，完整 Lorentz 对和与 $2\pi\int_0^T|P_{T,y}(t)|^2\,dt$ 的差介于零与 $O(\log^2(T+3))$ 之间。若单位窗口 $(t,t+1]$ 的多重度至多为 $A\log(t+3)$，其中对每个 $t\ge0$ 同用 $A\ge1$，则该差值至多为 $4\pi(4A/\pi)^2\log^2(T+3)$。这一步保留截断的上端点和零点的解析多重度。对 zeta 零点谱，单位窗口计数提供所需的上界，冻结的临界线定理将引理 4 的复分母化为这里的实 Cauchy 分母。将区间内的有限和换成含正负纵坐标的全和，以及估计对应的素数侧均方，仍需各自的证明。 [有限截断的 Cauchy 能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 3–4](https://arxiv.org/html/2306.04799v1#Thmlem4)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
