@@ -50,13 +50,12 @@
     </section>
     <section class="panel sec">
       <h2><span class="zh">读图</span><span class="en">Reading the scene</span></h2>
-      <div class="badges"><span>LEAN ✓</span><span>NUM</span><span>MODEL</span><span>OPEN</span></div>
-      <p class="note"><span class="zh">拖动旋转三维舞台。播放、步进或滑动时间轴，查看每个核验窗口。</span><span class="en">Drag to orbit the 3D stage. Play, step or scrub to inspect each verification window.</span></p>
+      <p class="note"><span class="zh">六根线的每种取值占一位。点选晶格中的位，拖动空隙旋转。</span><span class="en">Each six-bit assignment occupies one lane. Pick a crystal site or drag a gap to orbit.</span></p>
       <div class="colors">
-        <span><i class="sw box cy"></i><span class="zh">输入 / 真值位</span><span class="en">Input / set bit</span></span>
-        <span><i class="sw box am"></i><span class="zh">求值 / 桥</span><span class="en">Evaluation / bridge</span></span>
-        <span><i class="sw box vi"></i><span class="zh">合并</span><span class="en">Merge</span></span>
-        <span><i class="sw box wn"></i><span class="zh">反例</span><span class="en">Counterexample</span></span>
+        <span><i class="sw box cy"></i><span class="zh">真值 1 / 输入</span><span class="en">Set bit / input</span></span>
+        <span><i class="sw box am"></i><span class="zh">选中位 / 当前切集</span><span class="en">Selected lane / current cut</span></span>
+        <span><i class="sw box vi"></i><span class="zh">交集 / 合并类</span><span class="en">Intersection / merged class</span></span>
+        <span><i class="sw box wn"></i><span class="zh">差异 / 拒绝</span><span class="en">Mismatch / rejection</span></span>
       </div>
     </section>
   </aside>
@@ -67,11 +66,14 @@
         <strong class="big" id="stageTitle"></strong>
         <span class="sub" id="stagePhase"></span>
         <span id="equation"></span>
+        <output id="laneValue" for="lane basis"></output>
       </div>
       <div class="hud-tr" id="stageControls">
         <div class="choices" id="basisControls" hidden>
           <label for="basis"><span class="zh">字</span><span class="en">Word</span></label>
           <select class="chip" id="basis"><option value="0">B₀</option><option value="1">B₁</option><option value="2">B₂</option><option value="3">B₃</option><option value="4">B₄</option><option value="5">B₅</option><option value="6">NAND64(B₀,B₁)</option></select>
+          <label for="lane"><span class="zh">位</span><span class="en">Bit</span></label>
+          <select class="chip" id="lane"></select>
         </div>
         <div class="choices" id="huntControls" hidden>
           <button class="chip" type="button" id="fault" aria-pressed="true"><span class="zh">XOR 故障</span><span class="en">XOR fault</span></button>
@@ -92,8 +94,8 @@
     </div>
     <div class="strip">
       <section class="panel sec">
-        <h2><span class="zh">表达式</span><span class="en">Expression</span></h2>
         <code id="expression"></code>
+        <canvas id="progressMap" aria-hidden="true"></canvas>
       </section>
     </div>
   </main>
@@ -101,7 +103,8 @@
     <button class="chip" type="button" id="infoBtn" aria-controls="drawer" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
     <section class="panel sec">
       <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="aside" id="readoutKind">NUM</span></h2>
-      <dl id="readouts"></dl>
+      <dl id="readouts" class="ro"></dl>
+      <details id="detail"><summary><span class="zh">核验明细</span><span class="en">Check details</span></summary><div id="ledger"></div></details>
     </section>
   </aside>
   <footer class="rail">

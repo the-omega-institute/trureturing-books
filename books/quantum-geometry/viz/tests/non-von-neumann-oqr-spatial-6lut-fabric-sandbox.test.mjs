@@ -17,7 +17,7 @@ const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, 
   'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
 const choose = (attribute, value) => page.locator('[data-' + attribute + '="' + value + '"]').click();
 const activePreset = () => page.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset');
-const readouts = () => page.locator('#readouts dd').allTextContents();
+const readouts = (...ids) => Promise.all(ids.map(row));
 const row = (id) => page.locator('#' + id).textContent();
 const INIT = '0x82D7D7D77D282828';
 const INIT_SUMMARY = 'INIT ' + INIT + ' · 64/64 · NUM';
@@ -91,10 +91,140 @@ async function lutPointerChecks(view, tag, inspector) {
   check(tag + ' the projected handle moves with the camera', Math.hypot(turned.x - last.x, turned.y - last.y) > 1);
 }
 
+
+async function skippedTransferCheck() {
+  const view = await T.open(BOOK,ID,'?lang=en');
+  try {
+    await settle(view);
+    const sequence = await view.evaluate(() => {
+      // A deterministic sequence of slow display frames. Drive the real clock
+      // from HALT and capture the actual geometry passed to WebGL.
+      const scene = TRV.solids[0], draw = scene.poly, raf = window.requestAnimationFrame;
+      const callbacks = [], frames = [];
+      let lit = 0;
+      try {
+        window.requestAnimationFrame = fn => callbacks.push(fn);
+        scene.poly = (key, geometry, style) => {
+          if (key === '0-white') lit = geometry.vertices.length / 8;
+          return draw(key,geometry,style);
+        };
+        document.getElementById('play').click();
+        const start = performance.now();
+        for (const dt of [0,50,100,200,300,400,500]) {
+          if (dt) for (const fn of callbacks.splice(0)) fn(start + dt);
+          lit = 0;
+          TRV.kit.flush();
+          frames.push([Number(document.getElementById('lam').value),lit]);
+        }
+      } finally {
+        scene.poly = draw;
+        window.requestAnimationFrame = raf;
+      }
+      return frames;
+    });
+    equal('Replay crosses transfer one without landing on it, holds one complement pulse and returns to the output',
+      sequence.map(([m,lit])=>[m,lit]),[[0,0],[2,64],[4,64],[9,64],[14,64],[19,0],[24,0]]);
+  } finally { await view.context().close(); }
+}
+
+async function busTrace() {
+  const actual = await page.evaluate(() => {
+    const slider = document.getElementById('lam');
+    const frames = [];
+    for (let i = 0; i <= 385; i++) {
+      slider.value = i;
+      slider.dispatchEvent(new Event('input'));
+      frames.push(['vmProgress','vmWord','chairOps'].map(key => document.getElementById(key).textContent));
+    }
+    return frames;
+  });
+  const expected = actual.map((_, n) => {
+    const k = Math.floor(n/6), phase = n%6;
+    const fetches = 4*k + [0,1,1,2,3,3][phase];
+    const changed = k + Number(phase === 5);
+    const word = 0x0123456789ABCDEFn ^ ((1n << BigInt(changed))-1n);
+    return [[n,fetches,Math.max(fetches-1,0)].join(' / '), '0x'+word.toString(16).toUpperCase().padStart(16,'0'), String(Number(n>0))];
+  });
+  equal('A bus tick carries one word, each sixth word ends a loop, and HALT is separate',
+    actual.findIndex((frame,i) => !isDeepStrictEqual(frame,expected[i])), -1);
+  await settle(page);
+}
+
+async function coneDrawing() {
+  await settle(page);
+  return page.evaluate(() => {
+    const sc = TRV.solids[0];
+    const poly = sc.poly, tube = sc.tube;
+    const edges = {}, boxes = {};
+    sc.poly = (key, shape, style) => {
+      const group = key.split('-')[0];
+      boxes[group] = (boxes[group] || 0) + shape.vertices.length / 8;
+      if (key === '0-gold') boxes.target = shape.vertices.reduce((sum,p) => p.map((v,i) => sum[i]+v/8),[0,0,0]);
+      return poly(key,shape,style);
+    };
+    sc.tube = (key, path, style) => { edges[key] = path; return tube(key,path,style); };
+    try { window.__VIZ_API__.renderNow(); }
+    finally { sc.poly = poly; sc.tube = tube; }
+    const docked = ['wire21','wire25'].every(key => edges[key]?.at(-1).every((v,i)=>Math.abs(v-boxes.target[i])<1e-8));
+    const levels = edges.klein.map(p=>p[2]);
+    return [boxes[0],boxes.cone1-6,boxes.cone2-6,docked,Math.max(...levels)-Math.min(...levels)>1e-7];
+  });
+}
+
+// Flood a set of integer lattice positions directly, without word shifts.
+async function meshTrace(schedule, alternate) {
+  const order = schedule === 'A' ? 'ABCABCABC' : 'CCAABBCBA';
+  const walls = [0x2222222222222222n,0n,alternate ? 0x00F000F000D000F0n : 0x0000000F0FD000F0n];
+  const sets = [new Set([43]),new Set(),new Set([21])];
+  const word = cells => [...cells].reduce((n,k)=>n+2n**BigInt(k),0n);
+  const hex = n => '0x'+n.toString(16).toUpperCase().padStart(16,'0');
+  let fires = 0;
+  for (const [j, name] of [...order].entries()) {
+    const id = 'ABC'.indexOf(name), cells = sets[id], before = word(cells);
+    if (id !== 1 && sets[2-id].has(0)) cells.add(0);
+    if (id === 1 ? sets[0].has(42) || sets[2].has(42) : sets[1].has(42)) cells.add(42);
+    for (const cell of cells) {
+      for (const stride of [1,4,16]) for (const step of [-1,1]) {
+        const coord = Math.floor(cell/stride)%4 + step;
+        const next = cell+step*stride;
+        if (coord>=0 && coord<4 && !(walls[id] & 2n**BigInt(next))) cells.add(next);
+      }
+    }
+    const change = word(cells)^before;
+    if (change) fires++;
+    await scrub(j+1);
+    if (!alternate) {
+      const visible = await page.evaluate(() => {
+        const scene = TRV.solids[0], draw = scene.poly, pipe = scene.tube;
+        const bright = [], lit = [];
+        scene.poly = (key, shape, style) => {
+          if (key.endsWith('-white')) bright.push(Number(key[0]));
+          return draw(key,shape,style);
+        };
+        scene.tube = (key, path, style) => {
+          if (key.startsWith('port-') && style.glow) lit.push(Number(key.at(-1)));
+          return pipe(key,path,style);
+        };
+        try { window.__VIZ_API__.renderNow(); }
+        finally { scene.poly = draw; scene.tube = pipe; }
+        return [bright,lit];
+      });
+      const ports = [[0,1,42],[1,2,42],[2,0,0]].filter(([a,b,bit]) => [a,b].includes(id) && change & (1n << BigInt(bit))).map(([a])=>a);
+      equal('Wake geometry and status sched'+schedule+' at '+(j+1),
+        [visible,await row('equation'),await row('stageResult')],
+        [[change ? [id] : [],ports], 'sched'+schedule+' · '+name+(change?' · Active · (next ^ curr) ≠ 0':' · Silent · (next ^ curr) = 0'),
+          j === 8 ? 'Confluence · 0 subsequent active' : fires+' active · '+(j+1-fires)+' silent']);
+    }
+    equal('Independent flood sched'+schedule+' wall '+Number(alternate)+' wake '+(j+1),
+      await readouts('meshCurrent','remainder'), [sets.map(s=>hex(word(s))).join('\n'),hex(word(cells)^before)]);
+  }
+}
+
 async function exactChecks() {
   await choose('preset', PRESETS[0]);
+  await busTrace();
   equal('Computed readouts use the shared NUM label', await page.locator('#readoutTier.lean.num > .ok').allTextContents(), ['NUM']);
-  equal('VonNeumannVM exact bus, fetch and transition counts', await readouts().then((rows) => rows.slice(0, 6)), [
+  equal('VonNeumannVM exact bus, fetch and transition counts', await readouts('busTransfers','instructionFetches','pcTransitions','vmMemory','vmProgress','vmPointer'), [
     '385', '257', '256', 'mem[0..4] · 5\nmem[5..68] · 64', '385 / 257 / 256', '69 / 4 / 1',
   ]);
   equal('Resident ChairTile64 and VM yield the same 64 complemented bits',
@@ -107,25 +237,31 @@ async function exactChecks() {
   equal('Rewind restores the initial word and instruction', [await row('vmProgress'), await row('vmWord'), await row('mem0')],
     ['0 / 0 / 0', '0x0123456789ABCDEF', 'instrLoadInd']);
   await page.locator('#step').click();
-  equal('First step fetches and loads without a prior fetch address', await row('vmProgress'), '2 / 1 / 0');
-  await scrub(256);
+  equal('Each bus step transfers one word and the resident complement already finished', await readouts('vmProgress','chairWord'), ['1 / 1 / 0','0xFEDCBA9876543210']);
+  await scrub(2);
+  equal('Load completes separately without an extra fetch', await row('vmProgress'), '2 / 1 / 0');
+  await scrub(384);
   equal('Terminal halt fetch adds one bus transfer and one fetch-address transition', await row('vmProgress'), '384 / 256 / 255');
   await page.locator('#kleinToggle').click();
   equal('Klein bit 3 control toggles the operator polarity', await row('kleinPolarity'), '0x0B · operator');
 
   await choose('preset', PRESETS[1]);
-  equal('OQR-0 cones use separate arrays and the exact logical INIT', await readouts(), [
+  equal('OQR-0 cones use separate arrays and the exact logical INIT', await readouts('cone1Word','cone2Word','lutInit','popcount','lutMatches','wireLayout','lutBits','lutOut','muxStages','cone2Formula'), [
     INIT, INIT, INIT, '32', '64/64',
     '0–1 constants · 2–7 inputs i₀…i₅ · NANDs from 8', '63 · 111111', '1 / 1 / 1', '6 / 63',
     'MUX(i₀, (i₁⊕i₂)⊕i₅, (i₃∧i₄)⊕i₅)',
   ]);
-  equal('OQR-0 cone output wires are 21 and 25', await page.locator('#readouts dt').allTextContents().then(labels => labels.slice(0, 2)),
+  equal('OQR-0 cone output wires are 21 and 25', await page.locator('#readouts dt').allTextContents().then(labels => labels.slice(1, 3)),
     ['cone1 · 14 NAND · wire 21', 'cone2 · 18 NAND · wire 25']);
+  equal('Both true NAND outputs reach the same 4³ cell with the operator twist', await coneDrawing(), [64,14,18,true,true]);
+  await page.locator('#kleinToggle').click();
+  equal('Bit 3 returns to a flat ring and preserves the wires', await coneDrawing(), [64,14,18,true,false]);
   await lutPointerChecks(page, 'Standalone LUT', true);
   const address = page.locator('#lutAddress');
   for (let m = 0; m < 64; m++) {
     await address.fill(String(m));
-    const expected = Number((BigInt(INIT) >> BigInt(m)) & 1n);
+    const pin = i => (m >> i) & 1;
+    const expected = (pin(0) ? pin(1) ^ pin(2) : pin(3) & pin(4)) ^ pin(5);
     equal('Address ' + m + ' selects the same bit in the INIT and both cones',
       [await row('lutBits'), await row('lutOut'), await row('addressValue')],
       [m + ' · ' + m.toString(2).padStart(6, '0'), [expected, expected, expected].join(' / '), String(m)]);
@@ -146,7 +282,11 @@ async function exactChecks() {
     ['1', 'true', 'false']);
 
   await choose('preset', PRESETS[2]);
-  equal('SpatialMesh3 has the shared fixed point and schedule counts', await readouts().then((rows) => rows.slice(0, 5)), [
+  await meshTrace('A',false);
+  await choose('schedule','B');
+  await meshTrace('B',false);
+  await choose('schedule','A');
+  equal('SpatialMesh3 has the shared fixed point and schedule counts', await readouts('meshFixed','schedA','schedB','postActive','meshCurrent'), [
     FIXED.join('\n'), '4 / 5', '3 / 6', '0 / 0', FIXED.join('\n'),
   ]);
   await scrub(1);
@@ -163,6 +303,7 @@ async function exactChecks() {
     ['A', ['0xCCCCCCCCCCCCCCCC', ...SEEDS.slice(1)]],
   ]) {
     await choose('schedule', schedule);
+    await meshTrace(schedule,true);
     await scrub(1);
     equal('Alternate wall sched' + schedule + ' follows its own first wake', (await row('meshCurrent')).split('\n'), firstWake);
     await scrub(9);
@@ -210,6 +351,17 @@ async function languageAndControls(lang, theme) {
     await choose('preset', preset);
     await settle(page);
     equal(lang + ' selects ' + preset, await activePreset(), preset);
+    check('Concise readouts with a single key result', await page.locator('#readouts dd').count() <= 6 && await page.locator('#readouts .key').count() === 1);
+    if (index >= 3) {
+      const pixels = await page.evaluate(() => {
+        const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+        const rgba = ctx.getImageData(0,0,cv.width,cv.height).data;
+        return rgba.filter((channel,i) => i % 4 === 3 && channel > 0).length / (cv.width * cv.height);
+      });
+      check(lang + ' architectural diagram has visible geometry', pixels > 0.01, String(pixels));
+      continue;
+    }
+    if (index === 2) await scrub(0);
     const pixels = await solidPixels(page);
     check(lang + ' renders a lit 3D canvas for ' + preset, pixels && pixels.share > 0.01 && pixels.spread > 0.01, JSON.stringify(pixels));
     const palette = await page.evaluate((label) => {
@@ -276,7 +428,7 @@ async function languageAndControls(lang, theme) {
   await page.keyboard.press('Escape');
   equal(lang + ' closes the evidence drawer', await drawer.isVisible(), false);
   await page.locator('#rew').click();
-  equal(lang + ' rewind resets the clock', await page.locator('#tau').textContent(), '0 / 257');
+  equal(lang + ' rewind resets the clock', await page.locator('#tau').textContent(), '0 / 385');
   check(lang + ' play advances the clock', await playsAfter(page, () => page.locator('#play').click()));
   await page.locator('#rew').click();
   return lock;
@@ -336,6 +488,12 @@ async function citedFigureChecks() {
         equal(tag + ' updates all three bits with a focused transport key and retains the INIT summary',
           [await range.inputValue(), await result.textContent(), await figure.locator('#stageResult').innerText()],
           ['62', 'm=62 · cone1=0 · cone2=0 · INIT[m]=0', INIT_SUMMARY]);
+        const ring = figure.locator('#kleinRing');
+        const before = await ring.getAttribute('aria-pressed');
+        await ring.click();
+        await settle(figure);
+        equal(tag + ' embedded Klein toggle preserves the selected address',
+          [await ring.getAttribute('aria-pressed'),await range.inputValue()], [String(before !== 'true'),'62']);
         await lutPointerChecks(figure, tag, false);
       }
     }
@@ -449,9 +607,10 @@ async function stillChecks() {
 }
 
 try {
-  await stageFirstChecks(T, BOOK, ID, { solid: true });
+  await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[2] } });
   await T.goto(BOOK, ID, '?lang=en');
   await exactChecks();
+  await skippedTransferCheck();
   await lutPlaybackChecks();
   await citedFigureChecks();
   let lock;
