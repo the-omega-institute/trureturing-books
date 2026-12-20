@@ -596,7 +596,9 @@ $$
 若预算比值在一条无界序列上有界，取 $R=Ae^{L/4}L^{1/4}$，其中 $A$ 为足够大的常数。在 $u^{-2}$ 坐标中，所选纵坐标的两两距离至少为 $R^{-3}/\log R$ 的正倍数。以该间距下界的一半以内为半径，每个站点的邻域至多容纳一个所选纵坐标。因此有固定正比例的所选纵坐标在所有邻域之外。每一点的质量至少为 $R^{-2}$ 的正倍数，相对扇区时间误差至少为 $R^{-3}/\log R$ 的正倍数。求和得 $R^{-4}$ 量级的下界，在该序列上与 $e^{-L}/L$ 同阶。对于充分性，任一全测度集合内含可测的全测度子集，应用上界即可。
 :::
 
-[扇区时间恢复](#ou-rh-actual-sector-time-recovery)中的平均间距尺度有序对估计，在纸笔推导中给出所需分离。把 $(R,2R]$ 划成宽 $1/\log(2R)$ 的格子，各格多重度之和为 $\Theta(R\log R)$，平方和为 $O(R\log R)$。Cauchy–Schwarz 不等式给出 $\Omega(R\log R)$ 个非空格。按格号模三取一个非空格最多的类，再从每格选一个高度。对 $R\ge2$，间距至少为 $2/\log(2R)\ge1/\log R$。Lean 的充要条件保留这一步分离作为前提。给定外部余项下的最优值仍需单独估计。
+上述分离条件可通过两条 Lean 定理从已发表的平均间距估计推出。先把 \(0\le\alpha\le1\) 上的一致上界按 \(2(1-\alpha)\) 加权积分。指数峰的宽度为 \(1/\log T\) 量级，抵消其对数高度，因而积分一致有界。证明沿用正纵坐标谱上已定义的归一化 Montgomery 和。冻结的 \(\texttt{riemannHypothesis}\) 将计数中的零点置于临界线上，使复零点差等于纵坐标差乘以 \(i\)。[定理 1 的一致上界](https://arxiv.org/html/2306.04799v1#Thmtheorem1) · [三角加权平均上界](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.bounded_triangular_average_of_uniform_pair_upper) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+取 \(T=2R\)，积分把每个余弦化成非负的平方 sinc。它与 Lorentz 权重之积在 \(|\gamma-\gamma'|\le2/\log R\) 内有一致正下界。因此三角平均将带多重度的近邻有序对数控制在 \(O(R\log R)\)。在 \((R,2R]\) 的纵坐标中取极大的 \(1/\log R\) 分离集，其余纵坐标距某个中心至多 \(1/\log R\)。分到同一中心的两个零点间距至多为两倍。Cauchy–Schwarz 不等式将总多重度的平方控制在中心数与近邻对数的乘积以内。结合倍增区间的零点计数，得到 \(\Omega(R\log R)\) 个不同中心，恰好供给上文所需的分离条件。Lean 保留一致解析上界作为前提。给定外部余项下的最优值仍需单独估计。[实际纵坐标分离](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.actual_ordinate_packing_of_bounded_triangular_average)
 
 ### 每次用一个时间戳估计坐标曲率
 
