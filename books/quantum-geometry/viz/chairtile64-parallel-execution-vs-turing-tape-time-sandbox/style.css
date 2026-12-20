@@ -94,7 +94,15 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
-.audit-list div:first-child dd { color: var(--cyan); font-size: 15px; }
+.audit-list .key { order: -1; }
+.audit-list .key dd { color: var(--cyan); font-size: 17px; font-weight: 600; }
+#stageTitle { letter-spacing: 0; font-size: 16px; color: var(--ink); }
+#frontier { height: 62px; flex: none; }
+#stage .solid-overlay { pointer-events: none; }
+@media (max-height: 640px) and (min-width: 1081px) {
+  #phases { display: none; }
+  #frontier { height: 40px; }
+}
 #model p { margin: 0; }
 .basis { display: grid; gap: 4px; }
 .lean { overflow-wrap: anywhere; }

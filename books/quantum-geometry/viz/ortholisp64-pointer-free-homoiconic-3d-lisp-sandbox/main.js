@@ -173,7 +173,7 @@ const tiles = new BigUint64Array([
 const presets = {
   [CONS]: {
     still: 16, speed: 2.75,
-    title: ['遍历填充链表，归约驻留字', 'Traverse padded lists and reduce a resident word'],
+    title: ['堆链表与单字树 · 256 B / 8 B', 'Heap vs. register · 256 B / 8 B'],
     note: ['填充链表在完整遍历中访问 16 个单元。驻留字先归约三个独立分支，再按位掩码合并。', 'A full traversal visits 16 cells in the padded lists. The resident word reduces three independent branches before the mask blend.']
   },
   [META]: {
@@ -183,8 +183,8 @@ const presets = {
   },
   [CROSS]: {
     still: 2, speed: 1.1,
-    title: ['括号改变 𝔽₂³ 布尔叉积', 'Parentheses change the Boolean cross product in 𝔽₂³'],
-    note: ['左树先将同一向量叉乘，结果为零。右树先叉乘两条基向量，相同则为零，不同则得到第三条轴。', 'The left tree first crosses a vector with itself and gets zero. The right tree gets zero for equal basis vectors or the third axis for distinct ones.']
+    title: ['𝔽₂³ 叉积 · 改变括号', '𝔽₂³ cross product · Regrouping'],
+    note: ['左树为零。右树同轴得零，异轴先得第三轴，再得末轴。', 'Left gives 0. Right gives 0 for equal axes, else third axis → last axis.']
   },
   [LET]: {
     still: 3, speed: 1.05,
@@ -208,25 +208,24 @@ const phaseNames = {
   [WAVE]: [['查看根片段', 'Inspect root fragment'], ['查看 X 子片段', 'Inspect child fragment X'], ['查看 Y 子片段', 'Inspect child fragment Y'], ['查看 Z 子片段', 'Inspect child fragment Z']]
 };
 
-const C = {
-  cyan: '#38bdf8', gold: '#f59e0b', green: '#34d399', violet: '#a78bfa',
-  red: '#f43f5e', metal: '#29415d', deep: '#182a43', heap: '#3a263f',
-  bus: '#ffc768', white: '#e5edf8', dark: '#203443', bit: '#3a536c'
-};
-const branchColors = [C.cyan, C.green, C.violet];
+const basisNames = ['eₓ', 'eᵧ', 'e𝓏'];
+const axisName = value => value === 0n ? '0' : basisNames[Math.log2(Number(value))];
 const cubeFaces = [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [3, 0, 4, 7]];
 const cubeCorners = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
 
 function mount() {
   const { TRV } = window;
-  const { kit, L } = TRV;
+  const { kit, L, palette: P } = TRV;
+  const C = { cyan: P.cyan, gold: P.amber, violet: P.violet, red: P.warn,
+    metal: P.faint, deep: P['panel-edge'], white: P.ink, dark: P.void, bit: P['line-hot'] };
+  const branchColors = [P.cyan, P.magenta, P.violet];
   const $ = (id) => document.getElementById(id);
   const stage = $('stage');
   const handle = $('stageHandle');
   const title = $('stageTitle');
   const equation = $('equation');
   const controls = $('stageControls');
-  const defaultCamera = { yaw: 0.33, pitch: 0.29, zoom: 1 };
+  const defaultCamera = { yaw: 0.22, pitch: 0.36, zoom: 1 };
   const scene = kit.solid(stage, { canvas: $('cv'), ...defaultCamera, wheel: false, onChange: () => paint() });
   let preset = CONS;
   let choice = 'cross';
@@ -237,6 +236,7 @@ function mount() {
   let equationId;
   let equationSlots = [];
   let batch;
+  let selectedField = -1;
   if (new URLSearchParams(location.search).get('tour') === '1') document.documentElement.dataset.tour = '1';
 
   function box(place, point, size, color) {
@@ -255,33 +255,35 @@ function mount() {
     scene.tag(id, place.point(point), TRV.esc(text), kind);
   }
   function label(place, id, text, kind = '') {
-    tag(place, id, [0, -0.92, -2.25], text, 'caption ' + kind);
+    scene.tag(id, place.caption, TRV.esc(text), 'caption ' + kind, { screen: true });
   }
 
   // Set the lane centers in the camera plane, then keep each model's geometry in world space.
   function slots(pair) {
     const { W, H, cam, unit, cx, cy } = scene;
-    const top = Math.max(77, title.parentElement.offsetTop + title.parentElement.offsetHeight + 12,
-      controls.offsetTop + controls.offsetHeight + 10);
-    const bottom = 22;
-    const stacked = pair && W < 520;
+    const top = TRV.thumbMode ? 0 : Math.max(title.parentElement.offsetTop + title.parentElement.offsetHeight,
+      controls.offsetTop + controls.offsetHeight) + 6;
+    const bottom = TRV.still ? 0 : (W < 430 ? 40 : 8);
+    const stacked = pair && W < H - top;
     const columns = pair && !stacked ? 2 : 1;
     const rows = stacked ? 2 : 1;
     const slotW = W / columns;
-    const slotH = Math.max(95, (H - top - bottom) / rows);
-    const wide = (preset === LET || preset === META) && W >= 580;
-    const spanX = wide ? 8.55 : 5.95;
-    const spanY = wide ? (preset === LET ? 4.1 : 4.55) : 5.0;
-    const scale = Math.min((slotW - 8) / spanX, (slotH - 4) / spanY) / unit;
+    const rowH = (H - top - bottom) / rows;
+    const slotH = rowH - (TRV.thumbMode ? 0 : 30);
+    const spanX = pair ? 5.86 : preset === LET && W < 580 ? 6.2 : 8.6;
+    const spanY = preset === META ? 4.45 : 4.7;
+    const scale = Math.min((slotW - 8) / spanX, slotH / spanY) / unit;
     const sy = Math.sin(cam.yaw), cyaw = Math.cos(cam.yaw);
     const sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
     const right = [cyaw, -sy, 0];
     const up = [sy * sp, cyaw * sp, cp];
     return Array.from({ length: pair ? 2 : 1 }, (_, i) => {
       const sx = (columns === 1 ? slotW / 2 : (i + 0.5) * slotW) - cx;
-      const sz = cy - (top + (rows === 1 ? 0.5 : i + 0.5) * slotH);
+      const sz = cy - (top + (stacked ? i : 0) * rowH + slotH / 2);
       const origin = right.map((value, j) => (value * sx + up[j] * sz) / unit);
-      return { scale, point: (p) => p.map((value, j) => origin[j] + value * scale) };
+      const captionHeight = Math.min(slotH / 2, scale * unit * spanY / 2);
+      return { scale, px: scale * unit, width: slotW, caption: [sx + cx, cy - sz + captionHeight + 12],
+        point: (p) => p.map((value, j) => origin[j] + value * scale) };
     });
   }
 
@@ -293,151 +295,199 @@ function mount() {
     }
   }
 
-  function drawHeap(place, data, trace, chased) {
-    const addresses = [...data.cells.keys()].sort((a, b) => Number(a - b));
-    const positions = new Map();
-    const columns = 4;
-    const rows = Math.ceil(addresses.length / columns);
-    plate(place, 5.7, 4.05, C.heap);
-    addresses.forEach((addr, i) => {
-      const x = (i % columns + 0.5 - columns / 2) * (5.08 / columns);
-      const z = (rows / 2 - 0.5 - Math.floor(i / columns)) * (3.6 / rows);
-      positions.set(addr, [x + 0.15 * Math.sin(i * 3), 0.04 + 0.26 * Math.cos(i * 2.1), z + 0.15 * Math.cos(i * 1.8)]);
-    });
-    const cursor = trace[Math.max(0, chased - 1)];
-    const visited = new Set(trace.slice(0, chased));
-    const width = 1.04;
-    for (const [addr, [car, cdr]] of data.cells) {
+  // Jittered locations encode the scattered addresses, independent of traversal order.
+  const scattered = [
+    [-2.07, .14, 1.82], [-.71, -.23, 1.5], [.69, .4, 1.87], [2.19, -.19, 1.23],
+    [-1.76, -.55, .65], [-.19, .03, .53], [1.22, -.32, .68], [2.05, .36, -.05],
+    [-2.21, .26, -.45], [-.78, -.38, -.37], [.52, -.4, -.67], [2.18, -.51, -.83],
+    [-1.83, -.02, -1.36], [-.43, -.37, -1.79], [.82, .2, -1.7], [2.12, .09, -1.89]
+  ];
+  const positions = new Map([...sampleHeap.cells.keys()].sort((a, b) => Number(a - b))
+    .map((addr, index) => [addr, scattered[index]]));
+
+  function drawHeap(place) {
+    const { trace } = heapRun;
+    const cursor = trace[tick - 1];
+    const next = trace[tick];
+    const visited = new Set(trace.slice(0, tick));
+    for (const [addr, pair] of sampleHeap.cells) {
       const at = positions.get(addr);
       const [x, y, z] = at;
-      [car, cdr].forEach((pointer, port) => {
+      const active = cursor === addr;
+      box(place, at, [1.02, .48, .61], active ? C.gold : visited.has(addr) ? P.dim : C.metal);
+      pair.forEach((pointer, port) => {
+        const hue = port ? P.violet : P.cyan;
+        const slot = [x + (port ? .24 : -.24), y - .26, z];
+        box(place, slot, [.39, .1, .42], isPointer(pointer) ? hue : C.deep);
         if (!isPointer(pointer)) return;
-        const target = positions.get(pointer);
-        const start = [x + (port ? 0.23 : -0.23), y - 0.22, z];
-        const end = [target[0], target[1] - 0.23, target[2]];
-        const bend = [start[0] * 0.55 + end[0] * 0.45, -0.78 - port * 0.13, (start[2] + end[2]) / 2 + (port ? -0.27 : 0.23)];
-        const curve = Array.from({ length: 9 }, (_, i) => {
-          const t = i / 8;
-          return start.map((value, k) => (1 - t) ** 2 * value + 2 * t * (1 - t) * bend[k] + t ** 2 * end[k]);
-        });
-        const color = port ? C.violet : C.cyan;
-        path(place, 'ptr-' + addr + '-' + port, curve, color, 0.026);
-        scene.arrow(place.point(curve[7]), place.point(end), { color, headSize: 6 });
+        const [tx, ty, tz] = positions.get(pointer);
+        const end = [tx, ty - .26, tz + .23];
+        const bend = [(tx + x) / 2 + (port ? -.36 : .36), -1.3, (tz + z) / 2 + (port ? .58 : -.48)];
+        const curve = t => slot.map((v, i) => (1 - t) ** 2 * v + 2 * t * (1 - t) * bend[i] + t ** 2 * end[i]);
+        const chasing = next === pointer;
+        const color = chasing ? C.gold : hue;
+        path(place, 'ptr-' + addr + '-' + port, Array.from({ length: 15 }, (_, j) => curve(j / 14)),
+          color, chasing ? .054 : .022);
+        scene.arrow(place.point(curve(.83)), place.point(end), { color, headSize: chasing ? 10 : 6 });
+        if (chasing) scene.bead(place.point(curve(clock.t - tick)), { key: 'chase', color, r: place.px * .1 });
       });
-      box(place, at, [width, 0.43, 0.52], visited.has(addr) ? C.bit : C.metal);
-      const edge = width / 4;
-      box(place, [x - edge, y - 0.24, z], [width / 2 - 0.07, 0.08, 0.32], C.cyan);
-      box(place, [x + edge, y - 0.24, z], [width / 2 - 0.07, 0.08, 0.32], C.violet);
-      tag(place, 'address-' + addr, [x, y - 0.33, z + 0.2], hex(addr));
-    }
-    if (chased > 0) {
-      const at = positions.get(cursor);
-      scene.bead(place.point([at[0], at[1] - 0.55, at[2] + 0.23]), { r: place.scale * 0.22, color: C.bus });
-      if (chased > 1) {
-        const from = positions.get(trace[chased - 2]);
-        path(place, 'bus', [[from[0], from[1] - 0.49, from[2]], [at[0], at[1] - 0.55, at[2] + 0.23]], C.bus, 0.052);
+      if (active || place.px >= 44) {
+        tag(place, 'addr-' + addr, [x, y - .36, z + .12], hex(addr), active ? 'address active' : 'address');
       }
     }
-    label(place, 'heap-label', 'ConsCell · 256 B', 'gold-label');
+    const bytes = sampleHeap.cells.size * 2 * BigUint64Array.BYTES_PER_ELEMENT;
+    label(place, 'heap-label', sampleHeap.cells.size + ' ConsCell · ' + bytes + ' B' +
+      (tick === trace.length ? ' → ' + heapRun.result : ''));
   }
 
-  function drawTree(place, id, run, reduced, merged, opts = {}) {
-    const { offset = [0, 0, 0], scale = 1, sparse = false, rejected = false, partial = false } = opts;
-    const point = (v) => v.map((value, i) => value * scale + offset[i]);
-    const root = [0, -0.33, 1.12];
-    const centers = [[-1.61, 0.10, -0.18], [0, -0.48, -0.45], [1.61, 0.10, -0.18]];
-    const leaves = [[-0.49, 0.08, -0.95], [0, -0.40, -1.16], [0.49, 0.08, -0.95]];
-    const boxAt = (pos, size, color) => box(place, point(pos), size.map((value) => value * scale), color);
-    const labelAt = (key, pos, text, kind) => tag(place, id + key, point([pos[0], pos[1] - 0.38, pos[2]]), text, kind);
-    boxAt(root, [1.17, 0.80, 0.62], rejected ? C.red : merged ? C.gold : C.violet);
-    labelAt('root', root, rejected ? L('拒绝', 'Rejected') : merged ? run.result : opName(run.root), 'node-label highlight');
-    run.lanes.forEach((code, i) => {
-      const head = nibble(code, 0n);
-      if (sparse && i === 1) return;
-      if (rejected && i !== 1) return;
+  function drawComparison(places) {
+    drawHeap(places[0]);
+    const place = places[1];
+    const root = [0, 0, 1.78];
+    const centers = [[-1.71, .65, .55], [0, -.63, .55], [1.71, .65, .55]];
+    function node(index, pos, radius, value, hue, kind) {
+      const active = selectedField === index;
+      const color = active ? C.gold : hue;
+      scene.bead(place.point(pos), { key: 'ast-' + index, color, glow: .45,
+        r: place.px * radius * (active ? 1.22 : 1) / scene.lw });
+      const front = kit.v3.add(pos, kit.v3.scale(scene.facing(), radius * 1.32));
+      tag(place, 'ast-label-' + index, front, value, 'node-label ' + kind);
+    }
+    const { lanes, values, result } = sampleRun;
+    const compact = place.px < 48;
+    node(0, root, .45, tick > 1 ? (compact ? result : 'COND→' + result) : compact ? hex(sampleRun.root) : 'COND', P.sigma, 'root');
+    lanes.forEach((code, i) => {
+      const color = branchColors[i];
       const center = centers[i];
-      const hue = branchColors[i];
-      const showValue = reduced || (partial && i === 1);
-      path(place, id + '-branch-' + i, [point(root), point(center)], showValue ? hue : C.bit, 0.055 * scale);
-      boxAt(center, [1.05, 0.7, 0.55], hue);
-      const branchName = head === LET_OP ? 'ENV_X' : head >= REF ? opName(head) : hex(head);
-      labelAt('branch-' + i, center, showValue ? run.values[i] : branchName, 'node-label');
-      if (sparse && head < REF) return;
-      leaves.forEach((delta, j) => {
-        const node = center.map((value, k) => value + delta[k]);
-        const value = nibble(code, BigInt(4 * (j + 1)));
-        path(place, id + '-leaf-' + i + '-' + j, [point(center), point(node)], hue, 0.025 * scale);
-        boxAt(node, [0.36, 0.42, 0.4], hue);
-        labelAt('leaf-' + i + '-' + j, node, hex(value));
-      });
+      const base = 1 + 4 * i;
+      const op = opName(nibble(code, 0n));
+      path(place, 'branch-' + i, [root, center], color, .063);
+      node(base, center, .36, tick > 0 ? values[i] : compact ? nibble(code, 0n).toString(16).toUpperCase() : op, color, 'branch');
+      for (let j = 0; j < 3; j++) {
+        const leaf = [center[0] + (j - 1) * .57, center[1] + (j === 1 ? -.53 : .25), -.7];
+        path(place, 'leaf-' + i + '-' + j, [center, leaf], color, .035);
+        node(base + j + 1, leaf, .216, nibble(code, BigInt(4 * (j + 1))), color, 'leaf');
+      }
+      const x = center[0];
+      const pillarColor = selectedField === 13 + i ? C.gold : color;
+      const pos = [x, 0, -1.72];
+      box(place, pos, [.72, .72, .94], C.metal);
+      for (let bit = 0; bit < 4; bit++) {
+        box(place, [x, -.39, -2.05 + .22 * bit], [.63, .08, .143], pillarColor);
+      }
+      tag(place, 'posit-' + i, [x, -.48, -1.60], compact ? AXES[i] : 'Posit[' + AXES[i] + ']', 'node-label pillar');
     });
-  }
-
-  function drawComparison(place) {
-    const chased = Math.min(tick, heapRun.trace.length);
-    drawHeap(place[0], sampleHeap, heapRun.trace, chased);
-    const right = place[1];
-    plate(right, 5.7, 4.05, C.deep);
-    drawTree(right, 'u64', sampleRun, tick >= 1, tick >= 2);
-    AXES.forEach((axis, i) => {
-      const x = (i - 1) * 1.05;
-      box(right, [x, -0.17, 1.83], [0.98, 0.62, 0.30], C.metal);
-      tag(right, 'posit-' + axis, [x, -0.55, 1.85], axis + '0');
-    });
-    label(right, 'word-label', 'u64 · 8 B · ' + wordHex(SAMPLE_WORD), 'cyan-label');
+    label(place, 'word-label', 'u64 · 8 B' + (tick > 1 ? ' → ' + result : '') +
+      (place.width >= 380 ? ' · ' + wordHex(SAMPLE_WORD) : ''), 'cyan-label');
   }
 
   function drawMeta(place) {
-    const wide = scene.W >= 580;
-    const center = wide ? [-2.16, -0.17, 0.24] : [0, -0.17, 0.72];
-    const ast = wide ? [2.01, -0.02, 0.1] : [0, -0.04, -1.22];
-    const run = current.run;
-    const rejected = run.wake === undefined;
-    const stopped = rejected && tick > 0;
-    const data = run.values[1];
-    plate(place, wide ? 8.12 : 5.65, 4.12, C.deep);
-    const r = wide ? 1.44 : 1.10;
-    const ring = (angle) => [center[0] + r * Math.cos(angle), center[1], center[2] + r * Math.sin(angle)];
-    for (let i = 0; i < 16; i++) {
-      const start = (i + 0.5) * Math.PI / 8;
-      const pts = Array.from({ length: 7 }, (_, j) => ring(start + (j / 6 - 0.5) * Math.PI / 8));
-      path(place, 'klein-' + i, pts, i < 8 ? C.cyan : C.gold, 0.16);
-      const p = ring(start);
-      const active = (!rejected || stopped)
-        && BigInt(i) === (!rejected && (quoting || tick >= 2) ? run.wake : data);
-      box(place, p, [0.34, 0.51, 0.32], active ? (stopped ? C.red : C.white) : i < 8 ? C.cyan : C.gold);
-      tag(place, 'klein-tag-' + i, [p[0], p[1] - 0.33, p[2]], i.toString(16).toUpperCase(), active ? 'node-label highlight' : 'node-label');
-    }
-    if (!rejected) {
-      const start = ring((Number(data) + 0.5) * Math.PI / 8);
-      const end = ring((Number(run.wake) + 0.5) * Math.PI / 8);
-      const flux = [start, [center[0], -0.77, center[2] + 0.21], end];
-      path(place, 'flip', quoting ? flux.slice().reverse() : flux, tick >= 2 || quoting ? C.white : C.bit, 0.045);
-    }
-    tag(place, 'flip-label', [center[0], -0.92, center[2]], 'bit 3 · 0x8', 'register-label');
-    drawTree(place, 'meta', run, tick === 3, tick === 3, {
-      offset: ast, scale: wide ? 0.85 : 0.53, rejected: stopped, partial: tick > 0
+    const { wake, values, result } = current.run;
+    const raw = values[1];
+    const rejected = wake === undefined;
+    const t = kit.clamp(clock.t - 1, 0, 1);
+    const phase = quoting ? 1 - t : t;
+    // Follow one rim for 2π. The transverse section reverses, carrying the
+    // same three low bits from one side of the cut to the other.
+    const band = (u, v) => {
+      const offset = .65 * v;
+      const turn = u / 2 - 1.15;
+      const radial = offset * Math.cos(turn);
+      return [(3.05 + radial) * Math.cos(u), 1.46 * offset * Math.sin(turn), (1.53 + radial) * Math.sin(u)];
+    };
+    const cut = Math.PI / 2;
+    scene.surface('klein', (u, v) => place.point(band(u, v)), {
+      u: [cut, cut + kit.TAU], v: [-1, 1], nu: 108, nv: 10,
+      color: P.blue, grid: { every: [9, 5], alpha: .22 }
     });
-    if (wide) path(place, 'dock', [[center[0] + r, -0.12, center[2]], [ast[0] - 0.65, -0.04, ast[2] + 0.9]], C.violet);
-    else path(place, 'dock', [[0, -0.12, center[2] - r], [0, -0.04, ast[2] + 0.6]], C.violet);
-    label(place, 'meta-label', rejected ? 'META_EVAL · 0xF' : 'Brick1 360° ↔ 720° ' + opName(run.wake), 'gold-label');
+    for (const side of [-1, 1]) {
+      path(place, 'rim-' + side, Array.from({ length: 97 }, (_, i) => band(cut + kit.TAU * i / 96, side)), P.cyan, .024);
+    }
+    const data = [-2.84, -.82, .1];
+    const gate = [2.84, -.82, .1];
+    const crystal = [[-.74, 0, 0], [0, -.63, 0], [.74, 0, 0], [0, .63, 0], [0, 0, .9], [0, 0, -.9]];
+    scene.poly('crystal', {
+      vertices: crystal.map(p => place.point(kit.v3.add(p, data))),
+      faces: [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4], [0, 3, 5], [3, 2, 5], [2, 1, 5], [1, 0, 5]]
+    }, { color: rejected ? P.warn : P.cyan, edges: true });
+    const gateColor = rejected ? C.metal : phase === 1 ? P.amber : P.violet;
+    for (const side of [-1, 1]) {
+      const x = gate[0] + side * (.57 + .19 * phase);
+      box(place, [x, gate[1], gate[2]], [.28, .72, 1.43], gateColor);
+      box(place, [x - side * .17, gate[1], .73], [.39, .72, .22], gateColor);
+      box(place, [x - side * .17, gate[1], -.53], [.39, .72, .22], gateColor);
+    }
+    const p = [data[0] + phase * (gate[0] - data[0]), -1.53, .14];
+    const front = [p[0], p[1] - .35, p[2]];
+    const nib = rejected ? raw : phase >= .5 ? wake : raw;
+    if (!rejected) {
+      const now = band(cut + phase * kit.TAU, 1);
+      scene.bead(place.point(now), { key: 'klein-bit', color: P.amber, r: .13 * place.px });
+      const input = [-1.93, -.8, 0], output = [1.93, -.8, 0];
+      scene.arrow(place.point(quoting ? output : input), place.point(quoting ? input : output),
+        { color: P.sigma, width: 2, headSize: 12 });
+      for (let bit = 0; bit < 4; bit++) {
+        const on = (nib & (1n << BigInt(bit))) !== 0n;
+        box(place, [p[0] + (.5 - bit / 3) * .93, p[1], p[2]], [.26, .23, .48],
+          bit === 3 ? (on ? P.amber : P.faint) : on ? P.cyan : C.deep);
+      }
+      tag(place, 'bit-code', [front[0], front[1], front[2] - .60], nib.toString(2).padStart(4, '0'), 'register-label');
+    }
+    tag(place, 'passive', [-3.08, -.94, 1.44], L('数据 ', 'Data ') + hex(raw), 'register-label');
+    tag(place, 'active', [3.08, -.94, 1.44], rejected ? L('关闭', 'Closed') : opName(wake) + ' ' + hex(wake), 'register-label');
+    const text = rejected ? L('拒绝', 'Rejected') : (quoting ? 'quote' : 'unquote') + ' · bit 3';
+    tag(place, 'direction', [0, -.58, .56], text, 'register-label');
+    const caption = rejected ? 'META_EVAL · ' + L('在 Y 停止', 'Stop at Y')
+      : quoting ? hex(wake) + ' → ' + hex(raw) + ' · ' + L('数据', 'Data')
+      : metaExpr[choice] + ' → ' + hex(raw) + ' → ' + opName(wake) + '(1, 2) = ' + result;
+    label(place, 'meta-label', caption, 'cyan-label');
   }
 
   function drawChirality(places) {
+    const [a, b] = basis;
     places.forEach((place, i) => {
       const run = current.runs[i];
-      plate(place, 5.7, 4.05, i === 0 ? C.heap : C.deep);
-      const crossAxis = Number(i ? run.values[2] : run.values[0]);
-      const axisOrigin = [0, 0.18, -0.05];
-      const endpoints = [[1.45, 0.18, -0.05], [0, -1.02, -0.05], [0, 0.18, 1.72]];
-      endpoints.forEach((p, a) => {
-        const color = crossAxis === 2 ** a && tick >= 1 ? C.gold : branchColors[a];
-        scene.arrow(place.point(axisOrigin), place.point(p), { color, headSize: 10 });
-        tag(place, 'axis-' + i + '-' + a, p, 'e' + AXES[a].toLowerCase());
+      const inner = run.values[i ? 2 : 0];
+      const origin = [-1.33, 0, -.31];
+      const result = tick < 2 ? inner : run.result;
+      const vanishes = tick > 0 && result === 0n;
+      const radius = 1.4;
+      const axis = (k, d) => origin.map((v, j) => v + (k === j ? d : 0));
+      // A cyclic view of the three orthogonal unit vectors, separate from the AST.
+      const angle = .55;
+      const rotate = ([x, y, z]) => [
+        origin[0] + (x - origin[0]) * Math.cos(angle) - y * Math.sin(angle),
+        (x - origin[0]) * Math.sin(angle) + y * Math.cos(angle), z
+      ];
+      const point = (k, d) => rotate(axis(k, d));
+      for (let j = 0; j < 3; j++) {
+        const value = 1n << BigInt(j);
+        const active = tick > 0 && result === value;
+        const color = active ? C.gold : branchColors[j];
+        const endpoint = point(j, radius);
+        scene.arrow(place.point(origin), place.point(endpoint), {
+          color, width: active ? 5 : 3, headSize: Math.min(16, .34 * place.px), alpha: vanishes ? .39 : 1
+        });
+        tag(place, 'axis-' + i + '-' + j, point(j, radius + .33), axisName(value), 'axis');
+      }
+      if (vanishes) scene.ring(place.point(origin), { key: 'zero-' + i, r: .22 * place.px, color: P.warn });
+      const root = [1.33, 0, 1.7];
+      const branch = [i ? 1.82 : .76, 0, .09];
+      const nodes = [root, branch, [i ? .68 : 2.0, 0, .09],
+        [branch[0] - .58, .09, -1.42], [branch[0] + .58, -.09, -1.42]];
+      const values = [tick === 2 ? run.result : null, tick ? inner : null, i ? a : b, a, i ? b : a];
+      nodes.forEach((pos, index) => {
+        const value = values[index];
+        const color = value === null ? P.sigma : value === 0n ? P.warn : branchColors[Math.log2(Number(value))];
+        if (index) path(place, 'edge-' + i + '-' + index, [index <= 2 ? root : branch, pos], color, .046);
+        const r = index < 2 ? .38 : .32;
+        scene.bead(place.point(pos), { key: 'cross-' + i + '-' + index, r: place.px * r, color });
+        tag(place, 'term-' + i + '-' + index, kit.v3.add(pos, kit.v3.scale(scene.facing(), r * 1.2)),
+          value === null ? '×' : place.px < 34 ? value : axisName(value), 'node-label term');
       });
-      drawTree(place, 'chirality-' + i, run, tick >= 1, tick >= 2, { sparse: true, scale: 0.97 });
-      const side = i ? L('右括号', 'Right') : L('左括号', 'Left');
-      label(place, 'chirality-label-' + i, side + ' · ' + run.result, i ? 'cyan-label' : 'gold-label');
+      const innerText = axisName(a) + ' × ' + axisName(i ? b : a) + ' = ' + axisName(inner);
+      const outerText = axisName(run.values[0]) + ' × ' + axisName(run.values[2]) + ' = ' + axisName(run.result);
+      label(place, 'cross-label-' + i, tick === 2 && i ? outerText : innerText, i ? 'cyan-label' : '');
     });
   }
 
@@ -476,7 +526,7 @@ function mount() {
     });
     tag(place, 'frame-caption', compact ? [-1.26, -0.62, 0.46] : [2.96, -0.42, 1.24], 'bits 52–63', 'register-label');
     const read = tick === 3 ? '0x000 · ' + L('作用域结束', 'scope exit') : hex(word >> 52n, 3);
-    tag(place, 'frame-word', [0, -0.69, compact ? -2.01 : -1.59], wordHex(word) + '  ·  ' + read, 'caption cyan-label');
+    label(place, 'frame-word', wordHex(word) + '  ·  ' + read, 'cyan-label');
   }
 
   function drawWave(places) {
@@ -506,9 +556,9 @@ function mount() {
       const color = i === tick ? C.gold : i ? branchColors[i - 1] : C.violet;
       const x = (i - 1.5) * 1.24;
       box(array, [x, -0.02, 0], [1.18, 0.58, 1.34], color);
-      tag(array, 'offset-' + i, [x, -0.45, 0], '+' + (i * tiles.BYTES_PER_ELEMENT) + ' B', 'register-label');
+      tag(array, 'offset-' + i, [x, -0.45, 0], '+' + (i * tiles.BYTES_PER_ELEMENT) + (array.px < 40 ? '' : ' B'), 'register-label');
     }
-    label(array, 'array-label', L('连续 u64 数组', 'Contiguous u64 array') + ' · ' + tiles.byteLength + ' B', 'cyan-label');
+    label(array, 'array-label', (array.width < 255 ? 'u64' : L('连续 u64 数组', 'Contiguous u64 array')) + ' · ' + tiles.byteLength + ' B', 'cyan-label');
   }
 
   const paint = kit.painter(() => {
@@ -544,7 +594,7 @@ function mount() {
             + '\n' + wordBytes + L(' 字节 · 0 次指针解引用', ' Bytes · 0 pointer dereferences')],
           [L('表示存储比', 'Representation storage ratio'), bytes / wordBytes + ' : 1'],
           [L('单字求值的堆回收', 'Heap reclamation in one-word evaluation'), L('求值分配 0 个堆对象，因此无需堆回收。', 'Evaluation allocates 0 heap objects, so it needs no heap reclamation.')],
-          [L('历史背景', 'Language history'), L('早期 LISP（McCarthy 1960）使用 S 表达式，CAR/CDR 得名于 IBM 704 的位字段。\n后来的 Scheme（Steele 与 Sussman 1975/1976）使用词法作用域，let* 按顺序绑定。', 'Early LISP (McCarthy 1960) uses S-expressions. CAR and CDR take their names from IBM 704 bitfields.\nLater Scheme (Steele & Sussman 1975/1976) uses lexical scope. The let* form binds sequentially.')],
+          [L('地址读取', 'Heap read'), tick ? hex(heapRun.trace[tick - 1]) : L('等待读取', 'Ready')],
           [L('COND 三位掩码混合', 'COND 3-bit mask blend'), `((${mask} & ${y}) | ((${mask} ^ 7) & ${z})) & 7 = ${sampleRun.result}`]
         ]
       };
@@ -599,8 +649,7 @@ function mount() {
           ['rootOp', hex(letRun.root) + ' · LET_POSIT'],
           [L('当前字', 'Current word'), wordHex(letRun.words[tick])],
           ['Posit[X, Y, Z] · bits 52–63', frame.join(' | ')],
-          ['envX · bits 52–55', '0x8 → ' + x],
-          ['envY · bits 56–59', '0x9 → ' + y],
+          [L('顺序绑定', 'Sequential bindings'), 'X (0x8) → ' + x + ' · Y (0x9) → ' + y],
           [L('退出作用域', 'Scope exit'), L('返回时丢弃帧，无需堆回收。', 'Return discards the frame without heap reclamation.')]
         ]
       };
@@ -639,15 +688,63 @@ function mount() {
     };
   }
 
+  // Keep the same pointer and keyboard targets while the clock is running.
+  const ribbonFields = Array.from({ length: 16 }, (_, index) => {
+    const shift = 4 * index;
+    const frame = index >= 13;
+    const lane = frame ? index - 13 : Math.floor((index - 1) / 4);
+    const name = frame ? 'Posit[' + AXES[lane] + ']' : !index ? 'root' : 'sub' + AXES[lane] + '.' + ((index - 1) % 4);
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = frame ? 'field posit' : 'field';
+    el.style.setProperty('--hue', branchColors[lane] || P.sigma);
+    el.addEventListener('click', () => {
+      selectedField = selectedField === index ? -1 : index;
+      renderRibbon();
+      scene.refresh();
+    });
+    const bits = Array.from({ length: 4 }, (_, j) => {
+      const bit = document.createElement('i');
+      bit.dataset.bit = shift + j;
+      return bit;
+    });
+    const digit = document.createElement('b');
+    el.append(...bits, digit);
+    $('ribbon').append(el);
+    return { el, bits, digit, shift, name };
+  });
+
+  function renderRibbon() {
+    const word = preset === CONS ? SAMPLE_WORD : preset === LET ? letRun.words[tick] :
+      preset === CROSS ? chiralityWords(...basis)[1] : preset === META ? metaWord(choice) : tiles[tick];
+    ribbonFields.forEach(({ el, bits, digit, shift, name }, i) => {
+      const value = nibble(word, BigInt(shift));
+      el.disabled = preset !== CONS;
+      if (el.disabled) el.removeAttribute('aria-pressed');
+      else el.setAttribute('aria-pressed', String(selectedField === i));
+      el.classList.toggle('write', preset === LET && i >= 13 && (tick === 3 || tick === i - 12));
+      el.title = name + ' · bits ' + shift + '–' + (shift + 3) + ' · ' + hex(value);
+      el.setAttribute('aria-label', el.title);
+      bits.forEach((bit, j) => { bit.dataset.value = String((value >> BigInt(j)) & 1n); });
+      digit.textContent = value.toString(16).toUpperCase();
+    });
+    $('wordName').textContent = preset === CROSS ? L('右括号', 'Right') : 'u64';
+  }
+
   function renderContent() {
     current = makeReadout();
+    $('infoBtn').title = L('依据', 'Evidence');
     title.textContent = L(...presets[preset].title);
     $('metaControls').hidden = preset !== META;
     $('basisControls').hidden = preset !== CROSS;
     $('expression').textContent = current.expression;
+    renderRibbon();
+    $('quoteToggle').textContent = quoting ? 'unquote' : 'quote';
     if (preset === CONS) {
       $('stagePhase').textContent = L('单元访问 ', 'Cell visits ') + tick + ' / ' + heapRun.trace.length
         + L(' · 逻辑阶段 ', ' · Logical stage ') + Math.min(tick, 2);
+    } else if (preset === META && quoting) {
+      $('stagePhase').textContent = L('清除位 3，算符变为数据', 'Clear bit 3 to store the operator as data');
     } else if (preset === META && current.run.wake === undefined && tick > 0) {
       $('stagePhase').textContent = L('读取 Y 后立即拒绝', 'Reject immediately after reading Y');
     } else {
@@ -660,8 +757,9 @@ function mount() {
       equationSlots = [...equation.querySelectorAll('[data-value]')];
     }
     equationSlots.forEach((node) => { node.textContent = String(values[Number(node.dataset.value)]); });
-    $('readouts').replaceChildren(...current.rows.map(([name, value]) => {
+    $('readouts').replaceChildren(...current.rows.map(([name, value], i) => {
       const row = document.createElement('div');
+      if (i === 0) row.className = 'key';
       const label = document.createElement('dt');
       const content = document.createElement('dd');
       label.textContent = name;
@@ -678,24 +776,37 @@ function mount() {
     format: (t, max) => Math.floor(t) + ' / ' + max,
     onChange(t) {
       const next = Math.floor(t);
-      if (next === tick) return;
+      if (next === tick) {
+        if (preset === CONS || preset === META) scene.refresh();
+        return;
+      }
       tick = next;
       renderContent();
     }
   });
+  let opening = true;
   const cards = kit.cards($('presets'), {
-    presets, tour: $('tour'),
+    presets, tour: $('tour'), noteEl: $('cardNote'),
     notes: Object.fromEntries(Object.entries(presets).map(([id, data]) => [id, data.note])),
     onPick(id) {
       clock.pause();
       preset = id;
-      const end = id === META && choice === 'reject' ? 1 : cards.still(id);
-      tick = TRV.still ? end : 0;
+      selectedField = -1;
+      choice = $('synthesis').value = 'cross';
+      quoting = false;
+      $('quoteToggle').setAttribute('aria-pressed', 'false');
+      $('quoteToggle').disabled = false;
+      basis = [1n, 2n];
+      $('basisA').value = String(basis[0]);
+      $('basisB').value = String(basis[1]);
+      const end = cards.still(id);
+      tick = TRV.still || (opening && !TRV.embed) ? end : 0;
       clock.rate = presets[id].speed;
       clock.setMax(end, true);
       clock.set(tick, true);
       Object.assign(scene.cam, defaultCamera);
       renderContent();
+      if (!opening && !TRV.still && !TRV.reduceMotion) clock.play();
     }
   });
 
@@ -738,7 +849,9 @@ function mount() {
   $('quoteToggle').addEventListener('click', (e) => {
     quoting = !quoting;
     e.currentTarget.setAttribute('aria-pressed', String(quoting));
+    seek(TRV.reduceMotion ? 2 : 1);
     renderContent();
+    if (!TRV.reduceMotion) clock.play();
   });
   ['basisA', 'basisB'].forEach((id, i) => {
     $(id).addEventListener('change', (e) => {
@@ -795,6 +908,8 @@ function mount() {
 
   if (TRV.still) stage.classList.add('still');
   cards.pick(cards.initial(CONS));
+  opening = false;
+  if (TRV.embed && !TRV.reduceMotion) kit.autoplay(clock, stage);
   TRV.hudFit();
   window.__VIZ_API__ = Object.freeze({
     presets: Object.keys(presets),
