@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c75e67f122b75b559b3c316b3bc8dbf0183da682",
-  "pinned_at": "2026-12-20T17:52:51Z",
+  "commit": "3995bdf9045c28871a1a8de00acf9d2dc0cc5d27",
+  "pinned_at": "2026-12-20T18:22:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10985,6 +10985,19 @@
       "statement_id": "sha256:88347d5751320999e4ca8ab95bbc39187b7fa5b2702e6428273fb395bd2cdec4",
       "line": 601,
       "signature": "theorem unique_address (header : BitVec 4) (p : Point) : inBox (2 ^ 20) p ↔ ∃! word : BitVec 64, word.extractLsb' 60 4 = header ∧ decodeAddress word = p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ChairTile64Step.read_step": {
+      "module": "D5/S3/Combinatorics/Polycubes/ChairTile64Step",
+      "name": "ChairTile64Step.read_step",
+      "kind": "theorem",
+      "statement_id": "sha256:1afebf8598f471221957510fcd78773fa3f88193be72a0b4a1c6284bf69abed0",
+      "line": 72,
+      "signature": "theorem read_step (wall field : BitVec 64) (i : Fin 64) : (step wall field).getLsbD i.val = voxelStep wall field i",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

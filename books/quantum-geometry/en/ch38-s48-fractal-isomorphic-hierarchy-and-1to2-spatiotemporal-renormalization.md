@@ -39,6 +39,8 @@ In conventional computing stacks—moving from transistor logic gates $\to$ byte
 
    where the five `popcount = 48` face-guard masks and the unsigned logical right shift $f \ggg 16$ remain bit-for-bit identical at every scale $L_k$—requiring neither a separate coarse-grid instruction set nor a specialized leaf-node decoder.
 
+   [Bitwise equivalence of the single-tile update](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#thm-ch38-chairtile64-voxel-step) gives the bounded coordinate-neighborhood rule for each bit of Eq. (38.48.1).
+
 2. **Conventional Heterogeneous Layering vs. `ChairTile64` Fractal Isomorphic Hierarchy (`MODEL`)**:
 
    | Hierarchy Axis | Conventional Heterogeneous Layering (Gates $\to$ Page Tables $\to$ OS $\to$ Heap Objects) | `ChairTile64` Fractal Isomorphic Hierarchy ($L_3 \leftrightarrow L_2 \leftrightarrow L_1 \leftrightarrow L_0$) |
