@@ -470,6 +470,22 @@ In each bounded band choose a minimizer of $R$ for an assigned nonnegative sign 
 
 Take cuts $1,5/2,7/2$ and signed weights $10,-21,12$ at times $2,3,4$. The residual takes values $0,-1,3,0$ at $1,2,3,4$. It is affine between these points and zero beyond $4$. The value at $2$ is the global minimum on $[1,\infty)$, so testing it together with $R(1)$ passes at tolerance $1$. The second band has a maximum of $3$ at $3$, which fails that tolerance.
 
+#### Which thresholds attain the extremum on a band
+
+On a bounded band $[l,r]$, replace $g$ by $-g$ if its prescribed sign is nonpositive. Write $g_*$ for the resulting density, $R_*$ for its residual, $d\mu(w)=(g_*(w)/w)\,d(Q_*|_{(l,r)})(w)$, and $b=-\int_{[r,\infty)}g_*(w)/w\,dQ_*(w)$. The density used for $\mu$ is nonnegative almost everywhere. The part at and above $r$ gives a constant plus $bt$ on the band, including any atom at $r$. Times at or below $l$ give zero. Thus a minimum of $R_*$ minimizes $\int(w-t)_+\,d\mu(w)+bt$ on $[l,r]$.
+
+A proposed $q\in[l,r]$ minimizes this objective exactly when
+$$
+(q=r\ \text{or}\ \mu((q,\infty))\le b)
+\quad\text{and}\quad
+(q=l\ \text{or}\ b\le\mu([q,\infty))).
+$$
+The endpoint waivers correspond to missing directions of movement. An interior atom is excluded from the open tail and included in the closed tail. A repeated cut waives both tests. Equal slopes can give an entire interval of minimizing thresholds. [Lean theorem](https://github.com/the-omega-institute/trureturing/blob/4de69953703238650ba971485d2bebdfdf6358bc/D5/S3/Geometry/ProbabilityTransport/StopLossBandCrossing.lean#L230)
+
+For $x<y$, the decrease of the hinge integral lies between $(y-x)\mu([y,\infty))$ and $(y-x)\mu((x,\infty))$. These secant bounds give sufficiency. Moving toward $q$ from either available side and taking the limit of the corresponding tail mass gives necessity. In the global probability-law case with $0<b<\mu(\mathbb R)$, normalization gives the one-sided slopes used in Rockafellar and Uryasev's stop-loss minimization. [Rockafellar and Uryasev, Theorem 10 and formulas (31)–(32)](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For a unit atom at time $3$ with $g_*=1$ and band $[1,2]$, the open band has zero mass and $b=-1/3$. The residual $1-t/3$ decreases to its minimum at $2$. The right-endpoint waiver allows this minimum even though the open tail is zero and $b<0$.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
