@@ -85,6 +85,27 @@ $$
 
    两套标尺都恰好在纯态上为零，都在唯一的最大混合态 $\frac{1}{8}\mathbf{I}_8$ 达到最大值。有理纯度亏损 $S_\Omega$ 沿捏合参数 $\eta \in [0,1]$ 单调不减。它恰好在 $N^4-D_4>0$ 时严格递增，等价于至少有两个非零振幅。只有一个非零振幅时，密度矩阵与 $\eta$ 无关，两种熵都恒为零。抵达 $\eta = 1$ 后，由有限记录捏合幂等律 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)，继续对同一组对角记录重复观测不再产生新时间或新熵（$\Delta\tau = \Delta S_\Omega = 0$）；有限 $64$ 格窗口满载封顶后若要清空混态记录以腾出新节拍容量，就必须触发兰道尔收支恒等式 [`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances)（$\beta Q = -\Delta S_{\mathrm{sys}} + I + D$）将历史关联排入外层环境！
 
+**为何要取一半？** 给每个地址留下一份可读的记录，再把均匀叠加送回原来的干涉仪。若记录能把八个地址一一认清，干涉仪只以 $1/8$ 的概率回到原态。若记录完全相同且同相，回返率为 $1$，却认不出地址。让两项表现中较差的一项尽可能好，会选出哪个强度？
+
+先允许所有复纯标记，采用保持计算基的耦合 $|i\rangle\mapsto|i\rangle|r_i\rangle$，其中 $\|r_i\|=1$，读者能访问整个标记。忽略标记后，每个矩阵元乘上 $C_{ij}=\langle r_j|r_i\rangle$。令 $p$ 为单次测量标记时，允许答“未定”但不许答错的最优最坏成功率，即先取八个地址中最低的成功率，再对测量取最大。对均匀叠加 $|u\rangle=8^{-1/2}\sum_i|i\rangle$，输出为 $C/8$。在固定相位基准下，记回返率为 $F=\langle u|C|u\rangle/8$，将其归一为 $v=(8F-1)/7$。这两个量的完整范围是（模型与手工推导）
+
+$$
+0\le p\le1,\qquad -\frac{1-p}{7}\le v\le1-p.
+$$
+
+为看清上界，设各地址的成功率为 $p_i$。把测量按结果分解，成功部分只在对角上贡献 $p_i$，未定部分给出半正定矩阵，故 $C\ge\operatorname{diag}(p_i)$。反过来，若 $0\le q\le1$ 且 $C\ge qI$，就把每个标记写成两个正交分支，一支为 $\sqrt q\,|i\rangle$，另一支的内积表按同一约定取 $C-qI$。两组标记的内积相同，所以这一步可在其张成空间上等距实现。测第一支即可保证成功率 $q$。故 $p=\lambda_{\min}(C)$，也包括奇异情形。可对照 [Eldar 的等成功率无误判别](https://arxiv.org/abs/quant-ph/0206093)。现在 $C-pI$ 的迹为 $8(1-p)$，沿 $u$ 的读数介于零和这个迹之间。取 $C=pI+(1-p)zz^\dagger$，$z$ 的前四项为 $e^{i\theta}$，后四项为 $e^{-i\theta}$，则 $F=p/8+(1-p)\cos^2\theta$，扫遍整段。
+
+所以 $\min(p,v)$ 的最大值为 $1/2$。此时 $p=v=1/2$，余下的迹必须全在 $u$ 方向，唯一的乘子矩阵为 $C=(I_8+J_8)/2$。由此得到 $\eta=1/2$、$F=9/16$ 和纯度 $11/32$。等权照顾这两个目标是一项模型选择。若只要求保持计算基，任意 $0\le\eta\le1$ 都可实现。
+
+还能估计偏离。每个非对角元满足 $|C_{ij}|\le1-p$，因为 $C-pI$ 的二阶主子式非负。它们的实部平均为 $v$。故若 $p,v\ge1/2-\epsilon$，$0\le\epsilon\le1/2$，则
+
+$$
+\frac1{56}\sum_{i\ne j}|C_{ij}-1/2|^2
+\le (1-p)^2-v+1/4\le 2\epsilon+\epsilon^2 .
+$$
+
+上述相位族取 $p=v=1/2-\epsilon$ 即达等号。还可直接用输出纯度 $\mathcal P$ 测左端，它等于 $(8\mathcal P-1)/7-v+1/4$。例如只把地址零的振幅反号，回返率仍为 $9/16$，纯度却为 $1$。这就排除了均匀半衰减。见[两种记录的精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/db849cc8cfe3ad8dac5073ecd0a01f443b1c24ec/experiments/quantum-geometry/chair-transpose.md)。
+
 ::: {.viz src="observer-entropy-ledger-energy-voucher-sandbox" preset="decoherence-double-entry-entropy-ledger" height="540"}
 **去相干催生时间与 $64$ 格矩阵 `56 → 8` 复式记账实验卡（`decoherence-double-entry-entropy-ledger`）。** 在均匀八卦初态 $\boldsymbol{\psi}_{\mathrm{unif}} = [1,1,1,1,1,1,1,1]$ 上，$8 \times 8 = 64$ 格密度矩阵拆分为青色 $8$ 格主对角记忆核（$\frac{1}{8}$）与紫色 $56$ 格副对角相干壳（$\frac{7}{8}$）；拖动琥珀色去相干手柄扫描有理塌缩率 $\eta \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}$，核验每结晶一拍青色局域时间 $\Delta\tau$ 即等额核销品红色纯度亏损熵 $S_\Omega = 0 \to \frac{49}{128} \to \frac{21}{32} \to \frac{105}{128} \to \frac{7}{8}$ 并在 $\eta = 1$ 触及幂等封顶与兰道尔排空门槛（绿色 `LEAN ✓` 锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)、[`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances) 与 [`rational_cauchy_schwarz`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz)）。
 :::
