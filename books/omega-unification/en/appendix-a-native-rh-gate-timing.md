@@ -424,6 +424,18 @@ Use nonnegative mass $d$ concentrated at $c$ to select the profile $h_*$ with th
 
 Take $c=\Delta=1$, with unit correcting atoms at $1/2,1$ and signed residual weights $3,-2$ at $1,2$. The net mass is $1$, and the upper cutoff puts it all at $1$. At $t=1/2$ the residual vanishes. The upper cutoff has absolute error $1/2$, and the feasible profile that puts its mass at $1/2$ has zero error there.
 
+#### The threshold of the largest signed deficit
+
+For a fixed feasible correction $h$, assume $h(w)/w$ is integrable under $P$. Put $d\rho(w)=(h(w)/w)\,dP(w)$, $m=\rho(\mathbb R)$, and $b=\int (g(w)/w)\,dQ_*(w)$. For $0\le t\le c$ we have
+$$
+C_h(t)=\int (w-t)_+\,d\rho(w),\qquad R(t)=d-bt.
+$$
+Thus maximizing $R(t)-C_h(t)$ amounts to minimizing $C_h(t)+bt$. Choose $q=c$ when $b\le0$, and $q=0$ when $b>0$ and $b\ge m$. In the remaining case $0<b<m$, choose the $(1-b/m)$-quantile of $\rho/m$. This is the stop-loss minimization formula of Rockafellar and Uryasev applied to the reciprocal-weighted law. The quantile convention includes atoms. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+A bound $\epsilon$ on the absolute error for all nonnegative thresholds is equivalent to $R(q)-C_h(q)\le\epsilon$ together with $|R(t)|\le\epsilon$ for every $t\ge c$. The chord inequality $C_h(t)\le(1-t/c)d$ bounds the opposite sign of the error through $R(t)-C_h(t)\ge(t/c)R(c)$ on the window. The correction vanishes on the tail. Matching the two masses also gives $R(0)=C_h(0)$, so the maximum signed deficit is nonnegative.
+
+For unit correcting mass at $1/2$ and unit residual at $1$, take $c=1$ and $h=g=1$. Then $m=2$ and $b=1$. The normalized weighted law is a unit atom at $1/2$, and the median $q=1/2$ gives error $1/2$. The correction is zero for $t\ge1/2$, and both reads vanish for $t\ge1$.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
