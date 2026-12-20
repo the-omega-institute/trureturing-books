@@ -648,3 +648,44 @@ A preserving set with at most six addresses must therefore consist of those two 
 With $79,118$ selected, the two remaining corner classes would need to block both signs of $X$ using amplifiers, since the doubled $X$ row is absent. The table forces $48$ for $+X$, and forces $286$ for $-X$ because $88$ belongs to the class already represented by $118$. When available, these four choices are $48,79,118,286$. At $+Y$, the two active corners, $48$ and $286$, both attenuate. The calibrated roll at $+Y$ then permits $g=d-(1+o(1))d^2$ and exact budget $2d$, again with a strictly smaller leading price. Thus seven addresses are necessary. The replay checks the actual first occurrences and the ninety-six four-corner selections at the largest prefix.
 
 For the upper tilt range take the omission witnesses from the unrestricted proof. When a coordinate cap is missing, align the weighted difference along that axis on the longest route. Since $d/\rho\to1/\sqrt2$, one can realize this alignment with measured third axis making angle $\pi/4+o(1)$ with $n$. For a missing directed real-factor corner, the two-axis witness puts the weighted difference and the perpendicular part of the mean imaginary vector asymptotically in the measured transverse plane. Their original unit directions have inner products with $n$ tending to $1/\sqrt2$ and zero, respectively. Choose the sign of the rotated perpendicular part so that the remaining component of $n$ points along the positive measured third axis. The resulting tilt is $\pi/4+o(1)$. This sign choice preserves the cancellation in the active even terms. Both omission witnesses are therefore available when the cap is bounded above $\pi/4$ by a fixed positive amount. The unrestricted eleven-address necessity proof then applies, and the same eleven suffice.
+
+### The half-right-angle boundary for the minimum address count {#ou-rh-waist-one-join-quarter-turn}
+
+Fix the thin middle-axis mount, the true chord direction, and the forward budget $2d$ as above. Write the common tilt cap in radians as $\eta=\pi/4+\nu d+o(d)$, with fixed $\nu\in\mathbb R$. For every prefix from $142$ through $286$, the minimum number of addresses preserving the calibrated leading length price is seven for $\nu\le1$ and eleven for $\nu>1$. For the seven-address set $12,13,18,22,79,118,142$, the length price at this cap is
+$$
+\mu\alpha\left(\frac{R+1}{4}\epsilon^2+\frac{u_\nu d}{2}\right)^2
++o(\alpha\epsilon^4),\qquad
+u_\nu=\min\left(2,\max\left(0,\frac{2-\sqrt2\,\nu}{1-1/\sqrt2}\right)\right).
+$$
+The eleven-address set retains the calibrated price for all caps.
+
+For near-optimal splits put $u=(d-g)/d^2$, which is bounded on the fine split scale. The trace of the imaginary outer-product difference is $T=2d^2+o(d^2)$, and the squared difference norm is $\rho^2=d^2+g^2$. The seven rows impose
+$$
+|X|,|Y|,|z|\le d,\qquad |X|+|Y|+|z+T|\le2d .
+$$
+If the measured axial component $z$ is nonnegative, the sum of the three coordinate magnitudes is at most $2d-T$, so the coordinate-cap bound forces $g\le d-T$, or $u\ge2+o(1)$. The calibrated frame attains this threshold to leading order.
+
+For a negative $z$, the smallest attainable projection is
+$$
+z_-=d\cos\eta-g\sin\eta
+   =\left(u/\sqrt2-\sqrt2\,\nu\right)d^2+o(d^2).
+$$
+Thus any such negative $z$ is $O(d^2)$. The two horizontal coordinate caps require $g\le d+o(d^2)$, or $u\ge o(1)$. In this regime the minimal horizontal sum for fixed norm is $d+\sqrt{g^2-z^2}=d+g+o(d^2)$. It is attained by saturating one horizontal cap and taking the other coordinate to supply the remaining norm. The best negative projection is the permitted value closest to $-T$. Up to $o(1)$ at the $d^2$ scale, the feasibility test is therefore
+$$
+u\ge0,\qquad u\ge\left(2+u/\sqrt2-\sqrt2\,\nu\right)_+ .
+$$
+If the lower axial endpoint lies above zero, there is no negative projection and the calibrated alternative applies. Whenever the displayed condition improves the calibrated threshold, the endpoint is strictly negative, with positive fixed slack in the split sufficient for the finite-span inequalities. Minimizing between the two projection cases gives $u_\nu$. Substitution of $\delta=\epsilon^2/2+ud/2+o(\epsilon^2)$ into the length Hessian gives the price. As in the calibrated proof, a calibrated witness localizes every better route to this fine split scale.
+
+The bounded-tilt lower bound of seven applies on both sides of this boundary because a fixed small multiple of $\epsilon$ is available. When $\nu>1$, all three doubled coordinate types remain necessary. The small planar witnesses already force the axial and $Y$ rows. When the doubled $X$ row is absent, align the difference of the longest route along $X$. Its transverse gap satisfies $g>d$, by the fine split expansion at the length maximum. This alignment can be done at tilt $\arctan(d/g)<\pi/4$, and the remaining rows are strictly below the budget at leading order.
+
+Suppose a directed real-factor corner with signs $(s_1,s_2,s_3)$ is absent. Work in the height-carrying-first order. In the missing-corner construction use any sufficiently small fixed $h>0$, set $u=2-h/2$, and rotate the difference to
+$$
+(s_1 a,s_2 a,s_3h d^2),\qquad a=\sqrt{(\rho^2-h^2d^4)/2}.
+$$
+Rotate the perpendicular part of the common imaginary mean in the measured transverse plane. The available real-factor corners add at most $(2-h+o(1))d^2$ above $2a$. The active half-unit pairs add at most $(1+h+o(1))d^2$. For $h<1/4$ both are below the chosen deficit $ud^2$. The pure coordinate caps hold. Thus the remaining rows accept a split of strictly lower leading length price.
+
+To compute the witness tilt, write $E=\Delta U/\rho$ and let $P$ be the unit component of the mean imaginary vector perpendicular to $E$. Along the true chord that mean has component $d/2+o(d)$. Its component along $E$ is $T/(2\rho)+o(d)$, by the squared-norm identity. Since $n\cdot E=d/\rho$, the perpendicular component has inner product $o(d)$ with $n$. Its norm is of order $K$, so $n\cdot P=o(\epsilon)$. Choose the sign of the rotated $P$ so that the remaining component of $n$ points toward the positive measured third axis. The new third components of $E,P$ are $s_3h d^2/\rho,0$. The remaining true-chord component has size $g/\rho+o(d)$, since $(n\cdot P)^2=o(d)$. The resulting tilt is
+$$
+\frac{\pi}{4}+\left(\frac{u}{2}-\frac{s_3h}{\sqrt2}\right)d+o(d).
+$$
+For every $\nu>1$ one can choose a fixed $h>0$ small enough that this lies within the cap for either third sign. Omitting any directed real-factor corner therefore lowers the leading price. This proves eleven-address necessity in this interval. The replay evaluates the axial-endpoint test and the tilt of the two missing-corner signs on the finite-spin formulas.
