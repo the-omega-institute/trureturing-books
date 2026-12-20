@@ -17536,6 +17536,144 @@
       "capture_lock": "links"
     },
     {
+      "id": "chairtile64-parallel-execution-vs-turing-tape-time-sandbox",
+      "code": "OMEGA//CHAIR-EXEC64",
+      "title": "ChairTile64 并行场执行与纸带伪时间",
+      "title_en": "ChairTile64 Parallel Field Execution and Tape Pseudo-Time",
+      "summary": "比较单读头逐格扫描与 u64 整场更新，检验自由光锥、六面边界、针孔割点、父子窗口写回和异或稳定检测。",
+      "summary_en": "Compare a single tape head with a full-field u64 update through a free light cone, guarded faces, a pinhole cut vertex, parent–child writeback and an XOR stability check.",
+      "path": "chairtile64-parallel-execution-vs-turing-tape-time-sandbox/",
+      "thumbnail": "chairtile64-parallel-execution-vs-turing-tape-time-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 38,
+      "section": "38.43",
+      "presets": [
+        "tape-pseudo-time-vs-u64-swar-lightcone",
+        "six-wall-antibleed-384-stencil",
+        "bit21-cutvertex-pinhole-maze-11vs704",
+        "bit42-window-shift-pext-pdep-throat",
+        "xor-fixedpoint-halt-and-active-wavefront"
+      ],
+      "preset_titles": {
+        "tape-pseudo-time-vs-u64-swar-lightcone": {
+          "zh": "自由三维光锥",
+          "en": "Free 3D light cone"
+        },
+        "six-wall-antibleed-384-stencil": {
+          "zh": "进位链与六面边界",
+          "en": "Carry ripple and six faces"
+        },
+        "bit21-cutvertex-pinhole-maze-11vs704": {
+          "zh": "针孔与割点",
+          "en": "The pinhole cut vertex"
+        },
+        "bit42-window-shift-pext-pdep-throat": {
+          "zh": "父子位板的喉道",
+          "en": "The parent–child throat"
+        },
+        "xor-fixedpoint-halt-and-active-wavefront": {
+          "zh": "固定点与活跃波前",
+          "en": "Fixed points and active tiles"
+        }
+      },
+      "tags": [
+        "并行执行",
+        "位板",
+        "格点模板",
+        "固定点"
+      ],
+      "tags_en": [
+        "Parallel execution",
+        "Bitboards",
+        "Lattice stencil",
+        "Fixed points"
+      ],
+      "theory": [
+        {
+          "label": "§38.43",
+          "label_en": "§38.43",
+          "href": "../zh/ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.html",
+          "href_en": "../en/ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.html"
+        },
+        {
+          "label": "A196",
+          "label_en": "A196",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-a196-chair-exec64-lab",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-a196-chair-exec64-lab"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "imperative-to-oqr64-spatial-compiler-sandbox",
       "code": "OMEGA//OQR-COMPILER",
       "title": "OQR-64 空间提升编译器",
@@ -17875,6 +18013,144 @@
         {
           "label": "A199",
           "label_en": "A199",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "non-von-neumann-oqr-spatial-6lut-fabric-sandbox",
+      "code": "OMEGA//NON-VN-6LUT",
+      "title": "非冯·诺依曼空间代数织构与逻辑六输入查找表",
+      "title_en": "Non-Von Neumann Spatial Fabric and Logical 6-LUT",
+      "summary": "比较中央总线的取反扫描与驻留字取反，核对双 NAND 锥的逻辑 INIT，探索三瓦片合流、拟议硬件路线与五种架构。",
+      "summary_en": "Compare the central-bus complement sweep with a resident word operation, verify two NAND cones against a logical INIT, and explore three-tile confluence, the proposed hardware roadmap and five architecture paradigms.",
+      "path": "non-von-neumann-oqr-spatial-6lut-fabric-sandbox/",
+      "thumbnail": "non-von-neumann-oqr-spatial-6lut-fabric-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 38,
+      "section": "38.47",
+      "presets": [
+        "edvac-385bus-257pc-vs-chairtile64-1tick",
+        "oqr0-u64-equals-native-6lut-sram-0x82d7",
+        "pc-free-spatialmesh3-asynchronous-confluence",
+        "two-stage-enclave-to-3d-chair44-fabric",
+        "five-paradigm-architecture-comparison-matrix"
+      ],
+      "preset_titles": {
+        "edvac-385bus-257pc-vs-chairtile64-1tick": {
+          "zh": "中央总线与原位取反",
+          "en": "Central bus and in-place complement"
+        },
+        "oqr0-u64-equals-native-6lut-sram-0x82d7": {
+          "zh": "双 NAND 锥与逻辑 INIT",
+          "en": "Dual NAND cones and logical INIT"
+        },
+        "pc-free-spatialmesh3-asynchronous-confluence": {
+          "zh": "三瓦片异步合流",
+          "en": "Three-tile asynchronous confluence"
+        },
+        "two-stage-enclave-to-3d-chair44-fabric": {
+          "zh": "两阶段硬件路线",
+          "en": "Two-stage hardware roadmap"
+        },
+        "five-paradigm-architecture-comparison-matrix": {
+          "zh": "五种架构比较",
+          "en": "Five architecture paradigms"
+        }
+      },
+      "tags": [
+        "空间计算",
+        "布尔逻辑",
+        "异步合流",
+        "硬件架构"
+      ],
+      "tags_en": [
+        "Spatial computing",
+        "Boolean logic",
+        "Asynchronous confluence",
+        "Hardware architecture"
+      ],
+      "theory": [
+        {
+          "label": "§38.47",
+          "label_en": "§38.47",
+          "href": "../zh/ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.html",
+          "href_en": "../en/ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.html"
+        },
+        {
+          "label": "A200",
+          "label_en": "A200",
           "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
           "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }

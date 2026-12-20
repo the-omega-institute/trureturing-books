@@ -43,6 +43,10 @@
    - **支柱四（无类型一维存储程序）$\longrightarrow$ `ChairAddr64` 三维榫卯无指针寻址配 `OrthoLisp-64` `bit 3` 克莱因同像极性隔离**；
    - **支柱五（盲算执行与事后外部验证分裂）$\longrightarrow$ `OQR-0` 计算即零公理物理真值证明**。
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="edvac-385bus-257pc-vs-chairtile64-1tick" height="500"}
+中央总线逐格取反扫描与驻留寄存器原位取反（`OMEGA//NON-VN-6LUT` · `edvac-385bus-257pc-vs-chairtile64-1tick`）：五指令虚拟机 `VonNeumannVM` 在地址互不重叠的 `mem[0..4]` 与 `mem[5..68]` 上逐格取反 `64` 个布尔值，耗费 `385` 次中央总线传输、`257` 次取指与 `256` 次 `PC` 地址跳变；对驻留寄存器的 `u64` 执行一次整字取反 `~w` 得到相同的 `64` 个输出位（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.47.2 十四项通用冻结锚点与两阶段实现设想及同序逻辑 `6-LUT` `INIT`（`0x82D7D7D77D282828`） {#sec-ch38-47-2}
@@ -92,6 +96,10 @@
 
    两个锥的布尔等价检查与按所述输入顺序映射到单个 `6-LUT` 可复用同一个真值字。器件布局、布线和位流封装由后续 FPGA 工具链处理。
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="oqr0-u64-equals-native-6lut-sram-0x82d7" height="500"}
+双与非门锥与同序逻辑 `6-LUT` `INIT`（`OMEGA//NON-VN-6LUT` · `oqr0-u64-equals-native-6lut-sram-0x82d7`）。三个视图分别展示 `cone1`（`14` 门，输出导线 `21`）、`cone2`（`18` 门，输出导线 `25`）与逻辑 `INIT` 字 `0x82D7D7D77D282828`。所选地址的三个输出相同，同一输入引脚顺序下共匹配 `64 / 64` 种输入（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.47.3 无 `PC` 三砖 `ChairTile64` 异步网格模型与汇流与五大计算机体系结构全景对照 {#sec-ch38-47-3}
@@ -115,6 +123,10 @@
 
        局部规则只增添可达位，每个新增位都属于全局开域可达闭包。若端口更新可靠送达，且调度保证持续就绪的更新最终执行，则开放路径上的每一步传播都终将发生。状态空间有限，因此网格稳定在包含初始源点的最小不动点。报告全局完成还需另设机制，跟踪已就绪的更新与在途消息。
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="pc-free-spatialmesh3-asynchronous-confluence" height="500"}
+无 `PC` 的三砖 `SpatialMesh3`（`OMEGA//NON-VN-6LUT` · `pc-free-spatialmesh3-asynchronous-confluence`）。砖 $C$ 采用默认墙体，轮转调度 `schedA` 经 `4` 次活跃翻转和 `5` 次静默检查，抵达不动点 `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`（`NUM` / `MODEL`）。
+:::
+
 2. **五大计算机体系结构范式全景对照矩阵（`文献结果` + `MODEL`）**：
 
    | 体系结构核心维度 | 经典冯·诺依曼架构（CPU / GPU 标量核） | 传统数据流与商业 FPGA | 神经形态与模拟存内计算（Analog PIM） | 量子处理器（QPU） | **`OQRC`／`OQR-0` 非冯空间代数织物** |
@@ -124,6 +136,10 @@
    | **基本算术与逻辑** | `64-bit` 行波／超前进位加法器与 IEEE 754 近似浮点 | LUT 输入数与进位资源随器件而异。AMD UltraScale 提供 `6-LUT` 与专用超前进位逻辑 | 模拟基尔霍夫乘加（受热噪声与漂移限制） | 连续复幺正门演化与投影坍缩 | **裸 `(2, ·³)` 正交连线、`Posit[X]` 进位暂存与免进位 `PrimeZeck64`** |
    | **同像性与安全边界** | 共享内存中的指令与数据解释规则由机器设计决定。EDVAC 的标准数可充当立即传送指令 | 在 FPGA 的逻辑模型中，配置位定义电路，用户数据由该电路处理 | 权重与激活物理分离，无符号同像性 | 量子态不可克隆，无经典同像自省 | **`OrthoLisp-64` 单字 `52+12b` 无指针树配 `bit 3` 克莱因受控同像** |
    | **验证与综合合一性** | 盲目运行，事后依赖庞大外部证明器与慢速 EDA 综合 | 布局布线成本取决于目标 FPGA 器件、电路设计与工具链。等价验证可采用 SAT、BDD，或在输入规模有界时直接枚举全部输入组合（本例为 64 种） | 模拟误差不可逐比特重现，极难形式化验证 | 稠密状态的经典模拟所需内存和完整量子态层析所需样本数均可随量子比特数呈指数增长。稳定子电路可以高效地进行经典模拟。见[第 25 章的 Gottesman–Knill 定理](ch25-rewriting-and-xor.md#rem-clifford-stabilizer-literature) | **`OQR-0` 真值字等于相同输入顺序下的逻辑 `6-LUT` `INIT`** |
+
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="five-paradigm-architecture-comparison-matrix" height="500"}
+五大计算机体系结构范式全景比较（`OMEGA//NON-VN-6LUT` · `five-paradigm-architecture-comparison-matrix`）：沿时间控制、存储几何、算术逻辑、同像边界与验证综合五根轴对比经典冯·诺依曼、商业数据流／FPGA、神经形态／模拟存内计算、量子处理器与拟议的 `OQRC`／`OQR-0` 空间代数织物（`MODEL`）。
+:::
 
 ---
 
@@ -157,6 +173,10 @@ $$
 | **无 `PC` 三砖异步乱序汇流** | $(W_A^{(0)}, W_B^{(0)}, W_C^{(0)}) = (\mathtt{1\ll 43}, \mathtt{0}, \mathtt{1\ll 21})$<br>轮转 `schedA` vs. 乱序批处理 `schedB` | `schedA`（`4` 活跃 $+$ `5` 静默）与 `schedB`（`3` 活跃 $+$ `6` 静默）100% 汇流至 **`(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`**，后续活跃数 `= 0` |
 :::
 
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="two-stage-enclave-to-3d-chair44-fabric" height="500"}
+从商用寄存器整字运算到三维 `Chair44` 织物的两阶段架构设想（`OMEGA//NON-VN-6LUT` · `two-stage-enclave-to-3d-chair44-fabric`）。图中对比第一阶段在 `u64`／`AVX-512` 寄存器内的整字运算与第二阶段拟议的 FPGA／`Chair44` 空间集成（`MODEL`）。
+:::
+
 ::: {.problem #prob-ch38-non-vn-asic-routing-and-io-bridge title="三维 Chair44 喉道互连在二维平面晶圆或 3D 堆叠硅片上的物理布线拥塞界、非单调有状态网格的局部仲裁握手协议与外部高带宽 I/O 桥（OPEN）"}
 将逻辑 `6-LUT` 初始化字用于 FPGA 集成或定制空间代数芯片时，三项硬件物理课题严格保持开放（`OPEN`）：
 
@@ -179,3 +199,9 @@ $$
 ### 第三十八章总结语：观察者、商余时空与非冯空间代数计算机的同体合龙
 
 回望第三十八章横跨四十七节的完整推演弧线，我们从拆掉主客二元隔墙的无底物自指观察者（[§38.1](ch39-s01-substrate-free-self-reference.md)）出发，历经“定义分割量子全集生成商余时空”（[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.23](ch38-s23-past-as-definition-and-future-as-quantum.md)）、“三维经典 $2^3$ 嵌于量子 $4^3$ 并交汇于当下 `42`”（[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)–[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)）、“`[设 X]` 穿喉架桥与 $\mathbf{P}$ vs. $\mathbf{NP}$ 商余同态边界”（[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)）、“无球无时的三级平方数基克莱因—`Chair44` 分形海绵与 `4096` 奇异降秩”（[§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)），最终褪去一切十进制乘积标量的投影迷雾，回到最朴素的**裸二元极性 $\mathbb{B}$ 与三维正交积 $\mathcal{T}_3$**（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)），由这两种基本结构串起底层免进位编码（`PrimeZeck64`）、正式计算理论（$\mathbf{OQRC}$）、立体铺砌场（`ChairAddr64`／`ChairTile64`）、空间升维编译器、无指针同像语言（`OrthoLisp-64`）、零公理验证微内核（`OQR-0`）以及拟议的**非冯·诺依曼空间代数计算机体系结构**（§38.47）。六输入真值字等于相同引脚顺序下的逻辑 `6-LUT` `INIT`。FPGA 集成还需布局、布线与器件专用位流封装，物理网格仍是拟议工作。有限网格模型把局部正交运算与共同不动点联系起来。全书由此转入**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω 与 §39.15 OKSG 时空对偶合龙）](ch39-axiom-omega-grand-unification.md)**。
+
+<a id="non-vn-6lut-full-lab"></a>
+
+::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" height="620"}
+完整实验室（`OMEGA//NON-VN-6LUT`）：串联五大非冯·诺依曼空间代数架构实验卡——`edvac-385bus-257pc-vs-chairtile64-1tick`（五指令 `VonNeumannVM` 逐格取反扫描的 `385` 次总线传输、`257` 次取指与 `256` 次 `PC` 跳变对比驻留 `u64` 一次整字取反）、`oqr0-u64-equals-native-6lut-sram-0x82d7`（`cone1` 导线 `21` 与 `cone2` 导线 `25` 同出 `0x82D7D7D77D282828` 同序逻辑 `6-LUT` `INIT`）、`pc-free-spatialmesh3-asynchronous-confluence`（三砖无 `PC` 网格在 `schedA` 与 `schedB` 下的共同不动点）、`two-stage-enclave-to-3d-chair44-fabric`（两阶段架构设想与 `OPEN` 硬件边界）及 `five-paradigm-architecture-comparison-matrix`（五大体系结构范式对照）；支持三维旋转、输入探针与依据抽屉核查。
+:::

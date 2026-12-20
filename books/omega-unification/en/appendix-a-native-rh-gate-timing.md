@@ -618,6 +618,14 @@ $$
 $$
 The zero and both prime series converge absolutely, and the Gamma integrand is integrable. Approximation by compactly supported smooth tests preserves an exponential envelope in the test variable and a reciprocal-square envelope in the real Fourier variable at fixed $x,t$. These bounds justify passage to the limit in the compact-test formula. The arithmetic mean square requires further estimates of the right-hand terms as $x$ and $T$ vary. [Full Montgomery explicit formula](lean:D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula.full_montgomery_explicit_formula) · [Lemma 1](https://arxiv.org/html/2306.04799v1#Thmlem1)
 
+For the arithmetic side of the unit-band estimate, take any natural cutoff $N$, real $T\ge2$, and complex coefficients $a_n$. The finite polynomial $P_N(t)=\sum_{n=1}^N a_n e^{-it\log n}$ satisfies
+$$
+\int_0^T |P_N(t)|^2\,dt\le 32\pi\sum_{n=1}^N(T+n)|a_n|^2.
+$$
+The Fejér kernel at scale $1/T$ is at least $1/(8\pi T)$ on $[0,T]$. Its triangular Fourier transform removes pairs with $|\log m-\log n|>1/T$. For a fixed positive integer $n$, a contributing $m$ satisfies $|m-n|\le2n/T$, so the row contains at most $1+4n/T$ integers. Pair symmetry and $2|a_ma_n|\le |a_m|^2+|a_n|^2$ give the length weight. [Finite Dirichlet mean-square bound](lean:D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare.length_weighted_mean_square)
+
+If $\sum_{n\ge1}|a_n|$ and $\sum_{n\ge1}(T+n)|a_n|^2$ are finite, the first sum bounds the norms of all partial polynomials on $[0,T]$. Dominated convergence passes the inequality to the infinite series. For the forward prime term, the coefficients are $a_n=\Lambda(n)\min(n/x,x/n)/\sqrt n$ with $x\ge1$. The sum with weight $T+n$ requires an arithmetic bound uniform in the intended range of $x$. The other terms of the explicit formula require separate estimates to bound the whole energy. For large $T$ and $1\le x\le T$, equation (2.19) gives a more precise asymptotic for the full right-hand energy $R(x,T)$. [Equation (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives

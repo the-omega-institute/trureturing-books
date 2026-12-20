@@ -618,6 +618,14 @@ $$
 $$
 零点级数和两个素数级数都绝对收敛，伽马项的被积函数可积。用紧支撑光滑测试函数逼近时，在固定 $x,t$ 下，测试变量一侧有指数包络，实傅里叶变量一侧有平方倒数包络。这些上界保证紧支撑测试公式可以逐项取极限。要控制算术均方，还需估计右端各项随 $x$ 和 $T$ 的变化。[完整 Montgomery 显式公式](lean:D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula.full_montgomery_explicit_formula) · [引理 1](https://arxiv.org/html/2306.04799v1#Thmlem1)
 
+在单位频带估计的算术一侧，任取自然数截断 $N$、实数 $T\ge2$ 和复系数 $a_n$。有限多项式 $P_N(t)=\sum_{n=1}^N a_n e^{-it\log n}$ 满足
+$$
+\int_0^T |P_N(t)|^2\,dt\le 32\pi\sum_{n=1}^N(T+n)|a_n|^2.
+$$
+尺度为 $1/T$ 的 Fejér 核在 $[0,T]$ 上至少为 $1/(8\pi T)$。它的三角形傅里叶变换消去 $|\log m-\log n|>1/T$ 的配对。固定正整数 $n$，有贡献的 $m$ 满足 $|m-n|\le2n/T$，因此这一行最多含 $1+4n/T$ 个整数。配对的对称性与不等式 $2|a_ma_n|\le |a_m|^2+|a_n|^2$ 给出长度权重。[有限 Dirichlet 均方上界](lean:D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare.length_weighted_mean_square)
+
+若 $\sum_{n\ge1}|a_n|$ 与 $\sum_{n\ge1}(T+n)|a_n|^2$ 都有限，则第一项和控制 $[0,T]$ 上各个部分多项式的模。由支配收敛，不等式传到无穷级数。对正向素数项，系数取 $a_n=\Lambda(n)\min(n/x,x/n)/\sqrt n$，其中 $x\ge1$。带权 $T+n$ 的和需要在所用的 $x$ 范围内给出一致的算术上界。还需分别估计显式公式的其余各项，才能控制整个能量。当 $T$ 充分大且 $1\le x\le T$ 时，式 (2.19) 给出了完整右端能量 $R(x,T)$ 更精细的渐近式。[式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得

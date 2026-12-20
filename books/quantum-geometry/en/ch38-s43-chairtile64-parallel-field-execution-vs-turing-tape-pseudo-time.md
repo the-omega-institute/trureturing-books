@@ -40,6 +40,10 @@ Grounded in these zero-axiom anchors, we dissect the epigraph's opening thesis�
 2. **Severing the Carry Chain Reveals `u64` as a 64-Lane Synchronous Spatial Cellular Array**:
    Carry-free Boolean operations and masked shifts let one `u64` represent 64 cells updated in one logical round. This removes the per-cell scan and arithmetic carries. A CPU implements the round with a bundle of instructions.
 
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="tape-pseudo-time-vs-u64-swar-lightcone" height="500"}
+"The tape machine is spatial scan pseudo-time" vs. the `u64` free 3D light-cone (`OMEGA//CHAIR-EXEC64` · `tape-pseudo-time-vs-u64-swar-lightcone`): contrasts single-head cell-by-cell scanning (`576` cell updates) against carry-free `u64` full-field logical rounds (hitting `bit 21` at round `3`, `bit 42` at round `6`, and filling all `64` cells `0xFFFFFFFFFFFFFFFF` at round `9`) (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.43.2 Fourteen General Frozen Anchors and the Four-Phase `ChairTile64` Execution Cycle: Six-Direction Guarded Stencils and `0x0000000000330033 << 42` Two-Scale Parent–Child Exchange {#sec-ch38-43-2}
@@ -87,6 +91,10 @@ On commodity 64-bit processors (or SIMD / GPU / FPGA arrays), a native `ChairTil
 
    This is one logical update of all 64 cells. A scalar sweep considers $64\times 6 = 384$ candidate probes. Face guards reject $96$ of them, leaving $6\times 48=288$ directed in-bounds edges in the open cube.
 
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="six-wall-antibleed-384-stencil" height="500"}
+Carry ripple vs. the six-direction guarded stencil (`OMEGA//CHAIR-EXEC64` · `six-wall-antibleed-384-stencil`): five explicit face masks (`popcount = 48` each) plus unsigned right-shift truncation `w >> 16` for $-Z$ reject `96` out-of-bounds probes out of `384` candidates, retaining `288` directed in-bounds edges without wraparound (`NUM` / `MODEL`).
+:::
+
 3. **Phase 3 · The `0x0000000000330033 << 42` Hardware Shift Law and `PEXT`/`PDEP` Parent–Child Throat Frame Switching (`manual derivation` / `NUM` + `MODEL`)**:
    When computation spans nested multiscale `u64` tiles, the top-right-front `8-bit` traditional binary corner reveals its operational purpose: **a logical window for exchanging state between a parent `u64` and a child `u64`**. The shift identity fixes the bit positions. Transfer and execution latency depend on the implementation. Inspect the origin octant $[0, 2)^3$, whose `8-bit` mask is $M_{\mathrm{oct0}} = \mathtt{0x0000000000330033}$ (bits `{0, 1, 4, 5, 16, 17, 20, 21}`, terminating at inner keystone pole **`bit 21`**): shifting $M_{\mathrm{oct0}}$ left by **`42 = 2 × 21` bits** (the present core **`Now = 42`**) lands bit-for-bit onto the top-right-front binary window $M_{\mathrm{bin8}}$:
 
@@ -100,8 +108,16 @@ On commodity 64-bit processors (or SIMD / GPU / FPGA arrays), a native `ChairTil
    - **Microscopic parallel evolution**. With the child obstacles fixed, apply $\mathcal{F}_{\mathrm{obs}_{\mathrm{micro}}}$ exactly $r_{\mathrm{child}}$ times to the masked initial state $c_0$. This gives $c_{r_{\mathrm{child}}}$, with $c_0$ itself used when the budget is zero.
    - **Rank-collapse writeback (octant trace + `PDEP`)**. For an arbitrary child word $c$, the `8-bit` octant summary is $\operatorname{reduce}_{64\to 8}(c) := \sum_{k=0}^7 [ (c \mathbin{\&} (M_{\mathrm{oct0}}\ll 2\mathrm{off}_k)) \neq 0 ] \cdot 2^k$. Apply this reduction to the final state to obtain $b_8'=\operatorname{reduce}_{64\to 8}(c_{r_{\mathrm{child}}})$. Deposit the summary back into bits `42..63` via $\operatorname{pdep}_8(b_8') := \sum_{k=0}^7 (((b_8' \gg k)\mathbin{\&}1) \ll (42+\mathrm{off}_k))$—verified to satisfy $\operatorname{pext}_8(\operatorname{pdep}_8(b)) = b$ across all **`256 / 256`** bytes $b \in \{0,\dots,255\}$—yielding $(w_{\mathrm{macro}} \mathbin{\&} M_{\mathrm{body56}}) \mathbin{|} \bigl(\operatorname{pdep}_8(b_8') \mathbin{\&} \neg\mathrm{obs}_{\mathrm{macro}}\bigr)$ so the deposited bits respect the parent’s obstacle mask and its `56-bit` body stays intact.
 
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="bit42-window-shift-pext-pdep-throat" height="500"}
+The `0x0000000000330033 << 42` window shift law and `PEXT`/`PDEP` parent–child throat (`OMEGA//CHAIR-EXEC64` · `bit42-window-shift-pext-pdep-throat`): shifting the origin octant left by $2 \times 21 = 42$ bits lands bit-for-bit onto the `0xCC00CC0000000000` eight-bit window; under child-round budget $r_{\mathrm{child}} = 3$, the child bypasses blocked octant `3` and writes back `0xF7` with zero parent-body bit pollution (`NUM` / `MODEL`).
+:::
+
 4. **Phase 4 · Fixed-Point Remainder Single-Tile Stability and the Multi-Word Physical Memory Boundary (`manual derivation` / `NUM` + `MODEL`)**:
    With fixed obstacles and no external input, `(next ^ curr) == 0` detects a fixed point for the entire word. One `u64` holds 64 cells and an `AVX-512` vector holds eight such words. A 32-thread GPU warp covers 2,048 cells when each thread handles one word. Beyond register capacity, memory traffic and scheduling constrain throughput. An active wavefront mask can track tiles with local changes or incoming boundary updates.
+
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="xor-fixedpoint-halt-and-active-wavefront" height="500"}
+Fixed-point remainder stability and active-wavefront scheduling (`OMEGA//CHAIR-EXEC64` · `xor-fixedpoint-halt-and-active-wavefront`): detects single-tile stability via `(next ^ curr) == 0` under fixed obstacles and inputs, and models multi-tile active-wavefront tracking (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -140,6 +156,10 @@ To contrast a **pseudo-stereoscopic single-head address-mapped tape machine** ag
    | **`bit 21` Pinhole Maze Cost** | $704$ cell writes $+$ long-stride head-rewind steps | **$11 \times 64 = 704$ steps** of loop iteration & address decoding | **`11` logical updates** of branchless six-direction guarded bitwise stencils (`49-bit` fixed point) |
    | **Cross-Scale Communication** | Heap pointers or long-distance tape rescanning | Recursive coordinate-stack conversions | **`0x330033 << 42` locks `bit 42..63` window**. `PEXT` extracts the window bits. After the budgeted child rounds, `PDEP` deposits the summary |
    | **Fixed-Point Halting Check** | Full-tape head traversal checking dirty flags | `64`-element loop accumulating change booleans (`+64` steps) | **One extra round and a word comparison `(next ^ curr) == 0` detect single-tile stability with fixed inputs** |
+
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="bit21-cutvertex-pinhole-maze-11vs704" height="500"}
+The `bit 21` cut-vertex pinhole 3D maze race (`OMEGA//CHAIR-EXEC64` · `bit21-cutvertex-pinhole-maze-11vs704`): three-slab diaphragm `0x0000000F0FD000F0` leaves `bit 21` as its sole opening and a cut vertex of the maze (`8` front-vestibule cells when closed); with `bit 21` open, `11` word-parallel logical updates match `704` single-head cell updates on all `49` open cells `0xFFFFFFF0F02FFF0F` (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -197,3 +217,9 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 Both implementations produce the same sequence of states in the pinhole maze. The serial implementation uses `704` cell updates and the word-parallel implementation uses `11` full-field logical updates. The mask `0x0000000000330033 << 42` identifies the eight-bit window used by `PEXT` and `PDEP` for parent–child exchange.
 
 Once a native `ChairTile64` engine strips away single-head scan and carry pseudo-time inside a single `u64`, an immediate compiler-design question follows: **Can existing imperative and functional software—written with `for` loops, `if-else` jumps, and 1D carry arithmetic—be automatically compiled onto `OQR-64` / `ChairTile64`, which loops collapse in parallel rounds, and which dependencies constrain each kernel?** We answer this systematically in [§38.44, *Spatial-Lifting Compilation to `OQR-64`, Translation Validation, and the $\mathbf{NC}$ vs. $\mathbf{P}$-Complete Boundary*](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md).
+
+<a id="chair-exec64-full-lab"></a>
+
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" height="620"}
+Full interactive laboratory (`OMEGA//CHAIR-EXEC64`): unites all five `ChairTile64` parallel execution experiments—`tape-pseudo-time-vs-u64-swar-lightcone` (free 3D light-cone `9` logical rounds vs. `576` serial cell steps), `six-wall-antibleed-384-stencil` (five `popcount = 48` explicit face masks plus `-Z` unsigned right-shift truncation retaining `288` directed edges), `bit21-cutvertex-pinhole-maze-11vs704` (`bit 21` cut-vertex pinhole maze `11` rounds vs. `704` steps), `bit42-window-shift-pext-pdep-throat` (`0x330033 << 42` window shift and `0xF7` summary writeback under $r_{\mathrm{child}} = 3$), and `xor-fixedpoint-halt-and-active-wavefront` (`(next ^ curr) == 0` stability check and active-wavefront scheduling)—with 3D orbit controls, `NUM`/`MODEL` lenses, and the memory-wall `OPEN` evidence drawer.
+:::
