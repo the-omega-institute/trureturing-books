@@ -386,9 +386,27 @@ $$
 |V_{P,F}(\epsilon)-V_{Q,G}(\epsilon)|
 \le \frac{\epsilon}{\epsilon+C}D+\frac{C}{\epsilon+C}M_{\mathrm{read}}.
 $$
-这里的存活条件对剖面齐次。若含给定的残差项，则要另行控制该项，才能在同一容差下比较。 [同容差比较](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
+这里的存活条件对剖面齐次。 [同容差比较](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
 
 当 $L=\log(1/\epsilon)$、$M_{\mathrm{read}}=O(L^{2-s})$ 时，若 $D=o(L^{1-s})$ 且 $C=o(\epsilon/L)$，替换这一齐次优化所产生的误差便为 $o(L^{1-s})$。对实际加权参考测度仍需构造同时满足两条速率的耦合，并把含残差的优化误差控制到所需精度。
+
+给定共同的外部残差 \(R(t)\)，记 \(V_{P,F,R}(\epsilon)\) 为将生存约束改为对每个 \(t\ge0\) 有 \(|R(t)+\int K_t h\,dP|\le\epsilon\) 后的同一最优值。假设两个边缘测度各有一个剖面，在容差 \(\epsilon-\delta\) 下满足相同的幅度上界、零带号总质量和两侧质量预算，其中 \(\delta>0\)。记 \(M=\Delta(\int |F|\,dP+\int |G|\,dQ)\)，沿用同一耦合代价 \(C,D\)，则
+$$
+\bigl|V_{P,F,R}(\epsilon)-V_{Q,G,R}(\epsilon)\bigr|
+\le \frac{\delta}{\delta+C}D + \frac{C}{\delta+C}M .
+$$
+
+把容差为 \(\epsilon\) 的源剖面输运到目标边缘，所得剖面的容差为 \(\epsilon+C\)。再与目标边缘上容差为 \(\epsilon-\delta\) 的剖面混合，权重分别为 \(\delta/(\delta+C)\) 和 \(C/(\delta+C)\)。两项含有相同残差，混合后恢复原容差。零带号总质量由线性保持，幅度上界与两侧质量预算由凸性保持。带号尾部绝对值积分的反三角不等式，以加入剖面的矩界和原目标值被缩去的比例控制损失。取上确界并交换两个边缘测度，即得双向比较。 [预设残差下的同容差比较](lean:D5/S3/Geometry/ProbabilityTransport/PrescribedSurvivalResidual.same_tolerance_of_slack)
+
+严格尾部的应用中，若可行余量满足 \(\delta\ge\eta\epsilon\)，其中 \(\eta>0\) 固定，则 \(D=o(L^{-2})\)、\(C=o(\epsilon/L)\) 与 \(M=O(L^{-1})\) 给出 \(o(L^{-2})\) 的最优值差。
+
+若校正与残差分居截点两侧，余量可以直接判定。取 $c>0$，设两条校正参考律均支撑于 $(0,c]$，且 $R(t)=\int K_t(w)g(w)\,dQ_*(w)$，其中 $Q_*$ 支撑于 $[c,\infty)$，$g$ 关于 $Q_*$ 可积。校正的总质量为零，因此它在 $t=0$ 的贡献为零。在 $t\ge c$ 时，校正支撑上的核恒为零。反过来，$R$ 在 $[0,c]$ 上是仿射函数，绝对值至多为两端绝对值中的较大者。两个分部预算非负时，零校正于是达到最小一致误差
+$$
+E_*=\max\left\{|R(0)|,\sup_{t\ge c}|R(t)|\right\}.
+$$
+给定 $\delta>0$，两条校正参考律都具有余量 $\delta$ 当且仅当 $E_*\le\epsilon-\delta$。特别地，给定固定比例 $\eta>0$，只需检验 $E_*\le(1-\eta)\epsilon$ 即可取得 $\eta\epsilon$ 的正余量。残差测度与校正参考律均可在 $c$ 处有原子。若残差来自时刻 $1,2$ 上系数分别为 $1,-1$ 的两个原子，取 $c=2$，则 $R(0)=0$ 且 $t\ge2$ 时 $R(t)=0$，但 $R(1)=-1/2$。因此残差测度在截点以下有质量时，这些读数可能不足以判定误差。这个例子在密度上限为零时的最小一致误差为 $1/2$。 [分离支撑下的可行性判据](lean:D5/S3/Geometry/ProbabilityTransport/SeparatedSurvivalResidual.admissible_iff_cutoff_tests)
+
+在下文的严格尾部量化中取 $c=w(H)$。只要量化点也满足 $u>H$，原律和量化后的扇区时间律都支撑于 $(0,c]$。若固定残差来自 $u\le H$ 的保留部分，其时间测度支撑于 $[c,\infty)$。这给出了同容差比较所需的余量检验。
 
 #### 保留原始读出的有限近似
 
