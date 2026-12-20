@@ -118,6 +118,49 @@ $$
 2. **不弱于单次写入**。没有冲突时 $d = \mathtt{0}$，两种规则逐步相同；上例“先证后连”的次序在此被接受（$d = \mathtt{0x5555555555555555}$），$Q$ 并入 $\mathsf{Const}_1$ 类。
 3. **单调**。一条被接受的调用，在此后又合并了任意多对等价类的状态下重发，只需先去掉切口中因新合并而重合或落入常量类的线，仍被接受。理由是：新调用中掩码之外的每个槽位都给出一组与锥内各门相容的真值；按旧切口各线的取值把它读成旧调用的一个槽位，旧求值在该槽位上逐步与这组真值一致，所以该槽位也在旧掩码之外，目标对在其上相等。
 
+冲突掩码的裁决还可以说得更确切：它恰好给出这次调用查看过的局部数据所能推出的全部结论（`手工推导`）。设一条调用通过了门禁并走完了锥。给被触及的各类（两个常量类、切口各线所在的类与锥内各门所在的类）各指定一个真值，称这样的指派 $\beta$ 是**相容的**，如果它给两个常量类分别取 $0$ 与 $1$，并且对锥内每一门 $g_r = \operatorname{NAND}(a_r, b_r)$ 都有 $\beta(R_r) = \operatorname{NAND}\bigl(\beta(\operatorname{repr}(a_r)),\, \beta(\operatorname{repr}(b_r))\bigr)$。相容指派与掩码之外的槽位一一对应：槽位 $m < 2^k$ 在掩码之外（$d$ 的第 $m$ 位为 $0$）时，它对应 $\beta_m(R) := (\sigma[R])_m$。一方面，在这样的槽位上，每一门算出的位都与其所在类持有的位相同，所以 $\beta_m$ 相容。另一方面，相容的 $\beta$ 在切口各线上的取值拼出一个槽位 $m$，沿锥归纳即得 $\beta = \beta_m$，并且没有一次核验在该槽位上相异，即 $m$ 在掩码之外。于是对被触及的任意两类 $U, V$，
+
+$$
+\bigl(\sigma[U] \oplus \sigma[V]\bigr) \mathbin{\&} \neg d = \mathtt{0}
+\quad\Longleftrightarrow\quad
+\text{每个相容指派 } \beta \text{ 都满足 } \beta(U) = \beta(V).
+$$
+
+右边说的是：$U$ 与 $V$ 相等，是锥内各门的定义方程连同已有的类合并的命题逻辑推论。被冲突掩码拒绝的一对，必有一个相容指派把二者分开，单凭这次调用查看的门与类无从断定它们相等。单次写入规则则只在全部 $2^k$ 个槽位都相容时才作裁决。
+
+单次调用上冲突掩码更强，整份证书上却不然（`手工推导`）：**从全体导线各自成类的初始状态出发，冲突掩码证书得到的每一次合并，单次写入证书都能得到，调用数与门数只增加线性倍。** 下文说“以某些导线为切口”，均指取它们所在类的代表元，去掉常量类并去重。障碍在于，一个门所在的类一旦并入别的类，这个门就可能再也无法在单次写入规则下求值；办法是趁它独自成类时留一份副本。对冲突掩码证书中的每一门 $g = \operatorname{NAND}(a, b)$，在它设立之时（原电路的门则在一切调用之前）追加**影子门** $s_g := \operatorname{NAND}(a, b)$ 与**转发门** $f_g := \neg\neg g$，并以 $a, b$ 为切口、锥 $[g, \neg g, f_g, s_g]$、目标对 $(s_g, f_g)$ 调用一次。此时 $g$ 独自成类，调用必通过。此后 $s_g$ 所在的类只再并入下述辅助门，不与证书中任何导线所在的类合并，于是 $s_g$ 始终可由 $a, b$ 求值，$f_g$ 始终可由 $g$ 所在的类求值。下述辅助门自身不再配影子门。
+
+无冲突的调用原样照发。设一条冲突掩码调用的切口为 $\mathcal{C}$，冲突发生在门 $g_i = \operatorname{NAND}(a_i, b_i)$（$i = 1, \dots, c$，所在类 $R_i$）上，目标对为 $(u_j, v_j)$（$j = 1, \dots, p$）；锥中重复出现的门只重算出同一个字，不妨设每个门只出现一次。对 $a_i, b_i, g_i, u_j, v_j$ 所在的每个类 $R$ 取一根导线 $T_R$：常量类取常量线，切口线所在的类取该切口线，其余的类新设一棵选择树，它以 $\mathcal{C}$ 各线为选择端、以 $\sigma[R]$ 的 $2^k$ 个槽位为常量叶，输出再经两次取反引出，使 $T_R$ 总是一根新导线。再新设
+
+$$
+N_i := \operatorname{NAND}(T_{a_i}, T_{b_i}),\qquad
+E_i := \neg\bigl(T_{R_i} \oplus N_i\bigr),\qquad
+X := E_1 \wedge \dots \wedge E_c,\qquad
+H_j := T_{u_j} \wedge X,\quad H'_j := T_{v_j} \wedge X,
+$$
+
+其中 $T_w$ 是导线 $w$ 所在类的那根 $T$，每个目标对各有自己的一对 $H_j, H'_j$。在切口 $\mathcal{C}$ 上，$T_R$ 的字是 $\sigma[R]$，$E_i$ 的字是第 $i$ 次冲突相异位的取反，$X$ 的字是 $\neg d$，$H_j$ 与 $H'_j$ 的字分别是 $\sigma[\operatorname{repr}(u_j)] \mathbin{\&} \neg d$ 与 $\sigma[\operatorname{repr}(v_j)] \mathbin{\&} \neg d$。然后依次发出下列单次写入调用：
+
+1. 切口 $\mathcal{C}$，锥为全部新设的门，目标对 $(H_j, H'_j)$。新门都独自成类，不起冲突；两字相等正是冲突掩码的裁决条件。
+2. 切口 $\mathcal{C}$，锥为原锥中首次给所在类赋值的那些门，后接各选择树的门，目标对为每棵选择树的 $T_R$ 与首次给 $R$ 赋值的门。每个类只被写一次，不起冲突；此后 $T_R$ 落在类 $R$ 中。
+3. 对每个 $i$ 发两条。第一条以 $a_i, b_i$ 为切口，锥 $[s_{g_i}, N_i]$，目标对 $(N_i, s_{g_i})$：二者的输入逐类相同。第二条以 $g_i$ 为切口，锥为 $\neg g_i$、$f_{g_i}$ 与 $E_i$ 的各门，目标对 $(E_i, \mathsf{Const}_1)$：$f_{g_i}$ 把 $g_i$ 所在类的字写入影子门所在的类，$T_{R_i}$ 与 $N_i$ 于是取得同一个字，$E_i$ 算出全一字。
+4. 空切口，锥为 $X$ 的各门，目标对 $(X, \mathsf{Const}_1)$（$c = 1$ 时 $X$ 就是 $E_1$，这一步为空）。
+5. 对每个 $j$（$u_j$ 与 $v_j$ 此时已同类则略过）发两条：先对所在类非常量的一侧，再对另一侧。对 $u_j$ 一侧，以 $u_j$ 为切口，锥为 $H_j$ 的各门，目标对 $(H_j, u_j)$；对 $v_j$ 一侧把 $H_j$ 换成 $H'_j$。此时 $X$ 是常量 $1$，$H_j$ 算出的字与 $T_{u_j}$ 相同，也就与 $u_j$ 相同。第一条把 $H_j, H'_j$ 所在的类并入一侧，第二条再把它并入另一侧，$u_j$ 与 $v_j$ 于是同类。
+
+影子门的调用与第 1 至 5 步的调用中，被求值的每个门所在的类都是首次赋值，因此全部通过。第 5 步的次序保证第二条调用时 $H_j, H'_j$ 所在的类仍非常量类；冲突掩码证书保真，$\mathsf{Const}_0$ 与 $\mathsf{Const}_1$ 不会同类，这一次序总能排出。做完之后，证书原有导线之间恰好多了各对 $u_j$ 与 $v_j$ 的合并，影子门所在的类只多了 $N_i$。一条有 $c$ 次冲突、$p$ 个目标对的调用换成至多 $3 + 2c + 2p$ 条，新增门数是 $c$ 与 $p$ 的线性函数，系数只依赖切口宽度的上限。
+
+有了这两点，`OQR-0` 作为证明系统的强度可以定位（`手工推导`；所引证明复杂性结论属 `文献结果`，未在本书形式化）。把公式按 $\neg A := \operatorname{NAND}(A, A)$、$A \to B := \operatorname{NAND}(A, \neg B)$ 设成导线，一份证书就是设门与调用的一张列表，它证明公式为重言式，如果公式的顶线在末态中落入 $\mathsf{Const}_1$ 类。在这个意义下，**两种规则下的 `OQR-0` 都与[§38.29](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md) 的扩展弗雷格系统 `EF` 互相多项式模拟**。取以 $\neg$、$\to$ 为联结词、三条公理模式（各含至多三个元变元）与假言推理一条规则的弗雷格系统；换成别的联结词与公理组，扩展弗雷格系统之间互相多项式模拟，最短证明的长度只差多项式倍［Reckhow 1976；Cook & Reckhow 1979，定理 4.5］。三个方向分述如下。
+
+- **`EF` 到冲突掩码。** 把证明中出现的每个子公式设成一根导线，相同的子公式共用一根，扩展变元 `[设 X ↔ φ]` 直接取 $\varphi$ 的导线，扩展公理于是成为 $\varphi$ 一根线上的重言式。公理模式的每个实例是至多三个子公式上的重言式：以这几根线为切口、公理骨架的门为锥、目标对（顶线，$\mathsf{Const}_1$）调用一次，由上面的等价式必被接受，骨架中的门与切口线同类时也不例外。假言推理由 $A$ 与 $A \to B$ 得 $B$：此时 $A$ 与 $I = \operatorname{NAND}(A, \neg B)$ 已在 $\mathsf{Const}_1$ 类，以 $B$ 为切口、锥 $[\neg B, I]$、目标对 $(B, \mathsf{Const}_1)$ 调用一次，相容指派都满足 $\beta(B) = 1$。证明的每一行只花一次调用。
+- **冲突掩码到单次写入。** 即上面的影子门构造；反过来，无冲突的单次写入调用本身就是冲突掩码调用。
+- **`OQR-0` 到 `EF`。** 为每根导线 $w$ 引入一个扩展变元 $y_w$（两根常量线取 $\top := p \to p$ 与 $\bot := \neg\top$），门的定义就是扩展公理，并始终为每根导线保有 $y_w \leftrightarrow y_{\operatorname{repr}(w)}$ 的证明，每次合并后重新导出。对一次调用，按切口变元的 $2^k \le 64$ 种取值分情形：在情形 $m$ 下沿锥逐门导出 $y_R \leftrightarrow (\sigma[R])_m$，每一步只用到常数条已有的行；某次核验在第 $m$ 位相异时，情形 $m$ 被推翻。掩码之外的情形都给出目标对两侧相等，掩码之内的情形都已被推翻，合起来得到 $y_u \leftrightarrow y_v$。最后由顶线的 $y$ 恒真沿公式结构展开回公式本身。全部行数是证书规模的多项式。
+
+这与“扩展弗雷格系统本质上是在电路上运作的弗雷格系统”这一熟知事实一致：电路弗雷格系统与 `EF` 多项式等价［Jeřábek 2004，引理 2.4、2.5］。由 `EF` 证明得到一条每步只改动局部、可用真值表核对的等价电路链，已见于［Jain & Jin 2022，引理 1］与［Krajíček 2026，定理 3.3］。这里给出反方向的显式构造，并说明单次写入与固定宽度的切口都不损失强度。由此有三条推论。
+
+1. **切口宽度的门槛是 3。** 上面的模拟只用到至多三线的公理实例与单线的假言推理，影子门构造各步的切口不超过原调用的宽度与 `2` 之中较大者，所以把宽度上限从 `6` 降到 `3`，系统仍与 `EF` 多项式等价。降到 `2` 则不再完备（`手工推导`）：把三根输入线上分配律的两侧 $x \wedge (y \vee z)$ 与 $(x \wedge y) \vee (x \wedge z)$ 按 $p \wedge q := \neg\operatorname{NAND}(p, q)$、$p \vee q := \operatorname{NAND}(\neg p, \neg q)$ 各设成网表，则无论追加多少门，两种规则下这两根输出线都不会同类。取法诺平面的七个点，令 $M$ 由 $0$、$1$ 与各点 $a$ 及其补 $a'$ 共 `16` 个元素组成（$0' = 1$），与非运算规定为 $0 \mid x = 1$，$1 \mid x = x \mid x = x'$，$x \mid x' = 1$，对不同的两点 $a, b$ 则 $a \mid b = 1$，$a \mid b' = a'$，$a' \mid b' = c'$，其中 $c$ 是 $a, b$ 所在直线上的第三点。每条直线连同 $0, 1$ 给出一个 `8` 元布尔代数，$M$ 中任意两个元素都落在其中某一个里。把各输入线在 $M$ 中任意赋值、各门按 $M$ 的与非求值：切口至多两线，其取值落在某个 `8` 元布尔代数 $B$ 里，二元真值表字按这两个取值代入就是到 $B$ 的布尔同态，沿锥归纳可知每个类的值都是其真值字的像，核验相异位之像为 $0$，所以被合并的两类在 $M$ 中取值相同。而取三个不共线的点 $x = e$，$y = a$，$z = b$，左侧 $L$ 取值 $e$，右侧 $R$ 取值 $0$。把两侧再按 $\neg$、$\to$ 连成等价式 $\neg\bigl((L \to R) \to \neg(R \to L)\bigr)$，其顶线在这组赋值下取值 $e' \neq 1$，进不了 $\mathsf{Const}_1$ 类：分配律这条重言式在二线切口下没有证书。
+2. **短证明都有短证书，下界同样难。** 凡有多项式长度 `EF` 证明的重言式族，都有多项式规模的 `OQR-0` 证书；对显式重言式族证明 `OQR-0` 证书规模的超多项式下界，等价于证明 `EF` 的同类下界，后者是 [@prob-ch38-ef-proof-automatability-and-unrelativized-separation] 第 1 款的开放问题。
+3. **没有通用的高效架桥算法。** 上述互译都可在多项式时间内算出。所以若有算法对一切实例都能在公式长度与最短证书规模之和的多项式时间内找出 `OQR-0` 证书，`EF` 也可自动寻证。按［Krajíček & Pudlák 1998］与［Bonet, Pitassi & Raz 2000，定理 1.1］，除非 RSA 可被多项式规模电路攻破，这不可能。针对特定电路族的专用流程不受此限，[@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb] 第 1 款问的正是乘法器这一族。
+
 ---
 
 ## 38.46.3 跨越 $2^{192}$ 状态深渊：`64-bit`（`192` 线、`66` 输出位）三数加法器 `(A + B) + C == R + Q_wide` 的 `14` 门 `Posit[X]` 五线滑窗核验与三代 TCB 总表 {#sec-ch38-46-3}
@@ -225,22 +268,21 @@ $$
 | **`64-bit` 全位宽加法器等价（$2^{192}$ 态）** | $A+B+C=R+Q_{\mathrm{wide}}$，`192` 根输入线，$Q_{\mathrm{wide}}$ 为 $65$ 位并保留 $q_{64}$，每片 $23 + 23 + 14 = 60$ 门，滑窗切口首拍 `3` 线、余拍 `5` 线 | **`3,840` 枚 `NAND` 门**（总导线 `4,034`），**`128` 次 `EvalMerge6` 调用**，**`66 / 66` 输出位** 100% 零公理合并 |
 :::
 
-::: {.problem #prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb title="64-bit 华莱士／达达乘法器自动 6 线切口分解算法、时序状态机归纳不变量 Posit[X] 综合、物理硅片固化 OQR-0 信任根验证与单次写入规则的证明强度（OPEN）"}
-将 `OQR-0` 从算术加法树与编译局部窗口推广至任意工业级软硬件形式化验证栈时，四项前沿课题严格保持开放（`OPEN`）：
+::: {.problem #prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb title="64-bit 华莱士／达达乘法器自动 6 线切口分解算法、时序状态机归纳不变量 Posit[X] 综合、物理硅片固化 OQR-0 信任根验证（OPEN）"}
+将 `OQR-0` 从算术加法树与编译局部窗口推广至任意工业级软硬件形式化验证栈时，三项前沿课题严格保持开放（`OPEN`）：
 
 1. **大位宽硬件乘法器（Wallace / Dadda Tree）的全自动 $\le 6$ 线 `Posit[X]` 切口分解**：[§38.46.3](#sec-ch38-46-3) 第 4 款对三行分组已知的字级进位暂存树给出了显式的五线证书。通用 64 位整数与浮点乘法器存在深层跨列进位交织（使朴素 SAT／BDD 验证常陷入指数爆炸）。从拍平或经综合优化的门级网表中逆向识别半加器与全加器已有方法［Mahzoon, Große & Drechsler 2019］；仍然开放的是其后的一步：无需人工提示，把识别出的结构（含位级达达压缩树、布斯编码与并行前缀加法器）自动转换成宽度恒 $\le 6$ 的 `Posit[X]` 中间进位桥序列及其调用次序，这仍是电子设计自动化（EDA）的核心难题；
 2. **无界时序电路与循环不变量的纯求值归纳接口**。`OQR-0` 只在至多包含六个规范导线类的合法切口上直接求值。核验更宽的组合锥或有限拍的展开时，须将其分解为合法切口，并核实局部结果能推出所声称的等价性。如何借助良基时序归纳和自动不变量综合将核验扩展至无界时序状态机，仍是开放问题。
 3. **CPU／FPGA 物理微码与制造层信任根（Silicon Root of Trust）**：`OQR-0` 模型信任电路规格、输入绑定与求值实现。物理执行还依赖底层芯片 ALU 的 64 位 `AND`／`NOT` 晶体管门阵无硬件木马。如何在开源工艺节点上实现可光学审计的硬化 `OQR-0` 校验核尚待流片验证。
-4. **单次写入规则的证明强度**：[§38.46.2](#sec-ch38-46-2) 的冲突掩码变体接受单次写入规则接受的每条调用，并多接受一些调用。若只允许单次写入规则，但可任意追加 `PositNand` 导线并重排调用次序，是否总能得到同样的合并结论，且调用数与新增门数相对冲突掩码证书的调用数与门数至多增长多项式倍，即两种规则作为证明系统是否多项式等价，尚未确定。
 :::
 
 ::: {.remark #rem-ch38-oqr0-epistemic-boundary title="与非门功能完备性、MM0 证明内核、DRAT/LRAT 子句检查器及 AIG 6 线切口扫掠文献归属与四层认识论封账"}
 本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A199](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-208`］；外部数理逻辑、定理证明内核与 EDA 等价性检查文献归属第 3 款，64 位乘法器自动 6 线桥综合与流片级硬件信任根保持第 4 款及 [@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb] 的 `OPEN` 状态）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-oqr0-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-oqr0-divider-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
-2. **零浮点精确 `OQR-0` 真值表求值与加法器拉链账本（`手工推导` / `NUM`）**：六基棋盘 $B_0\dots B_5$ 的 `64/64` 正交完备性、假言推理的两次合并（非常量类用单线切口，常量类用空切口）、`OR` 对比 `XOR` 的 $\operatorname{ctz}(\mathtt{0x8888888888888888}) = 3$ 反例提取，以及每切片 $23 + 23 + 14 = 60$ 枚 `NAND` 门配 `2` 次 $\le 5$ 线 `EvalMerge6` 对任意三组 $W$ 位无符号输入核验精确整数恒等式 $A+B+C=R+Q_{\mathrm{wide}}$，其中扩宽进位保留 $q_W$，在 $W = 6$（`360` 门、`12` 次 `EvalMerge6` 调用、`8` 输出位）与 $W = 64$（`3,840` 门、`4,034` 导线、`128` 次 `EvalMerge6` 调用、`66` 输出位、覆盖 $2^{192}$ 输入态）上的完整合并核验（[@ex-ch38-oqr0-6wire-sliding-cutset-audit]）均以精确的 `u64` 真值表运算逐切口核验。$W=64$ 时投影至低 $64$ 位即得编译器的模 $2^{64}$ 恒等式。两条原语的保真不变量、单次写入核验对合并次序的依赖、冲突掩码变体的保真与单调性，以及进位暂存树对阵列乘法器的五线证书（调用数 $21n^2 - 38n - 16nL$，$n = 4, 8, 16, 32, 64$ 在单次写入规则下逐条执行通过）同属此层，未在本书形式化；
-3. **外部数理逻辑、证明检查器与 EDA 等价性核验文献归属（文献结果，未在本书形式化）**：单一与非门（Sheffer stroke）的布尔功能完备性归属 H. M. Sheffer（*A Set of Five Independent Postulates for Boolean Algebras, with Application to Logical Constants*, *Trans. Amer. Math. Soc.* 14(4), 1913）；Metamath Zero（`.mm0`／`.mmb`）极简公理证明检查框架归属 M. Carneiro（*Metamath Zero: The Cartesian Theorem Prover*, `arXiv:1910.10703`, 2019）；Tseitin 线性子句变换及 `DRAT`／`LRAT` 无公理子句反驳证书分别归属 G. S. Tseitin（1968）、N. Wetzler, M. J. H. Heule & W. A. Hunt Jr.（*DRAT-trim*, *SAT 2014*）与 L. Cruz-Filipe 等人（*Efficient Certified RAT Verification*, *CADE-26*, 2017）；有序二叉决策图（OBDD）、并查集等价合并及与门反相图（AIG）$k$-切口结构扫掠（FRAIGing / Cut Sweeping）分别归属 R. E. Bryant（1986）、R. E. Tarjan（1975）与 A. Mishchenko, S. Chatterjee, R. Jiang & R. K. Brayton（*FRAIGs: A Unifying Representation for Logic Synthesis and Verification*, 2005；*DAG-Aware AIG Rewriting*, *DAC 2006*）；阵列、对角与布斯乘法器上二次恒等式的多项式规模正则归结证明及华莱士树乘法器上同类恒等式的 $n^{O(\log n)}$ 规模证明归属 P. Beame & V. Liew（*Towards Verifying Nonlinear Integer Arithmetic*, *CAV 2017*, `arXiv:1705.04302`），归结演算不引入新变量，`PositNand` 则可为中间结构命名；乘法器网表中半加器与全加器的逆向识别归属 A. Mahzoon, D. Große & R. Drechsler（*RevSCA: Using Reverse Engineering to Bring Light into Backward Rewriting for Big and Dirty Multipliers*, *DAC 2019*）；输入无法激发的内部取值组合即可满足性（可控性）无关项，基于仿真与 SAT 的节点合并天然利用它们，见 S. M. Plaza, K.-H. Chang, I. L. Markov & V. Bertacco（*Node Mergers in the Presence of Don't Cares*, *ASP-DAC 2007*）；
-4. **`OQR-0` 纯求值零公理微内核模型与开放 EDA／硅片边界（`MODEL` / `OPEN`）**：五元微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$（[@def-ch38-oqr0-pure-eval-microkernel-model]）将二阶原砖 $\mathcal{B}_2$ 的 `u64` 6 线物理真值表与 `Posit[X]` 导线合并统一为等价核验引擎，依据所述电路语义运行，外加领域公理数为零，属 **`MODEL`**，冲突掩码变体是对其核验规则的一种改写，同属 **`MODEL`**；64 位乘法器全自动 $\le 6$ 线桥综合、无界时序状态机归纳扩展、硬化硅片信任根流片验证与单次写入规则的证明强度严格保持红色 **`OPEN`**（[@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb]）。
+2. **零浮点精确 `OQR-0` 真值表求值与加法器拉链账本（`手工推导` / `NUM`）**：六基棋盘 $B_0\dots B_5$ 的 `64/64` 正交完备性、假言推理的两次合并（非常量类用单线切口，常量类用空切口）、`OR` 对比 `XOR` 的 $\operatorname{ctz}(\mathtt{0x8888888888888888}) = 3$ 反例提取，以及每切片 $23 + 23 + 14 = 60$ 枚 `NAND` 门配 `2` 次 $\le 5$ 线 `EvalMerge6` 对任意三组 $W$ 位无符号输入核验精确整数恒等式 $A+B+C=R+Q_{\mathrm{wide}}$，其中扩宽进位保留 $q_W$，在 $W = 6$（`360` 门、`12` 次 `EvalMerge6` 调用、`8` 输出位）与 $W = 64$（`3,840` 门、`4,034` 导线、`128` 次 `EvalMerge6` 调用、`66` 输出位、覆盖 $2^{192}$ 输入态）上的完整合并核验（[@ex-ch38-oqr0-6wire-sliding-cutset-audit]）均以精确的 `u64` 真值表运算逐切口核验。$W=64$ 时投影至低 $64$ 位即得编译器的模 $2^{64}$ 恒等式。两条原语的保真不变量、单次写入核验对合并次序的依赖、冲突掩码变体的保真与单调性、冲突掩码裁决与局部命题推论的等价、单次写入规则对冲突掩码证书的线性模拟、两种规则与扩展弗雷格系统的多项式等价及二线切口的不完备性，以及进位暂存树对阵列乘法器的五线证书（调用数 $21n^2 - 38n - 16nL$，$n = 4, 8, 16, 32, 64$ 在单次写入规则下逐条执行通过）同属此层，未在本书形式化；
+3. **外部数理逻辑、证明检查器与 EDA 等价性核验文献归属（文献结果，未在本书形式化）**：单一与非门（Sheffer stroke）的布尔功能完备性归属 H. M. Sheffer（*A Set of Five Independent Postulates for Boolean Algebras, with Application to Logical Constants*, *Trans. Amer. Math. Soc.* 14(4), 1913）；Metamath Zero（`.mm0`／`.mmb`）极简公理证明检查框架归属 M. Carneiro（*Metamath Zero: The Cartesian Theorem Prover*, `arXiv:1910.10703`, 2019）；Tseitin 线性子句变换及 `DRAT`／`LRAT` 无公理子句反驳证书分别归属 G. S. Tseitin（1968）、N. Wetzler, M. J. H. Heule & W. A. Hunt Jr.（*DRAT-trim*, *SAT 2014*）与 L. Cruz-Filipe 等人（*Efficient Certified RAT Verification*, *CADE-26*, 2017）；有序二叉决策图（OBDD）、并查集等价合并及与门反相图（AIG）$k$-切口结构扫掠（FRAIGing / Cut Sweeping）分别归属 R. E. Bryant（1986）、R. E. Tarjan（1975）与 A. Mishchenko, S. Chatterjee, R. Jiang & R. K. Brayton（*FRAIGs: A Unifying Representation for Logic Synthesis and Verification*, 2005；*DAG-Aware AIG Rewriting*, *DAC 2006*）；阵列、对角与布斯乘法器上二次恒等式的多项式规模正则归结证明及华莱士树乘法器上同类恒等式的 $n^{O(\log n)}$ 规模证明归属 P. Beame & V. Liew（*Towards Verifying Nonlinear Integer Arithmetic*, *CAV 2017*, `arXiv:1705.04302`），归结演算不引入新变量，`PositNand` 则可为中间结构命名；乘法器网表中半加器与全加器的逆向识别归属 A. Mahzoon, D. Große & R. Drechsler（*RevSCA: Using Reverse Engineering to Bring Light into Backward Rewriting for Big and Dirty Multipliers*, *DAC 2019*）；输入无法激发的内部取值组合即可满足性（可控性）无关项，基于仿真与 SAT 的节点合并天然利用它们，见 S. M. Plaza, K.-H. Chang, I. L. Markov & V. Bertacco（*Node Mergers in the Presence of Don't Cares*, *ASP-DAC 2007*）；扩展弗雷格系统、证明系统间的多项式模拟及不同联结词集上扩展弗雷格系统的相互模拟归属 R. A. Reckhow（*On the Lengths of Proofs in the Propositional Calculus*, 博士论文, University of Toronto, 1976）与 S. A. Cook & R. A. Reckhow（*The Relative Efficiency of Propositional Proof Systems*, *J. Symbolic Logic* 44(1), 1979，定理 4.5）；电路弗雷格系统与扩展弗雷格系统的多项式等价归属 E. Jeřábek（*Dual Weak Pigeonhole Principle, Boolean Complexity, and Derandomization*, *Ann. Pure Appl. Logic* 129, 2004，引理 2.4、2.5）；由扩展弗雷格证明构造逐步局部可核对的等价电路链归属 A. Jain & Z. Jin（*Indistinguishability Obfuscation via Mathematical Proofs of Equivalence*, *FOCS 2022*，引理 1）与 J. Krajíček（*Extended Frege Proofs, Circuits and Rewriting*, `arXiv:2606.13367`, 2026，定理 3.3）；除非 RSA 可被多项式规模电路攻破，扩展弗雷格系统不具可行插值，归属 J. Krajíček & P. Pudlák（*Some Consequences of Cryptographical Conjectures for $S^1_2$ and EF*, *Inform. and Comput.* 140(1), 1998）；不具可行插值的证明系统不可自动寻证，归属 M. L. Bonet, T. Pitassi & R. Raz（*On Interpolation and Automatization for Frege Systems*, *SIAM J. Comput.* 29(6), 2000，定理 1.1）；
+4. **`OQR-0` 纯求值零公理微内核模型与开放 EDA／硅片边界（`MODEL` / `OPEN`）**：五元微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$（[@def-ch38-oqr0-pure-eval-microkernel-model]）将二阶原砖 $\mathcal{B}_2$ 的 `u64` 6 线物理真值表与 `Posit[X]` 导线合并统一为等价核验引擎，依据所述电路语义运行，外加领域公理数为零，属 **`MODEL`**，冲突掩码变体是对其核验规则的一种改写，同属 **`MODEL`**；64 位乘法器全自动 $\le 6$ 线桥综合、无界时序状态机归纳扩展与硬化硅片信任根流片验证严格保持红色 **`OPEN`**（[@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb]）。
 :::
 
 ---
