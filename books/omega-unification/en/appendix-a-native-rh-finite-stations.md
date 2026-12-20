@@ -207,3 +207,51 @@ Use the fixed mount of left multiplication by $\bar i$ and prepare the scaled im
 The replay verifies all pairwise squared-distance identities and the word actions using exact rational and quadratic arithmetic. This mount conjugates the native left factor by a coordinate unit, preserving the original eight positive-scalar one-sided factors. All reached states, including intermediate word states, remain within $O(\sqrt{A_H})$ of $\bar i$, so their scalar heights are $O(\sqrt{A_H})$ and pairwise overlaps tend to one. On every prescribed nontrivial minor arc the squared scalar height is bounded by $2\max(a_0^2,b_0^2)/(1+P)$ for endpoint heights $a_0,b_0$ and overlap $P>0$. The arcs therefore lie in the strict physical regular belt for sufficiently short $H$. The target overlaps on these four-station witnesses have uniform error $O(H)$.
 
 Finally the minimum $E_{\mathrm{word}}(z)$ is the distance to a fixed set of matrices in the maximum-entry norm, and hence depends continuously on $z$. The same holds for $E_{\mathrm{letter}}$. On any compact subset of the strict normalized simplex disjoint from the corresponding classified zero set, the minimum of this continuous positive function is strictly positive. The uniform short-limit formula gives a corresponding positive lower bound proportional to $A_H$ for all sufficiently short horizons. This includes arbitrary variation of the clock gaps within such compact subsets.
+
+## Sharp native four-station minimax for nonuniform gap ratios
+
+`ARGUED / CERT` Use the same corrected full RH kernel $K$, mass $M=K(0)$ and positive loss $U=M-K$. For three consecutive positive station gaps $h(g_1,g_2,g_3)$ let $m_{ij}$ be the corresponding pairwise separation in units of $h$, and let $e_g(h)$ be the minimum possible maximum absolute error of the six Gram entries using one unit-quaternion preparation and three arbitrary finite native words as chronological blocks. For the nonuniform leading-admissible ratios there are sharp next-order laws
+
+$$\begin{aligned}
+e_{(1,2,1)}(h)&=\frac{h}{2M}\left[\frac{12}{7}\log(4/3)+o(1)\right],\\
+e_{(2,1,1)}(h)=e_{(1,1,2)}(h)&=\frac{h}{2M}\left[\frac45\log4+o(1)\right].
+\end{aligned}$$
+
+In particular all three patterns have strictly positive native error throughout some sufficiently short positive interval, even with arbitrary finite words. The projective absolute-overlap model has the same sharp asymptotics.
+
+Write $L=\log(1/h)$ and $\alpha=1/(2M)$. The target pair deficits have expansion $U(mh)/M=\alpha h[mL-m(\log m+2c_0)]+O(h^2)$ for the finitely many fixed pair lengths $m$. As in the equal-station theorem, finiteness of the native Hurwitz action group localizes any sequence of $O(h)$ errors along $h\to0$ to fixed cumulative actions admitting a common fixed preparation $Q_*$. In coordinates $Q=Q_*(w+v)$ their action on imaginary vectors is by tetrahedral rotations $R_i$, with $R_0=I$. The exact native deficit forms are
+
+$$q_{ij}(v)=\tfrac12\|(R_i-R_j)v\|^2.$$
+
+The four rotations are distinct because each target deficit is asymptotic to a positive multiple of $hL$. Their common invariant subspace is zero since four distinct tetrahedral rotations cannot share a fixed nonzero vector. Thus the sum of the three forms $q_{0j}$ is positive definite and $v=O(\sqrt{hL})$. Passing to a subsequence, $u=v/\sqrt{\alpha hL}$ converges to $u_0$ with $q_{ij}(u_0)=m_{ij}$.
+
+The consecutive increments $R_i u_0-R_{i-1}u_0$ are an orthogonal basis with squared lengths $2g_i$, by the additive leading squared distances. The equal vertex radii imply that the first vertex is minus one half of the sum of these increments, and the final vertex is its negative. Hence $R_3$ is a tetrahedral half-turn. Signed-coordinate permutation conjugation normalizes the tetrahedral rotation group and permits $R_3=D=\operatorname{diag}(-1,-1,1)$ and $u_0=(x,y,0)$ with $x,y\ge0$.
+
+The exact finite replay `rh-four-station-nonuniform-minimax/replay.py` enumerates $R_1,R_2$ among the twelve signed cyclic-coordinate permutations with positive sign product. The six leading equations are linear in $(x^2,y^2,xy)$. For both patterns their only consistent triples are $(1,1,\pm1)$. Thus sign normalization gives $u_0=(1,1,0)$ and exactly four normalized rotation schedules for each pattern. They are the conjugates of the following prototypes by swapping the first two coordinates and reflecting the third coordinate. Define $P(x,y,z)=(z,x,y)$, $Q(x,y,z)=(-z,-x,y)$, $E=\operatorname{diag}(-1,1,-1)$ and $T(x,y,z)=(-y,-z,x)$. Use rotations $(I,P,Q,D)$ for $1:2:1$ and $(I,E,T,D)$ for $2:1:1$. The associated leading vertices are respectively
+
+$$(1,1,0),(0,1,1),(0,-1,1),(-1,-1,0),\qquad (1,1,0),(-1,1,0),(-1,0,1),(-1,-1,0).$$
+
+In pair order $(01,12,23,02,13,03)$ the derivatives of the exact homogeneous quadratic deficit maps at $u_0$, on perturbations $(X,Y,Z)$ and with $S=X+Y$, are
+
+$$\begin{aligned}
+J_{121}(X,Y,Z)&=(S-2Z,4X,S-2Z,3S,3S,4S),\\
+J_{211}(X,Y,Z)&=(4X,S+2Z,S-2Z,3S,4Y,4S).
+\end{aligned}$$
+
+Both maps have rank three and all normalized schedule conjugates have the same respective tangent images. Since $q(u)-q(u_0)=O(1/L)$ for a sequence with $O(h)$ error, full column rank and the quadratic Taylor expansion imply $\|u-u_0\|=O(1/L)$. The secondary residual in units $\alpha h$ is therefore $J(L(u-u_0))+(m_{ij}(\log m_{ij}+2c_0))_{ij}+O(1/L)$. Homogeneity gives $Ju_0=2(m_{ij})_{ij}$, so the shared linear cusp coefficient $c_0$ is absorbed by a radial perturbation. The sharp coefficient is the maximum-norm distance from $(-m_{ij}\log m_{ij})_{ij}$ to the corresponding tangent image. Compactness of the finite schedules gives a lower bound for the full native minimax through these localizations. Conversely every tangent vector $Jz$ is attained asymptotically by $u_h=u_0+(z-c_0u_0)/L$, $v_h=\sqrt{\alpha hL}u_h$, $w_h=\sqrt{1-\|v_h\|^2}$ and the displayed reachable rotations.
+
+For $1:2:1$, the pair lengths are $(1,2,1,3,3,4)$. Given $S$, choose $Z=S/2$, $X=-\log2/2$ and $Y=S-X$, exactly matching the length-one and length-two correction rows. The remaining maximum error is $\max(|3S+3\log3|,|4S+4\log4|)$. Every perturbation is bounded below by this maximum from the corresponding rows. Its minimum has opposite equal errors at $S=-(3\log3+4\log4)/7$ and equals $(12/7)\log(4/3)$.
+
+For $2:1:1$ the pair lengths are $(2,1,1,3,2,4)$. Averaging the two length-one errors and the two length-two errors gives the lower bound $\min_S\max_{j=1,2,3,4} j|S+\log j|$. It is attained for fixed $S$ by $Z=0$ and $X=Y=S/2$. The first and fourth terms give the lower bound $(4/5)\log4$ with equality at $S=-(4/5)\log4$. At this point the middle two errors lie strictly below the bound, using the exact integer inequalities $4^4>3^5$ and $4^8<3^{15}$ for the length-three comparison. Reversal of the station order gives $1:1:2$ with the same arbitrary-word optimum.
+
+For explicit attainment take diagonal bilateral factors $r$ on both sides from the eight original half-units. Their adjoint rotations, and their six-prime addresses from the original signed-component rule, give the following chronological blocks, with one Gram station after each block.
+
+| Gap pattern | Original address blocks |
+|---|---|
+| $1:2:1$ | $(30030)$, $(1,14)$, $(462)$ |
+| $2:1:1$ | $(1,65)$, $(2145)$, $(65)$ |
+
+Exact multiplication recovers the stated cumulative rotation matrices. Each normalized leading schedule contains a half-turn step, between its second and third stations for $1:2:1$ and between its first and second stations for $2:1:1$. Each individual native letter localized at a common fixed preparation has order-three adjoint rotation, so the half-turn needs at least two letters. Thus four total letters are minimal with three nonempty blocks and the displayed words attain this bound. The phase-sign lifts in the projective model make all pairwise overlaps positive near the common limit, reduce its error to signed Gram error, and preserve membership in the finite enlarged Hurwitz action group. This establishes the stated projective version and exact short-interval exclusion. [Original six-prime address](lean:D5/S3/Quantum/AURICOmega/HurwitzPrimeRegisterSplice.address)
+
+
+The same sharp upper constructions admit the fixed physical mount of left multiplication by $\bar i$. Conjugate each diagonal left factor by $\bar i$ while retaining its right factor. This permutes the original six-prime addresses, and the mounted chronological blocks are $(2002),(15,210),(770)$ for $1:2:1$ and $(15,39),(143),(39)$ for $2:1:1$, verified in the supplementary exact replay. All intermediate word states approach $\bar i$, with scalar heights $O(\sqrt{hL})$ and overlaps tending to one. The normalized minor arcs therefore have squared height bounded by twice the maximal squared endpoint height and are strictly regular for sufficiently short $h$.

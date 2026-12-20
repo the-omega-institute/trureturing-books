@@ -108,6 +108,14 @@ Anchored on these declarations, the second and third theses of our epigraph—**
 
    - **Dimensionless equality of Girard solid-angle excess and boundary quarter-arc radian angle**: By Girard's spherical excess theorem (Girard 1629, `Literature`), on a $2$-sphere $S^2(R)$ of radius $R > 0$, $\mathcal{E}_{1/8}(R)$ has surface area $A(R) = (\frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{2} - \pi)R^2 = \frac{\pi}{2}R^2$ (dimensionless solid-angle measure $\Omega = \frac{A(R)}{R^2} = \mathbf{\frac{\pi}{2}}\;\mathrm{sr} = \frac{1}{8}\cdot 4\pi$), while each boundary quarter-circle has arc length $s(R) = \frac{\pi}{2}R$ (dimensionless central radian angle $\theta_{\mathrm{arc}} = \frac{s(R)}{R} = \mathbf{\frac{\pi}{2}}\;\mathrm{rad} = \frac{1}{4}\cdot 2\pi$; on the normalized unit sphere $R = 1$, both take numerical value $\frac{\pi}{2}$). Under our **`MODEL`** holographic reading, without invoking an asymptotic conformal boundary at infinity, on a single minimal circular-arc body "axes (boundary normals / quarter-arcs)" and "octant (3D cone / solid-angle bulk)" are already two faces of one orthonormal triad!
 
+::: {.theorem #thm-ch38-unit-spherical-octant-area title="Surface area of the closed positive unit octant" lean="D5/S3/Geometry/FiniteGeometry/SphericalOctantArea.SphericalOctantArea.positiveOctant_area"}
+On the Euclidean unit sphere in $\mathbb R^3$, take the closed positive octant $\{x:x_1,x_2,x_3\ge0\}$. Its area is $\pi/2$ under the surface measure induced by Euclidean volume through radial cones. For a measurable set on the unit sphere this measure is three times the volume of its cone with radial parameter in $(0,1)$.
+:::
+
+::: {.proof}
+Coordinate sign changes preserve Euclidean volume and permute the eight octants of the unit ball. The omitted coordinate planes and the spherical boundary have zero volume. Thus the cone occupies one eighth of the unit ball, and the radial formula gives $\frac{3}{8}\cdot\frac{4\pi}{3}=\frac{\pi}{2}$. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.theorem #thm-ch38-spherical-wall-chambers title="The two chambers incident to a coordinate wall" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_sub_chamber_iff D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_chambers"}
 On the unit sphere of a finite-dimensional real coordinate space, fix a wall by setting one coordinate to zero and assigning a sign to each remaining coordinate. A closed sign chamber contains that wall exactly when it agrees with every assigned sign. The two sign labels for the coordinate normal to the wall give two distinct chambers. Their intersection is precisely the wall. In three coordinates this gives the two octants sharing each coordinate wall.
 :::

@@ -108,6 +108,14 @@
 
    - **吉拉尔球面角超立体角与四分圆弧弧度的无量纲等值**：由吉拉尔球面角超定理（Girard 1629，`文献结果`），在半径为 $R > 0$ 的二球面 $S^2(R)$ 上，$\mathcal{E}_{1/8}(R)$ 的二维曲面面积为 $A(R) = (\frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{2} - \pi)R^2 = \frac{\pi}{2}R^2$（无量纲立体角测度 $\Omega = \frac{A(R)}{R^2} = \mathbf{\frac{\pi}{2}}\;\mathrm{sr} = \frac{1}{8}\cdot 4\pi$），而其每一条一维边界四分圆弧的弧长为 $s(R) = \frac{\pi}{2}R$（无量纲圆心弧度角测度 $\theta_{\mathrm{arc}} = \frac{s(R)}{R} = \mathbf{\frac{\pi}{2}}\;\mathrm{rad} = \frac{1}{4}\cdot 2\pi$；在归一化单位球 $R = 1$ 上数值同为 $\frac{\pi}{2}$）。在 **`MODEL`** 全息读法下，无需诉诸渐近无穷远共形边界，单枚极小圆弧体上“轴（边界法向／一维四分弧）与象限（三维卦限锥／二维立体角体）”本就是同一组正交三元组的正反两面！
 
+::: {.theorem #thm-ch38-unit-spherical-octant-area title="闭正八分体在单位球面上的面积" lean="D5/S3/Geometry/FiniteGeometry/SphericalOctantArea.SphericalOctantArea.positiveOctant_area"}
+在 $\mathbb R^3$ 的欧氏单位球面上，取闭正八分体 $\{x:x_1,x_2,x_3\ge0\}$。用欧氏体积通过径向锥定义的球面测度下，它的面积为 $\pi/2$。单位球面上可测集合的该测度，是其径向参数在 $(0,1)$ 内的锥的体积的三倍。
+:::
+
+::: {.proof}
+坐标变号保持欧氏体积，并置换单位球内的八个卦限。去掉的坐标平面与球面边界的体积为零。因此该锥占单位球体积的八分之一，按径向公式得到 $\frac{3}{8}\cdot\frac{4\pi}{3}=\frac{\pi}{2}$。完整证明由 Lean 内核检查。
+:::
+
 ::: {.theorem #thm-ch38-spherical-wall-chambers title="与坐标壁相接的两个卦限" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_sub_chamber_iff D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_chambers"}
 在有限维实坐标空间的单位球面上，固定一个坐标为零，并为其余坐标各指定一个符号，由此得到一面坐标壁。一个闭符号区域包含该壁，当且仅当其余坐标的符号都与该壁一致。垂直于壁的坐标的两种符号标签给出两个不同的闭区域，交集恰是该壁。在三维情形，每面坐标壁由这两个卦限共享。
 :::
