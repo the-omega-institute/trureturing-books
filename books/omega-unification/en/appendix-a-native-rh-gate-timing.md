@@ -513,6 +513,25 @@ For a fixed $t$, the error can decrease the difference by at most $\rho M_q(t)$.
 
 Positive mass at or above $r$ gives $M_q(t)=|t-q|$ for every competitor, so on an oriented band the same slope gaps determine the budget. For the single atom at $2$ on $[1,3]$ with weight $4$ and $q=2$, every $t\ge2$ has $M_q(t)=0$. For $t<2$, the residual gap is $2(2-t)$ and $M_q(t)=2-t$. The exact allowed budget is therefore $2$.
 
+#### When the carrier ends inside the band
+
+Assume $Q_*$ is a nonzero finite carrier on $[c,\infty)$ with $0<c\le l$, $Q_*([r,\infty))=0$, and $g$ is integrable and nonnegative almost everywhere on $(l,r)$. Let $s$ be the essential upper endpoint. This means $w\le s$ almost everywhere and $Q_*((x,\infty))>0$ for each $x<s$. The absolute hinge difference is continuous and nondecreasing in $w$. The zero upper-ray mass forces $s\le r$. The hinge difference at $s$ is therefore its carrier essential supremum, even if the carrier has no atom at $s$:
+$$
+M_q(t)=|\min(s,t)-\min(s,q)|.
+$$
+
+For $\rho>0$, a threshold $q\in[l,r]$ survives every signed integrable density error within reciprocal budget $\rho$ exactly when
+$$
+s\le l\qquad\text{or}\qquad
+\left(q\ge s\ \text{ and }\ \rho\le\int_{\{s\}}\frac{g(w)}{w}\,dQ_*(w)\right).
+$$
+
+
+[Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/6d37c2aaaf979a443cb225c32dcca0782f30186e/D5/S3/Geometry/ProbabilityTransport/ResidualSupportEndpoint.lean#L147)
+If $s\le l$, all hinges vanish on the carrier. If $q<s$, take $q<t<s$. The unperturbed residual is nonincreasing on the band, while $\rho M_q(t)>0$, so the required gap fails. If $q\ge s>l$, the remaining comparisons are against $t<s$. They require $R_g(t)/(s-t)\ge\rho$. For $t<s$, the normalized hinge $(w-t)_+/(s-t)$ is bounded by one almost everywhere and converges to the indicator of $\{s\}$ as $t$ increases to $s$. Nonnegativity on the band gives the atom's full contribution to every quotient, and dominated convergence gives equality in the limit. This is the closed-tail side of the stop-loss derivative. [Rockafellar and Uryasev, Theorem 10 and equations (31)–(32)](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For the unit atom at $s=2$ with weight $4$ on the band $[1,3]$, the exact budget is $2$ for every $q\ge2$ in the band. An atom-free endpoint above $l$ rules out every positive budget, including the case $s=r$ under the zero upper-ray assumption. At budget zero the general comparison above reduces to ordinary minimization of $R_g$. For example, if $g=0$, every threshold minimizes the unperturbed residual, including thresholds below $s$.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
