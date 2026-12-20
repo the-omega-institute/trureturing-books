@@ -1,4 +1,4 @@
-# §38.50 The Single-Pinhole Wormhole Limit 64 = 3 × 21 + 1 (42) and Punctured Projective Polar Duality (MODEL): Nine Chair7 Keyholes, PG(2, 𝔽₄) Twenty-One Fibers, the Ten-Level Spine 0x0AAAAAAAAAAAAAAA, and the 2³ + 1 = 3² Odd-Factor Bridge {#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality}
+# 38.50 The Single-Pinhole Wormhole Limit 64 = 3 × 21 + 1 (42) and Punctured Projective Polar Duality (MODEL): Nine Chair7 Keyholes, PG(2, 𝔽₄) Twenty-One Fibers, the Ten-Level Spine 0x0AAAAAAAAAAAAAAA, and the 2³ + 1 = 3² Odd-Factor Bridge {#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality}
 
 > *"64 splits into 63 / 21 = 3 three orthogonal channel fields and 1 wormhole (42). That is the largest level, and inside it keeps splitting the very same way, always threaded through 42—is that the model? Yet previously everything we discussed was built from combinations of binary three-dimensional orthogonal fields—so what is this?"*
 

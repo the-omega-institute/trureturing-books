@@ -1,4 +1,4 @@
-# §38.51 纯 (2, ·³) 四项余积展开式 42 = 2³ × 2 + 2^(2²) + 2³ + 2（MODEL）：消去外来素数 5、d = 3 代码—物质容量锁合与 ChairTile64 直抵 bit 42 的前置阶梯 {#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase}
+# 38.51 纯 (2, ·³) 四项余积展开式 42 = 2³ × 2 + 2^(2²) + 2³ + 2（MODEL）：消去外来素数 5、d = 3 代码—物质容量锁合与 ChairTile64 直抵 bit 42 的前置阶梯 {#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase}
 
 > “$42 = 2^3 \times 2 + 2^{2^2} + 2^3 + 2$”
 

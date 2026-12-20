@@ -1,4 +1,4 @@
-# §39.16 单层有限离散与跨层无限嵌套的原胞宇宙（MODEL）：引力、量子相干与自指观察者的多尺度时空几何类比综合 {#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis}
+# 39.16 单层有限离散与跨层无限嵌套的原胞宇宙（MODEL）：引力、量子相干与自指观察者的多尺度时空几何类比综合 {#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis}
 
 > “所以整个宇宙实际上是离散的，但是嵌套的，每一种层级上，这个分形是离散的，但是无限嵌套的，跟原胞自动机很像，我们可以有一个完整的经典（广义相对论）、量子（量子力学）、自指宇宙的完整时空几何描述。”
 

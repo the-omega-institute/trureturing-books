@@ -1,4 +1,4 @@
-# §38.51 The Bare (2, ·³) Four-Term Coproduct Formula 42 = 2³ × 2 + 2^(2²) + 2³ + 2 (MODEL): Eliminating Alien Prime 5, the d = 3 Code–Matter Capacity Lock, and the ChairTile64 Prefix Staircase to bit 42 {#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase}
+# 38.51 The Bare (2, ·³) Four-Term Coproduct Formula 42 = 2³ × 2 + 2^(2²) + 2³ + 2 (MODEL): Eliminating Alien Prime 5, the d = 3 Code–Matter Capacity Lock, and the ChairTile64 Prefix Staircase to bit 42 {#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase}
 
 > *"$42 = 2^3 \times 2 + 2^{2^2} + 2^3 + 2$"*
 

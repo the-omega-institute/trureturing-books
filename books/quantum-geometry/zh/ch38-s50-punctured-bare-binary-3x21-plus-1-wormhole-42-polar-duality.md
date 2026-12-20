@@ -1,4 +1,4 @@
-# §38.50 单孔虫洞极限 64 = 3 × 21 + 1（42）与穿孔射影极坐标对偶（MODEL）：九座 Chair7 锁孔、PG(2, 𝔽₄) 二十一光纤、十层虫洞脊 0x0AAAAAAAAAAAAAAA 与 2³ + 1 = 3² 奇因子桥 {#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality}
+# 38.50 单孔虫洞极限 64 = 3 × 21 + 1（42）与穿孔射影极坐标对偶（MODEL）：九座 Chair7 锁孔、PG(2, 𝔽₄) 二十一光纤、十层虫洞脊 0x0AAAAAAAAAAAAAAA 与 2³ + 1 = 3² 奇因子桥 {#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality}
 
 > “64 分为，63 / 21 = 3 三条正交信道场，1 个虫洞（42）。这是最大的，里面还会这么分，都是 42 这个穿，是这样的模型么？那之前我们讨论都是 2 元的三维正交场的组合，那这又是什么？”
 

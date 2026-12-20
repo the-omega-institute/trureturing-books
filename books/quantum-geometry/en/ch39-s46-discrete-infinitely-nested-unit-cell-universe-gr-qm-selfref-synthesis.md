@@ -1,4 +1,4 @@
-# §39.16 The Finitely Discrete yet Infinitely Nested Unit-Cell Universe (MODEL): Gravitational, Quantum, and Self-Referential Observer Analogues Across Multiscale Spacetime Geometry {#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis}
+# 39.16 The Finitely Discrete yet Infinitely Nested Unit-Cell Universe (MODEL): Gravitational, Quantum, and Self-Referential Observer Analogues Across Multiscale Spacetime Geometry {#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis}
 
 > *"So the entire universe is actually discrete, yet nested: at every level this fractal is discrete, yet infinitely nested—very much like a cellular automaton—allowing us to give a complete spacetime-geometric description of a complete classical (General Relativity), quantum (Quantum Mechanics), and self-referential universe."*
 

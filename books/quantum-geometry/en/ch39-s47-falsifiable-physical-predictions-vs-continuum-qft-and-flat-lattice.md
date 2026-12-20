@@ -1,4 +1,4 @@
-# §39.17 Candidate Testable Signatures and Conditional Falsification Boundaries of Discrete Nested Spacetime Geometry (MODEL): Consistency Checks and Discriminating Windows Against Continuum QFT and Flat Lattices {#sec-ch39-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice}
+# 39.17 Candidate Testable Signatures and Conditional Falsification Boundaries of Discrete Nested Spacetime Geometry (MODEL): Consistency Checks and Discriminating Windows Against Continuum QFT and Flat Lattices {#sec-ch39-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice}
 
 > *"A self-consistent geometric theory of spacetime and computation cannot stop at 'post-dicting' the already known Standard Model particle spectrum; it must also deliver falsifiable physical predictions capable of distinguishing it head-on from both mainstream continuum field theory (Standard Model QFT + ΛCDM cosmology) and traditional single-level flat lattice theories."*
 

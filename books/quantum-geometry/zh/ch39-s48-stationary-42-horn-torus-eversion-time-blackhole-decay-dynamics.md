@@ -1,4 +1,4 @@
-# §39.18 静止枢纽 42、六拍牛角环面外翻流与时间流动、黑洞蒸发及亚稳态衰变射线的统一穿喉动力学类比（MODEL） {#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics}
+# 39.18 静止枢纽 42、六拍牛角环面外翻流与时间流动、黑洞蒸发及亚稳态衰变射线的统一穿喉动力学类比（MODEL） {#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics}
 
 > “我的一种有画面感的直觉就是 42 这个点是永远不动的，然后数据往外翻，从 42 穿过，然后又回去。当然我只能以一种三维的视角来想象这种感觉，我知道我 2 元三维的画面，跟实际是有很大区别的，但大致上时间的流动、黑洞辐射、离子衰变射线，应该都是穿越 42 的过程。”
 

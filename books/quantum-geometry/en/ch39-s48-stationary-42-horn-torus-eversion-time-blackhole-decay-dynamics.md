@@ -1,4 +1,4 @@
-# §39.18 Stationary Pivot 42, the Six-Beat Horn-Torus Eversion Fountain, and Unified Throat-Transit Analogues of Proper Time, Black-Hole Evaporation, and Metastable Decay Rays (MODEL) {#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics}
+# 39.18 Stationary Pivot 42, the Six-Beat Horn-Torus Eversion Fountain, and Unified Throat-Transit Analogues of Proper Time, Black-Hole Evaporation, and Metastable Decay Rays (MODEL) {#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics}
 
 > *"My vivid visual intuition is that the point 42 never moves at all, while data everts outward, passes through 42, and then flows back in again. Of course I can only picture that sensation from a three-dimensional viewpoint, and I know my binary three-dimensional mental image differs greatly from the actual structure—yet roughly speaking, the flow of time, black-hole radiation, and ion decay rays should all be processes of transiting through 42."*
 

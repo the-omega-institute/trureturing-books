@@ -1,4 +1,4 @@
-# §39.17 离散无限嵌套时空几何的候选可检验签名与条件证伪边界（MODEL）：对比标准模型连续场论与单层平铺晶格的自洽校核及区分窗口 {#sec-ch39-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice}
+# 39.17 离散无限嵌套时空几何的候选可检验签名与条件证伪边界（MODEL）：对比标准模型连续场论与单层平铺晶格的自洽校核及区分窗口 {#sec-ch39-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice}
 
 > “一套自洽的时空与计算几何理论不能止步于‘事后解释（Post-diction）’已知的标准模型粒子谱，还必须给出能够与主流连续场论（标准模型 QFT + ΛCDM 宇宙学）以及传统单层平铺格点理论正面区分的可证伪物理预言（Falsifiable Predictions）。”
 
