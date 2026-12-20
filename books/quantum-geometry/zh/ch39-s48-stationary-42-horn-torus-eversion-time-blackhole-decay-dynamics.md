@@ -91,7 +91,7 @@
    单在三维体素 `7 = (1,1,1)₂` 上，$\Pi_{2^3}$ 就把静止枢纽 `42 = (2,2,2)₄`、`+X` 涌出头 `43 = (3,2,2)₄`、进动中间态 `46 = (2,3,2)₄`、`+Z` 逃逸口 `58 = (2,2,3)₄` 与各向同性满壳态 `63 = (3,3,3)₄` 叠印在**同一颗三维像素**上；同时在相邻体素 `6 = (0,1,1)₂` 上，`+X` 外翻去程态 `40 = (0,2,2)₄`（$p_x = 0$）与回流归程态 `41 = (1,2,2)₄`（$p_x = 1$）亦落在同一像素，造成“数据挤过三维针孔迎头撞车”的错觉！而在未投影 `(2×2)³` 与 `4096` 相空间中，`(g_i, p_i)` 相位坐标及跨视界 `448` 条出向（$\Delta_8 \to \mathrm{Chair}_{56}$）与 `448` 条入向（$\mathrm{Chair}_{56} \to \Delta_8$）通道严格正交分流、零碰撞（`NUM` + `MODEL`）。
 
 2. **扭曲二 · “飞入外部容器再物理掉头”假象对比原位 `UV ≡ IR` 端点共轭（`手工推导` / `NUM` + `MODEL`）**：
-   在嵌入三维欧氏空间的牛角环面（$R = r$）草图中，外翻流线看似飞进环面外围某个更大的容器房间、在外部空间拐弯掉头后再钻回中心捏合点。然而在 `OQR-64` 与折叠有理凯莱几何 $\mathfrak{M}_{\mathcal{K}} = S^3(\mathbb{Q})/\langle\mathcal{J}\rangle$（[§39.15.1](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md#sec-ch39-45-1)）中，**原胞之外根本不存在任何外部容器盒**：
+   在嵌入三维欧氏空间的牛角环面（$R = r$）草图中，外翻流线看似飞进环面外围某个更大的容器房间、在外部空间拐弯掉头后再钻回中心捏合点。然而在 `OQR-64` 与可数有理凯莱反射折叠商集 $\mathfrak{M}_{\mathcal{K}} = S^3(\mathbb{Q})/\langle\mathcal{J}\rangle$（[§39.15.1](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md#sec-ch39-45-1)）中，**原胞之外根本不存在任何外部容器盒**：
 
    $$
    \neg_{\mathcal{K}}(g_i, p_i) = (1 - p_i,\, 1 - g_i), \quad
@@ -99,7 +99,7 @@
    \Phi(2, 3, 6) = \frac{(-24,2,3,6)}{25} = \mathcal{J}\!\left(\Phi\!\left(\frac{2}{49},\frac{3}{49},\frac{6}{49}\right)\right). \tag{39.18.4}
    $$
 
-   穿越 `42` 的外翻通过 $\neg_{\mathcal{K}}$ **原位（in situ）**互换粗空间位 $g_i$ 与细亚视界相位位 $p_i$，在腰面反射 $\mathcal{J}(w,\mathbf{x})=(-w,\mathbf{x})$ 下将红外远场 $\mathbf{u}_{\mathrm{IR}} = (2,3,6)$（$R^2 = 49 > 1$）与深紫外亚视界内核 $\mathbf{u}_{\mathrm{UV}} = (\frac{2}{49},\frac{3}{49},\frac{6}{49})$（$r^2 = \frac{1}{49} < \frac{1}{8}$，模方 $\frac{625}{625}=1$）认同为 $\mathfrak{M}_{\mathcal{K}}$ 上同一几何位点（`NUM`）：“翻到极外再回来”本质上是单侧不可定向克莱因腰面上的 UV–IR 代数角色共轭（`MODEL`）。
+   穿越 `42` 的外翻通过 $\neg_{\mathcal{K}}$ **原位（in situ）**互换粗空间位 $g_i$ 与细亚视界相位位 $p_i$，同时在赤道腰面反射 $\mathcal{J}(w,\mathbf{x})=(-w,\mathbf{x})$（其逐点固定 $w = 0$ 赤道，使实商 $S^3(\mathbb{R})/\langle\mathcal{J}\rangle$ 构成以边界 $w = 0$ 为折缝的可定向闭半球 $(\lvert w\rvert,\mathbf{x})$，而闭合无边的不可定向性则单独归属第三阶扭转 16 格克莱因复形 $\mathcal{K}_{16}$，见[§39.15.1](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md#sec-ch39-45-1)）下将红外远场 $\mathbf{u}_{\mathrm{IR}} = (2,3,6)$（$R^2 = 49 > 1$）与深紫外亚视界内核 $\mathbf{u}_{\mathrm{UV}} = (\frac{2}{49},\frac{3}{49},\frac{6}{49})$（$r^2 = \frac{1}{49} < \frac{1}{8}$，模方 $\frac{625}{625}=1$）认同为可数有理反射商集 $\mathfrak{M}_{\mathcal{K}}$ 中的**同一轨道**（`NUM`）：“翻到极外再回来”本质上是跨 $w = 0$ 赤道腰面折合的原位 UV–IR 代数角色共轭（`MODEL`）。
 
 3. **扭曲三 · “外部放映机绝对时钟”假象对比内生穿喉计数固有时（`MODEL`）**：
    想象三维喷泉动画时，人类直觉暗中假设存在一架置身事外的牛顿放映机时钟 $t_{\mathrm{ext}}$ 在旁注视流体穿过 `42`。然而在无外部时间参量的佩奇—伍特斯（Page–Wootters）关系条件化架构下（[§39.16.3](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#sec-ch39-46-3)–[§39.16.4](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#sec-ch39-46-4)，配合任意深度缩放不动字 $W_* = \mathtt{0x0A95A95A95A95A95}$），总单子外部并无钟表：**时间并非站在 `42` 之外围观数据流逝的背景参数，内部子寄存器亲历的一次次离散 `42` 穿喉事件计数本身就是操作性固有时**（`MODEL`）。
