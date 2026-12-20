@@ -606,6 +606,18 @@ The interior calculation can use all the signed ordinates. For $T\ge2$, group th
 
 In the zeta application, conjugation pairs the two signs and preserves analytic multiplicity. With $x\ge1$ and $y=\log x$, the frozen critical-line theorem sets $\delta=\Re\rho-1/2$ to zero in Lemma 4. Its full zero sum is then $2\pi$ times the signed density sum. If $L(x,T)$ is the integral of the squared modulus of the paper's full sum on $[0,T]$, the unnormalized Lorentz pair sum $\sum_{0<\gamma,\gamma'\le T} m_\gamma m_{\gamma'}\cos((\gamma-\gamma')\log x)\,4/(4+(\gamma-\gamma')^2)$ differs from $L(x,T)/(2\pi)$ by at most a constant times $\log^3(T+3)$, uniformly in $x$. The unit-frequency-band upper bound still requires an estimate of $L(x,T)$ through the prime-side mean square. [Full zero energy](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Lemma 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
+The arithmetic expression uses the shifted test $k_{x,t}(u)=e^{-|u-\log x|}e^{-itu}$ for $x\ge1$ and real $t$. With $h(z)=\int_{\mathbb R}k_{x,t}(u)e^{izu}\,du$ on the strip needed below, the frozen critical-line theorem identifies the spectral parameter of a nontrivial zero with its real ordinate $\gamma$. Thus $h(\gamma)=2e^{i(\gamma-t)\log x}/(1+(\gamma-t)^2)$. Its sum, counted with analytic multiplicity, differs from the signed zero sum above by the common phase $e^{-it\log x}$ and has the same squared modulus. [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+Write $\psi$ for the digamma function and $m_\rho$ for the analytic multiplicity of a nontrivial zero. The exact identity is
+$$
+\sum_\rho m_\rho h(\operatorname{Im}\rho)
+=h(i/2)+h(-i/2)
+-\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\min(n/x,x/n)e^{-it\log n}
+-\sum_{n\ge1}\frac{\Lambda(n)}{xn\sqrt n}e^{it\log n}
++\frac1{2\pi}\int_{\mathbb R}h(r)\bigl(\Re\psi(1/4+ir/2)-\log\pi\bigr)\,dr.
+$$
+The zero and both prime series converge absolutely, and the Gamma integrand is integrable. Approximation by compactly supported smooth tests preserves an exponential envelope in the test variable and a reciprocal-square envelope in the real Fourier variable at fixed $x,t$. These bounds justify passage to the limit in the compact-test formula. The arithmetic mean square requires further estimates of the right-hand terms as $x$ and $T$ vary. [Full Montgomery explicit formula](lean:D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula.full_montgomery_explicit_formula) · [Lemma 1](https://arxiv.org/html/2306.04799v1#Thmlem1)
+
 For the arithmetic side of the unit-band estimate, take any natural cutoff $N$, real $T\ge2$, and complex coefficients $a_n$. The finite polynomial $P_N(t)=\sum_{n=1}^N a_n e^{-it\log n}$ satisfies
 $$
 \int_0^T |P_N(t)|^2\,dt\le 32\pi\sum_{n=1}^N(T+n)|a_n|^2.

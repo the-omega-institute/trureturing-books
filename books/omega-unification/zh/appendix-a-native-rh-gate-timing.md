@@ -606,6 +606,18 @@ $$
 
 应用到 zeta 零点时，共轭配对正负纵坐标并保留解析多重度。取 $x\ge1$ 和 $y=\log x$，冻结的临界线定理令引理 4 中的 $\delta=\Re\rho-1/2$ 为零。因此，原文的完整零点和等于正负纵坐标密度和的 $2\pi$ 倍。若 $L(x,T)$ 是原文完整零点和的平方模在 $[0,T]$ 上的积分，则未归一化的 Lorentz 对和 $\sum_{0<\gamma,\gamma'\le T}m_\gamma m_{\gamma'}\cos((\gamma-\gamma')\log x)\,4/(4+(\gamma-\gamma')^2)$ 与 $L(x,T)/(2\pi)$ 的差的绝对值至多为 $\log^3(T+3)$ 的常数倍，常数与 $x$ 无关。单位频带的上界还需要通过素数侧均方估计 $L(x,T)$。 [完整零点和的能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
+算术表达式使用平移后的测试函数 $k_{x,t}(u)=e^{-|u-\log x|}e^{-itu}$，其中 $x\ge1$ 且 $t$ 为实数。在下式用到的条带内，记 $h(z)=\int_{\mathbb R}k_{x,t}(u)e^{izu}\,du$。已冻结的临界线定理将每个非平凡零点的谱参数化为其实纵坐标 $\gamma$，因此 $h(\gamma)=2e^{i(\gamma-t)\log x}/(1+(\gamma-t)^2)$。按解析重数求和后，该表达式与上面的带符号零点和相差公共相位 $e^{-it\log x}$，两者的模平方相同。[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+用 $\psi$ 表示双伽马函数，用 $m_\rho$ 表示非平凡零点的解析重数。精确恒等式为
+$$
+\sum_\rho m_\rho h(\operatorname{Im}\rho)
+=h(i/2)+h(-i/2)
+-\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\min(n/x,x/n)e^{-it\log n}
+-\sum_{n\ge1}\frac{\Lambda(n)}{xn\sqrt n}e^{it\log n}
++\frac1{2\pi}\int_{\mathbb R}h(r)\bigl(\Re\psi(1/4+ir/2)-\log\pi\bigr)\,dr.
+$$
+零点级数和两个素数级数都绝对收敛，伽马项的被积函数可积。用紧支撑光滑测试函数逼近时，在固定 $x,t$ 下，测试变量一侧有指数包络，实傅里叶变量一侧有平方倒数包络。这些上界保证紧支撑测试公式可以逐项取极限。要控制算术均方，还需估计右端各项随 $x$ 和 $T$ 的变化。[完整 Montgomery 显式公式](lean:D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula.full_montgomery_explicit_formula) · [引理 1](https://arxiv.org/html/2306.04799v1#Thmlem1)
+
 在单位频带估计的算术一侧，任取自然数截断 $N$、实数 $T\ge2$ 和复系数 $a_n$。有限多项式 $P_N(t)=\sum_{n=1}^N a_n e^{-it\log n}$ 满足
 $$
 \int_0^T |P_N(t)|^2\,dt\le 32\pi\sum_{n=1}^N(T+n)|a_n|^2.
