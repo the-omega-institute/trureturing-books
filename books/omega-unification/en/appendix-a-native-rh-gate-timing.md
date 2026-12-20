@@ -398,7 +398,15 @@ $$
 
 Transport a source profile at tolerance \(\epsilon\) to obtain a target profile at tolerance \(\epsilon+C\). Mix it with the target profile at tolerance \(\epsilon-\delta\), using weights \(\delta/(\delta+C)\) and \(C/(\delta+C)\). Both terms share the same residual, so the mixture satisfies the original tolerance. Zero signed mass is linear, and convexity preserves the cap and both part budgets. The reverse triangle inequality bounds the loss in the integrated absolute tail by the moment bound for the inserted profile and the fraction removed from the original objective. Taking suprema and exchanging the marginals gives the comparison. [Same tolerance with a prescribed residual](lean:D5/S3/Geometry/ProbabilityTransport/PrescribedSurvivalResidual.same_tolerance_of_slack)
 
-In the strict-tail application, if the feasible margins satisfy \(\delta\ge c\epsilon\) with fixed \(c>0\), then \(D=o(L^{-2})\), \(C=o(\epsilon/L)\) and \(M=O(L^{-1})\) give a value difference of \(o(L^{-2})\). Establishing the feasible margin for a given residual on both marginals remains open.
+In the strict-tail application, if the feasible margins satisfy \(\delta\ge\eta\epsilon\) with fixed \(\eta>0\), then \(D=o(L^{-2})\), \(C=o(\epsilon/L)\) and \(M=O(L^{-1})\) give a value difference of \(o(L^{-2})\).
+
+Separated time supports give an exact test for the margin. Fix $c>0$. Let both correcting reference laws be supported on $(0,c]$, and write $R(t)=\int K_t(w)g(w)\,dQ_*(w)$, where $Q_*$ is supported on $[c,\infty)$ and $g$ is integrable under $Q_*$. The correcting profile has zero signed mass, so its contribution at $t=0$ vanishes. For $t\ge c$ the kernel vanishes on the correcting support. On $[0,c]$, the residual is affine and its absolute value is bounded by the larger endpoint magnitude. With both part budgets nonnegative, the zero profile therefore attains the minimum uniform error
+$$
+E_*=\max\left\{|R(0)|,\sup_{t\ge c}|R(t)|\right\}.
+$$
+For a specified $\delta>0$, both correcting laws admit that margin exactly when $E_*\le\epsilon-\delta$. For a fixed fraction $\eta>0$, the test for a positive margin $\eta\epsilon$ is $E_*\le(1-\eta)\epsilon$. The residual measure and both correcting laws may have an atom at $c$. For a residual from atoms at $1,2$ with coefficients $1,-1$, take $c=2$. Then $R(0)=0$ and $R(t)=0$ for $t\ge2$, while $R(1)=-1/2$. A residual with mass below the cutoff can therefore evade the endpoint and tail tests. With density cap zero the minimum uniform error for this example is $1/2$. [Feasibility with separated supports](lean:D5/S3/Geometry/ProbabilityTransport/SeparatedSurvivalResidual.admissible_iff_cutoff_tests)
+
+For the strict-tail quantization below, take $c=w(H)$. If the quantization sites also satisfy $u>H$, both sector-time laws are supported on $(0,c]$. A fixed residual from the retained part $u\le H$ is carried by times in $[c,\infty)$. These are the support conditions required to test the margin in the same-tolerance comparison.
 
 #### A finite approximation with original readouts
 
