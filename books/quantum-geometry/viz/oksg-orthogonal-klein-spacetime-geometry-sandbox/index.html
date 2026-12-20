@@ -17,6 +17,7 @@
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo">OMEGA<span>//</span>OKSG-COSMOS</h1>
     </div>
+    <div class="tagline"><span class="zh">内外两点，折到同一处。</span><span class="en">Two reciprocal points fold into one.</span></div>
     <div class="status">
       <span class="pill">§39.15 · A194</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
@@ -53,7 +54,18 @@
       <div class="hud-tr">
         <select class="chip thumb-hide" id="inspect" aria-label="实验选项" data-aria-en="Experiment options" hidden></select>
       </div>
-      <div class="hud-bl" id="legend"></div>
+      <div class="hud-bl">
+        <strong id="stageFact"></strong>
+        <span id="legend"></span>
+        <div id="rankCensus" hidden></div>
+        <div id="stageDuality" hidden>
+          <b>MODEL</b>
+          <div><b>OKSG</b> <span id="stageGeometry"></span></div>
+          <div><b>OQRC</b> <span id="stageComputation"></span></div>
+        </div>
+      </div>
+      <button class="handle source" id="outer" type="button" aria-label="外点半径" data-aria-en="Outer radius">u<sub>out</sub></button>
+      <button class="handle source" id="inner" type="button" aria-label="内点半径" data-aria-en="Inner radius">u<sub>in</sub></button>
       <button class="handle" id="scrubHandle" type="button" aria-controls="lam" aria-label="拖动或用方向键调节演示" data-aria-en="Drag or use arrow keys to scrub"></button>
       <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
     </div>
@@ -64,7 +76,8 @@
     </div>
     <div class="strip">
       <section class="panel phase-strip">
-        <h2 class="phase-label"><span class="zh">时间轴上的变化</span><span class="en">Along the timeline</span></h2>
+        <h2 class="phase-label" id="plotTitle"></h2>
+        <canvas id="trace" aria-labelledby="plotTitle"></canvas>
         <div id="phases"></div>
       </section>
     </div>
@@ -73,7 +86,7 @@
     <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
     <section class="panel sec">
       <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="aside">NUM</span></h2>
-      <dl class="audit-list" id="readouts"></dl>
+      <dl class="ro" id="readouts"></dl>
     </section>
     <section class="lean model" id="model" hidden>
       <h2>MODEL</h2>
@@ -101,6 +114,10 @@
     <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
     <h2 id="drawerTitle"><span class="zh">§39.15 · 依据与开放问题</span><span class="en">§39.15 · Evidence and open questions</span></h2>
     <p><span class="zh">这个实验室不是证明。下列声明支持正文中各自对应的结论。</span><span class="en">This lab is not a proof. Each declaration supports its corresponding result in the chapter.</span></p>
+    <details>
+      <summary><span class="zh">本卡的精确计算</span><span class="en">Exact calculations for this card</span></summary>
+      <dl class="audit-list" id="ledger"></dl>
+    </details>
     <p><span class="zh">以下八项无公理标记依据所钉提交的冻结状态片官方声明级测量 </span><span class="en">The eight axiom-free badges use the official declaration-level measurement in the pinned frozen state </span><code>declarations[].axioms = []</code><span class="zh">，受检范围为各自所链接的声明。</span><span class="en"> for each linked declaration.</span> <code id="axiomCommit"></code></p>
     <p class="source-links">
       <a class="zh" href="../../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html">§39.15 正文</a>

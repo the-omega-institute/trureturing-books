@@ -88,12 +88,17 @@ function wiringAudit(leftSize, rightSize) {
   return { total: (leftSize * rightSize) ** 3, groupInverse, axisInverse };
 }
 
-function auditWaist() {
-  const outer = rational([2, 3, 6]);
+function reciprocal(radius) {
+  const outer = rational([2, 3, 6]).map(x => mul(x, q(BigInt(radius), 7n)));
   const outerNorm = norm2(outer);
   const inner = outer.map((x) => div(x, outerNorm));
   const outerImage = cayley(outer);
   const innerImage = cayley(inner);
+  return { outer, inner, outerNorm, innerNorm: norm2(inner), outerImage, innerImage,
+    identified: innerImage.every((v, i) => textQ(v) === textQ(i ? outerImage[i] : neg(outerImage[i]))),
+    imageNorms: [norm2(outerImage), norm2(innerImage)] };
+}
+function auditWaist() {
   const farA = rational([1000, 0, 0]);
   const farB = rational([1000, 500, 0]);
   const farDistance = div(norm2(farA.map((x, i) => sub(x, farB[i]))),
@@ -109,9 +114,7 @@ function auditWaist() {
   const stepped = kleinZoomStep(word, generations);
   return {
     wiring: [wiringAudit(2, 2), wiringAudit(8, 2)],
-    dimensions, quarterArc, excess, octant, crossBasis, outer, inner, outerNorm, innerNorm: norm2(inner),
-    outerImage, innerImage, imageNorms: [norm2(outerImage), norm2(innerImage)],
-    identified: innerImage.every((v, i) => textQ(v) === textQ(i ? outerImage[i] : neg(outerImage[i]))),
+    dimensions, quarterArc, excess, octant, crossBasis, ...reciprocal(7),
     farDistance, belowHorizon: less(farDistance, octant), generations, word, stepped, delta: stepped - word
   };
 }
@@ -314,35 +317,47 @@ const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
 const smooth = (t) => clamp(t) ** 2 * (3 - 2 * clamp(t));
 const scalePoint = (point, scale) => point.map((v) => v * scale);
 const blendPoint = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+const waistPhases = [0.22, 0.68];
+const rankPhases = [0.35, 0.60];
+const shellPhases = [0.25, 0.58];
+const waistTravel = (t) => smooth(t / waistPhases[1]);
+const rankDrop = (t) => smooth(t / rankPhases[0]);
+const rankMerge = (t) => smooth((t - rankPhases[0]) / (rankPhases[1] - rankPhases[0]));
 
 const stages = {
   [waistId]: {
     title: ['凯莱腰折', 'Cayley waist fold'], still: 1,
-    note: ['琥珀点跨过腰部。两端的空间坐标完全相同。', 'The amber point crosses the waist. Its spatial coordinates agree at both ends.'],
-    phases: [['正交八分体', 'Orthogonal octant'], ['腰反射', 'Waist reflection'], ['缩放不动点', 'Zoom fixed point']],
-    model: ['球面是四维有理图的三维示意。折叠坐标 w 的符号在商空间中被识别。', 'The sphere is a 3D view of the rational 4D chart. The quotient identifies opposite signs of the folded coordinate w.']
+    plot: ['两条路径的折叠偏移', 'Separation from the fold'],
+    note: ['外点与倒易内点沿两条路径抵达同一点。', 'The outer point and its reciprocal reach the same point along two paths.'],
+    phases: [['互为倒易', 'Reciprocal pair'], ['穿腰', 'Through the waist'], ['折叠同一', 'Same folded point']],
+    model: ['路径与喉面是示意。凯莱商只识别 w 的两个符号。', 'The paths and throat illustrate the fold. The Cayley quotient identifies the two signs of w.']
   },
   [shellId]: {
     title: ['核心与球壳', 'Core and shell'], still: 1,
-    note: ['先换视线，再闭合三条大圆。最后拆开八把七格椅。', 'Change sightline, close the three great circles, then separate the eight seven-cell chairs.'],
-    phases: [['视线截面', 'Field cross-section'], ['三条大圆', 'Three great circles'], ['椅分块与当下', 'Chair split and Now']],
+    plot: ['线与点的迹之和', 'Line and point traces add to three'],
+    note: ['两条线与一个点展开为三个正交圆，每圆分四段。', 'Two lines and a point open into three perpendicular circles, each in four quarters.'],
+    phases: [['一点两线', 'One point, two lines'], ['闭合', 'Closure'], ['三圆 · 椅 · 当下', 'Circles · Chairs · Now']],
     model: ['对角态是章中局部经典读出的模型。角块是独立的格点剖分，显示未加手性浮雕的椅骨架。', 'The diagonal states model classical readout. The corner blocks show a separate lattice dissection of the chair skeleton before adding chiral reliefs.']
   },
   [throatId]: {
     title: ['克莱因喉', 'Klein throat'], still: 1,
-    note: ['沿喉移动，青色脊点一圈回位，品红壁点两圈回位。', 'Follow the throat. Cyan spine points return after one turn and magenta wall points after two.'],
-    phases: [['球壳', 'Sphere'], ['一圈后换壁', 'One turn swaps the wall'], ['二圈后回位', 'Two turns return']],
+    plot: ['脊与壁何时回位？', 'When do spine and wall return?'],
+    note: ['青色脊点一圈回位，品红壁点需要两圈。', 'Cyan spine points return in one turn. Magenta wall points need two.'],
+    phases: [['球壳', 'Sphere'], ['第一圈', 'First turn'], ['一圈后换壁', 'One turn swaps the wall'],
+      ['第二圈', 'Second turn'], ['二圈后回位', 'Two turns return']],
     model: ['四维克莱因曲面的三维浸入可自交。反射粘合定义同一格点，品红平面示意章中的海森堡切口模型。', 'The 3D immersion of the Klein surface can self-intersect. The reflected gluing identifies vertices, and the magenta plane depicts the chapter’s Heisenberg cut model.']
   },
   [rankId]: {
     title: ['秩与零空间', 'Rank and nullspace'], still: 1,
-    note: ['品红列是奇异乘法模式。向右投影留下青色的三根输出线。', 'Magenta columns mark singular multipliers. The right projection leaves three cyan output wires.'],
-    phases: [['二阶喷射', 'Quadratic jet'], ['乘法秩', 'Multiplication ranks'], ['投影与纤维', 'Projection and fibers']],
+    plot: ['哪些位保留到最后？', 'Which bits survive the projection?'],
+    note: ['每一束的 512 个原像归到同一个青色输出。', 'All 512 states in each bundle converge on one cyan output.'],
+    phases: [['原像', 'Inputs'], ['每轴两位', 'Two bits per axis'], ['每轴一位', 'One bit per axis']],
     model: ['紫色纤维卷曲示意内部静质量与曲率记忆。几何卷曲是模型，纤维大小来自位投影。', 'The curling violet fibers depict internal rest mass and curvature memory. The bit projection gives the fiber size.']
   },
   [sectorsId]: {
     title: ['扇区与对偶', 'Sectors and duality'], still: 1,
-    note: ['比较两条桥的流向，用菜单逐层查看计算与几何的对应。', 'Compare both bridge directions and use the menu to inspect the computation–geometry correspondence.'],
+    plot: ['每组代表 64 项转移', 'Each group represents 64 transitions'],
+    note: ['可见区占一格，双向晕各占七格，暗海占四十九格。', 'One cell is visible, seven each way form the halo, and 49 form the dark sea.'],
     phases: [['可见核心', 'Visible core'], ['双向桥', 'Two bridge directions'], ['相干暗海', 'Coherent dark sea']],
     model: ['可见、桥与暗海是模型中的扇区名称。概率比例来自有限转移表，实测丰度仍待推导。', 'Visible, bridge and dark sea name the model’s sectors. Their proportions come from the finite transition table. Observed abundances remain an open calculation.']
   }
@@ -355,168 +370,303 @@ const duality = [
   { title: ['跨尺度闭合', 'Cross-scale closure'], geometry: ['父尺度核心与折叠纤维', 'Parent core and folded fibers'], computation: ['SUPEROP_12x5 五环折叠', 'SUPEROP_12x5 five-ring fold'] }
 ];
 
-function spherePoint(u, v) {
-  return [Math.cos(u) * Math.sin(v), Math.sin(u) * Math.sin(v), Math.cos(v)];
+const plus = (a, b) => a.map((x, i) => x + b[i]);
+const path = (f, n = 72) => range(n + 1).map(i => f(i / n));
+
+// The meridian is reflected when v advances by 2π, including its tangent plane.
+function kleinPoint(u, v) {
+  const x = Math.sin(u), y = Math.sin(2 * u);
+  const c = Math.cos(v / 2), s = Math.sin(v / 2);
+  const r = 0.76 + 0.13 * Math.cos(u) + 0.35 * (c * x - s * y);
+  return [r * Math.cos(v), r * Math.sin(v), 0.44 * (s * x + c * y)];
+}
+function throat(scene, color, shape, alpha) {
+  scene.surface('klein', (u, v) => shape(u * tau, v * tau), {
+    nu: 112, nv: 128, color: color('violet'), back: color('violet'), alpha,
+    grid: { every: [28, 32], color: color('ink'), alpha: 0.13 * alpha }, pick: false
+  });
 }
 
-function spherePatch(scene, color, radius) {
-  for (const [x, y] of range(8).map((k) => [k % 4, k >> 2])) {
-    scene.surface('octant-' + x + '-' + y, (u, v) =>
-      scalePoint(spherePoint((x + u) * tau / 4, (y + v) * tau / 4), radius), {
-      nu: 12, nv: 12, color: color(x === 0 && y === 0 ? 'cyan' : 'violet')
+// Normalize barycentric coordinates to draw only the octant, without a supporting globe.
+function simplex(scene, color) {
+  const at = p => plus([0, 0, 0.42], scalePoint(p, 0.88 / Math.hypot(...p)));
+  scene.surface('octant', (s, t) => at([(1 - s) * (1 - t), s * (1 - t), t]),
+    { nu: 40, nv: 36, color: color('cyan'), alpha: 0.48, pick: false });
+  for (const i of axes) {
+    const a = basis[i], b = basis[(i + 1) % 3], c = basis[(i + 2) % 3];
+    scene.tube('quarter-' + i, path(t => at(plus(scalePoint(a, Math.cos(t * tau / 4)),
+      scalePoint(b, Math.sin(t * tau / 4)))), 32), { color: color('cyan'), r: 0.014 });
+    scene.bead(at(a), { color: color('ink'), r: 4 });
+    for (const k of [0.25, 0.5, 0.75]) {
+      scene.line(path(t => at(blendPoint(blendPoint(b, c, t), a, k)), 24),
+        { color: color('cyan'), alpha: 0.42 });
+    }
+  }
+}
+
+function drawWaist(scene, color, t, pair, sources) {
+  simplex(scene, color);
+  const shape = (u, v) => plus([0, 0, -0.36], kleinPoint(u, v));
+  throat(scene, color, shape, 0.78);
+  const images = [pair.outerImage, pair.innerImage];
+  const folded = t >= waistPhases[1];
+  const ends = images.map((image, i) => {
+    const [w, x, y, z] = image.map(numberQ);
+    // Both representatives use (|w|, x, y, z) on this illustrative immersion.
+    const end = shape(1.85 + Math.atan2(Math.hypot(x, y, z), Math.abs(w)) / 2, Math.atan2(y, x));
+    const side = i ? 1 : -1;
+    const start = [side * -0.71, side * 0.71, 0.52 + 0.32 * Math.abs(w)];
+    sources.push(start);
+    const route = f => {
+      const p = blendPoint(start, end, f);
+      const bend = Math.sin(Math.PI * f);
+      return plus(p, [(0.72 - side * 0.41) * bend, (0.72 + side * 0.41) * bend, -0.18 * bend]);
+    };
+    const ink = color(i ? 'cyan' : 'magenta');
+    scene.tube('chart-' + i, path(route), { color: ink, r: 0.018, pick: false });
+    scene.bead(start, { color: ink, r: 5 });
+    const p = folded ? end : route(waistTravel(t));
+    if (!folded) scene.bead(p, { color: ink, r: i ? 6 : 8 });
+    return p;
+  });
+  return ends[0];
+}
+
+const voxelOffsets = cube(2).map((p) => p.map((v) => v - 0.5));
+const voxelFaces = [[0,2,3,1], [4,5,7,6], [0,1,5,4], [2,6,7,3], [0,4,6,2], [1,3,7,5]];
+const shellSets = [past, goal].map((words) => words.map(unpackMorton));
+
+function drawShellLattices(scene, color, chair, meet, fade) {
+  const step = 0.24;
+  const at = (p, center) => plus(center, p.map((v) => (v - 1.5) * step));
+  for (const [i, cells] of [...chairGroups, coreCells].entries()) {
+    const middle = axes.map((j) => cells.reduce((sum, p) => sum + p[j] - 1.5, 0) / cells.length);
+    const center = plus(chair, scalePoint(middle, 0.13 * fade));
+    const mesh = { vertices: [], faces: [] };
+    for (const cell of cells) {
+      const offset = mesh.vertices.length;
+      const p = at(cell, center);
+      mesh.vertices.push(...voxelOffsets.map((v) => plus(p, scalePoint(v, step * 0.82))));
+      mesh.faces.push(...voxelFaces.map((face) => face.map((v) => offset + v)));
+    }
+    const core = i === chairGroups.length;
+    const role = core ? 'ink' : ['violet', 'blue'][i % 2];
+    scene.poly(core ? 'binary-corner' : 'chair-' + i, mesh, {
+      color: color(role), alpha: (core ? 0.055 : 0.41) * fade, edges: !core && fade > 0.25 ? color(role) : false,
+      pick: false
     });
   }
-  for (const i of axes) {
-    scene.circle([0, 0, 0], basis[i], radius * 1.004, { color: color('cyan'), alpha: 0.65, width: 1.25 });
-  }
-}
-
-const boxCorners = cube(2);
-const boxFaces = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [3, 2, 6, 7], [2, 0, 4, 6], [1, 3, 7, 5]];
-function addBox(mesh, center, size) {
-  const offset = mesh.vertices.length;
-  mesh.vertices.push(...boxCorners.map((bits) => bits.map((bit, i) => center[i] + (bit - 0.5) * size[i])));
-  mesh.faces.push(...boxFaces.map((face) => face.map((index) => offset + index)));
-}
-
-function drawWaist(scene, color, t, lens) {
-  // Quadrant patches show the octant and its continuation on the chart. A lower hemisphere
-  // is drawn as the folded copy when the chart passes the waist.
-  const radius = 0.90;
-  spherePatch(scene, color, radius);
-  const u = waistAudit.outer.map(numberQ);
-  const heading = Math.atan2(u[1], u[0]);
-  const latitude = Math.acos(u[2] / Math.hypot(...u));
-  const position = (s) => scalePoint(spherePoint(heading, mix(Math.PI - latitude, latitude, s)), 0.92);
-  const travel = smooth((t - 0.22) / 0.46);
-  scene.tube('waist-route', range(31).map((i) => position(i / 30)), { color: color('magenta'), r: 0.012 });
-  const point = position(travel);
-  scene.bead(point, { color: color('amber'), r: 5 });
-  if (t > 0.68) {
-    const word = t < 0.84 ? waistAudit.word : waistAudit.stepped;
-    for (const i of range(waistAudit.generations)) {
-      const slot = Number((word >> (6n * BigInt(i))) & 63n);
-      const azimuth = tau * i / waistAudit.generations;
-      scene.bead(scalePoint(spherePoint(azimuth, Math.PI / 2), 0.94), {
-        color: color(slot === now ? 'cyan' : 'violet'), r: 3.5
-      });
-    }
-  }
-  if (lens === 'model') scene.ring(position(0.5), { color: color('magenta'), r: 8 });
-  return point;
-}
-
-function drawShell(scene, color, t, sample, box) {
-  if (t < 0.58) {
-    const field = sightlineAudit[sample];
-    const towardShell = smooth((t - 0.25) / 0.28);
-    spherePatch(scene, color, mix(0.77, 0.90, towardShell));
-    const n = field.n.map(numberQ);
-    if (towardShell < 0.99) {
-      const screen = field.screen.map((p) => p.map(numberQ));
-      const center = scalePoint(n, 0.97);
-      for (const planeAxis of screen) {
-        if (Math.hypot(...planeAxis) < 0.01) continue;
-        const end = scalePoint(planeAxis, (1 - towardShell) * 0.65);
-        const points = [-1, 1].map((sign) => center.map((x, j) => x + sign * end[j]));
-        scene.line(points, { color: color('cyan'), width: 2.5 });
+  for (const cell of cubeCells) scene.bead(at(cell, meet), { color: color('ink'), r: 1.8, alpha: 0.28 * fade });
+  for (const [i, cells] of shellSets.entries()) {
+    const ink = color(i === 0 ? 'cyan' : 'magenta');
+    for (const [j, p] of cells.entries()) {
+      if (packMorton(p) !== now) scene.bead(at(p, meet), { color: ink, r: 3.5, alpha: fade });
+      for (const q of cells.slice(j + 1)) {
+        if (p.filter((v, axis) => v !== q[axis]).length === 1) {
+          scene.line([at(p, meet), at(q, meet)], { color: ink, alpha: 0.84 * fade, width: 1.7 });
+        }
       }
     }
-    const marker = scalePoint(n, mix(1, 0.92, towardShell));
-    scene.bead(marker, { color: color('amber'), r: 5 });
-    return marker;
   }
-  const spacing = mix(0.34, 0.39, smooth((t - 0.58) / 0.42));
-  const nowCell = unpackMorton(now);
-  let point;
-  [coreCells, ...chairGroups].forEach((group, k) => {
-    const centroid = axes.map((i) => group.reduce((s, cell) => s + cell[i], 0) / group.length);
-    for (const cell of group) {
-      const center = cell.map((v, i) => (v - 1.5) * spacing + (centroid[i] - 1.5) * (spacing - 0.34));
-      const active = cell.every((v, i) => v === nowCell[i]);
-      box(active ? 'amber' : k === 0 ? 'cyan' : k === 1 ? 'magenta' : k % 2 ? 'violet' : 'blue', center, [0.31, 0.31, 0.31]);
-      if (active) point = center;
-    }
-  });
-  return point;
+  const intersection = at(unpackMorton(now), meet);
+  scene.bead(intersection, { color: color('amber'), r: 6, alpha: fade });
+  scene.tag('now', intersection, String(now), 'num backed c-am', { dx: 17, dy: -10, occlude: false });
 }
 
-// v is the base-circle angle. Its half-angle flips the cross-section after one full turn.
-function kleinPoint(u, v) {
-  // The even cosine separates the two fixed spine circles and preserves the reflected seam.
-  const radial = 0.72 + 0.16 * Math.cos(u) + 0.33 * (Math.cos(v / 2) * Math.sin(u) - Math.sin(v / 2) * Math.sin(2 * u));
-  const z = 0.45 * (Math.sin(v / 2) * Math.sin(u) + Math.cos(v / 2) * Math.sin(2 * u));
-  return [radial * Math.cos(v), radial * Math.sin(v), z];
+function drawShell(scene, color, t, sample) {
+  const observation = sightlineAudit[sample];
+  const n = observation.n.map(numberQ);
+  const first = Math.abs(n[2]) < 0.98 ? [-n[1], n[0], 0] : [1, 0, 0];
+  const x = scalePoint(first, 1 / Math.hypot(...first));
+  const y = [n[1]*x[2]-n[2]*x[1], n[2]*x[0]-n[0]*x[2], n[0]*x[1]-n[1]*x[0]];
+  const turn = smooth(t / shellPhases[1]);
+  const reveal = smooth((t - shellPhases[0]) / (shellPhases[1] - shellPhases[0]));
+  const narrow = scene.W < 540;
+  const right = [Math.cos(scene.cam.yaw), -Math.sin(scene.cam.yaw), 0];
+  const up = [Math.sin(scene.cam.yaw) * Math.sin(scene.cam.pitch), Math.cos(scene.cam.yaw) * Math.sin(scene.cam.pitch), Math.cos(scene.cam.pitch)];
+  const place = (x, y) => plus(scalePoint(right, x), scalePoint(up, y));
+  const origin = scalePoint(narrow ? place(-0.55, 0.57) : place(-1.26, 0), reveal);
+  const shellPoint = (p) => plus(origin, scalePoint(p, mix(1, 0.50, reveal)));
+  const frame = [x, y, n];
+  const screen = (a, b) => plus(scalePoint(x, a), scalePoint(y, b));
+  if (turn < 1) {
+    scene.fan([screen(-0.8,-0.8), screen(-0.8,0.8), screen(0.8,0.8), screen(0.8,-0.8)].map(shellPoint),
+      { fill: color('violet'), alpha: 0.26 * (1 - turn) });
+    scene.line([scalePoint(n,-1), n].map(shellPoint), { color: color('magenta'), dash: [5,4], alpha: 1 - turn });
+    scene.bead(origin, { color: color('magenta'), r: 7 });
+  }
+  let marker;
+  for (const i of axes) {
+    const a = frame[i], b = frame[(i + 1) % 3];
+    const projected = observation.screen[i].map(numberQ);
+    const curve = f => {
+      const line = scalePoint(projected, 2 * f - 1);
+      const angle = tau * f;
+      return shellPoint(blendPoint(line, plus(scalePoint(a, Math.cos(angle)), scalePoint(b, Math.sin(angle))), turn));
+    };
+    if (projected.some(v => v !== 0) || turn > 0.001) scene.tube('circle-' + i, path(curve),
+      { color: color(i === 2 ? 'magenta' : 'cyan'), r: 0.024 });
+    for (const j of range(4)) scene.bead(curve(j / 4), { color: color('ink'), r: 4 });
+    if (i === 0) marker = curve(t);
+  }
+  if (turn > 0) {
+    for (const [i, bits] of cube(2).entries()) {
+      scene.surface('face-' + i, (s, u) => {
+        const p = [(1-s)*(1-u), s*(1-u), u].map((v,j) => v * (bits[j] ? 1 : -1));
+        return shellPoint(scalePoint(plus(screen(p[0], p[1]), scalePoint(n, p[2])), 1 / Math.hypot(...p)));
+      }, { nu: 16, nv: 16, color: color('violet'), alpha: 0.18 * turn, pick: false });
+    }
+  }
+  if (reveal > 0) {
+    drawShellLattices(scene, color, narrow ? place(0.54, 0.48) : place(0, 0),
+      narrow ? place(0, -0.64) : place(1.27, 0), reveal);
+  }
+  return marker;
 }
 
 function drawThroat(scene, color, t, lens) {
   const twist = smooth(t * 4);
-  if (twist === 0) {
-    spherePatch(scene, color, 0.86);
-    return [0, 0, 0.88];
-  }
-  const shape = (u, v) => blendPoint(scalePoint(spherePoint(v, u / 2), 0.86), kleinPoint(u, v), twist);
-  scene.surface('klein-grid', (u, v) => shape(u * tau, v * tau), {
-    nu: 48, nv: 64, color: color('violet'), grid: { every: [12, 16], alpha: 0.28 }
-  });
+  const shape = (u, v) => {
+    const circle = [Math.sin(u) * Math.cos(v), Math.sin(u) * Math.sin(v), Math.cos(u)];
+    return blendPoint(circle, kleinPoint(u, v), twist);
+  };
+  throat(scene, color, shape, 1);
   if (lens === 'model') {
     scene.fan([[-0.86, 0, -0.48], [0.86, 0, -0.48], [0.86, 0, 0.48], [-0.86, 0, 0.48]], {
       fill: color('magenta'), alpha: 0.09, color: color('magenta'), dash: [5, 4], strokeAlpha: 0.55
     });
   }
-  const angle = tau * 2 * clamp((t - 0.25) / 0.75);
+  if (twist < 1) for (const axis of basis) {
+    scene.circle([0,0,0], axis, 1, { color: color('cyan'), width: 2, alpha: 1 - twist });
+  }
+  const angle = tau * throatTurns(t);
   for (const [u, v] of throatVertices) {
     const mark = shape(u * tau / 4, v * tau / 4);
     scene.bead(mark, { color: color(u === reflectU(u) ? 'cyan' : 'magenta'), r: 4.2 });
   }
+  for (const u of [0, Math.PI, tau / 4]) {
+    const fixed = u !== tau / 4;
+    if (twist > 0.001) scene.tube('loop-' + u, path(s => shape(u, tau * s * (fixed ? 1 : 2)), 144),
+      { color: color(fixed ? 'cyan' : 'magenta'), r: 0.016, alpha: twist });
+  }
   const marker = shape(tau / 4, angle);
   scene.bead(marker, { color: color('amber'), r: 5.5 });
-  for (const u of [0, Math.PI]) {
-    scene.tube('spine-route-' + u, range(45).map((i) => shape(u, tau * i / 44)), { color: color('cyan'), r: 0.019 });
+  return marker;
+}
+
+// Group each nibble by its top two bits, then keep only its top bit.
+// A bundle has eight intermediate nodes and 64 original words per node.
+const bundles = range(parentStates).map(() => range(8).map(() => []));
+for (const word of range(1 << width)) {
+  const mid = axes.reduce((m, i) => m | ((word >> (4 * i + 2)) & 1) << i, 0);
+  bundles[piMacro(word)][mid].push(word);
+}
+const lane = (i, n) => (i - (n - 1) / 2) / n;
+function drawRanks(scene, color, t) {
+  const drop = rankDrop(t), merge = rankMerge(t);
+  let marker;
+  for (const [i, groups] of bundles.entries()) {
+    const origin = lane(i, parentStates) * 2.4;
+    const output = [origin, 0, -0.85];
+    const strands = { vertices: [], faces: [] };
+    for (const [j, words] of groups.entries()) {
+      const at = f => {
+        const merge = rankMerge(f);
+        if (f >= rankPhases[1]) return output;
+        const twist = 0.65 * Math.sin(f * Math.PI) * Math.cos(j * tau / 8);
+        const d = lane(j, 8);
+        return [origin + (0.22 * d + twist * 0.16) * (1 - merge),
+          (d * 0.74 + twist * 0.32) * (1 - merge), mix(0.85, -0.85, f / rankPhases[1])];
+      };
+      const p = at(t);
+      scene.tube('fiber-' + i + '-' + j, path(f => at(f * rankPhases[1]), 36),
+        { color: color('violet'), r: 0.012, alpha: 0.68, pick: false });
+      if (t < rankPhases[0]) {
+        for (const word of words) {
+          const a = axes.map(k => lane((word >> (4 * k)) & 3, 4));
+          const v = plus(p, scalePoint([a[0] * 0.046, a[1] * 0.16, a[2] * 0.31], 1 - drop));
+          const offset = strands.vertices.length;
+          for (const b of basis) strands.vertices.push(plus(v, scalePoint(b, 0.009)), plus(v, scalePoint(b, -0.009)));
+          for (const face of sphereFaces) strands.faces.push(face.map(x => offset + x));
+        }
+      } else if (j === 0 || t < rankPhases[1]) {
+        scene.bead(p, { color: color('cyan'), r: 2.6 + 3 * merge });
+      }
+      if (i === 4 && j === 3) marker = p;
+    }
+    if (strands.faces.length) scene.poly('words-' + i, strands, { color: color('cyan'), edges: false, alpha: 0.8, pick: false });
+    scene.ring(output, { color: color('cyan'), r: 7, normal: scene.facing() });
+  }
+  return marker;
+}
+const sphereFaces = cube(2).map(bits => bits.map((b,i) => 2 * i + b));
+
+const sectorRadius = 0.085;
+const sectorPoints = range(8).map(x => range(8).map(y =>
+  [lane(x,8)*2, lane(y,8)*2, 0.32 * Math.cos(Math.hypot(x,y)/3)]));
+
+function drawSectors(scene, color, t) {
+  const selected = Math.min(2, Math.floor(t * 3));
+  const roles = ['cyan', 'magenta', 'violet'];
+  let marker;
+  for (const x of range(8)) for (const y of range(8)) {
+    const k = Number(x > 0) + Number(y > 0);
+    const p = sectorPoints[x][y];
+    const ink = color(roles[k]);
+    scene.bead(p, { color: ink, r: scene.unit * sectorRadius, alpha: k === selected ? 1 : 0.65 });
+    if (x === (selected ? 4 : 0) && y === (selected === 2 ? 4 : 0)) marker = p;
+  }
+  for (const [a,b] of [[sectorPoints[1][0], sectorPoints[7][0]], [sectorPoints[0][7], sectorPoints[0][1]]]) {
+    scene.arrow(plus(a,[0,0,0.13]), plus(b,[0,0,0.13]), { color: color('ink'), width: 2 });
   }
   return marker;
 }
 
-function drawRanks(scene, color, t, lens, box) {
-  const projection = smooth((t - 0.55) / 0.45);
-  const jet = smooth(t / 0.32);
-  const span = mix(0.21, 0.195, projection);
-  for (const entry of dyads) {
-    const { i, j, rank } = entry;
-    const height = mix(0.14 + (i % eta.length) * 0.14, rank / 16 * 0.66, jet) * (1 - 0.65 * projection);
-    box(i === 1 && j === 2 ? 'amber' : rank === 16 ? 'cyan' : 'magenta',
-      [(i - 3.5) * span, (j - 3.5) * span, (height - 0.58) / 2], [0.19, 0.19, height]);
-  }
-  if (projection > 0) for (const i of axes) {
-    const x = (i - 1) * 0.50;
-    const z = -0.26 + 0.63 * projection;
-    box('cyan', [x, 0, z], [0.12, 1.58, 0.075]);
-    if (lens === 'model') {
-      const points = range(45).map((k) => {
-        const p = k / 44;
-        const angle = 3 * tau * p * projection;
-        return [x + 0.11 * Math.cos(angle), mix(-0.75, 0.75, p), z + 0.13 * Math.sin(angle)];
-      });
-      scene.tube('fiber-' + i, points, { color: color('violet'), r: 0.018 });
-    }
-  }
-  return [(-2.5) * span, (-1.5) * span, mix(0.31, 0, projection)];
+const throatTurns = t => 2 * clamp((t - 0.25) / 0.75);
+const midCount = bundles.reduce((count, group) => count + group.length, 0);
+const midBits = Math.log2(midCount);
+function summary(id, audit, radius, L, sightline) {
+  const { waist, shell, throat, rank, sectors } = audit;
+  const { lines, point, total } = shell.sightlines[sightline];
+  if (id === waistId) return [
+    [L('折叠后的点数', 'Points after folding'), waist.identified ? '2 → 1' : '2 → 2'],
+    [L('外点与内点的半径', 'Outer and inner radii'), radius + ' ↔ 1/' + radius],
+    [L('同一空间坐标', 'Shared spatial coordinates'), tupleQ(waist.innerImage.slice(1))],
+    [L('轴数等于坐标面数', 'Axes match coordinate planes'), 'C(d,2) = d ⇔ d = ' +
+      waist.dimensions.find(({ d, pairs }) => d === pairs).d + '  (d > 0)'],
+    [L('三段四分圆弧围成', 'Enclosed by three quarter arcs'), textQ(waist.octant) + L(' 球面', ' of the sphere')],
+    [L('十代缩放的变化', 'Change after zooming'), 'Δ = ' + waist.delta]
+  ];
+  if (id === shellId) return [
+    [L('截面守恒', 'Section total'), textQ(lines) + L(' 线 + ', ' lines + ') + textQ(point) + L(' 点 = ', ' point = ') + textQ(total)],
+    [L('核与壳', 'Core and shell'), coreCells.length + ' → ' + cubeCells.length],
+    [L('顶点、边、面', 'Vertices, edges, faces'), [sphere.V, sphere.E, sphere.F].join(' · ')],
+    [L('每把椅子的格数', 'Cells per chair'), skeleton.length + ' ÷ ' + chairGroups.length + ' = ' + chairGroups[0].length],
+    [L('过去与目标的交点', 'Past meets goal'), shell.present.join(', ')]
+  ];
+  if (id === throatId) return [
+    [L('一圈与两圈回位', 'Return in one or two turns'), spine + ' + ' + wall + ' = ' + returns.length],
+    [L('壳到喉', 'Shell to throat'), shellWords.length + ' → ' + (2 ** width)],
+    [L('欧拉示性数', 'Euler characteristic'), sphere.chi + ' → ' + throat.klein.chi],
+    [L('相容的全局定向', 'Compatible orientations'), sphere.orientations + ' → ' + throat.klein.orientations],
+    [L('转一圈后交换的壁', 'Walls swapped after a turn'), throat.vertices[1][0] + ' ↔ ' + throat.monodromy[1][0]]
+  ];
+  if (id === rankId) return [
+    [L('每个输出容纳的状态', 'States per output'), '2⁹ = ' + rank.fiberStates],
+    [L('保留的位数', 'Bits retained'), [width, midBits, imageRank].join(' → ')],
+    [L('输出数与纤维大小', 'Outputs × states per fiber'), parentStates + ' × ' + fiberStates + ' = ' + (1 << width)],
+    [L('独立的乘法秩普查', 'Separate multiplication census'), rankCounts[16] + L(' 满秩 · ', ' full · ') + rankCounts[12] + L(' 奇异', ' singular')]
+  ];
+  return [
+    [L('可见、晕、暗海', 'Visible, halo, dark sea'), sectors.ratio.join(' : ')],
+    [L('可见转移', 'Visible transitions'), visible],
+    [L('流出与流入', 'Outward and inward'), outward + ' ↔ ' + inward],
+    [L('暗海转移', 'Dark sea transitions'), dark],
+    [L('均匀分布下的净流量', 'Net flow at uniform weights'), sectors.balance],
+    [L('否定后不动的当下', 'Now stays fixed under negation'), '¬ₖ(' + now + ') = ' + sectors.negNow]
+  ];
 }
 
-function drawSectors(t, box) {
-  const side = parentStates;
-  const outwardRise = Math.sin(t * tau);
-  for (let j = 0; j < side; j++) for (let i = 0; i < side; i++) {
-    const group = 2 * Number(j !== 0) + Number(i !== 0);
-    const flow = [0, outwardRise, -outwardRise, 0][group];
-    const active = i === 0 && j === 0;
-    const role = active ? 'amber' : ['cyan', 'magenta', 'cyan', 'violet'][group];
-    const progress = [1, smooth(t * 2), smooth(t * 2), smooth(t * 2 - 1)][group];
-    const height = 0.22 + 0.28 * progress + 0.11 * flow;
-    box(role, [(i - 3.5) * 0.215, (j - 3.5) * 0.215, (height - 0.5) / 2], [0.205, 0.205, height]);
-  }
-  return [-0.7525, -0.7525, 0.27];
-}
 
 function algebraText(vector) {
   const terms = [];
@@ -610,15 +760,15 @@ function readouts(id, audit, sample, L) {
 }
 
 const legends = {
-  [waistId]: ['青色八分体 · 品红折线路径', 'Cyan octant · magenta fold path'],
-  [shellId]: ['琥珀点标视线或当下', 'Amber marks the sightline or Now'],
+  [waistId]: ['三条直角弧 · 同一折点', 'Three quarter arcs · one folded point'],
+  [shellId]: ['八把七格椅 · 青：过去 · 品红：目标', 'Eight seven-cell chairs · Cyan past · Magenta goal'],
   [throatId]: ['青色脊 · 品红壁', 'Cyan spine · magenta wall'],
-  [rankId]: ['青色保留 · 品红奇异', 'Cyan retained · magenta singular'],
-  [sectorsId]: ['琥珀核心 · 两条桥 · 紫色暗海', 'Amber core · two bridges · violet sea']
+  [rankId]: ['青色输出 · 紫色纤维', 'Cyan outputs · violet fibers'],
+  [sectorsId]: ['青色可见 · 品红晕 · 紫色暗海', 'Cyan visible · magenta halo · violet sea']
 };
 const cameras = {
-  [waistId]: [-2.27, 0.45], [shellId]: [-2.28, 0.49], [throatId]: [-0.75, 0.63],
-  [rankId]: [-0.56, 0.78], [sectorsId]: [-0.56, 0.84]
+  [waistId]: [-2.356, 0.28], [shellId]: [-2.09, 0.48], [throatId]: [-Math.PI / 4, -1.4],
+  [rankId]: [-0.16, 0.24], [sectorsId]: [-0.12, 1.15]
 };
 
 function mount() {
@@ -626,57 +776,195 @@ function mount() {
   const { kit, L } = TRV;
   const $ = (id) => document.getElementById(id);
   const audit = mathAudit();
-  const state = { preset: waistId, t: 1, sightline: 0, tier: 0, lens: 'num', expanded: false };
+  const state = { preset: waistId, t: 1, radius: 7, sightline: 0, tier: 0, lens: 'num', expanded: false };
+  let transition;
+  let initialized = false;
   const stage = $('stage');
   const handle = $('stageHandle');
   const scrub = $('scrubHandle');
+  const sourceHandles = [$('outer'), $('inner')];
   const inspect = $('inspect');
-  const scene = kit.solid(stage, { canvas: $('cv'), radius: 0.42, cy: 0.53, wheel: false, onChange: () => paint() });
-  const color = (role) => TRV.css('--tr-' + role) || TRV.palette[role];
-  let fit = 1;
-  const paint = kit.painter(() => {
-    const width = stage.clientWidth;
-    const height = stage.clientHeight;
-    const nextFit = clamp(Math.sqrt(Math.max(width, height) / Math.min(width, height) / 1.5), 1, 1.46);
-    scene.cam.zoom *= nextFit / fit;
-    fit = nextFit;
-    scene.begin();
-    const meshes = new Map();
-    const box = (role, center, size) => {
-      if (!meshes.has(role)) meshes.set(role, { vertices: [], faces: [] });
-      addBox(meshes.get(role), center, size);
+  const titleHud = stage.querySelector('.hud-tl');
+  const controlHud = stage.querySelector('.hud-tr');
+  const legendHud = stage.querySelector('.hud-bl');
+  const camera = { canvas: $('cv'), wheel: false, onChange: () => paint() };
+  const scene = kit.solid(stage, camera);
+  const colors = new Map();
+  function color(role) {
+    if (!colors.has(role)) colors.set(role, TRV.css('--tr-' + role) || TRV.palette[role]);
+    return colors.get(role);
+  }
+  function rows(id, data) {
+    $(id).replaceChildren(...data.map(([label, value], i) => {
+      const row = document.createElement('div');
+      if (id === 'readouts' && i === 0) row.className = 'key';
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = value;
+      row.append(dt, dd);
+      return row;
+    }));
+  }
+  function plot(preset, t) {
+    const cv = $('trace');
+    if (!cv.clientWidth) return;
+    const g = kit.plot(cv, { x: [0,1], y: [-1,1], pad: [8,8,6,6] });
+    const curve = (fn, role) => {
+      g.line(path(f => [f,fn(f)]), color(role), { width: 2 });
+      g.dot(t,fn(t),color('amber'),4);
     };
+    if (preset === waistId) {
+      for (const [i,image] of [audit.waist.outerImage, audit.waist.innerImage].entries()) {
+        curve(f => numberQ(image[0]) * (1 - waistTravel(f)), i ? 'cyan' : 'magenta');
+      }
+    } else if (preset === shellId) {
+      for (const [i,y] of [1,2,3].entries()) curve(() => (y - 2) * 0.9, ['magenta','cyan','ink'][i]);
+    } else if (preset === throatId) {
+      curve(() => 0, 'cyan');
+      curve(f => Math.cos(tau * clamp((f-0.25)/0.75)), 'magenta');
+    } else if (preset === rankId) {
+      for (const i of range(width)) curve(f => lane(i,width) * 1.9 *
+        (i % 4 < 2 ? 1 - rankDrop(f) : i % 4 === 2 ? 1 - rankMerge(f) : 1), i % 4 === 3 ? 'cyan' : 'violet');
+    } else {
+      for (const i of range(64)) {
+        const k = i === 0 ? 0 : i <= ratio[1] ? 1 : 2;
+        const x = (i + 0.5) / 64;
+        g.line([[x,-0.75],[x,0.75]],color(['cyan','magenta','violet'][k]),
+          { width: Math.max(2,cv.clientWidth / 84), alpha: phase() === k ? 1 : 0.47 });
+      }
+    }
+  }
+  function fitSectors(w, h) {
+    const { yaw, pitch, zoom } = scene.cam;
+    const sinYaw = Math.sin(yaw), cosYaw = Math.cos(yaw);
+    const up = [sinYaw * Math.sin(pitch), cosYaw * Math.sin(pitch), Math.cos(pitch)];
+    const heights = sectorPoints.flat().map(point => kit.v3.dot(point, up));
+    const low = Math.min(...heights) - sectorRadius;
+    const high = Math.max(...heights) + sectorRadius;
+    const halfWidth = sectorPoints[7][7][0] * (Math.abs(sinYaw) + Math.abs(cosYaw)) + sectorRadius;
+    const titleBottom = titleHud.offsetTop + titleHud.offsetHeight;
+    const controlBottom = TRV.shot ? 0 : controlHud.offsetTop + controlHud.offsetHeight;
+    const top = Math.max(titleBottom, controlBottom) + 12;
+    const bottom = legendHud.offsetTop - 12;
+    const unit = Math.min((w - 30) / (2 * halfWidth), Math.max(1, bottom - top) / (high - low));
+    camera.radius = unit / Math.min(w, h);
+    camera.cy = (top + bottom + (high + low) * unit * zoom) / (2 * h);
+  }
+  const paint = kit.painter(() => {
     const { preset, t, sightline, lens } = state;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    updatePhase();
+    if (preset === sectorsId && !TRV.thumbMode) fitSectors(w, h);
+    else {
+      const inset = TRV.thumbMode ? 6 : 65;
+      const [dx,dy] = preset === waistId ? [2.72,2.94] : preset === throatId ? [2.9,2.56] :
+        preset === rankId ? [2.55,2.28] : preset === shellId ? (w < 540 ? [2.56,2.48] : [3.95,2.16]) : [2.26,2.36];
+      camera.cy = 0.5;
+      camera.radius = Math.min((w - 30) / dx, Math.max(80,h - 2 * inset) / dy) / Math.min(w,h);
+    }
+    scene.begin();
+    const sources = [];
     let marker;
-    if (preset === waistId) marker = drawWaist(scene, color, t, lens);
-    if (preset === shellId) marker = drawShell(scene, color, t, sightline, box);
+    if (preset === waistId) marker = drawWaist(scene, color, t, audit.waist, sources);
+    if (preset === shellId) marker = drawShell(scene, color, t, sightline);
     if (preset === throatId) marker = drawThroat(scene, color, t, lens);
-    if (preset === rankId) marker = drawRanks(scene, color, t, lens, box);
-    if (preset === sectorsId) marker = drawSectors(t, box);
-    for (const [role, mesh] of meshes) scene.poly(role, mesh, { edges: false, color: color(role) });
+    if (preset === rankId) marker = drawRanks(scene, color, t);
+    if (preset === sectorsId) marker = drawSectors(scene, color, t);
+    scene.bead(marker, { color: color('amber'), r: 5 });
+    const controls = sources.map(p => scene.p(p));
+    if (controls.length) {
+      for (const button of sourceHandles) button.hidden = false;
+      const [a, b] = controls;
+      const gap = Math.max(...sourceHandles.map(button => button.offsetWidth)) + 12;
+      if (Math.abs(a[0] - b[0]) < gap && Math.abs(a[1] - b[1]) < sourceHandles[0].offsetHeight + 8) {
+        const mid = clamp((a[0] + b[0]) / 2, gap, w - gap);
+        const shift = (b[0] < a[0] ? -1 : 1) * gap / 2;
+        const { yaw } = scene.cam;
+        for (const [i, p] of controls.entries()) {
+          const target = mid + (i ? shift : -shift);
+          const delta = (target - p[0]) / scene.unit;
+          const tip = plus(sources[i], [delta * Math.cos(yaw), -delta * Math.sin(yaw), 0]);
+          scene.line([sources[i], tip], { color: color(i ? 'cyan' : 'magenta'), width: 1.5 });
+          p[0] = target;
+        }
+      }
+    }
     scene.end();
-    const [x, y] = scene.p(marker);
-    scrub.style.left = clamp(x, 17, scene.W - 17) + 'px';
-    scrub.style.top = clamp(y, 47, scene.H - 46) + 'px';
-  }, [stage]);
+    function position(button, x, y) {
+      button.style.left = x + 'px';
+      button.style.top = y + 'px';
+    }
+    const behind = preset !== waistId && scene.occluded(marker, 0.03);
+    scrub.hidden = preset !== throatId && behind;
+    scrub.classList.toggle('behind', preset === throatId && behind);
+    const [x, markerY] = scene.p(marker);
+    let y = markerY;
+    for (const [i, button] of sourceHandles.entries()) {
+      button.hidden = !sources[i];
+      if (!sources[i]) continue;
+      const [sx, sy] = controls[i];
+      position(button, sx, sy);
+      // The scrub ring starts on the outer radius control. Leave room for its expanded hit area.
+      const clearX = (button.offsetWidth + scrub.offsetWidth) / 2 + 13;
+      const clearY = (button.offsetHeight + scrub.offsetHeight) / 2 + 13;
+      if (Math.abs(x - sx) < clearX && Math.abs(y - sy) < clearY) y = sy + clearY;
+    }
+    position(scrub, x, y);
+    plot(preset,t);
+  }, [stage, $('trace'), titleHud, controlHud, legendHud]);
 
-  const phase = () => Math.min(stages[state.preset].phases.length - 1, Math.floor(state.t * stages[state.preset].phases.length));
+
+  const phase = () => {
+    const { t, preset } = state;
+    if (preset === throatId) {
+      const turns = throatTurns(t);
+      return t < 0.25 ? 0 : turns < 1 ? 1 : turns === 1 ? 2 : turns < 2 ? 3 : 4;
+    }
+    const [a, b] = preset === shellId ? shellPhases :
+      preset === rankId ? rankPhases : preset === waistId ? waistPhases : [1 / 3, 2 / 3];
+    return t < a ? 0 : t < b ? 1 : 2;
+  };
   function updatePhase() {
     const current = phase();
     const data = stages[state.preset];
-    let sub = L(...data.phases[current]);
-    if (state.preset === throatId && state.t > 0.25) {
-      sub = Math.round(720 * (state.t - 0.25) / 0.75) + '° · ' + sub;
+    if (state.preset === shellId) {
+      const caption = current === 0 ? L('横向投影与纵向深度', 'Transverse projection and depth') :
+        current === 1 ? L('投影闭合为三圆', 'Projections close into three circles') : L(...legends[shellId]);
+      if ($('legend').textContent !== caption) $('legend').textContent = caption;
     }
+    let sub = L(...data.phases[current]);
+    if (state.preset === throatId && state.t >= 0.25) {
+      sub = Math.floor(360 * throatTurns(state.t)) + '° · ' + sub;
+    }
+    const { lines, point, total } = sightlineAudit[state.sightline];
+    const fact = {
+      [waistId]: 'J(w, x) = (−w, x) · R = ' + state.radius + ' · Δ(W*) = ' + audit.waist.delta,
+      [shellId]: ['B₁ · ' + textQ(lines) + ' + ' + textQ(point) + ' = ' + textQ(total), 'B₂ · χ = ' + sphere.chi,
+        'B₂ · ' + skeleton.length + ' + ' + coreCells.length + ' = ' + cubeCells.length + ' · Now = ' + now][current],
+      [throatId]: 'K₁₆ · ' + spine + ' × 360° + ' + wall + ' × 720°',
+      [rankId]: [width + ' bit · ' + 2 ** width, midBits + ' bit · ' + midCount,
+        imageRank + ' bit · ' + parentStates + ' × ' + fiberStates][current],
+      [sectorsId]: ratio.join(' : ') + '  ·  ' + [visible, outward + inward, dark].join(' : ')
+    }[state.preset];
+    if ($('stageFact').textContent !== fact) $('stageFact').textContent = fact;
     if ($('stageSub').textContent !== sub) $('stageSub').textContent = sub;
     Array.from($('phases').children).forEach((node, i) => node.classList.toggle('current', i === current));
+  }
+  function stopTransition() {
+    if (!transition) return;
+    transition.cancel();
+    transition = null;
+    const [yaw, pitch] = cameras[state.preset];
+    Object.assign(scene.cam, { yaw, pitch, zoom: 1 });
+    scene.refresh();
   }
   const clock = kit.clock({
     range: $('lam'), play: $('play'), label: $('tau'), rate: 0.22, step: 0.1,
     format: (t) => 'λ ' + percent(t) + '%',
     onChange(t) {
+      stopTransition();
       state.t = t;
-      updatePhase();
       scene.refresh();
     }
   });
@@ -693,31 +981,30 @@ function mount() {
     const data = stages[state.preset];
     $('stageTitle').textContent = L(...data.title);
     const key = state.preset === shellId ? state.sightline : state.tier;
-    const legend = state.preset === sectorsId ?
-      'MODEL · ' + L(...duality[key].geometry) + ' ↔ ' + L(...duality[key].computation) : L(...legends[state.preset]);
-    const legendText = document.createElement('span');
-    legendText.textContent = legend;
-    $('legend').replaceChildren(legendText);
-    $('readouts').replaceChildren(...readouts(state.preset, audit, key, L).map(([label, value]) => {
-      const row = document.createElement('div');
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = label;
-      dd.textContent = value;
-      row.append(dt, dd);
-      return row;
-    }));
+    $('legend').textContent = L(...legends[state.preset]);
+    rows('ledger', readouts(state.preset, audit, key, L));
+    rows('readouts', summary(state.preset, audit, state.radius, L, state.sightline));
+    $('plotTitle').textContent = L(...data.plot);
     $('model').hidden = state.lens !== 'model';
     $('modelNote').textContent = L(...data.model);
-    $('duality').hidden = state.preset !== sectorsId;
-    $('dualityTitle').textContent = 'OKSG ↔ OQRC · ' + L(...duality[state.tier].title);
-    $('dualityNote').textContent = 'OKSG · ' + L(...duality[state.tier].geometry) + '\nOQRC · ' + L(...duality[state.tier].computation);
+    $('rankCensus').hidden = state.preset !== rankId;
+    if (state.preset === rankId) {
+      $('rankCensus').textContent = 'η³ = ' + tupleQ(etaCubed) + ' · ' +
+        rankCounts[16] + L(' 个秩 16', ' × rank 16') + ' + ' + rankCounts[12] + L(' 个秩 12', ' × rank 12');
+    }
+    $('duality').hidden = $('stageDuality').hidden = state.preset !== sectorsId;
+    const tier = duality[state.tier];
+    const geometry = L(...tier.geometry);
+    const computation = L(...tier.computation);
+    $('dualityTitle').textContent = 'OKSG ↔ OQRC · ' + L(...tier.title);
+    $('dualityNote').textContent = 'OKSG · ' + geometry + '\nOQRC · ' + computation;
+    $('stageGeometry').textContent = geometry;
+    $('stageComputation').textContent = computation;
     $('phases').replaceChildren(...data.phases.map((names) => {
       const label = document.createElement('span');
       label.textContent = L(...names);
       return label;
     }));
-    updatePhase();
     scene.refresh();
   }
 
@@ -725,14 +1012,33 @@ function mount() {
     presets: stages, notes: Object.fromEntries(PRESETS.map((id) => [id, stages[id].note])),
     noteEl: $('presetNote'), tour: $('tour'),
     onPick(id) {
-      state.preset = id;
-      const [yaw, pitch] = cameras[id];
-      Object.assign(scene.cam, { yaw, pitch, zoom: 1 });
-      fit = 1;
+      stopTransition();
       clock.pause();
-      clock.set(cards.still(id));
+      state.preset = id;
+      // An eighth-step reaches both the 5/8 wall swap and the final return.
+      clock.step = id === throatId ? 1 / 8 : 0.1;
+      if (id === waistId) {
+        state.radius = 7;
+        Object.assign(audit.waist, reciprocal(state.radius));
+      }
+      const [yaw, pitch] = cameras[id];
+      const still = cards.still(id);
+      const animate = initialized && !TRV.still && !TRV.reduceMotion;
+      const fromPitch = scene.cam.pitch;
+      const yawDelta = scene.cam.yaw - yaw;
+      const fromYaw = yaw + Math.atan2(Math.sin(yawDelta), Math.cos(yawDelta));
+      Object.assign(scene.cam, animate ? { yaw: fromYaw, pitch: fromPitch, zoom: 0.88 } : { yaw, pitch, zoom: 1 });
+      clock.set(animate ? 0 : still);
       updateInspect();
       content();
+      if (animate) {
+        transition = kit.tween(1350, (amount) => {
+          state.t = still * amount;
+          clock.set(state.t, true);
+          Object.assign(scene.cam, { yaw: mix(fromYaw, yaw, amount), pitch: mix(fromPitch, pitch, amount), zoom: mix(0.88, 1, amount) });
+          scene.refresh();
+        }, () => { transition = null; });
+      }
     }
   });
   function setPreset(id) {
@@ -752,12 +1058,14 @@ function mount() {
   }
   function setTier(i) {
     if (!Number.isInteger(i) || !duality[i]) return;
+    stopTransition();
     state.tier = i;
     updateInspect();
     content();
   }
   function setLens(lens) {
     if (lens !== 'num' && lens !== 'model') return;
+    stopTransition();
     state.lens = lens;
     lenses.set(lens, true);
     content();
@@ -775,23 +1083,56 @@ function mount() {
     handle.firstElementChild.textContent = state.expanded ? '↙' : '⛶';
   }
   function expand(yes) {
+    stopTransition();
     state.expanded = yes;
     stage.classList.toggle('is-expanded', yes);
     updateHandle();
     scene.refresh();
   }
   handle.addEventListener('click', () => expand(!state.expanded));
-  for (const button of [handle, scrub]) button.addEventListener('keydown', (event) => {
+  stage.addEventListener('pointerdown', stopTransition);
+  scrub.addEventListener('keydown', (event) => {
     if (event.code !== 'Space' && event.key !== ' ') return;
     event.preventDefault();
     if (!event.repeat) clock.toggle();
   });
+  function setRadius(value) {
+    stopTransition();
+    state.radius = clamp(value, 2, 20);
+    Object.assign(audit.waist, reciprocal(state.radius));
+    clock.pause();
+    content();
+  }
+  for (const [source, direction] of [[$('outer'), 1], [$('inner'), -1]]) {
+    let held;
+    source.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      e.stopPropagation();
+      source.setPointerCapture(e.pointerId);
+      held = { x: e.clientX, radius: state.radius };
+      stopTransition();
+      clock.pause();
+    });
+    source.addEventListener('pointermove', e => {
+      if (held && source.hasPointerCapture(e.pointerId)) {
+        setRadius(held.radius + direction * Math.round((e.clientX - held.x) / 12));
+      }
+    });
+    source.addEventListener('lostpointercapture', () => { held = null; });
+    source.addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setRadius(state.radius + direction * (e.key === 'ArrowRight' ? 1 : -1));
+    });
+  }
   let drag;
   scrub.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return;
     event.stopPropagation();
     scrub.focus({ preventScroll: true });
     scrub.setPointerCapture(event.pointerId);
+    stopTransition();
     clock.pause();
     drag = { x: event.clientX, t: state.t, width: stage.clientWidth };
   });
@@ -803,8 +1144,12 @@ function mount() {
   const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
   const pinnedLink = $('drawer').querySelector('[data-axiom-free] a[data-lean-gid]');
   $('axiomCommit').textContent = pinnedLink.href.match(/\/blob\/([0-9a-f]{40})\//)?.[1] || '';
-  $('infoBtn').addEventListener('click', () => clock.pause());
-  kit.keys({ e: () => { clock.pause(); drawer.open(); } });
+  function pause() {
+    stopTransition();
+    clock.pause();
+  }
+  $('infoBtn').addEventListener('click', pause);
+  kit.keys({ e: () => { pause(); drawer.open(); } });
   $('drawer').addEventListener('keydown', (event) => {
     if (event.key !== 'Tab' || !drawer.isOpen()) return;
     const controls = Array.from($('drawer').querySelectorAll('button, a[href]')).filter((el) => el.getClientRects().length);
@@ -822,14 +1167,15 @@ function mount() {
       handle.focus({ preventScroll: true });
     }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
-  TRV.onLang(() => { updateInspect(); updateHandle(); content(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  TRV.onLang(() => { stopTransition(); updateInspect(); updateHandle(); content(); });
   if (TRV.still) stage.classList.add('still');
   setPreset(cards.initial(waistId));
+  initialized = true;
   TRV.hudFit();
 
   window.__VIZ_API__ = Object.freeze({
-    presets: PRESETS, mathAudit, cayley, kleinZoomStep, monodromy, kappaJetAt, piMacro,
+    presets: PRESETS, mathAudit: () => structuredClone(audit), cayley, kleinZoomStep, monodromy, kappaJetAt, piMacro,
     getState: () => ({ ...state, lang: TRV.lang(), playing: clock.playing, camera: { ...scene.cam } }),
     getLeanGids: () => Array.from($('drawer').querySelectorAll('[data-lean-gid]'), (link) => ({
       gid: link.dataset.leanGid, axiomFree: Boolean(link.closest('[data-axiom-free]'))
