@@ -1484,6 +1484,18 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.42.3 第 1 条末（`4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 四壳剥离与 `8` 枚三重穿喉逃逸码段之后、第 2 条之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `telescoping-4096-peeler-73chairs-plus-8` |
 | 第三十八章 | §38.42.3 末（计算纸带与寻址体系结构三维对照总表之后、§38.42.4 之前） | `chair44-stereoscopic-tape-u64-addressing-sandbox` · `f16-boolean-idempotent-8-core-vs-turing` |
 | 第三十八章 | §38.42 末（转入第三十九章过渡收束段之后） | `chair44-stereoscopic-tape-u64-addressing-sandbox` 完整实验室 |
+| 第三十八章 | §38.44.1 第 2 条三项降低规则之后、超算符实验卡之前 | `imperative-to-oqr64-spatial-compiler-sandbox` · `cfg-spatial-lift` |
+| 第三十八章 | §38.44.1 末（单 `u64` $8 \times 8$ 超算符 `0x2010800420024008` 对数折叠段之后、§38.44.2 之前） | `imperative-to-oqr64-spatial-compiler-sandbox` · `superop-squaring` |
+| 第三十八章 | §38.44.2 两项推导之后、翻译验证实验卡之前 | `imperative-to-oqr64-spatial-compiler-sandbox` · `posit-carry-save` |
+| 第三十八章 | §38.44.2 末（`192` 步带分支循环编译为 `3` 轮无分支 `OQR-64` 翻译验证段之后、§38.44.3 之前） | `imperative-to-oqr64-spatial-compiler-sandbox` · `translation-verifier` |
+| 第三十八章 | §38.44.3 末（双轨混合编译分流说明段之后、§38.44.4 之前） | `imperative-to-oqr64-spatial-compiler-sandbox` · `nc-pcomplete-dispatch` |
+| 第三十八章 | §38.44 末（转入 §38.45 过渡段之后） | `imperative-to-oqr64-spatial-compiler-sandbox` 完整实验室 |
+| 第三十八章 | §38.45.3 第 1 条末（`w_ortho = 0x000307A201B2059C` `8B` 与补齐式 `cons` 链表 `256B` 等价求值段之后、第 2 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `cons-vs-ortho64` |
+| 第三十八章 | §38.45.3 第 2 条末（`bit 3` `quote`/`unquote` 与受限 `META_EVAL` 数据码 `{0,1,2,3,5}` 分派段之后、第 3 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `klein-meta-eval` |
+| 第三十八章 | §38.45.3 第 3 条末（$\mathbb{F}_2^3$ 布尔叉积非结合左右括号手性 `0` vs. `2` 段之后、第 4 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `chirality-cross` |
+| 第三十八章 | §38.45.3 第 4 条末（`LET_POSIT` 单字顺序词法绑定 `0x000298C1089201BE → 6` 段之后、第 5 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `let-posit-frame` |
+| 第三十八章 | §38.45.3 末（五维架构对照表之后、§38.45.4 之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `multiscale-wavelet` |
+| 第三十八章 | §38.45 末（转入 §38.46 过渡段之后） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` 完整实验室 |
 | 第三十八章 | §38.46.1 第 2 条末（式 (38.46.2) `NAND_64` 与六基棋盘 $B_0\dots B_5$ 段之后、第 3 条之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `u64-six-basis-64state-truth-cube` |
 | 第三十八章 | §38.46.1 末（第 3 条每步两枚 `NAND` 门的纯求值假言推理段之后、§38.46.2 之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `pure-eval-modus-ponens-emergence` |
 | 第三十八章 | §38.46.2 末（`EvalMerge6` 六线门禁与 $\operatorname{ctz} = 3$ 切口反例定位段之后、§38.46.3 之前） | `oqr0-pure-eval-zero-axiom-nand-microkernel-sandbox` · `evalmerge6-ctz3-counterexample-hunter` |
