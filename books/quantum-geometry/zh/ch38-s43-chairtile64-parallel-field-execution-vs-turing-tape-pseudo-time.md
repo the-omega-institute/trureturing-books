@@ -40,6 +40,10 @@
 2. **免进位 `u64` 的 64 路同步逻辑更新**：
    逐位布尔运算和掩码移位让一枚 `u64` 表示 64 个同时更新的逻辑格点，省去了逐格扫描和算术进位。这里的一拍指一次全场逻辑更新。处理器上实现该更新仍须执行一组指令。
 
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="tape-pseudo-time-vs-u64-swar-lightcone" height="500"}
+“纸带机即空间扫描伪时间”与 `u64` 自由三维光锥（`OMEGA//CHAIR-EXEC64` · `tape-pseudo-time-vs-u64-swar-lightcone`）：对照单读写头逐格扫描（`576` 次格点更新）与免进位 `u64` 全场逻辑更新（第 `3` 轮达 `bit 21`、第 `6` 轮达 `bit 42`、第 `9` 轮满铺 `64` 格 `0xFFFFFFFFFFFFFFFF`）（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.43.2 十四项通用冻结锚点与 `ChairTile64` 四步并行执行周期：六向边界保护模板与 `0x0000000000330033 << 42` 母子穿喉交换 {#sec-ch38-43-2}
@@ -87,6 +91,10 @@
 
    每轮逻辑更新覆盖全部 64 格。逐格扫描共检查 $64\times 6=384$ 个候选方向，其中 $96$ 个被边界拦截，开放立方体内共有 $6\times 48=288$ 条有效有向邻边。
 
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="six-wall-antibleed-384-stencil" height="500"}
+进位串扰对比六向边界保护模板（`OMEGA//CHAIR-EXEC64` · `six-wall-antibleed-384-stencil`）：以五枚 `popcount = 48` 的显式边墙掩码配 $-Z$ 方向无符号右移 `w >> 16` 截断，在 `384` 个候选方向中拦截 `96` 个越界探测，保留立方体内 `288` 条有向邻边且零越界回绕（`NUM` / `MODEL`）。
+:::
+
 3. **第三步 · `0x0000000000330033 << 42` 硬件移位定律与 `PEXT`/`PDEP` 母子穿喉换帧（`手工推导` / `NUM` + `MODEL`）**：
    当程序跨越多尺度嵌套的多个 `u64` 时，右上前那 `8` 位传统二进制区立刻显露出其真正的动力学职责——**连接母 `u64` 与子 `u64` 的逻辑交换窗口**。移位恒等式确定窗口位序，传输与执行延迟取决于具体实现。核查原点第 $0$ 卦限 $[0, 2)^3$ 的 `8-bit` 掩码 $M_{\mathrm{oct0}} = \mathtt{0x0000000000330033}$（位 `{0, 1, 4, 5, 16, 17, 20, 21}`，最远内顶点恰为鲁班拱心石内极 **`bit 21`**）：将 $M_{\mathrm{oct0}}$ 整体左移 **`42 = 2 × 21` 位**（当下核 **`Now = 42`**），逐比特恰好落在右上前二进制读写窗 $M_{\mathrm{bin8}}$ 上：
 
@@ -100,8 +108,16 @@
    - **微观并行演化**。在子字障碍固定时，从掩码过滤后的 $c_0$ 出发，恰好应用 $r_{\mathrm{child}}$ 次 $\mathcal{F}_{\mathrm{obs}_{\mathrm{micro}}}$，得到 $c_{r_{\mathrm{child}}}$。预算为零时直接取 $c_0$。
    - **降秩上浮（卦限求迹 $+$ `PDEP` 原位回写）**。任意子字 $c$ 的 `8-bit` 卦限摘要定义为 $\operatorname{reduce}_{64\to 8}(c) := \sum_{k=0}^7 [ (c \mathbin{\&} (M_{\mathrm{oct0}}\ll 2\mathrm{off}_k)) \neq 0 ] \cdot 2^k$。预算用完时取摘要 $b_8'=\operatorname{reduce}_{64\to 8}(c_{r_{\mathrm{child}}})$，再经逆投射算子 $\operatorname{pdep}_8(b_8') := \sum_{k=0}^7 (((b_8' \gg k)\mathbin{\&}1) \ll (42+\mathrm{off}_k))$（对全部 $b \in \{0,\dots,255\}$ 严格满足 $\operatorname{pext}_8(\operatorname{pdep}_8(b)) = b$，共 **`256 / 256`** 完备互逆）经母字开放格掩码过滤后，原位嵌回母字 `bit 42..63` 窗口：$(w_{\mathrm{macro}} \mathbin{\&} M_{\mathrm{body56}}) \mathbin{|} \bigl(\operatorname{pdep}_8(b_8') \mathbin{\&} \neg\mathrm{obs}_{\mathrm{macro}}\bigr)$，母字 `56-bit` 椅形躯体零污染！
 
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="bit42-window-shift-pext-pdep-throat" height="500"}
+`0x0000000000330033 << 42` 窗口移位定律与 `PEXT`/`PDEP` 母子穿喉（`OMEGA//CHAIR-EXEC64` · `bit42-window-shift-pext-pdep-throat`）：原点卦限左移 $2 \times 21 = 42$ 位精确落入 `0xCC00CC0000000000` 八位窗口；子字按预算 $r_{\mathrm{child}} = 3$ 绕过封闭的第 `3` 卦限后浓缩回写 `0xF7`，母字 `56-bit` 椅身零污染（`NUM` / `MODEL`）。
+:::
+
 4. **第四步 · 余数不动点停机与超寄存器规模的物理边界（`手工推导` / `NUM` + `MODEL`）**：
    在障碍掩码固定、没有外部输入的情况下，`(next ^ curr) == 0` 表明整字状态已达不动点。单枚 `u64` 装下 64 格，`AVX-512` 向量可装下 8 个这样的字，32 线程的 GPU warp 每线程处理一个字时可覆盖 2,048 格。超出寄存器容量后，实际吞吐量受访存和调度制约。活跃波前位图可标记发生内部变化或收到边界输入的砖块。
+
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="xor-fixedpoint-halt-and-active-wavefront" height="500"}
+余数不动点停机与活跃波前位图（`OMEGA//CHAIR-EXEC64` · `xor-fixedpoint-halt-and-active-wavefront`）：在障碍固定且无外部输入时以 `(next ^ curr) == 0` 检测单砖整字稳定，并演示多砖场景下按活跃波前位图标记变化砖块的调度模型（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -140,6 +156,10 @@
    | **`bit 21` 针孔迷宫演进步数** | $704$ 次单格写入 $+$ 大量跨距机械倒带步 | **$11 \times 64 = 704$ 步**循环迭代与坐标编解码 | **`11` 轮逻辑更新**无分支六向边界保护位逻辑齐射（产出同一 `49-bit` 稳态） |
    | **跨尺度／母子空间调用** | 需维护堆指针或长距重扫纸带段 | 需递归压栈转换多级三维坐标 | **`0x330033 << 42` 锁定 `bit 42..63` 窗口**。`PEXT` 抽取窗口位，子字按预算运行，`PDEP` 回写摘要 |
    | **不动点停机判定开销** | 读写头须扫过全带逐格核对未变标志 | 须遍历 `64` 格累加布尔变更位（`+64` 步） | **在输入固定时，多更新一轮并比较 `(next ^ curr) == 0` 即可判定单砖稳定** |
+
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="bit21-cutvertex-pinhole-maze-11vs704" height="500"}
+`bit 21` 割点针孔三维迷宫竞速（`OMEGA//CHAIR-EXEC64` · `bit21-cutvertex-pinhole-maze-11vs704`）：三层隔膜 `0x0000000F0FD000F0` 以 `bit 21` 为唯一开口和迷宫的一个割点（封孔仅达 `8` 格前室）；开孔后整字逻辑更新 `11` 轮对比单头寻址扫描 `704` 步填满全部 `49` 颗开放格 `0xFFFFFFF0F02FFF0F`（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -197,3 +217,9 @@ $$
 针孔迷宫的两种实现更新同一个状态序列。逐格实现用了 `704` 次格点更新，整字实现用了 `11` 次全场逻辑更新。跨尺度时，`0x0000000000330033 << 42` 确定了 `PEXT` 与 `PDEP` 使用的八位窗口。
 
 既然原生 `ChairTile64` 状态机能够在单枚 `u64` 上剥离单头扫描与进位伪时间，一个紧随其后的软件工程核心问题随之浮现：**人类几十年来写下的海量传统命令式与函数式程序（充满 `for` 循环、`if-else` 跳转与一维标量加法），能不能被编译器自动翻译到 `OQR-64`／`ChairTile64` 上运行，哪些内核能受益，各自又受到哪些依赖的约束？** 这正是下一节[§38.44 传统程序向 `OQR-64` 的空间升维编译、翻译等价性验证与 $\mathbf{NC}$／$\mathbf{P}$-完全性边界](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)即将展开的主题。
+
+<a id="chair-exec64-full-lab"></a>
+
+::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" height="620"}
+完整实验室（`OMEGA//CHAIR-EXEC64`）：串联五大 `ChairTile64` 全场并行执行实验卡——`tape-pseudo-time-vs-u64-swar-lightcone`（自由三维光锥 `9` 轮逻辑更新对比 `576` 步单头扫描）、`six-wall-antibleed-384-stencil`（五枚 `popcount = 48` 显式边墙掩码配 $-Z$ 无符号右移截断的 `288` 有向邻边模板）、`bit21-cutvertex-pinhole-maze-11vs704`（`bit 21` 割点针孔迷宫 `11` 轮对比 `704` 步）、`bit42-window-shift-pext-pdep-throat`（`0x330033 << 42` 窗口移位与 $r_{\mathrm{child}} = 3$ 回写 `0xF7`）及 `xor-fixedpoint-halt-and-active-wavefront`（`(next ^ curr) == 0` 单砖稳定检测与活跃波前位图）；支持三维旋转、`NUM`／`MODEL` 双透镜与 `OPEN` 边界抽屉核查。
+:::
