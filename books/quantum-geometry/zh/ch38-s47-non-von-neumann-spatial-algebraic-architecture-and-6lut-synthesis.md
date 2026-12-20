@@ -79,6 +79,9 @@
    $$
 
    按式（38.47.1）的输入线顺序，[§38.46.1](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-1) 的六个位向量枚举了同样的 64 个输入组合。因此 `OQR-0` 在合法的六线切口上求得的 $\sigma[g]$ 可直接作为同序 `6-LUT` 的逻辑初始化字 `INIT` $\mathrm{cfg}_{64}$。写入实际器件仍需布局、布线与相应器件的位流封装。
+
+   字级与非在给定地址的位，等于两个操作数在该地址的位做布尔与非的结果。两种求值的输入采用同一索引。每追加一道门就应用一次这个等式，便可推出每根导线的求值一致。[按位与](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/BitVec/Lemmas.lean#L1505) · [按位取反](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/BitVec/Lemmas.lean#L1750) · [列表折叠同态](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/List/Lemmas.lean#L2812)
+
    考察非对称六变量混合控制逻辑函数
 
    $$
@@ -121,7 +124,7 @@
 
        对照墙 $\mathrm{wall}_C' = \mathtt{0x00F000F000D000F0}$ 的两条调度也抵达同一个结果 $W_C'^\star = \mathtt{0xFF0FFF0FFF2FFF0F}$。在相邻砖块均取最终状态时，各砖的局部更新不再改变状态。若从初态先触发 $B$，由于两块邻砖尚未送来非零端口位，$B$ 的残差也为零。此时 $A$ 与 $C$ 仍可更新。
 
-       局部规则只增添可达位，每个新增位都属于全局开域可达闭包。若端口更新可靠送达，且调度保证持续就绪的更新最终执行，则开放路径上的每一步传播都终将发生。状态空间有限，因此网格稳定在包含初始源点的最小不动点。报告全局完成还需另设机制，跟踪已就绪的更新与在途消息。
+       在每块砖都读取邻砖当前端口位的模型中，令 $X$ 为各砖全部开放格组成的有限集。局部闭包 $V_r$ 把收到的端口格加入点亮集合 $S$，并在被调用的砖内扩张至可达闭包。扩大点亮集合只会增加传播源，因此 $V_r$ 单调。改用未点亮的集合 $A=X\setminus S$，更新 $U_r(A)=X\setminus V_r(X\setminus A)$ 单调且只删减元素。若每块砖在任意晚的时刻之后仍会被调用，未点亮集合就会稳定在初始未点亮集合的最大共同不动子集 [@thm-fair-pruning-core]。其补集是包含初始源点且对所有更新封闭的最小点亮集合。被所有更新固定的点亮集合，包含每个点亮格在砖内和经开放端口可达的相邻格。反过来，若点亮集合包含所有这样的相邻格，端口输入和砖内扩张都不会改变它。包含初始源点的最小此类集合，恰为从源点可达的全部格子。协议若允许消息在途，还需要各自的送达与全局终止条件。
 
 ::: {.viz src="non-von-neumann-oqr-spatial-6lut-fabric-sandbox" preset="pc-free-spatialmesh3-asynchronous-confluence" height="500"}
 无 `PC` 的三砖 `SpatialMesh3`（`OMEGA//NON-VN-6LUT` · `pc-free-spatialmesh3-asynchronous-confluence`）。砖 $C$ 采用默认墙体，轮转调度 `schedA` 经 `4` 次活跃翻转和 `5` 次静默检查，抵达不动点 `(0xDDDDDDDDDDDDDDDD, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFF0F02FFF0F)`（`NUM` / `MODEL`）。
@@ -158,7 +161,7 @@ $$
 
 1. **计算—存储合一立体场 $\mathcal{F}_{\mathrm{Chair64}}$**：以 `Chair44` 嵌套寻址（`ChairAddr64`，[§38.42](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)）与 `ChairTile64` 64 格原位并行寄存器原胞（[§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md)）取代 CPU–内存分离总线与一维线性地址；
 2. **逻辑 `6-LUT` `INIT` 恒等式 $\mathcal{I}_{\mathrm{OQR\text{-}0}\equiv\mathrm{LUT}_6}$**：按式（38.47.1）至（38.47.3），`OQR-0`（[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)）的六输入真值字等于采用相同输入顺序的 `6-LUT` 逻辑初始化字 `INIT`。写入器件需要布局、布线与器件专用位流封装。
-3. **无 `PC` 商余自定时汇流引擎 $\mathcal{E}_{\mathrm{PC\text{-}free}}$**：由局部喉道端口（`bit 42`、`bit 0`）驱动单调更新。异或零残差表示当前输入下的局部稳定。端口更新可靠送达且调度公平时，网格收敛到有限可达闭包。
+3. **无 `PC` 商余自定时汇流引擎 $\mathcal{E}_{\mathrm{PC\text{-}free}}$**：由局部喉道端口（`bit 42`、`bit 0`）驱动单调更新。异或零残差表示当前输入下的局部稳定。每次调用读取邻砖当前端口，且每块砖在任意晚的时刻之后仍被调用时，网格收敛到有限可达闭包。
 4. **受控同像寄存器源语言层 $\mathfrak{L}_{\mathrm{Ortho64}}$**：以[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)的无指针 `52 + 12 = 64 bits` 三叉砖与 `bit 3` 克莱因极性隔离取代无类型存储程序线性堆；
 5. **两阶段硅基落地路径 $\mathcal{H}_{\mathrm{Stage1\to 2}}$**：第一阶段采用驻留寄存器的整字运算，第二阶段拟集成到 FPGA。物理网格的设计与实现仍待完成。
 :::
@@ -181,7 +184,7 @@ $$
 将逻辑 `6-LUT` 初始化字用于 FPGA 集成或定制空间代数芯片时，三项硬件物理课题严格保持开放（`OPEN`）：
 
 1. **`Chair44` 跨尺度喉道端口在物理晶圆上的三维封装与布线拥塞界**：二维平面光刻晶圆实现三维 `Chair44` 拱心石与跨层 `bit 42` 喉道连线时会面临长线电容与布线通道竞争，结合硅通孔（TSV）／混合键合（Hybrid Bonding）三维堆叠芯片的物理面积—延迟—功耗帕累托边界尚待版图级综合实测；
-2. **非单调可逆／竞争态更新下的无时钟自定时局部仲裁协议**：有限单调模型在可靠送达与公平调度下收敛。对于竞争共享资源的非交换更新，电路仲裁及其亚稳态行为仍待验证；
+2. **非单调可逆／竞争态更新下的无时钟自定时局部仲裁协议**：每次调用读取邻砖当前端口，且每块砖在任意晚的时刻之后仍被调用时，有限单调模型收敛。对于竞争共享资源的非交换更新，电路仲裁及其亚稳态行为仍待验证；
 3. **与外部传统字节流外设（NVMe／以太网／DDR）的线速正交折叠转换桥**：现实世界的外设接口仍按一维字节流传输，设计零拷贝线速硬件转置引擎将外部一维包流实时折叠注入 `ChairTile64` 立体场尚待 FPGA 原型实测。
 :::
 
