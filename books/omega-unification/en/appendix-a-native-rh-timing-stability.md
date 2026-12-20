@@ -91,3 +91,43 @@ ML\,\Delta^{(\alpha+2)/3}
        \bigl[\log\log(1/\Delta)\bigr]^{(\alpha-4)/3}.
 $$
 Take $R=K[\Delta\log\log(1/\Delta)]^{-1/3}$ with sufficiently large fixed $K$. Each of the three subintervals maps to an ordinate interval of length $\asymp_B\Delta R^3$. The main count increment is a constant times $K^3\log R/\log\log R$. It dominates the endpoint error $O(\log R/\log\log R)$ from the zero-counting bound under the critical-line theorem. Each subinterval therefore contains a chosen actual ordinate. Its reference mass of order at least $R^{-2}$ suffices for a shift $\delta=c_\alpha L R^{-1-\alpha}$. The same affine cancellation gives a finite-part gap of order at least $ML\Delta^2R^{4-\alpha}$. The gap between these bounds leaves a quantitative question on the spacing of actual ordinates. [Carneiro, Chandee and Milinovich, Theorem 2](https://arxiv.org/pdf/1309.1526#page=2)
+
+## Recovering the spectrum when the grid origin is retained
+
+`ARGUED` On the same native gate paths, let $W\in(a,b]$ be one sector duration and let the first transition time $T$ be uniform in $[0,W]$ conditional on $W$. Choose the grid origin $U$ independently and uniformly in $[0,\Delta)$. Keep $U$ together with the difference $Y$ of the two consecutive timestamps rounded up to that grid. For any fixed $0<\Delta<a$, the exact joint law of $(U,Y)$ determines the entire law $Q$ of $W$. The map $\gamma=\beta/\sqrt{W^2-a^2}$ then recovers the proper-time spectral weights.
+
+For a grid cell $(k\Delta,(k+1)\Delta)$ define the conditional probability
+$$
+H_k(u)=\Pr\bigl(Y\ge(k+1)\Delta\mid U=u\bigr),\qquad 0\le u<\Delta.
+$$
+Write $w=k\Delta+r$ for a duration in that cell. Given $w,u$, the event occurs when $T$ is in the interval $(u-r,u)$ modulo $\Delta$, up to endpoints of zero probability. The $k$ full periods in $[0,w]$ contribute length $kr$. Its final interval of length $r$ contributes the periodic triangle
+$$
+\tau_r(u)=\sum_{j\in\mathbb Z}\bigl(r-|u+j\Delta-r|\bigr)_+.
+$$
+Thus the conditional probability given $w,u$ is $(kr+\tau_r(u))/w$. Durations $w\le k\Delta$ always give zero and durations $w\ge(k+1)\Delta$ always give one. In particular all $H_k$ are continuous and the joint law specifies them even at individual grid phases.
+
+Let $\eta_k$ be the measure on $(0,\Delta)$ obtained from $dQ(w)/w$ in the open cell by translating $w$ by $-k\Delta$. Regard $\eta_k$ as a measure on the circle of length $\Delta$ with zero mass at its origin. Denote the map $r\mapsto2r\bmod\Delta$ by $D$. Twice differentiating the triangles as periodic distributions gives
+$$
+H_k''=\eta_k((0,\Delta))\delta_0-2\eta_k+D_*\eta_k .
+$$
+The derivative can be read off from the triangle's three slope changes at $0,r,2r$ before periodization. For $\zeta_k=\eta_k-\eta_k((0,\Delta))\delta_0$ and $D(0)=0$, the right side is $(D_*-2I)\zeta_k$. The pushforward has norm at most one on finite signed measures in total variation. The Neumann series therefore converges in total variation and gives
+$$
+\zeta_k=-\frac12\sum_{j=0}^\infty 2^{-j}D_*^{\,j}H_k'' .
+$$
+Restrict away from zero, translate back and multiply by $w$ to recover $Q$ on the open cell. Recover any mass at a grid point $k\Delta$ by subtracting the reconstructed open-cell contributions to $\Pr(Y=k\Delta)$. For such an aligned duration the recorded difference is exactly $k\Delta$. The support is bounded, so only finitely many cells and aligned points enter this reconstruction.
+
+For two laws the difference of the recovered open-cell measures $\eta_k$ has total variation at most that of the difference of $H_k''$. This follows by summing the inverse norms and restricting the measure. The bound takes the second derivative of the phase probability as its data norm. If the instrument logs the first rounded timestamp as an absolute real time, that timestamp alone has distribution $T+E$ with $E$ independent and uniform in $[0,\Delta]$. Its density is $(F_T(x)-F_T(x-\Delta))/\Delta$ with $F_T$ the distribution function of $T$. A finite telescoping sum at $x,x-\Delta,\ldots$ recovers $F_T(x)$ for each $x\ge0$. The first-transition formula then recovers $Q$.
+
+### Stability from phase probabilities
+
+Consider two probability laws with signed spectral difference $\nu$ satisfying $\int_{\gamma>G}\gamma\,d|\nu|\le LG^{-\alpha}$ above a fixed cutoff. Let $\epsilon$ be the maximum over grid thresholds of the uniform difference of their phase probability curves. For fixed $\Delta,B,L,\alpha$ and small $\epsilon$, the corresponding difference in $J_B=C_B/B$ satisfies
+$$
+|\Delta J_B|=O_{B,\Delta,\alpha}\!\left(
+M L^{2/(\alpha+2)}\epsilon^{\alpha/(2\alpha+4)}
+\right).
+$$
+For the proof, clip the score $f(w)=Ba^2/(w\sqrt{w^2-a^2})$ to the constant $f(w_G)$ for $w\le w_G=W(G)$ and call the clipped score $f_G$. Its clipping cost in $\Delta J_B/M$ is bounded by $LG^{-\alpha}$. The nodal statistic $f_G(Y)$ gives the linear interpolation $I_\Delta f_G$ as its conditional expectation after averaging $U$. Its difference of expectations is $O_{B,\Delta}(\epsilon G)$ because the marginal probabilities are differences of adjacent averaged thresholds and there are finitely many relevant thresholds.
+
+The missing score inside the $k$th cell is the integral against $\eta_k$ of $\psi_k(r)=w[f_G(w)-I_\Delta f_G(w)]$, where $w=k\Delta+r$. This function vanishes at both cell endpoints. Its periodic extension has $\|\psi_k\|_\infty=O_{B,\Delta}(G)$ and $\|\psi_k''\|_{\rm TV}=O_{B,\Delta}(G^3)$. Indeed the clipped score has slope of order at most $G^3$ on the curved side of its only splice, and the integral of its positive curvature has the same bound. The derivative jumps at the splice and the ends of the periodic cell also have that bound.
+
+Pair the inverse series with $\psi_k$. The $j$th term is bounded by $C(B,\Delta)\epsilon 2^jG^3$, by pairing the phase probability with the second derivative of $\psi_k\circ D^j$ and multiplying by $2^{-j-1}$. Composition repeats the function $2^j$ times on the circle, giving derivative variation at most $4^j\|\psi_k''\|_{\rm TV}$. The series tail beyond order $J$ is $O_{B,\Delta}(G2^{-J})$ because the phase second derivatives have uniformly bounded total variation. Balance at $2^J$ of order $(\epsilon G^2)^{-1/2}$ to get $O_{B,\Delta}(G^2\sqrt{\epsilon})$ after summing the finitely many cells. Add the clipping cost and choose $G$ of order $(L/\sqrt{\epsilon})^{1/(\alpha+2)}$. A local phase score yields the sharper modulus on each fixed grid with $0<\Delta<a$ in the following section.
