@@ -826,10 +826,12 @@ function mount() {
     const texts = (zh, en, value) => [L(zh, en), value];
     const row = (label, value) => [label, value];
     const { scheduler, cayley, primeZeck: prime } = audit;
-    let detail, legend, rows;
+    let detail, legend, rows, result = '';
     if (preset === positId) {
       const { raw, witnesses } = parityRows[sample];
       const prefix = prefixes(sample);
+      const { clauses6, clauses12 } = audit.posit;
+      result = 'n = 6 · ' + clauses6.raw + ' → ' + clauses6.extended + '   /   n = 12 · ' + clauses12.raw + ' → ' + clauses12.extended;
       detail = mode === 'cnf' ? ['2048', '42', '2048 → 42'][step] + ' ' + L('条子句', 'clauses') :
         audit.posit.agreement + ' / 64 ' + L('输入等价', 'equivalent inputs');
       legend = mode === 'cnf' ? L('紫色原始子句，青色局部门契约。', 'Violet raw clauses, cyan local contracts.') :
@@ -841,11 +843,15 @@ function mount() {
         texts('满足全部子句的 X₁…X₄', 'X₁…X₄ satisfying all clauses', witnesses.length ?
           list(range(4).map((i) => witnesses[0] >> i & 1)) : '∅'),
         texts('唯一见证／无见证', 'One witness / no witness', audit.posit.unique + ' / ' + audit.posit.zero),
-        texts('12 位子句数', '12-bit clause count', audit.posit.clauses12.raw + ' → ' + audit.posit.clauses12.extended)
+        texts('12 位子句数', '12-bit clause count', clauses12.raw + ' → ' + clauses12.extended),
+        texts('6 位子句数', '6-bit clause count', clauses6.raw + ' → ' + clauses6.extended)
       ];
     } else if (preset === logicId) {
       const net = infer(state.gate), mask = boardMask(state);
       const count = indices.filter(i => has(net.output, i)).length;
+      const falseAlarms = indices.filter(i => has(net.output & staticCore, i)).length;
+      if (mode === 'network') result = count + L(' 个激活', ' active') + ' · ' + net.agreement + '/64' +
+        L(' 符合', ' match') + ' · ' + falseAlarms + L(' 误报', ' false alarms');
       const label = mode === 'network' ? ['hₓ', 'hᵧ', 'h𝓏', 'hₓ ∧ hᵧ', L('输出', 'Output')][step] :
         mode === 'flip' ? 'flipMicroX64' : mode === 'transpose' ? 'swapMM64' : 'f' + step;
       detail = label + ' · ' + hex(mask);
@@ -855,8 +861,9 @@ function mount() {
       rows = [
         texts('符合规格的样本', 'Samples matching the spec', net.agreement + ' / 64'),
         texts('激活样本数', 'Active samples', count),
-        texts('静态核上的误报', 'False alarms on the static core', indices.filter(i => has(net.output & staticCore, i)).length),
+        texts('静态核上的误报', 'False alarms on the static core', falseAlarms),
         texts('预测位板', 'Prediction mask', hex(net.output)),
+        texts('静态核位板', 'Static core mask', hex(staticCore)),
         texts('样本 ' + sample + ' 的输入与输出', 'Sample ' + sample + ' in and out', featuresFor(sample).join(' ') + ' → ' + Number(has(net.output, sample))),
         texts('第一道门的输出 00 01 10 11', 'First gate on 00 01 10 11', range(4).map(i => state.gate >> i & 1).join('  '))
       ];
@@ -867,8 +874,15 @@ function mount() {
       const reverse = { ab: 'ba', ba: 'ab', ac: 'ca', ca: 'ac', smallAB: 'smallBA', smallBA: 'smallAB',
         smallAC: 'smallCA', smallCA: 'smallAC' }[mode];
       detail = (current.tx ?? 's₀') + ' · ' + list(current.pool);
+      if (reverse) result = 'A ∩ B = ' + hex(a & b, 2) + ' · A ∩ C = ' + hex(a & c, 2);
       legend = mode === 'addition' ? L('每步将一个指数转给素数 5。', 'Each step transfers one unit to prime 5.') :
         L('沿素数槽向下读。同一波可并行，品红槽必须排序。', 'Follow each prime down. Shared magenta lanes impose an order.');
+      if (mode === 'ab' || mode === 'ba') {
+        legend = L('第 1 波', 'Wave 1') + ' ' + list(run[2].pool) + ' → ' + L('第 2 波', 'Wave 2') + ' ' + list(run[3].pool) +
+          '\nAC ' + list(waveRuns.ac.at(-1).pool) + ' ≠ CA ' + list(waveRuns.ca.at(-1).pool);
+      } else if (mode === 'ac' || mode === 'ca') {
+        legend = 'AC ' + list(waveRuns.ac.at(-1).pool) + ' ≠ CA ' + list(waveRuns.ca.at(-1).pool);
+      }
       rows = [
         texts('当前指数', 'Current exponents', list(current.pool)),
         texts('当前事务', 'Current transaction', current.tx == null ? L('初始状态', 'Initial state') :
@@ -884,6 +898,11 @@ function mount() {
     } else if (preset === cayleyId) {
       const path = mode === 'collision' ? cayley.collision : cayley.safe;
       const { jet, rotation } = cayley;
+      const tuple = [jet.position, jet.slope, jet.secondDerivative, jet.signedCurvature];
+      if (mode === 'jet' && step === lastStep.jet) result = '(z, z′, z″, κ) = (' + tuple.join(', ') + ')';
+      if (mode in paths) result = path.skipsNarrowphase ?
+        L('跳过全部 64 个细体素', 'All 64 fine checks skipped') :
+        cayley.obstacleSummary + ' & ' + path.pathSummary + ' = ' + path.candidate + ' → ' + L('位 ', 'bit ') + path.hits.join(', ');
       detail = mode === 'rotation' ? 'x² + y² + z² = ' + rotation[step].normSquared + ' · ' + step + ' / 32' :
         mode === 'jet' ? jetLabels[step] + ' = ' + list(jetValues[step]) :
         step === 0 ? 'S₈(O) = ' + cayley.obstacleSummary :
@@ -893,15 +912,19 @@ function mount() {
         mode === 'jet' ? L('品红色表示负系数。', 'Magenta marks negative coefficients.') :
           mode === 'collision' && step === 2 ?
             L('放大宏块 1，品红标出碰撞位 10。', 'Octant 1 enlarged. Magenta marks collision bit 10.') :
-            L('青色为障碍，琥珀为路径。拖动旋转。', 'Cyan obstacles, amber path. Drag to orbit.');
+            L('青色为障碍，琥珀为路径。', 'Cyan obstacles, amber path.');
+      if (mode === 'safe') legend = '(z, z′, z″, κ) = (' + tuple.join(', ') + ')' +
+        '\n' + L('碰撞路径 ', 'Collision ') + cayley.obstacleSummary + ' & ' + cayley.collision.pathSummary +
+        ' = ' + cayley.collision.candidate + ' → ' + L('位 ', 'bit ') + cayley.collision.hits.join(', ');
       rows = [
-        texts('曲率 (z, z′, z″, κ)', 'Curvature (z, z′, z″, κ)', list([jet.position, jet.slope, jet.secondDerivative, jet.signedCurvature])),
+        texts('曲率 (z, z′, z″, κ)', 'Curvature (z, z′, z″, κ)', list(tuple)),
         texts('射流系数', 'Jet coefficients', list(jet.arc)),
         texts('障碍宏摘要', 'Obstacle summary', cayley.obstacleSummary),
         texts('路径宏摘要', 'Path summary', path.pathSummary),
         texts('细体素检查', 'Fine check', path.skipsNarrowphase ? L('跳过全部 64 个', 'All 64 skipped') :
           path.fineOverlap + ' → ' + L('位 ', 'bit ') + path.hits.join(', ')),
-        texts('旋转后的范数平方', 'Squared norm after rotation', rotation[mode === 'rotation' ? step : 32].normSquared)
+        texts('旋转后的范数平方', 'Squared norm after rotation', rotation[mode === 'rotation' ? step : 32].normSquared),
+        texts('障碍与路径位板', 'Obstacle and path masks', cayley.obstacle + '\n' + path.word)
       ];
     } else if (mode === 'routes') {
       detail = work[step];
@@ -913,6 +936,8 @@ function mount() {
       ];
     } else {
       const code = prime[mode];
+      if (mode.startsWith('force')) result = L('显式', 'Full') + ' ' + prime.forceFull.width + ' → ' +
+        L('省尾零', 'Elided') + ' ' + prime.forceElided.width + ' · 2⁸⁸3⁵⁴5³³ ' + prime.cosmic.width + L(' 位', ' bits');
       detail = step === 0 ? list(code.shifted) : step === 1 ? code.width + ' ' + L('位', 'bits') : list(code.decoded);
       legend = L('青色是载荷 1，紫色是封口位。', 'Cyan payload ones, violet terminators.');
       rows = [
@@ -927,10 +952,7 @@ function mount() {
     $('gate').hidden = mode !== 'network';
     $('experiment').classList.toggle('routing', mode === 'routes');
     $('gate').value = String(state.gate);
-    const { position, slope, secondDerivative, signedCurvature } = cayley.jet;
-    $('probe').textContent = mode === 'parity' ? 'n = 12 · ' + audit.posit.clauses12.raw + ' → ' + audit.posit.clauses12.extended :
-      mode === 'jet' && step === lastStep.jet ?
-        '(z, z′, z″, κ) = (' + [position, slope, secondDerivative, signedCurvature].join(', ') + ')' : '';
+    $('probe').textContent = result;
     $('stageTitle').textContent = L(...cardsData[preset].title);
     $('stageSub').textContent = (mode === 'routes' ? 'MODEL · ' : 'NUM · ') + detail;
     $('readouts').previousElementSibling.querySelector('.aside').textContent = mode === 'routes' ? 'MODEL' : 'NUM';

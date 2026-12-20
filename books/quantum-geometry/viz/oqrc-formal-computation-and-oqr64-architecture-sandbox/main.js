@@ -457,7 +457,10 @@ function mount() {
       visual.bead(p, { key: 'bit-' + i, color: digit ? P.cyan : P.dim, r, glow: digit ? 0.45 : 0.07 });
       if (boundary || step === i) visual.ring(p, { color: step === i ? P.amber : P.magenta, r: r * 1.32 });
       if (mode === '2' && i < zeck.width) label('b-' + i, p, String(digit), digit ? 'on' : 'ink');
-      site(i, visual.p(p), Math.max(r + 3, 10), { step: i, digit, text: 'b' + i + ' = ' + digit });
+      const projection = visual.p(p);
+      site(i, projection, Math.max(r + 3, 10), {
+        step: i, digit, text: 'b' + i + ' = ' + digit, beadRadius: r, depth: projection[2] * visual.unit
+      });
     }
     visual.end();
   }
@@ -531,7 +534,7 @@ function mount() {
       g.rect(0.035 * W, H * 0.37, 0.965 * W, H * 0.63, P.cyan, { alpha: 0.07 });
       g.line([[W * 0.23, H * 0.5], [W * 0.77, H * 0.5]], P.cyan, { width: 1, dash: [3, 5] });
       text(W / 2, H * 0.415, L('同一波', 'Same wave'), P.cyan);
-      const x = W * (0.355 + 0.29 * progress);
+      const x = W * (0.355 + 0.29 * progress * step);
       for (const [rule, px, py] of [['A', x, 0.47], ['B', W - x, 0.55]]) {
         g.dot(px, py * H, colors[rule], radius * 0.58, { glow: 6 });
       }
@@ -548,18 +551,22 @@ function mount() {
         const a = path[k], b = path[k + 1];
         const color = fired ? colors[rule] : P.magenta;
         const route = same ? [a, b] : k ? [a, b] : [a, [x, a[1]], b];
-        links.push({ rule, fired, tick: same ? 1 : k + 1, lane, from: a, to: b });
-        g.line(route, color, { width: 2.7, alpha: k < step ? 0.95 : 0.28, dash: fired ? [] : [5, 6] });
+        const tick = same ? 1 : k + 1;
         const from = route.at(-2), mid = mix(from, b, 0.5);
+        const pulse = step === tick && progress < 1 && fired ? mix(from, b, progress) : null;
+        links.push({ rule, fired, tick, lane, from: a, to: b, pulse });
+        g.line(route, color, { width: 2.7, alpha: tick <= step ? 0.95 : 0.28, dash: fired ? [] : [5, 6] });
         g.arrow(mix(from, b, 0.52), mix(from, b, 0.71), { color, width: 2.5, headSize: 10 });
-        if (step === k + 1 && progress < 1 && fired) g.dot(...mix(from, b, progress), P.amber, 5);
+        if (pulse) g.dot(...pulse, P.amber, 5);
         text(mid[0] + side * (same ? W * 0.087 : W * 0.085), mid[1],
           fired ? rule + ' ' + ratio : '× ' + ratio, color);
         if (!same && !lane) text(mid[0] + W * 0.095, mid[1], 't' + (k + 1), P.ink);
         if (!fired) text(x - W * 0.092, mid[1], L('未启用', 'Blocked'), color, 0.85);
       });
-      stateNode(...path[1], run.states[1], 1);
-      if (!same || lane === 1) stateNode(...path[2], run.final, 2);
+      // The left and right corners of the commuting square are alternative
+      // serializations, not two more states that the parallel clock visits.
+      stateNode(...path[1], run.states[1], same ? null : 1);
+      if (!same || lane === 1) stateNode(...path[2], run.final, same ? 1 : 2);
     });
     stateNode(...root, REG0, 0);
   }
@@ -643,7 +650,11 @@ function mount() {
       const add = mode === 'add';
       question = add ? L('素因子总数变了吗？', 'Does the exponent sum change?') : L('两路相差多少？', 'How far apart are the orders?');
       values = add ? machine.addition.states.map(s => s.reduce((a, b) => a + b, 0)) :
-        machine[mode][0].states.map((s, k) => s.reduce((sum, x, i) => sum + Math.abs(x - machine[mode][1].states[k][i]), 0));
+        range(limits() + 1).map(tick => {
+          const k = mode === 'coprime' ? tick * 2 : tick;
+          const [a, b] = machine[mode];
+          return a.states[k].reduce((sum, x, i) => sum + Math.abs(x - b.states[k][i]), 0);
+        });
       answer = (add ? 'Σ' : 'Σ|Δ|') + ' = ' + values[step];
     } else if (preset === proofID) {
       if (mode === 'moat') {
@@ -705,7 +716,7 @@ function mount() {
 
   const limits = () => {
     if (state.preset === tensorID) return 7;
-    if (state.preset === machineID) return state.mode === 'add' ? 9 : 2;
+    if (state.preset === machineID) return { add: 9, shared: 2, coprime: 1 }[state.mode];
     if (state.preset === zeckID) return 3;
     if (state.preset === proofID) return { parity: 63, row: 1, moat: 7 }[state.mode];
     return 63;
@@ -739,7 +750,7 @@ function mount() {
   }
   kit.chips($('lenses'), 'lens', setLens);
   const cards = kit.cards($('presets'), {
-    presets: Object.fromEntries(PRESETS.map((id) => [id, { still: id === machineID ? 2 : id === proofID ? 42 : 0 }])),
+    presets: Object.fromEntries(PRESETS.map((id) => [id, { still: id === machineID ? 1 : id === proofID ? 42 : 0 }])),
     notes, noteEl: $('presetNote'), tour: $('tour'),
     onPick(preset) {
       transfer?.cancel();
@@ -804,14 +815,15 @@ function mount() {
     }
     if (preset === machineID) {
       const lanes = mode === 'add' ? [machine.addition] : machine[mode];
-      const a = tuple(lanes[0].states[step]);
-      const b = lanes[1] && tuple(lanes[1].states[step]);
+      const index = mode === 'coprime' ? 2 * step : step;
+      const a = tuple(lanes[0].states[index]);
+      const b = lanes[1] && tuple(lanes[1].states[index]);
       const operator = a === b ? ' = ' : ' ≠ ';
       const traceRows = lanes.map(({ steps, states }) => {
-        const rule = steps[step - 1];
+        const rule = mode !== 'coprime' && steps[step - 1];
         const order = steps.map(({ rule }) => rule).join(' → ');
         const effect = rule && (rule.fired ? rule.ratio : rule.ratio + ' · ' + L('未启用', 'Disabled'));
-        return [mode === 'add' ? L('当前状态', 'Current state') : order, tuple(states[step]) + (effect ? ' · ' + effect : '')];
+        return [mode === 'add' ? L('当前状态', 'Current state') : order, tuple(states[index]) + (effect ? ' · ' + effect : '')];
       });
       return {
         title: mode === 'add' ? L('指数加法', 'Exponent addition') : mode === 'coprime' ? L('互素规则', 'Coprime rules') : L('共享素数 5', 'Shared prime 5'),
@@ -962,10 +974,18 @@ function mount() {
     let item;
     if (event && !TRV.still && !event.target.closest('button, select')) {
       const box = $('cv').getBoundingClientRect();
-      let closest = Infinity;
+      let closest = Infinity, front = -Infinity;
       for (const site of sites.values()) {
         const distance = Math.hypot(event.clientX - box.left - site.x, event.clientY - box.top - site.y);
-        if (distance <= site.radius && distance < closest) {
+        // Orthographic ray through the pointer. The near surface of an opaque
+        // bead outranks any center-only proximity and any enlarged tap target.
+        if (distance <= site.beadRadius) {
+          const depth = site.depth + Math.sqrt(site.beadRadius ** 2 - distance ** 2);
+          if (depth > front) {
+            front = depth;
+            item = site;
+          }
+        } else if (front === -Infinity && distance <= site.radius && distance < closest) {
           closest = distance;
           item = site;
         }

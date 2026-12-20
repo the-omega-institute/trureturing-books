@@ -9,7 +9,7 @@ const WORD = '0x0000000000001bcc';
 const VIEWS = ['TENSOR_2C2C', 'BILOCAL_Q64', 'PRIME_ZECK64', 'SUPEROP_12x5'];
 const CARDS = [
   { id: 'tensor-fibers', step: 0, subtitle: '8 {macro} × 512 {micro}' },
-  { id: 'qr-spacetime', step: 2, subtitle: '[1, 1, 1, 2] = [1, 1, 1, 2]' },
+  { id: 'qr-spacetime', step: 1, subtitle: '[1, 1, 1, 2] = [1, 1, 1, 2]' },
   { id: 'prime-zeck64', step: 0, subtitle: STREAM + ' · {bits}' },
   { id: 'posit-x', step: 42, subtitle: '64/64 · 2048 → 42' },
   { id: 'oqr64-register', step: 0, subtitle: WORD },
@@ -149,6 +149,43 @@ async function cubeChecks() {
   check('truth cube wires clear unrelated beads in the home projection', clearance > 0, String(clearance));
 }
 
+async function halfway(action, value) {
+  const sample = await page.evaluate(([action, value]) => {
+    const api = window.__VIZ_API__, sc = TRV.solids[0];
+    const raf = window.requestAnimationFrame, frames = [];
+    try {
+      window.requestAnimationFrame = fn => frames.push(fn);
+      api[action](value);
+      const now = performance.now() + (action === 'setMode' ? 370 : 150);
+      for (const frame of frames.slice()) frame(now);
+      api.renderNow();
+      return { ...api.geometry(), marks: sc.marks().filter(m => m.kind === 'bead') };
+    } finally { window.requestAnimationFrame = raf; }
+  }, [action, value]);
+  await settle(page);
+  return sample;
+}
+
+async function treeChecks() {
+  const parents = await page.evaluate(() => {
+    const sc = TRV.solids[0], { line } = sc;
+    const lines = [];
+    try {
+      sc.line = (path, style) => { lines.push(path); line(path, style); };
+      window.__VIZ_API__.renderNow();
+    } finally { sc.line = line; }
+    const beads = sc.marks().filter(m => m.kind === 'bead');
+    const centers = Array.from({ length: 13 }, (_, i) => {
+      const node = beads.slice(5 * i, 5 * i + 5);
+      return [0, 1, 2].map(d => node.reduce((sum, m) => sum + m.p[d], 0) / node.length);
+    });
+    const identify = p => centers.findIndex(c => c.every((x, i) => Math.abs(x - p[i]) < 1e-6));
+    return lines.map(path => path.map(identify)).filter(pair => pair.some(id => id >= 0));
+  });
+  equal('the 13 node centers form one binary tree with 12 parent links', parents,
+    [[1, 0], [2, 0], [3, 1], [4, 1], [5, 2], [6, 2], [7, 3], [8, 3], [9, 4], [10, 4], [11, 5], [12, 5]]);
+}
+
 async function diagramChecks() {
   await settle(page);
   const { slices } = await geometry();
@@ -163,6 +200,13 @@ async function diagramChecks() {
   check('coprime square closes spatially', wave.links.length === 4 &&
     wave.links.every(e => e.fired && e.tick === 1) &&
     isDeepStrictEqual(wave.links[1].to, wave.links[3].to));
+  equal('the coprime clock commits both operations by tick one',
+    [await page.locator('#time').getAttribute('max'), wave.nodes.map(n => n.tick)], ['1', [null, null, 1, 0]]);
+  await seek(0);
+  const waveMid = await halfway('setStep', 1);
+  check('both rules travel together through both paths of the square',
+    waveMid.links.every(e => e.pulse && e.pulse[1] > e.from[1] && e.pulse[1] < e.to[1]) &&
+    await subtitle() === '[1, 1, 1, 2] = [1, 1, 1, 2]');
   await mode('#machineModes', 'shared');
   const locked = await geometry();
   equal('shared prime emits a disabled read, separate endpoints and two causal ticks',
@@ -170,29 +214,26 @@ async function diagramChecks() {
   check('shared ticks descend vertically into different lanes',
     locked.links[1].from[0] === locked.links[1].to[0] && locked.links[1].to[1] > locked.links[1].from[1] &&
     locked.links[1].to[0] !== locked.links[3].to[0]);
+  await seek(0);
+  for (const tick of [1, 2]) {
+    const mid = await halfway('setStep', tick);
+    equal('shared rule motion at tick ' + tick, mid.links.filter(e => e.pulse).map(e => e.rule),
+      tick === 1 ? ['A'] : ['C', 'A']);
+  }
   await preset('oqr64-register');
-  const start = await geometry();
-  const mid = await page.evaluate(() => {
-    const api = window.__VIZ_API__;
-    // Advance the first animation frame deterministically, even under slow frames.
-    const raf = window.requestAnimationFrame, frames = [];
-    try {
-      window.requestAnimationFrame = fn => frames.push(fn);
-      api.setMode('2');
-      const now = performance.now() + 370;
-      for (const frame of frames.slice()) frame(now);
-      api.renderNow();
-      return api.geometry();
-    } finally { window.requestAnimationFrame = raf; }
-  });
-  await settle(page);
-  const end = await geometry();
-  check('the same cells travel continuously from the lattice to the ribbon', mid.progress > 0 && mid.progress < 1 &&
-    mid.sites.length === 64 && mid.sites.every(({ x, y, digit }, i) => {
-      const a = start.sites[i], b = end.sites[i];
-      return digit === a.digit && digit === b.digit && Math.hypot(x - a.x, y - a.y) > 0 &&
-        Math.hypot(x - b.x, y - b.y) > 0;
-    }));
+  const beads = () => page.evaluate(() => TRV.solids[0].marks().filter(m => m.kind === 'bead'));
+  for (const [id, name] of [['2', 'ribbon'], ['4', 'truth cube'], ['5', 'tree']]) {
+    const start = await beads();
+    const mid = await halfway('setMode', id);
+    const end = await beads();
+    check('the same 64 rendered beads travel continuously into the ' + name, mid.progress > 0 && mid.progress < 1 &&
+      mid.marks.length === 64 && mid.marks.every(({ x, y, key }, i) => {
+        const a = start[i], b = end[i];
+        return key === a.key && key === b.key && Math.hypot(x - a.x, y - a.y) > 0 && Math.hypot(x - b.x, y - b.y) > 0 &&
+          mid.sites[i].digit === Number((BigInt(WORD) >> BigInt(i)) & 1n);
+      }));
+  }
+  await treeChecks();
   const layouts = new Set();
   for (const [index, view] of [...VIEWS, 'POSIT_CUT6', 'ORTHO_AST64'].entries()) {
     await mode('#registerModes', index);
@@ -219,6 +260,19 @@ async function diagramChecks() {
   await mode('#registerModes', '5');
   equal('tree retains address 42 as the third cell of node 9', await readouts(),
     [WORD, '42 → 0', '9 / 13', '12 × 5 + 4 = 64']);
+  await mode('#registerModes', '1');
+  await page.mouse.move(bounds.x + 120, bounds.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + 315, bounds.y + 200, { steps: 5 });
+  await page.mouse.up();
+  await settle(page);
+  const turned = await beads();
+  const back = turned.find(m => m.key === 'bit-0'), front = turned.find(m => m.key === 'bit-7');
+  check('Bilocal orbit puts bit 7 in front of the center of bit 0',
+    Math.hypot(front.x - back.x, front.y - back.y) < (await geometry()).sites[7].beadRadius);
+  await page.mouse.click(back.x, back.y);
+  await settle(page);
+  equal('a tap in the overlap selects visible bit 7', [(await state()).step, (await readouts())[1]], [7, '7 → 1']);
   await T.goto(BOOK, ID, '?lang=zh');
 }
 

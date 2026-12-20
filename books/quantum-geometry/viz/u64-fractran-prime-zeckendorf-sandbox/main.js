@@ -192,11 +192,20 @@ const BIT_FRAMES = [
 ];
 const BIT_FOCUS = [42, 42 ^ 1, 42, transposeIndex(42), 42, 15, 0];
 const BIT_DIAGONALS = [DIAGONAL, flipMicroX64(DIAGONAL), DIAGONAL, DIAGONAL, DIAGONAL];
+const BIT_NOTES = [
+  ['输入字的八个对角位以外，第 42 位也为 1。', 'Bit 42 is set along with the eight diagonal bits.'],
+  ['微观 X 交换每对相邻地址，第 42 位移到第 43 位。', 'Swapping each adjacent pair moves bit 42 to 43.'],
+  ['再交换一次，重排位从 43 回到 42。', 'Swapping again returns bit 43 to 42.'],
+  ['对角脊在转置下不动，第 42 位移到第 21 位。', 'The transpose fixes the diagonal and moves bit 42 to bit 21.'],
+  ['再次转置，对角脊不动，第 21 位回到第 42 位。', 'Transposing again keeps the diagonal fixed and returns bit 21 to 42.'],
+  ['加一清零低 15 位，进位跨过组界，点亮第 15 位。', 'ADD clears the low 15 bits. The carry crosses a cluster boundary and sets bit 15.'],
+  ['XOR 同时翻转 32 个偶数位，奇数位不变。', 'XOR toggles all 32 even bits together and leaves odd bits unchanged.']
+];
 const PAIR_SYMBOLS = ['2³ · 3²', '2¹⁹ · 3¹²'];
 const PRESETS = {
   'carry-free-bitboard': {
     title: ['免进位位棋盘', 'Carry-free bitboard'],
-    note: ['对角脊在转置下不动，第 42 位移到第 21 位。', 'The transpose fixes the diagonal and moves bit 42 to bit 21.'],
+    note: BIT_NOTES[3],
     model: ['两组三轴坐标交换，寄存器的容量保持 64 位。', 'Swapping the two triples of axes leaves the register at 64 bits.'],
     max: BIT_FRAMES.length - 1, still: 3, rate: 0.52,
     choices: [['原字', 'Input'], ['微观 X', 'Micro-X'], ['再翻转', 'Flip again'], ['转置', 'Transpose'], ['再转置', 'Transpose again'], ['加一', 'ADD +1'], ['异或偶位', 'XOR even bits']]
@@ -283,8 +292,9 @@ function start(TRV) {
     }
   });
 
+  const notes = Object.fromEntries(ids.map((id) => [id, PRESETS[id].note]));
   const cards = kit.cards($('presets'), {
-    presets: PRESETS, notes: Object.fromEntries(ids.map((id) => [id, PRESETS[id].note])),
+    presets: PRESETS, notes,
     noteEl: $('presetNote'), tour: $('tour'), onPick: showPreset
   });
   const lenses = kit.chips($('lensToggle'), 'lens', (value) => {
@@ -739,6 +749,15 @@ function start(TRV) {
     cachedReadout = key;
     const preset = PRESETS[presetId];
     const data = renderReadout(step);
+    if (presetId === ids[0] || presetId === ids[1]) {
+      notes[presetId] = presetId === ids[0] ? BIT_NOTES[step] : [
+        preset.note,
+        ['向右乘 2，向上乘 3，得到九个光滑数。', 'Multiply by 2 to the right and by 3 upward to reach all nine smooth values.'],
+        ['紫色区域放大 8 和 9 之间的一格。', 'The violet wedge magnifies the unit gap between 8 and 9.'],
+        ['紫色区域放大两个幂之间的差 7153。', 'The violet wedge magnifies the gap of 7153 between the two powers.']
+      ][step];
+      cards.mark(presetId);
+    }
     summary = {
       [ids[0]]: () => step === 5 ? L('进位从 0 跨到 15', 'Carry runs from bit 0 to bit 15')
         : step === 6 ? L('仅翻转每组中 X = 0 的值', 'Toggle X = 0 in every cluster')
@@ -755,8 +774,10 @@ function start(TRV) {
       operation.value = String(step);
     }
     title.textContent = presetId === ids[0] ? (flat(step) ? L('转置 · 8 × 8', 'Transpose · 8 × 8') : 'FORTRAN · 2³ × 2³') : L(...preset.title);
-    const valueOperation = presetId === ids[0] && step >= 5;
-    $('stageDetail').textContent = lens === 'model' && !valueOperation ? L(...preset.model) : data.caption;
+    const model = presetId === ids[0] && !flat(step)
+      ? (step >= 5 ? data.caption : L('八组各有八位，最低位给出微观 X。', 'Eight clusters of eight bits. The low address bit gives micro-X.'))
+      : L(...preset.model);
+    $('stageDetail').textContent = lens === 'model' ? model : data.caption;
     $('readout').textContent = data.lead;
     $('readoutLabel').textContent = data.label;
     $('readoutDetail').textContent = data.detail;

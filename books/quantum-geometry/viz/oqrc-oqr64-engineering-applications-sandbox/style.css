@@ -15,7 +15,7 @@
 #experiment.routing { width: 11em; }
 #gate { color: var(--cyan); }
 #gate[hidden] { display: none; }
-#stage .hud-bl { line-height: 1.35; }
+#stage .hud-bl { line-height: 1.35; white-space: pre-line; }
 .lab .strip { height: 98px; }
 .lab .strip canvas { height: 60px; }
 .lab .strip .head h2 { text-transform: none; letter-spacing: 0; font-size: 13px; }

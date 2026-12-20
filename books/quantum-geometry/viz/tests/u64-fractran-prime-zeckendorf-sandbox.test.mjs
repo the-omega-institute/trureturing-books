@@ -139,7 +139,7 @@ async function cardReadout(label, card) {
   }
 }
 
-async function bitboardColors(label, step) {
+async function bitboardColors(label, step, front = 15) {
   // Reconstruct each socket center from the actual solid, independently of batching.
   const sockets = await page.evaluate(() => {
     const scene = TRV.solids[0];
@@ -183,7 +183,7 @@ async function bitboardColors(label, step) {
   const diagonal = step === 1 ? 0x4080102004080102n : 0x8040201008040201n;
   const expected = WORDS.map(i => {
     if (step >= 5) {
-      const changed = step === 5 ? i <= 15 : i % 2 === 0;
+      const changed = step === 5 ? i <= front : i % 2 === 0;
       if (changed) return i < 15 ? 'magenta' : 'cyan';
       return i < 15 ? 'violet' : 'faint';
     }
@@ -191,6 +191,52 @@ async function bitboardColors(label, step) {
     return (diagonal & (1n << BigInt(i))) !== 0n ? 'violet' : 'faint';
   });
   equal(label + ' exact rendered bit values at step ' + step, WORDS.map(i => colors[i]), expected);
+}
+
+async function carryFrames() {
+  // Enter ADD from the already unfolded XYZ clusters. Control just the tween
+  // input so even a 1 fps browser paints both sides of the cluster boundary.
+  await page.evaluate(() => {
+    const kit = TRV.kit, tween = kit.tween;
+    try {
+      kit.tween = (duration, draw) => {
+        window.advanceCarry = draw;
+        return { cancel() {} };
+      };
+      window.__VIZ_API__.setStep(5);
+    } finally {
+      kit.tween = tween;
+    }
+  });
+  for (const [t, front] of [[0.2, 3], [0.8, 12]]) {
+    const trail = await page.evaluate(t => {
+      const scene = TRV.solids[0], ring = scene.ring, line = scene.line;
+      const address = point => point.reduce((sum, v, axis) =>
+        sum + ((v > 0 ? 8 : 0) + (v > Math.sign(v)*1.75 ? 1 : 0)) * 2**axis, 0);
+      const observed = {};
+      scene.ring = (point, style) => {
+        if (style.color === TRV.palette.amber) observed.head = address(point);
+        return ring(point, style);
+      };
+      scene.line = (points, style) => {
+        if (style.color === TRV.palette.magenta) observed.path = points.map(address);
+        return line(points, style);
+      };
+      try {
+        window.advanceCarry(t);
+        TRV.kit.flush();
+        return observed;
+      } finally {
+        scene.ring = ring;
+        scene.line = line;
+      }
+    }, t);
+    equal('ADD carry front at ' + front, trail, { head: front, path: WORDS.slice(0, front+1) });
+    await bitboardColors('ADD front ' + front, 5, front);
+  }
+  await page.evaluate(() => { window.advanceCarry(1); delete window.advanceCarry; });
+  await settle(page);
+  await bitboardColors('completed ADD', 5);
 }
 
 async function pauseWithSpace(label, target) {
@@ -264,6 +310,7 @@ async function controls(lang) {
     equal(label + ' value operation ' + step, [(await state()).step, (await readout())[1], await strip()], [step, word, ['0x0000000000007fff', '→', word]]);
     await bitboardColors(label, step);
   }
+  if (lang === 'en') await carryFrames();
 
   await choose(CARDS[1].id);
   await cardReadout(label, CARDS[1]);
@@ -376,6 +423,20 @@ async function embed(lang, card) {
     if (card.id === 'carry-free-bitboard') await bitboardColors(label, step);
   }
   if (card.id === 'carry-free-bitboard') {
+    const notePatterns = lang === 'en' ?
+      [/42.*eight/, /42.*43/, /43.*42/, /42.*21/, /21.*42/, /ADD.*15/, /XOR.*32/] :
+      [/八.*42/, /42.*43/, /43.*42/, /42.*21/, /21.*42/, /加一.*15/, /XOR.*32/];
+    for (const [step, pattern] of notePatterns.entries()) {
+      await page.selectOption('#operation', String(step));
+      await settle(page);
+      for (const lens of ['model', 'num']) {
+        await page.evaluate(lens => window.__VIZ_API__.setLens(lens), lens);
+        await settle(page);
+        const note = await page.locator('.tour-note').innerText();
+        check(label + ' ' + lens + ' note matches operation ' + step,
+          pattern.test(note) && note === await page.locator('#presetNote').textContent(), note);
+      }
+    }
     await page.setViewportSize({ width: 390, height: 500 });
     for (const step of [5, 6]) {
       await page.selectOption('#operation', String(step));

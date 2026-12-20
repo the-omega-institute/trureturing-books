@@ -49,12 +49,18 @@ async function tapTarget(index, word) {
 }
 
 async function exactChecks() {
+  for (const preset of PRESETS) {
+    await choose('preset', preset);
+    equal(preset + ' has one visible key and up to six other readings',
+      [await page.locator('#readouts .key:visible').count(), await page.locator('#readouts dd:visible').count() <= 7], [1, true]);
+  }
   await choose('preset', PRESETS[0]);
   await tapTarget(0);
   equal('Tapping the low input changes 42 into 43', await page.locator('#sample').inputValue(), '43');
   await tapTarget(0);
   equal('Tapping twice restores 42', await page.locator('#sample').inputValue(), '42');
   const audit = await page.evaluate(() => window.__VIZ_API__.mathAudit());
+  equal('Six-bit clauses in the lab', (await readouts())[6], '32 → 18');
   equal('Every even 6-bit input has one prefix witness, odd words have none', audit.posit.rows, words.map(word => {
     const parity = n => word.toString(2).padStart(6, '0').slice(-n).split('').filter(v => v === '1').length % 2;
     const raw = parity(6) === 0;
@@ -74,6 +80,7 @@ async function exactChecks() {
     ['64 / 64', '8', '0', '0x0000066006600000']);
   await tapTarget(-1, 21);
   equal('Output bit selects the same sample across all planes', await page.locator('#sample').inputValue(), '21');
+  equal('Static-core mask available in the lab', (await readouts())[4], '0x9009000000009009');
   const baseline = await snapshot();
   for (const gate of bits(16)) {
     await select('gate', gate);
@@ -130,6 +137,7 @@ async function exactChecks() {
   rows = await readouts();
   equal('Exact jet at t=1 and clear octree path', rows.slice(0, 5),
     ['[1, 0, -1, -1]', '[1, 0, -1/2]', '0x7F', '0x80', 'All 64 skipped']);
+  equal('Exact obstacle and clear path masks in the lab', rows[6], '0x00FFFFFFFFFFFFFF\n0x1800000000000000');
   equal('Exact obstacle and clear path words', [audit.cayley.obstacle, audit.cayley.safe.word],
     ['0x00FFFFFFFFFFFFFF', '0x1800000000000000']);
   await select('experiment', 'collision');
@@ -161,7 +169,24 @@ async function exactChecks() {
 }
 
 async function stillChecks() {
+  const readings = [
+    ['64 / 64 equivalent inputs', '32 → 18', '2048 → 42'],
+    ['0x0000066006600000', '8 active', '64/64 match', '0 false alarms'],
+    ['A ∩ B = 0x00', 'A ∩ C = 0x04', '[2, 1, 2, 2, 1, 1]', '[2, 1, 0, 3, 1, 1]',
+      '[2, 2, 0, 3, 0, 1]', '[2, 2, 2, 2, 0, 1]'],
+    ['0x7F & 0x80 = 0x00', '64 fine checks skipped', '0x7F & 0x02 = 0x02', 'bit 10', '(z, z′, z″, κ) = (1, 0, -1, -1)'],
+    ['20 bits', 'Full 20', 'Elided 12', '30 bits']
+  ];
+  async function visibleStage(p, label, expected) {
+    const visible = await p.locator('#stage .hud-tl, #stage #legend').evaluateAll(els => els
+      .filter(el => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+      .map(el => el.innerText).join(' ').replace(/\s+/g, ' '));
+    check(label, expected.every(fragment => visible.includes(fragment)), visible);
+  }
   const frame = await T.open(BOOK, ID, '?embed=1&lang=en&preset=' + PRESETS[3], { viewport: { width: 390, height: 500 } });
+  await frame.locator('#experiment').selectOption('collision');
+  await settle(frame);
+  await visibleStage(frame, 'Narrow collision drill-down', ['0x7F & 0x02 = 0x02', 'bit 10']);
   await frame.locator('#experiment').selectOption('jet');
   await settle(frame);
   const probe = frame.locator('#stage #probe');
@@ -173,10 +198,11 @@ async function stillChecks() {
   await frame.context().close();
   for (const [i, preset] of PRESETS.entries()) {
     const shot = await openStill(T, BOOK, ID, preset, 'en');
-    const values = await shot.locator('#readouts dd').allTextContents();
-    equal('Published still ' + preset, values[[0, 3, 0, 2, 0][i]],
-      ['64 / 64', '0x0000066006600000', '[2, 1, 0, 3, 1, 1]', '0x7F', '20 / 44'][i]);
-    equal(preset + ' has one key and up to six other readings', [await shot.locator('#readouts .key').count(), values.length <= 7], [1, true]);
+    await visibleStage(shot, 'Published stage ' + preset, readings[i]);
+    await page.setViewportSize({ width: 390, height: 500 });
+    await T.goto(BOOK, ID, '?embed=1&lang=en&preset=' + preset);
+    await settle(page);
+    await visibleStage(page, 'Embedded stage ' + preset, readings[i]);
     await shot.context().close();
   }
 }
