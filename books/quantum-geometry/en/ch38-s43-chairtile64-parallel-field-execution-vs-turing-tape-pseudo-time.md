@@ -91,6 +91,15 @@ On commodity 64-bit processors (or SIMD / GPU / FPGA arrays), a native `ChairTil
 
    This is one logical update of all 64 cells. A scalar sweep considers $64\times 6 = 384$ candidate probes. Face guards reject $96$ of them, leaving $6\times 48=288$ directed in-bounds edges in the open cube.
 
+::: {.theorem #thm-ch38-chairtile64-voxel-step title="Bitwise equivalence of the single-tile six-neighbor update" lean="D5/S3/Combinatorics/Polycubes/ChairTile64Step.read_step"}
+Take arbitrary 64-bit wall and field words. Index the voxels of a $4\times4\times4$ tile by $i=x+4y+16z$. For each $0\le i<64$, bit $i$ of Eq. (38.43.3) agrees with the scalar update at that voxel. A wall destination gets zero. At every other destination the update takes the OR of the old bit at the voxel itself and the bits at its in-bounds face neighbors.
+:::
+
+::: proof
+Reading each masked shift changes the source index by one, four, or sixteen. The five masks and the zero fill of the unsigned right shift exclude exactly the neighbors across the tile faces. The final wall complement clears the wall destinations. The full proof is checked by the Lean kernel.
+:::
+
+
 ::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="six-wall-antibleed-384-stencil" height="500"}
 Carry ripple vs. the six-direction guarded stencil (`OMEGA//CHAIR-EXEC64` · `six-wall-antibleed-384-stencil`): five explicit face masks (`popcount = 48` each) plus unsigned right-shift truncation `w >> 16` for $-Z$ reject `96` out-of-bounds probes out of `384` candidates, retaining `288` directed in-bounds edges without wraparound (`NUM` / `MODEL`).
 :::

@@ -91,6 +91,15 @@
 
    每轮逻辑更新覆盖全部 64 格。逐格扫描共检查 $64\times 6=384$ 个候选方向，其中 $96$ 个被边界拦截，开放立方体内共有 $6\times 48=288$ 条有效有向邻边。
 
+::: {.theorem #thm-ch38-chairtile64-voxel-step title="单砖六邻域更新的逐位等价" lean="D5/S3/Combinatorics/Polycubes/ChairTile64Step.read_step"}
+给定任意 64 位障碍字和场字。用 $i=x+4y+16z$ 为 $4\times4\times4$ 单砖的体素编号。对每个 $0\le i<64$，式（38.43.3）的第 $i$ 位等于如下逐格更新的结果。若目标格是障碍，结果为零。其余目标格取原场字中自身与砖内所有面邻格的布尔或。
+:::
+
+::: proof
+按位读取掩码移位，所得源编号与目标编号相差一、四或十六。五枚掩码与无符号右移的高位补零恰好排除越过各个边界面的邻格。最后取障碍字的补码以清除障碍目标格。完整证明由 Lean 内核检查。
+:::
+
+
 ::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="six-wall-antibleed-384-stencil" height="500"}
 进位串扰对比六向边界保护模板（`OMEGA//CHAIR-EXEC64` · `six-wall-antibleed-384-stencil`）：以五枚 `popcount = 48` 的显式边墙掩码配 $-Z$ 方向无符号右移 `w >> 16` 截断，在 `384` 个候选方向中拦截 `96` 个越界探测，保留立方体内 `288` 条有向邻边且零越界回绕（`NUM` / `MODEL`）。
 :::
