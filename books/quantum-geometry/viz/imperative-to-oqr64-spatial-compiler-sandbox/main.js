@@ -7,27 +7,37 @@ const DISPATCH = 'nc-pcomplete-dispatch';
 const presets = {
   [CFG]: {
     pass: '1–2', title: ['循环与 if/else 的空间提升', 'Lift loops and if/else into space'],
-    note: ['逐格分支与整块位运算从同一个初始位板出发。', 'Start both the cell-by-cell loop and the tile-wide circuit from the same field.'],
+    note: ['每轮分支走过 64 格，MUX64 一次选齐。三轮都要用上一轮的输出。', 'Each round visits 64 branches. MUX64 selects all 64 lanes together. Each round needs the previous result.'],
+    scope: ['两条分支都能安全先算，才能用掩码选结果。六向移位规则见证据。', 'Both branches must be safe to evaluate on every lane. Evidence lists the six guarded shifts.'],
+    question: ['每走多少步才能换一张位板？', 'When is the next tile ready?'],
     still: 128
   },
   [POSIT]: {
     pass: '3', title: ['Posit[X] 三转二进位暂存', 'Posit[X] 3-to-2 carry-save folding'],
-    note: ['比较逐列传播与并行生成 R 和 Q 的电路，再按字长合并。', 'Compare ripple carry with the circuit that forms R and Q in parallel, then merges them modulo the word size.'],
+    note: ['逐列传递进位时，下列要等上一列。三转二先并排算出两行，最后只合并一次。', 'Ripple waits for the preceding column. The compressor produces two rows in parallel and merges them once.'],
+    scope: ['三转二只推迟进位传播。最后相加以 64 位为限，丢弃最高位之外的进位。', 'The compressor defers carry propagation. The final sum discards any carry beyond bit 63.'],
+    question: ['哪一列向下一列传了进位？', 'Where does the ripple carry?'],
     still: 36
   },
   [MATRIX]: {
     pass: '2', title: ['单 u64 布尔超算子平方', 'Boolean superoperator squaring in one u64'],
-    note: ['改变 T，比较转移矩阵的幂与逐步执行的八个终点。', 'Change T and compare all eight destinations from the matrix power and the serial loop.'],
+    note: ['每次平方让一步跨过的距离翻倍。42 步可拆成 32、8、2 三次跳转。', 'Each square doubles the jump. A 42-step walk splits into jumps of 32, 8 and 2.'],
+    scope: ['单字矩阵最多容纳八态。所有允许的初态和后继都要留在集合内。', 'One word holds up to eight states. All initial states and all their successors must stay in the set.'],
+    question: ['哪些幂加起来是 T？', 'Which powers add up to T?'],
     still: 'end'
   },
   [VERIFY]: {
     pass: '4', title: ['有界翻译验证', 'Bounded translation validation'],
-    note: ['移除一个边界掩码，沿 SSA 图检查寄存器。红色体素显示当前轮输出异或的置位。', 'Remove a boundary mask and inspect registers along the SSA graph. Crimson voxels show set bits in the current round’s output XOR.'],
+    note: ['移除 negX 掩码，跨行的位会传到下一行。品红标出两路输出不同的位置。', 'Removing the negX mask lets bits cross row boundaries. Magenta marks output discrepancies.'],
+    scope: ['只比较当前输入的三轮结果。对一个输入完全相同，仍可能在另一个输入上出错。', 'The check covers three rounds on this input. Another input can still expose a fault.'],
+    question: ['差异从哪一轮开始？', 'Which round first diverges?'],
     still: 'end'
   },
   [DISPATCH]: {
     title: ['混合内核派发', 'Hybrid kernel dispatch'],
-    note: ['切换内核，比较模型的串行步数与派发后的依赖深度。', 'Switch kernels to compare serial step counts with the modelled dependency depth after dispatch.'],
+    note: ['宽树可以逐层并行。窄链逐个等待前驱。两图仅示意依赖，不能证明复杂度下界。', 'A broad tree runs one layer at a time. A chain waits for each predecessor. These examples prove no complexity lower bound.'],
+    scope: ['一般 CVP 是 P 完全问题。若它有一致的多项式规模、多对数深度电路族，则 P = NC。', 'General CVP is P-complete. A uniform family of polynomial-size, polylog-depth circuits for it would imply P = NC.'],
+    question: ['串行工作量和依赖深度相差多少？', 'How much depth is saved?'],
     still: 'end'
   }
 };
@@ -240,13 +250,6 @@ const kernels = [
     note: ['直接遍历指针链时，每次读取依赖前一次给出的地址。缺少经过验证且划算的变换时走宿主路径。系统 I/O 也由宿主处理。', 'Each load depends on the preceding address. Direct traversal stays on the host when there is no verified, profitable transformation. The host also handles OS I/O.'] }
 ];
 
-const registerPositions = [
-  [-2.7, 0.05, 2.7], [-0.9, 0.05, 2.7], [0.9, 0.05, 2.7], [2.7, 0.05, 2.7],
-  [-1.8, 0.05, 1.52], [1.8, 0.05, 1.52], [0, 0.05, 0.35],
-  [-1.4, 0.05, -0.82], [1.4, 0.05, -0.82], [0, 0.05, -2.05]
-];
-const registerInput = [0, 0.05, 3.75];
-
 function dispatchPlan(kernel, work) {
   const spec = kernels[kernel];
   const serial = spec.serial(work);
@@ -261,288 +264,39 @@ const cubeCorners = [
 ];
 const cubeFaces = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
 const add = (a, b) => a.map((value, axis) => value + b[axis]);
-const sub = (a, b) => a.map((value, axis) => value - b[axis]);
 const scale = (a, factor) => a.map((value) => value * factor);
-const midpoint = (a, b) => scale(add(a, b), 0.5);
 
-function geometry() {
-  const batches = new Map();
-  function prism(role, center, axes) {
-    if (!batches.has(role)) batches.set(role, { vertices: [], faces: [] });
-    const batch = batches.get(role);
-    const offset = batch.vertices.length;
-    for (const corner of cubeCorners) {
-      batch.vertices.push(axes.reduce((p, axis, i) => add(p, scale(axis, corner[i])), center));
-    }
-    for (const face of cubeFaces) batch.faces.push(face.map((i) => i + offset));
-  }
-  function box(role, center, [width, depth, height]) {
-    prism(role, center, [[width / 2, 0, 0], [0, depth / 2, 0], [0, 0, height / 2]]);
-  }
-  function link(role, from, to, width = 0.12) {
-    const delta = sub(to, from);
-    const length = Math.hypot(...delta);
-    if (!length) return;
-    const lateral = Math.abs(delta[1]) < length * 0.9 ? [delta[2], 0, -delta[0]] : [0, -delta[2], delta[1]];
-    const across = scale(lateral, width / (2 * Math.hypot(...lateral)));
-    const cross = [
-      delta[1] * across[2] - delta[2] * across[1],
-      delta[2] * across[0] - delta[0] * across[2],
-      delta[0] * across[1] - delta[1] * across[0]
-    ];
-    prism(role, midpoint(from, to), [scale(delta, 0.5), across, scale(cross, 1 / length)]);
-  }
-  return { batches, box, link };
-}
-
-function base(g, width, depth, height = 0) {
-  g.box('base', [0, 0, height - 0.11], [width, depth, 0.22]);
-  for (const x of [-1, 1]) {
-    for (const y of [-1, 1]) {
-      g.box('edge', [x * (width / 2 - 0.24), y * (depth / 2 - 0.24), height + 0.01], [0.33, 0.33, 0.12]);
-    }
-  }
-}
-
-function serialGeometry(g, word, cursor) {
-  base(g, 6.85, 6.85);
-  const positions = indices.map((i) => {
-    const row = i >> 3;
-    const col = row % 2 ? 7 - (i & 7) : i & 7;
-    return [(col - 3.5) * 0.77, (row - 3.5) * 0.77, 0.08];
-  });
-  for (const i of indices) {
-    const p = positions[i];
-    if (i > 0) g.link('edge', positions[i - 1], p, 0.13);
-    const height = i === cursor ? 0.65 : has(word, i) ? 0.27 : 0.13;
-    const role = i === cursor ? 'gold' : has(word, i) ? 'cyan' : 'idle';
-    g.box(role, [p[0], p[1], height / 2 + 0.1], [0.61, 0.61, height]);
-  }
-  const fork = [0, 2.9, 1.2];
-  const root = [0, 2.9, 2];
-  const left = [-1.75, 2.9, 0.85];
-  const right = [1.75, 2.9, 0.85];
-  const xor = has(bodyMask, cursor);
-  g.link('edge', [0, 2.9, 0.15], root, 0.2);
-  g.box('violet', root, [1.25, 0.7, 0.45]);
-  g.link(xor ? 'gold' : 'idle', fork, left, 0.17);
-  g.link(xor ? 'idle' : 'gold', fork, right, 0.17);
-  g.box(xor ? 'gold' : 'cyan', left, [1.24, 0.69, 0.34]);
-  g.box(xor ? 'violet' : 'gold', right, [1.24, 0.69, 0.34]);
-}
-
-function tileGeometry(g, word, tick) {
-  base(g, 5.4, 5.4);
-  for (const i of indices) {
-    const [x, y, z] = coordinates(i);
-    const p = [(x - 1.5) * 1.05, (y - 1.5) * 1.05, 0.52 + z * 1.05];
-    const active = has(word, i);
-    const role = has(windowMask, i) ? 'gold' : active ? 'violet' : 'cyan';
-    const size = active ? 0.94 : 0.81;
-    g.box(role, p, [size, size, size]);
-    if (active) g.box('white', add(p, [0, 0, size * 0.5]), [0.27, 0.27, 0.055]);
-  }
-  for (let i = 0; i < serialTicks; i++) {
-    g.box(i < tick ? 'violet' : 'idle', [(i - 1) * 1.28, -2.28, 0.17], [0.89, 0.33, 0.28]);
-  }
-}
-
-function rippleGeometry(g, calc, operands, column) {
-  base(g, 7.15, 7.15);
-  let previous;
-  for (const i of indices) {
-    const row = i >> 3;
-    const x = ((row % 2 ? 7 - (i & 7) : i & 7) - 3.5) * 0.81;
-    const y = (row - 3.5) * 0.81;
-    const height = 0.19 + 0.18 * calc.carries[i + 1] + (has(calc.serial, i) ? 0.11 : 0);
-    const active = i < column;
-    const p = [x, y, height * 0.5];
-    if (previous) g.link(active ? 'gold' : 'edge', previous, p, active ? 0.18 : 0.10);
-    g.box(i === column - 1 ? 'white' : active ? 'gold' : 'idle', p, [0.63, 0.63, height]);
-    for (const [j, operand] of operands.entries()) {
-      if (has(operand, i)) g.box('cyan', [x + (j - 1) * 0.15, y, height + 0.025], [0.09, 0.18, 0.05]);
-    }
-    previous = p;
-  }
-}
-
-function compressorGeometry(g, calc, operands, active) {
-  base(g, 7.1, 6.6);
-  const source = [[-2.5, 1.7, 2.3], [0, 1.7, 2.3], [2.5, 1.7, 2.3]];
-  const brick = [0, 0.35, 1.05];
-  for (const [j, stack] of source.entries()) {
-    g.box('violet', stack, [1.7, 1.43, 0.32]);
-    for (const i of states) {
-      if (has(operands[j], i)) {
-        g.box('cyan', add(stack, [((i & 3) - 1.5) * 0.34, (i < 4 ? -1 : 1) * 0.25, 0.2]), [0.22, 0.24, 0.09]);
-      }
-    }
-    g.link('violet', stack, brick, 0.23);
-  }
-  g.box(active ? 'gold' : 'idle', brick, [3.85, 1.52, 0.66]);
-  for (const [j, word] of [calc.r, calc.q].entries()) {
-    const root = [(2 * j - 1) * 1.64, -1.95, 0.18];
-    const role = j ? 'violet' : 'cyan';
-    g.link(active ? role : 'edge', brick, root, 0.23);
-    g.box('base', root, [2.7, 2.03, 0.24]);
-    for (const i of indices) {
-      const p = add(root, [((i & 7) - 3.5) * 0.3, ((i >> 3) - 3.5) * 0.225, 0.19]);
-      const on = active && has(word, i);
-      g.box(on ? role : 'idle', p, [0.25, 0.18, on ? 0.24 : 0.12]);
-    }
-  }
-}
-
-function bitboardGeometry(g, frame) {
-  base(g, 7.45, 7.45);
-  for (const i of indices) {
-    const diagonal = has(identity, i);
-    const active = has(frame.power, i);
-    const acc = has(frame.result, i);
-    const x = ((i & 7) - 3.5) * 0.84;
-    const y = ((i >> 3) - 3.5) * 0.84;
-    const height = active ? 0.59 : diagonal ? 0.27 : 0.12;
-    g.box(active ? 'cyan' : diagonal ? 'violet' : 'idle', [x, y, height / 2], [0.72, 0.72, height]);
-    if (acc) g.box('gold', [x, y, height + 0.05], [0.37, 0.37, 0.10]);
-  }
-}
-
-function ringGeometry(g, count) {
-  base(g, 7.5, 7.5);
-  const nodes = states.map((i) => {
-    const angle = i * Math.PI / 4;
-    return [2.93 * Math.cos(angle), 2.93 * Math.sin(angle), 0.62];
-  });
-  for (const i of states) {
-    const from = nodes[i];
-    const to = nodes[transitions[i]];
-    const lift = [0, 0, 0.39 + (i % 3) * 0.2];
-    const elbow = add(midpoint(from, to), lift);
-    const role = i === count ? 'gold' : [1, 2, 4, 6].includes(i) ? 'violet' : 'cyan';
-    g.link(role, from, elbow, 0.16);
-    g.link(role, elbow, to, 0.16);
-    const marker = add(scale(elbow, 0.29), scale(to, 0.71));
-    g.box(role, marker, [0.31, 0.31, 0.23]);
-    g.box(i === count ? 'gold' : 'edge', from, [0.81, 0.81, 0.67]);
-    for (let j = 0; j <= i; j++) {
-      g.box('white', add(from, [((j & 3) - 1.5) * 0.15, (j < 4 ? -1 : 1) * 0.17, 0.35]), [0.105, 0.11, 0.06]);
-    }
-  }
-}
-
-function dagGeometry(g, selected, faulty) {
-  g.box('base', [0, 0.78, 0.82], [6.97, 0.29, 6.98]);
-  g.box('violet', registerInput, [1.5, 0.79, 0.44]);
-  for (const [i, node] of ssa.entries()) {
-    const p = registerPositions[i];
-    const role = i === faulty ? 'red' : i === selected ? 'gold' : i === 9 ? 'violet' : 'cyan';
-    const sources = node.args.map((j) => j === INPUT ? registerInput : registerPositions[j]);
-    for (const source of sources) g.link(role, source, p, 0.12);
-    g.box(role, p, [i < 4 ? 1.4 : 1.74, 0.83, 0.58]);
-    for (let n = 0; n <= i; n++) {
-      g.box('white', add(p, [((n % 5) - 2) * 0.17, -0.43, (n < 5 ? -1 : 1) * 0.12]), [0.085, 0.055, 0.083]);
-    }
-  }
-}
-
-function registerGeometry(g, word, diff) {
-  base(g, 7.2, 7.2);
-  for (const i of indices) {
-    const [x, y, z] = coordinates(i);
-    const p = [(x - 1.5) * 0.76 + (z & 1 ? 1.69 : -1.69), (y - 1.5) * 0.76 + (z & 2 ? 1.69 : -1.69), 0.13];
-    const differing = has(diff, i);
-    const role = differing ? 'red' : has(word, i) ? 'cyan' : 'idle';
-    const height = differing ? 0.95 : has(word, i) ? 0.38 : 0.19;
-    g.box(role, add(p, [0, 0, height / 2]), [0.66, 0.66, height]);
-    if (differing) g.box('white', add(p, [0, 0, height + 0.03]), [0.22, 0.22, 0.06]);
-  }
-}
-
-function routerGeometry(g, selected, route) {
-  base(g, 7.5, 7.3);
-  const junction = [0, 0, 0.65];
-  const aot = [-1.8, -2.18, 0.4];
-  const host = [1.8, -2.18, 0.4];
-  for (let i = 0; i < kernels.length; i++) {
-    const p = [(i - 2) * 1.42, 2.55, 0.4];
-    g.box(i === selected ? 'gold' : 'idle', p, [1.13, 1.15, 0.8]);
-    g.link(i === selected ? 'gold' : 'edge', p, junction, 0.19);
-  }
-  g.box('violet', junction, [2.43, 1.45, 0.82]);
-  g.link(route === 'AOT' ? 'cyan' : 'edge', junction, aot, 0.25);
-  g.link(route === 'host' ? 'violet' : 'edge', junction, host, 0.25);
-  g.box('cyan', aot, [2.38, 1.58, 0.53]);
-  g.box('violet', host, [2.38, 1.58, 0.53]);
-  for (const p of [aot, host]) {
-    for (let j = 0; j < 6; j++) {
-      g.box('white', add(p, [(j - 2.5) * 0.32, -0.42, 0.29]), [0.17, 0.4, 0.065]);
-    }
-  }
-}
-
-function depthGeometry(g, plan, frame) {
-  base(g, 7.7, 6.7);
-  const progress = frame / 64;
-  const shownSerial = plan.serial / plan.unitsPerTile;
-  const shownDepth = plan.depth / plan.unitsPerTile;
-  const total = Math.max(1, shownSerial);
-  for (const [j, n] of [shownSerial, shownDepth].entries()) {
-    const z = j === 0 ? 0.18 : 0.94;
-    const height = j === 0 ? 0.32 : 0.57;
-    const active = j === 0 ? 'gold' : plan.route === 'AOT' ? 'cyan' : 'violet';
-    const y = j === 0 ? 1.7 : -0.82;
-    for (let i = 0; i < 64; i++) {
-      const position = i / 64;
-      const x = ((i % 16) - 7.5) * 0.42;
-      const row = (i >> 4) * 0.44;
-      const width = j === 0 ? 0.34 : 0.23 + 0.11 * (i + 1) / total;
-      const role = i >= n ? 'base' : position < progress * n / 64 ? active : 'idle';
-      g.box(role, [x, y - row, z + (j ? 0.16 * row : 0)], [width, 0.36, height]);
-    }
-  }
-}
-
-function drawPaired(sc, lanes, style, top, bottom, captions) {
-  const { W, H, unit, cx, cy } = sc;
+// Fit the actual 4×4×4 lattice to the available slot after orbiting. Splitting the
+// upper octant exposes the eight OR lanes while preserving all (x,y,z) offsets.
+function chair(sc, slot, word, split, colors) {
+  sc.begin();
   const { yaw, pitch } = sc.cam;
   const right = [Math.cos(yaw), -Math.sin(yaw), 0];
   const up = [Math.sin(yaw) * Math.sin(pitch), Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch)];
-  const height = Math.max(80, H - top - bottom);
-  const stack = W < 480 && height > W * 0.88;
-  const gap = 9;
-  const slotWidth = stack ? W - 12 : (W - gap) * 0.5 - 9;
-  const slotHeight = stack ? (height - gap) * 0.5 : height;
-  lanes.forEach((lane, id) => {
-    const x = stack ? W / 2 : W * (0.25 + 0.5 * id);
-    const y = stack ? top + (slotHeight + gap) * id : top;
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (const { vertices } of lane.batches.values()) {
-      for (const p of vertices) {
-        const [px, py] = sc.p(p);
-        minX = Math.min(minX, px);
-        maxX = Math.max(maxX, px);
-        minY = Math.min(minY, py);
-        maxY = Math.max(maxY, py);
-      }
+  const centers = indices.map(i => coordinates(i).map(v => v - 1.5 + (v < 2 ? 0 : 0.36 * split)));
+  const positions = centers.map((p, i) => has(windowMask, i) ? add(p, scale([0.74, 0.74, 0.74], split)) : p);
+  const project = (axis) => {
+    const extent = axis.reduce((s, k) => s + Math.abs(k) * 0.46, 0);
+    const values = positions.map(p => TRV.kit.v3.dot(p, axis));
+    const lo = Math.min(...values), hi = Math.max(...values);
+    return { mid: (lo + hi) / 2, span: hi - lo + extent * 2 };
+  };
+  const x = project(right), y = project(up);
+  const factor = Math.min(slot.w / x.span, slot.h / y.span) / sc.unit;
+  const shift = add(scale(right, (slot.x - sc.cx) / sc.unit - factor * x.mid),
+    scale(up, (sc.cy - slot.y) / sc.unit - factor * y.mid));
+  for (const i of indices) {
+    const position = add(shift, scale(positions[i], factor));
+    const vertices = cubeCorners.map(corner => add(position, scale(corner, 0.46 * factor)));
+    const selected = has(word, i);
+    const fill = has(windowMask, i) ? colors.violet : colors.cyan;
+    sc.poly('lane-' + i, { vertices, faces: cubeFaces }, { color: selected ? colors.white : fill });
+    if (has(windowMask, i)) {
+      sc.line([add(shift, scale(centers[i], factor)), position], { color: colors.violet, width: 1, dash: [3, 3] });
     }
-    const factor = Math.min(slotWidth / (maxX - minX), (slotHeight - 22) / (maxY - minY));
-    const centerY = y + (slotHeight + 15) / 2;
-    const shift = add(
-      scale(right, (x - cx - factor * ((minX + maxX) / 2 - cx)) / unit),
-      scale(up, (cy - centerY + factor * ((minY + maxY) / 2 - cy)) / unit)
-    );
-    for (const [role, batch] of lane.batches) {
-      const vertices = batch.vertices.map((p) => add(shift, scale(p, factor)));
-      sc.poly(id + '-' + role, { vertices, faces: batch.faces }, { color: style[role] });
-    }
-    captions[id].style.left = x + 'px';
-    captions[id].style.top = y + 8 + 'px';
-  });
+  }
+  sc.end();
 }
-
 function mount() {
   const { TRV } = window;
   const { L, kit } = TRV;
@@ -553,7 +307,7 @@ function mount() {
   const captions = [$('laneA'), $('laneB')];
   const colorNames = {
     gold: '--amber', cyan: '--cyan', violet: '--violet', red: '--magenta',
-    white: '--ink', idle: '--scene-idle', base: '--scene-base', edge: '--scene-edge'
+    white: '--ink', idle: '--dim', base: '--void'
   };
   const colors = Object.fromEntries(Object.entries(colorNames).map(([role, name]) => [role, TRV.css(name)]));
   const setText = (el, value) => {
@@ -561,9 +315,12 @@ function mount() {
     if (el.textContent !== text) el.textContent = text;
   };
   const camera = { yaw: -0.45, pitch: 0.78 };
-  const sc = kit.solid(stage, { ...camera, canvas: $('cv'), wheel: false, onChange: () => paint() });
+  const sc = kit.solid(stage, { ...camera, canvas: $('cv'), wheel: false, onChange: () => paint(), onPick: () => state.preset !== CFG });
+  const plotCanvas = $('compilerPlot');
   const state = { preset: CFG, seed: seedWords[0], custom: false, sample: 0, horizon: 42, bug: false, register: 9, kernel: 0, work: [3, 64, 16, 42, 64] };
-  let calc;
+  if (TRV.figure) $('inspector').prepend($('controls'));
+  let calc, transition;
+  let reveal = 1;
   let displayed = -1;
   let previousFocus;
   const viewRows = new Map();
@@ -606,61 +363,390 @@ function mount() {
     setText($('workLabel'), L('工作量', 'Work size') + ' · ' + (kernels[kernel].units === 'lanes' ? L('位通道数', 'lanes') : kernels[kernel].units));
   }
 
+
   const legendItems = {
-    [CFG]: [['gold', '窗口 / 游标', 'Window / cursor'], ['cyan', '椅身', 'Chair body'], ['violet', '活跃位', 'Active lane']],
-    [POSIT]: [['gold', '串行波', 'Ripple'], ['cyan', '异或行 R', 'Parity row R'], ['violet', '进位行 Q', 'Carry row Q']],
-    [MATRIX]: [['cyan', '当前矩阵幂', 'Current power'], ['violet', '单位矩阵对角', 'Identity spine'], ['gold', '累积矩阵', 'Accumulator']],
-    [VERIFY]: [['gold', '所选寄存器', 'Selected register'], ['cyan', '置位', 'Set bit'], ['red', '输出差异', 'Output mismatch']],
-    [DISPATCH]: [['gold', '源程序', 'Source'], ['cyan', '空间 AOT', 'Spatial AOT'], ['violet', '宿主路径', 'Host path']]
+    [CFG]: [['cyan', '椅身 XOR', 'Body XOR'], ['violet', '窗口 OR', 'Window OR'], ['white', '置位', 'Set bit'], ['gold', '当前位', 'Cursor']],
+    [POSIT]: [['cyan', '本位 R', 'Parity R'], ['violet', '进位 Q', 'Carry Q'], ['gold', '当前列', 'Column']],
+    [MATRIX]: [['cyan', '一步', 'One step'], ['violet', '平方跳转', 'Power jump'], ['gold', '当前幂', 'Current power']],
+    [VERIFY]: [['cyan', '参考', 'Reference'], ['violet', '编译', 'Compiled'], ['gold', '所选寄存器', 'Register'], ['red', '差异', 'Mismatch']],
+    [DISPATCH]: [['cyan', '并行层', 'Parallel layer'], ['violet', '依赖链', 'Dependency chain'], ['gold', '当前路径', 'Chosen route']]
   };
 
   function stageLabels() {
-    const entries = legendItems[state.preset].map(([role, zh, en]) => {
+    const spec = presets[state.preset];
+    $('legend').replaceChildren(...legendItems[state.preset].map(([role, zh, en]) => {
       const span = document.createElement('span');
       const swatch = document.createElement('i');
       swatch.style.backgroundColor = colors[role];
       span.append(swatch, L(zh, en));
       return span;
-    });
-    $('legend').replaceChildren(...entries);
-    const pass = presets[state.preset].pass;
-    setText($('passNumber'), pass ? L('编译阶段 ', 'Pass ') + pass : 'NC / P');
-    setText($('stageTitle'), L(...presets[state.preset].title));
+    }));
+    setText($('passNumber'), spec.pass ? L('编译阶段 ', 'Pass ') + spec.pass : 'NC / P');
+    setText($('stageTitle'), L(...spec.title));
+    setText($('plotTitle'), L(...spec.question));
+    setText($('scopeNote'), L(...spec.scope));
+    $('cv').setAttribute('aria-label', L(...spec.title) + ' · ' + L(...spec.note));
   }
 
-  function drawFrame() {
-    sc.begin();
-    const a = geometry();
-    const b = geometry();
-    const frame = Math.floor(clock.t);
-    const { preset, seed, sample, horizon, register, bug, kernel } = state;
-    if (preset === CFG) {
-      const tick = Math.floor(frame / cells);
-      serialGeometry(a, calc.serial.steps[frame], Math.min(frame, serialSteps - 1) % cells);
-      tileGeometry(b, calc.tile[tick], tick);
-    } else if (preset === POSIT) {
-      rippleGeometry(a, calc, samples[sample], frame);
-      compressorGeometry(b, calc, samples[sample], frame > 0);
-    } else if (preset === MATRIX) {
-      const round = frame === 0 ? { power: lambda, result: identity } : calc.rounds[frame - 1];
-      bitboardGeometry(a, round);
-      let current = 0;
-      for (let i = 0; i < Math.floor(frame * horizon / clock.max); i++) current = transitions[current];
-      ringGeometry(b, current);
-    } else if (preset === VERIFY) {
-      const word = frame > 0 ? calc.registers[frame - 1][register] : seed;
-      dagGeometry(a, register, bug ? 0 : -1);
-      registerGeometry(b, word, calc.differences[frame]);
-    } else {
-      routerGeometry(a, kernel, calc.route);
-      depthGeometry(b, calc, frame);
+  const { cyan, violet, gold, red, white, idle, base } = colors;
+  const overlay = sc.overlay();
+  const targets = [];
+  const label = (g, x, y, text, color = white, size = 12, align = 'center') => {
+    if (!TRV.thumbMode) g.text(x, y, text, color, { align, size, face: 'body' });
+  };
+  const path = (g, points, color, width = 1.5, alpha = 1) => g.line(points, color, { width, alpha });
+  const arrow = (g, a, b, color, width = 2) => g.arrow(a, b, { color, width, headSize: 7 });
+  const rectangle = (g, x, y, w, h, color, alpha = 1) => g.rect(x, y, x + w, y + h, color, { alpha });
+  const count = (word) => indices.filter(i => has(word, i)).length;
+
+  function branchWave(g, w, top, h, frame) {
+    const tick = Math.floor(frame / cells);
+    const cursor = frame % cells;
+    const narrow = w < 470;
+    const left = narrow ? 9 : 21;
+    const right = w * (narrow ? 0.47 : 0.45);
+    const cw = (right - left) / 8;
+    const rh = (h * 0.48 - 10) / 8;
+    const rowY = row => top + 18 + (row + 0.5) * rh;
+    const pos = i => [left + (i & 8 ? 7.5 - (i & 7) : (i & 7) + 0.5) * cw, rowY(i >> 3)];
+    const font = narrow ? 10 : 13;
+    label(g, (right + left) / 2, top + 6, '64 × if / else', white, font);
+    path(g, indices.map(pos), idle, 1.3, 0.75);
+    for (const i of indices) {
+      const [x, y] = pos(i);
+      const dx = cw * 0.37, dy = rh * 0.38;
+      const current = frame < serialSteps && i === cursor;
+      const fill = current ? gold : has(bodyMask, i) ? cyan : violet;
+      const points = [[x - dx, y], [x, y - dy], [x + dx, y], [x, y + dy]];
+      g.poly(points, fill, { alpha: current || i < cursor || tick === 3 ? 0.85 : 0.13, stroke: fill, width: current ? 2.7 : 1.2 });
+      const direction = i & 8 ? -1 : 1;
+      const branch = has(bodyMask, i) ? -1 : 1;
+      path(g, [[x - dx * direction, y], [x, y + branch * dy], [x + dx * direction, y]], fill, narrow ? 1.5 : 2.6);
+      if (current) g.dot(x, y, gold, Math.min(dx, dy) + 3, { ring: true, width: 1.5 });
+      if ((i & 7) === 7 && i < 63) arrow(g, [x, y + dy], [x, y + rh - dy], idle, 1.3);
     }
-    const top = TRV.thumbMode ? 0 : stage.querySelector('.hud-tl').offsetHeight + 17;
-    const bottom = TRV.thumbMode ? 0 : Math.max(42, $('legend').offsetHeight + 15);
-    drawPaired(sc, [a, b], colors, top, bottom, captions);
-    sc.end();
+    const mux = top + h * 0.66;
+    const dx = (right - left) / 64;
+    label(g, (right + left) / 2, mux - 17, 'MUX64 · 56 + 8', white, font);
+    for (const i of indices) {
+      const x = left + dx * (i + 0.5);
+      const fill = has(bodyMask, i) ? cyan : violet;
+      const lane = (i - 31.5) * dx;
+      path(g, [[x, mux], [x, mux + h * 0.063], [x - 0.16 * lane, mux + h * 0.12]], fill, dx * 0.68);
+    }
+    for (let i = 0; i < serialTicks; i++) {
+      const y = top + h * (0.83 + 0.066 * i);
+      const word = calc.tile[i + 1];
+      const start = left + dx * 5;
+      for (const bitIndex of indices) {
+        const color = has(word, bitIndex) ? white : has(bodyMask, bitIndex) ? cyan : violet;
+        rectangle(g, start + bitIndex * dx * 0.85, y, dx * 0.7, h * 0.04, color, i < tick ? 1 : 0.27);
+      }
+      label(g, left, y + h * 0.02, String(i + 1), i + 1 === tick ? gold : white, font, 'left');
+      arrow(g, [right - dx * 4, y + h * 0.02], [right + dx * 2, y + h * 0.02], i < tick ? cyan : idle);
+    }
+    const slot = { x: w * 0.74, y: top + h * 0.5, w: w * 0.49, h: h - 40 };
+    chair(sc, slot, calc.tile[tick], reveal, colors);
+    label(g, slot.x, top + 6, 'ChairTile64', white, font);
+    label(g, slot.x, top + h - 8, '4 × 4 × 4', white, font);
   }
-  const paint = kit.painter(drawFrame);
+
+  function carryCircuit(g, w, top, h, frame) {
+    const small = w < 500;
+    const font = small ? 10 : 13;
+    const x0 = small ? 36 : 54;
+    const dx = (w - x0 - 15) / cells;
+    const x = i => x0 + dx * (i + 0.5);
+    const y = v => top + v * h;
+    const t = Math.min(22, h * 0.06);
+    const operands = samples[state.sample];
+    label(g, x0, y(0.025), L('逐列传播', 'Carry propagation'), white, font, 'left');
+    label(g, w - 12, y(0.025), L('进位', 'Carry') + ' = ' + calc.carries[frame], violet, font, 'right');
+    path(g, [[x0, y(0.18)], [x(63), y(0.18)]], idle);
+    for (const i of indices) {
+      const falling = i < frame;
+      const pivot = x(i), end = pivot + (falling ? 0.9 * dx : 0);
+      const color = i === frame - 1 ? gold : falling ? calc.carries[i + 1] ? violet : cyan : idle;
+      path(g, [[pivot, y(0.18)], [end, y(falling ? 0.133 : 0.072)]], color, Math.max(1.8, 0.52 * dx));
+      if (calc.carries[i + 1]) g.dot(pivot, y(0.198), violet, Math.min(3, dx * 0.42));
+    }
+    const bands = [0.32, 0.405, 0.49, 0.69, 0.78, 0.945];
+    const words = [...operands, calc.r, calc.q, calc.folded];
+    const names = ['a', 'b', 'c', 'R', 'Q', 'Σ'];
+    const fills = [white, white, white, cyan, violet, white];
+    label(g, x0, y(0.244), '0', idle, font);
+    label(g, x(63), y(0.244), '63', idle, font);
+    label(g, w / 2, y(0.244), state.sample === 0 ? operands.join(' + ') : 'a + b + c', white, font + 1);
+    for (const i of indices) {
+      const p = x(i);
+      path(g, [[p, y(bands[2])], [p, y(0.59)], [p, y(bands[3])]], cyan, 1.1, has(calc.r, i) ? 1 : 0.23);
+      if (i < 63) path(g, [[p, y(0.59)], [x(i + 1), y(bands[4])]], violet, 1.2, has(calc.q, i + 1) ? 1 : 0.25);
+      g.dot(p, y(0.59), frame > 0 ? cyan : idle, Math.min(3.5, dx * 0.36));
+      path(g, [[p, y(bands[4])], [p, y(0.94)]], white, 1, 0.26);
+    }
+    for (const [r, word] of words.entries()) {
+      const cy = y(bands[r]);
+      label(g, x0 / 2, cy, names[r], fills[r], font + 2);
+      for (const i of indices) {
+        const lit = has(word, i);
+        rectangle(g, x(i) - dx * 0.41, cy - t / 2, dx * 0.82, t, lit ? fills[r] : idle, lit ? 1 : 0.4);
+      }
+    }
+    const cx = x(Math.max(0, frame - 1));
+    if (frame) g.rect(cx - dx / 2, y(0.296), cx + dx / 2, y(0.98), gold, { alpha: 0.12, stroke: gold });
+    const result = state.sample ? 'R + Q ≡ Σ  (mod 2⁶⁴)' : calc.r + ' + ' + calc.q + ' = ' + calc.folded;
+    const labelWidth = Math.min(w - x0, (font + 2) * result.length * 0.67);
+    rectangle(g, w / 2 - labelWidth / 2, y(0.86) - font * 0.7, labelWidth, font * 1.4, base);
+    label(g, w / 2, y(0.86), result, white, font + 1);
+  }
+
+  function powerDiagram(g, w, top, h, frame) {
+    const round = calc.rounds[Math.max(0, frame - 1)];
+    const exp = 2 ** round.squarings;
+    const small = w < 480;
+    const font = small ? 11 : 14;
+    const cx = 0.27 * w, cy = top + h * 0.51;
+    const radius = Math.min(w * 0.177, (h - 30) * 0.37);
+    const node = Math.min(19, radius * 0.19);
+    const order = [0, 3, 5, 7, 1, 6, 4, 2];
+    const points = states.map(i => {
+      const angle = -Math.PI * 0.75 + order.indexOf(i) * Math.PI / 4;
+      return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+    function arc(i, j, color, jump) {
+      const [a, b] = points[i], [u, v] = points[j];
+      const distance = Math.hypot(u - a, v - b);
+      const curve = [];
+      if (i === j) {
+        const angle = Math.atan2(b - cy, a - cx);
+        for (let k = 0; k <= 25; k++) {
+          const t = angle - 2.35 + 4.7 * k / 25;
+          curve.push([a + node * (1.52 * Math.cos(angle) + Math.cos(t)), b + node * (1.52 * Math.sin(angle) + Math.sin(t))]);
+        }
+      } else {
+        const bend = jump ? radius * 0.32 : radius * -0.17;
+        const mx = (a + u) / 2 - (v - b) * bend / distance;
+        const my = (b + v) / 2 + (u - a) * bend / distance;
+        for (let k = 0; k <= 36; k++) {
+          const t = k / 36;
+          const x = (1 - t) ** 2 * a + 2 * t * (1 - t) * mx + t ** 2 * u;
+          const y = (1 - t) ** 2 * b + 2 * t * (1 - t) * my + t ** 2 * v;
+          if (Math.hypot(x - u, y - v) > node) curve.push([x, y]);
+        }
+      }
+      path(g, curve, color, jump ? 2.4 : 1.6);
+      arrow(g, curve[Math.max(0, curve.length - 5)], curve.at(-1), color);
+    }
+    for (const i of states) arc(i, transitions[i], cyan, false);
+    if (exp > 1 && frame) {
+      for (const i of states) arc(i, states.find(j => has(round.power, i * 8 + j)), violet, true);
+    }
+    for (const [i, [x, y]] of points.entries()) {
+      g.dot(x, y, base, node);
+      g.dot(x, y, cyan, node, { ring: true, width: 2 });
+      label(g, x, y, i, white, font);
+    }
+    const pw = w * 0.61;
+    const dy = (h - 46) / Math.max(2, calc.rounds.length);
+    const x = pw + w * 0.05;
+    label(g, w * 0.76, top + 6, 'T = ' + calc.selectedPowers.join(' + '), white, font);
+    for (const [i, power] of calc.rounds.entries()) {
+      const y = top + 21 + dy * (i + 0.5);
+      const color = frame === i + 1 ? gold : power.used ? violet : idle;
+      if (i) arrow(g, [x, y - dy * 0.7], [x, y - dy * 0.3], violet);
+      rectangle(g, pw, y - dy * 0.3, w * 0.1, dy * 0.6, color, 0.28);
+      label(g, x, y, 'Λ^{'+ 2 ** i + '}', color, font + 1);
+      if (power.used) {
+        path(g, [[pw + w * 0.1, y], [w * 0.77, y], [w * 0.77, top + h - 24]], violet, 1.8);
+        g.dot(w * 0.77, y, color, 3.5);
+        label(g, w * 0.87, y, '+' + 2 ** i, color, font);
+      }
+    }
+    label(g, w * 0.75, top + h - 8, L('一致 ', 'Match ') + calc.matches + '/8', cyan, font);
+  }
+
+  function verification(g, w, top, h, frame) {
+    const small = w < 480;
+    const font = small ? 10 : 13;
+    const difference = calc.differences[frame];
+    const actual = calc.registers[frame - 1];
+    const expected = frame ? runSSA(calc.serial.ticks[frame - 1], false) : [];
+    const point = (id, side) => {
+      const coords = id === INPUT ? [0.5, 0] : [
+        [0.13, 1], [0.37, 1], [0.63, 1], [0.87, 1],
+        [0.25, 2], [0.75, 2], [0.5, 3], [0.25, 4], [0.75, 4], [0.5, 5]
+      ][id];
+      return [(side + coords[0]) * w / 2, top + (0.08 + 0.112 * coords[1]) * h];
+    };
+    for (const side of [0, 1]) {
+      const regular = side ? violet : cyan;
+      const diff = id => frame && actual[id] !== expected[id];
+      const fill = id => side && diff(id) ? red : regular;
+      for (const [i, op] of ssa.entries()) {
+        for (const id of op.args) {
+          const a = point(id, side), b = point(i, side);
+          const line = [a];
+          if (id === INPUT && i >= 7) {
+            const edge = w * (side + (i === 7 ? 0.02 : 0.98)) / 2;
+            line.push([edge, a[1]], [edge, b[1]]);
+          }
+          line.push(b);
+          path(g, line, fill(i), small ? 1.6 : 2.3, 0.72);
+        }
+      }
+      for (const id of [INPUT, ...ssa.keys()]) {
+        const [x, y] = point(id, side);
+        const r = Math.min(w * 0.045, small ? 13 : 19);
+        const selected = id === state.register;
+        const color = id === INPUT ? regular : fill(id);
+        const dh = Math.min(h * 0.04, font * 0.88);
+        rectangle(g, x - r, y - dh, 2 * r, dh * 2, base);
+        g.rect(x - r, y - dh, x + r, y + dh, color, { alpha: 0.25, stroke: selected ? gold : color, width: selected ? 2.4 : 1.2 });
+        label(g, x, y, id === INPUT ? INPUT : 'r' + id, white, font);
+        if (id !== INPUT) targets.push({ x, y, radius: r, run: () => change('register', id) });
+      }
+      const output = side ? calc.tile[frame] : calc.serial.ticks[frame];
+      const step = w * 0.46 / 64;
+      const start = w * (side * 0.5 + 0.02);
+      for (const i of indices) {
+        const color = has(difference, i) ? red : has(output, i) ? regular : idle;
+        rectangle(g, start + step * i, top + h * 0.72, step * 0.83, h * 0.095, color);
+      }
+      arrow(g, [w * (side * 0.5 + 0.25), top + h * 0.815], [w * 0.5, top + h * 0.87], regular);
+    }
+    label(g, w * 0.25, top, L('参考 · 正确掩码', 'Reference · masked'), cyan, font);
+    label(g, w * 0.75, top, state.bug ? L('移除 negX', 'Missing negX mask') : 'OQR-64', state.bug ? red : violet, font);
+    const color = difference ? red : cyan;
+    label(g, w * 0.5, top + h * 0.91, 'XOR  ' + hex(difference), color, font + 2);
+    const bits = indices.filter(i => has(difference, i));
+    const visibleBits = bits.length > 7 ? bits.slice(0, 7).join(' · ') + ' …' : bits.join(' · ');
+    label(g, w * 0.5, top + h * 0.983, difference ? L('差异位 ', 'Bits ') + visibleBits :
+      L('64 位全部相同', 'All 64 bits match'), color, font);
+  }
+
+  function dispatchGraph(g, w, top, h, frame) {
+    const small = w < 490;
+    const font = small ? 10 : 14;
+    const onTree = calc.route === 'AOT';
+    const depth = frame / cells;
+    const start = top + h * 0.16, span = h * 0.64;
+    label(g, 0.31 * w, top + 7, L('NC · 浅树', 'NC · shallow tree'), cyan, font);
+    label(g, 0.796 * w, top + 7, L('CVP · 深链示例', 'CVP · deep example'), violet, font);
+    const n = small ? 8 : 16;
+    const levels = Math.log2(n);
+    const radius = Math.min(8, w * 0.21 / n);
+    for (let level = 0; level <= levels; level++) {
+      const width = n >> level;
+      const dx = 0.53 * w / width;
+      const y = start + span * level / levels;
+      const live = level / levels <= depth;
+      for (let j = 0; j < width; j++) {
+        const x = w * 0.045 + (j + 0.5) * dx;
+        if (level) {
+          for (const sign of [-1, 1]) {
+            path(g, [[x + sign * dx / 4, y - span / levels], [x, y]], live ? cyan : idle, 2, 0.8);
+          }
+        }
+        g.dot(x, y, onTree && level === Math.floor(depth * levels) ? gold : live ? cyan : idle, radius);
+      }
+    }
+    const x = w * 0.79;
+    const dy = span / 12;
+    for (let j = 0; j <= 12; j++) {
+      const y = start + j * dy;
+      const color = j / 12 <= depth ? violet : idle;
+      if (j) path(g, [[x, y - dy], [x, y]], color, 2.5);
+      const startX = x + w * (j % 2 ? -0.102 : 0.102);
+      path(g, [[startX, y - dy / 2], [x, y]], color, 1.6);
+      g.dot(startX, y - dy / 2, color, radius * 0.65);
+      g.dot(x, y, !onTree && j === Math.floor(depth * 12) ? gold : color, Math.min(dy * 0.35, radius));
+    }
+    for (const [cx, current, text] of [[0.31, onTree, 'OQR-64'], [0.79, !onTree, L('宿主', 'Host')]]) {
+      arrow(g, [w * cx, start + span + radius + 2], [w * cx, top + h * 0.91], current ? gold : idle);
+      label(g, w * cx, top + h * 0.967, text, current ? gold : white, font + 1);
+    }
+  }
+
+  function drawStrip(frame) {
+    if (!plotCanvas.clientWidth) return;
+    const { preset } = state;
+    const g = kit.plot(plotCanvas, { x: [0, 1], y: [0, 1], pad: [12, 12, 7, 8] });
+    const progress = frame / clock.max;
+    let caption;
+    if (preset === CFG) {
+      for (let i = 0; i < serialSteps; i++) {
+        rectangle(g, i / serialSteps, 0.62, 0.78 / serialSteps, 0.3, i < frame ? cyan : idle);
+      }
+      for (let tick = 1; tick <= serialTicks; tick++) {
+        const a = (tick - 1) / serialTicks;
+        const on = frame >= tick * cells;
+        rectangle(g, a, 0.06, 1 / serialTicks - 0.007, 0.42, violet, on ? 0.55 : 0.13);
+        label(g, a + 1 / 6, 0.265, tick * cells + ' → ' + tick, white);
+      }
+      caption = frame + ' / 192';
+    } else if (preset === POSIT) {
+      g.hline(0.14, idle);
+      for (const i of indices) {
+        const carry = calc.carries[i + 1];
+        if (carry) rectangle(g, i / 64, 0.14, 0.79 / 64, 0.39 * carry, violet);
+      }
+      caption = 'C[' + frame + '] = ' + calc.carries[frame];
+    } else if (preset === MATRIX) {
+      const dx = 1 / clock.max;
+      let steps = 0;
+      for (const [i, r] of calc.rounds.entries()) {
+        if (i < frame && r.used) steps += 2 ** i;
+        rectangle(g, i * dx, 0.13, dx * 0.96, 0.76, r.used ? violet : idle, i < frame ? 0.7 : 0.2);
+        label(g, (i + 0.5) * dx, 0.5, String(2 ** i), white);
+      }
+      caption = steps + ' / ' + state.horizon;
+    } else if (preset === VERIFY) {
+      for (const [i, word] of calc.differences.entries()) {
+        const dx = i / 4;
+        rectangle(g, dx, 0.08, 0.24, 0.84, word ? red : cyan, i <= frame ? 0.17 : 0.05);
+        label(g, dx + 0.12, 0.5, 'Δ' + i + ' = ' + count(word), word ? red : cyan);
+      }
+      caption = L('差异位数', 'Bit count');
+    } else {
+      const scale = Math.max(calc.serial, calc.depth, 1);
+      for (const [j, n] of [calc.serial, calc.depth].entries()) {
+        const color = j ? calc.route === 'host' ? violet : cyan : white;
+        const y = j ? 0.11 : 0.59;
+        label(g, 0, y + 0.15, j ? 'D' : 'S', color, 12, 'left');
+        for (let i = 0; i * calc.unitsPerTile < n; i++) {
+          const start = i * calc.unitsPerTile;
+          const width = Math.min(calc.unitsPerTile, n - start);
+          rectangle(g, 0.07 + 0.93 * start / scale, y, 0.84 * width / scale, 0.31, color, start < n * progress ? 1 : 0.24);
+        }
+      }
+      caption = 'S − D = ' + calc.stripped;
+    }
+    if (preset === VERIFY) path(g, [[frame / 4, 0.08], [frame / 4 + 0.24, 0.08]], gold, 2.5);
+    else if (preset !== DISPATCH) g.vline(progress, gold, { width: 2.3 });
+    setText($('plotNow'), caption);
+  }
+
+  const diagrams = { [CFG]: branchWave, [POSIT]: carryCircuit, [MATRIX]: powerDiagram, [VERIFY]: verification, [DISPATCH]: dispatchGraph };
+  function drawFrame() {
+    const solid = state.preset === CFG;
+    sc.active(solid);
+    overlay.hidden = !solid;
+    stage.classList.toggle('still', !solid || TRV.still);
+    const cv = solid ? overlay : $('cv');
+    const w = cv.clientWidth, h = cv.clientHeight;
+    const top = TRV.thumbMode ? 0 : stage.querySelector('.hud-tl').offsetHeight + 28;
+    const bottom = TRV.thumbMode ? 0 : Math.max(43, $('legend').offsetHeight + 25);
+    const g = kit.plot(cv, { x: [0, w], y: [h, 0], pad: [0, 0, 0, 0] });
+    const frame = Math.floor(clock.t);
+    targets.length = 0;
+    diagrams[state.preset](g, w, top, h - top - bottom, frame);
+    drawStrip(frame);
+  }
+  const paint = kit.painter(drawFrame, [stage, plotCanvas]);
+  stage.addEventListener('click', event => {
+    const rect = $('cv').getBoundingClientRect();
+    targets.find(t => Math.hypot(t.x - event.clientX + rect.left, t.y - event.clientY + rect.top) < t.radius)?.run();
+  });
 
   function equation(fields) {
     for (const node of $('equation').querySelectorAll('[data-value]')) {
@@ -668,7 +754,16 @@ function mount() {
     }
   }
 
+  const visible = {
+    [CFG]: ['stepCount', 'inputWord', 'liveSerial', 'liveOqr', 'serialOut', 'oqrOut', 'xorDiff'],
+    [POSIT]: ['foldedTotal', 'carryR', 'carryQ', 'serialTotal', 'carryCursor', 'carryDepth'],
+    [MATRIX]: ['matrixMatch', 'squaringCount', 'composeCount', 'composedPowers', 'matrixVector', 'serialVector'],
+    [VERIFY]: ['observedTick', 'serialOut', 'oqrOut', 'firstMismatch', 'counterexampleBits', 'selectedRegister', 'ssaInstruction'],
+    [DISPATCH]: ['dispatchRoute', 'dispatchClass', 'dispatchSerial', 'dispatchDepth', 'dispatchStripped', 'dispatchModel']
+  };
+
   function showRows(rows) {
+    const front = visible[state.preset];
     const used = new Set();
     for (const [key, label, value] of rows) {
       let item = viewRows.get(key);
@@ -681,7 +776,13 @@ function mount() {
         item = { div, dt, dd };
         viewRows.set(key, item);
       }
-      if (item.div.parentElement !== $('readouts')) $('readouts').append(item.div);
+      const panel = front.includes(key) ? $('readouts') : $('details');
+      if (item.div.parentElement !== panel) {
+        if (front[0] === key) {
+          item.div.className = 'key';
+          panel.prepend(item.div);
+        } else panel.append(item.div);
+      }
       setText(item.dt, label);
       setText(item.dd, value);
       used.add(key);
@@ -707,9 +808,9 @@ function mount() {
       const hasDiff = liveDiff !== 0n;
       rows = [
         ['inputWord', L('初始位板', 'Initial field'), hex(seed)],
-        ['serialOut', 'Serial_Out', hex(finalSerial)],
-        ['oqrOut', 'OQR64_Out', hex(finalTile)],
-        ['xorDiff', 'XOR_Diff', hex(calc.diff)]
+        ['serialOut', L('循环最终输出', 'Final loop output'), hex(finalSerial)],
+        ['oqrOut', L('位板最终输出', 'Final tile output'), hex(finalTile)],
+        ['xorDiff', L('最终输出异或', 'Final output XOR'), hex(calc.diff)]
       ];
       const counts = ['counts', L('共享 / 未共享 SSA 指令（每轮）', 'CSE-shared / unshared SSA instructions per round'),
         ssa.length + ' / ' + unsharedInstructions + '\n4 SHIFT_WALL + 3 OR64 + 1 XOR64 + 1 OR64 + 1 MUX64'];
@@ -717,9 +818,9 @@ function mount() {
         const steps = serialSteps + ' -> ' + serialTicks;
         const cursor = Math.min(frame, serialSteps - 1) % cells;
         const branch = has(bodyMask, cursor) ? 'XOR' : 'OR';
-        setText(a, L('串行 CFG', 'Serial CFG') + ' · ' + frame + '/' + serialSteps + ' · ' + branch);
-        setText(b, 'ChairTile64 · ' + tick + '/' + serialTicks + ' ' + L('拍', 'ticks'));
-        result = steps + ' · XOR_Diff = ' + hex(calc.diff);
+        setText(a, L('循环 ', 'Loop ') + frame + '/' + serialSteps + (frame < serialSteps ? ' · ' + branch : ''));
+        setText(b, 'MUX64 · ' + tick + '/' + serialTicks + ' ' + L('轮', 'waves'));
+        result = L('最终差异位数 ', 'Final differing bits ') + count(calc.diff);
         mismatch = calc.diff !== 0n;
         equation({ cells, ticks: serialTicks, steps: serialSteps });
         rows.push(
@@ -742,9 +843,9 @@ function mount() {
         const word = tick > 0 ? calc.registers[tick - 1][register] : seed;
         const differingBits = indices.filter((i) => has(liveDiff, i));
         const firstMismatch = calc.differences.findIndex((word) => word !== 0n);
-        setText(a, L('SSA 数据流', 'SSA dataflow') + ' · r0–r9');
+        setText(a, L('共享指令 ', 'Shared ') + ssa.length + ' / ' + unsharedInstructions);
         setText(b, shown + ' · ' + L('第 ', 'tick ') + tick + (hasDiff ? ' · XOR Δ' : ''));
-        result = 'XOR_Diff = ' + hex(liveDiff);
+        result = 'XOR = ' + hex(liveDiff);
         mismatch = hasDiff;
         equation({ tick });
         for (const [i, el] of planes.entries()) {
@@ -756,7 +857,7 @@ function mount() {
         rows.push(
           ['stepCount', L('有分支步骤 → 无分支逻辑轮', 'Branched steps → branchless logical rounds'), serialSteps + ' -> ' + serialTicks],
           counts,
-          ['observedTick', L('验证拍 / 当前输出异或', 'Validation tick / current output XOR'), tick + ' / ' + serialTicks + ' · ' + hex(liveDiff)],
+          ['observedTick', L('本轮差异位数', 'Mismatched bits this round'), differingBits.length + ' / 64'],
           ['selectedRegister', L('寄存器读数', 'Register readout'), shown + ' · ' + hex(word)],
           ['ssaInstruction', L('SSA 指令', 'SSA instruction'), current + ' = ' +
             (bug && register === 0 ? 'negX: in << 1 (u64)' : ssa[register].expression)],
@@ -775,10 +876,10 @@ function mount() {
       equation({ column: frame, carry: calc.carries[frame] });
       rows = [
         ['operands', L('操作数 a / b / c', 'Operands a / b / c'), operands.map((word) => sample === 0 ? word.toString() : hex(word)).join('\n')],
-        ['carryR', 'R · XOR', (sample === 0 ? calc.r + ' · ' : '') + hex(calc.r)],
-        ['carryQ', 'Q · Shift64', (sample === 0 ? calc.q + ' · ' : '') + hex(calc.q)],
-        ['foldedTotal', '(R + Q) mod 2⁶⁴', (sample === 0 ? calc.folded + ' · ' : '') + hex(calc.folded)],
-        ['serialTotal', '(a + b + c) mod 2⁶⁴', (sample === 0 ? calc.direct + ' · ' : '') + hex(calc.direct)],
+        ['carryR', L('本位和 R', 'Parity word R'), (sample === 0 ? calc.r + ' · ' : '') + hex(calc.r)],
+        ['carryQ', L('左移后的进位 Q', 'Shifted carry Q'), (sample === 0 ? calc.q + ' · ' : '') + hex(calc.q)],
+        ['foldedTotal', L('合并结果 R + Q', 'Merged sum R + Q'), (sample === 0 ? calc.folded + ' · ' : '') + hex(calc.folded)],
+        ['serialTotal', L('直接求和', 'Direct sum'), (sample === 0 ? calc.direct + ' · ' : '') + hex(calc.direct)],
         ['carryCursor', L('当前列的进位', 'Carry at current column'), calc.carries[frame]],
         ['carryDepth', L('折叠深度 / 逐列传播', 'Fold depth / ripple propagation'), 'O(1) / 64'],
         ['primeZeckRule', 'PRIME_ZECK64', L(
@@ -788,7 +889,7 @@ function mount() {
     } else if (preset === MATRIX) {
       const round = calc.rounds[Math.max(0, frame - 1)];
       setText(a, 'Λ^' + (2 ** round.squarings) + ' · 8×8 u64');
-      setText(b, L('状态转移', 'State transitions') + ' · 8');
+      setText(b, 'T = ' + horizon + ' · ' + calc.squarings + L(' 平方', ' squares') + ' + ' + (calc.selectedPowers.length - 1) + L(' 复合', ' products'));
       result = calc.matches + '/8 · ' + formatVector(calc.baked);
       mismatch = calc.matches !== states.length;
       equation({ horizon, squarings: calc.squarings });
@@ -836,6 +937,7 @@ function mount() {
     $('stageResult').dataset.mismatch = String(mismatch);
     showRows(rows);
     if ($('xorDiff')) $('xorDiff').dataset.diff = calc.diff === 0n ? 'zero' : 'nonzero';
+    if ($('observedTick')) $('observedTick').dataset.diff = mismatch ? 'nonzero' : 'zero';
     paint();
   }
 
@@ -882,7 +984,18 @@ function mount() {
         state.custom = false;
       }
       Object.assign(sc.cam, camera);
+      transition?.cancel();
+      reveal = 1;
+      stage.style.removeProperty('--reveal');
+      if (!TRV.still && !TRV.reduceMotion && previous !== preset) {
+        transition = kit.tween(360, progress => {
+          reveal = progress;
+          stage.style.setProperty('--reveal', 0.3 + reveal * 0.7);
+          paint();
+        });
+      }
       viewRows.clear();
+      $('details').replaceChildren();
       $('readouts').replaceChildren();
       $('equation').replaceChildren($('formula-' + preset).content.cloneNode(true));
       $('readoutTier').className = preset === DISPATCH ? 'tier model' : 'tier num';

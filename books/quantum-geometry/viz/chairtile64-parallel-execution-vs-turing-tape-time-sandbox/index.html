@@ -67,7 +67,8 @@
     </div>
     <div class="strip">
       <section class="panel phase-strip">
-        <h2><span class="zh">执行阶段</span><span class="en">Execution phases</span></h2>
+        <h2 id="plotTitle"></h2>
+        <canvas id="frontier" aria-labelledby="plotTitle"></canvas>
         <div id="phases"></div>
       </section>
     </div>
@@ -88,6 +89,7 @@
     <div class="transport">
       <button class="tbtn" type="button" id="rew" aria-label="归零" data-aria-en="Rewind">⏮</button>
       <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="前进一步" data-aria-en="Advance one step">▸▏</button>
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>

@@ -18,9 +18,44 @@ page.setDefaultTimeout(5000);
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
 const choose = (attribute, value) => page.locator('[data-' + attribute + '="' + value + '"]').click();
-const pick = (preset) => choose('preset', preset);
+const pick = async (preset) => {
+  await choose('preset', preset);
+  await settle(page);
+};
 const fields = (ids, target = page) => Promise.all(ids.map(id => target.locator('#' + id).textContent()));
 const select = (id, value) => page.locator('#' + id).selectOption(String(value));
+
+// Read the rendered canvas, including every visible horizontal or vertical region.
+// This catches a parked GL image masking a plot, empty panels and blank exports.
+async function painted(target, selector) {
+  return target.locator(selector).evaluate(canvas => {
+    const { width, height } = canvas;
+    if (!width || !height || !canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+    const data = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+    let left = width, right = -1, top = height, bottom = -1;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] < 48) continue;
+      const p = (i - 3) / 4;
+      left = Math.min(left, p % width);
+      right = Math.max(right, p % width);
+      top = Math.min(top, Math.floor(p / width));
+      bottom = Math.max(bottom, Math.floor(p / width));
+    }
+    return { width: (right - left) / width, height: (bottom - top) / height };
+  });
+}
+
+async function diagramCheck(target, i, label) {
+  const solid = i === 0;
+  const pixels = await painted(target, solid ? 'canvas.solid-overlay' : '#cv');
+  const mode = await target.evaluate(() => window.TRV.solids[0].active());
+  check(label + ' displays the ' + (solid ? 'branch and mask overlay' : '2D diagram'),
+    mode === solid && pixels.width > (solid ? 0.36 : 0.54) && pixels.height > 0.42, JSON.stringify(pixels));
+  if (solid) {
+    const lit = await solidPixels(target);
+    check(label + ' draws a lit ChairTile64', lit && lit.share > 0.01 && lit.spread > 0.01, JSON.stringify(lit));
+  }
+}
 
 async function exactChecks() {
   equal('CFG lowers three snapshots using the chapter mask and SSA counts',
@@ -98,6 +133,22 @@ async function exactChecks() {
   equal('Horizon control announces current T and explains the closed domain', await fields(['horizonValue', 'matrixDomain']),
     ['T = 1', 'A closed set of at most 8 states must contain every allowed initial state.']);
 
+  const oneStep = [3, 6, 1, 5, 2, 7, 4, 5];
+  const incorrect = [];
+  for (let t = 1; t <= 64; t++) {
+    const direct = oneStep.map((_, start) => {
+      let end = start;
+      for (let n = 0; n < t; n++) end = oneStep[end];
+      return end;
+    });
+    await page.locator('#horizon').fill(String(t));
+    const [destinations, squares, products] = await fields(['matrixVector', 'squaringCount', 'composeCount']);
+    const binary = t.toString(2);
+    if (destinations !== JSON.stringify(direct) || +squares !== binary.length - 1 ||
+        +products !== binary.split('1').length - 2) incorrect.push(t);
+  }
+  equal('All 64 horizons agree with independent iteration and binary multiplication counts', incorrect, []);
+
   await pick(PRESETS[3]);
   const verifyFields = ['serialOut', 'oqrOut', 'xorDiff', 'firstMismatch', 'counterexampleBits'];
   equal('Without the injected fault all three rounds agree', await fields(verifyFields),
@@ -109,6 +160,26 @@ async function exactChecks() {
     [cases[3][1], '0xFE47FEE37EE7137E', '0x1036100000000000', '1', '[44, 49, 50, 52, 53, 60]']);
   equal('Register view marks the same lanes as the XOR', await page.locator('#registerPlane .diff').evaluateAll(bits => bits.map(bit => +bit.dataset.bit)),
     [44, 49, 50, 52, 53, 60]);
+  await settle(page);
+  const marked = await page.locator('#cv').evaluate(canvas => {
+    // Decode the two output words by sampling the actual colour of each lane.
+    const ctx = canvas.getContext('2d');
+    const { width, height } = canvas;
+    const top = document.querySelector('.hud-tl').offsetHeight + 28;
+    const bottom = Math.max(43, document.querySelector('#legend').offsetHeight + 25);
+    const y = Math.floor((top + 0.765 * (canvas.clientHeight - top - bottom)) * height / canvas.clientHeight);
+    return [0, 1].map(side => {
+      const bits = [];
+      for (let i = 0; i < 64; i++) {
+        const x = Math.floor(width * (0.5 * side + 0.02 + 0.46 * (i + 0.4) / 64));
+        const [r, g, b, alpha] = ctx.getImageData(x, y, 1, 1).data;
+        if (alpha > 150 && r > g + 100 && b > g + 60) bits.push(i);
+      }
+      return bits;
+    });
+  });
+  equal('Both output ribbons mark exactly the six faulty bits on the canvas', marked,
+    [[44, 49, 50, 52, 53, 60], [44, 49, 50, 52, 53, 60]]);
   await select('register', 0);
   const [instruction, wall, observed] = await fields(['ssaInstruction', 'wallStatus', 'selectedRegister']);
   equal('Verifier identifies the faulty shift and lets the user inspect r0',
@@ -185,12 +256,16 @@ async function bilingualChecks(lang) {
       await page.locator('html').getAttribute('lang'), active, ...await fields(['stageTitle']),
     ], [lang === 'zh' ? 'zh-CN' : 'en', preset, titles[lang][i]]);
     await settle(page);
-    const pixels = await solidPixels(page);
-    check(lang + ' draws a lit solid for ' + preset,
-      pixels && pixels.share > 0.01 && pixels.spread > 0.01, JSON.stringify(pixels));
+    await diagramCheck(page, i, lang + ' ' + preset);
+    const strip = await painted(page, '#compilerPlot');
+    check(lang + ' draws the strip for ' + preset, strip && strip.width > 0.45 && strip.height > 0.22, JSON.stringify(strip));
+    const rows = page.locator('#readouts > div:visible');
+    check(lang + ' shows a key result and at most six secondary values for ' + preset,
+      await rows.count() <= 7 && await page.locator('#readouts .key dd').isVisible());
 
     const still = await openStill(T, BOOK, ID, preset, lang);
     try {
+      await diagramCheck(still, i, lang + ' still ' + preset);
       const [field, expected] = stillFields[i];
       equal(lang + ' labelled still has the chapter witness for ' + preset,
         await fields([field], still), [expected]);
@@ -237,36 +312,80 @@ async function bilingualChecks(lang) {
   const frame = await T.open(BOOK, ID, '?embed=1&lang=' + lang + '&preset=' + PRESETS[2],
     { viewport: { width: 334, height: 500 } });
   try {
+    frame.setDefaultTimeout(5000);
     const active = () => frame.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset');
     const next = frame.locator('[data-tour="next"]');
+    const toggle = frame.locator('#inspectBtn');
+    const inspector = frame.locator('#inspector');
+    const inputs = async (...ids) => {
+      await toggle.click();
+      equal(lang + ' cited ' + await active() + ' exposes its inputs',
+        await Promise.all(ids.map(id => inspector.locator('#' + id).isVisible())), ids.map(() => true));
+    };
     await frame.locator('[data-tour="prev"]').click();
     equal(lang + ' previous experiment returns from the cited matrix to the exact carry-save witness', [
       await active(), ...await fields(['carryR', 'carryQ', 'foldedTotal'], frame),
     ], [PRESETS[1], '2753 · 0x0000000000000AC1', '84 · 0x0000000000000054', '2837 · 0x0000000000000B15']);
+    await inputs('sumSample');
+    await toggle.click();
     await next.click();
     equal(lang + ' next experiment returns to the packed matrix witness', [
       await active(), ...await fields(['matrixVector'], frame),
     ], [PRESETS[2], '[5,4,6,7,1,5,2,7]']);
-    await next.click();
-    const toggle = frame.locator('#inspectBtn');
-    const inspector = frame.locator('#inspector');
+    await inputs('horizon', 'horizonQuick');
+    await inspector.locator('[data-horizon="64"]').click();
+    await settle(frame);
+    equal(lang + ' cited matrix recomputes all eight endpoints at T=64',
+      await fields(['horizonValue', 'matrixVector', 'squaringCount', 'composeCount'], frame),
+      ['T = 64', '[5,1,2,7,4,5,6,7]', '6', '0']);
     await toggle.click();
+    await next.click();
+    await inputs('seed', 'bitIndex', 'toggleBit', 'injectBug', 'register');
     equal(lang + ' narrow cited card exposes the verifier inputs and readouts', [
       await toggle.getAttribute('aria-expanded'), await inspector.isVisible(), ...await fields(['xorDiff'], frame),
     ], ['true', true, ZERO]);
+    await inspector.locator('#injectBug').click();
+    await settle(frame);
+    equal(lang + ' cited verifier shows all six differing bits after removing negX',
+      await fields(['observedTick', 'xorDiff', 'counterexampleBits'], frame),
+      ['6 / 64', '0x1036100000000000', '[44, 49, 50, 52, 53, 60]']);
+    await inspector.locator('#injectBug').click();
+    await settle(frame);
+    equal(lang + ' cited verifier restores agreement when the mask returns',
+      await fields(['observedTick', 'xorDiff', 'counterexampleBits'], frame), ['0 / 64', ZERO, '[]']);
     await frame.keyboard.press('Escape');
     equal(lang + ' Escape closes the cited card inspector and restores focus', [
       await inspector.isVisible(), await frame.locator(':focus').getAttribute('id'),
     ], [false, 'inspectBtn']);
+    await next.click();
+    await inputs('kernel', 'workSize');
+    await toggle.click();
+    await next.click();
+    await inputs('seed', 'bitIndex', 'toggleBit');
   } finally {
     await frame.context().close();
   }
 }
 
 try {
-  await stageFirstChecks(T, BOOK, ID, { solid: true });
+  await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
   await T.goto(BOOK, ID, '?lang=en');
   await exactChecks();
+  const replay = await page.locator('[data-preset="posit-carry-save"]').evaluate(card => {
+    const canvas = document.getElementById('cv');
+    const tween = TRV.kit.tween;
+    // Deliver the midpoint before the browser gets a chance to advance the next frame.
+    TRV.kit.tween = (ms, step, done) => {
+      step(0.5);
+      return tween(ms, step, done);
+    };
+    try { card.click(); } finally { TRV.kit.tween = tween; }
+    const midway = Number(getComputedStyle(canvas).opacity);
+    card.click();
+    TRV.kit.flush();
+    return [midway > 0 && midway < 1, getComputedStyle(canvas).opacity];
+  });
+  equal('Repeating a card during its fade restores full canvas opacity', replay, [true, '1']);
   for (const lang of ['zh', 'en']) await bilingualChecks(lang);
 } catch (error) {
   check('browser suite completes', false, error.stack || String(error));
