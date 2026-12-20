@@ -109,7 +109,7 @@ async function mathematics() {
     [16, [1, 0], 42, [21, 22, 25, 26, 37, 38, 41, 42], []]);
 }
 
-async function exactReadouts(label, index, lang) {
+async function exactReadouts(label, index, lang, { narrowFigure = false } = {}) {
   const rows = await readouts();
   const expected = [
     ['d > 0: C(d,2) = d ⇔ d = 3',
@@ -151,6 +151,7 @@ async function exactReadouts(label, index, lang) {
     equal(label + ' stage duality ' + i, await page.locator('#stageDuality span').allTextContents(),
       lang === 'en' ? [geometry, computation] : row.split('\n').map(text => text.slice(text.indexOf(' · ') + 3)));
     check(label + ' duality legend remains visible ' + i, await page.locator('#legend').isVisible());
+    if (narrowFigure) await checkNarrowTier(label, i);
     equal(label + ' duality stays outside the NUM ledger', await readouts(), expected);
   }
 }
@@ -201,7 +202,9 @@ async function inkBounds(p) {
     ctx.drawImage(cv,0,0);
     const { data } = ctx.getImageData(0,0,cv.width,cv.height);
     let x0 = cv.width, x1 = 0, y0 = cv.height, y1 = 0;
+    let painted = 0;
     for (let i=0; i<data.length; i+=4) if (data[i+3] > 32) {
+      painted++;
       const x = i/4 % cv.width, y = Math.floor(i/4/cv.width);
       x0 = Math.min(x0,x); x1 = Math.max(x1,x);
       y0 = Math.min(y0,y); y1 = Math.max(y1,y);
@@ -213,10 +216,47 @@ async function inkBounds(p) {
     const inkTop = canvas.top + canvas.height * y0 / cv.height;
     const inkBottom = canvas.top + canvas.height * (y1 + 1) / cv.height;
     return {
+      share: painted / (cv.width * cv.height),
       extent: [(x1-x0)/cv.width,(y1-y0)/cv.height],
       clearHud: y0 <= y1 && inkTop > titleBottom && inkBottom < legendTop,
     };
   });
+}
+
+async function checkNarrowTier(label, i, enlarged = false) {
+  await settle(page);
+  const { extent, clearHud } = await inkBounds(page);
+  const overflow = await overflowX(page);
+  const control = await page.locator('#inspect').evaluate(select => {
+    const title = document.querySelector('#stage .hud-tl').getBoundingClientRect();
+    const { left, height } = select.getBoundingClientRect();
+    return { tier: select.selectedIndex, gap: left - title.right, height };
+  });
+  check(label + ' tier ' + i + ' fills the 334×500 frame between HUD bands' + (enlarged ? ' at +18%' : ''),
+    extent[0] > 0.48 && extent[1] > 0.48 && clearHud && overflow === 0 &&
+      control.tier === i && control.gap >= 0 && control.height >= 38,
+    JSON.stringify({ extent, clearHud, overflow, control }));
+  check(label + ' tier ' + i + ' retains 10 percentage points of headroom' + (enlarged ? ' at +18%' : ''),
+    extent.every(x => x >= 0.52), JSON.stringify(extent));
+}
+
+async function enlargedSectors(label) {
+  await page.evaluate(() => {
+    // Snapshot inherited sizes before changing parents so each dimension grows only once.
+    const hud = '#stage :is(.hud-tl, .hud-tr, .hud-bl)';
+    const sizes = Array.from(document.querySelectorAll(hud + ', ' + hud + ' *'), el => {
+      const style = getComputedStyle(el);
+      return [el, parseFloat(style.fontSize), parseFloat(style.lineHeight)];
+    });
+    for (const [el, size, line] of sizes) {
+      el.style.fontSize = size * 1.18 + 'px';
+      if (Number.isFinite(line)) el.style.lineHeight = line * 1.18 + 'px';
+    }
+  });
+  for (const i of DUALITY.keys()) {
+    await page.selectOption('#inspect', String(i));
+    await checkNarrowTier(label, i, true);
+  }
 }
 
 async function expandWithSpace(label) {
@@ -595,11 +635,14 @@ async function figures(lang) {
     equal(label + ' fits citation frame',
       [await overflowX(page), await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)], [0, 0]);
     const pixel = await solidPixels(page);
-    const { extent, clearHud } = await inkBounds(page);
+    const { extent, clearHud, share } = await inkBounds(page);
+    // Glass and fibers count toward area. Require opaque shading too, even on sparse scenes.
     check(label + ' shaded geometry spans the stage including glass and thin fibers',
-      pixel && pixel.spread >= 0.04 && extent.every(x => x > 0.42 && x < 1), JSON.stringify([pixel,extent]));
+      pixel && pixel.share >= 0.01 && pixel.spread >= 0.04 && share >= 0.12 && extent.every(x => x > 0.42 && x < 1),
+      JSON.stringify({ pixel, share, extent }));
     if (index === 4) check(label + ' sectors geometry clears the HUD bands', clearHud, JSON.stringify(extent));
-    await exactReadouts(label, index, lang);
+    await exactReadouts(label, index, lang, { narrowFigure: true });
+    if (index === 4) await enlargedSectors(label);
     if (lang === 'en' && index === 1) {
       await page.locator('#lam').fill('1');
       await settle(page);

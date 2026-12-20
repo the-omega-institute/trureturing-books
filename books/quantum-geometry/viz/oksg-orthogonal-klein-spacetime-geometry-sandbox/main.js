@@ -845,9 +845,11 @@ function mount() {
     const halfWidth = sectorPoints[7][7][0] * (Math.abs(sinYaw) + Math.abs(cosYaw)) + sectorRadius;
     const titleBottom = titleHud.offsetTop + titleHud.offsetHeight;
     const controlBottom = TRV.shot ? 0 : controlHud.offsetTop + controlHud.offsetHeight;
-    const top = Math.max(titleBottom, controlBottom) + 12;
-    const bottom = legendHud.offsetTop - 12;
-    const unit = Math.min((w - 30) / (2 * halfWidth), Math.max(1, bottom - top) / (high - low));
+    const narrow = w <= 500;
+    const gap = narrow ? 4 : 12;
+    const top = Math.max(titleBottom, controlBottom) + gap;
+    const bottom = legendHud.offsetTop - gap;
+    const unit = Math.min((w - (narrow ? 16 : 30)) / (2 * halfWidth), Math.max(1, bottom - top) / (high - low));
     camera.radius = unit / Math.min(w, h);
     camera.cy = (top + bottom + (high + low) * unit * zoom) / (2 * h);
   }
