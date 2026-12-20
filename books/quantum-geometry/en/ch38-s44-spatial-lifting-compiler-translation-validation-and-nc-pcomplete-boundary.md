@@ -43,6 +43,16 @@ Grounded in these zero-axiom anchors, the first two compiler passes remove **sou
    - **Spatial neighborhood `for` loops $\longrightarrow$ Six-direction guarded `ChairTile64` shifts**: Bounds-checked array accesses (`x > 0 ? a[idx - 1] : false`, `y < 3 ? a[idx + 4] : false`) compile bit-for-bit into the six guarded shifts of [§38.43.2](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#sec-ch38-43-2) with five explicit masks and unsigned right-shift truncation in the $-Z$ propagation direction (`negX` $\mapsto$ `(w & 0x7777777777777777) << 1`, `posX` $\mapsto$ `(w & 0xEEEEEEEEEEEEEEEE) >> 1`, `negY` $\mapsto$ `(w & 0x0FFF0FFF0FFF0FFF) << 4`, `posY` $\mapsto$ `(w & 0xFFF0FFF0FFF0FFF0) >> 4`, `negZ` $\mapsto$ `(w & 0x0000FFFFFFFFFFFF) << 16`, `posZ` $\mapsto$ `w >> 16`). A same-scale stencil reads the previous state of the adjoining `16`-bit face via a separate exchange. The eight-bit `PEXT`/`PDEP` window is reserved for the parent–child summary. For example, a live `(3,0,0)` on tile A must reach local `bit 0` on tile B immediately to its `+X`.
    - **Serial finite-state recurrences `for t in 0..T-1: s = f(s)` $\longrightarrow$ Single-`u64` $8 \times 8$ superoperator powering ($O(T) \to O(\log_2 T)$)**: This lowering requires a set $S$ of at most eight states containing every allowed initial state, with $f(S)\subseteq S$. Assign distinct indices in $0,\dots,7$ to the states and give unused indices self-loops. Write $f$ also for the resulting transition on indices $0,\dots,7$. The compiler lifts this transition into an **$8 \times 8$ Boolean transition superoperator matrix packed inside one `u64`**, $\mathbf{\Lambda}_f := \big|_{i=0}^{7} \bigl(1 \ll (8i + f(i))\bigr)$ (identity $I_8 = \mathtt{0x8040201008040201}$), and exploits associative Boolean matrix composition $(\mathbf{\Lambda}_{A} \odot \mathbf{\Lambda}_{B})_{i,j} = \bigvee_{k=0}^7 (\mathbf{\Lambda}_{A,i,k} \land \mathbf{\Lambda}_{B,k,j})$ to perform **repeated squaring** ($\mathbf{\Lambda}_f \to \mathbf{\Lambda}_f^2 \to \mathbf{\Lambda}_f^4 \to \cdots \to \mathbf{\Lambda}_f^{2^r}$)! For integer $T\ge 1$, compose the powers selected by the binary digits of $T$ using $\odot$. This takes $O(\log_2 T)$ Boolean matrix multiplications as $T$ grows. On the non-trivial transition map $f = [3, 6, 1, 5, 2, 7, 4, 5]$ with one incoming chain $0 \to 3 \to 5$ containing the two transient states $0,3$, a $2$-cycle ($5 \leftrightarrow 7$) and a $4$-cycle ($1 \to 6 \to 4 \to 2 \to 1$, encoded as $\mathbf{\Lambda}_f = \mathtt{0x2010800420024008}$), a `64`-step serial loop collapses to **`6` in-register bit-matrix squarings** to obtain $\mathbf{\Lambda}_f^{64}$. For $T = 42 = 32 + 8 + 2$, five squarings generate the powers through $\mathbf{\Lambda}_f^{32}$ and two further Boolean matrix multiplications form $\mathbf{\Lambda}_f^{32}\odot\mathbf{\Lambda}_f^8\odot\mathbf{\Lambda}_f^2$. The two powers match the serial loop across **all `8 / 8` initial states** with exact output vectors `[5, 4, 6, 7, 1, 5, 2, 7]` ($T = 42$) and `[5, 1, 2, 7, 4, 5, 6, 7]` ($T = 64$)!
 
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="cfg-spatial-lift" height="500"}
+Loop and branch spatial lifting (`OMEGA//OQR-COMPILER` · `cfg-spatial-lift`): lowers conditionals whose arms are eager-safe on every lane to branchless `MUX64` blends, and maps 3D neighborhood `for` loops onto six-direction guarded shifts using five explicit face masks plus unsigned right-shift truncation for $-Z$ (`NUM` / `MODEL`).
+:::
+
+Each stencil round reads the preceding field. The finite-state example instead composes powers of a single transition.
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="superop-squaring" height="500"}
+Single-`u64` $8 \times 8$ Boolean superoperator powering (`OMEGA//OQR-COMPILER` · `superop-squaring`): on a closed set of at most eight states, powers $\mathbf{\Lambda}_f = \mathtt{0x2010800420024008}$ (incoming chain $0 \to 3 \to 5$, $2$-cycle $5 \leftrightarrow 7$, and $4$-cycle $1 \to 6 \to 4 \to 2 \to 1$) in `6` squarings for $T = 64$ and `5` squarings plus `2` compositions for $T = 42$, matching the serial loop on all `8/8` initial states (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.44.2 Fourteen General Frozen Anchors, `Posit[X]` Carry-Save Folding, and Bounded-Window Translation Validation (`192` Steps $\to$ `3` Rounds) {#sec-ch38-44-2}
@@ -80,6 +90,16 @@ Pass 3 defers carry propagation in eligible kernels, and Pass 4 checks equivalen
    - **The SSA spatial-lifting compiler** folds the entire 64-iteration `for` body and `if/else` into **`1` branchless bitboard kernel** (`17` SSA bitwise instructions under unshared tree lowering, or **`10` branchless SSA bitwise instructions** once the 7-instruction `nbrWave` sub-DAG is shared by standard common-subexpression elimination: `4` `SHIFT_WALL` $+$ `3` `OR64` $+$ `1` `XOR64` $+$ `1` `OR64` $+$ `1` `MUX64`), running the entire 3-step program in **`3` logical rounds**!
    - **Bit-exact translation equivalence**: Both executors read the preceding word and stage writes in a separate next word. Both arms use total bitwise operations and can be evaluated eagerly on every lane. Because each `SHIFT_WALL` and `MUX64` is lane-by-lane isomorphic to the serial bounds checks and `if/else`, `Serial_Out XOR OQR64_Out == 0x0000000000000000` holds for every initial word $w_0 \in \mathrm{u64}$ (explicitly verified across `0x0000000000000001`, `0x0123456789ABCDEF`, `0xAAAAAAAAAAAAAAAA`, and `0xCC00CC0000200001` in [@ex-ch38-spatial-lifting-compiler-audit]).
 
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="posit-carry-save" height="500"}
+`Posit[X]` 3-to-2 modulo-word carry-save folding (`OMEGA//OQR-COMPILER` · `posit-carry-save`): splits $(a, b, c) \in \mathrm{u64}^3$ into on-site spatial remainder $R$ and parked carry quotient $Q$ satisfying $(R + Q) \bmod 2^{64} \equiv (a + b + c) \bmod 2^{64}$ (e.g., `(42, 2730, 65) ↦ (2753, 84) ↦ 2837`) (`NUM` / `MODEL`).
+:::
+
+If removing a boundary guard changes the result, the translation verifier shows the output XOR and identifies the first differing round.
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="translation-verifier" height="500"}
+Bounded-window translation validation (`OMEGA//OQR-COMPILER` · `translation-verifier`): folds `3 × 64 = 192` branched 4-neighbor iterations into `3` branchless `OQR-64` logical rounds (`10` CSE-shared / `17` unshared SSA bitwise ops), verifying `Serial_Out XOR OQR64_Out == 0` and pinpointing injected lowering faults (`NUM` / `MODEL`).
+:::
+
 ---
 
 ## 38.44.3 Imperative-to-`OQR-64` Construct Translation Matrix and the $\mathbf{NC}$ vs. $\mathbf{P}$-Complete Hybrid Dispatch Boundary {#sec-ch38-44-3}
@@ -98,6 +118,10 @@ General Boolean Circuit Value (CVP) is $\mathbf{P}$-complete under logspace redu
 An associative prefix scan is a separate lowering. It requires a verified representation of step summaries and an associative composition that preserves their source order and semantics. The dispatcher selects the scan only when the estimated cost, including summary composition, justifies it.
 
 The model uses two execution paths. Spatial stencils, pure branches, carry-save accumulators, and recurrences that meet the packed-matrix or scan conditions can lower to translation-validated `OQR-64` kernels. The host handles operating-system I/O and pointer chains for which the compiler has established no valid reordering.
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="nc-pcomplete-dispatch" height="500"}
+Dual-track hybrid dispatch and dependence boundaries (`OMEGA//OQR-COMPILER` · `nc-pcomplete-dispatch`): routes spatial stencils, eager-safe `MUX64` branches, carry-save accumulators, and bounded-state recurrences to translation-validated `OQR-64` kernels while retaining dynamic pointer chains and OS I/O on the host path based on verified dependencies and estimated costs (`MODEL`).
+:::
 
 ---
 
@@ -154,3 +178,9 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 The examples replace an explicit cell scan with masked shifts and `MUX64`, defer carry propagation with modulo-word `(R, Q)` pairs, and power an eight-state transition by squaring and composing selected powers. Dependencies left by each transformation determine the depth in its chosen model. The dispatch decision also depends on the costs of the available implementations.
 
 Yet if legacy imperative code requires four de-serialization passes just to shed its 1D tape skin, a deeper programming-language question immediately beckons: **If we design a high-level human- and AI-readable source language natively for `OQR-64` and `ChairTile64`, which classical paradigm in computer-science history came closest—and where did it stumble?** Next, [§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md) reveals how John McCarthy's 1958 **LISP** already touched register-bitfield semantics (`CAR`/`CDR`) and `Code == Data` Klein-throat homoiconicity, only to be dragged back onto a 1D pointer-chasing tape by binary `cons` heap cells—and presents **`OrthoLisp-64`** as a bounded one-word model (`52 + 12 = 64 bits`). Evaluation in that model requires no heap reclamation.
+
+<a id="oqr-compiler-full-lab"></a>
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" height="620"}
+Full interactive laboratory (`OMEGA//OQR-COMPILER`): brings together five interactive experiments—`cfg-spatial-lift` (`192` branched four-neighbor steps lifted to `3` branchless rounds, alongside the six guarded-shift rules), `posit-carry-save` (`Posit[X]` modulo-$2^{64}$ 3-to-2 carry-save `(42, 2730, 65) ↦ (2753, 84) ↦ 2837`), `superop-squaring` (single-`u64` $8 \times 8$ superoperator `0x2010800420024008` powering at $T = 42 / 64$), `translation-verifier` (`10`-op CSE-shared SSA bounded translation validation), and `nc-pcomplete-dispatch` (dual-track hybrid dispatch)—with 3D circuit rotation, live SSA bit-planes, and `OPEN` alias/cost-model boundaries.
+:::

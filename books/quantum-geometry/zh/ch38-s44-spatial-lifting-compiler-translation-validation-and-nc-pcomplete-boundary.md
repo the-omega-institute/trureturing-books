@@ -43,6 +43,16 @@
    - **空间邻域 `for` 循环 $\longrightarrow$ `ChairTile64` 六向边界保护移位**：带边界保护的数组邻域读取（如 `x > 0 ? a[idx - 1] : false`、`y < 3 ? a[idx + 4] : false`）逐比特精确映射为[§38.43.2](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#sec-ch38-43-2)的六向边界保护移位，使用五枚显式掩码及传播方向 $-Z$ 的无符号右移截断（`negX` 为 `(w & 0x7777777777777777) << 1`、`posX` 为 `(w & 0xEEEEEEEEEEEEEEEE) >> 1`、`negY` 为 `(w & 0x0FFF0FFF0FFF0FFF) << 4`、`posY` 为 `(w & 0xFFF0FFF0FFF0FFF0) >> 4`、`negZ` 为 `(w & 0x0000FFFFFFFFFFFF) << 16`、`posZ` 为 `w >> 16`）。同尺度跨砖邻域读取另行交换对应边界面的上一轮 `16` 位状态。八位 `PEXT`/`PDEP` 窗口仅交换母子摘要。例如，A 砖的 `(3,0,0)` 点亮时，沿 `+X` 的 B 砖须在本地 `bit 0` 收到该值。
    - **有限状态串行递推 `for t in 0..T-1: s = f(s)` $\longrightarrow$ 单 `u64` $8 \times 8$ 超算符平方倍增（$O(T) \to O(\log_2 T)$）**：单字矩阵编译要求状态集 $S$ 至多包含八个状态，覆盖所有允许的初态，并满足 $f(S)\subseteq S$。为各状态分配 $0,\dots,7$ 中互异的编号，未用编号上的转移补成自环。所得编号上的转移仍记作 $f$。编译器将其空间提升为**单枚 `u64` 承载的 $8 \times 8$ 布尔转移超算符矩阵** $\mathbf{\Lambda}_f := \big|_{i=0}^{7} \bigl(1 \ll (8i + f(i))\bigr)$（单位阵为对角脊 $I_8 = \mathtt{0x8040201008040201}$），利用布尔矩阵乘法结合律 $(\mathbf{\Lambda}_{A} \odot \mathbf{\Lambda}_{B})_{i,j} = \bigvee_{k=0}^7 (\mathbf{\Lambda}_{A,i,k} \land \mathbf{\Lambda}_{B,k,j})$ 执行**二进制快速幂平方倍增**（$\mathbf{\Lambda}_f \to \mathbf{\Lambda}_f^2 \to \mathbf{\Lambda}_f^4 \to \cdots \to \mathbf{\Lambda}_f^{2^r}$）！对整数 $T\ge 1$，按 $T$ 的二进制各位选出相应的幂并以 $\odot$ 复合，随 $T$ 增大所需布尔矩阵乘法次数为 $O(\log_2 T)$。例如对兼具一条包含两个瞬态状态 $0,3$ 的入链（$0 \to 3 \to 5$）与双周期环（$5 \leftrightarrow 7$ 二拍环及 $1 \to 6 \to 4 \to 2 \to 1$ 四拍环）的非平庸递推映射 $f = [3, 6, 1, 5, 2, 7, 4, 5]$（编码为单字 $\mathbf{\Lambda}_f = \mathtt{0x2010800420024008}$），原本串行必须跑满 `64` 拍的循环仅需 **`6` 次 `u64` 位矩阵自乘平方**即一步算出 $\mathbf{\Lambda}_f^{64}$。对 $T = 42 = 32 + 8 + 2$，先经五次平方得到直至 $\mathbf{\Lambda}_f^{32}$ 的各幂，再经两次布尔矩阵乘法形成 $\mathbf{\Lambda}_f^{32}\odot\mathbf{\Lambda}_f^8\odot\mathbf{\Lambda}_f^2$。两种乘幂在**全部 `8 / 8` 种初始状态**上输出 `[5, 4, 6, 7, 1, 5, 2, 7]`（$T = 42$）与 `[5, 1, 2, 7, 4, 5, 6, 7]`（$T = 64$），与串行跑满 `42` 步和 `64` 步逐状态 100% 恒等！
 
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="cfg-spatial-lift" height="500"}
+循环与分支空间升维（`OMEGA//OQR-COMPILER` · `cfg-spatial-lift`）：当两分支在各槽位上均可安全先求值时，将内层条件跳转降为无分支 `MUX64` 混合，并将三维邻域 `for` 循环映射为五枚显式掩码配 $-Z$ 无符号右移截断的六向受保护移位（`NUM` / `MODEL`）。
+:::
+
+模板的每一轮都读取上一轮的位板。有限状态示例则复合同一转移的各次幂。
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="superop-squaring" height="500"}
+单 `u64` $8 \times 8$ 布尔超算符平方倍增（`OMEGA//OQR-COMPILER` · `superop-squaring`）：对至多八态闭合集上的递推 $\mathbf{\Lambda}_f = \mathtt{0x2010800420024008}$（含入链 $0 \to 3 \to 5$、二拍环 $5 \leftrightarrow 7$ 与四拍环 $1 \to 6 \to 4 \to 2 \to 1$），以 `6` 次布尔矩阵平方求 $T = 64$、以 `5` 次平方加 `2` 次复合求 $T = 42$，在 `8/8` 初态上与串行循环恒等（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.44.2 十四项通用冻结锚点、`Posit[X]` 算术进位暂存切桥与有界翻译等价性验证（`192` 步 $\to$ `3` 轮） {#sec-ch38-44-2}
@@ -80,6 +90,16 @@
    - **SSA 空间升维编译器**自动将内层 64 次循环连同 `if/else` 折叠为 **`1` 轮无分支位棋盘内核**（未共享树展开含 `17` 条 SSA 位指令；对公共子表达式 `nbrWave` 的 `7` 条移位或指令做标准 DAG 共享后，每轮含 **`10` 条无分支位指令**：`4` 条 `SHIFT_WALL` $+$ `3` 条 `OR64` $+$ `1` 条 `XOR64` $+$ `1` 条 `OR64` $+$ `1` 条 `MUX64`），整段三步程序仅跑 **`3` 轮逻辑更新**！
    - **逐比特零差异核验**：两种执行器都读取上一轮状态，并将结果写入独立的下一轮缓冲区。此例两分支仅含整字异或与或运算，在所有槽位上均可安全先求值。由于每条 `SHIFT_WALL` 与 `MUX64` 在全部 $64$ 个比特槽位上均与串行边界判断及 `if/else` 语义逐位同构，对任意初态 $w_0 \in \mathrm{u64}$ 恒有 `Serial_Out XOR OQR64_Out == 0x0000000000000000`（在四组代表性测试场 `0x0000000000000001`、`0x0123456789ABCDEF`、`0xAAAAAAAAAAAAAAAA`、`0xCC00CC0000200001` 上全部逐比特精确验证，见 [@ex-ch38-spatial-lifting-compiler-audit]）。
 
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="posit-carry-save" height="500"}
+`Posit[X]` 三转二模字长进位暂存折叠（`OMEGA//OQR-COMPILER` · `posit-carry-save`）：将三输入加法 $(a, b, c) \in \mathrm{u64}^3$ 拆为本位空间余数 $R$ 与暂存进位商 $Q$，满足 $(R + Q) \bmod 2^{64} \equiv (a + b + c) \bmod 2^{64}$（如 `(42, 2730, 65) ↦ (2753, 84) ↦ 2837`）（`NUM` / `MODEL`）。
+:::
+
+若移除边界防护导致结果变化，翻译验证器会显示输出异或值，并标出首次产生差异的轮次。
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="translation-verifier" height="500"}
+有界窗口翻译等价验证（`OMEGA//OQR-COMPILER` · `translation-verifier`）：将 `3 × 64 = 192` 步带分支四邻域循环折叠为 `3` 轮无分支 `OQR-64` 逻辑更新（CSE 共享 `10` 条／未共享 `17` 条 SSA 位指令），核验 `Serial_Out XOR OQR64_Out == 0` 及故障注入定位（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 38.44.3 传统程序语法空间化编译对照表与 $\mathbf{NC}$ 对比 $\mathbf{P}$-完全的双轨混合编译边界 {#sec-ch38-44-3}
@@ -98,6 +118,10 @@
 结合前缀扫描是另一种编译方案。它要求步进摘要的表示经过验证，复合运算满足结合律，并保持源递推的顺序和语义。分派器估算包括摘要复合在内的扫描成本，只有成本合适时才选用该方案。
 
 该模型采用双轨 AOT/JIT 编译。空间模板、纯分支、进位暂存累加器，以及满足打包矩阵或扫描条件的递推，可送往经翻译验证的 `OQR-64` 内核。操作系统 I/O 和未经证明可重排的动态指针链由宿主执行。
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" preset="nc-pcomplete-dispatch" height="500"}
+双轨混合编译分流与依赖边界（`OMEGA//OQR-COMPILER` · `nc-pcomplete-dispatch`）：依据各内核已核实的数据依赖及估算实现成本，将可并行空间模板、纯 `MUX64` 分支、进位暂存累加与有界状态递推派发至 `OQR-64` 轨，其余动态指针链与系统 I/O 保留于宿主路径（`MODEL`）。
+:::
 
 ---
 
@@ -154,3 +178,9 @@ $$
 本节的实例用掩码移位和 `MUX64` 取代显式逐格扫描，用模字长 `(R, Q)` 暂缓进位传播，并用平方倍增与选幂复合求八态转移的幂。每项变换保留的依赖关系决定了对应模型中的深度。执行路径还取决于可用实现的成本。
 
 既然旧有的命令式代码需要经过这样一场空间升维才能脱去一维纸带的外壳，一个更加迷人的语言设计问题自然水到渠成：**倘若我们直接为 `OQR-64` 与 `ChairTile64` 量身定制一门高层同像源语言，它在计算机科学史上的最近亲是谁？** 下一节（[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)）将揭示麦卡锡 1958 年的 **LISP** 如何早已触及寄存器位域赋义与 `Code == Data` 克莱因穿喉本相、却因二元 `cons` 堆指针追逐跌回一维纸带，并给出 **`OrthoLisp-64`** 的有界单字模型（`52 + 12 = 64 bits`）。该模型的求值无需堆回收。
+
+<a id="oqr-compiler-full-lab"></a>
+
+::: {.viz src="imperative-to-oqr64-spatial-compiler-sandbox" height="620"}
+完整实验室（`OMEGA//OQR-COMPILER`）：串联五张空间升维编译实验卡——`cfg-spatial-lift`（`192` 步带分支四邻域循环折叠为 `3` 轮无分支更新，并列出六向受保护移位规则）、`posit-carry-save`（`Posit[X]` 模 $2^{64}$ 三转二进位暂存 `(42, 2730, 65) ↦ (2753, 84) ↦ 2837`）、`superop-squaring`（单字 $8 \times 8$ 超算符 `0x2010800420024008` 的 $T = 42 / 64$ 快速幂）、`translation-verifier`（`10` 条 CSE 共享 SSA 指令的有界翻译等价验证）及 `nc-pcomplete-dispatch`（双轨混合编译分流）；支持三维旋转、精确读数与 `OPEN` 边界核查。
+:::

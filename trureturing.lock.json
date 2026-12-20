@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b522977d4e70da2710ad5eb8e0c3c80e165aaddf",
-  "pinned_at": "2026-12-20T02:49:59Z",
+  "commit": "3d7671ca0a78a062bf1d46e59d25cba1b853e0d1",
+  "pinned_at": "2026-12-20T06:17:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2854,11 +2854,37 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy": {
+      "module": "D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior",
+      "name": "D5.S3.Analytic.Oscillation.MontgomeryCauchyInterior.actual_montgomery_full_zero_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:02cc7ba3f52f84b5b9a18d7227f2a8df648807e7884c0daa75fe4b8b739ecfc2",
+      "line": 606,
+      "signature": "theorem actual_montgomery_full_zero_energy : let S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.signed_cauchy_cutoff_energy": {
+      "module": "D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior",
+      "name": "D5.S3.Analytic.Oscillation.MontgomeryCauchyInterior.signed_cauchy_cutoff_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:02cc7ba3f52f84b5b9a18d7227f2a8df648807e7884c0daa75fe4b8b739ecfc2",
+      "line": 444,
+      "signature": "theorem signed_cauchy_cutoff_energy (S : Spectrum) (hN : CountAsymptotic S) (hlocal : LocalCount S) : ∃ C : ℝ, 0 < C ∧ ∀ T ≥ 2, ∀ a b : S.index → ℂ, (∀ j, ‖a j‖ ≤ (S.mult j : ℝ)) → (∀ j, ‖b j‖ ≤ (S.mult j : ℝ)) → let f (j : S.index) (t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy": {
       "module": "D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization",
       "name": "D5.S3.Analytic.Oscillation.MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy",
       "kind": "theorem",
-      "statement_id": "sha256:25f4b85cb0fe0450802ace2bdc989bff8375f58b76890316738c22198e806fde",
+      "statement_id": "sha256:a6a8a46a873f0fee9745c1678773f9bdd7aaf7ebbddbc4ffa574a9afbe71ac35",
       "line": 316,
       "signature": "theorem montgomery_sub_cauchy_cutoff_energy (S : Spectrum) {A : ℝ} (hA : 1 ≤ A) (hcount : ∀ t : ℝ, 0 ≤ t → (S.N (t + 1) : ℝ) - (S.N t : ℝ) ≤ A * Real.log (t + 3)) : ∀ T > 1, ∀ y : ℝ, let E (u : ℝ)",
       "axioms": [
