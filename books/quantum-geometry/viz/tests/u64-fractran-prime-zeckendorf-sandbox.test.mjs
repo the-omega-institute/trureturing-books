@@ -149,7 +149,14 @@ async function bitboardColors(label, step) {
       for (let k = 0; k < mesh.vertices.length; k += 16) {
         const points = mesh.vertices.slice(k, k+16);
         const center = [0, 1, 2].map(axis => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
-        centers.push({ center, color: ['cyan','magenta','violet','faint'].find(c => style.color === TRV.palette[c]) });
+        const handle = document.querySelector('#stageHandle').getBoundingClientRect();
+        const canvas = document.querySelector('#cv').getBoundingClientRect();
+        const covered = [center, ...points].some(point => {
+          const [x, y] = scene.p(point);
+          return x + canvas.left >= handle.left && x + canvas.left <= handle.right &&
+            y + canvas.top >= handle.top && y + canvas.top <= handle.bottom;
+        });
+        centers.push({ center, covered, color: ['cyan','magenta','violet','faint'].find(c => style.color === TRV.palette[c]) });
       }
       return poly(key, mesh, style);
     };
@@ -162,6 +169,10 @@ async function bitboardColors(label, step) {
     return centers;
   });
   const matrix = step === 3 || step === 4;
+  if (step >= 5) {
+    check(label + ' the scrub handle leaves the value changes visible at step ' + step,
+      await page.locator('#stageHandle').isVisible() && sockets.every(s => !s.covered));
+  }
   const colors = {};
   for (const { center, color } of sockets) {
     const address = matrix ? Math.round(3.5-center[1])*8 + Math.round(center[0]+3.5)
@@ -349,7 +360,8 @@ async function embed(lang, card) {
   const caption = page.locator('#stageDetail');
   const frames = {
     'carry-free-bitboard': [[0, '0x8040241008040201', '0x8040201008040201'],
-      [1, '0x4080182004080102', '0x4080102004080102'], [3, '42 → 21', '0x8040201008240201']],
+      [1, '0x4080182004080102', '0x4080102004080102'], [3, '42 → 21', '0x8040201008240201'],
+      [5, '0x7fff + 1', '0x0000000000008000'], [6, '0x7fff XOR 0x5555555555555555', '0x5555555555552aaa']],
     'smooth-gaps': [[0, '[5, 7, 11, 13]', '= 9'], [2, '9 − 8 = 1'], [3, '531441 / 524288', 'Δ = 7153']],
     'conway-fractran': [[0, '108', '0/25'], [25, '15625', '25/25']],
     'klein64-zeckendorf': [[42, '42 ↦ 20', '2 + 5 + 13 = 20']],
@@ -364,6 +376,14 @@ async function embed(lang, card) {
     if (card.id === 'carry-free-bitboard') await bitboardColors(label, step);
   }
   if (card.id === 'carry-free-bitboard') {
+    await page.setViewportSize({ width: 390, height: 500 });
+    for (const step of [5, 6]) {
+      await page.selectOption('#operation', String(step));
+      await settle(page);
+      await bitboardColors(label + ' 390×500', step);
+    }
+    await page.setViewportSize({ width: 334, height: 500 });
+    await settle(page);
     const slider = page.locator('#now');
     await slider.press('Home');
     await page.evaluate(() => {

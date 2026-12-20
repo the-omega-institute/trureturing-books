@@ -161,6 +161,16 @@ async function exactChecks() {
 }
 
 async function stillChecks() {
+  const frame = await T.open(BOOK, ID, '?embed=1&lang=en&preset=' + PRESETS[3], { viewport: { width: 390, height: 500 } });
+  await frame.locator('#experiment').selectOption('jet');
+  await settle(frame);
+  const probe = frame.locator('#stage #probe');
+  equal('Narrow embedded jet shows the final derivative and curvature tuple', await probe.innerText(), '(z, z′, z″, κ) = (1, 0, -1, -1)');
+  check('Jet result stays inside the narrow stage', await probe.evaluate(el => {
+    const r = el.getBoundingClientRect(), s = el.closest('#stage').getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.top >= s.top && r.bottom <= s.bottom && r.left >= s.left && r.right <= s.right;
+  }));
+  await frame.context().close();
   for (const [i, preset] of PRESETS.entries()) {
     const shot = await openStill(T, BOOK, ID, preset, 'en');
     const values = await shot.locator('#readouts dd').allTextContents();

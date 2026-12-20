@@ -286,8 +286,8 @@ function layout(mode, zeck) {
       }
       case '4': { // Q6 as four depth slices of a 4 × 4 × 4 truth cube.
         const depth = (i >> 4) - 1.5;
-        return [((i & 3) - 1.5) * 0.43 + depth * 0.16, depth * 0.3,
-          (((i >> 2) & 3) - 1.5) * 0.47 + depth * 0.105];
+        return [((i & 3) - 1.5) * 0.47 + depth * 0.12, depth * 0.3,
+          (((i >> 2) & 3) - 1.5) * 0.47 + depth * 0.12];
       }
       case '5': {
         const [x, y, z] = tree[Math.floor(i / 5)];
@@ -386,7 +386,8 @@ function mount() {
     camera.cy = (top + height / 2) / H;
     visual.begin();
     const world = displayed.map(place);
-    const radius = Math.max(3.5, Math.min(15, W * (mode === '2' ? 0.019 : 0.022), height * 0.035)) * visual.unit / scale;
+    const radius = Math.max(3.5, Math.min(15, W * (mode === '2' ? 0.019 : 0.022),
+      height * 0.035, mode === '4' ? Math.min(W, height) * 0.018 : Infinity)) * visual.unit / scale;
     const label = (key, p, text, theme = '') => {
       if (Math.abs(yaw) < 0.08 && Math.abs(pitch) < 0.08 && progress === 1)
         visual.tag(key, p, text, 'raw ' + theme);
@@ -422,10 +423,25 @@ function mount() {
       for (const i of range(60)) edge(i, i % 12 === 11 ? i - 11 : i + 1);
       edge(60, 63, P.magenta, 3);
     } else if (mode === '4') {
-      for (const i of indices) for (const d of [1, 4, 16]) {
-        if (Math.floor(i / d) % 4 < 3) edge(i, i + d, P.violet, 1.2, 0.35);
+      // Each spatial axis carries two independent wires. The high bit skips
+      // a site, so route it through the gap on the low bit's side of the axis.
+      const offsets = { 2: [0, 0, 0.055], 8: [0.055, 0, 0], 32: [-0.05, 0, 0.05] };
+      for (const i of indices) for (const mask of [1, 2, 4, 8, 16, 32]) {
+        if (i & mask) continue;
+        const j = i ^ mask;
+        const selected = i === step || j === step;
+        const path = [world[i]];
+        if (offsets[mask]) {
+          const side = i & (mask >> 1) ? 1 : -1;
+          for (const t of [0.27, 0.73]) {
+            const p = mix(displayed[i], displayed[j], t);
+            path.push(place(p.map((v, k) => v + side * offsets[mask][k])));
+          }
+        }
+        path.push(world[j]);
+        visual.line(path, { color: selected ? P.magenta : P.violet, width: selected ? 2.6 : 1.1,
+          alpha: (selected ? 1 : 0.31) * progress });
       }
-      for (const d of range(6)) edge(step, step ^ (1 << d), P.magenta, 2.6, 1);
     } else {
       for (const i of range(13)) {
         if (i) line(place(tree[i]), place(tree[(i - 1) >> 1]), P.violet, 3);

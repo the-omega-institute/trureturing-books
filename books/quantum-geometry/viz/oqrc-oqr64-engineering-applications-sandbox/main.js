@@ -927,7 +927,10 @@ function mount() {
     $('gate').hidden = mode !== 'network';
     $('experiment').classList.toggle('routing', mode === 'routes');
     $('gate').value = String(state.gate);
-    $('probe').textContent = mode === 'parity' ? 'n = 12 · ' + audit.posit.clauses12.raw + ' → ' + audit.posit.clauses12.extended : '';
+    const { position, slope, secondDerivative, signedCurvature } = cayley.jet;
+    $('probe').textContent = mode === 'parity' ? 'n = 12 · ' + audit.posit.clauses12.raw + ' → ' + audit.posit.clauses12.extended :
+      mode === 'jet' && step === lastStep.jet ?
+        '(z, z′, z″, κ) = (' + [position, slope, secondDerivative, signedCurvature].join(', ') + ')' : '';
     $('stageTitle').textContent = L(...cardsData[preset].title);
     $('stageSub').textContent = (mode === 'routes' ? 'MODEL · ' : 'NUM · ') + detail;
     $('readouts').previousElementSibling.querySelector('.aside').textContent = mode === 'routes' ? 'MODEL' : 'NUM';

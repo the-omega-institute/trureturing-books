@@ -98,6 +98,57 @@ async function exactChecks() {
   });
 }
 
+async function cubeChecks() {
+  // Observe the renderer inputs for a complete frame. Bind each wire's endpoints
+  // to the actual bit beads in world coordinates, including highlighted wires.
+  const { edges, highlights, clearance } = await page.evaluate(() => {
+    const sc = TRV.solids[0];
+    const { bead, line } = sc;
+    const points = new Map(), lines = [];
+    try {
+      sc.bead = (p, s) => {
+        points.set(String(p), { index: Number(s.key.slice(4)), center: sc.p(p), radius: s.r });
+        bead(p, s);
+      };
+      sc.line = (path, style) => {
+        lines.push({ path, style });
+        line(path, style);
+      };
+      window.__VIZ_API__.renderNow();
+    } finally {
+      Object.assign(sc, { bead, line });
+    }
+    const edges = [], highlights = [];
+    let clearance = Infinity;
+    for (const { path, style } of lines) {
+      const ends = [path[0], path.at(-1)].map(p => points.get(String(p)).index).sort((a, b) => a - b);
+      edges.push(ends.join('-'));
+      if (style.color === TRV.palette.magenta) highlights.push(ends.join('-'));
+      for (let k = 1; k < path.length; k++) {
+        const [x, y] = sc.p(path[k - 1]), [u, v] = sc.p(path[k]);
+        const dx = u - x, dy = v - y;
+        for (const { index, center: [cx, cy], radius } of points.values()) {
+          if (ends.includes(index)) continue;
+          const t = Math.min(1, Math.max(0, ((cx - x) * dx + (cy - y) * dy) / (dx * dx + dy * dy)));
+          clearance = Math.min(clearance, Math.hypot(x + t * dx - cx, y + t * dy - cy) - radius - style.width / 2);
+        }
+      }
+    }
+    return { edges: edges.sort(), highlights: highlights.sort(), clearance };
+  });
+  const expected = [], selected = [];
+  for (let a = 0; a < 64; a++) for (let b = a + 1; b < 64; b++) {
+    const left = a.toString(2).padStart(6, '0'), right = b.toString(2).padStart(6, '0');
+    if ([...left].filter((c, i) => c !== right[i]).length === 1) {
+      expected.push(a + '-' + b);
+      if (a === 42 || b === 42) selected.push(a + '-' + b);
+    }
+  }
+  equal('truth cube draws each of the 192 one-bit edges exactly once', edges, expected.sort());
+  equal('truth cube highlights only the six wires incident to 42', highlights, selected.sort());
+  check('truth cube wires clear unrelated beads in the home projection', clearance > 0, String(clearance));
+}
+
 async function diagramChecks() {
   await settle(page);
   const { slices } = await geometry();
@@ -164,6 +215,7 @@ async function diagramChecks() {
   await settle(page);
   equal('directly selecting address 42 shows all six one-bit neighbors', await readouts(),
     [WORD, '42 → 0', '101010', '[43, 40, 46, 34, 58, 10]']);
+  await cubeChecks();
   await mode('#registerModes', '5');
   equal('tree retains address 42 as the third cell of node 9', await readouts(),
     [WORD, '42 → 0', '9 / 13', '12 × 5 + 4 = 64']);

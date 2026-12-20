@@ -430,10 +430,21 @@ function start(TRV) {
         }
       }
     }
-    if (TRV.still && !TRV.thumbMode) sc.tag('pick', points[focus], String(focus), 'num tile-label backed', { occlude: false });
+    const anchor = sc.p(points[focus]);
+    if (step >= 5) {
+      // Keep the entire changed plane visible. Place the control just outside
+      // the projected silhouette at this height, on the selected bit's side.
+      const side = anchor[0] < width / 2 ? -1 : 1;
+      const margin = sc.unit * 0.34 + 20;
+      const edge = Math.max(...points.map(p => sc.p(p))
+        .filter(([, y]) => Math.abs(y - anchor[1]) <= margin)
+        .map(([x]) => side * x));
+      anchor[0] = kit.clamp(side * (edge + margin), 20, width - 20);
+    }
+    if (TRV.still && !TRV.thumbMode) sc.tag('pick', anchor, String(focus), 'num tile-label backed', { screen: true });
     sc.end();
     handle.textContent = focus;
-    return sc.p(points[focus]);
+    return anchor;
   }
 
   function drawPlot(step, width, height, top) {
@@ -648,7 +659,7 @@ function start(TRV) {
           return {
             lead: count + L(' 位变化', ' bits changed'), label: add ? 'ADD +1' : 'XOR',
             detail: hex(BIT_FRAMES[step]),
-            caption: '0x7fff ' + (add ? '+ 1' : 'XOR ' + hex(EVEN_X)),
+            caption: '0x7fff ' + (add ? '+ 1' : 'XOR ' + hex(EVEN_X)) + '\n= ' + hex(BIT_FRAMES[step]),
             strip: [hex(SAMPLE), '→', hex(BIT_FRAMES[step])],
             legend: [['mg', '清零', '1 → 0'], ['cy', '置位', '0 → 1'], ['vi', '保留 1', 'Unchanged 1']]
           };
@@ -744,7 +755,8 @@ function start(TRV) {
       operation.value = String(step);
     }
     title.textContent = presetId === ids[0] ? (flat(step) ? L('转置 · 8 × 8', 'Transpose · 8 × 8') : 'FORTRAN · 2³ × 2³') : L(...preset.title);
-    $('stageDetail').textContent = lens === 'model' ? L(...preset.model) : data.caption;
+    const valueOperation = presetId === ids[0] && step >= 5;
+    $('stageDetail').textContent = lens === 'model' && !valueOperation ? L(...preset.model) : data.caption;
     $('readout').textContent = data.lead;
     $('readoutLabel').textContent = data.label;
     $('readoutDetail').textContent = data.detail;
