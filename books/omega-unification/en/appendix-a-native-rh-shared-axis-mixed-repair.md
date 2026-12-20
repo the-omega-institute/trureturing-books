@@ -53,3 +53,63 @@ The reference mass coefficient is the difference of the common-direction reading
      {7429(k+16)(k+2)(k+4)(k+6)(k+8)}.
 \]
 For these four long-axis degrees, the mixed constraint is independent of the reference mass. Exact replay checks all 256 same-parity degree/cap pairs through raw degree 32. Three degree-20 and one degree-22 fixed-prefix obstruction rows have \(k=5\). The five rows in the degree-22 joint obstruction also have \(k=5\), with raw station degrees 13 and 15 at cap 7.
+
+### A degree-22 obstruction with the degree-18 bounds imposed
+
+Consider the clipped profile \((0,5,5,0,5,7)\) at the saved rational prefix. Fix the zero- and two-slot readings and the mixed sources of degree below 18. The signed five-row certificate has total absolute weight one. Its coefficients on the reference mass and on all degree-20 and degree-22 mixed sources vanish. Among the degree-18 mixed sources, only the two readings of profile \((0,3,5,0,5,5)\) with splits \((0,0,0,0,2,2)\) and \((0,0,2,0,0,2)\) occur. Writing \(x,y\) for their displacements from the saved prefix, the combination evaluates to
+\[
+\frac{39785305136735683654188422917068330135203}{20376813567557228814163561303111001702400}
+-\frac{12293164x+3760640y}{20572839}.
+\]
+
+The 118 mixed unit bounds of the degree-18 profile are affine in \(x,y\). All are at raw degree 18 with no cap trace, so their reference mass coefficients vanish. Choose two rows with independent coefficient vectors and invert their two unit intervals to obtain an exact parallelogram. Clip that parallelogram by both half-planes of every row. The resulting rational polygon has seven vertices. The displayed affine function takes its minimum at a vertex, and exact evaluation gives
+\[
+\frac{495968083946560561566295255903}{280179134084364099655827456000}>1.
+\]
+The five unit bounds require their signed combination to be at most one. This contradicts the degree-18 polygon even if all mixed sources from degree 18 upward and the reference mass can vary.
+
+### A necessary degree-14 displacement interval
+
+For the same degree-22 target, reopen the selected degree-16 through degree-22 mixed directions. In the resulting thirteen-row signed certificate, the positive weights sum to one and the reference-mass coefficient vanishes. The combination at the saved prefix is greater than one. It has just one residual mixed coefficient of degree at least 14, namely \(3191771021105012500/3151260969397503617\) on the split \((0,0,0,0,2,2)\) of profile \((0,3,3,0,3,5)\).
+
+Nine signed rows lie on the degree-22 target. The other four come from profiles \( (0,3,5,0,5,7) \), \( (0,3,7,0,3,7) \), and \( (0,3,7,0,5,5) \). The displacement condition uses all four profiles.
+
+Let \(t\) be the displacement of that coordinate, with the other lower inputs fixed. Every station degree of this profile is below its cap, so the 52 mixed rows that clip to it have raw degree 14. Intersecting their rational unit intervals gives
+\[
+-\frac{478307422227504795751}{2140110542926459699200}\le t\le
+\frac{39056205695489745259}{194555503902405427200}.
+\]
+Both endpoints come from the row with split \((0,0,0,0,3,3)\), with signs \(-1\) and \(+1\), respectively. The thirteen-row combination further requires
+\[
+t\le -\frac{105850513999273546508473617842611025033}{695493813674442512333672903658700800000}.
+\]
+At this upper endpoint each of the thirteen signed rows equals one, because their positive weighted average is one. The remaining affected profiles and target rows still impose their own unit bounds.
+
+### A twenty-nine-row obstruction with all mixed sources free
+
+Include the full target, its degree-14 source profile, and the three collateral profiles. The 26-row combination on the resulting 15,570-row trial leaves two mixed coefficients at degree 12. Their shared profile is \((0,3,3,0,3,3)\). Its 15 raw rows give a rational polygon with six vertices. At the saved reference mass the minimum of the combination on this polygon is greater than \(1.00232866\).
+
+Add two supporting inequalities of the polygon with the signs that cancel both degree-12 coefficients. The resulting combination still has a nonzero reference-mass coefficient. The zero-slot raw row \(((4,1,1,0,1,1),(0,0,0,0,0,0))\) has mass coefficient \(64/11025\). Add its signed multiple to cancel the mass term and normalize the total absolute weight to one. Independent rational replay, aggregating the projected rows before harmonic substitution, gives
+\[
+\frac{213699272609450324707690128682136228313050056450170046833}{213213898520292348446738633624267413479654146097702502400}>1.
+\]
+All mixed source coefficients vanish exactly. Thus the unit bounds of these 29 rows contradict the saved zero- and two-slot source values even when the mixed sources and reference mass vary freely.
+
+### The combined thirty-six-row obstruction
+
+A separate 14-row certificate from the larger affected-profile system is already mass-free. It leaves the same two degree-12 coordinates. On their six-vertex polygon, the maximum of the two mass-free affine combinations attains its minimum where their values agree on a supporting edge. The resulting convex mixture and the signed supporting row cancel both slopes. After combining coincident rows and normalizing the absolute weights, independent aggregate-first replay gives the lower bound
+\[
+\frac{452959586289161879421926837549557638926753817531827198692563380694977739}{451159914753923873355065079099920405750010872959012644581723434148429824}>1.
+\]
+
+The reference-mass and mixed coefficients vanish. Both mass-free bounds depend on the same 36 zero-slot and 39 two-slot coordinates, with the same sign on each coordinate. With the other inputs fixed, the 36-row bound requires a maximum-norm displacement of at least \(9.1068242\times 10^{-5}\) in these coordinates.
+
+### A mass-free obstruction after moving the low-order data
+
+A common rational displacement satisfies the twenty-nine- and thirty-six-row inequalities and gives a uniform bound below \(0.721\) on all 100,270 raw zero- and two-slot readings. With those low-order data, test the eight clipped profiles supporting the thirty-six-row certificate and its two low mixed profiles. The 17,004 mixed bounds admit a new sixteen-row obstruction. Independent aggregate-first replay gives the lower bound \(1.01000085942088\ldots\) at the displaced input and cancels both the reference mass and all mixed coordinates. The resulting functional has 20 zero-slot and 22 two-slot coefficients.
+
+The third inequality has value \(1.01347334209253\ldots\) at the original data. For the three mass-free inequalities by themselves the minimum maximum-norm displacement is
+\[
+\frac{60988319946899841968507288923311289049397}{157027140113102274955849138704970885520949248}.
+\]
+The third inequality gives the lower bound by its one-norm. Assign the opposing sign on each of its coordinates, and use the common opposing sign of the first two inequalities on the other coordinates. This attains the bound and satisfies all three inequalities. The full raw unit system still imposes the other constraints.
