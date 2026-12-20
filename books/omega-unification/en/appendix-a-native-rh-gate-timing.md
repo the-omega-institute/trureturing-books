@@ -496,6 +496,23 @@ If $Q_*$ is finite and $Q_*([r,\infty))>0$, the two inequalities are also necess
 
 For unit atoms at $2$ and $3$ with signed weights $4$ and $-3$ and band $[1,3]$, both gaps at $q=2$ equal one. Adding weight $3$ at time $3$ makes every point of $[2,3]$ a minimum, so the original threshold survives at the exact budget and need no longer be unique. The upper-ray assumption matters for necessity. With only a unit atom at $q=2$ carrying weight $4$ and the same band, the right gap is zero. Every error with budget at most $2$ preserves $q$, because the sole perturbed atom still has nonnegative weight and the residual is zero on $[2,3]$.
 
+#### The exact error bound on an arbitrary finite carrier
+
+Keep the finite measure $Q_*$ on a positive ray and a proposed minimum $q\in[l,r]$. For a competitor $t\in[l,r]$, set
+$$
+M_q(t)=\operatorname*{ess\,sup}_{w\sim Q_*}
+  \bigl|(w-t)_+-(w-q)_+\bigr|.
+$$
+Use the nonnegative essential supremum, which is zero for the zero measure. A reciprocal error budget $\rho\ge0$ preserves $q$ for every signed integrable perturbation exactly when
+$$
+R_g(t)-R_g(q)\ge\rho M_q(t)\qquad(t\in[l,r]).
+$$
+The integrable density $g$ can have either sign throughout the band. The condition compares the two residuals using the same carrier and allows ties at the budget boundary.
+
+For a fixed $t$, the error can decrease the difference by at most $\rho M_q(t)$. Conversely, a positive-measure set where the hinge difference is close to its essential supremum supports a signed constant density change with reciprocal norm $\rho$. The sign is chosen to decrease the difference. This realizes errors arbitrarily close to the bound and suffices to rule out a failed comparison. [Integration against an essentially bounded function](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
+
+Positive mass at or above $r$ gives $M_q(t)=|t-q|$ for every competitor, so on an oriented band the same slope gaps determine the budget. For the single atom at $2$ on $[1,3]$ with weight $4$ and $q=2$, every $t\ge2$ has $M_q(t)=0$. For $t<2$, the residual gap is $2(2-t)$ and $M_q(t)=2-t$. The exact allowed budget is therefore $2$.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
