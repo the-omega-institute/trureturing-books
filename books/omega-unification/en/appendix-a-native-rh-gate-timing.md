@@ -414,7 +414,15 @@ Let the finite correcting measure $P$ be carried by $(0,c]$ and the finite nonne
 
 At each fixed threshold, $K_t$ is nondecreasing on positive times. Extend it to be zero at zero, then subtract its value at $q$. The centered kernel and the difference between the cutoff profile and any competitor have the same weak sign. Both profiles have the same mass, so centering preserves the difference of their reads. Meanwhile every feasible correction reads at most $dK_t(c)$, and $R(t)\ge dK_t(c)$. The largest correction read therefore gives the smallest absolute error, and the same cutoff minimizes the uniform error.
 
-The largest error can lie inside the interval. Take $c=1$, let $P$ be unit mass at $1/2$, let $Q_*$ be unit mass at $1$, and set $\Delta=1$. The mass condition forces the correction to take its cap at the single atom. The error is zero at $t=0$ and for $t\ge1$, and is $1/2$ at $t=1/2$. For mixed-sign residuals from the retained portion, the sign of the error and the choice of an optimal profile still require analysis.
+The largest error can lie inside the interval. Take $c=1$, let $P$ be unit mass at $1/2$, let $Q_*$ be unit mass at $1$, and set $\Delta=1$. The mass condition forces the correction to take its cap at the single atom. The error is zero at $t=0$ and for $t\ge1$, and is $1/2$ at $t=1/2$.
+
+#### A uniform optimum for a signed residual
+
+Let the finite correcting measure $P$ be carried by $(0,c]$, with $c>0$. Now take $R(t)=\int K_t(w)g(w)\,dQ_*(w)$, where $Q_*$ is carried by $[c,\infty)$ and the integrable density $g$ may change sign. Suppose the net mass $d=\int g\,dQ_*$ satisfies $0\le d\le\Delta P(\mathbb R)$. Among measurable corrections satisfying $0\le h\le\Delta$ and $\int h\,dP=d$, an upper cutoff profile still attains the minimum uniform error. It can partially fill an atom at the cutoff. [Uniform cutoff for a signed residual](https://github.com/the-omega-institute/trureturing/blob/8d88898953ecc451f899784e60e7f52a6bf1b926/D5/S3/Geometry/ProbabilityTransport/SignedSurvivalUniform.lean#L72)
+
+Use nonnegative mass $d$ concentrated at $c$ to select the profile $h_*$ with the largest correcting read at each nonnegative threshold. Write $C_h(t)=\int K_t h\,dP$. For $0\le t\le c$, set $\theta=t/c$. The support conditions give $C_{h_*}(t)\le(1-\theta)d$ and $R(t)=(1-\theta)d+\theta R(c)$. Hence $R(t)-C_{h_*}(t)\ge\theta R(c)$. Every feasible tolerance $\epsilon$ bounds $|R(c)|$ because the corrections vanish from $c$ onward. This bounds $R-C_{h_*}$ below by $-\epsilon$. The largest correcting read bounds the same difference above by $\epsilon$.
+
+Take $c=\Delta=1$, with unit correcting atoms at $1/2,1$ and signed residual weights $3,-2$ at $1,2$. The net mass is $1$, and the upper cutoff puts it all at $1$. At $t=1/2$ the residual vanishes. The upper cutoff has absolute error $1/2$, and the feasible profile that puts its mass at $1/2$ has zero error there.
 
 #### A finite approximation with original readouts
 
