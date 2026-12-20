@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f6df2d21999ad8430adfcc0dfe688f1a1afcdb28",
-  "pinned_at": "2026-12-20T16:23:43Z",
+  "pinned_at": "2026-12-20T16:45:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21712,6 +21712,19 @@
       "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
       "line": 301,
       "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/OneSidedSurvivalCorrection.exists_optimal_cutoff": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/OneSidedSurvivalCorrection",
+      "name": "CostTransport.OneSidedSurvivalCorrection.exists_optimal_cutoff",
+      "kind": "theorem",
+      "statement_id": "sha256:da7ffc4e76604a95fbe0cb723b8187874b662c5b154fc58b705fc67fd1f58d6d",
+      "line": 201,
+      "signature": "theorem exists_optimal_cutoff (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (Δ : ℝ≥0) {c : ℝ} (hc : 0 < c) (hμ : ∀ᵐ w ∂μ, 0 < w ∧ w ≤ c) (hν : ∀ᵐ w ∂ν, c ≤ w) (hcapacity : ν.real univ ≤ (Δ : ℝ) * μ.real univ) : ∃ q ∈ Icc 0 c, ∃ a ∈ Icc 0 (Δ : ℝ), let f : ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
