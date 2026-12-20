@@ -602,6 +602,18 @@ $$
 
 单位频带估计的一个环节可以先由单位高度窗口计数完成。取 $T>1$ 和任意实数 $y$。记 $P_{T,y}(t)=\sum_{0<\gamma_j\le T}m_j e^{iy\gamma_j}p_{\gamma_j}(t)$，其中 $p_\gamma(t)=1/(\pi(1+(t-\gamma)^2))$。在 $[0,T]$ 外，从靠近 $t$ 的端点起按单位长度分箱，再用相邻倒数的差控制各箱的 Cauchy 核。距区间 $d$ 处的范数因此至多为 $O(\log(T+3)/(1+d))$，与 $y$ 无关。平方积分后，完整 Lorentz 对和与 $2\pi\int_0^T|P_{T,y}(t)|^2\,dt$ 的差介于零与 $O(\log^2(T+3))$ 之间。若单位窗口 $(t,t+1]$ 的多重度至多为 $A\log(t+3)$，其中对每个 $t\ge0$ 同用 $A\ge1$，则该差值至多为 $4\pi(4A/\pi)^2\log^2(T+3)$。这一步保留截断的上端点和零点的解析多重度。对 zeta 零点谱，单位窗口计数提供所需的上界，冻结的临界线定理将引理 4 的复分母化为这里的实 Cauchy 分母。将区间内的有限和换成含正负纵坐标的全和，以及估计对应的素数侧均方，仍需各自的证明。 [有限截断的 Cauchy 能量](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy) · [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [原论文引理 3–4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
+算术表达式使用平移后的测试函数 $k_{x,t}(u)=e^{-|u-\log x|}e^{-itu}$，其中 $x\ge1$ 且 $t$ 为实数。在下式用到的条带内，记 $h(z)=\int_{\mathbb R}k_{x,t}(u)e^{izu}\,du$。已冻结的临界线定理将每个非平凡零点的谱参数化为其实纵坐标 $\gamma$，因此 $h(\gamma)=2e^{i(\gamma-t)\log x}/(1+(\gamma-t)^2)$。按解析重数求和后，该表达式与上面的带符号零点和相差公共相位 $e^{-it\log x}$，两者的模平方相同。[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+用 $\psi$ 表示双伽马函数，用 $m_\rho$ 表示非平凡零点的解析重数。精确恒等式为
+$$
+\sum_\rho m_\rho h(\operatorname{Im}\rho)
+=h(i/2)+h(-i/2)
+-\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\min(n/x,x/n)e^{-it\log n}
+-\sum_{n\ge1}\frac{\Lambda(n)}{xn\sqrt n}e^{it\log n}
++\frac1{2\pi}\int_{\mathbb R}h(r)\bigl(\Re\psi(1/4+ir/2)-\log\pi\bigr)\,dr.
+$$
+零点级数和两个素数级数都绝对收敛，伽马项的被积函数可积。用紧支撑光滑测试函数逼近时，在固定 $x,t$ 下，测试变量一侧有指数包络，实傅里叶变量一侧有平方倒数包络。这些上界保证紧支撑测试公式可以逐项取极限。要控制算术均方，还需估计右端各项随 $x$ 和 $T$ 的变化。[完整 Montgomery 显式公式](lean:D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula.full_montgomery_explicit_formula) · [引理 1](https://arxiv.org/html/2306.04799v1#Thmlem1)
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得

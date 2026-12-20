@@ -602,6 +602,18 @@ At \(T=2R\), integration turns each cosine into a nonnegative squared sinc. The 
 
 One step in the unit-band estimate follows from the zero count in unit-height windows. Take $T>1$ and any real $y$. Write $P_{T,y}(t)=\sum_{0<\gamma_j\le T}m_j e^{iy\gamma_j}p_{\gamma_j}(t)$, where $p_\gamma(t)=1/(\pi(1+(t-\gamma)^2))$. Outside $[0,T]$, group the centers in unit bins measured from the nearer endpoint. Successive reciprocal differences majorize the Cauchy kernels and bound the norm at distance $d$ by $O(\log(T+3)/(1+d))$, uniformly in $y$. Squaring and integrating shows that the whole Lorentz pair sum exceeds $2\pi\int_0^T|P_{T,y}(t)|^2\,dt$ by a nonnegative term of order at most $\log^2(T+3)$. If the multiplicity in each unit window $(t,t+1]$ is at most $A\log(t+3)$, with the same $A\ge1$ for every $t\ge0$, the difference is at most $4\pi(4A/\pi)^2\log^2(T+3)$. The estimate includes the upper endpoint and counts analytic multiplicities. For the zeta spectrum, the canonical unit-window count supplies the bound and the frozen critical-line theorem reduces the complex denominators in Lemma 4 to these real Cauchy denominators. Two further steps are to replace the finite interior sum by the sum over positive and negative ordinates and to bound the corresponding prime-side mean square. [Cauchy energy at the finite cutoff](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Lemmas 3–4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
+The arithmetic expression uses the shifted test $k_{x,t}(u)=e^{-|u-\log x|}e^{-itu}$ for $x\ge1$ and real $t$. With $h(z)=\int_{\mathbb R}k_{x,t}(u)e^{izu}\,du$ on the strip needed below, the frozen critical-line theorem identifies the spectral parameter of a nontrivial zero with its real ordinate $\gamma$. Thus $h(\gamma)=2e^{i(\gamma-t)\log x}/(1+(\gamma-t)^2)$. Its sum, counted with analytic multiplicity, differs from the signed zero sum above by the common phase $e^{-it\log x}$ and has the same squared modulus. [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+Write $\psi$ for the digamma function and $m_\rho$ for the analytic multiplicity of a nontrivial zero. The exact identity is
+$$
+\sum_\rho m_\rho h(\operatorname{Im}\rho)
+=h(i/2)+h(-i/2)
+-\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\min(n/x,x/n)e^{-it\log n}
+-\sum_{n\ge1}\frac{\Lambda(n)}{xn\sqrt n}e^{it\log n}
++\frac1{2\pi}\int_{\mathbb R}h(r)\bigl(\Re\psi(1/4+ir/2)-\log\pi\bigr)\,dr.
+$$
+The zero and both prime series converge absolutely, and the Gamma integrand is integrable. Approximation by compactly supported smooth tests preserves an exponential envelope in the test variable and a reciprocal-square envelope in the real Fourier variable at fixed $x,t$. These bounds justify passage to the limit in the compact-test formula. The arithmetic mean square requires further estimates of the right-hand terms as $x$ and $T$ vary. [Full Montgomery explicit formula](lean:D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula.full_montgomery_explicit_formula) · [Lemma 1](https://arxiv.org/html/2306.04799v1#Thmlem1)
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
