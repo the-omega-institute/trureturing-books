@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "6cd5bd955099baf84a578b746afab951645a2901",
-  "pinned_at": "2026-12-20T10:46:41Z",
+  "pinned_at": "2026-12-20T11:28:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52388,6 +52388,19 @@
       "statement_id": "sha256:a375da2f18ec0db2c45a3ca92bb12460b6d721c511f431d173cc09c10353c12d",
       "line": 826,
       "signature": "theorem full_montgomery_explicit_formula (x t : ℝ) (hx : 1 ≤ x) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder.centered_gamma_integral_bound": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryGammaRemainder",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryGammaRemainder.centered_gamma_integral_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:c58f460abfdd9bae4ba7e79627b674234ac4855cf8f2f878b4765286d4a259cf",
+      "line": 150,
+      "signature": "theorem centered_gamma_integral_bound (x t : ℝ) (hx : 1 ≤ x) : ‖centeredGammaResidual x t‖ ≤ gammaRemainderBound",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

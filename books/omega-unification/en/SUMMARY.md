@@ -241,6 +241,7 @@
       - [Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
       - [Intrinsic Transport Under Concatenation](appendix-a-native-transport-concatenation.md)
       - [Physical length resources and spectral native clocks](appendix-a-native-rh-physical-resources.md)
+      - [Finite-station native Gram constraints](appendix-a-native-rh-finite-stations.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
       - [Interior observations on six-segment routes](appendix-g-six-segment-interior-observers.md)
