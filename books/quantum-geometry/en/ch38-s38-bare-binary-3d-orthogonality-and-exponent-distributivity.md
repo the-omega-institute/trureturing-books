@@ -83,6 +83,8 @@ $$
 \operatorname{zip}_3\!\bigl((a_x, a_y, a_z), (b_x, b_y, b_z)\bigr) \;:=\; \bigl((a_x, b_x), (a_y, b_y), (a_z, b_z)\bigr). \tag{38.38.3}
 $$
 
+For any coordinate type $I$, the pinned Mathlib equivalence `Equiv.arrowProdEquivProdArrow` gives $(I\to A\times B)\simeq(I\to A)\times(I\to B)$. The forward map takes the first and second coordinate functions. The inverse pairs their values pointwise. Taking $I=\{x,y,z\}$ yields the two maps in Eq. (38.38.3). [Pinned Mathlib equivalence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L346-L353)
+
 By bare coordinate rearrangement alone, $\operatorname{zip}_3 \circ \operatorname{unzip}_3 \equiv \mathrm{id}_{(A\times B)^3}$ and $\operatorname{unzip}_3 \circ \operatorname{zip}_3 \equiv \mathrm{id}_{A^3\times B^3}$ without a single addition, product, or division! Substituting our epigraph's three bare expressions into Eq. (38.38.3) immediately demystifies every "magic number" and rank-collapse division from the preceding sections:
 
 1. **Tier 1 · Bare Brick $\mathbf{2}^3$ (Decimal Shadow `8`, `1` Brick)**:

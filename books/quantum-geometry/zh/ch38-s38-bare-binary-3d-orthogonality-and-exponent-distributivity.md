@@ -83,6 +83,8 @@ $$
 \operatorname{zip}_3\!\bigl((a_x, a_y, a_z), (b_x, b_y, b_z)\bigr) \;:=\; \bigl((a_x, b_x), (a_y, b_y), (a_z, b_z)\bigr). \tag{38.38.3}
 $$
 
+对任意坐标类型 $I$，钉版 Mathlib 的 `Equiv.arrowProdEquivProdArrow` 给出 $(I\to A\times B)\simeq(I\to A)\times(I\to B)$。正向映射取第一、第二坐标函数，逆向映射逐点配对。取 $I=\{x,y,z\}$ 就得到式（38.38.3）的两张映射。 [钉版 Mathlib 等价](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L346-L353)
+
 显而易见，仅凭坐标元组重排便恒有 $\operatorname{zip}_3 \circ \operatorname{unzip}_3 \equiv \mathrm{id}_{(A\times B)^3}$ 与 $\operatorname{unzip}_3 \circ \operatorname{zip}_3 \equiv \mathrm{id}_{A^3\times B^3}$，全程未做一次加法、乘法或除法！将这条纯连线律逐级代回题记的三重裸结构，前几节所有的“神秘常数”与“降秩除法”瞬间水落石出：
 
 1. **第一阶 · 裸原砖 $\mathbf{2}^3$（十进制影子 `8`，`1` 块裸砖）**：
