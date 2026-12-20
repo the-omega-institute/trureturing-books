@@ -83,3 +83,121 @@ At $\delta=0$, the cusp gives an unbounded right side as $x\downarrow0$, excludi
 $$v_{\max}\ge\frac{c_{\rm gate}}{289M}U'(\eta)=\frac{c_{\rm gate}}{578M}\log(1/\delta)+O(1).$$
 
 Here the observation time is physical elapsed time and partial arcs are observable. The instantaneous original-word grid construction above assigns physical length to transitions at logarithmic station labels and makes no such speed contract.
+
+## Expected actual arc length for a random native spectral trajectory
+
+`ARGUED` Use the complete corrected RH kernel $K$, its mass $M=K(0)>0$ and $U=M-K$. Fix a sufficiently short horizon $H$ on which $U'>0$ and $K''>0$. At any station-time jump allow finitely many consecutive acute original native gates. Each carries the actual length of its prescribed minor inverse-Gauss arc. The total actual length on a sample is the sum of these individual lengths, including the intermediate arcs within a jump. The common-randomness probability law may correlate every gate.
+
+### Strict scalar-zero transfers
+
+Let $\rho_0=1/\sqrt2-1/2$. For a scalar-zero normal arc of angle $\theta$, the actual length is exactly $\rho_0\theta$. Define $R_{\mathrm w}$ as the supremum of the endpoint signed deficit $D=1-A\cdot C$ divided by the total actual length $L$ of a nonconstant finite acute native word, all of whose intermediate normals have scalar coordinate zero.
+
+For a word with endpoint angle $\Theta=\arccos(A\cdot C)\in[0,\pi]$, the ordinary spherical triangle inequality gives $L\ge\rho_0\Theta$. Consequently
+$$
+R_{\mathrm w}\le \frac{1-\cos\theta_*}{\rho_0\theta_*},
+\qquad \tan(\theta_*/2)=\theta_*,\quad \pi/2<\theta_*<\pi.
+$$
+The derivative of $(1-\cos\theta)/\theta$ has the sign of $\theta-\tan(\theta/2)$ in $(0,\pi)$. The function $\tan(\theta/2)-\theta$ is strictly convex there, has right derivative $-1/2$ at zero and diverges to infinity at $\pi$, proving the unique positive interior maximizer.
+
+The following exact original two-letter word yields a nearly matching lower bound:
+$$
+A=(-3j+4k)/5,\qquad B=(-3i-4j)/5,\qquad C=(-3i-4k)/5,
+$$
+$$
+462(A)=B,\qquad770(B)=C .
+$$
+Their consecutive overlaps are $12/25,9/25$ and the endpoint overlap is $-16/25$. Each edge is strictly acute and scalar-zero throughout. The addresses are in the original squarefree dictionary with positive signs encoded by prime presence. Their inverses are the complementary addresses $30030/770$ and $30030/462$, so the reverse transfer has the same length. Exact quaternion arithmetic verifies both forward and reverse relations. Thus
+$$
+\frac{41/25}{\rho_0[\arccos(12/25)+\arccos(9/25)]}
+\le R_{\mathrm w}\le
+\frac{1-\cos\theta_*}{\rho_0\theta_*}.
+$$
+Numerically these bounds are approximately $3.48428$ and $3.49873$, respectively. Determining whether a native word attains the angular upper bound requires an additional finite-orbit optimization.
+
+If only a single strictly acute letter is allowed per transfer, the supremum instead has the exact value $2/(\pi\rho_0)$. Indeed $(1-\cos\theta)/\theta$ is increasing on $(0,\pi/2]$. In the scalar-zero cyclic three-label carrier, the single-letter overlap $1-3\lambda/2$ can decrease arbitrarily close to zero while remaining positive, which proves sharpness.
+
+### Exact stationary length resource in terms of the transfer efficiency
+
+For a uniform Gram tolerance $\delta\ge0$ on $[0,H]^2$, put
+$$
+B_H(\delta)=\sup_{0<x\le H}\frac{(U(x)/M-\delta)_+}{x}.
+$$
+Consider stationary scalar-zero native jump trajectories whose expected actual length on $[0,H]$ is finite. Stationary means the marked process on the real line, with the same law after every time translation. The expected length measure of any interval of size $x$ is $x/H$ times the expected total on span $H$. This follows by additivity of the measure and stationarity. For each interval its constituent native word connects the two endpoint states, and its length is at least their deficit divided by $R_{\mathrm w}$. Taking expectations and using the Gram tolerance gives the lower bound
+$$
+\mathbb E L_H\ge \frac{H}{R_{\mathrm w}} B_H(\delta).
+$$
+
+This bound is the exact infimum for sufficiently short $H$. To prove sharpness, choose a sequence of bidirectional native transfers with efficiencies tending to $R_{\mathrm w}$. Their deficits $D$ can be bounded below by a fixed positive constant. Indeed for every transfer
+$$
+\rho_0 D/L\le D/\arccos(1-D)\le\sqrt{D/2},
+$$
+which tends to zero with $D$. Since the witnessed efficiency is positive, near-maximizers stay away from $D=0$. Take $H$ small enough that $D/2\ge U(H)/M$ for such a maximizing sequence.
+
+Use two labels corresponding to the endpoints of a chosen transfer, with independent fair labels on the randomly shifted grid of width $a$. Every label change executes the word or its inverse. Conditional expected deficit at lag $x$ is $\lambda\min(x/a,1)$, where $\lambda=D/2$, and conditional expected total length over span $H$ is $HL/(2a)$. Let
+$$
+\delta(\eta)=\frac{U(\eta)-\eta U'(\eta)}M=\frac1M\int_0^\eta aK''(a)\,da .
+$$
+For $0<\delta<\delta(H)$ choose the unique $\eta\in(0,H)$ with $\delta(\eta)=\delta$. Give widths $a\in[\eta,H)$ density $aK''(a)/(M\lambda)$, put the atom $HU'(H)/(M\lambda)$ at $H$, and use constant paths for the remaining probability. The mass is at most one since $\lambda\ge U(H)/M$. The expected Gram error is exactly bounded by $\delta$, and integration gives
+$$
+\mathbb E L_H=\frac{HL}{MD}U'(\eta).
+$$
+The ratio in $B_H$ has derivative $(\delta-\delta(x))/x^2$ before taking its positive part, so its maximum here is $U'(\eta)/M$. Passing to the maximizing efficiencies establishes
+$$
+\inf\mathbb E L_H=\frac{H}{R_{\mathrm w}}B_H(\delta)
+=\frac{HU'(\eta)}{MR_{\mathrm w}}\qquad (0<\delta<\delta(H)).
+$$
+For $\delta(H)\le\delta<U(H)/M$, use only the width-$H$ atom of mass $(U(H)/M-\delta)/\lambda$, with a constant path otherwise. The Gram residual increases from zero to $\delta$ because $U'(x)\ge U'(H)$, and the same calculation gives the infimum $(U(H)/M-\delta)/R_{\mathrm w}$. For $\delta\ge U(H)/M$ the constant path suffices. At $\delta=0$ the exact identity requires infinite expected actual length since $U(x)/x\to\infty$.
+
+The small-tolerance asymptotic follows from $\eta=2M\delta+O(\delta^2)$ and the derivative cusp:
+$$
+\inf\mathbb E L_H=
+\frac{H}{2MR_{\mathrm w}}
+\left[\log\frac1{2M\delta}-1-2c_0\right]+O_H(\delta),
+$$
+where $c_0$ is the linear coefficient of $K$. The uniform angular bound and the explicit word give a narrow fully specified bracket for this logarithmic coefficient. Within the two-label independent-grid construction restricted to single-letter transfers, the sharp achievable resource is obtained by replacing $R_{\mathrm w}$ by $2/(\pi\rho_0)$. Correlated sequences of multiple jumps require the interval-level word efficiency in the universal lower bound.
+
+### Full regular belt
+
+A uniform finite upper bound for the deficit efficiency still holds if the scalar coordinate can vary throughout the strict regular belt. Write $\theta\in(0,\pi/2)$ for an acute arc's normal angle, $h(t)$ for its scalar height along the arc, $r=1-h^2$, $P=h^2+(h')^2$, and $f(r)=(\sqrt{r/2}-1/2)/r$. The actual speed is
+$$
+V^2=\frac{(h')^2}{2r}+f(r)^2(1-P)
+=\frac{(h')^2}{2r}+f(r)^2(r-(h')^2).
+$$
+Here $1/2<r\le1$, $P\le1$, and $h''=-h$. In particular
+$$
+V\ge |h'|/\sqrt2,\qquad V\ge f(r)\sqrt r=1/\sqrt2-1/(2\sqrt r),
+$$
+the second inequality following because the coefficient $1/(2r)-f(r)^2$ of $(h')^2$ is nonnegative.
+
+If $\max|h|\le1/2$, the second bound gives $L\ge(1/\sqrt2-1/\sqrt3)\theta\ge(1-\cos\theta)/(8\sqrt2)$. If $\max|h|>1/2$ and $\min|h|<1/4$, the first gives $L\ge1/(4\sqrt2)$. In the remaining case $h$ has constant sign and $|h|''\le-1/4$. The midpoint concavity estimate yields
+$$
+2|h(\theta/2)|-|h(0)|-|h(\theta)|\ge\theta^2/16 .
+$$
+The total variation of the height is at least this quantity, so $L\ge\theta^2/(16\sqrt2)\ge(1-\cos\theta)/(8\sqrt2)$. Thus every regular acute original arc satisfies the common bound
+$$
+L\ge\frac{1-\cos\theta}{8\sqrt2}.
+$$
+
+The bilateral Hurwitz group has 288 distinct signed linear maps, as verified by exact rational enumeration. Therefore every native orbit has at most 288 different states. A finite word can have all repeated-vertex loops removed without changing its endpoints or increasing length, leaving at most 287 edges with their original acute regularity. The Euclidean triangle inequality and the square-sum bound give the macro endpoint deficit $D\le287\sum D_{\mathrm{edge}}$. Applying the individual arc bound produces
+$$
+R_{\mathrm{belt}}\le 287\cdot8\sqrt2,
+$$
+where $R_{\mathrm{belt}}$ is the full-belt transfer supremum. This gives strict resource positivity and infinite expected total actual length for every exact stationary native law in the full regular belt. At tolerance $\delta$, the stationary expected-length infimum is bounded below by $HB_H(\delta)/(287\cdot8\sqrt2)$ and above by the scalar-zero infimum proved above. The argument does not determine the sharp full-belt efficiency.
+
+### Finite speed
+
+In an execution attaching actual lengths to log-time station jumps, operating at speed at most $v_{\max}$ requires physical duration at least $L_H/v_{\max}$ on each sample. The expected duration bounds follow directly. If instead the scalar-zero trajectory is a continuous physical path read at the same parameter times as the kernel, bounded speed $V_{\max}$ in this parameter gives
+$$
+D(x)\le 1-\cos(\min(\pi,V_{\max}x/\rho_0))
+\le\frac{V_{\max}^2x^2}{2\rho_0^2}.
+$$
+Hence a uniform Gram tolerance $\delta$ implies
+$$
+V_{\max}\ge \rho_0\sup_{0<x\le H}
+\frac{\sqrt{2(U(x)/M-\delta)_+}}x .
+$$
+An exact realization in that continuous waist model is impossible at bounded speed because of the logarithmic cusp. For small positive tolerances, take $x=4M\delta/\log(1/\delta)$. Then $U(x)/M=(2+o(1))\delta$, giving
+$$
+V_{\max}\ge (1+o(1))\frac{\rho_0\log(1/\delta)}{2\sqrt2\,M\sqrt\delta}.
+$$
+This bound refers to paths continuously read in the same time parameter.
