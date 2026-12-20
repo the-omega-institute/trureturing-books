@@ -138,7 +138,7 @@
 ::: {.theorem #thm-ch38-paired-radix-addresses title="整卦拼接、逐轴交织与四个索引扇区" lean="D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.block_partition"}
 取正整数基数 $b$，把三位输入 $i$ 与输出 $o$ 的各位按从低到高记为 $x,y,z$。整卦拼接先排输入三位，再排输出三位。逐轴交织把每轴的输入数字置于低位、输出数字置于高位。两种编码都是到 $\{0,\ldots,b^6-1\}$ 的双射，所得编码相同当且仅当 $i_y=i_z=o_x=o_y$。
 
-取 $b=4$，把每位都属于 $\{0,3\}$ 的字标为对角。每对输入输出恰属由两个对角标志指定的一个扇区。按输入到输出顺序，四个扇区的大小为 $64$、$448$、$448$ 和 $3136$。
+取 $b=4$，把每位都属于 $\{0,3\}$ 的字标为对角。每对输入输出恰属由两个对角标志指定的一个扇区。对角到对角、非对角到对角、对角到非对角、非对角到非对角四个扇区分别含 $64$、$448$、$448$ 和 $3136$ 对。
 :::
 
 | 体系维度 | **第 1 级：二进制（Base-2）** | **第 2 级：四进制（Base-4）** | **第 3 级：十六进制（Base-16）** |
