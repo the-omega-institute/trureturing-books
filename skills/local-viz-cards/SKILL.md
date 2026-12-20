@@ -1490,6 +1490,7 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.43.2 末（第 4 条 `(next ^ curr) == 0` 单砖不动点检测与活跃波前位图段之后、§38.43.3 之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `xor-fixedpoint-halt-and-active-wavefront` |
 | 第三十八章 | §38.43.3 末（三类执行架构运行机制总对照表之后、§38.43.4 之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `bit21-cutvertex-pinhole-maze-11vs704` |
 | 第三十八章 | §38.43 末（转入 §38.44 过渡段之后） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` 完整实验室 |
+| 附录 A.3 | A196 条目链接至表后的交互实验 | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 

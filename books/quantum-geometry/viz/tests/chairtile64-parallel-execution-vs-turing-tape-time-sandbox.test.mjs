@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
+import { resolveBook, vizCitations } from '../../../../tools/node/viz-common.mjs';
 import { openStill, playsAfter, session, settle, solidPixels, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
@@ -110,6 +111,26 @@ async function exactChecks() {
   ], ['(next ^ curr) ≠ 0', '0x8000000000000000', '0x01 / 0x00 / 0x01']);
   await scrub(0.1);
   equal('Same-scale face inputs activate adjacent tiles', (await readouts())[2], '0x07 / 0x06 / 0x07');
+  const receivingWords = await page.evaluate(() => window.__VIZ_API__.audit.tiles
+    .map(frame => frame.words.map(word => word.toString(16))));
+  equal('The first east and south face deliveries light bits 12 and 3', receivingWords[1].slice(1),
+    ['1000', '8', '0']);
+  // A single global grid gives the expected voxel at every round, independent of face masks and shifts.
+  const expectedWords = Array.from({ length: 14 }, (_, round) =>
+    [[0, 0], [4, 0], [0, 4], [4, 4]].map(([originX, originY]) => {
+      let word = 0n;
+      for (let z = 0; z < 4; z++) {
+        for (let y = 0; y < 4; y++) {
+          for (let x = 0; x < 4; x++) {
+            const distance = Math.abs(originX + x - 3) + Math.abs(originY + y - 3) + z;
+            if (distance <= round) word |= 1n << BigInt(x + 4 * y + 16 * z);
+          }
+        }
+      }
+      return word.toString(16);
+    }));
+  equal('All scheduled tile words agree with the global wavefront across both shared axes',
+    receivingWords, expectedWords);
 }
 
 async function controlChecks(label, lang) {
@@ -216,6 +237,12 @@ try {
   await T.goto(BOOK, ID, '?lang=en');
   await exactChecks();
   if (T.results.every(result => result.ok)) {
+    const citations = vizCitations(resolveBook(BOOK), ID);
+    for (const lang of ['zh', 'en']) {
+      const frames = citations.filter(citation => citation.lang === lang && citation.preset === null);
+      equal(lang + ' publishes both chapter and A196 full lab embeds',
+        frames.map(frame => frame.height).sort((a, b) => a - b), [600, 620]);
+    }
     await dragScrubber();
     await stageFirstChecks(T, BOOK, ID, { solid: true });
     for (const [size, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
