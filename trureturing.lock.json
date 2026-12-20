@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "988ae8e05cf9bc2862d75a68038e78b226809883",
-  "pinned_at": "2026-12-20T10:27:18Z",
+  "pinned_at": "2026-12-20T11:05:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -6973,6 +6973,19 @@
       "statement_id": "sha256:c7261a6f2f0e01704ab5d85fe2fd627c577a2c8777b387f4a6a7d110887171f2",
       "line": 66,
       "signature": "theorem signed_minor_factorization {k : ℕ} (y p : Fin k → ℝ) : let g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/McKeanTodaPrimes/Result.denominatorFormula": {
+      "module": "D5/S3/Arith/McKeanTodaPrimes/Result",
+      "name": "D5.S3.Arith.McKeanTodaPrimes.Result.denominatorFormula",
+      "kind": "theorem",
+      "statement_id": "sha256:1d284ccd645653662068b020017d6a8cee873e3ed13d234bd4366d6a791f885f",
+      "line": 89,
+      "signature": "theorem denominatorFormula (k : ℕ) (hk : 0 < k) : bernDen (2 * k) = ∏ p ∈ denominatorPrimes (2 * k), p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14617,6 +14630,97 @@
       "statement_id": "sha256:d18a7bad569b5e394c32d765c07e7ae6f05147272a7c793dee2ebcc783b07c15",
       "line": 364,
       "signature": "theorem result (α : GaloisField p 3) (hα : orderOf α = p ^ 3 - 1) : (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0).card = p + 1 ∧ (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (2 * i.val)) = 0).card = p + 1 ∧ (∀ r : Fin (p ^ 2 + p + 1), r ≠ 0 → (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0 ∧ Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (i + r).val) = 0).card = 1) ∧ (∀ i : Fin (p ^ 2 + p + 1), Algebra.trace (ZMod p) (Galo"
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.arc_injective": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts",
+      "name": "SphericalCoordinateCounts.arc_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:44db97b7ef849ae26481edbdce3bb12fc502b079e3b3d6c762c8413412d779f0",
+      "line": 210,
+      "signature": "theorem arc_injective (i j k : Fin 3) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (a : {u // u ≠ i} → Bool) : Function.Injective (fun t : Set.Icc (0 : ℝ) (Real.pi / 2) => arc i j k ij ik a t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.chamber_wall_counts": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts",
+      "name": "SphericalCoordinateCounts.chamber_wall_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:44db97b7ef849ae26481edbdce3bb12fc502b079e3b3d6c762c8413412d779f0",
+      "line": 61,
+      "signature": "theorem chamber_wall_counts : Nat.card (Set.range (chamber : (Fin 3 → Bool) → Set (V (Fin 3)))) = 8 ∧ Nat.card (Set.range (fun q : Σ i : Fin 3, ({j // j ≠ i} → Bool) => wall q.1 q.2)) = 12",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.coordinate_circle_intersection": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts",
+      "name": "SphericalCoordinateCounts.coordinate_circle_intersection",
+      "kind": "theorem",
+      "statement_id": "sha256:44db97b7ef849ae26481edbdce3bb12fc502b079e3b3d6c762c8413412d779f0",
+      "line": 108,
+      "signature": "theorem coordinate_circle_intersection (i j k : Fin 3) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) : {x : V (Fin 3) | ‖x‖ = 1 ∧ x i = 0 ∧ x j = 0} = {pole (k, true), pole (k, false)}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.pole_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts",
+      "name": "SphericalCoordinateCounts.pole_count",
+      "kind": "theorem",
+      "statement_id": "sha256:44db97b7ef849ae26481edbdce3bb12fc502b079e3b3d6c762c8413412d779f0",
+      "line": 86,
+      "signature": "theorem pole_count : Nat.card (Set.range pole) = 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.scaled_arc_length": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts",
+      "name": "SphericalCoordinateCounts.scaled_arc_length",
+      "kind": "theorem",
+      "statement_id": "sha256:44db97b7ef849ae26481edbdce3bb12fc502b079e3b3d6c762c8413412d779f0",
+      "line": 251,
+      "signature": "theorem scaled_arc_length (i j k : Fin 3) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (a : {u // u ≠ i} → Bool) (r : ℝ) (hr : 0 ≤ r) : (∫ t in (0 : ℝ)..(Real.pi / 2), ‖deriv (fun s => r • arc i j k ij ik a s) t‖) = r * (Real.pi / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.unit_speed": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts",
+      "name": "SphericalCoordinateCounts.unit_speed",
+      "kind": "theorem",
+      "statement_id": "sha256:44db97b7ef849ae26481edbdce3bb12fc502b079e3b3d6c762c8413412d779f0",
+      "line": 225,
+      "signature": "theorem unit_speed (i j k : Fin 3) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (a : {u // u ≠ i} → Bool) (t : ℝ) : ∃ v : V (Fin 3), HasDerivAt (arc i j k ij ik a) v t ∧ ‖v‖ = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.wall_eq_arc": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts",
+      "name": "SphericalCoordinateCounts.wall_eq_arc",
+      "kind": "theorem",
+      "statement_id": "sha256:44db97b7ef849ae26481edbdce3bb12fc502b079e3b3d6c762c8413412d779f0",
+      "line": 154,
+      "signature": "theorem wall_eq_arc (i j k : Fin 3) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (a : {u // u ≠ i} → Bool) : wall i a = Set.range (fun t : Set.Icc (0 : ℝ) (Real.pi / 2) => arc i j k ij ik a t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces.SphericalCoordinateFaces.wall_chambers": {
       "module": "D5/S3/Geometry/FiniteGeometry/SphericalCoordinateFaces",
