@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { playsAfter, session, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+import { openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'oqrc-formal-computation-and-oqr64-architecture-sandbox';
@@ -19,12 +19,19 @@ const { page, check } = T;
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
 const state = () => page.evaluate(() => window.__VIZ_API__.getState());
-const choose = (group, attribute, value) => page.locator(group + ' [data-' + attribute + '="' + value + '"]').click();
+const choose = async (group, attribute, value) => {
+  await page.locator(group + ' [data-' + attribute + '="' + value + '"]').click();
+  await settle(page);
+};
+const geometry = () => page.evaluate(() => window.__VIZ_API__.geometry());
 const preset = (id) => choose('#presets', 'preset', id);
 const mode = (group, value) => choose(group, 'mode', value);
 const readouts = () => page.locator('#readouts dd').allTextContents();
 const subtitle = () => page.locator('#stageSub').textContent();
-const seek = (step) => page.locator('#time').fill(String(step));
+const seek = async (step) => {
+  await page.locator('#time').fill(String(step));
+  await settle(page);
+};
 
 async function exactChecks() {
   const { tensor, machine, zeck, parity, matrix, moat, register } = await page.evaluate(() => window.__VIZ_API__.audit());
@@ -89,6 +96,78 @@ async function exactChecks() {
       { id: VIEWS[3], word: WORD, rings: [3020, 1, 0, 0, 0], header: 0, macro: 4, repacked: WORD },
     ],
   });
+}
+
+async function diagramChecks() {
+  await settle(page);
+  const { slices } = await geometry();
+  const words = slices.flat();
+  check('eight separate sheets cover exactly the first 512-state fiber', slices.length === 8 &&
+    slices.every((slice, k) => slice.length === 64 && slice.every(w => w >> 9 === k)) &&
+    new Set(words).size === 512 && words.every(w => (w & 0x111) === 0));
+  await preset('qr-spacetime');
+  const wave = await geometry();
+  equal('one parallel wave with two orders and a single shared end', wave.nodes.map(n => n.values),
+    [[1, 2, 1, 1], [2, 1, 0, 2], [1, 1, 1, 2], REG0]);
+  check('coprime square closes spatially', wave.links.length === 4 &&
+    wave.links.every(e => e.fired && e.tick === 1) &&
+    isDeepStrictEqual(wave.links[1].to, wave.links[3].to));
+  await mode('#machineModes', 'shared');
+  const locked = await geometry();
+  equal('shared prime emits a disabled read, separate endpoints and two causal ticks',
+    locked.links.map(e => [e.rule, e.fired, e.tick]), [['A', true, 1], ['C', true, 2], ['C', false, 1], ['A', true, 2]]);
+  check('shared ticks descend vertically into different lanes',
+    locked.links[1].from[0] === locked.links[1].to[0] && locked.links[1].to[1] > locked.links[1].from[1] &&
+    locked.links[1].to[0] !== locked.links[3].to[0]);
+  await preset('oqr64-register');
+  const start = await geometry();
+  const mid = await page.evaluate(() => {
+    const api = window.__VIZ_API__;
+    // Advance the first animation frame deterministically, even under slow frames.
+    const raf = window.requestAnimationFrame, frames = [];
+    try {
+      window.requestAnimationFrame = fn => frames.push(fn);
+      api.setMode('2');
+      const now = performance.now() + 370;
+      for (const frame of frames.slice()) frame(now);
+      api.renderNow();
+      return api.geometry();
+    } finally { window.requestAnimationFrame = raf; }
+  });
+  await settle(page);
+  const end = await geometry();
+  check('the same cells travel continuously from the lattice to the ribbon', mid.progress > 0 && mid.progress < 1 &&
+    mid.sites.length === 64 && mid.sites.every(({ x, y, digit }, i) => {
+      const a = start.sites[i], b = end.sites[i];
+      return digit === a.digit && digit === b.digit && Math.hypot(x - a.x, y - a.y) > 0 &&
+        Math.hypot(x - b.x, y - b.y) > 0;
+    }));
+  const layouts = new Set();
+  for (const [index, view] of [...VIEWS, 'POSIT_CUT6', 'ORTHO_AST64'].entries()) {
+    await mode('#registerModes', index);
+    const { sites } = await geometry();
+    const marks = await page.evaluate(() => TRV.solids[0].marks().filter(m => m.kind === 'bead'));
+    const positions = sites.map(s => [Math.round(s.x), Math.round(s.y)].join(','));
+    layouts.add(positions.join('/'));
+    equal(view + ' makes all 64 flip-flops visible at distinct positions',
+      [sites.length, new Set(positions).size, marks.filter(m => !m.hidden).length], [64, 64, 64]);
+    equal(view + ' carries exactly one unchanged register', sites.map(s => s.digit).reverse().join(''),
+      BigInt(WORD).toString(2).padStart(64, '0'));
+    check(view + ' tracks the selected address', sites.every((s, i) => s.step === i) &&
+      (await state()).registerView === view);
+  }
+  equal('six distinct projections including both illustrative views', layouts.size, 6);
+  await mode('#registerModes', '4');
+  const cube = await geometry();
+  const bounds = await page.locator('#cv').boundingBox();
+  await page.mouse.click(bounds.x + cube.sites[42].x, bounds.y + cube.sites[42].y);
+  await settle(page);
+  equal('directly selecting address 42 shows all six one-bit neighbors', await readouts(),
+    [WORD, '42 → 0', '101010', '[43, 40, 46, 34, 58, 10]']);
+  await mode('#registerModes', '5');
+  equal('tree retains address 42 as the third cell of node 9', await readouts(),
+    [WORD, '42 → 0', '9 / 13', '12 × 5 + 4 = 64']);
+  await T.goto(BOOK, ID, '?lang=zh');
 }
 
 async function standaloneChecks(lang) {
@@ -214,6 +293,10 @@ async function embeddedChecks(lang) {
     equal(lang + ' embedded figure ' + id,
       [current.lang, current.preset, current.step, current.playing, await page.locator('html').getAttribute('data-figure'), await subtitle()],
       [lang, id, step, false, '1', expected]);
+    const still = await openStill(T, BOOK, ID, id, lang);
+    equal(lang + ' chapter still and matching live figure agree for ' + id,
+      await still.locator('#stageSub').textContent(), expected);
+    await still.context().close();
   }
   await choose('#tour', 'tour', 'next');
   equal(lang + ' figure tour wraps to the first experiment', (await state()).preset, CARDS[0].id);
@@ -227,6 +310,7 @@ T.context.on('request', request => {
 try {
   await T.goto(BOOK, ID, '?lang=zh');
   await exactChecks();
+  if (T.results.every(result => result.ok)) await diagramChecks();
   // Fail promptly on an invariant violation before running the more expensive rendering checks.
   if (T.results.every(result => result.ok)) {
     await stageFirstChecks(T, BOOK, ID, { solid: true });

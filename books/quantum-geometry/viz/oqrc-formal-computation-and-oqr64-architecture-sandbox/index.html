@@ -17,7 +17,7 @@
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo">OMEGA<span>//</span>OQRC-64</h1>
-      <p class="tagline"><span class="zh">同一组位怎样分组，决定了我们能读出什么。</span><span class="en">How you group the bits determines what you can read from them.</span></p>
+      <p class="tagline"><span class="zh">位可以重新排队，同一个字里的 0 和 1 始终不变。</span><span class="en">Regroup the bits and every zero and one stays intact.</span></p>
     </div>
     <div class="status">
       <span class="pill">§38.40 · A192</span>
@@ -44,7 +44,7 @@
           <span class="code">Posit[X] · 2048 → 42</span><span class="cn zh">保守扩域</span><span class="cn en">Conservative extension</span>
         </button>
         <button class="preset" type="button" data-preset="oqr64-register" aria-pressed="false">
-          <span class="code">u64 · 4</span><span class="cn zh">四视图寄存器</span><span class="cn en">Four register views</span>
+          <span class="code">u64 · 64</span><span class="cn zh">同一个字，四种读法</span><span class="cn en">One word, four readings</span>
         </button>
       </div>
       <p class="note" id="presetNote"></p>
@@ -59,8 +59,8 @@
   </aside>
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="-1">
-      <canvas class="fill" id="cv" data-aria-zh="可旋转的三维舞台" data-aria-en="Rotatable 3D stage"></canvas>
-      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
+      <canvas class="fill" id="cv" data-aria-zh="纤维、素数操作、见证与寄存器" data-aria-en="Fibers, prime operations, witnesses and register"></canvas>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span><output id="probe" aria-live="off"></output></div>
       <div class="hud-tr">
         <div id="machineModes" class="chips modes" role="group" data-aria-zh="规则实验" data-aria-en="Rule experiments" hidden>
           <button class="chip" type="button" data-mode="coprime" aria-pressed="true"><span class="zh">互素</span><span class="en">Coprime</span></button>
@@ -74,14 +74,22 @@
         </div>
         <div id="registerModes" class="chips modes" role="group" data-aria-zh="寄存器视图" data-aria-en="Register views" hidden>
           <button class="chip" type="button" data-mode="0" aria-pressed="true" aria-label="TENSOR_2C2C"><span class="zh">张量</span><span class="en">Tensor</span></button>
-          <button class="chip" type="button" data-mode="1" aria-pressed="false" aria-label="BILOCAL_Q64"><span class="zh">双局域</span><span class="en">Bilocal</span></button>
           <button class="chip" type="button" data-mode="2" aria-pressed="false" aria-label="PRIME_ZECK64">Zeck</button>
+          <button class="chip" type="button" data-mode="4" aria-pressed="false" aria-label="POSIT_CUT6"><span class="zh">真值立方</span><span class="en">Truth cube</span></button>
+          <button class="chip" type="button" data-mode="5" aria-pressed="false" aria-label="ORTHO_AST64"><span class="zh">语法树</span><span class="en">AST</span></button>
+          <button class="chip" type="button" data-mode="1" aria-pressed="false" aria-label="BILOCAL_Q64"><span class="zh">双局域</span><span class="en">Bilocal</span></button>
           <button class="chip" type="button" data-mode="3" aria-pressed="false" aria-label="SUPEROP_12x5"><span class="zh">超算符</span><span class="en">Superop</span></button>
         </div>
       </div>
       <div class="hud-bl" id="legend"></div>
       <button id="stageHandle" class="handle thumb-hide" type="button" role="slider" aria-valuemin="0"
         data-aria-zh="拖动手柄逐步查看" data-aria-en="Drag to scrub the current experiment"></button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="question"></h2><span id="answer"></span></div>
+        <canvas id="trace" aria-labelledby="question answer"></canvas>
+      </section>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" type="button" data-tour="prev" data-aria-zh="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -92,7 +100,7 @@
   <aside class="col side" id="evidence" data-aria-zh="读数和依据" data-aria-en="Readouts and evidence">
     <section class="panel sec">
       <h2><span class="zh">实时读数</span><span class="en">Live readouts</span><span id="lensReadout" class="aside">NUM</span></h2>
-      <dl class="readouts" id="readouts"></dl>
+      <dl class="ro readouts" id="readouts"></dl>
     </section>
     <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
   </aside>
@@ -105,7 +113,7 @@
       <span class="tau" id="tau"></span>
       <input id="time" type="range" min="0" max="7" step="1" value="0" data-aria-zh="当前步骤" data-aria-en="Current step">
     </div>
-    <div class="keys"><span class="zh">拖动图形旋转 · 拖动圆环步进</span><span class="en">Drag the model to orbit · drag the ring to scrub</span></div>
+    <div class="keys"><span class="zh">点选 · 拖动圆环步进</span><span class="en">Tap to select · drag the ring to scrub</span></div>
   </footer>
 </div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
@@ -121,7 +129,7 @@
     </p>
     <div class="basis">
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面用整数和位运算枚举纤维、规则轨迹、编码与有限见证。</span><span class="en">The page computes the fibers, rule traces, encoding and finite witnesses with integer and bit operations.</span></span></div>
-      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">舞台厚度用来呈现计数。四种类型视图在一个 64 位字上演示架构。</span><span class="en">Stage depths depict counts. Four typed views of one 64-bit word demonstrate the architecture.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">正文四视图为张量、双局域、Zeck 和超算符。另用六线真值立方和 13 节点树演示分组。00 隔栏只在图上，编码以 11 结束。波次表示规则依赖。</span><span class="en">The four chapter views are Tensor, Bilocal, Zeck and Superop. The six-wire truth cube and 13-node tree illustrate two additional groupings. The 00 fences are drawn outside the encoded fields, which end in 11. Waves depict rule dependencies.</span></span></div>
       <div class="lean argued"><span class="ok"><span class="zh">文献</span><span class="en">Literature</span></span><span><span class="zh">FRACTRAN 的通用性见 Conway。扩展变量的子句编码见 Tseitin。</span><span class="en">See Conway for FRACTRAN universality and Tseitin for clause encodings with extension variables.</span></span></div>
       <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">实际硬件的周期与吞吐量有待测量。P 与 NP 的关系仍是开放问题。</span><span class="en">Hardware cycle counts and throughput await measurement. The relation between P and NP remains open.</span></span></div>
       <div class="lean" data-axiom-free>

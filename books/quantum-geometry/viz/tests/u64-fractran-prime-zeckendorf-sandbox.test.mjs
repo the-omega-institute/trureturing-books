@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { cjkLeftovers, overflowX, session, settle, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
+import { cjkLeftovers, openStill, overflowX, session, settle, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'u64-fractran-prime-zeckendorf-sandbox';
@@ -14,7 +14,7 @@ const CODES = [
   { exponents: [87, 53, 32, 1, 0, 1], fields: ['1010101011', '010101011', '10101011', '011', '11', '011'], length: 35, value: COSMIC * 91n / 30n },
 ];
 const CARDS = [
-  { id: 'carry-free-bitboard', step: 3, max: 4, lead: '42 → 21', detail: '0x8040201008240201' },
+  { id: 'carry-free-bitboard', step: 3, max: 6, lead: '42 → 21', detail: '0x8040201008240201' },
   { id: 'smooth-gaps', step: 0, max: 3, lead: '[5, 7, 11, 13]', detail: / = 9$/u },
   { id: 'conway-fractran', step: 25, max: 25, lead: '15625', detail: /× 1\/3 · (Halt|停机)$/u },
   { id: 'klein64-zeckendorf', step: 42, max: 63, lead: '42 ↦ 20', detail: '101010₂ · 2 + 5 + 13 = 20' },
@@ -140,17 +140,16 @@ async function cardReadout(label, card) {
 }
 
 async function bitboardColors(label, step) {
-  // Inspect the top faces sent to the real scene, in board order, independently of mesh grouping.
-  const tiles = await page.evaluate(() => {
+  // Reconstruct each socket center from the actual solid, independently of batching.
+  const sockets = await page.evaluate(() => {
     const scene = TRV.solids[0];
     const poly = scene.poly;
-    const tops = [];
+    const centers = [];
     scene.poly = (key, mesh, style) => {
-      for (const face of mesh.faces) {
-        const points = face.map(i => mesh.vertices[i]);
-        if (points[0][2] < 0 || !points.every(p => p[2] === points[0][2])) continue;
-        const [x, y] = [0, 1].map(axis => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
-        tops.push({ x, y, color: style.color });
+      for (let k = 0; k < mesh.vertices.length; k += 16) {
+        const points = mesh.vertices.slice(k, k+16);
+        const center = [0, 1, 2].map(axis => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
+        centers.push({ center, color: ['cyan','magenta','violet','faint'].find(c => style.color === TRV.palette[c]) });
       }
       return poly(key, mesh, style);
     };
@@ -160,19 +159,27 @@ async function bitboardColors(label, step) {
     } finally {
       scene.poly = poly;
     }
-    const colors = tops.sort((a, b) => b.y - a.y || a.x - b.x).map(tile => tile.color);
-    return {
-      count: colors.length,
-      diagonal: colors.flatMap((color, i) => color === TRV.palette.violet ? [i] : []),
-      focus: colors.flatMap((color, i) => color === TRV.palette.magenta ? [i] : []),
-    };
+    return centers;
   });
+  const matrix = step === 3 || step === 4;
+  const colors = {};
+  for (const { center, color } of sockets) {
+    const address = matrix ? Math.round(3.5-center[1])*8 + Math.round(center[0]+3.5)
+      : center.reduce((sum, v, axis) => sum + ((v > 0 ? 8 : 0) + (v > Math.sign(v)*1.75 ? 1 : 0)) * 2**axis, 0);
+    colors[address] = color;
+  }
+  equal(label + ' 64 distinct addresses in ' + (matrix ? 'matrix' : 'eight micro-cubes'), [sockets.length, Object.keys(colors).length], [64,64]);
   const diagonal = step === 1 ? 0x4080102004080102n : 0x8040201008040201n;
-  equal(label + ' scene diagonal and permuted bit at step ' + step, tiles, {
-    count: 64,
-    diagonal: WORDS.filter(i => (diagonal & (1n << BigInt(i))) !== 0n),
-    focus: [[42, 43, 42, 21, 42][step]],
+  const expected = WORDS.map(i => {
+    if (step >= 5) {
+      const changed = step === 5 ? i <= 15 : i % 2 === 0;
+      if (changed) return i < 15 ? 'magenta' : 'cyan';
+      return i < 15 ? 'violet' : 'faint';
+    }
+    if ([42,43,42,21,42][step] === i) return 'magenta';
+    return (diagonal & (1n << BigInt(i))) !== 0n ? 'violet' : 'faint';
   });
+  equal(label + ' exact rendered bit values at step ' + step, WORDS.map(i => colors[i]), expected);
 }
 
 async function pauseWithSpace(label, target) {
@@ -207,7 +214,7 @@ async function controls(lang) {
     await settle(page);
   };
   equal(label + ' opens at the stopped bitboard transpose', await state(),
-    { preset: CARDS[0].id, lens: 'num', step: 3, max: 4, playing: false });
+    { preset: CARDS[0].id, lens: 'num', step: 3, max: 6, playing: false });
   equal(label + ' all five preset buttons exist', await page.locator('#presets [data-preset]').evaluateAll(nodes => nodes.map(n => n.dataset.preset)), CARDS.map(c => c.id));
   equal(label + ' 22 unique Lean evidence links', await page.evaluate(() => new Set(window.__VIZ_API__.leanGids).size), 22);
   await cardReadout(label, CARDS[0]);
@@ -235,15 +242,23 @@ async function controls(lang) {
   equal(label + ' second flip restores the bitboard', [ (await state()).step, ...(await readout()) ],
     [2, '43 → 42', '0x8040241008040201']);
   await bitboardColors(label, 2);
-  await page.locator('#now').press('End');
+  await jump(4);
   await settle(page);
   equal(label + ' timeline reaches second transpose', [(await state()).step, ...(await readout())],
     [4, '21 → 42', '0x8040241008040201']);
   await bitboardColors(label, 4);
+  for (const [step, word] of [[5, '0x0000000000008000'], [6, '0x5555555555552aaa']]) {
+    await page.selectOption('#operation', String(step));
+    await settle(page);
+    equal(label + ' value operation ' + step, [(await state()).step, (await readout())[1], await strip()], [step, word, ['0x0000000000007fff', '→', word]]);
+    await bitboardColors(label, step);
+  }
 
   await choose(CARDS[1].id);
   await cardReadout(label, CARDS[1]);
   equal(label + ' exact smooth lattice strip', await strip(), ['1', '2', '3', '4', '6', '8', '9', '12', '16']);
+  await jump(1);
+  equal(label + ' on-stage control tracks the selected lattice', await page.locator('#operation').inputValue(), '1');
   await jump(2);
   equal(label + ' Catalan gap readout', await readout(), ['9 − 8 = 1', '2³ · 3² · Δ = 1']);
   await jump(3);
@@ -280,11 +295,36 @@ async function controls(lang) {
 
   await choose(CARDS[3].id);
   await cardReadout(label, CARDS[3]);
+  const toggle = await page.evaluate(() => {
+    const cv = document.getElementById('cv');
+    const box = cv.getBoundingClientRect();
+    const hud = document.querySelector('.hud-tl');
+    const top = hud.offsetTop + hud.offsetHeight + 8;
+    const height = document.querySelector('#legend').offsetTop - top - 8;
+    return [box.left + box.width*(0.05 + 0.9*5.5/7), box.top + top + height*0.84];
+  });
+  await page.mouse.click(...toggle);
+  await settle(page);
+  equal(label + ' tap last chip turns 101010 into a collision', [(await state()).step, await page.locator('#probe').textContent()], [43, '(w & (w << 1)) = 2']);
   await jump(3);
   check(label + ' illegal word 3 is marked as adjacent ones', /3 · (Adjacent ones|含相邻的 1)/u.test((await readout())[0]));
   await choose(CARDS[4].id);
   for (const [i, code] of CODES.entries()) {
     await jump(i);
+    const rendered = await page.evaluate(() => {
+      const ctx = document.querySelector('#cv').getContext('2d');
+      const rows = new Map();
+      const fill = ctx.fillText;
+      ctx.fillText = (text, x, y, ...rest) => {
+        if (!rows.has(y)) rows.set(y, []);
+        rows.get(y).push(String(text));
+        fill.call(ctx, text, x, y, ...rest);
+      };
+      try { TRV.kit.flush(); } finally { ctx.fillText = fill; }
+      return [...rows.values()].filter(row => row.length >= 3).map(row => row.slice(1));
+    });
+    equal(label + ' every plotted field has a real terminator and only visual 00 spacers', rendered,
+      code.fields.map((field, axis) => [...field, ...(axis+1 < code.fields.length ? ['00'] : [])]));
     equal(label + ' PrimeZeck64 frame ' + i,
       [(await state()).step, ...(await readout()), await strip()],
       [i, code.length + (lang === 'en' ? ' bits' : ' 位'), '[' + code.exponents.join(', ') + ']',
@@ -369,6 +409,13 @@ try {
     }
     await page.setViewportSize({ width: 1440, height: 900 });
     await stageFirstChecks(T, BOOK, ID, { solid: true });
+    for (const card of CARDS) {
+      const still = await openStill(T, BOOK, ID, card.id, 'en');
+      const result = await still.evaluate(() => [window.__VIZ_API__.state.step, document.querySelector('#readout').textContent]);
+      check(card.id + ' static frame matches the chapter', result[0] === card.step &&
+        (card.lead instanceof RegExp ? card.lead.test(result[1]) : card.lead === result[1]), String(result));
+      await still.context().close();
+    }
   }
 } catch (error) {
   check('browser suite completes', false, error.stack || String(error));

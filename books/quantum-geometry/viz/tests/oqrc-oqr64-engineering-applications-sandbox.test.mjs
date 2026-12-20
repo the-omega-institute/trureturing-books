@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { playsAfter, session, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+import { openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'oqrc-oqr64-engineering-applications-sandbox';
@@ -15,53 +15,160 @@ const { page, check } = T;
 page.setDefaultTimeout(5000);
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
-const choose = (attribute, value) => page.locator('[data-' + attribute + '="' + value + '"]').click();
+const choose = async (attribute, value) => {
+  await page.locator('[data-' + attribute + '="' + value + '"]').click();
+  await settle(page);
+};
+const select = async (id, value) => {
+  await page.locator('#' + id).selectOption(String(value));
+  await settle(page);
+};
 const activePreset = () => page.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset');
 const readouts = () => page.locator('#readouts dd').allTextContents();
 const subtitle = () => page.locator('#stageSub').textContent();
-const scrub = (step) => page.locator('#lam').fill(String(step));
+const scrub = async step => {
+  await page.locator('#lam').fill(String(step));
+  await settle(page);
+};
+const snapshot = () => page.locator('#cv').evaluate(canvas => canvas.toDataURL());
+const bits = n => Array.from({ length: n }, (_, i) => i);
+const words = bits(64);
+const scalar = (w, gate) => {
+  const [a, b, c, d, e, f] = bits(6).map(i => Math.floor(w / 2 ** i) % 2);
+  return Boolean(gate & 2 ** (2 * a + b)) && c !== d && e !== f;
+};
+const hex = predicate => '0x' + BigInt('0b' + words.map(w => Number(predicate(w))).reverse().join(''))
+  .toString(16).toUpperCase().padStart(16, '0');
+
+async function tapTarget(index, word) {
+  const target = await page.evaluate(i => window.__VIZ_API__.getTargets().at(i), index);
+  const dx = word === undefined ? 0 : (word % 8 + 0.5) * target.pitch;
+  const dy = word === undefined ? 0 : ((word >> 3) + 0.5) * target.pitch;
+  await page.locator('#cv').click({ position: { x: target.x + dx, y: target.y + dy } });
+  await settle(page);
+}
 
 async function exactChecks() {
   await choose('preset', PRESETS[0]);
-  await page.locator('#experiment').selectOption('cnf');
+  await tapTarget(0);
+  equal('Tapping the low input changes 42 into 43', await page.locator('#sample').inputValue(), '43');
+  await tapTarget(0);
+  equal('Tapping twice restores 42', await page.locator('#sample').inputValue(), '42');
+  const audit = await page.evaluate(() => window.__VIZ_API__.mathAudit());
+  equal('Every even 6-bit input has one prefix witness, odd words have none', audit.posit.rows, words.map(word => {
+    const parity = n => word.toString(2).padStart(6, '0').slice(-n).split('').filter(v => v === '1').length % 2;
+    const raw = parity(6) === 0;
+    const code = bits(4).reduce((n, i) => n + 2 ** i * parity(i + 2), 0);
+    return { word, raw, witnesses: raw ? [code] : [] };
+  }));
+  await select('experiment', 'cnf');
   equal('Posit[X] 12-bit parity uses exactly 2048 raw and 42 extended clauses',
     [(await readouts())[5], await subtitle()], ['2048 → 42', 'NUM · 2048 → 42 clauses']);
 
   await choose('preset', PRESETS[1]);
+  equal('Static mask, active indices, agreement and popcount',
+    [audit.logicNet.classicalStaticMask64, audit.logicNet.activeIndices, audit.logicNet.agreement, audit.logicNet.popcount],
+    ['0x9009000000009009', [21, 22, 25, 26, 37, 38, 41, 42], 64, 8]);
   let rows = await readouts();
-  equal('LogicNet matches 64 / 64 scalar results with the exact prediction and static masks',
-    [rows[0], rows[3]], ['64/64 · eight active samples',
-      '0x0000066006600000\n& 0x9009000000009009\n= 0x0000000000000000']);
+  equal('Network returns the certified mask and no static false positives', rows.slice(0, 4),
+    ['64 / 64', '8', '0', '0x0000066006600000']);
+  await tapTarget(-1, 21);
+  equal('Output bit selects the same sample across all planes', await page.locator('#sample').inputValue(), '21');
+  const baseline = await snapshot();
+  for (const gate of bits(16)) {
+    await select('gate', gate);
+    rows = await readouts();
+    equal('Gate ' + gate + ' on all 64 input triples matches scalar evaluation',
+      [rows[0], rows[3]], [words.filter(w => scalar(w, gate) === scalar(w, 6)).length + ' / 64', hex(w => scalar(w, gate))]);
+  }
+  check('Changing the hidden gate repaints the activation planes', baseline !== await snapshot());
+  await select('gate', 6);
+  for (const layer of bits(5)) {
+    await scrub(layer);
+    const plane = (w, k) => [1, 2].includes(Math.floor(w / 4 ** k) % 4);
+    check('Network plane ' + layer + ' mask', (await subtitle()).endsWith(hex(w => layer < 3 ?
+      plane(w, layer) : bits(layer - 1).every(k => plane(w, k)))));
+  }
+  await select('experiment', 'features');
+  for (const layer of bits(6)) {
+    await scrub(layer);
+    check('Feature ' + layer + ' packs the entire input universe', (await subtitle()).endsWith(hex(w => (w >> layer) % 2)));
+  }
+  for (const [mode, masks] of [['flip', ['8040201008040201', '4080102004080102', '8040201008040201']],
+    ['transpose', ['0000040000000000', '0000000000200000', '0000040000000000']]]) {
+    await select('experiment', mode);
+    for (const [i, mask] of masks.entries()) {
+      await scrub(i);
+      check(mode + ' step ' + i + ' is a reversible bit permutation', (await subtitle()).endsWith(mask));
+    }
+  }
 
   await choose('preset', PRESETS[2]);
   rows = await readouts();
-  const supportMasks = rows[3].split('\n\n').map(transaction => transaction.split('\n')[2].split('/').at(-1));
-  equal('M_QR transaction support masks', supportMasks, ['0x05', '0x12', '0x0C']);
-  equal('M_QR disjoint orders agree and the second wave commits',
-    [rows[4], rows[6]], ['[2, 1, 2, 2, 1, 1] = [2, 1, 2, 2, 1, 1]', '[2, 1, 0, 3, 1, 1]']);
+  equal('Wave masks separate disjoint updates from the shared 5', rows.slice(4), [
+    '0x05 · 0x12 · 0x0C', '0x00 · 0x04', 'Exclusive, independent slots']);
+  await tapTarget(0);
+  equal('Select the first wave transfer on its lane', JSON.parse((await readouts())[0]), [2, 2, 2, 2, 0, 1]);
+  const expected = {
+    ab: [2, 1, 0, 3, 1, 1], ba: [2, 1, 0, 3, 1, 1], ac: [2, 2, 0, 3, 0, 1], ca: [2, 2, 2, 2, 0, 1],
+    smallAB: [1, 1, 1, 2], smallBA: [1, 1, 1, 2], smallAC: [1, 3, 0, 1], smallCA: [1, 2, 1, 1], addition: [0, 0, 9]
+  };
+  for (const [mode, final] of Object.entries(expected)) {
+    await select('experiment', mode);
+    equal('Final pool after ' + mode, JSON.parse((await readouts())[0]), final);
+    if (mode === 'ab' || mode === 'ba') {
+      await scrub(2);
+      equal('Wave 1 commutes in order ' + mode, JSON.parse((await readouts())[0]), [2, 1, 2, 2, 1, 1]);
+    }
+    if (mode === 'ca') {
+      await scrub(1);
+      equal('Insufficient 5 slots skip the entire transaction', (await readouts()).slice(0, 2), ['[3, 2, 1, 2, 0, 1]', 'tx₃ skipped']);
+    }
+  }
 
   await choose('preset', PRESETS[3]);
   rows = await readouts();
-  equal('Cayley position, slope, second derivative and signed curvature',
-    rows[0], '[1, 0, -1, -1]');
-  equal('Octree obstacle and clear-path summaries are disjoint', [rows[4], rows[5]],
-    ['0x00FFFFFFFFFFFFFF → 0x7F', '0x1800000000000000\n0x80 & 0x7F = 0x00 · 64 fine voxels skipped']);
-  await page.locator('#experiment').selectOption('collision');
-  equal('Octree collision reaches exactly voxel 10', [(await readouts())[6], await subtitle()],
-    ['0x0000000000000400\n0x02 & 0x7F = 0x02\n0x0000000000000400 → bit 10',
-      'NUM · O & P = 0x0000000000000400']);
+  equal('Exact jet at t=1 and clear octree path', rows.slice(0, 5),
+    ['[1, 0, -1, -1]', '[1, 0, -1/2]', '0x7F', '0x80', 'All 64 skipped']);
+  equal('Exact obstacle and clear path words', [audit.cayley.obstacle, audit.cayley.safe.word],
+    ['0x00FFFFFFFFFFFFFF', '0x1800000000000000']);
+  await select('experiment', 'collision');
+  equal('Octree collision reaches exactly voxel 10', [(await readouts())[4], await subtitle()],
+    ['0x0000000000000400 → bit 10', 'NUM · O & P = 0x0000000000000400']);
+  await select('experiment', 'jet');
+  equal('Jet arc coefficients', await subtitle(), 'NUM · z = [1, 0, -1/2]');
+  await select('experiment', 'rotation');
+  check('32 rational rotations preserve the unit sphere', audit.cayley.rotation.length === 33 &&
+    audit.cayley.rotation.every(p => p.normSquared === '1') && (await subtitle()).endsWith('1 · 32 / 32'));
 
   await choose('preset', PRESETS[4]);
-  const widths = [];
-  for (const mode of ['cosmic', 'forceFull', 'forceElided']) {
-    await page.locator('#experiment').selectOption(mode);
-    await scrub(1);
-    widths.push(await subtitle());
+  for (const [mode, width] of Object.entries({ cosmic: 30, forceFull: 20, forceElided: 12, hub: 17, stepped: 35 })) {
+    await select('experiment', mode);
+    rows = await readouts();
+    equal('PrimeZeck64 ' + mode + ' uses the canonical width', await subtitle(), 'NUM · ' + width + ' bits');
+    if (mode.startsWith('force')) {
+      equal('Signed force fields and decoding in ' + mode, [rows[3].split(' | ').join(''), rows[5]],
+        ['001100111011' + (mode === 'forceFull' ? '11111111' : ''), '[1, 1, -2, 0, 0, 0, 0]']);
+    }
   }
-  equal('PrimeZeck64 uses 30 / 20 / 12 bits for the smooth number and two force encodings',
-    widths, ['NUM · 30 bits', 'NUM · 20 bits', 'NUM · 12 bits']);
-  equal('PrimeZeck64 restores all seven signed force exponents after elision',
-    (await readouts())[6], '[1, 1, -2, 0, 0, 0, 0]');
+  await select('experiment', 'routes');
+  const oqr = await snapshot();
+  for (const i of bits(8)) {
+    await scrub(i);
+    equal('Workload ' + i + ' takes its dedicated track', (await readouts())[0], i < 5 ? 'OQR-64' : 'Scalar / FP');
+  }
+  check('Changing the workload switches the highlighted lane', oqr !== await snapshot());
+}
+
+async function stillChecks() {
+  for (const [i, preset] of PRESETS.entries()) {
+    const shot = await openStill(T, BOOK, ID, preset, 'en');
+    const values = await shot.locator('#readouts dd').allTextContents();
+    equal('Published still ' + preset, values[[0, 3, 0, 2, 0][i]],
+      ['64 / 64', '0x0000066006600000', '[2, 1, 0, 3, 1, 1]', '0x7F', '20 / 44'][i]);
+    equal(preset + ' has one key and up to six other readings', [await shot.locator('#readouts .key').count(), values.length <= 7], [1, true]);
+    await shot.context().close();
+  }
 }
 
 async function tourChecks(label) {
@@ -78,11 +185,11 @@ async function controlChecks(label, lang) {
       await activePreset()], [lang === 'zh' ? 'zh-CN' : 'en', PRESETS, PRESETS[0]]);
   const sample = page.locator('#sample');
   equal(label + ' sample picker offers all 64 words', await sample.locator('option').count(), 64);
-  await sample.selectOption('0');
+  await select('sample', 0);
   equal(label + ' sample 0 shows its even parity and unique zero witness',
     [await sample.inputValue(), ...(await readouts()).slice(1, 4)],
     ['0', lang === 'zh' ? '000000 · 偶校验' : '000000 · even', '[0, 0, 0, 0, 0]', '[0, 0, 0, 0]']);
-  await sample.selectOption('1');
+  await select('sample', 1);
   equal(label + ' odd sample 1 shows no witness', (await readouts())[3], '∅');
 
   const architecture = page.locator('#architecture');
@@ -105,9 +212,9 @@ async function controlChecks(label, lang) {
   check(label + ' play advances the slider', await playsAfter(page, () => play.click()));
   await rewind.click();
   equal(label + ' rewind stops playback and resets the step',
-    [await play.getAttribute('aria-pressed'), await page.locator('#tau').textContent()], ['false', '0 / 3']);
+    [await play.getAttribute('aria-pressed'), await page.locator('#tau').textContent()], ['false', '0 / 4']);
   await scrub(2);
-  equal(label + ' scrubber moves to step two', await page.locator('#tau').textContent(), '2 / 3');
+  equal(label + ' scrubber moves to step two', await page.locator('#tau').textContent(), '2 / 4');
 
   const handle = page.locator('#stageHandle');
   await handle.click();
@@ -132,7 +239,8 @@ try {
   await T.goto(BOOK, ID, '?lang=en');
   await exactChecks();
   if (T.results.every(result => result.ok)) {
-    await stageFirstChecks(T, BOOK, ID, { solid: true });
+    await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[3] } });
+    await stillChecks();
     for (const [size, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
       await page.setViewportSize({ width, height });
       for (const lang of ['zh', 'en']) {

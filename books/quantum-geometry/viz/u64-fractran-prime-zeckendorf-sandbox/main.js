@@ -184,11 +184,13 @@ function mathAudit() {
 export { flipMicroX64, swapMM64, noAdjacentOnes, packPrimeZeck64, unpackPrimeZeck64, primeZeckTransition, mathAudit };
 
 const BIT_WORD = DIAGONAL | bit(42);
+// Use the same fifteen trailing ones for the two value operations.
+const SAMPLE = 0x7fffn;
 const BIT_FRAMES = [
   BIT_WORD, flipMicroX64(BIT_WORD), flipMicroX64(flipMicroX64(BIT_WORD)),
-  swapMM64(BIT_WORD), swapMM64(swapMM64(BIT_WORD))
+  swapMM64(BIT_WORD), swapMM64(swapMM64(BIT_WORD)), SAMPLE + 1n, SAMPLE ^ EVEN_X
 ];
-const BIT_FOCUS = [42, 42 ^ 1, 42, transposeIndex(42), 42];
+const BIT_FOCUS = [42, 42 ^ 1, 42, transposeIndex(42), 42, 15, 0];
 const BIT_DIAGONALS = [DIAGONAL, flipMicroX64(DIAGONAL), DIAGONAL, DIAGONAL, DIAGONAL];
 const PAIR_SYMBOLS = ['2³ · 3²', '2¹⁹ · 3¹²'];
 const PRESETS = {
@@ -196,12 +198,12 @@ const PRESETS = {
     title: ['免进位位棋盘', 'Carry-free bitboard'],
     note: ['对角脊在转置下不动，第 42 位移到第 21 位。', 'The transpose fixes the diagonal and moves bit 42 to bit 21.'],
     model: ['两组三轴坐标交换，寄存器的容量保持 64 位。', 'Swapping the two triples of axes leaves the register at 64 bits.'],
-    max: 4, still: 3, rate: 1.25,
-    choices: [['原字', 'Input'], ['微观 X', 'Micro-X'], ['再翻转', 'Flip again'], ['转置', 'Transpose'], ['再转置', 'Transpose again']]
+    max: BIT_FRAMES.length - 1, still: 3, rate: 0.52,
+    choices: [['原字', 'Input'], ['微观 X', 'Micro-X'], ['再翻转', 'Flip again'], ['转置', 'Transpose'], ['再转置', 'Transpose again'], ['加一', 'ADD +1'], ['异或偶位', 'XOR even bits']]
   },
   'smooth-gaps': {
     title: ['光滑格与空洞', 'Smooth lattice and gaps'],
-    note: ['青色是 2ᵃ3ᵇ，品红凹格标出与 6 互素的空洞。', 'Cyan marks 2ᵃ3ᵇ. Magenta recesses mark the holes coprime to 6.'],
+    note: ['青色是 2ᵃ3ᵇ，品红空圈标出与 6 互素的空洞。', 'Cyan marks 2ᵃ3ᵇ. Magenta rings mark the holes coprime to 6.'],
     model: ['两个指数轴生成格点，四个空洞引出新的素数轴。', 'Two exponent axes generate the lattice. The four holes supply new prime axes.'],
     max: 3, still: 0, rate: 1,
     choices: [['空洞', 'Holes'], ['指数格', 'Exponent lattice'], ['幂差', 'Power gap'], ['音差', 'Comma']]
@@ -215,36 +217,27 @@ const PRESETS = {
   },
   'klein64-zeckendorf': {
     title: ['Klein64 齐肯多夫双射', 'Klein64–Zeckendorf bijection'],
-    note: ['64 个候选字中，21 个无相邻 1 的字凸起。', 'The 21 words without adjacent ones rise above the 64-word board.'],
+    note: ['点击下方的六位字。只要相邻两位都是 1，就会碰撞。', 'Tap a digit below the grid. Neighboring ones collide.'],
     model: ['剔除相邻的 1，再用斐波那契权重标记余下的字。', 'Exclude neighboring ones, then label each surviving word by Fibonacci weights.'],
     max: WORD_BITS - 1, still: PAULI, rate: 12,
     choices: [['字 0', 'Word 0'], ['字 3', 'Word 3'], ['字 42', 'Word 42'], ['字 63', 'Word 63']]
   },
   'prime-zeck64': {
     title: ['PrimeZeck64 编码', 'PrimeZeck64 coding'],
-    note: ['逐行低位优先读取。品红标记每轴追加的 1 位。', 'Read each row low bit first. Magenta marks the extra bit per prime axis.'],
+    note: ['每行从低位读到首个 11 即换轴。虚线 00 仅示意隔板，不占位。', 'Read low bits first. The first 11 closes each field. Dashed 00 spacers cost no bits.'],
     model: ['每根素数轴占一个可变宽字段，末尾的空轴从字中省去。', 'Each prime axis takes a variable-width field. Trailing zero axes use no space.'],
     max: CODES.length - 1, still: 2, rate: 1,
     choices: [['2730', '2730'], ['76 位十进制数', '76-digit integer'], ['乘以 91/30', 'Apply 91/30']]
   }
 };
 
-function boardPoint(i, width = 8, rows = width, pitch = 8 / width) {
-  return [
-    (i % width - (width - 1) / 2) * pitch,
-    ((rows - 1) / 2 - Math.floor(i / width)) * pitch
-  ];
-}
-
-const BOX_FACES = [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
-function addBox(mesh, x, y, width, depth, low, high) {
-  const a = x - width / 2, b = x + width / 2;
-  const c = y - depth / 2, d = y + depth / 2;
-  const start = mesh.vertices.length;
-  mesh.vertices.push([a, c, low], [b, c, low], [b, d, low], [a, d, low],
-    [a, c, high], [b, c, high], [b, d, high], [a, d, high]);
-  for (const face of BOX_FACES) mesh.faces.push(face.map((index) => start + index));
-}
+// Coordinates of the eight macro centers and of a micro vertex use the same axis order.
+const vertex = (i) => [0, 1, 2].map(axis => ((i >> axis) & 1) - 0.5);
+const crystal = words.map(i => vertex(i >> 3).map((v, axis) => 3.5 * v + vertex(i)[axis]));
+const matrix = words.map(i => [(i & 7) - 3.5, 3.5 - (i >> 3), 0]);
+const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
+const flat = step => step === 3 || step === 4;
+const view = step => flat(step) ? [-0.08, 1.19] : [-0.58, 0.90];
 
 function start(TRV) {
   const { kit, L } = TRV;
@@ -260,19 +253,32 @@ function start(TRV) {
   let lens = 'num';
   let drag = null;
   let cachedReadout = '';
-  const view = [-0.14, 1.02];
-  let stretch = 1;
-  const worldPoint = ([x, y, z]) => [x * stretch, y, z];
-  const options = { canvas: $('cv'), yaw: view[0], pitch: view[1], onChange: () => paint() };
+  const P = TRV.palette;
+  const operation = $('operation');
+  const targets = new Map();
+  const hitAreas = [];
+  let summary = '', progress = 1, move, source;
+  const options = { canvas: $('cv'), wheel: false, onPick: () => presetId !== ids[0], onChange: () => paint() };
   const sc = kit.solid(stage, options);
   const paint = kit.painter(draw, [stage, title.parentElement, legend]);
 
+  let lastStep = 0;
   const clock = kit.clock({
     range, play: $('play'), label: $('tau'), rangeStep: '1', step: 1, keys: false,
     format: (value, max) => Math.floor(value) + ' <small>/ ' + max + '</small>',
     onChange: (value) => {
       // Show the same completed step in the integer slider and on the stage.
       range.value = String(Math.floor(value));
+      const step = Math.floor(value);
+      if (step !== lastStep) {
+        move?.cancel();
+        source = lastStep;
+        progress = 0;
+        if (presetId === ids[0] && flat(step) !== flat(source)) sc.view(view(step), 500);
+        const duration = presetId === ids[0] ? (step === 5 ? 1500 : 700) : 170;
+        move = kit.tween(TRV.still ? 0 : duration, (t) => { progress = t; sc.refresh(); });
+      }
+      lastStep = step;
       sc.refresh();
     }
   });
@@ -297,8 +303,12 @@ function start(TRV) {
     clock.pause();
     clock.setMax(preset.max, true);
     clock.rate = preset.rate;
+    lastStep = preset.still;
+    move?.cancel();
+    progress = 1;
     clock.set(preset.still);
-    sc.view(view, 0);
+    source = preset.still;
+    sc.view(view(preset.still), 0);
     const values = id === 'conway-fractran' ? [0, 'previous', 'next', preset.max]
       : id === 'klein64-zeckendorf' ? [0, 3, PAULI, 63] : preset.choices.map((_, i) => i);
     choices.replaceChildren(...preset.choices.map(([zh, en], i) => {
@@ -317,6 +327,8 @@ function start(TRV) {
     sc.refresh();
   }
 
+  operation.addEventListener('change', () => seek(Number(operation.value)));
+
   function seek(value) {
     if (!Number.isFinite(value)) return;
     clock.pause();
@@ -327,190 +339,329 @@ function start(TRV) {
     return Math.floor(clock.t);
   }
 
-  function addLabel(key, point, value, accent = '') {
-    if (TRV.thumbMode) return;
-    const world = worldPoint(point);
-    const projected = sc.p(world);
-    if (projected[0] < 12 || projected[0] > sc.W - 12 ||
-        projected[1] < 40 || projected[1] > sc.H - 22) return;
-    sc.tag(key, world, String(value), 'num tile-label ' + accent);
-  }
-
-  function drawBitboard(tile) {
-    const step = currentStep();
+  function drawBitboard(step, width, height, top) {
+    const face = flat(step);
+    const fold = Number(flat(source)) + (Number(face) - Number(flat(source))) * progress;
+    const points = crystal.map((v, i) => mix(v, matrix[i], fold));
+    // Fit the projected vertices at the current angle, with room for the moving bit.
+    const { yaw, pitch } = sc.cam;
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const span = fn => 2 * Math.max(...points.map(p => Math.abs(fn(...p)))) + 1.15;
+    const unit = Math.min((width - 16) / span((x, y) => x*c - y*s),
+      height / span((x, y, z) => (x*s + y*c)*Math.sin(pitch) + z*Math.cos(pitch)));
+    options.cy = (top + height / 2) / stage.clientHeight;
+    options.radius = unit / Math.min(width, stage.clientHeight);
+    sc.begin();
     const focus = BIT_FOCUS[step];
-    const mirror = transposeIndex(focus);
-    let anchor;
+    const changed = SAMPLE ^ BIT_FRAMES[step];
+    const front = Math.floor(progress * 15);
+    const groups = new Map();
     for (const i of words) {
-      const [x, y] = boardPoint(i);
-      const top = hasBit(BIT_FRAMES[step], i) ? 0.62 : 0.04;
-      const color = i === focus ? 'magenta' : hasBit(BIT_FRAMES[step], i) ? (hasBit(BIT_DIAGONALS[step], i) ? 'violet' : 'cyan') : 'dim';
-      tile(color, x, y, 0.94, 0.94, -0.16, top);
-      if (i === focus) anchor = [x, y, top + 0.10];
-      if (i === mirror && i !== focus) addLabel('mirror', [x, y, top + 0.04], i);
-    }
-    if (step >= 3) {
-      const [x, y] = boardPoint(mirror);
-      sc.line([[x, y, 0.13], [x, y, 1.10], [anchor[0], anchor[1], 1.10], anchor].map(worldPoint),
-        { color: TRV.palette.magenta, width: 2, dash: [5, 4] });
-    }
-    return anchor;
-  }
-
-  function drawSmooth(tile) {
-    const step = currentStep();
-    const lattice = step === 1;
-    const gap = GAPS[step === 3 ? 1 : 0];
-    const showPowers = step >= 2;
-    const side = lattice ? 5 : 4;
-    if (showPowers) {
-      // The posts compare each exact value to the larger power on a common scale.
-      return gap.map((value, i) => {
-        const x = (2 * i - 1) * 2;
-        const top = 0.3 + 1.4 * value / gap[1];
-        tile(i ? 'magenta' : 'cyan', x, 0, 3.7, 7.1, -0.15, top);
-        addLabel('power-' + i, [x, 0, top + 0.05], value);
-        return [x, 1.9, top + 0.14];
-      })[1];
-    }
-    let anchor;
-    for (let i = 0; i < side * side; i++) {
-      const n = i + 1;
-      const point = lattice ? SMOOTH.find(({ a, b }) => a === i % side && b === Math.floor(i / side))
-        : SMOOTH.find(({ value }) => value === n);
-      const hole = !lattice && HOLES.includes(n);
-      const top = point ? 0.65 : hole ? -0.25 : 0.02;
-      const [x, y] = boardPoint(i, side);
-      const width = 7.7 / side;
-      tile(point ? 'cyan' : hole ? 'magenta' : 'dim', x, y, width, width, -0.37, top);
-      if (point || hole) addLabel('smooth-' + i, [x, y, top + 0.06], point ? point.value : n);
-      if (i === (lattice ? 0 : HOLES[0] - 1)) anchor = [x + 0.56, y - 0.31, top + 0.12];
-    }
-    return anchor;
-  }
-
-  function drawFractran(tile) {
-    const step = currentStep();
-    const exponents = TRACE[step].exponents;
-    const previous = TRACE[Math.max(0, step - 1)].exponents;
-    const exponentLevels = 7;
-    let activeAxis = exponents.findIndex((n, i) => n > previous[i]);
-    if (activeAxis < 0) activeAxis = exponents.findIndex((n, i) => n !== previous[i]);
-    if (activeAxis < 0) activeAxis = 0;
-    let anchor;
-    PRIMES.forEach((prime, axis) => {
-      const x = (axis - 2.5) * 1.28;
-      const exponent = Number(exponents[axis]);
-      const old = Number(previous[axis]);
-      for (let level = 0; level < exponentLevels; level++) {
-        const y = (level - 3) * 1.04;
-        const present = level <= exponent;
-        const top = level === 0 ? 0.13 : present ? 0.48 + level * 0.13 : 0.02;
-        const color = level === 0 ? 'violet' : level > exponent && level <= old ? 'magenta' : present ? 'cyan' : 'dim';
-        tile(color, x, y, 1.18, 0.96, -0.14, top);
-        if (axis === activeAxis && level === exponent) anchor = [x, y, top + 0.16];
+      const [x, y, z] = points[i];
+      const toggled = step >= 5 && hasBit(changed, i) && (step === 6 || i <= front);
+      const on = hasBit(step >= 5 && !toggled ? SAMPLE : BIT_FRAMES[step], i);
+      const role = step >= 5 ? (toggled ? (on ? 'cyan' : 'magenta') : on ? 'violet' : 'faint')
+        : i === focus ? 'magenta' : hasBit(BIT_DIAGONALS[step], i) ? 'violet' : 'faint';
+      const r = (role === 'faint' ? 0.154 : 0.228) + fold * 0.232;
+      const h = r * (1 - fold * 0.7);
+      if (!groups.has(role)) {
+        groups.set(role, { vertices: [], faces: [] });
+        targets.set(role, []);
       }
-      addLabel('axis-' + prime, [x, -3.12, 0.28], prime, 'c-vi');
-    });
-    return anchor;
+      targets.get(role).push({
+        text: i + ' = 8 × ' + (i >> 3) + ' + ' + (i & 7) + (step >= 5 ?
+          '   ·   ' + Number(hasBit(SAMPLE, i)) + ' → ' + Number(hasBit(BIT_FRAMES[step], i)) : '   ↔   ' + transposeIndex(i)),
+        step: i === 21 ? 3 : i === 42 ? 4 : i === 43 ? 1 : undefined
+      });
+      // An eight-sided socket at each address, separated even in the unfolded view.
+      const { vertices, faces } = groups.get(role);
+      const start = vertices.length;
+      for (const dz of [-h, h]) for (let j = 0; j < 8; j++) {
+        const a = Math.PI * (j + 0.5) / 4;
+        vertices.push([x + r*Math.cos(a), y + r*Math.sin(a), z + dz]);
+      }
+      const rim = words.slice(0, 8).map(j => j + start);
+      faces.push(rim.slice().reverse(), rim.map(j => j + 8));
+      rim.forEach((v, j) => {
+        const w = rim[(j + 1) % 8];
+        faces.push([v, w, w + 8, v + 8]);
+      });
+      if (face && i % 9 === 0 && !TRV.thumbMode && sc.unit * Math.sin(pitch) > 28) {
+        sc.tag('spine' + i, [x, y, z + h + 0.02], String(i), 'digit');
+      }
+    }
+    for (const [role, mesh] of groups) sc.poly(role, mesh, { color: P[role], edges: P.panelEdge });
+
+    if (face) {
+      for (let k = 0; k < 8; k++) {
+        sc.line([points[8*k], points[8*k + 7]], { color: P.dim, alpha: 0.33 });
+        sc.line([points[k], points[k + 56]], { color: P.dim, alpha: 0.33 });
+      }
+      sc.line([points[0], points[63]], { color: P.violet, width: 4, glow: 1 });
+      const start = points[transposeIndex(focus)];
+      const end = points[focus];
+      const path = words.map(i => {
+        const t = i / 63, p = mix(start, end, t);
+        p[2] += 0.22 + 0.53 * Math.sin(t * Math.PI);
+        return p;
+      });
+      sc.line(path, { color: P.magenta, width: 3, dash: [6, 4] });
+      sc.arrow(path[48], path[58], { color: P.magenta, width: 3 });
+      if (progress < 1) sc.bead(path[Math.round(63 * progress)], { color: P.amber, r: 0.14 });
+      if (!TRV.thumbMode) sc.tag('mirror', path[0], String(transposeIndex(focus)), 'num tile-label backed');
+    } else {
+      for (const i of words) for (const axis of [1, 2, 4]) {
+        if (i & axis) continue;
+        const parallel = axis === 1 && (step === 1 || step === 2);
+        sc.line([points[i], points[i | axis]], {
+          color: parallel ? P.cyan : P.dim, width: parallel ? 2.6 : 1.4, alpha: parallel ? 1 : 0.58
+        });
+        if (parallel && progress < 1) {
+          const t = step === 1 ? progress : 1 - progress;
+          sc.bead(mix(points[i], points[i | axis], t), { r: 0.072, color: P.cyan });
+        }
+      }
+      if (step === 5) {
+        if (front > 0) sc.line(points.slice(0, front + 1), { color: P.magenta, width: 3.5 });
+        sc.ring(points[front], { normal: sc.facing(), r: 0.38, color: P.amber });
+      } else if (step === 6) {
+        for (let i = 0; i < 64; i += 8) {
+          sc.fan([0, 2, 6, 4].map(k => points[i+k]), { fill: P.cyan, alpha: 0.18 });
+        }
+      }
+    }
+    if (TRV.still && !TRV.thumbMode) sc.tag('pick', points[focus], String(focus), 'num tile-label backed', { occlude: false });
+    sc.end();
+    handle.textContent = focus;
+    return sc.p(points[focus]);
   }
 
-  function drawKlein(tile) {
-    const step = currentStep();
-    let anchor;
+  function drawPlot(step, width, height, top) {
+    const g = kit.plot($('cv'), { x: [0, width], y: [height, 0], pad: [0, 0, top, stage.clientHeight - top - height] });
+    const label = (x, y, text, color = P.ink, size = 15) => g.text(x, y, String(text), color, { size, align: 'center', base: 'middle' });
+    const hit = (x, y, w, h, text, step) => hitAreas.push({ x, y: y + top, w, h, text, step });
+    const small = height < 290 || width < 430;
+    const size = small ? 12 : 16;
+    const left = width * 0.05;
+    const span = width - left * 2 - (small && ['smooth-gaps', 'conway-fractran'].includes(presetId) ? 22 : 0);
+    const anchor = (x, y) => [x, y + top];
+
+    if (presetId === 'smooth-gaps') {
+      if (step >= 2) {
+        const [a, b] = GAPS[step - 2];
+        const start = left + 10, end = width - start;
+        const low = end - (end - start) * (b - a) / b;
+        const bar = (y, x, value, color) => {
+          g.line([[start, y], [x, y]], color, { width: small ? 7 : 12 });
+          label(start + 38, y - 21, value, color, size);
+        };
+        bar(0.20 * height, low, a, P.cyan);
+        bar(0.42 * height, end, b, P.magenta);
+        // Magnify only the exact nonzero interval between the two endpoints.
+        const y = 0.77 * height;
+        g.poly([[low, height*0.48], [end, height*0.48], [width*0.84, y], [width*0.16, y]], P.violet,
+          { alpha: 0.11, stroke: P.violet });
+        g.line([[width*0.16, y], [width*0.84, y]], P.violet, { width: 3 });
+        label(width/2, y+21, 'Δ = ' + (b-a), P.ink, size);
+        return anchor(width * 0.16, y);
+      }
+      const lattice = step === 1;
+      const pos = i => [left + (i % (lattice ? 5 : 4) + 0.5) * span / (lattice ? 5 : 4),
+        height * (lattice ? 0.8 - 0.3 * Math.floor(i/5) : 0.14 + 0.24 * Math.floor(i/4))];
+      const r = Math.min(span / 12, height * 0.092);
+      if (lattice) {
+        for (const {a, b} of SMOOTH) {
+          const i = a + 5*b;
+          if (a) g.line([pos(i-1), pos(i)], P.cyan, { alpha: 0.46, width: 2 });
+          if (b) g.line([pos(i-5), pos(i)], P.cyan, { alpha: 0.46, width: 2 });
+        }
+        label(width/2, height*0.95, '× 2 →', P.cyan, size);
+        label(left+4, height*0.35, '↑ ×3', P.cyan, size);
+      }
+      for (let i = 0; i < (lattice ? 15 : 16); i++) {
+        const n = i + 1;
+        const point = SMOOTH.find(p => lattice ? p.a + 5*p.b === i : p.value === n);
+        if (!point && lattice) continue;
+        const [x, y] = pos(i);
+        const hole = !lattice && HOLES.includes(n);
+        const color = point ? P.cyan : hole ? P.magenta : P.faint;
+        g.dot(x, y, color, r, { ring: !point, width: hole ? 3 : 1.5 });
+        if (hole) g.dot(x, y, color, r * 1.16, { ring: true, alpha: 0.38 });
+        label(x, y, point ? point.value : n, point ? P.void : hole ? color : P.dim, size);
+        hit(x, y, r*2, r*2, point ? point.value + ' = 2^' + point.a + ' × 3^' + point.b :
+          'gcd(' + n + ', 6) = ' + (hole ? 1 : n % 2 ? 3 : 2), point ? 1-step : undefined);
+      }
+      return anchor(width - 22, height * 0.13);
+    }
+
+    if (presetId === 'conway-fractran') {
+      const previous = TRACE[Math.max(0, step - 1)].exponents;
+      const dx = span / 6, dy = height / 8.7;
+      const r = Math.min(dx * 0.27, dy * 0.36);
+      PRIMES.forEach((prime, axis) => {
+        const x = left + dx * (axis + 0.5);
+        const count = Number(TRACE[step].exponents[axis]);
+        const old = Number(previous[axis]);
+        label(x, 0.55 * dy, count, P.ink, size);
+        label(x, 8.15 * dy, prime, P.violet, size);
+        g.rect(x-dx*0.41, dy, x+dx*0.41, dy*7.55, P.violet, { alpha: 0.05, stroke: P.lineHot });
+        for (let k = 1; k <= 6; k++) {
+          const y = dy * (7.8 - k);
+          const removed = k > count && k <= old;
+          const color = removed ? P.magenta : k <= count ? P.cyan : P.faint;
+          g.dot(x, y, color, r, { ring: k > count, width: removed ? 2 : 1, alpha: k <= Math.max(old, count) ? 1 : 0.45 });
+          if (removed) g.line([[x-r, y+r], [x+r, y-r]], color, { width: 2 });
+          if (k <= count && k > old) g.dot(x, y, P.cyan, r * (1.6 - progress*0.35), { ring: true });
+        }
+        hit(x, 4.25 * dy, dx, 6.5 * dy, prime + '^' + old + ' → ' + prime + '^' + count);
+      });
+      return anchor(width - 19, dy * 0.55);
+    }
+
+    if (presetId === 'klein64-zeckendorf') {
+      const dx = span / 8, dy = height * 0.73 / 8;
+      const r = Math.min(dx, dy) * 0.37;
+      for (const i of words) {
+        const x = left + (i%8 + 0.5)*dx, y = ((i>>3)+0.5)*dy;
+        const valid = noAdjacentOnes(BigInt(i));
+        const value = zeckSum(BigInt(i), 6);
+        g.dot(x, y, valid ? P.cyan : P.faint, r, { ring: !valid, alpha: valid ? 1 : 0.56 });
+        if (valid && r > 9) label(x, y, value, P.void, Math.min(size, r));
+        if (i === step) g.dot(x, y, P.amber, r*1.27, { ring: true, width: 2 });
+        hit(x, y, dx, dy, i + ' · ' + i.toString(2).padStart(6, '0') + '₂' + (valid ? ' ↦ ' + value : L(' · 含 11', ' · contains 11')), i);
+      }
+      const y = height*0.84, w = span / 7;
+      const bits = step.toString(2).padStart(6, '0');
+      for (let i = 0; i < 6; i++) {
+        const x = left + (i + 0.5)*w;
+        const set = bits[i] === '1', collision = set && (bits[i-1] === '1' || bits[i+1] === '1');
+        const color = collision ? P.magenta : set ? P.cyan : P.faint;
+        if (set && bits[i-1] === '1') g.line([[x-w*0.6, y], [x-w*0.4, y]], P.magenta, { width: 4 });
+        const h = Math.min(height*0.064, w*0.39);
+        g.rect(x-w*0.4, y-h, x+w*0.4, y+h, color, { stroke: color, alpha: set ? 1 : 0.07 });
+        label(x, y, bits[i], set ? P.void : P.ink, size);
+        label(x, height*0.96, POWERS[5-i], set ? color : P.dim, size);
+        hit(x, y, w, h*2, bits[i] + ' × ' + POWERS[5-i], step ^ (1 << (5-i)));
+      }
+      return anchor(left + 6.5*w, y);
+    }
+
+    const code = CODES[step];
+    const dy = height / code.fields.length;
+    const dx = Math.min(span / (Math.max(...code.fields.map(field => field.length)) + 5), dy*0.68);
+    const x0 = left + 2.85*dx;
+    let offset = 0;
+    code.fields.forEach((field, axis) => {
+      const y = (axis+0.5)*dy;
+      const h = Math.min(dx*0.54, dy*0.31);
+      const end = x0 + field.length*dx;
+      label(left+dx*1.25, y, PRIMES[axis] + '^{' + code.exponents[axis] + '}', P.ink, size+2);
+      g.rect(x0-0.11*dx, y-h-2, end+0.11*dx, y+h+2, P.cyan, { stroke: P.lineHot, alpha: 0.05 });
+      for (let i = 0; i < field.length; i++, offset++) {
+        const x = x0 + (i + 0.5)*dx;
+        const set = field[i] === '1';
+        const color = i === field.length-1 ? P.magenta : set ? P.cyan : P.faint;
+        g.rect(x-dx*0.43, y-h, x+dx*0.43, y+h, color, { alpha: set ? 1 : 0.13 });
+        label(x, y, field[i], set ? P.void : P.dim, size);
+        hit(x, y, dx, h*2, 'p = ' + PRIMES[axis] + ' · ' + field + ' · b' + offset + ' = ' + field[i]);
+      }
+      // The bracket covers the payload's last one and the appended one. Dashed
+      // spacers are outside this boundary, never part of the physical stream.
+      g.line([[end-1.92*dx, y+h+2], [end-1.92*dx, y+h+6], [end-0.08*dx, y+h+6], [end-0.08*dx, y+h+2]], P.magenta);
+      if (axis < code.fields.length - 1) {
+        g.rect(end+dx*0.45, y-h, end+dx*1.95, y+h, P.violet, { stroke: P.violet, fill: false, dash: [3, 4] });
+        label(end+dx*1.2, y, '00', P.violet, size-1);
+      }
+    });
+    return anchor(width - 21, height - dy/2);
+  }
+
+  function drawStrip(step) {
+    const cv = $('timeline');
+    if (!cv.clientWidth) return;
+    const g = kit.plot(cv, { x: [0, 64], y: [0, 2], pad: [0, 0, 1, 1] });
+    if (presetId === 'conway-fractran') {
+      PRIMES.forEach((_, axis) => TRACE.forEach(({ exponents }, k) => {
+        if (exponents[axis]) g.rect(k*64/26, axis/3, (k+0.93)*64/26, (axis+0.82)/3, P.cyan, { alpha: 0.35 + Number(exponents[axis])/10 });
+      }));
+      g.vline((step+0.5)*64/26, P.amber, { width: 3 });
+      return;
+    }
+    if (presetId === 'carry-free-bitboard') {
+      const input = step >= 5 ? SAMPLE : BIT_FRAMES[Math.max(0, step-1)];
+      for (const i of words) {
+        const a = hasBit(input, i), b = hasBit(BIT_FRAMES[step], i);
+        g.rect(i, 1.07, i+0.84, 1.9, a ? P.violet : P.faint, { alpha: a ? 1 : 0.28 });
+        g.rect(i, 0.10, i+0.84, 0.93, b ? P.cyan : a ? P.magenta : P.faint, { alpha: a || b ? 1 : 0.28 });
+      }
+      return;
+    }
+    if (presetId === 'prime-zeck64') {
+      let pos = 0;
+      for (const field of CODES[step].fields) {
+        for (let i = 0; i < field.length; i++, pos++) {
+          g.rect(pos, 0.2, pos+0.85, 1.8, i === field.length-1 ? P.magenta : P.cyan, { alpha: field[i] === '1' ? 1 : 0.24 });
+        }
+      }
+      for (; pos < 64; pos++) g.rect(pos, 0.2, pos+0.85, 1.8, P.faint);
+      return;
+    }
+    if (presetId === 'smooth-gaps') {
+      for (let i = 0; i < 16; i++) {
+        const color = HOLES.includes(i+1) ? P.magenta : SMOOTH.some(p => p.value === i+1) ? P.cyan : P.faint;
+        g.rect(4*i, 0.32, 4*i+3.7, 1.68, color, { alpha: 0.75 });
+        g.text(4*i+1.85, 1, String(i+1), P.void, { align: 'center', base: 'middle', size: 11 });
+      }
+      return;
+    }
     for (const i of words) {
       const valid = noAdjacentOnes(BigInt(i));
-      const [x, y] = boardPoint(i);
-      const top = valid ? 0.47 + Number(zeckSum(BigInt(i), 6)) / 38 : 0.02;
-      tile(valid ? 'cyan' : 'dim', x, y, 0.94, 0.94, -0.16, top);
-      if (i === step) anchor = [x, y, top + 0.14];
+      g.rect(i, 0.2, i+0.85, valid ? 1.8 : 0.6, i === step ? P.amber : valid ? P.cyan : P.faint, { alpha: 1 });
     }
-    return anchor;
-  }
-
-  function drawCode(tile) {
-    const code = CODES[currentStep()];
-    let anchor;
-    let pos = 0;
-    code.fields.forEach((field, axis) => {
-      const [x, y] = boardPoint(pos);
-      drawBitField(field, axis);
-      if (sc.W >= 420) addLabel('field-' + axis, [x - 0.21, y + 0.24, 0.69], PRIMES[axis], 'c-vi');
-    });
-
-    function drawBitField(field, axis) {
-      for (let i = 0; i < field.length; i++, pos++) {
-        const [x, y] = boardPoint(pos);
-        const end = i === field.length - 1;
-        const set = field[i] === '1';
-        const top = end ? 0.90 : set ? 0.57 : 0.19;
-        tile(end ? 'magenta' : axis % 2 ? 'violet' : 'cyan', x, y, 0.94, 0.94, -0.16, top);
-        if (pos === code.length - 1) anchor = [x, y, top + 0.16];
-      }
-    }
-
-    for (; pos < WORD_BITS; pos++) {
-      const [x, y] = boardPoint(pos);
-      tile('dim', x, y, 0.94, 0.94, -0.16, 0.02);
-    }
-    return anchor;
-  }
-
-  const scenes = [drawBitboard, drawSmooth, drawFractran, drawKlein, drawCode];
-
-  function fitBoard() {
-    const W = stage.clientWidth, H = stage.clientHeight;
-    // Widen the spacing between register columns in short, wide frames.
-    // The bit coordinates and row-major order stay the same.
-    const pitch = view[1], yaw = view[0];
-    const top = TRV.thumbMode ? 12 : title.parentElement.offsetTop + title.parentElement.offsetHeight + 8;
-    const bottom = TRV.thumbMode ? 12 : H - legend.offsetTop + 9;
-    const usable = Math.max(40, H - top - bottom);
-    stretch = kit.clamp(W / usable * 0.85, 1, 3.1);
-    const xSpan = 8.2 * (stretch * Math.cos(yaw) - Math.sin(yaw));
-    const ySpan = 8.2 * (Math.cos(yaw) - stretch * Math.sin(yaw)) * Math.sin(pitch) + 2.2 * Math.cos(pitch);
-    const unit = Math.min(Math.max(24, W - 34) / xSpan, usable / ySpan);
-    options.cx = 0.5;
-    options.cy = (top + usable / 2 + unit * 0.47 * Math.cos(pitch)) / H;
-    options.radius = unit / Math.min(W, H);
   }
 
   function draw() {
     syncReadout();
-    fitBoard();
-    const groups = new Map();
-    const tile = (color, x, y, width, depth, low, high) => {
-      if (!groups.has(color)) groups.set(color, { vertices: [], faces: [] });
-      addBox(groups.get(color), x * stretch, y, width * stretch, depth, low, high);
-    };
-    sc.begin();
-    tile('dim', 0, 0, 8.06, 8.06, -0.60, -0.38);
-    const anchor = scenes[ids.indexOf(presetId)](tile);
-    for (const [name, mesh] of groups) {
-      sc.poly(name, mesh, { color: TRV.palette[name], edges: false });
-    }
-    sc.end();
-    const [x, y] = sc.p(worldPoint(anchor));
-    handle.hidden = TRV.still || (!drag && (x < 16 || x > sc.W - 16 || y < 38 || y > legend.offsetTop - 12));
+    const top = TRV.thumbMode ? 10 : title.parentElement.offsetTop + title.parentElement.offsetHeight + 8;
+    const height = Math.max(36, (TRV.thumbMode ? stage.clientHeight : legend.offsetTop) - top - 8);
+    const solid = presetId === ids[0];
+    sc.active(solid);
+    targets.clear();
+    hitAreas.length = 0;
+    handle.textContent = '↔';
+    const step = currentStep();
+    const [x, y] = (solid ? drawBitboard : drawPlot)(step, stage.clientWidth, height, top);
+    handle.hidden = TRV.still || (!drag && (x < 16 || x > stage.clientWidth - 16 || y < top || y > legend.offsetTop - 12));
     if (!handle.hidden) {
       handle.style.left = x + 'px';
       handle.style.top = y + 'px';
     }
+    drawStrip(step);
   }
 
   function renderReadout(step) {
-    const legendBit = ['凸起 = 1', 'Raised = 1'];
     switch (presetId) {
       case 'carry-free-bitboard': {
-        const from = step === 1 ? 42 : step === 2 ? 43 : step === 3 ? 42 : step === 4 ? transposeIndex(42) : 42;
+        if (step >= 5) {
+          const add = step === 5;
+          const count = words.filter(i => hasBit(SAMPLE ^ BIT_FRAMES[step], i)).length;
+          return {
+            lead: count + L(' 位变化', ' bits changed'), label: add ? 'ADD +1' : 'XOR',
+            detail: hex(BIT_FRAMES[step]),
+            caption: '0x7fff ' + (add ? '+ 1' : 'XOR ' + hex(EVEN_X)),
+            strip: [hex(SAMPLE), '→', hex(BIT_FRAMES[step])],
+            legend: [['mg', '清零', '1 → 0'], ['cy', '置位', '0 → 1'], ['vi', '保留 1', 'Unchanged 1']]
+          };
+        }
+        const from = BIT_FOCUS[Math.max(0,step - 1)];
         const movement = step === 0 ? 'idx = 8m + ℓ' : from + ' → ' + BIT_FOCUS[step];
         return {
           lead: movement, detail: hex(BIT_FRAMES[step]),
           label: L('当前寄存器字', 'Current register word'),
           caption: movement + ' · ' + hex(BIT_FRAMES[step]) + '\n' +
             L('对角脊', 'Diagonal') + ' ' + hex(BIT_DIAGONALS[step]),
-          strip: [hex(EVEN_X), hex(DIAGONAL)],
-          legend: [['vi', '对角脊', 'Diagonal'], ['cy', ...legendBit], ['mg', '重排位', 'Permuted bit']]
+          strip: [hex(BIT_FRAMES[Math.max(0, step-1)]), '→', hex(BIT_FRAMES[step])],
+          legend: [['vi', step === 1 ? '换位后的脊' : '对角脊', step === 1 ? 'Shifted spine' : 'Diagonal'], ['mg', '重排位', 'Permuted bit']]
         };
       }
       case 'smooth-gaps': {
@@ -550,7 +701,7 @@ function start(TRV) {
           detail: step === PAULI ? binary + '₂ · ' + PAULI_WEIGHTS.join(' + ') + ' = ' + sum : binary + '₂',
           caption: lead + (step === PAULI ? ' · ' + PAULI_WEIGHTS.join(' + ') + ' = ' + sum : ''),
           strip: Array.from(binary).reverse().map((b, i) => b + ' × ' + POWERS[i]),
-          legend: [['cy', '21 个合法字', '21 valid words'], ['dm', '含相邻的 1', 'Adjacent ones']]
+          legend: [['cy', '21 个合法字', '21 valid words'], ['mg', '相邻的 1', 'Adjacent ones']]
         };
       }
       case 'prime-zeck64': {
@@ -564,7 +715,7 @@ function start(TRV) {
             (step === 0 ? ' (' + (code.length - code.terminators) + '+' + code.terminators + ')' : '') +
             ' · [' + code.exponents.join(', ') + ']',
           strip: code.fields.map((field, i) => PRIMES[i] + ' · ' + field),
-          legend: [['cy', '指数负载', 'Exponent payload'], ['vi', '相邻字段', 'Alternate field'], ['mg', '追加位', 'Terminator'], ['dm', '空位', 'Free']]
+          legend: [['cy', '指数负载', 'Exponent payload'], ['mg', '追加位', 'Terminator'], ['vi', '00 仅为示意', '00 guide only']]
         };
       }
     }
@@ -577,12 +728,33 @@ function start(TRV) {
     cachedReadout = key;
     const preset = PRESETS[presetId];
     const data = renderReadout(step);
-    title.textContent = L(...preset.title);
+    summary = {
+      [ids[0]]: () => step === 5 ? L('进位从 0 跨到 15', 'Carry runs from bit 0 to bit 15')
+        : step === 6 ? L('仅翻转每组中 X = 0 的值', 'Toggle X = 0 in every cluster')
+        : BIT_FOCUS[step] + ' = 8 × ' + (BIT_FOCUS[step] >> 3) + ' + ' + (BIT_FOCUS[step] & 7),
+      [ids[1]]: () => step === 1 ? L('向右乘 2，向上乘 3', 'Right ×2 · Up ×3') : step === 0 ? '2ᵃ × 3ᵇ ≤ 16' : PAIR_SYMBOLS[step - 2],
+      [ids[2]]: () => data.detail,
+      [ids[3]]: () => '(w & (w << 1)) = ' + (step & (step << 1)),
+      [ids[4]]: () => 'LSB → MSB · ' + L('11 封口', '11 ends a field')
+    }[presetId]();
+    inspect(null);
+    operation.hidden = presetId !== ids[0] && presetId !== ids[1];
+    if (!operation.hidden) {
+      operation.replaceChildren(...preset.choices.map((names, i) => new Option(L(...names), String(i))));
+      operation.value = String(step);
+    }
+    title.textContent = presetId === ids[0] ? (flat(step) ? L('转置 · 8 × 8', 'Transpose · 8 × 8') : 'FORTRAN · 2³ × 2³') : L(...preset.title);
     $('stageDetail').textContent = lens === 'model' ? L(...preset.model) : data.caption;
     $('readout').textContent = data.lead;
     $('readoutLabel').textContent = data.label;
     $('readoutDetail').textContent = data.detail;
-    $('stripTitle').textContent = L('精确读数', 'Exact readout');
+    $('stripTitle').textContent = L(...[
+      ['上方输入，下面哪些位变了？', 'Input above · Which bits changed below?'],
+      ['1 至 16 中还缺哪些数？', 'Which values are missing from 1–16?'],
+      ['每步还剩哪些素数？', 'Which primes remain at each step?'],
+      ['64 个候选字中哪些合法？', 'Which of the 64 words are legal?'],
+      ['低位在左，还剩多少位？', 'Low bit first · How much room is left?']
+    ][ids.indexOf(presetId)]);
     $('stripData').replaceChildren(...data.strip.map((value) => {
       const item = document.createElement('code');
       item.textContent = value;
@@ -599,6 +771,43 @@ function start(TRV) {
     jumps.set(step, true);
   }
 
+  // Resolve a face in its batched mesh. Leave drags and pinches to the orbit camera.
+  let tap;
+  function inspect(event) {
+    let item;
+    if (event && !TRV.still && !event.target.closest('button, select')) {
+      if (sc.active()) {
+        const hit = sc.hit(event);
+        if (hit) item = targets.get(hit.id)?.[Math.floor(hit.face / 10)];
+      } else {
+        const box = $('cv').getBoundingClientRect();
+        item = hitAreas.find(({ x, y, w, h }) => Math.abs(event.clientX - box.left - x) <= w/2 &&
+          Math.abs(event.clientY - box.top - y) <= h/2);
+      }
+    }
+    const value = item?.text ?? summary;
+    if ($('probe').textContent !== value) $('probe').textContent = value;
+    stage.classList.toggle('inspecting', Boolean(item));
+    return item;
+  }
+  stage.addEventListener('pointerdown', (event) => {
+    tap = event.isPrimary && event.button === 0 && !event.target.closest('button, select') ?
+      [event.pointerId, event.clientX, event.clientY] : null;
+    inspect(null);
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (tap && Math.hypot(event.clientX - tap[1], event.clientY - tap[2]) > 5) tap = null;
+    if (!event.buttons && event.pointerType !== 'touch') inspect(event);
+  });
+  stage.addEventListener('pointerleave', (event) => { if (event.pointerType !== 'touch') inspect(null); });
+  stage.addEventListener('pointercancel', () => { tap = null; });
+  stage.addEventListener('pointerup', (event) => {
+    if (tap?.[0] !== event.pointerId) return;
+    tap = null;
+    const item = inspect(event);
+    if (item?.step != null) seek(item.step);
+  });
+
   handle.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
     event.preventDefault();
@@ -608,7 +817,7 @@ function start(TRV) {
   });
   handle.addEventListener('pointermove', (event) => {
     if (!drag || drag.pointer !== event.pointerId) return;
-    const travel = Math.max(100, sc.W * 0.62);
+    const travel = Math.max(100, stage.clientWidth * 0.62);
     const delta = (event.clientX - drag.x) + (drag.y - event.clientY);
     seek(drag.step + delta * clock.max / travel);
   });
