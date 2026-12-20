@@ -45,7 +45,7 @@ The $8\times8$ rational operator $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$ gives
    \end{bmatrix}_{8 \times 8} \;=\; \underbrace{\mathbf{\Omega}_{\mathrm{diag}}(\boldsymbol{\psi})}_{\mathbf{8}_{\mathrm{GR}}\text{ metric core}} \;+\; (1 - \eta)\underbrace{\mathbf{\Omega}_{\mathrm{off}}(\boldsymbol{\psi})}_{\mathbf{56}_{\mathrm{QM}}\text{ coherent shell}}.
    $$
 
-   The two matrix sectors are orthogonal in the Hilbert–Schmidt inner product. The model uses the eight populations as clock and volume weights and the coherences as interference amplitudes. Converting the populations into proper times or volumes requires an independent calibration.
+   The two matrix sectors are orthogonal in the Hilbert–Schmidt inner product. The model uses the eight populations as clock and volume weights and the coherences as interference amplitudes. Converting the populations into proper times or volumes requires an independent calibration. The common factor $1-\eta$ has a testable consequence. Take all eight amplitudes equal to $1$ and consider the seven phase classes of [§38.33.4](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md#sec-ch38-33-4). Hold the first six factors at $1/2$ and vary the seventh. The predictions at $z$ and $z'$ differ by $(z-z')X^{\otimes3}/8$, where $X$ exchanges $0$ and $1$. Tracing out any bit erases the difference because $\operatorname{Tr}X=0$. Keep all three and multiply the signs of the three $X$ measurements. Their product has mean $z$. The single-parameter model predicts $1/2$, while the seven-class model permits $[1/4,1]$ (hand derivation).
 
 | Orthogonal sector of $\mathbf{\Omega}$ | Slots and `Chair44` count | Response to $\eta$ | Interpretation in the finite model |
 | :--- | :---: | :---: | :--- |

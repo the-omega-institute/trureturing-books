@@ -195,6 +195,25 @@ We verify every quantitative identity of this section directly in float-free exa
 2. **Explicit $\mathbb{F}_{16}$ Frobenius Root Check, Invertible $\mathcal{B}_4$ Basis Bijection, and Complete Von Staudt Prime Enumeration**: In $\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$, $\zeta^4 = \zeta + 1$ yields $(\zeta^2+\zeta)^4 = \zeta^8 + \zeta^4 = (\zeta^2+1) + (\zeta+1) = \zeta^2+\zeta$, confirming that $z^4 + z = 0$ cuts out the exact $4$-element subfield $\{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\} \cong \mathbb{F}_4$ (masks $m \in \{0, 1, 6, 7\}$); evaluating $\mathcal{B}_4(b_3,b_2,b_1,b_0) = (b_3\oplus b_0,\, b_2\oplus b_0,\, b_2\oplus b_1\oplus b_0,\, b_1\oplus b_0)$ across all four roots yields $0 \mapsto 0 = 5\cdot 0$, $1 \mapsto 15 = 5\cdot 3$, $6 \mapsto 5 = 5\cdot 1$, and $7 \mapsto 10 = 5\cdot 2$ (with $\mathcal{B}_4^{-1}\circ\mathcal{B}_4 = \mathrm{id}_{\mathbb{F}_2^4}$), under which $\mathbb{F}_2 = \{0, 1\}$ ($z^2 + z = 0$) lands directly on $\{0, 15\} = \{5\cdot 0_4, 5\cdot 3_4\}$; meanwhile, the positive divisors $d \in \{1, 2, 3, 4, 6, 12\}$ of $12$ give candidates $d + 1 \in \{2, 3, 4, 5, 7, 13\}$, and discarding the sole composite $4 = 2^2$ leaves $\{2, 3, 5, 7, 13\}$ with product $2 \times 3 \times 5 \times 7 \times 13 = 42 \times 65 = 2730 = \mathtt{0xAAA}_{16}$ (and antipodal twin $T_{\mathrm{pair}}(21,21) = T_{\mathrm{axis}}(21,21) = 21 \times 65 = 1365 = \mathtt{0x555}_{16}$, $2730 + 1365 = 4095 = \mathtt{0xFFF}_{16}$).
 :::
 
+**What do the twelve arcs miss?** Adjacent spherical octants differ in one sign. Draw a vertex for each octant and an edge for each shared arc. The result is a cube. Label its vertices by three bits. The twelve edges sample just three kinds of difference, one for each bit flip. Suppose we also measure the three kinds of face diagonal. Can we predict coherence along a body diagonal?
+
+Consider a testable model (MODEL). Fix all eight populations and retain the XOR translations from the preceding section. Drop the seven-cycle symmetry and the requirement that all eight chairs use the same matrix. Let the factor multiplying $E_{ij}$ be $\exp(-t r_s)$ with $s=i\oplus j$ and $r_0=0$. This divides the $56$ off-diagonal entries into seven classes of eight. For each nonzero three-bit mask $m$, apply an independent phase flip at rate $w_m/2$. The phase on address $i$ is $(-1)^{m\cdot i}$, with the dot product taken modulo two. When $m\cdot s=1$, a flip changes the entry by minus twice its value. Hence
+
+$$
+r_s=\sum_{m\cdot s=1}w_m,\qquad
+4w_m=-\sum_{s=1}^7(-1)^{m\cdot s}r_s\quad(m\ne0).
+$$
+
+A short count gives the inverse (hand derivation). Each mask reverses four signs. Two distinct nonzero masks reverse exactly two signs in common. The signed sum keeps four copies of the selected weight and cancels two positive against two negative copies of every other weight. Exchanging differences and masks gives the same count, so substitution recovers every rate. Write $A_m=-\sum_{s=1}^6(-1)^{m\cdot s}r_s$. Nonnegativity of the seven weights gives exactly four lower bounds and three upper bounds,
+
+$$
+\max_{m\cdot7=1}(-A_m)\le r_7\le\min_{m\ne0,\ m\cdot7=0}A_m .
+$$
+
+If the left endpoint exceeds the right, the data rule out this model. If the first six rates are all $1$, masks with an odd number of ones give $4w_m=r_7$, and the remaining nonzero masks give $4w_m=2-r_7$. Every point in $0\le r_7\le2$ is attainable. At $t=\log 2$ the six classes retain half their coherence, while a simultaneous flip of all three bits can retain anything from $1/4$ to $1$. The incidence of the twelve arcs leaves the choice of dynamics open.
+
+**What can a snapshot tell us?** Try $r_7=3$. Put $q=e^{-t}$ and arrange the retention factors in the matrix $C_{ij}=q^{r_{i\oplus j}}$. Applying it to the eight Walsh sign vectors gives eigenvalues $1+6q+q^3$, $1-q^3$ (fourfold) and $1-2q+q^3$ (threefold). At $q=1/2$ all are positive. Dividing them by eight gives the mixing probabilities of the eight phase gates. Earlier, at $q=3/4$, the last eigenvalue is $-5/64$. Even a uniform superposition would then give an output with a negative eigenvalue. A valid channel at one instant therefore need not give a valid exponential trajectory (hand derivation).
+
 ::: {.problem #prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling title="Parameter-Free Lindblad Generator Selection on the 4096 Superoperator Space and Dynamical Bernoulli–Modular Coupling of 0xAAA = 2730 (OPEN)"}
 The three-tier self-referential squaring radix and $4096$ *Yilin* superoperator model $\mathfrak{T}_{2\text{-}4\text{-}16}$ (`MODEL`) points honestly toward two unresolved open problems at the intersection of discrete quantum-channel theory and arithmetic physics (`OPEN`; cf. [@prob-ch38-inverse-problem-reconstruction-and-macroscopic-recoherence] and [@prob-ch38-chair44-gauge-field-continuum-and-klein-unfolding]):
 
