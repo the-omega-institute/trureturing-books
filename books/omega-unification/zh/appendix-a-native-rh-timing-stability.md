@@ -91,3 +91,43 @@ ML\,\Delta^{(\alpha+2)/3}
        \bigl[\log\log(1/\Delta)\bigr]^{(\alpha-4)/3}.
 $$
 取 $R=K[\Delta\log\log(1/\Delta)]^{-1/3}$，其中固定的 $K$ 足够大。每个子区间的纵坐标宽度为 $\asymp_B\Delta R^3$。主计数项增量为常数倍的 $K^3\log R/\log\log R$，大于临界线定理下的 $O(\log R/\log\log R)$ 端点计数误差。所以每个子区间都能选一个实际纵坐标。其至少为 $R^{-2}$ 阶的参考质量足以容纳 $\delta=c_\alpha L R^{-1-\alpha}$ 的改动。相同的仿射抵消给出至少为 $ML\Delta^2R^{4-\alpha}$ 阶的有限部分差。确定两个界之间的精确阶仍需要实际零点间距的信息。 [Carneiro、Chandee 与 Milinovich，定理 2](https://arxiv.org/pdf/1309.1526#page=2)
+
+## 保留网格原点时的谱恢复
+
+`ARGUED` 沿同样的原生门路径运行，令 $W\in(a,b]$ 为一段弧的用时。给定 $W$，首次换门时间 $T$ 在 $[0,W]$ 上均匀分布。独立均匀选取 $U\in[0,\Delta)$ 作为网格原点。把连续两个换门时刻向上取整并取差，保留这个差 $Y$ 和 $U$。固定任意 $0<\Delta<a$，$(U,Y)$ 的精确联合律确定 $W$ 的完整分布 $Q$。再由 $\gamma=\beta/\sqrt{W^2-a^2}$ 恢复固有时谱权重。
+
+对网格单元 $(k\Delta,(k+1)\Delta)$ 定义
+$$
+H_k(u)=\Pr\bigl(Y\ge(k+1)\Delta\mid U=u\bigr),\qquad 0\le u<\Delta.
+$$
+单元内的用时写作 $w=k\Delta+r$。给定 $w,u$，事件发生于 $T$ 模 $\Delta$ 落在 $(u-r,u)$ 中，端点的概率为零。$[0,w]$ 中的 $k$ 个完整周期贡献长度 $kr$。最后长为 $r$ 的区间贡献周期三角函数
+$$
+\tau_r(u)=\sum_{j\in\mathbb Z}\bigl(r-|u+j\Delta-r|\bigr)_+.
+$$
+因此给定 $w,u$ 的条件概率为 $(kr+\tau_r(u))/w$。当 $w\le k\Delta$ 时条件概率为零，当 $w\ge(k+1)\Delta$ 时为一。于是每个 $H_k$ 连续，联合分布也确定它在每个单独相位处的值。
+
+将开单元上的 $dQ(w)/w$ 平移 $-k\Delta$，得到 $(0,\Delta)$ 上的测度 $\eta_k$。把它视作长度为 $\Delta$ 的圆上的测度，原点质量为零。记映射 $r\mapsto2r\bmod\Delta$ 为 $D$。对周期三角函数按分布求导两次，得到
+$$
+H_k''=\eta_k((0,\Delta))\delta_0-2\eta_k+D_*\eta_k.
+$$
+该导数来自周期化前 $0,r,2r$ 三处的斜率变化。令 $\zeta_k=\eta_k-\eta_k((0,\Delta))\delta_0$。由 $D(0)=0$，右侧等于 $(D_*-2I)\zeta_k$。推送算子在有限带符号测度的总变差范数下范数至多为一，因此 Neumann 级数在总变差下收敛并给出
+$$
+\zeta_k=-\frac12\sum_{j=0}^\infty 2^{-j}D_*^{\,j}H_k''.
+$$
+限制在原点之外，平移回原位置并乘以 $w$，即得开单元中的 $Q$。求网格点 $k\Delta$ 的质量时，从 $\Pr(Y=k\Delta)$ 中扣除已恢复的开单元贡献。对齐到网格点的真实用时，其记录差恒为 $k\Delta$。由于支撑有界，反演只涉及有限个单元和对齐点。
+
+对两种谱律，恢复出的开单元测度 $\eta_k$ 之差的总变差至多等于 $H_k''$ 之差的总变差。这由逆算子范数求和再限制测度得到。这里的误差范数作用于相位概率的二阶导数。若另以实数绝对时间保存首个取整时间戳，则该时间戳的分布为 $T+E$，其中 $E$ 独立且在 $[0,\Delta]$ 上均匀。其密度为 $(F_T(x)-F_T(x-\Delta))/\Delta$，其中 $F_T$ 为 $T$ 的分布函数。对 $x,x-\Delta,\ldots$ 作有限望远镜求和可恢复每个 $x\ge0$ 处的 $F_T(x)$。再用首次换门公式恢复 $Q$。
+
+### 从相位概率得到稳定性上界
+
+考虑两条谱律，其带符号谱差 $\nu$ 在固定截断点以上满足 $\int_{\gamma>G}\gamma\,d|\nu|\le LG^{-\alpha}$。令 $\epsilon$ 为全部网格阈值对应的相位概率曲线之差的一致范数最大值。固定 $\Delta,B,L,\alpha$，当 $\epsilon$ 足够小时，同步有限部分 $J_B=C_B/B$ 的变化满足
+$$
+|\Delta J_B|=O_{B,\Delta,\alpha}\!\left(
+M L^{2/(\alpha+2)}\epsilon^{\alpha/(2\alpha+4)}
+\right).
+$$
+证明中把分数 $f(w)=Ba^2/(w\sqrt{w^2-a^2})$ 在 $w\le w_G=W(G)$ 截成常数 $f(w_G)$，记作 $f_G$。截断对 $\Delta J_B/M$ 的代价至多为 $LG^{-\alpha}$。节点分数 $f_G(Y)$ 对网格原点平均后的条件期望为线性插值 $I_\Delta f_G$。因边际概率由相邻的平均阈值之差得到，且相关阈值只有有限个，该期望之差为 $O_{B,\Delta}(\epsilon G)$。
+
+第 $k$ 个单元内缺少的分数是 $\psi_k(r)=w[f_G(w)-I_\Delta f_G(w)]$ 对 $\eta_k$ 的积分，其中 $w=k\Delta+r$。$\psi_k$ 在两个端点为零。其周期延拓满足 $\|\psi_k\|_\infty=O_{B,\Delta}(G)$ 与 $\|\psi_k''\|_{\rm TV}=O_{B,\Delta}(G^3)$。具体地说，截断分数在曲线部分的斜率模至多为 $G^3$ 阶，正曲率的积分也有同样的阶。截断接点和周期单元端点的导数跳跃亦在此界内。
+
+用 $\psi_k$ 检验反演级数。第 $j$ 项由相位概率与 $(\psi_k\circ D^j)''$ 配对后乘以 $2^{-j-1}$，故其模至多为 $C(B,\Delta)\epsilon 2^jG^3$。复合函数在相位圆上重复 $2^j$ 次，导数总变差至多为 $4^j\|\psi_k''\|_{\rm TV}$。由于相位二阶导数的总变差有统一上界，级数在第 $J$ 阶之后的尾项为 $O_{B,\Delta}(G2^{-J})$。取 $2^J$ 为 $(\epsilon G^2)^{-1/2}$ 阶，有限个单元的总误差为 $O_{B,\Delta}(G^2\sqrt{\epsilon})$。加上截断代价，再取 $G$ 为 $(L/\sqrt{\epsilon})^{1/(\alpha+2)}$ 阶，得到所述上界。下一节用局部相位分数给出 $0<\Delta<a$ 的每个固定网格上的锐界。
