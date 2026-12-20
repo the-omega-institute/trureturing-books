@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "3995bdf9045c28871a1a8de00acf9d2dc0cc5d27",
-  "pinned_at": "2026-12-20T18:13:54Z",
+  "pinned_at": "2026-12-20T18:22:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -46367,6 +46367,19 @@
       "statement_id": "sha256:a7ab6167de6113fbb13ef15d48d9640829426667ebf94637045a0081912b1f26",
       "line": 285,
       "signature": "theorem physical_two_copy_iff (c : ℝ) : (∃ (m : ℕ) (K : Fin m → Matrix Bit Pair ℂ), ((1 : Matrix Pair Pair ℂ) - ∑ k, (K k)ᴴ * K k).PosSemidef ∧ ∀ p z, (rebit p z).PosSemidef → Conditioned K c p z) ↔ c = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/CubeEdgePhaseRates.edge_power_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/CubeEdgePhaseRates",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.CubeEdgePhaseRates.edge_power_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:023cf3bc117bd0e2ca6127deee531b6580515c759a0201e71f1ab855016e944f",
+      "line": 26,
+      "signature": "theorem edge_power_iff (a b c r : ℝ) : (∃ p q u v x y : ℝ, (0 ≤ p ∧ 0 ≤ q ∧ 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ x ∧ 0 ≤ y) ∧ r = p + q + u + v + x + y ∧ a = r - p + q ∧ b = r - u + v ∧ c = r - x + y) ↔ a ≤ b + c ∧ b ≤ a + c ∧ c ≤ a + b ∧ max ((a + b + c) / 4) ((a + b + c) / 2 - min a (min b c)) ≤ r ∧ r ≤ (a + b + c) / 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
