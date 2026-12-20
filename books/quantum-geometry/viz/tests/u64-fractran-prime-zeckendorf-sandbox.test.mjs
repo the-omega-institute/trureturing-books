@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { cjkLeftovers, overflowX, session, settle, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
+import { cjkLeftovers, openStill, overflowX, session, settle, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'u64-fractran-prime-zeckendorf-sandbox';
@@ -14,7 +14,7 @@ const CODES = [
   { exponents: [87, 53, 32, 1, 0, 1], fields: ['1010101011', '010101011', '10101011', '011', '11', '011'], length: 35, value: COSMIC * 91n / 30n },
 ];
 const CARDS = [
-  { id: 'carry-free-bitboard', step: 3, max: 4, lead: '42 → 21', detail: '0x8040201008240201' },
+  { id: 'carry-free-bitboard', step: 3, max: 6, lead: '42 → 21', detail: '0x8040201008240201' },
   { id: 'smooth-gaps', step: 0, max: 3, lead: '[5, 7, 11, 13]', detail: / = 9$/u },
   { id: 'conway-fractran', step: 25, max: 25, lead: '15625', detail: /× 1\/3 · (Halt|停机)$/u },
   { id: 'klein64-zeckendorf', step: 42, max: 63, lead: '42 ↦ 20', detail: '101010₂ · 2 + 5 + 13 = 20' },
@@ -139,18 +139,24 @@ async function cardReadout(label, card) {
   }
 }
 
-async function bitboardColors(label, step) {
-  // Inspect the top faces sent to the real scene, in board order, independently of mesh grouping.
-  const tiles = await page.evaluate(() => {
+async function bitboardColors(label, step, front = 15) {
+  // Reconstruct each socket center from the actual solid, independently of batching.
+  const sockets = await page.evaluate(() => {
     const scene = TRV.solids[0];
     const poly = scene.poly;
-    const tops = [];
+    const centers = [];
     scene.poly = (key, mesh, style) => {
-      for (const face of mesh.faces) {
-        const points = face.map(i => mesh.vertices[i]);
-        if (points[0][2] < 0 || !points.every(p => p[2] === points[0][2])) continue;
-        const [x, y] = [0, 1].map(axis => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
-        tops.push({ x, y, color: style.color });
+      for (let k = 0; k < mesh.vertices.length; k += 16) {
+        const points = mesh.vertices.slice(k, k+16);
+        const center = [0, 1, 2].map(axis => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
+        const handle = document.querySelector('#stageHandle').getBoundingClientRect();
+        const canvas = document.querySelector('#cv').getBoundingClientRect();
+        const covered = [center, ...points].some(point => {
+          const [x, y] = scene.p(point);
+          return x + canvas.left >= handle.left && x + canvas.left <= handle.right &&
+            y + canvas.top >= handle.top && y + canvas.top <= handle.bottom;
+        });
+        centers.push({ center, covered, color: ['cyan','magenta','violet','faint'].find(c => style.color === TRV.palette[c]) });
       }
       return poly(key, mesh, style);
     };
@@ -160,19 +166,169 @@ async function bitboardColors(label, step) {
     } finally {
       scene.poly = poly;
     }
-    const colors = tops.sort((a, b) => b.y - a.y || a.x - b.x).map(tile => tile.color);
-    return {
-      count: colors.length,
-      diagonal: colors.flatMap((color, i) => color === TRV.palette.violet ? [i] : []),
-      focus: colors.flatMap((color, i) => color === TRV.palette.magenta ? [i] : []),
-    };
+    return centers;
   });
+  const matrix = step === 3 || step === 4;
+  if (step >= 5) {
+    check(label + ' the scrub handle leaves the value changes visible at step ' + step,
+      await page.locator('#stageHandle').isVisible() && sockets.every(s => !s.covered));
+  }
+  const colors = {};
+  for (const { center, color } of sockets) {
+    const address = matrix ? Math.round(3.5-center[1])*8 + Math.round(center[0]+3.5)
+      : center.reduce((sum, v, axis) => sum + ((v > 0 ? 8 : 0) + (v > Math.sign(v)*1.75 ? 1 : 0)) * 2**axis, 0);
+    colors[address] = color;
+  }
+  equal(label + ' 64 distinct addresses in ' + (matrix ? 'matrix' : 'eight micro-cubes'), [sockets.length, Object.keys(colors).length], [64,64]);
   const diagonal = step === 1 ? 0x4080102004080102n : 0x8040201008040201n;
-  equal(label + ' scene diagonal and permuted bit at step ' + step, tiles, {
-    count: 64,
-    diagonal: WORDS.filter(i => (diagonal & (1n << BigInt(i))) !== 0n),
-    focus: [[42, 43, 42, 21, 42][step]],
+  const expected = WORDS.map(i => {
+    if (step >= 5) {
+      const changed = step === 5 ? i <= front : i % 2 === 0;
+      if (changed) return i < 15 ? 'magenta' : 'cyan';
+      return i < 15 ? 'violet' : 'faint';
+    }
+    if ([42,43,42,21,42][step] === i) return 'magenta';
+    return (diagonal & (1n << BigInt(i))) !== 0n ? 'violet' : 'faint';
   });
+  equal(label + ' exact rendered bit values at step ' + step, WORDS.map(i => colors[i]), expected);
+}
+
+async function probeBitboard(label, point, expected) {
+  const position = await page.evaluate(point => {
+    const box = document.querySelector('#cv').getBoundingClientRect();
+    const [x, y] = TRV.solids[0].p(point);
+    return [box.left + x, box.top + y];
+  }, point);
+  await page.mouse.move(...position);
+  equal(label + ' hover text', (await page.locator('#probe').innerText()).replace(/\s+/gu, ' '), expected);
+  return position;
+}
+
+async function fractionalClock() {
+  const result = await page.evaluate(() => {
+    const api = window.__VIZ_API__;
+    api.setPreset('conway-fractran');
+    api.setStep(3);
+    TRV.kit.flush();
+    const play = document.querySelector('#play'), slider = document.querySelector('#now');
+    const sample = () => [api.state.step, slider.valueAsNumber, api.state.playing];
+    const raf = window.requestAnimationFrame, frames = [];
+    try {
+      window.requestAnimationFrame = callback => frames.push(callback);
+      play.click();
+      // FRACTRAN runs at 5 steps/s. Two frames of 100 and 50 ms reach 3.75.
+      const base = performance.now();
+      for (const elapsed of [100, 150]) {
+        for (const frame of frames.splice(0)) frame(base + elapsed);
+      }
+      const running = sample();
+      TRV.setLang('zh');
+      const relabeled = sample();
+      play.click();
+      const paused = sample();
+      TRV.setLang('en');
+      return [running, relabeled, paused, sample()];
+    } finally {
+      window.requestAnimationFrame = raf;
+      for (const frame of frames) window.requestAnimationFrame(frame);
+    }
+  });
+  equal('3.75 stays on step 3 during playback, pause and language changes', result,
+    [[3, 3, true], [3, 3, true], [3, 3, false], [3, 3, false]]);
+  const slider = page.locator('#now');
+  await slider.press('ArrowRight');
+  equal('ArrowRight from paused 3.75 advances one step', [(await state()).step, await slider.inputValue()], [4, '4']);
+}
+
+async function movingMarkers() {
+  const counts = await page.evaluate(() => {
+    const api = window.__VIZ_API__, kit = TRV.kit, scene = TRV.solids[0];
+    const gl = scene.el.querySelector('canvas.solid-gl');
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    ctx.canvas.width = gl.width;
+    ctx.canvas.height = gl.height;
+    const pixels = () => {
+      kit.flush();
+      ctx.clearRect(0, 0, gl.width, gl.height);
+      ctx.drawImage(gl, 0, 0);
+      return ctx.getImageData(0, 0, gl.width, gl.height).data;
+    };
+    // Compare identical frames with and without the marker. A buried or
+    // sub-pixel primitive contributes too few visible pixels.
+    return [[0, 1, 'bead'], [3, 4, 'bead'], [6, 5, 'ring']].map(([from, to, marker]) => {
+      api.setStep(from);
+      kit.flush();
+      const tween = kit.tween, drawMarker = scene[marker];
+      try {
+        kit.tween = (duration, draw) => { draw(0.5); return { cancel() {} }; };
+        api.setStep(to);
+        kit.flush();
+        const withMarker = pixels();
+        scene[marker] = () => {};
+        const without = pixels();
+        let count = 0;
+        for (let i = 0; i < withMarker.length; i += 4) {
+          if (Math.abs(withMarker[i] - without[i]) + Math.abs(withMarker[i+1] - without[i+1]) +
+            Math.abs(withMarker[i+2] - without[i+2]) > 60) count++;
+        }
+        return count;
+      } finally {
+        scene[marker] = drawMarker;
+        kit.tween = tween;
+        api.setStep(from);
+        kit.flush();
+      }
+    });
+  });
+  for (const [i, name] of ['Micro-X', 'transpose', 'ADD carry'].entries()) {
+    check(name + ' markers visibly change the rendered frame', counts[i] >= 12, counts[i] + ' pixels');
+  }
+}
+
+async function carryFrames() {
+  // Enter ADD from the already unfolded XYZ clusters. Control just the tween
+  // input so even a 1 fps browser paints both sides of the cluster boundary.
+  await page.evaluate(() => {
+    const kit = TRV.kit, tween = kit.tween;
+    try {
+      kit.tween = (duration, draw) => {
+        window.advanceCarry = draw;
+        return { cancel() {} };
+      };
+      window.__VIZ_API__.setStep(5);
+    } finally {
+      kit.tween = tween;
+    }
+  });
+  for (const [t, front] of [[0.2, 3], [0.8, 12]]) {
+    const trail = await page.evaluate(t => {
+      const scene = TRV.solids[0], ring = scene.ring, line = scene.line;
+      const address = point => point.reduce((sum, v, axis) =>
+        sum + ((v > 0 ? 8 : 0) + (v > Math.sign(v)*1.75 ? 1 : 0)) * 2**axis, 0);
+      const observed = {};
+      scene.ring = (point, style) => {
+        if (style.color === TRV.palette.amber) observed.head = address(point);
+        return ring(point, style);
+      };
+      scene.line = (points, style) => {
+        if (style.color === TRV.palette.magenta) observed.path = points.map(address);
+        return line(points, style);
+      };
+      try {
+        window.advanceCarry(t);
+        TRV.kit.flush();
+        return observed;
+      } finally {
+        scene.ring = ring;
+        scene.line = line;
+      }
+    }, t);
+    equal('ADD carry front at ' + front, trail, { head: front, path: WORDS.slice(0, front+1) });
+    await bitboardColors('ADD front ' + front, 5, front);
+  }
+  await page.evaluate(() => { window.advanceCarry(1); delete window.advanceCarry; });
+  await settle(page);
+  await bitboardColors('completed ADD', 5);
 }
 
 async function pauseWithSpace(label, target) {
@@ -207,7 +363,7 @@ async function controls(lang) {
     await settle(page);
   };
   equal(label + ' opens at the stopped bitboard transpose', await state(),
-    { preset: CARDS[0].id, lens: 'num', step: 3, max: 4, playing: false });
+    { preset: CARDS[0].id, lens: 'num', step: 3, max: 6, playing: false });
   equal(label + ' all five preset buttons exist', await page.locator('#presets [data-preset]').evaluateAll(nodes => nodes.map(n => n.dataset.preset)), CARDS.map(c => c.id));
   equal(label + ' 22 unique Lean evidence links', await page.evaluate(() => new Set(window.__VIZ_API__.leanGids).size), 22);
   await cardReadout(label, CARDS[0]);
@@ -230,20 +386,50 @@ async function controls(lang) {
   equal(label + ' stage handle advances to micro-X flip', [(await state()).step, ...(await readout())],
     [1, '42 → 43', '0x4080182004080102']);
   await bitboardColors(label, 1);
+  const bit45 = [2.25, -2.25, 2.25], bit44 = [1.25, -2.25, 2.25];
+  await probeBitboard(label + ' Micro-X', bit45, '45 = 8 × 5 + 5 ↔ 44');
   await handle.press('ArrowRight');
   await settle(page);
   equal(label + ' second flip restores the bitboard', [ (await state()).step, ...(await readout()) ],
     [2, '43 → 42', '0x8040241008040201']);
   await bitboardColors(label, 2);
-  await page.locator('#now').press('End');
+  await probeBitboard(label + ' second Micro-X', bit44, '44 = 8 × 5 + 4 ↔ 45');
+  await jump(4);
   await settle(page);
   equal(label + ' timeline reaches second transpose', [(await state()).step, ...(await readout())],
     [4, '21 → 42', '0x8040241008040201']);
   await bitboardColors(label, 4);
+  await probeBitboard(label + ' transpose', [0.5, -1.5, 0], '44 = 8 × 5 + 4 ↔ 37');
+  for (const [step, word] of [[5, '0x0000000000008000'], [6, '0x5555555555552aaa']]) {
+    await page.selectOption('#operation', String(step));
+    await settle(page);
+    equal(label + ' value operation ' + step, [(await state()).step, (await readout())[1], await strip()], [step, word, ['0x0000000000007fff', '→', word]]);
+    await bitboardColors(label, step);
+    await probeBitboard(label + ' value operation ' + step, bit44, '44 = 8 × 5 + 4 · 0 → ' + (step === 5 ? 0 : 1));
+    const bit43 = await probeBitboard(label + ' unchanged odd bit at step ' + step,
+      [2.25, -1.25, 1.25], '43 = 8 × 5 + 3 · 0 → 0');
+    await page.mouse.click(...bit43);
+    equal(label + ' tapping bit 43 keeps operation ' + step, (await state()).step, step);
+    await page.locator('#lensToggle [data-lens="model"]').click();
+    await settle(page);
+    const model = await page.locator('#stageDetail').textContent();
+    const phrase = step === 5 ? (lang === 'en' ? /clears.*sets bit 15/ : /清零.*进位到第 15 位/)
+      : (lang === 'en' ? /flips.*32 even bits/ : /翻转.*32 个偶数位/);
+    check(label + ' MODEL explains operation ' + step,
+      phrase.test(model) && model.includes('0x7fff') && model.includes(word) && (await state()).step === step, model);
+    await page.locator('#lensToggle [data-lens="num"]').click();
+    await settle(page);
+  }
+  if (lang === 'en') {
+    await movingMarkers();
+    await carryFrames();
+  }
 
   await choose(CARDS[1].id);
   await cardReadout(label, CARDS[1]);
   equal(label + ' exact smooth lattice strip', await strip(), ['1', '2', '3', '4', '6', '8', '9', '12', '16']);
+  await jump(1);
+  equal(label + ' on-stage control tracks the selected lattice', await page.locator('#operation').inputValue(), '1');
   await jump(2);
   equal(label + ' Catalan gap readout', await readout(), ['9 − 8 = 1', '2³ · 3² · Δ = 1']);
   await jump(3);
@@ -251,12 +437,19 @@ async function controls(lang) {
 
   await choose(CARDS[2].id);
   await cardReadout(label, CARDS[2]);
+  const pressedJumps = () => page.locator('#choices [aria-pressed="true"]').evaluateAll(nodes => nodes.map(n => n.dataset.jump));
+  await choose(CARDS[2].id);
+  equal(label + ' reselecting FRACTRAN keeps halt selected', [(await state()).step, await pressedJumps()], [25, ['25']]);
+  await jump('next');
+  equal(label + ' next at halt keeps halt selected', [(await state()).step, await pressedJumps()], [25, ['25']]);
   await jump(0);
   equal(label + ' start FRACTRAN at 108', [(await state()).step, (await readout())[0]], [0, '108']);
-  await jump('next');
-  equal(label + ' next FRACTRAN step', [(await state()).step, (await readout())[0]], [1, '594']);
   await jump('previous');
-  equal(label + ' previous FRACTRAN step', [(await state()).step, (await readout())[0]], [0, '108']);
+  equal(label + ' previous at zero selects the start chip only', [(await state()).step, await pressedJumps()], [0, ['0']]);
+  await jump('next');
+  equal(label + ' next FRACTRAN step', [(await state()).step, (await readout())[0], await pressedJumps()], [1, '594', []]);
+  await jump('previous');
+  equal(label + ' previous FRACTRAN step', [(await state()).step, (await readout())[0], await pressedJumps()], [0, '108', ['0']]);
   await handle.click();
   equal(label + ' pointer use leaves the handle focused', await page.evaluate(() => document.activeElement.id), 'stageHandle');
   await page.keyboard.press('Space');
@@ -280,11 +473,36 @@ async function controls(lang) {
 
   await choose(CARDS[3].id);
   await cardReadout(label, CARDS[3]);
+  const toggle = await page.evaluate(() => {
+    const cv = document.getElementById('cv');
+    const box = cv.getBoundingClientRect();
+    const hud = document.querySelector('.hud-tl');
+    const top = hud.offsetTop + hud.offsetHeight + 8;
+    const height = document.querySelector('#legend').offsetTop - top - 8;
+    return [box.left + box.width*(0.05 + 0.9*5.5/7), box.top + top + height*0.84];
+  });
+  await page.mouse.click(...toggle);
+  await settle(page);
+  equal(label + ' tap last chip turns 101010 into a collision', [(await state()).step, await page.locator('#probe').textContent()], [43, '(w & (w << 1)) = 2']);
   await jump(3);
   check(label + ' illegal word 3 is marked as adjacent ones', /3 · (Adjacent ones|含相邻的 1)/u.test((await readout())[0]));
   await choose(CARDS[4].id);
   for (const [i, code] of CODES.entries()) {
     await jump(i);
+    const rendered = await page.evaluate(() => {
+      const ctx = document.querySelector('#cv').getContext('2d');
+      const rows = new Map();
+      const fill = ctx.fillText;
+      ctx.fillText = (text, x, y, ...rest) => {
+        if (!rows.has(y)) rows.set(y, []);
+        rows.get(y).push(String(text));
+        fill.call(ctx, text, x, y, ...rest);
+      };
+      try { TRV.kit.flush(); } finally { ctx.fillText = fill; }
+      return [...rows.values()].filter(row => row.length >= 3).map(row => row.slice(1));
+    });
+    equal(label + ' every plotted field has a real terminator and only visual 00 spacers', rendered,
+      code.fields.map((field, axis) => [...field, ...(axis+1 < code.fields.length ? ['00'] : [])]));
     equal(label + ' PrimeZeck64 frame ' + i,
       [(await state()).step, ...(await readout()), await strip()],
       [i, code.length + (lang === 'en' ? ' bits' : ' 位'), '[' + code.exponents.join(', ') + ']',
@@ -309,7 +527,8 @@ async function embed(lang, card) {
   const caption = page.locator('#stageDetail');
   const frames = {
     'carry-free-bitboard': [[0, '0x8040241008040201', '0x8040201008040201'],
-      [1, '0x4080182004080102', '0x4080102004080102'], [3, '42 → 21', '0x8040201008240201']],
+      [1, '0x4080182004080102', '0x4080102004080102'], [3, '42 → 21', '0x8040201008240201'],
+      [5, '0x7fff + 1', '0x0000000000008000'], [6, '0x7fff XOR 0x5555555555555555', '0x5555555555552aaa']],
     'smooth-gaps': [[0, '[5, 7, 11, 13]', '= 9'], [2, '9 − 8 = 1'], [3, '531441 / 524288', 'Δ = 7153']],
     'conway-fractran': [[0, '108', '0/25'], [25, '15625', '25/25']],
     'klein64-zeckendorf': [[42, '42 ↦ 20', '2 + 5 + 13 = 20']],
@@ -324,6 +543,32 @@ async function embed(lang, card) {
     if (card.id === 'carry-free-bitboard') await bitboardColors(label, step);
   }
   if (card.id === 'carry-free-bitboard') {
+    const notePatterns = lang === 'en' ?
+      [/42.*eight/, /42.*43/, /43.*42/, /42.*21/, /21.*42/, /ADD.*15/, /XOR.*32/] :
+      [/八.*42/, /42.*43/, /43.*42/, /42.*21/, /21.*42/, /加一.*15/, /XOR.*32/];
+    for (const [step, pattern] of notePatterns.entries()) {
+      await page.selectOption('#operation', String(step));
+      await settle(page);
+      for (const lens of ['model', 'num']) {
+        await page.evaluate(lens => window.__VIZ_API__.setLens(lens), lens);
+        await settle(page);
+        if (step >= 5 && lens === 'model') {
+          check(label + ' MODEL leaves room for the bitboard at step ' + step, await caption.evaluate(el =>
+            el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().bottom < document.querySelector('#legend').getBoundingClientRect().top));
+        }
+        const note = await page.locator('.tour-note').innerText();
+        check(label + ' ' + lens + ' note matches operation ' + step,
+          pattern.test(note) && note === await page.locator('#presetNote').textContent(), note);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 500 });
+    for (const step of [5, 6]) {
+      await page.selectOption('#operation', String(step));
+      await settle(page);
+      await bitboardColors(label + ' 390×500', step);
+    }
+    await page.setViewportSize({ width: 334, height: 500 });
+    await settle(page);
     const slider = page.locator('#now');
     await slider.press('Home');
     await page.evaluate(() => {
@@ -358,6 +603,7 @@ try {
   await settle(page);
   await mathematics();
   await encodingBoundaries();
+  await fractionalClock();
   if (T.results.every(({ ok }) => ok)) {
     for (const lang of ['zh', 'en']) {
       await page.setViewportSize({ width: 1440, height: 900 });
@@ -369,6 +615,13 @@ try {
     }
     await page.setViewportSize({ width: 1440, height: 900 });
     await stageFirstChecks(T, BOOK, ID, { solid: true });
+    for (const card of CARDS) {
+      const still = await openStill(T, BOOK, ID, card.id, 'en');
+      const result = await still.evaluate(() => [window.__VIZ_API__.state.step, document.querySelector('#readout').textContent]);
+      check(card.id + ' static frame matches the chapter', result[0] === card.step &&
+        (card.lead instanceof RegExp ? card.lead.test(result[1]) : card.lead === result[1]), String(result));
+      await still.context().close();
+    }
   }
 } catch (error) {
   check('browser suite completes', false, error.stack || String(error));
