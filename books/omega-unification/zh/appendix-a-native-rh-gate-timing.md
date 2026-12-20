@@ -624,7 +624,14 @@ $$
 $$
 尺度为 $1/T$ 的 Fejér 核在 $[0,T]$ 上至少为 $1/(8\pi T)$。它的三角形傅里叶变换消去 $|\log m-\log n|>1/T$ 的配对。固定正整数 $n$，有贡献的 $m$ 满足 $|m-n|\le2n/T$，因此这一行最多含 $1+4n/T$ 个整数。配对的对称性与不等式 $2|a_ma_n|\le |a_m|^2+|a_n|^2$ 给出长度权重。[有限 Dirichlet 均方上界](lean:D5/S3/Analytic/Asymptotics/DirichletLengthMeanSquare.length_weighted_mean_square)
 
-若 $\sum_{n\ge1}|a_n|$ 与 $\sum_{n\ge1}(T+n)|a_n|^2$ 都有限，则第一项和控制 $[0,T]$ 上各个部分多项式的模。由支配收敛，不等式传到无穷级数。对正向素数项，系数取 $a_n=\Lambda(n)\min(n/x,x/n)/\sqrt n$，其中 $x\ge1$。带权 $T+n$ 的和需要在所用的 $x$ 范围内给出一致的算术上界。还需分别估计显式公式的其余各项，才能控制整个能量。当 $T$ 充分大且 $1\le x\le T$ 时，式 (2.19) 给出了完整右端能量 $R(x,T)$ 更精细的渐近式。[式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+若 $\sum_{n\ge1}|a_n|$ 与 $\sum_{n\ge1}(T+n)|a_n|^2$ 都收敛，则第一项和控制 $[0,T]$ 上各部分多项式的模。由支配收敛，有限截断的不等式传到完整级数。
+
+对正向对数素数级数，设 $a_x(n)=\Lambda(n)\min(n/x,x/n)/\sqrt n$，其中 $n\ge1$。有一致上界
+$$
+\int_0^T\left|\sum_{n\ge1}a_x(n)e^{-it\log n}\right|^2\,dt
+\le 288\pi(\log 4+4)(T+x)\log(2x),\qquad x\ge1,\ T\ge2.
+$$
+有限 Dirichlet 多项式的估计以 $T+n$ 加权 $|a_x(n)|^2$。用切比雪夫的冯·芒戈尔特累积和上界分别控制 $n\le x$ 与各二进区间 $2^k x<n\le2^{k+1}x$，得到带 $k$ 的一次因子的收敛几何级数。由绝对收敛，积分区间上的所有部分和共有一个可积上界，从而把有限截断的估计传给整个级数。当 $T$ 充分大且 $1\le x\le T$ 时，式 (2.19) 给出了完整能量更精细的渐近式。 [正向素数项均方](lean:D5/S3/Weil/ZetaExplicit/MontgomeryForwardPrimeEnergy.positive_prime_mean_square) · [式 (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
 
 ### 每次用一个时间戳估计坐标曲率
 
