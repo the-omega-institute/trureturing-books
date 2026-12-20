@@ -4,7 +4,7 @@
 
 在[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)中，我们打通了将传统命令式代码（`for` 循环、`if-else` 跳转与串行进位加法）经四步去序列化空间升维编译到 `OQR-64`／`ChairTile64` 的路径。然而，那终究是在替面向一维纸带机书写的旧语言“刮骨脱壳”。一个顺理成章的语言学追问随即浮现：**倘若不再迁就图灵纸带，而是直接为 `OQR-64` 与 `ChairTile64` 设计一门供人类与 AI 共同书写的原生高层源语言，它在计算机科学史上的最近亲究竟是谁，又曾在哪一处物理落地上功亏一篑？**
 
-卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A198**（`TURN-207`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）以麦卡锡 1958 年创立的 **LISP** 为起点。早期 LISP 用 S-表达式表示代码和数据，`CAR` 和 `CDR` 的名称来自 IBM 704 的 36 位字中的地址和减量字段。后来的 Scheme 采用词法作用域，`let*` 让后续初始化表达式可以引用前面的绑定。受这些设计启发，本节提出 `OrthoLisp-64` 模型，用四位编码的 `bit 3` 实现 `quote` 和 `unquote`，具体求值由槽位和分派规则决定。模型用 `Posit[X,Y,Z]` 寄存器帧实现示例中的顺序绑定，返回时丢弃局部帧。 二元对 `cons(car, cdr)` 可将三操作数形式 `(op X Y Z)` 表示为以 `nil` 结尾的右倾链表 `(op . (X . (Y . (Z . nil))))`。[§38.45.1](#sec-ch38-45-1) 所示的补齐式二层表示使用 **`16` 个双指针 `ConsCell`（每个 `16 Bytes`，共 `256 Bytes`）**，**完整遍历访问 `16` 个单元**。将底层载体升级为裸 `(2, \cdot^3)` 的三端口正交砖 `Ortho3(X, Y, Z)` 后，整棵二层完备三叉抽象语法树（$3^0 + 3^1 + 3^2 = 1 + 3 + 9 = \mathbf{13} = \lvert\mathrm{PG}(2,\mathbb{F}_3)\rvert$ 个 `4-bit` 节点 $= \mathbf{52\text{ bits}}$）连同 `3` 枚 `Posit[X,Y,Z]` 局部绑定帧（$3 \times 4 = \mathbf{12\text{ bits}}$）分毫不差锁入**单枚 `u64`（`52 + 12 = 64 bits = 8 Bytes`，`0` 指针，`0` GC）**，铸成无指针三维正交同像寄存器语言 **`OrthoLisp-64`**！循本章四小节体例与四层认识论契约，[§38.45.1](#sec-ch38-45-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），比较早期 LISP 的表示、`OrthoLisp-64` 的编码与二元 `cons` 指针追逐的开销；[§38.45.2](#sec-ch38-45-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），定义 `OrthoLisp-64` 的 `52 + 12 = 64 bits` 位域布局、`4-bit` 克莱因同像指令表与元循环求值语义（含 `META_EVAL` `0xF` 动态唤醒算子与 `LET_POSIT` `0xE` 链式架桥）；[§38.45.3](#sec-ch38-45-3) 逐比特对账四大定量实证（`256 Bytes` 与 `8 Bytes` 的表示开销对比、`Code == Data` 动态算子合成、$\mathbb{F}_2^3$ 布尔叉积非结合左右括号手性分离、将 `let*` 示例编译为 `LET_POSIT`）及经典堆 LISP 对比 `OrthoLisp-64` 五维架构总表；[§38.45.4](#sec-ch38-45-4) 汇总语言模型 $\mathfrak{L}_{\mathrm{Ortho64}}$、零浮点精确核验账本、超深树溢出与卫生宏开放课题及四层认识论封账。
+卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A198**（`TURN-207`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）以麦卡锡 1958 年创立的 **LISP** 为起点。早期 LISP 用 S-表达式表示代码和数据，`CAR` 和 `CDR` 的名称来自 IBM 704 的 36 位字中的地址和减量字段。后来的 Scheme 采用词法作用域，`let*` 让后续初始化表达式可以引用前面的绑定。受这些设计启发，本节提出有界单字 `OrthoLisp-64` 模型，用四位编码的 `bit 3` 实现 `quote` 和 `unquote`，具体求值由槽位和分派规则决定。模型用 `Posit[X,Y,Z]` 寄存器帧实现示例中的顺序绑定，返回时丢弃局部帧。单字求值不分配堆对象，因此无需堆回收。二元对 `cons(car, cdr)` 可将三操作数形式 `(op X Y Z)` 表示为以 `nil` 结尾的右倾链表 `(op . (X . (Y . (Z . nil))))`。[§38.45.1](#sec-ch38-45-1) 所示的补齐式二层表示使用 **`16` 个双指针 `ConsCell`（每个 `16 Bytes`，共 `256 Bytes`）**，**完整遍历访问 `16` 个单元**。将底层载体升级为裸 `(2, \cdot^3)` 的三端口正交砖 `Ortho3(X, Y, Z)` 后，整棵二层完备三叉抽象语法树（$3^0 + 3^1 + 3^2 = 1 + 3 + 9 = \mathbf{13} = \lvert\mathrm{PG}(2,\mathbb{F}_3)\rvert$ 个 `4-bit` 节点 $= \mathbf{52\text{ bits}}$）连同 `3` 枚 `Posit[X,Y,Z]` 局部绑定帧（$3 \times 4 = \mathbf{12\text{ bits}}$）分毫不差锁入**单枚 `u64`（`52 + 12 = 64 bits = 8 Bytes`，无指针）**，铸成无指针三维正交同像寄存器语言 **`OrthoLisp-64`**！循本章四小节体例与四层认识论契约，[§38.45.1](#sec-ch38-45-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），比较早期 LISP 的表示、`OrthoLisp-64` 的编码与二元 `cons` 指针追逐的开销；[§38.45.2](#sec-ch38-45-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），定义 `OrthoLisp-64` 的 `52 + 12 = 64 bits` 位域布局、`4-bit` 克莱因同像指令表与元循环求值语义（含 `META_EVAL` `0xF` 动态唤醒算子与 `LET_POSIT` `0xE` 链式架桥）；[§38.45.3](#sec-ch38-45-3) 逐比特对账四大定量实证（`256 Bytes` 与 `8 Bytes` 的表示开销对比、`Code == Data` 动态算子合成、$\mathbb{F}_2^3$ 布尔叉积非结合左右括号手性分离、将 `let*` 示例编译为 `LET_POSIT`）及经典堆 LISP 对比 `OrthoLisp-64` 五维架构总表；[§38.45.4](#sec-ch38-45-4) 汇总语言模型 $\mathfrak{L}_{\mathrm{Ortho64}}$、零浮点精确核验账本、跨字求值与卫生宏开放课题及四层认识论封账。
 
 ---
 
@@ -78,8 +78,8 @@
      \operatorname{projX}_{16}(w) = (w \gg 4) \mathbin{\&} \mathtt{0xFFFF}, \quad \operatorname{projY}_{16}(w) = (w \gg 20) \mathbin{\&} \mathtt{0xFFFF}, \quad \operatorname{projZ}_{16}(w) = (w \gg 36) \mathbin{\&} \mathtt{0xFFFF}. \tag{38.45.3}
      $$
 
-2. **`4-bit` 克莱因同像原语与元循环求值规则（`手工推导` / `NUM` + `MODEL`）**：
-   任意 `u64` 字均可按式（38.45.2）解码，根码为 `w & 0xF`。子树字 `s` 的低四位为算子码，叶槽 `X`、`Y`、`Z` 分别从偏移 `4`、`8`、`12` 右移后用 `0xF` 掩码提取。`evalSub16` 按子树算子规则解释这四槽，整字求值则按根规则解释 `rootOp`。每次求值的结果为 `0x0..0xF` 中的一值或求值错误。
+2. **`4-bit` 克莱因同像原语与有界单字求值规则（`手工推导` / `NUM` + `MODEL`）**
+   求值器只读取一个 `u64` 及由该字初始化的当前局部帧，返回四位值或错误，无需分配或回收堆对象。任意 `u64` 字均可按式（38.45.2）解码，根码为 `w & 0xF`。子树字 `s` 的低四位为算子码，叶槽 `X`、`Y`、`Z` 分别从偏移 `4`、`8`、`12` 右移后用 `0xF` 掩码提取。`evalSub16` 按子树算子规则解释这四槽，整字求值则按根规则解释 `rootOp`。
    - **低半区 `0x0..0x7`（`bit 3 = 0`）。** 这些码在根、子树算子或叶槽位置都直接返回自身。作为根或子树算子时，忽略其子槽。三比特数据的基矢为 $\mathbf{e}_x = \mathtt{1}$、$\mathbf{e}_y = \mathtt{2}$、$\mathbf{e}_z = \mathtt{4}$。
    - **高半区 `0x8..0xF`（`bit 3 = 1`）。** 在叶槽中，`0x8`、`0x9`、`0xA` 分别返回当前帧的 `envX`、`envY`、`envZ`，保留全部四位。叶码 `0xB..0xF` 返回 `quote(code) = code & 0x7`。下列普通算子在根处对子树求值，在子树内对叶码求值。按 `X`、`Y`、`Z` 顺序只求值算子使用的槽。`ID` 只用 `X`，`COND` 使用三槽，其余普通算子使用 `X`、`Z`。特殊算子按各自规则求值。 该顺序规定错误传播。对成功且彼此独立的操作数，可并行求值。
      * `0x8`（`ID`，可提升的数据码 **`0`**）：恒等投影 $v_x \mathbin{\&} \mathtt{0x7}$；
@@ -124,8 +124,8 @@
    编译带两级顺序依赖的词法绑定 `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`：根取 `0xE`（`LET_POSIT`），`subX = 0x201B`（算出 $X = 1 \times_{\mathbb{B}} 2 = \mathbf{4}$ 暂存入 `envX` 槽），`subY = 0x1089`（以叶码 `0x8` 引用 `envX = 4`，算出 $Y = 4 \oplus 1 = \mathbf{5}$ 暂存入 `envY` 槽），`subZ = 0x298C`（同时引用 `0x8 -> 4` 与 `0x9 -> 5`，计算逐位掩码混合 `cond(4, 5, 2) = (4 & 5) | ((4 ^ 7) & 2) = 4 | 2`），整棵 `let*` 程序仅占单字 **$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$**，按上述绑定顺序求值得到 **`6`**，出作用域时辅助绑定 `(X, Y)` 随值寄存器自然消隐！
    - `0x008000E000E000EE` 的三个子树均为 `ENV_X`。根 `LET_POSIT` 保留 `X` 的四位值，依次绑定 `X = 8`、`Y = 8` 并返回 `8`。把第一棵子树的算子改为 `0xF`，即 `0x008000E000E000FE`，求值在第一次绑定前报错。
 
-5. **经典超两层深树的无指针扩展与两代同像语言五维架构对照表（`手工推导` / `NUM` + `MODEL`）**：
-   当真实工程中的 S-表达式深度超过单字两层（`13` 节点）时，`OrthoLisp-64` 仍绝不退回双指针 `ConsCell` 堆：在空间侧，多枚 `u64` 作为“13 节点两层小波宏砖”连续排布在 **`ChairTile64`／`ChairAddr64` 立体无指针数组**中（每跨一字推进 `2` 层树高，免除 `16B` 双指针开销与碎片化 GC）。素数幂乘积 $2^{\ulcorner X \urcorner} \cdot 3^{\ulcorner Y \urcorner} \cdot 5^{\ulcorner Z \urcorner}$ 用三个素数的指数编码有序子节点 $(X,Y,Z)$，其指数向量可按 **`PrimeZeck64`** 打包（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）。完整的代数 AST 编码仍是开放问题，尚需节点类型标签、算子标签、解码器，以及超出式（38.39.5）中 $L \le 64$ 位宽限制时的多字处理方案。
+5. **拟议的多字布局与单字模型的五维架构对照（`MODEL` / `OPEN`）**
+   对于超过单字两层（`13` 节点）的 S-表达式，拟用 `ChairTile64`／`ChairAddr64` 连续数组存放多个 `u64`，每个字保存一块两层三叉树。叶槽编码给出字面值或从当前帧取值。如何把操作数绑定到另一字中的计算并求值，仍属 `OPEN`。素数幂乘积 $2^{\ulcorner X \urcorner} \cdot 3^{\ulcorner Y \urcorner} \cdot 5^{\ulcorner Z \urcorner}$ 用三个素数的指数编码有序子节点 $(X,Y,Z)$，其指数向量可按 **`PrimeZeck64`** 打包（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）。完整的代数 AST 编码仍是开放问题，尚需节点类型标签、算子标签、解码器，以及超出式（38.39.5）中 $L \le 64$ 位宽限制时的多字处理方案。
 
    | 语言与硬件架构维度 | 二元 `cons` 表示（McCarthy 1960）及后来的 Lisp 家族语义 | `OrthoLisp-64`（`OQR-64` 无指针三维正交同像语言） |
    | :--- | :--- | :--- |
@@ -133,7 +133,7 @@
    | **物理存储与位宽布局** | 所示补齐链表采用无压缩双指针单元（**`16` 个单元 `= 256 Bytes`**，未计对象头） | **单枚 `u64` 直装 `13` 节点二层三叉树 `52b` $+$ `12b` 环境帧（`8 Bytes` 值类型）** |
    | **子树投影与求值调度** | 完整遍历所示补齐链表访问 `16` 个单元 | 对驻留字按 `4`、`20`、`36` 位固定右移并掩码，无须指针解引用 |
    | **同像性（`quote`, `unquote`, `META_EVAL`）** | 解释器 AST 符号表查找、装箱标签分发或运行时重编译 | **`bit 3` 编码 `quote` 与 `unquote`**。`META_EVAL` 仅接受完整四位值 `0`、`1`、`2`、`3`、`5`，其余值报错 |
-   | **`let*` 绑定与生命周期** | Scheme 的 `let*` 按顺序引入词法绑定，存储与回收方式取决于实现 | **高 `12-bit` `Posit[X,Y,Z]` 帧寄存器原位暂存**，求值毕自动消隐（有界窗口零 GC） |
+   | **`let*` 绑定与生命周期** | Scheme 的 `let*` 按顺序引入词法绑定，存储与回收方式取决于实现 | **高 `12-bit` `Posit[X,Y,Z]` 帧寄存器原位暂存**，单字求值返回时丢弃局部帧，无需堆回收 |
 
 ---
 
@@ -142,7 +142,7 @@
 我们将 `OrthoLisp-64` 的寄存器位域语法、单比特克莱因同像翻转与 `Posit[X]` 环境帧语义封装为正式模型定义，并完成本章压轴的四层认识论封账：
 
 ::: {.definition #def-ch38-ortholisp64-homoiconic-register-language-model title="OrthoLisp-64 单寄存器无指针三维正交同像语言模型（MODEL）"}
-在本书 **`MODEL`** 高层源语言与寄存器同像语义层中，**`OrthoLisp-64` 无指针三维同像语言**定义为五元组
+**`OrthoLisp-64`** 的设计用以下五元组表示（`MODEL`）。前四项给出单字模型的布局与求值原语，第五项记录拟议的多字布局。
 
 $$
 \mathfrak{L}_{\mathrm{Ortho64}} \;:=\; \bigl(\mathcal{W}_{52+12},\; (\operatorname{projX}_{16}, \operatorname{projY}_{16}, \operatorname{projZ}_{16}),\; (\operatorname{quote}_{\&\mathtt{7}}, \operatorname{unquote}_{|\mathtt{8}}),\; (\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}}),\; \mathcal{A}_{\mathrm{Chair}/\mathrm{PZ}}\bigr), \tag{38.45.5}
@@ -153,8 +153,8 @@ $$
 1. **`52 + 12 = 64 bits` 正交三叉字布局 $\mathcal{W}_{52+12}$**：按式（38.45.2）将 `1 + 3 + 9 = 13` 个 `4-bit` 克莱因同像节点（`52 bits` 完备二层三叉 AST）与 `3` 个 `4-bit` 局部词法环境槽 `(envX, envY, envZ)`（`12 bits`）无指针封装入单枚值类型 `u64`；
 2. **驻留字无指针子树投影 $(\operatorname{projX}_{16}, \operatorname{projY}_{16}, \operatorname{projZ}_{16})$**：以式（38.45.3）的固定移位与掩码进行子树提取，无需堆内存 `car`/`cdr` 指针解引用。
 3. **克莱因 `bit 3` 同像对偶 $(\operatorname{quote}_{\&\mathtt{7}}, \operatorname{unquote}_{|\mathtt{8}})$**：在 `4-bit` 槽内以 `bit 3 = 0`（`0..7` 静态 $\mathcal{B}_1$ 数据原子）与 `bit 3 = 1`（`8..15` 活跃原语算子／环境槽引用）编码代码与数据的转换。求值还取决于槽位与操作数规则。
-4. **词法架桥与元循环唤醒原语 $(\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}})$**：分别在顶部 `12-bit` 帧内实现有界窗口免 GC 的 `Posit[X, Y]` 顺序绑定消隐，以及将 `subY` 算出的 `0`、`1`、`2`、`3`、`5` 提升为值算子。`META_EVAL` 仅在根处执行，拒绝其余完整四位值。被求值的子树算子 `0xF` 也报错。
-5. **跨字无指针扩展层 $\mathcal{A}_{\mathrm{Chair}/\mathrm{PZ}}$**：将超两层深树映射为 `ChairTile64`／`ChairAddr64` 连续宏砖数组。`PrimeZeck64` 素数幂形式提供有序子节点编码，完整的代数 AST 编码仍是开放问题。
+4. **词法架桥与元循环唤醒原语 $(\mathsf{LET\_POSIT}_{\mathtt{0xE}}, \mathsf{META\_EVAL}_{\mathtt{0xF}})$**。`LET_POSIT` 在单字顶部 `12-bit` 帧内实现 `Posit[X, Y]` 顺序绑定，返回时丢弃局部帧，无需堆回收。`META_EVAL` 将 `subY` 算出的 `0`、`1`、`2`、`3`、`5` 提升为值算子。`META_EVAL` 仅在根处执行，拒绝其余完整四位值。被求值的子树算子 `0xF` 也报错。
+5. **拟议的多字布局 $\mathcal{A}_{\mathrm{Chair}/\mathrm{PZ}}$**。对于更深的树，拟用 `ChairTile64`／`ChairAddr64` 连续数组存放树块，并考虑用 `PrimeZeck64` 的素数幂形式编码有序子节点。跨字操作数绑定、跨字求值和完整的代数 AST 编码保持 `OPEN`。
 :::
 
 ::: {.example #ex-ch38-ortholisp64-vs-cons-heap-audit title="52+12=64 位锁合、256B 与 8B 的表示开销对比、META_EVAL 单比特动态造算子、F_2^3 非结合左右手性及 let* 架桥的零浮点精确账本（手工推导 / NUM）"}
@@ -165,11 +165,11 @@ $$
 | **13 节点位宽锁合与零指针压缩** | `(cond (xor 5 2) (cross 1 2) (and 7 3))`<br>$w_{\mathrm{ortho}} = \mathtt{0x000307A201B2059C}$ | $(1+3+9)\times 4 + 12 = \mathbf{52 + 12 = 64\text{ bits}}$（`1` 枚 `u64 = 8B`，无指针解引用），对照所示补齐链表的 **`16` 个 `ConsCell`（`256B`，未计对象头，完整遍历访问 `16` 个单元）**。两种表示按同一套有界算子规则求值均得 **`4`** |
 | **`Code == Data` `bit 3` 同像翻转** | $\operatorname{quote}(\mathtt{0xB}),\;\operatorname{unquote}(3)$；`META_EVAL` `0xF`<br>$\mathtt{0x000000220190001F}$ vs. $\mathtt{0x000000210090001F}$ | $\operatorname{quote}(\mathtt{0xB}) = \mathbf{3}$，$\operatorname{unquote}(3) = \mathtt{0xB}$；`Y` 算出 `3` 唤醒 `CROSS` 得 **`4`**，`Y` 算出 `1` 唤醒 `XOR` 得 **`3`**。`0x0080000000E0000F` 读得 `envX = 8` 并报错 |
 | **$\mathbb{F}_2^3$ 三维叉积非结合括号手性** | 左倾 `((e_x × e_x) × e_y)`：$\mathtt{0x00000020000101BB}$<br>右倾 `(e_x × (e_x × e_y))`：$\mathtt{0x000201B00000001B}$ | 左结合树因幂零自湮灭输出 **`0`**；右结合树在 $\mathbb{F}_2^3$ 上经 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z$ 输出 **`2`**（$\mathbf{e}_y$），手性零歧义分离 |
-| **`let*`／`Posit[X, Y]` 寄存器内架桥** | `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`<br>$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$ | $X = \mathbf{4} \to \mathrm{envX}$，$Y = 4\oplus 1 = \mathbf{5} \to \mathrm{envY}$，主体的逐位掩码混合 `cond(4,5,2)` 输出 **`6`**，出作用域零堆残留 |
+| **`let*`／`Posit[X, Y]` 寄存器内架桥** | `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`<br>$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$ | $X = \mathbf{4} \to \mathrm{envX}$，$Y = 4\oplus 1 = \mathbf{5} \to \mathrm{envY}$，主体的逐位掩码混合 `cond(4,5,2)` 输出 **`6`**。单字求值器在返回时丢弃局部帧，无需堆回收 |
 :::
 
 ::: {.problem #prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill title="任意深度高阶闭包跨 ChairTile64 数组溢出协议、卫生宏（Hygienic Macros）位级重命名算法与通用符号工作负载端到端吞吐基准（OPEN）"}
-将 `OrthoLisp-64` 从单字 `13` 节点二层核与有界 `ChairTile64` 宏砖推进为工业级通用函数式编程语言时，三项系统课题严格保持开放（`OPEN`）：
+将 `OrthoLisp-64` 扩展到多字时，首先要确定如何绑定和求值跨字操作数。这一问题与以下三项课题均属 `OPEN`。
 
 1. **跨字逃逸高阶函数闭包的线性所有权管理**：当内层函数捕获的环境生命周期超出单枚 `u64` 顶部 `12-bit` 帧且跨越多块 `ChairTile64` 原胞逃逸时，如何在保持免追踪式 GC 的前提下结合线性类型／区域内存（Linear / Region Memory）静态回收跨字闭包仍待完整编译器实现；
 2. **位棋盘级卫生宏展开（Bit-Level Hygienic Macro Expansion）**：Scheme 式的编译期卫生宏在 `4-bit` 环境槽（仅 `envX, envY, envZ` 三个局部寄存器名）上如何自动完成 $\alpha$-重命名与跨层槽位寄存器分配而不引发变量捕获，尚需形式化宏展开器验证；
@@ -177,12 +177,12 @@ $$
 :::
 
 ::: {.remark #rem-ch38-ortholisp64-epistemic-boundary title="麦卡锡 IBM 704 LISP、Scheme 词法闭包、无 GC 线性 LISP 与扁平数据并行函数式编译文献归属及四层认识论封账"}
-本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A198](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-207`］；外部编程语言史与编译器文献归属第 3 款，跨字高阶闭包生命周期与百万节点级工业吞吐基准保持第 4 款及 [@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill] 的 `OPEN` 状态）：
+本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A198](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-207`］；外部编程语言史与编译器文献归属第 3 款，跨字操作数绑定与求值、高阶闭包生命周期和百万节点级工业吞吐基准保持第 4 款及 [@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill] 的 `OPEN` 状态）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-ortholisp64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-ortholisp64-page-cross-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
 2. **零浮点精确 `OrthoLisp-64` 位级编码与元循环求值账本（`手工推导` / `NUM`）**：`52 + 12 = 64 bits`（$13 \times 4 + 3 \times 4 = 64$）位域锁合、`0x000307A201B2059C`（`8 Bytes`，无指针解引用）与所示补齐式 `cons` 链表（`16` 个 `ConsCell`，`256 Bytes`，未计对象头，完整遍历访问 `16` 个单元）按同一套有界算子规则求值均得 `4`、`quote(0xB) = 3` 与 `unquote(3) = 0xB` 及 `META_EVAL` 动态合成算子（`0x000000220190001F -> 4`、`0x000000210090001F -> 3`）、$\mathbb{F}_2^3$ 布尔叉积非结合左右手性（`0x00000020000101BB -> 0` vs. `0x000201B00000001B -> 2`）以及 `LET_POSIT` 链式绑定 `0x000298C1089201BE -> 6`（[@ex-ch38-ortholisp64-vs-cons-heap-audit]）均由精确 64 位整数算术直接核实；
 3. **外部编程语言与体系结构文献归属（文献结果，未在本书形式化）**：LISP 语言、S-表达式元循环求值器 `eval`/`apply` 及 IBM 704 36 位字 `CAR`/`CDR` 位段起源归属 J. McCarthy（*Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I*, *CACM* 3(4), 1960）；后来 Scheme 的词法作用域和 λ 演算闭包语义见 G. L. Steele Jr. & G. J. Sussman（*Scheme: An Interpreter for Extended Lambda Calculus*, MIT AI Memo 349, 1975；*Lambda: The Ultimate Imperative*, 1976）。`let*` 是 Scheme 中顺序引入词法绑定的形式。紧凑链表编码（CDR-coding）与免追踪式 GC 线性 LISP 探索归属 W. J. Hansen（1969）、G. L. Steele Jr.（1977）与 H. G. Baker（*Lively Linear Lisp — 'Look Ma, No Garbage!'*, *ACM SIGPLAN Notices* 27(8), 1992）；嵌套数据并行函数式树扁平化编译与寄存器位运算技巧分别归属 G. E. Blelloch（*NESL*, 1990/1994）与 H. S. Warren Jr.（*Hacker's Delight*, 2012）；
-4. **`OrthoLisp-64` 三维同像寄存器语言模型与开放语言工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{L}_{\mathrm{Ortho64}}$（[@def-ch38-ortholisp64-homoiconic-register-language-model]）将麦卡锡同像 S-表达式从二元 `cons` 指针堆提升至单枚 `u64` 的 `52 + 12 = 64 bits` 三叉正交砖，并规定 `bit 3` 的克莱因翻转与 `Posit[X,Y,Z]` 的局部帧规则，属 **`MODEL`**；跨字逃逸高阶闭包所有权、位级卫生宏展开与大规模通用符号负载基准严格保持红色 **`OPEN`**（[@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill]）。
+4. **`OrthoLisp-64` 三维同像寄存器语言模型与开放语言工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{L}_{\mathrm{Ortho64}}$（[@def-ch38-ortholisp64-homoiconic-register-language-model]）将麦卡锡同像 S-表达式从二元 `cons` 指针堆提升至单枚 `u64` 的 `52 + 12 = 64 bits` 三叉正交砖，并规定 `bit 3` 的克莱因翻转与 `Posit[X,Y,Z]` 的局部帧规则。单字模型的求值无需堆回收，多字数组属于拟议布局。跨字操作数绑定与求值、逃逸高阶闭包所有权、位级卫生宏展开与大规模通用符号负载基准严格保持红色 **`OPEN`**（[@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill]）。
 :::
 
 ---
