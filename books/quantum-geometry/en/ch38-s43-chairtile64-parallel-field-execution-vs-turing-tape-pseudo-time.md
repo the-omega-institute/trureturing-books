@@ -79,7 +79,7 @@ On commodity 64-bit processors (or SIMD / GPU / FPGA arrays), a native `ChairTil
    \end{aligned} \tag{38.43.2}
    $$
 
-   Given an obstacle mask $\mathrm{obs}$ and raw seed word $s$, initialize $w_0=s\mathbin{\&}\neg\mathrm{obs}$. Equation (38.43.3) takes an open-source wavefront satisfying $w\mathbin{\&}\mathrm{obs}=0$. Its final obstacle mask filters destinations and preserves the invariant for the next round.
+   Given an obstacle mask $\mathrm{obs}$ and raw seed word $s$, initialize $w_0=s\mathbin{\&}\neg\mathrm{obs}$. In the open-site wavefront model the input satisfies $w\mathbin{\&}\mathrm{obs}=0$. Its final obstacle mask filters destinations and preserves the invariant for the next round.
 
    $$
    \begin{aligned}
@@ -96,7 +96,7 @@ Take arbitrary 64-bit wall and field words. Index the voxels of a $4\times4\time
 :::
 
 ::: proof
-Reading each masked shift changes the source index by one, four, or sixteen. The five masks and the zero fill of the unsigned right shift exclude exactly the neighbors across the tile faces. The final wall complement clears the wall destinations. The full proof is checked by the Lean kernel.
+Reading each masked shift changes the source index by one, four, or sixteen. The five masks and the zero fill of the unsigned right shift exclude exactly the neighbors across the tile faces. Taking the bitwise AND with the bitwise negation of the wall word clears the wall destinations. The full proof is checked by the Lean kernel.
 :::
 
 
