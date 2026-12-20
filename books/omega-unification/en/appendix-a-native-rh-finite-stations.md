@@ -607,3 +607,44 @@ $$
    \left(\tfrac34+\tfrac\gamma2\right)d\right)^2+o(\alpha\epsilon^4).
 $$
 Taking, for instance, $\gamma=1/4$ makes this strictly smaller at leading order than the full-prefix price, since $d\asymp\epsilon^2$. Thus a missing directed real-factor corner cannot preserve the length price under common rotation. Together with the necessity of the three doubled coordinate types, this proves minimality.
+
+### Minimum address counts for a bounded common tilt {#ou-rh-waist-one-join-bounded-tilt}
+
+On the thin middle-axis mount fix the geometry, direct clock and error budget $2d$ as above. Allow one common calibration within angle $\eta$ of the departure chord and free roll. For each forward prefix from $142$ through $286$, the minimum address count preserving the calibrated leading length price is
+$$
+\begin{array}{c|c|l}
+\text{tilt regime}&\text{minimum}&\text{one attaining set}\\ \hline
+\eta=o(\epsilon)&4&12,18,79,118\\
+\liminf\eta/\epsilon>0,\ \limsup\eta<\pi/4
+ &7&12,13,18,22,79,118,142\\
+\liminf\eta>\pi/4
+ &11&5,12,13,18,19,20,22,59,79,118,142 .
+\end{array}
+$$
+The count concerns the length attainable at the fixed budget. For the first range, a fifth address is needed if one also requires the calibrated optimum half-gap to equal $2d$ at zero tilt.
+
+Every preserving set needs all four odd corner classes modulo overall sign. Otherwise take the longest one-join route and use the calibrated frame with roll placing its transverse difference on the diagonal selected by a missing corner. With $(|X|,|Y|,z)\sim(d/\sqrt2,d/\sqrt2,d)$, every remaining corner is strictly below $2d$ at leading order. The doubled coordinate rows, if present, fit the budget, since the transverse entries are below $d$ and the calibrated axial entry equals $d$ exactly. The doubled rows are purely odd. Every other row has at most two nonzero odd coefficients of magnitude one, and its even term is lower order. This rotation gives zero length price. The four real-factor corners with third sign $+1$ suffice at $\eta=o(\epsilon)$, since their minimum half-gap alone is $d+g+T+o(d\epsilon^2)$ on the fine split scale. This follows from the same concave endpoint calculation for the axial projection interval. The correction is $o(d\epsilon^2)$ even if the axial doubled row is absent and either endpoint is allowed.
+
+For the middle range use the same four real-factor corners and all three doubled coordinates. A near-optimal route has $g/d\to1$ and the observed axial projection is positive for any tilt bounded away from $\pi/4$ on the lower side. Hence the four corners bound $\|\Delta U\|_1+T$. Combining with the three coordinate caps gives $g\le d-T$ as in the unrestricted eleven-row proof. Calibrated witnesses establish equality at leading order.
+
+For necessity in the middle range it suffices to use arbitrarily small fixed positive multiples of $\epsilon$ as feasible tilt angles. Work with the height-carrying leg first, the order supplying the longest route. At transverse axis alignment, if $\sigma$ is the sign of the dominant transverse difference, the larger common mean component has sign $\sigma$ on the other axis for $X$ alignment and $-\sigma$ for $Y$ alignment. This follows from the transverse difference pointing along $-u$, the common Spin along $-m$, and $n\times u=m$. The amplifying half-unit corners present by $286$ for this order are
+$$
+\begin{array}{c|rrrr}
+\text{dominant direction}&+X&-X&+Y&-Y\\ \hline
+\text{first addresses of amplifiers}&48&88,286&56,82&\varnothing .
+\end{array}
+$$
+In particular there is no amplifier at $-Y$ for any prefix in the stated range.
+
+Consider an axis alignment with no selected amplifier. When the doubled row for the dominant transverse axis is absent, tilt in that axis and $n$ plane to lower the measured axial projection by order $d\epsilon$. When the doubled axial row is absent, tilt in the opposite direction. In either case all remaining coordinate caps hold for sufficiently small spans. Rotate in the same plane, keeping the other transverse difference zero. The active real-factor rows are bounded by
+$$
+(d+g)\cos\theta+|d-g|\sin\theta+T
+=d+g+T-d\theta^2+o(d\epsilon^2),
+$$
+where $\theta=\kappa\epsilon$ with a sufficiently small fixed $\kappa>0$. The active half-unit corners are attenuating at order $Kd$. For the active two-coordinate rows the leading mixed contribution cancels, including after the planar tilt, because the two half-unit directions agree on the active plane and disagree on its orthogonal axis. Their remaining corrections have magnitude at most $(1+o(1))d^2$ as at zero tilt. The real-factor bound therefore controls the fine upper estimate. For instance at $\delta=\epsilon^2/2+d-\theta^2/4$ it is strictly below $2d$ by a multiple of $d\epsilon^2$. This improves the calibrated length price at leading order. Using the $-Y$ configuration shows that both the doubled $Y$ row and the doubled axial row are necessary, even with every other row in the prefix present.
+
+A preserving set with at most six addresses must therefore consist of those two doubled rows and one row per corner class. In the $-Y$ configuration the active corners with positive fine trace correction are the real-factor directions $(+,-,+)$ and $(-,-,+)$ at $79,118$. Both must be selected. If either is absent, rotate by a small common roll about $n$ to give the smaller transverse coordinate magnitude $d^2/2$ with sign toward the missing real corner. The other real corner's correction then has upper bound $(3/2+o(1))d^2$ on top of $d+g$. Any active half-unit corner attenuates at order $Kd$, and the opposing real directions have negative fine trace corrections. For $g=d-(7/4+o(1))d^2$, the remaining rows fit below $2d$ except for the pure axial equality. This lowers the length price.
+
+With $79,118$ selected, the two remaining corner classes would need to block both signs of $X$ using amplifiers, since the doubled $X$ row is absent. The table forces $48$ for $+X$, and forces $286$ for $-X$ because $88$ belongs to the class already represented by $118$. When available, these four choices are $48,79,118,286$. At $+Y$, the two active corners, $48$ and $286$, both attenuate. The calibrated roll at $+Y$ then permits $g=d-(1+o(1))d^2$ and exact budget $2d$, again with a strictly smaller leading price. Thus seven addresses are necessary. The replay checks the actual first occurrences and the ninety-six four-corner selections at the largest prefix.
+
+For the upper tilt range take the omission witnesses from the unrestricted proof. When a coordinate cap is missing, align the weighted difference along that axis on the longest route. Since $d/\rho\to1/\sqrt2$, one can realize this alignment with measured third axis making angle $\pi/4+o(1)$ with $n$. For a missing directed real-factor corner, the two-axis witness puts the weighted difference and the perpendicular part of the mean imaginary vector asymptotically in the measured transverse plane. Their original unit directions have inner products with $n$ tending to $1/\sqrt2$ and zero, respectively. Choose the sign of the rotated perpendicular part so that the remaining component of $n$ points along the positive measured third axis. The resulting tilt is $\pi/4+o(1)$. This sign choice preserves the cancellation in the active even terms. Both omission witnesses are therefore available when the cap is bounded above $\pi/4$ by a fixed positive amount. The unrestricted eleven-address necessity proof then applies, and the same eleven suffice.
