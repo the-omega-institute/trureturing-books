@@ -72,6 +72,10 @@ According to the frozen declaration signatures recorded in this edition's `trure
 Clause 1 verifies shift-subtract invariants, self-slot depth induction, and the non-anticipation witness; Clause 2 follows from Zeckendorf automata, golden spacing, and quaternion divisibility gates; Clause 3 expands $2\times 2$ determinants and projector trace identities; Clause 4 follows from flat Walsh bases, the fixed-pair characterization under compatibility and $\pi^3=\mathrm{id}$, the two-square identity, and open preimages. The full proof is checked by the Lean kernel.
 :::
 
+::: {.theorem #thm-ch38-octant-dilation-threshold title="Full occupancy in a bounded octant grid" lean="D5/S3/Combinatorics/Polycubes/OctantDilation.coarsen_reached_iff"}
+Let $w$ be a positive integer and partition a cubic grid of side $2w$ into eight octants of side $w$. Start with all sites lit in an arbitrary set of seed octants. At each step, retain the lit sites and light their face neighbors inside the grid. For any step count $n$ and target octant, the target is fully lit after $n$ steps if and only if some seed octant has a coordinate label whose Hamming distance from the target label, multiplied by $w$, is at most $n$.
+:::
+
 Parent and child levels store zero heap pointers; instead, they couple through the **pointer-free `bits 42..63` inter-level elevator** and **three-bit octal telescopic shifts**, obeying an exact **`1 : 2` spatiotemporal renormalization commutation law** (all operator identities and `256 / 256` exhaustive audits below carry **`manual derivation` / `NUM`** status):
 
 1. **The `bits 42..63` Inter-Level Elevator Operators and Three-Bit Octal Telescopic Shift (`manual derivation` / `NUM`)**:
@@ -100,6 +104,8 @@ Parent and child levels store zero heap pointers; instead, they couple through t
    $$
    \mathsf{PEXT}_{42}\!\Bigl(\mathcal{F}_0\bigl(\mathsf{PDEP}_{42}(W_8)\bigr)\Bigr) \;=\; \mathsf{Coarsen}_{\forall}\!\Bigl(\mathcal{F}_0\bigl(\mathcal{F}_0(\mathsf{Inflate}(W_8))\bigr)\Bigr) \qquad \forall W_8 \in \{0, \dots, 255\}. \tag{38.48.4}
    $$
+
+   With $w=n=2$, the theorem gives the geometric condition for a child block to be full after two ticks. The following derivation relates the condition to the word operations in Eq. (38.48.4).
 
    **Geometric proof**: Identify each window bit $k = U_x + 2U_y + 4U_z \in \{0,\dots,7\}$ with $U = (U_x, U_y, U_z) \in \{0,1\}^3$, and let $S \subseteq \{0,1\}^3$ be the active set of $W_8$. On the left, $\mathsf{PDEP}_{42}(W_8)$ populates $(2+V_x, 2+V_y, 2+V_z) \in [2,4)^3$ for $V \in S$, so one macro tick sets window bit $U$ iff $d_{\mathrm{Hamming}}(U, V) \le 1$ for some $V \in S$. On the right, $M_U = [2U_x, 2U_x+1]\times[2U_y, 2U_y+1]\times[2U_z, 2U_z+1]$, and two child ticks $\mathcal{F}_0^2(\mathsf{Inflate}(W_8))$ activate precisely those voxels in $\{0,1,2,3\}^3$ within $L^1$ (Manhattan) distance $\le 2$ of $\bigcup_{V\in S} M_V$:
    - If $d_{\mathrm{Hamming}}(U, V) \le 1$ for some $V \in S$, then $M_U$ either coincides with $M_V$ (distance $0$) or adjoins $M_V$ along one axis (along which $\{0,1\}$ lies at distance $\in \{1, 2\}$ from $\{2,3\}$, with identical ranges on the other two axes); thus **every voxel** in $M_U$ lies at Manhattan distance $\le 2$ from $M_V$, so $\mathsf{Coarsen}_{\forall}$ sets bit $U$ to `1`;
