@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3d7671ca0a78a062bf1d46e59d25cba1b853e0d1",
-  "pinned_at": "2026-12-20T06:17:53Z",
+  "commit": "fda45211b5db1c4355313354c40b77ebf7005626",
+  "pinned_at": "2026-12-20T07:12:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -52258,6 +52258,19 @@
       "statement_id": "sha256:359a0d38892efb483e21237f3e31b78cd16a2e2b2e6ce79fda83d84b0b0057ad",
       "line": 279,
       "signature": "theorem EF_lit_zetaZeroConfig : Zeta23.EF.EF_lit zetaZeroConfig"
+    },
+    "D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula.full_montgomery_explicit_formula": {
+      "module": "D5/S3/Weil/ZetaExplicit/MontgomeryFullFormula",
+      "name": "D5.S3.Weil.ZetaExplicit.MontgomeryFullFormula.full_montgomery_explicit_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:a375da2f18ec0db2c45a3ca92bb12460b6d721c511f431d173cc09c10353c12d",
+      "line": 826,
+      "signature": "theorem full_montgomery_explicit_formula (x t : ℝ) (hx : 1 ≤ x) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/ZetaGamma/FormCore/LineFourier.angular_extended_plancherel": {
       "module": "D5/S3/Weil/ZetaGamma/FormCore/LineFourier",
