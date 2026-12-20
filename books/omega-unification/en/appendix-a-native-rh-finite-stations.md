@@ -104,3 +104,106 @@ $$
 The maximum signed Gram error is exactly $\Delta/3$, which attains the proved lower bound. At every mounted vertex the physical scalar height has absolute value at most $\sqrt{T_*}$. All six overlaps tend to one and are positive at sufficiently short $h$. The normalized minor chord's height has squared magnitude at most $2T_*$, which becomes strictly less than $1/2$. Thus all six corresponding actual inverse-Gauss minor arcs are strictly regular under this same mount.
 
 The exact replay `rh-four-station-native-replay.py` checks the original letter addresses and left/right factors, the four normalized leading sign classes and their conjugation to the prototype, its six deficit forms, and the equal-ripple attainment formulas. Its proof of the four leading classes complements the analytic exclusion of the other possibilities above. The replay and algebraic record are stored in `rh-four-station-native-audit/`.
+
+## Classification of four-station leading path data in a native orbit
+
+`ARGUED` Let $0=z_0<z_1<z_2<z_3=1$ be four normalized times, with positive gaps $a_i=z_i-z_{i-1}$ for $i=1,2,3$. For the complete RH kernel set $A_H=H\log(1/H)/(2M)$ and $G_{ij}(H)=K(H(z_i-z_j))/M$. Consider the best maximum entrywise Gram error $e_{\mathrm{word}}(H,z)$ over a single initial unit quaternion and cumulative original native gate words at the three subsequent stations. Then the normalized error satisfies
+$$
+e_{\mathrm{word}}(H,z)/A_H\longrightarrow0
+$$
+for a fixed strict partition if and only if the three gap ratios are one of
+$$
+1:1:1,\qquad 1:2:1,\qquad 2:1:1,\qquad 1:1:2.
+$$
+With exactly one original native letter between each pair of consecutive stations, the sole allowed strict ratio is $1:1:1$. For all other strict ratios the leading Gram error is a positive multiple of $A_H$. These classifications concern the leading-order error, whereas the separate spectral obstruction determines subsequent orders.
+
+### Uniform reduction to tetrahedral quadratic forms
+
+The cusp gives
+$$
+1-G_{ij}(H)=A_H(z_j-z_i)+O(H),\qquad i<j,
+$$
+uniformly on the closed normalized station simplex by continuity of $x\log x$ at zero. The possible cumulative native word operators belong to the finite bilateral Hurwitz group. A fixed tuple of these operators $S_i(Q)=l_iQ\bar r_i$, $S_0=I$, either has a common fixed unit quaternion or the continuous function $\max_i(1-\langle Q,S_i(Q)\rangle)$ has a positive minimum on the unit sphere. Among the finitely many tuples in the latter class that minimum has a positive uniform lower bound. The constant station choice is available with conjugation words and realizes an $O(A_H)$ error. Hence sufficiently short optimal tuples must have a common fixed unit quaternion $Q_*$. In coordinates $Q=Q_*z$ with imaginary part $v$ of $z$, their deficits are exactly
+$$
+D_{ij}(v)=\tfrac12\|(R_i-R_j)v\|^2,\qquad R_i=\operatorname{Ad}(r_i),\quad R_0=I.
+$$
+The $R_i$ are tetrahedral rotations. The eight positive-scalar half-unit generators generate all twelve adjoint rotations, as verified by the exact group replay. Thus every tetrahedral tuple is available using conjugation words, by taking words for its successive relative rotations.
+
+For a normalized partition define
+$$
+E_{\mathrm{word}}(z)=
+\min_{\substack{R_0=I,\ R_1,R_2,R_3\in A_4\\ y\in\mathbb R^3}}
+\max_{i<j}\left|\tfrac12\|(R_i-R_j)y\|^2-(z_j-z_i)\right|.
+$$
+Here $A_4$ denotes the twelve tetrahedral rotation matrices. The minimum exists and a minimizer can be uniformly bounded over all partitions. In fact for any fixed tuple, let $W$ be the common fixed subspace of its rotations. All its deficit forms depend only on the component in $W^\perp$. The sum of its three forms $D_{0i}$ is positive definite on $W^\perp$, unless that space is zero. Comparing with $y=0$ gives objective at most one. Any candidate in this sublevel has $\sum_iD_{0i}(y)\le6$, so the positive definite form bounds $\|y\|$ after projection to $W^\perp$. There are only finitely many tuples, giving a uniform bound and compact sublevel minimization.
+
+The physical unit sphere imposes $\|v\|\le1$. With $v=\sqrt{A_H}y$ the bound just established ensures this restriction is satisfied by the minimizing $y$ for all sufficiently short $H$. Conversely each physical preparation in the common-fixed tuple gives a candidate for $E_{\mathrm{word}}$ after rescaling. Thus
+$$
+e_{\mathrm{word}}(H,z)/A_H=E_{\mathrm{word}}(z)+O(1/\log(1/H))
+$$
+uniformly on the closed station simplex. With one native letter per interval, use the same minimum restricted to tuples for which each relative rotation $R_i R_{i-1}^{-1}$ has order three. Every native letter's right factor has this adjoint order, and each order-three tetrahedral rotation is represented by a native positive-scalar half-unit. All such tuples are therefore available with conjugation of one letter per interval. The same uniform proof applies to the restricted minimum $E_{\mathrm{letter}}$.
+
+### Necessary gap ratios
+
+Suppose $E_{\mathrm{word}}(z)=0$ for a strict partition. Put $x_i=R_i y$. Then
+$$
+\tfrac12\|x_i-x_j\|^2=z_j-z_i\qquad(i<j).
+$$
+The three consecutive increments are nonzero and mutually orthogonal. This follows from the path additivity of the squared distances by expanding the squared norm of the sums of consecutive increments. Consequently the four points are affinely independent. They all lie on the sphere of radius $\|y\|$ about zero. The midpoint $(x_0+x_3)/2$ is equidistant from all four points, since the three orthogonal increments give each point a sum of independently signed half-increments relative to that midpoint. The circumcenter is unique by affine independence, so $x_3=-x_0$.
+
+Since $x_0=y\ne0$ and $R_3y=-y$, $R_3$ has order two. In the standard quaternion imaginary coordinates the twelve tetrahedral rotations are the signed cyclic permutations of the three coordinates with an even number of sign reversals. The three rotations of order two are the nonidentity diagonal sign rotations. A cyclic change of coordinates places the fixed axis of $R_3$ on the third coordinate. Diagonal sign rotations then let us write $x_0=(a,b,0)$ with $a,b\ge0$. Its orbit consists of arbitrary signs of the two nonzero entries of
+$$
+(a,b,0),\qquad (0,a,b),\qquad (b,0,a).
+$$
+If one of $a,b$ is zero, the orbit is contained in the six signed coordinate-axis points. Since $x_0,x_3$ are opposite, the two distinct intermediate points must both be orthogonal to $x_0$, and their inner product after normalization is at most zero. They cannot satisfy the required squared-distance addition. Thus $a,b>0$.
+
+Write
+$$
+r^2=a^2+b^2,\qquad k=ab/r^2,\qquad \delta=(a^2-b^2)/r^2,
+$$
+so $0<k\le1/2$ and $\delta^2+4k^2=1$. Define the three normalized dot products
+$$
+A=x_0\cdot x_1/r^2,\quad B=x_1\cdot x_2/r^2,\quad C=x_0\cdot x_2/r^2.
+$$
+The three consecutive deficits are $r^2(1-A)$, $r^2(1-B)$ and $r^2(1+C)$. Their sum must be $2r^2$, the endpoint deficit, so
+$$
+A+B-C=1,\qquad a_1:a_2:a_3=(1-A):(1-B):(1+C).
+$$
+Call the zero-coordinate plane of $x_0$ the original plane and the other two planes shifted planes.
+
+If both intermediate points lie in distinct shifted planes, all three normalized dot products belong to $\{k,-k\}$. The only possible value one for $A+B-C$ requires $A=B=k$, $C=-k$, $3k=1$, because $k\le1/2$. It gives the equal ratio.
+
+If both intermediate points lie in the same shifted plane then $A,C$ belong to $\{k,-k\}$, and $B$ belongs to $\{\delta,-\delta,-1\}$ by distinctness. If $A-C\le0$ the equality is impossible since $B<1$. It therefore requires $A=k$, $C=-k$, $B=1-2k$. The last term is nonnegative and must equal $|\delta|$. Squaring gives $1-4k^2=(1-2k)^2$, hence $k=1/2$, $\delta=0$, and the ratio $1:2:1$.
+
+If $x_1$ lies in the original plane and $x_2$ in a shifted plane, $A$ belongs to $\{\delta,-\delta\}$ since $x_1$ is distinct from both endpoints. The other two dot products belong to $\{k,-k\}$. Since $A<1$, the equality forces $B=k$, $C=-k$ and $A=1-2k=|\delta|$. Again $k=1/2$, $\delta=0$, and the ratio is $2:1:1$. Path reversal gives $1:1:2$ when the order of the planes is reversed. Finally both intermediate points in the original plane contradict affine independence. This exhausts all strict leading zeros.
+
+An order-three rotation acts by a nontrivial cyclic permutation of the coordinate planes. All these configurations have exactly two nonzero coordinates at each station. Thus a single native letter cannot connect stations in the same zero-coordinate plane. Each of the three asymmetric cases has a consecutive pair in a common plane. The equal-ratio case has no such pair.
+
+### Explicit sufficiency, word addresses and regularity
+
+For $1:1:1$, use $a=(3+\sqrt5)/2$, $b=1$ and the four points
+$$
+(a,b,0),\quad (0,a,b),\quad (-b,0,a),\quad (-a,-b,0).
+$$
+For $1:2:1$, $2:1:1$, and $1:1:2$, use respectively
+$$
+\begin{aligned}
+&(1,1,0),\ (0,1,1),\ (0,-1,1),\ (-1,-1,0);\\
+&(1,1,0),\ (-1,1,0),\ (-1,0,1),\ (-1,-1,0);\\
+&(1,1,0),\ (1,0,-1),\ (1,-1,0),\ (-1,-1,0).
+\end{aligned}
+$$
+Each configuration lies in one tetrahedral orbit with the stated normalized squared-distance ratios. Dividing the coordinates of that configuration by $\sqrt{2}r$ makes its endpoint deficit $\tfrac12\|x_3-x_0\|^2$ equal one. Thus each attains zero for the corresponding leading minimization.
+
+Use the fixed mount of left multiplication by $\bar i$ and prepare the scaled imaginary vector $\sqrt{A_H}x_0$ in the unit quaternion chart. The following exact original native word addresses realize the successive desired rotations on the quaternion before that mount, conjugated to the mounted carrier. Each parenthesized list is the chronological word for one interstation segment.
+
+| Gap ratios | First word | Second word | Third word |
+|---|---|---|---|
+| $1:1:1$ | $(2002)$ | $(210)$ | $(39)$ |
+| $1:2:1$ | $(2002)$ | $(15,210)$ | $(770)$ |
+| $2:1:1$ | $(15,39)$ | $(143)$ | $(39)$ |
+| $1:1:2$ | $(770)$ | $(210)$ | $(15,39)$ |
+
+The replay verifies all pairwise squared-distance identities and the word actions using exact rational and quadratic arithmetic. This mount conjugates the native left factor by a coordinate unit, preserving the original eight positive-scalar one-sided factors. All reached states, including intermediate word states, remain within $O(\sqrt{A_H})$ of $\bar i$, so their scalar heights are $O(\sqrt{A_H})$ and pairwise overlaps tend to one. On every prescribed nontrivial minor arc the squared scalar height is bounded by $2\max(a_0^2,b_0^2)/(1+P)$ for endpoint heights $a_0,b_0$ and overlap $P>0$. The arcs therefore lie in the strict physical regular belt for sufficiently short $H$. The target overlaps on these four-station witnesses have uniform error $O(H)$.
+
+Finally the minimum $E_{\mathrm{word}}(z)$ is the distance to a fixed set of matrices in the maximum-entry norm, and hence depends continuously on $z$. The same holds for $E_{\mathrm{letter}}$. On any compact subset of the strict normalized simplex disjoint from the corresponding classified zero set, the minimum of this continuous positive function is strictly positive. The uniform short-limit formula gives a corresponding positive lower bound proportional to $A_H$ for all sufficiently short horizons. This includes arbitrary variation of the clock gaps within such compact subsets.
