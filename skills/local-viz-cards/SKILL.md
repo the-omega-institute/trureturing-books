@@ -1491,6 +1491,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.43.3 末（三类执行架构运行机制总对照表之后、§38.43.4 之前） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` · `bit21-cutvertex-pinhole-maze-11vs704` |
 | 第三十八章 | §38.43 末（转入 §38.44 过渡段之后） | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` 完整实验室 |
 | 附录 A.3 | A196 条目链接至表后的交互实验 | `chairtile64-parallel-execution-vs-turing-tape-time-sandbox` 完整实验室 |
+| 第三十八章 | §38.45.3 第 1 条末（`w_ortho = 0x000307A201B2059C` `8B` 与补齐式 `cons` 链表 `256B` 等价求值段之后、第 2 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `cons-vs-ortho64` |
+| 第三十八章 | §38.45.3 第 2 条末（`bit 3` `quote`/`unquote` 与受限 `META_EVAL` 数据码 `{0,1,2,3,5}` 分派段之后、第 3 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `klein-meta-eval` |
+| 第三十八章 | §38.45.3 第 3 条末（$\mathbb{F}_2^3$ 布尔叉积非结合左右括号手性 `0` vs. `2` 段之后、第 4 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `chirality-cross` |
+| 第三十八章 | §38.45.3 第 4 条末（`LET_POSIT` 单字顺序词法绑定 `0x000298C1089201BE → 6` 段之后、第 5 条之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `let-posit-frame` |
+| 第三十八章 | §38.45.3 末（五维架构对照表之后、§38.45.4 之前） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` · `multiscale-wavelet` |
+| 第三十八章 | §38.45 末（转入 §38.46 过渡段之后） | `ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
