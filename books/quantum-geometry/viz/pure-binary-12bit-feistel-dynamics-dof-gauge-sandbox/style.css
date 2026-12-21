@@ -1,4 +1,5 @@
 body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
+.app.lab { transform: translateZ(0); }
 .brand .crumb { text-transform: none; }
 .brand h1 { margin: 0; font: 700 23px/1.2 var(--font-display); letter-spacing: 0; }
 .brand .tagline, .status > span, .lab .note, .lab .tour .what, .ro dt { color: var(--muted); }
@@ -64,6 +65,7 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 #evidence .chip, #drawer .chip { min-height: 36px; letter-spacing: 0; }
 #controls label { display: flex; justify-content: space-between; margin: 8px 0 4px; }
 #controls input, #controls select, #tamper { width: 100%; }
+#controls input { accent-color: var(--amber); }
 #controls output { font-family: var(--font-data); color: var(--amber); }
 #controls select { border: 1px solid var(--panel-edge); background: var(--panel); color: var(--ink); padding: 6px; font: inherit; }
 #controls .chips { margin: 10px 0; }
