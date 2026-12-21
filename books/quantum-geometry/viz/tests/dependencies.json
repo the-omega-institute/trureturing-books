@@ -5241,7 +5241,7 @@
       "tools/tbook/paths.py",
       "tools/tbook/summary.py",
       "tools/tbook/viz.py",
-      "@lean-links"
+      "trureturing.lock.json"
     ],
     "oksg-orthogonal-klein-spacetime-geometry-sandbox.test.mjs": [
       "@citations",

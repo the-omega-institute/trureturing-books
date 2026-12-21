@@ -43,7 +43,7 @@ for (const lang of ['zh', 'en']) {
   const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
     anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
   check(lang + ' drawer links', equal(links, [
-    ['§39.16', `../../${lang}/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html`],
+    ['§39.16', `../../${lang}/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis`],
     ['A203', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
   ]), JSON.stringify(links));
 }

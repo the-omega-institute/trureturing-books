@@ -17453,10 +17453,16 @@
       ],
       "theory": [
         {
-          "label": "§39.15 · 几何基础",
-          "label_en": "§39.15 · Geometric foundations",
-          "href": "../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html",
-          "href_en": "../en/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html"
+          "label": "§39.16",
+          "label_en": "§39.16",
+          "href": "../zh/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis",
+          "href_en": "../en/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis"
+        },
+        {
+          "label": "A203",
+          "label_en": "A203",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": [
@@ -17491,7 +17497,7 @@
           "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
         },
         {
-          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
