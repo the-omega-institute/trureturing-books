@@ -153,6 +153,15 @@ const clockTime = () => Math.min(4, state.t);
 const unit = k => k ? '1/' + 2 ** -k : '1';
 const signed = n => (n > 0 ? '+' : '') + n;
 const selectedRay = () => wells[state.level].rays[1];
+const handle = $('handle');
+function placeHandle(anchor) {
+  const [x, y] = sc.p(anchor);
+  handle.style.left = x + 'px';
+  handle.style.top = y + 'px';
+  handle.setAttribute('aria-valuemax', String(scenes[state.card].max));
+  handle.setAttribute('aria-valuenow', String(+state.t.toFixed(3)));
+  handle.title = L('水平拖动调整进度', 'Drag horizontally to change progress');
+}
 
 // Batch the separated crystal facets into one mesh per material.
 function crystal(mesh, p, r) {
@@ -214,6 +223,7 @@ function drawNested() {
       const plane = [step, step * 4, step * 16].map(point);
       sc.fan(plane, { fill: P.cyan, alpha: 0.24, color: P.cyan, width: 2 });
       sc.arrow(point(0), point(step), { color: P.amber, width: 3, headSize: 10 });
+      placeHandle(point(step));
       const short = sc.H < 340;
       sc.tag('front', point(step), 'x = ' + reach[step], 'num backed c-cy', short ? { dx: 48, dy: 4 } : { dy: sc.H < 380 ? 20 : 31 });
       sc.tag('door', nodes[7], 'L' + (scale() - 1), 'num backed c-mg', short ? { dx: 34 } : { dy: -32 });
@@ -263,6 +273,7 @@ function drawWell() {
     sc.bead(sheet(y, 1), { color: y === 1 ? P.amber : P.sigma, r: 4.6 });
   }
   sc.line([core, sheet(1, 1)], { color: P.magenta, dash: [4, 4] });
+  placeHandle(sheet(1, 1));
   sc.arrow([-1.05, -0.89, -0.22], [0.92, -0.89, -0.22], { color: P.sigma, width: 1.3 });
   sc.tag('axis', [0.94, -0.89, -0.22], '+X', 'num backed');
   samples.forEach(({ rate }, i) => {
@@ -284,6 +295,7 @@ function drawChannels() {
   const r = Math.max(4, Math.min(10, sc.unit * 0.04));
   cage([0, 0, 0], 0.567, P.violet, 0.62, 1.5);
   const partner = 1 << Math.max(0, pulse() - 1);
+  placeHandle(blend(pos(21), pos(0), collapse));
   for (const i of sites) {
     const pole = diagonal.includes(i);
     const target = xyz(i).map(d => d < 2 ? -0.567 : 0.567);
@@ -326,6 +338,7 @@ function drawLoop() {
   sc.tag('opcode', throat(1.5 * Math.PI, -0.36), feedback[tag], 'num backed c-am', { dy: 17 });
   sc.line([throat(u, -0.39), throat(u, 0.39)], { color: P.amber, width: 3 });
   sc.bead(throat(u, 0.22), { color: P.amber, r: 8 });
+  placeHandle(throat(u, 0.22));
   // The two representatives approach the same point along opposite arcs.
   for (const sign of [-1, 1]) {
     const a = Math.PI * 1.5 + sign * (1 - t) * 2.2;
@@ -358,7 +371,7 @@ const matrix = () => [
 ];
 const meanings = () => [
   [L('每层 64 格', '64 sites per level'), L('高角八格', 'Eight corner sites'), L('长度与时间同时减半', 'Halve length and time'), L('每拍前进一格', 'One step per tick'), L('波速不变', 'Constant speed')],
-  [L('七点引力势阱', 'Seven-site well'), L('折叠抹去的质量', 'Mass lost in folding'), L('局部钟变慢', 'Local clocks slow'), L('体内势差求和', 'Sum over the volume'), L('边界通量等于体积分', 'Flux matches volume sum')],
+  [L('七点引力势阱', 'Seven-site well'), L('子卦限粗糙度', 'Octant roughness'), L('局部钟变慢', 'Local clocks slow'), L('体内势差求和', 'Sum over the volume'), L('边界通量等于体积分', 'Flux matches volume sum')],
   [L('八对八的通道', 'Eight by eight channels'), L('两端相同的极点', 'Equal endpoint poles'), L('六轮整数干涉', 'Six integer stages'), L('保留八个对角极点', 'Keep eight poles'), L('再次投影无变化', 'Projection repeats exactly')],
   [L('三个四位坐标', 'Three four-bit axes'), L('每个读数对应 512 态', '512 states per reading'), L('数据激活规则', 'Data activates a rule'), L('远近两点合一', 'Near and far coincide'), L('42 在否定下不变', 'Negation fixes 42')]
 ];
@@ -466,9 +479,11 @@ function content() {
         [L('四拍后相位', 'Phase after four ticks'), sample.map(r => r.phase).join(' · '), 'wide'],
         [L('通行时间', 'Transit times'), sample.map(r => r.transit).join(' · '), 'wide']
       ],
-      detail: s.word + ' · ' + L('同一地址的两个亮点在折叠时抵消。', 'Pairs at the same folded address cancel.'),
+      detail: s.word + ' · ' + (level ? L('同一地址的两个亮点在折叠时抵消。', 'Pairs at the same folded address cancel.') :
+        L('真空没有被占据的格点。', 'No site is occupied in vacuum.')),
       numeric: L('钟速 = ⌊9/(1 + ρ)⌋。四条光路均取 z = 1。', 'Rate = ⌊9/(1 + ρ)⌋. All four rays use z = 1.'),
-      model: L('波前在中心附近落后。曲面连接离散相位，示意引力偏折。', 'The front lags near the core. A surface through the sampled phases illustrates bending.')
+      model: level ? L('波前在中心附近落后。曲面连接离散相位，示意引力偏折。', 'The front lags near the core. A surface through the sampled phases illustrates bending.') :
+        L('真空中四行均用四拍。波前保持平直。', 'In vacuum all four rows take four ticks. The front stays flat.')
     },
     {
       title: L('窗口秩', 'Window rank') + ' · ' + m.rank,
@@ -477,7 +492,7 @@ function content() {
       rows: [
         [L('读出维数', 'Dimensions retained'), m.rank + ' / 64'],
         [L('对角极点', 'Poles'), diagonal.length], [L('相干通道', 'Coherences'), 64 - diagonal.length],
-        [L('脉冲能量', 'Pulse energy'), energies[h] + ' × ‖ψ‖²'], [L('槽 1 的符号', 'Slot 1'), sign],
+        [L('投影前能量', 'Before projection'), energies[h] + ' × ‖ψ‖²'], [L('槽 1 的符号', 'Slot 1'), sign],
         [L('交换子', 'Commutator'), residual[1]], [L('再次投影', 'Repeat'), m.poles.every((x, i) => x === m.repeated[i]) ? 'Π² = Π' : 'Π² ≠ Π']
       ],
       detail: L('从槽 21 发出脉冲。每轮把一对振幅换成和与差。另用 |0⟩ 比较运算次序。', 'A pulse starts at slot 21. Each stage replaces pairs by sums and differences. A separate |0⟩ probe compares operator order.'),
@@ -523,7 +538,7 @@ function content() {
 const ids = [...$('presets').querySelectorAll('button')].map(b => b.dataset.preset);
 const scenes = [
   { max: 6, still: 2, cam: [-0.58, 0.38, 0.88], note: ['展开喉口，长度与时间一同减半，波速不变。', 'Length and time halve together. The front still advances one site per tick.'] },
-  { max: 4, still: 4, cam: [-0.55, 0.51, 0.79], portrait: [-0.30, 0.85, 0.75], note: ['核心处的时钟最慢，青色波前向内凹。', 'The slow clock at the core leaves a dent in the cyan front.'] },
+  { max: 4, still: 4, cam: [-0.55, 0.51, 0.79], portrait: [-0.30, 0.85, 0.75], note: ['真空中波前平直，中心钟慢时波前向内凹。', 'A flat vacuum front bends when the central clock slows.'] },
   { max: 8, still: 6, cam: [-0.48, 0.32, 0.85], note: ['投影抹去 56 条相干通道，留下八个极点。', 'Projection erases 56 coherences and leaves eight poles.'] },
   { max: 10, still: 10, cam: [0.24, 0.57, 0.696], portrait: [0.24, 0.98, 0.62], note: ['近场与远场在喉口重合，沿带走一圈方向翻转。', 'Near and far coincide at the throat. One circuit reverses the transverse direction.'] },
   { max: 4, still: 4, note: ['沿列比较速度、通量、投影和自指不动点。', 'Compare speed, flux, projection and a fixed point down the last column.'] }
@@ -571,6 +586,7 @@ const paint = kit.painter(() => {
   content();
   const flat = state.card === 4;
   $('matrix').hidden = !flat;
+  handle.hidden = flat || TRV.still;
   stage.classList.toggle('still', flat || TRV.still);
   sc.active(!flat);
   if (flat) drawMatrix();
@@ -594,6 +610,24 @@ const clock = kit.clock({
 });
 $('lam').addEventListener('input', () => transition?.cancel());
 function seek(t) { transition?.cancel(); clock.pause(); clock.set(t); }
+let drag;
+handle.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  seek(state.t);
+  handle.setPointerCapture(e.pointerId);
+  drag = { x: e.clientX, t: state.t, scale: clock.max / (0.6 * stage.clientWidth) };
+});
+handle.addEventListener('pointermove', e => {
+  if (drag && handle.hasPointerCapture(e.pointerId)) seek(drag.t + (e.clientX - drag.x) * drag.scale);
+});
+handle.addEventListener('lostpointercapture', () => { drag = null; });
+handle.addEventListener('keydown', e => {
+  const next = { Home: 0, End: clock.max, ArrowLeft: state.t - 1, ArrowRight: state.t + 1,
+    ArrowUp: state.t + 1, ArrowDown: state.t - 1 }[e.key];
+  if (next == null) return;
+  e.preventDefault();
+  seek(next);
+});
 const cards = kit.cards($('presets'), {
   presets: Object.fromEntries(ids.map((id, i) => [id, scenes[i]])),
   notes: Object.fromEntries(ids.map((id, i) => [id, scenes[i].note])),

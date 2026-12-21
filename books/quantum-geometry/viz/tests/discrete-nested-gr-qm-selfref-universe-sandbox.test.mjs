@@ -137,6 +137,8 @@ check('one site distinguishes octant roughness from parity loss',
 for (const level of seq(3)) {
   const s = await click('#mass' + level);
   const { field: f, rays } = s.field;
+  if (level === 0) check('vacuum has no phase lag', rays[1].every(r => r.lag === 0 && r.transit === 4) &&
+    (await page.innerText('#interpret')).includes('flat'));
   let parity = 0;
   for (const i of sites) if ((words[level] >> BigInt(i)) & 1n) {
     const [x, y, z] = coords(i);
@@ -227,6 +229,27 @@ for (const r of seq(4)) for (const c of seq(5)) {
 }
 
 // Report all mathematical and control failures before starting the viewport checks.
+for (const i of seq(4)) {
+  await pick(i);
+  const handle = page.locator('#stage button.handle');
+  const box = await handle.isVisible() && await handle.boundingBox();
+  check('projected handle on card ' + i, !!box);
+  if (!box) continue;
+  await handle.press('Home');
+  await handle.press('ArrowRight');
+  await settle(page);
+  check('handle key drives rail ' + i, (await state()).t === 1 && Number(await page.inputValue('#lam')) === 1);
+  const a = await handle.boundingBox();
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(a.x + a.width / 2 + 65, a.y + a.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await settle(page);
+  const t = (await state()).t;
+  check('drag changes rail ' + i, t > 1 && Math.abs(Number(await page.inputValue('#lam')) - t) < 1e-5);
+  await slide('#lam', 0);
+  check('rail updates handle ' + i, await handle.getAttribute('aria-valuenow') === '0');
+}
 if (T.results.some(result => !result.ok)) await T.finish();
 for (const lang of ['zh', 'en']) for (const [view, width, height] of [['desk',1440,900], ['phone',390,844], ['embed',740,620]]) {
   const p = await T.open(book, id, '?lang=' + lang + (view === 'embed' ? '&embed=1' : '') + '&preset=' + cards[0],

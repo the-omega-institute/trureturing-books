@@ -3,7 +3,16 @@
 .tagline em, .sheet li b { color: var(--cyan); }
 .lab .presets.cards { grid-template-columns: minmax(0, 1fr); }
 .preset { padding: 9px 11px; gap: 3px; }
-#stage { container-type: inline-size; }
+#stage { container-type: size; }
+.handle {
+  position: absolute; z-index: 3; transform: translate(-50%, -50%);
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--amber); background: transparent;
+  box-shadow: 0 0 8px var(--amber), inset 0 0 6px var(--amber);
+  touch-action: none; cursor: ew-resize;
+}
+.stage.still .handle { pointer-events: none; }
+.handle[hidden], [data-thumb-mode] .handle, [data-shot] .handle { display: none; }
 .hud-tl .big, .strip .head h2 { letter-spacing: 0; color: var(--sigma); text-transform: none; }
 #actions .chip { min-height: 30px; text-transform: none; }
 #actions .chip[aria-pressed=true] { background: var(--amber); border-color: var(--amber); }
