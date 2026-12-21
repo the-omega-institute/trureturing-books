@@ -1,0 +1,126 @@
+/* Keep the lit surface and amber selection from blending to green. */
+:root {
+  --tr-cyan: var(--tr-blue);
+  --cyan: color-mix(in srgb, var(--tr-blue) 60%, var(--tr-sigma));
+  --tr-amber: var(--tr-orange);
+  --glow-amber: none;
+}
+/* Composite the live controls together to avoid green subpixel text fringes on Linux. */
+#app { transform: translateZ(0); }
+#presets .preset[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--amber); }
+header.top .crumb { text-transform: none; }
+#stage { container-type: size; height: 100%; min-height: 360px; }
+.brand h1 { margin: 0; font: 700 23px/1.25 var(--font-display); }
+.brand h1 span { color: var(--cyan); }
+.tagline { margin: 0; }
+.deck h2 { margin: 0 0 10px; font: 600 13px var(--font-display); color: var(--cyan); }
+#presets { grid-template-columns: minmax(0, 1fr); }
+#presets .preset { display: grid; grid-template-columns: 23px 1fr; align-content: center; gap: 4px; padding: 10px; }
+.preset kbd { grid-row: span 2; }
+.preset .cn { font-size: 14px; }
+#presetNote { margin-top: 14px; line-height: 1.55; }
+#infoBtn { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#infoBtn kbd { color: var(--cyan); }
+.stage { position: relative; }
+.stage canvas { clip-path: inset(var(--scene-top, 0px) 0 var(--scene-bottom, 0px)); }
+.hud-tl .big { color: var(--sigma); font-size: 18px; letter-spacing: 0; }
+.hud-tl { max-width: calc(100% - 80px); }
+.hud-tl .sub { font-size: 12px; line-height: 1.35; }
+.hud-bl { gap: 5px 14px; }
+.hud-bl > span { font-family: var(--font-data); }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+#legend i { margin-right: 5px; }
+.handle {
+  position: absolute; z-index: 3; width: 28px; height: 28px; padding: 0; transform: translate(-50%, -50%);
+  border: 2px solid var(--amber); border-radius: 50%; background: var(--void);
+  box-shadow: 0 0 0 3px var(--void), inset 0 0 8px var(--amber);
+  cursor: grab; touch-action: none;
+}
+.handle:active { cursor: grabbing; }
+.handle span { display: block; width: 6px; height: 6px; margin: auto; border-radius: 50%; background: var(--amber); }
+.drawer[open] { width: min(760px, calc(100% - 24px)); max-height: calc(100% - 28px); padding: 0; border: 1px solid var(--panel-edge); background: var(--sheet); color: var(--ink); }
+.drawer::backdrop { background: color-mix(in srgb, var(--tr-void-deep) 82%, transparent); }
+.drawer .sheet { padding: clamp(14px, 3vw, 26px); overflow-wrap: anywhere; }
+.drawer .row { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; background: var(--sheet); }
+.drawer .row h2 { margin: 0; }
+.drawer .lean { margin-block: 7px; }
+.drawer .lean > span:last-child { min-width: 0; }
+#controls label { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-top: 10px; }
+#controls output { color: var(--amber); font-family: var(--font-data); }
+#controls input { width: 100%; margin: 8px 0 4px; }
+#stops.strip {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  order: 0;
+  min-width: 0;
+  container-type: inline-size;
+}
+#stops .choices:not([hidden]), #pairs { display: flex; justify-content: center; gap: 6px; align-items: center; }
+#stops .choices { flex-wrap: wrap; font-size: 12px; color: var(--ink); }
+#stops .chip, #stops select {
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 0;
+  background: var(--void);
+  color: var(--ink);
+  letter-spacing: 0;
+  font: 12px var(--font-data);
+  cursor: pointer;
+}
+#stops .chip:is(:hover, [aria-pressed="true"]), #stops select:focus { color: var(--amber); border-color: currentColor; }
+#stops label { white-space: nowrap; }
+@container (max-width: 570px) {
+  #stops .choices, #pairs { gap: 4px; }
+  #stops .chip, #stops select { padding: 3px 5px; font-size: 11px; min-height: 28px; }
+  #pairs { flex-basis: 100%; }
+}
+#stageResult { white-space: pre-line; }
+#readouts dd { overflow-wrap: anywhere; }
+.readouts-panel h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#readoutTier { display: inline-flex; padding: 2px 5px; min-height: 0; }
+#readoutTier .ok { margin: 0; }
+#readouts { row-gap: 12px; }
+#readouts .key dd { color: var(--cyan); font-size: 23px; }
+#readouts .wide dd { color: var(--violet); }
+#trendValue { font-family: var(--font-data); color: var(--ink); }
+.lab .strip { height: 104px; }
+.lab .strip canvas { height: 74px; }
+.preset { min-height: 76px; }
+.preset kbd { color: var(--dim); font-family: var(--font-data); }
+.preset .code { letter-spacing: 0; }
+@container (max-width: 560px) {
+  .hud-tl { top: 10px; left: 10px; max-width: calc(100% - 54px); }
+  .hud-tr { top: 10px; right: 10px; }
+  .hud-tl .big { font-size: 14px; }
+  .hud-tl .sub { font-size: 11px; }
+  .hud-bl { left: 10px; right: 10px; bottom: 7px; gap: 3px 7px; font-size: 10px; display: grid; grid-template-columns: 1fr; }
+  .handle { width: 24px; height: 24px; }
+}
+@media (max-width: 1080px) {
+  #stage { height: max(360px, 58vh); }
+  .lab .deck { display: flex; flex-direction: column; }
+  #presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  #stage { min-height: 300px; height: clamp(300px, 58vh, 460px); }
+  .lab .center { grid-template-rows: auto auto auto; }
+  .brand { display: contents; }
+  .brand h1 { order: 1; width: 100%; }
+  .tagline { display: none; }
+  #presets { grid-template-columns: 1fr; }
+  .brand h1 { font-size: 16px; letter-spacing: 0; }
+  .status > span { display: none; }
+  .preset { min-height: 0; }
+  .lab .strip { height: 84px; }
+  .lab .strip canvas { height: 58px; }
+}
+@media (max-height: 520px) and (min-width: 1081px) { #stage { min-height: 334px; } }
+:root[data-embed]:not([data-figure]) .lab .strip { order: 1; height: 104px; }
+:root[data-embed][data-figure] .lab .center { grid-template-rows: minmax(0, 1fr) auto auto; }
+:root[data-embed][data-figure] #stops.strip { height: auto; }
+:root[data-embed]:not([data-figure]) #stops.strip { height: auto; order: 0; }
+:root[data-embed] #stage { height: 100%; min-height: 280px; }
+:root[data-embed][data-figure] #stage { min-height: max(0px, var(--hud-min-height, 0px)); }
