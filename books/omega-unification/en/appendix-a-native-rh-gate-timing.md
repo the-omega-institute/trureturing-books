@@ -565,6 +565,18 @@ If the inequality fails, choose $\lambda$ strictly between the essential infimum
 
 On $Q_*=\delta_1+\delta_3$ with $q=1$ and $t=2$, the hinge difference is $0$ and $1$ at the two atoms. With ordinary mass conservation write $e(1)=-a$ and $e(3)=a$. The reciprocal cost is $4|a|/3$ and the loss is $a/3$, so the sharp loss is $\rho/4$. A zero carrier makes every residual identically zero. At budget zero, the test reduces to ordinary minimization on the band.
 
+#### A six-point test for a bounded carrier
+
+Assume the finite carrier is supported in $[c,s]$, and let $K$ be its topological support. For the proposed threshold $q$ and a fixed competitor $t$, use the smaller and larger thresholds as cuts and cover $K$ with the three closed regions they define. Keep the minimum and maximum of each nonempty intersection with $K$. This produces a set $E$ of at most six points. Empty intersections contribute no points and repeated endpoints count once. These are endpoints of the support within each region, so they may have zero mass and there may be gaps between them.
+
+For this fixed $t$, let $d=D/\rho$ with $\rho>0$. Errors of zero ordinary mass can reduce the residual gap by at most $D$ exactly when $D\ge0$ and every $x,y\in E$ satisfies
+$$
+|yF(x)-xF(y)|\le d(x+y).
+$$
+For a given slope $\lambda$, the function $F(w)-\lambda w$ is affine on each region, and its absolute value between the retained endpoints is bounded by the greater endpoint value. A continuous inequality holds almost everywhere exactly when it holds on $K$. It therefore suffices to intersect the slope intervals $[(F(x)-d)/x,(F(x)+d)/x]$ at the retained points. Comparing every lower endpoint with every upper endpoint gives the displayed inequalities.
+
+For example, at $q=1,t=2$, the least tolerance is $1/4$ on the support $\{1,3\}$ and $1/3$ on $\{1,2,3\}$, where the pair $(1,2)$ supplies the larger value. The two outer endpoints alone leave the least tolerance undetermined. Robustness still requires this test for every $t$ in the original closed band.
+
 #### The reciprocal cost of cancelling ordinary mass
 
 Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
