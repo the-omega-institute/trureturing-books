@@ -16,7 +16,11 @@
   --tr-fx-aurora: none;
 }
 header.top .crumb { text-transform: none; }
-.window24 { --muted: color-mix(in srgb, var(--dim) 65%, var(--ink)); }
+.window24 {
+  --muted: color-mix(in srgb, var(--dim) 65%, var(--ink));
+  /* A separate layer prevents green subpixel fringes on text in Linux Chromium. */
+  transform: translateZ(0);
+}
 .window24 h1 { margin: 0; font: 700 24px/1.2 var(--font-display); overflow-wrap: anywhere; }
 .window24 .reference { color: var(--muted); font: 12px var(--font-data); }
 .window24 .tagline { margin: 0; color: var(--muted); }
