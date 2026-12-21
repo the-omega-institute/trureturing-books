@@ -1,3 +1,9 @@
+/* Keep the lit surface and amber selection from blending to green. */
+:root {
+  --tr-cyan: var(--tr-blue);
+  --cyan: color-mix(in srgb, var(--tr-blue) 60%, var(--tr-sigma));
+}
+header.top .crumb { text-transform: none; }
 #stage { container-type: size; height: 100%; min-height: 360px; }
 .brand h1 { margin: 0; font: 700 23px/1.25 var(--font-display); }
 .brand h1 span { color: var(--cyan); }

@@ -2,33 +2,32 @@
 const range = n => Array.from({ length: n }, (_, i) => i);
 const LAW = 0xE76;
 const LUT = 0x6996699669966996n;
-const REFERENCE = 0x6996966969969669n;
+const REFERENCE = 0x6996966996696996n;
 const coldInit = Object.freeze({ env3: 0, past3: 0, now3: 0, brain12: 0xAAA, rad48: 0n });
 const hotInit = Object.freeze({ ...coldInit, rad48: 0xFFFFFFFFFFFFn });
 const pop = n => n.toString(2).replaceAll('0', '').length;
 const binary = (x, w) => x.toString(2).padStart(w, '0');
 const hex = (x, w = 3) => '0x' + x.toString(16).toUpperCase().padStart(w, '0');
 const evalGate4 = (g4, row2) => (g4 >> (row2 & 3)) & 1;
-const rowAxis = (x3, k) => ((x3 >> k) & 1) | (((x3 >> ((k + 2) % 3)) & 1) << 1);
+// (b0,b1), (b0,b2), (b1,b2), low bit first (§38.55.6).
+const rowAxis = (x3, k) => ((x3 >> (k === 2 ? 1 : 0)) & 1) | ((x3 >> (k === 0 ? 0 : 1)) & 2);
 const axes = [0, 1, 2];
 const evalLgn12 = (gates12, x3) => axes.reduce((y, k) =>
   y | (evalGate4(gates12 >> (4 * k), rowAxis(x3, k)) << k), 0);
 const cognitiveProperTimeRate = (budget, load) => Math.trunc(budget / (1 + load));
 
-// Exchange the addressed prediction error with one bath bit. The other three rows survive.
+// The emitted bit records whether the addressed prediction changed (§38.55.5).
 function stepLearnAxis(actual, row2, g4, radIn) {
-  const radOut = actual ^ evalGate4(g4, row2);
-  return { g4: g4 ^ ((radOut ^ radIn) << row2), radOut };
+  const radOut = radIn ^ actual ^ evalGate4(g4, row2);
+  return { g4: g4 ^ (radOut << row2), radOut };
 }
 function invertLearnAxis(actual, row2, g4, radOut) {
-  const previous = stepLearnAxis(actual, row2, g4, radOut);
-  return { g4: previous.g4, radIn: previous.radOut };
+  const previous = g4 ^ (radOut << row2);
+  return { g4: previous, radIn: radOut ^ actual ^ evalGate4(previous, row2) };
 }
 
-// The three-bit counter visits the cube in reflected Gray order, changing one input at a time.
-const stimulus = env => env ^ (env >> 1);
-function exchange(worldLaw12, env, brain12, radiation, reverse) {
-  const x = stimulus(env), actual = evalLgn12(worldLaw12, x);
+function exchange(worldLaw12, x, brain12, radiation, reverse) {
+  const actual = evalLgn12(worldLaw12, x);
   let brain = 0, packet = 0;
   for (const k of axes) {
     const args = [(actual >> k) & 1, rowAxis(x, k), (brain12 >> (4 * k)) & 15, (radiation >> k) & 1];
@@ -36,23 +35,23 @@ function exchange(worldLaw12, env, brain12, radiation, reverse) {
     brain |= update.g4 << (4 * k);
     packet |= (reverse ? update.radIn : update.radOut) << k;
   }
-  return { brain, packet, actual };
+  return { brain, packet, error: radiation ^ packet };
 }
 
 function stepClosedUniverse(worldLaw12 = LAW, u) {
   const { env3, past3, now3, brain12, rad48 } = u;
-  const { brain, packet, actual } = exchange(worldLaw12, env3, brain12, Number(rad48 & 7n), false);
-  return { env3: (env3 + 1) & 7, past3: now3, now3: past3 ^ actual,
+  const { brain, packet, error } = exchange(worldLaw12, env3, brain12, Number(rad48 & 7n), false);
+  return { env3: (env3 + 3) & 7, past3: now3, now3: past3 ^ error,
     brain12: brain, rad48: (rad48 >> 3n) | (BigInt(packet) << 45n) };
 }
 function invertClosedUniverse(worldLaw12 = LAW, u) {
-  const env3 = (u.env3 + 7) & 7;
-  const { brain, packet, actual } = exchange(worldLaw12, env3, u.brain12, Number(u.rad48 >> 45n), true);
-  return { env3, past3: u.now3 ^ actual, now3: u.past3,
+  const env3 = (u.env3 - 3) & 7;
+  const { brain, packet, error } = exchange(worldLaw12, env3, u.brain12, Number(u.rad48 >> 45n), true);
+  return { env3, past3: u.now3 ^ error, now3: u.past3,
     brain12: brain, rad48: BigInt.asUintN(48, u.rad48 << 3n) | BigInt(packet) };
 }
 const matches = u => 12 - pop(u.brain12 ^ LAW);
-const surprise = u => pop(evalLgn12(u.brain12, stimulus(u.env3)) ^ evalLgn12(LAW, stimulus(u.env3)));
+const surprise = u => pop(evalLgn12(u.brain12, u.env3) ^ evalLgn12(LAW, u.env3));
 function trace(initial) {
   const path = [initial];
   for (let i = 0; i < 16; i++) path.push(stepClosedUniverse(LAW, path.at(-1)));
@@ -73,7 +72,7 @@ const scores = {
   single: range(16).filter(g => correct(i => evalGate4(g, i)) === 16).length,
   tree: correct(i => tree(i).out),
   lut: correct(i => eval6Lut(LUT, i)),
-  activeLow: correct(i => 1 ^ eval6Lut(REFERENCE, i)),
+  full: range(64).filter(i => eval6Lut(REFERENCE, i) === (pop(i) & 1)).length,
 };
 const polarity = pair => [null, -1, 1, 0][pair & 3];
 
@@ -84,7 +83,7 @@ const text = (id, value) => { $(id).textContent = value; };
 const stage = $('stage'), handle = $('stageHandle');
 const PRESETS = [...document.querySelectorAll('[data-preset]')].map(b => b.dataset.preset);
 const [MASS, LEARN, PARITY, BATH, INSPECT] = PRESETS;
-const lutBit = address => eval6Lut(LUT, address);
+const lutBit = address => eval6Lut(REFERENCE, address);
 const rate = load => cognitiveProperTimeRate(12, load);
 const gateCount = system => system === 1 ? 1 : 3;
 const config = {
@@ -112,7 +111,7 @@ const config = {
   [BATH]: {
     max: 16, still: 8, speed: 1.3, control: ['拍数', 'Tick'],
     title: ['热浴反作用', 'Thermal back-action'], caption: ['同一条规律，两种初始辐射环。', 'One law, two starting radiation rings.'],
-    note: ['左侧冷环送回零，右侧热环送回一。热环没有空位吸收误差，第八拍两个皮层逐位相反。', 'The cold ring on the left returns zeros. The saturated ring on the right returns ones, inverting each prediction. By tick eight the two cortices disagree on every bit.'],
+    note: ['热浴使 G₁₂ 在第 4 拍达到 0x189 = ¬0xE76。第 4 至 16 拍保持不变，第 8 拍与冷浴逐位相反。', 'In the hot bath G₁₂ reaches 0x189 = ¬0xE76 at tick 4. It stays there through tick 16. At tick 8 the two cortices differ in every bit.'],
     trend: ['吻合位数', 'Matching bits'], series: [cold.map(matches), hot.map(matches)],
     legend: [['cy', '吻合', 'Match'], ['mg', '误差与热', 'Error / heat'], ['vi', '喉口', 'Throat']],
   },
@@ -234,10 +233,10 @@ function drawBath({ model, px }) {
   return at(circle(tau * state.n / 17, 0.75, 0.08));
 }
 
-function lookup(at, address, px) {
+function lookup(at, address, px, word) {
   let selected;
   for (const i of range(64)) {
-    const on = lutBit(i), x = ((i & 7) - 3.5) * 0.156, y = ((i >> 3) - 3.5) * 0.156;
+    const on = eval6Lut(word, i), x = ((i & 7) - 3.5) * 0.156, y = ((i >> 3) - 3.5) * 0.156;
     const p = at([x, y, on * 0.026]);
     bead('lut-' + i, p, tone(on), px * 0.05);
     if (address === i) selected = p;
@@ -267,12 +266,12 @@ function drawParity({ model, px }) {
   const single = state.system === 1;
   bead('output', root, tone(out), px * 0.12);
   sc.ring(single ? mid[0] : root, { normal: [0, 0, 1], r: px * 0.2, color: single && left !== out ? P.magenta : P.sigma });
-  return lookup(p => center(add([0.52, 0, 0], scale(p, 0.67))), ctx, px * 0.67);
+  return lookup(p => center(add([0.52, 0, 0], scale(p, 0.67))), ctx, px * 0.67, LUT);
 }
 
 function drawInspector({ model, px }) {
   const at = model(0.5), x = state.n & 7;
-  const selected = lookup(p => at(add([0.32, 0.12, 0.12], scale(p, 0.91))), state.n, px * 0.91);
+  const selected = lookup(p => at(add([0.32, 0.12, 0.12], scale(p, 0.91))), state.n, px * 0.91, REFERENCE);
   for (const k of axes) {
     const row = rowAxis(x, k);
     for (const i of range(4)) {
@@ -339,6 +338,9 @@ function readouts() {
   } else if (card === BATH) {
     show(hex(u.brain12) + '    |    ' + hex(bath.brain12) + ' · ' + matches(bath) + '/12', [
       ['hot', L('热浴皮层', 'Hot cortex'), hex(bath.brain12)],
+      ['arrival', L('初始至第 4 拍', 'Ticks 0–4'), hot.slice(0, 5).map(v => hex(v.brain12)).join(' → ')],
+      ['hold', L('第 4 至 16 拍不变', 'Unchanged at ticks 4–16'), hex(hot[4].brain12)],
+      ['wrap', L('第 17 拍回流', 'Tick 17 wraparound'), hex(hot[16].brain12) + ' → ' + hex(stepClosedUniverse(LAW, hot[16]).brain12)],
       ['match', L('冷、热吻合位数', 'Cold and hot matches'), matches(u) + '/12   ·   ' + matches(bath) + '/12'],
       ['coldRad', L('冷环从零开始', 'Cold ring from zero'), hex(u.rad48, 12)],
       ['hotRad', L('热环从全一开始', 'Hot ring from all ones'), hex(bath.rad48, 12)],
@@ -346,14 +348,14 @@ function readouts() {
     ]);
   } else if (card === PARITY) {
     const { left, right, out } = tree(n);
-    show(binary(n, 4) + ' · S' + system + ' = ' + (system === 1 ? left : out) + ' · LUT ' + lutBit(n) + ' · τ = ' + rate(gateCount(system)), [
+    show(binary(n, 4) + ' · S' + system + ' = ' + (system === 1 ? left : out) + ' · LUT ' + eval6Lut(LUT, n) + ' · τ = ' + rate(gateCount(system)), [
       ['rate', L('固有时率', 'Proper-time rate'), '12 / ' + (1 + gateCount(system)) + ' = ' + rate(gateCount(system))],
       ['single', L('全对的单门数', 'Single gates solving all contexts'), ratio(scores.single)],
       ['prediction', L('单门预测与实际奇偶', 'Single XOR and actual parity'), left + ' / ' + parity(n)],
       ['tree', L('两层异或正确数', 'Two-layer XOR hits'), ratio(scores.tree)],
       ['levels', 'L₋₁ → L₋₂ · XOR (6, 6, 6)', left + ' ⊕ ' + right + ' = ' + out],
-      ['lut', '6-LUT · ' + hex(LUT), ratio(scores.lut)],
-      ['low', L('低电平有效对照', 'Active-low reference'), ratio(scores.activeLow)],
+      ['lut', 'π₄ · 0…15 · ' + hex(LUT), ratio(scores.lut)],
+      ['full', 'π₆ · 0…63 · ' + hex(REFERENCE), scores.full + ' / 64'],
     ]);
   } else {
     const pole = polarity(n);
@@ -362,7 +364,7 @@ function readouts() {
       ['output', '4 + 4 + 4 = 12 bit', binary(n & 7, 3) + ' → ' + binary(evalLgn12(LAW, n & 7), 3)],
       ...axes.map(k => ['gate' + k, ['XOR', 'NAND', 'OR'][k] + ' · 00 01 10 11', range(4).map(i =>
         (i === rowAxis(n, k) ? '[' : '') + evalGate4(LAW >> (4 * k), i) + (i === rowAxis(n, k) ? ']' : '')).join(' ')]),
-      ['lookup', 'uint64 · ' + hex(LUT), '(LUT >> ' + n + ') & 1 = ' + lutBit(n)],
+      ['lookup', 'π₆ · ' + hex(REFERENCE) + ' · ' + scores.full + '/64', '(LUT >> ' + n + ') & 1 = ' + lutBit(n)],
       ['pole', '(2 × 2) − 1 = 3', '01 → −1 · 10 → +1 · 11 → 0'],
     ]);
   }
@@ -382,7 +384,12 @@ function trend() {
   g.dot(state.n, series[0][state.n], P.amber, 4);
 }
 
+let inView = true;
 const paint = kit.painter(() => {
+  trend();
+  const rect = stage.getBoundingClientRect();
+  if (!inView || !rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
+      rect.right <= 0 || rect.left >= innerWidth) return;
   sc.begin();
   const bounds = frame();
   const anchor = scenes[state.card](bounds);
@@ -392,8 +399,18 @@ const paint = kit.painter(() => {
   handle.style.left = x + 'px';
   handle.style.top = y + 'px';
   handle.hidden = TRV.still || y < bounds.top + 15 || y > bounds.bottom - 15 || x < 16 || x > sc.W - 16;
-  trend();
 }, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
+// kit.cards and kit.chips call refresh on release. Use the guarded painter
+// without setting kit.solid's flag that forces a parked renderer awake.
+sc.refresh = paint;
+if (window.IntersectionObserver) {
+  new IntersectionObserver(entries => {
+    inView = entries.at(-1).isIntersecting;
+    if (inView) paint();
+  }).observe(stage);
+} else {
+  window.addEventListener('scroll', paint, { passive: true });
+}
 
 function moveTo(n) {
   if (state.card === LEARN || state.card === BATH) {
@@ -417,7 +434,6 @@ const clock = kit.clock({
 function seek(n) {
   clock.pause();
   clock.set(n);
-  sc.refresh();
 }
 function localize() {
   const cfg = config[state.card];
@@ -478,7 +494,11 @@ handle.addEventListener('pointermove', e => {
   if (!drag || !handle.hasPointerCapture(e.pointerId)) return;
   const dx = e.clientX - drag.x, dy = drag.y - e.clientY;
   const span = Math.min(220, sc.W * 0.6);
-  const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+  if (!drag.axis) {
+    if (Math.hypot(dx, dy) < 3) return;
+    drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+  }
+  const delta = drag.axis === 'x' ? dx : dy;
   const value = drag.n + delta * clock.max / span;
   seek(state.card === LEARN || state.card === BATH ? value : Math.round(value));
 });
