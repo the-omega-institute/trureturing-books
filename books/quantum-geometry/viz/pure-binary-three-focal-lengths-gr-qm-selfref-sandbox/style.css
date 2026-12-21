@@ -1,11 +1,22 @@
 .logo { font-size: 23px; }
 .crumb { text-transform: none; }
-.tagline em, .sheet li b, #binary, #hex { color: var(--cyan); }
+.tagline em, .sheet li b, #lenses, #hex { color: var(--cyan); }
 .status { flex-wrap: wrap; }
 .lab .presets.cards { grid-template-columns: minmax(0, 1fr); }
 .preset { padding: 11px; gap: 4px; }
 .preset .cn, #presetNote { font-size: 14px; }
-#binary { font: 600 16px var(--font-data); }
+#lenses { white-space: pre-line; font: 14px/1.6 var(--font-data); }
+#stops.strip { display: grid; grid-auto-flow: row; height: auto; gap: 6px; }
+#binary { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+#binary button {
+  min-width: 0; min-height: 40px; padding: 0; cursor: pointer;
+  border: 1px solid var(--line-hot); background: var(--panel); color: var(--dim);
+  font: 600 16px var(--font-data);
+}
+#binary button::before { content: attr(data-bit); display: block; font: 10px var(--font-data); }
+#binary button:nth-child(4n+5) { margin-left: 5px; }
+#binary [aria-pressed=true] { background: var(--cyan); color: var(--on-accent); }
+#binary button:hover { border-color: var(--amber); }
 #stage {
   container-type: size;
   height: 100%;
@@ -34,7 +45,7 @@
 #controls label { display: flex; align-items: baseline; justify-content: space-between; }
 #value { font: 600 18px var(--font-data); color: var(--amber); }
 #dial { width: 100%; margin: 10px 0; }
-#choices { display: flex; flex-wrap: wrap; gap: 6px; }
+#choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; }
 #choices button, #infoBtn { min-height: 36px; letter-spacing: 0; text-transform: none; }
 #choices [aria-pressed=true] { background: var(--amber); border-color: var(--amber); color: var(--on-accent); }
 dl.ro { gap: 10px 8px; }
@@ -60,7 +71,11 @@ dl.ro dd, .lean, .sheet, .note { overflow-wrap: anywhere; }
   .app.lab > footer.rail { grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
 }
 :root[data-embed] #stage { min-height: 240px; }
-:root[data-embed][data-figure] .lab .tour .tour-note { max-height: none; }
+:root[data-embed]:not([data-figure]) #tour { grid-row: 2; }
+:root[data-embed][data-figure] .lab .center { grid-template-rows: minmax(0, 1fr) auto auto; }
+:root[data-figure] #stops.strip { display: grid !important; }
+:root[data-figure] #binary { display: none; }
+:root[data-figure] #choices button { padding: 3px 6px; min-height: 30px; font-size: 12px; }
 @media (max-width: 640px) {
   .logo { font-size: 16px; }
   .tagline, .status .pill { display: none; }

@@ -71,22 +71,33 @@ function report(psi) {
 }
 const coreAAA = 2730, core555 = 1365, core777 = 1911;
 const tables = h => axes.map(i => (h >> (4 * i)) & 15);
-function evalBinaryGate4(gate, x, y) {
-  return bit(gate, x + 2 * y);
-}
-function selfCircuitStep12(h) {
-  const outer = xyz(now3(h >> 6)), inner = xyz(now3(h & 63));
-  return tables(h).map((gate, i) => evalBinaryGate4(gate, outer[i], inner[i]));
-}
+const gateRow = (now, past) => now + 2 * past;
 const staticLoops = [0, 1].filter(x => x === (x ^ 1));
 function read(h) {
   const outer = h >> 6, inner = h & 63, load = hidden9Load(h);
-  return { h, outer, inner, pixel: macroPixel3(h), hidden: hidden9Bits(h), load, frames: frames(load, 10),
-    past: past3(outer), now: now3(outer), static: isPhoto(outer), gates: tables(h), output: selfCircuitStep12(h) };
+  const now = now3(outer), past = past3(outer), gates = tables(h);
+  const rows = axes.map(i => gateRow(bit(now, i), bit(past, i)));
+  return { h, outer, inner, pixel: now, hidden: hidden9Bits(h), load, frames: frames(load, 10),
+    past, now, static: isPhoto(outer), gates, rows, output: gates.map((gate, i) => bit(gate, rows[i])) };
 }
 
 const stage = $('stage'), handle = $('stageHandle'), dial = $('dial');
 const ids = [...$('presets').querySelectorAll('button')].map(b => b.dataset.preset);
+const switches = range(12).reverse().map(k => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.bit = k;
+  b.onclick = () => {
+    state.h ^= 1 << k;
+    // The first three experiments have fixed inputs. Show a custom word
+    // through all three lenses without changing the chosen phase.
+    if (state.card < 3) cards.pick(ids[4]);
+    clock.pause();
+    paint.now();
+  };
+  $('binary').append(b);
+  return b;
+});
 const scenes = [
   { max: 9, end: 10, still: 10, cam: [-0.56, 0.78, 1], control: ['隐藏负载', 'Hidden load'],
     note: ['基准预算 B = 10 下，空载与满载的刷新比为 10 : 1。满载侧滞后 9 帧，波前向它偏转。',
@@ -96,7 +107,7 @@ const scenes = [
   { max: 100, end: 100, still: 100, cam: [-0.58, 0.44, 1], control: ['收束进度', 'Fold progress'],
     note: ['56 条跳跃退入背景。再拍一次，八个静态点不变。', '56 jumps recede. A second photo keeps the same eight points.'] },
   { max: 4095, end: 11, still: 11, cam: [-0.24, 1.06, 1], control: ['十二位字', '12-bit word'],
-    note: ['两圈各六位。相同的位每四个组成一张真值表。', 'Two rings of six bits regroup into three four-bit truth tables.'] },
+    note: ['每轴由外层现在位和过去位选中弧上的一行。', 'Outer present and past select one row on each gate arc.'] },
   { max: 4095, end: 2, still: 2, cam: [-0.12, 1.17, 1], control: ['十二位字', '12-bit word'],
     note: ['同一串位同时决定负载、跳跃和逻辑门。', 'One word determines load, jump and gates together.'] }
 ];
@@ -236,7 +247,7 @@ function drawGears({ at, select, size, span }, s) {
   const teeth = range(12).map(i => {
     const outer = i >= 6, radius = outer ? 0.56 : 0.29;
     const a = tau * (i % 6) / 6 + (outer ? 0 : tau / 12);
-    return at(polar(radius, a, outer ? -0.09 : 0.11));
+    return at(polar(radius, a, outer ? 0 : 0.20));
   });
   for (const k of [0, 1]) {
     const z = k ? -0.09 : 0.11, r0 = k ? 0.56 : 0.29;
@@ -247,22 +258,23 @@ function drawGears({ at, select, size, span }, s) {
   }
   for (const i of axes) {
     const a = tau * i / 3;
-    const centre = at(polar(0.83, a, 0.08));
     const rows = range(4).map(j => at(polar(0.87, a + (j - 1.5) * 0.26, 0.08)));
     sc.tube('gate' + i, rows, { color: channels[i], width: 3 });
     for (const [j, row] of rows.entries()) {
       const index = i * 4 + j, point = teeth[index];
       const on = bit(s.h, index);
       sc.line([point, row], { color: P.ink, width: index === state.t ? 2 : 1, alpha: index === state.t ? 1 : 0.4 });
-      for (const p of [point, row]) {
-        if (on) sc.bead(p, { color: channels[i], r });
-        else sc.ring(p, { color: channels[i], r, normal: Z });
-      }
+      const mark = on ? sc.bead : sc.ring;
+      mark(point, { key: 'bit' + index, color: channels[i], r, normal: Z });
+      mark(row, { color: channels[i], r, normal: Z });
     }
-    const tip = add(centre, [0, 0, 0.23 * size]);
-    sc.line([centre, tip], { color: P.ink });
-    if (s.output[i]) sc.bead(tip, { color: channels[i], r: r * 1.35 });
-    else sc.ring(tip, { color: channels[i], r: r * 1.35 });
+    const row = rows[s.rows[i]], tip = at(polar(0.69, a, 0.08));
+    for (const k of [7 + 2 * i, 6 + 2 * i]) sc.line([teeth[k], row], { color: P.ink, width: 1.7 });
+    sc.ring(row, { key: 'row' + i, color: P.ink, r: r * 1.6 });
+    sc.line([row, tip], { color: P.ink, width: 2.5 });
+    const output = { key: 'output' + i, color: channels[i], r: r * 1.35 };
+    if (s.output[i]) sc.bead(tip, output);
+    else sc.ring(tip, output);
   }
   select(teeth[state.t]);
 }
@@ -292,8 +304,8 @@ function drawTurret({ at, select, size, span }, s) {
     } else {
       for (const j of range(12)) {
         const p = local(polar(0.21, tau * j / 12, bit(s.h, j) * 0.12));
-        if (bit(s.h, j)) sc.bead(p, { color, r: 5 });
-        else sc.ring(p, { color, r: 3 });
+        if (bit(s.h, j)) sc.bead(p, { key: 'bit' + j, color, r: 5 });
+        else sc.ring(p, { key: 'bit' + j, color, r: 3 });
       }
     }
   }
@@ -371,22 +383,21 @@ function content(s) {
     },
     {
       title: 'h = ' + h + ' · ' + hex(h),
-      result: pair + ' ≡ ' + gates + ' → ' + s.output.join(''),
-      legend: [['cy', '0–3'], ['mg', '4–7'], ['vi', '8–11']],
+      result: pair + ' ≡ ' + gates + ' · Γ₁₂ → ' + s.output.join(''),
+      legend: [['cy', 'x · 0–3'], ['mg', 'y · 4–7'], ['vi', 'z · 8–11'], ['ik', L('选中行', 'Row')]],
       rows: [['6 + 6 ≡ 4 + 4 + 4', pair + ' ≡ ' + gates],
         [L('门', 'Gates'), s.gates.map(g => gateNames[g] ?? g).join(' · '), 'wide'],
-        ['x / y', xyz(s.now).join('') + ' / ' + xyz(now3(s.inner)).join('')], [L('输出', 'Output'), tuple(s.output)],
+        ['n_out / p_out', xyz(s.now).join('') + ' / ' + xyz(s.past).join('')], ['Γ₁₂(h)', tuple(s.output)],
         ['b' + t, bit(h, t)], [L('自否定解', 'x = ¬x'), staticLoops.length]],
-      detail: L('外圈和内圈各六位。弧上的实心点是 1，空环是 0。', 'Six bits per ring. A filled point on a gate arc means one and an empty ring means zero.'),
-      num: h === coreAAA
-        ? L('2730 = 0xAAA 配对双层喉点 (42,42)。三枚保持门原样重现外层 3-bit 当前空间帧 (1,1,1)。',
-          '2730 = 0xAAA pairs the two-level throat (42,42) with three hold gates that reproduce the outer 3-bit current spatial frame (1,1,1).')
-        : L('每轴用外层与内层的现在位，在字内查第 x + 2y 行。', 'On each axis the two present bits select row x + 2y inside the word.'),
+      detail: L('每圈六位。白圈标出选中行，沿线读出门的输出。实心点为 1，空环为 0。',
+        'Six bits per ring. Follow each white circle to its gate output. A dot means 1 and a hollow ring means 0.'),
+      num: L('各轴按外层现在位 n 和过去位 p 查表。', 'Use outer present n and outer past p on each axis. ') +
+        'n + 2p = ' + tuple(s.rows) + ' → Γ₁₂ = ' + tuple(s.output),
       model: L('两层齿轮和三个逻辑门是同一串位的两种分组。', 'Two gears and three gates group the same bits in different ways.')
     },
     {
       title: 'h = ' + h + ' · ' + hex(h) + ' · ' + ['GR', 'QM', L('自指', 'Self')][s.lens],
-      result: xyz(s.pixel).join('') + ' + ' + s.load + '   ' + jump + '   ' + gates,
+      result: xyz(s.pixel).join('') + ' + ' + s.load + '   ' + jump + '   ' + gates + ' → ' + s.output.join(''),
       legend: [['cy', 'GR'], ['mg', 'QM'], ['vi', L('自指', 'Self')]],
       rows: [[L('同一串位', 'Same word'), binary(h)], ['GR · 3 + 9', tuple(xyz(s.pixel)) + ' · ' + s.load, 'wide'],
         ['QM · ' + kind + ' · w = ' + s.outer, jump, 'wide'], ['6 + 6', pair], ['4 + 4 + 4', gates],
@@ -397,7 +408,8 @@ function content(s) {
     }
   ][card];
   const v = value(), label = card === 1 ? signed : card === 2 ? v + '%' : String(v);
-  for (const [id, text] of Object.entries({ binary: binary(h), hex: hex(h), controlLabel: L(...config.control),
+  const lenses = 'GR · ' + xyz(s.pixel).join('') + ' + ' + s.load + '\nQM · ' + jump + '\nΓ₁₂ · ' + tuple(s.output);
+  for (const [id, text] of Object.entries({ lenses, hex: hex(h), controlLabel: L(...config.control),
     value: label, detail: view.detail, stageTitle: view.title, result: view.result, numeric: view.num, interpret: view.model })) {
     if ($(id).textContent !== text) $(id).textContent = text;
   }
@@ -408,29 +420,27 @@ function content(s) {
   handle.setAttribute('aria-valuenow', v);
   for (const el of [dial, handle]) el.setAttribute('aria-valuetext', label);
   for (const b of $('choices').children) b.setAttribute('aria-pressed', Number(b.value) === v);
+  for (const b of switches) {
+    const on = bit(h, Number(b.dataset.bit));
+    if (b.textContent !== String(on)) {
+      b.textContent = on;
+      b.setAttribute('aria-pressed', String(!!on));
+    }
+  }
 }
 
 const paint = kit.painter(() => {
   const s = sample();
   content(s);
-  if (stageVisible()) {
-    sc.begin();
-    [drawMesh, drawJumps, drawJumps, drawGears, drawTurret][state.card](layout(), s);
-    sc.end();
-  }
+  sc.begin();
+  [drawMesh, drawJumps, drawJumps, drawGears, drawTurret][state.card](layout(), s);
+  sc.end();
   strip(s);
 }, [stage, $('trace'), $('legend'), $('stageTitle').parentElement]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-// kit.cards calls refresh even after the deck has scrolled the stage away.
-// Use normal painting so the embed observer retains control of WebGL.
-function stageVisible() {
-  const r = stage.getBoundingClientRect();
-  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-}
-sc.refresh = () => { if (stageVisible()) paint(); };
-if (!TRV.embed && window.IntersectionObserver) {
-  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
-}
+// A card click requests a normal repaint. Only kit.solid decides when to
+// allocate a context or finish and park a frame after shader preparation.
+if (TRV.embed) sc.refresh = paint;
 const clock = kit.clock({
   range: $('lam'), rangeStep: 1, play: $('play'), label: $('tau'), max: 10,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
@@ -448,6 +458,7 @@ function setValue(v) {
 }
 function controls() {
   const { card } = state;
+  for (const b of switches) b.setAttribute('aria-label', L('位 ', 'Bit ') + b.dataset.bit);
   const presets = [
     [[0, L('真空', 'Vacuum') + ' 4032'], [9, L('饱和', 'Full') + ' 2751']],
     [[0, '+1, −1'], [1, '+1, +1']],
@@ -547,7 +558,7 @@ window.FOCAL_DEBUG = Object.freeze({
   get audit() {
     return structuredClone({ census, roundTrips, photos, jumps, zx, xz, residual, staticLoops,
       inventory: range(4096).map(read), paths: words.map(w => corners.map(i => interfereAtNow3(pulse(w), i))),
-      gates: range(16).map(g => range(4).map(i => evalBinaryGate4(g, bit(i, 0), bit(i, 1)))),
+      gates: range(16).map(g => range(4).map(i => bit(g, gateRow(bit(i, 0), bit(i, 1))))),
       reports: words.map(w => report(pulse(w))) });
   }
 });

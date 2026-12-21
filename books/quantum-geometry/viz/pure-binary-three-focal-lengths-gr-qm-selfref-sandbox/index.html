@@ -40,7 +40,7 @@
     </section>
     <section class="panel sec">
       <h2><span class="zh">开关盒</span><span class="en">Switchbox</span><span class="aside" id="hex"></span></h2>
-      <output id="binary"></output>
+      <output id="lenses"></output>
       <p class="note" id="detail"></p>
     </section>
   </aside>
@@ -50,6 +50,10 @@
       <button class="handle" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="controlLabel" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="result"></span></div>
       <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="strip" id="stops">
+      <div id="binary" role="group" aria-label="十二位开关" data-aria-en="12-bit switches"></div>
+      <div id="choices" role="group" aria-label="对照状态" data-aria-en="Comparison states"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -68,7 +72,6 @@
     <section class="panel sec" id="controls">
       <label for="dial"><span id="controlLabel"></span><output id="value" for="dial"></output></label>
       <input id="dial" type="range" min="0" max="9" step="1" value="9">
-      <div id="choices"></div>
     </section>
     <section class="panel sec">
       <h2><span class="zh">当前读数</span><span class="en">Readings</span><span class="aside">NUM</span></h2>
@@ -96,10 +99,10 @@
     <div class="lean num"><span class="ok">NUM</span>
       <span class="zh">每对位先读过去，再读现在。外层的三位异或结果与内层六位组成隐藏微态。每个可见像素背后有 512 种隐藏的 9-bit 腹内循环微态，按 1 的个数分为 10 档汉明负载（0 到 9），各档微态数服从二项式分布 C(9,ℓ)。在基准预算 B = 10 下，空载 4032 与满载 2751 的刷新比为 10 : 1，满载侧滞后 9 帧。<br>
       路径振幅按终点求和。静态判别算符 Z_static 与跳跃算符 X_jump 非对易。Π 只保留起点与终点相同的振幅。<br>
-      四位门从低位起按 x + 2y 查表。2730 = 0xAAA 配对双层喉点坐标 (42,42)，三枚保持门原样重现外层 3-bit 当前空间帧 (1,1,1)。</span>
+      Γ₁₂ 在每轴取外层现在位 n 和过去位 p，按 n + 2p 从第 0 行查四位门。2730 = 0xAAA 配对双层喉点坐标 (42,42)，三枚保持门原样重现外层 3-bit 当前空间帧 (1,1,1)。</span>
       <span class="en">Each pair stores past then present. XOR the outer frames and append the six inner bits. Each visible pixel has 512 hidden 9-bit circulation microstates. Counting ones gives 10 Hamming load levels (0 to 9) with binomial multiplicities C(9,ℓ). At the benchmark budget B = 10, vacuum (4032) and full load (2751) have a 10 : 1 refresh ratio, with a 9-frame lag on the loaded side.<br>
       Sum path amplitudes by destination. The static sign operator Z_static and the jump operator X_jump do not commute. Π keeps only amplitudes with matching endpoints.<br>
-      Gate rows start at the low bit and use x + 2y. At the two-level throat (42,42), the three hold gates of 2730 = 0xAAA reproduce the outer 3-bit current spatial frame (1,1,1).</span>
+      On each axis Γ₁₂ uses outer present n and outer past p to select row n + 2p, counting from bit 0 of the gate. At the two-level throat (42,42), the three hold gates of 2730 = 0xAAA reproduce the outer 3-bit current spatial frame (1,1,1).</span>
     </div>
     <div class="lean model"><span class="ok">MODEL</span><span class="zh">两条路径的离散干涉、波前的弯曲、经 42 的折叠和齿轮是有限模型的图示。背景保留被丢弃的通道供比较。投影后的照片无法重建这些振幅。</span><span class="en">Discrete interference between two paths, the curved front, the fold through 42 and gears illustrate a finite model. The background shows discarded channels for comparison. The projected photo alone cannot recover their amplitudes.</span></div>
     <div class="lean argued"><span class="ok">ARGUED</span>

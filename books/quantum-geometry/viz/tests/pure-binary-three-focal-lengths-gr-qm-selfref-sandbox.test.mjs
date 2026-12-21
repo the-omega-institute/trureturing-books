@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
-import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers }
+import { resolveBook, vizCitations } from '../../../../tools/node/viz-common.mjs';
+import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers, solidPixels }
   from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
@@ -32,6 +33,53 @@ const select = async (p, i) => {
   await p.locator('[data-preset="' + PRESETS[i] + '"]').evaluate(b => b.click());
   await settled(p);
 };
+
+async function offscreenDuringPreparation() {
+  const p = await T.newPage();
+  await p.setViewportSize({ width: 334, height: 500 });
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  // Scroll on the first busy notification, even if it precedes the load event.
+  await p.addInitScript(() => {
+    window.firstExit = new Promise(resolve => {
+      const busy = new MutationObserver(() => {
+        const stage = document.querySelector('#stage[aria-busy=true]');
+        if (!stage) return;
+        busy.disconnect();
+        window.firstGL = stage.querySelector('.solid-gl').getContext('webgl2');
+        document.querySelector('#presets').scrollIntoView({ block: 'start' });
+        const visibility = new IntersectionObserver(([entry]) => {
+          visibility.disconnect();
+          resolve(!entry.isIntersecting && stage.getBoundingClientRect().bottom <= 0);
+        });
+        visibility.observe(stage);
+      });
+      busy.observe(document, { subtree: true, attributes: true, attributeFilter: ['aria-busy'] });
+    });
+  });
+  await T.goto(BOOK, ID, '?embed=1&lang=en', p);
+  check('First compile starts onscreen and scrolls away immediately', await p.evaluate(() => window.firstExit));
+  await settle(p);
+  equal('Initial offscreen settle releases the only context without recreating it', await p.evaluate(() => {
+    const [sc] = TRV.solids;
+    return [sc.contexts, sc.parked(), document.querySelectorAll('.solid-gl').length,
+      Number(!window.firstGL.isContextLost()), sc.el.hasAttribute('aria-busy')];
+  }), [1, true, 0, 0, false]);
+  await p.locator('#stage').evaluate(stage => new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { observer.disconnect(); resolve(); }
+    });
+    observer.observe(stage);
+    stage.scrollIntoView({ block: 'start' });
+  }));
+  await settle(p);
+  const pixels = await solidPixels(p);
+  equal('Returning to the initial scene renders in a single fresh context', await p.evaluate(() => {
+    const [sc] = TRV.solids;
+    return [sc.contexts, sc.parked(), document.querySelectorAll('.solid-gl').length];
+  }), [2, false, 1]);
+  check('Restored stage has visible geometry', pixels.share > 0.01);
+  await p.close();
+}
 
 async function offscreenPreset() {
   const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
@@ -77,6 +125,7 @@ async function offscreenPreset() {
   await p.context().close();
 }
 
+await offscreenDuringPreparation();
 await offscreenPreset();
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
@@ -100,8 +149,9 @@ for (const h of range(4096)) {
   if (!isDeepStrictEqual([s.h, s.outer, s.inner, s.pixel, s.past, s.now, s.static, s.hidden, s.load, s.frames],
     [h, outer, inner, pixel, decode(past), pixel, decode(past) === pixel, decode(hidden), load, Math.floor(10 / (load + 1))])) wrong.push(h);
   const gates = h.toString(16).padStart(3, '0').split('').reverse().map(x => parseInt(x, 16));
-  const output = gates.map((g, i) => digits(g, 4)[parseInt('' + split(inner)[1][i] + now[i], 2)]);
-  if (!isDeepStrictEqual([s.gates, s.output], [gates, output])) gateErrors.push(h);
+  const rows = now.map((n, i) => parseInt('' + past[i] + n, 2));
+  const output = gates.map((g, i) => digits(g, 4)[rows[i]]);
+  if (!isDeepStrictEqual([s.gates, s.rows, s.output], [gates, rows, output])) gateErrors.push(h);
 }
 equal('Hidden XOR and integer frame quota for all words', wrong.slice(0, 10), []);
 equal('4096 = 8 × 512 unique records and inverse round trips', [seen.size, audit.roundTrips], [4096, 4096]);
@@ -125,10 +175,19 @@ check('Projection idempotence and exact support on 64 basis vectors', audit.repo
 }));
 equal('Truth table row index for all 16 gates', audit.gates, range(16).map(g => digits(g, 4)));
 equal('XOR, NAND, hold, inverter', [6,7,10,5].map(g => audit.gates[g]), [[0,1,1,0],[1,1,1,0],[0,1,0,1],[1,0,1,0]]);
-equal('Circuit uses the three tables inside each word', gateErrors.slice(0, 10), []);
+equal('Γ₁₂ uses outer present then outer past on all 4096 words', gateErrors.slice(0, 10), []);
 equal('No static complement loop', audit.staticLoops, []);
-equal('0xAAA is two throats and three holds', [audit.inventory[2730].outer, audit.inventory[2730].inner,
-  audit.inventory[2730].gates, audit.inventory[2730].output], [42,42,[10,10,10],[1,1,1]]);
+const cores = [
+  [0xAAA, 42, 42, 10, '111', '000', '111'],
+  [0x555, 21, 21, 5, '000', '111', '111'],
+  [0x777, 29, 55, 7, '010', '111', '101']
+];
+for (const [h, outer, inner, gate, now, past, output] of cores) {
+  const s = audit.inventory[h];
+  equal('§39.19.6 truth tables and outer frames at ' + h,
+    [s.outer, s.inner, s.gates, digits(s.now, 3).join(''), digits(s.past, 3).join(''), s.output.join('')],
+    [outer, inner, Array(3).fill(gate), now, past, output]);
+}
 if (T.results.some(r => !r.ok)) await T.finish();
 
 await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
@@ -141,9 +200,17 @@ equal('Only numerical, model, literature and open evidence in the drawer',
 check('No formalization claims', !/Lean|22\s*(?:条声明|declarations)/i.test(
   await page.locator('#infoBtn').textContent() + await page.locator('#drawer').textContent()));
 const argued = await page.locator('#drawer .lean.argued .en').textContent();
+const citations = vizCitations(resolveBook(BOOK), ID);
 check('Literature boundaries', ['Einstein','Gordon','Heisenberg','Feynman','Lüders','Zurek','Shannon','Sheffer',
   'von Neumann','Wheeler','It from Bit','Page & Wootters'].every(name => argued.includes(name)));
 for (const [lang, interference, born] of [['zh','离散干涉','玻恩测度'], ['en','Discrete interference','Born measure']]) {
+  equal(lang + ' five named figures and full lab', citations.filter(c => c.lang === lang).map(c => c.preset),
+    [...PRESETS, null]);
+  equal(lang + ' drawer destinations', await page.locator('#drawer footer .' + lang + ' a').evaluateAll(links =>
+    links.map(a => [a.textContent.trim().split(' ').at(-1), a.getAttribute('href'), a.target])), [
+    ['§39.19', '../../' + lang + '/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html', '_top'],
+    ['A210', '../../' + lang + '/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger', '_top']
+  ]);
   const model = await page.locator('#drawer .lean.model .' + lang).textContent();
   const open = await page.locator('#drawer .lean.open .' + lang).textContent();
   check(lang + ' discrete model and open continuum questions',
@@ -151,6 +218,59 @@ for (const [lang, interference, born] of [['zh','离散干涉','玻恩测度'], 
 }
 check('Open problem', (await page.locator('#drawer .lean.open').textContent())
   .includes('prob-ch39-pure-binary-focal-continuum-lorentz-born-and-backreaction'));
+
+async function paletteCheck(p, name) {
+  const { bad, drawn } = await p.evaluate(() => {
+    const temp = document.createElement('canvas');
+    const ctx = temp.getContext('2d', { willReadFrequently: true });
+    const green = (r, g, b) => g > r + 40 && g > b + 40;
+    const bad = [], drawn = [];
+    for (const canvas of document.querySelectorAll('#stage canvas, #trace')) {
+      const { width, height } = canvas;
+      if (!width || !height) continue;
+      temp.width = width;
+      temp.height = height;
+      ctx.drawImage(canvas, 0, 0);
+      const pixels = ctx.getImageData(0, 0, width, height).data;
+      const label = canvas.id || canvas.className;
+      let ink = false;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (!pixels[i + 3]) continue;
+        ink = true;
+        if (green(pixels[i], pixels[i + 1], pixels[i + 2])) {
+          bad.push([label, i / 4, ...pixels.slice(i, i + 4)]);
+          break;
+        }
+      }
+      if (ink) drawn.push(label);
+    }
+    // Resolve CSS colors, including color-mix(), to the same sRGB space as the canvases.
+    const colors = new Map();
+    const isGreen = color => {
+      if (!colors.has(color)) {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
+        colors.set(color, green(...ctx.getImageData(0, 0, 1, 1).data));
+      }
+      return colors.get(color);
+    };
+    for (const node of document.querySelectorAll('*')) {
+      for (const pseudo of [null, '::before', '::after']) {
+        const css = getComputedStyle(node, pseudo);
+        if (pseudo && css.content === 'none') continue;
+        for (const key of ['color', 'backgroundColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor',
+          'borderLeftColor', 'outlineColor', 'textDecorationColor', 'caretColor']) {
+          if (isGreen(css[key])) bad.push([node.id || node.className, pseudo, key, css[key]]);
+        }
+      }
+    }
+    return { bad, drawn };
+  });
+  equal(name + ' no green in stage, trace, overlays or CSS', bad, []);
+  check(name + ' nonblank stage and visible plots', drawn.some(id => id.includes('solid-gl') || id === 'cv') &&
+    (!(await p.locator('#trace').isVisible()) || drawn.includes('trace')), JSON.stringify(drawn));
+}
 
 async function framing(p, name) {
   const facts = await p.evaluate(() => {
@@ -167,41 +287,23 @@ async function framing(p, name) {
     const ctx = temp.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(src, 0, 0, temp.width, temp.height);
     const pixels = ctx.getImageData(0, 0, temp.width, temp.height).data;
-    let left = Infinity, right = -1, low = Infinity, high = -1, green = 0;
+    let left = Infinity, right = -1, low = Infinity, high = -1;
     for (let i = 0; i < pixels.length; i += 4) {
       if (pixels[i + 3] < 50) continue;
-      if (pixels[i+1] > pixels[i]+40 && pixels[i+1] > pixels[i+2]+40) green++;
       const x = i / 4 % temp.width, y = Math.floor(i / 4 / temp.width);
       left = Math.min(x, left); right = Math.max(x, right);
       low = Math.min(y, low); high = Math.max(y, high);
     }
-    // Let the browser resolve both rgb() and color-mix() evidence borders to sRGB.
-    const colors = new Map();
-    const isGreen = color => {
-      if (!colors.has(color)) {
-        ctx.clearRect(0, 0, 1, 1);
-        ctx.fillStyle = color;
-        ctx.fillRect(0, 0, 1, 1);
-        const [r,g,b] = ctx.getImageData(0, 0, 1, 1).data;
-        colors.set(color, g > r + 40 && g > b + 40);
-      }
-      return colors.get(color);
-    };
-    const bad = [...document.querySelectorAll('body *')].filter(node => {
-      const css = getComputedStyle(node);
-      return [css.color, css.backgroundColor, css.borderTopColor, css.borderRightColor,
-        css.borderBottomColor, css.borderLeftColor].some(isGreen);
-    }).map(n => n.id || n.className);
     return { type: getComputedStyle(stage).containerType, role: stage.getAttribute('role'),
       label: stage.getAttribute('aria-label'), en: stage.dataset.ariaEn, keys: stage.getAttribute('aria-keyshortcuts'),
       safe: h.left >= b.left && h.right <= b.right && h.top > top.bottom && h.bottom < bottom.top &&
         top.right <= b.right && bottom.bottom <= b.bottom && top.bottom < bottom.top,
-      extent: Math.max((right - left) / temp.width, (high - low) / temp.height), green, bad };
+      extent: Math.max((right - left) / temp.width, (high - low) / temp.height) };
   });
   check(name + ' solid extent ≥ 0.54 and clear HUD', facts.safe && facts.extent >= 0.54, JSON.stringify(facts));
   check(name + ' stage semantics', facts.type === 'size' && facts.role === 'region' && facts.keys === 'a d w s + - r' &&
     facts.label && facts.en && (name.includes('en ') ? facts.en === facts.label : /[㐀-鿿]/.test(facts.label)), JSON.stringify(facts));
-  check(name + ' no green on stage or page including evidence', !facts.green && !facts.bad.length, JSON.stringify(facts));
+  await paletteCheck(p, name);
   equal(name + ' no page overflow', await overflowX(p), 0);
   if (name.includes('en ')) equal(name + ' English localization', await cjkLeftovers(p), []);
 }
@@ -221,6 +323,41 @@ async function diagonalDrag(handle, offsets) {
   await page.mouse.up();
   return samples;
 }
+
+async function flipBits(p, mode) {
+  const buttons = p.locator('#binary button[type=button][data-bit]');
+  equal(mode + ' twelve individual switches', await buttons.count(), 12);
+  let word = (await state(p)).h;
+  for (const k of range(12)) {
+    const button = p.locator('[data-bit="' + k + '"]');
+    if (mode === 'standalone') await button.click();
+    else await button.press(k % 2 ? 'Enter' : 'Space');
+    word ^= 1 << k;
+    const expected = audit.inventory[word];
+    const [past, now] = split(expected.outer).map(a => a.join(''));
+    const output = '(' + expected.output.join(',') + ')';
+    const s = await state(p);
+    equal(mode + ' bit ' + k + ' updates word and all three readings immediately',
+      [s.h, s.pixel, s.load, s.outer, s.gates, s.output, await p.inputValue('#dial'), await p.textContent('#lenses')],
+      [word, expected.pixel, expected.load, expected.outer, expected.gates, expected.output, String(word),
+        'GR · ' + now + ' + ' + expected.load + '\nQM · ' + past + ' → ' + now + '\nΓ₁₂ · ' + output]);
+    equal(mode + ' bit ' + k + ' pressed states and digits',
+      await buttons.evaluateAll(bs => bs.map(b => [Number(b.dataset.bit), b.textContent, b.getAttribute('aria-pressed')])),
+      digits(word, 12).map((v, i) => [i, String(v), String(!!v)]).reverse());
+    await settle(p);
+    equal(mode + ' bit ' + k + ' updates the 3D word',
+      await p.evaluate(() => TRV.solids[0].marks().filter(m => m.key?.startsWith('bit')).map(m => [m.key, m.kind])),
+      digits(word, 12).map((v, i) => ['bit' + i, v ? 'bead' : 'ring']));
+  }
+  await paletteCheck(p, mode + ' switches');
+}
+
+await flipBits(page, 'standalone');
+const lab = await T.open(BOOK, ID, '?embed=1&lang=en', { viewport: { width: 740, height: 620 }, reducedMotion: 'reduce' });
+await settle(lab);
+await select(lab, 3);
+await flipBits(lab, 'embedded lab');
+await lab.context().close();
 
 for (const [i, preset] of PRESETS.entries()) {
   await select(page, i);
@@ -307,6 +444,37 @@ await page.keyboard.press('r');
 await settle(page);
 equal('Reset camera', (await state()).camera, initial);
 
+async function compareFigure(p, i, name) {
+  const choices = p.locator('main.center #stops #choices button');
+  const values = [[0, 9], [0, 1], [0, 50, 100], [2730, 1365, 1638, 1911], [4032, 2751, 2730, 1365, 1911]][i];
+  equal(name + ' comparison shortcuts', await choices.evaluateAll(bs => bs.map(b => Number(b.value))), values);
+  check(name + ' comparisons clear the stage, tour and clock', await p.evaluate(() => {
+    const box = selector => document.querySelector(selector).getBoundingClientRect();
+    const stops = box('#stops'), tour = box('#tour'), rail = box('footer.rail');
+    return stops.top >= box('#stage').bottom && stops.bottom <= tour.top && tour.bottom <= rail.top &&
+      rail.bottom <= innerHeight && [...document.querySelectorAll('#choices button')].every(b => {
+        const r = b.getBoundingClientRect();
+        return r.width && r.height && r.left >= 0 && r.right <= innerWidth && r.top >= stops.top && r.bottom <= stops.bottom;
+      });
+  }));
+  for (const [j, v] of values.entries()) {
+    const button = choices.nth(j);
+    await button.click();
+    await settle(p);
+    equal(name + ' compare ' + v, [(await state(p)).value, await button.getAttribute('aria-pressed')], [v, 'true']);
+    if (i === 3) {
+      const witness = cores.find(([h]) => h === v);
+      if (!witness) continue;
+      const [, , , , now, past, output] = witness;
+      equal(name + ' visible circuit ' + v, await p.evaluate(() => [
+        document.querySelector('#result').textContent.split(' → ').at(-1),
+        document.querySelectorAll('#readouts dd')[2].textContent,
+        TRV.solids[0].marks().filter(m => m.key?.startsWith('output')).map(m => m.kind)
+      ]), [output, now + ' / ' + past, [...output].map(n => n === '1' ? 'bead' : 'ring')]);
+    }
+  }
+}
+
 async function offscreenClock(p) {
   const visible = show => p.locator('#stage').evaluate((stage, show) => new Promise(resolve => {
     stage.style.transform = show ? '' : 'translateY(-200vh)';
@@ -343,18 +511,28 @@ for (const [width, height, lang, embed] of [[1440,900,'zh',false], [390,844,'en'
       [true, '../', lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
   }
   for (const [i, preset] of PRESETS.entries()) {
-    await select(p, i);
-    const s = await state(p);
+    const s = await p.locator('[data-preset="' + preset + '"]').evaluate(b => {
+      b.click();
+      return window.FOCAL_DEBUG.state;
+    });
     equal(width + ' reduced motion ' + preset, [s.preset, s.playing, s.t], [preset, false, [10,10,100,11,2][i]]);
+    await settle(p);
     await framing(p, width + ' ' + lang + ' ' + i);
+    if (embed) await compareFigure(p, i, lang + ' figure ' + i);
   }
   await p.context().close();
 }
-for (const [i, preset] of PRESETS.entries()) {
-  const p = await openStill(T, BOOK, ID, preset, 'en');
+const cover = await T.open(BOOK, ID, '?thumb=1&lang=zh', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+await cover.evaluate(() => window.TRV_THUMB());
+await settle(cover);
+await paletteCheck(cover, 'Cover');
+await cover.context().close();
+for (const lang of ['zh', 'en']) for (const [i, preset] of PRESETS.entries()) {
+  const p = await openStill(T, BOOK, ID, preset, lang);
   const s = await state(p);
-  equal('Print frame ' + preset, [s.t, s.playing, s.value, await p.locator('#stageHandle').isVisible()],
+  equal(lang + ' print frame ' + preset, [s.t, s.playing, s.value, await p.locator('#stageHandle').isVisible()],
     [[10,10,100,11,2][i], false, [9,0,100,2730,2730][i], false]);
+  await paletteCheck(p, lang + ' still ' + i);
   await p.context().close();
 }
 check('No browser errors', !T.errors.length, T.errors.join('\n'));
