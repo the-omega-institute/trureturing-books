@@ -19040,6 +19040,43 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox",
+      "code": "OMEGA//ENDOGENOUS-AI-42",
+      "title": "内生非浮点 AI 喉口 42 兰道尔学习",
+      "title_en": "Endogenous non-float AI throat 42 Landauer learning",
+      "summary": "比较浮点外置控制与喉口 42 内生参数静质量，逐拍学习 0xAAA 到 0xE76，展示六个热比特、6-LUT 奇偶和热浴封锁。",
+      "summary_en": "Compare external floating control with endogenous throat-42 rest mass, learn 0xAAA to 0xE76 tick by tick, and inspect six heat bits, 6-LUT parity and thermal blockade.",
+      "path": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/",
+      "thumbnail": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.55",
+      "presets": [
+        "exogenous-float-vs-endogenous-throat42-rest-mass",
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76",
+        "subfractal-6lut-sequence-cortex-system1-vs-system2",
+        "thermal-death-radiation-bath-learning-blockade",
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector"
+      ],
+      "preset_titles": {
+        "exogenous-float-vs-endogenous-throat42-rest-mass": {"zh": "浮点外置与喉口参数静质量", "en": "Exogenous float vs throat rest mass"},
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76": {"zh": "十六拍可逆惊奇学习", "en": "Sixteen-tick reversible learning"},
+        "subfractal-6lut-sequence-cortex-system1-vs-system2": {"zh": "6-LUT 子喉口序列皮层", "en": "6-LUT subfractal cortex"},
+        "thermal-death-radiation-bath-learning-blockade": {"zh": "热寂辐射浴学习封锁", "en": "Thermal-death learning blockade"},
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector": {"zh": "非浮点三值同构检视", "en": "Non-float ternary isomorphism"}
+      },
+      "tags": ["非浮点", "主动推断", "兰道尔热", "6-LUT"],
+      "tags_en": ["Non-float", "Active inference", "Landauer heat", "6-LUT"],
+      "theory": [{
+        "label": "§38.55",
+        "label_en": "§38.55",
+        "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html",
+        "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html"
+      }],
+      "lean": []
     }
   ]
 }
