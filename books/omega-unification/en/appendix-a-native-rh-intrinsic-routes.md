@@ -626,3 +626,69 @@ $$
 over $H$. They are positive. The determinant of the affine gradient system after dividing each gradient by $t_{12}$ has magnitude $H/(3u+1)^2$. Equalizing the four readings yields $c_{12}$. Here the first and third even coefficients divided by $t_{12}^3$ are $(u+1)(9u^2+3u+4)/(3u+1)^2$ and $(6u^2+2u+3)/(3u+1)$, respectively. The other two are zero. Address $5$ on $q$ has slack twice the third even coefficient at this shift, and the other active $y$ readings on $q$ have smaller even coefficients at the same gradient. This proves the upper bound at the dual value.
 
 At addresses $13$–$21$ the doubled $y$ row and the two corners already give $|y|\le1/2$ and $|x-z|\le1-|y|$ for any direction with maximum at most one. It follows that $xz\ge |y|(1-|y|)$. Choose line signs with nonnegative $x,z$. If both directions have $|y|>0$, their horizontal dot product is at least $2\sqrt{x_1z_1x_2z_2}\ge\sqrt{|y_1y_2|}>|y_1y_2|$. If exactly one has $y=0$, the horizontal dot product is positive as well. Orthogonality therefore gives $y=0$ in both, and the two lines must be $e_1,e_3$. They attain maximum one. At these axes the two corners give maximal tangent gradient at least $\max(|h_z|+h_y,|h_x|-h_y)$, strictly positive for every nonzero shift. The active pure coordinate readout at address $2$ has zero gradient and even coefficient one. At zero shift all active coefficients through $21$ are at most one, by the gate factors. This proves $c_N=1$ throughout this interval.
+
+### Joint position cost of minimizing both return angles {#ou-rh-waist-one-join-joint-position}
+
+Keep the thin middle-axis geometry and the common direct reset clock. Write $\epsilon=\beta/\alpha$ and $\rho=\alpha\epsilon^{2/3}$. Let $\delta_{\rm w}=k_{\rm w}\epsilon^{2/3}$ and $\delta_{\rm h}=k_{\rm h}\epsilon^{2/3}$ be the two matching single-join splits, with bounded $k_{\rm w},k_{\rm h}$. Compare one double-route execution and both single-route executions. Let $J_{\rm pos}$ be the infimum of the maximum simultaneous distance over all three pairs and the full outward interval, with a common arrival and equal accumulated proper times at any prescribed finite set of observation times. Then
+$$
+J_{\rm pos}
+=\mu\rho\,\max\{|k_{\rm w}|,|k_{\rm h}|,|k_{\rm w}+k_{\rm h}|\}+o(\rho).
+$$
+In particular both single routes attain their sharp individual relative-angle corrections at $k_{\rm w},k_{\rm h}\to1/2$. Their joint position cost is then $(\mu+o(1))\rho$. The individual comparisons with the double route each have position cost $(\mu/2+o(1))\rho$.
+
+In the angular chart of the whole-route distance calculation, the three models go from $(-A,0)$ to $(0,B)$ through $(s,s)$, where $A,B\sim\alpha$. The double route has $s=0$ and traverses its middle leg there. The two single waypoints have opposite split signs, so the other two $s$ values are $+\alpha\delta_{\rm w}$ and $-\alpha\delta_{\rm h}$ up to reversal of both signs. The discrepancy in this model is $o(\rho)$ along each outer leg, and the latitude discrepancy is $O(\beta)=o(\rho)$.
+
+Use a single parameter $u$ from $-A$ to $B$. On a route with displacement $s$, match $x=u$ before its waypoint and $y=u$ after it. The resulting point is
+$$
+P_s(u)=
+\begin{cases}
+(u,s(A+u)/(A+s)),&u\le s,\\
+(s(B-u)/(B-s),u),&u\ge s.
+\end{cases}
+$$
+At $u=s$ the two formulas agree. For each fixed $u$, $\|\partial_s P_s(u)\|$ is bounded by $A/(A+s)$ on the first branch and $B/(B-s)$ on the second. Both bounds are $1+O(\rho/\alpha)$. Integrating in $s$ gives simultaneous pairwise error at most $(1+o(1))|s_i-s_j|$ in the angular model. Insert a pause of the two single-route parameters at $u=0$ while the double route traverses its middle leg. The body metric gives $(\mu+o(1))(\max s-\min s)+o(\rho)$ after transferring the coupling to the actual routes.
+
+For the lower bound, consider the time when the route with $s_{\max}$ passes its waypoint. Within $O(\rho)$ of that waypoint the other extreme route is within $o(\rho)$ horizontally of the incoming and outgoing rays through $(s_{\min},s_{\min})$ in directions $-e_1,e_3$. The distance from $(s_{\max},s_{\max})$ to their union is $s_{\max}-s_{\min}$. Points outside this neighborhood cannot improve that leading lower bound. The horizontal weight is $\mu+o(1)$. This argument applies even when one extreme is the double route, since its middle leg projects to a single angular point up to $o(\rho)$.
+
+#### Exact least speed cap with finite clock observations
+
+The coupling also holds to $o(\rho)$ at uniform arclength fractions. In the planar model the slope along either exterior axis is $O(\rho/\alpha)$, so the arclength to a point of parameter $u$ is $A+u+O(\rho^2/\alpha)$. The angular exponential chart changes the length by $O(\alpha^3)=o(\rho)$ on each long segment. The actual piece endpoints and the fractional interpolation add $o(\rho)$ by the whole-route model and the sectional length density $\mu+O(\beta^2/\alpha^2)$. Traversing the double middle leg adds $O(\beta)=o(\rho)$. Thus all three physical arclengths at parameter $u$ are $\mu(A+u)+o(\rho)$ uniformly, including the pause. Setting $u=-A+(A+B)t/\mathcal T$ verifies the claim.
+
+Let $L_{\rm D}$ be the double length and $l_{\min}=\min(L_{\rm w},L_{\rm h})$ the shorter of the single lengths. The double length exceeds each by $(\lambda+o(1))\beta$. Put $v=L_{\rm D}/\mathcal T$, $f(a)=1-\sqrt{1-a^2}$ and $g(a)=f(a)/a$ for $a>0$. The exact least common speed cap allowing equal total proper times is
+$$
+V_* = g^{-1}\!\left(\frac{L_{\rm D}}{l_{\min}}g(v)\right).
+$$
+Jensen's inequality gives a double deficit at least $L_{\rm D}g(v)$. A route of length $l_{\min}$ below speed cap $V$ has deficit at most $l_{\min}g(V)$. To attain equality, let the double route run at constant speed $v$. Each single route of length $L_i$ moves at speed $g^{-1}(L_{\rm D}g(v)/L_i)$ and rests in the unused time. In each time cell assign it the length $L_i$ times the fraction of $\mathcal T$ occupied by the cell. Its deficit then equals the double deficit exactly on that cell. Each prescribed observation time can be made a cell boundary. Divide the movement equally between the beginning and end of the cell to preserve the specified first departure and first arrival. The schedules approximate uniform arclength fractions with arbitrarily small error under refinement, so the joint position coefficient is attained at this exact cap. Equality of the entire proper-time functions would force equal speeds almost everywhere and hence equal lengths.
+
+Relative to the exact cap $V_{\rm bal}$ for the same double route and the two balanced splits, the cap satisfies
+$$
+V_*-V_{\rm bal}
+=\frac{\mu}{\mathcal T}\alpha\epsilon^{4/3}\max(k_{\rm w}^2,k_{\rm h}^2)
+o(\alpha\epsilon^{4/3}).
+$$
+The two long-leg angles are reconstructed from their log-clock fractions $1/2\pm\delta_i$. Their summed angle changes from its balanced value by $-\alpha\delta_i^2+o(\alpha\epsilon^{4/3})$, by expanding $\arccos(e^{-x})$ at the balanced fraction. The latitude and intrinsic length corrections are $O(\beta^2/\alpha)=o(\alpha\epsilon^{4/3})$. Taking the shorter single length therefore subtracts $\mu\alpha\epsilon^{4/3}\max(k_{\rm w}^2,k_{\rm h}^2)$ from its balanced value to this precision. The derivative of the exact cap formula with respect to that length tends to $-1/\mathcal T$.
+
+#### Continuous clock error with finitely many moving intervals
+
+At this exact cap, require first departure at $0$, first arrival at $\mathcal T$, equality of final proper times, and at most $J\ge2$ connected moving intervals per single route up to null sets. With $B=L_{\rm D}g(v)$, the smallest possible maximum pairwise error of the entire proper-time histories is exactly
+$$
+\frac{B}{2(J-1)}\left(1-\frac{l_{\min}}{\mathcal T V_*}\right).
+$$
+The position coefficient above remains attainable. At the cap the double speed is constant and the shortest route must move at $V_*$ or rest, by equality in the two cap bounds. Its total rest time is $\mathcal T-l_{\min}/V_*$. There are at most $J-1$ positive-duration rest intervals because the route departs immediately and first arrives at the prescribed end time. On each rest interval the proper-time difference with the double route varies at rate $f(v)=B/\mathcal T$. Its variation is at most twice the maximum history error, giving the lower bound. The same constraints with $J=1$ are infeasible for the shorter route.
+
+For attainment use $J-1$ equal cells of duration $h=\mathcal T/(J-1)$. Each single route uses its constant moving speed $V_i=g^{-1}(B/L_i)$ for time $p_i h$, where $p_i=L_i/(\mathcal T V_i)$. Place half the motion at each end of a cell. Neighboring runs join across cell boundaries, giving $J$ runs. The deficit of each route agrees with the double deficit at every boundary. In the first half cell the signed double-minus-single deficit difference is nonpositive, with absolute value
+$$
+f(v)\min\!\left(\frac{1-p_i}{p_i}t,\frac{h}{2}-t\right),\qquad 0\le t\le h/2 .
+$$
+The second half is its time reflection with the opposite sign. The magnitude increases with the rest fraction $1-p_i$, so the largest pairwise difference is the largest double-minus-shortest magnitude, attaining the formula. Each arclength deviates from its uniform fraction by $O(\mathcal T V_i(1-p_i)/(J-1))=O(\beta/(J-1))$, which is $o(\rho)$ at the angle scale. In particular the sharp history error is asymptotic to $\mu\lambda\alpha\beta/((J-1)\mathcal T)$.
+
+#### Best common return-angle correction under a joint position budget
+
+Fix a dimensionless budget $R\ge0$ at this scale, in the sense $J_{\rm pos}\le(\mu R+o(1))\rho$. The least possible maximum of the two relative principal rotation angles is
+$$
+\frac{\alpha\beta}{2}\left[1+(-k+2k^4)\epsilon^{2/3}
+    +o(\epsilon^{2/3})\right],\qquad k=\min\{R/2,1/2\}.
+$$
+To see this, a competitive route must pass within $O(\rho)=o(\alpha)$ of both double joins. The scaled split circle selects the matching reflection and gives $\delta=o(1)$. The individual whole-route lower bounds then force $|\delta|=O(\epsilon^{2/3})$. The joint lower bound permits only $\max(|k_{\rm w}|,|k_{\rm h}|,|k_{\rm w}+k_{\rm h}|)\le R+o(1)$. For each relative angle the squared transverse expansion gives the correction $F(k_i)=-k_i+2k_i^4$. Negative $k_i$ cannot improve the maximum because $F(k_i)>0$, while the balanced pair has zero correction. For nonnegative $k_i$ the budget bounds their sum by $R+o(1)$, so at least one is at most $R/2+o(1)$. The function $F$ decreases to its minimum at $1/2$ on the nonnegative axis. Taking both splits at $\min\{R/2,1/2\}$ attains the resulting lower bound under one common finite clock record.
+
+If the speed cap is also limited to $V_{\rm bal}+(\mu/\mathcal T)\alpha\epsilon^{4/3}(C+o(1))$ for $C\ge0$, the same optimum holds with $k=\min\{R/2,\sqrt C,1/2\}$. The cap estimate gives $|k_i|\le\sqrt C+o(1)$ for both orders. The exact-cap construction attains the spatial and finite clock constraints for the two equal optimal splits.
