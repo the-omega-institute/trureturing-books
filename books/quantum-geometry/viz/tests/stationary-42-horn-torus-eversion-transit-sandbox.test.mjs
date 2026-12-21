@@ -218,10 +218,12 @@ for (const [seed, path] of [[43, [2731, 2728, 2729, 2794, 2602, 2666, 2731]], [5
 equal('All 21 fibers have moving beads', (await marks()).filter(k => k?.startsWith('ray-')).length, 21);
 await click('rew');
 equal('Rewind restores the chosen pair', (await state()).t, 0);
-// Observe the selected path at the renderer boundary without changing what is drawn.
+// Observe the selected path and its trend at the renderer boundary without changing what is drawn.
 for (const [seed, token] of [[43, 'cyan'], [46, 'magenta'], [58, 'violet']]) {
   const colors = await page.evaluate(([seed, token]) => {
     const sc = TRV.solids[0], { tube, line } = sc;
+    const ctx = document.querySelector('#trend').getContext('2d'), { stroke, fill } = ctx;
+    const strokes = new Set(), fills = new Set();
     let front, back;
     try {
       sc.tube = (key, points, style) => {
@@ -232,17 +234,33 @@ for (const [seed, token] of [[43, 'cyan'], [46, 'magenta'], [58, 'violet']]) {
         if (style?.dash) back = style.color;
         return line.call(sc, points, style);
       };
+      ctx.stroke = (...args) => {
+        strokes.add(ctx.strokeStyle);
+        return stroke.apply(ctx, args);
+      };
+      ctx.fill = (...args) => {
+        fills.add(ctx.fillStyle);
+        return fill.apply(ctx, args);
+      };
       const control = document.querySelector('#seed');
       control.value = seed;
       control.dispatchEvent(new Event('change', { bubbles: true }));
       TRV.kit.flush();
-      return [front, back, TRV.palette[token]];
+      // A scratch context serializes palette colors the way the canvas reports them.
+      const probe = document.createElement('canvas').getContext('2d');
+      const axes = styles => ['cyan', 'magenta', 'violet'].filter(name => {
+        probe.fillStyle = TRV.palette[name];
+        return styles.has(probe.fillStyle);
+      });
+      return [front, back, TRV.palette[token], axes(strokes), axes(fills)];
     } finally {
       Object.assign(sc, { tube, line });
+      Object.assign(ctx, { stroke, fill });
     }
   }, [seed, token]);
   check('Selected fiber ' + seed + ' keeps both paths ' + token,
     !!colors[2] && colors[0] === colors[2] && colors[1] === colors[2], JSON.stringify(colors));
+  equal('Trend of fiber ' + seed + ' strokes its line and fills its points ' + token, colors.slice(3), [[token], [token]]);
 }
 await choose(1);
 equal('Collapsed screen has eight sites', await read('sites'), ['8']);
@@ -257,6 +275,8 @@ await slide('lam', 1);
 equal('All positions separated and all channels counted', await read('sites', 'outgoing', 'incoming'), ['64', '448', '448']);
 equal('64 physical beads in the lattice', (await marks()).length, 64);
 await choose(2);
+equal('Clock stage announces only timeline controls', await page.locator('#stage').getAttribute('aria-keyshortcuts'),
+  'ArrowLeft ArrowRight Space');
 await slide('lam', 18);
 for (const [i, d] of [0, 1, 2, 5].entries()) {
   await select('load', d);

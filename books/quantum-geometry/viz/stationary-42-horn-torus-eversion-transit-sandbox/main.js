@@ -205,6 +205,8 @@ const tau = Math.PI * 2;
 const Z = [0, 0, 1];
 const unit = a => [Math.cos(a), Math.sin(a), 0];
 const smooth = x => x * x * (3 - 2 * x);
+// Address 42 has no leading axis and stays white.
+const axisColor = w => ({ X: P.cyan, Y: P.magenta, Z: P.violet })[channel(w)] || P.sigma;
 const bead = (key, p, color, r, alpha = 1) => sc.bead(p, { key, color, r, alpha });
 const pairText = pair => '(' + pair.join(', ') + ')';
 const step = t => Math.floor(t + 1e-9);
@@ -255,7 +257,7 @@ function drawFountain({ width, height, top, at }, t) {
   const radius = kit.clamp(r * sc.unit * 0.04, 2.5, 5);
   rayHeads21.forEach((w, i) => {
     const theta = tau * i / rays.length + 0.16;
-    const color = { X: P.cyan, Y: P.magenta, Z: P.violet }[channel(w)];
+    const color = axisColor(w);
     const selected = w === state.seed;
     // Both meridians meet at the cusp. The angular offset winds along the surface.
     const pos = (angle, half) => horn(theta + Math.PI * half + 0.56 * Math.sin(angle), angle);
@@ -524,10 +526,11 @@ function drawTrend(t) {
   const { end } = presets[state.preset], n = step(t);
   const path = orbit(state.seed);
   const data = clocks.find(c => c.d === state.load).flow;
-  let a, b, max, label;
+  let a, b, max, label, color = P.cyan;
   switch (state.preset) {
     case FOUNTAIN:
       a = path.map(([o, i]) => leadDigit42(i) - leadDigit42(o));
+      color = axisColor(state.seed);
       max = 3;
       label = pairText(path[n]);
       break;
@@ -559,13 +562,13 @@ function drawTrend(t) {
   const g = kit.plot(cv, { x: [0, end], y: [min, max], pad: [18, 18, 9, 22] });
   g.hline(0, P.dim, { alpha: 0.6 });
   const points = a.map((v, j) => [j, v]);
-  if (state.preset !== TIME) g.line(points, P.cyan, { width: 2 });
+  if (state.preset !== TIME) g.line(points, color, { width: 2 });
   if (b) g.line(b.map((v, i) => [i, v]), P.violet, { width: 2 });
   g.vline(t, P.amber);
   points.forEach(([j, v]) => {
     if (state.preset === TIME && v) g.line([[j, 0], [j, v]], P.cyan, { width: 3 });
     if (b) g.dot(j, b[j], P.violet, 3);
-    g.dot(j, v, P.cyan, 3);
+    g.dot(j, v, color, 3);
     if (end <= 6 || j % 3 === 0) g.text(j, min, String(j), P.ink, { dy: 13, align: 'center' });
   });
   const value = state.preset === SCREEN ? t : state.preset === ION ? ions[state.ion][n].anisotropy : a[n];
@@ -628,7 +631,9 @@ const cards = kit.cards($('presets'), {
     const config = presets[preset];
     for (const p of Object.values(presets)) $(p.control).hidden = p !== config;
     $('resetView').disabled = preset === TIME;
-    stage.setAttribute('aria-keyshortcuts', shortcuts + (preset === SCREEN ? ' ArrowUp ArrowDown' : ''));
+    stage.setAttribute('aria-keyshortcuts', preset === TIME ? 'ArrowLeft ArrowRight Space' :
+      shortcuts + (preset === SCREEN ? ' ArrowUp ArrowDown' : ''));
+    stage.setAttribute('aria-describedby', 'stageCaption stageResult ' + (preset === TIME ? 'timeHelp' : 'viewHelp'));
     resetView(0);
     clock.rate = config.rate;
     clock.step = preset === SCREEN ? 0.1 : 1;
@@ -679,7 +684,7 @@ function resetView(ms = 300) {
 }
 $('resetView').addEventListener('click', () => resetView());
 stage.addEventListener('keydown', event => {
-  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (state.preset === TIME || event.metaKey || event.ctrlKey || event.altKey) return;
   const { yaw, pitch, zoom } = sc.cam;
   const key = event.key.toLowerCase();
   const turn = { a: [0.18, 0], d: [-0.18, 0], w: [0, 0.14], s: [0, -0.14] }[key];
