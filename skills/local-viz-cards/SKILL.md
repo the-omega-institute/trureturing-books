@@ -1581,6 +1581,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.18.3 第 2 条末（模态 B 满饱和 `63` 模 `21` 轮外翻 `10 → 11` 交叉与 `31` 比特无损对合复原段之后、第 3 条之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `blackhole-63mode-eversion-and-page-turnover` |
 | 第三十九章 | §39.18.3 末（三大穿喉动力学模态并列对照表之后、§39.18.4 之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `metastable-ion-precession-and-collimated-decay-ray` |
 | 第三十九章 | §39.18 末（全书三十九章收官迈入终章段落之后） | `stationary-42-horn-torus-eversion-transit-sandbox` 完整实验室 |
+| 第三十八章 | §38.56.1.2 末（显式层索引高塔对比 `0-bit` 余归纳种子与紫外—红外单侧克莱因闭环段之后、§38.56.1.3 之前） | `layerless-timeless-finite-window-projection-sandbox` · `inductive-floor-vs-coinductive-klein-ouroboros` |
+| 第三十八章 | §38.56.1.3 末（有限位宽卡尺 $W \in \{6,12,18,24\}$ 截断余项谱 $(1,18),(2,12),(3,6),(4,0)$ 段之后、§38.56.2 之前） | `layerless-timeless-finite-window-projection-sandbox` · `finite-bitwidth-caliper-and-residual-floor` |
+| 第三十八章 | §38.56.2.2 末（`0xAC2040` 八元静止轨道与 `12-bit` 窗口佩奇—伍特斯八拍关系时间段之后、§38.56.2.3 之前） | `layerless-timeless-finite-window-projection-sandbox` · `page-wootters-timeless-crystal-vs-window-time` |
+| 第三十八章 | §38.56.2.3 末（$3 \cdot K \cdot H = 24$ 四档配比与三档观察窗口对照总表之后、§38.56.3 之前） | `layerless-timeless-finite-window-projection-sandbox` · `fixed-24bit-layer-depth-vs-time-horizon-balance` |
+| 第三十八章 | §38.56.3 例 `ex-ch38-layerless-timeless-24bit-window-audit` 之后、认识论注记与开放问题之前 | `layerless-timeless-finite-window-projection-sandbox` · `scale-gauge-shift-and-custom-seed-orbit-inspector` |
+| 第三十八章 | §38.56 末（第三十八章收官转入第三十九章过渡总结段之后） | `layerless-timeless-finite-window-projection-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 

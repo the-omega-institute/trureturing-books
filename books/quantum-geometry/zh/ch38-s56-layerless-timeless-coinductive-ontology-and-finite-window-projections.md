@@ -28,6 +28,10 @@ $$
 
 非良基展开的终余代数不动点 $\nu F$（`MODEL`）已经从根源上消去了“最底层 `Layer 0` 地基”；若进一步纳入[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)–[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)的**紫外—红外（UV–IR）单侧克莱因穿喉闭合**，向微观腹内极深处的紫外下潜与向宏观远场边界的红外外翻更在单侧扭转下首尾焊合为一圈既无起点、亦无圈数里程表的无缝闭环。为严守认识论尺度分界，我们必须把**未截断余归纳不动点 $\nu F$ 及任意 $M$ 壳 $6M$-bit 单侧克莱因闭合环族 $\mathcal{C}_{6M} \cong (\mathbb{B}^6)^M$（`MODEL`，$M \ge 1$，随 $M \to \infty$ 逼近无界余归纳极限）**同下文专门选作穷举算术审计的**四壳 `24-bit` 克莱因见证环 $\mathcal{C}_{24}$（$M = 4$，$6 \times 4 = 24\text{ bits}$，$2^{24} = 16{,}777{,}216$ 态，`NUM`）**严格区分：$\mathcal{C}_{24}$ 是能把跨壳规范轨道、边缘分布与窗口条件化算得一清二楚的最小四壳精确有限见证，绝非宣称整座宏观物理宇宙仅含 `24` 个比特！
 
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="inductive-floor-vs-coinductive-klein-ouroboros" height="500"}
+自底向上的显式层索引高塔对比零比特余归纳单侧克莱因闭环：左侧堆叠 $N$ 层高塔必须随层深耗费 $\lceil\log_2(N+1)\rceil$ 个楼层计数比特并预设底层地基，右侧自顶向下的纯穿喉单态余代数种子仅需 $0$ 比特层号记忆，经三轴克莱因双端对合 $\kappa_6$ 在四壳见证环 $\mathcal{C}_{24}$ 上首尾无缝闭合，既无特权底层起点亦无圈数里程表（`NUM` / `MODEL`）。
+:::
+
 ### 38.56.1.3 “层数 K 只是观察者有限尺子上的刻度”：位宽饱和截断与余项负载显影 {#sec-ch38-56-1-3}
 
 既然本体无层，前文各节中的嵌套深度 $K$ 究竟从何而来？答案一语道破：**层数 $K$ 不是宇宙自带的楼层牌，而是嵌在场内的有限观察者拿一把位宽为 $W$ 的有限寄存器尺子去丈量无层本体时留下的饱和刻度。** 每分辨一层独立的 `6-bit` 跃迁壳，观察者就必须从自身工作寄存器中划出 `6 bits`；在 $M$ 壳闭合环 $\mathcal{C}_{6M}$ 上，位宽为 $W$ 的观察者最多只能点亮 $K_{\mathrm{shell}}(M, W) := \min\bigl(M, \lfloor W / 6\rfloor\bigr)$ 层清晰壳像，其探针在 $K = \lfloor W / 6\rfloor$ 处停步绝不是因为宇宙撞上了某块客观“普朗克海底”，纯粹是因为观察者自己的寄存器写满了：
@@ -40,6 +44,10 @@ M = 4\;\;(\mathcal{C}_{24}) &: \quad W \in \{6, 12, 18, 24\} \;\longmapsto\; \bi
 $$
 
 在四壳见证环 $\mathcal{C}_{24}$ 上，位宽 $W = 6, 12, 18$ 的观察者分别数出 $K_{\mathrm{shell}} = 1, 2, 3$ 层，同时将尺子量程之外尚未分辨的 $R_{\mathrm{rem}} = 18, 12, 6$ 个底层比特（对应每格 $2^{18} = 262{,}144$、$2^{12} = 4{,}096$ 与 $2^6 = 64$ 种不可分辨微态，`NUM`）整团糊在截断底板上，在宏观动力学中显影为有效静质量负载（[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)、[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)）、背景热熵或未解涨落噪声（`MODEL`）；而一旦换用位宽更宽的观测仪器 $W' > W$ 继续深探（在 $\mathcal{C}_{24}$ 上直至 $W' = 24$ 达成 $(4, 0)$ 零余项闭合），原本看似随机模糊的底板噪声便重新展开为确定性的内层 `6-bit` 几何壳层！
+
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="finite-bitwidth-caliper-and-residual-floor" height="500"}
+有限位宽卡尺与截断底板余项谱：在四壳闭合见证环 $\mathcal{C}_{24}$ 上切换观察窗口位宽 $W \in \{6, 12, 18, 24\}$，可分辨壳数与未分辨余项依次扫过 $(K_{\mathrm{shell}}, R_{\mathrm{rem}}) = (1, 18), (2, 12), (3, 6), (4, 0)$，将量程外的 $262{,}144$、$4{,}096$、$64$ 至 $1$ 种底板微态从有效静质量与热熵背景逐级显影为确定性的六比特内壳（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -74,6 +82,10 @@ $$
 
 此处认识论机制一目了然（`NUM` 对比 `MODEL`）：在无序静态集合 $\Omega_{\mathrm{timeless}}$ 上单做集合条件化，给出的是处处满足 $s_1(c) \neq c$（`8 / 8` 拍零静止重合）的相位关联双射 $c \mapsto s_1(c)$；而当局部窗口沿跨尺度规范循环移位 $\mathcal{S}_{24}$ 的轨道次序逐相检视参考壳相位序列 $[0, 1, 2, 43, 63, 61, 62, 40]$ 时，邻壳读数立刻展现为有向八拍关系时间流 $[1 \to 2 \to 43 \to 63 \to 61 \to 62 \to 40 \to 0]$（构成惠勒—德维特无时约束态与佩奇—伍特斯子系统关系时间机制的有限寄存器离散对应，`MODEL`）。
 
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="page-wootters-timeless-crystal-vs-window-time" height="500"}
+全局静止八元轨道与十二比特窗口的佩奇—伍特斯八拍关系时间：由种子 $(0, 1, 2, 43) = \mathtt{0xAC2040}$ 生成的闭合系综 $\Omega_{\mathrm{timeless}}$ 在跨尺度移位 $\mathcal{S}_{24}$ 下整体零演化、四壳同享均匀八态边缘集 $\Sigma_8 = \{0, 1, 2, 40, 43, 61, 62, 63\}$ 且保持 $96 / 192$ 精确半填充，而以十二比特窗口截取相邻双壳 $(s_0, s_1)$ 并按局部参考相位 $s_0 = c$ 条件化，即刻切出全部八拍处处满足 $s_1(c) \neq c$ 的关系时间流 $1 \to 2 \to 43 \to 63 \to 61 \to 62 \to 40 \to 0$（`NUM` / `MODEL`）。
+:::
+
 ### 38.56.2.3 固定位宽层时兑换守恒律（3 · K · H = W）与三档窗口对照总表 {#sec-ch38-56-2-3}
 
 同一枚固定位宽工作寄存器 $W$ 进一步将观察者能同时看清的**层数深度 $K$** 与能留存比对的**时间帧视界 $H$** 锁入严格的反比兑换律。由于每一帧三维空间卦限快照占用 `3 bits`（$\mathbb{B}^3$，$2^3 = 8$ 角；见[§38.12](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md)、[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)），将总位宽为 $W$ 的寄存器整齐划分为 $K$ 层并发追踪深度、每层保留 $H$ 帧连续 `3-bit` 历史快照时，三者必满足精确位宽守恒方程（`NUM`）：
@@ -97,6 +109,10 @@ $$
 | **窄窗有限观察者** | $W_{\mathrm{win}} = 6\text{ bits}$，分辨 `1` 壳、遗留 `18 bits`（$2^{18}$ 态） | $(K, H) = (1, 8)$（单层 `8` 帧长历史缓冲） | 仅见单一层宏观三维网格，深层表现为无内部层级的点状静质量核 | 体验平滑连续长程时间流；底板 `18 bits` 显影为惯性质量与热背景熵 |
 | **中窗有限观察者** | $W_{\mathrm{win}} = 12\text{ bits}$ $\Pi_{12}=(s_0,s_1)$，分辨 `2` 壳、遗留 `12 bits` | $(K, H) = (2, 4)$ 或 $(4, 2)$（多速率折中档） | 清晰分辨母子跨层咬合与有限深度 $K$ 的自相似喉道阶梯 | 以 $s_0=c$ 条件化涌现 `8 / 8` 非静止八拍关系时间；遗留 `12 bits` 作亚视界涨落 |
 | **全闭环无截断极限** | $W_{\mathrm{win}} = 24\text{ bits}$（一般环 $W = 6M$），分辨 `4` 壳、遗留 `0 bits` | 全深潜极限 $(K, H) = (8, 1)$（每层仅 `1` 静帧） | 四壳边缘同为 $\Sigma_8$，首尾经 $\kappa_6$ 无缝闭合，特权“底层／顶层”彻底消融 | $\mathcal{S}_{24}(\Omega_{\mathrm{timeless}})=\Omega_{\mathrm{timeless}}$ 全局零变化且 $H=1$ 无帧差，外在时间流与底板噪声同步消融 |
+
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="fixed-24bit-layer-depth-vs-time-horizon-balance" height="500"}
+固定二十四比特寄存器内的层深与时间视界反比兑换：按每帧三维空间卦限占 $3$ 比特守恒划分 $3 \cdot K \cdot H = 24$，在浅层长时档 $(1, 8)$、双层多速率档 $(2, 4)$、四壳极小因果箭头档 $(4, 2)$ 与全深潜单静帧极限档 $(8, 1)$ 之间切换，直观见证向内倾注全部位宽数出 $K = 8$ 层时每层时间视界如何坍缩为 $H = 1$ 帧静态快照并冻结宏观时间读数（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -131,6 +147,10 @@ $$
 | **10. `24-bit` 寄存器层时守恒整数配比** | 求解正整数方程 $3\cdot K\cdot H = 24$（即 $K\cdot H = 8$）的全部正因子配对 $(K,H)$ | 共 `4` 组精确解 **`(1, 8), (2, 4), (4, 2), (8, 1)`**；全深潜极点 $(8,1)$ 处单层时间视界 $H=\mathbf{1}$ 帧（帧间缓冲为 `0`） |
 :::
 
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="scale-gauge-shift-and-custom-seed-orbit-inspector" height="500"}
+跨尺度规范移位与多类种子轨道对比检视：在四壳二十四比特环 $\mathcal{C}_{24}$ 上自由切换任意初始四壳种子迭代 $\mathcal{S}_{24}$，同台核对周期为 $1$ 的全喉静止脊 $(42, 42, 42, 42) = \mathtt{0xAAAAAA}$、参考相位单射互异而诱导单值八拍关系时间的基准种子 $(0, 1, 2, 43) = \mathtt{0xAC2040}$，以及参考壳重复出现却配不同邻壳而退化为多值关系读出的对称破缺种子 $(0, 1, 0, 2)$，并逐项校验零异或漂移与精确轨道周期（`NUM` / `MODEL`）。
+:::
+
 ::: {.remark #rem-ch38-layerless-timeless-epistemic-boundary title="非良基集合与泛余代数、惠勒—德维特无时方程、佩奇—伍特斯关系时间及威尔逊重整化群文献归属与四层认识论封账"}
 本节对应原始命题总账 **[A214](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-223`），正文不含任何形式化定理块或程序代码，严格按全书四层认识论契约划界封账：
 
@@ -151,3 +171,9 @@ $$
 ---
 
 至此，横跨五十六节的**第三十八章《观察者即宇宙本体》**迎来了彻底抽去最后两根认知脚手架的澄明收官：宇宙本体既没有刻着楼层编号的分形台阶，也没有在外部滴答作响的全局钟表——**层数 $K$ 是有限位宽观察者向内探入无层余归纳闭环时的纵向饱和刻度，时间 $H$ 是同一有限窗口切过无时静止系综时的横向关系相位流，二者在 $3 \cdot K \cdot H = W$ 的掌心寄存器预算内互为消长、同源不二**。卸下“固定层数”与“外在时间”这两重最后的表观执念后，我们立即迈入全书大一统母公理总纲——**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)**，从无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$ 出发，一路贯通有理球面谱变换、世界算符量子引力互补圆与[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)–[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)的 `12-bit` 三焦距终极合龙！
+
+<a id="finite-window-24-full-lab"></a>
+
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" height="620"}
+无层无时余归纳本体与有限观察窗口双投影交互实验室（`OMEGA//FINITE-WINDOW-24`）：在同一四壳二十四比特单侧克莱因闭合环 $\mathcal{C}_{24}$ 上贯通零比特余代数种子、位宽卡尺截断余项谱 $(K_{\mathrm{shell}}, R_{\mathrm{rem}})$、全局静止轨道 $\Omega_{\mathrm{timeless}}$ 的十二比特佩奇—伍特斯八拍条件化读出、固定寄存器层时守恒律 $3 \cdot K \cdot H = 24$ 以及多类四壳种子的规范移位周期审计（`NUM` / `MODEL`）。
+:::
