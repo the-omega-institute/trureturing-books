@@ -167,6 +167,28 @@ $$
 
 取 $K=[0,1]$、$G(t)=t$、$C=\delta_0+\delta_1$ 与 $B=1/2$。截点为 $1$，严格上尾为空，截点水平集有一单位容量。从 $0$ 移走半单位质量并移到 $1$，便得到 $F(t)=t$ 时的 $H(0)=1/2$。把截点公式代回上一节的斜率下确界，即得一阶矩相等时的最大值。斜率下确界仍可能无法取到，上一节的平方根算例就是这种情况。
 
+## 紧集载体上的截点等号与近最优界
+
+沿用上文的 $K,F,C,B,b$。选取 $G$ 的一个最大点和非负最优截点 $\tau$。对共同质量为 $u\le B$ 的任意可行增加测度 $P$ 和移除测度 $N$，记未用容量为 $S=C-N$，校正收益为 $Q$。精确损失为
+
+$$
+H(b)-Q
+=\int d\,dP+\tau(B-u)+\int(\tau-d)_+\,dN+\int(d-\tau)_+\,dS.
+$$
+
+共同质量相等给出 $Q=\int d\,dN-\int d\,dP$。在截点公式中，用 $C=N+S$ 拆开正部积分，再在移除测度上代入 $d=\tau+(d-\tau)_+-(\tau-d)_+$，即可得到恒等式。读出在紧集载体上连续，因此各项积分有限。 [损失恒等式的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L27)
+
+四项皆非负。等号成立当且仅当 $P$ 集中于 $G$ 的最大点集合，$\tau>0$ 时有 $u=B$，并且 $N$ 在 $d<\tau$ 上、$S$ 在 $d>\tau$ 上的质量均为零。两者都可以在 $d=\tau$ 的水平集上有质量。上面的半单位移除算例中，$0$ 处未用的半单位容量就位于这个水平集。若 $\tau=0$，即使预算超过可用容量，预算项也为零。 [等号条件的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L143)
+
+对任意 $\epsilon>0$，同一恒等式给出远离接触集合的三种质量之和的上界。
+
+$$
+P\{d\ge\epsilon\}+N\{d\le\tau-\epsilon\}
++S\{d\ge\tau+\epsilon\}\ \le\ \frac{H(b)-Q}{\epsilon}.
+$$
+
+在各自的集合上，对应的非负被积函数至少为 $\epsilon$。系数一恰好可达。取 $K=\{0,1\}$、$F(t)=-t$、$b=0$、$C=\delta_1$ 以及 $B=\tau=\epsilon=1$。可行对 $P=N=\delta_1$ 的收益为零，违反条件的质量为一。把增加测度改为集中于 $0$ 即达到 $H(0)=1$。 [质量上界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L189)
+
 ## 小容量增量下的稳定性
 
 保持非空紧载体 $K$、在其上连续的读出 $F$ 与非负预算不变，记容量为 $C$ 时的固定斜率最大值为 $H_C(b)$。对集中在 $K$ 上的任意有限容量增量 $E$，
