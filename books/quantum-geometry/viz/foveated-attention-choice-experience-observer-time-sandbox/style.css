@@ -1,5 +1,5 @@
 /* Composite text separately so Linux LCD antialiasing cannot fringe cyan glyphs in green. */
-.app.lab, .drawer[open] .sheet > * { will-change: opacity; }
+.app.lab, .drawer[open] :is(.sheet, .row) > * { will-change: opacity; }
 #stage { container-type: size; }
 #stage canvas { clip-path: inset(var(--above) 0 var(--below)); }
 .hud-tl .big { color: var(--sigma); letter-spacing: 0; font-size: 19px; }
