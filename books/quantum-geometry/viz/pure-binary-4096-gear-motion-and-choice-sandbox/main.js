@@ -39,6 +39,10 @@ function orbit(start) {
 const orbits = [];
 for (const i of corners) if (!orbits.some(o => o.includes(i))) orbits.push(orbit(i));
 const fixed = corners.filter(i => ring3(i) === i);
+const activeFixed = seq(64).filter(word => {
+  const [p, n] = pair(word), [a, b] = feedback([p, n]);
+  return p !== n && p === a && n === b;
+});
 function iterRing3(x, n) {
   for (let i = 0; i < n; i++) x = ring3(x);
   return x;
@@ -53,16 +57,19 @@ function gear(frame, turns) {
   return { frame, slots, turns, remainder, step: frame % slots, gcd: gcd(frame, slots),
     child: (2 * remainder) % slots };
 }
-const agents = [[42,0], [43,0], [42,1]].map(([deep, memory]) => ({ shell: 5, deep, memory }));
-const agentLabels = agents.map(({ deep, memory },i) => 'ABC'[i]+' ('+deep+', '+memory+')');
+function agentsAt(depth) {
+  return [[42,0,0], [43,0,0], [42,1,0]].map(words => ({ shell: 5, layers: words.slice(0,depth) }));
+}
 function popcnt(word) {
   let count = 0;
   for (; word; word >>>= 1) count += word & 1;
   return count;
 }
-function agentDeterministicChoice({ shell, deep, memory }, input) {
-  if ((shell + input) % 2) return Boolean(shell & 1);
-  return Boolean(popcnt(deep ^ memory ^ 42) & 1);
+const crossroads = (shell, input) => (popcnt(shell) + popcnt(input)) % 2 === 0;
+function agentDeterministicChoice({ shell, layers }, input) {
+  if (!crossroads(shell, input)) return Boolean(popcnt(shell) % 2);
+  const word = layers.reduce((acc, u) => acc ^ u, 42);
+  return Boolean(popcnt(word) % 2);
 }
 function reflectiveActAgainstDemon(ownChoice, disclosedPred) {
   return disclosedPred === null ? ownChoice : !disclosedPred;
@@ -83,16 +90,26 @@ const presets = {
     note: ['冻结的角总被送到对角。扭环只有六步和两步两条轨道。', 'A frozen corner returns inverted. The twisted ring has cycles of length six and two.'] },
   [CASCADE]: { panel: 'cascade', max: 7, still: 3, view: [-.28, .87, 1],
     note: ['每圈多一齿。余数穿过喉道 42，子轮走两格。', 'Each turn leaves one tooth. The remainder passes through 42 and the child advances twice.'] },
-  [CHOICE]: { panel: 'choice', max: agents.length - 1, still: 0, view: [-.28, .28, 1],
-    note: ['平衡时，任一层记忆翻转一位，方向就反转。', 'At a tie, flipping one bit in either memory reverses the choice.'] },
+  [CHOICE]: { panel: 'choice', max: 2, still: 0, view: [-.28, .28, 1],
+    note: ['平衡时，任一层记忆翻转一位，方向就反转。', 'At a tie, flipping one bit in any layer reverses the choice.'] },
   [SHIELD]: { panel: 'shield', max: 3, still: 2, view: [-.3, .39, 1],
     note: ['预测一旦进入因果锥，反相器就把行动翻到另一边。', 'Once a prediction enters the cone, the inverter sends the action the other way.'] }
 };
 const stage = $('stage'), handle = $('stageHandle');
 let selectedEdge = 0;
-let card = FOLD, h = 42 * 64 + 27, motion = false, seed = 0, size = 8, k = 3, push = 5, reveal = true;
+let card = FOLD, h = 42 * 64 + 27, motion = false, seed = 0, size = 8, k = 2, push = 5, reveal = true;
 const paint = kit.painter(draw, [stage, $('track'), $('legend'), stage.querySelector('.hud-tl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
+// kit.cards calls refresh even after the deck has scrolled the stage away.
+// Use normal painting so the embed observer retains control of WebGL.
+function stageVisible() {
+  const r = stage.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+}
+sc.refresh = () => { if (stageVisible()) paint(); };
+if (!TRV.embed && window.IntersectionObserver) {
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
+}
 const clock = kit.clock({ range: $('tick'), label: $('time'), play: $('play'), step: 1, rangeStep: 1,
   max: 3, format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>', onChange: paint });
 const tick = () => Math.round(clock.t);
@@ -109,13 +126,15 @@ function state() {
         counts, switches: bits(h, 12), edges, jumps };
     case FREEZE: {
       const source = motion ? pair(42) : [t, t];
-      return { ...base, motion, seed, source, returned: feedback(source), staticSolutions, fixed, orbits,
+      return { ...base, motion, seed, source, returned: feedback(source), staticSolutions, fixed, activeFixed, orbits,
         ring: iterRing3(seed, t), sixth: corners.map(i => iterRing3(i, 6)) };
     }
     case CASCADE: return { ...base, ...gear(size, t) };
-    case CHOICE:
-      return { ...base, k, push, agents, volume: 512 ** k, balanced: (agents[t].shell + push) % 2 === 0,
+    case CHOICE: {
+      const agents = agentsAt(k);
+      return { ...base, k, push, agents, volume: 512 ** k, balanced: crossroads(agents[t].shell, push),
         choices: agents.map(a => agentDeterministicChoice(a, push)) };
+    }
     case SHIELD: return { ...base, reveal, ...experiment(t, reveal), refuted };
   }
 }
@@ -292,7 +311,7 @@ function drawCascade(s) {
 const agentColors = [P.cyan, P.magenta, P.violet];
 function drawChoice(s) {
   const paths = [[-1.13,0,1],[1.13,0,1]], hub = [0,0,.27];
-  const deep = agents.map((_,i) => [(i-1)*.54,0,-1.32]);
+  const deep = s.agents.map((_,i) => [(i-1)*.54,0,-1.32]);
   const branches = paths.flatMap(p => cube.map(v => add(p, scale(v,.1))));
   const g = layout([...branches,...deep,...circle(1,-.76)]);
   for (let i = 0; i < s.k; i++) {
@@ -399,7 +418,8 @@ function readouts(s) {
       s.motion ? transition : tuple(s.t)+' → '+tuple(s.returned[0])+' · 0 ≠ 1',
       [['cy',L('六步','Period 6')],['mg',L('两步','Period 2')],['vi',L('克莱因反馈','Klein loop')]],
       [[L('冻结解','Frozen solutions'),count],['(p, n)',transition],['(¬n, ¬p)',path(s.returned.map(tuple))],
-        [L('扭环不动点','Ring fixed points'),s.fixed.length],['T⁶ = id₈',loops[0]],[L('交替','Alternation'),loops[1]]],
+        [L('扭环 R₃ 不动点','R₃ fixed points'),s.fixed.length],
+        [L('L 跃迁不动点','L fixed jumps'), s.activeFixed.length + ' · {' + s.activeFixed.join(', ') + '}'],['R₃⁶ = id₈',loops[0]],[L('交替','Alternation'),loops[1]]],
       s.motion ? L('42 跳过三根轴，反馈后仍是同一对。右侧扭环从选定的种子起步。','42 flips all three axes and survives feedback as a pair. The ring on the right starts from the chosen seed.') :
         L('冻结要求每一位等于自己的反相。没有这样的位。','Freezing would require a bit to equal its own complement.'));
     return ['(¬z, x, y) · T⁶',seq(7).map(i => iterRing3(seed,i))];
@@ -416,16 +436,18 @@ function readouts(s) {
   }
   if (card === CHOICE) {
     agentsControl.set(s.t,true);
-    const decision = s.choices[s.t], a = agents[s.t];
+    const decision = s.choices[s.t], a = s.agents[s.t];
+    const agentLabels = s.agents.map(({ layers },i) => 'ABC'[i]+' ('+layers.join(', ')+')');
+    for (const b of $('agents').children) b.textContent = agentLabels[b.dataset.agent];
     const label = agentLabels[s.t];
-    display('(u₁, u₂)',label,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
+    display('K = '+k,label,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
       label+' → '+direction(decision),
       agentLabels.map((name,i) => [['cy','mg','vi'][i],name]),
       [[L('行动','Action'),direction(decision)], [L('外壳','Shell'),tuple(a.shell)],
-        [L('输入','Input'),tuple(push)],['('+a.shell+' + '+push+') mod 2',(a.shell+push)%2],
+        [L('输入','Input'),tuple(push)],['('+popcnt(a.shell)+' + '+popcnt(push)+') mod 2',Number(!s.balanced)],
         ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
-      s.balanced ? L('数一数 u₁ ⊕ u₂ ⊕ 42 中的 1。偶数向左，奇数向右。','Count the ones in u₁ ⊕ u₂ ⊕ 42. Even goes left, odd goes right.') :
-        L('外部推力打破平衡，三者都沿惯性向右。','The push breaks the tie. All three follow inertia to the right.'));
+      s.balanced ? '42 ⊕ '+a.layers.join(' ⊕ ')+L(' 的 1 的个数决定方向。偶数向左，奇数向右。',' determines the turn. Count the ones. Even goes left, odd goes right.') :
+        L('外壳有两个 1。推力打破平衡，三者都向左。','The shell has two ones. Away from the crossroads all three turn left.'));
     return [L('三人走哪一边？','Which way do A, B and C go?'),s.choices.map(Number)];
   }
   cases.set(s.t,true);
@@ -444,9 +466,11 @@ function draw() {
   const s = state();
   const [question, data] = readouts(s);
   show('question', question);
-  sc.begin();
-  ({ [FOLD]:drawFold, [FREEZE]:drawFreeze, [CASCADE]:drawCascade, [CHOICE]:drawChoice, [SHIELD]:drawShield })[card](s);
-  sc.end();
+  if (stageVisible()) {
+    sc.begin();
+    ({ [FOLD]:drawFold, [FREEZE]:drawFreeze, [CASCADE]:drawCascade, [CHOICE]:drawChoice, [SHIELD]:drawShield })[card](s);
+    sc.end();
+  }
   if (!$('track').clientWidth) return;
   const ctx = $('track').getContext('2d'), w = $('track').clientWidth, height = $('track').clientHeight;
   $('track').width = w * 2;
@@ -567,7 +591,7 @@ const cards = kit.cards($('presets'), {
     for (const spec of Object.values(presets)) $(spec.panel).hidden = spec !== p;
     if (id === FREEZE) { motions.set(0); seeds.set(0); }
     if (id === CASCADE) pairs.set(8);
-    if (id === CHOICE) { depths.set(3); pushes.set(5); }
+    if (id === CHOICE) { depths.set(2); pushes.set(5); }
     if (id === SHIELD) disclosure.set(1);
     clock.setMax(p.max, true);
     seek(p.still);

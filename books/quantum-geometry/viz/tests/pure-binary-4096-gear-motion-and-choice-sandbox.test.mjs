@@ -56,8 +56,9 @@ async function math(p) {
   }
   const freeze = await click(card(1));
   eq('zero static self-loop solutions',freeze.staticSolutions,[]);
+  eq('eight active Klein fixed points',freeze.activeFixed,[21,22,25,26,37,38,41,42]);
   eq('twisted ring minimal cycles',freeze.orbits,[[0,1,3,7,6,4],[2,5]]);
-  eq('no fixed points and sixth iterate identity',[freeze.fixed,freeze.sixth],[[],seq(8)]);
+  eq('no twisted-ring fixed points and sixth iterate identity',[freeze.fixed,freeze.sixth],[[],seq(8)]);
   for (const n of seq(8)) {
     const s = await fill('#selection',n);
     eq('freeze polarity '+n,[s.source,s.returned],[[n,n],[7-n,7-n]]);
@@ -93,7 +94,7 @@ async function math(p) {
     for (let deep = 0; deep < weights.length; deep++) {
       for (let memory = 0; memory < weights.length; memory++) {
         const expected = (weights[deep] + weights[memory] + 3) % 2 === 1;
-        const got = agentDeterministicChoice({ shell:5, deep, memory }, 5);
+        const got = agentDeterministicChoice({ shell:5, layers:[deep,memory] },5);
         if (got !== expected) return { deep, memory, got, expected };
       }
     }
@@ -101,20 +102,35 @@ async function math(p) {
   },weights);
   eq('full-bit parity for both nine-bit memories and odd-weight 42',mismatch,null);
   const shells = await p.evaluate(corners => corners.map(shell => corners.map(input =>
-    agentDeterministicChoice({ shell, deep:42, memory:0 },input))),seq(8));
-  // A always turns left at a tie. Away from a tie it follows the shell's x bit.
-  eq('balance uses the encoded corners',shells,seq(8).map(shell =>
-    seq(8).map(input => shell % 2 === 1 && input % 2 === 0)));
+    agentDeterministicChoice({ shell, layers:[42,0] },input))),seq(8));
+  eq('balance uses Hamming parity',shells,seq(8).map(shell =>
+    seq(8).map(input => weights[shell] % 2 === 1 && weights[input] % 2 === 0)));
+  const sensitivity = await p.evaluate(() => {
+    const choose = (shell,u,v,e) => agentDeterministicChoice({ shell, layers:[u,v] },e);
+    // A witnesses the shell and both memories. B witnesses all external bits.
+    return Array.from({length:24}, (_,i) => {
+      const args = [5,i < 21 ? 42 : 43,0,5];
+      const before = choose(...args);
+      const j = [3,12,21,24].findIndex(end => i < end);
+      args[j] ^= 1 << (i - [0,3,12,21][j]);
+      return before !== choose(...args);
+    });
+  });
+  eq('all 24 input bits have influence at K=2',sensitivity,Array(24).fill(true));
+  eq('third-layer bit flips the branch',await p.evaluate(() => [0,256].map(u =>
+    agentDeterministicChoice({ shell:5, layers:[42,0,u] },5))),[false,true]);
   for (const [j,volume] of [512,262144,134217728].entries()) {
     eq('multiplicity K='+(j+1),(await click('[data-k="'+(j+1)+'"]')).volume,volume);
-    for (const input of [0,5]) {
+    for (const input of [1,5]) {
       const s = await click('[data-push="'+input+'"]');
-      eq('agents A, B, C',s.agents.map(a => [a.shell,a.deep,a.memory]),[[5,42,0],[5,43,0],[5,42,1]]);
-      eq('deep choice input '+input,[s.balanced,s.choices],[input === 5,input ? [false,true,true] : [true,true,true]]);
+      eq('agents A, B, C',s.agents.map(a => [a.shell,...a.layers]),
+        [[5,42,0,0],[5,43,0,0],[5,42,1,0]].map(a => a.slice(0,j+2)));
+      const expected = input === 5 ? [false,true,j > 0] : [false,false,false];
+      eq('deep choice input '+input,[s.balanced,s.choices],[input === 5,expected]);
       for (const i of [0,1,2]) {
         const agent = await click('[data-agent="'+i+'"]');
         eq('flip deep bit',agent.t,i);
-        check('direction follows agent',(await p.innerText('#subtitle')).includes(input && !i ? 'Left' : 'Right'));
+        check('direction follows agent',(await p.innerText('#subtitle')).includes(expected[i] ? 'Right' : 'Left'));
       }
     }
   }
@@ -188,8 +204,8 @@ async function interaction(p, i) {
     await p.mouse.up();
     await verify('drag '+sign,sign === 1 ? 1 : 0);
   }
-  if (i === 1) {
-    await apply(p,'#selection',3);
+  {
+    await apply(p,'#selection',1);
     const b = await h.boundingBox(), x = b.x+b.width/2, y = b.y+b.height/2;
     await p.mouse.move(x,y);
     await p.mouse.down();
@@ -199,7 +215,7 @@ async function interaction(p, i) {
       ticks.push((await state(p)).t);
     }
     await p.mouse.up();
-    eq('drag crosses dx = dy without jumping',ticks,[4,3,3,3,2]);
+    eq('drag crosses dx = dy without jumping '+i,ticks,[2,1,1,1,0]);
     await apply(p,'#selection',0);
   }
   eq('handle leaves camera unchanged '+i,await camera(p),before);
@@ -327,10 +343,56 @@ async function frames() {
   }
 }
 
+async function offscreenPreset() {
+  const p = await T.open(book, id, '?embed=1&lang=en', {
+    viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
+  });
+  await settle(p);
+  const preset = presets[1];
+  const button = p.locator('[data-preset="' + preset + '"]');
+  const stage = p.locator('#stage');
+  const intersection = () => stage.evaluate(el => new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      observer.disconnect();
+      resolve(entry.isIntersecting);
+    });
+    observer.observe(el);
+  }));
+  const renderer = () => stage.evaluate(el => {
+    const sc = window.TRV.solids[0];
+    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts];
+  });
+  await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('334×500 full embed scrolled past the stage', !(await intersection()));
+  const [above, parked, contexts] = await renderer();
+  check('Visible frame parked before the preset click', above && parked && contexts > 0);
+  await button.click();
+  await settle(p);
+  const selected = await state(p);
+  eq('Offscreen preset click changes state without recreating WebGL',
+    [selected.card, selected.t, ...await renderer()], [preset, 1, true, true, contexts]);
+  await p.locator('#tick').evaluate(input => {
+    input.value = '2';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await settle(p);
+  eq('Offscreen clock changes state without recreating WebGL',
+    [(await state(p)).t, ...await renderer()], [2, true, true, contexts]);
+  await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('Stage re-enters the viewport', await intersection());
+  await settle(p);
+  const resumed = await state(p);
+  eq('One context resumes the latest preset and clock',
+    [resumed.card, resumed.t, ...await renderer()], [preset, 2, false, false, contexts + 1]);
+  await p.context().close();
+}
+
 try {
+  await offscreenPreset();
   const page = await T.open(book,id,'?lang=en',{viewport:{width:1440,height:900}});
   await settle(page);
   await math(page);
+  if (T.results.some(r => !r.ok)) await T.finish();
   await desktop(page);
   await page.context().close();
   await frames();
