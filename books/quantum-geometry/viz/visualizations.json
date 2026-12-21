@@ -19070,12 +19070,20 @@
       },
       "tags": ["非浮点", "主动推断", "兰道尔热", "6-LUT"],
       "tags_en": ["Non-float", "Active inference", "Landauer heat", "6-LUT"],
-      "theory": [{
-        "label": "§38.55",
-        "label_en": "§38.55",
-        "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html",
-        "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html"
-      }],
+      "theory": [
+        {
+          "label": "§38.55",
+          "label_en": "§38.55",
+          "href": "../zh/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html",
+          "href_en": "../en/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html"
+        },
+        {
+          "label": "A213",
+          "label_en": "A213",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
       "lean": []
     },
     {

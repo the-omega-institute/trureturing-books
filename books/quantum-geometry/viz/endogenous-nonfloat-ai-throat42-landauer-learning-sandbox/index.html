@@ -68,7 +68,6 @@
 
 <dialog id="drawer" class="drawer" aria-labelledby="drawerTitle" hidden>
   <section class="sheet"><div class="row"><h2 id="drawerTitle"><span class="zh">喉口 42 的计算账本</span><span class="en">The throat 42 calculation ledger</span></h2><button class="chip" id="close" type="button" autofocus><span class="zh">关闭</span><span class="en">Close</span></button></div>
-    <p>§38.55 / A213 · <span class="zh">背景阅读 <a href="../../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html" target="_top">§38.51</a></span><span class="en">Background <a href="../../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html" target="_top">§38.51</a></span></p>
     <p class="lede"><span class="zh">这幅图不是证明。它把 §38.55 的可逆整数账本画成一个可拖动的模型。</span><span class="en">This figure is not a proof. It renders the reversible integer ledger of §38.55 as a draggable model.</span></p>
     <p><span class="zh">每拍环境加 3，模 8。三轴分别读取位对 (0,1)、(0,2)、(1,2)。惊奇位与入射位异或得到出射位，用它翻转对应表行。倒行时先用出射位还原旧表，再重算惊奇，恢复入射位。辐射环十六拍转一圈。</span><span class="en">The environment advances by 3 modulo 8. The axes read bit pairs (0,1), (0,2) and (1,2). XOR surprise with the incoming bit to get the outgoing bit. It toggles the addressed row. To rewind, undo that toggle and recompute surprise to recover the input. The ring takes sixteen ticks per lap.</span></p>
     <p><span class="zh">热浴从 0xFFFFFFFFFFFF 开始。G₁₂ 在第 4 拍达到 0x189 = ¬0xE76，第 4 至 16 拍（含第 8 拍）保持不变。第 17 拍回流后变为 0x199。</span><span class="en">With the hot ring initialized to 0xFFFFFFFFFFFF, G₁₂ reaches 0x189 = ¬0xE76 at tick 4 and holds through tick 16, including tick 8. At tick 17 the first packet returns and G₁₂ changes to 0x199.</span></p>
@@ -78,6 +77,10 @@
     <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">喉口几何与参数静质量是模型设定。模型选择把惊奇位与入射位异或，双射地写入 R₄₈。兰道尔热下界本身不规定这条路径。</span><span class="en">The throat geometry and parameter rest mass belong to the model. It routes surprise into R₄₈ by XOR with each incoming bit in a bijective update. Landauer’s heat bound alone does not prescribe this route.</span></span></div>
     <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">IEEE 754 浮点加法在量级相差很大时可能因舍入而失去结合性，部分三元组仍满足结合律。Bennett 式可逆嵌入要用工作空间保存进位等历史。计算、复制、反算可清空工作区，计算深度约加倍。等温擦除一个均匀随机比特的热下界是 kBT ln 2（Landauer，1961）。环中计数的单位是比特。</span><span class="en">IEEE 754 addition can lose associativity across scales through rounding. Many triples still associate. A Bennett-style reversible embedding needs workspace for carry history. Computing, copying the result and uncomputing frees that space at roughly double the computation depth. Landauer (1961) gives a heat floor of kBT ln 2 per unbiased bit erased isothermally. This literature result is not formalized here. The ring counts bits.</span></span></div>
     <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">把整数账本映射到真实硬件的能量与噪声预算仍是开放问题。</span><span class="en">The energy and noise budget of mapping this integer ledger to hardware remains open.</span></span></div>
+    <footer class="refs">
+      <span class="zh">正文 <a href="../../zh/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html" target="_top">§38.55</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A213</a></span>
+      <span class="en">Section <a href="../../en/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html" target="_top">§38.55</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A213</a></span>
+    </footer>
   </section>
 </dialog>
 <script src="main.js"></script>
