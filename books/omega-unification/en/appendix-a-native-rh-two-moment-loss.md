@@ -215,6 +215,22 @@ Each point in the intersection is realized on both sides by measures of mass $m$
 
 If $T=\{t_0\}$, the addition has moment $mt_0$ and the plateau fill has moment $rt_0$. The criterion reduces to $\int t\,dA(t)=A(K)t_0$, with no division by the strict-tail mass. For $K=[0,1]$, $F(t)=-t^2$, $b=0$, $C=\delta_1$ and $B=1$, the maximizing point is $0$ and the strict-tail moment is $1$. The fixed-slope maximum is $1$, and every attaining pair has unequal first moments. [Lean singleton criterion](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L199)
 
+## Moment differences and the one-sided slopes
+
+Take a cutoff $\tau\ge0$ with $C\{d>\tau\}\le B$ and, if $\tau>0$, $B\le C\{d\ge\tau\}$. Write $[a_-,a_+]$ for the addition moment interval and $[n_-,n_+]$ for the removal moment interval. Use common mass $B$ at a positive cutoff and $\min(B,C(K))$ at cutoff zero. At the chosen mass, every allowed moment in the first interval can be paired with every allowed moment in the second. The addition is carried by the maximizing set and the removal uses the strict tail plus a dominated level-set fill. At cutoff zero, common padding carries a slack optimizer to this mass and preserves its moment difference. Thus the full set of addition moments minus removal moments among optimizers is
+$$
+[a_- - n_+,\,a_+ - n_-].
+$$
+[Lean moment interval](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L42)
+
+Write $x$ for this moment difference and $y$ for the uncorrected readout difference. The fixed-slope objective is $H(b)=\max(y-bx)$ over the compact feasible image of $(x,y)$. The slope of an active affine function is $-x$. Danskin's formula takes the greatest active slope on the right and the least active slope on the left. Hence
+$$
+H'_-(b)=n_- - a_+,\qquad H'_+(b)=n_+ - a_-.
+$$
+The formulas concern the measure relaxation on a compact carrier. A zero cap or zero budget gives $H=0$ and both derivatives equal to zero. [Lean one-sided derivatives](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L287)
+
+For $K=\{0,1\}$, $F=0$, $C=\delta_0+\delta_1$, and $B=1$, the fixed-slope objective is $H(b)=|b|$. At $b=0$ every pair attains the corrected maximum. Moving one unit from one endpoint to the other gives the two extreme moment differences $-1$ and $1$. The ordinary left and right derivatives at zero are $-1$ and $1$. At nonzero slope the sole optimal moment difference is $1$ for $b<0$ and $-1$ for $b>0$.
+
 ## Stability under small additions to the cap
 
 Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,
