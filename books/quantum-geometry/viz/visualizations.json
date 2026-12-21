@@ -18557,10 +18557,16 @@
       ],
       "theory": [
         {
-          "label": "§38.51 · 42 的背景",
-          "label_en": "§38.51 · Background on 42",
-          "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html",
-          "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html"
+          "label": "§38.57",
+          "label_en": "§38.57",
+          "href": "../zh/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html",
+          "href_en": "../en/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html"
+        },
+        {
+          "label": "A215",
+          "label_en": "A215",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": []

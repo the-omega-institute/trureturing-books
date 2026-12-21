@@ -2185,6 +2185,8 @@
     ],
     "foveated-attention-choice-experience-observer-time-sandbox.test.mjs": [
       "@citations",
+      "books/quantum-geometry/zh/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md",
+      "books/quantum-geometry/en/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md",
       "books/quantum-geometry/book.toml",
       "books/quantum-geometry/viz/foveated-attention-choice-experience-observer-time-sandbox/index.html",
       "books/quantum-geometry/viz/foveated-attention-choice-experience-observer-time-sandbox/main.js",

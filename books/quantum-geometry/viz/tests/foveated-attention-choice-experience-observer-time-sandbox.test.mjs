@@ -14,6 +14,60 @@ const T = await session();
 const { page, check } = T;
 const equal = (label, actual, expected) => check(label, isDeepStrictEqual(actual, expected),
   JSON.stringify({ actual, expected }).slice(0, 300));
+// Hold only the completion of the first real shader compile. The stage must
+// leave the viewport after the renderer exists but before kit can park it.
+async function parkDuringCompile() {
+  const p = await T.newPage();
+  await p.route('**/solid-core.js', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `
+      import { createScene as create } from './solid-core.js?original';
+      export * from './solid-core.js?original';
+      export function createScene(options) {
+        const scene = create(options);
+        const prepare = scene.prepare;
+        const gate = Promise.withResolvers();
+        window.releaseShader = gate.resolve;
+        scene.prepare = renderer => Promise.all([prepare(renderer), gate.promise]);
+        return scene;
+      }`,
+  }));
+  await T.goto(book, id, '?embed=1&lang=en', p);
+  await p.locator('#stage[aria-busy=true] .solid-gl').waitFor();
+  const move = visible => p.evaluate(visible => new Promise(resolve => {
+    const stage = document.getElementById('stage');
+    stage.style.transform = visible ? '' : 'translateY(200vh)';
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting !== visible) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(stage);
+  }), visible);
+  await move(false);
+  check('offscreen compile is still pending', await p.evaluate(() =>
+    !TRV.solids[0].parked() && document.getElementById('stage').ariaBusy === 'true'));
+  await p.evaluate(() => window.releaseShader());
+  await settle(p);
+  const parked = await p.evaluate(() => {
+    const sc = TRV.solids[0], cv = document.getElementById('cv');
+    const pixels = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    let ink = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 128) ink++;
+    return sc.contexts === 1 && sc.parked() && !document.querySelector('.solid-gl') &&
+      !sc.el.hasAttribute('aria-busy') && ink > cv.width * cv.height * .01;
+  });
+  check('shader completion parks the first context with a visible snapshot', parked);
+  await move(true);
+  await settle(p);
+  check('return after early parking renders a new frame', await p.evaluate(() => {
+    const sc = TRV.solids[0];
+    return sc.contexts === 2 && !sc.parked() && sc.faces > 0;
+  }));
+  await p.close();
+}
+await parkDuringCompile();
+
 // A full lab can scroll past the stage to the deck. A figure hides that deck.
 const lab = await T.open(book, id, '?lang=en&embed=1', { viewport: { width: 334, height: 500 } });
 await settle(lab);
@@ -123,6 +177,37 @@ for (const lang of ['en', 'zh']) {
   const text = await page.locator('#drawer .argued .' + lang).innerText();
   check('Literature context in ' + lang, ['Burt', 'Adelson', 'Guenter', 'Lamport', 'Wheeler', 'Page', 'Wootters', 'Rovelli', 'Rutten'].every(s => text.includes(s)));
 }
+// Freeze an actual playing clock between ticks, then pause through its button.
+const fractional = await page.evaluate(() => {
+  const play = document.getElementById('play');
+  TRV.kit.pause();
+  clock.set(2);
+  play.click();
+  clock.set(2.6);
+  const time = OBSERVER_TIME_DEBUG.state.t;
+  const during = ['tick', 'slider'].map(id => document.getElementById(id).valueAsNumber);
+  play.click();
+  return [time, ...during];
+});
+const displayed = 2;
+equal('fractional playback displays one integer on both sliders', fractional, [2.6, displayed, displayed]);
+async function synced(action, n) {
+  equal(action, await page.evaluate(() => {
+    const { t, playing } = OBSERVER_TIME_DEBUG.state;
+    return [t, playing, Number(document.getElementById('stageHandle').getAttribute('aria-valuenow')),
+      ...['tick', 'slider'].map(id => document.getElementById(id).valueAsNumber)];
+  }), [n, false, n, n, n]);
+}
+await synced('pause snaps to the displayed frame', displayed);
+for (const slider of ['#tick', '#slider']) {
+  await page.locator(slider).press('ArrowRight');
+  await synced(slider + ' advances one', displayed + 1);
+  await page.locator(slider).press('ArrowLeft');
+  await synced(slider + ' goes back one', displayed);
+}
+await page.click('#next');
+await synced('Step advances the displayed frame', displayed + 1);
+
 const state = () => page.evaluate(() => OBSERVER_TIME_DEBUG.state);
 const stop = async () => {
   await page.locator('#play').evaluate(b => { if (b.getAttribute('aria-pressed') === 'true') b.click(); });
@@ -214,6 +299,71 @@ await settle(page);
 equal('No remaining Chinese text', await cjkLeftovers(page), []);
 equal('Keeps the window size', (await state()).value, 24);
 
+// Check the raw WebGL pixels and the composited page, including antialiased edges.
+async function checkPalette(p, name) {
+  const png = await p.screenshot({ fullPage: true, animations: 'disabled' });
+  const result = await p.evaluate(async src => {
+    function scan(image) {
+      const { width, height } = image;
+      const ctx = new OffscreenCanvas(width, height).getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const data = ctx.getImageData(0, 0, width, height).data;
+      let green = 0, ink = 0, first;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i+3] > 128) ink++;
+        if (data[i+1] > Math.max(data[i], data[i+2])) {
+          first ??= [i/4 % width, Math.floor(i/4/width), ...data.slice(i,i+4)];
+          green++;
+        }
+      }
+      return { green, first, ink };
+    }
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    TRV.kit.flush();
+    const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
+    return { stage: scan(canvas), page: scan(img) };
+  }, 'data:image/png;base64,' + png.toString('base64'));
+  check(name + ' drawn with zero green pixels', result.stage.ink > 0 &&
+    result.stage.green === 0 && result.page.green === 0, JSON.stringify(result));
+}
+const cover = await T.open(book, id, '?thumb=1&lang=zh', {
+  viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce',
+});
+await cover.evaluate(() => TRV_THUMB());
+await settle(cover);
+await checkPalette(cover, 'Cover');
+await cover.context().close();
+
+for (const lang of ['zh', 'en']) {
+  const p = await T.open(book, id, '?lang=' + lang);
+  await settle(p);
+  await p.click('#infoBtn');
+  const num = await p.locator('#drawer .num').innerText();
+  const model = await p.locator('#drawer .model').innerText();
+  check(lang + ' finite witnesses in NUM', ['64/64', 'Δ_mount(0) = 21', '(0,21,63,0,21)',
+    '(0,2,10,21,42)', '[8,24,24,8]', '[0,8,8,8,0]', '[0,8,8,8,8]'].every(s => num.includes(s)));
+  check(lang + ' time interpretation in MODEL', model.includes(lang === 'en' ? 'observer ≡ time' : '观察者 ≡ 时间'));
+  equal(lang + ' chapter and ledger destinations', await p.locator('#drawer footer a:visible')
+    .evaluateAll(as => as.map(a => [a.innerText, a.getAttribute('href'), a.target])), [
+    ['§38.57', '../../' + lang + '/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html', '_top'],
+    ['A215', '../../' + lang + '/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger', '_top'],
+  ]);
+  const open = await p.locator('#drawer .open').innerText();
+  check(lang + ' open questions', (lang === 'en' ? ['coupled lattice', 'Lorentz', 'Finsler']
+    : ['耦合晶格', '洛伦兹', '芬斯勒']).every(s => open.includes(s)), open);
+  await checkPalette(p, lang + ' drawer');
+  await p.context().close();
+}
+
+const comparisons = [
+  [['tick', 0, 'K = 0'], ['tick', 4, '253 / 16,777,216'], ['sector', 7, 's = 7'], ['sector', 42, 's = 42']],
+  [['tick', 0, '101010 = 101010'], ['tick', 19, '111001 = 111001'], ['tick', 42, '000000 = 000000']],
+  [['route', 1, '0 → 42 · τ = 1'], ['route', 2, '0 → 2 → 10 → 21 → 42 · τ = 4'], ['route', 0, '42 · τ = 0']],
+  [['tick', 0, '000 → 000'], ['tick', 42, '000 → 111'], ['tick', 63, '111 → 111']],
+  widths.map((w, i) => ['tick', i, 'W = ' + w + ' · τ = ' + [0,8,8,8,0][i]]),
+];
 async function framing(view, label) {
   const f = await view.evaluate(() => {
     TRV.kit.flush();
@@ -245,15 +395,19 @@ async function framing(view, label) {
   equal(label + ' horizontal overflow', await overflowX(view), 0);
 }
 for (const [i, card] of cards.entries()) {
-  const still = await openStill(T, book, id, card, 'en');
-  equal('Still ' + card, await still.locator('#readouts .key dd').textContent(), keyValues[i]);
-  await still.context().close();
+  for (const lang of ['zh', 'en']) {
+    const still = await openStill(T, book, id, card, lang);
+    equal('Still ' + card + ' ' + lang, await still.locator('#readouts .key dd').textContent(), keyValues[i]);
+    await checkPalette(still, lang + ' still ' + i);
+    await still.context().close();
+  }
   await T.goto(book, id, '?lang=en&preset=' + card);
   await settle(page);
   for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]]) {
     await page.setViewportSize({ width, height });
     await settle(page);
     await framing(page, 'Scene ' + (i + 1) + ' at ' + width);
+    if (width === 1440 || width === 334) await checkPalette(page, 'Scene ' + i + ' at ' + width);
   }
   // At 334 × 500 the gate's selected sector 19 used to zoom into the caption.
   await stage.focus();
@@ -276,7 +430,7 @@ for (const [i, card] of cards.entries()) {
     check('Scene ' + (i + 1) + ' projected selection after ' + (keys.length ? 'orbit' : 'four zoom steps'),
       result.zoom > 1.5 && result.value === stillValues[i] && result.centered && result.clear, JSON.stringify(result));
   }
-  const figure = await T.open(book, id, '?lang=zh&embed=1&preset=' + card, { viewport: { width: 334, height: 500 } });
+  const figure = await T.open(book, id, '?lang=zh&embed=figure&preset=' + card, { viewport: { width: 334, height: 500 } });
   await settle(figure);
   await figure.locator('#play').evaluate(b => { if (b.getAttribute('aria-pressed') === 'true') b.click(); });
   await figure.locator('#tick').evaluate((slider, n) => {
@@ -285,6 +439,30 @@ for (const [i, card] of cards.entries()) {
   }, stillValues[i] / (i === 4 ? 6 : 1));
   await settle(figure);
   await framing(figure, 'Embedded scene ' + (i + 1));
+  const strip = figure.locator('main.center .strip#stops');
+  check('figure ' + i + ' exposes comparisons without side panels', await strip.isVisible() &&
+    await figure.locator('.side:visible, .deck:visible').count() === 0);
+  for (const [attr, value, expected] of comparisons[i]) {
+    const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
+    await button.click();
+    await settle(figure);
+    const actual = (await figure.locator('#result').textContent()).replace(/\s+/g, ' ');
+    check('figure ' + i + ' ' + attr + ' ' + value, actual.includes(expected) &&
+      await button.getAttribute('aria-pressed') === 'true', actual);
+  }
+  for (const width of [334, 740]) {
+    await figure.setViewportSize({ width, height: 500 });
+    await settle(figure);
+    check('figure ' + i + ' controls fit at ' + width, await strip.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return box.top >= document.getElementById('stage').getBoundingClientRect().bottom &&
+        box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth &&
+        [...el.querySelectorAll('button,input')].every(b => {
+          const r = b.getBoundingClientRect();
+          return !r.width || (r.left >= 0 && r.right <= innerWidth && r.height >= 24);
+        });
+    }) && await overflowX(figure) === 0);
+  }
   await figure.context().close();
 }
 await page.setViewportSize({ width: 1440, height: 900 });

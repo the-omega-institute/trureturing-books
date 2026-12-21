@@ -73,6 +73,7 @@ const [FOCUS, GATE, PATH, AXES, LOOP] = [...$('presets').children].map(b => b.da
 const presets = {
   [FOCUS]: {
     start: 0, play: true, still: 4, max: 4, rate: 0.8, param: ['深度 K', 'Depth K'],
+    comparisons: ['depth', 'focus'],
     title: ['只展开焦点', 'Unfold the focus'],
     caption: ['每层留住 63 格，只放大其中一个开口。', 'Each layer keeps 63 cells and opens a single aperture.'],
     note: ['每次只把焦点替换成 64 格。四次之后共 253 格，若全部展开则有 16,777,216 格。',
@@ -81,6 +82,7 @@ const presets = {
     plot: ['深度与格数', 'Cells by depth'], draw: fovea,
   },
   [GATE]: {
+    comparisons: ['gate'],
     start: 0, play: true, still: 19, max: 63, rate: 7, param: ['目标 s', 'Target s'],
     title: ['同一组翻转位', 'The same bits flip'],
     caption: ['上排把 s 移到 42，下排从 42 转向旋前目标 s。', 'The top row centers s on 42. The bottom row steers 42 to s before rotation.'],
@@ -89,6 +91,7 @@ const presets = {
     plot: ['掩码对照', 'Mask comparison'], draw: gate,
   },
   [PATH]: {
+    comparisons: ['path'],
     start: 0, play: true, still: 4, max: 4, rate: 0.8, param: ['原始帧 k', 'Raw frame k'],
     title: ['静止的晶格 · 全局 Δt = 0', 'Static crystal · Global Δt = 0'],
     caption: ['从 0 到 42，直达走一拍，探索走四拍。', 'From 0 to 42 the direct path takes one tick, the detour four.'],
@@ -97,6 +100,7 @@ const presets = {
     plot: ['已走拍数', 'Elapsed ticks'], draw: crystal,
   },
   [AXES]: {
+    comparisons: ['axes'],
     start: 0, play: true, still: 42, max: 63, rate: 6, param: ['状态 w', 'State w'],
     title: ['六位超立方体', 'Six-bit hypercube'],
     caption: ['比较过去与现在。42 的三条轴全部改变。', 'Compare past with present. All three axes change at 42.'],
@@ -105,6 +109,7 @@ const presets = {
     plot: ['各层状态数', 'States per shell'], draw: hypercube,
   },
   [LOOP]: {
+    comparisons: ['loop'],
     start: 0, play: true, still: 2, max: 4, rate: 0.7, param: ['窗宽 W', 'Width W'],
     title: ['四壳克莱因环', 'Four-shell Klein loop'],
     caption: ['一圈八步。每条环带记录六位，接缝处翻转。', 'Eight steps per orbit. Each six-bit band flips at the seam.'],
@@ -171,7 +176,7 @@ function fovea() {
   const focus = cell(n - 1, focusTarget);
   const anchor = add(focus, [0, 0, 0.46 * size(n - 1)]);
   const at = fit(indices(n).flatMap(i => corners.map(c =>
-    add(center(i), [4 * c[0] * size(i), 4 * c[1] * size(i), 0.3 * c[2]]))), 23, anchor);
+    add(center(i), [4 * c[0] * size(i), 4 * c[1] * size(i), 0.3 * c[2]]))), 15, anchor);
   const cells = [];
   for (let i = 0; i < n; i++) {
     const r = 0.41 * size(i);
@@ -186,7 +191,7 @@ function fovea() {
     }
     sc.ring(at(focus), { color: P.cyan, normal: axes[2], r: 7 });
   }
-  cells.push([focus, 0.46 * size(n - 1), P.amber]);
+  cells.push([focus, 0.46 * size(n - 1), P.orange]);
   blocks(cells, at);
   return at(anchor);
 }
@@ -194,7 +199,7 @@ function gate() {
   const rim = (w, r = 4.5) => polar(tau * w / 64, r, 0);
   const at = fit(words.map(w => rim(w, 5)), 23, rim(n));
   const { align, rewrite, gate } = gates[n];
-  const cells = words.map(w => [rim(w), [0.16, 0.16, w === n ? 0.55 : 0.26], w === n ? P.amber : P.violet]);
+  const cells = words.map(w => [rim(w), [0.16, 0.16, w === n ? 0.55 : 0.26], w === n ? P.orange : P.violet]);
   for (const i of indices(6)) {
     const x = (2.5 - i) * 0.96;
     for (const [mask, z, tint] of [[align, 1.25, P.cyan], [rewrite, -1.25, P.magenta]]) {
@@ -245,7 +250,7 @@ function hypercube() {
     }
   }
   const colors = [P.violet, P.cyan, P.cyan, P.magenta];
-  blocks(hyper.map((p, w) => [p, w === n ? 0.19 : 0.125, w === n ? P.amber : colors[temporalTransitionAxes6(w)]]), at);
+  blocks(hyper.map((p, w) => [p, w === n ? 0.19 : 0.125, w === n ? P.orange : colors[temporalTransitionAxes6(w)]]), at);
   return point(n);
 }
 function loop() {
@@ -281,6 +286,11 @@ function readouts(result, rows, insight, plot) {
 function update() {
   const p = presets[card];
   const v = value(n);
+  for (const button of $('stops').querySelectorAll('[data-compare]:not([hidden]) button')) {
+    const { tick, sector, route } = button.dataset;
+    const pressed = tick != null ? +tick === n : sector != null ? +sector === focusTarget : +route === path;
+    button.setAttribute('aria-pressed', pressed);
+  }
   $('tick').value = n;
   $('slider').value = v;
   $('selected').textContent = v;
@@ -293,7 +303,8 @@ function update() {
     const s = focusTarget;
     const count = cellCounts[n], full = uniformCounts[n].toLocaleString('en-US');
     const shell = xor(unfoldedFoveaShell63(s));
-    readouts('K = ' + n + '  ·  ' + count + ' / ' + full + '  ·  ⨁₆₃ = ' + shell, [
+    const residue = n ? '  ·  ⨁₆₃ = ' + shell : '';
+    readouts('K = ' + n + '  ·  s = ' + s + '  ·  ' + count + ' / ' + full + residue, [
       [L('焦点展开', 'Foveated'), '63 × ' + n + ' + 1 = ' + count],
       [L('全域展开', 'Uniform'), '64^' + n + ' = ' + full],
       [L('焦点映射', 'Focus map'), s + ' → ' + toAttentionFoveaChart(s, s)],
@@ -305,7 +316,7 @@ function update() {
       [L('逐位相符', 'Matching targets'), matched + ' / 64'],
       ['Δ_attn = s ⊕ 42', bits(align)], ['Δ_steer = 42 ⊕ s', bits(rewrite)],
       [L('旋前目标', 'Before rotation'), '42 ⊕ ' + rewrite + ' = ' + inner],
-      [L('十二位门', '12-bit gate'), bits(gate, 12)], [L('剩余差位', 'Residual bits'), bits(residual)],
+      [L('基准与旋前目标', 'Baseline and target'), bits(gate, 12)], [L('剩余差位', 'Residual bits'), bits(residual)],
       [L('旋后挂载', 'After rotation') + ' · g = ' + n, 'Δ_mount = ' + bits(mountMasks[n])]],
     L('高块表示 1，低块表示 0。', 'Raised blocks denote 1 and low blocks denote 0.'), bits(align) + ' / ' + bits(rewrite));
   } else if (card === PATH) {
@@ -332,7 +343,7 @@ function update() {
       [L('固有时', 'Proper time'), 'τ = ' + windowTicks[n]],
       [L('有限观察窗', 'Finite window'), finite ? L('是', 'Yes') : L('否', 'No')],
       [L('起点', 'Seed'), hex(seedLoop24)], [L('八步后', 'After eight steps'), hex(shiftGauge24(timelessClosedOrbit8.at(-1)))],
-      [L('窗内读数', 'Window snapshots'), snapshots(v).map(w => w.toString(16).toUpperCase()).join(' · ')]],
+      [L('窗内读数', 'Window snapshots'), v === 24 ? '[Ω]' : snapshots(v).join(' · ')]],
     L('全窗系综移位不变。逐点计数为 ', 'The full ensemble is shift-invariant. Pointwise ticks are ') + pointwiseTicks.join(' → '), windowTicks.join(' → '));
   }
   paint();
@@ -363,7 +374,7 @@ function trend() {
     g.line(line(paths[1].ticks), P.cyan, { width: 2 });
   } else g.line(line(data), P.cyan, { width: 2 });
   data.forEach((y, i) => {
-    g.dot(i, y, i === index ? P.amber : P.sigma, i === index ? 5 : 3);
+    g.dot(i, y, i === index ? P.orange : P.sigma, i === index ? 5 : 3);
     g.text(i, 0, String(value(i)), P.ink, { align: 'center', dy: 14 });
   });
 }
@@ -373,10 +384,15 @@ const paint = kit.painter(() => {
   trend();
   const rect = stage.getBoundingClientRect();
   if (!inView || !rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
-      rect.right <= 0 || rect.left >= innerWidth) return;
+      rect.right <= 0 || rect.left >= innerWidth) {
+    // Finish the prepared scene once so kit.solid can copy and park it.
+    // Starting an empty frame here would erase the picture.
+    if (TRV.embed && !sc.parked()) sc.end();
+    return;
+  }
   sc.begin();
   const anchor = presets[card].draw();
-  sc.bead(anchor, { key: 'active', color: P.amber, r: 8 });
+  sc.bead(anchor, { key: 'active', color: P.orange, r: 8 });
   const [x, y] = sc.p(anchor);
   handle.style.left = x + 'px';
   handle.style.top = y + 'px';
@@ -396,10 +412,13 @@ if (window.IntersectionObserver) {
 }
 const clock = kit.clock({
   play: $('play'), label: $('tau'), max: 4,
+  step: 1,
   format: (t, max) => value(Math.floor(t)) + ' <small>/ ' + value(max) + '</small>',
-  onChange(t) {
-    if (Math.floor(t) === n) return;
-    n = Math.floor(t);
+  onChange(t, c) {
+    const integer = Math.floor(t);
+    if (!c.playing && t !== integer) c.set(integer, true);
+    if (integer === n) return;
+    n = integer;
     update();
   },
 });
@@ -407,6 +426,8 @@ function seek(i) {
   clock.pause();
   clock.set(i);
 }
+// The keyboard and transport step from the visible tick, even during playback.
+clock.stepBy = delta => seek(n + delta);
 function iconTitles() {
   for (const button of document.querySelectorAll('.tbtn')) button.title = button.getAttribute('aria-label');
 }
@@ -439,6 +460,7 @@ const cards = kit.cards($('presets'), {
     clock.pause();
     card = id;
     const p = presets[card];
+    for (const group of $('stops').children) group.hidden = !p.comparisons.includes(group.dataset.compare);
     $('focusControls').hidden = id !== FOCUS;
     $('paths').hidden = id !== PATH;
     focusTarget = 42;
@@ -460,6 +482,20 @@ const cards = kit.cards($('presets'), {
     opening = false;
   },
 });
+$('stops').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const { sector, route, tick } = button.dataset;
+  if (sector != null) {
+    clock.pause();
+    focusTarget = +sector;
+    update();
+  } else if (route != null) {
+    routes.set(route);
+    seek(clock.max);
+  } else seek(+tick);
+  if (event.detail) stage.focus({ preventScroll: true });
+};
 $('prev').onclick = () => clock.stepBy(-1);
 $('next').onclick = () => clock.stepBy(1);
 $('reset').onclick = reset;

@@ -1,6 +1,8 @@
 /* Keep the lit surface and amber selection from blending to green. */
 :root {
   --tr-cyan: var(--tr-blue);
+  --amber: color-mix(in srgb, var(--tr-amber) 60%, var(--tr-magenta));
+  --glow-amber: none;
   --cyan: color-mix(in srgb, var(--tr-blue) 60%, var(--tr-sigma));
 }
 #stage { container-type: size; }
@@ -21,7 +23,7 @@
   border: 2px solid var(--amber);
   border-radius: 50%;
   background: transparent;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--amber) 50%, transparent);
+  box-shadow: 0 0 0 1px var(--void), inset 0 0 0 1px var(--void);
   cursor: grab;
   touch-action: none;
 }
@@ -41,6 +43,47 @@
 .lab .strip, :root[data-embed] .lab .strip { height: 98px; order: 1; }
 .lab .strip canvas { height: 68px; flex: 1; }
 .lab .strip .head h2, .tour .what b { text-transform: none; letter-spacing: 0; }
+#stops {
+  order: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  height: auto;
+  min-width: 0;
+  color: var(--ink);
+  font: 600 13px var(--font-data);
+}
+#stops [data-compare]:not([hidden]) { display: flex; align-items: center; gap: 3px; }
+#stops [data-compare] > span { margin-right: 3px; color: var(--cyan); }
+#stops button {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-hot);
+  background: var(--void);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#stops button:hover { border-color: var(--cyan); }
+#stops button[aria-pressed="true"] {
+  color: var(--amber);
+  border-color: currentColor;
+  box-shadow: inset 0 -2px currentColor;
+}
+#drawer footer { margin-top: 16px; font: 600 15px var(--font-data); }
+#drawer footer a { color: var(--cyan); text-underline-offset: 3px; }
+:root[data-embed][data-figure] .lab .center { grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; }
+:root[data-embed][data-figure] .lab #stops { display: flex !important; }
+:root[data-embed][data-figure] .lab .tour { padding-block: 2px; }
+:root[data-embed][data-figure] .tour button { min-height: 30px; height: 30px; }
+:root:is([data-shot], [data-thumb-mode]) #stops { display: none; }
+@media (max-width: 540px) {
+  #stops { gap: 3px 8px; font-size: 12px; }
+  #stops button { min-width: 29px; padding-inline: 6px; }
+}
 #plotValue { font: 12px var(--font-data); }
 #evidence label { display: flex; justify-content: space-between; margin-block: 12px 4px; }
 #evidence output { color: var(--amber); font-family: var(--font-data); }
@@ -87,4 +130,3 @@
   .lab .center { grid-template-rows: minmax(min-content, clamp(372px, 51vh, 440px)) auto auto; }
 }
 :root[data-embed] .app.lab > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
-:root[data-figure] .lab .tour .tour-note { max-height: none; }
