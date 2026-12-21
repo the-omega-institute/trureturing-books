@@ -275,7 +275,9 @@ check('ring weight, interpretation and literature have separate evidence', await
   const box = cls => document.querySelector('#drawer .' + cls).innerText;
   return box('num').includes('Hamming weight 6') && !/heat/i.test(box('num')) &&
     /Landauer heat dissipation/.test(box('model')) && /low-entropy sink/.test(box('model')) &&
-    /Landauer \(1961\)/.test(box('argued')) && /Bennett \(1973\)/.test(box('argued'));
+    /Landauer \(1961\)/.test(box('argued')) && /Bennett \(1973\)/.test(box('argued')) &&
+    ['Aleksander', 'Morton', 'Petersen', 'Ma et al.', 'Kahneman', 'Friston'].every(name => box('argued').includes(name)) &&
+    ['billion bits', 'shared radiation bath', 'qualia'].every(term => box('open').includes(term));
 }));
 await page.keyboard.press('Escape');
 
@@ -349,7 +351,7 @@ async function colors(p, label, expectedSize) {
 }
 const frames = [3, 6, 11, 8, 42];
 const stillEvidence = [
-  ['N_active = 3', '⌊12 / (1 + 3)⌋ = 3'],
+  ['N_active = 3', '⌊12 / (1 + 3)⌋ = 3', '(a + b) + 1 = 1', 'a + (b + 1) = 0'],
   ['T6 · 0xE76', 'T16 · R₄₈ = 0x140CA', '69/69'],
   ['8/16', 'XOR 16/16', 'LUT 16/16', 'τ = 6 → 3'],
   ['T8', '0x189 · 0/12', 'T16 · R₄₈ 0x140CA | 0x335'],
@@ -407,11 +409,16 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]])
       }
       await click('#inverse');
       equal('inverse stop', (await state()).u, cold);
-      check('inverse report', (await p.innerText('#stageResult')).includes('69/69'));
+      check('inverse report names both endpoints', (await p.innerText('#stageResult')).includes('T16 → T0 (0,0,0,0xAAA,0) · 69/69'));
+      await p.locator('#resetView').click();
+      await p.keyboard.press('Space');
+      check('Space resumes after view reset', (await state()).playing);
     } else if (i === 2) {
+      await p.locator('#timeline').fill('4');
       for (const s of [1, 2, 3]) {
         await click('[data-system="' + s + '"]');
         equal('reasoning mode', (await state()).system, s);
+        check('0100 distinguishes parity modes', (await p.innerText('#stageResult')).includes(['', 'S1 = 0', 'S2 = 1', '6-LUT = 1'][s]));
       }
     } else if (i === 3) {
       for (const tick of [4, 16, 17]) {
@@ -421,7 +428,8 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]])
       await click('[data-mode="clamp"]');
       equal('clamp instead of wrap', (await state()).bath.brain12, 0x189);
       await click('[data-mode="cold"]');
-      equal('cold wrap beside hot', (await state()).u.brain12, 0xE66);
+      const comparison = await state();
+      equal('cold wrap beside hot', [comparison.mode, comparison.u.brain12, comparison.bath.brain12], ['cold', 0xE66, 0x199]);
     } else {
       const before = await state();
       await p.selectOption('#slice', '5');
@@ -447,13 +455,20 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]])
 }
 
 // Start the reader's real embedded clock and pause on a fractional frame.
-const playback = await T.open(BOOK, ID, '?lang=en&embed=1&preset=' + PRESETS[1]);
-check('autoplay advances and pauses between ticks', await until(playback, () => {
-  const { t, playing } = ENDOGENOUS42_DEBUG.state;
-  if (!playing || t < 2.5 || t >= 3) return false;
-  document.querySelector('#play').click();
-  return true;
-}, null, timeout));
+const playback = await T.newPage();
+await playback.addInitScript(() => {
+  const observer = new MutationObserver(() => {
+    const s = window.ENDOGENOUS42_DEBUG?.state;
+    if (!s?.playing || s.t < 2.5 || s.t >= 3) return;
+    observer.disconnect();
+    window.pausedAt = s.t;
+    document.querySelector('#play').click();
+  });
+  observer.observe(document, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  setTimeout(() => observer.disconnect(), 30000);
+});
+await T.goto(BOOK, ID, '?lang=en&embed=1&preset=' + PRESETS[1], playback);
+check('autoplay advances and pauses between ticks', await until(playback, () => window.pausedAt >= 2.5, null, timeout));
 const synced = async n => equal('clock, controls and integer step ' + n, await playback.evaluate(() => {
   const s = ENDOGENOUS42_DEBUG.state;
   return [s.t, s.n, s.playing, +document.querySelector('#tick').value, +document.querySelector('#timeline').value];
@@ -468,7 +483,7 @@ await playback.locator('#step').click();
 await synced(3);
 await playback.locator('#timeline').press('ArrowLeft');
 await synced(2);
-await playback.context().close();
+await playback.close();
 equal('English page has no Chinese leftovers', await cjkLeftovers(page), []);
 await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
 check('no browser errors', T.errors.length === 0, T.errors.join('\n'));

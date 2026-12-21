@@ -356,7 +356,7 @@ function drawInspector({ model, px }) {
   }
   for (const i of range(4)) {
     const p = at([(i - 1.5) * 0.32, -0.63, -0.38 + 0.13 * (polarity(i) ?? 0)]);
-    if (polarity(i) !== null) bead('pole-' + i, p, i === 0 ? P.sigma : tone(i === 2), px * 0.08);
+    if (polarity(i) !== null) bead('pole-' + i, p, [P.violet, P.magenta, P.cyan][i], px * 0.08);
     else sc.ring(p, { normal: [0, 0, 1], color: P.magenta, r: px * 0.07 });
     if (i === (state.n & 3)) sc.ring(p, { normal: [0, 0, 1], color: P.sigma, r: px * 0.11 });
   }
@@ -391,11 +391,13 @@ function readouts() {
   const ratio = v => v + ' / 16';
   if (card === MASS) {
     const a = 2 ** 54, b = -a, c = 1;
-    show('VRAM · ' + rate(0) + '     |     N_active = ' + n + ' · ⌊12 / (1 + ' + n + ')⌋ = ' + rate(n), [
+    const rounding = '(a + b) + 1 = ' + ((a + b) + c) + '   ·   a + (b + 1) = ' + (a + (b + c));
+    show('VRAM · ' + rate(0) + '     |     N_active = ' + n + ' · ⌊12 / (1 + ' + n + ')⌋ = ' + rate(n) +
+      (TRV.shot ? '\na = 2⁵⁴ · b = −a · ' + rounding : ''), [
       ['load', L('内生帧率', 'Internal frame rate'), '12 / ' + (1 + n) + ' = ' + rate(n)],
       ['external', L('外置负载', 'Off-universe VRAM · internal load'), 0],
       ['mass', L('每步开销 · 基础 + 活跃门数', 'Step cost · base + active gates'), '1 + ' + n + ' × 1'],
-      ['round', L('浮点舍入损失', 'Floating-point rounding loss'), '(a + b) + 1 = ' + ((a + b) + c) + '   ·   a + (b + 1) = ' + (a + (b + c))],
+      ['round', L('浮点舍入损失', 'Floating-point rounding loss'), rounding],
       ['terms', L('外置输入', 'External inputs'), 'a = 2⁵⁴   ·   b = −a'],
     ]);
   } else if (card === LEARN) {
@@ -405,9 +407,9 @@ function readouts() {
     const law = n === 17 ? hex(cold[16].brain12) + ' → ' : '';
     const registers = [u.env3, u.past3, u.now3, hex(u.brain12), u.rad48].join(',');
     const horizon = 'T16 · R₄₈ = ' + hex(cold[16].rad48, 1) + ' · ↶ ' + recovered + '/69';
-    const result = state.rewound ? '16 ↶ (' + registers + ') · ' + recoveredBits(u) + '/69' :
+    const result = state.rewound ? 'T16 → T0 (' + registers + ') · ' + recoveredBits(u) + '/69' :
       'T' + n + ' · ' + law + hex(u.brain12) + ' · ' + bits + '\n' +
-      (TRV.shot ? horizon : 'R₄₈ = ' + hex(u.rad48, 1));
+      (TRV.shot ? horizon : 'R₄₈ = ' + hex(u.rad48, 1) + ' · ΔG = ' + flips[n] + ' · τ = ' + rate(flips[n]));
     show(result, [
       ['brain', L('皮层与规律', 'Cortex and law'), hex(u.brain12) + ' / ' + hex(LAW)],
       ['flips', L('本拍翻转', 'Flips this tick'), flips[n]],
@@ -640,8 +642,8 @@ $('inverse').addEventListener('click', () => {
   state.rewound = true;
   readouts();
 });
-$('stops').addEventListener('click', ev => {
-  if (ev.detail > 0 && ev.target.closest('button')) stage.focus({ preventScroll: true });
+document.querySelector('main.center').addEventListener('click', ev => {
+  if (ev.detail > 0 && ev.target.closest('#stops button, #resetView')) stage.focus({ preventScroll: true });
 });
 
 let drag;

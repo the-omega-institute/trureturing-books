@@ -67,7 +67,7 @@
         <button class="chip" type="button" data-tick="6">T6</button>
         <button class="chip" type="button" data-tick="16">T16</button>
         <button class="chip" type="button" data-tick="17">T17</button>
-        <button class="chip" type="button" id="inverse"><span class="zh">逆演 16 拍</span><span class="en">Undo 16</span></button>
+        <button class="chip" type="button" id="inverse" aria-label="核对第 16 拍逆演至初态" data-aria-en="Check 16 inverse steps from tick 16 to tick 0">T16 → T0</button>
       </div>
       <div id="systemChoices" class="choices" hidden>
         <button class="chip" type="button" data-system="1">S1 · <span class="zh">1 门</span><span class="en">1 gate</span></button>
@@ -117,8 +117,11 @@
     <p><span class="zh">每轴门表四行异或为 0 当且仅当它是仿射表。三值权重 w = b₊ − b₋，剔除 (1,1)。</span><span class="en">A gate is affine exactly when the XOR of its four rows is zero. Ternary weight w = b₊ − b₋ excludes (1,1).</span></p>
     <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐轴正逆核对</span><span class="en">Single-axis round trips</span> <output id="auditAxis"></output>. <span class="zh">第 16 拍冷环 R₄₈ = 0x140CA，置位权重为 6。逆演 16 拍复原 69/69 位。第 17 拍冷环回流使 0xE76 变为 0xE66。外部钳位则保持错误行。</span><span class="en">At tick 16 the cold ring stores R₄₈ = 0x140CA with Hamming weight 6. Sixteen inverse steps recover 69/69 bits. At tick 17 the cold ring changes 0xE76 to 0xE66. An external clamp pins wrong rows.</span></span></div>
     <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">喉口几何、参数静质量和认知钟慢属于模型。把 R₄₈ 中的比特置换解释为兰道尔热耗散，以及持续稳态学习需要未饱和或外部刷新的低熵汇，都是模型假设。</span><span class="en">The model assigns geometry, rest mass and cognitive dilation to the throat. It interprets displaced bits in R₄₈ as Landauer heat dissipation and requires an unsaturated or externally refreshed low-entropy sink for sustained stability.</span></span></div>
-    <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">文献依据。IEEE 754 加法可能因舍入失去结合性。Landauer（1961）给出与热库等温耦合时擦除一个均匀随机比特的热下界 kBT ln 2。Bennett（1973）通过保存历史、复制结果和反算清空可逆计算的工作区。</span><span class="en">Literature. Rounding can break associativity in IEEE 754 addition. Landauer (1961) bounds heat released to a thermal reservoir by isothermal erasure of one unbiased bit from below by kBT ln 2. Bennett (1973) retains history, copies the result and uncomputes to clear reversible workspace.</span></span></div>
-    <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">把整数账本映射到真实硬件的能量与噪声预算仍是开放问题。</span><span class="en">The energy and noise budget of mapping this integer ledger to hardware remains open.</span></span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span>
+      <span class="zh">文献依据。IEEE 754-2019 浮点加法可因舍入失去结合性。离散网络的来源包括 Aleksander 与 Morton（1990）的查找表网络、Petersen 等（2022）的逻辑门网络和 Ma 等（2024）的 1.58 比特三值权重。双系统认知见 Kahneman（2011），主动推理见 Friston（2010）。Landauer（1961）给出与热库等温耦合时擦除一个均匀随机比特的热下界 kBT ln 2。Bennett（1973）通过保存历史、复制结果和反算清空可逆计算的工作区。</span>
+      <span class="en">Rounding can break associativity in IEEE 754-2019 addition. The discrete architectures draw on lookup networks from Aleksander and Morton (1990), logic gates from Petersen et al. (2022) and 1.58-bit ternary weights from Ma et al. (2024). Kahneman (2011) describes two cognitive systems and Friston (2010) discusses active inference. Landauer (1961) gives a lower bound of kBT ln 2 for heat released to a reservoir during isothermal erasure of one unbiased bit. Bennett (1973) retains history, copies the result and uncomputes to clear reversible workspace.</span>
+    </span></div>
+    <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">十亿比特级散热通道如何定标？多个智能体如何竞争共享辐射浴？第一人称感受质如何产生？</span><span class="en">How do radiators scale to a billion bits? How do agents compete for a shared radiation bath? How do first-person qualia arise?</span></span></div>
     <footer class="refs">
       <span class="zh">正文 <a href="../../zh/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html" target="_top">§38.55</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A213</a></span>
       <span class="en">Section <a href="../../en/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html" target="_top">§38.55</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A213</a></span>
