@@ -53,10 +53,16 @@ function gear(frame, turns) {
   return { frame, slots, turns, remainder, step: frame % slots, gcd: gcd(frame, slots),
     child: (2 * remainder) % slots };
 }
-const agents = [42, 43].map(deep => ({ shell: 5, deep, memory: 0 }));
+const agents = [[42,0], [43,0], [42,1]].map(([deep, memory]) => ({ shell: 5, deep, memory }));
+const agentLabels = agents.map(({ deep, memory },i) => 'ABC'[i]+' ('+deep+', '+memory+')');
+function popcnt(word) {
+  let count = 0;
+  for (; word; word >>>= 1) count += word & 1;
+  return count;
+}
 function agentDeterministicChoice({ shell, deep, memory }, input) {
   if ((shell + input) % 2) return Boolean(shell & 1);
-  return Boolean((deep ^ 42 ^ memory) & 1);
+  return Boolean(popcnt(deep ^ memory ^ 42) & 1);
 }
 function reflectiveActAgainstDemon(ownChoice, disclosedPred) {
   return disclosedPred === null ? ownChoice : !disclosedPred;
@@ -77,8 +83,8 @@ const presets = {
     note: ['冻结的角总被送到对角。扭环只有六步和两步两条轨道。', 'A frozen corner returns inverted. The twisted ring has cycles of length six and two.'] },
   [CASCADE]: { panel: 'cascade', max: 7, still: 3, view: [-.28, .87, 1],
     note: ['每圈多一齿。余数穿过喉道 42，子轮走两格。', 'Each turn leaves one tooth. The remainder passes through 42 and the child advances twice.'] },
-  [CHOICE]: { panel: 'choice', max: 1, still: 0, view: [-.28, .28, 1],
-    note: ['平衡时，深处的一位让同一外壳分别向左、向右。', 'At a tie, one deep bit sends the same shell left or right.'] },
+  [CHOICE]: { panel: 'choice', max: agents.length - 1, still: 0, view: [-.28, .28, 1],
+    note: ['平衡时，任一层记忆翻转一位，方向就反转。', 'At a tie, flipping one bit in either memory reverses the choice.'] },
   [SHIELD]: { panel: 'shield', max: 3, still: 2, view: [-.3, .39, 1],
     note: ['预测一旦进入因果锥，反相器就把行动翻到另一边。', 'Once a prediction enters the cone, the inverter sends the action the other way.'] }
 };
@@ -283,8 +289,10 @@ function drawCascade(s) {
   g.bead('42',[0,0,-.16],P.magenta,.077);
 }
 
+const agentColors = [P.cyan, P.magenta, P.violet];
 function drawChoice(s) {
-  const paths = [[-1.13,0,1],[1.13,0,1]], hub = [0,0,.27], deep = [[-.24,0,-1],[.24,0,-1]];
+  const paths = [[-1.13,0,1],[1.13,0,1]], hub = [0,0,.27];
+  const deep = agents.map((_,i) => [(i-1)*.54,0,-1.32]);
   const branches = paths.flatMap(p => cube.map(v => add(p, scale(v,.1))));
   const g = layout([...branches,...deep,...circle(1,-.76)]);
   for (let i = 0; i < s.k; i++) {
@@ -293,13 +301,16 @@ function drawChoice(s) {
     g.line([[-r,0,z],[r,0,z]]);
   }
   for (const i of [0,1]) {
-    const target = paths[+s.choices[i]], color = i ? P.magenta : P.cyan;
-    const p = add(hub,[i ? .058 : -.058,0,0]);
-    g.bead('deep'+i,deep[i],color,.09);
-    g.arrow(deep[i],p,color,i === s.t ? 5 : 2);
     g.line([hub, paths[i]], P.ink,.4);
-    g.arrow(p,add(target,[0,i ? .1 : -.1,0]),color,i === s.t ? 6 : 2,i === s.t ? 1 : .58);
-    g.block('branch'+i,paths[i],[.1,.1,.1],s.choices.includes(Boolean(i)) ? (i ? P.magenta : P.cyan) : P.ink,.68);
+    g.block('branch'+i,paths[i],[.1,.1,.1],i === +s.choices[s.t] ? agentColors[s.t] : P.ink,.68);
+  }
+  for (const [i,choice] of s.choices.entries()) {
+    const color = agentColors[i], active = i === s.t;
+    const offset = [0,0,(i-1)*.1];
+    const p = add(hub,offset);
+    g.bead('deep'+i,deep[i],color,.09);
+    g.arrow(deep[i],p,color,active ? 5 : 2);
+    g.arrow(p,add(paths[+choice],offset),color,active ? 6 : 2,active ? 1 : .58);
   }
   g.block('shell',hub,[.155,.155,.155],P.violet,.64);
   g.select(deep[s.t]);
@@ -406,15 +417,16 @@ function readouts(s) {
   if (card === CHOICE) {
     agentsControl.set(s.t,true);
     const decision = s.choices[s.t], a = agents[s.t];
-    display(L('深层字','Deep word'),a.deep,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
-      a.deep+' → '+direction(decision)+' = '+decision,
-      [['cy','A · 42'],['mg','B · 43'],['vi',L('外壳 101','Shell 101')]],
-      [[L('行动','Action'),direction(decision)+' · '+decision],['macroShell₃',tuple(a.shell)],
+    const label = agentLabels[s.t];
+    display('(u₁, u₂)',label,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
+      label+' → '+direction(decision),
+      agentLabels.map((name,i) => [['cy','mg','vi'][i],name]),
+      [[L('行动','Action'),direction(decision)], [L('外壳','Shell'),tuple(a.shell)],
         [L('输入','Input'),tuple(push)],['('+a.shell+' + '+push+') mod 2',(a.shell+push)%2],
-        ...agents.map((agent,i) => ['AB'[i]+' ⟨'+tuple(agent.shell)+', '+agent.deep+', '+agent.memory+'⟩',direction(s.choices[i])+' · '+s.choices[i]])],
-      s.balanced ? L('两条路平衡。穿过 42 的一位决定方向。','At a tie, the bit passing through 42 selects the path.') :
-        L('外部推力打破平衡，两者都沿惯性向右。','The push breaks the tie. Both follow inertia to the right.'));
-    return [L('两人走哪一边？','Which way do A and B go?'),s.choices.map(Number)];
+        ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
+      s.balanced ? L('数一数 u₁ ⊕ u₂ ⊕ 42 中的 1。偶数向左，奇数向右。','Count the ones in u₁ ⊕ u₂ ⊕ 42. Even goes left, odd goes right.') :
+        L('外部推力打破平衡，三者都沿惯性向右。','The push breaks the tie. All three follow inertia to the right.'));
+    return [L('三人走哪一边？','Which way do A, B and C go?'),s.choices.map(Number)];
   }
   cases.set(s.t,true);
   const msg = s.reveal ? 'some '+Number(s.prediction) : 'none';

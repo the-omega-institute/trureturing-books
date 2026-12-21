@@ -14,7 +14,7 @@
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
-      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1>OMEGA<span>//</span>BINARY-GEAR-12</h1>
       <p class="tagline"><span class="zh">同一个角，能走出两条不同的路吗？</span><span class="en">Can two paths leave the same corner?</span></p>
     </div>
@@ -73,7 +73,11 @@
           <button class="chip" data-push="0"><span class="zh">推力</span><span class="en">Push</span> 000</button>
           <button class="chip" data-push="5"><span class="zh">平衡</span><span class="en">Tie</span> 101</button>
         </div>
-        <div class="choices" id="agents"><button class="chip" data-agent="0">A · 42</button><button class="chip" data-agent="1">B · 43</button></div>
+        <div class="choices" id="agents">
+          <button class="chip" data-agent="0">A (42, 0)</button>
+          <button class="chip" data-agent="1">B (43, 0)</button>
+          <button class="chip" data-agent="2">C (42, 1)</button>
+        </div>
       </div>
       <div id="shield" hidden>
         <div class="choices" id="disclosure">
@@ -114,7 +118,7 @@
 
     </section>
     <section class="panel sec" id="evidence">
-      <button class="chip" id="infoBtn" aria-controls="drawer" aria-haspopup="dialog"><span class="zh">原理与 22 项基线</span><span class="en">Theory and 22 baselines</span></button>
+      <button class="chip" id="infoBtn" aria-controls="drawer" aria-haspopup="dialog"><span class="zh">原理与依据</span><span class="en">Theory and evidence</span></button>
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐个枚举微态、环轨道和预测。齿差与分支按整数计算。</span><span class="en">We enumerate microstates, orbits and predictions. Integer arithmetic gives the remainders and choices.</span></span></div>
       <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">喉道 42、齿轮传动和选择规则是模型。计数本身不能确立物理机制。</span><span class="en">Throat 42, gearing and the choice rule form a model. Counts alone cannot establish a physical mechanism.</span></span></div>
     </section>
@@ -137,13 +141,13 @@
       <button class="chip" id="close" autofocus><span class="zh">关闭</span><span class="en">Close</span></button>
     </div>
     <p>§38.52 · <span class="zh"><a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">原命题 A209</a></span><span class="en"><a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">Original proposition A209</a></span></p>
-    <p class="lede"><span class="zh">这幅图不是证明。下列 22 项基线只担保各自的陈述。</span><span class="en">This figure is not a proof. The 22 baselines below establish only their individual statements.</span></p>
+    <p class="lede"><span class="zh">这幅图展示模型中的计数和选择规则，不是证明。</span><span class="en">The figure illustrates the model’s counts and choice rule. It is not a proof.</span></p>
     <ol>
-      <li><code>renormalize12To3</code> · <span class="zh">每组六位从低到高按 x、y、z 各放一对过去位与现在位。高六位在外，低六位在内。给定父角和外层现在位，内层现在位唯一确定。两组过去位全自由，故有 2⁹ 种原像。</span><span class="en">Each six-bit word packs past then present for x, y and z, starting at the low bit. The outer word occupies the high half. Fix the parent and the outer present. XOR determines the inner present, leaving three outer present bits and six past bits free across the fibre.</span></li>
+      <li><span class="zh">每组六位从低到高按 x、y、z 各放一对过去位与现在位。高六位在外，低六位在内。给定父角和外层现在位，内层现在位唯一确定。两组过去位和外层现在位可任选，故有 2⁹ 种原像。</span><span class="en">Each six-bit word packs past then present for x, y and z, starting at the low bit. The outer word occupies the high half. For a fixed parent, choose the outer present and both past corners freely. XOR determines the inner present, giving 2⁹ possible microstates.</span></li>
       <li><span class="zh">单侧克莱因反馈把 (p,n) 送到 (¬n,¬p)。冻结要求 p = n = ¬p。另一个实验是三段扭环 (x,y,z) ↦ (¬z,x,y)，第三步全反，第六步复原。</span><span class="en">One-sided Klein feedback maps (p,n) to (¬n,¬p). Freezing requires p = n = ¬p. Separately, the twisted ring (x,y,z) ↦ (¬z,x,y) complements every bit after three steps and returns after six.</span></li>
       <li><span class="zh">外框每转一周多出一齿。余数经 42 传到半径减半、角速率加倍的子层。63 = 3 × 21。</span><span class="en">One frame revolution leaves one extra tooth. The remainder passes through 42 to a child at half the radius and twice the angular rate. 63 = 3 × 21.</span></li>
-      <li><span class="zh">外壳与输入之和为奇数时沿外壳惯性走。偶数时读 (深层字 ⊕ 42) 的最低位。K 层给出每个父角的原像数。</span><span class="en">An odd shell plus input follows shell inertia. An even sum reads the low bit of the deep word XOR 42. Depth K counts how many states lead to each parent.</span></li>
-      <li><code>reflectiveActAgainstDemon</code> · <span class="zh">同一 12 位字可作代码或数据。只有进入因果锥并被读到的预测才触发反相。保密时保留原选择。</span><span class="en">The same 12 bits serve as code and data. Only a prediction received inside the causal cone triggers inversion. A hidden prediction leaves the original choice intact.</span></li>
+      <li><span class="zh">按 x + 2y + 4z 给角编号。外壳和输入的编号之和为奇数时，方向由外壳的 x 位决定。偶数时，数一数 u₁ ⊕ u₂ ⊕ 42 中有多少个 1。偶数向左，奇数向右。42 的二进制有三个 1，恰好翻转奇偶性。</span><span class="en">Number each corner by x + 2y + 4z. If the shell and input numbers add to an odd number, follow the shell’s x bit. For an even sum, count the ones in u₁ ⊕ u₂ ⊕ 42. An even count sends the agent left, an odd count right. The three ones in 42 flip the parity.</span></li>
+      <li><span class="zh">同一 12 位字可作代码或数据。只有进入因果锥并被读到的预测才触发反相。保密时保留原选择。</span><span class="en">The same 12 bits serve as code and data. Only a prediction received inside the causal cone triggers inversion. A hidden prediction leaves the original choice intact.</span></li>
     </ol>
     <div id="basis"></div>
     <div class="lean argued"><span class="ok">ARGUED</span><div>
@@ -153,32 +157,6 @@
       <span class="zh">预测的限度</span><span class="en">Limits of prediction</span> · Laplace (1814) vs Turing (1936), Popper (1950), MacKay (1960/1967), Wolpert (2008), Lloyd (2012)
     </div></div>
     <div class="lean open"><span class="ok">OPEN</span><div><span class="zh">宏观涌现与能动性的校准</span><span class="en">Calibrating macro emergence and agency</span><br><code>prob-ch38-pure-binary-macro-emergence-and-agency-calibration</code></div></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">八项零公理基线</span><span class="en">Eight axiom-free baselines</span>
-        <a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a>
-      </div></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">十四项通用基线</span><span class="en">Fourteen general baselines</span>
-        <a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a>
-        <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a>
-        <a data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" href="#" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a>
-        <a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a>
-        <a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a>
-        <a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a>
-        <a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a>
-        <a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a>
-        <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a>
-        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a>
-        <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a>
-      </div></div>
   </section>
 </dialog>
 <script src="main.js"></script>

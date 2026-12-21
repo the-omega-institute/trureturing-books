@@ -87,13 +87,31 @@ async function math(p) {
     check('wrap visible '+n,(await p.innerText('#subtitle')).endsWith('= 0'));
   }
   await click(card(3));
+  // XOR preserves the sum of the individual bit counts modulo two (§38.52.8).
+  const weights = seq(512).map(n => n.toString(2).split('1').length - 1);
+  const mismatch = await p.evaluate(weights => {
+    for (let deep = 0; deep < weights.length; deep++) {
+      for (let memory = 0; memory < weights.length; memory++) {
+        const expected = (weights[deep] + weights[memory] + 3) % 2 === 1;
+        const got = agentDeterministicChoice({ shell:5, deep, memory }, 5);
+        if (got !== expected) return { deep, memory, got, expected };
+      }
+    }
+    return null;
+  },weights);
+  eq('full-bit parity for both nine-bit memories and odd-weight 42',mismatch,null);
+  const shells = await p.evaluate(corners => corners.map(shell => corners.map(input =>
+    agentDeterministicChoice({ shell, deep:42, memory:0 },input))),seq(8));
+  // A always turns left at a tie. Away from a tie it follows the shell's x bit.
+  eq('balance uses the encoded corners',shells,seq(8).map(shell =>
+    seq(8).map(input => shell % 2 === 1 && input % 2 === 0)));
   for (const [j,volume] of [512,262144,134217728].entries()) {
     eq('multiplicity K='+(j+1),(await click('[data-k="'+(j+1)+'"]')).volume,volume);
     for (const input of [0,5]) {
       const s = await click('[data-push="'+input+'"]');
-      eq('same shell and memory',s.agents.map(a => [a.shell,a.deep,a.memory]),[[5,42,0],[5,43,0]]);
-      eq('deep choice input '+input,[s.balanced,s.choices],[input === 5,input ? [false,true] : [true,true]]);
-      for (const i of [0,1]) {
+      eq('agents A, B, C',s.agents.map(a => [a.shell,a.deep,a.memory]),[[5,42,0],[5,43,0],[5,42,1]]);
+      eq('deep choice input '+input,[s.balanced,s.choices],[input === 5,input ? [false,true,true] : [true,true,true]]);
+      for (const i of [0,1,2]) {
         const agent = await click('[data-agent="'+i+'"]');
         eq('flip deep bit',agent.t,i);
         check('direction follows agent',(await p.innerText('#subtitle')).includes(input && !i ? 'Left' : 'Right'));
@@ -150,7 +168,7 @@ async function geometry(p, name) {
 
 async function interaction(p, i) {
   const before = await camera(p), h = p.locator('#stageHandle');
-  const max = [3,7,7,1,3][i];
+  const max = [3,7,7,2,3][i];
   async function verify(action, t) {
     await settle(p);
     const s = await state(p);
@@ -169,6 +187,20 @@ async function interaction(p, i) {
     await p.mouse.move(x+sign*40,y,{steps:3});
     await p.mouse.up();
     await verify('drag '+sign,sign === 1 ? 1 : 0);
+  }
+  if (i === 1) {
+    await apply(p,'#selection',3);
+    const b = await h.boundingBox(), x = b.x+b.width/2, y = b.y+b.height/2;
+    await p.mouse.move(x,y);
+    await p.mouse.down();
+    const ticks = [];
+    for (const dy of [38,75,76,77,114]) {
+      await p.mouse.move(x+76,y+dy);
+      ticks.push((await state(p)).t);
+    }
+    await p.mouse.up();
+    eq('drag crosses dx = dy without jumping',ticks,[4,3,3,3,2]);
+    await apply(p,'#selection',0);
   }
   eq('handle leaves camera unchanged '+i,await camera(p),before);
   await apply(p,'#next');
@@ -192,20 +224,23 @@ async function appearance(p, lang, i) {
       return colors.get(value);
     };
     return [...document.querySelectorAll('body *')].filter(el => {
-      if (el.closest('.lean') || !el.getClientRects().length) return false;
+      if (!el.getClientRects().length) return false;
       const css = getComputedStyle(el);
-      return [css.color,css.backgroundColor,css.borderTopColor,css.outlineColor].some(green);
+      return [css.color,css.backgroundColor,css.borderTopColor,css.borderBottomColor,
+        css.borderLeftColor,css.borderRightColor,css.outlineColor].some(green);
     }).map(el => el.id || el.tagName);
   });
-  eq('no green outside Lean '+lang+i,bad,[]);
+  eq('no green anywhere '+lang+i,bad,[]);
 }
 async function desktop(p) {
   eq('ordered presets',await p.locator('[data-preset]').evaluateAll(nodes => nodes.map(b => b.dataset.preset)),presets);
-  eq('22 distinct Lean links',await p.locator('#drawer [data-lean-gid]').evaluateAll(nodes => new Set(nodes.map(a => a.dataset.leanGid)).size),22);
+  eq('no Lean links',await p.locator('[data-lean-gid]').count(),0);
   eq('evidence classes',await p.locator('#drawer .lean').evaluateAll(nodes =>
-    nodes.map(b => b.classList[1] || b.querySelectorAll('a').length)),['num','model','argued','open',8,14]);
+    nodes.map(b => b.classList[1])),['num','model','argued','open']);
   for (const lang of ['zh','en']) {
     await apply(p,'[data-lang-set="'+lang+'"]');
+    eq('index breadcrumb '+lang,await p.innerText('header .crumb[href="../"]'),
+      lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations');
     eq('ARIA '+lang,await p.locator('#stage').evaluate(el =>
       ['role','aria-label','data-aria-en','aria-keyshortcuts'].map(a => el.getAttribute(a))),
       ['region',lang === 'zh' ? '二进制齿轮三维实验' : 'Binary gears in three dimensions','Binary gears in three dimensions','a d w s + - r']);
@@ -239,6 +274,29 @@ async function desktop(p) {
   await settle(p);
 }
 
+async function offscreenClock(p) {
+  // Wait for the browser's visibility change before advancing the embedded clock.
+  await p.locator('#stage').evaluate(stage => new Promise(resolve => {
+    stage.style.transform = 'translateY(-200vh)';
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        observer.disconnect();
+        resolve();
+      }
+    });
+    observer.observe(stage);
+  }));
+  const renderer = () => p.evaluate(() => {
+    const sc = TRV.solids[0];
+    return [sc.parked(),sc.contexts];
+  });
+  const [parked,contexts] = await renderer();
+  check('offscreen stage is parked',parked);
+  await p.locator('#next').evaluate(button => button.click());
+  await settle(p);
+  eq('offscreen clock advances without recreating WebGL',[(await state(p)).t,...await renderer()],[3,true,contexts]);
+}
+
 async function frames() {
   for (const lang of ['zh','en']) {
     const phone = await T.open(book,id,'?lang='+lang,{viewport:{width:390,height:844},reducedMotion:'reduce'});
@@ -259,6 +317,7 @@ async function frames() {
         check('figure fits '+lang+width+i,await frame.evaluate(() =>
           document.documentElement.scrollHeight <= innerHeight && document.querySelector('#rail').getBoundingClientRect().bottom <= innerHeight+1));
       }
+      if (i === 0 && lang === 'en') await offscreenClock(frame);
       await frame.context().close();
       const still = await openStill(T,book,id,preset,lang);
       const s = await state(still);
