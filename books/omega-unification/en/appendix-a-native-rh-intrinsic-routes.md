@@ -692,3 +692,69 @@ $$
 To see this, a competitive route must pass within $O(\rho)=o(\alpha)$ of both double joins. The scaled split circle selects the matching reflection and gives $\delta=o(1)$. The individual whole-route lower bounds then force $|\delta|=O(\epsilon^{2/3})$. The joint lower bound permits only $\max(|k_{\rm w}|,|k_{\rm h}|,|k_{\rm w}+k_{\rm h}|)\le R+o(1)$. For each relative angle the squared transverse expansion gives the correction $F(k_i)=-k_i+2k_i^4$. Negative $k_i$ cannot improve the maximum because $F(k_i)>0$, while the balanced pair has zero correction. For nonnegative $k_i$ the budget bounds their sum by $R+o(1)$, so at least one is at most $R/2+o(1)$. The function $F$ decreases to its minimum at $1/2$ on the nonnegative axis. Taking both splits at $\min\{R/2,1/2\}$ attains the resulting lower bound under one common finite clock record.
 
 If the speed cap is also limited to $V_{\rm bal}+(\mu/\mathcal T)\alpha\epsilon^{4/3}(C+o(1))$ for $C\ge0$, the same optimum holds with $k=\min\{R/2,\sqrt C,1/2\}$. The cap estimate gives $|k_i|\le\sqrt C+o(1)$ for both orders. The exact-cap construction attains the spatial and finite clock constraints for the two equal optimal splits.
+
+### The exact joint acceleration cap at the angle scale {#ou-rh-waist-one-join-joint-acceleration}
+
+Keep the same double route and the two matching single routes with bounded $k_i$ at the return-angle scale $\rho=\alpha\epsilon^{2/3}$. Impose an absolute tangential acceleration bound $A>0$ on each scalar speed, with free endpoint speeds and fixed first departure and arrival at $0,T$. Let $v=L_{\rm D}/T$, $l=\min(L_{\rm w},L_{\rm h})$ and $\Delta=L_{\rm D}-l$. Here $\Delta\sim\lambda\beta$ and $\Delta=o(v^2)$. Use $f(u)=1-\sqrt{1-u^2}$.
+
+For a length $L$ and trial cap $V$, write $m=TV-L$, $a=\sqrt{2Am}$, and set
+$$
+\Phi_A(V,L)=\left(T-\frac aA\right) f(V)+\frac1A\int_{V-a}^{V} f(u)\,du .
+$$
+For short spans the exact least common cap $V_A$ with equal total proper time is the unique root near $v$ of
+$$
+\Phi_A(V_A,l)=Tf(v).
+$$
+In particular, with $m_0=(3v\Delta/\sqrt{2A})^{2/3}$, it satisfies
+$$
+V_A-v\sim \frac{m_0}{T},\qquad V_A-V_*\sim\frac{m_0}{T}.
+$$
+Both the sharp joint position coefficient and the selected return-angle corrections hold at this cap.
+
+#### Maximum deficit under a cap
+
+Given $V,L$ with $0<a<V$ and $a/A<T$, let $q(t)=V-u(t)$ for any admissible speed $u$. Its mass is $m$. The decreasing rearrangement of $q$ is $A$-Lipschitz on $[0,T]$. Indeed, for any two levels between its minimum and maximum, continuity and the speed bound along a crossing force a time of at least their separation divided by $A$ in the intervening strip. Applying this strip bound to the inverse distribution gives the Lipschitz estimate for the rearrangement.
+
+The function $Q(t)=(a-At)_+$ has the same mass as $q$. Subtract the decreasing rearrangement of $q$ from $Q$. The difference is nonincreasing while $Q>0$ and is nonpositive afterwards. Its integral is zero, so every prefix integral is nonnegative. Thus $Q$ majorizes $q$, and strict convexity of $q\mapsto f(V-q)$ gives the bound $\int_0^T f(u)\le\Phi_A(V,L)$. Equality requires the same distribution of defects as $Q$. Such a defect has maximum $a$ and positive support of length $a/A$. An interior maximum would have a larger positive support by the Lipschitz bound on both sides. Hence the maximum is at an endpoint. The endpoint triangle is then a pointwise lower bound for the defect, and their equal masses give equality everywhere. Both endpoint choices realize $\Phi_A$.
+
+On this range, differentiating at fixed $L$ gives
+$$
+\partial_V\Phi_A=\left(T-\frac aA\right)
+ \left(f'(V)-\frac{f(V)-f(V-a)}{a}\right)>0.
+$$
+At fixed $V$, $\partial_L\Phi_A=(f(V)-f(V-a))/a>0$. Thus the shortest single route supplies the strongest cap bound. The double deficit is at least $Tf(v)$ by Jensen's inequality. At the root run the double route uniformly at $v$ and each single route at its own rooted cap with an endpoint triangle. Each caps at most at $V_A$ by the length monotonicity.
+
+To locate the roots, put $V=v+s m_0/T$ for fixed $s>0$. Then $m\sim s m_0$ at $L=l$, with $a=o(v)$ and $a/A=o(T)$. Taylor expansion at $L/T$ gives the maximal deficit increase over $Tf(L/T)$ as $(1+o(1))\sqrt{2A}m^{3/2}/3$. This uses $\int Q^2=2\sqrt{2A}m^{3/2}/3$ and the squared mean term $m^2/T=o(m^{3/2})$. The double minus single uniform deficit is $(1+o(1))v\Delta$. Values of $s$ below and above one therefore bracket the root in the validity range of the exact formula. Strict cap monotonicity gives uniqueness, and $V_*-v\sim\Delta/T=o(m_0/T)$ gives the stated excess. The arclength history of each rooted schedule differs from its uniform fraction by at most $TV-L=O(m_0)=o(\rho)$. The joint arclength coupling already proved therefore gives the sharp position bound.
+
+#### Continuous and finitely sampled clocks
+
+Write $a_*=\sqrt{2A(TV_A-l)}$. At $V_A$, the least possible maximum pairwise accumulated proper-time discrepancy over the full interval is exactly
+$$
+E_A=\frac1A\int_{V_A-a_*}^{v}\big(f(v)-f(u)\big)\,du
+\sim v m_0 .
+$$
+The shortest single route and the double must saturate both deficit bounds. Their forced speeds are the endpoint triangle profile and the constant $v$. With the triangle at departure, the double-minus-single accumulated deficit increases until the single speed reaches $v$, then decreases strictly to zero at $T$. This gives the integral and a strictly positive discrepancy at every interior time. The other triangle orientation gives its time reflection in absolute value. For attainment of the joint bound choose both triangles at departure. A shorter single route has a larger plateau speed, and its initial speed is lower when the lengths differ. Otherwise its entire speed profile would dominate the longer route's and their total deficits would differ. The two profiles thus cross once. Their equal total deficits imply that the longer route's accumulated deficit remains between that of the shortest and that of the double. The outer pair gives the joint maximum. Finally $V_A-v=o(a_*)$ and $f'(v)\sim v$ give the displayed asymptotic.
+
+#### Sharp additional cap for fixed interior observations
+
+Let $0<t_1<\cdots<t_n<T$ be fixed and nonempty. Put $\tau=\max(t_1,T-t_n)$ and let $V_{A,\mathbf t}$ be the least cap with exact equal accumulated proper times at all these observations and at arrival. Then
+$$
+V_{A,\mathbf t}-V_A
+\sim \frac{3v\Delta}{2AT}\left(\frac1\tau-\frac1T\right).
+$$
+The angular and spatial coefficients are unchanged. The exact unsampled cap gives a strict discrepancy at every interior time.
+
+For the upper bound select the longer of the two endpoint cells, of duration $\tau$. Choose a nonnegative Lipschitz function $\phi$ supported on that cell with integral one and $\int\phi^2=\tau^{-1}+o(1)$. Take it nearly constant, with a transition to zero at the inner cell boundary over a width tending to zero more slowly than $m_0$. Set $q_{\rm D}=(TV-L_{\rm D})\phi$. At trial caps $V-V_A=O(m_0^2/a_*)$, its total deficit exceeds $Tf(v)$ by
+$$
+\frac{m_0^2}{2}\left(\frac1\tau-\frac1T\right)+o(m_0^2).
+$$
+Indeed its defect has mean $(TV-L_{\rm D})/T$ and variance given by $\int\phi^2-1/T$. Taylor expansion at the mean speed gives half this variance in the deficit since $f''\to1$. In the exact maximal single deficit, the difference of $f'(V)$ and the secant slope across $[V-a,V]$ equals $a^{-1}\int_0^a(a-s) f''(V-s)\,ds=(1+o(1))a/2$. Throughout the trial cap window $a/a_*\to1$ and $a/A=o(T)$. Integrating the exact cap derivative therefore gives a lift $(1+o(1))Ta_*(V-V_A)/2$ above $Tf(v)$. Choose $V-V_A$ a fixed factor above $m_0^2(\tau^{-1}-T^{-1})/(Ta_*)$. Then every single endpoint triangle exceeds the double deficit and fits inside the selected cell. The baseline defect $(TV-L_i)\phi$ gives a smaller deficit than the double by pointwise comparison. Interpolation of the baseline and triangle gives exact equality and preserves the speed and acceleration bounds. Off that cell all speeds equal $V$. Hence the common clock samples and the sharp spatial precision hold.
+
+For the lower bound consider an admissible cap in this trial range. The shortest single deficit must be at least $Tf(v)$, so its defect $q$ with mass $m\sim m_0$ has $\int q^2\ge(1+o(1))2\sqrt{2A}m^{3/2}/3$. Let $Q_0=\max q$ and $q_0=\min q\le m/T$. The minimum-to-maximum crossing and the Lipschitz bound give
+$$
+\int q^2\le Q_0m-\frac1A\int_{q_0}^{Q_0}(Q_0s-s^2)\,ds
+=Q_0m-\frac{Q_0^3}{6A}+o(m^{3/2}).
+$$
+Writing the cubic as $P(Q_0)$, its loss from the maximum is $P(a)-P(Q_0)=(Q_0-a)^2(Q_0+2a)/(6A)$ for $a=\sqrt{2Am}$. It follows that $Q_0/a\to1$. Around a peak, the defect dominates the clipped line of slope $A$ on both sides. The longer side has mass at least $Q_0^2/(2A)=(1+o(1))m$. If the shorter side extends a distance $d$ from the peak, its mass is at least $Q_0d'-A(d')^2/2$ with $d'=\min(d,Q_0/A)$. Since only $o(m)$ mass is left, $d=o(a/A)$. The longer-side triangle is then wholly inside the corresponding endpoint cell and carries $(1+o(1))m$ of the defect.
+
+Equality of the sampled deficits on that cell forces the double defect there to have mass $m_0+o(m_0)$ as well. To see this, expand the cell deficits around $V$. The difference of linear terms is $f'(V)$ times the cell mass difference, and the quadratic terms are $O(m_0^{3/2})$. Dividing by $f'(V)\sim v$ gives mass difference $O(\Delta)=o(m_0)$. Cauchy–Schwarz in the endpoint cell, whose duration is at most $\tau$, forces double variance at least $m_0^2(\tau^{-1}-T^{-1})+o(m_0^2)$. The exact lift of the shortest maximum deficit must cover half this variance to leading order. The derivative of $\Phi_A$ therefore gives the matching cap increment $m_0^2(\tau^{-1}-T^{-1})/(Ta_*)$. Since $a_*\sim\sqrt{2Am_0}$, this is the stated premium. The lower and upper bounds use the same fixed set of observation times, and all constructed arclength errors are $O(m_0)=o(\rho)$.
