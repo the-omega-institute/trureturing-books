@@ -147,7 +147,7 @@ try {
     const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
       anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
     check(lang + ' drawer links', same(links, [
-      ['§39.17', `../../${lang}/ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.html`],
+      ['§39.17', `../../${lang}/ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.html#sec-ch39-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice`],
       ['A204', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
     ]), JSON.stringify(links));
   }
