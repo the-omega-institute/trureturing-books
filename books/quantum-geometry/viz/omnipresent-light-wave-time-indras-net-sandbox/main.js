@@ -451,7 +451,9 @@ function draw() {
 }
 const paint = kit.painter(draw, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-let inView = !TRV.embed || !window.IntersectionObserver;
+// For cited figures kit.autoplay owns the first visibility decision. Its
+// observer may run before the observer that guards manual offscreen playback.
+let inView = true;
 let rendered;
 const clock = kit.clock({
   play: $('play'), label: $('tau'), step: 1,
@@ -556,6 +558,7 @@ function source(n) {
   initialBit.set(n, true);
   rendered = undefined;
 }
+let opening = true;
 const cards = kit.cards($('presets'), {
   presets, noteEl: $('presetNote'), tour: $('tour'),
   notes: Object.fromEntries(ids.map(id => [id, presets[id].note])),
@@ -571,10 +574,16 @@ const cards = kit.cards($('presets'), {
     clock.setMax(p.end, true);
     for (const el of [$('lam'), $('dial')]) Object.assign(el, { min: 0, max: p.end, step: 1 });
     handle.setAttribute('aria-valuemax', p.end);
-    clock.set(p.still, true);
+    const autoplay = opening && TRV.figure;
+    const play = !TRV.still && (autoplay || (!opening && inView));
+    clock.set(play ? 0 : p.still, true);
     rendered = tick();
     sc.view(p.view, 0);
     localize();
+    if (play) {
+      if (autoplay) kit.autoplay(clock, stage);
+      else clock.play();
+    }
   },
 });
 $('stops').onclick = event => {
@@ -663,7 +672,19 @@ drawer.onkeydown = e => {
 };
 kit.keys(Object.fromEntries([...ids.map((id,i) => [String(i+1), () => cards.pick(id)]), ['e', toggleDrawer]]));
 TRV.onLang(localize);
+if (TRV.shot) {
+  // Keep a blue margin in the print frame, including the HUD and the dark
+  // background. JPEG chroma subsampling can otherwise turn edges green.
+  const tint = document.createElement('div');
+  tint.setAttribute('aria-hidden', 'true');
+  Object.assign(tint.style, {
+    position: 'absolute', inset: '0', zIndex: '10', pointerEvents: 'none',
+    background: 'color-mix(in srgb, var(--tr-magenta) 54%, var(--tr-blue))', opacity: '.22',
+  });
+  stage.append(tint);
+}
 cards.pick(cards.initial(WAVE));
+opening = false;
 window.TRV_THUMB = async () => { cards.pick(WAVE); await kit.ready(); paint.now(); };
 window.INDRA_LIGHT_64_DEBUG = Object.freeze({
   isStaticDarkness6, kleinSelfRef6, pack12, chiralWaveForce3, rotInner42, stepAutonomousWave12,

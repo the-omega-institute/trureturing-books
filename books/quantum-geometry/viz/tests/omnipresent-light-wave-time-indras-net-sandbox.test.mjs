@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers, playsAfter, until } from '../../../../tools/node/viz-testkit.mjs';
+import { session, stageFirstChecks, settle, STILL, openStill, overflowX, cjkLeftovers, playsAfter, until } from '../../../../tools/node/viz-testkit.mjs';
 
 const book = 'quantum-geometry';
 const id = 'omnipresent-light-wave-time-indras-net-sandbox';
@@ -12,6 +12,8 @@ const ids = [
 ];
 const T = await session();
 const { page, check } = T;
+const frames = [5, 1, 2, 6, 42];
+const ends = [15, 4, 2, 11, 63];
 const eq = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   JSON.stringify({ actual, expected }).slice(0, 480));
 const range = n => Array.from({ length: n }, (_, i) => i);
@@ -19,8 +21,12 @@ const sort = xs => [...xs].sort((a,b) => a-b);
 const read = selector => page.locator(selector).textContent();
 async function choose(p, i) {
   await p.evaluate(key => {
-    document.querySelector('[data-preset="' + key + '"]').click();
+    const button = document.querySelector('[data-preset="' + key + '"]');
+    button.click();
     TRV.kit.pause();
+    const timeline = document.getElementById('lam');
+    timeline.value = button.dataset.still;
+    timeline.dispatchEvent(new Event('input'));
   }, ids[i]);
   await settle(p);
 }
@@ -274,7 +280,7 @@ eq('pointer re-centers every node', await pickAll(page), words);
 
 const handle = page.locator('#stageHandle');
 const value = async () => Number(await handle.getAttribute('aria-valuenow'));
-for (const [i, end] of [15,4,2,11,63].entries()) {
+for (const [i, end] of ends.entries()) {
   await choose(page,i);
   const steps = [];
   for (const key of ['End','ArrowLeft','ArrowRight','Home','ArrowUp','ArrowDown']) {
@@ -315,29 +321,37 @@ for (const key of ['a','d','w','s','+','-']) {
 // camera angles, independently of the scene's own projector and readouts.
 function landmarks(i) {
   const turns = (r, f, z) => [r*Math.cos(2*Math.PI*f), r*Math.sin(2*Math.PI*f), z];
+  const lane = j => turns(.68 + .3*Math.cos(.24 + .52*j), 10/15, .3*Math.sin(.24 + .52*j));
+  const net = f => [.94*f*Math.cos(.34*f), 0, .94*f*Math.sin(.34*f)];
   switch (i) {
     case 0: return {
       view: [-.42,.91], selected: turns(.68,5/15,.31), surface: true,
+      cyan: ['Now', lane(3)], magenta: ['Past', lane(2)],
       beads: ['inner42', ...[0,3,12,15,48,51,60,63].map(w => 'dark'+w),
         ...orbit.slice(0,-1).flatMap(([p,n],t) => range(6).filter(j => (p+8*n) & (1<<j)).map(j => 'b'+t+'-'+j))],
       probes: range(12).map(j => turns(.68,j/12,.275)),
     };
     case 1: return {
       view: [-.56,.57], selected: [0,-.78,0], beads: ['field0','field1'],
+      // The amber collar covers the electric tip. Sample the shaft instead.
+      cyan: ['Field E', [0,-.37,0]], magenta: ['Field B', [.78,0,0]],
       probes: [-.5,-.25,.25,.5].flatMap(f => [turns(.52,f-.25,1.52*f), turns(.52,f,1.52*f)]),
     };
     case 2: return {
       view: [-.23,.32], selected: [.25,0,.69], surface: true,
+      cyan: ['Free ray', [-.11,0,.69]], magenta: ['Reflection', [.75,0,0]],
       beads: ['event0','event1','event2','light'],
       probes: [[-.32,0,0],[.5,0,-.345],[.5,0,.345],...[0,.69,-.69].map(z => [.5,.27,z])],
     };
     case 3: return {
       view: [-.3,.38], selected: turns(.86,6.5/12,-.32),
+      cyan: ['Wave', turns(.86,3.5/12,-.32)], magenta: ['Gate', turns(.55,3.5/12,.32)],
       beads: [0,1].flatMap(r => range(12).map(j => 'bit'+r+'-'+j)),
       probes: range(12).map(j => turns(.705,(j+.5)/12,0)),
     };
     case 4: return {
       view: [0,0], selected: [0,0,0], beads: words.filter(w => w !== 42).map(w => 'node-'+w),
+      cyan: ['Phase 1', net(1/3)], magenta: ['Phase 2', net(2/3)],
       probes: range(21).map(j => {
         const a = j*2*Math.PI/21 + .34*5/6;
         return [.94*5/6*Math.cos(a),0,.94*5/6*Math.sin(a)];
@@ -347,9 +361,22 @@ function landmarks(i) {
 }
 
 // Check the raw WebGL pixels and the composited page, including antialiased edges.
-async function checkPalette(p, name, scene) {
-  const png = await p.screenshot({ fullPage: true, animations: 'disabled' });
-  const result = await p.evaluate(async ({src,scene}) => {
+async function checkPalette(p, name, scene, print = false) {
+  let src;
+  if (print) {
+    // The shared openStill context uses DPR 1. Render the actual print backing store.
+    const cdp = await p.context().newCDPSession(p);
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: STILL.width, height: STILL.height, deviceScaleFactor: STILL.scale, mobile: false,
+    });
+    await p.evaluate(() => window.dispatchEvent(new Event('resize')));
+    await settle(p);
+    src = (await cdp.send('Page.captureScreenshot', {format:'png'})).data;
+  } else {
+    const png = await p.screenshot({ fullPage: true, animations: 'disabled' });
+    src = png.toString('base64');
+  }
+  const result = await p.evaluate(async ({src,scene,print}) => {
     const sc = TRV.solids[0];
     TRV.kit.flush();
     const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
@@ -363,7 +390,7 @@ async function checkPalette(p, name, scene) {
       const up = z*cos(pitch) + (x*sin(yaw)+y*cos(yaw))*sin(pitch);
       return [box.width/2 + unit*(x*cos(yaw)-y*sin(yaw)), (top+bottom)/2 - unit*up];
     }
-    function scan(image) {
+    function scan(image, jpeg = false) {
       const { width, height } = image;
       const ctx = new OffscreenCanvas(width, height).getContext('2d');
       ctx.drawImage(image, 0, 0);
@@ -376,8 +403,9 @@ async function checkPalette(p, name, scene) {
           green++;
         }
       }
-      if (!scene) return {green,first,ink};
-      const pixel = (x,y) => 4*(Math.floor(y)*width + Math.floor(x));
+      if (!scene || jpeg) return {width,height,green,first,ink};
+      const scale = window.devicePixelRatio;
+      const pixel = (x,y) => 4*(Math.floor(y*scale)*width + Math.floor(x*scale));
       const [cx,cy] = project(scene.selected);
       let amber = 0, sectors = 0;
       for (let dx=-26; dx<=26; dx++) for (let dy=-26; dy<=26; dy++) {
@@ -387,7 +415,13 @@ async function checkPalette(p, name, scene) {
           if (Math.hypot(dx,dy) >= 7) sectors |= 1 << Math.floor((Math.atan2(dy,dx)/Math.PI+1)*8 % 16);
         }
       }
-      return {green,first,ink,amber,sectors,missing:scene.probes.filter(v => {
+      const colors = ['cyan','magenta'].map(color => {
+        const [role, point] = scene[color];
+        const [x,y] = project(point);
+        const k = pixel(x,y);
+        return [role, ...data.slice(k,k+4)];
+      });
+      return {green,first,ink,amber,sectors,colors,missing:scene.probes.filter(v => {
         const [x,y] = project(v);
         for (let dx=-2; dx<=2; dx++) for (let dy=-2; dy<=2; dy++)
           if (data[pixel(x+dx,y+dy)+3] > 55) return false;
@@ -398,6 +432,17 @@ async function checkPalette(p, name, scene) {
     img.src = src;
     await img.decode();
     const result = { stage: scan(canvas), page: scan(img) };
+    if (print) {
+      const raster = document.createElement('canvas');
+      raster.width = img.naturalWidth;
+      raster.height = img.naturalHeight;
+      raster.getContext('2d').drawImage(img, 0, 0);
+      const jpeg = new Image();
+      jpeg.src = raster.toDataURL('image/jpeg', 0.9);
+      await jpeg.decode();
+      result.jpeg = scan(jpeg, true);
+      result.backing = [canvas.width, canvas.height];
+    }
     if (scene) {
       const marks = sc.marks(), ring = marks.find(m => m.key === 'collar' && m.kind === 'ring');
       const [x,y] = project(scene.selected);
@@ -407,9 +452,20 @@ async function checkPalette(p, name, scene) {
       result.surface = sc.faces > 0;
     }
     return result;
-  }, {src:'data:image/png;base64,' + png.toString('base64'),scene});
+  }, {src:'data:image/png;base64,' + src,scene,print});
   check(name + ' drawn with zero green pixels', result.stage.ink > 0 &&
     result.stage.green === 0 && result.page.green === 0, JSON.stringify(result));
+  if (print) {
+    const {width,height,green} = result.jpeg;
+    const size = [STILL.width*2, STILL.height*2];
+    eq(name + ' 2x stage and JPEG dimensions', [result.backing, [width,height]], [size,size]);
+    check(name + ' decoded JPEG has zero green pixels', green === 0, JSON.stringify(result.jpeg));
+    for (const [index, [role,r,g,b,a]] of result.page.colors.entries()) {
+      const cyan = b > r && g > r, magenta = r > g && b > r;
+      check(name + ' ' + role + (index ? ' is magenta' : ' is cyan'),
+        a > 160 && (index ? magenta : cyan), JSON.stringify([r,g,b,a]));
+    }
+  }
   if (scene) {
     check(name + ' hidden handle and unobstructed amber collar at selection', result.marker &&
       [result.stage,result.page].every(s => s.amber >= 160 && s.sectors === 65535), JSON.stringify(result));
@@ -506,14 +562,47 @@ const comparisons = [
   [['slice', 4, '(10, 10, 10)'], ['slice', 6, '(42, 42)']],
   [0,7,42,63].map(a => ['tick', a, 'a = ' + a + ' · Tₐ(a) = 42']),
 ];
+async function compareInLab(i, key, lang) {
+  const name = lang + ' lab ' + i;
+  await T.goto(book, id, '?lang=' + lang + '&preset=' + key);
+  await settle(page);
+  eq(name + ' opens paused on the declared still', await page.evaluate(() => {
+    const {card, playing, t} = INDRA_LIGHT_64_DEBUG.state;
+    const selected = document.querySelector('#presets [aria-pressed="true"]');
+    return [TRV.embed, card, playing, t, selected.dataset.preset, Number(selected.dataset.still)];
+  }), [false, key, false, frames[i], key, frames[i]]);
+  const strip = page.locator('main.center .strip#stops');
+  check(name + ' exposes comparisons', await strip.isVisible());
+  for (const [attr, value, expected] of comparisons[i]) {
+    const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
+    await button.click();
+    await settle(page);
+    const actual = (await read(i === 1 ? '#electric' : '#stageResult')).replace(/\s+/g, ' ');
+    check(name + ' ' + attr + ' ' + value, actual.includes(expected) &&
+      await button.getAttribute('aria-pressed') === 'true' && await page.evaluate(() => document.activeElement.id === 'stage'), actual);
+    if (i === 1) await checkFields(value);
+  }
+  if (i === 4) {
+    await strip.locator('#node').fill('31');
+    await strip.locator('#node').press('ArrowRight');
+    eq(name + ' selects an arbitrary center', await read('#hub'), '32');
+  }
+  check(name + ' reader card click starts playback', await playsAfter(page,
+    () => page.locator('#presets [data-preset="' + key + '"]').click(), () => INDRA_LIGHT_64_DEBUG.state));
+  await page.evaluate(() => TRV.kit.pause());
+}
 for (const [i,key] of ids.entries()) {
   for (const lang of ['zh', 'en']) {
     const still = await openStill(T, book, id, key, lang);
     await checkStill(still, i, lang);
-    await checkPalette(still, lang + ' still ' + i, landmarks(i));
+    await checkPalette(still, lang + ' still ' + i, landmarks(i), true);
     await still.context().close();
 
     const figure = await T.open(book, id, '?embed=1&lang=' + lang + '&preset=' + key, {viewport:{width:334,height:500}});
+    check(lang + ' figure ' + i + ' autoplays in view', await until(figure, () => {
+      const {playing, t} = INDRA_LIGHT_64_DEBUG.state;
+      return playing && t > 0;
+    }));
     for (const width of [334, 740]) {
       if (width !== 334) await figure.setViewportSize({width, height:500});
       await settle(figure);
@@ -526,25 +615,19 @@ for (const [i,key] of ids.entries()) {
         return boxes.every(r => r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight &&
           r.left >= 0 && r.right <= innerWidth) && boxes[0].bottom <= boxes[1].top && boxes[1].bottom <= boxes[2].top;
       }) && await overflowX(figure) === 0);
+      await figure.locator('#lam').press('End');
+      eq(name + ' timeline seeks to end', await figure.evaluate(() => [
+        INDRA_LIGHT_64_DEBUG.state.playing, INDRA_LIGHT_64_DEBUG.state.t,
+        document.getElementById('stageHandle').getAttribute('aria-valuenow'),
+      ]), [false, ends[i], String(ends[i])]);
+      const endResult = await figure.locator('#stageResult').innerText();
+      await figure.locator('#stageHandle').press('ArrowLeft');
+      check(name + ' stage steps back and updates the timeline and result',
+        await figure.locator('#lam').inputValue() === String(ends[i]-1) &&
+        await figure.locator('#stageResult').innerText() !== endResult);
     }
     await figure.context().close();
-  }
-  await choose(page,i);
-  const strip = page.locator('main.center .strip#stops');
-  check('lab ' + i + ' exposes comparisons', await strip.isVisible());
-  for (const [attr, value, expected] of comparisons[i]) {
-    const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
-    await button.click();
-    await settle(page);
-    const actual = (await read(i === 1 ? '#electric' : '#stageResult')).replace(/\s+/g, ' ');
-    check('lab ' + i + ' ' + attr + ' ' + value, actual.includes(expected) &&
-      await button.getAttribute('aria-pressed') === 'true' && await page.evaluate(() => document.activeElement.id === 'stage'), actual);
-    if (i === 1) await checkFields(value);
-  }
-  if (i === 4) {
-    await strip.locator('#node').fill('31');
-    await strip.locator('#node').press('ArrowRight');
-    eq('lab selects an arbitrary center', await read('#hub'), '32');
+    await compareInLab(i, key, lang);
   }
 }
 await page.setViewportSize({width:334,height:500});
