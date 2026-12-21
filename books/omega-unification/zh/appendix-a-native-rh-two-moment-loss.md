@@ -192,3 +192,16 @@ $$
 对共同质量为 $u\le m$ 的可行对，未使用容量的质量至少为 $m-u$。从中取质量为 $m-u$ 的子测度，同时加到两侧，矩差和读出差保持原值。 [共同补足质量的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L34)共同质量补足到 $m$ 后，记在 $1$ 处移除的质量为 $mq$，两条容量约束恰好给出 $I_m$。增加测度的均值同为 $q$，Jensen 不等式将其读出界在 $mF(q)$ 以内。把增加测度集中到 $q$ 即可达到这一上界。若一个端点没有容量，均值区间缩成一点，收益为零。
 
 取 $F(t)=\sqrt t$ 和 $B=1$，弦差为 $\sqrt q-q$，峰值在 $q=1/4$。当 $(c_0,c_1)=(1,1/16)$ 时，许可区间是 $[0,1/16]$，在右端点取到最大值 $3/16$。当 $(c_0,c_1)=(19/100,1)$ 时，许可区间是 $[81/100,1]$，在左端点取到最大值 $9/100$。凹读出 $F(t)=\min(t,2(1-t))$ 在 $q=2/3$ 取峰值 $2/3$。若 $B=2$ 且 $(c_0,c_1)=(1/4,3/4)$，容量全部用尽，唯一均值是 $3/4$，最大值为 $1/2$。
+
+## 预算覆盖全部容量时的最优斜率
+
+设 $c_0=A>0$、$c_1=E>0$ 且 $B\ge A+E$。容量全部用尽时，均值为 $q=E/(A+E)$。对于连续凹读出，斜率 $b$ 最小化 $H_C$，当且仅当对每个 $t\in[0,1]$ 有 $F(t)-bt\le F(q)-bq$。 [最优斜率的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L229)
+
+取移除测度 $C$ 和增加测度 $(A+E)\delta_q$，即可达到等矩最大值。若斜率最优，把增加测度换成 $(A+E)\delta_t$ 后，校正收益至多等于原收益，因此得到上述支撑不等式。反过来，取任意可行对，把共同质量补足到 $A+E$。补足不改变校正收益，并使移除测度等于 $C$，因为被容量支配且总质量相等的有限测度必等于容量。支撑不等式控制校正后的增加读出，因此把所有校正收益界在等矩最大值以内。
+
+对于 $F(t)=\sqrt t$，均值 $q$ 位于区间内部，唯一支撑斜率为 $1/(2\sqrt q)$，精确最大值为 $(A+E)(\sqrt q-q)$。 [平方根精确最优值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L309) [平方根最优测度对的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L338)所以
+$$
+b=\frac12\sqrt{\frac{A+E}{E}},
+\qquad M=\sqrt{E(A+E)}-E.
+$$
+固定 $A>0$，令 $E$ 在满足 $B\ge A+E$ 的范围内趋于零，归一化斜率 $\sqrt E\,b$ 趋于 $\sqrt A/2$，归一化最大值 $M/\sqrt E$ 趋于 $\sqrt A$。 [归一化极限的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
