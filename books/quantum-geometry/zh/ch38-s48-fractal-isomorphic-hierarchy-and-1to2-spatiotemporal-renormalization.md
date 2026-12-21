@@ -39,6 +39,8 @@
 
    其中五枚 `popcount = 48` 的边墙保护掩码与无符号逻辑右移 $f \ggg 16$ 在所有尺度 $L_k$ 上不改一字——没有针对“宏观层”的粗网格专用指令集，也没有针对“微观层”的叶节点特化解码器。
 
+   [单砖六邻域更新的逐位等价](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#thm-ch38-chairtile64-voxel-step) 说明式（38.48.1）的每一位都按同一有界单砖的坐标邻域更新。
+
 2. **传统计算机异构分层 vs. `ChairTile64` 分形同构层级五维对照表（`MODEL`）**：
 
    | 层级架构维度 | 传统计算机异构分层（门 $\to$ 页表 $\to$ OS $\to$ 对象堆） | `ChairTile64` 分形同构层级（$L_3 \leftrightarrow L_2 \leftrightarrow L_1 \leftrightarrow L_0$） |
@@ -78,14 +80,22 @@
 
 在分形同构层级中，母层与子层之间不存放内存指针，而是依靠 **`bits 42..63` 无指针跨层升降梯**与**三比特八进制望远镜移位**耦合，并在无墙洁净窗口内严格服从 **`1 : 2` 时空重整化交换律**（以下全部算子恒等式与 `256 / 256` 穷举审计属 **`手工推导` / `NUM`**）：
 
-1. **`bits 42..63` 跨层升降梯算子簇与三比特八进制望远镜移位（`手工推导` / `NUM`）**：
+**窗口抽取与原位回写**。位抽取 $\mathsf{PEXT}_{42} : \mathrm{u64} \to \mathbb{B}^8$ 与位回写 $\mathsf{PDEP}_{42} : \mathbb{B}^8 \to \mathrm{u64}$ 按位位置 $42 + \mathrm{off}_k$ 定义。各求和项占据不同的位，因此相加时没有进位。 相对于第 $42$ 位的偏移表为 $\mathrm{off}=[0,1,4,5,16,17,20,21]$。
+
+$$
+\mathsf{PEXT}_{42}(w) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((w \gg (42 + \mathrm{off}_k))\mathbin{\&} 1\bigr)\ll k\Bigr), \qquad \mathsf{PDEP}_{42}(W_8) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((W_8 \gg k)\mathbin{\&} 1\bigr)\ll (42 + \mathrm{off}_k)\Bigr); \tag{38.48.2}
+$$
+
+::: {.theorem #thm-ch38-chairtile64-window-roundtrips title="八位窗口的抽取与回写" lean="D5/S3/Combinatorics/Polycubes/ChairTile64Window.pext_pdep D5/S3/Combinatorics/Polycubes/ChairTile64Window.pdep_pext"}
+窗口按低位到高位取 $42,43,46,47,58,59,62,63$。对任意八位字 $W_8$，$\mathsf{PEXT}_{42}(\mathsf{PDEP}_{42}(W_8))=W_8$。对任意六十四位字 $w$，$\mathsf{PDEP}_{42}(\mathsf{PEXT}_{42}(w))=w\mathbin{\&}\mathtt{0xCC00CC0000000000}$。
+:::
+
+::: proof
+回写把字节的八位各放到一个不同的位置，抽取按同一顺序读回。另一方向只恢复掩码选中的位，其余位置置零。把六十四位字限制为窗口外全为零的字，这两个算子便互为逆映射。完整证明由 Lean 内核检查。
+:::
+
+1. **`bits 42..63` 跨层升降梯算子簇与三比特八进制望远镜移位**：
    记八位窗口相对 `bit 42` 的位偏移表为 $\mathrm{off} = [0, 1, 4, 5, 16, 17, 20, 21]$，原点第 $0$ 卦限 `[0,2)³` 的八比特基掩码为 $\mathrm{originOct8} := \mathtt{0x0000000000330033}$，子层第 $k \in \{0,\dots,7\}$ 个 $2\times 2\times 2$ 卦限掩码为 $M_k := \mathrm{originOct8} \ll 2\mathrm{off}_k$（在 $k = 7,\; \mathrm{off}_7 = 21$ 时因 $2 \times 21 = 42$ 精确映回母层窗口掩码 $M_7 = \mathtt{0xCC00CC0000000000} = \mathrm{window42\_8}$）：
-   - **窗口抽取与原位回写**：$\mathsf{PEXT}_{42} : \mathrm{u64} \to \mathbb{B}^8$ 与 $\mathsf{PDEP}_{42} : \mathbb{B}^8 \to \mathrm{u64}$ 沿位位置 $42 + \mathrm{off}_k$ 执行聚合抽取与散布回写，在 $\mathbb{B}^8$ 上满足 $\mathsf{PEXT}_{42}(\mathsf{PDEP}_{42}(W_8)) = W_8$，在 $\mathrm{u64}$ 上满足 $\mathsf{PDEP}_{42}(\mathsf{PEXT}_{42}(w)) = w \mathbin{\&} \mathrm{window42\_8}$（即在 $\mathbb{B}^8$ 与窗口子空间 $\{w \in \mathrm{u64} : (w \mathbin{\&} \neg\mathrm{window42\_8}) = 0\}$ 之间构成互逆双射）：
-
-     $$
-     \mathsf{PEXT}_{42}(w) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((w \gg (42 + \mathrm{off}_k))\mathbin{\&} 1\bigr)\ll k\Bigr), \qquad \mathsf{PDEP}_{42}(W_8) \;:=\; \sum_{k=0}^{7}\Bigl(\bigl((W_8 \gg k)\mathbin{\&} 1\bigr)\ll (42 + \mathrm{off}_k)\Bigr); \tag{38.48.2}
-     $$
-
    - **下潜膨胀与对偶上浮粗粒化**：推门进入子层时，膨胀算子将母窗每个活跃位 $k$ 展开为对应的 $2\times 2\times 2$ 实心子卦限；退回母层时，存在量词粗粒化 $\mathsf{Coarsen}_{\exists}$（触及即置位）与全称量词粗粒化 $\mathsf{Coarsen}_{\forall}$（满铺方置位）构成对偶读出：
 
      $$
@@ -231,7 +241,7 @@ $$
 :::
 
 ::: {.example #ex-ch38-fractal-hierarchy-1to2-and-cascade-audit title="1 : 2 时空重整化 256 / 256 交换恒等、72 / 256 存在分岔、bit 34 微缺陷定位、0o7521 望远镜移位与四层（16³ / 64 字预展开及 32³ / 512 字全 L0 分辨率）按需聚焦回写的零浮点精确账本（手工推导 / NUM）"}
-本节全部跨尺度位算子恒等式、`256` 态穷举重整化对账与四层级联轨迹均由零浮点精确 64 位整数算术完备核实（`手工推导` / `NUM`）：
+下表列出的跨尺度位算子恒等式、`256` 态穷举重整化对账与四层级联轨迹均由零浮点精确 64 位整数算术完备核实（`手工推导` / `NUM`）：
 
 | 分形层级核验维度 | 显式算子、初态与多尺度配置 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |
@@ -253,7 +263,7 @@ $$
 ::: {.remark #rem-ch38-fractal-hierarchy-epistemic-boundary title="重整化群块自旋变换、多重网格法、局部时间步进自适应网格细化（AMR）与八叉树文献归属及四层认识论封账"}
 本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A201](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-210`］；外部统计物理重整化群、数值多重网格、AMR 与空间数据结构文献归属第 3 款，非线性通量守恒、满粗糙度工作集驱逐与长程非局域算子保持第 4 款及 [@prob-ch38-fractal-amr-flux-conservation-and-eviction] 的 `OPEN` 状态）：
 
-1. **机器验证结构基线参照（本版锁文件解析出的提交）**：并列引作全书结构基线参照的 [@thm-ch38-fractal-hierarchy-omega-axiom-free-anchors] 之 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-fractal-hierarchy-renorm-page-pinching-anchors] 之 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
+1. **机器验证结构基线参照（本版锁文件解析出的提交）**：并列引作全书结构基线参照的 [@thm-ch38-fractal-hierarchy-omega-axiom-free-anchors] 之 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-fractal-hierarchy-renorm-page-pinching-anchors] 之 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论。[@thm-ch38-chairtile64-window-roundtrips] 给出本节的两条窗口往返恒等式。
 2. **零浮点精确 `1 : 2` 重整化交换律与四层级联账本（`手工推导` / `NUM`）**：洁净母窗前提 $(w_{\mathrm{parent}}\mathbin{\&}\neg\mathrm{window42\_8})=0$ 与膨胀子层 $w_{\mathrm{child}}=\mathsf{Inflate}(W_8)$ 下 $\mathcal{F}_0$ 与 $\mathsf{Coarsen}_{\forall}$ 在全部 `256 / 256` 种宏观窗口初态上的 `1 : 2` 时空重整化交换恒等式、$\mathsf{Coarsen}_{\exists}$ 在 `72 / 256` 态上触及棱邻（面对角）卦限的波前分岔、`256 / 256` 零粗糙度膨胀往返、第 `5` 卦限底角 `bit 34`（坐标 $(2,0,2)$）微缺陷点亮 `0x20`（检出 `1..7`/8 部分占据卦限，并与显式非零墙检测组成 $\mathrm{wall} \neq 0 \lor \Sigma_{\mathrm{rough}}(w) \neq 0$）、`0o7521 ↔ 0o75215` 三比特八进制望远镜移位（在 $A < 2^{61}$ 即前缀占用不超过 `61` 比特、足以容纳 `20` 层完整三比特八进制层级时无损往返，对应末次膨胀前 $16^3 = 4096$、`64` 字三壳地址剖分）以及 $L_3 \to L_0$ 四层级联（`4` 焦点字对比 $L_1$ 分辨率预展开 `64` 字网格 `16 : 1`，而同分辨率完整 $32^3 = 32{,}768$ 微体素均匀 $L_0$ 细网格为 `512` 字 `128 : 1`）的全部精确 64 位字值与四种向上回写序列（[@ex-ch38-fractal-hierarchy-1to2-and-cascade-audit]）均由零浮点 64 位整数位运算完备核实；交换律的适用范围（两块窗口上对任意块边长与步数成立，任意块数下粗层只少报，每轴三块起失效，$\mathsf{Coarsen}_{\exists}$ 无封闭粗动力学）、国王步的全尺度交换律、盒形邻域的分类与加性规则对任何邻域都成立的交换律见 [§38.48.2](#sec-ch38-48-2) 第 3 款，同属 `手工推导` / `NUM`，其中三维两块窗口的满铺判据即 [@thm-ch38-octant-dilation-threshold]；
 3. **外部重整化群、多重网格、自适应网格细化与八叉树文献归属（文献结果，未在本书形式化）**：统计物理中的块自旋粗粒化标度变换与重整化群（RG）不动点理论分别归属 L. P. Kadanoff（*Scaling Laws for Ising Models Near $T_c$*, *Physics* 2, 263, 1966）与 K. G. Wilson（*The Renormalization Group: Critical Phenomena and the Kondo Problem*, *Rev. Mod. Phys.* 47, 773, 1975）；偏微分方程多尺度松弛与多重网格（Multigrid）方法归属 A. Brandt（*Multi-Level Adaptive Solutions to Boundary-Value Problems*, *Math. Comp.* 31, 333, 1977）；按空间细化比同步加密局部时间步长（`1 : 2` Local Time-Stepping）的块结构自适应网格细化（AMR）归属 M. J. Berger & J. Oliger（*Adaptive Mesh Refinement for Hyperbolic Partial Differential Equations*, *J. Comput. Phys.* 53, 484, 1984）以及在粗细界面引入回流修正（refluxing）的 M. J. Berger & P. Colella（*Local Adaptive Mesh Refinement for Shock Hydrodynamics*, *J. Comput. Phys.* 82, 64, 1989）；守恒律在局部变化的时间与空间网格上的守恒逼近归属 S. Osher & R. Sanders（*Numerical Approximations to Nonlinear Conservation Laws with Locally Varying Time and Space Grids*, *Math. Comp.* 41, 321, 1983）；层次化四叉树与八叉树空间索引综述见 H. Samet（*The Quadtree and Related Hierarchical Data Structures*, *ACM Comput. Surv.* 16, 187, 1984）；加性元胞自动机在特征 $2$ 下的平方恒等式见 O. Martin, A. M. Odlyzko & S. Wolfram（*Algebraic Properties of Cellular Automata*, *Commun. Math. Phys.* 93, 219, 1984，引理 3.5 的证明中用到 $(x + x^{-1})^{2^j} \equiv x^{2^j} + x^{-2^j}$）；元胞自动机的精确粗粒化及素数状态数加性规则粗粒化到自身见 N. Israeli & N. Goldenfeld（*Computational Irreducibility and the Predictability of Complex Physical Systems*, *Phys. Rev. Lett.* 92, 074105, 2004，DOI `10.1103/PhysRevLett.92.074105`），`128` 号规则粗粒化到自身的例子见 N. Israeli & N. Goldenfeld（*Coarse-graining of cellular automata, emergence, and the predictability of complex systems*, *Phys. Rev. E* 73, 026203, 2006，DOI `10.1103/PhysRevE.73.026203`）；两处定位均按 arXiv 预印本（nlin/0309047、nlin/0508033）；
 4. **分形同构层级架构模型、抽象几何化综合与开放系统边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{H}_{\mathrm{Frac64}}$（[@def-ch38-fractal-isomorphic-hierarchy-model]）将传统异构分层栈与尺度无关 `ChairTile64` 同构层级相对照，并将模块封装、`OQR-0` 切口折叠与 `OKSG` 秩—零度投影统一诠释为商余粗粒化几何折叠属 **`MODEL`**；本节布尔位场上非线性可逆规则的守恒通量重同步、体积填充型粗糙波前的工作集膨胀驱逐与跨卦限非局域算子综合严格保持红色 **`OPEN`**（[@prob-ch38-fractal-amr-flux-conservation-and-eviction]）。

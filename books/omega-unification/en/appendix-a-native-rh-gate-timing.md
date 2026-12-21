@@ -414,7 +414,104 @@ Let the finite correcting measure $P$ be carried by $(0,c]$ and the finite nonne
 
 At each fixed threshold, $K_t$ is nondecreasing on positive times. Extend it to be zero at zero, then subtract its value at $q$. The centered kernel and the difference between the cutoff profile and any competitor have the same weak sign. Both profiles have the same mass, so centering preserves the difference of their reads. Meanwhile every feasible correction reads at most $dK_t(c)$, and $R(t)\ge dK_t(c)$. The largest correction read therefore gives the smallest absolute error, and the same cutoff minimizes the uniform error.
 
-The largest error can lie inside the interval. Take $c=1$, let $P$ be unit mass at $1/2$, let $Q_*$ be unit mass at $1$, and set $\Delta=1$. The mass condition forces the correction to take its cap at the single atom. The error is zero at $t=0$ and for $t\ge1$, and is $1/2$ at $t=1/2$. For mixed-sign residuals from the retained portion, the sign of the error and the choice of an optimal profile still require analysis.
+The largest error can lie inside the interval. Take $c=1$, let $P$ be unit mass at $1/2$, let $Q_*$ be unit mass at $1$, and set $\Delta=1$. The mass condition forces the correction to take its cap at the single atom. The error is zero at $t=0$ and for $t\ge1$, and is $1/2$ at $t=1/2$.
+
+#### A uniform optimum for a signed residual
+
+Let the finite correcting measure $P$ be carried by $(0,c]$, with $c>0$. Now take $R(t)=\int K_t(w)g(w)\,dQ_*(w)$, where $Q_*$ is carried by $[c,\infty)$ and the integrable density $g$ may change sign. Suppose the net mass $d=\int g\,dQ_*$ satisfies $0\le d\le\Delta P(\mathbb R)$. Among measurable corrections satisfying $0\le h\le\Delta$ and $\int h\,dP=d$, an upper cutoff profile still attains the minimum uniform error. It can partially fill an atom at the cutoff. [Uniform cutoff for a signed residual](https://github.com/the-omega-institute/trureturing/blob/8d88898953ecc451f899784e60e7f52a6bf1b926/D5/S3/Geometry/ProbabilityTransport/SignedSurvivalUniform.lean#L72)
+
+Use nonnegative mass $d$ concentrated at $c$ to select the profile $h_*$ with the largest correcting read at each nonnegative threshold. Write $C_h(t)=\int K_t h\,dP$. For $0\le t\le c$, set $\theta=t/c$. The support conditions give $C_{h_*}(t)\le(1-\theta)d$ and $R(t)=(1-\theta)d+\theta R(c)$. Hence $R(t)-C_{h_*}(t)\ge\theta R(c)$. Every feasible tolerance $\epsilon$ bounds $|R(c)|$ because the corrections vanish from $c$ onward. This bounds $R-C_{h_*}$ below by $-\epsilon$. The largest correcting read bounds the same difference above by $\epsilon$.
+
+Take $c=\Delta=1$, with unit correcting atoms at $1/2,1$ and signed residual weights $3,-2$ at $1,2$. The net mass is $1$, and the upper cutoff puts it all at $1$. At $t=1/2$ the residual vanishes. The upper cutoff has absolute error $1/2$, and the feasible profile that puts its mass at $1/2$ has zero error there.
+
+#### The threshold of the largest signed deficit
+
+For a fixed feasible correction $h$, assume $h(w)/w$ is integrable under $P$. Put $d\rho(w)=(h(w)/w)\,dP(w)$, $m=\rho(\mathbb R)$, and $b=\int (g(w)/w)\,dQ_*(w)$. For $0\le t\le c$ we have
+$$
+C_h(t)=\int (w-t)_+\,d\rho(w),\qquad R(t)=d-bt.
+$$
+Thus maximizing $R(t)-C_h(t)$ amounts to minimizing $C_h(t)+bt$. Choose $q=c$ when $b\le0$, and $q=0$ when $b>0$ and $b\ge m$. In the remaining case $0<b<m$, choose the $(1-b/m)$-quantile of $\rho/m$. This is the stop-loss minimization formula of Rockafellar and Uryasev applied to the reciprocal-weighted law. The quantile convention includes atoms. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+A bound $\epsilon$ on the absolute error for all nonnegative thresholds is equivalent to $R(q)-C_h(q)\le\epsilon$ together with $|R(t)|\le\epsilon$ for every $t\ge c$. The chord inequality $C_h(t)\le(1-t/c)d$ bounds the opposite sign of the error through $R(t)-C_h(t)\ge(t/c)R(c)$ on the window. The correction vanishes on the tail. Matching the two masses also gives $R(0)=C_h(0)$, so the maximum signed deficit is nonnegative.
+
+For unit correcting mass at $1/2$ and unit residual at $1$, take $c=1$ and $h=g=1$. Then $m=2$ and $b=1$. The normalized weighted law is a unit atom at $1/2$, and the median $q=1/2$ gives error $1/2$. The correction is zero for $t\ge1/2$, and both reads vanish for $t\ge1$.
+
+#### A finite tail when the reciprocal weight has infinite mass
+
+Suppose $h$ is nonnegative and integrable under $P$, while $d\rho(w)=(h(w)/w)\,dP(w)$ has infinite total mass. For positive $b$, every tail $(a,\infty)$ with $a>0$ has finite mass, because its density is at most $h(w)/a$. As $a$ decreases to zero, these tails exhaust the support of $\rho$. Choose $a>0$ with $m_a=\rho((a,\infty))>b$. The $(1-b/m_a)$-quantile of the normalized tail is at some $q\in(a,c]$. In the original measure it satisfies
+$$
+\rho((q,\infty))\le b\le\rho([q,\infty)).
+$$
+
+[Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/61b98d82a087aaf69ee01db124857a035074dd0b/D5/S3/Geometry/ProbabilityTransport/InfiniteReciprocalSurvival.lean#L266).
+
+The correcting integral still equals $C_h(t)=\int(w-t)_+\,d\rho(w)$ for $t\ge0$. Truncating $\rho$ to $(a,\infty)$ preserves this integral for $t\ge a$. For $0\le t<a$, each retained hinge increases by $a-t$ as its threshold moves from $a$ down to $t$. The remaining hinges have nonnegative increments, so $C_h(t)-C_h(a)\ge(a-t)m_a$. Adding $bt$ preserves the minimum at $q$. The signed peak at $q$ and the separate absolute residual test for $t\ge c$ therefore give the same exact uniform tolerance criterion.
+
+Lebesgue measure on $(0,1)$ with $h=1$ gives an integrable correction and an infinite reciprocal mass. For $Q_*$ a unit atom at $1$ with $g=1$, the masses match and $b=1$. The open and closed tails agree, with mass $-\log q$ for $q\in(0,1]$. The crossing is $q=e^{-1}$.
+
+#### Two tests for the fixed residual with a single sign split
+
+The absolute residual bound above still ranges over every $t\ge c$. Suppose the integrable density $g$ under $Q_*$, carried by $[c,\infty)$ with $c>0$, is nonnegative on $[c,a]$ and nonpositive on $(a,\infty)$ almost everywhere, for some $a\ge c$. Put $d\rho(w)=(g(w)/w)\,d(Q_*|_{[c,a]})(w)$ and $b=-\int_{(a,\infty)}g(w)/w\,dQ_*(w)$. Both reciprocal weights are finite because $w\ge c$.
+
+On $[c,a]$, the low part of $R(t)=\int K_t g\,dQ_*$ becomes $\int(w-t)_+\,d\rho(w)$, and the high part is affine with slope $b$. Choose $q\in[c,a]$ so that $\rho((q,\infty))\le b$ and, if $q>c$, also $b\le\rho([q,\infty))$. These inequalities locate a minimum of the convex function on the window, including an atom at $q$ or a boundary minimum at $c$. The maximum on the window is attained at an endpoint. For $t\ge a$, the low part vanishes and the high part gives $R(a)\le R(t)\le0$, so $q$ also minimizes $R$ on the whole tail. For $\epsilon\ge0$ this gives
+$$
+\bigl(\forall t\ge c,\ |R(t)|\le\epsilon\bigr)
+\quad\Longleftrightarrow\quad R(c)\le\epsilon\ \text{and}\ -R(q)\le\epsilon.
+$$
+The sign split may occur at $a=c$, and the high part may have unbounded support. Reversing both signs applies the same criterion to $-R$. In the uniform correction criterion, these two tests take the place of the fixed residual bound for $t\ge c$. The signed deficit on the correction window still requires its own bound. [Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/a7b4df98a7e82986c7101a89942fa4a2b5a10448/D5/S3/Geometry/ProbabilityTransport/SignedResidualTailCheck.lean#L226)
+
+For $c=1$, $a=2$ and signed weights $(4,-3)$ at times $(2,3)$, we have $q=2$, $R(c)=0$ and $R(q)=-1$. The negative value at $q$ decides the tail tolerance. With weights $(6,-1)$, the same $q$ gives $R(c)=7/3$ and $R(q)=-1/3$, so the value at $c$ decides it.
+
+#### A finite test across alternating sign bands
+
+Let $c=k_0\le k_1\le\cdots\le k_n$ be cuts in the fixed residual tail, with $c>0$, $Q_*$ carried by $[c,\infty)$, and $g$ integrable. Assign alternating signs to the open intervals $(k_i,k_{i+1})$ and the final ray $(k_n,\infty)$. On each region $g$ has the assigned weak sign almost everywhere. Atoms at the cuts can have either sign. On a closed band, contributions from times at or below its left endpoint vanish. Contributions from times at or above its right endpoint are affine. Only the density inside the band determines whether the remaining term is convex or concave.
+
+In each bounded band choose a minimizer of $R$ for an assigned nonnegative sign and a maximizer for an assigned nonpositive sign. These extrema exist by continuity, even when a band reduces to one point. For any nonnegative tolerance $\epsilon$, the full bound $|R(t)|\le\epsilon$ for every $t\ge c$ is equivalent to $|R(c)|\le\epsilon$, $-R(q_i)\le\epsilon$ at each chosen minimum, and $R(q_i)\le\epsilon$ at each chosen maximum. The same points work for all tolerances. At each shared cut, the adjacent extrema provide opposite bounds. The endpoint inequalities for convex and concave functions then extend those bounds across each band. On the final ray, $R(t)$ lies between zero and $R(k_n)$, and its assigned sign supplies the opposite bound at the last cut. The signed deficit on the correction window still has its own test. [Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/27713bfacb11247e71ede6ed88c585dbf7cd296b/D5/S3/Geometry/ProbabilityTransport/AlternatingResidualBands.lean#L196)
+
+Take cuts $1,5/2,7/2$ and signed weights $10,-21,12$ at times $2,3,4$. The residual takes values $0,-1,3,0$ at $1,2,3,4$. It is affine between these points and zero beyond $4$. The value at $2$ is the global minimum on $[1,\infty)$, so testing it together with $R(1)$ passes at tolerance $1$. The second band has a maximum of $3$ at $3$, which fails that tolerance.
+
+#### Which thresholds attain the extremum on a band
+
+On a bounded band $[l,r]$, replace $g$ by $-g$ if its prescribed sign is nonpositive. Write $g_*$ for the resulting density, $R_*$ for its residual, $d\mu(w)=(g_*(w)/w)\,d(Q_*|_{(l,r)})(w)$, and $b=-\int_{[r,\infty)}g_*(w)/w\,dQ_*(w)$. The density used for $\mu$ is nonnegative almost everywhere. The part at and above $r$ gives a constant plus $bt$ on the band, including any atom at $r$. Times at or below $l$ give zero. Thus a minimum of $R_*$ minimizes $\int(w-t)_+\,d\mu(w)+bt$ on $[l,r]$.
+
+A proposed $q\in[l,r]$ minimizes this objective exactly when
+$$
+(q=r\ \text{or}\ \mu((q,\infty))\le b)
+\quad\text{and}\quad
+(q=l\ \text{or}\ b\le\mu([q,\infty))).
+$$
+The endpoint waivers correspond to missing directions of movement. An interior atom is excluded from the open tail and included in the closed tail. A repeated cut waives both tests. Equal slopes can give an entire interval of minimizing thresholds. [Lean theorem](https://github.com/the-omega-institute/trureturing/blob/4de69953703238650ba971485d2bebdfdf6358bc/D5/S3/Geometry/ProbabilityTransport/StopLossBandCrossing.lean#L230)
+
+For $x<y$, the decrease of the hinge integral lies between $(y-x)\mu([y,\infty))$ and $(y-x)\mu((x,\infty))$. These secant bounds give sufficiency. Moving toward $q$ from either available side and taking the limit of the corresponding tail mass gives necessity. In the global probability-law case with $0<b<\mu(\mathbb R)$, normalization gives the one-sided slopes used in Rockafellar and Uryasev's stop-loss minimization. [Rockafellar and Uryasev, Theorem 10 and formulas (31)–(32)](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For a unit atom at time $3$ with $g_*=1$ and band $[1,2]$, the open band has zero mass and $b=-1/3$. The residual $1-t/3$ decreases to its minimum at $2$. The right-endpoint waiver allows this minimum even though the open tail is zero and $b<0$.
+
+#### How much density error preserves a band minimum
+
+Keep the oriented density and closed band above. For a signed integrable change $e$ to $g_*$ on the same measure $Q_*$, use the error budget $\int |e(w)/w|\,dQ_*(w)\le\rho$, with $\rho\ge0$. The old threshold $q$ remains a minimum for every such change if both available gaps cover the budget. For $q<r$ the required inequality is $\mu((q,\infty))+\rho\le b$. For $l<q$ it is $b+\rho\le\mu([q,\infty))$. [Lean sufficiency theorem](https://github.com/the-omega-institute/trureturing/blob/0abdc6dde6ce84a2f57b5ea1a32dc6f3dd9bdf84/D5/S3/Geometry/ProbabilityTransport/ResidualBandStability.lean#L161)
+
+The two inequalities give a rise of at least $\rho|t-q|$ in the unperturbed residual. Indeed, the slopes $b-\rho$ and $b+\rho$ still satisfy the minimum test, and they give the bound on the right and left respectively. The perturbation can reduce the rise by at most $|t-q|\int |e(w)/w|\,dQ_*(w)$ because the hinge has Lipschitz constant one in the threshold. This proof allows the perturbation to reverse the sign within the open band. The linear growth condition is the single-minimizer case of the sharp minimum definition. [Burke and Ferris, equation (1) and Theorem 2.6](https://doi.org/10.1137/0331063)
+
+If $Q_*$ is finite and $Q_*([r,\infty))>0$, the two inequalities are also necessary. A signed constant times the indicator of $[r,\infty)$ alters only the affine contribution. Normalize the constant by the integral of $1/w$ on that ray. This realizes each shift $\pm\rho$ at budget $\rho$, so the original endpoint test forces the shifted inequalities. When $l=r$ there is a single threshold and both tests are waived. These exact bounds concern unrestricted signed errors. Restricting errors by additional moment or mass constraints can remove the extremizing perturbations. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/0abdc6dde6ce84a2f57b5ea1a32dc6f3dd9bdf84/D5/S3/Geometry/ProbabilityTransport/ResidualBandStability.lean#L209)
+
+For unit atoms at $2$ and $3$ with signed weights $4$ and $-3$ and band $[1,3]$, both gaps at $q=2$ equal one. Adding weight $3$ at time $3$ makes every point of $[2,3]$ a minimum, so the original threshold survives at the exact budget and need no longer be unique. The upper-ray assumption matters for necessity. With only a unit atom at $q=2$ carrying weight $4$ and the same band, the right gap is zero. Every error with budget at most $2$ preserves $q$, because the sole perturbed atom still has nonnegative weight and the residual is zero on $[2,3]$.
+
+#### The exact error bound on an arbitrary finite carrier
+
+Keep the finite measure $Q_*$ on a positive ray and a proposed minimum $q\in[l,r]$. For a competitor $t\in[l,r]$, set
+$$
+M_q(t)=\operatorname*{ess\,sup}_{w\sim Q_*}
+  \bigl|(w-t)_+-(w-q)_+\bigr|.
+$$
+Use the nonnegative essential supremum, which is zero for the zero measure. A reciprocal error budget $\rho\ge0$ preserves $q$ for every signed integrable perturbation exactly when
+$$
+R_g(t)-R_g(q)\ge\rho M_q(t)\qquad(t\in[l,r]).
+$$
+The integrable density $g$ can have either sign throughout the band. The condition compares the two residuals using the same carrier and allows ties at the budget boundary. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/4cdfb0dd7519c3d6949eb7802afaa37cbf940750/D5/S3/Geometry/ProbabilityTransport/CarrierResidualRobustness.lean#L145)
+
+For a fixed $t$, the error can decrease the difference by at most $\rho M_q(t)$. Conversely, a positive-measure set where the hinge difference is close to its essential supremum supports a signed constant density change with reciprocal norm $\rho$. The sign is chosen to decrease the difference. This realizes errors arbitrarily close to the bound and suffices to rule out a failed comparison. [Integration against an essentially bounded function](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
+
+Positive mass at or above $r$ gives $M_q(t)=|t-q|$ for every competitor, so on an oriented band the same slope gaps determine the budget. For the single atom at $2$ on $[1,3]$ with weight $4$ and $q=2$, every $t\ge2$ has $M_q(t)=0$. For $t<2$, the residual gap is $2(2-t)$ and $M_q(t)=2-t$. The exact allowed budget is therefore $2$.
 
 #### A finite approximation with original readouts
 
