@@ -577,6 +577,14 @@ For a given slope $\lambda$, the function $F(w)-\lambda w$ is affine on each reg
 
 For example, at $q=1,t=2$, the least tolerance is $1/4$ on the support $\{1,3\}$ and $1/3$ on $\{1,2,3\}$, where the pair $(1,2)$ supplies the larger value. The two outer endpoints alone leave the least tolerance undetermined. Robustness still requires this test for every $t$ in the original closed band.
 
+#### Competing thresholds on a finite support
+
+Suppose the carrier is concentrated almost everywhere on a finite set $S$. Then the competing thresholds also reduce to the finite set $T=\{l,r\}\cup(S\cap(l,r))$. For any signed integrable density, $q\in[l,r]$ minimizes the residual on the whole band exactly when its residual is no greater than the value at every threshold in $T$. Every allowed perturbation uses the same set $T$, which depends only on the carrier and band.
+
+Between consecutive points of $T$, each carrier time lies outside the open interval between the two points. Its truncated linear kernel is affine throughout that interval, and the residual is a convex combination of the endpoint residuals. Combining this with the preceding section requires the six-point test only for competitors in $T$.
+
+Interior carrier points can decide the result. Take $Q_*=\delta_2+\delta_3$ on the band $[1,3]$ and assign densities $4$ and $-3$ to the two atoms. The residual is zero at both $1$ and $3$, and is $-1$ at $2$. Comparing only the band endpoints would accept the candidate $q=1$.
+
 #### The reciprocal cost of cancelling ordinary mass
 
 Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
