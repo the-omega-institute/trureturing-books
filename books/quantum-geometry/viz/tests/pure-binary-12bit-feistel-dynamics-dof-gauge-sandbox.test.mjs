@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { cjkLeftovers, openStill, session, settle, stageFirstChecks, stageView } from '../../../../tools/node/viz-testkit.mjs';
+import { cjkLeftovers, openStill, playsAfter, session, settle, stageFirstChecks, stageView } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox';
@@ -96,15 +96,16 @@ async function arithmetic() {
       const w = d.toString(2).split('1').length - 1;
       return api.popcnt6(d) === w && api.rate(w) === Math.floor(14 / (w + 1));
     });
-    const history = words.every(d => {
+    const histories = words.every(d => {
       let h = 2712;
-      return api.rollout(h, d, 6).every((v, i) => {
-        if (i) h = step(h, i === 1 ? d : 0);
+      const [initial, ...history] = api.rollout(h, d, 6);
+      return initial === h && history.length === 6 && history.every((v, i) => {
+        h = step(h, i === 0 ? d : 0);
         return v === h;
       });
     });
     return { packing, gateOK, rotation: rot.every((x, i) => x === rotations[i]), fixed, cycles: cycles.length, triples,
-      inverse, forward, count, legal: [locked.length, legal.length], lock, tampered, fans, images, timing, history,
+      inverse, forward, count, legal: [locked.length, legal.length], lock, tampered, fans, images, timing, histories,
       inertia: api.rollout(45, 0, 3).map(unpack), fixedState: api.stepDynamics12(0, 0, 2688) };
   });
   const r = results;
@@ -124,7 +125,49 @@ async function arithmetic() {
   }
   check('Landauer 64 images vs 32 two-to-one pairs for every rewrite', r.images);
   check('Proper-time Hamming divisor for all 64 masks', r.timing);
-  check('Every six-tick history uses the written gate', r.history);
+  check('Every six-tick history uses the written gate', r.histories);
+}
+
+// Read the drawing buffers at native resolution. For publication views also check
+// the final composite, including the HUD and any antialiased edges.
+async function pixels(p, label, capture = false) {
+  const png = capture ? (await p.screenshot()).toString('base64') : null;
+  const stats = await p.evaluate(async png => {
+    function sample(src) {
+      const { width, height } = src;
+      const cv = document.createElement('canvas');
+      cv.width = width;
+      cv.height = height;
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(src, 0, 0);
+      const rgba = ctx.getImageData(0, 0, width, height).data;
+      let ink = 0, green = 0, first;
+      for (let i = 0; i < rgba.length; i += 4) {
+        if (!rgba[i + 3]) continue;
+        ink++;
+        if (rgba[i + 1] > Math.max(rgba[i], rgba[i + 2])) {
+          green++;
+          first ??= [i / 4 % width, Math.floor(i / 4 / width), ...rgba.slice(i, i + 4)];
+        }
+      }
+      return { width, height, ink, green, first };
+    }
+    const stage = document.querySelector('#stage .solid-gl') || document.querySelector('#cv');
+    const result = { stage: sample(stage) };
+    const trend = document.querySelector('#trend');
+    if (!png && trend.clientWidth) result.trend = sample(trend);
+    if (png) {
+      const img = new Image();
+      img.src = 'data:image/png;base64,' + png;
+      await img.decode();
+      result.composite = sample(img);
+    }
+    return result;
+  }, png);
+  check(label + ' drawn buffers without green pixels', Object.values(stats).every(s => s.ink > 0 && s.green === 0),
+    JSON.stringify(stats));
+  if (capture) eq(label + ' capture size', [stats.composite.width, stats.composite.height],
+    [p.viewportSize().width, p.viewportSize().height]);
 }
 
 async function layout(p, label, figure = false) {
@@ -157,26 +200,33 @@ async function layout(p, label, figure = false) {
     const green = color => {
       if (!color.startsWith('rgb') && !color.startsWith('color(srgb')) return false;
       const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
-      const threshold = color.startsWith('rgb') ? 20 : 20 / 255;
-      return a > 0 && g > Math.max(r, b) + threshold;
+      return a > 0 && g > Math.max(r, b);
     };
     const stray = [...document.querySelectorAll('body *')].filter(el => {
       const s = getComputedStyle(el);
       return [s.color, s.backgroundColor, s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor].some(green);
     }).map(el => el.id || el.className);
-    return { size: getComputedStyle(stage).containerType, visible, inside, stray,
+    const strip = get('main.center > .strip#stops');
+    const buttons = [...document.querySelectorAll('#stops button')].filter(b => b.offsetWidth);
+    const fits = buttons.length > 0 && buttons.every((b, i) => {
+      const r = b.getBoundingClientRect();
+      return r.left >= strip.left && r.right <= strip.right && r.top >= strip.top && r.bottom <= strip.bottom &&
+        b.scrollWidth <= b.clientWidth && (!i || buttons[i - 1].getBoundingClientRect().right <= r.left);
+    });
+    return { size: getComputedStyle(stage).containerType, visible, inside, stray, fits,
       extent: Math.max(x1 - x0, y1 - y0) / 180,
       overflow: document.documentElement.scrollWidth - innerWidth };
   });
   check(label + ' scene extent ≥ 0.54 and accessible handle', frame.extent >= .54 && frame.visible && frame.inside,
     JSON.stringify(frame));
-  eq(label + ' containment, colors and width', [frame.size, frame.stray, frame.overflow], ['size', [], 0]);
+  eq(label + ' containment, colors, width and stops', [frame.size, frame.stray, frame.overflow, frame.fits], ['size', [], 0, true]);
+  await pixels(p, label);
 }
 
 async function sceneColors() {
   return page.evaluate(() => {
     const { solids: [sc], kit, palette } = window.TRV;
-    const allowed = new Set([palette.blue, palette.violet, palette.magenta, palette.ink, palette.amber]);
+    const allowed = new Set(['#5858ff', '#c28cff', '#eeecff', palette.magenta, palette.amber]);
     const unexpected = new Set(), originals = {};
     let amber = 0;
     for (const method of ['bead', 'surface', 'poly', 'tube', 'arrow', 'line', 'ring']) {
@@ -185,7 +235,8 @@ async function sceneColors() {
         const style = args.at(-1);
         if (!allowed.has(style.color)) unexpected.add(method + ' ' + style.color);
         if (style.color === palette.amber) amber++;
-        if (style.edges && style.edges !== palette.ink) unexpected.add(method + ' edges');
+        if (style.edges && !allowed.has(style.edges)) unexpected.add(method + ' edges');
+        if (style.grid && !allowed.has(style.grid.color)) unexpected.add(method + ' grid');
         return originals[method](...args);
       };
     }
@@ -234,6 +285,36 @@ async function handles(i) {
   eq('Handle never orbits ' + i, await camera(page), before);
 }
 
+async function evidence(lang) {
+  const claims = lang === 'zh' ? {
+    num: ['4096 个输入', '64 个像', '32 对碰撞', '32 个偶数像', '均匀输入损失 1 位熵', '低位为 0 时损失 0 位'],
+    model: ['内部规范自由度', '喉道 42', '路由', '翻转带宽', '固有时膨胀'],
+    argued: ['文献结果', '平衡热浴', '擦除 1 位逻辑熵', '散热下界'],
+    open: ['多胞辛规范连续极限', '跨喉热流定标', '6K 位活性分类']
+  } : {
+    num: ['4096 inputs', '64 images', '32 even images', '32 collision pairs', 'lose 1 bit of entropy', 'zero low bit loses none'],
+    model: ['internal gauge freedom', 'routing a conserved bit', 'throat 42', 'flip bandwidth', 'proper-time dilation'],
+    argued: ['Literature', 'equilibrium bath', 'erasing 1 bit of logical entropy', 'dissipates at least'],
+    open: ['Many-cell symplectic gauge limits', 'cross-throat heat calibration', '6K-bit liveness']
+  };
+  claims.argued.push('Verlet 1967', 'Feistel 1973', 'Toffoli 1980', 'Fredkin & Toffoli 1982',
+    'Landauer 1961', 'Bennett 1973', 'kᵦT ln 2');
+  const boxes = await page.locator('#drawer .lean').evaluateAll(nodes =>
+    Object.fromEntries(nodes.map(el => [el.querySelector('.ok').textContent, el.innerText])));
+  for (const [kind, phrases] of Object.entries(claims)) {
+    const wrong = phrases.filter(phrase => !isDeepStrictEqual(
+      Object.keys(boxes).filter(k => boxes[k].includes(phrase)), [kind.toUpperCase()]));
+    eq(lang + ' claims exclusive to ' + kind, wrong, []);
+  }
+  check(lang + ' MODEL excludes thermal bound', !/Landauer|兰道尔|热浴|thermal|ln\s*2|散热下界/i.test(boxes.MODEL));
+}
+
+async function heat(p, label, erase = true) {
+  const s = await state(p);
+  eq(label + ' phase map', [s.erase, s.map.size, s.map.pairs, s.map.lost, await p.textContent('#result')],
+    erase ? [true, 32, 32, 1, '64 → 32 · 32 × (2 → 1) · 1 bit'] : [false, 64, 0, 0, '64 → 64 · 0 × (2 → 1) · 0 bit']);
+}
+
 async function interactions() {
   eq('No theorem links', await page.locator('[data-lean-gid]').count(), 0);
   eq('Evidence tiers', await page.locator('#drawer .lean').evaluateAll(boxes =>
@@ -249,6 +330,7 @@ async function interactions() {
       s.getAttribute('aria-label'), s.dataset.ariaEn]);
     eq(lang + ' stage ARIA', aria, ['region', 'a d w s + - r', lang === 'zh' ? '十二位动力学三维舞台' : '3D stage for twelve-bit dynamics', '3D stage for twelve-bit dynamics']);
     await click('#infoBtn');
+    await evidence(lang);
     if (lang === 'en') eq('English drawer', await cjkLeftovers(page), []);
     await page.keyboard.press('Escape');
     eq(lang + ' Escape restores focus', await page.evaluate(() => document.activeElement.id), 'infoBtn');
@@ -279,7 +361,7 @@ async function interactions() {
     await page.selectOption('#gate', String(gate));
     await settle(page);
     const s = await state(page);
-    eq('Gate ' + gate, [s.seed, s.force, s.back, s.check], [45 + 64 * gate, [0, 7, 6, 5][i], s.seed, { images: 4096, recovered: 4096 }]);
+    eq('Gate ' + gate, [s.seed, s.force, s.back, s.check], [45 + 64 * gate, [0, 7, 6, 5][i], 45 + 64 * gate, { images: 4096, recovered: 4096 }]);
   }
   check('Inverse displayed', (await click('#inverse')).inverse && (await page.textContent('#caption')).includes('Φ⁻¹'));
   eq('Full fixed point control', (await click('#rest')).next, 2688);
@@ -287,9 +369,11 @@ async function interactions() {
   for (const seed of [2712, 2714]) {
     const s = await click('[data-seed="' + seed + '"]');
     eq('Displayed spectrum ' + seed, s.fan.hits, seed === 2712 ? [4, 4, 4, 4, 12, 12, 12, 12] : Array(8).fill(8));
-    check('Spectrum visible ' + seed, (await page.textContent('#result')).includes(s.fan.hits.join(' ')));
+    eq('Spectrum visible ' + seed, await page.textContent('#result'), seed === 2712 ?
+      '64/64 · 8/8 · [4 4 4 4 12 12 12 12]' : '64/64 · 8/8 · [8 8 8 8 8 8 8 8]');
   }
   await click(preset(3));
+  await heat(page, 'Selected preset');
   for (const erase of [1, 0]) {
     const { map } = await click('[data-erase="' + erase + '"]');
     eq('Image and collision counts ' + erase, [map.size, map.pairs, map.lost], erase ? [32, 32, 1] : [64, 0, 0]);
@@ -297,15 +381,28 @@ async function interactions() {
   }
   const well = await click(preset(4));
   eq('Weight and refresh spectra', [well.weights, well.rates], [[1, 6, 15, 20, 15, 6, 1], [14, 7, 4, 3, 2, 2, 2]]);
-  for (const [d, expected] of [[0, 14], [1, 7], [63, 2]]) {
+  for (const [d, expected, trail] of [[0, 14, '3 → 5 → 5 → 3 → 0 → 3 → 5'],
+    [1, 7, '3 → 5 → 5 → 2 → 4 → 0 → 5'], [63, 2, '3 → 5 → 6 → 5 → 1 → 2 → 1']]) {
     const s = await setRange('#delta', d);
     eq('Clock Δ=' + d, s.rate, expected);
-    check('Visible refresh and trajectory ' + d, (await page.textContent('#caption')).includes('= ' + expected) &&
-      (await page.textContent('#result')).includes(s.path.map(h => Math.floor(h / 8) % 8).join(' → ')));
+    eq('Visible trajectory ' + d, await page.textContent('#result'), 'n₀…₆  ' + trail);
+    check('Visible refresh ' + d, (await page.textContent('#caption')).endsWith('= ' + expected));
   }
   eq('Rewind', (await click('#rew')).delta, 0);
   eq('Step', (await click('#step')).delta, 1);
   eq('Scan', (await setRange('#lam', 37)).delta, 37);
+  check('Playback advances the rail before pause', await playsAfter(page, () => page.click('#play')));
+  await pause(page);
+  const paused = await state(page);
+  check('Paused after real advancement', !paused.playing && paused.delta > 37);
+  await page.locator('#lam').evaluate(input => {
+    input.step = 'any';
+    input.value = '18.6';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.step = '1';
+  });
+  eq('Paused fractional display', [(await state(page)).delta, await page.textContent('#tau')], [19, 'Δ 19']);
+  eq('Next distinct step', [(await click('#step')).delta, await page.textContent('#tau')], [20, 'Δ 20']);
   const home = await camera(page);
   for (const key of ['d', 'w', '+']) {
     await page.locator('#stage').press(key);
@@ -341,7 +438,91 @@ async function offscreenClock() {
     const sc = window.TRV.solids[0];
     return [window.FEISTEL12_DEBUG.state.delta, sc.parked(), sc.contexts];
   }), [delta + 1, true, contexts]);
+  // Hold one real shader preparation across the observer's offscreen verdict.
+  const race = await p.evaluate(async () => {
+    const { kit, solids: [sc] } = window.TRV;
+    const { WebGLRenderer } = await import(new URL('vendor/three.module.min.js', kit.src).href);
+    const proto = WebGLRenderer.prototype;
+    let release;
+    const hold = new Promise(resolve => { release = resolve; });
+    Object.defineProperty(proto, 'compileAsync', {
+      configurable: true,
+      set(compile) {
+        Object.defineProperty(this, 'compileAsync', { value: async (...args) => {
+          await hold;
+          return compile.apply(this, args);
+        } });
+      }
+    });
+    const intersection = () => new Promise(resolve => {
+      const observer = new IntersectionObserver(([entry]) => {
+        observer.disconnect();
+        requestAnimationFrame(() => resolve(entry.isIntersecting));
+      });
+      observer.observe(sc.el);
+    });
+    try {
+      window.scrollTo(0, 0);
+      await intersection();
+      kit.flush();
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      const visible = await intersection();
+      const busy = sc.el.getAttribute('aria-busy');
+      release();
+      await kit.ready();
+      kit.flush();
+      return [visible, busy, sc.parked(), sc.contexts];
+    } finally {
+      release();
+      delete proto.compileAsync;
+    }
+  });
+  eq('Context parks after offscreen shader completion', race, [false, 'true', true, contexts + 1]);
   await p.context().close();
+}
+
+async function comparisons(p, i) {
+  const stop = async (key, value) => {
+    const sel = '#stops [data-' + key + '="' + value + '"]';
+    const s = await click(sel, p);
+    eq(key + ' ' + value + ' pressed', await p.getAttribute(sel, 'aria-pressed'), 'true');
+    return s;
+  };
+  if (i === 0) {
+    eq('Embedded write rejected', (await stop('tamper', 1)).lock.accepted, false);
+    eq('Embedded private write', (await stop('tamper', 0)).lock.accepted, true);
+  } else if (i === 1) {
+    for (const [mode, transition] of ['45 → 1389', '1389 → 4053', '2733 → 2717', '4077 → 5'].entries()) {
+      await stop('mode', mode);
+      check('Embedded gate ' + mode, (await p.textContent('#caption')).endsWith('Φ ' + transition));
+    }
+    await stop('mode', 0);
+    for (const inverse of [1, 0]) {
+      await stop('inverse', inverse);
+      eq('Direction of whole and inner word ' + inverse, [await p.textContent('#caption'), await p.textContent('#result')],
+        inverse ? ['00 · Inertia · Φ⁻¹ 1389 → 45', '4096 / 4096 · Δ 0 · u 21 → 0'] :
+          ['00 · Inertia · Φ 45 → 1389', '4096 / 4096 · Δ 0 · u 0 → 21']);
+    }
+  } else if (i === 2) {
+    for (const seed of [2714, 2712]) {
+      await stop('seed', seed);
+      await stop('tick', 1);
+      eq('First step ' + seed, await p.textContent('#result'), 'Tick 1 · 64 → 1 · n′ = ' + (seed === 2712 ? 5 : 7));
+      await stop('tick', 2);
+      eq('Second step ' + seed, await p.textContent('#result'), seed === 2712 ?
+        '64/64 · 8/8 · [4 4 4 4 12 12 12 12]' : '64/64 · 8/8 · [8 8 8 8 8 8 8 8]');
+    }
+  } else if (i === 3) {
+    for (const erase of [0, 1]) {
+      await stop('erase', erase);
+      await heat(p, 'Embedded ' + erase, !!erase);
+      await pixels(p, 'Embedded ' + erase);
+    }
+  } else {
+    for (const [d, rate] of [[0, 14], [1, 7], [13, 3], [63, 2]]) {
+      eq('Embedded budget Δ ' + d, (await stop('delta', d)).rate, rate);
+    }
+  }
 }
 
 async function devices() {
@@ -356,14 +537,26 @@ async function devices() {
         const label = [lang, width, i].join(' ');
         eq(label + ' reduced motion', [s.card, s.playing], [id, false]);
         await layout(p, label, figure);
+        if (width === 334 && lang === 'en') await comparisons(p, i);
       }
       await p.context().close();
     }
   }
-  for (const [i, id] of cards.entries()) {
-    const p = await openStill(T, BOOK, ID, id, 'en');
+  const fig = await T.open(BOOK, ID, '?embed=1&lang=en&preset=' + cards[3], { viewport: { width: 390, height: 500 } });
+  await settle(fig);
+  await heat(fig, 'Direct figure load');
+  await fig.context().close();
+  const cover = await T.open(BOOK, ID, '?thumb=1', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+  await cover.evaluate(() => window.TRV_THUMB());
+  await settle(cover);
+  await pixels(cover, 'Cover', true);
+  await cover.context().close();
+  for (const lang of ['zh', 'en']) for (const [i, id] of cards.entries()) {
+    const p = await openStill(T, BOOK, ID, id, lang);
     const s = await state(p);
-    eq('Still ' + id, [s.card, s.delta, s.playing], [id, [18, 0, 17, 27, 13][i], false]);
+    eq(lang + ' still ' + id, [s.card, s.delta, s.playing], [id, [18, 0, 17, 27, 13][i], false]);
+    if (i === 3) await heat(p, lang + ' print');
+    await pixels(p, lang + ' still ' + i, true);
     await p.context().close();
   }
 }

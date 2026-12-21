@@ -95,7 +95,9 @@ function rate(w) {
 const weights = Array(7).fill(0);
 for (const d of words) weights[popcnt6(d)]++;
 const rates = range(7).map(rate);
-const { kit, L, palette: P } = window.TRV;
+const { kit, L, palette } = window.TRV;
+const wireColor = key => getComputedStyle(document.documentElement).getPropertyValue('--wire-' + key).trim();
+const P = { ...palette, blue: wireColor('blue'), violet: wireColor('violet'), ink: wireColor('ink') };
 const { add, scale } = kit.v3;
 const $ = id => document.getElementById(id);
 const text = (id, value) => { $(id).textContent = value; };
@@ -277,6 +279,10 @@ function fan({ pos, size, box, select }) {
   sc.bead(pos(start), { color: P.blue, r: size(.083) });
   sc.arrow(pos(start), pos(center), { color: P.blue, width: size(.058), headSize: size(.24) });
   sc.bead(pos(center), { color: P.blue, r: size(.11) });
+  if (state.tick === 1) {
+    select(center);
+    return;
+  }
   for (const i of range(8)) {
     const active = i === data.octant, color = active ? P.amber : P.violet;
     const p = vertex(i);
@@ -344,8 +350,8 @@ function trend() {
     values = range(12).map(i => bits >> i & 1);
     colors = values.map((_, i) => i >= 6 ? P.violet : i < 3 && state.tamper ? P.magenta : P.blue);
   } else if (card === FAN) {
-    values = data.fan.hits;
-    selected = data.octant;
+    selected = state.tick === 1 ? now3Of(data.next) : data.octant;
+    values = state.tick === 1 ? range(8).map(i => i === selected ? data.fan.common : 0) : data.fan.hits;
   } else if (card === HEAT) {
     values = data.map.counts;
     selected = data.map.image[delta];
@@ -399,7 +405,7 @@ function summarize() {
     const label = L(...gateNames[u & 3]);
     const round = check.recovered + ' / 4096';
     present(label + ' · ' + (inverse ? 'Φ⁻¹ ' + back : 'Φ ' + forward),
-      round + ' · ' + d + ' · u ' + u + ' → ' + inner,
+      round + ' · ' + d + ' · u ' + (inverse ? inner + ' → ' + u : u + ' → ' + inner),
       'h ⊕ h′ = ' + binary(seed ^ next, 12), [
         [L('逆向复原', 'Recovered'), round],
         ['Φ', forward], ['Φ⁻¹', back],
@@ -410,6 +416,17 @@ function summarize() {
         'At E = Δ = 0, (5,5,0) holds its spatial pair for one tick while the core cycles 0 → 21 → 63 → 0. All twelve bits of (0,0,42) stay fixed.'),
       check.images === 4096 ? L('整个状态可逆，丢失 0 位。', 'The full state is reversible. Zero bits lost.') : L('出现碰撞', 'Collision'));
   } else if (card === FAN) {
+    if (state.tick === 1) {
+      present('h₀ ' + seed + ' · ' + motion + ' · ' + d,
+        L('第一拍', 'Tick 1') + ' · ' + fan.common + ' → 1 · n′ = ' + now,
+        'n′ = ' + now, [
+          [L('空间轨迹', 'Spatial path'), motion],
+          [L('首拍重合', 'Same first step'), fan.common + ' / 64'],
+          ['u′', inner, 'v']
+        ], L('改写发生在计算公开位之后。', 'The rewrite happens after the public step.'),
+        'n′ = ' + publicStep);
+      return;
+    }
     const hits = fan.hits.join(' ');
     present('h₀ ' + seed + ' · ' + motion + ' → ' + octant + ' · ' + d,
       fan.common + '/64 · ' + fan.directions + '/8 · [' + hits + ']', hits, [
@@ -422,19 +439,19 @@ function summarize() {
       'n″ = ' + n + ' ⊕ ' + selfForce3(now, inner) + ' = ' + octant);
   } else if (card === HEAT) {
     const count = '64 → ' + map.size;
-    present(erase ? 'u ↦ u & 0x3E' : 'u ↦ R₄₂(u ⊕ Δ) · ' + d,
+    present(erase ? L('均匀输入', 'Uniform input') + ' · u ↦ u & 0x3E' : 'u ↦ R₄₂(u ⊕ Δ) · ' + d,
       count + ' · ' + map.pairs + ' × (2 → 1) · ' + map.lost + ' bit', count, [
         [L('输入与像', 'Inputs and images'), count],
         [L('碰撞对数', 'Collision pairs'), map.pairs, erase ? 'm' : ''],
         [L('信息损失', 'Information lost'), map.lost + ' bit'],
         [L('选中输入 u = Δ', 'Selected input u = Δ'), delta + ' → ' + map.image[delta], 'wide a'],
         [L('等温散热下界', 'Isothermal heat bound'), map.lost + ' × kᵦT ln 2', 'wide']
-      ], L('品红射线穿过喉口 42，表示均匀输入下擦除的热代价。', 'Magenta rays through throat 42 represent the reset cost for uniform inputs.'),
+      ], L('品红线连接合并的输入。射线示意可逆模型中被转存的位，未测算热流。', 'Magenta lines pair the merged inputs. Rays suggest where a reversible model could route the bit. Heat flow is uncalibrated.'),
       L('逐一统计 64 个输入的像。', 'Image counts cover all 64 inputs.'));
   } else {
     const trail = path.map(now3Of).join(' → ');
     present(d + ' · w = ' + w + ' · ⌊14 / ' + (1 + w) + '⌋ = ' + rate,
-      'n₀…₆  ' + path.map(now3Of).join(' → '), weights.join(' '), [
+      'n₀…₆  ' + trail, weights.join(' '), [
         [L('每轮刷新', 'Refreshes per budget'), rate + ' / 14'],
         [L('改写位数', 'Hamming weight'), w],
         [L('缺帧', 'Skipped frames'), 14 - rate, 'm'],
@@ -448,7 +465,8 @@ function summarize() {
 }
 
 const paint = kit.painter(() => {
-  if (stageVisible()) {
+  // The frame after shader preparation lets kit.solid park a live offscreen context.
+  if (stageVisible() || !sc.parked()) {
     sc.begin();
     scenes[state.card](viewport());
     sc.end();
@@ -488,8 +506,23 @@ function render(delta) {
   text('external', state.ext);
   handle.setAttribute('aria-valuenow', delta);
   handle.setAttribute('aria-valuetext', delta + ' / 63 · ' + binary(delta));
-  $('tamper').setAttribute('aria-pressed', state.tamper);
-  $('inverse').setAttribute('aria-pressed', state.inverse);
+  if (state.card === RACK) {
+    $('tamper').setAttribute('aria-pressed', state.tamper);
+    writes.set(+state.tamper, true);
+  } else if (state.card === WIRE) {
+    const word = inner6Of(state.seed);
+    $('gate').value = word;
+    $('inverse').setAttribute('aria-pressed', state.inverse);
+    modes.set(word & 3, true);
+    direction.set(+state.inverse, true);
+  } else if (state.card === FAN) {
+    seeds.set(state.seed, true);
+    ticks.set(state.tick, true);
+  } else if (state.card === HEAT) {
+    maps.set(+state.erase, true);
+  } else {
+    budgets.set(delta, true);
+  }
   for (const b of $('bits').children) {
     const bit = delta >> Number(b.dataset.bit) & 1;
     b.textContent = bit;
@@ -497,14 +530,20 @@ function render(delta) {
   }
   paint();
 }
-const seeds = kit.chips($('seeds'), 'seed', value => {
-  state.seed = Number(value);
+function compare(key, value) {
+  state[key] = value;
   seek(state.delta);
+}
+const writes = kit.chips($('writes'), 'tamper', v => compare('tamper', v === '1'));
+const modes = kit.chips($('modes'), 'mode', v => compare('seed', pack12(5, 5, 21 * v)));
+const direction = kit.chips($('direction'), 'inverse', v => compare('inverse', v === '1'));
+const seeds = kit.chips($('seeds'), 'seed', v => compare('seed', Number(v)));
+const ticks = kit.chips($('ticks'), 'tick', v => {
+  compare('tick', Number(v));
+  localize();
 });
-const maps = kit.chips($('maps'), 'erase', value => {
-  state.erase = value === '1';
-  seek(state.delta);
-});
+const maps = kit.chips($('maps'), 'erase', v => compare('erase', v === '1'));
+const budgets = kit.chips($('budgets'), 'delta', v => seek(Number(v)));
 for (const i of range(6).reverse()) {
   const b = document.createElement('button');
   b.className = 'chip';
@@ -520,22 +559,19 @@ $('ext').addEventListener('input', e => {
   seek(state.delta);
 });
 for (const key of ['tamper', 'inverse']) {
-  $(key).addEventListener('click', () => {
-    state[key] = !state[key];
-    seek(state.delta);
-  });
+  $(key).addEventListener('click', () => compare(key, !state[key]));
 }
 $('gate').addEventListener('change', e => {
-  state.seed = pack12(5, 5, +e.target.value);
-  seek(state.delta);
+  compare('seed', pack12(5, 5, +e.target.value));
 });
 $('rest').addEventListener('click', () => {
   state.seed = pack12(0, 0, 42);
-  $('gate').value = '42';
   state.ext = 0;
   seek(0);
 });
 $('rew').addEventListener('click', () => seek(0));
+// Step from the displayed integer for both the transport and the clock's arrow keys.
+clock.stepBy = k => seek(state.delta + k);
 $('step').addEventListener('click', () => clock.stepBy(1));
 
 let drag;
@@ -598,10 +634,12 @@ function localize() {
   const config = presets[state.card];
   text('title', L(...config.title));
   text('question', L(...config.question));
-  $('legend').innerHTML = config.legend.map(([c, zh, en]) =>
+  const legend = state.card === FAN && state.tick === 1 ? config.legend.slice(0, 1) : config.legend;
+  $('legend').innerHTML = legend.map(([c, zh, en]) =>
     '<span><i class="sw box ' + c + '"></i>' + L(zh, en) + '</span>').join('');
   $('gate').replaceChildren(...gateNames.map((label, i) => new Option(L(...label) + ' · ' + i * 21, i * 21)));
   $('gate').value = inner6Of(state.seed);
+  for (const b of $('modes').children) b.setAttribute('aria-label', L(...gateNames[b.dataset.mode]));
   for (const b of document.querySelectorAll('button[aria-label]')) b.title = b.getAttribute('aria-label');
   $('inverse').title = L('反向还原', 'Trace the inverse');
   summarize();
@@ -614,14 +652,15 @@ const cards = kit.cards($('presets'), {
   onPick(card) {
     clock.pause();
     Object.assign(state, { card, seed: card === WIRE ? pack12(5, 5, 0) : pack12(0, 3, 42),
-      ext: 0, inverse: false, tamper: false, erase: false });
+      ext: 0, inverse: false, tamper: false, erase: card === HEAT, tick: 2 });
     $('locks').hidden = card !== RACK;
     $('gates').hidden = card !== WIRE;
     $('boundary').hidden = card !== RACK && card !== WIRE;
-    $('seeds').hidden = card !== FAN;
+    $('writes').hidden = card !== RACK;
+    $('modes').hidden = $('direction').hidden = card !== WIRE;
+    $('seeds').hidden = $('ticks').hidden = card !== FAN;
     $('maps').hidden = card !== HEAT;
-    seeds.set(state.seed, true);
-    maps.set(0, true);
+    $('budgets').hidden = card !== WELL;
     reset(opening ? 0 : 220);
     seek(presets[card].still);
     localize();

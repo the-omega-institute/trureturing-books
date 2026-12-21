@@ -1,5 +1,7 @@
-/* Blue stays distinct from the amber selection at antialiased edges. */
-#stage .sw.cy { background: var(--tr-blue); }
+/* Keep red at least as strong as green in every blend of lit materials. */
+:root { --wire-blue: #5858ff; --wire-violet: #c28cff; --wire-ink: #eeecff; }
+#stage .sw.cy { background: var(--wire-blue); }
+#stage .sw.vi { background: var(--wire-violet); }
 body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 .brand .crumb { text-transform: none; }
 .brand h1 { margin: 0; font: 700 23px/1.2 var(--font-display); letter-spacing: 0; }
@@ -36,6 +38,18 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 #stage .handle:focus-visible { outline-offset: 2px; }
 :root:is([data-shot], [data-thumb-mode]) #stageHandle { display: none; }
 .lab .strip { height: 98px; order: 1; }
+/* Keep comparisons between the scene and tour, including in a cited figure. */
+#stops { display: flex; justify-content: center; height: auto; gap: 10px; order: 0; }
+#stops > div:not([hidden]) { display: flex; flex: 1; gap: 4px; max-width: 540px; }
+#stops .chip {
+  flex: 1; min-height: 36px; padding: 4px 2px; letter-spacing: 0;
+  text-transform: none; font: 600 12px/1.25 var(--font-body);
+}
+#stops .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); box-shadow: none; }
+#stops small { display: block; font: 11px/1.3 var(--font-data); }
+#stops #modes .chip, #stops #seeds .chip, #stops #budgets .chip { font-family: var(--font-data); }
+:root[data-embed][data-figure] .lab #stops { display: flex !important; }
+:root:is([data-shot], [data-thumb-mode]) #stops { display: none; }
 .lab .strip canvas { height: 66px; flex: 1; }
 .lab .strip .head h2, .lab .tour .what b { letter-spacing: 0; font-size: 12px; text-transform: none; }
 #summary { font: 12px var(--font-data); color: var(--ink); }

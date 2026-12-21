@@ -654,7 +654,8 @@
       "tools/tbook/model.py",
       "tools/tbook/paths.py",
       "tools/tbook/summary.py",
-      "tools/tbook/viz.py"
+      "tools/tbook/viz.py",
+      "@lean-links"
     ],
     "formula42-bare-coproduct-and-staircase-sandbox.test.mjs": [
       "@citations",
