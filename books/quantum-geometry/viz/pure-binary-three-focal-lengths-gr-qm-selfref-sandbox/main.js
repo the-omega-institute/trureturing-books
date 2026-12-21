@@ -92,7 +92,7 @@ const scenes = [
     note: ['基准预算 B = 10 下，空载与满载的刷新比为 10 : 1。满载侧滞后 9 帧，波前向它偏转。',
       'At the benchmark budget B = 10, vacuum and full load have a 10 : 1 refresh ratio. A 9-frame lag bends the front toward the loaded side.'] },
   { max: 1, end: 10, still: 10, cam: [-0.5, 0.38, 1], control: ['路径 6 的符号', 'Sign of path 6'],
-    note: ['两条路径抵达 100。异号抵消，同号相加。', 'Two paths reach 100. Opposite signs cancel and equal signs add.'] },
+    note: ['两条路径抵达角 1 (1,0,0)。异号抵消，同号相加。', 'Two paths reach corner 1 (1,0,0). Opposite signs cancel and equal signs add.'] },
   { max: 100, end: 100, still: 100, cam: [-0.58, 0.44, 1], control: ['收束进度', 'Fold progress'],
     note: ['56 条跳跃退入背景。再拍一次，八个静态点不变。', '56 jumps recede. A second photo keeps the same eight points.'] },
   { max: 4095, end: 11, still: 11, cam: [-0.24, 1.06, 1], control: ['十二位字', '12-bit word'],
@@ -100,6 +100,7 @@ const scenes = [
   { max: 4095, end: 2, still: 2, cam: [-0.12, 1.17, 1], control: ['十二位字', '12-bit word'],
     note: ['同一串位同时决定负载、跳跃和逻辑门。', 'One word determines load, jump and gates together.'] }
 ];
+const mixed = report(words.map(w => w === 3 ? 3 : w === 2 ? 1 : w === 6 ? -1 : 0));
 const state = { card: 0, h: wordAtLoad(9), phase: -1, t: 0 };
 function value() {
   return [hidden9Load(state.h), Number(state.phase > 0), state.t, state.h, state.h][state.card];
@@ -107,8 +108,7 @@ function value() {
 function sample() {
   const s = read(state.h);
   const paths = words.map(w => w === 2 ? 1 : w === 6 ? state.phase : 0);
-  const psi = words.map(w => bit(s.h, w % 12) ? 1 : -1);
-  return { ...s, amplitude: interfereAtNow3(paths, targetNow3), report: report(psi),
+  return { ...s, amplitude: interfereAtNow3(paths, targetNow3), report: mixed,
     lag: 10 - s.frames, track: frames(s.load, state.t), lens: Math.min(2, state.t) };
 }
 
@@ -350,13 +350,13 @@ function content(s) {
       title: 'QM · ' + photos.length + ' + ' + jumps.length + ' = ' + words.length,
       result: '(+1, ' + signed + ') → ' + s.amplitude + '   ' + comm,
       legend: [['cy', '2 · +1'], [phase < 0 ? 'mg' : 'cy', '6 · ' + signed], ['vi', L('跳跃', 'Jumps')]],
-      rows: [[L('到达 100', 'At 100'), '+1 ' + signed + ' = ' + s.amplitude],
+      rows: [[L('角 1 (1,0,0)', 'Corner 1 (1,0,0)'), '+1 ' + signed + ' = ' + s.amplitude],
         ['w = 2', '000 → 100'], ['w = 6', '010 → 100'], ['ZX|0⟩₂', zx[2]], ['XZ|0⟩₂', xz[2]],
         ['[Z_static, X_jump]|0⟩₂', residual[2] + ' ≠ 0', 'wide']],
       detail: L('八个角各有一张静态照片，另有七条通往别处的路径。', 'Every corner has one static photo and seven jumps to other corners.'),
       num: L('Z_static 只反转跳跃的符号，X_jump 翻转位 1。两算符在 |0⟩ 上非对易。',
         'Z_static negates jumps. X_jump flips bit 1. The two operators do not commute on |0⟩.'),
-      model: L('正负号代表两种相位。振幅的和不是概率。', 'Signs represent two phases. Their sum is a signed amplitude.')
+      model: L('离散干涉用正负号表示两种相位。求和得到带符号振幅。', 'Discrete interference uses two signs for the phases. Their sum is a signed amplitude.')
     },
     {
       title: 'Π · 64 → 8 · ' + t + '%',
@@ -364,8 +364,8 @@ function content(s) {
       legend: [['cy', L('照片', 'Photos')], ['vi', L('喉口 42', 'Throat 42')]],
       rows: [['‖ψ‖² = ‖Πψ‖² + ‖(I−Π)ψ‖²', gram], [L('保留', 'Kept'), photos.length],
         [L('退入背景', 'Hidden'), jumps.length], ['Π(Π(ψ))', idempotent ? 'Π(ψ)' : '≠ Π(ψ)'],
-        [L('报告', 'Report'), tuple(xyz(s.pixel))]],
-      detail: L('把十二位循环铺到 64 槽，1 取 +1，0 取 −1。', 'Repeat the word across 64 slots. A one contributes +1 and a zero contributes −1.'),
+        [L('保留的角', 'Retained corner'), tuple(xyz(now3(3)))]],
+      detail: 'ψ = 3|3⟩ + |2⟩ − |6⟩ · Πψ = 3|3⟩',
       num: L('只保留过去等于现在的槽。逐项比较两次投影。', 'Keep slots whose endpoints match. Compare both projections entry by entry.'),
       model: L('收束动画把跳跃送入九位背景。整数读数比较投影前后。', 'The fold sends jumps into the nine-bit background. The counts compare the exact endpoints.')
     },
@@ -413,12 +413,24 @@ function content(s) {
 const paint = kit.painter(() => {
   const s = sample();
   content(s);
-  sc.begin();
-  [drawMesh, drawJumps, drawJumps, drawGears, drawTurret][state.card](layout(), s);
-  sc.end();
+  if (stageVisible()) {
+    sc.begin();
+    [drawMesh, drawJumps, drawJumps, drawGears, drawTurret][state.card](layout(), s);
+    sc.end();
+  }
   strip(s);
 }, [stage, $('trace'), $('legend'), $('stageTitle').parentElement]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
+// kit.cards calls refresh even after the deck has scrolled the stage away.
+// Use normal painting so the embed observer retains control of WebGL.
+function stageVisible() {
+  const r = stage.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+}
+sc.refresh = () => { if (stageVisible()) paint(); };
+if (!TRV.embed && window.IntersectionObserver) {
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
+}
 const clock = kit.clock({
   range: $('lam'), rangeStep: 1, play: $('play'), label: $('tau'), max: 10,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',

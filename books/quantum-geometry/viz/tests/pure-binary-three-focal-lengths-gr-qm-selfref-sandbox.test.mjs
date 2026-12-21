@@ -33,6 +33,51 @@ const select = async (p, i) => {
   await settled(p);
 };
 
+async function offscreenPreset() {
+  const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
+    viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
+  });
+  await settle(p);
+  const preset = PRESETS[1];
+  const button = p.locator('[data-preset="' + preset + '"]');
+  const stage = p.locator('#stage');
+  const intersection = () => stage.evaluate(el => new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      observer.disconnect();
+      resolve(entry.isIntersecting);
+    });
+    observer.observe(el);
+  }));
+  const renderer = () => stage.evaluate(el => {
+    const sc = window.TRV.solids[0];
+    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts];
+  });
+  await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('334×500 full embed scrolled past the stage', !(await intersection()));
+  const [above, parked, contexts] = await renderer();
+  check('Visible frame parked before the preset click', above && parked && contexts > 0);
+  await button.click();
+  await settle(p);
+  const selected = await state(p);
+  equal('Offscreen preset click changes state without recreating WebGL',
+    [selected.preset, selected.t, ...await renderer()], [preset, 10, true, true, contexts]);
+  await p.locator('#lam').evaluate(input => {
+    input.value = '4';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await settle(p);
+  equal('Offscreen clock changes state without recreating WebGL',
+    [(await state(p)).t, ...await renderer()], [4, true, true, contexts]);
+  await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('Stage re-enters the viewport', await intersection());
+  await settle(p);
+  const resumed = await state(p);
+  equal('One context resumes the latest preset and clock',
+    [resumed.preset, resumed.t, ...await renderer()], [preset, 4, false, false, contexts + 1]);
+  await p.context().close();
+}
+
+await offscreenPreset();
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
 const audit = await page.evaluate(() => window.FOCAL_DEBUG.audit);
@@ -98,6 +143,12 @@ check('No formalization claims', !/Lean|22\s*(?:条声明|declarations)/i.test(
 const argued = await page.locator('#drawer .lean.argued .en').textContent();
 check('Literature boundaries', ['Einstein','Gordon','Heisenberg','Feynman','Lüders','Zurek','Shannon','Sheffer',
   'von Neumann','Wheeler','It from Bit','Page & Wootters'].every(name => argued.includes(name)));
+for (const [lang, interference, born] of [['zh','离散干涉','玻恩测度'], ['en','Discrete interference','Born measure']]) {
+  const model = await page.locator('#drawer .lean.model .' + lang).textContent();
+  const open = await page.locator('#drawer .lean.open .' + lang).textContent();
+  check(lang + ' discrete model and open continuum questions',
+    model.includes(interference) && open.includes('U(1)') && open.includes(born));
+}
 check('Open problem', (await page.locator('#drawer .lean.open').textContent())
   .includes('prob-ch39-pure-binary-focal-continuum-lorentz-born-and-backreaction'));
 
@@ -192,6 +243,8 @@ for (const [i, preset] of PRESETS.entries()) {
   const moved = await state();
   check(preset + ' drag moves input', moved.value > 0 && moved.value === Number(await page.inputValue('#dial')));
   equal(preset + ' drag leaves orbit unchanged', moved.camera, cam);
+  equal(preset + ' diagonal crossing follows the initial axis',
+    await diagonalDrag(h, [[48,47], [96,96], [144,145]]), [0.2, 0.4, 0.6].map(f => Math.round(f * max)));
   if (i === 2) {
     // On the desktop stage each 24 px advances the 0–100 fold by 10.
     equal('Equal diagonal start and repeated crossings keep moving right',
@@ -224,9 +277,12 @@ for (const [i, preset] of PRESETS.entries()) {
     }
   } else if (i === 2) {
     const { report: r } = await state();
-    equal('Norm decomposition under pinching', r.norms, [64,8,56]);
+    equal('Norm decomposition under pinching', r.norms, [11,9,2]);
+    check('Visible mixed-state decomposition', (await page.innerText('#result')).includes('11 = 9 + 2'));
     equal('Exact second application', r.photo, r.twice);
-    check('Orthogonal supports', r.photo.every((a, w) => a * r.lost[w] === 0 && Math.abs(a + r.lost[w]) === 1));
+    equal('Retained photo and discarded paths', [r.photo, r.lost], [
+      range(64).map(w => w === 3 ? 3 : 0), range(64).map(w => w === 2 ? 1 : w === 6 ? -1 : 0)
+    ]);
   } else {
     for (const word of [0, 4095, 2730, 1365, 1638, 1911, 2751, 4032]) {
       await change(page, '#dial', word);
