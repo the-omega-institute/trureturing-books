@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//OBSERVER-IS-TIME · The observer and time">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//OBSERVER-IS-TIME · 观察者与时间</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="foveated-attention-choice-experience-observer-time-sandbox">
+<div class="app lab">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>OBSERVER-IS-TIME</h1>
+      <p class="tagline"><span class="zh">观察窗里的景象每变一次，时间就走一拍。</span><span class="en">Each change inside the window counts as one tick.</span></p>
+    </div>
+    <div class="status">
+      <span>§38.57 / A215</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button><button data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="deck" id="rail" aria-label="实验" data-aria-en="Experiments">
+    <section class="panel sec">
+      <h2><span class="zh">实验</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="foveated-63k-plus-1-unfolding-vs-uniform-64k" aria-pressed="false">
+          <span class="code">01 / 63K + 1</span><span class="cn zh">只展开焦点</span><span class="cn en">Unfold the focus</span>
+        </button>
+        <button class="preset" data-preset="attention-mask-equals-choice-gate-mask-s-xor-42" aria-pressed="false">
+          <span class="code">02 / s ⊕ 42</span><span class="cn zh">注意与选择</span><span class="cn en">Attention and choice</span>
+        </button>
+        <button class="preset" data-preset="stuttering-quotient-twin-paths-on-static-crystal" aria-pressed="false">
+          <span class="code">03 / 0 → 42</span><span class="cn zh">同一终点，两种时长</span><span class="cn en">One end, two durations</span>
+        </button>
+        <button class="preset" data-preset="anatomy-of-42-pure-transition-verb-vs-static-nouns" aria-pressed="false">
+          <span class="code">04 / 101010₂</span><span class="cn zh">42 的三条变轴</span><span class="cn en">Three changes in 42</span>
+        </button>
+        <button class="preset" data-preset="observer-window-coemergence-on-24bit-klein-loop" aria-pressed="false">
+          <span class="code">05 / 0 &lt; W &lt; 24</span><span class="cn zh">观察窗与时间</span><span class="cn en">The observer’s window</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="观察窗与时间的三维实验" data-aria-en="3D experiment with windows and time" aria-keyshortcuts="a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-bl"><output id="result"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+    <nav class="tour" id="tour" aria-label="导览" data-aria-en="Experiment tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
+    </nav>
+  </main>
+  <aside class="side">
+    <section class="panel sec" id="evidence">
+      <button class="chip" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Method and evidence</span></button>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider"></output></label>
+      <input type="range" id="slider" min="0">
+      <div id="focusControls">
+        <label for="focusTarget"><span class="zh">焦点 s</span><span class="en">Focus s</span><output id="focusValue" for="focusTarget"></output></label>
+        <input type="range" id="focusTarget" min="0" max="63">
+      </div>
+      <div id="paths" hidden>
+        <button class="chip" data-path="0"><span class="zh">静止</span><span class="en">Still</span></button>
+        <button class="chip" data-path="1"><span class="zh">直达</span><span class="en">Direct</span></button>
+        <button class="chip" data-path="2"><span class="zh">探索</span><span class="en">Explore</span></button>
+      </div>
+      <p hidden id="controlsHelp"><span class="zh">拖动圆环调节选值。拖动画布或按 A D W S 旋转，+/− 缩放，R 复位。</span><span class="en">Drag the ring to adjust the value. Drag the canvas or use A D W S to orbit, +/− to zoom and R to reset.</span></p>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span> · NUM</h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+  </footer>
+</div>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
+  <section class="sheet">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">观察者与时间</span><span class="en">The observer and time</span> · §38.57 / A215</h2>
+      <button class="chip" id="close" autofocus><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。这里只数有限观察窗内能分辨的变化。</span><span class="en">This visualization is not a proof. It counts changes distinguishable through a finite window.</span></p>
+    <ol>
+      <li><span class="zh">每展开一格，就用 64 格替换它。其余 63 格各自概括一整块。将地址与 s ⊕ 42 异或，焦点 s 就移到 42。</span><span class="en">Opening one cell replaces it with 64. Each of the 63 peripheral cells summarizes a whole block. XOR with s ⊕ 42 puts the focus s at 42.</span></li>
+      <li><span class="zh">十二位门的外六位保留 42，内六位由 42 改写为 s。两次操作翻转同样的位。</span><span class="en">The outer six bits of the gate hold 42. Rewriting the inner six from 42 to s flips the same bits as focusing.</span></li>
+      <li><span class="zh">先与选择量异或，再将每对位按 0 → 1 → 3 → 0 轮换，2 不动。合并相邻重复帧，剩下的相邻变化各算一拍。</span><span class="en">Apply the choice by XOR. Rotate each bit pair through 0 → 1 → 3 → 0, leaving 2 fixed. Merge adjacent repeats and count each remaining change once.</span></li>
+      <li><span class="zh">每对位的低位表示过去，高位表示现在。超立方体的每条边只改变一个位。两位相同的轴静止。</span><span class="en">In each pair the low bit records the past and the high bit records the present. Each hypercube edge flips one bit. Equal bits give a static axis.</span></li>
+      <li><span class="zh">把低六位移到最高壳，途中每对位交换 0 与 3，保留 1 与 2。数满八步包括回到起点的一步。空窗看不到变化，全窗把同一圈的所有起点视作等价。</span><span class="en">Move the low six bits to the top shell, swapping 0 and 3 in each pair while keeping 1 and 2. The eight steps include the return. An empty window sees nothing. A full window identifies all starting points on the same orbit.</span></li>
+    </ol>
+    <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐位枚举 64 个地址，比较三条路径和五种窗宽。</span><span class="en">The page enumerates 64 addresses and compares three paths and five window widths.</span></span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把可分辨的变化数解释为观察者的固有时，是本模型的约定。</span><span class="en">This model defines an observer’s proper time by counting distinguishable changes.</span></span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">多尺度图像与注视点渲染见 Burt &amp; Adelson (1983)–Guenter et al. (2012)。重复步的消去见 Lamport (1983/1994)。参与式观察见 Wheeler (1983/1990)，关系时间与关系解释见 Page &amp; Wootters (1983)、Rovelli (1996)，行为等价见 Rutten (2000)。这些工作提供背景。</span><span class="en">Burt &amp; Adelson (1983)–Guenter et al. (2012) provide context for image pyramids and foveated rendering. Lamport (1983/1994) treats stuttering, Wheeler (1983/1990) participatory observation, Page &amp; Wootters (1983) and Rovelli (1996) relational perspectives, and Rutten (2000) behavioral equivalence.</span></span></div>
+    <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">这个计数与人感知的时长或物理钟的读数有何关系，仍待检验。</span><span class="en">How this count relates to perceived duration or physical clocks remains open.</span></span></div>
+  </section>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
