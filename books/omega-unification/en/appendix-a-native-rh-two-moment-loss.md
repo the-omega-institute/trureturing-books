@@ -103,3 +103,15 @@ $$
 The left and right slopes of $H_b$ are $M-\sum_{d_i\ge\tau}h_i$ and $M-\sum_{d_i>\tau}h_i$, respectively, with only the right slope needed at zero. This accounts for tied deficits, zero weights and zero budget. A minimum exists on $[0,\max_i d_i]$ because the cost is continuous and is nondecreasing beyond that interval. Minimizing over slopes with qualifying cutoffs attains the capped two-moment maximum. [Lean cutoff criterion and attained minimum](https://github.com/the-omega-institute/trureturing/blob/ba56bd9292e268d1882648d9de9f0c9c244abee0/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoff.lean#L300)
 
 For deficits $(0,2,5)$ with weights $(7,3,1)$ and $M=2$, the weight above $2$ is $1$ and the weight at or above $2$ is $4$. Below $2$ the strictly higher deficits have weight at least $4$. Above $2$ the deficits at or above the cutoff have weight at most $1$. The unique cutoff is $2$ and its cost is $7$.
+
+## A finite list of candidate slopes
+
+For the same nonempty finite labelled carrier, let $B$ contain zero and each ratio $(F_i-F_j)/(t_i-t_j)$ from a pair with distinct times. The capped primal maximum equals
+$$
+\min_{b\in B}\min_k H_b(d_k(b)).
+$$
+For $n$ labels there are at most $1+n(n-1)/2$ candidate slopes. Repeated times can still carry different readouts and separate caps. When all times coincide the list contains only zero.
+
+Start from an attained slope and cutoff. Moving the cutoff down to the largest observed deficit at or below it preserves the strict upper weight and can only increase the inclusive upper weight. A deficit of zero is always available. Choose the closest candidate slope to the attaining slope, then reflect that candidate through the attaining slope. Neither endpoint reverses an ordering of the residual lines. With the maximizing residual label and the cutoff label fixed, the cost is affine on the segment, even if new ties occur at its ends. The two end costs are upper bounds on the primal maximum, and their mean equals that maximum. Both therefore attain it. The argument also covers slopes outside the outermost crossings. [Finite slope and cutoff theorem](https://github.com/the-omega-institute/trureturing/blob/e6dbe7b57aeab303df1c8c98af508d28d2056ce8/D5/S3/Geometry/ProbabilityTransport/JointCappedSlope.lean#L176)
+
+At times $(0,1,2)$ with readouts $(0,3,4)$, capacities $(1,1,1)$ and budget $2$, the candidate slopes are $0,1,2,3$. The minimized cutoff costs at those slopes are $4,2,1,2$. With these capacities and budget, the cost at any fixed slope is minimized by the largest deficit and equals the range of the residuals. For $b<2$, the middle residual exceeds the first by $3-b>1$. For $b>2$, it exceeds the last by $b-1>1$. Thus $2$ is the unique optimal slope. The change $(-1/2,1,-1/2)$ conserves both moments and attains the loss $1$.
