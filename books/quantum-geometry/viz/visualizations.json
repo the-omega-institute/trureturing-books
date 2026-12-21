@@ -18827,10 +18827,16 @@
       ],
       "theory": [
         {
-          "label": "§38.51",
-          "label_en": "§38.51",
-          "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html",
-          "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html"
+          "label": "§38.56",
+          "label_en": "§38.56",
+          "href": "../zh/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html",
+          "href_en": "../en/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html"
+        },
+        {
+          "label": "A214",
+          "label_en": "A214",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": []
