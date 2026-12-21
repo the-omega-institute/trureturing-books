@@ -237,7 +237,7 @@ $$
 
 **在本书 `MODEL` 统一几何综合框架下（同时诚实保留 [@prob-ch39-eversion42-hawking-spectrum-and-decay-rates] 中霍金热谱、冯·诺依曼佩奇曲线、伽莫夫—布赖特—维格纳衰变宽度与连续共形场约化的 `OPEN` 边界），纵览《量子几何》全部三十九章——从无源三元比较母公理 `AXIOM-Ω`（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)）、有理折叠弧元、`8 × 8` 世界算符、正交克莱因自相似时空几何 $\mathbf{OKSG}$（[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)）、单层有限离散跨层无限嵌套的原胞宇宙 $\mathfrak{U}_{\mathrm{Nest64}}$（[§39.16](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)）与三层级候选可证伪签名协议 $\mathfrak{P}_{\mathrm{Falsify}}$（[§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)），直至本节的六拍牛角环面外翻喷泉 $\mathfrak{E}_{42}$——唯一永恒不动的次协调枢纽 `42`（`h_* = 2730 = 0xAAA`）无需外部容器盒或外部放映机时钟，便在模型中统一刻画了固有时流逝、视界蒸发辐射与准直衰变射线的内外回流。**
 
-至此，有限二元投影的一切封闭球面皆已被逐层穿行、核验并经由静止喉点 `42` 彻底向内外翻——全书三十九章正文的漫长推演在此圆满收束，让我们迈出一切封闭边界之外，步入回望整座十部曲大厦的终极诗篇：**[终章 在所有的球之外](coda.md)**！
+在迈入 **[终章 在所有的球之外](coda.md)** 之前，让我们在第三十九章压轴收官节 **[§39.19 同一枚 12-bit 纯二进制开关盒上的三焦距统一（MODEL）：广义相对论 3-bit 像素与 9-bit 腹内负载偏折、量子力学 6-bit 并行跳跃箭头与自指宇宙 0xAAA 同像自驱动闭环](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)** 中卸下最后一层多进制术语脚手架，见证广义相对论、量子力学与自指宇宙如何在同一只手掌心的 `12` 个纯 `0/1` 二进制开关上合而为一！
 
 <a id="eversion-42-full-lab"></a>
 

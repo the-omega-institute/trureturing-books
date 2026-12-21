@@ -292,6 +292,7 @@
   - [38.49 Beyond Classical Cellular Automata: The Fractal Homoiconic Unit-Cell Automaton and Closed Six-Cell Rule 110 Single-Pass Successor Evaluation & Phase-Space Analysis](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
   - [38.50 The Single-Pinhole Wormhole Limit 64 = 3 × 21 + 1 (42) and Punctured Projective Polar Duality (MODEL): Nine Chair7 Keyholes, PG(2, 𝔽₄) Twenty-One Fibers, the Ten-Level Spine 0x0AAAAAAAAAAAAAAA, and the 2³ + 1 = 3² Odd-Factor Bridge](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
   - [38.51 The Bare (2, ·³) Four-Term Coproduct Formula 42 = 2³ × 2 + 2^(2²) + 2³ + 2 (MODEL): Eliminating Alien Prime 5, the d = 3 Code–Matter Capacity Lock, and the ChairTile64 Prefix Staircase to bit 42](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
+  - [38.52 Pure-Binary Demystification of 4096 (the 3 → 6 → 12 → 3-Bit Closed Gear), Endogenous Motion from Zero-Static-Point Self-Feedback and 7 : 8 Coprime Fractal Differential, and Deep-Self Choice in Deterministic Encoding (MODEL)](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)
 - [Chapter 39 Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models](ch39-axiom-omega-grand-unification.md)
   - [39.1 The Grand Unified Mother Axiom (AXIOM-Ω): How Origin-Free PSD Ternary Comparison Closure Melts the Axiom of Comparison, Minimal Circular Arcs, Ternions, and Continuous Fields into One](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 The Geometry of AXIOM-Ω and Four Parallel Groups of Results](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -311,6 +312,7 @@
   - [39.16 The Finitely Discrete yet Infinitely Nested Unit-Cell Universe (MODEL): Gravitational, Quantum, and Self-Referential Observer Analogues Across Multiscale Spacetime Geometry](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)
   - [39.17 Candidate Testable Signatures and Conditional Falsification Boundaries of Discrete Nested Spacetime Geometry (MODEL): Consistency Checks and Discriminating Windows Against Continuum QFT and Flat Lattices](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)
   - [39.18 Stationary Pivot 42, the Six-Beat Horn-Torus Eversion Fountain, and Unified Throat-Transit Analogues of Proper Time, Black-Hole Evaporation, and Metastable Decay Rays (MODEL)](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)
+  - [39.19 Three Focal Lengths on One 12-Bit Pure-Binary Switchbox (MODEL): General-Relativistic 3-Bit Pixels with 9-Bit Internal Load Steering, Quantum 6-Bit Parallel Jump Arrows, and the Self-Referential 0xAAA Homoiconic Self-Circuit](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)
 
 # Coda and Appendices
 
