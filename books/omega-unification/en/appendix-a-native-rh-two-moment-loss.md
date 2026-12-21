@@ -179,3 +179,14 @@ The larger cap contains all the original feasible pairs. For the upper bound, ev
 Now let $C$ have positive mass at the lower endpoint $a$ alone. Assume a positive budget and that outgoing secants from $a$ are unbounded above. The equal-moment maximum for $C+E$ tends to zero uniformly as $E(K)$ tends to zero. Indeed, the endpoint cap has slope infimum zero. Choose a fixed trial slope with small $H_C$, then use the cap bound at that slope. Adding positive capacity strictly above $a$ yields a minimizing slope by the two-sign criterion. [Lean endpoint perturbation theorem](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L91)
 
 Every one of those minimizing slopes eventually exceeds any fixed $L$. Choose $t>a$ in $K$ whose secant exceeds $L$. Moving a fixed positive permitted mass from $a$ to $t$ gives a strictly positive payoff even at $L$. That same move gives at least as much payoff for every $b\le L$ and remains feasible under $C+E$. Once the equal-moment maximum falls below this positive bound, no $b\le L$ minimizes the slope objective. At the upper endpoint, secants unbounded below yield the reversed direction. Thus with the square-root readout and an initial cap at $0$ on $[0,1]$, every minimizing slope tends to positive infinity as the added off-endpoint cap vanishes. With $F(t)=\sqrt{1-t}$ and the initial cap at $1$, the direction is negative infinity.
+
+## Exact value for a cap at two endpoints
+
+Let the carrier be $[0,1]$, the continuous readout $F$ be concave, and the cap be $C=c_0\delta_0+c_1\delta_1$ with $c_0,c_1\ge0$. Write $B=\rho/2$ for the common mass limit and $m=\min(B,c_0+c_1)$. At $m=0$ the maximum is zero. For $m>0$ let
+$$
+I_m=\left[\max(0,1-c_0/m),\,\min(1,c_1/m)\right],
+\qquad D(q)=F(q)-(1-q)F(0)-qF(1).
+$$
+The equal-moment maximum is $m\max_{q\in I_m}D(q)$. At a maximizing mean $q$, the addition is $m\delta_q$ and the removal is $m(1-q)\delta_0+mq\delta_1$.
+
+To saturate the mass bound, take a feasible pair with mass $u\le m$. The unused cap has at least $m-u$ of mass. Add the same submeasure of that mass from the unused cap to both sides. This preserves the moment defect and the readout difference. At mass $m$, writing $mq$ for the removal at $1$ gives the interval $I_m$ from the two capacity inequalities. The addition has the same mean $q$, so Jensen's inequality bounds its readout by $mF(q)$. Concentrating the addition at $q$ attains that bound for every feasible mean. A missing endpoint reduces the interval to a point and gives zero gain.
