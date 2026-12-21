@@ -15,6 +15,7 @@ const coords = indices.map((i) => [i & 3, (i >> 2) & 3, i >> 4]);
 const inner = pack(1, 1, 1);
 const socket = pack(2, 2, 2);
 const culDeSac = pack(3, 2, 0);
+
 const directions = [
   { name: '+X', axis: 0, delta: 1, shift: 1n, mask: 0x7777777777777777n },
   { name: '−X', axis: 0, delta: -1, shift: -1n, mask: 0xEEEEEEEEEEEEEEEEn },
@@ -27,6 +28,7 @@ const shift = (word, distance) => distance < 0n ? word >> -distance : word << di
 const has = (word, i) => (word & bit(i)) !== 0n;
 const hex = (word, digits = 16) => '0x' + word.toString(16).toUpperCase().padStart(digits, '0');
 const byte = (word) => hex(word, 2);
+
 function count(word) {
   let size = 0;
   for (; word; word &= word - 1n) size++;
@@ -86,6 +88,7 @@ function race(obstacles) {
   const tape = tapeTrace(obstacles);
   return { obstacles, parallel, tape, obstacleCount: count(obstacles), voxels: count(parallel.final) };
 }
+
 const openObstacles = 0x0000000F0FD000F0n;
 const free = race(0n);
 const maze = { open: race(openObstacles), closed: race(openObstacles | bit(inner)) };
@@ -137,12 +140,15 @@ const octants = offsets.map((offset) => octantMask << BigInt(2 * offset));
 function pextWindow8(word) {
   return windowBits.reduce((value, i, k) => has(word, i) ? value | bit(k) : value, 0n);
 }
+
 function pdepWindow8(value) {
   return windowBits.reduce((word, i, k) => has(value, k) ? word | bit(i) : word, 0n);
 }
+
 function inflateWindowToChild64(value) {
   return octants.reduce((word, octant, k) => has(value, k) ? word | octant : word, 0n);
 }
+
 function reduceChildToWindow8(word) {
   return octants.reduce((value, octant, k) => word & octant ? value | bit(k) : value, 0n);
 }
@@ -178,8 +184,8 @@ const throat = runThroat();
 
 const tileOrigins = [[0, 0], [1, 0], [0, 1], [1, 1]];
 const toTileMask = (words) => words.reduce((mask, word, i) => word === 0n ? mask : mask | bit(i), 0n);
-
 /** Schedule tiles with a local change or an inbound 4 × 4 face halo. Commit the full batch together. */
+
 function runTiles() {
   const ports = tileOrigins.map(([x, y]) => directions.slice(0, 4).flatMap((wall) => {
     const target = [x, y];
@@ -214,7 +220,7 @@ const cardsData = {
   [FREE]: {
     still: 1,
     title: ['自由光锥', 'Free light cone'],
-    note: ['两边读同一轮旧值。左边一个读头逐格写，右边整枚位板推进。', 'Both sides read the previous sweep. The tape head writes one cell while the bitboard advances as a field.'],
+    note: ['两边读同一轮旧值。读头逐格写，位板整场推进。', 'Both sides read the previous sweep. The tape head writes one cell while the bitboard advances as a field.'],
     phases: [['原点种子', 'Seed at the origin'], ['内极亮起', 'Inner pole fires'], ['窗口亮起', 'Window fires'], ['立方体填满', 'Cube fills']],
     model: ['空间扫描、进位依赖和因果深度是本章分解纸带伪时间的三项。', 'The chapter decomposes tape pseudo-time into spatial scans, carry dependencies and causal depth.'],
     legend: ['青色：已到达的格。琥珀色：当前读头。', 'Cyan · reached cells. Amber · tape head.']
@@ -222,9 +228,9 @@ const cardsData = {
   [WALLS]: {
     still: 1,
     title: ['进位与六面边界', 'Carry ripple and six faces'],
-    note: ['左边给全 1 字加一，追踪进位跨过行与层。右边看六面如何挡住错误邻接。', 'Add one to the all-ones word and follow carries across rows and slabs. The six walls stop false neighbors.'],
+    note: ['给全 1 字加一，追踪进位跨过行与层。看六面如何挡住错误邻接。', 'Add one to the all-ones word and follow carries across rows and slabs. The six walls stop false neighbors.'],
     phases: [['逐位进位', 'Carry ripple'], ['边界被屏蔽', 'Guarded faces'], ['整场同一拍', 'One field tick']],
-    model: ['左侧按串行波纹进位器计数。右侧的一拍是一次同步模板更新。', 'The left side counts stages of a ripple adder. One logical tick on the right means a synchronous stencil update.'],
+    model: ['纸带按串行波纹进位器计数。场的一拍是一次同步模板更新。', 'The tape counts stages of a ripple adder. One field tick means a synchronous stencil update.'],
     legend: ['品红：跨轴进位或被截断的边界探测。', 'Magenta · cross-axis carries or rejected boundary probes.']
   },
   [MAZE]: {
@@ -241,17 +247,18 @@ const cardsData = {
     note: ['窗口触发后，子位板绕开受阻八分体，再把占据状态写回父位板。', 'After the window fires, the child skirts the blocked octant and writes its occupancy summary back.'],
     phases: [['父板推进', 'Parent advances'], ['提取并播种', 'Extract and seed'], ['子板三拍', 'Three child ticks'], ['压缩并写回', 'Reduce and deposit']],
     model: ['父子位板通过喉道交换 8 位八分体摘要。同尺度邻块沿共享面交换 16 位。硬件延迟有待测量。', 'Parent and child bitboards exchange an 8-bit octant summary through the throat. Same-scale neighbors exchange 16 bits across a shared face. Hardware latency needs measurement.'],
-    legend: ['紫色：窗口与八分体。品红：子板障碍。', 'Violet · window and octants. Magenta · child obstacle.']
+    legend: ['琥珀框：父窗口。紫框：子种子。品红：障碍。', 'Amber · parent window. Violet · seed. Magenta · wall.']
   },
   [HALT]: {
     still: 1,
     title: ['异或停机与跨块波前', 'XOR halt and tile wavefront'],
-    note: ['左侧比较一次异或和逐格扫描。右侧追踪本地变化与输入面如何唤醒邻块。', 'Compare one XOR with a cell-by-cell scan. Follow local changes and incoming faces as they wake adjacent tiles.'],
+    note: ['比较一次异或和逐格扫描，追踪本地变化与输入面如何唤醒邻块。', 'Compare one XOR with a cell-by-cell scan. Follow local changes and incoming faces as they wake adjacent tiles.'],
     phases: [['最后一拍的差异', 'Last changing tick'], ['扫描固定点', 'Scan the fixed point'], ['队列清空', 'Queue drains']],
     model: ['障碍与外部输入固定时，异或余项为零表示单块稳定。跨块调度还要跟踪面输入。', 'With fixed obstacles and external inputs, a zero XOR remainder means a single tile is stable. Multi-tile scheduling also tracks incoming face updates.'],
     legend: ['琥珀色：扫描格。青色：变化格与面输入。', 'Amber · scan position. Cyan · changed cells and face inputs.']
   }
 };
+
 const presets = Object.keys(cardsData);
 const openNote = [
   '跨寄存器的 DRAM 带宽墙、面交换延迟与 3D-PIM 实现仍待实测。',
@@ -260,6 +267,7 @@ const openNote = [
 
 const boxCorners = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
 const boxFaces = [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+
 function addBox(mesh, center, size) {
   const offset = mesh.vertices.length;
   mesh.vertices.push(...boxCorners.map((point) => point.map((v, i) => center[i] + (v - 0.5) * size)));
@@ -272,21 +280,21 @@ function makeView(preset, progress, pinhole, L) {
     case MAZE: {
       const current = preset === FREE ? free : maze[pinhole ? 'open' : 'closed'];
       const { parallel, tape, obstacles, voxels, obstacleCount } = current;
-      const step = Math.floor(progress * tape.steps);
+      const step = Math.floor(progress * tape.steps + 1e-9);
       const tick = Math.ceil(step / CELLS);
       const head = tapeOrder[Math.max(0, step - 1) % CELLS];
       const word = parallel.words[tick];
-      const phase = tick < parallel.arrivals[inner] || parallel.arrivals[inner] < 0 ? 0 :
+      const phase = parallel.arrivals[inner] < 0 ? Number(tick === parallel.ticks) : tick < parallel.arrivals[inner] ? 0 :
         tick < parallel.arrivals[socket] ? 1 : tick < parallel.ticks ? 2 : 3;
       const hits = [inner, socket, preset === FREE ? CELLS - 1 : culDeSac];
       const milestones = hits.map((i) => 'bit ' + i + ' → ' + (parallel.arrivals[i] < 0 ?
         L('未到达', 'unreached') : L('第 ', 'tick ') + parallel.arrivals[i] + L(' 拍', ''))).join('\n');
       const rightCaption = [L('并行', 'Field'), tick + '/' + parallel.ticks];
-      const headline = preset === FREE ? 'T_tape ∼ V_space × C_carry × D_causal' :
+      const headline = preset === FREE ? L('一个读头与 64 条并行通道', 'One tape head · 64 parallel lanes') :
         voxels + L(' 个可达格', ' reachable');
       const rows = [
-        [L('推进成本：并行拍 / 纸带步', 'Advancement: field ticks / tape steps'), parallel.ticks + ' / ' + tape.steps],
-        [L('地址与当前读头', 'Address map and current head'), 'π(i) = (13i + 7) mod ' + CELLS + '\nbit ' + head + ' = (' + coords[head].join(', ') + ')'],
+        [L('并行拍数 / 纸带访问次数', 'Field rounds / tape visits'), parallel.ticks + ' / ' + tape.steps],
+        [L('读头现在指向哪一格？', 'Cell under the head'), 'π(i) = (13i + 7) mod ' + CELLS + '\nbit ' + head + ' = (' + coords[head].join(', ') + ')'],
         [L('波前到达时间', 'Wavefront arrivals'), milestones],
         [L('最终位板与占据格', 'Final word and occupancy'), hex(parallel.final) + ' · ' + voxels + '/' + CELLS],
         [L('固定点确认成本', 'Fixed-point confirmation'), L('异或余项 ', 'XOR remainder ') + byte(parallel.haltXor) + ' · +1 / +' + tape.haltReads]
@@ -317,7 +325,7 @@ function makeView(preset, progress, pinhole, L) {
         boards: [{ word: add.words[step], head, carries }, { word: FULL ^ boundary, obstacles: boundary, wall }],
         step, head,
         rows: [
-          [L('候选探测 / 边界截断 / 有向内邻边', 'Candidate probes / blocked at faces / directed in-bounds edges'), walls.probes + ' / ' + walls.rejected + ' / ' + walls.accepted],
+          [L('探测 / 拦截 / 通过', 'Probed / blocked / passed'), walls.probes + ' / ' + walls.rejected + ' / ' + walls.accepted],
           [L('显式面掩码与置位数', 'Explicit face masks and popcounts'), walls.walls.filter(({ unmasked }) => !unmasked).map((d) => d.name + ' ' + hex(d.mask) + ' · ' + d.count).join('\n')],
           [L('无符号右移截断', 'Unsigned right-shift truncation'), '−Z · w >> ' + -directions.at(-1).shift + ' · ' + walls.walls.at(-1).count + L(' 条内邻边', ' in-bounds edges')],
           [L('与坐标邻接不符的探测', 'Probes disagreeing with coordinate adjacency'), walls.mismatches],
@@ -328,7 +336,7 @@ function makeView(preset, progress, pinhole, L) {
     }
     case THROAT: {
       const frames = throat.trapTick + 1 + throat.childTicks + 1;
-      const step = Math.floor(progress * frames);
+      const step = Math.floor(progress * frames + 1e-9);
       const tick = Math.min(step, throat.trapTick);
       const childTick = Math.min(Math.max(0, step - throat.trapTick - 1), throat.childTicks);
       const launched = step > throat.trapTick;
@@ -350,7 +358,7 @@ function makeView(preset, progress, pinhole, L) {
           [L('触发拍与窗口字节', 'Trap tick and window byte'), throat.trapTick + ' · ' + byte(throat.beforeTrap) + ' → ' + byte(throat.extracted)],
           [L('子板种子与障碍', 'Child seed and obstacle'), hex(throat.childSeed) + '\n' + hex(throat.obstacles)],
           [L('子板拍数预算与终态', 'Child-round budget and final word'), 'r_child = ' + throat.childTicks + '\n' + hex(throat.childFinal)],
-          [L('8 位摘要与父板写回', '8-bit summary and parent writeback'), count(throat.reduced) + '/' + windowBits.length + ' · ' + byte(throat.writtenWindow) + '\n' + hex(throat.deposited)],
+          [L('写回父板的摘要', 'Summary written back'), count(throat.reduced) + '/' + windowBits.length + ' · ' + byte(throat.writtenWindow) + '\n' + hex(throat.deposited)],
           [L('父板本体变化', 'Changed parent body bits'), count(throat.bodyDelta) + '/' + throat.unchangedBody]
         ]
       };
@@ -388,124 +396,253 @@ function mount() {
   const handle = $('stageHandle');
   const scrub = $('scrubHandle');
   const captions = [$('leftCaption'), $('rightCaption')];
-  const camera = { yaw: 0.59, pitch: 0.47, zoom: 1 };
+  const camera = { yaw: -0.49, pitch: 0.59, zoom: 1 };
   const scene = kit.solid(stage, { canvas: $('cv'), ...camera, wheel: false, onChange: () => paint() });
   const state = { preset: FREE, pinhole: true, lens: 'num', expanded: false };
   const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
-  const colors = new Map();
-  function color(role, shade = false) {
-    const key = shade ? role + '-slab' : role;
-    if (colors.has(key)) return colors.get(key);
-    const name = role === 'idle' ? '--tr-faint' : role === 'quiet' ? '--tr-dim' : '--tr-' + role;
-    let value = TRV.css(name) || TRV.palette[name.slice(5)];
-    if (shade) {
-      // Give alternating z slabs a distinct tone while preserving the state hue.
-      const stageColor = TRV.css('--tr-stage') || TRV.palette.stage;
-      const channel = (hex, i) => Number.parseInt(hex.slice(i, i + 2), 16);
-      value = 'rgb(' + [1, 3, 5].map((i) => Math.round(channel(value, i) * 0.60 + channel(stageColor, i) * 0.40)).join(', ') + ')';
-    }
-    colors.set(key, value);
-    return value;
-  }
-
-  function placePair() {
-    const { W, H, cx, cy, unit } = scene;
-    const top = stage.querySelector('.hud-tl').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 2;
-    const bottom = H - (H > 260 ? 38 : 10);
-    const stack = W < 450 && H > W * 0.85;
-    const slotW = stack ? W : W / 2;
-    const slotH = stack ? (bottom - top) / 2 : bottom - top;
-    // Use the camera-plane axes for screen placement. Voxel positions stay in the world coordinate system.
+  const P = TRV.palette;
+  const overlay = scene.overlay();
+  const chart = $('frontier');
+  const diagram = (cv) => kit.plot(cv, { x: [0, cv.clientWidth], y: [cv.clientHeight, 0], pad: [0, 0, 0, 0] });
+  const font = { align: 'center', size: 12 };
+  const screen = (x, y) => {
     const { yaw, pitch } = scene.cam;
-    const across = [Math.cos(yaw), -Math.sin(yaw), 0];
+    const right = [Math.cos(yaw), -Math.sin(yaw), 0];
     const up = [Math.sin(yaw) * Math.sin(pitch), Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch)];
-    return captions.map((caption, i) => {
-      const depth = view.boards[i].frame ? 0.5 : 1;
-      const span = ([x, y, z]) => Math.abs(x) + Math.abs(y) + depth * Math.abs(z);
-      const size = Math.min((slotW - 8) / span(across), (slotH - 11) / span(up)) / (SIDE * unit);
-      const x = stack ? W / 2 : (i + 0.5) * slotW;
-      const y = stack ? top + i * slotH : top;
-      const center = y + (slotH - 12) / 2;
-      caption.style.left = x + 'px';
-      caption.style.top = y + slotH - 7 + 'px';
-      const origin = across.map((a, k) => (a * (x - cx) + up[k] * (cy - center)) / unit);
-      return { size, point: (v) => v.map((value, k) => origin[k] + (value - 1.5) * size) };
-    });
+    return right.map((v, i) => (v * (x - scene.cx) + up[i] * (scene.cy - y)) / scene.unit);
+  };
+
+  // Fit the projected lattice between the actual HUD and legend, at every orbit angle.
+
+  function lattice(x, y, width, height, center = 1.5, span = 3.55) {
+    const origin = screen(x, y);
+    const projections = boxCorners.map(v => scene.p(v).slice(0, 2));
+    const range = (k) => Math.max(...projections.map(p => p[k])) - Math.min(...projections.map(p => p[k]));
+    const size = Math.min(width / range(0), height / range(1)) / span;
+    return { pitch: size * scene.unit / scene.lw,
+      point: (v) => v.map((a, i) => origin[i] + (a - center) * size) };
   }
 
-  function drawBoard(board, { size, point }, cube, prefix) {
-    const marker = point(coords[board.head] ?? coords[socket]);
-    if (board.frame) {
-      for (const [i, [x, y]] of tileOrigins.entries()) {
-        const center = [x * 2 + 0.5, y * 2 + 0.5, 1.5];
-        const active = has(board.frame.active, i);
-        const incoming = has(board.frame.inbound, i);
-        const width = active ? 0.46 : 0.43;
-        for (const j of indices) {
-          const voxel = coords[j].map((v, k) => center[k] + (v - 1.5) * 0.46);
-          const role = has(board.frame.dirty[i], j) ? 'cyan' : has(board.frame.words[i], j) ? (active ? 'quiet' : 'violet') : 'idle';
-          cube(color(role, coords[j][2] % 2 === 1), point(voxel), size * width * 0.94);
-        }
-        if (incoming) scene.bead(point([center[0], center[1], 2.64]), { color: color('cyan'), r: size * 0.11 });
-      }
-      return null;
+  function cage(place, start, end, color, alpha) {
+    const corners = boxCorners.map(v => place.point(v.map(a => a ? end : start)));
+    for (const face of boxFaces) {
+      scene.fan(face.map(i => corners[i]), { fill: color, alpha, color, width: 1.35, strokeAlpha: 0.55 });
     }
+  }
 
+  // Intersect x+y+z=t with the twelve edges of the finite tile.
+
+  function shell(place, t, current) {
+    if (t <= 0 || t >= 9) return;
+    const polygon = coords.filter(v => v.reduce((a, b) => a + b) === t &&
+      v.filter(a => a === 0 || a === SIDE - 1).length >= 2);
+    const angle = ([x, y, z]) => Math.atan2(y - x, 3 * z - t);
+    polygon.sort((a, b) => angle(a) - angle(b));
+    scene.tube('shell-' + t, [...polygon, polygon[0]].map(place.point),
+      { color: P.violet, width: current ? 3 : 1.5, alpha: current ? 0.96 : 0.45 });
+  }
+
+  function drawField(place, board, trace, tick, prefix) {
+    const { pitch, point } = place;
+    const positions = coords.map(point);
+    const obstacles = board.obstacles ?? 0n;
+    const blocked = { vertices: [], faces: [] };
     for (const i of indices) {
-      let role = has(board.word, i) ? 'quiet' : 'idle';
-      if (has(board.obstacles ?? 0n, i)) role = 'magenta';
-      else if (i === board.head) role = 'amber';
-      else if (has(board.window ?? 0n, i)) role = has(board.word, i) ? 'violet' : 'idle';
-      else if (has(board.word, i) && !board.wall && !board.carries) role = 'cyan';
-      if (has(board.difference ?? 0n, i)) role = 'magenta';
-      const position = coords[i].map((value) => board.octants && value >= 2 ? value + 0.08 : value);
-      const width = role === 'idle' ? 0.88 : 0.92;
-      cube(color(role, coords[i][2] % 2 === 1 && role !== 'amber'), point(position), size * width);
-      if (board.landmarks?.includes(i) && has(board.word, i)) {
-        const tip = point([position[0], position[1], position[2] + width * 0.5]);
-        scene.bead(tip, { color: color('amber'), r: size * 0.13 });
+      const lit = has(board.word, i);
+      const wall = has(obstacles, i);
+      const reached = lit && trace?.arrivals[i] === tick;
+      const hue = wall ? P.magenta : !lit ? P.faint : reached ? P.ink : P.cyan;
+      const level = coords[i][2];
+      if (wall) addBox(blocked, positions[i], pitch * scene.lw * 0.81 / scene.unit);
+      scene.bead(positions[i], { key: prefix + i, color: hue, glow: 0.04 + level * 0.18,
+        r: pitch * (wall ? 0.13 : reached ? 0.225 : lit ? 0.205 : 0.14) });
+      for (const j of neighbors[i]) {
+        if (j <= i || wall || has(obstacles, j)) continue;
+        const edge = lit && has(board.word, j);
+        const hot = edge && trace && Math.max(trace.arrivals[i], trace.arrivals[j]) === tick;
+        scene.line([positions[i], positions[j]], { color: hot ? P.ink : edge ? P.cyan : P.dim,
+          width: hot ? 2.6 : 1.15, alpha: hot ? 1 : edge ? 0.42 : 0.19 });
       }
     }
-    if (board.carries) {
-      for (const from of board.carries) {
-        const points = [coords[from], coords[from + 1]].map(([x, y, z]) => point([x, y, z + 0.52]));
-        scene.tube(prefix + '-carry-' + from, points, { color: color('magenta'), r: size * 0.036 });
+    if (blocked.faces.length) scene.poly(prefix + '-blocked', blocked, { color: P.magenta, alpha: 0.12, edges: false, pick: false });
+    if (trace === free.parallel) {
+      for (let t = 1; t <= tick; t++) shell(place, t, t === tick);
+    }
+    if (board.landmarks || (board.window && !board.octants)) {
+      const closed = has(obstacles, inner);
+      const portal = positions[inner];
+      scene.ring(portal, { key: 'portal-21', color: closed ? P.magenta : state.preset === MAZE ? P.ink : P.violet, r: pitch * 0.29 });
+      if (closed) scene.line([point([0.75, 1, 0.75]), point([1.25, 1, 1.25])], { color: P.magenta, width: 3 });
+      cage(place, 1.64, 3.36, P.amber, 0.055);
+      scene.ring(positions[socket], { key: 'throat-42', color: P.amber, r: pitch * 0.27 });
+    }
+    return positions;
+  }
+
+  function drawTape(g, y, target) {
+    const { W } = g;
+    const tape = view.boards[0];
+    const order = tape.carries ? indices : tapeOrder;
+    const cursor = order.indexOf(view.head);
+    const dx = (W - 48) / CELLS;
+    const slot = i => 24 + dx * (i + 0.5);
+    const x = slot(cursor);
+    if (target) {
+      const [tx, ty] = scene.p(target);
+      g.line([[x, y - 18], [x, y - 25], [tx, ty]], P.amber, { dash: [4, 4], alpha: 0.7 });
+      g.dot(tx, ty, P.amber, 5, { ring: true, width: 2 });
+    }
+    const cells = new Map();
+    for (const [i, address] of order.entries()) {
+      const active = has(tape.word, address);
+      const blocked = has(tape.obstacles ?? 0n, address);
+      const hue = blocked || has(tape.difference ?? 0n, address) ? P.magenta : active ? P.cyan : P.dim;
+      const left = slot(i) - dx / 2;
+      const right = left + dx - (i % 8 === 7 ? 2 : 1);
+      const tint = active || blocked ? hue : P.faint;
+      if (!cells.has(tint)) cells.set(tint, { vertices: [], faces: [] });
+      const mesh = cells.get(tint);
+      const base = mesh.vertices.length;
+      for (const [u, v, w] of boxCorners) {
+        const inset = w ? 0 : Math.min(dx * 0.12, 1);
+        const p = screen(u ? right - inset : left + inset, y + (v ? 1 : -1) * (w ? 11 : 14));
+        mesh.vertices.push(kit.v3.add(p, kit.v3.scale(scene.facing(), w * 2 / scene.unit)));
       }
+      mesh.faces.push(...boxFaces.map(face => face.map(i => base + i)));
+      if (!TRV.thumbMode && dx > 9) g.text(slot(i), y, blocked ? '×' : String(Number(active)), active ? P.stage : P.ink, { ...font, size: 10 });
+      if (tape.carries?.includes(address)) g.line([[right, y - 13], [right, y + 13]], P.magenta, { width: 2 });
     }
-    if (board.wall) {
-      const face = [1.5, 1.5, 1.5];
-      face[board.wall.axis] = board.wall.delta > 0 ? 3.55 : -0.55;
-      const out = face.slice();
-      out[board.wall.axis] += board.wall.delta * 0.25;
-      scene.arrow(point(face), point(out), { color: color('magenta') });
+    for (const [color, mesh] of cells) scene.poly('tape-' + color, mesh, { color, edges: false, pick: false });
+    g.rect(x - dx / 2 - 2, y - 13, x + dx / 2 + 2, y + 13, P.amber, { alpha: 0.3, stroke: P.amber, width: 2 });
+    g.poly([[x - 7, y - 21], [x + 7, y - 21], [x, y - 12]], P.amber, { alpha: 1 });
+    if (!TRV.thumbMode) g.text(clamp(x, 45, W - 82), y + 24, 'bit ' + view.head, P.amber, font);
+    return [x, y];
+  }
+
+  function drawTiles(place, frame) {
+    const { point, pitch } = place;
+    for (const [i, [x, y]] of tileOrigins.entries()) {
+      const cell = ([a, b, c]) => point([x * 4.8 + a, y * 4.8 + b, c + 2.4]);
+      for (const j of indices) {
+        const color = has(frame.dirty[i], j) ? P.cyan : has(frame.words[i], j) ? P.violet : P.faint;
+        scene.bead(cell(coords[j]), { color, r: pitch * 0.185, glow: 0.25 });
+      }
+      cage({ point: cell }, -0.28, 3.28, has(frame.active, i) ? P.cyan : P.dim, 0.03);
+      if (has(frame.inbound, i)) scene.ring(cell([1.5, 1.5, 3.3]), { color: P.cyan, r: pitch * 0.47 });
     }
-    return marker;
+  }
+
+  function plotFrontier() {
+    if (!chart.clientWidth) return;
+    const { preset, pinhole } = state;
+    const race = preset === FREE ? free : preset === MAZE ? maze[pinhole ? 'open' : 'closed'] : null;
+    const series = race ? race.parallel.words.map(count)
+      : preset === HALT ? tiles.map(frame => count(frame.active))
+      : preset === WALLS ? add.words.map(count)
+      : [...free.parallel.words.slice(0, throat.trapTick + 1), ...throat.child.words.slice(0, throat.childTicks + 1), throat.merged].map(count);
+    const end = series.length - 1;
+    const g = kit.plot(chart, { x: [0, end], y: [0, preset === HALT ? 4 : CELLS], pad: [20, 18, 5, 16] });
+    const now = race ? view.tick : view.tileTick ?? view.step;
+    const curve = series.map((v, i) => [i, v]);
+    g.axes({ yTicks: [0, g.y1], xTicks: series.length > 16 ? [0, 16, 32, 48, 64] : series.map((_, i) => i), frame: false });
+    g.area(curve, P.cyan, { alpha: 0.1 });
+    g.line(curve, P.cyan, { width: 2 });
+    if (race) g.line(race.tape.words.slice(0, race.tape.steps + 1).map((w, i) => [i / CELLS, count(w)]), P.violet, { width: 1.6 });
+    g.vline(now, P.amber);
+    g.dot(now, series[now], P.amber, 4);
   }
 
   let view;
+
   const paint = kit.painter(() => {
     if (!view) return;
     scene.begin();
-    const slots = placePair();
-    const meshes = new Map();
-    const cube = (fill, point, size) => {
-      if (!meshes.has(fill)) meshes.set(fill, { vertices: [], faces: [] });
-      addBox(meshes.get(fill), point, size);
+    const g = diagram(overlay);
+    const { W, H } = g;
+    const hud = stage.querySelector('.hud-tl');
+    const top = TRV.thumbMode ? 6 : hud.offsetTop + hud.offsetHeight + 3;
+    const bottom = H - (TRV.thumbMode ? 6 : Math.max(H < 280 ? 12 : 38, $('legend').offsetHeight + 12));
+    const caption = (i, x, y) => {
+      captions[i].style.left = x + 'px';
+      captions[i].style.top = y + 'px';
     };
-    const anchors = view.boards.map((board, i) => drawBoard(board, slots[i], cube, i));
-    for (const [fill, mesh] of meshes) scene.poly(fill, mesh, { color: fill, edges: false });
+    let anchor;
+    if (state.preset === THROAT) {
+      const stack = W < 450 && bottom - top > W * 0.85;
+      const w = W / (stack ? 1 : 2);
+      const h = (bottom - top) / (stack ? 2 : 1);
+      const parent = lattice(w / 2, top + h / 2 - 9, w - 14, h - 24);
+      const cells = drawField(parent, view.boards[0], view.written ? null : free.parallel, view.tick, 'parent');
+      const [x, y] = scene.p(cells[socket]);
+      anchor = [x, y];
+      const cx = W - w / 2;
+      const cy = bottom - h / 2 - 9;
+      const growth = view.step > throat.trapTick ? 1 : clamp(clock.t * (throat.trapTick + throat.childTicks + 2) - throat.trapTick, 0, 1);
+      if (growth > 0) {
+        const child = lattice(x + (cx - x) * growth, y + (cy - y) * growth, (w - 18) * growth, (h - 28) * growth);
+        const tip = child.point([0, 0, 0]);
+        const endpoints = [cells[socket], tip];
+        if (view.written) endpoints.reverse();
+        scene.arrow(...endpoints, { color: P.amber, width: 3, headSize: 14 });
+        drawField(child, view.boards[1], throat.child, view.childTick, 'child');
+        cage(child, -0.29, 1.29, P.violet, 0.05);
+      } else if (!TRV.thumbMode) {
+        const pending = view.step < throat.trapTick;
+        g.text(cx, cy, pending ? L('等待 bit 42', 'Waiting for bit 42') : L('提取窗口字节', 'Extracting window byte'), P.dim, font);
+      }
+      caption(0, stack ? w * 0.24 : w / 2, top + h - 8);
+      caption(1, cx, bottom - 8);
+    } else {
+      const ty = bottom - 29;
+      const h = Math.max(40, ty - top - 52);
+      const y = top + h / 2;
+      const [a, b] = view.boards;
+      const place = lattice(W / 2, y, W - 26, h);
+      let target;
+      if (b.frame) {
+        drawTiles(lattice(W / 2, y, W - 25, h * 1.13, 3.9, 8.65), b.frame);
+      } else if (state.preset === WALLS) {
+        const points = drawField(place, b, null, 0, 'guard');
+        for (const from of a.carries) {
+          scene.tube('carry-' + from, [points[from], points[from + 1]], { color: P.magenta, width: 2.5 });
+        }
+        for (const wall of b.wall ? [b.wall] : directions) {
+          const face = [1.5, 1.5, 1.5];
+          face[wall.axis] += 1.78 * wall.delta;
+          scene.arrow(place.point(face.map((v, k) => k === wall.axis ? v - 0.6 * wall.delta : v)),
+            place.point(face), { color: P.violet, width: 3 });
+        }
+        target = points[a.head];
+      } else {
+        const trace = state.preset === FREE ? free.parallel : maze[state.pinhole ? 'open' : 'closed'].parallel;
+        const points = drawField(place, b, trace, view.tick, 'field');
+        target = points[a.head];
+        if (!TRV.thumbMode) for (const [i, left, hue] of [[inner, true, has(b.obstacles, inner) ? P.magenta : P.violet], [socket, false, P.amber]]) {
+          const [x, sy] = scene.p(points[i]);
+          const lx = left ? 36 : W - 36;
+          const ly = left ? y + h * 0.35 : y - h * 0.35;
+          const text = 'bit ' + i;
+          g.line([[lx, ly], [x, sy]], hue, { width: 1.2, alpha: 0.7 });
+          g.rect(lx - 27, ly - 9, lx + 27, ly + 9, P.stage, { alpha: 0.94 });
+          g.text(lx, ly, text, hue, font);
+        }
+      }
+      caption(0, W * 0.25, ty - 37);
+      caption(1, W * 0.75, ty - 37);
+      anchor = drawTape(g, ty, target);
+    }
     scene.end();
-    const [x, y] = scene.p(anchors[0]);
-    scrub.style.left = clamp(x, 16, scene.W - 16) + 'px';
-    scrub.style.top = clamp(y, 32, scene.H - 30) + 'px';
-  }, [stage]);
-
+    scrub.style.left = clamp(anchor[0], 16, W - 16) + 'px';
+    scrub.style.top = clamp(anchor[1], 20, H - 20) + 'px';
+    plotFrontier();
+  }, [stage, chart]);
   const setText = (el, value) => { if (el.textContent !== String(value)) el.textContent = value; };
   const captionValues = captions.map((caption) => {
     const stat = document.createElement('strong');
     caption.append(document.createTextNode(''), stat);
     return stat;
   });
+
   function updateView(t) {
     view = makeView(state.preset, t, state.pinhole, L);
     setText($('stageTitle'), view.headline);
@@ -529,8 +666,17 @@ function mount() {
     format: (t) => Math.round(t * 100) + '%',
     onChange: updateView
   });
+
   function renderContent() {
     const data = cardsData[state.preset];
+    const race = state.preset === FREE ? free : state.preset === MAZE ? maze[state.pinhole ? 'open' : 'closed'] : null;
+    const length = race ? race.tape.steps : state.preset === THROAT ? throat.trapTick + 2 + throat.childTicks : CELLS;
+    clock.step = 1 / length;
+    clock.rate = Math.min(0.12, 22 / length);
+    setText($('plotTitle'), race ? L('每拍到达多少格？  青 · 整场   紫 · 纸带', 'Reached cells per round   ·   cyan field / violet tape')
+      : state.preset === HALT ? L('每拍调度多少块？', 'Active tiles per round')
+      : state.preset === WALLS ? L('逐位进位后还剩多少个 1？', 'Bits still set after each carry')
+      : L('每步占据格数 · 父 → 子 → 父', 'Occupied cells per step · parent → child → parent'));
     $('pinhole').hidden = state.preset !== MAZE;
     $('pinhole').setAttribute('aria-pressed', String(state.pinhole));
     setText($('pinhole').querySelector('.zh'), state.pinhole ? '针孔开启' : '针孔关闭');
@@ -539,19 +685,24 @@ function mount() {
     setText($('modelNote'), L(...data.model));
     setText($('openNote'), L(...openNote));
     setText($('legend'), (state.lens === 'model' ? 'MODEL · OPEN · ' : '') + L(...data.legend));
-    $('phases').replaceChildren(...data.phases.map((phase) => {
+    const phases = state.preset === MAZE && !state.pinhole
+      ? [data.phases[0], ['封闭 · 仅八格', 'Blocked at eight cells']] : data.phases;
+    $('phases').replaceChildren(...phases.map((phase) => {
       const span = document.createElement('span');
       span.textContent = L(...phase);
       return span;
     }));
     const { rows } = makeView(state.preset, clock.t, state.pinhole, L);
-    $('readouts').replaceChildren(...rows.map(() => {
+    $('readouts').replaceChildren(...rows.map((_, i) => {
       const row = document.createElement('div');
+      if (i === (state.preset === THROAT ? 5 : 0)) row.className = 'key';
       row.append(document.createElement('dt'), document.createElement('dd'));
       return row;
     }));
     updateView(clock.t);
   }
+  let tourTurn;
+  stage.addEventListener('pointerdown', () => tourTurn?.cancel(), { capture: true });
   const cards = kit.cards($('presets'), {
     presets: cardsData, notes: Object.fromEntries(presets.map((id) => [id, cardsData[id].note])),
     noteEl: $('presetNote'), tour: $('tour'),
@@ -559,24 +710,32 @@ function mount() {
       clock.pause();
       state.preset = id;
       Object.assign(scene.cam, camera);
-      if (id === THROAT) scene.cam.yaw -= Math.PI;
+      tourTurn?.cancel();
+      if (!TRV.still) tourTurn = kit.tween(350, t => {
+        scene.cam.yaw = camera.yaw + (1 - t) * 0.21;
+        paint();
+      });
       clock.set(cards.still(id), true);
       renderContent();
     }
   });
+
   function seek(t) {
     if (!Number.isFinite(t)) return;
     clock.pause();
     clock.set(t);
   }
+
   function setPreset(id) {
     if (presets.includes(id)) cards.pick(id);
   }
+
   function setPinhole(open) {
     clock.pause();
     state.pinhole = Boolean(open);
     renderContent();
   }
+
   function setLens(lens) {
     if (lens !== 'num' && lens !== 'model') return;
     state.lens = lens;
@@ -585,7 +744,9 @@ function mount() {
   }
   const lenses = kit.chips($('lenses'), 'lens', setLens);
   $('pinhole').addEventListener('click', () => setPinhole(!state.pinhole));
+  $('step').addEventListener('click', () => clock.stepBy(1));
   $('rew').addEventListener('click', () => seek(0));
+
   function expand(value) {
     state.expanded = value;
     stage.classList.toggle('is-expanded', value);
@@ -638,11 +799,6 @@ function mount() {
     expand(state.expanded);
     renderContent();
   });
-  new MutationObserver(() => {
-    colors.clear();
-    scene.refresh();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tr-palette'] });
-
   if (TRV.still) stage.classList.add('still');
   setPreset(cards.initial(FREE));
   TRV.hudFit();
@@ -660,5 +816,4 @@ function mount() {
     paint.now();
   };
 }
-
 if (typeof window !== 'undefined') mount();

@@ -386,9 +386,265 @@ $$
 |V_{P,F}(\epsilon)-V_{Q,G}(\epsilon)|
 \le \frac{\epsilon}{\epsilon+C}D+\frac{C}{\epsilon+C}M_{\mathrm{read}}.
 $$
-The survival condition here is homogeneous in the profile. A prescribed residual requires its own bound before using a comparison at the same tolerance. [Comparison at the same tolerance](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
+The survival condition here is homogeneous in the profile. [Comparison at the same tolerance](lean:D5/S3/Geometry/ProbabilityTransport/JointSurvivalReadout.same_tolerance)
 
 When $L=\log(1/\epsilon)$ and $M_{\mathrm{read}}=O(L^{2-s})$, sufficient rates for replacing this homogeneous optimization at precision $o(L^{1-s})$ are $D=o(L^{1-s})$ and $C=o(\epsilon/L)$. The actual weighted reference measures still require a coupling that meets these two rates together, and the optimization with a residual requires control of its error at the requested precision.
+
+For a common prescribed residual \(R(t)\), put \(V_{P,F,R}(\epsilon)\) for the same optimum with survival constraint \(|R(t)+\int K_t h\,dP|\le\epsilon\) for every \(t\ge0\). Suppose both marginals have a profile satisfying the same cap, zero signed mass and part budgets at tolerance \(\epsilon-\delta\) for one \(\delta>0\). Write \(M=\Delta(\int |F|\,dP+\int |G|\,dQ)\). With the same coupling costs \(C,D\),
+$$
+\bigl|V_{P,F,R}(\epsilon)-V_{Q,G,R}(\epsilon)\bigr|
+\le \frac{\delta}{\delta+C}D + \frac{C}{\delta+C}M .
+$$
+
+Transport a source profile at tolerance \(\epsilon\) to obtain a target profile at tolerance \(\epsilon+C\). Mix it with the target profile at tolerance \(\epsilon-\delta\), using weights \(\delta/(\delta+C)\) and \(C/(\delta+C)\). Both terms share the same residual, so the mixture satisfies the original tolerance. Zero signed mass is linear, and convexity preserves the cap and both part budgets. The reverse triangle inequality bounds the loss in the integrated absolute tail by the moment bound for the inserted profile and the fraction removed from the original objective. Taking suprema and exchanging the marginals gives the comparison. [Same tolerance with a prescribed residual](lean:D5/S3/Geometry/ProbabilityTransport/PrescribedSurvivalResidual.same_tolerance_of_slack)
+
+In the strict-tail application, if the feasible margins satisfy \(\delta\ge\eta\epsilon\) with fixed \(\eta>0\), then \(D=o(L^{-2})\), \(C=o(\epsilon/L)\) and \(M=O(L^{-1})\) give a value difference of \(o(L^{-2})\).
+
+Separated time supports give an exact test for the margin. Fix $c>0$. Let both correcting reference laws be supported on $(0,c]$, and write $R(t)=\int K_t(w)g(w)\,dQ_*(w)$, where $Q_*$ is supported on $[c,\infty)$ and $g$ is integrable under $Q_*$. The correcting profile has zero signed mass, so its contribution at $t=0$ vanishes. For $t\ge c$ the kernel vanishes on the correcting support. On $[0,c]$, the residual is affine and its absolute value is bounded by the larger endpoint magnitude. With both part budgets nonnegative, the zero profile therefore attains the minimum uniform error
+$$
+E_*=\max\left\{|R(0)|,\sup_{t\ge c}|R(t)|\right\}.
+$$
+For a specified $\delta>0$, both correcting laws admit that margin exactly when $E_*\le\epsilon-\delta$. For a fixed fraction $\eta>0$, the test for a positive margin $\eta\epsilon$ is $E_*\le(1-\eta)\epsilon$. The residual measure and both correcting laws may have an atom at $c$. For a residual from atoms at $1,2$ with coefficients $1,-1$, take $c=2$. Then $R(0)=0$ and $R(t)=0$ for $t\ge2$, while $R(1)=-1/2$. A residual with mass below the cutoff can therefore evade the endpoint and tail tests. With density cap zero the minimum uniform error for this example is $1/2$. [Feasibility with separated supports](lean:D5/S3/Geometry/ProbabilityTransport/SeparatedSurvivalResidual.admissible_iff_cutoff_tests)
+
+For the strict-tail quantization below, take $c=w(H)$. If the quantization sites also satisfy $u>H$, both sector-time laws are supported on $(0,c]$. A fixed residual from the retained part $u\le H$ is carried by times in $[c,\infty)$. These are the support conditions required to test the margin in the same-tolerance comparison.
+
+#### A nonnegative residual prescribes the correcting mass
+
+Let the finite correcting measure $P$ be carried by $(0,c]$ and the finite nonnegative residual measure $Q_*$ by $[c,\infty)$, with $c>0$. Write $R(t)=\int K_t\,dQ_*$ and $d=Q_*(\mathbb R)$. If $d\le\Delta P(\mathbb R)$, one measurable profile among those satisfying $0\le h\le\Delta$ and $\int h\,dP=d$ minimizes $|\int K_t h\,dP-R(t)|$ at every $t\ge0$. It takes the full cap above a cutoff $q\in[0,c]$, vanishes below it, and takes a value in $[0,\Delta]$ at $q$ that gives the exact mass $d$. This includes an atom at the cutoff. [Optimal cutoff for one-sided corrections](lean:D5/S3/Geometry/ProbabilityTransport/OneSidedSurvivalCorrection.exists_optimal_cutoff)
+
+At each fixed threshold, $K_t$ is nondecreasing on positive times. Extend it to be zero at zero, then subtract its value at $q$. The centered kernel and the difference between the cutoff profile and any competitor have the same weak sign. Both profiles have the same mass, so centering preserves the difference of their reads. Meanwhile every feasible correction reads at most $dK_t(c)$, and $R(t)\ge dK_t(c)$. The largest correction read therefore gives the smallest absolute error, and the same cutoff minimizes the uniform error.
+
+The largest error can lie inside the interval. Take $c=1$, let $P$ be unit mass at $1/2$, let $Q_*$ be unit mass at $1$, and set $\Delta=1$. The mass condition forces the correction to take its cap at the single atom. The error is zero at $t=0$ and for $t\ge1$, and is $1/2$ at $t=1/2$.
+
+#### A uniform optimum for a signed residual
+
+Let the finite correcting measure $P$ be carried by $(0,c]$, with $c>0$. Now take $R(t)=\int K_t(w)g(w)\,dQ_*(w)$, where $Q_*$ is carried by $[c,\infty)$ and the integrable density $g$ may change sign. Suppose the net mass $d=\int g\,dQ_*$ satisfies $0\le d\le\Delta P(\mathbb R)$. Among measurable corrections satisfying $0\le h\le\Delta$ and $\int h\,dP=d$, an upper cutoff profile still attains the minimum uniform error. It can partially fill an atom at the cutoff. [Uniform cutoff for a signed residual](https://github.com/the-omega-institute/trureturing/blob/8d88898953ecc451f899784e60e7f52a6bf1b926/D5/S3/Geometry/ProbabilityTransport/SignedSurvivalUniform.lean#L72)
+
+Use nonnegative mass $d$ concentrated at $c$ to select the profile $h_*$ with the largest correcting read at each nonnegative threshold. Write $C_h(t)=\int K_t h\,dP$. For $0\le t\le c$, set $\theta=t/c$. The support conditions give $C_{h_*}(t)\le(1-\theta)d$ and $R(t)=(1-\theta)d+\theta R(c)$. Hence $R(t)-C_{h_*}(t)\ge\theta R(c)$. Every feasible tolerance $\epsilon$ bounds $|R(c)|$ because the corrections vanish from $c$ onward. This bounds $R-C_{h_*}$ below by $-\epsilon$. The largest correcting read bounds the same difference above by $\epsilon$.
+
+Take $c=\Delta=1$, with unit correcting atoms at $1/2,1$ and signed residual weights $3,-2$ at $1,2$. The net mass is $1$, and the upper cutoff puts it all at $1$. At $t=1/2$ the residual vanishes. The upper cutoff has absolute error $1/2$, and the feasible profile that puts its mass at $1/2$ has zero error there.
+
+#### The threshold of the largest signed deficit
+
+For a fixed feasible correction $h$, assume $h(w)/w$ is integrable under $P$. Put $d\rho(w)=(h(w)/w)\,dP(w)$, $m=\rho(\mathbb R)$, and $b=\int (g(w)/w)\,dQ_*(w)$. For $0\le t\le c$ we have
+$$
+C_h(t)=\int (w-t)_+\,d\rho(w),\qquad R(t)=d-bt.
+$$
+Thus maximizing $R(t)-C_h(t)$ amounts to minimizing $C_h(t)+bt$. Choose $q=c$ when $b\le0$, and $q=0$ when $b>0$ and $b\ge m$. In the remaining case $0<b<m$, choose the $(1-b/m)$-quantile of $\rho/m$. This is the stop-loss minimization formula of Rockafellar and Uryasev applied to the reciprocal-weighted law. The quantile convention includes atoms. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+A bound $\epsilon$ on the absolute error for all nonnegative thresholds is equivalent to $R(q)-C_h(q)\le\epsilon$ together with $|R(t)|\le\epsilon$ for every $t\ge c$. The chord inequality $C_h(t)\le(1-t/c)d$ bounds the opposite sign of the error through $R(t)-C_h(t)\ge(t/c)R(c)$ on the window. The correction vanishes on the tail. Matching the two masses also gives $R(0)=C_h(0)$, so the maximum signed deficit is nonnegative.
+
+For unit correcting mass at $1/2$ and unit residual at $1$, take $c=1$ and $h=g=1$. Then $m=2$ and $b=1$. The normalized weighted law is a unit atom at $1/2$, and the median $q=1/2$ gives error $1/2$. The correction is zero for $t\ge1/2$, and both reads vanish for $t\ge1$.
+
+#### A finite tail when the reciprocal weight has infinite mass
+
+Suppose $h$ is nonnegative and integrable under $P$, while $d\rho(w)=(h(w)/w)\,dP(w)$ has infinite total mass. For positive $b$, every tail $(a,\infty)$ with $a>0$ has finite mass, because its density is at most $h(w)/a$. As $a$ decreases to zero, these tails exhaust the support of $\rho$. Choose $a>0$ with $m_a=\rho((a,\infty))>b$. The $(1-b/m_a)$-quantile of the normalized tail is at some $q\in(a,c]$. In the original measure it satisfies
+$$
+\rho((q,\infty))\le b\le\rho([q,\infty)).
+$$
+
+[Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/61b98d82a087aaf69ee01db124857a035074dd0b/D5/S3/Geometry/ProbabilityTransport/InfiniteReciprocalSurvival.lean#L266).
+
+The correcting integral still equals $C_h(t)=\int(w-t)_+\,d\rho(w)$ for $t\ge0$. Truncating $\rho$ to $(a,\infty)$ preserves this integral for $t\ge a$. For $0\le t<a$, each retained hinge increases by $a-t$ as its threshold moves from $a$ down to $t$. The remaining hinges have nonnegative increments, so $C_h(t)-C_h(a)\ge(a-t)m_a$. Adding $bt$ preserves the minimum at $q$. The signed peak at $q$ and the separate absolute residual test for $t\ge c$ therefore give the same exact uniform tolerance criterion.
+
+Lebesgue measure on $(0,1)$ with $h=1$ gives an integrable correction and an infinite reciprocal mass. For $Q_*$ a unit atom at $1$ with $g=1$, the masses match and $b=1$. The open and closed tails agree, with mass $-\log q$ for $q\in(0,1]$. The crossing is $q=e^{-1}$.
+
+#### Two tests for the fixed residual with a single sign split
+
+The absolute residual bound above still ranges over every $t\ge c$. Suppose the integrable density $g$ under $Q_*$, carried by $[c,\infty)$ with $c>0$, is nonnegative on $[c,a]$ and nonpositive on $(a,\infty)$ almost everywhere, for some $a\ge c$. Put $d\rho(w)=(g(w)/w)\,d(Q_*|_{[c,a]})(w)$ and $b=-\int_{(a,\infty)}g(w)/w\,dQ_*(w)$. Both reciprocal weights are finite because $w\ge c$.
+
+On $[c,a]$, the low part of $R(t)=\int K_t g\,dQ_*$ becomes $\int(w-t)_+\,d\rho(w)$, and the high part is affine with slope $b$. Choose $q\in[c,a]$ so that $\rho((q,\infty))\le b$ and, if $q>c$, also $b\le\rho([q,\infty))$. These inequalities locate a minimum of the convex function on the window, including an atom at $q$ or a boundary minimum at $c$. The maximum on the window is attained at an endpoint. For $t\ge a$, the low part vanishes and the high part gives $R(a)\le R(t)\le0$, so $q$ also minimizes $R$ on the whole tail. For $\epsilon\ge0$ this gives
+$$
+\bigl(\forall t\ge c,\ |R(t)|\le\epsilon\bigr)
+\quad\Longleftrightarrow\quad R(c)\le\epsilon\ \text{and}\ -R(q)\le\epsilon.
+$$
+The sign split may occur at $a=c$, and the high part may have unbounded support. Reversing both signs applies the same criterion to $-R$. In the uniform correction criterion, these two tests take the place of the fixed residual bound for $t\ge c$. The signed deficit on the correction window still requires its own bound. [Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/a7b4df98a7e82986c7101a89942fa4a2b5a10448/D5/S3/Geometry/ProbabilityTransport/SignedResidualTailCheck.lean#L226)
+
+For $c=1$, $a=2$ and signed weights $(4,-3)$ at times $(2,3)$, we have $q=2$, $R(c)=0$ and $R(q)=-1$. The negative value at $q$ decides the tail tolerance. With weights $(6,-1)$, the same $q$ gives $R(c)=7/3$ and $R(q)=-1/3$, so the value at $c$ decides it.
+
+#### A finite test across alternating sign bands
+
+Let $c=k_0\le k_1\le\cdots\le k_n$ be cuts in the fixed residual tail, with $c>0$, $Q_*$ carried by $[c,\infty)$, and $g$ integrable. Assign alternating signs to the open intervals $(k_i,k_{i+1})$ and the final ray $(k_n,\infty)$. On each region $g$ has the assigned weak sign almost everywhere. Atoms at the cuts can have either sign. On a closed band, contributions from times at or below its left endpoint vanish. Contributions from times at or above its right endpoint are affine. Only the density inside the band determines whether the remaining term is convex or concave.
+
+In each bounded band choose a minimizer of $R$ for an assigned nonnegative sign and a maximizer for an assigned nonpositive sign. These extrema exist by continuity, even when a band reduces to one point. For any nonnegative tolerance $\epsilon$, the full bound $|R(t)|\le\epsilon$ for every $t\ge c$ is equivalent to $|R(c)|\le\epsilon$, $-R(q_i)\le\epsilon$ at each chosen minimum, and $R(q_i)\le\epsilon$ at each chosen maximum. The same points work for all tolerances. At each shared cut, the adjacent extrema provide opposite bounds. The endpoint inequalities for convex and concave functions then extend those bounds across each band. On the final ray, $R(t)$ lies between zero and $R(k_n)$, and its assigned sign supplies the opposite bound at the last cut. The signed deficit on the correction window still has its own test. [Frozen Lean theorem](https://github.com/the-omega-institute/trureturing/blob/27713bfacb11247e71ede6ed88c585dbf7cd296b/D5/S3/Geometry/ProbabilityTransport/AlternatingResidualBands.lean#L196)
+
+Take cuts $1,5/2,7/2$ and signed weights $10,-21,12$ at times $2,3,4$. The residual takes values $0,-1,3,0$ at $1,2,3,4$. It is affine between these points and zero beyond $4$. The value at $2$ is the global minimum on $[1,\infty)$, so testing it together with $R(1)$ passes at tolerance $1$. The second band has a maximum of $3$ at $3$, which fails that tolerance.
+
+#### Which thresholds attain the extremum on a band
+
+On a bounded band $[l,r]$, replace $g$ by $-g$ if its prescribed sign is nonpositive. Write $g_*$ for the resulting density, $R_*$ for its residual, $d\mu(w)=(g_*(w)/w)\,d(Q_*|_{(l,r)})(w)$, and $b=-\int_{[r,\infty)}g_*(w)/w\,dQ_*(w)$. The density used for $\mu$ is nonnegative almost everywhere. The part at and above $r$ gives a constant plus $bt$ on the band, including any atom at $r$. Times at or below $l$ give zero. Thus a minimum of $R_*$ minimizes $\int(w-t)_+\,d\mu(w)+bt$ on $[l,r]$.
+
+A proposed $q\in[l,r]$ minimizes this objective exactly when
+$$
+(q=r\ \text{or}\ \mu((q,\infty))\le b)
+\quad\text{and}\quad
+(q=l\ \text{or}\ b\le\mu([q,\infty))).
+$$
+The endpoint waivers correspond to missing directions of movement. An interior atom is excluded from the open tail and included in the closed tail. A repeated cut waives both tests. Equal slopes can give an entire interval of minimizing thresholds. [Lean theorem](https://github.com/the-omega-institute/trureturing/blob/4de69953703238650ba971485d2bebdfdf6358bc/D5/S3/Geometry/ProbabilityTransport/StopLossBandCrossing.lean#L230)
+
+For $x<y$, the decrease of the hinge integral lies between $(y-x)\mu([y,\infty))$ and $(y-x)\mu((x,\infty))$. These secant bounds give sufficiency. Moving toward $q$ from either available side and taking the limit of the corresponding tail mass gives necessity. In the global probability-law case with $0<b<\mu(\mathbb R)$, normalization gives the one-sided slopes used in Rockafellar and Uryasev's stop-loss minimization. [Rockafellar and Uryasev, Theorem 10 and formulas (31)–(32)](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For a unit atom at time $3$ with $g_*=1$ and band $[1,2]$, the open band has zero mass and $b=-1/3$. The residual $1-t/3$ decreases to its minimum at $2$. The right-endpoint waiver allows this minimum even though the open tail is zero and $b<0$.
+
+#### How much density error preserves a band minimum
+
+Keep the oriented density and closed band above. For a signed integrable change $e$ to $g_*$ on the same measure $Q_*$, use the error budget $\int |e(w)/w|\,dQ_*(w)\le\rho$, with $\rho\ge0$. The old threshold $q$ remains a minimum for every such change if both available gaps cover the budget. For $q<r$ the required inequality is $\mu((q,\infty))+\rho\le b$. For $l<q$ it is $b+\rho\le\mu([q,\infty))$. [Lean sufficiency theorem](https://github.com/the-omega-institute/trureturing/blob/0abdc6dde6ce84a2f57b5ea1a32dc6f3dd9bdf84/D5/S3/Geometry/ProbabilityTransport/ResidualBandStability.lean#L161)
+
+The two inequalities give a rise of at least $\rho|t-q|$ in the unperturbed residual. Indeed, the slopes $b-\rho$ and $b+\rho$ still satisfy the minimum test, and they give the bound on the right and left respectively. The perturbation can reduce the rise by at most $|t-q|\int |e(w)/w|\,dQ_*(w)$ because the hinge has Lipschitz constant one in the threshold. This proof allows the perturbation to reverse the sign within the open band. The linear growth condition is the single-minimizer case of the sharp minimum definition. [Burke and Ferris, equation (1) and Theorem 2.6](https://doi.org/10.1137/0331063)
+
+If $Q_*$ is finite and $Q_*([r,\infty))>0$, the two inequalities are also necessary. A signed constant times the indicator of $[r,\infty)$ alters only the affine contribution. Normalize the constant by the integral of $1/w$ on that ray. This realizes each shift $\pm\rho$ at budget $\rho$, so the original endpoint test forces the shifted inequalities. When $l=r$ there is a single threshold and both tests are waived. These exact bounds concern unrestricted signed errors. Restricting errors by additional moment or mass constraints can remove the extremizing perturbations. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/0abdc6dde6ce84a2f57b5ea1a32dc6f3dd9bdf84/D5/S3/Geometry/ProbabilityTransport/ResidualBandStability.lean#L209)
+
+For unit atoms at $2$ and $3$ with signed weights $4$ and $-3$ and band $[1,3]$, both gaps at $q=2$ equal one. Adding weight $3$ at time $3$ makes every point of $[2,3]$ a minimum, so the original threshold survives at the exact budget and need no longer be unique. The upper-ray assumption matters for necessity. With only a unit atom at $q=2$ carrying weight $4$ and the same band, the right gap is zero. Every error with budget at most $2$ preserves $q$, because the sole perturbed atom still has nonnegative weight and the residual is zero on $[2,3]$.
+
+#### The exact error bound on an arbitrary finite carrier
+
+Keep the finite measure $Q_*$ on a positive ray and a proposed minimum $q\in[l,r]$. For a competitor $t\in[l,r]$, set
+$$
+M_q(t)=\operatorname*{ess\,sup}_{w\sim Q_*}
+  \bigl|(w-t)_+-(w-q)_+\bigr|.
+$$
+Use the nonnegative essential supremum, which is zero for the zero measure. A reciprocal error budget $\rho\ge0$ preserves $q$ for every signed integrable perturbation exactly when
+$$
+R_g(t)-R_g(q)\ge\rho M_q(t)\qquad(t\in[l,r]).
+$$
+The integrable density $g$ can have either sign throughout the band. The condition compares the two residuals using the same carrier and allows ties at the budget boundary. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/4cdfb0dd7519c3d6949eb7802afaa37cbf940750/D5/S3/Geometry/ProbabilityTransport/CarrierResidualRobustness.lean#L145)
+
+For a fixed $t$, the error can decrease the difference by at most $\rho M_q(t)$. Conversely, a positive-measure set where the hinge difference is close to its essential supremum supports a signed constant density change with reciprocal norm $\rho$. The sign is chosen to decrease the difference. This realizes errors arbitrarily close to the bound and suffices to rule out a failed comparison. [Integration against an essentially bounded function](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
+
+Positive mass at or above $r$ gives $M_q(t)=|t-q|$ for every competitor, so on an oriented band the same slope gaps determine the budget. For the single atom at $2$ on $[1,3]$ with weight $4$ and $q=2$, every $t\ge2$ has $M_q(t)=0$. For $t<2$, the residual gap is $2(2-t)$ and $M_q(t)=2-t$. The exact allowed budget is therefore $2$.
+
+#### When the carrier ends inside the band
+
+Assume $Q_*$ is a nonzero finite carrier on $[c,\infty)$ with $0<c\le l$, $Q_*([r,\infty))=0$, and $g$ is integrable and nonnegative almost everywhere on $(l,r)$. Let $s$ be the essential upper endpoint. This means $w\le s$ almost everywhere and $Q_*((x,\infty))>0$ for each $x<s$. The absolute hinge difference is continuous and nondecreasing in $w$. The zero upper-ray mass forces $s\le r$. The hinge difference at $s$ is therefore its carrier essential supremum, even if the carrier has no atom at $s$:
+$$
+M_q(t)=|\min(s,t)-\min(s,q)|.
+$$
+
+For $\rho>0$, a threshold $q\in[l,r]$ survives every signed integrable density error within reciprocal budget $\rho$ exactly when
+$$
+s\le l\qquad\text{or}\qquad
+\left(q\ge s\ \text{ and }\ \rho\le\int_{\{s\}}\frac{g(w)}{w}\,dQ_*(w)\right).
+$$
+
+
+[Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/6d37c2aaaf979a443cb225c32dcca0782f30186e/D5/S3/Geometry/ProbabilityTransport/ResidualSupportEndpoint.lean#L147)
+If $s\le l$, all hinges vanish on the carrier. If $q<s$, take $q<t<s$. The unperturbed residual is nonincreasing on the band, while $\rho M_q(t)>0$, so the required gap fails. If $q\ge s>l$, the remaining comparisons are against $t<s$. They require $R_g(t)/(s-t)\ge\rho$. For $t<s$, the normalized hinge $(w-t)_+/(s-t)$ is bounded by one almost everywhere and converges to the indicator of $\{s\}$ as $t$ increases to $s$. Nonnegativity on the band gives the atom's full contribution to every quotient, and dominated convergence gives equality in the limit. This is the closed-tail side of the stop-loss derivative. [Rockafellar and Uryasev, Theorem 10 and equations (31)–(32)](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For the unit atom at $s=2$ with weight $4$ on the band $[1,3]$, the exact budget is $2$ for every $q\ge2$ in the band. An atom-free endpoint above $l$ rules out every positive budget, including the case $s=r$ under the zero upper-ray assumption. At budget zero the general comparison above reduces to ordinary minimization of $R_g$. For example, if $g=0$, every threshold minimizes the unperturbed residual, including thresholds below $s$.
+
+#### Errors that preserve the reciprocal moment
+
+On any finite carrier $Q_*$ supported on $[c,\infty)$ with $0<c\le l$, take an integrable density $g$ and a budget $\rho\ge0$. Require the signed integrable error $e$ to satisfy
+$$
+\int \frac{e(w)}{w}\,dQ_*(w)=0,\qquad
+\int \frac{|e(w)|}{w}\,dQ_*(w)\le\rho .
+$$
+For $q,t\in[l,r]$, write $F_{q,t}(w)=(w-q)_+-(w-t)_+$. The difference between the perturbed residuals at $t$ and $q$ is the original gap minus $\int(e(w)/w)F_{q,t}(w)\,dQ_*(w)$. The sharp loss bound is
+$$
+\frac{\rho}{2}\left(\operatorname*{ess\,sup}_{Q_*}F_{q,t}
+                 -\operatorname*{ess\,inf}_{Q_*}F_{q,t}\right).
+$$
+Use zero for this bound when $Q_*=0$. Thus $q$ survives every permitted error exactly when every gap from $q$ covers the corresponding sharp loss bound. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/012bccd47c12d641010df5dde85145225eeaef7e/D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentRobustness.lean#L167)
+
+Subtract the midpoint of the two essential bounds from $F_{q,t}$. The pairing is invariant because the reciprocal moment of the error is zero, and the centered function is bounded in absolute value by half the essential oscillation. For sharpness, choose positive-measure sets near the upper and lower essential bounds. On the two sets use constant densities of opposite signs, with each reciprocal weight normalized to $\rho/2$. Each normalized density is integrable since the carrier is finite. As the levels approach the two essential bounds these errors approach the claimed loss. [Terence Tao, notes on the $L^1$–$L^\infty$ pairing](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
+
+For $Q_*=\delta_a$ with $a>0$, conservation forces $e(a)=0$. For $Q_*=\delta_1+\delta_3$, $q=1$ and $t=2$, the hinge difference has values $0$ and $1$. Taking $e(1)=-\rho/2$ and $e(3)=3\rho/2$ gives reciprocal moment zero and loss $\rho/2$. If $F_{q,t}$ is constant almost everywhere, the paired loss vanishes for every conserving error. The result uses conservation weighted by $1/w$. Conservation of $\int e(w)\,dQ_*(w)$ leaves a different comparison.
+
+#### Errors that preserve ordinary mass
+
+Let $Q_*$ be a nonzero finite carrier on $[c,\infty)$ with $0<c\le l$. Keep an integrable density $g$, a proposed minimum $q\in[l,r]$, and a positive reciprocal error budget $\rho$. Require $\int e(w)\,dQ_*(w)=0$ and $\int |e(w)/w|\,dQ_*(w)\le\rho$ for each signed integrable error $e$. For a competitor $t$, let $F=F_{q,t}$ be the signed hinge difference above and $D=R_g(t)-R_g(q)$. Then $q$ survives every permitted error exactly when, for each $t\in[l,r]$, $D\ge0$ and
+$$
+\operatorname*{ess\,sup}_{Q_*}\frac{F(w)-D/\rho}{w}
+\;\le\;
+\operatorname*{ess\,inf}_{Q_*}\frac{F(w)+D/\rho}{w}.
+$$
+
+The inequality says there is one real number $\lambda$ with $|F(w)-\lambda w|\le D/\rho$ almost everywhere on the carrier. Subtracting $\lambda w$ from the hinge leaves its pairing with $e(w)/w$ unchanged, since the added term integrates to $\lambda\int e\,dQ_*=0$. The uniform bound then gives loss at most $D$. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/8acd90c7a9f10a610677a238ab11a56c6da5c05a/D5/S3/Geometry/ProbabilityTransport/OrdinaryMassRobustness.lean#L249)
+
+If the inequality fails, choose $\lambda$ strictly between the essential infimum on the right and the essential supremum on the left. On a positive-measure set, $(F-\lambda w)/w$ is strictly greater than $D/(\rho w)$. On another it is strictly less than $-D/(\rho w)$. Use a positive constant error on the first set and a negative one on the second, with their ordinary masses equal in magnitude. The paired loss is strictly larger than $D/\rho$ times the reciprocal cost. Scaling to budget $\rho$ defeats the original gap. A negative $D$ already fails for the zero error. [Terence Tao, notes on the $L^1$–$L^\infty$ pairing](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
+
+On $Q_*=\delta_1+\delta_3$ with $q=1$ and $t=2$, the hinge difference is $0$ and $1$ at the two atoms. With ordinary mass conservation write $e(1)=-a$ and $e(3)=a$. The reciprocal cost is $4|a|/3$ and the loss is $a/3$, so the sharp loss is $\rho/4$. A zero carrier makes every residual identically zero. At budget zero, the test reduces to ordinary minimization on the band.
+
+#### A six-point test for a bounded carrier
+
+Assume the finite carrier is supported in $[c,s]$, and let $K$ be its topological support. For the proposed threshold $q$ and a fixed competitor $t$, use the smaller and larger thresholds as cuts and cover $K$ with the three closed regions they define. Keep the minimum and maximum of each nonempty intersection with $K$. This produces a set $E$ of at most six points. Empty intersections contribute no points and repeated endpoints count once. These are endpoints of the support within each region, so they may have zero mass and there may be gaps between them.
+
+For this fixed $t$, let $d=D/\rho$ with $\rho>0$. Errors of zero ordinary mass can reduce the residual gap by at most $D$ exactly when $D\ge0$ and every $x,y\in E$ satisfies
+$$
+|yF(x)-xF(y)|\le d(x+y).
+$$
+For a given slope $\lambda$, the function $F(w)-\lambda w$ is affine on each region, and its absolute value between the retained endpoints is bounded by the greater endpoint value. A continuous inequality holds almost everywhere exactly when it holds on $K$. It therefore suffices to intersect the slope intervals $[(F(x)-d)/x,(F(x)+d)/x]$ at the retained points. Comparing every lower endpoint with every upper endpoint gives the displayed inequalities. [Lean six-point certificate](https://github.com/the-omega-institute/trureturing/blob/fc28e71cd4deaf0cc56fa2a2d6f6348ebb3d7cf3/D5/S3/Geometry/ProbabilityTransport/MassRobustnessEndpoints.lean#L200)
+
+For example, at $q=1,t=2$, the least tolerance is $1/4$ on the support $\{1,3\}$ and $1/3$ on $\{1,2,3\}$, where the pair $(1,2)$ supplies the larger value. The two outer endpoints alone leave the least tolerance undetermined. Robustness still requires this test for every $t$ in the original closed band.
+
+#### Competing thresholds on a finite support
+
+Suppose the carrier is concentrated almost everywhere on a finite set $S$. Then the competing thresholds also reduce to the finite set $T=\{l,r\}\cup(S\cap(l,r))$. For any signed integrable density, $q\in[l,r]$ minimizes the residual on the whole band exactly when its residual is no greater than the value at every threshold in $T$. Every allowed perturbation uses the same set $T$, which depends only on the carrier and band. [Lean finite competitor grid](https://github.com/the-omega-institute/trureturing/blob/de539132c8a0e59461c5bdcc3fd8712cd88a1b46/D5/S3/Geometry/ProbabilityTransport/FiniteCompetitorGrid.lean#L49)
+
+Between consecutive points of $T$, each carrier time lies outside the open interval between the two points. Its truncated linear kernel is affine throughout that interval, and the residual is a convex combination of the endpoint residuals. Combining this with the preceding section requires the six-point test only for competitors in $T$.
+
+Interior carrier points can decide the result. Take $Q_*=\delta_2+\delta_3$ on the band $[1,3]$ and assign densities $4$ and $-3$ to the two atoms. The residual is zero at both $1$ and $3$, and is $-1$ at $2$. Comparing only the band endpoints would accept the candidate $q=1$.
+
+#### A three-point test with two conserved moments
+
+Impose both ordinary-mass and reciprocal-moment conservation on $Q_*=\sum_{x\in S}m_x\delta_x$, where $S$ is a finite set of positive times and each $m_x>0$. Put $u_x=m_x e(x)/x$ and recover the error by $e(x)=xu_x/m_x$. The conditions are $\sum_{x\in S}xu_x=0$ and $\sum_{x\in S}u_x=0$, with budget $\sum_{x\in S}|u_x|\le\rho$. Fix a pair of thresholds and retain the hinge difference $F$. The sharp residual loss is $\rho$ times the maximum of zero and the following expression over all $x<y<z$ in $S$.
+$$
+\frac12\left|F(y)-\frac{(z-y)F(x)+(y-x)F(z)}{z-x}\right|.
+$$
+At tolerance $d$, each time gives a strip $|F(x)-a-bx|\le d$ in the affine coefficient plane. On three points, shifting the line through the outer points by half the middle defect attains the least tolerance. Helly's theorem gives a single affine fit from the triple fits. Subtracting it leaves the pairing unchanged. A maximizing triple supports signed weights proportional to $(z-y,-(z-x),y-x)$, which cancel both moments. Scaling these weights and choosing their sign attains the bound. With fewer than three support points the loss is zero. [Helly (1930)](https://doi.org/10.1007/bf01696777) · [Lean sharp two-moment loss](https://github.com/the-omega-institute/trureturing/blob/26f47f5db1c8e85b6dfe10be80532f01fcefc048/D5/S3/Geometry/ProbabilityTransport/JointMomentTripleLoss.lean#L262)
+
+On finitely many positive-mass atoms at positive times, put $h_x=m_xg(x)/x$ for the baseline and keep $u_x=m_xe(x)/x$. The positivity constraint is $h_x+u_x\ge0$ at each site. For a budget $\rho\ge0$, it holds for every budget-feasible signed error with both moments zero exactly when $h_x\ge\rho k_x$ at each site. Here $k_x$ is the maximum normalized depletion at $x$. For a carrier of fewer than three sites, all $k_x$ vanish. For an interior site $k_x=1/2$. At an extreme site $k_x$ is half the span of the other sites divided by the full span. [Lean automatic positivity criterion](https://github.com/the-omega-institute/trureturing/blob/8442fd47809a63c423f2c7c3c4f69810dc3adcc5/D5/S3/Geometry/ProbabilityTransport/JointPositivityRadius.lean#L288)
+
+The depletion at $x$ is the pairing with the negative indicator of $x$. A triple containing $x$ in its middle gives half-defect $1/2$. At the minimum site the largest coefficient uses the second smallest and largest sites, by monotonicity of the endpoint interpolation weight. At the maximum the smallest and second largest sites give the mirror formula. For sites $(1,2,3)$ and baseline $(1/5,1/2,1/4)$ in reciprocal coordinates, the coefficients are $(1/4,1/2,1/4)$ and the exact automatic-positivity budget is $4/5$. At budget one the signed vector $(-1/4,1/2,-1/4)$ preserves both moments and makes the first coordinate negative. Beyond the automatic range, the nonnegative optimization includes the sitewise lower bounds on $u_x$.
+
+For a general finite carrier supported in $[c,s]$ with $c>0$, use an integrable signed density $u$ and recover the error by $e(w)=wu(w)$. The two constraints are $\int u\,dQ_*=\int wu\,dQ_*=0$, and the budget is $\int|u|\,dQ_*\le\rho$. For a continuous readout $F$ and any ordered support triple, let $\Delta$ be the value of the displayed half-defect formula. If $0\le d<\Delta$ and $\rho>0$, there is an error with $\int uF\,dQ_*>\rho d$. [Lean strict lower witness](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
+
+Normalize the indicators of small positive-mass neighborhoods of the three points to have integral one. Write their time means as $a<b<k$. Multiply the coefficient vector $(k-b,-(k-a),b-a)$ by $\rho/[2(k-a)]$ and use these coefficients to mix the normalized indicators. Their sum and their time-weighted sum vanish. The scaled absolute sum is $\rho$, which bounds the integral of the absolute density. As the neighborhoods shrink, both the time means and the readout means converge to the corresponding point values. Choose the overall sign so the pairing is nonnegative. The strict inequality then holds for sufficiently small neighborhoods.
+
+For Lebesgue measure on $[1,3]$ and $F(w)=|w-2|$, the triple $5/4,2,11/4$ has $\Delta=3/8$. At budget one a signed error therefore gives a pairing greater than $1/4$. For each $0\le d<\Delta$, the construction gives a pairing greater than $\rho d$.
+
+On a general finite real measure $Q_*$, let $h$ be an integrable, almost everywhere nonnegative baseline. Suppose the support contains $x<y<z$ and $Q_*(\{y\})=0$. For every $\rho>0$ there is an integrable signed density $u$ with $wu$ integrable, $\int u\,dQ_*=\int wu\,dQ_*=0$ and $\int|u|\,dQ_*\le\rho$, for which $h+u<0$ on a set of positive measure. On positive times take $h=g/w$ and $e=wu$. The two zero integrals express reciprocal-moment and ordinary-mass conservation, and $g+e=w(h+u)$ has the same sign as $h+u$. [Lean failure of automatic nonnegativity](https://github.com/the-omega-institute/trureturing/blob/e565f342913af09cd1463112d52e2b41f266b683/D5/S3/Geometry/ProbabilityTransport/JointAtomlessPositivity.lean#L39)
+
+Choose a ball about $y$ that excludes $x,z$ and has baseline integral below $\rho/4$. This is possible because the balls shrink to the null singleton and $h$ is integrable. A continuous tent equal to $-1$ at $y$ and zero outside the ball, with values in $[-1,0]$, has triple half-defect $1/2$. The strict pairing construction with $d=1/4$ gives $\int uF\,dQ_*>\rho/4$. If $h+u$ were nonnegative almost everywhere, then $uF\le h|F|$ there, giving a pairing at most the baseline integral over the ball.
+
+For Lebesgue measure restricted to $[1,3]$ and $h=1$, the support points $5/4,2,11/4$ meet the hypotheses. The only budget at which every two-moment perturbation preserves nonnegativity is zero, since zero absolute-integral cost forces $u=0$ almost everywhere. The maximum residual loss with the nonnegativity constraint imposed remains a separate problem.
+
+Infinite support makes the automatic nonnegativity budget zero for every integrable, almost everywhere nonnegative baseline $h$ on a finite real measure $Q_*$. For each $\rho>0$ there is a signed density $u$ with $u$ and $wu$ integrable, $\int u\,dQ_*=\int wu\,dQ_*=0$ and $\int|u|\,dQ_*\le\rho$, such that $h+u$ is negative on positive $Q_*$-measure. [Lean failure on infinite support](https://github.com/the-omega-institute/trureturing/blob/a509ce9740e0ce81a719ff9010664df2c96b5c4e/D5/S3/Geometry/ProbabilityTransport/JointInfiniteSupportPositivity.lean#L78)
+
+Choose $N+2$ ordered support sites with $N\rho/4>\int h\,dQ_*$. Use the extreme chosen sites as anchors and place pairwise disjoint balls around the $N$ interior sites, excluding both anchors. The sum of the baseline integrals on the balls is at most $\int h\,dQ_*$. Some ball has baseline integral below $\rho/4$, so the negative tent there yields the strict pairing contradiction. This applies to purely atomic measures. For example, put mass $2^{-n}$ at each positive integer $n$ and take $h=1$. The positive integer sites all carry mass, and the infimum of the absolute-integral costs of positivity-violating perturbations is zero. At zero budget the signed perturbation vanishes almost everywhere.
+
+The same triple test gives the global bound. Fix a continuous readout $F$, a finite carrier and a positive budget $\rho$. For $d\ge0$, every admissible pairing is at most $\rho d$ exactly when the displayed half-defect is at most $d$ on every ordered support triple. A violating triple gives a strict lower witness. For the upper direction, two distinct support sites constrain the affine coefficients to a compact parallelogram. Each finite family of closed fitting strips intersects it, by adjoining the two sites and applying the finite fit. Compactness gives one affine function on the whole support with residual at most $d$ in absolute value. Subtracting that function preserves the pairing by the two moment constraints. With zero or one support point an exact fit is immediate. [Lean global criterion](https://github.com/the-omega-institute/trureturing/blob/fecb3211cedd48ef737de4a4db4eb4df98f814d5/D5/S3/Geometry/ProbabilityTransport/JointGlobalFit.lean#L82)
+
+Continuity on a compact carrier bounds the triple defects. The supremum of the feasible pairings is $\rho$ times the supremum of zero and the triple half-defects. The uniform-threshold criterion also applies to unbounded support when the signed density and its time and readout products are integrable. For reciprocal-coordinate errors on positive times, use $u=e/w$ and require both products to be integrable. The criterion concerns a fixed readout, such as the hinge difference for a fixed pair of thresholds. Exact attainment and the constraint $g+e\ge0$ use additional conditions.
+
+For a signed density $u$ with zero moments $\int u\,dQ_*=\int wu\,dQ_*=0$ and budget $\int|u|\,dQ_*\le\rho$, an affine bound determines when equality holds. Assume $u$, $wu$ and $uF$ are integrable. Suppose $R(w)=F(w)-a-bw$ satisfies $|R(w)|\le d$ almost everywhere for $d>0$. The two moment constraints give $\int uF\,dQ_*=\int uR\,dQ_*$. Equality at $\rho d$ holds exactly when $\int|u|\,dQ_*=\rho$ and $R=d$ where $u>0$ and $R=-d$ where $u<0$, almost everywhere. Indeed, $d|u|-uR$ is nonnegative and must have integral zero. [Lean equality criterion](https://github.com/the-omega-institute/trureturing/blob/c10331d17b235b6bdfaa8cb75a67b4496db98943/D5/S3/Geometry/ProbabilityTransport/JointMomentAttainment.lean#L20)
+
+For Lebesgue measure on $[1,3]$ and $F(w)=|w-2|$, the constant fit $1/2$ gives an upper bound of $\rho/2$. The support triple $1,2,3$ has half-defect $1/2$, so the strict lower witnesses approach this bound. The contact sets of $|w-2|-1/2$ are $\{1,3\}$ and $\{2\}$, both null. Equality would force $u=0$ almost everywhere and contradict a positive full budget. Thus the supremum is $\rho/2$ and no signed density takes that value for $\rho>0$. [Lean strict lower witness](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
+
+For a positive budget, the contact condition has an equivalent formulation in terms of means. The levels $R=d$ and $R=-d$ must each carry a nonnegative unit density with integrable time product, and the two densities must have the same time mean. The positive and negative parts of an attaining $u$ each integrate to $\rho/2$, by the zero ordinary integral and the full budget. Dividing each part by $\rho/2$ produces the required densities. Conversely, their difference scaled by $\rho/2$ has both moments zero and attains $\rho d$. [Lean matching-mean criterion](https://github.com/the-omega-institute/trureturing/blob/f8ea79b99c8d100952b3fbbcc1d237ba5f5bffd6/D5/S3/Geometry/ProbabilityTransport/JointContactMean.lean#L56)
+
+When $h+u\ge0$ is imposed almost everywhere for a nonnegative baseline $h$, the shared-mean criterion for attaining $\rho d$ has one further condition. The negative contact unit density $n$ must satisfy $(\rho/2)n\le h$ almost everywhere. An attaining perturbation uses the full budget, and the negative part of $u$ cannot exceed $h$. Conversely, with common-mean contact unit densities $p,n$ and this cap, $u=(\rho/2)(p-n)$ has both moments zero and leaves $h+u\ge0$. The absolute residual bound, positive budget, positive tolerance and the integrability conditions for contact densities all still apply. [Lean capped contact criterion](https://github.com/the-omega-institute/trureturing/blob/271a732ca61f67952c7ffcb7e489c4dd5317d536/D5/S3/Geometry/ProbabilityTransport/JointCappedContacts.lean#L23)
+
+For a finite example take counting measure on $\{1,3,4,5\}$ and let $F$ equal $1$ at $3,4$ and $-1$ at $1,5$. The zero affine fit gives $d=1$. Put baseline masses $9/10$ and $1/10$ at $1$ and $5$, and zero at the other two sites. The two contact levels can both realize mean $3$ when the cap is absent. Under the cap, a negative contact mass $\rho/2$ needs at least $\rho/4$ at $5$ because the positive contact mean is at least $3$. The mass available there is $1/10$, so equality requires $\rho\le2/5$. For every positive budget through $2/5$, take $\rho/4$ from each of $1,5$ and move their sum to $3$. For $2/5<\rho\le2$, the total mass at the negative level still covers $\rho/2$, while its feasible time means exclude those of the positive level.
+
+On Lebesgue measure on $[1,5]$, take the continuous readout equal to $+1$ on $[1,2]$ and $-1$ on $[3,4]$, linear on $[2,3]$ and $[4,5]$, with value $+1$ at $5$. The zero affine fit bounds the pairing by $\rho$. The triple $(2,3,5)$ has half-defect $1$, so the strict witnesses approach $\rho$. Both contact levels have positive mass. The $+1$ level is $[1,2]\cup\{5\}$ and any density it carries has time mean at most $2$ because the singleton has zero mass. The $-1$ level is $[3,4]$, with time means at least $3$. The two levels admit no common mean, so the sharp bound is unattained.
+
+#### The reciprocal cost of cancelling ordinary mass
+
+Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
+$$
+\inf_{\substack{h\text{ integrable}\\ \int h\,dQ_*=0}}
+\int \frac{|e(w)-h(w)|}{w}\,dQ_*(w).
+$$
+If the essential upper endpoint is finite and equals $s$, the infimum is $|a|/s$. If every open upper tail has positive mass, the infimum is zero. [Lean distance formula](https://github.com/the-omega-institute/trureturing/blob/dc30e3bb9e2f50fb15f9627b757937f02c203d02/D5/S3/Geometry/ProbabilityTransport/ReciprocalMassDistance.lean#L282)
+
+For a finite endpoint, a correction $u=e-h$ has $\int u\,dQ_*=a$, and
+$$
+|a|\le\int |u(w)|\,dQ_*(w)\le s\int\frac{|u(w)|}{w}\,dQ_*(w).
+$$
+For any $0<x<s$, normalize a constant on $(x,\infty)$ to give ordinary mass $a$. Its reciprocal cost is at most $|a|/x$. Let $x$ increase to $s$, or take $x$ arbitrarily large in the unbounded case. When $a=0$, use $h=e$. For $a\ne0$ and finite $s$, equality in the second inequality forces $u$ to vanish almost everywhere below $s$, so attainment requires an atom at $s$. An atom suffices by normalizing a constant there. In the unbounded case with $a\ne0$, zero distance cannot be attained because a zero reciprocal norm forces $u=0$ almost everywhere.
+
+For an unbounded carrier, fix an integrable baseline density and compare $q$ and $t$ on a closed band $[l,r]$ with $c\le l$. The approximation stays within the original positive budget $\rho$. If $e$ has reciprocal norm at most $\rho$, remove its ordinary mass with a tail correction of reciprocal norm at most $\delta>0$, then multiply the result by $\rho/(\rho+\delta)$. The resulting error has ordinary mass zero, stays within budget, and is within reciprocal distance $2\delta$ of $e$. Each residual gap changes by at most this distance times $|t-q|$. Thus for every proposed threshold the stability criterion under ordinary mass conservation equals the unrestricted criterion. [Lean robustness equivalence](https://github.com/the-omega-institute/trureturing/blob/dc30e3bb9e2f50fb15f9627b757937f02c203d02/D5/S3/Geometry/ProbabilityTransport/ReciprocalMassDistance.lean#L220)
 
 #### A finite approximation with original readouts
 
@@ -596,15 +852,15 @@ Fix $0<\kappa\le 1/4$ and $a,B>0$. Suppose some $s>0$ gives at least $sR\log R$ 
 If the budget ratio stays bounded along an unbounded sequence, take $R=Ae^{L/4}L^{1/4}$ with a sufficiently large fixed $A$. In the coordinate $u^{-2}$ the selected ordinates have pairwise separation bounded below by a positive multiple of $R^{-3}/\log R$. Give each site a neighborhood of less than half that radius in this coordinate. Each site can cover at most one selected ordinate, so a positive fraction remain outside all the neighborhoods. Each contributes a mass bounded below by a positive multiple of $R^{-2}$ and a relative time error bounded below by a positive multiple of $R^{-3}/\log R$. Their total contribution is at least a positive multiple of $R^{-4}$, which has order $e^{-L}/L$ along that sequence. For sufficiency, any full-measure allowed set contains a measurable full-measure subset, to which the upper bound applies.
 :::
 
-The standing separation condition follows from the published mean-spacing estimate via two Lean theorems. First integrate the uniform bound for \(0\le\alpha\le1\) against \(2(1-\alpha)\). The exponential peak has a bounded integral because its width is of order \(1/\log T\). The proof uses the existing normalized Montgomery sum on the positive-ordinate spectrum. The frozen \(\texttt{riemannHypothesis}\) puts the counted zeros on the critical line, making their complex differences equal to \(i\) times their ordinate differences. [Uniform bound in Theorem 1](https://arxiv.org/html/2306.04799v1#Thmtheorem1) · [Triangular average bound](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.bounded_triangular_average_of_uniform_pair_upper) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+The uniform unit-band bound proved below discharges the separation hypothesis. Write $L=\log T>0$. On $[0,1]$ the triangular weight $2(1-\alpha)$ lies between $0$ and $2$. The term $CLe^{-2L\alpha}$ therefore contributes at most $C(1-e^{-2L})\le C$ to the weighted integral, and the constant contributes $C$ because the triangular weight integrates to $1$. The triangular average is at most $2C$ for every $T\ge2$.
 
-At \(T=2R\), integration turns each cosine into a nonnegative squared sinc. The product with the Lorentz weight is uniformly positive for \(|\gamma-\gamma'|\le2/\log R\). The triangular average therefore bounds the ordered close-pair count by \(O(R\log R)\), with multiplicity. Choose a maximal \(1/\log R\)-separated set of heights in \((R,2R]\). It covers the other heights within \(1/\log R\). Two zeros assigned to the same center lie within twice that distance. Cauchy–Schwarz bounds the square of the total multiplicity by the center count times the close-pair count. The dyadic zero count then gives \(\Omega(R\log R)\) distinct centers, supplying exactly the separation needed above. Lean takes the uniform analytic upper bound as a hypothesis. The optimum with a prescribed external residual requires a separate estimate. [Actual ordinate packing](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.actual_ordinate_packing_of_bounded_triangular_average)
+At \(T=2R\), integration turns each cosine into a nonnegative squared sinc. The product with the Lorentz weight is uniformly positive for \(|\gamma-\gamma'|\le2/\log R\). The triangular average therefore bounds the ordered close-pair count by \(O(R\log R)\), with multiplicity. Choose a maximal \(1/\log R\)-separated set of heights in \((R,2R]\). It covers the other heights within \(1/\log R\). Two zeros assigned to the same center lie within twice that distance. Cauchy–Schwarz bounds the square of the total multiplicity by the center count times the close-pair count. The dyadic zero count then gives \(\Omega(R\log R)\) distinct centers, supplying exactly the separation needed above. The optimum with a prescribed external residual requires a separate estimate. [Actual ordinate packing](lean:D5/S3/Weil/ZeroData/MeanSpacingOrdinatePacking.actual_ordinate_packing_of_bounded_triangular_average)
 
 One step in the unit-band estimate follows from the zero count in unit-height windows. Take $T>1$ and any real $y$. Write $P_{T,y}(t)=\sum_{0<\gamma_j\le T}m_j e^{iy\gamma_j}p_{\gamma_j}(t)$, where $p_\gamma(t)=1/(\pi(1+(t-\gamma)^2))$. Outside $[0,T]$, group the centers in unit bins measured from the nearer endpoint. Successive reciprocal differences majorize the Cauchy kernels and bound the norm at distance $d$ by $O(\log(T+3)/(1+d))$, uniformly in $y$. Squaring and integrating shows that the whole Lorentz pair sum exceeds $2\pi\int_0^T|P_{T,y}(t)|^2\,dt$ by a nonnegative term of order at most $\log^2(T+3)$. If the multiplicity in each unit window $(t,t+1]$ is at most $A\log(t+3)$, with the same $A\ge1$ for every $t\ge0$, the difference is at most $4\pi(4A/\pi)^2\log^2(T+3)$. The estimate includes the upper endpoint and counts analytic multiplicities. For the zeta spectrum, the canonical unit-window count supplies the bound and the frozen critical-line theorem reduces the complex denominators in Lemma 4 to these real Cauchy denominators. [Cauchy energy at the finite cutoff](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyLocalization.montgomery_sub_cauchy_cutoff_energy) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Lemmas 3–4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
 The interior calculation can use all the signed ordinates. For $T\ge2$, group the omitted positive ordinates between $T$ and $2T$ by their distance from $T$ and the reflected negative ordinates up to height $2T$ by their distance from $0$. On $0\le t\le T$ the two near contributions are bounded by constants times $\log(T+3)/(1+T-t)$ and $\log(T+3)/(1+t)$. Ordinates of greater absolute height contribute $O(\log(T+3)/T)$ by the inverse-square tail estimate. The finite sum is uniformly $O(\log(T+3))$ on the interval. Multiplying the pointwise error by the sum of the two norms and integrating gives an energy error $O(\log^3(T+3))$. The bound allows independent complex coefficients on the two signs as long as their norms do not exceed the corresponding multiplicities. [Signed Cauchy comparison](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.signed_cauchy_cutoff_energy)
 
-In the zeta application, conjugation pairs the two signs and preserves analytic multiplicity. With $x\ge1$ and $y=\log x$, the frozen critical-line theorem sets $\delta=\Re\rho-1/2$ to zero in Lemma 4. Its full zero sum is then $2\pi$ times the signed density sum. If $L(x,T)$ is the integral of the squared modulus of the paper's full sum on $[0,T]$, the unnormalized Lorentz pair sum $\sum_{0<\gamma,\gamma'\le T} m_\gamma m_{\gamma'}\cos((\gamma-\gamma')\log x)\,4/(4+(\gamma-\gamma')^2)$ differs from $L(x,T)/(2\pi)$ by at most a constant times $\log^3(T+3)$, uniformly in $x$. The unit-frequency-band upper bound still requires an estimate of $L(x,T)$ through the prime-side mean square. [Full zero energy](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Lemma 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
+In the zeta application, conjugation pairs the two signs and preserves analytic multiplicity. With $x\ge1$ and $y=\log x$, the frozen critical-line theorem sets $\delta=\Re\rho-1/2$ to zero in Lemma 4. Its full zero sum is then $2\pi$ times the signed density sum. If $L(x,T)$ is the integral of the squared modulus of the paper's full sum on $[0,T]$, the unnormalized Lorentz pair sum $\sum_{0<\gamma,\gamma'\le T} m_\gamma m_{\gamma'}\cos((\gamma-\gamma')\log x)\,4/(4+(\gamma-\gamma')^2)$ differs from $L(x,T)/(2\pi)$ by at most a constant times $\log^3(T+3)$, uniformly in $x$. [Full zero energy](lean:D5/S3/Analytic/Oscillation/MontgomeryCauchyInterior.actual_montgomery_full_zero_energy) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Lemma 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
 
 The arithmetic expression uses the shifted test $k_{x,t}(u)=e^{-|u-\log x|}e^{-itu}$ for $x\ge1$ and real $t$. With $h(z)=\int_{\mathbb R}k_{x,t}(u)e^{izu}\,du$ on the strip needed below, the frozen critical-line theorem identifies the spectral parameter of a nontrivial zero with its real ordinate $\gamma$. Thus $h(\gamma)=2e^{i(\gamma-t)\log x}/(1+(\gamma-t)^2)$. Its sum, counted with analytic multiplicity, differs from the signed zero sum above by the common phase $e^{-it\log x}$ and has the same squared modulus. [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
@@ -650,6 +906,16 @@ $$
 At $t=0$ both summands are positive real numbers with denominator $3/4$, so equality holds. [Pole pair bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.pole_pair_bound)
 
 The full explicit formula subtracts the reflected prime series. Its nonnegative coefficients are $\Lambda(n)/(xn\sqrt n)$, and the phases are $e^{it\log n}$. The norm of the series is at most the coefficient sum, which is attained at $t=0$. The identity $n^{3/2}=n\sqrt n$ evaluates this sum as $\Re(-\zeta'(3/2)/\zeta(3/2))/x$ by the von Mangoldt Dirichlet series. This bound applies to every real $t$ and $x\ge1$. The separate component bounds leave the cross terms and sharp asymptotic of the complete energy in equation (2.19) for further analysis. [Reflected prime bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryPoleReflection.reflected_prime_bound) · [Equation (2.19)](https://arxiv.org/html/2306.04799v1#S2.E19)
+
+For the actual zeros, the Montgomery pair-correlation function \(F(\alpha,T)\) satisfies
+$$
+F(\alpha,T)\le C\left(1+\log T\,e^{-2\alpha\log T}\right)
+$$
+with one absolute constant \(C>0\) for all real \(T\ge2\) and \(0\le\alpha\le1\). Set \(x=e^{\alpha\log T}\), so \(1\le x\le T\). The duplicate-free enumeration of the zeros reindexes the full Weil and Cauchy sums with the same analytic multiplicities. The frozen `riemannHypothesis` identifies the spectral parameters with the real ordinates. The two sums differ by the common phase \(e^{-it\log x}\), so their squared moduli agree pointwise.
+
+All four squared component norms are integrable on \([0,T]\). The square norm inequality bounds the full zero energy by four times the sum of the component energies. The forward prime term contributes \(O(T\log T)\), the poles \(O(x)\), and the reflected prime term \(O(T/x^2)\). The centered estimate and digamma growth give \(O(T(1+\log^2(T+2)/x^2))\) for the Gamma integral. Localization to the finite positive-ordinate cutoff adds \(O(\log^3(T+3))\), and \(\log^3(T+3)\le108T\log T\). Dividing by the \(T\log T\) scale in the localization formula gives the bound. [Lean upper bound](lean:D5/S3/Weil/ZetaExplicit/MontgomeryUnitBandUpper.actual_montgomery_unit_band_upper) · [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Lemma 4](https://arxiv.org/html/2306.04799v1#Thmlem4)
+
+The cited paper gives a stronger uniform asymptotic on the unit band. Its leading coefficient and precise cross-term estimates require further formalization. [Original Theorem 1](https://arxiv.org/html/2306.04799v1#Thmtheorem1)
 
 ### Coordinate curvature from one timestamp per run
 

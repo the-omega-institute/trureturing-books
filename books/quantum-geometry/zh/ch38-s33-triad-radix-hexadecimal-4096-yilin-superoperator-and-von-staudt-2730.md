@@ -40,13 +40,23 @@
    b_{k+1} \;=\; b_k^2 \;\Longrightarrow\; b_k \;=\; 2^{2^{k-1}} \quad (k = 1, 2, 3): \qquad \bigl(b_1, b_2, b_3\bigr) = (\mathbf{2}, \mathbf{4}, \mathbf{16}), \qquad \bigl(b_1^3, b_2^3, b_3^3\bigr) = (\mathbf{8}, \mathbf{64}, \mathbf{4096}). \tag{38.33.1}
    $$
 
-   > **为什么八进制（$8^3 = 512$）不是第三级数基？** $512 = 8 \times 64$ 只是空间立方体在 $L = 3$ 几何细分时的体素数（见[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)式 38.32.4：$512 - 64 = 448$），在算符层仅对应“单侧 $8$ 维态矢与 $64$ 维算符张量配对”的半程不对称载体（单轴 $3\text{ bits}$ 无法均分为输入四进制位与输出四进制位）；在所选对称双侧算符编码下，要完整表出全体线性自同态空间 $\mathcal{L}(M_8(\mathbb{C}))$（含双侧克劳斯演化 $\boldsymbol{\rho} \mapsto \sum_\alpha K_\alpha \boldsymbol{\rho} K_\alpha^\dagger$，`MODEL`），唯有把左右共轭双端同时配齐（$8 \times 512 = 64 \times 64 = \mathbf{4096} = 16^3$），变易超算符空间才具备完备维数与对称的左右双侧厄米伴随结构！（注：在复维数为 $4096$ 的线性超算符空间 $\mathcal{L}(M_8(\mathbb{C})) \cong_{\mathbb{C}} M_{64}(\mathbb{C})$ 中，保厄米性子空间对应实维数恰为 $64^2 = \mathbf{4096}$ 的自伴崔矩阵空间 $\mathrm{Herm}_{64}(\mathbb{C})$；完全正保迹［CPTP］物理量子信道在 $\mathrm{Herm}_{64}(\mathbb{C})$ 内由半正定锥条件 $J(\Lambda) \ge 0$ 与偏迹方程 $\operatorname{Tr}_{\mathrm{out}} J(\Lambda) = \mathbf{I}_8 \in \mathrm{Herm}_8(\mathbb{C})$［共 $8^2 = 64$ 条独立实线性约束］给出，实仿射自由度恰为 $4096 - 64 = \mathbf{4032} = 63 \times 64$。）
+   > **为什么八进制（$8^3 = 512$）不是第三级数基？** $512 = 8 \times 64$ 只是空间立方体在 $L = 3$ 几何细分时的体素数（见[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)式 38.32.4：$512 - 64 = 448$），在算符层仅对应“单侧 $8$ 维态矢与 $64$ 维算符张量配对”的半程不对称载体（单轴 $3\text{ bits}$ 无法均分为输入四进制位与输出四进制位）；在所选对称双侧算符编码下，要完整表出全体线性自同态空间 $\mathcal{L}(M_8(\mathbb{C}))$（含双侧克劳斯演化 $\boldsymbol{\rho} \mapsto \sum_\alpha K_\alpha \boldsymbol{\rho} K_\alpha^\dagger$，`MODEL`），唯有把左右共轭双端同时配齐（$8 \times 512 = 64 \times 64 = \mathbf{4096} = 16^3$），变易超算符空间才具备完备维数与对称的左右双侧厄米伴随结构。
 
 2. **为什么在本书 `MODEL` 中走到第三级 $16^3 = 4096$ 即自然封顶，无需继续展开第四级 $256^3 = 16{,}777{,}216$？（`LEAN ✓ · 无公理` + `文献结果` + `MODEL`）**：
    尽管纯抽象域论中可继续构造 $\mathbb{F}_{256}$ 等更高次扩域，但在本书 `MODEL` 中三条独立的代数与几何边界在 $k = 3$（$b_3 = 16$）处准时合闸：
    - **二阶射流三槽幂零封顶 $\eta^3 \equiv 0$ 与单纯两阶上边缘 $d_2 \circ d_1 = 0$（`LEAN ✓ · 无公理` + `MODEL`）**：由 [@thm-ch38-triad-radix-4096-omega-axiom-free-anchors] 第 1 款 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)，无极限微积分商环 $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$ 的任意射流 $a_0 + a_1\eta + a_2\eta^2$ **严格只有三个代数槽位**，在本节 **`MODEL`** 中一一对应三级数基——零阶位置基态 $a_0$（二进制 $2^3 = 8$）、一阶切向相干联络 $a_1\eta$（四进制 $4^3 = 64$）、二阶曲率变易通道 $a_2\eta^2$（十六进制 $16^3 = 4096$），三阶项 $\eta^3 \equiv 0$ 结合单纯上边缘幂零律 [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)（$d_2 \circ d_1 = 0$）自动归零（在经典分析力学文献中，亦与非退化**一阶**时间导数拉格朗日量 $L(q, \dot{q})$ 导出**二阶**欧拉—拉格朗日运动方程、从而免除依赖二阶及更高阶时间导数的非退化高阶拉格朗日量 $L(q, \dot{q}, \ddot{q}, \dots)$ 所触发的奥斯特罗格拉茨基［Ostrogradsky 1850］线性动量无下界哈密顿失稳相呼应）；
    - **量子信道半群闭合与跨尺度穿喉重整**：在有限维量子动力学中，两道超算符 $\Lambda_2, \Lambda_1 \in \mathcal{L}(M_8(\mathbb{C}))$ 的相继复合 $\Lambda_2 \circ \Lambda_1$ 仍落在**同一个** $4096$ 维空间 $\mathcal{L}(M_8(\mathbb{C}))$ 内，无需为多步演化升入 $4096^2$；遇到跨层级粗粒化时，系统直接通过无修饰椅骨架 $\mathcal{B}_L$／`Chair44` 与递归自槽回根将 $4096$ 折叠重整回下一尺度的 $8 \to 64 \to 4096$；
    - **四维时空旋量克利福德代数维数 $\dim\mathrm{Cl}(1,3) = 16$ 与凯莱—迪克森零因子边界（`手工推导` + `文献结果`）**：单轴态数从 $2$（二元实标量）经 $4$（四元数／泡利基）平方至 **$16 = \sum_{r=0}^4 \binom{4}{r} = 1 + 4 + 6 + 4 + 1$**，恰好填满 $(3+1)$ 维时空狄拉克—克利福德代数 $\mathrm{Cl}(1,3)$ 的全部 $16$ 个线性无关张量—旋量通道（标量 $1$、矢量 $4$、双矢场强 $6$、轴矢 $4$、赝标量 $1$）；而在实凯莱—迪克森倍增塔 $\mathbb{R}(1) \to \mathbb{C}(2) \to \mathbb{H}(4) \to \mathbb{O}(8) \to \mathbb{S}(16)$ 中，跨入 $16$ 维十六元数 $\mathbb{S}_{16}$ 亦恰触及非平凡零因子涌现的代数相变边界。
+
+::: {.theorem #thm-ch38-trace-preserving-choi-fiber title="保迹厄米崔矩阵的仿射纤维" lean="D5/S3/Quantum/QuantumChannels/ChoiTracePreservingAffineDimension.choi_partial_trace_eq_one_iff D5/S3/Quantum/QuantumChannels/ChoiTracePreservingAffineDimension.trace_preserving_choi_fiber"}
+设输入和输出指标集有限，大小分别为 $a$ 和 $b$，其中 $b>0$。取输出因子在前的崔矩阵约定，记 $T=\operatorname{Tr}_{\mathrm{out}}$。复线性矩阵映射 $\Lambda$ 保迹当且仅当 $T(J(\Lambda))=I_a$。在厄米崔矩阵空间中，保迹映射的崔矩阵恰好构成 $J_0+\ker T$，其中 $T(J_0)=I_a$，平移空间的实维数为 $(ba)^2-a^2$。
+:::
+
+::: proof
+逐一取输入矩阵单位对应的输出偏迹，即得保迹判据。对输入厄米矩阵张量乘一个迹为一的输出矩阵，给出偏迹的右逆，因此偏迹满射。由秩–零化度定理求得核的实维数。取单位矩阵的一个原像平移该核，即得所求纤维。完整证明由 Lean 内核检查。
+:::
+
+取 $a=b=8$，平移空间的实维数就是 $64^2-8^2=4032$。要求映射完全正时，在该纤维中再取满足 $J(\Lambda)\succeq 0$ 的矩阵。
 
 ::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox" preset="squaring-radix-triad-jet-cap"}
 **实验卡 38.33a · 自指配对平方律 $b_{k+1} = b_k^2$（$8 \to 64 \to 4096$）与 $\eta^3 \equiv 0$ 三槽封顶（`NUM` / `MODEL`）。** 对比二进制 $2^3 = 8$（$a_0$ 经典余数）、四进制 $4^3 = 64$（$a_1\eta$ 密度矩阵）与十六进制 $16^3 = 4096$（$a_2\eta^2$ 崔超算符），并切换检视八进制半程不对称层 $8^3 = 512$、$\dim\mathrm{Cl}(1,3)=16$ 与 $\mathrm{Herm}_{64}$ 保迹仿射实维数 $4096 - 64 = 4032$。
@@ -185,6 +195,61 @@
 2. **$\mathbb{F}_{16}$ 弗罗贝尼乌斯根、显式 $\mathcal{B}_4$ 换基双射与冯·施陶特素数完备枚举**：在 $\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$ 中，$\zeta^4 = \zeta + 1$ 给出 $(\zeta^2+\zeta)^4 = \zeta^8 + \zeta^4 = (\zeta^2+1) + (\zeta+1) = \zeta^2+\zeta$，故 $z^4 + z = 0$ 的 $4$ 个根恰为 $\{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\} \cong \mathbb{F}_4$（位掩码 $m \in \{0, 1, 6, 7\}$）；将 $\mathcal{B}_4(b_3,b_2,b_1,b_0) = (b_3\oplus b_0,\, b_2\oplus b_0,\, b_2\oplus b_1\oplus b_0,\, b_1\oplus b_0)$ 逐点作用于四根得 $0 \mapsto 0 = 5\cdot 0$、$1 \mapsto 15 = 5\cdot 3$、$6 \mapsto 5 = 5\cdot 1$、$7 \mapsto 10 = 5\cdot 2$（且 $\mathcal{B}_4^{-1}\circ\mathcal{B}_4 = \mathrm{id}_{\mathbb{F}_2^4}$），其中 $z^2 + z = 0$ 筛出的 $\mathbb{F}_2 = \{0, 1\}$ 直接映至 $\{0, 15\} = \{5\cdot 0_4, 5\cdot 3_4\}$；同时 $12$ 的全部正因子 $d \in \{1, 2, 3, 4, 6, 12\}$ 给出候选 $d + 1 \in \{2, 3, 4, 5, 7, 13\}$，剔除唯一合数 $4 = 2^2$ 后全体满足 $(p-1)\mid 12$ 的素数严格为 $\{2, 3, 5, 7, 13\}$，乘积恒等于 $2 \times 3 \times 5 \times 7 \times 13 = 42 \times 65 = 2730 = \mathtt{0xAAA}_{16}$（对径码 $T_{\mathrm{pair}}(21,21) = T_{\mathrm{axis}}(21,21) = 21 \times 65 = 1365 = \mathtt{0x555}_{16}$，$2730 + 1365 = 4095 = \mathtt{0xFFF}_{16}$）。
 :::
 
+**量过十二条弧，还漏了哪一种相干？** 相邻的两个球面八分体只差一个符号。把八分体当顶点、公共弧当边，就得到立方体。若用三位串标顶点，十二条边只测到翻一位的三类差。再测翻两位的三类面对角线，能否预报翻三位的体对角线？
+
+取一个可检验的模型（MODEL）。固定八个布居，保留上节的异或平移对称，放开七循环对称和八把椅子共用同一矩阵的要求。令 $E_{ij}$ 的相干保留率为 $\exp(-t r_s)$，$s=i\oplus j$，$r_0=0$。这把 $56$ 格分成七组，每组八格。给每个非零三位掩码 $m$ 配一个以强度 $w_m/2$ 独立跳跃的相位门，给地址 $i$ 乘上 $(-1)^{m\cdot i}$，点积按模二计算。若 $m\cdot s=1$，一次跳跃把该格反号，变化量为原值的负两倍。于是
+
+$$
+r_s=\sum_{m\cdot s=1}w_m,\qquad
+4w_m=-\sum_{s=1}^7(-1)^{m\cdot s}r_s\quad(m\ne0).
+$$
+
+::: {.theorem #thm-ch38-three-bit-phase-cone title="三位相位权重的反演与可行区间" lean="D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_spectrum_iff,D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_completion_iff"}
+用 $1,\ldots,7$ 的三位展开作指标。给定任意实数 $r_1,\ldots,r_7$，令 $A_m=-\sum_{s=1}^6(-1)^{m\cdot s}r_s$。存在七个非负实数 $w_m$ 满足上述第一式，当且仅当
+
+$$
+\max_{m\cdot7=1}(-A_m)\le r_7\le\min_{m\ne0,\ m\cdot7=0}A_m .
+$$
+
+条件成立时，解唯一，由 $4w_m=A_m-(-1)^{m\cdot7}r_7$ 给出。
+:::
+
+::: proof
+每个非零掩码在四处反号，两个不同的非零掩码恰在两处同时反号。取带符号的和，自己的四份留下，别人的两正两负抵消。交换差与掩码，计数相同，代回便还原全部七个速率。四个奇重量掩码给出下界，三个偶重量掩码给出上界，端点也允许权重为零。完整证明由 Lean 内核检查。
+:::
+
+**手工推导。** 左端大于右端就排除这个模型。若前六个速率都是 $1$，含奇数个 $1$的掩码给出 $4w_m=r_7$，其余非零掩码给出 $4w_m=2-r_7$。故 $0\le r_7\le2$，每一点都可实现。取 $t=\log 2$，六类相干都剩一半，三位同时翻转的相干却可以剩 $1/4$ 到 $1$。十二弧的邻接关系尚未给出选定一点的动力学依据。
+
+**只拍一张快照会怎样？** 试把 $r_7$ 提到 $3$。令 $q=e^{-t}$，把保留系数排成矩阵 $C_{ij}=q^{r_{i\oplus j}}$。用八个沃尔什符号向量逐行相乘求和，得到本征值 $1+6q+q^3$、$1-q^3$（四重）及 $1-2q+q^3$（三重）。在 $q=1/2$ 时三者皆正，除以八后正好是八个相位门的混合概率。可在更早的 $q=3/4$ 时，最后一项变成 $-5/64$，连均匀叠加态也会被送到有负本征值的矩阵。一次合法的信道快照并不能保证整条指数轨道都合法（手工推导）。
+
+**把噪声放回十二条弧。** 在立方体的一条边上，让两个端点分别得到振幅 $A,B$，其余六点为零。假定各边的实对角跳跃相互独立，选单位使每个跳跃对一对地址的衰减速率贡献为振幅差的平方（MODEL）。现在允许同一方向上的边强弱不一。每个异或差类有四对无序地址，比较它们的平均速率，也就是先对各自的相干保留率取负对数再除以时间，最后求平均。
+
+沿这条边的方向，四对只得到一份 $(A-B)^2$。在另外六类里，两端各与一个零振幅点配对，每类都得到 $A^2+B^2$。所以三类面对角线与一类体对角线的平均速率相同，记为 $R$。把三组边的平均速率记为 $a_i$。在每个方向分别累加同向与反向功率（手工推导），
+
+$$
+p_i=\sum\frac{(A+B)^2}{8},\qquad q_i=\sum\frac{(A-B)^2}{8},\qquad
+R=\sum_i(p_i+q_i),\qquad a_i=R-p_i+q_i.
+$$
+
+反过来，在方向 $i$ 的四条平行边上，每条各放两个独立跳跃。一个两端同号，振幅大小 $\sqrt{p_i/2}$，另一个两端异号，振幅大小 $\sqrt{q_i/2}$。代回便得到指定的功率，而且每一类内部的速率都相同。
+
+::: {.theorem #thm-ch38-cube-edge-power title="三个边速率容许的非边速率" lean="D5/S3/Quantum/Measurement/Dephasing/CubeEdgePhaseRates.edge_power_iff"}
+取实数 $a_1,a_2,a_3,R$，记 $S=\sum_i a_i$。存在六个非负实数 $p_i,q_i$ 满足上式中 $R,a_i$ 的两组等式，当且仅当
+
+$$
+2\max_i a_i\le S,\qquad
+\max\left(\frac S4,\frac S2-\min_i a_i\right)\le R\le\frac S2 .
+$$
+:::
+
+::: proof
+方向 $i$ 的两项之差是 $R-a_i$，总量至少为 $|R-a_i|$。只要这三个最小值之和不超过 $R$，便可把余量分给第一个方向，再由每对的和与差解出非负功率。展开三个绝对值的八种符号选择就得到所列条件。完整证明由 Lean 内核检查。
+:::
+
+**手工推导。** 三组边速率都为 $1$ 时，$R$ 可以从 $3/4$ 变到 $3/2$。两个端点分别只需异号和同号跳跃。取上面类内均匀的实现，制备八态均匀叠加，经过 $4\log 2$ 后测三位同时翻转，均值分别为 $1/8$ 和 $1/64$。十二弧的邻接关系仍未决定两端如何一起波动。
+
+若实测三边仍为 $1$，四组非边却全为 $1/2$ 呢？这组数违反 $4R\ge S$。它仍可由上面的七掩码模型产生，只需给三个双位掩码各配权重 $1/4$，给三位掩码配 $1/2$。若每项速率的误差至多为 $\epsilon$，局域模型相容就要求 $3(1-\epsilon)\le4(1/2+\epsilon)$。临界误差 $1/7$ 可达，此时三边为 $6/7$，非边为 $9/14$。允许几条边共用噪声源也会改变判据，因而读数检验的是包含独立性在内的整组假设。
+
 ::: {.problem #prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling title="4096 超算符空间上无自由参数林德布拉德生成元谱选择及 0xAAA = 2730 伯努利—模形式耦合动力学（OPEN）"}
 本节建立的三级自指平方数基与易林 $4096$ 超算符闭环模型 $\mathfrak{T}_{2\text{-}4\text{-}16}$（`MODEL`）诚实指向离散量子信道理论与数论物理交汇处的两项未决开放问题（`OPEN`，并参见 [@prob-ch38-inverse-problem-reconstruction-and-macroscopic-recoherence] 与 [@prob-ch38-chair44-gauge-field-continuum-and-klein-unfolding]）：
 
@@ -195,8 +260,8 @@
 ::: {.remark #rem-ch38-triad-radix-4096-epistemic-boundary title="《焦氏易林》4096 之卦、崔—雅米奥乌科夫斯基超算符同构、冯·施陶特—克劳森定理与高阶导数边界文献归属及四层认识论封账"}
 本节严格恪守全书四层认识论契约（对应原始命题总账 **[A185](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-194`］；第 3 款所列外部科学与易学史文献均未在本书 Lean 仓库形式化）：
 
-1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-triad-radix-4096-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方锁文件公理列表严格为空，含三槽二阶射流的 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与三次幂归零 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) 及两阶上边缘幂零 [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)）与 [@thm-ch38-triad-radix-4096-choi-square-galois-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`；其中 [`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)、[`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 证明于 $2\times 2$ 单比特矩阵 $M_2(\mathbb{C})$，[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection) 与 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent) 需有限指标集与完备正交记录测量 $P$，[`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi) 证明于 $M_8(\mathbb{C})$ 及其 $64 \times 64 = 4096$ 元崔空间 $M_{64}(\mathbb{C})$，[`walsh_eight_optimal_success`](lean:D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success) 需实数 $\eta \le 1$，[`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 在相容 $\pi^3 = 1$ 下证明不动对平方律，[`quarterDepth_integer_sound`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound) 需 $0 < d, 0 < p$，[`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct) 需 $a < 2^w, 0 < d < 2^w$，[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) 需整参数对 $(p, q) \neq (0, 0)$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 需 $p \neq 0$，[`recursive_page_table_walk`](lean:D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk) 对任意自然数深度 $d \in \mathbb{N}$ 成立，[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) 需非空集合 $X$）严格覆盖其各自陈述的定理结论；
-2. **零浮点精确整数与有限域算术账本（`手工推导` / `NUM`）**：正八面体极小圆弧复形一上链空间的 $5 + 7 = 12$ 维秩分解、自伴崔空间 $\mathrm{Herm}_{64}(\mathbb{C})$ 偏迹约束后的 $4096 - 64 = 4032$ 实仿射维数、平方数基链 $(2, 4, 16) \mapsto (8, 64, 4096)$、整卦拼接 $T_{\mathrm{pair}}$ 与三轴交织 $T_{\mathrm{axis}}$ 之间的 $12$ 位置换显式双射逆、四大扇区乘积剖分 $64 + 448 + 448 + 3136 = 4096$、$(2, 4, 16)$ 轴循环不动计数、$\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$ 下的两级弗罗贝尼乌斯根集 $\{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\}$ 与 $\{0, 1\}$ 以及双编码公共不动点 $\mathtt{0xAAA}_{16} = 2730 = 42 \times 65 = 2 \times 3 \times 5 \times 7 \times 13$（见 [@ex-ch38-triad-radix-4096-von-staudt-audit]）均由正文初等推导与精确有限算术直接核实；
+1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-triad-radix-4096-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方锁文件公理列表严格为空，含三槽二阶射流的 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与三次幂归零 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) 及两阶上边缘幂零 [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)）与 [@thm-ch38-triad-radix-4096-choi-square-galois-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`；其中 [`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)、[`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 证明于 $2\times 2$ 单比特矩阵 $M_2(\mathbb{C})$，[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection) 与 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent) 需有限指标集与完备正交记录测量 $P$，[`walsh_eight_channel_and_choi`](lean:D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi) 证明于 $M_8(\mathbb{C})$ 及其 $64 \times 64 = 4096$ 元崔空间 $M_{64}(\mathbb{C})$，[`walsh_eight_optimal_success`](lean:D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success) 需实数 $\eta \le 1$，[`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 在相容 $\pi^3 = 1$ 下证明不动对平方律，[`quarterDepth_integer_sound`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound) 需 $0 < d, 0 < p$，[`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct) 需 $a < 2^w, 0 < d < 2^w$，[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) 需整参数对 $(p, q) \neq (0, 0)$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 需 $p \neq 0$，[`recursive_page_table_walk`](lean:D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk) 对任意自然数深度 $d \in \mathbb{N}$ 成立，[`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) 需非空集合 $X$）严格覆盖其各自陈述的定理结论。保迹约束及其实维数见 [@thm-ch38-trace-preserving-choi-fiber]。
+2. **零浮点精确整数与有限域算术账本（`手工推导` / `NUM`）**：正八面体极小圆弧复形一上链空间的 $5 + 7 = 12$ 维秩分解、平方数基链 $(2, 4, 16) \mapsto (8, 64, 4096)$、整卦拼接 $T_{\mathrm{pair}}$ 与三轴交织 $T_{\mathrm{axis}}$ 之间的 $12$ 位置换显式双射逆、四大扇区乘积剖分 $64 + 448 + 448 + 3136 = 4096$、$(2, 4, 16)$ 轴循环不动计数、$\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$ 下的两级弗罗贝尼乌斯根集 $\{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\}$ 与 $\{0, 1\}$ 以及双编码公共不动点 $\mathtt{0xAAA}_{16} = 2730 = 42 \times 65 = 2 \times 3 \times 5 \times 7 \times 13$（见 [@ex-ch38-triad-radix-4096-von-staudt-audit]）均由正文初等推导与精确有限算术直接核实；
 3. **外部经典易学、量子信息与数论文献归属（文献结果，未在本书形式化）**：大衍揲蓍老少四象（$6, 7, 8, 9$）见《周易·系辞上》，六十四卦两两相之成 $64 \times 64 = 4096$ 之卦体系见西汉焦延寿《焦氏易林》（公元前 1 世纪，共 $4096$ 首四言林辞）；量子信道超算符与半正定崔矩阵同构见 A. Jamiołkowski, *"Linear Transformations Which Preserve Trace and Positive Semidefiniteness of Operators"*, *Reports on Mathematical Physics* 3, 275–278（1972）与 M.-D. Choi, *"Completely Positive Linear Maps on Complex Matrices"*, *Linear Algebra and its Applications* 10, 285–290（1975），连续时间马尔可夫量子半群生成元见 G. Lindblad（*Commun. Math. Phys.* 48, 119–130, 1976）与 V. Gorini, A. Kossakowski & E. C. G. Sudarshan（*J. Math. Phys.* 17, 821–825, 1976）；偶数阶伯努利数既约分母素数积定理 $\operatorname{den}(B_{2m}) = \prod_{(p-1)\mid 2m} p$（$2m = 12 \implies B_{12} = -\frac{691}{2730}$）见 K. G. C. von Staudt, *"Beweis eines Lehrsatzes, die Bernoullischen Zahlen betreffend"*, *Journal für die reine und angewandte Mathematik* 21, 372–374（1840）与 T. Clausen, *"Theorem"*, *Astronomische Nachrichten* 17(22), 351–352（1840）；高阶时间导数拉格朗日体系的哈密顿线性不稳定性见 M. Ostrogradsky, *"Mémoires sur les équations différentielles, relatives au problème des isopérimètres"*, *Mémoires de l'Académie Impériale des Sciences de Saint-Pétersbourg* VI(4), 385–517（1850）；十六维凯莱—迪克森代数零因子结构见 R. D. Schafer, *"On the Algebras Formed by the Cayley–Dickson Process"*, *American Journal of Mathematics* 76(2), 435–446（1954）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：将二进制 $8$、四进制 $64$ 与十六进制 $4096$ 统一为“果—因—易”三级自指平方数基闭环、将 $448$ 对偶扇区读作去相干测量与设 $X$ 逆去相干造物通道并以 $\eta^3 \equiv 0$ 诠释三级封顶的五元模型 $\mathfrak{T}_{2\text{-}4\text{-}16}$（[@def-ch38-triad-radix-hexadecimal-4096-model]）严格属 **`MODEL`** 综合；无自由参数林德布拉德生成元谱选择与 $2730$ 伯努利—模形式物理耦合导出严格保持红色 **`OPEN`**（[@prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling]）。
 :::
