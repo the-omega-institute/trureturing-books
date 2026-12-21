@@ -579,7 +579,7 @@ For example, at $q=1,t=2$, the least tolerance is $1/4$ on the support $\{1,3\}$
 
 #### Competing thresholds on a finite support
 
-Suppose the carrier is concentrated almost everywhere on a finite set $S$. Then the competing thresholds also reduce to the finite set $T=\{l,r\}\cup(S\cap(l,r))$. For any signed integrable density, $q\in[l,r]$ minimizes the residual on the whole band exactly when its residual is no greater than the value at every threshold in $T$. Every allowed perturbation uses the same set $T$, which depends only on the carrier and band.
+Suppose the carrier is concentrated almost everywhere on a finite set $S$. Then the competing thresholds also reduce to the finite set $T=\{l,r\}\cup(S\cap(l,r))$. For any signed integrable density, $q\in[l,r]$ minimizes the residual on the whole band exactly when its residual is no greater than the value at every threshold in $T$. Every allowed perturbation uses the same set $T$, which depends only on the carrier and band. [Lean finite competitor grid](https://github.com/the-omega-institute/trureturing/blob/de539132c8a0e59461c5bdcc3fd8712cd88a1b46/D5/S3/Geometry/ProbabilityTransport/FiniteCompetitorGrid.lean#L49)
 
 Between consecutive points of $T$, each carrier time lies outside the open interval between the two points. Its truncated linear kernel is affine throughout that interval, and the residual is a convex combination of the endpoint residuals. Combining this with the preceding section requires the six-point test only for competitors in $T$.
 
