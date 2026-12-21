@@ -143,3 +143,44 @@ $$
 固定近均分重置因子时，角向跨度由 $\cos a_1=x/\cos w$ 和 $\cos a_2=(y-\sin w\sin W)/(\cos w\cos W)$ 决定。$w_{\mathrm N}$ 处出射法向斜率为零。在其 $O(\alpha^2\beta)$ 邻域，由法向端点斜率式可知 $s_2$ 对 $w$ 的导数为 $-(1+o(1))/\alpha$。零边界图方程给出 $t_2-s_2=-\kappa a_2(2w+W)/6+o(\alpha\beta)=-(\kappa/2+o(1))\alpha\beta$。对图方程求导可知修正项的导数为 $O(\alpha)$。故 $t_2-Ms_2$ 的导数为 $-(1-\mu^2/\lambda^2+o(1))/\alpha$，其唯一零点满足 $w-w_{\mathrm N}\sim-A_0\alpha^2\beta$，其中 $A_0=\kappa/[2(1-\mu^2/\lambda^2)]$。这些小纬度处的中间点高度不等式均为严格不等式，故两个反射符号均可取。之前的 $|W-w|=O(\alpha^2\beta)$ 已将所有离腰解限制在此根附近。
 
 在匹配符号的低阶拆分上，两角向方向分别趋于 $E_1,E_3$，跨度渐近于 $\alpha$。由固定 $x,y$ 的纬度和法向弦投影重构中间点可知，纬度改变引起的角向点位移为 $O((\beta/\alpha)|w_{\mathrm B}-w_{\mathrm N}|)=o(\alpha^3\beta)$。凸法邻域内，内禀腿的平行移动对端点光滑，且一阶导数一致有界，因此角向位移只产生低阶回运修正。先在固定角向点上改变纬度，此时新旧腿留在同一截面。连接两中间点的子午段沿截面的联络角为零，其移动在两边比较中相消。由零边界图方程的导数估计，每条长腿的 $\int\sin w\,d\varphi$ 改变量为 $(\alpha/2)(w_{\mathrm B}-w_{\mathrm N})+o(\alpha^3\beta)$。两截面定向轴是 $E_2\times E_1=-E_3$ 与 $E_2\times E_3=E_1$。故离腰的一次回运加权 Spin 改变量为 $(A_0/4)\alpha^3\beta(E_3-E_1)+o(\alpha^3\beta)$，轴向首项相消。再计入逆高斯替换的变化量和双路线的移站修正，得到前述差向量。复算在均分钟解出了两类路线，并以环境旋转矩阵核验有符号回运。
+
+### 固有时相等时的尖锐内禀回运差 {#ou-rh-waist-one-join-intrinsic-distance}
+
+固定细尺度中轴的端点和原生重置钟。在共同定向离开标架中，将已修复的双内禀直角路线与所有同钟的一次内禀直角路线相比，两条路都用同一个内禀回程闭合。令 $\epsilon=\beta/\alpha$，则最小相对主转角满足
+$$
+\Theta_{\min}=\frac{\alpha\beta}{2}
+\left(1-\frac38\epsilon^{2/3}+o(\epsilon^{2/3})\right).
+$$
+达到此修正阶最优的路线族，必须把对应原规定角向腿的对数钟份额取为 $1/2-\delta$，且
+$$
+\delta=\left(\frac12+o(1)\right)\epsilon^{2/3}.
+$$
+在超静态模型中，允许调整速度并在中间站停留时，同一最小回运角可在固有时精确相等下达到其渐近值。
+
+为限制候选拆分，在腰面坐标中取起点联络系数为零的光滑标架。各条内禀测地腿和短法向弧都在距起点 $O(\alpha)$ 的范围内。对法向角 $\theta=O(\alpha)$ 的腿，用单位仿射参数，Christoffel 估计和共同端点弦给出两条坐标图及速度的差 $O(\alpha\theta^2)$。联络为 $O(\alpha)$，导数有界。代入两图和速度，两个联络生成元的差为 $O(\alpha\theta^3+\alpha^2\theta^2)$，从而单腿移动差为 $O(\alpha^4)$。法向联络在共享环境切空间内给出沿各自空间路径的诱导联络，因此一段钟趋于零时该估计仍一致。
+
+修复后的双路线在 $U=w\mathbf v$ 坐标中有首项 $-\alpha^2E_2/4$。均分腰面的一次内禀直角路线给出 $O(\alpha\beta)$ 的差，所以接近最优的路线必须有相同的回运首项。法向直角三角形的精确投影半径平方是 $(1-x)(1-y)/[(1+x)(1+y)]$，其中 $xy=c$。在 $\alpha^2$ 尺度，半径的首项只在均分处最大。为了达到双路线的首项范数，两腿法向角必须都渐近于 $\alpha$，并选取匹配的有符号中间点。此时可用一次内禀直角路线的分类。两类中间点高度均为 $O(\beta)$，且同一个近均分钟拆分分别把它们与对应的规定逆高斯路线配对。离腰纬度修正在该范围一致为 $O(\alpha^2\beta)$。
+
+由零边界图估计，替换为内禀腿使长腿联络角改变 $O(\alpha^3\beta)$。离腰中间点移动也使每个相关截面角改变 $O(\alpha^3\beta)$。其角向点位移为 $O((\beta/\alpha)\alpha^2\beta)$，在此尺度为低阶。双路线移站具有同阶的回运改变量。因此匹配的近均分配对中，内禀差与规定逆高斯差之差一致为 $O(\alpha^3\beta)=o(d\epsilon^{2/3})$，其中 $d\sim\alpha\beta/(4\sqrt2)$ 是原规定路线的轴向差。
+
+在规定路线的横向拆分展开中，令 $\delta=k\epsilon^{2/3}$。有界 $k$ 下，平方横向差除以 $d^2$ 后一致等于
+$$
+1+\epsilon^{2/3}(-4k+8k^4)+o(\epsilon^{2/3}) .
+$$
+当 $|\delta|\gg\epsilon^{2/3}$ 时，角向坐标所能降低的量至多是 $|\delta|+\alpha^2$ 阶，径向平方损失至少是 $\delta^4/\epsilon^2$ 阶。结合一致的内禀误差可知，最优拆分仍在有界 $k$ 内。四次式的唯一最小值 $-3/2$ 在 $k=1/2$。原轴向差与拆分无关，加上轴向平方再转到内禀回运，得到最小 $U$ 差平方为
+$$
+d^2\left(2-\tfrac32\epsilon^{2/3}+o(\epsilon^{2/3})\right).
+$$
+两个回运都近单位元，由正标量 Spin 坐标变换可知，相对角是 $U$ 差范数的两倍，相对误差 $O(\alpha^4)$。原生轴向式给出 $2\sqrt2\,d=(\alpha\beta/2)(1+O(\alpha^2+\epsilon^2))$，两个误差都低于 $\epsilon^{2/3}$ 阶，故得主转角公式。
+
+记最优拆分的行进长度为 $L_{\mathrm D},L_{\mathrm S}$，固定共同到达时刻 $\mathcal T>L_{\mathrm D}$。近均分损失 $O(\alpha\delta^2)=o(\beta)$，故 $L_{\mathrm D}\sim2\mu\alpha$、$L_{\mathrm D}-L_{\mathrm S}\sim\lambda\beta$。双路线以恒速 $L_{\mathrm D}/\mathcal T$ 行进，固有时相对总时长的亏损为
+$$
+B=\mathcal T-\sqrt{\mathcal T^2-L_{\mathrm D}^2}.
+$$
+一次路线以恒定行进速度移动总时长 $t_{\rm move}=(L_{\mathrm S}^2+B^2)/(2B)$，并在中间站停留其余时间。跨度充分短时 $B<L_{\mathrm S}<L_{\mathrm D}$，故 $L_{\mathrm S}<t_{\rm move}<\mathcal T$。恒等式 $t_{\rm move}-\sqrt{t_{\rm move}^2-L_{\mathrm S}^2}=B$ 给出精确固有时 $\mathcal T-B$。停留时长满足
+$$
+\mathcal T-t_{\rm move}
+=\frac{L_{\mathrm D}^2-L_{\mathrm S}^2}{2B}
+\sim\frac{\lambda}{\mu}\mathcal T\,\epsilon .
+$$
+重置额只取决于站点。空间平行移动在改变行进速度后保持相同，停留的移动为恒等映射。于是该时间安排在固有时相等下保留尖锐回运角。复算构造了修复后的内禀闭环，在三个拆分上检查四次修正，并计算精确固有时安排。
