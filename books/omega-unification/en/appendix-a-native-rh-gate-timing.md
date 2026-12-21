@@ -650,11 +650,11 @@ $$
 2\sum_v\lambda_v\le\rho,\qquad
 \sum_v\lambda_v\max(0,-v_i)\le h_i\quad\text{for every }i.
 $$
-For $\rho\ge0$ this feasible set is nonempty and compact, so the linear program attains its maximum. If there are fewer than three sites or the budget is zero, the only attainable pairing is zero.
+For $\rho<0$ both feasible sets are empty. For $\rho\ge0$ the coefficient set is nonempty and compact, so the linear program attains its maximum. In this nonnegative-budget range, the only attainable pairing is zero if there are fewer than three sites or the budget is zero.
 
 A nonzero support-minimal direction for the two moments occupies exactly three sites. Two distinct sites force both changes to be zero, and any three sites admit the displayed direction. Its middle component fixes the scale and orientation. Decompose a feasible perturbation into support-minimal directions whose components agree with its sign wherever they are nonzero. Its absolute cost and its removal at each site are sums of the corresponding costs and removals of the directions. Conversely, the signed sum of any feasible coefficients preserves both moments, and the triangle inequality and site caps give a feasible perturbation. These statements use finite support at distinct real times. [Conformal decomposition, Theorem 3](https://arxiv.org/pdf/1512.00267v2) · [Lean finite linear-program equivalence](https://github.com/the-omega-institute/trureturing/blob/7fa79531ac55d68b13c3e4d8742fb368b8806deb/D5/S3/Geometry/ProbabilityTransport/JointCircuitPacking.lean#L354)
 
-At times $(0,1,2,3)$ with baseline $(1,0,0,1)$, readout $(-1,1,1,-1)$ and budget $4$, move one unit to each of $1,2$ using the triples $(0,1,3)$ and $(0,2,3)$. The two sets of barycentric removals add to one unit at each endpoint. The pairing is $4$, the budget upper bound. A single transfer with positive payoff must remove from the two endpoints and add at one of the two interior times. It consumes at least $2/3$ of its coefficient at one endpoint, so its coefficient is at most $3/2$ and its payoff is at most $3$.
+At times $(0,1,2,3)$ with baseline $(1,0,0,1)$, readout $(-1,1,1,-1)$ and budget $4$, move one unit to each of $1,2$ using the triples $(0,1,3)$ and $(0,2,3)$. The two sets of barycentric removals add to one unit at each endpoint. The pairing is $4$, the budget upper bound. A feasible single transfer with positive payoff must remove from the two endpoints and add at one of the two interior times. It consumes at least $2/3$ of its coefficient at one endpoint, so its coefficient is at most $3/2$ and its payoff is at most $3$.
 
 #### The reciprocal cost of cancelling ordinary mass
 
