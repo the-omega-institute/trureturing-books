@@ -189,6 +189,18 @@ $$
 
 在各自的集合上，对应的非负被积函数至少为 $\epsilon$。系数一恰好可达。取 $K=\{0,1\}$、$F(t)=-t$、$b=0$、$C=\delta_1$ 以及 $B=\tau=\epsilon=1$。可行对 $P=N=\delta_1$ 的收益为零，违反条件的质量为一。把增加测度改为集中于 $0$ 即达到 $H(0)=1$。 [质量上界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L189)
 
+## 正截点下的一阶矩匹配
+
+设 $B>0$ 且正截点 $\tau$ 满足 $C\{d>\tau\}\le B\le C\{d\ge\tau\}$。令 $T=\{t\in K:d(t)=0\}$ 为 $G$ 的最大点集合，$C_>$ 和 $C_=$ 分别是 $C$ 在 $d>\tau$ 与 $d=\tau$ 上的限制。每个取到最优值的测度对都有共同质量 $B$。它的移除测度为 $C_>+R$，其中 $R\le C_=$ 的质量为 $r=B-C_>(K)$。
+
+集中在 $T$ 上的增加测度可实现 $[B\min T,B\max T]$ 中的任一一阶矩。把全部质量集中在 $T$ 的两个极端点可取到区间端点，混合两者可取到中间值。移除测度的一阶矩由严格上尾的矩 $s=\int t\,dC_>(t)$ 加上质量为 $r$ 的子测度 $R\le C_=$ 的一阶矩组成。
+
+求水平集上的最小矩 $\ell$ 时，先取坐标最小的容量。求最大矩 $u$ 时，先取坐标最大的容量。在阈值坐标按比例取用，补足质量 $r$。分位数的尾部界保证这样的阈值存在。对坐标阈值为 $q$ 的上端填充，任一候选均满足 $\int t\,dR\le qr+\int (t-q)_+\,dC_=$，上端填充达到此界。反转坐标可得下端填充。混合两端填充可取到中间任意矩。若 $r=0$，水平集上的矩为零。若用尽水平集容量，它就是 $C_=$ 的一阶矩。 [积分分位数公式](https://doi.org/10.15559/17-vmsta88) [上端填充的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L126) [积分区间的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L239)
+
+等矩对达到截点最优值，当且仅当 $[B\min T,B\max T]$ 与 $[s+\ell,s+u]$ 相交。共同的一阶矩使斜率校正项为零，因而原收益达到等矩最大值，所选斜率也使固定斜率最大值最小。零截点允许预算有剩余。 [一阶矩判据的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L462)
+
+在 $[0,1]$ 上取 $G(t)=1-2|t-1/2|$、$C=2\delta_0+\delta_1$ 与 $B=\tau=1$。增加测度的一阶矩为 $1/2$。两个容量原子都在截点水平集上，移除测度的一阶矩范围为 $[0,1]$。每个原子取三分之一得到矩 $1/3$。从两端各取半单位可得到矩 $1/2$，把一单位质量增加到 $1/2$ 即可达到收益 $1$。
+
 ## 小容量增量下的稳定性
 
 保持非空紧载体 $K$、在其上连续的读出 $F$ 与非负预算不变，记容量为 $C$ 时的固定斜率最大值为 $H_C(b)$。对集中在 $K$ 上的任意有限容量增量 $E$，
