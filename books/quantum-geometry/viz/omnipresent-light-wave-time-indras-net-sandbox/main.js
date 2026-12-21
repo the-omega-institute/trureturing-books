@@ -123,8 +123,13 @@ const presets = {
     comparison: 'wave',
     end: wavePeriod, still: 5, rate: 2, view: [-.42, .91, 1], scene: drawWave,
     title: ['一位之差', 'One bit apart'], dial: ['更新步数', 'Update step'],
-    caption: [`${seeds[1]} 的 ${wavePeriod} 拍波 · 暗态中 κ₆ 不动点 ${darkRatio}`,
-      `${wavePeriod}-tick wave from ${seeds[1]} · Frozen words fixed by κ₆ ${darkRatio}`],
+    get caption() {
+      const { word } = waves[bit][0], { ticks } = waves[bit].at(-1);
+      return [
+        (bit ? `${word} 的 ${ticks} 拍波` : `空寂 ${word} · ${ticks} 拍`) + ` · 暗态中 κ₆ 不动点 ${darkRatio}`,
+        (bit ? `${ticks}-tick wave from ${word}` : `Void ${word} · ${ticks} ticks`) + ` · Frozen words fixed by κ₆ ${darkRatio}`,
+      ];
+    },
     note: ['从 2688 到 2696 只差一位。暗场原地不动，亮场在第十五拍回到起点。', 'One bit separates 2688 from 2696. The unlit word stays still. The lit word returns on tick fifteen.'],
     legend: [['cyan','当前','Now'], ['magenta','过去','Past'], ['violet','内字 42','Inner 42']],
     strip: ['两帧的三位', 'Past and present bits'],
@@ -238,9 +243,12 @@ function drawArc({ point, size }, t) {
 }
 
 function drawClocks({ point, size }, t) {
-  const free = n => point([-.53 + n*.21, 0, (n - 1)*.69]);
-  const fold = n => point([.25 + (n === 1 ? .5 : 0), 0, (n - 1)*.69]);
-  sc.surface('cone', (u,v) => point([-.53 + .42*v*Math.cos(u), .42*v*Math.sin(u), (2*v - 1)*.69]), {
+  // Both rays advance by (Δt, Δz) = (1, 1) before reflection. Only the cavity reverses Δz.
+  const dz = .25, mirror = .5 - dz/2, radius = dz/2 + .02;
+  const height = n => (n - 1)*.69;
+  const free = n => point([-.5 + n*dz, 0, height(n)]);
+  const fold = n => point([mirror + (n === 1 ? dz : 0), 0, height(n)]);
+  sc.surface('cone', (u,v) => point([-.5 + 2*dz*v*Math.cos(u), 2*dz*v*Math.sin(u), height(2*v)]), {
     u: [0, tau], v: [.004, 1], nu: 48, nv: 16, color: P.cyan, alpha: .32,
     grid: { every: [4, 4], alpha: .32 }, pick: false,
   });
@@ -249,10 +257,10 @@ function drawClocks({ point, size }, t) {
   sc.line([fold(0), fold(2)], { color: P.violet, width: 2, dash: [5, 3] });
   for (const n of [0, 1, 2]) {
     bead('event' + n, fold(n), P.magenta, size);
-    tube('clock' + n, sample(48, f => point([.5 + .27*Math.cos(f*tau), .27*Math.sin(f*tau), (n - 1)*.69])), P.violet, size*.55);
+    tube('clock' + n, sample(48, f => point(add([.5,0,0], atAngle(radius, f*tau, height(n))))), P.violet, size*.55);
   }
   // Standing-wave profile at the selected time, pinned at both mirrors.
-  tube('mode', sample(48, f => point([.25 + .5*f, 0, (t - 1)*.69 + .18*Math.sin(Math.PI*f)*(t === 1 ? -1 : 1)])), P.violet, size*.65);
+  tube('mode', sample(48, f => point([mirror + dz*f, 0, height(t) + .18*Math.sin(Math.PI*f)*(t === 1 ? -1 : 1)])), P.violet, size*.65);
   bead('light', free(t), P.cyan, size*1.5);
   return fold(t);
 }
@@ -451,8 +459,6 @@ function draw() {
 }
 const paint = kit.painter(draw, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-// For cited figures kit.autoplay owns the first visibility decision. Its
-// observer may run before the observer that guards manual offscreen playback.
 let inView = true;
 let rendered;
 const clock = kit.clock({
@@ -549,15 +555,14 @@ function localize() {
   paint();
 }
 const initialBit = kit.chips($('source'), 'bit', value => {
-  clock.pause();
-  bit = Number(value);
-  rendered = undefined;
+  source(Number(value));
   seek(0);
 });
 function source(n) {
+  if (bit !== n) rendered = undefined;
   bit = n;
   initialBit.set(n, true);
-  rendered = undefined;
+  if (card === WAVE) text('stageCaption', L(...spec().caption));
 }
 let opening = true;
 const cards = kit.cards($('presets'), {
@@ -582,8 +587,14 @@ const cards = kit.cards($('presets'), {
     sc.view(p.view, 0);
     localize();
     if (play) {
-      if (autoplay) kit.autoplay(clock, stage);
-      else {
+      if (autoplay) {
+        // The half-visible notification can precede our own observer on fast entry.
+        kit.autoplay({
+          play() { inView = true; clock.play(); },
+          pause: clock.pause,
+          get playing() { return clock.playing; },
+        }, stage);
+      } else {
         if (!inView) {
           stage.scrollIntoView({ block: 'center', behavior: 'instant' });
           inView = true;

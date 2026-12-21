@@ -246,8 +246,22 @@ for (const t of range(5)) {
   await checkFields(t);
 }
 await choose(page,2);
+const rayPosition = () => page.evaluate(() => {
+  const marks = TRV.solids[0].marks();
+  const point = key => {
+    const {x,y} = marks.find(m => m.key === key && m.kind === 'bead');
+    return [x,y];
+  };
+  return { free: point('light'), cavity: point('event' + INDRA_LIGHT_64_DEBUG.state.t) };
+});
+await slide(0);
+const start = await rayPosition();
 await slide(1);
-eq('outbound leg is null', await read('#proper'), '0');
+const bounce = await rayPosition();
+eq('both outbound legs are null', [await read('#ray'),await read('#fold'),await read('#proper')], ['(1, 1)','(1, 1)','0']);
+check('the two outbound rays travel the same projected distance and direction',
+  bounce.free[0] > start.free[0] && bounce.free.every((v,i) =>
+    Math.abs((v - start.free[i]) - (bounce.cavity[i] - start.cavity[i])) < 1), JSON.stringify({start,bounce}));
 await slide(2);
 eq('two null legs and timelike return', [await read('#null'),await read('#legs'),await read('#proper')], ['0','0 / 0','4']);
 check('cavity model in the preset', (await read('#presetNote')).includes('MODEL') &&
@@ -346,10 +360,10 @@ function landmarks(i) {
       probes: [-.5,-.25,.25,.5].flatMap(f => [turns(.52,f-.25,1.52*f), turns(.52,f,1.52*f)]),
     };
     case 2: return {
-      view: [-.23,.32], selected: [.25,0,.69], surface: true,
-      cyan: ['Free ray', [-.11,0,.69]], magenta: ['Reflection', [.75,0,0]],
+      view: [-.23,.32], selected: [.375,0,.69], surface: true,
+      cyan: ['Free ray', [0,0,.69]], magenta: ['Reflection', [.625,0,0]],
       beads: ['event0','event1','event2','light'],
-      probes: [[-.32,0,0],[.5,0,-.345],[.5,0,.345],...[0,.69,-.69].map(z => [.5,.27,z])],
+      probes: [[-.25,0,0],[.5,0,-.345],[.5,0,.345],...[0,.69,-.69].map(z => [.5,.145,z])],
     };
     case 3: return {
       view: [-.3,.38], selected: turns(.86,6.5/12,-.32),
@@ -564,13 +578,20 @@ async function checkStill(p, i, lang) {
   check(name + ' visible stage caption', [...expected.caption[l], ...expected.fields || []].every(s => caption?.includes(s)), caption);
   eq(name + ' visible stage result', result, Array.isArray(expected.result) ? expected.result[l] : expected.result);
 }
-const comparisons = [
-  [['seed', 0, '2688 · τ = 0'], ['seed', 1, '2696 · τ = 15']],
-  [x, ny, nx, y].map((e, i) => ['tick', i, '(' + e.join(', ') + ')']),
-  [['tick', 1, '0 ↔ Δτ² = 0'], ['tick', 2, '0 ↔ Δτ² = 4']],
-  [['slice', 4, '(10, 10, 10)'], ['slice', 6, '(42, 42)']],
-  [0,7,42,63].map(a => ['tick', a, 'a = ' + a + ' · Tₐ(a) = 42']),
-];
+async function clickPreset(p, button, key, name) {
+  // Listen after kit.cards on the same rail, before dispatch returns to the browser.
+  const snapshot = await p.locator('#presets').evaluateHandle(rail => {
+    const state = {};
+    rail.addEventListener('click', () => {
+      const {card, playing, t} = INDRA_LIGHT_64_DEBUG.state;
+      Object.assign(state, {card, playing, t});
+    }, {once: true});
+    return state;
+  });
+  await button.click();
+  eq(name + ' plays during click dispatch', await snapshot.jsonValue(), {card: key, playing: true, t: 0});
+  await snapshot.dispose();
+}
 async function compareInLab(i, key, lang) {
   const name = lang + ' lab ' + i;
   await T.goto(book, id, '?lang=' + lang + '&preset=' + key);
@@ -582,22 +603,29 @@ async function compareInLab(i, key, lang) {
   }), [false, key, false, frames[i], key, frames[i]]);
   const strip = page.locator('main.center .strip#stops');
   check(name + ' exposes comparisons', await strip.isVisible());
-  const labels = [
-    lang === 'zh' ? ['空寂 2688','首光 2696'] : ['Void 2688','Lit 2696'],
-    ['0°','−90°','−180°','−270°'],
-    lang === 'zh' ? ['类光段 · 0','折叠腔 · 4'] : ['Null leg · 0','Cavity · 4'],
-    ['6 + 6','4 + 4 + 4'], ['0','7','42','63'],
-  ];
+  const zh = lang === 'zh';
+  const comparisons = [
+    [[zh ? '空寂 2688' : 'Void 2688', '2688 · τ = 0', zh ? '空寂 2688 · 0 拍' : 'Void 2688 · 0 ticks'],
+     [zh ? '首光 2696' : 'Lit 2696', '2696 · τ = 15', zh ? '2696 的 15 拍波' : '15-tick wave from 2696']],
+    ['0°','−90°','−180°','−270°'].map((label, t) => [label, '(' + [x, ny, nx, y][t].join(', ') + ')']),
+    [[zh ? '类光段 · 0' : 'Null leg · 0', '0 ↔ Δτ² = 0'], [zh ? '折叠腔 · 4' : 'Cavity · 4', '0 ↔ Δτ² = 4']],
+    [['6 + 6', '(42, 42)'], ['4 + 4 + 4', '(10, 10, 10)']],
+    [0,7,42,63].map(a => [String(a), 'a = ' + a + ' · Tₐ(a) = 42']),
+  ][i];
   eq(name + ' comparison labels', (await strip.locator('button:visible').allInnerTexts())
-    .map(s => s.toLowerCase()), labels[i].map(s => s.toLowerCase()));
-  for (const [attr, value, expected] of comparisons[i]) {
-    const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
+    .map(s => s.toLowerCase()), comparisons.map(([label]) => label.toLowerCase()));
+  for (const [index, [label, expected, caption]] of comparisons.entries()) {
+    const button = strip.getByRole('button', {name: label, exact: true});
     await button.click();
     await settle(page);
     const actual = (await read(i === 1 ? '#electric' : '#stageResult')).replace(/\s+/g, ' ');
-    check(name + ' ' + attr + ' ' + value, actual.includes(expected) &&
+    check(name + ' ' + label, actual.includes(expected) &&
       await button.getAttribute('aria-pressed') === 'true' && await page.evaluate(() => document.activeElement.id === 'stage'), actual);
-    if (i === 1) await checkFields(value);
+    if (caption) {
+      const hud = page.locator('#stageCaption');
+      check(name + ' caption for ' + label, await hud.isVisible() && (await hud.innerText()).startsWith(caption), await hud.innerText());
+    }
+    if (i === 1) await checkFields(index);
   }
   if (i === 4) {
     await strip.locator('#node').fill('31');
@@ -605,7 +633,7 @@ async function compareInLab(i, key, lang) {
     eq(name + ' selects an arbitrary center', await read('#hub'), '32');
   }
   check(name + ' reader card click starts playback', await playsAfter(page,
-    () => page.locator('#presets [data-preset="' + key + '"]').click(), () => INDRA_LIGHT_64_DEBUG.state));
+    () => clickPreset(page, page.locator('#presets [data-preset="' + key + '"]'), key, name), () => INDRA_LIGHT_64_DEBUG.state));
   await page.evaluate(() => TRV.kit.pause());
 }
 for (const [i,key] of ids.entries()) {
@@ -648,7 +676,7 @@ for (const [i,key] of ids.entries()) {
   }
 }
 await page.setViewportSize({width:334,height:500});
-await page.click('#stops [data-compare="net"] [data-tick="7"]');
+await page.locator('#stops').getByRole('button', {name: '7', exact: true}).click();
 await page.locator('#stage').scrollIntoViewIfNeeded();
 await settle(page);
 for (const step of range(4)) {
@@ -774,7 +802,7 @@ for (const i of [3,4]) {
   await button.evaluate(b => b.scrollIntoView({block:'center'}));
   check('stage above viewport before click ' + i, await narrow.locator('#stage').evaluate(el =>
     el.getBoundingClientRect().bottom <= 0));
-  await button.click();
+  await clickPreset(narrow, button, ids[i], 'standalone offscreen pick ' + i);
   await settle(narrow);
   eq('standalone offscreen pick ' + i, await narrow.evaluate(key => [
     document.getElementById('stage').getBoundingClientRect().bottom <= 0,
@@ -790,7 +818,7 @@ await lastPreset.scrollIntoViewIfNeeded();
 check('full embed stage is offscreen and parked', await until(fullEmbed, () =>
   document.getElementById('stage').getBoundingClientRect().bottom < 0 && TRV.solids[0].parked()));
 check('embedded card brings the stage into view and plays', await playsAfter(fullEmbed,
-  () => lastPreset.click(), () => INDRA_LIGHT_64_DEBUG.state));
+  () => clickPreset(fullEmbed, lastPreset, ids[4], 'embedded offscreen pick'), () => INDRA_LIGHT_64_DEBUG.state));
 check('embedded selection is visible', await fullEmbed.locator('#stage').evaluate(el => {
   const r = el.getBoundingClientRect();
   return r.bottom > 0 && r.top < innerHeight;

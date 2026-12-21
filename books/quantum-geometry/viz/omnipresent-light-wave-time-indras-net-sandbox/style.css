@@ -1,9 +1,12 @@
-.indra {
+/* Composite the lab as a unit to avoid colored subpixel fringes in Chromium. */
+.app.lab.indra {
+  transform: translateZ(0);
   --muted: color-mix(in srgb, var(--dim) 65%, var(--ink));
   /* Keep antialiased selection edges warm against the blue panels. */
   --amber: color-mix(in srgb, var(--tr-amber) 60%, var(--tr-magenta));
   --glow-amber: none;
 }
+input, button, input[type="range"] { accent-color: var(--amber); }
 .indra h1 { margin: 0; font: 700 24px/1.2 var(--font-display); overflow-wrap: anywhere; }
 .indra .reference { color: var(--muted); font: 12px var(--font-data); }
 .indra .tagline { margin: 0; color: var(--muted); }
