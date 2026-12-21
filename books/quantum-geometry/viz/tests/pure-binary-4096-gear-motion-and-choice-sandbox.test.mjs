@@ -15,6 +15,23 @@ const presets = [
 const eq = (name, got, expected) => check(name, isDeepStrictEqual(got, expected),
   JSON.stringify(got) + ' expected ' + JSON.stringify(expected));
 const seq = n => Array.from({ length:n }, (_,i) => i);
+const stillTicks = [2,1,3,0,2];
+// (38.52.5) Reverse the two corners and complement their three coordinates.
+const referenceFeedback = (past,now) => [7-now,7-past];
+const feedbackFixed = seq(64).filter(w => {
+  const digits = w.toString(4).padStart(3,'0').split('').map(Number);
+  const past = parseInt(digits.map(d => d%2).join(''),2);
+  const now = parseInt(digits.map(d => Math.floor(d/2)).join(''),2);
+  return isDeepStrictEqual(referenceFeedback(past,now),[past,now]);
+});
+// §38.52, (38.52.8). XOR cancels pairs of ones in each column, so counting
+// ones across the original words gives the same parity without folding them.
+const weight = seq(512).map(n => n.toString(2).split('1').length - 1);
+function referenceChoice(shell,input,layers) {
+  const odd = (weight[shell] + weight[input]) % 2;
+  const ones = odd ? weight[shell] : layers.reduce((sum,u) => sum + weight[u],weight[42]);
+  return ones % 2 === 1;
+}
 const card = i => '[data-preset="' + presets[i] + '"]';
 const state = p => p.evaluate(() => window.BINARY_GEAR_DEBUG.state);
 const camera = p => p.evaluate(() => ({ ...window.TRV.solids[0].cam }));
@@ -60,6 +77,23 @@ async function edgeBits(p,h) {
   eq('projected edge switches h='+h,positions,seq(12).map(i => (h >> i) & 1));
 }
 
+async function materials(p,expected) {
+  const got = await p.evaluate(keys => {
+    const scene = TRV.solids[0], {poly,bead} = scene, colors = {};
+    scene.poly = (key,mesh,style) => {
+      if (keys.includes(key)) colors[key] = style.color;
+      return poly(key,mesh,style);
+    };
+    scene.bead = (position,style) => {
+      if (keys.includes(style.key)) colors[style.key] = style.color;
+      return bead(position,style);
+    };
+    try { paint.now(); } finally { Object.assign(scene,{poly,bead}); }
+    return colors;
+  },Object.keys(expected));
+  eq('solid colors '+Object.keys(expected).join(', '),got,expected);
+}
+
 async function branchColors(p,expected) {
   // Observe material arguments at the shared renderer boundary during a real repaint.
   const result = await p.evaluate(() => {
@@ -82,8 +116,11 @@ async function branchColors(p,expected) {
 async function math(p) {
   const click = selector => apply(p, selector);
   const fill = (selector, n) => apply(p, selector, n);
-  const start = await click(card(0));
+  await click(card(0));
+  const start = await click('[data-step="2"]');
+  await materials(p,{...Object.fromEntries(seq(8).map(i => ['corner'+i,'#19f0ff'])),selection:'#ffc83d'});
   await edgeBits(p,2730);
+  await switches(p);
   // Read the binary string from the most significant end. Count unequal present bits.
   const words = seq(4096).map(n => n.toString(2).padStart(12,'0'));
   const expected = words.map(word => parseInt([0,2,4].map(j => Number(word[j] !== word[j+6])).join(''),2));
@@ -124,17 +161,18 @@ async function math(p) {
     await edgeBits(p,s.h);
   }
   const freeze = await click(card(1));
+  eq('corner comparison',(await click('[data-corner="6"]')).returned,[1,1]);
   eq('zero static self-loop solutions',freeze.staticSolutions,[]);
-  eq('eight active Klein fixed points',freeze.activeFixed,[21,22,25,26,37,38,41,42]);
+  eq('eight active Klein fixed points',freeze.activeFixed,feedbackFixed);
   eq('twisted ring minimal cycles',freeze.orbits,[[0,1,3,7,6,4],[2,5]]);
   eq('no twisted-ring fixed points and sixth iterate identity',[freeze.fixed,freeze.sixth],[[],seq(8)]);
   for (const n of seq(8)) {
     const s = await fill('#selection',n);
-    eq('freeze polarity '+n,[s.source,s.returned],[[n,n],[7-n,7-n]]);
+    eq('freeze polarity '+n,[s.source,s.returned],[[n,n],referenceFeedback(n,n)]);
     check('visible conflict '+n,(await p.innerText('#subtitle')).includes('0 ≠ 1'));
   }
   const jump = await click('[data-motion="1"]');
-  eq('42 is the all-axis feedback solution',[jump.source,jump.returned],[[0,7],[0,7]]);
+  eq('42 is the all-axis feedback solution',[jump.source,jump.returned],[[0,7],referenceFeedback(0,7)]);
   check('binary 42 visible',(await p.innerText('#title')).includes('101010'));
   for (const trajectory of [[0,1,3,7,6,4,0],[2,5,2,5,2,5,2]]) {
     await click('[data-seed="'+trajectory[0]+'"]');
@@ -143,6 +181,10 @@ async function math(p) {
   await click(card(2));
   for (const n of [8,64]) {
     const s = await click('[data-size="'+n+'"]');
+    await materials(p,{frame0:'#19f0ff',body0:'#9d8cff',activeTooth:'#ffc83d',selection:'#ffc83d'});
+    eq('gear pair '+n,[s.max,await p.innerText('[data-size="'+n+'"]')],[n-1,(n-1)+' : '+n+' (LCM '+n*(n-1)+')']);
+    eq('first remainder '+n,(await click('#next')).remainder,1);
+    await appearance(p,'en','gear '+n);
     eq('coprime neighbours '+n,[s.gcd,s.slots,s.step],[1,n-1,1]);
     await rotation(p,n);
     // Consecutive sizes advance exactly one slot, including the wrap to zero.
@@ -158,46 +200,57 @@ async function math(p) {
     check('wrap visible '+n,(await p.innerText('#subtitle')).endsWith('= 0'));
   }
   await click(card(3));
+  await click('[data-agent="0"]');
   await branchColors(p,['left','right','right']);
-  await click('[data-memory-bit="0"]');
+  const memory = '[data-memory-bit="0"]';
+  eq('initial A memory',(await state(p)).layers,[42,0]);
+  const changed = await click(memory);
+  eq('pointer b0 hands focus to stage',[changed.playing,changed.layers,await p.locator('#stage:focus').count()],[false,[43,0],1]);
+  await p.keyboard.press('Space');
+  const playing = await state(p);
+  eq('Space starts playback and preserves memory',[playing.playing,playing.agents[0].layers],[true,[43,0]]);
+  await p.keyboard.press('Space');
+  const paused = await state(p);
+  eq('Space pauses without toggling b0',[paused.playing,paused.agents[0].layers],[false,[43,0]]);
   await branchColors(p,['right','right','right']);
+  await p.locator(memory).press('Space');
+  eq('keyboard b0 keeps focus',[await p.locator(memory+':focus').count(),(await state(p)).layers],[1,[42,0]]);
   await click('[data-push="1"]');
+  eq('comparison button gives stage focus',await p.locator('#stage:focus').count(),1);
   await branchColors(p,['left','left','left']);
   await click('[data-agent="0"]');
-  // XOR preserves the sum of the individual bit counts modulo two (§38.52.8).
-  const weights = seq(512).map(n => n.toString(2).split('1').length - 1);
-  const mismatch = await p.evaluate(weights => {
-    for (let deep = 0; deep < weights.length; deep++) {
-      for (let memory = 0; memory < weights.length; memory++) {
-        const expected = (weights[deep] + weights[memory] + 3) % 2 === 1;
-        const got = agentDeterministicChoice({ shell:5, layers:[deep,memory] },5);
-        if (got !== expected) return { deep, memory, got, expected };
+  await click('[data-push="5"]');
+  // Batch the input sweep in one task, restoring A before the next paint.
+  const outputs = await p.evaluate(() => {
+    const original = memories[0], results = [];
+    try {
+      for (let u = 0; u < 512; u++) {
+        let row = '';
+        for (let v = 0; v < 512; v++) {
+          memories[0] = [u,v,0];
+          row += Number(BINARY_GEAR_DEBUG.state.choices[0]);
+        }
+        results.push(row);
       }
-    }
-    return null;
-  },weights);
-  eq('full-bit parity for both nine-bit memories and odd-weight 42',mismatch,null);
-  const shells = await p.evaluate(corners => corners.map(shell => corners.map(input =>
-    agentDeterministicChoice({ shell, layers:[42,0] },input))),seq(8));
-  eq('balance uses Hamming parity',shells,seq(8).map(shell =>
-    seq(8).map(input => weights[shell] % 2 === 1 && weights[input] % 2 === 0)));
+    } finally { memories[0] = original; }
+    return results;
+  });
+  eq('two nine-bit memories, row count',outputs.length,512);
+  eq('all 512² balanced choices',outputs.findIndex((row,u) =>
+    row !== seq(512).map(v => +referenceChoice(5,5,[u,v])).join('')),-1);
   for (const [j,volume] of [512,262144,134217728].entries()) {
-    // Only the shell and arbitrary stimuli are fixed in the UI. Test memory via the strip below.
-    const witnesses = await p.evaluate(k => {
-      const choose = (u,s,e) => +agentDeterministicChoice({shell:s,layers:[u,0,0].slice(0,k)},e);
-      return [1,2,4].map(mask => [
-        [choose(42,5,5),choose(42,5^mask,5)],
-        [choose(43,5,5),choose(43,5,5^mask)],
-        [choose(42,5,5),choose(42,5,5^mask)]
-      ]);
-    },j+1);
-    eq('K='+(j+1)+' shell on A, input on B and control on A',witnesses,seq(3).map(() => [[0,1],[1,0],[0,0]]));
     eq('multiplicity K='+(j+1),(await click('[data-k="'+(j+1)+'"]')).volume,volume);
+    for (const i of [0,1,2]) {
+      const a = await click('[data-agent="'+i+'"]');
+      const table = await p.evaluate(() => BINARY_GEAR_DEBUG.choiceTable);
+      eq('K='+(j+1)+' all shell and input pairs for '+'ABC'[i],table,
+        seq(8).map(s => seq(8).map(e => referenceChoice(s,e,a.layers))));
+    }
     for (const input of [1,5]) {
       const s = await click('[data-push="'+input+'"]');
       eq('agents A, B, C',s.agents.map(a => [a.shell,...a.layers]),
         [[5,42,0,0],[5,43,0,0],[5,42,1,0]].map(a => a.slice(0,j+2)));
-      const expected = input === 5 ? [false,true,j > 0] : [false,false,false];
+      const expected = s.agents.map(a => referenceChoice(5,input,a.layers));
       eq('deep choice input '+input,[s.balanced,s.choices],[input === 5,expected]);
       for (const i of [0,1,2]) {
         const agent = await click('[data-agent="'+i+'"]');
@@ -207,6 +260,7 @@ async function math(p) {
     }
   }
   await memoryClicks(p,'standalone');
+  await geometry(p,'standalone K=3');
   await click(card(4));
   await disclosures(p,'standalone');
 }
@@ -231,10 +285,11 @@ async function memoryClicks(p,name) {
           const s = await state(p);
           const layers = on ? changed : initial;
           const word = on ? 2**bit : 0;
-          const action = on ? '1 (Right)' : '0 (Left)';
+          const right = referenceChoice(5,5,layers);
+          const action = right ? '1 (Right)' : '0 (Left)';
           eq(name+' K='+k+' u'+r+' b'+bit+' '+action,
             [s.layer,s.layers,s.choices[s.t],await button.getAttribute('aria-pressed'),await p.innerText('#subtitle')],
-            [r,layers,on,String(Boolean(layers[r-1] & 2**bit)),'42 ⊕ '+layers.join(' ⊕ ')+' = '+word+' → '+action]);
+            [r,layers,right,String(Boolean(layers[r-1] & 2**bit)),'42 ⊕ '+layers.join(' ⊕ ')+' = '+word+' → '+action]);
         }
       }
     }
@@ -257,6 +312,8 @@ async function disclosures(p,name) {
   const click = sel => apply(p,'#stops '+sel);
   for (const reveal of [0,1]) {
     await click('[data-reveal="'+reveal+'"]');
+    await materials(p,{outcome:reveal ? '#ff2fd0' : '#19f0ff',selection:'#ffc83d'});
+    await appearance(p,'en','disclosure '+reveal);
     for (const [i,[own,pred]] of [[false,false],[false,true],[true,false],[true,true]].entries()) {
       const s = await click('[data-case="'+i+'"]');
       const act = reveal ? !pred : own;
@@ -303,7 +360,7 @@ async function geometry(p, name) {
         el.scrollWidth > el.clientWidth+1 || el.scrollHeight > el.clientHeight+1;
     }).map(el => el.innerText);
     return {
-      stops:buttons.length, clipped, collision:collision(rows) || collision(buttons),
+      stops:buttons.length, figure:TRV.figure, clipped, collision:collision(rows) || collision(buttons),
       fits:bounds.left >= 0 && bounds.right <= innerWidth &&
         (!TRV.figure || rows.every(el => el.getBoundingClientRect().bottom <= innerHeight+1)),
       type:getComputedStyle(stage).containerType,
@@ -316,7 +373,8 @@ async function geometry(p, name) {
     };
   });
   eq(name+' size container',info.type,'size');
-  check(name+' comparison controls fit',info.stops > 0 && !info.clipped.length && !info.collision && info.fits,JSON.stringify(info));
+  check(name+' controls fit', (info.figure ? info.stops === 0 : info.stops > 0) &&
+    !info.clipped.length && !info.collision && info.fits,JSON.stringify(info));
   check(name+' framed solid',info.extent >= .54 && info.height >= 220 && info.scroll <= 0,JSON.stringify(info));
   check(name+' HUD clearance',!info.overlap && info.clearance >= 0,JSON.stringify(info));
   check(name+' projected selection',info.gap !== null && info.gap <= 3,JSON.stringify(info));
@@ -365,6 +423,12 @@ async function interaction(p, i) {
   await verify('prev',0);
 }
 async function appearance(p, lang, i) {
+  const tokens = await p.evaluate(() => {
+    const root = getComputedStyle(document.documentElement);
+    return ['cyan','magenta','violet','amber'].map(key =>
+      [TRV.palette[key],root.getPropertyValue('--'+key).trim(),root.getPropertyValue('--tr-'+key).trim()]);
+  });
+  eq('shared palette '+lang+i,tokens,['#19f0ff','#ff2fd0','#9d8cff','#ffc83d'].map(x => [x,x,x]));
   if (lang === 'en') {
     eq('no CJK in English '+i,await cjkLeftovers(p),[]);
     eq('English text, labels and tooltips '+i,await p.evaluate(() => [
@@ -412,7 +476,7 @@ async function appearance(p, lang, i) {
         if (pixels[j+3]) ink++;
         if (greenPixel(pixels[j],pixels[j+1],pixels[j+2],pixels[j+3])) {
           count++;
-          sample ||= Array.from(pixels.slice(j,j+4));
+          sample ||= [j/4%cv.width,Math.floor(j/4/cv.width),...pixels.slice(j,j+4)];
         }
       }
       if (!ink || count) violations.push({canvas:cv.id || cv.className,ink,count,sample});
@@ -432,9 +496,10 @@ async function desktop(p) {
       lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations');
     eq('ARIA '+lang,await p.locator('#stage').evaluate(el =>
       ['role','aria-label','data-aria-en','aria-keyshortcuts'].map(a => el.getAttribute(a))),
-      ['region',lang === 'zh' ? '二进制齿轮三维实验' : 'Binary gears in three dimensions','Binary gears in three dimensions','a d w s + - r']);
+      ['region',lang === 'zh' ? '二进制齿轮三维实验' : 'Binary gears in three dimensions','Binary gears in three dimensions','Space a d w s + - r']);
     for (const i of seq(5)) {
-      const s = await apply(p,card(i));
+      await selectionPlays(p,card(i),i);
+      const s = await apply(p,'#tick',stillTicks[i]);
       eq(lang+' card '+i,s.card,presets[i]);
       await geometry(p,'desk '+lang+i);
       await appearance(p,lang,i);
@@ -489,7 +554,37 @@ async function desktop(p) {
   eq('paused clock has zero floating-point drift',await p.evaluate(() => clock.t),raw);
 }
 
+const readClock = () => ({playing:clock.playing,t:clock.t});
+async function selectionPlays(p,selector,i) {
+  await p.evaluate(() => TRV.kit.pause());
+  // Sample at the end of the click, before the first animation frame.
+  await p.evaluate(() => document.addEventListener('click',() => {
+    const {card,playing,h} = BINARY_GEAR_DEBUG.state;
+    window.pickStart = {card,playing,t:clock.t,h};
+  },{once:true}));
+  check(selector+' advances',await playsAfter(p,() => p.click(selector),readClock));
+  const start = await p.evaluate(() => window.pickStart);
+  eq(selector+' starts immediately',[start.card,start.t,start.playing],[presets[i],0,true]);
+  if (!i) eq('double throat at t=0',start.h,2730);
+}
+
+async function citedEntry() {
+  const host = await T.newPage();
+  const url = T.url(book,id,'?embed=1&preset='+presets[0]);
+  const article = T.origin+'/article';
+  await host.route(article,route => route.fulfill({contentType:'text/html',
+    body:'<!doctype html><div style="height:120vh"></div><iframe width="740" height="500" src="'+url+'"></iframe>'}));
+  await host.goto(article);
+  const frame = host.frames()[1];
+  await settle(frame);
+  eq('cited figure below the fold waits at zero',await frame.evaluate(readClock),{playing:false,t:0});
+  check('scrolling the figure into view starts its clock',await playsAfter(frame,
+    () => host.locator('iframe').scrollIntoViewIfNeeded(),readClock));
+  await host.close();
+}
+
 async function offscreenClock(p) {
+  await apply(p,'#tick',2);
   // Wait for the browser's visibility change before advancing the embedded clock.
   await p.locator('#stage').evaluate(stage => new Promise(resolve => {
     stage.style.transform = 'translateY(-200vh)';
@@ -512,13 +607,13 @@ async function offscreenClock(p) {
   eq('offscreen clock advances without recreating WebGL',[(await state(p)).t,...await renderer()],[3,true,contexts]);
 }
 
-async function figureSwitches(p) {
+async function switches(p) {
   const click = selector => apply(p,'#stops '+selector);
-  eq('figure switches in high-to-low order',await p.locator('#stops [data-bit]').evaluateAll(
+  eq('switches in high-to-low order',await p.locator('#stops [data-bit]').evaluateAll(
     buttons => buttons.map(b => +b.dataset.bit)),seq(12).reverse());
   for (const h of [0,42,2715,4095,2730]) {
     const s = await click('[data-h="'+h+'"]');
-    eq('figure sample '+h,[s.h,await p.innerText('#bits').then(t => t.replace(/\s/g,''))],
+    eq('sample '+h,[s.h,await p.innerText('#bits').then(t => t.replace(/\s/g,''))],
       [h,h.toString(2).padStart(12,'0')]);
   }
   let h = 2730;
@@ -526,9 +621,11 @@ async function figureSwitches(p) {
     const selector = '[data-bit="'+i+'"]';
     const s = await click(selector);
     h ^= 2**i;
-    eq('embedded bit '+i,[s.h,s.stage,await p.getAttribute(selector,'aria-pressed')],
-      [h,2,String(Boolean(h & 2**i))]);
+    eq('pointer bit '+i,[s.h,s.stage,s.playing,await p.locator('#stage:focus').count(),await p.getAttribute(selector,'aria-pressed')],
+      [h,2,false,1,String(Boolean(h & 2**i))]);
   }
+  await p.locator('[data-bit="0"]').press('Enter');
+  eq('keyboard bit keeps focus',[await p.locator('[data-bit="0"]:focus').count(),(await state(p)).h],[1,h^1]);
   eq('reload double throat',(await click('[data-h="2730"]')).h,2730);
 }
 
@@ -555,13 +652,20 @@ async function stillCaption(p, lang, i, s) {
 }
 
 async function frames() {
+  const cover = await T.open(book,id,'?thumb=1&lang=en',{viewport:{width:1280,height:720}});
+  await settle(cover);
+  eq('cover opens at still',await cover.evaluate(() => [clock.t,clock.playing,BINARY_GEAR_DEBUG.state.h]),[2,false,2730]);
+  await cover.evaluate(() => window.TRV_THUMB());
+  await appearance(cover,'en','cover');
+  await cover.context().close();
   for (const lang of ['zh','en']) {
     const phone = await T.open(book,id,'?lang='+lang,{viewport:{width:390,height:844},reducedMotion:'reduce'});
     for (const i of seq(5)) {
       await phone.locator(card(i)).evaluate(button => button.click());
       await settle(phone);
-      eq('reduced motion '+lang+i,(await state(phone)).playing,false);
+      eq('reduced motion '+lang+i,await phone.evaluate(readClock),{playing:false,t:stillTicks[i]});
       await geometry(phone,'phone '+lang+i);
+      await appearance(phone,lang,'phone '+i);
       for (const width of [360,334]) {
         await phone.setViewportSize({width,height:500});
         await settle(phone);
@@ -571,44 +675,34 @@ async function frames() {
     }
     await phone.context().close();
     for (const [i,preset] of presets.entries()) {
-      const mode = lang === 'en' ? 'figure' : '1';
-      const frame = await T.open(book,id,'?embed='+mode+'&lang='+lang+'&preset='+preset,{viewport:{width:334,height:500}});
+      const frame = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+preset,{viewport:{width:334,height:500}});
+      await settle(frame);
+      const initial = await frame.evaluate(readClock);
+      check('visible figure starts '+lang+i,initial.playing,JSON.stringify(initial));
+      await frame.evaluate(() => TRV.kit.pause());
       for (const [width,height] of [[1440,900],[390,844],[360,500],[334,500]]) {
         await frame.setViewportSize({width,height});
         await settle(frame);
         eq('embed '+lang+width+i,(await state(frame)).card,preset);
         await geometry(frame,'embed '+lang+width+i);
+        eq('cited figure rows '+lang+width+i,await frame.evaluate(() => {
+          const rows = sel => getComputedStyle(document.querySelector(sel)).gridTemplateRows.split(' ').length;
+          return [rows('.app.lab'),rows('main.center'),...Array.from(document.querySelectorAll('main.center > *'))
+            .filter(el => el.getClientRects().length).map(el => el.id)];
+        }),[2,2,'stage','tour']);
         check('figure fits '+lang+width+i,await frame.evaluate(() =>
           TRV.figure && document.documentElement.scrollHeight <= innerHeight && document.querySelector('#rail').getBoundingClientRect().bottom <= innerHeight+1));
       }
       await appearance(frame,lang,'figure '+i);
-      if (lang === 'en') {
-        const click = sel => apply(frame,'#stops '+sel);
-        if (i === 0) {
-          await figureSwitches(frame);
-          await offscreenClock(frame);
-        } else if (i === 1) {
-          eq('figure corner',(await click('[data-corner="6"]')).returned,[1,1]);
-          await click('[data-motion="1"]');
-          eq('figure short cycle',(await click('[data-seed="2"]')).ring,2);
-        } else if (i === 2) {
-          for (const size of [64,8]) {
-            const selector = '[data-size="'+size+'"]';
-            const s = await click(selector);
-            eq('figure gear pair '+size,[s.slots,s.frame,s.max,await frame.innerText(selector)],
-              [size-1,size,size-1,(size-1)+' : '+size+' (LCM '+size*(size-1)+')']);
-            eq('figure remainder '+size,(await apply(frame,'#next')).remainder,1);
-            await appearance(frame,lang,'gear '+size);
-          }
-        } else if (i === 3) {
-          await memoryClicks(frame,'figure');
-          await geometry(frame,'figure K=3');
-        } else await disclosures(frame,'figure');
+      if (lang === 'en' && i === 0) {
+        await selectionPlays(frame,'[data-tour="next"]',1);
+        await selectionPlays(frame,'[data-tour="prev"]',0);
+        await offscreenClock(frame);
       }
       await frame.context().close();
       const still = await openStill(T,book,id,preset,lang);
       const s = await state(still);
-      eq('still '+lang+i,[s.card,s.t,s.playing],[preset,[2,1,3,0,2][i],false]);
+      eq('still '+lang+i,[s.card,s.t,s.playing],[preset,stillTicks[i],false]);
       await stillCaption(still,lang,i,s);
       await appearance(still,lang,'still '+i);
       await still.context().close();
@@ -619,7 +713,7 @@ async function frames() {
 async function offscreenPreset(early) {
   const p = await T.newPage();
   await p.setViewportSize({width:334,height:500});
-  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.emulateMedia({reducedMotion:early ? 'reduce' : 'no-preference'});
   if (early) {
     // Hold only the first prepare promise. The actual compiler, observer and renderer still run.
     await p.route('**/solid-core.js',route => route.fulfill({contentType:'text/javascript',body:`
@@ -669,28 +763,36 @@ async function offscreenPreset(early) {
   await settle(p);
   const selected = await state(p);
   eq('offscreen preset renders once and parks',
-    [selected.card, selected.t, ...await renderer()], [preset, 1, true, true, contexts+1, 0]);
+    [selected.card, await p.evaluate(readClock), ...await renderer()],
+    [preset, {t:early ? 1 : 0,playing:false}, true, true, contexts+1, 0]);
   const refreshed = await retained();
   check('retained frame changes with preset '+early,refreshed !== before);
   await appearance(p,'en','refreshed '+early);
-  await p.locator('#tick').evaluate(input => {
-    input.value = '2';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  await settle(p);
-  eq('Offscreen clock changes state without recreating WebGL',
-    [(await state(p)).t, ...await renderer()], [2, true, true, contexts+1, 0]);
-  await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  const enter = () => stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  if (early) {
+    await p.locator('#tick').evaluate(input => {
+      input.value = '2';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await settle(p);
+    eq('Offscreen clock changes state without recreating WebGL',
+      [(await state(p)).t, ...await renderer()], [2, true, true, contexts+1, 0]);
+    await enter();
+  } else {
+    check('pending card starts and advances on entry',await playsAfter(p,enter,readClock));
+    await p.evaluate(() => TRV.kit.pause());
+  }
   check('Stage re-enters the viewport', await intersection());
   await settle(p);
   const resumed = await state(p);
   eq('One context resumes the latest preset and clock',
-    [resumed.card, resumed.t, ...await renderer()], [preset, 2, false, false, contexts+2, 1]);
+    [resumed.card, resumed.playing, ...await renderer()], [preset, false, false, false, contexts+2, 1]);
+  if (early) eq('manual seek retained on entry',resumed.t,2);
   await appearance(p,'en','resumed '+early);
-  await p.locator('#tick').evaluate(input => {
-    input.value = '1';
+  await p.locator('#tick').evaluate((input,t) => {
+    input.value = t;
     input.dispatchEvent(new Event('input', { bubbles: true }));
-  });
+  },selected.t);
   await settle(p);
   const sameFrame = await stage.evaluate(el => {
     const cv = el.querySelector('#cv'), copy = document.createElement('canvas');
@@ -704,19 +806,22 @@ async function offscreenPreset(early) {
 }
 
 try {
+  await stageFirstChecks(T,book,id,{solid:{preset:presets[2]}});
+  await citedEntry();
   await offscreenPreset(true);
   await offscreenPreset(false);
   const page = await T.open(book,id,'?lang=en',{viewport:{width:1440,height:900}});
   await settle(page);
+  const initial = await state(page);
+  eq('standalone opens paused at the declared still',
+    [initial.card,initial.stage,await page.evaluate(readClock),initial.h,await page.inputValue('#word')],
+    [presets[0],stillTicks[0],{playing:false,t:stillTicks[0]},2730,'2730']);
   await appearance(page,'en','initial load');
-  eq('initial word and stage',[(await state(page)).h,await page.inputValue('#word'),(await state(page)).stage],[2730,'2730',2]);
   check('visible dyadic benchmark',(await page.innerText('#values')).includes('2^116 ≈ 8.31 × 10^34'));
   await math(page);
   await desktop(page);
   await page.context().close();
   await frames();
-  // The common suite also verifies the 1280 × 720 cover, WebGL picking and context recovery.
-  await stageFirstChecks(T,book,id,{solid:{preset:presets[2]}});
   check('no browser errors',T.errors.length === 0,T.errors.join('\n'));
 } catch (e) {
   check('browser suite completes',false,e.stack || String(e));

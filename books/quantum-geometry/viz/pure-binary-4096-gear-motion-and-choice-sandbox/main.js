@@ -111,9 +111,32 @@ let selectedEdge = 0;
 let card = FOLD, h = doubleThroat, motion = false, seed = 0, size = 8, k = 2, push = 5, reveal = true;
 const paint = kit.painter(draw, [stage, $('track'), $('legend'), stage.querySelector('.hud-tl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let stageVisible = !TRV.embed, pendingPlayback = false;
 const clock = kit.clock({ range: $('tick'), label: $('time'), play: $('play'), step: 1, rangeStep: 1,
-  max: 3, format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>', onChange: paint });
+  max: 3, format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
+  // Manual transport (including the kit's range and key handlers) cancels a queued start.
+  onChange() { pendingPlayback = false; paint(); } });
 const tick = () => Math.round(clock.t);
+function startPending() {
+  if (pendingPlayback && !reduced.matches) clock.play();
+}
+// kit.autoplay owns first entry and pauses on exit. Track visibility after
+// that first entry so later picks can share one observer across all cards.
+function watchEmbed() {
+  kit.autoplay({
+    get playing() { return clock.playing; },
+    pause: clock.pause,
+    play() {
+      stageVisible = true;
+      startPending();
+      if (window.IntersectionObserver) new IntersectionObserver(entries => {
+        stageVisible = entries.at(-1).intersectionRatio >= .5;
+        if (stageVisible) startPending();
+      }, { threshold: .5 }).observe(stage);
+    }
+  }, stage);
+}
 function seek(t) {
   clock.pause();
   clock.set(t);
@@ -151,7 +174,7 @@ const cube = corners.map(i => bits(i).map(x => 2 * x - 1));
 const faces = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]];
 function layout(points) {
   const hud = stage.querySelector('.hud-tl');
-  const gutter = TRV.thumbMode ? 0 : 6;
+  const gutter = TRV.thumbMode ? 0 : 9;
   const top = TRV.thumbMode ? 0 : Math.max(hud.offsetTop + hud.offsetHeight, $('reset').parentElement.offsetTop + $('reset').offsetHeight) + gutter;
   const bottom = TRV.thumbMode ? sc.H : $('legend').offsetTop - gutter;
   stage.style.setProperty('--inset-top', top + 'px');
@@ -181,8 +204,12 @@ function layout(points) {
     sc.poly(key, { vertices, faces }, { color, alpha, edges: P.ink });
   }
   function select(v) {
-    // Orange keeps antialiased edges against blue out of the green range.
-    sc.bead(at(v), { key:'selection', color:P.orange, glow:0, r:px * .063 });
+    // Keep the playhead legible in front of the geometry, with a dark rim
+    // between its amber edge and the cyan material underneath.
+    const front = sc.facing(), r = px * .055;
+    const center = add(at(v),scale(front,4));
+    sc.bead(center, { key:'rim', color:P.stage, glow:0, r:r+2 });
+    sc.bead(add(center,scale(front,(r+2)*sc.lw/sc.unit)), { key:'selection', color:P.amber, glow:0, r });
     const [x, y] = sc.p(at(v));
     const margin = handle.offsetWidth / 2 + 2;
     handle.style.left = kit.clamp(x, margin, sc.W - margin) + 'px';
@@ -193,12 +220,10 @@ function layout(points) {
 
 // Each tooth and its share of the annulus form an extruded polygon with a recessed root.
 function wheel(g, key, n, r, z, phase, color, active = -1) {
-  const vertices = [], sides = [], colors = [];
-  const face = (ids, tone) => { sides.push(ids); colors.push(tone); };
+  const vertices = [], sides = [];
   for (let i = 0; i < n; i++) {
     const angle = t => phase + tau * (i + t) / n;
     const shape = [[-.49,.69],[-.49,.86],[-.31,.86],[-.23,1],[.23,1],[.31,.86],[.49,.86],[.49,.69]];
-    const tone = i === active ? P.orange : color;
     const base = vertices.length;
     for (const sign of [-1, 1]) for (const [t, radius] of shape) {
       vertices.push(g.at(polar(r * radius, angle(t), z + sign * r * .052)));
@@ -207,15 +232,22 @@ function wheel(g, key, n, r, z, phase, color, active = -1) {
     for (const offset of [0, 8]) {
       for (const panel of [[0,1,2,5,6,7],[2,3,4,5]]) {
         const ids = panel.map(j => base + offset + j);
-        face(offset ? ids.reverse() : ids, tone);
+        sides.push(offset ? ids.reverse() : ids);
       }
     }
     for (let j = 0; j < 8; j++) {
       const a = base + j, b = base + (j + 1) % 8;
-      face([a,b,b+8,a+8], tone);
+      sides.push([a,b,b+8,a+8]);
+    }
+    if (i === active) {
+      // Project the tooth cap in front, with a dark edge separating amber from cyan.
+      const front = sc.facing();
+      const cap = vertices.slice(base+10,base+14).map(v => add(v,scale(front,3)));
+      sc.poly('activeTooth', { vertices:cap, faces:[[0,1,2,3]] }, { color:P.amber, edges:false });
+      sc.tube('toothRim', [...cap,cap[0]].map(v => add(v,scale(front,.01))), { color:P.stage, width:4, glow:0 });
     }
   }
-  sc.poly(key, { vertices, faces: sides }, { colors, edges: false });
+  sc.poly(key, { vertices, faces: sides }, { color, edges: false });
   sc.line(circle(.69 * r, z, 96).map(g.at), { color: P.ink, alpha: .6, close: true });
 }
 
@@ -232,24 +264,24 @@ function drawFold(s) {
       g.arrow(add(mix(a,b,.13),offset), add(mix(a,b,.85),offset), P.violet, 1.35, .6);
     }
     const [past, now] = s.outer;
-    if (past !== now) g.arrow(mix(pts[past],pts[now],.08),mix(pts[past],pts[now],.91), P.orange, 4);
+    if (past !== now) g.arrow(mix(pts[past],pts[now],.08),mix(pts[past],pts[now],.91), P.violet, 4);
   }
   if (s.stage === 2) {
-    wheel(g,'outer', 12, .82, .15, tau * (h >> 6) / 64, P.blue);
+    wheel(g,'outer', 12, .82, .15, tau * (h >> 6) / 64, P.cyan);
     wheel(g,'inner', 12, .50,-.13, tau * (h & 63) / 64, P.violet);
     g.line([[0,0,-.6],[0,0,.6]]);
     edges.forEach(([i,j], e) => {
       const v = mix(pts[i], pts[j], .5);
       const dims = pts[i].map((x, a) => x === pts[j][a] ? .065 : .17);
-      g.block('switch' + e, v, dims, s.switches[e] ? P.blue : P.violet);
+      g.block('switch' + e, v, dims, s.switches[e] ? P.magenta : P.violet);
       g.bead('bit' + e, mix(pts[i], pts[j], s.switches[e] ? .68 : .32), P.ink, .035);
     });
   }
   pts.forEach((p, i) => {
     if (s.stage === 3) {
-      g.block('parent' + i, p, [.21,.21,.21], i === s.parent ? P.orange : P.blue, i === s.parent ? 1 : .54);
+      g.block('parent' + i, p, [.21,.21,.21], P.cyan, i === s.parent ? 1 : .54);
       g.arrow(scale(p,.2),scale(p,.65), P.violet);
-    } else g.bead('corner' + i, p, P.blue, s.stage === 2 ? .055 : .095);
+    } else g.bead('corner' + i, p, P.cyan, s.stage === 2 ? .055 : .095);
   });
   const [a,b] = edges[selectedEdge];
   const v = [pts[s.outer[1]],pts[s.outer[0]],mix(pts[a],pts[b],.5),pts[s.parent]][s.stage];
@@ -268,12 +300,12 @@ function drawFreeze(s) {
     { u: [0,tau], v: [-.11,.11], nu: 96, nv: 6, color: P.violet, alpha: .67 });
   g.arrow(loop[18],loop[25],P.violet);
   for (const [i,j] of edges) g.line([pts[i],pts[j]]);
-  pts.forEach((p,i) => g.bead('candidate'+i,p,P.blue,.081));
+  pts.forEach((p,i) => g.bead('candidate'+i,p,P.cyan,.081));
   const a = pts[s.source[0]], b = pts[s.motion ? s.source[1] : s.returned[0]];
   g.arrow(a,mix(a,b,.9),s.motion ? P.violet : P.magenta,4);
   g.bead('return', b, P.magenta,.09);
   for (const order of orbits) {
-    const long = order.length === 6, color = long ? P.blue : P.magenta;
+    const long = order.length === 6, color = long ? P.cyan : P.magenta;
     const path = order.map((x,i) => {
       const angle = tau * i / order.length;
       return [ .88 + (long ? .68 : .235) * Math.cos(angle), .16 * Math.sin(angle), .79 * Math.sin(angle)];
@@ -294,7 +326,7 @@ function drawCascade(s) {
   const a = tau * s.remainder / s.slots;
   for (const layer of [0, 1]) {
     const r = layer ? .5 : 1, z = layer ? -.72 : .4, angle = layer ? 2*a : a;
-    wheel(g,'frame'+layer,s.frame,r*1.15,z,0,P.blue);
+    wheel(g,'frame'+layer,s.frame,r*1.15,z,0,layer ? P.violet : P.cyan);
     wheel(g,'body'+layer,s.slots,r*.82,z,angle,P.violet,layer ? -1 : 0);
     const tip = polar(r*.76,angle,z+.065*r);
     for (let i = 0; i < 3; i++) g.line([[0,0,z], polar(r*.57,angle+i*tau/3,z)]);
@@ -345,7 +377,7 @@ function drawShield(s) {
   const incoming = [s.prediction ? 1.2 : -1.2,0,.94], gate = [s.prediction ? .39 : -.39,0,.48];
   const g = layout([...circle(1.25,1),[-1,0,-1.13],[1,0,-1.13]]);
   sc.surface('cone',(a,v) => g.at(polar(v,a,1.44*v-.56)),
-    { u:[0,tau],v:[.05,1],nu:48,nv:12,color:P.blue,alpha:.17,grid:{ every:[6,4],color:P.ink,alpha:.3 } });
+    { u:[0,tau],v:[.05,1],nu:48,nv:12,color:P.cyan,alpha:.17,grid:{ every:[6,4],color:P.ink,alpha:.3 } });
   wheel(g,'code',12,1,.88,0,P.violet);
   const loop = seq(65).map(i => {
     const a = tau * i/64;
@@ -354,15 +386,17 @@ function drawShield(s) {
   sc.tube('mirror',loop.map(g.at),{ color:P.violet,width:5 });
   g.arrow(loop[7],loop[14],P.violet,4);
   const own = [s.own ? .69 : -.69,0,.73];
-  g.bead('own',own,P.blue,.09);
-  g.arrow(own,apex,P.blue,s.reveal ? 2 : 4,s.reveal ? .36 : 1);
+  g.bead('own',own,P.cyan,.09);
+  g.arrow(own,apex,P.cyan,s.reveal ? 2 : 4,s.reveal ? .36 : 1);
   g.block('prediction',incoming,[.09,.09,.09],P.magenta);
   if (s.reveal) {
     g.arrow(incoming,gate,P.magenta);
     g.arrow(gate,apex,P.magenta,4);
   }
   g.bead('inverter',apex,P.violet,.11);
-  g.arrow(apex,result,s.reveal ? P.magenta : P.blue,5);
+  const outcome = s.reveal ? P.magenta : P.cyan;
+  g.arrow(apex,result,outcome,5);
+  g.block('outcome',result,[.1,.1,.1],outcome);
   g.select(result);
 }
 
@@ -399,6 +433,7 @@ function readouts(s) {
       const i = +button.dataset.bit;
       button.textContent = s.switches[i];
       button.setAttribute('aria-pressed', String(Boolean(s.switches[i])));
+      button.setAttribute('aria-current', String(i === selectedEdge));
     }
     const ratio = s.counts[s.parent] + ' ∶ 1', width = [3,6,12,3][s.t];
     const titles = [L('静态快照','Snapshot'),L('过去与现在','Past and present'),L('双层齿轮','Nested gears'),L('父角','Parent')];
@@ -406,7 +441,7 @@ function readouts(s) {
     const halves = '(' + (s.h >> 6) + ', ' + (s.h & 63) + ')';
     const labels = [tuple(s.outer[1]),path(s.outer.map(tuple)),'h = ' + s.h + ' · ' + halves + ' · ' + binary(s.h,12) + '₂',xor];
     display(L('阶段','Stage'),s.t + ' · ' + width + ' bit',titles[s.t] + ' · ' + (1 << width),labels[s.t],
-      s.t === 2 ? [['cy','1'],['vi','0'],['ik',ratio],['am','MODEL · ' + benchmark]] :
+      s.t === 2 ? [['mg','1'],['vi','0'],['cy',ratio],['ik','MODEL · ' + benchmark]] :
         [['cy',s.t === 3 ? L('父体素','Parents') : L('八个角','Corners')],['vi',s.t === 1 ? L('56 跳','56 jumps') : s.t === 3 ? ratio : '']].filter(x => x[1]),
       [[L('每个父角','Per parent'),ratio],['h',s.h + ' = ' + binary(s.h,12) + '₂ · ' + halves],
         [L('外层 · 过去 → 现在','Outer · past → now'),path(s.outer.map(tuple))],
@@ -460,7 +495,7 @@ function readouts(s) {
     const action = Number(decision)+' ('+direction(decision)+')';
     display('K = '+k,label,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
       rule+' → '+action,
-      agentLabels.map((name,i) => [s.choices[i] ? 'mg' : 'left',name+' → '+direction(s.choices[i])]),
+      agentLabels.map((name,i) => [s.choices[i] ? 'mg' : 'cy',name+' → '+direction(s.choices[i])]),
       [[L('行动','Action'),action], [L('外壳','Shell'),tuple(a.shell)],
         [L('输入','Input'),tuple(push)],['('+popcnt(a.shell)+' + '+popcnt(push)+') mod 2',Number(!s.balanced)],
         ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
@@ -500,7 +535,12 @@ function draw() {
   const step = w / data.length;
   data.forEach((v,i) => {
     const x = (i+.5)*step, y = height - 18 - (height-24)*v/Math.max(1,...data);
-    ctx.fillStyle = card !== FOLD && i === s.t ? P.orange : v ? P.blue : P.violet;
+    const active = card === FOLD ? i === 11 - selectedEdge : i === s.t;
+    let color = v ? P.cyan : P.violet;
+    if (card === FOLD) color = v ? P.magenta : P.violet;
+    if (card === CHOICE) color = choiceColor(v);
+    if (card === SHIELD) color = reveal ? P.magenta : P.cyan;
+    ctx.fillStyle = active ? P.amber : color;
     ctx.fillRect(x-step*.36,y,step*.72,height-y-14);
     if (step > 17) ctx.fillText(v,x,height-2);
   });
@@ -560,6 +600,11 @@ for (const i of seq(12).reverse()) {
   TRV.onLang(label);
   button.onclick = () => { selectedEdge = i; h ^= 1 << i; seek(2); sc.refresh(); };
 }
+// Capture also covers chips that stop propagation, even on browsers where
+// pointer activation leaves document.body focused.
+$('stops').addEventListener('click', e => {
+  if (e.detail > 0 && e.target.closest('button')) stage.focus({ preventScroll: true });
+}, { capture: true });
 $('micro').oninput = $('word').oninput = e => {
   if (Number.isFinite(e.target.valueAsNumber)) {
     h = kit.clamp(Math.round(e.target.valueAsNumber),0,4095);
@@ -655,8 +700,13 @@ const cards = kit.cards($('presets'), {
     }
     if (id === SHIELD) disclosure.set(1);
     clock.setMax(p.max, true);
-    seek(p.still);
-    sc.view(p.view, opening || TRV.still ? 0 : 340);
+    clock.pause();
+    const hold = (opening && !TRV.embed) || TRV.still || reduced.matches;
+    clock.set(hold ? p.still : 0, true);
+    pendingPlayback = !hold && !stageVisible;
+    if (opening && TRV.embed && !TRV.still) watchEmbed();
+    else if (!hold && stageVisible) clock.play();
+    sc.view(p.view, opening || hold || !stageVisible ? 0 : 340);
     opening = false;
   }
 });
@@ -664,6 +714,11 @@ cards.pick(cards.initial(FOLD));
 window.TRV_THUMB = () => { seek(presets[card].still); kit.flush(); };
 window.BINARY_GEAR_DEBUG = Object.freeze({
   get state() { return structuredClone(state()); },
+  // All shell/input outcomes for the selected memory, including shells absent from the controls.
+  get choiceTable() {
+    const layers = memories[tick()].slice(0,k);
+    return corners.map(shell => corners.map(input => agentDeterministicChoice({ shell, layers }, input)));
+  },
   get parents() { return parents.slice(); }
 });
 paint();
