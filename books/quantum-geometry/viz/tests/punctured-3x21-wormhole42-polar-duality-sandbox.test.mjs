@@ -21,6 +21,10 @@ const coord = w => [w & 3, w >> 2 & 3, w >> 4];
 const mask = cells => cells.reduce((bits, w) => bits | (1n << BigInt(w)), 0n);
 const close = (a,b) => Math.abs(a-b) < 1e-8;
 const readings = () => page.locator('#rows dd').allTextContents();
+async function checkTier(label,expected) {
+  const badge = page.locator('#readouts h2 .aside');
+  check(label+' labels readouts '+expected,await badge.isVisible() && await badge.innerText()===expected);
+}
 
 async function checkReadouts(p, label) {
   const { heroes, details } = await p.locator('#rows').evaluate(rows => {
@@ -33,6 +37,7 @@ async function checkReadouts(p, label) {
 async function checkReadoutColors(i) {
   for (const lang of ['zh','en']) {
     await click('[data-lang-set="'+lang+'"]');
+    await checkTier(lang+' '+cards[i],i===3?'NUM / MODEL':'NUM');
     for (const k of i===3 ? [0,1,2] : [0]) {
       if (i===3) await slide(k/2);
       const level = ['cy','vi','mg'][k];
@@ -457,6 +462,7 @@ async function comparison() {
       check(lang+' keyboard selects comparison '+i+' and retains focus',same(await readings(),current.matrix[i]) &&
         await button.evaluate(el=>el===document.activeElement && el.getAttribute('aria-pressed')==='true') &&
         await table.getByRole('button',{pressed:true}).count()===1);
+      await checkTier(lang+' '+current.matrix[i][0],['NUM','MODEL','NUM / MODEL','NUM','MODEL'][i]);
     }
     const colors = await page.locator('#rows > div:not(.key) dd').evaluateAll(els =>
       els.map(el => getComputedStyle(el).color));
@@ -511,6 +517,16 @@ async function checkPicking(frame,lang) {
   await settle(frame);
   const after = await state(frame);
   check(lang+' clicking an exposed bead on the canvas selects its ray',onStage && after.rays[after.ray].includes(Number(visible.key)));
+  await frame.locator('#rayHandle').press('Home');
+  await settle(frame);
+  const camera = await frame.evaluate(()=>({...TRV.solids[0].cam}));
+  await frame.mouse.move(visible.x,visible.y);
+  await frame.mouse.down();
+  await frame.mouse.move(visible.x+1,visible.y+1);
+  await frame.mouse.up();
+  await settle(frame);
+  check(lang+' slight pointer jitter still taps the exposed bead without orbiting',
+    (await state(frame)).ray===after.ray && same(camera,await frame.evaluate(()=>TRV.solids[0].cam)));
   await frame.locator('#now').press('End');
   await frame.locator('#rayHandle').press('Home');
   await settle(frame);
@@ -570,6 +586,22 @@ async function checkZoom(frame,lang) {
         box.top>=stage.top+5 && box.bottom<=stage.bottom-5,
       edge:el.classList.contains('edge'), beyond:anchor.x<stage.left, aligned:Math.hypot(x-anchor.x,y-anchor.y)<1};
   });
+  await frame.evaluate(()=>{
+    TRV.solids[0].view([.08,.18,1],0);
+    const slider = document.querySelector('#now');
+    slider.value='0.710';
+    slider.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  await settle(frame);
+  await zoom(-780);
+  const covered = await inspect();
+  const hidden = await frame.evaluate(()=>TRV.solids[0].marks().find(m=>m.key==='22'));
+  await frame.mouse.click(covered.x,covered.y);
+  await settle(frame);
+  check(lang+' the opaque edge handle blocks cell 22 at λ=0.710',covered.visible && covered.edge &&
+    covered.ray===1 && Math.hypot(covered.x-hidden.x,covered.y-hidden.y)<15 && (await state(frame)).ray===0,
+    JSON.stringify({covered,hidden}));
+  await frame.locator('#now').press('End');
   await frame.evaluate(()=>{
     TRV.solids[0].view([.08,.18,1],0);
     const slider = document.querySelector('#ray');
@@ -706,6 +738,12 @@ try {
   check('Tab wraps to Close', await page.evaluate(() => document.activeElement.id === 'drawerClose'));
   await page.keyboard.press('Tab');
   check('drawer keeps Tab focus inside', await page.evaluate(() => document.activeElement.closest('#drawer') !== null));
+  await page.locator('#drawerTitle').click();
+  await page.keyboard.press('Shift+Tab');
+  const fromTitle = await page.evaluate(()=>({inside:!!document.activeElement.closest('#drawer'),id:document.activeElement.id}));
+  check('reverse Tab after clicking the drawer title stays in the drawer',fromTitle.inside,JSON.stringify(fromTitle));
+  await page.locator('#drawerClose').focus();
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Shift+Tab');
   check('drawer keeps reverse Tab focus inside', await page.evaluate(() => document.activeElement.closest('#drawer') !== null));
   await page.keyboard.press('Escape');

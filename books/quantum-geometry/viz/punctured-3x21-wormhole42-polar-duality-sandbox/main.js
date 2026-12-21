@@ -346,6 +346,8 @@
     $('hudSub').textContent = subhead;
     $('legend').innerHTML = legend.map(([c,s])=>'<span><i class="sw '+c+'"></i>'+s+'</span>').join('');
     const heroColor = [P.ink,P.ink,factorColor(4),phaseColor(k),P.amber][scene];
+    $('readoutTier').textContent = scene===4 ? ['NUM','MODEL','NUM / MODEL','NUM','MODEL'][row()] :
+      scene===3 ? 'NUM / MODEL' : 'NUM';
     $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd style="color:'+heroColor+'"><b>'+value+'</b></dd></div>'+
       rows.map(([s,v,c=P.ink])=>'<div><dt>'+s+'</dt><dd style="color:'+c+'">'+v+'</dd></div>').join('');
     if (TRV.figure) {
@@ -384,8 +386,10 @@
   const jump = t => { stop(); clock.pause(); clock.set(t); };
   $('rew').onclick = () => jump(0);
   $('ray').oninput = ev => { ray = Number(ev.target.value) - 1; paint(); };
-  // The solid camera owns every canvas drag. Pick only on a single stationary release.
+  // Hold the first few pixels of pointer jitter out of the camera and handle drags.
   let press;
+  const moved = ev => Math.hypot(ev.clientX-press.x,ev.clientY-press.y)>3;
+  const onEdge = ev => handle.classList.contains('edge') && document.elementFromPoint(ev.clientX,ev.clientY)===handle;
   function cancelPress() {
     if (press?.handle && press.moved) { ray = press.ray; paint(); }
     press = null;
@@ -393,21 +397,22 @@
   stage.addEventListener('pointerdown',ev => {
     if (scene!==0) return;
     if (press || !ev.isPrimary || ev.button!==0) return cancelPress();
-    press = {id:ev.pointerId,x:ev.clientX,y:ev.clientY,handle:ev.target===handle,ray};
+    press = {id:ev.pointerId,x:ev.clientX,y:ev.clientY,handle:ev.target===handle,edge:onEdge(ev),ray};
     if (press.handle) handle.setPointerCapture(ev.pointerId);
   },true);
-  stage.onpointermove = ev => {
+  stage.addEventListener('pointermove',ev => {
     if (press?.id!==ev.pointerId) return;
-    if (press.x!==ev.clientX || press.y!==ev.clientY) press.moved = true;
-    if (!press.moved || !press.handle) return;
+    if (!press.moved && !moved(ev)) return ev.stopImmediatePropagation();
+    press.moved = true;
+    if (!press.handle) return;
     const box = cv.getBoundingClientRect();
     const distances = handles.map(([x,y])=>Math.hypot(ev.clientX-box.left-x,ev.clientY-box.top-y));
     ray = distances.indexOf(Math.min(...distances));
     paint();
-  };
+  },true);
   stage.onpointerup = ev => {
     if (press?.id!==ev.pointerId) return;
-    const click = !press.moved && press.x===ev.clientX && press.y===ev.clientY;
+    const click = !press.moved && !moved(ev) && !press.edge && !onEdge(ev);
     press = null;
     if (click && scene===0) pickRay(ev);
   };
@@ -446,12 +451,12 @@
     transition = kit.tween(duration,e => clock.set(p.start+(p.still-p.start)*e));
     initial = false;
   }});
-  TRV.drawer({drawer:$('drawer'),open:$('infoBtn'),close:$('drawerClose')});
-  $('drawer').addEventListener('keydown',ev => {
-    if (ev.key !== 'Tab') return;
+  const drawer = TRV.drawer({drawer:$('drawer'),open:$('infoBtn'),close:$('drawerClose')});
+  document.addEventListener('keydown',ev => {
+    if (ev.key !== 'Tab' || !drawer.isOpen()) return;
     const links = [...$('drawer').querySelectorAll('button,a[href]')].filter(el => el.getClientRects().length);
     const first = links[0], last = links.at(-1);
-    if (ev.target === (ev.shiftKey ? first : last)) {
+    if (!links.includes(ev.target) || ev.target === (ev.shiftKey ? first : last)) {
       ev.preventDefault();
       (ev.shiftKey ? last : first).focus();
     }
