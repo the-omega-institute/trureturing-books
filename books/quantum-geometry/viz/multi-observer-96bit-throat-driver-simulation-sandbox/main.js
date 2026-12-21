@@ -107,7 +107,7 @@ const ids = [...document.querySelectorAll('[data-preset]')].map(b => b.dataset.p
 const [CONE, WALL, INTENT, DRIVER, LAB] = ids;
 const presets = {
   [CONE]: {
-    max: 5, still: 3, title: ['对角光锥', 'Across the diagonal'],
+    max: 5, still: 5, title: ['对角光锥', 'Across the diagonal'],
     note: ['第一拍只改变喉口。第二拍信号显现，再过三拍抵达对角。', 'Only the throat changes on tick one. The signal appears on tick two and crosses three edges to Bob.'],
     trend: ['哪些节点收到信号？', 'Which nodes see the pulse?'],
   },
@@ -390,9 +390,8 @@ function drawCube(f) {
 }
 function draw() {
   drawTrend();
-  // An offscreen renderer can still be compiling. Its final sc.end() paints
-  // the 2D snapshot and releases the context once preparation completes.
-  if (!stageVisible() && (sc.parked() || !TRV.embed)) return;
+  // In embeds kit.solid handles offscreen card requests and parks the updated frame.
+  if (!TRV.embed && !stageVisible()) return;
   sc.begin();
   const f = frame();
   picks = [];
@@ -450,13 +449,10 @@ function drawTrend() {
 
 const paint = kit.painter(draw, [stage, stageTop, stageBottom, $('trend')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint, yaw: camera[0], pitch: camera[1] });
-// kit.cards calls refresh even after the deck has scrolled the stage away.
-// Use normal painting so the embed observer retains control of WebGL.
 function stageVisible() {
   const r = stage.getBoundingClientRect();
   return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
 }
-sc.refresh = () => { if (stageVisible()) paint(); };
 if (!TRV.embed && window.IntersectionObserver) {
   new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
 }
@@ -534,6 +530,9 @@ const cards = kit.cards($('presets'), {
     if (autoplay) kit.autoplay(clock, stage);
     opening = false;
   },
+});
+$('stops').addEventListener('click', e => {
+  if (e.detail > 0 && e.target.closest('button')) stage.focus({ preventScroll: true });
 });
 $('dial').oninput = e => seek(+e.target.value);
 $('rew').onclick = () => seek(0);

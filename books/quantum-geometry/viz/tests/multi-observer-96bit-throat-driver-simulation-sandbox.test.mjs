@@ -59,6 +59,20 @@ const click = s => act(page.click(s));
 const fill = (s, n) => act(page.locator(s).fill(String(n)));
 const choose = (s, n) => act(page.selectOption(s, String(n)));
 const key = k => act(page.locator('#stageHandle').press(k));
+async function pickNode(i) {
+  const box = await page.locator('#stage .node:visible').filter({ hasText: String(i) }).boundingBox();
+  return act(page.mouse.click(box.x + box.width / 2, box.y + box.height / 2));
+}
+async function checkStopFocus(selector) {
+  await click(selector);
+  eq(selector + ' hands pointer focus to the stage', await page.evaluate(() => document.activeElement.id), 'stage');
+  for (const playing of [true, false]) {
+    await page.keyboard.press('Space');
+    eq(selector + ' Space toggles playback', (await state(page)).playing, playing);
+  }
+  await page.locator(selector).press('Enter');
+  check(selector + ' keeps keyboard focus', await page.locator(selector).evaluate(el => el === document.activeElement));
+}
 async function pauseAt(time) {
   await fill('#tick', Math.floor(time));
   // Supply exact frame timestamps to the real clock, within its 100 ms delta cap.
@@ -111,30 +125,41 @@ async function offscreenPreset() {
   }));
   const renderer = () => stage.evaluate(el => {
     const sc = window.TRV.solids[0];
-    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts];
+    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), el.querySelectorAll('.solid-gl').length, sc.contexts];
   });
+  const snapshot = () => stage.locator('#cv').evaluate(cv => cv.toDataURL());
   await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
   check('334×500 full embed scrolled past the stage', !(await intersection()));
-  const [above, parked, contexts] = await renderer();
-  check('Visible frame parked before the preset click', above && parked && contexts > 0);
+  const [above, parked, active, contexts] = await renderer();
+  check('Visible frame parked before the preset click', above && parked && !active && contexts > 0);
+  const before = await snapshot();
   await button.click();
   await settle(p);
   const selected = await state(p);
-  eq('Offscreen preset click changes state without recreating WebGL',
-    [selected.card, selected.tick, ...await renderer()], [preset, 3, true, true, contexts]);
+  const retained = await snapshot();
+  eq('Offscreen preset renders once and releases WebGL',
+    [selected.card, selected.tick, ...await renderer()], [preset, 3, true, true, 0, contexts + 1]);
+  check('Offscreen preset replaces the retained image', retained !== before);
+  await pixels(p, 'offscreen preset', '#cv');
   await p.locator('#tick').evaluate(input => {
     input.value = '2';
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await settle(p);
   eq('Offscreen clock changes state without recreating WebGL',
-    [(await state(p)).tick, ...await renderer()], [2, true, true, contexts]);
+    [(await state(p)).tick, ...await renderer()], [2, true, true, 0, contexts + 1]);
   await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
   check('Stage re-enters the viewport', await intersection());
   await settle(p);
   const resumed = await state(p);
   eq('One context resumes the latest preset and clock',
-    [resumed.card, resumed.tick, ...await renderer()], [preset, 2, false, false, contexts + 1]);
+    [resumed.card, resumed.tick, ...await renderer()], [preset, 2, false, false, 1, contexts + 2]);
+  // Replay the same preset in view without scrolling to its button, then park it by scrolling.
+  await button.evaluate(el => el.click());
+  await settle(p);
+  await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('Reference frame leaves the viewport', !(await intersection()));
+  check('Retained image matches the visible preset at tick 3', await snapshot() === retained);
   await p.context().close();
 }
 
@@ -306,6 +331,7 @@ for (const [time, tick] of [[1.75, 2], [2.6, 3], [3.6, 4]]) {
   await click('#step');
   await checkPosition('step from ' + tick, tick + 1, worlds);
 }
+await checkStopFocus('#stops [data-stop="1"]');
 if (T.results.some(result => !result.ok)) await T.finish();
 
 await click(card(1));
@@ -324,6 +350,7 @@ await click('[data-dual="1"]');
 check('concurrent controls', (await page.innerText('#caption')).includes('(2, 2'));
 
 await click(card(2));
+eq('clicking projected node 5 sets direction 5', (await pickNode(5)).tick, 5);
 for (const i of range(8)) {
   const s = await fill('#dial', i);
   const cost = [0, 1, 1, 2, 1, 2, 2, 3][i], beats = [12, 6, 4, 3][cost];
@@ -369,9 +396,12 @@ for (const mode of ['C', 'A', 'B', 'C']) {
   eq('live ' + mode + ' step ' + s.tick, [s.pair, s.recovered], [steps.at(-1), 24]);
 }
 for (const pair of steps.slice(0, -1).reverse()) eq('undo mixed drivers', (await click('#back')).pair, pair);
+await checkStopFocus('#drivers [data-mode="A"]');
 
 await click(card(4));
 const initial = await click('#rew');
+eq('clicking projected node 5 selects its control', [(await pickNode(5)).selected,
+  await page.inputValue('#node'), +await page.inputValue('#ctrl')], [5, '5', controls[5]]);
 eq('arbitrary seed and all controls', [initial.world, initial.ctrls], [seed, controls]);
 eq('independent sixteen-step world', range(16).reduce(w => nextWorld(w, controls), seed), forward16);
 eq('sweep returns to its seed', (await click('#sweep')).world, seed);
@@ -431,7 +461,11 @@ for (const k of ['a', 'w', '+']) await act(page.locator('#stage').press(k));
 const moved = await camera();
 check('orbit and zoom', Object.keys(base).every(k => moved[k] !== base[k]));
 await act(page.locator('#stage').press('r'));
-eq('camera reset', await camera(), base);
+eq('keyboard camera reset', await camera(), base);
+await act(page.locator('#stage').press('d'));
+check('camera turned before reset click', (await camera()).yaw !== base.yaw);
+await click('#resetView');
+eq('camera reset button', await camera(), base);
 
 async function pixels(p, name, selector) {
   const png = selector ? null : (await p.screenshot()).toString('base64');
@@ -588,10 +622,23 @@ for (const lang of ['zh', 'en']) for (const [i, preset] of ids.entries()) {
   await pixels(still, lang + ' still ' + i);
   const s = await state(still);
   if (i === 3) await checkDriver(still, 'print ' + lang, lang);
-  eq('still frame ' + i, [s.tick, s.playing], [[3, 3, 7, 2, 8][i], false]);
+  eq('still frame ' + i, [s.tick, s.playing], [[5, 3, 7, 2, 8][i], false]);
   const pair = nested(nested([2688, 1361], 0), 0);
-  const witnesses = ['0x17', '5 ⊕ 7 = 2', '= 3', '(' + pair.join(', ') + ')', '96 / 96'];
-  check('static readout ' + i, (await still.innerText('#stageResult')).includes(witnesses[i]));
+  const witnesses = ['0xFF', '5 ⊕ 7 = 2', '= 3', '(' + pair.join(', ') + ')', '96 / 96'];
+  const result = await still.innerText('#stage #stageResult:visible');
+  check('static readout ' + i, result.includes(witnesses[i]));
+  if (i === 0) {
+    const title = await still.innerText('#stage #stageTitle:visible');
+    const caption = await still.innerText('#stage #caption:visible');
+    check(lang + ' print shows tick 5 arrival at node 7 with Bob = 3',
+      title.endsWith(lang === 'zh' ? '拍 5' : 'Tick 5') && caption.endsWith('Bob · 7') && result.endsWith('Bob 3'),
+      [title, caption, result].join(' / '));
+    eq(lang + ' print arrival world', s.world, worlds[5]);
+  }
+  if (i === 2) {
+    eq(lang + ' print vacuum code and rate', [await still.innerText('#stage #caption:visible'), result],
+      ['2688 → (1,1,1) · Δ = 42', '⌊12 / (1 + 3)⌋ = 3']);
+  }
   await still.context().close();
 }
 await stageFirstChecks(T, BOOK, ID, { solid: { preset: ids[0] } });
