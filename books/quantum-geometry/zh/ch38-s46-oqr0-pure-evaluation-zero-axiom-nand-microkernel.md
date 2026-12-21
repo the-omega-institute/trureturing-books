@@ -4,7 +4,7 @@
 
 [§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md) 和[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md) 分别讨论证明检查与翻译验证，[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md) 给出 `OrthoLisp-64` 的位域求值模型。这里考察另一种受信任计算基（TCB）：能否用机器字表示小切口的布尔真值表，并通过逐切口核验来证明更宽电路的等价性？
 
-卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A199**（`TURN-208`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）提出纯求值微内核。题记所说的未解释符号和公理属于具体的 MM0 理论。MM0 检查器依据所提供的理论核验证明。题记所说的门到子句转换属于 CNF 编码器。子句反驳检查器接收生成的 CNF 并验证证书。`OQR-0` 模型把二阶原砖 $\mathcal{B}_2 = (\mathbf{2} \times \mathbf{2})^3$ 六根布尔导线的 $2^6 = 64$ 种输入所对应的真值装入一枚 `u64`。只要采用一种功能完备的整字运算，即二输入与非 $\operatorname{NAND}_{64}(a, b) := \neg(a \mathbin{\&} b)$，并配齐两条无循环微内核指令：无条件保守开槽指令 **`PositNand(a, b)`** 与不超过 `6` 根切口导线的局部物理求值合并指令 **`EvalMerge6(pairs, cut, cone)`**，即可在至多包含六个互异的非常量规范导线类的合法切口上直接求值。模型采用所述布尔电路语义，无需外加领域公理、CNF 编码或归结演算。核验规则是在合法切口上直接比较目标导线的真值表，相同即合并，并在后续切口中按共同代表元复用已证等价。假言推理实例每步用两枚 `NAND` 门求出布尔恒等式。每次切口包含一个非常量类，或在常量情形下为空。针对多达 **`192` 根输入导线、状态空间高达 $2^{192} \approx 6.277 \times 10^{57}$** 的全位宽 **`64-bit` 三操作数进位暂存加法器对比双级行波进位加法器的精确整数恒等式 `(A + B) + C == R + Q_wide`**（扩宽进位保留最高位 $q_{64}$，含顶层双溢出进位共 **`66` 个输出比特**），`OQR-0` 凭借 **`14` 门 `Posit[X]` 二比特进位和辅助桥**沿 **`5` 线滑动切口窗口**（首拍 `3` 线，全程严格 $\le 6$ 线）逐层拉链推进，仅用 **`3,840` 枚 `NAND` 门**与 **`128` 次 `EvalMerge6` 调用**便完成了零公理 100% 确定性等价核验！循本章四小节体例与四层认识论契约，[§38.46.1](#sec-ch38-46-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），区分 MM0 证明、CNF 编码与证书检查，确立 `u64` 六基位棋盘 $B_0\dots B_5$ 与假言推理的纯求值涌现；[§38.46.2](#sec-ch38-46-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），严格定义 `OQR-0` 的两条原语（严格无环 `PositNand` 与单次写入防伪 `EvalMerge6`）及 $\operatorname{ctz}(v_u \oplus v_v)$ 精确反例定位机制；[§38.46.3](#sec-ch38-46-3) 逐门推演 `64-bit`（`192` 线、$2^{192}$ 态、`66` 输出位）与 `6-bit`（`18` 线、$2^{18} = 262{,}144$ 态）三数加法器 `Posit[X]` 滑动切口等价证明，并给出三代验证内核 TCB 对照总表；[§38.46.4](#sec-ch38-46-4) 汇总微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$、零浮点精确核验账本、宽切口乘法器与硬件信任根开放课题及四层认识论封账。
+卷首题记（原文完整收录于[附录 A.3 原始命题总账 **A199**（`TURN-208`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）提出纯求值微内核。题记所说的未解释符号和公理属于具体的 MM0 理论。MM0 检查器依据所提供的理论核验证明。题记所说的门到子句转换属于 CNF 编码器。子句反驳检查器接收生成的 CNF 并验证证书。`OQR-0` 模型把二阶原砖 $\mathcal{B}_2 = (\mathbf{2} \times \mathbf{2})^3$ 六根布尔导线的 $2^6 = 64$ 种输入所对应的真值装入一枚 `u64`。只要采用一种功能完备的整字运算，即二输入与非 $\operatorname{NAND}_{64}(a, b) := \neg(a \mathbin{\&} b)$，并配齐两条无循环微内核指令：无条件保守开槽指令 **`PositNand(a, b)`** 与不超过 `6` 根切口导线的局部物理求值合并指令 **`EvalMerge6(pairs, cut, cone)`**，即可在至多包含六个互异的非常量规范导线类的合法切口上直接求值。模型采用所述布尔电路语义，无需外加领域公理、CNF 编码或归结演算。核验规则是在合法切口上直接比较目标导线的真值表，相同即合并，并在后续切口中按共同代表元复用已证等价。假言推理实例每步用两枚 `NAND` 门求出布尔恒等式。每次切口包含一个非常量类，或在常量情形下为空。针对多达 **`192` 根输入导线、状态空间高达 $2^{192} \approx 6.277 \times 10^{57}$** 的全位宽 **`64-bit` 三操作数进位暂存加法器对比双级行波进位加法器的精确整数恒等式 `(A + B) + C == R + Q_wide`**（扩宽进位保留最高位 $q_{64}$，含顶层双溢出进位共 **`66` 个输出比特**），`OQR-0` 凭借 **`14` 门 `Posit[X]` 二比特进位和辅助桥**沿 **`5` 线滑动切口窗口**（首拍 `3` 线，全程严格 $\le 6$ 线）逐层拉链推进，仅用 **`3,840` 枚 `NAND` 门**与 **`128` 次 `EvalMerge6` 调用**便完成了零公理 100% 确定性等价核验！循本章四小节体例与四层认识论契约，[§38.46.1](#sec-ch38-46-1) 锚定八项零公理冻结声明（`LEAN ✓ · 无公理`），区分 MM0 证明、CNF 编码与证书检查，确立 `u64` 六基位棋盘 $B_0\dots B_5$ 与假言推理的纯求值涌现；[§38.46.2](#sec-ch38-46-2) 汇集十四项通用冻结声明（组级绿色 `LEAN ✓`），严格定义 `OQR-0` 的两条原语（严格无环 `PositNand` 与单次写入防伪 `EvalMerge6`）及 $\operatorname{ctz}(v_u \oplus v_v)$ 精确反例定位机制，并写出两条原语的保真不变量与冲突掩码变体，以影子门构造说明单次写入规则以线性代价模拟冲突掩码规则，进而证明两种规则都与扩展弗雷格系统 `EF` 互相多项式模拟、切口宽度降到 `3` 不损失强度；[§38.46.3](#sec-ch38-46-3) 逐门推演 `64-bit`（`192` 线、$2^{192}$ 态、`66` 输出位）与 `6-bit`（`18` 线、$2^{18} = 262{,}144$ 态）三数加法器 `Posit[X]` 滑动切口等价证明，把同一条拉链用到进位暂存树与阵列乘法器的等价上，对按加法单元给出的华莱士树与达达树乘法器给出计数网证书，对无符号基 4 布斯乘法器给出两段证书，给出时序电路的归纳接口，并给出三代验证内核 TCB 对照总表；[§38.46.4](#sec-ch38-46-4) 汇总微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$、零浮点精确核验账本、开放课题（有符号与其他编码的布斯乘法器及经综合优化的乘法器的自动分解，时序不变量的自动综合，硬件信任根）及四层认识论封账。较长的构造、逐步论证与执行记录集中在[附录 S](appendix-s.md)。
 
 ---
 
@@ -61,7 +61,7 @@
 
 ---
 
-## 38.46.2 十四项通用冻结锚点与 `OQR-0` 双原语微内核机制：严格无环 `PositNand`、六线单次写入 `EvalMerge6` 与 $\operatorname{ctz}$ 反例定位 {#sec-ch38-46-2}
+## 38.46.2 十四项通用冻结锚点与 `OQR-0` 双原语微内核机制：严格无环 `PositNand`、六线单次写入 `EvalMerge6`、$\operatorname{ctz}$ 反例定位、冲突掩码变体与扩展弗雷格强度 {#sec-ch38-46-2}
 
 为支撑有界步精确商余机、递归页表自映射路由、事后全表拷贝非预期失效、齐肯多夫无相邻 `1` 判据与黄金线程单射、四元数 `FRACTRAN` 非对易顺序分离、$2\times 2$ 行列式乘性、完备记录未读捏合幂等与相干质量剥离、沃尔什八通道崔矩阵、相容置换不动槽平方律、凯莱单位圆与读出商拓扑分解，我们汇集本版锁文件所钉十四项通用冻结声明（挂**组级**绿色 **`LEAN ✓`** 徽章，渲染为 `LEAN ✓ · 依赖公理`）：
 
@@ -89,7 +89,7 @@
    - **六线容量门禁**：核查 $k = \lvert\mathcal{C}\rvert \le \mathbf{6}$ 且各 $\operatorname{repr}(c_j)$ 两两互异（以及不与 $\operatorname{repr}(0), \operatorname{repr}(1)$ 冲突），凡超过 `6` 根切口导线的请求一律当场拒绝；
    - **正交基棋盘播种**：建立局部单次写入求值表 $\sigma$，预置 $\sigma[\operatorname{repr}(0)] = \mathtt{0x0}$、$\sigma[\operatorname{repr}(1)] = \mathtt{0xFFFFFFFFFFFFFFFF}$，并对 $j = 0,\dots,k-1$ 播种 $\sigma[\operatorname{repr}(c_j)] = B_j$；
    - **防伪造单次写入锥求值**：按序遍历 $g_r = \operatorname{NAND}(a_r, b_r) \in \mathcal{G}$，要求输入代表元 $\operatorname{repr}(a_r), \operatorname{repr}(b_r)$ 均已在 $\sigma$ 中就绪，算出物理真值字 $w_r := \neg\bigl(\sigma[\operatorname{repr}(a_r)] \mathbin{\&} \sigma[\operatorname{repr}(b_r)]\bigr)$；若代表类 $R_r = \operatorname{repr}(g_r)$ 尚未赋值则写入 $\sigma[R_r] \leftarrow w_r$，若已赋值（例如同一等价类经先前证明已有另一条导线在切口或前序门中获值）则**强制核验 $\sigma[R_r] = w_r$**（防止非法覆盖伪造已合并等价类的真值）；
-   - **位级全等裁决与 $\operatorname{ctz}$ 精确反例吐出**：对每对 $(u, v) \in \mathcal{P}$ 读取 $v_u = \sigma[\operatorname{repr}(u)]$ 与 $v_v = \sigma[\operatorname{repr}(v)]$，计算异或残差 $\Delta = v_u \oplus v_v$：
+   - **位级全等裁决与 $\operatorname{ctz}$ 精确反例吐出**：对每对 $(u, v) \in \mathcal{P}$ 读取 $v_u = \sigma[\operatorname{repr}(u)]$ 与 $v_v = \sigma[\operatorname{repr}(v)]$（二者均须已在 $\sigma$ 中就绪，否则拒绝），计算异或残差 $\Delta = v_u \oplus v_v$：
      * 若 $\Delta = \mathtt{0x0000000000000000}$（`64/64` 个真值表槽位逐比特全等），内核正式执行 $\operatorname{union}(u, v)$ 将二者焊入同一代表元——**由布尔函数复合的单值替换性，此前已合并的等价导线在后续切口中可直接作为单一共享切口线使用！**
      * 若 $\Delta \neq \mathtt{0}$，内核立即拒绝合并，并取 $m^\star = \operatorname{ctz}(\Delta) \in \{0,\dots,63\}$，其中 $\operatorname{ctz}(\Delta)$ 为非零残差 $\Delta$ 的最低置位从 $0$ 起算的位编号。由此**取得编号最小的切口反例指派** $\bigl((m^\star \gg j)\mathbin{\&} 1\bigr)_{j=0}^{k-1}$！例如在 2 线切口 $[c_0, c_1]$ 上误判 $\operatorname{OR}(c_0, c_1) \stackrel{?}{=} \operatorname{XOR}(c_0, c_1)$ 时，$\sigma[\operatorname{OR}] = \mathtt{0xEEEEEEEEEEEEEEEE}$ 而 $\sigma[\operatorname{XOR}] = \mathtt{0x6666666666666666}$，残差 $\Delta = \mathtt{0x8888888888888888}$ 的最低置位恰为 **第 $m^\star = \mathbf{3}$ 位（二进制 `0b11`）**，当场指认反例 $(c_0, c_1) = (1, 1)$（$1 \lor 1 = 1 \neq 0 = 1 \oplus 1$）！ 只有原始输入能够诱导该切口指派时，它才是整个电路的反例。
 
@@ -97,11 +97,52 @@
 `EvalMerge6` 六线切口门禁与 $\operatorname{ctz}$ 反例定位（`OMEGA//OQR-0` · `evalmerge6-ctz3-counterexample-hunter`）：在至多含六个互异非常量规范导线类的合法切口上执行单次写入求值；误判 $\operatorname{OR}(c_0, c_1) \stackrel{?}{=} \operatorname{XOR}(c_0, c_1)$ 时由 $\operatorname{ctz}(\mathtt{0x8888888888888888}) = 3$ 定位切口反例 $(c_0, c_1) = (1, 1)$（`NUM` / `MODEL`）。
 :::
 
+两条原语为何保真，可以归结为一条不变量（`手工推导`）。任取一组原始输入赋值 $e$，记 $\operatorname{val}_e(w)$ 为导线 $w$ 在 $e$ 下的真值，并把切口各线的真值拼成槽位号 $m(e) := \sum_{j<k} 2^j \operatorname{val}_e(c_j)$。对调用序列归纳可知：同一代表类中的导线在每组 $e$ 下真值相同，且锥求值的每一步之后，求值表中每个已赋值的类 $R$ 都满足
+
+$$
+\bigl(\sigma[R]\bigr)_{m(e)} \;=\; \operatorname{val}_e(R).
+$$
+
+播种时 $(B_j)_m = (m \gg j) \mathbin{\&} 1$ 管住切口线，两枚常量字管住常量类；整字与非在每个槽位上就是一位与非，管住锥内各门；单次写入核验通过时不改写 $\sigma$。裁决 $\Delta = \mathtt{0}$ 在槽位 $m(e)$ 上读出 $\operatorname{val}_e(u) = \operatorname{val}_e(v)$，而 $e$ 是任取的。因此**每一次成功的合并都对全部原始输入成立**，不论切口上的 $2^k$ 种指派是否都能由输入实现。
+
+同一条不变量也说明单次写入核验拒绝的是什么。若某门算出的 $w_r$ 与其代表类已持有的字在槽位 $m$ 上不同，则该槽位对应的切口指派不能由任何原始输入实现（逻辑综合中称这类取值组合为可满足性无关项，参见［Plaza et al. 2007］的引言）；切口的 $2^k$ 种指派都可实现时，核验从不失败。反过来，实现不了的槽位确实会让核验拒绝一条结论为真的调用，并且与合并的先后有关（`手工推导`）。沿用[§38.46.1](#sec-ch38-46-1)的记号，令 $I := \operatorname{NAND}(P, \operatorname{NAND}(Q, Q))$ 即 $P \to Q$，取 $Q = \operatorname{NAND}(Y, \operatorname{NAND}(Y, Y))$ 为另一根输入 $Y$ 上的重言式，并设 $P$ 已在切口 $[X]$ 上并入 $\mathsf{Const}_1$ 类。
+
+- **先连后证**。先调用切口 $[Q]$、锥 $[\neg Q, I]$、目标对 $(I, Q)$：$I$ 算出 $B_0$，与 $Q$ 的真值字相同，$I$ 并入 $Q$ 所属的类，这正是 §38.46.1 的次序。再在二线切口 $[X, Y]$ 上把 $I$ 并入 $\mathsf{Const}_1$ 类，$Q$ 随之并入。
+- **先证后连**。把两步对调：先在切口 $[X, Y]$ 上把 $I$ 并入 $\mathsf{Const}_1$ 类，再发出同一条切口 $[Q]$ 的调用。此时 $I$ 仍算出 $B_0$，而它所在的类已持有全一字，核验失败，调用被拒绝。两字相异的是 $Q = 0$ 的 `32` 个槽位；$Q$ 恒为真，这些槽位无从实现。
+
+同样两条调用，一种次序全部通过，另一种在第二步被拒。单次写入规则下，多合并一对真等价可能使原本通过的调用被拒，证书中调用的先后因此是证明的一部分。同余也受此影响：在“先证后连”的状态下新设 $K := \operatorname{NAND}(\mathsf{Const}_1, \neg Q)$，它与 $I$ 的两个输入逐类相同，但以 $[\neg Q]$ 为切口、锥 $[K, I]$、目标对 $(K, I)$ 的调用同样被拒绝。
+
+这提示一种更宽松而同样保真的核验方式，记作**冲突掩码变体**（`手工推导` / `MODEL`）：核验不一致时不拒绝，保留 $\sigma[R_r]$ 的原值继续求值，并把相异的位记入掩码 $d \leftarrow d \lor (\sigma[R_r] \oplus w_r)$（逐位或，初值 $d = \mathtt{0}$）；裁决改为 $\Delta \mathbin{\&} \neg d = \mathtt{0}$ 时合并，否则以 $\operatorname{ctz}(\Delta \mathbin{\&} \neg d)$ 定位切口反例。它有三条性质：
+
+1. **保真**。上述不变量照旧成立，并给出 $d$ 的第 $m(e)$ 位恒为 $0$，所以掩码之外的比较已覆盖全部原始输入。
+2. **不弱于单次写入**。没有冲突时 $d = \mathtt{0}$，两种规则逐步相同；上例“先证后连”的次序在此被接受（$d = \mathtt{0x5555555555555555}$），$Q$ 并入 $\mathsf{Const}_1$ 类。
+3. **单调**。一条被接受的调用，在此后又合并了任意多对等价类的状态下重发，只需先去掉切口中因新合并而重合或落入常量类的线，仍被接受。理由是：新调用中掩码之外的每个槽位都给出一组与锥内各门相容的真值；按旧切口各线的取值把它读成旧调用的一个槽位，旧求值在该槽位上逐步与这组真值一致，所以该槽位也在旧掩码之外，目标对在其上相等。
+
+冲突掩码的裁决还可以说得更确切：它恰好给出这次调用查看过的局部数据所能推出的全部结论（`手工推导`）。设一条调用通过了门禁并走完了锥。给被触及的各类（两个常量类、切口各线所在的类与锥内各门所在的类）各指定一个真值，称这样的指派 $\beta$ 是**相容的**，如果它给两个常量类分别取 $0$ 与 $1$，并且对锥内每一门 $g_r = \operatorname{NAND}(a_r, b_r)$ 都有 $\beta(R_r) = \operatorname{NAND}\bigl(\beta(\operatorname{repr}(a_r)),\, \beta(\operatorname{repr}(b_r))\bigr)$。相容指派与掩码之外的槽位一一对应：槽位 $m < 2^k$ 在掩码之外（$d$ 的第 $m$ 位为 $0$）时，它对应 $\beta_m(R) := (\sigma[R])_m$。一方面，在这样的槽位上，每一门算出的位都与其所在类持有的位相同，所以 $\beta_m$ 相容。另一方面，相容的 $\beta$ 在切口各线上的取值拼出一个槽位 $m$，沿锥归纳即得 $\beta = \beta_m$，并且没有一次核验在该槽位上相异，即 $m$ 在掩码之外。于是对被触及的任意两类 $U, V$，
+
+$$
+\bigl(\sigma[U] \oplus \sigma[V]\bigr) \mathbin{\&} \neg d = \mathtt{0}
+\quad\Longleftrightarrow\quad
+\text{每个相容指派 } \beta \text{ 都满足 } \beta(U) = \beta(V).
+$$
+
+右边说的是：$U$ 与 $V$ 相等，是锥内各门的定义方程连同已有的类合并的命题逻辑推论。被冲突掩码拒绝的一对，必有一个相容指派把二者分开，单凭这次调用查看的门与类无从断定它们相等。单次写入规则则只在全部 $2^k$ 个槽位都相容时才作裁决。
+
+单次调用上冲突掩码更强，整份证书上却不然（`手工推导`）：**从全体导线各自成类的初始状态出发，冲突掩码证书得到的每一次合并，单次写入证书都能得到，调用数与门数只增加线性倍。** 办法是趁每个门独自成类时为它留一份副本（**影子门**），再把每条带冲突的调用换成若干条无冲突的单次写入调用：一条有 $c$ 次冲突、$p$ 个目标对的调用换成至多 $3 + 2c + 2p$ 条，新增门数是 $c$ 与 $p$ 的线性函数，系数只依赖切口宽度的上限。构造与逐步论证见[附录 S.1](appendix-s.md#sec-appendix-s-1)。
+
+有了这两点，`OQR-0` 作为证明系统的强度可以定位（`手工推导`；所引证明复杂性结论属 `文献结果`，未在本书形式化）。把公式按 $\neg A := \operatorname{NAND}(A, A)$、$A \to B := \operatorname{NAND}(A, \neg B)$ 设成导线，一份证书就是设门与调用的一张列表，它证明公式为重言式，如果公式的顶线在末态中落入 $\mathsf{Const}_1$ 类。在这个意义下，**两种规则下的 `OQR-0` 都与[§38.29](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md) 的扩展弗雷格系统 `EF` 互相多项式模拟**。取以 $\neg$、$\to$ 为联结词、三条公理模式（各含至多三个元变元）与假言推理一条规则的弗雷格系统；换成别的联结词与公理组，扩展弗雷格系统之间互相多项式模拟，最短证明的长度只差多项式倍［Reckhow 1976；Cook & Reckhow 1979，定理 4.5］。三个方向是：`EF` 的每一行在冲突掩码规则下只花一次调用；冲突掩码到单次写入即上面的影子门构造；反过来为每根导线引入扩展变元，按切口变元的取值分情形逐门导出，全部行数是证书规模的多项式。构造与逐步论证见[附录 S.2](appendix-s.md#sec-appendix-s-2)。
+
+这与“扩展弗雷格系统本质上是在电路上运作的弗雷格系统”这一熟知事实一致：电路弗雷格系统与 `EF` 多项式等价［Jeřábek 2004，引理 2.4、2.5］。由 `EF` 证明得到一条每步只改动局部、可用真值表核对的等价电路链，已见于［Jain & Jin 2022，引理 1］与［Krajíček 2026，定理 3.3］。这里给出反方向的显式构造，并说明单次写入与固定宽度的切口都不损失强度。由此有三条推论。
+
+1. **切口宽度的门槛是 3。** 上面的模拟只用到至多三线的公理实例与单线的假言推理，影子门构造各步的切口不超过原调用的宽度与 `2` 之中较大者，所以把宽度上限从 `6` 降到 `3`，系统仍与 `EF` 多项式等价。降到 `2` 则不再完备（`手工推导`）：把三根输入线上分配律的两侧 $x \wedge (y \vee z)$ 与 $(x \wedge y) \vee (x \wedge z)$ 按 $p \wedge q := \neg\operatorname{NAND}(p, q)$、$p \vee q := \operatorname{NAND}(\neg p, \neg q)$ 各设成网表，则无论追加多少门，两种规则下这两根输出线都不会同类。反例是法诺平面上一个 `16` 元的与非代数：二线切口上的合并在其中都保值，分配律的两侧却取值不同，所以分配律这条重言式在二线切口下没有证书。构造与逐步论证见[附录 S.3](appendix-s.md#sec-appendix-s-3)。
+2. **短证明都有短证书，下界同样难。** 凡有多项式长度 `EF` 证明的重言式族，都有多项式规模的 `OQR-0` 证书；对显式重言式族证明 `OQR-0` 证书规模的超多项式下界，等价于证明 `EF` 的同类下界，后者是 [@prob-ch38-ef-proof-automatability-and-unrelativized-separation] 第 1 款的开放问题。
+3. **没有通用的高效架桥算法。** 上述互译都可在多项式时间内算出。所以若有算法对一切实例都能在公式长度与最短证书规模之和的多项式时间内找出 `OQR-0` 证书，`EF` 也可自动寻证。按［Krajíček & Pudlák 1998］与［Bonet, Pitassi & Raz 2000，定理 1.1］，除非 RSA 可被多项式规模电路攻破，这不可能。针对特定电路族的专用流程不受此限，[@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb] 第 1 款问的正是乘法器这一族。
+
 ---
 
-## 38.46.3 跨越 $2^{192}$ 状态深渊：`64-bit`（`192` 线、`66` 输出位）三数加法器 `(A + B) + C == R + Q_wide` 的 `14` 门 `Posit[X]` 五线滑窗核验与三代 TCB 总表 {#sec-ch38-46-3}
+## 38.46.3 跨越 $2^{192}$ 状态深渊：`64-bit`（`192` 线、`66` 输出位）三数加法器 `(A + B) + C == R + Q_wide` 的 `14` 门 `Posit[X]` 五线滑窗核验、乘法器计数网证书、时序归纳接口与三代 TCB 总表 {#sec-ch38-46-3}
 
-单枚 `u64` 每次只能直接求值 `6` 根切口导线（$2^6 = 64$ 态），`OQR-0` 如何零公理证明包含数百根输入导线的工业级算术电路等价？答案正是 **[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md) `[设 X]` 架构桥配 `EvalMerge6` 滑动切口拉链**！我们逐门核验扩宽的整数恒等式，其低字长投影给出[§38.44.2](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md#sec-ch38-44-2)的算术下降。两路电路比较**全位宽 `64-bit` 三操作数双级行波进位加法器 `LHS = (A + B) + C` 与进位暂存后接单级行波加法器 `RHS = R + Q_wide` 的精确整数全等**，保留完整位宽的读出（`手工推导` / `NUM`）。
+单枚 `u64` 每次只能直接求值 `6` 根切口导线（$2^6 = 64$ 态），`OQR-0` 如何零公理证明包含数百根输入导线的工业级算术电路等价？答案正是 **[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md) `[设 X]` 架构桥配 `EvalMerge6` 滑动切口拉链**！我们逐门核验扩宽的整数恒等式，其低字长投影给出[§38.44.2](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md#sec-ch38-44-2)的算术下降。两路电路比较**全位宽 `64-bit` 三操作数双级行波进位加法器 `LHS = (A + B) + C` 与进位暂存后接单级行波加法器 `RHS = R + Q_wide` 的精确整数全等**，保留完整位宽的读出（`手工推导` / `NUM`）。第 4 款把同一条拉链推广到乘法器，并对按加法单元给出的华莱士树与达达树乘法器给出计数网证书；第 5 款把它用到时序电路的归纳证明上。
 
 1. **问题规模与直接穷举的不可能性（`192` 根输入线、$2^{192} \approx 6.277 \times 10^{57}$ 态、`66` 根精确输出线）**：
    设 $W\in\{6,64\}$，输入为任意三组 $W$ 位无符号导线向量 $A = (a_0,\dots,a_{W-1})$、$B = (b_0,\dots,b_{W-1})$、$C = (c_0,\dots,c_{W-1})$，在整数表达式中取各向量的无符号整数值。$W=64$ 时共 $3W = \mathbf{192}$ 根原始输入线，连同 `2` 根常量线，三数之和 $A + B + C \in [0, 3(2^{64}-1)]$ 占据 **`66` 个精确二进制输出位**（低 `64` 位和 `sum[0..63]` 外加顶层 `2` 位溢出进位 `top[0..1]`）。对 $0\le i<W$ 定义 $r_i=a_i\oplus b_i\oplus c_i$ 与 $q_{i+1}=\operatorname{maj}(a_i,b_i,c_i)$，令 $q_0=0$。无符号 $W$ 位余和 $R=\sum_{i=0}^{W-1}2^i r_i$ 与扩宽至 $(W+1)$ 位的进位 $Q_{\mathrm{wide}}=\sum_{j=1}^{W}2^j q_j$ 对每组上述输入均满足精确整数恒等式 $A+B+C=R+Q_{\mathrm{wide}}$，以 $W+2$ 位输出。该恒等式由逐位整数恒等式 $a_i+b_i+c_i=r_i+2q_{i+1}$ 加权求和得到。
@@ -138,7 +179,44 @@
 `Posit[X]` 进位和拉链跨越 $2^{192}$ 状态深渊（`OMEGA//OQR-0` · `posit-x-64bit-carrysave-zipper-128evals`）：每切片以 $23 + 23 + 14 = 60$ 枚 `NAND` 门（含 `14` 门二比特进位和桥 `(sx_i, sa_i)`）沿首片 `3` 线、余片 `5` 线切口逐层推进，在 $W = 64$（`192` 线、`3,840` 门、`128` 次 `EvalMerge6`）上核验精确整数恒等式 $A + B + C = R + Q_{\mathrm{wide}}$ 的全部 `66 / 66` 个输出位（`NUM` / `MODEL`）。
 :::
 
-4. **三代形式化验证微内核受信任计算基（TCB）对照总表（`文献结果` + `MODEL`）**：
+4. **同一条拉链用到乘法器上：进位暂存树、华莱士树、达达树与基 4 布斯乘法器对阵列乘法器的证书（`文献结果` + `手工推导` / `NUM`）**：
+   上面的拉链并不要求 $A, B, C$ 是原始输入。把式（38.46.3）的桥与它所复用的那枚进位暂存全加器合起来（每片 $9 + 14 = 23$ 门）看作一条**参考链**。对任意三组 $W$ 位导线向量 $U, V, T$，按模 $2^W$ 计、弃去顶层进位，下列三种网表的 $W$ 个和位都能逐片并到同一条参考链上：左结合 $(U + V) + T$、右结合 $U + (V + T)$、进位暂存 $R + Q'$（$Q' = Q \ll 1$）。在冲突掩码变体下这对任意已有的合并状态成立；在单次写入规则下还要求各次调用不触发冲突，$U, V, T$ 取互不相同的原始输入、状态中又只有这次互换自身的合并时即是如此。每种网表每片一次调用，切口取本片三个操作数位与流入本片的两根进位，去掉常量线与已同类的线后至多五线；每种网表在第 $1$ 至 $W-1$ 片各设一枚 `5` 门辅助半加器，把流入该片的两根进位相加（第 $0$ 片流入的进位为常量，不设）。所凭的都是式（38.46.4）背后那条守恒量：两根进位之和。于是三种写法中任意两种的互换花 $2W$ 次调用。
+
+   对 $n \times n$ 无符号乘法取 $W = 2n$，部分积行为 $P_j = (A \cdot b_j) \ll j$（$0 \le j < n$）。**阵列乘法器**是左结合的行波进位链 $(\cdots((P_0 + P_1) + P_2) + \cdots) + P_{n-1}$。**进位暂存树**的每一层把当前各行从左到右每相邻三行 $(X, Y, Z)$ 经一个 $W$ 位进位暂存加法器压成两行 $(R, Q')$，不足三行的原样下传，剩两行时接一个行波进位加法器，层数记为 $L$。证书逐层把左结合链改写到新的行表上。每层的第一组三行直接用一次进位暂存互换；其余每组前面带着已累加的前缀 $p$，用五次互换：
+
+   $$
+   \begin{aligned}
+   ((p + X) + Y) + Z &\equiv (p + X) + (Y + Z) \equiv p + (X + (Y + Z)) \\
+   &\equiv p + ((X + Y) + Z) \equiv p + (R + Q') \equiv (p + R) + Q'.
+   \end{aligned}
+   $$
+
+   第一、二、三、五步是结合律，第四步是进位暂存恒等式。其间出现的加法器都是 `PositNand` 新设的辅助导线；第三、四步发生在外层加法之内，由共同代表元直接带到外层。树共含 $n - 2$ 个进位暂存加法器，其中 $L$ 个是各层的第一组。两路网表各自的部分积门先逐位合并（$n^2$ 次二线调用），最后把链上仅剩的加法器与树的末级加法器逐片合并（$W$ 次至多三线的调用）。`EvalMerge6` 调用总数为
+
+   $$
+   n^2 + 2W\bigl[L + 5(n - 2 - L)\bigr] + W \;=\; 21n^2 - 38n - 16nL \qquad (W = 2n),
+   $$
+
+   全部切口不超过五线。$n = 4, 8, 16, 32, 64$ 时 $L = 2, 4, 6, 8, 10$，调用数依次为 `56`、`528`、`3,232`、`16,192`、`73,344`；$n = 64$ 时两路乘法器连同全部辅助导线共 `1,849,972` 枚 `NAND` 门（部分积的每个与门计 `2` 门）。按[§38.46.2](#sec-ch38-46-2)的单次写入规则逐条执行，这五个规模上全部调用均被接受，$2n$ 个输出位逐位并入同一代表类（`NUM`）。在冲突掩码变体下，对证书的调用次序归纳可知，对任意 $n$ 每条调用都被接受（`手工推导`）：前面的调用被接受，保证本次调用锥内各门的输入经共同代表元就绪，且流入本片的两个桥输入分别与本网表进位半加器的和位、进位位同类；切口去掉常量线与已同类的线后至多五线；掩码之外的每个槽位都给出一组与锥内各门相容的真值，而局部恒等式对这些导线的任何相容取值都成立，目标对在其上相等。这里三行分组是随证书给定的。
+
+   分组未知、或压缩按位而不按行进行时（华莱士树与达达树都是如此），换一种参考结构仍可排出证书（`手工推导` / `NUM`）。前提是网表按**加法单元**给出：部分积之后是一串全加器与半加器，各连同自己的门给出；末级是行波进位加法器，或由生成／传播运算组成的并行前缀加法器。证书用 `PositNand` 造出一张**计数网**，统计各列活位按权计数之和（模 $2^W$）；每个单元满足 $x + y + z = s + 2c$，这个量在单元前后不变。两路乘法器从同一张计数网出发逐单元改写，$m$ 个单元合计 $O(m d^2)$ 次调用，其中 $2^d$ 不小于任何时刻任一列的活位数，$d = O(\log(n + m))$；行波进位末级时切口至多四线，并行前缀末级时至多五线；证书按冲突掩码规则生成。对满足上述前提的任意单元网络，每条调用都被接受（`手工推导`，论证梗概）。阵列乘法器分别对华莱士树接行波进位、达达树接行波进位、达达树接 Kogge–Stone、达达树接 Brent–Kung 与华莱士树接 Sklansky 前缀加法器的五种配对，在 $n = 4, 8, 16, 32, 64$ 上逐条执行，全部调用均被接受，$2n$ 个输出位逐位并入同一代表类（`NUM`）；$n = 64$ 时调用数在 `2,991,872` 至 `3,112,215` 之间。单次写入规则下的证书可经[附录 S.1](appendix-s.md#sec-appendix-s-1)的影子门构造得到，其调用数只由计数公式估计，该改写未执行。构造、逐单元的调用公式、条件推理为何需要冲突掩码规则、执行记录与对照电路见[附录 S.4](appendix-s.md#sec-appendix-s-4)。
+
+   无符号基 4 布斯乘法器也可以这样处理（`手工推导` / `NUM`）。设 $n$ 为偶数，乘数越界的位取 $0$。第 $j$ 行（$0 \le j < n/2$）读 $x = b_{2j-1}$、$y = b_{2j}$、$\beta = b_{2j+1}$，编码器给出 $\mathit{one} = x \oplus y$、$\mathit{two} = (x \wedge y \wedge \neg\beta) \vee (\neg x \wedge \neg y \wedge \beta)$ 与 $\mathit{neg} = \beta$。该行在第 $2j + i$ 列放 $r_i = \bigl((\mathit{one} \wedge a_i) \vee (\mathit{two} \wedge a_{i-1})\bigr) \oplus \mathit{neg}$（$0 \le i \le n$），其上直到第 $2n - 1$ 列都放 $\mathit{neg}$（完整符号扩展），第 $2j$ 列另放一个校正位 $\mathit{neg}$；最后一行是 $b_{n-1} \cdot a$，从第 $n$ 列放起。各行经华莱士树或达达树压缩，末级为行波进位或并行前缀加法器。证书分两段。第一段由证书在同一批布斯叶位上逐行设出一个行波进位乘法器，用上面的计数网证书把待验乘法器的每个输出位并入它的对应位所在的类；这一段是冲突掩码规则下的证书。第二段对行作字级归纳，把这个逐行乘法器的输出并到阵列乘法器的输出上，共 $29n^2/4 + 2n$ 次调用（$n = 64$ 时 `29,824` 次），六线切口只出现在换行一步。冲突掩码规则下，第二段对每个偶数 $n \ge 4$ 都被接受，换行一步的每条调用都是其切口上的重言式（`手工推导`）。把倍加与随后的结合调用排在最前，第二段在单次写入规则下也逐条被接受；这一点与第一段都只在所执行的规模上核验，即 $n = 4$ 至 $64$ 的十一种偶数规模，每种三至四组压缩树与末级的配对（`NUM`）。证书只适用于这一种编码，并要求网表给出布斯叶位与各加法单元。构造、逐片恒等式、调用账本与对照电路见[附录 S.5](appendix-s.md#sec-appendix-s-5)。
+
+   各列活位的加权计数守恒，是乘法器验证里已有的不变量（`文献结果`）：计算机代数一路按列写出部分积之和与进位的递推［Ritirc, Biere & Kauers 2017］；在归结系统中，阵列、对角与布斯乘法器上的二次环恒等式有多项式规模的正则归结证明，华莱士树乘法器上为拟多项式规模［Beame & Liew 2019，定理 3.20、4.2、5.12］；两个乘法器的等价按同一方法，作者称在其例子中两者都不是华莱士树时为多项式规模，否则为拟多项式规模［同上，第 6 节］；在割平面证明系统中，由加法器网络的权守恒可得华莱士树乘法器（末级行波进位）上分配律一类恒等式的 $O(n^2)$ 长证明，作者指出同一证明适用于能高效导出权守恒方程的任何整数乘法器［Liew 2020，引理 5.4.1、§5.9.1 及其末尾的注记］；`64` 位乘法器（含达达树接 Ladner–Fischer 前缀加法器、华莱士树接超前进位加法器，以及其他压缩树接 Kogge–Stone、Brent–Kung 前缀加法器）的带证书核验，已由代数证书与子句证书合用给出［Kaufmann, Biere & Kauers 2019，表 I］。这里做的是把同一个守恒量放进只会求六线真值表的内核里：不用多项式演算，也不用子句归结，辅助量全由 `PositNand` 造出；它覆盖达达树与并行前缀末级，并给出 $O(m d^2)$ 的显式调用数上界（`手工推导` / `NUM`）。
+
+5. **同一条拉链用到时序电路上：拍数无界，证书有限（`文献结果` + `手工推导` / `NUM`）**：
+   时序网表在导线表之外多一张寄存器表：第 $i$ 个寄存器有一根输出线 $r_i$（在导线表里是输入线）、一根次态线 $n_i$ 和一个初值 $\iota_i$。第 $t$ 拍各线按寄存器的当前值与本拍输入求值，第 $t+1$ 拍 $r_i$ 的值取第 $t$ 拍 $n_i$ 的值。要证性质线 $P$ 在每一拍、对每个输入序列都为 $1$，可以交出一个归纳不变量作证书，核验三个条件：它在初态成立，它被每一步保持，它推出性质［Yu, Biere & Heljanko 2021，§3、§5］。这三个条件在 `OQR-0` 里是三根线，内核不必改动。对一根线 $w$，用 `PositNand` 逐门设出两种副本：**次态副本** $w'$ 把每根 $r_i$ 换成 $n_i$，**初态副本** $w^0$ 把每根 $r_i$ 换成常量线 $\mathsf{Const}_{\iota_i}$。取一根只依赖寄存器输出线的不变量线 $I$，再设出
+
+   $$
+   B := I^0,\qquad S := \operatorname{NAND}(I,\, \neg I'),\qquad Q := \operatorname{NAND}(I,\, \neg P).
+   $$
+
+   若一份普通证书（任一规则，从各线自成一类的初态出发）把 $B$、$S$、$Q$ 都并入 $\mathsf{Const}_1$ 类，则 $P$ 在每一拍、对每个输入序列都为 $1$（`手工推导`）。按[§38.46.2](#sec-ch38-46-2)的保真不变量，这三根线对输入线（寄存器输出线也算在内）的一切取值都为 $1$。$B$ 给出第 $0$ 拍 $I = 1$；$I'$ 在第 $t$ 拍的值就是 $I$ 在第 $t+1$ 拍的值，所以 $S$ 把 $I = 1$ 从第 $t$ 拍带到第 $t+1$ 拍；$Q$ 再给出每一拍 $P = 1$。除了运行证书，核验者只需按定义重建两种副本并逐门比对，确认 $B$、$S$、$Q$ 确由 $I$ 与 $P$ 构成，且 $I$ 的锥内没有寄存器输出线以外的输入线。反过来，若 $P$ 在每一拍、对每个输入序列都为 $1$，取 $I$ 为可达状态集的特征电路，$B$、$S$、$Q$ 就都是重言式，按[§38.46.2](#sec-ch38-46-2)都有证书。困难在于 $I$ 的规模与寻找，以及这三条重言式的证书规模；后者与 `EF` 证明长度多项式等价，见[§38.46.2](#sec-ch38-46-2)。
+
+   例：$W$ 位二进制累加器每拍执行 $\mathit{Acc} \leftarrow \mathit{Acc} + x$。进位暂存累加器保存两个字 $U$、$V$，每拍对 $U_i$、$V_i$、$x_i$ 逐位做全加，和位写回 $U_i$，进位写入 $V_{i+1}$（$V_0$ 写 $0$，最高位的进位弃去），读数是 $U + V$。两者的寄存器初值全为 $0$，加法都取模 $2^W$。要证的性质 $P$ 是两者每一拍读数相同，即 $\mathit{Acc}$ 与 $U + V$ 逐位相等。这个性质自身就是归纳不变量：取 $I = P$，写成各位 `XNOR` 的与，记 $I_j$ 为其中低 $j + 1$ 位的与。两路电路的信号逐位对应，这种不变量就是时序等价核验中的信号对应关系［van Eijk 2000］。冲突掩码规则下证书共 $4W + 2$ 次调用（$W = 64$ 时 `258` 次），切口至多六线；经影子门改写后在单次写入规则下为 $23W - 12$ 次；两种规则下在 $W = 4, 8, 16, 32, 64$ 上逐条执行，全部被接受（`NUM`）。这一份有限的证书对任意拍数成立。“$\mathit{Acc}$ 与 $U + V$ 的第 $1$ 位相等”在每个可达状态上都成立，单独拿它作不变量却不是归纳的。各段调用、掩码与门数的账目及对照电路见[附录 S.6](appendix-s.md#sec-appendix-s-6)。
+
+6. **三代形式化验证微内核受信任计算基（TCB）对照总表（`文献结果` + `MODEL`）**：
 
    | 验证微内核范式 | 底层原语与预设公理层 | 推理／归约机制 | 规范投毒风险与反例能力 |
    | :--- | :--- | :--- | :--- |
@@ -152,9 +230,9 @@
 
 ---
 
-## 38.46.4 纯求值零公理微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$、零浮点精确账本、宽切口乘法器开放课题与四层认识论封账 {#sec-ch38-46-4}
+## 38.46.4 纯求值零公理微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$、零浮点精确账本、乘法器自动分解与时序不变量综合的开放课题及四层认识论封账 {#sec-ch38-46-4}
 
-我们将 `OQR-0` 的六基真值表寄存器语义、双原语操作转移与 `Posit[X]` 滑动切口拉链封装为正式微内核定义，并完成四层认识论封账：
+本节的开放问题按 §38.46.3 第 4、5 款的结果收窄：乘法器一侧剩下有符号与其他编码的布斯乘法器、浮点乘法器与经综合优化的网表，时序一侧剩下不变量的自动综合。我们将 `OQR-0` 的六基真值表寄存器语义、双原语操作转移与 `Posit[X]` 滑动切口拉链封装为正式微内核定义，并完成四层认识论封账：
 
 ::: {.definition #def-ch38-oqr0-pure-eval-microkernel-model title="OQR-0 纯求值零公理 u64 与非门验证微内核模型（MODEL）"}
 在本书 **`MODEL`** 零公理计算验证与受信任计算基（TCB）架构层中，**`OQR-0` 纯求值验证微内核**定义为五元组
@@ -184,21 +262,21 @@ $$
 | **`64-bit` 全位宽加法器等价（$2^{192}$ 态）** | $A+B+C=R+Q_{\mathrm{wide}}$，`192` 根输入线，$Q_{\mathrm{wide}}$ 为 $65$ 位并保留 $q_{64}$，每片 $23 + 23 + 14 = 60$ 门，滑窗切口首拍 `3` 线、余拍 `5` 线 | **`3,840` 枚 `NAND` 门**（总导线 `4,034`），**`128` 次 `EvalMerge6` 调用**，**`66 / 66` 输出位** 100% 零公理合并 |
 :::
 
-::: {.problem #prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb title="64-bit 华莱士／达达乘法器自动 6 线切口分解算法、时序状态机归纳不变量 Posit[X] 综合与物理硅片固化 OQR-0 信任根验证（OPEN）"}
+::: {.problem #prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb title="有符号与其他编码的布斯乘法器及综合优化乘法器的自动 6 线切口分解、时序状态机归纳不变量的自动综合、物理硅片固化 OQR-0 信任根验证（OPEN）"}
 将 `OQR-0` 从算术加法树与编译局部窗口推广至任意工业级软硬件形式化验证栈时，三项前沿课题严格保持开放（`OPEN`）：
 
-1. **大位宽硬件乘法器（Wallace / Dadda Tree）的全自动 $\le 6$ 线 `Posit[X]` 切口分解**：通用 64 位整数与浮点乘法器存在深层跨列进位交织（使朴素 SAT／BDD 验证常陷入指数爆炸），如何无需人工提示自动搜索并合成宽度恒 $\le 6$ 的 `Posit[X]` 中间进位桥序列仍是电子设计自动化（EDA）的核心难题；
-2. **无界时序电路与循环不变量的纯求值归纳接口**。`OQR-0` 只在至多包含六个规范导线类的合法切口上直接求值。核验更宽的组合锥或有限拍的展开时，须将其分解为合法切口，并核实局部结果能推出所声称的等价性。如何借助良基时序归纳和自动不变量综合将核验扩展至无界时序状态机，仍是开放问题。
+1. **有符号与其他编码的布斯乘法器、浮点乘法器，以及经综合优化的门级网表**：[§38.46.3](#sec-ch38-46-3) 第 4 款对三行分组已知的字级进位暂存树给出了五线证书，并对按加法单元给出的任意全加器／半加器压缩网络（含位级华莱士树与达达树），末级为行波进位或该款所述并行前缀加法器，给出了 $O(m \log^2 (n + m))$ 次调用的证书构造（冲突掩码规则；被接受的论证为梗概；单次写入规则下可经[§38.46.2](#sec-ch38-46-2)的影子门改写得到，该改写未执行），五种配对在 $n \le 64$ 上逐条执行通过（`NUM`）。同一款还给出无符号基 4 布斯乘法器的两段证书：编码为 $\mathit{one} = x \oplus y$、$\mathit{two} = (x \wedge y \wedge \neg\beta) \vee (\neg x \wedge \neg y \wedge \beta)$、$\mathit{neg} = \beta$，带完整符号扩展与校正位；第二段 $29n^2/4 + 2n$ 次调用，在冲突掩码规则下对每个偶数 $n \ge 4$ 被接受（`手工推导`），第一段是冲突掩码规则下的计数网证书，两段在 $n \le 64$ 的所执行规模上逐条执行通过（`NUM`，[附录 S.5](appendix-s.md#sec-appendix-s-5)）。从拍平的门级网表中逆向识别半加器、全加器与压缩器已有方法［Mahzoon, Große & Drechsler 2019］；在与门反相图（AIG）上成对检出三输入异或与多数函数的做法见［Yu, Ciesielski & Mishchenko 2018］，但据［Kaufmann, Biere & Kauers 2019］所述，基于这类检出的做法在结构复杂的乘法器上失败（第 I 节），相应工具的 `&atree` 选项用于复杂乘法器时不完整（第 VII 节）。识别结果满足第 4 款的前提时即可套用；两者的衔接属于开放部分。仍然开放的是前提之外的情形：有符号操作数；别的布斯编码与更高的基（包括以常量 $1$ 与取反的符号位代替完整符号扩展的写法；基 4 的换行一步已用满六线）；综合优化会把相邻单元合并或打散，使单元边界不再对应全加器与半加器；浮点乘法器还带有规格化与舍入；从拍平的网表中自动找回布斯叶位也尚无方法。相关的已知结果各有范围：正则归结中，阵列、对角与布斯乘法器上的二次恒等式有多项式规模的证明，所论布斯构造未指明基数［Beame & Liew 2019，定理 4.2］；把华莱士树乘法器上 $O(n^2)$ 长的割平面证明推广到布斯编码乘法器，被列为开放问题［Liew 2020，§8.2 问题 4］；`64` 位布斯编码乘法器（四种无符号结构与一种有符号结构，未注明基数）已由代数证书与子句证书合用核验，所报的是实测证书规模，没有规模上界［Kaufmann, Biere & Kauers 2019，表 I］。在本内核里，这些情形下守恒量如何表述、如何自动找回它与网表的对应并排成宽度恒 $\le 6$ 的调用序列，尚无一般方法。
+2. **无界时序电路的归纳不变量综合**。[§38.46.3](#sec-ch38-46-3) 第 5 款说明归纳接口不需要新原语：给出不变量线 $I$ 之后，初态、归纳步与性质都是普通的重言式证书。仍然开放的是 $I$ 的自动综合。判定由电路给出的有向图上一点能否到达另一点是 PSPACE 完全的（对 OBDD 表示见［Feigenbaum, Kannan, Vardi & Viswanathan 1999，定理 7］，OBDD 可线性地改写成电路）；把边关系电路 $E(u, v)$ 改写成“状态为 $u$、本拍输入给出 $v$，$E(u, v)$ 为真则转移到 $v$，否则不动”的时序网表，可达性就化成“某条性质线并非在每一拍、对每个输入序列都为 $1$”，PSPACE 又对补封闭，所以判定性质在每一拍都成立是 PSPACE 难的。而不变量连同三份证书可在多项式时间内核验。因此除非 $\mathrm{NP} = \mathrm{PSPACE}$，不可能每个成立的实例都有多项式规模的不变量与证书。只看不变量本身：给定 $I$，核对 $B$、$S$、$Q$ 为重言式属于 coNP，所以若每个成立的实例都有多项式规模的不变量，这个 PSPACE 完全问题就落在 $\Sigma_2^{\mathrm p}$ 中；因此除非 $\mathrm{PSPACE} = \Sigma_2^{\mathrm p}$，多项式规模的不变量也不总存在（`文献结果` + `手工推导`）。对流水线、带旁路的数据通路与算术时序部件这类电路族，如何自动找出规模可控的不变量并排出 $\le 6$ 线的调用序列，尚无一般方法。“最终必然发生”一类的活性性质不在这一接口之内。
 3. **CPU／FPGA 物理微码与制造层信任根（Silicon Root of Trust）**：`OQR-0` 模型信任电路规格、输入绑定与求值实现。物理执行还依赖底层芯片 ALU 的 64 位 `AND`／`NOT` 晶体管门阵无硬件木马。如何在开源工艺节点上实现可光学审计的硬化 `OQR-0` 校验核尚待流片验证。
 :::
 
 ::: {.remark #rem-ch38-oqr0-epistemic-boundary title="与非门功能完备性、MM0 证明内核、DRAT/LRAT 子句检查器及 AIG 6 线切口扫掠文献归属与四层认识论封账"}
-本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A199](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-208`］；外部数理逻辑、定理证明内核与 EDA 等价性检查文献归属第 3 款，64 位乘法器自动 6 线桥综合与流片级硬件信任根保持第 4 款及 [@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb] 的 `OPEN` 状态）：
+本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A199](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-208`］；外部数理逻辑、定理证明内核与 EDA 等价性检查文献归属第 3 款，有符号与其他编码的布斯乘法器及综合优化乘法器的自动桥综合、时序不变量的自动综合与流片级硬件信任根保持第 4 款及 [@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb] 的 `OPEN` 状态）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-oqr0-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-oqr0-divider-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
-2. **零浮点精确 `OQR-0` 真值表求值与加法器拉链账本（`手工推导` / `NUM`）**：六基棋盘 $B_0\dots B_5$ 的 `64/64` 正交完备性、假言推理的两次合并（非常量类用单线切口，常量类用空切口）、`OR` 对比 `XOR` 的 $\operatorname{ctz}(\mathtt{0x8888888888888888}) = 3$ 反例提取，以及每切片 $23 + 23 + 14 = 60$ 枚 `NAND` 门配 `2` 次 $\le 5$ 线 `EvalMerge6` 对任意三组 $W$ 位无符号输入核验精确整数恒等式 $A+B+C=R+Q_{\mathrm{wide}}$，其中扩宽进位保留 $q_W$，在 $W = 6$（`360` 门、`12` 次 `EvalMerge6` 调用、`8` 输出位）与 $W = 64$（`3,840` 门、`4,034` 导线、`128` 次 `EvalMerge6` 调用、`66` 输出位、覆盖 $2^{192}$ 输入态）上的完整合并核验（[@ex-ch38-oqr0-6wire-sliding-cutset-audit]）均以精确的 `u64` 真值表运算逐切口核验。$W=64$ 时投影至低 $64$ 位即得编译器的模 $2^{64}$ 恒等式；
-3. **外部数理逻辑、证明检查器与 EDA 等价性核验文献归属（文献结果，未在本书形式化）**：单一与非门（Sheffer stroke）的布尔功能完备性归属 H. M. Sheffer（*A Set of Five Independent Postulates for Boolean Algebras, with Application to Logical Constants*, *Trans. Amer. Math. Soc.* 14(4), 1913）；Metamath Zero（`.mm0`／`.mmb`）极简公理证明检查框架归属 M. Carneiro（*Metamath Zero: The Cartesian Theorem Prover*, `arXiv:1910.10703`, 2019）；Tseitin 线性子句变换及 `DRAT`／`LRAT` 无公理子句反驳证书分别归属 G. S. Tseitin（1968）、N. Wetzler, M. J. H. Heule & W. A. Hunt Jr.（*DRAT-trim*, *SAT 2014*）与 L. Cruz-Filipe 等人（*Efficient Certified RAT Verification*, *CADE-26*, 2017）；有序二叉决策图（OBDD）、并查集等价合并及与门反相图（AIG）$k$-切口结构扫掠（FRAIGing / Cut Sweeping）分别归属 R. E. Bryant（1986）、R. E. Tarjan（1975）与 A. Mishchenko, S. Chatterjee, R. Jiang & R. K. Brayton（*FRAIGs: A Unifying Representation for Logic Synthesis and Verification*, 2005；*DAG-Aware AIG Rewriting*, *DAC 2006*）；
-4. **`OQR-0` 纯求值零公理微内核模型与开放 EDA／硅片边界（`MODEL` / `OPEN`）**：五元微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$（[@def-ch38-oqr0-pure-eval-microkernel-model]）将二阶原砖 $\mathcal{B}_2$ 的 `u64` 6 线物理真值表与 `Posit[X]` 导线合并统一为等价核验引擎，依据所述电路语义运行，外加领域公理数为零，属 **`MODEL`**；64 位乘法器全自动 $\le 6$ 线桥综合、无界时序状态机归纳扩展与硬化硅片信任根流片验证严格保持红色 **`OPEN`**（[@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb]）。
+2. **零浮点精确 `OQR-0` 真值表求值与加法器拉链账本（`手工推导` / `NUM`）**：六基棋盘 $B_0\dots B_5$ 的 `64/64` 正交完备性、假言推理的两次合并（非常量类用单线切口，常量类用空切口）、`OR` 对比 `XOR` 的 $\operatorname{ctz}(\mathtt{0x8888888888888888}) = 3$ 反例提取，以及每切片 $23 + 23 + 14 = 60$ 枚 `NAND` 门配 `2` 次 $\le 5$ 线 `EvalMerge6` 对任意三组 $W$ 位无符号输入核验精确整数恒等式 $A+B+C=R+Q_{\mathrm{wide}}$，其中扩宽进位保留 $q_W$，在 $W = 6$（`360` 门、`12` 次 `EvalMerge6` 调用、`8` 输出位）与 $W = 64$（`3,840` 门、`4,034` 导线、`128` 次 `EvalMerge6` 调用、`66` 输出位、覆盖 $2^{192}$ 输入态）上的完整合并核验（[@ex-ch38-oqr0-6wire-sliding-cutset-audit]）均以精确的 `u64` 真值表运算逐切口核验。$W=64$ 时投影至低 $64$ 位即得编译器的模 $2^{64}$ 恒等式。两条原语的保真不变量、单次写入核验对合并次序的依赖、冲突掩码变体的保真与单调性、冲突掩码裁决与局部命题推论的等价、单次写入规则对冲突掩码证书的线性模拟、两种规则与扩展弗雷格系统的多项式等价及二线切口的不完备性，以及进位暂存树对阵列乘法器的五线证书（调用数 $21n^2 - 38n - 16nL$，$n = 4, 8, 16, 32, 64$ 在单次写入规则下逐条执行通过）、按加法单元给出的全加器／半加器网络的计数网证书（全加器单元 $5(d+1)^2 + 6d + 10$ 次调用，五种配对在 $n = 4, 8, 16, 32, 64$ 上按冲突掩码规则逐条执行通过）、时序归纳三线接口的保真与完备、进位暂存累加器对二进制累加器的证书（冲突掩码规则下 $4W + 2$ 次调用；经影子门改写后单次写入规则下 $23W - 12$ 次调用；$W = 4, 8, 16, 32, 64$ 在两种规则下各自逐条执行通过）同属此层，未在本书形式化；
+3. **外部数理逻辑、证明检查器与 EDA 等价性核验文献归属（文献结果，未在本书形式化）**：单一与非门（Sheffer stroke）的布尔功能完备性归属 H. M. Sheffer（*A Set of Five Independent Postulates for Boolean Algebras, with Application to Logical Constants*, *Trans. Amer. Math. Soc.* 14(4), 1913）；Metamath Zero（`.mm0`／`.mmb`）极简公理证明检查框架归属 M. Carneiro（*Metamath Zero: The Cartesian Theorem Prover*, `arXiv:1910.10703`, 2019）；Tseitin 线性子句变换及 `DRAT`／`LRAT` 无公理子句反驳证书分别归属 G. S. Tseitin（1968）、N. Wetzler, M. J. H. Heule & W. A. Hunt Jr.（*DRAT-trim*, *SAT 2014*）与 L. Cruz-Filipe 等人（*Efficient Certified RAT Verification*, *CADE-26*, 2017）；有序二叉决策图（OBDD）、并查集等价合并及与门反相图（AIG）$k$-切口结构扫掠（FRAIGing / Cut Sweeping）分别归属 R. E. Bryant（1986）、R. E. Tarjan（1975）与 A. Mishchenko, S. Chatterjee, R. Jiang & R. K. Brayton（*FRAIGs: A Unifying Representation for Logic Synthesis and Verification*, 2005；*DAG-Aware AIG Rewriting*, *DAC 2006*）；阵列、对角与布斯乘法器上二次恒等式的多项式规模正则归结证明及华莱士树乘法器上同类恒等式的 $n^{O(\log n)}$ 规模证明归属 P. Beame & V. Liew（*Toward Verifying Nonlinear Integer Arithmetic*, *J. ACM* 66(3), 2019, 第 22 篇, DOI: [10.1145/3319396](https://doi.org/10.1145/3319396)；初版见 *CAV 2017*, Part II, 238–258, `arXiv:1705.04302`），归结演算不引入新变量，`PositNand` 则可为中间结构命名；乘法器网表中半加器与全加器的逆向识别归属 A. Mahzoon, D. Große & R. Drechsler（*RevSCA: Using Reverse Engineering to Bring Light into Backward Rewriting for Big and Dirty Multipliers*, *DAC 2019*）；输入无法激发的内部取值组合即可满足性（可控性）无关项，基于仿真与 SAT 的节点合并天然利用它们，见 S. M. Plaza, K.-H. Chang, I. L. Markov & V. Bertacco（*Node Mergers in the Presence of Don't Cares*, *ASP-DAC 2007*）；扩展弗雷格系统、证明系统间的多项式模拟及不同联结词集上扩展弗雷格系统的相互模拟归属 R. A. Reckhow（*On the Lengths of Proofs in the Propositional Calculus*, 博士论文, University of Toronto, 1976）与 S. A. Cook & R. A. Reckhow（*The Relative Efficiency of Propositional Proof Systems*, *J. Symbolic Logic* 44(1), 1979，定理 4.5）；电路弗雷格系统与扩展弗雷格系统的多项式等价归属 E. Jeřábek（*Dual Weak Pigeonhole Principle, Boolean Complexity, and Derandomization*, *Ann. Pure Appl. Logic* 129, 2004，引理 2.4、2.5）；由扩展弗雷格证明构造逐步局部可核对的等价电路链归属 A. Jain & Z. Jin（*Indistinguishability Obfuscation via Mathematical Proofs of Equivalence*, *FOCS 2022*，引理 1）与 J. Krajíček（*Extended Frege Proofs, Circuits and Rewriting*, `arXiv:2606.13367`, 2026，定理 3.3）；除非 RSA 可被多项式规模电路攻破，扩展弗雷格系统不具可行插值，归属 J. Krajíček & P. Pudlák（*Some Consequences of Cryptographical Conjectures for $S^1_2$ and EF*, *Inf. Comput.* 140(1), 1998）；不具可行插值的证明系统不可自动寻证，归属 M. L. Bonet, T. Pitassi & R. Raz（*On Interpolation and Automatization for Frege Systems*, *SIAM J. Comput.* 29(6), 2000，定理 1.1）；达达压缩树出自 L. Dadda（*Some Schemes for Parallel Multipliers*, *Alta Frequenza* 34, 1965, 349–356）；条件和加法器与 Sklansky 前缀结构出自 J. Sklansky（*Conditional-Sum Addition Logic*, *IRE Trans. Electronic Computers* EC-9(2), 1960, 226–231）；Brent–Kung 前缀加法器出自 R. P. Brent & H. T. Kung（*A Regular Layout for Parallel Adders*, *IEEE Trans. Computers* C-31(3), 1982, 260–264）；Ladner–Fischer 前缀加法器出自 R. E. Ladner & M. J. Fischer（*Parallel Prefix Computation*, *J. ACM* 27(4), 1980, 831–838, DOI: [10.1145/322217.322232](https://doi.org/10.1145/322217.322232)）；华莱士树与 Kogge–Stone 前缀加法器的出处见[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)的文献注记；按列的部分积之和与进位递推出自 D. Ritirc, A. Biere & M. Kauers（*Column-Wise Verification of Multipliers Using Computer Algebra*, *FMCAD 2017*, 23–30, DOI: [10.23919/FMCAD.2017.8102237](https://doi.org/10.23919/FMCAD.2017.8102237)，定义 4 与定理 3）；加法器网络的权守恒（引理 5.4.1）、由它得到的乘法器规格的多项式演算推导（定理 5.7.1）、华莱士树乘法器（末级行波进位）上分配律一类恒等式的 $O(n^2)$ 长割平面证明（§5.9.1）以及把这一证明推广到布斯编码乘法器的开放问题（§8.2 问题 4）出自 V. Liew（*A Path Paved by Proof Complexity Towards Verifying Nonlinear Integer Arithmetic*, 博士论文, University of Washington, 2020）；以代数证书与子句证书合用核验 `64` 位乘法器（表 I 所列十二种结构，含华莱士树、达达树、布斯编码与 Kogge–Stone、Brent–Kung、Ladner–Fischer 等末级加法器）以及把复杂末级加法器替换为行波进位加法器的做法，出自 D. Kaufmann, A. Biere & M. Kauers（*Verifying Large Multipliers by Combining SAT and Computer Algebra*, *FMCAD 2019*, 28–36, DOI: [10.23919/FMCAD.2019.8894250](https://doi.org/10.23919/FMCAD.2019.8894250)）；在与门反相图上成对检出三输入异或与多数函数见 C. Yu, M. Ciesielski & A. Mishchenko（*Fast Algebraic Rewriting Based on And-Inverter Graphs*, *IEEE Trans. CAD* 37(9), 2018, 1907–1911）；以归纳不变量作硬件模型检验证书时的三项条件（初态成立、逐步保持、推出性质）见 E. Yu, A. Biere & K. Heljanko（*Progress in Certifying Hardware Model Checking Results*, *CAV 2021*, LNCS 12760, 363–386，§3 与 §5）；以两路电路信号之间的对应关系作归纳的时序等价核验出自 C. A. J. van Eijk（*Sequential Equivalence Checking Based on Structural Similarities*, *IEEE Trans. CAD* 19(7), 2000, 814–819）；简洁表示下图可达性的 PSPACE 完全性见 J. Feigenbaum, S. Kannan, M. Y. Vardi & M. Viswanathan（*Complexity of Problems on Graphs Represented as OBDDs*, *Chicago J. Theor. Comput. Sci.* 1999, 第 5 篇，定理 7）；
+4. **`OQR-0` 纯求值零公理微内核模型与开放 EDA／硅片边界（`MODEL` / `OPEN`）**：五元微内核模型 $\mathfrak{V}_{\mathrm{OQR\text{-}0}}$（[@def-ch38-oqr0-pure-eval-microkernel-model]）将二阶原砖 $\mathcal{B}_2$ 的 `u64` 6 线物理真值表与 `Posit[X]` 导线合并统一为等价核验引擎，依据所述电路语义运行，外加领域公理数为零，属 **`MODEL`**，冲突掩码变体是对其核验规则的一种改写，同属 **`MODEL`**；有符号与其他编码的布斯乘法器及综合优化乘法器的自动桥综合、时序不变量的自动综合与硬化硅片信任根流片验证严格保持红色 **`OPEN`**（[@prob-ch38-oqr0-wide-cutset-multiplier-and-hardware-tcb]）。
 :::
 
 ---
