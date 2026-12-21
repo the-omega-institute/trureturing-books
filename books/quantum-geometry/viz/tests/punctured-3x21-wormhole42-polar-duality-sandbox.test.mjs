@@ -98,6 +98,11 @@ async function checkBeads(p, label, s) {
     check(label+' draws each telescope level in its own colour around white 42',
       same(beads[42],[[0,0,0],colors[3]]) && range(3).every(k=>occupied.every(w=>
         beads[k+'-'+w]?.[1] === colors[k])));
+    check(label+' draws the selected level at the focus and orders the other planes by depth',
+      range(3).every(k=>occupied.every(w=>{
+        const point = beads[k+'-'+w][0];
+        return Math.sign(point[1])===Math.sign(k-s.level) && (k!==s.level || same(point,s.positions[w]));
+      })));
     return;
   }
   const polar = s.id === cards[0], expected = [];
@@ -112,6 +117,8 @@ async function checkBeads(p, label, s) {
 
 async function checkCaption(p, lang, i, mode, s) {
   const label = lang+' '+mode+' '+cards[i], zh = lang === 'zh';
+  check(label+' exposes camera controls only for interactive solids',
+    await p.locator('#cameraToggle').isVisible()===(mode==='embed' && i!==4));
   const { hud } = await stageView(p,'#stage',mode === 'embed');
   const text = await p.locator('#stage :is(#hudBig, #hudSub, #legend > span)').evaluateAll(els =>
     els.filter(el => el.checkVisibility({checkOpacity:true, checkVisibilityCSS:true})).map(el => el.innerText));
@@ -397,6 +404,7 @@ async function catalan() {
 async function telescope() {
   for (const [k,hex] of ['0x2A','0xAAA','0x2AAAA'].entries()) {
     const s = await slide(k/2);
+    await checkBeads(page,'Telescope L'+k,s);
     check('the focal address is visible at L'+k, s.level === k &&
       (await readings())[0] === String(Number(hex)) && (await page.locator('#hudSub').textContent()).includes(hex));
     check('L'+k+' shows a fresh cell around the origin', s.positions[42].every(x => x === 0) &&
@@ -420,6 +428,11 @@ async function checkTable(p,label,s,lang) {
     await table.locator('thead th[scope=col]').count()===5 && await table.locator('tbody th[scope=row]').count()===5 &&
     await table.getByRole('rowheader').count()===5 && await table.getByRole('cell').count()===20 &&
     await table.getByRole('button').count()===5);
+  check(label+' compares units, indices and group counts',same(layout.data.slice(1,4),[
+    lang==='zh'?['基本组','卦限','单点','位对','射线']:['Unit','Octant','Point','Pair','Ray'],
+    [lang==='zh'?'定位':'Index','x,y,z ≥ 2','w = 42','x,y,z',lang==='zh'?'方向·相位':'Ray·phase'],
+    [lang==='zh'?'分组数':'Groups','8','1','4³','16+4+1']
+  ]));
   check(label+' keeps the table between the title and legend',layout.fits);
 }
 
@@ -470,6 +483,54 @@ async function comparison() {
       els.map(el => getComputedStyle(el).backgroundColor));
     check(lang+' comparison values follow the two aperture colours',
       cyan !== violet && same(colors,[cyan,violet,cyan,violet]),colors.join(' | '));
+  }
+}
+
+async function checkCamera(frame,lang,i) {
+  const label = lang+' '+cards[i], zh = lang==='zh';
+  const toggle = frame.getByRole('button',{name:zh?'相机控制':'Camera controls'});
+  const controls = frame.locator('#cameraTools');
+  if (i===0) {
+    await frame.locator('#now').evaluate(el=>{
+      el.value='.370';
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    await frame.locator('#rayHandle').press('ArrowRight');
+    await frame.keyboard.press('ArrowRight');
+    await settle(frame);
+  }
+  const view = () => frame.evaluate(()=>{
+    const sc = TRV.solids[0], s = WORMHOLE_DEBUG.state;
+    const [x,y,z] = sc.p(s.positions[29]);
+    return {...sc.cam,ray:s.ray,t:s.t,playing:s.playing,z,separation:Math.hypot(x-sc.cx,y-sc.cy)/sc.unit};
+  });
+  const before = await view();
+  await toggle.press('Enter');
+  await frame.keyboard.press('Tab');
+  const names = await controls.locator('button').evaluateAll(btns=>btns.map(b=>b.getAttribute('aria-label')));
+  check(label+' exposes localized keyboard camera controls',same(names,zh ?
+    ['向左旋转','向右旋转','向上旋转','向下旋转','放大','缩小'] :
+    ['Rotate left','Rotate right','Rotate up','Rotate down','Zoom in','Zoom out']) &&
+    await controls.evaluate(el=>el.firstElementChild.matches(':focus-visible') && el.getBoundingClientRect().right<=innerWidth));
+  await frame.keyboard.press('Enter');
+  await frame.keyboard.press('Enter');
+  await settle(frame);
+  const turned = await view();
+  if (i===0) check(label+' exposes 29 from behind 42 on ray 3 at λ=0.370',
+    before.ray===2 && close(before.t,.37) && before.z<0 && before.separation<.02 && turned.separation>.11,
+    JSON.stringify({before,turned}));
+  await controls.locator('[data-view=in]').press('Space');
+  await settle(frame);
+  const zoomed = await view();
+  check(label+' rotates and zooms without changing the orbit or clock',
+    turned.yaw!==before.yaw && zoomed.zoom>before.zoom &&
+    [turned,zoomed].every(v=>v.ray===before.ray && v.t===before.t && !v.playing));
+  await frame.keyboard.press('Escape');
+  check(label+' closes camera controls with focus restored',await controls.isHidden() &&
+    await toggle.evaluate(el=>el===document.activeElement));
+  if (i===0) {
+    await frame.evaluate(v=>TRV.solids[0].view([v.yaw,v.pitch,v.zoom],0),before);
+    await settle(frame);
   }
 }
 
@@ -694,6 +755,7 @@ async function live() {
         (await sub.textContent()).includes(i === 0 ? '0 → 21 → 63 → 0' : '174762 = 0x2AAAA') &&
         await sub.evaluate(el => el.scrollWidth <= el.clientWidth+1 && el.getBoundingClientRect().right <= innerWidth));
     }
+    if (i < 4) await checkCamera(frame,lang,i);
     if (i === 0) await checkPicking(frame,lang);
     if (i === 4) await checkSpokenRow(frame,lang);
     await frame.context().close();

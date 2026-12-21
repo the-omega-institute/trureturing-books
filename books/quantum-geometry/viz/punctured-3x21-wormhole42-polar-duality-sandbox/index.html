@@ -95,6 +95,17 @@
 
   <footer class="rail" id="rail">
     <div class="transport">
+      <div id="camera" hidden>
+        <button class="tbtn" type="button" id="cameraToggle" aria-label="相机控制" data-aria-en="Camera controls" aria-controls="cameraTools" aria-expanded="false">⤢</button>
+        <div id="cameraTools" role="group" aria-label="相机视角" data-aria-en="Camera view" hidden>
+          <button class="tbtn" type="button" data-view="left" aria-label="向左旋转" data-aria-en="Rotate left">←</button>
+          <button class="tbtn" type="button" data-view="right" aria-label="向右旋转" data-aria-en="Rotate right">→</button>
+          <button class="tbtn" type="button" data-view="up" aria-label="向上旋转" data-aria-en="Rotate up">↑</button>
+          <button class="tbtn" type="button" data-view="down" aria-label="向下旋转" data-aria-en="Rotate down">↓</button>
+          <button class="tbtn" type="button" data-view="in" aria-label="放大" data-aria-en="Zoom in">+</button>
+          <button class="tbtn" type="button" data-view="out" aria-label="缩小" data-aria-en="Zoom out">−</button>
+        </div>
+      </div>
       <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
       <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
       <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">

@@ -1,4 +1,10 @@
 #stage { container-type: size; }
+#camera { position: relative; }
+#cameraTools {
+  position: absolute; bottom: calc(100% + 5px); left: 0; z-index: 4;
+  padding: 5px; white-space: nowrap; background: var(--stage-bg); border: 1px solid var(--line-hot);
+}
+#camera button:focus-visible { outline-offset: 1px; }
 #rayHandle {
   position: absolute; z-index: 3; transform: translate(-50%, -50%);
   width: 30px; height: 30px; padding: 0; border-radius: 50%;

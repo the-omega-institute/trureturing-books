@@ -94,6 +94,26 @@
     if (scene===4 || (type==='wheel' && ev.target===handle)) ev.stopImmediatePropagation();
   },{passive:true});
   const sc = kit.solid(stage, {canvas:cv, radius:.37, cy:.52, onChange:() => paint()});
+  const camera = $('camera'), toggle = $('cameraToggle'), tools = $('cameraTools');
+  function showCameraTools(open) {
+    tools.hidden = !open;
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+  toggle.onclick = () => showCameraTools(tools.hidden);
+  camera.onfocusout = ev => {
+    if (!camera.contains(ev.relatedTarget)) showCameraTools(false);
+  };
+  camera.onkeydown = ev => {
+    if (ev.key==='Escape' && !tools.hidden) { toggle.focus(); showCameraTools(false); }
+  };
+  tools.onclick = ev => {
+    const action = ev.target.dataset.view;
+    if (!action || camera.hidden) return;
+    const {yaw,pitch,zoom} = sc.cam, step = tau/24;
+    const dx = (action==='right')-(action==='left'), dy = (action==='up')-(action==='down');
+    const dz = (action==='in')-(action==='out');
+    sc.view([yaw+dx*step,kit.clamp(pitch+dy*step,-1.5,1.5),kit.clamp(zoom*1.2**dz,.6,2.6)],0);
+  };
   const clock = kit.clock({ range:$('now'), label:$('tau'), play:$('play'), speeds:$('speedChips'),
     max:1, rate:.18, rangeStep:.001, step:.05, format:t => 'λ = ' + t.toFixed(3),
     onChange:() => paint()
@@ -346,6 +366,7 @@
     $('hudSub').textContent = subhead;
     $('legend').innerHTML = legend.map(([c,s])=>'<span><i class="sw '+c+'"></i>'+s+'</span>').join('');
     const heroColor = [P.ink,P.ink,factorColor(4),phaseColor(k),P.amber][scene];
+    for (const button of camera.querySelectorAll('button')) button.title = button.getAttribute('aria-label');
     $('readoutTier').textContent = scene===4 ? ['NUM','MODEL','NUM / MODEL','NUM','MODEL'][row()] :
       scene===3 ? 'NUM / MODEL' : 'NUM';
     $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd style="color:'+heroColor+'"><b>'+value+'</b></dd></div>'+
@@ -441,6 +462,8 @@
     const p = presets[id];
     scene = ids.indexOf(id);
     stage.classList.toggle('still',scene===4);
+    showCameraTools(false);
+    camera.hidden = scene===4 || TRV.still;
     table.hidden = scene!==4;
     stage.classList.toggle('telescope',scene===3);
     $('notation').hidden = scene!==2;
