@@ -42,7 +42,7 @@ async function checkBeads(p, label, s) {
       bead(point,style);
     };
     sc.ring = (point, style) => {
-      if (style.color === P.amber) selected.push(point);
+      if (style.color === P.amber && style.alpha>0 && style.alpha<1) selected.push(point);
       ring(point,style);
     };
     try { TRV.kit.flush(); } finally { sc.bead = bead; sc.ring = ring; }
@@ -63,7 +63,7 @@ async function checkBeads(p, label, s) {
     expected[w] = [s.positions[w],colors[polar ? j : i < 7 ? 0 : i-6]];
   }));
   check(label+' draws all 64 sites in their semantic colours', same(words.map(w => beads[w]),expected));
-  if (polar) check(label+' marks the selected triple in amber',same(selected,s.rays[s.ray].map(w=>s.positions[w])));
+  if (polar) check(label+' marks the selected triple with translucent amber rings',same(selected,s.rays[s.ray].map(w=>s.positions[w])));
   if (s.id === cards[2]) check(label+' keeps 42 visible at the origin and clear of the chairs',clear && s.positions[42].every(v=>v===0));
 }
 
@@ -96,6 +96,7 @@ async function checkCaption(p, lang, i, mode, s) {
     check(label+' pairs the address with the active channel count', text.some(t =>
       t.includes(address+' · 0x0AAAAAAAAAAAAAAA') && t.includes(chain)), text.join(' | '));
   } else {
+    await checkTable(p,label,s,lang);
     check(label+' compares both 4096 splits on the first row',
       text.includes(zh ? '分解' : 'Split') &&
       text.some(t => t.includes('73×56+8=4096 · 20 '+(zh ? '层八进制' : 'octal levels'))) &&
@@ -360,34 +361,65 @@ async function telescope() {
   }
 }
 
+async function checkTable(p,label,s,lang) {
+  const table = p.getByRole('table',{name:lang==='zh'?'窗口与坐标':'Apertures and coordinates'});
+  const columns = lang==='zh'?['对照项','宽窗','针孔','直角','极坐标']:['Aspect','Wide','Pinhole','Box','Polar'];
+  const layout = await table.evaluate(el => {
+    const box = el.getBoundingClientRect(), stage = el.closest('#stage').getBoundingClientRect();
+    const data = [...el.tBodies[0].rows].map(tr=>[...tr.cells].map(c=>c.textContent));
+    return {data, fits:box.left>=stage.left && box.right<=stage.right &&
+      box.top>=document.querySelector('.hud-tl').getBoundingClientRect().bottom &&
+      box.bottom<=document.querySelector('#legend').getBoundingClientRect().top &&
+      [...el.querySelectorAll('th,td,button')].every(c=>c.scrollWidth<=c.clientWidth+1 && c.scrollHeight<=c.clientHeight+1)};
+  });
+  check(label+' exposes five comparisons under scoped headers',same(layout.data,s.matrix) &&
+    same(await table.getByRole('columnheader').allTextContents(),columns) &&
+    await table.locator('thead th[scope=col]').count()===5 && await table.locator('tbody th[scope=row]').count()===5 &&
+    await table.getByRole('rowheader').count()===5 && await table.getByRole('cell').count()===20 &&
+    await table.getByRole('button').count()===5);
+  check(label+' keeps the table between the title and legend',layout.fits);
+}
+
 async function comparison() {
   const s = await state(page);
-  check('the 2D comparison replaces the 3D canvas',
-    await page.locator('#cv').isVisible() && !await page.locator('#stage .solid-gl').isVisible());
-  const scroll = await page.locator('#cv').evaluate(cv => {
+  const table = page.getByRole('table');
+  check('the native comparison table replaces the canvas',
+    await table.isVisible() && !await page.locator('#cv').isVisible() && !await page.locator('#stage .solid-gl').isVisible());
+  const scroll = await table.evaluate(el => {
     const {cam} = TRV.solids[0], zoom = cam.zoom;
-    return cv.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:100})) && cam.zoom===zoom;
+    return el.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:100})) && cam.zoom===zoom;
   });
   check('comparison leaves wheel scrolling available and camera zoom unchanged',scroll);
   for (const i of range(5)) {
     await slide(i/4);
     check('comparison row '+i+' drives all four readouts', same(await readings(),s.matrix[i]));
-    const colors = await page.locator('#cv').evaluate(cv => {
-      const ctx = cv.getContext('2d'), { fillRect } = ctx, fills = [], P = TRV.palette;
-      ctx.fillRect = (...args) => { fills.push(ctx.fillStyle); fillRect.apply(ctx,args); };
-      try { TRV.kit.flush(); } finally { ctx.fillRect = fillRect; }
-      const palette = [P.ink,P.cyan,P.violet,P.amber].map(c=>{ ctx.fillStyle=c; return ctx.fillStyle; });
-      return fills.map(c=>palette.indexOf(c));
+    const colors = await table.evaluate(el => {
+      const probe = document.createElement('span');
+      document.body.append(probe);
+      const palette = ['ink','cyan','violet','amber'].map(c=>{
+        probe.style.color='var(--'+c+')'; return getComputedStyle(probe).color;
+      });
+      probe.remove();
+      return [...el.querySelectorAll('tbody th,tbody td')].map(c=>palette.indexOf(getComputedStyle(c).color));
     });
-    check('comparison canvas highlights row '+i+' in amber with paired cyan and violet columns',
+    check('comparison table highlights row '+i+' in amber with paired cyan and violet columns',
       same(colors,range(5).flatMap(j=>i===j?[3,3,3,3,3]:[0,1,2,1,2])),JSON.stringify(colors));
   }
-  const rect = await page.locator('#cv').boundingBox();
-  await page.mouse.click(rect.x + rect.width/2, rect.y + rect.height*.60);
+  await table.locator('tbody tr').nth(2).locator('td').nth(1).click();
   await settle(page);
   check('clicking the middle row selects the index comparison', same(await readings(),s.matrix[2]));
   for (const lang of ['zh','en']) {
     await click('[data-lang-set="'+lang+'"]');
+    const current = await state(page);
+    await checkTable(page,lang+' lab',current,lang);
+    for (const i of range(5)) {
+      const button = table.getByRole('button').nth(i);
+      await button.press(i%2?'Enter':'Space');
+      await settle(page);
+      check(lang+' keyboard selects comparison '+i+' and retains focus',same(await readings(),current.matrix[i]) &&
+        await button.evaluate(el=>el===document.activeElement && el.getAttribute('aria-pressed')==='true') &&
+        await table.getByRole('button',{pressed:true}).count()===1);
+    }
     const colors = await page.locator('#rows > div:not(.key) dd').evaluateAll(els =>
       els.map(el => getComputedStyle(el).color));
     const [cyan,violet] = await page.locator('#legend .sw').evaluateAll(els =>
@@ -398,7 +430,7 @@ async function comparison() {
 }
 
 async function checkPicking(frame,lang) {
-  for (const [t,triple] of [[0,[8,25,59]],[.25,[4,29,51]]]) {
+  for (const [t,triple,w] of [[0,[4,29,51],4],[0,[8,25,59],59],[.25,[4,29,51],51]]) {
     await frame.locator('#rayHandle').press('Home');
     await frame.locator('#now').evaluate((el,t)=>{
       el.value = String(t);
@@ -407,13 +439,15 @@ async function checkPicking(frame,lang) {
     await settle(frame);
     const {x,y,target} = await frame.evaluate(w => {
       const {x,y} = TRV.solids[0].marks().find(m=>m.key===String(w));
-      return {x,y,target:document.elementFromPoint(x,y).id};
-    },triple[2]);
+      const target = document.elementFromPoint(x,y);
+      return {x,y,target:target.tagName==='CANVAS'?'canvas':target.id};
+    },w);
     const initial = await state(frame);
     await frame.mouse.click(x,y);
     await settle(frame);
     const picked = await state(frame);
-    check(lang+' λ='+t+' picks cell '+triple[2]+' through the handle over 63',target==='rayHandle' &&
+    const overlay = w===4 ? 'translucent ring around 0' : 'handle over 63';
+    check(lang+' λ='+t+' picks cell '+w+' through the '+overlay,target===(w===4?'canvas':'rayHandle') &&
       initial.ray === 0 && close(initial.t,t) && same(picked.rays[picked.ray],triple),
       JSON.stringify({target,selected:picked.rays[picked.ray]}));
   }
@@ -476,6 +510,11 @@ async function checkPicking(frame,lang) {
 
 async function checkSpokenRow(frame,lang) {
   const zh = lang === 'zh';
+  for (const width of [334,320]) {
+    await frame.setViewportSize({width,height:500});
+    await settle(frame);
+    await checkTable(frame,lang+' '+width+'px',await state(frame),lang);
+  }
   const columns = zh ? ['八叉窗','针孔','直角坐标','极坐标'] : ['Octree','Pinhole','Cartesian','Polar'];
   for (const key of ['End','Home']) {
     await frame.locator('#now').press(key);

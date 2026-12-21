@@ -66,8 +66,8 @@
     ['每次穿过白点，地址末尾再接六位 101010。','Each passage through the white point appends 101010 to the address.'],
     ['前两列比较留孔，后两列比较同一批点的坐标。','The first pair compares openings. The second pair compares coordinates.']
   ]);
-  let scene = 0, ray = 0, decimal = false, positions = [], transition, grid;
-  const stage = $('stage'), cv = $('cv'), handle = $('rayHandle');
+  let scene = 0, ray = 0, decimal = false, positions = [], transition;
+  const stage = $('stage'), cv = $('cv'), handle = $('rayHandle'), table = $('comparison');
   const beadRadii = [];
   function pickRay(ev) {
     // Beads are marks, so the solid mesh picker does not resolve overlapping spheres.
@@ -85,6 +85,10 @@
     ray = rays.findIndex(group => group.includes(w));
     paint();
   }
+  // Leave native table controls and scrolling out of the solid camera's gestures.
+  for (const type of ['wheel','pointerdown']) stage.addEventListener(type,ev => {
+    if (scene===4 || (type==='wheel' && ev.target===handle)) ev.stopImmediatePropagation();
+  },{passive:true});
   const sc = kit.solid(stage, {canvas:cv, radius:.37, cy:.52, onChange:() => paint()});
   const clock = kit.clock({ range:$('now'), label:$('tau'), play:$('play'), speeds:$('speedChips'),
     max:1, rate:.18, rangeStep:.001, step:.05, format:t => 'λ = ' + t.toFixed(3),
@@ -113,7 +117,7 @@
         positions[w] = lerp(positions[w],scale(dir,.38+.31*j),t);
         beadRadii[w] = radius*(.85+.14*j);
         sc.bead(positions[w],{key:String(w),r:beadRadii[w],color:colors[j]});
-        if (i === ray) sc.ring(positions[w],{color:P.amber,r:radius*1.52});
+        if (i === ray) sc.ring(positions[w],{color:P.amber,r:radius*1.52,alpha:.48});
       });
       sc.line([origin,...group.map(w => positions[w])],{color:i===ray ? P.amber : P.sigma,
         width:i===ray ? 2.8 : 1.5,alpha:i===ray ? 1 : .62*t});
@@ -213,18 +217,23 @@
     ];
   }
   function comparison() {
-    const g = grid = kit.plot(cv,{x:[0,5],y:[0,6],pad:[10,10,62,20+$('legend').offsetHeight]});
-    const headers = ['',L('宽窗','Wide'),L('针孔','Pinhole'),L('直角','Box'),L('极坐标','Polar')];
-    const colors = [P.ink,P.cyan,P.violet,P.cyan,P.violet];
-    const size = Math.min(16,Math.max(10,g.iw/30),g.ih/8);
-    headers.forEach((h,i) => g.text(i+.5,5.5,h,colors[i],{align:'center',face:'body',size:size+1}));
-    matrix().forEach((items,j) => items.forEach((s,i) => {
-      const active = j===row(), color = active ? P.amber : colors[i];
-      g.rect(i+.024,4-j+.04,i+.976,5-j-.04,color,{alpha:active?.17:.07,stroke:color,strokeAlpha:active?.62:.22});
-      const px = Math.min(size,(g.iw/5-4)/(s.length*(TRV.lang()==='en' ? .55 : .84)));
-      g.text(i+.5,4.5-j,s,color,{align:'center',size:Math.max(9.5,px),face:'body'});
-    }));
+    if (table.lang!==TRV.lang()) {
+      table.lang = TRV.lang();
+      const headers = [L('对照项','Aspect'),L('宽窗','Wide'),L('针孔','Pinhole'),L('直角','Box'),L('极坐标','Polar')];
+      table.innerHTML = '<thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+        matrix().map(([name,...values])=>'<tr><th scope="row"><button type="button" aria-pressed="false">'+name+'</button></th>'+
+          values.map(v=>'<td>'+v.replace('·','·<wbr>')+'</td>').join('')+'</tr>').join('')+'</tbody>';
+    }
+    const active = table.tBodies[0].rows[row()].querySelector('button');
+    const previous = table.querySelector('[aria-pressed="true"]');
+    if (active===previous) return;
+    if (previous) previous.setAttribute('aria-pressed','false');
+    active.setAttribute('aria-pressed','true');
   }
+  table.onclick = ev => {
+    const tr = ev.target.closest('tbody tr');
+    if (tr) jump(tr.sectionRowIndex/4);
+  };
 
   function strip() {
     const canvas = $('plot');
@@ -329,8 +338,11 @@
     $('ray').value = ray + 1;
   }
 
+  let lastComparison;
   const paint = kit.painter(() => {
-    labels();
+    const key = scene===4 ? TRV.lang()+row() : null;
+    if (!key || key!==lastComparison) labels();
+    lastComparison = key;
     const t = clock.t;
     handle.hidden = scene!==0 || TRV.still;
     sc.active(scene!==4);
@@ -354,16 +366,11 @@
     if (press?.handle && press.moved) { ray = press.ray; paint(); }
     press = null;
   }
-  stage.addEventListener('wheel',ev => {
-    if (scene===4 || ev.target===handle) ev.stopImmediatePropagation();
-  },{capture:true,passive:true});
   stage.addEventListener('pointerdown',ev => {
-    if (scene===4) ev.stopImmediatePropagation();
+    if (scene!==0) return;
     if (press || !ev.isPrimary || ev.button!==0) return cancelPress();
-    if (scene!==0 && scene!==4) return;
     press = {id:ev.pointerId,x:ev.clientX,y:ev.clientY,handle:ev.target===handle,ray};
     if (press.handle) handle.setPointerCapture(ev.pointerId);
-    else if (scene===4 && ev.isTrusted) stage.setPointerCapture(ev.pointerId);
   },true);
   stage.onpointermove = ev => {
     if (press?.id!==ev.pointerId) return;
@@ -377,12 +384,7 @@
     if (press?.id!==ev.pointerId) return;
     const click = !press.moved && press.x===ev.clientX && press.y===ev.clientY;
     press = null;
-    if (!click) return;
-    if (scene===0) pickRay(ev);
-    if (scene===4 && grid) {
-      const j = 4-Math.floor(grid.invY(ev.clientY-cv.getBoundingClientRect().top));
-      if (j>=0 && j<5) jump(j/4);
-    }
+    if (click && scene===0) pickRay(ev);
   };
   stage.onpointercancel = stage.onlostpointercapture = cancelPress;
   handle.onkeydown = ev => {
@@ -409,6 +411,7 @@
     const p = presets[id];
     scene = ids.indexOf(id);
     stage.classList.toggle('still',scene===4);
+    table.hidden = scene!==4;
     stage.classList.toggle('telescope',scene===3);
     $('notation').hidden = scene!==2;
     $('rayControl').hidden = scene!==0;

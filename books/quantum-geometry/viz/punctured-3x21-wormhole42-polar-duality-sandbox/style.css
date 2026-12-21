@@ -12,6 +12,42 @@
 #stage .hud-bl { flex-wrap: wrap; }
 #stage.telescope .sub { white-space: pre-line; }
 #stage.telescope > canvas.fill { top: 62px; height: calc(100% - 88px); }
+#stage.still {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 12px 8px; gap: 6px;
+}
+#stage.still canvas { display: none; }
+#stage.still .hud-tl, #stage.still .hud-bl {
+  position: static; margin-inline: 10px; max-width: none;
+}
+#stage.still .hud-tl { grid-row: 1; }
+#stage.still .hud-bl { grid-row: 3; }
+#comparison {
+  grid-row: 2; width: 100%; height: 100%; table-layout: fixed; border-spacing: 3px;
+  font-size: 16px; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
+}
+#comparison :is(td, th) { padding: 1px; }
+#comparison tr > :nth-child(even) { color: var(--cyan); }
+#comparison tr > :is(:nth-child(3), :nth-child(5)) { color: var(--violet); }
+#comparison tbody :is(td, th) {
+  cursor: pointer; background: color-mix(in srgb, currentColor 7%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+#comparison tr:has([aria-pressed="true"]) > :is(td, th) {
+  color: var(--amber); background: color-mix(in srgb, currentColor 17%, transparent);
+  border-color: color-mix(in srgb, currentColor 62%, transparent);
+}
+#comparison button {
+  border: 0; padding: 0; width: 100%; background: transparent; color: inherit;
+  font: inherit; cursor: pointer; overflow-wrap: anywhere;
+}
+#comparison th:focus-within { outline: 2px solid var(--ink); }
+@container (max-width: 600px), (max-height: 300px) {
+  #comparison { font-size: 12px; border-spacing: 2px; }
+}
+@container (max-width: 400px) {
+  #comparison { font-size: 11px; }
+}
 #rows dd, #roNote, #drawer code { overflow-wrap: anywhere; }
 #rows > div:not(.key) dd { white-space: normal; }
 dl.ro .v dd { color: var(--violet); }
