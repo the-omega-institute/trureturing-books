@@ -155,13 +155,14 @@ async function layout(p, label, figure = false) {
       y1 = Math.max(y, y1);
     }
     const green = color => {
-      if (!color.startsWith('rgb')) return false;
+      if (!color.startsWith('rgb') && !color.startsWith('color(srgb')) return false;
       const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
-      return a > 0 && g > r + 20 && g > b + 20;
+      const threshold = color.startsWith('rgb') ? 20 : 20 / 255;
+      return a > 0 && g > Math.max(r, b) + threshold;
     };
-    const stray = [...document.querySelectorAll('body *:not(.lean, .lean *)')].filter(el => {
+    const stray = [...document.querySelectorAll('body *')].filter(el => {
       const s = getComputedStyle(el);
-      return [s.color, s.backgroundColor, s.borderColor].some(green);
+      return [s.color, s.backgroundColor, s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor].some(green);
     }).map(el => el.id || el.className);
     return { size: getComputedStyle(stage).containerType, visible, inside, stray,
       extent: Math.max(x1 - x0, y1 - y0) / 180,
@@ -214,6 +215,19 @@ async function handles(i) {
   const x = box.x + box.width / 2, y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
+  if (i === 0) {
+    for (const sign of [1, -1]) {
+      const values = [];
+      for (const dy of [0, 39, 40, 41, 80]) {
+        await page.mouse.move(x + sign * 40, y + sign * dy);
+        values.push(Number(await h.getAttribute('aria-valuenow')));
+      }
+      check('Continuous diagonal crossing ' + sign,
+        sign * (values[0] - 24) > 0 && values[2] === 24 && sign * (values[4] - 24) < 0 &&
+        values.slice(1).every((v, j) => sign * (values[j] - v) >= 0) && Math.abs(values[1] - values[3]) <= 1,
+        JSON.stringify(values));
+    }
+  }
   await page.mouse.move(x + 63, y, { steps: 4 });
   await page.mouse.up();
   await settle(page);
@@ -223,15 +237,16 @@ async function handles(i) {
 }
 
 async function interactions() {
-  const links = await page.locator('#drawer .lean:not(.model,.num,.argued,.open)').evaluateAll(boxes =>
-    boxes.map(box => [...box.querySelectorAll('[data-lean-gid]')].map(a => a.dataset.leanGid)));
-  eq('Lean groups and distinct GIDs', [links.map(group => group.length), new Set(links.flat()).size], [[8, 14], 22]);
-  eq('Evidence tiers', await page.locator('#drawer .lean .ok').allTextContents(),
-    ['NUM', 'MODEL', 'ARGUED', 'OPEN', 'LEAN ✓', 'LEAN ✓']);
+  eq('No theorem links', await page.locator('[data-lean-gid]').count(), 0);
+  eq('Evidence tiers', await page.locator('#drawer .lean').evaluateAll(boxes =>
+    boxes.map(box => [box.className, box.querySelector('.ok')?.textContent])),
+    [['lean num', 'NUM'], ['lean model', 'MODEL'], ['lean argued', 'ARGUED'], ['lean open', 'OPEN']]);
   check('Open problem identified', (await page.textContent('#drawer .lean.open')).includes('prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer'));
   eq('Card order', await page.locator('[data-preset]').evaluateAll(xs => xs.map(x => x.dataset.preset)), cards);
   for (const lang of ['zh', 'en']) {
     await click('[data-lang-set="' + lang + '"]');
+    eq(lang + ' standalone breadcrumb', await page.locator('header.top .crumb[href="../"]:visible').allInnerTexts(),
+      [lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
     const aria = await page.locator('#stage').evaluate(s => [s.getAttribute('role'), s.getAttribute('aria-keyshortcuts'),
       s.getAttribute('aria-label'), s.dataset.ariaEn]);
     eq(lang + ' stage ARIA', aria, ['region', 'a d w s + - r', lang === 'zh' ? '十二位动力学三维舞台' : '3D stage for twelve-bit dynamics', '3D stage for twelve-bit dynamics']);
@@ -305,6 +320,32 @@ async function interactions() {
   eq('Camera reset', await camera(page), home);
 }
 
+async function offscreenClock() {
+  const p = await T.open(BOOK, ID, '?embed=1', { viewport: { width: 390, height: 500 }, reducedMotion: 'reduce' });
+  await settle(p);
+  const before = await p.evaluate(() => {
+    const sc = window.TRV.solids[0];
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    return new Promise(resolve => {
+      const observer = new IntersectionObserver(([entry]) => {
+        observer.disconnect();
+        // Let the kit's own visibility observer finish parking the renderer first.
+        requestAnimationFrame(() => resolve([entry.isIntersecting, sc.parked(), sc.contexts, window.FEISTEL12_DEBUG.state.delta]));
+      });
+      observer.observe(sc.el);
+    });
+  });
+  const [visible, parked, contexts, delta] = before;
+  check('Embedded stage parks after scrolling away', !visible && parked && contexts > 0, JSON.stringify(before));
+  await p.locator('#step').evaluate(b => b.click());
+  await settle(p);
+  eq('Offscreen clock advances without recreating WebGL', await p.evaluate(() => {
+    const sc = window.TRV.solids[0];
+    return [window.FEISTEL12_DEBUG.state.delta, sc.parked(), sc.contexts];
+  }), [delta + 1, true, contexts]);
+  await p.context().close();
+}
+
 async function devices() {
   for (const [width, height, figure] of [[390, 844, false], [360, 500, true], [334, 500, true]]) {
     for (const lang of ['zh', 'en']) {
@@ -334,6 +375,7 @@ try {
   await settle(page);
   await arithmetic();
   await interactions();
+  await offscreenClock();
   await devices();
   check('No browser errors', !T.errors.length, T.errors.join('\n'));
 } catch (error) {

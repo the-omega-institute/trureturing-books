@@ -1,4 +1,5 @@
 body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
+.brand .crumb { text-transform: none; }
 .brand h1 { margin: 0; font: 700 23px/1.2 var(--font-display); letter-spacing: 0; }
 .brand .tagline, .status > span, .lab .note, .lab .tour .what, .ro dt { color: var(--muted); }
 .brand .tagline { margin: 0; }
@@ -61,7 +62,6 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 #drawer header { position: sticky; top: 0; background: var(--sheet); display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
 #drawer header h2 { margin: 0; font-size: 16px; }
 #drawer .lean { display: grid; grid-template-columns: auto minmax(0, 1fr); color: var(--muted); font-size: 13px; }
-#drawer .lean a { display: block; padding-block: 4px; }
 #drawer .lean.model { border-color: var(--line-hot); }
 #drawer .lean.model .ok { color: var(--ink); }
 @container (max-width: 530px) or (max-height: 420px) {

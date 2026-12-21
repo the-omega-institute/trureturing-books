@@ -483,7 +483,7 @@ function render(delta) {
     b.textContent = bit;
     b.setAttribute('aria-pressed', String(!!bit));
   }
-  sc.refresh();
+  paint();
 }
 const seeds = kit.chips($('seeds'), 'seed', value => {
   state.seed = Number(value);
@@ -537,7 +537,7 @@ handle.addEventListener('pointerdown', e => {
 handle.addEventListener('pointermove', e => {
   if (drag?.id !== e.pointerId) return;
   const dx = e.clientX - drag.x, dy = drag.y - e.clientY;
-  const distance = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+  const distance = dx + dy;
   seek(drag.delta + Math.round(90 * distance / stage.clientWidth));
 });
 handle.addEventListener('lostpointercapture', () => { drag = null; });
