@@ -10,7 +10,7 @@ Addressing this capstone question from [Appendix A.3, Table of Original Proposit
 
 ## 38.56.1 Why Seemingly Central Layers Dissolve in the Ontology: Bottom-Up Inductive Towers Versus Zero-Bit Coinductive Fixed Points {#sec-ch38-56-1}
 
-### 1. The Floor-Counter Dilemma of Bottom-Up Inductive Towers Versus the Zero-Bit Coinductive Fixed Point {#sec-ch38-56-1-1}
+### 38.56.1.1 The Floor-Counter Dilemma of Bottom-Up Inductive Towers Versus the Zero-Bit Coinductive Fixed Point {#sec-ch38-56-1-1}
 
 Intuition routinely mistakes fractal self-nesting for building a skyscraper because it conflates two opposite mathematical constructions in category theory and theoretical computer science -- **bottom-up inductive towers (initial algebras $\mu F$)** versus **top-down foundationless coinductive self-nesting (terminal coalgebras $\nu F$)**. In the single-pinhole polar chart `64 = 3 × 21 + 1 (42)` of [§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md), the `64` addresses of one `6-bit` shell split into `63` non-throat peripheral channel states $\mathbf{63} := \{0,\dots,63\}\setminus\{42\}$ and `1` wormhole continuation slot $X_{42}$ (quaternary $(2,2,2)_4$, binary $\mathtt{101010}_2 = \mathtt{0x2A}$), corresponding to the polynomial endofunctor $F(X) := \mathbf{63} \sqcup X_{42}$ on sets:
 
@@ -24,11 +24,11 @@ $$
 \end{aligned} \tag{38.56.1}
 $$
 
-### 2. UV–IR One-Sided Klein Closure: Origin-Free M-Shell Closed Rings and the 24-Bit Four-Shell Witness {#sec-ch38-56-1-2}
+### 38.56.1.2 UV–IR One-Sided Klein Closure: Origin-Free M-Shell Closed Rings and the 24-Bit Four-Shell Witness {#sec-ch38-56-1-2}
 
 While the unwrapped non-well-founded terminal coalgebra $\nu F$ (`MODEL`) already removes any bottom `Layer 0` floor by coinductive bisimilarity, incorporating the **ultraviolet–infrared (UV–IR) one-sided Klein throat closure** of [§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)–[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md) welds deep inward ultraviolet descent seamlessly back into far-field outward infrared expansion into a single closed ring possessing neither a starting floor nor a winding odometer. To keep epistemic scope transparent, we distinguish cleanly between **the unwrapped coinductive fixed point $\nu F$ alongside the general $M$-shell $6M$-bit closed Klein ring family $\mathcal{C}_{6M} \cong (\mathbb{B}^6)^M$ (`MODEL`, $M \ge 1$, approaching the unbounded coinductive limit as $M \to \infty$)** and **the explicit four-shell `24-bit` closed Klein ring $\mathcal{C}_{24}$ ($M = 4$, $6 \times 4 = 24\text{ bits}$, $2^{24} = 16{,}777{,}216$ states, `NUM`)** audited below: $\mathcal{C}_{24}$ is chosen strictly as an exhaustively verifiable four-shell finite arithmetic witness, never claiming that the entire physical cosmos is restricted to `24` bits!
 
-### 3. "Layer Count K Is Merely a Tick Mark on the Observer's Finite Ruler": Bitwidth Saturation and Residual Load {#sec-ch38-56-1-3}
+### 38.56.1.3 "Layer Count K Is Merely a Tick Mark on the Observer's Finite Ruler": Bitwidth Saturation and Residual Load {#sec-ch38-56-1-3}
 
 If the ontology itself has no layers, where did the nested depth parameter $K$ in earlier sections come from? **Counted depth $K$ is not an architectural floor plate of the cosmos, but a saturation tick mark on the finite $W$-bit register ruler carried by an embedded observer.** Resolving each independent `6-bit` transition shell consumes `6 bits` of working register capacity; on an $M$-shell closed ring $\mathcal{C}_{6M}$, an observer of bitwidth $W$ resolves at most $K_{\mathrm{shell}}(M, W) := \min\bigl(M, \lfloor W / 6\rfloor\bigr)$ shells, stalling at $K = \lfloor W / 6\rfloor$ not because nature hits an objective "Planck basement," but because the observer's register saturates:
 
@@ -45,7 +45,7 @@ On the four-shell witness ring $\mathcal{C}_{24}$, observers holding $W = 6, 12,
 
 ## 38.56.2 Co-Origin of Time and Layers: Two Orthogonal Slices of a Timeless Fixed Ensemble by a Finite Window {#sec-ch38-56-2}
 
-### 1. The 24-Bit Four-Shell One-Sided Klein Witness Ring, Involution Fixed Set, and Eight-State Timeless Orbit {#sec-ch38-56-2-1}
+### 38.56.2.1 The 24-Bit Four-Shell One-Sided Klein Witness Ring, Involution Fixed Set, and Eight-State Timeless Orbit {#sec-ch38-56-2-1}
 
 We now demonstrate by float-free bitwise arithmetic on $\mathcal{C}_{24}$ how **apparent temporal flow and apparent layer hierarchy emerge hand in hand from one globally motionless, layerless ensemble**. Pack four `6-bit` shells $(s_0, s_1, s_2, s_3) \in \{0,\dots,63\}^4$ into a single `24-bit` word $w_{24} := \sum_{r=0}^3 s_r\,2^{6r} \in \{0,\dots,2^{24}-1\}$ ($s_r = \lfloor w_{24}/2^{6r}\rfloor \bmod 64$). Writing each `6-bit` shell in three-axis base `4` as $s = \sum_{i=0}^2 q_i 4^i$ with 2-bit axis pairs $q_i = 2g_i + p_i$ ($g_i, p_i \in \{0,1\}$), define the **three-axis Klein two-ended involution** $\kappa_6 : \{0,\dots,63\} \to \{0,\dots,63\}$ sending $(g_i, p_i) \mapsto (1 - p_i, 1 - g_i)$ on every axis (`0 <-> 3`, `1 -> 1`, `2 -> 2`). Exhaustive `64`-state evaluation verifies $\kappa_6^2 = \mathrm{id}_{64}$, complementary Hamming weight $\operatorname{wt}_{\mathrm{H}}(s) + \operatorname{wt}_{\mathrm{H}}(\kappa_6(s)) = 6$, and pointwise fixed set $\operatorname{Fix}(\kappa_6) = \{1, 2\}_4^3 = \{21, 22, 25, 26, 37, 38, 41, 42\}$ (`2^3 = 8` off-diagonal transition states) -- among which wormhole throat **`42 = (2,2,2)₄ = 101010₂`** is the unique isotropic state also fixed by the `42`-centered $120^\circ$ ($\mathbb{F}_4^\times$) Galois rotation of [§39.18](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md), making the four-shell wormhole spine $(42, 42, 42, 42) = \mathtt{0xAAAAAA}$ (decimal `11,184,810`) a strict fixed point of the **cross-scale gauge shift** $\mathcal{S}_{24}(s_0, s_1, s_2, s_3) := \bigl(s_1, s_2, s_3, \kappa_6(s_0)\bigr)$ ($\mathcal{S}_{24}^8 = \mathrm{id}_{2^{24}}$, `NUM`):
 
@@ -60,7 +60,7 @@ $$
 
 Generated from seed $w_{24}(0, 1, 2, 43) = \mathtt{0xAC2040}$ (`11,280,448`), this `8`-element closed orbit $\Omega_{\mathrm{timeless}}$ obeys four exact **timeless and layerless invariants** (`NUM`): (1) **zero global evolution**: as a subset of $\mathcal{C}_{24}$, $\mathcal{S}_{24}(\Omega_{\mathrm{timeless}}) = \Omega_{\mathrm{timeless}}$ undergoes zero collective change; (2) **identical shell marginals (layerlessness)**: every shell slot $r \in \{0, 1, 2, 3\}$ projects onto the exact same `8`-state marginal $\Sigma_8 := \{0, 1, 2, 40, 43, 61, 62, 63\}$ with uniform weight $1/8$, leaving zero statistical signature distinguishing "Shell `0`" from "Shell `3`"; (3) **zero XOR drift and closed-loop zero holonomy**: every shell has identical marginal XOR $0\oplus 1\oplus 2\oplus 43\oplus 63\oplus 61\oplus 62\oplus 40 = 60 = \mathtt{0x3C}$ (packed ensemble XOR $\mathtt{0xF3CF3C}$), so pairwise cross-shell XOR discrepancy $60\oplus 60 = 0$, four-shell parity $\bigoplus_{r=0}^3 60 = 0$, closed-loop eight-step transition XOR $\bigoplus_{m=0}^7 \bigl(w_{24}^{(m)}\oplus w_{24}^{((m+1)\bmod 8)}\bigr) = \mathtt{0x000000}$, and ensemble gauge-shift XOR drift $\mathtt{0xF3CF3C}\oplus\mathtt{0xF3CF3C} = \mathtt{0x000000}$ all vanish identically; and (4) **exact half-filling**: across all $8 \times 24 = 192$ bits of $\Omega_{\mathrm{timeless}}$, each shell contributes $0+1+1+2+4+5+5+6 = \mathbf{24}$ ones, totaling **$96 / 192$ active bits (exact half-filling $1/2$)**.
 
-### 2. Discrete Page–Wootters Conditioning on a 12-Bit Window: Eight-Beat Relational Time From a Static Ensemble {#sec-ch38-56-2-2}
+### 38.56.2.2 Discrete Page–Wootters Conditioning on a 12-Bit Window: Eight-Beat Relational Time From a Static Ensemble {#sec-ch38-56-2-2}
 
 If $\Omega_{\mathrm{timeless}}$ is globally stationary, why does an embedded observer experience an unstoppable stream of time? Consider a bounded observer whose `12-bit` window $\Pi_{12}(w_{24}) := (s_0, s_1)$ spans only two adjacent shells while leaving $(s_2, s_3)$ (`12` bits) unread. Unable to hold the `24-bit` closed loop at once, the observer uses its local shell $s_0 \in \Sigma_8$ as an internal phase reference and conditions $\Omega_{\mathrm{timeless}}$ on each reading $s_0 = c$ to read out neighbor shell $s_1(c)$ (`NUM`):
 
@@ -74,7 +74,7 @@ $$
 
 Note the exact division of roles (`NUM` vs. `MODEL`): static conditioning on the unordered set $\Omega_{\mathrm{timeless}}$ yields the phase-indexed correlation bijection $c \mapsto s_1(c)$ obeying $s_1(c) \neq c$ on all `8 / 8` phases, whereas the directed `8`-beat sequential ordering $[1 \to 2 \to 43 \to 63 \to 61 \to 62 \to 40 \to 0]$ arises from stepping the reference phase along the cyclic cross-scale gauge shift $\mathcal{S}_{24}$ (furnishing a finite-register discrete analogue of timeless Wheeler–DeWitt states and Page–Wootters relational conditioning, `MODEL`).
 
-### 3. The Fixed-Bitwidth Layer–Time Conservation Law (3 · K · H = W) and Three-Regime Window Comparison {#sec-ch38-56-2-3}
+### 38.56.2.3 The Fixed-Bitwidth Layer–Time Conservation Law (3 · K · H = W) and Three-Regime Window Comparison {#sec-ch38-56-2-3}
 
 One and the same fixed-bitwidth working register $W$ locks an observer's simultaneously tracked **layer depth $K$** and retained **temporal frame horizon $H$** into an exact reciprocal trade-off. Because each 3D spatial octant frame occupies `3 bits` ($\mathbb{B}^3$, $2^3 = 8$ corners; [§38.12](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md), [§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)), partitioning a $W$-bit register rectangularly across $K$ tracked nested layers with $H$ sequential `3-bit` history frames per layer enforces the bitwidth conservation law (`NUM`):
 
