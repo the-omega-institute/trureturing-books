@@ -511,8 +511,8 @@ function mount() {
     notes:Object.fromEntries(PRESETS.map(id => [id,experiments[id].note])),
     onPick(id) {
       clock.pause();
-      const {view:[yaw,pitch],still}=experiments[id];
-      Object.assign(sc.cam,{yaw,pitch,zoom:1});
+      const {view,still}=experiments[id];
+      sc.view(view,0);
       Object.assign(state,{preset:id,t:still,u:2,v:3});
       fields.forEach((f,i) => f.set(i+2));
       clock.rate=looping(id) ? 0.36 : 0.22;
@@ -544,10 +544,8 @@ function mount() {
     }
   });
   const move = (yaw,pitch,zoom=1) => () => {
-    sc.cam.yaw+=yaw;
-    sc.cam.pitch=kit.clamp(sc.cam.pitch+pitch,-1.5,1.5);
-    sc.cam.zoom=kit.clamp(sc.cam.zoom*zoom,0.6,2.6);
-    sc.refresh();
+    sc.view([sc.cam.yaw+yaw,kit.clamp(sc.cam.pitch+pitch,-1.5,1.5),
+      kit.clamp(sc.cam.zoom*zoom,0.6,2.6)],0);
   };
   kit.keys({a:move(-0.12,0),d:move(0.12,0),w:move(0,0.12),s:move(0,-0.12),
     '+':move(0,0,1.1),'=':move(0,0,1.1),'-':move(0,0,1/1.1),

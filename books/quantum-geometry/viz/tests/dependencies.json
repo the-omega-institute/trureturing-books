@@ -5241,7 +5241,7 @@
       "tools/tbook/paths.py",
       "tools/tbook/summary.py",
       "tools/tbook/viz.py",
-      "@lean-links"
+      "trureturing.lock.json"
     ],
     "oksg-falsifiable-physical-predictions-sandbox.test.mjs": [
       "@citations",

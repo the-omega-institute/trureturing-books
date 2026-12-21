@@ -284,6 +284,16 @@ async function controls(T,lang) {
   assert.ok((await camera()).pitch>after.pitch);
   await press('#stage','-');
   assert.ok((await camera()).zoom<after.zoom);
+  await choose(1);
+  await press('#stage','a');
+  await p.evaluate(key => {
+    document.getElementById('resetView').click();
+    document.querySelector('[data-preset="'+key+'"]').click();
+  },presets[4]);
+  await settle(p);
+  const chairView=await camera();
+  assert.ok(Math.abs(chairView.yaw+2.35)<1e-9 && Math.abs(chairView.pitch-0.60)<1e-9 &&
+    chairView.zoom===1,'Chair7 view after interrupting a Cayley reset '+JSON.stringify(chairView));
   for (const [i,preset] of presets.entries()) {
     await choose(i);
     await settle(p);

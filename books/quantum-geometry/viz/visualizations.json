@@ -18760,8 +18760,7 @@
         {
           "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
         }
-      ],
-      "capture_lock": "links"
+      ]
     }
   ]
 }
