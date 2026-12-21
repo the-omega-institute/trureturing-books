@@ -19250,6 +19250,51 @@
       "capture_lock": "links"
     },
     {
+      "id": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox",
+      "code": "OMEGA//ENDOGENOUS-AI-42",
+      "title": "内生非浮点 AI 喉口 42 兰道尔学习",
+      "title_en": "Endogenous non-float AI throat 42 Landauer learning",
+      "summary": "检视 96 字节双层 6-LUT，比较冷环和全 1 环的学习轨迹。第 16 拍冷环 R₄₈ = 0x140CA，置位权重为 6（NUM）。参数静质量与兰道尔热耗散属于模型诠释（MODEL）。",
+      "summary_en": "Inspect a 96-byte two-layer 6-LUT and compare cold and all-ones rings. At tick 16 the cold ring stores R₄₈ = 0x140CA with Hamming weight 6 (NUM). Parameter rest mass and Landauer heat dissipation are model interpretations (MODEL).",
+      "path": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/",
+      "thumbnail": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.55",
+      "presets": [
+        "exogenous-float-vs-endogenous-throat42-rest-mass",
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76",
+        "subfractal-6lut-sequence-cortex-system1-vs-system2",
+        "thermal-death-radiation-bath-learning-blockade",
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector"
+      ],
+      "preset_titles": {
+        "exogenous-float-vs-endogenous-throat42-rest-mass": {"zh": "浮点外置与喉口参数静质量", "en": "Exogenous float vs throat rest mass"},
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76": {"zh": "十六拍可逆惊奇学习", "en": "Sixteen-tick reversible learning"},
+        "subfractal-6lut-sequence-cortex-system1-vs-system2": {"zh": "6-LUT 子喉口序列皮层", "en": "6-LUT subfractal cortex"},
+        "thermal-death-radiation-bath-learning-blockade": {"zh": "热寂辐射浴学习封锁", "en": "Thermal-death learning blockade"},
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector": {"zh": "非浮点三值同构检视", "en": "Non-float ternary isomorphism"}
+      },
+      "tags": ["非浮点", "主动推断", "兰道尔热", "6-LUT"],
+      "tags_en": ["Non-float", "Active inference", "Landauer heat", "6-LUT"],
+      "theory": [
+        {
+          "label": "§38.55",
+          "label_en": "§38.55",
+          "href": "../zh/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html",
+          "href_en": "../en/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html"
+        },
+        {
+          "label": "A213",
+          "label_en": "A213",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "punctured-3x21-wormhole42-polar-duality-sandbox",
       "code": "OMEGA//WORMHOLE-42-POLAR",
       "title": "42 号针孔与穿孔极坐标",
