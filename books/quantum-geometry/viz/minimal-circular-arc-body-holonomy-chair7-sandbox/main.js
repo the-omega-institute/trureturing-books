@@ -98,7 +98,7 @@ const experiments = {
   },
   [cascade]: {
     title:['两弧合成球面点','Two arcs, one point'], view:[2.08,0.83], still:1,
-    note:['第一弧定半径 D，第二弧在截面上定 B、C。','The first arc sets D. The second splits D into B and C.'],
+    note:['第一弧定半径 D/R，第二弧定分量 B/R、C/R。','The first arc sets D/R. The second splits it into B/R and C/R.'],
     legend:[['cy','子午弧','Meridian'],['mg','截面弧','Slice'],['am','球面点','Point']],
     model:['图中以 R 为单位。琥珀点沿圆滑动，整数读数对应终点。','The drawing uses radius R as one unit. The amber point traces the two arcs to the integer endpoint.']
   },
@@ -285,7 +285,8 @@ function audit({preset,t,u,v},L) {
     const V=shell.poles.length, E=shell.edges.length, F=shell.cells.length;
     return {
       hero:t===0 ? '8 − 12 + 6 = 2' : t===1 ? V+' − '+E+' + '+F+' = '+shell.chi : 'λ = '+t.toFixed(2),
-      sub:t===0 ? 'V = 8   E = 12   F = 6' : t===1 ? 'V = 6   E = 12   F = 8' : 'λ = '+t.toFixed(2),
+      sub:t===0 ? '8 − 12 + 6 = 2' : t===1 ? '6 − 12 + 8 = 2' : 'MODEL · λ = '+t.toFixed(2),
+      comparison:'Ω = π/2 · χ(RP²) = 1 · χ(K₁₆) = 0 · ℚ[η]/(η³)',
       rows:[
         [L('立方体 · 平直面','Cube · flat faces'),'[−1,1]³ · K = 0'],
         [L('球面 · 三条大圆','Sphere · three great circles'),'XY, YZ, ZX · 12 × 90°'],
@@ -298,14 +299,16 @@ function audit({preset,t,u,v},L) {
   if (preset===cascade) {
     const {tuple:values,meridian,slice,sphere} = cayley(u,v);
     const [,,,D,R] = values;
-    return {hero:tuple(values),sub:'u = '+u+'   v = '+v+'   R = '+R,
+    return {hero:tuple(values),sub:'(u,v) = ('+u+','+v+') · '+L('终点','Endpoint')+' (A,B,C,D,R)\n'+tuple(values),
+      comparison:TRV.shot ? samples.map(pair => tuple(pair)+' → '+tuple(cayley(...pair).tuple)).join('\n') : '',
       rows:[['A² + D² = R²',meridian+' = '+R*R],['B² + C² = D²',slice+' = '+D*D],
         ['A² + B² + C² = R²',sphere+' = '+R*R]],
-      why:L('读数顺序为 (A, B, C, D, R)。球面点 P 的坐标是 (A, B, C)/R。','The tuple lists (A, B, C, D, R). The point P on the unit sphere is (A, B, C)/R.')};
+      why:L('读数顺序为 (A, B, C, D, R)。终点 t = 1 的 P 坐标是 (A, B, C)/R；中途琥珀点沿图中的两段弧插值。','The tuple lists (A, B, C, D, R). At endpoint t = 1, P is (A, B, C)/R. During playback the amber point interpolates along the two displayed arcs.')};
   }
   if (preset===vector) {
     const {w,inner,outer,angle} = transport(n);
-    return {hero:'w'+n+' = '+tuple(w),sub:'+X → +Y → +Z → +X',
+    return {hero:'w'+n+' = '+tuple(w),sub:'+X → +Y → +Z → +X · w'+n+' = '+tuple(w),
+      comparison:'w₀ · w'+n+' = '+inner+' · w₀ × w'+n+' = '+tuple(outer),
       rows:[[L('完整圈数','Completed loops'),'N = '+n+'  ·  '+signed(angle)+'°'],
         [L('起始切向量','Initial tangent'),'w₀ = '+tuple(Y)],['w₀ · w'+n,inner],['w₀ × w'+n,tuple(outer)],
         [L('每弧局部转角','Local turn along each arc'),'0°']],
@@ -313,11 +316,12 @@ function audit({preset,t,u,v},L) {
   }
   if (preset===spin) {
     const {q,norm2,loop,circle} = spinor(n);
-    return {hero:'q^'+n+' = '+quaternion(loop),sub:'N = '+n+'  ·  '+90*n+'°  ·  q^'+n+' = '+quaternion(loop),
+    return {hero:'q^'+n+' = '+quaternion(loop),sub:L('完整圈数','Completed loops')+' '+n+' · q^'+n+' = '+quaternion(loop),
+      comparison:90*n+'° · '+45*n+'° · (1+k)^'+n+' = '+quaternion(circle),
       rows:[['(1+j)(1+i)(1+k)','q = 2(1+i) = '+tuple(q)],
         [L('平方范数与单位旋子','Squared norm and unit rotor'),norm2+'  ·  (1+i)/√2'],
-        [L('向量转角','Vector angle'),90*n+'°'],
-        [L('旋子相位','Spinor phase'),45*n+'°'+(n%4===0 ? '  ·  '+signed(Math.sign(loop[0])) : '')],
+        [L('整圈向量转角','Vector angle after completed loops'),90*n+'°'],
+        [L('整圈旋子相位','Spinor phase after completed loops'),45*n+'°'+(n%4===0 ? '  ·  '+signed(Math.sign(loop[0])) : '')],
         [L('单圆对照','Single circle'),'(1+k)^'+n+' = '+quaternion(circle)]],
       why:L('单位旋子的阶为 8。转过 360° 后向量已复原，旋子仍差一个负号。','The unit rotor has order 8. At 360° the vector has returned, but the spinor has changed sign.')};
   }
@@ -325,7 +329,8 @@ function audit({preset,t,u,v},L) {
   const incidences = body.edges.reduce((sum,edge) => sum+edge.incidence,0);
   const arcs = n => n+L(' 条弧',' arcs');
   return {hero:body.edges.length+' = '+body.rank+' + '+body.nullity,
-    sub:open ? '42 = (2,2,2)₄   ·   3 + 9' : 'S²   ·   0 + 12',
+    sub:'χ = '+body.chi+' · '+body.cells.length+' × 3 = '+incidences+' · 12 = '+body.rank+' + '+body.nullity,
+    comparison:open ? 'MODEL · π_macro · '+L('秩 3 · 零度 9','Rank 3 · Nullity 9') : '∂₂[S_oct] = 0',
     rows:[[L('球面片数','Spherical cells'),body.cells.length+'  ·  χ = '+body.chi],
       [L('单侧关联','Single incidence'),arcs(body.rank)+' · inc = 1 (mod 2)'],
       [L('双侧关联','Double incidence'),arcs(body.nullity)+' · inc = 2 ≡ 0 (mod 2)'],
@@ -354,6 +359,8 @@ function mount() {
   const options = {canvas:$('cv'), onChange:() => paint()};
   const sc = kit.solid(stage,options);
   const handle = $('stageHandle');
+  const source=document.querySelector('[data-axiom-free] a[data-lean-gid]');
+  $('revision').textContent=source.href.match(/\/blob\/([a-f0-9]{40})\//)?.[1] || '—';
   const paint = kit.painter(() => {
     const h = stage.clientHeight, w = stage.clientWidth;
     const top = TRV.thumbMode ? 0 : title.parentNode.offsetTop+title.parentNode.offsetHeight;
@@ -389,18 +396,26 @@ function mount() {
   // Scrub relative to the press. Several loop counts project onto the same point.
   function parameter() {
     if (state.preset===chair) return $('puncture');
+    if (state.preset===cascade && TRV.figure) return $('stops');
     if (state.preset===cascade) return $('u');
     return $(looping(state.preset) ? 'loops' : 'lambda');
   }
   function adjust(input,value) {
     if (input===$('puncture')) seek(value>=0.5 ? 1 : 0);
+    else if (input===$('stops')) selectSample(samples[kit.clamp(Math.round(value),0,samples.length-1)]);
     else {
       input.valueAsNumber=value;
       input.dispatchEvent(new Event('input',{bubbles:true}));
     }
   }
-  const current = input => input.valueAsNumber ?? Number(state.t>=0.5);
-  const maximum = input => Number(input.max || 1);
+  function selectSample(pair) {
+    [state.u,state.v]=pair;
+    fields.forEach((field,i) => field.set(pair[i]));
+    seek(1);
+  }
+  const current = input => input===$('stops') ? samples.findIndex(([u,v]) => state.u===u && state.v===v) :
+    input.valueAsNumber ?? Number(state.t>=0.5);
+  const maximum = input => input===$('stops') ? samples.length-1 : Number(input.max || 1);
   handle.addEventListener('keydown',event => {
     const input=parameter(), step=Number(input.step || 1);
     const values={Home:0,End:maximum(input),ArrowLeft:current(input)-step,ArrowDown:current(input)-step,
@@ -447,6 +462,7 @@ function mount() {
         legend.children[0].hidden=legend.children[2].hidden=t<0.5;
       }
       $('stageSub').textContent=data.sub;
+      $('comparison').textContent=data.comparison || '';
       $('hero').textContent=data.hero;
       $('explain').textContent=data.why;
       $('readouts').replaceChildren(...data.rows.map(([label,value]) => {
@@ -482,11 +498,8 @@ function mount() {
       button.type='button';
       button.append(node('small',result));
       button.onclick=() => {
-        if (preset===cascade) {
-          [state.u,state.v]=value;
-          fields.forEach((f,i) => f.set(value[i]));
-          seek(1);
-        } else seek(value);
+        if (preset===cascade) selectSample(value);
+        else seek(value);
       };
       return button;
     }));

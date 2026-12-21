@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { cjkLeftovers, openStill, overflowX, session, settle, stageFirstChecks, stageView, until } from '../../../../tools/node/viz-testkit.mjs';
-import { readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
+import { readLock, readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
 import { boundary, cayley, frame, skeleton, spinor, transport } from '../minimal-circular-arc-body-holonomy-chair7-sandbox/main.js';
 
 const book = 'quantum-geometry';
@@ -119,6 +119,15 @@ async function inkBounds(page) {
   });
 }
 
+async function citedReadouts(page,i) {
+  const hud=page.locator('#stage .hud-tl');
+  assert.ok(await hud.isVisible());
+  const text=await hud.innerText();
+  assert.ok(text.includes(answers[i]),text);
+  const detail=['χ(RP²) = 1 · χ(K₁₆) = 0 · ℚ[η]/(η³)','(A,B,C,D,R)','w₀ × w1 = (1, 0, 0)','(1+k)^4 = −4','7 × 3 = 21'];
+  assert.ok(text.includes(detail[i]),text);
+}
+
 async function narrow(T,lang,width) {
   const page=await T.newPage();
   await page.setViewportSize({width,height:500});
@@ -127,6 +136,16 @@ async function narrow(T,lang,width) {
     await page.evaluate(() => document.fonts.ready);
     await settle(page);
     assert.equal(await page.locator('[data-preset][aria-pressed=true]').getAttribute('data-preset'),preset);
+    await citedReadouts(page,presets.indexOf(preset));
+    if (preset===presets[1]) {
+      for (const [j,[u,v,expected]] of examples.entries()) {
+        await page.locator('#stageHandle').press(j ? 'ArrowRight' : 'Home');
+        const visible=await page.innerText('#stageSub');
+        assert.ok(visible.includes('('+u+','+v+')') && visible.includes('('+expected.join(', ')+')'),visible);
+      }
+      await page.locator('#stageHandle').press('ArrowLeft');
+      await settle(page);
+    }
     if (lang==='en') assert.deepEqual(await cjkLeftovers(page),[]);
     for (const scale of [1,1.18]) {
       if (scale>1) {
@@ -168,6 +187,10 @@ async function drawerChecks(T,p,lang) {
     assert.doesNotMatch(await p.innerText('body'),/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/u);
   }
   const gids=entry.lean.map(ref => ref.gid);
+  const lock=readLock();
+  assert.equal(await dialog.locator('#revision').innerText(),lock.commit);
+  assert.match(await dialog.locator('#measurement').innerText(),lang==='en' ? /official Lean backend/ : /官方 Lean 后端/);
+  for (const gid of gids.slice(0,8)) assert.deepEqual(lock.declarations[gid].axioms,[],gid);
   assert.equal(gids.length,22);
   assert.equal(new Set(gids).size,22);
   for (const [kind,color] of Object.entries({num:'cyan',model:'amber',argued:'violet',open:'warn'})) {
@@ -223,7 +246,9 @@ async function phoneAndStills(T,lang) {
     assert.equal(await p.innerText('#hero'),answers[i]);
     if (lang==='en') assert.deepEqual(await cjkLeftovers(p),[]);
     const still=await openStill(T,book,id,preset,lang);
-    assert.equal(await still.textContent('#hero'),answers[i]);
+    await citedReadouts(still,i);
+    if (i===1) assert.deepEqual((await still.innerText('#comparison')).split('\n'),
+      examples.map(([u,v,tuple]) => '('+u+', '+v+') → ('+tuple.join(', ')+')'));
     if (lang==='en') assert.deepEqual(await cjkLeftovers(still),[]);
     assert.ok(await still.isHidden('#stageHandle'));
     await still.context().close();
@@ -304,6 +329,8 @@ async function controls(T,lang) {
   await press('#lambda','ArrowRight');
   assert.equal(await hero(),'λ = 0.01');
   await choose(1);
+  await p.locator('#lam').press('Home');
+  assert.match(await p.innerText('#explain'),lang==='en' ? /At endpoint t = 1.*interpolates/ : /终点 t = 1.*中途/);
   for (const [i,[,,expected]] of examples.entries()) {
     await p.locator('#stops button').nth(i).click();
     assert.equal(await hero(),'('+expected.join(', ')+')');

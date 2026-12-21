@@ -50,7 +50,11 @@
     <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="三维极小圆弧体交互舞台（WASD 旋转，加减号缩放，R 复位）" data-aria-en="Interactive 3D minimal circular-arc body stage (WASD orbit, plus or minus zoom, R reset)" aria-keyshortcuts="a d w s + - r">
       <canvas class="fill" id="cv" role="img" aria-label="可旋转的极小圆弧体" data-aria-en="Rotatable minimal circular-arc body"></canvas>
       <button class="handle" type="button" id="stageHandle" aria-label="拖动或用方向键调节当前几何参数" data-aria-en="Drag or use arrow keys to adjust current geometric parameter"></button>
-      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
+      <div class="hud-tl">
+        <strong class="big" id="stageTitle"></strong>
+        <span class="sub" id="stageSub"></span>
+        <span class="sub" id="comparison"></span>
+      </div>
       <div class="hud-bl" id="legend"></div>
     </div>
     <div class="tour" id="tour">
@@ -100,7 +104,7 @@
       <span class="en">Chapter <a href="../../en/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.html#sec-ch29-minimal-circular-arc-body-oksg-skeleton-holonomy-chair7" target="_top">§29.14</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A208</a></span>
     </p>
     <p><span class="zh">本页是数值实验，不是证明。</span><span class="en">This numerical experiment is not a proof.</span></p>
-    <div class="lean num"><span class="ok">NUM</span><span class="zh">两次凯莱变换给出整数坐标。先以 u 确定轴向坐标 A 和截面半径 D，再以 v 将 D 分解为 B 和 C。</span><span class="en">Two Cayley maps give integer coordinates. The first sets the axial coordinate A and slice radius D. The second resolves D into B and C.</span></div>
+    <div class="lean num"><span class="ok">NUM</span><span class="zh">u 确定 A/R 与截面半径 D/R，v 决定半径在 B/R、C/R 两轴上的分量。整数共用尺度 R。</span><span class="en">The first map sets A/R and the slice radius D/R from u. The second uses v to resolve D/R into B/R and C/R. Both parameters determine the common scale R.</span></div>
     <p><code>(A, B, C, D, R) = ((1−u²)(1+v²), 2u(1−v²), 4uv, 2u(1+v²), (1+u²)(1+v²))</code></p>
     <p><span class="zh">二阶截断 ℚ[η]/(η³) 只保留 1、η、η² 项。球面每个八分体有三个直角，角超为 3π/2 − π = π/2。</span><span class="en">The 2-jet cutoff ℚ[η]/(η³) keeps only 1, η and η². Each spherical octant has three right angles, giving excess 3π/2 − π = π/2.</span></p>
     <p><span class="zh">平行移动依次绕 Z、X、Y 轴转动。每段上切向量的导数沿球面法向，因此切平面内的局部转角为零。</span><span class="en">Transport rotates about Z, X and Y in sequence. On each arc the derivative of the vector is normal to the sphere, so its local turn in the tangent plane is zero.</span></p>
@@ -124,6 +128,7 @@
       <span class="en">Three questions remain open. Can nested Chair7 cells recover the continuum Regge–Yang–Mills action? Can chiral fermions cross the three-arc collar without fermion doubling? Can the 3 + 9 split predict how gauge couplings run without free parameters?</span>
     </div>
     <p><span class="zh">§29.14 引用的 22 项结构基线各自只证明其前提下的数学陈述。它们不验证本页的数值实验或物理模型。</span><span class="en">Each of the 22 structural baselines cited in §29.14 establishes only its own mathematical statement under its stated assumptions. These results do not certify the simulations or physical models on this page.</span></p>
+    <p id="measurement"><span class="zh">以下八条声明的官方 Lean 后端测量均为零公理。依据为 trureturing 所钉提交的 D5 冻结记录</span><span class="en">The official Lean backend records an empty axiom list for each of the next eight declarations. The D5 measurements come from the pinned trureturing revision</span> <code>declarations[].axioms</code> · <code id="revision"></code></p>
     <div class="lean" data-axiom-free>
       <span class="ok">LEAN ✓</span>
       <div>
