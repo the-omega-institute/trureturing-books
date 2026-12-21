@@ -59,6 +59,8 @@
 47. 拟议的非冯·诺依曼空间代数架构将这些部件串联起来。相同输入顺序下，真值字精确等于逻辑 `6-LUT` 的 `INIT`。FPGA 集成与物理网格仍属 `OPEN`。 [§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
 48. 把一个粗格分成每边两个小格，怎样才算它亮了？在每轴两个粗格的无墙网格里，初始时各块要么全亮，要么全暗。亮格保持点亮，光每步传给共面邻格。细格走两步，只计整块全亮的区域，恰好得到粗格走一步的结果。 [§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
 49. 在首尾相接的六个格子上，逐一算出规则 110 的每种初态走一步会到哪里，就能找出哪些状态没有前驱，哪些状态最终进入同一个循环。 [§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
+50. 归还环绕 `bit 42 = (2,2,2)` 的 `7-bit` 领口砖将 `ChairTile64` 剖分为三条 `21-bit` 正交信道加单一针孔（`64 = 3 × 21 + 1`），使 `(2 × 2)³` 笛卡尔标架对偶配对 $\mathbb{PG}(2,\mathbb{F}_4)$ 二十一光纤极图卡与十层脊 `0x0AAAAAAAAAAAAAAA`（`NUM` / `MODEL`）。 [§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
+51. 纯 `(2, ·³)` 四项余积展开式 $42 = 2^3 \times 2 + 2^{2^2} + 2^3 + 2 = 16 + 16 + 8 + 2$ 消去外来素数 `5`，借 $2^d \times 2 = 2^{2^2}$ 唯一锁定三维 $d = 3$，并以 `bits 0..41`（`0x000003FFFFFFFFFF`）加 `1` 直抵虫洞 `bit 42`（`NUM` / `MODEL`）。 [§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
 
 ::: {.figure src="ch38-overview"}
 **图 38。全域无底物自指恒等、黄金切投无相邻一序列与圆周平方双覆叠提升。** 第 I 栏，灰色的指针寄存器 `ptr` 与它和内存之间的虚线隔墙被划掉，每一格 $p$ 都有一支青色箭头离开它又回到它自己——全域 `p ≡ *p`；第 II 栏，琥珀色的刀周围的淡青带子里亮着一串青色格点，带子外什么也没有，这些点投到刀上排成的长短段，短段记 $1$、长段记 $0$，没有相邻的 `11`；第 III 栏，下面的青色箭头在底圈 $z$ 上从 $1$ 出发绕满一整圈，上面紫色的唯一提升从 $w = +1$ 出发只走了半圈，停在 $-1$，两圈之间是平方映射 $z = w^2$。第 I、II 栏是本章模型诠释（`MODEL`）的示意；第 III 栏是 [@thm-ch39-double-cover-no-section-and-720-lift] 第 2 款（`LEAN ✓`），走满 $720^\circ$ 的情形见 §38.3 的实验卡。
@@ -115,3 +117,5 @@
 - [38.47 迈向非冯·诺依曼空间代数计算机体系结构：五项架构对照、`OQR-0` 真值字与逻辑 `6-LUT` `INIT`（`0x82D7D7D77D282828`）及拟议的无 `PC` `ChairTile64` 网格](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
 - [38.48 分形即同构多速率计算层级：消除“层间翻译税”的尺度无关算子、bit 42 无指针跨层升降梯、1 : 2 时空重整化交换律与四层 4096 空间按需聚焦](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
 - [38.49 超越经典元胞自动机：分形同像原胞自动机与六格闭合环 Rule 110 单拍后继表求值及相空间解析](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
+- [38.50 单孔虫洞极限 64 = 3 × 21 + 1（42）与穿孔射影极坐标对偶（MODEL）：九座 Chair7 锁孔、PG(2, 𝔽₄) 二十一光纤、十层虫洞脊 0x0AAAAAAAAAAAAAAA 与 2³ + 1 = 3² 奇因子桥](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
+- [38.51 纯 (2, ·³) 四项余积展开式 42 = 2³ × 2 + 2^(2²) + 2³ + 2（MODEL）：消去外来素数 5、d = 3 代码—物质容量锁合与 ChairTile64 直抵 bit 42 的前置阶梯](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
