@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//FORMULA-42 · Carry staircase">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//FORMULA-42 · 进位阶梯</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="formula42-bare-coproduct-and-staircase-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>FORMULA-42</h1>
+      <p class="tagline"><span class="zh">四块拼满低 42 位，再加一就只亮第 42 位。</span><span class="en">Four blocks fill the lowest 42 bits. Add one and only bit 42 lights up.</span></p>
+    </div>
+    <div class="status"><span>§38.51</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button data-lang-set="zh" aria-label="简体中文">ZH</button><button data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="deck">
+    <section class="panel sec">
+      <h2><span class="zh">实验</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="four-term-coproduct-assembly-42" aria-pressed="false">
+          <span class="code">01 / 16 + 16 + 8 + 2</span><span class="cn zh">四块拼出 42</span><span class="cn en">Assemble four blocks</span>
+        </button>
+        <button class="preset" data-preset="code-equals-matter-d3-uniqueness-lock" aria-pressed="false">
+          <span class="code">02 / d = 3</span><span class="cn zh">三维恰好配对</span><span class="cn en">Match cells to gates</span>
+        </button>
+        <button class="preset" data-preset="chairtile64-prefix-staircase-to-bit42" aria-pressed="false">
+          <span class="code">03 / 4 × 4 × 4</span><span class="cn zh">进位到第 42 位</span><span class="cn en">Carry into bit 42</span>
+        </button>
+        <button class="preset" data-preset="catalan-18-plus-24-antipodal-21-split" aria-pressed="false">
+          <span class="code">04 / 9 + 12</span><span class="cn zh">对径平分 18 与 24</span><span class="cn en">Split 18 and 24 in half</span>
+        </button>
+        <button class="preset" data-preset="ontology42-bijection-and-epistemic-matrix" aria-pressed="false">
+          <span class="code">05 / 0 … 41</span><span class="cn zh">逐项解码与回编</span><span class="cn en">Decode and return</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="controls">
+      <div id="assembly">
+        <label for="morph"><span class="zh">拼合</span><span class="en">Assembly</span> <output for="morph" id="amount"></output></label>
+        <input type="range" id="morph" min="0" max="100" value="20">
+        <div id="notation" class="choices">
+          <button class="chip" data-form="0"><span class="zh">位值</span><span class="en">Positional</span></button>
+          <button class="chip" data-form="1">Goodstein</button>
+          <button class="chip" data-form="2">Ontology42</button>
+        </div>
+      </div>
+      <div id="lock" hidden>
+        <h2><span class="zh">空间维度</span><span class="en">Spatial dimension</span></h2>
+        <div class="choices" id="dimensions"><button class="chip" data-d="1">d = 1</button><button class="chip" data-d="2">d = 2</button><button class="chip" data-d="3">d = 3</button><button class="chip" data-d="4">d = 4</button></div>
+        <label for="gate">LogicGate16</label>
+        <select id="gate"></select>
+      </div>
+      <div id="stair" hidden>
+        <h2><span class="zh">低位进位</span><span class="en">Ripple carry</span></h2>
+        <div class="choices">
+          <button class="chip" id="prefix"><span class="zh">恢复前缀</span><span class="en">Restore prefix</span></button>
+          <button class="chip" id="plus">+ 1</button>
+        </div>
+        <label for="slab"><span class="zh">突出显示</span><span class="en">Highlight</span></label>
+        <select id="slab"></select>
+      </div>
+      <div id="split" hidden>
+        <div class="choices" id="projection">
+          <button class="chip" data-plane="0"><span class="zh">三维环</span><span class="en">3D ring</span></button>
+          <button class="chip" data-plane="1"><span class="zh">对径展开</span><span class="en">2D pairs</span></button>
+        </div>
+      </div>
+      <div id="inspect" hidden>
+        <label for="idx"><span class="zh">地址</span><span class="en">Address</span> <output id="address" for="idx"></output></label>
+        <input id="idx" type="range" min="0" max="41" value="21">
+      </div>
+    </section>
+  </aside>
+  <main class="center">
+    <div id="stage" class="stage" data-thumb tabindex="0" role="group" aria-labelledby="title" aria-describedby="subtitle">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="subtitle"></span></div>
+      <div class="hud-tr"><button id="reset" class="chip" title="复位视角" aria-label="复位视角" data-aria-en="Reset view" data-title-en="Reset view">↺</button></div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="question"></h2><span id="summary"></span></div>
+        <canvas id="track"></canvas>
+      </section>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">›</button>
+    </div>
+  </main>
+  <aside class="side">
+    <section class="panel sec">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span></h2>
+      <dl class="ro" id="values"></dl>
+      <p class="note" id="insight"></p>
+      <table id="matrix" hidden>
+        <caption><span class="zh">四层对照</span><span class="en">Four levels of evidence</span></caption>
+        <tbody>
+          <tr><th>LEAN ✓</th><td><span class="zh">22 项结构基线</span><span class="en">22 structural baselines</span></td></tr>
+          <tr><th>NUM</th><td><span class="zh">有限编码往返</span><span class="en">Finite round trips</span></td></tr>
+          <tr><th>MODEL</th><td><span class="zh">代码与物质同像</span><span class="en">Code and matter as one system</span></td></tr>
+          <tr><th>OPEN</th><td><span class="zh">物理实现是否成立？</span><span class="en">Is it physically realized?</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">枚举地址、真值表与逐位进位。</span><span class="en">The lab enumerates addresses, truth tables and carries.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">同像解释与虫洞图形属于模型。</span><span class="en">The homoiconic interpretation and wormhole geometry are models.</span></span></div>
+      <button class="chip" id="infoBtn" aria-controls="drawer" aria-haspopup="dialog"><span class="zh">计算与 22 项基线</span><span class="en">Calculations and 22 baselines</span></button>
+    </section>
+  </aside>
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="chip" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="chip" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="chip" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+    </div>
+    <div class="clock">
+      <output class="tau" id="time" for="tick"></output>
+      <input type="range" id="tick" aria-label="时间轴" data-aria-en="Timeline">
+    </div>
+  </footer>
+</div>
+<div id="drawer" class="drawer" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">42 的裸余积</span><span class="en">The bare coproduct of 42</span></h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p>
+      <span class="zh">正文 <a href="../../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html" target="_top">§38.51</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A207</a></span>
+      <span class="en">Chapter <a href="../../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html" target="_top">§38.51</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A207</a></span>
+    </p>
+    <p class="lede"><span class="zh">这幅图不是证明。§38.51 的 22 项结构基线只担保各自的陈述。</span><span class="en">This figure is not a proof. The 22 structural baselines of §38.51 establish only their own statements.</span></p>
+    <p><code>OKSG.Formula42BareDecomposition</code></p>
+    <ol>
+      <li><span class="zh">位值式 2⁵ + 2³ + 2¹ 引入素数 5。Goodstein 写法把 32 拆为相同的两项。余积给这两项不同的类型。</span><span class="en">Positional 2⁵ + 2³ + 2¹ introduces the extra prime 5. The Goodstein expression repeats the same 16. The coproduct gives each copy its own type.</span></li>
+      <li><code>kleinCellToLogicGate / logicGateToKleinCell</code> · <span class="zh">八个角的编号占低三位，极性占最高位。四位依次给出输入 00、01、10、11 的输出，低位在前。</span><span class="en">The corner occupies the low three bits and polarity the high bit. Bits from low to high give the outputs for 00, 01, 10 and 11.</span></li>
+      <li><span class="zh">阶梯按 i = x + 4y + 16z 排列。逻辑底层和针孔层是空间名称，序号的类型依次为微胞、逻辑塔、空间砖、极性。</span><span class="en">The staircase uses i = x + 4y + 16z. Logic floor and pinhole slab name spatial layers. Address types run from cells to gates, bricks and poles.</span></li>
+      <li>2(2³+1) + 3·2³ = 2·3² + 3·2³ = 18 + 24. <span class="zh">每对的两端相隔 21 格，分别取走 9 和 12。</span><span class="en">Opposite positions differ by 21. Each half receives nine and twelve.</span></li>
+      <li><code>decodeOntology42 / encodeOntology42</code> · <span class="zh">按区间取出类型和局部编号，再加回偏移量。</span><span class="en">Decode the type and local index, then restore the offset.</span></li>
+    </ol>
+    <div id="basis"></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">八项零公理基线</span><span class="en">Eight axiom-free baselines</span>
+        <a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a>
+      </div></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">十四项通用基线</span><span class="en">Fourteen general baselines</span>
+        <a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a>
+        <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a>
+        <a data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" href="#" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a>
+        <a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a>
+        <a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a>
+        <a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a>
+        <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a>
+        <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a>
+      </div></div>
+  </section>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
