@@ -31,7 +31,7 @@ async function checkReadouts(p, label) {
 }
 
 // Observe one redraw at the renderer boundary. The persisted marks omit their colours.
-async function checkBeads(p, label, s, polar) {
+async function checkBeads(p, label, s) {
   const { beads, selected, colors, clear } = await p.evaluate(() => {
     const sc = TRV.solids[0], { bead, ring } = sc, P = TRV.palette;
     const beads = {}, selected = [], radii = {};
@@ -51,14 +51,20 @@ async function checkBeads(p, label, s, polar) {
         Math.hypot(...beads[w][0]) + 1e-8 >= radii[w] + radii[42]));
     return {beads, selected, clear, colors:[P.cyan,P.violet,P.magenta,P.ink]};
   });
-  const expected = [];
+  if (s.id === cards[3]) {
+    check(label+' draws each telescope level in its own colour around white 42',
+      same(beads[42],[[0,0,0],colors[3]]) && range(3).every(k=>occupied.every(w=>
+        beads[k+'-'+w]?.[1] === colors[k])));
+    return;
+  }
+  const polar = s.id === cards[0], expected = [];
   expected[42] = [s.positions[42],colors[3]];
   (polar ? s.rays : s.chairs).forEach((group,i) => group.forEach((w,j) => {
     expected[w] = [s.positions[w],colors[polar ? j : i < 7 ? 0 : i-6]];
   }));
   check(label+' draws all 64 sites in their semantic colours', same(words.map(w => beads[w]),expected));
   if (polar) check(label+' marks the selected triple in amber',same(selected,s.rays[s.ray].map(w=>s.positions[w])));
-  else check(label+' keeps 42 visible at the origin and clear of the chairs',clear && s.positions[42].every(v=>v===0));
+  if (s.id === cards[2]) check(label+' keeps 42 visible at the origin and clear of the chairs',clear && s.positions[42].every(v=>v===0));
 }
 
 async function checkCaption(p, lang, i, mode, s) {
@@ -74,7 +80,6 @@ async function checkCaption(p, lang, i, mode, s) {
     check(label+' shows the selected orbit and its fixed XOR', s.positions[42].every(v => v === 0) &&
       text.includes([...group,group[0]].join(' → ')) && text.some(t => t.includes(zh ? '定点 42' : 'Fixed 42')) &&
       group.reduce((a,b)=>a^b) === 42 && await p.locator('#rows .key dd').textContent() === '42');
-    await checkBeads(p,label,s,true);
   } else if (i === 1) {
     const pitch = s.positions[1][0] - s.positions[0][0];
     check(label+' returns the collar to the cube around 42', same(s.aperture,[42]) &&
@@ -85,7 +90,6 @@ async function checkCaption(p, lang, i, mode, s) {
     checkSquare(s,label);
     check(label+' shows the punctured square factorization',
       text.some(t=>t.includes('2³ + 1 = 3²')) && text.includes('(2³)² − 1² = (2³−1)(2³+1)'));
-    await checkBeads(p,label,s,false);
   } else if (i === 3) {
     const address = zh ? '单字 · 10 层 · 60 位' : '1 word · 10 levels · 60 bits';
     const chain = zh ? '10 枚 u64 组成的链 · 63×10 + 1 = 631 个活跃位' : '10-word u64 chain · 63×10 + 1 = 631 active bits';
@@ -97,6 +101,7 @@ async function checkCaption(p, lang, i, mode, s) {
       text.some(t => t.includes('73×56+8=4096 · 20 '+(zh ? '层八进制' : 'octal levels'))) &&
       text.some(t => t.includes('3×1365+1=4096 · 10 '+(zh ? '层 64 进制' : 'base-64 levels'))), text.join(' | '));
   }
+  if (i!==4) await checkBeads(p,label,s);
 }
 
 async function click(selector) {
@@ -262,7 +267,32 @@ async function polar() {
 }
 
 async function puzzle() {
-  const wide = await slide(0), exploded = await slide(.5), closed = await slide(1);
+  const stops = [];
+  for (const [t,n] of [[0,8],[.5,4],[1,1]]) {
+    const s = await slide(t);
+    stops.push(s);
+    await checkBeads(page,'Chairs at '+t,s);
+    const strip = await page.locator('#plot').evaluate(cv => {
+      const ctx = cv.getContext('2d');
+      const colors = [...document.querySelectorAll('#legend .sw')].map(el =>
+        getComputedStyle(el).backgroundColor.match(/\d+/g).map(Number));
+      const pixels = Array.from({length:64},(_,w) => {
+        const x = (12+(w+.39)*(cv.clientWidth-24)/64)*cv.width/cv.clientWidth;
+        return [...ctx.getImageData(x,cv.height/3,1,1).data];
+      });
+      return {colors,pixels};
+    });
+    const collar = words.filter(w => coord(w).every(d=>d>=2) && w!==42);
+    const open = [42,...collar.slice(0,n-1)];
+    check('Chair strip at '+t+' preserves four colours and shows '+n+' openings',
+      same(s.aperture,open) && words.every(w => {
+        const i = w===42 ? 3 : collar.includes(w) ? 2 : coord(w).every(d=>d===1 || d===2) ? 1 : 0;
+        const rgba = strip.pixels[w];
+        return strip.colors[i].every((v,j)=>Math.abs(rgba[j]-v)<=3) &&
+          (i===2 && open.includes(w) ? rgba[3]>0 && rgba[3]<128 : rgba[3]===255);
+      }));
+  }
+  const [wide,exploded,closed] = stops;
   check('the initial eight open sites are the high octant',
     mask(wide.aperture) === 0xCC00CC0000000000n && wide.aperture.length === 8);
   check('the collar closes only its own sites', exploded.aperture.length < 8 &&
@@ -292,9 +322,9 @@ function checkSquare(square,label) {
 }
 
 async function catalan() {
-  for (const t of [0,.338,.5]) await checkBeads(page,'Square at '+t,await slide(t),false);
+  for (const t of [0,.338,.5]) await checkBeads(page,'Square at '+t,await slide(t));
   const square = await slide(1);
-  await checkBeads(page,'Square at 1',square,false);
+  await checkBeads(page,'Square at 1',square);
   checkSquare(square,'Live square');
   const symbols = await readings();
   check('bare factors before multiplication', ['2×2−1','2³−1','2³+1','(2³)²+1'].every(v => symbols.includes(v)));
@@ -334,9 +364,23 @@ async function comparison() {
   const s = await state(page);
   check('the 2D comparison replaces the 3D canvas',
     await page.locator('#cv').isVisible() && !await page.locator('#stage .solid-gl').isVisible());
+  const scroll = await page.locator('#cv').evaluate(cv => {
+    const {cam} = TRV.solids[0], zoom = cam.zoom;
+    return cv.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:100})) && cam.zoom===zoom;
+  });
+  check('comparison leaves wheel scrolling available and camera zoom unchanged',scroll);
   for (const i of range(5)) {
     await slide(i/4);
     check('comparison row '+i+' drives all four readouts', same(await readings(),s.matrix[i]));
+    const colors = await page.locator('#cv').evaluate(cv => {
+      const ctx = cv.getContext('2d'), { fillRect } = ctx, fills = [], P = TRV.palette;
+      ctx.fillRect = (...args) => { fills.push(ctx.fillStyle); fillRect.apply(ctx,args); };
+      try { TRV.kit.flush(); } finally { ctx.fillRect = fillRect; }
+      const palette = [P.ink,P.cyan,P.violet,P.amber].map(c=>{ ctx.fillStyle=c; return ctx.fillStyle; });
+      return fills.map(c=>palette.indexOf(c));
+    });
+    check('comparison canvas highlights row '+i+' in amber with paired cyan and violet columns',
+      same(colors,range(5).flatMap(j=>i===j?[3,3,3,3,3]:[0,1,2,1,2])),JSON.stringify(colors));
   }
   const rect = await page.locator('#cv').boundingBox();
   await page.mouse.click(rect.x + rect.width/2, rect.y + rect.height*.60);
@@ -395,6 +439,39 @@ async function checkPicking(frame,lang) {
   await settle(frame);
   const after = await state(frame);
   check(lang+' clicking an exposed bead on the canvas selects its ray',onStage && after.rays[after.ray].includes(Number(visible.key)));
+  await frame.locator('#now').press('End');
+  await frame.locator('#rayHandle').press('Home');
+  await settle(frame);
+  const start = await frame.evaluate(() => {
+    const sc = TRV.solids[0], {x,y} = sc.marks().find(m=>m.key==='51');
+    return {x,y,yaw:sc.cam.yaw,target:document.elementFromPoint(x,y).tagName};
+  });
+  await frame.mouse.move(start.x,start.y);
+  await frame.mouse.down();
+  const down = await state(frame);
+  await frame.mouse.move(start.x-50,start.y+24,{steps:4});
+  await frame.mouse.up();
+  await settle(frame);
+  check(lang+' dragging from bead 51 orbits without changing the ray',
+    start.target==='CANVAS' && down.t===1 && down.ray===0 && (await state(frame)).ray===0 &&
+    Math.abs(await frame.evaluate(()=>TRV.solids[0].cam.yaw)-start.yaw)>.1);
+  const gestures = await frame.evaluate(() => {
+    const sc = TRV.solids[0], {x,y} = sc.marks().find(m=>m.key==='51'), zoom = sc.cam.zoom;
+    const send = (type,id,offset=0) => sc.el.dispatchEvent(new PointerEvent('pointer'+type,{
+      pointerId:id,isPrimary:id===2,pointerType:'touch',clientX:x+offset,clientY:y,bubbles:true
+    }));
+    send('down',2);
+    send('cancel',2);
+    const cancelled = WORMHOLE_DEBUG.state.ray;
+    send('down',2);
+    send('down',3,-40);
+    send('move',3,-65);
+    send('up',3,-65);
+    send('up',2);
+    return {cancelled,pinched:WORMHOLE_DEBUG.state.ray,zoomed:sc.cam.zoom>zoom};
+  });
+  check(lang+' cancelled taps and two-pointer zoom do not select a ray',
+    gestures.cancelled===0 && gestures.pinched===0 && gestures.zoomed);
 }
 
 async function checkSpokenRow(frame,lang) {

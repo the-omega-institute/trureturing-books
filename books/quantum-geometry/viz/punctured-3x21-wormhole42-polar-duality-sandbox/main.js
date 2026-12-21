@@ -33,6 +33,7 @@
     chairs[octant === 7 ? 8 : a.every(d => d === 1 || d === 2) ? 7 : octant].push(w);
   }
   const wide = [focus,...chairs[8]];
+  const chairColor = w => w===focus ? P.ink : chairs[8].includes(w) ? P.magenta : chairs[7].includes(w) ? P.violet : P.cyan;
   const hex = (x,n=0) => '0x' + x.toString(16).toUpperCase().padStart(n,'0');
   const mask = hex(wide.reduce((v,w) => v | (1n << BigInt(w)), 0n));
   const levels = seq(3).map(k => {
@@ -80,21 +81,11 @@
       const depth = sc.p(m.p)[2] + Math.sqrt(dz2)/sc.unit;
       if (depth > front) { front = depth; w = cell; }
     }
-    if (w < 0 || w === focus) return false;
+    if (w < 0 || w === focus) return;
     ray = rays.findIndex(group => group.includes(w));
     paint();
-    return true;
   }
-  const sc = kit.solid(stage, { canvas:cv, radius:.37, cy:.52, onChange:() => paint(),
-    onPick(ev) {
-      if (scene===4 && grid) {
-        const j = 4-Math.floor(grid.invY(ev.clientY-cv.getBoundingClientRect().top));
-        if (j>=0 && j<5) jump(j/4);
-        return true;
-      }
-      return scene===0 && pickRay(ev);
-    }
-  });
+  const sc = kit.solid(stage, {canvas:cv, radius:.37, cy:.52, onChange:() => paint()});
   const clock = kit.clock({ range:$('now'), label:$('tau'), play:$('play'), speeds:$('speedChips'),
     max:1, rate:.18, rangeStep:.001, step:.05, format:t => 'λ = ' + t.toFixed(3),
     onChange:() => paint()
@@ -160,7 +151,7 @@
           ? lerp(positions[w],add(fan,local),Math.min(1,1.45*gap))
           : add(positions[w],shift);
       }
-      const color = i===8 ? P.magenta : i===7 ? P.violet : P.cyan;
+      const color = chairColor(chair[0]);
       const r = sc.unit * pitch * (square ? .47 : i>=7 ? .38 : .29);
       const inFront = square && chair.some(w => {
         const [x,y,depth] = sc.p(positions[w]);
@@ -265,7 +256,10 @@
     } else {
       const opening = scene===1 ? aperture() : wide;
       const width = 1/cells.length;
-      cells.forEach(w => g.rect(w*width,.46,(w+.78)*width,.88,w===focus ? P.ink : opening.includes(w) ? P.magenta : P.cyan,{alpha:w===focus || opening.includes(w) ? 1 : .32}));
+      cells.forEach(w => {
+        const color = chairColor(w), open = w!==focus && opening.includes(w);
+        g.rect(w*width,.46,(w+.78)*width,.88,color,open ? {alpha:.23,stroke:color} : {alpha:1});
+      });
       text(.5,.21,opening.join(' · '),P.sigma);
     }
   }
@@ -354,16 +348,43 @@
   const jump = t => { stop(); clock.pause(); clock.set(t); };
   $('rew').onclick = () => jump(0);
   $('ray').oninput = ev => { ray = Number(ev.target.value) - 1; paint(); };
-  handle.onpointerdown = ev => {
-    handle.setPointerCapture(ev.pointerId);
-    pickRay(ev);
-  };
-  handle.onpointermove = ev => {
-    if (!handle.hasPointerCapture(ev.pointerId)) return;
+  // The solid camera owns every canvas drag. Pick only on a single stationary release.
+  let press;
+  function cancelPress() {
+    if (press?.handle && press.moved) { ray = press.ray; paint(); }
+    press = null;
+  }
+  stage.addEventListener('wheel',ev => {
+    if (scene===4 || ev.target===handle) ev.stopImmediatePropagation();
+  },{capture:true,passive:true});
+  stage.addEventListener('pointerdown',ev => {
+    if (scene===4) ev.stopImmediatePropagation();
+    if (press || !ev.isPrimary || ev.button!==0) return cancelPress();
+    if (scene!==0 && scene!==4) return;
+    press = {id:ev.pointerId,x:ev.clientX,y:ev.clientY,handle:ev.target===handle,ray};
+    if (press.handle) handle.setPointerCapture(ev.pointerId);
+    else if (scene===4 && ev.isTrusted) stage.setPointerCapture(ev.pointerId);
+  },true);
+  stage.onpointermove = ev => {
+    if (press?.id!==ev.pointerId) return;
+    if (press.x!==ev.clientX || press.y!==ev.clientY) press.moved = true;
+    if (!press.moved || !press.handle) return;
     const distances = rays.map(r => sc.near(ev,positions[r[2]]));
     ray = distances.indexOf(Math.min(...distances));
     paint();
   };
+  stage.onpointerup = ev => {
+    if (press?.id!==ev.pointerId) return;
+    const click = !press.moved && press.x===ev.clientX && press.y===ev.clientY;
+    press = null;
+    if (!click) return;
+    if (scene===0) pickRay(ev);
+    if (scene===4 && grid) {
+      const j = 4-Math.floor(grid.invY(ev.clientY-cv.getBoundingClientRect().top));
+      if (j>=0 && j<5) jump(j/4);
+    }
+  };
+  stage.onpointercancel = stage.onlostpointercapture = cancelPress;
   handle.onkeydown = ev => {
     const next = {ArrowLeft:ray-1, ArrowDown:ray-1, ArrowRight:ray+1, ArrowUp:ray+1,
       Home:0, End:rays.length-1}[ev.key];
@@ -384,6 +405,7 @@
   });
   let initial = true;
   const cards = kit.cards($('presets'),{presets,notes,noteEl:$('presetNote'),tour:$('tour'),onPick(id) {
+    cancelPress();
     const p = presets[id];
     scene = ids.indexOf(id);
     stage.classList.toggle('still',scene===4);
