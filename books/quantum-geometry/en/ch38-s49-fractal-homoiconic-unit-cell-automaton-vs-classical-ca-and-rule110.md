@@ -162,7 +162,7 @@ Automata architecture comparison matrix (`OMEGA//FRACTAL-CA` · `four-automata-p
 
 ## 38.49.4 The Fractal Homoiconic Unit-Cell Model $\mathfrak{C}_{\mathrm{FracHomo}}$, Float-Free Audit Ledger, Open Problems, and Four-Tier Epistemic Accounting {#sec-ch38-49-4}
 
-We encapsulate all four breakthroughs beyond classical cellular automata into a formal architectural model, assemble its float-free verification ledger, open scaling problems, and four-tier epistemic boundary, and set the stage for Chapter 38's single-pinhole wormhole finale:
+We encapsulate all four breakthroughs beyond classical cellular automata into a formal architectural model, assemble its float-free verification ledger, open scaling problems, and four-tier epistemic boundary, and set the stage for Chapter 38's single-pinhole wormhole penultimate synthesis and bare-coproduct finale:
 
 ::: {.definition #def-ch38-fractal-homoiconic-ca-model title="ChairTile64 / OQR-0 Renormalizable Fractal Homoiconic Unit-Cell Automaton Model (MODEL)"}
 Within this monograph's **`MODEL`** proposed spatial-computation layer, the **renormalizable fractal homoiconic unit-cell automaton** is defined by the five-tuple
