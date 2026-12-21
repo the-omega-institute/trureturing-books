@@ -55,6 +55,10 @@
 
    式 (39.16.2) 之所以对全部 $2^8 = 256$ 对净母窗／膨胀子砖状态零漏报、零误报，是因为每个子卦限 $J = (a,b,c) \in \{0,1\}^3$ 的最外角体素 $(3a, 3b, 3c)$ 到任意膨胀子卦限 $\mathrm{Oct}(J')$ 的 $L^1$ 曼哈顿距离恒精确等于 $2\,d_{\mathrm{Hamming}}(J, J')$：两拍微观扩张（$L^1$ 半径 $\le 2$）当且仅当 $d_{\mathrm{Hamming}}(J, J') \le 1$ 时才能填满 $\mathrm{Oct}(J)$ 的全部 $8$ 格，从而自动滤除 $d_{\mathrm{Hamming}} \ge 2$ 的对角串扰。此处须显式标明定义域边界：$\mathsf{Coarsen}_{\forall} : \mathrm{u64} \twoheadrightarrow \mathbb{B}^8$ 检查整砖全部八个 `[0,4)³` 子卦限，因此**不能**仅经由单枚抽取焦点字节 $\mathsf{PEXT}_{42}(w)$ 分解，且对一般非膨胀子缺陷字并不普遍保持 `1 : 2` 对易（例如 $w_{\mathrm{child}} = \mathtt{0x330032}$，第 $0$ 卦限缺 `bit 0`，初态 $\mathsf{Coarsen}_{\forall}(\mathtt{0x330032}) = \mathtt{0x00}$ 经 $\mathsf{stepCube}_8$ 仍为 $\mathtt{0x00}$，而两拍微观扩张补齐 `bit 0` 并填满共面邻卦限后给出 $\mathsf{Coarsen}_{\forall}(\mathsf{stepChair64}^2(0,\mathtt{0x330032})) = \mathtt{0x17} \neq \mathtt{0x00}$，`NUM`）。空间格距减半 $\Delta x_{k-1} = \frac{1}{2}\Delta x_k$ 与更新步长减半 $\Delta t_{k-1} = \frac{1}{2}\Delta t_k$ 同步锁定，使坐标因果上限速率 $c_k \equiv 1$ 在无穷嵌套层级 $k \in \mathbb{Z}$ 上严格标度不变（`NUM`）；同时单层 $\mathsf{stepChair64}(0, \cdot)$ 的离散波前为 $L^1$ 曼哈顿正八面体（$\lvert\Delta x\rvert + \lvert\Delta y\rvert + \lvert\Delta z\rvert \le \Delta t$），连续四维洛伦兹 $\mathrm{SO}(3,1)$ 各向同性光锥 $\Delta s^2 = -\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2$ 的涌现严格属于 `MODEL`／`OPEN`（见 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born]）。
 
+::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" preset="discrete-tile-infinite-nesting-and-scale-invariant-c1" height="500"}
+青色标示母层 `ChairTile64` 波前（琥珀色箭头指在 `x = 3`，波速 `c = 1`），品红框出 `[2,4)³` 喉口窗口 `0xCC00CC0000000000`，紫色子层在尺度与步长同步减半后走两拍与母层一拍在 `256 / 256` 种窗口态上逐位一致（`NUM`）。
+:::
+
 ---
 
 ## 39.16.2 经典时空几何切片（广义相对论类比）：粗糙度静质量代理、离散高斯—泊松裂项通量 `30 = 30` 与固有时钟慢相位倾角代理 {#sec-ch39-46-2}
@@ -114,6 +118,10 @@
    - 沿四格直线路径累计的局部固有时相位 $\Phi_\tau(y,1) = \sum_{x=0}^3 r_\tau(x,y,1)$ 依次为 **`[30, 16, 30, 36]`**（相邻偏轴面 $z = 2$ 上则为 `[36, 30, 36, 36]`），严格满足 $16 < 30 < 36$（`NUM`）；
    - 沿该四条预设直线行在每格跑满 $B = 9$ 拍局部固有时所需的差分全局渡越拍数 $T_{\mathrm{tr}}(y,1) = \sum_{x=0}^3 (9 / r_\tau(x,y,1))$ 依次为 **`[6, 16, 6, 4]`**（远场行 $y = 3$：$1+1+1+1 = \mathbf{4}$；对称擦边行 $y = 0, 2$：$1+3+1+1 = \mathbf{6}$；穿核行 $y = 1$：$3+9+3+1 = \mathbf{16}$），严格满足 **$4 < 6 < 16$**（`NUM`）！上述直线行差分渡越延迟与固有时相位构成 **`MODEL` 惠更斯型等相位波前内倾／夏皮罗式折射延迟代理**（等相位面法线向 $(1,1,1)$ 内倾），而真正生成弯曲空间轨迹的动力学光线偏折演化定律仍属 `MODEL`／`OPEN`（见 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born]）。
 
+::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" preset="classical-gr-nullspace-mass-lapse-and-geodesic-deflection" height="500"}
+品红标出 `(1,1,1)` 高粗糙度中心核（`ρ = 8, r_τ = 1`），紫色绘出六邻域势阱（裂项边界通量 `ΣΔΦ = 30 = 30`），青色沿四条直线 `+X` 行给出固有时相位 `[30, 16, 30, 36]` 与渡越拍数 `[6, 16, 6, 4]`（`NUM` / `MODEL`）。
+:::
+
 ---
 
 ## 39.16.3 量子时空（量子力学类比）与自指观察者宇宙切片及四范式统一时空总表 {#sec-ch39-46-3}
@@ -132,6 +140,10 @@
 
      具体而言，未归一化 $H_{\mathbb{Z}}^{\otimes 6}$ 直接作用在 $\mathbb{Z}^{64}$ 上并满足 $(H_{\mathbb{Z}}^{\otimes 6})^2 = 64\,I_{64}$（将基向量 $\lvert 0\rangle := e_0 = (1,0,\dots,0) \in \mathbb{Z}^{64}$ 由模方 $1$ 映为模方 $64$ 的全 `1` 均匀叠加向量），而**归一化正交对合 $2^{-3} H_{\mathbb{Z}}^{\otimes 6} = \frac{1}{8} H_{\mathbb{Z}}^{\otimes 6}$ 则须经标量扩张后作用在有理振幅模 $\mathbb{Q}^{64}$ 上**（因 $\frac{1}{8} H_{\mathbb{Z}}^{\otimes 6} e_0$ 各分量为 $\frac{1}{8} \notin \mathbb{Z}$）；$\mathbf{Z}_0$ 与 $\mathbf{X}_0$ 严格反对易 $\mathbf{Z}_0\mathbf{X}_0 = -\mathbf{X}_0\mathbf{Z}_0$，作用于 $\lvert 0\rangle$ 在下标 $w = 1$ 处给出 $(-1) - (+1) = \mathbf{-2} \neq 0$，构成**离散泡利型反对易非对易类比（`NUM` 见证／`MODEL` 海森堡类比）**；而 $\mathbb{Z}^{64}$ 上的线性对角投影 $\Pi_{\mathrm{diag}}$ 逐点严格幂等（`NUM`，配合密度算符层面的 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、刘维尔秩塌缩 `Rank 64 → 8 → 1` 及与空间 $\mathsf{Coarsen}_{\forall}$ 的 `MODEL` 双载体耦合假说诠释测量退相干），并在三阶克莱因瓶 $\mathcal{K}_{16}$ 上衔接 `8` 枚单圈（$360^\circ$）玻色脊点与 `8` 枚双圈（$720^\circ$）费米壁点的同体分化（[§39.15.2](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md#sec-ch39-45-2)）。
 
+::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" preset="quantum-subhorizon-chair44-coherence-and-window-collapse" height="500"}
+紫色与品红区分 `Chair44` 亚视界整沃尔什正负振幅（`‖H⁶ψ‖² = 64 ‖ψ‖²`，`([Z₀,X₀]|0⟩)₁ = -2`），青色标出经幂等对角捏合 `Π² = Π` 留存的八枚莫顿对角极点 `Δ₈`（`0x9009000000009009`，`NUM`）。
+:::
+
 2. **自指观察者宇宙切片：满射线性 `[512 × 8]` 均匀视界纤维、`bit 3` 同像三轴闭包、次协调 `Now = 42` 与紫外—红外穿腰闭合（`手工推导` / `NUM` + `MODEL`）**：
    - **满射 $\mathbb{F}_2$-线性 `3-bit` 观察投影下的 `[512 × 8]` 均匀视界纤维**：宇宙之外没有旁观的“上帝之眼”，任何观察者本身都是嵌在原胞网络内部的有限子寄存器。对三阶微态 $u \in \{0,\dots,4095\} \cong \mathbb{F}_2^{12}$ 上的任意**满射 $\mathbb{F}_2$-线性 `3-bit` 观察者投影**——以坐标投影 $\pi_{\mathrm{obs}}(u) := (u_3, u_7, u_{11}) \in \mathbb{F}_2^3$（编码为 $u_3 + 2u_7 + 4u_{11} \in \{0,\dots,7\}$）为典范代表——全部 `8` 个宏观读出结果 $o \in \{0,\dots,7\}$ 的仿射 $\mathbb{F}_2$-陪集原像纤维基数皆精确等于 **`512`**（`NUM`）：
 
@@ -148,6 +160,10 @@
    - **同像布尔叉积三轴闭包（`0x3 ↦ 0x7`，严格区别于 `[0,4)³` 空间扩张模板）与次协调当下 `Now = 42`**：不同于更新规则高悬于状态之外的传统元胞自动机，在 `OrthoLisp-64`（[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)）与分形同像原胞自动机（[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)）中，`4-bit` 半字节的 `bit 3` 直接区分被动 `3-bit` 轴掩码（`0..7`）与主动算子（`8..15`）：当正交双轴掩码 $\mathtt{0x3} = \mathtt{0x1}\lor\mathtt{0x2}$（$\mathbf{e}_x, \mathbf{e}_y$）激活时，经 `bit 3` 反引用（`0x3 OR 0x8 = 0xB`，`CROSS`）执行布尔叉积 $\mathtt{0x1} \times_{\mathbb{B}} \mathtt{0x2} = \mathtt{0x4}$（$\mathbf{e}_z$），使 **`3-bit` 轴掩码上的三轴闭包规则 $\mathcal{R}_{\times}$** 将掩码升级为 **`0x3 ↦ 0x7`** 并固定满三轴闭包 **`0x7 ↦ 0x7`**（单轴 `0x1 ↦ 0x1` 亦保持不动）。必须将此 `3-bit` 轴掩码三轴闭包与 `u64` 占据位板上的 `[0,4)³` 空间模板严格区分：在 `u64` 上，一维行反馈模板 $\operatorname{lit}(w,i) \lor (x_i \ge 2 \land \operatorname{lit}(w,i-1) \land \operatorname{lit}(w,i-2))$ 虽将 `0x3 ↦ 0x7`（且 `0x1 ↦ 0x1`、`0xC ↦ 0xC` 不动），却将 `0x7` 继续推进为 `0xF`；而对占据字 `0x7` 施加顺序三轴（`X → Y → Z`）`[0,4)³` 防火墙保护（`wallPinhole21 = 0x00F000F000D000F0`，[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)）可分离三维扩张模板则将占据位板扩展为 **`0x0000000000000007 ↦ 0x00000000000F000F`**（区别于同一 `wallPinhole21` 防火墙下同步六邻域 `stepChair64` 给出的 `0x000000000007000F`，`NUM`；在形式自动机理论中，同像分派等价于扩展字母表局部转移规则）。同时在逐轴克莱因否定 $\neg_{\mathcal{K}}(g,p) := (1-p, 1-g)$ 下，$\Delta_8$ 的不动点数严格为 **`0`**，而全 `64` 态空间恰有 **`8` 枚非对角不动点** $\{1,2\}^3 \subset \mathrm{Chair}_{56}$，核心为 **`Now = 42`**（$\neg_{\mathcal{K}}(42) = \mathbf{42}$，对径 `21`）；十代交替字 $W_* = \mathtt{0x0A95A95A95A95A95}$ 对**任意 $n \in \mathbb{N}$** 恒满足 $\mathsf{kleinZoomStep}_{60}^n(W_*) = W_*$（`NUM`）。
    - **紫外—红外有理凯莱腰面反射商闭合（消除“最底层”与“最外层”）**：取宏观超视界远点 $\mathbf{u}_{\mathrm{IR}} = (2, 3, 6)$（半径平方 $R^2 = 4 + 9 + 36 = \mathbf{49} > 1$）与深层亚视界微胞点 $\mathbf{u}_{\mathrm{UV}} = (\frac{2}{49}, \frac{3}{49}, \frac{6}{49})$（半径平方 $r^2 = \mathbf{\frac{1}{49}} < \frac{1}{8}$），齐次有理凯莱球极映射给出 $\Phi(\mathbf{u}_{\mathrm{IR}}) = \frac{(-24, 2, 3, 6)}{25} \in S^3(\mathbb{Q})$ 与 $\Phi(\mathbf{u}_{\mathrm{UV}}) = \frac{(+24, 2, 3, 6)}{25} \in S^3(\mathbb{Q})$（模方皆为 $\frac{576+4+9+36}{625} = 1$），二者在赤道腰面反射对合 $\mathcal{J}(w,\mathbf{x}) = (-w,\mathbf{x})$ 下重合为可数有理反射折叠商集 $\mathfrak{M}_{\mathcal{K}} = S^3(\mathbb{Q})/\langle\mathcal{J}\rangle$ 中的**同一反射轨道**（`NUM`；因 $\mathcal{J}$ 逐点固定整个 $w = 0$ 赤道，实商空间 $S^3(\mathbb{R})/\langle\mathcal{J}\rangle$ 中每条轨道具唯一代表元 $(\lvert w\rvert, \mathbf{x})$，几何上为以 $w = 0$ 为边界折缝的可定向闭半球／三维闭球，而闭合无边的不可定向单侧拓扑则单独归属第三阶扭转粘合 16 格克莱因复形 $\mathcal{K}_{16}$，见[§39.15.1](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md#sec-ch39-45-1)）。向极微深处的无限下潜与向宇宙视界外的无限扩张经 $w = 0$ 赤道腰面反射折合，彻底免除了“谁装着最外层宇宙”与“谁托着最底层原胞”的无穷倒退（`MODEL`）。
 
+::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" preset="selfref-observer-512to1-homoiconic-42-and-uv-ir-klein-loop" height="500"}
+青色将 `4096` 态三阶空间收入八束各含 `512` 态的观察者纤维（`512 : 1`），紫色标出 `¬_K(42) = 42`、十代变焦不动字 `0x0A95A95A95A95A95` 与 `bit 3` 三轴闭包 `0x3 → 0xB → 0x7`，品红折合 `(2,3,6)` 与 `(2,3,6)/49`（`-24/25 ↔ +24/25`，`NUM` / `MODEL`）。
+:::
+
 下表将同一分形原胞宇宙的**本体底座、经典广义相对论类比切片、量子力学类比切片与自指观察者切片**汇入一张四范式统一时空几何总表：
 
 | 统一时空维度 | 分形几何切片与索引集 | 严格区分的数学载体 | 核心支配算子 | `MODEL` 涌现物理与几何类比特征 |
@@ -156,6 +172,10 @@
 | **2 · 经典时空（GR 类比）** | 空间卦限索引集 $\mathcal{B}_1$（$\operatorname{card}(\mathcal{B}_1)=8$）与二阶射流环 $\mathbb{Q}[\eta]/(\eta^3)$ | 宏观卦限占据 $\mathbb{B}^8$（$256$ 态）；子原胞占据字 $w \in \mathrm{u64}$；格点势 $\Phi : \mathbb{Z}^3\to\mathbb{Z}$ | 非线性粗糙度 $\rho_{\mathrm{null}}(w)$；图拉普拉斯 $\Delta_6\Phi$；钟慢率 $r_\tau = \lfloor 9/(1+\rho_{\mathrm{null}})\rfloor$ | 一点两线 $2+1\equiv 3$ 场守恒；预设测试势裂项通量 `30 = 30`；钟慢 `[9,3,1]` 与惠更斯相位倾角代理 `[6,16,6,4]` |
 | **3 · 量子时空（QM 类比）** | 莫顿双端态索引 $\mathcal{B}_2$（$\Delta_8 \sqcup \mathrm{Chair}_{56}$，$8+56=64$）与三阶喉 $\mathcal{K}_{16}$ | 振幅模 $\psi \in \mathbb{Z}^{64} \subset \mathbb{Q}^{64}$（$\Delta_8$ 掩码 `0x9009000000009009`，与 `window42_8` 交集为 `{63}`） | $\mathbb{Z}^{64}$ 上 $H_{\mathbb{Z}}^{\otimes 6}$（$\mathbb{Q}^{64}$ 上 $\frac{1}{8}H_{\mathbb{Z}}^{\otimes 6}$）；泡利型 $(\mathbf{Z}_0, \mathbf{X}_0)$；线性捏合 $\Pi_{\mathrm{diag}}$ | 帕塞瓦尔律 $\lVert H_{\mathbb{Z}}^{\otimes 6}\psi\rVert_2^2 = 64\lVert\psi\rVert_2^2$；泡利型对易子 $([\mathbf{Z}_0,\mathbf{X}_0]\lvert 0\rangle)_1 = -2$（$\mathbf{Z}_0\mathbf{X}_0 = -\mathbf{X}_0\mathbf{Z}_0$）；线性捏合 $\Pi_{\mathrm{diag}}^2=\Pi_{\mathrm{diag}}$ 与 $360^\circ / 720^\circ$ 分化 |
 | **4 · 自指观察者宇宙** | 满射线性读出商 $\mathbb{F}_2^{12} \twoheadrightarrow \mathbb{F}_2^3$（$\operatorname{card}(\mathcal{B}_3)=4096$）与折叠商 $\mathfrak{M}_{\mathcal{K}}$ | `3`-bit 线性观察寄存器 $\mathbb{F}_2^3$、`4-bit` 同像槽、`60`-bit 十代字 $W_*$ | 满射线性 $\pi_{\mathrm{obs}}$；`bit 3` 三轴闭包 $\mathcal{R}_{\times}$；克莱因否定 $\neg_{\mathcal{K}}$ 与变焦 $\mathsf{kleinZoomStep}_{60}$ | 满射线性 `[512 × 8]` 均匀视界纤维；`0x3 ↦ 0x7` 叉积三轴闭包；次协调 $\neg_{\mathcal{K}}(42)=42$、无时间 $W_*$ 与紫外—红外穿腰同一 |
+
+::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" preset="trinity-gr-qm-selfref-paradigm-synthesis-matrix" height="500"}
+`4 × 5` 对照盘并列青色离散嵌套原胞底座、品红经典引力粗糙度与钟慢切片、紫色亚视界量子沃尔什与捏合切片及内生 `[512 × 8]` 自指观察者切片，琥珀色框出当前选中的单元（`MODEL`）。
+:::
 
 ---
 
@@ -218,3 +238,9 @@ $$
 **至此，在本书 `MODEL` 统一几何综合框架下（同时诚实保留 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born] 中连续洛伦兹对称性、动力学爱因斯坦—嘉当源耦合与测地线、玻恩测度与标准模型定量参数的 `OPEN` 边界），第三十九章的理论综合合拢为一座自持的几何闭环：在任一选定放大层级上，宇宙在 `64` 元双尺度索引集 $\mathcal{B}_2$ 上严格区分空间占据位板（`u64`）与态空间振幅模（$\mathbb{Z}^{64} \subset \mathbb{Q}^{64}$），免除单层紫外发散与不可计算实数初值；在跨越尺度的纵深里，它又通过物理 `window42_8` 焦点窗、凯莱腰面反射商集 $\mathfrak{M}_{\mathcal{K}}$ 与第三阶扭转克莱因复形 $\mathcal{K}_{16}$ 向内、向外无界嵌套循环，既无托底的死砖，亦无封顶的外球——宏观卦限占据摘要与子卦限粗糙度给出广义相对论静质量、裂项通量与折射钟慢的离散几何代理，亚视界 `Chair44` 相干通道承载沃尔什—帕塞瓦尔叠加、泡利型非对易与线性对角捏合的量子类比骨架，而内嵌其中的满射线性 `[512 × 8]` 有限观察者则在 `Now = 42` 的当下交点处自指地读出并参赞着整座模型宇宙。**
 
 当单层离散的原胞与跨层无尽的嵌套在无球无时的凯莱腰面反射商与三阶克莱因复形里合拢为统一的多尺度时空几何模型，在推开终章大门之前，我们转向经验科学的条件检验场——在下一节 **[§39.17 离散无限嵌套时空几何的候选可检验签名与条件证伪边界（MODEL）](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)** 中，把五组候选可检验签名与条件证伪窗口正面推向连续量子场论与单层平铺晶格的对照检验场！
+
+<a id="nested-universe-full-lab"></a>
+
+::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" height="620"}
+`OMEGA//NESTED-UNIVERSE` 完整交互实验室：自由切换 `1 : 2` 标度不变波前（`256 / 256`，`c = 1`）、`(1,1,1)` 粗糙度势阱与 `[6, 16, 6, 4]` 渡越相位倾角、`Chair44` 沃尔什叠加与 `Δ₈` 对角捏合、`[512 × 8]` 观察者纤维配 `Now = 42` 与紫外—红外穿腰折合，以及 `4 × 5` 四切片总览盘（`NUM` / `MODEL`）。
+:::

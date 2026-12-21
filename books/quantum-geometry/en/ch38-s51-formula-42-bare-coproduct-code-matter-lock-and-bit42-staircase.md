@@ -43,6 +43,10 @@ $$
 \mathsf{Ontology}_{42} \;:=\; \bigl(\mathcal{T}_3(\mathbb{B}) \times \mathbb{B}\bigr) \;\sqcup\; \bigl((\mathbb{B}\times\mathbb{B}) \to \mathbb{B}\bigr) \;\sqcup\; \mathcal{T}_3(\mathbb{B}) \;\sqcup\; \mathbb{B}, \qquad \bigl|\mathsf{Ontology}_{42}\bigr| \;=\; 16 + 16 + 8 + 2 \;=\; \mathbf{42}. \tag{38.51.2}
 $$
 
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="four-term-coproduct-assembly-42" height="500"}
+Assembling `42 = (2³ × 2) + 2^(2²) + 2³ + 2` without alien prime `5` (`NUM` / `MODEL`): compare positional `2⁵ + 2³ + 2¹` and Goodstein form against the four differentiated coproduct blocks—cyan Klein cells (`16`), violet logic gates (`16`), magenta spatial brick (`8`), and neutral polarity pair (`2`)—with amber tracking the active block.
+:::
+
 Setting $\operatorname{brickIdx}(b) := b_x + 2b_y + 4b_z \in \{0,\dots,7\}$ for $b = (b_x, b_y, b_z) \in \mathcal{T}_3(\mathbb{B})$ and writing $(f_{00}, f_{01}, f_{10}, f_{11}) := \bigl(g(0,0), g(0,1), g(1,0), g(1,1)\bigr) \in \mathbb{B}^4$ for any binary truth function $g : \mathbb{B}\times\mathbb{B} \to \mathbb{B}$, we obtain an explicit deterministic encoding bijection $\mathsf{encodeOntology}_{42} : \mathsf{Ontology}_{42} \xrightarrow{\sim} \{0,\dots,41\}$:
 
 $$
@@ -62,6 +66,10 @@ Its explicit deterministic inverse $\mathsf{decodeOntology}_{42} : \{0,\dots,41\
 - **Slice `[40..41]` (`Polarity2`, $2$ inhabitants)**: $i \in \{40,41\} \mapsto \mathsf{polarity}(i - 40)$.
 
 Exhaustive finite evaluation confirms $\mathsf{encodeOntology}_{42}(\mathsf{decodeOntology}_{42}(i)) = i$ across all `42 / 42` indices $i \in \{0,\dots,41\}$ and $\mathsf{decodeOntology}_{42}(\mathsf{encodeOntology}_{42}(x)) = x$ across all `42 / 42` inhabitants $x \in \mathsf{Ontology}_{42}$ (`manual derivation` / `NUM`).
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="ontology42-bijection-and-epistemic-matrix" height="500"}
+Exhaustive `42 / 42` round-trip encoding and decoding across `Ontology42` (`NUM` / `MODEL`): sweep address `i ∈ {0..41}` with the amber cursor across cyan `[0..15]` cells, violet `[16..31]` gates, magenta `[32..39]` spatial octants, and neutral `[40..41]` poles to verify `encodeOntology42(decodeOntology42(i)) = i`.
+:::
 
 ---
 
@@ -107,6 +115,10 @@ Why was it even possible in `(38.51.1)` to replace one copy of $2^{2^2}$ by $2^3
 
    - **Strict Epistemic Demarcation (`NUM` Cardinality & Bijection vs. `MODEL` Homoiconic Synthesis)**: Finite set cardinality equality $16 = 16$ permits $16! = 20{,}922{,}789{,}888{,}000$ set bijections (`NUM`), so `(38.51.5)` fixes one canonical lexicographic coordinate chart rather than a unique structure-preserving algebra isomorphism. Interpreting $2^3 \times 2 = 2^{2^2}$ at $d = 3$ as the **ontological homoiconic capacity lock (`Code == Matter`)**—uniting one 3D spatial/spinor Klein microcell (`8` $\tau = 0$ spine slots plus `8` $\tau = 1$ wall slots in $\mathcal{K}_{16}$ and `OrthoLisp-64`'s `4-bit` Klein nibble of [§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md), sharing equal `16`-slot cardinality `NUM` with a single generation's `16` fermionic Weyl spinor labels) with the complete `16`-operator two-input Boolean gate library (`OQR-0`'s `NAND` functional completeness in [§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md))—is therefore an explicit **`MODEL`** synthesis.
 
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="code-equals-matter-d3-uniqueness-lock" height="500"}
+Spatial dimension uniqueness `d = 3` for `2^d × 2 = 2^(2²) = 16` (`NUM` / `MODEL`): step across `d ∈ {1, 2, 3, 4}` to compare cyan spatial/throat cell capacity `2^{d+1}` against the fixed violet `16`-gate Boolean table (`NAND = 0x7`, `XOR = 0x6`), locking `16 = 16` uniquely at `d = 3` with amber highlighting the selected nibble.
+:::
+
 3. **Exact Regrouping Bridge `42 = 18 + 24` and Antipodal Half `21 = 9 + 12` Across $2^3 + 1 = 3^2$ (`manual derivation` / `NUM`)**:
    Pairing the first and fourth terms of `(38.51.1)` alongside the second and third terms and substituting the elementary identity $2^3 + 1 = 3^2$ (`NUM`; the Catalan 1844–Mihăilescu 2004 consecutive perfect-power uniqueness theorem is noted strictly as classical literature background, unused in this finite arithmetic deduction) bridges `42 = 101010₂` directly to its bitwise-complement antipode `21 = 010101₂ = 63 - 42`:
 
@@ -118,6 +130,10 @@ Why was it even possible in `(38.51.1)` to replace one copy of $2^{2^2}$ by $2^3
    $$
 
    Here $21 = 9 + 12$ reproduces the exact per-channel split of [§38.50.1](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md#sec-ch38-50-1) (`9 = 3²` mod-`3` bulk states plus `12 = 3 + 9 = 3·2²` $S_3$-equivariant longitudinal-and-transverse states per orthogonal channel, satisfying $21 + 42 = 63 = 3 \times 21$).
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="catalan-18-plus-24-antipodal-21-split" height="500"}
+Antipodal halving of `42 = 2·3² + 3·2³ = 18 + 24` into `21 = 9 + 12` across `2³ + 1 = 3²` (`NUM`): switch between the 3D ring and 2D antipodal pairs (`+21` chords) to trace how cyan/neutral `18` and violet/magenta `24` split evenly into `9 + 12 = 21` on each half, with amber marking the active pair.
+:::
 
 ---
 
@@ -148,6 +164,10 @@ We state the epistemic boundary transparently (`MODEL` vs. `NUM`): whereas `Chai
 | **`M_{2,brick8}` (`2³ = 8`)** | $\mathcal{T}_3(\mathbb{B})$ | `Slice [32..39]` (unchanged) | `0x000000FF00000000` (`bits 32..39`, $z = 2, y \in \{0,1\}, x \in \{0..3\}$) | Unpolarized classical `8`-octant spatial brick (`2³` Euclidean base skeleton) |
 | **`M_{3,lead2}` (`2`)** | $\mathbb{B}$ | `Slice [40..41]` (unchanged) | `0x0000030000000000` (`bits 40..41`, $z = 2, y = 2, x \in \{0,1\}$) | Elementary binary polarity switch stepping immediately up to `(2,2,2)` |
 | **Union `M_pre42` (`42 + 22 = 64`)** | $\mathsf{Ontology}_{42}$ (`42` total) | `All slices [0..41]` (`42 / 42`) | `0x000003FFFFFFFFFF + 1 == (1 << 42)` (`22` upper bits `1 + 7 + 14`) | `42`-bit prefix staircase landing on wormhole `bit 42 = (2,2,2)` below `22` upper bits |
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="chairtile64-prefix-staircase-to-bit42" height="500"}
+Four-slab prefix staircase `0x000003FFFFFFFFFF` stepping by `+ 1` onto wormhole `bit 42 = (2,2,2)` inside `ChairTile64` (`NUM` / `MODEL`): violet floor `bits 0..15`, cyan pinhole slab `bits 16..31` (ringing keystone `bit 21`), magenta brick `bits 32..39`, and neutral pair `bits 40..41` fill `bits 0..41`, while amber ripple carry `+ 1` lights `bit 42` alone.
+:::
 
 ---
 
@@ -206,3 +226,9 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 Across all fifty-one sections of Chapter 38, every piece of the observer-spacetime-computation model has now closed within our `(2, ·³)` synthesis: beginning from the substrate-free self-referential observer ([§38.1](ch39-s01-substrate-free-self-reference.md)), quotient–remainder spacetime genesis ([§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)), `[Posit X]` throat bridging ([§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)), and the sphereless, timeless Klein–`Chair44` sponge ([§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)), we stripped away decimal scalar shadows to uncover bare binary polarity $\mathbb{B}$ (`2`) and three-dimensional spatial orthogonality $\mathcal{T}_3$ (`·³`) ([§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)), erected carry-free `PrimeZeck64`, $\mathbf{OQRC}$/`OQR-64`, `ChairTile64`, `OrthoLisp-64`, `OQR-0`, non-von Neumann `6-LUT` spatial hardware, and the `1 : 2` / `1 : 4` fractal hierarchies and homoiconic unit-cell automata ([§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)–[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)), punctured `(2 × 2)³` at `42` into the projective polar dual chart `64 = 3 × 21 + 1 (42)` ([§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)), and finally resolved the focus number `42` itself into the alien-prime-free `(2, ·³)` coproduct **$42 = 2^3 \times 2 + 2^{2^2} + 2^3 + 2$**—where $d = 3$ uniquely equates a 3D Klein microcell ($2^3 \times 2 = 16$) with the `16`-gate Boolean operator library ($2^{2^2} = 16$) and `bits 0..41` (`0x000003FFFFFFFFFF`) step by `+ 1` onto wormhole **`bit 42 = (2,2,2)`** (`MODEL` / `NUM`)!
 
 With Chapter 38's fifty-one-section foundation complete, the monograph crosses directly into **[Chapter 39, *Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models*](ch39-axiom-omega-grand-unification.md)**—culminating in [§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md) and the closing physical-cosmological synthesis of [§39.16, *The Finitely Discrete yet Infinitely Nested Unit-Cell Universe (MODEL)*](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)–[§39.18, *Stationary Pivot 42, the Six-Beat Horn-Torus Eversion Fountain, and Unified Throat-Transit Analogues of Proper Time, Black-Hole Evaporation, and Metastable Decay Rays (MODEL)*](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md), where the motionless pivot `42` anchors multiscale $\mathbf{OKSG}$ spacetime geometry, candidate empirical falsification windows ([§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)), and six-beat horn-torus throat circulation alongside their explicitly demarcated `OPEN` continuum limits.
+
+<a id="formula-42-full-lab"></a>
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" height="620"}
+Full interactive laboratory `OMEGA//FORMULA-42` (`NUM` / `MODEL` / `OPEN`): explore the bare `(2, ·³)` four-term coproduct `42 = 16 + 16 + 8 + 2`, global `d = 3` cell-to-gate matching, `0x000003FFFFFFFFFF + 1 = (1 << 42)` prefix carry staircase, `18 + 24 = 2 × (9 + 12)` antipodal split, and `42 / 42` round-trip codec.
+:::
