@@ -65,6 +65,10 @@
 #rows > div:not(.key) dd { white-space: normal; }
 #drawer .lean a { display: block; margin-top: .4rem; }
 #drawer .lean > span:last-child { min-width: 0; }
+.lean[data-axioms] { flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.lean[data-axioms] .ok { display: block; white-space: normal; }
+.lean[data-axioms="none"] { border-color: color-mix(in srgb, var(--tr-axiom-free) 35%, transparent); }
+.lean[data-axioms="none"] .ok { color: var(--tr-axiom-free); }
 #plotMeta { color: var(--sigma); }
 #notation[hidden], #rayControl[hidden] { display: none; }
 @media (min-width: 1081px) and (max-height: 600px) {

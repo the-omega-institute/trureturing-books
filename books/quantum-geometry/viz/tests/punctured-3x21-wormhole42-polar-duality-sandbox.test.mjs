@@ -127,6 +127,12 @@ async function checkCaption(p, lang, i, mode, s) {
   if (i === 0) {
     const group = s.rays[s.ray];
     checkStar(s,label);
+    if (mode==='embed') {
+      const note = p.locator('#tour .tour-note');
+      check(label+' shows XOR 42 in the visible tour note',await note.isVisible() &&
+        (await note.innerText()).includes(zh?'异或总得 42':'XORs to 42') &&
+        await note.evaluate(el=>el.scrollHeight<=el.clientHeight+1 && el.getBoundingClientRect().bottom<=innerHeight));
+    }
     check(label+' shows the selected orbit and its fixed XOR', s.positions[42].every(v => v === 0) &&
       text.includes([...group,group[0]].join(' → ')) && text.some(t => t.includes(zh ? '定点 42' : 'Fixed 42')) &&
       group.reduce((a,b)=>a^b) === 42 && await p.locator('#rows .key dd').textContent() === '42');
@@ -802,6 +808,42 @@ async function live() {
   }
 }
 
+async function checkLeanTiers() {
+  await page.setViewportSize({width:320,height:720});
+  for (const lang of ['zh','en']) {
+    const zh = lang==='zh';
+    await click('[data-lang-set="'+lang+'"]');
+    await click('#infoBtn');
+    const tiers = await page.evaluate(()=>{
+      const box = document.querySelector('.lean[data-axioms="none"]');
+      const palette = getComputedStyle(box);
+      const probe = document.createElement('span');
+      box.append(probe);
+      const colors = ['--tr-axiom-free','--ok'].map(name=>{
+        probe.style.color=palette.getPropertyValue(name);
+        return getComputedStyle(probe).color;
+      });
+      probe.remove();
+      const badges = [...document.querySelectorAll('.lean[data-axioms] .ok')];
+      const fits = [...document.querySelectorAll('.lean[data-axioms],#drawer .sheet')].every(el=>
+        el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1);
+      return {fits,colors,text:badges.map(el=>el.innerText),
+        actual:badges.map(el=>getComputedStyle(el).color)};
+    });
+    const uses = zh?'LEAN ✓ · 依赖公理':'LEAN ✓ · Uses axioms';
+    const single = uses+' · propext';
+    check(lang+' distinguishes the group tier from the page-table declaration',same(tiers.text,
+      [single,zh?'LEAN ✓ · 无公理':'LEAN ✓ · Axiom-free',uses+(zh?'（组级）':' (group-level)'),single]),JSON.stringify(tiers));
+    const [blue,green] = tiers.colors;
+    check(lang+' shows blue axiom-free and green uses-axioms badges without overflow at 320px',
+      tiers.fits && blue!==green && same(tiers.actual,[green,blue,green,green]),JSON.stringify(tiers));
+    await page.keyboard.press('Escape');
+    await settle(page);
+  }
+  await page.setViewportSize({width:1440,height:900});
+  await settle(page);
+}
+
 try {
   await T.goto(book,id,'?lang=en');
   await settle(page);
@@ -812,6 +854,9 @@ try {
     .map(box => [...box.querySelectorAll('[data-lean-gid]')].map(a => a.dataset.leanGid)));
   const sidebar = await page.locator('#evidence .lean [data-lean-gid]').evaluateAll(
     anchors => anchors.map(a => a.dataset.leanGid));
+  const {declarations} = JSON.parse(readFileSync(new URL('../../../../trureturing.lock.json',import.meta.url),'utf8'));
+  check('lock lists no axioms for the eight declarations and propext for the page-table walk',
+    drawer[0].every(gid=>same(declarations[gid].axioms,[])) && same(declarations[sidebar[0]].axioms,['propext']));
   for (const lang of ['zh', 'en']) {
     const text = readFileSync(new URL('../../' + lang + '/' + chapter, import.meta.url), 'utf8');
     const groups = [...text.matchAll(/^::: \{\.theorem .* lean="([^"]+)"/gm)].map(m => m[1].split(','));
@@ -831,8 +876,8 @@ try {
   await page.locator('#infoBtn').click();
   await settle(page);
   check('drawer distinguishes computed, literature, model, open and Lean evidence',
-    same(await page.locator('#drawer .lean .ok:visible').allTextContents(),
-      ['NUM','ARGUED','MODEL','OPEN','LEAN ✓','LEAN ✓']));
+    same(await page.locator('#drawer .lean > .ok:visible').allInnerTexts(),
+      ['NUM','ARGUED','MODEL','OPEN','LEAN ✓ · Axiom-free','LEAN ✓ · Uses axioms (group-level)']));
   await page.keyboard.press('Shift+Tab');
   check('reverse Tab wraps from Close to the last citation',
     await page.locator('#drawer [data-lean-gid]').last().evaluate(a => a === document.activeElement));
@@ -850,6 +895,7 @@ try {
   check('drawer keeps reverse Tab focus inside', await page.evaluate(() => document.activeElement.closest('#drawer') !== null));
   await page.keyboard.press('Escape');
   check('drawer Escape restores focus to opener', await page.evaluate(() => document.activeElement.id === 'infoBtn'));
+  await checkLeanTiers();
   verifyModel(await state(page));
   check('a page-table walk can leave the root and reach data', same(
     await page.evaluate(() => [[0],[0,1],[42,0],[42,42,0,1]].map(window.WORMHOLE_DEBUG.walk)),
