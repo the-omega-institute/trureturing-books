@@ -146,3 +146,15 @@ The same unused-cap measure gives a compact feasible set before enforcing equal 
 For $x>0$ the inequality $y-bx\le M$ requires $b\ge(y-M)/x$, and for $x<0$ it requires $b\le(y-M)/x$. Connect any point with a positive $x$ to one with a negative $x$. At zero moment difference their chord stays inside the feasible image, so the chord height is at most $M$. This makes every lower constraint on $b$ at most every upper constraint. Taking the supremum of the lower constraints supplies a finite slope that satisfies both, since each family is nonempty.
 
 On $K=[0,1]$, take cap $C=\delta_0$, budget $\rho=2$ and readout $F(t)=\sqrt t$. The removal is carried by $\{0\}$. Equal first moments force the addition to be carried there as well, giving $M=0$. For any finite $b$ there is $t\in(0,1]$ with $\sqrt t-bt>0$. The pair $(\delta_t,\delta_0)$ then gives $H(b)>0$. For $b>0$, completing the square gives $\sqrt t-bt\le1/(4b)$ and hence $0<H(b)\le1/(4b)$. The infimum is zero and is approached as $b$ tends to positive infinity.
+
+## Evaluating a fixed slope by a cutoff
+
+For a real slope $b$, put $G(t)=F(t)-bt$ and $m_b=\max_{t\in K}G(t)$. Assume $K$ is nonempty and compact, $F$ is continuous on $K$, and the finite cap $C$ is carried by $K$. Let $B=\rho/2$ be the common mass bound and $d(t)=m_b-G(t)$ the deficit. The fixed-slope maximum is
+$$
+H(b)=\min_{\tau\ge0}\left[B\tau+\int_K(d(t)-\tau)_+\,dC(t)\right].
+$$
+A minimizing cutoff can be chosen with $C(d>\tau)\le B$. For a positive cutoff it also satisfies $B\le C(d\ge\tau)$.
+
+For a given removal $N$ of mass at most $B$, place the same mass at a maximizer of $G$. This gives payoff $\int d\,dN$ and no addition with that mass can do better. The inequality $d\le\tau+(d-\tau)_+$ and the domination $N\le C$ give the stated upper bound. At a positive cutoff, take the full restriction of $C$ to $d>\tau$, then the fraction of $C$ on $d=\tau$ needed to reach $B$. This removal attains the bound. At cutoff zero, take the strict positive-deficit tail. The payoff of the zero-deficit part is zero, so it can be left unused even when $B>C(K)$. The scalar minimum is the same positive-part formula that appears for tail averages of general loss distributions. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For $K=[0,1]$, $G(t)=t$, $C=\delta_0+\delta_1$ and $B=1/2$, the cutoff is $1$. The strict tail is empty and the level set at the cutoff has one unit of capacity. Removing half a unit at $0$ and adding it at $1$ gives $H(0)=1/2$ for $F(t)=t$. Substituting the cutoff formula into the preceding slope infimum recovers the maximum with equal first moments. The infimum over slopes can still fail to be attained, as in the square-root example.
