@@ -559,7 +559,7 @@ $$
 \operatorname*{ess\,inf}_{Q_*}\frac{F(w)+D/\rho}{w}.
 $$
 
-这个不等式等价于存在一个实数 $\lambda$，使 $|F(w)-\lambda w|\le D/\rho$ 在载体上几乎处处成立。从铰链差中减去 $\lambda w$ 后，它与 $e(w)/w$ 的配对积分不变，因为附加项的积分为 $\lambda\int e\,dQ_*=0$。于是统一界给出差值减少量至多为 $D$。
+这个不等式等价于存在一个实数 $\lambda$，使 $|F(w)-\lambda w|\le D/\rho$ 在载体上几乎处处成立。从铰链差中减去 $\lambda w$ 后，它与 $e(w)/w$ 的配对积分不变，因为附加项的积分为 $\lambda\int e\,dQ_*=0$。于是统一界给出差值减少量至多为 $D$。 [Lean 等价判据](https://github.com/the-omega-institute/trureturing/blob/8acd90c7a9f10a610677a238ab11a56c6da5c05a/D5/S3/Geometry/ProbabilityTransport/OrdinaryMassRobustness.lean#L249)
 
 若该不等式失败，在右边的本质下确界和左边的本质上确界之间取 $\lambda$。在某个正测度集合上，$(F-\lambda w)/w$ 严格大于 $D/(\rho w)$。在另一个正测度集合上，它严格小于 $-D/(\rho w)$。分别在两个集合上取正、负常量误差，使未加权质量的绝对值相等。这样，差值减少量严格大于倒数加权代价乘以 $D/\rho$，将误差缩放到预算 $\rho$ 后即可超过原差值。若 $D$ 为负，零误差已足以使判据失败。[陶哲轩，$L^1$ 与 $L^\infty$ 的配对积分讲义](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
 

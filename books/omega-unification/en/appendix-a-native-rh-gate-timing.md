@@ -559,7 +559,7 @@ $$
 \operatorname*{ess\,inf}_{Q_*}\frac{F(w)+D/\rho}{w}.
 $$
 
-The inequality says there is one real number $\lambda$ with $|F(w)-\lambda w|\le D/\rho$ almost everywhere on the carrier. Subtracting $\lambda w$ from the hinge leaves its pairing with $e(w)/w$ unchanged, since the added term integrates to $\lambda\int e\,dQ_*=0$. The uniform bound then gives loss at most $D$.
+The inequality says there is one real number $\lambda$ with $|F(w)-\lambda w|\le D/\rho$ almost everywhere on the carrier. Subtracting $\lambda w$ from the hinge leaves its pairing with $e(w)/w$ unchanged, since the added term integrates to $\lambda\int e\,dQ_*=0$. The uniform bound then gives loss at most $D$. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/8acd90c7a9f10a610677a238ab11a56c6da5c05a/D5/S3/Geometry/ProbabilityTransport/OrdinaryMassRobustness.lean#L249)
 
 If the inequality fails, choose $\lambda$ strictly between the essential infimum on the right and the essential supremum on the left. On a positive-measure set, $(F-\lambda w)/w$ is strictly greater than $D/(\rho w)$. On another it is strictly less than $-D/(\rho w)$. Use a positive constant error on the first set and a negative one on the second, with their ordinary masses equal in magnitude. The paired loss is strictly larger than $D/\rho$ times the reciprocal cost. Scaling to budget $\rho$ defeats the original gap. A negative $D$ already fails for the zero error. [Terence Tao, notes on the $L^1$–$L^\infty$ pairing](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
 
