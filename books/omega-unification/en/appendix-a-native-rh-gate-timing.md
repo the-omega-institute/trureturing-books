@@ -595,6 +595,10 @@ At tolerance $d$, each time gives a strip $|F(x)-a-bx|\le d$ in the affine coeff
 
 Attainment here uses positive mass at the three chosen points. On a general compact carrier the affine fit supplies an upper bound. Sharpness there requires a separate construction of perturbations conserving both moments.
 
+A given affine bound also determines its equality case. Suppose $R(w)=F(w)-a-bw$ satisfies $|R(w)|\le d$ almost everywhere for $d>0$. The two moment constraints give $\int uF\,dQ_*=\int uR\,dQ_*$. Equality at $\rho d$ holds exactly when $\int|u|\,dQ_*=\rho$ and $R=d$ where $u>0$ and $R=-d$ where $u<0$, almost everywhere. Indeed, $d|u|-uR$ is nonnegative and must have integral zero. [Lean equality criterion](https://github.com/the-omega-institute/trureturing/blob/c10331d17b235b6bdfaa8cb75a67b4496db98943/D5/S3/Geometry/ProbabilityTransport/JointMomentAttainment.lean#L21)
+
+For Lebesgue measure on $[1,3]$ and $F(w)=|w-2|$, the constant fit $1/2$ gives an upper bound of $\rho/2$. The support triple $1,2,3$ has half-defect $1/2$, so the strict lower witnesses approach this bound. The contact sets of $|w-2|-1/2$ are $\{1,3\}$ and $\{2\}$, both null. Equality would force $u=0$ almost everywhere and contradict a positive full budget. Thus the supremum is $\rho/2$ and no signed density takes that value for $\rho>0$. [Lean strict lower witness](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
+
 #### The reciprocal cost of cancelling ordinary mass
 
 Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
