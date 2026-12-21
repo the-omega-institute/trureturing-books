@@ -17266,6 +17266,144 @@
       "capture_lock": "links"
     },
     {
+      "id": "oksg-falsifiable-physical-predictions-sandbox",
+      "code": "OMEGA//FALSIFIABLE-LAB",
+      "title": "可证伪的物理预言",
+      "title_en": "Falsifiable physical predictions",
+      "summary": "旋转韦尔超立方体、拆开三层晶格，比较两束光和两只钟，再检验喉核回声假说。",
+      "summary_en": "Rotate the Weyl hypercube, separate three lattice levels, compare two wave packets and two clocks, then explore a horizon echo hypothesis.",
+      "path": "oksg-falsifiable-physical-predictions-sandbox/",
+      "thumbnail": "oksg-falsifiable-physical-predictions-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 39,
+      "section": "39.17",
+      "presets": [
+        "sterile-nu16-throat-and-3gen-12gauge-cap",
+        "geometric-dark-sector-343to169-and-wimp-null",
+        "zero-dispersion-lightcone-and-octupole-0x69-noise",
+        "same-32bit-entanglement-roughness-clock-redshift",
+        "nonsingular-blackhole-throat-core-and-dyadic-echoes"
+      ],
+      "preset_titles": {
+        "sterile-nu16-throat-and-3gen-12gauge-cap": {
+          "zh": "透明的第十六个角",
+          "en": "The transparent corner"
+        },
+        "geometric-dark-sector-343to169-and-wimp-null": {
+          "zh": "三层晶格的暗扇区",
+          "en": "The dark sector"
+        },
+        "zero-dispersion-lightcone-and-octupole-0x69-noise": {
+          "zh": "光锥与八极噪声",
+          "en": "Light and octupoles"
+        },
+        "same-32bit-entanglement-roughness-clock-redshift": {
+          "zh": "等占据量的双钟",
+          "en": "Two clocks, 32 bits each"
+        },
+        "nonsingular-blackhole-throat-core-and-dyadic-echoes": {
+          "zh": "喉核与视界回声",
+          "en": "Throat and echoes"
+        }
+      },
+      "tags": [
+        "可证伪性",
+        "暗扇区",
+        "光锥",
+        "引力红移"
+      ],
+      "tags_en": [
+        "Falsifiability",
+        "Dark sector",
+        "Light cone",
+        "Redshift"
+      ],
+      "theory": [
+        {
+          "label": "§39.17",
+          "label_en": "§39.17",
+          "href": "../zh/ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.html#sec-ch39-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice",
+          "href_en": "../en/ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.html#sec-ch39-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice"
+        },
+        {
+          "label": "A204",
+          "label_en": "A204",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "oksg-orthogonal-klein-spacetime-geometry-sandbox",
       "code": "OMEGA//OKSG-COSMOS",
       "title": "正交克莱因自相似时空几何",
@@ -17360,6 +17498,144 @@
         },
         {
           "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "discrete-nested-gr-qm-selfref-universe-sandbox",
+      "code": "OMEGA//NESTED-UNIVERSE",
+      "title": "离散嵌套宇宙中的引力、相干与自指",
+      "title_en": "Gravity, coherence and self-reference in nested cells",
+      "summary": "从一个 64 格原胞出发，比较逐层缩放、波前延迟、相干投影和观察者回路，再对照四种读法。",
+      "summary_en": "Follow one 64-site cell through a change of scale, a delayed wavefront, a diagonal measurement and an observer loop. Compare the four readings side by side.",
+      "path": "discrete-nested-gr-qm-selfref-universe-sandbox/",
+      "thumbnail": "discrete-nested-gr-qm-selfref-universe-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 39,
+      "section": "39.16",
+      "presets": [
+        "discrete-tile-infinite-nesting-and-scale-invariant-c1",
+        "classical-gr-nullspace-mass-lapse-and-geodesic-deflection",
+        "quantum-subhorizon-chair44-coherence-and-window-collapse",
+        "selfref-observer-512to1-homoiconic-42-and-uv-ir-klein-loop",
+        "trinity-gr-qm-selfref-paradigm-synthesis-matrix"
+      ],
+      "preset_titles": {
+        "discrete-tile-infinite-nesting-and-scale-invariant-c1": {
+          "zh": "尺度减半，波速不变",
+          "en": "Half the scale, same speed"
+        },
+        "classical-gr-nullspace-mass-lapse-and-geodesic-deflection": {
+          "zh": "质量让波前落后",
+          "en": "Mass delays the wavefront"
+        },
+        "quantum-subhorizon-chair44-coherence-and-window-collapse": {
+          "zh": "测量留下八个极点",
+          "en": "Eight poles survive a reading"
+        },
+        "selfref-observer-512to1-homoiconic-42-and-uv-ir-klein-loop": {
+          "zh": "观察者回到同一点",
+          "en": "The observer returns"
+        },
+        "trinity-gr-qm-selfref-paradigm-synthesis-matrix": {
+          "zh": "同一原胞的四种读法",
+          "en": "Four readings of one cell"
+        }
+      },
+      "tags": [
+        "离散时空",
+        "重整化",
+        "相干",
+        "自指"
+      ],
+      "tags_en": [
+        "Discrete spacetime",
+        "Renormalization",
+        "Coherence",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§39.16",
+          "label_en": "§39.16",
+          "href": "../zh/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis",
+          "href_en": "../en/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis"
+        },
+        {
+          "label": "A203",
+          "label_en": "A203",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
@@ -18226,6 +18502,144 @@
       "capture_lock": "links"
     },
     {
+      "id": "stationary-42-horn-torus-eversion-transit-sandbox",
+      "code": "OMEGA//EVERSION-42",
+      "title": "不动的 42 与角环面翻转",
+      "title_en": "Stationary 42 and horn-torus eversion",
+      "summary": "跟随一条纤维穿过 42，展开相位，比较驻留时钟，追踪 63 个模式和一束衰变射线。",
+      "summary_en": "Follow one fiber through 42, separate the phases, compare dwell clocks and trace 63 modes and a decay ray.",
+      "path": "stationary-42-horn-torus-eversion-transit-sandbox/",
+      "thumbnail": "stationary-42-horn-torus-eversion-transit-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.18",
+      "presets": [
+        "horn-torus-eversion-fountain-2730",
+        "binary-2cubed-screen-vs-phase-fibers",
+        "proper-time-throat-flux-and-dwell-dilation",
+        "blackhole-63mode-eversion-and-page-turnover",
+        "metastable-ion-precession-and-collimated-decay-ray"
+      ],
+      "preset_titles": {
+        "horn-torus-eversion-fountain-2730": {
+          "zh": "不动的喉口",
+          "en": "A stationary throat"
+        },
+        "binary-2cubed-screen-vs-phase-fibers": {
+          "zh": "展开相位纤维",
+          "en": "Unfold the phase fibers"
+        },
+        "proper-time-throat-flux-and-dwell-dilation": {
+          "zh": "驻留与固有时",
+          "en": "Dwell and proper time"
+        },
+        "blackhole-63mode-eversion-and-page-turnover": {
+          "zh": "黑洞内外翻转",
+          "en": "Page turnover"
+        },
+        "metastable-ion-precession-and-collimated-decay-ray": {
+          "zh": "进动与准直衰变",
+          "en": "A collimated decay ray"
+        }
+      },
+      "tags": [
+        "角环面",
+        "相位纤维",
+        "固有时",
+        "位板"
+      ],
+      "tags_en": [
+        "Horn torus",
+        "Phase fibers",
+        "Proper time",
+        "Bitboards"
+      ],
+      "theory": [
+        {
+          "label": "§39.18",
+          "label_en": "§39.18",
+          "href": "../zh/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics",
+          "href_en": "../en/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics"
+        },
+        {
+          "label": "A206",
+          "label_en": "A206",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "fractal-isomorphic-hierarchy-1to2-renormalization-sandbox",
       "code": "OMEGA//FRACTAL-HIERARCHY",
       "title": "ChairTile64 分形同构层级与 1:2 重整化",
@@ -18285,6 +18699,144 @@
           "label_en": "§38.48",
           "href": "../zh/ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.html",
           "href_en": "../en/ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "formula42-bare-coproduct-and-staircase-sandbox",
+      "code": "OMEGA//FORMULA-42",
+      "title": "42 的裸余积与进位阶梯",
+      "title_en": "The bare coproduct of 42 and its carry staircase",
+      "summary": "拼合两层 16 格、一块 8 格和一对极点。比较不同维度下的门与微胞，观察低 42 位同时进位到 (2,2,2)，再逐项核对 42 个地址。",
+      "summary_en": "Assemble two floors of 16 cells, a brick of eight and a pair of poles. Match cells to gates, carry the lowest 42 bits into (2,2,2) and trace each address back to its type.",
+      "path": "formula42-bare-coproduct-and-staircase-sandbox/",
+      "thumbnail": "formula42-bare-coproduct-and-staircase-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.51",
+      "presets": [
+        "four-term-coproduct-assembly-42",
+        "code-equals-matter-d3-uniqueness-lock",
+        "chairtile64-prefix-staircase-to-bit42",
+        "catalan-18-plus-24-antipodal-21-split",
+        "ontology42-bijection-and-epistemic-matrix"
+      ],
+      "preset_titles": {
+        "four-term-coproduct-assembly-42": {
+          "zh": "四块拼出 42",
+          "en": "Assemble four blocks"
+        },
+        "code-equals-matter-d3-uniqueness-lock": {
+          "zh": "三维恰好配对",
+          "en": "Match cells to gates"
+        },
+        "chairtile64-prefix-staircase-to-bit42": {
+          "zh": "进位到第 42 位",
+          "en": "Carry into bit 42"
+        },
+        "catalan-18-plus-24-antipodal-21-split": {
+          "zh": "对径平分 18 与 24",
+          "en": "Split 18 and 24 in half"
+        },
+        "ontology42-bijection-and-epistemic-matrix": {
+          "zh": "逐项解码与回编",
+          "en": "Decode and return"
+        }
+      },
+      "tags": [
+        "余积",
+        "布尔门",
+        "二进制进位",
+        "双射"
+      ],
+      "tags_en": [
+        "Coproduct",
+        "Boolean gates",
+        "Binary carry",
+        "Bijection"
+      ],
+      "theory": [
+        {
+          "label": "§38.51",
+          "label_en": "§38.51",
+          "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase",
+          "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase"
+        },
+        {
+          "label": "A207",
+          "label_en": "A207",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": [

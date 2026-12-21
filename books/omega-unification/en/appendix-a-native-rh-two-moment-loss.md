@@ -1,0 +1,181 @@
+# Readout Loss under Two Moment Constraints
+
+In the gate-timing comparison, the readout is the hinge difference for two thresholds. When an error preserves both ordinary mass and the reciprocal moment, three sites at a time suffice to test the largest loss on a finite carrier with unrestricted signed errors. If the perturbed density must be nonnegative, the baseline limits how much mass can be removed from each site. The three-point test leads to an attained optimization formula for this constrained case on finite carriers.
+
+## A three-point test with two conserved moments
+
+Impose both ordinary-mass and reciprocal-moment conservation on $Q_*=\sum_{x\in S}m_x\delta_x$, where $S$ is a finite set of positive times and each $m_x>0$. Put $u_x=m_x e(x)/x$ and recover the error by $e(x)=xu_x/m_x$. The conditions are $\sum_{x\in S}xu_x=0$ and $\sum_{x\in S}u_x=0$, with budget $\sum_{x\in S}|u_x|\le\rho$. Fix a pair of thresholds and retain the hinge difference $F$. The sharp residual loss is $\rho$ times the maximum of zero and the following expression over all $x<y<z$ in $S$.
+$$
+\frac12\left|F(y)-\frac{(z-y)F(x)+(y-x)F(z)}{z-x}\right|.
+$$
+At tolerance $d$, each time gives a strip $|F(x)-a-bx|\le d$ in the affine coefficient plane. On three points, shifting the line through the outer points by half the middle defect attains the least tolerance. Helly's theorem gives a single affine fit from the triple fits. Subtracting it leaves the pairing unchanged. A maximizing triple supports signed weights proportional to $(z-y,-(z-x),y-x)$, which cancel both moments. Scaling these weights and choosing their sign attains the bound. With fewer than three support points the loss is zero. [Helly (1930)](https://doi.org/10.1007/bf01696777) · [Lean sharp two-moment loss](https://github.com/the-omega-institute/trureturing/blob/26f47f5db1c8e85b6dfe10be80532f01fcefc048/D5/S3/Geometry/ProbabilityTransport/JointMomentTripleLoss.lean#L262)
+
+On finitely many positive-mass atoms at positive times, put $h_x=m_xg(x)/x$ for the baseline and keep $u_x=m_xe(x)/x$. The positivity constraint is $h_x+u_x\ge0$ at each site. For a budget $\rho\ge0$, it holds for every budget-feasible signed error with both moments zero exactly when $h_x\ge\rho k_x$ at each site. Here $k_x$ is the maximum normalized depletion at $x$. For a carrier of fewer than three sites, all $k_x$ vanish. For an interior site $k_x=1/2$. At an extreme site $k_x$ is half the span of the other sites divided by the full span. [Lean automatic positivity criterion](https://github.com/the-omega-institute/trureturing/blob/8442fd47809a63c423f2c7c3c4f69810dc3adcc5/D5/S3/Geometry/ProbabilityTransport/JointPositivityRadius.lean#L288)
+
+The depletion at $x$ is the pairing with the negative indicator of $x$. A triple containing $x$ in its middle gives half-defect $1/2$. At the minimum site the largest coefficient uses the second smallest and largest sites, by monotonicity of the endpoint interpolation weight. At the maximum the smallest and second largest sites give the mirror formula. For sites $(1,2,3)$ and baseline $(1/5,1/2,1/4)$ in reciprocal coordinates, the coefficients are $(1/4,1/2,1/4)$ and the exact automatic-positivity budget is $4/5$. At budget one the signed vector $(-1/4,1/2,-1/4)$ preserves both moments and makes the first coordinate negative. Beyond the automatic range, the nonnegative optimization includes the sitewise lower bounds on $u_x$.
+
+For a general finite carrier supported in $[c,s]$ with $c>0$, use an integrable signed density $u$ and recover the error by $e(w)=wu(w)$. The two constraints are $\int u\,dQ_*=\int wu\,dQ_*=0$, and the budget is $\int|u|\,dQ_*\le\rho$. For a continuous readout $F$ and any ordered support triple, let $\Delta$ be the value of the displayed half-defect formula. If $0\le d<\Delta$ and $\rho>0$, there is an error with $\int uF\,dQ_*>\rho d$. [Lean strict lower witness](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
+
+Normalize the indicators of small positive-mass neighborhoods of the three points to have integral one. Write their time means as $a<b<k$. Multiply the coefficient vector $(k-b,-(k-a),b-a)$ by $\rho/[2(k-a)]$ and use these coefficients to mix the normalized indicators. Their sum and their time-weighted sum vanish. The scaled absolute sum is $\rho$, which bounds the integral of the absolute density. As the neighborhoods shrink, both the time means and the readout means converge to the corresponding point values. Choose the overall sign so the pairing is nonnegative. The strict inequality then holds for sufficiently small neighborhoods.
+
+For Lebesgue measure on $[1,3]$ and $F(w)=|w-2|$, the triple $5/4,2,11/4$ has $\Delta=3/8$. At budget one a signed error therefore gives a pairing greater than $1/4$. For each $0\le d<\Delta$, the construction gives a pairing greater than $\rho d$.
+
+On a general finite real measure $Q_*$, let $h$ be an integrable, almost everywhere nonnegative baseline. Suppose the support contains $x<y<z$ and $Q_*(\{y\})=0$. For every $\rho>0$ there is an integrable signed density $u$ with $wu$ integrable, $\int u\,dQ_*=\int wu\,dQ_*=0$ and $\int|u|\,dQ_*\le\rho$, for which $h+u<0$ on a set of positive measure. On positive times take $h=g/w$ and $e=wu$. The two zero integrals express reciprocal-moment and ordinary-mass conservation, and $g+e=w(h+u)$ has the same sign as $h+u$. [Lean failure of automatic nonnegativity](https://github.com/the-omega-institute/trureturing/blob/e565f342913af09cd1463112d52e2b41f266b683/D5/S3/Geometry/ProbabilityTransport/JointAtomlessPositivity.lean#L39)
+
+Choose a ball about $y$ that excludes $x,z$ and has baseline integral below $\rho/4$. This is possible because the balls shrink to the null singleton and $h$ is integrable. A continuous tent equal to $-1$ at $y$ and zero outside the ball, with values in $[-1,0]$, has triple half-defect $1/2$. The strict pairing construction with $d=1/4$ gives $\int uF\,dQ_*>\rho/4$. If $h+u$ were nonnegative almost everywhere, then $uF\le h|F|$ there, giving a pairing at most the baseline integral over the ball.
+
+For Lebesgue measure restricted to $[1,3]$ and $h=1$, the support points $5/4,2,11/4$ meet the hypotheses. The only budget at which every two-moment perturbation preserves nonnegativity is zero, since zero absolute-integral cost forces $u=0$ almost everywhere. The maximum residual loss with the nonnegativity constraint imposed remains a separate problem.
+
+Infinite support makes the automatic nonnegativity budget zero for every integrable, almost everywhere nonnegative baseline $h$ on a finite real measure $Q_*$. For each $\rho>0$ there is a signed density $u$ with $u$ and $wu$ integrable, $\int u\,dQ_*=\int wu\,dQ_*=0$ and $\int|u|\,dQ_*\le\rho$, such that $h+u$ is negative on positive $Q_*$-measure. [Lean failure on infinite support](https://github.com/the-omega-institute/trureturing/blob/a509ce9740e0ce81a719ff9010664df2c96b5c4e/D5/S3/Geometry/ProbabilityTransport/JointInfiniteSupportPositivity.lean#L78)
+
+Choose $N+2$ ordered support sites with $N\rho/4>\int h\,dQ_*$. Use the extreme chosen sites as anchors and place pairwise disjoint balls around the $N$ interior sites, excluding both anchors. The sum of the baseline integrals on the balls is at most $\int h\,dQ_*$. Some ball has baseline integral below $\rho/4$, so the negative tent there yields the strict pairing contradiction. This applies to purely atomic measures. For example, put mass $2^{-n}$ at each positive integer $n$ and take $h=1$. The positive integer sites all carry mass, and the infimum of the absolute-integral costs of positivity-violating perturbations is zero. At zero budget the signed perturbation vanishes almost everywhere.
+
+The same triple test gives the global bound. Fix a continuous readout $F$, a finite carrier and a positive budget $\rho$. For $d\ge0$, every admissible pairing is at most $\rho d$ exactly when the displayed half-defect is at most $d$ on every ordered support triple. A violating triple gives a strict lower witness. For the upper direction, two distinct support sites constrain the affine coefficients to a compact parallelogram. Each finite family of closed fitting strips intersects it, by adjoining the two sites and applying the finite fit. Compactness gives one affine function on the whole support with residual at most $d$ in absolute value. Subtracting that function preserves the pairing by the two moment constraints. With zero or one support point an exact fit is immediate. [Lean global criterion](https://github.com/the-omega-institute/trureturing/blob/fecb3211cedd48ef737de4a4db4eb4df98f814d5/D5/S3/Geometry/ProbabilityTransport/JointGlobalFit.lean#L82)
+
+Continuity on a compact carrier bounds the triple defects. The supremum of the feasible pairings is $\rho$ times the supremum of zero and the triple half-defects. The uniform-threshold criterion also applies to unbounded support when the signed density and its time and readout products are integrable. For reciprocal-coordinate errors on positive times, use $u=e/w$ and require both products to be integrable. The criterion concerns a fixed readout, such as the hinge difference for a fixed pair of thresholds. Exact attainment and the constraint $g+e\ge0$ use additional conditions.
+
+For a signed density $u$ with zero moments $\int u\,dQ_*=\int wu\,dQ_*=0$ and budget $\int|u|\,dQ_*\le\rho$, an affine bound determines when equality holds. Assume $u$, $wu$ and $uF$ are integrable. Suppose $R(w)=F(w)-a-bw$ satisfies $|R(w)|\le d$ almost everywhere for $d>0$. The two moment constraints give $\int uF\,dQ_*=\int uR\,dQ_*$. Equality at $\rho d$ holds exactly when $\int|u|\,dQ_*=\rho$ and $R=d$ where $u>0$ and $R=-d$ where $u<0$, almost everywhere. Indeed, $d|u|-uR$ is nonnegative and must have integral zero. [Lean equality criterion](https://github.com/the-omega-institute/trureturing/blob/c10331d17b235b6bdfaa8cb75a67b4496db98943/D5/S3/Geometry/ProbabilityTransport/JointMomentAttainment.lean#L20)
+
+For Lebesgue measure on $[1,3]$ and $F(w)=|w-2|$, the constant fit $1/2$ gives an upper bound of $\rho/2$. The support triple $1,2,3$ has half-defect $1/2$, so the strict lower witnesses approach this bound. The contact sets of $|w-2|-1/2$ are $\{1,3\}$ and $\{2\}$, both null. Equality would force $u=0$ almost everywhere and contradict a positive full budget. Thus the supremum is $\rho/2$ and no signed density takes that value for $\rho>0$. [Lean strict lower witness](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
+
+For a positive budget, the contact condition has an equivalent formulation in terms of means. The levels $R=d$ and $R=-d$ must each carry a nonnegative unit density with integrable time product, and the two densities must have the same time mean. The positive and negative parts of an attaining $u$ each integrate to $\rho/2$, by the zero ordinary integral and the full budget. Dividing each part by $\rho/2$ produces the required densities. Conversely, their difference scaled by $\rho/2$ has both moments zero and attains $\rho d$. [Lean matching-mean criterion](https://github.com/the-omega-institute/trureturing/blob/f8ea79b99c8d100952b3fbbcc1d237ba5f5bffd6/D5/S3/Geometry/ProbabilityTransport/JointContactMean.lean#L56)
+
+When $h+u\ge0$ is imposed almost everywhere for a nonnegative baseline $h$, the shared-mean criterion for attaining $\rho d$ has one further condition. The negative contact unit density $n$ must satisfy $(\rho/2)n\le h$ almost everywhere. An attaining perturbation uses the full budget, and the negative part of $u$ cannot exceed $h$. Conversely, with common-mean contact unit densities $p,n$ and this cap, $u=(\rho/2)(p-n)$ has both moments zero and leaves $h+u\ge0$. The absolute residual bound, positive budget, positive tolerance and the integrability conditions for contact densities all still apply. [Lean capped contact criterion](https://github.com/the-omega-institute/trureturing/blob/271a732ca61f67952c7ffcb7e489c4dd5317d536/D5/S3/Geometry/ProbabilityTransport/JointCappedContacts.lean#L23)
+
+For a finite example take counting measure on $\{1,3,4,5\}$ and let $F$ equal $1$ at $3,4$ and $-1$ at $1,5$. The zero affine fit gives $d=1$. Put baseline masses $9/10$ and $1/10$ at $1$ and $5$, and zero at the other two sites. The two contact levels can both realize mean $3$ when the cap is absent. Under the cap, a negative contact mass $\rho/2$ needs at least $\rho/4$ at $5$ because the positive contact mean is at least $3$. The mass available there is $1/10$, so equality requires $\rho\le2/5$. For every positive budget through $2/5$, take $\rho/4$ from each of $1,5$ and move their sum to $3$. For $2/5<\rho\le2$, the total mass at the negative level still covers $\rho/2$, while its feasible time means exclude those of the positive level.
+
+The maximum under the nonnegativity constraint has a closed form on four ordered sites $a<b<c<d$ with baseline capacities $A,D\ge0$ at the endpoints, zero baseline at the interior sites, and readout $(-1,1,1,-1)$. For a nonnegative budget $\rho$ it is attained and equals
+$$
+2\min\left(\frac{\rho}{2},\,A+D,\,\frac{(d-a)D}{b-a},\,\frac{(d-a)A}{d-c}\right).
+$$
+The perturbation adds nonnegative masses at $b,c$. The ordinary and first moment constraints force nonnegative removals at $a,d$, with the same total mass $M$ as the additions. If $y$ is the mass removed at $d$, the interior time means require
+$$
+\frac{(b-a)M}{d-a}\le y\le\frac{(c-a)M}{d-a}.
+$$
+The capacities add $M-A\le y\le D$. These intervals intersect exactly when $M\le A+D$, $(b-a)M\le(d-a)D$, and $(d-c)M\le(d-a)A$. An intersection point determines endpoint removals $M-y,y$ and a nonnegative allocation between $b,c$ with the same total mass and first moment. At $M=0$ all four allocations vanish. Absolute cost and pairing both equal $2M$, so taking the largest admissible $M$ gives the displayed value. The four-site example above therefore has maximum $\min(\rho,2/5)$, including for budgets beyond the signed equality range. [Lean attained four-site maximum](https://github.com/the-omega-institute/trureturing/blob/d01c2c4daa602ebfcd8dcb47fe4b5a5116d5bdf5/D5/S3/Geometry/ProbabilityTransport/JointFourSiteLoss.lean#L79)
+
+On Lebesgue measure on $[1,5]$, take the continuous readout equal to $+1$ on $[1,2]$ and $-1$ on $[3,4]$, linear on $[2,3]$ and $[4,5]$, with value $+1$ at $5$. The zero affine fit bounds the pairing by $\rho$. The triple $(2,3,5)$ has half-defect $1$, so the strict witnesses approach $\rho$. Both contact levels have positive mass. The $+1$ level is $[1,2]\cup\{5\}$ and any density it carries has time mean at most $2$ because the singleton has zero mass. The $-1$ level is $[3,4]$, with time means at least $3$. The two levels admit no common mean, so the sharp bound is unattained.
+
+## A linear program for capped loss on finite support
+
+Let $t_1<\cdots<t_n$ be distinct sites, with baseline masses $h_i\ge0$ and real readouts $F_i$. On a finite carrier, use the actual mass change $u_i$ at each site, including its carrier weight when the input is a density. Require $\sum_i u_i=\sum_i t_i u_i=0$, $h_i+u_i\ge0$, and absolute cost $\sum_i|u_i|\le\rho$. For each $i<j<k$, include the transfer $v$ with entries
+$$
+\left(-\frac{t_k-t_j}{t_k-t_i},\ 1,\ -\frac{t_j-t_i}{t_k-t_i}\right)
+$$
+on those sites and zero elsewhere, and include its reverse $-v$. Assign nonnegative coefficients $\lambda_v$ to these oriented transfers. The attainable pairings are exactly the values of $\sum_v\lambda_v\sum_i F_i v_i$ under
+$$
+2\sum_v\lambda_v\le\rho,\qquad
+\sum_v\lambda_v\max(0,-v_i)\le h_i\quad\text{for every }i.
+$$
+For $\rho<0$ both feasible sets are empty. For $\rho\ge0$ the coefficient set is nonempty and compact, so the linear program attains its maximum. In this nonnegative-budget range, the only attainable pairing is zero if there are fewer than three sites or the budget is zero.
+
+A nonzero support-minimal direction for the two moments occupies exactly three sites. Two distinct sites force both changes to be zero, and any three sites admit the displayed direction. Its middle component fixes the scale and orientation. Decompose a feasible perturbation into support-minimal directions whose components agree with its sign wherever they are nonzero. Its absolute cost and its removal at each site are sums of the corresponding costs and removals of the directions. Conversely, the signed sum of any feasible coefficients preserves both moments, and the triangle inequality and site caps give a feasible perturbation. These statements use finite support at distinct real times. [Conformal decomposition, Theorem 3](https://arxiv.org/pdf/1512.00267v2) · [Lean finite linear-program equivalence](https://github.com/the-omega-institute/trureturing/blob/7fa79531ac55d68b13c3e4d8742fb368b8806deb/D5/S3/Geometry/ProbabilityTransport/JointCircuitPacking.lean#L354)
+
+At times $(0,1,2,3)$ with baseline $(1,0,0,1)$, readout $(-1,1,1,-1)$ and budget $4$, move one unit to each of $1,2$ using the triples $(0,1,3)$ and $(0,2,3)$. The two sets of barycentric removals add to one unit at each endpoint. The pairing is $4$, the budget upper bound. A feasible single transfer with positive payoff must remove from the two endpoints and add at one of the two interior times. It consumes at least $2/3$ of its coefficient at one endpoint, so its coefficient is at most $3/2$ and its payoff is at most $3$.
+
+## An affine certificate for the maximum
+
+For a finite family of times $t_i$, readouts $F_i$, baseline masses $h_i\ge0$, and budget $\rho\ge0$, the maximum capped pairing also equals the attained minimum
+$$
+\min_{a,b\in\mathbb R,\ \lambda\ge0,\ g_i\le\lambda\ \forall i}
+\left(\lambda\rho+\sum_i h_i\max(0,-g_i-\lambda)\right),
+\qquad g_i=F_i-a-bt_i.
+$$
+The conserved moments give $\sum_i F_i u_i=\sum_i g_i u_i$. At an addition, $g_i\le\lambda$ bounds its contribution by $\lambda|u_i|$. At a removal, its contribution is bounded by $\lambda|u_i|+h_i\max(0,-g_i-\lambda)$ because $-u_i\le h_i$. Thus every feasible triple of certificate parameters gives an upper bound.
+
+To attain the bound, split $u_i=p_i-n_i$ with $p_i,n_i\ge0$, $n_i\le h_i$, and $\sum_i(p_i+n_i)\le\rho$. The positive and negative parts give this representation for every feasible perturbation. Any feasible split gives a perturbation within the absolute-cost budget. Apply finite linear-programming duality with unrestricted multipliers $a,b$ for the two moments, nonnegative $\lambda$ for the budget and nonnegative $z_i$ for the removal caps. The addition and removal inequalities are $g_i\le\lambda$ and $z_i\ge-g_i-\lambda$. Since $h_i\ge0$, choosing the smallest permitted $z_i=\max(0,-g_i-\lambda)$ gives the displayed objective. This argument allows repeated times, with the caps imposed separately on the labelled coordinates. [Finite strong duality](https://arxiv.org/pdf/2409.08119v3) · [Lean equality and attainment](https://github.com/the-omega-institute/trureturing/blob/084bc29764b5dc12042c0be48b4d825e38e4c6a4/D5/S3/Geometry/ProbabilityTransport/JointCappedDual.lean#L219)
+
+For the asymmetric example at times $(1,3,4,5)$, the certificate $(a,b,\lambda)=(0,0,1)$ gives $\rho$. The affine function $t-2$ with $\lambda=0$ gives residuals $(0,0,-1,-4)$ and certificate value $4/10=2/5$. The feasible pairing $\min(\rho,2/5)$ from the four-site calculation matches the smaller bound at every nonnegative budget.
+
+## The optimum at a fixed slope
+
+For a nonempty finite family and a fixed slope $b$, put $r_i=F_i-bt_i$, $R=max_i r_i$, $d_i=R-r_i$, and $M=\rho/2$. A nonnegative cutoff $\tau$ gives the intercept $a=R-\tau/2$ and budget multiplier $\lambda=\tau/2$. The resulting certificate is
+$$
+H_b(\tau)=M\tau+\sum_i h_i\max(0,d_i-\tau).
+$$
+Given any feasible intercept and multiplier at this slope, take $\tau=\max(0,R-a+\lambda)$. Since $R\le a+\lambda$, this cutoff satisfies $\tau\le2\lambda$. Also $d_i-\tau\le a-\lambda-r_i$, so the canonical certificate is at most the original one.
+
+The cutoff minimizes the certificate at the fixed slope exactly when
+$$
+\sum_{d_i>\tau}h_i\le M,qquad
+\tau=0\quad\text{or}\quad M\le\sum_{d_i\ge\tau}h_i.
+$$
+The left and right slopes of $H_b$ are $M-\sum_{d_i\ge\tau}h_i$ and $M-\sum_{d_i>\tau}h_i$, respectively, with only the right slope needed at zero. This accounts for tied deficits, zero weights and zero budget. A minimum exists on $[0,\max_i d_i]$ because the cost is continuous and is nondecreasing beyond that interval. Minimizing over slopes with qualifying cutoffs attains the capped two-moment maximum. [Lean cutoff criterion and attained minimum](https://github.com/the-omega-institute/trureturing/blob/ba56bd9292e268d1882648d9de9f0c9c244abee0/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoff.lean#L300)
+
+For deficits $(0,2,5)$ with weights $(7,3,1)$ and $M=2$, the weight above $2$ is $1$ and the weight at or above $2$ is $4$. Below $2$ the strictly higher deficits have weight at least $4$. Above $2$ the deficits at or above the cutoff have weight at most $1$. The unique cutoff is $2$ and its cost is $7$.
+
+## A finite list of candidate slopes
+
+For the same nonempty finite labelled carrier, let $B$ contain zero and each ratio $(F_i-F_j)/(t_i-t_j)$ from a pair with distinct times. The capped primal maximum equals
+$$
+\min_{b\in B}\min_k H_b(d_k(b)).
+$$
+For $n$ labels there are at most $1+n(n-1)/2$ candidate slopes. Repeated times can still carry different readouts and separate caps. When all times coincide the list contains only zero.
+
+Start from an attained slope and cutoff. Moving the cutoff down to the largest observed deficit at or below it preserves the strict upper weight and can only increase the inclusive upper weight. A deficit of zero is always available. Choose the closest candidate slope to the attaining slope, then reflect that candidate through the attaining slope. Neither endpoint reverses an ordering of the residual lines. With the maximizing residual label and the cutoff label fixed, the cost is affine on the segment, even if new ties occur at its ends. The two end costs are upper bounds on the primal maximum, and their mean equals that maximum. Both therefore attain it. The argument also covers slopes outside the outermost crossings. [Finite slope and cutoff theorem](https://github.com/the-omega-institute/trureturing/blob/e6dbe7b57aeab303df1c8c98af508d28d2056ce8/D5/S3/Geometry/ProbabilityTransport/JointCappedSlope.lean#L176)
+
+At times $(0,1,2)$ with readouts $(0,3,4)$, capacities $(1,1,1)$ and budget $2$, the candidate slopes are $0,1,2,3$. The minimized cutoff costs at those slopes are $4,2,1,2$. With these capacities and budget, the cost at any fixed slope is minimized by the largest deficit and equals the range of the residuals. For $b<2$, the middle residual exceeds the first by $3-b>1$. For $b>2$, it exceeds the last by $b-1>1$. Thus $2$ is the unique optimal slope. The change $(-1/2,1,-1/2)$ conserves both moments and attains the loss $1$.
+
+## A measure relaxation on compact support
+
+On finite support, an optimal addition can concentrate on individual sites. For general compact support, we can allow such concentration and compare the upper bounds of the two feasible sets. Let the finite reference measure $Q_*$ have compact support $K\subset\mathbb R$. Let $F$ be continuous on $K$ and let the baseline density $h$ be integrable with $h\ge0$ almost everywhere. For a signed density $u$, require
+$$
+\int u\,dQ_*=\int t u\,dQ_*=0,\qquad h+u\ge0,\qquad
+\int |u|\,dQ_*\le\rho.
+$$
+Require $u$, $tu$ and $Fu$ to be integrable and $h+u\ge0$ to hold almost everywhere. Allow finite nonnegative measures $P,N$ supported on $K$, with $N\le hQ_*$, the same mass at most $\rho/2$, and the same first moment. Then the values $\int Fu\,dQ_*$ and $\int F\,dP-\int F\,dN$ have the same upper bounds over their respective feasible sets. [Lean compact-support equivalence](https://github.com/the-omega-institute/trureturing/blob/416b5b554def706d750218051144aac1e168eb72/D5/S3/Geometry/ProbabilityTransport/JointCappedCompact.lean#L396)
+
+The positive and negative parts of $u$ give an admissible pair. Conversely, keep $N$ fixed. Normalized restrictions to small neighborhoods approximate the time and readout of each support point. The expectation pairs of absolutely continuous probability measures form a convex set. Its closure contains every point's time and readout on the support, so it contains their expectation under the normalized $P$. At an interior mean, mix an approximant with a density whose mean is on the opposite side. The mixing coefficient tends to zero as the approximant's mean tends to the target, so the readout converges while the corrected mean is exact. At an endpoint mean, all the mass is concentrated there. The capped removal already supplies the required absolutely continuous addition. Scale the corrected probability by the common mass and subtract the density of $N$ to obtain a signed density $u$ with both moments zero. The bound $N\le hQ_*$ gives $h+u\ge0$, and the absolute integral is at most the sum of the two masses. The zero-mass case uses the zero density.
+
+With a finite cap measure, a relaxed maximizer always exists for nonnegative budget. Write the cap as $C=N+S$, with $S$ the unused portion. The masses of $P$ and $N$ are bounded by $\rho/2$, and the mass of $S$ is bounded by $C(K)$. The three bounded families of measures on $K$ are compact for weak convergence. Equality of mass and first moment and the equation $N+S=C$ are closed conditions. The zero addition and removal with $S=C$ are feasible. The readout difference is continuous on this compact feasible set, so it attains its maximum. The equivalence above identifies that maximum with the density supremum. [Lean attainment theorem](https://github.com/the-omega-institute/trureturing/blob/4abf93e4c9964160c7df429a9fb27517cfd29103/D5/S3/Geometry/ProbabilityTransport/JointCappedAttainment.lean#L31)
+
+Take Lebesgue measure on $[1,3]$, $h=\mathbf{1}_{[3/2,5/2]}$, $\rho=2$ and $F(t)=(t-2)^2$. In the relaxed problem, place half a unit of addition at each endpoint and remove the full baseline on $[3/2,5/2]$. Both measures have mass $1$ and mean $2$. The added readout is $1$ and the removed readout is $1/12$. Any admissible pair has payoff at most $\int(1-F)\,dN\le\int(1-F)h\,dQ_*=11/12$. In the density problem the first inequality is strict whenever the moved mass is positive, since $F<1$ almost everywhere. The density supremum is therefore $11/12$ and is unattained. For example, put equal amounts of added mass uniformly on the two endpoint intervals of width $0<\delta\le1/2$ and keep the same removal. The value is $11/12-\delta+\delta^2/3$ and tends to the relaxed maximum as $\delta$ decreases to zero.
+
+A cap of infinite mass can remove attainment even when the carrier is compact. Keep $Q_*$ equal to Lebesgue measure on $[1,3]$, $F(t)=(t-2)^2$ and $\rho=2$. Set $h(t)=1/|t-2|$ for $t\ne2$ and $h(2)=0$. Put half a unit of addition at each endpoint. For $0<\delta\le1$, remove a unit of mass uniformly on $[2-\delta,2+\delta]$. Its density $1/(2\delta)$ is at most $h$ almost everywhere on that interval. The first moments agree, and the payoff $1-\delta^2/3$ tends to $1$. Every feasible pair has payoff at most $1$, since the added readout is at most its mass and the removed readout is nonnegative. Equality would require unit removal mass supported on $\{2\}$, where $hQ_*$ is zero. The relaxed supremum is $1$ and is unattained.
+
+## The affine dual on compact support
+
+Keep the finite cap, the common mass at most $\rho/2$, and the compact carrier $K$. Temporarily allow different first moments. For a feasible pair write $x=\int t\,dP-\int t\,dN$ and $y=\int F\,dP-\int F\,dN$. For each real slope $b$, let $H(b)$ be the maximum of $y-bx$ over these pairs. If $M$ is the maximum with $x=0$, then
+$$
+M=\inf_{b\in\mathbb R}H(b).
+$$
+If feasible pairs realize both a positive and a negative $x$, a finite slope attains the infimum. [Lean affine duality theorem](https://github.com/the-omega-institute/trureturing/blob/09bce69237d2f027e2747bc235555f386f1b7649/D5/S3/Geometry/ProbabilityTransport/JointCappedCompactDual.lean#L240)
+
+The same unused-cap measure gives a compact feasible set before enforcing equal first moments. Mixing feasible pairs preserves the cap, common mass, and budget, so their $(x,y)$ image is convex. This image contains $(0,M)$. For any $\varepsilon>0$, strictly separate it from $(0,M+\varepsilon)$. Evaluating the separating linear form at these two points on the vertical line shows that its coefficient of $y$ is positive. Dividing by that coefficient gives a slope with $H(b)<M+\varepsilon$. All slopes give $H(b)\ge M$ by evaluating at $(0,M)$.
+
+For $x>0$ the inequality $y-bx\le M$ requires $b\ge(y-M)/x$, and for $x<0$ it requires $b\le(y-M)/x$. Connect any point with a positive $x$ to one with a negative $x$. At zero moment difference their chord stays inside the feasible image, so the chord height is at most $M$. This makes every lower constraint on $b$ at most every upper constraint. Taking the supremum of the lower constraints supplies a finite slope that satisfies both, since each family is nonempty.
+
+On $K=[0,1]$, take cap $C=\delta_0$, budget $\rho=2$ and readout $F(t)=\sqrt t$. The removal is carried by $\{0\}$. Equal first moments force the addition to be carried there as well, giving $M=0$. For any finite $b$ there is $t\in(0,1]$ with $\sqrt t-bt>0$. The pair $(\delta_t,\delta_0)$ then gives $H(b)>0$. For $b>0$, completing the square gives $\sqrt t-bt\le1/(4b)$ and hence $0<H(b)\le1/(4b)$. The infimum is zero and is approached as $b$ tends to positive infinity.
+
+## When an endpoint admits a minimizing slope
+
+Let $a=\min K$ and $z=\max K$ for a nonempty compact carrier, with a continuous readout on that carrier, a finite supported cap and positive budget. A positive first-moment defect is feasible exactly when $C(t<z)>0$. To realize it, remove a sufficiently small positive multiple of $C$ and add the same mass at $z$. The mean time removed is strictly below $z$. If the strict tail is null, the removal is carried by $\{z\}$ and the addition has mean at most $z$. A negative defect is feasible exactly when $C(t>a)>0$, by placing the addition at $a$. [Lean endpoint classification](https://github.com/the-omega-institute/trureturing/blob/770d681a7ea058bdeeda184ca1770b51cbab0981/D5/S3/Geometry/ProbabilityTransport/JointCappedEndpointSlope.lean#L370)
+
+When both tails have positive mass, the slope infimum is attained by the preceding criterion. If the cap has positive mass and one tail is null, the cap is carried by the corresponding endpoint $e$. Equal first moments then force addition to be carried there as well, giving $M=0$. A minimizing slope must satisfy $F(t)-bt\le F(e)-be$ for every $t\in K$. Indeed, any violation gives a positive corrected payoff by moving a small permitted mass from $e$ to $t$. Conversely the inequality bounds every corrected payoff above by zero. At the lower endpoint this means $b$ is at least every secant $(F(t)-F(e))/(t-e)$ for $t>e$. At the upper endpoint it means $b$ is at most every such secant for $t<e$.
+
+With zero budget, zero cap, or a singleton carrier, all feasible moment and readout differences are zero and every slope attains the infimum. On $[0,1]$ with a cap at $0$, the readout $F(t)=t^2$ gives exactly the slopes $b\ge1$. The square-root example has secants $1/\sqrt t$ for $t>0$, which are unbounded. For a cap at $1$ with $F(t)=(1-t)^2$, the slopes are exactly $b\le-1$.
+
+## Evaluating a fixed slope by a cutoff
+
+For a real slope $b$, put $G(t)=F(t)-bt$ and $m_b=\max_{t\in K}G(t)$. Assume $K$ is nonempty and compact, $F$ is continuous on $K$, and the finite cap $C$ is carried by $K$. Let $B=\rho/2$ be the common mass bound and $d(t)=m_b-G(t)$ the deficit. The fixed-slope maximum is
+$$
+H(b)=\min_{\tau\ge0}\left[B\tau+\int_K(d(t)-\tau)_+\,dC(t)\right].
+$$
+A minimizing cutoff can be chosen with $C(d>\tau)\le B$. For a positive cutoff it also satisfies $B\le C(d\ge\tau)$. [Lean fixed-slope cutoff theorem](https://github.com/the-omega-institute/trureturing/blob/e5ab22dbc620ee452356eac66fda4152e29baf15/D5/S3/Geometry/ProbabilityTransport/JointCappedMeasureCutoff.lean#L214)
+
+For a given removal $N$ of mass at most $B$, place the same mass at a maximizer of $G$. This gives payoff $\int d\,dN$ and no addition with that mass can do better. The inequality $d\le\tau+(d-\tau)_+$ and the domination $N\le C$ give the stated upper bound. At a positive cutoff, take the full restriction of $C$ to $d>\tau$, then the fraction of $C$ on $d=\tau$ needed to reach $B$. This removal attains the bound. At cutoff zero, take the strict positive-deficit tail. The payoff of the zero-deficit part is zero, so it can be left unused even when $B>C(K)$. The scalar minimum is the same positive-part formula that appears for tail averages of general loss distributions. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For $K=[0,1]$, $G(t)=t$, $C=\delta_0+\delta_1$ and $B=1/2$, the cutoff is $1$. The strict tail is empty and the level set at the cutoff has one unit of capacity. Removing half a unit at $0$ and adding it at $1$ gives $H(0)=1/2$ for $F(t)=t$. Substituting the cutoff formula into the preceding slope infimum recovers the maximum with equal first moments. The infimum over slopes can still fail to be attained, as in the square-root example.
+
+## Stability under small additions to the cap
+
+Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,
+$$
+0\le H_{C+E}(b)-H_C(b)\le E(K)\bigl(\max_K G-\min_K G\bigr),
+\qquad G(t)=F(t)-bt.
+$$
+The larger cap contains all the original feasible pairs. For the upper bound, evaluate its cutoff cost at a minimizing cutoff for $C$. The additional hinge integral is bounded by $E(K)$ times the oscillation of $G$. [Lean cap comparison](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L36)
+
+Now let $C$ have positive mass at the lower endpoint $a$ alone. Assume a positive budget and that outgoing secants from $a$ are unbounded above. The equal-moment maximum for $C+E$ tends to zero uniformly as $E(K)$ tends to zero. Indeed, the endpoint cap has slope infimum zero. Choose a fixed trial slope with small $H_C$, then use the cap bound at that slope. Adding positive capacity strictly above $a$ yields a minimizing slope by the two-sign criterion. [Lean endpoint perturbation theorem](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L91)
+
+Every one of those minimizing slopes eventually exceeds any fixed $L$. Choose $t>a$ in $K$ whose secant exceeds $L$. Moving a fixed positive permitted mass from $a$ to $t$ gives a strictly positive payoff even at $L$. That same move gives at least as much payoff for every $b\le L$ and remains feasible under $C+E$. Once the equal-moment maximum falls below this positive bound, no $b\le L$ minimizes the slope objective. At the upper endpoint, secants unbounded below yield the reversed direction. Thus with the square-root readout and an initial cap at $0$ on $[0,1]$, every minimizing slope tends to positive infinity as the added off-endpoint cap vanishes. With $F(t)=\sqrt{1-t}$ and the initial cap at $1$, the direction is negative infinity.
