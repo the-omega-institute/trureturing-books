@@ -1,4 +1,6 @@
 #stage { container-type: inline-size; }
+.drawer[open] { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; color: inherit; }
+.drawer::backdrop { background: transparent; }
 .hud-tl .big { color: var(--sigma); font-size: 16px; letter-spacing: 0; }
 .hud-tl .sub { font-family: var(--font-data); font-size: 13px; }
 .hud-bl { gap: 5px 16px; }

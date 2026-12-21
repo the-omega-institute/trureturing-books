@@ -59,8 +59,13 @@ async function exercise(p) {
   await p.locator('#stage').press('Shift+ArrowRight');
   await settle(p);
   check('keyboard turns the 3D stage', await yaw() > before);
+  eq('initial English reset tooltip', await p.getAttribute('#reset', 'title'), 'Reset view');
   await p.locator('#infoBtn').press('Enter');
   check('keyboard opens the drawer on its close button', await p.locator('#drawer #close:focus').isVisible());
+  await p.keyboard.press('Shift+Tab');
+  check('reverse Tab wraps to the last drawer link', await p.locator('#drawer a:visible').last().evaluate(a => a === document.activeElement));
+  await p.keyboard.press('Tab');
+  check('forward Tab wraps to Close', await p.locator('#close:focus').isVisible());
   await p.keyboard.press('Escape');
   check('Escape returns focus to the opener', await p.locator('#infoBtn:focus').isVisible());
   for (let i = 0; i < presets.length; i++) {
@@ -158,8 +163,10 @@ async function exercise(p) {
     check('visible address ' + idx, (await p.textContent('#subtitle')).includes(expected.type + '[' + expected.local + '] → ' + idx));
   }
   await click('[data-lang-set="zh"]');
+  eq('Chinese reset tooltip', await p.getAttribute('#reset', 'title'), '复位视角');
   check('Chinese readout', (await p.textContent('#values')).includes('往返'));
   await click('[data-lang-set="en"]');
+  eq('English reset tooltip', await p.getAttribute('#reset', 'title'), 'Reset view');
   check('English readout', (await p.textContent('#values')).includes('Round trips'));
 }
 

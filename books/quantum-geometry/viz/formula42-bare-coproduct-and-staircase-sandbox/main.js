@@ -405,6 +405,9 @@ function home() {
   return [-.64, .51, .92];
 }
 $('reset').onclick = () => sc.view(home());
+const resetTitle = () => { $('reset').title = $('reset').getAttribute('aria-label'); };
+document.addEventListener('DOMContentLoaded', resetTitle);
+TRV.onLang(resetTitle);
 $('stage').addEventListener('keydown', e => {
   if (!solidMode() || !e.shiftKey || !e.key.startsWith('Arrow')) return;
   e.preventDefault();
@@ -413,7 +416,28 @@ $('stage').addEventListener('keydown', e => {
   sc.view([yaw + .12 * ((e.key === 'ArrowRight') - (e.key === 'ArrowLeft')),
     Math.max(-1.5, Math.min(1.5, pitch + .12 * ((e.key === 'ArrowUp') - (e.key === 'ArrowDown')))), zoom], 0);
 });
-TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('close') });
+const drawer = $('drawer');
+$('infoBtn').onclick = () => {
+  drawer.hidden = false;
+  drawer.showModal();
+};
+function closeDrawer() {
+  drawer.close();
+  drawer.hidden = true;
+  $('infoBtn').focus();
+}
+$('close').onclick = closeDrawer;
+drawer.onclick = e => { if (e.target === drawer) closeDrawer(); };
+drawer.oncancel = e => { e.preventDefault(); closeDrawer(); };
+drawer.onkeydown = e => {
+  if (e.key !== 'Tab') return;
+  const last = [...drawer.querySelectorAll('a[href]')].filter(a => a.getClientRects().length).at(-1);
+  const first = $('close');
+  if (last && e.target === (e.shiftKey ? first : last)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
+};
 $('evidence').querySelectorAll('.lean').forEach(node => $('basis').append(node.cloneNode(true)));
 let opening = true;
 const cards = kit.cards($('presets'), {
