@@ -199,9 +199,9 @@ Suppose $c_0=A>0$, $c_1=E>0$ and $B\ge A+E$. The full-cap mean is $q=E/(A+E)$. F
 
 The pair with removal $C$ and addition $(A+E)\delta_q$ attains the equal-moment maximum. If a slope is optimal, replacing its addition by $(A+E)\delta_t$ can only lower the corrected payoff, which gives the supporting inequality. Conversely, take any feasible pair and pad it to common mass $A+E$. Padding preserves its corrected payoff and forces the new removal to equal $C$, since a dominated finite measure of the same total mass is equal to the cap. The supporting inequality bounds the added readout after slope correction, and hence bounds every corrected payoff by the equal-moment maximum.
 
-For $F(t)=\sqrt t$, the mean $q$ is an interior point. The only supporting slope there is $1/(2\sqrt q)$, and the exact maximum is $(A+E)(\sqrt q-q)$. Thus
+For $F(t)=\sqrt t$, the mean $q$ is an interior point. The only supporting slope there is $1/(2\sqrt q)$, and the exact maximum is $(A+E)(\sqrt q-q)$. [Lean exact square-root optimum](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L309) [Lean square-root attaining pair](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L338) Thus
 $$
 b=\frac12\sqrt{\frac{A+E}{E}},
 \qquad M=\sqrt{E(A+E)}-E.
 $$
-At fixed $A>0$, as $E$ decreases to zero with $B\ge A+E$, the normalized slope $\sqrt E\,b$ tends to $\sqrt A/2$ and the normalized value $M/\sqrt E$ tends to $\sqrt A$. [Lean exact optimum and limits](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
+At fixed $A>0$, as $E$ decreases to zero with $B\ge A+E$, the normalized slope $\sqrt E\,b$ tends to $\sqrt A/2$ and the normalized value $M/\sqrt E$ tends to $\sqrt A$. [Lean normalized limits](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)

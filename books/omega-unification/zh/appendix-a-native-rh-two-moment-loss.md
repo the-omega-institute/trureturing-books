@@ -199,7 +199,7 @@ $$
 
 取移除测度 $C$ 和增加测度 $(A+E)\delta_q$，即可达到等矩最大值。若斜率最优，把增加测度换成 $(A+E)\delta_t$ 后，校正收益至多等于原收益，因此得到上述支撑不等式。反过来，取任意可行对，把共同质量补足到 $A+E$。补足不改变校正收益，并使移除测度等于 $C$，因为被容量支配且总质量相等的有限测度必等于容量。支撑不等式控制校正后的增加读出，因此把所有校正收益界在等矩最大值以内。
 
-对于 $F(t)=\sqrt t$，均值 $q$ 位于区间内部，唯一支撑斜率为 $1/(2\sqrt q)$，精确最大值为 $(A+E)(\sqrt q-q)$。所以
+对于 $F(t)=\sqrt t$，均值 $q$ 位于区间内部，唯一支撑斜率为 $1/(2\sqrt q)$，精确最大值为 $(A+E)(\sqrt q-q)$。 [平方根精确最优值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L309) [平方根最优测度对的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L338)所以
 $$
 b=\frac12\sqrt{\frac{A+E}{E}},
 \qquad M=\sqrt{E(A+E)}-E.
