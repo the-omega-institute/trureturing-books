@@ -64,7 +64,7 @@
     </div>
   </main>
   <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
-    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">原理与 22 条声明</span><span class="en">Theory and 22 declarations</span></button>
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">原理与依据</span><span class="en">Theory and evidence</span></button>
     <section class="panel sec" id="controls">
       <label for="dial"><span id="controlLabel"></span><output id="value" for="dial"></output></label>
       <input id="dial" type="range" min="0" max="9" step="1" value="9">
@@ -92,10 +92,14 @@
   <div class="sheet">
     <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
     <h2 id="drawerTitle"><span class="zh">§39.19 · 三个焦距</span><span class="en">§39.19 · Three focal lengths</span></h2>
-    <p><span class="zh">A210 的演示不是证明。下列 Lean 声明只担保各自的数学命题。有限开关盒的物理解释属于模型。</span><span class="en">This demonstration of A210 is not a proof. The Lean declarations cover their individual mathematical statements. Physical readings of the finite switchbox are models.</span></p>
+    <p><span class="zh">A210 的演示不是证明。整数运算只检验有限开关盒的数值关系，物理解释属于模型。</span><span class="en">This demonstration of A210 is not a proof. Integer arithmetic checks the finite switchbox. Its physical interpretations are models.</span></p>
     <div class="lean num"><span class="ok">NUM</span>
-      <span class="zh">每对位先读过去，再读现在。外层现在的三位给出像素。外层过去与现在的逐位异或加上内层六位给出隐藏记录。负载是其中 1 的个数。路径按终点求和。Π 只保留起点与终点相同的振幅。四位门从低位起按 x + 2y 查表。</span>
-      <span class="en">Each pair stores past then present. The outer present gives the pixel. The outer past XOR present and the six inner bits give the hidden record. Its ones count the load. Sum amplitudes by destination. Π keeps only paths with matching endpoints. Gate rows start at the low bit and use x + 2y.</span>
+      <span class="zh">每对位先读过去，再读现在。外层的三位异或结果与内层六位组成隐藏微态。每个可见像素背后有 512 种隐藏的 9-bit 腹内循环微态，按 1 的个数分为 10 档汉明负载（0 到 9），各档微态数服从二项式分布 C(9,ℓ)。在基准预算 B = 10 下，空载 4032 与满载 2751 的刷新比为 10 : 1，满载侧滞后 9 帧。<br>
+      路径振幅按终点求和。静态判别算符 Z_static 与跳跃算符 X_jump 非对易。Π 只保留起点与终点相同的振幅。<br>
+      四位门从低位起按 x + 2y 查表。2730 = 0xAAA 配对双层喉点坐标 (42,42)，三枚保持门原样重现外层 3-bit 当前空间帧 (1,1,1)。</span>
+      <span class="en">Each pair stores past then present. XOR the outer frames and append the six inner bits. Each visible pixel has 512 hidden 9-bit circulation microstates. Counting ones gives 10 Hamming load levels (0 to 9) with binomial multiplicities C(9,ℓ). At the benchmark budget B = 10, vacuum (4032) and full load (2751) have a 10 : 1 refresh ratio, with a 9-frame lag on the loaded side.<br>
+      Sum path amplitudes by destination. The static sign operator Z_static and the jump operator X_jump do not commute. Π keeps only amplitudes with matching endpoints.<br>
+      Gate rows start at the low bit and use x + 2y. At the two-level throat (42,42), the three hold gates of 2730 = 0xAAA reproduce the outer 3-bit current spatial frame (1,1,1).</span>
     </div>
     <div class="lean model"><span class="ok">MODEL</span><span class="zh">波前的弯曲、经 42 的折叠和齿轮是有限模型的图示。背景保留被丢弃的通道供比较。投影后的照片无法重建这些振幅。</span><span class="en">The curved front, fold through 42 and gears illustrate a finite model. The background shows discarded channels for comparison. The projected photo alone cannot recover their amplitudes.</span></div>
     <div class="lean argued"><span class="ok">ARGUED</span>
@@ -103,31 +107,6 @@
       <span class="en">Literature results, unformalized here. Einstein (1915/1916) on gravity and Gordon (1923) on the optical refractive metric. Heisenberg (1925/1927) on noncommutation, Feynman (1948) on path sums, Lüders (1951) on projection and Zurek (2003) on decoherence. Shannon (1938) on switching, Sheffer (1913) on universality, von Neumann (1945/1966) on stored programs and self-reproduction, Wheeler (1990) on “It from Bit” and Page &amp; Wootters (1983) on relational time.</span>
     </div>
     <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">连续洛伦兹极限、玻恩测度、引力反作用与异步多胞稳定性仍待解决。</span><span class="en">The Lorentz continuum limit, Born measure, gravitational backreaction and asynchronous stability across cells remain open.</span> <code>prob-ch39-pure-binary-focal-continuum-lorentz-born-and-backreaction</code></span></div>
-    <p><span class="zh">八条无公理声明与十四条一般声明</span><span class="en">Eight axiom-free declarations and fourteen general declarations</span></p>
-    <div class="basis">
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" href="#" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" href="#" target="_blank" rel="noopener"><code>no_continuous_global_section</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" href="#" target="_blank" rel="noopener"><code>loop_iff</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" href="#" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components" href="#" target="_blank" rel="noopener"><code>clifford16_components</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent" href="#" target="_blank" rel="noopener"><code>clifford16_linearIndependent</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims" href="#" target="_blank" rel="noopener"><code>ps16_left_right_dims</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" href="#" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
-      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
-    </div>
   </div>
 </div>
 <script type="module" src="main.js"></script>

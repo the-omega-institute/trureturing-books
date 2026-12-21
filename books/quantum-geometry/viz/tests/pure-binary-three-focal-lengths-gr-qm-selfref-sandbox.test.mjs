@@ -89,33 +89,12 @@ if (T.results.some(r => !r.ok)) await T.finish();
 await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
-const gids = await page.locator('#drawer [data-lean-gid]').evaluateAll(links =>
-  links.map(el => [el.dataset.leanGid.split('.').at(-1), el.closest('.lean').hasAttribute('data-axiom-free')]));
-equal('Eight zero-axiom and fourteen general declarations', gids, [
-  ['var_cube', true],
-  ['kappa_jet_one', true],
-  ['d1_d0', true],
-  ['d2_d1', true],
-  ['sum_d0_loop', true],
-  ['orthogonal_triad_excess_quarter', true],
-  ['hurwitz_core_unit', true],
-  ['self_application_fragment_package', true],
-  ['cayley_circle_unit', false],
-  ['cayley_antipodal_closure', false],
-  ['no_continuous_global_section', false],
-  ['loop_iff', false],
-  ['loop_sign_invariant', false],
-  ['clifford16_components', false],
-  ['clifford16_linearIndependent', false],
-  ['ps16_left_right_dims', false],
-  ['walsh_eight_channel_and_choi', false],
-  ['finite_record_pinching_idempotent', false],
-  ['pinching_discarded_coherence_mass', false],
-  ['frame_shortestBoundary_field_histogram', false],
-  ['recursive_page_table_walk', false],
-  ['target_factors_iff_continuous_partition', false],
-]);
-for (const tier of ['num','model','argued','open']) equal(tier + ' in drawer', await page.locator('#drawer .lean.' + tier).count(), 1);
+equal('No theorem links or axiom badges', await page.locator('[data-lean-gid], [data-axiom-free], .okmark').count(), 0);
+equal('Only numerical, model, literature and open evidence in the drawer',
+  await page.locator('#drawer .lean').evaluateAll(boxes => boxes.map(b => b.className).sort()),
+  ['lean argued', 'lean model', 'lean num', 'lean open']);
+check('No formalization claims', !/Lean|22\s*(?:条声明|declarations)/i.test(
+  await page.locator('#infoBtn').textContent() + await page.locator('#drawer').textContent()));
 const argued = await page.locator('#drawer .lean.argued .en').textContent();
 check('Literature boundaries', ['Einstein','Gordon','Heisenberg','Feynman','Lüders','Zurek','Shannon','Sheffer',
   'von Neumann','Wheeler','It from Bit','Page & Wootters'].every(name => argued.includes(name)));
@@ -134,7 +113,7 @@ async function framing(p, name) {
     const ratio = 300 / src.width;
     temp.width = 300;
     temp.height = Math.round(src.height * ratio);
-    const ctx = temp.getContext('2d');
+    const ctx = temp.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(src, 0, 0, temp.width, temp.height);
     const pixels = ctx.getImageData(0, 0, temp.width, temp.height).data;
     let left = Infinity, right = -1, low = Infinity, high = -1, green = 0;
@@ -145,14 +124,22 @@ async function framing(p, name) {
       left = Math.min(x, left); right = Math.max(x, right);
       low = Math.min(y, low); high = Math.max(y, high);
     }
+    // Let the browser resolve both rgb() and color-mix() evidence borders to sRGB.
+    const colors = new Map();
+    const isGreen = color => {
+      if (!colors.has(color)) {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r,g,b] = ctx.getImageData(0, 0, 1, 1).data;
+        colors.set(color, g > r + 40 && g > b + 40);
+      }
+      return colors.get(color);
+    };
     const bad = [...document.querySelectorAll('body *')].filter(node => {
-      if (node.closest('.lean')) return false;
       const css = getComputedStyle(node);
-      return [css.color, css.backgroundColor, css.borderTopColor].some(c => {
-        if (!c.startsWith('rgb')) return false;
-        const [r,g,b] = c.match(/\d+/g).map(Number);
-        return g > r + 40 && g > b + 40;
-      });
+      return [css.color, css.backgroundColor, css.borderTopColor, css.borderRightColor,
+        css.borderBottomColor, css.borderLeftColor].some(isGreen);
     }).map(n => n.id || n.className);
     return { type: getComputedStyle(stage).containerType, role: stage.getAttribute('role'),
       label: stage.getAttribute('aria-label'), en: stage.dataset.ariaEn, keys: stage.getAttribute('aria-keyshortcuts'),
@@ -163,9 +150,25 @@ async function framing(p, name) {
   check(name + ' solid extent ≥ 0.54 and clear HUD', facts.safe && facts.extent >= 0.54, JSON.stringify(facts));
   check(name + ' stage semantics', facts.type === 'size' && facts.role === 'region' && facts.keys === 'a d w s + - r' &&
     facts.label && facts.en && (name.includes('en ') ? facts.en === facts.label : /[㐀-鿿]/.test(facts.label)), JSON.stringify(facts));
-  check(name + ' green reserved for Lean', !facts.green && !facts.bad.length, JSON.stringify(facts));
+  check(name + ' no green on stage or page including evidence', !facts.green && !facts.bad.length, JSON.stringify(facts));
   equal(name + ' no page overflow', await overflowX(p), 0);
   if (name.includes('en ')) equal(name + ' English localization', await cjkLeftovers(p), []);
+}
+
+async function diagonalDrag(handle, offsets) {
+  await change(page, '#dial', 0);
+  const box = await handle.boundingBox();
+  const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  const samples = [];
+  for (const [dx, dy] of offsets) {
+    await page.mouse.move(x + dx, y + dy);
+    await settle(page);
+    samples.push(Number(await handle.getAttribute('aria-valuenow')));
+  }
+  await page.mouse.up();
+  return samples;
 }
 
 for (const [i, preset] of PRESETS.entries()) {
@@ -189,6 +192,14 @@ for (const [i, preset] of PRESETS.entries()) {
   const moved = await state();
   check(preset + ' drag moves input', moved.value > 0 && moved.value === Number(await page.inputValue('#dial')));
   equal(preset + ' drag leaves orbit unchanged', moved.camera, cam);
+  if (i === 2) {
+    // On the desktop stage each 24 px advances the 0–100 fold by 10.
+    equal('Equal diagonal start and repeated crossings keep moving right',
+      await diagonalDrag(h, [[24,24], [48,50], [72,70], [96,96], [120,122]]), [10,20,30,40,50]);
+    equal('Upward drag keeps moving up through diagonal crossings',
+      await diagonalDrag(h, [[-22,-24], [-50,-48], [-72,-72], [-94,-96]]), [10,20,30,40]);
+    equal('Diagonal drags leave orbit unchanged', (await state()).camera, cam);
+  }
   await change(page, '#dial', max);
   equal(preset + ' slider updates handle', Number(await h.getAttribute('aria-valuenow')), max);
   await change(page, '#lam', [10, 10, 100, 11, 2][i]);
@@ -240,11 +251,41 @@ await page.keyboard.press('r');
 await settle(page);
 equal('Reset camera', (await state()).camera, initial);
 
+async function offscreenClock(p) {
+  const visible = show => p.locator('#stage').evaluate((stage, show) => new Promise(resolve => {
+    stage.style.transform = show ? '' : 'translateY(-200vh)';
+    const observer = new IntersectionObserver(([entry]) => {
+      observer.disconnect();
+      resolve(entry.isIntersecting);
+    });
+    observer.observe(stage);
+  }), show);
+  const renderer = () => p.evaluate(() => {
+    const [solid] = TRV.solids;
+    return [solid.contexts, solid.parked(), window.FOCAL_DEBUG.state.t];
+  });
+  check('Embedded stage left the viewport', !(await visible(false)));
+  const [contexts, parked] = await renderer();
+  check('Shared runtime parked the visible frame', contexts > 0 && parked);
+  await change(p, '#lam', 4);
+  equal('Offscreen clock advances without creating a WebGL context', await renderer(), [contexts, true, 4]);
+  check('Embedded stage re-entered the viewport', await visible(true));
+  await settle(p);
+  equal('Shared runtime resumes at the latest clock value', await renderer(), [contexts + 1, false, 4]);
+}
+
 for (const [width, height, lang, embed] of [[1440,900,'zh',false], [390,844,'en',false], [390,844,'zh',false],
   [360,500,'zh',true], [334,500,'en',true]]) {
   const query = '?lang=' + lang + (embed ? '&embed=1&preset=' + PRESETS[0] : '');
   const p = await T.open(BOOK, ID, query, { viewport: { width, height }, reducedMotion: 'reduce' });
   await settle(p);
+  if (embed) {
+    if (lang === 'en') await offscreenClock(p);
+  } else {
+    const crumb = p.locator('header .crumb');
+    equal(lang + ' standalone index link', [await crumb.isVisible(), await crumb.getAttribute('href'), await crumb.innerText()],
+      [true, '../', lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
+  }
   for (const [i, preset] of PRESETS.entries()) {
     await select(p, i);
     const s = await state(p);

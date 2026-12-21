@@ -18567,74 +18567,7 @@
           "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
-      "lean": [
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
-        },
-        {
-          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
-        },
-        {
-          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
-        },
-        {
-          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
-        },
-        {
-          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
-        },
-        {
-          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
-        },
-        {
-          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
-        },
-        {
-          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
-        },
-        {
-          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
-        },
-        {
-          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
-        },
-        {
-          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
-        },
-        {
-          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
-        },
-        {
-          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
-        }
-      ]
+      "lean": []
     },
     {
       "id": "stationary-42-horn-torus-eversion-transit-sandbox",

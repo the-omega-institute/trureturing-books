@@ -1,4 +1,5 @@
 .logo { font-size: 23px; }
+.crumb { text-transform: none; }
 .tagline em, .sheet li b, #binary, #hex { color: var(--cyan); }
 .status { flex-wrap: wrap; }
 .lab .presets.cards { grid-template-columns: minmax(0, 1fr); }
@@ -41,13 +42,9 @@ dl.ro .key { border-color: var(--cyan); }
 dl.ro .key dd { color: var(--cyan); font-size: 20px; }
 dl.ro .v dd { color: var(--violet); }
 dl.ro dd, .lean, .sheet, .note { overflow-wrap: anywhere; }
-.basis { display: grid; gap: 7px; }
-.lean[data-axiom-free] { border-left-color: var(--tr-axiom-free); }
-.lean[data-axiom-free] .ok { color: var(--tr-axiom-free); }
 .lean.model { border-color: var(--panel-edge); }
 .lean.model .ok { color: var(--ink); }
 .clock { --amber: var(--cyan); --glow-amber: none; }
-.lean.argued .ok { color: var(--violet); }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 #stage:focus-visible { outline-offset: -2px; }
 @container (max-width: 560px) or (max-height: 350px) {

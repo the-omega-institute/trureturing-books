@@ -2210,8 +2210,7 @@
       "tools/tbook/model.py",
       "tools/tbook/paths.py",
       "tools/tbook/summary.py",
-      "tools/tbook/viz.py",
-      "@lean-links"
+      "tools/tbook/viz.py"
     ],
     "stationary-42-horn-torus-eversion-transit-sandbox.test.mjs": [
       "@citations",

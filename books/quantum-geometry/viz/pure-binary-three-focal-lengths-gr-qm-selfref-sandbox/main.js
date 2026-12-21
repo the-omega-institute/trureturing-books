@@ -89,7 +89,8 @@ const stage = $('stage'), handle = $('stageHandle'), dial = $('dial');
 const ids = [...$('presets').querySelectorAll('button')].map(b => b.dataset.preset);
 const scenes = [
   { max: 9, end: 10, still: 10, cam: [-0.56, 0.78, 1], control: ['隐藏负载', 'Hidden load'],
-    note: ['外观都是 111。中央少走九帧，波前向它偏转。', 'All pixels show 111. A nine-frame delay at the centre turns the front.'] },
+    note: ['基准预算 B = 10 下，空载与满载的刷新比为 10 : 1。满载侧滞后 9 帧，波前向它偏转。',
+      'At the benchmark budget B = 10, vacuum and full load have a 10 : 1 refresh ratio. A 9-frame lag bends the front toward the loaded side.'] },
   { max: 1, end: 10, still: 10, cam: [-0.5, 0.38, 1], control: ['路径 6 的符号', 'Sign of path 6'],
     note: ['两条路径抵达 100。异号抵消，同号相加。', 'Two paths reach 100. Opposite signs cancel and equal signs add.'] },
   { max: 100, end: 100, still: 100, cam: [-0.58, 0.44, 1], control: ['收束进度', 'Fold progress'],
@@ -334,12 +335,13 @@ function content(s) {
   const view = [
     {
       title: 'GR · 111 × 25 · h = ' + h,
-      result: L('帧数', 'Frames') + ' 10 ∶ ' + s.frames + '   Δ = ' + s.lag,
+      result: 'B = 10 · ' + L('刷新比', 'Refresh') + ' 10 : ' + s.frames + ' · Δ = ' + s.lag,
       legend: [['cy', L('波前', 'Front')], ['mg', L('负载', 'Load') + ' ' + s.load], ['vi', L('像素', 'Pixel')]],
-      rows: [[L('宏观帧', 'Macro frames'), '10 ∶ ' + s.frames], [L('中央像素', 'Centre'), tuple(xyz(s.pixel))],
-        [L('帧差', 'Lag'), s.lag], ['C(9,' + s.load + ')', census[s.pixel][s.load]], ['B = ' + t, t + ' ∶ ' + s.track],
+      rows: [[L('基准 B = 10', 'Benchmark B = 10'), '10 : ' + s.frames], [L('中央像素', 'Centre'), tuple(xyz(s.pixel))],
+        [L('滞后帧数', 'Lag (frames)'), s.lag], ['C(9,' + s.load + ')', census[s.pixel][s.load]], ['B = ' + t, t + ' : ' + s.track],
         [L('可逆编码', 'Round trips'), roundTrips + ' = 8 × ' + census[s.pixel].reduce((a, b) => a + b), 'wide']],
-      detail: L('每格显示三条亮纹。中央每帧用掉 ', 'Each tile shows three marks. The centre spends ') +
+      detail: L('每个像素背后有 512 种隐藏的 9-bit 腹内循环微态，按二项式分布落在 10 档汉明负载（0 到 9）上。中央每帧用掉 ',
+        'Each pixel has 512 hidden 9-bit circulation microstates distributed across 10 Hamming load levels (0 to 9) with binomial counts. The centre spends ') +
         (1 + s.load) + L(' 次翻转。', ' flips per frame.'),
       num: '⌊10 / (1 + ' + s.load + ')⌋ = ' + s.frames + ' · ' + bits(s.hidden, 9),
       model: L('中央与外缘像两条履带，慢侧落后，波前向内弯。', 'The centre and rim act like two tracks. The slower side turns the front inward.')
@@ -352,7 +354,8 @@ function content(s) {
         ['w = 2', '000 → 100'], ['w = 6', '010 → 100'], ['ZX|0⟩₂', zx[2]], ['XZ|0⟩₂', xz[2]],
         ['[Z_static, X_jump]|0⟩₂', residual[2] + ' ≠ 0', 'wide']],
       detail: L('八个角各有一张静态照片，另有七条通往别处的路径。', 'Every corner has one static photo and seven jumps to other corners.'),
-      num: L('X 翻转位 1。Z 只反转跳跃的符号。先跳再读，与先读再跳相差 ', 'X flips bit 1. Z negates jumps. Reading after and before the jump differs by ') + residual[2] + '.',
+      num: L('Z_static 只反转跳跃的符号，X_jump 翻转位 1。两算符在 |0⟩ 上非对易。',
+        'Z_static negates jumps. X_jump flips bit 1. The two operators do not commute on |0⟩.'),
       model: L('正负号代表两种相位。振幅的和不是概率。', 'Signs represent two phases. Their sum is a signed amplitude.')
     },
     {
@@ -375,7 +378,10 @@ function content(s) {
         ['x / y', xyz(s.now).join('') + ' / ' + xyz(now3(s.inner)).join('')], [L('输出', 'Output'), tuple(s.output)],
         ['b' + t, bit(h, t)], [L('自否定解', 'x = ¬x'), staticLoops.length]],
       detail: L('外圈和内圈各六位。弧上的实心点是 1，空环是 0。', 'Six bits per ring. A filled point on a gate arc means one and an empty ring means zero.'),
-      num: L('每轴用外层与内层的现在位，在字内查第 x + 2y 行。', 'On each axis the two present bits select row x + 2y inside the word.'),
+      num: h === coreAAA
+        ? L('2730 = 0xAAA 配对双层喉点 (42,42)。三枚保持门原样重现外层 3-bit 当前空间帧 (1,1,1)。',
+          '2730 = 0xAAA pairs the two-level throat (42,42) with three hold gates that reproduce the outer 3-bit current spatial frame (1,1,1).')
+        : L('每轴用外层与内层的现在位，在字内查第 x + 2y 行。', 'On each axis the two present bits select row x + 2y inside the word.'),
       model: L('两层齿轮和三个逻辑门是同一串位的两种分组。', 'Two gears and three gates group the same bits in different ways.')
     },
     {
@@ -386,7 +392,7 @@ function content(s) {
         ['QM · ' + kind + ' · w = ' + s.outer, jump, 'wide'], ['6 + 6', pair], ['4 + 4 + 4', gates],
         [L('门输出', 'Gate output'), tuple(s.output), 'wide']],
       detail: L('九个点记录隐藏位。立方体连接外层的过去和现在。圆盘记录全部十二位。', 'Nine points show hidden bits. The cube joins the outer endpoints. The disc holds all twelve bits.'),
-      num: 'GR · ' + s.frames + '/10   QM · ' + photos.length + ' + ' + jumps.length + '   ' + pair + ' ≡ ' + gates,
+      num: 'GR (B = 10) · ' + s.frames + '/10   QM · ' + photos.length + ' + ' + jumps.length + '   ' + pair + ' ≡ ' + gates,
       model: L('三个焦距共享一个输入。它们之间的物理对应仍是诠释。', 'All three readings share an input. Their physical correspondence is an interpretation.')
     }
   ][card];
@@ -413,11 +419,10 @@ const paint = kit.painter(() => {
   strip(s);
 }, [stage, $('trace'), $('legend'), $('stageTitle').parentElement]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-function refresh() { sc.refresh(); paint(); }
 const clock = kit.clock({
   range: $('lam'), rangeStep: 1, play: $('play'), label: $('tau'), max: 10,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
-  onChange(t) { state.t = Math.round(t); refresh(); }
+  onChange(t) { state.t = Math.round(t); paint(); }
 });
 function seek(t) { clock.pause(); clock.set(t); }
 function setValue(v) {
@@ -427,7 +432,7 @@ function setValue(v) {
   else if (state.card === 1) state.phase = 2 * v - 1;
   else if (state.card === 2) clock.set(v);
   else state.h = v;
-  refresh();
+  paint();
 }
 function controls() {
   const { card } = state;
@@ -462,8 +467,11 @@ handle.addEventListener('pointerdown', e => {
 });
 handle.addEventListener('pointermove', e => {
   if (!drag || !handle.hasPointerCapture(e.pointerId)) return;
-  const dx = e.clientX - drag.x + drag.y - e.clientY;
-  setValue(drag.value + dx * scenes[state.card].max / Math.min(240, stage.clientWidth / 2));
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  // Keep the first axis until release so crossing the diagonal cannot reverse the gesture.
+  if (dx || dy) drag.horizontal ??= Math.abs(dx) >= Math.abs(dy);
+  const distance = drag.horizontal ? dx : -dy;
+  setValue(drag.value + distance * scenes[state.card].max / Math.min(240, stage.clientWidth / 2));
 });
 handle.addEventListener('lostpointercapture', () => { drag = null; });
 handle.addEventListener('keydown', e => {
@@ -516,7 +524,7 @@ const cards = kit.cards($('presets'), {
 stage.classList.toggle('still', TRV.still);
 TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
 $('infoBtn').addEventListener('click', () => clock.pause());
-TRV.onLang(() => { controls(); refresh(); });
+TRV.onLang(() => { controls(); paint(); });
 cards.pick(cards.initial(ids[0]));
 window.TRV_THUMB = () => { cards.pick(cards.initial(ids[0])); paint.now(); };
 window.FOCAL_DEBUG = Object.freeze({
