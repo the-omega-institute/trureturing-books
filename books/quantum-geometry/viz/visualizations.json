@@ -18572,6 +18572,74 @@
       "lean": []
     },
     {
+      "id": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox",
+      "code": "OMEGA//FOCAL-12BIT",
+      "title": "三个焦距下的十二位开关盒",
+      "title_en": "One 12-bit switchbox through three lenses",
+      "summary": "同一串十二位，分别读出像素负载、双跃迁路径在选定正负相位下的干涉与字自身的电路规则。",
+      "summary_en": "From one 12-bit word, read a pixel's 9-bit load and its own 3-gate circuit, and compare two jump arrows under chosen signed phases.",
+      "path": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/",
+      "thumbnail": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.19",
+      "presets": [
+        "focal1-gr-3bit-pixel-9bit-load-steering",
+        "focal2-qm-6bit-56arrows-interference-commutator",
+        "focal2b-macro-3bit-summary-idempotent-collapse",
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4",
+        "three-focal-lengths-pure-binary-synthesis-matrix"
+      ],
+      "preset_titles": {
+        "focal1-gr-3bit-pixel-9bit-load-steering": {
+          "zh": "波前为何转弯？",
+          "en": "Why does the front turn?"
+        },
+        "focal2-qm-6bit-56arrows-interference-commutator": {
+          "zh": "两条路径，一个终点",
+          "en": "Two paths, one endpoint"
+        },
+        "focal2b-macro-3bit-summary-idempotent-collapse": {
+          "zh": "快照留下什么？",
+          "en": "What survives a snapshot?"
+        },
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4": {
+          "zh": "字本身就是电路",
+          "en": "The word is the circuit"
+        },
+        "three-focal-lengths-pure-binary-synthesis-matrix": {
+          "zh": "三个焦距对读",
+          "en": "Compare three lenses"
+        }
+      },
+      "tags": [
+        "波前",
+        "干涉",
+        "自指"
+      ],
+      "tags_en": [
+        "Wavefront",
+        "Interference",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§39.19",
+          "label_en": "§39.19",
+          "href": "../zh/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html",
+          "href_en": "../en/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html"
+        },
+        {
+          "label": "A210",
+          "label_en": "A210",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "stationary-42-horn-torus-eversion-transit-sandbox",
       "code": "OMEGA//EVERSION-42",
       "title": "不动的 42 与角环面翻转",
