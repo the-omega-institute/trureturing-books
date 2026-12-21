@@ -1581,6 +1581,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.18.3 第 2 条末（模态 B 满饱和 `63` 模 `21` 轮外翻 `10 → 11` 交叉与 `31` 比特无损对合复原段之后、第 3 条之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `blackhole-63mode-eversion-and-page-turnover` |
 | 第三十九章 | §39.18.3 末（三大穿喉动力学模态并列对照表之后、§39.18.4 之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `metastable-ion-precession-and-collimated-decay-ray` |
 | 第三十九章 | §39.18 末（全书三十九章收官迈入终章段落之后） | `stationary-42-horn-torus-eversion-transit-sandbox` 完整实验室 |
+| 第三十八章 | §38.55.1 第 3 条末（外挂浮点模型三道可逆嵌入开销对比完全内生参数静质量段之后、三类离散神经同构段之前） | `endogenous-nonfloat-ai-throat42-landauer-learning-sandbox` · `exogenous-float-vs-endogenous-throat42-rest-mass` |
+| 第三十八章 | §38.55.1 末（`12-bit` 布尔门、`96` 字节双层 `6-LUT` 与 `(2×2)-1=3` 穿孔三值极性同构段之后、§38.55.2 之前） | `endogenous-nonfloat-ai-throat42-landauer-learning-sandbox` · `nonfloat-lgn-6lut-ternary-isomorphism-inspector` |
+| 第三十八章 | §38.55.2 末（四步时间奇偶跨层推理与系统 1 对比系统 2 的 `2 : 1` 固有时钟慢段之后、§38.55.3 之前） | `endogenous-nonfloat-ai-throat42-landauer-learning-sandbox` · `subfractal-6lut-sequence-cortex-system1-vs-system2` |
+| 第三十八章 | §38.55.3 冷视界收敛段末（`16` 拍新鲜视界 `0xAAA → 0xE76`、`6` 比特辐射环 `0x140CA` 与逆演化归元段之后、全 `1` 饱和环段之前） | `endogenous-nonfloat-ai-throat42-landauer-learning-sandbox` · `sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76` |
+| 第三十八章 | §38.55.3 末（全 `1` 辐射环 `0x189` 补码锁死与三类智能接入范式对照表之后、§38.55.4 之前） | `endogenous-nonfloat-ai-throat42-landauer-learning-sandbox` · `thermal-death-radiation-bath-learning-blockade` |
+| 第三十八章 | §38.55 末（转入 §38.56 无层无时余归纳本体过渡收束段之后） | `endogenous-nonfloat-ai-throat42-landauer-learning-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 

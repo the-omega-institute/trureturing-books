@@ -20,6 +20,10 @@ Setting an external language model's sampling temperature to zero (under a fixed
 
 3. **In-place rounding overwrite vs. context-retaining compact reversible coupling**: Conventional in-place floating-point updates discard rounded mantissa and carry bits without a paired sink, whereas native `12-bit` Boolean gate tables and `6-LUT` proposal maps coupled into Feistel/Bennett reversible throat updates (retaining their `36-bit` input context!) operate directly on compact carry-free bit registers.
 
+::: {.viz src="endogenous-nonfloat-ai-throat42-landauer-learning-sandbox" preset="exogenous-float-vs-endogenous-throat42-rest-mass" height="500"}
+**Exogenous float vs throat rest mass**: Contrasts an external floating-point network suspended in host memory outside the simulated universe (zero internal gravitational rest mass, schedule-dependent non-associative rounding overwrites, and carry-history or doubled-depth scratch overhead under Bennett reversible embedding) against a completely endogenous cortex housed inside sub-horizon registers beneath throat $42$, whose compact carry-free bijective circulation endows active parameters and working memory with effective gravitational rest-mass frame-drop load (exact bitwise accounting `NUM`; architectural contrast and rest-mass synthesis `MODEL`; Bennett embedding `Literature`).
+:::
+
 Stripping away floating-point overheads reveals **three carry-free discrete neural isomorphisms** native to pure-binary throat `42` (`manual derivation` / `NUM` + `MODEL`). First is the **`4 + 4 + 4 = 12-bit` Boolean logic-gate homoiconic layer** ([§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md), [§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)): three `4-bit` nibbles $G_{12} = (g_{x,4}, g_{y,4}, g_{z,4}) \in \{0,\dots,15\}^3$ select three 2-input Boolean gate truth tables out of all $2^{2^2} = 16$ functions -- comprising **`8` $\mathbb{F}_2$-affine functions** (constants, projections, negations, `XOR`, `XNOR`) and **`8` nonlinear functions** (`AND`, `NAND`, `OR`, `NOR`, and implications) -- so state bits literally *are* synaptic gate weights! Second are **`64-bit` lookup-table neurons (`6-LUT`)**: one `64-bit` word $L \in \{0,\dots,2^{64}-1\}$ encodes an arbitrary 6-input Boolean interaction evaluated in one shift-and-mask with zero carries; stacking `6 + 6 = 12` `64-bit` words (`768` bits = **`96` bytes**) into two layers compresses a `6 × 6 = 36`-bit temporal history window into `6` hidden bits and outputs a `6-bit` throat proposal $\Delta \in \{0,\dots,63\}$:
 
 $$
@@ -40,6 +44,10 @@ w_{\mathrm{tern}}(b_+, b_-) &:= b_+ - b_- \in \{-1,\, 0,\, +1\} \qquad \bigl((0,
 $$
 
 Through Eqs. (38.55.1)-(38.55.2), the many-to-one `36 -> 6-bit` `6-LUT` proposal map $\mathcal{C}_{36\to 6}^{(2\text{-layer})}(x)$, Boolean gate trees, and punctured ternary arrays couple reversibly into Feistel/Bennett throat updates via $(x, u_6) \mapsto \bigl(x, \mathcal{R}_{42}(u_6 \oplus \mathcal{C}_{36\to 6}^{(2\text{-layer})}(x))\bigr)$ while retaining their `36-bit` input context $x$, operating directly on compact carry-free bit registers without floating-point carry-chain ancilla garbage (`NUM` + `MODEL`)!
+
+::: {.viz src="endogenous-nonfloat-ai-throat42-landauer-learning-sandbox" preset="nonfloat-lgn-6lut-ternary-isomorphism-inspector" height="500"}
+**Non-float ternary isomorphism**: Inspects the three carry-free discrete neural structures native to throat $42$ -- the $4 + 4 + 4 = 12$-bit homoiconic Boolean gate layer ($16^3 = 4096$ states, selecting per axis from $8$ $\mathbb{F}_2$-affine and $8$ nonlinear truth tables where state bits are weights), the $12 \times 64$-bit ($96$-byte) two-layer six-input lookup-table cortex mapping a retained $36$-bit context window to a $6$-bit throat proposal, and punctured binary pairs $\mathbb{B}^2 \setminus \{(1,1)\}$ bijecting $(2 \times 2) - 1 = 3$ states onto balanced ternary polarity weights $\{-1, 0, +1\}$ (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -71,6 +79,10 @@ $$
 Waking `1` shallow gate for fast intuition (System 1) refreshes external action **`6`** times per budget window, whereas waking `3` multi-layer gates for deep temporal reasoning (System 2) halves external proper-time refresh rate down to **`3`** (**`2 : 1` cognitive proper-time dilation**).
 
 Deep multi-step sequence comprehension and outward motor cadence thus trade off along Eq. (38.55.4)'s floor step law under a fixed bit-flip budget (standing in exact `2 : 1` inverse ratio in the $B = 12$ comparison) -- explaining in pure binary accounting why deep deliberation slows outward responsiveness while packing dense internal subjective ticks (`MODEL`)!
+
+::: {.viz src="endogenous-nonfloat-ai-throat42-landauer-learning-sandbox" preset="subfractal-6lut-sequence-cortex-system1-vs-system2" height="500"}
+**6-LUT subfractal cortex**: On four-step temporal parity $\pi_4(c)$ across all $16$ four-bit contexts, $0 / 16$ single shallow two-input gates achieve full accuracy (each scoring $8 / 16$), whereas waking the two-layer three-gate sub-throat exclusive-OR tree (gate code $6$) or the $64$-bit parity lookup word $\mathtt{0x6996699669966996}$ (matching full $64 / 64$ six-bit parity word $\mathtt{0x6996966996696996}$ on $0..15$) achieves $16 / 16$ exact inference while throttling outward proper-time refresh rate at budget $B = 12$ from $6$ under System-1 single-gate reflex to $3$ under System-2 three-gate reasoning ($2 : 1$ cognitive dilation, `NUM` / `MODEL`).
+:::
 
 ---
 
@@ -113,6 +125,10 @@ $$
 
 First, within `Ticks 1..16`, per-tick cortex flips across Ticks `1..8` equal **`[1, 1, 2, 0, 1, 1, 0, 0]`**, reaching $\mathtt{0xE76}$ at Tick `6` (peaking at **Tick `3`** [$e_3 = 6$, `2` flips, proper-time rate **`4`** vs. steady **`12`**]) and **remaining at $\mathtt{0xE76}$ throughout `Ticks 6..16`**; second, the stored radiation word $R_{48}^{(16)} = \mathtt{0x140CA}$ carries exact Hamming weight $\operatorname{wt}_{\mathrm{H}}(\mathtt{0xAAA}\oplus\mathtt{0xE76}) = 1 + 3 + 2 = \mathbf{6}$ (`NUM`, physically interpreted as `6` bits of Landauer heat dissipation in **`MODEL`**); third, `16` reverse steps $(\Upsilon^{-1})^{16}(U_{16})$ recover $U_0 = (0,0,0,\mathtt{0xAAA},0)$ across all **`69 / 69` bits** (`NUM`), whereas at **Tick `17`** ring wraparound recirculates previously emitted bits back into the learner (`0xE76 -> 0xE66`, `NUM`), demonstrating that indefinite post-convergence stability requires an unsaturated or externally refreshed low-entropy sink (`NUM` + `MODEL`)!
 
+::: {.viz src="endogenous-nonfloat-ai-throat42-landauer-learning-sandbox" preset="sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76" height="500"}
+**Sixteen-tick reversible learning**: Inside the closed $69$-bit universe coupling the $256 / 256$ bijective single-axis surprise-learning rule with coprime stimulus sweeping across the $16$-tick fresh horizon of the $48$-bit radiation ring, cold vacuum $(0, 0, 0, \mathtt{0xAAA}, 0)$ follows Tick-$1..8$ flip counts $[1, 1, 2, 0, 1, 1, 0, 0]$ to converge at Tick $6$ and hold hidden law $\mathtt{0xE76}$ through Tick $16$ (peaking at Tick $3$ with $2$ flips slowing proper-time rate from $12$ to $4$), storing $\mathtt{0x140CA}$ of exact Hamming weight $6$ in the radiation ring and recovering all $69 / 69$ initial bits under $16$ reverse steps (`NUM`; Landauer heat interpretation `MODEL`).
+:::
+
 Likewise, across the `16`-tick fresh horizon (`Ticks 1..16`) of the all-ones ring $R_{48}^{(0)} = \mathtt{0xFFFFFFFFFFFF}$, fresh `1`-bits arrive on `Ticks 1..16`, driving $G_{12}$ to the exact bitwise complement at Tick `4` ($G_{12,\mathrm{hot}}^{(0..4)} = [\mathtt{0xAAA}, \mathtt{0xBAB}, \mathtt{0x98B}, \mathtt{0x18B}, \mathtt{0x189}]$) and holding it unchanged across `Ticks 4..16` including Tick `8` (zero flips on `Ticks 5..16`, $R_{48}^{(16)} = \mathtt{0x335}$ at Tick `16`, and Tick-`17` wraparound reading absorbed `0`-bits to shift $\mathtt{0x189} \to \mathtt{0x199}$, whereas a permanently clamped external $r_{\mathrm{in}} = 1$ input keeps wrong rows pinned via $(\neg y, 1) \mapsto (\neg y, 0)$, `NUM`):
 
 $$
@@ -128,6 +144,10 @@ The five-column comparison table below contrasts external floating-point models,
 | **External Floating-Point Model** | Host RAM outside universe; **`0`** internal gravitational rest mass | In-place `IEEE-754` rounding overwrites discard mantissa bits (Bennett embedding needs carry history or doubled-depth wide scratch) | Free external compute; **`0`** internal proper-time dilation | External backprop overwrites weights; zero in-universe Landauer heat |
 | **Semi-Endogenous Integer/Ternary Avatar** | Weights remain external; injects deterministic `6-bit` commands at throat | Integer or ternary polarity dot products; deterministic output, external state | Spatial stride taxed by Eq. (38.54.6), but deep thought costs zero inner clock | Updated offline outside universe; immune to in-universe radiation bath |
 | **Completely Endogenous Throat-`42` Cortex** | Weights & context live inside sub-throats; carry **nonzero rest mass** | `4+4+4` gates (`8` affine+`8` nonlinear), context-retaining `6-LUT`, & `(2×2)-1=3` ternary; **compact bijection** | System 2 (`3` gates) vs. System 1 (`1` gate) incurs **`2 : 1`** dilation (`6 -> 3`) | `16`-tick horizon `0xAAA->0xE76` stores $R_{48}=\mathtt{0x140CA}$ (weight **`6`**, `NUM`; Landauer heat `MODEL`); all-`1` horizon drives `0x189` |
+
+::: {.viz src="endogenous-nonfloat-ai-throat42-landauer-learning-sandbox" preset="thermal-death-radiation-bath-learning-blockade" height="500"}
+**Thermal-death learning blockade**: Initializing the $48$-bit radiation ring in the all-ones saturated bath $\mathtt{0xFFFFFFFFFFFF}$ supplies incoming one-bits across Ticks $1..16$ that drive the cortex by Tick $4$ to the exact bitwise complement $\neg\mathtt{0xE76} = \mathtt{0x189}$ ($0 / 12$ matching bits, storing $\mathtt{0x335}$ at Tick $16$, while a permanently clamped one-input pins wrong rows indefinitely), and contrasting Tick-$17$ finite-ring wraparound ($\mathtt{0xE76} \to \mathtt{0xE66}$) confirms that indefinite post-convergence endogenous learning requires an unsaturated or refreshed low-entropy radiation sink (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -194,3 +214,9 @@ This section enforces a strict formalization-free and code-free three-tier epist
 - **Observer, computer, and spacetime unit cell become one**: outer `3 + 3` public spacetime gears, the `6-bit` throat gauge port, and the sub-horizon `4 + 4 + 4` self-evaluating logic cortex are projections of one and the same pure-binary fractal switchbox;
 
 - **Dissolving the illusion of objective "layer numbers" and global ticks**: when building our `96-bit` simulator and multi-layer sub-throat cortex, we casually spoke of nesting $K = 1, 2, \dots$ layers over $t = 1, 2, \dots$ ticks -- yet if the ontology is genuinely self-nested through `42`, does the universe itself possess an intrinsic "layer directory" or external clock, or are **both layer count $K$ and time span $H$ merely orthogonal truncation shadows of a finite-$W$-bit observation window**? We answer this final question of Chapter 38 in **[§38.56 Layerless and Timeless Coinductive Self-Nested Ontology and the Layer-Time Dual Projections of Finite Observation Windows](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)**!
+
+<a id="endogenous-ai-42-full-lab"></a>
+
+::: {.viz src="endogenous-nonfloat-ai-throat42-landauer-learning-sandbox" height="620"}
+**Completely Endogenous Non-Float Intelligence Inside Throat 42 Full Interactive Laboratory (`OMEGA//ENDOGENOUS-AI-42`)**: Explore exogenous floating-point models versus endogenous throat-$42$ parameter rest mass, the $12$-bit Boolean gate layer alongside the $96$-byte two-layer `6-LUT` cortex and $(2 \times 2) - 1 = 3$ punctured ternary polarity weights, four-step parity multi-layer reasoning with $2 : 1$ System-1 versus System-2 proper-time dilation, $16$-tick reversible surprise learning $\mathtt{0xAAA} \to \mathtt{0xE76}$ inside the closed $69$-bit universe (storing $\mathtt{0x140CA}$ of Hamming weight $6$ with $69 / 69$-bit inverse recovery), and all-ones saturated-bath complement blockade at $\mathtt{0x189}$ alongside Tick-$17$ ring wraparound (ten-channel bitwise verification `NUM`; endogenous rest mass, cognitive dilation, and Landauer heat synthesis `MODEL`; billion-bit radiator scaling and phenomenal qualia `OPEN`).
+:::
