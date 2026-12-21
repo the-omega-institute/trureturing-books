@@ -1,11 +1,10 @@
 /* Film · Across the Klein Seam · 穿过克莱因折缝 (book quantum-geometry, section 39.15).
    One question: cross the seam once, are you back where you started?
-   Every number on screen comes from the inputs in KS below, in integer arithmetic. FILM.init compares them with the
-   numbers the narration speaks and reports a disagreement as a page error, which stops the render.
+   FILM.init checks the finite counts and fractions in the narration against the calculation below.
      fold      Cayley map u -> ((1 - |u|^2) / (1 + |u|^2), 2u / (1 + |u|^2)) at radius 7 and 1/7 along (2, 3, 6);
                the quotient by w -> -w is a mirror fold, not a Klein bottle.
      shell     64 words of three bit pairs; diagonal = both bits agree on every axis.
-     seam      the 4 x 4 grid with (u, 4) glued to (-u mod 4, 0): a Klein bottle.
+     space     axes, sphere, open belt, then the 4 x 4 grid with (u, 4) glued to (-u mod 4, 0).
      project   12 bits -> bits 3, 7, 11.
      count     4096 (output, input) pairs of shell words, sorted by whether each end is diagonal.
    The loop is a picture of four lanes; the gluing rule defines the points. Cyan = spine (columns 0 and 2),
@@ -75,11 +74,12 @@ FILM.init.push(() => {
     ['x', fq(KS.outer.k) + ' ' + fq(KS.inner.k), '1/25 1/25'], ['states', KS.core.length + ' ' + KS.rest.length, '8 56'],
     ['42', KS.focus + ' ' + KS.diagonal(KS.focus), '42 false'], ['glue', span(4).map(KS.flip).join(''), '0321'],
     ['turns', KS.once + ' ' + (16 - KS.once), '8 8'], ['grid', Object.values(KS.grid).join(' '), '16 32 16 true false'],
-    ['fibre', KS.fibre.join(' '), Array(8).fill(512).join(' ')], ['free', KS.free.length, 9], ['blocks', KS.block + ' ' + KS.blocks.join(' '), '64 1 7 7 49']
+    ['fibre', KS.fibre.join(' '), Array(8).fill(512).join(' ')], ['free', KS.free.length, 9], ['blocks', KS.block + ' ' + KS.blocks.join(' '), '64 1 7 7 49'],
+    ['crossing', Math.hypot(...klein(CROSSING, 0).map((x, i) => x - klein(CROSSING + Math.PI, 0)[i])) < 1e-9, true]
   ];
   for (const [name, got, want] of spoken) if (String(got) !== String(want)) window.FILM_ERRORS.push(`${name}: computed ${got}, narrated ${want}`);
 });
-Object.assign(FILM.speed, { open: 0.02, fold: 0.012, shell: 0.012, seam: 0.012, project: 0.012, count: 0.01, close: 0.02 });
+Object.assign(FILM.speed, { open: 0.02, fold: 0.012, shell: 0.012, space: 0.012, project: 0.012, count: 0.01, close: 0.02 });
 
 /* ---------- type ---------- */
 const big = (s, x, y, size, c, a, o = {}) => txt(s, x, y, Object.assign({ size, fam: F.disp, w: 700, align: 'center', c, a, ab: size > 70 ? 3 : 2 }, o));
@@ -165,11 +165,13 @@ function loop(a, o = {}) {
 }
 /* the column numbers just past the seam, over any runner's path */
 function columns(a) {
-  if (a > 0.003) for (let u = 0; u < 4; u++) {
-    const p = lane(u, 0.052), r = 21 * p[3];
-    ctx.globalAlpha = a; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
-    ring(p[0], p[1], r, hue(u), a, 2.5); mono(String(u), p[0], p[1] + r * 0.5, r * 1.45, C.white, a);
-  }
+  for (let u = 0; u < 4; u++) { const p = lane(u, 0.052); numeral(u, p[0], p[1], 21 * p[3], a); }
+}
+/* column u as a numbered disc; pick (0-1) turns it amber */
+function numeral(u, x, y, r, a, pick = 0) {
+  if (a <= 0.003) return;
+  ctx.globalAlpha = a; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+  ring(x, y, r, mix(hue(u), C.now, pick), a, 2.5 + 1.5 * pick); mono(String(u), x, y + r * 0.5, r * 1.45, mix(C.white, C.now, pick), a);
 }
 function bead(p, r, col, a) {
   if (a <= 0.003) return;
@@ -197,7 +199,7 @@ function home(u, a, p = 0) {
 /* lap progress: an even pace that slows into the twist, so the crossing can be followed */
 const pace = p => { p = clamp(p); return p < 0.6 ? p * 1.25 : 0.75 + 0.25 * (1 - Math.pow(1 - (p - 0.6) / 0.4, 2)); };
 
-/* film title inside the loop: opening, end card and poster */
+/* film title inside the loop: opening and end card */
 function lockup(a, p = 1) {
   if (a <= 0.003) return;
   mono(`${DATA.book.code} · FILM`, W / 2 - 20, 366, 24, C.cyan, a, { ls: 8 });
@@ -295,41 +297,192 @@ SCENES.shell = S => {
   big(String(KS.focus), mx, y, 150, C.now, a * now); label('不在对角', 'NOT DIAGONAL', mx, y + 66, C.now, a * Q(S, 2, 'Not', 0.4));
 };
 
-/* ---------- 4 · the twisted seam ---------- */
-SCENES.seam = S => {
-  badgeQ(S, [[0, null, 'computed']]);
-  const go1 = phraseAt(S, 1, 'modulo'), in1 = phraseAt(S, 2, 'come home') + 0.1, go2 = lineAt(S, 3).s - 0.45, in2 = phraseAt(S, 3, 'it comes home');
-  const four = lineAt(S, 4).s, end = lineAt(S, 5).s, L4 = lineAt(S, 4);
-  const lap = pace((S.u - go1) / (in1 - go1)) + (S.u > go2 ? pace((S.u - go2) / (in2 - go2)) : 0);
-  /* rows light one after another while the last count is spoken */
-  const seen = v => clamp((S.u - four - 0.6 - v * (L4.e - L4.s - 1.2) / 4) / 0.35);
-  const first = v => clamp((S.u - phraseAt(S, 0, 'Sixteen') - v * 0.4) / 0.4), run = inOut(S, go1 - 0.3, four + 0.5, 0.4);
-  loop(clamp(S.u / 0.4), { flow: S.t, rows: span(4).map(v => first(v) * (S.u < four + 0.5 ? 1 - 0.55 * run : 0.35 + 0.65 * seen(v))) });
-  for (let v = 0; v < 4; v++) if (seen(v) > 0) for (let u = 0; u < 4; u++) { const p = lane(u, v / 4); bead(p, 15 * p[3], hue(u), seen(v)); ring(p[0], p[1], (15 + 40 * eo(seen(v))) * p[3], hue(u), 1 - seen(v), 4); }
-  if (run > 0) {
-    const after = clamp((S.u - in1) / 1.0), back = clamp((S.u - in2) / 1.0), stay = run * (1 - 0.6 * clamp((S.u - go2) / 0.5));
-    for (const u of [0, 2]) { home(u, stay, after); runner(u, Math.min(lap, 1), C.cyan, stay, { r: 13, lw: 8, trail: 0.35 }); }
-    home(1, run, back); runner(1, Math.min(lap, 1), C.now, run, { trail: lap > 1 ? 0.3 : 0.85, head: lap <= 1 });
-    if (lap > 1) runner(1, lap, C.now, run, { from: 1 });
+/* ---------- 4 · from a line of sight to the seam ---------- */
+/* One uninterrupted camera move. The two boundaries stay distinct until the
+   identification K(u, 2π) = K(−u, 0). Intermediate meshes illustrate the construction. */
+const klein = globalThis.OKSGKleinPoint;
+/* the section K(u, 0) meets itself once, at u = CROSSING and half a turn later: x(u) = x(u + π) there */
+const CROSSING = Math.atan2(klein(Math.PI, 0)[0] - klein(0, 0)[0], klein(Math.PI / 2, 0)[0] - klein(-Math.PI / 2, 0)[0]);
+const curvePoints = (fn, count = 80) => span(count + 1).map(i => fn(i / count));
+function beltPoint(u, v, cut, straighten, bend, twist) {
+  if (bend === 1 && twist === 1) return klein(u, TAU * v);
+  const lat = (Math.PI - 1.25 * cut) * (v - 0.5);
+  const radius = lerp(Math.cos(lat), 0.45, straighten);
+  const length = 1.06;
+  const h = lerp(Math.sin(lat), length * (2 * v - 1), straighten);
+  if (!bend) return [-radius * Math.cos(u), -h, radius * Math.sin(u)];
+
+  // Bend the centre line from a straight segment into an arc of growing angle.
+  // Turn the immersed cross section as we travel around the arc.
+  const arc = Math.PI * bend, theta = (2 * v - 1) * arc;
+  const R = lerp(length, Math.PI * 0.76, bend) / arc;
+  const phase = TAU * v * twist;
+  const [x, y, z] = klein(u, phase);
+  const dr = lerp(radius * Math.cos(u), x * Math.cos(phase) + y * Math.sin(phase) - 0.76, twist);
+  return [R * (1 - Math.cos(theta)) - 0.76 * bend - dr * Math.cos(theta),
+    -(R + dr) * Math.sin(theta), lerp(radius * Math.sin(u), z, twist)];
+}
+
+function drawBottleTracks(sh, progress, start, alpha, marker = 1) {
+  for (const column of [0, 2, 1]) {
+    const wall = column === 1;
+    const path = t => klein(column * TAU / 4, t * TAU);
+    sh.tube('track' + column, curvePoints(t => path(t * (wall ? 2 : 1)), wall ? 160 : 80),
+      { r: 0.015, color: hue(column), alpha, glow: 0.4 });
+    if (column === start) {
+      const tail = Math.min(0.24, progress);
+      if (tail > 0.001) sh.tube('tracer', curvePoints(t => path(progress - tail * (1 - t)), 36),
+        { r: 0.022, color: C.now, alpha: marker * alpha, glow: 0.6 });
+      sh.bead(path(progress), { r: 18, color: C.now, alpha: marker * alpha });
+    }
   }
-  columns(clamp(S.u / 0.4));
-  modelTag('环道是示意图，格点由粘合规则定义', 'The loop is a picture. The gluing rule defines the points.', 130, 186, clamp(S.u / 0.6) * clamp((lineAt(S, 1).s - S.u) / 0.4));
-  /* the infield is the scoreboard */
-  const x = W / 2, s0 = inOut(S, phraseAt(S, 0, 'Sixteen'), lineAt(S, 1).s - 0.1), s1 = inOut(S, lineAt(S, 1).s, lineAt(S, 2).s + 0.1), s2 = inOut(S, in1, go2 + 0.3, 0.3), s3 = inOut(S, in2, four + 0.45, 0.3), s23 = inOut(S, go2 + 0.4, in2 - 0.1, 0.3);
-  big('4 × 4 = 16', x, 520, 120, C.white, s0, { fam: F.mono });
-  big('u → −u', x - 50, 462, 120, C.white, s1, { fam: F.mono });
-  [0, 2, 1, 3].forEach((u, i) => mono(`${u}→${KS.flip(u)}`, x - 350 + i * 200, 560, 58, hue(u), s1 * Q(S, 1, 'minus', 0.4, i * 0.14)));
-  label('一圈', 'ONE TURN', x, 372, C.white, s2, { size: 44 }); big(`1 → ${KS.flip(1)}`, x, 552, 140, C.now, s2);
-  label('再穿一次', 'AGAIN', x, 460, C.white, s23, { size: 54 });
-  label('两圈', 'TWO TURNS', x, 372, C.white, s3, { size: 44 }); big(`1 → ${KS.flip(1)} → ${KS.flip(KS.flip(1))}`, x, 552, 130, C.now, s3);
-  const n = span(4).reduce((k, v) => k + (seen(v) > 0.4 ? 1 : 0), 0), s4 = inOut(S, four + 0.5, end - 0.1);
-  big(String(2 * n), x - 210, 500, 160, C.cyan, s4); label('一圈回位', 'ONE TURN', x - 210, 572, C.cyan, s4);
-  big('+', x, 484, 90, C.white, s4, { ab: 0 }); big(String(2 * n), x + 210, 500, 160, C.mag, s4); label('两圈回位', 'TWO TURNS', x + 210, 572, C.mag, s4);
-  /* a mirror quotient is not the bottle */
-  const m = Q(S, 5, 'first fold', 0.5), k = Q(S, 5, 'This twisted', 0.5), G = KS.grid;
-  label('反射商', 'MIRROR FOLD', x - 330, 456, C.white, m * (1 - 0.35 * k), { size: 64 }); big('≠', x - 10, 486, 90, C.now, k, { fam: F.mono });
-  label('克莱因瓶', 'KLEIN BOTTLE', x + 310, 456, C.cyan, k, { size: 64 });
-  mono(`V − E + F = ${G.V} − ${G.E} + ${G.F} = ${G.V - G.E + G.F}`, x - 20, 592, 34, C.white, Q(S, 5, 'makes', 0.5) * 0.95);
+}
+
+SCENES.space = S => {
+  const during = (i, begin = 0, end = 1) => {
+    const L = lineAt(S, i);
+    return clamp(((S.u - L.s) / (L.e - L.s) - begin) / (end - begin));
+  };
+  const smooth = x => x * x * (3 - 2 * x);
+  const step = (...args) => smooth(during(...args));
+  const turn = step(1), face = step(4), behind = step(5);
+  const cut = step(6, 0.22), straighten = step(7, 0.12);
+  const bend = 0.82 * step(10) + 0.18 * step(11, 0, 0.51);
+  const twist = step(10, 0.16), tour = step(12), reveal = step(13);
+  const follow = step(14, 0, 0.17), wall = step(15, 0, 0.12);
+  const lap = wall ? step(15, 0.13, 0.83) + step(16, 0, 0.85) : step(14, 0.12, 0.87);
+  const landed = { 0: during(14, 0.87, 1.15), 3: during(15, 0.83, 1), 1: during(16, 0.85, 1.2) };  // the end of each lap, by the mark it reaches
+  /* rim v = 1 meets rim v = 0: first number to number, then u to flip(u); amber follows mark 1 */
+  const reversed = ease(Q(S, 9, 'reverse the order', 1.7));
+  const picked = (v, u) => (v ? +(u === 1) : u === 1 ? 1 - reversed : u === KS.flip(1) ? reversed : 0);
+  const marked = u => step(8, 0.07 * u, 0.07 * u + 0.12);
+  /* the seam section, and a point that walks along one of its two crossing branches */
+  const section = inOut(S, lineAt(S, 12).s - 0.38, lineAt(S, 14).s - 0.38, 0.42);
+  const walk = CROSSING + lerp(-1.9, 1.9, step(13, 0.05, 0.95)), walker = section * Q(S, 12, 'Two sheets', 0.5);
+  const yaw = -0.68 * turn + 0.36 * step(3) + 3.75 * behind + 0.69 * cut +
+    0.18 * straighten + 0.95 * bend + 2.1 * tour + 0.67 * reveal + 0.5 * step(17);
+  const pitch = Math.PI / 2 - 1.11 * turn - 0.24 * step(3) + 0.26 * face +
+    0.19 * behind - 0.29 * cut + 0.32 * straighten - 0.55 * bend + 0.98 * tour - 0.59 * reveal;
+  const unit = 308 - 59 * straighten - 33 * Math.sin(bend * Math.PI) + 13 * bend;
+  const sh = solid('construction', { x: 118, y: 120, w: 1010, h: 754, unit, yaw, pitch });
+  sh.begin();
+  const axis = [[1,0,0], [0,1,0], [0,0,1]];
+  const arcs = [0.25 * step(2, 0.1, 0.8) + 0.75 * step(3, 0, 0.34), step(3, 0.29, 0.68), step(3, 0.58)];
+  const axisFade = 1 - step(4, 0, 0.4);
+  if (axisFade > 0) {
+    axis.forEach((p, i) => {
+      const color = i === 2 ? C.mag : C.cyan;
+      sh.tube('axis' + i, [p.map(x => -x), p], { color, r: 0.015, alpha: axisFade });
+      for (const sign of [-1, 1]) sh.bead(p.map(x => x * sign), { color, r: i === 2 ? 15 : 9, alpha: axisFade });
+    });
+  }
+  const guides = 1 - step(6, 0, 0.22);
+  if (guides > 0) arcs.forEach((amount, i) => {
+    if (amount < 0.001) return;
+    const arc = t => axis[i].map((x, k) => x * Math.cos(TAU * t) + axis[(i + 1) % 3][k] * Math.sin(TAU * t));
+    sh.tube('arc' + i, curvePoints(t => arc(t * amount)), { color: i === 2 ? C.mag : C.cyan, r: 0.014, alpha: guides });
+    if (amount < 1) sh.bead(arc(amount), { color: C.now, r: 13 });
+  });
+
+  // Fill one octant first. The same latitude and longitude mesh opens at its poles.
+  const surface = (s, v) => beltPoint(TAU * s, v, cut, straighten, bend, twist);
+  const skin = mix(C.vio, C.blue, 0.36);
+  if (S.u >= lineAt(S, 4).s && S.u < lineAt(S, 6).s) {
+    for (let i = 0; i < 8; i++) {
+      const amount = i === 0 ? step(4, 0, 0.38) : step(4, 0.33 + i * 0.065, 0.54 + i * 0.065);
+      if (amount < 0.001) continue;
+      const shade = i === 0 ? mix(C.now, skin, step(5, 0.72)) : skin;
+      sh.surface('octant' + i, (s, t) => surface((1 + (i % 4) + s) / 4, 0.5 + (i < 4 ? 1 : -1) * 0.5 * t * amount),
+        { nu: 16, nv: 12, color: shade, back: shade, grid: { every: [4, 4], color: C.white, alpha: 0.22 } });
+    }
+  }
+  if (S.u >= lineAt(S, 6).s) {
+    const alpha = 1 - 0.72 * follow;
+    // Keep distinct materials for the opaque construction and the translucent track view.
+    sh.surface(follow ? 'trackView' : 'belt', surface, { nu: 64, nv: 72, color: skin, back: C.vio, alpha,
+      grid: { every: [4, 6], color: C.white, alpha: 0.21 * alpha } });
+    const ends = cut * (1 - step(11, 0.55, 0.94));
+    if (ends > 0) for (const v of [0, 1]) {
+      sh.tube('rim' + v, curvePoints(s => surface(s, v)), { r: 0.022, color: v ? C.mag : C.cyan, alpha: ends });
+      for (let j = 0; j < 4; j++) sh.bead(surface(j / 4, v),
+        { color: mix(C.white, C.now, picked(v, j)), r: 8 + 5 * picked(v, j), alpha: ends * marked(j) });
+    }
+    if (section) {
+      sh.tube('section', curvePoints(t => klein(TAU * t, 0)), { r: 0.014, color: C.white, alpha: section });
+      sh.bead(klein(walk, 0), { r: 14, color: C.now, alpha: walker });
+    }
+    const trace = step(11, 0.45, 1);
+    if (trace > 0) drawBottleTracks(sh, lap, follow > 0 ? (wall ? 1 : 0) : -1, trace, follow * (wall || 1 - step(14, 1, 1.16)));
+    const points = step(17, 0, 0.48);
+    if (points) for (let j = 0; j < 16; j++) sh.bead(surface(j % 4 / 4, (j >> 2) / 4),
+      { r: 8, color: hue(j % 4), alpha: points });
+  }
+  sh.end();
+  /* the marks of both rims, set outwards from the rim's centre so the far ones clear the tube */
+  const named = cut * (1 - step(10, 0, 0.3));
+  if (named > 0) for (const v of [1, 0]) {
+    const [p, q] = [0, 0.5].map(s => sh.p(surface(s, v))), c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    for (let j = 0; j < 4; j++) {
+      const m = sh.p(surface(j / 4, v)), d = Math.hypot(m[0] - c[0], m[1] - c[1]) || 1, k = 1 + 46 / d;
+      numeral(j, c[0] + (m[0] - c[0]) * k, c[1] + (m[1] - c[1]) * k, 24, named * marked(j), picked(v, j));
+    }
+  }
+  /* the marks a lap leaves from and lands on: 1 is labelled outwards, 3 towards the hole; 0 is gone before 1 appears */
+  const hub = sh.p([0, 0, 0]);
+  for (const u of [0, 1, 3]) {
+    const a = u ? clamp(2 * wall - 1) * (1 - step(17, 0, 0.3)) : follow * clamp(1 - 2 * wall), m = sh.p(klein(u * TAU / 4, 0));
+    const k = (u === 3 ? -62 : 62) / Math.hypot(m[0] - hub[0], m[1] - hub[1]), hit = landed[u];
+    if (hit > 0 && hit < 1) ring(m[0], m[1], 27 + 60 * eo(hit), C.now, a * (1 - hit), 6);
+    ring(m[0], m[1], 27, hue(u), a, 4); numeral(u, m[0] + (m[0] - hub[0]) * k, m[1] + (m[1] - hub[1]) * k, 24, a);
+  }
+  const x = 1450;
+  const caption = (zh, en, first, last, value, col = C.white) => {
+    const a = inOut(S, lineAt(S, first).s - 0.38, last === 18 ? S.d : lineAt(S, last).s - 0.38, 0.42);
+    if (!a) return;
+    label(zh, en, x, 370, col, a, { size: 55 });
+    if (value) mono(value, x, 568, 70, col, a);
+  };
+  caption('一点两线', 'ALONG AN AXIS', 0, 1, '2 + 1', C.cyan);
+  caption('转动视角', 'CHANGE THE VIEW', 1, 2, 'x   y   z');
+  caption('四分之一圆', 'A QUARTER TURN', 2, 3, '90°', C.now);
+  caption('三个大圆', 'GREAT CIRCLES', 3, 4, '3 × 4 = 12');
+  caption('八块球面', 'SPHERICAL OCTANTS', 4, 6, 'χ = 2');
+  caption('去掉两顶帽', 'OPEN TWO CAPS', 6, 7, '2 − 2 = 0');
+  caption('两条边界', 'TWO RIMS', 7, 8, 'χ = 0');
+  caption('同向对接成环面', 'SAME ORDER · TORUS', 8, 9);
+  caption('反向对接', 'REVERSE THE ORDER', 9, 11);
+  /* the two rims unrolled, in their own colours; the arrows swing from u to flip(u) */
+  const pairing = inOut(S, lineAt(S, 8).s - 0.38, lineAt(S, 11).s - 0.38), join = ease(Q(S, 8, 'Joining', 0.9));
+  if (pairing) {
+    const X = u => x + (u - 1.5) * 132, y1 = 520, y0 = 760;
+    line(X(-0.5), y1, X(3.5), y1, C.mag, pairing, 4); line(X(-0.5), y0, X(3.5), y0, C.cyan, pairing, 4);
+    if (join > 0) for (const u of [0, 2, 3, 1]) arrow(X(u), y1 + 40, lerp(X(u), X(lerp(u, KS.flip(u), reversed)), join), lerp(y1 + 60, y0 - 40, join),
+      u === 1 ? C.now : hue(u), pairing * join, u === 1 ? 6 : 4);
+    for (let u = 0; u < 4; u++) { numeral(u, X(u), y1, 32, pairing * marked(u), picked(1, u)); numeral(u, X(u), y0, 32, pairing * marked(u), picked(0, u)); }
+  }
+  caption('克莱因瓶', 'KLEIN BOTTLE', 11, 12, `χ = ${KS.grid.V - KS.grid.E + KS.grid.F}`, C.cyan);
+  label('与开头的镜面折叠不同', 'DISTINCT FROM THE MIRROR FOLD', x, 710, C.white,
+    inOut(S, lineAt(S, 11).s + 0.5, lineAt(S, 12).s - 0.38), { size: 34 });
+  caption('三维自交', 'CROSSING SHEETS', 12, 13);
+  caption('沿原曲面走', 'STAY ON THE SHEET', 13, 14);
+  if (section) {
+    /* K(u, 0) in its own plane, x across and z up, to scale */
+    const cx = 1390, cy = 650, size = 400, x0 = klein(CROSSING, 0)[0];
+    const plot = u => { const [px, , pz] = klein(u, 0); return [cx + (px - x0) * size, cy - pz * size]; };
+    const part = (from, to, col, lw, a) => stroke(curvePoints(t => plot(lerp(from, to, t))), col, a, lw, 'round');
+    part(0, TAU, C.vio, 6, section * 0.75);
+    part(CROSSING + Math.PI - 0.8, CROSSING + Math.PI + 0.8, C.blue, 9, section);
+    part(CROSSING - 0.8, CROSSING + 0.8, C.white, 9, section);
+    part(Math.max(CROSSING - 1.9, walk - 1.1), walk, C.now, 9, walker);
+    const m = plot(walk); dot(m[0], m[1], 46, 'g', walker * 0.8); bead(m, 17, C.now, walker);
+    label('横截面', 'CROSS SECTION', 1590, 640, C.white, section, { align: 'left', size: 36 });
+  }
+  caption('一圈回位', 'ONE TURN', 14, 15, '0 → 0', C.cyan);
+  caption('换到另一侧', 'ONE TURN', 15, 16, '1 → 3', C.mag);
+  caption('两圈回位', 'TWO TURNS', 16, 17, '1 → 3 → 1', C.now);
+  caption('脊点与壁点', 'SPINE AND WALL', 17, 18, KS.once + ' + ' + (16 - KS.once));
+  if (S.u < lineAt(S, 14).s) modelTag('曲面构造示意', 'Surface construction', 1235, 207, 1);
+  else badge(1, 'computed');
 };
 
 /* ---------- 5 · twelve bits to three ---------- */
@@ -433,11 +586,19 @@ function bookLine(a) {
   txt(`${DATA.book.title.zh} · ${DATA.book.title.en}`, W / 2, 930, { size: 32, fam: F.zh, w: 700, align: 'center', c: C.white, a: a * 0.92 });
 }
 
-/* ---------- poster: the title inside the loop, the runner entering the twist ---------- */
+/* ---------- poster ---------- */
 FILM.poster = () => {
   const t = 6.2;
   background(t, TL.scenes[0], 0, 5);
-  loop(1, { flow: t }); home(1, 1); runner(1, 0.875, C.now, 1); columns(1);
-  lockup(1); bookLine(1);
+  const sh = solid('cover', { x: 35, y: 85, w: 995, h: 820, unit: 362, yaw: -0.85, pitch: 0.66 });
+  sh.begin();
+  sh.surface('klein', (s, v) => klein(TAU * s, TAU * v), { nu: 96, nv: 120, color: C.blue, back: C.vio,
+    grid: { every: [6, 6], color: C.white, alpha: 0.23 } });
+  drawBottleTracks(sh, 0.76, 1, 1);
+  sh.end();
+  mono(`${DATA.book.code} · FILM`, 1400, 382, 30, C.cyan, 1, { ls: 6 });
+  txt(DATA.film.title_zh, 1400, 522, { size: 100, fam: F.zh, w: 900, align: 'center', c: C.white, a: 1, ab: 4 });
+  big(DATA.film.title.toUpperCase(), 1400, 606, 41, C.white, 1, { fam: F.orb, w: 900, ls: 3 });
+  bookLine(1);
   bloom(0.62); hud(t, 186, 0, TL.scenes[0]); post(3);
 };
