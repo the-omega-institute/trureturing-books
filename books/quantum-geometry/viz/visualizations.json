@@ -19040,6 +19040,144 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "punctured-3x21-wormhole42-polar-duality-sandbox",
+      "code": "OMEGA//WORMHOLE-42-POLAR",
+      "title": "42 号针孔与穿孔极坐标",
+      "title_en": "Pinhole 42 and punctured polar coordinates",
+      "summary": "固定 42 号点，将其余 63 个点排成 21 条射线。拼合九块椅形砖，再沿同一个孔深入下一层。",
+      "summary_en": "Keep site 42 fixed as 63 points line up on 21 rays. Fit nine chair pieces together and follow the same opening into the next cell.",
+      "path": "punctured-3x21-wormhole42-polar-duality-sandbox/",
+      "thumbnail": "punctured-3x21-wormhole42-polar-duality-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.50",
+      "presets": [
+        "cartesian-2x2cubed-to-polar-3x21-starburst",
+        "nine-chair7-luban-collar-and-aperture-squeeze",
+        "catalan-2cubed-plus-1-equals-3squared-matrix",
+        "recursive-42-wormhole-telescope-0x0aaa",
+        "dual-aperture-and-polar-representation-matrix"
+      ],
+      "preset_titles": {
+        "cartesian-2x2cubed-to-polar-3x21-starburst": {
+          "zh": "从方格到二十一条射线",
+          "en": "From a grid to 21 rays"
+        },
+        "nine-chair7-luban-collar-and-aperture-squeeze": {
+          "zh": "第九块椅形砖与针孔",
+          "en": "The ninth chair and the pinhole"
+        },
+        "catalan-2cubed-plus-1-equals-3squared-matrix": {
+          "zh": "九块椅形砖排成方阵",
+          "en": "Nine chairs form a square"
+        },
+        "recursive-42-wormhole-telescope-0x0aaa": {
+          "zh": "沿着 42 逐层深入",
+          "en": "Through 42 at every level"
+        },
+        "dual-aperture-and-polar-representation-matrix": {
+          "zh": "两种开口与两套坐标",
+          "en": "Two apertures and two coordinate systems"
+        }
+      },
+      "tags": [
+        "极坐标",
+        "射影几何",
+        "椅形砖",
+        "递归"
+      ],
+      "tags_en": [
+        "Polar coordinates",
+        "Projective geometry",
+        "Chair tiling",
+        "Recursion"
+      ],
+      "theory": [
+        {
+          "label": "§38.50",
+          "label_en": "§38.50",
+          "href": "../zh/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality",
+          "href_en": "../en/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality"
+        },
+        {
+          "label": "A205",
+          "label_en": "A205",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
