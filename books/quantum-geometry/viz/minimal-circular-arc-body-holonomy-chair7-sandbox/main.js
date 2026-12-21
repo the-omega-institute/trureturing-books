@@ -433,13 +433,17 @@ function mount() {
     if (drag || event.button!==0 || TRV.still || handle.dataset.occluded==='true') return;
     clock.pause();
     const input=parameter();
-    drag={id:event.pointerId,x:event.clientX,y:event.clientY,input,start:current(input)};
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,input,start:current(input),axis:null};
     handle.setPointerCapture(event.pointerId);
   });
   handle.addEventListener('pointermove',event => {
     if (drag?.id!==event.pointerId || drag.input!==parameter()) return;
     const dx=event.clientX-drag.x, dy=drag.y-event.clientY;
-    const delta=Math.abs(dx)>=Math.abs(dy) ? dx : dy;
+    if (!drag.axis) {
+      if (Math.hypot(dx,dy)<2) return;
+      drag.axis=Math.abs(dx)>=Math.abs(dy) ? 'x' : 'y';
+    }
+    const delta=drag.axis==='x' ? dx : dy;
     const span=drag.input===$('puncture') ? 56 : Math.min(260,stage.clientWidth*0.65);
     adjust(drag.input,drag.start+delta*maximum(drag.input)/span);
   });
@@ -481,7 +485,7 @@ function mount() {
         looping(preset) ? Math.floor(t) : t;
       stops.forEach(([value],i) => $('stops').children[i].setAttribute('aria-pressed',String(String(value)===String(selected))));
     }
-    sc.refresh();
+    paint();
   }
   function content() {
     const {preset}=state, card=experiments[preset];

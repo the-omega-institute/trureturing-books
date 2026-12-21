@@ -180,6 +180,40 @@ async function narrow(T,lang,width) {
   await page.close();
 }
 
+async function embeddedPlayback(T) {
+  const page=await T.open(book,id,'?embed=1&lang=en',{viewport:{width:740,height:620}});
+  await settle(page);
+  await page.evaluate(() => {
+    document.getElementById('rew').click();
+    document.getElementById('play').click();
+  });
+  assert.ok(await until(page,() => document.getElementById('lam').valueAsNumber>0));
+  const counts=await page.evaluate(async () => {
+    const sc=TRV.solids[0], slider=document.getElementById('lam');
+    const visible=seen => new Promise(resolve => {
+      const observer=new IntersectionObserver(entries => {
+        if (entries.at(-1).isIntersecting===seen) {
+          observer.disconnect();
+          resolve();
+        }
+      });
+      observer.observe(sc.el);
+    });
+    sc.el.style.transform='translateY(200vh)';
+    await visible(false);
+    const start=slider.valueAsNumber, before=sc.contexts;
+    for (let frame=0;frame<12;frame++) await new Promise(requestAnimationFrame);
+    const result={before,after:sc.contexts,parked:sc.parked(),advanced:slider.valueAsNumber>start};
+    sc.el.style.transform='';
+    await visible(true);
+    return result;
+  });
+  assert.ok(counts.parked && counts.advanced && counts.after===counts.before,JSON.stringify(counts));
+  await settle(page);
+  assert.equal(await page.evaluate(() => TRV.solids[0].parked()),false);
+  await page.context().close();
+}
+
 async function drawerChecks(T,p,lang) {
   const dialog=p.getByRole('dialog');
   const focused=selector => p.locator(selector).evaluate(el => el===document.activeElement);
@@ -358,8 +392,12 @@ async function controls(T,lang) {
   const defaultCascade=await hero(), defaultHandle=await p.locator('#stageHandle').boundingBox();
   await p.mouse.move(defaultHandle.x+defaultHandle.width/2,defaultHandle.y+defaultHandle.height/2);
   await p.mouse.down();
-  await p.mouse.move(defaultHandle.x-30,defaultHandle.y,{steps:2});
+  const cx=defaultHandle.x+defaultHandle.width/2, cy=defaultHandle.y+defaultHandle.height/2;
+  await p.mouse.move(cx+130,cy+130);
+  const diagonal=await hero();
+  await p.mouse.move(cx+130,cy+131);
   await p.mouse.up();
+  assert.equal(await hero(),diagonal,'crossing the diagonal preserves the initial drag axis');
   assert.notEqual(await hero(),defaultCascade);
   await choose(1);
   await p.locator('#lam').press('Home');
@@ -541,6 +579,7 @@ geometryChecks();
 const T=await session();
 try {
   await stageFirstChecks(T,book,id,{solid:true});
+  await embeddedPlayback(T);
   for (const lang of ['en','zh']) {
     await controls(T,lang);
     await phoneAndStills(T,lang);
