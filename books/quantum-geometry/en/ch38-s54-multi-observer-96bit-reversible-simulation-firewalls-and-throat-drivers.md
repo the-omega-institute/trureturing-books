@@ -126,7 +126,7 @@ Tested on stationary vacuum macro cell `2688` paired with active child seed `136
 | :--- | :--- | :--- | :--- |
 | **Regime I · External Raw `6-Bit` Switch** | Directly supplied external code $\Delta^{(i)} \in \{0,\dots,63\}$ | `12 bits`/cell (`96 bits`/world); exact global bijection $\Psi_{\mathbf{c}}^{-1}\circ\Psi_{\mathbf{c}}=\mathrm{id}$ given $\mathbf{c}$ | Kernel firewall stress testing, redundant gauge-heat auditing, & light-cone impulse calibration |
 | **Regime II · Feasible-Fiber Min-Tax** | Enumerates $\mathcal{F}(H,E_t,E_{t+1};q)$ & picks min-weight $\Delta\in\mathcal{F}$ when non-empty | `12 bits`/cell (`96 bits`/world); initial vacuum $H_{\mathrm{vac}}=2688$ ($E_t=E_{t+1}=0$) gives `8` codes/octant & unique $\Delta^*(7)=42$ ($H$-dependent generally) | Avatar / high-level intent port stripping redundant feasible-fiber gauge tax & exposing kinematic dilation |
-| **Regime III · Endogenous Sub-Cell Loop** | Zero external input: `2x` child cycle emits $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ | `24 bits`/node (`192 bits`/world); exact triangular bijection $\Omega^{-1}\circ\Omega=\mathrm{id}$ | Closed fractal agency prototype proving port truncation is algebraically isomorphic to deep nesting |
+| **Regime III · Endogenous Sub-Cell Loop** | Zero external input: `2x` child cycle emits $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ | `24 bits`/node (`192 bits`/world); exact triangular bijection $\Omega^{-1}\circ\Omega=\mathrm{id}$ | Closed fractal agency prototype aligning port truncation with deep-nesting command emission |
 
 ---
 
