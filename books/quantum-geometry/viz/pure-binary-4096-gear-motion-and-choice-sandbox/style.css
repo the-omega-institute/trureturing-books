@@ -1,3 +1,5 @@
+/* Blue stays distinct from the amber selection at antialiased edges. */
+#stage .sw.cy { background: var(--tr-blue); }
 #stage {
   container-type: size;
   height: 100%;

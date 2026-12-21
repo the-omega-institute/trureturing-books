@@ -231,21 +231,21 @@ function drawFold(s) {
     if (past !== now) g.arrow(mix(pts[past],pts[now],.08),mix(pts[past],pts[now],.91), P.amber, 4);
   }
   if (s.stage === 2) {
-    wheel(g,'outer', 12, .82, .15, tau * (h >> 6) / 64, P.cyan);
+    wheel(g,'outer', 12, .82, .15, tau * (h >> 6) / 64, P.blue);
     wheel(g,'inner', 12, .50,-.13, tau * (h & 63) / 64, P.violet);
     g.line([[0,0,-.6],[0,0,.6]]);
     edges.forEach(([i,j], e) => {
       const v = mix(pts[i], pts[j], .5);
       const dims = pts[i].map((x, a) => x === pts[j][a] ? .065 : .17);
-      g.block('switch' + e, v, dims, s.switches[e] ? P.cyan : P.violet);
+      g.block('switch' + e, v, dims, s.switches[e] ? P.blue : P.violet);
       g.bead('bit' + e, mix(pts[i], pts[j], s.switches[e] ? .68 : .32), P.ink, .035);
     });
   }
   pts.forEach((p, i) => {
     if (s.stage === 3) {
-      g.block('parent' + i, p, [.21,.21,.21], i === s.parent ? P.amber : P.cyan, i === s.parent ? 1 : .54);
+      g.block('parent' + i, p, [.21,.21,.21], i === s.parent ? P.amber : P.blue, i === s.parent ? 1 : .54);
       g.arrow(scale(p,.2),scale(p,.65), P.violet);
-    } else g.bead('corner' + i, p, P.cyan, s.stage === 2 ? .055 : .095);
+    } else g.bead('corner' + i, p, P.blue, s.stage === 2 ? .055 : .095);
   });
   const [a,b] = edges[selectedEdge];
   const v = [pts[s.outer[1]],pts[s.outer[0]],mix(pts[a],pts[b],.5),pts[s.parent]][s.stage];
@@ -264,12 +264,12 @@ function drawFreeze(s) {
     { u: [0,tau], v: [-.11,.11], nu: 96, nv: 6, color: P.violet, alpha: .67 });
   g.arrow(loop[18],loop[25],P.violet);
   for (const [i,j] of edges) g.line([pts[i],pts[j]]);
-  pts.forEach((p,i) => g.bead('candidate'+i,p,P.cyan,.081));
+  pts.forEach((p,i) => g.bead('candidate'+i,p,P.blue,.081));
   const a = pts[s.source[0]], b = pts[s.motion ? s.source[1] : s.returned[0]];
   g.arrow(a,mix(a,b,.9),s.motion ? P.violet : P.magenta,4);
   g.bead('return', b, P.magenta,.09);
   for (const order of orbits) {
-    const long = order.length === 6, color = long ? P.cyan : P.magenta;
+    const long = order.length === 6, color = long ? P.blue : P.magenta;
     const path = order.map((x,i) => {
       const angle = tau * i / order.length;
       return [ .88 + (long ? .68 : .235) * Math.cos(angle), .16 * Math.sin(angle), .79 * Math.sin(angle)];
@@ -290,7 +290,7 @@ function drawCascade(s) {
   const a = tau * s.remainder / s.slots;
   for (const layer of [0, 1]) {
     const r = layer ? .5 : 1, z = layer ? -.72 : .4, angle = layer ? 2*a : a;
-    wheel(g,'frame'+layer,s.frame,r*1.15,z,0,P.cyan);
+    wheel(g,'frame'+layer,s.frame,r*1.15,z,0,P.blue);
     wheel(g,'body'+layer,s.slots,r*.82,z,angle,P.violet,layer ? -1 : 0);
     const tip = polar(r*.76,angle,z+.065*r);
     for (let i = 0; i < 3; i++) g.line([[0,0,z], polar(r*.57,angle+i*tau/3,z)]);
@@ -308,7 +308,7 @@ function drawCascade(s) {
   g.bead('42',[0,0,-.16],P.magenta,.077);
 }
 
-const agentColors = [P.cyan, P.magenta, P.violet];
+const agentColors = [P.blue, P.magenta, P.violet];
 function drawChoice(s) {
   const paths = [[-1.13,0,1],[1.13,0,1]], hub = [0,0,.27];
   const deep = s.agents.map((_,i) => [(i-1)*.54,0,-1.32]);
@@ -340,7 +340,7 @@ function drawShield(s) {
   const incoming = [s.prediction ? 1.2 : -1.2,0,.94], gate = [s.prediction ? .39 : -.39,0,.48];
   const g = layout([...circle(1.25,1),[-1,0,-1.13],[1,0,-1.13]]);
   sc.surface('cone',(a,v) => g.at(polar(v,a,1.44*v-.56)),
-    { u:[0,tau],v:[.05,1],nu:48,nv:12,color:P.cyan,alpha:.17,grid:{ every:[6,4],color:P.ink,alpha:.3 } });
+    { u:[0,tau],v:[.05,1],nu:48,nv:12,color:P.blue,alpha:.17,grid:{ every:[6,4],color:P.ink,alpha:.3 } });
   wheel(g,'code',12,1,.88,0,P.violet);
   const loop = seq(65).map(i => {
     const a = tau * i/64;
@@ -349,15 +349,15 @@ function drawShield(s) {
   sc.tube('mirror',loop.map(g.at),{ color:P.violet,width:5 });
   g.arrow(loop[7],loop[14],P.violet,4);
   const own = [s.own ? .69 : -.69,0,.73];
-  g.bead('own',own,P.cyan,.09);
-  g.arrow(own,apex,P.cyan,s.reveal ? 2 : 4,s.reveal ? .36 : 1);
+  g.bead('own',own,P.blue,.09);
+  g.arrow(own,apex,P.blue,s.reveal ? 2 : 4,s.reveal ? .36 : 1);
   g.block('prediction',incoming,[.09,.09,.09],P.magenta);
   if (s.reveal) {
     g.arrow(incoming,gate,P.magenta);
     g.arrow(gate,apex,P.magenta,4);
   }
   g.bead('inverter',apex,P.violet,.11);
-  g.arrow(apex,result,s.reveal ? P.magenta : P.cyan,5);
+  g.arrow(apex,result,s.reveal ? P.magenta : P.blue,5);
   g.select(result);
 }
 
@@ -481,7 +481,7 @@ function draw() {
   const step = w / data.length;
   data.forEach((v,i) => {
     const x = (i+.5)*step, y = height - 18 - (height-24)*v/Math.max(1,...data);
-    ctx.fillStyle = card !== FOLD && i === s.t ? P.amber : v ? P.cyan : P.violet;
+    ctx.fillStyle = card !== FOLD && i === s.t ? P.amber : v ? P.blue : P.violet;
     ctx.fillRect(x-step*.36,y,step*.72,height-y-14);
     if (step > 17) ctx.fillText(v,x,height-2);
   });
