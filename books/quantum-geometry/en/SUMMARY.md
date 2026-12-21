@@ -289,6 +289,8 @@
   - [38.47 Toward a Non-Von Neumann Spatial Algebraic Computer Architecture: Five Architectural Comparisons, the `OQR-0` Truth Word as a Logical `6-LUT` `INIT` (`0x82D7D7D77D282828`), and a Proposed `PC`-Free `ChairTile64` Mesh](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)
   - [38.48 Fractal as an Isomorphic Multirate Computational Hierarchy: Scale-Agnostic Operators Without Layer-Translation Tax, the Pointer-Free bit 42 Inter-Level Elevator, the 1 : 2 Spatiotemporal Renormalization Commutation Law, and Four-Level 4096 On-Demand Focusing](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)
   - [38.49 Beyond Classical Cellular Automata: The Fractal Homoiconic Unit-Cell Automaton and Closed Six-Cell Rule 110 Single-Pass Successor Evaluation & Phase-Space Analysis](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
+  - [38.50 The Single-Pinhole Wormhole Limit 64 = 3 × 21 + 1 (42) and Punctured Projective Polar Duality (MODEL): Nine Chair7 Keyholes, PG(2, 𝔽₄) Twenty-One Fibers, the Ten-Level Spine 0x0AAAAAAAAAAAAAAA, and the 2³ + 1 = 3² Odd-Factor Bridge](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
+  - [38.51 The Bare (2, ·³) Four-Term Coproduct Formula 42 = 2³ × 2 + 2^(2²) + 2³ + 2 (MODEL): Eliminating Alien Prime 5, the d = 3 Code–Matter Capacity Lock, and the ChairTile64 Prefix Staircase to bit 42](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
 - [Chapter 39 Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models](ch39-axiom-omega-grand-unification.md)
   - [39.1 The Grand Unified Mother Axiom (AXIOM-Ω): How Origin-Free PSD Ternary Comparison Closure Melts the Axiom of Comparison, Minimal Circular Arcs, Ternions, and Continuous Fields into One](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 The Geometry of AXIOM-Ω and Four Parallel Groups of Results](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -305,6 +307,9 @@
   - [39.13 The $8 \times 8$ Rational World Operator $\mathbf{\Omega}$, the Entanglement–Curvature Circle, and Quantum-Gravity Models](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
   - [39.14 The Indra–Taiji Klein-64 Folded-Octarcon Monad ($\mathfrak{I}_{64}$): Four-Tier Seven-Organ Complete Geometric Picture and Zero-Axiom Monadic Synthesis](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
   - [39.15 Orthogonal Klein Self-Similar Spacetime Geometry (OKSG): Sphereless Timeless Bare `(𝔹, 𝒯₃)` Axioms, Core–Shell–Throat Three-Tier Topological Closure, Rank-Collapse Mass–Dark-Sea Genesis, and Computation–Geometry Duality](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)
+  - [39.16 The Finitely Discrete yet Infinitely Nested Unit-Cell Universe (MODEL): Gravitational, Quantum, and Self-Referential Observer Analogues Across Multiscale Spacetime Geometry](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)
+  - [39.17 Candidate Testable Signatures and Conditional Falsification Boundaries of Discrete Nested Spacetime Geometry (MODEL): Consistency Checks and Discriminating Windows Against Continuum QFT and Flat Lattices](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)
+  - [39.18 Stationary Pivot 42, the Six-Beat Horn-Torus Eversion Fountain, and Unified Throat-Transit Analogues of Proper Time, Black-Hole Evaporation, and Metastable Decay Rays (MODEL)](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)
 
 # Coda and Appendices
 
