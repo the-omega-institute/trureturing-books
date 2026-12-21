@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//FEISTEL-DOF-12 · Reversible dynamics">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//FEISTEL-DOF-12 · 十二位可逆动力学</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox">
+<div class="app lab">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>FEISTEL-DOF-12</h1>
+      <p class="tagline"><span class="zh">六位私有改写，第一拍同路，第二拍分岔。</span><span class="en">Six private bits leave the first step intact and steer the second.</span></p>
+    </div>
+    <div class="status"><span>§38.53 / A211</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button><button data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="deck" id="rail">
+    <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+    <div class="presets cards" id="presets">
+      <button class="preset" type="button" data-preset="three-tier-3plus3plus6-dof-permission-locks" aria-pressed="false">
+        <kbd>01</kbd><span class="code">3 + 3 + 6</span>
+        <span class="cn zh">三层写入权限</span><span class="cn en">Who can write each bit?</span>
+      </button>
+      <button class="preset" type="button" data-preset="feistel-leapfrog-4096-bijection-and-four-gates" aria-pressed="false">
+        <kbd>02</kbd><span class="code">Φ ↔ Φ⁻¹</span>
+        <span class="cn zh">四种门与可逆跳步</span><span class="cn en">Reverse the four gates</span>
+      </button>
+      <button class="preset" type="button" data-preset="gauge-invisibility-tick1-and-8way-fanout-tick2" aria-pressed="false">
+        <kbd>03</kbd><span class="code">64 → 8</span>
+        <span class="cn zh">第二拍的八个方向</span><span class="cn en">Eight ways out on tick two</span>
+      </button>
+      <button class="preset" type="button" data-preset="landauer-bijection-vs-irreversible-erasure-heat" aria-pressed="false">
+        <kbd>04</kbd><span class="code">64 ⇄ 32</span>
+        <span class="cn zh">擦掉一位的代价</span><span class="cn en">The cost of erasing a bit</span>
+      </button>
+      <button class="preset" type="button" data-preset="bandwidth-proper-time-tax-and-causal-accountability" aria-pressed="false">
+        <kbd>05</kbd><span class="code">B = 14</span>
+        <span class="cn zh">改写预算与固有时</span><span class="cn en">A budget for proper time</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="十二位动力学三维舞台" data-aria-en="3D stage for twelve-bit dynamics" aria-keyshortcuts="a d w s + - r" aria-describedby="caption result">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption result"></canvas>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span id="caption"></span></div>
+      <button class="handle" type="button" id="stageHandle" role="slider" aria-label="私有改写" data-aria-en="Private rewrite" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+      <div class="hud-bl"><output id="result"></output><div id="legend"></div></div>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="question"></h2><span id="summary"></span></div>
+        <canvas id="trend" role="img" aria-labelledby="question summary"></canvas>
+      </section>
+    </div>
+    <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiments">
+      <button class="tbtn" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">›</button>
+    </nav>
+  </main>
+  <aside class="side" id="evidence">
+    <button class="chip" type="button" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Principles and evidence</span></button>
+    <section class="panel sec" id="controls">
+      <label for="delta"><span class="zh">私有改写 Δ</span><span class="en">Private rewrite Δ</span><output id="value" for="delta"></output></label>
+      <input id="delta" type="range" min="0" max="63" step="1">
+      <div id="bits" class="chips"></div>
+      <div id="locks">
+        <button class="chip" type="button" id="tamper" aria-pressed="false"><span class="zh">试改过去的最低位</span><span class="en">Tamper with past bit 0</span></button>
+      </div>
+      <div id="gates" hidden>
+        <label for="gate"><span class="zh">三轴同门</span><span class="en">Gate on all three axes</span></label>
+        <select id="gate"></select>
+        <div class="chips">
+          <button class="chip" id="inverse" type="button">Φ⁻¹</button>
+          <button class="chip" id="rest" type="button"><span class="zh">不动点</span><span class="en">Fixed point</span> 2688</button>
+        </div>
+      </div>
+      <div id="boundary">
+        <label for="ext"><span class="zh">边界输入 E</span><span class="en">Boundary input E</span><output id="external" for="ext"></output></label>
+        <input type="range" id="ext" min="0" max="7" step="1" value="0">
+      </div>
+      <div id="seeds" class="chips" hidden>
+        <button class="chip" data-seed="2712">h₀ = 2712</button><button class="chip" data-seed="2714">h₀ = 2714</button>
+      </div>
+      <div class="chips" id="maps" hidden>
+        <button class="chip" data-erase="0"><span class="zh">置换</span><span class="en">Permute</span></button>
+        <button class="chip" data-erase="1"><span class="zh">擦除</span><span class="en">Erase</span></button>
+      </div>
+    </section>
+    <section class="panel sec">
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="detail"></p>
+    </section>
+    <div class="lean num"><span class="ok">NUM</span><span id="audit"></span></div>
+  </aside>
+  <footer class="rail bar">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="逐个改写" data-aria-en="Scan rewrites"></div>
+    <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">⌖</button>
+  </footer>
+</div>
+<dialog id="drawer" aria-labelledby="drawerTitle" hidden>
+  <section class="sheet">
+    <header><h2 id="drawerTitle"><span class="zh">原理与依据</span><span class="en">Principles and evidence</span> · §38.53 / A211</h2>
+      <button class="chip" id="closeInfo" aria-label="关闭" data-aria-en="Close" autofocus>✕</button>
+    </header>
+    <p><span class="zh">这幅图不是证明。下列 22 条定理只担保各自的陈述。零公理计数限于所链版本的官方 Lean 后端。</span><span class="en">This figure is not a proof. Each of the 22 theorems below establishes only its own statement. Axiom counts refer to the official Lean backend at the linked revision.</span></p>
+    <p>p′ = n · n′ = p ⊕ SelfGate₃(n, u) ⊕ E · u′ = R₄₂(u ⊕ Δ)</p>
+    <p>u = R₄₂²(u′) ⊕ Δ · n = p′ · p = n′ ⊕ SelfGate₃(p′, u) ⊕ E</p>
+    <p><span class="zh">每轴按两位选门。00 输出 0，01 输出 1，10 读取下一轴，11 对另两轴做与非。先用旧门计算公开位，再写入新门。每对内位先异或 2，在四元域乘 ω，再异或 2。</span><span class="en">Two bits select each gate. 00 returns 0, 01 returns 1, 10 reads the next axis and 11 takes NAND of the other two. The old gate determines the public bits before the rewrite. For each inner pair, XOR with 2, multiply by ω in the field of four elements, then XOR with 2 again.</span></p>
+    <div class="lean num"><span class="ok">NUM</span><span><span class="zh">固定 E 和 Δ，穷举 4096 个输入。八向计数只在第一拍改写。改变方向不等于丢失信息。</span><span class="en">All 4096 inputs are checked at fixed E and Δ. The octant count uses one rewrite on the first tick. A change of direction preserves the information in the full state.</span></span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">这里的规范自由只指首拍空间读数不变。均匀输入、等温复位时，擦去一位的最低散热为 kᵦT ln 2。无逻辑损失时下界为零。喉口热流、引力井和每轮 14 单位预算是示意模型。</span><span class="en">Gauge freedom here means the first spatial step is unchanged. For uniform inputs and an isothermal reset, erasing one bit costs at least kᵦT ln 2 in heat. Logical reversibility gives a zero lower bound. Heat rays, the gravity well and the 14-unit budget are illustrative.</span></span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><div>
+      <span class="zh">文献背景，未在本书形式化</span><span class="en">Literature background outside the formalization</span>
+      <p>Verlet 1967 · Feistel 1973 · Toffoli 1980 · Fredkin &amp; Toffoli 1982</p>
+      <p>Weyl 1929 · Yang &amp; Mills 1954</p>
+      <p>Landauer 1961 · Bennett 1973</p>
+      <p>Sheffer 1913 · von Neumann 1945/1966</p>
+    </div></div>
+    <div class="lean open"><span class="ok">OPEN</span><div><span class="zh">多胞辛结构、规范场与耗散界</span><span class="en">Many-cell symplectic structure, gauge fields and dissipation bounds</span><br><code>prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer</code></div></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">八项零公理基线</span><span class="en">Eight axiom-free baselines</span>
+        <a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a>
+      </div></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">十四项通用基线</span><span class="en">Fourteen general baselines</span>
+        <a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a>
+        <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a>
+        <a data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" href="#" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a>
+        <a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a>
+        <a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a>
+        <a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a>
+        <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a>
+        <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a>
+      </div></div>
+  </section>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
