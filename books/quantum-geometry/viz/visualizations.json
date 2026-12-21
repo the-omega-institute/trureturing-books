@@ -18545,13 +18545,22 @@
       ],
       "theory": [
         {
-          "label": "§38.48",
-          "label_en": "§38.48",
-          "href": "../zh/ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.html",
-          "href_en": "../en/ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.html"
+          "label": "§38.50",
+          "label_en": "§38.50",
+          "href": "../zh/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality",
+          "href_en": "../en/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality"
+        },
+        {
+          "label": "A205",
+          "label_en": "A205",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": [
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
         {
           "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
         },

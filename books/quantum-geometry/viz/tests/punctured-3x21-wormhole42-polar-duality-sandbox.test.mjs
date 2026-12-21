@@ -208,7 +208,7 @@ try {
     const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
       anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
     check(lang + ' drawer links', same(links, [
-      ['§38.50', `../../${lang}/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html`],
+      ['§38.50', `../../${lang}/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality`],
       ['A205', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
     ]), JSON.stringify(links));
   }
