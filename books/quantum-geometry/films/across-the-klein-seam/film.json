@@ -1,0 +1,26 @@
+{
+  "title": "Across the Klein Seam",
+  "title_zh": "穿过克莱因折缝",
+  "summary": "Why does one point return after a single turn while another needs two? Follow the tracks on a 16-point Klein grid. Compare this twist with a mirror fold, find word 42 among the 56 off-diagonal six-bit words, then sort 4,096 inputs two ways. The sector counts are exact. Their connection to observed cosmic abundances remains open.",
+  "summary_zh": "为什么有些点绕一圈就能回到原位，有些却要绕两圈？沿克莱因网格上的 16 个点追踪扭转粘合，和镜面折叠作比较。在 56 个非对角六位字中找到编号 42，再用两种方法给 4096 个输入分组。扇区计数可以精确算出，它与实测宇宙丰度的联系仍待证明。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-21",
+  "duration": "1:59",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · four lanes, one twisted seam, exact finite counts",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "quantum-geometry_across-the-klein-seam_720p_narrated.mp4",
+    "cover": "quantum-geometry_across-the-klein-seam_cover.jpg"
+  }
+}
