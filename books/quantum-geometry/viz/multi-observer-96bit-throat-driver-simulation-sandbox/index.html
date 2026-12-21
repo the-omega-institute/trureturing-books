@@ -32,8 +32,8 @@
     <div class="status">
       <span>§38.54 / A212</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" aria-label="简体中文">ZH</button>
-        <button type="button" data-lang-set="en" aria-label="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Simplified Chinese">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
       </div>
     </div>
   </header>
@@ -112,9 +112,9 @@
       <div id="bench" hidden>
         <label for="mode"><span class="zh">下一拍的驱动</span><span class="en">Driver for next tick</span></label>
         <select id="mode">
-          <option value="A">A · RawExternal6Bit</option>
-          <option value="B">B · IntentCompiler</option>
-          <option value="C">C · NestedSubCell</option>
+          <option value="A" data-en="External 6-bit input" data-zh="外部 6 位直驱"></option>
+          <option value="B" data-en="Minimum-tax intent compiler" data-zh="最小税意图编译"></option>
+          <option value="C" data-en="24-bit nested sub-cell" data-zh="24 位内嵌子壳"></option>
         </select>
         <div id="external">
           <label for="drive"><span id="driveLabel"></span><output for="drive" id="driveValue"></output></label>
@@ -159,6 +159,8 @@
       <span class="en">Each pair selects 0, 1, the next axis or NAND of the other two axes for F. R₄₂ cycles each pair through 0 → 1 → 3 → 0 and fixes 2.</span>
       <span class="zh">固定控制码，先用 p′ 恢复 n 和邻域通量，再还原 u 与 p。方向编译遍历 64 个码，比较第二拍的 n，按翻转数择优。</span>
       <span class="en">With controls fixed, p′ recovers n and the incoming flux. Undo u before solving for p. The compiler checks n after two ticks for all 64 codes and minimizes the number of flips.</span>
+      <p><span class="zh">同一拍的所有节点只读取旧快照。到对角至少要跨三条棱，所以第二拍才显现的扰动最早在第五拍抵达。</span>
+        <span class="en">Every cell reads the same old snapshot. A signal first visible on tick two must still cross three edges to reach the opposite corner. Tick five is its earliest possible arrival.</span></p>
     </div></div>
     <div class="lean model"><span class="ok">MODEL</span><div>
       <div id="firewalls">
@@ -175,8 +177,7 @@
       <span class="en">The concurrent run moves Bob to node 1. Mode C holds the outer n fixed through two substeps, then feeds the inner u′ ⊕ 42 back to the outer port.</span>
     </div></div>
     <div class="lean argued"><span class="ok">ARGUED</span><div>
-      <span class="zh">同一拍的所有节点只读取旧快照。到对角至少要跨三条棱，所以第二拍才显现的扰动最早在第五拍抵达。</span>
-      <span class="en">Every cell reads the same old snapshot. A signal first visible on tick two must still cross three edges to reach the opposite corner. Tick five is its earliest possible arrival.</span>
+      Fredkin &amp; Toffoli (1982) · Margolus (1984) · Landauer (1961) · Bennett (1973) · Lieb &amp; Robinson (1972)
     </div></div>
     <div class="lean open"><span class="ok">OPEN</span><div>
       <span class="zh">这种离散预算能否在连续极限下给出物理固有时与光锥，还有待论证。</span><span class="en">Whether these discrete budgets yield physical proper time and light cones in a continuum limit remains open.</span>

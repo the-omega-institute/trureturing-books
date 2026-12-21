@@ -1,13 +1,5 @@
-/* Keep antialiased blends of the selection and blue plates out of green. */
-:root {
-  --tr-ink: #f4efff;
-  --tr-blue: #416fff;
-  --tr-cyan: #99baff;
-  --tr-amber: #ff8458;
-  --tr-ok: var(--tr-blue);
-  --glow-amber: none;
-}
 #stage .sw.cy { background: var(--tr-blue); }
+#stage .sw.am { background: var(--tr-orange); }
 #stage { container-type: size; height: 100%; }
 .observers { --muted: color-mix(in srgb, var(--dim) 58%, var(--ink)); }
 .observers :is(h1, h2, .code, .big, .chip, .what b) { letter-spacing: 0; }
@@ -19,12 +11,15 @@
 .observers .deck, .observers .side { min-height: 0; overflow: auto; }
 #presets { grid-template-columns: minmax(0, 1fr); }
 #presets .preset { display: grid; grid-template-columns: 20px minmax(0, 1fr); padding: 12px; gap: 5px; }
+/* Orange keeps antialiased selection text clear of green on blue panels. */
+#presets .preset[aria-pressed="true"] { border-color: var(--tr-orange); box-shadow: inset 0 0 0 1px var(--tr-orange); }
+#presets .preset[aria-pressed="true"] .code, .observers .tour .what b { color: var(--tr-orange); }
 #presets kbd { grid-row: span 2; font-family: var(--font-data); color: var(--muted); }
 #presets .cn { font-size: 14px; }
 #presets .code { font: 600 13px var(--font-data); }
 #presetNote, #detail, #verdict { color: var(--muted); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
 #stage .big { font-size: 18px; color: var(--ink); }
-#caption { color: var(--muted); font: 13px/1.45 var(--font-data); }
+#caption { color: var(--ink); font: 600 13px/1.45 var(--font-data); }
 #stage .hud-bl { display: grid; gap: 5px; }
 #stageResult { color: var(--ink); font: 600 17px/1.4 var(--font-data); white-space: pre-wrap; }
 #legend { display: flex; flex-wrap: wrap; gap: 4px 15px; }
@@ -35,9 +30,9 @@
 }
 .handle {
   position: absolute; z-index: 3; transform: translate(-50%, -50%);
-  width: 38px; height: 38px; padding: 0; border: 2px solid var(--amber); border-radius: 50%;
-  color: var(--amber); font: 700 15px var(--font-data); background: var(--void);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 25%, transparent), inset 0 0 0 4px var(--void), inset 0 0 0 5px var(--amber);
+  width: 38px; height: 38px; padding: 0; border: 2px solid currentColor; border-radius: 50%;
+  color: var(--tr-orange); font: 700 15px var(--font-data); background: var(--void);
+  box-shadow: 0 0 0 3px var(--void), inset 0 0 0 4px var(--void), inset 0 0 0 5px currentColor;
   touch-action: none; cursor: ew-resize; user-select: none;
 }
 .handle:focus-visible { outline-offset: 3px; }
@@ -53,7 +48,7 @@
   flex: 1 0 auto; padding: 4px; font: 600 12px/1.2 var(--font-data); text-transform: none;
 }
 #stops .chip[aria-pressed="true"] {
-  color: var(--amber); border-color: currentColor; background: var(--panel); box-shadow: none;
+  color: var(--tr-orange); border-color: currentColor; background: var(--panel); box-shadow: none;
 }
 #firewalls p { margin: 0 0 8px; }
 .observers .strip canvas { height: 72px; }
@@ -65,13 +60,13 @@
 #controls label { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
 #controls input, #controls select { width: 100%; margin: 9px 0; }
 #controls select { height: 38px; color: var(--ink); background: var(--void); border: 1px solid var(--line-hot); padding: 5px; }
-#controls output:not(#verdict), #fibers .best { color: var(--amber); font-family: var(--font-data); }
+#controls output:not(#verdict), #fibers .best { color: var(--tr-orange); font-family: var(--font-data); }
 #fibers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; font: 15px var(--font-data); }
 #fibers span { padding: 5px; text-align: center; border: 1px solid var(--line-hot); }
 #fibers .best { border-color: currentColor; }
 .choices { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 8px; }
 .choices .chip { flex: auto; min-height: 36px; }
-.choices .chip[aria-pressed="true"] { color: var(--amber); background: var(--void); border-color: currentColor; }
+.choices .chip[aria-pressed="true"] { color: var(--tr-orange); background: var(--void); border-color: currentColor; box-shadow: none; }
 .tier { color: var(--cyan); font: 12px var(--font-data); }
 #readouts { margin: 6px 0; }
 #readouts dt { color: var(--muted); font-size: 12px; }
@@ -80,14 +75,19 @@
 .observers .tbtn { min-width: 35px; height: 36px; }
 .observers .tbtn:disabled { opacity: 0.5; }
 #resetView { font-size: 20px; }
-#drawer[open] { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; color: inherit; }
+.observers .clock .tau { color: var(--tr-orange); text-shadow: none; }
+#tick::-webkit-slider-thumb { border-color: var(--tr-orange); box-shadow: none; }
+#tick::-moz-range-thumb { border-color: var(--tr-orange); box-shadow: none; }
+#tick::-webkit-slider-runnable-track { background: var(--line-hot); }
+#tick::-moz-range-track { background: var(--line-hot); }
+#drawer[open] { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; color: inherit; background: var(--void); }
 #drawer::backdrop { background: transparent; }
 #drawer .row { position: sticky; top: 0; background: var(--sheet); padding-block: 6px; }
 #drawer .lean { font-size: 13px; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; margin-top: 9px; }
+#drawer .lean.num { border-color: var(--tr-blue); }
+#drawer .lean.num .ok { color: var(--cyan); }
 #drawer .model { border-color: var(--panel-edge); }
 #drawer .model .ok { color: var(--ink); }
-#drawer .open { border-color: var(--magenta); }
-#drawer .open .ok { color: var(--magenta); }
 #closeInfo { min-width: 36px; height: 36px; }
 @container (max-width: 540px) or (max-height: 440px) {
   #stage .big { font-size: 15px; }
@@ -116,8 +116,9 @@
   .observers .tbtn { min-width: 30px; padding-inline: 4px; }
   .observers .strip .head h2 { font-size: 10px; }
 }
+/* theme.css hides every figure strip with !important. Keep only the comparison controls. */
+:root[data-embed][data-figure] .app.lab .center > #stops.strip { display: flex !important; }
 :root[data-embed] .app.lab.observers > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; }
 :root[data-embed] .observers .strip { height: 104px; }
 :root[data-embed][data-figure] #stage { height: 100%; min-height: 0; }
-:root[data-embed][data-figure] #stops { display: flex !important; }
 :root[data-embed][data-figure] .observers .center { grid-template-rows: minmax(0, 1fr) auto auto; }

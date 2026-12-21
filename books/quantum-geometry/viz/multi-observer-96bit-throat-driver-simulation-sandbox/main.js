@@ -191,10 +191,16 @@ function report(caption, result, legend, rows, detail) {
     '<div class="' + (i ? 'wide' : 'key') + '"><dt>' + label + '</dt><dd>' + value + '</dd></div>').join('');
   text('detail', detail);
 }
+// shell.js applies data-aria-en on DOMContentLoaded and before language callbacks.
+function localizeControls() {
+  for (const button of document.querySelectorAll('.tbtn[aria-label]')) button.title = button.getAttribute('aria-label');
+  for (const option of $('mode').options) {
+    option.text = option.value + ' · ' + L(option.dataset.zh, option.dataset.en);
+  }
+}
 function render() {
   const current = observed(), ns = current.map(now3);
   const config = presets[card];
-  for (const button of document.querySelectorAll('.tbtn[aria-label]')) button.title = button.getAttribute('aria-label');
   text('stageTitle', L(...config.title) + ' · ' + count() + ' ' + tick);
   text('trendTitle', L(...config.trend));
   text('trendValue', tick + ' / ' + config.max);
@@ -246,11 +252,15 @@ function render() {
     text('driveLabel', mode === 'A' ? L('外部码', 'Raw code') : L('目标方向', 'Target direction'));
     text('driveValue', $('drive').value);
     const subTicks = history.filter(h => h.mode === 'C').length * 2;
-    report(mode + ' · ' + (mode === 'C' ? '2×' : '1×') + ' · Δ = ' + port(), '(' + pair.join(', ') + ')',
+    const commands = [];
+    if (tick) commands.push([L('本拍指令', 'applied') + ' Δ', history.at(-1).d]);
+    commands.push([L('下拍预览', 'next') + ' Δ', port()]);
+    const caption = commands.map(([label, d]) => label + ' = ' + d).join(' · ');
+    report(mode + ' · ' + (mode === 'C' ? '2×' : '1×') + ' · ' + caption, '(' + pair.join(', ') + ')',
       [['cy', L('外层 1', 'Outer 1')], ['mg', L('子胞 1', 'Inner 1')], ['vi', L('零位', 'Zero')]],
-      [[inverse, recovery() + ' / 24'], [L('外层', 'Outer'), binary(pair[0], 12)],
-        [L('子胞', 'Inner'), binary(pair[1], 12)], [L('子胞累计拍数', 'Inner ticks'), subTicks],
-        [L('下一个喉口码', 'Next code'), binary(port(), 6)]],
+      [[inverse, recovery() + ' / 24'], ...commands.map(([label, d]) => [label, d + ' · ' + binary(d, 6)]),
+        [L('外层', 'Outer'), binary(pair[0], 12)], [L('子胞', 'Inner'), binary(pair[1], 12)],
+        [L('子胞累计拍数', 'Inner ticks'), subTicks]],
       L('已用驱动', 'Drivers used') + ' · ' + (history.map(h => h.mode).join(' ') || '∅'));
   } else {
     text('ctrlValue', ctrls[selected] + ' · ' + binary(ctrls[selected], 6));
@@ -290,6 +300,8 @@ function frame() {
   return { top, bottom, unit, size, at: p => add(offset, scale(p, size)) };
 }
 
+// Use the shared orange and sigma for adjacent warm and pale surfaces.
+// Antialiasing amber against ink can make green the strongest channel.
 // Three separated, chamfered register plates per cell.
 const rim = [[-0.76,-1],[0.76,-1],[1,-0.76],[1,0.76],[0.76,1],[-0.76,1],[-1,0.76],[-1,-0.76]];
 const faces = [nodes.slice().reverse(), nodes.map(i => i + 8),
@@ -298,7 +310,7 @@ function plates(key, center, r, color) {
   for (const j of [-1, 0, 1]) {
     const points = [-1, 1].flatMap(side => rim.map(([x, y]) =>
       add(center, scale([x, y, j * 0.63 + side * 0.27], r))));
-    sc.poly(key + ':' + j, { vertices: points, faces }, { color: j === 0 ? P.ink : color, edges: false });
+    sc.poly(key + ':' + j, { vertices: points, faces }, { color: j === 0 ? P.sigma : color, edges: false });
   }
 }
 function arc(key, r, z, start, length, radius, color, f) {
@@ -319,13 +331,13 @@ function drawPort(f) {
   plates('throat', f.at(origin), 0.34 * f.size, mode === 'C' ? P.violet : P.blue);
   const cursor = f.at(orbit(outer, 1.27, 0.13));
   const sub = f.at(orbit(inner, 0.76, 0.09));
-  sc.bead(sub, { key: 'inner', color: P.ink, r: f.unit * 0.067 / sc.lw });
-  sc.tube('port', [cursor, sub, f.at([0, 0, 0.35])], { color: mode === 'C' ? P.magenta : P.ink, r: f.size * 0.022 });
+  sc.bead(sub, { key: 'inner', color: P.sigma, r: f.unit * 0.067 / sc.lw });
+  sc.tube('port', [cursor, sub, f.at([0, 0, 0.35])], { color: mode === 'C' ? P.magenta : P.sigma, r: f.size * 0.022 });
   return cursor;
 }
 function nodeColor(i) {
-  if (card === INTENT) return i === tick ? P.amber : P.violet;
-  if (card === LAB) return i === selected ? P.amber : world[i] === arbitraryWorld[i] ? P.blue : P.magenta;
+  if (card === INTENT) return i === tick ? P.orange : P.violet;
+  if (card === LAB) return i === selected ? P.orange : world[i] === arbitraryWorld[i] ? P.blue : P.magenta;
   if (card === WALL && dual && now3(world[i]) !== now3(solo[i])) return P.magenta;
   if (card === CONE && i === 7) return P.magenta;
   return now3(observed()[i]) ? P.blue : P.violet;
@@ -344,7 +356,7 @@ function drawCube(f) {
       const j = i ^ bit;
       const sent = !intent && card !== LAB && (past3(current[i]) || past3(current[j]));
       const crossing = card === WALL && dual && sent && i === 0 && j === 1;
-      const color = crossing ? P.magenta : sent ? P.blue : P.ink;
+      const color = crossing ? P.magenta : sent ? P.blue : P.sigma;
       sc.tube('link' + i + j, [centers[i], centers[j]], { r: (sent ? 0.037 : 0.015) * f.size, color });
       if (sent) sc.ring(scale(add(centers[i], centers[j]), 0.5),
         { color, normal: xyz(bit), r: f.unit * 0.065 / sc.lw });
@@ -354,14 +366,14 @@ function drawCube(f) {
       // Six lamps on the upper plate expose even a gauge-only throat write.
       for (const k of range(6)) {
         const p = add(centers[i], scale([(k % 3 - 1) * 0.5, k < 3 ? -0.28 : 0.28, 0.94], radius));
-        sc.bead(p, { key: i + '/' + k, color: throat6(current[i]) & (1 << k) ? P.ink : P.violet,
+        sc.bead(p, { key: i + '/' + k, glow: 0, color: throat6(current[i]) & (1 << k) ? P.sigma : P.violet,
           r: radius * sc.unit * 0.092 / sc.lw });
       }
     }
   }
   if (intent) {
     sectors(f, 'clock', 0.94, 0, i => i < intents[tick].beats, P.blue);
-    sc.arrow(f.at(origin), centers[focus], { color: P.amber, width: 3 });
+    sc.arrow(f.at(origin), centers[focus], { color: P.orange, width: 3 });
   } else if (card === WALL && verdict) {
     sc.circle(centers[0], sc.facing(), radius * 1.65, { color: P.magenta, width: 3, fade: false });
   }
@@ -385,7 +397,7 @@ function draw() {
   const f = frame();
   picks = [];
   const anchor = card === DRIVER ? drawPort(f) : drawCube(f);
-  sc.bead(anchor, { key: 'cursor', r: 6, color: P.amber });
+  sc.bead(anchor, { key: 'cursor', r: 6, color: P.orange });
   const [x, y] = sc.p(anchor);
   handle.style.left = kit.clamp(x, 20, sc.W - 20) + 'px';
   handle.style.top = kit.clamp(y, f.top + 20, f.bottom - 20) + 'px';
@@ -428,7 +440,7 @@ function drawTrend() {
       for (let j = 0; j < 12; j++) mark(j, 12, diff & (1 << j) ? P.magenta : P.blue);
     }
     const active = i === (card === LAB ? selected : tick);
-    ctx.fillStyle = ctx.strokeStyle = active ? P.amber : P.ink;
+    ctx.fillStyle = ctx.strokeStyle = active ? P.orange : P.ink;
     if (active) ctx.strokeRect(x + 0.5, 3.5, dx - 1, h - 19);
     ctx.font = '11px monospace';
     ctx.textAlign = 'center';
@@ -560,9 +572,10 @@ $('sweep').onclick = () => {
   seek(0);
   const initial = world.slice();
   seek(presets[LAB].max);
+  const midpoint = count() + ' ' + tick + ' · ' + world.join(' ');
   seek(0);
   const verified = matchedBits(world, initial);
-  text('detail', '0 → 16 → 0   ·   ' + verified + ' / 96');
+  text('detail', midpoint + ' · ' + verified + ' / 96');
   text('stageResult', '0 → 16 → 0   ·   ' + verified + ' / 96');
 };
 
@@ -622,6 +635,8 @@ drawer.oncancel = e => { e.preventDefault(); toggleDrawer(); };
 drawer.onclick = e => { if (e.target === drawer) toggleDrawer(); };
 drawer.onkeydown = e => { if (e.key.toLowerCase() === 'e') toggleDrawer(); e.stopPropagation(); };
 kit.keys({ e: toggleDrawer, ...Object.fromEntries(ids.map((id, i) => [i + 1, () => cards.pick(id)])) });
+document.addEventListener('DOMContentLoaded', localizeControls);
+TRV.onLang(localizeControls);
 TRV.onLang(render);
 cards.pick(cards.initial(CONE));
 window.TRV_THUMB = async () => { cards.pick(CONE); await kit.ready(); paint.now(); };

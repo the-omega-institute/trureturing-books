@@ -18,6 +18,7 @@ const range = n => Array.from({ length: n }, (_, i) => i);
 const vacuum = Array(8).fill(2688);
 const seed = [123, 2730, 4095, 42, 1024, 511, 3333, 77];
 const controls = [63, 42, 0, 17, 33, 5, 21, 9];
+const forward16 = [169, 1400, 51, 3542, 451, 1465, 2500, 1610];
 
 // Independent bit columns in little-endian order. Compute parity by addition
 // and route each wire from the neighboring boundary before packing any words.
@@ -181,6 +182,20 @@ await scrollDuringPreparation();
 await offscreenPreset();
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
+const modeLabels = {
+  zh: ['A · 外部 6 位直驱', 'B · 最小税意图编译', 'C · 24 位内嵌子壳'],
+  en: ['A · External 6-bit input', 'B · Minimum-tax intent compiler', 'C · 24-bit nested sub-cell'],
+};
+const labels = () => page.locator('#mode option').allTextContents();
+eq('initial English driver options', await labels(), modeLabels.en);
+eq('initial English text, options, accessible names and tooltips', await page.evaluate(() => {
+  const strings = [document.title, document.body.innerText];
+  for (const el of document.querySelectorAll('option,[aria-label],[title]')) {
+    strings.push(el.getAttribute('aria-label'), el.title);
+    if (el.matches('option')) strings.push(el.label);
+  }
+  return strings.filter(s => s && /[\p{Script=Han}　-〿＀-￯]/u.test(s));
+}), []);
 
 const vectors = [seed, vacuum, ...range(96).map(k => range(8).map(i => i === Math.floor(k / 12) ? 2 ** (k % 12) : 0))];
 const pairs = range(64).map(i => [i * 63, (i * 151 + 1361) % 4096]);
@@ -213,14 +228,19 @@ eq('inverse reads flux from the next past slice', audit.backward, vectors);
 eq('nested driver runs two inner steps before feedback', audit.twoLayers, pairs.map((p, i) => nested(p, i % 8)));
 eq('inverse holds the recovered macro input across both substeps', audit.unwound, pairs);
 eq('guards permit genuine transitions and reject both forged slices', audit.locked, ['allow', 'past', 'now']);
+const weight = d => d.toString(2).split('1').length - 1;
 function intent(h, ext, following, target) {
   const fibers = range(64).filter(d => now(cell(cell(h, ext, d), following, 0)) === target);
-  const tax = d => d.toString(2).split('1').length - 1;
-  const bestD = fibers.slice().sort((a, b) => tax(a) - tax(b))[0];
-  return { bestD, minTax: tax(bestD), validCount: fibers.length, fibers };
+  return { minTax: Math.min(...fibers.map(weight)), validCount: fibers.length, fibers };
 }
-eq('all control fibers and minima with changing external fields', audit.intents,
-  pairs.map(([h], i) => intent(h, i % 8, Math.floor(i / 8), (i + 1) % 8)));
+function optimal(d, expected) {
+  return expected.fibers.includes(d) && weight(d) === expected.minTax;
+}
+const fibersByField = pairs.map(([h], i) => intent(h, i % 8, Math.floor(i / 8), (i + 1) % 8));
+eq('all control fibers and minima with changing external fields', audit.intents.map(({ bestD, ...rest }) => rest),
+  fibersByField);
+eq('compiled commands reach their octant with minimum Hamming weight', audit.intents.map(({ bestD }, i) =>
+  optimal(bestD, fibersByField[i])), pairs.map(() => true));
 // The interaction scenarios depend on these transitions being correct.
 if (T.results.some(result => !result.ok)) await T.finish();
 const firewalls = {
@@ -237,10 +257,16 @@ const firewalls = {
     'IV · Directional compilation and kinematic time dilation. From vacuum with zero field for both ticks, the minimum flip tax equals the number of target axes. With a flip bandwidth of 12, crossing 0 to 3 axes gives [12, 6, 4, 3] proper-time beats.',
   ],
 };
+await T.goto(BOOK, ID, '?lang=zh');
+await settle(page);
 for (const lang of ['zh', 'en']) {
-  await click('[data-lang-set="' + lang + '"]');
+  if (lang === 'en') await click('[data-lang-set="en"]');
+  eq(lang + ' localized mode options', await labels(), modeLabels[lang]);
   await click('#infoBtn');
   eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer #firewalls span:visible').allInnerTexts(), firewalls[lang]);
+  const citations = ['Fredkin & Toffoli (1982)', 'Margolus (1984)', 'Landauer (1961)', 'Bennett (1973)', 'Lieb & Robinson (1972)'];
+  eq(lang + ' ARGUED lists only external literature', await page.innerText('#drawer .argued > div'), citations.join(' · '));
+  check(lang + ' causal calculation in NUM', (await page.innerText('#drawer .num')).includes(lang === 'zh' ? '第五拍' : 'Tick five'));
   await pixels(page, lang + ' drawer');
   await click('#closeInfo');
   eq(lang + ' standalone breadcrumb', await page.locator('header .crumb[href="../"]:visible').allInnerTexts(),
@@ -302,30 +328,44 @@ for (const i of range(8)) {
   const s = await fill('#dial', i);
   const cost = [0, 1, 1, 2, 1, 2, 2, 3][i], beats = [12, 6, 4, 3][cost];
   const expected = intent(2688, 0, 0, i);
-  eq('eight codes and minimum tax for octant ' + i, s.intent,
-    { ...expected, minTax: cost, validCount: 8, beats });
+  const { bestD, ...stats } = s.intent;
+  eq('eight codes and minimum tax for octant ' + i, stats, { ...expected, minTax: cost, validCount: 8, beats });
   eq('displayed fibers ' + i, await page.locator('#fibers span').allTextContents(),
     expected.fibers.map(d => d.toString(2).padStart(6, '0')));
-  eq('highlighted minimum ' + i, parseInt(await page.innerText('#fibers .best'), 2), [0, 2, 8, 10, 32, 34, 40, 42][i]);
+  eq('highlighted minimum ' + i, [parseInt(await page.innerText('#fibers .best'), 2), optimal(bestD, expected)], [bestD, true]);
   check('clock budget ' + i, (await page.innerText('#stageResult')).endsWith('= ' + beats));
 }
 
 check('Non-vacuum example displayed', (await page.innerText('#detail')).includes('12 codes. Δ = 0 → 7 (cost 0), Δ = 42 → 4'));
 const coupled = await click(card(3));
 eq('Two autonomous steps displace the parent', [coupled.pair, coupled.recovered], [[1400,4062],24]);
+async function checkDriver(p, name, lang) {
+  const commands = lang === 'zh' ? '本拍指令 Δ = 21 · 下拍预览 Δ = 63' : 'applied Δ = 21 · next Δ = 63';
+  const stage = await p.innerText('#stage');
+  check(name + ' pair with applied and preview commands', stage.includes('(1400, 4062)') && stage.includes(commands), stage);
+}
+await checkDriver(page, 'live', 'en');
+eq('live delta readouts', await page.locator('#readouts > div').evaluateAll(rows =>
+  rows.slice(1, 3).map(row => [row.querySelector('dt').innerText, row.querySelector('dd').innerText])),
+  [['applied Δ', '21 · 010101'], ['next Δ', '63 · 111111']]);
+await choose('#mode', 'A');
+check('hot swap changes only the preview', (await page.innerText('#caption')).includes('applied Δ = 21 · next Δ = 22'));
 eq('Undo second step', (await click('#back')).pair, [1344,38]);
 eq('Undo first step', (await click('#back')).pair, [2688,1361]);
+const atZero = await page.innerText('#caption');
+check('tick zero only previews a command', atZero.includes('next Δ = 22') && !atZero.includes('applied'), atZero);
 const steps = [[2688, 1361]];
 for (const mode of ['C', 'A', 'B', 'C']) {
   const last = steps.at(-1);
   eq('switching to ' + mode + ' preserves the pair', (await choose('#mode', mode)).pair, last);
+  if (mode !== 'C') await fill('#drive', mode === 'A' ? 51 : 3);
+  const s = await click('#step');
   if (mode === 'C') steps.push(nested(last, 0));
   else {
-    await fill('#drive', mode === 'A' ? 51 : 3);
-    const d = mode === 'A' ? 51 : intent(last[0], 0, 0, 3).bestD;
+    const d = mode === 'A' ? 51 : s.history.at(-1).d;
+    if (mode === 'B') check('live policy reaches octant 3 at minimum cost', optimal(d, intent(last[0], 0, 0, 3)));
     steps.push([cell(last[0], 0, d), last[1]]);
   }
-  const s = await click('#step');
   eq('live ' + mode + ' step ' + s.tick, [s.pair, s.recovered], [steps.at(-1), 24]);
 }
 for (const pair of steps.slice(0, -1).reverse()) eq('undo mixed drivers', (await click('#back')).pair, pair);
@@ -333,6 +373,9 @@ for (const pair of steps.slice(0, -1).reverse()) eq('undo mixed drivers', (await
 await click(card(4));
 const initial = await click('#rew');
 eq('arbitrary seed and all controls', [initial.world, initial.ctrls], [seed, controls]);
+eq('independent sixteen-step world', range(16).reduce(w => nextWorld(w, controls), seed), forward16);
+eq('sweep returns to its seed', (await click('#sweep')).world, seed);
+check('sweep displays its actual turning point', (await page.innerText('#detail')).includes('Tick 16 · ' + forward16.join(' ')));
 const path = [seed];
 const changed = controls.slice();
 for (const i of range(16)) {
@@ -347,6 +390,8 @@ for (const i of range(16)) {
 }
 for (const i of range(16).reverse()) eq('inverse after control edits ' + i, (await click('#back')).world, path[i]);
 eq('full automatic sweep', (await click('#sweep')).world, seed);
+const edited16 = range(16).reduce(w => nextWorld(w, changed), seed);
+check('sweep uses edited inputs throughout', (await page.innerText('#detail')).includes('Tick 16 · ' + edited16.join(' ')));
 check('sweep reports its recovery', (await page.innerText('#detail')).includes('96 / 96'));
 
 for (const i of range(5)) {
@@ -477,6 +522,7 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
       await pixels(p, 'trend ' + i, '#trend');
       await pixels(p, 'desktop ' + i);
     }
+    if (width === 360 || embed) await pixels(p, width + 'px ' + i);
     check(width + 'px clear HUD and solid ' + ids[i], m.clear && !m.overlaps && !m.clipped && m.extent >= 0.54, JSON.stringify(m));
     eq(width + 'px no overflow ' + i, await overflowX(p), 0);
     eq(width + 'px English ' + i, await cjkLeftovers(p), []);
@@ -484,11 +530,14 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
   await p.context().close();
 }
 for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
-  const p = await T.open(BOOK, ID, '?embed=' + embed + '&lang=' + lang + '&preset=' + ids[0],
+  const query = embed === 'figure' ? '?embed=figure&lang=en' : '?embed=1&lang=zh&preset=' + ids[0];
+  const p = await T.open(BOOK, ID, query,
     { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
   await settle(p);
   await p.evaluate(() => TRV.kit.pause());
   eq(lang + ' cited figure', await p.evaluate(() => TRV.figure), true);
+  eq(lang + ' visible figure stops', await p.locator(':root[data-embed][data-figure] #stops')
+    .evaluate(el => [getComputedStyle(el).display, el.checkVisibility()]), ['flex', true]);
   const press = async selector => {
     await p.click(selector);
     await settle(p);
@@ -508,18 +557,20 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
     eq(lang + ' direction ' + n, (await stop(n)).intent.beats, beats);
   }
   await next();
+  await checkDriver(p, 'figure ' + lang, lang);
   let pair = (await press('#rew')).pair;
   for (const mode of ['A', 'B', 'C']) {
     const s = await press('#stops [data-mode="' + mode + '"]');
     eq(lang + ' select ' + mode, [s.mode, s.pair, await p.inputValue('#mode')], [mode, pair, mode]);
-    const code = mode === 'A' ? 22 : intent(pair[0], 0, 0, 7).bestD;
+    const stepped = await press('#step');
+    const code = mode === 'A' ? 22 : stepped.history.at(-1).d;
+    if (mode === 'B') check(lang + ' policy reaches octant 7 at minimum cost', optimal(code, intent(pair[0], 0, 0, 7)));
     pair = mode === 'C' ? nested(pair, 0) : [cell(pair[0], 0, code), pair[1]];
-    eq(lang + ' step ' + mode, (await press('#step')).pair, pair);
+    eq(lang + ' step ' + mode, stepped.pair, pair);
   }
   eq(lang + ' mixed rewind', (await press('#rew')).pair, [2688, 1361]);
   await next();
-  const final = range(16).reduce(w => nextWorld(w, controls), seed);
-  eq(lang + ' forward 16', (await stop(16)).world, final);
+  eq(lang + ' forward 16', (await stop(16)).world, forward16);
   eq(lang + ' reverse 16', (await stop(0)).world, seed);
   const swept = await press('#stops #sweep');
   eq(lang + ' sweep', [swept.tick, swept.world, swept.history, await p.innerText('#stageResult')],
@@ -536,6 +587,7 @@ for (const lang of ['zh', 'en']) for (const [i, preset] of ids.entries()) {
   const still = await openStill(T, BOOK, ID, preset, lang);
   await pixels(still, lang + ' still ' + i);
   const s = await state(still);
+  if (i === 3) await checkDriver(still, 'print ' + lang, lang);
   eq('still frame ' + i, [s.tick, s.playing], [[3, 3, 7, 2, 8][i], false]);
   const pair = nested(nested([2688, 1361], 0), 0);
   const witnesses = ['0x17', '5 ⊕ 7 = 2', '= 3', '(' + pair.join(', ') + ')', '96 / 96'];
