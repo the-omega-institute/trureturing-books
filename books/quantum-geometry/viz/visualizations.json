@@ -18281,10 +18281,16 @@
       ],
       "theory": [
         {
-          "label": "§39.15",
-          "label_en": "§39.15",
-          "href": "../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html",
-          "href_en": "../en/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html"
+          "label": "§39.18",
+          "label_en": "§39.18",
+          "href": "../zh/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics",
+          "href_en": "../en/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics"
+        },
+        {
+          "label": "A206",
+          "label_en": "A206",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": [
@@ -18319,7 +18325,7 @@
           "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
         },
         {
-          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"

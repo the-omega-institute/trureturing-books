@@ -22,7 +22,7 @@ for (const lang of ['zh', 'en']) {
   const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
     anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
   equal(lang + ' drawer links', links, [
-    ['§39.18', `../../${lang}/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html`],
+    ['§39.18', `../../${lang}/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics`],
     ['A206', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
   ]);
 }
