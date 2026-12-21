@@ -308,9 +308,9 @@ function sectors(f, key, r, z, active, color) {
 function drawPort(f) {
   const countC = history.filter(h => h.mode === 'C').length;
   const outer = tick * kit.TAU / 12, inner = 2 * countC * kit.TAU / 12;
-  sectors(f, 'macro', 1.27, 0, i => pair[0] & (1 << i), P.cyan);
+  sectors(f, 'macro', 1.27, 0, i => pair[0] & (1 << i), P.blue);
   sectors(f, 'micro', 0.76, 0, i => pair[1] & (1 << i), P.magenta);
-  plates('throat', f.at(origin), 0.34 * f.size, mode === 'C' ? P.violet : P.cyan);
+  plates('throat', f.at(origin), 0.34 * f.size, mode === 'C' ? P.violet : P.blue);
   const cursor = f.at(orbit(outer, 1.27, 0.13));
   const sub = f.at(orbit(inner, 0.76, 0.09));
   sc.bead(sub, { key: 'inner', color: P.ink, r: f.unit * 0.067 / sc.lw });
@@ -319,10 +319,10 @@ function drawPort(f) {
 }
 function nodeColor(i) {
   if (card === INTENT) return i === tick ? P.amber : P.violet;
-  if (card === LAB) return i === selected ? P.amber : world[i] === arbitraryWorld[i] ? P.cyan : P.magenta;
+  if (card === LAB) return i === selected ? P.amber : world[i] === arbitraryWorld[i] ? P.blue : P.magenta;
   if (card === WALL && dual && now3(world[i]) !== now3(solo[i])) return P.magenta;
   if (card === CONE && i === 7) return P.magenta;
-  return now3(observed()[i]) ? P.cyan : P.violet;
+  return now3(observed()[i]) ? P.blue : P.violet;
 }
 function drawCube(f) {
   const intent = card === INTENT;
@@ -338,7 +338,7 @@ function drawCube(f) {
       const j = i ^ bit;
       const sent = !intent && card !== LAB && (past3(current[i]) || past3(current[j]));
       const crossing = card === WALL && dual && sent && i === 0 && j === 1;
-      const color = crossing ? P.magenta : sent ? P.cyan : P.ink;
+      const color = crossing ? P.magenta : sent ? P.blue : P.ink;
       sc.tube('link' + i + j, [centers[i], centers[j]], { r: (sent ? 0.037 : 0.015) * f.size, color });
       if (sent) sc.ring(scale(add(centers[i], centers[j]), 0.5),
         { color, normal: xyz(bit), r: f.unit * 0.065 / sc.lw });
@@ -354,7 +354,7 @@ function drawCube(f) {
     }
   }
   if (intent) {
-    sectors(f, 'clock', 0.94, 0, i => i < intents[tick].beats, P.cyan);
+    sectors(f, 'clock', 0.94, 0, i => i < intents[tick].beats, P.blue);
     sc.arrow(f.at(origin), centers[focus], { color: P.amber, width: 3 });
   } else if (card === WALL && verdict) {
     sc.circle(centers[0], sc.facing(), radius * 1.65, { color: P.magenta, width: 3, fade: false });
@@ -403,21 +403,21 @@ function drawTrend() {
       ctx.fillRect(x + 2, h - 17 - (row + 1) * dy, dx - 4, Math.max(1, dy - 1));
     };
     if (card === CONE) {
-      for (const j of nodes) mark(j, 8, now3(a[j]) ? j === 7 ? P.magenta : P.cyan : TRV.alpha(P.violet, 0.23));
+      for (const j of nodes) mark(j, 8, now3(a[j]) ? j === 7 ? P.magenta : P.blue : TRV.alpha(P.violet, 0.23));
       a = stepCubeWorld8(i ? idle : impulse(22), a);
     } else if (card === WALL) {
-      mark(now3(a[0]), 8, P.cyan);
+      mark(now3(a[0]), 8, P.blue);
       if (now3(b[0]) !== now3(a[0])) mark(now3(b[0]), 8, P.magenta);
       a = stepCubeWorld8(i ? idle : impulse(2), a);
       b = stepCubeWorld8(i ? idle : impulse(2, 2), b);
     } else if (card === INTENT) {
-      for (let j = 0; j < intents[i].beats; j++) mark(j, 12, P.cyan);
+      for (let j = 0; j < intents[i].beats; j++) mark(j, 12, P.blue);
     } else if (card === DRIVER) {
       const code = history[i - 1]?.d;
-      if (code != null) for (let j = 0; j < 6; j++) mark(j, 6, code & (1 << j) ? P.cyan : P.violet);
+      if (code != null) for (let j = 0; j < 6; j++) mark(j, 6, code & (1 << j) ? P.blue : P.violet);
     } else {
       const diff = world[i] ^ arbitraryWorld[i];
-      for (let j = 0; j < 12; j++) mark(j, 12, diff & (1 << j) ? P.magenta : P.cyan);
+      for (let j = 0; j < 12; j++) mark(j, 12, diff & (1 << j) ? P.magenta : P.blue);
     }
     const active = i === (card === LAB ? selected : tick);
     ctx.fillStyle = ctx.strokeStyle = active ? P.amber : P.ink;

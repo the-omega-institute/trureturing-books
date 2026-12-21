@@ -1,3 +1,5 @@
+/* Blue stays distinct from the amber selection at antialiased edges. */
+#stage .sw.cy { background: var(--tr-blue); }
 #stage { container-type: size; height: 100%; }
 .observers { --muted: color-mix(in srgb, var(--dim) 58%, var(--ink)); }
 .observers :is(h1, h2, .code, .big, .chip, .what b) { letter-spacing: 0; }
