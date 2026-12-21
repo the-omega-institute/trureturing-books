@@ -550,6 +550,21 @@ Subtract the midpoint of the two essential bounds from $F_{q,t}$. The pairing is
 
 For $Q_*=\delta_a$ with $a>0$, conservation forces $e(a)=0$. For $Q_*=\delta_1+\delta_3$, $q=1$ and $t=2$, the hinge difference has values $0$ and $1$. Taking $e(1)=-\rho/2$ and $e(3)=3\rho/2$ gives reciprocal moment zero and loss $\rho/2$. If $F_{q,t}$ is constant almost everywhere, the paired loss vanishes for every conserving error. The result uses conservation weighted by $1/w$. Conservation of $\int e(w)\,dQ_*(w)$ leaves a different comparison.
 
+#### Errors that preserve ordinary mass
+
+Let $Q_*$ be a nonzero finite carrier on $[c,\infty)$ with $0<c\le l$. Keep an integrable density $g$, a proposed minimum $q\in[l,r]$, and a positive reciprocal error budget $\rho$. Require $\int e(w)\,dQ_*(w)=0$ and $\int |e(w)/w|\,dQ_*(w)\le\rho$ for each signed integrable error $e$. For a competitor $t$, let $F=F_{q,t}$ be the signed hinge difference above and $D=R_g(t)-R_g(q)$. Then $q$ survives every permitted error exactly when, for each $t\in[l,r]$, $D\ge0$ and
+$$
+\operatorname*{ess\,sup}_{Q_*}\frac{F(w)-D/\rho}{w}
+\;\le\;
+\operatorname*{ess\,inf}_{Q_*}\frac{F(w)+D/\rho}{w}.
+$$
+
+The inequality says there is one real number $\lambda$ with $|F(w)-\lambda w|\le D/\rho$ almost everywhere on the carrier. Subtracting $\lambda w$ from the hinge leaves its pairing with $e(w)/w$ unchanged, since the added term integrates to $\lambda\int e\,dQ_*=0$. The uniform bound then gives loss at most $D$.
+
+If the inequality fails, choose $\lambda$ strictly between the essential infimum on the right and the essential supremum on the left. On a positive-measure set, $(F-\lambda w)/w$ is strictly greater than $D/(\rho w)$. On another it is strictly less than $-D/(\rho w)$. Use a positive constant error on the first set and a negative one on the second, with their ordinary masses equal in magnitude. The paired loss is strictly larger than $D/\rho$ times the reciprocal cost. Scaling to budget $\rho$ defeats the original gap. A negative $D$ already fails for the zero error. [Terence Tao, notes on the $L^1$–$L^\infty$ pairing](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
+
+On $Q_*=\delta_1+\delta_3$ with $q=1$ and $t=2$, the hinge difference is $0$ and $1$ at the two atoms. With ordinary mass conservation write $e(1)=-a$ and $e(3)=a$. The reciprocal cost is $4|a|/3$ and the loss is $a/3$, so the sharp loss is $\rho/4$. A zero carrier makes every residual identically zero. At budget zero, the test reduces to ordinary minimization on the band.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
