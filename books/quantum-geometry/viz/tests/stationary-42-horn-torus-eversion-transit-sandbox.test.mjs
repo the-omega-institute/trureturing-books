@@ -1,0 +1,263 @@
+import { isDeepStrictEqual } from 'node:util';
+import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
+
+const BOOK = 'quantum-geometry';
+const ID = 'stationary-42-horn-torus-eversion-transit-sandbox';
+const PRESETS = [
+  'horn-torus-eversion-fountain-2730',
+  'binary-2cubed-screen-vs-phase-fibers',
+  'proper-time-throat-flux-and-dwell-dilation',
+  'blackhole-63mode-eversion-and-page-turnover',
+  'metastable-ion-precession-and-collimated-decay-ray',
+];
+const T = await session();
+const { page, check } = T;
+const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
+  JSON.stringify({ actual, expected }).slice(0, 350));
+
+await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
+await T.goto(BOOK, ID, '?lang=en');
+await settle(page);
+for (const lang of ['zh', 'en']) {
+  const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
+    anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
+  equal(lang + ' drawer links', links, [
+    ['§39.18', `../../${lang}/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html`],
+    ['A206', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
+  ]);
+}
+const noSection = page.locator('#drawer a[data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"]');
+equal('drawer cites the no-section theorem', await noSection.allTextContents(), ['no_continuous_global_section']);
+const audit = await page.evaluate(() => EVERSION42_DEBUG.audit);
+
+// Digits are high axis first. Form each six-cycle explicitly, then fill the
+// product of noncentral addresses independently of the throat rule.
+const words = Array.from({ length: 64 }, (_, i) => i);
+const quads = w => w.toString(4).padStart(3, '0');
+const permute = (w, image) => parseInt([...quads(w)].map(c => image[c]).join(''), 4);
+const next = words.map(w => permute(w, '1320'));
+const flip = words.map(w => permute(w, '3120'));
+const heads = words.slice(43);
+const rays = heads.map(w => [w, next[w], next[next[w]]]);
+const cycle = triad => [...triad.map(w => 2688 + w), ...triad.map(w => w * 64 + 42)];
+const edges = [];
+for (const a of words) for (const b of words) edges[64 * a + b] = next[a] * 64 + next[b];
+for (const ray of rays) {
+  const path = cycle(ray);
+  path.forEach((p, i) => { edges[p] = path[(i + 1) % 6]; });
+}
+equal('Ω rotates exactly the three noncentral phases', audit.rotations, next);
+equal('Klein flip exchanges 0 and 3 on every axis', audit.flips, flip);
+equal('42 is fixed by both permutations', [audit.rotations[42], audit.flips[42]], [42, 42]);
+equal('21 projective triads partition the 63 noncentral words', audit.rays, rays);
+equal('All 4096 successors match the product and the explicit six-cycles', audit.transitions, edges);
+equal('All 4096 transitions are reversible', new Set(audit.transitions).size, 4096);
+const counts = {};
+for (const [i, first] of audit.transitions.entries()) {
+  let j = first, length = 1;
+  while (j !== i && length <= 6) { j = audit.transitions[j]; length++; }
+  counts[length] = (counts[length] || 0) + 1;
+}
+equal('Minimal period census over individual states', counts, { 1: 1, 3: 3969, 6: 126 });
+equal('Orbit multiplicities', audit.periods, { 1: 1, 3: 1323, 6: 21 });
+const groups = Array.from({ length: 8 }, (_, i) =>
+  words.filter(w => parseInt(quads(w).replace(/[01]/g, '0').replace(/[23]/g, '1'), 2) === i));
+equal('Binary projection groups all 64 words', audit.fibers, groups);
+const diagonal = w => /^[03]{3}$/.test(quads(w));
+const addresses = edges.map((_, i) => i);
+equal('All outward channels cross from diagonal to shell', audit.outgoing,
+  addresses.filter(i => diagonal(Math.floor(i / 64)) && !diagonal(i % 64)));
+equal('All inward channels cross from shell to diagonal', audit.incoming,
+  addresses.filter(i => !diagonal(Math.floor(i / 64)) && diagonal(i % 64)));
+
+// Construct the dwell schedule by repeating address codes, without a clock counter.
+const crossings = [[3, 6, 9, 12, 15, 18], [6, 9, 15, 18], [9, 12], [18]];
+for (const [i, d] of [0, 1, 2, 5].entries()) {
+  const c = audit.clocks[i];
+  const schedule = cycle(rays[0]).flatMap((pair, k) => Array(k < 3 ? 1 + d : 1).fill(pair));
+  const beats = crossings[i];
+  equal('d=' + d + ' fixed history never enters the throat', c.fixed,
+    Array(19).fill({ pair: [42, 42], ticks42: 0, dwell: 0, transit: false }));
+  equal('d=' + d + ' all 18 transitions including dwell and transits', c.flow,
+    Array.from({ length: 19 }, (_, t) => {
+      const at = t % schedule.length, p = schedule[at];
+      return { pair: [Math.floor(p / 64), p % 64], ticks42: beats.filter(k => k <= t).length,
+        dwell: at - schedule.indexOf(p), transit: beats.includes(t) };
+    }));
+}
+
+const wordHex = addresses => '0x' + addresses.reduce((sum, w) => sum + 2n ** BigInt(w), 0n)
+  .toString(16).toUpperCase().padStart(16, '0');
+const payload = w => Math.floor(Number.parseInt('123452789ABCDEF0'[15 - Math.floor(w / 4)], 16) / 2 ** (w % 4)) % 2;
+for (let k = 0; k <= 21; k++) {
+  const inside = rays.slice(k).flat(), outside = rays.slice(0, k).flat();
+  equal('Burst ' + k + ' conserves all modes and recovers every bit', audit.bursts[k], {
+    core: wordHex(inside), ext: wordHex(outside.map(w => flip[w])),
+    info: wordHex(inside.filter(payload)), infoExt: wordHex(outside.filter(payload).map(w => flip[w])),
+    inside: 63 - 3 * k, outside: 3 * k, matching: 64, recovered: '0x123452789ABCDEF0',
+  });
+}
+equal('Full evaporation leaves the pivot bit empty', audit.bursts[21].ext, '0xFFFFFBFFFFFFFFFF');
+equal('Asymmetric payload is everted exactly', audit.bursts[21].infoExt, '0x07FD12EC53B942A8');
+equal('Stable closed shell has zero leakage', audit.ions[21],
+  Array(7).fill({ core: 21, anisotropy: 0, throat: false, ray: null }));
+equal('Precession, throat occupancy and collimated emission', audit.ions[43],
+  [43, 46, 58, 63, 63, 63, 63].map((core, i) => ({
+    core, anisotropy: i < 3 ? 2 : 0, throat: i === 3, ray: [58, 10, 26][i - 4] ?? null,
+  })));
+check('Emitted positions share the (2,2) transverse coordinates', audit.ions[43].slice(4).every(s => s.ray % 16 === 10));
+
+// Check both throat flags even for rays outside the displayed +Z path.
+const decay = await page.evaluate(({ words, next }) => {
+  const outputs = new Set();
+  let triples = 0, mismatch = null;
+  for (const core of words) for (const throat of [false, true]) for (const ray of [null, ...words]) {
+    const input = { core, throat, ray };
+    const result = EVERSION42_DEBUG.stepIonDecay42(input);
+    const actual = [result.core, result.throat, result.ray];
+    const expected = ray !== null ? [core, throat, next[ray]] :
+      throat ? [core, false, 58] : core === 58 ? [63, true, null] :
+      [(core % 16) * 4 + Math.floor(core / 16), false, null];
+    if (actual.some((v, i) => v !== expected[i])) mismatch ??= { input, actual, expected };
+    outputs.add(JSON.stringify(actual));
+    triples++;
+  }
+  return { triples, distinct: outputs.size, mismatch };
+}, { words, next });
+equal('Ion relaxation on the full product including nonempty rays', decay,
+  { triples: 8320, distinct: 8256, mismatch: null });
+
+const state = () => page.evaluate(() => EVERSION42_DEBUG.state);
+const marks = () => page.evaluate(() => TRV.solids[0].marks().filter(m => m.kind === 'bead').map(m => m.key));
+const read = (...ids) => page.evaluate(ids => ids.map(id => document.getElementById(id)?.textContent), ids);
+async function choose(i) {
+  await page.evaluate(id => {
+    document.querySelector('[data-preset="' + id + '"]').click();
+    TRV.kit.pause();
+    document.querySelector('#rew').click();
+  }, PRESETS[i]);
+  await settle(page);
+}
+async function select(id, n) {
+  await page.selectOption('#' + id, String(n));
+  await settle(page);
+}
+async function slide(id, n) {
+  await page.locator('#' + id).evaluate((el, value) => {
+    el.value = value;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, n);
+  await settle(page);
+}
+async function click(id) {
+  await page.click('#' + id);
+  await settle(page);
+}
+const initial = await page.evaluate(() => ({ ...TRV.solids[0].cam }));
+await page.focus('#stage');
+await page.keyboard.press('d');
+await settle(page);
+check('Keyboard rotation changes the projected view', await page.evaluate(yaw => TRV.solids[0].cam.yaw !== yaw, initial.yaw));
+await click('resetView');
+equal('Reset camera', await page.evaluate(() => ({ ...TRV.solids[0].cam })), initial);
+await click('infoBtn');
+equal('Eight structural anchors and fourteen general theorems', await page.evaluate(() =>
+  ['axiomLinks', 'generalLinks'].map(id => document.querySelectorAll('#' + id + ' [data-lean-gid]').length)), [8, 14]);
+await click('closeInfo');
+await select('seed', 42);
+await slide('lam', 5);
+equal('Stationary focus survives stepping', await read('pair', 'stationary'), ['(42, 42)', '2730 · 0xAAA']);
+for (const [seed, path] of [[43, [2731, 2728, 2729, 2794, 2602, 2666, 2731]], [58, [2746, 2698, 2714, 3754, 682, 1706, 2746]]]) {
+  await select('seed', seed);
+  for (const [t, p] of path.entries()) {
+    if (t) await click('step');
+    equal('Pair from ' + seed + ' at beat ' + t, await read('pair'), ['(' + Math.floor(p / 64) + ', ' + p % 64 + ')']);
+  }
+}
+equal('All 21 fibers have moving beads', (await marks()).filter(k => k?.startsWith('ray-')).length, 21);
+await click('rew');
+equal('Rewind restores the chosen pair', (await state()).t, 0);
+await choose(1);
+equal('Collapsed screen has eight sites', await read('sites'), ['8']);
+equal('Eight visible voxel beads', (await marks()).length, 8);
+for (const [g, fiber] of groups.entries()) {
+  await select('voxel', g);
+  equal('Inspect voxel ' + g, await read('preimage'), [fiber.join(' · ')]);
+}
+await slide('alpha', 0.5);
+equal('Morph and rail agree at half spacing', (await state()).t, 0.5);
+await slide('lam', 1);
+equal('All positions separated and all channels counted', await read('sites', 'outgoing', 'incoming'), ['64', '448', '448']);
+equal('64 physical beads in the lattice', (await marks()).length, 64);
+await choose(2);
+await slide('lam', 18);
+for (const [i, d] of [0, 1, 2, 5].entries()) {
+  await select('load', d);
+  equal('Clock readouts and crossings at load ' + d, await read('frozen', 'ticks', 'beats'),
+    ['0', String(crossings[i].length), crossings[i].join(' · ')]);
+}
+await choose(3);
+for (const [k, balance] of [[0, '63 : 0'], [10, '33 : 30'], [11, '30 : 33'], [21, '0 : 63']]) {
+  await slide('burst', k);
+  equal('Burst ' + k + ' rendered counts', await read('balance', 'sum', 'recovery'), [balance, '63', '64 / 64']);
+  equal('Burst ' + k + ' exterior geometry', (await marks()).filter(k => k?.startsWith('out-')).length, 3 * k);
+}
+await choose(4);
+for (let t = 0; t <= 6; t++) {
+  await slide('lam', t);
+  equal('Ion display at t=' + t, await read('parent', 'throat', 'ray'),
+    [String([43, 46, 58, 63, 63, 63, 63][t]), t === 3 ? 'Yes' : 'No', ['58', '10', '26'][t - 4] ?? '∅']);
+}
+await select('ion', 21);
+equal('No leakage from the stable comparison', await read('anisotropy', 'leak', 'ray'), ['0', '0', '∅']);
+await page.click('[data-lang-set=zh]');
+await settle(page);
+equal('Language switch preserves the stable state', await read('throat', 'parent'), ['否', '21']);
+await page.click('[data-lang-set=en]');
+await settle(page);
+equal('English controls return without Chinese residue', await cjkLeftovers(page), []);
+
+const stills = [['pair', '(42, 40)'], ['sites', '64'], ['ticks', '4'], ['balance', '30 : 33'], ['ray', '10']];
+for (const [i, preset] of PRESETS.entries()) {
+  const still = await openStill(T, BOOK, ID, preset, 'en');
+  const [id, value] = stills[i];
+  equal('Still frame for ' + preset, await still.locator('#' + id).textContent(), value);
+  const phone = await T.open(BOOK, ID, '?lang=zh&preset=' + preset, { viewport: { width: 390, height: 844 } });
+  await settle(phone);
+  for (const [lang, view] of [['en', still], ['zh', phone]]) {
+    if (i === 0) {
+      const note = await view.locator('#presetNote').textContent();
+      check(lang + ' the central pinch is a separate model assumption',
+        note.includes('S³ \\ {p_∞} → ℝ³') && note.includes('R > r') && note.includes('MODEL') && note.includes('R = r'));
+    }
+    if (i === 4) {
+      const detail = await view.locator('#detail').textContent();
+      check(lang + ' the drawer reports the ion census and ray rule',
+        detail.includes('8,320') && detail.includes('8,256') && detail.includes('r ↦ R_ω(r)'));
+    }
+  }
+  await still.context().close();
+  equal('No mobile overflow for ' + preset, await overflowX(phone), 0);
+  const layout = await phone.evaluate(() => {
+    const rect = s => document.querySelector(s).getBoundingClientRect();
+    const cv = document.querySelector('#stage canvas.solid-gl') || document.querySelector('#cv');
+    const temp = document.createElement('canvas');
+    temp.width = 100;
+    temp.height = 120;
+    const ctx = temp.getContext('2d');
+    TRV.kit.flush();
+    ctx.drawImage(cv, 0, 0, 100, 120);
+    const pixels = ctx.getImageData(0, 0, 100, 120).data;
+    return {
+      below: rect('.strip').top >= rect('#stage').bottom,
+      hero: document.querySelectorAll('#readouts .key').length,
+      count: document.querySelectorAll('#readouts dd').length,
+      drawn: pixels.some((v, j) => j % 4 === 3 && v > 50),
+    };
+  });
+  check('Mobile canvas, timeline and readout budget for ' + preset,
+    layout.below && layout.hero === 1 && layout.count <= 6 && layout.drawn, JSON.stringify(layout));
+  await phone.context().close();
+}
+check('No browser errors', !T.errors.length, T.errors.join('\n'));
+await T.finish();

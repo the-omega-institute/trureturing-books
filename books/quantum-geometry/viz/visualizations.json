@@ -18226,6 +18226,138 @@
       "capture_lock": "links"
     },
     {
+      "id": "stationary-42-horn-torus-eversion-transit-sandbox",
+      "code": "OMEGA//EVERSION-42",
+      "title": "不动的 42 与角环面翻转",
+      "title_en": "Stationary 42 and horn-torus eversion",
+      "summary": "跟随一条纤维穿过 42，展开相位，比较驻留时钟，追踪 63 个模式和一束衰变射线。",
+      "summary_en": "Follow one fiber through 42, separate the phases, compare dwell clocks and trace 63 modes and a decay ray.",
+      "path": "stationary-42-horn-torus-eversion-transit-sandbox/",
+      "thumbnail": "stationary-42-horn-torus-eversion-transit-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.18",
+      "presets": [
+        "horn-torus-eversion-fountain-2730",
+        "binary-2cubed-screen-vs-phase-fibers",
+        "proper-time-throat-flux-and-dwell-dilation",
+        "blackhole-63mode-eversion-and-page-turnover",
+        "metastable-ion-precession-and-collimated-decay-ray"
+      ],
+      "preset_titles": {
+        "horn-torus-eversion-fountain-2730": {
+          "zh": "不动的喉口",
+          "en": "A stationary throat"
+        },
+        "binary-2cubed-screen-vs-phase-fibers": {
+          "zh": "展开相位纤维",
+          "en": "Unfold the phase fibers"
+        },
+        "proper-time-throat-flux-and-dwell-dilation": {
+          "zh": "驻留与固有时",
+          "en": "Dwell and proper time"
+        },
+        "blackhole-63mode-eversion-and-page-turnover": {
+          "zh": "黑洞内外翻转",
+          "en": "Page turnover"
+        },
+        "metastable-ion-precession-and-collimated-decay-ray": {
+          "zh": "进动与准直衰变",
+          "en": "A collimated decay ray"
+        }
+      },
+      "tags": [
+        "角环面",
+        "相位纤维",
+        "固有时",
+        "位板"
+      ],
+      "tags_en": [
+        "Horn torus",
+        "Phase fibers",
+        "Proper time",
+        "Bitboards"
+      ],
+      "theory": [
+        {
+          "label": "§39.15",
+          "label_en": "§39.15",
+          "href": "../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html",
+          "href_en": "../en/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "fractal-isomorphic-hierarchy-1to2-renormalization-sandbox",
       "code": "OMEGA//FRACTAL-HIERARCHY",
       "title": "ChairTile64 分形同构层级与 1:2 重整化",
