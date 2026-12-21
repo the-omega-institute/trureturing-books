@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import {
   cjkLeftovers, openStill, playsAfter, prepareStill, routeLocalFonts, session, settle,
-  stageFirstChecks, stageView, STILL, stillQuery
+  stageFirstChecks, stageView, STILL, stillQuery, until
 } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
@@ -94,7 +94,7 @@ async function arithmetic() {
     const images = words.every(d => {
       const a = api.landauer(d, false), b = api.landauer(d, true);
       return a.size === 64 && a.pairs === 0 && a.lost === 0 && b.size === 32 && b.pairs === 32 && b.lost === 1 &&
-        words.every(x => a.image[x] === rotations[x ^ d] && b.image[x] === x - x % 2);
+        words.every(u => a.image[u] === rotations[u ^ d] && b.image[u] === 2 * Math.floor(u / 2));
     });
     const timing = words.every(d => {
       const w = d.toString(2).split('1').length - 1;
@@ -128,8 +128,30 @@ async function arithmetic() {
       { first: [i ? 59 : 43], hits, actual: { common: 64, hits, directions: 8 } });
   }
   check('Landauer 64 images vs 32 two-to-one pairs for every rewrite', r.images);
+  const reset = await page.evaluate(() => window.FEISTEL12_DEBUG.landauer(0, true).image);
+  const all = Array.from({ length: 64 }, (_, u) => u);
+  const even = all.filter(u => u % 2 === 0);
+  eq('Reset fixes every even input', even.map(u => reset[u]), even);
+  for (const inputs of [even, all]) {
+    const outputs = inputs.map(u => reset[u]);
+    const hIn = entropy(inputs), hOut = entropy(outputs);
+    // For a deterministic reset, H(input | output) = H(input) - H(output).
+    eq('Uniform reset on ' + inputs.length + ' inputs: image size, H_in, H_out, lost bits',
+      [new Set(outputs).size, hIn, hOut, hIn - hOut], inputs === even ? [32, 5, 5, 0] : [32, 6, 5, 1]);
+  }
   check('Proper-time Hamming divisor for all 64 masks', r.timing);
   check('Every six-tick history uses the written gate', r.histories);
+}
+
+function entropy(samples) {
+  const counts = new Map();
+  for (const x of samples) counts.set(x, (counts.get(x) || 0) + 1);
+  let bits = 0;
+  for (const count of counts.values()) {
+    const p = count / samples.length;
+    bits -= p * Math.log2(p);
+  }
+  return bits;
 }
 
 async function controlLabels(p, lang, action) {
@@ -163,12 +185,17 @@ async function controlLabels(p, lang, action) {
 async function initialControls() {
   for (const [lang, play, pause] of [['en', 'Play', 'Pause'], ['zh', '播放', '暂停']]) {
     await T.goto(BOOK, ID, '?lang=' + lang);
+    const initial = await state(page);
+    eq(lang + ' standalone opens paused at the declared still', [initial.card, initial.delta, initial.playing],
+      [cards[0], Number(await page.getAttribute(preset(0), 'data-still')), false]);
     await controlLabels(page, lang, play);
     await page.click('#play');
     await controlLabels(page, lang, pause);
     await page.click('#play');
     await controlLabels(page, lang, play);
   }
+  check('Picking a card starts playback without pressing Play', await playsAfter(page, () => page.click(preset(1))));
+  await pause(page);
 }
 
 // Publication captures fill the viewport. Live captures include only the stage.
@@ -446,6 +473,14 @@ async function interactions() {
     [document.body.dataset.vizId, [...document.querySelectorAll('[data-preset]')].map(el => el.dataset.preset)]),
     [ID, entries[0]?.presets]);
   for (const lang of ['zh', 'en']) {
+    const edition = new URL('../../' + lang + '/', import.meta.url);
+    const chapter = 'ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md';
+    const section = await readFile(new URL(chapter, edition), 'utf8');
+    const ledger = await readFile(new URL('appendix-a-s03-verbatim-ledger.md', edition), 'utf8');
+    const row = ledger.split('\n').find(line => line.startsWith('| **A211**'));
+    const anchor = 'feistel-dof-12-full-lab';
+    check(lang + ' A211 links to the full §38.53 lab', row?.includes('](' + chapter + '#' + anchor + ')') &&
+      section.split('<a id="' + anchor + '"></a>')[1]?.trimStart().startsWith('::: {.viz src="' + ID + '" height='));
     await click('[data-lang-set="' + lang + '"]');
     eq(lang + ' standalone breadcrumb', await page.locator('header.top .crumb[href="../"]:visible').allInnerTexts(),
       [lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
@@ -682,6 +717,10 @@ async function devices() {
   }
   const fig = await T.open(BOOK, ID, '?embed=1&lang=en&preset=' + cards[3], { viewport: { width: 390, height: 500 } });
   await settle(fig);
+  check('Visible cited figure plays past its still', await until(fig, () => {
+    const s = window.FEISTEL12_DEBUG.state;
+    return s.playing && s.delta > 27;
+  }));
   await heat(fig, 'Direct figure load');
   await fig.context().close();
   const cover = await T.open(BOOK, ID, '?thumb=1', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });

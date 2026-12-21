@@ -442,7 +442,8 @@ function summarize() {
         ['6–11 · u′', inner + ' · 6 bit', 'v'],
         [L('内部选择', 'Private choices'), lock.legal, 'v'],
         [verdict, 'p′ = ' + past3Of(data.candidate) + (lock.accepted ? ' = ' : ' ≠ ') + n, lock.accepted ? 'wide' : 'wide m']
-      ], L('过去无自由位。边界输入决定公开的三位，观察者只改写内部六位。', 'The past has no free bits. The boundary accounts for three public bits. The observer can rewrite six private bits.'),
+      ], L('静态 3 位空间快照隐藏了 512 个微态（9 位）。沿连续因果轨迹，历史和边界通量给定后，观察者只能用 6 个私有位选择 64 个后继态之一。',
+        'A static 3-bit spatial snapshot hides 512 microstates (9 bits). Along a continuous causal path, fixed history and boundary flux leave 64 privately writable successors (6 bits).'),
       'u′ = R₄₂(' + u + ' ⊕ ' + delta + ') = ' + inner);
   } else if (card === WIRE) {
     const forward = seed + ' → ' + next, back = next + ' → ' + data.back;
@@ -521,7 +522,8 @@ const paint = kit.painter(() => {
   trend();
 }, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), ...camera, onChange: paint });
-let inView = !TRV.embed || !window.IntersectionObserver;
+const embeddedLab = TRV.embed && !TRV.figure;
+let inView = !embeddedLab || !window.IntersectionObserver;
 let resume = false;
 const clock = kit.clock({
   range: $('lam'), rangeStep: 1, label: $('tau'), play: $('play'), max: 63, rate: 6,
@@ -532,8 +534,8 @@ const clock = kit.clock({
     if (state.delta !== Math.round(t)) render(Math.round(t));
   }
 });
-// One observer covers every card. Explicit seeks cancel deferred playback.
-if (TRV.embed && window.IntersectionObserver) {
+// In a scrolling lab the reader can pick a card while its stage is offscreen.
+if (embeddedLab && window.IntersectionObserver) {
   new IntersectionObserver(entries => {
     inView = entries.at(-1).intersectionRatio >= .5;
     if (!inView && clock.playing) {
@@ -743,7 +745,7 @@ const cards = kit.cards($('presets'), {
     reset(opening ? 0 : 220);
     seek(presets[card].still);
     localize();
-    if (!TRV.still && !TRV.reduceMotion && (!opening || TRV.figure)) {
+    if (!opening && !TRV.still && !TRV.reduceMotion) {
       if (inView) clock.play();
       else resume = true;
     }
@@ -753,6 +755,7 @@ const cards = kit.cards($('presets'), {
 kit.keys(Object.fromEntries(Object.keys(presets).map((id, i) => [String(i + 1), () => cards.pick(id)])));
 TRV.onLang(localize);
 cards.pick(cards.initial(RACK));
+if (TRV.figure && !TRV.still && !TRV.reduceMotion) kit.autoplay(clock, stage);
 window.TRV_THUMB = async () => {
   cards.pick(RACK);
   await kit.ready();
