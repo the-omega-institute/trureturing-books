@@ -427,3 +427,145 @@ $$
 \ge\frac{(\Delta L)^3}{2\mathcal T^2}.
 $$
 The equality is integration by parts and the final estimate is Hölder's inequality. In particular a bound $A$ on the absolute tangential acceleration of each route gives $\|H\|_\infty\ge(\Delta L)^3/(4A\mathcal T^3)$ for absolutely continuous speeds. If instead the set of times on which $w>0$ is the union of at most $J$ intervals up to null sets, then $\int p_+\le2J\|H\|_\infty$. On that set $\int w\ge\Delta L$, so Cauchy–Schwarz gives $\int p_+\ge(\Delta L)^2/(2\mathcal T)$. This yields $\|H\|_\infty\ge(\Delta L)^2/(4J\mathcal T)$. These lower bounds apply irrespective of the position tolerance and use the actual lengths of the two itineraries.
+
+### Common rays for both intrinsic join orders {#ou-rh-waist-one-join-common-ray}
+
+Fix the thin middle-axis configuration with $\beta=\alpha^3/(2\sqrt2)$ and positive middle height. Write $D$ for the double-join rotation and $S_{\rm w},S_{\rm h}$ for the waist-first and height-first single-join rotations with the matching reflection. Both single-join routes can attain the prescribed reset clock, exact common total proper time, and the sharp simultaneous position error $(\lambda+o(1))\beta$. The two relative rotation axes tend to the incoming and outgoing long-leg directions. Thus a ray can be preserved for either comparison individually. A single ray retained for both incurs a sharp worst-case vector discrepancy.
+
+#### Relative axes and sharp ray discrepancies
+
+Use the common chord frame $(n,u,m)$ of the signed-return calculation and let $U=w\mathbf v$ denote the weighted Spin vector. Let $d\sim\alpha\beta/(4\sqrt2)$ be the prescribed axial gap, set $C=1/96+A_0/(4\sqrt2)$ as in the intrinsic comparison, and put $d_{\rm B}=d-C\alpha^3\beta$. The whole-route position bound forces the matching reflection and $\delta=o(\beta/\alpha)$ at the sharp position coefficient. In either order the axial gap is $d_{\rm B}+o(\alpha^3\beta)$, and the transverse norm differs from this by $-2d\delta+o(\alpha^3\beta)=o(\alpha^3\beta)$. The radial component along $m$ is $O(d\beta/\alpha)$. The sign of the transverse component along $u=m\times n$ follows from the one-join signed formulas. Consequently the projections of $U_D-U_S$ to $m^\perp$ are
+$$
+ d_{\rm B}(n+u)+o(\alpha^3\beta)\quad\text{and}\quad
+ d_{\rm B}(n-u)+o(\alpha^3\beta)
+$$
+for the waist-first and height-first orders respectively. These estimates hold uniformly on shrinking split windows $\delta=o(\beta/\alpha)$.
+
+For the inverse-carried ray use the relative rotation $D S^{-1}$. Its positive-scalar lift has vector part
+$$
+ z_S=(U_D-U_S)+\overline{\mathbf v}\times(U_D-U_S)+O(\alpha^4d),\qquad
+ \overline{\mathbf v}=\tfrac12(\mathbf v_D+\mathbf v_S)
+                    =-\alpha^2m/4+o(\alpha^2).
+$$
+This follows from the quaternion product and $w_D,w_S=1+O(\alpha^4)$. The cross term is a common infinitesimal rotation to the needed order. In particular $|z_S|=\sqrt2d_{\rm B}+o(\alpha^3\beta)$ in both orders, and their axis lines converge to $E_1$ and $E_3$, respectively. For small positive $\alpha$ the axes are distinct and both angles lie in $(0,\pi/3)$. By the closed-subgroup classification of $SO(3)$, rotations of these angles in a proper infinite closed subgroup or a cyclic or dihedral subgroup must share an axis. The smallest nonzero rotation angle among the finite polyhedral groups is $2\pi/5$. Therefore the two relative rotations generate a dense subgroup of $SO(3)$. A closed right-compatible relation identifying $D$ with both single-join orders has both relative rotations in its identity class. Right compatibility makes that class a subgroup, and closedness then gives the full rotation group.
+
+For two nonidentity relative rotations let their axis lines make the acute or right angle $\gamma$ and let their vector chord scales be $\ell_i=2|z_i|$. The exact minimum over unit retained rays of the larger inverse-transport difference is
+$$
+ \frac{\ell_1\ell_2\sin\gamma}
+ {\sqrt{\ell_1^2+\ell_2^2+2\ell_1\ell_2\cos\gamma}} .
+$$
+Each error equals $\ell_i$ times the sine of the unoriented angle to its axis. The line-angle triangle inequality bounds the sum of the two angles below by $\gamma$. In the shorter sector between the axes, equalizing the weighted sines at angles $\theta$ and $\gamma-\theta$ attains the lower bound. Solving the equality gives the displayed value. For the two sharp-position branches the axis inner product is $o(\alpha^2)$ because the same infinitesimal rotation acts on $n+u$ and $n-u$, and the first radial corrections are perpendicular to both. Hence the best common retained ray has worst-case discrepancy $2d_{\rm B}+o(\alpha^3\beta)$. One attaining ray to this order is the chord $n$ rotated by the infinitesimal rotation vector $-\alpha^2m/4$. To separate the double route from either single route, the height ray $m$ attains the sharp uniform vector gap $2\sqrt2d_{\rm B}+o(\alpha^3\beta)$. Its upper bound is the operator gap of either balanced witness.
+
+For a scalar self-correlation $k\cdot Rk$, the leading gaps with either inverse or forward transport are $-\alpha^2d\,k_m(k_n\pm k_u)+o(\alpha^2d)$. This follows from the symmetric quaternion rotation formula and the mean vector $-\alpha^2m/4$. The greatest guaranteed absolute gap is $\alpha^2d/2+o(\alpha^2d)$, since $|k_m|\min(|k_n+k_u|,|k_n-k_u|)\le1/2$. The ray $(m+n)/\sqrt2$ attains it with the same sign in both comparisons.
+
+#### One prime address with a registered chord
+
+Use RH as input for the same two-beat raw protocol, with the chord as the registered third axis and an unknown common roll. At an address with row $r=(r_\perp,r_z)$, the odd reading gap is $2|r\cdot(U_D-U_S)|$. For each order, varying the roll makes its transverse contribution fill an interval of radius $\|r_\perp\|G$ with $G=\|(U_D-U_S)_\perp\|$. The least odd gap over the roll is therefore $2(|r_z|z-\|r_\perp\|G)_+$, where $z=(U_D-U_S)_z$ and $x_+=\max(x,0)$. In either sharp-position branch $z,G=d_{\rm B}+o(\alpha^3\beta)$. The maximum of the two raw gaps at that address differs from the odd gap by the absolute even difference, which is $O(\alpha^2d)$. Consequently the guaranteed leading gap for either protocol and both orders is $2d(|r_z|-\|r_\perp\|)_++o(d)$. [Certified actual-zero rows and trace convention](appendix-g-matched-clock-prime-readouts.md#inversion-odd-traces-at-actual-zeros)
+
+The first address with a positive leading coefficient is $7$, whose row is the signed axial unit vector. Address $142$ is the first with the maximal guaranteed gap, $4d_{\rm B}+o(\alpha^3\beta)$. Its row is the doubled axial unit vector up to sign, with zero even part. Indeed every row with $|r_z|=2$ has that form, and each row with $|r_z|\le1$ has guaranteed gap at most $2d+o(d)$. The address can thus be fixed before the single-join order and common roll are known.
+
+#### Prime panels under arbitrary common registration
+
+Suppose the same unknown rotation registers both compared returns, without fixing the chord. For a prefix let $K_N$ be the maximum squared norm of a vector satisfying $|r_j\cdot x|\le1$ for every retained row, with $K_N=\infty$ if the rows have rank below three. The smallest maximum odd gap over registrations is exactly $2\|U_D-U_S\|/\sqrt{K_N}$ for either order. The common rotation moves the difference over its entire sphere, and a farthest point of the row polytope gives the minimizing direction. The $O(\alpha^2d)$ even error gives the same leading term for the raw panel. Three independent rows are necessary for a positive leading coefficient. The first five actual addresses include such a triple, at $1,2,5$, and the first four have rank two.
+
+From address $142$ onward the doubled coordinate rows and the signed corners give $K_N=1/2$. Indeed their constraints give $\|x\|_\infty\le1/2$ and $\|x\|_1\le1$, which imply $\|x\|^2\le1/2$. The point $(1/2,1/2,0)$ satisfies every row of the full gate family. This gives the guaranteed odd gap $4d_{\rm B}+o(\alpha^3\beta)$. The raw panel has the same second-order expansion. To attain it choose the common registration with $U_D-U_S$ parallel to $(1,1,0)$ and $\overline{\mathbf v}$ in the first two coordinate directions. Then $\overline{\mathbf v}_1+\overline{\mathbf v}_2=o(\alpha^2)$. The active odd rows have $|r_1+r_2|=2$. A doubled row has zero even part, and a scalar factor in a gate leaves an even term proportional to $w^2$, whose difference is $o(\alpha^2d)$. If both factors are half units, an active row forces the first two imaginary signs of each factor, after dividing by its scalar sign, to agree. Their dot products with $\overline{\mathbf v}$ are therefore $o(\alpha^2)$. The difference of the quadratic even terms is again $o(\alpha^2d)$ by expanding about the mean. A pure coordinate factor paired with a half unit has only one row coefficient of magnitude one, so it cannot be active. The other rows have a leading gap strictly below the doubled rows. This verifies the upper bound for the complete raw panel and all its prefixes from $142$ onward.
+
+#### One common finite clock record for the three routes
+
+At the balanced splits both single waypoints have angular projection within $o(\beta)$ of the double join's angular corner. Match the three arclengths linearly on the incoming and outgoing pieces and hold both single routes at their waypoints during the double middle piece. On each long leg, body arclength per unit angle is $\mu+O(\beta^2/\alpha^2)$ by the sectional graph estimate. Switching from angular fractions to arclength fractions therefore changes positions by $O(\beta^2/\alpha)=o(\beta)$. The latitudes throughout lie in $[-o(\beta),\beta+o(\beta)]$, so this is a joint spatial coupling with pairwise error at most $(\lambda+o(1))\beta$. Give each piece duration $\mathcal T/3$ and mix each progress function with a fraction $\sigma/\alpha$ of its uniform traversal over the whole interval, where $\sigma=\beta\sqrt{\beta/\alpha}$. This costs $o(\beta)$ in position and gives positive travel on all pieces. The minimum middle-piece length is of order $\sigma$ and the maximum is of order $\beta$.
+
+On a piece of duration $t$, let $s_{\max}$ be the largest of the three travel lengths. Give all routes proper-time deficit $B=2t f(s_{\max}/t)$ on that piece, with $f(v)=1-\sqrt{1-v^2}$. For small spans $B$ is less than each length. This uses $B=O(\alpha^2)$ on the outer pieces and $B=O(\beta^2)=o(\sigma)$ in the middle. A length $s_i$ run at speed $g^{-1}(B/s_i)$, where $g(v)=f(v)/v$, can be completed within the piece since $B>t f(s_i/t)$. The speeds are $O(\alpha)$, since $g^{-1}(x)\le2x$ and $\beta^2/\sigma=o(\alpha)$. Partition each piece into arbitrarily fine cells with all prescribed observation times as cell boundaries. On a cell of duration $h$, cover $s_i h/t$ at the piece speed and rest for the unused time. Splitting the movement equally between the start and end of each cell gives first departure at $0$ and first arrival at $\mathcal T$. Each route incurs the same deficit $Bh/t$ in the cell, so all three proper times agree exactly at the prescribed times and at arrival. The maximum cell deficit bounds the between-observation discrepancy. The maximum cell progress bounds the spatial perturbation on each route. Both bounds tend to zero as the grid is refined. Thus the two distinct relative axes occur even when one double execution is compared with both single executions under a common finite clock record.
+
+### Early raw prime gaps under arbitrary common registration {#ou-rh-waist-one-join-early-raw}
+
+Use the sharp-position branches and let $M_N$ be the infimum over common $SO(3)$ registrations of the maximum absolute trace gap among the forward and inverse readings at the first $N$ positive zero addresses. The value for each single-join order satisfies
+$$
+\begin{aligned}
+M_1&=0,\\
+M_2=M_3=M_4&=\tfrac12\alpha^2d+o(\alpha^2d),\\
+M_5=M_6&=2\sqrt{2/5}\,d_{\rm B}
+  +\tfrac{3}{10}\sqrt{2/105}\,\alpha^2d+o(\alpha^2d).
+\end{aligned}
+$$
+The equalities within each range refer to the displayed precision. Thus two addresses suffice for a positive raw gap. Five are needed at the scale $d$. At five addresses the even part adds a strictly positive second-order correction to the odd minimax value.
+
+Let $V=U_D-U_S$, $\ell=\|V\|=\sqrt2d_{\rm B}+o(\alpha^2d)$ and $p=V/\ell$. Up to $o(\alpha^2)$ in the mean vector, write $\overline{\mathbf v}=(\alpha^2/4)m$ with unit $m\perp p$. Every such orientation is attainable to this accuracy by a common registration. The vector lift difference is $V+O(\alpha^4d)$. For the two gate factors write their integer coordinates as $(a_0,a)$ and $(b_0,b)$ in units of $1/4$. The even part of the raw trace is $(a_0b_0w^2+(a\cdot\mathbf v)(b\cdot\mathbf v))/4$. Since the leading difference of $w^2$ vanishes, the maximum of the two raw gaps at this address, divided by $2\ell$, is
+$$
+|r\cdot p|+\frac{\alpha^2}{32}
+  |(a\cdot m)(b\cdot p)+(a\cdot p)(b\cdot m)|+o(\alpha^2).
+$$
+The estimates are uniform over registrations. The address factors below are those obtained from the actual-zero phase signs with RH as input. [Trace convention and row certificate](appendix-g-matched-clock-prime-readouts.md#inversion-odd-traces-at-actual-zeros)
+
+At address $1$ the first factor is pure $y$. Rotate the plane containing both lift vectors into the $xz$ plane. Both raw traces at that address vanish for each route. For $2\le N\le4$, taking $p=e_3$ makes all odd gaps vanish. Any minimizing sequence must have $p$ within $O(\alpha^2)$ of $\pm e_3$, since the first two rows read the two transverse coordinates. At $p=e_3$ the bilinear expressions in the absolute value are $-8m_y$ and $8m_x$ at addresses $1,2$, and both vanish at $3,4$. As $m_x^2+m_y^2=1$ in the limiting plane, the smallest maximum even coefficient in the normalized gap is $1/(4\sqrt2)$. The nonnegative odd gaps give the lower bound. The unperturbed choice $p=e_3$, with $|m_x|=|m_y|=1/\sqrt2$, attains it to this order.
+
+Through address $6$ the nonzero rows up to sign are $e_1,e_2,e_1+e_2,e_1+e_2-e_3$. The farthest points of their unit-slab polytope are $\pm(1,0,2)$ and $\pm(0,1,2)$. Indeed the projection on the first two coordinates is the hexagon $|x|,|y|,|x+y|\le1$, and the third coordinate ranges from $x+y-1$ to $x+y+1$. Evaluating the squared norm at the hexagon vertices and these interval endpoints gives maximum $5$ and the stated points. Thus the odd minimizers are these directions divided by $\sqrt5$.
+
+At $p_*=(1,0,2)/\sqrt5$, the signed active rows with positive readout are $a_1=e_1$, $a_2=e_1+e_2$, $a_3=-e_1-e_2+e_3$, from addresses $2,4,5$. Their weighted mean with weights $(1,2,2)/5$ equals $p_*/\sqrt5$. The three restrictions to the tangent plane span it, and the positive weights put zero in the interior of their convex hull. The odd gap therefore grows at least linearly with angular distance near $p_*$. The other extremizers have the same property by exchange of $x,y$ or overall sign. Compactness and the $O(\alpha^2)$ even error localize every raw minimizer to $p=p_*+\alpha^2 h+O(\alpha^4)$ with bounded tangent $h$, using any one of the four extremizers and its local chart.
+
+For fixed $m$, write $b_i$ for the leading even coefficients in the normalized gap on the three active rows. Minimizing $\max_i(a_i\cdot h+b_i)$ over the tangent plane gives $(b_1+2b_2+2b_3)/5$. The weighted average is a lower bound. The differences of the three tangent restrictions span the plane, so one can equalize the three affine expressions. Here the signed active rows at $(0,1,2)/\sqrt5$ and their weights are obtained by swapping $x,y$, with address $1$ in place of $2$.
+
+At $(1,0,2)/\sqrt5$ put $m=(x,y,z)$, so $x=-2z$. The actual factors give $b_1=|y-7z|/(4\sqrt5)$, $b_2=|y-4z|/(4\sqrt5)$ and $b_3=0$. At $(0,1,2)/\sqrt5$ they give $b_1=|x-z|/(4\sqrt5)$, $b_2=|x-4z|/(4\sqrt5)$ and $b_3=0$, with $y=-2z$. Changing the overall sign of $p_*$ leaves the absolute coefficients unchanged. In either case the weighted coefficient has minimum $3/(20\sqrt{105})$. For the first case minimize $|y-7z|+2|y-4z|$ on $y^2+5z^2=1$. On each sign arc it is a positive linear form, whose minimum lies at an endpoint because its second derivative in circular angle is its negative. At $y=7z$ and $y=4z$ the values are $6/\sqrt{54}$ and $3/\sqrt{21}$. For the second case the corresponding values at $x=z$ and $x=4z$ are $6/\sqrt6$ and $3/\sqrt{21}$. The minimum is attained by cancelling the even term at address $4$ and tilting the difference direction by the optimal tangent shift. Multiplication by $2\ell$ yields the raw expansion.
+
+### Second-order raw gaps at all full-rank prime prefixes {#ou-rh-waist-one-join-all-raw-prefixes}
+
+Use the same common $SO(3)$ registration and sharp-position branches. For $N\ge5$ let $K_N$ be the squared radius of the odd unit-slab polytope, and let $R_N$ be the squared radius obtained from the even forms below. For either single-join order the raw gap is
+$$
+M_N=2\sqrt{2/K_N}\,d_{\rm B}
+  +\frac{\alpha^2d}{\sqrt{2K_NR_N}}+o(\alpha^2d),
+$$
+where $R_N=\infty$ gives zero second-order term beyond the use of $d_{\rm B}$. The coefficients for every full-rank prefix are
+
+| $N$ | $K_N$ | $R_N$ |
+| --- | --- | --- |
+| $5$–$6$ | $5$ | $175/3$ |
+| $7$–$8$ | $3$ | $9/2$ |
+| $9$ | $3$ | $63/32$ |
+| $10$–$11$ | $3$ | $9/8$ |
+| $12$ | $3$ | $1/2$ |
+| $13$–$15$ | $9/4$ | $1377/676$ |
+| $16$–$17$ | $9/4$ | $1017/676$ |
+| $18$ | $3/2$ | $\infty$ |
+| $19$–$26$ | $1$ | $\infty$ |
+| $27$–$141$ | $1$ | $1$ |
+| $142$ onward | $1/2$ | $\infty$ |
+
+Let $x$ be a farthest point of $\{|r_i\cdot x|\le1:i\le N\}$ and set $K=\|x\|^2$. On the active set $I_x=\{i:|r_i\cdot x|=1\}$ use $s_i=(r_i\cdot x)r_i$, so $s_i\cdot x=1$. The restrictions of the $s_i$ to $x^\perp$ have zero in the interior of their convex hull. Indeed a nonzero tangent direction $h$ with all $s_i\cdot h\le0$ would make $x+th$ feasible for small positive $t$, with larger squared norm. This gives linear growth of the odd maximum away from the unit direction $p_*=x/\sqrt K$. Every optimizing registration of the raw traces is within $O(\alpha^2)$ of a farthest-point direction, by this local bound, compactness and uniform $O(\alpha^2d)$ even differences.
+
+Use $a_i,b_i$ for the integer vector parts of the two gate factors, in units of $1/4$, and put
+$$
+L_i(m)=\tfrac18\big((a_i\cdot m)(b_i\cdot x)+(a_i\cdot x)(b_i\cdot m)\big),\qquad m\in x^\perp.
+$$
+For a unit mean direction $m$, the coefficient of $\alpha^2$ in the normalized gap $M_N/(2\|U_D-U_S\|)$ at this extremizer is the minimum over tangent shifts $h$ of
+$$
+\max_{i\in I_x}\big(s_i\cdot h+|L_i(m)|/(4\sqrt K)\big).
+$$
+The expansion follows from the quaternion even term and the freely oriented mean in the preceding section. The active signs are locally constant and inactive rows have a strict leading margin. The same compactness argument bounds tangent shifts along minimizing sequences. A prescribed tangent shift and mean direction are attained to the displayed precision by a common rotation of the two lifts.
+
+By linear programming duality this minimum is $\Psi_x(m)/(4\sqrt K)$, where
+$$
+\Psi_x(m)=\max_{\lambda_i\ge0,\ \sum_{i\in I_x}\lambda_i s_i=x/K}
+            \sum_{i\in I_x}\lambda_i|L_i(m)|.
+$$
+Dotting the constraint with $x$ gives $\sum_i\lambda_i=1$. A dual vertex has at most three independent active rows. Duplicate odd rows can carry different even forms, so at each row in a dual support one takes the maximum over the forms belonging to that row. The unit set $\{\Psi_x(m)\le1\}$ is a centrally symmetric intersection of slabs in $x^\perp$, obtained by choosing the signs of the forms in each dual vertex. Its squared radius is $R(x)$, taken as infinite when it is unbounded. Homogeneity gives $\min_{\|m\|=1}\Psi_x(m)=1/\sqrt{R(x)}$. Taking the largest $R(x)$ among the farthest odd points gives $R_N$. Multiplication by $2\|U_D-U_S\|=2\sqrt2d_{\rm B}+o(\alpha^2 d)$ gives the asserted formula.
+
+In particular the second-order even contribution vanishes exactly when some farthest odd point has a common nonzero tangent kernel for all forms with positive weight in at least one feasible dual vector. The weights are nonnegative, so a zero dual objective forces every such form to vanish on that vector. A form on a repeated row can impose a new condition even when the odd geometry and its feasible dual weights are unchanged.
+
+The finite calculation intersects triples of signed odd planes and retains feasible points of maximal squared norm. For each such point it solves the dual weight equations on independent supports of sizes one through three, expands the absolute values and intersects pairs of the resulting slab boundaries in the tangent plane. The linear forms, intersections and squared norms are rational. A rank below two for the mean constraints gives $R(x)=\infty$. The phase signs at the actual zeros are enclosed by interval arithmetic with RH as input. The replay also solves the tangent inequalities at the selected radii and checks the sharp raw witnesses on both intrinsic single-join orders at two short scales. The preceding full-panel argument covers all later addresses. [Actual-zero gate convention](appendix-g-matched-clock-prime-readouts.md#inversion-odd-traces-at-actual-zeros)
+
+At $N=26,27$ the only farthest odd direction up to sign is $e_3$. Through $26$ its mean constraints reduce to $|m_x-m_y|\le1$. Address $27$ repeats the signed axial odd row of address $7$ and adds $|m_x+m_y|\le1$. In the mean plane this gives $R_{27}=1$. Thus the sharp gap increases by $\alpha^2d/\sqrt2+o(\alpha^2d)$ between these two prefixes even though the odd gap is the same.
+
+#### A single registration for both comparisons
+
+Now use one common rotation for the double return and both single returns together. Minimize the larger of the two raw panel gaps. Every prefix containing the first $142$ addresses has joint optimum
+$$
+4d_{\rm B}+\alpha^2d+o(\alpha^2d).
+$$
+The joint odd optimum at the same prefixes is $4d_{\rm B}+o(\alpha^2d)$. The two comparison differences have norms $\sqrt2d_{\rm B}+o(\alpha^2d)$. Their unit directions have inner product $o(\alpha^2)$ by the common chord-frame expansion. Their normalized mean directions both tend to the normal of their plane up to sign.
+
+The farthest odd points for $K_N=1/2$ have exactly two nonzero coordinates of magnitude $1/2$. This is the equality case of $\|x\|^2\le\|x\|_\infty\|x\|_1$. To make both odd gaps leading-order optimal, the two directions must approach orthogonal diagonals of the same coordinate plane. Diagonals from different coordinate planes have inner product of magnitude $1/2$. A common rotation can place both actual directions within $o(\alpha^2)$ of the prescribed orthogonal pair, since their inner product is $o(\alpha^2)$. Both mean directions then tend to the remaining coordinate axis.
+
+For either diagonal $p$, the odd active rows are the two doubled coordinate rows and rows whose two signed in-plane coefficients are those of $\sqrt2p$. A doubled row has zero even part. An active pair containing a scalar unit also has zero leading even term. If both factors are half units, their in-plane imaginary signs agree after division by their respective scalar signs. Their imaginary signs in the normal coordinate either cancel or give an axial coefficient of magnitude one in the row. In the first case the even term cancels. In the second case the two factors agree up to sign and the row is a signed corner. Call this a square corner, since its trace is a signed square. Substituting $m$ along the normal coordinate into the bilinear formula gives normalized even coefficient $\sqrt2/4$ at such a corner. All odd inactive rows have a strict leading margin. The common placement along the two diagonals therefore yields the claimed upper bound.
+
+The actual addresses $48,82,88$ supply three distinct square corner classes up to overall sign. For any coordinate plane, the four possible classes partition into two pairs, one for each diagonal line. In each pair the two signed rows have opposite normal coefficients. With three classes present, one of the two comparison directions has both of its square corners present. Near the joint leading optimum each direction is within $O(\alpha^2)$ of its limiting diagonal, by the same linear growth argument. At the diagonal with both corners, a tangent shift $h$ adds opposite signed contributions $h_k,-h_k$ to the two active gaps, where $k$ is the normal coordinate. The even term of each is $\sqrt2/4$ at the normalized scale. The larger gap has second-order coefficient at least $\sqrt2/4$. Multiplying by $2\sqrt2d$ gives the lower bound $\alpha^2d$. This calculation uses one common registration throughout and is compatible with the common finite clock record of the three routes.
+
+For $22\le N<142$ the joint raw and odd gaps are both $4d_{\rm B}+o(\alpha^2d)$. All four signed corner classes and the doubled $x,y$ rows are already present. A unit direction $p$ with $\max_i|r_i\cdot p|<\sqrt2$ has $\|p\|_1<\sqrt2$ and $|p_x|,|p_y|<1/\sqrt2$. The bound $\|p\|^2\le\|p\|_\infty\|p\|_1$ forces $|p_z|>1/\sqrt2$. Bessel's inequality precludes this for both directions of an orthogonal pair. Replacing the actual pair by its Gram–Schmidt orthogonalization changes its readings by $o(\alpha^2d)$ and gives the lower bound. For the upper bound put the first direction on $(1,1,0)/\sqrt2$ and the second on $e_3$ to within $o(\alpha^2)$. The second direction has a strict leading margin because the doubled $z$ row is absent. The mean at the first comparison tends to $(1,-1,0)/\sqrt2$ up to sign, so all its active even terms vanish at leading order by the earlier full-panel calculation. Before address $22$, aligning the pair with $e_1,e_3$ gives a smaller leading maximum, since neither corresponding doubled row has appeared. Thus address $142$ is the first to reach the joint full-panel expansion including its positive second-order term.
