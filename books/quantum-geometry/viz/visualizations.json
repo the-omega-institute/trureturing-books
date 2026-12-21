@@ -18413,10 +18413,16 @@
       ],
       "theory": [
         {
-          "label": "§38.49",
-          "label_en": "§38.49",
-          "href": "../zh/ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.html",
-          "href_en": "../en/ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.html"
+          "label": "§38.51",
+          "label_en": "§38.51",
+          "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase",
+          "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase"
+        },
+        {
+          "label": "A207",
+          "label_en": "A207",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": [

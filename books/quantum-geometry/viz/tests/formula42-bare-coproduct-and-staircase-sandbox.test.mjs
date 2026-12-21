@@ -40,7 +40,7 @@ async function exercise(p) {
     const links = await p.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
       anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
     eq(lang + ' drawer links', links, [
-      ['§38.51', `../../${lang}/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html`],
+      ['§38.51', `../../${lang}/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase`],
       ['A207', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
     ]);
   }
