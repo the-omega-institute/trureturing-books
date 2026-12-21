@@ -1,0 +1,330 @@
+(() => {
+  'use strict';
+  const { kit, palette: P, L } = TRV;
+  const { add, sub, scale, lerp } = kit.v3;
+  const $ = id => document.getElementById(id);
+  const seq = n => Array.from({length:n}, (_,i) => i);
+  const tau = 2 * Math.PI, origin = [0,0,0];
+  const cells = seq(64), axes = [1,4,16];
+  const xyz = w => axes.map(s => Math.floor(w / s) % 4);
+  const pack = a => a[0] + 4*a[1] + 16*a[2];
+  const focus = pack([2,2,2]);
+  const R = w => focus ^ pack(xyz(w ^ focus).map(d => [0,2,3,1][d]));
+  const rays = cells.filter(w => xyz(w ^ focus).find(Boolean) === 2).map(w => [w,R(w),R(R(w))]);
+  const xor = group => group.reduce((a,b) => a ^ b);
+  const chairs = seq(9).map(() => []);
+  for (const w of cells) {
+    if (w === focus) continue;
+    const a = xyz(w), octant = a.reduce((s,d,i) => s | ((d >> 1) << i), 0);
+    chairs[octant === 7 ? 8 : a.every(d => d === 1 || d === 2) ? 7 : octant].push(w);
+  }
+  const wide = [focus,...chairs[8]];
+  const hex = (x,n=0) => '0x' + x.toString(16).toUpperCase().padStart(n,'0');
+  const mask = hex(wide.reduce((v,w) => v | (1n << BigInt(w)), 0n));
+  const levels = seq(3).map(k => {
+    const size = cells.length ** (k+1), address = focus * (size-1) / (cells.length-1);
+    return {size, rays:(size-1)/3, focus:address, hex:hex(address)};
+  });
+  const slots = seq(10).map(() => focus);
+  const word = hex(slots.reduce((v,w) => (v << 6n) | BigInt(w), 0n),16);
+  const chain = slots.length * (cells.length-1) + 1;
+  const values = [4-1,2**3-1,2**3+1,rays.length,chairs.flat().length,cells.length+1,levels[1].rays];
+  const powers = ['2×2−1','2³−1','2³+1','(2×2)²+(2×2)+1','(2³)²−1²','(2³)²+1','[(2³)⁴−1]/(2×2−1)'];
+
+  const ids = [...$('presets').children].map(b => b.dataset.preset);
+  const keyed = entries => Object.fromEntries(ids.map((id,i) => [id,entries[i]]));
+  const presets = keyed([1,.72,1,1,0].map(still => ({start:0,still,play:false})));
+  const notes = keyed([
+    ['白点不动。每串三点按 R 轮换，异或总得 42。','The white point stays put. Each triple cycles under R and XORs to 42.'],
+    ['七个窗格归入领圈椅，两个缺角在 42 相接。','Seven window cells form the collar. Two missing corners meet at 42.'],
+    ['八把椅加领圈，排成三行，每行二十一点。','Eight chairs plus the collar make three rows of 21 points.'],
+    ['每次穿过白点，地址末尾再接六位 101010。','Each passage through the white point appends 101010 to the address.'],
+    ['前两列比较留孔，后两列比较同一批点的坐标。','The first pair compares openings. The second pair compares coordinates.']
+  ]);
+  let scene = 0, ray = 0, decimal = false, positions = [], transition, grid;
+  const stage = $('stage'), cv = $('cv');
+  const sc = kit.solid(stage, { canvas:cv, radius:.37, cy:.52, onChange:() => paint(),
+    onPick(ev,st) {
+      if (scene===4 && grid) {
+        const j = 4-Math.floor(grid.invY(ev.clientY-cv.getBoundingClientRect().top));
+        if (j>=0 && j<5) jump(j/4);
+        return true;
+      }
+      if (scene !== 0) return false;
+      const w = st.nearest(ev,positions,11);
+      if (w < 0 || w === focus) return false;
+      ray = rays.findIndex(group => group.includes(w));
+      paint();
+      return true;
+    }
+  });
+  const clock = kit.clock({ range:$('now'), label:$('tau'), play:$('play'), speeds:$('speedChips'),
+    max:1, rate:.18, rangeStep:.001, step:.05, format:t => 'λ = ' + t.toFixed(3),
+    onChange:() => paint()
+  });
+  const level = () => Math.round(2*clock.t);
+  const aperture = () => wide.slice(0,wide.length-Math.round(clock.t*chairs[8].length));
+  const row = () => Math.round(4*clock.t);
+
+  function whitePoint(p,r) {
+    sc.bead(p,{r,color:P.ink,glow:1,key:'focus'});
+    sc.ring(p,{r:r*1.55,color:P.sigma,alpha:.48});
+    sc.glass('lens',p,r*2.4/sc.unit,{color:P.ink,alpha:.12});
+  }
+  function polar(t) {
+    const colors = [P.cyan,P.violet,P.magenta];
+    const radius = Math.max(3,Math.min(11,sc.unit*.042));
+    positions = cells.map(w => scale(sub(xyz(w),xyz(focus)),.313));
+    if (t < 1) for (const w of cells) axes.forEach((s,i) => {
+      if (xyz(w)[i]<3) sc.line([positions[w],positions[w+s]],{color:P.cyan,alpha:.42*(1-t)});
+    });
+    for (const r of [.38,.69,1]) sc.circle(origin,[0,1,0],r,{color:P.dim,alpha:.36*t,fade:false});
+    rays.forEach((group,i) => {
+      const a = i * tau / rays.length, dir = [Math.cos(a),.22*Math.sin(3*a),Math.sin(a)];
+      group.forEach((w,j) => {
+        positions[w] = lerp(positions[w],scale(dir,.38+.31*j),t);
+        sc.bead(positions[w],{key:String(w),r:radius*(.85+.14*j),color:colors[j]});
+        if (i === ray) sc.ring(positions[w],{color:P.amber,r:radius*1.52});
+      });
+      sc.line([origin,...group.map(w => positions[w])],{color:i===ray ? P.amber : P.sigma,
+        width:i===ray ? 2.8 : 1.5,alpha:i===ray ? 1 : .62*t});
+    });
+    whitePoint(origin,radius*1.45);
+  }
+
+  // The local offsets stay fixed as each chair translates. Keep the missing
+  // corner of the collar and the center visible from the starting direction.
+  function assembly(t,square) {
+    const gap = square ? 0 : Math.sin(Math.PI*t);
+    const pitch = square ? .27-.012*t : .29-.064*gap;
+    const open = aperture();
+    positions = cells.map(w => scale(sub(xyz(w),xyz(focus)),pitch));
+    const layouts = [0,1,2,3,5,6,7,4,8];
+    chairs.forEach((chair,i) => {
+      const min = axes.map((_,j) => Math.min(...chair.map(w => xyz(w)[j])));
+      const center = min.map(d => d+.5);
+      const block = layouts[i];
+      const target = [(block%3-1)*.713,0,(1-Math.floor(block/3))*.665];
+      const shift = center.map(d => (d-1.5)*.43*gap);
+      // Fan the outer seven around the opposing corners so no piece hides 42.
+      // Reserve the upper-right sector for the collar.
+      const angle = [5,7,4,6,3,0,2][i]*tau/8;
+      const fan = i<7 ? [.94*Math.cos(angle),0,.94*Math.sin(angle)] : origin;
+      for (const w of chair) {
+        const local = scale(sub(xyz(w),center),pitch);
+        positions[w] = square ? lerp(positions[w],add(target,local),t) : i<7
+          ? lerp(positions[w],add(fan,local),Math.min(1,1.45*gap))
+          : add(positions[w],shift);
+      }
+      const color = i===8 ? P.magenta : i===7 ? P.violet : P.cyan;
+      const r = sc.unit * pitch * (square ? .47 : i>=7 ? .38 : .29);
+      for (const w of chair) {
+        const windowCell = !square && open.includes(w);
+        const alpha = square ? 1 : windowCell ? .23 : i<7 ? .56 : .92;
+        sc.bead(positions[w],{key:String(w),color,r,alpha,glow:.18});
+        if (windowCell) sc.ring(positions[w],{color:P.magenta,r:r*.95});
+        for (const step of axes) if (chair.includes(w+step) && Math.hypot(...sub(xyz(w),xyz(w+step)))===1) {
+          sc.tube('join'+w+'-'+step,[positions[w],positions[w+step]],{r:r/sc.unit*.55,color,alpha});
+        }
+      }
+    });
+    if (square) {
+      positions[focus] = lerp(origin,[0,-.3,0],t);
+    } else {
+      for (const sign of [-1,1]) sc.line([origin,[1,1,1].map(() => sign*(pitch+.34*gap))],
+        {color:P.ink,alpha:.75,dash:[4,4]});
+      sc.circle(origin,sc.facing(),pitch*(.85+1.6*(1-t)),{color:P.sigma,alpha:.42,fade:false});
+    }
+    whitePoint(positions[focus],sc.unit*.055);
+  }
+
+  function telescope(t) {
+    const z = 2*t;
+    // A compressed radial scale keeps the previous levels visible as rims.
+    const radius = k => .77 + .29*Math.tanh(1.4*(z-k)) - .26*Math.max(0,k-z)/2;
+    positions = cells.map(() => origin);
+    for (const k of seq(3)) {
+      const r = radius(k);
+      const y = (k-z)*.38, c = [0,y,0];
+      const color = [P.cyan,P.violet,P.magenta][k];
+      const alpha = .56+.44*Math.max(0,1-Math.abs(z-k));
+      const at = (a,s) => [s*Math.cos(a),y,s*Math.sin(a)];
+      for (const m of [.91,1,1.035]) sc.circle(c,[0,1,0],r*m,{color,alpha:alpha*(m===1?1:.43),width:m===1?3:1,fade:false});
+      rays.forEach((group,i) => {
+        const a = tau*i/rays.length + k*.15;
+        const end = at(a,r);
+        sc.line([at(a,.4*r),end],{color,alpha:.55*alpha});
+        if (k<2) sc.line([end,[Math.cos(a+.15)*radius(k+1),y+.38,Math.sin(a+.15)*radius(k+1)]],{color,alpha:.4*alpha});
+        group.forEach((w,j) => {
+          const spread = Math.min(.15, .025+.125*Math.max(0,1-Math.abs(z-k)));
+          const p = at(a,r*(.91-spread*(2-j)));
+          if (level()===k) positions[w] = p;
+          sc.bead(p,{color,alpha,r:Math.max(1.25,Math.min(9,r*sc.unit*spread*.25)),key:k+'-'+w});
+        });
+      });
+    }
+    whitePoint(origin,Math.max(5,sc.unit*.055));
+  }
+
+  function matrix() {
+    return [
+      [L('分解','Split'),'56+8','63+1','(2×2)³','3×21+1'],
+      [L('基本组','Unit'),L('卦限','Octant'),L('单点','Point'),L('位对','Pair'),L('射线','Ray')],
+      [L('定位','Index'),'x,y,z ≥ 2','w = 42','x,y,z',L('方向·相位','Ray·phase')],
+      [L('分组数','Groups'),'8','1','4³','16+4+1'],
+      [L('操作','Action'),L('抽取','Extract'),L('递归','Recur'),L('平移','Shift'),L('轮换','Cycle')]
+    ];
+  }
+  function comparison() {
+    const g = grid = kit.plot(cv,{x:[0,5],y:[0,6],pad:[10,10,62,34]});
+    const headers = ['',L('宽窗','Wide'),L('针孔','Pinhole'),L('直角','Box'),L('极坐标','Polar')];
+    const colors = [P.ink,P.cyan,P.violet,P.cyan,P.violet];
+    const size = Math.min(16,Math.max(10,g.iw/30),g.ih/8);
+    headers.forEach((h,i) => g.text(i+.5,5.5,h,colors[i],{align:'center',face:'body',size:size+1}));
+    matrix().forEach((items,j) => items.forEach((s,i) => {
+      const active = j===row(), color = active ? P.amber : colors[i];
+      g.rect(i+.024,4-j+.04,i+.976,5-j-.04,color,{alpha:active?.17:.07,stroke:color,strokeAlpha:active?.62:.22});
+      const px = Math.min(size,(g.iw/5-4)/(s.length*(TRV.lang==='en' ? .55 : .84)));
+      g.text(i+.5,4.5-j,s,color,{align:'center',size:Math.max(9.5,px),face:'body'});
+    }));
+  }
+
+  function strip() {
+    const canvas = $('plot');
+    if (!canvas.clientWidth) return;
+    const g = kit.plot(canvas,{x:[0,1],y:[0,1],pad:[12,12,4,6]});
+    const text = (x,y,s,color) => g.text(x,y,s,color,{align:'center',size:Math.min(13,g.ih*.21)});
+    if (scene===3) {
+      slots.forEach((w,i) => {
+        const active = slots.length-i-1===level(), color = active ? P.amber : P.cyan;
+        const x = i/10;
+        const bits = w.toString(2);
+        seq(6).forEach(j => {
+          g.rect(x+j/64,.53,x+j/64+.0125,.92,color,{alpha:bits[j]==='1'?.95:.12});
+        });
+        text(x+.046,.34,g.iw>525 ? bits : String(w),color);
+      });
+      text(.5,.1,word+'  ·  63×10 + 1 = '+chain,P.ink);
+    } else if (scene===0) {
+      rays.forEach((group,i) => {
+        const x = (i+.5)/rays.length;
+        if (i===ray) g.rect(x-.022,.05,x+.022,.96,P.amber);
+        group.forEach((w,j) => g.dot(x,.2+.3*j,[P.cyan,P.violet,P.magenta][j],Math.min(6,g.iw/80),{}));
+      });
+    } else if (scene===2) {
+      const a = decimal ? values : powers;
+      text(.5,.75,a.slice(0,3).join('    ·    '),P.cyan);
+      text(.5,.48,a.slice(3,5).join('    ·    '),P.violet);
+      text(.5,.2,a.slice(5).join('    ·    '),P.magenta);
+    } else {
+      const opening = scene===1 ? aperture() : wide;
+      const width = 1/cells.length;
+      cells.forEach(w => g.rect(w*width,.46,(w+.78)*width,.88,w===focus ? P.ink : opening.includes(w) ? P.magenta : P.cyan,{alpha:w===focus || opening.includes(w) ? 1 : .32}));
+      text(.5,.21,opening.join(' · '),P.sigma);
+    }
+  }
+
+  function labels() {
+    const group = rays[ray], n = aperture().length, k = level(), l = levels[k];
+    const split = (64-n)+' + '+n, selection = matrix()[row()];
+    const [heading,subhead,legend,hero,value,rows,note,question,meta,action] = [
+      [L('定点 42','Fixed 42')+' · (2×2)³ → 3×21 + 1',
+       group.concat(group[0]).join(' → '),
+       [['cy','10'],['vi','11'],['mg','01'],['am',L('所选串','Selected')]],
+       L('三点异或','Triple XOR'),xor(group),[
+        [L('所选三点','Triple'),group.join(' ⊕ ')],
+        [L('方向数','Directions'),'16 + 4 + 1'],
+        [L('异或为 42 的串','XOR to 42'),rays.filter(a=>xor(a)===focus).length+' / '+rays.length]],
+       '42 = ⟨(1,0),(1,0),(1,0)⟩',L('每串有几个相位？','How many phases per ray?'),'3 × '+rays.length,L('格点 → 射线','Grid → rays')],
+      [L('窗口','Aperture')+' · '+split,'56 + 8 → 3×(3×7) + 1',
+       [['cy',L('外围','Outer')],['vi',L('中心','Center')],['mg',L('领圈','Collar')],['ik','42']],
+       L('已分配 + 留孔','Assigned + open'),split,[
+        [L('原有八椅','First eight'),chairs.slice(0,8).flat().length],
+        [L('归入领圈','In collar'),wide.length-n],
+        [L('共同缺角','Shared gap'),'(2,2,2)']],
+       L('宽窗掩码','Wide mask')+' · '+mask,L('还留哪些孔？','Which cells stay open?'),n+' / 64',L('宽窗 → 针孔','Wide → pinhole')],
+      [L('九椅方阵','Chair array')+' · '+(decimal?'8 + 1 = 9':'2³ + 1 = 3²'),
+       decimal ? '64 − 1 = 7 × 9 = 3 × 21' : '(2³)² − 1² = (2³−1)(2³+1)',
+       [['cy',L('外围','Outer')],['vi',L('中心','Center')],['mg',L('领圈','Collar')]],
+       L('九椅覆盖','Nine chairs'),decimal?values[4]:powers[4],
+       [L('相位','Phases'),L('每椅','Per chair'),L('椅数','Chairs'),L('每行','Per row'),L('另一因子','Other factor'),L('下层射线','Next rays')].map((name,i)=>[name,(decimal?values:powers)[i<4?i:i+1]]),
+       'Chair44 + CollarChair7 = 3 × 21',L('同一计数怎样写？','How do counts factor?'),decimal?'10':'2³',L('拼块 → 方阵','Pieces → square')],
+      ['L'+k+' · '+l.size.toLocaleString('en-US')+' = 3×'+l.rays.toLocaleString('en-US')+' + 1',
+       l.focus+' = '+l.hex,
+       [['cy','L0'],['vi','L1'],['mg','L2'],['ik',L('焦点','Focus')]],
+       L('当前地址','Current address'),l.focus,[
+        [L('地址总数','Address count'),l.size],[L('射线','Rays'),l.rays],
+        [L('十层焦点链','Ten-level chain'),chain+' bit']],
+       L('每环只画局部 63 点。','Each ring shows only 63 local points.'),
+       L('每层写哪六位？','Which six bits recur?'),'101010₂',L('逐层深入','Descend')],
+      [L('窗口与坐标','Apertures and coordinates'),selection[0],
+       [['cy',L('宽窗 · 直角','Wide · box')],['vi',L('针孔 · 极坐标','Pinhole · polar')]],
+       L('对照项','Dimension'),selection[0],
+       [L('八叉窗','Octree'),L('针孔','Pinhole'),L('直角坐标','Cartesian'),L('极坐标','Polar')].map((name,i)=>[name,selection[i+1]]),
+       L('白点同时属于两种窗口。','Both openings contain the white point.'),
+       L('针孔在宽窗何处？','Where is the pinhole?'),'42',L('对照行','Compare rows')]
+    ][scene];
+    $('hudBig').textContent = heading;
+    $('hudSub').textContent = subhead;
+    $('legend').innerHTML = legend.map(([c,s])=>'<span><i class="sw '+c+'"></i>'+s+'</span>').join('');
+    $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd><b>'+value+'</b></dd></div>'+
+      rows.map(([s,v])=>'<div class="c"><dt>'+s+'</dt><dd>'+v+'</dd></div>').join('');
+    $('roNote').textContent = note;
+    $('question').textContent = question;
+    $('plotMeta').textContent = meta;
+    $('railLabel').textContent = action;
+    $('rayNumber').value = ray+1;
+    $('ray').value = ray;
+  }
+
+  const paint = kit.painter(() => {
+    labels();
+    const t = clock.t;
+    sc.active(scene!==4);
+    if (scene===4) comparison();
+    else {
+      sc.begin();
+      if (scene===0) polar(t);
+      else if (scene===3) telescope(t);
+      else assembly(t,scene===2);
+      sc.end();
+    }
+    strip();
+  },[stage,$('plot')]);
+  const stop = () => transition?.cancel();
+  const jump = t => { stop(); clock.pause(); clock.set(t); };
+  $('rew').onclick = () => jump(0);
+  $('ray').oninput = ev => { ray = Number(ev.target.value); paint(); };
+  for (const id of ['bare','decimal']) $(id).onclick = () => {
+    decimal = id==='decimal';
+    $('bare').setAttribute('aria-pressed',String(!decimal));
+    $('decimal').setAttribute('aria-pressed',String(decimal));
+    paint();
+  };
+  $('now').addEventListener('input',stop);
+  $('play').addEventListener('click',stop);
+  document.addEventListener('keydown',stop);
+  let initial = true;
+  const cards = kit.cards($('presets'),{presets,notes,noteEl:$('presetNote'),tour:$('tour'),onPick(id) {
+    const p = presets[id];
+    scene = ids.indexOf(id);
+    stage.classList.toggle('still',scene===4);
+    $('notation').hidden = scene!==2;
+    $('rayControl').hidden = scene!==0;
+    jump(p.start);
+    const duration = initial || TRV.still ? 0 : 900;
+    sc.view([[.08,.18],[-.28,.22,.93],[.33,.34],[.05,.06],[0,0]][scene],duration);
+    transition = kit.tween(duration,e => clock.set(p.start+(p.still-p.start)*e));
+    initial = false;
+  }});
+  TRV.drawer({drawer:$('drawer'),open:$('infoBtn'),close:$('drawerClose')});
+  window.WORMHOLE_DEBUG = {get state() {
+    return structuredClone({id:ids[scene],t:clock.t,playing:clock.playing,ray,decimal,rays,positions,chairs,
+      aperture:aperture(),mask,values,levels,level:level(),word,chain,matrix:matrix()});
+  }};
+  window.TRV_THUMB = async () => {
+    await kit.ready();
+    paint.now();
+  };
+  cards.pick(cards.initial(ids[0]));
+})();

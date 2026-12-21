@@ -1,0 +1,18 @@
+#stage { container-type: inline-size; }
+.tagline em, .sheet li b { color: var(--cyan); }
+#stage .hud-tl .big { color: var(--sigma); }
+#stage .hud-bl { flex-wrap: wrap; }
+#rows dd, #roNote, #drawer code { overflow-wrap: anywhere; }
+#rows > div:not(.key) dd { white-space: normal; }
+#drawer .lean a { display: block; margin-top: .4rem; }
+#drawer .lean > span:last-child { min-width: 0; }
+#plotMeta { color: var(--sigma); }
+#notation[hidden], #rayControl[hidden] { display: none; }
+@media (min-width: 1081px) and (max-height: 600px) {
+  .lab .strip { height: 106px; }
+}
+@container (max-width: 560px) {
+  .hud-tl .big { font-size: 14px; }
+  .hud-tl .sub, .hud-bl { font-size: 11px; }
+  .hud-bl { gap: 8px; }
+}

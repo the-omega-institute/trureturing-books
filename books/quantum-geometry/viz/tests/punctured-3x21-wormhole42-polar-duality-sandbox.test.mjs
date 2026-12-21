@@ -1,0 +1,233 @@
+import { isDeepStrictEqual as same } from 'node:util';
+import { session, stageFirstChecks, settle, openStill, solidPixels } from '../../../../tools/node/viz-testkit.mjs';
+
+const book = 'quantum-geometry', id = 'punctured-3x21-wormhole42-polar-duality-sandbox';
+const cards = [
+  'cartesian-2x2cubed-to-polar-3x21-starburst',
+  'nine-chair7-luban-collar-and-aperture-squeeze',
+  'catalan-2cubed-plus-1-equals-3squared-matrix',
+  'recursive-42-wormhole-telescope-0x0aaa',
+  'dual-aperture-and-polar-representation-matrix'
+];
+const stops = [1, .72, 1, 1, 0];
+const T = await session(), { page, check } = T;
+const state = p => p.evaluate(() => window.WORMHOLE_DEBUG.state);
+const range = n => Array.from({ length: n }, (_, i) => i);
+const words = range(64), occupied = words.filter(w => w !== 42);
+const sorted = a => [...a].sort((x, y) => x - y);
+const coord = w => [w & 3, w >> 2 & 3, w >> 4];
+const mask = cells => cells.reduce((bits, w) => bits | (1n << BigInt(w)), 0n);
+const close = (a,b) => Math.abs(a-b) < 1e-8;
+const readings = () => page.locator('#rows dd').allTextContents();
+
+async function checkReadouts(p, label) {
+  const { heroes, details } = await p.locator('#rows').evaluate(rows => {
+    const heroes = rows.querySelectorAll('.key dd').length;
+    return { heroes, details: rows.querySelectorAll('dd').length - heroes };
+  });
+  check(label+' has '+heroes+' hero and '+details+' detail rows', heroes === 1 && details <= 6);
+}
+
+async function click(selector) {
+  await page.locator(selector).click();
+  await settle(page);
+}
+async function slide(value, selector = '#now') {
+  await page.locator(selector).evaluate((el, n) => {
+    el.value = String(n);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+  await settle(page);
+  return state(page);
+}
+
+// Work directly on the three high and low bit planes of the raw address.
+// R maps the high bits to inverted lows and their parity with the lows to highs.
+function rotate(w) {
+  const lo = w & 21, hi = w >> 1 & 21;
+  return (hi ^ 21) | ((hi ^ lo) << 1);
+}
+function verifyModel(s) {
+  check('21 orbits cover the punctured word exactly once',
+    s.rays.length === 16 + 4 + 1 && same(sorted(s.rays.flat()), occupied));
+  check('phase order matches the bit-plane rotation on all rays',
+    s.rays.every(r => r.length === 3 && r.every((w,i) => rotate(w) === r[(i+1)%3])));
+  check('first orbit runs through 0, 21, 63', same(s.rays[0], [0,21,63]));
+  const successor = new Map([[42,42]]);
+  for (const r of s.rays) r.forEach((w,i) => successor.set(w, r[(i+1)%3]));
+  const step = w => successor.get(w);
+  check('only 42 stays fixed', same(words.filter(w => step(w) === w), [42]));
+  check('period and XOR for 64/64 addresses', words.every(w =>
+    step(step(step(w))) === w && (w ^ step(w) ^ step(step(w))) === 42));
+
+  // Independent construction from the eight 2×2×2 windows and the central cube.
+  const central = words.filter(w => coord(w).every(d => d === 1 || d === 2));
+  const windows = range(8).map(k => words.filter(w => coord(w).every((d,j) => (d >= 2) === !!(k & (1 << j)))));
+  const pieces = windows.slice(0,7).map(a => a.filter(w => !central.includes(w)));
+  pieces.push(central.filter(w => w !== 42), windows[7].filter(w => w !== 42));
+  check('nine seven-site chairs, pairwise disjoint', s.chairs.length === 9 &&
+    s.chairs.every(a => a.length === 7) && same(sorted(s.chairs.flat()), occupied));
+  check('seven corner cuts, central chair and high collar', same(s.chairs.map(sorted), pieces));
+  check('the two opposing chairs share precisely the missing vertex',
+    same(central.filter(w => windows[7].includes(w)), [42]) &&
+    mask(s.chairs.flat()) === BigInt.asUintN(64, ~(1n << 42n)));
+  check('octree window is the ninth chair plus bit 42',
+    BigInt(s.mask) === 0xCC00CC0000000000n && mask([...s.chairs[8],42]) === BigInt(s.mask));
+
+  const cube = 2**3, phase = 2*2-1, points = cube*cube-1;
+  check('Catalan counts and lifted ray count', same(s.values,
+    [phase,cube-1,phase**2,points/phase,points,cube**2+1,(cube**4-1)/phase]));
+  let address = 0, size = 1;
+  for (const k of range(3)) {
+    address = address*64 + 42;
+    size *= 64;
+    const l = s.levels[k];
+    check('recursive address and ray count L'+k, l.focus === address && Number(l.hex) === address &&
+      l.size === size && 3*l.rays + 1 === size);
+  }
+  check('ten six-bit slots and the foveated chain',
+    s.word === '0x0AAAAAAAAAAAAAAA' && BigInt(s.word).toString(2) === '101010'.repeat(10) &&
+    s.chain === 10*63+1);
+  check('five dimensions compare both apertures and both coordinates',
+    s.matrix.length === 5 && s.matrix.every(r => r.length === 5 && r.every(Boolean)) &&
+    same(s.matrix[0].slice(1), ['56+8','63+1','(2×2)³','3×21+1']) &&
+    same(s.matrix[3].slice(1), ['8','1','4³','16+4+1']));
+}
+
+async function polar() {
+  const box = (await slide(0)).positions;
+  const half = (await slide(.5)).positions;
+  const { positions: star, rays } = await slide(1);
+  const pitch = box[1][0] - box[0][0];
+  check('a Cartesian box of four points on each axis', pitch > 0 && words.every(w =>
+    coord(w).every((d,j) => close(box[w][j], (d-2)*pitch))));
+  check('64 distinct sites, with 42 locked at the focus throughout',
+    [box,half,star].every(a => a.length === 64 && new Set(a.map(p => p.join())).size === 64 &&
+      a[42].every(v => v === 0)));
+  check('the same addresses traverse the morph', occupied.every(w =>
+    half[w].every((v,j) => close(2*v, box[w][j]+star[w][j]))));
+  const unit = p => p.map(x => x / Math.hypot(...p));
+  check('three ordered beads along each ray', rays.every(r => r.slice(1).every((w,j) =>
+    Math.hypot(...star[w]) > Math.hypot(...star[r[j]]) &&
+    unit(star[w]).every((x,d) => close(x,unit(star[r[0]])[d])))));
+  check('all 21 directions differ', new Set(rays.map(r => unit(star[r[0]]).map(x => x.toFixed(6)).join())).size === 21);
+  for (const i of [20,7,0]) {
+    const s = await slide(i, '#ray'), group = rays[i];
+    check('choosing ray '+i+' updates the orbit and XOR', s.ray === i &&
+      (await readings())[0] === '42' && await page.locator('#hudSub').textContent() === [...group,group[0]].join(' → '));
+  }
+  await click('#rew');
+  check('rewind restores the Cartesian coordinates', same((await state(page)).positions, box));
+}
+
+async function puzzle() {
+  const wide = await slide(0), exploded = await slide(.5), closed = await slide(1);
+  check('the initial eight open sites are the high octant',
+    mask(wide.aperture) === 0xCC00CC0000000000n && wide.aperture.length === 8);
+  check('the collar closes only its own sites', exploded.aperture.length < 8 &&
+    exploded.aperture.length > 1 && exploded.aperture.includes(42) &&
+    exploded.aperture.every(w => wide.aperture.includes(w)) && same(closed.aperture,[42]));
+  check('the collar moves out, then meets the center', !same(exploded.positions,wide.positions) &&
+    wide.positions.every((p,w) => p.every((v,j) => close(v,closed.positions[w][j]))));
+  check('the final hero counts 63 assigned sites and one opening', (await readings())[0] === '63 + 1');
+}
+
+async function catalan() {
+  const square = await slide(1);
+  // Recover the nine box centers without assuming which chair occupies which row.
+  const bounds = square.chairs.map(a => [0,1,2].map(j => {
+    const coords = a.map(w => square.positions[w][j]);
+    return (Math.min(...coords)+Math.max(...coords))/2;
+  }));
+  const distinct = a => new Set(a.map(x => x.toFixed(5))).size;
+  check('nine separate centers form three rows of three', [0,1,2].every((j) =>
+    distinct(bounds.map(p => p[j])) === [3,1,3][j]) &&
+    new Set(bounds.map(p => p.map(x => x.toFixed(5)).join())).size === 9);
+  const symbols = await readings();
+  check('bare factors before multiplication', ['2×2−1','2³−1','2³+1','(2³)²+1'].every(v => symbols.includes(v)));
+  await click('#decimal');
+  await checkReadouts(page, 'Decimal chair array');
+  check('the decimal lens evaluates all seven expressions', same(sorted((await readings()).map(Number)), [3,7,9,21,63,65,1365]));
+  check('notation leaves the arrangement unchanged', same((await state(page)).positions,square.positions));
+  await click('#bare');
+  check('powers can be restored', same(await readings(),symbols));
+}
+
+async function telescope() {
+  for (const [k,hex] of ['0x2A','0xAAA','0x2AAAA'].entries()) {
+    const s = await slide(k/2);
+    check('the focal address is visible at L'+k, s.level === k &&
+      (await readings())[0] === String(Number(hex)) && (await page.locator('#hudSub').textContent()).includes(hex));
+    check('L'+k+' shows a fresh cell around the origin', s.positions[42].every(x => x === 0) &&
+      new Set(s.positions.map(p => p.join())).size === 64);
+  }
+}
+
+async function comparison() {
+  const s = await state(page);
+  check('the 2D comparison replaces the 3D canvas',
+    await page.locator('#cv').isVisible() && !await page.locator('#stage .solid-gl').isVisible());
+  for (const i of range(5)) {
+    await slide(i/4);
+    check('comparison row '+i+' drives all four readouts', same(await readings(),s.matrix[i]));
+  }
+  const rect = await page.locator('#cv').boundingBox();
+  await page.mouse.click(rect.x + rect.width/2, rect.y + rect.height*.60);
+  await settle(page);
+  check('clicking the middle row selects the index comparison', same(await readings(),s.matrix[2]));
+}
+
+async function live() {
+  const layout = await page.evaluate(() => ({
+    strip: !!document.querySelector('#stage ~ .strip #plot'),
+    gids: new Set([...document.querySelectorAll('#drawer [data-lean-gid]')].map(a => a.dataset.leanGid)).size,
+    cards: [...document.querySelectorAll('#presets [data-preset]')].map(b => b.dataset.preset)
+  }));
+  check('five citable presets in order', same(layout.cards,cards));
+  check('strip outside the stage and all 22 theorem links in the drawer', layout.strip && layout.gids === 22);
+  for (const [i,run] of [polar,puzzle,catalan,telescope,comparison].entries()) {
+    await click('[data-preset="'+cards[i]+'"]');
+    const s = await state(page);
+    check(cards[i]+' opens at its stop', s.id === cards[i] && close(s.t,stops[i]) && !s.playing);
+    await checkReadouts(page, cards[i]);
+    await run();
+  }
+  await click('[data-speed="2.5"]');
+  check('speed control selects 2.5×', await page.locator('[data-speed="2.5"]').getAttribute('aria-pressed') === 'true');
+  await page.setViewportSize({width:390,height:844});
+  await settle(page);
+  await click('[data-tour="prev"]');
+  check('phone tour returns to a live 3D scene', (await state(page)).id === cards[3] && (await solidPixels(page)).share > 0);
+  await page.setViewportSize({width:1440,height:900});
+}
+
+try {
+  await T.goto(book,id,'?lang=en');
+  await settle(page);
+  for (const lang of ['zh', 'en']) {
+    const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
+      anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
+    check(lang + ' drawer links', same(links, [
+      ['§38.50', `../../${lang}/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html`],
+      ['A205', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
+    ]), JSON.stringify(links));
+  }
+  verifyModel(await state(page));
+  if (T.results.every(r => r.ok)) {
+    await live();
+    for (const lang of ['zh','en']) for (const [i,card] of cards.entries()) {
+      const p = await openStill(T,book,id,card,lang);
+      const s = await state(p);
+      await checkReadouts(p, lang+' '+card);
+      check(lang+' still '+card, !s.playing && s.id === card && close(s.t,stops[i]) &&
+        (await p.locator('#hudBig').textContent()).length > 0);
+      await p.context().close();
+    }
+    await stageFirstChecks(T,book,id,{ solid:{ preset:cards[2] } });
+  }
+} catch (error) {
+  check('suite completes',false,error.stack);
+} finally {
+  check('no browser errors across experiments', T.errors.length === 0, T.errors.join('\n'));
+  await T.finish();
+}
