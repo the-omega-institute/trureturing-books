@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//FINITE-WINDOW-24 · Layers and time">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//FINITE-WINDOW-24 · 层与时间</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="layerless-timeless-finite-window-projection-sandbox">
+<div class="app lab window24">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>FINITE-WINDOW-24</h1>
+      <p class="tagline"><span class="zh">窗口一变，能数的层和能读的拍就变了。</span><span class="en">The window sets how many layers and beats we can read.</span></p>
+    </div>
+    <div class="status">
+      <span class="reference">§38.56 / A214</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
+    <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+    <div class="presets cards" id="presets">
+      <button class="preset" type="button" data-preset="inductive-floor-vs-coinductive-klein-ouroboros" aria-pressed="false">
+        <kbd>1</kbd><span class="code">0 ↔ 42</span><span class="cn zh">塔有底，环有吗？</span><span class="cn en">Where does the loop start?</span>
+      </button>
+      <button class="preset" type="button" data-preset="finite-bitwidth-caliper-and-residual-floor" aria-pressed="false">
+        <kbd>2</kbd><span class="code">6 → 24 bit</span><span class="cn zh">窗口下还剩多少？</span><span class="cn en">What falls below the floor?</span>
+      </button>
+      <button class="preset" type="button" data-preset="page-wootters-timeless-crystal-vs-window-time" aria-pressed="false">
+        <kbd>3</kbd><span class="code">S₀ → S₁</span><span class="cn zh">静止中读出八拍</span><span class="cn en">Eight beats from a still set</span>
+      </button>
+      <button class="preset" type="button" data-preset="fixed-24bit-layer-depth-vs-time-horizon-balance" aria-pressed="false">
+        <kbd>4</kbd><span class="code">3 × K × H</span><span class="cn zh">层深与时长如何分配？</span><span class="cn en">Depth or time?</span>
+      </button>
+      <button class="preset" type="button" data-preset="scale-gauge-shift-and-custom-seed-orbit-inspector" aria-pressed="false">
+        <kbd>5</kbd><span class="code">T⁸ = I</span><span class="cn zh">换种子，查周期</span><span class="cn en">Trace a different seed</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="有限窗口的三维投影" data-aria-en="3D finite-window projections" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-label="四壳层与局部读数" data-aria-en="Four shells and their local readings"></canvas>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span id="stageCaption"></span></div>
+      <button class="handle" id="stageHandle" type="button" aria-describedby="handleHelp" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+      <div class="hud-bl">
+        <output id="stageResult"></output>
+        <div id="legend"></div>
+      </div>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+    <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
+    </nav>
+  </main>
+
+  <aside class="side" id="evidence" aria-label="窗口与读数" data-aria-en="Window and readings">
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">原理与依据</span><span class="en">Theory and evidence</span></button>
+    <section class="panel sec controls-panel">
+      <label for="dial"><span id="dialName"></span><output for="dial" id="value"></output></label>
+      <input type="range" id="dial" min="0" max="7" step="1">
+      <fieldset hidden id="seeds">
+        <legend><span class="zh">四壳层种子</span><span class="en">Four-shell seed</span></legend>
+        <div class="choices">
+          <button type="button" class="chip" data-period="8">T = 8</button>
+          <button type="button" class="chip" data-period="1">T = 1</button>
+          <button type="button" class="chip" data-period="2">T = 2</button>
+          <button type="button" class="chip" data-period="4">T = 4</button>
+        </div>
+        <div class="digits">
+          <label>S0<select id="s0"></select></label>
+          <label>S1<select id="s1"></select></label>
+          <label>S2<select id="s2"></select></label>
+          <label>S3<select id="s3"></select></label>
+        </div>
+        <button type="button" class="chip" id="shift"><span class="zh">移一壳并翻转</span><span class="en">Shift and flip</span> ↻</button>
+      </fieldset>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">窗口读数</span><span class="en">Window readings</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p id="detail"></p>
+    </section>
+    <div class="lean num"><span class="ok">NUM</span><span id="audit"></span></div>
+  </aside>
+
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="r">⌖</button>
+    <span hidden id="viewHelp"><span class="zh">拖动或用 A D W S 旋转，正负键缩放，R 复位。</span><span class="en">Drag or use A D W S to rotate, plus and minus to zoom, R to reset.</span></span>
+    <span hidden id="handleHelp"><span class="zh">左右拖动或按方向键调节，Home 与 End 跳到两端。</span><span class="en">Drag horizontally or use the arrows to adjust. Home and End select the limits.</span></span>
+    <a class="chip jump" href="#evidence"><span class="zh">读数 ↓</span><span class="en">Readings ↓</span></a>
+  </footer>
+</div>
+
+<dialog class="evidence-drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
+  <div class="sheet">
+    <header class="sheet-header">
+      <h2 id="drawerTitle"><span class="zh">有限窗口的依据与边界</span><span class="en">What the window establishes</span></h2>
+      <button class="chip" id="closeInfo" type="button" aria-label="关闭" data-aria-en="Close" autofocus>✕</button>
+    </header>
+    <p><span class="zh">这组实验是示意，不是证明。</span><span class="en">This experiment is an illustration, not a proof.</span></p>
+    <div class="lean num"><span class="ok">NUM</span><div>
+      <span class="zh">每次把第 0 壳送到末位，交换其中三对相邻位并逐位取反。四步后每壳都翻了一次，八步后全部复原。按第 0 壳筛选，再读第 1 壳。相同的钟值可以对应多个读数。</span>
+      <span class="en">Move shell 0 to the end, swap its three adjacent bit pairs and complement each bit. After four shifts every shell has flipped once. Eight shifts restore the word. Filter by shell 0 and read shell 1. A clock value can have several matches.</span>
+    </div></div>
+    <div class="lean model"><span class="ok">MODEL</span><div>
+      <span class="zh">0 位起点表示不预设底层标签。环上的翻转接缝表示单侧粘合。每 6 位算一层，窗外余位用云团表示，质量与熵只作类比。另一种分法把八个三位帧排成 K 层、每层 H 拍。</span>
+      <span class="en">The 0-bit starting point assigns no floor label. The twist represents one-sided identification. Each six visible bits count as one layer. The cloud represents omitted bits, with mass and entropy as analogies. A separate allocation arranges eight three-bit frames into K layers of H beats each.</span>
+    </div></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><div>
+      <span class="zh">Aczel (1988) 与 Rutten (2000) 分别讨论非良基集合与余代数。DeWitt (1967) 研究量子引力约束。Page &amp; Wootters (1983) 与 Giovannetti et al. (2015) 讨论条件时钟，Rovelli (1996) 讨论关系量子力学。Wilson (1971/1975) 的重整化群提供尺度比较的背景。这些是文献背景，本书未将其形式化。</span>
+      <span class="en">Aczel (1988) treats non-well-founded sets and Rutten (2000) develops coalgebra. DeWitt (1967) studies constraints in quantum gravity. Page &amp; Wootters (1983) and Giovannetti et al. (2015) explore conditional clocks. Rovelli (1996) develops relational quantum mechanics. Wilson (1971/1975) provides the renormalization group context for scale changes. These works provide background and are unformalized here.</span>
+    </div></div>
+    <div class="lean open"><span class="ok">OPEN</span><div>
+      <span class="zh">怎样把余位数和可测的质量或熵联系起来？怎样从条件关联得到物理时间的方向？这套有限计数仍未回答这些问题。</span>
+      <span class="en">How might omitted bits relate to measurable mass or entropy? What could give conditional correlations a physical arrow of time? The finite counts leave both questions open.</span>
+    </div></div>
+  </div>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>

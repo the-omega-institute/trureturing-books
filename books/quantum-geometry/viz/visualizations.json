@@ -18772,6 +18772,70 @@
       "capture_lock": "links"
     },
     {
+      "id": "layerless-timeless-finite-window-projection-sandbox",
+      "code": "OMEGA//FINITE-WINDOW-24",
+      "title": "有限窗口里的层与时间",
+      "title_en": "Layers and time in a finite window",
+      "summary": "四个壳层首尾相接，哪一层算底？在同一组八个状态上改变窗口、读出时钟，再把 24 位分给层深和时长。",
+      "summary_en": "Where does a loop of four shells begin? Widen the window, read a clock from eight stationary states and divide 24 bits between depth and time.",
+      "path": "layerless-timeless-finite-window-projection-sandbox/",
+      "thumbnail": "layerless-timeless-finite-window-projection-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.56",
+      "presets": [
+        "inductive-floor-vs-coinductive-klein-ouroboros",
+        "finite-bitwidth-caliper-and-residual-floor",
+        "page-wootters-timeless-crystal-vs-window-time",
+        "fixed-24bit-layer-depth-vs-time-horizon-balance",
+        "scale-gauge-shift-and-custom-seed-orbit-inspector"
+      ],
+      "preset_titles": {
+        "inductive-floor-vs-coinductive-klein-ouroboros": {
+          "zh": "塔有底，环有吗？",
+          "en": "Where does the loop start?"
+        },
+        "finite-bitwidth-caliper-and-residual-floor": {
+          "zh": "窗口下还剩多少？",
+          "en": "What falls below the floor?"
+        },
+        "page-wootters-timeless-crystal-vs-window-time": {
+          "zh": "静止中读出八拍",
+          "en": "Eight beats from a still set"
+        },
+        "fixed-24bit-layer-depth-vs-time-horizon-balance": {
+          "zh": "层深与时长如何分配？",
+          "en": "Depth or time?"
+        },
+        "scale-gauge-shift-and-custom-seed-orbit-inspector": {
+          "zh": "换种子，查周期",
+          "en": "Trace a different seed"
+        }
+      },
+      "tags": [
+        "余归纳",
+        "克莱因翻转",
+        "关系时间",
+        "有限窗口"
+      ],
+      "tags_en": [
+        "Coinduction",
+        "Klein flip",
+        "Relational time",
+        "Finite window"
+      ],
+      "theory": [
+        {
+          "label": "§38.51",
+          "label_en": "§38.51",
+          "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html",
+          "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "formula42-bare-coproduct-and-staircase-sandbox",
       "code": "OMEGA//FORMULA-42",
       "title": "42 的裸余积与进位阶梯",
