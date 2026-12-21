@@ -28,6 +28,10 @@ $$
 
 While the unwrapped non-well-founded terminal coalgebra $\nu F$ (`MODEL`) already removes any bottom `Layer 0` floor by coinductive bisimilarity, incorporating the **ultraviolet–infrared (UV–IR) one-sided Klein throat closure** of [§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)–[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md) welds deep inward ultraviolet descent seamlessly back into far-field outward infrared expansion into a single closed ring possessing neither a starting floor nor a winding odometer. To keep epistemic scope transparent, we distinguish cleanly between **the unwrapped coinductive fixed point $\nu F$ alongside the general $M$-shell $6M$-bit closed Klein ring family $\mathcal{C}_{6M} \cong (\mathbb{B}^6)^M$ (`MODEL`, $M \ge 1$, approaching the unbounded coinductive limit as $M \to \infty$)** and **the explicit four-shell `24-bit` closed Klein ring $\mathcal{C}_{24}$ ($M = 4$, $6 \times 4 = 24\text{ bits}$, $2^{24} = 16{,}777{,}216$ states, `NUM`)** audited below: $\mathcal{C}_{24}$ is chosen strictly as an exhaustively verifiable four-shell finite arithmetic witness, never claiming that the entire physical cosmos is restricted to `24` bits!
 
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="inductive-floor-vs-coinductive-klein-ouroboros" height="500"}
+Level-indexed bottom-up tower versus the zero-bit coinductive one-sided Klein loop: stacking an explicit $N$-floor tower on the left requires $\lceil\log_2(N+1)\rceil$ floor-counter bits above a posited basement, whereas the singleton pure-throat coalgebraic seed on the right carries $0$ bits of layer-index memory and closes seamlessly via three-axis Klein involution $\kappa_6$ across the four-shell witness ring $\mathcal{C}_{24}$ without any privileged starting floor or winding odometer (`NUM` / `MODEL`).
+:::
+
 ### 38.56.1.3 "Layer Count K Is Merely a Tick Mark on the Observer's Finite Ruler": Bitwidth Saturation and Residual Load {#sec-ch38-56-1-3}
 
 If the ontology itself has no layers, where did the nested depth parameter $K$ in earlier sections come from? **Counted depth $K$ is not an architectural floor plate of the cosmos, but a saturation tick mark on the finite $W$-bit register ruler carried by an embedded observer.** Resolving each independent `6-bit` transition shell consumes `6 bits` of working register capacity; on an $M$-shell closed ring $\mathcal{C}_{6M}$, an observer of bitwidth $W$ resolves at most $K_{\mathrm{shell}}(M, W) := \min\bigl(M, \lfloor W / 6\rfloor\bigr)$ shells, stalling at $K = \lfloor W / 6\rfloor$ not because nature hits an objective "Planck basement," but because the observer's register saturates:
@@ -40,6 +44,10 @@ M = 4\;\;(\mathcal{C}_{24}) &: \quad W \in \{6, 12, 18, 24\} \;\longmapsto\; \bi
 $$
 
 On the four-shell witness ring $\mathcal{C}_{24}$, observers holding $W = 6, 12, 18$ bits count $K_{\mathrm{shell}} = 1, 2, 3$ layers while leaving $R_{\mathrm{rem}} = 18, 12, 6$ unresolved sub-floor bits ($2^{18} = 262{,}144$, $2^{12} = 4{,}096$, or $2^6 = 64$ indistinguishable microstates per resolved state, `NUM`) blurred across their truncation boundary as effective rest-mass load ([§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md), [§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)), background thermal entropy, or unresolved fluctuation noise (`MODEL`); yet whenever a wider instrument $W' > W$ probes deeper (reaching zero remainder $(4, 0)$ at $W' = 24$ on $\mathcal{C}_{24}$), that apparent sub-floor noise reopens into deterministic `6-bit` sub-shells!
+
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="finite-bitwidth-caliper-and-residual-floor" height="500"}
+Finite-bitwidth caliper and sub-floor residual spectrum: sweeping window bitwidth $W \in \{6, 12, 18, 24\}$ across the four-shell closed witness ring $\mathcal{C}_{24}$ steps resolved shells and unread residuals through $(K_{\mathrm{shell}}, R_{\mathrm{rem}}) = (1, 18), (2, 12), (3, 6), (4, 0)$, unfolding the $262{,}144$, $4{,}096$, $64$, down to $1$ blurred sub-floor microstates from effective rest-mass and thermal-entropy load back into deterministic six-bit sub-shells (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -74,6 +82,10 @@ $$
 
 Note the exact division of roles (`NUM` vs. `MODEL`): static conditioning on the unordered set $\Omega_{\mathrm{timeless}}$ yields the phase-indexed correlation bijection $c \mapsto s_1(c)$ obeying $s_1(c) \neq c$ on all `8 / 8` phases, whereas the directed `8`-beat sequential ordering $[1 \to 2 \to 43 \to 63 \to 61 \to 62 \to 40 \to 0]$ arises from stepping the reference phase along the cyclic cross-scale gauge shift $\mathcal{S}_{24}$ (furnishing a finite-register discrete analogue of timeless Wheeler–DeWitt states and Page–Wootters relational conditioning, `MODEL`).
 
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="page-wootters-timeless-crystal-vs-window-time" height="500"}
+Globally stationary eight-state orbit versus twelve-bit Page–Wootters relational time: the closed ensemble $\Omega_{\mathrm{timeless}}$ generated from seed $(0, 1, 2, 43) = \mathtt{0xAC2040}$ undergoes zero collective change under cross-scale shift $\mathcal{S}_{24}$, shares the uniform eight-state marginal $\Sigma_8 = \{0, 1, 2, 40, 43, 61, 62, 63\}$ across all four shells, and maintains $96 / 192$ exact half-filling, yet clamping a twelve-bit window onto $(s_0, s_1)$ and conditioning on local phase $s_0 = c$ extracts the eight-beat relational stream $1 \to 2 \to 43 \to 63 \to 61 \to 62 \to 40 \to 0$ with $s_1(c) \neq c$ on every beat (`NUM` / `MODEL`).
+:::
+
 ### 38.56.2.3 The Fixed-Bitwidth Layer–Time Conservation Law (3 · K · H = W) and Three-Regime Window Comparison {#sec-ch38-56-2-3}
 
 One and the same fixed-bitwidth working register $W$ locks an observer's simultaneously tracked **layer depth $K$** and retained **temporal frame horizon $H$** into an exact reciprocal trade-off. Because each 3D spatial octant frame occupies `3 bits` ($\mathbb{B}^3$, $2^3 = 8$ corners; [§38.12](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md), [§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)), partitioning a $W$-bit register rectangularly across $K$ tracked nested layers with $H$ sequential `3-bit` history frames per layer enforces the bitwidth conservation law (`NUM`):
@@ -97,6 +109,10 @@ The table below summarizes how the same `24-bit` timeless closed witness $\mathc
 | **Narrow-Window Finite Observer** | $W_{\mathrm{win}} = 6\text{ bits}$, resolves `1` shell, leaves `18 bits` ($2^{18}$ states) | $(K, H) = (1, 8)$ (`1` layer, `8`-frame smooth history) | Sees a single macro 3D grid; deeper structure appears as a layerless pointlike mass core | Experiences smooth multi-frame temporal flow; unread `18 bits` blur into rest mass & thermal entropy |
 | **Medium-Window Finite Observer** | $W_{\mathrm{win}} = 12\text{ bits}$ $\Pi_{12}=(s_0,s_1)$, `2` shells, `12 bits` left | $(K, H) = (2, 4)$ or $(4, 2)$ (multirate balance) | Resolves parent-child gear meshing and a finite-$K$ self-similar throat ladder | Conditioning on $s_0=c$ yields `8 / 8` non-stationary `8`-beat relational time; `12 bits` act as sub-floor noise |
 | **Full Closed-Loop Untruncated Limit** | $W_{\mathrm{win}} = 24\text{ bits}$ ($W = 6M$ generally), `4` shells, `0 bits` left | Full depth dive $(K, H) = (8, 1)$ (`1` static frame/layer) | All `4` shells share marginal $\Sigma_8$ & close seamlessly via $\kappa_6$, dissolving any privileged floor | $\mathcal{S}_{24}(\Omega_{\mathrm{timeless}})=\Omega_{\mathrm{timeless}}$ (`0` global change) & $H=1$ (`0` frame diff), dissolving external time & noise together |
+
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="fixed-24bit-layer-depth-vs-time-horizon-balance" height="500"}
+Reciprocal trade-off between layer depth and temporal horizon inside a fixed twenty-four-bit register: partitioning $3 \cdot K \cdot H = 24$ at $3$ bits per spatial octant frame across shallow long-history $(1, 8)$, two-layer multirate $(2, 4)$, four-shell minimal-arrow $(4, 2)$, and full inward-dive $(8, 1)$ allocations shows how committing the entire bitwidth budget vertically to $K = 8$ layers collapses each layer's temporal horizon to $H = 1$ static frame and freezes macroscopic time readout (`NUM` / `MODEL`).
+:::
 
 ---
 
@@ -131,6 +147,10 @@ All ten finite state counts, involution fixed sets, `24-bit` orbit invariants, t
 | **10. `24-Bit` Layer–Time Conservation Splits** | Solve positive-integer factor equation $3\cdot K\cdot H = 24$ ($K\cdot H = 8$) for $(K,H)$ | Admits `4` exact pairs **`(1, 8), (2, 4), (4, 2), (8, 1)`**; full depth dive $(8,1)$ leaves $H=\mathbf{1}$ static frame (`0` inter-frame temporal buffer) |
 :::
 
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="scale-gauge-shift-and-custom-seed-orbit-inspector" height="500"}
+Cross-scale gauge shift and custom-seed orbit inspector: iterating $\mathcal{S}_{24}$ from arbitrary four-shell seeds on $\mathcal{C}_{24}$ contrasts the period-$1$ stationary wormhole spine $(42, 42, 42, 42) = \mathtt{0xAAAAAA}$, the reference-injective benchmark seed $(0, 1, 2, 43) = \mathtt{0xAC2040}$ inducing a single-valued eight-beat relational stream, and repeating-reference seeds such as $(0, 1, 0, 2)$ where distinct neighbors produce a multi-valued relation, while auditing zero XOR drift and exact orbit periods (`NUM` / `MODEL`).
+:::
+
 ::: {.remark #rem-ch38-layerless-timeless-epistemic-boundary title="Literature Provenance for Non-Well-Founded Sets and Universal Coalgebra, the Timeless Wheeler–DeWitt Constraint, Page–Wootters Relational Time, and Wilsonian Renormalization, With Four-Tier Epistemic Accounting"}
 Corresponding to verbatim proposition **[A214](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)** (`TURN-223`), this section contains zero formalization blocks and zero program code, enforcing the monograph's four-tier epistemic contract:
 
@@ -151,3 +171,9 @@ Advancing the finite-window layer–time projection model $\mathfrak{W}_{\mathrm
 ---
 
 We have thus dismantled the provisional scaffolds of both engraved floor numbers and an external master clock atop the layerless, timeless coinductive substrate: **counted layers $K$ are the vertical saturation ticks of a finite-$W$-bit observer probing inward into a layerless coinductive loop, experienced time $H$ is the horizontal relational phase stream sliced out of a timeless stationary ensemble by that same bounded window, and the two trade off reciprocally under $3 \cdot K \cdot H = W$ inside one palm-sized register budget**. Yet if the untruncated coinductive loop is globally stationary and never mints net bits out of nothing, whence arises the vast apparent "inflation of information" across the observed world -- and how do an observer's attention, choice, lived experience, and proper time collapse into one ontological equation? We turn immediately to the closing fifty-seventh section of Chapter 38, **[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)**, uniting foveated `63K + 1` lazy unfolding, `s ⊕ 42` mask unity, and stuttering-free proper time into **"Attention = Choice = Experience = Time = Observer"**!
+
+<a id="finite-window-24-full-lab"></a>
+
+::: {.viz src="layerless-timeless-finite-window-projection-sandbox" height="620"}
+Interactive laboratory for the layerless and timeless coinductive ontology and finite-window dual projections (`OMEGA//FINITE-WINDOW-24`): unifying the zero-bit coalgebraic seed, bitwidth-caliper truncation spectrum $(K_{\mathrm{shell}}, R_{\mathrm{rem}})$, twelve-bit Page–Wootters eight-beat relational readout on the stationary ensemble $\Omega_{\mathrm{timeless}}$, fixed-register conservation law $3 \cdot K \cdot H = 24$, and multi-seed cross-scale gauge-shift orbit auditing on $\mathcal{C}_{24}$ (`NUM` / `MODEL`).
+:::
