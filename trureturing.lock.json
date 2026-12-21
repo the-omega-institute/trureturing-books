@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e6a0a6b94212778ba875dfb45599739cd4be256a",
-  "pinned_at": "2026-12-21T18:57:51Z",
+  "commit": "5c2b939a3dd809a8bdc6d1240ea68f5c6041d245",
+  "pinned_at": "2026-12-21T19:28:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11024,6 +11024,45 @@
       "statement_id": "sha256:75abc9a6c2f60b626ffc5ddbf3d19ef46893a21a9e0d36972d2d30bae00af356",
       "line": 66,
       "signature": "theorem pext_pdep (byte : BitVec 8) : pext (pdep byte) = byte",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.address_round_trips",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 118,
+      "signature": "theorem address_round_trips (i : Fin 42) (x : Address) : let encode",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.gate_round_trips": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.gate_round_trips",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 137,
+      "signature": "theorem gate_round_trips (c : Cell) (g : Gate) : let toGate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.prefix_staircase",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 251,
+      "signature": "theorem prefix_staircase : let place",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
