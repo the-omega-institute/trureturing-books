@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "900637a3c6df64cc46948bac782897f224ff656b",
-  "pinned_at": "2026-12-20T22:23:07Z",
+  "commit": "a946213bd6a4c5591a64590f3ec36786f7f03816",
+  "pinned_at": "2026-12-21T01:51:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -50304,6 +50304,28 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicPredecessors.predecessor_iff_labeled_closed_walk": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicPredecessors",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.PeriodicPredecessors.predecessor_iff_labeled_closed_walk",
+      "kind": "theorem",
+      "statement_id": "sha256:da1254a31800b8f3f599022ed1ca94102d1220fa5db382a20f1c36cbf506b0e8",
+      "line": 19,
+      "signature": "theorem predecessor_iff_labeled_closed_walk {Alphabet : Type} {n : Nat} (rule : Alphabet → Alphabet → Alphabet → Alphabet) (target : Fin (n + 1) → Alphabet) : let successor",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/Rule110/ForbiddenBlock.no_alternating_zero_ended_block": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/Rule110/ForbiddenBlock",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.Rule110.ForbiddenBlock.no_alternating_zero_ended_block",
+      "kind": "theorem",
+      "statement_id": "sha256:d2666bec605595a56557040633f68ba9d0a25c16cde0bdb9ce3863baa8f957c6",
+      "line": 32,
+      "signature": "theorem no_alternating_zero_ended_block : ∀ {n : Nat} (source : Fin (n + 1) → Bool) (start : Fin (n + 1)), let successor",
+      "axioms": [
         "propext"
       ]
     },
