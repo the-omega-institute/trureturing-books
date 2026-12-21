@@ -17,6 +17,7 @@
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo">OMEGA<span>//</span>CHAIR-TAPE64</h1>
     </div>
+    <div class="tagline"><span class="zh">七个缺口，一把中心榫。</span><span class="en">One keystone fills seven notches.</span></div>
     <div class="status">
       <span class="pill">§38.42 · A195</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
@@ -51,9 +52,13 @@
       <canvas class="fill" id="cv" role="img" aria-label="可旋转的三维椅形寻址模型" data-aria-en="Rotatable 3D chair addressing model"></canvas>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
       <div class="hud-tr">
+        <select class="chip thumb-hide" id="shell" aria-label="当前壳层" data-aria-en="Active shell" hidden></select>
         <select class="chip thumb-hide" id="sample" aria-label="坐标样本" data-aria-en="Coordinate sample" hidden></select>
       </div>
-      <div class="hud-bl" id="legend"></div>
+      <div class="hud-bl">
+        <strong id="stageFact"></strong>
+        <span id="legend"></span>
+      </div>
       <button class="handle" id="scrubHandle" type="button" aria-controls="lam" aria-label="拖动或用方向键调节进度" data-aria-en="Drag or use arrow keys to scrub"></button>
       <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
     </div>
@@ -64,7 +69,8 @@
     </div>
     <div class="strip">
       <section class="panel phase-strip">
-        <h2 class="phase-label"><span class="zh">沿时间轴观察</span><span class="en">Along the timeline</span></h2>
+        <h2 class="phase-label" id="plotTitle"></h2>
+        <canvas id="trace" aria-labelledby="plotTitle"></canvas>
         <div id="phases"></div>
       </section>
     </div>
@@ -73,7 +79,7 @@
     <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
     <section class="panel sec">
       <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="aside">NUM</span></h2>
-      <dl class="audit-list" id="readouts"></dl>
+      <dl class="ro" id="readouts"></dl>
     </section>
     <section class="lean model" id="model" hidden>
       <h2>MODEL</h2>
@@ -100,6 +106,10 @@
   <div class="sheet">
     <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
     <h2 id="drawerTitle"><span class="zh">§38.42 · 依据与开放问题</span><span class="en">§38.42 · Evidence and open questions</span></h2>
+    <details>
+      <summary><span class="zh">本卡的精确计算</span><span class="en">Exact calculations for this card</span></summary>
+      <dl class="audit-list" id="ledger"></dl>
+    </details>
     <p><span class="zh">这个实验室不是证明。下列 Lean 声明分别支持正文引用的结论。</span><span class="en">This lab is not a proof. Each Lean declaration supports the corresponding result cited in the chapter.</span></p>
     <p class="source-links">
       <a class="zh" href="../../zh/ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.html">§38.42 正文</a>

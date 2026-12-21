@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { playsAfter, session, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+import { openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'oqrc-formal-computation-and-oqr64-architecture-sandbox';
@@ -9,7 +9,7 @@ const WORD = '0x0000000000001bcc';
 const VIEWS = ['TENSOR_2C2C', 'BILOCAL_Q64', 'PRIME_ZECK64', 'SUPEROP_12x5'];
 const CARDS = [
   { id: 'tensor-fibers', step: 0, subtitle: '8 {macro} × 512 {micro}' },
-  { id: 'qr-spacetime', step: 2, subtitle: '[1, 1, 1, 2] = [1, 1, 1, 2]' },
+  { id: 'qr-spacetime', step: 1, subtitle: '[1, 1, 1, 2] = [1, 1, 1, 2]' },
   { id: 'prime-zeck64', step: 0, subtitle: STREAM + ' · {bits}' },
   { id: 'posit-x', step: 42, subtitle: '64/64 · 2048 → 42' },
   { id: 'oqr64-register', step: 0, subtitle: WORD },
@@ -19,12 +19,66 @@ const { page, check } = T;
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
 const state = () => page.evaluate(() => window.__VIZ_API__.getState());
-const choose = (group, attribute, value) => page.locator(group + ' [data-' + attribute + '="' + value + '"]').click();
+const choose = async (group, attribute, value) => {
+  await page.locator(group + ' [data-' + attribute + '="' + value + '"]').click();
+  await settle(page);
+};
+const geometry = () => page.evaluate(() => window.__VIZ_API__.geometry());
 const preset = (id) => choose('#presets', 'preset', id);
 const mode = (group, value) => choose(group, 'mode', value);
 const readouts = () => page.locator('#readouts dd').allTextContents();
 const subtitle = () => page.locator('#stageSub').textContent();
-const seek = (step) => page.locator('#time').fill(String(step));
+const moatProbe = () => page.locator('#probe').textContent();
+const seek = async (step) => {
+  await page.locator('#time').fill(String(step));
+  await settle(page);
+};
+
+async function fractionalKeys() {
+  await preset('prime-zeck64');
+  for (const [target, t, key, next] of [
+    ['#stage', 1.25, 'ArrowLeft', 0], ['#stage', 0.75, 'ArrowRight', 2],
+    ['#stageHandle', 1.25, 'ArrowLeft', 0], ['#time', 0.75, 'ArrowRight', 2]
+  ]) {
+    const samples = await page.evaluate(t => {
+      const api = window.__VIZ_API__, play = document.querySelector('#play');
+      const sample = () => {
+        const { step, playing, t } = api.getState();
+        return [Math.round(100 * t) / 100, playing, step, document.querySelector('#time').valueAsNumber,
+          document.querySelector('#stageHandle').getAttribute('aria-valuenow'), document.querySelector('#tau').textContent];
+      };
+      api.setStep(0);
+      const raf = window.requestAnimationFrame, frames = [];
+      try {
+        window.requestAnimationFrame = fn => frames.push(fn);
+        play.click();
+        // Three steps per second, with the runtime capping each frame at 100 ms.
+        const start = performance.now();
+        for (const ms of t === 0.75 ? [100, 200, 250] : [100, 200, 300, 400, 1250 / 3]) {
+          for (const frame of frames.splice(0)) frame(start + ms);
+        }
+        const running = sample();
+        api.setLang('en');
+        const translated = sample();
+        play.click();
+        api.setLang('zh');
+        return [running, translated, sample()];
+      } finally {
+        window.requestAnimationFrame = raf;
+        for (const frame of frames.splice(0)) frame(performance.now());
+      }
+    }, t);
+    const shown = [1, 1, '1', '1 / 3'];
+    equal(target + ' agrees at ' + t + ' during playback, translation and pause', samples,
+      [[t, true, ...shown], [t, true, ...shown], [t, false, ...shown]]);
+    await page.locator(target).press(key);
+    await settle(page);
+    const { step, playing } = await state();
+    equal(target + ' ' + key + ' from ' + t + ' moves once from displayed step 1',
+      [step, playing, await page.locator('#time').inputValue(), await page.locator('#stageHandle').getAttribute('aria-valuenow')],
+      [next, false, String(next), String(next)]);
+  }
+}
 
 async function exactChecks() {
   const { tensor, machine, zeck, parity, matrix, moat, register } = await page.evaluate(() => window.__VIZ_API__.audit());
@@ -89,6 +143,185 @@ async function exactChecks() {
       { id: VIEWS[3], word: WORD, rings: [3020, 1, 0, 0, 0], header: 0, macro: 4, repacked: WORD },
     ],
   });
+}
+
+async function cubeChecks() {
+  // Observe the renderer inputs for a complete frame. Bind each wire's endpoints
+  // to the actual bit beads in world coordinates, including highlighted wires.
+  const { edges, highlights, clearance } = await page.evaluate(() => {
+    const sc = TRV.solids[0];
+    const { bead, line } = sc;
+    const points = new Map(), lines = [];
+    try {
+      sc.bead = (p, s) => {
+        points.set(String(p), { index: Number(s.key.slice(4)), center: sc.p(p), radius: s.r });
+        bead(p, s);
+      };
+      sc.line = (path, style) => {
+        lines.push({ path, style });
+        line(path, style);
+      };
+      window.__VIZ_API__.renderNow();
+    } finally {
+      Object.assign(sc, { bead, line });
+    }
+    const edges = [], highlights = [];
+    let clearance = Infinity;
+    for (const { path, style } of lines) {
+      const ends = [path[0], path.at(-1)].map(p => points.get(String(p)).index).sort((a, b) => a - b);
+      edges.push(ends.join('-'));
+      if (style.color === TRV.palette.magenta) highlights.push(ends.join('-'));
+      for (let k = 1; k < path.length; k++) {
+        const [x, y] = sc.p(path[k - 1]), [u, v] = sc.p(path[k]);
+        const dx = u - x, dy = v - y;
+        for (const { index, center: [cx, cy], radius } of points.values()) {
+          if (ends.includes(index)) continue;
+          const t = Math.min(1, Math.max(0, ((cx - x) * dx + (cy - y) * dy) / (dx * dx + dy * dy)));
+          clearance = Math.min(clearance, Math.hypot(x + t * dx - cx, y + t * dy - cy) - radius - style.width / 2);
+        }
+      }
+    }
+    return { edges: edges.sort(), highlights: highlights.sort(), clearance };
+  });
+  const expected = [], selected = [];
+  for (let a = 0; a < 64; a++) for (let b = a + 1; b < 64; b++) {
+    const left = a.toString(2).padStart(6, '0'), right = b.toString(2).padStart(6, '0');
+    if ([...left].filter((c, i) => c !== right[i]).length === 1) {
+      expected.push(a + '-' + b);
+      if (a === 42 || b === 42) selected.push(a + '-' + b);
+    }
+  }
+  equal('truth cube draws each of the 192 one-bit edges exactly once', edges, expected.sort());
+  equal('truth cube highlights only the six wires incident to 42', highlights, selected.sort());
+  check('truth cube wires clear unrelated beads in the home projection', clearance > 0, String(clearance));
+}
+
+async function halfway(action, value) {
+  const sample = await page.evaluate(([action, value]) => {
+    const api = window.__VIZ_API__, sc = TRV.solids[0];
+    const raf = window.requestAnimationFrame, frames = [];
+    try {
+      window.requestAnimationFrame = fn => frames.push(fn);
+      api[action](value);
+      const now = performance.now() + (action === 'setMode' ? 370 : 150);
+      for (const frame of frames.slice()) frame(now);
+      api.renderNow();
+      return { ...api.geometry(), marks: sc.marks().filter(m => m.kind === 'bead') };
+    } finally { window.requestAnimationFrame = raf; }
+  }, [action, value]);
+  await settle(page);
+  return sample;
+}
+
+async function treeChecks() {
+  const parents = await page.evaluate(() => {
+    const sc = TRV.solids[0], { line } = sc;
+    const lines = [];
+    try {
+      sc.line = (path, style) => { lines.push(path); line(path, style); };
+      window.__VIZ_API__.renderNow();
+    } finally { sc.line = line; }
+    const beads = sc.marks().filter(m => m.kind === 'bead');
+    const centers = Array.from({ length: 13 }, (_, i) => {
+      const node = beads.slice(5 * i, 5 * i + 5);
+      return [0, 1, 2].map(d => node.reduce((sum, m) => sum + m.p[d], 0) / node.length);
+    });
+    const identify = p => centers.findIndex(c => c.every((x, i) => Math.abs(x - p[i]) < 1e-6));
+    return lines.map(path => path.map(identify)).filter(pair => pair.some(id => id >= 0));
+  });
+  equal('the 13 node centers form one binary tree with 12 parent links', parents,
+    [[1, 0], [2, 0], [3, 1], [4, 1], [5, 2], [6, 2], [7, 3], [8, 3], [9, 4], [10, 4], [11, 5], [12, 5]]);
+}
+
+async function diagramChecks() {
+  await settle(page);
+  const { slices } = await geometry();
+  const words = slices.flat();
+  check('eight separate sheets cover exactly the first 512-state fiber', slices.length === 8 &&
+    slices.every((slice, k) => slice.length === 64 && slice.every(w => w >> 9 === k)) &&
+    new Set(words).size === 512 && words.every(w => (w & 0x111) === 0));
+  await preset('qr-spacetime');
+  const wave = await geometry();
+  equal('one parallel wave with two orders and a single shared end', wave.nodes.map(n => n.values),
+    [[1, 2, 1, 1], [2, 1, 0, 2], [1, 1, 1, 2], REG0]);
+  check('coprime square closes spatially', wave.links.length === 4 &&
+    wave.links.every(e => e.fired && e.tick === 1) &&
+    isDeepStrictEqual(wave.links[1].to, wave.links[3].to));
+  equal('the coprime clock commits both operations by tick one',
+    [await page.locator('#time').getAttribute('max'), wave.nodes.map(n => n.tick)], ['1', [null, null, 1, 0]]);
+  await seek(0);
+  const waveMid = await halfway('setStep', 1);
+  check('both rules travel together through both paths of the square',
+    waveMid.links.every(e => e.pulse && e.pulse[1] > e.from[1] && e.pulse[1] < e.to[1]) &&
+    await subtitle() === '[1, 1, 1, 2] = [1, 1, 1, 2]');
+  await mode('#machineModes', 'shared');
+  const locked = await geometry();
+  equal('shared prime emits a disabled read, separate endpoints and two causal ticks',
+    locked.links.map(e => [e.rule, e.fired, e.tick]), [['A', true, 1], ['C', true, 2], ['C', false, 1], ['A', true, 2]]);
+  check('shared ticks descend vertically into different lanes',
+    locked.links[1].from[0] === locked.links[1].to[0] && locked.links[1].to[1] > locked.links[1].from[1] &&
+    locked.links[1].to[0] !== locked.links[3].to[0]);
+  await seek(0);
+  for (const tick of [1, 2]) {
+    const mid = await halfway('setStep', tick);
+    equal('shared rule motion at tick ' + tick, mid.links.filter(e => e.pulse).map(e => e.rule),
+      tick === 1 ? ['A'] : ['C', 'A']);
+  }
+  await fractionalKeys();
+  await preset('oqr64-register');
+  const beads = () => page.evaluate(() => TRV.solids[0].marks().filter(m => m.kind === 'bead'));
+  for (const [id, name] of [['2', 'ribbon'], ['4', 'truth cube'], ['5', 'tree']]) {
+    const start = await beads();
+    const mid = await halfway('setMode', id);
+    const end = await beads();
+    check('the same 64 rendered beads travel continuously into the ' + name, mid.progress > 0 && mid.progress < 1 &&
+      mid.marks.length === 64 && mid.marks.every(({ x, y, key }, i) => {
+        const a = start[i], b = end[i];
+        return key === a.key && key === b.key && Math.hypot(x - a.x, y - a.y) > 0 && Math.hypot(x - b.x, y - b.y) > 0 &&
+          mid.sites[i].digit === Number((BigInt(WORD) >> BigInt(i)) & 1n);
+      }));
+  }
+  await treeChecks();
+  const layouts = new Set();
+  for (const [index, view] of [...VIEWS, 'POSIT_CUT6', 'ORTHO_AST64'].entries()) {
+    await mode('#registerModes', index);
+    const { sites } = await geometry();
+    const marks = await page.evaluate(() => TRV.solids[0].marks().filter(m => m.kind === 'bead'));
+    const positions = sites.map(s => [Math.round(s.x), Math.round(s.y)].join(','));
+    layouts.add(positions.join('/'));
+    equal(view + ' makes all 64 flip-flops visible at distinct positions',
+      [sites.length, new Set(positions).size, marks.filter(m => !m.hidden).length], [64, 64, 64]);
+    equal(view + ' carries exactly one unchanged register', sites.map(s => s.digit).reverse().join(''),
+      BigInt(WORD).toString(2).padStart(64, '0'));
+    check(view + ' tracks the selected address', sites.every((s, i) => s.step === i) &&
+      (await state()).registerView === view);
+  }
+  equal('six distinct projections including both illustrative views', layouts.size, 6);
+  await mode('#registerModes', '4');
+  const cube = await geometry();
+  const bounds = await page.locator('#cv').boundingBox();
+  await page.mouse.click(bounds.x + cube.sites[42].x, bounds.y + cube.sites[42].y);
+  await settle(page);
+  equal('directly selecting address 42 shows all six one-bit neighbors', await readouts(),
+    [WORD, '42 → 0', '101010', '[43, 40, 46, 34, 58, 10]']);
+  await cubeChecks();
+  await mode('#registerModes', '5');
+  equal('tree retains address 42 as the third cell of node 9', await readouts(),
+    [WORD, '42 → 0', '9 / 13', '12 × 5 + 4 = 64']);
+  await mode('#registerModes', '1');
+  await page.mouse.move(bounds.x + 120, bounds.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + 315, bounds.y + 200, { steps: 5 });
+  await page.mouse.up();
+  await settle(page);
+  const turned = await beads();
+  const back = turned.find(m => m.key === 'bit-0'), front = turned.find(m => m.key === 'bit-7');
+  check('Bilocal orbit puts bit 7 in front of the center of bit 0',
+    Math.hypot(front.x - back.x, front.y - back.y) < (await geometry()).sites[7].beadRadius);
+  await page.mouse.click(back.x, back.y);
+  await settle(page);
+  equal('a tap in the overlap selects visible bit 7', [(await state()).step, (await readouts())[1]], [7, '7 → 1']);
+  await T.goto(BOOK, ID, '?lang=zh');
 }
 
 async function standaloneChecks(lang) {
@@ -162,8 +395,20 @@ async function standaloneChecks(lang) {
   equal(lang + ' local moat readouts', await readouts(), ['32/32', '30/32', '[20, 23, 17, 29, 5, 53]', '[29, 29, 29, 29, 29, 29]']);
   for (const [step, word] of [21, 20, 23, 17, 29, 5, 53, 42].entries()) {
     await seek(step);
-    equal(lang + ' moat candidate ' + word, await subtitle(), 'w = ' + word + ' · ' + (step === 0 ? 30 : step === 7 ? 32 : 29) + ' / 32');
+    const expected = 'w = ' + word + ' · ' + (step === 0 ? 30 : step === 7 ? 32 : 29) + ' / 32';
+    equal(lang + ' moat candidate ' + word, [await subtitle(), await moatProbe()], [expected, expected]);
   }
+  await choose('#lenses', 'lens', 'model');
+  await seek(1);
+  equal(lang + ' model lens keeps the moat explanation and updates the probe', [await subtitle(), await moatProbe()],
+    [lang === 'zh' ? '从 21 翻转任一位都少满足一个子句。' : 'Any single-bit flip from 21 loses one satisfied clause.', 'w = 20 · 29 / 32']);
+  const trap = (await geometry()).sites.find(site => site.step === 0);
+  const canvas = await page.locator('#cv').boundingBox();
+  await page.mouse.move(canvas.x + trap.x, canvas.y + trap.y);
+  equal(lang + ' hovering the trap previews its own score', await moatProbe(), 'w = 21 · 30 / 32');
+  await page.locator('#lenses').hover();
+  equal(lang + ' leaving the moat restores the selected neighbor', await moatProbe(), 'w = 20 · 29 / 32');
+  await choose('#lenses', 'lens', 'num');
 
   await preset(CARDS[4].id);
   const registers = [
@@ -205,6 +450,12 @@ async function embeddedChecks(lang) {
   });
   equal(lang + ' Space pauses without advancing or scrolling', after, [false, paused.t, scroll, true]);
 
+  await preset(CARDS[3].id);
+  await mode('#proofModes', 'moat');
+  await choose('#lenses', 'lens', 'model');
+  await seek(1);
+  equal(lang + ' embedded model lens tracks the moat neighbor', await moatProbe(), 'w = 20 · 29 / 32');
+
   await page.setViewportSize({ width: 740, height: 500 });
   for (const { id, step, subtitle: text } of CARDS) {
     await T.goto(BOOK, ID, '?embed=1&preset=' + id + '&lang=' + lang);
@@ -214,6 +465,17 @@ async function embeddedChecks(lang) {
     equal(lang + ' embedded figure ' + id,
       [current.lang, current.preset, current.step, current.playing, await page.locator('html').getAttribute('data-figure'), await subtitle()],
       [lang, id, step, false, '1', expected]);
+    const still = await openStill(T, BOOK, ID, id, lang);
+    equal(lang + ' chapter still and matching live figure agree for ' + id,
+      await still.locator('#stageSub').textContent(), expected);
+    await still.context().close();
+    if (id === 'posit-x') {
+      await mode('#proofModes', 'moat');
+      equal(lang + ' embedded figure opens the moat on the trap', await moatProbe(), 'w = 21 · 30 / 32');
+      await page.locator('#stageHandle').press('ArrowRight');
+      await settle(page);
+      equal(lang + ' embedded figure handle selects the first neighbor', await moatProbe(), 'w = 20 · 29 / 32');
+    }
   }
   await choose('#tour', 'tour', 'next');
   equal(lang + ' figure tour wraps to the first experiment', (await state()).preset, CARDS[0].id);
@@ -227,6 +489,7 @@ T.context.on('request', request => {
 try {
   await T.goto(BOOK, ID, '?lang=zh');
   await exactChecks();
+  if (T.results.every(result => result.ok)) await diagramChecks();
   // Fail promptly on an invariant violation before running the more expensive rendering checks.
   if (T.results.every(result => result.ok)) {
     await stageFirstChecks(T, BOOK, ID, { solid: true });

@@ -195,6 +195,61 @@ We verify every quantitative identity of this section directly in float-free exa
 2. **Explicit $\mathbb{F}_{16}$ Frobenius Root Check, Invertible $\mathcal{B}_4$ Basis Bijection, and Complete Von Staudt Prime Enumeration**: In $\mathbb{F}_{16} = \mathbb{F}_2[\zeta]/(\zeta^4+\zeta+1)$, $\zeta^4 = \zeta + 1$ yields $(\zeta^2+\zeta)^4 = \zeta^8 + \zeta^4 = (\zeta^2+1) + (\zeta+1) = \zeta^2+\zeta$, confirming that $z^4 + z = 0$ cuts out the exact $4$-element subfield $\{0, 1, \zeta^2+\zeta, \zeta^2+\zeta+1\} \cong \mathbb{F}_4$ (masks $m \in \{0, 1, 6, 7\}$); evaluating $\mathcal{B}_4(b_3,b_2,b_1,b_0) = (b_3\oplus b_0,\, b_2\oplus b_0,\, b_2\oplus b_1\oplus b_0,\, b_1\oplus b_0)$ across all four roots yields $0 \mapsto 0 = 5\cdot 0$, $1 \mapsto 15 = 5\cdot 3$, $6 \mapsto 5 = 5\cdot 1$, and $7 \mapsto 10 = 5\cdot 2$ (with $\mathcal{B}_4^{-1}\circ\mathcal{B}_4 = \mathrm{id}_{\mathbb{F}_2^4}$), under which $\mathbb{F}_2 = \{0, 1\}$ ($z^2 + z = 0$) lands directly on $\{0, 15\} = \{5\cdot 0_4, 5\cdot 3_4\}$; meanwhile, the positive divisors $d \in \{1, 2, 3, 4, 6, 12\}$ of $12$ give candidates $d + 1 \in \{2, 3, 4, 5, 7, 13\}$, and discarding the sole composite $4 = 2^2$ leaves $\{2, 3, 5, 7, 13\}$ with product $2 \times 3 \times 5 \times 7 \times 13 = 42 \times 65 = 2730 = \mathtt{0xAAA}_{16}$ (and antipodal twin $T_{\mathrm{pair}}(21,21) = T_{\mathrm{axis}}(21,21) = 21 \times 65 = 1365 = \mathtt{0x555}_{16}$, $2730 + 1365 = 4095 = \mathtt{0xFFF}_{16}$).
 :::
 
+**What do the twelve arcs miss?** Adjacent spherical octants differ in one sign. Draw a vertex for each octant and an edge for each shared arc. The result is a cube. Label its vertices by three bits. The twelve edges sample just three kinds of difference, one for each bit flip. Suppose we also measure the three kinds of face diagonal. Can we predict coherence along a body diagonal?
+
+Consider a testable model (MODEL). Fix all eight populations and retain the XOR translations from the preceding section. Drop the seven-cycle symmetry and the requirement that all eight chairs use the same matrix. Let the factor multiplying $E_{ij}$ be $\exp(-t r_s)$ with $s=i\oplus j$ and $r_0=0$. This divides the $56$ off-diagonal entries into seven classes of eight. For each nonzero three-bit mask $m$, apply an independent phase flip at rate $w_m/2$. The phase on address $i$ is $(-1)^{m\cdot i}$, with the dot product taken modulo two. When $m\cdot s=1$, a flip changes the entry by minus twice its value. Hence
+
+$$
+r_s=\sum_{m\cdot s=1}w_m,\qquad
+4w_m=-\sum_{s=1}^7(-1)^{m\cdot s}r_s\quad(m\ne0).
+$$
+
+::: {.theorem #thm-ch38-three-bit-phase-cone title="Inverting the three-bit phase weights and completing the rates" lean="D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_spectrum_iff,D5/S3/Quantum/Measurement/Dephasing/ThreeBitPhaseCone.phase_completion_iff"}
+Use the three-bit expansions of $1,\ldots,7$ as indices. For arbitrary real $r_1,\ldots,r_7$, put $A_m=-\sum_{s=1}^6(-1)^{m\cdot s}r_s$. Nonnegative real weights $w_m$ satisfying the first equation above exist if and only if
+
+$$
+\max_{m\cdot7=1}(-A_m)\le r_7\le\min_{m\ne0,\ m\cdot7=0}A_m .
+$$
+
+When these conditions hold, the unique solution is given by $4w_m=A_m-(-1)^{m\cdot7}r_7$.
+:::
+
+::: proof
+Each nonzero mask reverses four signs. Two distinct nonzero masks reverse exactly two signs in common. The signed sum keeps four copies of the selected weight and cancels two positive against two negative copies of every other weight. Exchanging masks and differences gives the same count, so substitution recovers all seven rates. The four odd-weight masks give lower bounds and the three even-weight masks give upper bounds. Zero weights are allowed at the endpoints. The full proof is checked by the Lean kernel.
+:::
+
+**Hand derivation.** If the left endpoint exceeds the right, the data rule out this model. If the first six rates are all $1$, masks with an odd number of ones give $4w_m=r_7$, and the remaining nonzero masks give $4w_m=2-r_7$. Every point in $0\le r_7\le2$ is attainable. At $t=\log 2$ the six classes retain half their coherence, while a simultaneous flip of all three bits can retain anything from $1/4$ to $1$. The incidence of the twelve arcs leaves the choice of dynamics open.
+
+**What can a snapshot tell us?** Try $r_7=3$. Put $q=e^{-t}$ and arrange the retention factors in the matrix $C_{ij}=q^{r_{i\oplus j}}$. Applying it to the eight Walsh sign vectors gives eigenvalues $1+6q+q^3$, $1-q^3$ (fourfold) and $1-2q+q^3$ (threefold). At $q=1/2$ all are positive. Dividing them by eight gives the mixing probabilities of the eight phase gates. Earlier, at $q=3/4$, the last eigenvalue is $-5/64$. Even a uniform superposition would then give an output with a negative eigenvalue. A valid channel at one instant therefore need not give a valid exponential trajectory (hand derivation).
+
+**Putting the noise on the twelve arcs.** Choose one cube edge. Give its endpoints amplitudes $A,B$ and the other six vertices zero. Suppose that real diagonal jumps on the edges are independent. Choose units so that each jump contributes the squared amplitude difference to the decay rate of a pair of addresses (MODEL). Parallel edges may have different strengths. Each XOR class contains four unordered pairs. For each pair take the negative logarithm of its retention factor and divide by elapsed time. Then average these four rates.
+
+In the chosen direction the four pairs contribute just one term $(A-B)^2$. In each of the six other classes each endpoint pairs with a vertex of zero amplitude, giving a total of $A^2+B^2$. Thus the three face-diagonal classes and the body-diagonal class have the same mean rate $R$. Write $a_i$ for the three directional edge means. Sum the common and differential powers separately in each direction (hand derivation),
+
+$$
+p_i=\sum\frac{(A+B)^2}{8},\qquad q_i=\sum\frac{(A-B)^2}{8},\qquad
+R=\sum_i(p_i+q_i),\qquad a_i=R-p_i+q_i.
+$$
+
+Conversely, place two independent jumps on each of the four parallel edges in direction $i$. Give the first equal endpoint amplitudes of magnitude $\sqrt{p_i/2}$ and the second opposite amplitudes of magnitude $\sqrt{q_i/2}$. Substitution recovers the prescribed powers, with uniform rates within each class.
+
+::: {.theorem #thm-ch38-cube-edge-power title="Nonedge rates compatible with three edge rates" lean="D5/S3/Quantum/Measurement/Dephasing/CubeEdgePhaseRates.edge_power_iff"}
+Let $a_1,a_2,a_3,R$ be real and write $S=\sum_i a_i$. Six nonnegative real numbers $p_i,q_i$ satisfying the displayed equations for $R,a_i$ exist if and only if
+
+$$
+2\max_i a_i\le S,\qquad
+\max\left(\frac S4,\frac S2-\min_i a_i\right)\le R\le\frac S2 .
+$$
+:::
+
+::: proof
+In direction $i$ the two powers differ by $R-a_i$, so their sum must be at least $|R-a_i|$. If the three minima add up to at most $R$, allocate the surplus to the first direction. Recover each pair of nonnegative powers from its sum and difference. Expanding the eight sign choices in the three absolute values yields the stated conditions. The full proof is checked by the Lean kernel.
+:::
+
+**Hand derivation.** With all three edge rates equal to $1$, the range of $R$ runs from $3/4$ to $3/2$. Opposite signs alone attain the lower endpoint and equal signs alone attain the upper one. In the uniform realizations above, prepare the equal superposition of all eight addresses. After time $4\log 2$ the simultaneous three-bit flip has expectation $1/8$ and $1/64$, respectively. The incidence of the twelve arcs still leaves a choice of how the two ends fluctuate together.
+
+What if the three edge readings are again $1$ but all four nonedge readings are $1/2$? This violates $4R\ge S$. The seven-mask model can still produce these data. Give each two-bit mask weight $1/4$ and the three-bit mask weight $1/2$. With error at most $\epsilon$ in every rate, compatibility with the local model requires $3(1-\epsilon)\le4(1/2+\epsilon)$. The threshold $1/7$ is attained at edge rates $6/7$ and nonedge rates $9/14$. Allowing several edges to share a noise source can also change the criterion. The test therefore probes the joint assumptions, including independence.
+
 ::: {.problem #prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling title="Parameter-Free Lindblad Generator Selection on the 4096 Superoperator Space and Dynamical Bernoulli–Modular Coupling of 0xAAA = 2730 (OPEN)"}
 The three-tier self-referential squaring radix and $4096$ *Yilin* superoperator model $\mathfrak{T}_{2\text{-}4\text{-}16}$ (`MODEL`) points honestly toward two unresolved open problems at the intersection of discrete quantum-channel theory and arithmetic physics (`OPEN`; cf. [@prob-ch38-inverse-problem-reconstruction-and-macroscopic-recoherence] and [@prob-ch38-chair44-gauge-field-continuum-and-klein-unfolding]):
 

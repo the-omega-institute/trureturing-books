@@ -1,7 +1,7 @@
 #stage { container-type: size; }
-.logo span, .hud-tl .big { color: var(--cyan); }
+.logo span { color: var(--cyan); }
 .hud-tl .big, .preset .code, .tile-label, .tour .what b { text-transform: none; }
-.hud-tl .big { letter-spacing: 0.04em; }
+.hud-tl .big { letter-spacing: 0; }
 .hud-tl .sub, .hud-bl { line-height: 1.35; }
 .hud-tl .sub { white-space: pre-line; overflow-wrap: anywhere; }
 .hud-bl > span { white-space: nowrap; }
@@ -20,7 +20,21 @@
 .lean code, #readoutDetail, #readout { overflow-wrap: anywhere; }
 
 .lab .strip { height: auto; }
-.strip .panel { padding: 9px 12px; }
+.strip .panel { padding: 6px 12px; }
+.lab .strip #timeline { flex: none; height: 34px; }
+.strip .head { padding: 0; }
+#operation { max-width: 100%; min-height: 32px; background: var(--panel-solid); color: var(--ink); border: 1px solid var(--line-hot); padding: 3px 6px; }
+.stage .hud-tr:has(#operation[hidden]) { display: none; }
+.stage .hud-tl .sub { font-family: var(--font-data); }
+#readoutDetail { display: block; font-size: 12px; color: var(--dim); margin-top: 4px; }
+#probe { display: block; min-height: 1.45em; }
+.stage .hud-tl { z-index: 2; }
+.stage .hud-bl { font-size: 12px; }
+@container (max-height: 340px) {
+  .stage .hud-bl { bottom: 5px; font-size: 10px; }
+  .stage .hud-tl .sub { line-height: 1.2; }
+  .stage .hud-tr { top: 5px; }
+}
 .strip-data { display: flex; gap: 5px; flex-wrap: wrap; }
 .strip-data code {
   font-family: var(--font-data);
@@ -32,7 +46,7 @@
 }
 :root[data-embed] .lab .strip { height: auto; }
 
-.stage .tile-label {
+.stage .tile-label:not(.digit) {
   padding: 0 3px;
   color: var(--ink);
   background: var(--panel-solid);
@@ -49,7 +63,9 @@
   padding: 0;
   border: 2px solid var(--amber);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--amber) 12%, transparent);
+  background: var(--stage-bg);
+  color: var(--amber);
+  font: 600 12px var(--font-data);
   box-shadow: var(--glow-amber);
   transform: translate(-50%, -50%);
   cursor: grab;
@@ -60,6 +76,48 @@
 .stage.still .handle, :root[data-thumb-mode] .handle, :root[data-shot] .handle { display: none; }
 
 @container (max-width: 350px) {
-  .stage .tile-label { font-size: 9px; padding-inline: 2px; }
+  .stage .tile-label:not(.digit) { font-size: 10px; padding-inline: 2px; }
   .hud-tl .big { font-size: 12px; }
+}
+
+.stage { background: radial-gradient(ellipse, var(--panel-solid), var(--stage-bg) 74%); }
+.stage .hud-tl .big { color: var(--sigma); font-size: 16px; letter-spacing: 0; }
+.stage .hud-tl .sub { font-size: 13px; line-height: 1.4; }
+#probe { color: var(--cyan); font: 12px/1.45 var(--font-data); overflow-wrap: anywhere; }
+.stage.inspecting, .stage.inspecting canvas { cursor: pointer; }
+.stage .tag.digit {
+  color: var(--on-accent);
+  font: 600 14px/1 var(--font-data);
+  text-shadow: none;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.stage .tag.digit.muted { color: var(--ink); }
+.stage .tag.backed { padding: 2px 5px; background: var(--panel-solid); color: var(--ink); }
+.tour .what, .preset .cn, .sheet .lede { color: var(--sigma); }
+.sheet li b { color: var(--cyan); }
+#infoBtn { min-height: 38px; }
+.drawer { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.drawer .sheet { min-width: 0; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.sheet > .row { position: sticky; top: -18px; background: var(--sheet); padding-block: 6px; z-index: 1; }
+#drawerClose { min-height: 42px; flex-shrink: 0; }
+
+.handle::after { content: ""; position: absolute; inset: -9px; }
+@media (max-width: 520px) {
+  .app.lab > header.top { gap: 6px; }
+  .brand { gap: 4px 8px; }
+  .logo { font-size: 19px; }
+  .app.lab .chip, .app.lab .tbtn, .app.lab select { min-height: 38px; }
+  .app.lab .tbtn { min-width: 40px; }
+  .app.lab > footer.rail { grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  .lab .rail .keys { grid-column: 1 / -1; }
+  .lab .clock { gap: 6px; }
+  .drawer .sheet { padding-inline: 14px; }
+}
+@container (max-width: 560px) {
+  .stage .hud-tl { left: 12px; max-width: calc(100% - 24px); }
+  .stage .hud-tl .big { font-size: 14px; }
+  .stage .hud-tl .sub, #probe { font-size: 11.5px; }
+  .stage .hud-bl { gap: 4px 10px; }
+  .stage .tag.digit { font-size: 12px; }
 }

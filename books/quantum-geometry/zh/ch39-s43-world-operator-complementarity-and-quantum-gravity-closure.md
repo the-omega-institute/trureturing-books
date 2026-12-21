@@ -45,7 +45,7 @@
    \end{bmatrix}_{8 \times 8} \;=\; \underbrace{\mathbf{\Omega}_{\mathrm{diag}}(\boldsymbol{\psi})}_{\mathbf{8}_{\mathrm{GR}}\text{ 度规核}} \;+\; (1 - \eta)\underbrace{\mathbf{\Omega}_{\mathrm{off}}(\boldsymbol{\psi})}_{\mathbf{56}_{\mathrm{QM}}\text{ 干涉壳}}.
    $$
 
-   两个矩阵扇区在希尔伯特—施密特内积下正交。模型将八个布居读成时钟与体积权重，将相干项读作干涉振幅。把布居换算成固有时或体积须有独立的校准。
+   两个矩阵扇区在希尔伯特—施密特内积下正交。模型将八个布居读成时钟与体积权重，将相干项读作干涉振幅。把布居换算成固有时或体积须有独立的校准。统一的 $1-\eta$ 也有可检验的后果。取八个振幅全为 $1$，改用[§38.33.4](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md#sec-ch38-33-4)的七类相位模型。若前六类保留率都是 $1/2$，只让第七类取 $z$，则两次预测的矩阵之差是 $(z-z')X^{\otimes3}/8$，其中 $X$ 交换 $0,1$。因 $\operatorname{Tr}X=0$，迹掉任一位就看不见差别。保留三位并把三个 $X$ 测量的符号相乘，平均值恰为 $z$。单参数模型预报 $1/2$，七类模型允许 $[1/4,1]$（手工推导）。
 
 | 世界算符正交扇区 | 矩阵槽位与 `Chair44` 计数 | 对 $\eta$ 的响应 | 有限模型的读法 |
 | :--- | :---: | :---: | :--- |
