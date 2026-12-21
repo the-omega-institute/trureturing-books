@@ -10,7 +10,7 @@
 
 ## 29.14.1 八项零公理结构基线、双圆弧有理球面合成与“极小”的双重代数界定 {#sec-ch29-14-1}
 
-我们首先作为全书结构基线并置参引八项官方声明级公理列表严格为空（`[]`，蓝色 **`LEAN ✓ · 无公理`**）的冻结声明，锚定二阶有理射流幂零截断、单纯上边缘闭链正合性、正交半步三射线格拉姆余量、二倍赫维茨核心单位模方与劳维尔对角逃逸底座：
+我们首先作为全书结构基线并置参引八项官方声明级公理列表严格为空（`[]`，蓝色 **`LEAN ✓ · 无公理`**）的冻结声明，锚定二阶有理射流幂零截断、单纯上边缘两步幂零与闭链零和、正交半步三射线格拉姆余量、二倍赫维茨核心单位模方与劳维尔对角逃逸底座：
 
 ::: {.theorem #thm-ch29-minimal-arc-body-omega-axiom-free-anchors title="有理二阶射流立方幂零与腰点展开、两步单纯上边缘幂零与闭链零和、正交半步三射线四分之一曲率余量、赫维茨晶核单位坐标加倍后的模平方等于四及劳维尔自应用对角逃逸包（零公理结构基线）" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，以下八项声明的官方公理列表均严格为空（`[]`）并同时成立：
@@ -121,7 +121,7 @@
 | **零维顶点／轴极点** | `8` 枚尖角顶点 $(\pm 1, \pm 1, \pm 1)$ | **`6` 枚轴极点** $\{\pm\mathbf{e}_x, \pm\mathbf{e}_y, \pm\mathbf{e}_z\}$（`MODEL`：`OQR-0` 六线视界） |
 | **一维直棱对比极小圆弧** | `12` 根平直刚性线段（$K = 0$，切空间平直度规） | **`12` 段正交 $90^\circ$ 四分极小圆弧**（`3 × 4`；`MODEL`：`12`-bit 联络） |
 | **二维面片与内禀曲率** | `6` 张平直正方形（边长 $2$，内角和 $2\pi$，角超 $0$，面对角线 $2\sqrt{2}$） | **`8` 块球面三直角三角形**（三内角皆 $\frac{\pi}{2}$，角超 $\frac{\pi}{2} =$ 弧长） |
-| **测地平行移动矢量和乐** | 单张平直面内部闭合环路为 $0^\circ$ 平凡恒等（曲率奇异集中于 `8` 枚 $\frac{\pi}{2}$ 角亏尖角） | **每圈光滑卦限边界旋转 `+90°`**（$+\mathbf{e}_x$ 处 $\mathbf{e}_y \mapsto \mathbf{e}_z$），`4` 圈（$360^\circ$）归元 |
+| **测地平行移动矢量和乐** | 单张平直面内部闭合环路为 $0^\circ$ 平凡恒等（曲率奇异集中于 `8` 枚 $\frac{\pi}{2}$ 角亏尖角） | **每圈分段光滑卦限边界旋转 `+90°`**（$+\mathbf{e}_x$ 处 $\mathbf{e}_y \mapsto \mathbf{e}_z$），`4` 圈（$360^\circ$）归元 |
 | **四元数旋量双覆叠提升** | 单张 $K=0$ 平直面内部（避开多面体尖角奇点）旋量输运平凡无翻号 | **$\mathbf{S}_{\triangle} = 2(1+\mathbf{i})$**：`4` 圈 $\to \mathbf{-64}$（旋子 $-1$）；`8` 圈 $\to \mathbf{+4096}$（旋子 $+1$） |
 | **跨尺度嵌套穿喉接口** | 封闭方盒或仅在零维中心点相触的八叉树切块 | **穿孔 `Chair7`（`7` 胞）**：`12 = 3`（`42` 喉领弧）`+ 9`（内壁弧）；`7 × 3 = 21` 关联 |
 
@@ -175,7 +175,7 @@ $$
 
 1. **机器验证结构基线（本版锁文件解析出的提交）**：[@thm-ch29-minimal-arc-body-omega-axiom-free-anchors] 的 $8$ 项零公理冻结声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch29-minimal-arc-body-cayley-spinor-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）作为全书结构基线并置参引，严格限于各自陈述的数学定理；
 2. **零浮点精确多项式、拓扑、平行移动、四元数与模 $2$ 关联账本（`手工推导` / `NUM`）**：$\mathbb{Z}[u,v]$ 上的双圆弧恒等式 $A^2 + B^2 + C^2 \equiv R^2$ 与四组整算例、$90^\circ$ 齐次莫比乌斯步 $Q_{90}([p:q]) = [p+q : q-p]$ 与二阶射流圆 $(1-2\eta^2, 2\eta) \bmod \eta^3$、`15 = 3 + 12` 极点配对与 $\chi(\mathcal{S}_{\mathrm{oct}})=2$ 对比 $\chi(\mathbb{RP}^2)=1$ 对比 $\chi(\mathcal{K}_{16})=0$ 普查、纯整数平行移动 $P_{\mathbf{u}\to\mathbf{v}}$（单圈 $+90^\circ$、`4` 圈 $360^\circ$）、利普希茨四元数积 $\mathbf{S}_{\triangle} = 2(1+\mathbf{i})$、$\mathbf{S}_{\triangle}^4 = -64$、$\mathbf{S}_{\triangle}^8 = +4096$ 以及穿孔 `Chair7` 的 `7 × 3 = 21` 关联与 `12 = 3 + 9` 模 $2$ 边界二分（[@ex-ch29-minimal-circular-arc-body-eight-channel-audit]）均由精确整数算术直接核实；
-3. **外部经典文献归属（文献结果，未在本书形式化）**：球面三角角超与曲率面积分见 A. Girard（1629）、C. F. Gauss（1827）与 P. O. Bonnet（1848）；有限转动合成、四元数、有理球极参数化与整四元数环见 O. Rodrigues（1840）、W. R. Hamilton（1844）、A. Cayley（1846）、R. Lipschitz（1886）与 A. Hurwitz（1898）；测地平行移动、和乐群与旋量双覆叠见 T. Levi-Civita（1917）、É. Cartan（1922/1926）与 P. A. M. Dirac（1928）；离散曲率与小面片格点规范联络见 T. Regge（1961）与 K. G. Wilson（1974）；三维 `7` 格椅形重铺与手性单砖 `Chair44` 见 S. W. Golomb（1964）、M. Baake & U. Grimm（2013）与 Tsiokos（2026，`arXiv:2609.19214v1`）；
+3. **外部经典文献归属（文献结果，未在本书形式化）**：球面三角角超与曲率面积分见 A. Girard（1629）、C. F. Gauss（1827）与 P. O. Bonnet（1848）；有限转动合成、四元数、有理球极参数化与整四元数环见 O. Rodrigues（1840）、W. R. Hamilton（1844）、A. Cayley（1846）、R. Lipschitz（1886）与 A. Hurwitz（1896）；测地平行移动、和乐群与旋量双覆叠见 T. Levi-Civita（1917）、É. Cartan（1922/1926）与 P. A. M. Dirac（1928）；离散曲率与小面片格点规范联络见 T. Regge（1961）与 K. G. Wilson（1974）；三维 `7` 格椅形重铺与手性单砖 `Chair44` 见 S. W. Golomb（1964）、M. Baake & U. Grimm（2013）与 Tsiokos（2026，`arXiv:2609.19214v1`）；
 4. **几何原胞综合与开放物理前沿（`MODEL` / `OPEN`）**：将 $\mathfrak{A}_{\mathrm{arc}}$（[@def-ch29-minimal-circular-arc-body-model]）与 `OQR-0` 六线视界、三阶 `12 = 3 + 9` 秩—零度投影、`(16, 64, 4096)` 尺度呼应及虫洞 `42` 跨层嵌套相统一严格属 **`MODEL`** 理论综合，而连续统雷吉—杨-米尔斯作用量恢复、喉领手征费米子输运与规范耦合跑动定量导出保持红色 **`OPEN`**（[@prob-ch29-minimal-arc-body-regge-yangmills-continuum]）。
 :::
 
