@@ -165,24 +165,50 @@
 - **(f) 平均码长（`手工推导`；所用的素数分布估计为 `文献结果`）。** 记 $M_s(X)$、$M_d(X)$ 为两种码长在 $2 \le N \le X$ 上之和除以 $X$。对一切 $X$ 成立的显式下界：码长不超过 $n$ 的 $N \ge 2$ 少于 $2^{n-1}/3$ 个（由 (d)），对 $n = 0, \dots, \lfloor \log_2 X \rfloor + 1$ 累计码长大于 $n$ 的个数，得 $M_s(X) > \log_2 X - \tfrac{2}{3}$。渐近地，
 
   $$
-  M_s(X) = \log_\varphi X - \frac{(\ln\ln X)^2}{2 \ln\varphi} + O(\ln\ln X),
+  M_s(X) = \log_\varphi X - \frac{(\ln\ln X)^2}{2 \ln\varphi} + \kappa \ln\ln X + c_0 + o(1), \qquad \kappa = \frac{3}{2} + \log_\varphi \sqrt{5} \approx 3.1723,
   $$
 
-  于是 $M_s(X) / \log_2 X \to \log_\varphi 2 \approx 1.4404$：平均码长的主项常数与最坏情形相同，稀疏码平均也比二进制长约 $44\%$；次级项是负的，收敛很慢。
+  $c_0$ 是下面证明中给出的常数。于是 $M_s(X) / \log_2 X \to \log_\varphi 2 \approx 1.4404$：平均码长的主项常数与最坏情形相同，稀疏码平均也比二进制长约 $44\%$；次级项是负的，收敛很慢。
 
-  证明。上界：$g_j \le i_j = \pi(p_{i_j})$，$\ell(m) \le \log_\varphi m + 2$，所以 $L_s(N) \le \sum_{p \mid N} \log_\varphi \pi(p) + 4\omega(N) + \sum_j \log_\varphi e_j$。对任何函数 $h \ge 0$，$\sum_{N \le X} \sum_{p \mid N} h(p) = \sum_{p \le X} h(p) \lfloor X / p \rfloor$，所以 $\sum_{p \mid N} h(p)$ 的平均在 $\sum_{p \le X} h(p)/p - \tfrac{1}{X}\sum_{p \le X} h(p)$ 与 $\sum_{p \le X} h(p)/p$ 之间。取 $h = \ln \pi$：由切比雪夫估计，$\ln \pi(p) = \ln p - \ln\ln p + O(1)$，且 $\tfrac{1}{X}\sum_{p \le X} \ln \pi(p) \le \pi(X) \ln X / X = O(1)$；由默滕斯定理，$\sum_{p \le X} \ln p / p = \ln X + O(1)$，$\sum_{p \le X} 1/p = \ln\ln X + B + O(1/\ln X)$（$B$ 为常数），分部求和得 $\sum_{p \le X} \ln\ln p / p = \tfrac12 (\ln\ln X)^2 + O(1)$。所以 $\sum_{p \mid N} \ln \pi(p)$ 的平均是 $\ln X - \tfrac12(\ln\ln X)^2 + O(\ln\ln X)$。$\omega$ 的平均是 $\sum_{p \le X} 1/p + O(1) = \ln\ln X + O(1)$；$\sum_j \log_\varphi e_j$ 的平均不超过 $\sum_p \sum_{e \ge 2} \log_\varphi e / p^e = O(1)$。下界：$\ell(m) > \log_\varphi m$，所以 $L_s(N) > \sum_j \log_\varphi g_j$。设 $p' < p$ 是 $N$ 的相邻素因子（或 $p$ 是最小素因子、$p'$ 不存在），$g = \pi(p) - \pi(p')$。若 $p' \le p/2$ 或 $p'$ 不存在，由切比雪夫估计有与 $p$ 无关的常数 $c > 0$ 使 $g \ge \pi(p) - \pi(p/2) \ge c\,\pi(p)$；否则只用 $g \ge 1$，损失不超过 $\ln \pi(p) \le \ln p$。于是
+  证明。记 $p_i$ 为第 $i$ 个素数，$\delta(m) = \ell(m) - \log_\varphi m$，$\vartheta = \log_\varphi \sqrt{5}$。对任何函数 $h$，$\sum_{N \le X} \sum_{p \mid N} h(p) = \sum_{p \le X} h(p) \lfloor X / p \rfloor$。所用的素数分布结果是带余项的素数定理 $\pi(x) = \operatorname{li}(x) + O(x/\ln^3 x)$，它由 de la Vallée Poussin 的经典误差项 $x e^{-c\sqrt{\ln x}}$ 推出（`文献结果`，未在本书形式化，见 [§22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4)）；由它分部求和得 $\sum_{p \le t} 1/p = \ln\ln t + B + O(1/\ln^2 t)$，$B$ 是默滕斯常数（`手工推导`）。
+
+  *拆分。* $N$ 的素因子下标为 $i_1 < \dots < i_r$ 时，
 
   $$
-  \sum_j \ln g_j \ \ge\ \sum_{p \mid N} \ln \pi(p) - \omega(N) \ln\tfrac{1}{c} - \sum_{\substack{p' p \mid N \\ p/2 < p' < p}} \ln p ,
+  L_s(N) = \sum_{p^e \,\|\, N} \bigl(\ell(\pi(p)) + \ell(e)\bigr) - \rho(N), \qquad \rho(N) = \sum_{j \ge 2} \bigl(\ell(i_j) - \ell(i_j - i_{j-1})\bigr) \ge 0 .
   $$
 
-  最后一项对一切满足条件的素数对求和（非负项多算不影响不等式），其平均不超过 $\sum_{p \le X} \tfrac{\ln p}{p} \sum_{p/2 < p' < p} \tfrac{1}{p'} \le \sum_{p \le X} \tfrac{\ln p}{p} \cdot \tfrac{2\pi(p)}{p}$；由切比雪夫估计 $\pi(p) \ln p = O(p)$，这是 $O\bigl(\sum_{p \le X} 1/p\bigr) = O(\ln\ln X)$。两边合起来即得。
+  第一项是加性函数，可以按素数幂交换求和次序；下面分三块求平均，再处理修正项 $\rho$。
+
+  *指数。* 约定 $\ell(0) = 0$，则 $\sum_{N \le X} \sum_{p^e \| N} \ell(e) = \sum_p \sum_{e \ge 1} \bigl(\ell(e) - \ell(e-1)\bigr) \lfloor X/p^e \rfloor$。增量 $\ell(e) - \ell(e-1)$ 在 $e = 1$ 时是 $2$，在 $e \ge 2$ 且 $e$ 是斐波那契数（$2, 3, 5, 8, \dots$）时是 $1$，否则是 $0$。所以这一块的平均是 $2\sum_{p \le X} 1/p + c_5 + o(1) = 2\ln\ln X + 2B + c_5 + o(1)$，其中 $c_5 = \sum_p \sum_{k \ge 3} p^{-F_k}$。
+
+  *下标的对数部分。* 由素数定理，$\ln \pi(p) = \ln p - \ln\ln p + \eta(p)$，$\eta(p) = O(1/\ln p)$。由勒让德公式，$\sum_{p \le X} \ln p \,\lfloor X/p \rfloor = \sum_{n \le X} \ln n - \sum_p \sum_{e \ge 2} \ln p\, \lfloor X/p^e \rfloor$，由斯特林公式它等于 $X(\ln X - 1 - c_6) + o(X)$，$c_6 = \sum_p \ln p / (p(p-1))$。其余两项里取整只改变 $O(\pi(X) \ln\ln X / X) = o(1)$；分部求和得 $\sum_{p \le X} \ln\ln p / p = \tfrac12 (\ln\ln X)^2 + c_2 + o(1)$；$\sum_p \eta(p)/p$ 绝对收敛，记其和为 $c_3$。所以 $\sum_{p \mid N} \ln\pi(p)$ 的平均是 $\ln X - \tfrac12(\ln\ln X)^2 + K + o(1)$，$K = -1 - c_6 - c_2 + c_3$。
+
+  *下标的零头部分。* 断言 $\sum_{p \le X} \delta(\pi(p))/p = (\vartheta - \tfrac12)\ln\ln X + K_2 + o(1)$，$K_2$ 为常数。把素数按 $F_k \le \pi(p) < F_{k+1}$ 分段。由 $F_k = (\varphi^k - (-\varphi)^{-k})/\sqrt{5}$，段内 $\delta(\pi(p)) = k - \log_\varphi \pi(p)$ 关于 $\log_\varphi \pi(p)$ 以斜率 $-1$ 线性下降，从 $\vartheta + O(\varphi^{-2k})$ 降到 $\vartheta - 1 + O(\varphi^{-2k})$，在变量 $s = \log_\varphi(\pi(p)/F_k) \in [0, 1)$ 上的均值是 $\vartheta - \tfrac12 + O(\varphi^{-2k})$。由上面 $\sum_{p \le t} 1/p$ 的余项，段内权重 $1/p$ 可以换成 $d(\ln\ln t)$；$\delta$ 在段内有界变差，所以每段的误差是 $O(1/k^2)$。在变量 $s$ 下，$d(\ln\ln t)$ 的密度在一段内只相对变化 $O(1/k)$，而一段的总权重是 $O(1/k)$。于是第 $k$ 段的和等于 $\vartheta - \tfrac12$ 乘该段的 $\ln\ln$ 增量再加 $O(1/k^2)$，对 $k$ 求和收敛；末尾不满一段的部分是 $O(1/k) = O(1/\ln X)$，取整的影响是 $O(\pi(X)/X)$。
+
+  *修正项。* 对 $a < b$ 记 $T(a, b) = \ell(b) - \ell(b - a) \ge 0$。$N \le X$ 中以 $p_a$、$p_b$ 为相邻素因子的至多 $X/(p_a p_b)$ 个，这些 $N$ 的密度是 $\tfrac{1}{p_a p_b} \prod_{a < c < b} (1 - 1/p_c)$。只要 $\sum_{a < b} T(a, b)/(p_a p_b) < \infty$，由控制收敛就有
+
+  $$
+  \frac{1}{X} \sum_{2 \le N \le X} \rho(N) \;\to\; r_\infty = \sum_{a < b} \frac{T(a, b)}{p_a p_b} \prod_{a < c < b} \left(1 - \frac{1}{p_c}\right) .
+  $$
+
+  收敛性：设 $F_k \le b < F_{k+1}$，$d = b - F_k$。$a \le d$ 时 $b - a \ge F_k$，$T(a, b) = 0$；一般地 $T(a, b) \le \log_\varphi \tfrac{b}{b - a} + 2$。由切比雪夫估计，$p_a \ge c\, a \ln(a+1)$。$a \le b/2$ 的各项 $T \le 4$，其和不超过 $C \bigl( \ln \tfrac{\ln b}{\ln(d+2)} + \tfrac{1}{(d+1)\ln(d+2)} \bigr)$；$a > b/2$ 的各项 $1/p_a \le C/(b \ln b)$，而 $\sum_{1 \le i < b/2} \bigl(\log_\varphi (b/i) + 2\bigr) = O(b)$，其和不超过 $C/\ln b$。再对 $b$ 以权 $1/p_b \le C/(b \ln b)$ 求和：一段内 $d$ 取遍 $0, \dots, F_{k-1} - 1$，而 $\sum_d \ln \tfrac{\ln F_{k+1}}{\ln(d+2)} = O(F_k / k)$（$d + 2 \ge \sqrt{F_{k+1}}$ 时被加项不超过 $2\ln\tfrac{F_{k+1}}{d+2} / \ln F_{k+1}$，其余至多 $\sqrt{F_{k+1}}$ 项各为 $O(\ln k)$），所以第 $k$ 段贡献 $O(1/k^2)$，级数收敛。
+
+  *合并。* 把各块相加，
+
+  $$
+  M_s(X) = \frac{\ln X - \tfrac12(\ln\ln X)^2 + K}{\ln\varphi} + \left(\vartheta - \frac12\right)\ln\ln X + K_2 + 2\ln\ln X + 2B + c_5 - r_\infty + o(1),
+  $$
+
+  即所述，$\kappa = 2 + \vartheta - \tfrac12$，$c_0 = K/\ln\varphi + K_2 + 2B + c_5 - r_\infty$。$\ln\ln X$ 的系数有两个来源：每个素因子的指数码字贡献 $2$ 位（几乎总是 $e = 1$），间隙码字相对 $\log_\varphi$ 的零头平均为 $\vartheta - \tfrac12$。
 
   稠密码：
 
   $$
-  M_d(X) \sim \zeta(2)\, \frac{X}{\ln^2 X}.
+  M_d(X) = \frac{X}{\ln^2 X} \left( \zeta(2) + \frac{2\bigl(\zeta(2) - \zeta'(2)\bigr)}{\ln X} + O\left(\frac{1}{\ln^2 X}\right) \right), \qquad 2\bigl(\zeta(2) - \zeta'(2)\bigr) \approx 5.1650,
   $$
+
+  其中 $-\zeta'(2) = \sum_{m \ge 1} \ln m / m^2 \approx 0.93755$。主项是 $\zeta(2) X / \ln^2 X$；次级项与主项之比约为 $3.14 / \ln X$，$X = 10^9$ 时仍约为 $15\%$，这是数值上收敛很慢的原因。
 
   证明。由 (b)，$L_d(N) = 2\pi(P^+(N)) + O(\log N)$。第 $k$ 个素数的下标是 $k$，所以 $\sum_{p \le y} \pi(p) = \pi(y)(\pi(y) + 1)/2$，从而
 
@@ -190,10 +216,124 @@
   \sum_{p \le X} \pi(p) \left\lfloor \frac{X}{p} \right\rfloor = \sum_{m \le X} \frac{\pi(X/m)\,\bigl(\pi(X/m) + 1\bigr)}{2} =: U(X).
   $$
 
-  $P^+(N) = p$ 的 $N \le X$ 至多 $\lfloor X/p \rfloor$ 个，$p > \sqrt{X}$ 时恰为 $\lfloor X/p \rfloor$ 个（$N = pm$，$m \le X/p < p$）；又 $\pi(p) \le p$，所以 $\sum_{p \le \sqrt{X}} \pi(p) \lfloor X/p \rfloor \le X\,\pi(\sqrt{X})$，于是 $U(X) - X\,\pi(\sqrt{X}) \le \sum_{2 \le N \le X} \pi(P^+(N)) \le U(X)$。由素数定理（`文献结果`），$m \le \ln^3 X$ 的各项一致地是 $(1 + o(1))\, X^2 / (2 m^2 \ln^2 X)$；其余各项用 $\pi(y)(\pi(y) + 1)/2 \le y^2/2$ 估计，和为 $O(X^2 / \ln^3 X)$。所以 $U(X) \sim \zeta(2) X^2 / (2 \ln^2 X)$，而 $X\,\pi(\sqrt{X})$ 与 $O(X \log X)$ 都是低阶量。
+  $P^+(N) = p$ 的 $N \le X$ 至多 $\lfloor X/p \rfloor$ 个，$p > \sqrt{X}$ 时恰为 $\lfloor X/p \rfloor$ 个（$N = pm$，$m \le X/p < p$）；又 $\pi(p) \le p$，所以 $\sum_{p \le \sqrt{X}} \pi(p) \lfloor X/p \rfloor \le X\,\pi(\sqrt{X})$，于是 $U(X) - X\,\pi(\sqrt{X}) \le \sum_{2 \le N \le X} \pi(P^+(N)) \le U(X)$。记 $L = \ln X$。由带余项的素数定理，$\pi(y) = \tfrac{y}{\ln y}\bigl(1 + \tfrac{1}{\ln y} + O(\tfrac{1}{\ln^2 y})\bigr)$。对 $m \le \sqrt{X}$ 有 $\ln(X/m) = L(1 - \ln m / L) \ge L/2$，展开 $1/\ln^2(X/m)$ 与 $1/\ln^3(X/m)$，一致地得到
 
-  `NUM`（精确整数计算，分母为 $X$）：$X = 10^4, 10^6, 10^8, 10^9$ 时，$M_s$ 依次为 `18.5988`、`27.2606`、`36.0055`、`40.4103`，$\log_\varphi X - (\ln\ln X)^2/(2\ln\varphi)$ 依次为 `14.0176`、`21.5459`、`29.4600`、`33.5175`，两者之差与 $\ln\ln X$ 之比依次为 `2.063`、`2.176`、`2.247`、`2.274`（在 $10^2$ 到 $10^9$ 上由 `1.836` 单调上升）；$X = 10^8$ 时 $M_s / \log_2 X \approx 1.355$。稠密码 $M_d$ 依次为 `301.92`、`11,380.01`、`590,830.54`、`4,551,625.30`，$2U(X)/X$ 依次为 `308.07`、`11,404.91`、`590,926.93`、`4,551,824.24`（$10^9$ 处相对差 $4.4 \times 10^{-5}$），$\zeta(2) X / \ln^2 X$ 依次为 `193.91`、`8,618.16`、`484,771.57`、`3,830,293.90`；$M_d / (\zeta(2) X / \ln^2 X)$ 依次为 `1.557`、`1.320`、`1.219`、`1.188`，自 $10^2$ 处的 `2.078` 单调下降，收敛很慢。
+  $$
+  \frac{\pi(X/m)\bigl(\pi(X/m) + 1\bigr)}{2} = \frac{X^2}{2 m^2 L^2} \left( 1 + \frac{2 + 2\ln m}{L} + O\left(\frac{1 + \ln^2 m}{L^2}\right) \right) + O\left(\frac{X}{m}\right).
+  $$
+
+  对 $m \le \sqrt{X}$ 求和：$\sum 1/m^2$、$\sum \ln m / m^2$、$\sum \ln^2 m / m^2$ 都收敛，截断到 $m \le \sqrt{X}$ 的相对误差是 $O(\ln^2 X / \sqrt{X})$，$O(X/m)$ 各项之和是 $O(X \ln X)$；$m > \sqrt{X}$ 的各项不超过 $X^2/m^2$，和为 $O(X^{3/2})$。所以
+
+  $$
+  U(X) = \frac{X^2}{2 L^2} \left( \zeta(2) + \frac{2\zeta(2) - 2\zeta'(2)}{L} + O\left(\frac{1}{L^2}\right) \right),
+  $$
+
+  而 $X\,\pi(\sqrt{X})$ 与 $O(X \log X)$ 相对于 $X^2 / L^4$ 都是低阶量；乘 $2/X$ 即得。
+
+  `NUM`（精确整数计算，分母为 $X$）：$X = 10^4, 10^6, 10^8, 10^9$ 时，$M_s$ 依次为 `18.5988`、`27.2606`、`36.0055`、`40.4103`；$X = 10^8$ 时 $M_s / \log_2 X \approx 1.355$。证明中的常数取值为 $B = 0.26150$、$c_5 = 0.66695$、$K = -1.6269$、$K_2 = 1.0503$、$r_\infty = 1.8709$，于是 $c_0 = -3.0116$；末位的不确定度约为 $4 \times 10^{-5}$，来自 $K_2$ 与 $r_\infty$ 的尾部外推，外推用到素数分布的渐近近似，只在算到的范围内校准过。$M_s(X)$ 减去渐近式右端（不含 $o(1)$）在同四处依次为 `0.549`、`0.397`、`0.315`、`0.288`（自 $10^2$ 处的 `0.970` 单调下降），乘 $\ln X$ 后为 `5.06`、`5.48`、`5.80`、`5.98`，仍在缓慢上升：余项在算到的范围内约为 $6/\ln X$，收敛很慢。余项主要来自修正项：记 $R(X) = \sum_{2 \le N \le X} \rho(N)$，$R(X)/X$ 依次为 `1.1524`、`1.3784`、`1.5006`、`1.5418`，$(r_\infty - R(X)/X)\ln X$ 依次为 `6.62`、`6.80`、`6.82`、`6.82`。拆分式对 $N$ 求和后的整数恒等式（$X M_s(X)$ 等于下标与指数两块之和减 $R(X)$）在 $X = 10^2, \dots, 10^9$ 八处逐一成立，$R(X)$ 另由逐个 $N$ 累加 $\rho(N)$ 得到同一整数。稠密码 $M_d$ 依次为 `301.92`、`11,380.01`、`590,830.54`、`4,551,625.30`，$2U(X)/X$ 依次为 `308.07`、`11,404.91`、`590,926.93`、`4,551,824.24`（$10^9$ 处相对差 $4.4 \times 10^{-5}$），$\zeta(2) X / \ln^2 X$ 依次为 `193.91`、`8,618.16`、`484,771.57`、`3,830,293.90`；$M_d / (\zeta(2) X / \ln^2 X)$ 依次为 `1.557`、`1.320`、`1.219`、`1.188`，自 $10^2$ 处的 `2.078` 单调下降，收敛很慢。换成两项近似 $\tfrac{X}{\ln^2 X}\bigl(\zeta(2) + 5.1650/\ln X\bigr)$，比值依次为 `1.161`、`1.076`、`1.041`、`1.032`，比值减 $1$ 再乘 $\ln^2 X$ 依次为 `13.7`、`14.5`、`14.0`、`13.7`，与余项 $O(1/\ln^2 X)$ 相符。
 - **(g) 两种码的对照。** 本节的三个算例上稀疏码都更长：$2730$ 是 `21` 位对 `17` 位，$2^{88} \cdot 3^{54} \cdot 5^{33}$ 是 `33` 对 `30`，`[87, 53, 32, 1, 0, 1]` 是 `42` 对 `35`；稠密码赢在小下标的光滑数，稀疏码赢在大素因子。
+- **(h) 一位标志（`手工推导` / `NUM`）。** 用一位标志在两种码之间取较短的一种，码长是 $1 + \min\bigl(L_d(N), L_s(N)\bigr)$。它在 $2 \le N \le X$ 上的平均是 $M_s(X) + 1 - G(X)$，$0 \le G(X) \le X^{-1/2 + o(1)}$；码长与 $\log_2 N$ 之比的上极限仍是 $\log_\varphi 2$。也就是说，标志在渐近意义下没有收益：除去至多 $X^{1/2 + o(1)}$ 个整数，每个整数都多付一位。
+
+  证明。$G(X) = \tfrac{1}{X} \sum_{2 \le N \le X} \max\bigl(0, L_s(N) - L_d(N)\bigr)$。由 (b)，$L_d(N) \ge 2\pi(P^+(N))$；由 (e) 与 $\omega(N) \le \log_2 N$，$L_s(N) \le \log_\varphi X + 4\log_2 X < 6 \log_2 X$。所以 $L_d(N) < L_s(N)$ 迫使 $\pi(P^+(N)) < 3\log_2 X$，即 $N$ 的素因子都小于 $y = p_{\lceil 3\log_2 X \rceil}$，而 $y = O(\ln X \ln\ln X)$。对任何 $\sigma > 0$，这样的 $N \le X$ 的个数不超过 $\sum_N (X/N)^\sigma = X^\sigma \prod_{p < y} (1 - p^{-\sigma})^{-1}$，和对素因子都小于 $y$ 的全部正整数 $N$ 取；取 $\sigma = \tfrac12$，乘积不超过 $\exp(C\sqrt{y}) = X^{o(1)}$。每个这样的 $N$ 至多省 $6\log_2 X$ 位，所以 $G(X) \le X^{-1/2 + o(1)}$。上极限：素数 $p$ 处 $L_d(p) = 2\pi(p) + 1$ 远大于 $L_s(p) = \ell(\pi(p)) + 2$，所以 (e) 中取到上极限的素数列不变。
+
+  `NUM`：$L_d(N) < L_s(N)$ 的 $N \le X$ 在 $X = 10^3, 10^6, 10^9$ 时依次有 `152`、`6,867`、`183,725` 个，$G(X)$ 依次为 `0.324`、$1.815 \times 10^{-2}$、$5.288 \times 10^{-4}$。$10^9$ 以内 $L_s - L_d$ 的最大值是 `10`，最早在 $349{,}188{,}840 = 2^3 \cdot 3^3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 19$ 处取到（`36` 位对 `26` 位）。
+- **(i) 换用别的自定界码（`手工推导` / `NUM`；所用的素数分布估计为 `文献结果`）。** 把 $\ell$ 换成正整数上任意一种前缀码的码长函数 $\lambda$，即满足克拉夫特不等式 $\sum_{m \ge 1} 2^{-\lambda(m)} \le 1$ 的 $\lambda$；间隙与指数用同一个 $\lambda$，码长 $L_\lambda(N) = \sum_j \bigl(\lambda(g_j) + \lambda(e_j)\bigr)$，平均 $M_\lambda(X)$ 照 (f) 定义。记 $u = \ln\ln X$。埃利亚斯 $\omega$ 码（P. Elias 1975，出处见本节末 `remark` 第 3 款）的码长函数 $\lambda_\omega$ 如下：令 $m_1 = m$、$m_{i+1} = \lfloor \log_2 m_i \rfloor$，到 $m_i = 1$ 为止，$\lambda_\omega(m) = 1 + \sum_{i:\, m_i \ge 2} \bigl(\lfloor \log_2 m_i \rfloor + 1\bigr)$，特别地 $\lambda_\omega(1) = 1$；码字是按 $i$ 从大到小依次写出各个 $m_i \ge 2$ 的二进制，末尾加一位 `0`。相应的码长与平均记作 $L_\omega$、$M_\omega$。
+
+  1. **下界。** 有与 $\lambda$、$X$ 无关的常数 $C$，使对一切前缀码 $\lambda$ 与一切 $X \ge 16$，$M_\lambda(X) \ge \log_2 X + u\log_2 u - Cu$。
+  2. **下界可以达到。** 对每个 $X$ 有一种依赖 $X$ 的前缀码使 $M_\lambda(X) \le \log_2 X + u\log_2 u + Cu$。
+  3. **$\omega$ 码。** $M_\omega(X) = \log_2 X + (1 + o(1))\, u\log_2 u$，并且 $\limsup_{N \to \infty} L_\omega(N)/\log_2 N = 1$。
+  4. **不依赖 $X$ 的码。** 对任何不依赖 $X$ 的前缀码 $\lambda$：
+     - **(a)** $\bigl(M_\lambda(X) - \log_2 X - u\log_2 u\bigr)/u \to +\infty$（$X \to \infty$）；
+     - **(b)** $\limsup_{X \to \infty} \bigl(M_\lambda(X) - \log_2 X - u\log_2 u\bigr)/(u\log_2\log_2 u) \ge 1$；
+     - **(c)** 有一种固定的码 $\lambda^\ast$ 满足 $M_{\lambda^\ast}(X) \le \log_2 X + u\log_2 u + u\log_2\log_2 u + 2u\log_2\log_2\log_2 u + O(u)$。
+
+     所以固定的码超出 $\log_2 X + u\log_2 u$ 的部分，最优增长阶是 $u\log_2\log_2 u$，系数恰为 $1$：(c) 达到它，(b) 说明沿某一列 $X$ 不能更小。
+
+  主项常数因此可以从齐肯多夫码的 $\log_\varphi 2 \approx 1.44$ 降到 $1$；$1$ 不能再降，因为任何单射编码里码长不超过 $n$ 的整数少于 $2^{n+1}$ 个。但只要码字按间隙、指数逐项拼接，平均码长就比 $\log_2 X$ 多出 $u\log_2 u$ 量级，不依赖 $X$ 的码还要再多 $u\log_2\log_2 u$ 量级。
+
+  第 1 条的证明。记 $\nu(g)$ 为满足 $g_j(N) = g$ 的 $(N, j)$（$2 \le N \le X$）的个数除以 $X$，$W = \sum_g \nu(g)$。对任何非负的 $\nu$ 与满足克拉夫特不等式的 $\lambda$，由吉布斯不等式（对数的凹性），
+
+  $$
+  \sum_g \nu(g)\, \lambda(g) \ \ge\ \sum_g \nu(g) \log_2 \frac{W}{\nu(g)} ;
+  $$
+
+  下面称它为不等式 $(\ast)$。它可以分别用在间隙的任何一部分上，各部分用各自的总量代替 $W$。把间隙按其右端素因子 $p_b$ 分成两部分。
+
+  第一部分是 $p_b \le X^{1/3}$ 的间隙，记其计数为 $\nu'$、总量为 $W'$。$N = p_a p_b M$ 以 $p_a$、$p_b$ 为相邻素因子，当且仅当 $M \le Z = X/(p_a p_b)$ 没有落在 $(p_a, p_b)$ 中的素因子；此时 $Z \ge X^{1/3} \ge p_b$。这里用到一条初等的筛法上界：设 $\mathcal{P}$ 是一组不超过 $Z$ 的素数，$f(n) = 1$ 当且仅当 $n$ 没有 $\mathcal{P}$ 中的素因子（否则 $f(n) = 0$），则 $\sum_{n \le Z} f(n) \le C Z \prod_{p \in \mathcal{P}} (1 - 1/p)$，$C$ 是绝对常数。证明：$n = m p^k$、$p \nmid m$ 时 $f(n) \le f(m)$，所以 $\sum_{n \le Z} f(n) \ln n = \sum_{n \le Z} f(n) \sum_{p^k \| n} \ln p^k \le \sum_{m \le Z} f(m) \sum_{p^k \le Z/m} \ln p^k \le C_1 Z \sum_{m \le Z} f(m)/m$，最后一步是切比雪夫估计 $\sum_{p^k \le y} \ln p^k \le C_1 y$；又 $\ln v \le v$ 给出 $\sum_{n \le Z} f(n) \ln(Z/n) \le Z \sum_{n \le Z} f(n)/n$。两式相加，$\ln Z \sum_{n \le Z} f(n) \le (C_1 + 1) Z \sum_{m \le Z} f(m)/m \le (C_1 + 1) Z \prod_{p \le Z,\, p \notin \mathcal{P}} (1 - 1/p)^{-1}$，再用默滕斯公式 $\prod_{p \le Z} (1 - 1/p)^{-1} \le C_2 \ln Z$ 即得。配合默滕斯乘积公式 $\prod_{p_a < p < p_b} (1 - 1/p) \le C \ln p_a / \ln p_b$，这样的 $M$ 至多 $C Z \ln p_a / \ln p_b$ 个；$p_b$ 是最小素因子的情形同理（$\mathcal{P}$ 取小于 $p_b$ 的全部素数），至多 $C X / (p_b \ln p_b)$ 个。于是
+
+  $$
+  \nu'(g) \ \le\ \frac{C}{p_g \ln p_g} + C \sum_{a \ge 1} \frac{\ln p_a}{p_a\, p_{a+g} \ln p_{a+g}} \ \le\ \frac{C'}{p_g} ,
+  $$
+
+  其中 $a \le g$ 的部分用 $p_{a+g} \ge p_g$ 与 $\sum_{a \le g} \ln p_a / p_a \le \ln p_g + C$，$a > g$ 的部分用 $\sum_{a > g} 1/p_a^2 \le 1/p_g$。代入 $(\ast)$：这部分间隙的码长之和除以 $X$ 至少是 $\sum_g \nu'(g) \log_2 p_g + W' \log_2 (W'/C')$，而 $W' = \sum_{p \le X^{1/3}} 1/p + O(1) = u + O(1)$。
+
+  第二部分是 $p_b > X^{1/3}$ 的间隙：每个 $N$ 至多两个，总量 $W'' \le 2$。不用相邻条件，其计数 $\nu''(g) \le \tfrac{1}{p_g}\bigl(1 + \sum_{a \le g} 1/p_a\bigr) + \sum_{a > g} 1/p_a^2 \le C \ln\ln(g + 3) / p_g$；由 $(\ast)$ 与 $x \log_2 x \ge -1$，这部分至少是 $\sum_g \nu''(g) \log_2 p_g - 2\log_2 (C u) - 1$。
+
+  两部分相加后还需比较 $\log_2 p_{g_j}$ 与 $\log_2 p_{i_j}$。设 $p' < p$ 是 $N$ 的相邻素因子（或 $p$ 是最小素因子、$p'$ 不存在），$g = \pi(p) - \pi(p')$。若 $p' \le p/2$ 或 $p'$ 不存在，由切比雪夫估计有与 $p$ 无关的常数 $c > 0$ 使 $g \ge \pi(p) - \pi(p/2) \ge c\,\pi(p)$，从而 $p_g \ge c' p$，损失 $O(1)$；否则损失不超过 $\log_2 p$，其平均不超过 $\sum_{p \le X} \tfrac{\log_2 p}{p} \sum_{p/2 < p' < p} \tfrac{1}{p'} = O(u)$（内层和是 $O(1/\ln p)$）。又 $\sum_{p \mid N} \log_2 p$ 的平均是 $\log_2 X + O(1)$（默滕斯），所以 $\sum_j \log_2 p_{g_j}$ 的平均至少是 $\log_2 X - O(u)$。指数部分的码长非负，略去。合起来得第 1 条；$X$ 较小时加大 $C$ 即可。
+
+  第 2 条的证明。记 $S(X) = \sum_{p \le X} 1/p$。对 $m \le \pi(X)$ 令 $\lambda_1(m) = \lceil \log_2 (p_m S(X)) \rceil + 1$，则 $\sum_{m \le \pi(X)} 2^{-\lambda_1(m)} \le \tfrac12$；令 $\lambda_2(m) = m + 1$，$\sum_{m \ge 1} 2^{-\lambda_2(m)} = \tfrac12$。取 $\lambda(m) = \min\bigl(\lambda_1(m), \lambda_2(m)\bigr)$（$m > \pi(X)$ 时取 $\lambda_2(m)$），则 $\sum_m 2^{-\lambda(m)} \le \sum 2^{-\lambda_1} + \sum 2^{-\lambda_2} \le 1$：间隙与指数共用这一个码长函数，不必另加区分位。间隙 $g_j \le i_j \le \pi(X)$，所以 $\lambda(g_j) \le \log_2 p_{g_j} + \log_2 S(X) + 2 \le \log_2 p_{i_j} + \log_2 S(X) + 2$；$\sum_j \log_2 p_{i_j} \le \log_2 X$，$\omega$ 的平均是 $u + O(1)$，$\log_2 S(X) = \log_2 u + O(1/u)$，所以间隙部分的平均不超过 $\log_2 X + u\log_2 u + O(u)$。指数部分 $\lambda(e) \le e + 1$，平均不超过 $\sum_{p^k \le X} p^{-k} + \sum_{p \le X} 1/p = 2u + O(1)$。
+
+  第 3 条的证明。由定义，$i \le 4$ 的各项不超过 $\log_2$ 的 $i$ 次迭代加 $1$，$i \ge 5$ 的各项之和不超过 $\log_2$ 的 $4$ 次迭代加常数，所以 $\lambda_\omega(m) \le \log_2 m + \log_2\log_2 m + \log_2\log_2\log_2 m + 2\log_2\log_2\log_2\log_2 m + C$（迭代对数无定义或为负时按 $0$ 计）。对 $g \le \pi(p)$：$\log_2 g + \log_2\log_2 g \le \log_2 p + C$（切比雪夫估计）；第三项不超过 $\log_2 \ln\ln p + C$，其平均是 $\sum_{p \le X} \log_2(\ln\ln p)/p + O(u) = u\log_2 u + O(u)$（分部求和）；第四项的平均是 $O(u \log_2\log_2 u)$；指数部分是 $O(u)$。与第 1 条合起来得渐近式。上极限：素数处 $L_\omega(p) = \lambda_\omega(\pi(p)) + 1 = (1 + o(1))\log_2 p$；一般地，对每个 $\varepsilon > 0$ 有 $\lambda_\omega(m) \le (1 + \varepsilon)\log_2 m + C_\varepsilon$，$\sum_j \log_2 (g_j e_j) \le \log_2 N$，而 $\omega(N) = o(\log N)$。
+
+  第 4 条 (a) 的证明。沿用第 1 条的记号：$q(g) = 2^{-\lambda(g)}$，$\sum_g q(g) \le 1$；第一部分的计数 $\nu'(g) \le C'/p_g$ 对一切 $X$ 成立（不妨 $C' \ge 1$），第二部分总量不超过 $2$；全部间隙的总量是 $\tfrac1X\sum_{N \le X}\omega(N) = u + O(1)$；$\sum_j \log_2 p_{g_j}$ 的平均至少是 $\log_2 X - O(u)$。取 $Y = Y_X$ 使 $\ln\ln Y = u/(4C')$，令 $S = \{ g : p_g > Y \}$。把第一部分的间隙再按 $g \notin S$ 与 $g \in S$ 分开，总量分别记作 $w_1$、$w_2$。则 $w_1 \le C' \sum_{p \le Y} 1/p \le u/4 + C$，于是 $X$ 充分大时 $w_2 \ge u/2$，且 $w_1 + w_2 = u + O(1)$。记 $Q_S = \sum_{g \in S} q(g)$，$q/Q_S$ 是 $S$ 上的概率分布，所以
+
+  $$
+  \sum_{g \in S} \nu'(g)\,\lambda(g) \ \ge\ \sum_{g \in S} \nu'(g) \log_2 \frac{w_2}{\nu'(g)} + w_2 \log_2 \frac{1}{Q_S} \ \ge\ \sum_{g \in S} \nu'(g) \log_2 p_g + w_2 \log_2 \frac{w_2}{C'} + w_2 \log_2 \frac{1}{Q_S} .
+  $$
+
+  对 $g \notin S$ 的间隙与第二部分的间隙照第 1 条估计。三部分相加，用 $w_1 \log_2 w_1 + w_2 \log_2 w_2 \ge (w_1 + w_2)\log_2(w_1 + w_2) - (w_1 + w_2)$，得到
+
+  $$
+  M_\lambda(X) \ \ge\ \log_2 X + u \log_2 u + \frac{u}{2} \log_2 \frac{1}{Q_S} - C_4 u ,
+  $$
+
+  $C_4$ 与 $\lambda$、$X$ 无关。$S = S_X = \{ g > \pi(Y_X) \}$，$X \to \infty$ 时 $Y_X \to \infty$，$Q_{S_X}$ 是收敛级数 $\sum_g q(g)$ 的尾部，趋于 $0$。
+
+  第 4 条 (b) 的证明。仍沿用上面的记号，记 $u' = \ln\ln X^{1/3} = u - \ln 3$；对间隙 $g$ 记 $t_g = \ln\ln p_g$（$g = 1$ 时取 $0$）。
+
+  第一步，间隙的分布函数。对 $2 \le Y \le X^{1/3}$，第一部分里 $p_g \le Y$ 的间隙的总量 $\mu_X(Y)$ 满足 $\mu_X(Y) = \ln\ln Y + O(1)$，$O(1)$ 与 $X$、$Y$ 无关。下界：$g_j \le i_j$ 推出 $p_{g_j} \le p_{i_j}$，而右端素因子不超过 $Y \le X^{1/3}$ 的间隙都在第一部分里，所以这样的间隙不少于 $N$ 的不超过 $Y$ 的素因子，后者的平均是 $\sum_{p \le Y} \lfloor X/p \rfloor / X \ge \sum_{p \le Y} 1/p - \pi(Y)/X$。上界：$p_{g_j} \le Y$ 而 $p_{i_j} > Y$ 时，这个间隙不是第一个，$N$ 有相邻素因子 $p' < p$，$p > Y$，$\pi(p) - \pi(p') \le \pi(Y)$。这样的 $(N, p', p)$ 的个数除以 $X$ 不超过 $\sum_{p > Y} \tfrac1p \sum_{p'} \tfrac{1}{p'}$，内层对满足 $\pi(p) - \pi(Y) \le \pi(p') < \pi(p)$ 的素数求和。$\pi(p) \ge 2\pi(Y)$ 时这些 $p'$ 至多 $\pi(Y)$ 个，各不小于 $p_{\lceil \pi(p)/2 \rceil} \ge c\,p$（切比雪夫估计），内层不超过 $\pi(Y)/(cp)$，对 $p > Y$ 求和不超过 $C\pi(Y)/Y$；$\pi(p) < 2\pi(Y)$ 时 $p \le C_1 Y$（切比雪夫估计），内层不超过 $\sum_{p' \le C_1 Y} 1/p' \le \ln\ln Y + C$，而 $\sum_{Y < p \le C_1 Y} 1/p \le C/\ln Y$。两种情形都是 $O(1)$。
+
+  第二步，分块。取分点 $0 = \alpha_0 < \alpha_1 < \dots$，$\alpha_{k+1} - \alpha_k = h_k = \lceil \log_2(\alpha_k + 2) \rceil + H$，$H$ 是下面选定的常数。第 $k$ 块 $B_k$ 是 $t_g \in [\alpha_k, \alpha_{k+1})$ 的间隙；对 $\alpha_{k+1} \le u'$ 的块，由第一步，它在第一部分里的总量 $m_k$ 满足 $\lvert m_k - h_k \rvert \le C_0$。取 $H \ge 2C_0 + 2$，令 $h'_k = h_k - C_0 \ge 1$。记 $\tau_k = \sum_{g \in B_k} q(g)$，$\sum_k \tau_k \le 1$。对每一块照 (a) 的证明中对 $S$ 的用法以 $q/\tau_k$ 归一化：
+
+  $$
+  \sum_{g \in B_k} \nu'(g)\,\lambda(g) \ \ge\ \sum_{g \in B_k} \nu'(g)\log_2 \frac{p_g}{C'} + m_k \log_2 \frac{m_k}{\tau_k} .
+  $$
+
+  $m \mapsto m\log_2(m/\tau)$ 在 $m \ge \tau$ 时递增，而 $\tau_k \le 1 \le h'_k \le m_k$，所以末项不小于 $h'_k \log_2(h'_k/\tau_k)$。不足一块的部分、第二部分与指数部分照第 1 条估计（各项非负或为 $-O(u)$）。相加并用 $\sum_j \log_2 p_{g_j}$ 的平均至少是 $\log_2 X - O(u)$，得
+
+  $$
+  M_\lambda(X) \ \ge\ \log_2 X - C u + \sum_{k < J} h'_k \log_2 \frac{h'_k}{\tau_k} , \qquad J = J(X) = \max\{ k : \alpha_k \le u' \} ,
+  $$
+
+  下面称它为不等式 $(\ast\ast)$。
+
+  第三步，换成一个积分。令 $\beta_k = \sum_{i < k} h'_i$，在 $[\beta_k, \beta_{k+1})$ 上令 $\sigma(v) = \tau_k / h'_k$，$\chi(v) = \log_2(1/\sigma(v)) \ge 0$。则 $\int_0^\infty \sigma \le 1$，$(\ast\ast)$ 的和等于 $I(\beta_J)$，$I(V) = \int_0^V \chi$。$\alpha_k - \beta_k = C_0 k$，而 $\alpha_k$ 大时块数 $k \le \alpha_k/\log_2 \alpha_k$，又 $u' - \alpha_J < h_J = O(\log u)$，所以 $\beta_J = u - O(u/\log u)$，$\beta_J\log_2 \beta_J = u\log_2 u - O(u)$，$\beta_J \log_2\ln \beta_J = u\log_2\ln u - o(u)$。
+
+  第四步，积分的下界。断言：对任何可测的 $\sigma \ge 0$、$\int_0^\infty \sigma \le 1$ 与任何 $\varepsilon \in (0, 1)$，不等式 $I(V) \le V\log_2 V + (1 - \varepsilon)\, V\log_2\ln V$ 不可能对一切充分大的 $V$ 成立。证明：设它对 $V \ge V_0$ 成立。令 $\xi(v) = \log_2 v + (1 - \tfrac{\varepsilon}{2})\log_2\ln v$（$v \ge e$），$w = 2^{-\xi} = 1/\bigl(v (\ln v)^{1 - \varepsilon/2}\bigr)$，$w$ 递减。$\int_e^V \xi = V\log_2 V + (1 - \tfrac\varepsilon2)V\log_2\ln V - O(V)$，所以 $G(V) = \int_e^V (\xi - \chi) \ge \tfrac\varepsilon2 V\log_2\ln V - O(V)$；取 $V_1 \ge V_0$ 使 $V \ge V_1$ 时 $G(V) \ge 0$。对 $V > V_1$ 分部积分，
+
+  $$
+  \int_{V_1}^V w\,(\xi - \chi) = w(V)\bigl(G(V) - G(V_1)\bigr) + \int_{V_1}^V \bigl(G(v) - G(V_1)\bigr)\bigl(-w'(v)\bigr)\,dv \ \ge\ -G(V_1)\,w(V_1) ,
+  $$
+
+  因为 $G(v) - G(V_1) \ge -G(V_1)$、$-w' \ge 0$，且 $-w'$ 在 $[V_1, V]$ 上的积分是 $w(V_1) - w(V)$。记 $W(V) = \int_{V_1}^V w$，它像 $(\ln V)^{\varepsilon/2}$ 一样趋于无穷。由 $2^x$ 的凸性（詹森不等式，概率测度 $w\,dv/W$），
+
+  $$
+  \int_{V_1}^V \sigma = \int_{V_1}^V w \cdot 2^{\xi - \chi} \ \ge\ W(V)\cdot 2^{-G(V_1) w(V_1)/W(V)} \ \longrightarrow\ \infty ,
+  $$
+
+  与 $\int \sigma \le 1$ 矛盾。这里 $\lambda$ 处处有限，所以每个 $\tau_k > 0$，$\chi$ 处处有限。
+
+  第五步。$I$ 不减，相邻分点之差 $h'_J = O(\log \beta_J)$，所以由第四步，对每个 $\varepsilon$ 有任意大的 $J$ 使 $I(\beta_J) > \beta_J\log_2 \beta_J + (1 - \varepsilon)\beta_J\log_2\ln \beta_J - O(\log^2 \beta_J)$。取 $X$ 使 $u' = \alpha_J$，则 $J(X) = J$；代入 $(\ast\ast)$ 与第三步的换算，$M_\lambda(X) \ge \log_2 X + u\log_2 u + (1 - \varepsilon)u\log_2\ln u - O(u)$。$\varepsilon$ 任意，$\log_2\ln u \sim \log_2\log_2 u$，得 (b)。
+
+  第 4 条 (c) 的证明。令 $A(p) = 16 + \ln\ln p$（$p \ge 2$ 时 $A > 15$，$\ln\ln A > 0.99$），取常数 $c_\ast > 0$ 使
+
+  $$
+  q_\ast(m) = \frac{c_\ast}{p_m \, A(p_m) \ln A(p_m) \bigl(\ln\ln A(p_m)\bigr)^2}
+  $$
+
+  满足 $\sum_m q_\ast(m) \le \tfrac12$；这个级数收敛，因为 $1/p$ 之外的因子是 $\ln\ln p$ 的递减函数，由 $\sum_{p \le t} 1/p = \ln\ln t + O(1)$ 分部求和后与 $\int^\infty \tfrac{dv}{v \ln v (\ln\ln v)^2} < \infty$ 比较。令 $\lambda_1(m) = \lceil \log_2 (1/q_\ast(m)) \rceil$，$\lambda^\ast(m) = \min\bigl(\lambda_1(m), m + 1\bigr)$，与第 2 条同样满足克拉夫特不等式。$\lambda_1$ 关于 $m$ 递增且 $g_j \le i_j$、$p_{i_j} \le X$，所以间隙部分每个码字不超过 $\log_2 p_{i_j} + \log_2 A(X) + \log_2\ln A(X) + 2\log_2\ln\ln A(X) + C$，其中 $A(X) = u + 16$。$\sum_{p \mid N} \log_2 p \le \log_2 X$，$\omega$ 的平均是 $u + O(1)$，所以间隙部分的平均不超过 $\log_2 X + u\log_2 u + u\log_2\ln u + 2u\log_2\ln\ln u + O(u)$；$\log_2 \ln u = \log_2\log_2 u + \log_2\ln 2$，$\log_2\ln\ln u = \log_2\log_2\log_2 u + O(1)$，差别并入 $O(u)$。指数部分与第 2 条相同，是 $O(u)$。
+
+  `NUM`：$X = 10^4, 10^6, 10^8, 10^9$ 时，$\log_2 X$ 依次为 `13.288`、`19.932`、`26.575`、`29.897`；把 $(\ast)$ 用在全部码字上（间隙与指数合并计数）得到的数依次为 `16.537`、`24.911`、`32.888`、`36.774`，它是该 $X$ 处任何前缀码平均码长的下界；$M_\omega$ 依次为 `18.028`、`26.667`、`35.635`、`39.931`；$M_s$ 依次为 `18.599`、`27.261`、`36.006`、`40.410`；$u\log_2 u$ 依次为 `2.555`、`3.657`、`4.495`、`4.850`。$\sup_g \nu(g)\,p_g$ 在每个 $X$ 都在 $g = 1$ 处取到，$10^9$ 处为 `1.6022`，与第 1 条证明中的 $\nu'(g) \le C'/p_g$ 相符。第 3 条的渐近式在算到的范围内看不出来：$(M_\omega - \log_2 X)/(u\log_2 u)$ 在 $X = 10^6, 10^7, 10^8, 10^9$ 处依次为 `1.84`、`1.94`、`2.02`、`2.07`，仍在上升，看不出趋于 $1$；$(M_\omega - \log_2 X - u\log_2 u)/u$ 依次为 `1.17`、`1.38`、`1.57`、`1.71`。这与第 4 条 (a) 一致（后一个比值必趋于无穷），也不与第 3 条矛盾：第 3 条里的 $o(1)$ 是 $O(\log\log u/\log u)$ 的量级，而 $10^9$ 处 $u \approx 3.03$。另一个原因在 $\omega$ 码本身：记 $k = \lfloor \log_2 m \rfloor$，$16 \le m < 2^{16}$ 时 $\lambda_\omega(m) = k + \lfloor \log_2 k \rfloor + 5$，$2^{16} \le m < 2^{256}$ 时 $\lambda_\omega(m) = k + \lfloor \log_2 k \rfloor + 8$，码字在 $m = 2^{16}$ 处多出一组，码长从 $23$ 跳到 $28$；$10^6$ 到 $10^9$ 之间越来越多的间隙越过这条线。
 
 ::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="klein64-zeckendorf" height="500"}
 交互式 `Klein64` 泡利—齐肯多夫双射（`OMEGA//PRIME-ZECK64`）：检视 `0..63` 内 `21` 枚无相邻 `1` 位态双射到 `0..20` 的精确落位，其中峰值字 `42`（`101010₂`）映至 $2 + 5 + 13 = 20$，从而彻底腾出禁阻对 `11`（`NUM` / `MODEL`）。
@@ -242,20 +382,20 @@
 2. **$N_{\mathrm{cosmic}}$ 的 `76` 位精确量级**：直接任意精度整数连乘得 $2^{88} \cdot 3^{54} \cdot 5^{33} = 2095065071188668445187017844383342072430592000000000000000000000000000000000 > 2.095 \times 10^{75} > 10^{75}$，直观表明 `PrimeZeck64` 仅耗用单枚 `u64` 中 `30 / 64` 比特即可零误差锁住 `76` 位光滑大数的完整素因数分解。
 :::
 
-::: {.problem #prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits title="PrimeZeck64 与位棋盘核在真实微架构上的吞吐实测基准及稀疏大素数间隙编码界限问题（OPEN）"}
+::: {.problem #prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits title="PrimeZeck64 与位棋盘核在真实微架构上的吞吐实测基准及多字溢写格式问题（OPEN）"}
 本节确立的免进位 `u64` 架构 $\mathfrak{Z}_{64}$（`MODEL`）诚实标明两项工程与算法开放前沿（`OPEN`，并参见 [@prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics] 与 [@prob-ch39-tft-scale-and-seams]）：
 
 1. **真实 `x86_64` / `ARM64` 处理器微架构的端到端周期与吞吐实测基准**：尽管位棋盘变换（`flipMicroX64`、`swapMM64`）与 `11` 分隔符扫描完全规避进位算术，但 `PrimeZeck64` 在真实 `x86_64`（`BMI2`/`GFNI`）与 `ARM64`（`SVE2`）核心上相对常规 `SIMD` 及大整数库的实际指令延迟、吞吐率与内存带宽权衡尚未实测，严格保持开放；
-2. **多字间隙编码的平均常数与溢写格式**：稠密顺序素数表与“素数下标差配指数”的稀疏码的最坏位宽已经刻画（[§38.39.3](#sec-ch38-39-3) 的位宽界，`手工推导` / `NUM`）：稠密码在 $N \le X$ 上的最大码长恰为 $2\pi(X) + 1$，单个 `u64` 恰好表示 $2^{62}$ 个整数、都是 $127$-光滑数；稀疏码满足 $L_s(N) \le \log_\varphi N + 4\omega(N)$，$L_s / \log_2 N$ 的上极限是 $\log_\varphi 2 \approx 1.44$，平均码长是 $\log_\varphi X - (\ln\ln X)^2/(2\ln\varphi) + O(\ln\ln X)$，主项常数是 $\log_\varphi 2$；稠密码的平均码长渐近于 $\zeta(2) X/\ln^2 X$。仍然开放的是：稀疏码平均码长中 $\ln\ln X$ 一项的系数与常数项；以一位标志在两种码之间切换、或以别的自定界码代替齐肯多夫码时的最优界；以及跨多字 `List u64` 溢写时的编解码成本，后者有待实测。
+2. **多字溢写格式**：稠密顺序素数表与“素数下标差配指数”的稀疏码的最坏位宽、平均码长（稀疏码到常数项、稠密码到次级项）、一位标志切换的效果与换用任意自定界码时的最优平均码长都已刻画（[§38.39.3](#sec-ch38-39-3) 的位宽界 (a)–(i)，`手工推导` / `NUM`）：稠密码在 $N \le X$ 上的最大码长恰为 $2\pi(X) + 1$，单个 `u64` 恰好表示 $2^{62}$ 个整数、都是 $127$-光滑数；稀疏码满足 $L_s(N) \le \log_\varphi N + 4\omega(N)$，$L_s / \log_2 N$ 的上极限是 $\log_\varphi 2 \approx 1.44$，平均码长是 $\log_\varphi X - (\ln\ln X)^2/(2\ln\varphi) + (\tfrac32 + \log_\varphi\sqrt{5})\ln\ln X + c_0 + o(1)$；稠密码的平均码长是 $\tfrac{X}{\ln^2 X}\bigl(\zeta(2) + 2(\zeta(2) - \zeta'(2))/\ln X + O(1/\ln^2 X)\bigr)$；一位标志渐近地没有收益；任何前缀码按间隙与指数逐项拼接时，平均码长至少是 $\log_2 X + \ln\ln X \cdot \log_2\ln\ln X - O(\ln\ln X)$，依赖 $X$ 的码可以达到这个下界；不依赖 $X$ 的单一码超出 $\log_2 X + \ln\ln X \cdot \log_2\ln\ln X$ 的部分，最优增长阶是 $\ln\ln X \cdot \log_2\log_2\ln\ln X$，系数为 $1$（上极限意义下）。仍然开放的是跨多字 `List u64` 溢写时的编解码成本，有待实测。
 :::
 
 ::: {.remark #rem-ch38-u64-prime-zeckendorf-epistemic-boundary title="FORTRAN 步幅、康威 FRACTRAN、卡特兰—米哈伊列斯库、齐肯多夫与斐波那契普适编码文献归属及四层认识论封账"}
-本节严格恪守全书四层认识论契约（对应原始命题总账 **[A191](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-200`］；第 3 款所列外部计算机体系结构、数论与信息论文献单列归属，第 4 款与 [@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits] 所列硬件基准与稀疏编码界均未在本书 Lean 仓库形式化）：
+本节严格恪守全书四层认识论契约（对应原始命题总账 **[A191](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-200`］；第 3 款所列外部计算机体系结构、数论与信息论文献单列归属，第 4 款与 [@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits] 所列硬件基准与多字溢写成本均未在本书 Lean 仓库形式化）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-u64-prime-zeckendorf-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-u64-prime-zeckendorf-fibonacci-divider-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`，注明其中 `lps_norm_five` 官方公理为空且四项声明在锁文件无官方记录）严格覆盖其各自陈述的定理结论；
-2. **零浮点精确位运算、整数与大整数推导（`手工推导` / `NUM`）**：`flipMicroX64` 对合、`swapMM64` 固定 `0x8040201008040201` 并互换第 `42 ↔ 21` 位、$3^2 - 2^3 = 1$ 与毕达哥拉斯音差 `531441/524288`、`2..16` 互素于 $6$ 的空洞 `[5, 7, 11, 13]`、康威六素数 `FRACTRAN` 经 `25` 步由 `108` 停机于 `15625`、`Klein64` 的 `21` 态齐肯多夫双射（`42 ↦ 20`）以及 `17 / 30 / 35` 位 `PrimeZeck64` 往返编码（含 $2^{88}3^{54}5^{33}$ 的 `76` 位精确量级，[@ex-ch38-u64-bitboard-fractran-prime-zeckendorf-audit]）均由正文直接有限算术证出；稠密码与稀疏码的位宽界及两种码平均码长的渐近式（[§38.39.3](#sec-ch38-39-3) 末段）同属 `手工推导` / `NUM`，所用素数分布估计为 `文献结果`，执行范围在该段逐条写明；
-3. **外部文献归属（文献结果，未在本书形式化）**：`FORTRAN` 连续数组步幅与 `EQUIVALENCE` 视图源于 J. W. Backus 等人（*The FORTRAN Automatic Coding System*, 1957）；`FRACTRAN` 及其六素数乘法器由 J. H. Conway 提出（*"FRACTRAN: A Simple Universal Programming Language for Arithmetic"*, *Open Problems in Communication and Computation*, Springer, 1987）；卡特兰猜想（$3^2 - 2^3 = 1$ 唯一性）由 P. Mihăilescu 证成（*J. Reine Angew. Math.* 572, 2004）；齐肯多夫定理见 C. G. Lekkerkerker（1952）与 E. Zeckendorf（*Bull. Soc. Roy. Sci. Liège* 41, 1972）；`11` 自定界斐波那契普适编码源于 A. Apostolico & A. S. Fraenkel（*IEEE Trans. Inform. Theory* 33(2), 238–245, 1987），并见 A. S. Fraenkel & S. T. Klein（*Discrete Appl. Math.* 64, 1996）；位宽界与平均码长所用的素数分布估计见 P. L. Chebyshev（伯特兰公设与切比雪夫估计，*J. Math. Pures Appl.* 17, 1852）、F. Mertens（*J. Reine Angew. Math.* 78, 1874）以及 J. Hadamard 与 C. de la Vallée Poussin 的素数定理（1896）；`x86_64` `BMI2`/`GFNI` 与位矩阵转置技术见 Intel SDM 及 H. S. Warren（*Hacker's Delight*, 2nd ed., 2012）；
-4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：整合 `FORTRAN` 步幅位棋盘、`{2,3}` 空洞生素数、`FRACTRAN` 与 `PrimeZeck64` 的五元架构 $\mathfrak{Z}_{64}$（[@def-ch38-u64-prime-zeckendorf-fractran-architecture]）严格属 **`MODEL`** 综合；真实芯片微架构吞吐实测与稀疏码平均码长的低阶项及溢写成本保持红色 **`OPEN`**（[@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits]）。
+2. **零浮点精确位运算、整数与大整数推导（`手工推导` / `NUM`）**：`flipMicroX64` 对合、`swapMM64` 固定 `0x8040201008040201` 并互换第 `42 ↔ 21` 位、$3^2 - 2^3 = 1$ 与毕达哥拉斯音差 `531441/524288`、`2..16` 互素于 $6$ 的空洞 `[5, 7, 11, 13]`、康威六素数 `FRACTRAN` 经 `25` 步由 `108` 停机于 `15625`、`Klein64` 的 `21` 态齐肯多夫双射（`42 ↦ 20`）以及 `17 / 30 / 35` 位 `PrimeZeck64` 往返编码（含 $2^{88}3^{54}5^{33}$ 的 `76` 位精确量级，[@ex-ch38-u64-bitboard-fractran-prime-zeckendorf-audit]）均由正文直接有限算术证出；稠密码与稀疏码的位宽界、两种码平均码长的渐近式、一位标志与换用其他前缀码时的平均码长界（[§38.39.3](#sec-ch38-39-3) 末段）同属 `手工推导` / `NUM`，所用素数分布估计为 `文献结果`，执行范围在该段逐条写明；
+3. **外部文献归属（文献结果，未在本书形式化）**：`FORTRAN` 连续数组步幅与 `EQUIVALENCE` 视图源于 J. W. Backus 等人（*The FORTRAN Automatic Coding System*, 1957）；`FRACTRAN` 及其六素数乘法器由 J. H. Conway 提出（*"FRACTRAN: A Simple Universal Programming Language for Arithmetic"*, *Open Problems in Communication and Computation*, Springer, 1987）；卡特兰猜想（$3^2 - 2^3 = 1$ 唯一性）由 P. Mihăilescu 证成（*J. Reine Angew. Math.* 572, 2004）；齐肯多夫定理见 C. G. Lekkerkerker（1952）与 E. Zeckendorf（*Bull. Soc. Roy. Sci. Liège* 41, 1972）；`11` 自定界斐波那契普适编码源于 A. Apostolico & A. S. Fraenkel（*IEEE Trans. Inform. Theory* 33(2), 238–245, 1987），并见 A. S. Fraenkel & S. T. Klein（*Discrete Appl. Math.* 64, 1996）；位宽界与平均码长所用的素数分布估计见 P. L. Chebyshev（伯特兰公设与切比雪夫估计，*J. Math. Pures Appl.* 17, 1852）、F. Mertens（*J. Reine Angew. Math.* 78, 1874）以及 J. Hadamard 与 C. de la Vallée Poussin 的素数定理（1896）；埃利亚斯 $\omega$ 码见 P. Elias（*IEEE Trans. Inform. Theory* 21(2), 194–203, 1975）；`x86_64` `BMI2`/`GFNI` 与位矩阵转置技术见 Intel SDM 及 H. S. Warren（*Hacker's Delight*, 2nd ed., 2012）；
+4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：整合 `FORTRAN` 步幅位棋盘、`{2,3}` 空洞生素数、`FRACTRAN` 与 `PrimeZeck64` 的五元架构 $\mathfrak{Z}_{64}$（[@def-ch38-u64-prime-zeckendorf-fractran-architecture]）严格属 **`MODEL`** 综合；真实芯片微架构吞吐实测与多字溢写成本保持红色 **`OPEN`**（[@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits]）。
 :::
 
 ---
