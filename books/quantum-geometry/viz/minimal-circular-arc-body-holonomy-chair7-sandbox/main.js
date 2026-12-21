@@ -317,7 +317,8 @@ function audit({preset,t,u,v},L) {
   if (preset===spin) {
     const {q,norm2,loop,circle} = spinor(n);
     return {hero:'q^'+n+' = '+quaternion(loop),sub:L('完整圈数','Completed loops')+' '+n+' · q^'+n+' = '+quaternion(loop),
-      comparison:90*n+'° · '+45*n+'° · (1+k)^'+n+' = '+quaternion(circle),
+      comparison:90*n+'° · '+45*n+'° · (1+k)^'+n+' = '+quaternion(circle)+
+        (TRV.shot ? '\nq^8 = '+quaternion(spinor(8).loop)+' · (1+k)^8 = '+quaternion(spinor(8).circle) : ''),
       rows:[['(1+j)(1+i)(1+k)','q = 2(1+i) = '+tuple(q)],
         [L('平方范数与单位旋子','Squared norm and unit rotor'),norm2+'  ·  (1+i)/√2'],
         [L('整圈向量转角','Vector angle after completed loops'),90*n+'°'],
@@ -376,6 +377,8 @@ function mount() {
       const pad=handle.offsetWidth/2+5;
       handle.style.left=kit.clamp(x,pad,w-pad)+'px';
       handle.style.top=kit.clamp(y,top+pad,bottom-pad)+'px';
+      // The focus is on the tube centreline. Allow for the collar radius (0.026).
+      handle.dataset.occluded=String(sc.occluded(focus,0.035) || x<0 || x>w || y<top || y>bottom);
     }
   },[stage,title.parentNode,legend]);
 
@@ -388,7 +391,7 @@ function mount() {
   function seek(t) { clock.pause(); clock.set(t); }
   const clock=kit.clock({
     range:$('lam'),play:$('play'),label:$('tau'),step:0.1,rate:0.22,
-    format:t => looping(state.preset) ? 'N '+t.toFixed(2) :
+    format:t => looping(state.preset) ? 'N '+(Math.floor(t*100)/100).toFixed(2) :
       state.preset===morph ? 'λ '+t.toFixed(2) : Math.round(100*t)+'%',
     onChange(t) { state.t=t; update(); }
   });
@@ -426,7 +429,7 @@ function mount() {
   });
   let drag;
   handle.addEventListener('pointerdown',event => {
-    if (drag || event.button!==0 || TRV.still) return;
+    if (drag || event.button!==0 || TRV.still || handle.dataset.occluded==='true') return;
     clock.pause();
     const input=parameter();
     drag={id:event.pointerId,x:event.clientX,y:event.clientY,input,start:current(input)};

@@ -247,6 +247,7 @@ async function phoneAndStills(T,lang) {
     if (lang==='en') assert.deepEqual(await cjkLeftovers(p),[]);
     const still=await openStill(T,book,id,preset,lang);
     await citedReadouts(still,i);
+    if (i===3) assert.match(await still.innerText('#comparison'),/q\^8 = \+4096 · \(1\+k\)\^8 = \+16/);
     if (i===1) assert.deepEqual((await still.innerText('#comparison')).split('\n'),
       examples.map(([u,v,tuple]) => '('+u+', '+v+') → ('+tuple.join(', ')+')'));
     if (lang==='en') assert.deepEqual(await cjkLeftovers(still),[]);
@@ -368,6 +369,25 @@ async function controls(T,lang) {
   assert.equal(await hero(),'12 = 0 + 12');
   await p.click('#puncture');
   assert.equal(await hero(),'12 = 3 + 9');
+  for (const i of [0,4]) {
+    await choose(i);
+    await p.evaluate(() => {
+      TRV.solids[0].view([0.77,0.60],0);
+      TRV.kit.flush();
+    });
+    const handle=p.locator('#stageHandle'), before=await camera();
+    assert.equal(await handle.evaluate(el => getComputedStyle(el).pointerEvents),'none');
+    const box=await handle.boundingBox();
+    await p.mouse.move(box.x+box.width/2,box.y+box.height/2);
+    await p.mouse.down();
+    await p.mouse.move(box.x-40,box.y,{steps:2});
+    await p.mouse.up();
+    assert.notEqual((await camera()).yaw,before.yaw);
+    assert.equal(await hero(),answers[i]);
+    await press('#stage','r');
+    await settle(p);
+    assert.notEqual(await handle.evaluate(el => getComputedStyle(el).pointerEvents),'none');
+  }
   T.check(lang+' interactive controls, pointer orbit, zoom, keyboard, transport and puncture',true);
 }
 

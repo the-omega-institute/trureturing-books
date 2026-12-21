@@ -14,6 +14,8 @@
   background: color-mix(in srgb, var(--amber) 12%, transparent); transform: translate(-50%, -50%); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
   box-shadow: 0 0 10px color-mix(in srgb, var(--amber) 55%, transparent); }
 .handle:active { cursor: grabbing; background: color-mix(in srgb, var(--amber) 28%, transparent); }
+.handle[data-occluded="true"] { pointer-events: none; }
+.handle[data-occluded="true"]:not(:focus-visible) { opacity: 0; }
 .handle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .stage.still .handle { display: none; }
 .lean.argued ul { margin: 0; padding-left: 1.2em; }
