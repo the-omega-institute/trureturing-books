@@ -16,7 +16,7 @@
 <div class="app lab" id="app">
   <header class="top">
     <div class="brand">
-      <a class="crumb" href="../"><span class="zh">◂ §38.50 · A205</span><span class="en">◂ §38.50 · A205</span></a>
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1 class="logo" data-text="OMEGA//WORMHOLE-42-POLAR">OMEGA<span>//</span>WORMHOLE-42-POLAR</h1>
       <div class="tagline">
         <span class="zh">固定白点 42，<em>其余 63 点恰好排成 21 串，每串 3 点。</em></span>
@@ -62,7 +62,7 @@
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
       <div class="hud-bl" id="legend"></div>
-      <span class="sr-only" id="comparisonRow" role="status"></span>
+      <span class="sr-only" id="figureStatus" role="status"></span>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
     <div class="tour" id="tour">
@@ -82,6 +82,7 @@
     <section class="panel sec" id="readouts" aria-live="polite">
       <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="readoutTier"></span></h2>
       <dl class="ro" id="rows"></dl>
+      <p class="note" id="openCells" hidden></p>
       <p class="note" id="roNote"></p>
     </section>
     <section class="panel sec" id="evidence">

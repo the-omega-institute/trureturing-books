@@ -313,7 +313,7 @@
   }
 
   function labels() {
-    const group = rays[ray], n = aperture().length, k = level(), l = levels[k];
+    const group = rays[ray], opening = aperture(), n = opening.length, k = level(), l = levels[k];
     const split = (64-n)+' + '+n, selection = matrix()[row()];
     const [heading,subhead,legend,hero,value,rows,note,question,meta,action] = [
       [L('定点 42','Fixed 42')+' · (2×2)³ → 3×21 + 1',
@@ -371,9 +371,12 @@
       scene===3 ? 'NUM / MODEL' : 'NUM';
     $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd style="color:'+heroColor+'"><b>'+value+'</b></dd></div>'+
       rows.map(([s,v,c=P.ink])=>'<div><dt>'+s+'</dt><dd style="color:'+c+'">'+v+'</dd></div>').join('');
+    const openCells = scene===1 ? L('剩余开孔','Open cells')+' · '+opening.join(', ') : '';
+    $('openCells').hidden = scene!==1;
+    $('openCells').textContent = openCells;
     if (TRV.figure) {
-      const live = $('comparisonRow');
-      const summary = scene===4 ? [value,...rows.map(([s,v])=>s+' '+v)].join(' · ') : '';
+      const live = $('figureStatus');
+      const summary = scene===4 ? [value,...rows.map(([s,v])=>s+' '+v)].join(' · ') : openCells;
       if (live.textContent !== summary) live.textContent = summary;
     }
     $('roNote').textContent = note;
@@ -470,7 +473,7 @@
     $('rayControl').hidden = scene!==0;
     jump(p.start);
     const duration = initial || TRV.still ? 0 : 900;
-    sc.view([[.08,.18],[-.28,.22,.93],[.33,.34],[.05,.06],[0,0]][scene],duration);
+    sc.view([[.08,.18],[-.56,.21,.93],[.33,.34],[.05,.06],[0,0]][scene],duration);
     transition = kit.tween(duration,e => clock.set(p.start+(p.still-p.start)*e));
     initial = false;
   }});

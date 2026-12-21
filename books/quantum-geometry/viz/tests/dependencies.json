@@ -3240,11 +3240,11 @@
       "@citations",
       "books/quantum-geometry/book.toml",
       "books/quantum-geometry/en/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md",
-      "books/quantum-geometry/zh/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md",
       "books/quantum-geometry/viz/punctured-3x21-wormhole42-polar-duality-sandbox/index.html",
       "books/quantum-geometry/viz/punctured-3x21-wormhole42-polar-duality-sandbox/main.js",
       "books/quantum-geometry/viz/punctured-3x21-wormhole42-polar-duality-sandbox/style.css",
       "@registry-entry",
+      "books/quantum-geometry/zh/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md",
       "package-lock.json",
       "package.json",
       "site.toml",
@@ -3266,7 +3266,7 @@
       "tools/tbook/paths.py",
       "tools/tbook/summary.py",
       "tools/tbook/viz.py",
-      "@lean-links"
+      "trureturing.lock.json"
     ],
     "quantum-prototile-chair44-klein-theta-sandbox.test.mjs": [
       "@citations",

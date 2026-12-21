@@ -165,13 +165,13 @@ async function click(selector) {
   await page.locator(selector).click();
   await settle(page);
 }
-async function slide(value, selector = '#now') {
-  await page.locator(selector).evaluate((el, n) => {
+async function slide(value, selector = '#now', p = page) {
+  await p.locator(selector).evaluate((el, n) => {
     el.value = String(n);
     el.dispatchEvent(new Event('input', { bubbles: true }));
   }, value);
-  await settle(page);
-  return state(page);
+  await settle(p);
+  return state(p);
 }
 
 // Work directly on the three high and low bit planes of the raw address.
@@ -323,12 +323,52 @@ async function polar() {
     await page.locator('#rayHandle').getAttribute('aria-valuenow') === '8');
 }
 
+async function checkOpenCells(p,lang,embedded) {
+  const area = p.locator(embedded ? '#stage #figureStatus' : '#readouts[aria-live="polite"] #openCells');
+  for (const [t,list] of [[0,'42, 43, 46, 47, 58, 59, 62, 63'],[.5,'42, 43, 46, 47'],[1,'42']]) {
+    await slide(t,'#now',p);
+    const expected = (lang==='zh' ? '剩余开孔' : 'Open cells')+' · '+list;
+    const tree = await area.ariaSnapshot();
+    check(lang+' '+(embedded?'figure':'readout')+' exposes exactly '+list+' at λ='+t,
+      await area.textContent()===expected && tree.includes(expected) &&
+      (embedded ? tree.includes('status') : await area.isVisible()),tree);
+  }
+}
+
+async function checkWhiteFocus(p,label) {
+  const sample = await p.evaluate(()=>{
+    TRV.kit.flush();
+    const sc = TRV.solids[0], mark = sc.marks().find(m=>m.key==='focus');
+    const canvas = sc.el.querySelector('.solid-gl');
+    const box = canvas.getBoundingClientRect();
+    const x = Math.floor((mark.x-box.left)*canvas.width/box.width);
+    const y = Math.floor((mark.y-box.top)*canvas.height/box.height);
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.drawImage(canvas,x-2,y-2,5,5,0,0,5,5);
+    const data = ctx.getImageData(0,0,5,5).data;
+    let white = 0;
+    for (let i=0;i<data.length;i+=4) {
+      const [r,g,b,a] = data.subarray(i,i+4);
+      if (a>220 && Math.min(r,g,b)>190 && Math.max(r,g,b)-Math.min(r,g,b)<45) white++;
+    }
+    return {hidden:mark.hidden,white,center:[...data.slice(48,52)]};
+  });
+  check(label+' renders white 42 at the projected focus',!sample.hidden && sample.white>=13,JSON.stringify(sample));
+}
+
 async function puzzle() {
+  for (const lang of ['zh','en']) {
+    await click('[data-lang-set="'+lang+'"]');
+    const crumb = page.locator('header').getByRole('link',{name:lang==='zh'?'◂ 可视化索引':'◂ Visualizations',exact:true});
+    check(lang+' names the visualization index',await crumb.isVisible() && await crumb.getAttribute('href')==='../');
+    await checkOpenCells(page,lang,false);
+  }
   const stops = [];
   for (const [t,n] of [[0,8],[.5,4],[1,1]]) {
     const s = await slide(t);
     stops.push(s);
     await checkBeads(page,'Chairs at '+t,s);
+    await checkWhiteFocus(page,'Chairs at '+t);
     const strip = await page.locator('#plot').evaluate(cv => {
       const ctx = cv.getContext('2d');
       const colors = [...document.querySelectorAll('#legend .sw')].map(el =>
@@ -518,19 +558,23 @@ async function checkCamera(frame,lang,i) {
     ['向左旋转','向右旋转','向上旋转','向下旋转','放大','缩小'] :
     ['Rotate left','Rotate right','Rotate up','Rotate down','Zoom in','Zoom out']) &&
     await controls.evaluate(el=>el.firstElementChild.matches(':focus-visible') && el.getBoundingClientRect().right<=innerWidth));
-  await frame.keyboard.press('Enter');
-  await frame.keyboard.press('Enter');
-  await settle(frame);
-  const turned = await view();
-  if (i===0) check(label+' exposes 29 from behind 42 on ray 3 at λ=0.370',
-    before.ray===2 && close(before.t,.37) && before.z<0 && before.separation<.02 && turned.separation>.11,
-    JSON.stringify({before,turned}));
-  await controls.locator('[data-view=in]').press('Space');
-  await settle(frame);
-  const zoomed = await view();
-  check(label+' rotates and zooms without changing the orbit or clock',
-    turned.yaw!==before.yaw && zoomed.zoom>before.zoom &&
-    [turned,zoomed].every(v=>v.ray===before.ray && v.t===before.t && !v.playing));
+  let prev = before;
+  const moves = [['left','yaw',-1],['right','yaw',1],['up','pitch',1],['down','pitch',-1],
+    ['in','zoom',1],['out','zoom',-1]];
+  for (const [action,axis,sign] of moves) {
+    const button = controls.locator('[data-view='+action+']');
+    await button.press(axis==='zoom'?'Space':'Enter');
+    if (action==='left' && i===0) await button.press('Enter');
+    await settle(frame);
+    const next = await view();
+    check(label+' '+action+' changes only '+axis+' in the expected direction',
+      sign*(next[axis]-prev[axis])>0 && ['yaw','pitch','zoom'].every(k=>k===axis || close(next[k],prev[k])) &&
+      next.ray===before.ray && next.t===before.t && !next.playing,JSON.stringify({prev,next}));
+    if (action==='left' && i===0) check(label+' exposes 29 from behind 42 on ray 3 at λ=0.370',
+      before.ray===2 && close(before.t,.37) && before.z<0 && before.separation<.02 && next.separation>.11,
+      JSON.stringify({before,next}));
+    prev = next;
+  }
   await frame.keyboard.press('Escape');
   check(label+' closes camera controls with focus restored',await controls.isHidden() &&
     await toggle.evaluate(el=>el===document.activeElement));
@@ -800,6 +844,10 @@ async function live() {
       check(lang+' cited 360px '+cards[i]+' shows addresses', await sub.isVisible() &&
         (await sub.textContent()).includes(i === 0 ? '0 → 21 → 63 → 0' : '174762 = 0x2AAAA') &&
         await sub.evaluate(el => el.scrollWidth <= el.clientWidth+1 && el.getBoundingClientRect().right <= innerWidth));
+    }
+    if (i===1) {
+      await checkWhiteFocus(frame,lang+' cited collar');
+      await checkOpenCells(frame,lang,true);
     }
     if (i < 4) await checkCamera(frame,lang,i);
     if (i === 0) await checkPicking(frame,lang);
