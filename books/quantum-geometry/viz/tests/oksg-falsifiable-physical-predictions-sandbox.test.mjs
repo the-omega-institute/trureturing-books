@@ -150,6 +150,20 @@ async function live(i) {
 try {
   await T.goto(book, id, '?lang=en');
   await settle(page);
+  for (const how of ['Escape','button','backdrop']) {
+    await page.click('#infoBtn');
+    await page.keyboard.press('Shift+Tab');
+    check(how+' reverse Tab stays in the drawer', await page.evaluate(() =>
+      document.querySelector('#app').inert && document.activeElement ===
+        [...document.querySelectorAll('#drawer a[href]')].filter(a => a.getClientRects().length).at(-1)));
+    await page.keyboard.press('Tab');
+    check(how+' forward Tab returns to Close', await page.locator('#closeInfo').evaluate(b => b === document.activeElement));
+    if (how === 'Escape') await page.keyboard.press('Escape');
+    else if (how === 'button') await page.click('#closeInfo');
+    else await page.mouse.click(3,3);
+    check(how+' restores the lab and opener', await page.evaluate(() => document.querySelector('#drawer').hidden &&
+      !document.querySelector('#app').inert && document.activeElement === document.querySelector('#infoBtn')));
+  }
   for (const lang of ['zh', 'en']) {
     const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
       anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
@@ -190,7 +204,7 @@ try {
           (lang === 'en' ? ['mass', 'coupling', 'finite exposure'] : ['质量', '耦合', '有限曝光'])
             .every(term => challenge.includes(term)));
       } else if (i === 2) {
-        check(lang + ' photon propagation and detector prerequisites', model.includes('II') && model.includes('III') &&
+        check(lang + ' photon propagation and detector prerequisites', /\bII\b/.test(model) && /\bIII\b/.test(model) &&
           (lang === 'en' ? ['handoff','Lorentz','massless','detector response','strain'] :
             ['交接','洛伦兹','无质量','探测器响应','应变']).every(term => challenge.includes(term)));
       } else if (i === 3) {
@@ -198,8 +212,9 @@ try {
           challenge.includes('S_cut = Θ(N) ≫ B') &&
           (lang === 'en' ? ['metric-matched', 'spatial density', 'certified extensive cut entanglement'] : ['度规', '空间密度', '横截面纠缠已核证满足体积律'])
             .every(term => challenge.includes(term)));
-        check(lang + ' clock response needs calibration', challenge.includes('B_phys') &&
-          challenge.includes(lang === 'en' ? 'interaction shifts' : '相互作用频移'));
+        check(lang + ' clock response needs calibration',
+          (lang === 'en' ? ['weak coupling ε_phys','effective physical bandwidth B_phys','interaction shifts','decoherence floor'] :
+            ['弱耦合 ε_phys','有效物理带宽 B_phys','相互作用频移','退相干地板']).every(term => challenge.includes(term)));
       } else if (i === 4) {
         check(lang + ' the echo search depends on reflection and amplitude calibration',
           (lang === 'en' ? ['reflection','relative amplitudes','single period'] :

@@ -138,8 +138,23 @@ $('control').addEventListener('input', e => {
 });
 $('resetView').onclick = reset;
 $('rew').onclick = () => { clock.pause(); clock.set(0); };
-TRV.drawer({drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo')});
+const drawer = $('drawer');
+TRV.drawer({drawer, open: $('infoBtn'), close: $('closeInfo')});
 $('infoBtn').addEventListener('click', () => clock.pause());
+// The shared drawer toggles hidden for Escape, backdrop and close-button actions.
+new MutationObserver(() => {
+  $('app').inert = !drawer.hidden;
+  if (drawer.hidden) $('infoBtn').focus();
+}).observe(drawer, {attributes:true, attributeFilter:['hidden']});
+drawer.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const items = [...drawer.querySelectorAll('button:enabled, a[href]')].filter(el => el.getClientRects().length);
+  const first = items[0], last = items.at(-1);
+  if (e.target === (e.shiftKey ? first : last)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
+});
 
 function clocks(t) { return twins.map(c => ({...c, elapsed: t*c.rate})); }
 function core() { return cores[index===4 ? control : defaults[4]]; }
@@ -511,7 +526,7 @@ function describe(t) {
     L('两只钟相差多少？','How far apart are the clocks?'),
     L('衰减后还有回声吗？','Are there late echoes?')
   ][index]);
-  text('chartKey',['rank × η',L('背景 / 物质','Background / matter'),L('归一化速度','Normalized speed'),
+  text('chartKey',[L('乘 η 后的秩','Rank after × η'),L('背景 / 物质','Background / matter'),L('归一化速度','Normalized speed'),
     L('累积固有时','Elapsed proper time'), L('青色回声 · 品红指数衰减','Cyan echoes · magenta decay')][index]);
   text('model',[
     L('I 类 · 三阶截断对应三代，规范生成元另计 8 + 3 + 1。穿喉狄拉克耦合 ν_L ↔ ν_L^c 守恒轻子数，6(B−L) = −6 + 6 = 0。它与标准模型全规范单态马约拉纳质量项 ν_L^c ν_L^c + h.c.（|ΔL| = 2，其中 ν_L^c ν_L^c 带 ΔL = −2、Δ(B−L) = +2）共同构成 I 型跷跷板马约拉纳通道。',
@@ -525,7 +540,7 @@ function describe(t) {
     L('第四代同类费米子会突破三代上限。若持续观测只支持狄拉克中微子，且在没有相位相消的范围内始终未见 0νββ，这条马约拉纳通道的可信度就会降低。','A fourth sequential generation would break the cap. Persistent Dirac-only evidence together with null 0νββ searches across the non-cancelling range would disfavor this Majorana channel.'),
     L('若确认这类 WIMP 的核反冲，最小载体假设就失效。有限曝光下的零结果只约束实验灵敏度可及的质量和耦合范围。','A confirmed recoil from such a WIMP would rule out the minimal carrier. A null result constrains only the masses and couplings within the sensitivity of that finite exposure.'),
     L('真空光子无色散还需跨层波包交接、连续洛伦兹各向同性和无质量光子支。检验八极噪声还需三维探测器响应与应变振幅定标。','Dispersion-free photons require dynamical wave-packet handoff, continuum Lorentz isotropy and a massless photon branch. Testing octupole noise needs a 3D detector response and strain calibration.'),
-    L('用度规和空间密度均匹配、平衡横截面纠缠已核证满足体积律（S_cut = Θ(N) ≫ B）的电路，扣除相互作用频移。弱耦合能标 B_phys 和退相干地板响应待定标。没有非零响应律，零结果只约束观测量。','Use metric-matched circuits at equal spatial density with certified extensive cut entanglement across a balanced cut (S_cut = Θ(N) ≫ B). Subtract interaction shifts. Calibrate weak coupling B_phys and the decoherence floor. Without a nonzero response law, a null bounds only observables.'),
+    L('用度规和空间密度均匹配、平衡横截面纠缠已核证满足体积律（S_cut = Θ(N) ≫ B）的电路，扣除相互作用频移。弱耦合 ε_phys ≪ 1、有效物理带宽 B_phys 和退相干地板响应待定标。没有非零响应律，零结果只约束观测量。','Use metric-matched circuits at equal spatial density with certified extensive cut entanglement across a balanced cut (S_cut = Θ(N) ≫ B). Subtract interaction shifts. Calibrate weak coupling ε_phys ≪ 1, effective physical bandwidth B_phys and the decoherence floor response. Without a nonzero response law, a null bounds only observables.'),
     L('需定标视界反射传递函数与相对振幅。只有能排除其余预期分量时，单周期或零结果才与该模型矛盾。','Calibrate horizon reflection and relative amplitudes. A single period or null result challenges the model only when the search excludes the other predicted components.')
   ][index]);
 }
