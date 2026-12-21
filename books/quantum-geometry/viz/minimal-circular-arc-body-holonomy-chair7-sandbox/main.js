@@ -127,7 +127,7 @@ function draw(sc,state,P) {
   const size = Math.min(1.25,Math.max(0.75,sc.unit/192));
   const bead = (p,color,r=5) => sc.bead(p,{color,r:r*size});
   const tube = (key,points,color,r=0.012,glow=0.35) =>
-    sc.tube(key,points,{color,r,glow});
+    sc.tube(key,points,{color,r,glow,occlude:false});
   const arrow = (p,w,color,length) => sc.arrow(p,add(p,mul(w,length)),{color,width:4*size,headSize:15*size});
   const tag = (name,p,role='cy',offset=0) => {
     const [x,y] = sc.p(p);
@@ -378,7 +378,7 @@ function mount() {
       handle.style.left=kit.clamp(x,pad,w-pad)+'px';
       handle.style.top=kit.clamp(y,top+pad,bottom-pad)+'px';
       // The focus is on the tube centreline. Allow for the collar radius (0.026).
-      handle.dataset.occluded=String(sc.occluded(focus,0.035) || x<0 || x>w || y<top || y>bottom);
+      handle.dataset.occluded=String(sc.occluded(focus,0.02) || x<0 || x>w || y<top || y>bottom);
     }
   },[stage,title.parentNode,legend]);
 

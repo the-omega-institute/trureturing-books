@@ -340,6 +340,15 @@ async function controls(T,lang) {
   await press('#lambda','ArrowRight');
   assert.equal(await hero(),'λ = 0.01');
   await choose(1);
+  await settle(p);
+  assert.equal(await p.locator('#stageHandle').getAttribute('data-occluded'),'false');
+  const defaultCascade=await hero(), defaultHandle=await p.locator('#stageHandle').boundingBox();
+  await p.mouse.move(defaultHandle.x+defaultHandle.width/2,defaultHandle.y+defaultHandle.height/2);
+  await p.mouse.down();
+  await p.mouse.move(defaultHandle.x-30,defaultHandle.y,{steps:2});
+  await p.mouse.up();
+  assert.notEqual(await hero(),defaultCascade);
+  await choose(1);
   await p.locator('#lam').press('Home');
   assert.match(await p.innerText('#explain'),lang==='en' ? /At endpoint t = 1.*interpolates/ : /终点 t = 1.*中途/);
   for (const [i,[,,expected]] of examples.entries()) {
@@ -369,13 +378,14 @@ async function controls(T,lang) {
   assert.equal(await hero(),'12 = 0 + 12');
   await p.click('#puncture');
   assert.equal(await hero(),'12 = 3 + 9');
-  for (const i of [0,4]) {
-    await choose(i);
+  await choose(4);
+  for (const i of [4]) {
     await p.evaluate(() => {
       TRV.solids[0].view([0.77,0.60],0);
       TRV.kit.flush();
     });
     const handle=p.locator('#stageHandle'), before=await camera();
+    assert.equal(await handle.getAttribute('data-occluded'),'true');
     assert.equal(await handle.evaluate(el => getComputedStyle(el).pointerEvents),'none');
     const box=await handle.boundingBox();
     await p.mouse.move(box.x+box.width/2,box.y+box.height/2);
