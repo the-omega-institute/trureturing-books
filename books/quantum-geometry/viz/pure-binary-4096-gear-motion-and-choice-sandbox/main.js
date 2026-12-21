@@ -19,6 +19,12 @@ function renormalize12To3(h) {
 const parents = seq(4096).map(renormalize12To3);
 const counts = Array(8).fill(0);
 for (const p of parents) counts[p]++;
+const doubleThroat = 42 * 64 + 42;
+const span = 1n << 116n;
+const scaleFactor = '2^116 ≈ ' + (Number(span) / 1e34).toFixed(2) + ' × 10^34';
+const benchmark = 'ℓP × 2^116 ≈ ' + (1.616e-35 * Number(span)).toFixed(2) + ' m';
+const scaleNote = () => L('从普朗克长度起，线度倍增 116 次。','Double the Planck length 116 times. ') +
+  scaleFactor + ' · ' + benchmark;
 
 const feedback = ([past, now]) => [now ^ 7, past ^ 7];
 function survives(p) {
@@ -51,6 +57,11 @@ function gcd(a, b) {
   while (b) [a, b] = [b, a % b];
   return a;
 }
+function lcm(a, b) {
+  return a / gcd(a, b) * b;
+}
+const gearSizes = [8, 64];
+const period = frame => lcm(frame - 1, frame);
 function gear(frame, turns) {
   const slots = frame - 1;
   const remainder = (frame * turns) % slots;
@@ -97,11 +108,9 @@ const presets = {
 };
 const stage = $('stage'), handle = $('stageHandle');
 let selectedEdge = 0;
-let card = FOLD, h = 42 * 64 + 27, motion = false, seed = 0, size = 8, k = 2, push = 5, reveal = true;
+let card = FOLD, h = doubleThroat, motion = false, seed = 0, size = 8, k = 2, push = 5, reveal = true;
 const paint = kit.painter(draw, [stage, $('track'), $('legend'), stage.querySelector('.hud-tl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-// Offscreen controls may request a repaint, but only the embed observer may reacquire WebGL.
-if (TRV.embed) sc.refresh = paint;
 const clock = kit.clock({ range: $('tick'), label: $('time'), play: $('play'), step: 1, rangeStep: 1,
   max: 3, format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>', onChange: paint });
 const tick = () => Math.round(clock.t);
@@ -153,7 +162,7 @@ function layout(points) {
     return [Math.min(...values), Math.max(...values)];
   };
   const [left, right] = extent(0), [up, down] = extent(1);
-  const pad = Math.min(24, (bottom - top) * (card === FOLD || card === SHIELD ? .08 : .1));
+  const pad = Math.min(24, (bottom - top) * (card === FOLD ? .035 : card === SHIELD || card === CHOICE ? .055 : .1));
   const factor = Math.min((sc.W - 2 * pad) / (right - left), (bottom - top - 2 * pad) / (down - up)) * sc.cam.zoom;
   const shift = [[1,0,0],[0,1,0],[0,0,1]].map(axis => {
     const [x, y] = sc.p(axis);
@@ -308,7 +317,8 @@ function drawChoice(s) {
   const paths = [[-1.13,0,1],[1.13,0,1]], hub = [0,0,.27];
   const deep = s.agents.map((_,i) => [(i-1)*.54,0,-1.32]);
   const branches = paths.flatMap(p => cube.map(v => add(p, scale(v,.1))));
-  const g = layout([...branches,...deep,...circle(1,-.76)]);
+  // Reserve space below each selectable memory for the handle's lower rim.
+  const g = layout([...branches,...deep.map(p => add(p,[0,0,-.13])),...circle(1,-.76)]);
   for (let i = 0; i < s.k; i++) {
     const z = -.8 + i*.94/s.k, r = .91 - i*.62/s.k;
     wheel(g,'layer'+i,8,r,z,i*tau/16,P.violet);
@@ -389,21 +399,22 @@ function readouts(s) {
       const i = +button.dataset.bit;
       button.textContent = s.switches[i];
       button.setAttribute('aria-pressed', String(Boolean(s.switches[i])));
-      button.setAttribute('aria-label', L('棱','Edge') + ' ' + i + ' · ' + s.edges[i].join(' ↔ '));
     }
     const ratio = s.counts[s.parent] + ' ∶ 1', width = [3,6,12,3][s.t];
     const titles = [L('静态快照','Snapshot'),L('过去与现在','Past and present'),L('双层齿轮','Nested gears'),L('父角','Parent')];
     const xor = binary(s.outer[1]) + ' ⊕ ' + binary(s.inner[1]) + ' = ' + binary(s.parent);
-    const labels = [tuple(s.outer[1]),path(s.outer.map(tuple)),binary(s.h,12),xor];
+    const halves = '(' + (s.h >> 6) + ', ' + (s.h & 63) + ')';
+    const labels = [tuple(s.outer[1]),path(s.outer.map(tuple)),'h = ' + s.h + ' · ' + halves + ' · ' + binary(s.h,12) + '₂',xor];
     display(L('阶段','Stage'),s.t + ' · ' + width + ' bit',titles[s.t] + ' · ' + (1 << width),labels[s.t],
-      s.t === 2 ? [['cy','1'],['vi','0'],['ik',L('12 条棱','12 edges')]] :
+      s.t === 2 ? [['cy','1'],['vi','0'],['ik',ratio],['am','MODEL · ' + benchmark]] :
         [['cy',s.t === 3 ? L('父体素','Parents') : L('八个角','Corners')],['vi',s.t === 1 ? L('56 跳','56 jumps') : s.t === 3 ? ratio : '']].filter(x => x[1]),
-      [[L('每个父角','Per parent'),ratio],['h',s.h + ' = ' + binary(s.h,12) + '₂'],
+      [[L('每个父角','Per parent'),ratio],['h',s.h + ' = ' + binary(s.h,12) + '₂ · ' + halves],
         [L('外层 · 过去 → 现在','Outer · past → now'),path(s.outer.map(tuple))],
         [L('内层 · 过去 → 现在','Inner · past → now'),path(s.inner.map(tuple))],
-        [L('父角','Parent'),xor],[L('静止 + 跳跃','Static + jumps'),corners.length+' + '+jumps.length+' = '+(corners.length+jumps.length)]],
+        [L('父角','Parent'),xor],[L('静止 + 跳跃','Static + jumps'),corners.length+' + '+jumps.length+' = '+(corners.length+jumps.length)],
+        [L('MODEL · 空间平铺','MODEL · Spatial tiling'),scaleNote()]],
       L('固定父角后，两个过去和一个现在仍可任选。每个父角收下 2⁹ 个微态。','Fix a parent. Both past corners and one present corner remain free, giving 2⁹ microstates per parent.'));
-    return [L('哪几条棱通电？','Which edges carry current?'),s.switches];
+    return [L('哪几条棱通电？','Which edges carry current?'),s.switches.reverse()];
   }
   if (card === FREEZE) {
     cornerControl.set(s.t,true);
@@ -425,7 +436,8 @@ function readouts(s) {
     const pairName = s.slots+' ∶ '+s.frame;
     display(L('圈数','Turns'),s.turns,pairName+' · '+L('余数','Remainder')+' '+s.remainder,
       '('+s.frame+' × '+s.turns+') mod '+s.slots+' = '+s.remainder,
-      [['cy',L('外框','Frame')],['vi',s.frame === 8 ? 'Chair7' : '3 × 21'],['mg',L('喉道 42','Throat 42')]],
+      [['cy',L('外框','Frame')],['vi',s.frame === 8 ? 'Chair7' : '3 × 21'],['mg',L('喉道 42','Throat 42')],
+        ['ik',gearSizes.map(n => 'LCM('+(n-1)+', '+n+') = '+period(n)).join(' · ')]],
       [[L('当前槽','Current slot'),s.remainder],['gcd('+s.slots+', '+s.frame+')',s.gcd],
         [L('每圈多出','Extra per turn'),s.step],[L('子轮槽位','Child slot'),s.child],[L('半径 · 角速率','Radius · rate'),'½ · 2×']],
       L('多一齿，每圈就向前挪一格。走遍全部槽位才会回到零。','One extra tooth advances the body by one slot. It visits every slot before returning to zero.'));
@@ -448,7 +460,7 @@ function readouts(s) {
     const action = Number(decision)+' ('+direction(decision)+')';
     display('K = '+k,label,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
       rule+' → '+action,
-      agentLabels.map((name,i) => [['cy','mg','vi'][i],name]),
+      agentLabels.map((name,i) => [['cy','mg','vi'][i],name+' → '+direction(s.choices[i])]),
       [[L('行动','Action'),action], [L('外壳','Shell'),tuple(a.shell)],
         [L('输入','Input'),tuple(push)],['('+popcnt(a.shell)+' + '+popcnt(push)+') mod 2',Number(!s.balanced)],
         ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
@@ -460,7 +472,8 @@ function readouts(s) {
   const msg = s.reveal ? 'some '+Number(s.prediction) : 'none';
   display(L('自己 · 预测','Own · prediction'),+s.own+' · '+ +s.prediction,
     'Code == Data · 12 bit',msg+' → '+Number(s.act)+(s.reveal ? ' ≠ '+Number(s.prediction) : ''),
-    [['cy',L('因果锥','Cone')],['vi',L('反相器','Inverter')],['mg',L('预测','Prediction')]],
+    [['cy',L('因果锥','Cone')],['vi',L('反相器','Inverter')],['mg',L('预测','Prediction')],
+      ['ik',L('公开后逃逸','Escapes if disclosed')+' '+s.refuted+' / '+disclosed.length]],
     [[L('公开后被推翻','Disclosed and refuted'),s.refuted+' / '+disclosed.length],
       ['ownChoice',s.own],['demonPred',s.prediction],['disclosedPred',msg],['reflectiveAct',s.act]],
     s.reveal ? L('公开预测进入因果锥，行动立即取反。','The disclosed bit enters the cone. The agent acts against it.') :
@@ -486,7 +499,7 @@ function draw() {
   const step = w / data.length;
   data.forEach((v,i) => {
     const x = (i+.5)*step, y = height - 18 - (height-24)*v/Math.max(1,...data);
-    ctx.fillStyle = card !== FOLD && i === s.t ? P.amber : v ? P.blue : P.violet;
+    ctx.fillStyle = card !== FOLD && i === s.t ? P.orange : v ? P.blue : P.violet;
     ctx.fillRect(x-step*.36,y,step*.72,height-y-14);
     if (step > 17) ctx.fillText(v,x,height-2);
   });
@@ -503,6 +516,7 @@ const motions = kit.chips($('motion'),'motion',v => {
   seek(0);
 });
 const seeds = kit.chips($('seeds'),'seed',v => { seed = +v; seek(0); });
+for (const n of gearSizes) chip('pairs','size',n,(n-1)+' : '+n+' (LCM '+period(n)+')');
 const pairs = kit.chips($('pairs'),'size',v => {
   size = +v;
   clock.setMax(size-1,true);
@@ -537,7 +551,13 @@ for (const bit of seq(9)) {
 }
 for (const i of seq(12).reverse()) {
   const button = chip('bits','bit',i,'');
-  button.onclick = () => { selectedEdge = i; h ^= 1 << i; seek(2); };
+  const label = () => {
+    button.title = (i >= 6 ? L('外层','Outer') : L('内层','Inner')) + ' · b' + i + ' · ' + edges[i].join(' ↔ ');
+    button.setAttribute('aria-label', button.title);
+  };
+  label();
+  TRV.onLang(label);
+  button.onclick = () => { selectedEdge = i; h ^= 1 << i; seek(2); sc.refresh(); };
 }
 $('micro').oninput = $('word').oninput = e => {
   if (Number.isFinite(e.target.valueAsNumber)) {
@@ -609,6 +629,11 @@ drawer.onkeydown = e => {
   }
 };
 $('evidence').querySelectorAll('.lean').forEach(node => $('basis').append(node.cloneNode(true)));
+const bridge = document.createElement('span');
+$('basis').querySelector('.model').lastElementChild.append(bridge);
+const updateBridge = () => { bridge.textContent = ' ' + scaleNote(); };
+TRV.onLang(updateBridge);
+updateBridge();
 let opening = true;
 const cards = kit.cards($('presets'), {
   presets, noteEl: $('presetNote'), tour: $('tour'),
@@ -617,6 +642,7 @@ const cards = kit.cards($('presets'), {
     card = id;
     const p = presets[id];
     $('microstate').hidden = id !== FOLD;
+    if (id === FOLD) { h = doubleThroat; selectedEdge = 0; }
     for (const spec of Object.values(presets)) $(spec.panel).hidden = spec !== p;
     if (id === FREEZE) { motions.set(0); seeds.set(0); }
     if (id === CASCADE) pairs.set(8);

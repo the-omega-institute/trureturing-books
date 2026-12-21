@@ -60,7 +60,6 @@
         <label for="word"><span class="zh">微态 h</span><span class="en">Microstate h</span>
           <input type="number" id="word" min="0" max="4095" step="1"></label>
         <input type="range" id="micro" min="0" max="4095" aria-label="微态 h" data-aria-en="Microstate h">
-        <div id="bits"></div>
       </div>
       <label for="selection"><span id="field"></span><output id="selected" for="selection"></output></label>
       <input type="range" min="0" id="selection">
@@ -81,8 +80,11 @@
           <button class="chip" data-step="2">12</button><button class="chip" data-step="3">12 → 3</button>
         </div>
         <div class="choices" id="samples" role="group" aria-label="微态" data-aria-en="Microstate">
-          <button class="chip" data-h="0">h = 0</button><button class="chip" data-h="42">h = 42</button><button class="chip" data-h="4095">h = 4095</button>
+          <button class="chip" data-h="0">h = 0</button><button class="chip" data-h="42">42</button>
+          <button class="chip" data-h="2715">2715</button><button class="chip" data-h="2730">2730</button>
+          <button class="chip" data-h="4095">4095</button>
         </div>
+        <div class="choices" id="bits" role="group" aria-label="外层与内层开关" data-aria-en="Outer and inner switches"></div>
       </div>
       <div id="freeze" hidden>
         <div class="choices" id="motion">
@@ -93,10 +95,7 @@
         <div class="choices" id="corners" role="group" aria-label="候选角" data-aria-en="Candidate corner"></div>
       </div>
       <div id="cascade" hidden>
-        <div class="choices" id="pairs">
-          <button class="chip" data-size="8">7 : 8 (LCM 56)</button>
-          <button class="chip" data-size="64">63 : 64 (LCM 4032)</button>
-        </div>
+        <div class="choices" id="pairs"></div>
       </div>
       <div id="choice" hidden>
         <div class="choices" id="pushes" role="group" aria-label="输入" data-aria-en="Stimulus">
@@ -179,7 +178,7 @@
       <p>Chair7 / Chair44 · Golomb (1964) → Tsiokos (2026)</p>
       <span class="zh">预测的限度</span><span class="en">Limits of prediction</span> · Laplace (1814) vs Turing (1936), Popper (1950), MacKay (1960/1967), Wolpert (2008), Lloyd (2012)
     </div></div>
-    <div class="lean open"><span class="ok">OPEN</span><div><span class="zh">宏观涌现与能动性的校准</span><span class="en">Calibrating macro emergence and agency</span><br><code>prob-ch38-pure-binary-macro-emergence-and-agency-calibration</code></div></div>
+    <div class="lean open"><span class="ok">OPEN</span><div><span class="zh">无自由参数的物理单位定标、宏观涌现与能动性的校准</span><span class="en">Physical unit calibration without free parameters, macro emergence and agency</span><br><code>prob-ch38-pure-binary-macro-emergence-and-agency-calibration</code></div></div>
     <footer>
       <span class="zh"><a href="../../zh/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html" target="_top">§38.52</a> · <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">原命题 A209</a></span>
       <span class="en"><a href="../../en/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html" target="_top">§38.52</a> · <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">Original proposition A209</a></span>

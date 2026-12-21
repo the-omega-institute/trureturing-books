@@ -24,6 +24,27 @@ async function apply(p, selector, value) {
   await settle(p);
   return state(p);
 }
+async function rotation(p, n) {
+  // Three equally spaced turns give two chords. Undo the camera's vertical
+  // foreshortening so their signed angle measures the rotation in the gear plane.
+  const stride = (n-1)/7, points = [];
+  for (const turn of [0,stride,2*stride]) {
+    await apply(p,'#selection',turn);
+    points.push(await p.evaluate(() => {
+      const scene = TRV.solids[0], marks = scene.marks();
+      return ['selection','child'].map(key => {
+        const { x, y } = marks.find(m => m.key === key);
+        return [x,-y/Math.sin(scene.cam.pitch)];
+      });
+    }));
+  }
+  for (const [i,role] of ['parent','child'].entries()) {
+    const [[x,y],[u,v],[w,z]] = points.map(frame => frame[i]);
+    const angle = Math.atan2((u-x)*(z-v)-(v-y)*(w-u), (u-x)*(w-u)+(v-y)*(z-v));
+    const expected = (i+1)*2*Math.PI/7;
+    check(role+' projected rotation '+n,Math.abs(angle-expected) < .01,JSON.stringify({angle,expected,points}));
+  }
+}
 async function math(p) {
   const click = selector => apply(p, selector);
   const fill = (selector, n) => apply(p, selector, n);
@@ -87,6 +108,7 @@ async function math(p) {
   for (const n of [8,64]) {
     const s = await click('[data-size="'+n+'"]');
     eq('coprime neighbours '+n,[s.gcd,s.slots,s.step],[1,n-1,1]);
+    await rotation(p,n);
     // Consecutive sizes advance exactly one slot, including the wrap to zero.
     const turns = await p.evaluate(n => Array.from({length:n}, (_,i) => {
       const input = document.querySelector('#selection');
@@ -301,8 +323,15 @@ async function interaction(p, i) {
   await verify('prev',0);
 }
 async function appearance(p, lang, i) {
-  if (lang === 'en') eq('no CJK in English '+i,await cjkLeftovers(p),[]);
-  const bad = await p.evaluate(() => {
+  if (lang === 'en') {
+    eq('no CJK in English '+i,await cjkLeftovers(p),[]);
+    eq('English text, labels and tooltips '+i,await p.evaluate(() => [
+      document.title,document.body.innerText,
+      ...[...document.querySelectorAll('[aria-label],[title]')].flatMap(el => [el.getAttribute('aria-label'),el.title])
+    ].filter(text => text && /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u.test(text))),[]);
+  }
+  const screenshot = await p.screenshot();
+  const bad = await p.evaluate(async png => {
     const ctx = document.createElement('canvas').getContext('2d',{willReadFrequently:true});
     const colors = new Map();
     const greenPixel = (r,g,b,a) => a > 0 && g > r && g > b;
@@ -324,7 +353,11 @@ async function appearance(p, lang, i) {
     }).map(el => el.id || el.tagName);
     const stage = document.querySelector('#stage .solid-gl') || document.querySelector('#cv');
     const track = document.querySelector('#track');
-    for (const cv of [stage,track]) {
+    const rendered = new Image();
+    rendered.src = 'data:image/png;base64,' + png;
+    await rendered.decode();
+    rendered.id = 'viewport';
+    for (const cv of [stage,track,rendered]) {
       if (cv === track && !cv.clientWidth) continue;
       const copy = document.createElement('canvas');
       copy.width = cv.width;
@@ -343,7 +376,7 @@ async function appearance(p, lang, i) {
       if (!ink || count) violations.push({canvas:cv.id || cv.className,ink,count,sample});
     }
     return violations;
-  });
+  },screenshot.toString('base64'));
   eq('no green anywhere '+lang+i,bad,[]);
 }
 async function desktop(p) {
@@ -367,6 +400,9 @@ async function desktop(p) {
     }
     await apply(p,'#infoBtn');
     check('drawer opens '+lang,await p.locator('#drawer #close:focus').isVisible());
+    const scale = await p.innerText('#drawer .model');
+    check('MODEL scale '+lang,['2^116 ≈ 8.31 × 10^34','1.34 m',lang === 'en' ? 'Planck' : '普朗克'].every(x => scale.includes(x)),scale);
+    check('OPEN calibration '+lang,(await p.innerText('#drawer .open')).includes(lang === 'en' ? 'Physical unit calibration' : '物理单位定标'));
     await appearance(p,lang,'drawer');
     await p.keyboard.press('Escape');
     check('drawer returns focus '+lang,await p.locator('#infoBtn:focus').isVisible());
@@ -388,6 +424,7 @@ async function desktop(p) {
   await p.click('#play');
   await settle(p);
   const paused = await state(p);
+  const raw = await p.evaluate(() => clock.t);
   check('pause stops at an observable new stage',paused.t > 0 && paused.t < paused.max && !paused.playing &&
     await p.innerText('#title') !== title && await p.getAttribute('#play','aria-pressed') === 'false');
   // Cover more than a full one-second step, even when the frame cadence is sparse.
@@ -400,6 +437,7 @@ async function desktop(p) {
     requestAnimationFrame(frame);
   }));
   eq('paused stage and slider hold',[(await state(p)).stage,Number(await p.inputValue('#tick'))],[paused.t,paused.t]);
+  eq('paused clock has zero floating-point drift',await p.evaluate(() => clock.t),raw);
 }
 
 async function offscreenClock(p) {
@@ -423,6 +461,48 @@ async function offscreenClock(p) {
   await p.locator('#next').evaluate(button => button.click());
   await settle(p);
   eq('offscreen clock advances without recreating WebGL',[(await state(p)).t,...await renderer()],[3,true,contexts]);
+}
+
+async function figureSwitches(p) {
+  const click = selector => apply(p,'#stops '+selector);
+  eq('figure switches in high-to-low order',await p.locator('#stops [data-bit]').evaluateAll(
+    buttons => buttons.map(b => +b.dataset.bit)),seq(12).reverse());
+  for (const h of [0,42,2715,4095,2730]) {
+    const s = await click('[data-h="'+h+'"]');
+    eq('figure sample '+h,[s.h,await p.innerText('#bits').then(t => t.replace(/\s/g,''))],
+      [h,h.toString(2).padStart(12,'0')]);
+  }
+  let h = 2730;
+  for (const i of seq(12).reverse()) {
+    const selector = '[data-bit="'+i+'"]';
+    const s = await click(selector);
+    h ^= 2**i;
+    eq('embedded bit '+i,[s.h,s.stage,await p.getAttribute(selector,'aria-pressed')],
+      [h,2,String(Boolean(h & 2**i))]);
+  }
+  eq('reload double throat',(await click('[data-h="2730"]')).h,2730);
+}
+
+async function stillCaption(p, lang, i, s) {
+  const name = 'still '+lang+i;
+  const visible = await p.innerText('#stage');
+  const numbers = [
+    ['h = 2730','(42, 42)','101010101010₂','512 ∶ 1','MODEL','2^116','1.34 m'],
+    ['0 / 8'],
+    ['LCM(7, 8) = 56','LCM(63, 64) = 4032'],
+    ['A(42,0) → '+(lang === 'en' ? 'Left' : '左'),'B(43,0) → '+(lang === 'en' ? 'Right' : '右')],
+    ['4 / 4']
+  ];
+  check(name+' visible caption values',numbers[i].every(t => visible.includes(t)),visible);
+  if (i === 0) {
+    eq(name+' double throat and fibre',[s.h,s.h >> 6,s.h & 63,s.outer,s.inner,s.counts[s.parent]],
+      [2730,42,42,[0,7],[0,7],512]);
+    check(name+' exact span',await p.evaluate(() => span.toString()) === '83076749736557242056487941267521536');
+  } else if (i === 1) eq(name+' static solutions',[s.motion,s.staticSolutions],[false,[]]);
+  else if (i === 2) eq(name+' extra tooth',[s.slots,s.frame,s.remainder,s.child],[7,8,3,6]);
+  else if (i === 3) eq(name+' opposite choices',[s.agents[0].layers,s.agents[1].layers,...s.choices.slice(0,2)],
+    [[42,0],[43,0],false,true]);
+  else eq(name+' escape',[s.reveal,s.refuted,s.act === s.prediction],[true,4,false]);
 }
 
 async function frames() {
@@ -456,7 +536,7 @@ async function frames() {
       if (lang === 'en') {
         const click = sel => apply(frame,'#stops '+sel);
         if (i === 0) {
-          eq('figure sample',(await click('[data-h="42"]')).h,42);
+          await figureSwitches(frame);
           await offscreenClock(frame);
         } else if (i === 1) {
           eq('figure corner',(await click('[data-corner="6"]')).returned,[1,1]);
@@ -480,6 +560,7 @@ async function frames() {
       const still = await openStill(T,book,id,preset,lang);
       const s = await state(still);
       eq('still '+lang+i,[s.card,s.t,s.playing],[preset,[2,1,3,0,2][i],false]);
+      await stillCaption(still,lang,i,s);
       await appearance(still,lang,'still '+i);
       await still.context().close();
     }
@@ -520,12 +601,12 @@ async function offscreenPreset(early) {
   }));
   const renderer = () => stage.evaluate(el => {
     const sc = window.TRV.solids[0];
-    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts];
+    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts, el.querySelectorAll('.solid-gl').length];
   });
   await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
   check('334×500 full embed scrolled past the stage', !(await intersection()));
   if (early) {
-    eq('offscreen during shader preparation',await renderer(),[true,false,1]);
+    eq('offscreen during shader preparation',await renderer(),[true,false,1,1]);
     await p.evaluate(() => window.finishPreparation());
     await settle(p);
   }
@@ -533,24 +614,43 @@ async function offscreenPreset(early) {
   check('WebGL released after scrolling '+(early ? 'during preparation' : 'after settle'),
     above && parked && contexts > 0 && !await stage.locator('.solid-gl').count());
   await appearance(p,'en','parked '+early);
+  const retained = () => p.locator('#cv').evaluate(cv => cv.toDataURL());
+  const before = await retained();
   await button.click();
   await settle(p);
   const selected = await state(p);
-  eq('Offscreen preset click changes state without recreating WebGL',
-    [selected.card, selected.t, ...await renderer()], [preset, 1, true, true, contexts]);
+  eq('offscreen preset renders once and parks',
+    [selected.card, selected.t, ...await renderer()], [preset, 1, true, true, contexts+1, 0]);
+  const refreshed = await retained();
+  check('retained frame changes with preset '+early,refreshed !== before);
+  await appearance(p,'en','refreshed '+early);
   await p.locator('#tick').evaluate(input => {
     input.value = '2';
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await settle(p);
   eq('Offscreen clock changes state without recreating WebGL',
-    [(await state(p)).t, ...await renderer()], [2, true, true, contexts]);
+    [(await state(p)).t, ...await renderer()], [2, true, true, contexts+1, 0]);
   await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
   check('Stage re-enters the viewport', await intersection());
   await settle(p);
   const resumed = await state(p);
   eq('One context resumes the latest preset and clock',
-    [resumed.card, resumed.t, ...await renderer()], [preset, 2, false, false, contexts + 1]);
+    [resumed.card, resumed.t, ...await renderer()], [preset, 2, false, false, contexts+2, 1]);
+  await appearance(p,'en','resumed '+early);
+  await p.locator('#tick').evaluate(input => {
+    input.value = '1';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await settle(p);
+  const sameFrame = await stage.evaluate(el => {
+    const cv = el.querySelector('#cv'), copy = document.createElement('canvas');
+    copy.width = cv.width;
+    copy.height = cv.height;
+    copy.getContext('2d').drawImage(el.querySelector('.solid-gl'),0,0,cv.width,cv.height);
+    return copy.toDataURL();
+  });
+  check('parked preset matches live render '+early,sameFrame === refreshed);
   await p.close();
 }
 
@@ -559,6 +659,9 @@ try {
   await offscreenPreset(false);
   const page = await T.open(book,id,'?lang=en',{viewport:{width:1440,height:900}});
   await settle(page);
+  await appearance(page,'en','initial load');
+  eq('initial word and stage',[(await state(page)).h,await page.inputValue('#word'),(await state(page)).stage],[2730,'2730',2]);
+  check('visible dyadic benchmark',(await page.innerText('#values')).includes('2^116 ≈ 8.31 × 10^34'));
   await math(page);
   await desktop(page);
   await page.context().close();
