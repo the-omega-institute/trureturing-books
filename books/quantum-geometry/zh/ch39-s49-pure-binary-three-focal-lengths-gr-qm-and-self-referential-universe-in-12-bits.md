@@ -58,7 +58,7 @@
    \end{aligned} \tag{39.19.3}
    $$
 
-   尽管反相双路径态 $\psi^{(-)} = \lvert 2\rangle - \lvert 6\rangle$ 携带非零总模方 $\lVert\psi^{(-)}\rVert_2^2 = (+1)^2 + (-1)^2 = \mathbf{2} > 0$，两支跳跃箭头在终点 $v = 1$ 处却精确相消为 **`0`**；而同相态 $\psi^{(+)} = \lvert 2\rangle + \lvert 6\rangle$ 则相长叠加为 **`2`**（平方强度 **`4`**，`NUM`；此离散带号整数干涉构成量子路径相干的纯二进制核心见证 `MODEL`，而连续统复 $U(1)$ 希尔伯特相位 $e^{iS/\hbar}$ 与玻恩概率测度推导保持为 `MODEL` / `OPEN`）。
+   尽管反相双路径态 $\psi^{(-)} = \lvert 2\rangle - \lvert 6\rangle$ 携带非零总模方 $\lVert\psi^{(-)}\rVert_2^2 = (+1)^2 + (-1)^2 = \mathbf{2} > 0$，两支跳跃箭头在终点 $v = 1$ 处却精确相消为 **`0`**；而同相态 $\psi^{(+)} = \lvert 2\rangle + \lvert 6\rangle$ 则相长叠加为 **`2`**（平方强度 **`4`**，`NUM`；将该离散带号整数干涉解读为量子路径相干的纯二进制核心见证属 `MODEL`，而由其第一性导出连续统复 $U(1)$ 希尔伯特相位 $e^{iS/\hbar}$ 与玻恩概率测度则严格保持为 `OPEN`）。
 
 2. **静态／跳跃可观测量严格非对易与 `3-bit` 宏观照片幂等勾股捏合（`手工推导` / `NUM` + `MODEL`）**：
    在 $\mathbb{Z}^{64}$ 上定义区分 `8` 枚静态照片（`+1`）与 `56` 支跳跃箭头（`-1`）的**静态相位判别对合** $\mathbf{Z}_{\mathrm{static}}$、翻转当前帧 $X$ 位 $n_x \mapsto n_x \oplus 1$ 的**当前帧跳跃对合** $\mathbf{X}_{\mathrm{jump}}$（$w \mapsto w \oplus 2$），以及抹去 `56` 支跳跃相干项、仅保留 `8` 枚静态照片的**宏观照片摘要捏合投影** $\Pi_{\mathrm{photo}} : \mathbb{Z}^{64} \to \mathbb{Z}^{64}$：
