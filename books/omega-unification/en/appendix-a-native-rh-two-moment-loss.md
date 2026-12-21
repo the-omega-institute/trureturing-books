@@ -242,15 +242,15 @@ For every $\eta>0$ the distance to the optimal interval satisfies
 $$
 \operatorname{dist}(x,J)\le
 m\omega(\eta)+D\left(
-\max\bigl\{C(0<\tau-d<\eta),\,C(0<d-\tau<\eta)\bigr\}+\frac{\delta}{\eta}
+\min\bigl\{m,\,\max\{C(0<\tau-d<\eta),C(0<d-\tau<\eta)\}\bigr\}+\frac{\delta}{\eta}
 \right).
 $$
 
 Use common mass $m=B$ at a positive cutoff and $m=\min(B,C(K))$ at zero. The qualifying tail bounds allow any input pair to be padded to $m$ with the same submeasure of the unused cap on both sides. This preserves $x$ and $Q$. On the removal side, replace the mass below the cutoff and fill the missing part of the strict tail. Resize the existing plateau fill by a submeasure or by a portion of the unused plateau capacity. If the below-cutoff removal mass is $\alpha$ and the missing strict-tail mass is $\beta$, the old and repaired removals share a submeasure that leaves residual mass $\max(\alpha,\beta)$ on each side. The residual moments lie in an interval of length $D\max(\alpha,\beta)$.
 
-[Lean cutoff moment stability theorem](https://github.com/the-omega-institute/trureturing/blob/8737fa643e1624ae00c9e5a95db1dc7bf189922b/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Stability.lean#L342)
+[Lean cutoff moment stability theorem](https://github.com/the-omega-institute/trureturing/blob/4f13595ec399f2cecc47757608730d1118b4876b/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Stability.lean#L346)
 
-For the addition moment, mass with $d<\eta$ lies within $\omega(\eta)$ of $[l,u]$. The remaining mass contributes an error bounded by $D$ times its mass. The cutoff loss identity charges the three masses at deficit distance at least $\eta$ together against $\delta/\eta$. The two punctured half bands contribute through their larger capacity. Pairing the repaired removal with additions concentrated at $l$ and at $u$ then compares the original moment difference with the interval of exact optimizers.
+For the addition moment, mass with $d<\eta$ lies within $\omega(\eta)$ of $[l,u]$. The remaining mass contributes an error bounded by $D$ times its mass. The cutoff loss identity charges the three masses at deficit distance at least $\eta$ together against $\delta/\eta$. Use the larger capacity of the two punctured half bands, capped at the common mass $m$. The below-cutoff removal has mass at most $m$, and the strict-tail capacity is also at most $m$. Pairing the repaired removal with additions concentrated at $l$ and at $u$ then compares the original moment difference with the interval of exact optimizers.
 
 This estimate permits atoms at the cutoff and fractional plateau fills. With zero budget or zero capacity every feasible pair vanishes and $J=\{0\}$. The diameter factor in the removal estimate is attained on $K=\{0,1,2\}$ with $d(t)=2-t$, $\tau=1$ and cap weights $(1/2,1,1/2)$. At mass one, removal weights $(0,1/2,1/2)$ repair to $(1/2,1/2,0)$. Each residual has mass $1/2$ and the first moments differ by one.
 
