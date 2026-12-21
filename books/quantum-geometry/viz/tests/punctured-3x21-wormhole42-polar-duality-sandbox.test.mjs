@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as same } from 'node:util';
-import { session, stageFirstChecks, settle, openStill, solidPixels } from '../../../../tools/node/viz-testkit.mjs';
+import { session, stageFirstChecks, stageView, settle, openStill, solidPixels } from '../../../../tools/node/viz-testkit.mjs';
 
 const book = 'quantum-geometry', id = 'punctured-3x21-wormhole42-polar-duality-sandbox';
 const chapter = 'ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md';
@@ -11,7 +11,7 @@ const cards = [
   'recursive-42-wormhole-telescope-0x0aaa',
   'dual-aperture-and-polar-representation-matrix'
 ];
-const stops = [1, .72, 1, 1, 0];
+const stops = [1, 1, 1, 1, 0];
 const T = await session(), { page, check } = T;
 const state = p => p.evaluate(() => window.WORMHOLE_DEBUG.state);
 const range = n => Array.from({ length: n }, (_, i) => i);
@@ -28,6 +28,33 @@ async function checkReadouts(p, label) {
     return { heroes, details: rows.querySelectorAll('dd').length - heroes };
   });
   check(label+' has '+heroes+' hero and '+details+' detail rows', heroes === 1 && details <= 6);
+}
+
+async function checkCaption(p, lang, i, mode, s) {
+  if (![1,3,4].includes(i)) return;
+  const label = lang+' '+mode+' '+cards[i], zh = lang === 'zh';
+  const { hud } = await stageView(p,'#stage',mode === 'embed');
+  const text = await p.locator('#stage :is(#hudBig, #hudSub, #legend > span)').evaluateAll(els =>
+    els.filter(el => el.checkVisibility({checkOpacity:true, checkVisibilityCSS:true})).map(el => el.innerText));
+  check(label+' opens with unclipped labels', s.id === cards[i] && close(s.t,stops[i]) && !s.playing &&
+    !hud.length, hud.join(' | '));
+  if (i === 1) {
+    const pitch = s.positions[1][0] - s.positions[0][0];
+    check(label+' returns the collar to the cube around 42', same(s.aperture,[42]) &&
+      pitch > 0 && words.every(w => coord(w).every((d,j) => close(s.positions[w][j], (d-2)*pitch))) &&
+      text.includes((zh ? '窗口' : 'Aperture')+' · 63 + 1') &&
+      text.includes((zh ? '领圈' : 'Collar')+' 7/7') && text.includes('42'), text.join(' | '));
+  } else if (i === 3) {
+    const address = zh ? '单字 · 10 层 · 60 位' : '1 word · 10 levels · 60 bits';
+    const chain = zh ? '10 枚 u64 组成的链 · 63×10 + 1 = 631 个活跃位' : '10-word u64 chain · 63×10 + 1 = 631 active bits';
+    check(label+' pairs the address with the active channel count', text.some(t =>
+      t.includes(address+' · 0x0AAAAAAAAAAAAAAA') && t.includes(chain)), text.join(' | '));
+  } else {
+    check(label+' compares both 4096 splits on the first row',
+      text.includes(zh ? '分解' : 'Split') &&
+      text.some(t => t.includes('73×56+8=4096 · 20 '+(zh ? '层八进制' : 'octal levels'))) &&
+      text.some(t => t.includes('3×1365+1=4096 · 10 '+(zh ? '层 64 进制' : 'base-64 levels'))), text.join(' | '));
+  }
 }
 
 async function click(selector) {
@@ -259,13 +286,16 @@ async function live() {
   await click('[data-tour="prev"]');
   check('phone tour returns to a live 3D scene', (await state(page)).id === cards[3] && (await solidPixels(page)).share > 0);
   await page.setViewportSize({width:1440,height:900});
-  for (const lang of ['zh','en']) for (const i of [0,3]) {
+  for (const lang of ['zh','en']) for (const i of [0,1,3,4]) {
     const frame = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+cards[i],{viewport:{width:360,height:500}});
     await settle(frame);
-    const sub = frame.locator('#hudSub');
-    check(lang+' cited 360px '+cards[i]+' shows addresses', await sub.isVisible() &&
-      (await sub.textContent()).includes(i === 0 ? '0 → 21 → 63 → 0' : '174762 = 0x2AAAA') &&
-      await sub.evaluate(el => el.scrollWidth <= el.clientWidth+1 && el.getBoundingClientRect().right <= innerWidth));
+    await checkCaption(frame,lang,i,'embed',await state(frame));
+    if (i === 0 || i === 3) {
+      const sub = frame.locator('#hudSub');
+      check(lang+' cited 360px '+cards[i]+' shows addresses', await sub.isVisible() &&
+        (await sub.textContent()).includes(i === 0 ? '0 → 21 → 63 → 0' : '174762 = 0x2AAAA') &&
+        await sub.evaluate(el => el.scrollWidth <= el.clientWidth+1 && el.getBoundingClientRect().right <= innerWidth));
+    }
     await frame.context().close();
   }
 }
@@ -322,6 +352,7 @@ try {
       const p = await openStill(T,book,id,card,lang);
       const s = await state(p);
       await checkReadouts(p, lang+' '+card);
+      await checkCaption(p,lang,i,'still',s);
       check(lang+' still '+card, !s.playing && s.id === card && close(s.t,stops[i]) &&
         (await p.locator('#hudBig').textContent()).length > 0);
       await p.context().close();

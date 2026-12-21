@@ -41,17 +41,23 @@
   });
   const slots = seq(10).map(() => focus);
   const word = hex(slots.reduce((v,w) => (v << 6n) | BigInt(w), 0n),16);
+  const indexBits = count => 32 - Math.clz32(count - 1);
+  const addressBits = slots.length * indexBits(cells.length);
+  const body = cells.length - wide.length, shell = levels[1];
+  const wideSplit = (shell.size-wide.length)/body+'×'+body+'+'+wide.length+'='+shell.size;
+  const pinholeSplit = rays[0].length+'×'+shell.rays+'+1='+shell.size;
   // A concrete self-mapped root, one leaf and one data entry (§38.50.2).
   const pages = {root:{[focus]:'root', 0:'leaf'}, leaf:{1:'data'}};
   const walk = path => path.reduce((page,slot) => pages[page]?.[slot], 'root');
   const rootVisits = slots.map((_,i) => walk(slots.slice(0,i+1)));
   const chain = slots.length * (cells.length-1) + 1;
+  const chainSplit = (cells.length-1)+'×'+slots.length+' + 1 = '+chain;
   const values = [4-1,2**3-1,2**3+1,rays.length,chairs.flat().length,cells.length+1,levels[1].rays];
   const powers = ['2×2−1','2³−1','2³+1','(2×2)²+(2×2)+1','(2³)²−1²','(2³)²+1','[(2³)⁴−1]/(2×2−1)'];
 
   const ids = [...$('presets').children].map(b => b.dataset.preset);
   const keyed = entries => Object.fromEntries(ids.map((id,i) => [id,entries[i]]));
-  const presets = keyed([1,.72,1,1,0].map(still => ({start:0,still,play:false})));
+  const presets = keyed([1,1,1,1,0].map(still => ({start:0,still,play:false})));
   const notes = keyed([
     ['白点不动。每串三点按 R 轮换，异或总得 42。','The white point stays put. Each triple cycles under R and XORs to 42.'],
     ['七个窗格归入领圈椅，两个缺角在 42 相接。','Seven window cells form the collar. Two missing corners meet at 42.'],
@@ -198,7 +204,7 @@
     ];
   }
   function comparison() {
-    const g = grid = kit.plot(cv,{x:[0,5],y:[0,6],pad:[10,10,62,34]});
+    const g = grid = kit.plot(cv,{x:[0,5],y:[0,6],pad:[10,10,62,20+$('legend').offsetHeight]});
     const headers = ['',L('宽窗','Wide'),L('针孔','Pinhole'),L('直角','Box'),L('极坐标','Polar')];
     const colors = [P.ink,P.cyan,P.violet,P.cyan,P.violet];
     const size = Math.min(16,Math.max(10,g.iw/30),g.ih/8);
@@ -226,7 +232,7 @@
         });
         text(x+.046,.34,g.iw>525 ? bits : String(w),color);
       });
-      text(.5,.1,word+'  ·  63×10 + 1 = '+chain,P.ink);
+      text(.5,.1,word+'  ·  '+chainSplit,P.ink);
     } else if (scene===0) {
       rays.forEach((group,i) => {
         const x = (i+.5)/rays.length;
@@ -260,8 +266,9 @@
         [L('不动点','Fixed point'),cells.filter(w => rotation[w]===w).join(', ')],
         [L('异或为 42 的串','XOR to 42'),rays.filter(a=>xor(a)===focus).length+' / '+rays.length]],
        '42 = ⟨(1,0),(1,0),(1,0)⟩',L('每串有几个相位？','How many phases per ray?'),'3 × '+rays.length,L('格点 → 射线','Grid → rays')],
-      [L('窗口','Aperture')+' · '+split,'56 + 8 → 3×(3×7) + 1',
-       [['cy',L('外围','Outer')],['vi',L('中心','Center')],['mg',L('领圈','Collar')],['ik','42']],
+      [L('窗口','Aperture')+' · '+split,body+' + '+wide.length+' → 3×'+rays.length+' + 1',
+       [['cy',L('外围','Outer')],['vi',L('中心','Center')],
+        ['mg',L('领圈','Collar')+' '+(wide.length-n)+'/'+chairs[8].length],['ik',String(focus)]],
        L('已分配 + 留孔','Assigned + open'),split,[
         [L('原有八椅','First eight'),chairs.slice(0,8).flat().length],
         [L('归入领圈','In collar'),wide.length-n],
@@ -274,7 +281,9 @@
        [L('相位','Phases'),L('每椅','Per chair'),L('椅数','Chairs'),L('每行','Per row'),L('另一因子','Other factor'),L('下层射线','Next rays')].map((name,i)=>[name,(decimal?values:powers)[i<4?i:i+1]]),
        'Chair44 + CollarChair7 = 3 × 21',L('同一计数怎样写？','How do counts factor?'),decimal?'10':'2³',L('拼块 → 方阵','Pieces → square')],
       ['L'+k+' · '+l.size.toLocaleString('en-US')+' = 3×'+l.rays.toLocaleString('en-US')+' + 1',
-       l.focus+' = '+l.hex,
+       [l.focus+' = '+l.hex,
+        L('单字 · '+slots.length+' 层 · '+addressBits+' 位','1 word · '+slots.length+' levels · '+addressBits+' bits')+' · '+word,
+        L(slots.length+' 枚 u64 组成的链',slots.length+'-word u64 chain')+' · '+chainSplit+L(' 个活跃位',' active bits')].join('\n'),
        [['cy','L0'],['vi','L1'],['mg','L2'],['ik',L('焦点','Focus')]],
        L('当前地址','Current address'),l.focus,[
         [L('地址总数','Address count'),l.size],[L('射线','Rays'),l.rays],
@@ -283,7 +292,8 @@
        L('每环只画局部 63 点。','Each ring shows only 63 local points.'),
        L('每层写哪六位？','Which six bits recur?'),'101010₂',L('逐层深入','Descend')],
       [L('窗口与坐标','Apertures and coordinates'),selection[0],
-       [['cy',L('宽窗 · 直角','Wide · box')],['vi',L('针孔 · 极坐标','Pinhole · polar')]],
+       [['cy',L('宽窗 · 直角','Wide · box')+' · '+wideSplit+' · '+addressBits/indexBits(wide.length)+L(' 层八进制',' octal levels')],
+        ['vi',L('针孔 · 极坐标','Pinhole · polar')+' · '+pinholeSplit+' · '+slots.length+L(' 层 64 进制',' base-64 levels')]],
        L('对照项','Dimension'),selection[0],
        [L('八叉窗','Octree'),L('针孔','Pinhole'),L('直角坐标','Cartesian'),L('极坐标','Polar')].map((name,i)=>[name,selection[i+1]]),
        L('白点同时属于两种窗口。','Both openings contain the white point.'),
@@ -353,6 +363,7 @@
     const p = presets[id];
     scene = ids.indexOf(id);
     stage.classList.toggle('still',scene===4);
+    stage.classList.toggle('telescope',scene===3);
     $('notation').hidden = scene!==2;
     $('rayControl').hidden = scene!==0;
     jump(p.start);
