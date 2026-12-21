@@ -2,17 +2,17 @@
 
 > *“那我们可以把Transformers的空间换到这个空间上来”*
 
-在[§37.1](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)与[§37.2](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)中，我们已在平行商球丛 $(B_1(\mathbb{R}^3)/\!\sim)^K$ 上确立了双卡有理旋子动力学（TFT）与最小弦弧矢高测地思维链；而在[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)与[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)中，我们又从 $L_{\max} = 3$ 五重停机锁构造出基础量子时空原胞 $\mathcal{Q}_\Omega$（`Octarcon`，`64 = 56 + 8`）与凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$。**本节考察用 $\mathbb{F}_{64}$ 和八分弧元 $\mathcal{Q}_\Omega$ 组织序列推理的方案（`MODEL`）。** 下表列出七个问题。以起始词元的注意力集中为例，权重公式能限定单个位置最多分到多少，却不能单独解释训练后哪些位置会反复获得高权重。中央凹折叠 `KV-Tree` 同样要区分单查询活跃工作量与总存储量。有界束检索与打分的活跃开销为 $\mathcal{O}(64\log_{64}N)$，按址取回未池化子词元还需保留固定宽度的 $\Theta(N)$ 底层存储。
+在[§37.1](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)与[§37.2](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)中，我们已在平行商球丛 $(B_1(\mathbb{R}^3)/\!\sim)^K$ 上确立了双卡有理旋子动力学（TFT）与最小弦弧矢高测地思维链；而在[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)与[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)中，我们又从 $L_{\max} = 3$ 五重停机锁构造出基础量子时空原胞 $\mathcal{Q}_\Omega$（`Octarcon`，`64 = 56 + 8`）与凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$。**本节考察用 $\mathbb{F}_{64}$ 和八分弧元 $\mathcal{Q}_\Omega$ 组织序列推理的方案（`MODEL`）。** 以起始词元的注意力集中为例，权重公式能限定单个位置最多分到多少，却不能单独解释训练后哪些位置会反复获得高权重。中央凹折叠 `KV-Tree` 同样要区分单查询活跃工作量与总存储量。有界束检索与打分的活跃开销为 $\mathcal{O}(64\log_{64}N)$，按址取回未池化子词元还需保留固定宽度的 $\Theta(N)$ 底层存储。
 
 在正式推演这座**折叠弧元 Transformer**（`Octarcon-Transformer`，工程代号 `KleinFormer`）之前，我们先严明本节的**四层认识论契约**：第一，在本版锁文件解析出的提交下，正交半步三元四分之一格拉姆余量、自对偶腰点二阶射流与三阶幂零律、赫维茨核心整旋量模方、模方 $5$ 六生成元均匀保真度、赫维茨模 $5$ 互逆零积判据以及 `Fractran` 确定性与停机幂等稳定性的 $8$ 条纯 `OmegaMath` 声明满足 `declarations[<gid>].axioms = []`，佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章（[@thm-ch37-octarcon-tf-omega-axiom-free-anchors]）；第二，有理射影圆无除零闭合、双卡分母半界与闭球包含、三元四元数同构与流群保真不变、最短旋子门球面三角和乐、四维共形反演弦律与特殊共形重聚焦、希尔伯特—施密特勾股捏合与有限记录幂等、圆周双覆叠 $360^\circ$ 换叶提升、乔丹—维格纳正则反对易关系及有理柯西—施瓦茨不等式的 $14$ 条通用冻结声明佩戴绿色 **`LEAN ✓`** 徽章（[@thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors]）；第三，本节折叠弧元序列五大算子恒等式与五组精确有理见证对账标为 **`手工推导` / `NUM`**（[@ex-ch37-octarcon-transformer-five-witness-audit]）；第四，`Octarcon-Transformer` / `KleinFormer` 统一架构标为 **`MODEL`**（[@def-ch37-octarcon-transformer-architecture]），经典深度学习基线归入 **`文献结果`**，而百亿词元级预训练困惑度、跨卡离散梯度训练动力学与定制 `u64` 硬件吞吐基准则诚实列为红色 **`OPEN`**（[@rem-ch37-octarcon-transformer-epistemic-boundary]、[@prob-ch39-tft-scale-and-seams]）。
 
 ---
 
-## 37.3.1 欧氏平直表征的五大病灶、空间整体迁移对照表、零公理内核基石与免归一化嵌入及停机有理注意力 {#sec-ch37-03-1}
+## 37.3.1 五类组件的对照、零公理内核基石与免归一化嵌入及停机有理注意力 {#sec-ch37-03-1}
 
-审视标准自回归序列模型（Vaswani 等人，2017，`文献结果`），其五大核心工程补丁——层归一化、指数注意力、旋转位置编码、键值缓存截断与残差前馈块——并非各自独立的巧思，而是为了替平直欧氏空间 $\mathbb{R}^d$ 的几何缺陷“打补丁”才被迫引入的外部拐杖。将底层载体整体替换为凯莱—克莱因折叠空间 $\mathbb{F}_{64}$ 与八分弧元 $\mathcal{Q}_\Omega$（配原生 `u64` 整数寄存器），五大架构模块逐一发生结构性蜕变（`MODEL`）：
+以注意力打分为例，对非空可见集上的有限实数分数，`Softmax` 给每个位置正权重。这个性质来自指数函数的正性，换一种表示空间也成立。下表按五类组件比较常见实现与折叠弧元方案（`MODEL`）。表中各行可以独立选择，实际效果取决于所用算子和数据。
 
-| 核心架构模块 | 标准欧氏 Transformer（$\mathbb{R}^d + \mathrm{FP16}/\mathrm{BF16}$） | 平直空间内禀病灶 | 折叠弧元 Transformer（$\mathbb{F}_{64} + \mathcal{Q}_\Omega$ 原生 `u64`） |
+| 核心架构模块 | 常见实现（$\mathbb{R}^d + \mathrm{FP16}/\mathrm{BF16}$） | 相关问题与开销 | 折叠弧元 Transformer（$\mathbb{F}_{64} + \mathcal{Q}_\Omega$ 原生 `u64`） |
 | :--- | :--- | :--- | :--- |
 | **1. 词元状态空间** | 无界向量 $\mathbf{x} \in \mathbb{R}^d$ $+$ 逐层 `LayerNorm`/`RMSNorm` | 极端激活离群值（$\lVert\mathbf{x}\rVert \gg 10^2$）、开方瓶颈与跨卡浮点漂移 | 免归一化凯莱球极折叠 $S^3(\mathbb{Q})$ $+$ 等距旋量乘性残差流 |
 | **2. 注意力打分核** | $\operatorname{Softmax}(Q K^\top / \sqrt{d_k})$ 指数强行归一 | 精确运算下，非空可见集内分数均有限时各键权重都为正，需计算 `exp` | 零超越 $\frac{1}{8}$ 停机有理核 $\hat{g}_{ij} = \max(0, \frac{8\kappa_{ij}-1}{7})$ $+$ 自守恒门 |
