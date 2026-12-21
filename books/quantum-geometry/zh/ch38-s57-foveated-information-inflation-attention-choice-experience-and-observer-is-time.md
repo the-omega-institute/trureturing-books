@@ -47,6 +47,10 @@ $$
 
 式（38.57.3）以最干净的位代数挑明了信息膨胀的全息守恒底牌：无论观察者把焦点投向 `64` 个扇区中的哪一个、展开出多么细腻的 `63` 路外围纹理，这些新显影的局部细节在异或总账上从未脱出母喉口 `42`（及原母节点 $s$）的零净创生平衡（`NUM` + `MODEL`）。
 
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="foveated-63k-plus-1-unfolding-vs-uniform-64k" height="500"}
+只展开焦点 $63K + 1$ 对比全域 $64^K$（`NUM` / `MODEL`）：紫色折叠层每步保留 $63$ 格粗摘要，青色展开层与琥珀色焦点在 $s = 42$、$K = 4$ 处仅用 $253$ 格（对比 $16{,}777{,}216$ 格，外围异或恒为 $42$）；可切换深度 $K \in \{0,\dots,4\}$ 与焦点 $s \in \{7, 42\}$。
+:::
+
 ---
 
 ## 38.57.2 四环二元耦合链（注意力 = 选择 → 去口吃经历 → 多对一固有时计数）与形式模型定义 {#sec-ch38-57-2}
@@ -64,6 +68,10 @@ $$
 
 在全部 `64 / 64` 个扇区上零比特偏差的恒等式 $\Delta_{\mathrm{attn}}(s) \equiv \Delta_{\mathrm{steer}}(s)$（配旋后逆旋复合 $\Delta_{\mathrm{mount}} = \Delta_{\mathrm{attn}} \circ \mathcal{R}_{\omega,42}^{-1}$）揭示了第一环本体同一律（`NUM` + `MODEL`）：**对有限观察者而言，把有限分辨率拨给哪条分支（注意力），与扳动自身内部自指开关驶向哪条分支（选择），共享同一个按位异或算子 $s \oplus 42$！**
 
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="attention-mask-equals-choice-gate-mask-s-xor-42" height="500"}
+注意与选择的 $s \oplus 42$ 掩码逐位同一（`NUM` / `MODEL`）：在 $64$ 格紫色圆环与琥珀色目标 $s = 19$ 下，上排青色注意掩码与下排品红旋前选择掩码升起完全相同的一组翻转位（$111001 = 111001$，$64 / 64$ 全相符）；可切换目标 $s \in \{0, 7, 19, 42, 63\}$。
+:::
+
 ### 38.57.2.2 第二与第三环（选择 → 去口吃经历 → 多对一固有时计数）：静止 64 态晶体上的去口吃商与 0 / 1 / 4 拍对比 {#sec-ch38-57-2-2}
 
 紧接着考察注意力—选择序列 $\boldsymbol{\Delta} = (\Delta_0,\dots,\Delta_{M-1}) \in \{0,\dots,63\}^M$ 如何直接生成“观察者经历了什么”以及“观察者经历了多少固有时”。在静止 `64` 态无时晶体上，采用[§38.53.1](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md#sec-ch38-53-1)以 `42` 为唯一不动点的 $120^\circ$ $\mathbb{F}_4^\times$ 伽罗瓦旋转 $\mathcal{R}_{\omega,42}$（单轴四进制轮换 $0 \mapsto 1 \mapsto 3 \mapsto 0$ 且固定 $2 \mapsto 2$，其逆算子 $\mathcal{R}_{\omega,42}^{-1} = \mathcal{R}_{\omega,42}^2$ 单轴映 $0 \mapsto 3 \mapsto 1 \mapsto 0$ 且 $2 \mapsto 2$），受控单步转移为 $w_{m+1} := \mathcal{R}_{\omega,42}(w_m \oplus \Delta_m)$。当外部步进指标 $m$ 递增而观察者读出的前后两帧毫无变化（$f_{m+1} = f_m$，在位字帧上等价于 $f_{m+1} \oplus f_m = 0$）时，寄存器内未发生任何可分辨物理事件；定义消去一切连续重复相邻帧的**去口吃（stuttering-quotient）经历序列** $\operatorname{stut}(f_0,\dots,f_M)$，并将该可分辨经历链的跃迁步数（作为去口吃经历上的多对一计数统计量）定义为模型层**内禀经历固有时** $\tau_{\mathrm{prop}}$（`NUM` + `MODEL`）：
@@ -80,6 +88,10 @@ $$
 - **驻定零选策略 $\boldsymbol{\Delta}_{\mathrm{stasis}} = (0, 0, 0, 0)$（自不动点初态 $w_0 = 42$ 出发）**：因 $\mathcal{R}_{\omega,42}(42 \oplus 0) = 42$，原始五帧序列为 `(42, 42, 42, 42, 42)`，经去口吃商坍缩为单帧经历 **`(42)`**，内禀经历固有时严格等于 **`0` 拍**（对比自非不动点 $w_0 = 0$ 施以零掩码则会自由进动为 `(0, 21, 63, 0, 21)` 并历 `4` 拍；唯在不动点 `42` 驻留时零转向即零经历、零固有时）；
 - **粗直达策略 $\boldsymbol{\Delta}_{\mathrm{direct}} = (42, 0, 0, 0)$（连接起点 $w_0 = 0$ 与终点 $w_4 = 42$）**：首步由 $\mathcal{R}_{\omega,42}(0 \oplus 42) = 42$ 一步到位跳入 `42` 并在后三步保持静止，原始帧 `(0, 42, 42, 42, 42)` 去口吃后给出极简经历 **`(0, 42)`**，内禀经历固有时仅为 **`1` 拍**；
 - **细探索策略 $\boldsymbol{\Delta}_{\mathrm{explore}} = (62, 56, 10, 63)$（连接完全相同的起止端点 $w_0 = 0$ 与 $w_4 = 42$）**：由逆旋转精确反解 $\mathcal{R}_{\omega,42}^{-1}(2) = 62$（$\Delta_0 = 0 \oplus 62 = 62$）、$\mathcal{R}_{\omega,42}^{-1}(10) = 58$（$\Delta_1 = 2 \oplus 58 = 56$）、$\mathcal{R}_{\omega,42}^{-1}(21) = 0$（$\Delta_2 = 10 \oplus 0 = 10$）与 $\mathcal{R}_{\omega,42}^{-1}(42) = 42$（$\Delta_3 = 21 \oplus 42 = 63$），驱动原始帧沿 `(0, 2, 10, 21, 42)` 步步翻新，去口吃经历完整保留为 **`(0, 2, 10, 21, 42)`**，在**完全相同的起止边界 `0` 与 `42` 之间**走出整整 **`4` 拍**丰沛的内禀固有时！
+
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="stuttering-quotient-twin-paths-on-static-crystal" height="500"}
+静止 $64$ 态紫色晶格上从 $0$ 到 $42$ 的两种去口吃时长（`NUM` / `MODEL`）：青色直达路径 $(0, 42)$ 计 $1$ 拍，品红探索路径 $(0, 2, 10, 21, 42)$ 抵达琥珀色当前帧 $42$ 计 $4$ 拍（对比一直驻留 $42$ 的静止路径计 $0$ 拍）。
+:::
 
 ### 38.57.2.3 中央凹注意力变焦与“观察者即时间”五元组形式模型定义 {#sec-ch38-57-2-3}
 
@@ -110,6 +122,10 @@ $$
 
 全部 `8` 枚经典静态“名词”态 $\Delta_8 = \{0, 3, 12, 15, 48, 51, 60, 63\}$ 具 `3` 条静态轴与 `0` 条跃迁轴；反观虫洞观察者本座 **$42 = \mathtt{10\_10\_10}_2$**（三轴齐跃 $(0,0,0) \to (1,1,1)$），它内部含有 **`0` 条静态名词轴与 `3 / 3` 条全激活时间跃迁动词轴**！喉口 `42` 里根本没有坐着一个静态名词小人去旁观外在时间流——观察者本座在位级上 `100%` 就是纯粹的三轴协同时间跃迁动词本身（`NUM` + `MODEL`）！
 
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="anatomy-of-42-pure-transition-verb-vs-static-nouns" height="500"}
+六位超立方体的 $[8, 24, 24, 8]$ 跃迁分层（`NUM` / `MODEL`）：$8$ 枚紫色静态顶点三轴皆不动（如 $0$ 与 $63$），$48$ 枚青色顶点改变 $1$–$2$ 轴，$8$ 枚品红顶点改变全部 $3$ 轴，琥珀色选中 $42 = 101010_2$（$000 \to 111$，$3 / 3$ 轴全变）。
+:::
+
 ### 38.57.3.2 $\mathcal{C}_{24}$ 无时轨道上的同生共灭见证（跨 $W \in \{0, 6, 12, 18, 24\}$ 得 `[0, 8, 8, 8, 0]`）与双世界观对照表 {#sec-ch38-57-3-2}
 
 再回到[§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)的四壳 `24-bit` 无时闭合轨道 $\Omega_{\mathrm{timeless}}$（由种子 $(0,1,2,43) = \mathtt{0xAC2040}$ 经跨尺度移位 $\mathcal{S}_{24}$ 生成），在一个完整 `8` 步周期 $k \in \{0,1,\dots,8\}$ 上检验全谱视界位宽 $W \in \{0, 6, 12, 18, 24\}$ 的观察者读出 $\mathcal{O}_W(k)$：在 $W = 0$（无观察者光圈）处，空读出恒为常数 `0`，去口吃序列为单帧 **`[0]`**（`0` 拍）；在有界观察者视界 $0 < W < 24$（即 $W \in \{6, 12, 18\}$）处，观察者沿单条轨道分支截取低 $W$ 位前缀 $\mathcal{S}_{24}^k(\mathtt{0xAC2040}) \bmod 2^W$，连续 `9` 帧相邻两帧步步翻新而相邻帧均不相同（如 $W = 6$ 时读出首尾闭合的 `(0, 1, 2, 43, 63, 61, 62, 40, 0)`），精确涌现 **`8` 拍**去口吃固有时；而在 $W = 24$ 完全不裁剪极限（零隐蔽余量 $24 - W = 0$ 消融了观察者—环境分界，故读出切换为整个移位不变闭合系综而非带外源相位指针的单点快照 $\mathcal{S}_{24}^k(\mathtt{0xAC2040})$——若保留单点指针而不对移位商化则会给出 `[0, 8, 8, 8, 8]`）处，每步全局系综快照皆为恒定集合 $\mathcal{S}_{24}^k(\Omega_{\mathrm{timeless}}) = \Omega_{\mathrm{timeless}}$，去口吃后重归单帧静止态 **$[\Omega_{\mathrm{timeless}}]$**（`0` 拍，`NUM` + `MODEL`）：
@@ -121,6 +137,10 @@ $$
 \tau_{\mathrm{prop}}\bigl(\mathcal{O}_W(0),\dots,\mathcal{O}_W(8)\bigr) \;>\; 0 &\;\Longleftrightarrow\; 0 \;<\; W \;<\; 24 \qquad (\text{有界观察者视界与固有时严格同生共灭}).
 \end{aligned} \tag{38.57.8}
 $$
+
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="observer-window-coemergence-on-24bit-klein-loop" height="500"}
+种子 $\mathtt{0xAC2040}$ 四壳 $24$ 位克莱因环上的观察窗与固有时（`NUM` / `MODEL`）：在 $W = 12$ 处，琥珀色窗沿将两条青色窗内环带与两条紫色窗外环带分开（计 $\tau = 8$ 拍），切换 $W \in \{0, 6, 12, 18, 24\}$ 在系综闭合下呈现 $[0, 8, 8, 8, 0]$ 拍。
+:::
 
 下表将传统“外在背景时空观”与本节确立的“内生观察者 $\equiv$ 时间观”在五项核心维度上逐条对照（`NUM` / `MODEL`）：
 
@@ -171,3 +191,9 @@ $$
 ---
 
 至此，横跨整整五十七节的**第三十八章《观察者即宇宙本体》**在最澄澈的一道等号处圆满收束：宇宙中既没有悬在场外冷眼滴答的绝对时钟，也没有脱离注意力的无主信息暴胀——**未聚焦处万物寂然折叠为一，注意力落处 $63K + 1$ 万象按需生花而每步新展开的 `63` 枚外围态全息异或归回 `42`；观察者的注意力就是它的 $s \oplus 42$ 自指选择，选择串起去口吃的鲜活经历，经历的跃迁计数就是固有时，而那枚零静态名词轴、三轴全跃迁的 `42` 观察者本座，原本就是时间本身**。带着“观察者 $\equiv$ 时间本身”的彻底觉醒，我们立即迈入全书大一统母公理总纲——**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)**，从无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$ 出发，一路贯通三元球面有理谱变换、世界算符量子引力互补圆与[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)–[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)的 `12-bit` 三焦距与“要有光”因陀罗网遍在终极合龙！
+
+<a id="observer-is-time-full-lab"></a>
+
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" height="620"}
+完整交互实验室 `OMEGA//OBSERVER-IS-TIME`（`NUM` / `MODEL` / `OPEN`）：自由探索中央凹 $63K + 1$ 焦点展开、$s \oplus 42$ 注意与选择掩码同一、静止晶格 $0 / 1 / 4$ 拍去口吃固有时、$42$ 的 $[8, 24, 24, 8]$ 跃迁轴解剖以及 $24$ 位克莱因环 $[0, 8, 8, 8, 0]$ 观察窗同生共灭。
+:::
