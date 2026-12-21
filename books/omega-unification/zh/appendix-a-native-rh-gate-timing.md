@@ -593,6 +593,10 @@ $$
 $$
 给定容差 $d$，每个时间对仿射拟合系数 $(a,b)$ 施加带状约束 $|F(x)-a-bx|\le d$。在三个点上，把两端点连线平移中间误差的一半，便达到最小容差。系数平面中的 Helly 定理将所有三点拟合合并为一个全局拟合。扣除仿射项不改变配对。达到最大值的三点可取带号权重正比于 $(z-y,-(z-x),y-x)$，两矩同时消去。按预算缩放并选取符号即可取到锐界。少于三个支撑点时最大损失为零。 [Helly (1930)](https://doi.org/10.1007/bf01696777) · [两矩锐界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/26f47f5db1c8e85b6dfe10be80532f01fcefc048/D5/S3/Geometry/ProbabilityTransport/JointMomentTripleLoss.lean#L262)
 
+对有限个位于正时间的正质量原子，令基准倒数坐标为 $h_x=m_xg(x)/x$，扰动坐标仍为 $u_x=m_xe(x)/x$。非负约束是在每个位置有 $h_x+u_x\ge0$。所有满足预算和两个零矩的带号扰动都保持非负，当且仅当每个位置满足 $h_x\ge\rho k_x$。其中 $k_x$ 是位置 $x$ 的最大归一化减量。载体不足三个点时，所有 $k_x$ 均为零。内点的系数为 $1/2$。极端位置的系数为其余各点的跨度除以全跨度，再乘 $1/2$。 [自动保持非负的 Lean 判据](https://github.com/the-omega-institute/trureturing/blob/8442fd47809a63c423f2c7c3c4f69810dc3adcc5/D5/S3/Geometry/ProbabilityTransport/JointPositivityRadius.lean#L288)
+
+位置 $x$ 的减量等于扰动与该位置负指示函数的配对。以 $x$ 为中点的三点组给出半偏差 $1/2$。在最小位置，端点插值权重的单调性使第二小和最大位置给出最大系数。在最大位置采用最小和第二大位置。取位置 $(1,2,3)$ 与基准倒数坐标 $(1/5,1/2,1/4)$，三个系数是 $(1/4,1/2,1/4)$，自动保持非负的精确预算为 $4/5$。预算为一时，带号向量 $(-1/4,1/2,-1/4)$ 守住两个矩，但会使第一个坐标为负。超出自动保持非负的范围时，优化须纳入每个 $u_x$ 的下界。
+
 对支撑在 $[c,s]$ 上的一般有限载体，其中 $c>0$，取可积带号密度 $u$，以 $e(w)=wu(w)$ 恢复误差。两个约束是 $\int u\,dQ_*=\int wu\,dQ_*=0$，预算为 $\int|u|\,dQ_*\le\rho$。取连续读出 $F$ 及支撑中任意三个依次递增的点，记上方插值偏差公式的值为 $\Delta$，其中已含系数 $1/2$。若 $0\le d<\Delta$ 且 $\rho>0$，就存在误差使 $\int uF\,dQ_*>\rho d$。 [严格下界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
 
 分别取三个点的正质量小邻域，将其指示函数归一化到积分为一。记三个局部时间均值为 $a<b<k$。将系数向量 $(k-b,-(k-a),b-a)$ 乘以 $\rho/[2(k-a)]$，用所得系数组合三个归一化指示函数。系数的总和与按时间均值加权的总和均为零。缩放后系数绝对值之和为 $\rho$，从而控制密度绝对值的积分。邻域缩小时，时间均值和读出均值都趋向对应的点值。整体符号取为使配对非负的一侧，邻域充分小时严格不等式成立。
