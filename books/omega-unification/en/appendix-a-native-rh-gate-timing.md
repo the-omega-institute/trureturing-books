@@ -573,7 +573,7 @@ For this fixed $t$, let $d=D/\rho$ with $\rho>0$. Errors of zero ordinary mass c
 $$
 |yF(x)-xF(y)|\le d(x+y).
 $$
-For a given slope $\lambda$, the function $F(w)-\lambda w$ is affine on each region, and its absolute value between the retained endpoints is bounded by the greater endpoint value. A continuous inequality holds almost everywhere exactly when it holds on $K$. It therefore suffices to intersect the slope intervals $[(F(x)-d)/x,(F(x)+d)/x]$ at the retained points. Comparing every lower endpoint with every upper endpoint gives the displayed inequalities.
+For a given slope $\lambda$, the function $F(w)-\lambda w$ is affine on each region, and its absolute value between the retained endpoints is bounded by the greater endpoint value. A continuous inequality holds almost everywhere exactly when it holds on $K$. It therefore suffices to intersect the slope intervals $[(F(x)-d)/x,(F(x)+d)/x]$ at the retained points. Comparing every lower endpoint with every upper endpoint gives the displayed inequalities. [Lean six-point certificate](https://github.com/the-omega-institute/trureturing/blob/fc28e71cd4deaf0cc56fa2a2d6f6348ebb3d7cf3/D5/S3/Geometry/ProbabilityTransport/MassRobustnessEndpoints.lean#L200)
 
 For example, at $q=1,t=2$, the least tolerance is $1/4$ on the support $\{1,3\}$ and $1/3$ on $\{1,2,3\}$, where the pair $(1,2)$ supplies the larger value. The two outer endpoints alone leave the least tolerance undetermined. Robustness still requires this test for every $t$ in the original closed band.
 
