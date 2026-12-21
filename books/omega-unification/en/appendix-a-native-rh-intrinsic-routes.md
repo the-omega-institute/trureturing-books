@@ -569,3 +569,192 @@ For either diagonal $p$, the odd active rows are the two doubled coordinate rows
 The actual addresses $48,82,88$ supply three distinct square corner classes up to overall sign. For any coordinate plane, the four possible classes partition into two pairs, one for each diagonal line. In each pair the two signed rows have opposite normal coefficients. With three classes present, one of the two comparison directions has both of its square corners present. Near the joint leading optimum each direction is within $O(\alpha^2)$ of its limiting diagonal, by the same linear growth argument. At the diagonal with both corners, a tangent shift $h$ adds opposite signed contributions $h_k,-h_k$ to the two active gaps, where $k$ is the normal coordinate. The even term of each is $\sqrt2/4$ at the normalized scale. The larger gap has second-order coefficient at least $\sqrt2/4$. Multiplying by $2\sqrt2d$ gives the lower bound $\alpha^2d$. This calculation uses one common registration throughout and is compatible with the common finite clock record of the three routes.
 
 For $22\le N<142$ the joint raw and odd gaps are both $4d_{\rm B}+o(\alpha^2d)$. All four signed corner classes and the doubled $x,y$ rows are already present. A unit direction $p$ with $\max_i|r_i\cdot p|<\sqrt2$ has $\|p\|_1<\sqrt2$ and $|p_x|,|p_y|<1/\sqrt2$. The bound $\|p\|^2\le\|p\|_\infty\|p\|_1$ forces $|p_z|>1/\sqrt2$. Bessel's inequality precludes this for both directions of an orthogonal pair. Replacing the actual pair by its Gram–Schmidt orthogonalization changes its readings by $o(\alpha^2d)$ and gives the lower bound. For the upper bound put the first direction on $(1,1,0)/\sqrt2$ and the second on $e_3$ to within $o(\alpha^2)$. The second direction has a strict leading margin because the doubled $z$ row is absent. The mean at the first comparison tends to $(1,-1,0)/\sqrt2$ up to sign, so all its active even terms vanish at leading order by the earlier full-panel calculation. Before address $22$, aligning the pair with $e_1,e_3$ gives a smaller leading maximum, since neither corresponding doubled row has appeared. Thus address $142$ is the first to reach the joint full-panel expansion including its positive second-order term.
+
+### Early prime gaps in a single three-return frame {#ou-rh-waist-one-join-joint-early}
+
+Consider both sharp-position single-join comparisons in one unknown common $SO(3)$ frame. For the following prefixes, the minimum of the larger raw gap is
+$$
+J_N=2\sqrt2\,t_Nd_{\rm B}+\frac{c_N}{\sqrt2}\,\alpha^2d+o(\alpha^2d).
+$$
+
+| $N$ | $t_N$ | $c_N$ |
+| --- | --- | --- |
+| $1$ | $0$ | $1$ |
+| $2$–$4$ | $1/2$ | $1/\sqrt2$ |
+| $5$–$6$ | $(4+\sqrt5)/11$ | $(501+139\sqrt5)/1331$ |
+| $7$ | $2/3$ | $2/3$ |
+| $8$–$11$ | $2/3$ | $41/54$ |
+| $12$ | $t_{12}$ | $c_{12}$ |
+| $13$–$21$ | $1$ | $1$ |
+
+At leading order let $p,q$ be the two orthogonal unit difference directions, and take $m=p\times q$ as the common mean direction up to sign. The actual inner product of the two unit differences is $o(\alpha^2)$, so the orthogonalization costs $o(\alpha^2d)$ in the raw gaps. The odd minimax $t_N$ is the least possible maximum of $|r_i\cdot v|$ for $v=p,q$ and $i\le N$. At a leading optimizer with $t_N>0$, an active row with signed row vector $s$ has rotational gradient $g=v\times s$. Write $B_i(v,m)=(a_i\cdot m)(b_i\cdot v)+(a_i\cdot v)(b_i\cdot m)$ using the integer vector parts of the gate factors. In the units of $c_N$ the correction is the minimum of $\max(g\cdot h+|B_i(v,m)|/8)$ over $h\in\mathbb R^3$. A rotation vector $\alpha^2h/4$ realizes the shift. For the isolated optimizers below the active gradients contain zero in the interior of their convex hull. They bound the odd maximum's increase below by a positive multiple of angular displacement. Any raw minimizer therefore lies within $O(\alpha^2)$ of a leading optimizer, which justifies the tangent minimax. Overall sign changes of either direction and their exchange leave its value unchanged. [Actual-zero gate convention](appendix-g-matched-clock-prime-readouts.md#inversion-odd-traces-at-actual-zeros)
+
+At address $1$ both differences can be put in the $xz$ plane, giving zero odd part. Any raw optimizer lies within $O(\alpha^2)$ of that plane for both directions. The pure $y$ factor then gives $|B_1(v,m)|/8=|v_z-v_x|$ to leading order. For an orthonormal basis of the plane the two squared values sum to $2$. Taking $p=e_1,q=e_3$ makes both equal to $1$. Thus a single raw address has a sharp joint gap $\alpha^2d/\sqrt2+o(\alpha^2d)$.
+
+At addresses $2$–$4$ the first two rows bound four horizontal entries of the orthonormal pair. Bessel's inequality gives a sum of their squares at least one, so the least maximum is at least $1/2$. Equality forces all four moduli to be $1/2$. Up to line signs the directions are $(s/2,t/2,\pm1/\sqrt2)$ with $s,t\in\{-1,1\}$. At address $4$ the sum row requires $st=-1$. The four coordinate gradients sum to zero and affinely span $\mathbb R^3$. Equalizing the four affine expressions attains their average even coefficient. The four values of $|B_i|$ consist of two copies each of $4\sqrt2+4$ and $4\sqrt2-4$. Their average divided by eight gives $c_N=1/\sqrt2$.
+
+At addresses $5,6$ suppose the largest odd reading is $t<1/\sqrt3$. The first two rows give $|x|,|y|\le t$ for each unit direction, so after choosing line signs each has $z>t$. The remaining two nonzero rows give $z-t\le s=x+y\le t$. At fixed $s$ the two horizontal coordinates satisfy $x^2+y^2\le t^2+(s-t)^2$. Hence $z^2\ge1-t^2-(z-2t)^2$, or $z\ge t+\sqrt{(1-3t^2)/2}$. For the two directions with vertical coordinates $z_1,z_2$ and sums $s_1,s_2$, the bound $|x-y|\le2t-s$ gives
+$$
+p\cdot q\ge z_1z_2+t(s_1+s_2)-2t^2
+            \ge z_1z_2+t(z_1+z_2)-4t^2.
+$$
+Orthogonality then forces $t+\sqrt{(1-3t^2)/2}\le (\sqrt5-1)t$. Its sharp threshold is $t_*=(4+\sqrt5)/11$. Equality forces the two directions $(t_*,t_*-1,3t_*-1)$ and $(t_*-1,t_*,3t_*-1)$, which are feasible. The active rows on the first direction are $2,5$ and on the second $1,5$. The four gradients are affinely independent. In this order their balancing weights are $(a,b,a,b)$ with $a=4/11-\sqrt5/110$ and $b=1/2-a$. Equalization therefore attains the weighted average of the four even coefficients. At address $5$ that coefficient vanishes in both comparisons. At addresses $2$ and $1$ the coefficients are $(113+20\sqrt5)/121$ and $(17+18\sqrt5)/121$, respectively. The resulting value is $(501+139\sqrt5)/1331$.
+
+At addresses $7$–$11$ all three unit coordinate rows are present. If their largest reading on the pair is $t<1/\sqrt2$, every coordinate modulus is positive and is at least $u=\sqrt{1-2t^2}$. For orthogonality, one coordinate product must balance the other two after an overall sign change. That product is at most $t^2$. The other two terms have sum at least $2tu$. Indeed both two-coordinate vectors have length at least $\sqrt{1-t^2}$. At that length their positive-quadrant arcs with coordinate cap $t$ have endpoints $(t,u),(u,t)$. The least dot product is attained at opposite endpoints, by minimizing a positive linear form over each arc. Thus $t^2\ge2tu$, which gives $t\ge2/3$. At equality the coordinate magnitudes of each direction are a permutation of $(1,2,2)/3$. The balancing product is in a coordinate of modulus $2/3$ on both vectors, and the other two coordinates have interchanged magnitudes. Imposing the actual sum and corner rows leaves one pair of lines, represented by $p=(1,-2,-2)/3$ and $q=(2,-1,2)/3$.
+
+The coordinate gradients on $(p,1),(p,7),(q,2),(q,7)$ affinely span three dimensions and balance with weights $(1,2,1,2)/6$. Their even coefficients at $N=7$ are $(8,1,12,7)/9$. Address $8$ replaces the first coefficient by $13/9$ at the same signed gradient. The other retained gates through $11$ give no greater coefficient at an active gradient. The weighted averages give the two stated minima, attained by equalizing the four active expressions.
+
+At address $12$ the two corner inequalities combine to $|x-z|+|y|\le t$ for each direction. Let $u$ be the unique positive root of $9u^4+6u^3+u^2+3u-2=0$ and put
+$$
+t_{12}=(1+2u^2)^{-1/2},\qquad
+c_{12}=\frac{t_{12}^3(6u^2-u+3)(18u^4+6u^3+38u^2+9u+15)}
+              {(3u+1)(54u^4+60u^2+u+15)} .
+$$
+For any $t<1$ the combined constraint implies $xz\ge(1-t^2)/2+|y|(t-|y|)>0$. Choose line signs with positive $x,z$. Orthogonality requires opposite $y$ signs. Write the unit directions as $(x,y,z)$ and $(X,-Y,Z)$ with $y,Y>0$, and let $A=x+z$, $D=|x-z|$. The dot product is at least
+$$
+F(Y)=\tfrac A2\sqrt{2-3Y^2+2tY-t^2}-\tfrac D2(t-Y)-yY.
+$$
+Indeed $|X-Z|\le t-Y$ and $X+Z=\sqrt{2(1-Y^2)-(X-Z)^2}$. The bound is concave on $[0,t]$ with $F(0)>0$. Thus orthogonality requires $F(t)\le0$, or $y/A\ge \sqrt{(1-t^2)/2}/t$.
+
+Put $s=t-y$. The sum row gives $x\le s$ and the corner bound gives $z\le x+s\le2s$. Therefore $1-y^2=x^2+z^2\le5s^2$, so $y\le y_0=(5t-\sqrt{6-5t^2})/6$. Also $A^2\ge2(1-y^2)-(t-y)^2$. The function $y/\sqrt{2(1-y^2)-(t-y)^2}$ increases on $[0,t]$, so $y/A\le y_0/[3(t-y_0)]$. This last bound increases with $t$ while $\sqrt{(1-t^2)/2}/t$ decreases. Equating them with $u=\sqrt{(1-t^2)/2}/t$ gives the quartic above. Its positive root lies in $(1/3,1/2)$. At equality the directions are $p=t_{12}(1,3u,2)/(1+3u)$ and $q=t_{12}(u,-1,u)$. They are feasible and orthonormal. The upper bound on $y$ forces $x=s,z=2s$, and strict positivity of $F(Y)$ for $Y<t$ at equality forces $Y=t$. Thus the pair of minimizing lines is unique.
+
+For the tangent minimax use the active readings $(p,4),(p,12),(q,1),(q,12)$. Write $H=54u^4+60u^2+u+15$. Their balancing weights have numerators
+$$
+\big(2u(3u+1)(6u^2-u+3),\ 2u(3u+1)(3u^2+u+2),\
+ (5-3u)(6u^2-u+3),\ u(5-3u)\big)
+$$
+over $H$. They are positive. The determinant of the affine gradient system after dividing each gradient by $t_{12}$ has magnitude $H/(3u+1)^2$. Equalizing the four readings yields $c_{12}$. Here the first and third even coefficients divided by $t_{12}^3$ are $(u+1)(9u^2+3u+4)/(3u+1)^2$ and $(6u^2+2u+3)/(3u+1)$, respectively. The other two are zero. Address $5$ on $q$ has slack twice the third even coefficient at this shift, and the other active $y$ readings on $q$ have smaller even coefficients at the same gradient. This proves the upper bound at the dual value.
+
+At addresses $13$–$21$ the doubled $y$ row and the two corners already give $|y|\le1/2$ and $|x-z|\le1-|y|$ for any direction with maximum at most one. It follows that $xz\ge |y|(1-|y|)$. Choose line signs with nonnegative $x,z$. If both directions have $|y|>0$, their horizontal dot product is at least $2\sqrt{x_1z_1x_2z_2}\ge\sqrt{|y_1y_2|}>|y_1y_2|$. If exactly one has $y=0$, the horizontal dot product is positive as well. Orthogonality therefore gives $y=0$ in both, and the two lines must be $e_1,e_3$. They attain maximum one. At these axes the two corners give maximal tangent gradient at least $\max(|h_z|+h_y,|h_x|-h_y)$, strictly positive for every nonzero shift. The active pure coordinate readout at address $2$ has zero gradient and even coefficient one. At zero shift all active coefficients through $21$ are at most one, by the gate factors. This proves $c_N=1$ throughout this interval.
+
+### Joint position cost of minimizing both return angles {#ou-rh-waist-one-join-joint-position}
+
+Keep the thin middle-axis geometry and the common direct reset clock. Write $\epsilon=\beta/\alpha$ and $\rho=\alpha\epsilon^{2/3}$. Let $\delta_{\rm w}=k_{\rm w}\epsilon^{2/3}$ and $\delta_{\rm h}=k_{\rm h}\epsilon^{2/3}$ be the two matching single-join splits, with bounded $k_{\rm w},k_{\rm h}$. Compare one double-route execution and both single-route executions. Let $J_{\rm pos}$ be the infimum of the maximum simultaneous distance over all three pairs and the full outward interval, with a common arrival and equal accumulated proper times at any prescribed finite set of observation times. Then
+$$
+J_{\rm pos}
+=\mu\rho\,\max\{|k_{\rm w}|,|k_{\rm h}|,|k_{\rm w}+k_{\rm h}|\}+o(\rho).
+$$
+In particular both single routes attain their sharp individual relative-angle corrections at $k_{\rm w},k_{\rm h}\to1/2$. Their joint position cost is then $(\mu+o(1))\rho$. The individual comparisons with the double route each have position cost $(\mu/2+o(1))\rho$.
+
+In the angular chart of the whole-route distance calculation, the three models go from $(-A,0)$ to $(0,B)$ through $(s,s)$, where $A,B\sim\alpha$. The double route has $s=0$ and traverses its middle leg there. The two single waypoints have opposite split signs, so the other two $s$ values are $+\alpha\delta_{\rm w}$ and $-\alpha\delta_{\rm h}$ up to reversal of both signs. The discrepancy in this model is $o(\rho)$ along each outer leg, and the latitude discrepancy is $O(\beta)=o(\rho)$.
+
+Use a single parameter $u$ from $-A$ to $B$. On a route with displacement $s$, match $x=u$ before its waypoint and $y=u$ after it. The resulting point is
+$$
+P_s(u)=
+\begin{cases}
+(u,s(A+u)/(A+s)),&u\le s,\\
+(s(B-u)/(B-s),u),&u\ge s.
+\end{cases}
+$$
+At $u=s$ the two formulas agree. For each fixed $u$, $\|\partial_s P_s(u)\|$ is bounded by $A/(A+s)$ on the first branch and $B/(B-s)$ on the second. Both bounds are $1+O(\rho/\alpha)$. Integrating in $s$ gives simultaneous pairwise error at most $(1+o(1))|s_i-s_j|$ in the angular model. Insert a pause of the two single-route parameters at $u=0$ while the double route traverses its middle leg. The body metric gives $(\mu+o(1))(\max s-\min s)+o(\rho)$ after transferring the coupling to the actual routes.
+
+For the lower bound, consider the time when the route with $s_{\max}$ passes its waypoint. Within $O(\rho)$ of that waypoint the other extreme route is within $o(\rho)$ horizontally of the incoming and outgoing rays through $(s_{\min},s_{\min})$ in directions $-e_1,e_3$. The distance from $(s_{\max},s_{\max})$ to their union is $s_{\max}-s_{\min}$. Points outside this neighborhood cannot improve that leading lower bound. The horizontal weight is $\mu+o(1)$. This argument applies even when one extreme is the double route, since its middle leg projects to a single angular point up to $o(\rho)$.
+
+#### Exact least speed cap with finite clock observations
+
+The coupling also holds to $o(\rho)$ at uniform arclength fractions. In the planar model the slope along either exterior axis is $O(\rho/\alpha)$, so the arclength to a point of parameter $u$ is $A+u+O(\rho^2/\alpha)$. The angular exponential chart changes the length by $O(\alpha^3)=o(\rho)$ on each long segment. The actual piece endpoints and the fractional interpolation add $o(\rho)$ by the whole-route model and the sectional length density $\mu+O(\beta^2/\alpha^2)$. Traversing the double middle leg adds $O(\beta)=o(\rho)$. Thus all three physical arclengths at parameter $u$ are $\mu(A+u)+o(\rho)$ uniformly, including the pause. Setting $u=-A+(A+B)t/\mathcal T$ verifies the claim.
+
+Let $L_{\rm D}$ be the double length and $l_{\min}=\min(L_{\rm w},L_{\rm h})$ the shorter of the single lengths. The double length exceeds each by $(\lambda+o(1))\beta$. Put $v=L_{\rm D}/\mathcal T$, $f(a)=1-\sqrt{1-a^2}$ and $g(a)=f(a)/a$ for $a>0$. The exact least common speed cap allowing equal total proper times is
+$$
+V_* = g^{-1}\!\left(\frac{L_{\rm D}}{l_{\min}}g(v)\right).
+$$
+Jensen's inequality gives a double deficit at least $L_{\rm D}g(v)$. A route of length $l_{\min}$ below speed cap $V$ has deficit at most $l_{\min}g(V)$. To attain equality, let the double route run at constant speed $v$. Each single route of length $L_i$ moves at speed $g^{-1}(L_{\rm D}g(v)/L_i)$ and rests in the unused time. In each time cell assign it the length $L_i$ times the fraction of $\mathcal T$ occupied by the cell. Its deficit then equals the double deficit exactly on that cell. Each prescribed observation time can be made a cell boundary. Divide the movement equally between the beginning and end of the cell to preserve the specified first departure and first arrival. The schedules approximate uniform arclength fractions with arbitrarily small error under refinement, so the joint position coefficient is attained at this exact cap. Equality of the entire proper-time functions would force equal speeds almost everywhere and hence equal lengths.
+
+Relative to the exact cap $V_{\rm bal}$ for the same double route and the two balanced splits, the cap satisfies
+$$
+V_*-V_{\rm bal}
+=\frac{\mu}{\mathcal T}\alpha\epsilon^{4/3}\max(k_{\rm w}^2,k_{\rm h}^2)
+o(\alpha\epsilon^{4/3}).
+$$
+The two long-leg angles are reconstructed from their log-clock fractions $1/2\pm\delta_i$. Their summed angle changes from its balanced value by $-\alpha\delta_i^2+o(\alpha\epsilon^{4/3})$, by expanding $\arccos(e^{-x})$ at the balanced fraction. The latitude and intrinsic length corrections are $O(\beta^2/\alpha)=o(\alpha\epsilon^{4/3})$. Taking the shorter single length therefore subtracts $\mu\alpha\epsilon^{4/3}\max(k_{\rm w}^2,k_{\rm h}^2)$ from its balanced value to this precision. The derivative of the exact cap formula with respect to that length tends to $-1/\mathcal T$.
+
+#### Continuous clock error with finitely many moving intervals
+
+At this exact cap, require first departure at $0$, first arrival at $\mathcal T$, equality of final proper times, and at most $J\ge2$ connected moving intervals per single route up to null sets. With $B=L_{\rm D}g(v)$, the smallest possible maximum pairwise error of the entire proper-time histories is exactly
+$$
+\frac{B}{2(J-1)}\left(1-\frac{l_{\min}}{\mathcal T V_*}\right).
+$$
+The position coefficient above remains attainable. At the cap the double speed is constant and the shortest route must move at $V_*$ or rest, by equality in the two cap bounds. Its total rest time is $\mathcal T-l_{\min}/V_*$. There are at most $J-1$ positive-duration rest intervals because the route departs immediately and first arrives at the prescribed end time. On each rest interval the proper-time difference with the double route varies at rate $f(v)=B/\mathcal T$. Its variation is at most twice the maximum history error, giving the lower bound. The same constraints with $J=1$ are infeasible for the shorter route.
+
+For attainment use $J-1$ equal cells of duration $h=\mathcal T/(J-1)$. Each single route uses its constant moving speed $V_i=g^{-1}(B/L_i)$ for time $p_i h$, where $p_i=L_i/(\mathcal T V_i)$. Place half the motion at each end of a cell. Neighboring runs join across cell boundaries, giving $J$ runs. The deficit of each route agrees with the double deficit at every boundary. In the first half cell the signed double-minus-single deficit difference is nonpositive, with absolute value
+$$
+f(v)\min\!\left(\frac{1-p_i}{p_i}t,\frac{h}{2}-t\right),\qquad 0\le t\le h/2 .
+$$
+The second half is its time reflection with the opposite sign. The magnitude increases with the rest fraction $1-p_i$, so the largest pairwise difference is the largest double-minus-shortest magnitude, attaining the formula. Each arclength deviates from its uniform fraction by $O(\mathcal T V_i(1-p_i)/(J-1))=O(\beta/(J-1))$, which is $o(\rho)$ at the angle scale. In particular the sharp history error is asymptotic to $\mu\lambda\alpha\beta/((J-1)\mathcal T)$.
+
+#### Best common return-angle correction under a joint position budget
+
+Fix a dimensionless budget $R\ge0$ at this scale, in the sense $J_{\rm pos}\le(\mu R+o(1))\rho$. The least possible maximum of the two relative principal rotation angles is
+$$
+\frac{\alpha\beta}{2}\left[1+(-k+2k^4)\epsilon^{2/3}
+    +o(\epsilon^{2/3})\right],\qquad k=\min\{R/2,1/2\}.
+$$
+To see this, a competitive route must pass within $O(\rho)=o(\alpha)$ of both double joins. The scaled split circle selects the matching reflection and gives $\delta=o(1)$. The individual whole-route lower bounds then force $|\delta|=O(\epsilon^{2/3})$. The joint lower bound permits only $\max(|k_{\rm w}|,|k_{\rm h}|,|k_{\rm w}+k_{\rm h}|)\le R+o(1)$. For each relative angle the squared transverse expansion gives the correction $F(k_i)=-k_i+2k_i^4$. Negative $k_i$ cannot improve the maximum because $F(k_i)>0$, while the balanced pair has zero correction. For nonnegative $k_i$ the budget bounds their sum by $R+o(1)$, so at least one is at most $R/2+o(1)$. The function $F$ decreases to its minimum at $1/2$ on the nonnegative axis. Taking both splits at $\min\{R/2,1/2\}$ attains the resulting lower bound under one common finite clock record.
+
+If the speed cap is also limited to $V_{\rm bal}+(\mu/\mathcal T)\alpha\epsilon^{4/3}(C+o(1))$ for $C\ge0$, the same optimum holds with $k=\min\{R/2,\sqrt C,1/2\}$. The cap estimate gives $|k_i|\le\sqrt C+o(1)$ for both orders. The exact-cap construction attains the spatial and finite clock constraints for the two equal optimal splits.
+
+### The exact joint acceleration cap at the angle scale {#ou-rh-waist-one-join-joint-acceleration}
+
+Keep the same double route and the two matching single routes with bounded $k_i$ at the return-angle scale $\rho=\alpha\epsilon^{2/3}$. Impose an absolute tangential acceleration bound $A>0$ on each scalar speed, with free endpoint speeds and fixed first departure and arrival at $0,T$. Let $v=L_{\rm D}/T$, $l=\min(L_{\rm w},L_{\rm h})$ and $\Delta=L_{\rm D}-l$. Here $\Delta\sim\lambda\beta$ and $\Delta=o(v^2)$. Use $f(u)=1-\sqrt{1-u^2}$.
+
+For a length $L$ and trial cap $V$, write $m=TV-L$, $a=\sqrt{2Am}$, and set
+$$
+\Phi_A(V,L)=\left(T-\frac aA\right) f(V)+\frac1A\int_{V-a}^{V} f(u)\,du .
+$$
+For short spans the exact least common cap $V_A$ with equal total proper time is the unique root near $v$ of
+$$
+\Phi_A(V_A,l)=Tf(v).
+$$
+In particular, with $m_0=(3v\Delta/\sqrt{2A})^{2/3}$, it satisfies
+$$
+V_A-v\sim \frac{m_0}{T},\qquad V_A-V_*\sim\frac{m_0}{T}.
+$$
+Both the sharp joint position coefficient and the selected return-angle corrections hold at this cap.
+
+#### Maximum deficit under a cap
+
+Given $V,L$ with $0<a<V$ and $a/A<T$, let $q(t)=V-u(t)$ for any admissible speed $u$. Its mass is $m$. The decreasing rearrangement of $q$ is $A$-Lipschitz on $[0,T]$. Indeed, for any two levels between its minimum and maximum, continuity and the speed bound along a crossing force a time of at least their separation divided by $A$ in the intervening strip. Applying this strip bound to the inverse distribution gives the Lipschitz estimate for the rearrangement.
+
+The function $Q(t)=(a-At)_+$ has the same mass as $q$. Subtract the decreasing rearrangement of $q$ from $Q$. The difference is nonincreasing while $Q>0$ and is nonpositive afterwards. Its integral is zero, so every prefix integral is nonnegative. Thus $Q$ majorizes $q$, and strict convexity of $q\mapsto f(V-q)$ gives the bound $\int_0^T f(u)\le\Phi_A(V,L)$. Equality requires the same distribution of defects as $Q$. Such a defect has maximum $a$ and positive support of length $a/A$. An interior maximum would have a larger positive support by the Lipschitz bound on both sides. Hence the maximum is at an endpoint. The endpoint triangle is then a pointwise lower bound for the defect, and their equal masses give equality everywhere. Both endpoint choices realize $\Phi_A$.
+
+On this range, differentiating at fixed $L$ gives
+$$
+\partial_V\Phi_A=\left(T-\frac aA\right)
+ \left(f'(V)-\frac{f(V)-f(V-a)}{a}\right)>0.
+$$
+At fixed $V$, $\partial_L\Phi_A=(f(V)-f(V-a))/a>0$. Thus the shortest single route supplies the strongest cap bound. The double deficit is at least $Tf(v)$ by Jensen's inequality. At the root run the double route uniformly at $v$ and each single route at its own rooted cap with an endpoint triangle. Each caps at most at $V_A$ by the length monotonicity.
+
+To locate the roots, put $V=v+s m_0/T$ for fixed $s>0$. Then $m\sim s m_0$ at $L=l$, with $a=o(v)$ and $a/A=o(T)$. Taylor expansion at $L/T$ gives the maximal deficit increase over $Tf(L/T)$ as $(1+o(1))\sqrt{2A}m^{3/2}/3$. This uses $\int Q^2=2\sqrt{2A}m^{3/2}/3$ and the squared mean term $m^2/T=o(m^{3/2})$. The double minus single uniform deficit is $(1+o(1))v\Delta$. Values of $s$ below and above one therefore bracket the root in the validity range of the exact formula. Strict cap monotonicity gives uniqueness, and $V_*-v\sim\Delta/T=o(m_0/T)$ gives the stated excess. The arclength history of each rooted schedule differs from its uniform fraction by at most $TV-L=O(m_0)=o(\rho)$. The joint arclength coupling already proved therefore gives the sharp position bound.
+
+#### Continuous and finitely sampled clocks
+
+Write $a_*=\sqrt{2A(TV_A-l)}$. At $V_A$, the least possible maximum pairwise accumulated proper-time discrepancy over the full interval is exactly
+$$
+E_A=\frac1A\int_{V_A-a_*}^{v}\big(f(v)-f(u)\big)\,du
+\sim v m_0 .
+$$
+The shortest single route and the double must saturate both deficit bounds. Their forced speeds are the endpoint triangle profile and the constant $v$. With the triangle at departure, the double-minus-single accumulated deficit increases until the single speed reaches $v$, then decreases strictly to zero at $T$. This gives the integral and a strictly positive discrepancy at every interior time. The other triangle orientation gives its time reflection in absolute value. For attainment of the joint bound choose both triangles at departure. A shorter single route has a larger plateau speed, and its initial speed is lower when the lengths differ. Otherwise its entire speed profile would dominate the longer route's and their total deficits would differ. The two profiles thus cross once. Their equal total deficits imply that the longer route's accumulated deficit remains between that of the shortest and that of the double. The outer pair gives the joint maximum. Finally $V_A-v=o(a_*)$ and $f'(v)\sim v$ give the displayed asymptotic.
+
+#### Sharp additional cap for fixed interior observations
+
+Let $0<t_1<\cdots<t_n<T$ be fixed and nonempty. Put $\tau=\max(t_1,T-t_n)$ and let $V_{A,\mathbf t}$ be the least cap with exact equal accumulated proper times at all these observations and at arrival. Then
+$$
+V_{A,\mathbf t}-V_A
+\sim \frac{3v\Delta}{2AT}\left(\frac1\tau-\frac1T\right).
+$$
+The angular and spatial coefficients are unchanged. The exact unsampled cap gives a strict discrepancy at every interior time.
+
+For the upper bound select the longer of the two endpoint cells, of duration $\tau$. Choose a nonnegative Lipschitz function $\phi$ supported on that cell with integral one and $\int\phi^2=\tau^{-1}+o(1)$. Take it nearly constant, with a transition to zero at the inner cell boundary over a width tending to zero more slowly than $m_0$. Set $q_{\rm D}=(TV-L_{\rm D})\phi$. At trial caps $V-V_A=O(m_0^2/a_*)$, its total deficit exceeds $Tf(v)$ by
+$$
+\frac{m_0^2}{2}\left(\frac1\tau-\frac1T\right)+o(m_0^2).
+$$
+Indeed its defect has mean $(TV-L_{\rm D})/T$ and variance given by $\int\phi^2-1/T$. Taylor expansion at the mean speed gives half this variance in the deficit since $f''\to1$. In the exact maximal single deficit, the difference of $f'(V)$ and the secant slope across $[V-a,V]$ equals $a^{-1}\int_0^a(a-s) f''(V-s)\,ds=(1+o(1))a/2$. Throughout the trial cap window $a/a_*\to1$ and $a/A=o(T)$. Integrating the exact cap derivative therefore gives a lift $(1+o(1))Ta_*(V-V_A)/2$ above $Tf(v)$. Choose $V-V_A$ a fixed factor above $m_0^2(\tau^{-1}-T^{-1})/(Ta_*)$. Then every single endpoint triangle exceeds the double deficit and fits inside the selected cell. The baseline defect $(TV-L_i)\phi$ gives a smaller deficit than the double by pointwise comparison. Interpolation of the baseline and triangle gives exact equality and preserves the speed and acceleration bounds. Off that cell all speeds equal $V$. Hence the common clock samples and the sharp spatial precision hold.
+
+For the lower bound consider an admissible cap in this trial range. The shortest single deficit must be at least $Tf(v)$, so its defect $q$ with mass $m\sim m_0$ has $\int q^2\ge(1+o(1))2\sqrt{2A}m^{3/2}/3$. Let $Q_0=\max q$ and $q_0=\min q\le m/T$. The minimum-to-maximum crossing and the Lipschitz bound give
+$$
+\int q^2\le Q_0m-\frac1A\int_{q_0}^{Q_0}(Q_0s-s^2)\,ds
+=Q_0m-\frac{Q_0^3}{6A}+o(m^{3/2}).
+$$
+Writing the cubic as $P(Q_0)$, its loss from the maximum is $P(a)-P(Q_0)=(Q_0-a)^2(Q_0+2a)/(6A)$ for $a=\sqrt{2Am}$. It follows that $Q_0/a\to1$. Around a peak, the defect dominates the clipped line of slope $A$ on both sides. The longer side has mass at least $Q_0^2/(2A)=(1+o(1))m$. If the shorter side extends a distance $d$ from the peak, its mass is at least $Q_0d'-A(d')^2/2$ with $d'=\min(d,Q_0/A)$. Since only $o(m)$ mass is left, $d=o(a/A)$. The longer-side triangle is then wholly inside the corresponding endpoint cell and carries $(1+o(1))m$ of the defect.
+
+Equality of the sampled deficits on that cell forces the double defect there to have mass $m_0+o(m_0)$ as well. To see this, expand the cell deficits around $V$. The difference of linear terms is $f'(V)$ times the cell mass difference, and the quadratic terms are $O(m_0^{3/2})$. Dividing by $f'(V)\sim v$ gives mass difference $O(\Delta)=o(m_0)$. Cauchy–Schwarz in the endpoint cell, whose duration is at most $\tau$, forces double variance at least $m_0^2(\tau^{-1}-T^{-1})+o(m_0^2)$. The exact lift of the shortest maximum deficit must cover half this variance to leading order. The derivative of $\Phi_A$ therefore gives the matching cap increment $m_0^2(\tau^{-1}-T^{-1})/(Ta_*)$. Since $a_*\sim\sqrt{2Am_0}$, this is the stated premium. The lower and upper bounds use the same fixed set of observation times, and all constructed arclength errors are $O(m_0)=o(\rho)$.

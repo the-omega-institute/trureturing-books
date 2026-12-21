@@ -167,6 +167,54 @@ For a given removal $N$ of mass at most $B$, place the same mass at a maximizer 
 
 For $K=[0,1]$, $G(t)=t$, $C=\delta_0+\delta_1$ and $B=1/2$, the cutoff is $1$. The strict tail is empty and the level set at the cutoff has one unit of capacity. Removing half a unit at $0$ and adding it at $1$ gives $H(0)=1/2$ for $F(t)=t$. Substituting the cutoff formula into the preceding slope infimum recovers the maximum with equal first moments. The infimum over slopes can still fail to be attained, as in the square-root example.
 
+## Equality and near-optimality at a compact cutoff
+
+Keep $K,F,C,B$ and $b$ as above. Choose a maximizing point of $G$ and a nonnegative minimizing cutoff $\tau$. For any feasible addition $P$ and removal $N$ of common mass $u\le B$, let $S=C-N$ be the unused cap and $Q$ the corrected payoff. The exact loss is
+
+$$
+H(b)-Q
+=\int d\,dP+\tau(B-u)+\int(\tau-d)_+\,dN+\int(d-\tau)_+\,dS.
+$$
+
+Equal masses give $Q=\int d\,dN-\int d\,dP$. In the cutoff formula, split its positive-part integral using $C=N+S$. Applying $d=\tau+(d-\tau)_+-(\tau-d)_+$ on the removal gives the identity. By continuity on the compact carrier, all the integrals are finite. [Lean loss identity](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L27)
+
+Each term is nonnegative. Equality holds exactly when $P$ is carried by the maximizing set of $G$, $u=B$ if $\tau>0$, $N$ has zero mass on $d<\tau$, and $S$ has zero mass on $d>\tau$. At $d=\tau$ both parts of the cap may have mass. In the half-unit removal example above, the unused half-unit at $0$ lies on that level. At $\tau=0$, the budget term vanishes even when the budget exceeds the available cap. [Lean equality characterization](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L143)
+
+For any $\epsilon>0$, the same identity bounds the combined mass away from the three contact sets.
+
+$$
+P\{d\ge\epsilon\}+N\{d\le\tau-\epsilon\}
++S\{d\ge\tau+\epsilon\}\ \le\ \frac{H(b)-Q}{\epsilon}.
+$$
+
+On each indicated set the corresponding nonnegative integrand is at least $\epsilon$. The coefficient one is sharp. Take $K=\{0,1\}$, $F(t)=-t$, $b=0$, $C=\delta_1$ and $B=\tau=\epsilon=1$. The pair $P=N=\delta_1$ has payoff zero and violation mass one, while $H(0)=1$ is attained by adding at $0$. [Lean violation bound](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L189)
+
+## Matching first moments at a positive cutoff
+
+Suppose $B>0$ and $\tau>0$ is a cutoff satisfying $C\{d>\tau\}\le B\le C\{d\ge\tau\}$. Let $T=\{t\in K:d(t)=0\}$ be the maximizing set of $G$. Write $C_>$ for $C$ restricted to $d>\tau$ and $C_=$ for $C$ restricted to $d=\tau$. Every attaining pair uses common mass $B$. Its removal is $C_>+R$, where $R\le C_=$ has mass $r=B-C_>(K)$.
+
+An addition supported on $T$ can have any first moment in $[B\min T,B\max T]$. The endpoints come from concentrating all its mass at the extreme points of $T$, and mixtures attain the points between them. The removal moments are the moment $s=\int t\,dC_>(t)$ plus the first moments of submeasures $R\le C_=$ of mass $r$.
+
+To get the smallest plateau moment $\ell$, fill the smallest coordinates first. To get the largest moment $u$, fill the largest coordinates first. At a threshold coordinate take only the fraction of its capacity needed to reach $r$. Such thresholds exist by the quantile tail bounds. For the upper fill at coordinate $q$, every candidate satisfies $\int t\,dR\le qr+\int (t-q)_+\,dC_=$, and the upper fill attains this bound. The lower fill follows by reversing the coordinate. Mixtures of the two fills attain every moment between them. At $r=0$ the plateau moment is zero. At full plateau mass it is the first moment of $C_=$. [Integrated quantile formulas](https://doi.org/10.15559/17-vmsta88) [Lean upper fill](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L126) [Lean integral interval](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L239)
+
+An equal-moment pair attains the cutoff value exactly when $[B\min T,B\max T]$ intersects $[s+\ell,s+u]$. The shared moment makes the correction $b$ times the moment defect vanish. Its uncorrected payoff then attains the equal-moment maximum, and the chosen slope minimizes the fixed-slope maximum. At zero cutoff the budget need not be used in full. [Lean moment intersection](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L462)
+
+For $G(t)=1-2|t-1/2|$ on $[0,1]$, $C=2\delta_0+\delta_1$ and $B=\tau=1$, the addition has moment $1/2$. Both cap atoms lie on the cutoff level, and the removal moment interval is $[0,1]$. Using one third of each atom gives moment $1/3$. Taking half a unit from each endpoint gives moment $1/2$ and attains payoff $1$ when added at $1/2$.
+
+## Matching first moments at cutoff zero
+
+Suppose $C\{d>0\}\le B$. Write $A=C|_{\{d>0\}}$ and $D=C|_{\{d=0\}}$. The cutoff value is $\int d\,dC$. An attaining addition is supported on $T$, and an attaining removal uses all of $A$. The unused cap is supported on $T$.
+
+Set $m=\min(B,C(K))$. If an attaining pair has common mass $u$, the unused cap has at least $m-u$ of mass. Take a submeasure of that mass from the unused cap and add it to both sides. The readout difference and moment defect are preserved. Thus equal-moment attainment can be tested at common mass $m$, even when $B$ exceeds the cap mass. [Lean common padding](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L93)
+
+At mass $m$, the removal has the form $A+R$ with $R\le D$ and $R(K)=r=m-A(K)$. Write $s=\int t\,dA(t)$ and let $[\ell,u_D]$ be the first-moment interval of the mass-$r$ submeasures of $D$, obtained by the coordinate fills above. An equal-moment pair attains the zero-cutoff value exactly when
+$$
+[m\min T,m\max T]\cap[s+\ell,s+u_D]\ne\varnothing .
+$$
+Each point in the intersection is realized on both sides by measures of mass $m$. This criterion also includes zero budget or zero cap, when both intervals are $\{0\}$. When $B\ge C(K)$, saturation uses the entire cap as the removal. [Lean moment intersection and saturated witnesses](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L141)
+
+If $T=\{t_0\}$, the addition has moment $mt_0$ and the plateau fill has moment $rt_0$. The criterion reduces to $\int t\,dA(t)=A(K)t_0$, with no division by the strict-tail mass. For $K=[0,1]$, $F(t)=-t^2$, $b=0$, $C=\delta_1$ and $B=1$, the maximizing point is $0$ and the strict-tail moment is $1$. The fixed-slope maximum is $1$, and every attaining pair has unequal first moments. [Lean singleton criterion](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L199)
+
 ## Stability under small additions to the cap
 
 Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,

@@ -18572,6 +18572,74 @@
       "lean": []
     },
     {
+      "id": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox",
+      "code": "OMEGA//FOCAL-12BIT",
+      "title": "三个焦距下的十二位开关盒",
+      "title_en": "One 12-bit switchbox through three lenses",
+      "summary": "同一串十二位，分别读出像素负载、双跃迁路径在选定正负相位下的干涉与字自身的电路规则。",
+      "summary_en": "From one 12-bit word, read a pixel's 9-bit load and its own 3-gate circuit, and compare two jump arrows under chosen signed phases.",
+      "path": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/",
+      "thumbnail": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.19",
+      "presets": [
+        "focal1-gr-3bit-pixel-9bit-load-steering",
+        "focal2-qm-6bit-56arrows-interference-commutator",
+        "focal2b-macro-3bit-summary-idempotent-collapse",
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4",
+        "three-focal-lengths-pure-binary-synthesis-matrix"
+      ],
+      "preset_titles": {
+        "focal1-gr-3bit-pixel-9bit-load-steering": {
+          "zh": "波前为何转弯？",
+          "en": "Why does the front turn?"
+        },
+        "focal2-qm-6bit-56arrows-interference-commutator": {
+          "zh": "两条路径，一个终点",
+          "en": "Two paths, one endpoint"
+        },
+        "focal2b-macro-3bit-summary-idempotent-collapse": {
+          "zh": "快照留下什么？",
+          "en": "What survives a snapshot?"
+        },
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4": {
+          "zh": "字本身就是电路",
+          "en": "The word is the circuit"
+        },
+        "three-focal-lengths-pure-binary-synthesis-matrix": {
+          "zh": "三个焦距对读",
+          "en": "Compare three lenses"
+        }
+      },
+      "tags": [
+        "波前",
+        "干涉",
+        "自指"
+      ],
+      "tags_en": [
+        "Wavefront",
+        "Interference",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§39.19",
+          "label_en": "§39.19",
+          "href": "../zh/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html",
+          "href_en": "../en/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html"
+        },
+        {
+          "label": "A210",
+          "label_en": "A210",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "stationary-42-horn-torus-eversion-transit-sandbox",
       "code": "OMEGA//EVERSION-42",
       "title": "不动的 42 与角环面翻转",
@@ -18840,6 +18908,76 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "layerless-timeless-finite-window-projection-sandbox",
+      "code": "OMEGA//FINITE-WINDOW-24",
+      "title": "有限窗口里的层与时间",
+      "title_en": "Layers and time in a finite window",
+      "summary": "四个壳层首尾相接，哪一层算底？在同一组八个状态上改变窗口、读出时钟，再把 24 位分给层深和时长。",
+      "summary_en": "Where does a four-shell loop begin? Each shift permutes eight states and preserves the ensemble. Widen the window to read a local clock, then divide 24 bits between depth and time.",
+      "path": "layerless-timeless-finite-window-projection-sandbox/",
+      "thumbnail": "layerless-timeless-finite-window-projection-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.56",
+      "presets": [
+        "inductive-floor-vs-coinductive-klein-ouroboros",
+        "finite-bitwidth-caliper-and-residual-floor",
+        "page-wootters-timeless-crystal-vs-window-time",
+        "fixed-24bit-layer-depth-vs-time-horizon-balance",
+        "scale-gauge-shift-and-custom-seed-orbit-inspector"
+      ],
+      "preset_titles": {
+        "inductive-floor-vs-coinductive-klein-ouroboros": {
+          "zh": "塔有底，环有吗？",
+          "en": "Where does the loop start?"
+        },
+        "finite-bitwidth-caliper-and-residual-floor": {
+          "zh": "窗口下还剩多少？",
+          "en": "What falls below the floor?"
+        },
+        "page-wootters-timeless-crystal-vs-window-time": {
+          "zh": "静止中读出八拍",
+          "en": "Eight beats from a still set"
+        },
+        "fixed-24bit-layer-depth-vs-time-horizon-balance": {
+          "zh": "层深与时长如何分配？",
+          "en": "Depth or time?"
+        },
+        "scale-gauge-shift-and-custom-seed-orbit-inspector": {
+          "zh": "换种子，查周期",
+          "en": "Trace a different seed"
+        }
+      },
+      "tags": [
+        "余归纳",
+        "克莱因翻转",
+        "关系时间",
+        "有限窗口"
+      ],
+      "tags_en": [
+        "Coinduction",
+        "Klein flip",
+        "Relational time",
+        "Finite window"
+      ],
+      "theory": [
+        {
+          "label": "§38.56",
+          "label_en": "§38.56",
+          "href": "../zh/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html",
+          "href_en": "../en/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html"
+        },
+        {
+          "label": "A214",
+          "label_en": "A214",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
     },
     {
       "id": "formula42-bare-coproduct-and-staircase-sandbox",
