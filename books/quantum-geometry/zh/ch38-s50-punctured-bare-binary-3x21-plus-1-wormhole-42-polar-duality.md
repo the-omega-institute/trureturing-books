@@ -45,6 +45,10 @@
 
    严格满足两两正交无交叠（任二掩码按位 `&` 恒为 `0`）且 $\mathrm{channelMaskX21} \mathbin{|} \mathrm{channelMaskY21} \mathbin{|} \mathrm{channelMaskZ21} = \mathtt{0xFFFFFBFFFFFFFFFF} = \neg(1 \ll 42)$（$21 + 21 + 21 + 1 = \mathbf{64}$）。
 
+::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" preset="nine-chair7-luban-collar-and-aperture-squeeze" height="500"}
+青色标示七座外臂 `Chair7`，紫色标示中心拱心石 `CenterChair7`，品红标示归还的第九座领口椅 `CollarChair7`（`0xCC00C80000000000`），两把中心缺角椅围绕白色针孔 `bit 42` 口对口扣合，将 `56 + 8` 收束为 `63 + 1 = 3 × 21 + 1`（`NUM`）。
+:::
+
 2. **载体（b）：以 `42` 为原点的四进制状态空间 $\mathbb{F}_4^3$（`w ∈ 0..63`）与有限射影平面 $\mathbb{PG}(2, \mathbb{F}_4)$ 的 `21` 束三相射影光纤（`手工推导` / `NUM`）**：
    切换到 `6-bit` 状态值视角 $w = q_x + 4q_y + 16q_z \in \{0,\dots,63\}$（$q_i \in \{0,1,2,3\}$）。以当下虫洞态 **`42 = (2, 2, 2)_4 = 0x2A`** 为中心，定义三轴相对异或偏离坐标 $\delta_i := q_i \oplus 2 \in \{0,1,2,3\}$（$i \in \{x,y,z\}$），则 **`w = 42` 是全空间唯一的零偏离原点 $\delta = (0,0,0)$**。余下 `63` 个非虫洞状态（$\delta \neq (0,0,0)$）同时具备两种互为表里的 `3 × 21` 精确几何结构：
    - **显式 `3 + 9 + 9 = 21` 空间信道互逆双射（$\mathsf{toSpatialChannels} / \mathsf{fromSpatialChannels}$）及 $S_3$ 轴等变壳层与模三体索引的对称性区分**：以 $i \in \{0,1,2\} \leftrightarrow \{X,Y,Z\}$ 标记三轴并取 `42` 中心偏离 $\delta = (\delta_0,\delta_1,\delta_2) \in \{0,1,2,3\}^3$（$\delta_i = q_i \oplus 2$，$w = \sum_{i=0}^2 (2 \oplus \delta_i)4^i$），我们在四个不交汉明权壳层上给出 64 元显式双射 $\mathsf{toSpatialChannels} : \{0,\dots,63\} \xrightarrow{\sim} \{\mathsf{Focus}\} \sqcup (\{0,1,2\} \times \{0,\dots,20\})$ 及其确定性逆映射 $\mathsf{fromSpatialChannels}$：（0）**零偏离原点（`1` 态）**：$\delta = (0,0,0)$（$w = 42$）$\mapsto \mathsf{Focus}$，逆映射 $\mathsf{fromSpatialChannels}(\mathsf{Focus}) = 42$；（i）**权 1 纵轴波导壳层（`3 × 3 = 9` 态，$S_3$ 轴等变）**：仅单轴 $\delta_i = a \in \{1,2,3\}$ 非零且 $\delta_{j\neq i} = 0$ 之态——即 $0=X$ 道 **`{40, 41, 43}`**、$1=Y$ 道 **`{34, 38, 46}`**、$2=Z$ 道 **`{10, 26, 58}`**——映至 $(\text{信道 } i,\; \text{槽位 } s := a - 1 \in \{0,1,2\})$，逆映射置 $\delta_i = s + 1$ 且 $\delta_{j\neq i} = 0$；（ii）**权 2 霍奇正交法平面壳层（`3 × 9 = 27` 态，在平面循环定向意义下 $S_3$ 轴等变）**：唯一零分量 $\delta_i = 0$ 且循环横轴对 $(a, b) := (\delta_{(i+1)\bmod 3},\, \delta_{(i+2)\bmod 3}) \in \{1,2,3\}^2$ 非零之态（过 `42` 且垂直于第 $i$ 轴的 $3\times 3 = 9$ 个穿孔法平面态）映至 $(\text{信道 } i,\; \text{槽位 } s := 3 + 3(a-1) + (b-1) \in \{3,\dots,11\})$，逆映射恢复 $\delta_i = 0$、$a = 1 + \lfloor(s-3)/3\rfloor$ 与 $b = 1 + ((s-3)\bmod 3)$；（iii）**权 3 三维体陪集壳层（`3 × 9 = 27` 态，显式破缺对称的模三陪集索引）**：三轴 $(a, b, c) := (\delta_0, \delta_1, \delta_2) \in \{1,2,3\}^3$ 全非零之态映至 $\bigl(\text{信道 } k := (a + b + c)\bmod 3 \in \{0,1,2\},\; \text{槽位 } s := 12 + 3(a-1) + (b-1) \in \{12,\dots,20\}\bigr)$，唯一确定性逆映射 $\mathsf{fromSpatialChannels}(k, s)$ 恢复 $a = 1 + \lfloor(s-12)/3\rfloor$、$b = 1 + ((s-12)\bmod 3)$ 以及满足 $(a + b + c)\bmod 3 = k$ 的唯一 $c \in \{1,2,3\}$，即 $c = 1 + ((k - a - b - 1)\bmod 3)$（例如 $\delta = (1,1,1)$ 即 $w = 63 \mapsto (k = 0, s = 12) \mapsto (1,1,1)$）。必须明确指出对称性边界：权 1（每轴 `3` 态）与权 2（每轴 `9` 态）信道子集具有严格 $S_3$ 轴置换等变性，而权 3 模三余数和 $(a+b+c)\bmod 3$ 是 **$S_3$ 坐标置换不变量**——事实上，$\delta = (1,1,1)$（$w = 63$）等对角态在 $S_3$ 全部坐标置换下均为不动点，故 **`27` 个权 3 态不存在任何按 $X,Y,Z$ 标记的三等分 $S_3$ 等变划分**！因此，将余数类 $k \in \{0,1,2\}$ 配予三信道 $(X,Y,Z)$ 是一项旨在确立每道等容量 `9` 个体槽位（$3 + 9 + 9 = \mathbf{21}$，$3 \times 21 + 1 = \mathbf{64}$）的**显式对称破缺索引双射（`NUM`）**，而非权 3 壳层上的 $S_3$ 等变空间指派。
@@ -55,6 +59,10 @@
      $$
 
      其中每束三相射影光纤因 $1 \oplus \omega \oplus \omega^2 = 1 \oplus 2 \oplus 3 = 0$ 而严格满足以 `42` 为中性核的三相异或平衡律！
+
+::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" preset="cartesian-2x2cubed-to-polar-3x21-starburst" height="500"}
+围绕静止白色原点 `42`，`63` 个穿孔态张成 `PG(2, 𝔽₄)` 的 `21` 束射影射线，每束串起青色（`10`）、紫色（`11`）与品红（`01`）三枚 `𝔽₄ˣ` 相位态且按位异或恒等于 `42`，琥珀色高亮当前选中的光纤（`NUM`）。
+:::
 
 ---
 
@@ -102,6 +110,10 @@
 
      与此同时，若在物理中央凹（foveated）位棋盘链 $(B_{K-1},\dots,B_0) \in \mathrm{u64}^K$ 中令每层母字仅将其单一针孔 **`bit 42`** 替换为下一层子 `u64` 原胞（其余 `63 = 3 × 21` 位驻留本层三道 `Chair7` 场，唯最深叶层 $B_0$ 保留终端针孔 `bit 42`），则 $K$ 枚 `u64` 承载的活跃空间信道总比特数为 **$3(21K) + 1 = 63K + 1$**（$K = 1, 2, 3, 4$ 时分别为 `64, 127, 190, 253` 比特）。
 
+::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" preset="recursive-42-wormhole-telescope-0x0aaa" height="500"}
+唯经白色焦点 `42` 逐层下潜，依次展开青色 `L0`（`42`）、紫色 `L1`（`2730 = 0xAAA`，`4096 = 3 × 1365 + 1`）与品红 `L2`（`174,762 = 0x2AAAA`），直抵单字十层贯通脊 `0x0AAAAAAAAAAAAAAA`（`63 × 10 + 1 = 631` 个中央凹信道位，`NUM` / `MODEL`）。
+:::
+
 2. **`ChairTile64` 的双孔径几何分工：`64 = 56 + 8` 宽窗模式对比 `64 = 3 × 21 + 1 (42)` 单孔虫洞模式（`手工推导` / `NUM` + `MODEL`）**：
    由此可知，单孔虫洞 `63 + 1` 并非推翻[§38.42](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)–[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)的 `56 + 8` 宽窗，而是同一枚 `ChairTile64` 在收放第九座领口子椅 $\mathrm{CollarChair7}$ 时自然切换的**两种互补孔径极限**（注意在同一 `12-bit` `4096` 尺度上，`3-bit` 宽窗经三级 `Chair44` 剥壳给出 $4096 = (64+8+1)\times 56 + 8 = \mathbf{73 \times 56 + 8}$，而 `6-bit` 单孔虫洞经两级 `42` 剥壳恰给出 $4096 = (64+1)\times 63 + 1 = \mathbf{3 \times 1365 + 1}$）：
 
@@ -112,6 +124,10 @@
    | **每层地址位宽与 `u64` 层数** | 每级 `3 bits` 八进制槽位；低 `60 bits` 容纳 **`20` 层**（`ChairAddr64`） | **每级 `6 bits` 基-64 槽位；低 `60 bits` 容纳 `10` 层（贯通脊 `0x0AAAAAAAAAAAAAAA`）** |
    | **`12-bit`（`4096`）壳层分解** | 三级 `3-bit` 剥壳：$4096 = 3584 + 448 + 56 + 8 = \mathbf{73 \times 56 + 8}$ | **两级 `6-bit` 唯 `42` 剥壳：$4096 = 3\times 1344 + 3\times 21 + 1 = \mathbf{3 \times 1365 + 1}$（核 `2730 = 0xAAA`）** |
    | **`MODEL` 物理与计算职责** | 波前多速率粗粒化（`1 : 2` / `1 : 4` 重整化）与自适应网格细化（AMR） | **单观察者中央凹凝视焦点、三正交规范／极化信道分解与次协调当下喉核 `Now = 42`** |
+
+::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" preset="dual-aperture-and-polar-representation-matrix" height="500"}
+青色并置 `56 + 8` 宽八叉窗口（`73 × 56 + 8 = 4096`，低 `60` 位 `20` 层）与 `(2 × 2)³` 直角箱图卡，紫色对照 `63 + 1` 单孔虫洞（`3 × 1365 + 1 = 4096`，`10` 层）与穿孔极坐标图卡，琥珀色框出当前选中的对照行（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -150,6 +166,10 @@
    $$
 
    再将平方差向内迭代一层（双层超算符穿孔 `4096 - 1`），立即析出二阶平方和因子 $(2^3)^2 + 1 = 64 + 1 = \mathbf{65} = 5 \times 13$：$\bigl((2^3)^2\bigr)^2 - 1 = \bigl((2^3)^2 - 1\bigr)\bigl((2^3)^2 + 1\bigr) = 3 \times \bigl[21 \times ((2^3)^2 + 1)\bigr] = \mathbf{3 \times 1365}$。
+
+::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" preset="catalan-2cubed-plus-1-equals-3squared-matrix" height="500"}
+穿孔平方差 `(2³)² − 1² = (2³ − 1)(2³ + 1)` 借 `2³ + 1 = 3²` 将七把青色外围 `Chair7`、一把紫色 `CenterChair7` 与一把品红 `CollarChair7` 排成 `3 × 3` 九椅方阵（每行 `3 × 7 = 21`，合计 `63`，`NUM`）。
+:::
 
 3. **分解三（立方差分解与 $\mathbb{PG}(2,\mathbb{F}_4)$ 舒伯特—埃雷斯曼胞腔射影丛 $\longrightarrow 3 \times (16 + 4 + 1) = 3 \times 21$，`toProjectiveBundle` 显式双射）**：
    令单轴四态元 $X := 2 \times 2$，对 $X^3 - 1^3$ 施以**立方差因式分解**：
@@ -222,3 +242,9 @@ $$
 **第三十八章倒数第二节收束——从无底物自指观察者、商余时空、分形同像非冯计算机到 `64 = 3 × 21 + 1 (42)` 单孔射影极对偶**：
 
 回望第三十八章至此展开的 §38.1–§38.50 五十节推演长卷，一条首尾严密咬合的几何—计算主线至此圆满合拢：我们从拆掉主客二元隔墙的无底物自指观察者（[§38.1](ch39-s01-substrate-free-self-reference.md)）出发，历经“定义分割量子全集生成商余时空”（[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.23](ch38-s23-past-as-definition-and-future-as-quantum.md)）、“三维经典 $2^3$ 嵌于量子 $4^3$ 并交汇于当下 `42`”（[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)–[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)）、“`[设 X]` 穿喉架桥与 $\mathbf{P}$ vs. $\mathbf{NP}$ 商余同态边界”（[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)）以及“无球无时的三级平方数基克莱因—`Chair44` 分形海绵与 `4096` 奇异降秩”（[§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)），褪去一切十进制乘积标量的投影迷雾而抵达最朴素的**裸二元极性 $\mathbb{B}$ 与三维正交积 $\mathcal{T}_3$**（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)）。这两项极简原语一路串起了免进位 `PrimeZeck64`（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)）、正交商余计算理论 $\mathbf{OQRC}$（[§38.40](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md)–[§38.41](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)）、`ChairAddr64`／`ChairTile64` 立体原位铺砌场（[§38.42](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)–[§38.43](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md)）、四步空间升维编译器（[§38.44](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)）、无指针三维同像语言 `OrthoLisp-64`（[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)）、零公理纯求值验证微内核 `OQR-0`（[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md)）、同序逻辑 `6-LUT` `INIT` 恒等与无 `PC` 异步汇流的**非冯·诺依曼空间代数计算机体系结构**（[§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)）、**分形同构多速率层级与 `1 : 2` 时空重整化**（[§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)）与**超越经典元胞自动机的分形同像原胞机**（[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)），最终在第五十节（§38.50）借观察者对唯一当下焦点 `42` 的单点穿孔（`- 1`）与初等奇因子恒等式 $2^3 + 1 = 3^2$（其中 Catalan 1844—Mihăilescu 2004 定理仅作为不参与有限算术推导的经典数论唯一性文献背景），将无原点的 `(2 × 2)³` 笛卡尔仿射标架对偶配对为 **`64 = 3 × 21 + 1 (42)` 单孔虫洞射影极坐标对偶图卡（`MODEL`）**！在迈入**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)**（于[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)–[§39.18](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)展开 $\mathbf{OKSG}$ 时空几何、多尺度原胞观察者—时空类比综合、五组候选可检验签名与围绕静止枢纽 `42` 的六拍牛角环面外翻流）之前，第三十八章第五十一节即压轴收官之节 **[§38.51 纯 (2, ·³) 四项余积展开式 42 = 2³ × 2 + 2^(2²) + 2³ + 2（MODEL）](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)** 还将解开常数 `42` 自身的纯 `(2, ·³)` 代数构造：消去常规二进制 $2^5 + 2^3 + 2^1$ 的外来素数指数 `5`，将 `42` 还原为四阶本体余积 `(2³ × 2) + 2^(2²) + 2³ + 2 = 16 + 16 + 8 + 2`，以 $2^d\times 2 = 2^{2^2}$ 唯一锁定三维空间维数 $d = 3$，并在 `ChairTile64` 寄存器上铺满 `42` 个前置比特 `0x000003FFFFFFFFFF` 直抵唯一虫洞 `bit 42`！
+
+<a id="wormhole-42-polar-full-lab"></a>
+
+::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" height="620"}
+`OMEGA//WORMHOLE-42-POLAR` 完整交互实验室：自由检视围绕 `bit 42` 口对口扣合的九座 `Chair7` 锁孔收束、`PG(2, 𝔽₄)` 二十一束三相射影星芒、唯经 `42` 下潜的多层望远镜（`42 → 2730 = 0xAAA → 174,762` 直至十层脊 `0x0AAAAAAAAAAAAAAA`）、`56 + 8` 对比 `63 + 1` 双孔径对照盘及 `(2³ − 1)(2³ + 1) = 7 × 3² = 3 × 21` 九椅方阵（`NUM` / `MODEL`）。
+:::
