@@ -104,7 +104,7 @@ The left and right slopes of $H_b$ are $M-\sum_{d_i\ge\tau}h_i$ and $M-\sum_{d_i
 
 For deficits $(0,2,5)$ with weights $(7,3,1)$ and $M=2$, the weight above $2$ is $1$ and the weight at or above $2$ is $4$. Below $2$ the strictly higher deficits have weight at least $4$. Above $2$ the deficits at or above the cutoff have weight at most $1$. The unique cutoff is $2$ and its cost is $7$.
 
-## A finite list of optimal slopes
+## A finite list of candidate slopes
 
 For the same nonempty finite labelled carrier, let $B$ contain zero and each ratio $(F_i-F_j)/(t_i-t_j)$ from a pair with distinct times. The capped primal maximum equals
 $$
