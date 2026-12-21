@@ -14,13 +14,14 @@ const neighbours = p => axes.flatMap(a => [-1, 1].map(s => p.map((v, j) => j ===
 const delta = [1, 4, 16];
 const faces = axes.map(a => mask(sites.filter(i => xyz(i)[a] === 0)));
 const full = (1n << 64n) - 1n;
+function along(w, a) {
+  const d = BigInt(delta[a]);
+  return (((w << d) & ~faces[a]) | ((w & ~faces[a]) >> d)) & full;
+}
 function stepChair64(w) {
   let next = w;
-  for (const a of axes) {
-    const d = BigInt(delta[a]);
-    next |= ((w << d) & ~faces[a]) | ((w & ~faces[a]) >> d);
-  }
-  return next & full;
+  for (const a of axes) next |= along(w, a);
+  return next;
 }
 const fronts = [1n];
 for (let i = 0; i < 3; i++) fronts.push(stepChair64(fronts[i]));
@@ -31,24 +32,33 @@ const even = offset.map(i => 2 * i);
 const deposit = (byte, ids) => mask(ids.filter((_, k) => byte & (1 << k)));
 const extract = (w, ids) => sum(ids.map((i, k) => bit(w, i) << k));
 const twice = w => stepChair64(stepChair64(w));
+const coarsen = w => sum(group.map((m, k) => Number((w & m) === m) << k));
+const inflate = byte => group.reduce((w, m, k) => byte & (1 << k) ? w | m : w, 0n);
 const trials = range(256).map(byte => {
   const parent = deposit(byte, portal);
-  const inflated = group.reduce((w, m, k) => byte & (1 << k) ? w | m : w, 0n);
+  const inflated = inflate(byte);
   const child = twice(inflated);
-  const coarse = sum(group.map((m, k) => Number((child & m) === m) << k));
+  const coarse = coarsen(child);
   const cube = sum(corners.map(k => Number([k, k ^ 1, k ^ 2, k ^ 4].some(j => byte & (1 << j))) << k));
   const lift = deposit(byte, even);
-  return { byte, roundtrip: extract(parent, portal), parent: extract(stepChair64(parent), portal), coarse,
+  return { byte, inflated, section: coarsen(inflated), childWindow: extract(inflated, portal),
+    roundtrip: extract(parent, portal), parent: extract(stepChair64(parent), portal), coarse,
     lifted: extract(lift, even), sample: extract(twice(lift), even), cube };
 });
-const hits = trials.filter(t => t.roundtrip === t.byte && t.parent === t.coarse).length;
+const hits = trials.filter(t => t.roundtrip === t.byte && t.section === t.byte && t.parent === t.coarse && t.coarse === t.cube).length;
 const evenHits = trials.filter(t => t.lifted === t.byte && t.sample === t.cube).length;
+const defectWord = 0x330032n;
+const defect = { macro: trials[coarsen(defectWord)].parent, micro: coarsen(twice(defectWord)) };
 
 function fold(word) {
   const counts = offset.map(i => sum(offset.map(j => bit(word, i + 2 * j))));
   const parity = sum(counts.map((c, i) => (c % 2) << i));
-  const mass = sum(counts) - occupied(BigInt(parity)).length;
-  return { word: hex(word, mass === 8 ? 16 : 1), counts, parity, mass, rate: 9 / (1 + mass) };
+  const loss = sum(counts) - occupied(BigInt(parity)).length;
+  const any = sum(group.map((m, k) => Number((word & m) !== 0n) << k));
+  const all = coarsen(word);
+  const mass = occupied(BigInt(any ^ all)).length;
+  const rate = Math.floor(9 / (1 + mass));
+  return { word: hex(word, mass === 8 ? 16 : 1), counts, parity, loss, any, all, mass, rate };
 }
 const samples = [0n, 0x101n, 0x0000050500000505n].map(fold);
 const centre = [1, 1, 1], star = [centre, ...neighbours(centre)];
@@ -95,9 +105,14 @@ function measure(stage, window) {
 const observer = w => ((w >> 3) & 1) | ((w >> 6) & 2) | ((w >> 9) & 4);
 const fibers = corners.map(() => 0);
 for (const w of range(4096)) fibers[observer(w)]++;
-const excite = w => w | ((w << 1n) & (w << 2n) & mask(sites.filter(i => i % 4 >= 2)));
-const tagged = 3n | 8n;
-const feedback = [3n, tagged, excite(tagged & 7n)].map(w => hex(w));
+// Two distinct axes generate the missing axis. Spatial neighbours use a separate stencil.
+const triads = corners.map(w => (w & (w - 1)) ? 7 : w);
+const tagged = 3 | 8;
+const feedback = [3, tagged, triads[tagged & 7]].map(w => hex(w));
+const rowTargets = mask(sites.filter(i => i % 4 >= 2));
+const rowStencil = [1n, 3n, 7n, 12n].map(w => w | ((w << 1n) & (w << 2n) & rowTargets));
+const wall = 0x00F000F000D000F0n;
+const dilated = axes.reduce((w, a) => (w | along(w, a)) & ~wall, 7n);
 const negate = i => sum(xyz(i).map((d, a) => (3 - 2 * (d % 2) - (d >> 1)) << (2 * a)));
 const fixed = sites.filter(i => negate(i) === i);
 const classical = fixed.filter(i => diagonal.includes(i));
@@ -131,11 +146,11 @@ const $ = id => document.getElementById(id);
 const stage = $('stage');
 const sc = kit.solid(stage, { canvas: $('cv'), radius: 0.45, cy: 0.535, wheel: false, onChange: () => paint() });
 const state = { card: 0, t: 0, byte: 42, step: 3, level: 2, order: 0, topic: 0, row: 0 };
-const scale = () => Math.round(state.t);
+const scale = () => -Math.round(state.t);
 const pulse = () => Math.round(Math.min(6, state.t));
 const rankStep = () => Math.max(0, Math.round(state.t) - 6);
 const clockTime = () => Math.min(4, state.t);
-const unit = k => k ? '1/' + 2 ** k : '1';
+const unit = k => k ? '1/' + 2 ** -k : '1';
 const signed = n => (n > 0 ? '+' : '') + n;
 const selectedRay = () => wells[state.level].rays[1];
 
@@ -166,14 +181,14 @@ function drawNested() {
   const { t, step, byte } = state;
   const progress = smooth(t % 1);
   const scaleFactor = 2 ** progress;
-  function tile(origin, size, depth) {
+  function tile(origin, size, depth, windowByte, word) {
     const spacing = 0.30 * size;
     const point = i => add(origin, xyz(i).map(x => (x - 1.5 + (x < 2 ? -0.19 : 0.19)) * spacing));
     const door = add(origin, [1, 1, 1].map(() => spacing * 1.48));
     for (const i of sites) {
       if (portal.includes(i)) continue;
       const relative = depth - Math.round(progress);
-      const color = relative < 0 ? 'faint' : relative ? (relative === 1 ? 'violet' : 'magenta') :
+      const color = relative < 0 ? 'faint' : relative ? (bit(word, i) ? 'violet' : 'faint') :
         bit(fronts[step], i) ? 'cyan' : 'blue';
       const mesh = meshes[color] ??= { vertices: [], faces: [] };
       crystal(mesh, point(i), spacing * (color === 'cyan' ? 0.31 : 0.23));
@@ -188,20 +203,23 @@ function drawNested() {
     }
     const nodes = cage(door, 1.05 * spacing, P.magenta, 0.95, depth ? 1.3 : 2.3);
     nodes.forEach((p, i) => {
-      const lit = byte & (1 << i);
+      const lit = windowByte & (1 << i);
       sc.bead(p, { color: lit ? P.magenta : P.sigma, r: (lit ? 6 : 3.1) * size });
     });
-    if (depth < 2 + Math.round(progress)) tile(door, size * 0.5, depth + 1);
+    if (depth < 2 + Math.round(progress)) {
+      const child = trials[windowByte];
+      tile(door, size * 0.5, depth + 1, child.childWindow, child.inflated);
+    }
     if (depth === Math.round(progress)) {
       const plane = [step, step * 4, step * 16].map(point);
       sc.fan(plane, { fill: P.cyan, alpha: 0.24, color: P.cyan, width: 2 });
       sc.arrow(point(0), point(step), { color: P.amber, width: 3, headSize: 10 });
       const short = sc.H < 340;
       sc.tag('front', point(step), 'x = ' + reach[step], 'num backed c-cy', short ? { dx: 48, dy: 4 } : { dy: sc.H < 380 ? 20 : 31 });
-      sc.tag('door', nodes[7], 'L' + (scale() + 1), 'num backed c-mg', short ? { dx: 34 } : { dy: -32 });
+      sc.tag('door', nodes[7], 'L' + (scale() - 1), 'num backed c-mg', short ? { dx: 34 } : { dy: -32 });
     }
   }
-  tile(axes.map(() => -0.1 - 0.444 * scaleFactor * progress), scaleFactor, 0);
+  tile(axes.map(() => -0.1 - 0.444 * scaleFactor * progress), scaleFactor, 0, byte, fronts[step]);
   for (const [name, mesh] of Object.entries(meshes)) {
     sc.poly(name, mesh, { color: P[name], alpha: name === 'faint' ? 0.12 : name === 'blue' ? 0.52 : 0.91, edges: P[name] });
   }
@@ -312,7 +330,7 @@ function drawLoop() {
   for (const sign of [-1, 1]) {
     const a = Math.PI * 1.5 + sign * (1 - t) * 2.2;
     const p = throat(a, 0);
-    sc.bead(p, { color: sign < 0 ? P.magenta : P.cyan, r: 8 });
+    sc.bead(p, { color: P.magenta, r: 8 });
     if (t < 0.86) sc.tag('chart' + sign, p, sign < 0 ? 'IR' : 'UV', 'num backed', { dy: -17 });
   }
   if (t >= 0.86) sc.tag('joint', throat(1.5 * Math.PI, 0), 'IR ≡ UV', 'num backed', { dx: 46, dy: -8 });
@@ -416,7 +434,7 @@ function content() {
   const { card, step, byte, level, order, topic, row } = state;
   const k = scale(), trial = trials[byte], { field } = wells[level], s = samples[level], sample = selectedRay();
   const h = pulse(), w = rankStep(), m = measure(h, w), col = column();
-  const speed = reach[step] * 2 ** -k / (step * 2 ** -k);
+  const speed = reach[step] * 2 ** k / (step * 2 ** k);
   const sign = signed((order ? xz : zx)[1]);
   const chart = topic & 1 ? uv : ir;
   const view = [
@@ -442,14 +460,14 @@ function content() {
       legend: [['cy', L('波前', 'Wave') + ' +X'], ['vi', L('势阱', 'Well')], ['mg', '(1,1,1)']],
       rows: [
         [L('体积分与外通量', 'Volume and flux'), field.volume + ' = ' + field.boundary],
-        [L('折叠质量', 'Lost in fold'), s.mass], [L('固有时钟', 'Local ticks'), s.rate + ' / 9'],
+        [L('折叠损失', 'Lost in fold'), s.loss], [L('固有时钟', 'Local ticks'), s.rate + ' / 9'],
         [L('势的三层', 'Potential'), field.values.join(' · ')],
         [L('中心与六臂', 'Centre and arms'), field.laplacian[0] + ' + 6×' + field.laplacian[1]],
         [L('四拍后相位', 'Phase after four ticks'), sample.map(r => r.phase).join(' · '), 'wide'],
         [L('通行时间', 'Transit times'), sample.map(r => r.transit).join(' · '), 'wide']
       ],
       detail: s.word + ' · ' + L('同一地址的两个亮点在折叠时抵消。', 'Pairs at the same folded address cancel.'),
-      numeric: L('钟速 = 9/(1 + ρ)。四条光路均取 z = 1。', 'Rate = 9/(1 + ρ). All four rays use z = 1.'),
+      numeric: L('钟速 = ⌊9/(1 + ρ)⌋。四条光路均取 z = 1。', 'Rate = ⌊9/(1 + ρ)⌋. All four rays use z = 1.'),
       model: L('波前在中心附近落后。曲面连接离散相位，示意引力偏折。', 'The front lags near the core. A surface through the sampled phases illustrates bending.')
     },
     {
@@ -460,7 +478,7 @@ function content() {
         [L('读出维数', 'Dimensions retained'), m.rank + ' / 64'],
         [L('对角极点', 'Poles'), diagonal.length], [L('相干通道', 'Coherences'), 64 - diagonal.length],
         [L('脉冲能量', 'Pulse energy'), energies[h] + ' × ‖ψ‖²'], [L('槽 1 的符号', 'Slot 1'), sign],
-        [L('交换子', 'Commutator'), residual[1]], [L('再次投影', 'Repeat'), norm(m.poles) === norm(m.repeated) ? 'Π² = Π' : 'Π² ≠ Π']
+        [L('交换子', 'Commutator'), residual[1]], [L('再次投影', 'Repeat'), m.poles.every((x, i) => x === m.repeated[i]) ? 'Π² = Π' : 'Π² ≠ Π']
       ],
       detail: L('从槽 21 发出脉冲。每轮把一对振幅换成和与差。另用 |0⟩ 比较运算次序。', 'A pulse starts at slot 21. Each stage replaces pairs by sums and differences. A separate |0⟩ probe compares operator order.'),
       numeric: '‖H⁶ψ‖² = ' + energies[6] + ' ‖ψ‖² · [Z₀,X₀]₁ = ' + residual[1],
@@ -511,6 +529,7 @@ const scenes = [
   { max: 4, still: 4, note: ['沿列比较速度、通量、投影和自指不动点。', 'Compare speed, flux, projection and a fixed point down the last column.'] }
 ];
 function controls() {
+  const focused = $('actions').contains(document.activeElement) && document.activeElement.id;
   const buttons = [];
   function button(id, label, act, pressed) {
     const b = document.createElement('button');
@@ -544,6 +563,7 @@ function controls() {
     button('loop', L('绕行', 'Orbit'), () => { seek(0); clock.play(); });
   }
   $('actions').replaceChildren(...buttons);
+  if (focused) buttons.find(b => b.id === focused)?.focus({ preventScroll: true });
   $('extra').hidden = state.card !== 0;
   TRV.hudFit();
 }
@@ -568,7 +588,7 @@ function measureTo(target) {
 }
 const clock = kit.clock({
   range: $('lam'), play: $('play'), label: $('tau'), step: 1, rate: 1,
-  format: (t, max) => ['k', 't', 'H / Π', 'L', L('列', 'Axis')][state.card] + ' ' +
+  format: (t, max) => ['−k', 't', 'H / Π', 'L', L('列', 'Axis')][state.card] + ' ' +
     (state.card === 4 ? Math.round(t) + 1 : Math.round(t)) + ' / ' + (state.card === 4 ? max + 1 : max),
   onChange(t, c) { if (c.playing) transition?.cancel(); state.t = t; sc.refresh(); paint(); }
 });
@@ -595,6 +615,16 @@ $('byte').oninput = e => { state.byte = Number(e.target.value); sc.refresh(); pa
 $('rew').onclick = () => seek(0);
 $('axiomCommit').textContent = $('drawer').querySelector('[data-lean-gid]').href.match(/\/blob\/([0-9a-f]{40})\//)?.[1] || '';
 TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+$('drawer').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const first = $('closeInfo'), last = $('drawer').querySelector('.basis .lean:last-child a');
+  if (e.target === (e.shiftKey ? first : last)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
+});
+$('defect').textContent = hex(defectWord) + ' → ' + hex(defect.micro) + ' ≠ ' + hex(defect.macro, 2);
+$('closure').textContent = 'R×(7) = ' + triads[7] + ' · row(7) = ' + hex(rowStencil[2]) + ' · XYZ(7) = ' + hex(dilated, 16);
 TRV.onLang(() => { controls(); paint(); });
 cards.pick(cards.initial(ids[0]));
 window.TRV_THUMB = () => { cards.pick(cards.initial(ids[0])); paint.now(); };
@@ -605,7 +635,8 @@ window.NESTED_DEBUG = Object.freeze({
       selected: trials[state.byte], sign: (state.order ? xz : zx)[1], column: column() });
   },
   get audit() {
-    return structuredClone({ portal, diagonal, reach, fronts, trials, hits, evenHits, samples, verification,
+    return structuredClone({ portal, diagonal, reach, fronts, trials, hits, evenHits, defect, samples, single: fold(1n), verification,
+      triads, rowStencil, dilated,
       waves, energies, residual, zx, xz, fixed, classical, ir, uv, motifs, timeless, next: zoom(timeless),
       feedback, fibers, observerMap: range(4096).map(observer), arc: [-0.39, 0, 0.39].map(v =>
         [0, 1e-5, TAU - 1e-5, TAU].map(u => throat(u, v))) });

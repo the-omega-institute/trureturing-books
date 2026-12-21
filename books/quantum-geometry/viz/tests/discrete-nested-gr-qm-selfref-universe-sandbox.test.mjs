@@ -38,6 +38,16 @@ const hero = () => page.locator('#readouts .key dd').innerText();
 await T.goto(book, id, '?lang=en');
 await settle(page);
 const audit = await page.evaluate(() => NESTED_DEBUG.audit);
+const focused = sel => page.locator(sel).evaluate(el => el === document.activeElement);
+await page.focus('#infoBtn');
+await page.keyboard.press('Enter');
+check('keyboard opens drawer on close button', await focused('#closeInfo'));
+await page.keyboard.press('Shift+Tab');
+check('reverse Tab wraps to last declaration', await focused('#drawer .basis .lean:last-child a'));
+await page.keyboard.press('Tab');
+check('Tab wraps to drawer close', await focused('#closeInfo'));
+await page.keyboard.press('Escape');
+check('drawer restores opener', await focused('#infoBtn'));
 const lock = readLock();
 for (const lang of ['zh', 'en']) {
   const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
@@ -94,14 +104,21 @@ for (const t of [1, 2, 3]) {
 for (const k of [0, 1, 2, 3, 6, 5]) {
   const s = await slide('#lam', k);
   const units = await page.locator('#readouts dd').allTextContents();
-  check('same units after scale change to ' + k, s.k === k && units[0] === 'c = 1' &&
+  check('same units after scale change to ' + k, s.k === -k && (await page.innerText('#stageSub')).startsWith('L' + (-k) + ' ·') &&
+    units[0] === 'c = 1' &&
     units[1] === (k ? '1/' + 2 ** k : '1') && units[1] === units[2]);
 }
 check('two exhaustive counts', audit.hits === 256 && audit.evenHits === 256 && audit.trials.length === 256);
+check('missing bit breaks commutation', equal(audit.defect, { macro: 0, micro: 23 }));
 for (const byte of seq(256)) {
   const seeds = corners.filter(i => byte & (1 << i));
   const expected = sum(corners.filter(i => seeds.some(j => count(i ^ j) <= 1)).map(i => 2 ** i));
   const t = audit.trials[byte];
+  const inflated = sites.reduce((w, i) => {
+    const [x,y,z] = coords(i).map(v => Number(v >= 2));
+    return seeds.includes(x + 2*y + 4*z) ? w | (1n << BigInt(i)) : w;
+  }, 0n);
+  check('child section ' + byte, t.inflated === inflated && t.section === byte);
   check('broadcast AND and even sampling agree with Hamming ball for byte ' + byte,
     t.byte === byte && t.roundtrip === byte && t.lifted === byte &&
     [t.parent, t.coarse, t.cube, t.sample].every(w => w === expected));
@@ -109,11 +126,14 @@ for (const byte of seq(256)) {
 for (const b of [0, 1, 85, 255]) {
   const s = await slide('#byte', b);
   check('window input ' + b, s.selected.byte === b && await page.locator('#bits').innerText() === b.toString(2).padStart(8, '0'));
+  check('child portal follows octant 7 for ' + b, s.selected.childWindow === (b & 128 ? 255 : 0));
 }
 
 await pick(1);
 const words = [0n, 257n, 0x50500000505n];
 const masses = [0, 2, 8];
+check('one site distinguishes octant roughness from parity loss',
+  audit.single?.mass === 1 && audit.single.loss === 0 && audit.single.rate === 4);
 for (const level of seq(3)) {
   const s = await click('#mass' + level);
   const { field: f, rays } = s.field;
@@ -124,7 +144,8 @@ for (const level of seq(3)) {
   }
   const sample = audit.samples[level];
   check('folded mass and local rate ' + level, s.level === level && BigInt(sample.word) === words[level] &&
-    sample.parity === parity && sample.mass === count(words[level]) - count(parity) && sample.rate === [9,3,1][level]);
+    sample.parity === parity && sample.loss === count(words[level]) - count(parity) &&
+    sample.any === [0,5,255][level] && sample.all === 0 && sample.mass === masses[level] && sample.rate === [9,3,1][level]);
   const [centre, arm] = [[0,0], [-1,0], [-4,-1]][level];
   const lap = [6 * (arm - centre), ...Array(6).fill(centre - 6 * arm)];
   check('outward flux over 30 exterior edges ' + level, equal(f.laplacian, lap) && f.volume === sum(lap) &&
@@ -143,6 +164,12 @@ check('central phase and transit rows', equal(rays[1].map(r => r.phase), [30,16,
 check('separate Lean potential sample', equal(audit.verification.laplacian, [30,0,0,0,0,0,0]) &&
   audit.verification.volume === 30 && audit.verification.boundary === 30);
 
+await pick(2);
+await page.focus('#order');
+await page.keyboard.press('Enter');
+check('Enter keeps order control focused', await focused('#order') && (await state()).sign === 1);
+await page.keyboard.press('Space');
+check('Space repeats focused action without playback', await focused('#order') && !(await state()).playing && (await state()).sign === -1);
 await pick(2);
 const diag = sites.filter(i => ((i ^ (i >> 1)) & 21) === 0);
 check('diagonal and corner window differ', equal(diag, audit.diagonal) && diag.length === 8 && !equal(diag, audit.portal));
@@ -169,6 +196,9 @@ check('all 4096 observer addresses', audit.observerMap.every((n, w) =>
   n === parseInt(w.toString(2).padStart(12, '0').match(/.{4}/g).map(s => s[0]).join(''), 2)));
 check('eight equal fibres', equal(audit.fibers, Array(8).fill(512)));
 check('tag is removed before excitation', equal(audit.feedback, ['0x3','0xB','0x7']));
+check('axis closure for all eight masks', equal(audit.triads, [0,1,2,7,4,7,7,7]));
+check('row feedback and guarded spatial dilation differ from axis closure',
+  equal(audit.rowStencil, [1n,7n,15n,12n]) && audit.dilated === 0xF000Fn);
 check('Klein fixed set', equal(audit.fixed, sites.filter(i => coords(i).every(d => d === 1 || d === 2))) &&
   !audit.classical.length && audit.fixed.includes(42));
 check('rotate six and complement', audit.timeless === 0x0A95A95A95A95A95n && audit.next === audit.timeless &&
