@@ -30,6 +30,12 @@ async function slide(n) {
 }
 
 await T.goto(book, id, '?lang=en');
+eq('Initial English titles and aria-labels contain no CJK', await page.locator('[title], [aria-label]').evaluateAll(els =>
+  els.flatMap(el => ['title', 'aria-label'].flatMap(name => {
+    const value = el.getAttribute(name) || '';
+    return /[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u.test(value) ? [[el.id || el.tagName, name, value]] : [];
+  }))
+), []);
 await settle(page);
 const data = await page.evaluate(() => {
   const m = INDRA_LIGHT_64_DEBUG;

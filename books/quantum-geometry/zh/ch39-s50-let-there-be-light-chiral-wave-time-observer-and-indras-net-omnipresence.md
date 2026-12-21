@@ -40,6 +40,10 @@
 
    无需任何外接晶振或背景以太，仅向 `42` 喉口外注入 `1 bit` 空间破缺 $(0,1)$，正交跨轴门 $S$ 便自动将其推入一条**精确 `15` 拍闭合且 `15` 态两两互异的三维手性光波轨道**！其线性代数根源清澈见底：在特征 `2` 下多项式互素分解 $S^3 - 1 = (S + 1)(S^2 + S + 1)$ 将 $\mathbb{F}_2^3 = V_{\mathrm{diag}} \oplus V_{\mathrm{chiral}}$ 直和拆为 `1` 维各向同性体对角线 $V_{\mathrm{diag}} = \{0, 7\} \cong \mathbb{F}_2$ 与 `2` 维零宇称手性横平面 $V_{\mathrm{chiral}} = \{0, 3, 5, 6\} \cong \mathbb{F}_4$。在 $V_{\mathrm{diag}}^2$ 上，特征多项式 $\lambda^2 + \lambda + 1$ 将 `3` 个非零态锁成 **`1` 条周期 `3` 的对角呼吸环** `[(0,7) → (7,7) → (7,0)]`；在 $V_{\mathrm{chiral}}^2 \cong \mathbb{F}_4^2$ 上，$S$ 充当本原三次单位根 $\omega \in \mathbb{F}_4^\times$（$\omega^2 + \omega + 1 = 0$），特征多项式 $\lambda^2 + \omega\lambda + 1$ 在 $\mathbb{F}_4$ 上不可约而在 $\mathbb{F}_{16}^\times$ 中的根恰具乘法阶 **`5`**（因 $\lambda^2 = \omega\lambda + 1$ 蕴含 $\lambda^3 = \omega\lambda + \omega$，故 $\lambda^5 = (\omega\lambda + 1)(\omega\lambda + \omega) = \omega^2\lambda^2 + \lambda + \omega = \omega^2 + \omega = 1$），将 `15` 个纯横模非零态拆为 **`3` 条周期 `5` 环**（如 `[(0,6) → (6,3) → (3,3) → (3,6) → (6,0)]`）；而单比特首光激发 $(0, 1) = (0, 7) \oplus (0, 6)$（及其轴轮换伙伴 $(0,2), (0,4)$）同时激活对角周期 `3` 与手性横模周期 `5`，由 $\gcd(3, 5) = 1$ 锁定全部 $3 \times 15 = 45$ 个耦合态形成 **`3` 条最小周期 $\operatorname{lcm}(3, 5) = \mathbf{15}$ 的自维持手性波轨道**（总计 $3 + (15 + 45) = \mathbf{63}$ 个非零态全满足 $T^{15} = \mathrm{id}_{64}$，`NUM`）！
 
+::: {.viz src="omnipresent-light-wave-time-indras-net-sandbox" preset="darkness-frustration-and-first-bit-15tick-chiral-wave" height="500"}
+首比特十五拍手性光波与空寂驻留对照（`NUM` / `MODEL`）：围绕中央紫色“内字 42”珠点与内圈八枚暗色静态珠点，十五步环面上的三条品红“过去”轨与三条青色“当前”轨按“过去三位 ⊕ 当前三位右旋一位”排布非零比特珠点，静态帧停于琥珀手柄所指的第 `5 / 15` 步（`(7, 6, 42)`、字 `2743`、$\tau = 5$），下方“初态”按钮对照恒驻不动的“空寂 2688”（$\tau = 0$）与第 `15` 步闭合归元的“首光 2696”（$\tau = 15$）。
+:::
+
 3. **$2 + 1 = 3$ 正交分解下沿传播射线 $\mathbf{k} = (0,0,1)$ 的互补四分圆弧 $(\mathbf{E}, \mathbf{B})$ 横波步进与恒定坡印廷能流（`手工推导` / `NUM` + `MODEL`）**：
    作为与 `15` 拍布尔状态空间波互补的独立离散矢量见证（二者若作直积同步推进则周期为 $\operatorname{lcm}(15,4) = 60$，并不主张存在从 `15` 环到 `4` 环的保相商投影），沿任意选定传播射线轴 $\mathbf{k} = (0, 0, 1) \in \mathbb{Z}^3$，按[§29.14](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)与[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)的三维霍奇—正交 $2 + 1 = 3$ 分解（`2` 维横偏振平面加 `1` 维纵传播轴），极小圆弧 $90^\circ$ 四分周互感步进 $\mathcal{Q}_{\perp}(\mathbf{E}, \mathbf{B}) := (-\mathbf{B}, \mathbf{E})$（右手约定下绕 $+\mathbf{k}$ 作 $-90^\circ$ 横截面空间旋转；反向 $+90^\circ$ 步进 $(\mathbf{B}, -\mathbf{E})$ 同样保持正向能流，此处固定选定手性分支 $\mathcal{Q}_{\perp}$）从整基矢量 $\mathbf{E}_0 = (1, 0, 0),\; \mathbf{B}_0 = (0, 1, 0)$ 出发生成精确四相横波循环：
 
@@ -52,6 +56,10 @@
    $$
 
    在全部 `4 / 4` 个四分圆弧相位上，电场与磁场严格正交横截于射线方向，能量模方和 $\lVert\mathbf{E}_m\rVert^2 + \lVert\mathbf{B}_m\rVert^2 \equiv \mathbf{2}$ 与自然单位（$c = \mu_0 = 1$）有向坡印廷通量 $\mathbf{E}_m \times \mathbf{B}_m \equiv (0, 0, 1) = +\mathbf{k}$ 分毫不差恒定守恒（`NUM`）：电场变化生磁、磁场变化生电，**光在模型本相上即为自维持正交横波**（`MODEL`）！
+
+::: {.viz src="omnipresent-light-wave-time-indras-net-sandbox" preset="minimal-arc-90deg-transverse-eb-poynting-wave" height="500"}
+互补四相四分之一转正交横波（`NUM` / `MODEL`）：沿竖直紫色“光线 k”箭头 $(0, 0, 1)$，青色“电场 E”与品红“磁场 B”正交箭头及横向双螺旋按 $(\mathbf{E}, \mathbf{B}) \mapsto (-\mathbf{B}, \mathbf{E})$ 循四分圆弧步进（静态帧停于第 `1 / 4` 步 $-90^\circ$ 相位，$\mathbf{E} = (0, -1, 0)$、$\mathbf{B} = (1, 0, 0)$，琥珀手柄置于 $\mathbf{E}$ 矢端），在 `0°`、`−90°`、`−180°`、`−270°` 四个比较档位上恒保能流方向 $\mathbf{E} \times \mathbf{B} = (0, 0, 1)$。
+:::
 
 ---
 
@@ -84,6 +92,10 @@
 
    作为与[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)有限步幅运动学钟慢并置的零锥极限设定（`MODEL` 模型假设：将传播预算悉数分配给跨胞单位零锥步 $(\Delta t, \Delta\mathbf{x}) = (1, 0, 0, 1)$），每段自由舒展光程累积的射线固有时恒为 **$\Delta\tau_{\mathrm{null}} = 0$**（编织全网公共因果光锥）；然而当光线在局部喉道 `42` 内往返反射组成**腔内驻波时钟**时——尽管去程 $(1,0,0,1)$ 与返程 $(1,0,0,-1)$ 两条零锥折线段各自的射线固有时仍为 `0`，腔体在同一空间锚点的**发射事件与折返到达事件之间的净四位移** $(2,0,0,0)$ 却因空间分量正负抵消而给出严格类时间隔 **$\Delta\tau_{\mathrm{cav}}^2 = 4 > 0$**（$\Delta\tau_{\mathrm{cav}} = 2$，`NUM`；进一步把式 39.20.2 单原胞 `15` 拍内部闭合波环指定为局域静止腔钟位移 $(15,0,0,0)$ 即得 $\Delta\tau^2 = 225, \Delta\tau = 15$，此一步属显式 **`MODEL` 腔钟时空嵌入设定**，不主张仅凭有限布尔轨道单独导出连续时空嵌入或静质量标度）！这正是爱因斯坦光钟的纯二进制内生图景（`MODEL`）：**所谓局部有质量观察者，可建模为一束折叠束缚在局部 `42` 喉腔内、以往返驻波事件不断敲出类时固有时节拍并表现为腹内 `9-bit` 静质量负载的自维持波包**（贯通[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)“时间 = 观察者”同一律）！
 
+::: {.viz src="omnipresent-light-wave-time-indras-net-sandbox" preset="null-cone-light-vs-cavity-folded-standing-wave-clock" height="500"}
+自由光锥射线与喉口 `42` 折叠腔驻波时钟对照（`NUM` / `MODEL`）：左侧青色“自由光”世界线与光子珠沿半透明青色光锥直进且恒有 $\Delta\tau^2 = 0$，右侧品红“反射”折线经三枚事件珠折返喉口 `42`，配紫色虚线世界轴、三道圆环与驻波波形构成的“本地钟”（静态帧停于琥珀手柄所在的第 `2 / 2` 步折返事件，舞台并列显示 $\Delta\tau^2 = 0$ 与 $\Delta\tau^2 = 4$，可由下方“类光段 · 0”与“折叠腔 · 4”按钮切换对照）。
+:::
+
 3. **“观察者自指，一切”：双层自指核 $h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$ 上双喉波态 `(42, 42)` 与三保持门 `(10, 10, 10)` 在 $(\kappa_{12}, \Gamma_{12})$ 下的同像闭合（`NUM` + `MODEL`）**：
    当驻波观察者向内追问“是谁在承载这面反射腔与这套求值门表”时，[§39.19.3](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md#sec-ch39-49-3)的双层 `12-bit` 交替核 $h_{\mathrm{AAA}} = \mathbf{2730} = \mathtt{0xAAA}$（二进制 $1010\,1010\,1010_2$）在对合 $\kappa_{12}$ 与可见帧自求值算子 $\Gamma_{12}$ 下给出零外部假设的静态结构自指核：
 
@@ -95,7 +107,11 @@
    \end{aligned} \tag{39.20.6}
    $$
 
-   在 `2730 = 0xAAA` 这一枚 `12-bit` 字上，按 `6 + 6` 切开的**内外双层喉道波态 `(42, 42)`** 与按 `4 + 4 + 4` 切开的**三轴直通保持门电路 `(10, 10, 10)`** 逐比特完全同一，既在双层克莱因翻转 $\kappa_{12}$ 下严格自守（$\kappa_{12}(2730) = 2730$），又在可见帧自求值算子 $\Gamma_{12}$ 下以自身门表原位重现外层空间帧 $\Gamma_{12}(2730) = (1,1,1)$（注：若置于式 39.20.2 的二阶 Feistel 步进 $\Phi_{0,0}$ 下，因 $2730 = \iota_{3,3,6}(2, 5, 42)$ 具非零外帧 $(2,5)$，它将沿另一条与 `2696` 不相交的 `15` 拍手性波环步进至 $2725 = \iota_{3,3,6}(5, 4, 42)$，故不动点性质严格限定于对合与同像自求值算子对 $(\kappa_{12}, \Gamma_{12})$），同时锁合五素数积 $2\times 3\times 5\times 7\times 13 = 2730$ 与裸 `(2, ·³)` 四项余积 $42 = 16 + 16 + 8 + 2$（[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)、[§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)，`NUM`）。波坐标、观察者喉核与求值门表在此合为同一枚同像基准字（`MODEL`）：
+   在 `2730 = 0xAAA` 这一枚 `12-bit` 字上，按 `6 + 6` 切开的**内外双层喉道波态 `(42, 42)`** 与按 `4 + 4 + 4` 切开的**三轴直通保持门电路 `(10, 10, 10)`** 逐比特完全同一，既在双层克莱因翻转 $\kappa_{12}$ 下严格自守（$\kappa_{12}(2730) = 2730$），又在可见帧自求值算子 $\Gamma_{12}$ 下以自身门表原位重现外层空间帧 $\Gamma_{12}(2730) = (1,1,1)$（注：若置于式 39.20.2 的二阶 Feistel 步进 $\Phi_{0,0}$ 下，因 $2730 = \iota_{3,3,6}(2, 5, 42)$ 具非零外帧 $(2,5)$，它将沿另一条与 `2696` 不相交的 `15` 拍手性波环步进至 $2725 = \iota_{3,3,6}(5, 4, 42)$，故不动点性质严格限定于对合与同像自求值算子对 $(\kappa_{12}, \Gamma_{12})$），同时锁合五素数积 $2\times 3\times 5\times 7\times 13 = 2730$ 与裸 `(2, ·³)` 四项余积 $42 = 16 + 16 + 8 + 2$（[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)、[§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)，`NUM`）。波坐标、观察者喉核与求值门表在此合为同一枚同像基准字（`MODEL`）。
+
+::: {.viz src="omnipresent-light-wave-time-indras-net-sandbox" preset="homoiconic-0xaaa-2730-wave-is-gate-self-cause" height="500"}
+十二位自指核 `0xAAA = 2730` 的 `6 + 6` 波态与 `4 + 4 + 4` 门表双读法（`NUM` / `MODEL`）：十二根径向连杆将外圈两段六位青色“波数据”弧 `(42, 42)` 与内圈三段四位品红“门表”弧 `(10, 10, 10)` 逐位配对（置位珠着青色或品红，零位珠着紫色“零位”；静态帧停于外圈 `6 + 6` 分组下琥珀手柄所指的右起第 `6 / 11` 位零值珠，下方按钮可在 `6 + 6` 与 `4 + 4 + 4` 两种切法间切换）。
+:::
 
 ::: {.definition #def-ch39-omnipresent-light-indras-net-model title="首比特手性光波、波时观察者自指闭环与六十四节点因陀罗网规范齐性模型 I_{Light64}（MODEL）"}
 衔接因陀罗—太极单子 $\mathfrak{I}_{64}$（[@def-ch39-indra-taiji-klein64-monad]）、中央凹观察者即时间模型（[@def-ch38-foveated-observer-is-time-model]）与 `12-bit` 三焦距开关盒 $\mathfrak{L}_{12\text{-}\mathrm{bit}}$（[@def-ch39-pure-binary-three-focal-lengths-model]），**首比特手性光波与因陀罗网规范齐性统一模型**定义为五元组（物理发生学与去人格化遍在诠释标为 **`MODEL`**；十项有限布尔轨道、横波通量、度规差与异或齐性恒等式标为 **`手工推导` / `NUM`**；连续统 $U(1)$ 麦克斯韦极限、成质阈值与多胞非阿贝尔拼接标为 **`OPEN`**）：
@@ -133,6 +149,10 @@ $$
 1. **空间规范遍在性（`64 / 64` 节点皆为局部 `42` 且 `4096 / 4096` 三相射线重心归元）**：对**任意**节点 $a \in \{0,\dots,63\}$，局部规范图卡 $T_a(w) = w \oplus (a \oplus 42)$ 均将 $a$ 自身精确映至喉心 $T_a(a) = 42$（与[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)注意焦距掩码 $s \oplus 42$ 完全同构），令 $a$ 成为共轭三相波 $\mathcal{R}_{\omega,a}$ 在全网中的**唯一静止不动点** $\operatorname{Fix}(\mathcal{R}_{\omega,a}) = \{a\}$；更因每条四进制轴上 $2\oplus 2\oplus 2 = 2$ 且 $0\oplus 1\oplus 3 = 2$ 恒给出 $u \oplus \mathcal{R}_{\omega,42}(u) \oplus \mathcal{R}_{\omega,42}^2(u) \equiv 42$，共轭还原后在**全部 $64 \times 64 = \mathbf{4096}$ 组对 $(a, w)$** 上恒有 $w \oplus \mathcal{R}_{\omega,a}(w) \oplus \mathcal{R}_{\omega,a}^2(w) = 42 \oplus (a \oplus 42) = \mathbf{a}$——站在任一节点上看，全网 `21` 束三相波射线都分毫不差地以它自己为唯一不动枢轴！
 2. **全息异或归元性（其余 `63` 颗宝珠相干合出当前宝珠 $a$）**：因 $\mathbb{F}_2^6$ 每个比特位在 `{0,…,63}` 中恰出现偶数次（$32$ 次 `1`），全空间异或总和 $\bigoplus_{w=0}^{63} w = 0$；两边同异或任意节点 $a \in \{0,\dots,63\}$，立得**剔除 $a$ 之后余下 `63` 态宇宙的相干异或总和恒精确等于 $a$ 自身**（$\bigoplus_{w\neq a} w = a$，全部 `64 / 64` 节点成立）——每一颗因陀罗宝珠都是其余六十三颗宝珠的全息映像！
 3. **跨尺度脊遍在性（`60-Bit` 十层寄存器脊 `10 / 10` 全等驻留）**：在纵贯十个嵌套尺度的 `60-bit` 虫洞脊字 $W_{\mathrm{spine}} = \mathtt{0x0AAAAAAAAAAAAAAA} = \sum_{\ell=0}^9 42\cdot 2^{6\ell}$（十进制 $768{,}614{,}336{,}404{,}564{,}650$，[§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)）上，从微观第 $\ell = 0$ 层直至宏观第 $\ell = 9$ 层，**全部 `10 / 10` 个尺度壳无一例外抽出同一个自指不动核 `42`**！
+
+::: {.viz src="omnipresent-light-wave-time-indras-net-sandbox" preset="indras-net-64node-everywhere-center-42-recentering" height="500"}
+六十四节点因陀罗网处处中心的异或规范齐性（`NUM` / `MODEL`）：围绕琥珀手柄标出的中心静止珠点（静态帧停于 $a = 42$、$T_a(a) = 42$），二十一条弯曲三相射线（一条高亮中性基准射线与二十条紫色射线）将其余 `63` 枚节点排成青色“第一相”、品红“第二相”与紫色“第三相”三元珠组且每条射线三珠异或皆归心于 $a$，点击舞台任意珠点或拨动下方 `0`、`7`、`42`、`63` 与 `0..63` 滑杆即可将任一节点移至局部中心 `42`。
+:::
 
 下表将节首题记的全部六道命题环与纯二进制算子、零浮点 `NUM` 见证及认识论边界逐环合拢：
 
@@ -187,3 +207,9 @@ $$
 - **从特权原点幻象到六十四节点处处中心的因陀罗宝珠网**：在异或规范图卡 $T_a(w) = w \oplus (a \oplus 42)$ 下，全网每一枚节点 $a \in \{0,\dots,63\}$ 在自己眼中都是 `42`，都是 `21` 束三相射线在全部 `4096` 组配对下的唯一归元重心，都是其余 `63` 颗宝珠异或相干合出的全息焦点（$\bigoplus_{w\neq a} w = a$），并在局部图卡标签 `42` 下沿十层虫洞脊 $\mathtt{0x0AAAAAAAAAAAAAAA}$ 的全部 `10 / 10` 层尺度壳重现！
 
 在诚实保留连续统场论与动力学标定开放边界（[@prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity]）的清醒自觉中，掌心这枚纯二进制开关盒已经再无半点幽暗死角——现在，让我们循着这束处处中心、映照万珠的自指之光，轻轻走出一切有限多面体与球面图卡的围栏，迈入回望整座十部曲星空的总跋诗篇：**[终章 在所有的球之外](coda.md)**！
+
+<a id="indra-light-64-full-lab"></a>
+
+::: {.viz src="omnipresent-light-wave-time-indras-net-sandbox" height="620"}
+完整交互实验室 `OMEGA//INDRA-LIGHT-64`（`NUM` / `MODEL` / `OPEN`）：自由切换首比特十五拍手性光波（`2696` 对比空寂 `2688`）、四相正交横波 $\mathbf{E} \times \mathbf{B} = +\mathbf{k}$、自由光锥（$\Delta\tau^2 = 0$）对比喉口 `42` 折叠腔时钟（$\Delta\tau^2 = 4$）、`0xAAA = 2730` 的 `6 + 6` 与 `4 + 4 + 4` 双读法以及 `64` 节点因陀罗网 `21` 条三相射线重定心与十层 `0x0AAAAAAAAAAAAAAA` 脊柱对照，配实时 `NUM` 现场读数与 `NUM`／`MODEL`／`ARGUED`／`OPEN` 分层证据抽屉。
+:::
