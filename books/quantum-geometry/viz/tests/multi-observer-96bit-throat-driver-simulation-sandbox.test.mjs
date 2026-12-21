@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { session, stageFirstChecks, settle, until, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
+import { session, stageFirstChecks, settle, until, playsAfter, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry', ID = 'multi-observer-96bit-throat-driver-simulation-sandbox';
 const ids = [
@@ -174,14 +174,21 @@ async function offscreenPreset(reducedMotion) {
     eq('Offscreen clock changes state without recreating WebGL',
       [(await state(p)).tick, ...await renderer()], [2, true, true, 0, contexts + 1]);
   }
-  await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
-  check('Stage re-enters the viewport', await intersection());
-  await settle(p);
-  const resumed = await state(p);
-  eq('One context resumes the latest preset and clock',
-    [resumed.card, resumed.playing, ...await renderer()], [preset, !reduced, false, false, 1, contexts + 2]);
-  if (reduced) eq('Reduced motion preserves the manual seek', resumed.tick, 2);
-  else check('Re-entry advances the selected experiment', await until(p, () => MULTI96_DEBUG.state.tick > 0));
+  const reenter = async () => {
+    await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
+    check('Stage re-enters the viewport', await intersection());
+    await settle(p);
+    // At slow frame rates the renderer may park again before the first tick.
+    const resumed = await state(p);
+    eq('One context resumes the latest preset',
+      [resumed.card, ...await renderer()], [preset, false, false, 1, contexts + 2]);
+    if (reduced) eq('Reduced motion preserves the paused manual seek', [resumed.playing, resumed.tick], [false, 2]);
+  };
+  if (reduced) await reenter();
+  else check('Re-entry starts playback and advances the selected experiment', await playsAfter(p, reenter, () => {
+    const { playing, tick } = MULTI96_DEBUG.state;
+    return { playing, t: tick };
+  }));
   // Replay the same preset in view without scrolling to its button, then park it by scrolling.
   await button.evaluate(el => { el.click(); TRV.kit.pause(); });
   await settle(p);

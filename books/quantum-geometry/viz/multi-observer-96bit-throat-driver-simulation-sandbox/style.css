@@ -1,6 +1,6 @@
 :root { --muted: color-mix(in srgb, var(--dim) 58%, var(--ink)); }
 .app.lab { transform: translateZ(0); }
-.observers input, .observers select { accent-color: var(--amber); }
+input, button, select, input[type="range"] { accent-color: var(--amber); }
 /* Keep antialiased amber glyphs off blue panel backgrounds. */
 #presets .preset[aria-pressed="true"], .observers .tour .what b,
 .observers .clock .tau, #controls #position, #stops .chip[aria-pressed="true"],
