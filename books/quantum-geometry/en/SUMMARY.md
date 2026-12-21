@@ -297,6 +297,7 @@
   - [38.54 Multi-Observer 96-Bit Three-Dimensional Reversible Coupled Simulation Architecture (MODEL): Four Physical Firewalls, Pluggable 6-Bit Throat Ports, and Kinematic Flip-Bandwidth Dilation](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)
   - [38.55 Completely Endogenous Non-Float Intelligence Inside Throat 42 (MODEL): Logic-Gate and 6-LUT Sub-Fractal Cortex, Parameter Rest Mass, System-2 Dilation, and Reversible Landauer Surprise Learning](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md)
   - [38.56 Layerless and Timeless Coinductive Self-Nested Ontology and the Layer–Time Dual Projections of Finite Observation Windows (MODEL): Zero-Bit Coalgebraic Seeds, the 24-Bit Four-Shell Klein Timeless Loop, Discrete Page–Wootters Relational Time, and the Fixed-Bitwidth Layer–Time Trade-Off](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)
+  - [38.57 Information Inflation as Foveated Attention Unfolding and the Identity Chain "Attention = Choice = Experience = Time = Observer" (MODEL): 63K + 1 Lazy Unfolding, s ⊕ 42 Mask Unity, Stuttering-Free Proper Time, and 24-Bit Horizon Co-Emergence](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)
 - [Chapter 39 Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models](ch39-axiom-omega-grand-unification.md)
   - [39.1 The Grand Unified Mother Axiom (AXIOM-Ω): How Origin-Free PSD Ternary Comparison Closure Melts the Axiom of Comparison, Minimal Circular Arcs, Ternions, and Continuous Fields into One](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 The Geometry of AXIOM-Ω and Four Parallel Groups of Results](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -317,6 +318,7 @@
   - [39.17 Candidate Testable Signatures and Conditional Falsification Boundaries of Discrete Nested Spacetime Geometry (MODEL): Consistency Checks and Discriminating Windows Against Continuum QFT and Flat Lattices](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)
   - [39.18 Stationary Pivot 42, the Six-Beat Horn-Torus Eversion Fountain, and Unified Throat-Transit Analogues of Proper Time, Black-Hole Evaporation, and Metastable Decay Rays (MODEL)](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)
   - [39.19 Three Focal Lengths on One 12-Bit Pure-Binary Switchbox (MODEL): General-Relativistic 3-Bit Pixels with 9-Bit Internal Load Steering, Quantum 6-Bit Parallel Jump Arrows, and the Self-Referential 0xAAA Homoiconic Self-Circuit](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)
+  - [39.20 First-Bit Chiral Light Wave, the Wave-Time-Observer Loop, and Sixty-Four-Node Indra's Net Gauge Homogeneity (MODEL): Zero Static Klein-Fixed Solutions, 15-Tick Self-Sustained Chiral Waves, Null-vs.-Standing Duality, and Holographic XOR Return](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)
 
 # Coda and Appendices
 
