@@ -18,6 +18,8 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
   color: var(--ink);
 }
 #stage canvas { clip-path: inset(var(--top) 0 var(--bottom)); }
+/* Rasterize the still labels on transparent layers to avoid LCD color fringes on CJK glyphs. */
+:root[data-shot] #stage :is(.hud-tl, .hud-bl) { transform: translateZ(0); }
 #stage .hud-tl .big { font-size: 18px; color: var(--ink); letter-spacing: 0; }
 #caption { font: 14px/1.45 var(--font-body); color: var(--muted); }
 #stage .hud-bl { display: grid; gap: 6px; }
