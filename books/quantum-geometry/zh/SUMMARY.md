@@ -292,6 +292,11 @@
   - [38.49 超越经典元胞自动机：分形同像原胞自动机与六格闭合环 Rule 110 单拍后继表求值及相空间解析](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)
   - [38.50 单孔虫洞极限 64 = 3 × 21 + 1（42）与穿孔射影极坐标对偶（MODEL）：九座 Chair7 锁孔、PG(2, 𝔽₄) 二十一光纤、十层虫洞脊 0x0AAAAAAAAAAAAAAA 与 2³ + 1 = 3² 奇因子桥](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)
   - [38.51 纯 (2, ·³) 四项余积展开式 42 = 2³ × 2 + 2^(2²) + 2³ + 2（MODEL）：消去外来素数 5、d = 3 代码—物质容量锁合与 ChairTile64 直抵 bit 42 的前置阶梯](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)
+  - [38.52 拆穿 4096 的纯二进制去魅（3 → 6 → 12 → 3 bits 闭合齿轮）、单侧反接零静止解与 7 : 8 分形差速内生运动及确定性编码中的深层自主选择（MODEL）](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)
+  - [38.53 12-bit 纯二进制二阶可逆动力学（Feistel 蛙跳电路）、单拍 3 + 3 + 6 自由度三级权限锁与观察者自指规范改位的三道物理账单（MODEL）](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)
+  - [38.54 多观察者 96-bit 三维可逆耦合模拟架构（MODEL）：四道物理防火墙、可插拔 6-bit 喉口驱动端口与运动学翻转带宽钟慢](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)
+  - [38.55 住进 42 喉口的完全内生非浮点智能体（MODEL）：逻辑门与 6-LUT 子分形皮层、参数静质量、深慢思考钟慢与兰道尔可逆惊奇学习](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md)
+  - [38.56 无层无时的余归纳自嵌套本体与有限观察窗口的层数—时间双投影（MODEL）：零比特余代数种子、24-bit 四壳克莱因无时闭环、离散佩奇—伍特斯关系时间与固定位宽层时兑换律](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -311,6 +316,7 @@
   - [39.16 单层有限离散与跨层无限嵌套的原胞宇宙（MODEL）：引力、量子相干与自指观察者的多尺度时空几何类比综合](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)
   - [39.17 离散无限嵌套时空几何的候选可检验签名与条件证伪边界（MODEL）：对比连续统量子场论与单层平铺晶格的自洽校核及区分窗口](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)
   - [39.18 静止枢纽 42、六拍牛角环面外翻流与固有时、黑洞蒸发及亚稳态衰变射线的统一穿喉动力学类比（MODEL）](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)
+  - [39.19 同一枚 12-bit 纯二进制开关盒上的三焦距统一（MODEL）：广义相对论 3-bit 像素与 9-bit 腹内负载偏折、量子力学 6-bit 并行跳跃箭头与自指宇宙 0xAAA 同像自驱动闭环](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)
 
 # 终章与附录
 
