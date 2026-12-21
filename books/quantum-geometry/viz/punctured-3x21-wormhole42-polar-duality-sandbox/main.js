@@ -67,6 +67,7 @@
   ]);
   let scene = 0, ray = 0, decimal = false, positions = [], transition, grid;
   const stage = $('stage'), cv = $('cv'), handle = $('rayHandle');
+  const beadRadii = [];
   const sc = kit.solid(stage, { canvas:cv, radius:.37, cy:.52, onChange:() => paint(),
     onPick(ev,st) {
       if (scene===4 && grid) {
@@ -75,7 +76,17 @@
         return true;
       }
       if (scene !== 0) return false;
-      const w = st.nearest(ev,positions,11);
+      // Beads are marks, so the solid mesh picker does not resolve overlapping spheres.
+      let w = -1, front = -Infinity;
+      for (const m of st.marks()) {
+        if (m.kind !== 'bead' || m.hidden) continue;
+        const cell = m.key === 'focus' ? focus : Number(m.key);
+        const r = beadRadii[cell]*st.lw;
+        const dz2 = r*r - (ev.clientX-m.x)**2 - (ev.clientY-m.y)**2;
+        if (dz2 < 0) continue;
+        const depth = st.p(m.p)[2] + Math.sqrt(dz2)/st.unit;
+        if (depth > front) { front = depth; w = cell; }
+      }
       if (w < 0 || w === focus) return false;
       ray = rays.findIndex(group => group.includes(w));
       paint();
@@ -107,13 +118,15 @@
       const a = i * tau / rays.length, dir = [Math.cos(a),.22*Math.sin(3*a),Math.sin(a)];
       group.forEach((w,j) => {
         positions[w] = lerp(positions[w],scale(dir,.38+.31*j),t);
-        sc.bead(positions[w],{key:String(w),r:radius*(.85+.14*j),color:colors[j]});
+        beadRadii[w] = radius*(.85+.14*j);
+        sc.bead(positions[w],{key:String(w),r:beadRadii[w],color:colors[j]});
         if (i === ray) sc.ring(positions[w],{color:P.amber,r:radius*1.52});
       });
       sc.line([origin,...group.map(w => positions[w])],{color:i===ray ? P.amber : P.sigma,
         width:i===ray ? 2.8 : 1.5,alpha:i===ray ? 1 : .62*t});
     });
-    whitePoint(origin,radius*1.45);
+    beadRadii[focus] = radius*1.45;
+    whitePoint(origin,beadRadii[focus]);
     const [x,y] = sc.p(positions[rays[ray][2]]);
     handle.style.left = x+'px';
     handle.style.top = y+'px';
@@ -295,7 +308,7 @@
        [['cy',L('宽窗 · 直角','Wide · box')+' · '+wideSplit+' · '+addressBits/indexBits(wide.length)+L(' 层八进制',' octal levels')],
         ['vi',L('针孔 · 极坐标','Pinhole · polar')+' · '+pinholeSplit+' · '+slots.length+L(' 层 64 进制',' base-64 levels')]],
        L('对照项','Dimension'),selection[0],
-       [L('八叉窗','Octree'),L('针孔','Pinhole'),L('直角坐标','Cartesian'),L('极坐标','Polar')].map((name,i)=>[name,selection[i+1]]),
+       [L('八叉窗','Octree'),L('针孔','Pinhole'),L('直角坐标','Cartesian'),L('极坐标','Polar')].map((name,i)=>[name,selection[i+1],i%2?'v':'c']),
        L('白点同时属于两种窗口。','Both openings contain the white point.'),
        L('针孔在宽窗何处？','Where is the pinhole?'),'42',L('对照行','Compare rows')]
     ][scene];
@@ -303,7 +316,12 @@
     $('hudSub').textContent = subhead;
     $('legend').innerHTML = legend.map(([c,s])=>'<span><i class="sw '+c+'"></i>'+s+'</span>').join('');
     $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd><b>'+value+'</b></dd></div>'+
-      rows.map(([s,v])=>'<div class="c"><dt>'+s+'</dt><dd>'+v+'</dd></div>').join('');
+      rows.map(([s,v,c='c'])=>'<div class="'+c+'"><dt>'+s+'</dt><dd>'+v+'</dd></div>').join('');
+    if (TRV.figure) {
+      const live = $('comparisonRow');
+      const summary = scene===4 ? [value,...rows.map(([s,v])=>s+' '+v)].join(' · ') : '';
+      if (live.textContent !== summary) live.textContent = summary;
+    }
     $('roNote').textContent = note;
     $('question').textContent = question;
     $('plotMeta').textContent = meta;

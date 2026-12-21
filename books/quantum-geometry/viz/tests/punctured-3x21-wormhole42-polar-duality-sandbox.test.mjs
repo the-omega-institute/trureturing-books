@@ -30,20 +30,56 @@ async function checkReadouts(p, label) {
   check(label+' has '+heroes+' hero and '+details+' detail rows', heroes === 1 && details <= 6);
 }
 
+// Observe one redraw at the renderer boundary. The persisted marks omit their colours.
+async function checkBeads(p, label, s, polar) {
+  const { beads, selected, colors } = await p.evaluate(() => {
+    const sc = TRV.solids[0], { bead, ring } = sc, P = TRV.palette;
+    const beads = {}, selected = [];
+    sc.bead = (point, style) => {
+      beads[style.key === 'focus' ? 42 : style.key] = [point,style.color];
+      bead(point,style);
+    };
+    sc.ring = (point, style) => {
+      if (style.color === P.amber) selected.push(point);
+      ring(point,style);
+    };
+    try { TRV.kit.flush(); } finally { sc.bead = bead; sc.ring = ring; }
+    return {beads, selected, colors:[P.cyan,P.violet,P.magenta,P.ink]};
+  });
+  const expected = [];
+  expected[42] = [s.positions[42],colors[3]];
+  (polar ? s.rays : s.chairs).forEach((group,i) => group.forEach((w,j) => {
+    expected[w] = [s.positions[w],colors[polar ? j : i < 7 ? 0 : i-6]];
+  }));
+  check(label+' draws all 64 sites in their semantic colours', same(words.map(w => beads[w]),expected));
+  if (polar) check(label+' marks the selected triple in amber',same(selected,s.rays[s.ray].map(w=>s.positions[w])));
+}
+
 async function checkCaption(p, lang, i, mode, s) {
-  if (![1,3,4].includes(i)) return;
   const label = lang+' '+mode+' '+cards[i], zh = lang === 'zh';
   const { hud } = await stageView(p,'#stage',mode === 'embed');
   const text = await p.locator('#stage :is(#hudBig, #hudSub, #legend > span)').evaluateAll(els =>
     els.filter(el => el.checkVisibility({checkOpacity:true, checkVisibilityCSS:true})).map(el => el.innerText));
   check(label+' opens with unclipped labels', s.id === cards[i] && close(s.t,stops[i]) && !s.playing &&
     !hud.length, hud.join(' | '));
-  if (i === 1) {
+  if (i === 0) {
+    const group = s.rays[s.ray];
+    checkStar(s,label);
+    check(label+' shows the selected orbit and its fixed XOR', s.positions[42].every(v => v === 0) &&
+      text.includes([...group,group[0]].join(' → ')) && text.some(t => t.includes(zh ? '定点 42' : 'Fixed 42')) &&
+      group.reduce((a,b)=>a^b) === 42 && await p.locator('#rows .key dd').textContent() === '42');
+    await checkBeads(p,label,s,true);
+  } else if (i === 1) {
     const pitch = s.positions[1][0] - s.positions[0][0];
     check(label+' returns the collar to the cube around 42', same(s.aperture,[42]) &&
       pitch > 0 && words.every(w => coord(w).every((d,j) => close(s.positions[w][j], (d-2)*pitch))) &&
       text.includes((zh ? '窗口' : 'Aperture')+' · 63 + 1') &&
       text.includes((zh ? '领圈' : 'Collar')+' 7/7') && text.includes('42'), text.join(' | '));
+  } else if (i === 2) {
+    checkSquare(s,label);
+    check(label+' shows the punctured square factorization',
+      text.some(t=>t.includes('2³ + 1 = 3²')) && text.includes('(2³)² − 1² = (2³−1)(2³+1)'));
+    await checkBeads(p,label,s,false);
   } else if (i === 3) {
     const address = zh ? '单字 · 10 层 · 60 位' : '1 word · 10 levels · 60 bits';
     const chain = zh ? '10 枚 u64 组成的链 · 63×10 + 1 = 631 个活跃位' : '10-word u64 chain · 63×10 + 1 = 631 active bits';
@@ -144,6 +180,18 @@ function verifyModel(s) {
     same(s.matrix[3].slice(1), ['8','1','4³','16+4+1']));
 }
 
+function checkStar({positions:star,rays},label) {
+  const unit = p => p.map(x => x / Math.hypot(...p));
+  check(label+' has 21 ordered triples covering the punctured word', rays.length === 21 &&
+    same(sorted(rays.flat()),occupied) && rays.every(r => r.length === 3 &&
+      same(r.map(w => coord(w ^ 42).find(Boolean)), [2,3,1]) &&
+      r.every((w,i) => rotate(w) === r[(i+1)%3])));
+  check(label+' has three ordered beads along each ray', rays.every(r => r.slice(1).every((w,j) =>
+    Math.hypot(...star[w]) > Math.hypot(...star[r[j]]) &&
+    unit(star[w]).every((x,d) => close(x,unit(star[r[0]])[d])))));
+  check(label+' has 21 distinct directions', new Set(rays.map(r => unit(star[r[0]]).map(x => x.toFixed(6)).join())).size === 21);
+}
+
 async function polar() {
   const box = (await slide(0)).positions;
   const half = (await slide(.5)).positions;
@@ -156,11 +204,7 @@ async function polar() {
       a[42].every(v => v === 0)));
   check('the same addresses traverse the morph', occupied.every(w =>
     half[w].every((v,j) => close(2*v, box[w][j]+star[w][j]))));
-  const unit = p => p.map(x => x / Math.hypot(...p));
-  check('three ordered beads along each ray', rays.every(r => r.slice(1).every((w,j) =>
-    Math.hypot(...star[w]) > Math.hypot(...star[r[j]]) &&
-    unit(star[w]).every((x,d) => close(x,unit(star[r[0]])[d])))));
-  check('all 21 directions differ', new Set(rays.map(r => unit(star[r[0]]).map(x => x.toFixed(6)).join())).size === 21);
+  checkStar({positions:star,rays},'Live starburst');
   for (const lang of ['zh','en']) {
     await click('[data-lang-set="'+lang+'"]');
     for (const i of [20,7,0]) {
@@ -220,17 +264,23 @@ async function puzzle() {
   check('the final hero counts 63 assigned sites and one opening', (await readings())[0] === '63 + 1');
 }
 
-async function catalan() {
-  const square = await slide(1);
+function checkSquare(square,label) {
+  check(label+' has nine seven-site pieces',square.chairs.length === 9 &&
+    square.chairs.every(a => a.length === 7) && same(sorted(square.chairs.flat()), occupied));
   // Recover the nine box centers without assuming which chair occupies which row.
   const bounds = square.chairs.map(a => [0,1,2].map(j => {
     const coords = a.map(w => square.positions[w][j]);
     return (Math.min(...coords)+Math.max(...coords))/2;
   }));
   const distinct = a => new Set(a.map(x => x.toFixed(5))).size;
-  check('nine separate centers form three rows of three', [0,1,2].every((j) =>
+  check(label+' has nine separate centers forming three rows of three', [0,1,2].every((j) =>
     distinct(bounds.map(p => p[j])) === [3,1,3][j]) &&
     new Set(bounds.map(p => p.map(x => x.toFixed(5)).join())).size === 9);
+}
+
+async function catalan() {
+  const square = await slide(1);
+  checkSquare(square,'Live square');
   const symbols = await readings();
   check('bare factors before multiplication', ['2×2−1','2³−1','2³+1','(2³)²+1'].every(v => symbols.includes(v)));
   await click('#decimal');
@@ -263,6 +313,50 @@ async function comparison() {
   await page.mouse.click(rect.x + rect.width/2, rect.y + rect.height*.60);
   await settle(page);
   check('clicking the middle row selects the index comparison', same(await readings(),s.matrix[2]));
+  for (const lang of ['zh','en']) {
+    await click('[data-lang-set="'+lang+'"]');
+    const colors = await page.locator('#rows > div:not(.key) dd').evaluateAll(els =>
+      els.map(el => getComputedStyle(el).color));
+    const [cyan,violet] = await page.locator('#legend .sw').evaluateAll(els =>
+      els.map(el => getComputedStyle(el).backgroundColor));
+    check(lang+' comparison values follow the two aperture colours',
+      cyan !== violet && same(colors,[cyan,violet,cyan,violet]),colors.join(' | '));
+  }
+}
+
+async function checkPicking(frame,lang) {
+  await frame.locator('#now').evaluate(el => {
+    el.value = '0.37';
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  await settle(frame);
+  const before = await state(frame);
+  const marks = await frame.evaluate(() => TRV.solids[0].marks().filter(m=>m.kind === 'bead'));
+  const focus = marks.find(m => m.key === 'focus');
+  await frame.mouse.click(focus.x-1,focus.y+1);
+  await settle(frame);
+  check(lang+' white focus blocks the bead behind it at λ = 0.37',
+    close(before.t,.37) && (await state(frame)).ray === before.ray);
+  const visible = marks.find(m => m !== focus && !before.rays[before.ray].includes(Number(m.key)) &&
+    marks.every(q => q === m || Math.hypot(m.x-q.x,m.y-q.y) > 15));
+  await frame.mouse.click(visible.x,visible.y);
+  await settle(frame);
+  const after = await state(frame);
+  check(lang+' clicking an exposed bead selects its ray',after.rays[after.ray].includes(Number(visible.key)));
+}
+
+async function checkSpokenRow(frame,lang) {
+  const zh = lang === 'zh';
+  const columns = zh ? ['八叉窗','针孔','直角坐标','极坐标'] : ['Octree','Pinhole','Cartesian','Polar'];
+  for (const key of ['End','Home']) {
+    await frame.locator('#now').press(key);
+    await settle(frame);
+    const [row,...values] = key === 'Home' ? [zh?'分解':'Split','56+8','63+1','(2×2)³','3×21+1'] :
+      zh ? ['操作','抽取','递归','平移','轮换'] : ['Action','Extract','Recur','Shift','Cycle'];
+    const tree = await frame.locator('#stage').ariaSnapshot();
+    check(lang+' '+key+' exposes the selected row in the cited figure',
+      tree.includes('status') && tree.includes([row,...columns.map((c,i)=>c+' '+values[i])].join(' · ')),tree);
+  }
 }
 
 async function live() {
@@ -286,7 +380,7 @@ async function live() {
   await click('[data-tour="prev"]');
   check('phone tour returns to a live 3D scene', (await state(page)).id === cards[3] && (await solidPixels(page)).share > 0);
   await page.setViewportSize({width:1440,height:900});
-  for (const lang of ['zh','en']) for (const i of [0,1,3,4]) {
+  for (const lang of ['zh','en']) for (const i of range(cards.length)) {
     const frame = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+cards[i],{viewport:{width:360,height:500}});
     await settle(frame);
     await checkCaption(frame,lang,i,'embed',await state(frame));
@@ -296,6 +390,8 @@ async function live() {
         (await sub.textContent()).includes(i === 0 ? '0 → 21 → 63 → 0' : '174762 = 0x2AAAA') &&
         await sub.evaluate(el => el.scrollWidth <= el.clientWidth+1 && el.getBoundingClientRect().right <= innerWidth));
     }
+    if (i === 0) await checkPicking(frame,lang);
+    if (i === 4) await checkSpokenRow(frame,lang);
     await frame.context().close();
   }
 }

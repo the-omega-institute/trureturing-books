@@ -14,6 +14,7 @@
 #stage.telescope > canvas.fill { top: 62px; height: calc(100% - 88px); }
 #rows dd, #roNote, #drawer code { overflow-wrap: anywhere; }
 #rows > div:not(.key) dd { white-space: normal; }
+dl.ro .v dd { color: var(--violet); }
 #drawer .lean a { display: block; margin-top: .4rem; }
 #drawer .lean > span:last-child { min-width: 0; }
 #plotMeta { color: var(--sigma); }
