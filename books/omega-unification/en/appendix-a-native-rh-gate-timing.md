@@ -599,6 +599,10 @@ Normalize the indicators of small positive-mass neighborhoods of the three point
 
 For Lebesgue measure on $[1,3]$ and $F(w)=|w-2|$, the triple $5/4,2,11/4$ has $\Delta=3/8$. At budget one a signed error therefore gives a pairing greater than $1/4$. For each $0\le d<\Delta$, the construction gives a pairing greater than $\rho d$. A sharp affine upper bound on the whole carrier, exact attainment, and the constraint $g+e\ge0$ each require additional arguments.
 
+For a signed density $u$ with zero moments $\int u\,dQ_*=\int wu\,dQ_*=0$ and budget $\int|u|\,dQ_*\le\rho$, an affine bound determines when equality holds. Assume $u$, $wu$ and $uF$ are integrable. Suppose $R(w)=F(w)-a-bw$ satisfies $|R(w)|\le d$ almost everywhere for $d>0$. The two moment constraints give $\int uF\,dQ_*=\int uR\,dQ_*$. Equality at $\rho d$ holds exactly when $\int|u|\,dQ_*=\rho$ and $R=d$ where $u>0$ and $R=-d$ where $u<0$, almost everywhere. Indeed, $d|u|-uR$ is nonnegative and must have integral zero. [Lean equality criterion](https://github.com/the-omega-institute/trureturing/blob/c10331d17b235b6bdfaa8cb75a67b4496db98943/D5/S3/Geometry/ProbabilityTransport/JointMomentAttainment.lean#L20)
+
+For Lebesgue measure on $[1,3]$ and $F(w)=|w-2|$, the constant fit $1/2$ gives an upper bound of $\rho/2$. The support triple $1,2,3$ has half-defect $1/2$, so the strict lower witnesses approach this bound. The contact sets of $|w-2|-1/2$ are $\{1,3\}$ and $\{2\}$, both null. Equality would force $u=0$ almost everywhere and contradict a positive full budget. Thus the supremum is $\rho/2$ and no signed density takes that value for $\rho>0$. [Lean strict lower witness](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
+
 #### The reciprocal cost of cancelling ordinary mass
 
 Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
