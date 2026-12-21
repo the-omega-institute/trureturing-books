@@ -440,6 +440,8 @@ function show(result, rows, detail) {
 
 function summarize(t) {
   const n = step(t);
+  // Use the displayed step so the native slider cannot round ahead of the clock.
+  $('lam').value = state.preset === SCREEN ? t : n;
   switch (state.preset) {
     case FOUNTAIN: {
       const path = orbit(state.seed), pair = path[n];
@@ -589,7 +591,7 @@ function render() {
   paint();
 }
 const clock = kit.clock({
-  range: $('lam'), play: $('play'), label: $('tau'), max: 6, rangeStep: '1',
+  play: $('play'), label: $('tau'), max: 6,
   format: (t, max) => (max === 1 ? t.toFixed(2) : step(t)) + ' <small>/ ' + max + '</small>',
   onChange(t) {
     if (state.preset === SCREEN || step(t) !== renderedStep) {
@@ -630,7 +632,7 @@ const cards = kit.cards($('presets'), {
     resetView(0);
     clock.rate = config.rate;
     clock.step = preset === SCREEN ? 0.1 : 1;
-    $('lam').step = preset === SCREEN ? '0.001' : '1';
+    Object.assign($('lam'), { min: 0, max: config.end, step: preset === SCREEN ? 0.001 : 1 });
     clock.setMax(config.end, true);
     const play = !TRV.still && (!opening || TRV.figure);
     clock.set(play ? 0 : config.still, true);
@@ -652,7 +654,7 @@ for (const id of Object.keys(defaults)) {
     seek(id === 'seed' ? 0 : clock.t);
   });
 }
-for (const id of ['burst', 'alpha']) $(id).addEventListener('input', () => seek(Number($(id).value)));
+for (const id of ['lam', 'burst', 'alpha']) $(id).addEventListener('input', () => seek(Number($(id).value)));
 $('rew').addEventListener('click', () => seek(0));
 $('step').addEventListener('click', () => clock.stepBy(1));
 function selectVoxel(voxel) {

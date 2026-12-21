@@ -269,6 +269,31 @@ for (const [k, balance] of [[0, '63 : 0'], [10, '33 : 30'], [11, '30 : 33'], [21
   equal('Burst ' + k + ' rendered counts', await read('balance', 'sum', 'recovery'), [balance, '63', '64 / 64']);
   equal('Burst ' + k + ' exterior geometry', (await marks()).filter(k => k?.startsWith('out-')).length, 3 * k);
 }
+// Pause real playback late in step 10, where a native integer range would round up to 11.
+await slide('burst', 10);
+const paused = await (await page.waitForFunction(() => new Promise(resolve => {
+  const play = document.querySelector('#play');
+  const observer = new MutationObserver(() => {
+    if (EVERSION42_DEBUG.state.t < 10.55) return;
+    observer.disconnect();
+    play.click();
+    resolve(EVERSION42_DEBUG.state);
+  });
+  observer.observe(document.querySelector('#tau'), { childList: true, subtree: true });
+  play.click();
+}))).jsonValue();
+check('Playback pauses late in step 10', !paused.playing && paused.t >= 10.55 && paused.t < 11, JSON.stringify(paused));
+const rail = () => page.evaluate(() => [EVERSION42_DEBUG.state.t, document.querySelector('#lam').value,
+  document.querySelector('#burst').value, document.querySelector('#balance').textContent]);
+equal('Rail, burst and balance agree at a fractional pause', await rail(), [paused.t, '10', '10', '33 : 30']);
+for (const lang of ['zh', 'en']) {
+  await page.click('[data-lang-set=' + lang + ']');
+  await settle(page);
+  equal('Switching to ' + lang + ' keeps the rail on step 10', await rail(), [paused.t, '10', '10', '33 : 30']);
+}
+await page.locator('#lam').press('ArrowRight');
+await settle(page);
+equal('ArrowRight on the rail reaches burst 11', await rail(), [11, '11', '11', '30 : 33']);
 await choose(4);
 await slide('lam', 1);
 for (const [ion, half] of [[43, 'upper'], [21, 'lower'], [43, 'upper']]) {
