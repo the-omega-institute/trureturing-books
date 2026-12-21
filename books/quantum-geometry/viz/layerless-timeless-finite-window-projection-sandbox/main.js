@@ -1,6 +1,12 @@
 (() => {
 'use strict';
 
+// The book uses embed=1&preset=… . Direct figure links can also say embed=figure.
+if (new URLSearchParams(location.search).get('embed') === 'figure') {
+  TRV.embed = TRV.figure = true;
+  document.documentElement.dataset.embed = document.documentElement.dataset.figure = '1';
+}
+
 function kleinFlip6(w) {
   const evenBits = w & 0x15, oddBits = (w >> 1) & 0x15;
   return (((evenBits << 1) | oddBits) ^ 0x3F) & 0x3F;
@@ -20,6 +26,9 @@ function shiftScaleGauge24(w24) {
 
 const seed = packShells24(0, 1, 2, 43);
 const spine24 = packShells24(42, 42, 42, 42);
+const exampleSeeds = [spine24, seed, packShells24(0, 1, 0, 2)];
+const floors = [1, 3, 7, 15, 100, 0];
+const counterBits = n => 32 - Math.clz32(n);
 const samples = {
   1: spine24, 2: packShells24(21, 42, 21, 42),
   4: packShells24(21, 22, 25, 26), 8: seed
@@ -47,11 +56,15 @@ function auditOrbit(start) {
   const delta = words.filter(w => !shifted.has(w)).length;
   const marginals = slots.map(k => rows.map(row => row[k]).sort((a, b) => a - b));
   const perShell = marginals.map(m => m.reduce((n, v) => n + popcount(v), 0));
+  const xor = values => values.reduce((a, b) => a ^ b, 0);
+  const shellXors = marginals.map(xor);
+  const loopDrift = xor(words.map((w, m) => w ^ words[(m + 1) % words.length]));
+  const shiftDrift = xor(words) ^ xor([...shifted]);
   return {
     words, rows, period: words.length, delta, sameSet: delta === 0, marginals,
     equalMarginals: marginals.every(m => m.every((v, i) => v === marginals[0][i])),
-    xor: rows.flat().reduce((a, b) => a ^ b, 0),
-    packedXor: words.reduce((a, b) => a ^ b, 0), perShell, ones: perShell.reduce((a, b) => a + b)
+    xor: xor(shellXors), shellXors, packedXor: packShells24(...shellXors), loopDrift, shiftDrift,
+    perShell, ones: perShell.reduce((a, b) => a + b)
   };
 }
 const timelessClosedEnsemble = auditOrbit(seed);
@@ -67,7 +80,7 @@ const emergentTrajectory8 = clockPhases8.map(relationalWindowReadout);
 const widths = [6, 12, 18, 24], depths = [1, 2, 4, 8];
 function truncationProfile24(W) {
   if (!widths.includes(W)) throw new RangeError('W');
-  return { W, countedLayersK: W / 6, residualBits: 24 - W };
+  return { W, countedLayersK: W / 6, residualBits: 24 - W, microstates: 2 ** (24 - W) };
 }
 function allocateObserverRegister24(K) {
   if (!depths.includes(K)) throw new RangeError('K');
@@ -85,14 +98,14 @@ const [TOWER, WINDOW, TIME, BALANCE, LAB] = [...$('presets').children].map(b => 
 const presets = {
   [TOWER]: {
     title: ['归纳塔与余归纳环', 'Inductive tower and coinductive loop'],
-    caption: ['左边从第 0 层往上数，右边每过接缝翻转一壳。', 'The tower counts from floor 0. One shell flips at each crossing.'],
-    note: ['塔有指定的底。环上四个壳的边缘分布相同。', 'The tower starts at a floor. All four shells on the loop have the same marginal.'],
+    caption: ['左边每格是一位层号记忆，右边每过接缝翻转一壳。', 'Each block stores one counter bit. One shell flips at each crossing.'],
+    note: ['给第 0 到 N 层编号需要 ⌈log₂(N + 1)⌉ 位。单态种子只需 0 位。', 'Floors 0 to N need ⌈log₂(N + 1)⌉ bits. The single seed state needs none.'],
     dial: ['换位次数', 'Gauge shifts'], trend: ['每壳有多少个 1？', 'Ones per shell'],
-    colors: [['cyan', '环', 'Loop'], ['violet', '塔', 'Tower']], still: 3, end: 7
+    colors: [['cyan', '环', 'Loop'], ['magenta', '计数位', 'Counter bits']], still: 3, end: 7
   },
   [WINDOW]: {
     title: ['有限窗口与截断面', 'A finite window and its floor'],
-    caption: ['卡尺每跨过六位，就多看见一层。', 'Each six-bit span brings one more layer into view.'],
+    caption: ['相位 m 选定一个字。卡尺每跨过六位，就多看见一层。', 'Phase m selects a word. Each six-bit span reveals one more shell.'],
     note: ['云团里每一点代表窗外的一位。窗口合拢时，最后六点消失。', 'Each dot below the floor stands for one omitted bit. The last six disappear at closure.'],
     dial: ['窗口宽度 W', 'Window width W'], trend: ['窗外还剩多少位？', 'Bits outside the window'],
     colors: [['cyan', '窗内', 'Inside'], ['magenta', '余位', 'Residual']], still: 1, end: 3
@@ -119,10 +132,13 @@ const presets = {
     colors: [['cyan', '时钟', 'Clock'], ['violet', '其余壳', 'Other shells']], still: 2, end: 8
   }
 };
-let card, orbit = timelessClosedEnsemble, index = 0;
-const phase = () => index % orbit.period;
+let card, orbit = timelessClosedEnsemble, index = 0, caliperPhase = 0, floor = 7;
+const phase = () => card === WINDOW ? caliperPhase : index % orbit.period;
 const reading = () => orbit.rows[phase()];
-const profile = () => truncationProfile24(widths[index]);
+function profile() {
+  const p = truncationProfile24(widths[index]);
+  return { ...p, visible: reading().slice(0, p.countedLayersK) };
+}
 const allocation = () => allocateObserverRegister24(depths[index]);
 
 const tau = 2 * Math.PI;
@@ -195,6 +211,7 @@ function loopAt(c, r, visible, tilt) {
       color, grid: { every: [6, 6], alpha: .28 }, alpha: k < visible ? .96 : .42
     });
     const mid = (start + end) / 2;
+    if (k >= visible) continue;
     for (let i = 0; i < 6; i++) {
       const u = mid + (i - 2.5) * tau / 24;
       const set = (reading()[k] >> i) & 1;
@@ -205,7 +222,7 @@ function loopAt(c, r, visible, tilt) {
 }
 
 function tower({ w, h, at, size, tag }) {
-  const n = index + 1;
+  const n = counterBits(floor);
   const r = size(Math.min(w * .209, h * .37));
   const c = at(w * .695, h * .5);
   const point = loopAt(c, r, 4, .51);
@@ -230,9 +247,8 @@ function tower({ w, h, at, size, tag }) {
   for (let j = 0; j < n; j++) {
     const p = add(base, [0, 0, j * dz]);
     const width = a * (1 - j * .045);
-    block('level' + j, p, [width, width * .78, dz * .46], P.violet, j === 0 ? 1 : .8);
-    if (j === 0) tag('floor', p, L('底 0', 'Floor 0'), 0, width * sc.unit * .25 + 15);
-    else tag('level' + j, p, 'L' + j, -width * sc.unit * .57 - 14);
+    block('level' + j, p, [width, width * .78, dz * .46], P.magenta, j === 0 ? 1 : .8);
+    tag('level' + j, p, (floor >> j) & 1, -width * sc.unit * .57 - 14);
     if (j) wire(add(p, [0, 0, -dz]), p, P.ink);
   }
   return rail((index + .5) * tau / 8);
@@ -248,7 +264,7 @@ function caliper({ w, h, at, size, tag }) {
   sc.tube('gauge', seq(73).map(i => jaw(end * i / 72)), { r: .026 * r, color: P.ink });
   for (const u of [0, end]) sc.line([jaw(u), point(u, 0)], { color: P.ink, width: 3 });
   for (let j = 1; j <= K; j++) {
-    tag('layer' + j, point((j - .5) * tau / 4, 0), L('层 ', 'Layer ') + j, 0, j < 3 ? -18 : 18);
+    tag('layer' + j, point((j - .5) * tau / 4, 0), 'S' + (j - 1) + '=' + reading()[j - 1], 0, j < 3 ? -18 : 18);
   }
   const floor = at(w / 2, .706 * h);
   block('floor', floor, [r * 2.12, r * .55, r * .04], P.violet, .46);
@@ -327,7 +343,8 @@ function laboratory({ w, h, at, size, tag }) {
     const active = i === phase();
     row.forEach((v, k) => {
       const p = cell(i, k);
-      const color = active ? P.amber : k === 0 ? P.cyan : P.violet;
+      const conflict = k === 1 && new Set(conditionalTargets(orbit, row[0])).size > 1;
+      const color = conflict ? P.magenta : orbit.period === 1 ? P.violet : active ? P.amber : k === 0 ? P.cyan : P.violet;
       block('cell' + i + '-' + k, p, [.84 * dx, .36 * dz, .69 * dz], color, active ? .94 : .54);
       tag('cell' + i + '-' + k, p, v);
       if (i && k < 3) wire(cell(i - 1, k + 1), p, P.cyan, .32);
@@ -375,34 +392,67 @@ function trend() {
   });
 }
 
+function buildStops() {
+  const labels = {
+    [TOWER]: floors.map(n => n ? 'N=' + n : L('0 位', '0-bit')),
+    [WINDOW]: widths.map(w => 'W=' + w),
+    [TIME]: clockPhases8.map(c => 'c=' + c),
+    [BALANCE]: depths.map(k => '(' + k + ',' + 8 / k + ')'),
+    [LAB]: [hex(spine24), hex(seed), '(0,1,0,2)']
+  }[card];
+  $('options').replaceChildren(...labels.map((label, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.title = L('选择', 'Select ') + label;
+    b.setAttribute('aria-label', b.title);
+    b.onclick = () => {
+      if (card === LAB) selectSeed(exampleSeeds[i]);
+      else if (card === TOWER) {
+        clock.pause();
+        floor = floors[i];
+        summarize();
+        paint();
+      } else seek(i);
+    };
+    return b;
+  }));
+  $('phase').hidden = card !== WINDOW;
+  $('phase').value = caliperPhase;
+}
+
 function summarize() {
   const row = reading(), selected = orbit.words[phase()];
   const targets = conditionalTargets(orbit, row[0]);
   const p = presets[card];
-  let result, value, detail, rows;
+  let result, value, detail, rows, comparison = '';
   const equal = orbit.equalMarginals ? 'P₀ = P₁ = P₂ = P₃' : '≠';
   const distribution = '{' + orbit.marginals[0].join(', ') + '}';
   const global = L('全局', 'Global') + ' Δ = ' + orbit.delta;
   const counts = orbit.ones + '/' + (orbit.period * 24);
   if (card === TOWER) {
     value = index;
-    result = L('底 0', 'Floor 0') + ' → L' + index + '   ·   ' + L('喉口', 'Throat') + ' 42   ·   ' + hex(spine24);
-    rows = [[L('当前四壳', 'Current shells'), row.join(' · ')], [L('无底层标签', 'Initial floor labels'), '0 bit'],
+    result = floor ? L('底 0', 'Floor 0') + ' → N = ' + floor + ' · ' + counterBits(floor) + L(' 位', ' bit') :
+      L('单态种子 · 0 位', 'Single seed state · 0 bit');
+    comparison = L('喉口 42 · 层号记忆 0 位', 'Throat 42 · 0 bits of layer memory') + ' · ' + hex(spine24);
+    rows = [[L('当前四壳', 'Current shells'), row.join(' · ')], [L('种子层号记忆', 'Seed layer memory'), L('0 位', '0 bit')],
       [L('固定脊柱', 'Fixed spine'), hex(spine24)], [L('边缘分布', 'Marginals'), equal]];
     detail = distribution;
   } else if (card === WINDOW) {
-    const { W, countedLayersK, residualBits } = profile();
-    value = W + ' bit';
-    result = 'W = ' + W + '   ·   K = ' + countedLayersK + '   ·   ' + L('余 ', 'Left ') + residualBits + ' bit';
-    rows = [[L('窗内层数', 'Visible layers'), countedLayersK], [L('余位', 'Residual bits'), residualBits],
-      [L('截断面', 'Floor'), 'W = ' + W]];
-    detail = W + ' + ' + residualBits + ' = 24 bit';
+    const { W, countedLayersK, residualBits, microstates, visible } = profile();
+    const states = microstates.toLocaleString('en-US');
+    const prefix = '[' + visible.join(', ') + ']';
+    value = W + L(' 位', ' bit');
+    result = 'W = ' + W + ' · K = ' + countedLayersK + ' · ' + L('余 ', 'Left ') + residualBits + L(' 位', ' bit');
+    comparison = hex(selected) + ' ' + prefix + ' · ' + states + L(' 种微态', microstates === 1 ? ' state' : ' states');
+    rows = [[L('窗内层数', 'Visible layers'), countedLayersK], [L('可见壳', 'Visible shells'), prefix],
+      [L('余位', 'Residual bits'), residualBits], [L('微态数', 'Microstates'), states]];
+    detail = 'm = ' + caliperPhase + ' · ' + hex(selected);
   } else if (card === TIME) {
     value = row[0];
     result = 'Ω   ·   ' + global + '   ·   ' + row[0] + ' → ' + relationalWindowReadout(row[0]);
     rows = [['S₀ → S₁', row[0] + ' → ' + relationalWindowReadout(row[0])],
-      [L('全局异或（32 个壳）', 'Global XOR (32 shells)'), hex(orbit.xor)],
-      [L('8 个整字的异或', 'Packed XOR (8 words)'), hex(orbit.packedXor)], [L('置位数', 'Ones'), counts],
+      [L('置位数', 'Ones'), counts],
       [L('各壳置位数', 'Ones per shell'), orbit.perShell.join(' · ')],
       ['S₀ ≠ S₁', emergentTrajectory8.filter((v, j) => v !== clockPhases8[j]).length + '/8']];
     detail = emergentTrajectory8.join(' → ');
@@ -418,11 +468,23 @@ function summarize() {
     value = index;
     result = 'T = ' + orbit.period + '   ·   ' + hex(selected) + '   ·   ' + row.join(' ');
     rows = [[L('周期', 'Period'), orbit.period], ['S₀ → S₁', row[0] + ' → ' + targets.join(', ')],
-      [L('四壳边缘分布', 'Shell marginals'), equal], [L('整字异或', 'Packed XOR'), hex(orbit.packedXor)], [L('置位数', 'Ones'), counts]];
+      [L('四壳边缘分布', 'Shell marginals'), equal], [L('置位数', 'Ones'), counts]];
+    comparison = row[0] + ' → ' + targets.join(', ') + L(' · 闭环与移位漂移 ', ' · Loop / shift drift ') +
+      hex(orbit.loopDrift) + ' / ' + hex(orbit.shiftDrift);
     detail = distribution;
   }
+  if (card === LAB || card === TIME) {
+    rows.push([L('闭环跃迁异或漂移', 'Loop transition XOR drift'), hex(orbit.loopDrift)],
+      [L('移位系综异或漂移', 'Shift ensemble XOR drift'), hex(orbit.shiftDrift)],
+      [L('壳边缘异或（打包）', 'Shell marginal XOR'), hex(orbit.packedXor)],
+      [L('各壳边缘异或', 'XOR per shell'), orbit.shellXors.join(' · ')],
+      [L('四壳奇偶校验', 'Four-shell parity'), orbit.xor]);
+  }
+  const active = card === LAB ? exampleSeeds.indexOf(orbit.words[0]) : card === TOWER ? floors.indexOf(floor) : index;
+  [...$('options').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
   text('value', value);
   text('stageResult', result);
+  text('comparison', comparison);
   text('detail', detail);
   text('audit', card === TOWER ? L('翻转不动点 ', 'Fixed under the flip ') + fixed.join(', ') :
     card === BALANCE ? L('按三位一帧分配。', 'Each frame receives three bits.') :
@@ -430,8 +492,10 @@ function summarize() {
     global + ' · ' + L('周期 ', 'Period ') + orbit.period);
   $('readouts').innerHTML = rows.map(([label, v], j) =>
     '<div class="' + (j ? 'wide' : 'key') + '"><dt>' + label + '</dt><dd>' + v + '</dd></div>').join('');
-  $('dial').value = index;
+  $('dial').value = $('lam').value = index;
   $('dial').setAttribute('aria-valuetext', String(value));
+  $('dial').setAttribute('aria-label', L(...p.dial));
+  $('dial').title = L(...p.dial);
   handle.setAttribute('aria-label', L(...p.dial) + ' ' + value);
   handle.title = L('左右拖动调节', 'Drag left or right to adjust');
 }
@@ -440,13 +504,13 @@ const camera = { yaw: -.31, pitch: .43, zoom: 1 };
 let inView = true;
 const paint = kit.painter(() => {
   trend();
-  const rect = stage.getBoundingClientRect();
-  if (!inView || !rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
-      rect.right <= 0 || rect.left >= innerWidth) return;
+  // A context compiling offscreen still needs its final frame before it can park.
+  if (!inView && sc.parked()) return;
   sc.begin();
   const view = frame();
   view.finish(scenes[card](view, clock.t));
   sc.end();
+  if (!inView) sc.park();
 }, [stage, $('trend'), topBand, bottomBand]);
 const sc = kit.solid(stage, { canvas: $('cv'), ...camera, onChange: paint });
 // kit.cards and kit.chips call refresh on release. Use the guarded painter
@@ -456,16 +520,20 @@ if (window.IntersectionObserver) {
   new IntersectionObserver(entries => {
     inView = entries.at(-1).isIntersecting;
     if (inView) paint();
+    else sc.park();
   }).observe(stage);
 } else {
   window.addEventListener('scroll', paint, { passive: true });
 }
 const clock = kit.clock({
-  play: $('play'), range: $('lam'), label: $('tau'), rangeStep: 1, max: 7,
+  play: $('play'), range: $('lam'), label: $('tau'), rangeStep: 1, max: 7, keys: false,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
-  onChange(t) {
-    const changed = index !== Math.round(t);
-    index = Math.round(t);
+  onChange(t, c) {
+    const step = Math.round(t);
+    if (!c.playing && t !== step) c.set(step, true);
+    const changed = index !== step;
+    index = step;
+    $('lam').value = step;
     if (changed) summarize();
     if (changed || card === BALANCE) paint();
   }
@@ -482,9 +550,28 @@ function localize() {
   text('trendTitle', L(...p.trend));
   $('legend').innerHTML = [...p.colors, ['amber', '当前', 'Selected']].map(([c, zh, en]) =>
     '<span><i class="sw" style="color:var(--' + c + ')"></i>' + L(zh, en) + '</span>').join('');
-  for (const id of ['rew', 'play', 'step', 'resetView']) $(id).title = $(id).getAttribute('aria-label');
+  buildStops();
+  syncTitles();
   summarize();
   paint();
+}
+function syncTitles() {
+  for (const el of document.querySelectorAll('button[data-aria-en], select[data-aria-en], input[data-aria-en]')) {
+    el.title = L(el.dataset.ariaZh || el.getAttribute('aria-label'), el.dataset.ariaEn);
+  }
+  for (const el of document.querySelectorAll('.preset, #infoBtn, #shift')) {
+    el.title = el.querySelector('.' + TRV.lang()).textContent;
+    el.setAttribute('aria-label', el.title);
+  }
+  for (const el of document.querySelectorAll('[data-period]')) {
+    el.title = L('周期 ', 'Period ') + el.dataset.period;
+    el.setAttribute('aria-label', el.title);
+  }
+  for (const k of slots) {
+    const el = $('s' + k);
+    el.title = L('种子壳 ', 'Seed shell ') + k;
+    el.setAttribute('aria-label', el.title);
+  }
 }
 function resetView(ms = 240) {
   sc.view([camera.yaw, camera.pitch, 1], ms);
@@ -507,6 +594,8 @@ const cards = kit.cards($('presets'), {
     clock.pause();
     card = key;
     orbit = timelessClosedEnsemble;
+    caliperPhase = 0;
+    floor = 7;
     const p = presets[key];
     $('seeds').hidden = key !== LAB;
     if (key === LAB) selectSeed(seed);
@@ -525,6 +614,13 @@ const cards = kit.cards($('presets'), {
     opening = false;
   }
 });
+for (const m of seq(8)) $('phase').add(new Option('m=' + m, m));
+$('phase').onchange = () => {
+  clock.pause();
+  caliperPhase = Number($('phase').value);
+  summarize();
+  paint();
+};
 for (const k of slots) {
   const input = $('s' + k);
   for (const v of words6) input.add(new Option(String(v), v));
@@ -533,9 +629,9 @@ for (const k of slots) {
 for (const b of $('seeds').querySelectorAll('[data-period]')) b.onclick = () => selectSeed(samples[b.dataset.period]);
 $('shift').onclick = () => seek(index === clock.max ? 1 : index + 1);
 $('dial').oninput = e => seek(Number(e.target.value));
-$('rew').onclick = () => seek(0);
-$('step').onclick = () => clock.stepBy(1);
-$('resetView').onclick = () => resetView();
+$('back').onclick = () => seek(0);
+$('step').onclick = () => seek(index + 1);
+$('reset').onclick = () => resetView();
 
 let drag;
 handle.addEventListener('pointerdown', ev => {
@@ -594,9 +690,12 @@ drawer.addEventListener('keydown', e => {
 });
 kit.keys(Object.fromEntries([
   ...Object.keys(presets).map((key, i) => [String(i + 1), () => cards.pick(key)]),
+  [' ', clock.toggle], ['ArrowLeft', () => seek(index - 1)], ['ArrowRight', () => seek(index + 1)],
+  ['Home', () => seek(0)], ['End', () => seek(clock.max)],
   ['e', openDrawer]
 ]));
 TRV.onLang(localize);
+document.addEventListener('DOMContentLoaded', syncTitles);
 cards.pick(cards.initial(TOWER));
 window.TRV_THUMB = async () => {
   cards.pick(TOWER);
@@ -608,7 +707,8 @@ window.FINITE_WINDOW_24_DEBUG = Object.freeze({
   allocateObserverRegister24, auditOrbit,
   get audit() { return structuredClone({ seed, spine24, fixed, timelessClosedEnsemble, clockPhases8, emergentTrajectory8 }); },
   get state() {
-    return structuredClone({ card, index, t: clock.t, playing: clock.playing, orbit, row: reading(),
+    return structuredClone({ card, index, t: clock.t, playing: clock.playing, orbit, row: reading(), phase: phase(),
+      word: orbit.words[phase()], floor: card === TOWER ? floor : null,
       targets: conditionalTargets(orbit, reading()[0]), anchor, profile: card === WINDOW ? profile() : null,
       allocation: card === BALANCE ? allocation() : null });
   }

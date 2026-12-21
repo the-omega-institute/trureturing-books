@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
+import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers, playsAfter } from '../../../../tools/node/viz-testkit.mjs';
 
 const book = 'quantum-geometry';
 const id = 'layerless-timeless-finite-window-projection-sandbox';
@@ -28,7 +28,7 @@ const reference = row => {
   return rows.slice(0, new Set(rows.map(pack)).size);
 };
 async function numbers(page) {
-  const seeds = [seed, [42, 42, 42, 42], [21, 42, 21, 42], [21, 22, 25, 26], [0, 0, 1, 2],
+  const seeds = [seed, [42, 42, 42, 42], [21, 42, 21, 42], [21, 22, 25, 26], [0, 1, 0, 2], [0, 0, 1, 2],
     ...seq(64).flatMap(v => seq(4).map(k => seq(4).map(j => j === k ? v : 0)))];
   const data = await page.evaluate(seeds => {
     const api = window.FINITE_WINDOW_24_DEBUG;
@@ -41,7 +41,7 @@ async function numbers(page) {
         let x = w;
         for (let i = 0; i < 8; i++) x = api.shiftScaleGauge24(x);
         const a = api.auditOrbit(w);
-        return [w, x, a.rows, a.equalMarginals, a.sameSet];
+        return [w, x, a.rows, a.equalMarginals, a.sameSet, a.loopDrift, a.shiftDrift, a.packedXor];
       }),
       truncations: [6, 12, 18, 24].map(api.truncationProfile24),
       allocations: [1, 2, 4, 8].map(api.allocateObserverRegister24)
@@ -51,10 +51,14 @@ async function numbers(page) {
   eq('Klein involution', data.twice, seq(64));
   eq('fixed transitions', data.fixed, [21, 22, 25, 26, 37, 38, 41, 42]);
   eq('little-endian seed, masked pack and spine', [data.seed, data.packed, data.spine24], [0xAC2040, 0xAC2040, 11184810]);
-  const bad = seeds.findIndex((s, i) => !isDeepStrictEqual(data.paths[i], [pack(s), pack(s), reference(s), true, true]));
+  const bad = seeds.findIndex((s, i) => {
+    const orbit = reference(s);
+    return !isDeepStrictEqual(data.paths[i], [pack(s), pack(s), orbit, true, true, 0, 0, orbit.map(pack).reduce((a, b) => a ^ b)]);
+  });
   check('eight shifts close and every shell agrees with cyclic base-four windows', bad === -1, JSON.stringify(seeds[bad]));
   const a = data.timelessClosedEnsemble;
   eq('closed ensemble', a.rows, reference(seed));
+  eq('benchmark marginal XOR', [a.shellXors, a.packedXor], [[60, 60, 60, 60], 0xF3CF3C]);
   eq('packed XOR retains shell offsets', a.packedXor, reference(seed).map(pack).reduce((a, b) => a ^ b));
   eq('global stationary counts', [a.period, a.sameSet, a.delta, a.xor, a.ones, a.perShell], [8, true, 0, 0, 96, [24, 24, 24, 24]]);
   eq('identical multisets', a.marginals, seq(4).map(() => [0, 1, 2, 40, 43, 61, 62, 63]));
@@ -79,7 +83,101 @@ async function adjust(page, value) {
   return state(page);
 }
 
+async function language(page, lang, label) {
+  const bad = await page.evaluate(lang => {
+    const cjk = /[\p{Script=Han}　-〿＀-￯]/u;
+    const errors = [];
+    if (document.documentElement.dataset.lang !== lang) errors.push('language');
+    if (lang === 'en' && cjk.test(document.title + document.body.innerText)) errors.push('visible text');
+    for (const el of document.querySelectorAll('button, input, select')) {
+      if (!el.title || !el.getAttribute('aria-label')) errors.push(el.id || el.textContent);
+    }
+    for (const el of document.querySelectorAll('[title], [aria-label]')) {
+      for (const key of ['title', 'aria-label']) {
+        const v = el.getAttribute(key);
+        if (v !== null && (!v || cjk.test(v) !== (lang === 'zh'))) errors.push([el.id, key, v]);
+      }
+    }
+    for (const id of ['back', 'play', 'step', 'reset']) {
+      const el = document.getElementById(id);
+      if (!el?.title || el.title !== el.getAttribute('aria-label')) errors.push(id);
+    }
+    return errors;
+  }, lang);
+  eq(label + ' ' + lang + ' visible text, labels and tooltips', bad, []);
+}
+
+async function auditReadouts(page, packed) {
+  const values = await page.locator('#readouts > div').evaluateAll(items =>
+    Object.fromEntries(items.map(el => [el.querySelector('dt').innerText, el.querySelector('dd').innerText])));
+  eq('displayed drift and packed marginal ' + packed,
+    [values['Loop transition XOR drift'], values['Shift ensemble XOR drift'], values['Shell marginal XOR']],
+    ['0x000000', '0x000000', packed]);
+}
+
+async function caliper(page) {
+  const prefixes = [[0], [0, 1], [0, 1, 2], [0, 1, 2, 43]];
+  for (const m of seq(8)) {
+    if (m) await page.selectOption('#phase', String(m));
+    const row = reference(seed)[m];
+    for (const j of seq(4)) {
+      const s = await adjust(page, j);
+      const visible = m ? row.slice(0, j + 1) : prefixes[j];
+      const remaining = [18, 12, 6, 0][j], states = [262144, 4096, 64, 1][j];
+      eq('caliper m=' + m + ' width ' + (j + 1) * 6, [s.phase, s.word, s.row, s.profile],
+        [m, pack(row), row, { W: (j + 1) * 6, countedLayersK: j + 1, residualBits: remaining, microstates: states, visible }]);
+      const output = await page.innerText('#comparison');
+      check('caliper prefix, residual and multiplicity ' + m + '/' + j,
+        output.includes('[' + visible.join(', ') + ']') && output.includes(states.toLocaleString('en-US')) &&
+        (await page.innerText('#stageResult')).includes('Left ' + remaining + ' bit'), output);
+    }
+  }
+}
+
+async function playback(page) {
+  // Observe a real fractional tick, then pause within that tick before another frame can run.
+  const pausedAt = await page.evaluate(() => new Promise((resolve, reject) => {
+    const api = window.FINITE_WINDOW_24_DEBUG;
+    const observer = new MutationObserver(() => {
+      const { playing, t } = api.state;
+      if (!playing || t < 2.55) return;
+      clearTimeout(deadline);
+      observer.disconnect();
+      document.querySelector('#play').click();
+      resolve(t);
+    });
+    const deadline = setTimeout(() => {
+      observer.disconnect();
+      reject(new Error('No fractional clock advancement from 2'));
+    }, 30000);
+    observer.observe(document.querySelector('#tau'), { childList: true });
+    document.querySelector('#dial').value = '2';
+    document.querySelector('#dial').dispatchEvent(new Event('input'));
+    document.querySelector('#play').click();
+  }));
+  check('fractional pause near 2.6', pausedAt >= 2.55 && pausedAt < 2.66, String(pausedAt));
+  const sync = async (action, n) => {
+    const s = await state(page);
+    eq(action, [s.playing, s.t, s.index, +await page.inputValue('#dial'), +await page.inputValue('#lam')],
+      [false, n, n, n, n]);
+  };
+  await sync('fractional pause', 3);
+  await page.click('#step');
+  await sync('step from rounded position', 4);
+  for (const el of ['#lam', '#dial', '#stage']) {
+    await page.locator(el).press('ArrowRight');
+    await sync(el + ' forward', 5);
+    await page.locator(el).press('ArrowLeft');
+    await sync(el + ' back', 4);
+  }
+}
+
 async function exercise(page) {
+  await language(page, 'en', 'direct URL');
+  for (const lang of ['zh', 'en']) {
+    await page.click('[data-lang-set="' + lang + '"]');
+    await language(page, lang, 'live switch');
+  }
   eq('ordered presets', await page.locator('[data-preset]').evaluateAll(bs => bs.map(b => b.dataset.preset)), ids);
   eq('only four evidence classes', await page.locator('#drawer .lean').evaluateAll(bs => bs.map(b => b.className)),
     ['lean num', 'lean model', 'lean argued', 'lean open']);
@@ -88,12 +186,16 @@ async function exercise(page) {
     await crumb.locator('.zh').textContent() === '◂ 可视化索引');
   check('only non-theorem evidence', await page.locator('[data-lean-gid], .lean:not(.num,.model,.argued,.open), .okmark, .c-ok, .sw.ok, .ro .ok').count() === 0);
   await page.click('#infoBtn');
+  await language(page, 'en', 'drawer');
   const evidence = await page.locator('#drawer .argued').innerText();
   check('original literature', ['Aczel', 'Rutten', 'DeWitt', 'Page & Wootters', 'Giovannetti', 'Rovelli', 'Wilson'].every(s => evidence.includes(s)));
   await page.keyboard.press('Escape');
+  check('card autoplay advances the integer step', await playsAfter(page, () => page.click('[data-preset="' + ids[2] + '"]')));
+  await playback(page);
   const handle = page.locator('#stageHandle');
   for (const i of seq(5)) {
     await choose(page, i);
+    await language(page, 'en', 'card ' + i);
     const press = async key => {
       await handle.press(key);
       await settle(page);
@@ -132,12 +234,9 @@ async function exercise(page) {
       eq('tower reads the last rotation', (await adjust(page, 7)).row, reference(seed)[7]);
       check('floor remains labeled', (await page.locator('#stage').innerText()).includes('Floor 0'));
     } else if (i === 1) {
-      for (const j of seq(4)) {
-        const p = (await adjust(page, j)).profile;
-        eq('caliper ' + j, [p.countedLayersK, p.residualBits], [j + 1, [18, 12, 6, 0][j]]);
-        check('residual visible ' + j, (await page.innerText('#stageResult')).includes('Left ' + p.residualBits + ' bit'));
-      }
+      await caliper(page);
     } else if (i === 2) {
+      await auditReadouts(page, '0xF3CF3C');
       for (const j of seq(8)) {
         const s = await adjust(page, j);
         eq('stationary orbit and beat ' + j, [s.orbit.rows, s.targets], [reference(seed), [trajectory[j]]]);
@@ -156,6 +255,7 @@ async function exercise(page) {
     await settle(page);
     const s = await state(page);
     eq('period ' + n, s.orbit.period, n);
+    if (n === 1 || n === 8) await auditReadouts(page, n === 1 ? '0xAAAAAA' : '0xF3CF3C');
     if (n === 1) eq('stationary spine has one unchanged pair', [s.orbit.words, s.targets], [[0xAAAAAA], [42]]);
     eq('seed orbit ' + n, s.orbit.rows, reference(s.row));
     await page.click('#shift');
@@ -170,7 +270,7 @@ async function exercise(page) {
   await page.locator('#lam').fill('8');
   await settle(page);
   eq('eight steps close the custom orbit', (await state(page)).row, [0, 1, 0, 2]);
-  await page.click('#rew');
+  await page.click('#back');
   await settle(page);
   await page.click('#step');
   await settle(page);
@@ -217,49 +317,170 @@ async function layout(page, label) {
   eq(label + ' English', await cjkLeftovers(page), []);
 }
 
-// A full lab can scroll past the stage to the deck. A figure hides that deck.
-const lab = await T.open(book, id, '?lang=en&embed=1', { viewport: { width: 334, height: 500 } });
-await settle(lab);
-const preset = lab.locator('#presets [data-preset]').last();
-const stageVisibility = visible => lab.evaluate(visible => new Promise(resolve => {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting !== visible) return;
-    observer.disconnect();
-    resolve();
+async function pixels(page, label, capture = false) {
+  const image = capture ? (await page.screenshot()).toString('base64') : null;
+  const scans = await page.evaluate(async image => {
+    const scan = (source, name) => {
+      const { width, height } = source;
+      const cv = document.createElement('canvas');
+      cv.width = width;
+      cv.height = height;
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(source, 0, 0);
+      const data = ctx.getImageData(0, 0, width, height).data;
+      let green = 0, ink = 0, sample;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        if (!data[i + 3]) continue;
+        if (Math.max(r, g, b) > 60) ink++;
+        if (g > r && g > b) {
+          green++;
+          sample ||= [r, g, b, i / 4 % width, Math.floor(i / 4 / width)];
+        }
+      }
+      return { name, width, height, green, ink, sample };
+    };
+    TRV.kit.flush();
+    const results = [scan(document.querySelector('#stage .solid-gl') || document.querySelector('#cv'), 'stage')];
+    const trend = document.querySelector('#trend');
+    if (trend.clientWidth) results.push(scan(trend, 'plot'));
+    if (image) {
+      const png = new Image();
+      png.src = 'data:image/png;base64,' + image;
+      await png.decode();
+      results.push(scan(png, 'screen'));
+    }
+    return results;
+  }, image);
+  check(label + ' drawn, zero green pixels', scans.every(s => s.ink > 100 && s.green === 0), JSON.stringify(scans));
+}
+
+async function figures(page, width, height) {
+  const stops = [
+    ['N=1', 'N=3', 'N=7', 'N=15', 'N=100', '0-bit'],
+    ['W=6', 'W=12', 'W=18', 'W=24'],
+    phases.map(c => 'c=' + c),
+    ['(1,8)', '(2,4)', '(4,2)', '(8,1)'],
+    ['0xAAAAAA', '0xAC2040', '(0,1,0,2)']
+  ];
+  await page.setViewportSize({ width, height });
+  for (const [i, expected] of stops.entries()) {
+    if (i) await page.click('#tour [data-tour="next"]');
+    await pause(page);
+    const label = width + '×' + height + ' figure ' + i;
+    const buttons = page.locator('main.center > .strip#stops button');
+    eq(label + ' comparisons', await buttons.allTextContents(), expected);
+    const clear = await page.evaluate(() => {
+      const rect = el => el.getBoundingClientRect();
+      const strip = rect(document.querySelector('#stops'));
+      const controls = [...document.querySelectorAll('#stops button, #stops select:not([hidden])')];
+      return TRV.figure && document.documentElement.scrollHeight <= innerHeight &&
+        strip.top >= rect(document.querySelector('#stage')).bottom && strip.bottom <= rect(document.querySelector('#tour')).top &&
+        controls.every((el, k) => {
+          const r = rect(el);
+          return r.width >= 24 && r.height >= 24 && r.left >= 0 && r.right <= innerWidth &&
+            r.top >= strip.top && r.bottom <= strip.bottom && el.scrollWidth <= el.clientWidth &&
+            document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el &&
+            controls.slice(0, k).map(rect).every(s => r.right <= s.left || r.left >= s.right || r.bottom <= s.top || r.top >= s.bottom);
+        });
+    });
+    check(label + ' stops fit and receive clicks', clear);
+    if (i === 1) await page.selectOption('#phase', '1');
+    for (const j of seq(expected.length)) {
+      await buttons.nth(j).click();
+      await settle(page);
+      const s = await state(page);
+      const output = await page.innerText('#stageResult');
+      const match = [
+        () => s.floor === [1, 3, 7, 15, 100, 0][j] && output.includes([1, 2, 3, 4, 7, 0][j] + ' bit'),
+        () => s.profile.W === 6 * (j + 1) && s.word === 0xFEB081 && isDeepStrictEqual(s.profile.visible, reference(seed)[1].slice(0, j + 1)),
+        () => output.includes(phases[j] + ' → ' + trajectory[j]),
+        () => output === '3 × ' + 2 ** j + ' × ' + 2 ** (3 - j) + ' = 24 bit',
+        () => isDeepStrictEqual(s.row, [[42, 42, 42, 42], seed, [0, 1, 0, 2]][j]) &&
+          isDeepStrictEqual(s.targets, [[42], [1], [1, 2]][j])
+      ][i]();
+      check(label + ' ' + expected[j], match && !s.playing && await buttons.nth(j).getAttribute('aria-pressed') === 'true', output);
+      if (width === 334) await pixels(page, label + ' ' + expected[j]);
+    }
+  }
+  await page.click('#tour [data-tour="next"]');
+}
+
+// Hold only the first preparation result. The stage, WebGL renderer and shaders are real.
+async function parking(early) {
+  const lab = await T.open(book, id, '?lang=en&embed=1', { viewport: { width: 334, height: 500 } });
+  if (early) {
+    await lab.route('**/solid-core.js', route => route.fulfill({ contentType: 'application/javascript', body: `
+      export * from './solid-core.js?native';
+      import { createScene as create } from './solid-core.js?native';
+      export function createScene(options) {
+        const scene = create(options);
+        const prepare = scene.prepare;
+        scene.prepare = async renderer => {
+          scene.prepare = prepare;
+          const pending = prepare(renderer);
+          await new Promise(resolve => { window.releaseShader = resolve; });
+          return pending;
+        };
+        return scene;
+      }` }));
+    await lab.reload();
+    await lab.locator('#stage[aria-busy="true"] canvas.solid-gl').waitFor({ state: 'attached' });
+  } else {
+    await settle(lab);
+    check('settled context live before scroll', await lab.evaluate(() =>
+      !TRV.solids[0].parked() && TRV.solids[0].faces > 0 && !document.querySelector('#stage').hasAttribute('aria-busy')));
+  }
+  const preset = lab.locator('#presets [data-preset]').last();
+  const stageVisibility = visible => lab.evaluate(visible => new Promise(resolve => {
+    const deadline = setTimeout(() => { observer.disconnect(); resolve(false); }, 15000);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting !== visible) return;
+      observer.disconnect();
+      clearTimeout(deadline);
+      resolve(true);
+    });
+    observer.observe(document.querySelector('#stage'));
+  }), visible);
+  await preset.evaluate(button => button.scrollIntoView({ block: 'center' }));
+  check('stage left viewport', await stageVisibility(false));
+  if (early) {
+    check('WebGL compiling as stage leaves viewport', await lab.evaluate(() =>
+      !TRV.solids[0].parked() && document.querySelector('#stage').getAttribute('aria-busy') === 'true'));
+    await lab.evaluate(() => window.releaseShader());
+    await settle(lab);
+  }
+  const before = await lab.evaluate(() => {
+    const sc = TRV.solids[0];
+    const begin = sc.begin;
+    window.framesDrawn = 0;
+    sc.begin = () => { window.framesDrawn++; begin(); };
+    return sc.contexts;
   });
-  observer.observe(document.querySelector('#stage'));
-}), visible);
-await preset.evaluate(button => button.scrollIntoView({ block: 'center' }));
-await stageVisibility(false);
-const before = await lab.evaluate(() => {
-  const sc = TRV.solids[0];
-  const begin = sc.begin;
-  window.framesDrawn = 0;
-  sc.begin = () => { window.framesDrawn++; begin(); };
-  return sc.contexts;
-});
-check('334×500 full embed parked before click', before > 0 && await lab.evaluate(() =>
-  TRV.solids[0].parked() && document.querySelector('#stage').getBoundingClientRect().bottom <= 0));
-await preset.click();
-await settle(lab);
-await lab.locator('#step').evaluate(button => button.click());
-await settle(lab);
-const after = await lab.evaluate(() => ({
-  bottom: document.querySelector('#stage').getBoundingClientRect().bottom,
-  parked: TRV.solids[0].parked(), contexts: TRV.solids[0].contexts, frames: window.framesDrawn,
-}));
-check('334×500 offscreen preset click and clock step leave WebGL parked',
-  await preset.getAttribute('aria-pressed') === 'true' && after.bottom <= 0 &&
-  after.parked && after.contexts === before && after.frames === 0, JSON.stringify({ before, after }));
-await lab.locator('#stage').evaluate(el => el.scrollIntoView());
-await stageVisibility(true);
-await settle(lab);
-check('scroll back repaints the selected preset', await lab.evaluate(() =>
-  window.framesDrawn > 0 && !TRV.solids[0].parked() && TRV.solids[0].faces > 0));
-await lab.context().close();
-if (T.results.some(r => !r.ok)) await T.finish();
+  check('334×500 full embed parked on scroll ' + (early ? 'before settle' : 'after settle'), before > 0 && await lab.evaluate(() =>
+    TRV.solids[0].parked() && document.querySelector('#stage').getBoundingClientRect().bottom <= 0));
+  await preset.click();
+  await settle(lab);
+  await lab.locator('#step').evaluate(button => button.click());
+  await settle(lab);
+  const after = await lab.evaluate(() => ({
+    bottom: document.querySelector('#stage').getBoundingClientRect().bottom,
+    parked: TRV.solids[0].parked(), contexts: TRV.solids[0].contexts, frames: window.framesDrawn,
+  }));
+  check('334×500 offscreen preset click and clock step leave WebGL parked',
+    await preset.getAttribute('aria-pressed') === 'true' && after.bottom <= 0 &&
+    after.parked && after.contexts === before && after.frames === 0, JSON.stringify({ before, after }));
+  await lab.locator('#stage').evaluate(el => el.scrollIntoView());
+  check('stage entered viewport', await stageVisibility(true));
+  await settle(lab);
+  check('scroll back repaints the selected preset', await lab.evaluate(() =>
+    window.framesDrawn > 0 && !TRV.solids[0].parked() && TRV.solids[0].faces > 0));
+  await lab.context().close();
+}
 
 try {
+  await parking(true);
+  await parking(false);
   const page = await T.goto(book, id, '?lang=en');
   await settle(page);
   await numbers(page);
@@ -268,6 +489,7 @@ try {
   await T.goto(book, id, '?lang=en');
   await settle(page);
   await exercise(page);
+  const fig = await T.open(book, id, '?lang=en&embed=figure&preset=' + ids[0]);
   for (const [width, height] of [[1440, 900], [390, 844], [360, 740], [334, 500]]) {
     const p = width === 334 ? await T.open(book, id, '?lang=en&embed=1&preset=' + ids[0], { viewport: { width, height } }) : page;
     await p.setViewportSize({ width, height });
@@ -279,13 +501,23 @@ try {
       }, [3, 1, 3, 1, 2][i]);
       await settle(p);
       await layout(p, width + 'px card ' + (i + 1));
+      await pixels(p, width + 'px card ' + (i + 1), width === 1440);
     }
     if (p !== page) await p.context().close();
+    await figures(fig, width, height);
   }
-  for (const i of seq(5)) {
-    const still = await openStill(T, book, id, ids[i], 'en');
+  await fig.context().close();
+  const cover = await T.open(book, id, '?thumb=1', { viewport: { width: 1280, height: 720 } });
+  await cover.evaluate(() => window.TRV_THUMB());
+  await settle(cover);
+  await pixels(cover, '1280×720 cover', true);
+  await cover.context().close();
+  for (const lang of ['zh', 'en']) for (const i of seq(5)) {
+    const still = await openStill(T, book, id, ids[i], lang);
     const s = await state(still);
     eq('static frame ' + i, [s.card, s.index, s.playing], [ids[i], [3, 1, 3, 1, 2][i], false]);
+    await language(still, lang, 'still ' + i);
+    await pixels(still, lang + ' still ' + i, true);
     await still.context().close();
   }
   check('no browser errors', !T.errors.length, T.errors.join('\n'));
