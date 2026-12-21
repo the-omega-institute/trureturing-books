@@ -14,7 +14,7 @@
 <div class="app lab window24">
   <header class="top">
     <div class="brand">
-      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1>OMEGA<span>//</span>FINITE-WINDOW-24</h1>
       <p class="tagline"><span class="zh">窗口一变，能数的层和能读的拍就变了。</span><span class="en">The window sets how many layers and beats we can read.</span></p>
     </div>
@@ -124,12 +124,12 @@
     </header>
     <p><span class="zh">这组实验是示意，不是证明。</span><span class="en">This experiment is an illustration, not a proof.</span></p>
     <div class="lean num"><span class="ok">NUM</span><div>
-      <span class="zh">每次把第 0 壳送到末位，交换其中三对相邻位并逐位取反。四步后每壳都翻了一次，八步后全部复原。按第 0 壳筛选，再读第 1 壳。相同的钟值可以对应多个读数。</span>
-      <span class="en">Move shell 0 to the end, swap its three adjacent bit pairs and complement each bit. After four shifts every shell has flipped once. Eight shifts restore the word. Filter by shell 0 and read shell 1. A clock value can have several matches.</span>
+      <span class="zh">每次把第 0 壳送到末位，交换其中三对相邻位并逐位取反。四步后每壳都翻了一次，八步后全部复原。按第 0 壳筛选，再读第 1 壳。0xAC2040 的八个 s₀ 各不相同。对 (0,1,0,2)，s₀ = 0 对应 s₁ = 1 或 2。0xAAAAAA 是静止脊柱，只有 42 → 42，没有走时。</span>
+      <span class="en">Move shell 0 to the end, swap its three adjacent bit pairs and complement each bit. After four shifts every shell has flipped once. Eight shifts restore the word. Filter by shell 0 and read shell 1. The eight s₀ phases of 0xAC2040 are distinct. For (0,1,0,2), s₀ = 0 selects both 1 and 2. The stationary spine 0xAAAAAA has just 42 → 42 and no ticking clock.</span>
     </div></div>
     <div class="lean model"><span class="ok">MODEL</span><div>
-      <span class="zh">0 位起点表示不预设底层标签。环上的翻转接缝表示单侧粘合。每 6 位算一层，窗外余位用云团表示，质量与熵只作类比。另一种分法把八个三位帧排成 K 层、每层 H 拍。</span>
-      <span class="en">The 0-bit starting point assigns no floor label. The twist represents one-sided identification. Each six visible bits count as one layer. The cloud represents omitted bits, with mass and entropy as analogies. A separate allocation arranges eight three-bit frames into K layers of H beats each.</span>
+      <span class="zh">0 位起点表示不预设底层标签。环上的翻转接缝表示单侧粘合。每 6 位算一层，窗外余位用云团表示，质量与熵只作类比。Page–Wootters 条件钟要从 M 壳中至少看见两壳，并留有窗外部分，即 12 ≤ W &lt; 6M。将 s₁(c) 读成单值轨迹还要求参考读数 s₀ 在轨道上单射，每个 c 只选中一行。另一种分法把八个三位帧排成 K 层、每层 H 拍。</span>
+      <span class="en">The 0-bit starting point assigns no floor label. The twist represents one-sided identification. Each six visible bits count as one layer. The cloud represents omitted bits, with mass and entropy as analogies. This Page–Wootters clock needs two visible shells and an exterior, so 12 ≤ W &lt; 6M for M shells. A single-valued trajectory s₁(c) also requires injective reference readings s₀ along the orbit. Each c must select one row. A separate allocation arranges eight three-bit frames into K layers of H beats each.</span>
     </div></div>
     <div class="lean argued"><span class="ok">ARGUED</span><div>
       <span class="zh">Aczel (1988) 与 Rutten (2000) 分别讨论非良基集合与余代数。DeWitt (1967) 研究量子引力约束。Page &amp; Wootters (1983) 与 Giovannetti et al. (2015) 讨论条件时钟，Rovelli (1996) 讨论关系量子力学。Wilson (1971/1975) 的重整化群提供尺度比较的背景。这些是文献背景，本书未将其形式化。</span>

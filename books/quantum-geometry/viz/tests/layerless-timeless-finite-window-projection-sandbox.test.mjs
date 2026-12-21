@@ -83,7 +83,10 @@ async function exercise(page) {
   eq('ordered presets', await page.locator('[data-preset]').evaluateAll(bs => bs.map(b => b.dataset.preset)), ids);
   eq('only four evidence classes', await page.locator('#drawer .lean').evaluateAll(bs => bs.map(b => b.className)),
     ['lean num', 'lean model', 'lean argued', 'lean open']);
-  eq('no theorem links or green boxes', await page.locator('[data-lean-gid], .lean:not(.num,.model,.argued,.open)').count(), 0);
+  const crumb = page.locator('header a[href="../"]');
+  check('standalone index labels', await crumb.innerText() === '◂ Visualizations' &&
+    await crumb.locator('.zh').textContent() === '◂ 可视化索引');
+  check('only non-theorem evidence', await page.locator('[data-lean-gid], .lean:not(.num,.model,.argued,.open), .okmark, .c-ok, .sw.ok, .ro .ok').count() === 0);
   await page.click('#infoBtn');
   const evidence = await page.locator('#drawer .argued').innerText();
   check('original literature', ['Aczel', 'Rutten', 'DeWitt', 'Page & Wootters', 'Giovannetti', 'Rovelli', 'Wilson'].every(s => evidence.includes(s)));
@@ -107,7 +110,13 @@ async function exercise(page) {
     const x = box.x + box.width / 2, y = box.y + box.height / 2;
     await page.mouse.move(x, y);
     await page.mouse.down();
-    await page.mouse.move(x + 82, y, { steps: 4 });
+    const samples = [];
+    for (const [dx, dy] of [[12, 4], [32, 31], [36, 36], [40, 42], [70, 68], [82, 84]]) {
+      await page.mouse.move(x + dx, y + dy);
+      samples.push((await state(page)).index);
+    }
+    check('monotone diagonal drag ' + i, samples.every((v, j) => !j || v >= samples[j - 1]) &&
+      samples.at(-1) > samples[0], JSON.stringify(samples));
     await page.mouse.up();
     await settle(page);
     const moved = await state(page);
@@ -147,19 +156,20 @@ async function exercise(page) {
     await settle(page);
     const s = await state(page);
     eq('period ' + n, s.orbit.period, n);
+    if (n === 1) eq('stationary spine has one unchanged pair', [s.orbit.words, s.targets], [[0xAAAAAA], [42]]);
     eq('seed orbit ' + n, s.orbit.rows, reference(s.row));
     await page.click('#shift');
     await settle(page);
     eq('shift ' + n, (await state(page)).row, s.orbit.rows[1 % n]);
   }
-  for (const [k, v] of [0, 0, 1, 2].entries()) {
+  for (const [k, v] of [0, 1, 0, 2].entries()) {
     await page.selectOption('#s' + k, String(v));
     await settle(page);
   }
-  eq('repeated clock preserves both targets', (await state(page)).targets, [0, 1]);
+  eq('repeated clock preserves both targets', (await state(page)).targets, [1, 2]);
   await page.locator('#lam').fill('8');
   await settle(page);
-  eq('eight steps close the custom orbit', (await state(page)).row, [0, 0, 1, 2]);
+  eq('eight steps close the custom orbit', (await state(page)).row, [0, 1, 0, 2]);
   await page.click('#rew');
   await settle(page);
   await page.click('#step');
@@ -207,10 +217,53 @@ async function layout(page, label) {
   eq(label + ' English', await cjkLeftovers(page), []);
 }
 
+// A full lab can scroll past the stage to the deck. A figure hides that deck.
+const lab = await T.open(book, id, '?lang=en&embed=1', { viewport: { width: 334, height: 500 } });
+await settle(lab);
+const preset = lab.locator('#presets [data-preset]').last();
+const stageVisibility = visible => lab.evaluate(visible => new Promise(resolve => {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting !== visible) return;
+    observer.disconnect();
+    resolve();
+  });
+  observer.observe(document.querySelector('#stage'));
+}), visible);
+await preset.evaluate(button => button.scrollIntoView({ block: 'center' }));
+await stageVisibility(false);
+const before = await lab.evaluate(() => {
+  const sc = TRV.solids[0];
+  const begin = sc.begin;
+  window.framesDrawn = 0;
+  sc.begin = () => { window.framesDrawn++; begin(); };
+  return sc.contexts;
+});
+check('334×500 full embed parked before click', before > 0 && await lab.evaluate(() =>
+  TRV.solids[0].parked() && document.querySelector('#stage').getBoundingClientRect().bottom <= 0));
+await preset.click();
+await settle(lab);
+await lab.locator('#step').evaluate(button => button.click());
+await settle(lab);
+const after = await lab.evaluate(() => ({
+  bottom: document.querySelector('#stage').getBoundingClientRect().bottom,
+  parked: TRV.solids[0].parked(), contexts: TRV.solids[0].contexts, frames: window.framesDrawn,
+}));
+check('334×500 offscreen preset click and clock step leave WebGL parked',
+  await preset.getAttribute('aria-pressed') === 'true' && after.bottom <= 0 &&
+  after.parked && after.contexts === before && after.frames === 0, JSON.stringify({ before, after }));
+await lab.locator('#stage').evaluate(el => el.scrollIntoView());
+await stageVisibility(true);
+await settle(lab);
+check('scroll back repaints the selected preset', await lab.evaluate(() =>
+  window.framesDrawn > 0 && !TRV.solids[0].parked() && TRV.solids[0].faces > 0));
+await lab.context().close();
+if (T.results.some(r => !r.ok)) await T.finish();
+
 try {
   const page = await T.goto(book, id, '?lang=en');
   await settle(page);
   await numbers(page);
+  if (T.results.some(r => !r.ok)) await T.finish();
   await stageFirstChecks(T, book, id, { solid: { preset: ids[0] } });
   await T.goto(book, id, '?lang=en');
   await settle(page);

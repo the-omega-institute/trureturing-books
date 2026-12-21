@@ -60,7 +60,8 @@ function conditionalTargets(orbit, clockPhase6) {
   return orbit.rows.filter(row => row[0] === clockPhase6).map(row => row[1]);
 }
 function relationalWindowReadout(clockPhase6) {
-  return conditionalTargets(timelessClosedEnsemble, clockPhase6)[0];
+  const targets = conditionalTargets(timelessClosedEnsemble, clockPhase6);
+  return targets.length === 1 ? targets[0] : undefined;
 }
 const emergentTrajectory8 = clockPhases8.map(relationalWindowReadout);
 const widths = [6, 12, 18, 24], depths = [1, 2, 4, 8];
@@ -99,7 +100,7 @@ const presets = {
   [TIME]: {
     title: ['静止的整体与局部时钟', 'A stationary set and a local clock'],
     caption: ['上方八个状态不动。下方 12 位窗口按第 0 壳读第 1 壳。', 'Eight states stay fixed. The 12-bit window reads shell 1 given shell 0.'],
-    note: ['上方集合不变，移动下方读框便能读出八拍。', 'The upper set stays fixed as the lower frame picks out eight beats.'],
+    note: ['12 ≤ W < 6M 时可同读两壳。0xAC2040 的八个 s₀ 互异，每个钟值 c 唯一选出 s₁(c)。', 'For 12 ≤ W < 6M the window spans two shells. In 0xAC2040 all eight s₀ readings differ, so each c selects a unique s₁(c).'],
     dial: ['时钟相位', 'Clock phase'], trend: ['第 1 壳读数', 'Shell 1 by beat'],
     colors: [['violet', '闭合集合', 'Closed set'], ['cyan', '读数', 'Target']], still: 3, end: 7
   },
@@ -436,14 +437,29 @@ function summarize() {
 }
 
 const camera = { yaw: -.31, pitch: .43, zoom: 1 };
+let inView = true;
 const paint = kit.painter(() => {
+  trend();
+  const rect = stage.getBoundingClientRect();
+  if (!inView || !rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
+      rect.right <= 0 || rect.left >= innerWidth) return;
   sc.begin();
   const view = frame();
   view.finish(scenes[card](view, clock.t));
   sc.end();
-  trend();
 }, [stage, $('trend'), topBand, bottomBand]);
 const sc = kit.solid(stage, { canvas: $('cv'), ...camera, onChange: paint });
+// kit.cards and kit.chips call refresh on release. Use the guarded painter
+// without setting kit.solid's flag that forces a parked renderer awake.
+sc.refresh = paint;
+if (window.IntersectionObserver) {
+  new IntersectionObserver(entries => {
+    inView = entries.at(-1).isIntersecting;
+    if (inView) paint();
+  }).observe(stage);
+} else {
+  window.addEventListener('scroll', paint, { passive: true });
+}
 const clock = kit.clock({
   play: $('play'), range: $('lam'), label: $('tau'), rangeStep: 1, max: 7,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
@@ -468,7 +484,7 @@ function localize() {
     '<span><i class="sw" style="color:var(--' + c + ')"></i>' + L(zh, en) + '</span>').join('');
   for (const id of ['rew', 'play', 'step', 'resetView']) $(id).title = $(id).getAttribute('aria-label');
   summarize();
-  sc.refresh();
+  paint();
 }
 function resetView(ms = 240) {
   sc.view([camera.yaw, camera.pitch, 1], ms);
@@ -481,7 +497,7 @@ function selectSeed(w) {
   }
   seek(0);
   summarize();
-  sc.refresh();
+  paint();
 }
 let opening = true;
 const cards = kit.cards($('presets'), {

@@ -1,3 +1,9 @@
+/* Keep the lit surface and amber selection from blending to green. */
+:root {
+  --tr-cyan: var(--tr-blue);
+  --cyan: color-mix(in srgb, var(--tr-blue) 60%, var(--tr-sigma));
+}
+header.top .crumb { text-transform: none; }
 .window24 { --muted: color-mix(in srgb, var(--dim) 65%, var(--ink)); }
 .window24 h1 { margin: 0; font: 700 24px/1.2 var(--font-display); overflow-wrap: anywhere; }
 .window24 .reference { color: var(--muted); font: 12px var(--font-data); }
