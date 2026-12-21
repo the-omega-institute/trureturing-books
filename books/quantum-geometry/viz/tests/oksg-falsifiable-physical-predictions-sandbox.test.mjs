@@ -29,7 +29,7 @@ function clockOK(c) {
   const bytes = c.hex.match(/../g).map(h => parseInt(h, 16));
   const load = bytes.filter(x => [0, 8].every(n => pop(x) !== n)).length;
   return bytes.length === 8 && c.pop === bytes.reduce((n, x) => n + pop(x), 0) &&
-    pop(c.sigma) === load && c.load === load && c.rate === 9 - load;
+    pop(c.sigma) === load && c.load === load && c.rate === [9,4,3,2,1,1,1,1,1][load];
 }
 
 function verify(s, i, label) {
@@ -39,8 +39,8 @@ function verify(s, i, label) {
       const bits = range(4).map(j => (k >> j) & 1), n = pop(k & 7);
       const weak = bits[3] ? 3 : -3;
       return same(v.bits, bits) && v.bl6 === 4*n - 6 && v.r6 === (n % 2 ? weak : 0) &&
-        v.l6 === (n % 2 ? 0 : weak) && v.y6 === v.r6 + 2*n - 3 &&
-        v.q6 === weak + 2*n - 3 && (v.color === 0) === (n === 0 || n === 3);
+        v.l6 === (n % 2 ? 0 : weak) && v.y6 === 2*v.r6 + 4*n - 6 &&
+        v.q6 === weak + 2*n - 3 && v.color === (n === 0 || n === 3 ? 0 : 8);
     }));
     test('sterile vertex, nilpotency and gauge count', s.weyl[7].transparent &&
       s.weyl.filter(v => v.transparent).length === 1 && s.gauge === 8+3+1 &&
@@ -56,19 +56,25 @@ function verify(s, i, label) {
   } else if (i === 2) {
     test('nested cone and flat lattice', s.light.length === 7 && s.light.every(({ m,span,ticks,c }, j) =>
       m === j && span === 2**j && ticks === span && c === 1) && same(s.flat, [16,8]));
+    test('periodic difference and mode norms', same(s.ring?.map(m => [m.mode,m.gradient,m.norm]),
+      [[[2,0,-2,0],16,8],[[1,-1,1,-1],16,4]]));
     test('octupole energy by Walsh degree', same(s.spectra, [0x69,0x96].map(spectrum)));
   } else if (i === 3) {
     test('equal population, distinct clocks', same(s.clocks.map(c => c.hex),
       ['00000000FFFFFFFF','6996966996696996']) && s.clocks.every(c =>
       clockOK(c) && c.pop === 32 && Math.abs(c.elapsed - s.t*c.rate) < 1e-9));
+    test('distinct spatial and diagonal carriers and idempotent pinching',
+      same(s.carriers?.map(c => [c.hex,c.pop]), [['CC00CC0000000000',8],['9009000000009009',8]]) &&
+      s.pinched === '9009000000009009' && s.repeated === s.pinched && s.removed === 56);
   } else {
     const saturation = s.index === 4 ? s.control : defaults[4];
     test('saturation and positive clock', clockOK(s.core) && s.core.pop === 32 + 4*saturation &&
-      s.core.rate === 1 + saturation && s.core.hex.match(/../g).filter(b => b === 'FF').length === saturation);
+      s.core.load === 8 - saturation && s.core.hex.match(/../g).filter(b => b === 'FF').length === saturation);
     const r2 = 3**2 + 4**2 + 12**2;
     test('reciprocal Cayley charts', s.radius2 === r2 && same(s.charts, [1, r2].map(d =>
       [(d*d-r2)/(2*d), 3, 4, 12, (d*d+r2)/(2*d)])));
-    test('dyadic echoes', same(s.echoes, range(5).map(n => 2**-n)));
+    test('dyadic echoes', same(s.echoes, range(5).map(n => 2**-n)) &&
+      same(s.onsets,[0, 1/2, 3/4, 7/8, 15/16, 31/32]));
   }
 }
 
@@ -121,7 +127,7 @@ async function live(i) {
     check(card + ' selects ' + value, changed.control === value);
     const values = await page.locator('#readouts dd').allTextContents();
     if (i === 0) check('visible vertex charges ' + value,
-      values[2] === (value ? '6Q = 6 · 6Y = 6' : '6Q = -6 · 6Y = -3'));
+      values[2] === (value ? '6Q = 6 · 6Y = 12' : '6Q = -6 · 6Y = -6'));
     if (i === 1) check('visible geometric share', values[0] === '66.99%' && values[1] === '169 = 13²');
     if (i === 2) check('visible depth ' + value, values[0] === (2**value)+' / '+(2**value)+' = 1');
     if (i === 4) {
@@ -129,6 +135,7 @@ async function live(i) {
       const mask = 256 - 2**value;
       check('visible roughness mask ' + value, changed.core.sigma === mask &&
         values[2] === '0x'+mask.toString(16).toUpperCase().padStart(2, '0'));
+      check('visible rate ' + value, values[0] === 'N = '+[1,1,1,1,1,2,3,4][value]+' ≥ 1');
     }
   }
   await click('#resetView');
@@ -152,6 +159,8 @@ try {
     ]), JSON.stringify(links));
   }
   const noSection = page.locator('#drawer a[data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"]');
+  check('axiom-free and general references stay separate', same(await page.locator('#drawer .basis')
+    .evaluateAll(groups => groups.map(g => g.querySelectorAll('[data-lean-gid]').length)), [8,14]));
   check('drawer cites the no-section theorem', same(await noSection.allTextContents(), ['no_continuous_global_section']));
   const initial = await read(page);
   for (const i of range(5)) verify(initial, i, cards[i]);
@@ -180,11 +189,21 @@ try {
         check(lang + ' recoil bounds have a finite search range',
           (lang === 'en' ? ['mass', 'coupling', 'finite exposure'] : ['质量', '耦合', '有限曝光'])
             .every(term => challenge.includes(term)));
+      } else if (i === 2) {
+        check(lang + ' photon propagation and detector prerequisites', model.includes('II') && model.includes('III') &&
+          (lang === 'en' ? ['handoff','Lorentz','massless','detector response','strain'] :
+            ['交接','洛伦兹','无质量','探测器响应','应变']).every(term => challenge.includes(term)));
       } else if (i === 3) {
         check(lang + ' the clock test matches metric and spatial density and certifies extensive cut entanglement',
           challenge.includes('S_cut = Θ(N) ≫ B') &&
           (lang === 'en' ? ['metric-matched', 'spatial density', 'certified extensive cut entanglement'] : ['度规', '空间密度', '横截面纠缠已核证满足体积律'])
             .every(term => challenge.includes(term)));
+        check(lang + ' clock response needs calibration', challenge.includes('B_phys') &&
+          challenge.includes(lang === 'en' ? 'interaction shifts' : '相互作用频移'));
+      } else if (i === 4) {
+        check(lang + ' the echo search depends on reflection and amplitude calibration',
+          (lang === 'en' ? ['reflection','relative amplitudes','single period'] :
+            ['反射','相对振幅','单周期']).every(term => challenge.includes(term)));
       }
       await still.context().close();
     }

@@ -13,8 +13,9 @@ const weyl = list(16, i => {
   const v = bits(i, 4), [a,b,c,d] = v;
   const n = a+b+c, bl6 = 4*n - 6;
   const r6 = (n%2) * (6*d-3), l6 = 6*d-3-r6;
-  const y6 = r6 + bl6/2, q6 = l6 + y6;
-  const color = (a-b)**2 + (b-c)**2 + (c-a)**2;
+  const y6 = 2*r6 + bl6, q6 = l6 + y6/2;
+  // The colour variance uses polarities p = 2b−1, not the bits themselves.
+  const color = 4*((a-b)**2 + (b-c)**2 + (c-a)**2);
   return { bits: v, q6, y6, l6, r6, bl6, color, transparent: !q6 && !y6 && !l6 && !color };
 });
 const jets = [[1,0,0]];
@@ -40,7 +41,10 @@ const light = list(7, m => {
   const span = 2**m, ticks = 2**m;
   return {m, span, ticks, c: span/ticks};
 });
-const flat = [0,1].map(k => 16 - 8*k);
+const ring = [[2,0,-2,0],[1,-1,1,-1]].map(mode => ({
+  mode, gradient: sum(mode.map((f,i) => (mode[(i+1)%4]-f)**2)), norm: sum(mode.map(f => f*f))
+}));
+const flat = ring.map(({gradient,norm},i) => 8*gradient/((i+1)**2*norm));
 const masks = [0x69,0x96];
 function spectrum(byte) {
   const a = list(8, i => 1 - 2*bit(byte,i));
@@ -63,10 +67,16 @@ function clockWord(word) {
   const sigma = sum(occupancy.map((octant,i) => (max(...octant) ^ min(...octant)) << i));
   const load = sum(bits(sigma,8));
   return { hex: word.toString(16).toUpperCase().padStart(16,'0'), occupancy,
-    pop: sum(occupancy.map(sum)), sigma, load, rate: 9 - load };
+    pop: sum(occupancy.map(sum)), sigma, load, rate: Math.floor(9/(1+load)) };
 }
 const parity = 0x6996966996696996n;
 const twins = [0x00000000FFFFFFFFn, parity].map(clockWord);
+const diagonal = 0x9009000000009009n;
+const carriers = [0xCC00CC0000000000n, diagonal].map(clockWord);
+const pinch = word => word & diagonal;
+const full = (1n << 64n) - 1n;
+const pinched = clockWord(pinch(full)).hex, repeated = clockWord(pinch(pinch(full))).hex;
+const removed = clockWord(full ^ pinch(full)).pop;
 const cores = list(9, i => clockWord(parity | ((1n << BigInt(8*i)) - 1n)));
 const axis = [3,4,12], radius2 = sum(axis.map(x => x*x));
 const charts = [1,radius2].map(d => {
@@ -74,6 +84,9 @@ const charts = [1,radius2].map(d => {
   return [d*d-radius2, ...axis.map(x => 2*d*x), den].map(x => x/(2*d));
 });
 const echoes = list(5, k => 2**(-k));
+// One reference interval spans half the chart. Each following gap halves.
+const onsets = [0];
+for (const gap of echoes) onsets.push(onsets.at(-1) + gap/2);
 
 const ids = [...$('presets').querySelectorAll('[data-preset]')].map(b => b.dataset.preset);
 $('presets').querySelector('[data-preset="'+ids[0]+'"] .code').textContent = 'ν_L^c · 2³ × 2';
@@ -133,7 +146,8 @@ function core() { return cores[index===4 ? control : defaults[4]]; }
 window.FALSIFIABLE_DEBUG = Object.freeze({
   get state() {
     return structuredClone({preset: ids[index], index, t: clock.t, playing: clock.playing, cam: sc.cam, control,
-      weyl,jets,gauge,crystal,sectors,bridges,light,flat,spectra,clocks: clocks(clock.t),core: core(),charts,radius2,echoes});
+      weyl,jets,gauge,crystal,sectors,bridges,light,ring,flat,spectra,clocks: clocks(clock.t),
+      carriers,pinched,repeated,removed,core: core(),charts,radius2,echoes,onsets});
   }
 });
 
@@ -243,7 +257,7 @@ function drawCrystal({W,h,place,label},t,{cyan,magenta,ink}) {
   sites('locked',groups[1],max(2.8,size*.048),magenta);
   label(.27,.93,coherent+' · '+percent(coherent),cyan);
   label(.73,.93,locked+' · '+percent(locked),magenta);
-  label(.5,.025, L('带规范荷的 WIMP 槽','Gauge-charged WIMP slots')+'  ∅',ink);
+  label(.5,.025, sectors.join(' : ')+'   ·   '+bridges.join(' = '),ink);
 }
 function drawLight({W,h,anchor,label,place},t,{cyan,magenta,violet,ink}) {
   const {span,ticks,c} = light[control];
@@ -308,9 +322,9 @@ function drawClocks({W,h,place,anchor,label},t,{cyan,magenta,violet,ink}) {
     label(x,.935,'ρ = '+word.load+'   ·   '+word.pop+'/64',ink);
   });
 }
-function drawFold({W,h,place,anchor,label},t,{cyan,magenta,violet,ink}) {
-  const size = min(W*.345,h*.36);
-  const centre = place(.39,.49,size);
+function drawFold({W,h,place,anchor,label},t,{cyan,magenta,violet,ink,amber}) {
+  const size = min(W*.345,h*.295);
+  const centre = place(.39,.405,size);
   // A smooth diagram of the quotient. Height is the Cayley scalar.
   const surface = (u,w) => {
     const r = (.21+.085*(8-core().load)/8)+.73*w*w;
@@ -336,9 +350,14 @@ function drawFold({W,h,place,anchor,label},t,{cyan,magenta,violet,ink}) {
   line([anchor(.819,.155),anchor(.819,.79)],magenta,1,.34);
   bead(spike[Math.round(87*(1-t))],magenta,4);
   label(.39,.04,'+84 / 85',cyan);
-  label(.39,.947,'−84 / 85',violet);
+  label(.39,.79,'−84 / 85',violet);
   label(.84,.075,'1 / r',magenta);
-  label(.856,.88,'r → 0',magenta);
+  label(.856,.84,'r → 0',magenta);
+  const at = (x,y) => anchor(.24+.72*x,y);
+  label(.12,.947,'Δt · 2⁻ᵏ',cyan);
+  line([at(0,.95),at(1,.95)],ink,1,.5);
+  for (const x of onsets) line([at(x,.91),at(x,.98)],cyan,2);
+  line([at(t,.89),at(t,.99)],amber,2);
 }
 
 function strip(t,{cyan,magenta,violet,ink,amber,dim}) {
@@ -353,7 +372,7 @@ function strip(t,{cyan,magenta,violet,ink,amber,dim}) {
     g.line(ranks.map((_,i) => pt(i)),violet,{width:2});
     ranks.forEach((r,i) => {
       const [x,y] = pt(i);
-      g.dot(x,y,i===Math.round(t*3) ? amber:cyan,4);
+      g.dot(x,y,cyan,i===Math.round(t*3) ? 5:3);
       g.text(x,y,['1','η','η²','η³'][i]+' · '+r,ink,{...center,dy:i<2 ? 15:-16});
     });
   } else if (index===1) {
@@ -396,14 +415,17 @@ function strip(t,{cyan,magenta,violet,ink,amber,dim}) {
   } else {
     const g = chart([-1,1]);
     const pulse = u => u<0 ? 0 : exp(-3.7*u)*sin(tau*3*u);
-    const trace = amplitudes => list(641,i => {
-      const x = i/640;
-      return [x,sum(amplitudes.map((a,k) => a*pulse(5*x-k)))];
+    const trace = times => list(1025,i => {
+      const x = i/1024;
+      return [x,sum(times.map(start => pulse(32*(x-start))))];
     });
     g.line([[0,0],[1,0]],dim,{alpha:.5});
-    for (let i=1;i<echoes.length;i++) g.text(i/5,.88,'1/'+1/echoes[i],cyan,center);
-    g.line(trace(echoes),cyan,{width:2.4});
-    g.line(trace([1]),magenta,{dash:[4,3],width:1.6});
+    g.line(trace(onsets),cyan,{width:2.4});
+    g.line(list(321,i => [i/320,exp(-6*i/320)]),magenta,{dash:[4,3],width:1.6});
+    echoes.forEach((gap,i) => {
+      const x = (onsets[i]+onsets[i+1])/2;
+      if (gap*$('plot').clientWidth > 68) g.text(x,-.73,i ? '1/'+1/gap : 'Δt₀',cyan,center);
+    });
     g.line([[t,-1],[t,1]],amber,{alpha:.75});
   }
 }
@@ -417,8 +439,8 @@ function describe(t) {
       [L('选中占据态','Selected bits'),'('+v.bits.join(', ')+')'],
       [L('电荷与超荷','Charge and hypercharge'),'6Q = '+v.q6+' · 6Y = '+v.y6],
       [L('左、右弱同位旋 × 6','Left / right isospin × 6'),v.l6+' / '+v.r6],
-      [L('色差与重轻子数差','Colour contrast and B−L'),v.color+' / '+(v.bl6/6).toFixed(2)],
-      [L('世代上限与规范数','Generation cap and gauge count'),jets.length-1+' / '+gauge]
+      [L('色方差与 6(B−L)','Colour variance and 6(B−L)'),v.color+' / '+v.bl6],
+      [L('非零喷射阶数与规范数','Jet grades and generators'),jets.length-1+' / '+gauge]
     ],[
       [L('未塌缩背景','Coherent background'),percent(coherent)],
       [L('锁定晶格','Locked crystal'),locked+' = '+sqrt(locked)+'²'],
@@ -426,7 +448,7 @@ function describe(t) {
       [L('可见、桥、暗','Visible, bridge, dark'),sectors.join(' · ')],
       [L('有序对总数','Ordered pairs'),sum(sectors)]
     ],[
-      [L('嵌套光速','Nested speed'),cone.span+' / '+cone.ticks+' = '+cone.c],
+      [L('坐标波前比','Coordinate wavefront ratio'),cone.span+' / '+cone.ticks+' = '+cone.c],
       [L('平格速度平方代理','Flat speed² proxy'),flat.join(' → ')],
       ...masks.map((m,i) => [hex(m)+L(' 各阶功率',' power by order'),'('+spectra[i].join(', ')+')']),
       [L('嵌套层数','Depth'),cone.m]
@@ -436,7 +458,8 @@ function describe(t) {
       [L('半空间','Half-space'),'0x'+a.hex],
       [L('奇偶晶体','Parity crystal'),'0x'+b.hex],
       [L('混合字节数','Mixed bytes'),a.load+' / '+b.load],
-      [L('钟速比','Clock rates'),a.rate+' ∶ '+b.rate]
+      [L('钟速比','Clock rates'),a.rate+' ∶ '+b.rate],
+      [L('空间与对角掩码位数','Spatial and diagonal counts'),carriers.map(c => c.pop).join(' / ') + ' · Π² '+(pinched===repeated?'=':'≠')+' Π']
     ],[
       [L('当前钟速与下限','Clock rate and floor'),'N = '+word.rate+' ≥ '+min(...cores.map(x => x.rate))],
       [L('核心占据态','Core word'),'0x'+word.hex],
@@ -458,7 +481,7 @@ function describe(t) {
   ][index]);
   text('stageSub',[
     'ν_L^c = (1,1,1,w=0) · Chair44',
-    L('每层保留七角，三层剩下 7³ 条路径。','Seven choices per level leave 7³ paths.'),
+    L('每层留下七角。最小模型中带规范荷的 WIMP 槽为零。','Seven corners survive per level. Minimal model with zero charged WIMP slots.'),
     L('细分路程与时钟，速度比不变。','Double both distance and time to hold speed fixed.'),
     L('只有混合的子胞才使时钟减速。','Only mixed octants slow the clock.'),
     L('最多八个混合字节，钟速始终为正。','At most eight mixed bytes keep the clock positive.')
@@ -489,21 +512,21 @@ function describe(t) {
     L('衰减后还有回声吗？','Are there late echoes?')
   ][index]);
   text('chartKey',['rank × η',L('背景 / 物质','Background / matter'),L('归一化速度','Normalized speed'),
-    L('累积固有时','Elapsed proper time'), L('青色回声 · 粉色指数衰减','Cyan echoes · pink exponential')][index]);
+    L('累积固有时','Elapsed proper time'), L('青色回声 · 品红指数衰减','Cyan echoes · magenta decay')][index]);
   text('model',[
-    L('三阶截断对应三代，规范生成元另计 8 + 3 + 1。穿喉狄拉克耦合 ν_L ↔ ν_L^c 守恒轻子数，6(B−L) = −6 + 6 = 0。它与标准模型全规范单态马约拉纳质量项 ν_L^c ν_L^c + h.c.（|ΔL| = 2，其中 ν_L^c ν_L^c 带 ΔL = −2、Δ(B−L) = +2）共同构成 I 型跷跷板马约拉纳通道。',
-      'The jet cutoff models three generations. Gauge generators count separately as 8 + 3 + 1. The throat Dirac coupling ν_L ↔ ν_L^c conserves lepton number, with 6(B−L) = −6 + 6 = 0. Pairing it with the Majorana mass term ν_L^c ν_L^c + h.c. (|ΔL| = 2, with ΔL = −2 and Δ(B−L) = +2 on ν_L^c ν_L^c), a singlet under the full SM gauge group, gives a Type-I seesaw Majorana channel.'),
-    L('最小载体假设不给带标准模型规范荷的基本 WIMP 留槽。Planck 拟合的是密度。','The minimal carrier has no slot for an elementary WIMP with SM gauge charge. Planck fits densities.'),
-    L('嵌套模型预言无色散。平格曲线只代表一种离散化。','Nesting predicts no dispersion. The flat curve represents one discretization.'),
-    L('混合字节数决定模型钟速。位图本身不能证明量子纠缠。','Mixed bytes set the model clock rate. The pattern alone cannot establish entanglement.'),
-    L('光滑喉核和二分回声是两个假说。448 对 448 只是计数平衡。','The smooth core and dyadic echoes are two hypotheses. Equal counts only balance the two directions.')
+    L('I 类 · 三阶截断对应三代，规范生成元另计 8 + 3 + 1。穿喉狄拉克耦合 ν_L ↔ ν_L^c 守恒轻子数，6(B−L) = −6 + 6 = 0。它与标准模型全规范单态马约拉纳质量项 ν_L^c ν_L^c + h.c.（|ΔL| = 2，其中 ν_L^c ν_L^c 带 ΔL = −2、Δ(B−L) = +2）共同构成 I 型跷跷板马约拉纳通道。',
+      'Category I · The jet cutoff models three generations. Gauge generators count separately as 8 + 3 + 1. The throat Dirac coupling ν_L ↔ ν_L^c conserves lepton number, with 6(B−L) = −6 + 6 = 0. Pairing it with the Majorana mass term ν_L^c ν_L^c + h.c. (|ΔL| = 2, with ΔL = −2 and Δ(B−L) = +2 on ν_L^c ν_L^c), a singlet under the full SM gauge group, gives a Type-I seesaw Majorana channel.'),
+    L('I 类 · 外尔与矢量槽已满。排除带标准模型规范荷的基本标量 WIMP 还假定希格斯为复合态且没有基本暗标量。','Category I · Weyl and vector slots are full. Excluding elementary SM-charged scalar WIMPs also assumes a composite Higgs and no elementary dark scalars.'),
+    L('II 类 · 净父态与膨胀子态的坐标波前比恒为 1。III 类 · 八极相关是探测假说。','Category II · The coordinate ratio is one for clean parents and inflated children. Category III · Octupole correlations are a detector hypothesis.'),
+    L('III 类 · 混合字节数决定模型钟速。位图本身不能证明量子纠缠。','Category III · Mixed bytes set the model clock rate. The pattern alone cannot establish entanglement.'),
+    L('III 类 · 外壳延缓时钟，饱和核心复位。双向各 448 个态只给出计数平衡。回声间隔减半是另一假说。','Category III · The shell slows the clock and saturation resets it. The 448 states each way balance counts. Halving the echo gaps is a separate hypothesis.')
   ][index]);
   text('challenge',[
     L('第四代同类费米子会突破三代上限。若持续观测只支持狄拉克中微子，且在没有相位相消的范围内始终未见 0νββ，这条马约拉纳通道的可信度就会降低。','A fourth sequential generation would break the cap. Persistent Dirac-only evidence together with null 0νββ searches across the non-cancelling range would disfavor this Majorana channel.'),
     L('若确认这类 WIMP 的核反冲，最小载体假设就失效。有限曝光下的零结果只约束实验灵敏度可及的质量和耦合范围。','A confirmed recoil from such a WIMP would rule out the minimal carrier. A null result constrains only the masses and couplings within the sensitivity of that finite exposure.'),
-    L('若真空飞行时间随能量系统变化，无色散假说将失效。','An intrinsic energy dependence of vacuum travel time would contradict this speed law.'),
-    L('用度规和空间密度均匹配且横截面纠缠已核证满足体积律（S_cut = Θ(N) ≫ B）的电路检验钟的红移。零结果只约束灵敏度可及的耦合。','Test clock redshift with metric-matched circuits at equal spatial density and certified extensive cut entanglement (S_cut = Θ(N) ≫ B). A null result bounds only couplings within reach.'),
-    L('有足够灵敏度时，缺少预期回声可排除这组振幅。','A sensitive enough null search would exclude these echo amplitudes.')
+    L('真空光子无色散还需跨层波包交接、连续洛伦兹各向同性和无质量光子支。检验八极噪声还需三维探测器响应与应变振幅定标。','Dispersion-free photons require dynamical wave-packet handoff, continuum Lorentz isotropy and a massless photon branch. Testing octupole noise needs a 3D detector response and strain calibration.'),
+    L('用度规和空间密度均匹配、平衡横截面纠缠已核证满足体积律（S_cut = Θ(N) ≫ B）的电路，扣除相互作用频移。弱耦合能标 B_phys 和退相干地板响应待定标。没有非零响应律，零结果只约束观测量。','Use metric-matched circuits at equal spatial density with certified extensive cut entanglement across a balanced cut (S_cut = Θ(N) ≫ B). Subtract interaction shifts. Calibrate weak coupling B_phys and the decoherence floor. Without a nonzero response law, a null bounds only observables.'),
+    L('需定标视界反射传递函数与相对振幅。只有能排除其余预期分量时，单周期或零结果才与该模型矛盾。','Calibrate horizon reflection and relative amplitudes. A single period or null result challenges the model only when the search excludes the other predicted components.')
   ][index]);
 }
 function draw() {
