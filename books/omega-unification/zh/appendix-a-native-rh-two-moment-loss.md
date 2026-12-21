@@ -205,3 +205,13 @@ b=\frac12\sqrt{\frac{A+E}{E}},
 \qquad M=\sqrt{E(A+E)}-E.
 $$
 固定 $A>0$，令 $E$ 在满足 $B\ge A+E$ 的范围内趋于零，归一化斜率 $\sqrt E\,b$ 趋于 $\sqrt A/2$，归一化最大值 $M/\sqrt E$ 趋于 $\sqrt A$。 [归一化极限的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
+
+## 质量预算先用尽时的最优斜率
+
+仍设两端点容量为正，并且 $B>0$。取饱和质量 $m=\min(B,A+E)$，令 $q$ 为弦差 $D$ 在 $I_m=[L,U]$ 上的任一最大点。记校正读出为 $G_b(t)=F(t)-bt$，端点弦为 $C_b(r)=(1-r)G_b(0)+rG_b(1)$。斜率 $b$ 最小化 $H_C$，当且仅当 $q$ 同时最大化 $G_b$ 在 $[0,1]$ 上的值，并最小化 $C_b$ 在 $I_m$ 上的值。 [最优斜率的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L336)
+
+等矩最优对的校正收益为 $mD(q)$。固定移除测度，把增加测度替换为 $m\delta_t$，即可检验第一个条件。固定增加测度，对 $r\in I_m$ 把移除测度替换为 $m(1-r)\delta_0+mr\delta_1$，即可检验第二个条件。反过来，把任意可行对的共同质量补足到 $m$。校正后的增加读出至多为 $mG_b(q)$，移除读出至少为 $mC_b(q)$。两者之差至多为 $mD(q)$，而等矩最优对达到该值。
+
+当 $L<U$ 时，若 $q=L$，移除条件要求 $b\le F(1)-F(0)$。若 $q=U$，则要求 $b\ge F(1)-F(0)$。若 $q$ 位于区间内部，则要求等号成立。当 $L=U$ 时，每个 $b$ 都满足移除条件，和满容量情形一致。 [端点弦条件的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L214)
+
+对 $F(t)=\sqrt t$，取 $q=\max(L,\min(U,1/4))$。两端点容量为正保证 $0<q<1$。在 $q$ 处唯一的支撑斜率为 $b=1/(2\sqrt q)$，它也满足移除条件。该斜率下的最大值为 $m(\sqrt q-q)$。在上面的两个 $B=1$ 算例中，裁剪到右端点 $1/16$ 得到斜率 $2$，裁剪到左端点 $81/100$ 得到斜率 $5/9$。当 $A=E=B=1$ 时，均值为 $1/4$，最优斜率为 $1$，最大值为 $1/4$。 [平方根最优值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L369)
