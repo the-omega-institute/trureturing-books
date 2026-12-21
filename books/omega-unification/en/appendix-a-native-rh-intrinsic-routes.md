@@ -157,3 +157,48 @@ $$
 The differentiated graph estimates give derivative $O(\alpha)$ for the correction in this neighborhood. Thus $t_2-Ms_2$ has derivative $-(1-\mu^2/\lambda^2+o(1))/\alpha$, and its unique root has $w-w_{\mathrm N}\sim-A_0\alpha^2\beta$, with $A_0=\kappa/[2(1-\mu^2/\lambda^2)]$. The waypoint-height inequalities are strict at these small latitudes and both reflected choices exist. The preceding estimate $|W-w|=O(\alpha^2\beta)$ puts every nonwaist solution near this root.
 
 Finally, in the matching sign and fine split regime, the incoming and outgoing angular directions tend to $E_1,E_3$ and their spans are asymptotic to $\alpha$. At fixed $x,y$, reconstructing the waypoint from its latitude and normal chord projections shows that the latitude change also moves the angular point by $O((\beta/\alpha)|w_{\mathrm B}-w_{\mathrm N}|)=o(\alpha^3\beta)$. Intrinsic edge transport is smooth in its endpoints in the convex normal neighborhood, with uniformly bounded first derivative. This angular move contributes only $o(\alpha^3\beta)$ to the return. For the latitude change at fixed angular point, the old and new legs lie in the same sections. The meridian connector between their waypoints has zero section connection angle, so its two transports cancel in the return comparison. The variation of $\int\sin w\,d\varphi$ on each long leg is $(\alpha/2)(w_{\mathrm B}-w_{\mathrm N})+o(\alpha^3\beta)$ by the differentiated Dirichlet graph estimate. The section orientations are $E_2\times E_1=-E_3$ and $E_2\times E_3=E_1$. Consequently the weighted Spin change of the nonwaist single return is $(A_0/4)\alpha^3\beta(E_3-E_1)+o(\alpha^3\beta)$, with zero axial leading component. Combining the inverse-Gauss-to-intrinsic changes and the repaired double waypoint shift gives the displayed gap. The replay solves both one-join branches at the balanced split and checks the oriented return by ambient rotation matrices.
+
+### Sharp intrinsic return gap at equal proper time {#ou-rh-waist-one-join-intrinsic-distance}
+
+Fix the thin middle-axis endpoints and native reset clock. Compare the repaired double-right itinerary of shortest body legs with every same-clock, intrinsic right one-join itinerary in the common oriented departure frame. Close both with the common intrinsic return leg. Let $\epsilon=\beta/\alpha$ and let $\Theta_{\min}$ be the least relative principal rotation angle. Then
+$$
+\Theta_{\min}=\frac{\alpha\beta}{2}
+\left(1-\frac38\epsilon^{2/3}+o(\epsilon^{2/3})\right).
+$$
+For any asymptotically minimizing family at the correction scale, the fraction of the log clock on the leg corresponding to the angular leg of the prescribed route is $1/2-\delta$ with
+$$
+\delta=\left(\frac12+o(1)\right)\epsilon^{2/3}.
+$$
+The same infimum holds with exact common proper time when a variable speed and a rest at the intermediate station are allowed in the ultrastatic model.
+
+For localization, fix a smooth frame of the normal connection on the waist chart, with connection coefficients vanishing at the start. Each intrinsic geodesic and each minor normal arc remains within $O(\alpha)$ of the start. With unit affine parameter on an edge of normal angle $\theta=O(\alpha)$, their coordinate curves and velocities differ by $O(\alpha\theta^2)$, by the Christoffel estimate and the common endpoint chord. The local connection is $O(\alpha)$ with bounded derivative. Comparing its evaluations on the two velocities gives a generator difference of $O(\alpha\theta^3+\alpha^2\theta^2)$, hence an $O(\alpha^4)$ difference of edge transport. The normal connection computes the induced connection along each spatial path in the shared ambient tangent spaces. The same estimate therefore applies even when a clock split approaches a zero-length leg.
+
+The repaired double return has leading vector $-\alpha^2E_2/4$ in the $U=w\mathbf v$ coordinates. A balanced intrinsic waist one-join route has gap $O(\alpha\beta)$, so any near-minimizer must have the same leading return. In the normal right triangle, the exact projective radius squared is $(1-x)(1-y)/[(1+x)(1+y)]$ for clock factors $xy=c$. At scale $\alpha^2$, its radius has a unique maximum at the balanced leading split. Attaining the double return's leading norm therefore requires both long angles to be asymptotic to $\alpha$ and the waypoint to have the matching signed reflection. The intrinsic comparator classification now applies. Its waypoint heights are $O(\beta)$, and for a given near-balanced split it pairs each intrinsic branch with its prescribed inverse-Gauss branch. The nonwaist latitude correction is $O(\alpha^2\beta)$ uniformly in this regime.
+
+The two long-leg connection integrals differ by $O(\alpha^3\beta)$ under intrinsic replacement, by the Dirichlet graph estimate at these heights. The nonwaist movement also changes each section angle by $O(\alpha^3\beta)$. Its angular waypoint displacement is $O((\beta/\alpha)\alpha^2\beta)$, which is smaller at this scale. The double repair from the original native stations has the same $O(\alpha^3\beta)$ return change. Hence the signed weighted gap differs from the paired prescribed gap by $O(\alpha^3\beta)=o(d\epsilon^{2/3})$ uniformly along near-balanced matching comparisons, where $d\sim\alpha\beta/(4\sqrt2)$ is the prescribed axial gap.
+
+Use the transverse split expansion of the prescribed locus. With $\delta=k\epsilon^{2/3}$ its squared transverse gap divided by $d^2$ is
+$$
+1+\epsilon^{2/3}(-4k+8k^4)+o(\epsilon^{2/3})
+$$
+uniformly for bounded $k$. The negative improvement of the angular coordinate is at most order $|\delta|+\alpha^2$, while the radial square loss is bounded below by a constant times $\delta^4/\epsilon^2$ when $|\delta|\gg\epsilon^{2/3}$. These estimates and the uniform intrinsic error again localize a minimizing split to bounded $k$. The quartic has unique minimum $-3/2$ at $k=1/2$. The prescribed axial gap is independent of the split. Including its square and transferring to the intrinsic returns gives the least squared $U$ difference
+$$
+d^2\left(2-\tfrac32\epsilon^{2/3}+o(\epsilon^{2/3})\right).
+$$
+For the near-identity lifts the relative angle is twice the norm of the $U$ difference, with relative error $O(\alpha^4)$ by differentiating the positive scalar lift chart. The native axial formula gives $2\sqrt2\,d=(\alpha\beta/2)(1+O(\alpha^2+\epsilon^2))$. Both errors have lower order than $\epsilon^{2/3}$, proving the angle formula.
+
+For the proper-time matching, let $L_{\mathrm D},L_{\mathrm S}$ be the traveling lengths at a minimizing split, and let $\mathcal T>L_{\mathrm D}$ be fixed. The length loss of its near-balanced split is $O(\alpha\delta^2)=o(\beta)$, so $L_{\mathrm D}\sim 2\mu\alpha$ and $L_{\mathrm D}-L_{\mathrm S}\sim\lambda\beta$. Move the double itinerary at constant speed $L_{\mathrm D}/\mathcal T$. Its proper-time deficit from the elapsed time is
+$$
+B=\mathcal T-\sqrt{\mathcal T^2-L_{\mathrm D}^2}.
+$$
+On the single itinerary travel at constant spatial speed for a total duration
+$$
+t_{\rm move}=\frac{L_{\mathrm S}^2+B^2}{2B}
+$$
+and spend the remaining $\mathcal T-t_{\rm move}$ at the intermediate station. For sufficiently short spans $B<L_{\mathrm S}<L_{\mathrm D}$, which implies $L_{\mathrm S}<t_{\rm move}<\mathcal T$. The resulting proper time is precisely $\mathcal T-B$, by the identity $t_{\rm move}-\sqrt{t_{\rm move}^2-L_{\mathrm S}^2}=B$. The waiting duration satisfies
+$$
+\mathcal T-t_{\rm move}
+=\frac{L_{\mathrm D}^2-L_{\mathrm S}^2}{2B}
+\sim\frac{\lambda}{\mu}\mathcal T\,\epsilon .
+$$
+The reset factors depend only on the stations. The spatial parallel transport is invariant under this change of traversal and is the identity during rest. The schedule therefore realizes the sharp angle at equal proper time. The replay computes the repaired intrinsic loop, checks the quartic correction at three splits, and evaluates the exact proper-time schedule.

@@ -627,7 +627,34 @@ When $h+u\ge0$ is imposed almost everywhere for a nonnegative baseline $h$, the 
 
 For a finite example take counting measure on $\{1,3,4,5\}$ and let $F$ equal $1$ at $3,4$ and $-1$ at $1,5$. The zero affine fit gives $d=1$. Put baseline masses $9/10$ and $1/10$ at $1$ and $5$, and zero at the other two sites. The two contact levels can both realize mean $3$ when the cap is absent. Under the cap, a negative contact mass $\rho/2$ needs at least $\rho/4$ at $5$ because the positive contact mean is at least $3$. The mass available there is $1/10$, so equality requires $\rho\le2/5$. For every positive budget through $2/5$, take $\rho/4$ from each of $1,5$ and move their sum to $3$. For $2/5<\rho\le2$, the total mass at the negative level still covers $\rho/2$, while its feasible time means exclude those of the positive level.
 
+The maximum under the nonnegativity constraint has a closed form on four ordered sites $a<b<c<d$ with baseline capacities $A,D\ge0$ at the endpoints, zero baseline at the interior sites, and readout $(-1,1,1,-1)$. For a nonnegative budget $\rho$ it is attained and equals
+$$
+2\min\left(\frac{\rho}{2},\,A+D,\,\frac{(d-a)D}{b-a},\,\frac{(d-a)A}{d-c}\right).
+$$
+The perturbation adds nonnegative masses at $b,c$. The ordinary and first moment constraints force nonnegative removals at $a,d$, with the same total mass $M$ as the additions. If $y$ is the mass removed at $d$, the interior time means require
+$$
+\frac{(b-a)M}{d-a}\le y\le\frac{(c-a)M}{d-a}.
+$$
+The capacities add $M-A\le y\le D$. These intervals intersect exactly when $M\le A+D$, $(b-a)M\le(d-a)D$, and $(d-c)M\le(d-a)A$. An intersection point determines endpoint removals $M-y,y$ and a nonnegative allocation between $b,c$ with the same total mass and first moment. At $M=0$ all four allocations vanish. Absolute cost and pairing both equal $2M$, so taking the largest admissible $M$ gives the displayed value. The four-site example above therefore has maximum $\min(\rho,2/5)$, including for budgets beyond the signed equality range. [Lean attained four-site maximum](https://github.com/the-omega-institute/trureturing/blob/d01c2c4daa602ebfcd8dcb47fe4b5a5116d5bdf5/D5/S3/Geometry/ProbabilityTransport/JointFourSiteLoss.lean#L79)
+
 On Lebesgue measure on $[1,5]$, take the continuous readout equal to $+1$ on $[1,2]$ and $-1$ on $[3,4]$, linear on $[2,3]$ and $[4,5]$, with value $+1$ at $5$. The zero affine fit bounds the pairing by $\rho$. The triple $(2,3,5)$ has half-defect $1$, so the strict witnesses approach $\rho$. Both contact levels have positive mass. The $+1$ level is $[1,2]\cup\{5\}$ and any density it carries has time mean at most $2$ because the singleton has zero mass. The $-1$ level is $[3,4]$, with time means at least $3$. The two levels admit no common mean, so the sharp bound is unattained.
+
+#### A linear program for capped loss on finite support
+
+Let $t_1<\cdots<t_n$ be distinct sites, with baseline masses $h_i\ge0$ and real readouts $F_i$. On a finite carrier, use the actual mass change $u_i$ at each site, including its carrier weight when the input is a density. Require $\sum_i u_i=\sum_i t_i u_i=0$, $h_i+u_i\ge0$, and absolute cost $\sum_i|u_i|\le\rho$. For each $i<j<k$, include the transfer $v$ with entries
+$$
+\left(-\frac{t_k-t_j}{t_k-t_i},\ 1,\ -\frac{t_j-t_i}{t_k-t_i}\right)
+$$
+on those sites and zero elsewhere, and include its reverse $-v$. Assign nonnegative coefficients $\lambda_v$ to these oriented transfers. The attainable pairings are exactly the values of $\sum_v\lambda_v\sum_i F_i v_i$ under
+$$
+2\sum_v\lambda_v\le\rho,\qquad
+\sum_v\lambda_v\max(0,-v_i)\le h_i\quad\text{for every }i.
+$$
+For $\rho<0$ both feasible sets are empty. For $\rho\ge0$ the coefficient set is nonempty and compact, so the linear program attains its maximum. In this nonnegative-budget range, the only attainable pairing is zero if there are fewer than three sites or the budget is zero.
+
+A nonzero support-minimal direction for the two moments occupies exactly three sites. Two distinct sites force both changes to be zero, and any three sites admit the displayed direction. Its middle component fixes the scale and orientation. Decompose a feasible perturbation into support-minimal directions whose components agree with its sign wherever they are nonzero. Its absolute cost and its removal at each site are sums of the corresponding costs and removals of the directions. Conversely, the signed sum of any feasible coefficients preserves both moments, and the triangle inequality and site caps give a feasible perturbation. These statements use finite support at distinct real times. [Conformal decomposition, Theorem 3](https://arxiv.org/pdf/1512.00267v2) · [Lean finite linear-program equivalence](https://github.com/the-omega-institute/trureturing/blob/7fa79531ac55d68b13c3e4d8742fb368b8806deb/D5/S3/Geometry/ProbabilityTransport/JointCircuitPacking.lean#L354)
+
+At times $(0,1,2,3)$ with baseline $(1,0,0,1)$, readout $(-1,1,1,-1)$ and budget $4$, move one unit to each of $1,2$ using the triples $(0,1,3)$ and $(0,2,3)$. The two sets of barycentric removals add to one unit at each endpoint. The pairing is $4$, the budget upper bound. A feasible single transfer with positive payoff must remove from the two endpoints and add at one of the two interior times. It consumes at least $2/3$ of its coefficient at one endpoint, so its coefficient is at most $3/2$ and its payoff is at most $3$.
 
 #### The reciprocal cost of cancelling ordinary mass
 

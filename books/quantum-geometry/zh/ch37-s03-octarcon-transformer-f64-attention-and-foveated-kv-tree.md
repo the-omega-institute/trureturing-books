@@ -18,7 +18,7 @@
 | **2. 注意力打分核** | $\operatorname{Softmax}(Q K^\top / \sqrt{d_k})$ 指数强行归一 | 精确运算下，非空可见集内分数均有限时各键权重都为正，需计算 `exp` | 零超越 $\frac{1}{8}$ 停机有理核 $\hat{g}_{ij} = \max(0, \frac{8\kappa_{ij}-1}{7})$ $+$ 自守恒门 |
 | **3. 序列位置编码** | 二维复平面分块阿贝尔 `RoPE` $e^{i m \theta_d}$ | 交换律 $R_A R_B = R_B R_A$ 抹除嵌套词序与主宾翻转方向 | 奇素数 `{3,5,7,11,13}` 无周期旋子（配 $p=2$ 翻转）联络 $\overline{Q}_i \cdot K_j$ |
 | **4. 长程历史记忆** | 线性堆叠 $\Theta(N)$ `KV-Cache`（配 $\Theta(N^2)$ 全序列注意力）或外挂 `RAG` | 单查询最坏 $\Theta(N)$ 活跃全扫与 $\Theta(N^2)$ 打分墙、滑窗失忆与分块割裂 | 中央凹折叠 `KV-Tree`（$L=0$ 赤道 $64$ 词 $+$ 喉道摘要，顶 $B=\mathcal{O}(1)$ 单查询活跃检索 $\mathcal{O}(64\log_{64} N)$，精确取回保留 $\Theta(N)$ 底层存储） |
-| **5. 层算符与多头分工** | 同质多头叠加 $+$ $\frac{8}{3}d$ 升维 `SwiGLU` 前馈层 | 深层各词元坍缩向秩一共识态（`Rank Collapse`）与实体变量串扰 | $8\times 8$ 世界算符 $\mathbf{\Omega}(\eta)$（$\lambda_{\min}=\frac{\eta}{8}>0$，$\mathcal{P}\in[\frac{1}{8},1)$）$+$ 玻色/费米头 |
+| **5. 层算符与多头分工** | 同质多头叠加 $+$ $\frac{8}{3}d$ 升维 `SwiGLU` 前馈层 | 深层词元能否保持可辨，通道混合保留哪些差异 | $8\times 8$ 世界算符 $\mathbf{\Omega}(\eta)$（$\lambda_{\min}=\frac{\eta}{8}>0$，$\mathcal{P}\in[\frac{1}{8},1)$）$+$ 玻色/费米头 |
 
 为了确保整座 `Octarcon-Transformer` 前向算子链不依赖任何超越函数或非构造性实分析极限，我们先将本版锁文件解析出的提交下严格满足 `declarations[<gid>].axioms = []` 的八条纯 `OmegaMath` 声明汇入第一座基石定理框，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
@@ -89,7 +89,7 @@ $$
 
 ## 37.3.2 非阿贝尔六素数旋子位置联络、中央凹折叠 KV-Tree、世界算符玻色/费米双模态头与 u64 逐比特推理 {#sec-ch37-03-2}
 
-解决了单点状态有界性与注意力静默停机之后，我们继续攻克序列推理的另外三座大山：非交换词序感知、超长上下文有界活跃检索路由（支持未池化子词元按址精确取回时保留固定宽度 $\Theta(N)$ 底层存储）与深层多头抗坍缩分工。先将本版锁文件解析出的提交下支撑这三大机制的十四条通用冻结定理汇入第二座定理框，统一佩戴绿色 **`LEAN ✓`** 徽章：
+已有了单通道的模长界和单个历史键的权重界，接下来考察三件事。位置联络能记录哪些顺序差异？检索长序列时每次要访问多少项，精确取回又要保存多少项？八通道混合保留的差异能否一直传到读出端？下面先列出本版锁文件所钉提交中的十四条通用冻结定理。它们各自的适用范围见下文。
 
 ::: {.theorem #thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors title="射影圆无除零闭合、双卡半界与闭球包含、三元四元数同构与流群等距、最短门球面三角和乐、共形反演弦律与重聚焦、勾股捏合与记录幂等、双覆叠换叶、乔丹—维格纳反对易及有理柯西—施瓦茨定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure,D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half,D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment,D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv,D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant,D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy,D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq,D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula,D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz"}
 在本版锁文件解析出的提交所钉冻结声明集中，以下五组共十四项定理同时成立：
@@ -152,7 +152,7 @@ $$
 
 在式（37.3.4）下，层级 $L = 0$ 在赤道高敏区完整保留最近 $64$ 枚词元的逐字高分辨率旋量；$L = 1, \dots, 10$ 则顺着 $64$ 叉克莱因喉道树将远古历史逐级折叠为桶摘要旋量 $\overline{K}_{L,b}$（单枚 64 位整数地址 `KleinAddr64` 与[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)严格同构：高位 `[63]` 存 $1$ 位旋量叶奇偶、`[62:60]` 存 $3$ 位八分卦限号、低位 `[59:0]` 以 $10 \times 6 = 60$ 比特编码十代基 $64$ 槽路径，一字即可寻址 $64^{10} = 2^{60} \approx 1.15 \times 10^{18}$ 词元跨度！）。在检索路由与注意力打分边界上（`MODEL`），单凭阈值条件 $\kappa(Q_i, \overline{K}_{L,b}) > \frac{1}{8}$ 本身并不限制同时过阈值的桶数（若大量历史摘要均与 $Q_i$ 对齐，遍历全部过阈值分支或直接按式 (37.3.2) 对全因果前缀 $\{0,\dots,i-1\}$ 求和仍需 $\Theta(i)$ 单查询／$\Theta(N^2)$ 全序列开销）；因此 `Octarcon-Transformer` 的树路由稀疏变体显式规定**每层有界顶 $B$ 分支贪心／束下降策略**（固定常数束宽 $B = \mathcal{O}(1)$，如 $B = 1$ 最强共振路径）：在 $\lceil\log_{64} N\rceil$ 层树深中每层仅对至多 $B$ 条满足 $\kappa(Q_i, \overline{K}_{L,b}) > \frac{1}{8}$ 的顶共振父分支展开其 $64$ 枚子摘要，并在命中叶邻域时以滞后坐标重定心 $t \mapsto t - t_{\mathrm{focus}}$（在对径喉道反演坐标 $y = 1/t$ 下即 `sct_explicit_formula` 的特殊共形重聚焦 $K_b$；若需读取未池化原始子词元内容则配合固定宽度 $\Theta(N)$ 线性底层保留存储按址取回）将其折叠坐标分辨率弹回赤道腰环 $d_{\mathbb{F}}^2(1, 0) = \frac{1}{2} > \frac{1}{8}$，进而仅在由 $L=0$ 近距焦点与沿束展开选出的摘要／取回项组成的**活跃候选集 $\mathcal{S}_i^{\mathrm{top}\text{-}B}$**（$\lvert\mathcal{S}_i^{\mathrm{top}\text{-}B}\rvert = \mathcal{O}(64 B\log_{64} N) = \mathcal{O}(64\log_{64} N)$）上计算并归一门控权重 $\alpha_{ii}^{\mathrm{self}} = (1 + \sum_{r\in\mathcal{S}_i^{\mathrm{top}\text{-}B}}\hat{g}_{ir})^{-1}$、$\alpha_{ir} = \hat{g}_{ir}\alpha_{ii}^{\mathrm{self}}$（未展开分支不计入该稀疏变体的分母，作为对式 (37.3.2) 稠密全前缀核的有界束近似），从而将单次查询活跃检索与打分开销压降至 **$\mathcal{O}(64\log_{64} N)$**，全序列 $N$ 次因果查询总计压降至 **$\mathcal{O}(64 N\log_{64} N)$**。 固定层数、批量和每词元键值宽度时，普通缓存存储 $N$ 对键值。重定心恢复坐标分辨率。逐字恢复任意历史内容还须保存可解码的子节点、原始词元或重算所需的数据，并另计存储与读取成本。
 
-4. **算子四：$8 \times 8$ 世界算符层 $\mathbf{\Omega}_{8\times 8}$、克莱因玻色/费米双模态头与 `u64` 逐比特可验证推理**。在通道混合与多头聚合端，记 $\mathbf{J}_8$ 为 $8\times 8$ 全 $1$ 矩阵，我们以带严格正去相干率 $\eta \in \mathbb{Q} \cap (0, 1]$ 的 $8 \times 8 = 64$ 有理世界算符 $\mathbf{\Omega}(\eta)$（[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)、[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)）取代启发式经验拼接块，并依不可定向克莱因喉道穿行圈数的奇偶提升相位 $(-1)^m$（`circle_double_cover_history_lift`、`fullC_CAR`）将多头注意力严格分化为**玻色凝聚头**与**费米排斥头**两类正交模态：
+4. **算子四：$8 \times 8$ 世界算符层 $\mathbf{\Omega}_{8\times 8}$、克莱因玻色/费米双模态头与 `u64` 逐比特可验证推理**。在通道混合与多头聚合端，记 $\mathbf{J}_8$ 为 $8\times 8$ 全 $1$ 矩阵。按[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)和[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)的世界算符 $\mathbf{\Omega}(\eta)$ 混合八条通道。模型借用绕圈奇偶的符号 $(-1)^m$ 称加法头为玻色头、减法头为费米头（`MODEL`）。双覆叠提升与反对易关系各有自己的数学对象。这里的加减规则由模型指定。
 
 $$
 \begin{aligned}
@@ -161,7 +161,12 @@ $$
 \end{aligned} \tag{37.3.5}
 $$
 
-- **抗深层秩坍缩满秩对角锁、$\frac{1}{8}$ 纯度底板与玻色/费米双头分工**：纯 `Softmax` 注意力堆叠在无残差/MLP 救济时会以双指数速率坍缩为所有词元全同的秩一均匀矩阵（Dong 等人，2021，`文献结果`，对应未捏合奇异极限 $\mathbf{\Omega}(0) = \frac{1}{8}\mathbf{J}_8$、$\mathcal{P}(0) = 1$）；而在式（37.3.5）中，严格正对角捏合 $\eta \in \mathbb{Q} \cap (0, 1]$（与式 (37.3.2) 的正自留份额 $\alpha_{ii}^{\mathrm{self}} > 0$ 协同）锁定最小本征值 $\lambda_{\min}(\mathbf{\Omega}(\eta)) = \frac{\eta}{8} > 0$（满秩 $8$，$\mathcal{P}(\eta) < 1$）从而阻断秩一坍缩，同时在满捏合端 $\eta = 1$ 给出硬纯度底板 $\mathcal{P}(\eta) \ge \frac{1}{8} > 0$（由 `pinching_hilbert_schmidt_pythagorean` 正交锁定以防迹范数抹零）；配合偶圈 $720^\circ$ **玻色头**对同态信号相长叠加 $\Psi_a + \Psi_a = 2\Psi_a$（专司全局语义共识）与奇圈 $360^\circ$ **费米头**对同态信号严格泡利相消 $\Psi_a - \Psi_a \equiv \mathbf{0}$（在 `{2,3,5,7,11,13}` 素通道上建立防串扰防火墙，令独立符号变量与形式槽位永不糊成词袋均值）！
+- **混合保留了多少差异？** 取 $\eta=1/2$。让两个词元的八通道读数分别为 $(2,0,1,1,1,1,1,1)$ 和 $(0,2,1,1,1,1,1,1)$。两行各自的和都是 $8$。右乘 $\mathbf{\Omega}=(\mathbf I_8+\mathbf J_8)/16$ 后，第一行成为 $(10,8,9,9,9,9,9,9)/16$，第二行只交换前两项。两行仍可区分，但相对各自行均值的偏差只剩原来的 $1/9$。
+
+  把任一行拆成均值相同的常数行与分量和为零的余项。$\mathbf J_8$ 把常数行放大 $8$ 倍，把余项送到零。因此 $\mathbf{\Omega}$ 在这两部分上的倍数分别为 $(8-7\eta)/8$ 和 $\eta/8$。两者均为正，故在精确算术下，对任意八列矩阵 $X$ 都有 $\operatorname{rank}(X\mathbf{\Omega})=\operatorname{rank}(X)$。这也保留了已有的秩一。把两个倍数的平方按重数 $1$ 和 $7$ 相加，即得式 (37.3.5) 的纯度，恰在 $\eta=1$ 时达到 $1/8$（`手工推导`）。
+
+  只重复上例的混合 $t$ 次，再将每行除以它的均值，两行分别为 $\mathbf 1\pm 9^{-t}(1,-1,0,0,0,0,0,0)$，其中 $\mathbf 1$ 为全一行。任意有限步两行都线性无关，极限却相同。后续读出若只取分量和，第一步就分不清这两行。正的自留权重也没有规定读出保留哪些差异。董等人（2021，定理 2.3，`文献结果`）研究无跳连、无前馈网络的纯自注意力，在各头权重范数满足其假设时给出词元偏离等行矩阵的残差上界。该界在收缩条件下随深度双指数衰减。上例只计算通道混合，完整网络的词元差异还取决于其他运算。
+- **加法头与减法头。** 输入相同时，加法给出 $2\Psi_a$，减法给出零。若对同一对输入同时保存和与差，可用半和、半差恢复两项。只保留差时，$(5,5)$ 与 $(6,6)$ 都输出零。分头选用加法或减法本身不能保证符号始终可辨。
 - **原生 `u64` 整数寄存器布局与形式证明内核级逐比特确定性**：在位宽范围内，整四元数代表可封装为单字 64 位紧凑结构 `Spinor64`（`4 × i16`，任意内积或模方 $\lvert\langle p, q\rangle\rvert \le 4 \times 32768^2 = 2^{32} \ll 2^{63} - 1$ 在 `i64` 中零溢出精确求值；若对称限幅 $\lvert u_a\rvert \le 32767$，连平方分子 $\langle Q, K\rangle^2$ 与分母乘积 $\lVert Q\rVert^2\lVert K\rVert^2 < 2^{64}$ 亦单字装入 `u64`，超出这些位宽的精确乘积需要更宽的表示）。即使在输入端，凯莱旋量也可能超出这个范围。下文 $u=(1000,0,0)$ 的齐次整数代表为 $[-999999:2000:0:0]$，两项互质，因此任何非零整数代表的首项都超出 `i16`。逐项算术右移五位得到 $[-31250:62:0:0]$，行列式 $(-999999)(62)-(2000)(-31250)=500062$ 表明方向已经改变。有界窗口能限制旋子乘积增长。丢弃有效位的移位定义了量化模型。要跨硬件逐比特复现该模型，各端须约定相同的位宽、溢出行为、舍入和归约顺序。`fractran_deterministic` 证明的是对应状态机的确定性。核验某款 CPU、GPU 或 ASIC 的实现还需给出整数算子规范并检验实现。`KleinAddr64` 的基 64 路径每层使用六位，以 `SHL 6` / `SHR 6` 移动路径。
 
 ---
@@ -192,11 +197,11 @@ $$
 | **$\frac{1}{8}$ 停机有理注意力 $\mathcal{A}_{1/8}$** | $\hat{g}_{ij} = \max(0,\frac{8\kappa_{ij}-1}{7})$，$\alpha_{ii}^{\mathrm{self}} + \sum\alpha_{ij} = 1$ | [`rational_cauchy_schwarz`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) | 非空历史在有限分数下权重无法全为零及 `exp` 计算开销 |
 | **奇素数旋子联络 $\overline{Q}_i\cdot K_j$** | $P_t \in \mathcal{R}_{\{3..13\}}^{w\neq 0}$，叉乘项 $-\mathbf{x}_Q \times \mathbf{x}_K$ | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`mod_five_product_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero)、[`shortest_gate_triangle_holonomy`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy) | 二维阿贝尔 `RoPE` 交换律词序失明 |
 | **中央凹折叠 `KV-Tree`** | $d_{\mathbb{F}}^2(t_1,t_2) \sim \Delta t^{-4}$，$64^{10} = 2^{60}$ 跨度 | [`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)、[`sct_explicit_formula`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula) | 单查询最坏 $\Theta(N)$ 活跃 `KV` 全扫与 $\Theta(N^2)$ 全序列打分墙、滑窗失忆与 `RAG` 割裂（精确子词取回保留固定宽度 $\Theta(N)$ 底层存储） |
-| **世界算符与玻色/费米头 $\mathbf{\Omega}_{\mathrm{BF}}$** | $\lambda_{\min}=\frac{\eta}{8}>0$，$\mathcal{P}\in[\frac{1}{8},1)$，$\Psi_a \pm \Psi_b$ | [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) | 深层特征秩一坍缩、符号变量串扰与浮点非确定性 |
+| **世界算符与玻色/费米头 $\mathbf{\Omega}_{\mathrm{BF}}$** | $\lambda_{\min}=\frac{\eta}{8}>0$，$\mathcal{P}\in[\frac{1}{8},1)$，$\Psi_a \pm \Psi_b$ | [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) | 通道混合保秩与词元可辨性的区别 |
 
 下面在纯整数与精确既约有理算术下逐笔复核上述折叠弧元序列架构的五项核心基准见证（`手工推导` / `NUM`）：
 
-::: {.example #ex-ch37-octarcon-transformer-five-witness-audit title="定量核验：r = 1000 离群值折叠、历史门全关 与 1/8 + 7/8 平衡、p = 5 词序非对易、KV-Tree 变焦及费米解耦对账"}
+::: {.example #ex-ch37-octarcon-transformer-five-witness-audit title="定量核验：r = 1000 离群值折叠、历史门全关 与 1/8 + 7/8 平衡、p = 5 词序非对易、KV-Tree 变焦及双模态加减"}
 我们用精确有理分数与整四元数逐项核验 `Octarcon-Transformer` 的五组基准算例（`手工推导` / `NUM`）：
 
 1. **离群值免疫与喉道 $\frac{1}{8}$ 吸收核验（$\mathbf{u}_{\mathrm{outlier}} = (1000, 0, 0)$）**：计算切模方 $\mathcal{E} = 1000^2 = 1{,}000{,}000$ 与分母 $1 + \mathcal{E} = 1{,}000{,}001$，无需任何归一化裁剪，凯莱嵌入输出严格停在单位球面并落入对径极点 $(-1,0,0,0)$ 的 $\frac{1}{8}$ 喉道邻域：
@@ -223,7 +228,7 @@ $$
    d_{\mathbb{F}}^2(100, 99) \;=\; \frac{1}{10{,}001 \times 9802} \;=\; \mathbf{\frac{1}{98{,}029{,}802}} \;<\; \frac{1}{8} \quad\xrightarrow{\;t_{\mathrm{focus}} = 99\;}\quad d_{\mathbb{F}}^2(1, 0) \;=\; \frac{1}{2 \times 1} \;=\; \mathbf{\frac{1}{2}} \;>\; \frac{1}{8};
    $$
 
-5. **费米头泡利变量解耦、满秩对角锁 $\lambda_{\min} > 0$ 与 $\frac{1}{8}$ 纯度底板**：对两枚全同特征输入 $(5, 5)$，奇圈费米头输出精确泡利归零而偶圈玻色头输出倍增共识；对任意 $\eta \in \mathbb{Q} \cap (0, 1]$，最小本征值 $\lambda_{\min}(\mathbf{\Omega}(\eta)) = \frac{\eta}{8} > 0$ 阻断 $\eta = 0$ 秩一均匀坍缩，并在最强退相干端 $\eta = 1$ 稳守正纯度底板 $\frac{1}{8}$：
+5. **相同输入的和与差、混合矩阵的最小本征值与纯度。** 对输入 $(5,5)$ 分别取差与和。另对 $\eta\in\mathbb Q\cap(0,1]$ 核对八通道矩阵的最小本征值，并在 $\eta=1$ 处计算纯度。
 
    $$
    \mathcal{H}_{\mathrm{Klein}}(5, 5;\, \mathrm{true}) \;=\; \mathbf{0} \;\neq\; \mathbf{10} \;=\; \mathcal{H}_{\mathrm{Klein}}(5, 5;\, \mathrm{false}), \qquad \lambda_{\min}\bigl(\mathbf{\Omega}(\eta)\bigr) \;=\; \frac{\eta}{8} \;>\; 0, \qquad \left.\operatorname{Tr}\!\bigl(\mathbf{\Omega}(\eta)^2\bigr)\right|_{\eta = 1} \;=\; 1 - \frac{7}{8} \;=\; \mathbf{\frac{1}{8}} \;>\; 0.
@@ -235,7 +240,7 @@ $$
 | **2. 历史门全关与共振** | $[K_{\mathrm{BOS}}, K_{\mathrm{irr}}]$ 对比 $[Q]^7$ | `Softmax` 对两个有限分数都给正权重 | $\mathbf{(1, [0, 0])}$ 对比 $(\mathbf{\frac{1}{8}}, \mathbf{\frac{7}{8}}, \mathbf{1})$ | 两枚历史键均为零权重，七枚满共振键合占 $7/8$ |
 | **3. 非交换词序辨析** | $r_A=(2,1,0,0),\, r_B=(2,0,1,0)$ | 阿贝尔 `RoPE` 乘积交换相等 | $(4, 2, 2, \mathbf{+1}) \neq (4, 2, 2, \mathbf{-1})$ | 单头叉乘项直接捕获非交换词序翻转 |
 | **4. 折叠树与共形变焦** | $t_1 = 100,\, t_2 = 99 \to t_{\mathrm{focus}} = 99$ | $\Theta(N)$ 缓存、$\Theta(N^2)$ 全序列打分或滑窗丢弃 | $\mathbf{\frac{1}{98{,}029{,}802}} < \frac{1}{8} \;\to\; \mathbf{\frac{1}{2}} > \frac{1}{8}$ | 重定心恢复两处历史坐标的分辨率 |
-| **5. 双模态头与抗坍缩** | $(5, 5)$ 双模聚合与 $\eta \in (0, 1]$ | 同质头变量混淆、纯注意力秩一坍缩 | 费米 $\mathbf{0}$ / 玻色 $\mathbf{10}$，$\lambda_{\min}=\frac{\eta}{8}>0$，$\mathcal{P}(1) = \mathbf{\frac{1}{8}}$ | 泡利变量隔离、满秩对角锁与 $\frac{1}{8}$ 纯度底板 |
+| **5. 双模态头与通道混合** | $(5,5)$ 与 $\eta \in (0,1]$ | 纯注意力的词元残差见定理 2.3（Dong 等，2021） | 差为 $\mathbf 0$，和为 $\mathbf{10}$，$\lambda_{\min}=\eta/8>0$，$\mathcal P(1)=1/8$ | 混合可逆，单取差不能恢复输入对 |
 :::
 
 ::: {.remark #rem-ch37-octarcon-transformer-epistemic-boundary title="折叠弧元 Transformer 的经典深度学习文献脉络与四层认识论封账（文献结果 / OPEN）"}
@@ -243,7 +248,7 @@ $$
 
 1. **Lean 4 机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch37-octarcon-tf-omega-axiom-free-anchors] 收录的 $8$ 条纯 `OmegaMath` 声明满足 `declarations[<gid>].axioms = []`（蓝色 **`LEAN ✓ · 无公理`**）；[@thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors] 收录的 $14$ 条通用冻结声明统一佩戴绿色 **`LEAN ✓`**；
 
-2. **现代序列模型组件与代数几何经典文献（`文献结果`，超出上述冻结声明的经验网络性质未在本书形式化）**：标准自注意力架构见 A. Vaswani 等人（*NeurIPS*, 2017）；`LayerNorm` 与 `RMSNorm` 分别见 J. L. Ba, J. R. Kiros & G. E. Hinton（2016）与 B. Zhang & R. Sennrich（*NeurIPS*, 2019）；`SwiGLU` 门控层见 N. Shazeer（2020）；旋转位置编码 `RoPE` 见 J. Su 等人（*Neurocomputing* **568**, 127063, 2024）；起始词元的注意力集中现象（Attention Sinks）见 G. Xiao 等人（[StreamingLLM](https://arxiv.org/abs/2309.17453)，*ICLR*，2024，图 2）；外挂检索增强生成 `RAG` 见 P. Lewis 等人（*NeurIPS*, 2020）；纯注意力深层双指数秩一坍缩定理见 Y. Dong, J.-B. Cordonnier & A. Loukas（*ICML*, 2021）；有理圆/球面参数化源出 D. Hilbert（*Zahlbericht*, 定理 90, 1897）与 A. Cayley（1846）；
+2. **现代序列模型组件与代数几何经典文献（`文献结果`，超出上述冻结声明的经验网络性质未在本书形式化）**：标准自注意力架构见 A. Vaswani 等人（*NeurIPS*, 2017）；`LayerNorm` 与 `RMSNorm` 分别见 J. L. Ba, J. R. Kiros & G. E. Hinton（2016）与 B. Zhang & R. Sennrich（*NeurIPS*, 2019）；`SwiGLU` 门控层见 N. Shazeer（2020）；旋转位置编码 `RoPE` 见 J. Su 等人（*Neurocomputing* **568**, 127063, 2024）；起始词元的注意力集中现象（Attention Sinks）见 G. Xiao 等人（[StreamingLLM](https://arxiv.org/abs/2309.17453)，*ICLR*，2024，图 2）；外挂检索增强生成 `RAG` 见 P. Lewis 等人（*NeurIPS*, 2020）；纯自注意力的残差界见 Y. Dong、J.-B. Cordonnier 与 A. Loukas（*ICML*, 2021，[定理 2.3](https://proceedings.mlr.press/v139/dong21a/dong21a.pdf#page=4)）；有理圆/球面参数化源出 D. Hilbert（*Zahlbericht*, 定理 90, 1897）与 A. Cayley（1846）；
 
 3. **精确有理推导与五联见证核验（`手工推导` / `NUM`）**：式（37.3.1）–（37.3.5）的嵌入输出单位模、单位旋量乘法保模、历史门全关的充要条件和逐键权重上界、叉乘反对称、$\Delta t^{-4}$ 折叠衰减、严格满秩 $\lambda_{\min} = \frac{\eta}{8} > 0$ 与 $\frac{1}{8}$ 纯度下界，连同 [@ex-ch37-octarcon-transformer-five-witness-audit] 全部五组有理见证，均由有限精确算术独立核实；
 
