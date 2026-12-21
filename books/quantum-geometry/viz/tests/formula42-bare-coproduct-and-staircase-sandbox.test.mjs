@@ -49,6 +49,20 @@ async function exercise(p) {
     boxes => boxes.map(b => b.querySelectorAll('[data-lean-gid]').length)), [8, 14]);
   eq('22 distinct anchors', await p.locator('#drawer [data-lean-gid]').evaluateAll(
     a => new Set(a.map(el => el.dataset.leanGid)).size), 22);
+  await p.focus(select(0));
+  await p.keyboard.press('Tab');
+  await p.keyboard.press('Enter');
+  await settle(p);
+  eq('Tab and Enter select the next preset', (await state(p)).card, presets[1]);
+  const yaw = () => p.evaluate(() => window.TRV.solids[0].cam.yaw);
+  const before = await yaw();
+  await p.locator('#stage').press('Shift+ArrowRight');
+  await settle(p);
+  check('keyboard turns the 3D stage', await yaw() > before);
+  await p.locator('#infoBtn').press('Enter');
+  check('keyboard opens the drawer on its close button', await p.locator('#drawer #close:focus').isVisible());
+  await p.keyboard.press('Escape');
+  check('Escape returns focus to the opener', await p.locator('#infoBtn:focus').isVisible());
   for (let i = 0; i < presets.length; i++) {
     const s = await click(select(i));
     eq('card ' + i + ' applies', s.card, presets[i]);
@@ -133,6 +147,18 @@ try {
   const page = await T.goto(book, id, '?lang=en');
   await exercise(page);
   await stageFirstChecks(T, book, id, { solid: { preset: presets[0] } });
+  for (const lang of ['zh', 'en']) {
+    const frame = await T.open(book, id, `?embed=1&lang=${lang}&preset=${presets[2]}`,
+      { viewport: { width: 360, height: 500 } });
+    await settle(frame);
+    eq(lang + ' narrow embed opens on the staircase', (await state(frame)).card, presets[2]);
+    check(lang + ' staircase fits the 360px frame', await frame.evaluate(() => {
+      const rect = document.querySelector('#stage').getBoundingClientRect();
+      return document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight
+        && rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+    }));
+    await frame.context().close();
+  }
   for (const [i, name] of presets.entries()) {
     const p = await openStill(T, book, id, name, 'en');
     const s = await state(p);
