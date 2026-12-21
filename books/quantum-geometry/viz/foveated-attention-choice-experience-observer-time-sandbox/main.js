@@ -30,6 +30,7 @@ function mapPairs(w, table) {
 }
 const rotOmega42 = w => mapPairs(w, [1, 3, 2, 0]);
 const invRotOmega42 = w => rotOmega42(rotOmega42(w));
+const mountMasks = words.map(g => 42 ^ invRotOmega42(g));
 const sliceStaticCrystal = (choiceDelta, cur) => rotOmega42(cur ^ choiceDelta);
 function traceRawFrames(seq, start) {
   const frames = [start];
@@ -39,6 +40,7 @@ function traceRawFrames(seq, start) {
 const livedExperience = frames => frames.filter((w, i) => i === 0 || w !== frames[i - 1]);
 const experiencedProperTime = frames => livedExperience(frames).length - 1;
 const stasisSeq = [0, 0, 0, 0], directSeq = [42, 0, 0, 0], exploreSeq = [62, 56, 10, 63];
+const zeroFromOrigin = traceRawFrames(stasisSeq, 0);
 const paths = [stasisSeq, directSeq, exploreSeq].map((seq, i) => {
   const frames = traceRawFrames(seq, i === 0 ? 42 : 0);
   const ticks = frames.map((_, k) => experiencedProperTime(frames.slice(0, k + 1)));
@@ -57,15 +59,15 @@ const seedLoop24 = pack24(0, 1, 2, 43);
 const timelessClosedOrbit8 = [seedLoop24];
 for (let i = 1; i < 8; i++) timelessClosedOrbit8.push(shiftGauge24(timelessClosedOrbit8.at(-1)));
 const isFiniteObserverWindow = W => W > 0 && W < 24;
-function windowObserverSnapshot(W, k) {
+function windowObserverSnapshot(W, k, closeOrbit) {
   // With no exterior reference a full window sees the whole unpointed orbit.
-  if (W === 24) return Math.min(...timelessClosedOrbit8);
+  if (closeOrbit && W === 24) return Math.min(...timelessClosedOrbit8);
   return timelessClosedOrbit8[k % 8] & ((1 << W) - 1);
 }
-const snapshots = W => indices(9).map(k => windowObserverSnapshot(W, k));
-const emergentTimeForWindow = W => experiencedProperTime(snapshots(W));
+const snapshots = (W, closeOrbit = true) => indices(9).map(k => windowObserverSnapshot(W, k, closeOrbit));
 const widths = [0, 6, 12, 18, 24];
-const windowTicks = widths.map(emergentTimeForWindow);
+const windowTicks = widths.map(w => experiencedProperTime(snapshots(w)));
+const pointwiseTicks = widths.map(w => experiencedProperTime(snapshots(w, false)));
 
 const [FOCUS, GATE, PATH, AXES, LOOP] = [...$('presets').children].map(b => b.dataset.preset);
 const presets = {
@@ -81,8 +83,8 @@ const presets = {
   [GATE]: {
     start: 0, play: true, still: 19, max: 63, rate: 7, param: ['目标 s', 'Target s'],
     title: ['同一组翻转位', 'The same bits flip'],
-    caption: ['上排把目标移到 42，下排从 42 写回目标。', 'The upper mask centers s on 42. The lower one writes s back.'],
-    note: ['两个掩码逐位相同。十二位门保留外层的 42，只改写内层。', 'The masks match bit for bit. The 12-bit gate keeps the outer 42 and rewrites the inner word.'],
+    caption: ['上排把 s 移到 42，下排从 42 转向旋前目标 s。', 'The top row centers s on 42. The bottom row steers 42 to s before rotation.'],
+    note: ['注意与旋前转向掩码逐位相同。要让旋后门落在同一编号，先对目标逆旋。', 'Attention and steering match bit for bit. To reach the same target after rotation, first invert the rotation on the target.'],
     legend: [['cy', '注意', 'Attention'], ['mg', '选择', 'Choice'], ['am', '目标', 'Target']],
     plot: ['掩码对照', 'Mask comparison'], draw: gate,
   },
@@ -106,7 +108,7 @@ const presets = {
     start: 0, play: true, still: 2, max: 4, rate: 0.7, param: ['窗宽 W', 'Width W'],
     title: ['四壳克莱因环', 'Four-shell Klein loop'],
     caption: ['一圈八步。每条环带记录六位，接缝处翻转。', 'Eight steps per orbit. Each six-bit band flips at the seam.'],
-    note: ['空窗无所见，全窗看见同一个环。只有窗内外同时存在时，才能数出八拍。', 'An empty window sees nothing. A full one sees the entire orbit. Only a window with both an inside and an outside counts eight ticks.'],
+    note: ['全窗把移位前后视为同一系综，计 0 拍。若逐点读出，仍有 8 拍。', 'At full width the ensemble stays unchanged. Tracking each point instead gives eight ticks.'],
     legend: [['cy', '窗内', 'Inside'], ['vi', '窗外', 'Outside'], ['am', '窗沿', 'Window edge']],
     plot: ['每圈拍数', 'Ticks per orbit'], draw: loop,
   },
@@ -301,9 +303,10 @@ function update() {
     const { align, rewrite, inner, gate, residual } = gates[n];
     readouts(bits(align) + ' = ' + bits(rewrite) + '  ·  ' + matched + ' / 64', [
       [L('逐位相符', 'Matching targets'), matched + ' / 64'],
-      ['Δ₁ = s ⊕ 42', bits(align)], ['Δ₂ = 42 ⊕ s', bits(rewrite)],
-      [L('内层', 'Inner'), '42 ⊕ ' + rewrite + ' = ' + inner],
-      [L('十二位门', '12-bit gate'), bits(gate, 12)], [L('剩余差位', 'Residual bits'), bits(residual)]],
+      ['Δ_attn = s ⊕ 42', bits(align)], ['Δ_steer = 42 ⊕ s', bits(rewrite)],
+      [L('旋前目标', 'Before rotation'), '42 ⊕ ' + rewrite + ' = ' + inner],
+      [L('十二位门', '12-bit gate'), bits(gate, 12)], [L('剩余差位', 'Residual bits'), bits(residual)],
+      [L('旋后挂载', 'After rotation') + ' · g = ' + n, 'Δ_mount = ' + bits(mountMasks[n])]],
     L('高块表示 1，低块表示 0。', 'Raised blocks denote 1 and low blocks denote 0.'), bits(align) + ' / ' + bits(rewrite));
   } else if (card === PATH) {
     const { frames, seq, ticks } = paths[path];
@@ -312,7 +315,7 @@ function update() {
       [L('固有时', 'Proper time'), 'τ = ' + ticks[n]], [L('选择序列', 'Choices'), seq.join(' · ')],
       [L('原始帧', 'Raw frames'), frames.slice(0, n + 1).join(' → ')], [L('经历', 'Lived frames'), lived],
       [L('静止 / 直达 / 探索', 'Still / direct / explore'), paths.map(p => p.ticks[n]).join(' / ')]],
-    L('两条路径的起点和终点相同，途中能分辨的变化次数不同。', 'The endpoints agree. The number of changes along each path differs.'), 'τ = ' + ticks[n]);
+    L('四次零选择从 42 出发得 0 拍。从 0 出发得 4 拍。', 'Four zero masks give 0 ticks from 42 and 4 from 0.') + ' ' + zeroFromOrigin.join(' → '), 'τ = ' + ticks[n]);
   } else if (card === AXES) {
     const delta = temporalTransitionAxes6(n);
     const transition = bits(phase(n, 0), 3) + ' → ' + bits(phase(n, 1), 3);
@@ -330,7 +333,7 @@ function update() {
       [L('有限观察窗', 'Finite window'), finite ? L('是', 'Yes') : L('否', 'No')],
       [L('起点', 'Seed'), hex(seedLoop24)], [L('八步后', 'After eight steps'), hex(shiftGauge24(timelessClosedOrbit8.at(-1)))],
       [L('窗内读数', 'Window snapshots'), snapshots(v).map(w => w.toString(16).toUpperCase()).join(' · ')]],
-    L('窗宽从 0 到 24 位，只有中间三档出现时间。', 'Across these five widths only the middle three give a ticking clock.'), windowTicks.join(' → '));
+    L('全窗系综移位不变。逐点计数为 ', 'The full ensemble is shift-invariant. Pointwise ticks are ') + pointwiseTicks.join(' → '), windowTicks.join(' → '));
   }
   paint();
 }
@@ -365,7 +368,12 @@ function trend() {
   });
 }
 
+let inView = true;
 const paint = kit.painter(() => {
+  trend();
+  const rect = stage.getBoundingClientRect();
+  if (!inView || !rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
+      rect.right <= 0 || rect.left >= innerWidth) return;
   sc.begin();
   const anchor = presets[card].draw();
   sc.bead(anchor, { key: 'active', color: P.amber, r: 8 });
@@ -373,9 +381,19 @@ const paint = kit.painter(() => {
   handle.style.left = x + 'px';
   handle.style.top = y + 'px';
   sc.end();
-  trend();
 }, [stage, $('trend'), $('caption').parentElement, $('legend').parentElement]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
+// kit.cards and kit.chips call refresh on release. Use the guarded painter
+// without setting kit.solid's flag that forces a parked renderer awake.
+sc.refresh = paint;
+if (window.IntersectionObserver) {
+  new IntersectionObserver(entries => {
+    inView = entries.at(-1).isIntersecting;
+    if (inView) paint();
+  }).observe(stage);
+} else {
+  window.addEventListener('scroll', paint, { passive: true });
+}
 const clock = kit.clock({
   play: $('play'), label: $('tau'), max: 4,
   format: (t, max) => value(Math.floor(t)) + ' <small>/ ' + value(max) + '</small>',
@@ -515,7 +533,7 @@ window.OBSERVER_TIME_DEBUG = Object.freeze({
   },
   get audit() {
     return structuredClone({ gates, cellCounts, uniformCounts, paths, census, shells, seedLoop24,
-      timelessClosedOrbit8, windowTicks, snapshots: widths.map(snapshots),
+      timelessClosedOrbit8, windowTicks, pointwiseTicks, mountMasks, zeroFromOrigin, snapshots: widths.map(w => snapshots(w)),
       finite: widths.map(isFiniteObserverWindow), rotations: words.map(rotOmega42), inverse: words.map(invRotOmega42),
       flips: words.map(kleinFlip6), noun: words.map(staticNounAxes6), axes: words.map(temporalTransitionAxes6),
       focus: words.map(s => toAttentionFoveaChart(s, s)), peripheral: words.map(unfoldedFoveaShell63) });

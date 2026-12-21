@@ -108,13 +108,19 @@
     <p class="lede"><span class="zh">这幅图不是证明。这里只数有限观察窗内能分辨的变化。</span><span class="en">This visualization is not a proof. It counts changes distinguishable through a finite window.</span></p>
     <ol>
       <li><span class="zh">每展开一格，就用 64 格替换它。其余 63 格各自概括一整块。将地址与 s ⊕ 42 异或，焦点 s 就移到 42。</span><span class="en">Opening one cell replaces it with 64. Each of the 63 peripheral cells summarizes a whole block. XOR with s ⊕ 42 puts the focus s at 42.</span></li>
-      <li><span class="zh">十二位门的外六位保留 42，内六位由 42 改写为 s。两次操作翻转同样的位。</span><span class="en">The outer six bits of the gate hold 42. Rewriting the inner six from 42 to s flips the same bits as focusing.</span></li>
+      <li><span class="zh">外六位保持 42。内六位从 42 转向旋前目标 s，所用掩码与聚焦相同。要在旋后挂载同一编号，需先逆旋目标。</span><span class="en">The outer six bits stay at 42. Steering the inner word from 42 to the pre-rotation target s flips the same bits as focusing. For a post-rotation gate, first undo the target’s rotation.</span></li>
       <li><span class="zh">先与选择量异或，再将每对位按 0 → 1 → 3 → 0 轮换，2 不动。合并相邻重复帧，剩下的相邻变化各算一拍。</span><span class="en">Apply the choice by XOR. Rotate each bit pair through 0 → 1 → 3 → 0, leaving 2 fixed. Merge adjacent repeats and count each remaining change once.</span></li>
       <li><span class="zh">每对位的低位表示过去，高位表示现在。超立方体的每条边只改变一个位。两位相同的轴静止。</span><span class="en">In each pair the low bit records the past and the high bit records the present. Each hypercube edge flips one bit. Equal bits give a static axis.</span></li>
       <li><span class="zh">把低六位移到最高壳，途中每对位交换 0 与 3，保留 1 与 2。数满八步包括回到起点的一步。空窗看不到变化，全窗把同一圈的所有起点视作等价。</span><span class="en">Move the low six bits to the top shell, swapping 0 and 3 in each pair while keeping 1 and 2. The eight steps include the return. An empty window sees nothing. A full window identifies all starting points on the same orbit.</span></li>
     </ol>
     <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐位枚举 64 个地址，比较三条路径和五种窗宽。</span><span class="en">The page enumerates 64 addresses and compares three paths and five window widths.</span></span></div>
-    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把可分辨的变化数解释为观察者的固有时，是本模型的约定。</span><span class="en">This model defines an observer’s proper time by counting distinguishable changes.</span></span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span>
+      <span class="zh">模型以可区分的变化计时。u₆′ = R_{ω,42}(u₆ ⊕ Δ)。从 42 出发，旋前转向掩码 Δ_steer(s) = 42 ⊕ s = Δ_attn(s)，64/64 逐位相等。若要旋后挂载 g，须用 Δ_mount(g) = 42 ⊕ R_{ω,42}⁻¹(g)。四次零选择 (0,0,0,0) 从不动点 42 出发得 0 拍，从 0 出发得 (0,21,63,0,21)，共 4 拍。</span>
+      <span class="en">The model counts distinguishable changes under u₆′ = R_{ω,42}(u₆ ⊕ Δ). Starting at 42, pre-rotation steering uses Δ_steer(s) = 42 ⊕ s = Δ_attn(s), bit-identical for 64/64 targets. Mounting g after rotation requires Δ_mount(g) = 42 ⊕ R_{ω,42}⁻¹(g). The same masks (0,0,0,0) give 0 ticks from the fixed point 42 and 4 ticks from 0 along (0,21,63,0,21).</span>
+      <br>
+      <span class="zh">W ∈ {0,6,12,18,24} 时，系综闭合读数为 [0,8,8,8,0]。W = 24 时把整条轨道看成一个移位不变的集合。若保留相位逐点读出，结果为 [0,8,8,8,8]。</span>
+      <span class="en">For W ∈ {0,6,12,18,24}, ensemble closure gives [0,8,8,8,0]. At W = 24 the entire orbit is one shift-invariant set. Keeping the phase in a pointwise readout gives [0,8,8,8,8].</span>
+    </span></div>
     <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">多尺度图像与注视点渲染见 Burt &amp; Adelson (1983)–Guenter et al. (2012)。重复步的消去见 Lamport (1983/1994)。参与式观察见 Wheeler (1983/1990)，关系时间与关系解释见 Page &amp; Wootters (1983)、Rovelli (1996)，行为等价见 Rutten (2000)。这些工作提供背景。</span><span class="en">Burt &amp; Adelson (1983)–Guenter et al. (2012) provide context for image pyramids and foveated rendering. Lamport (1983/1994) treats stuttering, Wheeler (1983/1990) participatory observation, Page &amp; Wootters (1983) and Rovelli (1996) relational perspectives, and Rutten (2000) behavioral equivalence.</span></span></div>
     <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">这个计数与人感知的时长或物理钟的读数有何关系，仍待检验。</span><span class="en">How this count relates to perceived duration or physical clocks remains open.</span></span></div>
   </section>

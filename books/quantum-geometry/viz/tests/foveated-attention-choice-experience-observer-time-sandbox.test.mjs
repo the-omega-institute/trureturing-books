@@ -14,8 +14,54 @@ const T = await session();
 const { page, check } = T;
 const equal = (label, actual, expected) => check(label, isDeepStrictEqual(actual, expected),
   JSON.stringify({ actual, expected }).slice(0, 300));
+// A full lab can scroll past the stage to the deck. A figure hides that deck.
+const lab = await T.open(book, id, '?lang=en&embed=1', { viewport: { width: 334, height: 500 } });
+await settle(lab);
+const preset = lab.locator('#presets [data-preset]').last();
+const stageVisibility = visible => lab.evaluate(visible => new Promise(resolve => {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting !== visible) return;
+    observer.disconnect();
+    resolve();
+  });
+  observer.observe(document.querySelector('#stage'));
+}), visible);
+await preset.evaluate(button => button.scrollIntoView({ block: 'center' }));
+await stageVisibility(false);
+const before = await lab.evaluate(() => {
+  const sc = TRV.solids[0];
+  const begin = sc.begin;
+  window.framesDrawn = 0;
+  sc.begin = () => { window.framesDrawn++; begin(); };
+  return sc.contexts;
+});
+check('334×500 full embed parked before click', before > 0 && await lab.evaluate(() =>
+  TRV.solids[0].parked() && document.querySelector('#stage').getBoundingClientRect().bottom <= 0));
+await preset.click();
+await settle(lab);
+await lab.locator('#next').evaluate(button => button.click());
+await settle(lab);
+const after = await lab.evaluate(() => ({
+  bottom: document.querySelector('#stage').getBoundingClientRect().bottom,
+  parked: TRV.solids[0].parked(), contexts: TRV.solids[0].contexts, frames: window.framesDrawn,
+}));
+check('334×500 offscreen preset click and clock step leave WebGL parked',
+  await preset.getAttribute('aria-pressed') === 'true' && after.bottom <= 0 &&
+  after.parked && after.contexts === before && after.frames === 0, JSON.stringify({ before, after }));
+await lab.locator('#stage').evaluate(el => el.scrollIntoView());
+await stageVisibility(true);
+await settle(lab);
+check('scroll back repaints the selected preset', await lab.evaluate(() =>
+  window.framesDrawn > 0 && !TRV.solids[0].parked() && TRV.solids[0].faces > 0));
+await lab.context().close();
+if (T.results.some(r => !r.ok)) await T.finish();
+
 await T.goto(book, id, '?lang=en');
 await settle(page);
+const crumb = page.locator('header a[href="../"]');
+check('standalone index labels', await crumb.innerText() === '◂ Visualizations' &&
+  await crumb.locator('.zh').textContent() === '◂ 可视化索引');
+check('only non-theorem evidence', await page.locator('[data-lean-gid], .lean:not(.num,.model,.argued,.open), .okmark, .c-ok, .sw.ok, .ro .ok').count() === 0);
 const audit = await page.evaluate(() => OBSERVER_TIME_DEBUG.audit);
 const words = Array.from({ length: 64 }, (_, i) => i);
 const bits = w => w.toString(2).padStart(6, '0');
@@ -40,6 +86,8 @@ const rotate = w => permute(w, '1320');
 const flip = w => permute(w, '3120');
 equal('Rotation and unique inverse', [audit.rotations, audit.inverse],
   [words.map(rotate), words.map(w => words.find(u => rotate(u) === w))]);
+equal('all mount masks reach g after rotation', audit.mountMasks.map(delta => rotate(42 ^ delta)), words);
+equal('zero masks from 0 keep changing', audit.zeroFromOrigin, [0, 21, 63, 0, 21]);
 const seqs = [[0, 0, 0, 0], [42, 0, 0, 0], [62, 56, 10, 63]];
 const lived = [[42], [0, 42], [0, 2, 10, 21, 42]];
 for (const [i, seq] of seqs.entries()) {
@@ -64,11 +112,11 @@ equal('Window snapshots include the return', audit.snapshots, widths.map(w =>
   [...orbit, orbit[0]].map(x => w === 24 ? Math.min(...orbit) : x % 2 ** w)));
 equal('Observer and proper time coexist', [audit.finite, audit.windowTicks],
   [[false, true, true, true, false], [0, 8, 8, 8, 0]]);
+equal('pointwise readout keeps the full orbit', audit.pointwiseTicks, [0, 8, 8, 8, 8]);
 // A broken numerical model invalidates every subsequent interactive comparison.
 if (T.results.some(r => !r.ok)) await T.finish();
 
 equal('Exact cards', await page.locator('.preset').evaluateAll(nodes => nodes.map(b => b.dataset.preset)), cards);
-equal('Standalone breadcrumb', await page.locator('a[href="../"]').innerText(), '◂ Visualizations');
 equal('Four evidence levels', await page.locator('#drawer .lean .ok').allTextContents(), ['NUM', 'MODEL', 'ARGUED', 'OPEN']);
 equal('No theorem links', await page.locator('[data-lean-gid]').count(), 0);
 for (const lang of ['en', 'zh']) {
@@ -109,7 +157,7 @@ for (const [i, card] of cards.entries()) {
   await page.mouse.move(x, y);
   await page.mouse.down();
   const samples = [];
-  for (const [dx, dy] of [[12, 4], [24, 23], [25, 27], [40, 39], [55, 56], [76, 74]]) {
+  for (const [dx, dy] of [[12, 4], [24, 23], [25, 25], [26, 27], [40, 39], [55, 56], [76, 74]]) {
     await page.mouse.move(x + dx, y + dy);
     await settle(page);
     samples.push((await state()).value);
@@ -127,7 +175,7 @@ for (const [i, card] of cards.entries()) {
     equal('Focus tracks 17 while the chart keeps 42', (await read()).slice(-2), ['17 → 42', '17 / 42']);
   } else if (i === 1) {
     await slide('#tick', 63);
-    equal('Gate bit rows at 63', (await read()).slice(1), ['010101', '010101', '42 ⊕ 21 = 63', '101010111111', '000000']);
+    equal('Gate bit rows at 63', (await read()).slice(1), ['010101', '010101', '42 ⊕ 21 = 63', '101010111111', '000000', 'Δ_mount = 111111']);
   } else if (i === 2) {
     for (const [route, ticks] of [0, 1, 4].entries()) {
       await page.click('[data-path="' + route + '"]');

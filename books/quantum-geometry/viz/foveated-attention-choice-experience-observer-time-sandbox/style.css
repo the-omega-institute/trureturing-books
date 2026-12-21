@@ -1,3 +1,8 @@
+/* Keep the lit surface and amber selection from blending to green. */
+:root {
+  --tr-cyan: var(--tr-blue);
+  --cyan: color-mix(in srgb, var(--tr-blue) 60%, var(--tr-sigma));
+}
 #stage { container-type: size; }
 #stage canvas { clip-path: inset(var(--above) 0 var(--below)); }
 .hud-tl .big { color: var(--sigma); letter-spacing: 0; font-size: 19px; }
