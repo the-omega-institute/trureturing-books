@@ -595,7 +595,7 @@ $$
 
 这里的精确取到依赖于三点是正质量原子。对一般紧支撑载体，相同的仿射拟合给出上界，锐性还需要在保持两个矩的条件下实现扰动。
 
-给定仿射上界后，还可以判定何时取等。设 $R(w)=F(w)-a-bw$ 几乎处处满足 $|R(w)|\le d$，其中 $d>0$。两个矩约束给出 $\int uF\,dQ_*=\int uR\,dQ_*$。配对等于 $\rho d$ 当且仅当 $\int|u|\,dQ_*=\rho$，且几乎处处在 $u>0$ 时有 $R=d$，在 $u<0$ 时有 $R=-d$。这是因为 $d|u|-uR$ 非负，取等时它的积分必为零。 [取等判据的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/c10331d17b235b6bdfaa8cb75a67b4496db98943/D5/S3/Geometry/ProbabilityTransport/JointMomentAttainment.lean#L21)
+若带号密度 $u$ 满足两个零矩 $\int u\,dQ_*=\int wu\,dQ_*=0$ 与预算 $\int|u|\,dQ_*\le\rho$，给定仿射上界后可判定何时取等。设 $u$、$wu$ 和 $uF$ 均可积。设 $R(w)=F(w)-a-bw$ 几乎处处满足 $|R(w)|\le d$，其中 $d>0$。两个矩约束给出 $\int uF\,dQ_*=\int uR\,dQ_*$。配对等于 $\rho d$ 当且仅当 $\int|u|\,dQ_*=\rho$，且几乎处处在 $u>0$ 时有 $R=d$，在 $u<0$ 时有 $R=-d$。这是因为 $d|u|-uR$ 非负，取等时它的积分必为零。 [取等判据的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/c10331d17b235b6bdfaa8cb75a67b4496db98943/D5/S3/Geometry/ProbabilityTransport/JointMomentAttainment.lean#L20)
 
 对 $[1,3]$ 上的 Lebesgue 测度与 $F(w)=|w-2|$，常数拟合 $1/2$ 给出上界 $\rho/2$。支撑三点 $1,2,3$ 的一半插值偏差恰为 $1/2$，故严格下界的构造可逼近这个值。余项 $|w-2|-1/2$ 的两个取等水平集为 $\{1,3\}$ 与 $\{2\}$，均为零测集。取等会迫使 $u$ 几乎处处为零，与用满正预算矛盾。因此当 $\rho>0$ 时，上确界为 $\rho/2$，任何带号密度都无法取到。 [严格下界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
 
