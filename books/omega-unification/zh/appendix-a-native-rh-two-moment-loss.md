@@ -205,15 +205,15 @@ $$
 
 设 $C\{d>0\}\le B$，记 $A=C|_{\{d>0\}}$、$D=C|_{\{d=0\}}$。截点最优值为 $\int d\,dC$。达到此值的增加测度支撑在 $T$ 上，移除测度用尽 $A$，未使用的容量也支撑在 $T$ 上。
 
-令 $m=\min(B,C(K))$。若达到此值的一对测度具有共同质量 $u$，未使用容量的质量至少为 $m-u$。从中取质量为 $m-u$ 的子测度，同时加到两侧，收益差和一阶矩差保持原值。因此可以用共同质量 $m$ 判定等矩对能否达到最优值，即使预算超过总容量也成立。
+令 $m=\min(B,C(K))$。若达到此值的一对测度具有共同质量 $u$，未使用容量的质量至少为 $m-u$。从中取质量为 $m-u$ 的子测度，同时加到两侧，收益差和一阶矩差保持原值。因此可以用共同质量 $m$ 判定等矩对能否达到最优值，即使预算超过总容量也成立。 [共同补足的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/3141b801b6b302285366b4127ae9e5cf98804ae2/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L222)
 
 在共同质量 $m$ 下，移除测度为 $A+R$，其中 $R\le D$ 且 $R(K)=r=m-A(K)$。记 $s=\int t\,dA(t)$，沿用上面的坐标填充方法，求得 $D$ 的质量为 $r$ 的子测度的一阶矩区间 $[\ell,u_D]$。等矩对达到零截点最优值，当且仅当
 $$
 [m\min T,m\max T]\cap[s+\ell,s+u_D]\ne\varnothing .
 $$
-交集中的每个值都可由两侧质量为 $m$ 的测度实现。预算或总容量为零时，两个区间都等于 $\{0\}$。若 $B\ge C(K)$，补足后移除测度等于整个容量测度。
+交集中的每个值都可由两侧质量为 $m$ 的测度实现。预算或总容量为零时，两个区间都等于 $\{0\}$。若 $B\ge C(K)$，补足后移除测度等于整个容量测度。 [矩区间与饱和实现的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/3141b801b6b302285366b4127ae9e5cf98804ae2/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L270)
 
-若 $T=\{t_0\}$，增加测度的一阶矩为 $mt_0$，水平集填充的一阶矩为 $rt_0$。判据化为 $\int t\,dA(t)=A(K)t_0$，也适用于严格尾部质量为零的情形。取 $K=[0,1]$、$F(t)=-t^2$、$b=0$、$C=\delta_1$、$B=1$，唯一最大点为 $0$，严格尾部的一阶矩为 $1$。固定斜率最大值为 $1$，达到此值的测度对的一阶矩均不相等。
+若 $T=\{t_0\}$，增加测度的一阶矩为 $mt_0$，水平集填充的一阶矩为 $rt_0$。判据化为 $\int t\,dA(t)=A(K)t_0$，也适用于严格尾部质量为零的情形。取 $K=[0,1]$、$F(t)=-t^2$、$b=0$、$C=\delta_1$、$B=1$，唯一最大点为 $0$，严格尾部的一阶矩为 $1$。固定斜率最大值为 $1$，达到此值的测度对的一阶矩均不相等。 [单点判据的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/3141b801b6b302285366b4127ae9e5cf98804ae2/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L328)
 
 ## 小容量增量下的稳定性
 

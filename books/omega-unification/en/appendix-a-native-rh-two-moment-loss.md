@@ -205,15 +205,15 @@ For $G(t)=1-2|t-1/2|$ on $[0,1]$, $C=2\delta_0+\delta_1$ and $B=\tau=1$, the add
 
 Suppose $C\{d>0\}\le B$. Write $A=C|_{\{d>0\}}$ and $D=C|_{\{d=0\}}$. The cutoff value is $\int d\,dC$. An attaining addition is supported on $T$, and an attaining removal uses all of $A$. The unused cap is supported on $T$.
 
-Set $m=\min(B,C(K))$. If an attaining pair has common mass $u$, the unused cap has at least $m-u$ of mass. Take a submeasure of that mass from the unused cap and add it to both sides. The readout difference and moment defect are preserved. Thus equal-moment attainment can be tested at common mass $m$, even when $B$ exceeds the cap mass.
+Set $m=\min(B,C(K))$. If an attaining pair has common mass $u$, the unused cap has at least $m-u$ of mass. Take a submeasure of that mass from the unused cap and add it to both sides. The readout difference and moment defect are preserved. Thus equal-moment attainment can be tested at common mass $m$, even when $B$ exceeds the cap mass. [Lean common padding](https://github.com/the-omega-institute/trureturing/blob/3141b801b6b302285366b4127ae9e5cf98804ae2/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L222)
 
 At mass $m$, the removal has the form $A+R$ with $R\le D$ and $R(K)=r=m-A(K)$. Write $s=\int t\,dA(t)$ and let $[\ell,u_D]$ be the first-moment interval of the mass-$r$ submeasures of $D$, obtained by the coordinate fills above. An equal-moment pair attains the zero-cutoff value exactly when
 $$
 [m\min T,m\max T]\cap[s+\ell,s+u_D]\ne\varnothing .
 $$
-Each point in the intersection is realized on both sides by measures of mass $m$. This criterion also includes zero budget or zero cap, when both intervals are $\{0\}$. When $B\ge C(K)$, saturation uses the entire cap as the removal.
+Each point in the intersection is realized on both sides by measures of mass $m$. This criterion also includes zero budget or zero cap, when both intervals are $\{0\}$. When $B\ge C(K)$, saturation uses the entire cap as the removal. [Lean moment intersection and saturated witnesses](https://github.com/the-omega-institute/trureturing/blob/3141b801b6b302285366b4127ae9e5cf98804ae2/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L270)
 
-If $T=\{t_0\}$, the addition has moment $mt_0$ and the plateau fill has moment $rt_0$. The criterion reduces to $\int t\,dA(t)=A(K)t_0$, with no division by the strict-tail mass. For $K=[0,1]$, $F(t)=-t^2$, $b=0$, $C=\delta_1$ and $B=1$, the maximizing point is $0$ and the strict-tail moment is $1$. The fixed-slope maximum is $1$, and every attaining pair has unequal first moments.
+If $T=\{t_0\}$, the addition has moment $mt_0$ and the plateau fill has moment $rt_0$. The criterion reduces to $\int t\,dA(t)=A(K)t_0$, with no division by the strict-tail mass. For $K=[0,1]$, $F(t)=-t^2$, $b=0$, $C=\delta_1$ and $B=1$, the maximizing point is $0$ and the strict-tail moment is $1$. The fixed-slope maximum is $1$, and every attaining pair has unequal first moments. [Lean singleton criterion](https://github.com/the-omega-institute/trureturing/blob/3141b801b6b302285366b4127ae9e5cf98804ae2/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L328)
 
 ## Stability under small additions to the cap
 
