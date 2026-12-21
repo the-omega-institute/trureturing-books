@@ -656,6 +656,20 @@ A nonzero support-minimal direction for the two moments occupies exactly three s
 
 At times $(0,1,2,3)$ with baseline $(1,0,0,1)$, readout $(-1,1,1,-1)$ and budget $4$, move one unit to each of $1,2$ using the triples $(0,1,3)$ and $(0,2,3)$. The two sets of barycentric removals add to one unit at each endpoint. The pairing is $4$, the budget upper bound. A feasible single transfer with positive payoff must remove from the two endpoints and add at one of the two interior times. It consumes at least $2/3$ of its coefficient at one endpoint, so its coefficient is at most $3/2$ and its payoff is at most $3$.
 
+#### An affine certificate for the maximum
+
+For a finite family of times $t_i$, readouts $F_i$, baseline masses $h_i\ge0$, and budget $\rho\ge0$, the maximum capped pairing also equals the attained minimum
+$$
+\min_{a,b\in\mathbb R,\ \lambda\ge0,\ g_i\le\lambda\ \forall i}
+\left(\lambda\rho+\sum_i h_i\max(0,-g_i-\lambda)\right),
+\qquad g_i=F_i-a-bt_i.
+$$
+The conserved moments give $\sum_i F_i u_i=\sum_i g_i u_i$. At an addition, $g_i\le\lambda$ bounds its contribution by $\lambda|u_i|$. At a removal, its contribution is bounded by $\lambda|u_i|+h_i\max(0,-g_i-\lambda)$ because $-u_i\le h_i$. Thus every feasible triple of certificate parameters gives an upper bound.
+
+To attain the bound, split $u_i=p_i-n_i$ with $p_i,n_i\ge0$, $n_i\le h_i$, and $\sum_i(p_i+n_i)\le\rho$. The positive and negative parts give this representation for every feasible perturbation. Any feasible split gives a perturbation within the absolute-cost budget. Apply finite linear-programming duality with unrestricted multipliers $a,b$ for the two moments, nonnegative $\lambda$ for the budget and nonnegative $z_i$ for the removal caps. The addition and removal inequalities are $g_i\le\lambda$ and $z_i\ge-g_i-\lambda$. Since $h_i\ge0$, choosing the smallest permitted $z_i=\max(0,-g_i-\lambda)$ gives the displayed objective. This argument allows repeated times, with the caps imposed separately on the labelled coordinates. [Finite strong duality](https://arxiv.org/pdf/2409.08119v3) · [Lean equality and attainment](https://github.com/the-omega-institute/trureturing/blob/084bc29764b5dc12042c0be48b4d825e38e4c6a4/D5/S3/Geometry/ProbabilityTransport/JointCappedDual.lean#L219)
+
+For the asymmetric example at times $(1,3,4,5)$, the certificate $(a,b,\lambda)=(0,0,1)$ gives $\rho$. The affine function $t-2$ with $\lambda=0$ gives residuals $(0,0,-1,-4)$ and certificate value $4/10=2/5$. The feasible pairing $\min(\rho,2/5)$ from the four-site calculation matches the smaller bound at every nonnegative budget.
+
 #### The reciprocal cost of cancelling ordinary mass
 
 Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
