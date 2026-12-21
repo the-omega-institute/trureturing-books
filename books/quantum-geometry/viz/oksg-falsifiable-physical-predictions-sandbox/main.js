@@ -60,10 +60,11 @@ function spectrum(byte) {
 }
 const spectra = masks.map(spectrum);
 
-// Keep the 64 bits in eight little-endian octants, avoiding JS bitwise truncation.
+// In x + 4y + 16z order an octant spans two rows on each of two planes.
+const octantOffsets = [0,1,4,5,16,17,20,21];
 function clockWord(word) {
-  const bytes = list(8, i => Number((word >> BigInt(8*i)) & 255n));
-  const occupancy = bytes.map(b => bits(b,8));
+  const occupancy = octantOffsets.map(origin => octantOffsets.map(local =>
+    Number((word >> BigInt(2*origin + local)) & 1n)));
   const sigma = sum(occupancy.map((octant,i) => (max(...octant) ^ min(...octant)) << i));
   const load = sum(bits(sigma,8));
   return { hex: word.toString(16).toUpperCase().padStart(16,'0'), occupancy,
@@ -97,7 +98,7 @@ const notes = [
   ['只要有一层穿过缺角，路径就锁定。','One missing corner at any level locks the path.'],
   ['两束波逐渐错开。互补的四面体保留相同的八极功率。','The packets separate. Complementary tetrahedra keep equal octupole power.'],
   ['两边各占 32 位。右边八个子胞都混合，钟走得更慢。','Each side has 32 occupied sites. Mixing all eight octants slows the right clock.'],
-  ['腰部反射只翻转首坐标。填满核心时，混合字节归零。','Reflection flips the first coordinate. Filling the core clears every mixed byte.']
+  ['腰部反射只翻转首坐标。填满核心时，混合卦限数归零。','Reflection flips the first coordinate. A full core has no mixed octants.']
 ];
 const presets = Object.fromEntries(ids.map((id,i) => [id,{start: 0, play: true, still: i===3 ? .8 : 1}]));
 let index = 0, control = defaults[0], initial = true;
@@ -472,7 +473,7 @@ function describe(t) {
       [L('两侧占据数','Occupied sites'),a.pop+' = '+b.pop],
       [L('半空间','Half-space'),'0x'+a.hex],
       [L('奇偶晶体','Parity crystal'),'0x'+b.hex],
-      [L('混合字节数','Mixed bytes'),a.load+' / '+b.load],
+      [L('混合卦限数','Mixed octants'),a.load+' / '+b.load],
       [L('钟速比','Clock rates'),a.rate+' ∶ '+b.rate],
       [L('空间与对角掩码位数','Spatial and diagonal counts'),carriers.map(c => c.pop).join(' / ') + ' · Π² '+(pinched===repeated?'=':'≠')+' Π']
     ],[
@@ -485,7 +486,7 @@ function describe(t) {
     ]
   ][index];
   const text = (id,s) => { if ($(id).textContent!==String(s)) $(id).textContent = s; };
-  text('param',[L('顶点','Vertex'),L('晶格间距','Separation'),L('嵌套层数','Depth'),L('子胞间距','Octant gap'),L('填满的字节','Filled bytes')][index]);
+  text('param',[L('顶点','Vertex'),L('晶格间距','Separation'),L('嵌套层数','Depth'),L('子胞间距','Octant gap'),L('填满的低位字节','Low bytes filled')][index]);
   text('value',[v.bits.join(''),control+'%','m = '+control,control+'%',control+'/8'][index]);
   text('stageTitle',[
     L('韦尔超立方体 · 16 个角','Weyl hypercube · 16 corners'),
@@ -499,7 +500,7 @@ function describe(t) {
     L('每层留下七角。最小模型中带规范荷的 WIMP 槽为零。','Seven corners survive per level. Minimal model with zero charged WIMP slots.'),
     L('细分路程与时钟，速度比不变。','Double both distance and time to hold speed fixed.'),
     L('只有混合的子胞才使时钟减速。','Only mixed octants slow the clock.'),
-    L('最多八个混合字节，钟速始终为正。','At most eight mixed bytes keep the clock positive.')
+    L('最多八个混合卦限，钟速始终为正。','With at most eight mixed octants, the clock rate stays positive.')
   ][index]);
   const legends = [
     [['cy',L('左组','First octet')],['vi',L('右组','Second octet')],['mg','ν_L^c · 1110'],['am',L('所选角','Selection')]],
@@ -533,7 +534,7 @@ function describe(t) {
       'Category I · The jet cutoff models three generations. Gauge generators count separately as 8 + 3 + 1. The throat Dirac coupling ν_L ↔ ν_L^c conserves lepton number, with 6(B−L) = −6 + 6 = 0. Pairing it with the Majorana mass term ν_L^c ν_L^c + h.c. (|ΔL| = 2, with ΔL = −2 and Δ(B−L) = +2 on ν_L^c ν_L^c), a singlet under the full SM gauge group, gives a Type-I seesaw Majorana channel.'),
     L('I 类 · 外尔与矢量槽已满。排除带标准模型规范荷的基本标量 WIMP 还假定希格斯为复合态且没有基本暗标量。','Category I · Weyl and vector slots are full. Excluding elementary SM-charged scalar WIMPs also assumes a composite Higgs and no elementary dark scalars.'),
     L('II 类 · 净父态与膨胀子态的坐标波前比恒为 1。III 类 · 八极相关是探测假说。','Category II · The coordinate ratio is one for clean parents and inflated children. Category III · Octupole correlations are a detector hypothesis.'),
-    L('III 类 · 混合字节数决定模型钟速。位图本身不能证明量子纠缠。','Category III · Mixed bytes set the model clock rate. The pattern alone cannot establish entanglement.'),
+    L('III 类 · 混合卦限数决定模型钟速。位图本身不能证明量子纠缠。','Category III · Mixed octants set the model clock rate. The pattern alone cannot establish entanglement.'),
     L('III 类 · 外壳延缓时钟，饱和核心复位。双向各 448 个态只给出计数平衡。回声间隔减半是另一假说。','Category III · The shell slows the clock and saturation resets it. The 448 states each way balance counts. Halving the echo gaps is a separate hypothesis.')
   ][index]);
   text('challenge',[
