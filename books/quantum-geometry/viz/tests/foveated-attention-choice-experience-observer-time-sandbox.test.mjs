@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { session, settle, playsAfter, stageFirstChecks, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
 
@@ -14,6 +15,30 @@ const T = await session();
 const { page, check } = T;
 const equal = (label, actual, expected) => check(label, isDeepStrictEqual(actual, expected),
   JSON.stringify({ actual, expected }).slice(0, 300));
+
+const source = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+const entry = JSON.parse(source('../visualizations.json')).visualizations.find(item => item.id === id);
+check('Live registry entry with an explicit empty Lean list',
+  entry?.status === 'live' && Array.isArray(entry.lean) && entry.lean.length === 0);
+equal('Registered presets', entry.presets, cards);
+const chapter = 'ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time';
+const ledger = 'appendix-a-s03-verbatim-ledger';
+const anchor = 'observer-is-time-full-lab';
+for (const lang of ['zh', 'en']) {
+  const text = source('../../' + lang + '/' + chapter + '.md');
+  const rows = source('../../' + lang + '/' + ledger + '.md').split('\n').filter(line => /^\|\s*\*\*A215\*\*/.test(line));
+  check(lang + ' A215 links to the full lab', rows.length === 1 &&
+    rows[0].includes('[' + entry.code + '](' + chapter + '.md#' + anchor + ')'));
+  const embeds = [...text.matchAll(/^::: \{\.viz ([^}\n]+)\}/gm)]
+    .map(([block, attrs]) => ({ block, attrs: Object.fromEntries(
+      [...attrs.matchAll(/(\w+)="([^"]*)"/g)].map(([, key, value]) => [key, value])) }))
+    .filter(({ attrs }) => attrs.src === id);
+  equal(lang + ' cited cards followed by one full lab', embeds.map(({ attrs }) => attrs.preset),
+    [...entry.presets, undefined]);
+  check(lang + ' anchor opens the full lab', text.split('<a id="' + anchor + '"></a>').at(1)
+    ?.trimStart().startsWith(embeds.at(-1)?.block));
+}
+
 // Hold only the completion of the first real shader compile. The stage must
 // leave the viewport after the renderer exists but before kit can park it.
 async function parkDuringCompile() {
@@ -317,33 +342,45 @@ equal('No remaining Chinese text', await cjkLeftovers(page), []);
 equal('Keeps the window size', (await state()).value, 24);
 
 // Check the raw WebGL pixels and the composited page, including antialiased edges.
-async function checkPalette(p, name) {
+async function checkPalette(p, name, still = false) {
   const png = await p.screenshot({ fullPage: true, animations: 'disabled' });
-  const result = await p.evaluate(async src => {
-    function scan(image) {
+  const result = await p.evaluate(async ({ src, still }) => {
+    function scan(image, mark) {
       const { width, height } = image;
       const ctx = new OffscreenCanvas(width, height).getContext('2d');
       ctx.drawImage(image, 0, 0);
       const data = ctx.getImageData(0, 0, width, height).data;
-      let green = 0, ink = 0, first;
+      let green = 0, ink = 0, warm = 0, first;
       for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
         if (data[i+3] > 128) ink++;
-        if (data[i+1] > Math.max(data[i], data[i+2])) {
+        if (g > r + 18 && g > b + 18) {
           first ??= [i/4 % width, Math.floor(i/4/width), ...data.slice(i,i+4)];
           green++;
         }
+        if (mark && r > g && g > b &&
+          Math.hypot(i/4 % width - mark.x - scrollX, Math.floor(i/4/width) - mark.y - scrollY) <= 8) warm++;
       }
-      return { green, first, ink };
+      return { green, first, ink, warm };
     }
     const img = new Image();
     img.src = src;
     await img.decode();
     TRV.kit.flush();
     const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
-    return { stage: scan(canvas), page: scan(img) };
-  }, 'data:image/png;base64,' + png.toString('base64'));
-  check(name + ' drawn with zero green pixels', result.stage.ink > 0 &&
+    const mark = still && TRV.solids[0].marks().find(m => m.key === 'active');
+    const swatch = cls => getComputedStyle(document.querySelector('#legend .sw.' + cls)).backgroundColor;
+    const rgb = key => 'rgb(' + TRV.rgb[key].map(v => Math.round(v * 255)).join(', ') + ')';
+    const [, g, b] = TRV.rgb.cyan;
+    return {
+      stage: scan(canvas), page: scan(img, mark), display: getComputedStyle(document.getElementById('stageHandle')).display,
+      aligned: b >= g && swatch('cy') === rgb('cyan') && swatch('am') === rgb('amber'),
+    };
+  }, { src: 'data:image/png;base64,' + png.toString('base64'), still });
+  check(name + ' shared swatches and zero green-dominant pixels', result.aligned && result.stage.ink > 0 &&
     result.stage.green === 0 && result.page.green === 0, JSON.stringify(result));
+  if (still) check(name + ' visible amber at the active mark without the handle',
+    result.display === 'none' && result.page.warm > 15, JSON.stringify(result));
 }
 const cover = await T.open(book, id, '?thumb=1&lang=zh', {
   viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce',
@@ -362,11 +399,15 @@ for (const lang of ['zh', 'en']) {
   check(lang + ' finite witnesses in NUM', ['64/64', 'Δ_mount(0) = 21', '(0,21,63,0,21)',
     '(0,2,10,21,42)', '[8,24,24,8]', '[0,8,8,8,0]', '[0,8,8,8,8]'].every(s => num.includes(s)));
   check(lang + ' time interpretation in MODEL', model.includes(lang === 'en' ? 'observer ≡ time' : '观察者 ≡ 时间'));
+  const destinations = [
+    ['§38.57', '../' + lang + '/' + chapter + '.html'],
+    ['A215', '../' + lang + '/' + ledger + '.html#sec-appendix-a-verbatim-ledger'],
+  ];
+  const suffix = lang === 'en' ? '_en' : '';
+  equal(lang + ' registry destinations', entry.theory.map(t => [t['label' + suffix], t['href' + suffix]]), destinations);
   equal(lang + ' chapter and ledger destinations', await p.locator('#drawer footer a:visible')
-    .evaluateAll(as => as.map(a => [a.innerText, a.getAttribute('href'), a.target])), [
-    ['§38.57', '../../' + lang + '/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html', '_top'],
-    ['A215', '../../' + lang + '/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger', '_top'],
-  ]);
+    .evaluateAll(as => as.map(a => [a.innerText, a.getAttribute('href'), a.target])),
+  destinations.map(([label, href]) => [label, '../' + href, '_top']));
   const open = await p.locator('#drawer .open').innerText();
   check(lang + ' open questions', (lang === 'en' ? ['coupled lattice', 'Lorentz', 'Finsler']
     : ['耦合晶格', '洛伦兹', '芬斯勒']).every(s => open.includes(s)), open);
@@ -415,7 +456,7 @@ for (const [i, card] of cards.entries()) {
   for (const lang of ['zh', 'en']) {
     const still = await openStill(T, book, id, card, lang);
     equal('Still ' + card + ' ' + lang, await still.locator('#readouts .key dd').textContent(), keyValues[i]);
-    await checkPalette(still, lang + ' still ' + i);
+    await checkPalette(still, lang + ' still ' + card, true);
     await still.context().close();
   }
   await T.goto(book, id, '?lang=en&preset=' + card);
@@ -424,7 +465,7 @@ for (const [i, card] of cards.entries()) {
     await page.setViewportSize({ width, height });
     await settle(page);
     await framing(page, 'Scene ' + (i + 1) + ' at ' + width);
-    if (width === 1440 || width === 334) await checkPalette(page, 'Scene ' + i + ' at ' + width);
+    await checkPalette(page, 'Scene ' + i + ' at ' + width);
   }
   // At 334 × 500 the gate's selected sector 19 used to zoom into the caption.
   await stage.focus();
@@ -447,7 +488,11 @@ for (const [i, card] of cards.entries()) {
     check('Scene ' + (i + 1) + ' projected selection after ' + (keys.length ? 'orbit' : 'four zoom steps'),
       result.zoom > 1.5 && result.value === stillValues[i] && result.centered && result.clear, JSON.stringify(result));
   }
-  const figure = await T.open(book, id, '?lang=zh&embed=figure&preset=' + card, { viewport: { width: 334, height: 500 } });
+  for (const lang of ['zh', 'en']) await checkFigure(i, card, lang);
+}
+async function checkFigure(i, card, lang) {
+  const label = lang + ' figure ' + (i + 1);
+  const figure = await T.open(book, id, '?lang=' + lang + '&embed=figure&preset=' + card, { viewport: { width: 334, height: 500 } });
   await settle(figure);
   await figure.locator('#play').evaluate(b => { if (b.getAttribute('aria-pressed') === 'true') b.click(); });
   await figure.locator('#tick').evaluate((slider, n) => {
@@ -455,22 +500,26 @@ for (const [i, card] of cards.entries()) {
     slider.dispatchEvent(new Event('input'));
   }, stillValues[i] / (i === 4 ? 6 : 1));
   await settle(figure);
-  await framing(figure, 'Embedded scene ' + (i + 1));
+  await framing(figure, label);
+  await checkPalette(figure, label);
   const strip = figure.locator('main.center .strip#stops');
-  check('figure ' + i + ' exposes comparisons without side panels', await strip.isVisible() &&
+  check(label + ' exposes comparisons without side panels', await strip.isVisible() &&
     await figure.locator('.side:visible, .deck:visible').count() === 0);
   for (const [attr, value, expected] of comparisons[i]) {
     const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
     await button.click();
     await settle(figure);
     const actual = (await figure.locator('#result').textContent()).replace(/\s+/g, ' ');
-    check('figure ' + i + ' ' + attr + ' ' + value, actual.includes(expected) &&
+    const step = label + ' ' + attr + ' ' + value;
+    check(step, actual.includes(expected) &&
       await button.getAttribute('aria-pressed') === 'true', actual);
+    await checkPalette(figure, step);
   }
   for (const width of [334, 740]) {
     await figure.setViewportSize({ width, height: 500 });
     await settle(figure);
-    check('figure ' + i + ' controls fit at ' + width, await strip.evaluate(el => {
+    if (width === 740) await checkPalette(figure, label + ' at ' + width);
+    check(label + ' controls fit at ' + width, await strip.evaluate(el => {
       const box = el.getBoundingClientRect();
       return box.top >= document.getElementById('stage').getBoundingClientRect().bottom &&
         box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth &&

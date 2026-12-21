@@ -191,7 +191,7 @@ function fovea() {
     }
     sc.ring(at(focus), { color: P.cyan, normal: axes[2], r: 7 });
   }
-  cells.push([focus, 0.46 * size(n - 1), P.orange]);
+  cells.push([focus, 0.46 * size(n - 1), P.sigma]);
   blocks(cells, at);
   return at(anchor);
 }
@@ -199,7 +199,7 @@ function gate() {
   const rim = (w, r = 4.5) => polar(tau * w / 64, r, 0);
   const at = fit(words.map(w => rim(w, 5)), 23, rim(n));
   const { align, rewrite, gate } = gates[n];
-  const cells = words.map(w => [rim(w), [0.16, 0.16, w === n ? 0.55 : 0.26], w === n ? P.orange : P.violet]);
+  const cells = words.map(w => [rim(w), [0.16, 0.16, w === n ? 0.55 : 0.26], w === n ? P.sigma : P.violet]);
   for (const i of indices(6)) {
     const x = (2.5 - i) * 0.96;
     for (const [mask, z, tint] of [[align, 1.25, P.cyan], [rewrite, -1.25, P.magenta]]) {
@@ -220,7 +220,8 @@ function gate() {
 
 const lattice = words.map(w => pairs(w).map(q => q - 1.5));
 function crystal() {
-  const at = fit(lattice, 31, lattice[paths[path].frames[n]]);
+  const current = paths[path].frames[n];
+  const at = fit(lattice, 31, lattice[current]);
   const point = w => at(lattice[w]);
   const detour = paths[2].lived;
   for (const axis of [1, 4, 16]) {
@@ -233,10 +234,12 @@ function crystal() {
     const route = paths[i].lived, color = i === 1 ? P.cyan : P.magenta;
     const curve = route.map(point);
     sc.tube('path-' + i, curve, { color, width: path === i ? 8 : 5 });
-    route.forEach(w => sc.bead(point(w), { color, r: 9, key: i + '-' + w }));
+    for (const w of route) {
+      if (w !== current) sc.bead(point(w), { color, r: 9, key: i + '-' + w });
+    }
   }
   sc.ring(point(42), { r: 15, color: P.sigma });
-  return point(paths[path].frames[n]);
+  return point(current);
 }
 const hyper = words.map(w => add(scale(corners[phase(w, 0)], 1.17), scale(corners[phase(w, 1)], 0.52)));
 function hypercube() {
@@ -250,7 +253,7 @@ function hypercube() {
     }
   }
   const colors = [P.violet, P.cyan, P.cyan, P.magenta];
-  blocks(hyper.map((p, w) => [p, w === n ? 0.19 : 0.125, w === n ? P.orange : colors[temporalTransitionAxes6(w)]]), at);
+  blocks(hyper.map((p, w) => [p, w === n ? 0.19 : 0.125, w === n ? P.sigma : colors[temporalTransitionAxes6(w)]]), at);
   return point(n);
 }
 function loop() {
@@ -374,7 +377,8 @@ function trend() {
     g.line(line(paths[1].ticks), P.cyan, { width: 2 });
   } else g.line(line(data), P.cyan, { width: 2 });
   data.forEach((y, i) => {
-    g.dot(i, y, i === index ? P.orange : P.sigma, i === index ? 5 : 3);
+    if (i === index) g.dot(i, y, P.void, 7);
+    g.dot(i, y, i === index ? P.amber : P.sigma, i === index ? 5 : 3);
     g.text(i, 0, String(value(i)), P.ink, { align: 'center', dy: 14 });
   });
 }
@@ -383,8 +387,12 @@ const paint = kit.painter(() => {
   trend();
   sc.begin();
   const anchor = presets[card].draw();
-  sc.bead(anchor, { key: 'active', color: P.orange, r: 8 });
-  const [x, y] = sc.p(anchor);
+  // Keep the marker on the anchor's sightline, in front of the solids.
+  // The dark rim separates amber and cyan at antialiased edges.
+  const [x, y, depth] = sc.p(anchor);
+  const marker = add(anchor, scale(sc.facing(), 4 - depth));
+  sc.ring(marker, { color: P.void, r: 11.5 });
+  sc.bead(marker, { key: 'active', color: P.amber, r: 12 });
   handle.style.left = x + 'px';
   handle.style.top = y + 'px';
   sc.end();

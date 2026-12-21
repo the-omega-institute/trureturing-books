@@ -1,10 +1,3 @@
-/* Keep the lit surface and amber selection from blending to green. */
-:root {
-  --tr-cyan: var(--tr-blue);
-  --amber: color-mix(in srgb, var(--tr-amber) 60%, var(--tr-magenta));
-  --glow-amber: none;
-  --cyan: color-mix(in srgb, var(--tr-blue) 60%, var(--tr-sigma));
-}
 #stage { container-type: size; }
 #stage canvas { clip-path: inset(var(--above) 0 var(--below)); }
 .hud-tl .big { color: var(--sigma); letter-spacing: 0; font-size: 19px; }
@@ -20,12 +13,18 @@
   width: 38px;
   height: 38px;
   padding: 0;
-  border: 2px solid var(--amber);
+  border: 5px solid var(--void);
   border-radius: 50%;
   background: transparent;
-  box-shadow: 0 0 0 1px var(--void), inset 0 0 0 1px var(--void);
   cursor: grab;
   touch-action: none;
+}
+.handle::after {
+  content: "";
+  position: absolute;
+  inset: -3.5px;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
 }
 .handle:active { cursor: grabbing; }
 .stage.still .handle { pointer-events: none; }
