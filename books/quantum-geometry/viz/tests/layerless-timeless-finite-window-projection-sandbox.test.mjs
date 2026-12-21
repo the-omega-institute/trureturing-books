@@ -126,10 +126,11 @@ async function caliper(page) {
       const remaining = [18, 12, 6, 0][j], states = [262144, 4096, 64, 1][j];
       eq('caliper m=' + m + ' width ' + (j + 1) * 6, [s.phase, s.word, s.row, s.profile],
         [m, pack(row), row, { W: (j + 1) * 6, countedLayersK: j + 1, residualBits: remaining, microstates: states, visible }]);
-      const output = await page.innerText('#comparison');
-      check('caliper prefix, residual and multiplicity ' + m + '/' + j,
-        output.includes('[' + visible.join(', ') + ']') && output.includes(states.toLocaleString('en-US')) &&
-        (await page.innerText('#stageResult')).includes('Left ' + remaining + ' bit'), output);
+      const word = '0x' + pack(row).toString(16).toUpperCase().padStart(6, '0');
+      eq('caliper prefix, residual and multiplicity ' + m + '/' + j,
+        [await page.innerText('#stageResult'), await page.innerText('#comparison')],
+        ['W = ' + (j + 1) * 6 + ' · K = ' + (j + 1) + ' · Left ' + remaining + ' bit',
+          word + ' [' + visible.join(', ') + '] · ' + states.toLocaleString('en-US') + (states === 1 ? ' state' : ' states')]);
     }
   }
 }
@@ -177,6 +178,24 @@ async function exercise(page) {
   for (const lang of ['zh', 'en']) {
     await page.click('[data-lang-set="' + lang + '"]');
     await language(page, lang, 'live switch');
+    await page.click('#infoBtn');
+    await language(page, lang, 'drawer');
+    const evidence = await page.locator('#drawer .argued').innerText();
+    check(lang + ' original literature', ['Aczel', 'Rutten', 'Lambek (1968)', 'DeWitt', 'Page & Wootters',
+      'Giovannetti', 'Rovelli', 'Wilson', lang === 'zh' ? '终余代数' : 'terminal coalgebra'].every(s => evidence.includes(s)), evidence);
+    const questions = await page.locator('#drawer .open p').allInnerTexts();
+    const topics = lang === 'zh' ? [
+      ['M → ∞', '连续统极限', '惠勒–德维特', '威尔逊'],
+      ['多胞耦合', '反作用', '时钟退相', '界', '可逆纠错阈值'],
+      ['自发', 'K ↔ H', '重分配', '控制位数', '切换延迟', '兰道尔', '下界']
+    ] : [
+      ['M → ∞', 'continuum limit', 'Wheeler–DeWitt', 'Wilsonian'],
+      ['coupled', 'bounds', 'back-action', 'clock dephasing', 'reversible error correction'],
+      ['spontaneous K ↔ H', 'reallocation', 'lower bounds', 'control bits', 'switching time', 'Landauer']
+    ];
+    check(lang + ' three open questions', questions.length === topics.length &&
+      topics.every((words, i) => words.every(word => questions[i].includes(word))), JSON.stringify(questions));
+    await page.keyboard.press('Escape');
   }
   eq('ordered presets', await page.locator('[data-preset]').evaluateAll(bs => bs.map(b => b.dataset.preset)), ids);
   eq('only four evidence classes', await page.locator('#drawer .lean').evaluateAll(bs => bs.map(b => b.className)),
@@ -185,11 +204,6 @@ async function exercise(page) {
   check('standalone index labels', await crumb.innerText() === '◂ Visualizations' &&
     await crumb.locator('.zh').textContent() === '◂ 可视化索引');
   check('only non-theorem evidence', await page.locator('[data-lean-gid], .lean:not(.num,.model,.argued,.open), .okmark, .c-ok, .sw.ok, .ro .ok').count() === 0);
-  await page.click('#infoBtn');
-  await language(page, 'en', 'drawer');
-  const evidence = await page.locator('#drawer .argued').innerText();
-  check('original literature', ['Aczel', 'Rutten', 'DeWitt', 'Page & Wootters', 'Giovannetti', 'Rovelli', 'Wilson'].every(s => evidence.includes(s)));
-  await page.keyboard.press('Escape');
   check('card autoplay advances the integer step', await playsAfter(page, () => page.click('[data-preset="' + ids[2] + '"]')));
   await playback(page);
   const handle = page.locator('#stageHandle');
@@ -355,6 +369,53 @@ async function pixels(page, label, capture = false) {
   check(label + ' drawn, zero green pixels', scans.every(s => s.ink > 100 && s.green === 0), JSON.stringify(scans));
 }
 
+async function printedReadings(page, lang, i) {
+  const zh = lang === 'zh';
+  const expected = [
+    zh ? ['底 0 → N = 7 · 3 位', '喉口 42 · 层号记忆 0 位 · 0xAAAAAA'] :
+      ['Floor 0 → N = 7 · 3 bit', 'Throat 42 · 0 bits of layer memory · 0xAAAAAA'],
+    zh ? ['W = 12 · K = 2 · 余 12 位', '0xAC2040 [0, 1] · 4,096 种微态'] :
+      ['W = 12 · K = 2 · Left 12 bit', '0xAC2040 [0, 1] · 4,096 states'],
+    [zh ? 'Ω · 全局 Δ = 0 · 43 → 63' : 'Ω · Global Δ = 0 · 43 → 63'],
+    ['3 × 2 × 4 = 24 bit'],
+    ['T = 8 · 0xF7FAC2 · 2 43 63 61', '2 → 43 · ' + (zh ? '闭环与移位漂移' : 'Loop / shift drift') + ' 0x000000 / 0x000000']
+  ];
+  const display = await page.evaluate(() => {
+    const visible = el => {
+      const r = el.getBoundingClientRect();
+      return el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+        r.width > 0 && r.height > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
+    };
+    const readings = [...document.querySelectorAll('#stageResult, #comparison')].filter(visible)
+      .map(el => el.innerText.replace(/\s+/g, ' ').trim());
+    const caption = document.querySelector('#stageCaption');
+    const top = document.querySelector('.hud-tl').getBoundingClientRect().bottom;
+    const bottom = document.querySelector('.hud-bl').getBoundingClientRect().top;
+    const labels = [...document.querySelectorAll('#stage .tag')].filter(visible);
+    const pairs = labels.filter(el => el.classList.contains('clock-pair')).map(el => {
+      const r = el.getBoundingClientRect();
+      const clear = r.top >= top && r.bottom <= bottom && labels.every(other => {
+        const s = other.getBoundingClientRect();
+        return other === el || r.right <= s.left || r.left >= s.right || r.bottom <= s.top || r.top >= s.bottom;
+      });
+      return { value: clear ? el.innerText : null, x: r.left + r.width / 2, y: r.top };
+    });
+    // Read each printed column top to bottom, independent of DOM insertion order.
+    pairs.sort((a, b) => Math.abs(a.x - b.x) < 1 ? a.y - b.y : a.x - b.x);
+    return { readings, caption: visible(caption) ? caption.innerText : '', pairs };
+  });
+  eq(lang + ' still ' + i + ' numerical display', display.readings, expected[i]);
+  if (i !== 2) return;
+  const words = zh ? ['重排八个状态', '系综不变', '12 位'] : ['permutes the eight states', 'preserves the ensemble', '12-bit'];
+  check(lang + ' clock caption', words.every(word => display.caption.includes(word)), display.caption);
+  const { pairs } = display;
+  eq(lang + ' eight visible clock pairs', pairs.map(p => p.value), phases.flatMap((c, j) => [String(c), String(trajectory[j])]));
+  check(lang + ' clock columns align', pairs.length === 16 && seq(8).every(j => {
+    const a = pairs[2 * j], b = pairs[2 * j + 1];
+    return Math.abs(a.x - b.x) < 1 && a.y < b.y && (!j || a.x > pairs[2 * j - 2].x + 1);
+  }), JSON.stringify(pairs));
+}
+
 async function figures(page, width, height) {
   const stops = [
     ['N=1', 'N=3', 'N=7', 'N=15', 'N=100', '0-bit'],
@@ -517,6 +578,7 @@ try {
     const s = await state(still);
     eq('static frame ' + i, [s.card, s.index, s.playing], [ids[i], [3, 1, 3, 1, 2][i], false]);
     await language(still, lang, 'still ' + i);
+    await printedReadings(still, lang, i);
     await pixels(still, lang + ' still ' + i, true);
     await still.context().close();
   }

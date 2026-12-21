@@ -112,7 +112,7 @@ const presets = {
   },
   [TIME]: {
     title: ['静止的整体与局部时钟', 'A stationary set and a local clock'],
-    caption: ['上方八个状态不动。下方 12 位窗口按第 0 壳读第 1 壳。', 'Eight states stay fixed. The 12-bit window reads shell 1 given shell 0.'],
+    caption: ['移位重排八个状态，系综不变。下方 12 位窗口按第 0 壳读第 1 壳。', 'Each shift permutes the eight states and preserves the ensemble. The 12-bit window reads shell 1 given shell 0.'],
     note: ['12 ≤ W < 6M 时可同读两壳。0xAC2040 的八个 s₀ 互异，每个钟值 c 唯一选出 s₁(c)。', 'For 12 ≤ W < 6M the window spans two shells. In 0xAC2040 all eight s₀ readings differ, so each c selects a unique s₁(c).'],
     dial: ['时钟相位', 'Clock phase'], trend: ['第 1 壳读数', 'Shell 1 by beat'],
     colors: [['violet', '闭合集合', 'Closed set'], ['cyan', '读数', 'Target']], still: 3, end: 7
@@ -168,10 +168,10 @@ function frame() {
   const at = (x, y) => scale(add(scale(right, x - sc.cx), scale(down, top + y - sc.cy)), 1 / sc.unit);
   const size = pixels => pixels * sc.cam.zoom / sc.unit;
   const labels = [];
-  function tag(id, point, name, dx = 0, dy = 0) {
+  function tag(id, point, name, dx = 0, dy = 0, cls = 'raw') {
     if (TRV.thumbMode) return;
     const [x, y] = sc.p(point);
-    labels.push({ id, x: x + dx, y: y + dy, name });
+    labels.push({ id, x: x + dx, y: y + dy, name, cls });
   }
   function finish(pin) {
     anchor = pin;
@@ -188,7 +188,7 @@ function frame() {
       const half = 5 + String(name).length * 4.5;
       if (x < half || x > w - half || y < top + 10 || y > bottom - 10) continue;
       if (placed.some(([a, b, u, v]) => Math.abs(x - a) < u + half && Math.abs(y - b) < v + 11)) continue;
-      sc.tag(id, [x, y], name, 'raw', { screen: true });
+      sc.tag(id, [x, y], name, item.cls, { screen: true });
       placed.push([x, y, half, 10]);
     }
   }
@@ -289,7 +289,8 @@ function crystal({ w, h, at, size, tag }) {
     tag('node' + i, p, clockPhases8[i], 0, i === 6 ? 18 : -18);
   });
   const pitch = size(w * .107);
-  const base = at(w / 2, h * .79);
+  // Leave room for the last plate, which projects lower than the first.
+  const base = at(w / 2, h * .74);
   const cell = j => add(base, [(j - 3.5) * pitch, 0, 0]);
   for (let j = 0; j < 8; j++) {
     const p = cell(j);
@@ -297,7 +298,7 @@ function crystal({ w, h, at, size, tag }) {
     const [clockValue, target] = orbit.rows[j];
     [clockValue, target].forEach((word, line) => {
       const center = add(p, [0, -.12 * pitch, (.5 - line) * b * .42]);
-      tag('pair' + j + '-' + line, center, word);
+      tag('pair' + j + '-' + line, center, word, 0, 0, 'raw clock-pair');
     });
     if (j < 7) sc.arrow(add(p, [.38 * pitch, 0, 0]), add(cell(j + 1), [-.38 * pitch, 0, 0]), { color: P.cyan, headSize: 5 });
   }
