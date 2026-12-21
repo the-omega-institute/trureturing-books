@@ -18502,6 +18502,76 @@
       "capture_lock": "links"
     },
     {
+      "id": "foveated-attention-choice-experience-observer-time-sandbox",
+      "code": "OMEGA//OBSERVER-IS-TIME",
+      "title": "观察者与时间",
+      "title_en": "The observer and time",
+      "summary": "把焦点对准一个格子，在静止的晶格上比较两条路径。改变观察窗，数一数还能分辨几次变化。",
+      "summary_en": "Focus on one cell and compare two paths on a fixed crystal. Change the window and count the differences you can still see.",
+      "path": "foveated-attention-choice-experience-observer-time-sandbox/",
+      "thumbnail": "foveated-attention-choice-experience-observer-time-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.57",
+      "presets": [
+        "foveated-63k-plus-1-unfolding-vs-uniform-64k",
+        "attention-mask-equals-choice-gate-mask-s-xor-42",
+        "stuttering-quotient-twin-paths-on-static-crystal",
+        "anatomy-of-42-pure-transition-verb-vs-static-nouns",
+        "observer-window-coemergence-on-24bit-klein-loop"
+      ],
+      "preset_titles": {
+        "foveated-63k-plus-1-unfolding-vs-uniform-64k": {
+          "zh": "只展开焦点",
+          "en": "Unfold the focus"
+        },
+        "attention-mask-equals-choice-gate-mask-s-xor-42": {
+          "zh": "注意与选择",
+          "en": "Attention and choice"
+        },
+        "stuttering-quotient-twin-paths-on-static-crystal": {
+          "zh": "同一终点，两种时长",
+          "en": "One end, two durations"
+        },
+        "anatomy-of-42-pure-transition-verb-vs-static-nouns": {
+          "zh": "42 的三条变轴",
+          "en": "Three changes in 42"
+        },
+        "observer-window-coemergence-on-24bit-klein-loop": {
+          "zh": "观察窗与时间",
+          "en": "The observer’s window"
+        }
+      },
+      "tags": [
+        "注意",
+        "选择",
+        "固有时",
+        "观察窗"
+      ],
+      "tags_en": [
+        "Attention",
+        "Choice",
+        "Proper time",
+        "Observer window"
+      ],
+      "theory": [
+        {
+          "label": "§38.57",
+          "label_en": "§38.57",
+          "href": "../zh/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html",
+          "href_en": "../en/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html"
+        },
+        {
+          "label": "A215",
+          "label_en": "A215",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox",
       "code": "OMEGA//FOCAL-12BIT",
       "title": "三个焦距下的十二位开关盒",
