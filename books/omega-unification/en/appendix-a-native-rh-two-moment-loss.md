@@ -205,3 +205,13 @@ b=\frac12\sqrt{\frac{A+E}{E}},
 \qquad M=\sqrt{E(A+E)}-E.
 $$
 At fixed $A>0$, as $E$ decreases to zero with $B\ge A+E$, the normalized slope $\sqrt E\,b$ tends to $\sqrt A/2$ and the normalized value $M/\sqrt E$ tends to $\sqrt A$. [Lean normalized limits](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
+
+## Optimal slopes when the mass budget binds
+
+Keep both endpoint capacities positive and let $B>0$. Use the saturated mass $m=\min(B,A+E)$ and pick any maximizer $q$ of the chord gap $D$ on $I_m=[L,U]$. Define the corrected readout $G_b(t)=F(t)-bt$ and its endpoint chord $C_b(r)=(1-r)G_b(0)+rG_b(1)$. The slope $b$ minimizes $H_C$ if and only if $q$ maximizes $G_b$ on $[0,1]$ and minimizes $C_b$ on $I_m$. [Lean slope characterization](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L336)
+
+At the equal-moment maximizer the corrected payoff is $mD(q)$. Holding the removal fixed and replacing the addition by $m\delta_t$ tests the first condition. Holding the addition fixed and replacing the removal by $m(1-r)\delta_0+mr\delta_1$ for $r\in I_m$ tests the second. Conversely, pad any pair to mass $m$. The corrected addition is at most $mG_b(q)$, and the corrected removal is at least $mC_b(q)$. Their difference is bounded by $mD(q)$, which the equal-moment pair attains.
+
+If $L<U$, the removal condition requires $b\le F(1)-F(0)$ at $q=L$, $b\ge F(1)-F(0)$ at $q=U$, and equality at an interior $q$. When $L=U$, the condition holds for every $b$, as in the full-cap calculation. [Lean endpoint-chord condition](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L214)
+
+For $F(t)=\sqrt t$, let $q=\max(L,\min(U,1/4))$. Positive capacities ensure $0<q<1$. The only supporting slope at $q$ is $b=1/(2\sqrt q)$, and it satisfies the removal condition. The maximum at this slope is $m(\sqrt q-q)$. In the two $B=1$ examples above, the right-clipped mean $1/16$ gives slope $2$, while the left-clipped mean $81/100$ gives slope $5/9$. With $A=E=B=1$, the mean is $1/4$, the slope is $1$ and the value is $1/4$. [Lean square-root optimum](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L369)
