@@ -1,6 +1,6 @@
-/* Composite the lab as a unit to avoid colored subpixel fringes in Chromium. */
+/* The modal renders in the top layer. Composite it separately to avoid Chromium's colored text fringes. */
+.app.lab.indra, .evidence-drawer { transform: translateZ(0); }
 .app.lab.indra {
-  transform: translateZ(0);
   --muted: color-mix(in srgb, var(--dim) 65%, var(--ink));
   /* Keep antialiased selection edges warm against the blue panels. */
   --amber: color-mix(in srgb, var(--tr-amber) 60%, var(--tr-magenta));
