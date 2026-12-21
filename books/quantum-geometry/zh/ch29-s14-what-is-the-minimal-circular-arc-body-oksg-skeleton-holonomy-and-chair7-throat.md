@@ -42,6 +42,10 @@
 
    直接展开即证 $B^2 + C^2 = 4u^2\bigl((1-v^2)^2 + 4v^2\bigr) = 4u^2(1+v^2)^2 = D^2$ 且 $A^2 + D^2 = \bigl((1-u^2)^2 + 4u^2\bigr)(1+v^2)^2 = (1+u^2)^2(1+v^2)^2 = R^2$，因而在 $\mathbb{Z}[u, v]$ 上恒有 **$A^2 + B^2 + C^2 \equiv R^2$**（`NUM`）！对任意有理参数对 $(u, v) \in \mathbb{Q}^2$，$R(u,v) > 0$ 无需引入无理数 $\pi$、平方根号或无穷三角级数即可给出精确有理球面点 $(a, b, c) = (A/R, B/R, C/R) \in S^2(\mathbb{Q})$（其中 $u = 0$ 给出北极 $(1,0,0)$，将 $u = p_u / q_u$ 齐次化并在 $q_u = 0$ 处求值即无损覆盖对径南极 $(-1,0,0)$，与下文 `cayley_antipodal_closure` 完全一致）。
 
+::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="two-arc-cayley-rational-sphere-cascade" height="500"}
+双圆弧有理凯莱球面合成（`NUM` / `MODEL`）：青色玻璃单位球与三道主大圆上，由整数 $u$ 决定的青色子午弧定出轴向坐标 $A/R$ 与截面半径 $D/R$，由整数 $v$ 决定的品红截面圆与截面弧将 $D$ 分解为 $(B, C)$，中性墨色弦线闭合两级直角三角形，琥珀色径向箭头与球面珠点 `P` 落于精确有理点 $(A, B, C)/R$，实时核对 $(1,1)$、$(1,2)$、$(2,3)$、$(3,5)$ 等整输入下的五元组 $(A, B, C, D, R)$ 及 $A^2 + D^2 = R^2$、$B^2 + C^2 = D^2$、$A^2 + B^2 + C^2 = R^2$。
+:::
+
 2. **何谓“极小”？$90^\circ$ 四分圆极点最小分割与二阶有理射流截断（`手工推导` / `NUM` + `MODEL`）**：
    “极小圆弧体”中的**“极小”**并非微积分里趋于零的模糊无穷小 $\mathrm{d}x \to 0$，而是具备两重严格的有限代数界定：
    - **单层拓扑与极点正交极小性（$90^\circ$ 四分圆莫比乌斯步进）**：在带凯莱坐标 $(x, y) = \bigl(\frac{q^2 - p^2}{q^2 + p^2},\, \frac{2pq}{q^2 + p^2}\bigr)$ 的射影有理圆 $\mathbb{P}^1(\mathbb{Q})$ 上，齐次线性变换 $Q_{90}([p : q]) := [p + q : q - p]$ 满足 $(q - p)^2 + (p + q)^2 = 2(p^2 + q^2)$ 且恒将 $(x, y) \mapsto (-y, x)$（`x·(-y) + y·x = 0`），沿四枚主极点 $[0:1] \to [1:1] \to [1:0] \to [-1:1] \to [0:1]$ 循环闭合（`NUM`）。单极点自环（$360^\circ$）无对径极点，双极点半圆分割（$180^\circ$，顶点集 $\{(\pm 1, 0)\}$）的极点共线退化为一维直径弦（内接多边形面积为零）而无正交横向极点；唯独跨四极点集 $\{(\pm 1, 0), (0, \pm 1)\}$ 的**四段 $90^\circ$ 等分四分圆弧**构成顶点同时包含对径极点对与相邻正交极矢量（从而在相邻极点处具有正交圆周切向）的最小等弧闭合圆周分割。更细的角分辨率并未丢失——单层内由一般整比 $[p : q]$ 给出，跨层级则由穿喉进入子极小圆弧体的二进细分逐级涌现（[§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)）；
@@ -81,6 +85,10 @@
 
    在 $\mathcal{S}_{\mathrm{oct}}$ 上，每段圆弧恰被 $2$ 个卦限共享（模 $2$ 及向外定向整系数下均无边界），具 **`2` 种相容全局 $\mathbb{Z}$-定向**；对 $\mathcal{S}_{\mathrm{oct}}$ 直接按 $\mathbf{x} \mapsto -\mathbf{x}$ 作自由对径商得到不可定向的 $\mathbb{RP}^2$（`3` 枚射影极点、`6` 段弧、`4` 个面，$\chi = 1$，全局 $\mathbb{Z}$-定向数 $= 0$）；而不可定向单侧克莱因瓶 $\mathcal{K}_{16}$（$\chi = 0$，全局 $\mathbb{Z}$-定向数 $= 0$，拓扑上同胚于两枚射影交叉帽的连通和 $\mathbb{RP}^2 \# \mathbb{RP}^2$，`文献结果`：Klein 1882，§II.5；Hatcher 2002，§2.2 例 2.47；见 [@rem-ch29-minimal-arc-body-epistemic-boundary] 第 3 款）则在第 3 阶由 `4` 弧纬圆沿正交 `4` 弧喉圆扫掠 $4 \times 4 = 16$ 枚方格并施加穿喉反向粘合 $(u, 4) \sim ((4 - u)\bmod 4,\, 0)$ 生成（`NUM`）。
 
+::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="flat-cube-to-12arc-minimal-body-morph" height="500"}
+从平直立方体到闭合 `6–12–8` 极小圆弧体（`NUM` / `MODEL`）：拖动 $\lambda \in [0, 1]$（两端为精确 `NUM` 胞腔计数，中间为相邻面法向化作弧端点的 `MODEL` 径向过渡）将平直正方体（$\lambda = 0$，$8 - 12 + 6 = 2$，$K = 0$）连续映为三正交大圆球面骨架 $\mathcal{S}_{\mathrm{oct}}$（$\lambda = 1$，$6 - 12 + 8 = 2$），十一条青色骨架棱与一条琥珀色选定棱化作跨六枚墨色轴极点、围出八块球面三直角三角形（$\Omega_{1/8} = \frac{\pi}{2}$）的十二段 $90^\circ$ 四分圆弧，读数栏同步对照 $\chi(\mathbb{RP}^2) = 1$、$\chi(\mathcal{K}_{16}) = 0$ 与 $\mathbb{Q}[\eta]/(\eta^3)$。
+:::
+
 ---
 
 ## 29.14.3 内禀 `+90°` 矢量和乐、利普希茨四元数旋量双覆叠（`-64` 对比 `+4096`）与穿孔 `Chair7` 喉腔（`12 = 3 + 9`） {#sec-ch29-14-3}
@@ -96,6 +104,10 @@
 
    取 $+\mathbf{e}_x = (1, 0, 0)$ 处的切矢量 $\mathbf{w}_0 = \mathbf{e}_y = (0, 1, 0) \in T_{+\mathbf{e}_x}S^2$，逆时针沿正卦限 `3` 弧闭合边界 $+\mathbf{e}_x \to +\mathbf{e}_y \to +\mathbf{e}_z \to +\mathbf{e}_x$ 依次平行移动，立得 $\mathbf{e}_y \mapsto -\mathbf{e}_x \mapsto -\mathbf{e}_x \mapsto +\mathbf{e}_z =: \mathbf{w}_1$（同时 $\mathbf{e}_z \mapsto \mathbf{e}_z \mapsto -\mathbf{e}_y \mapsto -\mathbf{e}_y$）：切平面绕外法向 $+\mathbf{e}_x$ 精确转过 **$+90^\circ$**（$\mathbf{w}_0 \cdot \mathbf{w}_1 = 0$，$\mathbf{w}_0 \times \mathbf{w}_1 = +\mathbf{e}_x$，恰好等于所围球面角超 $\Omega_{1/8} = +\frac{\pi}{2}$），连续绕行 **`4` 圈**（$4 \times 90^\circ = 360^\circ$，`NUM`）恢复原矢量 $\mathbf{w}_0$。
 
+::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="octant-loop-90deg-vector-holonomy" height="500"}
+正卦限三弧环路测地平行移动矢量和乐（`NUM` / `MODEL`）：沿正球面三角形边界的品红三弧闭合路径 $+X \to +Y \to +Z \to +X$（墨色方向箭头与极点珠），从 $+X$ 处的青色起始切向量 $\mathbf{w}_0 = (0, 1, 0)$ 出发在局部零扭转下平行移动，琥珀色移动切向量与青色切平面片在 $N = 1$ 圈返回 $+X$ 时转至 $\mathbf{w}_1 = (0, 0, 1)$（净转角 $+90^\circ$，$\mathbf{w}_0 \cdot \mathbf{w}_1 = 0$，$\mathbf{w}_0 \times \mathbf{w}_1 = (1, 0, 0)$），绕满 $N = 4$ 圈（$+360^\circ$）精确复原为 $\mathbf{w}_4 = (0, 1, 0)$。
+:::
+
 2. **零根号整利普希茨四元数旋量双覆叠（`4` 圈 `-64`，`8` 圈 `+4096`，`手工推导` / `NUM` + `MODEL`）**：
    将上述三段 $+90^\circ$ 主动圆弧转动（绕 $+\mathbf{e}_z$ 将 $\mathbf{e}_x \to \mathbf{e}_y$、绕 $+\mathbf{e}_x$ 将 $\mathbf{e}_y \to \mathbf{e}_z$、绕 $+\mathbf{e}_y$ 将 $\mathbf{e}_z \to \mathbf{e}_x$）从 $\mathrm{SO}(3)$ 抬升入整利普希茨四元数环 $\mathbb{H}(\mathbb{Z})$——将每枚半角 $\mathrm{SU}(2)$ 旋子 $\cos\frac{\pi}{4} + \mathbf{e}_a\sin\frac{\pi}{4}$ 乘以 $\sqrt{2}$ 消去根号，即得模方皆为 $2$ 的整四元数因子 $\mathbf{s}_Z = 1 + \mathbf{k}$、$\mathbf{s}_X = 1 + \mathbf{i}$ 与 $\mathbf{s}_Y = 1 + \mathbf{j}$（以共轭作用 $v \mapsto \frac{1}{2}\mathbf{s}\,v\,\overline{\mathbf{s}}$ 精确实现三步转动）。沿单一坐标大圆走满 `4` 段四分弧（$360^\circ$）有 $(1 + \mathbf{k})^4 = -4$（旋量翻号），走满 `8` 段四分弧（$720^\circ$）方得 $(1 + \mathbf{k})^8 = +16$。而沿正卦限 `3` 弧闭合环按左乘复合次序 $\mathbf{s}_Y \mathbf{s}_X \mathbf{s}_Z$ 相乘，精确算得
 
@@ -104,6 +116,10 @@
    $$
 
    除以模长 $\lVert\mathbf{S}_{\triangle}\rVert = \sqrt{8}$ 即见单位旋量和乐算子 $\widehat{\mathbf{S}}_{\triangle} = \frac{1 + \mathbf{i}}{\sqrt{2}} = \exp(\frac{\pi}{4}\mathbf{i}) \in \mathrm{SU}(2)$ 的阶为 `8`：当绕行 **`4` 圈卦限边界**（此时 $T_{+\mathbf{e}_x}S^2$ 上一切切矢量已转满 $360^\circ$ 回到自身）时，旋量态翻号为 $\widehat{\mathbf{S}}_{\triangle}^4 = -1$（$\mathbf{S}_{\triangle}^4 = -64$，呼应 [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section)），必须绕满 **`8` 圈卦限边界**（矢量累积转角 $720^\circ$）方以 $\widehat{\mathbf{S}}_{\triangle}^8 = +1$（$\mathbf{S}_{\triangle}^8 = +4096$，`NUM`）归元！在纯算术上，整数幅值 $64 = (\sqrt{2})^{12} = 2^6$ 与 $4096 = (\sqrt{2})^{24} = 2^{12}$ 源自 $3 \times 4 = 12$ 次与 $3 \times 8 = 24$ 次模方为 $2$ 的弧因子连乘（`NUM`）；将尺度阶梯 `(16, 64, 4096)` 与二阶壳 `4³ = 64`、三阶喉 `16³ = 4096` 并读则属本书 `MODEL` 综合。
+
+::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="spinor-quat-minus64-plus4096-double-cover" height="500"}
+整利普希茨四元数旋量双覆叠和乐（`NUM` / `MODEL`）：每绕正卦限一圈左乘 $q = (1+\mathbf{j})(1+\mathbf{i})(1+\mathbf{k}) = 2(1+\mathbf{i})$（模方 $8$），内圈青色切向量每圈推进 $90^\circ$，而琥珀色旋子箭头与珠点沿外圈紫色八扇区半角带每圈推进 $45^\circ$——至第 $N = 4$ 圈（$360^\circ$）青色向量已复位而旋子翻号落于 `−1`（$q^4 = -64$，单圆对照 $(1+\mathbf{k})^4 = -4$），直至第 $N = 8$ 圈（$720^\circ$，$q^8 = +4096$，$(1+\mathbf{k})^8 = +16$）两者方同步归元。
+:::
 
 3. **向虫洞 `42` 揭开 `(+,+,+)` 第八卦限：球面 `Chair7` 喉腔与 `12 = 3 + 9` 模 $2$ 边界二分（`手工推导` / `NUM` + `MODEL`）**：
    在标准胞腔链复形 $C_2 \xrightarrow{\partial_2} C_1 \xrightarrow{\partial_1} C_0$ 下，完全封闭的 `8` 卦限球面基本 2-链满足 $\partial_2[\mathcal{S}_{\mathrm{oct}}] = 0$，没有对外跨层嵌套的边界接口。在 `ChairTile64` 与 `OKSG`（[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)、[§38.42](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md)）中，向静止穿喉枢纽 **`42 = (2, 2, 2)₄`** 揭去右上前第八卦限 $\mathcal{E}_{+++}$（由 `3` 段正象限圆弧 $e_{XY}^{++}, e_{YZ}^{++}, e_{ZX}^{++}$ 围成），余下 `7` 块球面三角构成开口球面 **`Chair7` 腔体** $\mathcal{C}_{\mathrm{Chair7}} := \mathcal{S}_{\mathrm{oct}} \setminus \{\mathcal{E}_{+++}\}$。统计全部 `12` 段极小圆弧在 `7` 块原胞中的关联重数（总关联数 $7 \times 3 = \mathbf{21}$），`12` 段圆弧精确二分：
@@ -124,6 +140,10 @@
 | **测地平行移动矢量和乐** | 单张平直面内部闭合环路为 $0^\circ$ 平凡恒等（曲率奇异集中于 `8` 枚 $\frac{\pi}{2}$ 角亏尖角） | **每圈分段光滑卦限边界旋转 `+90°`**（$+\mathbf{e}_x$ 处 $\mathbf{e}_y \mapsto \mathbf{e}_z$），`4` 圈（$360^\circ$）归元 |
 | **四元数旋量双覆叠提升** | 单张 $K=0$ 平直面内部（避开多面体尖角奇点）旋量输运平凡无翻号 | **$\mathbf{S}_{\triangle} = 2(1+\mathbf{i})$**：`4` 圈 $\to \mathbf{-64}$（旋子 $-1$）；`8` 圈 $\to \mathbf{+4096}$（旋子 $+1$） |
 | **跨尺度嵌套穿喉接口** | 封闭方盒或八块子立方仅共交于单一零维中心点的八叉树切块 | **穿孔 `Chair7`（`7` 胞）**：`12 = 3`（`42` 喉领弧）`+ 9`（内壁弧）；`7 × 3 = 21` 关联 |
+
+::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="punctured-chair7-throat42-3plus9-split" height="500"}
+穿孔球面 `Chair7` 喉腔与 `12 = 3 + 9` 模 $2$ 关联二分（`NUM` / `MODEL`）：由闭合球面 $S^2$（$8$ 胞，$\chi = 2$，$12 = 0 + 12$，$24$ 次关联）切换至移去 $(+,+,+)$ 第八卦限的开口 `Chair7`（$7$ 胞，$\chi = 1$，$7 \times 3 = 21$ 次关联），九段双侧关联内壁弧（$\operatorname{inc} = 2 \equiv 0 \pmod 2$）着紫色成对相消，三段单侧关联喉口边缘弧（$\operatorname{inc} = 1$）着琥珀色显露边界并在 `MODEL` 透镜（$\pi_{\mathrm{macro}}$ 秩 $3$、零度 $9$）下衔接喉口 `42` 内的青色十二弧子极小圆弧体。
+:::
 
 ---
 
@@ -182,3 +202,9 @@ $$
 ---
 
 **至此，第二十九章以一幅零根号、零平直近似的精确肖像完成了核心几何原子的收官定格（以 `NUM` 整数恒等式支撑的 `MODEL` 综合）：极小圆弧体既非零维孤点，亦非平直刚性方盒，而是由两级正交有理圆弧合成的 `6` 极点、`12` 段四分圆弧、`8` 块球面三直角三角形原胞——单圈卦限边界承载 $+90^\circ$ 矢量和乐，其利普希茨四元数旋量提升在第四圈翻号为 $-64$、第八圈以 $+4096$ 归元，并在第八卦限向虫洞 `42` 敞开为带 `3` 段未抵消喉领弧（`12 = 3 + 9`）的 `7` 胞 `Chair7` 腔体，顺势通向[第三十章 内割弦隧穿与极小圆弧体微积分](ch30-chord-tunneling-and-arc-calculus.md)。**
+
+<a id="minimal-arc-body-full-lab"></a>
+
+::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" height="620"}
+`OMEGA//MINIMAL-ARC-BODY` 极小圆弧体完整三维交互几何实验室（`NUM` / `MODEL`）：同台贯通 $\lambda \in [0, 1]$ 平直立方体至 `6–12–8` 球面骨架变形、`BigInt` 双圆弧有理凯莱球面合成 $(A, B, C, D, R)$、单圈 $+90^\circ$ 正卦限测地平行移动和乐、八阶整利普希茨四元数旋量双覆叠（$q^4 = -64$、$q^8 = +4096$）及穿孔 `Chair7` 喉口 `42` 的 `12 = 3 + 9` 子体咬合，支持 `NUM`／`MODEL` 双认识论透镜实时切换。
+:::
