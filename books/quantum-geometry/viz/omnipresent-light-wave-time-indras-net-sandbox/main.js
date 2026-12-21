@@ -92,6 +92,7 @@ const localThreePhaseWave = (a, w) => toLocalCenterChart(a, rotInner42(toLocalCe
 const xor = list => list.reduce((a, w) => a ^ w, 0);
 const spine = 0x0AAAAAAAAAAAAAAAn;
 const layers = seq(10).map(i => Number((spine >> BigInt(6*i)) & 63n));
+const spineWord = '0x' + spine.toString(16).toUpperCase().padStart(16, '0');
 function chart(a) {
   const R = words.map(w => localThreePhaseWave(a, w));
   const fixed = words.filter(w => R[w] === w);
@@ -107,19 +108,23 @@ function chart(a) {
 }
 const charts = words.map(chart);
 const pairCount = charts.reduce((s, c) => s + c.passed, 0);
+const validCenters = charts.filter(c => c.passed === words.length).length;
+const darkRatio = survivors.length + ' / ' + dark.length;
 
 const { kit, L, palette: P } = window.TRV;
-const { add, scale } = kit.v3;
+const { add, sub, scale, len, unit } = kit.v3;
 const $ = id => document.getElementById(id);
 const stage = $('stage'), handle = $('stageHandle');
 const ids = [...$('presets').querySelectorAll('[data-preset]')].map(b => b.dataset.preset);
 const [WAVE, ARC, CAVITY, WORD, NET] = ids;
+const tuple = arr => '(' + arr.join(', ') + ')';
 const presets = {
   [WAVE]: {
     comparison: 'wave',
     end: wavePeriod, still: 5, rate: 2, view: [-.42, .91, 1], scene: drawWave,
     title: ['一位之差', 'One bit apart'], dial: ['更新步数', 'Update step'],
-    caption: ['过去三位 ⊕ 当前三位右旋一位', 'Past XOR current rotated right by one bit'],
+    caption: [`${seeds[1]} 的 ${wavePeriod} 拍波 · 暗态中 κ₆ 不动点 ${darkRatio}`,
+      `${wavePeriod}-tick wave from ${seeds[1]} · Frozen words fixed by κ₆ ${darkRatio}`],
     note: ['从 2688 到 2696 只差一位。暗场原地不动，亮场在第十五拍回到起点。', 'One bit separates 2688 from 2696. The unlit word stays still. The lit word returns on tick fifteen.'],
     legend: [['cyan','当前','Now'], ['magenta','过去','Past'], ['violet','内字 42','Inner 42']],
     strip: ['两帧的三位', 'Past and present bits'],
@@ -128,7 +133,7 @@ const presets = {
     comparison: 'arc',
     end: vectorPeriod, still: 1, rate: 1, view: [-.56, .57, 1], scene: drawArc,
     title: ['两横一纵 · 2 + 1 = 3', 'Two transverse axes, one ray'], dial: ['四分之一转', 'Quarter turns'],
-    caption: ['(E, B) ↦ (−B, E) · k = (0, 0, 1)', '(E, B) ↦ (−B, E) · k = (0, 0, 1)'],
+    caption: [`${vectorPeriod} 相 · (E, B) ↦ (−B, E)`, `${vectorPeriod} phases · (E, B) ↦ (−B, E)`],
     note: ['四相横波给出互补的矢量见证。十五拍后矢量仍差一相，两者同时复位需 ' + jointPeriod + ' 拍。', 'The four-phase vector wave complements the binary wave. After 15 ticks the vectors are one turn short. Both reset at ' + jointPeriod + '.'],
     legend: [['cyan','电场 E','Field E'], ['magenta','磁场 B','Field B'], ['violet','光线 k','Ray k']],
     strip: ['横向分量', 'Transverse components'],
@@ -137,7 +142,8 @@ const presets = {
     comparison: 'clock',
     end: 2, still: 2, rate: .6, view: [-.23, .32, 1], scene: drawClocks,
     title: ['同一束光，两种间隔', 'One ray, two intervals'], dial: ['坐标时间', 'Coordinate time'],
-    caption: ['左侧沿光锥，右侧折回喉口 42', 'Free light at left, return to throat 42 at right'],
+    caption: [`自由光 0 拍 · MODEL 腔内一周期 ${wavePeriod} 拍，Δτ² = ${properTimeSq(...foldedCycle)}`,
+      `Free ray 0 proper ticks · MODEL cavity cycle ${wavePeriod} proper ticks, Δτ² = ${properTimeSq(...foldedCycle)}`],
     note: ['去程和回程各为类光，发射与返回两事件的间隔为类时，Δτ = 2。MODEL 将一个内部波周期嵌入为 (15,0,0,0)，Δτ = 15。', 'Each leg is null. Emission and return are timelike separated by Δτ = 2. The MODEL assigns one internal wave cycle (15,0,0,0), Δτ = 15.'],
     legend: [['cyan','自由光','Free ray'], ['magenta','反射','Reflection'], ['violet','本地钟','Local clock']],
     strip: ['空间位移', 'Displacement'],
@@ -146,7 +152,7 @@ const presets = {
     comparison: 'word',
     end: 11, still: 6, rate: 2, view: [-.3, .38, 1], scene: drawWord,
     title: ['同一组十二位', 'The same twelve bits'], dial: ['位号 · 从低位起', 'Bit from the right'],
-    caption: ['外圈每六位一组，内圈每四位一组', 'Outer groups of six, inner groups of four'],
+    caption: [`外圈 ${tuple(halves)} · 内圈 ${tuple(gates)}`, `Outer ${tuple(halves)} · Inner ${tuple(gates)}`],
     note: ['κ₁₂ 固定 2730，Γ₁₂ 复现外帧。Φ₀,₀ 将它从 (2,5,42) 推到 2725，所在十五拍环与首光环不相交。', 'κ₁₂ fixes 2730 and Γ₁₂ reproduces its outer frame. Φ₀,₀ takes (2,5,42) to 2725 on a 15-cycle disjoint from the first-bit orbit.'],
     legend: [['cyan','波数据','Wave'], ['magenta','门表','Gate'], ['violet','零位','Zero']],
     strip: ['6 + 6 / 4 + 4 + 4', '6 + 6 / 4 + 4 + 4'],
@@ -155,7 +161,8 @@ const presets = {
     comparison: 'net',
     end: 63, still: 42, rate: 4, view: [0, 0, 1], scene: drawNet,
     title: ['因陀罗网 · 21 条射线', 'Indra’s net · 21 rays'], dial: ['中心地址 a', 'Center a'],
-    caption: ['每条射线上的三颗珠子异或得中心', 'The three nodes on each ray XOR to the hub'],
+    caption: [`三相异或归心 ${validCenters} / ${words.length} · 脊柱 ${spineWord}`,
+      `Triple XOR recovers ${validCenters} / ${words.length} centers · Spine ${spineWord}`],
     note: ['点任一颗珠子，它就成为不动中心。其余 63 颗分成 21 组三相波，每组都映出中心。', 'Pick a bead to make it stationary. The other 63 form 21 three-phase waves. Each triple recovers the center.'],
     legend: [['cyan','第一相','Phase 1'], ['magenta','第二相','Phase 2'], ['violet','第三相','Phase 3']],
     strip: ['十层脊柱', 'Ten layers'],
@@ -164,7 +171,6 @@ const presets = {
 let card = WAVE, bit = 1, slice = 6, nodes = [];
 const spec = () => presets[card];
 const tick = () => Math.round(clock.t);
-const tuple = arr => '(' + arr.join(', ') + ')';
 const text = (id, value) => { $(id).textContent = value; };
 const tau = 2 * Math.PI;
 const atAngle = (r, a, z) => [r*Math.cos(a), r*Math.sin(a), z];
@@ -268,8 +274,13 @@ function drawWord({ point, size }, t) {
   return pos(t, slice === 6 ? 0 : 1);
 }
 
-function drawNet({ point, size }, a) {
+function drawNet({ point, size, r }, a) {
   const center = point([0,0,0]);
+  // Bead radii and tube widths are in display units. Trim in scene units.
+  const world = sc.lw / sc.unit;
+  // Keep even the largest bead and tube wall inside one radial sample at low zoom.
+  const step = .94*r/12;
+  size = Math.min(size, step / (2.1*world));
   nodes = Array(64);
   nodes[a] = center;
   charts[a].rays.forEach((triple, i) => {
@@ -278,11 +289,22 @@ function drawNet({ point, size }, a) {
       const radius = .94*f, theta = angle + .34*f;
       return point([radius*Math.cos(theta), .23*Math.sin(angle*3 + f*tau), radius*Math.sin(theta)]);
     };
-    tube('ray' + i, [center, ...sample(24, path)], i ? P.violet : P.sigma, size*(i ? .4 : .8), i ? .68 : 1);
+    const width = size*(i ? .4 : .8), margin = (width/2 + size*.1)*world;
+    let start = center, from = size*1.15*world + margin;
     triple.forEach((w, j) => {
-      const p = path((j + 1)/3);
+      const p = path((j + 1)/3), radius = size*(1.15 + j*.22);
       nodes[w] = p;
-      bead('node-' + w, p, [P.cyan, P.magenta, P.violet][j], size*(1.15 + j*.22));
+      bead('node-' + w, p, [P.cyan, P.magenta, P.violet][j], radius);
+      const to = radius*world + margin;
+      if (len(sub(p, start)) > from + to) {
+        // Follow the outgoing and incoming tangents of this curved segment.
+        const arc = [1, 2, 3].map(k => path((4*j + k)/12));
+        const left = add(start, scale(unit(sub(arc[0], start)), from));
+        const right = add(p, scale(unit(sub(arc[2], p)), to));
+        tube('ray' + i + '-' + j, [left, ...arc, right], i ? P.violet : P.sigma, width, i ? .68 : 1);
+      }
+      start = p;
+      from = to;
     });
   });
   return center;
@@ -313,7 +335,7 @@ function update(t) {
     show(pair + ' · ' + word + ' · τ = ' + ticks, [
       ['ticks', L('实际拍数', 'Elapsed ticks'), ticks + ' / 15'],
       ['seed', L('起点', 'Seed'), run[0].word + ' → ' + word],
-      ['dark', L('暗态自指不动点', 'Frozen words fixed by κ₆'), survivors.length + ' / ' + dark.length],
+      ['dark', L('暗态自指不动点', 'Frozen words fixed by κ₆'), darkRatio],
       ['throat', L('共同不动点', 'Joint fixed point'), 'κ₆(42) = R₄₂(42) = ' + kleinSelfRef6(42)],
       ['cycles', L('非零轨道', 'Nonzero orbits'), census],
     ], L('八个暗态', 'Frozen words') + '\n' + dark.join(' · ') + '\n' +
@@ -321,8 +343,10 @@ function update(t) {
       word.toString(2).padStart(12, '0'));
   } else if (card === ARC) {
     const [E, B] = phases[t], flux = tuple(cross3(E, B));
-    show('E × B = ' + flux, [
-      ['angle', L('绕 +k 旋转', 'Turn about +k'), (t ? '−' : '') + t*90 + '°'],
+    const angle = (t ? '−' : '') + t*90 + '°';
+    text('stageCaption', L(...spec().caption) + ' · E = ' + tuple(E) + ' · B = ' + tuple(B));
+    show(angle + ' · E × B = ' + flux + ' = +Z', [
+      ['angle', L('绕 +k 旋转', 'Turn about +k'), angle],
       ['electric', 'E', tuple(E)], ['magnetic', 'B', tuple(B)],
       ['dots', 'E·B / E·k / B·k', [dot3(E,B), dot3(E,K), dot3(B,K)].join(' / ')],
       ['flux', L('坡印廷方向', 'Poynting direction'), flux],
@@ -340,14 +364,17 @@ function update(t) {
       ['round', L('往返两端 Δτ²', 'Endpoint Δτ²'), properTimeSq(...roundTrip) + ' > 0'],
     ], 'Δτ² = Δt² − Δx² − Δy² − Δz²\nc = 1', 'Δz = ' + t + ' / ' + displacement);
   } else if (card === WORD) {
-    const b = (core >> t) & 1;
-    show('0xAAA · ' + tuple(slice === 6 ? halves : gates) + ' · b' + t + ' = ' + b, [
+    const output = (core >> t) & 1, address = t & 3;
+    const inputs = tuple([address & 1, address >> 1]);
+    const packed = address.toString(2).padStart(2, '0');
+    show(`0xAAA = ${core} · ${tuple(slice === 6 ? halves : gates)} · ${L('第 ' + t + ' 位', 'bit ' + t)} = ${output}`, [
       ['halves', '6 + 6', tuple(halves)], ['gates', '4 + 4 + 4', tuple(gates)],
       ['fixed', 'κ₁₂(2730)', kleinSelfRef12(core)],
       ['gamma', 'Γ₁₂(2730) = π_pix(2730)', tuple(gamma)],
       ['waveStep', 'Φ₀,₀' + tuple(unpack(core)), core + ' → ' + stepAutonomousWave12(core)],
       ['product', factors.join(' × '), factors.reduce((a, p) => a*p)],
-      ['row', L('门表 · 输入 → 输出', 'Gate · input → output'), (1 + (t >> 2)) + ' · ' + (t & 3).toString(2).padStart(2, '0') + ' → ' + b],
+      ['row', L('门表 · 输入 → 输出', 'Gate · input → output'),
+        `${1 + (t >> 2)} · (a, b) = ${inputs} · a + 2b = ${address} (${packed}₂) → a = ${output}`],
     ], total + ' = 2³·2 + 2^(2²) + 2³ + 2', core.toString(2));
   } else {
     const c = charts[t], local = toLocalCenterChart(t, t);
@@ -359,7 +386,7 @@ function update(t) {
       ['rays', 'PG(2, F₄)', c.rays.length + ' × 3'],
       ['pairs', 'w ⊕ Rₐ(w) ⊕ Rₐ²(w) = a', pairCount + ' / 4096'],
       ['spine', L('局部脊柱', 'Local spine'), layers.filter(w => w === local).length + ' / 10'],
-    ], '0x' + spine.toString(16).toUpperCase().padStart(16, '0') + '\n' + layers.join(' · '), 'a = ' + t + ' → ' + local);
+    ], spineWord + '\n' + layers.join(' · '), 'a = ' + t + ' → ' + local);
   }
 }
 
@@ -461,9 +488,8 @@ const compact = v => '(' + v.join(',').replaceAll('-', '−') + ')';
 const hex = word => word.toString(16).toUpperCase();
 function numericalEvidence() {
   text('fixedWords', 'Fix(κ₆) = {' + fixedWords.join(',') + '}');
-  const ratio = survivors.length + ' / ' + dark.length;
-  text('jointFixed', L(`静止字中有 ${ratio} 个满足 κ₆ 不动条件。κ₆ 与三相旋转的共同不动点为 ${jointFixed}。`,
-    `Of the static words, ${ratio} are fixed by κ₆. The common fixed point of κ₆ and the three-phase rotation is ${jointFixed}.`));
+  text('jointFixed', L(`静止字中有 ${darkRatio} 个满足 κ₆ 不动条件。κ₆ 与三相旋转的共同不动点为 ${jointFixed}。`,
+    `Of the static words, ${darkRatio} are fixed by κ₆. The common fixed point of κ₆ and the three-phase rotation is ${jointFixed}.`));
   const runs = waves.map(run => `${run[0].word} → ${run.at(-1).word} (${run.at(-1).ticks} / ${wavePeriod})`);
   text('returns', L('静止与首次返回', 'Stasis and first return') + ' · ' + runs.join(' · '));
   const names = L(['各向同性对角环','纯横模环','耦合手性波环'], ['Isotropic diagonal','pure transverse','coupled chiral']);
@@ -499,7 +525,6 @@ function numericalEvidence() {
   const local = common((c,a) => toLocalCenterChart(a,a));
   const rays = common(c => c.rays.length), others = common(c => c.rays.flat().length);
   text('recenter', `T_a(w) = w ⊕ (a ⊕ ${local}) · T_a(a) = ${local}`);
-  const spineWord = '0x' + hex(spine).padStart(16, '0');
   text('rayCounts', L(`每个中心有 ${rays} 条三相射线。每组三字和其余 ${others} 字的异或均为 a。${spineWord} 的 ${layers.length} 个六位壳均为 ${[...new Set(layers)]}。`,
     `Each center has ${rays} rays. Each triple and all ${others} other words XOR to a. The ${layers.length} six-bit layers of ${spineWord} all read ${[...new Set(layers)]}.`));
   text('chartCount', pairCount + ' / ' + charts.length * words.length);
@@ -520,9 +545,15 @@ function localize() {
   update(tick());
   paint();
 }
+const initialBit = kit.chips($('source'), 'bit', value => {
+  clock.pause();
+  bit = Number(value);
+  rendered = undefined;
+  seek(0);
+});
 function source(n) {
   bit = n;
-  for (const b of $('source').querySelectorAll('button')) b.setAttribute('aria-pressed', Number(b.dataset.bit) === n);
+  initialBit.set(n, true);
   rendered = undefined;
 }
 const cards = kit.cards($('presets'), {
@@ -559,13 +590,12 @@ $('stops').onclick = event => {
     update(tick());
     paint();
   } else seek(+data.tick);
-  if (event.detail) stage.focus({ preventScroll: true });
 };
-for (const b of $('source').querySelectorAll('button')) b.onclick = () => {
-  clock.pause();
-  source(Number(b.dataset.bit));
-  seek(0);
-};
+for (const id of ['stops', 'stageHandle', 'rew', 'step', 'resetView']) {
+  $(id).addEventListener('click', e => {
+    if (e.detail > 0 && e.target.closest('button')) stage.focus({ preventScroll: true });
+  });
+}
 for (const id of ['lam','dial','node']) $(id).oninput = e => seek(Number(e.target.value));
 $('rew').onclick = () => seek(0);
 $('step').onclick = () => clock.stepBy(1);

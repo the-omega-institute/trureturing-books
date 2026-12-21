@@ -7,18 +7,6 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
-<script>
-  // The shared shell recognizes a cited figure by embed=1 and a preset.
-  const viewURL = new URL(location.href);
-  const query = viewURL.searchParams;
-  if (query.get('embed') === 'figure' || query.get('mode') === 'embed') {
-    if (query.get('embed') === 'figure' && !query.get('preset')) {
-      query.set('preset', 'darkness-frustration-and-first-bit-15tick-chiral-wave');
-    }
-    query.set('embed', '1');
-    history.replaceState(history.state, '', viewURL);
-  }
-</script>
 <script src="../assets/shell.js"></script>
 <script src="../assets/kit.js"></script>
 </head>

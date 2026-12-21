@@ -63,10 +63,6 @@
 #node { width: clamp(72px, 24vw, 180px); min-height: 34px; margin-inline-start: 6px; }
 #drawer footer { margin-top: 16px; font: 600 15px var(--font-data); }
 #drawer footer a { color: var(--cyan); text-underline-offset: 3px; }
-:root[data-embed][data-figure] .lab .center { grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; }
-:root[data-embed][data-figure] .lab #stops { display: flex !important; }
-:root[data-embed][data-figure] .lab .tour { padding-block: 2px; }
-:root[data-embed][data-figure] .tour button { min-height: 30px; height: 30px; }
 :root:is([data-shot], [data-thumb-mode]) #stops { display: none; }
 @media (max-width: 540px) {
   #stops { gap: 3px 8px; font-size: 12px; }

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers, until } from '../../../../tools/node/viz-testkit.mjs';
+import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers, playsAfter, until } from '../../../../tools/node/viz-testkit.mjs';
 
 const book = 'quantum-geometry';
 const id = 'omnipresent-light-wave-time-indras-net-sandbox';
@@ -83,7 +83,8 @@ eq('pure transverse example closes through zero', [48,30,27,51,6].map(advance), 
 eq('no gaps or duplicated pairs', sort(data.cycles.flat()), range(64).slice(1));
 check('every cycle closes at 42', data.cycles.every(c => c.every((w,i) => data.next[w] === 2688 + c[(i+1)%c.length])));
 const x = [1,0,0], y = [0,1,0], nx = [-1,0,0], ny = [0,-1,0];
-eq('quarter-turn orientations', data.phases, [[x,y],[ny,x],[nx,ny],[y,nx],[x,y]]);
+const fieldPairs = [[x,y],[ny,x],[nx,ny],[y,nx],[x,y]];
+eq('quarter-turn orientations', data.phases, fieldPairs);
 eq('orthogonal frames carry positive flux', data.fields, range(5).map(() => [0,0,0,[0,0,1]]));
 const product = range(jointReturn).map(i => JSON.stringify([data.waves[1][i%binaryPeriod].word, data.phases[i%orientations.length]]));
 eq('four-phase and binary witnesses have distinct joint phases', new Set(product).size, jointReturn);
@@ -96,6 +97,7 @@ const coreOrbit = data.cycles.find(c => c.includes(2730 - 2688));
 eq('wave update moves the Klein fixed point', data.next[42], 2725);
 check('0xAAA lies on a separate 15-cycle', coreOrbit?.length === 15 &&
   data.waves[1].every(({ word }) => !coreOrbit.includes(word - 2688)));
+eq('forward cycle at center 42 is 0 → 21 → 63 → 0', [0,21,63].map(w => data.rotations[42][w]), [21,63,0]);
 let triples = 0;
 for (const a of words) {
   const c = data.charts[a], R = data.rotations[a], local = data.centers[a];
@@ -168,9 +170,16 @@ await stageFirstChecks(T, book, id, { solid: { preset: ids[0] } });
 await T.goto(book, id, '?lang=en');
 await settle(page);
 await page.click('[data-bit="0"]');
+eq('Unlit releases pointer focus to the stage', await page.evaluate(() => document.activeElement.id), 'stage');
 await slide(15);
 eq('dark end', [await read('#ticks'),await read('#seed')], ['0 / 15','2688 → 2688']);
 await page.click('[data-bit="1"]');
+eq('Lit releases pointer focus to the stage', await page.evaluate(() => document.activeElement.id), 'stage');
+check('Space after Lit advances the clock', await playsAfter(page, () => page.keyboard.press('Space')));
+await page.keyboard.press('Space');
+eq('Space pauses playback', await page.locator('#play').getAttribute('aria-pressed'), 'false');
+await page.locator('[data-bit="1"]').press('Enter');
+eq('keyboard activation retains chip focus', await page.evaluate(() => document.activeElement.dataset.bit), '1');
 await slide(15);
 eq('lit return', [await read('#ticks'),await read('#seed'),await read('#cycles')],
   ['15 / 15','2696 → 2696','63 = 1×3 + 3×5 + 3×15']);
@@ -206,10 +215,29 @@ await page.click('#step');
 await synced('Step advances the displayed frame', displayed + 1);
 await choose(page,1);
 check('product period in the vector preset', (await read('#presetNote')).includes(periodText));
+async function checkFields(t) {
+  const [E,B] = fieldPairs[t];
+  eq('transverse HUD ' + t, [await read('#dots'),await read('#flux'),await read('#electric'),await read('#magnetic')],
+    ['0 / 0 / 0','(0, 0, 1)', ...[E,B].map(v => '(' + v.join(', ') + ')')]);
+  const errors = await page.evaluate(({ pair, view }) => {
+    const sc = TRV.solids[0], marks = sc.marks();
+    const rect = document.getElementById('cv').getBoundingClientRect();
+    const upper = document.querySelector('.hud-tl');
+    const top = upper.offsetTop + upper.offsetHeight + 4, bottom = document.querySelector('.hud-bl').offsetTop - 4;
+    const length = .78 * .465 * Math.min(rect.width, bottom-top);
+    const [yaw,pitch] = view;
+    return pair.map(([x,y],i) => {
+      const tip = marks.find(m => m.kind === 'bead' && m.key === 'field' + i);
+      const dx = length*(x*Math.cos(yaw) - y*Math.sin(yaw));
+      const dy = -length*(x*Math.sin(yaw) + y*Math.cos(yaw))*Math.sin(pitch);
+      return tip ? Math.hypot(tip.x-rect.left-rect.width/2-dx, tip.y-rect.top-(top+bottom)/2-dy) : Infinity;
+    });
+  }, {pair: [E,B], view: landmarks(1).view});
+  check('projected E and B tips at quarter turn ' + t, errors.every(d => d < 1), JSON.stringify(errors));
+}
 for (const t of range(5)) {
   await slide(t);
-  eq('transverse HUD ' + t, [await read('#dots'),await read('#flux'),await read('#electric')],
-    ['0 / 0 / 0','(0, 0, 1)','(' + [x,ny,nx,y,x][t].join(', ') + ')']);
+  await checkFields(t);
 }
 await choose(page,2);
 await slide(1);
@@ -219,11 +247,13 @@ eq('two null legs and timelike return', [await read('#null'),await read('#legs')
 check('cavity model in the preset', (await read('#presetNote')).includes('MODEL') &&
   (await read('#presetNote')).includes('Δτ = 15'));
 await choose(page,3);
+eq('bit 6 uses the ordered pair (0, 1) at address 2', await read('#row'),
+  '2 · (a, b) = (0, 1) · a + 2b = 2 (10₂) → a = 0');
 await slide(11);
 eq('Klein, gate, and wave readouts', [await read('#fixed'),await read('#gamma'),await read('#waveStep')],
   ['2730','(1, 1, 1)','2730 → 2725']);
 eq('high bit is the last table entry', [await read('#halves'),await read('#gates'),await read('#row'),await read('#product')],
-  ['(42, 42)','(10, 10, 10)','3 · 11 → 1','2730']);
+  ['(42, 42)','(10, 10, 10)','3 · (a, b) = (1, 1) · a + 2b = 3 (11₂) → a = 1','2730']);
 await choose(page,4);
 async function pickAll(p) {
   const picked = [];
@@ -421,7 +451,54 @@ async function layout(p) {
     };
   });
 }
-const stills = [['ticks','5 / 15'],['angle','−90°'],['proper','4'],['halves','(42, 42)'],['hub','42']];
+// Expected print values come from the chapter and its five captions, never the page model.
+const stills = [
+  {
+    readout: ['ticks','5 / 15'], title: ['一位之差','One bit apart'],
+    caption: [['2696 的 15 拍波', '暗态中 κ₆ 不动点 0 / 8'], ['15-tick wave from 2696', 'Frozen words fixed by κ₆ 0 / 8']],
+    result: '(7, 6, 42) · 2743 · τ = 5',
+  },
+  {
+    readout: ['angle','−90°'], title: ['两横一纵 · 2 + 1 = 3','Two transverse axes, one ray'],
+    caption: [['4 相'], ['4 phases']], fields: ['(E, B) ↦ (−B, E)', 'E = (0, -1, 0)', 'B = (1, 0, 0)'],
+    result: '−90° · E × B = (0, 0, 1) = +Z',
+  },
+  {
+    readout: ['proper','4'], title: ['同一束光，两种间隔','One ray, two intervals'],
+    caption: [['自由光 0 拍','MODEL 腔内一周期 15 拍','Δτ² = 225'],
+      ['Free ray 0 proper ticks','MODEL cavity cycle 15 proper ticks','Δτ² = 225']],
+    result: 'Δτ² = 0 ↔ Δτ² = 4',
+  },
+  {
+    readout: ['halves','(42, 42)'], title: ['同一组十二位','The same twelve bits'],
+    caption: [['外圈 (42, 42)','内圈 (10, 10, 10)'], ['Outer (42, 42)','Inner (10, 10, 10)']],
+    result: ['0xAAA = 2730 · (42, 42) · 第 6 位 = 0', '0xAAA = 2730 · (42, 42) · bit 6 = 0'],
+  },
+  {
+    readout: ['hub','42'], title: ['因陀罗网 · 21 条射线','Indra’s net · 21 rays'],
+    caption: [['三相异或归心 64 / 64','脊柱 0x0AAAAAAAAAAAAAAA'], ['64 / 64 centers','Spine 0x0AAAAAAAAAAAAAAA']],
+    result: 'a = 42 · Tₐ(a) = 42',
+  },
+];
+async function checkStill(p, i, lang) {
+  const expected = stills[i], l = lang === 'zh' ? 0 : 1;
+  const [id, value] = expected.readout, name = lang + ' still ' + i;
+  eq(name + ' declared readout', await p.locator('#' + id).textContent(), value);
+  const [title,caption,result] = await p.locator('#stage').evaluate(stage => {
+    const box = stage.getBoundingClientRect();
+    return ['stageTitle','stageCaption','stageResult'].map(id => {
+      const el = stage.querySelector('#' + id);
+      if (!el?.checkVisibility({opacityProperty:true, visibilityProperty:true})) return null;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.left >= Math.max(0, box.left) && r.top >= Math.max(0, box.top) &&
+        r.right <= Math.min(innerWidth, box.right) && r.bottom <= Math.min(innerHeight, box.bottom)
+        ? el.innerText.replace(/\s+/g, ' ').trim() : null;
+    });
+  });
+  eq(name + ' visible stage title', title, expected.title[l]);
+  check(name + ' visible stage caption', [...expected.caption[l], ...expected.fields || []].every(s => caption?.includes(s)), caption);
+  eq(name + ' visible stage result', result, Array.isArray(expected.result) ? expected.result[l] : expected.result);
+}
 const comparisons = [
   [['seed', 0, '2688 · τ = 0'], ['seed', 1, '2696 · τ = 15']],
   [x, ny, nx, y].map((e, i) => ['tick', i, '(' + e.join(', ') + ')']),
@@ -432,43 +509,60 @@ const comparisons = [
 for (const [i,key] of ids.entries()) {
   for (const lang of ['zh', 'en']) {
     const still = await openStill(T, book, id, key, lang);
-    eq(lang + ' declared still ' + i, await still.locator('#'+stills[i][0]).textContent(), stills[i][1]);
+    await checkStill(still, i, lang);
     await checkPalette(still, lang + ' still ' + i, landmarks(i));
     await still.context().close();
+
+    const figure = await T.open(book, id, '?embed=1&lang=' + lang + '&preset=' + key, {viewport:{width:334,height:500}});
+    for (const width of [334, 740]) {
+      if (width !== 334) await figure.setViewportSize({width, height:500});
+      await settle(figure);
+      const name = lang + ' figure ' + i + ' at ' + width;
+      check(name + ' hides strips and side panels', await figure.evaluate(key => TRV.figure &&
+        INDRA_LIGHT_64_DEBUG.state.card === key && ['#trendStrip','#stops','.side','.deck'].every(s =>
+          getComputedStyle(document.querySelector(s)).display === 'none'), key));
+      check(name + ' fits stage, tour and timeline', await figure.evaluate(() => {
+        const boxes = ['#stage','#tour','footer.rail','#lam'].map(s => document.querySelector(s).getBoundingClientRect());
+        return boxes.every(r => r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight &&
+          r.left >= 0 && r.right <= innerWidth) && boxes[0].bottom <= boxes[1].top && boxes[1].bottom <= boxes[2].top;
+      }) && await overflowX(figure) === 0);
+    }
+    await figure.context().close();
   }
-  const figure = await T.open(book, id, '?lang=en&embed=figure&preset=' + key, { viewport: { width: 334, height: 500 } });
-  await settle(figure);
-  const strip = figure.locator('main.center .strip#stops');
-  check('figure ' + i + ' exposes comparisons without side panels', await strip.isVisible() &&
-    await figure.locator('.side:visible, .deck:visible').count() === 0);
+  await choose(page,i);
+  const strip = page.locator('main.center .strip#stops');
+  check('lab ' + i + ' exposes comparisons', await strip.isVisible());
   for (const [attr, value, expected] of comparisons[i]) {
     const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
     await button.click();
-    await settle(figure);
-    const actual = (await figure.locator(i === 1 ? '#electric' : '#stageResult').textContent()).replace(/\s+/g, ' ');
-    check('figure ' + i + ' ' + attr + ' ' + value, actual.includes(expected) &&
-      await button.getAttribute('aria-pressed') === 'true', actual);
+    await settle(page);
+    const actual = (await read(i === 1 ? '#electric' : '#stageResult')).replace(/\s+/g, ' ');
+    check('lab ' + i + ' ' + attr + ' ' + value, actual.includes(expected) &&
+      await button.getAttribute('aria-pressed') === 'true' && await page.evaluate(() => document.activeElement.id === 'stage'), actual);
+    if (i === 1) await checkFields(value);
   }
   if (i === 4) {
     await strip.locator('#node').fill('31');
     await strip.locator('#node').press('ArrowRight');
-    eq('figure selects an arbitrary center', await figure.locator('#hub').textContent(), '32');
+    eq('lab selects an arbitrary center', await read('#hub'), '32');
   }
-  for (const width of [334, 740]) {
-    await figure.setViewportSize({ width, height: 500 });
-    await settle(figure);
-    check('figure ' + i + ' controls fit at ' + width, await strip.evaluate(el => {
-      const box = el.getBoundingClientRect();
-      return box.top >= document.getElementById('stage').getBoundingClientRect().bottom &&
-        box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth &&
-        [...el.querySelectorAll('button,input')].every(b => {
-          const r = b.getBoundingClientRect();
-          return !r.width || (r.left >= 0 && r.right <= innerWidth && r.height >= 24);
-        });
-    }) && await overflowX(figure) === 0);
-  }
-  await figure.context().close();
 }
+await page.setViewportSize({width:334,height:500});
+await page.click('#stops [data-compare="net"] [data-tick="7"]');
+await page.locator('#stage').scrollIntoViewIfNeeded();
+await settle(page);
+for (const step of range(4)) {
+  await page.locator('#stage').press('-');
+  await settle(page);
+}
+eq('narrow net at minimum zoom', [await read('#hub'), (await camera()).zoom], ['7', .6]);
+const middle = await page.evaluate(() => TRV.solids[0].marks().find(m => m.key === 'node-56'));
+eq('middle bead on the highlighted ray is visible', middle?.hidden, false);
+if (middle) {
+  await page.mouse.click(middle.x, middle.y);
+  await settle(page);
+}
+eq('projected middle bead click recenters the net', await read('#hub'), '56');
 for (const lang of ['zh','en']) {
   const p = await T.open(book,id,'?lang=' + lang);
   await settle(p);
