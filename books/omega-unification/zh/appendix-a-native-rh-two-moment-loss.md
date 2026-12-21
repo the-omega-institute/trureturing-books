@@ -153,7 +153,7 @@ $$
 $$
 H(b)=\min_{\tau\ge0}\left[B\tau+\int_K(d(t)-\tau)_+\,dC(t)\right].
 $$
-可以选取满足 $C(d>\tau)\le B$ 的最优截点。截点为正时，它还满足 $B\le C(d\ge\tau)$。
+可以选取满足 $C(d>\tau)\le B$ 的最优截点。截点为正时，它还满足 $B\le C(d\ge\tau)$。 [固定斜率截点的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/e5ab22dbc620ee452356eac66fda4152e29baf15/D5/S3/Geometry/ProbabilityTransport/JointCappedMeasureCutoff.lean#L214)
 
 给定质量至多为 $B$ 的移除测度 $N$，把等量质量放在 $G$ 的一个最大值点上，得到收益 $\int d\,dN$。相同质量的任何增加测度都无法超过该收益。由 $d\le\tau+(d-\tau)_+$ 以及 $N\le C$ 即得公式中的上界。截点为正时，先取 $C$ 在 $d>\tau$ 上的全部质量，再按比例取用 $d=\tau$ 上的容量，补足 $B$。这样的移除测度取到上界。截点为零时，只取亏差为正的部分即可。零亏差部分的收益为零，即使 $B>C(K)$ 也可留空。这个带正部积分的标量最小值也出现在一般损失分布的尾部平均公式中。 [Rockafellar 与 Uryasev，定理 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
 

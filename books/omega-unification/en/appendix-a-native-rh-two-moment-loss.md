@@ -153,7 +153,7 @@ For a real slope $b$, put $G(t)=F(t)-bt$ and $m_b=\max_{t\in K}G(t)$. Assume $K$
 $$
 H(b)=\min_{\tau\ge0}\left[B\tau+\int_K(d(t)-\tau)_+\,dC(t)\right].
 $$
-A minimizing cutoff can be chosen with $C(d>\tau)\le B$. For a positive cutoff it also satisfies $B\le C(d\ge\tau)$.
+A minimizing cutoff can be chosen with $C(d>\tau)\le B$. For a positive cutoff it also satisfies $B\le C(d\ge\tau)$. [Lean fixed-slope cutoff theorem](https://github.com/the-omega-institute/trureturing/blob/e5ab22dbc620ee452356eac66fda4152e29baf15/D5/S3/Geometry/ProbabilityTransport/JointCappedMeasureCutoff.lean#L214)
 
 For a given removal $N$ of mass at most $B$, place the same mass at a maximizer of $G$. This gives payoff $\int d\,dN$ and no addition with that mass can do better. The inequality $d\le\tau+(d-\tau)_+$ and the domination $N\le C$ give the stated upper bound. At a positive cutoff, take the full restriction of $C$ to $d>\tau$, then the fraction of $C$ on $d=\tau$ needed to reach $B$. This removal attains the bound. At cutoff zero, take the strict positive-deficit tail. The payoff of the zero-deficit part is zero, so it can be left unused even when $B>C(K)$. The scalar minimum is the same positive-part formula that appears for tail averages of general loss distributions. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
 
