@@ -179,3 +179,16 @@ $$
 现在设 $C$ 的正质量全部集中在下端点 $a$，预算为正，且从 $a$ 出发的割线斜率无上界。随着 $E(K)$ 趋于零，$C+E$ 的等矩最大值一致趋于零。由端点容量下的斜率下确界为零，先固定一个使 $H_C$ 足够小的试探斜率，再在该斜率处应用容量比较。只要 $a$ 以上新增容量为正，两侧矩差判据就保证存在最优斜率。 [端点扰动的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L91)
 
 给定任意 $L$，当新增容量质量足够小时，每个最优斜率都大于 $L$。在 $K$ 中选取一个从 $a$ 出发的割线斜率大于 $L$ 的点 $t>a$。从 $a$ 向 $t$ 移动一份固定的许可正质量，即使在斜率 $L$ 处也有严格正收益。对每个 $b\le L$，同一移动的收益至少这么大，且在 $C+E$ 下仍然可行。一旦等矩最大值低于这条正下界，任何 $b\le L$ 都无法最小化斜率目标。上端点的割线斜率无下界时，逃逸方向相反。因此在 $[0,1]$ 上，以 $0$ 为初始容量端点、读出为平方根时，随端点外增量消失，每个最优斜率都趋于正无穷。初始容量集中在 $1$ 且 $F(t)=\sqrt{1-t}$ 时则趋于负无穷。
+
+## 两端点容量的精确值
+
+取载体 $[0,1]$。设连续读出 $F$ 为凹函数，容量 $C=c_0\delta_0+c_1\delta_1$，其中 $c_0,c_1\ge0$。记共同质量上限为 $B=\rho/2$，并令 $m=\min(B,c_0+c_1)$。当 $m=0$ 时，最大值为零。当 $m>0$ 时，记
+$$
+I_m=\left[\max(0,1-c_0/m),\,\min(1,c_1/m)\right],
+\qquad D(q)=F(q)-(1-q)F(0)-qF(1).
+$$
+等矩最大值为 $m\max_{q\in I_m}D(q)$。取到最大值的均值 $q$ 对应增加测度 $m\delta_q$ 和移除测度 $m(1-q)\delta_0+mq\delta_1$。 [精确最大值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L346)
+
+对共同质量为 $u\le m$ 的可行对，未使用容量的质量至少为 $m-u$。从中取质量为 $m-u$ 的子测度，同时加到两侧，矩差和读出差保持原值。 [共同补足质量的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L34)共同质量补足到 $m$ 后，记在 $1$ 处移除的质量为 $mq$，两条容量约束恰好给出 $I_m$。增加测度的均值同为 $q$，Jensen 不等式将其读出界在 $mF(q)$ 以内。把增加测度集中到 $q$ 即可达到这一上界。若一个端点没有容量，均值区间缩成一点，收益为零。
+
+取 $F(t)=\sqrt t$ 和 $B=1$，弦差为 $\sqrt q-q$，峰值在 $q=1/4$。当 $(c_0,c_1)=(1,1/16)$ 时，许可区间是 $[0,1/16]$，在右端点取到最大值 $3/16$。当 $(c_0,c_1)=(19/100,1)$ 时，许可区间是 $[81/100,1]$，在左端点取到最大值 $9/100$。凹读出 $F(t)=\min(t,2(1-t))$ 在 $q=2/3$ 取峰值 $2/3$。若 $B=2$ 且 $(c_0,c_1)=(1/4,3/4)$，容量全部用尽，唯一均值是 $3/4$，最大值为 $1/2$。
