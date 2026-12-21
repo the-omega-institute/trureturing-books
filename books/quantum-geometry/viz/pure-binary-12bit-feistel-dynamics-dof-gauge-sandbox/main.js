@@ -211,17 +211,17 @@ function viewport() {
 
 function rack({ pos, size, select, box, torus }) {
   const [past, now, inner] = unpack(data.next);
-  torus('past', 1.18, .21, -.78, P.cyan);
+  torus('past', 1.18, .21, -.78, P.blue);
   torus('throat42', .85, .19, .84, P.violet);
-  box('boundary', [0, 0, .02], .48, P.cyan, .24);
+  box('boundary', [0, 0, .02], .48, P.blue, .24);
   for (const [i, v] of corners.entries()) {
-    sc.bead(pos(add(scale(v, .48), [0, 0, .02])), { color: P.cyan, r: size(i === now ? .11 : .028) });
+    sc.bead(pos(add(scale(v, .48), [0, 0, .02])), { color: P.blue, r: size(i === now ? .11 : .028) });
   }
   for (const k of range(3)) {
     const a = -1.02 + (k - 1) * .71;
     const p = circle(a, 1.18, -.53);
     const bit = (past >> k) & 1;
-    box('past-' + k, p, .14, bit ? P.cyan : P.ink);
+    box('past-' + k, p, .14, bit ? P.blue : P.ink);
     sc.line([pos(p), pos(circle(a, .85, .65))], { color: P.ink, alpha: .52 });
     if (k === 0 && !data.lock.accepted) {
       sc.ring(pos(p), { color: P.magenta, r: size(.24) });
@@ -246,7 +246,7 @@ function crossover({ pos, size, box, select }) {
   for (const i of range(12)) {
     const bank = i < 3 ? 0 : i < 6 ? 1 : 2;
     const target = bank === 2 ? 2 : 1 - bank;
-    const tint = [P.magenta, P.cyan, P.violet][bank];
+    const tint = [P.magenta, P.blue, P.violet][bank];
     const lane = (i - [1, 4, 8.5][bank]) * .28;
     const wire = t => {
       const s = t * t * (3 - 2 * t);
@@ -274,9 +274,9 @@ function fan({ pos, size, box, select }) {
   const vertex = i => add(center, scale(corners[i], .85));
   box('octants', center, .85, P.violet, .065);
   const start = [-1.57, 0, 0];
-  sc.bead(pos(start), { color: P.cyan, r: size(.083) });
-  sc.arrow(pos(start), pos(center), { color: P.cyan, width: size(.058), headSize: size(.24) });
-  sc.bead(pos(center), { color: P.cyan, r: size(.11) });
+  sc.bead(pos(start), { color: P.blue, r: size(.083) });
+  sc.arrow(pos(start), pos(center), { color: P.blue, width: size(.058), headSize: size(.24) });
+  sc.bead(pos(center), { color: P.blue, r: size(.11) });
   for (const i of range(8)) {
     const active = i === data.octant, color = active ? P.amber : P.violet;
     const p = vertex(i);
@@ -289,13 +289,13 @@ function fan({ pos, size, box, select }) {
 function phase({ pos, size, select, torus }) {
   const { image, counts } = data.map;
   torus('source', 1.32, .067, .56, P.violet);
-  torus('image', 1.32, .067, -.56, P.cyan);
+  torus('image', 1.32, .067, -.56, P.blue);
   torus('throat42', .29, .12, 0, P.violet);
   const source = i => orbit(i, 1.32, .65);
   const target = i => orbit(i, 1.32, -.48);
   for (const i of words) {
     const active = i === state.delta;
-    const color = counts[image[i]] > 1 ? P.magenta : P.cyan;
+    const color = counts[image[i]] > 1 ? P.magenta : P.blue;
     sc.bead(pos(source(i)), { color: P.violet, r: size(.035) });
     if (counts[i]) sc.bead(pos(target(i)), { color, r: size(.047) });
     sc.line([pos(source(i)), pos(target(image[i]))], {
@@ -321,7 +321,7 @@ function well({ pos, size, select, torus }) {
   for (let t = 0; t < 14; t++) {
     const paid = t < rate;
     const p = orbit(t, 1.44, .78, 14);
-    sc.bead(pos(p), { color: paid ? P.cyan : P.magenta, r: size(paid ? .079 : .044) });
+    sc.bead(pos(p), { color: paid ? P.blue : P.magenta, r: size(paid ? .079 : .044) });
     if (paid) sc.line([pos(p), pos(orbit(t, .25, floor, 14))], { color: P.ink, alpha: .52 });
   }
   const hand = orbit(state.delta, .99, floor + .42);
@@ -329,8 +329,8 @@ function well({ pos, size, select, torus }) {
   select(hand);
   // Successive spatial directions in separate time slices below the clock.
   const points = path.map((h, t) => add([.41 * (t - 3), 0, -.96], scale(corners[now3Of(h)], .16)));
-  sc.tube('history', points.map(pos), { color: P.cyan, width: size(.025) });
-  for (const p of points) sc.bead(pos(p), { color: P.cyan, r: size(.046) });
+  sc.tube('history', points.map(pos), { color: P.blue, width: size(.025) });
+  for (const p of points) sc.bead(pos(p), { color: P.blue, r: size(.046) });
 }
 const scenes = { [RACK]: rack, [WIRE]: crossover, [FAN]: fan, [HEAT]: phase, [WELL]: well };
 
@@ -342,14 +342,14 @@ function trend() {
   if (card === RACK || card === WIRE) {
     const bits = card === RACK ? data.next : data.next ^ seed;
     values = range(12).map(i => bits >> i & 1);
-    colors = values.map((_, i) => i >= 6 ? P.violet : i < 3 && state.tamper ? P.magenta : P.cyan);
+    colors = values.map((_, i) => i >= 6 ? P.violet : i < 3 && state.tamper ? P.magenta : P.blue);
   } else if (card === FAN) {
     values = data.fan.hits;
     selected = data.octant;
   } else if (card === HEAT) {
     values = data.map.counts;
     selected = data.map.image[delta];
-    colors = values.map(n => n === 2 ? P.magenta : P.cyan);
+    colors = values.map(n => n === 2 ? P.magenta : P.blue);
   } else {
     values = weights;
     selected = data.w;

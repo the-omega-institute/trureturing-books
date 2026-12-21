@@ -176,7 +176,7 @@ async function layout(p, label, figure = false) {
 async function sceneColors() {
   return page.evaluate(() => {
     const { solids: [sc], kit, palette } = window.TRV;
-    const allowed = new Set([palette.cyan, palette.violet, palette.magenta, palette.ink, palette.amber]);
+    const allowed = new Set([palette.blue, palette.violet, palette.magenta, palette.ink, palette.amber]);
     const unexpected = new Set(), originals = {};
     let amber = 0;
     for (const method of ['bead', 'surface', 'poly', 'tube', 'arrow', 'line', 'ring']) {

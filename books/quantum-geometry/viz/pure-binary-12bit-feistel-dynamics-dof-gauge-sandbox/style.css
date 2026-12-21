@@ -1,3 +1,5 @@
+/* Blue stays distinct from the amber selection at antialiased edges. */
+#stage .sw.cy { background: var(--tr-blue); }
 body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 .brand .crumb { text-transform: none; }
 .brand h1 { margin: 0; font: 700 23px/1.2 var(--font-display); letter-spacing: 0; }
