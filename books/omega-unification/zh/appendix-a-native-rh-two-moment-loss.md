@@ -167,6 +167,70 @@ $$
 
 取 $K=[0,1]$、$G(t)=t$、$C=\delta_0+\delta_1$ 与 $B=1/2$。截点为 $1$，严格上尾为空，截点水平集有一单位容量。从 $0$ 移走半单位质量并移到 $1$，便得到 $F(t)=t$ 时的 $H(0)=1/2$。把截点公式代回上一节的斜率下确界，即得一阶矩相等时的最大值。斜率下确界仍可能无法取到，上一节的平方根算例就是这种情况。
 
+## 紧集载体上的截点等号与近最优界
+
+沿用上文的 $K,F,C,B,b$。选取 $G$ 的一个最大点和非负最优截点 $\tau$。对共同质量为 $u\le B$ 的任意可行增加测度 $P$ 和移除测度 $N$，记未用容量为 $S=C-N$，校正收益为 $Q$。精确损失为
+
+$$
+H(b)-Q
+=\int d\,dP+\tau(B-u)+\int(\tau-d)_+\,dN+\int(d-\tau)_+\,dS.
+$$
+
+共同质量相等给出 $Q=\int d\,dN-\int d\,dP$。在截点公式中，用 $C=N+S$ 拆开正部积分，再在移除测度上代入 $d=\tau+(d-\tau)_+-(\tau-d)_+$，即可得到恒等式。读出在紧集载体上连续，因此各项积分有限。 [损失恒等式的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L27)
+
+四项皆非负。等号成立当且仅当 $P$ 集中于 $G$ 的最大点集合，$\tau>0$ 时有 $u=B$，并且 $N$ 在 $d<\tau$ 上、$S$ 在 $d>\tau$ 上的质量均为零。两者都可以在 $d=\tau$ 的水平集上有质量。上面的半单位移除算例中，$0$ 处未用的半单位容量就位于这个水平集。若 $\tau=0$，即使预算超过可用容量，预算项也为零。 [等号条件的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L143)
+
+对任意 $\epsilon>0$，同一恒等式给出远离接触集合的三种质量之和的上界。
+
+$$
+P\{d\ge\epsilon\}+N\{d\le\tau-\epsilon\}
++S\{d\ge\tau+\epsilon\}\ \le\ \frac{H(b)-Q}{\epsilon}.
+$$
+
+在各自的集合上，对应的非负被积函数至少为 $\epsilon$。系数一恰好可达。取 $K=\{0,1\}$、$F(t)=-t$、$b=0$、$C=\delta_1$ 以及 $B=\tau=\epsilon=1$。可行对 $P=N=\delta_1$ 的收益为零，违反条件的质量为一。把增加测度改为集中于 $0$ 即达到 $H(0)=1$。 [质量上界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L189)
+
+## 正截点下的一阶矩匹配
+
+设 $B>0$ 且正截点 $\tau$ 满足 $C\{d>\tau\}\le B\le C\{d\ge\tau\}$。令 $T=\{t\in K:d(t)=0\}$ 为 $G$ 的最大点集合，$C_>$ 和 $C_=$ 分别是 $C$ 在 $d>\tau$ 与 $d=\tau$ 上的限制。每个取到最优值的测度对都有共同质量 $B$。它的移除测度为 $C_>+R$，其中 $R\le C_=$ 的质量为 $r=B-C_>(K)$。
+
+集中在 $T$ 上的增加测度可实现 $[B\min T,B\max T]$ 中的任一一阶矩。把全部质量集中在 $T$ 的两个极端点可取到区间端点，混合两者可取到中间值。移除测度的一阶矩由严格上尾的矩 $s=\int t\,dC_>(t)$ 加上质量为 $r$ 的子测度 $R\le C_=$ 的一阶矩组成。
+
+求水平集上的最小矩 $\ell$ 时，先取坐标最小的容量。求最大矩 $u$ 时，先取坐标最大的容量。在阈值坐标按比例取用，补足质量 $r$。分位数的尾部界保证这样的阈值存在。对坐标阈值为 $q$ 的上端填充，任一候选均满足 $\int t\,dR\le qr+\int (t-q)_+\,dC_=$，上端填充达到此界。反转坐标可得下端填充。混合两端填充可取到中间任意矩。若 $r=0$，水平集上的矩为零。若用尽水平集容量，它就是 $C_=$ 的一阶矩。 [积分分位数公式](https://doi.org/10.15559/17-vmsta88) [上端填充的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L126) [积分区间的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L239)
+
+等矩对达到截点最优值，当且仅当 $[B\min T,B\max T]$ 与 $[s+\ell,s+u]$ 相交。共同的一阶矩使斜率校正项为零，因而原收益达到等矩最大值，所选斜率也使固定斜率最大值最小。零截点允许预算有剩余。 [一阶矩判据的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L462)
+
+在 $[0,1]$ 上取 $G(t)=1-2|t-1/2|$、$C=2\delta_0+\delta_1$ 与 $B=\tau=1$。增加测度的一阶矩为 $1/2$。两个容量原子都在截点水平集上，移除测度的一阶矩范围为 $[0,1]$。每个原子取三分之一得到矩 $1/3$。从两端各取半单位可得到矩 $1/2$，把一单位质量增加到 $1/2$ 即可达到收益 $1$。
+
+## 零截点下的一阶矩匹配
+
+设 $C\{d>0\}\le B$，记 $A=C|_{\{d>0\}}$、$D=C|_{\{d=0\}}$。截点最优值为 $\int d\,dC$。达到此值的增加测度支撑在 $T$ 上，移除测度用尽 $A$，未使用的容量也支撑在 $T$ 上。
+
+令 $m=\min(B,C(K))$。若达到此值的一对测度具有共同质量 $u$，未使用容量的质量至少为 $m-u$。从中取质量为 $m-u$ 的子测度，同时加到两侧，收益差和一阶矩差保持原值。因此可以用共同质量 $m$ 判定等矩对能否达到最优值，即使预算超过总容量也成立。 [共同补足的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L93)
+
+在共同质量 $m$ 下，移除测度为 $A+R$，其中 $R\le D$ 且 $R(K)=r=m-A(K)$。记 $s=\int t\,dA(t)$，沿用上面的坐标填充方法，求得 $D$ 的质量为 $r$ 的子测度的一阶矩区间 $[\ell,u_D]$。等矩对达到零截点最优值，当且仅当
+$$
+[m\min T,m\max T]\cap[s+\ell,s+u_D]\ne\varnothing .
+$$
+交集中的每个值都可由两侧质量为 $m$ 的测度实现。预算或总容量为零时，两个区间都等于 $\{0\}$。若 $B\ge C(K)$，补足后移除测度等于整个容量测度。 [矩区间与饱和实现的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L141)
+
+若 $T=\{t_0\}$，增加测度的一阶矩为 $mt_0$，水平集填充的一阶矩为 $rt_0$。判据化为 $\int t\,dA(t)=A(K)t_0$，也适用于严格尾部质量为零的情形。取 $K=[0,1]$、$F(t)=-t^2$、$b=0$、$C=\delta_1$、$B=1$，唯一最大点为 $0$，严格尾部的一阶矩为 $1$。固定斜率最大值为 $1$，达到此值的测度对的一阶矩均不相等。 [单点判据的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L199)
+
+## 矩差与斜率的左右导数
+
+取满足 $C\{d>\tau\}\le B$ 的截点 $\tau\ge0$。若 $\tau>0$，还须有 $B\le C\{d\ge\tau\}$。记增加矩区间为 $[a_-,a_+]$，移除矩区间为 $[n_-,n_+]$。正截点采用共同质量 $B$，零截点采用 $\min(B,C(K))$。在选定质量下，两个区间各取任意一个矩，都可由同一对最优测度实现。增加测度支撑在最大点集合上，移除测度由严格尾部及受容量支配的水平集填充组成。在零截点下，共同补足可把质量较小的最优对补到选定质量，保持一阶矩差。因此最优对的增加矩减移除矩恰好取遍
+$$
+[a_- - n_+,\,a_+ - n_-].
+$$
+[矩差区间的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L42)
+
+记该矩差为 $x$，未校正的收益差为 $y$。固定斜率目标 $H(b)=\max(y-bx)$ 在 $(x,y)$ 的紧可行像上取最大值。每个达到最大值的仿射函数的斜率为 $-x$。由 Danskin 公式，右导数取这些斜率的最大值，左导数取最小值。因此
+$$
+H'_-(b)=n_- - a_+,\qquad H'_+(b)=n_+ - a_-.
+$$
+这些公式适用于紧载体上的测度松弛。容量或预算为零时，$H$ 恒为零，两个导数也都为零。 [左右导数的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L287)
+
+取 $K=\{0,1\}$、$F=0$、$C=\delta_0+\delta_1$ 和 $B=1$，则 $H(b)=|b|$。在 $b=0$ 时，所有可行对都达到校正后的最大值。从一个端点向另一个端点移动一单位质量，给出矩差的两个端点 $-1$ 与 $1$。零点的左导数为 $-1$，右导数为 $1$。斜率为负时，最优矩差只能为 $1$。斜率为正时，最优矩差只能为 $-1$。
+
 ## 小容量增量下的稳定性
 
 保持非空紧载体 $K$、在其上连续的读出 $F$ 与非负预算不变，记容量为 $C$ 时的固定斜率最大值为 $H_C(b)$。对集中在 $K$ 上的任意有限容量增量 $E$，
@@ -205,3 +269,13 @@ b=\frac12\sqrt{\frac{A+E}{E}},
 \qquad M=\sqrt{E(A+E)}-E.
 $$
 固定 $A>0$，令 $E$ 在满足 $B\ge A+E$ 的范围内趋于零，归一化斜率 $\sqrt E\,b$ 趋于 $\sqrt A/2$，归一化最大值 $M/\sqrt E$ 趋于 $\sqrt A$。 [归一化极限的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
+
+## 质量预算先用尽时的最优斜率
+
+仍设两端点容量为正，并且 $B>0$。取饱和质量 $m=\min(B,A+E)$，令 $q$ 为弦差 $D$ 在 $I_m=[L,U]$ 上的任一最大点。记校正读出为 $G_b(t)=F(t)-bt$，端点弦为 $C_b(r)=(1-r)G_b(0)+rG_b(1)$。斜率 $b$ 最小化 $H_C$，当且仅当 $q$ 同时最大化 $G_b$ 在 $[0,1]$ 上的值，并最小化 $C_b$ 在 $I_m$ 上的值。 [最优斜率的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L336)
+
+等矩最优对的校正收益为 $mD(q)$。固定移除测度，把增加测度替换为 $m\delta_t$，即可检验第一个条件。固定增加测度，对 $r\in I_m$ 把移除测度替换为 $m(1-r)\delta_0+mr\delta_1$，即可检验第二个条件。反过来，把任意可行对的共同质量补足到 $m$。校正后的增加读出至多为 $mG_b(q)$，移除读出至少为 $mC_b(q)$。两者之差至多为 $mD(q)$，而等矩最优对达到该值。
+
+当 $L<U$ 时，若 $q=L$，移除条件要求 $b\le F(1)-F(0)$。若 $q=U$，则要求 $b\ge F(1)-F(0)$。若 $q$ 位于区间内部，则要求等号成立。当 $L=U$ 时，每个 $b$ 都满足移除条件，和满容量情形一致。 [端点弦条件的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L214)
+
+对 $F(t)=\sqrt t$，取 $q=\max(L,\min(U,1/4))$。两端点容量为正保证 $0<q<1$。在 $q$ 处唯一的支撑斜率为 $b=1/(2\sqrt q)$，它也满足移除条件。该斜率下的最大值为 $m(\sqrt q-q)$。在上面的两个 $B=1$ 算例中，裁剪到右端点 $1/16$ 得到斜率 $2$，裁剪到左端点 $81/100$ 得到斜率 $5/9$。当 $A=E=B=1$ 时，均值为 $1/4$，最优斜率为 $1$，最大值为 $1/4$。 [平方根最优值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L369)

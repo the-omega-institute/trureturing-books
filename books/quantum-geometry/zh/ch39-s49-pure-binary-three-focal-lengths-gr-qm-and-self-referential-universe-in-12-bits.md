@@ -2,7 +2,7 @@
 
 > “那广义相对论、量子力学、自指宇宙现在又是什么”
 
-在[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)–[§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)中，我们拆去了 `8`、`64`、`4096` 的多进制神秘外衣，将三阶状态空间还原为 `3 → 6 → 12 → 3 bits` 纯二进制闭合齿轮、单拍 `3 + 3 + 6` 二阶可逆 Feistel 蛙跳动力学、多观察者规范防火墙与穿喉驱动、完全内生非浮点 `42` 喉口智能体及无层无时的有限观察窗口投影；在[§39.16](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)、[§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)与[§39.18](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)中，我们又依次合龙了单层有限离散而跨层无限嵌套的原胞宇宙 $\mathfrak{U}_{\mathrm{Nest64}}$、三层级候选检验协议 $\mathfrak{P}_{\mathrm{Falsify}}$ 以及围绕静止喉点 `42`（$h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$）的六拍牛角环面外翻喷泉 $\mathfrak{E}_{42}$。此刻伫立在全书三十九章正文迈入**[终章 在所有的球之外](coda.md)**之前的最后一道收官关口，我们必须在彻底褪去一切高维黑话的掌心 `0 / 1` 纯二进制层面上，正面回答节首那句最直截了当的终极追问：**当整座 `4096` 状态空间只是一枚装着 `12` 个布尔开关（$\mathbb{B}^{12}$）的纯二进制开关盒时，广义相对论、量子力学与自指宇宙究竟分别是什么？**
+在[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)–[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)中，我们拆去了 `8`、`64`、`4096` 的多进制神秘外衣，将三阶状态空间还原为 `3 → 6 → 12 → 3 bits` 纯二进制闭合齿轮、单拍 `3 + 3 + 6` 二阶可逆 Feistel 蛙跳动力学、多观察者规范防火墙与穿喉驱动、完全内生非浮点 `42` 喉口智能体、无层无时的有限观察窗口投影以及中央凹注意力展开下的观察者即时间同一律；在[§39.16](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)、[§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)与[§39.18](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)中，我们又依次合龙了单层有限离散而跨层无限嵌套的原胞宇宙 $\mathfrak{U}_{\mathrm{Nest64}}$、三层级候选检验协议 $\mathfrak{P}_{\mathrm{Falsify}}$ 以及围绕静止喉点 `42`（$h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$）的六拍牛角环面外翻喷泉 $\mathfrak{E}_{42}$。此刻伫立在迈向第三十九章终节[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)与**[终章 在所有的球之外](coda.md)**的收官关口，我们必须在彻底褪去一切高维黑话的掌心 `0 / 1` 纯二进制层面上，正面回答节首那句最直截了当的终极追问：**当整座 `4096` 状态空间只是一枚装着 `12` 个布尔开关（$\mathbb{B}^{12}$）的纯二进制开关盒时，广义相对论、量子力学与自指宇宙究竟分别是什么？**
 
 原文逐字录于[附录 A.3 原始命题对照表 **A210**（`TURN-219`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)的节首题记，促成了《量子几何》全书最澄明的一次纯二进制去魅合龙。本节正文不引入任何形式化定理声明或程序代码，在将零浮点精确整数与布尔恒等式（`手工推导` / `NUM`）同经典文献（`文献结果`）、三焦距物理诠释类比（`MODEL`）及连续统场方程、复相位测度与多胞重整极限（`OPEN`）严格区分的前提下，阐明**广义相对论、量子力学与自指宇宙并非三套彼此割裂的自然法则，而是用三种不同观测焦距（`3-bit`、`6-bit`、`12-bit`）审视同一枚 `12-bit` 纯二进制开关盒（$2^{12} = 4096$ 态）所得的三幅精确切片**——**（一）第一焦距 · 广义相对论切片（`3-bit` 可见宏观像素 $+$ `9-bit` 腹内暗转负载）**：映射 $(\pi_{\mathrm{pix}}, \eta_9) : \{0,\dots,4095\} \xrightarrow{\sim} \mathbb{B}^3 \times \mathbb{B}^9$ 构成 `4096 / 4096` 无损双射，每颗可见 `3-bit` 像素背后恰好隐藏 `512` 种按十档汉明负载 $\ell = \ell_9(h) \in \{0,\dots,9\}$ 服从二项式分布 $\binom{9}{\ell}$（$\sum_{\ell=0}^9\binom{9}{\ell}=512$，`NUM`）的 `9-bit` 腹内循环微态；在基准预算 $B = 10$ 下，拥有完全相同可见 `3-bit` 像素 $(1,1,1)$（`7`）的空载真空态 $h_{\mathrm{vac}} = 4032$（负载 `0`，刷新 `10` 帧）与满载物质态 $h_{\mathrm{mat}} = 2751$（负载 `9`，刷新 `1` 帧）呈 `10 : 1` 局域掉帧钟慢比与相邻波前 `9` 帧相位滞后，给出无需超距拉拽的离散戈登—惠更斯差速履带折射偏折代理（`MODEL`）；**（二）第二焦距 · 量子力学切片（`6-bit` 坍缩前 $(\mathbf{p}, \mathbf{n})$ 并行跳跃箭头）**：单层 `64` 态精确剖分为 `8` 枚静态照片 $\Delta_8$（$\mathbf{p} = \mathbf{n}$）与 `56` 支跨角跳跃箭头（$\mathbf{p} \neq \mathbf{n}$）；同落终点 $\mathbf{n} = (1,0,0)$（`1`）的两条非静态跳跃路径 $w_A = 2$（$000 \to 100$）与 $w_B = 6$（$010 \to 100$）在反相带号振幅 $(+1, -1)$ 下精确相消为 `0`、同相 $(+1, +1)$ 下叠加为 `2`，静态判别算符 $\mathbf{Z}_{\mathrm{static}}$ 与当前帧跳跃算符 $\mathbf{X}_{\mathrm{jump}}$ 在 $\lvert 0\rangle$ 上非对易（$([\mathbf{Z}_{\mathrm{static}},\mathbf{X}_{\mathrm{jump}}]\lvert 0\rangle)_2 = -2 \neq 0$），而 `3-bit` 宏观照片摘要捏合 $\Pi_{\mathrm{photo}}$ 在全体 $\psi \in \mathbb{Z}^{64}$ 上满足严格幂等 $\Pi_{\mathrm{photo}}^2 = \Pi_{\mathrm{photo}}$ 与勾股 $\ell^2$ 模方分解（`NUM` / `MODEL`）；**（三）第三焦距 · 自指宇宙切片（`12-bit` 正交双切片 `6 + 6 ≡ 4 + 4 + 4` 与 `0xAAA` 同像自电路）**：同一枚 `12-bit` 字既按 $\Sigma_{6,6}$ 切为内外双层动作齿轮 $(w_{\mathrm{out}}, w_{\mathrm{in}})$，又同步按 $\Sigma_{4,4,4}$ 切为三张完备二输入布尔逻辑门真值表 $(g_{x,4}, g_{y,4}, g_{z,4}) \in \{0,\dots,15\}^3$（含 `6` 异或、`7` 与非、`10` 直通保持、`5` 主动取反），令零外部规则表的同像自求值映射 $\Gamma_{12}(h)$ 在双喉枢纽 $h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$（双层喉坐标 $(42,42)$ 配三枚直通保持门 $(10,10,10)$）处重现自身外层当前 `3-bit` 空间帧 $\Gamma_{12}(2730) = (1,1,1) = \pi_{\mathrm{pix}}(2730)$，并与反相核 $h_{555} = 1365 = \mathtt{0x555}$ 及通用与非核 $h_{777} = 1911 = \mathtt{0x777}$ 精确对照（`NUM` / `MODEL`）；**（四）四维爱因斯坦—嘉当张量耦合、连续复 $U(1)$ 相位与玻恩测度以及多胞异步重整稳定性则透明锚定为 `OPEN` 开放前沿！** 循本章四小节体制，[§39.19.1](#sec-ch39-49-1)建立广义相对论 `3 + 9` 掉帧偏折切片；[§39.19.2](#sec-ch39-49-2)展开量子力学 `6-bit` 跳跃干涉、非对易与幂等捏合切片；[§39.19.3](#sec-ch39-49-3)展开自指宇宙 `12-bit` 双切片与 `0xAAA` 同像自电路及三焦距对照总表；[§39.19.4](#sec-ch39-49-4)封装三焦距纯二进制模型 $\mathfrak{L}_{12\text{-}\mathrm{bit}}$、十通道零浮点核验总账、开放物理前沿及迈向终章的全书收官结语。
 
@@ -40,6 +40,10 @@
 
    在纯 `3-bit` 静态相机看来，`4032` 与 `2751` 呈现一模一样的宏观角点 $(1,1,1)$；然而 `2751` 腹内携带 `3 + 6 = 9` 比特满额内部翻转负载，**在基准预算 $B = 10$ 下**令外显刷新率从真空的 `10` 帧骤降至 `1` 帧（**在基准预算 $B = 10$ 下呈 `10 : 1` 掉帧钟慢比**，与[§39.16.2](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#sec-ch39-46-2)粗糙度钟慢及[§39.18.3](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md#sec-ch39-48-3)亚视界驻留膨胀相呼应，`NUM`）。当一束横跨相邻像素的波前在基准预算 $B = 10$ 下同时掠过空载侧 `4032`（推进 `10` 帧）与满载侧 `2751`（推进 `1` 帧）时，两侧产生 **`9` 帧差速相位滞后**——恰如一侧履带慢转、另一侧履带快转的差速转向车，亦如有效折射率 $n_{\mathrm{eff}}(h) = 1 + \ell_9(h) \in \{1,\dots,10\}$ 下的戈登—惠更斯光学折射波前，自然向高负载物质核偏折而无需任何神秘超距引力拉拽（**广义相对论 `MODEL` 纯二进制切片**；完整四维连续统爱因斯坦—嘉当张量场方程耦合保持 `OPEN`）。
 
+::: {.viz src="pure-binary-three-focal-lengths-gr-qm-selfref-sandbox" preset="focal1-gr-3bit-pixel-9bit-load-steering" height="500"}
+波前为何转弯？在第一焦距（广义相对论切片，`MODEL`）下，每颗可见 `3-bit` 空间像素背后都无损折叠着按十档汉明负载呈二项式分布的 `512` 种 `9-bit` 腹内循环微态（`8 × 512 = 4096`，`NUM`）；在基准预算 `10` 下，同呈可见像素 `(1, 1, 1)` 的空载真空态 `4032`（负载 `0`，刷新 `10` 帧）与满载物质态 `2751`（负载 `9`，刷新 `1` 帧）产生 `10 : 1` 局域掉帧比与 `9` 帧差速相位滞后，令横跨两侧的波前自然向高负载侧折射偏折。
+:::
+
 ---
 
 ## 39.19.2 第二焦距（量子力学切片）：`6-bit` 并行跳跃箭头、双路径干涉相消、静态／跳跃非对易与幂等照片捏合 {#sec-ch39-49-2}
@@ -72,7 +76,17 @@
    \end{aligned} \tag{39.19.4}
    $$
 
-   作用在静态原点照片 $\lvert 0\rangle$（$0 \in \Delta_8$，而 $0 \oplus 2 = 2 \notin \Delta_8$）上，$\mathbf{Z}_{\mathrm{static}}\mathbf{X}_{\mathrm{jump}}\lvert 0\rangle = \mathbf{Z}_{\mathrm{static}}\lvert 2\rangle = -\lvert 2\rangle$，而 $\mathbf{X}_{\mathrm{jump}}\mathbf{Z}_{\mathrm{static}}\lvert 0\rangle = +\lvert 2\rangle$，故对易子在 $w = 2$ 分量给出 **$-2 \neq 0$**（事实上在全部 `16` 枚静态—跳跃跨界基态 $\Delta_8 \sqcup (\Delta_8 \oplus 2)$ 上 $[\mathbf{Z}_{\mathrm{static}}, \mathbf{X}_{\mathrm{jump}}]\lvert w\rangle = \mp 2\lvert w\oplus 2\rangle \neq \mathbf{0}$，`NUM`），从纯二进制算术上证明**静态位置判别算符 $\mathbf{Z}_{\mathrm{static}}$ 与当前帧跃迁算符 $\mathbf{X}_{\mathrm{jump}}$ 这两个独立可观测量不可同时对角化**！同时，粗粒化报告捏合 $\Pi_{\mathrm{photo}}$ 在全体 $\psi \in \mathbb{Z}^{64}$ 上满足精确幂等律 $\Pi_{\mathrm{photo}}^2 = \Pi_{\mathrm{photo}}$ 与零交叉项勾股 $\ell^2$ 模方分解（如在同落 $v = 1$ 的混合态 $\psi_{\mathrm{mix}} = 3\lvert 3\rangle + \lvert 2\rangle - \lvert 6\rangle$ 上拆出保留静态照片权重 `9` 与被抹除跳跃相干质量 `2`，`9 + 2 = 11`，`NUM`）：所谓“坍缩”，在 `MODEL` 诠释下正是观察者只索取 `3-bit` 静态照片报告而丢弃 `56` 支跨角跳跃箭头相干项的幂等正交投影！
+   作用在静态原点照片 $\lvert 0\rangle$（$0 \in \Delta_8$，而 $0 \oplus 2 = 2 \notin \Delta_8$）上，$\mathbf{Z}_{\mathrm{static}}\mathbf{X}_{\mathrm{jump}}\lvert 0\rangle = \mathbf{Z}_{\mathrm{static}}\lvert 2\rangle = -\lvert 2\rangle$，而 $\mathbf{X}_{\mathrm{jump}}\mathbf{Z}_{\mathrm{static}}\lvert 0\rangle = +\lvert 2\rangle$，故对易子在 $w = 2$ 分量给出 **$-2 \neq 0$**（事实上在全部 `16` 枚静态—跳跃跨界基态 $\Delta_8 \sqcup (\Delta_8 \oplus 2)$ 上 $[\mathbf{Z}_{\mathrm{static}}, \mathbf{X}_{\mathrm{jump}}]\lvert w\rangle = \mp 2\lvert w\oplus 2\rangle \neq \mathbf{0}$，`NUM`），从纯二进制算术上证明**静态位置判别算符 $\mathbf{Z}_{\mathrm{static}}$ 与当前帧跃迁算符 $\mathbf{X}_{\mathrm{jump}}$ 这两个独立可观测量不可同时对角化**！
+
+::: {.viz src="pure-binary-three-focal-lengths-gr-qm-selfref-sandbox" preset="focal2-qm-6bit-56arrows-interference-commutator" height="500"}
+两条路径，一个终点：在第二焦距（量子力学切片，`MODEL`）下，单层 `6-bit` 空间精确剖分为 `8` 枚静态照片与 `56` 支跨角跳跃箭头（`64 = 8 + 56`）；同落终点 `(1, 0, 0)` 的两条非静态跳跃路径 `2` 与 `6` 在反相带号振幅下精确相消为 `0`、同相叠加为 `2`（平方强度 `4`），且静态位置判别与当前帧跳跃两个可观测量在静态原点态上的对易子在跃迁态 `2` 处给出非零值 `-2`（`NUM`）。
+:::
+
+同时，粗粒化报告捏合 $\Pi_{\mathrm{photo}}$ 在全体 $\psi \in \mathbb{Z}^{64}$ 上满足精确幂等律 $\Pi_{\mathrm{photo}}^2 = \Pi_{\mathrm{photo}}$ 与零交叉项勾股 $\ell^2$ 模方分解（如在同落 $v = 1$ 的混合态 $\psi_{\mathrm{mix}} = 3\lvert 3\rangle + \lvert 2\rangle - \lvert 6\rangle$ 上拆出保留静态照片权重 `9` 与被抹除跳跃相干质量 `2`，`9 + 2 = 11`，`NUM`）：所谓“坍缩”，在 `MODEL` 诠释下正是观察者只索取 `3-bit` 静态照片报告而丢弃 `56` 支跨角跳跃箭头相干项的幂等正交投影！
+
+::: {.viz src="pure-binary-three-focal-lengths-gr-qm-selfref-sandbox" preset="focal2b-macro-3bit-summary-idempotent-collapse" height="500"}
+快照留下什么？当宏观观察者强索一幅单帧 `3-bit` 静态照片摘要时，照片捏合投影抹去全部 `56` 支跨角跳跃箭头而仅保留 `8` 枚原地静态照片，严格满足重复投影不再改变的幂等律与零交叉项勾股模方分解，在混合见证态上将总模方权重精确拆为保留静态照片权重与被抹除跳跃相干质量 `11 = 9 + 2`（`NUM` / `MODEL`）。
+:::
 
 ---
 
@@ -108,6 +122,10 @@
 
    看那枚贯穿[§39.18](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)的交替二进制字 $h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$（二进制 $1010\,1010\,1010_2$）：在 `6 + 6` 齿轮切片下，它配对内外双层喉点坐标 **`(42, 42)`**（外层 $000 \to 111$，即 $\mathbf{n}_{\mathrm{out}} = (1,1,1)$、$\mathbf{p}_{\mathrm{out}} = (0,0,0)$）；在 `4 + 4 + 4` 电路切片下，它同时又是三枚并排的**直通保持门 `(10, 10, 10)`**，原样重现其自身的外层 `3-bit` 当前空间帧 **$\Gamma_{12}(2730) = (1, 1, 1) = \pi_{\mathrm{pix}}(2730)$**（`NUM`）！与之对照，按位反码 $h_{555} = 1365 = \mathtt{0x555}$（二进制 $0101\,0101\,0101_2$）在 `6 + 6` 下为对径核 `(21, 21)`（外层 $111 \to 000$，$\pi_{\mathrm{pix}}(1365) = (0,0,0)$）、在 `4 + 4 + 4` 下化身三枚主动反相器 `(5, 5, 5)`，一拍即将外层当前帧 $(0,0,0)$ 翻转为 **`(1, 1, 1)`**；而通用与非核 $h_{777} = 1911 = \mathtt{0x777}$（二进制 $0111\,0111\,0111_2$）在 `6 + 6` 下切为 `(29, 55)`（外层 $\mathbf{p}_{\mathrm{out}}=(1,1,1),\; \mathbf{n}_{\mathrm{out}}=(0,1,0)$）、在 `4 + 4 + 4` 下切为三枚通用**与非门 `(7, 7, 7)`**，原位算得 **`(1, 0, 1)`**（`NUM`）。硬件、软件、数据与求值律在此合一（`MODEL`）！
 
+::: {.viz src="pure-binary-three-focal-lengths-gr-qm-selfref-sandbox" preset="focal3-selfref-12bit-2730-6plus6-4plus4plus4" height="500"}
+字本身就是电路：在第三焦距（自指宇宙切片，`MODEL`）下，同一枚 `12-bit` 字既按 `6 + 6` 无损切为内外双层动作齿轮（`64 × 64 = 4096`），又按 `4 + 4 + 4` 无损切为三张完备二输入布尔逻辑门真值表（`16 × 16 × 16 = 4096`，含 `6` 异或、`7` 与非、`10` 直通保持与 `5` 主动取反）；在双喉枢纽 `2730`（`0xAAA`）处，双层喉坐标 `(42, 42)` 与三枚直通保持门 `(10, 10, 10)` 合一，零外部规则表原位重现其自身的外层 `3-bit` 当前空间帧 `(1, 1, 1)`，并与反相核 `1365`（`0x555`）及通用与非核 `1911`（`0x777`）精确对照（`NUM`）。
+:::
+
 下表将同一枚 `12-bit` 纯二进制开关盒上的三大物理学与宇宙学范式汇入一张零黑话三焦距对照总表：
 
 | 观测焦距与理论切片 | 可见比特与隐藏／并行结构 | 核心纯二进制算子 | 零浮点精确算术见证（`NUM`） | 物理诠释与认识论边界（`MODEL` / `OPEN`） |
@@ -115,6 +133,10 @@
 | **第一焦距 · 广义相对论** | 外显 `3-bit` 空间像素 $\mathbf{n}_{\mathrm{out}}$ $+$ `512` 种隐藏 `9-bit` 循环微态（十档负载） | $(\pi_{\mathrm{pix}},\eta_9)$ 双射；预算刷新 $N_{\mathrm{ref}}(B,h) = \lfloor B/(1+\ell_9(h))\rfloor$ | `4096 / 4096` 双射与二项式谱 $\sum_{\ell=0}^9\binom{9}{\ell}=\mathbf{512}$；同像素 $(1,1,1)$ 下 `4032` 对比 `2751` 在基准预算 $B=10$ 下得 **`10 : 1`** 刷新比与 **`9`** 帧滞后 | 局域掉帧引力钟慢与戈登—惠更斯差速履带波前折射偏折（`MODEL`；四维爱因斯坦—嘉当场方程属 `OPEN`） |
 | **第二焦距 · 量子力学** | 单层坍缩前 `6-bit` 双帧 $(\mathbf{p}, \mathbf{n})$：`8` 静态照片 $\sqcup$ `56` 跳跃箭头 | 汇聚和 $\mathcal{A}(\psi,v)$；对合 $(\mathbf{Z}_{\mathrm{static}},\mathbf{X}_{\mathrm{jump}})$；捏合 $\Pi_{\mathrm{photo}}$ | 路径 $w=2,6$ 在终点 `1` 反相相消为 **`0`**、同相叠加为 **`2`**；$([\mathbf{Z}_{\mathrm{static}},\mathbf{X}_{\mathrm{jump}}]\lvert 0\rangle)_2=\mathbf{-2}$；$\Pi_{\mathrm{photo}}^2=\Pi_{\mathrm{photo}}$ 且 `11 = 9 + 2` | 并行跳跃路径干涉、$\mathbf{Z}_{\mathrm{static}}$ 与 $\mathbf{X}_{\mathrm{jump}}$ 不可共对角化与照片报告坍缩（`MODEL`；连续复 $U(1)$ 相位与玻恩测度属 `OPEN`） |
 | **第三焦距 · 自指宇宙** | 全视场 `12-bit` 正交双切片：`6 + 6` 嵌套齿轮 $\equiv$ `4 + 4 + 4` 三门电路表 | $\Sigma_{6,6}$；$\Sigma_{4,4,4}$；同像门求值 $\gamma_4$ 与自电路映射 $\Gamma_{12}$ | $64^2=16^3=\mathbf{4096}$；$t=6,7,10,5$ 对应异或／与非／保持／取反；$h_{\mathrm{AAA}}=2730=\mathtt{0xAAA}$ 配 $(42,42)$ 与 $(10,10,10)$ 重现外层当前帧 **`(1,1,1)`** | 零外部模拟器的数据即电路同像自驱动闭环（`MODEL`；多胞异步网络自电路重整稳定性属 `OPEN`） |
+
+::: {.viz src="pure-binary-three-focal-lengths-gr-qm-selfref-sandbox" preset="three-focal-lengths-pure-binary-synthesis-matrix" height="500"}
+三个焦距对读：把第一焦距（广义相对论 `3-bit` 可见像素加 `9-bit` 腹内负载与基准预算 `10` 下的 `10 : 1` 掉帧偏折）、第二焦距（量子力学 `6-bit` `64 = 8 + 56` 并行跳跃箭头干涉、非对易与幂等照片捏合）及第三焦距（自指宇宙 `12-bit` `6 + 6` 与 `4 + 4 + 4` 正交双切片及 `2730`［`0xAAA`］同像自电路）并列于同一枚 `4096` 态开关盒总览盘，严格区分十通道有限算术核验（`NUM`）、三焦距诠释综合（`MODEL`）与连续统场方程、复相位玻恩测度及多胞重整极限的开放边界（`OPEN`）。
+:::
 
 ---
 
@@ -163,7 +185,7 @@ $$
 :::
 
 ::: {.remark #rem-ch39-pure-binary-three-focal-lengths-epistemic-boundary title="广义相对论光学度规、量子非对易路径干涉与投影退相干及布尔电路—自繁殖自动机—万物源于比特文献归属与三层认识论封账"}
-作为第三十九章暨全书正文的纯二进制终极合龙节，本节对应原始命题总账 **[A210](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-219`），正文不包含任何形式化证明声明或计算机程序代码清单，严格按以下三层认识论边界封账：
+作为第三十九章三焦距纯二进制合龙节（紧邻全章终节[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)），本节对应原始命题总账 **[A210](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-219`），正文不包含任何形式化证明声明或计算机程序代码清单，严格按以下三层认识论边界封账：
 
 1. **十通道零浮点纯二进制精确算术总账（`手工推导` / `NUM`）**：$(\pi_{\mathrm{pix}}, \eta_9)$ 的 `4096 / 4096` 无损双射、每像素 `512` 种微态在十档负载水平 $\ell \in \{0,\dots,9\}$ 上的二项式分布 $\binom{9}{\ell}$、同像素 $(1,1,1)$ 下 `4032` 与 `2751` 在基准预算 $B = 10$ 下的 `10 : 1` 掉帧比与 `9` 帧滞后、`64 = 8 + 56` 照片—箭头剖分、$w = 2, 6$ 双路径带号相消 `0` 与相长 `2`、$\mathbf{Z}_{\mathrm{static}}$ 与 $\mathbf{X}_{\mathrm{jump}}$ 在 `16` 枚跨界基态上的非零对易子 $([\mathbf{Z}_{\mathrm{static}},\mathbf{X}_{\mathrm{jump}}]\lvert 0\rangle)_2 = -2$、$\Pi_{\mathrm{photo}}^2 = \Pi_{\mathrm{photo}}$ 勾股分解 `11 = 9 + 2`、以及 `12-bit` `6 + 6 ≡ 4 + 4 + 4` 双切片在 $h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$、$h_{555} = 1365 = \mathtt{0x555}$ 与 $h_{777} = 1911 = \mathtt{0x777}$ 上的同像门求值（[@ex-ch39-pure-binary-three-focal-lengths-ten-channel-audit]），全部由有限整数与布尔算术完备核实；
 2. **外部经典物理、量子基础与计算理论文献归属（`文献结果`）**：引力钟慢偏折与等效光学折射率度规归属 A. Einstein（*Sitzungsber. Preuss. Akad. Wiss.*, 844, 1915；*Ann. Phys.* 49, 769, 1916）与 W. Gordon（*Ann. Phys.* 72, 421, 1923）；非对易矩阵可观测量、时空历史路径求和干涉、选言投影更新与环境诱导指针基退相干归属 W. Heisenberg（*Z. Phys.* 33, 879, 1925；43, 172, 1927）、R. P. Feynman（*Rev. Mod. Phys.* 20, 367, 1948）、G. Lüders（*Ann. Phys.* 443, 322, 1951）与 W. H. Zurek（*Rev. Mod. Phys.* 75, 715, 2003）；通用与非门谢弗竖线、继电器开关布尔代数、存储程序与自繁殖自动机、无外部时钟关系条件演化及“万物源于比特”（*It from Bit*）纲领分别归属 H. M. Sheffer（*Trans. Amer. Math. Soc.* 14, 481, 1913）、C. E. Shannon（*Trans. AIEE* 57, 713, 1938）、J. von Neumann（*EDVAC Report*, 1945；*Theory of Self-Reproducing Automata*, 1966）、D. N. Page & W. K. Wootters（*Phys. Rev. D* 27, 2885, 1983）与 J. A. Wheeler（in *Complexity, Entropy, and the Physics of Information*, 1990）；
@@ -178,4 +200,10 @@ $$
 - **量子力学（`6-bit` 坍缩前并行跳跃箭头与幂等摘要捏合）**：推开半层看清 `6` 比特过去—现在配对时，`56` 支跨角跳跃箭头并行干涉，$\mathbf{X}_{\mathrm{jump}}$ 与 $\mathbf{Z}_{\mathrm{static}}$ 两个可观测量严格非对易（在 `16` 枚静态—跳跃跨界基态上对易子非零），强索 `3-bit` 静态照片报告即触发幂等勾股捏合 $\Pi_{\mathrm{photo}}$；
 - **自指宇宙（`12-bit` `6 + 6 ≡ 4 + 4 + 4` 双切片与 `0xAAA` 同像自驱动闭环）**：看清全部 `12` 个比特既是 `6 + 6` 双层动作齿轮又是 `4 + 4 + 4` 三张二元门真值表时，在双喉枢纽 $h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$（配对双层喉坐标 $(42,42)$）处，三枚直通保持门 $(10,10,10)$ 无需任何外部造物模拟器即原位重现其自身的外层 `3-bit` 当前空间帧 $(1,1,1)$（$\Gamma_{12}(2730) = (1,1,1) = \pi_{\mathrm{pix}}(2730)$）！
 
-掌心这枚 `12-bit` 开关盒的最后一道二元外壳已然透明洞开——全书三十九章正文的全部推演在此圆满礼成，现在让我们轻轻放下所有有限投影的球面与图卡，迈入回望整座十部曲星空的总跋诗篇：**[终章 在所有的球之外](coda.md)**！
+掌心这枚 `12-bit` 开关盒的三焦距二元结构已然透明洞开——紧接着在第三十九章终节**[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)**中，我们将见证单比特对称破缺如何在这枚开关盒内自发点燃 `15` 拍手性光波、闭合成“光即波、波即时间、时间即观察者、观察者自指”的同一环并以六十四节点处处中心的因陀罗网规范齐性正式迈入**[终章 在所有的球之外](coda.md)**！
+
+<a id="focal-12bit-full-lab"></a>
+
+::: {.viz src="pure-binary-three-focal-lengths-gr-qm-selfref-sandbox" height="620"}
+同一枚 `12-bit` 纯二进制开关盒三焦距统一完整实验室（`OMEGA//FOCAL-12BIT`）：自由拨动 `12` 个布尔开关，在第一焦距（`3-bit` 可见像素加 `512` 种 `9-bit` 腹内负载微态与 `4032` 对比 `2751` 的 `10 : 1` 差速掉帧偏折）、第二焦距（`6-bit` `64 = 8 + 56` 跳跃箭头双路径带号干涉、非对易对合与 `11 = 9 + 2` 幂等照片捏合）及第三焦距（`12-bit` `6 + 6` 齿轮配 `4 + 4 + 4` 布尔门真值表与 `2730`［`0xAAA`］同像自电路）之间无缝切换（`NUM` / `MODEL`，连续统极限保持 `OPEN`）。
+:::
