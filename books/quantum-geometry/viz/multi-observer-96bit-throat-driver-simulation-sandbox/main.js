@@ -133,6 +133,7 @@ const presets = {
   },
 };
 let card, tick, world, solo, pair, history, ctrls, dual, selected, mode, raw, target, verdict;
+let sweepEvidence;
 const seed = () => card === LAB ? arbitraryWorld : vacuum;
 const binary = (n, size) => n.toString(2).padStart(size, '0');
 const hex = n => '0x' + n.toString(16).toUpperCase().padStart(2, '0');
@@ -168,6 +169,7 @@ function advance(forward) {
   tick += forward ? 1 : -1;
 }
 function recovery() {
+  if (card === INTENT) return null;
   if (card === DRIVER) {
     const back = history.reduceRight((v, command) => movePair(v, command, false), pair);
     return matchedBits(back, initialPair);
@@ -219,7 +221,7 @@ function render() {
   if (card === CONE) {
     const wave = [L('真空', 'Vacuum'), L('喉口已变，边界未变', 'Throat changed, boundary unchanged'),
       'Alice · 0', '{1, 2, 4}', '{3, 5, 6} → ' + [3, 5, 6].map(i => ns[i]).join(', '), 'Bob · 7'];
-    report('Δ₀ = 22 · ' + wave[tick], hex(mask(world)) + '   Alice ' + ns[0] + '   Bob ' + ns[7],
+    report('t=1 Δ₀=22 · t>1 Δ₀=0 · ' + wave[tick], hex(mask(world)) + '   Alice ' + ns[0] + '   Bob ' + ns[7],
       [['cy', L('信号', 'Signal')], ['vi', L('静默', 'Quiet')], ['mg', 'Bob']],
       [[inverse, recovery() + ' / 96'], ['Alice · 0 ' + point(0), ns[0]], ['Bob · 7 ' + point(7), ns[7]],
         [L('爱丽丝的喉口', 'Alice’s throat'), binary(throat6(world[0]), 6)], [vector, ns.join(' ')]],
@@ -229,7 +231,7 @@ function render() {
     text('verdict', verdict === 'past' ? L('因果锁拦截 · past′ 必须等于 now', 'Causal lock blocked the write · past′ must equal now') :
       verdict === 'now' ? L('边界锁拦截 · 当拍输出已定', 'Boundary lock blocked the write · output already fixed') :
       L('仅本地喉口可写，每拍最多一条棱。', 'Only the local port accepts input. Signals travel at most one edge per tick.'));
-    report(dual ? 'Δ = (2, 2, 0, …)' : 'Δ = (2, 0, 0, …)', 'Alice   ' + a + ' ⊕ ' + b + ' = ' + (a ^ b),
+    report('t=1 Δ=(2, ' + (dual ? 2 : 0) + ') · t>1 Δ=(0, 0)', 'Alice   ' + a + ' ⊕ ' + b + ' = ' + (a ^ b),
       [['cy', 'Alice'], ['mg', L('他者偏转', 'Other')], ['vi', L('静默', 'Quiet')]],
       [[L('他者引起的差异', 'Deflection from Bob'), a ^ b], ['Alice', a], ['Alice + Bob', b], [vector, ns.join(' ')]],
       L('两次实验都读取 0 号。鲍勃只向 1 号喉口输入 2。', 'Both readings are at node 0. Bob injects 2 only at node 1.'));
@@ -266,11 +268,15 @@ function render() {
     text('ctrlValue', ctrls[selected] + ' · ' + binary(ctrls[selected], 6));
     $('ctrl').value = ctrls[selected];
     const same = matchedBits(world, arbitraryWorld);
-    report('H' + selected + ' = ' + binary(world[selected], 12), L('逆演', 'Inverse') + '   ' + recovery() + ' / 96',
+    const recovered = (sweepEvidence?.verified ?? recovery()) + ' / 96';
+    const result = sweepEvidence ? '0 → ' + config.max + ' → 0   ·   ' : L('逆演', 'Inverse') + '   ';
+    const detail = sweepEvidence ? count() + ' ' + config.max + ' · ' + sweepEvidence.words.join(' ') + ' · ' + recovered :
+      L('控制码从下一步生效。', 'Control changes take effect on the next step.');
+    report('H' + selected + ' = ' + binary(world[selected], 12), result + recovered,
       [['cy', L('相同', 'Same')], ['mg', L('不同', 'Different')], ['am', L('节点', 'Node')]],
-      [[L('当前与初态相同', 'Bits matching the seed now'), same + ' / 96'], [inverse, recovery() + ' / 96'],
+      [[L('当前与初态相同', 'Bits matching the seed now'), same + ' / 96'], [inverse, recovered],
         [L('八个控制码', 'Eight controls'), ctrls.join(' ')], [L('八个字', 'Eight words'), world.join(' ')]],
-      L('控制码从下一步生效。', 'Control changes take effect on the next step.'));
+      detail);
   }
   paint();
 }
@@ -453,21 +459,42 @@ function stageVisible() {
   const r = stage.getBoundingClientRect();
   return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
 }
-if (!TRV.embed && window.IntersectionObserver) {
-  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
-}
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// A book iframe can be outside the parent viewport even when its own stage fills it.
+let inView = !TRV.embed || !window.IntersectionObserver;
+let playOnEntry = false;
 const discreteTick = Math.round;
 function update(t) {
+  playOnEntry = false;
   const next = discreteTick(t);
   if (!clock.playing && t !== next) clock.set(next, true);
   $('tick').value = next;
   if (tick === next) return;
+  sweepEvidence = null;
   while (tick !== next) advance(tick < next);
   verdict = '';
   render();
 }
 const clock = kit.clock({ play: $('play'), label: $('tau'), range: $('tick'), rangeStep: 1, max: 5, rate: 1.5, keys: false,
   format: (t, max) => discreteTick(t) + ' <small>/ ' + max + '</small>', onChange: update });
+if (window.IntersectionObserver) {
+  new IntersectionObserver(entries => {
+    inView = entries.at(-1).isIntersecting;
+    if (inView) {
+      if (!TRV.embed) paint();
+      if (playOnEntry && !reducedMotion.matches) clock.play();
+    } else if (clock.playing) {
+      clock.pause();
+      playOnEntry = clock.t < clock.max && !TRV.still && !reducedMotion.matches;
+    }
+  }).observe(stage);
+}
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) {
+    playOnEntry = false;
+    clock.pause();
+  }
+});
 function seek(t) {
   clock.pause();
   clock.set(t);
@@ -487,6 +514,8 @@ const cards = kit.cards($('presets'), {
   noteEl: $('presetNote'), tour: $('tour'),
   onPick(id) {
     clock.pause();
+    playOnEntry = false;
+    sweepEvidence = null;
     card = id;
     tick = 0;
     world = seed().slice();
@@ -522,12 +551,15 @@ const cards = kit.cards($('presets'), {
     }));
     $('dial').max = config.max;
     clock.setMax(config.max, true);
-    const autoplay = TRV.figure && opening && !TRV.still;
-    const start = autoplay ? 0 : config.still;
-    clock.set(start, true);
-    if (start) update(start);
-    else render();
-    if (autoplay) kit.autoplay(clock, stage);
+    if (TRV.still || reducedMotion.matches) {
+      clock.set(config.still, true);
+      update(config.still);
+    } else {
+      clock.set(0, true);
+      render();
+      if (inView && stageVisible()) clock.play();
+      else playOnEntry = true;
+    }
     opening = false;
   },
 });
@@ -550,6 +582,8 @@ for (const field of ['past', 'now']) {
 }
 function setMode(value) {
   clock.pause();
+  playOnEntry = false;
+  sweepEvidence = null;
   mode = value;
   render();
 }
@@ -566,16 +600,19 @@ function selectNode(i) {
   render();
 }
 $('node').onchange = e => selectNode(+e.target.value);
-$('ctrl').oninput = e => { ctrls[selected] = +e.target.value; render(); };
+$('ctrl').oninput = e => {
+  ctrls[selected] = +e.target.value;
+  sweepEvidence = null;
+  render();
+};
 $('sweep').onclick = () => {
   seek(0);
   const initial = world.slice();
   seek(presets[LAB].max);
-  const midpoint = count() + ' ' + tick + ' · ' + world.join(' ');
+  const words = world.slice();
   seek(0);
-  const verified = matchedBits(world, initial);
-  text('detail', midpoint + ' · ' + verified + ' / 96');
-  text('stageResult', '0 → 16 → 0   ·   ' + verified + ' / 96');
+  sweepEvidence = { words, verified: matchedBits(world, initial) };
+  render();
 };
 
 let drag, pointer;
@@ -643,7 +680,8 @@ window.MULTI96_DEBUG = Object.freeze({
   pack12, stepCell, swapXY3, swapYZ3, rotL3, neighborFluxNow3, neighborFluxFromPast3, stepCubeWorld8, invertCubeWorld8,
   compileIntentMinTax, stepCoupled2Layer, invertCoupled2Layer, guard,
   get state() {
+    const recoveredBits = recovery();
     return structuredClone({ card, tick, t: clock.t, playing: clock.playing, world, solo, pair, mode, history,
-      selected, ctrls, dual, verdict, intent: intents[tick], recovered: recovery() });
+      selected, ctrls, dual, verdict, intent: intents[tick], recovered: recoveredBits, recoveredBits });
   },
 });

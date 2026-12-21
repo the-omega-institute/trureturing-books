@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
+import { session, stageFirstChecks, settle, until, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry', ID = 'multi-observer-96bit-throat-driver-simulation-sandbox';
 const ids = [
@@ -19,6 +19,7 @@ const vacuum = Array(8).fill(2688);
 const seed = [123, 2730, 4095, 42, 1024, 511, 3333, 77];
 const controls = [63, 42, 0, 17, 33, 5, 21, 9];
 const forward16 = [169, 1400, 51, 3542, 451, 1465, 2500, 1610];
+const stills = [5, 3, 7, 2, 8];
 
 // Independent bit columns in little-endian order. Compute parity by addition
 // and route each wire from the neighboring boundary before packing any words.
@@ -50,6 +51,20 @@ function nested([a, b], ext) {
   return [cell(a, ext, Math.floor(s / 64) ^ 42), s];
 }
 const card = i => '[data-preset="' + ids[i] + '"]';
+function checkStill(name, s, i) {
+  eq(name, [s.card, s.playing, s.t, s.tick], [ids[i], false, stills[i], stills[i]]);
+}
+async function checkPlayback(p, selector, i) {
+  // Sample the real click after kit.cards handles it, before the next animation frame.
+  await p.evaluate(() => window.addEventListener('click', () => {
+    const { card, playing, t, tick } = MULTI96_DEBUG.state;
+    window.selection = [card, playing, t, tick];
+  }, { once: true }));
+  await p.click(selector);
+  const start = await p.evaluate(() => window.selection);
+  eq('selection starts immediately ' + ids[i], start, [ids[i], true, 0, 0]);
+  if (start?.[1]) check('selection advances ' + ids[i], await until(p, () => MULTI96_DEBUG.state.tick > 0));
+}
 async function act(action) {
   await action;
   await settle(page);
@@ -108,9 +123,10 @@ async function checkPosition(name, tick, worlds) {
     await page.innerText('#tau'), await page.innerText('#position'), await page.innerText('#stageTitle')],
     [false, tick, tick, worlds[tick], tick, tick, tick + ' / 5', tick + ' / 5', 'Across the diagonal · Tick ' + tick]);
 }
-async function offscreenPreset() {
+async function offscreenPreset(reducedMotion) {
+  const reduced = reducedMotion === 'reduce';
   const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
-    viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
+    viewport: { width: 334, height: 500 }, reducedMotion
   });
   await settle(p);
   const preset = ids[1];
@@ -136,30 +152,36 @@ async function offscreenPreset() {
   await button.click();
   await settle(p);
   const selected = await state(p);
+  const expected = reduced ? stills[1] : 0;
   const retained = await snapshot();
   eq('Offscreen preset renders once and releases WebGL',
-    [selected.card, selected.tick, ...await renderer()], [preset, 3, true, true, 0, contexts + 1]);
+    [selected.card, selected.playing, selected.t, selected.tick, ...await renderer()],
+    [preset, false, expected, expected, true, true, 0, contexts + 1]);
   check('Offscreen preset replaces the retained image', retained !== before);
   await pixels(p, 'offscreen preset', '#cv');
-  await p.locator('#tick').evaluate(input => {
-    input.value = '2';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  await settle(p);
-  eq('Offscreen clock changes state without recreating WebGL',
-    [(await state(p)).tick, ...await renderer()], [2, true, true, 0, contexts + 1]);
+  if (reduced) {
+    await p.locator('#tick').evaluate(input => {
+      input.value = '2';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await settle(p);
+    eq('Offscreen clock changes state without recreating WebGL',
+      [(await state(p)).tick, ...await renderer()], [2, true, true, 0, contexts + 1]);
+  }
   await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
   check('Stage re-enters the viewport', await intersection());
   await settle(p);
   const resumed = await state(p);
   eq('One context resumes the latest preset and clock',
-    [resumed.card, resumed.tick, ...await renderer()], [preset, 2, false, false, 1, contexts + 2]);
+    [resumed.card, resumed.playing, ...await renderer()], [preset, !reduced, false, false, 1, contexts + 2]);
+  if (reduced) eq('Reduced motion preserves the manual seek', resumed.tick, 2);
+  else check('Re-entry advances the selected experiment', await until(p, () => MULTI96_DEBUG.state.tick > 0));
   // Replay the same preset in view without scrolling to its button, then park it by scrolling.
-  await button.evaluate(el => el.click());
+  await button.evaluate(el => { el.click(); TRV.kit.pause(); });
   await settle(p);
   await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
   check('Reference frame leaves the viewport', !(await intersection()));
-  check('Retained image matches the visible preset at tick 3', await snapshot() === retained);
+  check('Retained image matches the visible preset at tick ' + expected, await snapshot() === retained);
   await p.context().close();
 }
 
@@ -204,7 +226,30 @@ async function scrollDuringPreparation() {
 }
 
 await scrollDuringPreparation();
-await offscreenPreset();
+await offscreenPreset('reduce');
+await offscreenPreset('no-preference');
+// Capture the initial play event before page load or shader compilation can consume frames.
+await page.addInitScript(() => {
+  const observer = new MutationObserver(() => {
+    if (!window.MULTI96_DEBUG?.state.playing) return;
+    const { card, playing, t, tick } = MULTI96_DEBUG.state;
+    window.firstPlay = [card, playing, t, tick];
+    observer.disconnect();
+  });
+  observer.observe(document, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+});
+for (const prefix of ['?', '?embed=1&']) {
+  await T.goto(BOOK, ID, prefix + 'lang=en&preset=' + ids[1]);
+  await settle(page);
+  eq(prefix + 'initial selection', await page.evaluate(() => window.firstPlay), [ids[1], true, 0, 0]);
+  if ((await state(page)).playing) check(prefix + 'initial selection advances', await until(page, () => MULTI96_DEBUG.state.tick > 0));
+  if (prefix === '?') {
+    for (const i of range(5)) await checkPlayback(page, card(i), i);
+  } else {
+    await checkPlayback(page, '[data-tour="next"]', 2);
+    await checkPlayback(page, '[data-tour="prev"]', 1);
+  }
+}
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
 const modeLabels = {
@@ -290,7 +335,15 @@ for (const lang of ['zh', 'en']) {
   await click('#infoBtn');
   eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer #firewalls span:visible').allInnerTexts(), firewalls[lang]);
   const citations = ['Fredkin & Toffoli (1982)', 'Margolus (1984)', 'Landauer (1961)', 'Bennett (1973)', 'Lieb & Robinson (1972)'];
-  eq(lang + ' ARGUED lists only external literature', await page.innerText('#drawer .argued > div'), citations.join(' · '));
+  const argued = await page.innerText('#drawer .argued > div');
+  check(lang + ' ARGUED cites published results without Lean formalization',
+    argued.endsWith(citations.join(' · ')) && (lang === 'zh' ? /已发表的理论文献.*未用 Lean/ :
+      /published theoretical literature.*not formalized.*in Lean/).test(argued), argued);
+  const open = await page.innerText('#drawer .open');
+  check(lang + ' OPEN covers continuum, lattice scaling and scheduling',
+    (lang === 'zh' ? ['洛伦兹各向同性', 'N³', '面积律', '庞加莱回归', '异步调度', '双射'] :
+      ['Lorentz isotropy', 'N³', 'area law', 'Poincaré recurrence', 'asynchronous scheduling', 'bijection'])
+      .every(term => open.includes(term)), open);
   check(lang + ' causal calculation in NUM', (await page.innerText('#drawer .num')).includes(lang === 'zh' ? '第五拍' : 'Tick five'));
   await pixels(page, lang + ' drawer');
   await click('#closeInfo');
@@ -311,6 +364,7 @@ for (let t = 1; t <= 5; t++) {
   const s = await click('#step');
   worlds.push(nextWorld(worlds[t - 1], [t === 1 ? 22 : 0, 0, 0, 0, 0, 0, 0, 0]));
   eq('pulse at tick ' + t, s.world, worlds[t]);
+  check('one-tick impulse at node 0, viewed at ' + t, (await page.innerText('#caption')).startsWith('t=1 Δ₀=22 · t>1 Δ₀=0'));
   const n = s.world.map(now);
   const mask = ['0x00', '0x01', '0x17', '0x7F', '0xFF'][t-1];
   check('visible mask at ' + t, (await page.innerText('#stageResult')).startsWith(mask));
@@ -345,14 +399,16 @@ eq('no early disturbance at Alice', [now(concurrent.solo[0]), now(concurrent.wor
 const meet = await click('#step');
 eq('irreducible deflection at the intersection', [now(meet.solo[0]), now(meet.world[0])], [5, 7]);
 await click('[data-dual="0"]');
-check('solo controls', (await page.innerText('#caption')).includes('(2, 0'));
+eq('solo impulse then idle', await page.innerText('#caption'), 't=1 Δ=(2, 0) · t>1 Δ=(0, 0)');
 await click('[data-dual="1"]');
-check('concurrent controls', (await page.innerText('#caption')).includes('(2, 2'));
+eq('concurrent impulses then idle', await page.innerText('#caption'), 't=1 Δ=(2, 2) · t>1 Δ=(0, 0)');
 
 await click(card(2));
+await click('#rew');
 eq('clicking projected node 5 sets direction 5', (await pickNode(5)).tick, 5);
 for (const i of range(8)) {
   const s = await fill('#dial', i);
+  eq('kinematic target ' + i + ' has no world recovery', [s.recovered, s.recoveredBits], [null, null]);
   const cost = [0, 1, 1, 2, 1, 2, 2, 3][i], beats = [12, 6, 4, 3][cost];
   const expected = intent(2688, 0, 0, i);
   const { bestD, ...stats } = s.intent;
@@ -364,7 +420,8 @@ for (const i of range(8)) {
 }
 
 check('Non-vacuum example displayed', (await page.innerText('#detail')).includes('12 codes. Δ = 0 → 7 (cost 0), Δ = 42 → 4'));
-const coupled = await click(card(3));
+await click(card(3));
+const coupled = await fill('#tick', 2);
 eq('Two autonomous steps displace the parent', [coupled.pair, coupled.recovered], [[1400,4062],24]);
 async function checkDriver(p, name, lang) {
   const commands = lang === 'zh' ? '本拍指令 Δ = 21 · 下拍预览 Δ = 63' : 'applied Δ = 21 · next Δ = 63';
@@ -405,7 +462,11 @@ eq('clicking projected node 5 selects its control', [(await pickNode(5)).selecte
 eq('arbitrary seed and all controls', [initial.world, initial.ctrls], [seed, controls]);
 eq('independent sixteen-step world', range(16).reduce(w => nextWorld(w, controls), seed), forward16);
 eq('sweep returns to its seed', (await click('#sweep')).world, seed);
-check('sweep displays its actual turning point', (await page.innerText('#detail')).includes('Tick 16 · ' + forward16.join(' ')));
+for (const lang of ['zh', 'en']) {
+  await click('[data-lang-set="' + lang + '"]');
+  eq(lang + ' sweep survives language change', [await page.innerText('#detail'), await page.innerText('#stageResult')],
+    [(lang === 'zh' ? '拍' : 'Tick') + ' 16 · ' + forward16.join(' ') + ' · 96 / 96', '0 → 16 → 0   ·   96 / 96']);
+}
 const path = [seed];
 const changed = controls.slice();
 for (const i of range(16)) {
@@ -417,12 +478,15 @@ for (const i of range(16)) {
   path.push(nextWorld(path[i], changed));
   const s = await click('#step');
   eq('arbitrary forward ' + i, [s.world, s.recovered], [path[i + 1], 96]);
+  if (!i) eq('stepping clears the sweep', await page.innerText('#stageResult'), 'Inverse   96 / 96');
 }
 for (const i of range(16).reverse()) eq('inverse after control edits ' + i, (await click('#back')).world, path[i]);
 eq('full automatic sweep', (await click('#sweep')).world, seed);
 const edited16 = range(16).reduce(w => nextWorld(w, changed), seed);
 check('sweep uses edited inputs throughout', (await page.innerText('#detail')).includes('Tick 16 · ' + edited16.join(' ')));
 check('sweep reports its recovery', (await page.innerText('#detail')).includes('96 / 96'));
+await fill('#ctrl', controls[7]);
+eq('editing an input clears the sweep', await page.innerText('#detail'), 'Control changes take effect on the next step.');
 
 for (const i of range(5)) {
   await click(card(i));
@@ -543,11 +607,13 @@ async function measure(p) {
 for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [360, 740, false], [334, 500, true]]) {
   const p = await T.open(BOOK, ID, '?lang=en' + (embed ? '&embed=1&preset=' + ids[0] : ''), { viewport: { width, height } });
   await settle(p);
-  await p.locator('#play').evaluate(b => { if (b.getAttribute('aria-pressed') === 'true') b.click(); });
-  await settle(p);
   for (const i of range(5)) {
     if (embed && i) await p.click('[data-tour="next"]');
     if (!embed) await p.locator(card(i)).evaluate(b => b.click());
+    await p.locator('#tick').evaluate((input, n) => {
+      input.value = n;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, stills[i]);
     await settle(p);
     const m = await measure(p);
     check(width + 'px comparison buttons fit their own row ' + i, m.fits, JSON.stringify(m));
@@ -568,7 +634,7 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
   const p = await T.open(BOOK, ID, query,
     { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
   await settle(p);
-  await p.evaluate(() => TRV.kit.pause());
+  checkStill(lang + ' reduced-motion opening', await state(p), 0);
   eq(lang + ' cited figure', await p.evaluate(() => TRV.figure), true);
   eq(lang + ' visible figure stops', await p.locator(':root[data-embed][data-figure] #stops')
     .evaluate(el => [getComputedStyle(el).display, el.checkVisibility()]), ['flex', true]);
@@ -578,19 +644,19 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
     return state(p);
   };
   const stop = n => press('#stops [data-stop="' + n + '"]');
-  const next = () => press('[data-tour="next"]');
+  const next = async i => checkStill(lang + ' reduced-motion tour ' + i, await press('[data-tour="next"]'), i);
   eq(lang + ' arrival', (await stop(5)).world, worlds[5]);
   eq(lang + ' rewind', (await stop(1)).world, worlds[1]);
-  await next();
+  await next(1);
   for (const [n, delta] of [[2, 0], [3, 2]]) {
     const s = await stop(n);
     eq(lang + ' contact at ' + n, now(s.world[0]) ^ now(s.solo[0]), delta);
   }
-  await next();
+  await next(2);
   for (const [n, beats] of [[0, 12], [1, 6], [3, 4], [7, 3]]) {
     eq(lang + ' direction ' + n, (await stop(n)).intent.beats, beats);
   }
-  await next();
+  await next(3);
   await checkDriver(p, 'figure ' + lang, lang);
   let pair = (await press('#rew')).pair;
   for (const mode of ['A', 'B', 'C']) {
@@ -603,7 +669,7 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
     eq(lang + ' step ' + mode, stepped.pair, pair);
   }
   eq(lang + ' mixed rewind', (await press('#rew')).pair, [2688, 1361]);
-  await next();
+  await next(4);
   eq(lang + ' forward 16', (await stop(16)).world, forward16);
   eq(lang + ' reverse 16', (await stop(0)).world, seed);
   const swept = await press('#stops #sweep');
@@ -612,9 +678,10 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
   await pixels(p, lang + ' figure');
   await p.context().close();
 }
-const cover = await T.open(BOOK, ID, '?thumb=1&lang=zh', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+const cover = await T.open(BOOK, ID, '?thumb=1&lang=zh', { viewport: { width: 1280, height: 720 } });
 await cover.evaluate(() => window.TRV_THUMB());
 await settle(cover);
+checkStill('cover', await state(cover), 0);
 eq('cover resolution', await pixels(cover, 'cover'), [1280, 720]);
 await cover.context().close();
 for (const lang of ['zh', 'en']) for (const [i, preset] of ids.entries()) {
@@ -622,7 +689,7 @@ for (const lang of ['zh', 'en']) for (const [i, preset] of ids.entries()) {
   await pixels(still, lang + ' still ' + i);
   const s = await state(still);
   if (i === 3) await checkDriver(still, 'print ' + lang, lang);
-  eq('still frame ' + i, [s.tick, s.playing], [[5, 3, 7, 2, 8][i], false]);
+  checkStill(lang + ' still frame ' + i, s, i);
   const pair = nested(nested([2688, 1361], 0), 0);
   const witnesses = ['0xFF', '5 ⊕ 7 = 2', '= 3', '(' + pair.join(', ') + ')', '96 / 96'];
   const result = await still.innerText('#stage #stageResult:visible');
