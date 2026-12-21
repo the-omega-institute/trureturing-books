@@ -300,11 +300,13 @@ function audit({preset,t,u,v},L) {
   if (preset===cascade) {
     const {tuple:values,meridian,slice,sphere} = cayley(u,v);
     const [,,,D,R] = values;
+    const rows=[['A² + D² = R²',meridian+' = '+R*R],['B² + C² = D²',slice+' = '+D*D],
+      ['A² + B² + C² = R²',sphere+' = '+R*R]];
     return {hero:tuple(values),sub:'(u,v) = ('+u+','+v+') · '+L('终点','Endpoint')+' (A,B,C,D,R)\n'+tuple(values),
-      comparison:L('u → 截面圆 · v → 截面弧','u → slice circle · v → arc')+
+      comparison:(TRV.figure || TRV.shot ? rows.map(([key,val]) => key.replaceAll(' ','')+' · '+val).join('\n') :
+        L('u → 截面圆 · v → 截面弧','u → slice circle · v → arc'))+
         (TRV.shot ? '\n'+samples.map(pair => tuple(pair)+' → '+tuple(cayley(...pair).tuple)).join('\n') : ''),
-      rows:[['A² + D² = R²',meridian+' = '+R*R],['B² + C² = D²',slice+' = '+D*D],
-        ['A² + B² + C² = R²',sphere+' = '+R*R]],
+      rows,
       why:L('读数顺序为 (A, B, C, D, R)。终点 t = 1 的 P 坐标是 (A, B, C)/R；中途琥珀点沿图中的两段弧插值。','The tuple lists (A, B, C, D, R). At endpoint t = 1, P is (A, B, C)/R. During playback the amber point interpolates along the two displayed arcs.')};
   }
   if (preset===vector) {
@@ -390,12 +392,23 @@ function mount() {
     seek(1);
   }}));
   function seek(t) { clock.pause(); clock.set(t); }
+  let visible=true;
   const clock=kit.clock({
     range:$('lam'),play:$('play'),label:$('tau'),step:0.1,rate:0.22,
     format:t => looping(state.preset) ? 'N '+(Math.floor(t*100)/100).toFixed(2) :
       state.preset===morph ? 'λ '+t.toFixed(2) : Math.round(100*t)+'%',
-    onChange(t) { state.t=t; update(); }
+    onChange(t,player) {
+      if (!visible && player.playing) return player.pause();
+      state.t=t;
+      update();
+    }
   });
+  if (TRV.embed && !TRV.still && window.IntersectionObserver) {
+    new IntersectionObserver(entries => {
+      visible=entries.at(-1).intersectionRatio>=0.5;
+      if (!visible) clock.pause();
+    },{threshold:0.5}).observe(stage);
+  }
 
   // Scrub relative to the press. Several loop counts project onto the same point.
   function parameter() {

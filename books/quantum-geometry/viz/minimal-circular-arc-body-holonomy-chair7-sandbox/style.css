@@ -30,7 +30,7 @@
   .handle { width: 26px; height: 26px; }
   .stage .hud-tl { left: 12px; max-width: calc(100% - 24px); }
   #stageTitle { font-size: 13px; }
-  #stage .sub { font-size: 11px; }
+  #stage .sub { font-size: 11px; line-height: 1.2; }
   .stage .hud-tl { top: 8px; }
   .stage .hud-bl { bottom: 7px; }
   .stage .hud-bl { font-size: 11px; gap: 3px 10px; }

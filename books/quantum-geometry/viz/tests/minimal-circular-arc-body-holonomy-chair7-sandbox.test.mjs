@@ -142,6 +142,12 @@ async function narrow(T,lang,width) {
         await page.locator('#stageHandle').press(j ? 'ArrowRight' : 'Home');
         const visible=await page.innerText('#stageSub');
         assert.ok(visible.includes('('+u+','+v+')') && visible.includes('('+expected.join(', ')+')'),visible);
+        const [a,b,c,d,r]=expected;
+        assert.equal(await page.innerText('#comparison'),[
+          'A²+D²=R² · '+(a*a+d*d)+' = '+r*r,
+          'B²+C²=D² · '+(b*b+c*c)+' = '+d*d,
+          'A²+B²+C²=R² · '+(a*a+b*b+c*c)+' = '+r*r
+        ].join('\n'));
         await settle(page);
         const handle=page.locator('#stageHandle');
         const {x,y,width,height}=await handle.boundingBox();
@@ -203,12 +209,13 @@ async function embeddedPlayback(T) {
     await visible(false);
     const start=slider.valueAsNumber, before=sc.contexts;
     for (let frame=0;frame<12;frame++) await new Promise(requestAnimationFrame);
-    const result={before,after:sc.contexts,parked:sc.parked(),advanced:slider.valueAsNumber>start};
+    const result={before,after:sc.contexts,parked:sc.parked(),paused:slider.valueAsNumber===start &&
+      document.getElementById('play').getAttribute('aria-pressed')==='false'};
     sc.el.style.transform='';
     await visible(true);
     return result;
   });
-  assert.ok(counts.parked && counts.advanced && counts.after===counts.before,JSON.stringify(counts));
+  assert.ok(counts.parked && counts.paused && counts.after===counts.before,JSON.stringify(counts));
   await settle(page);
   assert.equal(await page.evaluate(() => TRV.solids[0].parked()),false);
   await page.context().close();
@@ -295,7 +302,7 @@ async function phoneAndStills(T,lang) {
     await citedReadouts(still,i);
     if (i===3) assert.match(await still.innerText('#comparison'),/q\^8 = \+4096 · \(1\+k\)\^8 = \+16/);
     if (i===1) assert.deepEqual((await still.innerText('#comparison')).split('\n'),[
-      lang==='en' ? 'u → slice circle · v → arc' : 'u → 截面圆 · v → 截面弧',
+      'A²+D²=R² · 2500 = 2500','B²+C²=D² · 1600 = 1600','A²+B²+C²=R² · 2500 = 2500',
       ...examples.map(([u,v,tuple]) => '('+u+', '+v+') → ('+tuple.join(', ')+')')]);
     if (lang==='en') assert.deepEqual(await cjkLeftovers(still),[]);
     assert.ok(await still.isHidden('#stageHandle'));
