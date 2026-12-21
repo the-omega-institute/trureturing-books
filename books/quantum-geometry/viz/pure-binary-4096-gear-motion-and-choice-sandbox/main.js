@@ -57,9 +57,10 @@ function gear(frame, turns) {
   return { frame, slots, turns, remainder, step: frame % slots, gcd: gcd(frame, slots),
     child: (2 * remainder) % slots };
 }
-function agentsAt(depth) {
-  return [[42,0,0], [43,0,0], [42,1,0]].map(words => ({ shell: 5, layers: words.slice(0,depth) }));
-}
+const presetsABC = [[42,0,0], [43,0,0], [42,1,0]];
+let memories = presetsABC.map(words => words.slice());
+let layer = 1;
+const foldedWord = layers => layers.reduce((acc, u) => acc ^ u, 42);
 function popcnt(word) {
   let count = 0;
   for (; word; word >>>= 1) count += word & 1;
@@ -68,8 +69,7 @@ function popcnt(word) {
 const crossroads = (shell, input) => (popcnt(shell) + popcnt(input)) % 2 === 0;
 function agentDeterministicChoice({ shell, layers }, input) {
   if (!crossroads(shell, input)) return Boolean(popcnt(shell) % 2);
-  const word = layers.reduce((acc, u) => acc ^ u, 42);
-  return Boolean(popcnt(word) % 2);
+  return Boolean(popcnt(foldedWord(layers)) % 2);
 }
 function reflectiveActAgainstDemon(ownChoice, disclosedPred) {
   return disclosedPred === null ? ownChoice : !disclosedPred;
@@ -100,16 +100,8 @@ let selectedEdge = 0;
 let card = FOLD, h = 42 * 64 + 27, motion = false, seed = 0, size = 8, k = 2, push = 5, reveal = true;
 const paint = kit.painter(draw, [stage, $('track'), $('legend'), stage.querySelector('.hud-tl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-// kit.cards calls refresh even after the deck has scrolled the stage away.
-// Use normal painting so the embed observer retains control of WebGL.
-function stageVisible() {
-  const r = stage.getBoundingClientRect();
-  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-}
-sc.refresh = () => { if (stageVisible()) paint(); };
-if (!TRV.embed && window.IntersectionObserver) {
-  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
-}
+// Offscreen controls may request a repaint, but only the embed observer may reacquire WebGL.
+if (TRV.embed) sc.refresh = paint;
 const clock = kit.clock({ range: $('tick'), label: $('time'), play: $('play'), step: 1, rangeStep: 1,
   max: 3, format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>', onChange: paint });
 const tick = () => Math.round(clock.t);
@@ -131,8 +123,8 @@ function state() {
     }
     case CASCADE: return { ...base, ...gear(size, t) };
     case CHOICE: {
-      const agents = agentsAt(k);
-      return { ...base, k, push, agents, volume: 512 ** k, balanced: crossroads(agents[t].shell, push),
+      const agents = memories.map(words => ({ shell: 5, layers: words.slice(0,k) }));
+      return { ...base, k, push, agents, layer, layers: agents[t].layers, volume: 512 ** k, balanced: crossroads(agents[t].shell, push),
         choices: agents.map(a => agentDeterministicChoice(a, push)) };
     }
     case SHIELD: return { ...base, reveal, ...experiment(t, reveal), refuted };
@@ -150,8 +142,9 @@ const cube = corners.map(i => bits(i).map(x => 2 * x - 1));
 const faces = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]];
 function layout(points) {
   const hud = stage.querySelector('.hud-tl');
-  const top = TRV.thumbMode ? 0 : Math.max(hud.offsetTop + hud.offsetHeight, $('reset').parentElement.offsetTop + $('reset').offsetHeight) + 6;
-  const bottom = TRV.thumbMode ? sc.H : $('legend').offsetTop - 6;
+  const gutter = TRV.thumbMode ? 0 : 6;
+  const top = TRV.thumbMode ? 0 : Math.max(hud.offsetTop + hud.offsetHeight, $('reset').parentElement.offsetTop + $('reset').offsetHeight) + gutter;
+  const bottom = TRV.thumbMode ? sc.H : $('legend').offsetTop - gutter;
   stage.style.setProperty('--inset-top', top + 'px');
   stage.style.setProperty('--inset-bottom', (sc.H - bottom) + 'px');
   const projected = points.map(sc.p);
@@ -160,7 +153,7 @@ function layout(points) {
     return [Math.min(...values), Math.max(...values)];
   };
   const [left, right] = extent(0), [up, down] = extent(1);
-  const pad = Math.min(24, (bottom - top) * .1);
+  const pad = Math.min(24, (bottom - top) * (card === FOLD || card === SHIELD ? .08 : .1));
   const factor = Math.min((sc.W - 2 * pad) / (right - left), (bottom - top - 2 * pad) / (down - up)) * sc.cam.zoom;
   const shift = [[1,0,0],[0,1,0],[0,0,1]].map(axis => {
     const [x, y] = sc.p(axis);
@@ -179,10 +172,12 @@ function layout(points) {
     sc.poly(key, { vertices, faces }, { color, alpha, edges: P.ink });
   }
   function select(v) {
-    bead('selection', v, P.amber, .063);
+    // Orange keeps antialiased edges against blue out of the green range.
+    sc.bead(at(v), { key:'selection', color:P.orange, glow:0, r:px * .063 });
     const [x, y] = sc.p(at(v));
-    handle.style.left = kit.clamp(x, 22, sc.W - 22) + 'px';
-    handle.style.top = kit.clamp(y, top + 22, bottom - 22) + 'px';
+    const margin = handle.offsetWidth / 2 + 2;
+    handle.style.left = kit.clamp(x, margin, sc.W - margin) + 'px';
+    handle.style.top = kit.clamp(y, top + margin - gutter, bottom - margin + gutter) + 'px';
   }
   return { at, bead, line, arrow, block, select };
 }
@@ -194,7 +189,7 @@ function wheel(g, key, n, r, z, phase, color, active = -1) {
   for (let i = 0; i < n; i++) {
     const angle = t => phase + tau * (i + t) / n;
     const shape = [[-.49,.69],[-.49,.86],[-.31,.86],[-.23,1],[.23,1],[.31,.86],[.49,.86],[.49,.69]];
-    const tone = i === active ? P.amber : color;
+    const tone = i === active ? P.orange : color;
     const base = vertices.length;
     for (const sign of [-1, 1]) for (const [t, radius] of shape) {
       vertices.push(g.at(polar(r * radius, angle(t), z + sign * r * .052)));
@@ -228,7 +223,7 @@ function drawFold(s) {
       g.arrow(add(mix(a,b,.13),offset), add(mix(a,b,.85),offset), P.violet, 1.35, .6);
     }
     const [past, now] = s.outer;
-    if (past !== now) g.arrow(mix(pts[past],pts[now],.08),mix(pts[past],pts[now],.91), P.amber, 4);
+    if (past !== now) g.arrow(mix(pts[past],pts[now],.08),mix(pts[past],pts[now],.91), P.orange, 4);
   }
   if (s.stage === 2) {
     wheel(g,'outer', 12, .82, .15, tau * (h >> 6) / 64, P.blue);
@@ -243,7 +238,7 @@ function drawFold(s) {
   }
   pts.forEach((p, i) => {
     if (s.stage === 3) {
-      g.block('parent' + i, p, [.21,.21,.21], i === s.parent ? P.amber : P.blue, i === s.parent ? 1 : .54);
+      g.block('parent' + i, p, [.21,.21,.21], i === s.parent ? P.orange : P.blue, i === s.parent ? 1 : .54);
       g.arrow(scale(p,.2),scale(p,.65), P.violet);
     } else g.bead('corner' + i, p, P.blue, s.stage === 2 ? .055 : .095);
   });
@@ -387,6 +382,7 @@ function readouts(s) {
   $('selection').value = s.t;
   if (card === FOLD) {
     steps.set(s.stage,true);
+    samples.set(s.h,true);
     if (document.activeElement !== $('word')) $('word').value = s.h;
     $('micro').value = s.h;
     for (const button of $('bits').children) {
@@ -410,6 +406,7 @@ function readouts(s) {
     return [L('哪几条棱通电？','Which edges carry current?'),s.switches];
   }
   if (card === FREEZE) {
+    cornerControl.set(s.t,true);
     const count = s.staticSolutions.length + ' / ' + corners.length;
     const transition = path(s.source.map(tuple));
     const loops = s.orbits.map(o => [...o,o[0]].join('→'));
@@ -425,7 +422,7 @@ function readouts(s) {
     return ['(¬z, x, y) · T⁶',seq(7).map(i => iterRing3(seed,i))];
   }
   if (card === CASCADE) {
-    const pairName = s.frame+' ∶ '+s.slots;
+    const pairName = s.slots+' ∶ '+s.frame;
     display(L('圈数','Turns'),s.turns,pairName+' · '+L('余数','Remainder')+' '+s.remainder,
       '('+s.frame+' × '+s.turns+') mod '+s.slots+' = '+s.remainder,
       [['cy',L('外框','Frame')],['vi',s.frame === 8 ? 'Chair7' : '3 × 21'],['mg',L('喉道 42','Throat 42')]],
@@ -435,15 +432,24 @@ function readouts(s) {
     return [L('余数如何循环？','How does the slot repeat?'),seq(s.slots+1).map(i => gear(size,i).remainder)];
   }
   if (card === CHOICE) {
-    agentsControl.set(s.t,true);
     const decision = s.choices[s.t], a = s.agents[s.t];
-    const agentLabels = s.agents.map(({ layers },i) => 'ABC'[i]+' ('+layers.join(', ')+')');
-    for (const b of $('agents').children) b.textContent = agentLabels[b.dataset.agent];
+    const edited = i => memories[i].some((u,r) => u !== presetsABC[i][r]);
+    agentsControl.set(edited(s.t) ? null : s.t,true);
+    layerControl.set(layer,true);
+    for (const b of $('layers').children) b.hidden = +b.dataset.layer > k;
+    for (const b of $('memoryBits').children) {
+      const bit = +b.dataset.memoryBit;
+      b.setAttribute('aria-pressed', String(Boolean(s.layers[layer-1] & (1 << bit))));
+      b.setAttribute('aria-label', 'u' + '¹²³'[layer-1] + ' · b' + bit);
+    }
+    const agentLabels = s.agents.map(({ layers },i) => 'ABC'[i]+(edited(i) ? '*' : '')+'('+layers.join(',')+')');
     const label = agentLabels[s.t];
+    const rule = s.balanced ? '42 ⊕ '+s.layers.join(' ⊕ ')+' = '+foldedWord(s.layers) : L('外壳','Shell')+' (1,0,1)';
+    const action = Number(decision)+' ('+direction(decision)+')';
     display('K = '+k,label,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
-      label+' → '+direction(decision),
+      rule+' → '+action,
       agentLabels.map((name,i) => [['cy','mg','vi'][i],name]),
-      [[L('行动','Action'),direction(decision)], [L('外壳','Shell'),tuple(a.shell)],
+      [[L('行动','Action'),action], [L('外壳','Shell'),tuple(a.shell)],
         [L('输入','Input'),tuple(push)],['('+popcnt(a.shell)+' + '+popcnt(push)+') mod 2',Number(!s.balanced)],
         ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
       s.balanced ? '42 ⊕ '+a.layers.join(' ⊕ ')+L(' 的 1 的个数决定方向。偶数向左，奇数向右。',' determines the turn. Count the ones. Even goes left, odd goes right.') :
@@ -466,11 +472,10 @@ function draw() {
   const s = state();
   const [question, data] = readouts(s);
   show('question', question);
-  if (stageVisible()) {
-    sc.begin();
-    ({ [FOLD]:drawFold, [FREEZE]:drawFreeze, [CASCADE]:drawCascade, [CHOICE]:drawChoice, [SHIELD]:drawShield })[card](s);
-    sc.end();
-  }
+  // After async shader preparation, end() renders the retained frame and parks an offscreen context.
+  sc.begin();
+  ({ [FOLD]:drawFold, [FREEZE]:drawFreeze, [CASCADE]:drawCascade, [CHOICE]:drawChoice, [SHIELD]:drawShield })[card](s);
+  sc.end();
   if (!$('track').clientWidth) return;
   const ctx = $('track').getContext('2d'), w = $('track').clientWidth, height = $('track').clientHeight;
   $('track').width = w * 2;
@@ -488,9 +493,12 @@ function draw() {
 }
 
 const steps = kit.chips($('steps'),'step',v => seek(+v));
+const samples = kit.chips($('samples'),'h',v => { h = +v; seek(tick()); });
+const cornerControl = kit.chips($('corners'),'corner',v => seek(+v));
 const motions = kit.chips($('motion'),'motion',v => {
   motion = Boolean(+v);
   $('seeds').hidden = !motion;
+  $('corners').hidden = motion;
   clock.setMax(motion ? 6 : 7,true);
   seek(0);
 });
@@ -500,25 +508,45 @@ const pairs = kit.chips($('pairs'),'size',v => {
   clock.setMax(size-1,true);
   seek(0);
 });
-const depths = kit.chips($('depths'),'k',v => { k = +v; paint(); });
-const pushes = kit.chips($('pushes'),'push',v => { push = +v; paint(); });
-const agentsControl = kit.chips($('agents'),'agent',v => seek(+v));
-const disclosure = kit.chips($('disclosure'),'reveal',v => { reveal = Boolean(+v); paint(); });
+const depths = kit.chips($('depths'),'k',v => { k = +v; layer = Math.min(layer,k); seek(tick()); });
+const pushes = kit.chips($('pushes'),'push',v => { push = +v; seek(tick()); });
+const layerControl = kit.chips($('layers'),'layer',v => { layer = +v; seek(tick()); });
+const agentsControl = kit.chips($('agents'),'agent',v => {
+  memories[v] = presetsABC[v].slice();
+  seek(+v);
+});
+const disclosure = kit.chips($('disclosure'),'reveal',v => { reveal = Boolean(+v); seek(tick()); });
 const cases = kit.chips($('cases'),'case',v => seek(+v));
-for (const i of seq(12).reverse()) {
+function chip(group, key, i, label) {
   const button = document.createElement('button');
   button.className = 'chip';
-  button.dataset.bit = i;
+  button.dataset[key] = i;
+  button.textContent = label;
+  $(group).append(button);
+  return button;
+}
+for (const i of corners) chip('corners','corner',i,i);
+presetsABC.forEach(([u,v],i) => chip('agents','agent',i,'ABC'[i]+'('+u+','+v+')'));
+for (const bit of seq(9)) {
+  chip('memoryBits','memoryBit',bit,'b'+bit).onclick = () => {
+    const layers = memories[tick()];
+    layers[layer-1] ^= 1 << bit;
+    seek(tick());
+    paint.now();
+  };
+}
+for (const i of seq(12).reverse()) {
+  const button = chip('bits','bit',i,'');
   button.onclick = () => { selectedEdge = i; h ^= 1 << i; seek(2); };
-  $('bits').append(button);
 }
 $('micro').oninput = $('word').oninput = e => {
-  if (e.target.validity.valid && e.target.value !== '') {
-    h = e.target.valueAsNumber;
+  if (Number.isFinite(e.target.valueAsNumber)) {
+    h = kit.clamp(Math.round(e.target.valueAsNumber),0,4095);
     seek(tick());
   }
 };
 $('word').onblur = () => { $('word').value = h; };
+$('word').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 $('selection').oninput = e => seek(+e.target.value);
 $('prev').onclick = () => seek(tick()-1);
 $('next').onclick = () => seek(tick()+1);
@@ -588,10 +616,16 @@ const cards = kit.cards($('presets'), {
   onPick(id) {
     card = id;
     const p = presets[id];
+    $('microstate').hidden = id !== FOLD;
     for (const spec of Object.values(presets)) $(spec.panel).hidden = spec !== p;
     if (id === FREEZE) { motions.set(0); seeds.set(0); }
     if (id === CASCADE) pairs.set(8);
-    if (id === CHOICE) { depths.set(2); pushes.set(5); }
+    if (id === CHOICE) {
+      memories = presetsABC.map(words => words.slice());
+      layer = 1;
+      depths.set(2);
+      pushes.set(5);
+    }
     if (id === SHIELD) disclosure.set(1);
     clock.setMax(p.max, true);
     seek(p.still);

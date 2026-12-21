@@ -48,6 +48,18 @@ async function math(p) {
     const s = await fill('#micro',h);
     eq('inspect h='+h,[s.h,s.parent,s.switches.join('')],[h,expected[h],[...words[h]].reverse().join('')]);
   }
+  for (const [input,n] of [[-7,0],[4096,4095],[24.6,25],['',25],['-',25],[42,42]]) {
+    const word = p.locator('#word');
+    if (input === '-') {
+      await word.fill('');
+      await word.press('-');
+    } else await word.fill(String(input));
+    await word.press('Tab');
+    await settle(p);
+    const s = await state(p);
+    eq('numeric recovery for '+JSON.stringify(input),
+      [await word.inputValue(),await p.inputValue('#micro'),s.h,s.parent],[String(n),String(n),n,expected[n]]);
+  }
   await fill('#word',0);
   await p.locator('#word').press('Tab');
   for (const i of seq(12)) {
@@ -105,21 +117,17 @@ async function math(p) {
     agentDeterministicChoice({ shell, layers:[42,0] },input))),seq(8));
   eq('balance uses Hamming parity',shells,seq(8).map(shell =>
     seq(8).map(input => weights[shell] % 2 === 1 && weights[input] % 2 === 0)));
-  const sensitivity = await p.evaluate(() => {
-    const choose = (shell,u,v,e) => agentDeterministicChoice({ shell, layers:[u,v] },e);
-    // A witnesses the shell and both memories. B witnesses all external bits.
-    return Array.from({length:24}, (_,i) => {
-      const args = [5,i < 21 ? 42 : 43,0,5];
-      const before = choose(...args);
-      const j = [3,12,21,24].findIndex(end => i < end);
-      args[j] ^= 1 << (i - [0,3,12,21][j]);
-      return before !== choose(...args);
-    });
-  });
-  eq('all 24 input bits have influence at K=2',sensitivity,Array(24).fill(true));
-  eq('third-layer bit flips the branch',await p.evaluate(() => [0,256].map(u =>
-    agentDeterministicChoice({ shell:5, layers:[42,0,u] },5))),[false,true]);
   for (const [j,volume] of [512,262144,134217728].entries()) {
+    // Only the shell and arbitrary stimuli are fixed in the UI. Test memory via the strip below.
+    const witnesses = await p.evaluate(k => {
+      const choose = (u,s,e) => +agentDeterministicChoice({shell:s,layers:[u,0,0].slice(0,k)},e);
+      return [1,2,4].map(mask => [
+        [choose(42,5,5),choose(42,5^mask,5)],
+        [choose(43,5,5),choose(43,5,5^mask)],
+        [choose(42,5,5),choose(42,5,5^mask)]
+      ]);
+    },j+1);
+    eq('K='+(j+1)+' shell on A, input on B and control on A',witnesses,seq(3).map(() => [[0,1],[1,0],[0,0]]));
     eq('multiplicity K='+(j+1),(await click('[data-k="'+(j+1)+'"]')).volume,volume);
     for (const input of [1,5]) {
       const s = await click('[data-push="'+input+'"]');
@@ -134,14 +142,64 @@ async function math(p) {
       }
     }
   }
+  await memoryClicks(p,'standalone');
   await click(card(4));
+  await disclosures(p,'standalone');
+}
+
+async function memoryClicks(p,name) {
+  const click = sel => apply(p,'#stops '+sel);
+  await click('[data-push="5"]');
+  for (const k of [1,2,3]) {
+    await click('[data-k="'+k+'"]');
+    const a = await click('[data-agent="0"]');
+    const initial = [42,0,0].slice(0,k);
+    eq(name+' balanced A at K='+k,[a.layers,a.choices[a.t],await p.locator('#layers button:visible').count()],
+      [initial,false,k]);
+    for (let r = 1; r <= k; r++) {
+      await click('[data-layer="'+r+'"]');
+      for (const bit of seq(9)) {
+        const button = p.locator('#memoryBits [data-memory-bit="'+bit+'"]');
+        const changed = initial.slice();
+        changed[r-1] ^= 2**bit;
+        for (const on of [true,false]) {
+          await button.click();
+          const s = await state(p);
+          const layers = on ? changed : initial;
+          const word = on ? 2**bit : 0;
+          const action = on ? '1 (Right)' : '0 (Left)';
+          eq(name+' K='+k+' u'+r+' b'+bit+' '+action,
+            [s.layer,s.layers,s.choices[s.t],await button.getAttribute('aria-pressed'),await p.innerText('#subtitle')],
+            [r,layers,on,String(Boolean(layers[r-1] & 2**bit)),'42 ⊕ '+layers.join(' ⊕ ')+' = '+word+' → '+action]);
+        }
+      }
+    }
+  }
+  await click('[data-push="1"]');
+  const pushed = await click('[data-memory-bit="8"]');
+  eq(name+' push ignores a high bit',[pushed.layers,pushed.choices[pushed.t]],[[42,0,256],false]);
+  const tie = await click('[data-push="5"]');
+  eq(name+' tie uses retained bit',tie.choices[tie.t],true);
+  const shallow = await click('[data-k="1"]');
+  eq(name+' layer selection follows depth',[shallow.layer,shallow.layers,shallow.choices[0]],[1,[42],false]);
+  eq(name+' deeper memory survives a depth change',(await click('[data-k="3"]')).layers,[42,0,256]);
+  for (const [i,words] of [[42,0,0],[43,0,0],[42,1,0]].entries()) {
+    const s = await click('[data-agent="'+i+'"]');
+    eq(name+' quick load '+'ABC'[i],[s.t,s.layers,s.choices[i]],[i,words,i !== 0]);
+  }
+}
+
+async function disclosures(p,name) {
+  const click = sel => apply(p,'#stops '+sel);
   for (const reveal of [0,1]) {
     await click('[data-reveal="'+reveal+'"]');
     for (const [i,[own,pred]] of [[false,false],[false,true],[true,false],[true,true]].entries()) {
       const s = await click('[data-case="'+i+'"]');
-      eq('spoiler inversion '+reveal+' case '+i,[s.own,s.prediction,s.message,s.act,s.refuted],
-        [own,pred,reveal ? pred : null,reveal ? !pred : own,4]);
-      check('disclosure visible',(await p.innerText('#subtitle')).startsWith(reveal ? 'some' : 'none'));
+      const act = reveal ? !pred : own;
+      eq(name+' disclosure '+reveal+' case '+i,[s.own,s.prediction,s.message,s.act,s.refuted],
+        [own,pred,reveal ? pred : null,act,4]);
+      eq(name+' visible act '+reveal+' case '+i,await p.innerText('#subtitle'),
+        reveal ? 'some '+Number(pred)+' → '+Number(act)+' ≠ '+Number(pred) : 'none → '+Number(act));
     }
   }
 }
@@ -166,7 +224,24 @@ async function geometry(p, name) {
     }
     const mark = TRV.solids[0].marks().find(m => m.key === 'selection');
     const gap = mark ? Math.hypot(handle.x+handle.width/2-mark.x,handle.y+handle.height/2-mark.y) : null;
+    const strip = document.querySelector('main.center > #stops.strip');
+    const bounds = strip.getBoundingClientRect();
+    const buttons = [...strip.querySelectorAll('button')].filter(el => el.getClientRects().length);
+    const rows = [...document.querySelectorAll('main.center > *, #rail')].filter(el => el.getClientRects().length);
+    function collision(elements) {
+      const boxes = elements.map(el => el.getBoundingClientRect());
+      return boxes.some((a,i) => boxes.slice(i+1).some(b =>
+        a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+    }
+    const clipped = buttons.filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.left < bounds.left || r.right > bounds.right || r.top < bounds.top || r.bottom > bounds.bottom ||
+        el.scrollWidth > el.clientWidth+1 || el.scrollHeight > el.clientHeight+1;
+    }).map(el => el.innerText);
     return {
+      stops:buttons.length, clipped, collision:collision(rows) || collision(buttons),
+      fits:bounds.left >= 0 && bounds.right <= innerWidth &&
+        (!TRV.figure || rows.every(el => el.getBoundingClientRect().bottom <= innerHeight+1)),
       type:getComputedStyle(stage).containerType,
       scroll:document.documentElement.scrollWidth-innerWidth,
       extent:Math.max(r-l,b-t)/Math.min(tmp.width,tmp.height),
@@ -177,6 +252,7 @@ async function geometry(p, name) {
     };
   });
   eq(name+' size container',info.type,'size');
+  check(name+' comparison controls fit',info.stops > 0 && !info.clipped.length && !info.collision && info.fits,JSON.stringify(info));
   check(name+' framed solid',info.extent >= .54 && info.height >= 220 && info.scroll <= 0,JSON.stringify(info));
   check(name+' HUD clearance',!info.overlap && info.clearance >= 0,JSON.stringify(info));
   check(name+' projected selection',info.gap !== null && info.gap <= 3,JSON.stringify(info));
@@ -229,22 +305,44 @@ async function appearance(p, lang, i) {
   const bad = await p.evaluate(() => {
     const ctx = document.createElement('canvas').getContext('2d',{willReadFrequently:true});
     const colors = new Map();
+    const greenPixel = (r,g,b,a) => a > 0 && g > r && g > b;
     const green = value => {
       if (!colors.has(value)) {
         ctx.clearRect(0,0,1,1);
         ctx.fillStyle = value;
         ctx.fillRect(0,0,1,1);
         const [r,g,b,a] = ctx.getImageData(0,0,1,1).data;
-        colors.set(value,a > 0 && g > r+20 && g > b+20);
+        colors.set(value,greenPixel(r,g,b,a));
       }
       return colors.get(value);
     };
-    return [...document.querySelectorAll('body *')].filter(el => {
+    const violations = [...document.querySelectorAll('body *')].filter(el => {
       if (!el.getClientRects().length) return false;
       const css = getComputedStyle(el);
       return [css.color,css.backgroundColor,css.borderTopColor,css.borderBottomColor,
         css.borderLeftColor,css.borderRightColor,css.outlineColor].some(green);
     }).map(el => el.id || el.tagName);
+    const stage = document.querySelector('#stage .solid-gl') || document.querySelector('#cv');
+    const track = document.querySelector('#track');
+    for (const cv of [stage,track]) {
+      if (cv === track && !cv.clientWidth) continue;
+      const copy = document.createElement('canvas');
+      copy.width = cv.width;
+      copy.height = cv.height;
+      const c = copy.getContext('2d');
+      c.drawImage(cv,0,0);
+      const pixels = c.getImageData(0,0,cv.width,cv.height).data;
+      let ink = 0, count = 0, sample;
+      for (let j = 0; j < pixels.length; j += 4) {
+        if (pixels[j+3]) ink++;
+        if (greenPixel(pixels[j],pixels[j+1],pixels[j+2],pixels[j+3])) {
+          count++;
+          sample ||= Array.from(pixels.slice(j,j+4));
+        }
+      }
+      if (!ink || count) violations.push({canvas:cv.id || cv.className,ink,count,sample});
+    }
+    return violations;
   });
   eq('no green anywhere '+lang+i,bad,[]);
 }
@@ -285,9 +383,23 @@ async function desktop(p) {
   await settle(p);
   eq('reset view',await camera(p),initial);
   await apply(p,'#tick',0);
-  check('play advances',await playsAfter(p,() => p.click('#play')));
-  await p.locator('#play').evaluate(b => { if (b.getAttribute('aria-pressed') === 'true') b.click(); });
+  const title = await p.innerText('#title');
+  check('play advances the rail',await playsAfter(p,() => p.click('#play')));
+  await p.click('#play');
   await settle(p);
+  const paused = await state(p);
+  check('pause stops at an observable new stage',paused.t > 0 && paused.t < paused.max && !paused.playing &&
+    await p.innerText('#title') !== title && await p.getAttribute('#play','aria-pressed') === 'false');
+  // Cover more than a full one-second step, even when the frame cadence is sparse.
+  await p.evaluate(() => new Promise(resolve => {
+    const start = performance.now();
+    function frame(now) {
+      if (now-start >= 1100) resolve();
+      else requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }));
+  eq('paused stage and slider hold',[(await state(p)).stage,Number(await p.inputValue('#tick'))],[paused.t,paused.t]);
 }
 
 async function offscreenClock(p) {
@@ -321,33 +433,81 @@ async function frames() {
       await settle(phone);
       eq('reduced motion '+lang+i,(await state(phone)).playing,false);
       await geometry(phone,'phone '+lang+i);
+      for (const width of [360,334]) {
+        await phone.setViewportSize({width,height:500});
+        await settle(phone);
+        await geometry(phone,'standalone '+lang+width+i);
+      }
+      await phone.setViewportSize({width:390,height:844});
     }
     await phone.context().close();
     for (const [i,preset] of presets.entries()) {
-      const frame = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+preset,{viewport:{width:334,height:500}});
-      for (const width of [334,360]) {
-        if (width !== 334) await frame.setViewportSize({width,height:500});
+      const mode = lang === 'en' ? 'figure' : '1';
+      const frame = await T.open(book,id,'?embed='+mode+'&lang='+lang+'&preset='+preset,{viewport:{width:334,height:500}});
+      for (const [width,height] of [[1440,900],[390,844],[360,500],[334,500]]) {
+        await frame.setViewportSize({width,height});
         await settle(frame);
         eq('embed '+lang+width+i,(await state(frame)).card,preset);
         await geometry(frame,'embed '+lang+width+i);
         check('figure fits '+lang+width+i,await frame.evaluate(() =>
-          document.documentElement.scrollHeight <= innerHeight && document.querySelector('#rail').getBoundingClientRect().bottom <= innerHeight+1));
+          TRV.figure && document.documentElement.scrollHeight <= innerHeight && document.querySelector('#rail').getBoundingClientRect().bottom <= innerHeight+1));
       }
-      if (i === 0 && lang === 'en') await offscreenClock(frame);
+      await appearance(frame,lang,'figure '+i);
+      if (lang === 'en') {
+        const click = sel => apply(frame,'#stops '+sel);
+        if (i === 0) {
+          eq('figure sample',(await click('[data-h="42"]')).h,42);
+          await offscreenClock(frame);
+        } else if (i === 1) {
+          eq('figure corner',(await click('[data-corner="6"]')).returned,[1,1]);
+          await click('[data-motion="1"]');
+          eq('figure short cycle',(await click('[data-seed="2"]')).ring,2);
+        } else if (i === 2) {
+          for (const size of [64,8]) {
+            const selector = '[data-size="'+size+'"]';
+            const s = await click(selector);
+            eq('figure gear pair '+size,[s.slots,s.frame,s.max,await frame.innerText(selector)],
+              [size-1,size,size-1,(size-1)+' : '+size+' (LCM '+size*(size-1)+')']);
+            eq('figure remainder '+size,(await apply(frame,'#next')).remainder,1);
+            await appearance(frame,lang,'gear '+size);
+          }
+        } else if (i === 3) {
+          await memoryClicks(frame,'figure');
+          await geometry(frame,'figure K=3');
+        } else await disclosures(frame,'figure');
+      }
       await frame.context().close();
       const still = await openStill(T,book,id,preset,lang);
       const s = await state(still);
       eq('still '+lang+i,[s.card,s.t,s.playing],[preset,[2,1,3,0,2][i],false]);
+      await appearance(still,lang,'still '+i);
       await still.context().close();
     }
   }
 }
 
-async function offscreenPreset() {
-  const p = await T.open(book, id, '?embed=1&lang=en', {
-    viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
-  });
-  await settle(p);
+async function offscreenPreset(early) {
+  const p = await T.newPage();
+  await p.setViewportSize({width:334,height:500});
+  await p.emulateMedia({reducedMotion:'reduce'});
+  if (early) {
+    // Hold only the first prepare promise. The actual compiler, observer and renderer still run.
+    await p.route('**/solid-core.js',route => route.fulfill({contentType:'text/javascript',body:`
+      import {createScene as create} from './solid-core.js?native';
+      export * from './solid-core.js?native';
+      export function createScene(options) {
+        const scene = create(options);
+        const prepare = scene.prepare;
+        scene.prepare = renderer => {
+          scene.prepare = prepare;
+          return Promise.all([prepare(renderer),new Promise(resolve => window.finishPreparation = resolve)]);
+        };
+        return scene;
+      }`}));
+  }
+  await T.goto(book,id,'?embed=1&lang=en',p);
+  if (early) await p.locator('#stage[aria-busy="true"]').waitFor({state:'attached'});
+  else await settle(p);
   const preset = presets[1];
   const button = p.locator('[data-preset="' + preset + '"]');
   const stage = p.locator('#stage');
@@ -364,8 +524,15 @@ async function offscreenPreset() {
   });
   await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
   check('334×500 full embed scrolled past the stage', !(await intersection()));
+  if (early) {
+    eq('offscreen during shader preparation',await renderer(),[true,false,1]);
+    await p.evaluate(() => window.finishPreparation());
+    await settle(p);
+  }
   const [above, parked, contexts] = await renderer();
-  check('Visible frame parked before the preset click', above && parked && contexts > 0);
+  check('WebGL released after scrolling '+(early ? 'during preparation' : 'after settle'),
+    above && parked && contexts > 0 && !await stage.locator('.solid-gl').count());
+  await appearance(p,'en','parked '+early);
   await button.click();
   await settle(p);
   const selected = await state(p);
@@ -384,15 +551,15 @@ async function offscreenPreset() {
   const resumed = await state(p);
   eq('One context resumes the latest preset and clock',
     [resumed.card, resumed.t, ...await renderer()], [preset, 2, false, false, contexts + 1]);
-  await p.context().close();
+  await p.close();
 }
 
 try {
-  await offscreenPreset();
+  await offscreenPreset(true);
+  await offscreenPreset(false);
   const page = await T.open(book,id,'?lang=en',{viewport:{width:1440,height:900}});
   await settle(page);
   await math(page);
-  if (T.results.some(r => !r.ok)) await T.finish();
   await desktop(page);
   await page.context().close();
   await frames();

@@ -37,7 +37,7 @@
 .handle:hover::before, .handle:active::before { inset: 2px; }
 :root:is([data-shot], [data-thumb-mode]) .handle { visibility: hidden; }
 .lab .strip { height: 96px; }
-:root[data-embed]:not([data-figure]) .lab .strip { order: 1; height: 90px; }
+:root[data-embed]:not([data-figure]) .lab .strip:not(#stops) { order: 1; height: 90px; }
 .lab .strip canvas { height: 57px; flex: 1; }
 .lab .strip .head h2, .brand h1, .chip, .preset .code { letter-spacing: 0; }
 .brand .crumb { text-transform: none; letter-spacing: 0; }
@@ -48,9 +48,31 @@
 #controls label { display: flex; align-items: center; justify-content: space-between; }
 #controls input[type="range"] { width: 100%; margin-block: 9px; }
 #word { width: 7em; border: 1px solid var(--line-hot); background: var(--void); color: var(--ink); padding: 6px; }
-.choices { display: flex; gap: 5px; margin-block: 4px 12px; }
-.choices .chip { flex: auto; min-height: 34px; padding-inline: 6px; }
+#stops.strip { display: block !important; height: auto; container-type: inline-size; }
+#stops > div { display: flex; gap: 10px; }
+#stops #choice { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 5px 10px; }
+#memoryBits { grid-column: span 2; }
+.choices { display: flex; flex: 1; gap: 4px; min-width: 0; }
+.choices .chip { flex: 1 0 auto; min-height: 34px; padding: 4px; font: 13px/1.2 var(--font-data); }
+.choices .chip:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .choices .chip[aria-pressed="true"] { color: var(--amber); border-color: currentColor; background: var(--void); }
+#memoryBits .chip[aria-pressed="true"] { background: var(--amber); color: var(--on-accent); border-color: var(--amber); }
+@container (max-width: 610px) {
+  #stops > div { flex-direction: column; gap: 4px; }
+  #stops #choice {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas: "push depth" "agents layers" "bits bits";
+    gap: 4px 8px;
+  }
+  #pushes { grid-area: push; }
+  #depths { grid-area: depth; }
+  #agents { grid-area: agents; }
+  #layers { grid-area: layers; }
+  #memoryBits { grid-area: bits; }
+  .choices { gap: 3px; }
+  .choices .chip { min-height: 30px; padding: 2px 1px; font-size: 11px; }
+  #depths .chip { word-spacing: -0.2em; }
+}
 #bits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 14px; }
 #bits .chip { padding: 6px 0; font-family: var(--font-data); }
 #bits .chip[aria-pressed="true"] { color: var(--cyan); border-color: currentColor; background: var(--void); }

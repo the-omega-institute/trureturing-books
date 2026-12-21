@@ -7,6 +7,15 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // The book shell identifies a cited figure by embed=1 plus the preset.
+    const figureURL = new URL(location.href);
+    if (figureURL.searchParams.get('embed') === 'figure') {
+      figureURL.searchParams.set('embed', '1');
+      if (!figureURL.searchParams.has('preset')) figureURL.searchParams.set('preset', 'pure-binary-3-6-12-to-3-closed-gear');
+      history.replaceState(history.state, '', figureURL);
+    }
+  </script>
   <script src="../assets/shell.js"></script>
   <script src="../assets/kit.js"></script>
 </head>
@@ -35,7 +44,7 @@
           <span class="code">02 / 0 / 8</span><span class="cn zh">能冻结一个角吗？</span><span class="cn en">Can a corner stay frozen?</span>
         </button>
         <button class="preset" data-preset="coprime-7to8-and-63to64-remainder-cascade" aria-pressed="false">
-          <span class="code">03 / 8 ∶ 7 · 64 ∶ 63</span><span class="cn zh">余下一格传到哪一层？</span><span class="cn en">Follow the extra tooth</span>
+          <span class="code">03 / 7 ∶ 8 · 63 ∶ 64</span><span class="cn zh">余下一格传到哪一层？</span><span class="cn en">Follow the extra tooth</span>
         </button>
         <button class="preset" data-preset="deep-512k-bifurcation-choice-42-vs-43" aria-pressed="false">
           <span class="code">04 / 42 ↔ 43</span><span class="cn zh">翻转深处的一位</span><span class="cn en">Flip one deep bit</span>
@@ -47,44 +56,11 @@
       <p class="note" id="presetNote"></p>
     </section>
     <section class="panel sec" id="controls">
-      <div id="fold">
-        <div class="choices" id="steps">
-          <button class="chip" data-step="0">3</button><button class="chip" data-step="1">6</button>
-          <button class="chip" data-step="2">12</button><button class="chip" data-step="3">12 → 3</button>
-        </div>
+      <div id="microstate">
         <label for="word"><span class="zh">微态 h</span><span class="en">Microstate h</span>
           <input type="number" id="word" min="0" max="4095" step="1"></label>
         <input type="range" id="micro" min="0" max="4095" aria-label="微态 h" data-aria-en="Microstate h">
         <div id="bits"></div>
-      </div>
-      <div id="freeze" hidden>
-        <div class="choices" id="motion">
-          <button class="chip" data-motion="0"><span class="zh">冻结</span><span class="en">Freeze</span></button>
-          <button class="chip" data-motion="1"><span class="zh">振荡</span><span class="en">Oscillate</span></button>
-        </div>
-        <div class="choices" id="seeds"><button class="chip" data-seed="0">0 → 1</button><button class="chip" data-seed="2">2 → 5</button></div>
-      </div>
-      <div id="cascade" hidden>
-        <div class="choices" id="pairs"><button class="chip" data-size="8">8 ∶ 7</button><button class="chip" data-size="64">64 ∶ 63</button></div>
-      </div>
-      <div id="choice" hidden>
-        <div class="choices" id="depths"><button class="chip" data-k="1">K = 1</button><button class="chip" data-k="2">K = 2</button><button class="chip" data-k="3">K = 3</button></div>
-        <div class="choices" id="pushes">
-          <button class="chip" data-push="1"><span class="zh">推力</span><span class="en">Push</span> (1,0,0)</button>
-          <button class="chip" data-push="5"><span class="zh">平衡</span><span class="en">Tie</span> (1,0,1)</button>
-        </div>
-        <div class="choices" id="agents">
-          <button class="chip" data-agent="0">A (42, 0)</button>
-          <button class="chip" data-agent="1">B (43, 0)</button>
-          <button class="chip" data-agent="2">C (42, 1)</button>
-        </div>
-      </div>
-      <div id="shield" hidden>
-        <div class="choices" id="disclosure">
-          <button class="chip" data-reveal="0"><span class="zh">保密</span><span class="en">Hidden</span></button>
-          <button class="chip" data-reveal="1"><span class="zh">公开</span><span class="en">Disclosed</span></button>
-        </div>
-        <div class="choices" id="cases"><button class="chip" data-case="0">0 · 0</button><button class="chip" data-case="1">0 · 1</button><button class="chip" data-case="2">1 · 0</button><button class="chip" data-case="3">1 · 1</button></div>
       </div>
       <label for="selection"><span id="field"></span><output id="selected" for="selection"></output></label>
       <input type="range" min="0" id="selection">
@@ -94,9 +70,57 @@
     <div id="stage" class="stage" data-thumb tabindex="0" role="region" aria-label="二进制齿轮三维实验" data-aria-en="Binary gears in three dimensions" aria-keyshortcuts="a d w s + - r" aria-describedby="title subtitle">
       <canvas class="fill" id="cv"></canvas>
       <button class="handle" type="button" id="stageHandle" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-label="改变当前选择" data-aria-en="Change selection"></button>
-      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="subtitle"></span></div>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="subtitle" aria-live="polite"></span></div>
       <div class="hud-tr"><button id="reset" class="chip" aria-label="复位视角" data-aria-en="Reset view">↺</button></div>
       <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="strip" id="stops" role="group" aria-label="对照状态" data-aria-en="Comparison states">
+      <div id="fold">
+        <div class="choices" id="steps">
+          <button class="chip" data-step="0">3</button><button class="chip" data-step="1">6</button>
+          <button class="chip" data-step="2">12</button><button class="chip" data-step="3">12 → 3</button>
+        </div>
+        <div class="choices" id="samples" role="group" aria-label="微态" data-aria-en="Microstate">
+          <button class="chip" data-h="0">h = 0</button><button class="chip" data-h="42">h = 42</button><button class="chip" data-h="4095">h = 4095</button>
+        </div>
+      </div>
+      <div id="freeze" hidden>
+        <div class="choices" id="motion">
+          <button class="chip" data-motion="0"><span class="zh">冻结</span><span class="en">Freeze</span></button>
+          <button class="chip" data-motion="1"><span class="zh">振荡</span><span class="en">Oscillate</span></button>
+        </div>
+        <div class="choices" id="seeds"><button class="chip" data-seed="0">0 → 1</button><button class="chip" data-seed="2">2 → 5</button></div>
+        <div class="choices" id="corners" role="group" aria-label="候选角" data-aria-en="Candidate corner"></div>
+      </div>
+      <div id="cascade" hidden>
+        <div class="choices" id="pairs">
+          <button class="chip" data-size="8">7 : 8 (LCM 56)</button>
+          <button class="chip" data-size="64">63 : 64 (LCM 4032)</button>
+        </div>
+      </div>
+      <div id="choice" hidden>
+        <div class="choices" id="pushes" role="group" aria-label="输入" data-aria-en="Stimulus">
+          <button class="chip" data-push="1">(1,0,0)</button><button class="chip" data-push="5">(1,0,1)</button>
+        </div>
+        <div class="choices" id="depths" role="group" aria-label="深度" data-aria-en="Depth">
+          <button class="chip" data-k="1">K = 1</button><button class="chip" data-k="2">K = 2</button><button class="chip" data-k="3">K = 3</button>
+        </div>
+        <div class="choices" id="agents" role="group" aria-label="载入记忆" data-aria-en="Load memory"></div>
+        <div class="choices" id="layers" role="group" aria-label="记忆层" data-aria-en="Memory layer">
+          <button class="chip" data-layer="1">u¹</button><button class="chip" data-layer="2">u²</button><button class="chip" data-layer="3">u³</button>
+        </div>
+        <div class="choices" id="memoryBits" role="group" aria-label="记忆位" data-aria-en="Memory bits"></div>
+      </div>
+      <div id="shield" hidden>
+        <div class="choices" id="disclosure">
+          <button class="chip" data-reveal="0"><span class="zh">保密</span><span class="en">Silent</span> d = ∅</button>
+          <button class="chip" data-reveal="1"><span class="zh">公开</span><span class="en">Disclosed</span> d = p</button>
+        </div>
+        <div class="choices" id="cases" role="group" aria-label="(c, p)">
+          <button class="chip" data-case="0">(0,0)</button><button class="chip" data-case="1">(0,1)</button>
+          <button class="chip" data-case="2">(1,0)</button><button class="chip" data-case="3">(1,1)</button>
+        </div>
+      </div>
     </div>
     <div class="strip">
       <section class="panel">
