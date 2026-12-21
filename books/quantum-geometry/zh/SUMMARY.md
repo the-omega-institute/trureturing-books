@@ -318,7 +318,7 @@
   - [39.17 离散无限嵌套时空几何的候选可检验签名与条件证伪边界（MODEL）：对比连续统量子场论与单层平铺晶格的自洽校核及区分窗口](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)
   - [39.18 静止枢纽 42、六拍牛角环面外翻流与固有时、黑洞蒸发及亚稳态衰变射线的统一穿喉动力学类比（MODEL）](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)
   - [39.19 同一枚 12-bit 纯二进制开关盒上的三焦距统一（MODEL）：广义相对论 3-bit 像素与 9-bit 腹内负载偏折、量子力学 6-bit 并行跳跃箭头与自指宇宙 0xAAA 同像自驱动闭环](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)
-  - [39.20 首比特手性光波、波时观察者同一闭环与六十四节点处处中心的因陀罗网规范齐性（MODEL）：零静止自反解、15 拍自维持横波、零锥—驻波对偶与全息异或归元](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)
+  - [39.20 首比特手性光波、波时观察者同一闭环与六十四节点处处中心的因陀罗网规范齐性（MODEL）：零静止自反解、15 拍自维持手性波、零锥—驻波对偶与全息异或归元](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)
 
 # 终章与附录
 

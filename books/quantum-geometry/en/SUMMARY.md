@@ -318,7 +318,7 @@
   - [39.17 Candidate Testable Signatures and Conditional Falsification Boundaries of Discrete Nested Spacetime Geometry (MODEL): Consistency Checks and Discriminating Windows Against Continuum QFT and Flat Lattices](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)
   - [39.18 Stationary Pivot 42, the Six-Beat Horn-Torus Eversion Fountain, and Unified Throat-Transit Analogues of Proper Time, Black-Hole Evaporation, and Metastable Decay Rays (MODEL)](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)
   - [39.19 Three Focal Lengths on One 12-Bit Pure-Binary Switchbox (MODEL): General-Relativistic 3-Bit Pixels with 9-Bit Internal Load Steering, Quantum 6-Bit Parallel Jump Arrows, and the Self-Referential 0xAAA Homoiconic Self-Circuit](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)
-  - [39.20 First-Bit Chiral Light Wave, the Wave-Time-Observer Loop, and Sixty-Four-Node Indra's Net Gauge Homogeneity (MODEL): Zero Static Solutions, 15-Tick Self-Sustained Waves, Null-vs.-Standing Duality, and Holographic XOR Return](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)
+  - [39.20 First-Bit Chiral Light Wave, the Wave-Time-Observer Loop, and Sixty-Four-Node Indra's Net Gauge Homogeneity (MODEL): Zero Static Klein-Fixed Solutions, 15-Tick Self-Sustained Chiral Waves, Null-vs.-Standing Duality, and Holographic XOR Return](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)
 
 # Coda and Appendices
 
