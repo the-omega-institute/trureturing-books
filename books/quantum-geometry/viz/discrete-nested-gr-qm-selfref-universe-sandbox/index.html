@@ -48,8 +48,8 @@
     </section>
   </aside>
   <main class="center">
-    <div class="stage" id="stage" data-thumb tabindex="-1">
-      <canvas class="fill" id="cv" role="img" aria-label="可旋转的三维时空几何" data-aria-en="Rotatable 3D spacetime geometry"></canvas>
+    <div class="stage" id="stage" data-thumb tabindex="-1" role="group" aria-labelledby="stageTitle" aria-describedby="stageSub">
+      <canvas class="fill" id="cv" aria-hidden="true"></canvas>
       <button class="handle" id="handle" type="button" role="slider" aria-valuemin="0" aria-label="演示进度" data-aria-en="Demo progress" hidden></button>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
       <div class="hud-tr thumb-hide" id="actions"></div>
@@ -101,7 +101,7 @@
     <p>PEXT₄₂(stepChair64(0, PDEP₄₂(W₈))) = Coarsen_∀(stepChair64²(0, Inflate(W₈)))</p>
     <p><span class="zh">紫色子层显示初始膨胀。演化前，全称粗化还原原字节。若缺一位，两步后粗化与先粗化再走一步可不同。</span><span class="en">Violet marks the inflated child before evolution. Requiring each octant to be full recovers the original byte. With one bit missing, coarsening after two steps can differ from stepping after coarsening.</span> <code id="defect"></code></p>
     <p><span class="zh">ρ 数非空且未满的子卦限。奇偶折叠损失另算。单个亮点给出 ρ = 1，损失为 0。</span><span class="en">ρ counts partially occupied octants. Parity loss counts sites lost by folding. One lit site gives ρ = 1 and zero loss.</span></p>
-    <p><span class="zh">七点星形域中，对六个邻点取势差之和。图中势为 −4、−1、0。另按有限核验样本，以 6、1、0 反向取差。中心和六臂分别贡献 30 和 0，两种边界通量均为 30。</span><span class="en">Sum the six neighbour differences at each site in the star. The well uses −4, −1, 0. The separate verification sample takes the reverse difference on 6, 1, 0. Its centre contributes 30 and each arm 0. Both boundary fluxes equal 30.</span></p>
+    <p><span class="zh">七点星形域中，对六个邻点取势差之和。核心预设的势为 −4、−1、0。另按有限核验样本，以 6、1、0 反向取差。中心和六臂分别贡献 30 和 0，两种边界通量均为 30。</span><span class="en">Sum the six neighbour differences at each site in the star. The Core preset uses −4, −1, 0. The separate verification sample takes the reverse difference on 6, 1, 0. Its centre contributes 30 and each arm 0. Both boundary fluxes equal 30.</span></p>
     <p><span class="zh">相位逐格累加 ⌊9/(1+ρ)⌋，通行时间累加其倒数的九倍。投影 Π 保留 g = p 的振幅，其余归零。单极点读出是再选一个地址。</span><span class="en">Phase sums the local rates ⌊9/(1+ρ)⌋. Transit sums nine divided by each rate. Π retains amplitudes with g = p and zeros the rest. A further selection keeps one address.</span></p>
     <p><span class="zh">清除 0xB 的激活位后，两轴补齐第三轴。比较三轴闭包、行模板与依次沿 XYZ 轴的防火墙扩张。</span><span class="en">Clearing the activation bit in 0xB leaves two axes that generate the third. Compare triad closure, row feedback and sequential XYZ dilation with a firewall.</span> <code id="closure"></code></p>
     <div class="lean model"><span class="ok">MODEL</span><span class="zh">平滑曲面只连接离散样本。波前延迟示意引力偏折。单侧带画出克莱因喉的一次回路。</span><span class="en">Smooth surfaces interpolate samples. Wave delay illustrates bending. The one-sided band traces one circuit of the Klein throat.</span></div>

@@ -156,8 +156,8 @@ const selectedRay = () => wells[state.level].rays[1];
 const handle = $('handle');
 function placeHandle(anchor) {
   const [x, y] = sc.p(anchor);
-  handle.style.left = x + 'px';
-  handle.style.top = y + 'px';
+  handle.style.left = 'clamp(18px, ' + x + 'px, 100% - 18px)';
+  handle.style.top = 'clamp(62px, ' + y + 'px, 100% - 50px)';
   handle.setAttribute('aria-valuemax', String(scenes[state.card].max));
   handle.setAttribute('aria-valuenow', String(+state.t.toFixed(3)));
   handle.title = L('水平拖动调整进度', 'Drag horizontally to change progress');
@@ -223,7 +223,7 @@ function drawNested() {
       const plane = [step, step * 4, step * 16].map(point);
       sc.fan(plane, { fill: P.cyan, alpha: 0.24, color: P.cyan, width: 2 });
       sc.arrow(point(0), point(step), { color: P.amber, width: 3, headSize: 10 });
-      placeHandle(point(step));
+      placeHandle(blend(point(step), door, 2 * Math.min(progress, 1 - progress)));
       const short = sc.H < 340;
       sc.tag('front', point(step), 'x = ' + reach[step], 'num backed c-cy', short ? { dx: 48, dy: 4 } : { dy: sc.H < 380 ? 20 : 31 });
       sc.tag('door', nodes[7], 'L' + (scale() - 1), 'num backed c-mg', short ? { dx: 34 } : { dy: -32 });
@@ -326,7 +326,7 @@ function drawLoop() {
   sc.tube('spine', path(128, a => throat(a * TAU, 0)), { color: P.sigma, width: 2.2 });
   for (const i of range(10)) {
     const u = TAU * i / 10;
-    sc.bead(throat(u, 0), { color: motifs[i] === 42 ? P.cyan : P.sigma, r: 4 });
+    sc.bead(throat(u, 0), { color: motifs[i] === 42 ? P.violet : P.sigma, r: 4 });
   }
   const u = TAU * t;
   const tag = Math.min(2, Math.floor(3 * t));
@@ -426,7 +426,7 @@ function strip() {
   const g = kit.plot($('trace'), { x: [0, values.length - 1], y: [0, max], pad: [32, 30, 21, 23] });
   const ticks = points.map(([i]) => [i, q === 2 && i >= 7 ? ['Π', '|0⟩'][i - 7] : q === 4 ? ['Ω', 'Π', '|0⟩'][i] : String(i)]);
   g.axes({ xTicks: ticks, yTicks: [0, max] });
-  const color = q === 1 ? P.magenta : P.cyan;
+  const color = q === 1 ? P.magenta : q === 3 ? P.violet : P.cyan;
   g.area(points, color, { alpha: 0.1 });
   g.line(points, color, { width: 2 });
   if (q === 0) g.line([[0, 0], [3, 3]], P.sigma, { dash: [4, 4], width: 1 });
@@ -465,7 +465,7 @@ function content() {
       ],
       detail: L('高角的八格容纳下一层。窗口字节的每一位对应喉口的一个顶点。', 'Eight sites in the upper corner hold the next cell. Each bit of the byte lights one vertex of the throat.'),
       numeric: L('父层走一步，子层走两步。偶点采样也吻合 ', 'One parent step equals two child steps. Even-site sampling also matches ') + evenHits + '/256.',
-      model: L('每层只有 64 格。不断沿喉口进入下一层，时间与长度按同一比例缩短。', 'Each level has 64 sites. Entering the throat halves both the length and time units.')
+      model: L('每进入下一层，长度和时间单位都减半。每个整数层级重复所选字节的实验。', 'Length and time units halve together. Each integer level repeats the experiment with the selected byte.')
     },
     {
       title: L('引力势阱', 'Gravity well') + ' · ρ = ' + s.mass,

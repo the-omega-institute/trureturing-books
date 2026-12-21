@@ -235,6 +235,12 @@ for (const i of seq(4)) {
   const box = await handle.isVisible() && await handle.boundingBox();
   check('projected handle on card ' + i, !!box);
   if (!box) continue;
+  await slide('#lam', 2.46);
+  check('projected handle stays reachable in motion ' + i, await handle.evaluate(el => {
+    const h = el.getBoundingClientRect(), s = el.closest('#stage').getBoundingClientRect();
+    return h.top >= s.top && h.left >= s.left && h.bottom <= s.bottom && h.right <= s.right &&
+      document.elementFromPoint(h.x + h.width / 2, h.y + h.height / 2) === el;
+  }));
   await handle.press('Home');
   await handle.press('ArrowRight');
   await settle(page);
