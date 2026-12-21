@@ -1581,6 +1581,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.18.3 第 2 条末（模态 B 满饱和 `63` 模 `21` 轮外翻 `10 → 11` 交叉与 `31` 比特无损对合复原段之后、第 3 条之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `blackhole-63mode-eversion-and-page-turnover` |
 | 第三十九章 | §39.18.3 末（三大穿喉动力学模态并列对照表之后、§39.18.4 之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `metastable-ion-precession-and-collimated-decay-ray` |
 | 第三十九章 | §39.18 末（全书三十九章收官迈入终章段落之后） | `stationary-42-horn-torus-eversion-transit-sandbox` 完整实验室 |
+| 第三十八章 | §38.52.1 末（`3 → 6 → 12 → 3 bits` 三级纯二进制空间与 `512 : 1` 异或粗粒化总表之后、§38.52.2 之前） | `pure-binary-4096-gear-motion-and-choice-sandbox` · `pure-binary-3-6-12-to-3-closed-gear` |
+| 第三十八章 | §38.52.2 第 1 条末（单侧穿喉反接 `0 / 8` 零静止解与三维扭转环 `6 + 2 = 8` 循环分解段之后、第 2 条之前） | `pure-binary-4096-gear-motion-and-choice-sandbox` · `freeze-attempt-zero-static-ring-oscillator` |
+| 第三十八章 | §38.52.2 末（第 2 条 `7 : 8` 与 `63 : 64` 互素分形齿轮步进余数遍历段之后、§38.52.3 之前） | `pure-binary-4096-gear-motion-and-choice-sandbox` · `coprime-7to8-and-63to64-remainder-cascade` |
+| 第三十八章 | §38.52.3 第 1 条末（$512^K$ 深层内态 `42` 对比 `43` 平衡十字路口相反抉择段之后、第 2 条之前） | `pure-binary-4096-gear-motion-and-choice-sandbox` · `deep-512k-bifurcation-choice-42-vs-43` |
+| 第三十八章 | §38.52.3 末（第 3 条因果锥内反预测否定策略 `4 / 4` 对角逃逸段之后、§38.52.4 之前） | `pure-binary-4096-gear-motion-and-choice-sandbox` · `counter-predictive-selfref-spoiler-shield` |
+| 第三十八章 | §38.52 末（转入 §38.53 单拍可逆动力学过渡收束段之后） | `pure-binary-4096-gear-motion-and-choice-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
