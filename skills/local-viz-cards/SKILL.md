@@ -1590,6 +1590,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.18.3 第 2 条末（模态 B 满饱和 `63` 模 `21` 轮外翻 `10 → 11` 交叉与 `31` 比特无损对合复原段之后、第 3 条之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `blackhole-63mode-eversion-and-page-turnover` |
 | 第三十九章 | §39.18.3 末（三大穿喉动力学模态并列对照表之后、§39.18.4 之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `metastable-ion-precession-and-collimated-decay-ray` |
 | 第三十九章 | §39.18 末（全书三十九章收官迈入终章段落之后） | `stationary-42-horn-torus-eversion-transit-sandbox` 完整实验室 |
+| 第三十九章 | §39.19.1 末（第 2 条同像素 `(1,1,1)` 空载 `4032` 对比满载 `2751` 在基准预算 `10` 下 `10 : 1` 掉帧波前偏折段之后、§39.19.2 之前） | `pure-binary-three-focal-lengths-gr-qm-selfref-sandbox` · `focal1-gr-3bit-pixel-9bit-load-steering` |
+| 第三十九章 | §39.19.2 第 2 条中（`64 = 8 + 56` 双路径干涉与静态／跳跃可观测量非对易段之后、宏观照片幂等捏合段之前） | `pure-binary-three-focal-lengths-gr-qm-selfref-sandbox` · `focal2-qm-6bit-56arrows-interference-commutator` |
+| 第三十九章 | §39.19.2 末（宏观 `3-bit` 照片幂等捏合投影与 `11 = 9 + 2` 勾股模方分解段之后、§39.19.3 之前） | `pure-binary-three-focal-lengths-gr-qm-selfref-sandbox` · `focal2b-macro-3bit-summary-idempotent-collapse` |
+| 第三十九章 | §39.19.3 第 2 条末（`6 + 6 ≡ 4 + 4 + 4` 双切片与 `2730 = 0xAAA` `(42,42) ↔ (10,10,10)` 同像自电路段之后、三焦距对照总表之前） | `pure-binary-three-focal-lengths-gr-qm-selfref-sandbox` · `focal3-selfref-12bit-2730-6plus6-4plus4plus4` |
+| 第三十九章 | §39.19.3 末（同一枚 `12-bit` 开关盒三焦距对照总表之后、§39.19.4 之前） | `pure-binary-three-focal-lengths-gr-qm-selfref-sandbox` · `three-focal-lengths-pure-binary-synthesis-matrix` |
+| 第三十九章 | §39.19 末（全书三十九章收官迈入终章段落之后） | `pure-binary-three-focal-lengths-gr-qm-selfref-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
