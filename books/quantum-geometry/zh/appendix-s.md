@@ -206,9 +206,19 @@ $$
 
 ## S.8 Rule 110 环上伊甸园态的计数与增长率 {#sec-appendix-s-8}
 
-[S.7](#sec-appendix-s-7) 的证书所用的判据也数得出伊甸园态有多少。先看小环：`Rule 110` 在 $N = 3, \dots, 12$ 上的伊甸园态数依次为 `3, 6, 10, 23, 49, 102, 210, 442, 935, 1971`，$N = 6$ 的 `23` 与[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)的式（38.49.6）相同；字 `01010` 在 `Rule 110` 下没有原像，含这个字的环配置都没有前驱，所以 $N \ge 5$ 的每个环上都有伊甸园态（`手工推导` / `NUM`）。
+[S.7](#sec-appendix-s-7) 的证书所用的判据也数得出伊甸园态有多少。先看小环：`Rule 110` 在 $N = 3, \dots, 12$ 上的伊甸园态数依次为 `3, 6, 10, 23, 49, 102, 210, 442, 935, 1971`，$N = 6$ 的 `23` 与[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)的式（38.49.6）相同（`手工推导` / `NUM`）。
 
-**有前驱的配置数与增长率（`手工推导` / `NUM`）。** 对 $b \in \{0, 1\}$，令 $M_b$ 为以相邻两格的取值 $(u, v)$ 为下标的 $4 \times 4$ 布尔矩阵，$M_b[(u, v), (v, w)] = 1$ 当且仅当 $f(u, v, w) = b$。环长 $N$ 上的配置 $s$ 有前驱，当且仅当布尔乘积 $M_{s_1} M_{s_2} \cdots M_{s_N}$ 的对角线上有非零元：一个前驱就是一条逐格读出 $s$ 并回到起点的闭路（`手工推导`）。对 `Rule 110`，$M_0$ 与 $M_1$ 生成的布尔矩阵幺半群恰有 $75$ 个元素（含单位元）。记 $a_N$ 为环长 $N$ 上有前驱的配置数、$E_N = 2^N - a_N$ 为伊甸园态的个数，则对一切 $N \ge 2$
+::: {.theorem #thm-appendix-s-periodic-predecessor-closed-walk title="周期环前驱与闭标号游走" lean="D5/S3/StatisticalMechanics/CellularAutomata/PeriodicPredecessors.predecessor_iff_labeled_closed_walk"}
+在任意非空周期环上，给定半径为一的局部规则和目标配置，目标有一步前驱，当且仅当存在一条闭游走。游走的顶点是有序相邻格对，连续顶点 $(u,v)$、$(v,w)$ 共享一格，边的标号 $f(u,v,w)$ 依次等于目标配置在各格的值。
+:::
+
+::: {.theorem #thm-appendix-s-rule110-forbidden-block title="Rule 110 一步像中的禁词" lean="D5/S3/StatisticalMechanics/CellularAutomata/Rule110/ForbiddenBlock.no_alternating_zero_ended_block"}
+对任意非空周期环及任意输入配置，Rule 110 一步更新后的输出，在从任一格开始的五个连续周期位置上都不会依次取值 $0,1,0,1,0$。
+:::
+
+因此，每个 $N \ge 5$ 的环都可取一个含 `01010` 的配置作为无前驱态。
+
+**有前驱的配置数与增长率（`手工推导` / `NUM`）。** 对 $b \in \{0, 1\}$，令 $M_b$ 为以相邻两格的取值 $(u, v)$ 为下标的 $4 \times 4$ 布尔矩阵，$M_b[(u, v), (v, w)] = 1$ 当且仅当 $f(u, v, w) = b$。环长 $N$ 上的配置 $s$ 有前驱，当且仅当布尔乘积 $M_{s_1} M_{s_2} \cdots M_{s_N}$ 的对角线上有非零元：一个前驱就是一条逐格读出 $s$ 并回到起点的闭路，见 [@thm-appendix-s-periodic-predecessor-closed-walk]。对 `Rule 110`，$M_0$ 与 $M_1$ 生成的布尔矩阵幺半群恰有 $75$ 个元素（含单位元）。记 $a_N$ 为环长 $N$ 上有前驱的配置数、$E_N = 2^N - a_N$ 为伊甸园态的个数，则对一切 $N \ge 2$
 
 $$
 a_N \;=\; 1 + P_N - Q_N, \qquad \begin{aligned} P_N &= 2P_{N-1} - P_{N-2} + P_{N-3} + P_{N-4}, & (P_0, P_1, P_2, P_3) &= (4, 2, 2, 5), \\ Q_N &= Q_{N-1} + Q_{N-4}, & (Q_0, Q_1, Q_2, Q_3) &= (4, 1, 1, 1), \end{aligned}
