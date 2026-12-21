@@ -18782,7 +18782,7 @@
       "thumbnail": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox/thumb.jpg",
       "status": "live",
       "added": "2026-12-21",
-      "chapter": "ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md",
+      "chapter": 38,
       "section": "38.53",
       "presets": [
         "three-tier-3plus3plus6-dof-permission-locks",
@@ -18829,10 +18829,16 @@
       ],
       "theory": [
         {
-          "label": "§38.51",
-          "label_en": "§38.51",
-          "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase",
-          "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase"
+          "label": "§38.53",
+          "label_en": "§38.53",
+          "href": "../zh/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html",
+          "href_en": "../en/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html"
+        },
+        {
+          "label": "A211",
+          "label_en": "A211",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
         }
       ],
       "lean": []
