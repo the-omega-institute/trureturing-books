@@ -26,10 +26,18 @@ function spectrum(byte) {
 }
 
 function clockOK(c) {
-  const bytes = c.hex.match(/../g).map(h => parseInt(h, 16));
-  const load = bytes.filter(x => [0, 8].every(n => pop(x) !== n)).length;
-  return bytes.length === 8 && c.pop === bytes.reduce((n, x) => n + pop(x), 0) &&
-    pop(c.sigma) === load && c.load === load && c.rate === [9,4,3,2,1,1,1,1,1][load];
+  const word = BigInt('0x' + c.hex);
+  const counts = Array(8).fill(0);
+  for (let z = 0; z < 4; z++) for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+    const octant = (x >> 1) + 2*(y >> 1) + 4*(z >> 1);
+    const local = x%2 + 2*(y%2) + 4*(z%2);
+    const on = Number((word >> BigInt(x + 4*y + 16*z)) & 1n);
+    if (c.occupancy[octant][local] !== on) return false;
+    counts[octant] += on;
+  }
+  const sigma = counts.reduce((m, n, i) => n > 0 && n < 8 ? m | (1 << i) : m, 0);
+  return c.pop === pop(word) && c.sigma === sigma && c.load === pop(sigma) &&
+    c.rate === [9,4,3,2,1,1,1,1,1][pop(sigma)];
 }
 
 function verify(s, i, label) {
@@ -69,7 +77,7 @@ function verify(s, i, label) {
   } else {
     const saturation = s.index === 4 ? s.control : defaults[4];
     test('saturation and positive clock', clockOK(s.core) && s.core.pop === 32 + 4*saturation &&
-      s.core.load === 8 - saturation && s.core.hex.match(/../g).filter(b => b === 'FF').length === saturation);
+      s.core.hex === '6996966996696996'.slice(0, 16 - 2*saturation) + 'FF'.repeat(saturation));
     const r2 = 3**2 + 4**2 + 12**2;
     test('reciprocal Cayley charts', s.radius2 === r2 && same(s.charts, [1, r2].map(d =>
       [(d*d-r2)/(2*d), 3, 4, 12, (d*d+r2)/(2*d)])));
@@ -121,7 +129,7 @@ async function live(i) {
     await settle(page);
     check('drag rotates the stage', (await read(page)).cam.yaw !== s.cam.yaw);
   }
-  for (const value of i === 4 ? range(8) : [0, maxima[i]]) {
+  for (const value of i === 4 ? range(9) : [0, maxima[i]]) {
     await slide('#control', value);
     const changed = await read(page);
     check(card + ' selects ' + value, changed.control === value);
@@ -131,11 +139,11 @@ async function live(i) {
     if (i === 1) check('visible geometric share', values[0] === '66.99%' && values[1] === '169 = 13²');
     if (i === 2) check('visible depth ' + value, values[0] === (2**value)+' / '+(2**value)+' = 1');
     if (i === 4) {
-      verify(changed, i, 'load ' + (8-value));
-      const mask = 256 - 2**value;
+      verify(changed, i, 'filled bytes ' + value);
+      const mask = [0xFF,0xFF,0xFF,0xFC,0xF0,0xF0,0xF0,0xC0,0][value];
       check('visible roughness mask ' + value, changed.core.sigma === mask &&
         values[2] === '0x'+mask.toString(16).toUpperCase().padStart(2, '0'));
-      check('visible rate ' + value, values[0] === 'N = '+[1,1,1,1,1,2,3,4][value]+' ≥ 1');
+      check('visible rate ' + value, values[0] === 'N = '+[1,1,1,1,1,1,1,3,9][value]+' ≥ 1');
     }
   }
   await click('#resetView');

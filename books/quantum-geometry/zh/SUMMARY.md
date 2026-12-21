@@ -130,6 +130,7 @@
   - [29.11 新旧概念全连通 $K_N$、极小圆弧体的“三角形稳定性”与模型中的三维空间刚性锁死](ch34-s10-trihedron-rigidity.md)
   - [29.12 量子极小圆弧微分元与路径积分缝合宏观物理：扶正百年的微积分对偶](ch34-s11-quantum-arcs-and-macro-integrals.md)
   - [29.13 一弧生三相与万物互为路径积分：“线·面·体 $\leftrightarrow$ 粒子·波·场”的三阶对应与“反者道之动”回环](ch34-s12-triadic-duality.md)
+  - [29.14 极小圆弧体是什么：双圆弧有理球面合成、6–12–8 正交骨架、四元数旋量和乐与穿孔 Chair7 喉腔（MODEL）](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)
 - [第三十章 内割弦隧穿与极小圆弧体微积分：枢轴重整化、阿秒时间双缝、以旋代差与有限精度斯托克斯定理](ch30-chord-tunneling-and-arc-calculus.md)
   - [30.1 极小圆弧体内割弦面、打破排序壁垒的枢轴八度重整化与瞬子隧穿](ch34-s26-chord-tunneling-and-pivot-renormalization.md)
   - [30.2 正交虚空间割弦隧穿与阿秒时间双缝跨时刻自干涉](ch34-s27-imaginary-chord-tunneling-and-temporal-double-slit.md)
