@@ -585,6 +585,16 @@ Between consecutive points of $T$, each carrier time lies outside the open inter
 
 Interior carrier points can decide the result. Take $Q_*=\delta_2+\delta_3$ on the band $[1,3]$ and assign densities $4$ and $-3$ to the two atoms. The residual is zero at both $1$ and $3$, and is $-1$ at $2$. Comparing only the band endpoints would accept the candidate $q=1$.
 
+#### A three-point test with two conserved moments
+
+Impose both ordinary-mass and reciprocal-moment conservation on $Q_*=\sum_{x\in S}m_x\delta_x$, where $S$ is a finite set of positive times and each $m_x>0$. Put $u_x=m_x e(x)/x$ and recover the error by $e(x)=xu_x/m_x$. The conditions are $\sum_{x\in S}xu_x=0$ and $\sum_{x\in S}u_x=0$, with budget $\sum_{x\in S}|u_x|\le\rho$. Fix a pair of thresholds and retain the hinge difference $F$. The sharp residual loss is $\rho$ times the maximum of zero and the following expression over all $x<y<z$ in $S$.
+$$
+\frac12\left|F(y)-\frac{(z-y)F(x)+(y-x)F(z)}{z-x}\right|.
+$$
+At tolerance $d$, each time gives a strip $|F(x)-a-bx|\le d$ in the affine coefficient plane. On three points, shifting the line through the outer points by half the middle defect attains the least tolerance. Helly's theorem gives a single affine fit from the triple fits. Subtracting it leaves the pairing unchanged. A maximizing triple supports signed weights proportional to $(z-y,-(z-x),y-x)$, which cancel both moments. Scaling these weights and choosing their sign attains the bound. With fewer than three support points the loss is zero. [Helly (1930)](https://doi.org/10.1007/bf01696777) · [Lean sharp two-moment loss](https://github.com/the-omega-institute/trureturing/blob/26f47f5db1c8e85b6dfe10be80532f01fcefc048/D5/S3/Geometry/ProbabilityTransport/JointMomentTripleLoss.lean#L262)
+
+Attainment here uses positive mass at the three chosen points. On a general compact carrier the affine fit supplies an upper bound. Sharpness there requires a separate construction of perturbations conserving both moments.
+
 #### The reciprocal cost of cancelling ordinary mass
 
 Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
