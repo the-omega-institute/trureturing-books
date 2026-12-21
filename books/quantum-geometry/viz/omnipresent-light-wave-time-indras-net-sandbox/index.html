@@ -8,9 +8,14 @@
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script>
+  // The shared shell recognizes a cited figure by embed=1 and a preset.
   const viewURL = new URL(location.href);
-  if (viewURL.searchParams.get('mode') === 'embed') {
-    viewURL.searchParams.set('embed', '1');
+  const query = viewURL.searchParams;
+  if (query.get('embed') === 'figure' || query.get('mode') === 'embed') {
+    if (query.get('embed') === 'figure' && !query.get('preset')) {
+      query.set('preset', 'darkness-frustration-and-first-bit-15tick-chiral-wave');
+    }
+    query.set('embed', '1');
     history.replaceState(history.state, '', viewURL);
   }
 </script>
@@ -64,11 +69,43 @@
       <button class="handle thumb-hide" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-orientation="horizontal"
         aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-labelledby="dialLabel"></button>
     </div>
-    <div class="strip">
+    <div class="strip" id="trendStrip">
       <section class="panel">
         <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
         <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
       </section>
+    </div>
+    <div class="strip" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+      <div data-compare="wave" hidden>
+        <span><span class="zh">初态</span><span class="en">Seed</span></span>
+        <button type="button" data-seed="0"><span class="zh">空寂 2688</span><span class="en">Void 2688</span></button>
+        <button type="button" data-seed="1"><span class="zh">首光 2696</span><span class="en">Lit 2696</span></button>
+      </div>
+      <div data-compare="arc" hidden>
+        <span>(E, B)</span>
+        <button type="button" data-tick="0">0°</button>
+        <button type="button" data-tick="1">−90°</button>
+        <button type="button" data-tick="2">−180°</button>
+        <button type="button" data-tick="3">−270°</button>
+      </div>
+      <div data-compare="clock" hidden>
+        <span>Δτ²</span>
+        <button type="button" data-tick="1"><span class="zh">类光段 · 0</span><span class="en">Null leg · 0</span></button>
+        <button type="button" data-tick="2"><span class="zh">折叠腔 · 4</span><span class="en">Cavity · 4</span></button>
+      </div>
+      <div data-compare="word" hidden>
+        <span>0xAAA</span>
+        <button type="button" data-slice="6">6 + 6</button>
+        <button type="button" data-slice="4">4 + 4 + 4</button>
+      </div>
+      <div data-compare="net" hidden>
+        <span>a</span>
+        <button type="button" data-tick="0">0</button>
+        <button type="button" data-tick="7">7</button>
+        <button type="button" data-tick="42">42</button>
+        <button type="button" data-tick="63">63</button>
+        <input id="node" type="range" min="0" max="63" step="1" aria-label="中心地址 a" data-aria-en="Center a">
+      </div>
     </div>
     <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiment tour">
       <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
@@ -115,6 +152,9 @@
     </div>
     <p class="lede"><span class="zh">这幅图不是证明。位运算给出有限模型内的结果。</span><span class="en">This figure is not a proof. The bit operations give results within a finite model.</span></p>
     <div class="lean num"><span class="ok">NUM</span><div>
+      <p>Fix(κ₆) = {21,22,25,26,37,38,41,42}<br>
+        <span class="zh">静止字中有 0 / 8 个满足 κ₆ 不动条件。只有 42 也在三相旋转下不动。</span>
+        <span class="en">Of the static words, 0 / 8 are fixed by κ₆. Only 42 is fixed by both κ₆ and the three-phase rotation.</span></p>
       <p>§39.20.1 (39.20.2) · Φ₀,₀(p,n,42) = (n, p ⊕ Sn, 42)<br>
         n = x + 2y + 4z, Sn = y + 2z + 4x</p>
       <p><span class="zh">当前三位循环右移一位，与过去三位异或。只有整字变化才计一拍。十五步后，2688 原地不动（0 / 15），2696 首次返回（15 / 15）。</span>
@@ -123,34 +163,39 @@
         <span class="zh">1 条各向同性对角环（周期 3），3 条纯横模环（周期 5），3 条耦合手性波环（周期 lcm(3,5) = 15）。</span>
         <span class="en">One isotropic diagonal cycle of period 3, three pure transverse cycles of period 5, and three coupled chiral cycles of period lcm(3,5) = 15.</span></p>
       <p id="census"></p>
-      <p><span class="zh">横波沿 k = (0,0,1) 传播。四相中每一步 (E,B) → (−B,E) 都保持 E × B = k。十五拍后还差一次四分之一转，因此不存在保相位的 15 到 4 投影。两者的乘积周期为 lcm(15, 4) = 60。</span>
+      <p>E · B = E · k = B · k = 0<br>‖E‖² + ‖B‖² = 2<br>
+        <span class="zh">横波沿 k = (0,0,1) 传播。四相中每一步 (E,B) → (−B,E) 都保持 E × B = k。十五拍后还差一次四分之一转，因此不存在保相位的 15 到 4 投影。两者的乘积周期为 lcm(15, 4) = 60。</span>
         <span class="en">Along k = (0,0,1), each quarter turn (E,B) → (−B,E) preserves E × B = k. After 15 steps the vectors are one turn short, ruling out a phase-preserving projection onto the four phases. The product period is lcm(15, 4) = 60.</span></p>
       <p><span class="zh">腔内去程 (1,0,0,1) 和回程 (1,0,0,−1) 各为类光，Δτ² = 0。发射至返回的总位移 (2,0,0,0) 为类时，Δτ² = 4 &gt; 0，Δτ = 2。</span>
         <span class="en">The outbound (1,0,0,1) and inbound (1,0,0,−1) legs are each null, Δτ² = 0. The emission-to-return separation (2,0,0,0) is timelike, Δτ² = 4 &gt; 0 and Δτ = 2.</span></p>
+      <p>Δτ² = Δt² − ‖Δx‖²<br>(15,0,0,0) ⇒ Δτ² = 225</p>
       <p>0xAAA = 2730 · (42,42) ⇄ (10,10,10)<br>
         κ₁₂(2730) = 2730 · Γ₁₂(2730) = (1,1,1) = π_pix(2730)<br>
         <span class="zh">κ₁₂ 固定整字，Γ₁₂ 复现外帧。按波律 Φ₀,₀，2730 = ι₃,₃,₆(2,5,42) → 2725，所在十五拍环与 2696 的环不相交。</span>
         <span class="en">κ₁₂ fixes the word and Γ₁₂ reproduces its outer frame. Under Φ₀,₀, 2730 = ι₃,₃,₆(2,5,42) → 2725 on a 15-cycle disjoint from the orbit of 2696.</span></p>
+      <p>T_a(w) = w ⊕ (a ⊕ 42) · T_a(a) = 42<br>
+        <span class="zh">每个中心 a 都有 21 条三相射线。每条射线的三字异或以及其余 63 字的异或都等于 a。0x0AAAAAAAAAAAAAAA 的十个六位壳均为 42。</span>
+        <span class="en">Each center a has 21 three-phase rays. The XOR of each triple and the XOR of all 63 other words both equal a. All ten six-bit layers of 0x0AAAAAAAAAAAAAAA read 42.</span></p>
       <span class="zh">三相异或归心</span><span class="en">Three-phase XOR recovers the center</span> · <span id="chartCount"></span>
     </div></div>
     <div class="lean model"><span class="ok">MODEL</span><div>
-      <p><span class="zh">四相横波给出互补的矢量见证。腔钟模型把内部二进制波的一个十五拍周期嵌入为 (15,0,0,0)，由此得到 Δτ² = 225，Δτ = 15。</span>
-        <span class="en">The transverse wave supplies a complementary vector witness. The cavity-clock model assigns the separation (15,0,0,0) to one 15-tick internal binary cycle, giving Δτ² = 225 and Δτ = 15.</span></p>
-      <span class="zh">三相网把每个局部原点记为 42，十层脊柱重复这一局部编码。</span>
-      <span class="en">Each local origin in the three-phase net reads 42, repeated across ten layers.</span>
+      <p><span class="zh">模型把不重复的波相变化读作时间，把腔内驻波读作观察者的钟。把一个十五拍二进制波周期嵌入为 (15,0,0,0)，即 Δτ = 15，是额外假设。仅靠轨道无法推出静质量。</span>
+        <span class="en">The model reads changes of wave phase as time and a standing wave in a cavity as the observer’s clock. Assigning (15,0,0,0) and Δτ = 15 to one binary cycle is an extra assumption. The orbit alone does not establish rest mass.</span></p>
+      <span class="zh">模型把同一字兼作波和门表解释为自指，把各节点均可居中的对称性解释为因陀罗网的“遍在”。</span>
+      <span class="en">The model interprets the shared wave and gate word as self-reference. In the Indra’s net analogy, “omnipresence” means every node can serve as the center.</span>
     </div></div>
     <div class="lean argued"><span class="ok">ARGUED</span><div>
       <p><span class="zh">横波与能流方向借用</span><span class="en">Transverse fields and energy flow follow </span>Maxwell (1865) – Poynting (1884).</p>
-      <p>Einstein (1905) – Minkowski (1908) – Penrose (2010)<span class="zh">提供了讨论固有时、光锥与共形几何的背景。</span><span class="en"> provide context for proper time, light cones and conformal geometry.</span></p>
+      <p>Einstein (1905) – Minkowski (1908/1909) – Penrose (2010)<span class="zh">提供了讨论固有时、光锥与共形几何的背景。</span><span class="en"> provide context for proper time, light cones and conformal geometry.</span></p>
       <p>Spinoza (<i>Ethica</i>, 1677)<span class="zh">的“自因”启发了数据与门表同字的比喻。</span><span class="en"> inspires the analogy of self-cause in a word that also encodes its gates.</span></p>
-      <p><span class="zh">《华严经》（699 年译本）与法藏的华严思想以因陀罗网比喻重重映现。</span><span class="en">Indra’s net evokes mutual reflection in the <i>Avataṃsaka Sūtra</i> (Chinese translation, 699 CE) and Fazang’s <i>Huayan</i> tradition.</span></p>
+      <p><span class="zh">《华严经》的因陀罗网与法藏的《华严五教章》《华严金狮子章》（699 年）为相互映现提供背景。</span><span class="en">Indra’s net evokes mutual reflection in the <i>Avataṃsaka Sūtra</i> and Fazang’s <i>Huayan Wujiao Zhang</i> and <i>Treatise on the Golden Lion</i> (699 CE).</span></p>
     </div></div>
     <div class="lean open"><span class="ok">OPEN</span><div>
-      <span class="zh">离散四分之一转如何在连续极限给出场方程与可测的钟速？这里的有限枚举尚未回答。</span>
-      <span class="en">Can the discrete quarter turn yield field equations and measurable clock rates in a continuum limit? The finite counts leave this open.</span>
+      <span class="zh">连续极限能否恢复 U(1) 麦克斯韦波动方程？辐射产生质量的阈值是什么？多胞元之间如何动态拼接非阿贝尔规范坐标图？</span>
+      <span class="en">Does the continuum limit recover the U(1) Maxwell wave equations? What threshold converts radiation into mass? How do dynamical non-Abelian gauge charts fit together across cells?</span>
     </div></div>
-    <p><span class="zh"><a target="_top" href="../../zh/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html">§39.18 背景</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A216</a></span>
-      <span class="en"><a target="_top" href="../../en/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html">§39.18 background</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A216</a></span></p>
+    <footer><span class="zh"><a target="_top" href="../../zh/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html">§39.20</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A216</a></span>
+      <span class="en"><a target="_top" href="../../en/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html">§39.20</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A216</a></span></footer>
   </section>
 </dialog>
 <script src="main.js"></script>

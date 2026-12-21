@@ -1,7 +1,7 @@
 .indra {
   --muted: color-mix(in srgb, var(--dim) 65%, var(--ink));
   /* Keep antialiased selection edges warm against the blue panels. */
-  --amber: color-mix(in srgb, var(--tr-amber) 70%, var(--tr-magenta));
+  --amber: color-mix(in srgb, var(--tr-amber) 60%, var(--tr-magenta));
   --glow-amber: none;
 }
 .indra h1 { margin: 0; font: 700 24px/1.2 var(--font-display); overflow-wrap: anywhere; }
@@ -30,6 +30,48 @@
 :root[data-shot] .indra .strip, :root[data-thumb-mode] .indra .strip { display: none; }
 .indra .strip .head h2 { letter-spacing: 0; font-size: 12px; }
 .indra .strip canvas { height: 70px; }
+#stops {
+  order: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  height: auto;
+  min-width: 0;
+  color: var(--ink);
+  font: 600 13px var(--font-data);
+}
+#stops [data-compare]:not([hidden]) { display: flex; align-items: center; gap: 3px; }
+#stops [data-compare] > span { margin-right: 3px; color: var(--cyan); }
+#stops button {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-hot);
+  background: var(--void);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#stops button:hover { border-color: var(--cyan); }
+#stops button[aria-pressed="true"] {
+  color: var(--amber);
+  border-color: currentColor;
+  box-shadow: inset 0 -2px currentColor;
+}
+#node { width: clamp(72px, 24vw, 180px); min-height: 34px; margin-inline-start: 6px; }
+#drawer footer { margin-top: 16px; font: 600 15px var(--font-data); }
+#drawer footer a { color: var(--cyan); text-underline-offset: 3px; }
+:root[data-embed][data-figure] .lab .center { grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; }
+:root[data-embed][data-figure] .lab #stops { display: flex !important; }
+:root[data-embed][data-figure] .lab .tour { padding-block: 2px; }
+:root[data-embed][data-figure] .tour button { min-height: 30px; height: 30px; }
+:root:is([data-shot], [data-thumb-mode]) #stops { display: none; }
+@media (max-width: 540px) {
+  #stops { gap: 3px 8px; font-size: 12px; }
+  #stops button { min-width: 29px; padding-inline: 6px; }
+}
 #trendValue { font: 12px var(--font-data); color: var(--ink); }
 .indra .controls-panel label, .indra .readouts-panel h2 {
   display: flex;

@@ -102,6 +102,7 @@ const ids = [...$('presets').querySelectorAll('[data-preset]')].map(b => b.datas
 const [WAVE, ARC, CAVITY, WORD, NET] = ids;
 const presets = {
   [WAVE]: {
+    comparison: 'wave',
     end: 15, still: 5, rate: 2, view: [-.42, .91, 1], scene: drawWave,
     title: ['一位之差', 'One bit apart'], dial: ['更新步数', 'Update step'],
     caption: ['过去三位 ⊕ 当前三位右旋一位', 'Past XOR current rotated right by one bit'],
@@ -110,6 +111,7 @@ const presets = {
     strip: ['两帧的三位', 'Past and present bits'],
   },
   [ARC]: {
+    comparison: 'arc',
     end: 4, still: 1, rate: 1, view: [-.56, .57, 1], scene: drawArc,
     title: ['两横一纵 · 2 + 1 = 3', 'Two transverse axes, one ray'], dial: ['四分之一转', 'Quarter turns'],
     caption: ['(E, B) ↦ (−B, E) · k = (0, 0, 1)', '(E, B) ↦ (−B, E) · k = (0, 0, 1)'],
@@ -118,6 +120,7 @@ const presets = {
     strip: ['横向分量', 'Transverse components'],
   },
   [CAVITY]: {
+    comparison: 'clock',
     end: 2, still: 2, rate: .6, view: [-.23, .32, 1], scene: drawClocks,
     title: ['同一束光，两种间隔', 'One ray, two intervals'], dial: ['坐标时间', 'Coordinate time'],
     caption: ['左侧沿光锥，右侧折回喉口 42', 'Free light at left, return to throat 42 at right'],
@@ -126,6 +129,7 @@ const presets = {
     strip: ['空间位移', 'Displacement'],
   },
   [WORD]: {
+    comparison: 'word',
     end: 11, still: 6, rate: 2, view: [-.3, .38, 1], scene: drawWord,
     title: ['同一组十二位', 'The same twelve bits'], dial: ['位号 · 从低位起', 'Bit from the right'],
     caption: ['外圈每六位一组，内圈每四位一组', 'Outer groups of six, inner groups of four'],
@@ -134,6 +138,7 @@ const presets = {
     strip: ['6 + 6 / 4 + 4 + 4', '6 + 6 / 4 + 4 + 4'],
   },
   [NET]: {
+    comparison: 'net',
     end: 63, still: 42, rate: 4, view: [0, 0, 1], scene: drawNet,
     title: ['因陀罗网 · 21 条射线', 'Indra’s net · 21 rays'], dial: ['中心地址 a', 'Center a'],
     caption: ['每条射线上的三颗珠子异或得中心', 'The three nodes on each ray XOR to the hub'],
@@ -142,7 +147,7 @@ const presets = {
     strip: ['十层脊柱', 'Ten layers'],
   },
 };
-let card = WAVE, bit = 1, nodes = [];
+let card = WAVE, bit = 1, slice = 6, nodes = [];
 const spec = () => presets[card];
 const tick = () => Math.round(clock.t);
 const tuple = arr => '(' + arr.join(', ') + ')';
@@ -238,14 +243,15 @@ function drawWord({ point, size }, t) {
     const count = ring ? 4 : 6;
     const color = ring ? P.magenta : P.cyan;
     for (let j = 0; j < 12; j += count) {
-      tube('group' + ring + j, sample(48, f => pos(j - .34 + f*(count - .32), ring)), color, size*1.6, .8);
+      tube('group' + ring + j, sample(48, f => pos(j - .34 + f*(count - .32), ring)),
+        color, size * (slice === count ? 1.8 : .8), slice === count ? .9 : .4);
     }
     for (const i of seq(12)) {
       bead('bit' + ring + '-' + i, pos(i, ring), (core >> i) & 1 ? color : P.violet, size*1.55);
       if (!ring) tube('match' + i, [pos(i, 0), pos(i, 1)], i === t ? P.sigma : P.dim, size*(i === t ? .85 : .38));
     }
   }
-  return pos(t, 0);
+  return pos(t, slice === 6 ? 0 : 1);
 }
 
 function drawNet({ point, size }, a) {
@@ -278,16 +284,23 @@ function show(result, rows, detail, trend) {
 
 function update(t) {
   $('dial').value = $('lam').value = t;
+  if (card === NET) $('node').value = t;
+  for (const button of $('stops').querySelectorAll('[data-compare]:not([hidden]) button')) {
+    const data = button.dataset;
+    const pressed = data.seed != null ? +data.seed === bit : data.slice != null ? +data.slice === slice
+      : +data.tick === (card === ARC ? t % 4 : t);
+    button.setAttribute('aria-pressed', pressed);
+  }
   text('value', t + ' / ' + spec().end);
   handle.setAttribute('aria-valuenow', t);
   if (card === WAVE) {
     const run = waves[bit], { word, ticks } = run[t];
     const pair = tuple(unpack(word));
-    show(pair + ' · ' + word, [
+    show(pair + ' · ' + word + ' · τ = ' + ticks, [
       ['ticks', L('实际拍数', 'Elapsed ticks'), ticks + ' / 15'],
       ['seed', L('起点', 'Seed'), run[0].word + ' → ' + word],
-      ['dark', L('暗态自指不动点', 'Frozen words fixed by K'), survivors.length + ' / ' + dark.length],
-      ['throat', L('非暗态', 'Outside darkness'), 'K(42) = ' + kleinSelfRef6(42)],
+      ['dark', L('暗态自指不动点', 'Frozen words fixed by κ₆'), survivors.length + ' / ' + dark.length],
+      ['throat', L('共同不动点', 'Joint fixed point'), 'κ₆(42) = R₄₂(42) = ' + kleinSelfRef6(42)],
       ['cycles', L('非零轨道', 'Nonzero orbits'), census],
     ], L('八个暗态', 'Frozen words') + '\n' + dark.join(' · ') + '\n' +
       L('十五步内的拍数', 'Ticks in fifteen updates') + '  ' + waves.map(run => run[15].ticks).join(' ↔ '),
@@ -295,11 +308,12 @@ function update(t) {
   } else if (card === ARC) {
     const [E, B] = phases[t], flux = tuple(cross3(E, B));
     show('E × B = ' + flux, [
-      ['angle', L('累积转角', 'Turn'), t*90 + '°'],
+      ['angle', L('绕 +k 旋转', 'Turn about +k'), (t ? '−' : '') + t*90 + '°'],
       ['electric', 'E', tuple(E)], ['magnetic', 'B', tuple(B)],
       ['dots', 'E·B / E·k / B·k', [dot3(E,B), dot3(E,K), dot3(B,K)].join(' / ')],
       ['flux', L('坡印廷方向', 'Poynting direction'), flux],
-    ], 'E ⊥ B ⊥ k\nE × B = +k', t + ' × 90°');
+      ['energy', '‖E‖² + ‖B‖²', dot3(E,E) + dot3(B,B)],
+    ], 'E ⊥ B ⊥ k\nE × B = +k', t + ' × (−90°)');
   } else if (card === CAVITY) {
     const displacement = t === 1 ? 1 : 0;
     const free = properTimeSq(t, 0, 0, t), folded = properTimeSq(t, 0, 0, displacement);
@@ -313,7 +327,7 @@ function update(t) {
     ], 'Δτ² = Δt² − Δx² − Δy² − Δz²\nc = 1', 'Δz = ' + t + ' / ' + displacement);
   } else if (card === WORD) {
     const b = (core >> t) & 1;
-    show('0xAAA = ' + core + ' · b' + t + ' = ' + b, [
+    show('0xAAA · ' + tuple(slice === 6 ? halves : gates) + ' · b' + t + ' = ' + b, [
       ['halves', '6 + 6', tuple(halves)], ['gates', '4 + 4 + 4', tuple(gates)],
       ['fixed', 'κ₁₂(2730)', kleinSelfRef12(core)],
       ['gamma', 'Γ₁₂(2730) = π_pix(2730)', tuple(gamma)],
@@ -336,7 +350,9 @@ function update(t) {
 }
 
 function strip(t) {
-  const cv = $('trend'), dpr = TRV.fitCanvas(cv), ctx = cv.getContext('2d');
+  const cv = $('trend');
+  if (!cv.clientWidth) return;
+  const dpr = TRV.fitCanvas(cv), ctx = cv.getContext('2d');
   const width = cv.width / dpr, height = cv.height / dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
@@ -383,6 +399,9 @@ function draw() {
   if (stageOffscreen()) {
     pendingFrame = true;
     strip(t);
+    // Finish the prepared scene once so kit.solid can copy and park it.
+    // Starting an empty frame here would erase the picture.
+    if (TRV.embed && !sc.parked()) sc.end();
     return;
   }
   pendingFrame = false;
@@ -409,8 +428,9 @@ let rendered;
 const clock = kit.clock({
   play: $('play'), label: $('tau'), step: 1,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
-  onChange(t) {
+  onChange(t, c) {
     const n = Math.round(t);
+    if (!c.playing && t !== n) c.set(n, true);
     if (rendered !== n) {
       rendered = n;
       update(n);
@@ -422,6 +442,7 @@ function seek(n) {
   clock.pause();
   clock.set(n);
 }
+clock.stepBy = delta => seek(tick() + delta);
 function copyAriaTitles() {
   for (const b of document.querySelectorAll('.tbtn')) {
     b.title = TRV.L(b.dataset.ariaZh || b.getAttribute('aria-label') || '', b.dataset.ariaEn || b.getAttribute('aria-label') || '');
@@ -457,6 +478,8 @@ const cards = kit.cards($('presets'), {
     clock.pause();
     card = id;
     source(1);
+    slice = 6;
+    for (const group of $('stops').children) group.hidden = group.dataset.compare !== spec().comparison;
     $('source').hidden = id !== WAVE;
     const p = spec();
     clock.rate = p.rate;
@@ -469,6 +492,21 @@ const cards = kit.cards($('presets'), {
     localize();
   },
 });
+$('stops').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const data = button.dataset;
+  if (data.seed != null) {
+    source(+data.seed);
+    seek(spec().end);
+  } else if (data.slice != null) {
+    clock.pause();
+    slice = +data.slice;
+    update(tick());
+    paint();
+  } else seek(+data.tick);
+  if (event.detail) stage.focus({ preventScroll: true });
+};
 // Hidden controls still change the card, but bypass kit.cards' unconditional release/refresh.
 for (const controls of [$('presets'), $('tour')]) {
   controls.addEventListener('click', e => {
@@ -485,9 +523,9 @@ for (const b of $('source').querySelectorAll('button')) b.onclick = () => {
   source(Number(b.dataset.bit));
   seek(0);
 };
-for (const id of ['lam','dial']) $(id).oninput = e => seek(Number(e.target.value));
+for (const id of ['lam','dial','node']) $(id).oninput = e => seek(Number(e.target.value));
 $('rew').onclick = () => seek(0);
-$('step').onclick = () => seek(tick() + 1);
+$('step').onclick = () => clock.stepBy(1);
 $('resetView').onclick = () => sc.view(spec().view, 240);
 
 let drag;

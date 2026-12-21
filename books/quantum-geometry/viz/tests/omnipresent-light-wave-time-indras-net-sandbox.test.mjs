@@ -96,6 +96,60 @@ for (const a of words) {
 }
 eq('chart conjugacy and triple XOR', [triples,data.pairCount], [4096,4096]);
 
+// Hold only the completion of the first real shader compile. The stage must
+// leave the viewport after the renderer exists but before kit can park it.
+async function parkDuringCompile() {
+  const p = await T.newPage();
+  await p.route('**/solid-core.js', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `
+      import { createScene as create } from './solid-core.js?original';
+      export * from './solid-core.js?original';
+      export function createScene(options) {
+        const scene = create(options);
+        const prepare = scene.prepare;
+        const gate = Promise.withResolvers();
+        window.releaseShader = gate.resolve;
+        scene.prepare = renderer => Promise.all([prepare(renderer), gate.promise]);
+        return scene;
+      }`,
+  }));
+  await T.goto(book, id, '?embed=1&lang=en', p);
+  await p.locator('#stage[aria-busy=true] .solid-gl').waitFor();
+  const move = visible => p.evaluate(visible => new Promise(resolve => {
+    const stage = document.getElementById('stage');
+    stage.style.transform = visible ? '' : 'translateY(200vh)';
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting !== visible) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(stage);
+  }), visible);
+  await move(false);
+  check('offscreen compile is still pending', await p.evaluate(() =>
+    !TRV.solids[0].parked() && document.getElementById('stage').ariaBusy === 'true'));
+  await p.evaluate(() => window.releaseShader());
+  await settle(p);
+  const parked = await p.evaluate(() => {
+    const sc = TRV.solids[0], cv = document.getElementById('cv');
+    const pixels = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    let ink = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 128) ink++;
+    return sc.contexts === 1 && sc.parked() && !document.querySelector('.solid-gl') &&
+      !sc.el.hasAttribute('aria-busy') && ink > cv.width * cv.height * .01;
+  });
+  check('shader completion parks the first context with a visible snapshot', parked);
+  await move(true);
+  await settle(p);
+  check('return after early parking renders a new frame', await p.evaluate(() => {
+    const sc = TRV.solids[0];
+    return sc.contexts === 2 && !sc.parked() && sc.faces > 0;
+  }));
+  await p.close();
+}
+await parkDuringCompile();
+
 await stageFirstChecks(T, book, id, { solid: { preset: ids[0] } });
 await T.goto(book, id, '?lang=en');
 await settle(page);
@@ -106,21 +160,36 @@ await page.click('[data-bit="1"]');
 await slide(15);
 eq('lit return', [await read('#ticks'),await read('#seed'),await read('#cycles')],
   ['15 / 15','2696 → 2696','63 = 1×3 + 3×5 + 3×15']);
-await slide(5);
-await page.click('#play');
-check('pause on rounded-up playback frame', await until(page, () => {
-  const { t, playing } = INDRA_LIGHT_64_DEBUG.state;
-  if (!playing || t >= 14 || Math.round(t) === Math.floor(t)) return false;
+// Freeze an actual playing clock between ticks, then pause through its button.
+const fractional = await page.evaluate(() => {
+  const play = document.getElementById('play');
   TRV.kit.pause();
-  return true;
-}));
-const displayed = Number(await page.locator('#stageHandle').getAttribute('aria-valuenow'));
+  clock.set(2);
+  play.click();
+  clock.set(2.6);
+  const time = INDRA_LIGHT_64_DEBUG.state.t;
+  const during = ['lam', 'dial'].map(id => document.getElementById(id).valueAsNumber);
+  play.click();
+  return [time, ...during];
+});
+const displayed = 3;
+eq('fractional playback displays one integer on both sliders', fractional, [2.6, displayed, displayed]);
+async function synced(action, n) {
+  eq(action, await page.evaluate(() => {
+    const { t, playing } = INDRA_LIGHT_64_DEBUG.state;
+    return [t, playing, Number(document.getElementById('stageHandle').getAttribute('aria-valuenow')),
+      ...['lam', 'dial'].map(id => document.getElementById(id).valueAsNumber)];
+  }), [n, false, n, n, n]);
+}
+await synced('pause snaps to the displayed frame', displayed);
+for (const slider of ['#lam', '#dial']) {
+  await page.locator(slider).press('ArrowRight');
+  await synced(slider + ' advances one', displayed + 1);
+  await page.locator(slider).press('ArrowLeft');
+  await synced(slider + ' goes back one', displayed);
+}
 await page.click('#step');
-eq('step advances the displayed frame', await page.evaluate(() => [
-  INDRA_LIGHT_64_DEBUG.state.t,
-  Number(document.getElementById('stageHandle').getAttribute('aria-valuenow')),
-  INDRA_LIGHT_64_DEBUG.state.playing,
-]), [displayed + 1, displayed + 1, false]);
+await synced('Step advances the displayed frame', displayed + 1);
 await choose(page,1);
 check('product period in the vector preset', (await read('#presetNote')).includes('lcm(15, 4) = 60'));
 for (const t of range(5)) {
@@ -198,28 +267,42 @@ for (const key of ['a','d','w','s','+','-']) {
   eq('reset after ' + key, await camera(), home);
 }
 
-// Include the composited HTML, slider, and antialiased canvas edges in the palette check.
+// Check the raw WebGL pixels and the composited page, including antialiased edges.
 async function checkPalette(p, name) {
   const png = await p.screenshot({ fullPage: true, animations: 'disabled' });
   const result = await p.evaluate(async src => {
+    function scan(image) {
+      const { width, height } = image;
+      const ctx = new OffscreenCanvas(width, height).getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const data = ctx.getImageData(0, 0, width, height).data;
+      let green = 0, ink = 0, first;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i+3] > 128) ink++;
+        if (data[i+1] > Math.max(data[i], data[i+2])) {
+          first ??= [i/4 % width, Math.floor(i/4/width), ...data.slice(i,i+4)];
+          green++;
+        }
+      }
+      return { green, first, ink };
+    }
     const img = new Image();
     img.src = src;
     await img.decode();
-    const { width, height } = img;
-    const ctx = new OffscreenCanvas(width, height).getContext('2d');
-    ctx.drawImage(img, 0, 0);
-    const rgba = ctx.getImageData(0, 0, width, height).data;
-    let count = 0, first;
-    for (let i = 0; i < rgba.length; i += 4) {
-      if (rgba[i+1] > Math.max(rgba[i], rgba[i+2])) {
-        first ??= [i/4 % width, Math.floor(i/4/width), ...rgba.slice(i,i+3)];
-        count++;
-      }
-    }
-    return { count, first };
+    TRV.kit.flush();
+    const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
+    return { stage: scan(canvas), page: scan(img) };
   }, 'data:image/png;base64,' + png.toString('base64'));
-  check(name + ' has zero green pixels', result.count === 0, JSON.stringify(result));
+  check(name + ' drawn with zero green pixels', result.stage.ink > 0 &&
+    result.stage.green === 0 && result.page.green === 0, JSON.stringify(result));
 }
+const cover = await T.open(book, id, '?thumb=1&lang=zh', {
+  viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce',
+});
+await cover.evaluate(() => TRV_THUMB());
+await settle(cover);
+await checkPalette(cover, 'Cover');
+await cover.context().close();
 async function layout(p) {
   return p.evaluate(() => {
     const rect = s => document.querySelector(s).getBoundingClientRect();
@@ -246,11 +329,53 @@ async function layout(p) {
     };
   });
 }
-const stills = [['ticks','5 / 15'],['angle','90°'],['proper','4'],['halves','(42, 42)'],['hub','42']];
+const stills = [['ticks','5 / 15'],['angle','−90°'],['proper','4'],['halves','(42, 42)'],['hub','42']];
+const comparisons = [
+  [['seed', 0, '2688 · τ = 0'], ['seed', 1, '2696 · τ = 15']],
+  [x, ny, nx, y].map((e, i) => ['tick', i, '(' + e.join(', ') + ')']),
+  [['tick', 1, '0 ↔ Δτ² = 0'], ['tick', 2, '0 ↔ Δτ² = 4']],
+  [['slice', 4, '(10, 10, 10)'], ['slice', 6, '(42, 42)']],
+  [0,7,42,63].map(a => ['tick', a, 'a = ' + a + ' · Tₐ(a) = 42']),
+];
 for (const [i,key] of ids.entries()) {
-  const still = await openStill(T, book, id, key, 'en');
-  eq('declared still ' + i, await still.locator('#'+stills[i][0]).textContent(), stills[i][1]);
-  await still.context().close();
+  for (const lang of ['zh', 'en']) {
+    const still = await openStill(T, book, id, key, lang);
+    eq(lang + ' declared still ' + i, await still.locator('#'+stills[i][0]).textContent(), stills[i][1]);
+    await checkPalette(still, lang + ' still ' + i);
+    await still.context().close();
+  }
+  const figure = await T.open(book, id, '?lang=en&embed=figure&preset=' + key, { viewport: { width: 334, height: 500 } });
+  await settle(figure);
+  const strip = figure.locator('main.center .strip#stops');
+  check('figure ' + i + ' exposes comparisons without side panels', await strip.isVisible() &&
+    await figure.locator('.side:visible, .deck:visible').count() === 0);
+  for (const [attr, value, expected] of comparisons[i]) {
+    const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
+    await button.click();
+    await settle(figure);
+    const actual = (await figure.locator(i === 1 ? '#electric' : '#stageResult').textContent()).replace(/\s+/g, ' ');
+    check('figure ' + i + ' ' + attr + ' ' + value, actual.includes(expected) &&
+      await button.getAttribute('aria-pressed') === 'true', actual);
+  }
+  if (i === 4) {
+    await strip.locator('#node').fill('31');
+    await strip.locator('#node').press('ArrowRight');
+    eq('figure selects an arbitrary center', await figure.locator('#hub').textContent(), '32');
+  }
+  for (const width of [334, 740]) {
+    await figure.setViewportSize({ width, height: 500 });
+    await settle(figure);
+    check('figure ' + i + ' controls fit at ' + width, await strip.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return box.top >= document.getElementById('stage').getBoundingClientRect().bottom &&
+        box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth &&
+        [...el.querySelectorAll('button,input')].every(b => {
+          const r = b.getBoundingClientRect();
+          return !r.width || (r.left >= 0 && r.right <= innerWidth && r.height >= 24);
+        });
+    }) && await overflowX(figure) === 0);
+  }
+  await figure.context().close();
 }
 for (const lang of ['zh','en']) {
   const p = await T.open(book,id,'?lang=' + lang);
@@ -285,6 +410,16 @@ for (const lang of ['zh','en']) {
     'Γ₁₂(2730) = (1,1,1) = π_pix(2730)','(2,5,42) → 2725'].every(v => num.includes(v)), num);
   const model = await p.locator('#drawer .lean.model').innerText();
   check(lang + ' 15-tick cavity embedding in MODEL', model.includes('(15,0,0,0)') && model.includes('Δτ = 15'));
+  check(lang + ' Klein, energy, interval and chart counts in NUM',
+    ['Fix(κ₆)', '‖E‖² + ‖B‖² = 2', 'Δτ² = 225', '4096 / 4096'].every(s => num.includes(s)));
+  eq(lang + ' chapter and ledger destinations', await p.locator('#drawer footer a:visible')
+    .evaluateAll(as => as.map(a => [a.innerText, a.getAttribute('href'), a.target])), [
+    ['§39.20', '../../' + lang + '/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html', '_top'],
+    ['A216', '../../' + lang + '/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger', '_top'],
+  ]);
+  const open = await p.locator('#drawer .open').innerText();
+  check(lang + ' open questions', (lang === 'en' ? ['U(1)', 'radiation', 'non-Abelian']
+    : ['U(1)', '辐射', '非阿贝尔']).every(s => open.includes(s)), open);
   await checkPalette(p, lang + ' drawer');
   if (lang === 'en') {
     eq('English drawer',await cjkLeftovers(p),[]);
