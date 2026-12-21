@@ -17398,6 +17398,138 @@
       "capture_lock": "links"
     },
     {
+      "id": "discrete-nested-gr-qm-selfref-universe-sandbox",
+      "code": "OMEGA//NESTED-UNIVERSE",
+      "title": "离散嵌套宇宙中的引力、相干与自指",
+      "title_en": "Gravity, coherence and self-reference in nested cells",
+      "summary": "从一个 64 格原胞出发，比较逐层缩放、波前延迟、相干投影和观察者回路，再对照四种读法。",
+      "summary_en": "Follow one 64-site cell through a change of scale, a delayed wavefront, a diagonal measurement and an observer loop. Compare the four readings side by side.",
+      "path": "discrete-nested-gr-qm-selfref-universe-sandbox/",
+      "thumbnail": "discrete-nested-gr-qm-selfref-universe-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 39,
+      "section": "39.16",
+      "presets": [
+        "discrete-tile-infinite-nesting-and-scale-invariant-c1",
+        "classical-gr-nullspace-mass-lapse-and-geodesic-deflection",
+        "quantum-subhorizon-chair44-coherence-and-window-collapse",
+        "selfref-observer-512to1-homoiconic-42-and-uv-ir-klein-loop",
+        "trinity-gr-qm-selfref-paradigm-synthesis-matrix"
+      ],
+      "preset_titles": {
+        "discrete-tile-infinite-nesting-and-scale-invariant-c1": {
+          "zh": "尺度减半，波速不变",
+          "en": "Half the scale, same speed"
+        },
+        "classical-gr-nullspace-mass-lapse-and-geodesic-deflection": {
+          "zh": "质量让波前落后",
+          "en": "Mass delays the wavefront"
+        },
+        "quantum-subhorizon-chair44-coherence-and-window-collapse": {
+          "zh": "测量留下八个极点",
+          "en": "Eight poles survive a reading"
+        },
+        "selfref-observer-512to1-homoiconic-42-and-uv-ir-klein-loop": {
+          "zh": "观察者回到同一点",
+          "en": "The observer returns"
+        },
+        "trinity-gr-qm-selfref-paradigm-synthesis-matrix": {
+          "zh": "同一原胞的四种读法",
+          "en": "Four readings of one cell"
+        }
+      },
+      "tags": [
+        "离散时空",
+        "重整化",
+        "相干",
+        "自指"
+      ],
+      "tags_en": [
+        "Discrete spacetime",
+        "Renormalization",
+        "Coherence",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§39.15 · 几何基础",
+          "label_en": "§39.15 · Geometric foundations",
+          "href": "../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html",
+          "href_en": "../en/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "chair44-stereoscopic-tape-u64-addressing-sandbox",
       "code": "OMEGA//CHAIR-TAPE64",
       "title": "Chair44 立体纸带与 u64 伸缩寻址",
