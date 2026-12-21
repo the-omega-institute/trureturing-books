@@ -229,6 +229,7 @@
         - [Finite Observations for the RH Synchronization Coefficients](appendix-a-native-rh-synchronization-window.md)
         - [Finite Observations on the Actual RH Zero Support](appendix-a-native-rh-actual-zero-support.md)
         - [RH Spectral Readouts from Native Gate Timing](appendix-a-native-rh-gate-timing.md)
+        - [Readout Loss under Two Moment Constraints](appendix-a-native-rh-two-moment-loss.md)
       - [Shared-axis recovery of random Gram laws](appendix-a-native-rh-shared-axis-recovery.md)
         - [Sharp station counts for shared-axis recovery](appendix-a-native-rh-shared-axis-station-counts.md)
         - [Mixed-coordinate repairs for shared-axis recovery](appendix-a-native-rh-shared-axis-mixed-repair.md)
