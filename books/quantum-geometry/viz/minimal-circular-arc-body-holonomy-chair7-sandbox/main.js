@@ -256,7 +256,8 @@ function draw(sc,state,P) {
     arrow(O,p,P.amber,1);
     bead(p,P.amber,8);
     tag('P',p,'am',30);
-    if (u) tag('+X',mul(X,1.08));
+    const xLabel=mul(X,1.08), [lx,ly]=sc.p(xLabel), [px,py]=sc.p(p);
+    if (u && Math.hypot(lx-px,ly-py)>38) tag('+X',xLabel);
     return p;
   }
 
@@ -268,7 +269,10 @@ function draw(sc,state,P) {
     basis.forEach((a,i) => {
       const path = s => arc(a,basis[(i+1)%3],s);
       tube('path'+i,curve(path),P.magenta,0.016);
-      sc.arrow(path(0.48),path(0.56),{color:P.ink,width:3*size,headSize:12*size});
+      // Keep the direction marker outside the path tube even at high zoom.
+      sc.arrow(mul(path(0.48),1.024),mul(path(0.56),1.024),{
+        color:P.ink,width:3*size,headSize:Math.max(12*size,0.06*sc.unit)
+      });
       bead(a,P.ink);
     });
     axisTags();
@@ -394,7 +398,7 @@ function mount() {
   const {kit,L,palette} = TRV;
   const $ = id => document.getElementById(id);
   const stage=$('stage'), title=$('stageTitle'), legend=$('legend');
-  const state = {preset:morph,t:1,u:2,v:3};
+  const state = {preset:morph,t:1,u:2,v:3,lens:'num'};
   const P = {...palette,deep:palette.panelEdge,purple:palette.faint};
   const options = {canvas:$('cv'), onChange:() => paint()};
   const sc = kit.solid(stage,options);
@@ -507,7 +511,7 @@ function mount() {
   let stops = [], previous;
   function update() {
     const {preset,t,u,v}=state;
-    const frameKey=[preset,TRV.lang(),u,v,looping(preset) ? Math.floor(t) :
+    const frameKey=[preset,TRV.lang(),state.lens,u,v,looping(preset) ? Math.floor(t) :
       preset===chair ? Number(t>=0.5) : preset===cascade ? 0 : t].join('/');
     if (frameKey!==previous) {
       previous=frameKey;
@@ -518,7 +522,8 @@ function mount() {
         legend.children[0].hidden=legend.children[2].hidden=t<0.5;
       }
       $('stageSub').textContent=data.sub;
-      $('comparison').textContent=data.comparison || '';
+      $('comparison').textContent=TRV.figure && preset===chair && state.lens==='num'
+        ? 'NUM · '+data.rows[1][1]+' · '+data.rows[2][1] : data.comparison;
       $('hero').textContent=data.hero;
       $('explain').textContent=data.why;
       $('readouts').replaceChildren(...data.rows.map(([label,value]) => {
@@ -542,6 +547,7 @@ function mount() {
     $('loopControl').hidden=!looping(preset);
     $('cayleyControls').hidden=preset!==cascade;
     $('puncture').hidden=preset!==chair;
+    if (TRV.figure) $('lenses').hidden=preset!==chair;
     legend.replaceChildren(...card.legend.map(([color,...name]) => {
       const text=node('span',L(...name)), swatch=document.createElement('i');
       swatch.className='sw '+color;
@@ -580,7 +586,12 @@ function mount() {
       content();
     }
   });
-  kit.chips($('lenses'),'lens',lens => { $('model').hidden=lens!=='model'; });
+  if (TRV.figure) $('tour').append($('lenses'));
+  kit.chips($('lenses'),'lens',lens => {
+    state.lens=lens;
+    $('model').hidden=lens!=='model';
+    update();
+  });
   $('rew').onclick=() => seek(0);
   $('resetView').onclick=() => sc.view(experiments[state.preset].view);
   $('puncture').onclick=() => seek(state.t>=0.5 ? 0 : 1);

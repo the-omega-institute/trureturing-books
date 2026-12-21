@@ -92,7 +92,9 @@ function geometryChecks() {
 }
 
 async function inkBounds(page) {
-  return page.evaluate(() => {
+  return page.evaluate(async () => {
+    TRV.kit.flush();
+    await TRV.kit.ready();
     TRV.kit.flush();
     const canvas=document.querySelector('canvas.solid-gl') || document.querySelector('#cv');
     const {width:w,height:h}=canvas;
@@ -137,7 +139,19 @@ async function narrow(T,lang,width) {
     await settle(page);
     assert.equal(await page.locator('[data-preset][aria-pressed=true]').getAttribute('data-preset'),preset);
     await citedReadouts(page,presets.indexOf(preset));
+    if (preset===presets[4]) {
+      const num=await page.innerText('#comparison');
+      assert.match(num,/NUM.*inc = 1.*inc = 2/);
+      await page.click('[data-lens=model]');
+      assert.match(await page.innerText('#comparison'),/MODEL.*π_macro.*3.*9/);
+      await page.click('[data-lens=num]');
+      assert.equal(await page.innerText('#comparison'),num);
+      await settle(page);
+    }
     if (preset===presets[1]) {
+      await page.click('#rew');
+      await settle(page);
+      await stageChecks(page,lang);
       for (const [j,[u,v,expected]] of examples.entries()) {
         await page.locator('#stageHandle').press(j ? 'ArrowRight' : 'Home');
         const visible=await page.innerText('#stageSub');
@@ -222,6 +236,12 @@ async function embeddedPlayback(T) {
   await page.waitForFunction(() => !TRV.solids[0].parked());
   await settle(page);
   assert.equal(await page.evaluate(() => TRV.solids[0].contexts),before+1);
+  await page.click('[data-preset="'+presets[4]+'"]');
+  await page.click('[data-lens=model]');
+  assert.ok(await page.isVisible('#model'));
+  assert.match(await page.innerText('#modelNote'),/Rank 3.*Nullity 9/);
+  await page.click('[data-lens=num]');
+  assert.ok(await page.isHidden('#model'));
   await host.close();
   T.check('playing embed parks on scroll, creates zero offscreen contexts and resumes rendering',true);
 }
@@ -491,6 +511,22 @@ async function controls(T,lang) {
     assert.equal(await hero(),'w'+n+' = ('+expected+')');
   }
   await choose(3);
+  await settle(p);
+  for (const [loops,vector,spinor] of [
+    [1,[0,0,1],[0,Math.SQRT1_2,Math.SQRT1_2]],
+    [4,[0,1,0],[0,-1,0]],
+    [8,[0,1,0],[0,1,0]]
+  ]) {
+    await p.locator('#stops button').filter({hasText:'N = '+loops}).click();
+    const {arrows,cyan,amber}=await renderedGeometry(p);
+    assert.deepEqual(arrows.map(([,,style]) => style.color),[cyan,amber]);
+    for (const [i,expected] of [vector,spinor].entries()) {
+      const [a,b]=arrows[i], d=b.map((x,j) => x-a[j]);
+      const len=Math.hypot(...d);
+      assert.ok(expected.every((x,j) => Math.abs(x-d[j]/len)<1e-9),'arrow '+i+' at N = '+loops);
+    }
+  }
+  await press('#stage','Home');
   await press('#stage','End');
   assert.equal(await hero(),'q^8 = +4096');
   assert.match(await p.innerText('#readouts'),/\+16/);
@@ -570,8 +606,8 @@ async function stageChecks(p,lang) {
 // Inspect the calls reaching the real renderer during one repaint.
 async function renderedGeometry(p) {
   return p.evaluate(() => {
-    const sc=TRV.solids[0], {ink,amber,violet,magenta}=TRV.palette;
-    const calls={line:[],circle:[],tube:[]};
+    const sc=TRV.solids[0], {ink,amber,violet,magenta,cyan}=TRV.palette;
+    const calls={line:[],circle:[],tube:[],arrow:[]};
     const originals={};
     for (const name of Object.keys(calls)) {
       originals[name]=sc[name];
@@ -583,7 +619,7 @@ async function renderedGeometry(p) {
     try {
       TRV.kit.flush();
     } finally { Object.assign(sc,originals); }
-    return {lines:calls.line,circles:calls.circle,tubes:calls.tube,ink,amber,violet,magenta};
+    return {lines:calls.line,circles:calls.circle,tubes:calls.tube,arrows:calls.arrow,ink,amber,violet,magenta,cyan};
   });
 }
 
