@@ -27,8 +27,14 @@ const now = h => Math.floor(h / 8) % 8;
 function cell(h, ext, d) {
   const b = bits(h, 12), e = bits(ext, 3), input = bits(d, 6);
   const n = b.slice(3, 6);
-  return word([...n, ...n.map((v, i) => (v + b[i] + b[7 + 2 * i] + 1 + e[i]) % 2),
-    ...input.map((v, j) => (v + b[6 + j] + (j % 2 ? n[(j - 1) / 2] : 0)) % 2)]);
+  const force = n.map((_, i) => {
+    const a = n[(i+1)%3], c = n[(i+2)%3];
+    return [0, 1, a, 1 - a*c][word(b.slice(6+2*i,8+2*i))];
+  });
+  const throat = input.map((v, j) => (v + b[6+j]) % 2);
+  // For pair (low,high), R₄₂ produces (1−high, low XOR high).
+  const rotated = [0,2,4].flatMap(j => [1-throat[j+1], (throat[j]+throat[j+1])%2]);
+  return word([...n, ...force.map((v, i) => (v+b[i]+e[i])%2), ...rotated]);
 }
 function nextWorld(w, ds) {
   const snapshot = w.map(h => bits(now(h), 3));
@@ -40,7 +46,7 @@ function nextWorld(w, ds) {
 }
 function nested([a, b], ext) {
   const s = cell(cell(b, now(a), 0), now(a), 0);
-  return [cell(a, ext, s % 64), s];
+  return [cell(a, ext, Math.floor(s / 64) ^ 42), s];
 }
 const card = i => '[data-preset="' + ids[i] + '"]';
 async function act(action) {
@@ -52,6 +58,51 @@ const click = s => act(page.click(s));
 const fill = (s, n) => act(page.locator(s).fill(String(n)));
 const choose = (s, n) => act(page.selectOption(s, String(n)));
 const key = k => act(page.locator('#stageHandle').press(k));
+async function offscreenPreset() {
+  const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
+    viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
+  });
+  await settle(p);
+  const preset = ids[1];
+  const button = p.locator('[data-preset="' + preset + '"]');
+  const stage = p.locator('#stage');
+  const intersection = () => stage.evaluate(el => new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      observer.disconnect();
+      resolve(entry.isIntersecting);
+    });
+    observer.observe(el);
+  }));
+  const renderer = () => stage.evaluate(el => {
+    const sc = window.TRV.solids[0];
+    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts];
+  });
+  await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('334×500 full embed scrolled past the stage', !(await intersection()));
+  const [above, parked, contexts] = await renderer();
+  check('Visible frame parked before the preset click', above && parked && contexts > 0);
+  await button.click();
+  await settle(p);
+  const selected = await state(p);
+  eq('Offscreen preset click changes state without recreating WebGL',
+    [selected.card, selected.tick, ...await renderer()], [preset, 3, true, true, contexts]);
+  await p.locator('#tick').evaluate(input => {
+    input.value = '2';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await settle(p);
+  eq('Offscreen clock changes state without recreating WebGL',
+    [(await state(p)).tick, ...await renderer()], [2, true, true, contexts]);
+  await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('Stage re-enters the viewport', await intersection());
+  await settle(p);
+  const resumed = await state(p);
+  eq('One context resumes the latest preset and clock',
+    [resumed.card, resumed.tick, ...await renderer()], [preset, 2, false, false, contexts + 1]);
+  await p.context().close();
+}
+
+await offscreenPreset();
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
 
@@ -63,6 +114,10 @@ const audit = await page.evaluate(({ vectors, controls, pairs }) => {
   const twoLayers = pairs.map((v, i) => m.stepCoupled2Layer(i % 8, v));
   const boundary = m.stepCubeWorld8(controls, vectors[0])[0];
   return {
+    permutations: [m.swapXY3(7), m.swapYZ3(7), m.rotL3(7), m.swapXY3(1), m.rotL3(1),
+      m.swapXY3(m.swapYZ3(1)), m.swapYZ3(m.swapXY3(1))],
+    exception: m.compileIntentMinTax(64, 0, 0, 7),
+    targets: [0, 42].map(d => (m.stepCell(0, 0, m.stepCell(0, d, 64)) >> 3) & 7),
     forward, backward: forward.map(w => m.invertCubeWorld8(controls, w)),
     twoLayers, unwound: twoLayers.map((v, i) => m.invertCoupled2Layer(i % 8, v)),
     locked: [boundary, boundary ^ 1, boundary ^ 8].map(h =>
@@ -70,6 +125,9 @@ const audit = await page.evaluate(({ vectors, controls, pairs }) => {
     intents: pairs.map(([h], i) => m.compileIntentMinTax(h, i % 8, Math.floor(i / 8), (i + 1) % 8)),
   };
 }, { vectors, controls, pairs });
+eq('Common fixed point 7, equal outputs on 1 and noncommuting orders', audit.permutations, [7,7,7,2,2,2,4]);
+eq('Non-vacuum H=64 target 7', [audit.exception.validCount, audit.exception.bestD,
+  audit.exception.minTax, audit.targets], [12,0,0,[7,4]]);
 eq('96 independent input bits follow the specified neighbor wiring', audit.forward, vectors.map(v => nextWorld(v, controls)));
 eq('inverse reads flux from the next past slice', audit.backward, vectors);
 eq('nested driver runs two inner steps before feedback', audit.twoLayers, pairs.map((p, i) => nested(p, i % 8)));
@@ -85,6 +143,11 @@ eq('all control fibers and minima with changing external fields', audit.intents,
   pairs.map(([h], i) => intent(h, i % 8, Math.floor(i / 8), (i + 1) % 8)));
 // The interaction scenarios depend on these transitions being correct.
 if (T.results.some(result => !result.ok)) await T.finish();
+for (const lang of ['zh', 'en']) {
+  await click('[data-lang-set="' + lang + '"]');
+  eq(lang + ' standalone breadcrumb', await page.locator('header .crumb[href="../"]:visible').allInnerTexts(),
+    [lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
+}
 eq('five ordered scenarios', await page.locator('[data-preset]').evaluateAll(els => els.map(b => b.dataset.preset)), ids);
 eq('four evidence tiers', await page.locator('#drawer .lean').evaluateAll(els => els.map(b => b.className)),
   ['lean num', 'lean model', 'lean argued', 'lean open']);
@@ -100,7 +163,9 @@ for (let t = 1; t <= 5; t++) {
   worlds.push(nextWorld(worlds[t - 1], [t === 1 ? 22 : 0, 0, 0, 0, 0, 0, 0, 0]));
   eq('pulse at tick ' + t, s.world, worlds[t]);
   const n = s.world.map(now);
-  if (t <= 3) check('visible mask at ' + t, (await page.innerText('#stageResult')).startsWith(['', '0x00', '0x01', '0x16'][t]));
+  const mask = ['0x00', '0x01', '0x17', '0x7F', '0xFF'][t-1];
+  check('visible mask at ' + t, (await page.innerText('#stageResult')).startsWith(mask));
+  if (t === 3) eq('source and first shell', [n[0], n[1], n[2], n[4]], [7,2,1,2]);
   if (t === 4) eq('second shell precedes Bob', [n[3], n[5], n[6], n[7]], [6, 5, 6, 0]);
   if (t === 5) eq('Bob first receives 3', n[7], 3);
 }
@@ -115,7 +180,7 @@ for (const field of ['past', 'now']) {
 }
 eq('no early disturbance at Alice', [now(concurrent.solo[0]), now(concurrent.world[0])], [1, 1]);
 const meet = await click('#step');
-eq('irreducible deflection at the intersection', [now(meet.solo[0]), now(meet.world[0])], [0, 2]);
+eq('irreducible deflection at the intersection', [now(meet.solo[0]), now(meet.world[0])], [5, 7]);
 await click('[data-dual="0"]');
 check('solo controls', (await page.innerText('#caption')).includes('(2, 0'));
 await click('[data-dual="1"]');
@@ -134,8 +199,11 @@ for (const i of range(8)) {
   check('clock budget ' + i, (await page.innerText('#stageResult')).endsWith('= ' + beats));
 }
 
-await click(card(3));
-await click('#rew');
+check('Non-vacuum example displayed', (await page.innerText('#detail')).includes('12 codes. Δ = 0 → 7 (cost 0), Δ = 42 → 4'));
+const coupled = await click(card(3));
+eq('Two autonomous steps displace the parent', [coupled.pair, coupled.recovered], [[1400,4062],24]);
+eq('Undo second step', (await click('#back')).pair, [1344,38]);
+eq('Undo first step', (await click('#back')).pair, [2688,1361]);
 const steps = [[2688, 1361]];
 for (const mode of ['C', 'A', 'B', 'C']) {
   const last = steps.at(-1);
@@ -187,6 +255,13 @@ for (const i of range(5)) {
   const before = await yaw();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
+  const ticks = [];
+  for (const dy of [0,43,44,45,88]) {
+    await page.mouse.move(box.x + box.width / 2 + 44, box.y + box.height / 2 + dy);
+    ticks.push((await state(page)).tick);
+  }
+  check('Continuous monotonic diagonal crossing ' + i, ticks[0] > 1 && ticks[4] < 1 &&
+    ticks.slice(1,4).every(v => v === 1) && ticks.slice(1).every((v,j) => v <= ticks[j]), JSON.stringify(ticks));
   await page.mouse.move(box.x + box.width / 2 + 64, box.y + box.height / 2, { steps: 4 });
   await page.mouse.up();
   await settle(page);
@@ -254,7 +329,7 @@ for (const [i, preset] of ids.entries()) {
   const s = await state(still);
   eq('still frame ' + i, [s.tick, s.playing], [[3, 3, 7, 2, 8][i], false]);
   const pair = nested(nested([2688, 1361], 0), 0);
-  const witnesses = ['0x16', '0 ⊕ 2 = 2', '= 3', '(' + pair.join(', ') + ')', '96 / 96'];
+  const witnesses = ['0x17', '5 ⊕ 7 = 2', '= 3', '(' + pair.join(', ') + ')', '96 / 96'];
   check('static readout ' + i, (await still.innerText('#stageResult')).includes(witnesses[i]));
   await still.context().close();
 }

@@ -14,7 +14,7 @@
 <div class="app lab observers">
   <header class="top">
     <div class="brand">
-      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
       <h1>OMEGA<span>//</span>MULTI-OBSERVER-96</h1>
       <p class="tagline"><span class="zh">相隔三条棱，鲍勃在第五拍才看见爱丽丝的信号。</span><span class="en">Three edges away, Bob first sees Alice’s signal on tick five.</span></p>
     </div>
@@ -133,15 +133,17 @@
       <button type="button" class="chip" id="closeInfo" aria-label="关闭" data-aria-en="Close">×</button></div>
     <p><span class="zh">这是有限模型的演示，不是证明。背景见<a target="_top" href="../../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html">§38.51 的 42 进位阶梯</a>。</span><span class="en">This finite simulation is not a proof. For background see <a target="_top" href="../../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html">the carry staircase of 42 in §38.51</a>.</span></p>
     <div class="lean num"><span class="ok">NUM</span><div>
-      <span class="zh">每个节点保存过去 p、现在 n 和喉口 u，分别占 3、3、6 位。三条邻边的输入分别交换 xy、交换 yz、循环左移一位，再异或为 F。π 读取第 1、3、5 位（从 0 起），ι 将三位放回这些位置。</span>
-      <span class="en">Each node stores past p, present n and throat u in 3, 3 and 6 bits. Swap xy on the x input, swap yz on y and rotate left once on z. XOR the results to get F. π extracts bits 1, 3 and 5 counting from zero. ι deposits three bits there.</span>
-      <p>p′ = n<br>n′ = p ⊕ n ⊕ π(u ⊕ 42) ⊕ F<br>u′ = u ⊕ ι(n) ⊕ Δ</p>
+      <span class="zh">每个节点用 3、3、6 位保存过去 p、现在 n、喉口 u。邻域场 E 将三路输入分别经 σXY、σYZ、ρL 置换后异或。交换顺序会改变结果，σXY(σYZ(1)) = 2，σYZ(σXY(1)) = 4。三者都固定 7。输入 1 时，σXY(1) = ρL(1) = 2 只是输出重合。</span>
+      <span class="en">Each cell stores past p, present n and throat u in 3, 3 and 6 bits. The field E combines three permuted inputs by XOR. Order matters. σXY(σYZ(1)) = 2 while σYZ(σXY(1)) = 4. All three permutations fix 7. On input 1, σXY(1) = ρL(1) = 2 is an equal output only.</span>
+      <p>p′ = n<br>n′ = p ⊕ F(n,u) ⊕ E<br>u′ = R₄₂(u ⊕ Δ)</p>
+      <span class="zh">F 的每轴由两位选择常数 0、常数 1、下一轴或另两轴的与非。R₄₂ 逐对执行 0 → 1 → 3 → 0，保持 2。</span>
+      <span class="en">Each pair selects 0, 1, the next axis or NAND of the other two axes for F. R₄₂ cycles each pair through 0 → 1 → 3 → 0 and fixes 2.</span>
       <span class="zh">固定控制码，先用 p′ 恢复 n 和邻域通量，再还原 u 与 p。方向编译遍历 64 个码，比较第二拍的 n，按翻转数择优。</span>
       <span class="en">With controls fixed, p′ recovers n and the incoming flux. Undo u before solving for p. The compiler checks n after two ticks for all 64 codes and minimizes the number of flips.</span>
     </div></div>
     <div class="lean model"><span class="ok">MODEL</span><div>
-      <span class="zh">四道限制依次锁定过去、锁定当拍边界、只接收本地六位输入、每拍只跨一条邻边。并发实验把鲍勃移到 1 号节点。预算 12 下，每次本地滴答耗费 1 加翻转数。模式 C 固定外层的 n，让子胞先走两步，再用子胞的 p′ 与 n′ 驱动外层。</span>
-      <span class="en">Four constraints fix the past, fix the immediate boundary, admit only a local six-bit input and limit transmission to one edge per tick. The concurrent run moves Bob to node 1. Each local beat spends one unit plus its flips from a budget of 12. Mode C holds the outer n fixed through two substeps, then feeds the inner p′ and n′ back to the outer port.</span>
+      <span class="zh">四道限制依次锁定过去、锁定当拍边界、只接收本地六位输入、每拍只跨一条邻边。并发实验把鲍勃移到 1 号节点。预算 12 下，每次本地滴答耗费 1 加翻转数。模式 C 固定外层的 n，让子胞先走两步，再用子胞的 u′ ⊕ 42 驱动外层。</span>
+      <span class="en">Four constraints fix the past, fix the immediate boundary, admit only a local six-bit input and limit transmission to one edge per tick. The concurrent run moves Bob to node 1. Each local beat spends one unit plus its flips from a budget of 12. Mode C holds the outer n fixed through two substeps, then feeds the inner u′ ⊕ 42 back to the outer port.</span>
     </div></div>
     <div class="lean argued"><span class="ok">ARGUED</span><div>
       <span class="zh">同一拍的所有节点只读取旧快照。到对角至少要跨三条棱，所以第二拍才显现的扰动最早在第五拍抵达。</span>

@@ -11,9 +11,20 @@ const swapYZ3 = n => (n & 1) | ((n & 2) << 1) | ((n & 4) >> 1);
 const rotL3 = n => ((n << 1) & 7) | (n >> 2);
 const popcnt3 = n => (n & 1) + ((n >> 1) & 1) + ((n >> 2) & 1);
 const popcnt6 = n => popcnt3(n) + popcnt3(n >> 3);
-// Each base-four digit has one visible and one gauge bit.
-const project = u => ((u >> 1) & 1) | ((u >> 2) & 2) | ((u >> 3) & 4);
-const deposit = n => ((n & 1) << 1) | ((n & 2) << 2) | ((n & 4) << 3);
+// §38.53. Each pair selects a gate. R₄₂ cycles 0 → 1 → 3 → 0 and fixes 2.
+function force(n, u) {
+  let result = 0;
+  for (let i = 0; i < 3; i++) {
+    const next = (n >> ((i + 1) % 3)) & 1, prev = (n >> ((i + 2) % 3)) & 1;
+    const mode = (u >> (2 * i)) & 3;
+    result |= [0, 1, next, 1 ^ (next & prev)][mode] << i;
+  }
+  return result;
+}
+function rotate42(u) {
+  const cycle = [1, 3, 2, 0];
+  return cycle[u & 3] | (cycle[(u >> 2) & 3] << 2) | (cycle[u >> 4] << 4);
+}
 
 function neighborFlux(world, i, read) {
   return swapXY3(read(world[i ^ 1])) ^ swapYZ3(read(world[i ^ 2])) ^ rotL3(read(world[i ^ 4]));
@@ -24,12 +35,12 @@ const neighborFluxFromPast3 = (worldNext, idx) => neighborFlux(worldNext, idx, p
 function stepCell(ext, d, h) {
   if (!Number.isInteger(d) || d < 0 || d > 63) throw new RangeError('Δ ∉ [0,63]');
   const n = now3(h), u = throat6(h);
-  return pack12(n, past3(h) ^ n ^ project(u ^ 42) ^ ext, u ^ deposit(n) ^ d);
+  return pack12(n, past3(h) ^ force(n, u) ^ ext, rotate42(u ^ d));
 }
 function invertCell(ext, d, next) {
   const n = past3(next);
-  const u = throat6(next) ^ deposit(n) ^ d;
-  return pack12(now3(next) ^ n ^ project(u ^ 42) ^ ext, n, u);
+  const u = rotate42(rotate42(throat6(next))) ^ d;
+  return pack12(now3(next) ^ force(n, u) ^ ext, n, u);
 }
 function stepCubeWorld8(ctrls8, world) {
   return world.map((h, i) => stepCell(neighborFluxNow3(world, i), ctrls8[i], h));
@@ -54,18 +65,21 @@ const intents = nodes.map(target => {
   return { ...result, beats: Number(12n / BigInt(1 + result.minTax)) };
 });
 
-// The subcell reads a held input twice. Its final six boundary bits drive the
-// parent. Both the held input and this code are available on the output side.
+// Two child steps share the parent's old n. The resulting throat determines
+// the same control in both directions, without storing the previous pair.
+const childControl = subNext => throat6(subNext) ^ 42;
 function stepCoupled2Layer(extMacro3, [macroH, subH]) {
   const input = now3(macroH);
   const subNext = stepCell(input, 0, stepCell(input, 0, subH));
-  return [stepCell(extMacro3, subNext & 63, macroH), subNext];
+  return [stepCell(extMacro3, childControl(subNext), macroH), subNext];
 }
 function invertCoupled2Layer(extMacro3, [macroNext, subNext]) {
   const input = past3(macroNext);
-  return [invertCell(extMacro3, subNext & 63, macroNext),
+  return [invertCell(extMacro3, childControl(subNext), macroNext),
     invertCell(input, 0, invertCell(input, 0, subNext))];
 }
+const exception = compileIntentMinTax(64, 0, 0, 7);
+const otherDirection = now3(stepCell(0, 0, stepCell(0, 42, 64)));
 const arbitraryWorld = [123, 2730, 4095, 42, 1024, 511, 3333, 77];
 const arbitraryCtrls = [63, 42, 0, 17, 33, 5, 21, 9];
 const vacuum = nodes.map(() => vac);
@@ -104,7 +118,7 @@ const presets = {
   },
   [INTENT]: {
     max: 7, still: 7, title: ['八个方向', 'Eight directions'],
-    note: ['每个方向有八个码。环上每个亮格代表预算内的一次滴答。', 'Eight codes reach each direction. Each bright sector buys one local beat.'],
+    note: ['真空零场下，每个方向有八个码。环上每个亮格代表预算内的一次滴答。', 'In vacuum with zero field, eight codes reach each direction. Each bright sector buys one local beat.'],
     trend: ['每个方向还能走几拍？', 'How many beats fit each direction?'],
   },
   [DRIVER]: {
@@ -126,7 +140,7 @@ const xyz = i => [i & 1, (i >> 1) & 1, i >> 2];
 const point = i => '(' + xyz(i).join(',') + ')';
 
 function port() {
-  if (mode === 'C') return stepCoupled2Layer(0, pair)[1] & 63;
+  if (mode === 'C') return childControl(stepCoupled2Layer(0, pair)[1]);
   return mode === 'A' ? raw : compileIntentMinTax(pair[0], 0, 0, target).bestD;
 }
 function movePair(values, command, forward) {
@@ -216,7 +230,9 @@ function render() {
       [['cy', L('滴答', 'Beat')], ['vi', L('开销', 'Cost')], ['am', L('目标', 'Target')]],
       [[L('固有时滴答', 'Proper-time beats'), beats + ' / 12'], [L('最小翻转数', 'Minimum flips'), minTax],
         [L('最优码', 'Best code'), bestD + ' · ' + binary(bestD, 6)], [L('同向码', 'Valid codes'), validCount + ' / 64']],
-      L('第 1、3、5 位控制方向，另三位可自由选择。', 'Bits 1, 3 and 5 set the direction. The other three are free.'));
+      L('真空零场下，每个方向有八个码。换成 H = 64，方向 7 有 ', 'Vacuum at zero field gives eight codes per direction. For H = 64, target 7 has ') +
+        exception.validCount + L(' 个码。', ' codes. ') + 'Δ = ' + exception.bestD + ' → 7 (' +
+        L('代价 ', 'cost ') + exception.minTax + '), Δ = 42 → ' + otherDirection + '.');
   } else if (card === DRIVER) {
     $('external').hidden = mode === 'C';
     $('drive').max = mode === 'A' ? 63 : 7;
@@ -240,7 +256,7 @@ function render() {
         [L('八个控制码', 'Eight controls'), ctrls.join(' ')], [L('八个字', 'Eight words'), world.join(' ')]],
       L('控制码从下一步生效。', 'Control changes take effect on the next step.'));
   }
-  sc.refresh();
+  paint();
 }
 
 const { add, scale } = kit.v3;
@@ -355,6 +371,8 @@ function drawCube(f) {
   return picks[focus];
 }
 function draw() {
+  drawTrend();
+  if (!stageVisible()) return;
   sc.begin();
   const f = frame();
   picks = [];
@@ -365,7 +383,6 @@ function draw() {
   handle.style.top = kit.clamp(y, f.top + 20, f.bottom - 20) + 'px';
   handle.textContent = card === DRIVER ? mode : picks.indexOf(anchor);
   sc.end();
-  drawTrend();
 }
 
 function drawTrend() {
@@ -413,6 +430,16 @@ function drawTrend() {
 
 const paint = kit.painter(draw, [stage, stageTop, stageBottom, $('trend')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint, yaw: camera[0], pitch: camera[1] });
+// kit.cards calls refresh even after the deck has scrolled the stage away.
+// Use normal painting so the embed observer retains control of WebGL.
+function stageVisible() {
+  const r = stage.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+}
+sc.refresh = () => { if (stageVisible()) paint(); };
+if (!TRV.embed && window.IntersectionObserver) {
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
+}
 function update(t) {
   const next = Math.floor(t);
   if (tick === next) return;
@@ -566,7 +593,7 @@ TRV.onLang(render);
 cards.pick(cards.initial(CONE));
 window.TRV_THUMB = async () => { cards.pick(CONE); await kit.ready(); paint.now(); };
 window.MULTI96_DEBUG = Object.freeze({
-  pack12, swapXY3, swapYZ3, rotL3, neighborFluxNow3, neighborFluxFromPast3, stepCubeWorld8, invertCubeWorld8,
+  pack12, stepCell, swapXY3, swapYZ3, rotL3, neighborFluxNow3, neighborFluxFromPast3, stepCubeWorld8, invertCubeWorld8,
   compileIntentMinTax, stepCoupled2Layer, invertCoupled2Layer, guard,
   get state() {
     return structuredClone({ card, tick, t: clock.t, playing: clock.playing, world, solo, pair, mode, history,
