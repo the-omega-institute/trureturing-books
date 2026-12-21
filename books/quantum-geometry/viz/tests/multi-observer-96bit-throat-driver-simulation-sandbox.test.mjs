@@ -10,6 +10,7 @@ const ids = [
   'arbitrary-96bit-multi-agent-time-reversal-lab',
 ];
 const T = await session();
+await stageFirstChecks(T, BOOK, ID, { solid: { preset: ids[0] } });
 const { check, page } = T;
 const eq = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   JSON.stringify({ actual, expected }).slice(0, 480));
@@ -19,7 +20,7 @@ const vacuum = Array(8).fill(2688);
 const seed = [123, 2730, 4095, 42, 1024, 511, 3333, 77];
 const controls = [63, 42, 0, 17, 33, 5, 21, 9];
 const forward16 = [169, 1400, 51, 3542, 451, 1465, 2500, 1610];
-const stills = [5, 3, 7, 2, 8];
+const stills = [5, 3, 7, 6, 8];
 
 // Independent bit columns in little-endian order. Compute parity by addition
 // and route each wire from the neighboring boundary before packing any words.
@@ -132,8 +133,13 @@ async function offscreenPreset(reducedMotion) {
   const preset = ids[1];
   const button = p.locator('[data-preset="' + preset + '"]');
   const stage = p.locator('#stage');
-  const intersection = () => stage.evaluate(el => new Promise(resolve => {
+  const intersection = () => stage.evaluate(el => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      observer.disconnect();
+      reject(new Error('No stage intersection notification within 10 seconds'));
+    }, 10000);
     const observer = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
       observer.disconnect();
       resolve(entry.isIntersecting);
     });
@@ -194,30 +200,39 @@ async function scrollDuringPreparation() {
     body: `
       import * as core from './solid-core.js?real';
       export * from './solid-core.js?real';
+      const hold = new Promise(resolve => { window.releaseShaders = resolve; });
       export function createScene(opts) {
         const scene = core.createScene(opts);
         const prepare = scene.prepare;
         scene.prepare = renderer => {
-          const hold = new Promise(resolve => { window.releaseShaders = resolve; });
           return Promise.all([prepare(renderer), hold]);
         };
         return scene;
       }`,
   }));
-  await T.goto(BOOK, ID, '?embed=1&lang=en', p);
-  const stage = p.locator('#stage');
-  await stage.locator('canvas.solid-gl').waitFor({ state: 'attached' });
-  await p.locator(card(1)).evaluate(el => el.scrollIntoView({ block: 'start' }));
-  const busy = await stage.evaluate(el => new Promise(resolve => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) return;
-      observer.disconnect();
-      resolve(el.getAttribute('aria-busy'));
-    });
-    observer.observe(el);
-  }));
-  eq('stage leaves the viewport during shader preparation', busy, 'true');
-  await p.evaluate(() => window.releaseShaders());
+  const releaseHold = () => p.evaluate(() => window.releaseShaders?.());
+  try {
+    await T.goto(BOOK, ID, '?embed=1&lang=en', p);
+    const stage = p.locator('#stage');
+    await stage.locator('canvas.solid-gl').waitFor({ state: 'attached', timeout: 10000 });
+    await p.locator(card(1)).evaluate(el => el.scrollIntoView({ block: 'start' }));
+    const busy = await stage.evaluate(el => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        observer.disconnect();
+        reject(new Error('Stage did not leave the viewport within 10 seconds during shader preparation'));
+      }, 10000);
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) return;
+        clearTimeout(timer);
+        observer.disconnect();
+        resolve(el.getAttribute('aria-busy'));
+      });
+      observer.observe(el);
+    }));
+    eq('stage leaves the viewport during shader preparation', busy, 'true');
+  } finally {
+    await releaseHold();
+  }
   await settle(p);
   eq('completed offscreen frame releases WebGL', await p.evaluate(() =>
     [TRV.solids[0].parked(), TRV.solids[0].contexts, document.querySelectorAll('.solid-gl').length]), [true, 1, 0]);
@@ -342,6 +357,10 @@ await settle(page);
 for (const lang of ['zh', 'en']) {
   if (lang === 'en') await click('[data-lang-set="en"]');
   eq(lang + ' localized mode options', await labels(), modeLabels[lang]);
+  eq(lang + ' compact evidence in the side panel', await page.locator('#evidence > .lean:visible')
+    .evaluateAll(boxes => boxes.map(box => [box.querySelector('.ok').innerText,
+      [...box.querySelectorAll('.en, .zh')].filter(s => s.checkVisibility() && s.innerText.trim()).map(s => s.className)])),
+    ['NUM', 'ARGUED', 'MODEL', 'OPEN'].map(label => [label, [lang]]));
   await click('#infoBtn');
   eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer .model #firewalls span:visible').allInnerTexts(), firewalls[lang]);
   const num = await page.innerText('#drawer .num');
@@ -404,6 +423,15 @@ if (T.results.some(result => !result.ok)) await T.finish();
 
 await click(card(1));
 const concurrent = await fill('#dial', 2);
+async function checkGuard(p, lang, t) {
+  const hud = await p.locator('#stage #guardSummary:visible').innerText();
+  const lock = t === 2 ? 1 : 7;
+  check(lang + ' live lock and first-tick collapse at ' + t, ['p′₃ = n₃ = ' + lock,
+    lang === 'en' ? '0 free bits' : '0 自由位', '64 → 1', 'n′₃ = 0 (64 / 64)'].every(text => hud.includes(text)), hud);
+  eq(lang + ' Alice compares both runs on stage at ' + t, await p.locator('#stage #stageResult:visible').innerText(),
+    t === 2 ? 'Alice · T2 · 1 = 1' : 'Alice · T3 · 5 ⊕ 7 = 2 ≠ 0');
+}
+await checkGuard(page, 'en', 2);
 for (const field of ['past', 'now']) {
   const s = await click('#' + field);
   eq(field + ' write rejected without changing any word', [s.verdict, s.world], [field, concurrent.world]);
@@ -411,6 +439,7 @@ for (const field of ['past', 'now']) {
 }
 eq('no early disturbance at Alice', [now(concurrent.solo[0]), now(concurrent.world[0])], [1, 1]);
 const meet = await click('#step');
+await checkGuard(page, 'en', 3);
 eq('irreducible deflection at the intersection', [now(meet.solo[0]), now(meet.world[0])], [5, 7]);
 for (const bob of [0, 2]) {
   const pulse = [2, bob, 0, 0, 0, 0, 0, 0], idle = Array(8).fill(0);
@@ -422,6 +451,48 @@ for (const bob of [0, 2]) {
   eq('Bob Δ=' + bob + ' displayed positions', await vector.innerText(), expected.map(now).join(' '));
 }
 
+// Capture the actual draw calls and computed swatches on a fresh frame.
+async function colors() {
+  return page.evaluate(() => {
+    const sc = TRV.solids[0], painted = {};
+    const names = ['cyan', 'violet', 'amber', 'magenta', 'dim', 'ink', 'faint'];
+    const role = color => names.find(name => TRV.palette[name] === color) ?? color;
+    const { tube, poly, bead } = sc;
+    const record = fn => (key, geometry, style) => {
+      painted[key] = role(style.color);
+      return fn(key, geometry, style);
+    };
+    try {
+      sc.tube = record(tube);
+      sc.poly = record(poly);
+      sc.bead = (p, style) => { painted[style.key] = role(style.color); return bead(p, style); };
+      TRV.kit.flush();
+    } finally {
+      Object.assign(sc, { tube, poly, bead });
+    }
+    const overlay = document.querySelector('#stage .solid-overlay');
+    if (overlay) {
+      const ctx = overlay.getContext('2d');
+      const handle = document.querySelector('#stageHandle');
+      const x = Math.round(parseFloat(handle.style.left) * overlay.width / sc.W);
+      const y = Math.round(parseFloat(handle.style.top) * overlay.height / sc.H);
+      const row = ctx.getImageData(0, y, overlay.width, 1).data;
+      const amber = TRV.palette.amber.slice(1).match(/../g).map(n => parseInt(n, 16));
+      const hits = rangeOfPixels => rangeOfPixels.some(i => row[4*i+3] === 255 && amber.every((c, j) => row[4*i+j] === c));
+      const xs = Array.from({ length: overlay.width }, (_, i) => i);
+      painted.selection = [hits(xs.slice(0, x)), hits(xs.slice(x))];
+    }
+    const ctx = document.createElement('canvas').getContext('2d');
+    painted.legend = [...document.querySelectorAll('#legend .sw')].map(sw => {
+      ctx.fillStyle = getComputedStyle(sw).backgroundColor;
+      return role(ctx.fillStyle);
+    });
+    return painted;
+  });
+}
+const wallColors = await colors();
+eq('causal crossing and public plates', [wallColors.link01, wallColors['cell0:1'], wallColors.legend],
+  ['cyan', 'cyan', ['cyan', 'violet', 'magenta', 'amber']]);
 await click(card(2));
 await click('#rew');
 eq('clicking projected node 5 sets direction 5', (await pickNode(5)).tick, 5);
@@ -436,10 +507,17 @@ for (const i of range(8)) {
     expected.fibers.map(d => d.toString(2).padStart(6, '0')));
   eq('highlighted minimum ' + i, [parseInt(await page.innerText('#fibers .best'), 2), optimal(bestD, expected)], [bestD, true]);
   check('clock budget ' + i, (await page.innerText('#stageResult')).endsWith('= ' + beats));
+  const frame = await colors();
+  eq('clock sectors, direction and legend ' + i, [range(12).map(k => frame['clock' + k]),
+    frame.selection, frame['cell' + i + ':1'], frame.legend],
+    [range(12).map(k => k >= beats ? 'dim' : cost < 2 ? 'cyan' : 'magenta'),
+      [true, true], 'dim', ['cyan', 'magenta', 'dim', 'amber']]);
 }
 
 check('Non-vacuum example displayed', (await page.innerText('#detail')).includes('12 codes. Δ = 0 → 7 (cost 0), Δ = 42 → 4'));
 await click(card(3));
+await click('#rew');
+await click('#drivers [data-mode="C"]');
 const coupled = await fill('#tick', 2);
 eq('Two autonomous steps displace the parent', [coupled.pair, coupled.recovered], [[1400,4062],24]);
 async function checkDriver(p, name, lang) {
@@ -448,6 +526,13 @@ async function checkDriver(p, name, lang) {
   check(name + ' pair with applied and preview commands', stage.includes('(1400, 4062)') && stage.includes(commands), stage);
 }
 await checkDriver(page, 'live', 'en');
+const registers = await colors();
+for (const [i, key] of ['macro', 'micro'].entries()) {
+  eq(key + ' active and inactive sectors', range(12).map(k => registers[key + k]),
+    bits(coupled.pair[i], 12).map(bit => bit ? 'violet' : 'dim'));
+}
+eq('port and tick colors', [registers.port, registers.cursor, registers.legend],
+  ['violet', 'amber', ['violet', 'dim', 'amber']]);
 eq('live delta readouts', await page.locator('#readouts > div').evaluateAll(rows =>
   rows.slice(1, 3).map(row => [row.querySelector('dt').innerText, row.querySelector('dd').innerText])),
   [['applied Δ', '21 · 010101'], ['next Δ', '63 · 111111']]);
@@ -478,6 +563,11 @@ await click(card(4));
 const initial = await click('#rew');
 eq('clicking projected node 5 selects its control', [(await pickNode(5)).selected,
   await page.inputValue('#node'), +await page.inputValue('#ctrl')], [5, '5', controls[5]]);
+const selectedColors = await colors();
+eq('selected cell, rewound matches and throat lamps', [selectedColors.selection, range(8).map(i => selectedColors['cell' + i + ':1']),
+  range(6).map(k => selectedColors['5/' + k]), selectedColors.legend],
+  [[true, true], range(8).map(() => 'cyan'), bits(seed[5], 12).slice(6).map(b => b ? 'violet' : 'faint'),
+    ['cyan', 'dim', 'violet', 'amber']]);
 eq('arbitrary seed and all controls', [initial.world, initial.ctrls], [seed, controls]);
 eq('independent sixteen-step world', range(16).reduce(w => nextWorld(w, controls), seed), forward16);
 eq('sweep returns to its seed', (await click('#sweep')).world, seed);
@@ -627,7 +717,7 @@ async function measure(p) {
   });
 }
 for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [360, 740, false], [334, 500, true]]) {
-  const p = await T.open(BOOK, ID, '?lang=en' + (embed ? '&embed=1&preset=' + ids[0] : ''), { viewport: { width, height } });
+  const p = await T.open(BOOK, ID, embed ? '?embed=1&lang=en&preset=' + ids[0] : '?lang=en', { viewport: { width, height } });
   await settle(p);
   for (const i of range(5)) {
     if (embed && i) await p.click('[data-tour="next"]');
@@ -642,6 +732,7 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
       m.fits, JSON.stringify(m));
     if (width === 1440) {
       await pixels(p, 'WebGL ' + i, '.solid-gl');
+      if (i === 2 || i === 4) await pixels(p, 'selection ' + i, '.solid-overlay');
       await pixels(p, 'trend ' + i, '#trend');
       await pixels(p, 'desktop ' + i);
     }
@@ -652,8 +743,8 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
   }
   await p.context().close();
 }
-for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
-  const query = embed === 'figure' ? '?embed=figure&lang=en' : '?embed=1&lang=zh&preset=' + ids[0];
+for (const lang of ['en', 'zh']) {
+  const query = '?embed=1&lang=' + lang + '&preset=' + ids[0];
   const cited = await T.open(BOOK, ID, query,
     { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
   await settle(cited);
@@ -664,10 +755,43 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
     if (i) await cited.click('[data-tour="next"]');
     await settle(cited);
     checkStill(lang + ' reduced-motion tour ' + i, await state(cited), i);
+    if (i === 1) {
+      await checkGuard(cited, lang, 3);
+      await cited.click('#back');
+      await checkGuard(cited, lang, 2);
+    }
     if (i === 3) await checkDriver(cited, 'figure ' + lang, lang);
   }
   await pixels(cited, lang + ' figure');
   await cited.context().close();
+
+  const timeline = await T.open(BOOK, ID, '?embed=1&lang=' + lang + '&preset=' + ids[3],
+    { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
+  await settle(timeline);
+  const modes = ['A', 'A', 'B', 'B', 'C', 'C', 'C'];
+  const titles = lang === 'en' ? ['I · Raw 6-bit input', 'II · Min-tax compiler', 'III · 24-bit loop 2×'] :
+    ['I · 外部 6 位直驱', 'II · 最小税编译', 'III · 24 位母子回路 2×'];
+  const trajectory = [[2688, 1361]];
+  for (const t of [0, 1, 2, 3, 4, 5, 6, 3, 1, 6]) {
+    await timeline.locator('#tick').fill(String(t));
+    await settle(timeline);
+    const s = await state(timeline);
+    if (t === trajectory.length) {
+      const last = trajectory.at(-1), d = s.history.at(-1).d;
+      if (t <= 2) eq(lang + ' raw command ' + t, d, [1, 7][t - 1]);
+      else if (t <= 4) check(lang + ' minimum-tax command ' + t, optimal(d, intent(last[0], 0, 0, 0)));
+      trajectory.push(t <= 4 ? [cell(last[0], 0, d), last[1]] : nested(last, 0));
+    }
+    const caption = await timeline.locator('#stage #caption:visible').innerText();
+    const result = await timeline.locator('#stage #stageResult:visible').innerText();
+    if (modes[t] === 'B') check(lang + ' live feasible fiber at ' + t,
+      caption.includes('q=0 · |F|=' + intent(trajectory[t][0], 0, 0, 0).validCount), caption);
+    eq(lang + ' cited port at tick ' + t, [s.tick, s.mode, s.history.map(h => h.mode), s.pair,
+      caption.startsWith(titles['ABC'.indexOf(modes[t])]), result.includes('(' + trajectory[t].join(', ') + ')'),
+      result.endsWith('24 / 24'), s.recovered], [t, modes[t], modes.slice(0, t), trajectory[t], true, true, true, 24]);
+  }
+  eq(lang + ' autonomous seed and two-step displacement', [trajectory[4], trajectory[6]], [[2688, 1361], [1400, 4062]]);
+  await timeline.context().close();
 
   const p = await T.open(BOOK, ID, '?lang=' + lang, { reducedMotion: 'reduce' });
   await settle(p);
@@ -702,7 +826,7 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
     const code = mode === 'A' ? 22 : stepped.history.at(-1).d;
     if (mode === 'B') check(lang + ' policy reaches octant 7 at minimum cost', optimal(code, intent(pair[0], 0, 0, 7)));
     pair = mode === 'C' ? nested(pair, 0) : [cell(pair[0], 0, code), pair[1]];
-    eq(lang + ' step ' + mode, stepped.pair, pair);
+    eq(lang + ' manual override persists ' + mode, [stepped.mode, stepped.history.at(-1).mode, stepped.pair], [mode, mode, pair]);
   }
   eq(lang + ' mixed rewind', (await press('#rew')).pair, [2688, 1361]);
   await next(4);
@@ -744,6 +868,5 @@ for (const lang of ['zh', 'en']) for (const [i, preset] of ids.entries()) {
   }
   await still.context().close();
 }
-await stageFirstChecks(T, BOOK, ID, { solid: { preset: ids[0] } });
 eq('no page or resource errors', T.errors, []);
 await T.finish();

@@ -7,17 +7,6 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
-<script>
-  // The shared shell identifies a cited figure by embed=1 and a preset.
-  {
-    const url = new URL(location.href);
-    if (url.searchParams.get('embed') === 'figure') {
-      url.searchParams.set('embed', '1');
-      if (!url.searchParams.get('preset')) url.searchParams.set('preset', 'dual-observer-96bit-lightcone-and-rewind');
-      history.replaceState(history.state, '', url);
-    }
-  }
-</script>
 <script src="../assets/shell.js"></script>
 <script src="../assets/kit.js"></script>
 </head>
@@ -64,7 +53,11 @@
       <canvas class="fill" id="cv" role="img" aria-label="八节点光锥与喉口时钟" data-aria-en="Light cone and throat clock on eight nodes"></canvas>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span id="caption"></span></div>
       <button class="handle" type="button" id="stageHandle" aria-label="拖动或按方向键步进" data-aria-en="Drag or use arrow keys to step" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
-      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+      <div class="hud-bl">
+        <output id="guardSummary" hidden></output>
+        <output id="stageResult"></output>
+        <div id="legend"></div>
+      </div>
     </div>
     <div class="strip" id="stops" role="group" aria-label="对比实验" data-aria-en="Compare states">
       <div id="ticks"></div>
@@ -129,10 +122,14 @@
       </div>
     </section>
     <section class="panel sec">
-      <h2><span class="zh">现场读数</span><span class="en">Live readings</span> <span class="tier">NUM</span></h2>
+      <h2><span class="zh">现场读数</span><span class="en">Live readings</span></h2>
       <dl class="ro" id="readouts"></dl>
       <p id="detail"></p>
     </section>
+    <div class="lean num"><span class="ok">NUM</span><span class="zh">逐位核对 96 位逆演与 24 位母子回路。</span><span class="en">Bitwise checks of the 96-bit rewind and 24-bit loop.</span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span class="zh">可逆计算与传播上限的文献依据见抽屉。</span><span class="en">Published results on reversible computing and propagation bounds.</span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span class="zh">四道防火墙与带宽时钟属于离散模型。</span><span class="en">The four guards and bandwidth clock belong to the discrete model.</span></div>
+    <div class="lean open"><span class="ok">OPEN</span><span class="zh">连续极限能否恢复洛伦兹各向同性？</span><span class="en">Does Lorentz isotropy emerge in the continuum limit?</span></div>
   </aside>
   <footer class="rail">
     <div class="transport">

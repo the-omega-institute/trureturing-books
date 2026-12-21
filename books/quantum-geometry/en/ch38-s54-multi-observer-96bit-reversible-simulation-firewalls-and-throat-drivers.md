@@ -57,7 +57,7 @@ Restricting each observer's control port to $\Delta^{(i)} \in \{0,\dots,63\}$ do
    Starting from vacuum $H_{\mathrm{vac}} = (0,0,42)$ at $E = 0$, sweeping all `64` choices of $\Delta \in \{0,\dots,63\}$ maps Tick-`1` public position to the single outcome $n'_3 = \mathbf{0}$ (`64 -> 1` gauge invisibility), forbidding instantaneous zero-tick spatial teleportation!
 
 ::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="four-kernel-firewalls-and-anti-teleport-guard" height="500"}
-Four physical firewalls and signal-contact test: every six-bit private input stays sealed inside the throat on the first tick with zero same-tick teleportation and zero free historical bits, while concurrent impulses from two vertices remain causally blind on the second tick and deflect only when their discrete light cones meet on the third tick.
+Four physical firewalls and signal-contact test: step along the timeline to inspect zero free historical bits and the 64-to-1 first-tick public collapse on stage while concurrent impulses from two vertices remain causally blind on the second tick and deflect only when their discrete light cones meet on the third tick (with manual write-attempt stress controls in the full laboratory).
 :::
 
 2. **Firewall III -- Sub-Horizon Privacy Isolation, Five-Tick Light-Cone Wavefront, and Irreducible Collision of the "Other" (`NUM` + `MODEL`)**:
@@ -105,7 +105,7 @@ Dual-observer five-tick light cone and lossless step-by-step rewind: a single pr
    On this initial-vacuum zero-field baseline, each target octant's `8`-code gauge fiber splits cleanly into minimal-bandwidth geodesic commands versus excited internal nullspace modes burning extra sub-horizon flips: under finite local flip bandwidth $B = 12$, increasing spatial stride from vacuum across `0, 1, 2, 3` axes throttles internal proper-time refresh rate $\nu_{\mathrm{prop}}$ down the staircase **`12 -> 6 -> 4 -> 3`** (`4 : 1` dilation at body-diagonal speed) -- kinematic time dilation emerges directly from spatial stride consuming finite bit-flip bandwidth (`MODEL`)!
 
 ::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="intent-compiler-kinematic-bandwidth-dilation" height="500"}
-Directional intent compilation and kinematic bandwidth dilation: selecting a two-tick target spatial octant from initial vacuum at zero external field isolates eight uniform gauge codes per octant with body-diagonal motion uniquely selecting the three-flip minimal code forty-two, stepping proper-time clock rate down from twelve to six, four, and three.
+Directional intent compilation and kinematic bandwidth dilation: step along the timeline across two-tick target spatial octants from initial vacuum at zero external field (or pick any target octant directly in the full laboratory) to isolate eight uniform gauge codes per octant with body-diagonal motion uniquely selecting three-flip minimal code forty-two and proper-time rate stepping down 12 -> 6 -> 4 -> 3.
 :::
 
 ---
@@ -133,7 +133,7 @@ $$
 Notice the exact **upper-triangular bijectivity** of Eq. (38.54.7): from $(H'_{\mathrm{macro}}, H'_{\mathrm{sub}})$, one reads $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ directly out of $H'_{\mathrm{sub}}$ to invert the macro step first (recovering $H_{\mathrm{macro}}$ and its archived $n_{3,\mathrm{macro}} = p'_{3,\mathrm{macro}}$), and then inverts both child steps under $n_{3,\mathrm{macro}}$ to recover $H_{\mathrm{sub}}$ losslessly across all $2^{24}$ pairs (`NUM`)!
 
 ::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="pluggable-throat-driver-hotswap-24bit" height="500"}
-Hot-swapping the three six-bit throat drivers: without altering a single rule of exterior lattice physics, the same boundary port switches seamlessly among raw six-bit external switching, state-dependent feasible-fiber minimum-tax intent compilation, and the endogenous double-frequency twenty-four-bit parent-child reversible closed loop.
+Comparing and hot-swapping the three six-bit throat drivers: without altering exterior lattice physics, the timeline steps sequentially across raw six-bit external switching, state-dependent feasible-fiber minimum-tax intent compilation, and the endogenous double-frequency twenty-four-bit parent-child reversible loop on the same port (with interactive driver hot-swap buttons in the full laboratory).
 :::
 
 Tested on stationary vacuum macro cell `2688` paired with active child seed `1361` at $E_{\mathrm{macro}} = 0$, $\Omega_0^{-1}(\Omega_0(2688, 1361)) = (2688, 1361)$ holds bit-for-bit while two autonomous coupled steps generate nonzero macroscopic displacement $n''_{3,\mathrm{macro}} \neq 0$ with zero external input (`NUM`). The four-column table below compares all three throat-port regimes:
@@ -145,7 +145,7 @@ Tested on stationary vacuum macro cell `2688` paired with active child seed `136
 | **Regime III · Endogenous Sub-Cell Loop** | Zero external input: `2x` child cycle emits $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ | `24 bits`/node (`192 bits`/world); exact triangular bijection $\Omega^{-1}\circ\Omega=\mathrm{id}$ | Closed fractal agency prototype aligning port truncation with deep-nesting command emission |
 
 ::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="arbitrary-96bit-multi-agent-time-reversal-lab" height="500"}
-Ninety-six-bit eight-node concurrent evolution and global time-reversal bench: driving all eight cubic vertices simultaneously with arbitrary multi-tick private control sequences mixes public displacements through non-commutative three-axis permutations, and stepping backward along the applied controls restores all ninety-six bits to the exact initial state.
+Ninety-six-bit eight-node concurrent evolution and global time-reversal bench: follow the timeline forward as concurrent multi-tick private controls across all eight vertices mix public displacements through non-commutative three-axis permutations and then step backward to restore all ninety-six bits bit-for-bit (with custom eight-node control editing in the full laboratory).
 :::
 
 ---

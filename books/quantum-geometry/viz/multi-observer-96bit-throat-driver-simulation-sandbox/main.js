@@ -125,8 +125,8 @@ const presets = {
     trend: ['每个方向还能走几拍？', 'How many beats fit each direction?'],
   },
   [DRIVER]: {
-    max: 12, still: 2, title: ['42 号喉口', 'Throat 42'],
-    note: ['切换驱动保留当前状态。外层走一拍时，C 模式的内层走两拍。', 'Switching preserves the pair. In C the inner cell ticks twice per outer tick.'],
+    max: 12, still: 6, title: ['42 号喉口', 'Throat 42'],
+    note: ['同一喉口依次接收外部码、最小税指令和子胞反馈。手动切换时保留当前状态。', 'One port takes raw input, minimum-tax commands, then child feedback. Manual switches preserve both cells.'],
     trend: ['每拍送入哪个码？', 'Which code entered the port?'],
   },
   [LAB]: {
@@ -136,7 +136,7 @@ const presets = {
   },
 };
 const ids = [CONE, WALL, INTENT, DRIVER, LAB];
-let card, tick, world, solo, pair, history, ctrls, dual, selected, mode, raw, target, verdict;
+let card, tick, world, solo, pair, history, ctrls, dual, selected, override, raw, target, verdict;
 let sweepEvidence;
 const seed = () => card === LAB ? arbitraryWorld : vacuum;
 const binary = (n, size) => n.toString(2).padStart(size, '0');
@@ -144,9 +144,17 @@ const hex = n => '0x' + n.toString(16).toUpperCase().padStart(2, '0');
 const xyz = i => [i & 1, (i >> 1) & 1, i >> 2];
 const point = i => '(' + xyz(i).join(',') + ')';
 
+// The raw inputs leave H = 2048. Compiling q = 0 twice returns the parent
+// to vacuum for the nested example without resetting either register.
+const driver = () => override ?? (tick < 2 ? 'A' : tick < 4 ? 'B' : 'C');
+const rawCode = () => raw ?? (override ? 22 : tick === 0 ? 1 : 7);
+const direction = () => target ?? (override ? 7 : 0);
 function port() {
-  if (mode === 'C') return childControl(stepCoupled2Layer(0, pair)[1]);
-  return mode === 'A' ? raw : compileIntentMinTax(pair[0], 0, 0, target).bestD;
+  const mode = driver();
+  if (mode === 'C') return { d: childControl(stepCoupled2Layer(0, pair)[1]) };
+  if (mode === 'A') return { d: rawCode() };
+  const { bestD, validCount } = compileIntentMinTax(pair[0], 0, 0, direction());
+  return { d: bestD, validCount };
 }
 function movePair(values, command, forward) {
   if (command.mode === 'C') return (forward ? stepCoupled2Layer : invertCoupled2Layer)(0, values);
@@ -156,7 +164,7 @@ function movePair(values, command, forward) {
 function advance(forward) {
   const k = forward ? tick : tick - 1;
   if (card === DRIVER) {
-    if (forward) history.push({ mode, d: port() });
+    if (forward) history.push({ mode: driver(), d: port().d });
     pair = movePair(pair, forward ? history[k] : history.pop(), forward);
   } else if (card !== INTENT) {
     const move = forward ? stepCubeWorld8 : invertCubeWorld8;
@@ -188,9 +196,12 @@ function recovery() {
 const observed = () => card === WALL && !dual ? solo : world;
 
 const text = (id, value) => { $(id).textContent = value; };
-const firstTick = range(64).map(d => stepCubeWorld8(impulse(d), vacuum).map(now3).join(', '));
-const publicStates = new Set(firstTick);
-text('firstTickCounts', firstTick.length + ' → ' + publicStates.size);
+const codes = range(64);
+const firstTick = codes.map(d => stepCubeWorld8(impulse(d), vacuum).map(now3));
+const publicStates = new Set(firstTick.map(ns => ns.join(', ')));
+const zeros = firstTick.filter(ns => ns.every(n => n === 0)).length;
+const collapse = firstTick.length + ' → ' + publicStates.size;
+text('firstTickCounts', collapse);
 text('firstTickVector', '(' + [...publicStates].join('), (') + ')');
 const count = () => card === INTENT ? L('方向', 'Target') : L('拍', 'Tick');
 function report(caption, result, legend, rows, detail) {
@@ -211,6 +222,8 @@ function localizeControls() {
 function render() {
   const current = observed(), ns = current.map(now3);
   const config = presets[card];
+  $('guardSummary').hidden = card !== WALL;
+  $('stageResult').className = card === INTENT && intents[tick].beats < 6 ? 'c-mg' : 'c-cy';
   text('stageTitle', L(...config.title) + ' · ' + count() + ' ' + tick);
   text('trendTitle', L(...config.trend));
   text('trendValue', tick + ' / ' + config.max);
@@ -230,45 +243,58 @@ function render() {
     const wave = [L('真空', 'Vacuum'), L('喉口已变，边界未变', 'Throat changed, boundary unchanged'),
       'Alice · 0', '{1, 2, 4}', '{3, 5, 6} → ' + [3, 5, 6].map(i => ns[i]).join(', '), 'Bob · 7'];
     report('t=1 Δ₀=22 · t>1 Δ₀=0 · ' + wave[tick], hex(mask(world)) + '   Alice ' + ns[0] + '   Bob ' + ns[7],
-      [['cy', L('信号', 'Signal')], ['vi', L('静默', 'Quiet')], ['mg', 'Bob']],
+      [['cy', L('公开场与波前', 'Field & front')], ['vi', L('喉口', 'Throat')], ['dm', L('晶格', 'Lattice')], ['am', L('当前拍', 'Tick')]],
       [[inverse, recovery() + ' / 96'], ['Alice · 0 ' + point(0), ns[0]], ['Bob · 7 ' + point(7), ns[7]],
         [L('爱丽丝的喉口', 'Alice’s throat'), binary(throat6(world[0]), 6)], [vector, ns.join(' ')]],
       L('掩码的最低位对应 0 号节点。', 'The low bit of the mask belongs to node 0.'));
   } else if (card === WALL) {
     const a = now3(solo[0]), b = now3(world[0]);
+    const h = current[0], ext = neighborFluxNow3(current, 0);
+    const past = new Set(codes.map(d => past3(stepCell(ext, d, h))));
+    const locked = past.size === 1 && past.has(now3(h));
+    text('guardSummary', (locked ? 'p′₃ = n₃ = ' + now3(h) + L(' · 0 自由位', ' · 0 free bits') : 'p′₃ ≠ n₃') +
+      '\n' + L('首拍', 'T1') + ' · ' + collapse + ' · n′₃ = 0 (' + zeros + ' / ' + codes.length + ')');
     text('verdict', verdict === 'past' ? L('因果锁拦截 · past′ 必须等于 now', 'Causal lock blocked the write · past′ must equal now') :
       verdict === 'now' ? L('边界锁拦截 · 当拍输出已定', 'Boundary lock blocked the write · output already fixed') :
       L('仅本地喉口可写，每拍最多一条棱。', 'Only the local port accepts input. Signals travel at most one edge per tick.'));
-    report('t=1 Δ=(2, ' + (dual ? 2 : 0) + ') · t>1 Δ=(0, 0)', 'Alice   ' + a + ' ⊕ ' + b + ' = ' + (a ^ b),
-      [['cy', 'Alice'], ['mg', L('他者偏转', 'Other')], ['vi', L('静默', 'Quiet')]],
+    const comparison = a === b ? a + ' = ' + b : a + ' ⊕ ' + b + ' = ' + (a ^ b) + ' ≠ 0';
+    report('t=1 Δ=(2, ' + (dual ? 2 : 0) + ') · t>1 Δ=(0, 0)', 'Alice · T' + tick + ' · ' + comparison,
+      [['cy', L('公开场', 'Field')], ['vi', L('喉口', 'Throat')], ['mg', L('防火墙', 'Guards')], ['am', L('当前拍', 'Tick')]],
       [[L('他者引起的差异', 'Deflection from Bob'), a ^ b], ['Alice', a], ['Alice + Bob', b], [vector, ns.join(' ')]],
       L('两次实验都读取 0 号。鲍勃只向 1 号喉口输入 2。', 'Both readings are at node 0. Bob injects 2 only at node 1.'));
   } else if (card === INTENT) {
     const { bestD, minTax, validCount, fibers, beats } = intents[tick];
     $('fibers').innerHTML = fibers.map(d => '<span' + (d === bestD ? ' class="best"' : '') + '>' + binary(d, 6) + '</span>').join('');
     report('2688 → ' + point(tick) + ' · Δ = ' + bestD, '⌊12 / (1 + ' + minTax + ')⌋ = ' + beats,
-      [['cy', L('滴答', 'Beat')], ['vi', L('开销', 'Cost')], ['am', L('目标', 'Target')]],
+      [['cy', '12 / 6'], ['mg', '4 / 3'], ['dm', L('基准', 'Baseline')], ['am', L('目标', 'Target')]],
       [[L('固有时滴答', 'Proper-time beats'), beats + ' / 12'], [L('最小翻转数', 'Minimum flips'), minTax],
         [L('最优码', 'Best code'), bestD + ' · ' + binary(bestD, 6)], [L('同向码', 'Valid codes'), validCount + ' / 64']],
       L('真空零场下，每个方向有八个码。换成 H = 64，方向 7 有 ', 'Vacuum at zero field gives eight codes per direction. For H = 64, target 7 has ') +
         exception.validCount + L(' 个码。', ' codes. ') + 'Δ = ' + exception.bestD + ' → 7 (' +
         L('代价 ', 'cost ') + exception.minTax + '), Δ = 42 → ' + otherDirection + '.');
   } else if (card === DRIVER) {
+    const mode = driver();
     $('mode').value = mode;
     for (const button of $('drivers').children) button.setAttribute('aria-pressed', button.dataset.mode === mode);
     $('external').hidden = mode === 'C';
     $('drive').max = mode === 'A' ? 63 : 7;
-    $('drive').value = mode === 'A' ? raw : target;
+    $('drive').value = mode === 'A' ? rawCode() : direction();
     text('driveLabel', mode === 'A' ? L('外部码', 'Raw code') : L('目标方向', 'Target direction'));
     text('driveValue', $('drive').value);
     const subTicks = history.filter(h => h.mode === 'C').length * 2;
     const commands = [];
     if (tick) commands.push([L('本拍指令', 'applied') + ' Δ', history.at(-1).d]);
-    commands.push([L('下拍预览', 'next') + ' Δ', port()]);
+    const preview = port();
+    commands.push([L('下拍预览', 'next') + ' Δ', preview.d]);
     const caption = commands.map(([label, d]) => label + ' = ' + d).join(' · ');
-    report(mode + ' · ' + (mode === 'C' ? '2×' : '1×') + ' · ' + caption, '(' + pair.join(', ') + ')',
-      [['cy', L('外层 1', 'Outer 1')], ['mg', L('子胞 1', 'Inner 1')], ['vi', L('零位', 'Zero')]],
-      [[inverse, recovery() + ' / 24'], ...commands.map(([label, d]) => [label, d + ' · ' + binary(d, 6)]),
+    const regime = mode === 'A' ? L('I · 外部 6 位直驱', 'I · Raw 6-bit input') :
+      mode === 'B' ? L('II · 最小税编译', 'II · Min-tax compiler') + ' · q=' + direction() + ' · |F|=' +
+        preview.validCount :
+        L('III · 24 位母子回路 2×', 'III · 24-bit loop 2×');
+    const recovered = recovery() + ' / 24';
+    report(regime + '\n' + caption, '(' + pair.join(', ') + ') · ' + L('逆演 ', 'Inverse ') + recovered,
+      [['vi', L('母子寄存器', 'Parent & child')], ['dm', L('零位', 'Zero')], ['am', L('当前拍', 'Tick')]],
+      [[inverse, recovered], ...commands.map(([label, d]) => [label, d + ' · ' + binary(d, 6)]),
         [L('外层', 'Outer'), binary(pair[0], 12)], [L('子胞', 'Inner'), binary(pair[1], 12)],
         [L('子胞累计拍数', 'Inner ticks'), subTicks]],
       L('已用驱动', 'Drivers used') + ' · ' + (history.map(h => h.mode).join(' ') || '∅'));
@@ -281,7 +307,7 @@ function render() {
     const detail = sweepEvidence ? count() + ' ' + config.max + ' · ' + sweepEvidence.words.join(' ') + ' · ' + recovered :
       L('控制码从下一步生效。', 'Control changes take effect on the next step.');
     report('H' + selected + ' = ' + binary(world[selected], 12), result + recovered,
-      [['cy', L('相同', 'Same')], ['mg', L('不同', 'Different')], ['am', L('节点', 'Node')]],
+      [['cy', L('相同', 'Match')], ['dm', L('不同', 'Changed')], ['vi', L('喉口', 'Throat')], ['am', L('选中', 'Selected')]],
       [[L('当前与初态相同', 'Bits matching the seed now'), same + ' / 96'], [inverse, recovered],
         [L('八个控制码', 'Eight controls'), ctrls.join(' ')], [L('八个字', 'Eight words'), world.join(' ')]],
       detail);
@@ -314,8 +340,6 @@ function frame() {
   return { top, bottom, unit, size, at: p => add(offset, scale(p, size)) };
 }
 
-// Use the shared orange and sigma for adjacent warm and pale surfaces.
-// Antialiasing amber against ink can make green the strongest channel.
 // Three separated, chamfered register plates per cell.
 const rim = [[-0.76,-1],[0.76,-1],[1,-0.76],[1,0.76],[0.76,1],[-0.76,1],[-1,0.76],[-1,-0.76]];
 const faces = [nodes.slice().reverse(), nodes.map(i => i + 8),
@@ -324,7 +348,7 @@ function plates(key, center, r, color) {
   for (const j of [-1, 0, 1]) {
     const points = [-1, 1].flatMap(side => rim.map(([x, y]) =>
       add(center, scale([x, y, j * 0.63 + side * 0.27], r))));
-    sc.poly(key + ':' + j, { vertices: points, faces }, { color: j === 0 ? P.sigma : color, edges: false });
+    sc.poly(key + ':' + j, { vertices: points, faces }, { color: j === 0 ? P.dim : color, edges: false });
   }
 }
 function arc(key, r, z, start, length, radius, color, f) {
@@ -334,27 +358,61 @@ function arc(key, r, z, start, length, radius, color, f) {
 function sectors(f, key, r, z, active, color) {
   const interval = kit.TAU / 12;
   for (let k = 0; k < 12; k++) {
-    arc(key + k, r, z, k * interval, interval * 0.86, r * 0.09, active(k) ? color : P.violet, f);
+    arc(key + k, r, z, k * interval, interval * 0.86, r * 0.09, active(k) ? color : P.dim, f);
   }
 }
 function drawPort(f) {
   const countC = history.filter(h => h.mode === 'C').length;
   const outer = tick * kit.TAU / 12, inner = 2 * countC * kit.TAU / 12;
-  sectors(f, 'macro', 1.27, 0, i => pair[0] & (1 << i), P.blue);
-  sectors(f, 'micro', 0.76, 0, i => pair[1] & (1 << i), P.magenta);
-  plates('throat', f.at(origin), 0.34 * f.size, mode === 'C' ? P.violet : P.blue);
+  sectors(f, 'macro', 1.27, 0, i => pair[0] & (1 << i), P.violet);
+  sectors(f, 'micro', 0.76, 0, i => pair[1] & (1 << i), P.violet);
+  plates('throat', f.at(origin), 0.34 * f.size, P.violet);
   const cursor = f.at(orbit(outer, 1.27, 0.13));
   const sub = f.at(orbit(inner, 0.76, 0.09));
-  sc.bead(sub, { key: 'inner', color: P.sigma, r: f.unit * 0.067 / sc.lw });
-  sc.tube('port', [cursor, sub, f.at([0, 0, 0.35])], { color: mode === 'C' ? P.magenta : P.sigma, r: f.size * 0.022 });
+  sc.bead(sub, { key: 'inner', color: P.ink, r: f.unit * 0.067 / sc.lw });
+  sc.tube('port', [cursor, sub, f.at([0, 0, 0.35])], { color: driver() === 'C' ? P.violet : P.dim, r: f.size * 0.022 });
   return cursor;
 }
+const rateColor = beats => beats >= 6 ? P.cyan : P.magenta;
 function nodeColor(i) {
-  if (card === INTENT) return i === tick ? P.orange : P.violet;
-  if (card === LAB) return i === selected ? P.orange : world[i] === arbitraryWorld[i] ? P.blue : P.magenta;
-  if (card === WALL && dual && now3(world[i]) !== now3(solo[i])) return P.magenta;
-  if (card === CONE && i === 7) return P.magenta;
-  return now3(observed()[i]) ? P.blue : P.violet;
+  if (card === INTENT) return P.dim;
+  if (card === LAB) return world[i] === arbitraryWorld[i] ? P.cyan : P.dim;
+  return now3(observed()[i]) ? P.cyan : P.dim;
+}
+// A dark keyline separates amber from cyan, even when the camera projects
+// the selected cell over a lit neighbor or the arrow across a clock sector.
+function highlight(center, radius, start) {
+  const cv = sc.overlay(), dpr = TRV.fitCanvas(cv), ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, sc.W, sc.H);
+  if (!center) return;
+  const [x, y] = sc.p(center);
+  const r = Math.max(24, radius * sc.unit * 1.65);
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, kit.TAU);
+  if (start) {
+    const [a, b] = sc.p(start);
+    const angle = Math.atan2(y - b, x - a);
+    const length = Math.hypot(x - a, y - b) - r;
+    if (length > 12) {
+      ctx.save();
+      ctx.translate(a, b);
+      ctx.rotate(angle);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(length, 0);
+      ctx.moveTo(length - 9, -5);
+      ctx.lineTo(length, 0);
+      ctx.lineTo(length - 9, 5);
+      ctx.restore();
+    }
+  }
+  ctx.lineJoin = ctx.lineCap = 'round';
+  ctx.lineWidth = 7;
+  ctx.strokeStyle = TRV.css('--tr-void-deep');
+  ctx.stroke();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = P.amber;
+  ctx.stroke();
 }
 function drawCube(f) {
   const intent = card === INTENT;
@@ -369,8 +427,7 @@ function drawCube(f) {
       if (i & bit) continue;
       const j = i ^ bit;
       const sent = !intent && card !== LAB && (past3(current[i]) || past3(current[j]));
-      const crossing = card === WALL && dual && sent && i === 0 && j === 1;
-      const color = crossing ? P.magenta : sent ? P.blue : P.sigma;
+      const color = sent ? P.cyan : P.dim;
       sc.tube('link' + i + j, [centers[i], centers[j]], { r: (sent ? 0.037 : 0.015) * f.size, color });
       if (sent) sc.ring(scale(add(centers[i], centers[j]), 0.5),
         { color, normal: xyz(bit), r: f.unit * 0.065 / sc.lw });
@@ -380,17 +437,18 @@ function drawCube(f) {
       // Six lamps on the upper plate expose even a gauge-only throat write.
       for (const k of range(6)) {
         const p = add(centers[i], scale([(k % 3 - 1) * 0.5, k < 3 ? -0.28 : 0.28, 0.94], radius));
-        sc.bead(p, { key: i + '/' + k, glow: 0, color: throat6(current[i]) & (1 << k) ? P.sigma : P.violet,
+        sc.bead(p, { key: i + '/' + k, glow: 0, color: throat6(current[i]) & (1 << k) ? P.violet : P.faint,
           r: radius * sc.unit * 0.092 / sc.lw });
       }
     }
   }
   if (intent) {
-    sectors(f, 'clock', 0.94, 0, i => i < intents[tick].beats, P.blue);
-    sc.arrow(f.at(origin), centers[focus], { color: P.orange, width: 3 });
-  } else if (card === WALL && verdict) {
+    const { beats } = intents[tick];
+    sectors(f, 'clock', 0.94, 0, i => i < beats, rateColor(beats));
+  } else if (card === WALL && (verdict || tick === 1)) {
     sc.circle(centers[0], sc.facing(), radius * 1.65, { color: P.magenta, width: 3, fade: false });
   }
+  if (intent || card === LAB) highlight(centers[focus], radius, intent && f.at(origin));
   picks = centers.map(c => add(c, scale(sc.facing(), radius * 1.6)));
   const shown = [];
   for (const i of [focus, 0, 7, 1, 2, 3, 4, 5, 6]) {
@@ -408,13 +466,17 @@ function draw() {
   if (!TRV.embed && !stageVisible()) return;
   sc.begin();
   const f = frame();
+  if (card !== INTENT && card !== LAB && stage.querySelector('.solid-overlay')) highlight(null);
   picks = [];
   const anchor = card === DRIVER ? drawPort(f) : drawCube(f);
-  sc.bead(anchor, { key: 'cursor', r: 6, color: P.orange });
+  if (card === DRIVER) {
+    sc.bead(anchor, { key: 'rim', r: 9, color: P.void });
+    sc.bead(add(anchor, scale(sc.facing(), 9 * sc.lw / sc.unit)), { key: 'cursor', r: 6, color: P.amber });
+  }
   const [x, y] = sc.p(anchor);
   handle.style.left = kit.clamp(x, 20, sc.W - 20) + 'px';
   handle.style.top = kit.clamp(y, f.top + 20, f.bottom - 20) + 'px';
-  handle.textContent = card === DRIVER ? mode : picks.indexOf(anchor);
+  handle.textContent = card === DRIVER ? driver() : picks.indexOf(anchor);
   sc.end();
 }
 
@@ -436,24 +498,24 @@ function drawTrend() {
       ctx.fillRect(x + 2, h - 17 - (row + 1) * dy, dx - 4, Math.max(1, dy - 1));
     };
     if (card === CONE) {
-      for (const j of nodes) mark(j, 8, now3(a[j]) ? j === 7 ? P.magenta : P.blue : TRV.alpha(P.violet, 0.23));
+      for (const j of nodes) mark(j, 8, now3(a[j]) ? P.cyan : P.faint);
       a = stepCubeWorld8(i ? idle : impulse(22), a);
     } else if (card === WALL) {
-      mark(now3(a[0]), 8, P.blue);
-      if (now3(b[0]) !== now3(a[0])) mark(now3(b[0]), 8, P.magenta);
+      mark(now3(a[0]), 8, P.ink);
+      mark(now3(b[0]), 8, P.cyan);
       a = stepCubeWorld8(i ? idle : impulse(2), a);
       b = stepCubeWorld8(i ? idle : impulse(2, 2), b);
     } else if (card === INTENT) {
-      for (let j = 0; j < intents[i].beats; j++) mark(j, 12, P.blue);
+      for (let j = 0; j < intents[i].beats; j++) mark(j, 12, rateColor(intents[i].beats));
     } else if (card === DRIVER) {
       const code = history[i - 1]?.d;
-      if (code != null) for (let j = 0; j < 6; j++) mark(j, 6, code & (1 << j) ? P.blue : P.violet);
+      if (code != null) for (let j = 0; j < 6; j++) mark(j, 6, code & (1 << j) ? P.violet : P.dim);
     } else {
       const diff = world[i] ^ arbitraryWorld[i];
-      for (let j = 0; j < 12; j++) mark(j, 12, diff & (1 << j) ? P.magenta : P.blue);
+      for (let j = 0; j < 12; j++) mark(j, 12, diff & (1 << j) ? P.dim : P.cyan);
     }
     const active = i === (card === LAB ? selected : tick);
-    ctx.fillStyle = ctx.strokeStyle = active ? P.orange : P.ink;
+    ctx.fillStyle = ctx.strokeStyle = active ? P.amber : P.ink;
     if (active) ctx.strokeRect(x + 0.5, 3.5, dx - 1, h - 19);
     ctx.font = '11px monospace';
     ctx.textAlign = 'center';
@@ -537,9 +599,7 @@ const cards = kit.cards($('presets'), {
     $('node').value = selected;
     dual = true;
     sources.set(1, true);
-    mode = 'C';
-    raw = 22;
-    target = 7;
+    override = raw = target = undefined;
     verdict = '';
     $('audit').hidden = card !== WALL;
     $('compiler').hidden = card !== INTENT;
@@ -599,16 +659,17 @@ for (const field of ['past', 'now']) {
   };
 }
 function setMode(value) {
+  if (TRV.figure) return;
   clock.pause();
   playOnEntry = false;
   sweepEvidence = null;
-  mode = value;
+  override = value;
   render();
 }
 $('mode').onchange = e => setMode(e.target.value);
 for (const button of $('drivers').children) button.onclick = () => setMode(button.dataset.mode);
 $('drive').oninput = e => {
-  if (mode === 'A') raw = +e.target.value;
+  if (driver() === 'A') raw = +e.target.value;
   else target = +e.target.value;
   render();
 };
@@ -699,7 +760,7 @@ window.MULTI96_DEBUG = Object.freeze({
   compileIntentMinTax, stepCoupled2Layer, invertCoupled2Layer, guard,
   get state() {
     const recoveredBits = recovery();
-    return structuredClone({ card, tick, t: clock.t, playing: clock.playing, world, solo, pair, mode, history,
+    return structuredClone({ card, tick, t: clock.t, playing: clock.playing, world, solo, pair, mode: driver(), history,
       selected, ctrls, dual, verdict, intent: intents[tick], recovered: recoveredBits, recoveredBits });
   },
 });
