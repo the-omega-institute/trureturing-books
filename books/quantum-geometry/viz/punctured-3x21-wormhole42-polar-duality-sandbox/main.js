@@ -10,8 +10,22 @@
   const pack = a => a[0] + 4*a[1] + 16*a[2];
   const focus = pack([2,2,2]);
   const R = w => focus ^ pack(xyz(w ^ focus).map(d => [0,2,3,1][d]));
+  const rotation = cells.map(R);
   const rays = cells.filter(w => xyz(w ^ focus).find(Boolean) === 2).map(w => [w,R(w),R(R(w))]);
   const xor = group => group.reduce((a,b) => a ^ b);
+  // Spatial slots classify address values, independently of physical chair masks.
+  function spatialSlot(w) {
+    if (w === focus) return null;
+    const d = xyz(w ^ focus), i = d.indexOf(0);
+    if (i < 0) return [(d[0]+d[1]+d[2]) % 3, 12 + 3*(d[0]-1) + d[1]-1];
+    if (d.filter(Boolean).length === 1) return [d.findIndex(Boolean), d.find(Boolean)-1];
+    return [i, 3 + 3*(d[(i+1)%3]-1) + d[(i+2)%3]-1];
+  }
+  const spatial = cells.map(spatialSlot);
+  const channels = seq(3).map(i => {
+    const slots = spatial.filter(pair => pair && pair[0] === i).map(pair => pair[1]);
+    return [[0,3],[3,12],[12,21]].map(([lo,hi]) => slots.filter(s => s >= lo && s < hi).length);
+  });
   const chairs = seq(9).map(() => []);
   for (const w of cells) {
     if (w === focus) continue;
@@ -27,6 +41,10 @@
   });
   const slots = seq(10).map(() => focus);
   const word = hex(slots.reduce((v,w) => (v << 6n) | BigInt(w), 0n),16);
+  // A concrete self-mapped root, one leaf and one data entry (§38.50.2).
+  const pages = {root:{[focus]:'root', 0:'leaf'}, leaf:{1:'data'}};
+  const walk = path => path.reduce((page,slot) => pages[page]?.[slot], 'root');
+  const rootVisits = slots.map((_,i) => walk(slots.slice(0,i+1)));
   const chain = slots.length * (cells.length-1) + 1;
   const values = [4-1,2**3-1,2**3+1,rays.length,chairs.flat().length,cells.length+1,levels[1].rays];
   const powers = ['2×2−1','2³−1','2³+1','(2×2)²+(2×2)+1','(2³)²−1²','(2³)²+1','[(2³)⁴−1]/(2×2−1)'];
@@ -42,7 +60,7 @@
     ['前两列比较留孔，后两列比较同一批点的坐标。','The first pair compares openings. The second pair compares coordinates.']
   ]);
   let scene = 0, ray = 0, decimal = false, positions = [], transition, grid;
-  const stage = $('stage'), cv = $('cv');
+  const stage = $('stage'), cv = $('cv'), handle = $('rayHandle');
   const sc = kit.solid(stage, { canvas:cv, radius:.37, cy:.52, onChange:() => paint(),
     onPick(ev,st) {
       if (scene===4 && grid) {
@@ -90,6 +108,10 @@
         width:i===ray ? 2.8 : 1.5,alpha:i===ray ? 1 : .62*t});
     });
     whitePoint(origin,radius*1.45);
+    const [x,y] = sc.p(positions[rays[ray][2]]);
+    handle.style.left = x+'px';
+    handle.style.top = y+'px';
+    handle.setAttribute('aria-valuenow',ray+1);
   }
 
   // The local offsets stay fixed as each chair translates. Keep the missing
@@ -184,7 +206,7 @@
     matrix().forEach((items,j) => items.forEach((s,i) => {
       const active = j===row(), color = active ? P.amber : colors[i];
       g.rect(i+.024,4-j+.04,i+.976,5-j-.04,color,{alpha:active?.17:.07,stroke:color,strokeAlpha:active?.62:.22});
-      const px = Math.min(size,(g.iw/5-4)/(s.length*(TRV.lang==='en' ? .55 : .84)));
+      const px = Math.min(size,(g.iw/5-4)/(s.length*(TRV.lang()==='en' ? .55 : .84)));
       g.text(i+.5,4.5-j,s,color,{align:'center',size:Math.max(9.5,px),face:'body'});
     }));
   }
@@ -196,7 +218,7 @@
     const text = (x,y,s,color) => g.text(x,y,s,color,{align:'center',size:Math.min(13,g.ih*.21)});
     if (scene===3) {
       slots.forEach((w,i) => {
-        const active = slots.length-i-1===level(), color = active ? P.amber : P.cyan;
+        const active = slots.length-i-1===level(), color = active ? [P.cyan,P.violet,P.magenta][level()] : P.dim;
         const x = i/10;
         const bits = w.toString(2);
         seq(6).forEach(j => {
@@ -234,6 +256,8 @@
        L('三点异或','Triple XOR'),xor(group),[
         [L('所选三点','Triple'),group.join(' ⊕ ')],
         [L('方向数','Directions'),'16 + 4 + 1'],
+        [L('空间信道','Spatial slots'),channels.map(c => c.join('+')).join(' · ')],
+        [L('不动点','Fixed point'),cells.filter(w => rotation[w]===w).join(', ')],
         [L('异或为 42 的串','XOR to 42'),rays.filter(a=>xor(a)===focus).length+' / '+rays.length]],
        '42 = ⟨(1,0),(1,0),(1,0)⟩',L('每串有几个相位？','How many phases per ray?'),'3 × '+rays.length,L('格点 → 射线','Grid → rays')],
       [L('窗口','Aperture')+' · '+split,'56 + 8 → 3×(3×7) + 1',
@@ -254,6 +278,7 @@
        [['cy','L0'],['vi','L1'],['mg','L2'],['ik',L('焦点','Focus')]],
        L('当前地址','Current address'),l.focus,[
         [L('地址总数','Address count'),l.size],[L('射线','Rays'),l.rays],
+        [L('返回根页表','Root returns'),rootVisits.filter(p => p === 'root').length+' / '+slots.length],
         [L('十层焦点链','Ten-level chain'),chain+' bit']],
        L('每环只画局部 63 点。','Each ring shows only 63 local points.'),
        L('每层写哪六位？','Which six bits recur?'),'101010₂',L('逐层深入','Descend')],
@@ -280,6 +305,7 @@
   const paint = kit.painter(() => {
     labels();
     const t = clock.t;
+    handle.hidden = scene!==0 || TRV.still;
     sc.active(scene!==4);
     if (scene===4) comparison();
     else {
@@ -295,6 +321,22 @@
   const jump = t => { stop(); clock.pause(); clock.set(t); };
   $('rew').onclick = () => jump(0);
   $('ray').oninput = ev => { ray = Number(ev.target.value); paint(); };
+  handle.onpointerdown = ev => handle.setPointerCapture(ev.pointerId);
+  handle.onpointermove = ev => {
+    if (!handle.hasPointerCapture(ev.pointerId)) return;
+    const distances = rays.map(r => sc.near(ev,positions[r[2]]));
+    ray = distances.indexOf(Math.min(...distances));
+    paint();
+  };
+  handle.onkeydown = ev => {
+    const next = {ArrowLeft:ray-1, ArrowDown:ray-1, ArrowRight:ray+1, ArrowUp:ray+1,
+      Home:0, End:rays.length-1}[ev.key];
+    if (next == null) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    ray = Math.max(0,Math.min(next,rays.length-1));
+    paint();
+  };
   for (const id of ['bare','decimal']) $(id).onclick = () => {
     decimal = id==='decimal';
     $('bare').setAttribute('aria-pressed',String(!decimal));
@@ -303,7 +345,9 @@
   };
   $('now').addEventListener('input',stop);
   $('play').addEventListener('click',stop);
-  document.addEventListener('keydown',stop);
+  document.addEventListener('keydown',ev => {
+    if (ev.defaultPrevented && [' ','ArrowLeft','ArrowRight','Home','End'].includes(ev.key)) stop();
+  });
   let initial = true;
   const cards = kit.cards($('presets'),{presets,notes,noteEl:$('presetNote'),tour:$('tour'),onPick(id) {
     const p = presets[id];
@@ -318,8 +362,18 @@
     initial = false;
   }});
   TRV.drawer({drawer:$('drawer'),open:$('infoBtn'),close:$('drawerClose')});
-  window.WORMHOLE_DEBUG = {get state() {
+  $('drawer').addEventListener('keydown',ev => {
+    if (ev.key !== 'Tab') return;
+    const links = [...$('drawer').querySelectorAll('button,a[href]')].filter(el => el.getClientRects().length);
+    const first = links[0], last = links.at(-1);
+    if (ev.target === (ev.shiftKey ? first : last)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first).focus();
+    }
+  });
+  window.WORMHOLE_DEBUG = {walk, get state() {
     return structuredClone({id:ids[scene],t:clock.t,playing:clock.playing,ray,decimal,rays,positions,chairs,
+      rotation,spatial,channels,rootVisits,
       aperture:aperture(),mask,values,levels,level:level(),word,chain,matrix:matrix()});
   }};
   window.TRV_THUMB = async () => {

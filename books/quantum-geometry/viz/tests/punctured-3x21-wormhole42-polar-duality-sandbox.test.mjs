@@ -57,10 +57,8 @@ function verifyModel(s) {
   check('first orbit runs through 0, 21, 63', same(s.rays[0], [0,21,63]));
   check('each ray starts at phase 10, followed by 11 and 01', s.rays.every(r =>
     same(r.map(w => coord(w ^ 42).find(Boolean)), [2,3,1])));
-  const successor = new Map([[42,42]]);
-  for (const r of s.rays) r.forEach((w,i) => successor.set(w, r[(i+1)%3]));
-  const step = w => successor.get(w);
-  check('only 42 stays fixed', same(words.filter(w => step(w) === w), [42]));
+  const step = w => s.rotation[w];
+  check('production rotation has only 42 as its fixed point', same(words.filter(w => step(w) === w), [42]));
   check('period and XOR for 64/64 addresses', words.every(w =>
     step(step(step(w))) === w && (w ^ step(w) ^ step(step(w))) === 42));
 
@@ -98,6 +96,21 @@ function verifyModel(s) {
   check('both apertures account for the same 4096 addresses',
     73*s.chairs.slice(0,8).flat().length + s.chairs[8].length + 1 === s.levels[1].size &&
     3*s.levels[1].rays + 1 === 4096);
+  check('three independent 3 + 9 + 9 spatial channels', same(s.channels,range(3).map(() => [3,9,9])));
+  check('all 63 spatial slots invert to their original word', s.spatial[42] === null && occupied.every(w => {
+    const [i,slot] = s.spatial[w], d = [0,0,0];
+    if (slot < 3) d[i] = slot+1;
+    else if (slot < 12) {
+      d[(i+1)%3] = Math.floor(slot/3);
+      d[(i+2)%3] = 1 + slot%3;
+    } else {
+      d[0] = Math.floor(slot/3)-3;
+      d[1] = 1 + slot%3;
+      d[2] = 1 + (i-d[0]-d[1]+8)%3;
+    }
+    return same(d, coord(w ^ 42));
+  }));
+  check('ten consecutive self-mapped root visits', same(s.rootVisits,range(10).map(() => 'root')));
   check('five dimensions compare both apertures and both coordinates',
     s.matrix.length === 5 && s.matrix.every(r => r.length === 5 && r.every(Boolean)) &&
     same(s.matrix[0].slice(1), ['56+8','63+1','(2×2)³','3×21+1']) &&
@@ -128,6 +141,29 @@ async function polar() {
   }
   await click('#rew');
   check('rewind restores the Cartesian coordinates', same((await state(page)).positions, box));
+  check('selected ray has an amber projected keyboard handle',
+    await page.locator('#rayHandle').isVisible() &&
+    await page.locator('#rayHandle').getAttribute('aria-valuenow') === String((await state(page)).ray + 1));
+  await page.locator('#rayHandle').focus();
+  await page.keyboard.press('ArrowRight');
+  await settle(page);
+  check('handle keyboard changes the selected ray',
+    (await state(page)).ray === 1 && await page.locator('#rayHandle').getAttribute('aria-valuenow') === '2' &&
+    await page.locator('#ray').inputValue() === '1');
+  await slide(1);
+  await page.evaluate(() => TRV.solids[0].view([.35,1],0));
+  await settle(page);
+  const bead = w => page.evaluate(w => TRV.solids[0].marks().find(m => m.key === String(w)), w);
+  const h = await page.locator('#rayHandle').boundingBox(), from = await bead(rays[1][2]), to = await bead(rays[7][2]);
+  check('handle tracks the projected bead after camera rotation',
+    Math.hypot(h.x+h.width/2-from.x,h.y+h.height/2-from.y) < 2);
+  await page.mouse.move(from.x,from.y);
+  await page.mouse.down();
+  await page.mouse.move(to.x,to.y,{steps:5});
+  await page.mouse.up();
+  await settle(page);
+  check('dragging to a second bead updates the slider', await page.locator('#ray').inputValue() === '7' &&
+    await page.locator('#rayHandle').getAttribute('aria-valuenow') === '8');
 }
 
 async function puzzle() {
@@ -215,8 +251,9 @@ try {
   await settle(page);
   const registry = JSON.parse(readFileSync(new URL('../visualizations.json', import.meta.url), 'utf8'))
     .visualizations.find(v => v.id === id);
-  const drawer = await page.locator('#drawer .lean').evaluateAll(boxes => boxes.map(box =>
-    [...box.querySelectorAll('[data-lean-gid]')].map(a => a.dataset.leanGid)));
+  const drawer = await page.locator('#drawer .lean').evaluateAll(boxes => boxes
+    .filter(box => box.querySelector('[data-lean-gid]'))
+    .map(box => [...box.querySelectorAll('[data-lean-gid]')].map(a => a.dataset.leanGid)));
   const sidebar = await page.locator('#evidence .lean [data-lean-gid]').evaluateAll(
     anchors => anchors.map(a => a.dataset.leanGid));
   for (const lang of ['zh', 'en']) {
@@ -235,7 +272,26 @@ try {
       ['A205', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
     ]), JSON.stringify(links));
   }
+  await page.locator('#infoBtn').click();
+  await settle(page);
+  check('drawer distinguishes computed, literature, model, open and Lean evidence',
+    same(await page.locator('#drawer .lean .ok:visible').allTextContents(),
+      ['NUM','ARGUED','MODEL','OPEN','LEAN ✓','LEAN ✓']));
+  await page.keyboard.press('Shift+Tab');
+  check('reverse Tab wraps from Close to the last citation',
+    await page.locator('#drawer [data-lean-gid]').last().evaluate(a => a === document.activeElement));
+  await page.keyboard.press('Tab');
+  check('Tab wraps to Close', await page.evaluate(() => document.activeElement.id === 'drawerClose'));
+  await page.keyboard.press('Tab');
+  check('drawer keeps Tab focus inside', await page.evaluate(() => document.activeElement.closest('#drawer') !== null));
+  await page.keyboard.press('Shift+Tab');
+  check('drawer keeps reverse Tab focus inside', await page.evaluate(() => document.activeElement.closest('#drawer') !== null));
+  await page.keyboard.press('Escape');
+  check('drawer Escape restores focus to opener', await page.evaluate(() => document.activeElement.id === 'infoBtn'));
   verifyModel(await state(page));
+  check('a page-table walk can leave the root and reach data', same(
+    await page.evaluate(() => [[0],[0,1],[42,0],[42,42,0,1]].map(window.WORMHOLE_DEBUG.walk)),
+    ['leaf','data','leaf','data']));
   if (T.results.every(r => r.ok)) {
     await live();
     for (const lang of ['zh','en']) for (const [i,card] of cards.entries()) {

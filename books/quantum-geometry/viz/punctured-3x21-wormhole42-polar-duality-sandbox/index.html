@@ -56,6 +56,7 @@
   <main class="center">
     <div class="stage" id="stage" data-thumb aria-label="同一组格点在射线、椅子与层级地址中的位置" data-aria-en="The same cells on rays, in chairs and in nested addresses">
       <canvas class="fill" id="cv"></canvas>
+      <button type="button" id="rayHandle" class="handle" role="slider" aria-label="所选射线" data-aria-en="Selected ray" aria-valuemin="1" aria-valuemax="21" aria-valuenow="1" hidden></button>
       <div class="scan"></div><div class="vig"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
@@ -86,7 +87,7 @@
       <div class="lean num"><span class="ok">NUM</span><span class="zh">逐格计算轨道、椅子归属及地址。</span><span class="en">Orbits, chair membership and addresses are computed per cell.</span></div>
       <div class="lean model"><span class="ok">MODEL</span><span class="zh">射线角度、拆装路径和隧道比例用于示意。</span><span class="en">Ray angles, assembly paths and tunnel scale are illustrative.</span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">从根页表反复访问自指槽，仍回到根页表。</span><span class="en">Following the root’s self-mapped slot repeatedly returns to the root. </span><a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></span></div>
-      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+      <button class="chip" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
 
@@ -125,6 +126,10 @@
       <p>Seven outer chairs each give up their innermost corner. Remove (2,2,2) from both [1,3)³ and [2,4)³ to get the center and collar chairs. The first eight chairs form Chair44. Each descent multiplies the full address space by 64. Expanding just one focus adds 63 bits.</p>
       <p>Green labels apply only to the background theorems below. Orbits, assembly and telescope counts are computed separately here.</p>
     </div>
+    <div class="lean num"><span class="ok">NUM</span><span class="zh">每条空间信道有 3 个轴向、9 个横向与 9 个体内状态。体内按偏差之和模 3 分组。这与按首个非零坐标划分的 16 + 4 + 1 条射线是两种计数。</span><span class="en">Each spatial channel has 3 axial, 9 transverse and 9 bulk states. The sum of deviations modulo 3 assigns the bulk states. Grouping rays by their first nonzero coordinate gives a separate count of 16 + 4 + 1.</span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span class="zh">射影平面的胞腔分解与卡塔兰猜想的唯一性定理是文献背景。</span><span class="en">The projective cell decomposition and the uniqueness theorem for Catalan’s conjecture provide historical context.</span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span class="zh">用 42 作根页表的自指槽，逐层回到根。双孔径和极坐标是这组数的几何解释。</span><span class="en">Slot 42 points back to the root page table at each step. The two apertures and the polar chart give a geometric interpretation of the counts.</span></div>
+    <div class="lean open"><span class="ok">OPEN</span><span class="zh">无停顿孔径切换、射线容错布线与多观察者坐标拼接仍是开放问题。</span><span class="en">Stall-free aperture switching, fault-tolerant ray routing and alignment across observers remain open questions.</span></div>
     <div class="lean"><span class="ok">LEAN ✓</span><span>§38.50.1 · <span class="zh">八条无公理声明</span><span class="en">Eight axiom-free results</span>
       <a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a>
       <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>

@@ -1,4 +1,12 @@
-#stage { container-type: inline-size; }
+#stage { container-type: size; }
+#rayHandle {
+  position: absolute; z-index: 3; transform: translate(-50%, -50%);
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--amber); background: transparent;
+  box-shadow: 0 0 10px var(--amber); cursor: grab; touch-action: none;
+}
+#rayHandle:active { cursor: grabbing; }
+#rayHandle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .tagline em, .sheet li b { color: var(--cyan); }
 #stage .hud-tl .big { color: var(--sigma); }
 #stage .hud-bl { flex-wrap: wrap; }
@@ -15,4 +23,9 @@
   .hud-tl .big { font-size: 14px; }
   .hud-tl .sub, .hud-bl { font-size: 11px; }
   .hud-bl { gap: 8px; }
+}
+@container (max-height: 300px), (max-width: 420px) {
+  #stage .hud-tl .sub { display: none; }
+  #stage .hud-tl .big { font-size: 12px; }
+  #stage .hud-bl { gap: 5px; font-size: 10px; }
 }
