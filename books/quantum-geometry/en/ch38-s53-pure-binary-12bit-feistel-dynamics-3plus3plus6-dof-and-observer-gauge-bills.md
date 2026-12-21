@@ -50,6 +50,10 @@ $$
 
 Observe why `(38.53.4)` never loses a single bit of history: running backward recovers $u_6 = \mathcal{R}_{42}^2(u'_6) \oplus \Delta$ and $n_3 = p'_3$ intact, then **evaluates $\mathbf{F}_3(n_3, u_6)$ in the forward direction** and XOR-cancels it against $n'_3 \oplus E$ to recover $p_3$--**the nonlinear force map $\mathbf{F}_3$ itself never needs to be inverted**! Exhaustive verification across all $(E, \Delta) \in \{0,\dots,7\}\times\{0,\dots,63\}$ (`512` parameter pairs) and all `4096` states (**`2,097,152 / 2,097,152`** transitions) confirms exact **`4096 <-> 4096` bijectivity** $\Phi_{E,\Delta}^{-1}(\Phi_{E,\Delta}(h)) = h$ even at universal NAND code $u_6 = 63$! Under free propagation ($E = 0, \Delta = 0$), setting $u_6 = 0$ gives $\mathbf{F}_3(n_3,0) = 0$ so the **single-step spatial trajectory** obeys exact leapfrog inertia $(p'_3, n'_3) = (n_3, p_3)$ (e.g., $\iota_{3,3,6}(5,5,0) = 45$ preserves $(p'_3, n'_3) = (5,5)$ on tick `1` while $u_6$ precesses around `42` as $0 \to 21 \to 63 \to 0$), whereas $\iota_{3,3,6}(0,0,42) = \mathbf{2688}$ is a full `12-bit` stationary point satisfying $\Phi_{0,0}(2688) = 2688$ (`NUM`).
 
+::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" preset="feistel-leapfrog-4096-bijection-and-four-gates" height="500"}
+Reverse the four gates: without ever inverting the many-to-one NAND gate, second-order Feistel leapfrog stepping uses XOR cancellation to embed free inertia, self-inverting oscillation, orthogonal chiral wave coupling (42), and three-dimensional universal NAND (63) alongside twenty-one three-beat precession cycles around the unique fixed point 42 into an exact 4096-state bijection across all 512 parameter pairs and 2,097,152 lossless round-trips.
+:::
+
 ---
 
 ## 38.53.2 The Single-Tick `3 + 3 + 6 = 12-Bit` Permission Lock: `0` Free Historical Bits, `3` Public Boundary Bits, and `6` ($6K$) Private Gauge Bits {#sec-ch38-53-2}
@@ -72,6 +76,10 @@ The single-tick modification permissions, candidate-space contractions, and phys
 | **Bits `6`-`11` (Sub-Circuit $u'_6$)** | `6 bits` ($2^6 = \mathbf{64}$ states; $6K$ across $K$ levels) | **`6 bits`** ($\Delta \in \{0,\dots,63\}$ freely rewritten) | Spans **`64` states** bijectively over fixed $(p'_3, n'_3)$ | **Private sub-horizon observer gauge layer**: rewires which Boolean force gates steer the cell on tick $t+1$ |
 
 Notice how cleanly `(38.53.5)` reconciles with [§38.52.1](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md#sec-ch38-52-1) and [§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md), where a coarse `3-bit` macroscopic snapshot conceals **`9` hidden bits (`512` nullspace microstates)**: explicitly, here (and in [§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)) the static `3-bit` camera observes the single-cell outer current position $\mathbf{n} \in \mathbb{B}^3$ (encoded as $n'_3$), which differs as a map from [§38.52.1](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md#sec-ch38-52-1)'s two-shell XOR net-displacement projection $\mathbf{n}_{\mathrm{out}} \oplus \mathbf{n}_{\mathrm{in}}$--for instance, mapping dual-throat `(42, 42)` to `(1,1,1) = 7` rather than `(0,0,0) = 0`--yet shares the exact same uniform **`512 : 1` fiber size** (because photographing $\mathbf{n}$ alone leaves both the `6-bit` sub-horizon circuit $u'_6$ and the `3-bit` prior frame $p'_3$ unobserved, folding `3 + 6 = 9` bits, $8 \times 64 = \mathbf{512}$ states, behind one `3-bit` pixel); along the observer's own continuous causal history, by contrast, $p'_3 = n_3$ is already fixed (`0` free bits) and boundary coupling fixes $n'_3$ once $E$ arrives, leaving **strictly `6` private controllable bits (`64` states, or $6K$ bits across $K$ nested throats)** per tick!
+
+::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" preset="three-tier-3plus3plus6-dof-permission-locks" height="500"}
+Who can write each bit? Within a single tick, the 12 binary wires split into a strict 3 + 3 + 6 three-tier permission lock contracting candidate successors along 4096 -> 512 -> 64: the low three historical bits carry 0 writable degrees of freedom under causal continuity, the middle three spatial bits carry 3 public boundary-coupled bits fixed once neighbor flux arrives, and only the high six sub-horizon circuit bits remain privately writable by the observer across 64 gauge states (distinct from the 9 unobserved bits and 512-state fiber hidden behind a static three-bit spatial snapshot).
+:::
 
 ---
 
@@ -101,6 +109,10 @@ Verify first why all `64` bijective rewrites are locally gauge-invisible at tick
    \end{aligned} \tag{38.53.7}
    $$
 
+::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" preset="gauge-invisibility-tick1-and-8way-fanout-tick2" height="500"}
+Eight ways out on tick two: all 64 bijective private rewrites remain completely gauge-invisible to the exterior on tick one (collapsing 64 -> 1 onto a single public step), then take the steering wheel on tick two to reach all 8 three-dimensional octants--landing identically on (3, 5) at tick one before splitting into a four-to-twelve chiral distribution from state 2712, and landing identically on (3, 7) at tick one before fanning out with uniform 8 : 1 isotropic multiplicity of 8 paths per octant from state 2714.
+:::
+
 Now verify the second half: why private ownership of bits `6`-`11` **never permits lawless magic**, because three hard physical bills govern every internal bit operation (`NUM` + `MODEL` + `Literature`):
 
 1. **First Physical Bill -- The Landauer Bijection Conservation Bill (Reset Collisions `NUM`, Thermal Erasure Bound `Literature`, and Throat-`42` Routing `MODEL`)**:
@@ -114,6 +126,10 @@ Now verify the second half: why private ownership of bits `6`-`11` **never permi
    $$
 
    Under coupling to a thermal reservoir at temperature $T$, erasing `1` bit of logical Shannon entropy incurs at least the Landauer (1961)-Bennett (1973) $k_{\mathrm{B}} T \ln 2$ equilibrium heat dissipation lower bound (`Literature`), whereas interpreting our globally bijective (`4096 <-> 4096`) non-erasing throat-`42` dynamics as routing that conserved bit instead into sub-horizon or external environmental degrees of freedom ($E / n'_3$, subject to finite-reservoir non-saturation as established in Chapter 8) belongs to **`MODEL`** synthesis!
+
+::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" preset="landauer-bijection-vs-irreversible-erasure-heat" height="500"}
+The cost of erasing a bit: reversible bijective XOR rewriting paired with three-phase precession maps all 64 internal states one-to-one onto 64 distinct outputs with 0 collisions, whereas non-injective single-bit reset crushes 64 states onto 32 even outputs across 32 two-to-one phase-space collision pairs, losing 1 bit of Shannon entropy on a uniform prior--incurring the Landauer minimum heat dissipation bound when coupled to a thermal bath, or routing that conserved bit across throat 42 into sub-horizon and environmental degrees of freedom in the globally reversible model.
+:::
 
 2. **Second Physical Bill -- The Flip-Bandwidth Proper-Time Gravitational Tax (What You Think Is Gauge-Private; How Hard You Flip Switches Is Gravitationally Public, `NUM` + `MODEL`)**:
    Even among valid reversible rewrites $\Delta \in \{0,\dots,63\}$, switching effort varies by the `6-bit` Hamming weight $\operatorname{wt}_{\mathrm{H}}(\Delta) \in \{0,\dots,6\}$. Under the constant total processing-rate principle of [§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md) and [§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md), an observer with finite per-window switching budget $B$ (evaluated at the double-`Chair7` benchmark budget $B = 14$) expends `1` baseline unit for causal stepping plus `1` unit per internal bit flip, throttling external proper-time frame refresh to $\Delta\tau(B,\Delta) := \lfloor B / (1 + \operatorname{wt}_{\mathrm{H}}(\Delta))\rfloor$ (`NUM`):
@@ -129,6 +145,10 @@ Now verify the second half: why private ownership of bits `6`-`11` **never permi
 
 3. **Third Physical Bill -- Next-Tick Causal Accountability and Self-Referential Liveness Floor (Rewriting Bits Rewires Your Own Steering Wheel, `MODEL`)**:
    Because $u'_6$ is not passive scratchpad commentary but the active Boolean force circuit $\mathbf{F}_3(n'_3, u'_6)$ governing tick $t+1$, `(38.53.6)`-`(38.53.7)` bind every private rewrite at tick $t$ to physical trajectory accountability on the very next step; conversely, permanently locking all three axes into uncoupled dead constants forfeits cross-axis throat (`42`) and NAND (`63`) responsiveness, reducing the cell to inert ballistic dust--**private sovereignty over bits `6`-`11` is strictly isomorphic to bearing next-tick causal responsibility for the circuit one becomes** (`MODEL`).
+
+::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" preset="bandwidth-proper-time-tax-and-causal-accountability" height="500"}
+A budget for proper time: partitioning the 64 private rewrite masks by flip count from 0 to 6 along the binomial census (1, 6, 15, 20, 15, 6, 1) throttles external proper-time refresh at benchmark budget 14 across the staircase 14, 7, 4, 3, 2, 2, 2 frames per window (dropping 14 -> 7 -> 2 from zero-flip coasting to one-bit tuning to a full six-bit overhaul), uniting with Landauer bijection conservation and next-tick steering accountability as the three hard physical bills governing observer gauge freedom.
+:::
 
 ---
 
@@ -186,3 +206,9 @@ Corresponding to verbatim proposition **[A211](appendix-a-s03-verbatim-ledger.md
 We have now laid bare the exact single-tick engine inside one `12-bit` pure-binary switchbox: the second-order Feistel leapfrog map $\Phi_{E,\Delta}$ reconciles universal NAND logic (`63`) with `4096 <-> 4096` microscopic time reversibility, the `3 + 3 + 6` permission lock separates `0` free historical bits and `3` public boundary bits from `6` private observer gauge bits, and Tick-1 `64 -> 1` gauge invisibility paired with Tick-2 `8 / 8` octant fan-out and the Landauer, proper-time gravitational, and next-tick accountability bills grounds genuine internal sovereignty in ironclad physical conservation laws (`NUM` / `MODEL`).
 
 Next, the moment **multiple** `12-bit` observers share a spatial lattice and interact across public boundary fluxes $E$, three pressing multi-agent questions arise: **can a composite multi-observer lattice remain `100%` globally reversible, why can external collisions never directly overwrite another observer's private `6-bit` internal gauge register (the gauge firewall), and what actually drives an observer's `6` private bits from beneath the horizon?** In **[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)**, we extend this single-cell `3 + 3 + 6` reversible architecture directly to multi-observer `96-bit` reversible coupling, private gauge firewalls, and recursive throat drivers!
+
+<a id="feistel-dof-12-full-lab"></a>
+
+::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" height="620"}
+Full interactive laboratory for 12-bit pure-binary second-order reversible Feistel leapfrog dynamics, the 3 + 3 + 6 three-tier permission lock, and the three physical bills of observer gauge self-rewriting (OMEGA//FEISTEL-DOF-12): explore lossless 4096-state time reversal across all four Boolean force modes and three-phase precession around 42, the 4096 -> 512 -> 64 writable-bit contraction, tick-one 64 -> 1 gauge invisibility paired with tick-two eight-octant steering fan-out, Landauer two-to-one reset collisions, the 14 -> 7 -> 2 proper-time frame-rate tax at benchmark budget 14, and next-tick causal accountability.
+:::

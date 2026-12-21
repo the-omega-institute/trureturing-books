@@ -1581,6 +1581,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.18.3 第 2 条末（模态 B 满饱和 `63` 模 `21` 轮外翻 `10 → 11` 交叉与 `31` 比特无损对合复原段之后、第 3 条之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `blackhole-63mode-eversion-and-page-turnover` |
 | 第三十九章 | §39.18.3 末（三大穿喉动力学模态并列对照表之后、§39.18.4 之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `metastable-ion-precession-and-collimated-decay-ray` |
 | 第三十九章 | §39.18 末（全书三十九章收官迈入终章段落之后） | `stationary-42-horn-torus-eversion-transit-sandbox` 完整实验室 |
+| 第三十八章 | §38.53.1 末（二阶可逆费斯妥蛙跳 `4096 ↔ 4096` 双射、四档布尔力门与绕 `42` 三相进动段之后、§38.53.2 之前） | `pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox` · `feistel-leapfrog-4096-bijection-and-four-gates` |
+| 第三十八章 | §38.53.2 末（单拍 `3 + 3 + 6 = 12-bit` 三级自由度权限锁 `4096 → 512 → 64` 与静态 `512 : 1` 纤维对照段之后、§38.53.3 之前） | `pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox` · `three-tier-3plus3plus6-dof-permission-locks` |
+| 第三十八章 | §38.53.3 见证 B 末（式 `(38.53.7)` 首拍 `64 → 1` 规范隐身与次拍 `8 / 8` 卦限均匀 `8 : 1` 扇出之后、三道物理账单之前） | `pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox` · `gauge-invisibility-tick1-and-8way-fanout-tick2` |
+| 第三十八章 | §38.53.3 第一道账单末（兰道尔双射 `64` 态零碰撞对比单比特清零 `32` 对 `2 : 1` 碰撞与跨喉路由段之后、第二道账单之前） | `pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox` · `landauer-bijection-vs-irreversible-erasure-heat` |
+| 第三十八章 | §38.53.3 末（翻转带宽基准预算 `B = 14` 下 `14 → 7 → 2` 固有时帧率税与第三道次拍因果责任锁之后、§38.53.4 之前） | `pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox` · `bandwidth-proper-time-tax-and-causal-accountability` |
+| 第三十八章 | §38.53 末（迈向 §38.54 多观察者耦合防火墙与穿喉驱动移交段之后） | `pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
