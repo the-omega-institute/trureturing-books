@@ -18772,6 +18772,137 @@
       "capture_lock": "links"
     },
     {
+      "id": "pure-binary-4096-gear-motion-and-choice-sandbox",
+      "code": "OMEGA//BINARY-GEAR-12",
+      "title": "二进制齿轮、运动与选择",
+      "title_en": "Binary gears, motion and choice",
+      "summary": "把 4096 态折回八个角。尝试冻结一个角，追踪每圈多出的一齿，再看深处的一位和一次公开的预测怎样改变选择。",
+      "summary_en": "Fold 4096 states into eight corners. Try to freeze a corner, trace the extra tooth on each turn and see how one deep bit or a disclosed prediction changes a choice.",
+      "path": "pure-binary-4096-gear-motion-and-choice-sandbox/",
+      "thumbnail": "pure-binary-4096-gear-motion-and-choice-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": "ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md",
+      "section": "38.52",
+      "presets": [
+        "pure-binary-3-6-12-to-3-closed-gear",
+        "freeze-attempt-zero-static-ring-oscillator",
+        "coprime-7to8-and-63to64-remainder-cascade",
+        "deep-512k-bifurcation-choice-42-vs-43",
+        "counter-predictive-selfref-spoiler-shield"
+      ],
+      "preset_titles": {
+        "pure-binary-3-6-12-to-3-closed-gear": {
+          "zh": "把 4096 态收回八个角",
+          "en": "Fold 4096 states into eight corners"
+        },
+        "freeze-attempt-zero-static-ring-oscillator": {
+          "zh": "能冻结一个角吗？",
+          "en": "Can a corner stay frozen?"
+        },
+        "coprime-7to8-and-63to64-remainder-cascade": {
+          "zh": "余下一格传到哪一层？",
+          "en": "Follow the extra tooth"
+        },
+        "deep-512k-bifurcation-choice-42-vs-43": {
+          "zh": "翻转深处的一位",
+          "en": "Flip one deep bit"
+        },
+        "counter-predictive-selfref-spoiler-shield": {
+          "zh": "把预测送进因果锥",
+          "en": "Disclose the prediction"
+        }
+      },
+      "tags": [
+        "粗粒化",
+        "扭环",
+        "互素齿轮",
+        "自指"
+      ],
+      "tags_en": [
+        "Coarse graining",
+        "Twisted ring",
+        "Coprime gears",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "A209",
+          "label_en": "A209",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ]
+    },
+    {
       "id": "formula42-bare-coproduct-and-staircase-sandbox",
       "code": "OMEGA//FORMULA-42",
       "title": "42 的裸余积与进位阶梯",

@@ -1,0 +1,572 @@
+'use strict';
+const { kit, L, palette: P } = window.TRV;
+const $ = id => document.getElementById(id);
+const seq = n => Array.from({ length: n }, (_, i) => i);
+const binary = (x, width = 3) => x.toString(2).padStart(width, '0');
+const bits = (x, width = 3) => seq(width).map(i => (x >> i) & 1);
+const tuple = x => '(' + bits(x).join(',') + ')';
+const corners = seq(8);
+const edges = corners.flatMap(i => [1, 2, 4].filter(mask => !(i & mask)).map(mask => [i, i | mask]));
+const jumps = corners.flatMap(i => corners.filter(j => j !== i).map(j => [i, j]));
+
+// Each axis has a past bit followed by a present bit (x, y, z from low to high).
+const unpack = w => (w & 1) | ((w >> 1) & 2) | ((w >> 2) & 4);
+const pair = word => [unpack(word), unpack(word >> 1)];
+function renormalize12To3(h) {
+  const nowOut = pair(h >> 6)[1], nowIn = pair(h & 63)[1];
+  return nowOut ^ nowIn;
+}
+const parents = seq(4096).map(renormalize12To3);
+const counts = Array(8).fill(0);
+for (const p of parents) counts[p]++;
+
+const feedback = ([past, now]) => [now ^ 7, past ^ 7];
+function survives(p) {
+  const [a, b] = feedback([p, p]);
+  return a === p && b === p;
+}
+const staticSolutions = corners.filter(survives);
+const ring3 = x => ((x << 1) & 7) | (1 ^ (x >> 2));
+function orbit(start) {
+  const order = [];
+  let x = start;
+  while (!order.includes(x)) {
+    order.push(x);
+    x = ring3(x);
+  }
+  return order;
+}
+const orbits = [];
+for (const i of corners) if (!orbits.some(o => o.includes(i))) orbits.push(orbit(i));
+const fixed = corners.filter(i => ring3(i) === i);
+function iterRing3(x, n) {
+  for (let i = 0; i < n; i++) x = ring3(x);
+  return x;
+}
+function gcd(a, b) {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+function gear(frame, turns) {
+  const slots = frame - 1;
+  const remainder = (frame * turns) % slots;
+  return { frame, slots, turns, remainder, step: frame % slots, gcd: gcd(frame, slots),
+    child: (2 * remainder) % slots };
+}
+const agents = [42, 43].map(deep => ({ shell: 5, deep, memory: 0 }));
+function agentDeterministicChoice({ shell, deep, memory }, input) {
+  if ((shell + input) % 2) return Boolean(shell & 1);
+  return Boolean((deep ^ 42 ^ memory) & 1);
+}
+function reflectiveActAgainstDemon(ownChoice, disclosedPred) {
+  return disclosedPred === null ? ownChoice : !disclosedPred;
+}
+function experiment(n, reveal) {
+  const own = Boolean(n & 2), prediction = Boolean(n & 1);
+  const message = reveal ? prediction : null;
+  return { own, prediction, message, act: reflectiveActAgainstDemon(own, message) };
+}
+const disclosed = seq(4).map(i => experiment(i, true));
+const refuted = disclosed.filter(row => row.act !== row.prediction).length;
+
+const [FOLD, FREEZE, CASCADE, CHOICE, SHIELD] = [...$('presets').querySelectorAll('[data-preset]')].map(b => b.dataset.preset);
+const presets = {
+  [FOLD]: { panel: 'fold', max: 3, still: 2, view: [-.54, .46, 1],
+    note: ['十二条棱各带一位。两层的现在位异或，回到八个父角。', 'Each edge carries one bit. XOR of the two present corners gives one of eight parents.'] },
+  [FREEZE]: { panel: 'freeze', max: 7, still: 1, view: [-.42, .38, 1],
+    note: ['冻结的角总被送到对角。扭环只有六步和两步两条轨道。', 'A frozen corner returns inverted. The twisted ring has cycles of length six and two.'] },
+  [CASCADE]: { panel: 'cascade', max: 7, still: 3, view: [-.28, .87, 1],
+    note: ['每圈多一齿。余数穿过喉道 42，子轮走两格。', 'Each turn leaves one tooth. The remainder passes through 42 and the child advances twice.'] },
+  [CHOICE]: { panel: 'choice', max: 1, still: 0, view: [-.28, .28, 1],
+    note: ['平衡时，深处的一位让同一外壳分别向左、向右。', 'At a tie, one deep bit sends the same shell left or right.'] },
+  [SHIELD]: { panel: 'shield', max: 3, still: 2, view: [-.3, .39, 1],
+    note: ['预测一旦进入因果锥，反相器就把行动翻到另一边。', 'Once a prediction enters the cone, the inverter sends the action the other way.'] }
+};
+const stage = $('stage'), handle = $('stageHandle');
+let selectedEdge = 0;
+let card = FOLD, h = 42 * 64 + 27, motion = false, seed = 0, size = 8, k = 3, push = 5, reveal = true;
+const paint = kit.painter(draw, [stage, $('track'), $('legend'), stage.querySelector('.hud-tl')]);
+const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
+const clock = kit.clock({ range: $('tick'), label: $('time'), play: $('play'), step: 1, rangeStep: 1,
+  max: 3, format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>', onChange: paint });
+const tick = () => Math.round(clock.t);
+function seek(t) {
+  clock.pause();
+  clock.set(t);
+}
+function state() {
+  const t = tick();
+  const base = { card, t, max: clock.max, playing: clock.playing };
+  switch (card) {
+    case FOLD:
+      return { ...base, stage: t, h, outer: pair(h >> 6), inner: pair(h & 63), parent: parents[h],
+        counts, switches: bits(h, 12), edges, jumps };
+    case FREEZE: {
+      const source = motion ? pair(42) : [t, t];
+      return { ...base, motion, seed, source, returned: feedback(source), staticSolutions, fixed, orbits,
+        ring: iterRing3(seed, t), sixth: corners.map(i => iterRing3(i, 6)) };
+    }
+    case CASCADE: return { ...base, ...gear(size, t) };
+    case CHOICE:
+      return { ...base, k, push, agents, volume: 512 ** k, balanced: (agents[t].shell + push) % 2 === 0,
+        choices: agents.map(a => agentDeterministicChoice(a, push)) };
+    case SHIELD: return { ...base, reveal, ...experiment(t, reveal), refuted };
+  }
+}
+
+// Geometry uses world coordinates. Fit the projected points between the two HUD bands.
+const tau = Math.PI * 2;
+const polar = (r, a, z = 0) => [r * Math.cos(a), r * Math.sin(a), z];
+const add = (p, d) => p.map((x, i) => x + d[i]);
+const scale = (p, k) => p.map(x => x * k);
+const mix = (a, b, f) => a.map((x, i) => x + (b[i] - x) * f);
+const circle = (r, z, n = 64) => seq(n).map(i => polar(r, tau * i / n, z));
+const cube = corners.map(i => bits(i).map(x => 2 * x - 1));
+const faces = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]];
+function layout(points) {
+  const hud = stage.querySelector('.hud-tl');
+  const top = TRV.thumbMode ? 0 : Math.max(hud.offsetTop + hud.offsetHeight, $('reset').parentElement.offsetTop + $('reset').offsetHeight) + 6;
+  const bottom = TRV.thumbMode ? sc.H : $('legend').offsetTop - 6;
+  stage.style.setProperty('--inset-top', top + 'px');
+  stage.style.setProperty('--inset-bottom', (sc.H - bottom) + 'px');
+  const projected = points.map(sc.p);
+  const extent = i => {
+    const values = projected.map(p => p[i]);
+    return [Math.min(...values), Math.max(...values)];
+  };
+  const [left, right] = extent(0), [up, down] = extent(1);
+  const pad = Math.min(24, (bottom - top) * .1);
+  const factor = Math.min((sc.W - 2 * pad) / (right - left), (bottom - top - 2 * pad) / (down - up)) * sc.cam.zoom;
+  const shift = [[1,0,0],[0,1,0],[0,0,1]].map(axis => {
+    const [x, y] = sc.p(axis);
+    const dx = (sc.cx - (left + right) / 2) * factor;
+    const dy = (top + bottom) / 2 - sc.cy + (sc.cy - (up + down) / 2) * factor;
+    return ((x - sc.cx) * dx + (y - sc.cy) * dy) / (sc.unit * sc.unit);
+  });
+  const at = v => add(scale(v, factor), shift);
+  const px = kit.clamp(sc.unit * factor, 65, 320);
+  const bead = (key, v, color, r = .05) => sc.bead(at(v), { key, color, r: px * r });
+  const line = (path, color = P.ink, alpha = .5, width = 1.5) => sc.line(path.map(at), { color, alpha, width });
+  const arrow = (a, b, color, width = 3, alpha = 1) =>
+    sc.arrow(at(a), at(b), { color, width, alpha, headSize: Math.min(px * .13, width * 5) });
+  function block(key, c, dims, color, alpha = 1) {
+    const vertices = cube.map(v => at(v.map((x, i) => x * dims[i] + c[i])));
+    sc.poly(key, { vertices, faces }, { color, alpha, edges: P.ink });
+  }
+  function select(v) {
+    bead('selection', v, P.amber, .063);
+    const [x, y] = sc.p(at(v));
+    handle.style.left = kit.clamp(x, 22, sc.W - 22) + 'px';
+    handle.style.top = kit.clamp(y, top + 22, bottom - 22) + 'px';
+  }
+  return { at, bead, line, arrow, block, select };
+}
+
+// Each tooth and its share of the annulus form an extruded polygon with a recessed root.
+function wheel(g, key, n, r, z, phase, color, active = -1) {
+  const vertices = [], sides = [], colors = [];
+  const face = (ids, tone) => { sides.push(ids); colors.push(tone); };
+  for (let i = 0; i < n; i++) {
+    const angle = t => phase + tau * (i + t) / n;
+    const shape = [[-.49,.69],[-.49,.86],[-.31,.86],[-.23,1],[.23,1],[.31,.86],[.49,.86],[.49,.69]];
+    const tone = i === active ? P.amber : color;
+    const base = vertices.length;
+    for (const sign of [-1, 1]) for (const [t, radius] of shape) {
+      vertices.push(g.at(polar(r * radius, angle(t), z + sign * r * .052)));
+    }
+    // Split the concave outline at the root before triangulation.
+    for (const offset of [0, 8]) {
+      for (const panel of [[0,1,2,5,6,7],[2,3,4,5]]) {
+        const ids = panel.map(j => base + offset + j);
+        face(offset ? ids.reverse() : ids, tone);
+      }
+    }
+    for (let j = 0; j < 8; j++) {
+      const a = base + j, b = base + (j + 1) % 8;
+      face([a,b,b+8,a+8], tone);
+    }
+  }
+  sc.poly(key, { vertices, faces: sides }, { colors, edges: false });
+  sc.line(circle(.69 * r, z, 96).map(g.at), { color: P.ink, alpha: .6, close: true });
+}
+
+function drawFold(s) {
+  const pts = cube.map(v => scale(v, .72));
+  const g = layout(cube.map(v => scale(v, s.stage === 3 ? .94 : .81)));
+  for (const [i, j] of edges) g.line([pts[i], pts[j]], P.ink, .78, 2);
+  if (s.stage === 1) {
+    for (const [i, j] of jumps) {
+      const a = pts[i], b = pts[j];
+      // Separate the two directions of each chord, including body diagonals.
+      const d = b.map((x, k) => x - a[k]);
+      const offset = scale([d[1] - 2*d[2], 2*d[0] - 3*d[1], 3*d[2] - d[0]], .012);
+      g.arrow(add(mix(a,b,.13),offset), add(mix(a,b,.85),offset), P.violet, 1.35, .6);
+    }
+    const [past, now] = s.outer;
+    if (past !== now) g.arrow(mix(pts[past],pts[now],.08),mix(pts[past],pts[now],.91), P.amber, 4);
+  }
+  if (s.stage === 2) {
+    wheel(g,'outer', 12, .82, .15, tau * (h >> 6) / 64, P.cyan);
+    wheel(g,'inner', 12, .50,-.13, tau * (h & 63) / 64, P.violet);
+    g.line([[0,0,-.6],[0,0,.6]]);
+    edges.forEach(([i,j], e) => {
+      const v = mix(pts[i], pts[j], .5);
+      const dims = pts[i].map((x, a) => x === pts[j][a] ? .065 : .17);
+      g.block('switch' + e, v, dims, s.switches[e] ? P.cyan : P.violet);
+      g.bead('bit' + e, mix(pts[i], pts[j], s.switches[e] ? .68 : .32), P.ink, .035);
+    });
+  }
+  pts.forEach((p, i) => {
+    if (s.stage === 3) {
+      g.block('parent' + i, p, [.21,.21,.21], i === s.parent ? P.amber : P.cyan, i === s.parent ? 1 : .54);
+      g.arrow(scale(p,.2),scale(p,.65), P.violet);
+    } else g.bead('corner' + i, p, P.cyan, s.stage === 2 ? .055 : .095);
+  });
+  const [a,b] = edges[selectedEdge];
+  const v = [pts[s.outer[1]],pts[s.outer[0]],mix(pts[a],pts[b],.5),pts[s.parent]][s.stage];
+  g.select(v);
+}
+
+function drawFreeze(s) {
+  const pts = cube.map(v => add([-.79,0,0],scale(v,.43)));
+  const loop = seq(129).map(i => {
+    const a = tau * i / 128;
+    return [-.79 + .79 * Math.cos(a), .30 * Math.sin(2*a), .91 * Math.sin(a)];
+  });
+  const g = layout([...pts, ...loop, [1.64,0,.94],[1.64,0,-.94]]);
+  sc.surface('twist', (a,b) => g.at([-.79 + (.79 + b * Math.cos(a/2)) * Math.cos(a),
+    .3 * Math.sin(2*a) + b * Math.sin(a/2), (.91 + b * Math.cos(a/2)) * Math.sin(a)]),
+    { u: [0,tau], v: [-.11,.11], nu: 96, nv: 6, color: P.violet, alpha: .67 });
+  g.arrow(loop[18],loop[25],P.violet);
+  for (const [i,j] of edges) g.line([pts[i],pts[j]]);
+  pts.forEach((p,i) => g.bead('candidate'+i,p,P.cyan,.081));
+  const a = pts[s.source[0]], b = pts[s.motion ? s.source[1] : s.returned[0]];
+  g.arrow(a,mix(a,b,.9),s.motion ? P.violet : P.magenta,4);
+  g.bead('return', b, P.magenta,.09);
+  for (const order of orbits) {
+    const long = order.length === 6, color = long ? P.cyan : P.magenta;
+    const path = order.map((x,i) => {
+      const angle = tau * i / order.length;
+      return [ .88 + (long ? .68 : .235) * Math.cos(angle), .16 * Math.sin(angle), .79 * Math.sin(angle)];
+    });
+    path.forEach((p,i) => {
+      const q = path[(i+1) % path.length];
+      const shift = long ? [0,0,0] : [0,0,i ? -.04 : .04];
+      g.arrow(add(mix(p,q,.1),shift),add(mix(p,q,.86),shift),color,2);
+      g.bead('ring'+order[i],p,color,.076);
+      if (s.motion && s.ring === order[i]) g.select(p);
+    });
+  }
+  if (!s.motion) g.select(a);
+}
+
+function drawCascade(s) {
+  const g = layout([...circle(1.18,.44), ...circle(.64,-.76)]);
+  const a = tau * s.remainder / s.slots;
+  for (const layer of [0, 1]) {
+    const r = layer ? .5 : 1, z = layer ? -.72 : .4, angle = layer ? 2*a : a;
+    wheel(g,'frame'+layer,s.frame,r*1.15,z,0,P.cyan);
+    wheel(g,'body'+layer,s.slots,r*.82,z,angle,P.violet,layer ? -1 : 0);
+    const tip = polar(r*.76,angle,z+.065*r);
+    for (let i = 0; i < 3; i++) g.line([[0,0,z], polar(r*.57,angle+i*tau/3,z)]);
+    if (!layer) {
+      g.select(tip);
+      g.arrow(tip,[0,0,z],P.magenta);
+    } else {
+      g.arrow([0,0,z],tip,P.magenta);
+      g.bead('child',tip,P.magenta);
+    }
+  }
+  sc.surface('throat', (a,z) => g.at(polar(.13+.67*z*z,a,z-.16)),
+    { u:[0,tau], v:[-.55,.55], nu:36, nv:24, color:P.violet, alpha:.35 });
+  g.arrow([0,0,.4],[0,0,-.72],P.magenta,4);
+  g.bead('42',[0,0,-.16],P.magenta,.077);
+}
+
+function drawChoice(s) {
+  const paths = [[-1.13,0,1],[1.13,0,1]], hub = [0,0,.27], deep = [[-.24,0,-1],[.24,0,-1]];
+  const branches = paths.flatMap(p => cube.map(v => add(p, scale(v,.1))));
+  const g = layout([...branches,...deep,...circle(1,-.76)]);
+  for (let i = 0; i < s.k; i++) {
+    const z = -.8 + i*.94/s.k, r = .91 - i*.62/s.k;
+    wheel(g,'layer'+i,8,r,z,i*tau/16,P.violet);
+    g.line([[-r,0,z],[r,0,z]]);
+  }
+  for (const i of [0,1]) {
+    const target = paths[+s.choices[i]], color = i ? P.magenta : P.cyan;
+    const p = add(hub,[i ? .058 : -.058,0,0]);
+    g.bead('deep'+i,deep[i],color,.09);
+    g.arrow(deep[i],p,color,i === s.t ? 5 : 2);
+    g.line([hub, paths[i]], P.ink,.4);
+    g.arrow(p,add(target,[0,i ? .1 : -.1,0]),color,i === s.t ? 6 : 2,i === s.t ? 1 : .58);
+    g.block('branch'+i,paths[i],[.1,.1,.1],s.choices.includes(Boolean(i)) ? (i ? P.magenta : P.cyan) : P.ink,.68);
+  }
+  g.block('shell',hub,[.155,.155,.155],P.violet,.64);
+  g.select(deep[s.t]);
+}
+
+function drawShield(s) {
+  const apex = [0,0,-.56], result = [s.act ? .85 : -.85,0,-1.06];
+  const incoming = [s.prediction ? 1.2 : -1.2,0,.94], gate = [s.prediction ? .39 : -.39,0,.48];
+  const g = layout([...circle(1.25,1),[-1,0,-1.13],[1,0,-1.13]]);
+  sc.surface('cone',(a,v) => g.at(polar(v,a,1.44*v-.56)),
+    { u:[0,tau],v:[.05,1],nu:48,nv:12,color:P.cyan,alpha:.17,grid:{ every:[6,4],color:P.ink,alpha:.3 } });
+  wheel(g,'code',12,1,.88,0,P.violet);
+  const loop = seq(65).map(i => {
+    const a = tau * i/64;
+    return [.58*Math.cos(a),-.2+.12*Math.sin(2*a),.53*Math.sin(a)];
+  });
+  sc.tube('mirror',loop.map(g.at),{ color:P.violet,width:5 });
+  g.arrow(loop[7],loop[14],P.violet,4);
+  const own = [s.own ? .69 : -.69,0,.73];
+  g.bead('own',own,P.cyan,.09);
+  g.arrow(own,apex,P.cyan,s.reveal ? 2 : 4,s.reveal ? .36 : 1);
+  g.block('prediction',incoming,[.09,.09,.09],P.magenta);
+  if (s.reveal) {
+    g.arrow(incoming,gate,P.magenta);
+    g.arrow(gate,apex,P.magenta,4);
+  }
+  g.bead('inverter',apex,P.violet,.11);
+  g.arrow(apex,result,s.reveal ? P.magenta : P.cyan,5);
+  g.select(result);
+}
+
+function show(id, text) {
+  const el = $(id);
+  if (el.textContent !== String(text)) el.textContent = text;
+}
+function display(field, value, title, sub, legend, rows, insight) {
+  show('field', field);
+  show('selected', value);
+  show('title', title);
+  show('subtitle', sub);
+  show('insight', insight);
+  show('summary', value);
+  const name = field + ' · ' + value;
+  handle.setAttribute('aria-label', name);
+  handle.title = name;
+  const html = legend.map(([c, text]) => '<span><i class="sw ' + c + '"></i>' + text + '</span>').join('');
+  if ($('legend').innerHTML !== html) $('legend').innerHTML = html;
+  $('values').innerHTML = rows.map(([label, data], i) =>
+    '<div class="' + (i ? 'wide' : 'key') + '"><dt>' + label + '</dt><dd>' + data + '</dd></div>').join('');
+}
+const path = xs => xs.join(' → ');
+const direction = x => x ? L('右','Right') : L('左','Left');
+function readouts(s) {
+  $('selection').max = s.max;
+  $('selection').value = s.t;
+  if (card === FOLD) {
+    steps.set(s.stage,true);
+    if (document.activeElement !== $('word')) $('word').value = s.h;
+    $('micro').value = s.h;
+    for (const button of $('bits').children) {
+      const i = +button.dataset.bit;
+      button.textContent = s.switches[i];
+      button.setAttribute('aria-pressed', String(Boolean(s.switches[i])));
+      button.setAttribute('aria-label', L('棱','Edge') + ' ' + i + ' · ' + s.edges[i].join(' ↔ '));
+    }
+    const ratio = s.counts[s.parent] + ' ∶ 1', width = [3,6,12,3][s.t];
+    const titles = [L('静态快照','Snapshot'),L('过去与现在','Past and present'),L('双层齿轮','Nested gears'),L('父角','Parent')];
+    const xor = binary(s.outer[1]) + ' ⊕ ' + binary(s.inner[1]) + ' = ' + binary(s.parent);
+    const labels = [tuple(s.outer[1]),path(s.outer.map(tuple)),binary(s.h,12),xor];
+    display(L('阶段','Stage'),s.t + ' · ' + width + ' bit',titles[s.t] + ' · ' + (1 << width),labels[s.t],
+      s.t === 2 ? [['cy','1'],['vi','0'],['ik',L('12 条棱','12 edges')]] :
+        [['cy',s.t === 3 ? L('父体素','Parents') : L('八个角','Corners')],['vi',s.t === 1 ? L('56 跳','56 jumps') : s.t === 3 ? ratio : '']].filter(x => x[1]),
+      [[L('每个父角','Per parent'),ratio],['h',s.h + ' = ' + binary(s.h,12) + '₂'],
+        [L('外层 · 过去 → 现在','Outer · past → now'),path(s.outer.map(tuple))],
+        [L('内层 · 过去 → 现在','Inner · past → now'),path(s.inner.map(tuple))],
+        [L('父角','Parent'),xor],[L('静止 + 跳跃','Static + jumps'),corners.length+' + '+jumps.length+' = '+(corners.length+jumps.length)]],
+      L('固定父角后，两个过去和一个现在仍可任选。每个父角收下 2⁹ 个微态。','Fix a parent. Both past corners and one present corner remain free, giving 2⁹ microstates per parent.'));
+    return [L('哪几条棱通电？','Which edges carry current?'),s.switches];
+  }
+  if (card === FREEZE) {
+    const count = s.staticSolutions.length + ' / ' + corners.length;
+    const transition = path(s.source.map(tuple));
+    const loops = s.orbits.map(o => [...o,o[0]].join('→'));
+    display(s.motion ? L('步','Step') : L('候选角','Candidate'),s.motion ? s.t+' → '+s.ring : s.t,
+      s.motion ? '42 = '+binary(42,6)+'₂' : L('冻结尝试','Freeze')+' · '+count,
+      s.motion ? transition : tuple(s.t)+' → '+tuple(s.returned[0])+' · 0 ≠ 1',
+      [['cy',L('六步','Period 6')],['mg',L('两步','Period 2')],['vi',L('克莱因反馈','Klein loop')]],
+      [[L('冻结解','Frozen solutions'),count],['(p, n)',transition],['(¬n, ¬p)',path(s.returned.map(tuple))],
+        [L('扭环不动点','Ring fixed points'),s.fixed.length],['T⁶ = id₈',loops[0]],[L('交替','Alternation'),loops[1]]],
+      s.motion ? L('42 跳过三根轴，反馈后仍是同一对。右侧扭环从选定的种子起步。','42 flips all three axes and survives feedback as a pair. The ring on the right starts from the chosen seed.') :
+        L('冻结要求每一位等于自己的反相。没有这样的位。','Freezing would require a bit to equal its own complement.'));
+    return ['(¬z, x, y) · T⁶',seq(7).map(i => iterRing3(seed,i))];
+  }
+  if (card === CASCADE) {
+    const pairName = s.frame+' ∶ '+s.slots;
+    display(L('圈数','Turns'),s.turns,pairName+' · '+L('余数','Remainder')+' '+s.remainder,
+      '('+s.frame+' × '+s.turns+') mod '+s.slots+' = '+s.remainder,
+      [['cy',L('外框','Frame')],['vi',s.frame === 8 ? 'Chair7' : '3 × 21'],['mg',L('喉道 42','Throat 42')]],
+      [[L('当前槽','Current slot'),s.remainder],['gcd('+s.slots+', '+s.frame+')',s.gcd],
+        [L('每圈多出','Extra per turn'),s.step],[L('子轮槽位','Child slot'),s.child],[L('半径 · 角速率','Radius · rate'),'½ · 2×']],
+      L('多一齿，每圈就向前挪一格。走遍全部槽位才会回到零。','One extra tooth advances the body by one slot. It visits every slot before returning to zero.'));
+    return [L('余数如何循环？','How does the slot repeat?'),seq(s.slots+1).map(i => gear(size,i).remainder)];
+  }
+  if (card === CHOICE) {
+    agentsControl.set(s.t,true);
+    const decision = s.choices[s.t], a = agents[s.t];
+    display(L('深层字','Deep word'),a.deep,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
+      a.deep+' → '+direction(decision)+' = '+decision,
+      [['cy','A · 42'],['mg','B · 43'],['vi',L('外壳 101','Shell 101')]],
+      [[L('行动','Action'),direction(decision)+' · '+decision],['macroShell₃',tuple(a.shell)],
+        [L('输入','Input'),tuple(push)],['('+a.shell+' + '+push+') mod 2',(a.shell+push)%2],
+        ...agents.map((agent,i) => ['AB'[i]+' ⟨'+tuple(agent.shell)+', '+agent.deep+', '+agent.memory+'⟩',direction(s.choices[i])+' · '+s.choices[i]])],
+      s.balanced ? L('两条路平衡。穿过 42 的一位决定方向。','At a tie, the bit passing through 42 selects the path.') :
+        L('外部推力打破平衡，两者都沿惯性向右。','The push breaks the tie. Both follow inertia to the right.'));
+    return [L('两人走哪一边？','Which way do A and B go?'),s.choices.map(Number)];
+  }
+  cases.set(s.t,true);
+  const msg = s.reveal ? 'some '+Number(s.prediction) : 'none';
+  display(L('自己 · 预测','Own · prediction'),+s.own+' · '+ +s.prediction,
+    'Code == Data · 12 bit',msg+' → '+Number(s.act)+(s.reveal ? ' ≠ '+Number(s.prediction) : ''),
+    [['cy',L('因果锥','Cone')],['vi',L('反相器','Inverter')],['mg',L('预测','Prediction')]],
+    [[L('公开后被推翻','Disclosed and refuted'),s.refuted+' / '+disclosed.length],
+      ['ownChoice',s.own],['demonPred',s.prediction],['disclosedPred',msg],['reflectiveAct',s.act]],
+    s.reveal ? L('公开预测进入因果锥，行动立即取反。','The disclosed bit enters the cone. The agent acts against it.') :
+      L('预测留在锥外，行动保持原选择。','The prediction stays outside the cone. The agent keeps the original choice.'));
+  return [L('四种输入的行动','Actions for four inputs'),seq(4).map(i => +experiment(i,reveal).act)];
+}
+
+function draw() {
+  const s = state();
+  const [question, data] = readouts(s);
+  show('question', question);
+  sc.begin();
+  ({ [FOLD]:drawFold, [FREEZE]:drawFreeze, [CASCADE]:drawCascade, [CHOICE]:drawChoice, [SHIELD]:drawShield })[card](s);
+  sc.end();
+  if (!$('track').clientWidth) return;
+  const ctx = $('track').getContext('2d'), w = $('track').clientWidth, height = $('track').clientHeight;
+  $('track').width = w * 2;
+  $('track').height = height * 2;
+  ctx.scale(2,2);
+  ctx.font = '12px monospace';
+  ctx.textAlign = 'center';
+  const step = w / data.length;
+  data.forEach((v,i) => {
+    const x = (i+.5)*step, y = height - 18 - (height-24)*v/Math.max(1,...data);
+    ctx.fillStyle = card !== FOLD && i === s.t ? P.amber : v ? P.cyan : P.violet;
+    ctx.fillRect(x-step*.36,y,step*.72,height-y-14);
+    if (step > 17) ctx.fillText(v,x,height-2);
+  });
+}
+
+const steps = kit.chips($('steps'),'step',v => seek(+v));
+const motions = kit.chips($('motion'),'motion',v => {
+  motion = Boolean(+v);
+  $('seeds').hidden = !motion;
+  clock.setMax(motion ? 6 : 7,true);
+  seek(0);
+});
+const seeds = kit.chips($('seeds'),'seed',v => { seed = +v; seek(0); });
+const pairs = kit.chips($('pairs'),'size',v => {
+  size = +v;
+  clock.setMax(size-1,true);
+  seek(0);
+});
+const depths = kit.chips($('depths'),'k',v => { k = +v; paint(); });
+const pushes = kit.chips($('pushes'),'push',v => { push = +v; paint(); });
+const agentsControl = kit.chips($('agents'),'agent',v => seek(+v));
+const disclosure = kit.chips($('disclosure'),'reveal',v => { reveal = Boolean(+v); paint(); });
+const cases = kit.chips($('cases'),'case',v => seek(+v));
+for (const i of seq(12).reverse()) {
+  const button = document.createElement('button');
+  button.className = 'chip';
+  button.dataset.bit = i;
+  button.onclick = () => { selectedEdge = i; h ^= 1 << i; seek(2); };
+  $('bits').append(button);
+}
+$('micro').oninput = $('word').oninput = e => {
+  if (e.target.validity.valid && e.target.value !== '') {
+    h = e.target.valueAsNumber;
+    seek(tick());
+  }
+};
+$('word').onblur = () => { $('word').value = h; };
+$('selection').oninput = e => seek(+e.target.value);
+$('prev').onclick = () => seek(tick()-1);
+$('next').onclick = () => seek(tick()+1);
+let drag;
+handle.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  e.stopPropagation();
+  handle.setPointerCapture(e.pointerId);
+  seek(tick());
+  drag = { x:e.clientX, y:e.clientY, t:tick() };
+};
+handle.onpointermove = e => {
+  if (!drag || !handle.hasPointerCapture(e.pointerId)) return;
+  e.stopPropagation();
+  const pixels = Math.min(38, stage.clientWidth / (clock.max+1));
+  seek(drag.t + Math.round((e.clientX-drag.x + drag.y-e.clientY)/pixels));
+};
+handle.onlostpointercapture = () => { drag = null; };
+handle.onclick = e => { if (!e.detail) seek((tick()+1) % (clock.max+1)); };
+handle.onkeydown = e => {
+  const t = tick();
+  const value = { ArrowLeft:t-1, ArrowDown:t-1, ArrowRight:t+1, ArrowUp:t+1, Home:0, End:clock.max }[e.key];
+  if (value == null) return;
+  e.preventDefault();
+  e.stopPropagation();
+  seek(value);
+};
+$('reset').onclick = () => sc.view(presets[card].view);
+stage.onkeydown = e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const key = e.key.toLowerCase();
+  const { yaw, pitch, zoom } = sc.cam;
+  const delta = { a:[.17,0], d:[-.17,0], w:[0,.16], s:[0,-.16] }[key];
+  if (delta) sc.view([yaw+delta[0],kit.clamp(pitch+delta[1],-1.5,1.5),zoom],140);
+  else if (['+','=','-'].includes(key)) sc.view([yaw,pitch,kit.clamp(zoom*(key === '-' ? 1/1.15 : 1.15),.6,2.6)],140);
+  else if (key === 'r') $('reset').click();
+  else return;
+  e.preventDefault();
+};
+const drawer = $('drawer');
+$('infoBtn').onclick = () => {
+  drawer.hidden = false;
+  drawer.showModal();
+};
+function closeDrawer() {
+  drawer.close();
+  drawer.hidden = true;
+  $('infoBtn').focus();
+}
+$('close').onclick = closeDrawer;
+drawer.onclick = e => { if (e.target === drawer) closeDrawer(); };
+drawer.oncancel = e => { e.preventDefault(); closeDrawer(); };
+drawer.onkeydown = e => {
+  if (e.key !== 'Tab') return;
+  const last = [...drawer.querySelectorAll('a[href]')].filter(a => a.getClientRects().length).at(-1);
+  const first = $('close');
+  if (last && e.target === (e.shiftKey ? first : last)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
+};
+$('evidence').querySelectorAll('.lean').forEach(node => $('basis').append(node.cloneNode(true)));
+let opening = true;
+const cards = kit.cards($('presets'), {
+  presets, noteEl: $('presetNote'), tour: $('tour'),
+  notes: Object.fromEntries(Object.entries(presets).map(([id, p]) => [id, p.note])),
+  onPick(id) {
+    card = id;
+    const p = presets[id];
+    for (const spec of Object.values(presets)) $(spec.panel).hidden = spec !== p;
+    if (id === FREEZE) { motions.set(0); seeds.set(0); }
+    if (id === CASCADE) pairs.set(8);
+    if (id === CHOICE) { depths.set(3); pushes.set(5); }
+    if (id === SHIELD) disclosure.set(1);
+    clock.setMax(p.max, true);
+    seek(p.still);
+    sc.view(p.view, opening || TRV.still ? 0 : 340);
+    opening = false;
+  }
+});
+cards.pick(cards.initial(FOLD));
+window.TRV_THUMB = () => { seek(presets[card].still); kit.flush(); };
+window.BINARY_GEAR_DEBUG = Object.freeze({
+  get state() { return structuredClone(state()); },
+  get parents() { return parents.slice(); }
+});
+paint();

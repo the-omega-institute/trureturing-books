@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//BINARY-GEAR-12 · Binary gears">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//BINARY-GEAR-12 · 二进制齿轮</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="pure-binary-4096-gear-motion-and-choice-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>BINARY-GEAR-12</h1>
+      <p class="tagline"><span class="zh">同一个角，能走出两条不同的路吗？</span><span class="en">Can two paths leave the same corner?</span></p>
+    </div>
+    <div class="status"><span>§38.52</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button data-lang-set="zh" aria-label="简体中文" data-aria-en="Simplified Chinese">ZH</button><button data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="deck">
+    <section class="panel sec">
+      <h2><span class="zh">实验</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="pure-binary-3-6-12-to-3-closed-gear" aria-pressed="false">
+          <span class="code">01 / 3 → 6 → 12 → 3</span><span class="cn zh">把 4096 态收回八个角</span><span class="cn en">Fold 4096 states into eight corners</span>
+        </button>
+        <button class="preset" data-preset="freeze-attempt-zero-static-ring-oscillator" aria-pressed="false">
+          <span class="code">02 / 0 / 8</span><span class="cn zh">能冻结一个角吗？</span><span class="cn en">Can a corner stay frozen?</span>
+        </button>
+        <button class="preset" data-preset="coprime-7to8-and-63to64-remainder-cascade" aria-pressed="false">
+          <span class="code">03 / 8 ∶ 7 · 64 ∶ 63</span><span class="cn zh">余下一格传到哪一层？</span><span class="cn en">Follow the extra tooth</span>
+        </button>
+        <button class="preset" data-preset="deep-512k-bifurcation-choice-42-vs-43" aria-pressed="false">
+          <span class="code">04 / 42 ↔ 43</span><span class="cn zh">翻转深处的一位</span><span class="cn en">Flip one deep bit</span>
+        </button>
+        <button class="preset" data-preset="counter-predictive-selfref-spoiler-shield" aria-pressed="false">
+          <span class="code">05 / Code == Data</span><span class="cn zh">把预测送进因果锥</span><span class="cn en">Disclose the prediction</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="controls">
+      <div id="fold">
+        <div class="choices" id="steps">
+          <button class="chip" data-step="0">3</button><button class="chip" data-step="1">6</button>
+          <button class="chip" data-step="2">12</button><button class="chip" data-step="3">12 → 3</button>
+        </div>
+        <label for="word"><span class="zh">微态 h</span><span class="en">Microstate h</span>
+          <input type="number" id="word" min="0" max="4095" step="1"></label>
+        <input type="range" id="micro" min="0" max="4095" aria-label="微态 h" data-aria-en="Microstate h">
+        <div id="bits"></div>
+      </div>
+      <div id="freeze" hidden>
+        <div class="choices" id="motion">
+          <button class="chip" data-motion="0"><span class="zh">冻结</span><span class="en">Freeze</span></button>
+          <button class="chip" data-motion="1"><span class="zh">振荡</span><span class="en">Oscillate</span></button>
+        </div>
+        <div class="choices" id="seeds"><button class="chip" data-seed="0">0 → 1</button><button class="chip" data-seed="2">2 → 5</button></div>
+      </div>
+      <div id="cascade" hidden>
+        <div class="choices" id="pairs"><button class="chip" data-size="8">8 ∶ 7</button><button class="chip" data-size="64">64 ∶ 63</button></div>
+      </div>
+      <div id="choice" hidden>
+        <div class="choices" id="depths"><button class="chip" data-k="1">K = 1</button><button class="chip" data-k="2">K = 2</button><button class="chip" data-k="3">K = 3</button></div>
+        <div class="choices" id="pushes">
+          <button class="chip" data-push="0"><span class="zh">推力</span><span class="en">Push</span> 000</button>
+          <button class="chip" data-push="5"><span class="zh">平衡</span><span class="en">Tie</span> 101</button>
+        </div>
+        <div class="choices" id="agents"><button class="chip" data-agent="0">A · 42</button><button class="chip" data-agent="1">B · 43</button></div>
+      </div>
+      <div id="shield" hidden>
+        <div class="choices" id="disclosure">
+          <button class="chip" data-reveal="0"><span class="zh">保密</span><span class="en">Hidden</span></button>
+          <button class="chip" data-reveal="1"><span class="zh">公开</span><span class="en">Disclosed</span></button>
+        </div>
+        <div class="choices" id="cases"><button class="chip" data-case="0">0 · 0</button><button class="chip" data-case="1">0 · 1</button><button class="chip" data-case="2">1 · 0</button><button class="chip" data-case="3">1 · 1</button></div>
+      </div>
+      <label for="selection"><span id="field"></span><output id="selected" for="selection"></output></label>
+      <input type="range" min="0" id="selection">
+    </section>
+  </aside>
+  <main class="center">
+    <div id="stage" class="stage" data-thumb tabindex="0" role="region" aria-label="二进制齿轮三维实验" data-aria-en="Binary gears in three dimensions" aria-keyshortcuts="a d w s + - r" aria-describedby="title subtitle">
+      <canvas class="fill" id="cv"></canvas>
+      <button class="handle" type="button" id="stageHandle" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-label="改变当前选择" data-aria-en="Change selection"></button>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="subtitle"></span></div>
+      <div class="hud-tr"><button id="reset" class="chip" aria-label="复位视角" data-aria-en="Reset view">↺</button></div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="question"></h2><span id="summary"></span></div>
+        <canvas id="track"></canvas>
+      </section>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">›</button>
+    </div>
+  </main>
+  <aside class="side">
+    <section class="panel sec">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span></h2>
+      <dl class="ro" id="values"></dl>
+      <p class="note" id="insight"></p>
+
+    </section>
+    <section class="panel sec" id="evidence">
+      <button class="chip" id="infoBtn" aria-controls="drawer" aria-haspopup="dialog"><span class="zh">原理与 22 项基线</span><span class="en">Theory and 22 baselines</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐个枚举微态、环轨道和预测。齿差与分支按整数计算。</span><span class="en">We enumerate microstates, orbits and predictions. Integer arithmetic gives the remainders and choices.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">喉道 42、齿轮传动和选择规则是模型。计数本身不能确立物理机制。</span><span class="en">Throat 42, gearing and the choice rule form a model. Counts alone cannot establish a physical mechanism.</span></span></div>
+    </section>
+  </aside>
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <button class="chip" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="chip" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="chip" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+    </div>
+    <div class="clock">
+      <output class="tau" id="time" for="tick"></output>
+      <input type="range" id="tick" aria-label="时间轴" data-aria-en="Timeline">
+    </div>
+  </footer>
+</div>
+<dialog id="drawer" class="drawer" aria-labelledby="drawerTitle" hidden>
+  <section class="sheet">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">从一个角到一次选择</span><span class="en">From one corner to a choice</span></h2>
+      <button class="chip" id="close" autofocus><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p>§38.52 · <span class="zh"><a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">原命题 A209</a></span><span class="en"><a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">Original proposition A209</a></span></p>
+    <p class="lede"><span class="zh">这幅图不是证明。下列 22 项基线只担保各自的陈述。</span><span class="en">This figure is not a proof. The 22 baselines below establish only their individual statements.</span></p>
+    <ol>
+      <li><code>renormalize12To3</code> · <span class="zh">每组六位从低到高按 x、y、z 各放一对过去位与现在位。高六位在外，低六位在内。给定父角和外层现在位，内层现在位唯一确定。两组过去位全自由，故有 2⁹ 种原像。</span><span class="en">Each six-bit word packs past then present for x, y and z, starting at the low bit. The outer word occupies the high half. Fix the parent and the outer present. XOR determines the inner present, leaving three outer present bits and six past bits free across the fibre.</span></li>
+      <li><span class="zh">单侧克莱因反馈把 (p,n) 送到 (¬n,¬p)。冻结要求 p = n = ¬p。另一个实验是三段扭环 (x,y,z) ↦ (¬z,x,y)，第三步全反，第六步复原。</span><span class="en">One-sided Klein feedback maps (p,n) to (¬n,¬p). Freezing requires p = n = ¬p. Separately, the twisted ring (x,y,z) ↦ (¬z,x,y) complements every bit after three steps and returns after six.</span></li>
+      <li><span class="zh">外框每转一周多出一齿。余数经 42 传到半径减半、角速率加倍的子层。63 = 3 × 21。</span><span class="en">One frame revolution leaves one extra tooth. The remainder passes through 42 to a child at half the radius and twice the angular rate. 63 = 3 × 21.</span></li>
+      <li><span class="zh">外壳与输入之和为奇数时沿外壳惯性走。偶数时读 (深层字 ⊕ 42) 的最低位。K 层给出每个父角的原像数。</span><span class="en">An odd shell plus input follows shell inertia. An even sum reads the low bit of the deep word XOR 42. Depth K counts how many states lead to each parent.</span></li>
+      <li><code>reflectiveActAgainstDemon</code> · <span class="zh">同一 12 位字可作代码或数据。只有进入因果锥并被读到的预测才触发反相。保密时保留原选择。</span><span class="en">The same 12 bits serve as code and data. Only a prediction received inside the causal cone triggers inversion. A hidden prediction leaves the original choice intact.</span></li>
+    </ol>
+    <div id="basis"></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><div>
+      <span class="zh">本节转述的文献背景，未在本书形式化。亚里士多德所述芝诺飞矢，香农 1938 年的开关代数和 Johnson 1953/1958 年的扭环计数器。</span>
+      <span class="en">Historical context cited in this section, unformalized here. Aristotle reports Zeno’s arrow. Shannon (1938) treats switching algebra and Johnson (1953/1958) twisted-ring counters.</span>
+      <p>Chair7 / Chair44 · Golomb (1964) → Tsiokos (2026)</p>
+      <span class="zh">预测的限度</span><span class="en">Limits of prediction</span> · Laplace (1814) vs Turing (1936), Popper (1950), MacKay (1960/1967), Wolpert (2008), Lloyd (2012)
+    </div></div>
+    <div class="lean open"><span class="ok">OPEN</span><div><span class="zh">宏观涌现与能动性的校准</span><span class="en">Calibrating macro emergence and agency</span><br><code>prob-ch38-pure-binary-macro-emergence-and-agency-calibration</code></div></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">八项零公理基线</span><span class="en">Eight axiom-free baselines</span>
+        <a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a>
+      </div></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><div><span class="zh">十四项通用基线</span><span class="en">Fourteen general baselines</span>
+        <a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a>
+        <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a>
+        <a data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" href="#" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a>
+        <a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a>
+        <a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a>
+        <a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a>
+        <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a>
+        <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a>
+      </div></div>
+  </section>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
