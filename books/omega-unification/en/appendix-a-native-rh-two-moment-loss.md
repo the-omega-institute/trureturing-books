@@ -217,16 +217,17 @@ If $T=\{t_0\}$, the addition has moment $mt_0$ and the plateau fill has moment $
 
 ## Moment differences and the one-sided slopes
 
-At a qualifying cutoff, write $[a_-,a_+]$ for the addition moment interval and $[n_-,n_+]$ for the removal moment interval. Use common mass $B$ at a positive cutoff and $\min(B,C(K))$ at cutoff zero. At the chosen mass, every allowed moment in the first interval can be paired with every allowed moment in the second. The addition is carried by the maximizing set and the removal uses the strict tail plus a dominated level-set fill. At cutoff zero, common padding carries a slack optimizer to this mass and preserves its moment difference. Thus the full set of addition moments minus removal moments among optimizers is
+Take a cutoff $\tau\ge0$ with $C\{d>\tau\}\le B$ and, if $\tau>0$, $B\le C\{d\ge\tau\}$. Write $[a_-,a_+]$ for the addition moment interval and $[n_-,n_+]$ for the removal moment interval. Use common mass $B$ at a positive cutoff and $\min(B,C(K))$ at cutoff zero. At the chosen mass, every allowed moment in the first interval can be paired with every allowed moment in the second. The addition is carried by the maximizing set and the removal uses the strict tail plus a dominated level-set fill. At cutoff zero, common padding carries a slack optimizer to this mass and preserves its moment difference. Thus the full set of addition moments minus removal moments among optimizers is
 $$
 [a_- - n_+,\,a_+ - n_-].
 $$
+[Lean moment interval](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L42)
 
 Write $x$ for this moment difference and $y$ for the uncorrected readout difference. The fixed-slope objective is $H(b)=\max(y-bx)$ over the compact feasible image of $(x,y)$. The slope of an active affine function is $-x$. Danskin's formula takes the greatest active slope on the right and the least active slope on the left. Hence
 $$
 H'_-(b)=n_- - a_+,\qquad H'_+(b)=n_+ - a_-.
 $$
-The formulas concern the measure relaxation on a compact carrier. A zero cap or zero budget gives $H=0$ and both derivatives equal to zero.
+The formulas concern the measure relaxation on a compact carrier. A zero cap or zero budget gives $H=0$ and both derivatives equal to zero. [Lean one-sided derivatives](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L287)
 
 For $K=\{0,1\}$, $F=0$, $C=\delta_0+\delta_1$, and $B=1$, the fixed-slope objective is $H(b)=|b|$. At $b=0$ every pair attains the corrected maximum. Moving one unit from one endpoint to the other gives the two extreme moment differences $-1$ and $1$. The ordinary left and right derivatives at zero are $-1$ and $1$. At nonzero slope the sole optimal moment difference is $1$ for $b<0$ and $-1$ for $b>0$.
 
