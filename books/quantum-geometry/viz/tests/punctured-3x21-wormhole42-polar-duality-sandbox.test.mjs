@@ -32,11 +32,13 @@ async function checkReadouts(p, label) {
 
 // Observe one redraw at the renderer boundary. The persisted marks omit their colours.
 async function checkBeads(p, label, s, polar) {
-  const { beads, selected, colors } = await p.evaluate(() => {
+  const { beads, selected, colors, clear } = await p.evaluate(() => {
     const sc = TRV.solids[0], { bead, ring } = sc, P = TRV.palette;
-    const beads = {}, selected = [];
+    const beads = {}, selected = [], radii = {};
     sc.bead = (point, style) => {
-      beads[style.key === 'focus' ? 42 : style.key] = [point,style.color];
+      const w = style.key === 'focus' ? 42 : style.key;
+      beads[w] = [point,style.color];
+      radii[w] = style.r / sc.unit;
       bead(point,style);
     };
     sc.ring = (point, style) => {
@@ -44,7 +46,10 @@ async function checkBeads(p, label, s, polar) {
       ring(point,style);
     };
     try { TRV.kit.flush(); } finally { sc.bead = bead; sc.ring = ring; }
-    return {beads, selected, colors:[P.cyan,P.violet,P.magenta,P.ink]};
+    const clear = !sc.marks().find(m => m.key === 'focus').hidden &&
+      Object.keys(beads).every(w => radii[w] > 0 && (w === '42' ||
+        Math.hypot(...beads[w][0]) + 1e-8 >= radii[w] + radii[42]));
+    return {beads, selected, clear, colors:[P.cyan,P.violet,P.magenta,P.ink]};
   });
   const expected = [];
   expected[42] = [s.positions[42],colors[3]];
@@ -53,6 +58,7 @@ async function checkBeads(p, label, s, polar) {
   }));
   check(label+' draws all 64 sites in their semantic colours', same(words.map(w => beads[w]),expected));
   if (polar) check(label+' marks the selected triple in amber',same(selected,s.rays[s.ray].map(w=>s.positions[w])));
+  else check(label+' keeps 42 visible at the origin and clear of the chairs',clear && s.positions[42].every(v=>v===0));
 }
 
 async function checkCaption(p, lang, i, mode, s) {
@@ -245,10 +251,13 @@ async function polar() {
     Math.hypot(h.x+h.width/2-from.x,h.y+h.height/2-from.y) < 2);
   await page.mouse.move(from.x,from.y);
   await page.mouse.down();
+  const captured = await page.locator('#rayHandle').evaluate(el=>el.hasPointerCapture(1));
   await page.mouse.move(to.x,to.y,{steps:5});
+  const dragged = (await state(page)).ray;
   await page.mouse.up();
   await settle(page);
-  check('dragging to a second bead updates the slider', await page.locator('#ray').inputValue() === '8' &&
+  check('drag capture updates the slider without a second pick on release', captured && dragged === 7 &&
+    await page.locator('#ray').inputValue() === '8' &&
     await page.locator('#rayHandle').getAttribute('aria-valuenow') === '8');
 }
 
@@ -276,10 +285,16 @@ function checkSquare(square,label) {
   check(label+' has nine separate centers forming three rows of three', [0,1,2].every((j) =>
     distinct(bounds.map(p => p[j])) === [3,1,3][j]) &&
     new Set(bounds.map(p => p.map(x => x.toFixed(5)).join())).size === 9);
+  const byRow = occupied.slice().sort((a,b) => square.positions[a][2] - square.positions[b][2]);
+  check(label+' rows reproduce the three chapter masks', same(
+    [0,21,42].map(start => mask(byRow.slice(start,start+21))),
+    [0x33003100009F00FFn,0x00CC02EC37603300n,0xCC33C813C800CC00n]));
 }
 
 async function catalan() {
+  for (const t of [0,.338,.5]) await checkBeads(page,'Square at '+t,await slide(t),false);
   const square = await slide(1);
+  await checkBeads(page,'Square at 1',square,false);
   checkSquare(square,'Live square');
   const symbols = await readings();
   check('bare factors before multiplication', ['2×2−1','2³−1','2³+1','(2³)²+1'].every(v => symbols.includes(v)));
@@ -289,6 +304,20 @@ async function catalan() {
   check('notation leaves the arrangement unchanged', same((await state(page)).positions,square.positions));
   await click('#bare');
   check('powers can be restored', same(await readings(),symbols));
+  for (const id of ['decimal','bare']) {
+    const button = page.locator('#'+id);
+    await button.press('Space');
+    await settle(page);
+    const chosen = await state(page);
+    check(id+' keyboard activation keeps button focus', !chosen.playing && chosen.decimal === (id==='decimal') &&
+      await button.evaluate(el=>document.activeElement===el));
+    await click('#'+id);
+    const released = await page.evaluate(()=>document.activeElement.id==='stage');
+    await page.keyboard.press('Space');
+    check(id+' pointer activation hands Space to playback',released && (await state(page)).playing);
+    await page.keyboard.press('Space');
+    await settle(page);
+  }
 }
 
 async function telescope() {
@@ -325,6 +354,26 @@ async function comparison() {
 }
 
 async function checkPicking(frame,lang) {
+  for (const [t,triple] of [[0,[8,25,59]],[.25,[4,29,51]]]) {
+    await frame.locator('#rayHandle').press('Home');
+    await frame.locator('#now').evaluate((el,t)=>{
+      el.value = String(t);
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+    },t);
+    await settle(frame);
+    const {x,y,target} = await frame.evaluate(w => {
+      const {x,y} = TRV.solids[0].marks().find(m=>m.key===String(w));
+      return {x,y,target:document.elementFromPoint(x,y).id};
+    },triple[2]);
+    const initial = await state(frame);
+    await frame.mouse.click(x,y);
+    await settle(frame);
+    const picked = await state(frame);
+    check(lang+' λ='+t+' picks cell '+triple[2]+' through the handle over 63',target==='rayHandle' &&
+      initial.ray === 0 && close(initial.t,t) && same(picked.rays[picked.ray],triple),
+      JSON.stringify({target,selected:picked.rays[picked.ray]}));
+  }
+  await frame.locator('#rayHandle').press('Home');
   await frame.locator('#now').evaluate(el => {
     el.value = '0.37';
     el.dispatchEvent(new Event('input',{bubbles:true}));
@@ -333,16 +382,19 @@ async function checkPicking(frame,lang) {
   const before = await state(frame);
   const marks = await frame.evaluate(() => TRV.solids[0].marks().filter(m=>m.kind === 'bead'));
   const focus = marks.find(m => m.key === 'focus');
+  const behind = marks.find(m => m.key === '29');
   await frame.mouse.click(focus.x-1,focus.y+1);
   await settle(frame);
   check(lang+' white focus blocks the bead behind it at λ = 0.37',
-    close(before.t,.37) && (await state(frame)).ray === before.ray);
+    close(before.t,.37) && Math.hypot(focus.x-1-behind.x,focus.y+1-behind.y) < 3 &&
+    (await state(frame)).ray === before.ray);
   const visible = marks.find(m => m !== focus && !before.rays[before.ray].includes(Number(m.key)) &&
     marks.every(q => q === m || Math.hypot(m.x-q.x,m.y-q.y) > 15));
+  const onStage = await frame.evaluate(({x,y})=>document.elementFromPoint(x,y).tagName === 'CANVAS',visible);
   await frame.mouse.click(visible.x,visible.y);
   await settle(frame);
   const after = await state(frame);
-  check(lang+' clicking an exposed bead selects its ray',after.rays[after.ray].includes(Number(visible.key)));
+  check(lang+' clicking an exposed bead on the canvas selects its ray',onStage && after.rays[after.ray].includes(Number(visible.key)));
 }
 
 async function checkSpokenRow(frame,lang) {

@@ -68,29 +68,31 @@
   let scene = 0, ray = 0, decimal = false, positions = [], transition, grid;
   const stage = $('stage'), cv = $('cv'), handle = $('rayHandle');
   const beadRadii = [];
+  function pickRay(ev) {
+    // Beads are marks, so the solid mesh picker does not resolve overlapping spheres.
+    let w = -1, front = -Infinity;
+    for (const m of sc.marks()) {
+      if (m.kind !== 'bead' || m.hidden) continue;
+      const cell = m.key === 'focus' ? focus : Number(m.key);
+      const r = beadRadii[cell]*sc.lw;
+      const dz2 = r*r - (ev.clientX-m.x)**2 - (ev.clientY-m.y)**2;
+      if (dz2 < 0) continue;
+      const depth = sc.p(m.p)[2] + Math.sqrt(dz2)/sc.unit;
+      if (depth > front) { front = depth; w = cell; }
+    }
+    if (w < 0 || w === focus) return false;
+    ray = rays.findIndex(group => group.includes(w));
+    paint();
+    return true;
+  }
   const sc = kit.solid(stage, { canvas:cv, radius:.37, cy:.52, onChange:() => paint(),
-    onPick(ev,st) {
+    onPick(ev) {
       if (scene===4 && grid) {
         const j = 4-Math.floor(grid.invY(ev.clientY-cv.getBoundingClientRect().top));
         if (j>=0 && j<5) jump(j/4);
         return true;
       }
-      if (scene !== 0) return false;
-      // Beads are marks, so the solid mesh picker does not resolve overlapping spheres.
-      let w = -1, front = -Infinity;
-      for (const m of st.marks()) {
-        if (m.kind !== 'bead' || m.hidden) continue;
-        const cell = m.key === 'focus' ? focus : Number(m.key);
-        const r = beadRadii[cell]*st.lw;
-        const dz2 = r*r - (ev.clientX-m.x)**2 - (ev.clientY-m.y)**2;
-        if (dz2 < 0) continue;
-        const depth = st.p(m.p)[2] + Math.sqrt(dz2)/st.unit;
-        if (depth > front) { front = depth; w = cell; }
-      }
-      if (w < 0 || w === focus) return false;
-      ray = rays.findIndex(group => group.includes(w));
-      paint();
-      return true;
+      return scene===0 && pickRay(ev);
     }
   });
   const clock = kit.clock({ range:$('now'), label:$('tau'), play:$('play'), speeds:$('speedChips'),
@@ -140,12 +142,13 @@
     const pitch = square ? .27-.012*t : .29-.064*gap;
     const open = aperture();
     positions = cells.map(w => scale(sub(xyz(w),xyz(focus)),pitch));
-    const layouts = [0,1,2,3,5,6,7,4,8];
+    // Rows Z, Y, X use the chapter's mask bundles. Order each row to clear 42 in transit.
+    const layouts = [7,8,4,2,0,5,6,3,1];
     chairs.forEach((chair,i) => {
       const min = axes.map((_,j) => Math.min(...chair.map(w => xyz(w)[j])));
       const center = min.map(d => d+.5);
       const block = layouts[i];
-      const target = [(block%3-1)*.713,0,(1-Math.floor(block/3))*.665];
+      const target = [(block%3-1)*.713,.3,(1-Math.floor(block/3))*.665];
       const shift = center.map(d => (d-1.5)*.43*gap);
       // Fan the outer seven around the opposing corners so no piece hides 42.
       // Reserve the upper-right sector for the collar.
@@ -159,9 +162,13 @@
       }
       const color = i===8 ? P.magenta : i===7 ? P.violet : P.cyan;
       const r = sc.unit * pitch * (square ? .47 : i>=7 ? .38 : .29);
+      const inFront = square && chair.some(w => {
+        const [x,y,depth] = sc.p(positions[w]);
+        return depth > 0 && Math.hypot(x-sc.cx,y-sc.cy) < r + sc.unit*.055;
+      });
       for (const w of chair) {
         const windowCell = !square && open.includes(w);
-        const alpha = square ? 1 : windowCell ? .23 : i<7 ? .56 : .92;
+        const alpha = square ? inFront ? .25 : 1 : windowCell ? .23 : i<7 ? .56 : .92;
         sc.bead(positions[w],{key:String(w),color,r,alpha,glow:.18});
         if (windowCell) sc.ring(positions[w],{color:P.magenta,r:r*.95});
         for (const step of axes) if (chair.includes(w+step) && Math.hypot(...sub(xyz(w),xyz(w+step)))===1) {
@@ -169,9 +176,7 @@
         }
       }
     });
-    if (square) {
-      positions[focus] = lerp(origin,[0,-.3,0],t);
-    } else {
+    if (!square) {
       for (const sign of [-1,1]) sc.line([origin,[1,1,1].map(() => sign*(pitch+.34*gap))],
         {color:P.ink,alpha:.75,dash:[4,4]});
       sc.circle(origin,sc.facing(),pitch*(.85+1.6*(1-t)),{color:P.sigma,alpha:.42,fade:false});
@@ -349,7 +354,10 @@
   const jump = t => { stop(); clock.pause(); clock.set(t); };
   $('rew').onclick = () => jump(0);
   $('ray').oninput = ev => { ray = Number(ev.target.value) - 1; paint(); };
-  handle.onpointerdown = ev => handle.setPointerCapture(ev.pointerId);
+  handle.onpointerdown = ev => {
+    handle.setPointerCapture(ev.pointerId);
+    pickRay(ev);
+  };
   handle.onpointermove = ev => {
     if (!handle.hasPointerCapture(ev.pointerId)) return;
     const distances = rays.map(r => sc.near(ev,positions[r[2]]));
@@ -365,12 +373,10 @@
     ray = Math.max(0,Math.min(next,rays.length-1));
     paint();
   };
-  for (const id of ['bare','decimal']) $(id).onclick = () => {
+  kit.chips($('notation'),'notation',id => {
     decimal = id==='decimal';
-    $('bare').setAttribute('aria-pressed',String(!decimal));
-    $('decimal').setAttribute('aria-pressed',String(decimal));
     paint();
-  };
+  });
   $('now').addEventListener('input',stop);
   $('play').addEventListener('click',stop);
   document.addEventListener('keydown',ev => {
