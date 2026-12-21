@@ -166,3 +166,52 @@ $$
 给定质量至多为 $B$ 的移除测度 $N$，把等量质量放在 $G$ 的一个最大值点上，得到收益 $\int d\,dN$。相同质量的任何增加测度都无法超过该收益。由 $d\le\tau+(d-\tau)_+$ 以及 $N\le C$ 即得公式中的上界。截点为正时，先取 $C$ 在 $d>\tau$ 上的全部质量，再按比例取用 $d=\tau$ 上的容量，补足 $B$。这样的移除测度取到上界。截点为零时，只取亏差为正的部分即可。零亏差部分的收益为零，即使 $B>C(K)$ 也可留空。这个带正部积分的标量最小值也出现在一般损失分布的尾部平均公式中。 [Rockafellar 与 Uryasev，定理 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
 
 取 $K=[0,1]$、$G(t)=t$、$C=\delta_0+\delta_1$ 与 $B=1/2$。截点为 $1$，严格上尾为空，截点水平集有一单位容量。从 $0$ 移走半单位质量并移到 $1$，便得到 $F(t)=t$ 时的 $H(0)=1/2$。把截点公式代回上一节的斜率下确界，即得一阶矩相等时的最大值。斜率下确界仍可能无法取到，上一节的平方根算例就是这种情况。
+
+## 小容量增量下的稳定性
+
+保持非空紧载体 $K$、在其上连续的读出 $F$ 与非负预算不变，记容量为 $C$ 时的固定斜率最大值为 $H_C(b)$。对集中在 $K$ 上的任意有限容量增量 $E$，
+$$
+0\le H_{C+E}(b)-H_C(b)\le E(K)\bigl(\max_K G-\min_K G\bigr),
+\qquad G(t)=F(t)-bt.
+$$
+增加容量保留原来的所有可行对。求上界时，把 $C$ 的一个最优截点代入增容后的截点公式。新增正部积分至多等于 $E(K)$ 乘以 $G$ 的振幅。 [容量比较的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L36)
+
+现在设 $C$ 的正质量全部集中在下端点 $a$，预算为正，且从 $a$ 出发的割线斜率无上界。随着 $E(K)$ 趋于零，$C+E$ 的等矩最大值一致趋于零。由端点容量下的斜率下确界为零，先固定一个使 $H_C$ 足够小的试探斜率，再在该斜率处应用容量比较。只要 $a$ 以上新增容量为正，两侧矩差判据就保证存在最优斜率。 [端点扰动的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L91)
+
+给定任意 $L$，当新增容量质量足够小时，每个最优斜率都大于 $L$。在 $K$ 中选取一个从 $a$ 出发的割线斜率大于 $L$ 的点 $t>a$。从 $a$ 向 $t$ 移动一份固定的许可正质量，即使在斜率 $L$ 处也有严格正收益。对每个 $b\le L$，同一移动的收益至少这么大，且在 $C+E$ 下仍然可行。一旦等矩最大值低于这条正下界，任何 $b\le L$ 都无法最小化斜率目标。上端点的割线斜率无下界时，逃逸方向相反。因此在 $[0,1]$ 上，以 $0$ 为初始容量端点、读出为平方根时，随端点外增量消失，每个最优斜率都趋于正无穷。初始容量集中在 $1$ 且 $F(t)=\sqrt{1-t}$ 时则趋于负无穷。
+
+## 两端点容量的精确值
+
+取载体 $[0,1]$。设连续读出 $F$ 为凹函数，容量 $C=c_0\delta_0+c_1\delta_1$，其中 $c_0,c_1\ge0$。记共同质量上限为 $B=\rho/2$，并令 $m=\min(B,c_0+c_1)$。当 $m=0$ 时，最大值为零。当 $m>0$ 时，记
+$$
+I_m=\left[\max(0,1-c_0/m),\,\min(1,c_1/m)\right],
+\qquad D(q)=F(q)-(1-q)F(0)-qF(1).
+$$
+等矩最大值为 $m\max_{q\in I_m}D(q)$。取到最大值的均值 $q$ 对应增加测度 $m\delta_q$ 和移除测度 $m(1-q)\delta_0+mq\delta_1$。 [精确最大值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L346)
+
+对共同质量为 $u\le m$ 的可行对，未使用容量的质量至少为 $m-u$。从中取质量为 $m-u$ 的子测度，同时加到两侧，矩差和读出差保持原值。 [共同补足质量的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L34)共同质量补足到 $m$ 后，记在 $1$ 处移除的质量为 $mq$，两条容量约束恰好给出 $I_m$。增加测度的均值同为 $q$，Jensen 不等式将其读出界在 $mF(q)$ 以内。把增加测度集中到 $q$ 即可达到这一上界。若一个端点没有容量，均值区间缩成一点，收益为零。
+
+取 $F(t)=\sqrt t$ 和 $B=1$，弦差为 $\sqrt q-q$，峰值在 $q=1/4$。当 $(c_0,c_1)=(1,1/16)$ 时，许可区间是 $[0,1/16]$，在右端点取到最大值 $3/16$。当 $(c_0,c_1)=(19/100,1)$ 时，许可区间是 $[81/100,1]$，在左端点取到最大值 $9/100$。凹读出 $F(t)=\min(t,2(1-t))$ 在 $q=2/3$ 取峰值 $2/3$。若 $B=2$ 且 $(c_0,c_1)=(1/4,3/4)$，容量全部用尽，唯一均值是 $3/4$，最大值为 $1/2$。
+
+## 预算覆盖全部容量时的最优斜率
+
+设 $c_0=A>0$、$c_1=E>0$ 且 $B\ge A+E$。容量全部用尽时，均值为 $q=E/(A+E)$。对于连续凹读出，斜率 $b$ 最小化 $H_C$，当且仅当对每个 $t\in[0,1]$ 有 $F(t)-bt\le F(q)-bq$。 [最优斜率的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L229)
+
+取移除测度 $C$ 和增加测度 $(A+E)\delta_q$，即可达到等矩最大值。若斜率最优，把增加测度换成 $(A+E)\delta_t$ 后，校正收益至多等于原收益，因此得到上述支撑不等式。反过来，取任意可行对，把共同质量补足到 $A+E$。补足不改变校正收益，并使移除测度等于 $C$，因为被容量支配且总质量相等的有限测度必等于容量。支撑不等式控制校正后的增加读出，因此把所有校正收益界在等矩最大值以内。
+
+对于 $F(t)=\sqrt t$，均值 $q$ 位于区间内部，唯一支撑斜率为 $1/(2\sqrt q)$，精确最大值为 $(A+E)(\sqrt q-q)$。 [平方根精确最优值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L309) [平方根最优测度对的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L338)所以
+$$
+b=\frac12\sqrt{\frac{A+E}{E}},
+\qquad M=\sqrt{E(A+E)}-E.
+$$
+固定 $A>0$，令 $E$ 在满足 $B\ge A+E$ 的范围内趋于零，归一化斜率 $\sqrt E\,b$ 趋于 $\sqrt A/2$，归一化最大值 $M/\sqrt E$ 趋于 $\sqrt A$。 [归一化极限的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
+
+## 质量预算先用尽时的最优斜率
+
+仍设两端点容量为正，并且 $B>0$。取饱和质量 $m=\min(B,A+E)$，令 $q$ 为弦差 $D$ 在 $I_m=[L,U]$ 上的任一最大点。记校正读出为 $G_b(t)=F(t)-bt$，端点弦为 $C_b(r)=(1-r)G_b(0)+rG_b(1)$。斜率 $b$ 最小化 $H_C$，当且仅当 $q$ 同时最大化 $G_b$ 在 $[0,1]$ 上的值，并最小化 $C_b$ 在 $I_m$ 上的值。 [最优斜率的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L336)
+
+等矩最优对的校正收益为 $mD(q)$。固定移除测度，把增加测度替换为 $m\delta_t$，即可检验第一个条件。固定增加测度，对 $r\in I_m$ 把移除测度替换为 $m(1-r)\delta_0+mr\delta_1$，即可检验第二个条件。反过来，把任意可行对的共同质量补足到 $m$。校正后的增加读出至多为 $mG_b(q)$，移除读出至少为 $mC_b(q)$。两者之差至多为 $mD(q)$，而等矩最优对达到该值。
+
+当 $L<U$ 时，若 $q=L$，移除条件要求 $b\le F(1)-F(0)$。若 $q=U$，则要求 $b\ge F(1)-F(0)$。若 $q$ 位于区间内部，则要求等号成立。当 $L=U$ 时，每个 $b$ 都满足移除条件，和满容量情形一致。 [端点弦条件的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L214)
+
+对 $F(t)=\sqrt t$，取 $q=\max(L,\min(U,1/4))$。两端点容量为正保证 $0<q<1$。在 $q$ 处唯一的支撑斜率为 $b=1/(2\sqrt q)$，它也满足移除条件。该斜率下的最大值为 $m(\sqrt q-q)$。在上面的两个 $B=1$ 算例中，裁剪到右端点 $1/16$ 得到斜率 $2$，裁剪到左端点 $81/100$ 得到斜率 $5/9$。当 $A=E=B=1$ 时，均值为 $1/4$，最优斜率为 $1$，最大值为 $1/4$。 [平方根最优值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L369)

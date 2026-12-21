@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//WORMHOLE-42-POLAR · Punctured polar coordinates and wormhole 42">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//WORMHOLE-42-POLAR 穿孔极坐标与 42 号虫洞</title>
+<meta name="description" content="穿孔极坐标与 42 号虫洞 · Punctured polar coordinates and wormhole 42">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="punctured-3x21-wormhole42-polar-duality-sandbox">
+
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//WORMHOLE-42-POLAR">OMEGA<span>//</span>WORMHOLE-42-POLAR</h1>
+      <div class="tagline">
+        <span class="zh">固定白点 42，<em>其余 63 点恰好排成 21 串，每串 3 点。</em></span>
+        <span class="en">Hold 42 fixed. <em>The other 63 points form 21 rays of three.</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="cartesian-2x2cubed-to-polar-3x21-starburst" aria-pressed="false"><span class="code">01 · (2×2)³ → 3×21 + 1</span><span class="cn zh">格点穿成二十一串</span><span class="cn en">From grid to 21 rays</span></button>
+        <button class="preset" data-preset="nine-chair7-luban-collar-and-aperture-squeeze" aria-pressed="false"><span class="code">02 · 56 + 8 → 63 + 1</span><span class="cn zh">两把缺角椅扣住 42</span><span class="cn en">Two chairs meet at 42</span></button>
+        <button class="preset" data-preset="catalan-2cubed-plus-1-equals-3squared-matrix" aria-pressed="false"><span class="code">03 · 2³ + 1 = 3²</span><span class="cn zh">九把椅排成方阵</span><span class="cn en">Nine chairs form a square</span></button>
+        <button class="preset" data-preset="recursive-42-wormhole-telescope-0x0aaa" aria-pressed="false"><span class="code">04 · 42 → 0xAAA → 0x2AAAA</span><span class="cn zh">穿过 42，再见 42</span><span class="cn en">Through 42 to the next 42</span></button>
+        <button class="preset" data-preset="dual-aperture-and-polar-representation-matrix" aria-pressed="false"><span class="code">05 · 2 × 2</span><span class="cn zh">两种窗口，两套坐标</span><span class="cn en">Two apertures, two coordinates</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="rayControl">
+      <div class="field">
+        <label for="ray"><span class="zh">选一条射线</span><span class="en">Select a ray</span></label><output id="rayNumber" for="ray"></output>
+        <input type="range" id="ray" min="1" max="21" value="1">
+      </div>
+    </section>
+    <section class="panel sec" id="notation" hidden>
+      <h2><span class="zh">计数方式</span><span class="en">Notation</span></h2>
+      <div class="chips"><button class="chip" id="bare" data-notation="bare" aria-pressed="true"><span class="zh">原式</span><span class="en">Powers</span></button>
+      <button class="chip" id="decimal" data-notation="decimal" aria-pressed="false"><span class="zh">十进制</span><span class="en">Decimal</span></button></div>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb aria-label="同一组格点在射线、椅子与层级地址中的位置" data-aria-en="The same cells on rays, in chairs and in nested addresses">
+      <canvas class="fill" id="cv"></canvas>
+      <table id="comparison" aria-labelledby="hudBig" hidden></table>
+      <button type="button" id="rayHandle" class="handle" role="slider" aria-label="所选射线" data-aria-en="Selected ray" aria-valuemin="1" aria-valuemax="21" aria-valuenow="1" hidden></button>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-bl" id="legend"></div>
+      <span class="sr-only" id="figureStatus" role="status"></span>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="question"></h2><span id="plotMeta"></span></div>
+        <canvas id="plot" aria-label="逐步计数图" data-aria-en="Stepwise counts"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside" id="readoutTier"></span></h2>
+      <dl class="ro" id="rows"></dl>
+      <p class="note" id="openCells" hidden></p>
+      <p class="note" id="roNote"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span class="zh">逐格计算轨道、椅子归属及地址。</span><span class="en">Orbits, chair membership and addresses are computed per cell.</span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span class="zh">射线角度、拆装路径和隧道比例用于示意。</span><span class="en">Ray angles, assembly paths and tunnel scale are illustrative.</span></div>
+      <div class="lean" data-axioms="propext">
+        <span class="ok"><span class="zh">LEAN ✓ · 依赖公理</span><span class="en">LEAN ✓ · Uses axioms</span> · propext</span>
+        <span><span class="zh">从根页表反复访问自指槽，仍回到根页表。</span><span class="en">Following the root’s self-mapped slot repeatedly returns to the root. </span><a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></span>
+      </div>
+      <button class="chip" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
+    </section>
+  </aside>
+
+  <footer class="rail" id="rail">
+    <div class="transport">
+      <div id="camera" hidden>
+        <button class="tbtn" type="button" id="cameraToggle" aria-label="相机控制" data-aria-en="Camera controls" aria-controls="cameraTools" aria-expanded="false">⤢</button>
+        <div id="cameraTools" role="group" aria-label="相机视角" data-aria-en="Camera view" hidden>
+          <button class="tbtn" type="button" data-view="left" aria-label="向左旋转" data-aria-en="Rotate left">←</button>
+          <button class="tbtn" type="button" data-view="right" aria-label="向右旋转" data-aria-en="Rotate right">→</button>
+          <button class="tbtn" type="button" data-view="up" aria-label="向上旋转" data-aria-en="Rotate up">↑</button>
+          <button class="tbtn" type="button" data-view="down" aria-label="向下旋转" data-aria-en="Rotate down">↓</button>
+          <button class="tbtn" type="button" data-view="in" aria-label="放大" data-aria-en="Zoom in">+</button>
+          <button class="tbtn" type="button" data-view="out" aria-label="缩小" data-aria-en="Zoom out">−</button>
+        </div>
+      </div>
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="0.001" value="1" aria-label="实验进度" data-aria-en="Experiment progress">
+    </div>
+    <div class="keys">
+      <span id="railLabel"></span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">42 · 坐标、窗口与依据</span><span class="en">42 · Coordinates, apertures and evidence</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <p>
+      <span class="zh">正文 <a href="../../zh/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality" target="_top">§38.50</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A205</a></span>
+      <span class="en">Chapter <a href="../../en/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality" target="_top">§38.50</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A205</a></span>
+    </p>
+    <div class="zh">
+      <p class="lede">这是数值演示，不是证明。按 w = x + 4y + 16z 编号，42 = (2,2,2) = ⟨(1,0),(1,0),(1,0)⟩。每对位先异或 10，按 10 → 11 → 01 → 10 循环（00 不动），再异或 10。三个相位异或为零，移回后得到 42。将首个非零位对归一到 10，剩余自由度给出 4² + 4 + 1 条射线。</p>
+      <p>七把外围椅各让出靠中心的一角。中心椅占 [1,3)³ 去掉 (2,2,2)，领圈椅占 [2,4)³ 去掉同一点。前八把构成 Chair44。每深入一次，整块地址空间扩大 64 倍。只沿一个焦点展开时，每次只增加 63 位。</p>
+      <p>蓝色和绿色徽章仅适用于下列背景定理。轨道、拼装和望远镜均由本页另算。</p>
+    </div>
+    <div class="en">
+      <p class="lede">This numerical illustration is not a proof. With w = x + 4y + 16z, cell 42 is (2,2,2) = ⟨(1,0),(1,0),(1,0)⟩. XOR each bit pair with 10, cycle 10 → 11 → 01 → 10 with 00 fixed, then XOR with 10 again. The three phases XOR to zero before translation and to 42 afterwards. Normalize the first nonzero pair to 10. The remaining choices give 4² + 4 + 1 rays.</p>
+      <p>Seven outer chairs each give up their innermost corner. Remove (2,2,2) from both [1,3)³ and [2,4)³ to get the center and collar chairs. The first eight chairs form Chair44. Each descent multiplies the full address space by 64. Expanding just one focus adds 63 bits.</p>
+      <p>Blue and green badges apply only to the background theorems below. Orbits, assembly and telescope counts are computed separately here.</p>
+    </div>
+    <div class="lean num"><span class="ok">NUM</span><span class="zh">每条空间信道有 3 个轴向、9 个横向与 9 个体内状态。体内按偏差之和模 3 分组。这与按首个非零坐标划分的 16 + 4 + 1 条射线是两种计数。</span><span class="en">Each spatial channel has 3 axial, 9 transverse and 9 bulk states. The sum of deviations modulo 3 assigns the bulk states. Grouping rays by their first nonzero coordinate gives a separate count of 16 + 4 + 1.</span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span class="zh">射影平面的胞腔分解与卡塔兰猜想的唯一性定理是文献背景。</span><span class="en">The projective cell decomposition and the uniqueness theorem for Catalan’s conjecture provide historical context.</span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span class="zh">用 42 作根页表的自指槽，逐层回到根。双孔径和极坐标是这组数的几何解释。</span><span class="en">Slot 42 points back to the root page table at each step. The two apertures and the polar chart give a geometric interpretation of the counts.</span></div>
+    <div class="lean open"><span class="ok">OPEN</span><span class="zh">无停顿孔径切换、射线容错布线与多观察者坐标拼接仍是开放问题。</span><span class="en">Stall-free aperture switching, fault-tolerant ray routing and alignment across observers remain open questions.</span></div>
+    <div class="lean" data-axioms="none">
+      <span class="ok"><span class="zh">LEAN ✓ · 无公理</span><span class="en">LEAN ✓ · Axiom-free</span></span>
+      <span>§38.50.1 · <span class="zh">八条声明的公理列表均为空</span><span class="en">All eight declarations have empty axiom lists.</span>
+      <a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a>
+    </span></div>
+    <div class="lean" data-axioms="group">
+      <span class="ok"><span class="zh">LEAN ✓ · 依赖公理（组级）</span><span class="en">LEAN ✓ · Uses axioms (group-level)</span></span>
+      <span>§38.50.2 · <span class="zh">十四条通用声明。组级徽章不能说明单条声明依赖哪些公理。</span><span class="en">Fourteen general declarations. The group badge leaves individual axiom dependencies unspecified.</span>
+      <a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a>
+      <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code>
+        <span class="ok"><span class="zh">LEAN ✓ · 依赖公理</span><span class="en">LEAN ✓ · Uses axioms</span> · propext</span></a>
+      <a data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" href="#" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a>
+      <a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a>
+      <a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a>
+      <a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a>
+      <a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a>
+      <a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a>
+      <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a>
+      <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a>
+      <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a>
+    </span></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

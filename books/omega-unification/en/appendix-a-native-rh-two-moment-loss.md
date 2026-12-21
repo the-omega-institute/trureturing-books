@@ -166,3 +166,52 @@ A minimizing cutoff can be chosen with $C(d>\tau)\le B$. For a positive cutoff i
 For a given removal $N$ of mass at most $B$, place the same mass at a maximizer of $G$. This gives payoff $\int d\,dN$ and no addition with that mass can do better. The inequality $d\le\tau+(d-\tau)_+$ and the domination $N\le C$ give the stated upper bound. At a positive cutoff, take the full restriction of $C$ to $d>\tau$, then the fraction of $C$ on $d=\tau$ needed to reach $B$. This removal attains the bound. At cutoff zero, take the strict positive-deficit tail. The payoff of the zero-deficit part is zero, so it can be left unused even when $B>C(K)$. The scalar minimum is the same positive-part formula that appears for tail averages of general loss distributions. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
 
 For $K=[0,1]$, $G(t)=t$, $C=\delta_0+\delta_1$ and $B=1/2$, the cutoff is $1$. The strict tail is empty and the level set at the cutoff has one unit of capacity. Removing half a unit at $0$ and adding it at $1$ gives $H(0)=1/2$ for $F(t)=t$. Substituting the cutoff formula into the preceding slope infimum recovers the maximum with equal first moments. The infimum over slopes can still fail to be attained, as in the square-root example.
+
+## Stability under small additions to the cap
+
+Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,
+$$
+0\le H_{C+E}(b)-H_C(b)\le E(K)\bigl(\max_K G-\min_K G\bigr),
+\qquad G(t)=F(t)-bt.
+$$
+The larger cap contains all the original feasible pairs. For the upper bound, evaluate its cutoff cost at a minimizing cutoff for $C$. The additional hinge integral is bounded by $E(K)$ times the oscillation of $G$. [Lean cap comparison](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L36)
+
+Now let $C$ have positive mass at the lower endpoint $a$ alone. Assume a positive budget and that outgoing secants from $a$ are unbounded above. The equal-moment maximum for $C+E$ tends to zero uniformly as $E(K)$ tends to zero. Indeed, the endpoint cap has slope infimum zero. Choose a fixed trial slope with small $H_C$, then use the cap bound at that slope. Adding positive capacity strictly above $a$ yields a minimizing slope by the two-sign criterion. [Lean endpoint perturbation theorem](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L91)
+
+Every one of those minimizing slopes eventually exceeds any fixed $L$. Choose $t>a$ in $K$ whose secant exceeds $L$. Moving a fixed positive permitted mass from $a$ to $t$ gives a strictly positive payoff even at $L$. That same move gives at least as much payoff for every $b\le L$ and remains feasible under $C+E$. Once the equal-moment maximum falls below this positive bound, no $b\le L$ minimizes the slope objective. At the upper endpoint, secants unbounded below yield the reversed direction. Thus with the square-root readout and an initial cap at $0$ on $[0,1]$, every minimizing slope tends to positive infinity as the added off-endpoint cap vanishes. With $F(t)=\sqrt{1-t}$ and the initial cap at $1$, the direction is negative infinity.
+
+## Exact value for a cap at two endpoints
+
+Let the carrier be $[0,1]$, the continuous readout $F$ be concave, and the cap be $C=c_0\delta_0+c_1\delta_1$ with $c_0,c_1\ge0$. Write $B=\rho/2$ for the common mass limit and $m=\min(B,c_0+c_1)$. At $m=0$ the maximum is zero. For $m>0$ let
+$$
+I_m=\left[\max(0,1-c_0/m),\,\min(1,c_1/m)\right],
+\qquad D(q)=F(q)-(1-q)F(0)-qF(1).
+$$
+The equal-moment maximum is $m\max_{q\in I_m}D(q)$. At a maximizing mean $q$, the addition is $m\delta_q$ and the removal is $m(1-q)\delta_0+mq\delta_1$. [Lean exact maximum](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L346)
+
+To saturate the mass bound, take a feasible pair with mass $u\le m$. The unused cap has at least $m-u$ of mass. Add the same submeasure of that mass from the unused cap to both sides. This preserves the moment defect and the readout difference. [Lean common padding](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L34) At mass $m$, writing $mq$ for the removal at $1$ gives the interval $I_m$ from the two capacity inequalities. The addition has the same mean $q$, so Jensen's inequality bounds its readout by $mF(q)$. Concentrating the addition at $q$ attains that bound for every feasible mean. A missing endpoint reduces the interval to a point and gives zero gain.
+
+For $F(t)=\sqrt t$ and $B=1$, the chord gap is $\sqrt q-q$, with its peak at $q=1/4$. With $(c_0,c_1)=(1,1/16)$, the allowed interval is $[0,1/16]$, so the maximum is $3/16$ at the right endpoint. With $(c_0,c_1)=(19/100,1)$, the interval is $[81/100,1]$ and the maximum is $9/100$ at the left endpoint. For the concave readout $F(t)=\min(t,2(1-t))$, the unrestricted peak is $2/3$ at $q=2/3$. With $B=2$ and $(c_0,c_1)=(1/4,3/4)$, the entire cap is used and the only mean is $3/4$, giving the value $1/2$.
+
+## Optimal slopes when the budget covers the full cap
+
+Suppose $c_0=A>0$, $c_1=E>0$ and $B\ge A+E$. The full-cap mean is $q=E/(A+E)$. For any continuous concave readout, a slope $b$ minimizes $H_C$ exactly when $F(t)-bt\le F(q)-bq$ for every $t\in[0,1]$. [Lean supporting-slope characterization](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L229)
+
+The pair with removal $C$ and addition $(A+E)\delta_q$ attains the equal-moment maximum. If a slope is optimal, replacing its addition by $(A+E)\delta_t$ can only lower the corrected payoff, which gives the supporting inequality. Conversely, take any feasible pair and pad it to common mass $A+E$. Padding preserves its corrected payoff and forces the new removal to equal $C$, since a dominated finite measure of the same total mass is equal to the cap. The supporting inequality bounds the added readout after slope correction, and hence bounds every corrected payoff by the equal-moment maximum.
+
+For $F(t)=\sqrt t$, the mean $q$ is an interior point. The only supporting slope there is $1/(2\sqrt q)$, and the exact maximum is $(A+E)(\sqrt q-q)$. [Lean exact square-root optimum](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L309) [Lean square-root attaining pair](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L338) Thus
+$$
+b=\frac12\sqrt{\frac{A+E}{E}},
+\qquad M=\sqrt{E(A+E)}-E.
+$$
+At fixed $A>0$, as $E$ decreases to zero with $B\ge A+E$, the normalized slope $\sqrt E\,b$ tends to $\sqrt A/2$ and the normalized value $M/\sqrt E$ tends to $\sqrt A$. [Lean normalized limits](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
+
+## Optimal slopes when the mass budget binds
+
+Keep both endpoint capacities positive and let $B>0$. Use the saturated mass $m=\min(B,A+E)$ and pick any maximizer $q$ of the chord gap $D$ on $I_m=[L,U]$. Define the corrected readout $G_b(t)=F(t)-bt$ and its endpoint chord $C_b(r)=(1-r)G_b(0)+rG_b(1)$. The slope $b$ minimizes $H_C$ if and only if $q$ maximizes $G_b$ on $[0,1]$ and minimizes $C_b$ on $I_m$. [Lean slope characterization](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L336)
+
+At the equal-moment maximizer the corrected payoff is $mD(q)$. Holding the removal fixed and replacing the addition by $m\delta_t$ tests the first condition. Holding the addition fixed and replacing the removal by $m(1-r)\delta_0+mr\delta_1$ for $r\in I_m$ tests the second. Conversely, pad any pair to mass $m$. The corrected addition is at most $mG_b(q)$, and the corrected removal is at least $mC_b(q)$. Their difference is bounded by $mD(q)$, which the equal-moment pair attains.
+
+If $L<U$, the removal condition requires $b\le F(1)-F(0)$ at $q=L$, $b\ge F(1)-F(0)$ at $q=U$, and equality at an interior $q$. When $L=U$, the condition holds for every $b$, as in the full-cap calculation. [Lean endpoint-chord condition](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L214)
+
+For $F(t)=\sqrt t$, let $q=\max(L,\min(U,1/4))$. Positive capacities ensure $0<q<1$. The only supporting slope at $q$ is $b=1/(2\sqrt q)$, and it satisfies the removal condition. The maximum at this slope is $m(\sqrt q-q)$. In the two $B=1$ examples above, the right-clipped mean $1/16$ gives slope $2$, while the left-clipped mean $81/100$ gives slope $5/9$. With $A=E=B=1$, the mean is $1/4$, the slope is $1$ and the value is $1/4$. [Lean square-root optimum](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L369)

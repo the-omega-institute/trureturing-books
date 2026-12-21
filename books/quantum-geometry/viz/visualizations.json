@@ -19110,6 +19110,279 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "punctured-3x21-wormhole42-polar-duality-sandbox",
+      "code": "OMEGA//WORMHOLE-42-POLAR",
+      "title": "42 号针孔与穿孔极坐标",
+      "title_en": "Pinhole 42 and punctured polar coordinates",
+      "summary": "固定 42 号点，将其余 63 个点排成 21 条射线。拼合九块椅形砖，再沿同一个孔深入下一层。",
+      "summary_en": "Keep site 42 fixed as 63 points line up on 21 rays. Fit nine chair pieces together and follow the same opening into the next cell.",
+      "path": "punctured-3x21-wormhole42-polar-duality-sandbox/",
+      "thumbnail": "punctured-3x21-wormhole42-polar-duality-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.50",
+      "presets": [
+        "cartesian-2x2cubed-to-polar-3x21-starburst",
+        "nine-chair7-luban-collar-and-aperture-squeeze",
+        "catalan-2cubed-plus-1-equals-3squared-matrix",
+        "recursive-42-wormhole-telescope-0x0aaa",
+        "dual-aperture-and-polar-representation-matrix"
+      ],
+      "preset_titles": {
+        "cartesian-2x2cubed-to-polar-3x21-starburst": {
+          "zh": "从方格到二十一条射线",
+          "en": "From a grid to 21 rays"
+        },
+        "nine-chair7-luban-collar-and-aperture-squeeze": {
+          "zh": "第九块椅形砖与针孔",
+          "en": "The ninth chair and the pinhole"
+        },
+        "catalan-2cubed-plus-1-equals-3squared-matrix": {
+          "zh": "九块椅形砖排成方阵",
+          "en": "Nine chairs form a square"
+        },
+        "recursive-42-wormhole-telescope-0x0aaa": {
+          "zh": "沿着 42 逐层深入",
+          "en": "Through 42 at every level"
+        },
+        "dual-aperture-and-polar-representation-matrix": {
+          "zh": "两种开口与两套坐标",
+          "en": "Two apertures and two coordinate systems"
+        }
+      },
+      "tags": [
+        "极坐标",
+        "射影几何",
+        "椅形砖",
+        "递归"
+      ],
+      "tags_en": [
+        "Polar coordinates",
+        "Projective geometry",
+        "Chair tiling",
+        "Recursion"
+      ],
+      "theory": [
+        {
+          "label": "§38.50",
+          "label_en": "§38.50",
+          "href": "../zh/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality",
+          "href_en": "../en/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality"
+        },
+        {
+          "label": "A205",
+          "label_en": "A205",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "minimal-circular-arc-body-holonomy-chair7-sandbox",
+      "code": "OMEGA//MINIMAL-ARC-BODY",
+      "title": "极小圆弧体、和乐与 Chair7",
+      "title_en": "The minimal circular-arc body, holonomy and Chair7",
+      "summary": "沿两条圆弧合成球面点，比较切向量与旋子的回归，再移去一个八分体，数出喉口的三条弧。",
+      "summary_en": "Construct a point with two arcs, compare vector and spinor returns, then remove one octant and count the three arcs around the opening.",
+      "path": "minimal-circular-arc-body-holonomy-chair7-sandbox/",
+      "thumbnail": "minimal-circular-arc-body-holonomy-chair7-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 29,
+      "section": "29.14",
+      "presets": [
+        "flat-cube-to-12arc-minimal-body-morph",
+        "two-arc-cayley-rational-sphere-cascade",
+        "octant-loop-90deg-vector-holonomy",
+        "spinor-quat-minus64-plus4096-double-cover",
+        "punctured-chair7-throat42-3plus9-split"
+      ],
+      "preset_titles": {
+        "flat-cube-to-12arc-minimal-body-morph": {
+          "zh": "立方体与十二弧",
+          "en": "Cube to sphere"
+        },
+        "two-arc-cayley-rational-sphere-cascade": {
+          "zh": "两弧合成",
+          "en": "Two Cayley arcs"
+        },
+        "octant-loop-90deg-vector-holonomy": {
+          "zh": "切向量和乐",
+          "en": "Vector holonomy"
+        },
+        "spinor-quat-minus64-plus4096-double-cover": {
+          "zh": "旋子双覆盖",
+          "en": "Spinor double cover"
+        },
+        "punctured-chair7-throat42-3plus9-split": {
+          "zh": "Chair7 喉口",
+          "en": "Chair7 throat"
+        }
+      },
+      "tags": [
+        "球面几何",
+        "和乐",
+        "旋子"
+      ],
+      "tags_en": [
+        "Spherical geometry",
+        "Holonomy",
+        "Spinors"
+      ],
+      "theory": [
+        {
+          "label": "§29.14",
+          "label_en": "§29.14",
+          "href": "../zh/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.html#sec-ch29-minimal-circular-arc-body-oksg-skeleton-holonomy-chair7",
+          "href_en": "../en/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.html#sec-ch29-minimal-circular-arc-body-oksg-skeleton-holonomy-chair7"
+        },
+        {
+          "label": "A208",
+          "label_en": "A208",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ]
     }
   ]
 }
