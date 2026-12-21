@@ -43,7 +43,7 @@
    直接展开即证 $B^2 + C^2 = 4u^2\bigl((1-v^2)^2 + 4v^2\bigr) = 4u^2(1+v^2)^2 = D^2$ 且 $A^2 + D^2 = \bigl((1-u^2)^2 + 4u^2\bigr)(1+v^2)^2 = (1+u^2)^2(1+v^2)^2 = R^2$，因而在 $\mathbb{Z}[u, v]$ 上恒有 **$A^2 + B^2 + C^2 \equiv R^2$**（`NUM`）！对任意有理参数对 $(u, v) \in \mathbb{Q}^2$，$R(u,v) > 0$ 无需引入无理数 $\pi$、平方根号或无穷三角级数即可给出精确有理球面点 $(a, b, c) = (A/R, B/R, C/R) \in S^2(\mathbb{Q})$（其中 $u = 0$ 给出北极 $(1,0,0)$，将 $u = p_u / q_u$ 齐次化并在 $q_u = 0$ 处求值即无损覆盖对径南极 $(-1,0,0)$，与下文 `cayley_antipodal_closure` 完全一致）。
 
 ::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="two-arc-cayley-rational-sphere-cascade" height="500"}
-双圆弧有理凯莱球面合成（`NUM` / `MODEL`）：青色玻璃单位球与三道主大圆上，由整数 $u$ 决定的青色子午弧定出轴向坐标 $A/R$ 与截面半径 $D/R$，由整数 $v$ 决定的品红截面圆与截面弧将 $D$ 分解为 $(B, C)$，中性墨色弦线闭合两级直角三角形，琥珀色径向箭头与球面珠点 `P` 落于精确有理点 $(A, B, C)/R$，实时核对 $(1,1)$、$(1,2)$、$(2,3)$、$(3,5)$ 等整输入下的五元组 $(A, B, C, D, R)$ 及 $A^2 + D^2 = R^2$、$B^2 + C^2 = D^2$、$A^2 + B^2 + C^2 = R^2$。
+双圆弧有理凯莱球面合成（`NUM` / `MODEL`）：青色玻璃单位球与三道主大圆上，由整数 $u$ 决定的青色子午弧定出轴向坐标 $A/R$ 与半径为 $D/R$ 的品红截面圆，由整数 $v$ 在该固定截面圆上选定的品红截面弧将 $D$ 分解为 $(B, C)$，中性墨色弦线闭合两级直角三角形，琥珀色径向箭头与球面珠点 `P` 落于精确有理点 $(A, B, C)/R$，实时核对 $(1,1)$、$(1,2)$、$(2,3)$、$(3,5)$ 等整输入下的五元组 $(A, B, C, D, R)$ 及 $A^2 + D^2 = R^2$、$B^2 + C^2 = D^2$、$A^2 + B^2 + C^2 = R^2$。
 :::
 
 2. **何谓“极小”？$90^\circ$ 四分圆极点最小分割与二阶有理射流截断（`手工推导` / `NUM` + `MODEL`）**：
@@ -86,7 +86,7 @@
    在 $\mathcal{S}_{\mathrm{oct}}$ 上，每段圆弧恰被 $2$ 个卦限共享（模 $2$ 及向外定向整系数下均无边界），具 **`2` 种相容全局 $\mathbb{Z}$-定向**；对 $\mathcal{S}_{\mathrm{oct}}$ 直接按 $\mathbf{x} \mapsto -\mathbf{x}$ 作自由对径商得到不可定向的 $\mathbb{RP}^2$（`3` 枚射影极点、`6` 段弧、`4` 个面，$\chi = 1$，全局 $\mathbb{Z}$-定向数 $= 0$）；而不可定向单侧克莱因瓶 $\mathcal{K}_{16}$（$\chi = 0$，全局 $\mathbb{Z}$-定向数 $= 0$，拓扑上同胚于两枚射影交叉帽的连通和 $\mathbb{RP}^2 \# \mathbb{RP}^2$，`文献结果`：Klein 1882，§II.5；Hatcher 2002，§2.2 例 2.47；见 [@rem-ch29-minimal-arc-body-epistemic-boundary] 第 3 款）则在第 3 阶由 `4` 弧纬圆沿正交 `4` 弧喉圆扫掠 $4 \times 4 = 16$ 枚方格并施加穿喉反向粘合 $(u, 4) \sim ((4 - u)\bmod 4,\, 0)$ 生成（`NUM`）。
 
 ::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="flat-cube-to-12arc-minimal-body-morph" height="500"}
-从平直立方体到闭合 `6–12–8` 极小圆弧体（`NUM` / `MODEL`）：拖动 $\lambda \in [0, 1]$（两端为精确 `NUM` 胞腔计数，中间为相邻面法向化作弧端点的 `MODEL` 径向过渡）将平直正方体（$\lambda = 0$，$8 - 12 + 6 = 2$，$K = 0$）连续映为三正交大圆球面骨架 $\mathcal{S}_{\mathrm{oct}}$（$\lambda = 1$，$6 - 12 + 8 = 2$），十一条青色骨架棱与一条琥珀色选定棱化作跨六枚墨色轴极点、围出八块球面三直角三角形（$\Omega_{1/8} = \frac{\pi}{2}$）的十二段 $90^\circ$ 四分圆弧，读数栏同步对照 $\chi(\mathbb{RP}^2) = 1$、$\chi(\mathcal{K}_{16}) = 0$ 与 $\mathbb{Q}[\eta]/(\eta^3)$。
+从平直立方体到闭合 `6–12–8` 极小圆弧体（`NUM` / `MODEL`）：拖动 $\lambda \in [0, 1]$（两端为精确 `NUM` 胞腔计数，中间为相邻面法向化作弧端点的 `MODEL` 径向过渡）将平直正方体（$\lambda = 0$，$8 - 12 + 6 = 2$，平直面内部 $K = 0$）连续映为三正交大圆球面骨架 $\mathcal{S}_{\mathrm{oct}}$（$\lambda = 1$，$6 - 12 + 8 = 2$），十一条青色骨架棱与一条琥珀色选定棱化作跨六枚墨色轴极点、围出八块球面三直角三角形（$\Omega_{1/8} = \frac{\pi}{2}$）的十二段 $90^\circ$ 四分圆弧，读数栏同步对照 $\chi(\mathbb{RP}^2) = 1$、$\chi(\mathcal{K}_{16}) = 0$ 与 $\mathbb{Q}[\eta]/(\eta^3)$。
 :::
 
 ---
@@ -105,7 +105,7 @@
    取 $+\mathbf{e}_x = (1, 0, 0)$ 处的切矢量 $\mathbf{w}_0 = \mathbf{e}_y = (0, 1, 0) \in T_{+\mathbf{e}_x}S^2$，逆时针沿正卦限 `3` 弧闭合边界 $+\mathbf{e}_x \to +\mathbf{e}_y \to +\mathbf{e}_z \to +\mathbf{e}_x$ 依次平行移动，立得 $\mathbf{e}_y \mapsto -\mathbf{e}_x \mapsto -\mathbf{e}_x \mapsto +\mathbf{e}_z =: \mathbf{w}_1$（同时 $\mathbf{e}_z \mapsto \mathbf{e}_z \mapsto -\mathbf{e}_y \mapsto -\mathbf{e}_y$）：切平面绕外法向 $+\mathbf{e}_x$ 精确转过 **$+90^\circ$**（$\mathbf{w}_0 \cdot \mathbf{w}_1 = 0$，$\mathbf{w}_0 \times \mathbf{w}_1 = +\mathbf{e}_x$，恰好等于所围球面角超 $\Omega_{1/8} = +\frac{\pi}{2}$），连续绕行 **`4` 圈**（$4 \times 90^\circ = 360^\circ$，`NUM`）恢复原矢量 $\mathbf{w}_0$。
 
 ::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="octant-loop-90deg-vector-holonomy" height="500"}
-正卦限三弧环路测地平行移动矢量和乐（`NUM` / `MODEL`）：沿正球面三角形边界的品红三弧闭合路径 $+X \to +Y \to +Z \to +X$（墨色方向箭头与极点珠），从 $+X$ 处的青色起始切向量 $\mathbf{w}_0 = (0, 1, 0)$ 出发在局部零扭转下平行移动，琥珀色移动切向量与青色切平面片在 $N = 1$ 圈返回 $+X$ 时转至 $\mathbf{w}_1 = (0, 0, 1)$（净转角 $+90^\circ$，$\mathbf{w}_0 \cdot \mathbf{w}_1 = 0$，$\mathbf{w}_0 \times \mathbf{w}_1 = (1, 0, 0)$），绕满 $N = 4$ 圈（$+360^\circ$）精确复原为 $\mathbf{w}_4 = (0, 1, 0)$。
+正卦限三弧环路测地平行移动矢量和乐（`NUM` / `MODEL`）：沿正球面三角形边界的品红三弧闭合路径 $+X \to +Y \to +Z \to +X$（墨色方向箭头与极点珠），从 $+X$ 处的青色起始切向量 $\mathbf{w}_0 = (0, 1, 0)$ 出发在局部零扭转下平行移动，琥珀色移动切向量与青色切平面片在默认 $N = 1$ 圈帧返回 $+X$ 时转至 $\mathbf{w}_1 = (0, 0, 1)$（净转角 $+90^\circ$，$\mathbf{w}_0 \cdot \mathbf{w}_1 = 0$，$\mathbf{w}_0 \times \mathbf{w}_1 = (1, 0, 0)$），交互推进至 $N = 4$ 圈（$+360^\circ$）时精确复原为 $\mathbf{w}_4 = (0, 1, 0)$。
 :::
 
 2. **零根号整利普希茨四元数旋量双覆叠（`4` 圈 `-64`，`8` 圈 `+4096`，`手工推导` / `NUM` + `MODEL`）**：
@@ -142,7 +142,7 @@
 | **跨尺度嵌套穿喉接口** | 封闭方盒或八块子立方仅共交于单一零维中心点的八叉树切块 | **穿孔 `Chair7`（`7` 胞）**：`12 = 3`（`42` 喉领弧）`+ 9`（内壁弧）；`7 × 3 = 21` 关联 |
 
 ::: {.viz src="minimal-circular-arc-body-holonomy-chair7-sandbox" preset="punctured-chair7-throat42-3plus9-split" height="500"}
-穿孔球面 `Chair7` 喉腔与 `12 = 3 + 9` 模 $2$ 关联二分（`NUM` / `MODEL`）：由闭合球面 $S^2$（$8$ 胞，$\chi = 2$，$12 = 0 + 12$，$24$ 次关联）切换至移去 $(+,+,+)$ 第八卦限的开口 `Chair7`（$7$ 胞，$\chi = 1$，$7 \times 3 = 21$ 次关联），九段双侧关联内壁弧（$\operatorname{inc} = 2 \equiv 0 \pmod 2$）着紫色成对相消，三段单侧关联喉口边缘弧（$\operatorname{inc} = 1$）着琥珀色显露边界并在 `MODEL` 透镜（$\pi_{\mathrm{macro}}$ 秩 $3$、零度 $9$）下衔接喉口 `42` 内的青色十二弧子极小圆弧体。
+穿孔球面 `Chair7` 喉腔与 `12 = 3 + 9` 模 $2$ 关联二分（`NUM` / `MODEL`）：默认展示移去 $(+,+,+)$ 第八卦限的开口 `Chair7`（$7$ 胞，$\chi = 1$，$7 \times 3 = 21$ 次关联；可交互切换对照闭合球面 $S^2$［$8$ 胞，$\chi = 2$，$12 = 0 + 12$，$24$ 次关联］并切换 `NUM`／`MODEL` 说明读数），九段双侧关联内壁弧（$\operatorname{inc} = 2 \equiv 0 \pmod 2$）着紫色成对相消，三段单侧关联喉口边缘弧（$\operatorname{inc} = 1$）着琥珀色显露边界并在 `MODEL` 读法（$\pi_{\mathrm{macro}}$ 秩 $3$、零度 $9$）下衔接喉口 `42` 内的青色十二弧子极小圆弧体。
 :::
 
 ---

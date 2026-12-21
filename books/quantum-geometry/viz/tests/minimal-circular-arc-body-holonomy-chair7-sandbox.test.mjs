@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { cjkLeftovers, openStill, overflowX, session, settle, stageFirstChecks, stageView, until } from '../../../../tools/node/viz-testkit.mjs';
 import { readLock, readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
-import { boundary, cayley, frame, skeleton, spinor, transport } from '../minimal-circular-arc-body-holonomy-chair7-sandbox/main.js';
+import { boundary, cayley, frame, kleinGrid, skeleton, spinor, transport } from '../minimal-circular-arc-body-holonomy-chair7-sandbox/main.js';
 
 const book = 'quantum-geometry';
 const id = 'minimal-circular-arc-body-holonomy-chair7-sandbox';
@@ -187,41 +187,83 @@ async function narrow(T,lang,width) {
 }
 
 async function embeddedPlayback(T) {
-  const page=await T.open(book,id,'?embed=1&lang=en',{viewport:{width:740,height:620}});
+  const host=await T.newPage();
+  // A same-origin book page keeps animation frames available to the scrolled-out iframe.
+  await host.route(T.origin+'/chapter',route => route.fulfill({contentType:'text/html',
+    body:`<body style="margin:0;height:300vh"><iframe width="740" height="620"
+      src="${T.url(book,id,'?embed=1&lang=en')}"></iframe></body>`}));
+  await host.goto(T.origin+'/chapter');
+  const page=host.frames()[1];
   await settle(page);
   await page.evaluate(() => {
     document.getElementById('rew').click();
     document.getElementById('play').click();
   });
   assert.ok(await until(page,() => document.getElementById('lam').valueAsNumber>0));
+  const before=await page.evaluate(() => TRV.solids[0].contexts);
+  assert.equal(await page.getAttribute('#play','aria-pressed'),'true');
+  await host.evaluate(() => scrollTo(0,innerHeight*2));
+  await page.waitForFunction(() => TRV.solids[0].parked());
   const counts=await page.evaluate(async () => {
     const sc=TRV.solids[0], slider=document.getElementById('lam');
-    const visible=seen => new Promise(resolve => {
-      const observer=new IntersectionObserver(entries => {
-        if (entries.at(-1).isIntersecting===seen) {
-          observer.disconnect();
-          resolve();
-        }
-      });
-      observer.observe(sc.el);
-    });
-    sc.el.style.transform='translateY(200vh)';
-    await visible(false);
-    const start=slider.valueAsNumber, before=sc.contexts;
-    for (let frame=0;frame<12;frame++) await new Promise(requestAnimationFrame);
-    const result={before,after:sc.contexts,parked:sc.parked(),paused:slider.valueAsNumber===start &&
-      document.getElementById('play').getAttribute('aria-pressed')==='false'};
-    sc.el.style.transform='';
-    await visible(true);
-    return result;
+    const start=slider.valueAsNumber;
+    for (let frame=0;frame<4;frame++) await new Promise(requestAnimationFrame);
+    const paused=slider.valueAsNumber===start && document.getElementById('play').getAttribute('aria-pressed')==='false';
+    // Exercise the clock's repaint path even while automatic ticks are paused.
+    for (const t of [0.1,0.2,0.3]) {
+      slider.valueAsNumber=t;
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+      await new Promise(requestAnimationFrame);
+    }
+    return {after:sc.contexts,parked:sc.parked(),paused};
   });
-  assert.ok(counts.parked && counts.paused && counts.after===counts.before,JSON.stringify(counts));
+  assert.deepEqual(counts,{after:before,parked:true,paused:true},'no offscreen WebGL contexts');
+  await host.evaluate(() => scrollTo(0,0));
+  await page.waitForFunction(() => !TRV.solids[0].parked());
   await settle(page);
-  assert.equal(await page.evaluate(() => TRV.solids[0].parked()),false);
-  await page.context().close();
+  assert.equal(await page.evaluate(() => TRV.solids[0].contexts),before+1);
+  await host.close();
+  T.check('playing embed parks on scroll, creates zero offscreen contexts and resumes rendering',true);
+}
+
+async function cardMotion(T) {
+  for (const query of ['', '&shot=1', '&reduced']) {
+    const p=await T.open(book,id,'?lang=en'+query,{reducedMotion:query==='&reduced' ? 'reduce' : 'no-preference'});
+    await settle(p);
+    const {start,clicked,end}=await p.evaluate(preset => {
+      const cam=TRV.solids[0].cam, start=cam.yaw;
+      document.querySelector('[data-preset="'+preset+'"]').click();
+      const clicked=cam.yaw;
+      TRV.kit.flush();
+      return {start,clicked,end:cam.yaw};
+    },presets[1]);
+    assert.notEqual(start,end);
+    assert.equal(clicked,query ? end : start,'card tween vs instant view '+query);
+    await p.context().close();
+  }
+  T.check('interactive card transition, still and reduced motion',true);
+}
+
+async function quotientChecks(p) {
+  // RP² has one pole per axis, two arc classes per axis pair and four relative sign pairs.
+  const plane=[3,3*2,2**2];
+  // Start with an unglued square mesh. Fuse opposite sides and the four corners.
+  const n=4, grid=[(n+1)**2-2*(n-1)-3,2*n*(n+1)-2*n,n*n];
+  const {faces}=kleinGrid();
+  assert.deepEqual(faces.slice(-n),[[12,13,3,0],[13,14,2,3],[14,15,1,2],[15,12,0,1]],'reversed throat');
+  const equation=([v,e,f]) => `${v} − ${e} + ${f} = ${v-e+f}`;
+  // Values and first two derivatives of x and y at zero, using the product rule.
+  const square=([x,d,dd]) => [x*x,2*x*d,d*d+x*dd];
+  const y2=square([0,2,0]), jet=square([1,0,-4]).map((x,i) => x+y2[i]);
+  assert.deepEqual(jet,[1,0,0]);
+  assert.deepEqual((await p.locator('#readouts dd').allTextContents()).slice(-3),[
+    'RP²  '+equation(plane),'K₁₆  '+equation(grid),'(1 − 2η²)² + (2η)² mod η³ = ('+jet.join(', ')+')'
+  ]);
 }
 
 async function drawerChecks(T,p,lang) {
+  const crumb=p.getByRole('link',{name:lang==='en' ? '◂ Visualizations' : '◂ 可视化索引',exact:true});
+  assert.equal(await crumb.getAttribute('href'),'../');
   const dialog=p.getByRole('dialog');
   const focused=selector => p.locator(selector).evaluate(el => el===document.activeElement);
   const inert=() => p.locator('.app').evaluate(el => el.inert);
@@ -359,6 +401,7 @@ async function controls(T,lang) {
     assert.equal(await p.locator('.key').count(),1);
     assert.ok(await p.locator('#readouts dd').count()<=6);
     const ledger=await p.innerText('#readouts');
+    if (i===0) await quotientChecks(p);
     if (i===4) {
       assert.doesNotMatch(ledger,/rank|nullity|π_macro|秩|零度/i);
       assert.deepEqual((await p.locator('#readouts dd').allTextContents()).slice(1,4),[
@@ -400,18 +443,38 @@ async function controls(T,lang) {
   await p.mouse.move(defaultHandle.x+defaultHandle.width/2,defaultHandle.y+defaultHandle.height/2);
   await p.mouse.down();
   const cx=defaultHandle.x+defaultHandle.width/2, cy=defaultHandle.y+defaultHandle.height/2;
+  const uValue=() => p.locator('#u').evaluate(el => el.valueAsNumber);
+  await p.mouse.move(cx,cy+3);
+  assert.equal(await uValue(),2,'sub-threshold vertical jitter');
+  await p.mouse.move(cx+65,cy+65);
+  const halfway=await uValue();
   await p.mouse.move(cx+130,cy+130);
-  const diagonal=await hero();
+  const diagonal=await uValue();
+  assert.ok(2<halfway && halfway<diagonal,'monotone diagonal drag');
   await p.mouse.move(cx+130,cy+131);
   await p.mouse.up();
-  assert.equal(await hero(),diagonal,'crossing the diagonal preserves the initial drag axis');
+  assert.equal(await uValue(),diagonal,'crossing the diagonal preserves the initial drag axis');
   assert.notEqual(await hero(),defaultCascade);
   await choose(1);
   await p.locator('#lam').press('Home');
   assert.match(await p.innerText('#explain'),lang==='en' ? /At endpoint t = 1.*interpolates/ : /终点 t = 1.*中途/);
+  let firstSlice;
   for (const [i,[,,expected]] of examples.entries()) {
     await p.locator('#stops button').nth(i).click();
     assert.equal(await hero(),'('+expected.join(', ')+')');
+    if (i<2) {
+      const {circles,tubes,magenta}=await renderedGeometry(p);
+      const slice=circles.filter(([,,,s]) => s.color===magenta);
+      assert.deepEqual(slice.map(c => c.slice(0,3)),[[[0,0,0],[1,0,0],1]]);
+      const arc=tubes.find(([name]) => name==='latitude')[1];
+      const end=arc.at(-1).map(x => Number(x.toFixed(9)));
+      assert.deepEqual(end,expected.slice(0,3).map(x => x/expected[4]));
+      if (i===0) firstSlice={slice,arc};
+      else {
+        assert.deepEqual(slice,firstSlice.slice,'fixed u preserves the transverse circle');
+        assert.notDeepEqual(arc,firstSlice.arc,'v selects a different arc');
+      }
+    }
   }
   await press('#u','Home');
   await press('#v','Home');
@@ -505,9 +568,9 @@ async function stageChecks(p,lang) {
 }
 
 // Inspect the calls reaching the real renderer during one repaint.
-async function geometryColors(p,index) {
-  const {lines,circles,tubes,ink,amber,violet}=await p.evaluate(() => {
-    const sc=TRV.solids[0], {ink,amber,violet}=TRV.palette;
+async function renderedGeometry(p) {
+  return p.evaluate(() => {
+    const sc=TRV.solids[0], {ink,amber,violet,magenta}=TRV.palette;
     const calls={line:[],circle:[],tube:[]};
     const originals={};
     for (const name of Object.keys(calls)) {
@@ -518,11 +581,14 @@ async function geometryColors(p,index) {
       };
     }
     try {
-      sc.refresh();
       TRV.kit.flush();
     } finally { Object.assign(sc,originals); }
-    return {lines:calls.line,circles:calls.circle,tubes:calls.tube,ink,amber,violet};
+    return {lines:calls.line,circles:calls.circle,tubes:calls.tube,ink,amber,violet,magenta};
   });
+}
+
+async function geometryColors(p,index) {
+  const {lines,circles,tubes,ink,amber,violet}=await renderedGeometry(p);
   if (index===1) {
     const neutral=lines.filter(([,s]) => s.color===ink && !s.dash).map(([points]) =>
       points.map(point => point.map(n => Number(n.toFixed(9)))));
@@ -586,6 +652,7 @@ geometryChecks();
 const T=await session();
 try {
   await stageFirstChecks(T,book,id,{solid:true});
+  await cardMotion(T);
   await embeddedPlayback(T);
   for (const lang of ['en','zh']) {
     await controls(T,lang);

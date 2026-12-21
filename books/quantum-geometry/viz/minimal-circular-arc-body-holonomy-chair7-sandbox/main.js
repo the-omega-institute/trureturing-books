@@ -68,6 +68,39 @@ const arc = (a,b,t) => add(mul(a,Math.cos(half*t)),mul(b,Math.sin(half*t)));
 const bounded = x => Math.min(1,Math.max(0,x));
 const shell = skeleton(false), cavity = skeleton(true);
 
+const euler = (V,E,F) => ({V,E,F,chi:V-E+F});
+const equation = ({V,E,F,chi}) => V+' − '+E+' + '+F+' = '+chi;
+// The antipodal involution pairs every cell, including the arcs and octants.
+const projective = euler(shell.poles.length/2,shell.edges.length/2,shell.cells.length/2);
+
+export function kleinGrid() {
+  // Label vertices row by row. The last row meets the first in reverse order.
+  const vertex = (u,v) => v===4 ? (4-u)%4 : 4*v+u%4;
+  const vertices=new Set(), edges=new Set(), faces=[];
+  for (const v of indices(4)) for (const u of indices(4)) {
+    const face=[vertex(u,v),vertex(u+1,v),vertex(u+1,v+1),vertex(u,v+1)];
+    faces.push(face);
+    face.forEach((a,i) => {
+      const b=face[(i+1)%4];
+      vertices.add(a);
+      edges.add(Math.min(a,b)+'/'+Math.max(a,b));
+    });
+  }
+  return {faces,...euler(vertices.size,edges.size,faces.length)};
+}
+const klein=kleinGrid();
+
+// Coefficients of x²+y² in ascending powers of η, dropping η³ and above.
+function circleJet() {
+  const coefficients=[0,0,0];
+  for (const p of [[1,0,-2],[0,2]]) {
+    for (const [i,a] of p.entries()) for (const [j,b] of p.entries())
+      if (i+j<coefficients.length) coefficients[i+j]+=a*b;
+  }
+  return coefficients;
+}
+const jet=circleJet();
+
 // Follow the actual geodesics during each loop, retaining exact integer vertices.
 export function frame(t) {
   const n = Math.floor(t), w = transport(n).w;
@@ -283,17 +316,19 @@ const samples = [[1,1],[1,2],[2,3],[3,5]];
 function audit({preset,t,u,v},L) {
   const n = Math.floor(t);
   if (preset===morph) {
-    const V=shell.poles.length, E=shell.edges.length, F=shell.cells.length;
+    const sphere=equation({V:shell.poles.length,E:shell.edges.length,F:shell.cells.length,chi:shell.chi});
+    const cube=equation(euler(signs.length,shell.edges.length,shell.poles.length));
     return {
-      hero:t===0 ? '8 − 12 + 6 = 2' : t===1 ? V+' − '+E+' + '+F+' = '+shell.chi : 'λ = '+t.toFixed(2),
-      sub:t===0 ? '8 − 12 + 6 = 2' : t===1 ? '6 − 12 + 8 = 2' : 'MODEL · λ = '+t.toFixed(2),
-      comparison:'Ω = π/2 · χ(RP²) = 1 · χ(K₁₆) = 0 · ℚ[η]/(η³)',
+      hero:t===0 ? cube : t===1 ? sphere : 'λ = '+t.toFixed(2),
+      sub:t===0 ? cube : t===1 ? sphere : 'MODEL · λ = '+t.toFixed(2),
+      comparison:'Ω = π/2 · χ(RP²) = '+projective.chi+' · χ(K₁₆) = '+klein.chi+' · ℚ[η]/(η³)',
       rows:[
         [L('立方体 · 平直面','Cube · flat faces'),'[−1,1]³ · K = 0'],
         [L('球面 · 三条大圆','Sphere · three great circles'),'XY, YZ, ZX · 12 × 90°'],
         [L('八分体角超','Excess per octant'),'3π/2 − π = π/2'],
-        [L('对径商与克莱因瓶','Antipodes and Klein bottle'),'RP²  3 − 6 + 4 = 1  ·  K₁₆  χ = 0'],
-        [L('二阶截断','2-jet cutoff'),'ℚ[η]/(η³)  ·  η³ = 0']],
+        [L('对径商','Antipodal quotient'),'RP²  '+equation(projective)],
+        [L('克莱因瓶','Klein bottle'),'K₁₆  '+equation(klein)],
+        [L('二阶截断','2-jet cutoff'),'(1 − 2η²)² + (2η)² mod η³ = '+tuple(jet)]],
       why:L('三个坐标平面在球面上切出八块三直角三角形。','The coordinate planes cut the sphere into eight triangles with three right angles each.')
     };
   }
@@ -453,7 +488,7 @@ function mount() {
     if (drag?.id!==event.pointerId || drag.input!==parameter()) return;
     const dx=event.clientX-drag.x, dy=drag.y-event.clientY;
     if (!drag.axis) {
-      if (Math.hypot(dx,dy)<2) return;
+      if (Math.hypot(dx,dy)<=4) return;
       drag.axis=Math.abs(dx)>=Math.abs(dy) ? 'x' : 'y';
     }
     const delta=drag.axis==='x' ? dx : dy;
@@ -527,13 +562,15 @@ function mount() {
     previous=null;
     update();
   }
+  let opening=true;
   const cards=kit.cards($('presets'),{
     presets:experiments,noteEl:$('presetNote'),tour:$('tour'),
     notes:Object.fromEntries(PRESETS.map(id => [id,experiments[id].note])),
     onPick(id) {
       clock.pause();
       const {view,still}=experiments[id];
-      sc.view(view,0);
+      // solid.view owns the kit.tween and cancels it on a new pick or orbit.
+      sc.view(view,opening || TRV.still ? 0 : 520);
       Object.assign(state,{preset:id,t:still,u:2,v:3});
       fields.forEach((f,i) => f.set(i+2));
       clock.rate=looping(id) ? 0.36 : 0.22;
@@ -575,6 +612,7 @@ function mount() {
   TRV.onLang(content);
   if (TRV.still) stage.classList.add('still');
   cards.pick(cards.initial(morph));
+  opening=false;
   TRV.hudFit();
   window.TRV_THUMB=() => { cards.pick(cards.initial(morph)); paint.now(); };
 }
