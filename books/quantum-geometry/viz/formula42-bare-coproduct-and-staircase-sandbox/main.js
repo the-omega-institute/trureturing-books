@@ -24,6 +24,8 @@ const records = seq(total).map(i => {
   return { ...item, back: encodeOntology42(item) };
 });
 const group = i => types.indexOf(records[i].type);
+// §38.51.3 swaps bit 4 below address 32. Mask selectors stay in physical order.
+const slabType = offsets.map(i => group(i < 32 ? i ^ 16 : i));
 const passed = records.filter((item, i) => item.back === i).length;
 
 const capacity = d => 2 ** d * 2;
@@ -109,7 +111,7 @@ function assembly() {
   const gap = 1 - smooth(clock.t / 100);
   const offsets3 = [[-.35, -.17, -.48], [0, 0, .06], [.65, .1, .44], [.3, .62, .56]];
   const place = i => {
-    const block = form === 0 && group(i) === 1 ? 0 : group(i);
+    const block = form < 2 && group(i) === 1 ? 0 : group(i);
     return tile[i].map((x, k) => (x - (k === 2 ? 1 : 1.5)) * .33 + offsets3[block][k] * gap);
   };
   for (const i of [0, 3, 12, 15]) line(place(i), place(i + 16), P.ink, .32);
@@ -167,7 +169,7 @@ function staircase() {
     const lit = !!(word & bit(i));
     const show = slab < 0 || i === total || (i < total && group(i) === slab);
     const active = i === step && step > 0;
-    const color = active ? P.amber : i === 21 ? P.ink : i < total ? tone(group(i)) : P.dim;
+    const color = active ? P.amber : i < total ? tone(slabType[group(i)]) : P.dim;
     box('voxel' + i, at(i), lit ? .344 : .323, lit ? color : P.faint,
       !lit ? .026 : !show ? .085 : active || i === 21 ? 1 : .48);
   });
@@ -263,7 +265,7 @@ function timeline() {
     if (card === ASSEMBLY) {
       height = .38 + (1 - clock.t / 100) * b * .15;
       current = false;
-      if (form < 2 && b === 1) alpha = form === 1 ? .65 : .88;
+      if (form < 2 && b === 1) height = .38;
     } else if (card === STAIR) {
       height = .38 + b * .14;
       alpha = ripple[tick()] & bit(i) ? .92 : .17;
@@ -273,7 +275,7 @@ function timeline() {
       current ||= i === opposite(tick());
       height = i % half < groups[0] / 2 ? .45 : .72;
     }
-    const color = card === ASSEMBLY && form < 2 && b < 2 ? tone(0) : tone(b);
+    const color = card === STAIR ? tone(slabType[b]) : card === ASSEMBLY && form < 2 && b < 2 ? tone(0) : tone(b);
     g.rect(i - .43, .05, i + .43, height, current ? P.amber : color, { alpha });
   }
   if (card === ASSEMBLY) g.vline((count - 1) * clock.t / 100, P.amber, { width: 2 });
@@ -300,13 +302,13 @@ function readouts() {
     $('morph').value = n;
     show('amount', n + '%');
     const labels = [L('位值式','Positional'), 'Goodstein', 'Ontology42'];
-    const formulas = ['2⁵ + 2³ + 2¹', '2^(2²) + 2^(2²) + 2³ + 2', '(2³×2) ⊔ 2^(2²) ⊔ 2³ ⊔ 2'];
+    const formulas = ['2⁵ + 2³ + 2¹', '2^(2²+1) + 2^(2+1) + 2', '(2³×2) ⊔ 2^(2²) ⊔ 2³ ⊔ 2'];
     const explanations = [
       L('32 的指数引入了素数 5。两个 16 合为一块。','The exponent of 32 introduces an extra prime, 5. The two 16s merge.'),
-      L('两份 16 同形同色，式子没有区分来源。','The same power occurs twice. The two copies carry no type labels.'),
+      L('递归展开指数，5 = 2² + 1，3 = 2 + 1。','Expand the exponents recursively. 5 = 2² + 1 and 3 = 2 + 1.'),
       L('第一层的每个角有两极。第二层的每格是一种布尔门。','The first floor pairs two poles per corner. The second has one cell per Boolean gate.')];
     display(labels[form] + ' · ' + total, formulas[form] + ' = ' + total,
-      form === 2 ? typed : [['cy', form ? '16 + 16' : '32'], ['mg','8'], ['ik','2']],
+      form === 2 ? typed : [['cy', '32'], ['mg','8'], ['ik','2']],
       L('拼合改变总数吗？','Does the sum change?'), sizes.join(' + ') + ' = ' + total,
       [[L('总格数','Total cells'), String(total)], [labels[0], formulas[0]], [labels[1], formulas[1]],
         [labels[2], formulas[2]], [L('拼合进度','Assembly'), n + '%', 'v wide']], explanations[form]);
@@ -329,7 +331,7 @@ function readouts() {
     const landed = n === total;
     display('ChairTile64 · ' + (landed ? 'bit 42' : n + ' / ' + total),
       landed ? '1 << 42 = ' + hex(ripple[n]) : '21 = (1,1,1) · 42 = (2,2,2)',
-      typed.map(([c], b) => [c, names[b]]), L('哪些位仍亮着？','Which bits remain lit?'), hex(ripple[n]),
+      slabType.map((type, b) => [typed[type][0], names[b]]), L('哪些位仍亮着？','Which bits remain lit?'), hex(ripple[n]),
       [[L('置位数','Set bits'), String(ripple[n].toString(2).replaceAll('0', '').length)],
         ...masks.map((mask, b) => [names[b] + ' · ' + offsets[b] + '–' + (offsets[b] + sizes[b] - 1), hex(mask)]),
         [L('并集','Union'), hex(prefix)]],

@@ -74,7 +74,7 @@ async function exercise(p) {
   for (const form of [0, 1, 2]) {
     const s = await click('[data-form="' + form + '"]');
     eq('notation ' + form, s.form, form);
-    check('expression ' + form, (await p.textContent('#subtitle')).includes(['2⁵', '2^(2²) + 2^(2²)', '⊔'][form]));
+    check('expression ' + form, (await p.textContent('#subtitle')).includes(['2⁵', '2^(2²+1) + 2^(2+1) + 2', '⊔'][form]));
   }
   for (const n of [0, 50, 100]) {
     const s = await input('#morph', n);
@@ -97,6 +97,26 @@ async function exercise(p) {
   }
 
   const staircase = await click(select(2));
+  eq('physical slab legend', await p.locator('#legend span').evaluateAll(nodes =>
+    nodes.map(node => [node.textContent, node.querySelector('i').classList.item(2)])),
+    [['Logic floor', 'vi'], ['Pinhole', 'cy'], ['Brick', 'mg'], ['Lead', 'ik']]);
+  // Capture the colors passed to the solid renderer, independently of its camera and lighting.
+  const slabs = await p.evaluate(() => {
+    const { solids: [scene], kit, palette } = window.TRV;
+    const poly = scene.poly, colors = {};
+    scene.poly = (name, mesh, style) => {
+      colors[name] = style.color;
+      return poly(name, mesh, style);
+    };
+    try {
+      kit.flush();
+      return [7, 16, 32, 40].map(i =>
+        ['violet', 'cyan', 'magenta', 'sigma'].find(key => palette[key] === colors['voxel' + i]));
+    } finally {
+      scene.poly = poly;
+    }
+  });
+  eq('physical voxel colors', slabs, ['violet', 'cyan', 'magenta', 'sigma']);
   const masks = ['0x000000000000FFFF', '0x00000000FFFF0000', '0x000000FF00000000', '0x0000030000000000'];
   eq('prefix slabs', staircase.masks, masks);
   eq('prefix union', staircase.prefix, '0x000003FFFFFFFFFF');
