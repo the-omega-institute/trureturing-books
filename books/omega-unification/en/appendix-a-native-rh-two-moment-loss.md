@@ -139,7 +139,7 @@ Keep the finite cap, the common mass at most $\rho/2$, and the compact carrier $
 $$
 M=\inf_{b\in\mathbb R}H(b).
 $$
-If feasible pairs realize both a positive and a negative $x$, a finite slope attains the infimum.
+If feasible pairs realize both a positive and a negative $x$, a finite slope attains the infimum. [Lean affine duality theorem](https://github.com/the-omega-institute/trureturing/blob/09bce69237d2f027e2747bc235555f386f1b7649/D5/S3/Geometry/ProbabilityTransport/JointCappedCompactDual.lean#L240)
 
 The same unused-cap measure gives a compact feasible set before enforcing equal first moments. Mixing feasible pairs preserves the cap, common mass, and budget, so their $(x,y)$ image is convex. This image contains $(0,M)$. For any $\varepsilon>0$, strictly separate it from $(0,M+\varepsilon)$. Evaluating the separating linear form at these two points on the vertical line shows that its coefficient of $y$ is positive. Dividing by that coefficient gives a slope with $H(b)<M+\varepsilon$. All slopes give $H(b)\ge M$ by evaluating at $(0,M)$.
 

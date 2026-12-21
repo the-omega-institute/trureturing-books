@@ -139,7 +139,7 @@ $$
 $$
 M=\inf_{b\in\mathbb R}H(b).
 $$
-若可行对能分别实现正的和负的 $x$，则存在有限斜率取得这个下确界。
+若可行对能分别实现正的和负的 $x$，则存在有限斜率取得这个下确界。 [仿射对偶的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/09bce69237d2f027e2747bc235555f386f1b7649/D5/S3/Geometry/ProbabilityTransport/JointCappedCompactDual.lean#L240)
 
 在施加一阶矩相等之前，引入未用容量的同一构造给出紧可行集。混合两对可行测度保留容量、共同质量和预算，故其 $(x,y)$ 像为凸集，并包含 $(0,M)$。对任意 $\varepsilon>0$，将该像与 $(0,M+\varepsilon)$ 严格分离。在同一条竖线上比较分离线性泛函的这两个取值，可知 $y$ 的系数为正。除以该系数即可得到使 $H(b)<M+\varepsilon$ 的斜率。在 $(0,M)$ 处代入表明每个斜率均有 $H(b)\ge M$。
 
