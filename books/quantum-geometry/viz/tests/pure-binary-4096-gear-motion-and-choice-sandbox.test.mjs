@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
+import { readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
 import { cjkLeftovers, openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
 const T = await session();
@@ -16,6 +18,27 @@ const eq = (name, got, expected) => check(name, isDeepStrictEqual(got, expected)
   JSON.stringify(got) + ' expected ' + JSON.stringify(expected));
 const seq = n => Array.from({ length:n }, (_,i) => i);
 const stillTicks = [2,1,3,0,2];
+function publication() {
+  const entry = readRegistry(resolveBook(book)).visualizations.find(v => v.id === id);
+  eq('registry has no formal claims',entry.lean,[]);
+  const chapter = 'ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md';
+  const lines = [];
+  for (const lang of ['en','zh']) {
+    const read = file => readFileSync(new URL('../../'+lang+'/'+file,import.meta.url),'utf8');
+    const text = read(chapter);
+    lines.push(text.replace(/\r?\n$/, '').split('\n').length);
+    if (lang === 'en') check('English chapter has no CJK',!/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u.test(text));
+    const figures = text.split('\n').filter(line => line.startsWith('::: {.viz ') && line.includes('src="'+id+'"'));
+    eq(lang+' chapter presets followed by full laboratory',figures.map(line => line.match(/preset="([^"]+)"/)?.[1] ?? null),[...presets,null]);
+    const anchor = 'binary-gear-12-full-lab';
+    const appendix = read('appendix-a-s03-verbatim-ledger.md');
+    const target = text.split('<a id="'+anchor+'"></a>');
+    check(lang+' A209 links to the laboratory',target.length === 2 &&
+      target[1].trimStart().split(/\r?\n/,1)[0] === figures.at(-1) &&
+      appendix.split('\n').some(row => row.includes('A209') && row.includes('('+chapter+'#'+anchor+')')));
+  }
+  eq('chapter line parity',lines,[217,217]);
+}
 // (38.52.5) Reverse the two corners and complement their three coordinates.
 const referenceFeedback = (past,now) => [7-now,7-past];
 const feedbackFixed = seq(64).filter(w => {
@@ -77,6 +100,26 @@ async function edgeBits(p,h) {
   eq('projected edge switches h='+h,positions,seq(12).map(i => (h >> i) & 1));
 }
 
+async function nestedScale(p) {
+  // Measure tooth tips in the mesh plane, independent of camera tilt and gear phase.
+  const radii = await p.evaluate(() => {
+    const scene = TRV.solids[0], {poly} = scene, result = {};
+    scene.poly = (key,mesh,style) => {
+      if (key === 'inner' || key === 'outer') {
+        const points = mesh.vertices;
+        const cx = points.reduce((sum,v) => sum + v[0],0) / points.length;
+        const cy = points.reduce((sum,v) => sum + v[1],0) / points.length;
+        result[key] = Math.max(...points.map(([x,y]) => Math.hypot(x-cx,y-cy)));
+      }
+      return poly(key,mesh,style);
+    };
+    try { paint.now(); } finally { scene.poly = poly; }
+    return result;
+  });
+  check('closed gear child to parent scale 1 : 2',radii.outer > 0 &&
+    Math.abs(radii.inner / radii.outer - .5) < 1e-6,JSON.stringify(radii));
+}
+
 async function materials(p,expected) {
   const got = await p.evaluate(keys => {
     const scene = TRV.solids[0], {poly,bead} = scene, colors = {};
@@ -118,6 +161,7 @@ async function math(p) {
   const fill = (selector, n) => apply(p, selector, n);
   await click(card(0));
   const start = await click('[data-step="2"]');
+  await nestedScale(p);
   await materials(p,{...Object.fromEntries(seq(8).map(i => ['corner'+i,'#19f0ff'])),selection:'#ffc83d'});
   await edgeBits(p,2730);
   await switches(p);
@@ -197,6 +241,8 @@ async function math(p) {
     }),n);
     await settle(p);
     eq('coprime remainder cycle '+n,turns,seq(n).map(i => [i === n-1 ? 0 : i,(i+i)%(n-1)]));
+    eq('choice table for agent A at turn '+(n-1),await p.evaluate(() => BINARY_GEAR_DEBUG.choiceTable),
+      seq(8).map(s => seq(8).map(e => referenceChoice(s,e,[42,0]))));
     check('wrap visible '+n,(await p.innerText('#subtitle')).endsWith('= 0'));
   }
   await click(card(3));
@@ -240,6 +286,8 @@ async function math(p) {
     row !== seq(512).map(v => +referenceChoice(5,5,[u,v])).join('')),-1);
   for (const [j,volume] of [512,262144,134217728].entries()) {
     eq('multiplicity K='+(j+1),(await click('[data-k="'+(j+1)+'"]')).volume,volume);
+    eq('agent labels at K='+(j+1),await p.locator('#agents button').allTextContents(),
+      [[42,0,0],[43,0,0],[42,1,0]].map((a,i) => 'ABC'[i]+'('+a.slice(0,j+1).join(',')+')'));
     for (const i of [0,1,2]) {
       const a = await click('[data-agent="'+i+'"]');
       const table = await p.evaluate(() => BINARY_GEAR_DEBUG.choiceTable);
@@ -256,6 +304,8 @@ async function math(p) {
         const agent = await click('[data-agent="'+i+'"]');
         eq('flip deep bit',agent.t,i);
         check('direction follows agent',(await p.innerText('#subtitle')).includes(expected[i] ? 'Right' : 'Left'));
+        eq('action color follows agent',await p.locator('#values .key dd').evaluate(el => getComputedStyle(el).color),
+          expected[i] ? 'rgb(255, 47, 208)' : 'rgb(25, 240, 255)');
       }
     }
   }
@@ -320,7 +370,8 @@ async function disclosures(p,name) {
       eq(name+' disclosure '+reveal+' case '+i,[s.own,s.prediction,s.message,s.act,s.refuted],
         [own,pred,reveal ? pred : null,act,4]);
       eq(name+' visible act '+reveal+' case '+i,await p.innerText('#subtitle'),
-        reveal ? 'some '+Number(pred)+' → '+Number(act)+' ≠ '+Number(pred) : 'none → '+Number(act));
+        '(c,p)=('+Number(own)+','+Number(pred)+') · '+
+          (reveal ? 'Disclosed → '+Number(act)+' ≠ '+Number(pred) : 'Hidden → '+Number(act)));
     }
   }
 }
@@ -377,7 +428,65 @@ async function geometry(p, name) {
     !info.clipped.length && !info.collision && info.fits,JSON.stringify(info));
   check(name+' framed solid',info.extent >= .54 && info.height >= 220 && info.scroll <= 0,JSON.stringify(info));
   check(name+' HUD clearance',!info.overlap && info.clearance >= 0,JSON.stringify(info));
-  check(name+' projected selection',info.gap !== null && info.gap <= 3,JSON.stringify(info));
+  check(name+' projected selection',info.gap !== null && info.gap < 2,JSON.stringify(info));
+}
+
+async function projectedHandle(p, i) {
+  const frames = await p.evaluate(() => {
+    const scene = TRV.solids[0], {yaw,pitch} = scene.cam;
+    const stage = document.querySelector('#stage'), handle = document.querySelector('#stageHandle');
+    const input = document.querySelector('#tick'), samples = [];
+    for (const zoom of [1,2.6,1]) {
+      scene.view([yaw,pitch,zoom],0);
+      for (let t = 0; t <= Number(input.max); t++) {
+        input.value = t;
+        input.dispatchEvent(new Event('input', {bubbles:true}));
+        paint.now();
+        const {x,y} = scene.marks().find(m => m.key === 'selection');
+        const box = stage.getBoundingClientRect(), rect = handle.getBoundingClientRect();
+        const left = box.left + stage.clientLeft, top = box.top + stage.clientTop;
+        const finite = Number.isFinite(x) && Number.isFinite(y);
+        const inside = x >= left && x <= left+stage.clientWidth && y >= top && y <= top+stage.clientHeight;
+        const visible = rect.width > 0 && rect.height > 0 && getComputedStyle(handle).visibility === 'visible';
+        const gap = Math.hypot(rect.x+rect.width/2-x,rect.y+rect.height/2-y);
+        const styleGap = Math.hypot(Number.parseFloat(handle.style.left) - (x-left),
+          Number.parseFloat(handle.style.top) - (y-top));
+        const actual = BINARY_GEAR_DEBUG.state.t;
+        samples.push({zoom:scene.cam.zoom,t:actual,x,y,inside,visible,gap,styleGap,
+          ok:finite && scene.cam.zoom === zoom && actual === t &&
+            (inside ? visible && gap < 2 && styleGap < .01 : !handle.getClientRects().length)});
+      }
+    }
+    return samples;
+  });
+  const bad = frames.filter(f => !f.ok);
+  check('card '+i+' handle follows the projected anchor at 1x, 2.6x and reset',
+    !bad.length && frames.some(f => f.zoom === 1 && f.visible),JSON.stringify(bad));
+  return frames.filter(f => f.zoom === 2.6);
+}
+
+async function handleBounds(p) {
+  const result = await p.evaluate(() => {
+    const h = document.querySelector('#stageHandle'), stage = document.querySelector('#stage');
+    const w = stage.clientWidth, height = stage.clientHeight;
+    const css = getComputedStyle(stage);
+    const edges = [[0,10],[w,10],[10,0],[10,height]];
+    const outside = [[-.1,10],[w+.1,10],[10,-.1],[10,height+.1],[NaN,10],[10,Infinity]];
+    function probe([x,y],depth = 0) {
+      positionHandle([x,y,depth]);
+      return h.getClientRects().length ? [parseFloat(h.style.left),parseFloat(h.style.top)] : null;
+    }
+    try {
+      return {
+        overflow:[css.overflowX,css.overflowY],
+        onEdge:edges.every(pt => probe(pt)?.every((n,j) => n === pt[j])),
+        outside:outside.every(pt => probe(pt) === null),
+        depth:[49,50,51,NaN,-Infinity].map(z => Boolean(probe([10,10],z)))
+      };
+    } finally { paint.now(); }
+  });
+  eq('stage edges inclusive, camera plane exclusive',result,
+    {overflow:['hidden','hidden'],onEdge:true,outside:true,depth:[true,false,false,false,false]});
 }
 
 async function interaction(p, i) {
@@ -486,6 +595,12 @@ async function appearance(p, lang, i) {
   eq('no green anywhere '+lang+i,bad,[]);
 }
 async function desktop(p) {
+  const zoomed = [];
+  check('standalone laboratory exposes comparison controls',await p.locator('#stops.strip').isVisible());
+  await handleBounds(p);
+  eq('native control accents',await p.evaluate(() => [...new Set(
+    [...document.querySelectorAll('button,input,select')].map(el => getComputedStyle(el).accentColor)
+  )]),['rgb(255, 200, 61)']);
   eq('ordered presets',await p.locator('[data-preset]').evaluateAll(nodes => nodes.map(b => b.dataset.preset)),presets);
   eq('no Lean links',await p.locator('[data-lean-gid]').count(),0);
   eq('evidence classes',await p.locator('#drawer .lean').evaluateAll(nodes =>
@@ -510,7 +625,10 @@ async function desktop(p) {
           check('Chinese disclosure '+reveal,text.includes(reveal ? '公开 0' : '保密') && !/[A-Za-z]/.test(text),text);
         }
       }
-      if (lang === 'en') await interaction(p,i);
+      if (lang === 'en') {
+        await interaction(p,i);
+        zoomed.push(...await projectedHandle(p,i));
+      }
     }
     await apply(p,'#infoBtn');
     check('drawer opens '+lang,await p.locator('#drawer #close:focus').isVisible());
@@ -521,6 +639,8 @@ async function desktop(p) {
     await p.keyboard.press('Escape');
     check('drawer returns focus '+lang,await p.locator('#infoBtn:focus').isVisible());
   }
+  check('maximum zoom covers visible and off-stage anchors',
+    zoomed.some(f => f.inside && f.visible) && zoomed.some(f => !f.inside && !f.visible));
   await apply(p,card(0));
   const initial = await camera(p);
   for (const [key,axis] of [['a','yaw'],['d','yaw'],['w','pitch'],['s','pitch'],['+','zoom'],['-','zoom']]) {
@@ -678,8 +798,18 @@ async function frames() {
       const frame = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+preset,{viewport:{width:334,height:500}});
       await settle(frame);
       const initial = await frame.evaluate(readClock);
+      check('cited figure hides comparison controls '+lang+i,await frame.locator('#stops.strip').isHidden());
       check('visible figure starts '+lang+i,initial.playing,JSON.stringify(initial));
       await frame.evaluate(() => TRV.kit.pause());
+      if (i === 1 && lang === 'en') {
+        for (const [t,long] of [0,1,3,7,6,4,0,1].entries()) {
+          await apply(frame,'#tick',t);
+          const short = t % 2 ? 5 : 2;
+          eq('cited ring positions at step '+t,(await frame.locator('#legend span').allTextContents()).slice(0,2),
+            ['Period 6 · '+long,'Period 2 · '+short]);
+          await materials(frame,{['ring'+long]:'#d4efff',['ring'+short]:'#d4efff'});
+        }
+      }
       for (const [width,height] of [[1440,900],[390,844],[360,500],[334,500]]) {
         await frame.setViewportSize({width,height});
         await settle(frame);
@@ -806,6 +936,7 @@ async function offscreenPreset(early) {
 }
 
 try {
+  publication();
   await stageFirstChecks(T,book,id,{solid:{preset:presets[2]}});
   await citedEntry();
   await offscreenPreset(true);

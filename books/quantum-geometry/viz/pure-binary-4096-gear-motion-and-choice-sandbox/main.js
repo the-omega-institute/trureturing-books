@@ -172,6 +172,13 @@ const mix = (a, b, f) => a.map((x, i) => x + (b[i] - x) * f);
 const circle = (r, z, n = 64) => seq(n).map(i => polar(r, tau * i / n, z));
 const cube = corners.map(i => bits(i).map(x => 2 * x - 1));
 const faces = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]];
+function positionHandle([x, y, depth]) {
+  // solid-core places the orthographic camera 50 units along the facing axis.
+  handle.hidden = !(Number.isFinite(depth) && depth < 50 && x >= 0 && x <= sc.W && y >= 0 && y <= sc.H);
+  if (handle.hidden) return;
+  handle.style.left = x + 'px';
+  handle.style.top = y + 'px';
+}
 function layout(points) {
   const hud = stage.querySelector('.hud-tl');
   const gutter = TRV.thumbMode ? 0 : 9;
@@ -207,13 +214,11 @@ function layout(points) {
     // Keep the playhead legible in front of the geometry, with a dark rim
     // between its amber edge and the cyan material underneath.
     const front = sc.facing(), r = px * .055;
-    const center = add(at(v),scale(front,4));
+    const anchor = at(v);
+    const center = add(anchor,scale(front,4));
     sc.bead(center, { key:'rim', color:P.stage, glow:0, r:r+2 });
     sc.bead(add(center,scale(front,(r+2)*sc.lw/sc.unit)), { key:'selection', color:P.amber, glow:0, r });
-    const [x, y] = sc.p(at(v));
-    const margin = handle.offsetWidth / 2 + 2;
-    handle.style.left = kit.clamp(x, margin, sc.W - margin) + 'px';
-    handle.style.top = kit.clamp(y, top + margin - gutter, bottom - margin + gutter) + 'px';
+    positionHandle(sc.p(anchor));
   }
   return { at, bead, line, arrow, block, select };
 }
@@ -267,8 +272,9 @@ function drawFold(s) {
     if (past !== now) g.arrow(mix(pts[past],pts[now],.08),mix(pts[past],pts[now],.91), P.violet, 4);
   }
   if (s.stage === 2) {
-    wheel(g,'outer', 12, .82, .15, tau * (h >> 6) / 64, P.cyan);
-    wheel(g,'inner', 12, .50,-.13, tau * (h & 63) / 64, P.violet);
+    const radius = .82;
+    wheel(g,'outer', 12, radius, .15, tau * (h >> 6) / 64, P.cyan);
+    wheel(g,'inner', 12, radius / 2, -.13, tau * (h & 63) / 64, P.violet);
     g.line([[0,0,-.6],[0,0,.6]]);
     edges.forEach(([i,j], e) => {
       const v = mix(pts[i], pts[j], .5);
@@ -314,7 +320,9 @@ function drawFreeze(s) {
       const q = path[(i+1) % path.length];
       const shift = long ? [0,0,0] : [0,0,i ? -.04 : .04];
       g.arrow(add(mix(p,q,.1),shift),add(mix(p,q,.86),shift),color,2);
-      g.bead('ring'+order[i],p,color,.076);
+      // The cited timeline tests all eight corners and traces both orbits in parallel.
+      const current = !s.motion && i === s.t % order.length;
+      g.bead('ring'+order[i],p,current ? P.ink : color,current ? .11 : .076);
       if (s.motion && s.ring === order[i]) g.select(p);
     });
   }
@@ -456,16 +464,21 @@ function readouts(s) {
     const count = s.staticSolutions.length + ' / ' + corners.length;
     const transition = path(s.source.map(tuple));
     const loops = s.orbits.map(o => [...o,o[0]].join('→'));
+    const periods = s.orbits.map((o,i) => {
+      const name = i ? L('两步','Period 2') : L('六步','Period 6');
+      return [i ? 'mg' : 'cy',s.motion ? name : name+' · '+o[s.t % o.length]];
+    });
     display(s.motion ? L('步','Step') : L('候选角','Candidate'),s.motion ? s.t+' → '+s.ring : s.t,
       s.motion ? '42 = '+binary(42,6)+'₂' : L('冻结尝试','Freeze')+' · '+count,
       s.motion ? transition : tuple(s.t)+' → '+tuple(s.returned[0])+' · 0 ≠ 1',
-      [['cy',L('六步','Period 6')],['mg',L('两步','Period 2')],['vi',L('克莱因反馈','Klein loop')]],
+      [...periods,['vi',L('克莱因反馈','Klein loop')]],
       [[L('冻结解','Frozen solutions'),count],['(p, n)',transition],['(¬n, ¬p)',path(s.returned.map(tuple))],
         [L('扭环 R₃ 不动点','R₃ fixed points'),s.fixed.length],
         [L('L 跃迁不动点','L fixed jumps'), s.activeFixed.length + ' · {' + s.activeFixed.join(', ') + '}'],['R₃⁶ = id₈',loops[0]],[L('交替','Alternation'),loops[1]]],
       s.motion ? L('42 跳过三根轴，反馈后仍是同一对。右侧扭环从选定的种子起步。','42 flips all three axes and survives feedback as a pair. The ring on the right starts from the chosen seed.') :
         L('冻结要求每一位等于自己的反相。没有这样的位。','Freezing would require a bit to equal its own complement.'));
-    return ['(¬z, x, y) · T⁶',seq(7).map(i => iterRing3(seed,i))];
+    return s.motion ? ['(¬z, x, y) · T⁶',seq(7).map(i => iterRing3(seed,i))] :
+      [L('各候选角的返回值','Return for each candidate'),corners.map(n => feedback([n,n])[0])];
   }
   if (card === CASCADE) {
     const pairName = s.slots+' ∶ '+s.frame;
@@ -482,6 +495,11 @@ function readouts(s) {
     const decision = s.choices[s.t], a = s.agents[s.t];
     const edited = i => memories[i].some((u,r) => u !== presetsABC[i][r]);
     agentsControl.set(edited(s.t) ? null : s.t,true);
+    for (const button of $('agents').children) {
+      const i = +button.dataset.agent;
+      const label = 'ABC'[i]+'('+presetsABC[i].slice(0,k).join(',')+')';
+      if (button.textContent !== label) button.textContent = label;
+    }
     layerControl.set(layer,true);
     for (const b of $('layers').children) b.hidden = +b.dataset.layer > k;
     for (const b of $('memoryBits').children) {
@@ -501,12 +519,15 @@ function readouts(s) {
         ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
       s.balanced ? '42 ⊕ '+a.layers.join(' ⊕ ')+L(' 的 1 的个数决定方向。偶数向左，奇数向右。',' determines the turn. Count the ones. Even goes left, odd goes right.') :
         L('外壳有两个 1。推力打破平衡，三者都向左。','The shell has two ones. Away from the crossroads all three turn left.'));
+    $('values').querySelector('.key dd').style.color = choiceColor(decision);
     return [L('三人走哪一边？','Which way do A, B and C go?'),s.choices.map(Number)];
   }
   cases.set(s.t,true);
-  const msg = s.reveal ? L('公开 ','some ')+Number(s.prediction) : L('保密','none');
+  const msg = s.reveal ? L('公开 ','Disclosed ')+Number(s.prediction) : L('保密','Hidden');
+  const pairLabel = '(c,p)=('+Number(s.own)+','+Number(s.prediction)+')';
   display(L('自己 · 预测','Own · prediction'),+s.own+' · '+ +s.prediction,
-    L('代码即数据 · 12 位','Code == Data · 12 bit'),msg+' → '+Number(s.act)+(s.reveal ? ' ≠ '+Number(s.prediction) : ''),
+    L('代码即数据 · 12 位','Code == Data · 12 bit'),pairLabel+' · '+(s.reveal ? L('公开','Disclosed') : msg)+
+      ' → '+Number(s.act)+(s.reveal ? ' ≠ '+Number(s.prediction) : ''),
     [['cy',L('因果锥','Cone')],['vi',L('反相器','Inverter')],['mg',L('预测','Prediction')],
       ['ik',L('公开后逃逸','Escapes if disclosed')+' '+s.refuted+' / '+disclosed.length]],
     [[L('公开后被推翻','Disclosed and refuted'),s.refuted+' / '+disclosed.length],
@@ -581,7 +602,7 @@ function chip(group, key, i, label) {
   return button;
 }
 for (const i of corners) chip('corners','corner',i,i);
-presetsABC.forEach(([u,v],i) => chip('agents','agent',i,'ABC'[i]+'('+u+','+v+')'));
+for (const i of seq(presetsABC.length)) chip('agents','agent',i,'ABC'[i]);
 for (const bit of seq(9)) {
   chip('memoryBits','memoryBit',bit,'b'+bit).onclick = () => {
     const layers = memories[tick()];
@@ -714,9 +735,10 @@ cards.pick(cards.initial(FOLD));
 window.TRV_THUMB = () => { seek(presets[card].still); kit.flush(); };
 window.BINARY_GEAR_DEBUG = Object.freeze({
   get state() { return structuredClone(state()); },
-  // All shell/input outcomes for the selected memory, including shells absent from the controls.
+  // Only the choice timeline selects an agent. Other cards report agent A.
   get choiceTable() {
-    const layers = memories[tick()].slice(0,k);
+    const index = card === CHOICE ? Math.min(tick(), memories.length - 1) : 0;
+    const layers = memories[index].slice(0,k);
     return corners.map(shell => corners.map(input => agentDeterministicChoice({ shell, layers }, input)));
   },
   get parents() { return parents.slice(); }
