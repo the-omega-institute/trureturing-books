@@ -698,3 +698,38 @@ $$
 \frac{T_{\mathrm{sat}}}{d^2}=2+5d+o(d).
 $$
 首次松动的角度是 $\arctan(d/(d-T_{\mathrm{cal}}))$，饱和角度是 $\arctan(d/\sqrt{d^2+T_{\mathrm{sat}}^2})+\arcsin(T_{\mathrm{sat}}/\sqrt{2d^2+T_{\mathrm{sat}}^2})$。展开即得前述两个下一项。高精度有限 Spin 复算核验了标量、行列式、中间阈值方程和两角度系数。
+
+### 以弧体实际离开切向校准正向面板 {#ou-rh-waist-one-join-body-axis}
+
+采用细尺度中轴的原生钟、有符号端点和规定的逆高斯短法向弧，包括回程边。记 $n$ 为法向球上直达弧的离开切向，$b$ 为其逆高斯像在弧体上的实际单位离开切向。固定正向误差预算 $2d$，其中 $d=\Delta U\cdot n$ 是法向轴校准下的轴向差。把仪器第三轴固定为 $b$，允许共同滚转。对第 $142$ 至 $286$ 个零点的每个正向前缀，最长可行的一次正交路线满足
+$$
+\delta_b=\left(\frac{R+3}{8}+o(1)\right)\epsilon^2,\qquad
+L_{\max}-L_b
+=\left(\frac{\mu(3R+1)^2}{4096}+o(1)\right)\alpha^9 .
+$$
+这里 $\epsilon=\beta/\alpha$、$\mu=1/\sqrt2-1/2$、$\lambda=1/\sqrt2$，$R=(\lambda/\mu)^2$。
+
+环境切空间的联络公式给出，每条规定逆高斯弧的 Levi-Civita 平行移动，精确等于由该边两端法向确定的最小法向平面旋转。沿法向大圆弧，生成元 $N'N^{\mathsf T}-N(N')^{\mathsf T}$ 的平面固定，系数是角速度。弧体点和其法向球像的切平面都是同一个欧氏空间 $N^\perp$。由此，按路径顺序相乘的旋转作为切空间映射完全相等。取近单位元的 Spin 提升，两者也相等，故 $\Delta U$ 同时是实际加权 Spin 差。 [实际法向联络的双侧旋子](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+在腰面，逆高斯微分在角向的特征值为 $\mu$，在高度轴 $f$ 上为 $\lambda$。记 $h=n\cdot f$、$m=(f-hn)/\sqrt{1-h^2}$，则 $n$ 的归一化微分像是
+$$
+b=\frac{\mu n+(\lambda-\mu)hf}{\sqrt{\mu^2(1-h^2)+\lambda^2h^2}}
+=\cos\vartheta\,n+\sin\vartheta\,m.
+$$
+选正的中轴高度时，$h\sim\epsilon/\sqrt2$，$\vartheta\sim(\sqrt R-1)\epsilon/\sqrt2$。另一高度方向由腰面反射得到。长度最大点附近的低阶拆分有真实横向差 $g/d=1+\epsilon^2-2\delta+o(\epsilon^2)$，且迹 $T=2d^2+o(d^2)$。在 $(u,m,n)$ 标架中，两条路的 $u$ 坐标分别为 $o(d)$ 与 $\pm(d+o(d))$。横向平方范数差是 $d^2+o(d^2)$，所以两个 $m$ 坐标的平方之差为 $2d^2+o(d^2)$。两坐标之和渐近于 $-K/2$，其中 $K=-\log c$，故
+$$
+\Delta U\cdot m=-4d^2/K+o(d\epsilon)
+=-\left(1/\sqrt2+o(1)\right)d\epsilon .
+$$
+记 $J=(R-1)/4$、$d_b=\Delta U\cdot b$ 以及 $g_b^2=d^2+g^2-d_b^2$。代入倾角与坐标差得到
+$$
+d_b/d=1-J\epsilon^2+o(\epsilon^2),\qquad
+g_b/d=1+(1+J)\epsilon^2-2\delta+o(\epsilon^2).
+$$
+两条路线各自的轴向读数变化为 $d$ 阶，因为共同的 $m$ 分量为 $K$ 阶。它们的轴向差保留首项，修正为较小的 $d\epsilon^2$ 阶。
+
+对任意滚转，第三符号为正的四个实因子角点约束 $|X|+|Y|+d_b+T$，其中 $d_b,T>0$。预算 $2d$ 因而给出 $|X|+|Y|\le d+O(d\epsilon^2)$。又有 $X^2+Y^2=g_b^2$ 和 $g_b/d\to1$，故较小横向坐标为 $O(d\epsilon^2)$。两条加倍横向行各要求坐标模长至多为 $d$，所以 $g_b\le d+o(d\epsilon^2)$，从而 $\delta\ge(1+J)\epsilon^2/2+o(\epsilon^2)$。原生钟满足 $2d/\epsilon^2\to1$，且 $J>1$。在阈值处，$d_b+g_b+T=2d+(1-J+o(1))d\epsilon^2$，实因子行因此有严格余量。
+
+取携带高度的段在前，并在第三轴为 $b$ 的标架中将横向差放在 $-Y$ 方向。共同 Spin 主分量在 $+X$ 上。此方向的两个增幅半单位角点首次出现于 $287,446$，所以所论前缀中的活跃半单位角点均产生 $Kd$ 阶衰减。活跃双坐标行的偶半差至多为 $(1+o(1))d^2$。令 $e_b$ 为投影差的方向，$V$ 为两个虚部的平均。由 $V\cdot\Delta U=T/2+o(d^2)$ 及 $d_b\sim g_b\sim d$，其在 $b,e_b$ 上的投影之和为 $d+o(d)$，两投影各为 $O(d)$。活跃双坐标行的两个半单位方向在 $(e_b,b)$ 平面内同号，在垂直方向反号，故平面外混合项相消。代入平面内项并减去迹，得到上述偶项上界。因此实因子行的余量也控制其他活跃非加倍行。拆分比 $(1+J)\epsilon^2/2$ 高任意固定正倍数的 $\epsilon^2$ 时，跨度足够短即可使所有纯奇加倍行满足预算。
+
+可行见证将所有更长的候选限制在低阶拆分尺度。相反的中间点符号产生较大的横向差。携带高度的段在前时，不受预算限制的最大弧长比另一顺序多 $\alpha^3\epsilon^2$ 阶。在这一顺序中，弧长损失为 $(\mu+o(1))\alpha(\delta+J\epsilon^2)^2$。代入阈值得到 $(\mu+o(1))\alpha\epsilon^4(3R+1)^2/64$。用原生关系 $\epsilon\sim\alpha^2/(2\sqrt2)$ 即得九阶系数。复算在阈值两侧计算了环境旋转的有序乘积与截至第 $286$ 个零点的实际正向门迹。

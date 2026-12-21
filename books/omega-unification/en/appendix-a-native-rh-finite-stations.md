@@ -742,3 +742,38 @@ $$
 \frac{T_{\mathrm{sat}}}{d^2}=2+5d+o(d).
 $$
 At onset the angle is $\arctan(d/(d-T_{\mathrm{cal}}))$. At saturation it is $\arctan(d/\sqrt{d^2+T_{\mathrm{sat}}^2})+\arcsin(T_{\mathrm{sat}}/\sqrt{2d^2+T_{\mathrm{sat}}^2})$. Taylor expansion gives the two coefficients. The replay checks the scalar and determinant formulas, the intermediate threshold equation, and both angle coefficients with high-precision finite Spin.
+
+### Forward calibration by the physical departure tangent {#ou-rh-waist-one-join-body-axis}
+
+Use the thin middle-axis native clock, the same signed endpoints, and the prescribed inverse-Gauss images of all minor normal arcs, including the return edge. Let $n$ be the normal-sphere departure tangent of the direct arc and $b$ the actual unit departure tangent of its inverse-Gauss image. Hold the forward budget at $2d$, where $d=\Delta U\cdot n$ is the calibrated axial difference, and permit free common roll with the measured third axis fixed to $b$. For each prefix from $142$ through $286$, the longest feasible one-join route has fine split and length price
+$$
+\delta_b=\left(\frac{R+3}{8}+o(1)\right)\epsilon^2,\qquad
+L_{\max}-L_b
+=\left(\frac{\mu(3R+1)^2}{4096}+o(1)\right)\alpha^9 .
+$$
+Here $\epsilon=\beta/\alpha$, $\mu=1/\sqrt2-1/2$, $\lambda=1/\sqrt2$ and $R=(\lambda/\mu)^2$.
+
+By the ambient tangent-plane connection formula, the exact Levi-Civita transport on each prescribed inverse-Gauss arc is the orthogonal minimal normal-plane rotation. Along the normal great circle the generator $N'N^{\mathsf T}-N(N')^{\mathsf T}$ has constant plane and coefficient equal to angular speed. The tangent hyperplane at the body point and at its normal-sphere image is the same Euclidean space $N^\perp$. The ordered rotation products therefore agree as tangent maps under this ambient identification. The chosen near-identity Spin lifts agree, and $\Delta U$ is also the actual weighted Spin difference. [Bilateral rotors for the actual normal connection](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+At the waist the inverse-Gauss differential has eigenvalues $\mu$ in the angular directions and $\lambda$ along the height axis $f$. With $h=n\cdot f$ and $m=(f-hn)/\sqrt{1-h^2}$, its normalized image of $n$ is
+$$
+b=\frac{\mu n+(\lambda-\mu)h f}{\sqrt{\mu^2(1-h^2)+\lambda^2 h^2}}
+=\cos\vartheta\,n+\sin\vartheta\,m .
+$$
+For positive middle height, $h\sim\epsilon/\sqrt2$ and $\vartheta\sim(\sqrt R-1)\epsilon/\sqrt2$. The opposite height choice follows by the waist reflection. Fine splits near the length maximum have true transverse gap $g/d=1+\epsilon^2-2\delta+o(\epsilon^2)$ and trace $T=2d^2+o(d^2)$. In the $(u,m,n)$ coordinates of the signed Spin locus, the two $u$ coordinates are respectively $o(d)$ and $\pm(d+o(d))$. The squared transverse norm difference is $d^2+o(d^2)$. It follows that the difference of the two squared $m$ coordinates is $2d^2+o(d^2)$. Since their sum is asymptotic to $-K/2$ with $K=-\log c$, the actual difference of those coordinates is
+$$
+\Delta U\cdot m=-4d^2/K+o(d\epsilon)
+             =-\left(1/\sqrt2+o(1)\right)d\epsilon .
+$$
+Write $J=(R-1)/4$, $d_b=\Delta U\cdot b$, and $g_b^2=d^2+g^2-d_b^2$. The angle and difference formulas give
+$$
+d_b/d=1-J\epsilon^2+o(\epsilon^2),\qquad
+g_b/d=1+(1+J)\epsilon^2-2\delta+o(\epsilon^2).
+$$
+The two individual axial readings change at order $d$, since their common $m$ component is of order $K$. Their difference keeps the axial coefficient and changes at the smaller order $d\epsilon^2$.
+
+For every allowed roll, the four positive-third real-factor corners bound $|X|+|Y|+d_b+T$, because $d_b,T>0$. At budget $2d$ their bound implies $|X|+|Y|\le d+O(d\epsilon^2)$. Since $X^2+Y^2=g_b^2$ and $g_b/d\to1$, the smaller coordinate is $O(d\epsilon^2)$. Each horizontal doubled row imposes its coordinate cap $d$. Hence $g_b\le d+o(d\epsilon^2)$, which gives $\delta\ge(1+J)\epsilon^2/2+o(\epsilon^2)$. On the native schedule $2d/\epsilon^2\to1$ and $J>1$. At this threshold the sum $d_b+g_b+T$ has slack at scale $d\epsilon^2$ because it is $2d+(1-J+o(1))d\epsilon^2$.
+
+For attainment choose the height-carrying-first order and align the transverse difference along $-Y$ in the frame with third axis $b$. The common leading Spin component points along $+X$. The two potentially amplifying directed half-unit corners in this alignment first occur at $287,446$, so all active half-unit corners in these prefixes attenuate at order $Kd$. The active two-coordinate rows have even half-gap at most $(1+o(1))d^2$. To see this, let $e_b$ be the direction of the projected difference and let $V$ be the mean imaginary vector. Its projections on $b,e_b$ sum to $d+o(d)$, using $V\cdot\Delta U=T/2+o(d^2)$ and $d_b\sim g_b\sim d$. Each projection is $O(d)$. In an active two-coordinate row the two half-unit sign vectors agree on the $(e_b,b)$ plane and disagree on its perpendicular axis. They therefore cancel the off-plane mixed term. Evaluating the in-plane term and subtracting the trace leaves the stated bound. Thus the real-factor slack controls all active nondoubled rows. The pure doubled rows fit at any split above $(1+J)\epsilon^2/2$ by a fixed positive multiple of $\epsilon^2$ for sufficiently short spans.
+
+The feasible witnesses localize every longer candidate to the fine split scale. The opposite waypoint sign has a much larger transverse gap, and the height-carrying-first order gives the longer unconstrained route by a gap of order $\alpha^3\epsilon^2$. The length loss in that order is $(\mu+o(1))\alpha(\delta+J\epsilon^2)^2$. Substituting the sharp split yields $(\mu+o(1))\alpha\epsilon^4(3R+1)^2/64$. The native relation $\epsilon\sim\alpha^2/(2\sqrt2)$ gives the ninth-order coefficient. The replay evaluates the ambient rotation products and all actual forward gate factors through zero $286$ on both sides of the threshold.
