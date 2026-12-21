@@ -189,6 +189,18 @@ $$
 
 On each indicated set the corresponding nonnegative integrand is at least $\epsilon$. The coefficient one is sharp. Take $K=\{0,1\}$, $F(t)=-t$, $b=0$, $C=\delta_1$ and $B=\tau=\epsilon=1$. The pair $P=N=\delta_1$ has payoff zero and violation mass one, while $H(0)=1$ is attained by adding at $0$. [Lean violation bound](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L189)
 
+## Matching first moments at a positive cutoff
+
+Suppose $B>0$ and $\tau>0$ is a cutoff satisfying $C\{d>\tau\}\le B\le C\{d\ge\tau\}$. Let $T=\{t\in K:d(t)=0\}$ be the maximizing set of $G$. Write $C_>$ for $C$ restricted to $d>\tau$ and $C_=$ for $C$ restricted to $d=\tau$. Every attaining pair uses common mass $B$. Its removal is $C_>+R$, where $R\le C_=$ has mass $r=B-C_>(K)$.
+
+An addition supported on $T$ can have any first moment in $[B\min T,B\max T]$. The endpoints come from concentrating all its mass at the extreme points of $T$, and mixtures attain the points between them. The removal moments are the moment $s=\int t\,dC_>(t)$ plus the first moments of submeasures $R\le C_=$ of mass $r$.
+
+To get the smallest plateau moment $\ell$, fill the smallest coordinates first. To get the largest moment $u$, fill the largest coordinates first. At a threshold coordinate take only the fraction of its capacity needed to reach $r$. Such thresholds exist by the quantile tail bounds. For the upper fill at coordinate $q$, every candidate satisfies $\int t\,dR\le qr+\int (t-q)_+\,dC_=$, and the upper fill attains this bound. The lower fill follows by reversing the coordinate. Mixtures of the two fills attain every moment between them. At $r=0$ the plateau moment is zero. At full plateau mass it is the first moment of $C_=$. [Integrated quantile formulas](https://doi.org/10.15559/17-vmsta88) [Lean upper fill](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L126) [Lean integral interval](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L239)
+
+An equal-moment pair attains the cutoff value exactly when $[B\min T,B\max T]$ intersects $[s+\ell,s+u]$. The shared moment makes the correction $b$ times the moment defect vanish. Its uncorrected payoff then attains the equal-moment maximum, and the chosen slope minimizes the fixed-slope maximum. At zero cutoff the budget need not be used in full. [Lean moment intersection](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L462)
+
+For $G(t)=1-2|t-1/2|$ on $[0,1]$, $C=2\delta_0+\delta_1$ and $B=\tau=1$, the addition has moment $1/2$. Both cap atoms lie on the cutoff level, and the removal moment interval is $[0,1]$. Using one third of each atom gives moment $1/3$. Taking half a unit from each endpoint gives moment $1/2$ and attains payoff $1$ when added at $1/2$.
+
 ## Stability under small additions to the cap
 
 Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,
