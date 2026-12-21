@@ -18,6 +18,11 @@ const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, 
 await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
+const LITERATURE = ['Dupin', 'Hopf', 'Penrose', 'Page', 'Wootters', 'Hawking', 'Gamow', 'Gurney', 'Condon', 'Weisskopf', 'Wigner'];
+const BOUNDARIES = {
+  zh: ['Hawking 热谱', '冯·诺依曼熵的 Page 曲线', '指数衰变率', '连续 3+1 维约化'],
+  en: ['Hawking thermal spectrum', 'von Neumann Page curve', 'exponential decay rates', 'continuous 3+1 reduction'],
+};
 for (const lang of ['zh', 'en']) {
   const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
     anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
@@ -25,6 +30,11 @@ for (const lang of ['zh', 'en']) {
     ['§39.18', `../../${lang}/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics`],
     ['A206', `../../${lang}/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger`]
   ]);
+  const tiers = await page.locator('#drawer .lean.model, #drawer .lean.argued, #drawer .lean.open').evaluateAll(
+    (boxes, lang) => boxes.map(box => ['.ok', '.' + lang].map(s => box.querySelector(s).textContent.trim())), lang);
+  equal(lang + ' drawer separates model, literature and open problems', tiers.map(([badge]) => badge), ['MODEL', 'ARGUED', 'OPEN']);
+  check(lang + ' drawer names the literature context', LITERATURE.every(s => tiers[1]?.[1].includes(s)), tiers[1]?.[1]);
+  check(lang + ' drawer keeps the physical limits open', BOUNDARIES[lang].every(s => tiers[2]?.[1].includes(s)), tiers[2]?.[1]);
 }
 const noSection = page.locator('#drawer a[data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"]');
 equal('drawer cites the no-section theorem', await noSection.allTextContents(), ['no_continuous_global_section']);
@@ -153,6 +163,29 @@ async function click(id) {
   await page.click('#' + id);
   await settle(page);
 }
+// The amber time rule crosses every row. The marker is the band where amber is widest.
+const markerHalf = () => page.evaluate(() => {
+  TRV.kit.flush();
+  const cv = document.querySelector('#trend');
+  const copy = document.createElement('canvas');
+  copy.width = cv.width;
+  copy.height = cv.height;
+  const ctx = copy.getContext('2d');
+  ctx.fillStyle = TRV.palette.amber;
+  ctx.fillRect(0, 0, 1, 1);
+  const amber = ctx.getImageData(0, 0, 1, 1).data.slice(0, 3);
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.drawImage(cv, 0, 0);
+  const { data } = ctx.getImageData(0, 0, copy.width, copy.height);
+  const rows = Array(copy.height).fill(0);
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] > 200 && amber.every((c, k) => Math.abs(data[i + k] - c) < 24)) rows[Math.floor(i / 4 / copy.width)]++;
+  }
+  const peak = Math.max(...rows);
+  const band = rows.flatMap((n, y) => n > peak / 2 ? [y] : []);
+  if (!band.length || band.length > rows.length / 2) return null;
+  return band.reduce((sum, y) => sum + y, 0) / band.length < rows.length / 2 ? 'upper' : 'lower';
+});
 const initial = await page.evaluate(() => ({ ...TRV.solids[0].cam }));
 await page.focus('#stage');
 await page.keyboard.press('d');
@@ -203,6 +236,11 @@ for (const [k, balance] of [[0, '63 : 0'], [10, '33 : 30'], [11, '30 : 33'], [21
   equal('Burst ' + k + ' exterior geometry', (await marks()).filter(k => k?.startsWith('out-')).length, 3 * k);
 }
 await choose(4);
+await slide('lam', 1);
+for (const [ion, half] of [[43, 'upper'], [21, 'lower'], [43, 'upper']]) {
+  await select('ion', ion);
+  equal('Trend marker follows ion ' + ion + ' at beat 1', await markerHalf(), half);
+}
 for (let t = 0; t <= 6; t++) {
   await slide('lam', t);
   equal('Ion display at t=' + t, await read('parent', 'throat', 'ray'),
@@ -259,5 +297,22 @@ for (const [i, preset] of PRESETS.entries()) {
     layout.below && layout.hero === 1 && layout.count <= 6 && layout.drawn, JSON.stringify(layout));
   await phone.context().close();
 }
+const figure = await T.open(BOOK, ID, '?lang=en&embed=1&preset=' + PRESETS[1], { viewport: { width: 360, height: 500 } });
+await settle(figure);
+const selection = () => figure.evaluate(() => [EVERSION42_DEBUG.state.voxel,
+  document.querySelector('#voxel').value, document.querySelector('#stageResult').textContent.trim().replace(/\s+/g, ' ')]);
+const expected = g => [g, String(g), g + ' ← ' + groups[g].join(' ')];
+check('Screen figure announces the voxel keys', await figure.evaluate(() =>
+  Boolean(TRV.figure) && document.querySelector('#stage').getAttribute('aria-keyshortcuts').includes('ArrowUp ArrowDown')));
+equal('Screen figure opens on voxel 7', await selection(), expected(7));
+await figure.focus('#stage');
+for (const [key, path] of [['ArrowDown', [0, 1, 2, 3, 4, 5, 6, 7]], ['ArrowUp', [6, 5, 4, 3, 2, 1, 0, 7]]]) {
+  for (const g of path) {
+    await figure.keyboard.press(key);
+    await settle(figure);
+    equal(key + ' selects voxel ' + g + ' in the figure', await selection(), expected(g));
+  }
+}
+await figure.context().close();
 check('No browser errors', !T.errors.length, T.errors.join('\n'));
 await T.finish();

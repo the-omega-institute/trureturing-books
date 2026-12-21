@@ -152,6 +152,7 @@ const { kit, L, palette: P } = window.TRV;
 const { add, scale } = kit.v3;
 const $ = id => document.getElementById(id);
 const stage = $('stage');
+const shortcuts = stage.getAttribute('aria-keyshortcuts');
 const text = (id, value) => { $(id).textContent = value; };
 const presets = {
   [FOUNTAIN]: {
@@ -565,7 +566,8 @@ function drawTrend(t) {
     g.dot(j, v, P.cyan, 3);
     if (end <= 6 || j % 3 === 0) g.text(j, min, String(j), P.ink, { dy: 13, align: 'center' });
   });
-  g.dot(t, state.preset === SCREEN ? t : a[n], P.amber, 5);
+  const value = state.preset === SCREEN ? t : state.preset === ION ? ions[state.ion][n].anisotropy : a[n];
+  g.dot(t, value, P.amber, 5);
 }
 const fullCount = pop(fullMask63);
 const scenes = { [FOUNTAIN]: drawFountain, [SCREEN]: drawScreen, [CORE]: drawCore, [ION]: drawIon };
@@ -624,6 +626,7 @@ const cards = kit.cards($('presets'), {
     const config = presets[preset];
     for (const p of Object.values(presets)) $(p.control).hidden = p !== config;
     $('resetView').disabled = preset === TIME;
+    stage.setAttribute('aria-keyshortcuts', shortcuts + (preset === SCREEN ? ' ArrowUp ArrowDown' : ''));
     resetView(0);
     clock.rate = config.rate;
     clock.step = preset === SCREEN ? 0.1 : 1;
@@ -652,17 +655,18 @@ for (const id of Object.keys(defaults)) {
 for (const id of ['burst', 'alpha']) $(id).addEventListener('input', () => seek(Number($(id).value)));
 $('rew').addEventListener('click', () => seek(0));
 $('step').addEventListener('click', () => clock.stepBy(1));
+function selectVoxel(voxel) {
+  state.voxel = voxel;
+  $('voxel').value = voxel;
+  seek(clock.t);
+}
 let start;
 stage.addEventListener('pointerdown', e => { start = [e.clientX, e.clientY]; });
 stage.addEventListener('pointerup', e => {
   if (!start || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 5) return;
   if (state.preset === SCREEN) {
     const hit = sc.nearest(e, picks.map(s => s.p), 18);
-    if (hit >= 0) {
-      state.voxel = picks[hit].g;
-      $('voxel').value = state.voxel;
-      seek(clock.t);
-    }
+    if (hit >= 0) selectVoxel(picks[hit].g);
   } else if (state.preset === TIME) {
     const x = e.clientX - $('cv').getBoundingClientRect().left;
     seek(Math.round(18 * (x - 84) / ($('cv').clientWidth - 120)));
@@ -677,7 +681,9 @@ stage.addEventListener('keydown', event => {
   const { yaw, pitch, zoom } = sc.cam;
   const key = event.key.toLowerCase();
   const turn = { a: [0.18, 0], d: [-0.18, 0], w: [0, 0.14], s: [0, -0.14] }[key];
-  if (turn) sc.view([yaw + turn[0], kit.clamp(pitch + turn[1], -1.5, 1.5), zoom], 140);
+  const move = state.preset === SCREEN && { arrowup: -1, arrowdown: 1 }[key];
+  if (move) selectVoxel((state.voxel + move + fibers.length) % fibers.length);
+  else if (turn) sc.view([yaw + turn[0], kit.clamp(pitch + turn[1], -1.5, 1.5), zoom], 140);
   else if (['+', '=', '-'].includes(key)) sc.view([yaw, pitch, kit.clamp(zoom * (key === '-' ? 1 / 1.15 : 1.15), 0.6, 2.6)], 140);
   else if (key === '0') resetView();
   else return;
