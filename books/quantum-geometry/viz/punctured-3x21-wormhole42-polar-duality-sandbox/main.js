@@ -299,7 +299,7 @@
     $('plotMeta').textContent = meta;
     $('railLabel').textContent = action;
     $('rayNumber').value = ray+1;
-    $('ray').value = ray;
+    $('ray').value = ray + 1;
   }
 
   const paint = kit.painter(() => {
@@ -320,7 +320,7 @@
   const stop = () => transition?.cancel();
   const jump = t => { stop(); clock.pause(); clock.set(t); };
   $('rew').onclick = () => jump(0);
-  $('ray').oninput = ev => { ray = Number(ev.target.value); paint(); };
+  $('ray').oninput = ev => { ray = Number(ev.target.value) - 1; paint(); };
   handle.onpointerdown = ev => handle.setPointerCapture(ev.pointerId);
   handle.onpointermove = ev => {
     if (!handle.hasPointerCapture(ev.pointerId)) return;

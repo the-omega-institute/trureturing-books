@@ -25,7 +25,7 @@
   .hud-bl { gap: 8px; }
 }
 @container (max-height: 300px), (max-width: 420px) {
-  #stage .hud-tl .sub { display: none; }
   #stage .hud-tl .big { font-size: 12px; }
+  #stage .hud-tl .sub { display: block; font-size: 9px; }
   #stage .hud-bl { gap: 5px; font-size: 10px; }
 }

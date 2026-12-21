@@ -134,22 +134,37 @@ async function polar() {
     Math.hypot(...star[w]) > Math.hypot(...star[r[j]]) &&
     unit(star[w]).every((x,d) => close(x,unit(star[r[0]])[d])))));
   check('all 21 directions differ', new Set(rays.map(r => unit(star[r[0]]).map(x => x.toFixed(6)).join())).size === 21);
-  for (const i of [20,7,0]) {
-    const s = await slide(i, '#ray'), group = rays[i];
-    check('choosing ray '+i+' updates the orbit and XOR', s.ray === i &&
-      (await readings())[0] === '42' && await page.locator('#hudSub').textContent() === [...group,group[0]].join(' → '));
+  for (const lang of ['zh','en']) {
+    await click('[data-lang-set="'+lang+'"]');
+    for (const i of [20,7,0]) {
+      const s = await slide(i+1, '#ray'), group = rays[i];
+      const n = String(i+1);
+      check(lang+' ray '+n+' updates both controls, the orbit and XOR', s.ray === i &&
+        await page.locator('#ray').inputValue() === n &&
+        await page.locator('#rayNumber').textContent() === n &&
+        await page.locator('#rayHandle').getAttribute('aria-valuenow') === n &&
+        (await readings())[0] === '42' && await page.locator('#hudSub').textContent() === [...group,group[0]].join(' → '));
+    }
   }
   await click('#rew');
   check('rewind restores the Cartesian coordinates', same((await state(page)).positions, box));
   check('selected ray has an amber projected keyboard handle',
     await page.locator('#rayHandle').isVisible() &&
-    await page.locator('#rayHandle').getAttribute('aria-valuenow') === String((await state(page)).ray + 1));
+    await page.locator('#rayHandle').getAttribute('aria-valuenow') === String((await state(page)).ray + 1) &&
+    await page.locator('#rayHandle').evaluate(el => {
+      const sample = document.createElement('span');
+      sample.style.color = 'var(--amber)';
+      el.append(sample);
+      const matches = getComputedStyle(el).borderTopColor === getComputedStyle(sample).color;
+      sample.remove();
+      return matches;
+    }));
   await page.locator('#rayHandle').focus();
   await page.keyboard.press('ArrowRight');
   await settle(page);
   check('handle keyboard changes the selected ray',
     (await state(page)).ray === 1 && await page.locator('#rayHandle').getAttribute('aria-valuenow') === '2' &&
-    await page.locator('#ray').inputValue() === '1');
+    await page.locator('#ray').inputValue() === '2');
   await slide(1);
   await page.evaluate(() => TRV.solids[0].view([.35,1],0));
   await settle(page);
@@ -162,7 +177,7 @@ async function polar() {
   await page.mouse.move(to.x,to.y,{steps:5});
   await page.mouse.up();
   await settle(page);
-  check('dragging to a second bead updates the slider', await page.locator('#ray').inputValue() === '7' &&
+  check('dragging to a second bead updates the slider', await page.locator('#ray').inputValue() === '8' &&
     await page.locator('#rayHandle').getAttribute('aria-valuenow') === '8');
 }
 
@@ -244,6 +259,15 @@ async function live() {
   await click('[data-tour="prev"]');
   check('phone tour returns to a live 3D scene', (await state(page)).id === cards[3] && (await solidPixels(page)).share > 0);
   await page.setViewportSize({width:1440,height:900});
+  for (const lang of ['zh','en']) for (const i of [0,3]) {
+    const frame = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+cards[i],{viewport:{width:360,height:500}});
+    await settle(frame);
+    const sub = frame.locator('#hudSub');
+    check(lang+' cited 360px '+cards[i]+' shows addresses', await sub.isVisible() &&
+      (await sub.textContent()).includes(i === 0 ? '0 → 21 → 63 → 0' : '174762 = 0x2AAAA') &&
+      await sub.evaluate(el => el.scrollWidth <= el.clientWidth+1 && el.getBoundingClientRect().right <= innerWidth));
+    await frame.context().close();
+  }
 }
 
 try {
