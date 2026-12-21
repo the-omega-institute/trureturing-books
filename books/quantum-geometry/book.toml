@@ -1,6 +1,6 @@
 # 《量子计算的几何直觉》书籍元数据
 [book]
-version = "0.1.0"
+version = "0.2.0"
 authors = ["Auric & Lexa"]
 license = "CC-BY-4.0"
 editions = ["zh", "en"]
@@ -9,7 +9,7 @@ max_page_lines = 1000
 max_chapters = 39
 max_chapter_depth = 2
 code = "ORTHO//QUANTUM"
-date = "2026-11-20"
+date = "2026-12-22"
 # Zenodo 概念 DOI，供本书各版本共同使用。
 doi = "10.5281/zenodo.24156135"
 
