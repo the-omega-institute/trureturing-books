@@ -109,7 +109,7 @@ Now verify the second half: why private ownership of bits `6`-`11` **never permi
    $$
    \begin{aligned}
    \forall \Delta \in \{0,\dots,63\},\qquad \bigl\lvert\bigl\{\mathcal{R}_{42}(u \oplus \Delta) \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert &\;=\; \mathbf{64} \qquad (\text{reversible gauge rewrite: }0\text{ collisions, internally closed}), \\
-   \bigl\lvert\bigl\{\mathcal{E}_{\mathrm{erase}}(u) = 2\lfloor u / 2 \rfloor \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert &\;=\; \mathbf{32} \qquad (\text{1-bit reset: }32\text{ pairwise }2:1\text{ collisions; }1\text{ Shannon bit lost on uniform }64\text{-state input, }0\text{ if low bit is known }0).
+   \bigl\lvert\bigl\{\mathcal{E}_{\mathrm{erase}}(u) \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert \;=\; \bigl\lvert\bigl\{2\lfloor u / 2 \rfloor \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert &\;=\; \mathbf{32} \qquad (\text{1-bit reset: }32\text{ pairwise }2:1\text{ collisions; }1\text{ Shannon bit lost on uniform }64\text{-state input, }0\text{ if low bit is known }0).
    \end{aligned} \tag{38.53.8}
    $$
 

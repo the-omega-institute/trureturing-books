@@ -57,7 +57,7 @@ $$
 \end{aligned} \tag{38.55.3}
 $$
 
-Equivalently, compiling that two-layer parity tree into one `64-bit` **`6-LUT` parity neuron** yields $L_{\pi,4} = \mathtt{0x6996699669966996}$: alternating hexadecimal nibbles `6` (`0110_2`, even-prefix XOR) and `9` (`1001_2`, odd-prefix XNOR) make its lowest `16` bits $\mathtt{0x6996}$ coincide across all `16 / 16` four-bit contexts $c \in \{0,\dots,15\}$ with the full `6-bit` parity word $L_{\pi,6} = \mathtt{0x6996966996696996}$ (which matches $\operatorname{wt}_{\mathrm{H}}(c)\bmod 2$ across all `64 / 64` six-bit inputs `0..63`, with its low `32` bits $\mathtt{0x96696996}$ covering `0..31` and giving `0` at $c = 0$, `NUM`).
+Equivalently, compiling that two-layer parity tree into one `64-bit` **`6-LUT` parity neuron** yields $L_{\pi,4} = \mathtt{0x6996699669966996}$: repeating the four-nibble pattern `6, 9, 9, 6` (`6 = 0110_2` even-prefix XOR and `9 = 1001_2` odd-prefix XNOR) makes its lowest `16` bits $\mathtt{0x6996}$ coincide across all `16 / 16` four-bit contexts $c \in \{0,\dots,15\}$ with the full `6-bit` parity word $L_{\pi,6} = \mathtt{0x6996966996696996}$ (which matches $\operatorname{wt}_{\mathrm{H}}(c)\bmod 2$ across all `64 / 64` six-bit inputs `0..63`, with its low `32` bits $\mathtt{0x96696996}$ covering `0..31` and giving `0` at $c = 0$, `NUM`).
 
 Waking deeper sub-horizon gate layers, however, carries an immediate relativistic bandwidth price. Under cognitive flip budget $B = 12$, recruiting $N_{\mathrm{active}}$ active internal gates governs external proper-time responsiveness via $\nu_{\mathrm{cog}}(B, N_{\mathrm{active}}) := \lfloor B / (1 + N_{\mathrm{active}})\rfloor$:
 

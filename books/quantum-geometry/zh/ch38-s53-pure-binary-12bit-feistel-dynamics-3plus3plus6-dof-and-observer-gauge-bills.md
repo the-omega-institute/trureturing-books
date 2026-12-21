@@ -109,7 +109,7 @@ $$
    $$
    \begin{aligned}
    \forall \Delta \in \{0,\dots,63\},\qquad \bigl\lvert\bigl\{\mathcal{R}_{42}(u \oplus \Delta) \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert &\;=\; \mathbf{64} \qquad (\text{可逆双射改位：}0\text{ 次碰撞，内部封闭无损}), \\
-   \bigl\lvert\bigl\{\mathcal{E}_{\mathrm{erase}}(u) = 2\lfloor u / 2 \rfloor \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert &\;=\; \mathbf{32} \qquad (\text{单比特清零：}32\text{ 对 }2:1\text{ 碰撞；均匀 }64\text{ 态输入损失 }1\text{ bit 香农熵，已知低位 }0\text{ 损失 }0).
+   \bigl\lvert\bigl\{\mathcal{E}_{\mathrm{erase}}(u) \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert \;=\; \bigl\lvert\bigl\{2\lfloor u / 2 \rfloor \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert &\;=\; \mathbf{32} \qquad (\text{单比特清零：}32\text{ 对 }2:1\text{ 碰撞；均匀 }64\text{ 态输入损失 }1\text{ bit 香农熵，已知低位 }0\text{ 损失 }0).
    \end{aligned} \tag{38.53.8}
    $$
 

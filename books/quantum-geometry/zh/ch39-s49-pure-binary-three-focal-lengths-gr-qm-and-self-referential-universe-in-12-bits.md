@@ -158,7 +158,7 @@ $$
 尽管 $\mathfrak{L}_{12\text{-}\mathrm{bit}}$ 在单枚 `12-bit` 纯二进制开关盒上严格核实了 `3 + 9` 无损双射与基准预算 $B = 10$ 下的 `10 : 1` 掉帧比、`6-bit` 双路径带号相消与 $\mathbf{Z}_{\mathrm{static}} / \mathbf{X}_{\mathrm{jump}}$ 非对易及幂等捏合、以及 `6 + 6 ≡ 4 + 4 + 4` 同像自电路求值（`NUM`），将这座有限布尔微核提升为大尺度连续统物理理论仍留下三项基础开放课题（`OPEN`）：
 
 1. **由 $\ell_9$ 腹内负载到四维连续统爱因斯坦—嘉当曲率与能动张量的动力学反作用闭合**：将离散有效折射率 $n_{\mathrm{eff}}(h) = 1 + \ell_9(h)$ 与局域预算刷新律 $N_{\mathrm{ref}}(B,h) = \lfloor B/(1+\ell_9(h))\rfloor$ 在多胞嵌套射影极限下耦合为具备局域 $\mathrm{SO}(3,1)$ 洛伦兹协变性的四维黎曼—嘉当曲率与守恒应力—能量张量场方程（衔接 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born] 与 [@prob-ch39-eversion42-hawking-spectrum-and-decay-rates]），仍属开放问题；
-2. **由离散带号跳跃振幅涌现连续复 $U(1)$ 希尔伯特相位、单参数幺正时间演化群与玻恩概率测度**：从 $\mathbb{Z}^{64}$ 上的离散带号箭头叠加 $\mathcal{A}(\psi,v)$ 与幂等勾股照片捏合 $\Pi_{\mathrm{photo}}$ 第一性导出连续复相位因子 $e^{iS/\hbar} \in U(1)$、单参数幺正时间演化群以及单次观测结果服从归一化模方权重 $p(v) = \lvert\mathcal{A}_v\rvert^2 / \sum_u\lvert\mathcal{A}_u\rvert^2$ 的玻恩定则（衔接 [@prob-ch34-single-outcome-realization] 与 [@prob-ch39-falsifiable-absolute-scale-and-amplitudes]），仍属开放问题；
+2. **由离散带号跳跃振幅涌现连续复 $U(1)$ 希尔伯特相位、单参数幺正时间演化群与玻恩概率测度**：从 $\mathbb{Z}^{64}$ 上的离散带号箭头叠加 $\mathcal{A}(\psi,v)$ 与幂等勾股照片捏合 $\Pi_{\mathrm{photo}}$ 第一性导出连续复相位因子 $e^{iS/\hbar} \in U(1)$、单参数幺正时间演化群以及单次观测结果在正总强度 $\sum_u\lvert\mathcal{A}_u\rvert^2 > 0$ 态上服从归一化模方权重 $p(v) = \lvert\mathcal{A}_v\rvert^2 / \sum_u\lvert\mathcal{A}_u\rvert^2$ 的玻恩定则（衔接 [@prob-ch34-single-outcome-realization] 与 [@prob-ch39-falsifiable-absolute-scale-and-amplitudes]），仍属开放问题；
 3. **多原胞异步耦合 $\Gamma_{12}$ 自电路网络的跨尺度重整不动点稳定性**：当海量 `12-bit` 开关盒通过跨胞边界交换外层 `3-bit` 像素与穿喉通量异步互连时，刻画同像门表重编程流在粗粒化重整群下的吸引盆、无死锁活性及标度不变不动点谱，仍属开放问题。
 :::
 
