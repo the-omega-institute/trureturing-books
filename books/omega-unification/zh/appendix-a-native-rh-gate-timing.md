@@ -593,7 +593,11 @@ $$
 $$
 给定容差 $d$，每个时间对仿射拟合系数 $(a,b)$ 施加带状约束 $|F(x)-a-bx|\le d$。在三个点上，把两端点连线平移中间误差的一半，便达到最小容差。系数平面中的 Helly 定理将所有三点拟合合并为一个全局拟合。扣除仿射项不改变配对。达到最大值的三点可取带号权重正比于 $(z-y,-(z-x),y-x)$，两矩同时消去。按预算缩放并选取符号即可取到锐界。少于三个支撑点时最大损失为零。 [Helly (1930)](https://doi.org/10.1007/bf01696777) · [两矩锐界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/26f47f5db1c8e85b6dfe10be80532f01fcefc048/D5/S3/Geometry/ProbabilityTransport/JointMomentTripleLoss.lean#L262)
 
-这里的精确取到依赖于三点是正质量原子。对一般紧支撑载体，相同的仿射拟合给出上界，锐性还需要在保持两个矩的条件下实现扰动。
+对支撑在 $[c,s]$ 上的一般有限载体，其中 $c>0$，取可积带号密度 $u$，以 $e(w)=wu(w)$ 恢复误差。两个约束是 $\int u\,dQ_*=\int wu\,dQ_*=0$，预算为 $\int|u|\,dQ_*\le\rho$。取连续读出 $F$ 及支撑中任意三个依次递增的点，记上方插值偏差公式的值为 $\Delta$，其中已含系数 $1/2$。若 $0\le d<\Delta$ 且 $\rho>0$，就存在误差使 $\int uF\,dQ_*>\rho d$。 [严格下界的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/b625a7aa9fa4750cc0715791de9ad3849451de89/D5/S3/Geometry/ProbabilityTransport/JointMomentLocalization.lean#L227)
+
+分别取三个点的正质量小邻域，将其指示函数归一化到积分为一。记三个局部时间均值为 $a<b<k$。将系数向量 $(k-b,-(k-a),b-a)$ 乘以 $\rho/[2(k-a)]$，用所得系数组合三个归一化指示函数。系数的总和与按时间均值加权的总和均为零。缩放后系数绝对值之和为 $\rho$，从而控制密度绝对值的积分。邻域缩小时，时间均值和读出均值都趋向对应的点值。整体符号取为使配对非负的一侧，邻域充分小时严格不等式成立。
+
+取 $[1,3]$ 上的 Lebesgue 测度与 $F(w)=|w-2|$，三点 $5/4,2,11/4$ 给出 $\Delta=3/8$。预算为一时，存在带号误差使配对超过 $1/4$。对每个 $0\le d<\Delta$，上述构造都给出严格大于 $\rho d$ 的配对。整个载体上的锐仿射上界、精确取到与 $g+e\ge0$ 约束各需进一步论证。
 
 #### 消去未加权总质量的倒数加权代价
 
