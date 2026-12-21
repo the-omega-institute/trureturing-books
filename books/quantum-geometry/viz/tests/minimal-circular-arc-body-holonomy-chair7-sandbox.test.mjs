@@ -142,6 +142,18 @@ async function narrow(T,lang,width) {
         await page.locator('#stageHandle').press(j ? 'ArrowRight' : 'Home');
         const visible=await page.innerText('#stageSub');
         assert.ok(visible.includes('('+u+','+v+')') && visible.includes('('+expected.join(', ')+')'),visible);
+        await settle(page);
+        const handle=page.locator('#stageHandle');
+        const {x,y,width,height}=await handle.boundingBox();
+        const cx=x+width/2, cy=y+height/2;
+        const step=j===examples.length-1 ? -1 : 1;
+        await page.mouse.move(cx,cy);
+        await page.mouse.down();
+        await page.mouse.move(cx+step*60,cy,{steps:2});
+        assert.ok((await page.innerText('#stageSub')).includes('('+examples[j+step][2].join(', ')+')'));
+        await page.mouse.move(cx,cy);
+        await page.mouse.up();
+        assert.equal(await page.innerText('#stageSub'),visible);
       }
       await page.locator('#stageHandle').press('ArrowLeft');
       await settle(page);
@@ -248,8 +260,9 @@ async function phoneAndStills(T,lang) {
     const still=await openStill(T,book,id,preset,lang);
     await citedReadouts(still,i);
     if (i===3) assert.match(await still.innerText('#comparison'),/q\^8 = \+4096 · \(1\+k\)\^8 = \+16/);
-    if (i===1) assert.deepEqual((await still.innerText('#comparison')).split('\n'),
-      examples.map(([u,v,tuple]) => '('+u+', '+v+') → ('+tuple.join(', ')+')'));
+    if (i===1) assert.deepEqual((await still.innerText('#comparison')).split('\n'),[
+      lang==='en' ? 'u → slice circle · v → arc' : 'u → 截面圆 · v → 截面弧',
+      ...examples.map(([u,v,tuple]) => '('+u+', '+v+') → ('+tuple.join(', ')+')')]);
     if (lang==='en') assert.deepEqual(await cjkLeftovers(still),[]);
     assert.ok(await still.isHidden('#stageHandle'));
     await still.context().close();
@@ -378,14 +391,13 @@ async function controls(T,lang) {
   assert.equal(await hero(),'12 = 0 + 12');
   await p.click('#puncture');
   assert.equal(await hero(),'12 = 3 + 9');
-  await choose(4);
-  for (const i of [4]) {
+  for (const i of [0,4]) {
+    await choose(i);
     await p.evaluate(() => {
       TRV.solids[0].view([0.77,0.60],0);
       TRV.kit.flush();
     });
     const handle=p.locator('#stageHandle'), before=await camera();
-    assert.equal(await handle.getAttribute('data-occluded'),'true');
     assert.equal(await handle.evaluate(el => getComputedStyle(el).pointerEvents),'none');
     const box=await handle.boundingBox();
     await p.mouse.move(box.x+box.width/2,box.y+box.height/2);
@@ -430,6 +442,10 @@ async function stageChecks(p,lang) {
   assert.equal(await handle.getAttribute('aria-label'),lang==='en'
     ? 'Drag or use arrow keys to adjust current geometric parameter' : '拖动或用方向键调节当前几何参数');
   assert.ok(await handle.isVisible());
+  assert.ok(await handle.evaluate(el => {
+    const style=getComputedStyle(el);
+    return style.pointerEvents!=='none' && Number(style.opacity)>0;
+  }),'projected handle accepts pointer input');
   await checkColor(handle,'amber');
   assert.ok(await handle.evaluate(el => {
     const box=el.getBoundingClientRect(), stage=el.parentElement.getBoundingClientRect();

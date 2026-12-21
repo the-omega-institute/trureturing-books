@@ -98,7 +98,7 @@ const experiments = {
   },
   [cascade]: {
     title:['两弧合成球面点','Two arcs, one point'], view:[2.08,0.83], still:1,
-    note:['第一弧定半径 D/R，第二弧定分量 B/R、C/R。','The first arc sets D/R. The second splits it into B/R and C/R.'],
+    note:['u 确定截面圆，v 确定圆上的弧和终点。','u fixes the slice circle. v selects the arc and endpoint on it.'],
     legend:[['cy','子午弧','Meridian'],['mg','截面弧','Slice'],['am','球面点','Point']],
     model:['图中以 R 为单位。琥珀点沿圆滑动，整数读数对应终点。','The drawing uses radius R as one unit. The amber point traces the two arcs to the integer endpoint.']
   },
@@ -126,6 +126,7 @@ function draw(sc,state,P) {
   const {preset,t,u,v} = state;
   const size = Math.min(1.25,Math.max(0.75,sc.unit/192));
   const bead = (p,color,r=5) => sc.bead(p,{color,r:r*size});
+  // A stroke must not hide its own centreline. Opaque faces still block picking.
   const tube = (key,points,color,r=0.012,glow=0.35) =>
     sc.tube(key,points,{color,r,glow,occlude:false});
   const arrow = (p,w,color,length) => sc.arrow(p,add(p,mul(w,length)),{color,width:4*size,headSize:15*size});
@@ -300,7 +301,8 @@ function audit({preset,t,u,v},L) {
     const {tuple:values,meridian,slice,sphere} = cayley(u,v);
     const [,,,D,R] = values;
     return {hero:tuple(values),sub:'(u,v) = ('+u+','+v+') · '+L('终点','Endpoint')+' (A,B,C,D,R)\n'+tuple(values),
-      comparison:TRV.shot ? samples.map(pair => tuple(pair)+' → '+tuple(cayley(...pair).tuple)).join('\n') : '',
+      comparison:L('u → 截面圆 · v → 截面弧','u → slice circle · v → arc')+
+        (TRV.shot ? '\n'+samples.map(pair => tuple(pair)+' → '+tuple(cayley(...pair).tuple)).join('\n') : ''),
       rows:[['A² + D² = R²',meridian+' = '+R*R],['B² + C² = D²',slice+' = '+D*D],
         ['A² + B² + C² = R²',sphere+' = '+R*R]],
       why:L('读数顺序为 (A, B, C, D, R)。终点 t = 1 的 P 坐标是 (A, B, C)/R；中途琥珀点沿图中的两段弧插值。','The tuple lists (A, B, C, D, R). At endpoint t = 1, P is (A, B, C)/R. During playback the amber point interpolates along the two displayed arcs.')};
@@ -377,7 +379,6 @@ function mount() {
       const pad=handle.offsetWidth/2+5;
       handle.style.left=kit.clamp(x,pad,w-pad)+'px';
       handle.style.top=kit.clamp(y,top+pad,bottom-pad)+'px';
-      // The focus is on the tube centreline. Allow for the collar radius (0.026).
       handle.dataset.occluded=String(sc.occluded(focus,0.02) || x<0 || x>w || y<top || y>bottom);
     }
   },[stage,title.parentNode,legend]);
