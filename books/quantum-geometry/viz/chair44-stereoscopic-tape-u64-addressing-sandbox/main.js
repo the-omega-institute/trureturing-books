@@ -289,6 +289,7 @@ function mathAudit() {
 const cardsData = {
   [tileId]: {
     title: ['ChairTile64 · 椅身与读写头', 'ChairTile64 · Body and head'],
+    plot: ['六十四位中的读写窗口','Read/write positions in the 64-bit word'],
     note: ['合拢四个位平面，再观察二进制读写头如何对准 42 号插口。', 'Fold the four bit planes and align the binary head with socket 42.'],
     phases: [['位平面', 'Bit planes'], ['露出插口', 'Expose socket'], ['接入读写头', 'Insert head']],
     model: ['琥珀环标出读写头的对准位置。立体折叠把平面编号映射到体素。', 'The amber ring tracks head alignment. Folding places the numbered planes into the voxel grid.'],
@@ -296,27 +297,31 @@ const cardsData = {
   },
   [lockId]: {
     title: ['鲁班锁 · 一榫七臂', 'Luban lock · Keystone and arms'],
+    plot: ['外臂与缺口一一对应','Each arm meets its own notch'],
     note: ['对照八叉树的共同中心点，观察紫色中心榫如何咬入七根外臂。', 'Compare the octree’s common center point with the violet keystone that bites into seven arms.'],
     phases: [['展开外臂', 'Explode arms'], ['向内对准', 'Align inward'], ['拼合中心榫', 'Seat keystone']],
     model: ['分解图表现相邻体素的几何咬合。真实材料的受力和装配需另行验证。', 'The exploded view depicts voxel interlocking. Material forces and assembly require separate validation.'],
-    still: 0.42
+    still: 0.21
   },
   [addressId]: {
     title: ['ChairAddr64 · 二十层', 'ChairAddr64 · Twenty levels'],
-    note: ['选择坐标并拖动时间轴。每一步取出或恢复一个 3 位槽。', 'Choose a coordinate and scrub to remove or restore a three-bit slot.'],
-    phases: [['根槽', 'Root slot'], ['下探层级', 'Descend levels'], ['回读坐标', 'Read back coordinate']],
+    plot: ['字头与二十个八进制槽','Header and twenty octal slots'],
+    note: ['射线穿过选定的子椅，每一层读取三位。', 'The ray follows the selected child, reading three bits per level.'],
+    phases: [['根槽', 'Root slot'], ['下探层级', 'Descend levels'], ['喉后缀', 'Throat suffix']],
     model: ['放大选中的子椅来展示层级。读数保留原始整数坐标和单字地址。', 'The view magnifies the selected sub-chair. The readouts retain the original integer coordinates and address word.'],
     still: 0.04
   },
   [peelId]: {
     title: ['4096 格 · 伸缩剥壳', '4,096 voxels · Shell peeler'],
-    note: ['逐次移除外壳并放大剩余角，直到留下八格二进制核心。', 'Peel away each shell and magnify its remaining corner until eight binary cells remain.'],
+    plot: ['二十层地址样本 · 字头与八进制槽','20-level sample address · header and octal slots'],
+    note: ['逐层剥开椅身，角落只剩八格。', 'Peel the shells to expose the last eight cells in the corner.'],
     phases: [['壳 3', 'Shell 3'], ['壳 2', 'Shell 2'], ['壳 1', 'Shell 1'], ['壳 0', 'Shell 0']],
     model: ['每次剥壳后重新取景。画面里的块大小随视图缩放，格数由解码器给出。', 'The camera reframes after each peel. The displayed scale changes while the decoder supplies the actual cell counts.'],
     still: 0.16
   },
   [booleanId]: {
     title: ['布尔核心 · 进位对照', 'Boolean core · Carry comparison'],
+    plot: ['逐位进位 · 从低位到高位','Ripple carry from low to high bits'],
     note: ['左侧逐位传递 +1，右侧在椅身沿单轴换槽。八格窗口展示布尔核心的大小。', 'Follow +1 along the tape and a single-axis slot change on the chair. The eight-cell window shows the size of the Boolean core.'],
     phases: [['初始地址', 'Initial addresses'], ['逐位进位', 'Ripple carry'], ['读取结果', 'Read result']],
     model: ['右侧比较坐标槽选择，左侧演示二进制加法。八格窗口与域不动点通过计数对应。', 'The chair shows coordinate slot selection while the tape runs binary addition. The eight-cell window matches the count of field fixed points.'],
@@ -343,106 +348,184 @@ const tuple = (point) => '(' + point.map(dec).join(', ') + ')';
 const tally = (actual, expected) => dec(actual) + ' / ' + dec(expected);
 const bits = (word) => word.toString(2).padStart(tapeWidth, '0');
 
+function headLift(t) {
+  return t < 0.62 ? smooth((t - 0.14) / 0.32) : 1 - smooth((t - 0.62) / 0.38);
+}
+
 function drawTile(view, t) {
   const size = 0.43;
+  const markerRadius = size * 0.47 * view.scene.unit / view.scene.lw;
   const fold = 1 - smooth(t * 3);
-  const insertion = t < 0.62 ? smooth((t - 0.14) / 0.32) : 1 - smooth((t - 0.62) / 0.38);
+  const insertion = headLift(t);
   const motion = (p) => add(cell(p, size), [(p[2] - 1.5) * 0.16 * fold, 0, (p[2] - 1.5) * 0.36 * fold]);
   for (const p of tile.body) {
     const role = indexOf(p) === tile.poleBit ? 'amber' : 'cyan';
-    view.box(role, motion(p), uniform(size * 0.94));
+    view.scene.bead(motion(p), { color: view.color(role), r: markerRadius });
+    view.box(role, motion(p), uniform(size * 0.91));
   }
   const socket = motion(tile.socket);
+  const lift = scale([0.08, 0.08, 0.91], insertion);
   for (const p of tile.head) {
-    view.box('magenta', add(motion(p), scale([0.22, 0.22, 0.55], insertion)), uniform(size * 0.94));
+    view.scene.bead(add(motion(p), lift), { color: view.color('magenta'), r: markerRadius });
+    view.box('magenta', add(motion(p), lift), uniform(size * 0.91));
   }
+  if (insertion > 0) view.scene.line([socket, add(socket, lift)], { color: view.color('amber'), dash: [4, 3], width: 2 });
   if (insertion > 0.15) view.wire(socket, uniform(size * 0.99), 'amber');
-  view.tag('pole', motion(tile.pole), 'bit ' + tile.poleBit, 'am', { dx: -28, dy: 14, occlude: false });
-  view.tag('socket', socket, 'bit ' + tile.socketBit, 'am', { dx: 28, dy: -10, occlude: false });
   return socket;
 }
 
-const lockCamera = [-2.36, 0.52];
+const lockCamera = [-1.94, 0.35];
 const comparisonCamera = [-2.36, 0.50];
 function across(x, yaw) {
   return [Math.cos(yaw) * x, -Math.sin(yaw) * x, 0];
 }
 
-function drawLock(view, t) {
-  const left = across(-0.95, lockCamera[0]);
-  const right = across(0.66, lockCamera[0]);
-  const spread = 1 - smooth(t);
-  const octreeSize = 0.52;
-  for (const digit of range(8)) {
-    const p = cell(octant(digit), octreeSize, left, 2);
-    view.box('dim', p, uniform(octreeSize * (1 - 0.12 * spread)));
+// Cull shared faces inside each piece. Preserve the notch and the seven separate mating faces.
+const normals = [[0,0,-1],[0,0,1],[0,-1,0],[0,1,0],[-1,0,0],[1,0,0]];
+function skin(points) {
+  const occupied = new Set(points.map(p => p.join()));
+  const vertices = [], faces = [];
+  for (const p of points) {
+    const base = vertices.length;
+    vertices.push(...corners.map(c => add(c,p)));
+    for (const [i, face] of boxFaces.entries()) {
+      if (!occupied.has(add(p,normals[i]).join())) faces.push(face.map(v => v + base));
+    }
   }
-  view.tag('octree', add(left, [0, 0, -0.83]), view.L('八叉树', 'Octree'), 'cy', { occlude: false });
-  if (spread > 0.22) view.scene.bead(left, { color: view.color('amber'), size: 5 });
+  return { vertices, faces };
+}
+const armSkins = tile.arms.map(arm => skin(arm.cells));
+const keySkin = skin(tile.keystone);
+const octantSkin = skin(cube(2));
+function piece(view, name, mesh, origin, size, role, alpha, edges = true) {
+  const vertices = mesh.vertices.map(p => add(origin, scale(p,size)));
+  view.scene.poly(name, { vertices, faces: mesh.faces }, {
+    color: view.color(role), alpha, edges: edges && view.color(role), id: name, pick: name.startsWith('layer-')
+  });
+}
 
-  const size = 0.33;
-  for (const { digit, cells } of tile.arms) {
-    const shift = scale(octant(digit).map((x) => 2 * x - 1), 0.23 * spread);
-    const role = digit & 1 ? 'cyan-light' : 'cyan';
-    for (const point of cells) view.box(role, add(cell(point, size, right), shift), uniform(size * 0.94));
+function drawLock(view, t) {
+  const spread = 1 - smooth(t);
+  const left = across(-1.55, view.scene.cam.yaw);
+  const right = across(0.57, view.scene.cam.yaw);
+  const size = 0.272;
+  const shift = i => scale(octant(i).map(x => 2*x-1), spread);
+  const center = add(right, uniform(-2 * size));
+  for (const i of range(8)) {
+    const p = add(cell(octant(i),0.36,left,2), scale(shift(i),0.15));
+    view.box('dim', p, uniform(0.36));
+    view.scene.line([p,left], { color: view.color('dim'), width: 1 });
   }
-  for (const point of tile.keystone) view.box('violet', cell(point, size, right), uniform(size * 0.94));
-  view.tag('lock', add(right, [0, 0, -1.05]), view.L('鲁班锁', 'Luban lock'), 'vi', { occlude: false });
-  return cell(tile.socket, size, right);
+  view.scene.bead(left, { color: view.color('ink'), r: 5 });
+  view.tag('octree', add(left,[0,0,-1.24]), '0D', 'cy', { occlude: false });
+  for (const {digit, notch} of tile.arms) {
+    const offset = scale(shift(digit),0.56);
+    piece(view, 'arm-' + digit, armSkins[digit], add(center,offset), size, 'cyan', 0.19);
+    const missing = add(scale(octant(digit),2),octant(notch));
+    const key = cell(missing,size,right);
+    if (spread > 0.03) {
+      const destination = add(key,offset);
+      view.scene.line([key,destination], { color: view.color('magenta'), width: 2, dash: [4,3] });
+      view.scene.bead(destination, { color: view.color('magenta'), r: 3 });
+    }
+    view.scene.bead(key, { color: view.color('violet'), r: 4 });
+  }
+  piece(view,'keystone',keySkin,center,size,'violet',0.62);
+  return add(cell(tile.arms[2].cells[0],size,right),scale(shift(2),0.56));
+}
+
+
+const tileCells = cube(4);
+function screenUp({ yaw, pitch }) {
+  return [Math.sin(yaw) * Math.sin(pitch), Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch)];
 }
 
 function drawAddress(view, sample, level) {
-  const { trace, point } = sample;
+  const { trace, point, digits } = sample;
+  const yaw = view.scene.cam.yaw;
+  const up = screenUp(view.scene.cam);
+  // Spatial steps use their local offsets. Suffix steps keep the leaf and show the encoded slots.
+  const stations = digits.map((digit, i) => {
+    const entry = trace[i];
+    const offset = entry ? entry.offset[0] / entry.side : octant(digit)[0] / 2;
+    return add(across(-1.07 + 0.25 * offset, yaw), scale(up, 1.1 - i * 0.115));
+  });
+  if (trace.length > 1) view.scene.line(stations.slice(0, trace.length), { color: view.color('cyan'), width: 2 });
+  if (trace.length < LEVELS) view.scene.line(stations.slice(trace.length - 1), {
+    color: view.color('violet'), dash: [4, 3], width: 2
+  });
+  for (const [i,p] of stations.entries()) view.scene.bead(p, {
+    color: view.color(i === level ? 'amber' : i < trace.length ? 'cyan' : 'violet'), r: i === level ? 5 : 2.4
+  });
+  const connect = p => {
+    view.scene.line([stations[level], p], { color: view.color('amber'), dash: [5, 4], width: 1.5 });
+    return p;
+  };
   const entry = trace[Math.min(level, trace.length - 1)];
   const { side, origin, digit, orientation, offset } = entry;
   if (side === 2) {
     for (const d of range(8)) {
       if (d === orientation && trace.length > 1) continue;
       const role = d === digit ? 'amber' : 'cyan';
-      view.box(role, cell(octant(d), 0.84, [0, 0, 0], 2), uniform(0.79));
+      const bits = octant(d);
+      view.box(role, cell(bits, 0.84, [0, 0, 0], 2), uniform(0.76), add(origin, bits));
     }
-    return cell(octant(digit), 0.84, [0, 0, 0], 2);
+    return connect(cell(octant(digit), 0.84, [0, 0, 0], 2));
   }
   const size = 0.405;
   const renderTile = 4;
-  for (const v of cube(renderTile)) {
+  for (const v of tileCells) {
     const parentOctant = digitOf(v.map((x) => x >> 1));
     if (parentOctant === orientation) continue;
     const inKeystone = v.every((x) => x === 1 || x === 2);
     const slot = inKeystone ? orientation : parentOctant;
     const role = slot === digit ? 'amber' : inKeystone ? 'violet' : parentOctant & 1 ? 'cyan-light' : 'cyan';
-    view.box(role, cell(v, size), uniform(size * 0.94));
+    view.box(role, cell(v, size), uniform(size * 0.9), add(origin, scale(v, side / renderTile)));
   }
   const marker = point.map((x, axis) => ((x - origin[axis] + 0.5) / side - 0.5) * renderTile * size);
   const selectedCenter = offset.map((x) => (x / side - 0.25) * renderTile * size);
   view.wire(selectedCenter, uniform(size * 2), 'amber');
-  return marker;
+  view.scene.line([selectedCenter, marker], { color: view.color('ink'), width: 2 });
+  view.scene.bead(marker, { color: view.color('amber'), r: 5 });
+  return connect(marker);
 }
 
-// Each 2×2×2 display block belongs to one decoded shell.
-const peelBlocks = peel.byShell.map((points) => points.filter((p) => p.every((x) => (x & 1) === 0)));
-const shellColors = ['magenta', 'violet', 'cyan-light', 'cyan'];
-
+// The three successive octant cuts are at 8, 12 and 14 in the original lattice.
+const shellSkins = peel.byShell.map((points, shell) => {
+  const step = 1 << shell;
+  return skin(points.filter(p => p.every(x => x % step === 0)).map(p => p.map(x => x / step)));
+});
+// Recursively place each level-2 chair in the oriented sub-chair, never in its notch.
+const chairSkins = range(8).map(d => skin(tile.body.map(p => p.map((x,k) => octant(d)[k] ? x : 3 - x))));
+function splitChairs(base, side, orientation) {
+  if (side === 4) return [{base, orientation}];
+  return range(8).flatMap(d => splitChairs(add(base,childOrigin(orientation,d,side)),side/2,stepOrient(orientation,d)));
+}
+const shellChairs = range(4).map(i => i ? splitChairs(uniform(peel.side - (2 << i)),2 << i,CORNER) : []);
+const shellExamples = peel.byShell.map(points => decodeChairAddr64(encodeChairAddr64(
+  points[0].map(x => x + (1 << LEVELS) - peel.side))));
+const shellColors = ['magenta','violet','blue','cyan'];
 function drawPeeler(view, phase) {
   const outer = 3 - phase;
-  const remainingSide = 2 << outer;
-  const first = peel.side - remainingSide;
-  const unit = 1.74 / remainingSide;
-  if (outer === 0) {
-    for (const point of peel.byShell[0]) {
-      view.box('magenta', cell(point.map((x) => x - first), unit, [0, 0, 0], remainingSide), uniform(unit * 0.94));
+  const size = 1.62 / (2 << outer);
+  const origin = uniform(-size * (peel.side - (1 << outer)));
+  for (let i = outer; i >= 1; i--) {
+    const side = size * (1 << i);
+    piece(view,'layer-' + i,shellSkins[i],origin,side,shellColors[i],0.14 + 0.06 * (outer-i));
+    // Show the subdivision into 4³, 2³ and 1 copies of the same 56-cell chair.
+    for (const {base, orientation} of shellChairs[i]) {
+      const mesh = chairSkins[orientation];
+      piece(view,'chair-' + i + '-' + base.join('-'),mesh,add(origin,scale(base,size)),size,shellColors[i],0.045,false);
+      const pole = add(base,octant(orientation).map(x => 2.5 - x));
+      view.scene.bead(add(origin,scale(pole,size)), { color: view.color(shellColors[i]), r: size * view.scene.unit * 0.21 });
     }
-  } else {
-    for (let shell = 0; shell <= outer; shell++) {
-      for (const start of peelBlocks[shell]) {
-        const center = start.map((x) => (x + 1 - first - remainingSide / 2) * unit);
-        view.box(shell === outer ? 'cyan' : shellColors[shell], center, uniform(unit * 1.92));
-      }
-    }
-    const notchCenter = uniform(remainingSide * unit / 4);
-    view.wire(notchCenter, uniform(remainingSide * unit / 2), 'magenta');
   }
-  return uniform((remainingSide / 2 - 0.5) * unit);
+  for (const p of peel.byShell[0]) {
+    const pos = add(origin,scale(add(p,uniform(0.5)),size));
+    view.scene.bead(pos,{ color: view.color('magenta'), r: size * view.scene.unit * 0.42 });
+  }
+  piece(view,'layer-0',octantSkin,add(origin,uniform(14 * size)),size,'magenta',0.15);
+  return [0.8, -0.8, 0.8];
 }
 
 function carryStepsShown(t) {
@@ -450,18 +533,21 @@ function carryStepsShown(t) {
 }
 
 function drawBoolean(view, t) {
-  const left = across(-0.97, comparisonCamera[0]);
-  const right = across(0.57, comparisonCamera[0]);
+  const { cam: { yaw }, unit } = view.scene;
+  const left = across(-0.97, yaw);
+  const right = across(0.57, yaw);
+  // Keep the one-dimensional tape facing the reader as the chair turns.
+  const up = screenUp(view.scene.cam);
+  const spacing = Math.max(0.22, 24 / unit);
   const shownSteps = carryStepsShown(t);
   for (const step of ripple.steps) {
     const changed = step.position < shownSteps;
     const current = step.position === shownSteps - 1;
     const value = changed ? step.output : step.input;
-    const p = add(left, [0, 0, (step.position - 3.5) * 0.22]);
+    const p = add(left, scale(up, (step.position - (tapeWidth - 1) / 2) * spacing));
     view.box(current ? 'amber' : value ? 'cyan' : 'dim', p, [0.50, 0.45, 0.195]);
-    view.tag('tape-' + step.position, add(p, [0.27, 0.24, 0]), String(value), current ? 'am' : 'cy', { occlude: false });
+    view.tag('tape-' + step.position, p, String(value), current ? 'am' : 'cy', { occlude: false });
   }
-  view.tag('tape', add(left, [0, 0.62, -1.02]), '1D + 1', 'cy', { occlude: false });
 
   const size = 0.34;
   const chosen = localAddress[t < 0.5 ? 'from' : 'to'];
@@ -470,10 +556,47 @@ function drawBoolean(view, t) {
     view.box(role, cell(point, size, right), uniform(size * 0.94));
   }
   for (const point of boolean.fixed) {
-    view.box('magenta', cell(point.map((x) => x + 2), size, right), uniform(size * 0.90));
+    view.box('magenta', add(cell(point.map((x) => x + 2), size, right), [0, 0, 0.42]), uniform(size * 0.90));
   }
-  view.tag('chair', add(right, [0, 0, -1.00]), 'ChairTile64', 'cy', { occlude: false });
   return cell(chosen, size, right);
+}
+
+function summary(id, sample, level, phase, L) {
+  if (id === tileId) return [
+    [L('椅身与读写头', 'Body and head'), tile.bodyCount + ' + ' + tile.headCount + ' = ' + countBits(tile.union)],
+    [L('内极与插槽', 'Inner pole to socket'), tile.poleBit + ' → ' + tile.socketBit],
+    [L('插槽坐标', 'Socket coordinates'), tuple(tile.socket)],
+    [L('共用的位数', 'Overlapping bits'), countBits(tile.intersections)]
+  ];
+  if (id === lockId) return [
+    [L('中心榫与外臂', 'Keystone and arms'), '1 + ' + tile.arms.length + ' = ' + (1 + tile.arms.length)],
+    [L('每臂让出一格', 'One notch per arm'), tile.keystone.length + L(' 个咬合点',' contacts')],
+    [L('八叉树共同交点', 'Octree intersection'), '0D · ' + tuple(uniform(2))],
+    [L('八把子椅', 'Eight sub-chairs'), (1 + tile.arms.length) + ' × ' + tile.keystone.length + ' = ' + tile.bodyCount],
+    [L('中心空出的插槽', 'Empty socket'), 'bit ' + tile.socketBit]
+  ];
+  if (id === addressId) return [
+    [L('当前层', 'Current level'), (level + 1) + ' / ' + LEVELS],
+    [L('八进制槽', 'Octal slot'), sample.digits[level]],
+    [L('手性变化', 'Orientation step'), sample.orientations.slice(level,level+2).join(' → ')],
+    [L('解码坐标', 'Decoded point'), tuple(sample.decoded)],
+    [L('字头与路径', 'Header and path'), (64 - Number(PATH_BITS)) + ' + ' + LEVELS + ' × ' + Number(PATH_BITS) / LEVELS + ' = 64']
+  ];
+  if (id === peelId) return [
+    [L('二进制核占比', 'Binary core share'), peel.shellCounts[0] + ' / ' + peel.total + ' ≈ ' +
+      (100 * peel.shellCounts[0] / peel.total).toFixed(3) + '%'],
+    [L('本层格数', 'Cells in focus'), dec(peel.shellCounts[3-phase])],
+    [L('各壳与核心', 'Shells and core'), peel.shellCounts.toReversed().join(' + ')],
+    [L('非二进制椅身', 'Chair body'), peel.chairs + ' × ' + tile.bodyCount + ' = ' + peel.bulk],
+    [L('核心位置', 'Core location'), '[' + (peel.side - Math.cbrt(peel.shellCounts[0])) + ', ' + peel.side + ')³']
+  ];
+  return [
+    [L('不动点占比', 'Fixed point share'), '1 / ' + boolean.ratio],
+    [L('每轴可选的值', 'Choices per axis'), boolean.roots.join(', ')],
+    [L('三轴组合', 'Triples'), boolean.roots.length + '³ = ' + boolean.fixed.length],
+    [L('纸带翻转位数', 'Bit flips on the tape'), ripple.steps.filter(s => s.input !== s.output).length],
+    [L('沿单轴换槽', 'Single-axis change'), localAddress.fromBit + ' → ' + localAddress.toBit]
+  ];
 }
 
 function readouts(id, sample, level, phase, L) {
@@ -544,11 +667,11 @@ const cameras = {
   [booleanId]: comparisonCamera
 };
 const legends = {
-  [tileId]: ['青：椅身 · 品红：读写头', 'Cyan body · Magenta read/write head'],
+  [tileId]: ['青色椅身 · 品红读写头 · 插口 42', 'Cyan body · magenta head · socket 42'],
   [lockId]: ['紫：中心榫 · 青：外臂', 'Violet keystone · Cyan arms'],
-  [addressId]: ['琥珀：当前槽 · 紫：中心榫', 'Amber current slot · Violet keystone'],
-  [peelId]: ['青：外壳 · 品红：核心', 'Cyan outer shell · Magenta core'],
-  [booleanId]: ['琥珀：当前位 · 品红：八格窗口', 'Amber current bit · Magenta eight-cell window']
+  [addressId]: ['琥珀：当前槽 · 紫色虚线：喉后缀', 'Amber current slot · Dashed violet throat suffix'],
+  [peelId]: ['角区逐层放大 · 品红八格核心', 'Magnified corner · magenta eight-cell core'],
+  [booleanId]: ['1D + 1 · 琥珀：当前位 · 品红：八格窗口', '1D + 1 · Amber current bit · Magenta eight-cell window']
 };
 
 function mount() {
@@ -556,12 +679,19 @@ function mount() {
   const { kit, L } = TRV;
   const $ = (id) => document.getElementById(id);
   const state = { preset: tileId, t: 0, sample: 0, lens: 'num', expanded: false };
+  let transition;
+  let initialized = false;
   const stage = $('stage');
   const handle = $('stageHandle');
   const scrub = $('scrubHandle');
   const sampleSelect = $('sample');
-  const scene = kit.solid(stage, { canvas: $('cv'), radius: 0.32, cy: 0.52, wheel: false, onChange: () => paint() });
+  const camera = { canvas: $('cv'), wheel: false, onChange: () => paint() };
+  const scene = kit.solid(stage, camera);
+  let picked;
+  const address = () => witnesses[state.sample] ?? picked;
+  let displayed;
   const phase = () => {
+    if (state.preset === addressId) return level() === 0 ? 0 : level() < address().trace.length ? 1 : 2;
     if (state.preset === booleanId) {
       const shown = carryStepsShown(state.t);
       if (shown === 0) return 0;
@@ -571,14 +701,76 @@ function mount() {
   };
   const level = () => Math.min(LEVELS - 1, Math.floor(state.t * LEVELS));
 
-  let fit = 1;
+  function rows(id, data) {
+    $(id).replaceChildren(...data.map(([label, value], i) => {
+      const row = document.createElement('div');
+      if (id === 'readouts' && i === 0) row.className = 'key';
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = value;
+      row.append(dt, dd);
+      return row;
+    }));
+  }
+  function plot(preset,t) {
+    const cv = $('trace');
+    if (!cv.clientWidth) return;
+    const g = kit.plot(cv, { x: [0,1], y: [0,1], pad: [2,2,5,5] });
+    const color = role => TRV.css('--tr-' + role) || TRV.palette[role];
+    if (preset === addressId || preset === peelId) {
+      const sample = preset === peelId ? shellExamples[3-phase()] : address();
+      const word = (BigInt(sample.header) << PATH_BITS) | sample.path;
+      const active = preset === addressId ? level() : sample.trace.length - 1;
+      const x = bit => bit / 64;
+      for (let i = 0; i < 64; i++) {
+        const on = Number(word >> BigInt(63-i) & 1n);
+        const slot = Math.floor((i-4) / 3);
+        const ink = color(slot < 0 ? 'violet' : slot === active ? 'amber' : 'cyan');
+        const gap = i >= 4 && (i - 4) % 3 === 0 ? 0.32 : 0.09;
+        const a = x(i + gap), b = x(i + 0.90);
+        g.poly([[a,0.43],[b,0.43],[b,1],[a,1]], ink, { alpha: on ? 0.95 : 0.19 });
+      }
+      const opts = { align: 'center', size: 11 };
+      g.text(x(2),0.16,sample.header.toString(16).toUpperCase(),color('violet'),opts);
+      sample.digits.forEach((digit,i) => g.text(x(5.5 + 3*i),0.16,String(digit),color(i === active ? 'amber' : 'ink'),opts));
+    } else if (preset === lockId) {
+      for (const {digit,notch} of tile.arms) {
+        const x = (digit + 0.5) / tile.arms.length;
+        const y = 0.62 + (1 - smooth(t)) * 0.35;
+        g.line([[x,0.46],[x,y]],color('magenta'),{ width: 2 });
+        g.dot(x,y,color('cyan'),4);
+        g.dot(x,0.46,color('violet'),4);
+        g.text(x,0.14,digit + '→' + notch,color('ink'),{ align: 'center' });
+      }
+    } else {
+      const count = preset === tileId ? 64 : tapeWidth;
+      for (let i = 0; i < count; i++) {
+        const x = (i + 0.5) / count;
+        const step = ripple.steps[i];
+        const active = preset === tileId ? i === tile.socketBit : i === carryStepsShown(t)-1;
+        const head = preset === tileId ? Boolean(tile.headMask & (1n << BigInt(i))) :
+          (i < carryStepsShown(t) ? step.output : step.input);
+        const y = head ? 0.88 : 0.28;
+        g.line([[x,0.06],[x,y]],color(active ? 'amber' : head ? 'magenta' : 'cyan'),
+          { width: Math.min(16,cv.clientWidth / count * 0.7) });
+      }
+    }
+  }
   const paint = kit.painter(() => {
-    const aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
-    const comparison = state.preset === lockId || state.preset === booleanId;
-    const nextFit = clamp(Math.sqrt(Math.max(aspect, 1 / aspect) / 1.3), 1, 1.68) * (comparison ? 0.83 : 1);
-    scene.cam.zoom *= nextFit / fit;
-    fit = nextFit;
-
+    const { preset, t } = state;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const inset = TRV.thumbMode ? 30 : w < 1.65 * h ? 63 : 16;
+    const fold = 1 - smooth(t * 3);
+    const spread = 1 - smooth(t);
+    // World spans include the separated pieces, even before the first fold.
+    const [dx, dy, rise] = preset === tileId ? [2.76 + fold * 0.45, 3.15 + fold * 0.85, 0.34 * headLift(t)] :
+      preset === lockId ? [4.7, 2.78 + 1.08 * spread, 0] :
+      preset === booleanId ? [3.25, 2.79, 0.10] :
+      preset === peelId ? [2.37, 2.99, 0] : [2.45, 2.89, 0];
+    const unit = Math.min((w - 24) / dx, Math.max(80, h - inset * 2) / dy);
+    camera.radius = unit / Math.min(w, h);
+    camera.cy = 0.5 + rise * Math.cos(scene.cam.pitch) * unit / h;
     scene.begin();
     const palette = getComputedStyle(document.documentElement);
     const color = (role) => palette.getPropertyValue('--tr-' + role).trim() || TRV.palette[role];
@@ -593,9 +785,15 @@ function mount() {
       return 'rgb(' + channels.join(', ') + ')';
     };
     const meshes = new Map();
+    const targets = new Map();
+    const frame = { preset, targets, level: level(), phase: phase() };
     const view = {
       scene, L, color,
-      box(role, center, size) {
+      box(role, center, size, target) {
+        if (target) {
+          if (!targets.has(role)) targets.set(role, []);
+          targets.get(role).push(target);
+        }
         if (!meshes.has(role)) meshes.set(role, { vertices: [], faces: [] });
         const mesh = meshes.get(role);
         const offset = mesh.vertices.length;
@@ -611,54 +809,79 @@ function mount() {
       }
     };
 
-    const { preset, t, sample } = state;
     let marker;
     switch (preset) {
       case tileId: marker = drawTile(view, t); break;
       case lockId: marker = drawLock(view, t); break;
-      case addressId: marker = drawAddress(view, witnesses[sample], level()); break;
-      case peelId: marker = drawPeeler(view, phase()); break;
+      case addressId: marker = drawAddress(view, address(), frame.level); break;
+      case peelId: marker = drawPeeler(view, frame.phase); break;
       case booleanId: marker = drawBoolean(view, t); break;
     }
     for (const [role, mesh] of meshes) {
-      scene.poly(role, mesh, { edges: false, color: role === 'cyan-light' ? cyanShade() : color(role) });
+      const alpha = preset === tileId ? 0.06 : role === 'amber' ? 0.68 : role === 'dim' ? 0.16 : role === 'magenta' ? 0.36 :
+        preset === peelId ? 0.40 : role === 'violet' ? 0.32 : 0.13;
+      const ink = role === 'cyan-light' ? cyanShade() : color(role);
+      scene.poly(role, mesh, { alpha, edges: role === 'dim' ? ink : false, color: ink, pick: preset === addressId });
     }
     scene.end();
+    displayed = frame;
+    plot(preset,t);
+    updateReadouts();
     const [x, y] = scene.p(marker);
     scrub.style.left = clamp(x, 17, scene.W - 17) + 'px';
     scrub.style.top = clamp(y, 54, scene.H - 50) + 'px';
-  }, [stage]);
+  }, [stage, $('trace')]);
 
   let lastReadout;
   function updateReadouts() {
     const step = state.preset === addressId ? level() : phase();
-    const current = [state.preset, state.sample, step, TRV.lang()].join('/');
+    // Native selection may change and be rewound before this frame.
+    if (state.preset === peelId && $('shell').selectedIndex !== step) $('shell').selectedIndex = step;
+    const current = [state.preset, address().word, step, phase(), TRV.lang()].join('/');
     if (current === lastReadout) return;
     lastReadout = current;
 
     let caption = L(...cardsData[state.preset].phases[phase()]);
     if (state.preset === addressId) {
       caption = L('层级 ', 'Level ') + (level() + 1) + ' / ' + LEVELS;
-      if (level() >= witnesses[state.sample].trace.length) caption += ' · ' + L('喉后缀', 'Throat suffix');
+      if (level() >= address().trace.length) caption += ' · ' + L('喉后缀', 'Throat suffix');
     }
     if (state.preset === peelId) caption += ' · ' + dec(peel.shellCounts[3 - phase()]);
     $('stageSub').textContent = caption;
     for (const [i, node] of Array.from($('phases').children).entries()) node.classList.toggle('current', i === phase());
-    const rows = readouts(state.preset, witnesses[state.sample], level(), phase(), L);
-    $('readouts').replaceChildren(...rows.map(([label, value]) => {
-      const row = document.createElement('div');
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = label;
-      dd.textContent = value;
-      row.append(dt, dd);
-      return row;
-    }));
+    const fact = $('stageFact');
+    if (state.preset === addressId) {
+      const digits = address().digits.join('');
+      const digit = document.createElement('mark');
+      digit.textContent = digits[step];
+      fact.replaceChildren('0o ' + digits.slice(0, step), digit, digits.slice(step + 1));
+    } else if (state.preset === peelId) {
+      const counts = peel.shellCounts.toReversed().map(String);
+      const currentShell = document.createElement('mark');
+      currentShell.textContent = counts[step];
+      fact.replaceChildren(peel.total + ' = ', ...counts.flatMap((n, i) => [i ? ' + ' : '', step === i ? currentShell : n]));
+    } else {
+      const pieces = tile.arms.length + 1;
+      fact.textContent = state.preset === tileId ? 'bit ' + tile.poleBit + ' → ' + tile.socketBit +
+        '  ·  ' + tile.bodyCount + ' + ' + tile.headCount + ' = ' + countBits(tile.union) :
+        state.preset === lockId ? '1 + ' + tile.arms.length + ' = ' + pieces + '  ·  ' + pieces +
+          ' × ' + tile.keystone.length + ' = ' + tile.bodyCount :
+          boolean.fixed.length + ' / ' + boolean.total + ' = 1/' + boolean.ratio;
+    }
+    rows('ledger',readouts(state.preset, address(), level(), phase(), L));
+    rows('readouts',summary(state.preset, address(), level(), phase(), L));
   }
 
   function updateContent() {
     const data = cardsData[state.preset];
+    stage.toggleAttribute('data-address', state.preset === addressId);
     $('stageTitle').textContent = L(...data.title);
+    $('plotTitle').textContent = L(...data.plot);
+    $('shell').hidden = state.preset !== peelId;
+    if (!$('shell').hidden) {
+      $('shell').replaceChildren(...peel.shellCounts.toReversed().map((n,i) =>
+        new Option((i === 3 ? L('核','Core') : L('壳','Shell') + ' ' + (3-i)) + ' · ' + n, i)));
+    }
     $('legend').textContent = L(...legends[state.preset]);
     $('model').hidden = state.lens !== 'model';
     $('modelNote').textContent = L(...data.model);
@@ -669,22 +892,30 @@ function mount() {
     }));
     sampleSelect.hidden = state.preset !== addressId;
     if (!sampleSelect.hidden) {
-      sampleSelect.replaceChildren(...witnesses.map(({ name }, i) => new Option(L(...name), i)));
+      const choices = picked ? [...witnesses, picked] : witnesses;
+      sampleSelect.replaceChildren(...choices.map(({ name }, i) => new Option(L(...name), i)));
       sampleSelect.value = state.sample;
     }
     lastReadout = undefined;
-    updateReadouts();
     scene.refresh();
   }
 
+  function stopTransition() {
+    if (!transition) return;
+    transition.cancel();
+    transition = null;
+    const [yaw, pitch] = cameras[state.preset];
+    Object.assign(scene.cam, { yaw, pitch, zoom: 1 });
+    scene.refresh();
+  }
   const clock = kit.clock({
     range: $('lam'), play: $('play'), label: $('tau'), rate: 0.16, step: 0.05,
     format: (t) => 'λ ' + Math.round(t * 100) + '%',
     onChange(t) {
+      stopTransition();
       const previousPhase = phase();
       const previousLevel = level();
       state.t = t;
-      updateReadouts();
       if (state.preset === peelId && phase() === previousPhase) return;
       if (state.preset === addressId && level() === previousLevel) return;
       scene.refresh();
@@ -697,13 +928,30 @@ function mount() {
     noteEl: $('presetNote'),
     tour: $('tour'),
     onPick(id) {
+      stopTransition();
       clock.pause();
       state.preset = id;
       const [yaw, pitch] = cameras[id];
-      Object.assign(scene.cam, { yaw, pitch, zoom: 1 });
-      fit = 1;
-      clock.set(cards.still(id));
+      const still = cards.still(id);
+      const animate = initialized && !TRV.still && !TRV.reduceMotion;
+      const fromPitch = scene.cam.pitch;
+      const yawDelta = scene.cam.yaw - yaw;
+      const fromYaw = yaw + Math.atan2(Math.sin(yawDelta), Math.cos(yawDelta));
+      Object.assign(scene.cam, animate ? { yaw: fromYaw, pitch: fromPitch, zoom: 0.84 } : { yaw, pitch, zoom: 1 });
+      clock.set(animate ? 0 : still);
       updateContent();
+      if (animate) {
+        transition = kit.tween(1000, (amount) => {
+          state.t = still * amount;
+          clock.set(state.t, true);
+          Object.assign(scene.cam, {
+            yaw: yaw + (fromYaw - yaw) * (1 - amount),
+            pitch: pitch + (fromPitch - pitch) * (1 - amount),
+            zoom: 0.84 + 0.16 * amount
+          });
+          scene.refresh();
+        }, () => { transition = null; });
+      }
     }
   });
 
@@ -716,29 +964,62 @@ function mount() {
     clock.set(t);
   }
   function setSample(index) {
-    if (!Number.isInteger(index) || !witnesses[index]) return;
+    if (!Number.isInteger(index) || !(witnesses[index] || (picked && index === witnesses.length))) return;
+    stopTransition();
     state.sample = index;
     sampleSelect.value = index;
-    updateReadouts();
     scene.refresh();
   }
+  // The renderer batches boxes by material. Each six consecutive faces name one displayed cell.
+  let tap;
+  stage.addEventListener('pointerdown', (event) => {
+    stopTransition();
+    tap = [addressId,peelId].includes(state.preset) && event.isPrimary && event.button === 0 &&
+      !event.target.closest('button, select') ? { x: event.clientX, y: event.clientY, id: event.pointerId } : null;
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (tap && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 5) tap = null;
+  });
+  stage.addEventListener('pointercancel', () => { tap = null; });
+  stage.addEventListener('pointerup', (event) => {
+    if (!tap || tap.id !== event.pointerId) return;
+    tap = null;
+    const frame = displayed;
+    if (!frame || frame.preset !== state.preset) return;
+    const hit = scene.hit(event);
+    if (state.preset === peelId) {
+      if (hit && /^layer-[0-3]$/.test(hit.id)) {
+        const depth = 3 - Number(hit.id.at(-1));
+        setTime(Math.min(3,depth === frame.phase ? depth + 1 : depth) / 4);
+      }
+      return;
+    }
+    if (state.preset !== addressId) return;
+    const point = hit && frame.targets.get(hit.id)?.[Math.floor(hit.face / boxFaces.length)];
+    if (!point) return;
+    const word = encodeChairAddr64(point);
+    const { point: decoded, ...path } = decodeChairAddr64(word);
+    picked = { name: ['选中体素', 'Picked voxel'], point, word, decoded, ...path };
+    state.sample = witnesses.length;
+    setTime(frame.level / LEVELS);
+    updateContent();
+  });
+
   function setLens(lens) {
     if (lens !== 'num' && lens !== 'model') return;
+    stopTransition();
     state.lens = lens;
     lenses.set(lens, true);
     $('model').hidden = lens !== 'model';
   }
-  function setPalette(palette) {
-    if (palette !== 'screen' && palette !== 'paper') return;
-    document.documentElement.dataset.trPalette = palette;
-    scene.refresh();
-  }
+  $('shell').addEventListener('change', () => setTime(Number($('shell').value) / 4));
 
   const lenses = kit.chips($('lenses'), 'lens', setLens);
   sampleSelect.addEventListener('change', () => setSample(Number(sampleSelect.value)));
   $('rew').addEventListener('click', () => setTime(0));
 
   function setExpanded(expanded) {
+    stopTransition();
     state.expanded = expanded;
     stage.classList.toggle('is-expanded', expanded);
     handle.setAttribute('aria-expanded', String(expanded));
@@ -748,13 +1029,11 @@ function mount() {
   }
 
   handle.addEventListener('click', () => setExpanded(!state.expanded));
-  for (const control of [handle, scrub]) {
-    control.addEventListener('keydown', (e) => {
-      if (e.key !== ' ' && e.code !== 'Space') return;
-      e.preventDefault();
-      if (!e.repeat) clock.toggle();
-    });
-  }
+  scrub.addEventListener('keydown', (e) => {
+    if (e.key !== ' ' && e.code !== 'Space') return;
+    e.preventDefault();
+    if (!e.repeat) clock.toggle();
+  });
 
   let drag;
   scrub.addEventListener('pointerdown', (e) => {
@@ -762,6 +1041,7 @@ function mount() {
     e.stopPropagation();
     scrub.focus({ preventScroll: true });
     scrub.setPointerCapture(e.pointerId);
+    stopTransition();
     clock.pause();
     drag = { x: e.clientX, t: state.t, width: stage.clientWidth };
   });
@@ -771,7 +1051,11 @@ function mount() {
   scrub.addEventListener('lostpointercapture', () => { drag = undefined; });
 
   const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
-  $('infoBtn').addEventListener('click', () => clock.pause());
+  function pause() {
+    stopTransition();
+    clock.pause();
+  }
+  $('infoBtn').addEventListener('click', pause);
   $('drawer').addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
     const controls = Array.from($('drawer').querySelectorAll('button, a[href]')).filter((el) => el.getClientRects().length);
@@ -786,15 +1070,16 @@ function mount() {
       handle.focus({ preventScroll: true });
     }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   TRV.onLang(() => {
+    stopTransition();
     updateContent();
     handle.setAttribute('aria-label', state.expanded ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
   });
 
   if (TRV.still) stage.classList.add('still');
-  if (new URLSearchParams(location.search).get('palette') === 'paper') setPalette('paper');
   setPreset(cards.initial(tileId));
+  initialized = true;
   TRV.hudFit();
 
   window.__VIZ_API__ = Object.freeze({
@@ -804,7 +1089,7 @@ function mount() {
     getLeanGids: () => Array.from($('drawer').querySelectorAll('[data-lean-gid]'), (link) => ({
       gid: link.dataset.leanGid, axiomFree: Boolean(link.closest('[data-axiom-free]'))
     })),
-    setPreset, setTime, setSample, setLens, setPalette, setLang: TRV.setLang,
+    setPreset, setTime, setSample, setLens, setLang: TRV.setLang,
     renderNow() { scene.refresh(); paint.now(); }
   });
   window.TRV_THUMB = () => { setPreset(cards.initial(tileId)); paint.now(); };

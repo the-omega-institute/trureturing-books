@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { resolveBook, vizCitations } from '../../../../tools/node/viz-common.mjs';
-import { cjkLeftovers, overflowX, session, settle, solidPixels, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
+import { cjkLeftovers, overflowX, session, openStill, settle, solidPixels, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'oksg-orthogonal-klein-spacetime-geometry-sandbox';
@@ -25,7 +25,7 @@ page.setDefaultTimeout(10000);
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   'got ' + JSON.stringify(actual) + ', expected ' + JSON.stringify(expected));
 const state = () => page.evaluate(() => window.__VIZ_API__.getState());
-const readouts = () => page.locator('#readouts dd').allTextContents();
+const readouts = () => page.locator('#ledger dd').allTextContents();
 const choose = (attribute, value) => page.locator('[data-' + attribute + '="' + value + '"]').click();
 const active = () => page.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset');
 const external = new Set();
@@ -109,7 +109,7 @@ async function mathematics() {
     [16, [1, 0], 42, [21, 22, 25, 26, 37, 38, 41, 42], []]);
 }
 
-async function exactReadouts(label, index, lang) {
+async function exactReadouts(label, index, lang, { narrowFigure = false } = {}) {
   const rows = await readouts();
   const expected = [
     ['d > 0: C(d,2) = d ⇔ d = 3',
@@ -144,14 +144,34 @@ async function exactReadouts(label, index, lang) {
     const row = await page.locator('#dualityNote').textContent();
     if (lang === 'en') equal(label + ' duality ' + title, row, 'OKSG · ' + geometry + '\nOQRC · ' + computation);
     else check(label + ' Chinese duality tier ' + i, /^OKSG · .+\nOQRC · .+$/u.test(row) && /[㐀-鿿]/u.test(row), row);
-    check(label + ' duality stage legend ' + i, /^MODEL · .+ ↔ .+$/u.test(await page.locator('#legend').textContent()));
+    check(label + ' shows both sides of tier ' + i + ' on the stage', await page.locator('#stageDuality').isVisible());
+    equal(label + ' marks the correspondence as a model', await page.locator('#stageDuality > b:visible').innerText(), 'MODEL');
+    check(label + ' uses neutral model text', await page.locator('#stageDuality > b').evaluate(el =>
+      getComputedStyle(el).color === getComputedStyle(el.parentElement).color));
+    equal(label + ' stage duality ' + i, await page.locator('#stageDuality span').allTextContents(),
+      lang === 'en' ? [geometry, computation] : row.split('\n').map(text => text.slice(text.indexOf(' · ') + 3)));
+    check(label + ' duality legend remains visible ' + i, await page.locator('#legend').isVisible());
+    if (narrowFigure) await checkNarrowTier(label, i);
     equal(label + ' duality stays outside the NUM ledger', await readouts(), expected);
   }
 }
 
 async function keyboard(label, target) {
   await page.locator('#rew').click();
+  await settle(page);
   await target.focus();
+  const focus = await target.evaluate(control => [
+    document.activeElement === control, Boolean(control.getClientRects().length), document.querySelector('#lam').value
+  ]);
+  equal(label + ' keyboard target is visible and focused at zero', focus, [true, true, '0']);
+  if (await target.getAttribute('id') === 'scrubHandle') {
+    check(label + ' scrub and radius handles all accept a pointer at zero', await page.evaluate(() =>
+      ['scrubHandle', 'outer', 'inner'].every(id => {
+        const button = document.getElementById(id);
+        const { x, y, width, height } = button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      })));
+  }
   const before = await page.evaluate(() => [scrollX, scrollY]);
   await page.keyboard.press('Space');
   check(label + ' Space plays and advances', await until(page, () => {
@@ -169,6 +189,210 @@ async function keyboard(label, target) {
     [paused[0], (await state()).playing, await page.locator('#play').getAttribute('aria-pressed'),
       await page.locator('#lam').inputValue(), ...await page.evaluate(() => [scrollX, scrollY])],
     [true, false, 'false', paused[1], ...before]);
+}
+
+async function inkBounds(p) {
+  return p.evaluate(() => {
+    const stage = document.querySelector('#stage');
+    const cv = stage.querySelector('canvas.solid-gl') || stage.querySelector('#cv');
+    const copy = document.createElement('canvas');
+    copy.width = cv.width;
+    copy.height = cv.height;
+    const ctx = copy.getContext('2d');
+    ctx.drawImage(cv,0,0);
+    const { data } = ctx.getImageData(0,0,cv.width,cv.height);
+    let x0 = cv.width, x1 = 0, y0 = cv.height, y1 = 0;
+    let painted = 0;
+    for (let i=0; i<data.length; i+=4) if (data[i+3] > 32) {
+      painted++;
+      const x = i/4 % cv.width, y = Math.floor(i/4/cv.width);
+      x0 = Math.min(x0,x); x1 = Math.max(x1,x);
+      y0 = Math.min(y0,y); y1 = Math.max(y1,y);
+    }
+    const canvas = cv.getBoundingClientRect();
+    const titleBottom = Math.max(...[...document.querySelectorAll('#stage :is(.hud-tl, .hud-tr)')]
+      .filter(hud => getComputedStyle(hud).opacity !== '0').map(hud => hud.getBoundingClientRect().bottom));
+    const legendTop = document.querySelector('#stage .hud-bl').getBoundingClientRect().top;
+    const inkTop = canvas.top + canvas.height * y0 / cv.height;
+    const inkBottom = canvas.top + canvas.height * (y1 + 1) / cv.height;
+    return {
+      share: painted / (cv.width * cv.height),
+      extent: [(x1-x0)/cv.width,(y1-y0)/cv.height],
+      clearHud: y0 <= y1 && inkTop > titleBottom && inkBottom < legendTop,
+    };
+  });
+}
+
+async function checkNarrowTier(label, i, enlarged = false) {
+  await settle(page);
+  const { extent, clearHud } = await inkBounds(page);
+  const overflow = await overflowX(page);
+  const control = await page.locator('#inspect').evaluate(select => {
+    const title = document.querySelector('#stage .hud-tl').getBoundingClientRect();
+    const { left, height } = select.getBoundingClientRect();
+    return { tier: select.selectedIndex, gap: left - title.right, height };
+  });
+  check(label + ' tier ' + i + ' fills the 334×500 frame between HUD bands' + (enlarged ? ' at +18%' : ''),
+    extent[0] > 0.48 && extent[1] > 0.48 && clearHud && overflow === 0 &&
+      control.tier === i && control.gap >= 0 && control.height >= 38,
+    JSON.stringify({ extent, clearHud, overflow, control }));
+  check(label + ' tier ' + i + ' retains 10 percentage points of headroom' + (enlarged ? ' at +18%' : ''),
+    extent.every(x => x >= 0.52), JSON.stringify(extent));
+}
+
+async function enlargedSectors(label) {
+  await page.evaluate(() => {
+    // Snapshot inherited sizes before changing parents so each dimension grows only once.
+    const hud = '#stage :is(.hud-tl, .hud-tr, .hud-bl)';
+    const sizes = Array.from(document.querySelectorAll(hud + ', ' + hud + ' *'), el => {
+      const style = getComputedStyle(el);
+      return [el, parseFloat(style.fontSize), parseFloat(style.lineHeight)];
+    });
+    for (const [el, size, line] of sizes) {
+      el.style.fontSize = size * 1.18 + 'px';
+      if (Number.isFinite(line)) el.style.lineHeight = line * 1.18 + 'px';
+    }
+  });
+  for (const i of DUALITY.keys()) {
+    await page.selectOption('#inspect', String(i));
+    await checkNarrowTier(label, i, true);
+  }
+}
+
+async function expandWithSpace(label) {
+  const handle = page.locator('#stageHandle');
+  const { t, playing } = await state();
+  await handle.focus();
+  await page.keyboard.press('Space');
+  const expanded = await state();
+  equal(label + ' Space activates the focused Expand button', [expanded.expanded, expanded.t, expanded.playing],
+    [true, t, playing]);
+  await page.keyboard.press('Escape');
+  equal(label + ' Escape closes the expanded stage', (await state()).expanded, false);
+}
+
+async function cardTransition(label, selector) {
+  const result = await page.evaluate(sel => {
+    const { kit } = TRV;
+    const snapshot = () => {
+      const { t, camera } = window.__VIZ_API__.getState();
+      return [t, camera.zoom];
+    };
+    const button = document.querySelector(sel);
+    button.click();
+    const start = snapshot();
+    kit.flush();
+    const end = snapshot();
+    document.querySelector('[data-tour="prev"]').click();
+    const range = document.querySelector('#lam');
+    range.value = '0.40';
+    range.dispatchEvent(new Event('input', { bubbles: true }));
+    kit.flush();
+    return [start, end, snapshot()];
+  }, selector);
+  equal(label + ' selection animates to its still and the range interrupts the next transition', result,
+    [[0, 0.88], [1, 1], [0.4, 1]]);
+}
+
+async function scrubInterruptsWaist(label) {
+  const result = await page.evaluate(card => {
+    const api = window.__VIZ_API__;
+    const snap = () => {
+      const { t, playing, camera } = api.getState();
+      return [t, playing, camera.zoom];
+    };
+    document.querySelector(`[data-preset="${card}"]`).click();
+    api.renderNow();
+    const handle = document.querySelector('#scrubHandle');
+    handle.focus({ preventScroll: true });
+    const focus = document.activeElement === handle;
+    const sendSpace = () => handle.dispatchEvent(new KeyboardEvent('keydown', {
+      key: ' ', code: 'Space', bubbles: true, cancelable: true
+    }));
+    const start = snap();
+    sendSpace();
+    const playing = snap();
+    sendSpace();
+    TRV.kit.flush();
+    return [focus, start, playing, snap()];
+  }, PRESETS[0]);
+  equal(label + ' scrub Space takes over an active waist transition', result,
+    [true, [0, false, 0.88], [0, true, 1], [0, false, 1]]);
+}
+
+async function rankFrame(p, label, expected, inputs, centers) {
+  equal(label + ' shows the jet and sedenion census', await p.locator('#rankCensus:visible').innerText(),
+    'η³ = (0, 0, 0) · 22 × rank 16 + 42 × rank 12');
+  const seen = await p.evaluate(() => {
+    const sc = TRV.solids[0], { poly, bead } = sc;
+    const points = [];
+    let inputVertices = 0;
+    sc.poly = (key, mesh, style) => {
+      if (key.startsWith('words-')) inputVertices += mesh.vertices.length;
+      return poly(key, mesh, style);
+    };
+    sc.bead = (point, style) => {
+      if (style.color === (TRV.css('--tr-cyan') || TRV.palette.cyan)) points.push(point);
+      return bead(point, style);
+    };
+    try { window.__VIZ_API__.renderNow(); } finally { Object.assign(sc, { poly, bead }); }
+    return [document.querySelector('#stageFact').textContent, inputVertices / 6,
+      points.length, new Set(points.map(point => point.map(v => v.toFixed(7)).join())).size];
+  });
+  equal(label, seen, [expected, inputs, centers, centers]);
+}
+
+async function shellFrame(p, label) {
+  const drawing = await p.evaluate(() => {
+    const sc = TRV.solids[0], { poly, line, bead } = sc;
+    const chairs = [], sets = [[], []];
+    let intersection;
+    const color = role => TRV.css('--tr-' + role) || TRV.palette[role];
+    sc.poly = (key, mesh, style) => {
+      if (key.startsWith('chair-') || key === 'binary-corner') {
+        const cells = [];
+        for (let first = 0; first < mesh.vertices.length; first += 8) {
+          const a = mesh.vertices[first], b = mesh.vertices[first + 7];
+          cells.push(a.map((v, axis) => (v + b[axis]) / 2));
+        }
+        chairs.push({ cells, alpha: style.alpha });
+      }
+      return poly(key, mesh, style);
+    };
+    sc.line = (points, style) => {
+      if (style.width === 1.7) sets[style.color === color('cyan') ? 0 : 1].push(...points);
+      return line(points, style);
+    };
+    sc.bead = (point, style) => {
+      if (style.r === 6 && style.color === color('amber')) intersection = point;
+      return bead(point, style);
+    };
+    try { window.__VIZ_API__.renderNow(); } finally { Object.assign(sc, { poly, line, bead }); }
+    return { chairs, sets, intersection };
+  });
+  const groups = Array.from({ length: 9 }, () => []);
+  for (let i = 0; i < 64; i++) {
+    const cell = [i % 4, Math.floor(i / 4) % 4, Math.floor(i / 16)];
+    const octant = (i & 2 ? 1 : 0) + (i & 8 ? 2 : 0) + (i & 32 ? 4 : 0);
+    groups[octant === 7 ? 8 : cell.every(v => v === 1 || v === 2) ? 0 : octant + 1].push(cell);
+  }
+  const mean = cells => [0, 1, 2].map(j => cells.reduce((sum, p) => sum + p[j], 0) / cells.length);
+  const latticeOrigin = drawing.chairs[0]?.cells && mean(drawing.chairs[0].cells);
+  const central = mean(groups[0]);
+  const key = point => point.map(v => Math.round(v * 1000)).join();
+  const expectedChairs = groups.map(group => group.map(cell => key(cell.map((v, j) =>
+    (v - mean(group)[j]) * 0.24 + (mean(group)[j] - central[j]) * 0.37))).sort());
+  equal(label + ' renders all eight disjoint chairs and the corner', drawing.chairs.map(({ cells }) =>
+    cells.map(cell => key(cell.map((v, j) => v - latticeOrigin[j]))).sort()), expectedChairs);
+  check(label + ' all chair geometry is translucent', drawing.chairs.every(({ alpha }) => alpha > 0 && alpha < 1));
+  const allPoints = drawing.sets.flat();
+  const min = [0, 1, 2].map(j => Math.min(...allPoints.map(point => point[j])));
+  const voxel = p => p.reduce((word, v, j) => word + 4 ** j * Math.round((v - min[j]) / 0.24), 0);
+  equal(label + ' shows both eight-voxel cubes and their unique common vertex', [
+    ...drawing.sets.map(points => [points.length, [...new Set(points.map(voxel))].sort((a, b) => a - b)]),
+    drawing.intersection && voxel(drawing.intersection),
+  ], [[24, [0,2,8,10,32,34,40,42]], [24, [42,43,46,47,58,59,62,63]], 42]);
+  check(label + ' labels the intersection on the stage', await p.locator('#stage .tag:visible').filter({ hasText: /^42$/ }).isVisible());
 }
 
 async function evidence(label) {
@@ -195,6 +419,152 @@ async function tour(label) {
   equal(label + ' next wraps last to first', await active(), PRESETS[0]);
 }
 
+async function stills() {
+  const zh = await openStill(T, BOOK, ID, PRESETS[4], 'zh');
+  try {
+    equal('Chinese print duality keeps its evidence class', await zh.locator('#stageDuality > b:visible').innerText(), 'MODEL');
+  } finally { await zh.context().close(); }
+  for (const [index, preset] of PRESETS.entries()) {
+    const p = await openStill(T, BOOK, ID, preset, 'en');
+    try {
+      const info = await p.evaluate(() => [
+        window.__VIZ_API__.getState().preset, window.__VIZ_API__.getState().t,
+        document.querySelector('#readouts .key dd').textContent,
+        document.querySelectorAll('#readouts > div:not(.key)').length <= 6,
+        !document.querySelector('#stage .strip') && Boolean(document.querySelector('#stage ~ .strip'))
+      ]);
+      equal('Print still and key quantity ' + preset, info, [preset, TIMES[index], KEYS[index], true, true]);
+      if (index === 0) {
+        const still = await p.evaluate(card => {
+          const snap = () => {
+            const { t, playing, camera } = window.__VIZ_API__.getState();
+            return [t, playing, camera.zoom];
+          };
+          const first = snap();
+          document.querySelector(`[data-preset="${card}"]`).click();
+          return [first, snap()];
+        }, preset);
+        equal('Print waist selection settles immediately', still, [[1, false, 1], [1, false, 1]]);
+        check('Print waist hides the scrub control', !(await p.locator('#scrubHandle').isVisible()));
+      }
+      if (index === 1) await shellFrame(p, 'Print shell');
+      if (index === 3) await rankFrame(p, 'Print rank', '3 bit · 8 × 512', 0, 8);
+      if (index === 4) {
+        check('Print keeps both sides of the duality', await p.locator('#stageDuality').isVisible());
+        equal('English print duality keeps its evidence class', await p.locator('#stageDuality > b:visible').innerText(), 'MODEL');
+        equal('Print starts with the primitives and metric pair', await p.locator('#stageDuality span').allTextContents(), DUALITY[0].slice(1));
+        const pixels = await solidPixels(p);
+        const { extent, clearHud } = await inkBounds(p);
+        check('Print sectors geometry fills the height between the HUD bands',
+          pixels?.spread >= 0.04 && extent[1] > 0.42 && clearHud, JSON.stringify({ pixels, extent, clearHud }));
+      }
+    } finally { await p.context().close(); }
+  }
+}
+
+async function drag(selector, dx) {
+  const b = await page.locator(selector).boundingBox();
+  const x = b.x + b.width / 2, y = b.y + b.height / 2;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx,y,{steps: 3});
+  await page.mouse.up();
+  await settle(page);
+}
+
+const TIMES = [1,1,1,1,1];
+const KEYS = ['2 → 1', '2 lines + 1 point = 3', '8 + 8 = 16', '2⁹ = 512', '1 : 14 : 49'];
+
+async function fold() {
+  await choose('preset',PRESETS[0]);
+  await settle(page);
+  const cam = (await state()).camera;
+  const accessible = await page.evaluate(() => {
+    const scene = TRV.solids[0], saved = { ...scene.cam };
+    try {
+      // Looking along the line through both sources projects them onto one point.
+      Object.assign(scene.cam, { yaw: -Math.PI / 4, pitch: 0 });
+      window.__VIZ_API__.renderNow();
+      return ['outer', 'inner', 'scrubHandle'].map(id => {
+        const control = document.getElementById(id);
+        const { x, y, width, height } = control.getBoundingClientRect();
+        return control.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      });
+    } finally { Object.assign(scene.cam, saved); window.__VIZ_API__.renderNow(); }
+  });
+  equal('All three waist controls remain reachable when the projections coincide', accessible, [true, true, true]);
+  await drag('#outer',36);
+  equal('Outer handle increases the radius without orbiting', [(await state()).radius,(await state()).camera], [10,cam]);
+  await drag('#inner',24);
+  equal('Inner handle increases reciprocal radius', (await state()).radius,8);
+  await page.locator('#outer').press('ArrowRight');
+  await settle(page);
+  equal('Keyboard radius', (await state()).radius,9);
+  const result = await page.evaluate(() => {
+    const sc = TRV.solids[0], tube = sc.tube, surface = sc.surface;
+    const api = window.__VIZ_API__, pair = api.mathAudit().waist;
+    const arcs = [], arrivals = [];
+    let seam = 0, tangent = 0, samples = 0;
+    sc.tube = (key,pts,style) => {
+      if (key.startsWith('chart-')) arrivals.push(pts.at(-1));
+      if (key.startsWith('quarter-')) arcs.push(pts);
+      return tube(key,pts,style);
+    };
+    sc.surface = (key,f,style) => {
+      if (key === 'klein') for (let i = 0; i <= 16; i++) {
+        samples++;
+        const u = i / 16, eps = 1e-6;
+        for (let j = 0; j < 3; j++) {
+          const a = f(u,1)[j], b = f(1-u,0)[j];
+          seam = Math.max(seam,Math.abs(a-b));
+          tangent = Math.max(tangent,Math.abs((a-f(u,1-eps)[j])-(f(1-u,eps)[j]-b))/eps);
+        }
+      }
+      return surface(key,f,style);
+    };
+    try { api.renderNow(); }
+    finally { sc.tube = tube; sc.surface = surface; }
+    const asText = a => a.map(([n,d]) => n + '/' + d);
+    return { seam,tangent,samples,arcs,arrivals,outer:asText(pair.outerImage),inner:asText(pair.innerImage) };
+  });
+  equal('Radius nine gives opposite w and equal spatial coordinates', [result.outer,result.inner],
+    [['-40/41','18/287','27/287','54/287'],['40/41','18/287','27/287','54/287']]);
+  check('Reflected surface closes with matching tangent', result.samples === 17 && result.seam < 1e-10 && result.tangent < 0.001);
+  check('All three circular edges are quarter arcs', result.arcs.length === 3 && result.arcs.every(pts => {
+    const radii = pts.map(([x,y,z]) => Math.hypot(x,y,z-0.42));
+    return radii.every(r => Math.abs(r-0.88)<1e-9) &&
+      Math.abs(Math.hypot(...pts[0].map((v,i) => v-pts.at(-1)[i]))-Math.SQRT2*radii[0]) < 1e-9;
+  }));
+  check('Both drawn paths reach one point', result.arrivals.length === 2 &&
+    result.arrivals[0].every((x,i) => Math.abs(x-result.arrivals[1][i])<1e-10));
+  for (const [t, expectedLabel, folded] of [[0.65, 'Through the waist', false], [0.70, 'Same folded point', true]]) {
+    await page.locator('#lam').fill(String(t));
+    await settle(page);
+    const drawing = await page.evaluate(() => {
+      const sc = TRV.solids[0], { bead, tube } = sc;
+      const moving = [], arrivals = [];
+      sc.tube = (key, points, style) => {
+        if (key.startsWith('chart-')) arrivals.push(points.at(-1));
+        return tube(key, points, style);
+      };
+      sc.bead = (point, style) => {
+        if ([6, 8].includes(style.r) || (style.r === 5 && style.color === (TRV.css('--tr-amber') || TRV.palette.amber))) {
+          moving.push(point);
+        }
+        return bead(point, style);
+      };
+      try { window.__VIZ_API__.renderNow(); } finally { Object.assign(sc, { bead, tube }); }
+      return { moving, arrivals };
+    });
+    equal('Waist label at ' + t, await page.locator('#stageSub').textContent(), expectedLabel);
+    const { moving, arrivals } = drawing;
+    check('Waist marker agrees with its quotient phase at ' + t, folded
+      ? moving.length === 1 && arrivals.length === 2 && arrivals.every(p => p.every((v, j) => Math.abs(v - moving[0][j]) < 1e-10))
+      : new Set(moving.map(point => point.join())).size >= 2);
+  }
+  await choose('preset',PRESETS[0]);
+}
+
 async function lab(lang, embed) {
   const label = lang + (embed ? ' embedded full lab' : ' standalone');
   await page.setViewportSize({ width: embed ? 740 : 1440, height: embed ? 620 : 900 });
@@ -204,7 +574,10 @@ async function lab(lang, embed) {
     [await page.locator('html').getAttribute('lang'), await page.locator('[data-preset]').evaluateAll(nodes => nodes.map(n => n.dataset.preset)), await active()],
     [lang === 'zh' ? 'zh-CN' : 'en', PRESETS, PRESETS[0]]);
   if (embed) await tour(label);
-  await keyboard(label, page.locator('#stageHandle'));
+  await settle(page);
+  await expandWithSpace(label);
+  await keyboard(label, page.locator('#stage'));
+  if (!embed && lang === 'en') await keyboard(label + ' scrub ring', page.locator('#scrubHandle'));
   await evidence(label);
   for (const [index, preset] of PRESETS.entries()) {
     if (embed && index) await choose('tour', 'next');
@@ -212,13 +585,18 @@ async function lab(lang, embed) {
     await settle(page);
     equal(label + ' active preset', await active(), preset);
     await exactReadouts(label + ' ' + preset, index, lang);
+    if (!embed && lang === 'en' && index === 4) {
+      await solidPixels(page);
+      const bounds = await inkBounds(page);
+      check(label + ' sectors geometry clears the HUD after tier changes', bounds.clearHud, JSON.stringify(bounds));
+    }
     if (!embed) {
       const exact = await readouts();
       await choose('lens', 'model');
       equal(label + ' MODEL keeps numerical readouts', [await page.locator('#model').isVisible(), await readouts()], [true, exact]);
       if (index === 2) {
         equal(label + ' topology label describes the finite calculation',
-          await page.locator('#readouts dt').first().textContent(),
+          await page.locator('#ledger dt').first().textContent(),
           lang === 'zh' ? '球面与克莱因面的拓扑对照' : 'Sphere and Klein surface topology');
         check(label + ' Heisenberg cut interpretation belongs to MODEL',
           (await page.locator('#modelNote').textContent()).includes(lang === 'zh' ? '海森堡切口模型' : 'Heisenberg cut model'));
@@ -229,15 +607,15 @@ async function lab(lang, embed) {
           const tube = scene.tube;
           const result = [];
           scene.tube = (key, points, style) => {
-            if (key.startsWith('fiber-')) result.push({ points: points.length, radius: style.r });
+            if (key.startsWith('fiber-')) result.push(points.at(-1).map(x => x.toFixed(6)).join());
             return tube(key, points, style);
           };
           try { window.__VIZ_API__.renderNow(); }
           finally { scene.tube = tube; }
           return result;
         });
-        equal(label + ' MODEL draws three helical fibers with world-space radii',
-          fibers, Array.from({ length: 3 }, () => ({ points: 45, radius: 0.018 })));
+        const counts = Object.values(Object.groupBy(fibers,x => x)).map(group => group.length);
+        equal(label + ' eight bundles converge on eight outputs', counts, Array(8).fill(8));
       }
       await choose('lens', 'num');
     }
@@ -257,24 +635,101 @@ async function figures(lang) {
     equal(label + ' fits citation frame',
       [await overflowX(page), await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)], [0, 0]);
     const pixel = await solidPixels(page);
-    check(label + ' shaded solid pixels cover at least 12% of the stage',
-      pixel && pixel.share >= 0.12 && pixel.spread >= 0.04, JSON.stringify(pixel));
-    await exactReadouts(label, index, lang);
+    const { extent, clearHud, share } = await inkBounds(page);
+    // Glass and fibers count toward area. Require opaque shading too, even on sparse scenes.
+    check(label + ' shaded geometry spans the stage including glass and thin fibers',
+      pixel && pixel.share >= 0.01 && pixel.spread >= 0.04 && share >= 0.12 && extent.every(x => x > 0.42 && x < 1),
+      JSON.stringify({ pixel, share, extent }));
+    if (index === 4) check(label + ' sectors geometry clears the HUD bands', clearHud, JSON.stringify(extent));
+    await exactReadouts(label, index, lang, { narrowFigure: true });
+    if (index === 4) await enlargedSectors(label);
+    if (lang === 'en' && index === 1) {
+      await page.locator('#lam').fill('1');
+      await settle(page);
+      await shellFrame(page, 'Cited shell');
+      const directions = [[0, 0, 1], [3, 4, 0], [2, 2, 1], [2, 3, 6]];
+      for (const [i, n] of directions.entries()) {
+        await page.selectOption('#inspect', String(i));
+        await page.locator('#lam').fill('0');
+        await settle(page);
+        equal(label + ' labels the sightline view ' + i, await page.locator('#legend:visible').innerText(),
+          'Transverse projection and depth');
+        const axes = await page.evaluate(() => {
+          const sc = TRV.solids[0], { tube } = sc;
+          const endpoints = [null, null, null];
+          sc.tube = (key, points, style) => {
+            if (key.startsWith('circle-')) endpoints[Number(key.slice(7))] = points.at(-1);
+            return tube(key, points, style);
+          };
+          try { window.__VIZ_API__.renderNow(); } finally { sc.tube = tube; }
+          return endpoints;
+        });
+        const norm2 = n.reduce((sum, v) => sum + v * v, 0);
+        check(label + ' projected axes for ' + n, axes.every((point, j) =>
+          n[j] ** 2 === norm2 ? point === null : point?.every((v, k) =>
+            Math.abs(v - (Number(j === k) - n[j] * n[k] / norm2)) < 1e-10)), JSON.stringify(axes));
+      }
+    }
+    if (lang === 'en' && index === 3) for (const [t, fact, inputs, centers] of [
+      [0.18, '12 bit · 4096', 4096, 0], [0.35, '6 bit · 64', 0, 64], [0.40, '6 bit · 64', 0, 64],
+      [0.60, '3 bit · 8 × 512', 0, 8], [1, '3 bit · 8 × 512', 0, 8],
+    ]) {
+      await page.locator('#lam').fill(String(t));
+      await settle(page);
+      await rankFrame(page, 'Cited rank at ' + t, fact, inputs, centers);
+    }
     if (index === 2) {
-      const positions = await page.evaluate(() => {
+      const { positions, grid } = await page.evaluate(() => {
         const scene = TRV.solids[0];
-        const bead = scene.bead;
+        const { bead, surface } = scene;
         const vertices = [];
+        let grid;
+        scene.surface = (key, point, style) => {
+          if (key === 'klein') grid = [style.nu / style.grid.every[0], style.nv / style.grid.every[1]];
+          return surface(key, point, style);
+        };
         scene.bead = (point, style) => {
           if (style.r === 4.2) vertices.push(point);
           return bead(point, style);
         };
         try { window.__VIZ_API__.renderNow(); }
-        finally { scene.bead = bead; }
-        return vertices;
+        finally { Object.assign(scene, { bead, surface }); }
+        return { positions: vertices, grid };
       });
+      equal(label + ' draws the four-by-four Klein cellulation', grid, [4, 4]);
+      await page.locator('#stage').focus();
+      for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowLeft');
+      await settle(page);
+      equal(label + ' keyboard reaches the first wall swap', (await state()).t, 0.625);
+      await page.locator('#lam').fill('0.5');
+      await settle(page);
+      check(label + ' occluded path keeps a dashed drag target',
+        await page.locator('#scrubHandle.behind:visible').isVisible());
       equal(label + ' 16 Klein vertex markers occupy distinct world positions',
         [positions.length, new Set(positions.map(p => p.map(x => Math.round(x * 1e6)).join(','))).size], [16, 16]);
+      for (const [t, vertex, zh, en] of [
+        [0.25, 1, '0° · 第一圈', '0° · First turn'],
+        [0.625, 3, '360° · 一圈后换壁', '360° · One turn swaps the wall'],
+        [0.8125, null, '540° · 第二圈', '540° · Second turn'],
+        [1, 1, '720° · 二圈后回位', '720° · Two turns return']
+      ]) {
+        await page.locator('#lam').fill(String(t));
+        await settle(page);
+        equal(label + ' Klein turn at ' + t, await page.locator('#stageSub').textContent(), lang === 'zh' ? zh : en);
+        if (vertex == null) continue;
+        const marker = await page.evaluate(() => {
+          const sc = TRV.solids[0], bead = sc.bead;
+          let point;
+          sc.bead = (p, style) => {
+            if (style.r === 5.5) point = p;
+            return bead(p, style);
+          };
+          try { window.__VIZ_API__.renderNow(); } finally { sc.bead = bead; }
+          return point;
+        });
+        check(label + ' wall marker at ' + t, marker?.every((x, i) => Math.abs(x - positions[vertex][i]) < 1e-8));
+        check(label + ' wall control visible at ' + t, await page.locator('#scrubHandle').isVisible());
+      }
     }
     if (index === 0) {
       await tour(label);
@@ -288,6 +743,12 @@ try {
   await T.goto(BOOK, ID, '?lang=en');
   await settle(page);
   await mathematics();
+  await fold();
+  await cardTransition('Standalone card', '[data-preset="' + PRESETS[3] + '"]');
+  await scrubInterruptsWaist('Standalone card');
+  await T.goto(BOOK, ID, '?embed=1&lang=en&preset=' + PRESETS[2]);
+  await settle(page);
+  await cardTransition('Embedded tour', '[data-tour="next"]');
   if (T.results.every(result => result.ok)) {
     const citations = vizCitations(resolveBook(BOOK), ID);
     for (const lang of ['zh', 'en']) equal(lang + ' published chapter cites five figures and the full lab',
@@ -299,7 +760,8 @@ try {
       await figures(lang);
     }
     await page.setViewportSize({ width: 1440, height: 900 });
-    await stageFirstChecks(T, BOOK, ID, { solid: true });
+    await stills();
+    await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[2] } });
   }
 } catch (error) {
   check('browser suite completes', false, error.stack || String(error));

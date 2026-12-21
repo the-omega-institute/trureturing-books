@@ -242,6 +242,7 @@
       - [拼接下的内在传输](appendix-a-native-transport-concatenation.md)
       - [物理弧长资源与谱原生时钟](appendix-a-native-rh-physical-resources.md)
       - [有限站点的原生 Gram 约束](appendix-a-native-rh-finite-stations.md)
+      - [薄中腿处的内在原生路线](appendix-a-native-rh-intrinsic-routes.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)

@@ -607,3 +607,173 @@ $$
    \left(\tfrac34+\tfrac\gamma2\right)d\right)^2+o(\alpha\epsilon^4).
 $$
 Taking, for instance, $\gamma=1/4$ makes this strictly smaller at leading order than the full-prefix price, since $d\asymp\epsilon^2$. Thus a missing directed real-factor corner cannot preserve the length price under common rotation. Together with the necessity of the three doubled coordinate types, this proves minimality.
+
+### Minimum address counts for a bounded common tilt {#ou-rh-waist-one-join-bounded-tilt}
+
+On the thin middle-axis mount fix the geometry, direct clock and error budget $2d$ as above. Allow one common calibration within angle $\eta$ of the departure chord and free roll. For each forward prefix from $142$ through $286$, the minimum address count preserving the calibrated leading length price is
+$$
+\begin{array}{c|c|l}
+\text{tilt regime}&\text{minimum}&\text{one attaining set}\\ \hline
+\eta=o(\epsilon)&4&12,18,79,118\\
+\liminf\eta/\epsilon>0,\ \limsup\eta<\pi/4
+ &7&12,13,18,22,79,118,142\\
+\liminf\eta>\pi/4
+ &11&5,12,13,18,19,20,22,59,79,118,142 .
+\end{array}
+$$
+The count concerns the length attainable at the fixed budget. For the first range, a fifth address is needed if one also requires the calibrated optimum half-gap to equal $2d$ at zero tilt.
+
+Every preserving set needs all four odd corner classes modulo overall sign. Otherwise take the longest one-join route and use the calibrated frame with roll placing its transverse difference on the diagonal selected by a missing corner. With $(|X|,|Y|,z)\sim(d/\sqrt2,d/\sqrt2,d)$, every remaining corner is strictly below $2d$ at leading order. The doubled coordinate rows, if present, fit the budget, since the transverse entries are below $d$ and the calibrated axial entry equals $d$ exactly. The doubled rows are purely odd. Every other row has at most two nonzero odd coefficients of magnitude one, and its even term is lower order. This rotation gives zero length price. The four real-factor corners with third sign $+1$ suffice at $\eta=o(\epsilon)$, since their minimum half-gap alone is $d+g+T+o(d\epsilon^2)$ on the fine split scale. This follows from the same concave endpoint calculation for the axial projection interval. The correction is $o(d\epsilon^2)$ even if the axial doubled row is absent and either endpoint is allowed.
+
+For the middle range use the same four real-factor corners and all three doubled coordinates. A near-optimal route has $g/d\to1$ and the observed axial projection is positive for any tilt bounded away from $\pi/4$ on the lower side. Hence the four corners bound $\|\Delta U\|_1+T$. Combining with the three coordinate caps gives $g\le d-T$ as in the unrestricted eleven-row proof. Calibrated witnesses establish equality at leading order.
+
+For necessity in the middle range it suffices to use arbitrarily small fixed positive multiples of $\epsilon$ as feasible tilt angles. Work with the height-carrying leg first, the order supplying the longest route. At transverse axis alignment, if $\sigma$ is the sign of the dominant transverse difference, the larger common mean component has sign $\sigma$ on the other axis for $X$ alignment and $-\sigma$ for $Y$ alignment. This follows from the transverse difference pointing along $-u$, the common Spin along $-m$, and $n\times u=m$. The amplifying half-unit corners present by $286$ for this order are
+$$
+\begin{array}{c|rrrr}
+\text{dominant direction}&+X&-X&+Y&-Y\\ \hline
+\text{first addresses of amplifiers}&48&88,286&56,82&\varnothing .
+\end{array}
+$$
+In particular there is no amplifier at $-Y$ for any prefix in the stated range.
+
+Consider an axis alignment with no selected amplifier. When the doubled row for the dominant transverse axis is absent, tilt in that axis and $n$ plane to lower the measured axial projection by order $d\epsilon$. When the doubled axial row is absent, tilt in the opposite direction. In either case all remaining coordinate caps hold for sufficiently small spans. Rotate in the same plane, keeping the other transverse difference zero. The active real-factor rows are bounded by
+$$
+(d+g)\cos\theta+|d-g|\sin\theta+T
+=d+g+T-d\theta^2+o(d\epsilon^2),
+$$
+where $\theta=\kappa\epsilon$ with a sufficiently small fixed $\kappa>0$. The active half-unit corners are attenuating at order $Kd$. For the active two-coordinate rows the leading mixed contribution cancels, including after the planar tilt, because the two half-unit directions agree on the active plane and disagree on its orthogonal axis. Their remaining corrections have magnitude at most $(1+o(1))d^2$ as at zero tilt. The real-factor bound therefore controls the fine upper estimate. For instance at $\delta=\epsilon^2/2+d-\theta^2/4$ it is strictly below $2d$ by a multiple of $d\epsilon^2$. This improves the calibrated length price at leading order. Using the $-Y$ configuration shows that both the doubled $Y$ row and the doubled axial row are necessary, even with every other row in the prefix present.
+
+A preserving set with at most six addresses must therefore consist of those two doubled rows and one row per corner class. In the $-Y$ configuration the active corners with positive fine trace correction are the real-factor directions $(+,-,+)$ and $(-,-,+)$ at $79,118$. Both must be selected. If either is absent, rotate by a small common roll about $n$ to give the smaller transverse coordinate magnitude $d^2/2$ with sign toward the missing real corner. The other real corner's correction then has upper bound $(3/2+o(1))d^2$ on top of $d+g$. Any active half-unit corner attenuates at order $Kd$, and the opposing real directions have negative fine trace corrections. For $g=d-(7/4+o(1))d^2$, the remaining rows fit below $2d$ except for the pure axial equality. This lowers the length price.
+
+With $79,118$ selected, the two remaining corner classes would need to block both signs of $X$ using amplifiers, since the doubled $X$ row is absent. The table forces $48$ for $+X$, and forces $286$ for $-X$ because $88$ belongs to the class already represented by $118$. When available, these four choices are $48,79,118,286$. At $+Y$, the two active corners, $48$ and $286$, both attenuate. The calibrated roll at $+Y$ then permits $g=d-(1+o(1))d^2$ and exact budget $2d$, again with a strictly smaller leading price. Thus seven addresses are necessary. The replay checks the actual first occurrences and the ninety-six four-corner selections at the largest prefix.
+
+For the upper tilt range take the omission witnesses from the unrestricted proof. When a coordinate cap is missing, align the weighted difference along that axis on the longest route. Since $d/\rho\to1/\sqrt2$, one can realize this alignment with measured third axis making angle $\pi/4+o(1)$ with $n$. For a missing directed real-factor corner, the two-axis witness puts the weighted difference and the perpendicular part of the mean imaginary vector asymptotically in the measured transverse plane. Their original unit directions have inner products with $n$ tending to $1/\sqrt2$ and zero, respectively. Choose the sign of the rotated perpendicular part so that the remaining component of $n$ points along the positive measured third axis. The resulting tilt is $\pi/4+o(1)$. This sign choice preserves the cancellation in the active even terms. Both omission witnesses are therefore available when the cap is bounded above $\pi/4$ by a fixed positive amount. The unrestricted eleven-address necessity proof then applies, and the same eleven suffice.
+
+### The half-right-angle boundary for the minimum address count {#ou-rh-waist-one-join-quarter-turn}
+
+Fix the thin middle-axis mount, the true chord direction, and the forward budget $2d$ as above. Write the common tilt cap in radians as $\eta=\pi/4+\nu d+o(d)$, with fixed $\nu\in\mathbb R$. For every prefix from $142$ through $286$, the minimum number of addresses preserving the calibrated leading length price is seven for $\nu\le1$ and eleven for $\nu>1$. For the seven-address set $12,13,18,22,79,118,142$, the length price at this cap is
+$$
+\mu\alpha\left(\frac{R+1}{4}\epsilon^2+\frac{u_\nu d}{2}\right)^2
++o(\alpha\epsilon^4),\qquad
+u_\nu=\min\left(2,\max\left(0,\frac{2-\sqrt2\,\nu}{1-1/\sqrt2}\right)\right).
+$$
+The eleven-address set retains the calibrated price for all caps.
+
+For near-optimal splits put $u=(d-g)/d^2$, which is bounded on the fine split scale. The trace of the imaginary outer-product difference is $T=2d^2+o(d^2)$, and the squared difference norm is $\rho^2=d^2+g^2$. The seven rows impose
+$$
+|X|,|Y|,|z|\le d,\qquad |X|+|Y|+|z+T|\le2d .
+$$
+If the measured axial component $z$ is nonnegative, the sum of the three coordinate magnitudes is at most $2d-T$, so the coordinate-cap bound forces $g\le d-T$, or $u\ge2+o(1)$. The calibrated frame attains this threshold to leading order.
+
+For a negative $z$, the smallest attainable projection is
+$$
+z_-=d\cos\eta-g\sin\eta
+   =\left(u/\sqrt2-\sqrt2\,\nu\right)d^2+o(d^2).
+$$
+Thus any such negative $z$ is $O(d^2)$. The two horizontal coordinate caps require $g\le d+o(d^2)$, or $u\ge o(1)$. In this regime the minimal horizontal sum for fixed norm is $d+\sqrt{g^2-z^2}=d+g+o(d^2)$. It is attained by saturating one horizontal cap and taking the other coordinate to supply the remaining norm. The best negative projection is the permitted value closest to $-T$. Up to $o(1)$ at the $d^2$ scale, the feasibility test is therefore
+$$
+u\ge0,\qquad u\ge\left(2+u/\sqrt2-\sqrt2\,\nu\right)_+ .
+$$
+If the lower axial endpoint lies above zero, there is no negative projection and the calibrated alternative applies. Whenever the displayed condition improves the calibrated threshold, the endpoint is strictly negative, with positive fixed slack in the split sufficient for the finite-span inequalities. Minimizing between the two projection cases gives $u_\nu$. Substitution of $\delta=\epsilon^2/2+ud/2+o(\epsilon^2)$ into the length Hessian gives the price. As in the calibrated proof, a calibrated witness localizes every better route to this fine split scale.
+
+The bounded-tilt lower bound of seven applies on both sides of this boundary because a fixed small multiple of $\epsilon$ is available. When $\nu>1$, all three doubled coordinate types remain necessary. The small planar witnesses already force the axial and $Y$ rows. When the doubled $X$ row is absent, align the difference of the longest route along $X$. Its transverse gap satisfies $g>d$, by the fine split expansion at the length maximum. This alignment can be done at tilt $\arctan(d/g)<\pi/4$, and the remaining rows are strictly below the budget at leading order.
+
+Suppose a directed real-factor corner with signs $(s_1,s_2,s_3)$ is absent. Work in the height-carrying-first order. In the missing-corner construction use any sufficiently small fixed $h>0$, set $u=2-h/2$, and rotate the difference to
+$$
+(s_1 a,s_2 a,s_3h d^2),\qquad a=\sqrt{(\rho^2-h^2d^4)/2}.
+$$
+Rotate the perpendicular part of the common imaginary mean in the measured transverse plane. The available real-factor corners add at most $(2-h+o(1))d^2$ above $2a$. The active half-unit pairs add at most $(1+h+o(1))d^2$. For $h<1/4$ both are below the chosen deficit $ud^2$. The pure coordinate caps hold. Thus the remaining rows accept a split of strictly lower leading length price.
+
+To compute the witness tilt, write $E=\Delta U/\rho$ and let $P$ be the unit component of the mean imaginary vector perpendicular to $E$. Along the true chord that mean has component $d/2+o(d)$. Its component along $E$ is $T/(2\rho)+o(d)$, by the squared-norm identity. Since $n\cdot E=d/\rho$, the perpendicular component has inner product $o(d)$ with $n$. Its norm is of order $K$, so $n\cdot P=o(\epsilon)$. Choose the sign of the rotated $P$ so that the remaining component of $n$ points toward the positive measured third axis. The new third components of $E,P$ are $s_3h d^2/\rho,0$. The remaining true-chord component has size $g/\rho+o(d)$, since $(n\cdot P)^2=o(d)$. The resulting tilt is
+$$
+\frac{\pi}{4}+\left(\frac{u}{2}-\frac{s_3h}{\sqrt2}\right)d+o(d).
+$$
+For every $\nu>1$ one can choose a fixed $h>0$ small enough that this lies within the cap for either third sign. Omitting any directed real-factor corner therefore lowers the leading price. This proves eleven-address necessity in this interval. The replay evaluates the axial-endpoint test and the tilt of the two missing-corner signs on the finite-spin formulas.
+
+### Exact onset and saturation of the seven-address length price {#ou-rh-waist-one-join-exact-tilt}
+
+Keep the thin middle-axis mount, forward budget $2d$, and seven addresses $12,13,18,22,79,118,142$. For a fixed split in the fine regime let $g$ be the transverse gap at the matching waypoint sign, $\rho^2=d^2+g^2$, and $T$ the trace of the imaginary outer-product difference. Assume the span is sufficiently short, so $0<T<d/2$. For this split the least common tilt cap that allows the seven rows to fit budget $2d$ is
+$$
+\begin{cases}
+0,&g\le d-T,\\[2pt]
+\displaystyle\arctan(d/g)+\arcsin\!\left(
+\frac{\sqrt{2g^2-(d-T)^2}-(d-T)}{2\rho}\right),
+&d-T<g\le\sqrt{d^2+T^2}.
+\end{cases}
+$$
+For $g>\sqrt{d^2+T^2}$ the budget is infeasible for every common rotation.
+
+Write $\delta_{\mathrm{cal}}$ and $\delta_{\mathrm{sat}}$ for the unique fine splits solving $g=d-T$ and $g^2=d^2+T^2$ in the height-carrying-first order. The length-maximizing split is $\delta_{\mathrm{cal}}$ up to the onset cap $\eta_{\mathrm{on}}=\arctan(d/g(\delta_{\mathrm{cal}}))$. Between onset and saturation it is the unique split on the second branch whose required tilt equals the cap. From the saturation cap $\eta_{\mathrm{sat}}$ onward it is $\delta_{\mathrm{sat}}$. On the cubic-middle native schedule the two cap angles satisfy, in radians,
+$$
+\eta_{\mathrm{on}}=\frac{\pi}{4}+d+\frac{19}{2}d^2+o(d^2),
+\qquad
+\eta_{\mathrm{sat}}=\frac{\pi}{4}+\sqrt2\,d+
+\left(\frac5{\sqrt2}-1\right)d^2+o(d^2).
+$$
+
+The seven rows bound each coordinate magnitude by $d$ and impose $|X|+|Y|+|z+T|\le2d$ in the measured frame. A nonnegative $z$ implies $g\le d-T$ by the coordinate-cap inequality. Conversely, if $g\le d-T$, the true axial direction and a roll aligned with the transverse difference meet all the bounds. For $g>d-T$ a feasible projection is therefore $z=-x<0$ with $x\le d$. When $x\le g$, the least horizontal sum at the required squared norm is $d+\sqrt{g^2-x^2}$, provided the two horizontal caps can be met. Thus the test is
+$$
+\sqrt{g^2-x^2}+|T-x|\le d.
+$$
+This inequality includes the horizontal caps. For $0\le x\le T$ we have $x<g$ in the fine regime. The test is equivalent there to $g^2\le x^2+(d-T+x)^2$. The right side strictly increases with $x$. It yields the least negative-projection depth
+$$
+x_*=\frac{\sqrt{2g^2-(d-T)^2}-(d-T)}2
+$$
+whenever $d-T<g\le\sqrt{d^2+T^2}$. If $g>\sqrt{d^2+T^2}$ then $g>d$, so $x<g$ throughout the possible interval. For $T\le x\le d$ the squared upper bound is $x^2+(d+T-x)^2$, whose maximum on that interval is $d^2+T^2$. This proves infeasibility above saturation. Rotating the measured axis away from the transverse direction in its plane with the true axis gives projection $\rho\sin(\arctan(d/g)-\eta)$. The least cap reaching $-x_*$ therefore gives the displayed formula.
+
+Any route longer than the calibrated witness lies on the fine scale by the length Hessian. The opposite waypoint sign is excluded by the three coordinate caps. The length advantage of the height-carrying-first order relative to the other is of order $\alpha^3\epsilon^2$, greater than the calibrated loss of order $\alpha\epsilon^4$. In the surviving order length strictly decreases on the relevant split range, which is to the right of its length maximum. The gap satisfies $g'(\delta)=-2d+o(d)$ there. The triangle scalar is even in $\delta$ and $T'(\delta)=O(K^2|\delta|)$ with $K=-\log c$. The two scalar equations for $\delta_{\mathrm{cal}}$ and $\delta_{\mathrm{sat}}$ consequently have unique nearby roots. On the second branch the partial derivative of required tilt with respect to $g$ is $(1/\sqrt2-1/2+o(1))/d$, while that with respect to $T$ is $O(1/d)$. As a function of $\delta$ the required tilt is strictly decreasing. This proves the piecewise length-maximizing rule at finite span.
+
+For the angle coefficients let $C=\cos\alpha$, $B=\cos\beta$, $t=1-C^2$, and $c=C^2B$. The squared scalar part of the ordered return and its squared weighted axial coordinate are
+$$
+w_{\mathrm D}^2=\frac{(1+C)^2(1+B)}{4(1+c)},\qquad
+d^2=\frac{t^2(1-B^2)}{16(1-c^2)}.
+$$
+These follow from its endpoint-axis determinant and the product-Gram scalar formula. The balanced triangle has squared scalar $(1+\sqrt c)^2/[2(1+c)]$. Writing $k=1-B$, the difference $T_{\mathrm{bal}}$ between the latter scalar and $w_{\mathrm D}^2$ satisfies
+$$
+\frac{T_{\mathrm{bal}}}{d^2}
+=\frac4{2-k}\left(1+\frac{C^2 k}{t}\right)
+\left(1-\frac{2Ck}{t(1+\sqrt B)^2}\right)
+=2+\tfrac12\epsilon^2+o(\epsilon^2).
+$$
+Here $k/t\sim\epsilon^2/2$. The exact triangle radius formula gives
+$T(\delta)-T_{\mathrm{bal}}=(K^2/4)\delta^2(1+o(1))$. Since $d\sim K\epsilon/(4\sqrt2)$, this contributes $8\delta^2/\epsilon^2$ to the quotient $T/d^2$ at leading order. The native scale has $d/\epsilon^2\to1/2$, $\delta_{\mathrm{cal}}\sim\epsilon^2$, and $\delta_{\mathrm{sat}}\sim\epsilon^2/2$. Therefore
+$$
+\frac{T_{\mathrm{cal}}}{d^2}=2+17d+o(d),\qquad
+\frac{T_{\mathrm{sat}}}{d^2}=2+5d+o(d).
+$$
+At onset the angle is $\arctan(d/(d-T_{\mathrm{cal}}))$. At saturation it is $\arctan(d/\sqrt{d^2+T_{\mathrm{sat}}^2})+\arcsin(T_{\mathrm{sat}}/\sqrt{2d^2+T_{\mathrm{sat}}^2})$. Taylor expansion gives the two coefficients. The replay checks the scalar and determinant formulas, the intermediate threshold equation, and both angle coefficients with high-precision finite Spin.
+
+### Forward calibration by the physical departure tangent {#ou-rh-waist-one-join-body-axis}
+
+Use the thin middle-axis native clock, the same signed endpoints, and the prescribed inverse-Gauss images of all minor normal arcs, including the return edge. Let $n$ be the normal-sphere departure tangent of the direct arc and $b$ the actual unit departure tangent of its inverse-Gauss image. Hold the forward budget at $2d$, where $d=\Delta U\cdot n$ is the calibrated axial difference, and permit free common roll with the measured third axis fixed to $b$. For each prefix from $142$ through $286$, the longest feasible one-join route has fine split and length price
+$$
+\delta_b=\left(\frac{R+3}{8}+o(1)\right)\epsilon^2,\qquad
+L_{\max}-L_b
+=\left(\frac{\mu(3R+1)^2}{4096}+o(1)\right)\alpha^9 .
+$$
+Here $\epsilon=\beta/\alpha$, $\mu=1/\sqrt2-1/2$, $\lambda=1/\sqrt2$ and $R=(\lambda/\mu)^2$.
+
+By the ambient tangent-plane connection formula, the exact Levi-Civita transport on each prescribed inverse-Gauss arc is the orthogonal minimal normal-plane rotation. Along the normal great circle the generator $N'N^{\mathsf T}-N(N')^{\mathsf T}$ has constant plane and coefficient equal to angular speed. The tangent hyperplane at the body point and at its normal-sphere image is the same Euclidean space $N^\perp$. The ordered rotation products therefore agree as tangent maps under this ambient identification. The chosen near-identity Spin lifts agree, and $\Delta U$ is also the actual weighted Spin difference. [Bilateral rotors for the actual normal connection](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+At the waist the inverse-Gauss differential has eigenvalues $\mu$ in the angular directions and $\lambda$ along the height axis $f$. With $h=n\cdot f$ and $m=(f-hn)/\sqrt{1-h^2}$, its normalized image of $n$ is
+$$
+b=\frac{\mu n+(\lambda-\mu)h f}{\sqrt{\mu^2(1-h^2)+\lambda^2 h^2}}
+=\cos\vartheta\,n+\sin\vartheta\,m .
+$$
+For positive middle height, $h\sim\epsilon/\sqrt2$ and $\vartheta\sim(\sqrt R-1)\epsilon/\sqrt2$. The opposite height choice follows by the waist reflection. Fine splits near the length maximum have true transverse gap $g/d=1+\epsilon^2-2\delta+o(\epsilon^2)$ and trace $T=2d^2+o(d^2)$. In the $(u,m,n)$ coordinates of the signed Spin locus, the two $u$ coordinates are respectively $o(d)$ and $\pm(d+o(d))$. The squared transverse norm difference is $d^2+o(d^2)$. It follows that the difference of the two squared $m$ coordinates is $2d^2+o(d^2)$. Since their sum is asymptotic to $-K/2$ with $K=-\log c$, the actual difference of those coordinates is
+$$
+\Delta U\cdot m=-4d^2/K+o(d\epsilon)
+             =-\left(1/\sqrt2+o(1)\right)d\epsilon .
+$$
+Write $J=(R-1)/4$, $d_b=\Delta U\cdot b$, and $g_b^2=d^2+g^2-d_b^2$. The angle and difference formulas give
+$$
+d_b/d=1-J\epsilon^2+o(\epsilon^2),\qquad
+g_b/d=1+(1+J)\epsilon^2-2\delta+o(\epsilon^2).
+$$
+The two individual axial readings change at order $d$, since their common $m$ component is of order $K$. Their difference keeps the axial coefficient and changes at the smaller order $d\epsilon^2$.
+
+For every allowed roll, the four positive-third real-factor corners bound $|X|+|Y|+d_b+T$, because $d_b,T>0$. At budget $2d$ their bound implies $|X|+|Y|\le d+O(d\epsilon^2)$. Since $X^2+Y^2=g_b^2$ and $g_b/d\to1$, the smaller coordinate is $O(d\epsilon^2)$. Each horizontal doubled row imposes its coordinate cap $d$. Hence $g_b\le d+o(d\epsilon^2)$, which gives $\delta\ge(1+J)\epsilon^2/2+o(\epsilon^2)$. On the native schedule $2d/\epsilon^2\to1$ and $J>1$. At this threshold the sum $d_b+g_b+T$ has slack at scale $d\epsilon^2$ because it is $2d+(1-J+o(1))d\epsilon^2$.
+
+For attainment choose the height-carrying-first order and align the transverse difference along $-Y$ in the frame with third axis $b$. The common leading Spin component points along $+X$. The two potentially amplifying directed half-unit corners in this alignment first occur at $287,446$, so all active half-unit corners in these prefixes attenuate at order $Kd$. The active two-coordinate rows have even half-gap at most $(1+o(1))d^2$. To see this, let $e_b$ be the direction of the projected difference and let $V$ be the mean imaginary vector. Its projections on $b,e_b$ sum to $d+o(d)$, using $V\cdot\Delta U=T/2+o(d^2)$ and $d_b\sim g_b\sim d$. Each projection is $O(d)$. In an active two-coordinate row the two half-unit sign vectors agree on the $(e_b,b)$ plane and disagree on its perpendicular axis. They therefore cancel the off-plane mixed term. Evaluating the in-plane term and subtracting the trace leaves the stated bound. Thus the real-factor slack controls all active nondoubled rows. The pure doubled rows fit at any split above $(1+J)\epsilon^2/2$ by a fixed positive multiple of $\epsilon^2$ for sufficiently short spans.
+
+The feasible witnesses localize every longer candidate to the fine split scale. The opposite waypoint sign has a much larger transverse gap, and the height-carrying-first order gives the longer unconstrained route by a gap of order $\alpha^3\epsilon^2$. The length loss in that order is $(\mu+o(1))\alpha(\delta+J\epsilon^2)^2$. Substituting the sharp split yields $(\mu+o(1))\alpha\epsilon^4(3R+1)^2/64$. The native relation $\epsilon\sim\alpha^2/(2\sqrt2)$ gives the ninth-order coefficient. The replay evaluates the ambient rotation products and all actual forward gate factors through zero $286$ on both sides of the threshold.
