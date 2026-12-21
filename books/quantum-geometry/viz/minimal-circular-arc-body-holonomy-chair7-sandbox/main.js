@@ -129,14 +129,17 @@ function draw(sc,state,P) {
   const tube = (key,points,color,r=0.012,glow=0.35) =>
     sc.tube(key,points,{color,r,glow});
   const arrow = (p,w,color,length) => sc.arrow(p,add(p,mul(w,length)),{color,width:4*size,headSize:15*size});
-  const tag = (name,p,role='cy') => {
+  const tag = (name,p,role='cy',offset=0) => {
     const [x,y] = sc.p(p);
-    if (x>20 && x<sc.W-20 && y>48 && y<sc.H-34) sc.tag(name,p,name,'num backed c-'+role);
+    if (x>12 && x<sc.W-12 && y>48 && y<sc.H-34) {
+      const dy=offset && y-offset<72 ? offset : -offset;
+      sc.tag(name,p,name,'num backed c-'+role,{dy});
+    }
   };
   const axisTags = () => basis.forEach((a,i) => {
     const [x,y]=sc.p(a);
     const angle=Math.atan2(y-sc.cy,x-sc.cx);
-    const gap=16+8*size;
+    const gap=preset===vector ? 36 : 16+8*size;
     const dx=gap*Math.cos(angle), dy=gap*Math.sin(angle);
     if (x+dx>12 && x+dx<sc.W-12 && y+dy>56 && y+dy<sc.H-38 && dot(a,sc.facing())>0)
       sc.tag('axis'+i,a,'+'+'XYZ'[i],'num backed c-cy',{dx,dy,occlude:false});
@@ -162,7 +165,8 @@ function draw(sc,state,P) {
       axisTags();
       for (const a of basis) sc.ring(mul(a,1.008),{normal:a,r:12*size,color:P.cyan});
     }
-    return;
+    const {a,b}=shell.edges[0];
+    return boundary(a,b,0.5,t);
   }
 
   if (preset === chair) {
@@ -185,13 +189,13 @@ function draw(sc,state,P) {
       sc.glass('core',center,r,{color:P.cyan,alpha:0.19});
       shell.edges.forEach(({a,b},i) => tube('child'+i,curve(s => child(arc(a,b,s))),P.cyan,0.009));
       for (const p of basis) {
-        sc.line([p,child(p)],{color:P.amber,dash:[5,5],alpha:0.65});
+        sc.line([p,child(p)],{color:P.ink,dash:[5,5],alpha:0.65});
         bead(child(p),P.ink);
       }
-      for (const radius of [0.43,0.47]) sc.circle(center,k,radius,{color:P.amber,alpha:0.65,fade:false});
+      for (const radius of [0.43,0.47]) sc.circle(center,k,radius,{color:P.ink,alpha:0.65,fade:false});
       tag('42',add(center,mul(k,r+0.02)),'am');
     }
-    return;
+    return body===cavity ? arc(X,Y,0.5) : unit([1,1,1]);
   }
 
   if (preset === cascade) {
@@ -206,7 +210,9 @@ function draw(sc,state,P) {
     if (d>0) {
       sc.circle(center,X,d,{color:P.magenta,width:1.6,alpha:0.72});
       sc.fan(curve(s => [x,d*Math.cos(2*pi*s),d*Math.sin(2*pi*s)],72),{fill:P.magenta,alpha:0.12});
-      sc.line([O,meridian(1),center,end,O],{color:P.ink,alpha:0.76});
+      sc.line([O,meridian(1),center,O],{color:P.ink,alpha:0.76});
+      const foot = [x,B/R,0];
+      sc.line([center,foot,end,center],{color:P.ink,alpha:0.76});
       tube('meridian',curve(meridian),P.cyan,0.021);
       if (v>0) tube('latitude',curve(slice),P.magenta,0.022);
       bead(meridian(1),P.cyan);
@@ -215,9 +221,9 @@ function draw(sc,state,P) {
     const p = t===1 ? end : t<0.5 ? meridian(2*t) : slice(2*t-1);
     arrow(O,p,P.amber,1);
     bead(p,P.amber,8);
-    tag('P',mul(p,1.1),'am');
+    tag('P',p,'am',30);
     if (u) tag('+X',mul(X,1.08));
-    return;
+    return p;
   }
 
   if (preset === vector) {
@@ -240,7 +246,7 @@ function draw(sc,state,P) {
     arrow(mul(X,1.03),Y,P.cyan,0.52);
     arrow(mul(point,1.04),tangent,P.amber,0.47);
     bead(point,P.amber,7);
-    return;
+    return point;
   }
 
   // The ribbon records the normalized rotor's half angle, one sector per loop.
@@ -261,9 +267,11 @@ function draw(sc,state,P) {
   // Offset the vector frame towards +X so the two arrows stay distinct at identity.
   arrow(mul(X,0.11),radial(phase*2),P.cyan,0.62);
   arrow(O,radial(phase),P.amber,0.88);
-  bead(ribbon(t/8,0),P.amber,8);
-  tag('+1',mul(Y,1.12),'vi');
-  tag('−1',mul(Y,-1.12),'vi');
+  const point=ribbon(t/8,0);
+  bead(point,P.amber,8);
+  tag('+1',ribbon(0,0),'vi',32);
+  tag('−1',ribbon(0.5,0),'vi',32);
+  return point;
 }
 
 const tuple = a => '('+a.join(', ')+')';
@@ -324,8 +332,9 @@ function audit({preset,t,u,v},L) {
       [L('每片三条弧','Three arcs per cell'),body.cells.length+' × 3 = '+incidences+L(' 次关联',' incidences')],
       [L('保留的边界弧','Surviving boundary arcs'),open ? 'XY · YZ · ZX  (+,+,+)' : '∅']],
     why:L('两片共用的弧计两次，在模 2 下相消。','Each shared arc counts twice and cancels modulo 2.'),
-    model:'π_macro · '+L('秩','Rank')+' '+body.rank+' · '+L('零度','Nullity')+' '+body.nullity+
-      (open ? ' · '+L(...experiments[chair].model) : '')};
+    model:open
+      ? 'π_macro · '+L('秩','Rank')+' 3 · '+L('零度','Nullity')+' 9 · '+L(...experiments[chair].model)
+      : '∂₂[S_oct] = 0 · '+L('闭合球面 12 条偶关联内弧模 2 全相消（无开口喉口）','Closed sphere: all 12 even-incidence arcs cancel modulo 2 (no open throat)')};
 }
 
 function comparisons(p,L) {
@@ -344,6 +353,7 @@ function mount() {
   const P = {...palette,deep:palette.panelEdge,purple:palette.faint};
   const options = {canvas:$('cv'), onChange:() => paint()};
   const sc = kit.solid(stage,options);
+  const handle = $('stageHandle');
   const paint = kit.painter(() => {
     const h = stage.clientHeight, w = stage.clientWidth;
     const top = TRV.thumbMode ? 0 : title.parentNode.offsetTop+title.parentNode.offsetHeight;
@@ -352,8 +362,14 @@ function mount() {
     options.radius = Math.max(1,radius)/Math.min(w,h);
     options.cy = (top+bottom)/(2*h);
     sc.begin();
-    draw(sc,state,P);
+    const focus=draw(sc,state,P);
     sc.end();
+    if (!TRV.still) {
+      const [x,y]=sc.p(focus);
+      const pad=handle.offsetWidth/2+5;
+      handle.style.left=kit.clamp(x,pad,w-pad)+'px';
+      handle.style.top=kit.clamp(y,top+pad,bottom-pad)+'px';
+    }
   },[stage,title.parentNode,legend]);
 
   const lambda = kit.field($('lambda'),{fmt:x => x.toFixed(2),onInput:seek});
@@ -368,6 +384,48 @@ function mount() {
     format:t => looping(state.preset) ? 'N '+t.toFixed(2) :
       state.preset===morph ? 'λ '+t.toFixed(2) : Math.round(100*t)+'%',
     onChange(t) { state.t=t; update(); }
+  });
+
+  // Scrub relative to the press. Several loop counts project onto the same point.
+  function parameter() {
+    if (state.preset===chair) return $('puncture');
+    if (state.preset===cascade) return $('u');
+    return $(looping(state.preset) ? 'loops' : 'lambda');
+  }
+  function adjust(input,value) {
+    if (input===$('puncture')) seek(value>=0.5 ? 1 : 0);
+    else {
+      input.valueAsNumber=value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+  }
+  const current = input => input.valueAsNumber ?? Number(state.t>=0.5);
+  const maximum = input => Number(input.max || 1);
+  handle.addEventListener('keydown',event => {
+    const input=parameter(), step=Number(input.step || 1);
+    const values={Home:0,End:maximum(input),ArrowLeft:current(input)-step,ArrowDown:current(input)-step,
+      ArrowRight:current(input)+step,ArrowUp:current(input)+step};
+    if (!Object.hasOwn(values,event.key)) return;
+    event.preventDefault();
+    adjust(input,values[event.key]);
+  });
+  let drag;
+  handle.addEventListener('pointerdown',event => {
+    if (drag || event.button!==0 || TRV.still) return;
+    clock.pause();
+    const input=parameter();
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,input,start:current(input)};
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove',event => {
+    if (drag?.id!==event.pointerId || drag.input!==parameter()) return;
+    const dx=event.clientX-drag.x, dy=drag.y-event.clientY;
+    const delta=Math.abs(dx)>=Math.abs(dy) ? dx : dy;
+    const span=drag.input===$('puncture') ? 56 : Math.min(260,stage.clientWidth*0.65);
+    adjust(drag.input,drag.start+delta*maximum(drag.input)/span);
+  });
+  handle.addEventListener('lostpointercapture',event => {
+    if (event.pointerId===drag?.id) drag=null;
   });
 
   const node = (tag,text) => {

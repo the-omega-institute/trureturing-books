@@ -47,8 +47,9 @@
     </section>
   </aside>
   <main class="center">
-    <div class="stage" id="stage" data-thumb tabindex="0">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="三维极小圆弧体交互舞台（WASD 旋转，加减号缩放，R 复位）" data-aria-en="Interactive 3D minimal circular-arc body stage (WASD orbit, plus or minus zoom, R reset)" aria-keyshortcuts="a d w s + - r">
       <canvas class="fill" id="cv" role="img" aria-label="可旋转的极小圆弧体" data-aria-en="Rotatable minimal circular-arc body"></canvas>
+      <button class="handle" type="button" id="stageHandle" aria-label="拖动或用方向键调节当前几何参数" data-aria-en="Drag or use arrow keys to adjust current geometric parameter"></button>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
       <div class="hud-bl" id="legend"></div>
     </div>
@@ -106,6 +107,17 @@
     <p><span class="zh">利普希茨整数四元数按右到左的顺序作用。每圈乘积为 (1+j)(1+i)(1+k) = 2(1+i)。归一化得到八阶旋子 (1+i)/√2。</span><span class="en">The Lipschitz integer quaternions act from right to left. One circuit gives (1+j)(1+i)(1+k) = 2(1+i). Normalizing gives the order-eight rotor (1+i)/√2.</span></p>
     <p><span class="zh">以各弧的关联次数模 2 为对角元，所得投影的秩为奇数次弧数，零度为偶数次弧数。</span><span class="en">Use incidence parity on each arc as a diagonal projection. Its rank counts odd incidences and its nullity counts even ones.</span></p>
     <div class="lean model"><span class="ok">MODEL</span><span class="zh">变形中途只作构形示意。把开口读作虫洞 42 并在其中嵌入子体是模型解释。</span><span class="en">The intermediate morph illustrates a change of shape. The wormhole at address 42 and its nested body are model interpretations.</span></div>
+    <div class="lean argued">
+      <span class="ok">ARGUED</span>
+      <ul>
+        <li><span class="zh">球面角超</span><span class="en">Spherical excess</span> · Girard (1629), Gauss (1827), Bonnet (1848)</li>
+        <li><span class="zh">克莱因瓶粘合</span><span class="en">Klein-bottle gluing</span> · Klein (1882), Hatcher (2002)</li>
+        <li><span class="zh">旋转、圆的有理参数化、正交映射与整数四元数</span><span class="en">Rotations, rational maps of the circle, orthogonal maps and integer quaternions</span> · Rodrigues (1840), Hamilton (1844), Cayley (1846), Lipschitz (1886), Hurwitz (1896)</li>
+        <li><span class="zh">测地平行移动与旋子双覆盖</span><span class="en">Geodesic parallel transport and the spinor double cover</span> · Levi-Civita (1917), Cartan (1922/1926), Dirac (1928)</li>
+        <li><span class="zh">单纯形曲率与格点规范链路</span><span class="en">Simplicial curvature and lattice gauge links</span> · Regge (1961), Wilson (1974)</li>
+        <li><span class="zh">Chair7 与 Chair44 自相似铺砖</span><span class="en">Chair7 and Chair44 rep-tiles</span> · Golomb (1964), Baake &amp; Grimm (2013), Tsiokos (2026)</li>
+      </ul>
+    </div>
     <div class="lean open">
       <span class="ok">OPEN</span>
       <span class="zh">三个物理问题仍待解决。如何从嵌套的 Chair7 恢复连续统雷吉–杨–米尔斯作用量？手征费米子如何穿过三弧喉领并避免费米子倍增？能否从 3 + 9 剖分推出规范耦合常数的跑动而无需拟合参数？</span>

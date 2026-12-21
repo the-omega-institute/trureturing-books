@@ -137,6 +137,7 @@ async function narrow(T,lang,width) {
         await settle(page);
       }
       const view=await stageView(page,'#stage',true);
+      await stageChecks(page,lang);
       const {extent,clearHud,clipped}=await inkBounds(page);
       const x=await overflowX(page);
       const label=[lang,width,preset,scale,extent.map(a => a.toFixed(3)).join('×')].join(' ');
@@ -169,20 +170,19 @@ async function drawerChecks(T,p,lang) {
   const gids=entry.lean.map(ref => ref.gid);
   assert.equal(gids.length,22);
   assert.equal(new Set(gids).size,22);
+  for (const [kind,color] of Object.entries({num:'cyan',model:'amber',argued:'violet',open:'warn'})) {
+    const badge=dialog.locator('.lean.'+kind+' .ok');
+    assert.equal(await badge.innerText(),kind.toUpperCase());
+    await checkColor(badge,color);
+  }
+  const literature=await dialog.locator('.lean.argued').innerText();
+  for (const name of ['Girard','Gauss','Bonnet','Klein','Hatcher','Rodrigues','Hamilton','Cayley',
+    'Lipschitz','Hurwitz','Levi-Civita','Cartan','Dirac','Regge','Wilson','Golomb','Baake & Grimm','Tsiokos','Chair7','Chair44'])
+    assert.ok(literature.includes(name),name);
   const groups=await dialog.locator('.lean:has(a[data-lean-gid])').evaluateAll(boxes =>
     boxes.map(box => [box.hasAttribute('data-axiom-free'),
       [...box.querySelectorAll('a[data-lean-gid]')].map(a => a.dataset.leanGid)]));
   assert.deepEqual(groups,[[true,gids.slice(0,8)],[false,gids.slice(8)]]);
-  const badge=dialog.locator('.lean.open .ok');
-  assert.equal(await badge.innerText(),'OPEN');
-  assert.ok(await badge.evaluate(el => {
-    const probe=document.createElement('span');
-    probe.style.color='var(--warn)';
-    el.append(probe);
-    const matches=getComputedStyle(probe).color===getComputedStyle(el).color;
-    probe.remove();
-    return matches;
-  }));
   const links = await p.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
     anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
   assert.deepEqual(links, [
@@ -217,12 +217,15 @@ async function phoneAndStills(T,lang) {
     await p.locator('#stage').scrollIntoViewIfNeeded();
     await settle(p);
     const ink=await inkBounds(p);
-    assert.ok(!ink.clipped && ink.clearHud && ink.extent.every(a => a>0.4),JSON.stringify(ink));
+    await stageChecks(p,lang);
+    assert.ok(!ink.clipped && ink.clearHud && ink.extent.every(a => a>=0.54),JSON.stringify(ink));
     assert.equal(await overflowX(p),0);
     assert.equal(await p.innerText('#hero'),answers[i]);
     if (lang==='en') assert.deepEqual(await cjkLeftovers(p),[]);
     const still=await openStill(T,book,id,preset,lang);
     assert.equal(await still.textContent('#hero'),answers[i]);
+    if (lang==='en') assert.deepEqual(await cjkLeftovers(still),[]);
+    assert.ok(await still.isHidden('#stageHandle'));
     await still.context().close();
   }
   await p.context().close();
@@ -260,7 +263,8 @@ async function controls(T,lang) {
     await choose(i);
     await settle(p);
     const ink=await inkBounds(p);
-    assert.ok(!ink.clipped && ink.clearHud && ink.extent.every(a => a>0.4),JSON.stringify(ink));
+    await stageChecks(p,lang);
+    assert.ok(!ink.clipped && ink.clearHud && ink.extent.every(a => a>=0.54),JSON.stringify(ink));
     assert.equal(await hero(),answers[i]);
     assert.equal(await p.locator('.key').count(),1);
     assert.ok(await p.locator('#readouts dd').count()<=6);
@@ -279,7 +283,9 @@ async function controls(T,lang) {
     if (i===4) {
       assert.match(await p.innerText('#modelNote'),lang==='en' ? /π_macro.*Rank 3.*Nullity 9/ : /π_macro.*秩 3.*零度 9/);
       await p.click('#puncture');
-      assert.match(await p.innerText('#modelNote'),lang==='en' ? /Rank 0.*Nullity 12/ : /秩 0.*零度 12/);
+      assert.ok((await p.innerText('#modelNote')).startsWith('∂₂[S_oct] = 0'));
+      assert.doesNotMatch(await p.innerText('#modelNote'),/π_macro|Rank|Nullity|秩|零度|42/);
+      assert.match(await p.innerText('#modelNote'),lang==='en' ? /Closed sphere: all 12 even-incidence arcs cancel modulo 2/ : /闭合球面 12 条偶关联内弧模 2 全相消/);
       assert.match(await p.innerText('#readouts'),/8 × 3 = 24/);
       await p.click('#puncture');
       assert.equal(await p.innerText('#readouts'),ledger);
@@ -287,6 +293,8 @@ async function controls(T,lang) {
     if (lang==='en') assert.deepEqual(await cjkLeftovers(p),[]);
     await p.click('[data-lens=num]');
     assert.ok(await p.isHidden('#model'));
+    if (i===1 || i===4) await geometryColors(p,i);
+    await handleChecks(p,i);
     assert.equal(await overflowX(p),0);
     T.check(lang+' '+preset+' desktop, ledger and lens',true);
   }
@@ -324,6 +332,125 @@ async function controls(T,lang) {
   await p.click('#puncture');
   assert.equal(await hero(),'12 = 3 + 9');
   T.check(lang+' interactive controls, pointer orbit, zoom, keyboard, transport and puncture',true);
+}
+
+async function checkColor(locator,token) {
+  const {actual,expected,green,border}=await locator.evaluate((el,name) => {
+    const probe=document.createElement('span');
+    el.append(probe);
+    const color=key => {
+      probe.style.color='var(--'+key+')';
+      return getComputedStyle(probe).color;
+    };
+    const expected=color(name), green=color('ok');
+    probe.remove();
+    const style=getComputedStyle(el);
+    return {actual:style.color,expected,green,border:el.matches('.handle') ? style.borderTopColor : null};
+  },token);
+  assert.notEqual(actual,green);
+  assert.equal(actual,expected,token);
+  if (border) assert.equal(border,expected);
+}
+
+async function stageChecks(p,lang) {
+  const stage=p.locator('#stage'), handle=stage.locator('button.handle#stageHandle');
+  assert.equal(await stage.evaluate(el => getComputedStyle(el).containerType),'size');
+  assert.equal(await stage.getAttribute('role'),'region');
+  assert.equal(await stage.getAttribute('aria-keyshortcuts'),'a d w s + - r');
+  assert.equal(await stage.getAttribute('aria-label'),lang==='en'
+    ? 'Interactive 3D minimal circular-arc body stage (WASD orbit, plus or minus zoom, R reset)'
+    : '三维极小圆弧体交互舞台（WASD 旋转，加减号缩放，R 复位）');
+  assert.equal(await handle.getAttribute('aria-label'),lang==='en'
+    ? 'Drag or use arrow keys to adjust current geometric parameter' : '拖动或用方向键调节当前几何参数');
+  assert.ok(await handle.isVisible());
+  await checkColor(handle,'amber');
+  assert.ok(await handle.evaluate(el => {
+    const box=el.getBoundingClientRect(), stage=el.parentElement.getBoundingClientRect();
+    const clearTags=[...el.parentElement.querySelectorAll('.tag:not([hidden])')].every(tag => {
+      const r=tag.getBoundingClientRect();
+      return r.right<=box.left || r.left>=box.right || r.bottom<=box.top || r.top>=box.bottom;
+    });
+    return clearTags && box.left>stage.left && box.right<stage.right &&
+      box.top>document.querySelector('.hud-tl').getBoundingClientRect().bottom &&
+      box.bottom<document.querySelector('.hud-bl').getBoundingClientRect().top;
+  }),'handle clears visible labels, title and legend');
+}
+
+// Inspect the calls reaching the real renderer during one repaint.
+async function geometryColors(p,index) {
+  const {lines,circles,tubes,ink,amber,violet}=await p.evaluate(() => {
+    const sc=TRV.solids[0], {ink,amber,violet}=TRV.palette;
+    const calls={line:[],circle:[],tube:[]};
+    const originals={};
+    for (const name of Object.keys(calls)) {
+      originals[name]=sc[name];
+      sc[name]=(...args) => {
+        calls[name].push(args);
+        return originals[name](...args);
+      };
+    }
+    try {
+      sc.refresh();
+      TRV.kit.flush();
+    } finally { Object.assign(sc,originals); }
+    return {lines:calls.line,circles:calls.circle,tubes:calls.tube,ink,amber,violet};
+  });
+  if (index===1) {
+    const neutral=lines.filter(([,s]) => s.color===ink && !s.dash).map(([points]) =>
+      points.map(point => point.map(n => Number(n.toFixed(9)))));
+    const o=[0,0,0], center=[-0.6,0,0];
+    assert.deepEqual(neutral,[[o,[-0.6,0.8,0],center,o],
+      [center,[-0.6,-0.64,0],[-0.6,-0.64,0.48],center]],'closed meridian and slice for (2,3)');
+  } else {
+    assert.deepEqual(lines.map(([,s]) => [s.dash,s.color]),Array(3).fill([[5,5],ink]));
+    assert.deepEqual(circles.map(([,,r,s]) => [r,s.color]),[[0.43,ink],[0.47,ink]]);
+    const seams=tubes.filter(([key]) => key.startsWith('seam'));
+    assert.equal(seams.length,12);
+    assert.equal(tubes.filter(([,,s]) => s.color===amber).length,3);
+    for (const [key,points,s] of seams) {
+      const positive=[points[0],points.at(-1)].every(point => Math.max(...point)>0.99);
+      assert.equal(s.color,positive ? amber : violet,key);
+    }
+    assert.deepEqual(await p.locator('#stage .tag.c-am:visible').allTextContents(),['42']);
+  }
+}
+
+async function handleChecks(p,i) {
+  const handle=p.locator('#stageHandle');
+  await settle(p);
+  const rim=[Math.SQRT1_2,Math.SQRT1_2,0];
+  const focus=[rim,[-0.6,-0.64,0.48],[1,0,0],[0,-0.875,0],rim][i];
+  const error=await handle.evaluate((el,focus) => {
+    const [x,y]=TRV.solids[0].p(focus);
+    return Math.hypot(parseFloat(el.style.left)-x,parseFloat(el.style.top)-y);
+  },focus);
+  assert.ok(error<1,presets[i]+' projection error '+error);
+  const input=p.locator(['#lambda','#u','#loops','#loops','#puncture'][i]);
+  const read=() => input.evaluate(el => el.valueAsNumber ?? Number(el.getAttribute('aria-pressed')==='true'));
+  const first=['8 − 12 + 6 = 2','(10, 0, 0, 0, 10)','w0 = (0, 1, 0)','q^0 = +1','12 = 0 + 12'];
+  const next=['λ = 0.01','(0, -16, 12, 20, 20)',answers[2],'q^1 = (2, 2, 0, 0)',answers[4]];
+  const last=[answers[0],'(-240, -80, 60, 100, 260)','w8 = (0, 1, 0)','q^8 = +4096',answers[4]];
+  const step=i===0 ? 0.01 : 1, max=[1,5,8,8,1][i];
+  for (const [key,value,hero] of [['Home',0,first],['ArrowRight',step,next],['ArrowLeft',0,first],
+    ['ArrowUp',step,next],['ArrowDown',0,first],['End',max,last]]) {
+    await handle.press(key);
+    assert.equal(await read(),value,presets[i]+' '+key);
+    assert.equal(await p.innerText('#hero'),hero[i],key);
+  }
+  await settle(p);
+  const box=await handle.boundingBox(), x=box.x+box.width/2, y=box.y+box.height/2;
+  const camera=() => p.evaluate(() => ({...TRV.solids[0].cam}));
+  const before=await camera();
+  await p.mouse.move(x,y);
+  await p.mouse.down();
+  await p.mouse.move(x-100,y,{steps:3});
+  assert.ok(await read()<max,presets[i]+' drag');
+  assert.notEqual(await p.innerText('#hero'),last[i]);
+  await p.mouse.move(x,y);
+  await p.mouse.up();
+  assert.equal(await read(),max);
+  assert.equal(await p.innerText('#hero'),last[i]);
+  assert.deepEqual(await camera(),before);
 }
 
 exactChecks();
