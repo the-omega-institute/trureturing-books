@@ -35,6 +35,8 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
   border-radius: 50%; pointer-events: none;
 }
 .handle::after { inset: 15px; background: currentColor; }
+/* The WebGL collar supplies the inner ring, including in print. */
+.handle.collar::before { display: none; }
 #stage .handle:focus-visible { outline-offset: 2px; }
 :root:is([data-shot], [data-thumb-mode]) #stageHandle { display: none; }
 .lab .strip { height: 98px; order: 1; }

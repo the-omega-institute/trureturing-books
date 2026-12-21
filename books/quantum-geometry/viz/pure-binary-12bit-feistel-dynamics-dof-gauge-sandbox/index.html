@@ -93,13 +93,13 @@
       </section>
     </div>
     <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiments">
-      <button class="tbtn" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
+      <button class="tbtn" id="back" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
       <div class="what"></div>
       <button class="tbtn" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">›</button>
     </nav>
   </main>
   <aside class="side" id="evidence">
-    <button class="chip" type="button" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Principles and evidence</span></button>
+    <button class="chip" type="button" id="infoBtn" aria-label="原理与依据" data-aria-en="Principles and evidence" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Principles and evidence</span></button>
     <section class="panel sec" id="controls">
       <label for="delta"><span class="zh">私有改写 Δ</span><span class="en">Private rewrite Δ</span><output id="value" for="delta"></output></label>
       <input id="delta" type="range" min="0" max="63" step="1">
@@ -111,7 +111,7 @@
         <label for="gate"><span class="zh">三轴同门</span><span class="en">Gate on all three axes</span></label>
         <select id="gate"></select>
         <div class="chips">
-          <button class="chip" id="inverse" type="button">Φ⁻¹</button>
+          <button class="chip" id="inverse" type="button" aria-label="反向还原" data-aria-en="Trace the inverse">Φ⁻¹</button>
           <button class="chip" id="rest" type="button"><span class="zh">不动点</span><span class="en">Fixed point</span> 2688</button>
         </div>
       </div>
@@ -129,7 +129,7 @@
   <footer class="rail bar">
     <div class="transport">
       <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Rewind">↺</button>
-      <button class="tbtn" id="play" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="play" aria-pressed="false" aria-label="播放">▶</button>
       <button class="tbtn" id="step" aria-label="单步" data-aria-en="Step forward">▸▏</button>
     </div>
     <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="逐个改写" data-aria-en="Scan rewrites"></div>

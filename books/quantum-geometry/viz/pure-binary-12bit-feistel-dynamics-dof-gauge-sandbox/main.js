@@ -186,7 +186,7 @@ function viewport() {
   const down = axes.map(v => (sc.p(v)[1] - sc.cy) / sc.unit);
   const center = scale(down, ((top + bottom) / 2 - sc.cy) / sc.unit);
   const spans = {
-    [RACK]: [3.3, 3.1], [WIRE]: [3.65, 3.1], [FAN]: [3.5, 3.35],
+    [RACK]: [3.3, 3.1], [WIRE]: [3.8, 3.62], [FAN]: [3.5, 3.35],
     [HEAT]: [3.4, 2.7], [WELL]: [3.4, 2.8]
   };
   const [w, h] = spans[state.card];
@@ -196,6 +196,12 @@ function viewport() {
   function select(v) {
     const point = pos(v), [x, y] = sc.p(point);
     sc.bead(point, { key: 'selected', color: P.amber, r: size(.061) });
+    if (state.card === WIRE || state.card === WELL) {
+      // Project the collar ahead of the cubes and dial without moving its orthographic center.
+      const eye = sc.facing();
+      const front = add(v, scale(eye, 2.3 - kit.v3.dot(v, eye)));
+      sc.ring(pos(front), { key: 'selected-halo', color: P.amber, r: size(state.card === WIRE ? .16 : .10) });
+    }
     handle.style.left = kit.clamp(x, 25, sc.W - 25) + 'px';
     handle.style.top = kit.clamp(y, top + 25, bottom - 25) + 'px';
   }
@@ -261,6 +267,7 @@ function crossover({ pos, size, box, select }) {
     const shift = i - [0, 3, 6][bank];
     box('in-' + i, wire(0), .105, input[bank] >> shift & 1 ? tint : P.ink);
     box('out-' + i, wire(1), .105, output[target] >> shift & 1 ? tint : P.ink);
+    if (i === 6) select(wire(state.delta / 63));
     const a = reverse ? .26 : .74;
     sc.arrow(pos(wire(a)), pos(wire(a + (reverse ? -.14 : .14))), { color: tint, width: 3, headSize: size(.12) });
     if (bank === 0) sc.ring(pos(wire(.61)), { color: P.magenta, r: size(.081) });
@@ -268,7 +275,6 @@ function crossover({ pos, size, box, select }) {
       sc.bead(pos(wire(.35)), { color: P.violet, r: size(.082) });
     }
   }
-  select([3 * (state.delta / 63 - .5), -.7, -1.126]);
 }
 
 function fan({ pos, size, box, select }) {
@@ -488,6 +494,7 @@ const clock = kit.clock({
   range: $('lam'), rangeStep: 1, label: $('tau'), play: $('play'), max: 63, rate: 6,
   format: t => 'Δ ' + Math.round(t),
   onChange(t) {
+    playLabel();
     if (state.delta !== Math.round(t)) render(Math.round(t));
   }
 });
@@ -630,6 +637,25 @@ drawer.addEventListener('cancel', e => {
 });
 drawer.addEventListener('keydown', e => e.stopPropagation());
 
+function playLabel() {
+  const play = $('play');
+  const label = clock.playing ? L('暂停', 'Pause') : L('播放', 'Play');
+  if (play.getAttribute('aria-label') !== label) play.setAttribute('aria-label', label);
+}
+function syncTitles() {
+  const lang = TRV.lang();
+  for (const el of document.querySelectorAll('button[aria-label]')) {
+    const label = lang === 'en' ? (el.dataset.ariaEn || el.getAttribute('aria-label')) : el.getAttribute('aria-label');
+    if (label) el.title = label;
+  }
+}
+// The shell translates static labels at DOMContentLoaded. The clock also changes its action independently.
+document.addEventListener('DOMContentLoaded', syncTitles, { once: true });
+new MutationObserver(records => {
+  for (const { target } of records) {
+    if (target.matches('button[aria-label]')) target.title = target.getAttribute('aria-label');
+  }
+}).observe(document.body, { subtree: true, attributeFilter: ['aria-label'] });
 function localize() {
   const config = presets[state.card];
   text('title', L(...config.title));
@@ -640,8 +666,8 @@ function localize() {
   $('gate').replaceChildren(...gateNames.map((label, i) => new Option(L(...label) + ' · ' + i * 21, i * 21)));
   $('gate').value = inner6Of(state.seed);
   for (const b of $('modes').children) b.setAttribute('aria-label', L(...gateNames[b.dataset.mode]));
-  for (const b of document.querySelectorAll('button[aria-label]')) b.title = b.getAttribute('aria-label');
-  $('inverse').title = L('反向还原', 'Trace the inverse');
+  playLabel();
+  syncTitles();
   summarize();
   paint();
 }
@@ -653,6 +679,7 @@ const cards = kit.cards($('presets'), {
     clock.pause();
     Object.assign(state, { card, seed: card === WIRE ? pack12(5, 5, 0) : pack12(0, 3, 42),
       ext: 0, inverse: false, tamper: false, erase: card === HEAT, tick: 2 });
+    handle.classList.toggle('collar', card === WIRE || card === WELL);
     $('locks').hidden = card !== RACK;
     $('gates').hidden = card !== WIRE;
     $('boundary').hidden = card !== RACK && card !== WIRE;

@@ -1,5 +1,8 @@
 import { isDeepStrictEqual } from 'node:util';
-import { cjkLeftovers, openStill, playsAfter, session, settle, stageFirstChecks, stageView } from '../../../../tools/node/viz-testkit.mjs';
+import {
+  cjkLeftovers, openStill, playsAfter, prepareStill, routeLocalFonts, session, settle,
+  stageFirstChecks, stageView, STILL, stillQuery
+} from '../../../../tools/node/viz-testkit.mjs';
 
 const BOOK = 'quantum-geometry';
 const ID = 'pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox';
@@ -128,9 +131,48 @@ async function arithmetic() {
   check('Every six-tick history uses the written gate', r.histories);
 }
 
+async function controlLabels(p, lang, action) {
+  const bad = await p.evaluate(({ lang, action }) => {
+    const errors = [];
+    for (const el of document.querySelectorAll('[title], [aria-label]')) {
+      const name = el.id || el.outerHTML.slice(0, 80);
+      for (const key of ['title', 'aria-label']) {
+        const value = el.getAttribute(key);
+        if (value !== null && (!value.trim() || (lang === 'en' && /[\u3400-\u9fff\uf900-\ufaff]/.test(value)))) {
+          errors.push([name, key, value]);
+        }
+      }
+      if (el.matches('button[aria-label]') && el.title !== el.getAttribute('aria-label')) {
+        errors.push([name, el.title, el.getAttribute('aria-label')]);
+      }
+    }
+    const labels = lang === 'en'
+      ? { reset: 'Reset view', back: 'Previous experiment', rew: 'Rewind', step: 'Step forward',
+          infoBtn: 'Principles and evidence', stageHandle: 'Private rewrite' }
+      : { reset: '复位视角', back: '上一张', rew: '回到起点', step: '单步', infoBtn: '原理与依据', stageHandle: '私有改写' };
+    for (const [id, expected] of Object.entries({ ...labels, play: action })) {
+      const el = document.getElementById(id);
+      if (el?.title !== expected || el.getAttribute('aria-label') !== expected) errors.push([id, el?.title, expected]);
+    }
+    return errors;
+  }, { lang, action });
+  eq(lang + ' localized titles and labels · ' + action, bad, []);
+}
+
+async function initialControls() {
+  for (const [lang, play, pause] of [['en', 'Play', 'Pause'], ['zh', '播放', '暂停']]) {
+    await T.goto(BOOK, ID, '?lang=' + lang);
+    await controlLabels(page, lang, play);
+    await page.click('#play');
+    await controlLabels(page, lang, pause);
+    await page.click('#play');
+    await controlLabels(page, lang, play);
+  }
+}
+
 // Read the drawing buffers at native resolution. For publication views also check
 // the final composite, including the HUD and any antialiased edges.
-async function pixels(p, label, capture = false) {
+async function pixels(p, label, capture = false, scale = 1) {
   const png = capture ? (await p.screenshot()).toString('base64') : null;
   const stats = await p.evaluate(async png => {
     function sample(src) {
@@ -141,19 +183,27 @@ async function pixels(p, label, capture = false) {
       const ctx = cv.getContext('2d');
       ctx.drawImage(src, 0, 0);
       const rgba = ctx.getImageData(0, 0, width, height).data;
-      let ink = 0, green = 0, first;
+      let ink = 0, green = 0, amber = 0, first, top = height, bottom = -1;
+      const style = getComputedStyle(document.getElementById('stage'));
+      const lo = parseFloat(style.getPropertyValue('--top')) * devicePixelRatio;
+      const hi = height - parseFloat(style.getPropertyValue('--bottom')) * devicePixelRatio;
       for (let i = 0; i < rgba.length; i += 4) {
         if (!rgba[i + 3]) continue;
         ink++;
+        const y = Math.floor(i / 4 / width);
+        top = Math.min(y, top);
+        bottom = Math.max(y, bottom);
+        const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+        if (y >= lo && y < hi && r > 180 && g > 110 && b < 100 && r > g && g > b) amber++;
         if (rgba[i + 1] > Math.max(rgba[i], rgba[i + 2])) {
           green++;
           first ??= [i / 4 % width, Math.floor(i / 4 / width), ...rgba.slice(i, i + 4)];
         }
       }
-      return { width, height, ink, green, first };
+      return { width, height, ink, amber, green, first, margin: Math.min(top - lo, hi - bottom - 1) };
     }
     const stage = document.querySelector('#stage .solid-gl') || document.querySelector('#cv');
-    const result = { stage: sample(stage) };
+    const result = { stage: { ...sample(stage), webgl: stage.classList.contains('solid-gl') } };
     const trend = document.querySelector('#trend');
     if (!png && trend.clientWidth) result.trend = sample(trend);
     if (png) {
@@ -166,8 +216,14 @@ async function pixels(p, label, capture = false) {
   }, png);
   check(label + ' drawn buffers without green pixels', Object.values(stats).every(s => s.ink > 0 && s.green === 0),
     JSON.stringify(stats));
-  if (capture) eq(label + ' capture size', [stats.composite.width, stats.composite.height],
-    [p.viewportSize().width, p.viewportSize().height]);
+  if (capture) {
+    const size = [p.viewportSize().width * scale, p.viewportSize().height * scale];
+    eq(label + ' native WebGL and capture size', [stats.stage.webgl, stats.stage.width, stats.stage.height,
+      stats.composite.width, stats.composite.height], [true, ...size, ...size]);
+    check(label + ' amber visible on stage and in print', stats.stage.amber >= 10 * scale ** 2 &&
+      stats.composite.amber >= 10 * scale ** 2, JSON.stringify(stats));
+  }
+  return stats.stage;
 }
 
 async function layout(p, label, figure = false) {
@@ -220,7 +276,10 @@ async function layout(p, label, figure = false) {
   check(label + ' scene extent ≥ 0.54 and accessible handle', frame.extent >= .54 && frame.visible && frame.inside,
     JSON.stringify(frame));
   eq(label + ' containment, colors, width and stops', [frame.size, frame.stray, frame.overflow, frame.fits], ['size', [], 0, true]);
-  await pixels(p, label);
+  const stage = await pixels(p, label);
+  if ((await state(p)).card === cards[1]) {
+    check(label + ' four-gate wires fit between HUD blocks', stage.margin >= 0, JSON.stringify(stage));
+  }
 }
 
 async function sceneColors() {
@@ -340,7 +399,7 @@ async function interactions() {
       if (lang === 'en') eq('No CJK card ' + i, await cjkLeftovers(page), []);
       await layout(page, lang + ' desktop ' + i);
       if (lang === 'en') {
-        eq('Palette and amber marks ' + i, await sceneColors(), [[], [1, 1, 3, 2, 2][i]]);
+        eq('Palette and amber marks ' + i, await sceneColors(), [[], [1, 2, 3, 2, 3][i]]);
         await handles(i);
       }
     }
@@ -531,6 +590,7 @@ async function devices() {
       const p = await T.open(BOOK, ID, '?lang=' + lang + (figure ? '&embed=1&preset=' + cards[0] : ''),
         { viewport: { width, height }, reducedMotion: 'reduce' });
       await settle(p);
+      if (figure) await controlLabels(p, lang, lang === 'en' ? 'Play' : '播放');
       for (const [i, id] of cards.entries()) {
         if (i) await click('[data-tour="next"]', p);
         const s = await state(p);
@@ -551,15 +611,71 @@ async function devices() {
   await settle(cover);
   await pixels(cover, 'Cover', true);
   await cover.context().close();
-  for (const lang of ['zh', 'en']) for (const [i, id] of cards.entries()) {
-    const p = await openStill(T, BOOK, ID, id, lang);
-    const s = await state(p);
-    eq(lang + ' still ' + id, [s.card, s.delta, s.playing], [id, [18, 0, 17, 27, 13][i], false]);
-    if (i === 3) await heat(p, lang + ' print');
-    await pixels(p, lang + ' still ' + i, true);
-    await p.context().close();
-  }
 }
+
+async function wireSweep(p) {
+  const failures = [];
+  for (let delta = 0; delta < 64; delta++) {
+    const actual = await p.locator('#delta').evaluate((slider, value) => {
+      slider.value = value;
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+      window.TRV.kit.flush();
+      return window.FEISTEL12_DEBUG.state.delta;
+    }, delta);
+    const stage = await pixels(p, 'Four gates Δ ' + delta);
+    if (actual !== delta || !stage.webgl || stage.amber < 100 || stage.margin < 0) {
+      failures.push({ delta, actual, stage });
+    }
+  }
+  eq('Four gates retain the amber marker inside the frame at all 64 rewrites', failures, []);
+}
+
+async function stills(lang) {
+  const en = lang === 'en';
+  const frames = [
+    [18, 'p′ = n = 3 · n′ = 0 ⊕ 5 ⊕ 0 = 5', '4096 → 512 → 64 · Δ 18'],
+    [0, (en ? '00 · Inertia' : '00 · 自由惯性') + ' · Φ 45 → 1389', '4096 / 4096 · Δ 0 · u 0 → 21'],
+    [17, 'h₀ 2712 · 3 → 5 → 1 · Δ 17', '64/64 · 8/8 · [4 4 4 4 12 12 12 12]'],
+    [27, (en ? 'Uniform input' : '均匀输入') + ' · u ↦ u & 0x3E', '64 → 32 · 32 × (2 → 1) · 1 bit'],
+    [13, 'Δ 13 · w = 3 · ⌊14 / 4⌋ = 3', 'n₀…₆ 3 → 5 → 7 → 0 → 4 → 2 → 5']
+  ];
+  // T.open fixes DPR at 1. Use the publication context and preparation from viz-thumbs for 2×.
+  const print = await T.browser.newContext({
+    viewport: { width: STILL.width, height: STILL.height }, deviceScaleFactor: 2,
+    locale: en ? 'en' : 'zh-CN', reducedMotion: 'reduce'
+  });
+  await routeLocalFonts(print, T.origin);
+  const twoX = await print.newPage();
+  twoX.on('pageerror', error => T.errors.push(error.message));
+  for (const [i, id] of cards.entries()) {
+    const [delta, caption, result] = frames[i];
+    for (const scale of [1, 2]) {
+      const label = lang + ' ' + scale + '× still ' + id;
+      const p = scale === 1 ? await openStill(T, BOOK, ID, id, lang) : twoX;
+      if (scale === 2) {
+        await T.goto(BOOK, ID, stillQuery(id, lang), p);
+        const { has, on } = await prepareStill(p, id);
+        check(label + ' opens on the card', has && on);
+      }
+      const s = await state(p);
+      eq(label, [s.card, s.delta, s.playing, await p.locator('#stageHandle').isVisible()], [id, delta, false, false]);
+      const hud = await p.locator('#caption:visible, #result:visible').evaluateAll(nodes => nodes.map(el => {
+        const r = el.getBoundingClientRect();
+        if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) return 'clipped';
+        return el.innerText.trim().replace(/\s+/g, ' ');
+      }));
+      eq(label + ' visible values', hud, [caption, result]);
+      if (i === 3) await heat(p, label);
+      await pixels(p, label, true, scale);
+      if (scale === 1) {
+        if (i === 1 && en) await wireSweep(p);
+        await p.context().close();
+      }
+    }
+  }
+  await print.close();
+}
+
 async function offscreenPreset() {
   const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
     viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
@@ -606,13 +722,14 @@ async function offscreenPreset() {
 
 try {
   await offscreenPreset();
-  await T.goto(BOOK, ID, '?lang=zh');
+  await initialControls();
   await settle(page);
   await arithmetic();
   if (T.results.some(r => !r.ok)) await T.finish();
   await interactions();
   await offscreenClock();
   await devices();
+  for (const lang of ['zh', 'en']) await stills(lang);
   await stageFirstChecks(T, BOOK, ID, { solid: { preset: cards[0] } });
   check('No browser errors', !T.errors.length, T.errors.join('\n'));
 } catch (error) {
