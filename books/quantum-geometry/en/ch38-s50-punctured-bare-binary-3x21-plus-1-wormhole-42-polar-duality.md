@@ -43,7 +43,7 @@ To make the epigraph's statement—*"64 splits into 63 / 21 = 3 three orthogonal
    \end{aligned} \tag{38.50.2}
    $$
 
-   whose pairwise bitwise ANDs vanish identically while $\mathrm{channelMaskX21} \mathbin{|} \mathrm{channelMaskY21} \mathbin{|} \mathrm{channelMaskZ21} = \mathtt{0xFFFFFBFFFFFFFFFF} = \neg(1 \ll 42)$ ($21 + 21 + 21 + 1 = \mathbf{64}$).
+   whose pairwise bitwise `&` products vanish identically (`0`) while $\mathrm{channelMaskX21} \mathbin{|} \mathrm{channelMaskY21} \mathbin{|} \mathrm{channelMaskZ21} = \mathtt{0xFFFFFBFFFFFFFFFF} = \neg(1 \ll 42)$ ($21 + 21 + 21 + 1 = \mathbf{64}$).
 
 2. **Realization (b): The `42`-Centered Quaternary State Space $\mathbb{F}_4^3$ (`w ∈ 0..63`) and the `21` Three-Phase Projective Fibers of $\mathbb{PG}(2, \mathbb{F}_4)$ (`manual derivation` / `NUM`)**:
    Switching to the `6-bit` state-value space $w = q_x + 4q_y + 16q_z \in \{0,\dots,63\}$ ($q_i \in \{0,1,2,3\}$) and centering coordinates on **`42 = (2, 2, 2)_4 = 0x2A`** via relative XOR deviation $\delta_i := q_i \oplus 2 \in \{0,1,2,3\}$ ($i \in \{x,y,z\}$) singles out **`w = 42` as the unique zero-deviation origin $\delta = (0,0,0)$**. The `63` non-wormhole states ($\delta \neq (0,0,0)$) exhibit two complementary `3 × 21` decompositions:
