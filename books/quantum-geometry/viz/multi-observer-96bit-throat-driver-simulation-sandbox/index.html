@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//MULTI-OBSERVER-96 · When does Bob see Alice?">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//MULTI-OBSERVER-96 · 鲍勃何时看见爱丽丝？</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="multi-observer-96bit-throat-driver-simulation-sandbox">
+<div class="app lab observers">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>MULTI-OBSERVER-96</h1>
+      <p class="tagline"><span class="zh">相隔三条棱，鲍勃在第五拍才看见爱丽丝的信号。</span><span class="en">Three edges away, Bob first sees Alice’s signal on tick five.</span></p>
+    </div>
+    <div class="status">
+      <span>§38.54 / A212</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-label="简体中文">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
+    <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+    <div id="presets" class="presets cards">
+      <button class="preset" type="button" data-preset="dual-observer-96bit-lightcone-and-rewind" aria-pressed="false">
+        <kbd>1</kbd><span class="code">Δ₀ = 22</span><span class="cn zh">沿光锥倒带</span><span class="cn en">Rewind the light cone</span>
+      </button>
+      <button class="preset" type="button" data-preset="four-kernel-firewalls-and-anti-teleport-guard" aria-pressed="false">
+        <kbd>2</kbd><span class="code">0 × 1</span><span class="cn zh">两束信号何时相遇</span><span class="cn en">When signals meet</span>
+      </button>
+      <button class="preset" type="button" data-preset="intent-compiler-kinematic-bandwidth-dilation" aria-pressed="false">
+        <kbd>3</kbd><span class="code">B = 12</span><span class="cn zh">方向与时钟</span><span class="cn en">Direction and clock rate</span>
+      </button>
+      <button class="preset" type="button" data-preset="pluggable-throat-driver-hotswap-24bit" aria-pressed="false">
+        <kbd>4</kbd><span class="code">12 + 12</span><span class="cn zh">热切换喉口驱动</span><span class="cn en">Switch throat drivers</span>
+      </button>
+      <button class="preset" type="button" data-preset="arbitrary-96bit-multi-agent-time-reversal-lab" aria-pressed="false">
+        <kbd>5</kbd><span class="code">8 × 12</span><span class="cn zh">八节点逆演</span><span class="cn en">Reverse all eight nodes</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="八节点可逆宇宙" data-aria-en="Eight-node reversible universe" aria-keyshortcuts="a d w s + - r" aria-describedby="stageResult">
+      <canvas class="fill" id="cv" role="img" aria-label="八节点光锥与喉口时钟" data-aria-en="Light cone and throat clock on eight nodes"></canvas>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span id="caption"></span></div>
+      <button class="handle" type="button" id="stageHandle" aria-label="拖动或按方向键步进" data-aria-en="Drag or use arrow keys to step" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+    <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">›</button>
+    </nav>
+  </main>
+
+  <aside class="side" id="evidence" aria-label="参数与依据" data-aria-en="Parameters and evidence">
+    <button class="chip" type="button" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="e"><span class="zh">原理与依据</span><span class="en">Model and evidence</span> <kbd>E</kbd></button>
+    <section class="panel sec" id="controls">
+      <label for="dial"><span id="dialLabel"></span><output id="position" for="dial"></output></label>
+      <input type="range" id="dial" min="0" step="1">
+      <div id="audit" hidden>
+        <div class="choices" id="sources">
+          <button class="chip" type="button" data-dual="0">Alice</button>
+          <button class="chip" type="button" data-dual="1">Alice + Bob</button>
+        </div>
+        <h2><span class="zh">尝试改写下一拍</span><span class="en">Attempt a write</span></h2>
+        <div class="choices">
+          <button class="chip" type="button" id="past">past′ ⊕ 1</button>
+          <button class="chip" type="button" id="now">now′ ⊕ 1</button>
+        </div>
+        <output id="verdict" aria-live="polite"></output>
+      </div>
+      <div id="compiler" hidden>
+        <h2><span class="zh">同向的六位码</span><span class="en">Six-bit codes for this direction</span></h2>
+        <div id="fibers"></div>
+      </div>
+      <div id="bench" hidden>
+        <label for="mode"><span class="zh">下一拍的驱动</span><span class="en">Driver for next tick</span></label>
+        <select id="mode">
+          <option value="A">A · RawExternal6Bit</option>
+          <option value="B">B · IntentCompiler</option>
+          <option value="C">C · NestedSubCell</option>
+        </select>
+        <div id="external">
+          <label for="drive"><span id="driveLabel"></span><output for="drive" id="driveValue"></output></label>
+          <input type="range" id="drive" min="0" step="1">
+        </div>
+      </div>
+      <div id="agents" hidden>
+        <label for="node"><span class="zh">节点</span><span class="en">Node</span></label>
+        <select id="node"></select>
+        <label for="ctrl"><span class="zh">六位控制码</span><span class="en">Six-bit control</span><output id="ctrlValue" for="ctrl"></output></label>
+        <input type="range" id="ctrl" min="0" max="63" step="1">
+        <button class="chip" id="sweep" type="button"><span class="zh">正演 16 拍并倒回</span><span class="en">Run 16 ticks and reverse</span></button>
+      </div>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">现场读数</span><span class="en">Live readings</span> <span class="tier">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p id="detail"></p>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="back" type="button" aria-label="退一拍" data-aria-en="Back one step">−1</button>
+      <button class="tbtn" id="play" type="button" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="进一步" data-aria-en="Forward one step">+1</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="tick" type="range" aria-label="进度" data-aria-en="Progress"></div>
+    <button class="tbtn" type="button" id="resetView" aria-label="复位视角" data-aria-en="Reset camera" aria-keyshortcuts="r">⌖</button>
+  </footer>
+</div>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
+  <div class="sheet">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">§38.54 · 八节点可逆宇宙</span><span class="en">§38.54 · Eight reversible cells</span></h2>
+      <button type="button" class="chip" id="closeInfo" aria-label="关闭" data-aria-en="Close">×</button></div>
+    <p><span class="zh">这是有限模型的演示，不是证明。背景见<a target="_top" href="../../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html">§38.51 的 42 进位阶梯</a>。</span><span class="en">This finite simulation is not a proof. For background see <a target="_top" href="../../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html">the carry staircase of 42 in §38.51</a>.</span></p>
+    <div class="lean num"><span class="ok">NUM</span><div>
+      <span class="zh">每个节点保存过去 p、现在 n 和喉口 u，分别占 3、3、6 位。三条邻边的输入分别交换 xy、交换 yz、循环左移一位，再异或为 F。π 读取第 1、3、5 位（从 0 起），ι 将三位放回这些位置。</span>
+      <span class="en">Each node stores past p, present n and throat u in 3, 3 and 6 bits. Swap xy on the x input, swap yz on y and rotate left once on z. XOR the results to get F. π extracts bits 1, 3 and 5 counting from zero. ι deposits three bits there.</span>
+      <p>p′ = n<br>n′ = p ⊕ n ⊕ π(u ⊕ 42) ⊕ F<br>u′ = u ⊕ ι(n) ⊕ Δ</p>
+      <span class="zh">固定控制码，先用 p′ 恢复 n 和邻域通量，再还原 u 与 p。方向编译遍历 64 个码，比较第二拍的 n，按翻转数择优。</span>
+      <span class="en">With controls fixed, p′ recovers n and the incoming flux. Undo u before solving for p. The compiler checks n after two ticks for all 64 codes and minimizes the number of flips.</span>
+    </div></div>
+    <div class="lean model"><span class="ok">MODEL</span><div>
+      <span class="zh">四道限制依次锁定过去、锁定当拍边界、只接收本地六位输入、每拍只跨一条邻边。并发实验把鲍勃移到 1 号节点。预算 12 下，每次本地滴答耗费 1 加翻转数。模式 C 固定外层的 n，让子胞先走两步，再用子胞的 p′ 与 n′ 驱动外层。</span>
+      <span class="en">Four constraints fix the past, fix the immediate boundary, admit only a local six-bit input and limit transmission to one edge per tick. The concurrent run moves Bob to node 1. Each local beat spends one unit plus its flips from a budget of 12. Mode C holds the outer n fixed through two substeps, then feeds the inner p′ and n′ back to the outer port.</span>
+    </div></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><div>
+      <span class="zh">同一拍的所有节点只读取旧快照。到对角至少要跨三条棱，所以第二拍才显现的扰动最早在第五拍抵达。</span>
+      <span class="en">Every cell reads the same old snapshot. A signal first visible on tick two must still cross three edges to reach the opposite corner. Tick five is its earliest possible arrival.</span>
+    </div></div>
+    <div class="lean open"><span class="ok">OPEN</span><div>
+      <span class="zh">这种离散预算能否在连续极限下给出物理固有时与光锥，还有待论证。</span><span class="en">Whether these discrete budgets yield physical proper time and light cones in a continuum limit remains open.</span>
+    </div></div>
+  </div>
+</dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>
