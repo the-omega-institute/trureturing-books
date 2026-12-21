@@ -131,7 +131,7 @@ const axis = await page.evaluate(() => {
 });
 equal('axis exchange and inverse cover all 256 distinct states', axis, 256);
 equal('four-step parity score', await page.evaluate(() => window.ENDOGENOUS42_DEBUG.audit.scores), {
-  single: 0, tree: 16, lut: 16, full: 64,
+  byGate: Array(16).fill(8), single: 0, tree: 16, lut: 16, full: 64,
 });
 equal('proper-time rates', await page.evaluate(() => [ENDOGENOUS42_DEBUG.cognitiveProperTimeRate(12, 1), ENDOGENOUS42_DEBUG.cognitiveProperTimeRate(12, 2), ENDOGENOUS42_DEBUG.cognitiveProperTimeRate(12, 0)]), [6, 4, 12]);
 
@@ -348,12 +348,21 @@ async function colors(p, label, expectedSize) {
     pixels.gl.lit > 100 && pixels.rgb.lit > 100 && isDeepStrictEqual(pixels.size, expectedSize), JSON.stringify(pixels));
 }
 const frames = [3, 6, 11, 8, 42];
+const stillEvidence = [
+  ['N_active = 3', '⌊12 / (1 + 3)⌋ = 3'],
+  ['T6 · 0xE76', 'T16 · R₄₈ = 0x140CA', '69/69'],
+  ['8/16', 'XOR 16/16', 'LUT 16/16', 'τ = 6 → 3'],
+  ['T8', '0x189 · 0/12', 'T16 · R₄₈ 0x140CA | 0x335'],
+  ['x₃₆ 0xDE57A132A', 'h₆ 011001', 'Δ₆ 100110', 'u₆ 42 → u′₆ 17 ↶ 42', '10 → +1'],
+];
 for (const [i, n] of frames.entries()) {
   await select(page, i, n);
   await colors(page, 'stage ' + i, [1440, 900]);
   for (const lang of ['zh', 'en']) {
     const still = await bounded(openStill(T, BOOK, ID, PRESETS[i], lang), 'open still');
     equal('canonical still ' + i + ' ' + lang, await still.evaluate(() => ENDOGENOUS42_DEBUG.state.n), n);
+    const label = await still.innerText('#stageResult');
+    check('published evidence ' + i + ' ' + lang, stillEvidence[i].every(part => label.includes(part)), label);
     if (i === 1) check('still labels stored bits', /(?:置位权重|Hamming weight) = 6/.test(await still.textContent('#stageResult')));
     await colors(still, 'still ' + i + ' ' + lang, [800, 450]);
     await still.context().close();
@@ -388,6 +397,13 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]])
       for (const tick of [6, 16, 17]) {
         await click('#learnChoices [data-tick="' + tick + '"]');
         equal('cold stop ' + tick, (await state()).u, audit.cold[tick]);
+        if (tick === 6) {
+          await p.keyboard.press('Space');
+          check('Space resumes after pointer stop', (await state()).playing);
+          await p.locator('#learnChoices [data-tick="6"]').press('Space');
+          const stopped = await state();
+          check('keyboard activation stays on stop', !stopped.playing && stopped.n === 6);
+        }
       }
       await click('#inverse');
       equal('inverse stop', (await state()).u, cold);

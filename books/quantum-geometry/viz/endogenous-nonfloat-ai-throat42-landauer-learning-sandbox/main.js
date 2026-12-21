@@ -119,8 +119,9 @@ function tree(ctx) {
 }
 const contexts = range(16);
 const correct = f => contexts.filter(i => f(i) === parity(i)).length;
+const byGate = contexts.map(g => correct(i => evalGate4(g, i)));
 const scores = {
-  single: range(16).filter(g => correct(i => evalGate4(g, i)) === 16).length,
+  byGate, single: byGate.filter(hits => hits === 16).length,
   tree: correct(i => tree(i).out),
   lut: correct(i => eval6Lut(LUT, i)),
   full: range(64).filter(i => eval6Lut(REFERENCE, i) === (pop(i) & 1)).length,
@@ -145,7 +146,6 @@ const PARITY = 'subfractal-6lut-sequence-cortex-system1-vs-system2';
 const BATH = 'thermal-death-radiation-bath-learning-blockade';
 const INSPECT = 'nonfloat-lgn-6lut-ternary-isomorphism-inspector';
 const rate = load => cognitiveProperTimeRate(12, load);
-const gateCount = system => system === 2 ? 3 : 1;
 const config = {
   [MASS]: {
     max: 3, still: 3, speed: 0.6, control: ['活跃内部门数', 'Active internal gates'],
@@ -404,8 +404,10 @@ function readouts() {
     const bits = L('R₄₈ 置位权重', 'R₄₈ Hamming weight') + ' = ' + weight;
     const law = n === 17 ? hex(cold[16].brain12) + ' → ' : '';
     const registers = [u.env3, u.past3, u.now3, hex(u.brain12), u.rad48].join(',');
+    const horizon = 'T16 · R₄₈ = ' + hex(cold[16].rad48, 1) + ' · ↶ ' + recovered + '/69';
     const result = state.rewound ? '16 ↶ (' + registers + ') · ' + recoveredBits(u) + '/69' :
-      'T' + n + ' · ' + law + hex(u.brain12) + ' · ' + hex(u.rad48, 1) + '\n' + bits;
+      'T' + n + ' · ' + law + hex(u.brain12) + ' · ' + bits + '\n' +
+      (TRV.shot ? horizon : 'R₄₈ = ' + hex(u.rad48, 1));
     show(result, [
       ['brain', L('皮层与规律', 'Cortex and law'), hex(u.brain12) + ' / ' + hex(LAW)],
       ['flips', L('本拍翻转', 'Flips this tick'), flips[n]],
@@ -420,7 +422,9 @@ function readouts() {
   } else if (card === BATH) {
     const clamp = state.mode === 'clamp';
     const title = clamp ? 'rᵢₙ=1' : L('全 1', 'All ones');
-    const detail = clamp ? '(¬y, 1) → (¬y, 0)' : 'R₄₈ ' + hex(u.rad48, 1) + ' | ' + hex(bath.rad48, 1);
+    const rings = TRV.shot ? 'T16 · R₄₈ ' + hex(cold[16].rad48, 1) + ' | ' + hex(hot[16].rad48, 1) :
+      'R₄₈ ' + hex(u.rad48, 1) + ' | ' + hex(bath.rad48, 1);
+    const detail = clamp ? '(¬y, 1) → (¬y, 0)' : rings;
     show('T' + n + ' · ' + L('冷', 'Cold') + ' ' + hex(u.brain12) + ' | ' + title + ' ' + hex(bath.brain12) + ' · ' + matches(bath) + '/12\n' + detail, [
       ['hot', title + L(' · 皮层', ' · cortex'), hex(bath.brain12)],
       ['arrival', L('初始至第 4 拍', 'Ticks 0–4'), hot.slice(0, 5).map(v => hex(v.brain12)).join(' → ')],
@@ -436,10 +440,14 @@ function readouts() {
     const { left, right, out } = tree(n);
     const name = system === 3 ? '6-LUT' : 'S' + system;
     const prediction = system === 3 ? eval6Lut(LUT, n) : system === 1 ? left : out;
-    show(binary(n, 4) + ' · ' + name + ' = ' + prediction + ' · π₄ = ' + parity(n) + ' · τ = ' + rate(gateCount(system)), [
-      ['rate', L('固有时率', 'Proper-time rate'), '12 / ' + (1 + gateCount(system)) + ' = ' + rate(gateCount(system))],
+    const hits = [...new Set(scores.byGate)].join(',') + '/16';
+    const rates = 'S1 → S2 · τ = ' + rate(1) + ' → ' + rate(3);
+    const accuracy = L('每个单门 ', 'Each gate ') + hits + ' · XOR ' + scores.tree + '/16 · LUT ' + scores.lut + '/16';
+    const budget = system === 3 ? rates : '12 / ' + (system === 1 ? '2 = ' + rate(1) : '4 = ' + rate(3));
+    show(binary(n, 4) + ' · ' + name + ' = ' + prediction + ' · π₄ = ' + parity(n) + ' · ' + rates + '\n' + accuracy, [
+      ['rate', L('固有时率', 'Proper-time rate'), budget],
       ['single', L('全对的单门数', 'Single gates solving all contexts'), ratio(scores.single)],
-      ['prediction', L('单门预测与实际奇偶', 'Single XOR and actual parity'), left + ' / ' + parity(n)],
+      ['prediction', L('每个单门的正确数', 'Hits per single gate'), hits],
       ['tree', L('两层异或正确数', 'Two-layer XOR hits'), ratio(scores.tree)],
       ['levels', 'L₋₂ → L₋₁ · XOR (6, 6, 6)', left + ' ⊕ ' + right + ' = ' + out],
       ['lut', 'π₄ · 0…15 · ' + hex(LUT), ratio(scores.lut)],
@@ -631,6 +639,9 @@ $('inverse').addEventListener('click', () => {
   seek(0);
   state.rewound = true;
   readouts();
+});
+$('stops').addEventListener('click', ev => {
+  if (ev.detail > 0 && ev.target.closest('button')) stage.focus({ preventScroll: true });
 });
 
 let drag;
