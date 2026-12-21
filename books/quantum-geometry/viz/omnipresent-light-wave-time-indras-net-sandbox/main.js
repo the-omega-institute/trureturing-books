@@ -478,6 +478,7 @@ if (TRV.embed && window.IntersectionObserver) {
 function seek(n) {
   clock.pause();
   clock.set(n);
+  if (!inView) sc.refresh();
 }
 clock.stepBy = delta => seek(tick() + delta);
 function copyAriaTitles() {
@@ -575,14 +576,20 @@ const cards = kit.cards($('presets'), {
     for (const el of [$('lam'), $('dial')]) Object.assign(el, { min: 0, max: p.end, step: 1 });
     handle.setAttribute('aria-valuemax', p.end);
     const autoplay = opening && TRV.figure;
-    const play = !TRV.still && (autoplay || (!opening && inView));
+    const play = !TRV.still && (autoplay || !opening);
     clock.set(play ? 0 : p.still, true);
     rendered = tick();
     sc.view(p.view, 0);
     localize();
     if (play) {
       if (autoplay) kit.autoplay(clock, stage);
-      else clock.play();
+      else {
+        if (!inView) {
+          stage.scrollIntoView({ block: 'center', behavior: 'instant' });
+          inView = true;
+        }
+        clock.play();
+      }
     }
   },
 });
@@ -641,12 +648,15 @@ stage.addEventListener('keydown', e => {
 });
 let down;
 stage.addEventListener('pointerdown', e => {
-  down = card === NET && e.target !== handle ? [e.clientX, e.clientY] : null;
+  // A clock tick can move a different bead under a stationary pointer.
+  down = card === NET && e.target !== handle
+    ? { x: e.clientX, y: e.clientY, bead: sc.nearest(e, nodes, 14), pointer: e.pointerId } : null;
 });
 stage.addEventListener('pointerup', e => {
-  if (card !== NET || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-  const w = sc.nearest(e, nodes, 14);
-  if (w >= 0) seek(w);
+  if (!down || e.pointerId !== down.pointer) return;
+  const {x,y,bead} = down;
+  down = null;
+  if (card === NET && bead >= 0 && Math.hypot(e.clientX - x, e.clientY - y) <= 5) seek(bead);
 });
 
 const drawer = $('drawer');

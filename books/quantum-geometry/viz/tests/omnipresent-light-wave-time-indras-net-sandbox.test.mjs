@@ -261,6 +261,14 @@ eq('Klein, gate, and wave readouts', [await read('#fixed'),await read('#gamma'),
 eq('high bit is the last table entry', [await read('#halves'),await read('#gates'),await read('#row'),await read('#product')],
   ['(42, 42)','(10, 10, 10)','3 · (a, b) = (1, 1) · a + 2b = 3 (11₂) → a = 1','2730']);
 await choose(page,4);
+const pressed = await page.evaluate(() => TRV.solids[0].marks().find(m => m.key === 'node-0'));
+await page.mouse.move(pressed.x, pressed.y);
+await page.mouse.down();
+await page.evaluate(() => clock.set(43));
+await settle(page);
+await page.mouse.up();
+eq('a tick between press and release keeps the pressed bead', await read('#hub'), '0');
+await settle(page);
 async function pickAll(p) {
   const picked = [];
   for (const a of words) {
@@ -461,7 +469,8 @@ async function checkPalette(p, name, scene, print = false) {
     eq(name + ' 2x stage and JPEG dimensions', [result.backing, [width,height]], [size,size]);
     check(name + ' decoded JPEG has zero green pixels', green === 0, JSON.stringify(result.jpeg));
     for (const [index, [role,r,g,b,a]] of result.page.colors.entries()) {
-      const cyan = b > r && g > r, magenta = r > g && b > r;
+      // Violet and the print background also have B > R > G, with little R/G separation.
+      const cyan = b > r && g > r && g-r > 60, magenta = r > g && b > r && r-g > 60;
       check(name + ' ' + role + (index ? ' is magenta' : ' is cyan'),
         a > 160 && (index ? magenta : cyan), JSON.stringify([r,g,b,a]));
     }
@@ -573,6 +582,14 @@ async function compareInLab(i, key, lang) {
   }), [false, key, false, frames[i], key, frames[i]]);
   const strip = page.locator('main.center .strip#stops');
   check(name + ' exposes comparisons', await strip.isVisible());
+  const labels = [
+    lang === 'zh' ? ['空寂 2688','首光 2696'] : ['Void 2688','Lit 2696'],
+    ['0°','−90°','−180°','−270°'],
+    lang === 'zh' ? ['类光段 · 0','折叠腔 · 4'] : ['Null leg · 0','Cavity · 4'],
+    ['6 + 6','4 + 4 + 4'], ['0','7','42','63'],
+  ];
+  eq(name + ' comparison labels', (await strip.locator('button:visible').allInnerTexts())
+    .map(s => s.toLowerCase()), labels[i].map(s => s.toLowerCase()));
   for (const [attr, value, expected] of comparisons[i]) {
     const button = strip.locator('button[data-' + attr + '="' + value + '"]:visible');
     await button.click();
@@ -719,8 +736,21 @@ for (const lang of ['zh','en']) {
   await p.context().close();
 }
 
-const embed = await T.open(book,id,'?lang=en&embed=1&preset=' + ids[0],{viewport:{width:360,height:500}});
+const embed = await T.newPage();
+await embed.setViewportSize({width:360,height:500});
+await embed.addInitScript(() => new MutationObserver((_, observer) => {
+  const stage = document.getElementById('stage');
+  if (!stage) return;
+  stage.style.transform = 'translateY(200vh)';
+  observer.disconnect();
+}).observe(document, {childList:true, subtree:true}));
+await T.goto(book,id,'?embed=1&lang=en&preset=' + ids[0],embed);
 await settle(embed);
+check('below-fold figure waits for first visibility', await embed.evaluate(() =>
+  TRV.solids[0].parked() && !INDRA_LIGHT_64_DEBUG.state.playing && INDRA_LIGHT_64_DEBUG.state.t === 0));
+check('first visibility starts the cited figure', await playsAfter(embed,
+  () => embed.evaluate(() => { document.getElementById('stage').style.transform = ''; }),
+  () => INDRA_LIGHT_64_DEBUG.state));
 await embed.evaluate(() => {
   document.getElementById('rew').click();
   document.getElementById('play').click();
@@ -735,7 +765,7 @@ await settle(embed);
 check('reentry preserves the paused tick',await embed.evaluate(t =>
   INDRA_LIGHT_64_DEBUG.state.t === t && document.getElementById('ticks').textContent === t + ' / 15' &&
   TRV.solids[0].marks().some(m => m.key === 'selection'), paused));
-await embed.context().close();
+await embed.close();
 
 const narrow = await T.open(book,id,'?lang=en',{viewport:{width:334,height:500}});
 await settle(narrow);
@@ -759,11 +789,23 @@ const lastPreset = fullEmbed.locator('#presets [data-preset]').last();
 await lastPreset.scrollIntoViewIfNeeded();
 check('full embed stage is offscreen and parked', await until(fullEmbed, () =>
   document.getElementById('stage').getBoundingClientRect().bottom < 0 && TRV.solids[0].parked()));
+check('embedded card brings the stage into view and plays', await playsAfter(fullEmbed,
+  () => lastPreset.click(), () => INDRA_LIGHT_64_DEBUG.state));
+check('embedded selection is visible', await fullEmbed.locator('#stage').evaluate(el => {
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < innerHeight;
+}));
+await fullEmbed.locator('#lam').fill('7');
+await settle(fullEmbed);
+const node = fullEmbed.locator('#node');
+await node.evaluate(el => el.scrollIntoView({block:'start'}));
+check('net parks above the controls', await until(fullEmbed, () =>
+  document.getElementById('stage').getBoundingClientRect().bottom < 0 && TRV.solids[0].parked()));
 const beforePick = await fullEmbed.evaluate(() => {
   window.previousImage = document.getElementById('cv').toDataURL();
   return TRV.solids[0].contexts;
 });
-await lastPreset.click();
+await node.fill('42');
 await settle(fullEmbed);
 const refreshed = await fullEmbed.evaluate(() => {
   const cv = document.getElementById('cv'), sc = TRV.solids[0];
@@ -773,13 +815,14 @@ const refreshed = await fullEmbed.evaluate(() => {
     offscreen: sc.el.getBoundingClientRect().bottom < 0, contexts: sc.contexts,
     active: TRV.solids.filter(s => !s.parked()).length, canvases: document.querySelectorAll('.solid-gl').length,
     preset: document.querySelector('#presets [aria-pressed="true"]')?.dataset.preset,
-    hub: document.getElementById('hub')?.textContent, focus: document.activeElement?.id,
+    hub: document.getElementById('hub')?.textContent,
   };
 });
 eq('offscreen pick replaces the snapshot and releases the temporary renderer', refreshed, {
   changed:true, visible:true, offscreen:true, contexts:beforePick+1,
-  active:0, canvases:0, preset:ids[4], hub:'42', focus:'stage',
+  active:0, canvases:0, preset:ids[4], hub:'42',
 });
+await fullEmbed.locator('#stage').evaluate(el => el.focus({preventScroll:true}));
 await fullEmbed.keyboard.press('Space');
 await settle(fullEmbed);
 eq('hidden embed stays paused at the declared selection', await fullEmbed.evaluate(() => {
