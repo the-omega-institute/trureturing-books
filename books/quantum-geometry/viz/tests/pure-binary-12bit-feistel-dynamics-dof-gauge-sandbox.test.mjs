@@ -215,18 +215,16 @@ async function handles(i) {
   const x = box.x + box.width / 2, y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  if (i === 0) {
-    for (const sign of [1, -1]) {
-      const values = [];
-      for (const dy of [0, 39, 40, 41, 80]) {
-        await page.mouse.move(x + sign * 40, y + sign * dy);
-        values.push(Number(await h.getAttribute('aria-valuenow')));
-      }
-      check('Continuous diagonal crossing ' + sign,
-        sign * (values[0] - 24) > 0 && values[2] === 24 && sign * (values[4] - 24) < 0 &&
-        values.slice(1).every((v, j) => sign * (values[j] - v) >= 0) && Math.abs(values[1] - values[3]) <= 1,
-        JSON.stringify(values));
+  for (const sign of [1, -1]) {
+    const values = [];
+    for (const dy of [0, 39, 40, 41, 80]) {
+      await page.mouse.move(x + sign * 40, y + sign * dy);
+      values.push(Number(await h.getAttribute('aria-valuenow')));
     }
+    check('Continuous diagonal crossing ' + i + ' / ' + sign,
+      sign * (values[0] - 24) > 0 && values[2] === 24 && sign * (values[4] - 24) < 0 &&
+      values.slice(1).every((v, j) => sign * (values[j] - v) >= 0) && Math.abs(values[1] - values[3]) <= 1,
+      JSON.stringify(values));
   }
   await page.mouse.move(x + 63, y, { steps: 4 });
   await page.mouse.up();
@@ -369,14 +367,60 @@ async function devices() {
     await p.context().close();
   }
 }
+async function offscreenPreset() {
+  const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
+    viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
+  });
+  await settle(p);
+  const preset = cards[1];
+  const button = p.locator('[data-preset="' + preset + '"]');
+  const stage = p.locator('#stage');
+  const intersection = () => stage.evaluate(el => new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      observer.disconnect();
+      resolve(entry.isIntersecting);
+    });
+    observer.observe(el);
+  }));
+  const renderer = () => stage.evaluate(el => {
+    const sc = window.TRV.solids[0];
+    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts];
+  });
+  await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('334×500 full embed scrolled past the stage', !(await intersection()));
+  const [above, parked, contexts] = await renderer();
+  check('Visible frame parked before the preset click', above && parked && contexts > 0);
+  await button.click();
+  await settle(p);
+  const selected = await state(p);
+  eq('Offscreen preset click changes state without recreating WebGL',
+    [selected.card, selected.delta, ...await renderer()], [preset, 0, true, true, contexts]);
+  await p.locator('#lam').evaluate(input => {
+    input.value = '1';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await settle(p);
+  eq('Offscreen clock changes state without recreating WebGL',
+    [(await state(p)).delta, ...await renderer()], [1, true, true, contexts]);
+  await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  check('Stage re-enters the viewport', await intersection());
+  await settle(p);
+  const resumed = await state(p);
+  eq('One context resumes the latest preset and clock',
+    [resumed.card, resumed.delta, ...await renderer()], [preset, 1, false, false, contexts + 1]);
+  await p.context().close();
+}
+
 try {
-  await stageFirstChecks(T, BOOK, ID, { solid: { preset: cards[0] } });
+  await offscreenPreset();
   await T.goto(BOOK, ID, '?lang=zh');
   await settle(page);
   await arithmetic();
+  if (T.results.some(r => !r.ok)) await T.finish();
   await interactions();
   await offscreenClock();
   await devices();
+  await stageFirstChecks(T, BOOK, ID, { solid: { preset: cards[0] } });
   check('No browser errors', !T.errors.length, T.errors.join('\n'));
 } catch (error) {
   check('Browser suite completes', false, error.stack || String(error));

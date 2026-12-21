@@ -448,12 +448,24 @@ function summarize() {
 }
 
 const paint = kit.painter(() => {
-  sc.begin();
-  scenes[state.card](viewport());
-  sc.end();
+  if (stageVisible()) {
+    sc.begin();
+    scenes[state.card](viewport());
+    sc.end();
+  }
   trend();
 }, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), ...camera, onChange: paint });
+// kit.cards calls refresh even after the deck has scrolled the stage away.
+// Use normal painting so the embed observer retains control of WebGL.
+function stageVisible() {
+  const r = stage.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+}
+sc.refresh = () => { if (stageVisible()) paint(); };
+if (!TRV.embed && window.IntersectionObserver) {
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
+}
 const clock = kit.clock({
   range: $('lam'), rangeStep: 1, label: $('tau'), play: $('play'), max: 63, rate: 6,
   format: t => 'Δ ' + Math.round(t),
