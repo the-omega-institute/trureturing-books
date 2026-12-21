@@ -18782,7 +18782,7 @@
       "thumbnail": "pure-binary-4096-gear-motion-and-choice-sandbox/thumb.jpg",
       "status": "live",
       "added": "2026-12-21",
-      "chapter": "ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md",
+      "chapter": 38,
       "section": "38.52",
       "presets": [
         "pure-binary-3-6-12-to-3-closed-gear",
@@ -18827,10 +18827,10 @@
       ],
       "theory": [
         {
-          "label": "§38.51",
-          "label_en": "§38.51",
-          "href": "../zh/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase",
-          "href_en": "../en/ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.html#sec-ch38-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase"
+          "label": "§38.52",
+          "label_en": "§38.52",
+          "href": "../zh/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html",
+          "href_en": "../en/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html"
         },
         {
           "label": "A209",
