@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5d000c2f252dd0c756cd22f1b64b17569282ba0c",
-  "pinned_at": "2026-12-21T04:30:36Z",
+  "commit": "e6a0a6b94212778ba875dfb45599739cd4be256a",
+  "pinned_at": "2026-12-21T18:57:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -22118,6 +22118,19 @@
       "statement_id": "sha256:30bb4cc314f3515f46697a05316c8a8539475cabf183b79871edaf2e0578cc86",
       "line": 192,
       "signature": "theorem visible_count (v : ι → K) : Nat.card {axis // visible v axis} = Nat.card {i // v i ≠ 0}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProjectionRange/SightProjectionOperators.SightProjectionOperators.sightline_split": {
+      "module": "D5/S3/Geometry/ProjectionRange/SightProjectionOperators",
+      "name": "SightProjectionOperators.sightline_split",
+      "kind": "theorem",
+      "statement_id": "sha256:7688a9043fe95ffd490295c9652c3d8bd928a6fe1d9dbcc9e1c00b8d61ae2070",
+      "line": 126,
+      "signature": "theorem sightline_split (v : ι → K) : let L",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -50015,7 +50028,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 104,
-      "signature": "theorem pinching_discarded_coherence_mass (rho : QubitMatrix) : hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho) = Complex.normSq (rho 0 1) + Complex.normSq (rho 1 0)"
+      "signature": "theorem pinching_discarded_coherence_mass (rho : QubitMatrix) : hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho) = Complex.normSq (rho 0 1) + Complex.normSq (rho 1 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_orthogonal": {
       "module": "D5/S3/QuantumChannels/PinchingProjection",
@@ -50023,7 +50041,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 48,
-      "signature": "theorem pinching_hilbert_schmidt_orthogonal (rho : QubitMatrix) : hilbertSchmidtInner (pinching rho) (rho - pinching rho) = 0"
+      "signature": "theorem pinching_hilbert_schmidt_orthogonal (rho : QubitMatrix) : hilbertSchmidtInner (pinching rho) (rho - pinching rho) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean": {
       "module": "D5/S3/QuantumChannels/PinchingProjection",
@@ -50031,7 +50054,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 68,
-      "signature": "theorem pinching_hilbert_schmidt_pythagorean (rho : QubitMatrix) : hilbertSchmidtInner rho rho = hilbertSchmidtInner (pinching rho) (pinching rho) + hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho)"
+      "signature": "theorem pinching_hilbert_schmidt_pythagorean (rho : QubitMatrix) : hilbertSchmidtInner rho rho = hilbertSchmidtInner (pinching rho) (pinching rho) + hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredContraction.cyclic_future_kernel_eq_bot": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredContraction",
