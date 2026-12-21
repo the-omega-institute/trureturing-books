@@ -534,6 +534,44 @@ async function checkCamera(frame,lang,i) {
   }
 }
 
+async function checkCrossing(frame,lang) {
+  const {x,y,near,full,noBead,noLine} = await frame.evaluate(()=>{
+    const sc = TRV.solids[0], {bead,line} = sc;
+    const marks = sc.marks(), at = key=>marks.find(m=>m.key===key);
+    const a = at('focus'), b = at('0'), cell = at('14');
+    const x = a.x+.4*(b.x-a.x), y = a.y+.4*(b.y-a.y);
+    const canvas = document.querySelector('.solid-gl'), box = canvas.getBoundingClientRect();
+    const sample = document.createElement('canvas').getContext('2d');
+    function pixel() {
+      TRV.kit.flush();
+      const u = Math.floor((x-box.left)*canvas.width/box.width), v = Math.floor((y-box.top)*canvas.height/box.height);
+      sample.clearRect(0,0,1,1);
+      sample.drawImage(canvas,u,v,1,1,0,0,1,1);
+      return [...sample.getImageData(0,0,1,1).data];
+    }
+    try {
+      const full = pixel();
+      sc.bead = (p,s)=>{ if (s.key!=='14') bead(p,s); };
+      const noBead = pixel();
+      sc.bead = bead;
+      sc.line = (points,s)=>{ if (s.color!==TRV.palette.amber) line(points,s); };
+      const dx = b.x-a.x, dy = b.y-a.y;
+      const step = Math.sign(dx*(cell.y-y)-dy*(cell.x-x))*3/Math.hypot(dx,dy);
+      return {x,y,near:[x-dy*step,y+dx*step],full,noBead,noLine:pixel()};
+    } finally { sc.bead = bead; sc.line = line; TRV.kit.flush(); }
+  });
+  check(lang+' crossing pixel shows both cell 14 and the amber segment',
+    !same(full,noBead) && !same(full,noLine),JSON.stringify({full,noBead,noLine}));
+  for (const point of [[x,y],near]) {
+    await frame.mouse.click(...point);
+    await settle(frame);
+    const s = await state(frame);
+    check(lang+' picks 14 at '+point.join(','),s.rays[s.ray].includes(14));
+    await frame.locator('#rayHandle').press('Home');
+    await settle(frame);
+  }
+}
+
 async function checkPicking(frame,lang) {
   for (const [t,triple,w] of [[0,[4,29,51],4],[0,[8,25,59],59],[.25,[4,29,51],51]]) {
     await frame.locator('#rayHandle').press('Home');
@@ -557,6 +595,8 @@ async function checkPicking(frame,lang) {
       JSON.stringify({target,selected:picked.rays[picked.ray]}));
   }
   await frame.locator('#rayHandle').press('Home');
+  await settle(frame);
+  await checkCrossing(frame,lang);
   await frame.locator('#now').evaluate(el => {
     el.value = '0.37';
     el.dispatchEvent(new Event('input',{bubbles:true}));

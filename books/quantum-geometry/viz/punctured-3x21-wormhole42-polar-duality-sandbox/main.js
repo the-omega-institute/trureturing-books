@@ -162,7 +162,7 @@
         if (i === ray) sc.ring(positions[w],{color:P.amber,r:radius*1.52,alpha:.48});
       });
       sc.line([origin,...group.map(w => positions[w])],{color:i===ray ? P.amber : P.sigma,
-        width:i===ray ? 2.8 : 1.5,alpha:i===ray ? 1 : .62*t});
+        width:i===ray ? 2.8 : 1.5,alpha:i===ray ? .6 : .62*t});
     });
     beadRadii[focus] = radius*1.45;
     whitePoint(origin,beadRadii[focus]);
