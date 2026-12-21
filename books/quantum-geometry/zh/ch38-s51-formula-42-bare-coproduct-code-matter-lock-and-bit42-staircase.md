@@ -43,6 +43,10 @@ $$
 \mathsf{Ontology}_{42} \;:=\; \bigl(\mathcal{T}_3(\mathbb{B}) \times \mathbb{B}\bigr) \;\sqcup\; \bigl((\mathbb{B}\times\mathbb{B}) \to \mathbb{B}\bigr) \;\sqcup\; \mathcal{T}_3(\mathbb{B}) \;\sqcup\; \mathbb{B}, \qquad \bigl|\mathsf{Ontology}_{42}\bigr| \;=\; 16 + 16 + 8 + 2 \;=\; \mathbf{42}. \tag{38.51.2}
 $$
 
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="four-term-coproduct-assembly-42" height="500"}
+不借外来素数 `5` 拼出裸余积 `42 = (2³ × 2) + 2^(2²) + 2³ + 2`（`NUM` / `MODEL`）：对照位值式 `2⁵ + 2³ + 2¹` 与古德斯坦写法，将青色微胞（`16`）、紫色逻辑塔（`16`）、品红空间砖（`8`）与墨色极性对（`2`）四块不交拼合为 `42`，琥珀色标定当前焦点块。
+:::
+
 对 $b = (b_x, b_y, b_z) \in \mathcal{T}_3(\mathbb{B})$ 记八卦限索引 $\operatorname{brickIdx}(b) := b_x + 2b_y + 4b_z \in \{0,\dots,7\}$，并对任一二元双输入布尔算子 $g : \mathbb{B}\times\mathbb{B} \to \mathbb{B}$ 记真值表四元组 $(f_{00}, f_{01}, f_{10}, f_{11}) := \bigl(g(0,0), g(0,1), g(1,0), g(1,1)\bigr) \in \mathbb{B}^4$，即得显式确定性编码双射 $\mathsf{encodeOntology}_{42} : \mathsf{Ontology}_{42} \xrightarrow{\sim} \{0,\dots,41\}$：
 
 $$
@@ -62,6 +66,10 @@ $$
 - **切片 `[40..41]`（`Polarity2`，$2$ 个居留元）**：$i \in \{40,41\} \mapsto \mathsf{polarity}(i - 40)$。
 
 有限全集逐元核验表明，对全部 `42 / 42` 个索引 $i \in \{0,\dots,41\}$ 恒有 $\mathsf{encodeOntology}_{42}(\mathsf{decodeOntology}_{42}(i)) = i$，且对全部 `42 / 42` 个居留元 $x \in \mathsf{Ontology}_{42}$ 恒有 $\mathsf{decodeOntology}_{42}(\mathsf{encodeOntology}_{42}(x)) = x$（`手工推导` / `NUM`）。
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="ontology42-bijection-and-epistemic-matrix" height="500"}
+`Ontology42` 全 `42 / 42` 地址逐项解码与回编双射核验（`NUM` / `MODEL`）：拨动琥珀色地址游标遍历青色 `[0..15]` 微胞、紫色 `[16..31]` 逻辑塔、品红 `[32..39]` 空间砖与墨色 `[40..41]` 极性切片，逐格核实 `encodeOntology42(decodeOntology42(i)) = i`。
+:::
 
 ---
 
@@ -107,6 +115,10 @@ $$
 
    - **严格认识论划界（`NUM` 有限基数双射对比 `MODEL` 本体同像综合）**：有限集基数相等 $16 = 16$ 在集合论意义下容许 $16! = 20{,}922{,}789{,}888{,}000$ 种集合双射（`NUM`），因此式（38.51.5）选定的是字典序规范坐标图卡而非唯一保代数同构。将 $d = 3$ 时的 $2^3 \times 2 = 2^{2^2}$ 诠释为**“代码即物质”（`Code == Matter`）本体论同像容量锁合**——即令单枚三维空间／旋量克莱因微胞（$\mathcal{K}_{16}$ 与[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md) `OrthoLisp-64` `4-bit` 克莱因半字节中的 `8` 个 $\tau = 0$ 脊槽加 `8` 个 $\tau = 1$ 壁槽，在有限基数 `16`［`NUM`］上与单代全部为费米场的 `16` 个外尔旋量标签等容量并列）与完备 `16` 算子二元布尔门库（[§38.46](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md) `OQR-0` 的 `NAND` 功能完备微内核）等容量合一——属于明确的 **`MODEL`** 综合层命题。
 
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="code-equals-matter-d3-uniqueness-lock" height="500"}
+容量方程 `2^d × 2 = 2^(2²) = 16` 的唯一空间维数 `d = 3` 锁合（`NUM` / `MODEL`）：切换 `d ∈ {1, 2, 3, 4}` 对照青色微胞容量 `2^{d+1}` 与恒定紫色 `16` 门布尔真值表（`NAND = 0x7`、`XOR = 0x6`），唯独在 `d = 3` 处达成 `16 = 16` 配对，琥珀色标出所选半字节。
+:::
+
 3. **跨初等恒等式 $2^3 + 1 = 3^2$ 的 `42 = 18 + 24` 重组与对径半值 `21 = 9 + 12` 桥（`手工推导` / `NUM`）**：
    将式（38.51.1）首尾两项与中间两项成对组合，并代入初等恒等式 $2^3 + 1 = 3^2$（`NUM`；其中 Catalan 1844—Mihăilescu 2004 连续完全幂差唯一性定理仅作不参与有限算术推导的经典文献背景），立刻把 `42 = 101010₂` 与其按位取反对径伴侣 `21 = 010101₂ = 63 - 42` 连通：
 
@@ -118,6 +130,10 @@ $$
    $$
 
    此处 $21 = 9 + 12$ 恰好重现了[§38.50.1](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md#sec-ch38-50-1)每条正交信道的精确容量剖分（每道 `9 = 3²` 个模 `3` 体陪集态加 `12 = 3 + 9 = 3·2²` 个 $S_3$ 等变纵轴与正交法平面态，且 $21 + 42 = 63 = 3 \times 21$）。
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="catalan-18-plus-24-antipodal-21-split" height="500"}
+跨恒等式 `2³ + 1 = 3²` 的 `42 = 2·3² + 3·2³ = 18 + 24` 对径平分 `21 = 9 + 12`（`NUM`）：切换三维环与二维对径展开（相隔 `21` 格弦），看青／墨色 `18` 与紫／品红 `24` 如何对半平分为每侧 `9 + 12 = 21`，琥珀色标定当前对径对。
+:::
 
 ---
 
@@ -148,6 +164,10 @@ $$
 | **`M_{2,brick8}`（`2³ = 8`）** | $\mathcal{T}_3(\mathbb{B})$ | `切片 [32..39]`（原位保持） | `0x000000FF00000000`（`bits 32..39`，$z = 2, y \in \{0,1\}, x \in \{0..3\}$） | 未极化经典 `8` 卦限空间积木（`2³` 欧氏空间基底骨架） |
 | **`M_{3,lead2}`（`2`）** | $\mathbb{B}$ | `切片 [40..41]`（原位保持） | `0x0000030000000000`（`bits 40..41`，$z = 2, y = 2, x \in \{0,1\}$） | 紧贴虫洞 `(2,2,2)` 前沿的二元基本极性跳板 |
 | **总并集 `M_pre42`（`42 + 22 = 64`）** | $\mathsf{Ontology}_{42}$（总计 `42`） | `全切片 [0..41]`（`42 / 42`） | `0x000003FFFFFFFFFF + 1 == (1 << 42)`（高 `22` 位为 `1 + 7 + 14`） | `42` 位前置阶梯一步进位踏上虫洞 `bit 42 = (2,2,2)` 并衔接高 `22` 位 |
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="chairtile64-prefix-staircase-to-bit42" height="500"}
+`ChairTile64` 四层前置阶梯 `0x000003FFFFFFFFFF` 经 `+ 1` 进位直抵虫洞 `bit 42 = (2,2,2)`（`NUM` / `MODEL`）：紫色底层 `bits 0..15`、青色含拱心石 `bit 21` 层 `bits 16..31`、品红八元砖 `bits 32..39` 与墨色双元阶 `bits 40..41` 铺满低 `42` 位，触发琥珀色 `+ 1` 进位涟漪后唯独点亮第 `42` 位。
+:::
 
 ---
 
@@ -206,3 +226,9 @@ $$
 纵览第三十八章全部五十一节，观察者—时空—计算模型在 `(2, ·³)` 综合框架内的每一处构件至此闭合成环：从无底物自指观察者（[§38.1](ch39-s01-substrate-free-self-reference.md)）、商余时空创生（[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)）、`[设 X]` 穿喉架桥（[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)）与无球无时的克莱因—`Chair44` 海绵（[§38.31](ch38-s31-no-sphere-no-time-nested-klein-and-temporary-binary-definitions.md)–[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)）出发，我们剥落十进制乘积标量阴影而显露裸二元极性 $\mathbb{B}$（`2`）与三维空间正交积 $\mathcal{T}_3$（`·³`）（[§38.38](ch38-s38-bare-binary-3d-orthogonality-and-exponent-distributivity.md)），进而筑起免进位 `PrimeZeck64`、$\mathbf{OQRC}$／`OQR-64`、`ChairTile64`、`OrthoLisp-64`、`OQR-0`、非冯·诺依曼 `6-LUT` 空间代数硬件与 `1 : 2`／`1 : 4` 分形层级与同像原胞自动机（[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)–[§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)），在 `42` 处穿孔 `(2 × 2)³` 导出单孔虫洞射影极坐标对偶图卡 `64 = 3 × 21 + 1 (42)`（[§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)），并最终在本节将焦点常数 `42` 自身彻底消解为不含外来素数 `5` 的纯 `(2, ·³)` 四项余积 **$42 = 2^3 \times 2 + 2^{2^2} + 2^3 + 2$**——令唯一空间维数 $d = 3$ 锁合三维克莱因微胞（$2^3 \times 2 = 16$）与完备 `16` 门布尔算子库（$2^{2^2} = 16$），并令 `bits 0..41`（`0x000003FFFFFFFFFF`）经 `+ 1` 一步踏上虫洞 **`bit 42 = (2,2,2)`**（`MODEL` / `NUM`）！
 
 伴随第三十八章五十一节基石全部落成，全书正式跨入 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)**——直抵[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)以及全书压轴物理—宇宙学综合三节[§39.16 单层有限离散与跨层无限嵌套的原胞宇宙（MODEL）](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)–[§39.18 静止枢纽 42、六拍牛角环面外翻流与时间流动、黑洞蒸发及亚稳态衰变射线的统一穿喉动力学类比（MODEL）](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md)，在那里以恒定静止的枢纽 `42` 统摄多尺度 $\mathbf{OKSG}$ 时空几何、候选经验可证伪窗口（[§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)）与六拍牛角环面穿喉回流，并清晰标定其 `OPEN` 连续极限边界。
+
+<a id="formula-42-full-lab"></a>
+
+::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" height="620"}
+完整交互实验室 `OMEGA//FORMULA-42`（`NUM` / `MODEL` / `OPEN`）：自由探索裸 `(2, ·³)` 四项余积 `42 = 16 + 16 + 8 + 2`、三维 `d = 3` 微胞—逻辑门容量配对、`0x000003FFFFFFFFFF + 1 = (1 << 42)` 前置进位阶梯、`18 + 24 = 2 × (9 + 12)` 对径平分与 `42 / 42` 往返编解码。
+:::
