@@ -7,6 +7,12 @@
 }
 #rayHandle:active { cursor: grabbing; }
 #rayHandle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#rayHandle.edge { background: var(--stage-bg); }
+#rayHandle.edge::after {
+  content: ""; display: block; margin: auto; width: 10px; height: 10px;
+  border: solid var(--amber); border-width: 2px 2px 0 0;
+  transform: rotate(calc(var(--angle) + 45deg));
+}
 .tagline em, .sheet li b { color: var(--cyan); }
 #stage .hud-tl .big { color: var(--sigma); }
 #stage .hud-bl { flex-wrap: wrap; }
@@ -49,8 +55,8 @@
   #comparison { font-size: 11px; }
 }
 #rows dd, #roNote, #drawer code { overflow-wrap: anywhere; }
+#rows .key dd b { color: inherit; }
 #rows > div:not(.key) dd { white-space: normal; }
-dl.ro .v dd { color: var(--violet); }
 #drawer .lean a { display: block; margin-top: .4rem; }
 #drawer .lean > span:last-child { min-width: 0; }
 #plotMeta { color: var(--sigma); }

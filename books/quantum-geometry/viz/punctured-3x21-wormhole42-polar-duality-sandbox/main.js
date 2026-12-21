@@ -34,6 +34,8 @@
   }
   const wide = [focus,...chairs[8]];
   const chairColor = w => w===focus ? P.ink : chairs[8].includes(w) ? P.magenta : chairs[7].includes(w) ? P.violet : P.cyan;
+  const phaseColor = i => [P.cyan,P.violet,P.magenta][i];
+  const factorColor = i => phaseColor(i<3 ? 0 : i<5 ? 1 : 2);
   const hex = (x,n=0) => '0x' + x.toString(16).toUpperCase().padStart(n,'0');
   const mask = hex(wide.reduce((v,w) => v | (1n << BigInt(w)), 0n));
   const levels = seq(3).map(k => {
@@ -68,6 +70,8 @@
   ]);
   let scene = 0, ray = 0, decimal = false, positions = [], transition;
   const stage = $('stage'), cv = $('cv'), handle = $('rayHandle'), table = $('comparison');
+  const title = $('hudBig').parentElement, legendBox = $('legend');
+  let handles = [];
   const beadRadii = [];
   function pickRay(ev) {
     // Beads are marks, so the solid mesh picker does not resolve overlapping spheres.
@@ -103,8 +107,26 @@
     sc.ring(p,{r:r*1.55,color:P.sigma,alpha:.48});
     sc.glass('lens',p,r*2.4/sc.unit,{color:P.ink,alpha:.12});
   }
+  function projectHandle() {
+    if (handle.hidden) return;
+    const pad = handle.offsetWidth/2 + 5; // include the keyboard focus outline
+    const top = title.offsetTop+title.offsetHeight+pad, bottom = legendBox.offsetTop-pad;
+    const rightOfTitle = title.offsetLeft+title.offsetWidth+pad;
+    const {cx,cy} = sc;
+    handles = rays.map(group => {
+      const [x,y] = sc.p(positions[group[2]]);
+      const dx = x-cx, dy = y-cy;
+      let scale = Math.min(1,(cx-pad)/Math.abs(dx),dy<0 ? (cy-pad)/-dy : (bottom-cy)/dy);
+      if (cx+dx*scale<rightOfTitle && cy+dy*scale<top) scale = (cy-top)/-dy;
+      return [cx+dx*scale,cy+dy*scale,scale<1];
+    });
+    const [x,y,edge] = handles[ray];
+    handle.style.left = x+'px';
+    handle.style.top = y+'px';
+    handle.classList.toggle('edge',edge);
+    if (edge) handle.style.setProperty('--angle',Math.atan2(y-cy,x-cx)+'rad');
+  }
   function polar(t) {
-    const colors = [P.cyan,P.violet,P.magenta];
     const radius = Math.max(3,Math.min(11,sc.unit*.042));
     positions = cells.map(w => scale(sub(xyz(w),xyz(focus)),.313));
     if (t < 1) for (const w of cells) axes.forEach((s,i) => {
@@ -116,7 +138,7 @@
       group.forEach((w,j) => {
         positions[w] = lerp(positions[w],scale(dir,.38+.31*j),t);
         beadRadii[w] = radius*(.85+.14*j);
-        sc.bead(positions[w],{key:String(w),r:beadRadii[w],color:colors[j]});
+        sc.bead(positions[w],{key:String(w),r:beadRadii[w],color:phaseColor(j)});
         if (i === ray) sc.ring(positions[w],{color:P.amber,r:radius*1.52,alpha:.48});
       });
       sc.line([origin,...group.map(w => positions[w])],{color:i===ray ? P.amber : P.sigma,
@@ -124,10 +146,7 @@
     });
     beadRadii[focus] = radius*1.45;
     whitePoint(origin,beadRadii[focus]);
-    const [x,y] = sc.p(positions[rays[ray][2]]);
-    handle.style.left = x+'px';
-    handle.style.top = y+'px';
-    handle.setAttribute('aria-valuenow',ray+1);
+    projectHandle();
   }
 
   // The local offsets stay fixed as each chair translates. Keep the missing
@@ -187,7 +206,7 @@
     for (const k of seq(3)) {
       const r = radius(k);
       const y = (k-z)*.38, c = [0,y,0];
-      const color = [P.cyan,P.violet,P.magenta][k];
+      const color = phaseColor(k);
       const alpha = .56+.44*Math.max(0,1-Math.abs(z-k));
       const at = (a,s) => [s*Math.cos(a),y,s*Math.sin(a)];
       for (const m of [.91,1,1.035]) sc.circle(c,[0,1,0],r*m,{color,alpha:alpha*(m===1?1:.43),width:m===1?3:1,fade:false});
@@ -242,7 +261,7 @@
     const text = (x,y,s,color) => g.text(x,y,s,color,{align:'center',size:Math.min(13,g.ih*.21)});
     if (scene===3) {
       slots.forEach((w,i) => {
-        const active = slots.length-i-1===level(), color = active ? [P.cyan,P.violet,P.magenta][level()] : P.dim;
+        const active = slots.length-i-1===level(), color = active ? phaseColor(level()) : P.dim;
         const x = i/10;
         const bits = w.toString(2);
         seq(6).forEach(j => {
@@ -255,13 +274,13 @@
       rays.forEach((group,i) => {
         const x = (i+.5)/rays.length;
         if (i===ray) g.rect(x-.022,.05,x+.022,.96,P.amber);
-        group.forEach((w,j) => g.dot(x,.2+.3*j,[P.cyan,P.violet,P.magenta][j],Math.min(6,g.iw/80),{}));
+        group.forEach((w,j) => g.dot(x,.2+.3*j,phaseColor(j),Math.min(6,g.iw/80),{}));
       });
     } else if (scene===2) {
       const a = decimal ? values : powers;
-      text(.5,.75,a.slice(0,3).join('    ·    '),P.cyan);
-      text(.5,.48,a.slice(3,5).join('    ·    '),P.violet);
-      text(.5,.2,a.slice(5).join('    ·    '),P.magenta);
+      text(.5,.75,a.slice(0,3).join('    ·    '),factorColor(0));
+      text(.5,.48,a.slice(3,5).join('    ·    '),factorColor(3));
+      text(.5,.2,a.slice(5).join('    ·    '),factorColor(5));
     } else {
       const opening = scene===1 ? aperture() : wide;
       const width = 1/cells.length;
@@ -281,7 +300,7 @@
        group.concat(group[0]).join(' → '),
        [['cy','10'],['vi','11'],['mg','01'],['am',L('所选串','Selected')]],
        L('三点异或','Triple XOR'),xor(group),[
-        [L('所选三点','Triple'),group.join(' ⊕ ')],
+        [L('所选三点','Triple'),group.join(' ⊕ '),P.amber],
         [L('方向数','Directions'),'16 + 4 + 1'],
         [L('空间信道','Spatial slots'),channels.map(c => c.join('+')).join(' · ')],
         [L('不动点','Fixed point'),cells.filter(w => rotation[w]===w).join(', ')],
@@ -292,14 +311,17 @@
         ['mg',L('领圈','Collar')+' '+(wide.length-n)+'/'+chairs[8].length],['ik',String(focus)]],
        L('已分配 + 留孔','Assigned + open'),split,[
         [L('原有八椅','First eight'),chairs.slice(0,8).flat().length],
-        [L('归入领圈','In collar'),wide.length-n],
+        [L('归入领圈','In collar'),wide.length-n,chairColor(chairs[8][0])],
         [L('共同缺角','Shared gap'),'(2,2,2)']],
        L('宽窗掩码','Wide mask')+' · '+mask,L('还留哪些孔？','Which cells stay open?'),n+' / 64',L('宽窗 → 针孔','Wide → pinhole')],
       [L('九椅方阵','Chair array')+' · '+(decimal?'8 + 1 = 9':'2³ + 1 = 3²'),
        decimal ? '64 − 1 = 7 × 9 = 3 × 21' : '(2³)² − 1² = (2³−1)(2³+1)',
        [['cy',L('外围','Outer')],['vi',L('中心','Center')],['mg',L('领圈','Collar')]],
        L('九椅覆盖','Nine chairs'),decimal?values[4]:powers[4],
-       [L('相位','Phases'),L('每椅','Per chair'),L('椅数','Chairs'),L('每行','Per row'),L('另一因子','Other factor'),L('下层射线','Next rays')].map((name,i)=>[name,(decimal?values:powers)[i<4?i:i+1]]),
+       [L('相位','Phases'),L('每椅','Per chair'),L('椅数','Chairs'),L('每行','Per row'),L('另一因子','Other factor'),L('下层射线','Next rays')].map((name,i)=>{
+         const j = i<4 ? i : i+1;
+         return [name,(decimal?values:powers)[j],factorColor(j)];
+       }),
        'Chair44 + CollarChair7 = 3 × 21',L('同一计数怎样写？','How do counts factor?'),decimal?'10':'2³',L('拼块 → 方阵','Pieces → square')],
       ['L'+k+' · '+l.size.toLocaleString('en-US')+' = 3×'+l.rays.toLocaleString('en-US')+' + 1',
        [l.focus+' = '+l.hex,
@@ -307,7 +329,7 @@
         L(slots.length+' 枚 u64 组成的链',slots.length+'-word u64 chain')+' · '+chainSplit+L(' 个活跃位',' active bits')].join('\n'),
        [['cy','L0'],['vi','L1'],['mg','L2'],['ik',L('焦点','Focus')]],
        L('当前地址','Current address'),l.focus,[
-        [L('地址总数','Address count'),l.size],[L('射线','Rays'),l.rays],
+        [L('地址总数','Address count'),l.size,phaseColor(k)],[L('射线','Rays'),l.rays,phaseColor(k)],
         [L('返回根页表','Root returns'),rootVisits.filter(p => p === 'root').length+' / '+slots.length],
         [L('十层焦点链','Ten-level chain'),chain+' bit']],
        L('每环只画局部 63 点。','Each ring shows only 63 local points.'),
@@ -316,15 +338,16 @@
        [['cy',L('宽窗 · 直角','Wide · box')+' · '+wideSplit+' · '+addressBits/indexBits(wide.length)+L(' 层八进制',' octal levels')],
         ['vi',L('针孔 · 极坐标','Pinhole · polar')+' · '+pinholeSplit+' · '+slots.length+L(' 层 64 进制',' base-64 levels')]],
        L('对照项','Dimension'),selection[0],
-       [L('八叉窗','Octree'),L('针孔','Pinhole'),L('直角坐标','Cartesian'),L('极坐标','Polar')].map((name,i)=>[name,selection[i+1],i%2?'v':'c']),
+       [L('八叉窗','Octree'),L('针孔','Pinhole'),L('直角坐标','Cartesian'),L('极坐标','Polar')].map((name,i)=>[name,selection[i+1],phaseColor(i%2)]),
        L('白点同时属于两种窗口。','Both openings contain the white point.'),
        L('针孔在宽窗何处？','Where is the pinhole?'),'42',L('对照行','Compare rows')]
     ][scene];
     $('hudBig').textContent = heading;
     $('hudSub').textContent = subhead;
     $('legend').innerHTML = legend.map(([c,s])=>'<span><i class="sw '+c+'"></i>'+s+'</span>').join('');
-    $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd><b>'+value+'</b></dd></div>'+
-      rows.map(([s,v,c='c'])=>'<div class="'+c+'"><dt>'+s+'</dt><dd>'+v+'</dd></div>').join('');
+    const heroColor = [P.ink,P.ink,factorColor(4),phaseColor(k),P.amber][scene];
+    $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd style="color:'+heroColor+'"><b>'+value+'</b></dd></div>'+
+      rows.map(([s,v,c=P.ink])=>'<div><dt>'+s+'</dt><dd style="color:'+c+'">'+v+'</dd></div>').join('');
     if (TRV.figure) {
       const live = $('comparisonRow');
       const summary = scene===4 ? [value,...rows.map(([s,v])=>s+' '+v)].join(' · ') : '';
@@ -336,13 +359,14 @@
     $('railLabel').textContent = action;
     $('rayNumber').value = ray+1;
     $('ray').value = ray + 1;
+    handle.setAttribute('aria-valuenow',ray+1);
   }
 
-  let lastComparison;
+  let lastLabels;
   const paint = kit.painter(() => {
-    const key = scene===4 ? TRV.lang()+row() : null;
-    if (!key || key!==lastComparison) labels();
-    lastComparison = key;
+    const key = [TRV.lang(),scene,[ray,aperture().length,decimal,level(),row()][scene]].join('/');
+    if (key!==lastLabels) labels();
+    lastLabels = key;
     const t = clock.t;
     handle.hidden = scene!==0 || TRV.still;
     sc.active(scene!==4);
@@ -376,7 +400,8 @@
     if (press?.id!==ev.pointerId) return;
     if (press.x!==ev.clientX || press.y!==ev.clientY) press.moved = true;
     if (!press.moved || !press.handle) return;
-    const distances = rays.map(r => sc.near(ev,positions[r[2]]));
+    const box = cv.getBoundingClientRect();
+    const distances = handles.map(([x,y])=>Math.hypot(ev.clientX-box.left-x,ev.clientY-box.top-y));
     ray = distances.indexOf(Math.min(...distances));
     paint();
   };

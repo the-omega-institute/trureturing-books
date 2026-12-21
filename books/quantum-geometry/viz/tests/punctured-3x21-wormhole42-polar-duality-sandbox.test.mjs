@@ -30,6 +30,44 @@ async function checkReadouts(p, label) {
   check(label+' has '+heroes+' hero and '+details+' detail rows', heroes === 1 && details <= 6);
 }
 
+async function checkReadoutColors(i) {
+  for (const lang of ['zh','en']) {
+    await click('[data-lang-set="'+lang+'"]');
+    for (const k of i===3 ? [0,1,2] : [0]) {
+      if (i===3) await slide(k/2);
+      const level = ['cy','vi','mg'][k];
+      const expected = [
+        ['ik','am','ik','ik','ik','ik'],
+        ['ik','ik','mg','ik'],
+        ['vi','cy','cy','cy','vi','mg','mg'],
+        [level,level,level,'ik','ik'],
+        ['am','cy','vi','cy','vi']
+      ][i];
+      const {colors,quiet} = await page.evaluate(() => {
+        const probe = document.createElement('i');
+        document.body.append(probe);
+        const names = ['cy','vi','mg','am','ik'];
+        const palette = names.map(c=>{
+          probe.className='sw '+c;
+          return getComputedStyle(document.querySelector('#legend .'+c) || probe).backgroundColor;
+        });
+        probe.remove();
+        const colors = [...document.querySelectorAll('#rows dd')].map(el=>
+          names[palette.indexOf(getComputedStyle(el.querySelector('b') || el).color)]);
+        const observer = new MutationObserver(()=>{});
+        observer.observe(document.querySelector('#readouts'),{childList:true,characterData:true,subtree:true});
+        TRV.kit.flush();
+        const quiet = observer.takeRecords().length===0;
+        observer.disconnect();
+        return {colors,quiet};
+      });
+      const label = lang+' '+cards[i]+(i===3?' L'+k:'');
+      check(label+' maps hero and details to their colours',same(colors,expected),JSON.stringify(colors));
+      check(label+' leaves live readouts untouched on redraw',quiet);
+    }
+  }
+}
+
 // Observe one redraw at the renderer boundary. The persisted marks omit their colours.
 async function checkBeads(p, label, s) {
   const { beads, selected, colors, clear } = await p.evaluate(() => {
@@ -506,6 +544,71 @@ async function checkPicking(frame,lang) {
   });
   check(lang+' cancelled taps and two-pointer zoom do not select a ray',
     gestures.cancelled===0 && gestures.pinched===0 && gestures.zoomed);
+  await checkZoom(frame,lang);
+}
+
+async function checkZoom(frame,lang) {
+  const handle = frame.locator('#rayHandle');
+  const zoom = async deltaY => {
+    await frame.evaluate(deltaY=>{
+      const canvas = document.querySelector('#stage canvas.solid-gl') || document.querySelector('#cv');
+      canvas.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY}));
+    },deltaY);
+    await settle(frame);
+  };
+  const inspect = () => handle.evaluate(el=>{
+    const box = el.getBoundingClientRect(), stage = el.parentElement.getBoundingClientRect();
+    const x = box.left+box.width/2, y = box.top+box.height/2;
+    const sc = TRV.solids[0], s = WORMHOLE_DEBUG.state;
+    const anchor = sc.marks().find(m=>m.key===String(s.rays[s.ray][2]));
+    const clear = [...document.querySelectorAll('.hud-tl,.hud-bl')].every(h=>{
+      const r = h.getBoundingClientRect();
+      return box.bottom<=r.top || box.top>=r.bottom || box.left>=r.right || box.right<=r.left;
+    });
+    return {x,y,ray:s.ray+1,zoom:sc.cam.zoom,active:el===document.activeElement,
+      visible:clear && document.elementFromPoint(x,y)===el && box.left>=stage.left+5 && box.right<=stage.right-5 &&
+        box.top>=stage.top+5 && box.bottom<=stage.bottom-5,
+      edge:el.classList.contains('edge'), beyond:anchor.x<stage.left, aligned:Math.hypot(x-anchor.x,y-anchor.y)<1};
+  });
+  await frame.evaluate(()=>{
+    TRV.solids[0].view([.08,.18,1],0);
+    const slider = document.querySelector('#ray');
+    slider.value='11';
+    slider.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  await settle(frame);
+  await handle.focus();
+  await zoom(-500);
+  await frame.keyboard.press('ArrowRight');
+  await settle(frame);
+  const edge = await inspect();
+  check(lang+' ray 12 stays operable at the edge after zooming from ray 11',
+    edge.ray===12 && edge.active && edge.beyond && edge.edge && edge.visible,JSON.stringify(edge));
+  await zoom(-2000);
+  await frame.setViewportSize({width:320,height:500});
+  await frame.evaluate(()=>TRV.solids[0].view([.34,.52,TRV.solids[0].cam.zoom],0));
+  await settle(frame);
+  const from = await inspect();
+  await frame.keyboard.press('Home');
+  await settle(frame);
+  const to = await inspect();
+  await frame.keyboard.press('ArrowLeft');
+  await frame.keyboard.press('End');
+  await settle(frame);
+  const last = await inspect();
+  check(lang+' focus remains visible through resize and rotation at maximum zoom',
+    from.zoom===2.6 && [from,to,last].every(h=>h.active && h.visible) && last.ray===21);
+  await frame.mouse.move(last.x,last.y);
+  await frame.mouse.down();
+  await frame.mouse.move(from.x,from.y,{steps:4});
+  await frame.mouse.up();
+  await settle(frame);
+  const dragged = await inspect();
+  check(lang+' dragging a zoomed edge handle selects ray 12',dragged.ray===12 && dragged.visible,JSON.stringify(dragged));
+  await zoom(4000);
+  const normal = await inspect();
+  check(lang+' minimum zoom restores exact bead alignment',normal.zoom===.6 && normal.visible &&
+    !normal.edge && normal.aligned,JSON.stringify(normal));
 }
 
 async function checkSpokenRow(frame,lang) {
@@ -539,6 +642,7 @@ async function live() {
     const s = await state(page);
     check(cards[i]+' opens at its stop', s.id === cards[i] && close(s.t,stops[i]) && !s.playing);
     await checkReadouts(page, cards[i]);
+    await checkReadoutColors(i);
     await run();
   }
   await click('[data-speed="2.5"]');
