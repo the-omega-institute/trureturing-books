@@ -572,7 +572,7 @@ $$
 \inf_{\substack{h\text{ integrable}\\ \int h\,dQ_*=0}}
 \int \frac{|e(w)-h(w)|}{w}\,dQ_*(w).
 $$
-If the essential upper endpoint is finite and equals $s$, the infimum is $|a|/s$. If every open upper tail has positive mass, the infimum is zero.
+If the essential upper endpoint is finite and equals $s$, the infimum is $|a|/s$. If every open upper tail has positive mass, the infimum is zero. [Lean distance formula](https://github.com/the-omega-institute/trureturing/blob/dc30e3bb9e2f50fb15f9627b757937f02c203d02/D5/S3/Geometry/ProbabilityTransport/ReciprocalMassDistance.lean#L282)
 
 For a finite endpoint, a correction $u=e-h$ has $\int u\,dQ_*=a$, and
 $$
@@ -580,7 +580,7 @@ $$
 $$
 For any $0<x<s$, normalize a constant on $(x,\infty)$ to give ordinary mass $a$. Its reciprocal cost is at most $|a|/x$. Let $x$ increase to $s$, or take $x$ arbitrarily large in the unbounded case. When $a=0$, use $h=e$. For $a\ne0$ and finite $s$, equality in the second inequality forces $u$ to vanish almost everywhere below $s$, so attainment requires an atom at $s$. An atom suffices by normalizing a constant there. In the unbounded case with $a\ne0$, zero distance cannot be attained because a zero reciprocal norm forces $u=0$ almost everywhere.
 
-For an unbounded carrier, the approximation stays within the original positive budget $\rho$. If $e$ has reciprocal norm at most $\rho$, remove its ordinary mass with a tail correction of reciprocal norm at most $\delta>0$, then multiply the result by $\rho/(\rho+\delta)$. The resulting error has ordinary mass zero, stays within budget, and is within reciprocal distance $2\delta$ of $e$. Each residual gap changes by at most this distance times $|t-q|$. Thus for every proposed threshold the stability criterion under ordinary mass conservation equals the unrestricted criterion.
+For an unbounded carrier, fix an integrable baseline density and compare $q$ and $t$ on a closed band $[l,r]$ with $c\le l$. The approximation stays within the original positive budget $\rho$. If $e$ has reciprocal norm at most $\rho$, remove its ordinary mass with a tail correction of reciprocal norm at most $\delta>0$, then multiply the result by $\rho/(\rho+\delta)$. The resulting error has ordinary mass zero, stays within budget, and is within reciprocal distance $2\delta$ of $e$. Each residual gap changes by at most this distance times $|t-q|$. Thus for every proposed threshold the stability criterion under ordinary mass conservation equals the unrestricted criterion. [Lean robustness equivalence](https://github.com/the-omega-institute/trureturing/blob/dc30e3bb9e2f50fb15f9627b757937f02c203d02/D5/S3/Geometry/ProbabilityTransport/ReciprocalMassDistance.lean#L220)
 
 #### A finite approximation with original readouts
 
