@@ -116,9 +116,5 @@
   .observers .tbtn { min-width: 30px; padding-inline: 4px; }
   .observers .strip .head h2 { font-size: 10px; }
 }
-/* theme.css hides every figure strip with !important. Keep only the comparison controls. */
-:root[data-embed][data-figure] .app.lab .center > #stops.strip { display: flex !important; }
 :root[data-embed] .app.lab.observers > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; }
 :root[data-embed] .observers .strip { height: 104px; }
-:root[data-embed][data-figure] #stage { height: 100%; min-height: 0; }
-:root[data-embed][data-figure] .observers .center { grid-template-rows: minmax(0, 1fr) auto auto; }

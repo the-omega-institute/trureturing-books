@@ -228,8 +228,14 @@ async function scrollDuringPreparation() {
 await scrollDuringPreparation();
 await offscreenPreset('reduce');
 await offscreenPreset('no-preference');
-// Capture the initial play event before page load or shader compilation can consume frames.
-await page.addInitScript(() => {
+await T.goto(BOOK, ID, '?lang=en&preset=' + ids[1]);
+await settle(page);
+checkStill('standalone opening uses the declared still', await state(page), 1);
+for (const i of range(5)) await checkPlayback(page, card(i), i);
+
+// The stage fills the chapter iframe even before the reader scrolls to it.
+const chapter = await T.newPage();
+await chapter.addInitScript(() => {
   const observer = new MutationObserver(() => {
     if (!window.MULTI96_DEBUG?.state.playing) return;
     const { card, playing, t, tick } = MULTI96_DEBUG.state;
@@ -238,20 +244,22 @@ await page.addInitScript(() => {
   });
   observer.observe(document, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
 });
-for (const prefix of ['?', '?embed=1&']) {
-  await T.goto(BOOK, ID, prefix + 'lang=en&preset=' + ids[1]);
-  await settle(page);
-  eq(prefix + 'initial selection', await page.evaluate(() => window.firstPlay), [ids[1], true, 0, 0]);
-  if ((await state(page)).playing) check(prefix + 'initial selection advances', await until(page, () => MULTI96_DEBUG.state.tick > 0));
-  if (prefix === '?') {
-    for (const i of range(5)) await checkPlayback(page, card(i), i);
-  } else {
-    await checkPlayback(page, '[data-tour="next"]', 2);
-    await checkPlayback(page, '[data-tour="prev"]', 1);
-  }
-}
+const citation = T.url(BOOK, ID, '?embed=1&lang=en&preset=' + ids[1]);
+await chapter.setContent(`<div style="height:120vh"></div><iframe name="figure" width="740" height="500" src="${citation}"></iframe>`);
+const figure = chapter.frame({ name: 'figure' });
+await settle(figure);
+const waiting = await state(figure);
+eq('offscreen citation waits at zero', [waiting.card, waiting.playing, waiting.t, waiting.tick,
+  await figure.evaluate(() => window.firstPlay)], [ids[1], false, 0, 0, undefined]);
+await chapter.locator('iframe').scrollIntoViewIfNeeded();
+check('visible citation advances', await until(figure, () => MULTI96_DEBUG.state.tick > 0));
+eq('visible citation starts at zero', await figure.evaluate(() => window.firstPlay), [ids[1], true, 0, 0]);
+await checkPlayback(figure, '[data-tour="next"]', 2);
+await checkPlayback(figure, '[data-tour="prev"]', 1);
+await chapter.close();
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
+checkStill('default standalone opening', await state(page), 0);
 const modeLabels = {
   zh: ['A · 外部 6 位直驱', 'B · 最小税意图编译', 'C · 24 位内嵌子壳'],
   en: ['A · External 6-bit input', 'B · Minimum-tax intent compiler', 'C · 24-bit nested sub-cell'],
@@ -287,8 +295,10 @@ const audit = await page.evaluate(({ vectors, controls, pairs }) => {
     intents: pairs.map(([h], i) => m.compileIntentMinTax(h, i % 8, Math.floor(i / 8), (i + 1) % 8)),
   };
 }, { vectors, controls, pairs });
-eq('64 vacuum commands give the same public state on tick 1', audit.firstTick.map(w => w.map(now)),
-  range(64).map(() => Array(8).fill(0)));
+const firstTick = range(64).map(d => nextWorld(vacuum, [d,0,0,0,0,0,0,0]).map(now));
+eq('64 vacuum commands give the same public state on tick 1', audit.firstTick.map(w => w.map(now)), firstTick);
+const positions = new Set(firstTick.map(v => v.join(', ')));
+eq('one all-zero public vector', [...positions], ['0, 0, 0, 0, 0, 0, 0, 0']);
 eq('all 64 inputs are distinct in the private throat', new Set(audit.firstTick.map(w => w[0] >> 6)).size, 64);
 eq('Common fixed point 7, equal outputs on 1 and noncommuting orders', audit.permutations, [7,7,7,2,2,2,4]);
 eq('Non-vacuum H=64 target 7', [audit.exception.validCount, audit.exception.bestD,
@@ -316,14 +326,14 @@ if (T.results.some(result => !result.ok)) await T.finish();
 const firewalls = {
   zh: [
     'I · 历史锁定。past′₃ = now₃，每拍可改写历史的自由度为 0 位。',
-    'II · 当拍零瞬移。从真空出发，64 种六位指令的首拍公开位置都为 0（64 → 1）。',
-    'III · 喉口隐私。近邻只读取公开位置，读不到本地六位喉口。光锥每拍最多沿立方体传播 1 条棱。',
+    'II · 当拍零瞬移。指令写入喉口，最早到下一拍才能改变公开位置。',
+    'III · 亚视界隐私。近邻只读取公开位置，读不到本地六位喉口。光锥每拍最多沿立方体传播 1 条棱。',
     'IV · 方向编译与运动学钟慢。初态真空、两拍零场时，最小翻转税等于目标跨轴数。翻转带宽为 12 时，跨 0 至 3 轴的固有时滴答数依次为 [12, 6, 4, 3]。',
   ],
   en: [
     'I · Historical lock. past′₃ = now₃ leaves 0 bits of freedom to rewrite history in a single tick.',
-    'II · No same-tick teleportation. From vacuum, all 64 six-bit commands give public position 0 on tick 1 (64 → 1).',
-    'III · Throat privacy. Nearest neighbors read only public positions. The local six-bit throat stays private. The light cone advances at most 1 cube edge per tick.',
+    'II · No same-tick teleportation. A command writes to the throat and can affect public positions only from the next tick onward.',
+    'III · Sub-horizon privacy. Nearest neighbors read only public positions. The local six-bit throat stays private. The light cone advances at most 1 cube edge per tick.',
     'IV · Directional compilation and kinematic time dilation. From vacuum with zero field for both ticks, the minimum flip tax equals the number of target axes. With a flip bandwidth of 12, crossing 0 to 3 axes gives [12, 6, 4, 3] proper-time beats.',
   ],
 };
@@ -333,7 +343,11 @@ for (const lang of ['zh', 'en']) {
   if (lang === 'en') await click('[data-lang-set="en"]');
   eq(lang + ' localized mode options', await labels(), modeLabels[lang]);
   await click('#infoBtn');
-  eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer #firewalls span:visible').allInnerTexts(), firewalls[lang]);
+  eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer .model #firewalls span:visible').allInnerTexts(), firewalls[lang]);
+  const num = await page.innerText('#drawer .num');
+  check(lang + ' tick 1 enumeration in NUM', ['∀ Δ ∈ {0..63}', 'n′₃ = p₃ ⊕ F₃(n₃, u₆) ⊕ Eᵢ(W)',
+    lang === 'zh' ? '首拍' : 'tick 1', firstTick.length + ' → ' + positions.size, '(' + firstTick[0].join(', ') + ')']
+    .every(term => num.includes(term)), num);
   const citations = ['Fredkin & Toffoli (1982)', 'Margolus (1984)', 'Landauer (1961)', 'Bennett (1973)', 'Lieb & Robinson (1972)'];
   const argued = await page.innerText('#drawer .argued > div');
   check(lang + ' ARGUED cites published results without Lean formalization',
@@ -398,10 +412,15 @@ for (const field of ['past', 'now']) {
 eq('no early disturbance at Alice', [now(concurrent.solo[0]), now(concurrent.world[0])], [1, 1]);
 const meet = await click('#step');
 eq('irreducible deflection at the intersection', [now(meet.solo[0]), now(meet.world[0])], [5, 7]);
-await click('[data-dual="0"]');
-eq('solo impulse then idle', await page.innerText('#caption'), 't=1 Δ=(2, 0) · t>1 Δ=(0, 0)');
-await click('[data-dual="1"]');
-eq('concurrent impulses then idle', await page.innerText('#caption'), 't=1 Δ=(2, 2) · t>1 Δ=(0, 0)');
+for (const bob of [0, 2]) {
+  const pulse = [2, bob, 0, 0, 0, 0, 0, 0], idle = Array(8).fill(0);
+  const expected = [pulse, idle, idle].reduce(nextWorld, vacuum);
+  const s = await click(bob ? '[data-dual="1"]' : '[data-dual="0"]');
+  eq('Bob Δ=' + bob + ' impulse then idle', await page.innerText('#caption'), 't=1 Δ=(2, ' + bob + ') · t>1 Δ=(0, 0)');
+  eq('Bob Δ=' + bob + ' tick 3 world', bob ? s.world : s.solo, expected);
+  const vector = page.locator('#readouts > div').filter({ hasText: 'Present at nodes 0–7' }).locator('dd:visible');
+  eq('Bob Δ=' + bob + ' displayed positions', await vector.innerText(), expected.map(now).join(' '));
+}
 
 await click(card(2));
 await click('#rew');
@@ -594,13 +613,16 @@ async function measure(p) {
     const buttons = [...strip.querySelectorAll('button')].filter(b => b.offsetWidth);
     const rows = [...document.querySelectorAll('main.center > *, footer.rail')].filter(el => el.offsetHeight)
       .map(el => el.getBoundingClientRect()).sort((a, b) => a.top - b.top);
-    const fits = buttons.length > 0 && rows.every((b, i) => !i || b.top >= rows[i-1].bottom - 0.5) &&
-      buttons.every((button, i) => {
+    const layout = rows.every((b, i) => !i || b.top >= rows[i-1].bottom - 0.5);
+    const fits = TRV.figure
+      ? layout && rows.at(-1).bottom <= innerHeight + 0.5 && document.querySelector('#legend').checkVisibility() &&
+        [...document.querySelectorAll('main.center > .strip')].every(el => getComputedStyle(el).display === 'none')
+      : layout && buttons.length > 0 && buttons.every((button, i) => {
         const r = button.getBoundingClientRect();
         return r.left >= row.left && r.right <= row.right + 0.5 && r.top >= row.top && r.bottom <= row.bottom &&
           button.scrollWidth <= button.clientWidth && button.scrollHeight <= button.clientHeight &&
           (!i || r.left >= buttons[i-1].getBoundingClientRect().right);
-      }) && (!TRV.figure || rows.at(-1).bottom <= innerHeight + 0.5);
+      });
     return { clear, fits, overlaps, extent, height: bounds.height, clipped: left <= 0 || right >= width - 1 };
   });
 }
@@ -616,7 +638,8 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
     }, stills[i]);
     await settle(p);
     const m = await measure(p);
-    check(width + 'px comparison buttons fit their own row ' + i, m.fits, JSON.stringify(m));
+    check(width + (embed ? 'px figure keeps legend and hides strips ' : 'px comparison buttons fit their own row ') + i,
+      m.fits, JSON.stringify(m));
     if (width === 1440) {
       await pixels(p, 'WebGL ' + i, '.solid-gl');
       await pixels(p, 'trend ' + i, '#trend');
@@ -631,12 +654,25 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
 }
 for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
   const query = embed === 'figure' ? '?embed=figure&lang=en' : '?embed=1&lang=zh&preset=' + ids[0];
-  const p = await T.open(BOOK, ID, query,
+  const cited = await T.open(BOOK, ID, query,
     { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
+  await settle(cited);
+  eq(lang + ' cited figure', await cited.evaluate(() => TRV.figure), true);
+  eq(lang + ' hidden figure stops', await cited.locator(':root[data-embed][data-figure] #stops')
+    .evaluate(el => [getComputedStyle(el).display, el.checkVisibility()]), ['none', false]);
+  for (const i of range(5)) {
+    if (i) await cited.click('[data-tour="next"]');
+    await settle(cited);
+    checkStill(lang + ' reduced-motion tour ' + i, await state(cited), i);
+    if (i === 3) await checkDriver(cited, 'figure ' + lang, lang);
+  }
+  await pixels(cited, lang + ' figure');
+  await cited.context().close();
+
+  const p = await T.open(BOOK, ID, '?lang=' + lang, { reducedMotion: 'reduce' });
   await settle(p);
   checkStill(lang + ' reduced-motion opening', await state(p), 0);
-  eq(lang + ' cited figure', await p.evaluate(() => TRV.figure), true);
-  eq(lang + ' visible figure stops', await p.locator(':root[data-embed][data-figure] #stops')
+  eq(lang + ' visible standalone stops', await p.locator('#stops')
     .evaluate(el => [getComputedStyle(el).display, el.checkVisibility()]), ['flex', true]);
   const press = async selector => {
     await p.click(selector);
@@ -644,7 +680,7 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
     return state(p);
   };
   const stop = n => press('#stops [data-stop="' + n + '"]');
-  const next = async i => checkStill(lang + ' reduced-motion tour ' + i, await press('[data-tour="next"]'), i);
+  const next = async i => checkStill(lang + ' reduced-motion card ' + i, await press(card(i)), i);
   eq(lang + ' arrival', (await stop(5)).world, worlds[5]);
   eq(lang + ' rewind', (await stop(1)).world, worlds[1]);
   await next(1);
@@ -657,7 +693,7 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
     eq(lang + ' direction ' + n, (await stop(n)).intent.beats, beats);
   }
   await next(3);
-  await checkDriver(p, 'figure ' + lang, lang);
+  await checkDriver(p, 'standalone ' + lang, lang);
   let pair = (await press('#rew')).pair;
   for (const mode of ['A', 'B', 'C']) {
     const s = await press('#stops [data-mode="' + mode + '"]');
@@ -675,7 +711,7 @@ for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
   const swept = await press('#stops #sweep');
   eq(lang + ' sweep', [swept.tick, swept.world, swept.history, await p.innerText('#stageResult')],
     [0, seed, [], '0 → 16 → 0   ·   96 / 96']);
-  await pixels(p, lang + ' figure');
+  await pixels(p, lang + ' standalone sweep');
   await p.context().close();
 }
 const cover = await T.open(BOOK, ID, '?thumb=1&lang=zh', { viewport: { width: 1280, height: 720 } });

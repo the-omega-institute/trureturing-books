@@ -103,8 +103,11 @@ function guard(h, ext, proposal) {
 const { kit, L, palette: P } = window.TRV;
 const $ = id => document.getElementById(id);
 const stage = $('stage'), handle = $('stageHandle');
-const ids = [...document.querySelectorAll('[data-preset]')].map(b => b.dataset.preset);
-const [CONE, WALL, INTENT, DRIVER, LAB] = ids;
+const CONE = 'dual-observer-96bit-lightcone-and-rewind';
+const WALL = 'four-kernel-firewalls-and-anti-teleport-guard';
+const INTENT = 'intent-compiler-kinematic-bandwidth-dilation';
+const DRIVER = 'pluggable-throat-driver-hotswap-24bit';
+const LAB = 'arbitrary-96bit-multi-agent-time-reversal-lab';
 const presets = {
   [CONE]: {
     max: 5, still: 5, title: ['对角光锥', 'Across the diagonal'],
@@ -132,6 +135,7 @@ const presets = {
     trend: ['哪些位偏离初态？', 'Which bits differ from the seed?'],
   },
 };
+const ids = [CONE, WALL, INTENT, DRIVER, LAB];
 let card, tick, world, solo, pair, history, ctrls, dual, selected, mode, raw, target, verdict;
 let sweepEvidence;
 const seed = () => card === LAB ? arbitraryWorld : vacuum;
@@ -184,6 +188,10 @@ function recovery() {
 const observed = () => card === WALL && !dual ? solo : world;
 
 const text = (id, value) => { $(id).textContent = value; };
+const firstTick = range(64).map(d => stepCubeWorld8(impulse(d), vacuum).map(now3).join(', '));
+const publicStates = new Set(firstTick);
+text('firstTickCounts', firstTick.length + ' → ' + publicStates.size);
+text('firstTickVector', '(' + [...publicStates].join('), (') + ')');
 const count = () => card === INTENT ? L('方向', 'Target') : L('拍', 'Tick');
 function report(caption, result, legend, rows, detail) {
   text('caption', caption);
@@ -477,17 +485,19 @@ function update(t) {
 }
 const clock = kit.clock({ play: $('play'), label: $('tau'), range: $('tick'), rangeStep: 1, max: 5, rate: 1.5, keys: false,
   format: (t, max) => discreteTick(t) + ' <small>/ ' + max + '</small>', onChange: update });
+function pauseOffscreen() {
+  clock.pause();
+  if (clock.t < clock.max && !TRV.still && !reducedMotion.matches) playOnEntry = 'resume';
+}
 if (window.IntersectionObserver) {
   new IntersectionObserver(entries => {
-    inView = entries.at(-1).isIntersecting;
+    const entry = entries.at(-1);
+    inView = TRV.embed ? entry.intersectionRatio >= 0.5 : entry.isIntersecting;
     if (inView) {
       if (!TRV.embed) paint();
-      if (playOnEntry && !reducedMotion.matches) clock.play();
-    } else if (clock.playing) {
-      clock.pause();
-      playOnEntry = clock.t < clock.max && !TRV.still && !reducedMotion.matches;
-    }
-  }).observe(stage);
+      if (playOnEntry === 'resume' && !reducedMotion.matches) clock.play();
+    } else if (clock.playing) pauseOffscreen();
+  }, { threshold: [0, 0.5] }).observe(stage);
 }
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
@@ -551,14 +561,22 @@ const cards = kit.cards($('presets'), {
     }));
     $('dial').max = config.max;
     clock.setMax(config.max, true);
-    if (TRV.still || reducedMotion.matches) {
+    if ((opening && !TRV.embed) || TRV.still || reducedMotion.matches) {
       clock.set(config.still, true);
       update(config.still);
     } else {
       clock.set(0, true);
       render();
-      if (inView && stageVisible()) clock.play();
-      else playOnEntry = true;
+      if (opening) {
+        // Register once. A seek, new selection or reduced motion cancels the pending start.
+        playOnEntry = 'open';
+        kit.autoplay({
+          get playing() { return clock.playing; },
+          play() { if (playOnEntry === 'open' && !reducedMotion.matches) clock.play(); },
+          pause: pauseOffscreen,
+        }, stage);
+      } else if (inView && stageVisible()) clock.play();
+      else playOnEntry = 'resume';
     }
     opening = false;
   },
