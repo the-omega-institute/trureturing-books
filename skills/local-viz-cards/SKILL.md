@@ -1581,6 +1581,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.18.3 第 2 条末（模态 B 满饱和 `63` 模 `21` 轮外翻 `10 → 11` 交叉与 `31` 比特无损对合复原段之后、第 3 条之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `blackhole-63mode-eversion-and-page-turnover` |
 | 第三十九章 | §39.18.3 末（三大穿喉动力学模态并列对照表之后、§39.18.4 之前） | `stationary-42-horn-torus-eversion-transit-sandbox` · `metastable-ion-precession-and-collimated-decay-ray` |
 | 第三十九章 | §39.18 末（全书三十九章收官迈入终章段落之后） | `stationary-42-horn-torus-eversion-transit-sandbox` 完整实验室 |
+| 第三十八章 | §38.54.2 第 1 条末（历史硬锁与首拍 `64 → 1` 零同拍瞬移防火墙段之后、第 2 条之前） | `multi-observer-96bit-throat-driver-simulation-sandbox` · `four-kernel-firewalls-and-anti-teleport-guard` |
+| 第三十八章 | §38.54.2 第 2 条末（亚视界隐私隔离、五拍因果光锥波前与“他者”碰撞段之后、第 3 条之前） | `multi-observer-96bit-throat-driver-simulation-sandbox` · `dual-observer-96bit-lightcone-and-rewind` |
+| 第三十八章 | §38.54.2 末（第 3 条初态真空零场最小翻转税反编译与 `[12, 6, 4, 3]` 运动学带宽钟慢段之后、§38.54.3 之前） | `multi-observer-96bit-throat-driver-simulation-sandbox` · `intent-compiler-kinematic-bandwidth-dilation` |
+| 第三十八章 | §38.54.3 式 `(38.54.7)` `24-bit` 母子倍频上三角严格双射段之后、种子核验与三模式总表之前 | `multi-observer-96bit-throat-driver-simulation-sandbox` · `pluggable-throat-driver-hotswap-24bit` |
+| 第三十八章 | §38.54.3 末（三种可插拔喉口驱动模式对照总表之后、§38.54.4 之前） | `multi-observer-96bit-throat-driver-simulation-sandbox` · `arbitrary-96bit-multi-agent-time-reversal-lab` |
+| 第三十八章 | §38.54 末（转入 §38.55 内生智能体过渡收束段之后） | `multi-observer-96bit-throat-driver-simulation-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
