@@ -108,3 +108,52 @@ For the native-orbit obstruction, any candidate in that signed orbit with the sa
 The middle-leg reset change is $\tan\beta\,(w-\beta)+o(\alpha^2\beta^2)$, since the azimuth term is $O(t^2)$. The last reset change is its negative by the product equation. The near-meridian length changes by $\lambda(w-\beta)+o(\alpha^2\beta)$, using the same conserved momentum. The outgoing long leg changes by $O(|t|+\alpha\beta|w-\beta|)$ by first variation at its starting point, which is $o(\alpha^2\beta)$. The first leg and the closing leg share their endpoints with the original itinerary.
 
 For the return phase inside the section, the repaired near-meridian leg contributes $O(\beta|t|)=o(\alpha^3\beta)$ to $\int\sin w\,d\varphi$. In normalized azimuth on the long leg, the derivative of the graph correction to linear interpolation with respect to the initial latitude is $O(\alpha^2)$, by the differentiated Dirichlet equation. Its derivative with respect to angular span is $O(\alpha\beta)$. Thus the new graph minus the old has leading interpolation from $w-\beta$ to zero. Moving its angular start by $t$ contributes only lower order. Consequently the phase change is $(\alpha/2)(w-\beta)+o(\alpha^3\beta)$. Its axis, transported to the starting frame, tends to $E_2\times E_3=E_1$. The weighted Spin vector multiplies the leading rotation angle by $1/2$, giving the claimed repair shift. The scripted replay solves the clock and intrinsic-cosine equations by independent quadrature and shooting and checks the displacement, length and phase coefficients.
+
+### Same-clock intrinsic one-join comparators {#ou-rh-waist-one-join-intrinsic-comparator}
+
+Fix the thin middle-axis endpoints and the native direct reset clock. Among all continuous one-join routes made of shortest intrinsic body legs, require a right join and positive acute reset factors with product $c$. The greatest traveling length is
+$$
+L_{\mathrm S,\max}=2\mu\alpha+O(\beta^2/\alpha).
+$$
+The repaired intrinsic double-right route from the preceding section has length $L_{\mathrm D}=2\mu\alpha+(\lambda+o(1))\beta$. Therefore $L_{\mathrm D}-L_{\mathrm S,\max}\sim\lambda\beta>0$. At constant body speed for each route and a common arrival time $\mathcal T$, the least proper-time excess of the one-join route over the double route is $(2\mu\lambda/\mathcal T+o(1))\alpha\beta$.
+
+Here are the two intrinsic one-join families at near-balanced clock splits. Let $x,y$ be the adjacent normal overlaps with $xy=c$ and let $W=\arcsin H$ be the terminal normal latitude. At a fixed split with both angles asymptotic to $\alpha$, the first family has waypoint latitude zero. The second is obtained by moving the waypoint from the prescribed inverse-Gauss right join of latitude $w_{\mathrm N}=\arcsin(H/y)$ to latitude
+$$
+w_{\mathrm B}=w_{\mathrm N}-(A_0+o(1))\alpha^2\beta,\qquad
+A_0=\frac{\lambda}{2(\lambda+\mu)} .
+$$
+Both solutions retain the two signs allowed by the normal waypoint circle. In the fine split regime, for the waypoint sign whose leading Spin matches the double route, let $\Delta U_{\mathrm N}$ be the difference of the prescribed returns at the original stations. Let $\Delta U_{\mathrm B}$ be the difference after restoring both intrinsic right joins of the double route and the intrinsic right join of the single route. Then
+$$
+\Delta U_{\mathrm B}-\Delta U_{\mathrm N}
+=-\left(\frac{\kappa}{48}+\frac{A_0}{4}\right)\alpha^3\beta
+\begin{cases}
+E_1,&\text{waist waypoint},\\
+E_3,&\text{shifted nonwaist waypoint}
+\end{cases}
++o(\alpha^3\beta),\qquad \kappa=1-\mu/\lambda .
+$$
+In both cases the axial component along the true departure chord changes by $-(1/96+A_0/(4\sqrt2)+o(1))\alpha^3\beta$.
+
+For the length bound, write $\theta_1,\theta_2$ for the two normal arc angles. The clock gives $\cos\theta_1\cos\theta_2=c=\cos^2\alpha\cos\beta$, so both are $O(\alpha)$ and every waypoint lies in an $O(\alpha)$ neighborhood of the waist start. Use angular normal coordinates centered at the start and normal latitude $w$. The round and body metrics at that center are respectively the identity and $\operatorname{diag}(\lambda^2,\mu^2,\mu^2)$. Both have vanishing first derivatives there. In the $O(\alpha)$ ball, the coordinate velocity of a geodesic over its unit affine parameter differs from its chord displacement by $O(\alpha\theta_i^2)$ at either endpoint. This follows by integrating the geodesic equation with Christoffel symbols $O(\alpha)$ and coordinate speed $O(\theta_i)$. The estimate is uniform when one angle is small. Metric differences from their respective waist-center matrices are $O(\alpha^2)$.
+
+Consequently normal rightness from $xy=c$ and intrinsic rightness together give $|w(W-w)|\le C\alpha^2\theta_1\theta_2$ at the common waypoint. This follows by subtracting $\mu^2$ times the round chord inner product from the body chord inner product and using $\lambda^2-\mu^2>0$. Since $W=O(\beta)$, this gives $w=O(\alpha^2+\beta)=o(\alpha)$. The sum of body lengths is now $\mu(\theta_1+\theta_2)+o(\alpha)$ by the same differentiated-metric estimate, or by the triangle inequality applied to the latitude and angular chord components. The maximum leading normal angle sum is $2\alpha$, attained asymptotically only when $\theta_1/\alpha,\theta_2/\alpha\to1$. Indeed the normalized squared angles have sum tending to two, and their sum is then maximized uniquely at equal lengths. A balanced waist waypoint exists on the normal waypoint circle and gives an intrinsic right join. Thus every length-maximizing sequence has both angles asymptotic to $\alpha$, and both angular spans are asymptotic to $\alpha$ as well.
+
+In this range the angular directions of each intrinsic edge and its corresponding normal arc at the waypoint agree. Let $s_1,s_2$ be the forward latitude slopes of the normal graphs and $t_1,t_2$ the intrinsic slopes. If the angular inner product at the joint is $\cos\chi$, exact normal rightness gives $\cos\chi=-s_1s_2/\cos^2w$. Intrinsic rightness gives $\cos\chi=-\lambda^2t_1t_2/F(w)^2$ with $F(w)=\lambda\cos w-1/2$. The waist case $w=0$ satisfies both equalities because the first leg remains in the waist. For $w\ne0$, the graph equations with equal angular endpoint spans give $t_1/s_1=1+O(\alpha^2)$ and $t_2-s_2=O(\alpha(|w|+|W|))$. The first bound is uniform near zero height because the incoming slopes are odd in $w$, with leading term $w/a_1$. The nonwaist angle equation becomes $t_2=M s_2$ with
+$$
+M=\frac{F(w)^2}{\lambda^2\cos^2w}\frac{s_1}{t_1}\longrightarrow\frac{\mu^2}{\lambda^2}<1 .
+$$
+It follows that $s_2=O(\alpha(|w|+|W|))$. The outgoing graph slope is $(W-w)/a_2+O(\alpha(|w|+|W|))$, yielding $|W-w|\le C\alpha^2(|w|+|W|)$. Thus $w=O(\beta)$ in both families. In this near-balanced range each body length is $\mu\theta_i+O(\beta^2/\alpha)$ by the graph estimate and the body length integrand. Concavity of $\arccos(e^{-t})$ near zero log clock gives $\theta_1+\theta_2\le2\arccos\sqrt c=2\alpha+O(\beta^2/\alpha)$. The balanced waist route attains the same estimate from below. The length formula of the repaired double route follows from the two outer lengths and its meridian leg, with station-repair change $O(\alpha^2\beta)$. Rationalizing the proper-time difference at common arrival gives the proper-time coefficient.
+
+For the nonwaist root at each near-balanced split, the two angular spans are determined by the latitude and fixed reset factors:
+$$
+\cos a_1=x/\cos w,\qquad
+\cos a_2=(y-\sin w\sin W)/(\cos w\cos W).
+$$
+At $w_{\mathrm N}$ the outgoing normal slope vanishes. In the $O(\alpha^2\beta)$ neighborhood the derivative of $s_2$ with respect to $w$ is $-(1+o(1))/\alpha$, by the normal endpoint slope formula. The Dirichlet slope comparison gives
+$$
+t_2-s_2=-\frac{\kappa}{6}a_2(2w+W)+o(\alpha\beta)
+        =-(\kappa/2+o(1))\alpha\beta .
+$$
+The differentiated graph estimates give derivative $O(\alpha)$ for the correction in this neighborhood. Thus $t_2-Ms_2$ has derivative $-(1-\mu^2/\lambda^2+o(1))/\alpha$, and its unique root has $w-w_{\mathrm N}\sim-A_0\alpha^2\beta$, with $A_0=\kappa/[2(1-\mu^2/\lambda^2)]$. The waypoint-height inequalities are strict at these small latitudes and both reflected choices exist. The preceding estimate $|W-w|=O(\alpha^2\beta)$ puts every nonwaist solution near this root.
+
+Finally, in the matching sign and fine split regime, the incoming and outgoing angular directions tend to $E_1,E_3$ and their spans are asymptotic to $\alpha$. At fixed $x,y$, reconstructing the waypoint from its latitude and normal chord projections shows that the latitude change also moves the angular point by $O((\beta/\alpha)|w_{\mathrm B}-w_{\mathrm N}|)=o(\alpha^3\beta)$. Intrinsic edge transport is smooth in its endpoints in the convex normal neighborhood, with uniformly bounded first derivative. This angular move contributes only $o(\alpha^3\beta)$ to the return. For the latitude change at fixed angular point, the old and new legs lie in the same sections. The meridian connector between their waypoints has zero section connection angle, so its two transports cancel in the return comparison. The variation of $\int\sin w\,d\varphi$ on each long leg is $(\alpha/2)(w_{\mathrm B}-w_{\mathrm N})+o(\alpha^3\beta)$ by the differentiated Dirichlet graph estimate. The section orientations are $E_2\times E_1=-E_3$ and $E_2\times E_3=E_1$. Consequently the weighted Spin change of the nonwaist single return is $(A_0/4)\alpha^3\beta(E_3-E_1)+o(\alpha^3\beta)$, with zero axial leading component. Combining the inverse-Gauss-to-intrinsic changes and the repaired double waypoint shift gives the displayed gap. The replay solves both one-join branches at the balanced split and checks the oriented return by ambient rotation matrices.

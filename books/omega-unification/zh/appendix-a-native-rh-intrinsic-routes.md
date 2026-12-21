@@ -104,3 +104,42 @@ $$
 由于方位项为 $O(t^2)$，中腿重置额变化为 $\tan\beta\,(w-\beta)+o(\alpha^2\beta^2)$。乘积钟方程决定末腿的相反变化。由同一个守恒角动量式，近子午腿的长度变化是 $\lambda(w-\beta)+o(\alpha^2\beta)$。用起点的一阶变分，长出射腿的长度变化为 $O(|t|+\alpha\beta|w-\beta|)=o(\alpha^2\beta)$。首腿和回程的端点与原路线相同。
 
 在截面内，修复后的近子午腿对 $\int\sin w\,d\varphi$ 的贡献为 $O(\beta|t|)=o(\alpha^3\beta)$。对长腿按归一化方位表示，线性插值的图修正对起始纬度的导数为 $O(\alpha^2)$，对角向跨度的导数为 $O(\alpha\beta)$，由零边界方程求导得到。故新旧长腿之差的首项是从 $w-\beta$ 到零的线性插值，起始方位的移动只贡献低阶。相位变化为 $(\alpha/2)(w-\beta)+o(\alpha^3\beta)$，其轴运输到出发标架后趋于 $E_2\times E_3=E_1$。加权 Spin 向量取旋转角首项的一半，得到上述修复量。复算独立用积分和打靶解精确钟与内禀角方程，核验了位移、弧长和相位系数。
+
+### 同端点钟的一次内禀直角路线 {#ou-rh-waist-one-join-intrinsic-comparator}
+
+固定细尺度中轴的端点和原生直达重置钟。允许使用连续中间点，要求两条腿都是弧体内禀最短腿、接点成直角，且正的锐角重置因子之积等于 $c$。所有这些一次拼接路线中的最大行进长度为
+$$
+L_{\mathrm S,\max}=2\mu\alpha+O(\beta^2/\alpha).
+$$
+上一节修复的双内禀直角路线长度为 $L_{\mathrm D}=2\mu\alpha+(\lambda+o(1))\beta$，因此最短长度差仍渐近于 $\lambda\beta$。当每条路以各自的恒定弧体速度行进且在 $\mathcal T$ 共同到达时，一次拼接相对两次拼接的最小固有时超额为 $(2\mu\lambda/\mathcal T+o(1))\alpha\beta$。
+
+在两腿钟接近均分的区域，写相邻重叠为 $x,y$，$xy=c$。终点法向纬度为 $W=\arcsin H$。第一类一次内禀直角路线的中间点在腰面。第二类将原规定的逆高斯直角中间点 $w_{\mathrm N}=\arcsin(H/y)$ 移到纬度
+$$
+w_{\mathrm B}=w_{\mathrm N}-(A_0+o(1))\alpha^2\beta,\qquad
+A_0=\frac{\lambda}{2(\lambda+\mu)} .
+$$
+两个纬度都保留法向中间点圆允许的两个符号。对低阶拆分中有符号 Spin 首项匹配双路线的那个符号，记规定逆高斯路线的原差为 $\Delta U_{\mathrm N}$，修复各自内禀直角后的差为 $\Delta U_{\mathrm B}$。则
+$$
+\Delta U_{\mathrm B}-\Delta U_{\mathrm N}
+=-\left(\frac{\kappa}{48}+\frac{A_0}{4}\right)\alpha^3\beta
+\begin{cases}
+E_1,&\text{腰面中间点},\\
+E_3,&\text{移动后的离腰中间点}
+\end{cases}
++o(\alpha^3\beta),\qquad \kappa=1-\mu/\lambda.
+$$
+两类沿真实离开弦的轴向差均减少 $(1/96+A_0/(4\sqrt2)+o(1))\alpha^3\beta$。
+
+为控制所有钟拆分，设两法向角为 $\theta_1,\theta_2$。由 $\cos\theta_1\cos\theta_2=\cos^2\alpha\cos\beta$，两角均为 $O(\alpha)$，中间点在腰面起点的 $O(\alpha)$ 邻域。以起点为中心取角向法坐标和法向纬度 $w$。中心处的法向球度量为单位矩阵，弧体度量为 $\operatorname{diag}(\lambda^2,\mu^2,\mu^2)$，两者一阶导数都为零。因此 Christoffel 符号为 $O(\alpha)$。用单位仿射参数，当腿的坐标速度为 $O(\theta_i)$ 时，积分测地线方程给出端点坐标速度与坐标弦的差 $O(\alpha\theta_i^2)$，包括一条腿趋于退化的情形。度量矩阵与各自中心值的差为 $O(\alpha^2)$。
+
+法向直角由乘积钟给出，内禀直角由约束给出。将弧体坐标弦内积减去 $\mu^2$ 倍的法向坐标弦内积，得到 $|w(W-w)|\le C\alpha^2\theta_1\theta_2$。由 $W=O(\beta)$ 得 $w=O(\alpha^2+\beta)=o(\alpha)$。于是弧体长度和等于 $\mu(\theta_1+\theta_2)+o(\alpha)$。归一化角平方之和趋于二，角之和的首项最大值只在两角渐近相等时取得。均分的腰面中间点存在且给出内禀直角，因此所有追求最大长度的拆分都有 $\theta_i\sim\alpha$，两角向跨度也都渐近于 $\alpha$。
+
+在这一范围内，每条内禀腿和对应法向弧在中间点的角向方向相同。记其两方向夹角的余弦为 $\cos\chi$，前向法向纬度斜率为 $s_1,s_2$，前向内禀纬度斜率为 $t_1,t_2$。法向直角给出 $\cos\chi=-s_1s_2/\cos^2 w$，内禀直角给出 $\cos\chi=-\lambda^2t_1t_2/F(w)^2$，其中 $F(w)=\lambda\cos w-1/2$。$w=0$ 时首腿在腰面，两式均成立。$w\ne0$ 时，由相同角向跨度的图方程可得 $t_1/s_1=1+O(\alpha^2)$ 和 $t_2-s_2=O(\alpha(|w|+|W|))$。首腿斜率关于 $w$ 为奇函数，首项为 $w/a_1$，故比值估计在零高度附近一致。离腰的角方程成为 $t_2=M s_2$，其中
+$$
+M=\frac{F(w)^2}{\lambda^2\cos^2w}\frac{s_1}{t_1}\longrightarrow\frac{\mu^2}{\lambda^2}<1 .
+$$
+因此 $s_2=O(\alpha(|w|+|W|))$。出射图斜率又是 $(W-w)/a_2+O(\alpha(|w|+|W|))$，故 $|W-w|\le C\alpha^2(|w|+|W|)$，两类的纬度均为 $O(\beta)$。每腿的实际长度于是为 $\mu\theta_i+O(\beta^2/\alpha)$。函数 $\arccos(e^{-t})$ 在小对数钟上凹，故 $\theta_1+\theta_2\le2\arccos\sqrt c=2\alpha+O(\beta^2/\alpha)$。均分腰面路线从下方达到同一估计。双路线长度由两外腿与子午腿得到，移站量只改动 $O(\alpha^2\beta)$。将共同到达时刻下两个固有时平方根之差有理化，得到所述系数。
+
+固定近均分重置因子时，角向跨度由 $\cos a_1=x/\cos w$ 和 $\cos a_2=(y-\sin w\sin W)/(\cos w\cos W)$ 决定。$w_{\mathrm N}$ 处出射法向斜率为零。在其 $O(\alpha^2\beta)$ 邻域，由法向端点斜率式可知 $s_2$ 对 $w$ 的导数为 $-(1+o(1))/\alpha$。零边界图方程给出 $t_2-s_2=-\kappa a_2(2w+W)/6+o(\alpha\beta)=-(\kappa/2+o(1))\alpha\beta$。对图方程求导可知修正项的导数为 $O(\alpha)$。故 $t_2-Ms_2$ 的导数为 $-(1-\mu^2/\lambda^2+o(1))/\alpha$，其唯一零点满足 $w-w_{\mathrm N}\sim-A_0\alpha^2\beta$，其中 $A_0=\kappa/[2(1-\mu^2/\lambda^2)]$。这些小纬度处的中间点高度不等式均为严格不等式，故两个反射符号均可取。之前的 $|W-w|=O(\alpha^2\beta)$ 已将所有离腰解限制在此根附近。
+
+在匹配符号的低阶拆分上，两角向方向分别趋于 $E_1,E_3$，跨度渐近于 $\alpha$。由固定 $x,y$ 的纬度和法向弦投影重构中间点可知，纬度改变引起的角向点位移为 $O((\beta/\alpha)|w_{\mathrm B}-w_{\mathrm N}|)=o(\alpha^3\beta)$。凸法邻域内，内禀腿的平行移动对端点光滑，且一阶导数一致有界，因此角向位移只产生低阶回运修正。先在固定角向点上改变纬度，此时新旧腿留在同一截面。连接两中间点的子午段沿截面的联络角为零，其移动在两边比较中相消。由零边界图方程的导数估计，每条长腿的 $\int\sin w\,d\varphi$ 改变量为 $(\alpha/2)(w_{\mathrm B}-w_{\mathrm N})+o(\alpha^3\beta)$。两截面定向轴是 $E_2\times E_1=-E_3$ 与 $E_2\times E_3=E_1$。故离腰的一次回运加权 Spin 改变量为 $(A_0/4)\alpha^3\beta(E_3-E_1)+o(\alpha^3\beta)$，轴向首项相消。再计入逆高斯替换的变化量和双路线的移站修正，得到前述差向量。复算在均分钟解出了两类路线，并以环境旋转矩阵核验有符号回运。
