@@ -109,6 +109,61 @@ async function mathematics() {
     [16, [1, 0], 42, [21, 22, 25, 26, 37, 38, 41, 42], []]);
 }
 
+// The surface shared by the page and the film: reference points worked out by hand, then its periods in v.
+async function kleinModel() {
+  const R3 = Math.sqrt(3), PI = Math.PI;
+  const near = (a, b) => a.length === 3 && a.every((x, i) => Math.abs(x - b[i]) < 1e-10);
+  const ring = (r, z) => [-r / 2, r * R3 / 2, z];
+  const reference = [
+    [[0, 0], [0.89, 0, 0]],
+    [[PI, PI / 2], [0, 0.63, 0]],
+    [[PI / 2, PI / 3], [0.38 + 0.0875 * R3, 0.38 * R3 + 0.2625, 0.22]],
+    [[PI / 6, 2 * PI / 3], ring(0.585 + 0.065 * R3, 0.22 * R3)],
+    [[-PI / 6, 2 * PI / 3], ring(0.935 + 0.065 * R3, -0.22 * R3)],
+  ];
+  // None of these is a vertex of the drawn 112 × 128 mesh. The spine u ∈ {0, π} is what the reflection fixes.
+  const wall = [[0.37, 0.91], [1.13, -2.3], [2.41, 4.07], [-0.83, 5.6], [4.9, 1.77], [5.71, -0.49]];
+  const spine = [[0, 0.91], [PI, 4.07]];
+  const evaluate = points => page.evaluate(list => list.map(([u, v]) => OKSGKleinPoint(u, v)), points);
+  const turned = (points, turns) => evaluate(points.map(([u, v]) => [u, v + turns * 2 * PI]));
+  const at = await evaluate(reference.map(([angles]) => angles));
+  check('Klein model passes through five hand-computed points',
+    at.every((point, i) => near(point, reference[i][1])), JSON.stringify(at));
+  const start = await evaluate(wall), once = await turned(wall, 1), twice = await turned(wall, 2);
+  const mirror = await evaluate(wall.map(([u, v]) => [-u, v]));
+  check('Klein model returns every sampled wall point after two turns',
+    twice.every((point, i) => near(point, start[i])), JSON.stringify([start, twice]));
+  check('Klein model glues one turn to the reflected meridian (u, v + 2π) ~ (−u, v)',
+    once.every((point, i) => near(point, mirror[i])), JSON.stringify([once, mirror]));
+  // The two walls are 2·√(0.35²·a² + 0.44²·b²) apart with a² + b² = sin²u + sin²2u, so at least 0.7·√(a² + b²).
+  const gaps = once.map((point, i) => Math.hypot(...point.map((x, j) => x - start[i][j])));
+  check('Klein model does not return a wall point after one unreflected turn', gaps.every((gap, i) => {
+    const least = 0.7 * Math.hypot(Math.sin(wall[i][0]), Math.sin(2 * wall[i][0]));
+    return least > 0.5 && gap > least - 1e-10;
+  }), JSON.stringify(gaps));
+  const spineStart = await evaluate(spine), spineOnce = await turned(spine, 1);
+  check('Klein model returns spine points after one turn',
+    spineOnce.every((point, i) => near(point, spineStart[i])), JSON.stringify([spineStart, spineOnce]));
+  for (const [preset, lift] of [[PRESETS[0], -0.36], [PRESETS[2], 0]]) {
+    await choose('preset', preset);
+    await settle(page);
+    await page.locator('#lam').fill('1');
+    await settle(page);
+    const drawn = await page.evaluate(points => {
+      const sc = TRV.solids[0], { surface } = sc;
+      let seen = null;
+      sc.surface = (key, f, style) => {
+        if (key === 'klein') seen = points.map(([u, v]) => f(u / (2 * Math.PI), v / (2 * Math.PI)));
+        return surface(key, f, style);
+      };
+      try { window.__VIZ_API__.renderNow(); } finally { sc.surface = surface; }
+      return seen;
+    }, wall);
+    check('The surface drawn in ' + preset + ' is the shared Klein model',
+      drawn?.every((point, i) => near(point, start[i].map((x, j) => j === 2 ? x + lift : x))), JSON.stringify(drawn));
+  }
+}
+
 async function exactReadouts(label, index, lang, { narrowFigure = false } = {}) {
   const rows = await readouts();
   const expected = [
@@ -743,6 +798,7 @@ try {
   await T.goto(BOOK, ID, '?lang=en');
   await settle(page);
   await mathematics();
+  await kleinModel();
   await fold();
   await cardTransition('Standalone card', '[data-preset="' + PRESETS[3] + '"]');
   await scrubInterruptsWaist('Standalone card');
