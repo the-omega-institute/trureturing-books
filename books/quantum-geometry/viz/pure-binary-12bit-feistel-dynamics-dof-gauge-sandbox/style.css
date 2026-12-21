@@ -15,9 +15,15 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 #presets .cn { font-size: 14px; }
 #detail, #presetNote { font-size: 14px; line-height: 1.55; margin-bottom: 0; overflow-wrap: anywhere; }
 .lab :focus-visible, #drawer :focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
-#stage { container-type: size; height: 100%; min-height: max(260px, var(--hud-min-height, 0px)); }
+#stage {
+  container-type: size; height: 100%; min-height: max(260px, var(--hud-min-height, 0px));
+  --stage-bg: #06060e;
+  --ink: var(--wire-ink);
+  --muted: color-mix(in srgb, var(--wire-ink) 76%, var(--stage-bg));
+  color: var(--ink);
+}
 #stage canvas { clip-path: inset(var(--top) 0 var(--bottom)); }
-#stage .hud-tl .big { font-size: 18px; color: var(--sigma); letter-spacing: 0; }
+#stage .hud-tl .big { font-size: 18px; color: var(--wire-ink); letter-spacing: 0; }
 #caption { font: 14px/1.45 var(--font-body); color: var(--muted); }
 #stage .hud-bl { display: grid; gap: 6px; }
 #result { color: var(--ink); font: 600 16px/1.35 var(--font-data); }
@@ -37,7 +43,12 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 .handle::after { inset: 15px; background: currentColor; }
 /* The WebGL collar supplies the inner ring, including in print. */
 .handle.collar::before { display: none; }
-#stage .handle:focus-visible { outline-offset: 2px; }
+#stage .handle:focus-visible { outline-color: var(--wire-ink); outline-offset: 2px; }
+@container (max-height: 240px) {
+  #stage .handle { border-color: transparent; box-shadow: none; }
+  #stage .handle.collar::before { display: block; inset: 9px; border-width: 1px; }
+  #stage .handle:focus-visible { outline-offset: -6px; }
+}
 :root:is([data-shot], [data-thumb-mode]) #stageHandle { display: none; }
 .lab .strip { height: 98px; order: 1; }
 /* Keep comparisons between the scene and tour, including in a cited figure. */
@@ -64,6 +75,7 @@ body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
 #controls select { border: 1px solid var(--panel-edge); background: var(--panel); color: var(--ink); padding: 6px; font: inherit; }
 #controls .chips { margin: 10px 0; }
 #controls .chip { flex: 1; padding-inline: 5px; }
+#gateSeeds .chip { white-space: normal; }
 #controls [hidden] { display: none; }
 #bits .chip { font: 600 16px var(--font-data); }
 #bits .chip:nth-child(even):not(:last-child) { margin-right: 5px; }

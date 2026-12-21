@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import {
   cjkLeftovers, openStill, playsAfter, prepareStill, routeLocalFonts, session, settle,
@@ -170,11 +171,14 @@ async function initialControls() {
   }
 }
 
-// Read the drawing buffers at native resolution. For publication views also check
-// the final composite, including the HUD and any antialiased edges.
+// Publication captures fill the viewport. Live captures include only the stage.
 async function pixels(p, label, capture = false, scale = 1) {
-  const png = capture ? (await p.screenshot()).toString('base64') : null;
+  const live = capture === 'live';
+  const clip = live ? await p.locator('#stage').boundingBox() : undefined;
+  const png = capture ? (await p.screenshot({ clip })).toString('base64') : null;
   const stats = await p.evaluate(async png => {
+    const box = document.querySelector('#stage').getBoundingClientRect();
+    const mark = window.TRV.solids[0].marks().find(m => m.key === 'selected');
     function sample(src) {
       const { width, height } = src;
       const cv = document.createElement('canvas');
@@ -183,7 +187,7 @@ async function pixels(p, label, capture = false, scale = 1) {
       const ctx = cv.getContext('2d');
       ctx.drawImage(src, 0, 0);
       const rgba = ctx.getImageData(0, 0, width, height).data;
-      let ink = 0, green = 0, amber = 0, first, top = height, bottom = -1;
+      let ink = 0, scene = 0, green = 0, amber = 0, selection = 0, first, top = height, bottom = -1;
       const style = getComputedStyle(document.getElementById('stage'));
       const lo = parseFloat(style.getPropertyValue('--top')) * devicePixelRatio;
       const hi = height - parseFloat(style.getPropertyValue('--bottom')) * devicePixelRatio;
@@ -194,13 +198,21 @@ async function pixels(p, label, capture = false, scale = 1) {
         top = Math.min(y, top);
         bottom = Math.max(y, bottom);
         const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
-        if (y >= lo && y < hi && r > 180 && g > 110 && b < 100 && r > g && g > b) amber++;
+        if (y >= lo && y < hi) {
+          const x = i / 4 % width;
+          const distance = Math.hypot(x / devicePixelRatio + box.left - mark.x, y / devicePixelRatio + box.top - mark.y);
+          if (distance > 24 && b > 65 && b > g + 12) scene++;
+          if (r > 180 && g > 110 && b < 100 && r > g && g > b) {
+            amber++;
+            if (distance <= 24) selection++;
+          }
+        }
         if (rgba[i + 1] > Math.max(rgba[i], rgba[i + 2])) {
           green++;
           first ??= [i / 4 % width, Math.floor(i / 4 / width), ...rgba.slice(i, i + 4)];
         }
       }
-      return { width, height, ink, amber, green, first, margin: Math.min(top - lo, hi - bottom - 1) };
+      return { width, height, ink, scene, amber, selection, green, first, margin: Math.min(top - lo, hi - bottom - 1) };
     }
     const stage = document.querySelector('#stage .solid-gl') || document.querySelector('#cv');
     const result = { stage: { ...sample(stage), webgl: stage.classList.contains('solid-gl') } };
@@ -216,7 +228,10 @@ async function pixels(p, label, capture = false, scale = 1) {
   }, png);
   check(label + ' drawn buffers without green pixels', Object.values(stats).every(s => s.ink > 0 && s.green === 0),
     JSON.stringify(stats));
-  if (capture) {
+  if (live) {
+    check(label + ' live composite has scene ink and amber at the selection',
+      stats.stage.webgl && stats.composite.scene > 100 && stats.composite.selection >= 10, JSON.stringify(stats));
+  } else if (capture) {
     const size = [p.viewportSize().width * scale, p.viewportSize().height * scale];
     eq(label + ' native WebGL and capture size', [stats.stage.webgl, stats.stage.width, stats.stage.height,
       stats.composite.width, stats.composite.height], [true, ...size, ...size]);
@@ -224,6 +239,32 @@ async function pixels(p, label, capture = false, scale = 1) {
       stats.composite.amber >= 10 * scale ** 2, JSON.stringify(stats));
   }
   return stats.stage;
+}
+
+async function stageIdentity(p, label) {
+  const aria = await p.evaluate(() => {
+    const stage = document.querySelector('#stage');
+    const canvas = stage.querySelector('.solid-gl') || stage.querySelector('#cv');
+    return [stage, canvas].map(el => [
+      el.getAttribute('role'), el.getAttribute('aria-labelledby'), el.getAttribute('aria-describedby'),
+      getComputedStyle(el).visibility
+    ]);
+  });
+  eq(label + ' stage and displayed image reference the localized HUD', aria,
+    ['region', 'img'].map(role => [role, 'title', 'caption result', 'visible']));
+}
+
+async function projection(p, label) {
+  const result = await p.evaluate(() => {
+    const sc = window.TRV.solids[0];
+    const marks = sc.marks().filter(m => m.key === 'selected' || m.key === 'selected-halo');
+    const h = document.getElementById('stageHandle').getBoundingClientRect();
+    const x = h.x + h.width / 2, y = h.y + h.height / 2;
+    return { x, y, visible: h.width > 0 && h.height > 0, selected: marks.some(m => m.key === 'selected'),
+      errors: marks.map(m => Math.hypot(x - m.x, y - m.y)) };
+  });
+  check(label + ' handle and projected marker concentric within 1.5px',
+    result.visible && result.selected && result.errors.every(d => d < 1.5), JSON.stringify(result));
 }
 
 async function layout(p, label, figure = false) {
@@ -276,7 +317,9 @@ async function layout(p, label, figure = false) {
   check(label + ' scene extent ≥ 0.54 and accessible handle', frame.extent >= .54 && frame.visible && frame.inside,
     JSON.stringify(frame));
   eq(label + ' containment, colors, width and stops', [frame.size, frame.stray, frame.overflow, frame.fits], ['size', [], 0, true]);
-  const stage = await pixels(p, label);
+  await projection(p, label);
+  await stageIdentity(p, label);
+  const stage = await pixels(p, label, 'live');
   if ((await state(p)).card === cards[1]) {
     check(label + ' four-gate wires fit between HUD blocks', stage.margin >= 0, JSON.stringify(stage));
   }
@@ -380,14 +423,18 @@ async function interactions() {
     boxes.map(box => [box.className, box.querySelector('.ok')?.textContent])),
     [['lean num', 'NUM'], ['lean model', 'MODEL'], ['lean argued', 'ARGUED'], ['lean open', 'OPEN']]);
   check('Open problem identified', (await page.textContent('#drawer .lean.open')).includes('prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer'));
-  eq('Card order', await page.locator('[data-preset]').evaluateAll(xs => xs.map(x => x.dataset.preset)), cards);
+  const registry = JSON.parse(await readFile(new URL('../visualizations.json', import.meta.url), 'utf8'));
+  const entries = registry.visualizations.filter(entry => entry.id === ID);
+  eq('One live registry entry with five presets and no Lean claims',
+    entries.map(({ status, lean, presets }) => [status, lean, presets]), [['live', [], cards]]);
+  eq('Page identity and ordered presets match the registry', await page.evaluate(() =>
+    [document.body.dataset.vizId, [...document.querySelectorAll('[data-preset]')].map(el => el.dataset.preset)]),
+    [ID, entries[0]?.presets]);
   for (const lang of ['zh', 'en']) {
     await click('[data-lang-set="' + lang + '"]');
     eq(lang + ' standalone breadcrumb', await page.locator('header.top .crumb[href="../"]:visible').allInnerTexts(),
       [lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
-    const aria = await page.locator('#stage').evaluate(s => [s.getAttribute('role'), s.getAttribute('aria-keyshortcuts'),
-      s.getAttribute('aria-label'), s.dataset.ariaEn]);
-    eq(lang + ' stage ARIA', aria, ['region', 'a d w s + - r', lang === 'zh' ? '十二位动力学三维舞台' : '3D stage for twelve-bit dynamics', '3D stage for twelve-bit dynamics']);
+    eq(lang + ' stage keyboard shortcuts', await page.getAttribute('#stage', 'aria-keyshortcuts'), 'a d w s + - r');
     await click('#infoBtn');
     await evidence(lang);
     if (lang === 'en') eq('English drawer', await cjkLeftovers(page), []);
@@ -423,7 +470,20 @@ async function interactions() {
     eq('Gate ' + gate, [s.seed, s.force, s.back, s.check], [45 + 64 * gate, [0, 7, 6, 5][i], 45 + 64 * gate, { images: 4096, recovered: 4096 }]);
   }
   check('Inverse displayed', (await click('#inverse')).inverse && (await page.textContent('#caption')).includes('Φ⁻¹'));
-  eq('Full fixed point control', (await click('#rest')).next, 2688);
+  const fixed = await click('#rest');
+  eq('Full fixed point control', [fixed.seed, fixed.next], [2688, 2688]);
+  for (const mode of [2, 0, 1, 3]) {
+    const s = await click('#modes [data-mode="' + mode + '"]');
+    eq('Mode ' + mode + ' preserves (0,0) and Δ', [s.seed, s.delta, await page.inputValue('#gate')],
+      [64 * 21 * mode, 0, String(21 * mode)]);
+  }
+  await setRange('#delta', 37);
+  for (const word of [0, 21, 42, 63]) {
+    await page.selectOption('#gate', String(word));
+    const s = await state(page);
+    eq('Gate menu ' + word + ' preserves (0,0) and Δ', [s.seed, s.delta], [64 * word, 37]);
+  }
+  eq('Explicit (5,5,42) seed', (await click('#gateSeeds [data-word="2733"]')).seed, 2733);
   await click(preset(2));
   for (const seed of [2712, 2714]) {
     const s = await click('[data-seed="' + seed + '"]');
@@ -502,6 +562,7 @@ async function offscreenClock() {
     const { kit, solids: [sc] } = window.TRV;
     const { WebGLRenderer } = await import(new URL('vendor/three.module.min.js', kit.src).href);
     const proto = WebGLRenderer.prototype;
+    const original = Object.getOwnPropertyDescriptor(proto, 'compileAsync');
     let release;
     const hold = new Promise(resolve => { release = resolve; });
     Object.defineProperty(proto, 'compileAsync', {
@@ -533,7 +594,8 @@ async function offscreenClock() {
       return [visible, busy, sc.parked(), sc.contexts];
     } finally {
       release();
-      delete proto.compileAsync;
+      if (original) Object.defineProperty(proto, 'compileAsync', original);
+      else delete proto.compileAsync;
     }
   });
   eq('Context parks after offscreen shader completion', race, [false, 'true', true, contexts + 1]);
@@ -592,10 +654,11 @@ async function devices() {
       await settle(p);
       if (figure) await controlLabels(p, lang, lang === 'en' ? 'Play' : '播放');
       for (const [i, id] of cards.entries()) {
-        if (i) await click('[data-tour="next"]', p);
+        if (i) await p.click('[data-tour="next"]');
         const s = await state(p);
         const label = [lang, width, i].join(' ');
         eq(label + ' reduced motion', [s.card, s.playing], [id, false]);
+        await settle(p);
         await layout(p, label, figure);
         if (width === 334 && lang === 'en') await comparisons(p, i);
       }
@@ -676,52 +739,97 @@ async function stills(lang) {
   await print.close();
 }
 
-async function offscreenPreset() {
+async function compactWire() {
+  const p = await T.open(BOOK, ID, '?embed=figure&lang=en&preset=' + cards[1],
+    { viewport: { width: 390, height: 700 }, reducedMotion: 'reduce' });
+  const stage = p.locator('#stage');
+  await stage.evaluate(el => Object.assign(el.style, { minHeight: '0', height: '200px' }));
+  await settle(p);
+  eq('Compact stage height', (await stage.boundingBox()).height, 200);
+  for (const zoom of [1, 1.15]) {
+    if (zoom > 1) await stage.press('+');
+    await settle(p);
+    eq('Compact camera zoom', (await camera(p)).zoom, zoom);
+    for (const delta of [0, 63]) {
+      await p.locator('#stageHandle').press(delta ? 'End' : 'Home');
+      await settle(p);
+      const label = '200px four gates ×' + zoom + ' Δ ' + delta;
+      eq(label, (await state(p)).delta, delta);
+      await projection(p, label);
+      const frame = await pixels(p, label, 'live');
+      check(label + ' scene clears both HUD blocks', frame.margin >= 0, JSON.stringify(frame));
+    }
+  }
+  await p.context().close();
+}
+
+async function offscreenPreset(reducedMotion) {
   const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
-    viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
+    viewport: { width: 334, height: 500 }, reducedMotion
   });
   await settle(p);
-  const preset = cards[1];
-  const button = p.locator('[data-preset="' + preset + '"]');
+  const calm = reducedMotion === 'reduce';
+  const label = 'Embedded ' + reducedMotion;
+  const button = p.locator(preset(1));
   const stage = p.locator('#stage');
-  const intersection = () => stage.evaluate(el => new Promise(resolve => {
-    const observer = new IntersectionObserver(([entry]) => {
-      observer.disconnect();
-      resolve(entry.isIntersecting);
-    });
-    observer.observe(el);
-  }));
   const renderer = () => stage.evaluate(el => {
     const sc = window.TRV.solids[0];
-    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), sc.contexts];
+    return [el.getBoundingClientRect().bottom <= 0, sc.parked(), el.querySelectorAll('.solid-gl').length, sc.contexts];
   });
   await button.evaluate(el => el.scrollIntoView({ block: 'start' }));
-  check('334×500 full embed scrolled past the stage', !(await intersection()));
-  const [above, parked, contexts] = await renderer();
-  check('Visible frame parked before the preset click', above && parked && contexts > 0);
-  await button.click();
-  await settle(p);
-  const selected = await state(p);
-  eq('Offscreen preset click changes state without recreating WebGL',
-    [selected.card, selected.delta, ...await renderer()], [preset, 0, true, true, contexts]);
-  await p.locator('#lam').evaluate(input => {
-    input.value = '1';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+  await p.waitForFunction(() => {
+    const sc = window.TRV.solids[0];
+    return sc.el.getBoundingClientRect().bottom <= 0 && sc.parked();
   });
-  await settle(p);
-  eq('Offscreen clock changes state without recreating WebGL',
-    [(await state(p)).delta, ...await renderer()], [1, true, true, contexts]);
+  const before = await p.locator('#cv').evaluate(cv => cv.toDataURL());
+  const contexts = (await renderer())[3];
+  check(label + ' visible frame parked before selection', contexts > 0);
+  await button.click();
+  const picked = await state(p);
+  eq(label + ' preset starts paused offscreen', [picked.card, picked.delta, picked.playing], [cards[1], 0, false]);
+  await p.waitForFunction(n => {
+    const sc = window.TRV.solids[0];
+    return sc.contexts > n && sc.parked();
+  }, contexts);
+  const snapshot = await p.locator('#cv').evaluate(cv => cv.toDataURL());
+  check(label + ' retained snapshot changes', snapshot !== before);
+  const retained = await pixels(p, label + ' retained frame');
+  check(label + ' retained wire marker', !retained.webgl && retained.amber > 0);
+  await stageIdentity(p, label + ' parked');
+  const parked = await state(p);
+  eq(label + ' parked at initial frame with no active context',
+    [parked.delta, parked.playing, ...await renderer()], [0, false, true, true, 0, contexts + 1]);
+  if (calm) {
+    await p.locator('#lam').evaluate(input => {
+      input.value = '1';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await settle(p);
+    eq(label + ' manual step stays parked', [(await state(p)).delta, ...await renderer()],
+      [1, true, true, 0, contexts + 1]);
+  }
+  // Observe a real frame and clock transition without forcing a paint on return.
   await stage.evaluate(el => el.scrollIntoView({ block: 'start' }));
-  check('Stage re-enters the viewport', await intersection());
-  await settle(p);
+  await p.waitForFunction(calm => {
+    const sc = window.TRV.solids[0], gl = sc.el.querySelector('.solid-gl');
+    const s = window.FEISTEL12_DEBUG.state;
+    if (!gl || sc.el.hasAttribute('aria-busy') || (!calm && !(s.playing && s.delta > 0))) return false;
+    const probe = document.createElement('canvas');
+    const ctx = probe.getContext('2d');
+    ctx.drawImage(gl, 0, 0, 64, 64);
+    return ctx.getImageData(0, 0, 64, 64).data.some((value, i) => i % 4 === 3 && value > 0);
+  }, calm);
   const resumed = await state(p);
-  eq('One context resumes the latest preset and clock',
-    [resumed.card, resumed.delta, ...await renderer()], [preset, 1, false, false, contexts + 1]);
+  eq(label + ' observer repaints once with expected playback',
+    [resumed.card, resumed.playing, ...await renderer()], [cards[1], !calm, false, false, 1, contexts + 2]);
+  check(label + ' re-entry clock', calm ? resumed.delta === 1 : resumed.delta > 0);
+  await stageIdentity(p, label + ' resumed');
   await p.context().close();
 }
 
 try {
-  await offscreenPreset();
+  await compactWire();
+  for (const motion of ['no-preference', 'reduce']) await offscreenPreset(motion);
   await initialControls();
   await settle(page);
   await arithmetic();

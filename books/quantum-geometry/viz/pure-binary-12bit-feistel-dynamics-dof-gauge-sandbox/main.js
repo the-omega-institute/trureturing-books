@@ -186,7 +186,7 @@ function viewport() {
   const down = axes.map(v => (sc.p(v)[1] - sc.cy) / sc.unit);
   const center = scale(down, ((top + bottom) / 2 - sc.cy) / sc.unit);
   const spans = {
-    [RACK]: [3.3, 3.1], [WIRE]: [3.8, 3.62], [FAN]: [3.5, 3.35],
+    [RACK]: [3.3, 3.1], [WIRE]: [4.2, 4.35], [FAN]: [3.5, 3.35],
     [HEAT]: [3.4, 2.7], [WELL]: [3.4, 2.8]
   };
   const [w, h] = spans[state.card];
@@ -202,8 +202,9 @@ function viewport() {
       const front = add(v, scale(eye, 2.3 - kit.v3.dot(v, eye)));
       sc.ring(pos(front), { key: 'selected-halo', color: P.amber, r: size(state.card === WIRE ? .16 : .10) });
     }
-    handle.style.left = kit.clamp(x, 25, sc.W - 25) + 'px';
-    handle.style.top = kit.clamp(y, top + 25, bottom - 25) + 'px';
+    handle.hidden = x < 0 || x > sc.W || y < 0 || y > sc.H;
+    handle.style.left = x + 'px';
+    handle.style.top = y + 'px';
   }
   function box(key, p, half, color, alpha = 1) {
     const vertices = corners.map(v => pos(add(p, scale(v, half))));
@@ -471,34 +472,41 @@ function summarize() {
 }
 
 const paint = kit.painter(() => {
-  // The frame after shader preparation lets kit.solid park a live offscreen context.
-  if (stageVisible() || !sc.parked()) {
-    sc.begin();
-    scenes[state.card](viewport());
-    sc.end();
+  sc.begin();
+  scenes[state.card](viewport());
+  sc.end();
+  // kit.solid replaces the live canvas each time the stage wakes.
+  const live = stage.querySelector('canvas.solid-gl:not([role])');
+  if (live) {
+    live.setAttribute('role', 'img');
+    for (const attr of ['aria-labelledby', 'aria-describedby']) live.setAttribute(attr, stage.getAttribute(attr));
   }
   trend();
 }, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), ...camera, onChange: paint });
-// kit.cards calls refresh even after the deck has scrolled the stage away.
-// Use normal painting so the embed observer retains control of WebGL.
-function stageVisible() {
-  const r = stage.getBoundingClientRect();
-  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-}
-sc.refresh = () => { if (stageVisible()) paint(); };
-if (!TRV.embed && window.IntersectionObserver) {
-  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
-}
+let inView = !TRV.embed || !window.IntersectionObserver;
+let resume = false;
 const clock = kit.clock({
   range: $('lam'), rangeStep: 1, label: $('tau'), play: $('play'), max: 63, rate: 6,
   format: t => 'Δ ' + Math.round(t),
   onChange(t) {
+    resume = false;
     playLabel();
     if (state.delta !== Math.round(t)) render(Math.round(t));
   }
 });
+// One observer covers every card. Explicit seeks cancel deferred playback.
+if (TRV.embed && window.IntersectionObserver) {
+  new IntersectionObserver(entries => {
+    inView = entries.at(-1).intersectionRatio >= .5;
+    if (!inView && clock.playing) {
+      clock.pause();
+      resume = !TRV.reduceMotion && !TRV.still;
+    } else if (inView && resume) clock.play();
+  }, { threshold: .5 }).observe(stage);
+}
 function seek(delta) {
+  resume = false;
   clock.pause();
   clock.set(kit.clamp(delta, 0, 63), true);
   render(clock.t);
@@ -542,7 +550,10 @@ function compare(key, value) {
   seek(state.delta);
 }
 const writes = kit.chips($('writes'), 'tamper', v => compare('tamper', v === '1'));
-const modes = kit.chips($('modes'), 'mode', v => compare('seed', pack12(5, 5, 21 * v)));
+function setGate(word) {
+  compare('seed', pack12(past3Of(state.seed), now3Of(state.seed), word));
+}
+const modes = kit.chips($('modes'), 'mode', v => setGate(21 * v));
 const direction = kit.chips($('direction'), 'inverse', v => compare('inverse', v === '1'));
 const seeds = kit.chips($('seeds'), 'seed', v => compare('seed', Number(v)));
 const ticks = kit.chips($('ticks'), 'tick', v => {
@@ -568,11 +579,11 @@ $('ext').addEventListener('input', e => {
 for (const key of ['tamper', 'inverse']) {
   $(key).addEventListener('click', () => compare(key, !state[key]));
 }
-$('gate').addEventListener('change', e => {
-  compare('seed', pack12(5, 5, +e.target.value));
-});
-$('rest').addEventListener('click', () => {
-  state.seed = pack12(0, 0, 42);
+$('gate').addEventListener('change', e => setGate(+e.target.value));
+$('gateSeeds').addEventListener('click', e => {
+  const button = e.target.closest('[data-word]');
+  if (!button) return;
+  state.seed = Number(button.dataset.word);
   state.ext = 0;
   seek(0);
 });
@@ -691,9 +702,9 @@ const cards = kit.cards($('presets'), {
     reset(opening ? 0 : 220);
     seek(presets[card].still);
     localize();
-    if (!TRV.still && !TRV.reduceMotion) {
-      if (opening && TRV.figure) kit.autoplay(clock, stage);
-      else if (!opening) clock.play();
+    if (!TRV.still && !TRV.reduceMotion && (!opening || TRV.figure)) {
+      if (inView) clock.play();
+      else resume = true;
     }
     opening = false;
   }

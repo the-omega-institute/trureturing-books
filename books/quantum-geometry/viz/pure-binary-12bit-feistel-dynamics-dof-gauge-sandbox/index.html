@@ -51,8 +51,8 @@
     <p class="note" id="presetNote"></p>
   </aside>
   <main class="center">
-    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="十二位动力学三维舞台" data-aria-en="3D stage for twelve-bit dynamics" aria-keyshortcuts="a d w s + - r" aria-describedby="caption result">
-      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption result"></canvas>
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-labelledby="title" aria-describedby="caption result" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title" aria-describedby="caption result"></canvas>
       <div class="hud-tl"><strong class="big" id="title"></strong><span id="caption"></span></div>
       <button class="handle" type="button" id="stageHandle" role="slider" aria-label="私有改写" data-aria-en="Private rewrite" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
       <div class="hud-bl"><output id="result"></output><div id="legend"></div></div>
@@ -112,7 +112,10 @@
         <select id="gate"></select>
         <div class="chips">
           <button class="chip" id="inverse" type="button" aria-label="反向还原" data-aria-en="Trace the inverse">Φ⁻¹</button>
-          <button class="chip" id="rest" type="button"><span class="zh">不动点</span><span class="en">Fixed point</span> 2688</button>
+        </div>
+        <div class="chips" id="gateSeeds">
+          <button class="chip" id="rest" type="button" data-word="2688"><span class="zh">不动点</span><span class="en">Fixed point</span> 2688</button>
+          <button class="chip" type="button" data-word="2733">(5,5,42) 2733</button>
         </div>
       </div>
       <div id="boundary">
