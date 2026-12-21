@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//INDRA-LIGHT-64 · Light, waves and time">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//INDRA-LIGHT-64</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  const viewURL = new URL(location.href);
+  if (viewURL.searchParams.get('mode') === 'embed') {
+    viewURL.searchParams.set('embed', '1');
+    history.replaceState(history.state, '', viewURL);
+  }
+</script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="omnipresent-light-wave-time-indras-net-sandbox">
+<div class="app lab indra">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>INDRA-LIGHT-64</h1>
+      <p class="tagline"><span class="zh">一位点亮，何处是中心？</span><span class="en">One bit lights up. Where is the center?</span></p>
+    </div>
+    <div class="status">
+      <span class="reference">§39.20 / A216</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
+    <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+    <div class="presets cards" id="presets">
+      <button class="preset" type="button" data-preset="darkness-frustration-and-first-bit-15tick-chiral-wave" aria-pressed="false">
+        <kbd>1</kbd><span class="code">0 → 15</span><span class="cn zh">一位点亮十五拍</span><span class="cn en">One bit, fifteen ticks</span>
+      </button>
+      <button class="preset" type="button" data-preset="minimal-arc-90deg-transverse-eb-poynting-wave" aria-pressed="false">
+        <kbd>2</kbd><span class="code">E × B</span><span class="cn zh">横波的四分之一转</span><span class="cn en">A quarter turn</span>
+      </button>
+      <button class="preset" type="button" data-preset="null-cone-light-vs-cavity-folded-standing-wave-clock" aria-pressed="false">
+        <kbd>3</kbd><span class="code">Δτ²</span><span class="cn zh">光线与腔中时钟</span><span class="cn en">Ray and cavity clock</span>
+      </button>
+      <button class="preset" type="button" data-preset="homoiconic-0xaaa-2730-wave-is-gate-self-cause" aria-pressed="false">
+        <kbd>4</kbd><span class="code">6 + 6 ⇄ 4 + 4 + 4</span><span class="cn zh">同一字的两种切法</span><span class="cn en">Two readings of 0xAAA</span>
+      </button>
+      <button class="preset" type="button" data-preset="indras-net-64node-everywhere-center-42-recentering" aria-pressed="false">
+        <kbd>5</kbd><span class="code">PG(2, F₄)</span><span class="cn zh">因陀罗网的中心</span><span class="cn en">The center of Indra’s net</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="光与波的三维实验" data-aria-en="Light and waves in 3D" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="stageTitle stageResult"></canvas>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span id="stageCaption"></span></div>
+      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+      <button class="handle thumb-hide" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-orientation="horizontal"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-labelledby="dialLabel"></button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+    <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
+    </nav>
+  </main>
+
+  <aside class="side" id="inspector" aria-label="实验输入与读数" data-aria-en="Experiment inputs and readouts">
+    <section class="panel sec" id="evidence">
+      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">证据</span><span class="en">Evidence</span><kbd aria-hidden="true">E</kbd></button>
+    </section>
+    <section class="panel sec controls-panel">
+      <h2><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
+      <div id="source" role="group" aria-label="初始位" data-aria-en="Initial bit">
+        <button class="chip" type="button" data-bit="0"><span class="zh">暗场</span><span class="en">Unlit</span> · 0</button>
+        <button class="chip" type="button" data-bit="1"><span class="zh">点亮</span><span class="en">Lit</span> · 1</button>
+      </div>
+      <label for="dial"><span id="dialLabel"></span><output for="dial" id="value"></output></label>
+      <input type="range" id="dial" min="0" step="1">
+    </section>
+    <section class="panel sec readouts-panel">
+      <h2><span class="zh">现场读数</span><span class="en">Live readouts</span><span class="lean num" id="readoutTier"><span class="ok">NUM</span></span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p id="detail"></p>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="r">⌖</button>
+    <span hidden id="viewHelp"></span>
+  </footer>
+</div>
+<dialog id="drawer" class="evidence-drawer" aria-labelledby="drawerTitle" hidden>
+  <section class="sheet">
+    <div class="sheet-header">
+      <h2 id="drawerTitle"><span class="zh">光、波与时间</span><span class="en">Light, waves and time</span> · §39.20 / A216</h2>
+      <button id="closeInfo" class="chip" type="button" autofocus><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。位运算给出有限模型内的结果。</span><span class="en">This figure is not a proof. The bit operations give results within a finite model.</span></p>
+    <div class="lean num"><span class="ok">NUM</span><div>
+      <p>§39.20.1 (39.20.2) · Φ₀,₀(p,n,42) = (n, p ⊕ Sn, 42)<br>
+        n = x + 2y + 4z, Sn = y + 2z + 4x</p>
+      <p><span class="zh">当前三位循环右移一位，与过去三位异或。只有整字变化才计一拍。十五步后，2688 原地不动（0 / 15），2696 首次返回（15 / 15）。</span>
+        <span class="en">Rotate the current three bits right once and XOR with the past. Only changes count as ticks. In fifteen steps, 2688 stays fixed (0 / 15) and 2696 makes its first return (15 / 15).</span></p>
+      <p>𝔽₂[S]/(S³ − 1) ≅ 𝔽₂ × 𝔽₄<br>
+        <span class="zh">1 条各向同性对角环（周期 3），3 条纯横模环（周期 5），3 条耦合手性波环（周期 lcm(3,5) = 15）。</span>
+        <span class="en">One isotropic diagonal cycle of period 3, three pure transverse cycles of period 5, and three coupled chiral cycles of period lcm(3,5) = 15.</span></p>
+      <p id="census"></p>
+      <p><span class="zh">横波沿 k = (0,0,1) 传播。四相中每一步 (E,B) → (−B,E) 都保持 E × B = k。十五拍后还差一次四分之一转，因此不存在保相位的 15 到 4 投影。两者的乘积周期为 lcm(15, 4) = 60。</span>
+        <span class="en">Along k = (0,0,1), each quarter turn (E,B) → (−B,E) preserves E × B = k. After 15 steps the vectors are one turn short, ruling out a phase-preserving projection onto the four phases. The product period is lcm(15, 4) = 60.</span></p>
+      <p><span class="zh">腔内去程 (1,0,0,1) 和回程 (1,0,0,−1) 各为类光，Δτ² = 0。发射至返回的总位移 (2,0,0,0) 为类时，Δτ² = 4 &gt; 0，Δτ = 2。</span>
+        <span class="en">The outbound (1,0,0,1) and inbound (1,0,0,−1) legs are each null, Δτ² = 0. The emission-to-return separation (2,0,0,0) is timelike, Δτ² = 4 &gt; 0 and Δτ = 2.</span></p>
+      <p>0xAAA = 2730 · (42,42) ⇄ (10,10,10)<br>
+        κ₁₂(2730) = 2730 · Γ₁₂(2730) = (1,1,1) = π_pix(2730)<br>
+        <span class="zh">κ₁₂ 固定整字，Γ₁₂ 复现外帧。按波律 Φ₀,₀，2730 = ι₃,₃,₆(2,5,42) → 2725，所在十五拍环与 2696 的环不相交。</span>
+        <span class="en">κ₁₂ fixes the word and Γ₁₂ reproduces its outer frame. Under Φ₀,₀, 2730 = ι₃,₃,₆(2,5,42) → 2725 on a 15-cycle disjoint from the orbit of 2696.</span></p>
+      <span class="zh">三相异或归心</span><span class="en">Three-phase XOR recovers the center</span> · <span id="chartCount"></span>
+    </div></div>
+    <div class="lean model"><span class="ok">MODEL</span><div>
+      <p><span class="zh">四相横波给出互补的矢量见证。腔钟模型把内部二进制波的一个十五拍周期嵌入为 (15,0,0,0)，由此得到 Δτ² = 225，Δτ = 15。</span>
+        <span class="en">The transverse wave supplies a complementary vector witness. The cavity-clock model assigns the separation (15,0,0,0) to one 15-tick internal binary cycle, giving Δτ² = 225 and Δτ = 15.</span></p>
+      <span class="zh">三相网把每个局部原点记为 42，十层脊柱重复这一局部编码。</span>
+      <span class="en">Each local origin in the three-phase net reads 42, repeated across ten layers.</span>
+    </div></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><div>
+      <p><span class="zh">横波与能流方向借用</span><span class="en">Transverse fields and energy flow follow </span>Maxwell (1865) – Poynting (1884).</p>
+      <p>Einstein (1905) – Minkowski (1908) – Penrose (2010)<span class="zh">提供了讨论固有时、光锥与共形几何的背景。</span><span class="en"> provide context for proper time, light cones and conformal geometry.</span></p>
+      <p>Spinoza (<i>Ethica</i>, 1677)<span class="zh">的“自因”启发了数据与门表同字的比喻。</span><span class="en"> inspires the analogy of self-cause in a word that also encodes its gates.</span></p>
+      <p><span class="zh">《华严经》（699 年译本）与法藏的华严思想以因陀罗网比喻重重映现。</span><span class="en">Indra’s net evokes mutual reflection in the <i>Avataṃsaka Sūtra</i> (Chinese translation, 699 CE) and Fazang’s <i>Huayan</i> tradition.</span></p>
+    </div></div>
+    <div class="lean open"><span class="ok">OPEN</span><div>
+      <span class="zh">离散四分之一转如何在连续极限给出场方程与可测的钟速？这里的有限枚举尚未回答。</span>
+      <span class="en">Can the discrete quarter turn yield field equations and measurable clock rates in a continuum limit? The finite counts leave this open.</span>
+    </div></div>
+    <p><span class="zh"><a target="_top" href="../../zh/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html">§39.18 背景</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A216</a></span>
+      <span class="en"><a target="_top" href="../../en/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html">§39.18 background</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A216</a></span></p>
+  </section>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
