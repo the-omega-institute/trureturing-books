@@ -58,11 +58,13 @@
 
 立足于 [@thm-ch37-octarcon-tf-omega-axiom-free-anchors] 的零公理算术底座，我们先导出取代欧氏词元嵌入、`LayerNorm`/`RMSNorm` 与指数 `Softmax` 的前两项核心几何算子（`MODEL` + `手工推导`）：
 
-1. **算子一：免归一化希尔伯特 90 凯莱嵌入与测地旋量残差流（根除激活离群值与平方根归一化）**。将第 $i$ 个词元的输入特征切分为 $M$ 条平行三维有理概念通道 $\mathbf{u}_i = (\mathbf{u}_i^{(1)}, \dots, \mathbf{u}_i^{(M)}) \in (\mathbb{Q}^3)^M$（等效通道宽度 $d = 3M$）。依据有理球面希尔伯特定理 90 参数化（Hilbert 1897，`文献结果`；[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)式 (30.13.2)），每条无界切向量无需计算任何平方根，一步代数折叠上单位有理三维球面 $S^3(\mathbb{Q})$，并沿层指标 $l$ 以等距单位旋量乘法（或无原点三元流群搬运）取代平直加法残差：
+1. **算子一：免归一化希尔伯特 90 凯莱嵌入与测地旋量残差流（根除激活离群值与平方根归一化）**。将第 $i$ 个词元的输入特征切分为 $M$ 条平行三维有理概念通道 $\mathbf{u}_i = (\mathbf{u}_i^{(1)}, \dots, \mathbf{u}_i^{(M)}) \in (\mathbb{Q}^3)^M$（等效通道宽度 $d = 3M$）。依据有理球面希尔伯特定理 90 参数化（Hilbert 1897，`文献结果`；[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)式 (30.13.2)），每条无界切向量无需计算任何平方根，一步代数折叠为单位有理三维球面 $S^3(\mathbb{Q})$ 上的一点，并沿层指标 $l$ 以等距单位旋量乘法（或无原点三元流群搬运）取代平直加法残差：
 
 $$
 q_i^{(m)} \;=\; \Phi\bigl(\mathbf{u}_i^{(m)}\bigr) \;:=\; \left(\frac{1 - \lVert\mathbf{u}_i^{(m)}\rVert^2}{1 + \lVert\mathbf{u}_i^{(m)}\rVert^2},\; \frac{2\mathbf{u}_i^{(m)}}{1 + \lVert\mathbf{u}_i^{(m)}\rVert^2}\right) \;\in\; S^3(\mathbb{Q}), \qquad \bigl\lVert q_i^{(m)}\bigr\rVert^2 \;\equiv\; 1, \qquad q_{l+1}^{(m)} \;=\; \Delta r_l^{(m)} \cdot q_l^{(m)}. \tag{37.3.1}
 $$
+
+记 $\Phi(\mathbf{u})=(s,\mathbf{v})$。由 $1+s=2/(1+\lVert\mathbf{u}\rVert^2)>0$，有限输入达不到 $(-1,0,0,0)$。反过来，对球面上的其余有理点，由 $\lVert\mathbf{v}\rVert^2=1-s^2$ 可验其原像由 $\mathbf{u}=\mathbf{v}/(1+s)$ 唯一给出。这里输出的模恒为 $1$，例如零向量映到 $(1,0,0,0)$。随后的单位旋量乘法保持旋量的模。
 
 在式（37.3.1）中，即便词元某通道出现 $\lVert\mathbf{u}\rVert = 10^3$ 乃至 $10^4$ 的极端激活尖峰，分母 $1 + \lVert\mathbf{u}\rVert^2$ 亦将其平滑压缩进对径克莱因喉道极点 $(-1, 0, 0, 0)$ 的邻域——距喉道折叠弦距 $d_{\mathbb{F}}^2(\mathbf{u}, \mathfrak{t}_\infty) = \frac{1}{1 + \lVert\mathbf{u}\rVert^2} \le 10^{-6} < \frac{1}{8}$，稳稳落入终末 $\frac{1}{8}$ 喉道吸收格 `(7, 0, 0, 0)` 。这是精确算术的输出界。直接用 `FP16` 计算 $1000^2=10^6$ 就会超过其最大有限值 $65504$。对该算例，先转为 `FP32` 再平方、累加和求商即可避开中间溢出。训练中的梯度稳定性仍需检验。同时，由欧拉四平方乘性恒等式 $\lVert\Delta r_l \cdot q_l\rVert^2 = \lVert\Delta r_l\rVert^2 \lVert q_l\rVert^2 = 1 \cdot 1 = 1$（或在齐次整四元组载体上执行无原点流群更新 $[q_l, e, p_l] = q_l \overline{e}\, p_l$），任意深度 $L$ 的隐态天然严守单位球面，使逐层 `LayerNorm` 与 `RMSNorm` 彻底退场！
 
@@ -169,7 +171,7 @@ $$
 ::: {.definition #def-ch37-octarcon-transformer-architecture title="折叠弧元 Transformer（Octarcon-Transformer / KleinFormer）五元几何架构（MODEL）"}
 在凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$（[@def-ch30-cayley-klein-folded-resolution-space]）与基础量子时空原胞 $\mathcal{Q}_\Omega$（孔径 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$，连续素数寄存器 $\mathcal{P}_3 = \{2,3,5,7,11,13\}$）之上，定义单层**折叠弧元 Transformer** 为五元组 $\mathfrak{T}_{\mathrm{Oct}} := \bigl(\Phi_{\mathrm{Cayley}},\, \mathcal{A}_{1/8},\, \nabla_{\mathcal{P}_3}^{\mathrm{KV}},\, \mathbf{\Omega}_{\mathrm{BF}},\, \mathtt{u64}_{\mathrm{exact}}\bigr)$（标为 **`MODEL`**）：
 
-1. **免归一化凯莱嵌入与测地旋量残差流 $\Phi_{\mathrm{Cayley}}$**：按式（37.3.1）将每条三维有理特征通道 $\mathbf{u}_i^{(m)} \in \mathbb{Q}^3$ 保模映入 $S^3(\mathbb{Q})$，并以等距旋量乘积 $q_{l+1}^{(m)} = \Delta r_l^{(m)} \cdot q_l^{(m)}$（或流群 $[q_l^{(m)}, e, p_l^{(m)}]$）免除全部 `LayerNorm`/`RMSNorm`；
+1. **免归一化凯莱嵌入与测地旋量残差流 $\Phi_{\mathrm{Cayley}}$**：按式（37.3.1）将每条三维有理特征通道 $\mathbf{u}_i^{(m)} \in \mathbb{Q}^3$ 映入 $S^3(\mathbb{Q})$，并以保模的单位旋量乘积 $q_{l+1}^{(m)} = \Delta r_l^{(m)} \cdot q_l^{(m)}$（或流群 $[q_l^{(m)}, e, p_l^{(m)}]$）免除全部 `LayerNorm`/`RMSNorm`；
 
 2. **零超越 $\frac{1}{8}$ 停机有理注意力核 $\mathcal{A}_{1/8}$**：在给定因果候选集 $\mathcal{S}_i$（式 (37.3.2) 稠密基准取全前缀 $\{0,\dots,i-1\}$ 计前缀 $i$ 处 $\Theta(i)$、最坏单查询 $\Theta(N)$／全序列 $\Theta(N^2)$，树路由稀疏变体取第 3 款传入的活跃集 $\mathcal{S}_i^{\mathrm{top}\text{-}B}$）上以齐次重叠 $\kappa_{ir}$ 与门控 $\hat{g}_{ir} = \max(0, \frac{8\kappa_{ir}-1}{7})$ 分配自守恒预算 $\alpha_{ii}^{\mathrm{self}} = (1+\sum_{r\in\mathcal{S}_i}\hat{g}_{ir})^{-1}$、$\alpha_{ir} = \hat{g}_{ir}\alpha_{ii}^{\mathrm{self}}$（$\alpha_{ii}^{\mathrm{self}} + \sum_{r \in \mathcal{S}_i}\alpha_{ir} \equiv 1$），全失配区（$\kappa_{ir} \le \frac{1}{8}$）历史权重精确归零；
 
@@ -207,7 +209,7 @@ $$
    \kappa(Q_0, K_{\mathrm{BOS}}) = \mathbf{0} \le \frac{1}{8},\;\; \kappa(Q_0, K_{\mathrm{irr}}) = \mathbf{\frac{1}{10}} \le \frac{1}{8} \implies (\alpha_{\mathrm{self}}, [\alpha_{\mathrm{BOS}}, \alpha_{\mathrm{irr}}]) = \mathbf{(1, [0, 0])}; \qquad [Q_0]^7 \implies \Bigl(\mathbf{\frac{1}{8}},\; \mathbf{\frac{7}{8}},\; \mathbf{1}\Bigr);
    $$
 
-3. **$p = 5$ 素旋子非阿贝尔词序敏感性核验**：取模方同为 $2^2 + 1^2 = 5$ 的两枚正交轴素旋子 $r_A = (2, 1, 0, 0)$ 与 $r_B = (2, 0, 1, 0)$，交换词序前后四元乘积第四分量（$\mathbf{k}$ 轴托马斯—维格纳叉乘项）精确反号，彻底打破二维 `RoPE` 的交换盲区：
+3. **$p = 5$ 素旋子非阿贝尔词序敏感性核验**：取模方同为 $2^2 + 1^2 = 5$、旋转轴正交的两枚素旋子 $r_A = (2, 1, 0, 0)$ 与 $r_B = (2, 0, 1, 0)$，交换词序前后四元乘积第四分量（$\mathbf{k}$ 轴托马斯—维格纳叉乘项）精确反号，彻底打破二维 `RoPE` 的交换盲区：
 
    $$
    r_A \cdot r_B \;=\; (2 + \mathbf{i})(2 + \mathbf{j}) \;=\; (4,\; 2,\; 2,\; \mathbf{+1}) \;\neq\; (4,\; 2,\; 2,\; \mathbf{-1}) \;=\; (2 + \mathbf{j})(2 + \mathbf{i}) \;=\; r_B \cdot r_A;
@@ -241,7 +243,7 @@ $$
 
 2. **现代序列模型组件与代数几何经典文献（`文献结果`，超出上述冻结声明的经验网络性质未在本书形式化）**：标准自注意力架构见 A. Vaswani 等人（*NeurIPS*, 2017）；`LayerNorm` 与 `RMSNorm` 分别见 J. L. Ba, J. R. Kiros & G. E. Hinton（2016）与 B. Zhang & R. Sennrich（*NeurIPS*, 2019）；`SwiGLU` 门控层见 N. Shazeer（2020）；旋转位置编码 `RoPE` 见 J. Su 等人（*Neurocomputing* **568**, 127063, 2024）；`Softmax` 首词注意力塌陷（Attention Sinks）见 G. Xiao 等人（`StreamingLLM`, *ICLR*, 2024）；外挂检索增强生成 `RAG` 见 P. Lewis 等人（*NeurIPS*, 2020）；纯注意力深层双指数秩一坍缩定理见 Y. Dong, J.-B. Cordonnier & A. Loukas（*ICML*, 2021）；有理圆/球面参数化源出 D. Hilbert（*Zahlbericht*, 定理 90, 1897）与 A. Cayley（1846）；
 
-3. **精确有理推导与五联见证核验（`手工推导` / `NUM`）**：式（37.3.1）–（37.3.5）的保模、零倾泻、叉乘反对称、$\Delta t^{-4}$ 折叠衰减、严格满秩 $\lambda_{\min} = \frac{\eta}{8} > 0$ 与 $\frac{1}{8}$ 纯度下界，连同 [@ex-ch37-octarcon-transformer-five-witness-audit] 全部五组有理见证，均由有限精确算术独立核实；
+3. **精确有理推导与五联见证核验（`手工推导` / `NUM`）**：式（37.3.1）–（37.3.5）的嵌入输出单位模、单位旋量乘法保模、零倾泻、叉乘反对称、$\Delta t^{-4}$ 折叠衰减、严格满秩 $\lambda_{\min} = \frac{\eta}{8} > 0$ 与 $\frac{1}{8}$ 纯度下界，连同 [@ex-ch37-octarcon-transformer-five-witness-audit] 全部五组有理见证，均由有限精确算术独立核实；
 
 4. **统一架构模型与三大未决工程前沿（`MODEL` / `OPEN`）**：将序列模型表征空间整体迁移至 $\mathbb{F}_{64} \times \mathcal{Q}_\Omega$ 的 `Octarcon-Transformer` / `KleinFormer`（[@def-ch37-octarcon-transformer-architecture]）属本书 **`MODEL`** 理论建构；其在百亿词元自然语言与代码语料上的等算力预训练困惑度、跨八分格量化边界与双卡折缝的离散/有理反向传播训练动力学，以及原生 `u64` 算子核对阵现代浮点张量核的实测芯片吞吐与能效比（[@prob-ch39-tft-scale-and-seams]），均诚实保持红色 **`OPEN`**。
 :::
