@@ -56,3 +56,55 @@ L_{\mathrm N}-L_{\mathrm B}
                   +\frac{(w_1-w_0)^2}{45}\right)+o(a^3\beta^2).
 $$
 The second equality integrates the derivative of the Dirichlet solution with forcing $\kappa w_L$. The waist and meridian legs have no loss. A long leg between latitudes asymptotic to $\beta$ contributes $1/(96\mu)$, and one between zero and $\beta+o(\beta)$ contributes $1/(360\mu)$ in the specified units. The native middle relation is $\beta\sim\alpha^3/(2\sqrt2)$. The replay shoots the two graph equations at the actual native stations, integrates body length and connection angle, and checks the return products for the two retained-station shortcuts.
+
+### Repair of the second intrinsic join at fixed endpoint clock {#ou-rh-waist-one-join-intrinsic-repair}
+
+On the thin middle-axis native schedule fix the signed endpoints $A,D$ and the first interior station $P$. Let $Q$ be the native second station. Prescribe the shortest intrinsic legs and preserve their total endpoint reset clock. There is a continuous repair moving only $Q$ that makes both joins exactly right. The entire four-point normal Gram matrix still has the contiguous product form. In the angular great-circle section from $P$ to $D$, write normal latitude and signed azimuth as $(w,t)$ and take $P=(0,0)$, $Q=(\beta,0)$. The repaired station satisfies
+$$
+w-\beta=-(A_0+o(1))\alpha^2\beta,\qquad
+t=-(A_0+o(1))\alpha\beta^2,\qquad
+A_0=\frac{\lambda}{2(\lambda+\mu)} .
+$$
+The original reset amounts on the middle and last leg change by $-(A_0+o(1))\alpha^2\beta^2$ and its exact negative, respectively. Within the fixed signed orbit of the $64$ native gates, no nondegenerate single-station replacement achieves this repair.
+
+Relative to the intrinsic itinerary at the unmodified stations, the repaired traveling length changes by
+$$
+-(\lambda A_0+o(1))\alpha^2\beta .
+$$
+In the registered waist frame the change of weighted Spin return from this station move is
+$$
+-\frac{A_0}{4}\alpha^3\beta E_1+o(\alpha^3\beta),
+$$
+including the common closing leg. Its signed axial projection on the true normal departure axis therefore changes by $-(A_0/(4\sqrt2)+o(1))\alpha^3\beta$. Together with intrinsic replacement of the original legs, this changes the double-minus-single axial gap from the prescribed inverse-Gauss comparison by $-(1/96+A_0/(4\sqrt2)+o(1))\alpha^3\beta$ when the selected single-join waypoint is held fixed.
+
+Put $F(w)=\lambda\cos w-1/2$, where $\lambda=1/\sqrt2$, $\mu=F(0)$ and $\kappa=1-\mu/\lambda$. The normal latitude and azimuth of $D$ in the section based at $P$ are $W=\arcsin(\sin\beta\cos\alpha)$ and $\Phi=\operatorname{atan2}(\sin\alpha,\cos\alpha\cos\beta)$. Any sufficiently close waypoint in this section gives a first intrinsic right join, since the fixed waist leg arriving at $P$ is perpendicular to the section. This perpendicularity follows from the angular great-circle directions, and the section is totally geodesic. In particular the first normal join is right too. The product-clock equation at the moved station is
+$$
+\cos w\cos t\,
+\big[\sin w\sin W+\cos w\cos W\cos(\Phi-t)\big]
+=\cos\alpha\cos\beta .
+$$
+It fixes the product of the two last overlaps. Combined with the first normal right join, it also gives every contiguous subpath product of the four normals.
+
+Write $w=\beta+\xi\alpha^2\beta$ and $t=\zeta\alpha\beta^2$ with bounded scaled variables. The clock residual, divided by $\alpha^2\beta^2$, converges in $C^1$ to $\zeta-\xi$. Indeed at $(\beta,0)$ the derivative of the product with respect to $w$ is asymptotic to $-\beta$, since the second overlap has zero latitude derivative. The derivative with respect to $t$ is asymptotic to $\alpha$. Taylor expansion on the bounded scaled variables gives the stated limit and its derivatives.
+
+At the moved station the incoming unit tangent has angular component $(\mu/\lambda+o(1))t/\beta$ and positive meridian component tending to one. For this nearly meridional short leg, the conserved angular momentum $p$ is determined by
+$$
+t=\int_0^w\frac{\lambda p}{F(v)\sqrt{F(v)^2-p^2}}\,dv.
+$$
+Its upgoing branch has $p=O(t/\beta)$ and endpoint angular component $p/F(w)$. The integral gives the stated expansion with its derivatives on the scaled variables. For the outgoing leg, the graph equation and the Dirichlet estimate for a long leg give the initial latitude slope
+$$
+\frac{W-w}{\Phi-t}+\frac{\mu}{\lambda}\frac{\Phi-t}{6}(2w+W)
++o(\alpha\beta)
+=-(\xi+\kappa/2)\alpha\beta+o(\alpha\beta).
+$$
+The expansion holds in $C^1$ in the scaled variables. The Dirichlet solution can be differentiated there because its defining map on the fixed rescaled interval is a smooth contraction, and the differentiated remainder is bounded by the same vanishing coefficient. The outgoing unit meridian component is its slope multiplied to leading order by $\lambda/\mu$. Thus the inner product of the two forward unit tangents at the second join, divided by $\alpha\beta$, converges in $C^1$ to
+$$
+\frac\mu\lambda\zeta-\frac\lambda\mu(\xi+\kappa/2).
+$$
+The two limiting linear equations have an invertible Jacobian and their common root is $\xi=\zeta=-A_0$. It follows that for every sufficiently short span the two exact residuals have a unique common root in a fixed small scaled neighborhood of this point. This supplies the continuous waypoint and exact angle.
+
+For the native-orbit obstruction, any candidate in that signed orbit with the same total clock and a first intrinsic right join has short legs, since their positive reset amounts each stay below the total. The first intrinsic right join at the fixed waist station forces the angular departure of the next leg to be perpendicular to the waist arrival. Its short normal arc then also satisfies the first normal right condition. The clock equality implies that the candidate second station, used alone between $A$ and $D$, has the required positive one-join product clock. The native one-join classification on this thin branch leaves just the two original interior stations. Choosing $P$ collapses the middle leg. Choosing $Q$ retains the intrinsic obtuse defect. This proves the fixed-orbit obstruction. [Native one-join comparators in the same signed orbit](appendix-a-native-rh-spectral-realization.md)
+
+The middle-leg reset change is $\tan\beta\,(w-\beta)+o(\alpha^2\beta^2)$, since the azimuth term is $O(t^2)$. The last reset change is its negative by the product equation. The near-meridian length changes by $\lambda(w-\beta)+o(\alpha^2\beta)$, using the same conserved momentum. The outgoing long leg changes by $O(|t|+\alpha\beta|w-\beta|)$ by first variation at its starting point, which is $o(\alpha^2\beta)$. The first leg and the closing leg share their endpoints with the original itinerary.
+
+For the return phase inside the section, the repaired near-meridian leg contributes $O(\beta|t|)=o(\alpha^3\beta)$ to $\int\sin w\,d\varphi$. In normalized azimuth on the long leg, the derivative of the graph correction to linear interpolation with respect to the initial latitude is $O(\alpha^2)$, by the differentiated Dirichlet equation. Its derivative with respect to angular span is $O(\alpha\beta)$. Thus the new graph minus the old has leading interpolation from $w-\beta$ to zero. Moving its angular start by $t$ contributes only lower order. Consequently the phase change is $(\alpha/2)(w-\beta)+o(\alpha^3\beta)$. Its axis, transported to the starting frame, tends to $E_2\times E_3=E_1$. The weighted Spin vector multiplies the leading rotation angle by $1/2$, giving the claimed repair shift. The scripted replay solves the clock and intrinsic-cosine equations by independent quadrature and shooting and checks the displacement, length and phase coefficients.
