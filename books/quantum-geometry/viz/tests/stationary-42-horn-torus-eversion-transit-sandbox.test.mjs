@@ -197,6 +197,14 @@ await click('infoBtn');
 equal('Eight structural anchors and fourteen general theorems', await page.evaluate(() =>
   ['axiomLinks', 'generalLinks'].map(id => document.querySelectorAll('#' + id + ' [data-lean-gid]').length)), [8, 14]);
 await click('closeInfo');
+await page.focus('#infoBtn');
+await page.keyboard.press('Enter');
+check('Keyboard opens the drawer with focus inside', await page.locator('#drawer :focus').count() === 1);
+await page.keyboard.press('2');
+equal('Card shortcuts are inactive in the drawer', (await state()).preset, PRESETS[0]);
+await page.keyboard.press('Escape');
+await settle(page);
+equal('Escape returns keyboard focus to the opener', await page.evaluate(() => document.activeElement.id), 'infoBtn');
 await select('seed', 42);
 await slide('lam', 5);
 equal('Stationary focus survives stepping', await read('pair', 'stationary'), ['(42, 42)', '2730 · 0xAAA']);
@@ -210,6 +218,32 @@ for (const [seed, path] of [[43, [2731, 2728, 2729, 2794, 2602, 2666, 2731]], [5
 equal('All 21 fibers have moving beads', (await marks()).filter(k => k?.startsWith('ray-')).length, 21);
 await click('rew');
 equal('Rewind restores the chosen pair', (await state()).t, 0);
+// Observe the selected path at the renderer boundary without changing what is drawn.
+for (const [seed, token] of [[43, 'cyan'], [46, 'magenta'], [58, 'violet']]) {
+  const colors = await page.evaluate(([seed, token]) => {
+    const sc = TRV.solids[0], { tube, line } = sc;
+    let front, back;
+    try {
+      sc.tube = (key, points, style) => {
+        if (key === 'fiber-' + seed) front = style.color;
+        return tube.call(sc, key, points, style);
+      };
+      sc.line = (points, style) => {
+        if (style?.dash) back = style.color;
+        return line.call(sc, points, style);
+      };
+      const control = document.querySelector('#seed');
+      control.value = seed;
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+      TRV.kit.flush();
+      return [front, back, TRV.palette[token]];
+    } finally {
+      Object.assign(sc, { tube, line });
+    }
+  }, [seed, token]);
+  check('Selected fiber ' + seed + ' keeps both paths ' + token,
+    !!colors[2] && colors[0] === colors[2] && colors[1] === colors[2], JSON.stringify(colors));
+}
 await choose(1);
 equal('Collapsed screen has eight sites', await read('sites'), ['8']);
 equal('Eight visible voxel beads', (await marks()).length, 8);
@@ -254,6 +288,13 @@ equal('Language switch preserves the stable state', await read('throat', 'parent
 await page.click('[data-lang-set=en]');
 await settle(page);
 equal('English controls return without Chinese residue', await cjkLeftovers(page), []);
+await page.focus('[data-lang-set=zh]');
+await page.keyboard.press('Tab');
+check('Active language has a visible keyboard focus ring', await page.evaluate(() => {
+  const button = document.activeElement, style = getComputedStyle(button);
+  return button.matches('[data-lang-set=en][aria-pressed=true]:focus-visible') &&
+    parseFloat(style.outlineWidth) >= 2 && style.outlineColor !== style.backgroundColor;
+}));
 
 const stills = [['pair', '(42, 40)'], ['sites', '64'], ['ticks', '4'], ['balance', '30 : 33'], ['ray', '10']];
 for (const [i, preset] of PRESETS.entries()) {

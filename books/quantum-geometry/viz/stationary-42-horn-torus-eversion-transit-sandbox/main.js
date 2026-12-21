@@ -260,11 +260,11 @@ function drawFountain({ width, height, top, at }, t) {
     // Both meridians meet at the cusp. The angular offset winds along the surface.
     const pos = (angle, half) => horn(theta + Math.PI * half + 0.56 * Math.sin(angle), angle);
     const path = range(73).map(j => pos(tau * j / 72 - Math.PI, side));
-    sc.tube('fiber-' + w, path, { color: selected ? P.amber : color, width: selected ? 3.8 : 1.45,
+    sc.tube('fiber-' + w, path, { color, width: selected ? 3.8 : 1.45,
       alpha: selected ? 1 : 0.68, pick: false });
     if (selected) {
       sc.line(range(73).map(j => pos(tau * j / 72 - Math.PI, 1 - side)),
-        { color: P.amber, width: 1.4, dash: [4, 5], alpha: 0.7 });
+        { color, width: 1.4, dash: [4, 5], alpha: 0.7 });
       for (const a of [-tau / 3, 0, tau / 3]) bead('phase', pos(a, side), P.sigma, radius * 0.9);
     }
     const p = pos(v, side);
