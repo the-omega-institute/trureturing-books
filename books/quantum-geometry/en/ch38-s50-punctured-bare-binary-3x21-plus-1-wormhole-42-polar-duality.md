@@ -61,7 +61,7 @@ Cyan shows the seven outer `Chair7` arms, violet the center keystone `CenterChai
      where every 3-phase projective fiber satisfies exact bitwise XOR neutrality centered on `42` because $1 \oplus \omega \oplus \omega^2 = 1 \oplus 2 \oplus 3 = 0$!
 
 ::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" preset="cartesian-2x2cubed-to-polar-3x21-starburst" height="500"}
-Around the stationary white origin `42`, the `63` punctured states fan into `21` `PG(2, 𝔽₄)` projective rays carrying cyan (`10`), violet (`11`), and magenta (`01`) `𝔽₄ˣ` phases whose bitwise XOR on every ray equals `42`, with amber highlighting the selected fiber (`NUM`).
+Around the stationary white origin `42`, the `63` punctured states fan into `21` `PG(2, 𝔽₄)` projective rays carrying cyan (`10`), violet (`11`), and magenta (`01`) `𝔽₄ˣ`-phased states (phase XOR `0`, translated state-index XOR `w ⊕ R_ω(w) ⊕ R_ω²(w) = 42` on every ray), with amber highlighting the selected fiber (`NUM`).
 :::
 
 ---
@@ -111,7 +111,7 @@ The epigraph immediately asks: *"That is the largest level, and inside it keeps 
      Meanwhile, in a $K$-word foveated bitboard chain $(B_{K-1},\dots,B_0) \in \mathrm{u64}^K$ attaching each child `u64` exclusively to its parent's sole pinhole **`bit 42`** (leaving `63 = 3 × 21` resident channel bits per parent and `1` terminal pinhole `bit 42` in $B_0$), active spatial-channel capacity telescopes linearly as **$3(21K) + 1 = 63K + 1$ bits** (`64, 127, 190, 253` at $K = 1, 2, 3, 4$).
 
 ::: {.viz src="punctured-3x21-wormhole42-polar-duality-sandbox" preset="recursive-42-wormhole-telescope-0x0aaa" height="500"}
-Descending exclusively through the white focus `42` unfolds cyan `L0` (`42`), violet `L1` (`2730 = 0xAAA`, `4096 = 3 × 1365 + 1`), and magenta `L2` (`174,762 = 0x2AAAA`) down to the ten-level `u64` spine `0x0AAAAAAAAAAAAAAA` (`63 × 10 + 1 = 631` foveated channel bits, `NUM` / `MODEL`).
+Descending exclusively through the white focus `42` unfolds cyan `L0` (`42`), violet `L1` (`2730 = 0xAAA`, `4096 = 3 × 1365 + 1`), and magenta `L2` (`174,762 = 0x2AAAA`), pairing the single-word `60-bit` ten-level address spine `0x0AAAAAAAAAAAAAAA` with the ten-word `u64¹⁰` foveated chain (`63 × 10 + 1 = 631` active channel bits, `NUM` / `MODEL`).
 :::
 
 2. **Two-Aperture Division of Labor on `ChairTile64`: `64 = 56 + 8` Wide Octree Window vs. `64 = 3 × 21 + 1 (42)` Single-Pinhole Wormhole (`manual derivation` / `NUM` + `MODEL`)**:
