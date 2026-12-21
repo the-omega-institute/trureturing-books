@@ -147,6 +147,14 @@ For $x>0$ the inequality $y-bx\le M$ requires $b\ge(y-M)/x$, and for $x<0$ it re
 
 On $K=[0,1]$, take cap $C=\delta_0$, budget $\rho=2$ and readout $F(t)=\sqrt t$. The removal is carried by $\{0\}$. Equal first moments force the addition to be carried there as well, giving $M=0$. For any finite $b$ there is $t\in(0,1]$ with $\sqrt t-bt>0$. The pair $(\delta_t,\delta_0)$ then gives $H(b)>0$. For $b>0$, completing the square gives $\sqrt t-bt\le1/(4b)$ and hence $0<H(b)\le1/(4b)$. The infimum is zero and is approached as $b$ tends to positive infinity.
 
+## When an endpoint admits a minimizing slope
+
+Let $a=\min K$ and $z=\max K$ for a nonempty compact carrier, with a continuous readout on that carrier, a finite supported cap and positive budget. A positive first-moment defect is feasible exactly when $C(t<z)>0$. To realize it, remove a sufficiently small positive multiple of $C$ and add the same mass at $z$. The mean time removed is strictly below $z$. If the strict tail is null, the removal is carried by $\{z\}$ and the addition has mean at most $z$. A negative defect is feasible exactly when $C(t>a)>0$, by placing the addition at $a$. [Lean endpoint classification](https://github.com/the-omega-institute/trureturing/blob/770d681a7ea058bdeeda184ca1770b51cbab0981/D5/S3/Geometry/ProbabilityTransport/JointCappedEndpointSlope.lean#L370)
+
+When both tails have positive mass, the slope infimum is attained by the preceding criterion. If the cap has positive mass and one tail is null, the cap is carried by the corresponding endpoint $e$. Equal first moments then force addition to be carried there as well, giving $M=0$. A minimizing slope must satisfy $F(t)-bt\le F(e)-be$ for every $t\in K$. Indeed, any violation gives a positive corrected payoff by moving a small permitted mass from $e$ to $t$. Conversely the inequality bounds every corrected payoff above by zero. At the lower endpoint this means $b$ is at least every secant $(F(t)-F(e))/(t-e)$ for $t>e$. At the upper endpoint it means $b$ is at most every such secant for $t<e$.
+
+With zero budget, zero cap, or a singleton carrier, all feasible moment and readout differences are zero and every slope attains the infimum. On $[0,1]$ with a cap at $0$, the readout $F(t)=t^2$ gives exactly the slopes $b\ge1$. The square-root example has secants $1/\sqrt t$ for $t>0$, which are unbounded. For a cap at $1$ with $F(t)=(1-t)^2$, the slopes are exactly $b\le-1$.
+
 ## Evaluating a fixed slope by a cutoff
 
 For a real slope $b$, put $G(t)=F(t)-bt$ and $m_b=\max_{t\in K}G(t)$. Assume $K$ is nonempty and compact, $F$ is continuous on $K$, and the finite cap $C$ is carried by $K$. Let $B=\rho/2$ be the common mass bound and $d(t)=m_b-G(t)$ the deficit. The fixed-slope maximum is
