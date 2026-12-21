@@ -203,6 +203,24 @@ const select = async (p, index, n) => {
   await settle(p);
 };
 const read = id => page.textContent('#' + id);
+// Observe the actual colors handed to kit.solid during a synchronous redraw.
+const materialColors = () => page.evaluate(() => {
+  const sc = TRV.solids[0], { bead, ring } = sc;
+  const slots = [], rings = [];
+  sc.bead = (p, opts) => {
+    if (opts.key.startsWith('cold-slot-')) slots[Number(opts.key.slice(10))] = opts.color;
+    return bead(p, opts);
+  };
+  sc.ring = (p, opts) => { rings.push(opts.color); return ring(p, opts); };
+  try {
+    document.querySelector('#tick').dispatchEvent(new Event('input'));
+    TRV.kit.flush();
+  } finally {
+    Object.assign(sc, { bead, ring });
+  }
+  const { cyan, magenta, violet } = TRV.palette;
+  return { slots, rings, cyan, magenta, violet };
+});
 const handle = page.locator('button.handle#stageHandle');
 const maxima = [3, 17, 15, 17, 63];
 for (const [i, id] of PRESETS.entries()) {
@@ -250,6 +268,9 @@ for (let i = 7; i <= 16; i++) {
 }
 equal('live ring, Hamming weight, inverse and axis audit', await Promise.all(['rad', 'weight', 'recovered', 'bijection256'].map(read)),
   ['0x140CA', '6', '69/69', '256/256']);
+const material = await materialColors();
+equal('cold empty slots and stored ones', material.slots, Array.from({ length: 48 }, (_, i) =>
+  (0x140CAn >> BigInt(i)) & 1n ? material.magenta : material.cyan));
 await page.keyboard.press('ArrowRight');
 equal('live cold wrap', (await current()).u.brain12, 0xE66);
 await page.keyboard.press('ArrowLeft');
@@ -259,7 +280,13 @@ await select(page, 2, 4);
 for (const [system, expected] of [[1, '12 / 2 = 6'], [2, '12 / 4 = 3']]) {
   await page.click('[data-system="' + system + '"]');
   equal('System ' + system + ' gate budget', await read('rate'), expected);
+  const color = await materialColors();
+  equal('selected channel at 0100', color.rings.at(-1), system === 1 ? color.magenta : color.violet);
 }
+await page.click('[data-system="1"]');
+await page.locator('#tick').fill('3');
+const reflex = await materialColors();
+equal('correct reflex channel at 0011', reflex.rings.at(-1), reflex.cyan);
 await select(page, 3, 8);
 equal('bath comparison', [await read('hot'), await read('match')], ['0x189', '12/12   ·   0/12']);
 equal('hot readout includes arrival and wrap', [await read('arrival'), await read('hold'), await read('wrap')],

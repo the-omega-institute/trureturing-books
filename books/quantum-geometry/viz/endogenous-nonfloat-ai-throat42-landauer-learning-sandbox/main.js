@@ -150,7 +150,7 @@ const config = {
   [MASS]: {
     max: 3, still: 3, speed: 0.6, control: ['活跃内部门数', 'Active internal gates'],
     title: ['参数静质量', 'Parameter rest mass'], caption: ['每步基础开销为 1，每个活跃内部门再用 1。', 'Each step costs 1 plus 1 per active internal gate.'],
-    note: ['左侧外置显存不占内部预算。右侧每环代表一个活跃门。两层异或树共用三个门。', 'External VRAM costs zero internal units. Each ring on the right represents one active gate. A two-layer XOR tree uses three gates.'],
+    note: ['外置显存不占内部预算。右侧每个蓝环代表一个活跃门，紫色底座不计。两层异或树共用三个门。', 'External VRAM costs zero internal units. Each blue ring counts as one gate. The violet base adds none. A two-layer XOR tree uses three gates.'],
     trend: ['局部帧率', 'Local frame rate'], series: [range(4).map(rate), range(4).map(() => rate(0))],
     legend: [['cy', '内生', 'Internal'], ['mg', '外置', 'External'], ['vi', '空间', 'Space']],
   },
@@ -181,7 +181,7 @@ const config = {
     caption: ['保留六帧，按帧查表，再用六位隐向量查第二层。', 'Six frames address layer 1. All six hidden bits address layer 2.'],
     note: ['每轴 8 张仿射表与 8 张非线性表。三值权重为 b₊ − b₋，剔除 11。', 'Each axis has 8 affine and 8 nonlinear tables. Ternary weight is b₊ − b₋. The pair 11 is excluded.'],
     trend: ['第一层真值表', 'Layer 1 truth table'], series: [range(64).map(i => eval6Lut(L1[0], i))],
-    legend: [['cy', '位 1', 'Bit 1'], ['vi', '位 0', 'Bit 0'], ['mg', '剔除 11', 'Exclude 11']],
+    legend: [['cy', '位 1', 'Bit 1'], ['vi', '位 0', 'Bit 0'], ['mg', '负值球 / 穿孔环', '−1 bead / excluded ring']],
   },
 };
 const initialContext = 0xDE57A132An;
@@ -261,7 +261,7 @@ function cortex(key, at, u, px, phase) {
   const slot = i => at(circle(tau * (i - 3 * phase) / 48, 0.93, 0.045));
   for (let i = 0; i < 48; i++) {
     const live = (u.rad48 >> BigInt(i)) & 1n;
-    bead(key + '-slot-' + i, slot(i), live ? P.magenta : P.dim,
+    bead(key + '-slot-' + i, slot(i), live ? P.magenta : key === 'cold' ? P.cyan : P.dim,
       Math.max(1.5, px * (live ? 0.046 : 0.017)));
   }
   for (let i = 0; i < 12; i++) {
@@ -329,7 +329,10 @@ function drawParity({ model, px }) {
   const single = state.system === 1;
   bead('output', root, tone(out), px * 0.12);
   const selected = lookup(p => center(add([0.52, 0, 0], scale(p, 0.67))), ctx, px * 0.67, LUT);
-  if (state.system !== 3) sc.ring(single ? mid[0] : root, { normal: [0, 0, 1], r: px * 0.2, color: single && left !== out ? P.magenta : P.sigma });
+  if (state.system !== 3) {
+    const color = single ? (left === out ? P.cyan : P.magenta) : P.violet;
+    sc.ring(single ? mid[0] : root, { normal: [0, 0, 1], r: px * 0.2, color });
+  }
   return selected;
 }
 
