@@ -229,6 +229,7 @@
         - [RH 同步系数的有限观测](appendix-a-native-rh-synchronization-window.md)
         - [实际 RH 零点支撑上的有限观测](appendix-a-native-rh-actual-zero-support.md)
         - [原生门计时的 RH 谱读数](appendix-a-native-rh-gate-timing.md)
+        - [两矩守恒下的读出损失](appendix-a-native-rh-two-moment-loss.md)
       - [随机 Gram 分布的共享轴恢复](appendix-a-native-rh-shared-axis-recovery.md)
         - [共享轴恢复的尖锐站点数](appendix-a-native-rh-shared-axis-station-counts.md)
         - [共享轴恢复的混合坐标修正](appendix-a-native-rh-shared-axis-mixed-repair.md)
