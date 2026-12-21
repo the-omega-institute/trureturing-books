@@ -130,6 +130,7 @@
   - [29.11 Complete-Graph $K_N$ Comparability, Triangle-Like Stability of the Minimal Arc-Body, and the Model's Three-Dimensional Rigidity Lock](ch34-s10-trihedron-rigidity.md)
   - [29.12 The Minimal Quantum Circular-Arc Differential and Path-Integral Stitching of Macroscopic Physics: Righting a Century-Inverted Calculus Duality](ch34-s11-quantum-arcs-and-macro-integrals.md)
   - [29.13 One Arc Begets Three Phases and All Concepts Are Path Integrals of One Another: Triadic Correspondence of “Line · Surface · Volume $\leftrightarrow$ Particle · Wave · Field” and the Reversal Loop](ch34-s12-triadic-duality.md)
+  - [29.14 What Is the Minimal Circular-Arc Body? Rational Two-Arc Spherical Synthesis, the 6–12–8 Skeleton, Quaternion Spinor Holonomy, and the Punctured Chair7 Throat Cavity (MODEL)](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)
 - [Chapter 30 Interior-Chord Tunneling and Minimal Circular-Arc Calculus: Pivot Renormalization, Attosecond Temporal Double Slits, Rotor Differentials, and Finite-Precision Stokes Exactness](ch30-chord-tunneling-and-arc-calculus.md)
   - [30.1 Minimal Arc-Trihedron Interior-Chord Cuts, Pivot Octave Renormalization Breaking the Sorting Barrier, and Instanton Tunneling](ch34-s26-chord-tunneling-and-pivot-renormalization.md)
   - [30.2 Orthogonal Imaginary-Chord Tunneling and Attosecond Temporal Double-Slit Self-Interference](ch34-s27-imaginary-chord-tunneling-and-temporal-double-slit.md)
