@@ -192,3 +192,16 @@ The equal-moment maximum is $m\max_{q\in I_m}D(q)$. At a maximizing mean $q$, th
 To saturate the mass bound, take a feasible pair with mass $u\le m$. The unused cap has at least $m-u$ of mass. Add the same submeasure of that mass from the unused cap to both sides. This preserves the moment defect and the readout difference. [Lean common padding](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L34) At mass $m$, writing $mq$ for the removal at $1$ gives the interval $I_m$ from the two capacity inequalities. The addition has the same mean $q$, so Jensen's inequality bounds its readout by $mF(q)$. Concentrating the addition at $q$ attains that bound for every feasible mean. A missing endpoint reduces the interval to a point and gives zero gain.
 
 For $F(t)=\sqrt t$ and $B=1$, the chord gap is $\sqrt q-q$, with its peak at $q=1/4$. With $(c_0,c_1)=(1,1/16)$, the allowed interval is $[0,1/16]$, so the maximum is $3/16$ at the right endpoint. With $(c_0,c_1)=(19/100,1)$, the interval is $[81/100,1]$ and the maximum is $9/100$ at the left endpoint. For the concave readout $F(t)=\min(t,2(1-t))$, the unrestricted peak is $2/3$ at $q=2/3$. With $B=2$ and $(c_0,c_1)=(1/4,3/4)$, the entire cap is used and the only mean is $3/4$, giving the value $1/2$.
+
+## Optimal slopes when the budget covers the full cap
+
+Suppose $c_0=A>0$, $c_1=E>0$ and $B\ge A+E$. The full-cap mean is $q=E/(A+E)$. For any continuous concave readout, a slope $b$ minimizes $H_C$ exactly when $F(t)-bt\le F(q)-bq$ for every $t\in[0,1]$.
+
+The pair with removal $C$ and addition $(A+E)\delta_q$ attains the equal-moment maximum. If a slope is optimal, replacing its addition by $(A+E)\delta_t$ can only lower the corrected payoff, which gives the supporting inequality. Conversely, take any feasible pair and pad it to common mass $A+E$. Padding preserves its corrected payoff and forces the new removal to equal $C$, since a dominated finite measure of the same total mass is equal to the cap. The supporting inequality bounds the added readout after slope correction, and hence bounds every corrected payoff by the equal-moment maximum.
+
+For $F(t)=\sqrt t$, the mean $q$ is an interior point. The only supporting slope there is $1/(2\sqrt q)$, and the exact maximum is $(A+E)(\sqrt q-q)$. Thus
+$$
+b=\frac12\sqrt{\frac{A+E}{E}},
+\qquad M=\sqrt{E(A+E)}-E.
+$$
+At fixed $A>0$, as $E$ decreases to zero with $B\ge A+E$, the normalized slope $\sqrt E\,b$ tends to $\sqrt A/2$ and the normalized value $M/\sqrt E$ tends to $\sqrt A$.
