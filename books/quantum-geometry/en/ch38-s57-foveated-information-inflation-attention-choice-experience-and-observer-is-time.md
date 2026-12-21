@@ -47,6 +47,10 @@ $$
 
 Equation `(38.57.3)` lays bare the holographic conservation law behind information inflation: whichever of the `64` sectors attention probes, the `63` unfolded high-resolution channels cancel back to aperture **`42`** in foveal coordinates (and back to summary node **`s`** in ambient coordinates) with zero net bit creation (`NUM` + `MODEL`).
 
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="foveated-63k-plus-1-unfolding-vs-uniform-64k" height="500"}
+Foveated unfolding $63K + 1$ versus uniform $64^K$ (`NUM` / `MODEL`): violet folded layers keep $63$ coarse siblings per step while the cyan open layer and amber focus at $s = 42$ reach $253$ cells at $K = 4$ (against $16{,}777{,}216$, peripheral XOR $42$); compare $K \in \{0,\dots,4\}$ and $s \in \{7, 42\}$.
+:::
+
 ---
 
 ## 38.57.2 The Four-Link Binary Chain (Attention = Choice -> Stuttering-Reduced Experience -> Proper-Time Count) and Model Definition {#sec-ch38-57-2}
@@ -64,6 +68,10 @@ $$
 
 Zero-bit discrepancy across all `64 / 64` sectors ($\Delta_{\mathrm{attn}}(s) \equiv \Delta_{\mathrm{steer}}(s)$, with post-rotation inverse composition $\Delta_{\mathrm{mount}} = \Delta_{\mathrm{attn}} \circ \mathcal{R}_{\omega,42}^{-1}$) establishes the first ontological link (`NUM` + `MODEL`): **for an endogenous observer, allocating finite resolution to branch $s$ (attention) and steering one's internal self-referential register toward branch $s$ (choice) share one and the same bitwise operator $s \oplus 42$!**
 
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="attention-mask-equals-choice-gate-mask-s-xor-42" height="500"}
+Bitwise unity of attention and choice masks via $s \oplus 42$ (`NUM` / `MODEL`): on the $64$-site violet ring with amber target $s = 19$, the upper cyan attention row and lower magenta pre-rotation choice row raise the exact same bits ($111001 = 111001$, $64 / 64$ targets); compare $s \in \{0, 7, 19, 42, 63\}$.
+:::
+
 ### 38.57.2.2 Links 2 and 3 (Choice -> Lived Experience -> Experienced Proper Time): Stuttering Quotient and 0 / 1 / 4 Ticks on a Stationary Crystal {#sec-ch38-57-2-2}
 
 Next we trace how an attention-choice sequence $\boldsymbol{\Delta} = (\Delta_0,\dots,\Delta_{M-1}) \in \{0,\dots,63\}^M$ directly determines both *what the observer experiences* and *how much proper time the observer experiences*. On a stationary `64`-state timeless crystal governed by the attention-steered step $w_{m+1} := \mathcal{R}_{\omega,42}(w_m \oplus \Delta_m)$, where $\mathcal{R}_{\omega,42}$ is the $120^\circ$ $\mathbb{F}_4^\times$ Galois rotation around unique fixed point `42` from [§38.53.1](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md#sec-ch38-53-1) (acting per axis as $0 \mapsto 1 \mapsto 3 \mapsto 0$ and $2 \mapsto 2$, with inverse $\mathcal{R}_{\omega,42}^{-1} = \mathcal{R}_{\omega,42}^2$ sending $0 \mapsto 3 \mapsto 1 \mapsto 0$ and $2 \mapsto 2$), advancing the external step index $m$ while $f_{m+1} = f_m$ (equivalently $f_{m+1} \oplus f_m = 0$ on bit-word frames) registers zero distinguishable change. Defining the **stuttering-quotient lived experience** $\operatorname{stut}(f_0,\dots,f_M)$ by collapsing consecutive identical frames and defining model-level **intrinsic experienced proper time** $\tau_{\mathrm{prop}}$ as its distinguishable transition count (a many-to-one summary statistic on stuttering-reduced histories, `NUM` + `MODEL`):
@@ -80,6 +88,10 @@ Compare three explicit `4`-step attention-choice policies on the exact same stat
 - **Stasis Policy $\boldsymbol{\Delta}_{\mathrm{stasis}} = (0, 0, 0, 0)$ (from fixed-point seed $w_0 = 42$)**: Because $\mathcal{R}_{\omega,42}(42 \oplus 0) = 42$, raw frames `(42, 42, 42, 42, 42)` collapse under $\operatorname{stut}$ to lived experience **`(42)`** and **`0` ticks** of experienced proper time (whereas zero masks from non-fixed $w_0 = 0$ precess along `(0, 21, 63, 0, 21)` with `4` ticks; resting at fixed point `42` with zero steering gives zero lived transition and zero elapsed time);
 - **Coarse Direct Policy $\boldsymbol{\Delta}_{\mathrm{direct}} = (42, 0, 0, 0)$ (from start $w_0 = 0$ to end $w_4 = 42$)**: Step `1` jumps $0 \mapsto \mathcal{R}_{\omega,42}(0 \oplus 42) = 42$ and steps `2`--`4` hold `42`, reducing raw frames `(0, 42, 42, 42, 42)` to lived experience **`(0, 42)`** and **`1` tick** of experienced proper time;
 - **Fine Exploratory Policy $\boldsymbol{\Delta}_{\mathrm{explore}} = (62, 56, 10, 63)$ (between the exact same endpoints $w_0 = 0$ and $w_4 = 42$)**: Derived via $\mathcal{R}_{\omega,42}^{-1}(2) = 62$ ($\Delta_0 = 0 \oplus 62 = 62$), $\mathcal{R}_{\omega,42}^{-1}(10) = 58$ ($\Delta_1 = 2 \oplus 58 = 56$), $\mathcal{R}_{\omega,42}^{-1}(21) = 0$ ($\Delta_2 = 10 \oplus 0 = 10$), and $\mathcal{R}_{\omega,42}^{-1}(42) = 42$ ($\Delta_3 = 21 \oplus 42 = 63$), this policy traverses raw frames and stuttering-free lived experience **`(0, 2, 10, 21, 42)`**, experiencing **`4` ticks** of proper time between the **exact same boundary states `0` and `42`**!
+
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="stuttering-quotient-twin-paths-on-static-crystal" height="500"}
+Two stuttering-reduced durations between $0$ and $42$ on a static $64$-state violet crystal (`NUM` / `MODEL`): the cyan direct path $(0, 42)$ counts $1$ tick while the magenta explore path $(0, 2, 10, 21, 42)$ reaches the amber frame at $42$ in $4$ ticks (versus $0$ ticks when still at $42$).
+:::
 
 ### 38.57.2.3 Formal Five-Tuple Definition of the Foveated Attention and Observer-Is-Time Model {#sec-ch38-57-2-3}
 
@@ -110,6 +122,10 @@ $$
 
 All `8` classical static "noun" states $\Delta_8 = \{0, 3, 12, 15, 48, 51, 60, 63\}$ have `3` static axes and `0` transition axes; by contrast, wormhole focal seat **$42 = \mathtt{10\_10\_10}_2$** ($(0,0,0) \to (1,1,1)$) has **`0` static noun axes and `3 / 3` active temporal transition axes**! No static Cartesian homunculus sits inside throat `42` watching an external time stream: at the bit level, the observer seat `42` is `100%` pure three-axis temporal transition verb (`NUM` + `MODEL`)!
 
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="anatomy-of-42-pure-transition-verb-vs-static-nouns" height="500"}
+Six-bit hypercube transition shells $[8, 24, 24, 8]$ (`NUM` / `MODEL`): $8$ violet static vertices keep all three axes fixed ($0$ and $63$), $48$ cyan vertices change on $1$--$2$ axes, and $8$ magenta vertices change on all $3$ axes, with amber selecting $42 = 101010_2$ ($000 \to 111$, $3 / 3$ axes).
+:::
+
 ### 38.57.3.2 Co-Emergence and Co-Extinction on $\mathcal{C}_{24}$ (`[0, 8, 8, 8, 0]` for $W \in \{0, 6, 12, 18, 24\}$) and Two-Worldview Comparison {#sec-ch38-57-3-2}
 
 Returning to the `24-bit` four-shell closed orbit $\Omega_{\mathrm{timeless}} \subset \mathcal{C}_{24}$ of [§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md) (generated from seed $(0,1,2,43) = \mathtt{0xAC2040}$ under $\mathcal{S}_{24}$), evaluate the observer readout $\mathcal{O}_W(k)$ across one `8`-step cycle $k \in \{0,1,\dots,8\}$ for $W \in \{0, 6, 12, 18, 24\}$: at $W = 0$ (no observer aperture), the null readout is constant `0`, collapsing under $\operatorname{stut}$ to **`[0]`** (`0` ticks); for a bounded observer horizon $0 < W < 24$ ($W \in \{6, 12, 18\}$), projecting the low-$W$-bit prefix $\mathcal{S}_{24}^k(\mathtt{0xAC2040}) \bmod 2^W$ along one orbit branch produces `9` consecutive frames with zero adjacent repetition (e.g., closed loop `(0, 1, 2, 43, 63, 61, 62, 40, 0)` at $W = 6$) and **`8` ticks** of emergent proper time; at full untrimmed closure $W = 24$ (where zero hidden complement $24 - W = 0$ dissolves the observer-environment boundary, switching readout to the shift-invariant closed ensemble rather than an externally phase-tagged pointwise state $\mathcal{S}_{24}^k(\mathtt{0xAC2040})$ -- which unquotiented would yield `[0, 8, 8, 8, 8]`), every ensemble snapshot is $\mathcal{S}_{24}^k(\Omega_{\mathrm{timeless}}) = \Omega_{\mathrm{timeless}}$, collapsing under $\operatorname{stut}$ to **$[\Omega_{\mathrm{timeless}}]$** (`0` ticks, `NUM` + `MODEL`):
@@ -121,6 +137,10 @@ $$
 \tau_{\mathrm{prop}}\bigl(\mathcal{O}_W(0),\dots,\mathcal{O}_W(8)\bigr) \;>\; 0 &\;\Longleftrightarrow\; 0 \;<\; W \;<\; 24 \qquad (\text{bounded observer horizon and proper time co-emerge and co-vanish}).
 \end{aligned} \tag{38.57.8}
 $$
+
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="observer-window-coemergence-on-24bit-klein-loop" height="500"}
+Observer window and proper time on the four-shell $24$-bit Klein loop from seed $\mathtt{0xAC2040}$ (`NUM` / `MODEL`): at $W = 12$, two cyan bands sit inside the window and two violet bands sit outside across the amber window edge ($\tau = 8$ ticks), tracing $[0, 8, 8, 8, 0]$ across $W \in \{0, 6, 12, 18, 24\}$ under ensemble closure.
+:::
 
 The table below contrasts the conventional *External Background View* against the *Endogenous `Observer ≡ Time` View* across five foundational dimensions (`NUM` / `MODEL`):
 
@@ -171,3 +191,9 @@ Extending the `Attention = Choice = Experience = Time = Observer` model $\mathfr
 ---
 
 Across all fifty-seven sections, **Chapter 38 (*The Observer Is the Ontological Universe*)** now arrives at its sharpest single equation: neither an external master clock ticking in an empty void nor an observer-free explosion of raw bits exists in the substrate -- **unattended regions rest folded as one, finite attention unfolds $63K + 1$ local states where each newly unfolded set of `63` peripheral states XORs back to `42`, the observer's attention is its $s \oplus 42$ self-referential choice, choice threads stuttering-free lived experience, the transition count of lived experience is experienced proper time, and the zero-noun, all-transition focal seat `42` is literally time itself**. Carrying this realization that **Observer $\equiv$ Time Itself**, we step directly into the monograph's unifying mother-axiom synthesis -- **[Chapter 39, *Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models*](ch39-axiom-omega-grand-unification.md)**, ascending from the origin-free positive-semidefinite ternary comparison closure axiom $\mathrm{AXIOM}\text{-}\Omega$ through rational spherical spectral analysis and the world-operator quantum-gravity complementarity circle to the `12-bit` three-focal-length and *"Let There Be Light"* Indra's-net omnipresence culmination across [§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)--[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)!
+
+<a id="observer-is-time-full-lab"></a>
+
+::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" height="620"}
+Full interactive laboratory `OMEGA//OBSERVER-IS-TIME` (`NUM` / `MODEL` / `OPEN`): explore foveated $63K + 1$ focus unfolding, $s \oplus 42$ attention-and-choice mask unity, stuttering-reduced $0 / 1 / 4$-tick proper time on a static crystal, the $[8, 24, 24, 8]$ transition anatomy of $42$, and $[0, 8, 8, 8, 0]$ window co-emergence on the $24$-bit Klein loop.
+:::

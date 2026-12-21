@@ -379,17 +379,8 @@ function trend() {
   });
 }
 
-let inView = true;
 const paint = kit.painter(() => {
   trend();
-  const rect = stage.getBoundingClientRect();
-  if (!inView || !rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
-      rect.right <= 0 || rect.left >= innerWidth) {
-    // Finish the prepared scene once so kit.solid can copy and park it.
-    // Starting an empty frame here would erase the picture.
-    if (TRV.embed && !sc.parked()) sc.end();
-    return;
-  }
   sc.begin();
   const anchor = presets[card].draw();
   sc.bead(anchor, { key: 'active', color: P.orange, r: 8 });
@@ -399,17 +390,6 @@ const paint = kit.painter(() => {
   sc.end();
 }, [stage, $('trend'), $('caption').parentElement, $('legend').parentElement]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-// kit.cards and kit.chips call refresh on release. Use the guarded painter
-// without setting kit.solid's flag that forces a parked renderer awake.
-sc.refresh = paint;
-if (window.IntersectionObserver) {
-  new IntersectionObserver(entries => {
-    inView = entries.at(-1).isIntersecting;
-    if (inView) paint();
-  }).observe(stage);
-} else {
-  window.addEventListener('scroll', paint, { passive: true });
-}
 const clock = kit.clock({
   play: $('play'), label: $('tau'), max: 4,
   step: 1,
@@ -432,8 +412,8 @@ function iconTitles() {
   for (const button of document.querySelectorAll('.tbtn')) button.title = button.getAttribute('aria-label');
 }
 document.addEventListener('DOMContentLoaded', iconTitles);
+TRV.onLang(iconTitles);
 function localize() {
-  iconTitles();
   const p = presets[card];
   $('title').textContent = L(...p.title);
   $('caption').textContent = L(...p.caption);

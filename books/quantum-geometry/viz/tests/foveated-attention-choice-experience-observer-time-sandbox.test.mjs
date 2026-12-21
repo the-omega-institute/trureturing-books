@@ -83,35 +83,52 @@ const stageVisibility = visible => lab.evaluate(visible => new Promise(resolve =
 await preset.evaluate(button => button.scrollIntoView({ block: 'center' }));
 await stageVisibility(false);
 const before = await lab.evaluate(() => {
-  const sc = TRV.solids[0];
-  const begin = sc.begin;
-  window.framesDrawn = 0;
-  sc.begin = () => { window.framesDrawn++; begin(); };
-  return sc.contexts;
+  window.previousFrame = document.getElementById('cv').toDataURL();
+  return TRV.solids[0].contexts;
 });
 check('334×500 full embed parked before click', before > 0 && await lab.evaluate(() =>
   TRV.solids[0].parked() && document.querySelector('#stage').getBoundingClientRect().bottom <= 0));
 await preset.click();
 await settle(lab);
+const refreshed = await lab.evaluate(() => {
+  const sc = TRV.solids[0], cv = document.getElementById('cv');
+  const pixels = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+  return {
+    parked: sc.parked() && !document.querySelector('.solid-gl'),
+    contexts: sc.contexts, changed: cv.toDataURL() !== window.previousFrame,
+    drawn: pixels.some((v, i) => i % 4 === 3 && v > 128),
+  };
+});
+check('334×500 offscreen preset refreshes the retained image once and re-parks',
+  await preset.getAttribute('aria-pressed') === 'true' && refreshed.parked &&
+  refreshed.contexts === before + 1 && refreshed.changed && refreshed.drawn, JSON.stringify({ before, refreshed }));
 await lab.locator('#next').evaluate(button => button.click());
 await settle(lab);
 const after = await lab.evaluate(() => ({
   bottom: document.querySelector('#stage').getBoundingClientRect().bottom,
-  parked: TRV.solids[0].parked(), contexts: TRV.solids[0].contexts, frames: window.framesDrawn,
+  parked: TRV.solids[0].parked(), contexts: TRV.solids[0].contexts,
 }));
-check('334×500 offscreen preset click and clock step leave WebGL parked',
-  await preset.getAttribute('aria-pressed') === 'true' && after.bottom <= 0 &&
-  after.parked && after.contexts === before && after.frames === 0, JSON.stringify({ before, after }));
+check('334×500 offscreen clock step leaves WebGL parked',
+  after.bottom <= 0 && after.parked && after.contexts === refreshed.contexts, JSON.stringify({ refreshed, after }));
 await lab.locator('#stage').evaluate(el => el.scrollIntoView());
 await stageVisibility(true);
 await settle(lab);
 check('scroll back repaints the selected preset', await lab.evaluate(() =>
-  window.framesDrawn > 0 && !TRV.solids[0].parked() && TRV.solids[0].faces > 0));
+  !TRV.solids[0].parked() && TRV.solids[0].faces > 0));
 await lab.context().close();
 if (T.results.some(r => !r.ok)) await T.finish();
 
 await T.goto(book, id, '?lang=en');
 await settle(page);
+for (const attr of ['title', 'aria-label']) {
+  const labels = await page.locator('[' + attr + ']').evaluateAll((els, key) => els.map(el => el.getAttribute(key)), attr);
+  check('English initial-load ' + attr + ' values contain no CJK', labels.length > 0 &&
+    labels.every(value => value && !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u.test(value)), JSON.stringify(labels));
+}
+check('English icon titles match the localized controls', await page.evaluate(() =>
+  [...document.querySelectorAll('.tbtn')].every(el => el.title === el.dataset.ariaEn && el.ariaLabel === el.title) &&
+  document.getElementById('stageHandle').title === 'Depth K · 4' &&
+  document.getElementById('infoBtn').innerText.toLowerCase() === 'method and evidence'));
 const crumb = page.locator('header a[href="../"]');
 check('standalone index labels', await crumb.innerText() === '◂ Visualizations' &&
   await crumb.locator('.zh').textContent() === '◂ 可视化索引');
