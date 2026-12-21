@@ -627,6 +627,16 @@ When $h+u\ge0$ is imposed almost everywhere for a nonnegative baseline $h$, the 
 
 For a finite example take counting measure on $\{1,3,4,5\}$ and let $F$ equal $1$ at $3,4$ and $-1$ at $1,5$. The zero affine fit gives $d=1$. Put baseline masses $9/10$ and $1/10$ at $1$ and $5$, and zero at the other two sites. The two contact levels can both realize mean $3$ when the cap is absent. Under the cap, a negative contact mass $\rho/2$ needs at least $\rho/4$ at $5$ because the positive contact mean is at least $3$. The mass available there is $1/10$, so equality requires $\rho\le2/5$. For every positive budget through $2/5$, take $\rho/4$ from each of $1,5$ and move their sum to $3$. For $2/5<\rho\le2$, the total mass at the negative level still covers $\rho/2$, while its feasible time means exclude those of the positive level.
 
+The maximum under the nonnegativity constraint has a closed form on four ordered sites $a<b<c<d$ with baseline capacities $A,D\ge0$ at the endpoints, zero baseline at the interior sites, and readout $(-1,1,1,-1)$. For a nonnegative budget $\rho$ it is attained and equals
+$$
+2\min\left(\frac{\rho}{2},\,A+D,\,\frac{(d-a)D}{b-a},\,\frac{(d-a)A}{d-c}\right).
+$$
+The perturbation adds nonnegative masses at $b,c$. The ordinary and first moment constraints force nonnegative removals at $a,d$, with the same total mass $M$ as the additions. If $y$ is the mass removed at $d$, the interior time means require
+$$
+\frac{(b-a)M}{d-a}\le y\le\frac{(c-a)M}{d-a}.
+$$
+The capacities add $M-A\le y\le D$. These intervals intersect exactly when $M\le A+D$, $(b-a)M\le(d-a)D$, and $(d-c)M\le(d-a)A$. An intersection point determines endpoint removals $M-y,y$ and a nonnegative allocation between $b,c$ with the same total mass and first moment. At $M=0$ all four allocations vanish. Absolute cost and pairing both equal $2M$, so taking the largest admissible $M$ gives the displayed value. The four-site example above therefore has maximum $\min(\rho,2/5)$, including for budgets beyond the signed equality range. [Lean attained four-site maximum](https://github.com/the-omega-institute/trureturing/blob/d01c2c4daa602ebfcd8dcb47fe4b5a5116d5bdf5/D5/S3/Geometry/ProbabilityTransport/JointFourSiteLoss.lean#L79)
+
 On Lebesgue measure on $[1,5]$, take the continuous readout equal to $+1$ on $[1,2]$ and $-1$ on $[3,4]$, linear on $[2,3]$ and $[4,5]$, with value $+1$ at $5$. The zero affine fit bounds the pairing by $\rho$. The triple $(2,3,5)$ has half-defect $1$, so the strict witnesses approach $\rho$. Both contact levels have positive mass. The $+1$ level is $[1,2]\cup\{5\}$ and any density it carries has time mean at most $2$ because the singleton has zero mass. The $-1$ level is $[3,4]$, with time means at least $3$. The two levels admit no common mean, so the sharp bound is unattained.
 
 #### The reciprocal cost of cancelling ordinary mass
