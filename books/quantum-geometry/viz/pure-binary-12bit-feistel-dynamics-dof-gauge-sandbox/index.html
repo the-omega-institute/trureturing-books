@@ -53,9 +53,21 @@
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-labelledby="title" aria-describedby="caption result" aria-keyshortcuts="a d w s + - r">
       <canvas class="fill" id="cv" role="img" aria-labelledby="title" aria-describedby="caption result"></canvas>
-      <div class="hud-tl"><strong class="big" id="title"></strong><span id="caption"></span></div>
+      <div class="hud-tl">
+        <strong class="big" id="title"></strong><span id="caption"></span>
+        <div id="staircase" hidden><span id="masks"></span> · <strong id="drop"></strong></div>
+      </div>
       <button class="handle" type="button" id="stageHandle" role="slider" aria-label="私有改写" data-aria-en="Private rewrite" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
-      <div class="hud-bl"><output id="result"></output><div id="legend"></div></div>
+      <div class="hud-bl">
+        <table id="spectrum" hidden>
+          <thead><tr id="weightRow"><th scope="row">w</th></tr></thead>
+          <tbody>
+            <tr id="countRow"><th scope="row">C(6, w)</th></tr>
+            <tr id="rateRow"><th scope="row"><span class="zh">刷新</span><span class="en">Frames</span></th></tr>
+          </tbody>
+        </table>
+        <output id="result"></output><div id="legend"></div>
+      </div>
     </div>
     <div class="strip" id="stops" role="group" aria-label="对照" data-aria-en="Compare">
       <div id="writes" hidden>

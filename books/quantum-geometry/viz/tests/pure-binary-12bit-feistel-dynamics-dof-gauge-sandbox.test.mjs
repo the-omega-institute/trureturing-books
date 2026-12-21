@@ -187,7 +187,7 @@ async function pixels(p, label, capture = false, scale = 1) {
       const ctx = cv.getContext('2d');
       ctx.drawImage(src, 0, 0);
       const rgba = ctx.getImageData(0, 0, width, height).data;
-      let ink = 0, scene = 0, green = 0, amber = 0, selection = 0, first, top = height, bottom = -1;
+      let ink = 0, scene = 0, green = 0, strongGreen = 0, amber = 0, selection = 0, first, top = height, bottom = -1;
       const style = getComputedStyle(document.getElementById('stage'));
       const lo = parseFloat(style.getPropertyValue('--top')) * devicePixelRatio;
       const hi = height - parseFloat(style.getPropertyValue('--bottom')) * devicePixelRatio;
@@ -207,12 +207,13 @@ async function pixels(p, label, capture = false, scale = 1) {
             if (distance <= 24) selection++;
           }
         }
-        if (rgba[i + 1] > Math.max(rgba[i], rgba[i + 2])) {
+        if (g > r && g > b) {
           green++;
+          if (g > r + 18 && g > b + 18) strongGreen++;
           first ??= [i / 4 % width, Math.floor(i / 4 / width), ...rgba.slice(i, i + 4)];
         }
       }
-      return { width, height, ink, scene, amber, selection, green, first, margin: Math.min(top - lo, hi - bottom - 1) };
+      return { width, height, ink, scene, amber, selection, green, strongGreen, first, margin: Math.min(top - lo, hi - bottom - 1) };
     }
     const stage = document.querySelector('#stage .solid-gl') || document.querySelector('#cv');
     const result = { stage: { ...sample(stage), webgl: stage.classList.contains('solid-gl') } };
@@ -226,7 +227,7 @@ async function pixels(p, label, capture = false, scale = 1) {
     }
     return result;
   }, png);
-  check(label + ' drawn buffers without green pixels', Object.values(stats).every(s => s.ink > 0 && s.green === 0),
+  check(label + ' drawn buffers without green pixels', Object.values(stats).every(s => s.ink > 0 && !s.green && !s.strongGreen),
     JSON.stringify(stats));
   if (live) {
     check(label + ' live composite has scene ink and amber at the selection',
@@ -305,18 +306,20 @@ async function layout(p, label, figure = false) {
     }).map(el => el.id || el.className);
     const strip = get('main.center > .strip#stops');
     const buttons = [...document.querySelectorAll('#stops button')].filter(b => b.offsetWidth);
-    const fits = buttons.length > 0 && buttons.every((b, i) => {
+    const cited = document.documentElement.matches('[data-embed][data-figure]');
+    const fits = cited ? !strip.height && !strip.width && !buttons.length : buttons.length > 0 && buttons.every((b, i) => {
       const r = b.getBoundingClientRect();
       return r.left >= strip.left && r.right <= strip.right && r.top >= strip.top && r.bottom <= strip.bottom &&
         b.scrollWidth <= b.clientWidth && (!i || buttons[i - 1].getBoundingClientRect().right <= r.left);
     });
-    return { size: getComputedStyle(stage).containerType, visible, inside, stray, fits,
+    return { size: getComputedStyle(stage).containerType, visible, inside, stray, fits, cited,
       extent: Math.max(x1 - x0, y1 - y0) / 180,
       overflow: document.documentElement.scrollWidth - innerWidth };
   });
   check(label + ' scene extent ≥ 0.54 and accessible handle', frame.extent >= .54 && frame.visible && frame.inside,
     JSON.stringify(frame));
-  eq(label + ' containment, colors, width and stops', [frame.size, frame.stray, frame.overflow, frame.fits], ['size', [], 0, true]);
+  eq(label + ' containment, colors, width and stops', [frame.size, frame.stray, frame.overflow, frame.cited, frame.fits],
+    ['size', [], 0, figure, true]);
   await projection(p, label);
   await stageIdentity(p, label);
   const stage = await pixels(p, label, 'live');
@@ -328,15 +331,26 @@ async function layout(p, label, figure = false) {
 async function sceneColors() {
   return page.evaluate(() => {
     const { solids: [sc], kit, palette } = window.TRV;
-    const allowed = new Set(['#5858ff', '#c28cff', '#eeecff', palette.magenta, palette.amber]);
+    const tokens = { cy: 'cyan', mg: 'magenta', vi: 'violet', am: 'amber', ik: 'ink' };
+    const allowed = new Set(Object.values(tokens).map(key => palette[key]));
     const unexpected = new Set(), originals = {};
-    let amber = 0;
-    for (const method of ['bead', 'surface', 'poly', 'tube', 'arrow', 'line', 'ring']) {
+    const css = getComputedStyle(document.documentElement);
+    for (const [cls, key] of Object.entries(tokens)) {
+      const token = css.getPropertyValue('--' + key).trim();
+      if (palette[key] !== token) unexpected.add(key);
+      const rgb = token.slice(1).match(/../g).map(x => parseInt(x, 16));
+      for (const el of document.querySelectorAll('#legend .sw.' + cls)) {
+        if (getComputedStyle(el).backgroundColor !== 'rgb(' + rgb.join(', ') + ')') unexpected.add('swatch ' + key);
+      }
+    }
+    let amber = 0, cyan = 0;
+    for (const method of ['bead', 'surface', 'poly', 'tube', 'arrow', 'line', 'ring', 'fan']) {
       originals[method] = sc[method];
       sc[method] = (...args) => {
         const style = args.at(-1);
-        if (!allowed.has(style.color)) unexpected.add(method + ' ' + style.color);
+        if (method === 'fan' ? style.fill !== palette.stage : !allowed.has(style.color)) unexpected.add(method + ' ' + (style.color || style.fill));
         if (style.color === palette.amber) amber++;
+        if (style.color === palette.cyan) cyan++;
         if (style.edges && !allowed.has(style.edges)) unexpected.add(method + ' edges');
         if (style.grid && !allowed.has(style.grid.color)) unexpected.add(method + ' grid');
         return originals[method](...args);
@@ -344,6 +358,7 @@ async function sceneColors() {
     }
     try {
       kit.flush();
+      if (!cyan) unexpected.add('missing cyan');
       return [[...unexpected], amber];
     } finally {
       Object.assign(sc, originals);
@@ -446,7 +461,7 @@ async function interactions() {
       if (lang === 'en') eq('No CJK card ' + i, await cjkLeftovers(page), []);
       await layout(page, lang + ' desktop ' + i);
       if (lang === 'en') {
-        eq('Palette and amber marks ' + i, await sceneColors(), [[], [1, 2, 3, 2, 3][i]]);
+        eq('Shared swatches, cyan geometry and amber marks ' + i, await sceneColors(), [[], [1, 2, 1, 1, 2][i]]);
         await handles(i);
       }
     }
@@ -496,7 +511,7 @@ async function interactions() {
   for (const erase of [1, 0]) {
     const { map } = await click('[data-erase="' + erase + '"]');
     eq('Image and collision counts ' + erase, [map.size, map.pairs, map.lost], erase ? [32, 32, 1] : [64, 0, 0]);
-    eq('Phase ring palette ' + erase, await sceneColors(), [[], 2]);
+    eq('Phase ring palette ' + erase, await sceneColors(), [[], 1]);
   }
   const well = await click(preset(4));
   eq('Weight and refresh spectra', [well.weights, well.rates], [[1, 6, 15, 20, 15, 6, 1], [14, 7, 4, 3, 2, 2, 2]]);
@@ -610,12 +625,12 @@ async function comparisons(p, i) {
     return s;
   };
   if (i === 0) {
-    eq('Embedded write rejected', (await stop('tamper', 1)).lock.accepted, false);
-    eq('Embedded private write', (await stop('tamper', 0)).lock.accepted, true);
+    eq('Lab write rejected', (await stop('tamper', 1)).lock.accepted, false);
+    eq('Lab private write', (await stop('tamper', 0)).lock.accepted, true);
   } else if (i === 1) {
     for (const [mode, transition] of ['45 → 1389', '1389 → 4053', '2733 → 2717', '4077 → 5'].entries()) {
       await stop('mode', mode);
-      check('Embedded gate ' + mode, (await p.textContent('#caption')).endsWith('Φ ' + transition));
+      check('Lab gate ' + mode, (await p.textContent('#caption')).endsWith('Φ ' + transition));
     }
     await stop('mode', 0);
     for (const inverse of [1, 0]) {
@@ -636,12 +651,12 @@ async function comparisons(p, i) {
   } else if (i === 3) {
     for (const erase of [0, 1]) {
       await stop('erase', erase);
-      await heat(p, 'Embedded ' + erase, !!erase);
-      await pixels(p, 'Embedded ' + erase);
+      await heat(p, 'Lab ' + erase, !!erase);
+      await pixels(p, 'Lab ' + erase);
     }
   } else {
     for (const [d, rate] of [[0, 14], [1, 7], [13, 3], [63, 2]]) {
-      eq('Embedded budget Δ ' + d, (await stop('delta', d)).rate, rate);
+      eq('Lab budget Δ ' + d, (await stop('delta', d)).rate, rate);
     }
   }
 }
@@ -660,7 +675,7 @@ async function devices() {
         eq(label + ' reduced motion', [s.card, s.playing], [id, false]);
         await settle(p);
         await layout(p, label, figure);
-        if (width === 334 && lang === 'en') await comparisons(p, i);
+        if (!figure && lang === 'en') await comparisons(p, i);
       }
       await p.context().close();
     }
@@ -691,6 +706,47 @@ async function wireSweep(p) {
     }
   }
   eq('Four gates retain the amber marker inside the frame at all 64 rewrites', failures, []);
+}
+
+async function staircase(p, label) {
+  const view = await p.locator('#stage').evaluate(stage => {
+    const sc = window.TRV.solids[0], poly = sc.poly;
+    const bars = [];
+    const bounds = stage.getBoundingClientRect();
+    const headings = [...stage.querySelectorAll('#weightRow th[scope=col]')];
+    const boxes = [];
+    const read = el => {
+      const r = el.getBoundingClientRect();
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
+          r.left < bounds.left || r.right > bounds.right || r.top < bounds.top || r.bottom > bounds.bottom ||
+          el.scrollWidth > el.clientWidth || !r.width || !r.height) return 'clipped';
+      if (boxes.some(b => b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top)) return 'overlap';
+      boxes.push(r);
+      return el.innerText.trim();
+    };
+    const row = selector => [...stage.querySelectorAll(selector)].map(read);
+    sc.poly = (key, mesh, style) => {
+      if (key.startsWith('rate-')) {
+        const i = Number(key.slice(5)), cell = headings[i].getBoundingClientRect();
+        const points = mesh.vertices.map(v => sc.p(v));
+        const aligned = points.every(([x, y]) => x + bounds.left >= cell.left && x + bounds.left <= cell.right &&
+          y + bounds.top < cell.top && y + bounds.top > stage.querySelector('.hud-tl').getBoundingClientRect().bottom);
+        bars[i] = aligned ? Math.abs(points[4][1] - points[0][1]) : 0;
+      }
+      return poly(key, mesh, style);
+    };
+    try {
+      window.TRV.kit.flush();
+    } finally {
+      sc.poly = poly;
+    }
+    return [row('#masks, #drop'), headings.map(read), row('#countRow td'), row('#rateRow td'),
+      bars.map(height => Math.round(height * 14 / bars[0]))];
+  });
+  eq(label + ' visible stage labels and aligned rate bars', view, [
+    ['Δ = 0, 1, 63', '14 → 7 → 2'], ['0', '1', '2', '3', '4', '5', '6'],
+    ['1', '6', '15', '20', '15', '6', '1'], ['14', '7', '4', '3', '2', '2', '2'], [14, 7, 4, 3, 2, 2, 2]
+  ]);
 }
 
 async function stills(lang) {
@@ -729,6 +785,7 @@ async function stills(lang) {
       }));
       eq(label + ' visible values', hud, [caption, result]);
       if (i === 3) await heat(p, label);
+      if (i === 4) await staircase(p, label);
       await pixels(p, label, true, scale);
       if (scale === 1) {
         if (i === 1 && en) await wireSweep(p);
@@ -740,12 +797,14 @@ async function stills(lang) {
 }
 
 async function compactWire() {
-  const p = await T.open(BOOK, ID, '?embed=figure&lang=en&preset=' + cards[1],
+  const p = await T.open(BOOK, ID, '?embed=1&preset=' + cards[1] + '&lang=en',
     { viewport: { width: 390, height: 700 }, reducedMotion: 'reduce' });
   const stage = p.locator('#stage');
   await stage.evaluate(el => Object.assign(el.style, { minHeight: '0', height: '200px' }));
   await settle(p);
   eq('Compact stage height', (await stage.boundingBox()).height, 200);
+  eq('Cited wire hides the comparison strip', await p.locator('html[data-embed][data-figure] #stops')
+    .evaluate(el => getComputedStyle(el).display), 'none');
   for (const zoom of [1, 1.15]) {
     if (zoom > 1) await stage.press('+');
     await settle(p);
@@ -828,6 +887,7 @@ async function offscreenPreset(reducedMotion) {
 }
 
 try {
+  await stageFirstChecks(T, BOOK, ID, { solid: { preset: cards[0] } });
   await compactWire();
   for (const motion of ['no-preference', 'reduce']) await offscreenPreset(motion);
   await initialControls();
@@ -838,7 +898,6 @@ try {
   await offscreenClock();
   await devices();
   for (const lang of ['zh', 'en']) await stills(lang);
-  await stageFirstChecks(T, BOOK, ID, { solid: { preset: cards[0] } });
   check('No browser errors', !T.errors.length, T.errors.join('\n'));
 } catch (error) {
   check('Browser suite completes', false, error.stack || String(error));

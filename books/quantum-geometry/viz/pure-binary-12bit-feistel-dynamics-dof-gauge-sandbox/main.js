@@ -95,9 +95,7 @@ function rate(w) {
 const weights = Array(7).fill(0);
 for (const d of words) weights[popcnt6(d)]++;
 const rates = range(7).map(rate);
-const { kit, L, palette } = window.TRV;
-const wireColor = key => getComputedStyle(document.documentElement).getPropertyValue('--wire-' + key).trim();
-const P = { ...palette, blue: wireColor('blue'), violet: wireColor('violet'), ink: wireColor('ink') };
+const { kit, L, palette: P } = window.TRV;
 const { add, scale } = kit.v3;
 const $ = id => document.getElementById(id);
 const text = (id, value) => { $(id).textContent = value; };
@@ -111,7 +109,7 @@ const presets = {
   [RACK]: {
     still: 18, title: ['三层权限 · 3 + 3 + 6', 'Three tiers · 3 + 3 + 6'],
     note: ['底环锁住过去，立方体由边界定值，喉口保留六位。', 'The rail locks the past. The core keeps six private bits.'],
-    legend: [['cy', '公开位', 'Public'], ['vi', '私有位', 'Private'], ['am', '本次改写', 'Rewrite']],
+    legend: [['cy', '公开位', 'Public'], ['mg', '过去', 'Past'], ['vi', '私有位', 'Private'], ['am', '本次改写', 'Rewrite']],
     question: ['哪些位能改写？', 'Which bits can change?']
   },
   [WIRE]: {
@@ -135,7 +133,7 @@ const presets = {
   [WELL]: {
     still: 13, title: ['固有时 · 预算 B = 14', 'Proper time · Budget B = 14'],
     note: ['每拍花一单位，每改写一位再花一单位。', 'Each tick costs one unit plus one for each bit changed.'],
-    legend: [['cy', '刷新', 'Refresh'], ['mg', '缺帧', 'Skipped'], ['vi', '井深', 'Well'], ['am', '当前', 'Current']],
+    legend: [['cy', '刷新', 'Refresh'], ['mg', '降速', 'Slowdown'], ['vi', '井深', 'Well'], ['am', '当前', 'Current']],
     question: ['每种代价有几种改写？', 'Rewrites per weight?']
   }
 };
@@ -145,6 +143,20 @@ const gateNames = [
 ];
 const state = { card: RACK };
 const stage = $('stage'), handle = $('stageHandle');
+const examples = [0, 1, 63];
+text('masks', 'Δ = ' + examples.join(', '));
+text('drop', examples.map(d => rates[popcnt6(d)]).join(' → '));
+const columns = rates.map((frames, w) => {
+  const heading = document.createElement('th');
+  heading.scope = 'col';
+  heading.textContent = w;
+  $('weightRow').append(heading);
+  $('countRow').insertCell().textContent = weights[w];
+  const cell = $('rateRow').insertCell();
+  cell.textContent = frames;
+  cell.className = w < 2 ? 'c-cy' : 'c-mg';
+  return heading;
+});
 let data;
 function calculate() {
   const { card, seed, ext, delta, tamper, erase } = state;
@@ -163,7 +175,7 @@ function calculate() {
     data.map = landauer(delta, erase);
   } else {
     data.w = popcnt6(delta);
-    data.rate = rate(data.w);
+    data.rate = rates[data.w];
     data.path = rollout(seed, delta, 6);
   }
 }
@@ -184,24 +196,33 @@ function viewport() {
   stage.style.setProperty('--top', top + 'px');
   stage.style.setProperty('--bottom', (sc.H - bottom) + 'px');
   const down = axes.map(v => (sc.p(v)[1] - sc.cy) / sc.unit);
-  const center = scale(down, ((top + bottom) / 2 - sc.cy) / sc.unit);
+  const barSpace = state.card === WELL ? (bottom - top) * .24 : 0;
+  const center = scale(down, ((top + bottom - barSpace) / 2 - sc.cy) / sc.unit);
   const spans = {
     [RACK]: [3.3, 3.1], [WIRE]: [4.2, 4.35], [FAN]: [3.5, 3.35],
     [HEAT]: [3.4, 2.7], [WELL]: [3.4, 2.8]
   };
   const [w, h] = spans[state.card];
-  const px = Math.min((sc.W - 16) / w, (bottom - top) / h) * sc.cam.zoom;
+  const px = Math.min((sc.W - 16) / w, (bottom - top - barSpace) / h) * sc.cam.zoom;
   const pos = v => add(center, scale(v, px / sc.unit));
   const size = x => Math.max(1.4, px * x / sc.lw);
   function select(v) {
-    const point = pos(v), [x, y] = sc.p(point);
-    sc.bead(point, { key: 'selected', color: P.amber, r: size(.061) });
-    if (state.card === WIRE || state.card === WELL) {
-      // Project the collar ahead of the cubes and dial without moving its orthographic center.
-      const eye = sc.facing();
-      const front = add(v, scale(eye, 2.3 - kit.v3.dot(v, eye)));
-      sc.ring(pos(front), { key: 'selected-halo', color: P.amber, r: size(state.card === WIRE ? .16 : .10) });
-    }
+    // Put the read head just ahead of the scene. A stage-coloured rim keeps
+    // antialiased amber edges from mixing with cyan or ink underneath.
+    const eye = sc.facing(), right = axes.map(a => (sc.p(a)[0] - sc.cx) / sc.unit);
+    const point = pos(add(v, scale(eye, 2.5 - kit.v3.dot(v, eye))));
+    const [x, y] = sc.p(point);
+    const collar = state.card === WIRE || state.card === WELL;
+    const radius = collar ? size(state.card === WIRE ? .16 : .10) : 0;
+    const bead = Math.max(size(.061), 4 / sc.lw);
+    const rim = (Math.max(bead, radius * 1.28) * sc.lw + 2) / sc.unit;
+    const back = add(point, scale(eye, -rim));
+    sc.fan(range(32).map(i => {
+      const [dx, dy] = orbit(i, rim, 0, 32);
+      return add(back, add(scale(right, dx), scale(down, dy)));
+    }), { fill: P.stage, alpha: 1 });
+    sc.bead(point, { key: 'selected', color: P.amber, r: bead });
+    if (collar) sc.ring(point, { key: 'selected-halo', color: P.amber, r: radius });
     handle.hidden = x < 0 || x > sc.W || y < 0 || y > sc.H;
     handle.style.left = x + 'px';
     handle.style.top = y + 'px';
@@ -215,22 +236,22 @@ function viewport() {
       u: [0, TAU], v: [0, TAU], nu: 96, nv: 24, color, grid: { every: [6, 6], color: P.ink, alpha: .18 }
     });
   }
-  return { pos, size, select, box, torus };
+  return { pos, size, select, box, torus, down, bottom, barSpace };
 }
 
 function rack({ pos, size, select, box, torus }) {
   const [past, now, inner] = unpack(data.next);
-  torus('past', 1.18, .21, -.78, P.blue);
+  torus('past', 1.18, .21, -.78, P.magenta);
   torus('throat42', .85, .19, .84, P.violet);
-  box('boundary', [0, 0, .02], .48, P.blue, .24);
+  box('boundary', [0, 0, .02], .48, P.cyan, .24);
   for (const [i, v] of corners.entries()) {
-    sc.bead(pos(add(scale(v, .48), [0, 0, .02])), { color: P.blue, r: size(i === now ? .11 : .028) });
+    sc.bead(pos(add(scale(v, .48), [0, 0, .02])), { color: P.cyan, r: size(i === now ? .11 : .028) });
   }
   for (const k of range(3)) {
     const a = -1.02 + (k - 1) * .71;
     const p = circle(a, 1.18, -.53);
     const bit = (past >> k) & 1;
-    box('past-' + k, p, .14, bit ? P.blue : P.ink);
+    box('past-' + k, p, .14, bit ? P.magenta : P.ink);
     sc.line([pos(p), pos(circle(a, .85, .65))], { color: P.ink, alpha: .52 });
     if (k === 0 && !data.lock.accepted) {
       sc.ring(pos(p), { color: P.magenta, r: size(.24) });
@@ -255,7 +276,7 @@ function crossover({ pos, size, box, select }) {
   for (const i of range(12)) {
     const bank = i < 3 ? 0 : i < 6 ? 1 : 2;
     const target = bank === 2 ? 2 : 1 - bank;
-    const tint = [P.magenta, P.blue, P.violet][bank];
+    const tint = [P.magenta, P.cyan, P.violet][bank];
     const lane = (i - [1, 4, 8.5][bank]) * .28;
     const wire = t => {
       const s = t * t * (3 - 2 * t);
@@ -283,15 +304,15 @@ function fan({ pos, size, box, select }) {
   const vertex = i => add(center, scale(corners[i], .85));
   box('octants', center, .85, P.violet, .065);
   const start = [-1.57, 0, 0];
-  sc.bead(pos(start), { color: P.blue, r: size(.083) });
-  sc.arrow(pos(start), pos(center), { color: P.blue, width: size(.058), headSize: size(.24) });
-  sc.bead(pos(center), { color: P.blue, r: size(.11) });
+  sc.bead(pos(start), { color: P.cyan, r: size(.083) });
+  sc.arrow(pos(start), pos(center), { color: P.cyan, width: size(.058), headSize: size(.24) });
+  sc.bead(pos(center), { color: P.cyan, r: size(.11) });
   if (state.tick === 1) {
     select(center);
     return;
   }
   for (const i of range(8)) {
-    const active = i === data.octant, color = active ? P.amber : P.violet;
+    const active = i === data.octant, color = P.violet;
     const p = vertex(i);
     sc.arrow(pos(center), pos(p), { color, width: size(active ? .047 : .024), headSize: size(.16) });
     sc.bead(pos(p), { color, r: size(.044 + data.fan.hits[i] * .006) });
@@ -302,17 +323,17 @@ function fan({ pos, size, box, select }) {
 function phase({ pos, size, select, torus }) {
   const { image, counts } = data.map;
   torus('source', 1.32, .067, .56, P.violet);
-  torus('image', 1.32, .067, -.56, P.blue);
+  torus('image', 1.32, .067, -.56, P.cyan);
   torus('throat42', .29, .12, 0, P.violet);
   const source = i => orbit(i, 1.32, .65);
   const target = i => orbit(i, 1.32, -.48);
   for (const i of words) {
     const active = i === state.delta;
-    const color = counts[image[i]] > 1 ? P.magenta : P.blue;
+    const color = counts[image[i]] > 1 ? P.magenta : P.cyan;
     sc.bead(pos(source(i)), { color: P.violet, r: size(.035) });
     if (counts[i]) sc.bead(pos(target(i)), { color, r: size(.047) });
     sc.line([pos(source(i)), pos(target(image[i]))], {
-      color: active ? P.amber : state.erase ? P.magenta : P.ink,
+      color: state.erase ? P.magenta : P.ink,
       width: active ? 3.5 : 1.2, alpha: active ? 1 : state.erase ? .8 : .36
     });
     if (counts[i] === 2) {
@@ -323,7 +344,7 @@ function phase({ pos, size, select, torus }) {
   select(source(state.delta));
 }
 
-function well({ pos, size, select, torus }) {
+function well({ pos, size, select, torus, down, bottom, barSpace }) {
   const { w, rate, path } = data;
   const floor = .39 - .18 * w;
   sc.surface('well', (u, v) => pos(circle(u, .25 + 1.19 * v, floor + (.68 - floor) * Math.sqrt(v))), {
@@ -334,16 +355,32 @@ function well({ pos, size, select, torus }) {
   for (let t = 0; t < 14; t++) {
     const paid = t < rate;
     const p = orbit(t, 1.44, .78, 14);
-    sc.bead(pos(p), { color: paid ? P.blue : P.magenta, r: size(paid ? .079 : .044) });
+    sc.bead(pos(p), { color: paid ? P.cyan : P.magenta, r: size(paid ? .079 : .044) });
     if (paid) sc.line([pos(p), pos(orbit(t, .25, floor, 14))], { color: P.ink, alpha: .52 });
   }
   const hand = orbit(state.delta, .99, floor + .42);
-  sc.arrow(pos([0, 0, floor]), pos(hand), { color: P.amber, width: 3 });
+  sc.arrow(pos([0, 0, floor]), pos(hand), { color: P.ink, width: 3 });
   select(hand);
   // Successive spatial directions in separate time slices below the clock.
   const points = path.map((h, t) => add([.41 * (t - 3), 0, -.96], scale(corners[now3Of(h)], .16)));
-  sc.tube('history', points.map(pos), { color: P.blue, width: size(.025) });
-  for (const p of points) sc.bead(pos(p), { color: P.blue, r: size(.046) });
+  sc.tube('history', points.map(pos), { color: P.cyan, width: size(.025) });
+  for (const p of points) sc.bead(pos(p), { color: P.cyan, r: size(.046) });
+
+  // Orient the columns in the camera plane so the dial can turn above fixed labels.
+  const right = axes.map(v => (sc.p(v)[0] - sc.cx) / sc.unit);
+  const eye = sc.facing(), left = stage.getBoundingClientRect().left + stage.clientLeft;
+  columns.forEach((heading, i) => {
+    const cell = heading.getBoundingClientRect();
+    const x = cell.left - left + cell.width / 2;
+    const depth = Math.min(cell.width * .08, barSpace * .1);
+    const height = (barSpace - 2 * depth) * rates[i] / rates[0];
+    const vertices = corners.map(([u, v, z]) => {
+      const dx = x + u * cell.width * .29 + v * depth - sc.cx;
+      const dy = bottom - depth - v * depth - (1 + z) * height / 2 - sc.cy;
+      return scale(add(add(scale(right, dx), scale(down, dy)), scale(eye, -v * depth * 2)), 1 / sc.unit);
+    });
+    sc.poly('rate-' + i, { vertices, faces }, { color: i < 2 ? P.cyan : P.magenta, edges: P.ink });
+  });
 }
 const scenes = { [RACK]: rack, [WIRE]: crossover, [FAN]: fan, [HEAT]: phase, [WELL]: well };
 
@@ -355,14 +392,14 @@ function trend() {
   if (card === RACK || card === WIRE) {
     const bits = card === RACK ? data.next : data.next ^ seed;
     values = range(12).map(i => bits >> i & 1);
-    colors = values.map((_, i) => i >= 6 ? P.violet : i < 3 && state.tamper ? P.magenta : P.blue);
+    colors = values.map((_, i) => i >= 6 ? P.violet : i < 3 ? P.magenta : P.cyan);
   } else if (card === FAN) {
     selected = state.tick === 1 ? now3Of(data.next) : data.octant;
     values = state.tick === 1 ? range(8).map(i => i === selected ? data.fan.common : 0) : data.fan.hits;
   } else if (card === HEAT) {
     values = data.map.counts;
     selected = data.map.image[delta];
-    colors = values.map(n => n === 2 ? P.magenta : P.blue);
+    colors = values.map(n => n === 2 ? P.magenta : P.cyan);
   } else {
     values = weights;
     selected = data.w;
@@ -537,6 +574,10 @@ function render(delta) {
     maps.set(+state.erase, true);
   } else {
     budgets.set(delta, true);
+    for (const [i, heading] of columns.entries()) {
+      if (i === data.w) heading.setAttribute('aria-current', 'true');
+      else heading.removeAttribute('aria-current');
+    }
   }
   for (const b of $('bits').children) {
     const bit = delta >> Number(b.dataset.bit) & 1;
@@ -690,7 +731,6 @@ const cards = kit.cards($('presets'), {
     clock.pause();
     Object.assign(state, { card, seed: card === WIRE ? pack12(5, 5, 0) : pack12(0, 3, 42),
       ext: 0, inverse: false, tamper: false, erase: card === HEAT, tick: 2 });
-    handle.classList.toggle('collar', card === WIRE || card === WELL);
     $('locks').hidden = card !== RACK;
     $('gates').hidden = card !== WIRE;
     $('boundary').hidden = card !== RACK && card !== WIRE;
@@ -699,6 +739,7 @@ const cards = kit.cards($('presets'), {
     $('seeds').hidden = $('ticks').hidden = card !== FAN;
     $('maps').hidden = card !== HEAT;
     $('budgets').hidden = card !== WELL;
+    $('staircase').hidden = $('spectrum').hidden = card !== WELL;
     reset(opening ? 0 : 220);
     seek(presets[card].still);
     localize();
