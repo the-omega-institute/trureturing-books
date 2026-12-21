@@ -532,6 +532,24 @@ If $s\le l$, all hinges vanish on the carrier. If $q<s$, take $q<t<s$. The unper
 
 For the unit atom at $s=2$ with weight $4$ on the band $[1,3]$, the exact budget is $2$ for every $q\ge2$ in the band. An atom-free endpoint above $l$ rules out every positive budget, including the case $s=r$ under the zero upper-ray assumption. At budget zero the general comparison above reduces to ordinary minimization of $R_g$. For example, if $g=0$, every threshold minimizes the unperturbed residual, including thresholds below $s$.
 
+#### Errors that preserve the reciprocal moment
+
+On any finite carrier $Q_*$ supported on $[c,\infty)$ with $0<c\le l$, take an integrable density $g$ and a budget $\rho\ge0$. Require the signed integrable error $e$ to satisfy
+$$
+\int \frac{e(w)}{w}\,dQ_*(w)=0,\qquad
+\int \frac{|e(w)|}{w}\,dQ_*(w)\le\rho .
+$$
+For $q,t\in[l,r]$, write $F_{q,t}(w)=(w-q)_+-(w-t)_+$. The difference between the perturbed residuals at $t$ and $q$ is the original gap minus $\int(e(w)/w)F_{q,t}(w)\,dQ_*(w)$. The sharp loss bound is
+$$
+\frac{\rho}{2}\left(\operatorname*{ess\,sup}_{Q_*}F_{q,t}
+                 -\operatorname*{ess\,inf}_{Q_*}F_{q,t}\right).
+$$
+Use zero for this bound when $Q_*=0$. Thus $q$ survives every permitted error exactly when every gap from $q$ covers the corresponding sharp loss bound. [Lean equivalence](https://github.com/the-omega-institute/trureturing/blob/012bccd47c12d641010df5dde85145225eeaef7e/D5/S3/Geometry/ProbabilityTransport/ReciprocalMomentRobustness.lean#L167)
+
+Subtract the midpoint of the two essential bounds from $F_{q,t}$. The pairing is invariant because the reciprocal moment of the error is zero, and the centered function is bounded in absolute value by half the essential oscillation. For sharpness, choose positive-measure sets near the upper and lower essential bounds. On the two sets use constant densities of opposite signs, with each reciprocal weight normalized to $\rho/2$. Each normalized density is integrable since the carrier is finite. As the levels approach the two essential bounds these errors approach the claimed loss. [Terence Tao, notes on the $L^1$–$L^\infty$ pairing](https://terrytao.wordpress.com/2009/01/09/245b-notes-3-lp-spaces/)
+
+For $Q_*=\delta_a$ with $a>0$, conservation forces $e(a)=0$. For $Q_*=\delta_1+\delta_3$, $q=1$ and $t=2$, the hinge difference has values $0$ and $1$. Taking $e(1)=-\rho/2$ and $e(3)=3\rho/2$ gives reciprocal moment zero and loss $\rho/2$. If $F_{q,t}$ is constant almost everywhere, the paired loss vanishes for every conserving error. The result uses conservation weighted by $1/w$. Conservation of $\int e(w)\,dQ_*(w)$ leaves a different comparison.
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.

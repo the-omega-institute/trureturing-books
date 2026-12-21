@@ -689,3 +689,56 @@ $$
 \frac{\pi}{4}+\left(\frac{u}{2}-\frac{s_3h}{\sqrt2}\right)d+o(d).
 $$
 For every $\nu>1$ one can choose a fixed $h>0$ small enough that this lies within the cap for either third sign. Omitting any directed real-factor corner therefore lowers the leading price. This proves eleven-address necessity in this interval. The replay evaluates the axial-endpoint test and the tilt of the two missing-corner signs on the finite-spin formulas.
+
+### Exact onset and saturation of the seven-address length price {#ou-rh-waist-one-join-exact-tilt}
+
+Keep the thin middle-axis mount, forward budget $2d$, and seven addresses $12,13,18,22,79,118,142$. For a fixed split in the fine regime let $g$ be the transverse gap at the matching waypoint sign, $\rho^2=d^2+g^2$, and $T$ the trace of the imaginary outer-product difference. Assume the span is sufficiently short, so $0<T<d/2$. For this split the least common tilt cap that allows the seven rows to fit budget $2d$ is
+$$
+\begin{cases}
+0,&g\le d-T,\\[2pt]
+\displaystyle\arctan(d/g)+\arcsin\!\left(
+\frac{\sqrt{2g^2-(d-T)^2}-(d-T)}{2\rho}\right),
+&d-T<g\le\sqrt{d^2+T^2}.
+\end{cases}
+$$
+For $g>\sqrt{d^2+T^2}$ the budget is infeasible for every common rotation.
+
+Write $\delta_{\mathrm{cal}}$ and $\delta_{\mathrm{sat}}$ for the unique fine splits solving $g=d-T$ and $g^2=d^2+T^2$ in the height-carrying-first order. The length-maximizing split is $\delta_{\mathrm{cal}}$ up to the onset cap $\eta_{\mathrm{on}}=\arctan(d/g(\delta_{\mathrm{cal}}))$. Between onset and saturation it is the unique split on the second branch whose required tilt equals the cap. From the saturation cap $\eta_{\mathrm{sat}}$ onward it is $\delta_{\mathrm{sat}}$. On the cubic-middle native schedule the two cap angles satisfy, in radians,
+$$
+\eta_{\mathrm{on}}=\frac{\pi}{4}+d+\frac{19}{2}d^2+o(d^2),
+\qquad
+\eta_{\mathrm{sat}}=\frac{\pi}{4}+\sqrt2\,d+
+\left(\frac5{\sqrt2}-1\right)d^2+o(d^2).
+$$
+
+The seven rows bound each coordinate magnitude by $d$ and impose $|X|+|Y|+|z+T|\le2d$ in the measured frame. A nonnegative $z$ implies $g\le d-T$ by the coordinate-cap inequality. Conversely, if $g\le d-T$, the true axial direction and a roll aligned with the transverse difference meet all the bounds. For $g>d-T$ a feasible projection is therefore $z=-x<0$ with $x\le d$. When $x\le g$, the least horizontal sum at the required squared norm is $d+\sqrt{g^2-x^2}$, provided the two horizontal caps can be met. Thus the test is
+$$
+\sqrt{g^2-x^2}+|T-x|\le d.
+$$
+This inequality includes the horizontal caps. For $0\le x\le T$ we have $x<g$ in the fine regime. The test is equivalent there to $g^2\le x^2+(d-T+x)^2$. The right side strictly increases with $x$. It yields the least negative-projection depth
+$$
+x_*=\frac{\sqrt{2g^2-(d-T)^2}-(d-T)}2
+$$
+whenever $d-T<g\le\sqrt{d^2+T^2}$. If $g>\sqrt{d^2+T^2}$ then $g>d$, so $x<g$ throughout the possible interval. For $T\le x\le d$ the squared upper bound is $x^2+(d+T-x)^2$, whose maximum on that interval is $d^2+T^2$. This proves infeasibility above saturation. Rotating the measured axis away from the transverse direction in its plane with the true axis gives projection $\rho\sin(\arctan(d/g)-\eta)$. The least cap reaching $-x_*$ therefore gives the displayed formula.
+
+Any route longer than the calibrated witness lies on the fine scale by the length Hessian. The opposite waypoint sign is excluded by the three coordinate caps. The length advantage of the height-carrying-first order relative to the other is of order $\alpha^3\epsilon^2$, greater than the calibrated loss of order $\alpha\epsilon^4$. In the surviving order length strictly decreases on the relevant split range, which is to the right of its length maximum. The gap satisfies $g'(\delta)=-2d+o(d)$ there. The triangle scalar is even in $\delta$ and $T'(\delta)=O(K^2|\delta|)$ with $K=-\log c$. The two scalar equations for $\delta_{\mathrm{cal}}$ and $\delta_{\mathrm{sat}}$ consequently have unique nearby roots. On the second branch the partial derivative of required tilt with respect to $g$ is $(1/\sqrt2-1/2+o(1))/d$, while that with respect to $T$ is $O(1/d)$. As a function of $\delta$ the required tilt is strictly decreasing. This proves the piecewise length-maximizing rule at finite span.
+
+For the angle coefficients let $C=\cos\alpha$, $B=\cos\beta$, $t=1-C^2$, and $c=C^2B$. The squared scalar part of the ordered return and its squared weighted axial coordinate are
+$$
+w_{\mathrm D}^2=\frac{(1+C)^2(1+B)}{4(1+c)},\qquad
+d^2=\frac{t^2(1-B^2)}{16(1-c^2)}.
+$$
+These follow from its endpoint-axis determinant and the product-Gram scalar formula. The balanced triangle has squared scalar $(1+\sqrt c)^2/[2(1+c)]$. Writing $k=1-B$, the difference $T_{\mathrm{bal}}$ between the latter scalar and $w_{\mathrm D}^2$ satisfies
+$$
+\frac{T_{\mathrm{bal}}}{d^2}
+=\frac4{2-k}\left(1+\frac{C^2 k}{t}\right)
+\left(1-\frac{2Ck}{t(1+\sqrt B)^2}\right)
+=2+\tfrac12\epsilon^2+o(\epsilon^2).
+$$
+Here $k/t\sim\epsilon^2/2$. The exact triangle radius formula gives
+$T(\delta)-T_{\mathrm{bal}}=(K^2/4)\delta^2(1+o(1))$. Since $d\sim K\epsilon/(4\sqrt2)$, this contributes $8\delta^2/\epsilon^2$ to the quotient $T/d^2$ at leading order. The native scale has $d/\epsilon^2\to1/2$, $\delta_{\mathrm{cal}}\sim\epsilon^2$, and $\delta_{\mathrm{sat}}\sim\epsilon^2/2$. Therefore
+$$
+\frac{T_{\mathrm{cal}}}{d^2}=2+17d+o(d),\qquad
+\frac{T_{\mathrm{sat}}}{d^2}=2+5d+o(d).
+$$
+At onset the angle is $\arctan(d/(d-T_{\mathrm{cal}}))$. At saturation it is $\arctan(d/\sqrt{d^2+T_{\mathrm{sat}}^2})+\arcsin(T_{\mathrm{sat}}/\sqrt{2d^2+T_{\mathrm{sat}}^2})$. Taylor expansion gives the two coefficients. The replay checks the scalar and determinant formulas, the intermediate threshold equation, and both angle coefficients with high-precision finite Spin.
