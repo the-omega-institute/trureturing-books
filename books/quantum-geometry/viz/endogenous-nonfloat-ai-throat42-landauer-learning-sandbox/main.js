@@ -26,6 +26,19 @@ function invertLearnAxis(actual, row2, g4, radOut) {
   return { g4: previous, radIn: radOut ^ actual ^ evalGate4(previous, row2) };
 }
 
+function auditAxis() {
+  let passed = 0;
+  for (let y = 0; y < 2; y++) for (let s = 0; s < 4; s++) {
+    for (let g = 0; g < 16; g++) for (let r = 0; r < 2; r++) {
+      const next = stepLearnAxis(y, s, g, r);
+      const back = invertLearnAxis(y, s, next.g4, next.radOut);
+      if (back.g4 === g && back.radIn === r) passed++;
+    }
+  }
+  return passed;
+}
+const bijection256 = auditAxis();
+
 function exchange(worldLaw12, x, brain12, radiation, reverse) {
   const actual = evalLgn12(worldLaw12, x);
   let brain = 0, packet = 0;
@@ -52,15 +65,53 @@ function invertClosedUniverse(worldLaw12 = LAW, u) {
 }
 const matches = u => 12 - pop(u.brain12 ^ LAW);
 const surprise = u => pop(evalLgn12(u.brain12, u.env3) ^ evalLgn12(LAW, u.env3));
-function trace(initial) {
+function trace(initial, clamp = false) {
   const path = [initial];
-  for (let i = 0; i < 16; i++) path.push(stepClosedUniverse(LAW, path.at(-1)));
+  for (let i = 0; i < 17; i++) {
+    const u = path.at(-1);
+    // External clamp overwrites the incoming packet. Only the closed rings invert.
+    path.push(stepClosedUniverse(LAW, clamp ? { ...u, rad48: u.rad48 | 7n } : u));
+  }
   return path;
 }
-const cold = trace(coldInit), hot = trace(hotInit);
+const cold = trace(coldInit), hot = trace(hotInit), clamped = trace(hotInit, true);
 const flips = cold.map((u, i) => i ? pop(u.brain12 ^ cold[i - 1].brain12) : 0);
+function rewind16(u) {
+  for (let i = 0; i < 16; i++) u = invertClosedUniverse(LAW, u);
+  return u;
+}
+const recoveredBits = u => 69 - Object.keys(coldInit).reduce((sum, key) => sum + pop(u[key] ^ coldInit[key]), 0);
+const reverse = rewind16(cold[16]);
+const recovered = recoveredBits(reverse);
 
 const eval6Lut = (word, address) => Number((word >> BigInt(address & 63)) & 1n);
+// Example weights for (38.55.1). Compile the truth tables once into 96 bytes.
+// L1 uses parity with a local pair interaction on lanes 1..5. L2 takes
+// parity of the other five lanes, so changing one hidden bit affects five outputs.
+const words = new BigUint64Array(12);
+const L1 = words.subarray(0, 6), L2 = words.subarray(6);
+for (let j = 0; j < 6; j++) for (let i = 0; i < 64; i++) {
+  const interaction = j > 0 && ((i >> (j - 1)) & 3) === 3;
+  L1[j] |= BigInt((pop(i) & 1) ^ Number(interaction)) << BigInt(i);
+  L2[j] |= BigInt(pop(i & ~(1 << j)) & 1) << BigInt(i);
+}
+const slice6 = (x36, j) => Number((x36 >> BigInt(6 * j)) & 63n);
+function propose(x36) {
+  let h6 = 0, delta6 = 0;
+  for (let j = 0; j < 6; j++) h6 |= eval6Lut(L1[j], slice6(x36, j)) << j;
+  for (let k = 0; k < 6; k++) delta6 |= eval6Lut(L2[k], h6) << k;
+  return { h6, delta6 };
+}
+// (38.53.3) on each two-bit mode. The inverse is R₄₂².
+const precess = u => axes.reduce((v, k) => v | ([1, 3, 2, 0][(u >> (2 * k)) & 3] << (2 * k)), 0);
+function couple(x36, u6) {
+  const { h6, delta6 } = propose(x36);
+  return { x36, h6, delta6, out6: precess(u6 ^ delta6) };
+}
+function uncouple(x36, out6) {
+  return { x36, u6: precess(precess(out6)) ^ propose(x36).delta6 };
+}
+
 const parity = ctx => pop(ctx & 15) & 1;
 function tree(ctx) {
   const left = evalGate4(6, ctx), right = evalGate4(6, ctx >> 2);
@@ -74,32 +125,41 @@ const scores = {
   lut: correct(i => eval6Lut(LUT, i)),
   full: range(64).filter(i => eval6Lut(REFERENCE, i) === (pop(i) & 1)).length,
 };
-const polarity = pair => [null, -1, 1, 0][pair & 3];
+// High bit b+, low bit b−. Only the doubly-active pair is punctured.
+const polarity = pair => (pair & 3) === 3 ? null : ((pair >> 1) & 1) - (pair & 1);
+const polarityLabel = pair => {
+  const w = polarity(pair);
+  return w === null ? '∅' : w > 0 ? '+1' : w < 0 ? '−1' : '0';
+};
+const affine = gate => (pop(gate & 15) & 1) === 0; // XOR of all four rows is the xy coefficient.
+const affineCount = contexts.filter(affine).length;
 
 const { kit, L, palette: P } = window.TRV;
 const { add, scale } = kit.v3;
 const $ = id => document.getElementById(id);
 const text = (id, value) => { $(id).textContent = value; };
 const stage = $('stage'), handle = $('stageHandle');
-const PRESETS = [...document.querySelectorAll('[data-preset]')].map(b => b.dataset.preset);
-const [MASS, LEARN, PARITY, BATH, INSPECT] = PRESETS;
-const lutBit = address => eval6Lut(REFERENCE, address);
+const MASS = 'exogenous-float-vs-endogenous-throat42-rest-mass';
+const LEARN = 'sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76';
+const PARITY = 'subfractal-6lut-sequence-cortex-system1-vs-system2';
+const BATH = 'thermal-death-radiation-bath-learning-blockade';
+const INSPECT = 'nonfloat-lgn-6lut-ternary-isomorphism-inspector';
 const rate = load => cognitiveProperTimeRate(12, load);
-const gateCount = system => system === 1 ? 1 : 3;
+const gateCount = system => system === 2 ? 3 : 1;
 const config = {
   [MASS]: {
-    max: 3, still: 3, speed: 0.6, control: ['活跃层数', 'Active layers'],
-    title: ['参数静质量', 'Parameter rest mass'], caption: ['外置显存不压低空间，喉口内每层都占一份预算。', 'Only layers inside throat 42 slow the local clock.'],
-    note: ['外部显存控制左侧头像。右侧每层含逻辑门和一张 6-LUT，三位空间的八个白点围住下沉的网面。', 'External VRAM drives the left avatar. On the right each layer adds gates and a 6-LUT. Eight white points mark the 3-bit space around the well.'],
+    max: 3, still: 3, speed: 0.6, control: ['活跃内部门数', 'Active internal gates'],
+    title: ['参数静质量', 'Parameter rest mass'], caption: ['每步基础开销为 1，每个活跃内部门再用 1。', 'Each step costs 1 plus 1 per active internal gate.'],
+    note: ['左侧外置显存不占内部预算。右侧每环代表一个活跃门。两层异或树共用三个门。', 'External VRAM costs zero internal units. Each ring on the right represents one active gate. A two-layer XOR tree uses three gates.'],
     trend: ['局部帧率', 'Local frame rate'], series: [range(4).map(rate), range(4).map(() => rate(0))],
     legend: [['cy', '内生', 'Internal'], ['mg', '外置', 'External'], ['vi', '空间', 'Space']],
   },
   [LEARN]: {
-    max: 16, still: 6, speed: 1.3, control: ['拍数', 'Tick'],
-    title: ['喉口 42 · 可逆学习', 'Throat 42 · Reversible learning'], caption: ['三组门逐位学会 XOR、NAND 和 OR。', 'Three gates learn XOR, NAND and OR one bit at a time.'],
-    note: ['第六拍学完，六个热比特留在环上。随后十拍不再放热。倒转十六拍，皮层和辐射环一同复原。', 'By tick six the ring holds six heat bits. The next ten ticks add none. Reversing all sixteen ticks restores the cortex and ring.'],
-    trend: ['翻转与环内热比特', 'Flips and heat bits'], series: [flips, cold.map(u => pop(u.rad48))],
-    legend: [['cy', '吻合', 'Match'], ['mg', '误差与热', 'Error / heat'], ['vi', '喉口', 'Throat']],
+    max: 17, still: 6, speed: 1.3, control: ['拍数', 'Tick'],
+    title: ['喉口 42 · 可逆学习', 'Throat 42 · Reversible learning'], caption: ['第 6 至 16 拍保持 0xE76，第 17 拍回绕。', '0xE76 holds from ticks 6 to 16. The ring wraps at tick 17.'],
+    note: ['第 16 拍，R₄₈ 为 0x140CA，置位权重为 6。倒转 16 拍可核对全部 69 位。', 'At tick 16, R₄₈ stores 0x140CA with Hamming weight 6. Rewind 16 steps to check all 69 bits.'],
+    trend: ['翻转与环内置位', 'Flips and stored ones'], series: [flips, cold.map(u => pop(u.rad48))],
+    legend: [['cy', '吻合', 'Match'], ['mg', '误差或置位', 'Mismatch or set bit'], ['vi', '喉口', 'Throat']],
   },
   [PARITY]: {
     max: 15, still: 11, speed: 2, control: ['四步输入', 'Context'],
@@ -109,21 +169,24 @@ const config = {
     legend: [['cy', '输出 1', 'Bit 1'], ['vi', '输出 0', 'Bit 0'], ['mg', '单门误差', 'Single miss']],
   },
   [BATH]: {
-    max: 16, still: 8, speed: 1.3, control: ['拍数', 'Tick'],
-    title: ['热浴反作用', 'Thermal back-action'], caption: ['同一条规律，两种初始辐射环。', 'One law, two starting radiation rings.'],
-    note: ['热浴使 G₁₂ 在第 4 拍达到 0x189 = ¬0xE76。第 4 至 16 拍保持不变，第 8 拍与冷浴逐位相反。', 'In the hot bath G₁₂ reaches 0x189 = ¬0xE76 at tick 4. It stays there through tick 16. At tick 8 the two cortices differ in every bit.'],
+    max: 17, still: 8, speed: 1.3, control: ['拍数', 'Tick'],
+    title: ['辐射环与恒定输入', 'Ring and clamped input'], caption: ['左侧为冷环，右侧为全 1 初态或外部钳位。', 'Cold ring on the left. All ones or a clamp on the right.'],
+    note: ['全 1 环使皮层在第 4 至 16 拍保持 0x189。第 17 拍回流的 0 改写门表，恒定输入 1 则钉住错误行。', 'An all-ones ring holds 0x189 at ticks 4–16. Returning zeros change it at tick 17. Clamping the input to 1 pins each wrong row.'],
     trend: ['吻合位数', 'Matching bits'], series: [cold.map(matches), hot.map(matches)],
-    legend: [['cy', '吻合', 'Match'], ['mg', '误差与热', 'Error / heat'], ['vi', '喉口', 'Throat']],
+    legend: [['cy', '吻合', 'Match'], ['mg', '误差或置位', 'Mismatch or set bit'], ['vi', '喉口', 'Throat']],
   },
   [INSPECT]: {
-    max: 63, still: 42, speed: 6, control: ['六位地址', 'Address'],
-    title: ['门、查表与三值', 'Gates, lookup and polarity'], caption: ['三张四位表和一张六十四位表都按地址取位。', 'The three gates and the 64-bit table each select one row.'],
-    note: ['低三位驱动逻辑门，六位一起查表。低两位去掉 00，留下负、正、零三种极性。', 'The gates use three low bits and the table uses all six. Removing 00 from the low pair leaves negative, positive and neutral.'],
-    trend: ['64 位真值表', '64-bit truth table'], series: [range(64).map(i => lutBit(i))],
-    legend: [['cy', '位 1', 'Bit 1'], ['vi', '位 0', 'Bit 0'], ['mg', '去掉 00', 'Omit 00']],
+    max: 63, still: 42, speed: 6, control: ['帧值', 'Frame value'],
+    title: ['双层 6-LUT · 96 字节', 'Two-layer 6-LUT · 96 bytes'],
+    caption: ['保留六帧，按帧查表，再用六位隐向量查第二层。', 'Six frames address layer 1. All six hidden bits address layer 2.'],
+    note: ['每轴 8 张仿射表与 8 张非线性表。三值权重为 b₊ − b₋，剔除 11。', 'Each axis has 8 affine and 8 nonlinear tables. Ternary weight is b₊ − b₋. The pair 11 is excluded.'],
+    trend: ['第一层真值表', 'Layer 1 truth table'], series: [range(64).map(i => eval6Lut(L1[0], i))],
+    legend: [['cy', '位 1', 'Bit 1'], ['vi', '位 0', 'Bit 0'], ['mg', '剔除 11', 'Exclude 11']],
   },
 };
-const state = { card: MASS, n: 0, system: 2, u: coldInit, bath: hotInit };
+const initialContext = 0xDE57A132An;
+const state = { card: MASS, n: 0, system: 2, u: coldInit, bath: hotInit, mode: 'hot',
+  x36: initialContext, slice: 0, u6: 42, gates: LAW, axis: 0, bijection256 };
 const camera = [-0.26, 0.78, 1];
 const tau = 2 * Math.PI;
 const bead = (key, p, color, r) => sc.bead(p, { key, color, r });
@@ -143,7 +206,7 @@ function frame() {
   const basis = axes.map(i => sc.p(axes.map(j => +(i === j))));
   const paired = state.card === MASS || state.card === BATH;
   const height = bottom - top;
-  const size = Math.max(1, Math.min(sc.W * (paired ? 0.233 : 0.448), height * 0.51));
+  const size = Math.max(1, Math.min(sc.W * (paired ? 0.233 : 0.448), height * (state.card === INSPECT ? 0.55 : 0.51)));
   const radius = size * sc.cam.zoom / sc.unit;
   const model = fraction => {
     const center = basis.map(([x, y]) => ((x - sc.cx) * (fraction * sc.W - sc.cx)
@@ -198,7 +261,7 @@ function cortex(key, at, u, px, phase) {
   const slot = i => at(circle(tau * (i - 3 * phase) / 48, 0.93, 0.045));
   for (let i = 0; i < 48; i++) {
     const live = (u.rad48 >> BigInt(i)) & 1n;
-    bead(key + (live ? '-heat-' : '-slot-') + i, slot(i), live ? P.magenta : P.dim,
+    bead(key + '-slot-' + i, slot(i), live ? P.magenta : P.dim,
       Math.max(1.5, px * (live ? 0.046 : 0.017)));
   }
   for (let i = 0; i < 12; i++) {
@@ -216,7 +279,7 @@ function drawLearning({ model, px }) {
   const at = model(0.5), phase = clock.t - state.n;
   const slot = cortex('cold', at, state.u, px, phase);
   // The same interpolation runs backwards when the clock is scrubbed.
-  const packet = state.n < 16 ? Number(cold[state.n + 1].rad48 >> 45n) : 0;
+  const packet = state.n < 17 ? Number(cold[state.n + 1].rad48 >> 45n) : 0;
   for (const k of axes) if ((packet >> k) & 1) {
     const target = slot(k), origin = at([0, 0, 0]);
     const point = t => add(add(scale(origin, 1 - t), scale(target, t)), [0, 0, 0.6 * Math.sin(Math.PI * t) * px / sc.unit]);
@@ -228,9 +291,9 @@ function drawLearning({ model, px }) {
 
 function drawBath({ model, px }) {
   cortex('cold', model(0.25), state.u, px, clock.t - state.n);
-  const at = model(0.75);
-  cortex('hot', at, state.bath, px, clock.t - state.n);
-  return at(circle(tau * state.n / 17, 0.75, 0.08));
+  const right = state.mode !== 'cold', at = model(right ? 0.75 : 0.25);
+  cortex('hot', model(0.75), state.bath, px, clock.t - state.n);
+  return at(circle(tau * state.n / 18, 0.75, 0.08));
 }
 
 function lookup(at, address, px, word) {
@@ -265,27 +328,35 @@ function drawParity({ model, px }) {
   });
   const single = state.system === 1;
   bead('output', root, tone(out), px * 0.12);
-  sc.ring(single ? mid[0] : root, { normal: [0, 0, 1], r: px * 0.2, color: single && left !== out ? P.magenta : P.sigma });
-  return lookup(p => center(add([0.52, 0, 0], scale(p, 0.67))), ctx, px * 0.67, LUT);
+  const selected = lookup(p => center(add([0.52, 0, 0], scale(p, 0.67))), ctx, px * 0.67, LUT);
+  if (state.system !== 3) sc.ring(single ? mid[0] : root, { normal: [0, 0, 1], r: px * 0.2, color: single && left !== out ? P.magenta : P.sigma });
+  return selected;
 }
 
 function drawInspector({ model, px }) {
   const at = model(0.5), x = state.n & 7;
-  const selected = lookup(p => at(add([0.32, 0.12, 0.12], scale(p, 0.91))), state.n, px * 0.91, REFERENCE);
+  const { h6, delta6 } = state.proposal;
+  const selected = lookup(p => at(add([0.34, 0.26, 0.14], scale(p, 0.82))), state.n, px * 0.82, L1[state.slice]);
+  // Two banks of six neurons. Every layer-2 address is the complete first bank.
+  const bank = (j, layer) => at([(j - 2.5) * 0.20 + 0.28, -0.25 - layer * 0.22, 0.14 - layer * 0.08]);
+  for (let j = 0; j < 6; j++) {
+    const p = bank(j, 0), q = bank(j, 1);
+    bead('hidden-' + j, p, tone((h6 >> j) & 1), px * 0.059);
+    bead('proposal-' + j, q, tone((delta6 >> j) & 1), px * 0.059);
+    if (j === state.slice) sc.line([selected, p], { color: P.amber, width: 2 });
+    for (let k = 0; k < 6; k++) sc.line([p, bank(k, 1)], { color: P.sigma, width: 1, alpha: 0.32 });
+  }
   for (const k of axes) {
     const row = rowAxis(x, k);
     for (const i of range(4)) {
       const p = at([-0.87 + 0.19 * k, (i - 1.5) * 0.21, i * 0.14 - 0.19]);
-      bead('gate-' + k + '-' + i, p, tone(evalGate4(LAW >> (4 * k), i)), px * 0.066);
-      if (i === row) {
-        sc.ring(p, { normal: [0, 0, 1], color: P.sigma, r: px * 0.092 });
-        sc.line([p, selected], { color: P.sigma, width: 1, alpha: 0.62 });
-      }
+      bead('gate-' + k + '-' + i, p, tone(evalGate4(state.gates >> (4 * k), i)), px * 0.066);
+      if (i === row) sc.ring(p, { normal: [0, 0, 1], color: k === state.axis ? P.amber : P.sigma, r: px * 0.092 });
     }
   }
   for (const i of range(4)) {
     const p = at([(i - 1.5) * 0.32, -0.63, -0.38 + 0.13 * (polarity(i) ?? 0)]);
-    if (i) bead('pole-' + i, p, tone(i === 2), px * 0.08);
+    if (polarity(i) !== null) bead('pole-' + i, p, i === 0 ? P.sigma : tone(i === 2), px * 0.08);
     else sc.ring(p, { normal: [0, 0, 1], color: P.magenta, r: px * 0.07 });
     if (i === (state.n & 3)) sc.ring(p, { normal: [0, 0, 1], color: P.sigma, r: px * 0.11 });
   }
@@ -309,6 +380,9 @@ function show(result, rows) {
 function readouts() {
   const { n, u, bath, card, system } = state;
   const cfg = config[card];
+  for (const b of $('stops').querySelectorAll('[data-tick]')) {
+    b.setAttribute('aria-pressed', n === Number(b.dataset.tick) && (!b.dataset.mode || b.dataset.mode === state.mode));
+  }
   text('tickOut', n);
   text('trendValue', cfg.series.map(v => v[n]).join(' / '));
   for (const id of ['tick', 'timeline']) $(id).value = n;
@@ -317,55 +391,84 @@ function readouts() {
   const ratio = v => v + ' / 16';
   if (card === MASS) {
     const a = 2 ** 54, b = -a, c = 1;
-    show('VRAM · ' + rate(0) + '     |     42 · ' + rate(n), [
+    show('VRAM · ' + rate(0) + '     |     N_active = ' + n + ' · ⌊12 / (1 + ' + n + ')⌋ = ' + rate(n), [
       ['load', L('内生帧率', 'Internal frame rate'), '12 / ' + (1 + n) + ' = ' + rate(n)],
       ['external', L('外置负载', 'Off-universe VRAM · internal load'), 0],
-      ['mass', L('活跃参数位', 'Active parameter bits'), n + ' × (12 + 64) = ' + n * 76],
+      ['mass', L('每步开销 · 基础 + 活跃门数', 'Step cost · base + active gates'), '1 + ' + n + ' × 1'],
       ['round', L('浮点舍入损失', 'Floating-point rounding loss'), '(a + b) + 1 = ' + ((a + b) + c) + '   ·   a + (b + 1) = ' + (a + (b + c))],
       ['terms', L('外置输入', 'External inputs'), 'a = 2⁵⁴   ·   b = −a'],
     ]);
   } else if (card === LEARN) {
     const emitted = n ? pop(u.rad48 >> 45n) : 0;
-    const heat = pop(u.rad48);
-    show('t = ' + n + '   ·   ' + hex(u.brain12) + '   ·   ' + L(heat + ' 个热比特', heat + (heat === 1 ? ' heat bit' : ' heat bits')), [
-      ['brain', L('皮层与规律', 'Cortex and law'), hex(u.brain12) + ' → ' + hex(LAW)],
+    const weight = pop(u.rad48);
+    const bits = L('R₄₈ 置位权重', 'R₄₈ Hamming weight') + ' = ' + weight;
+    const law = n === 17 ? hex(cold[16].brain12) + ' → ' : '';
+    const registers = [u.env3, u.past3, u.now3, hex(u.brain12), u.rad48].join(',');
+    const result = state.rewound ? '16 ↶ (' + registers + ') · ' + recoveredBits(u) + '/69' :
+      'T' + n + ' · ' + law + hex(u.brain12) + ' · ' + hex(u.rad48, 1) + '\n' + bits;
+    show(result, [
+      ['brain', L('皮层与规律', 'Cortex and law'), hex(u.brain12) + ' / ' + hex(LAW)],
       ['flips', L('本拍翻转', 'Flips this tick'), flips[n]],
-      ['rate', L('认知固有时率', 'Cognitive proper-time rate'), rate(flips[n])],
-      ['errors', L('本拍惊奇与新增热', 'Surprise and new heat this tick'), (n ? surprise(cold[n - 1]) : 0) + ' / ' + emitted],
-      ['rad', L('辐射环', 'Radiation ring'), hex(u.rad48, 12)],
+      ['rate', L('刷新率', 'Refresh rate'), rate(flips[n])],
+      ['errors', L('本拍惊奇与出射置位', 'Surprise and outgoing ones'), (n ? surprise(cold[n - 1]) : 0) + ' / ' + emitted],
+      ['rad', L('R₄₈ 存储比特', 'R₄₈ stored bits'), hex(u.rad48, 1)],
+      ['weight', L('置位权重', 'Hamming weight'), weight],
       ['registers', L('环境、过去、现在', 'Environment, past, now'), [u.env3, u.past3, u.now3].map(v => binary(v, 3)).join(' · ')],
+      ['bijection256', L('单轴双射', 'Single-axis bijection'), bijection256 + '/256'],
+      ['recovered', L('16 拍逆演复原位数', 'Bits recovered in 16 inverse steps'), recovered + '/69'],
     ]);
   } else if (card === BATH) {
-    show(hex(u.brain12) + '    |    ' + hex(bath.brain12) + ' · ' + matches(bath) + '/12', [
-      ['hot', L('热浴皮层', 'Hot cortex'), hex(bath.brain12)],
+    const clamp = state.mode === 'clamp';
+    const title = clamp ? 'rᵢₙ=1' : L('全 1', 'All ones');
+    const detail = clamp ? '(¬y, 1) → (¬y, 0)' : 'R₄₈ ' + hex(u.rad48, 1) + ' | ' + hex(bath.rad48, 1);
+    show('T' + n + ' · ' + L('冷', 'Cold') + ' ' + hex(u.brain12) + ' | ' + title + ' ' + hex(bath.brain12) + ' · ' + matches(bath) + '/12\n' + detail, [
+      ['hot', title + L(' · 皮层', ' · cortex'), hex(bath.brain12)],
       ['arrival', L('初始至第 4 拍', 'Ticks 0–4'), hot.slice(0, 5).map(v => hex(v.brain12)).join(' → ')],
       ['hold', L('第 4 至 16 拍不变', 'Unchanged at ticks 4–16'), hex(hot[4].brain12)],
-      ['wrap', L('第 17 拍回流', 'Tick 17 wraparound'), hex(hot[16].brain12) + ' → ' + hex(stepClosedUniverse(LAW, hot[16]).brain12)],
-      ['match', L('冷、热吻合位数', 'Cold and hot matches'), matches(u) + '/12   ·   ' + matches(bath) + '/12'],
-      ['coldRad', L('冷环从零开始', 'Cold ring from zero'), hex(u.rad48, 12)],
-      ['hotRad', L('热环从全一开始', 'Hot ring from all ones'), hex(bath.rad48, 12)],
+      ['wrap', L('第 17 拍 · 全 1 环', 'Tick 17 · all-ones ring'), hex(hot[16].brain12) + ' → ' + hex(hot[17].brain12)],
+      ['match', L('左右吻合位数', 'Left and right matches'), matches(u) + '/12   ·   ' + matches(bath) + '/12'],
+      ['coldRad', L('冷环存储比特', 'Cold ring stored bits'), hex(u.rad48, 1)],
+      ['hotRad', title + L(' · 存储比特', ' · stored bits'), hex(bath.rad48, 1)],
       ['complement', L('目标的反码', 'Complement of law'), '¬' + hex(LAW) + ' = ' + hex((~LAW) & 4095)],
+      ['clampRule', L('外部钳位', 'External clamp'), '(¬y, 1) → (¬y, 0)'],
     ]);
   } else if (card === PARITY) {
     const { left, right, out } = tree(n);
-    show(binary(n, 4) + ' · S' + system + ' = ' + (system === 1 ? left : out) + ' · LUT ' + eval6Lut(LUT, n) + ' · τ = ' + rate(gateCount(system)), [
+    const name = system === 3 ? '6-LUT' : 'S' + system;
+    const prediction = system === 3 ? eval6Lut(LUT, n) : system === 1 ? left : out;
+    show(binary(n, 4) + ' · ' + name + ' = ' + prediction + ' · π₄ = ' + parity(n) + ' · τ = ' + rate(gateCount(system)), [
       ['rate', L('固有时率', 'Proper-time rate'), '12 / ' + (1 + gateCount(system)) + ' = ' + rate(gateCount(system))],
       ['single', L('全对的单门数', 'Single gates solving all contexts'), ratio(scores.single)],
       ['prediction', L('单门预测与实际奇偶', 'Single XOR and actual parity'), left + ' / ' + parity(n)],
       ['tree', L('两层异或正确数', 'Two-layer XOR hits'), ratio(scores.tree)],
-      ['levels', 'L₋₁ → L₋₂ · XOR (6, 6, 6)', left + ' ⊕ ' + right + ' = ' + out],
+      ['levels', 'L₋₂ → L₋₁ · XOR (6, 6, 6)', left + ' ⊕ ' + right + ' = ' + out],
       ['lut', 'π₄ · 0…15 · ' + hex(LUT), ratio(scores.lut)],
       ['full', 'π₆ · 0…63 · ' + hex(REFERENCE), scores.full + ' / 64'],
     ]);
   } else {
-    const pole = polarity(n);
-    const sign = pole === null ? '∅' : pole === 1 ? '+1' : String(pole);
-    show(binary(n, 6) + ' → ' + lutBit(n) + '   ·   ' + binary(n & 3, 2) + ' → ' + sign, [
-      ['output', '4 + 4 + 4 = 12 bit', binary(n & 7, 3) + ' → ' + binary(evalLgn12(LAW, n & 7), 3)],
-      ...axes.map(k => ['gate' + k, ['XOR', 'NAND', 'OR'][k] + ' · 00 01 10 11', range(4).map(i =>
-        (i === rowAxis(n, k) ? '[' : '') + evalGate4(LAW >> (4 * k), i) + (i === rowAxis(n, k) ? ']' : '')).join(' ')]),
-      ['lookup', 'π₆ · ' + hex(REFERENCE) + ' · ' + scores.full + '/64', '(LUT >> ' + n + ') & 1 = ' + lutBit(n)],
-      ['pole', '(2 × 2) − 1 = 3', '01 → −1 · 10 → +1 · 11 → 0'],
+    const { x36, slice, u6, gates, axis, proposal, restored } = state;
+    const { h6, delta6, out6 } = proposal;
+    const gateClass = g => affine(g) ? L('仿射', 'affine') : L('非线性', 'nonlinear');
+    const pair = binary(n & 3, 2) + ' → ' + polarityLabel(n);
+    $('slice').value = slice;
+    $('throat').value = u6;
+    $('axis').selectedIndex = axis;
+    $('gateCode').value = (gates >> (4 * axis)) & 15;
+    for (const b of $('pairs').children) b.setAttribute('aria-pressed', +b.dataset.pair === (n & 3));
+    show('x₃₆ ' + hex(x36, 9) + ' → h₆ ' + binary(h6, 6) + ' → Δ₆ ' + binary(delta6, 6) +
+      '\nu₆ ' + u6 + ' → u′₆ ' + out6 + ' ↶ ' + restored.u6 + ' · ' + gateClass(gates >> (4 * axis)) + ' · ' + pair, [
+      ['context', L('保留上下文 · 36 位', 'Retained context · 36 bits'), hex(x36, 9)],
+      ['frames', 'c₅ … c₀', binary(x36, 36).match(/.{6}/g).join(' ')],
+      ['lookup', 'L₁[' + slice + '] · ' + hex(L1[slice], 16), '(LUT >> ' + n + ') & 1 = ' + eval6Lut(L1[slice], n)],
+      ['hidden', 'h₆ → Δ₆ · L₂[' + slice + '] = ' + hex(L2[slice], 16), binary(h6, 6) + ' → ' + binary(delta6, 6)],
+      ['forward', 'R₄₂(u₆ ⊕ Δ₆)', binary(u6, 6) + ' → ' + binary(out6, 6)],
+      ['restored', 'x₃₆ · R₄₂²(u′₆) ⊕ Δ₆', hex(restored.x36, 9) + ' · ' + binary(restored.u6, 6)],
+      ['footprint', '12 × 64 = 768 bit', words.byteLength + ' B'],
+      ['classifier', L('每轴 · F₂ 仿射 / 非线性', 'Per axis · F₂-affine / nonlinear'), affineCount + ' / ' + (16 - affineCount)],
+      ['output', '4 + 4 + 4 = 12 bit · ' + hex(gates), binary(n & 7, 3) + ' → ' + binary(evalLgn12(gates, n & 7), 3)],
+      ...axes.map(k => ['gate' + k, 'XYZ'[k] + ' · ' + gateClass(gates >> (4 * k)) + ' · 00 01 10 11', range(4).map(i =>
+        (i === rowAxis(n, k) ? '[' : '') + evalGate4(gates >> (4 * k), i) + (i === rowAxis(n, k) ? ']' : '')).join(' ')]),
+      ['pole', '(2 × 2) − 1 = 3 · b₊ − b₋', pair],
     ]);
   }
 }
@@ -384,12 +487,9 @@ function trend() {
   g.dot(state.n, series[0][state.n], P.amber, 4);
 }
 
-let inView = true;
 const paint = kit.painter(() => {
   trend();
-  const rect = stage.getBoundingClientRect();
-  if (!inView || !rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
-      rect.right <= 0 || rect.left >= innerWidth) return;
+  // A renderer that finished compiling offscreen needs its final end() to park.
   sc.begin();
   const bounds = frame();
   const anchor = scenes[state.card](bounds);
@@ -400,41 +500,44 @@ const paint = kit.painter(() => {
   handle.style.top = y + 'px';
   handle.hidden = TRV.still || y < bounds.top + 15 || y > bounds.bottom - 15 || x < 16 || x > sc.W - 16;
 }, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
-// kit.cards and kit.chips call refresh on release. Use the guarded painter
-// without setting kit.solid's flag that forces a parked renderer awake.
+// Let kit.solid own visibility. Avoid forcing a new context for an offscreen edit.
 sc.refresh = paint;
-if (window.IntersectionObserver) {
-  new IntersectionObserver(entries => {
-    inView = entries.at(-1).isIntersecting;
-    if (inView) paint();
-  }).observe(stage);
-} else {
-  window.addEventListener('scroll', paint, { passive: true });
-}
 
 function moveTo(n) {
+  state.rewound = false;
   if (state.card === LEARN || state.card === BATH) {
     const step = n < state.n ? invertClosedUniverse : stepClosedUniverse;
-    for (let i = 0; i < Math.abs(n - state.n); i++) {
-      state.u = step(LAW, state.u);
-      state.bath = step(LAW, state.bath);
-    }
+    for (let i = 0; i < Math.abs(n - state.n); i++) state.u = step(LAW, state.u);
+    state.bath = (state.mode === 'clamp' ? clamped : hot)[n];
+  } else if (state.card === INSPECT) {
+    const shift = BigInt(6 * state.slice);
+    state.x36 = (state.x36 & ~(63n << shift)) | (BigInt(n) << shift);
+    state.proposal = couple(state.x36, state.u6);
+    state.restored = uncouple(state.proposal.x36, state.proposal.out6);
   }
   state.n = n;
   readouts();
 }
 const clock = kit.clock({
-  play: $('play'), label: $('tau'), max: config[MASS].max, step: 1,
+  play: $('play'), label: $('tau'), max: config[MASS].max, step: 1, keys: false,
   format: (t, max) => Math.floor(t) + ' <small>/ ' + max + '</small>',
-  onChange(t) {
-    if (state.n !== Math.floor(t)) moveTo(Math.floor(t));
+  onChange(t, c) {
+    const n = Math.floor(t);
+    if (!c.playing && t !== n) c.set(n, true);
+    if (state.n !== n) moveTo(n);
     paint();
   },
 });
 function seek(n) {
   clock.pause();
-  clock.set(n);
+  clock.set(Math.round(n), true);
+  moveTo(clock.t);
+  paint();
 }
+function syncTitles() {
+  for (const el of document.querySelectorAll('button[aria-label]')) el.title = el.getAttribute('aria-label');
+}
+document.addEventListener('DOMContentLoaded', syncTitles, { once: true });
 function localize() {
   const cfg = config[state.card];
   text('stageTitle', L(...cfg.title));
@@ -443,19 +546,25 @@ function localize() {
   text('controlName', L(...cfg.control));
   $('legend').innerHTML = cfg.legend.map(([c, zh, en]) =>
     '<span><i class="sw ' + c + ' box"></i>' + L(zh, en) + '</span>').join('');
-  for (const el of document.querySelectorAll('button[aria-label]')) el.title = el.getAttribute('aria-label');
+  syncTitles();
+  text('auditAxis', bijection256 + '/256');
   readouts();
   paint();
 }
+const groups = { [MASS]: 'loadChoices', [LEARN]: 'learnChoices', [PARITY]: 'systemChoices',
+  [BATH]: 'bathChoices', [INSPECT]: 'inspectorChoices' };
 let opening = true;
 const cards = kit.cards($('presets'), {
-  presets: config, notes: Object.fromEntries(PRESETS.map(id => [id, config[id].note])),
+  presets: config, notes: Object.fromEntries(Object.entries(config).map(([id, cfg]) => [id, cfg.note])),
   noteEl: $('presetNote'), tour: $('tour'),
   onPick(id) {
     clock.pause();
-    Object.assign(state, { card: id, n: 0, u: coldInit, bath: hotInit });
+    Object.assign(state, { card: id, n: 0, u: coldInit, bath: hotInit, mode: 'hot',
+      slice: 0, x36: initialContext, u6: 42, gates: LAW, axis: 0 });
     const cfg = config[id], play = !TRV.still && (!opening || TRV.figure);
-    $('systemChoices').hidden = id !== PARITY;
+    for (const group of $('stops').children) group.hidden = group.id !== groups[id];
+    if (id === INSPECT) selectSlice(0);
+    if (id === BATH) cfg.series[1] = hot.map(matches);
     for (const slider of [$('tick'), $('timeline')]) slider.max = cfg.max;
     handle.setAttribute('aria-valuemax', cfg.max);
     clock.rate = cfg.speed;
@@ -472,15 +581,57 @@ const cards = kit.cards($('presets'), {
   },
 });
 for (const id of ['tick', 'timeline']) $(id).addEventListener('input', e => seek(Number(e.target.value)));
-$('step').addEventListener('click', () => clock.stepBy(1));
+$('step').addEventListener('click', () => seek(state.n + 1));
+kit.keys({ ' ': clock.toggle, ArrowRight: () => seek(state.n + 1), ArrowLeft: () => seek(state.n - 1),
+  Home: () => seek(0), End: () => seek(clock.max) });
 $('rew').addEventListener('click', () => seek(0));
 $('resetView').addEventListener('click', () => sc.view(camera, 220));
 const systems = kit.chips($('systemChoices'), 'system', value => {
   state.system = Number(value);
   seek(state.n);
-  readouts();
 });
 systems.set(state.system, true);
+
+function selectSlice(j) {
+  state.slice = j;
+  config[INSPECT].series[0] = range(64).map(i => eval6Lut(L1[j], i));
+}
+for (const [id, count] of [['slice', 6], ['throat', 64], ['gateCode', 16]]) {
+  for (const i of range(count)) $(id).add(new Option(String(i), String(i)));
+}
+$('slice').addEventListener('change', () => {
+  selectSlice(Number($('slice').value));
+  seek(slice6(state.x36, state.slice));
+});
+$('throat').addEventListener('change', () => { state.u6 = Number($('throat').value); seek(state.n); });
+$('axis').addEventListener('change', () => { state.axis = $('axis').selectedIndex; seek(state.n); });
+$('gateCode').addEventListener('change', () => {
+  const shift = 4 * state.axis;
+  state.gates = (state.gates & ~(15 << shift)) | (Number($('gateCode').value) << shift);
+  seek(state.n);
+});
+for (const pair of range(4)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.dataset.pair = pair;
+  b.textContent = binary(pair, 2) + ' → ' + polarityLabel(pair);
+  b.addEventListener('click', () => seek((state.n & ~3) | pair));
+  $('pairs').append(b);
+}
+for (const b of $('stops').querySelectorAll('[data-tick]')) b.addEventListener('click', () => {
+  if (b.dataset.mode) {
+    state.mode = b.dataset.mode;
+    config[BATH].series[1] = (state.mode === 'clamp' ? clamped : hot).map(matches);
+  }
+  seek(Number(b.dataset.tick));
+});
+$('inverse').addEventListener('click', () => {
+  seek(16);
+  seek(0);
+  state.rewound = true;
+  readouts();
+});
 
 let drag;
 handle.addEventListener('pointerdown', e => {
@@ -500,7 +651,7 @@ handle.addEventListener('pointermove', e => {
   }
   const delta = drag.axis === 'x' ? dx : dy;
   const value = drag.n + delta * clock.max / span;
-  seek(state.card === LEARN || state.card === BATH ? value : Math.round(value));
+  seek(value);
 });
 handle.addEventListener('lostpointercapture', () => { drag = null; });
 handle.addEventListener('keydown', e => {
@@ -539,11 +690,9 @@ window.TRV_THUMB = async () => {
 };
 window.ENDOGENOUS42_DEBUG = Object.freeze({
   evalGate4, rowAxis, evalLgn12, stepLearnAxis, invertLearnAxis, stepClosedUniverse, invertClosedUniverse,
-  cognitiveProperTimeRate, tree, eval6Lut, LUT, REFERENCE, polarity,
+  cognitiveProperTimeRate, tree, eval6Lut, LUT, REFERENCE, polarity, affine, couple, uncouple, precess,
   get state() { return structuredClone({ ...state, t: clock.t, playing: clock.playing }); },
   get audit() {
-    let reverse = cold[16];
-    for (let i = 0; i < 16; i++) reverse = invertClosedUniverse(LAW, reverse);
-    return structuredClone({ cold, hot, flips, scores, reverse });
+    return structuredClone({ cold, hot, clamped, flips, scores, reverse, recovered, bijection256, L1, L2 });
   },
 });

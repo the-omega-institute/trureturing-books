@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { session, settle, stageFirstChecks, openStill, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
+import { session, settle as settleFrame, until, stageFirstChecks, openStill, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
 
 const T = await session();
 const BOOK = 'quantum-geometry';
@@ -16,46 +16,78 @@ const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, 
   JSON.stringify(actual, (_, v) => typeof v === 'bigint' ? v.toString() : v) + ' expected ' +
   JSON.stringify(expected, (_, v) => typeof v === 'bigint' ? v.toString() : v));
 
-// A full lab can scroll past the stage to the deck. A figure hides that deck.
-const lab = await T.open(BOOK, ID, '?lang=en&embed=1', { viewport: { width: 334, height: 500 } });
-await settle(lab);
-const preset = lab.locator('#presets [data-preset]').last();
-const stageVisibility = visible => lab.evaluate(visible => new Promise(resolve => {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting !== visible) return;
-    observer.disconnect();
-    resolve();
+const timeout = 30000;
+async function bounded(task, label) {
+  let timer;
+  try {
+    return await Promise.race([task, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(label + ' timed out')), timeout);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+const settle = p => bounded(settleFrame(p), 'WebGL settle');
+async function english(p) {
+  const strings = await p.evaluate(() => [document.title, document.body.innerText,
+    ...[...document.querySelectorAll('[aria-label], [title]')].flatMap(el => [el.getAttribute('aria-label'), el.title])]);
+  return strings.filter(s => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u.test(s));
+}
+
+// Hold the real shader completion callback until the stage has left the viewport.
+// In the second case use the unmodified renderer and scroll after the first paint.
+for (const early of [true, false]) {
+  const lab = await T.newPage();
+  await lab.setViewportSize({ width: 334, height: 500 });
+  if (early) await lab.route('**/solid-core.js', async route => {
+    const response = await route.fetch({ timeout });
+    const body = (await response.text()).replace('renderer.compileAsync(scene, camera)', `Promise.all([
+      renderer.compileAsync(scene, camera),
+      new Promise((resolve, reject) => {
+        if (window.busyOnExit === 'true') { resolve(); return; }
+        const deadline = setTimeout(() => reject(new Error('scroll during shader preparation timed out')), 15000);
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) return;
+          window.busyOnExit = entry.target.getAttribute('aria-busy');
+          observer.disconnect();
+          clearTimeout(deadline);
+          resolve();
+        });
+        observer.observe(document.querySelector('#stage'));
+        document.querySelector('#presets').lastElementChild.scrollIntoView({ block: 'center' });
+      })
+    ])`);
+    await route.fulfill({ response, body });
   });
-  observer.observe(document.querySelector('#stage'));
-}), visible);
-await preset.evaluate(button => button.scrollIntoView({ block: 'center' }));
-await stageVisibility(false);
-const before = await lab.evaluate(() => {
-  const sc = TRV.solids[0];
-  const begin = sc.begin;
-  window.framesDrawn = 0;
-  sc.begin = () => { window.framesDrawn++; begin(); };
-  return sc.contexts;
-});
-check('334×500 full embed parked before click', before > 0 && await lab.evaluate(() =>
-  TRV.solids[0].parked() && document.querySelector('#stage').getBoundingClientRect().bottom <= 0));
-await preset.click();
-await settle(lab);
-await lab.locator('#step').evaluate(button => button.click());
-await settle(lab);
-const after = await lab.evaluate(() => ({
-  bottom: document.querySelector('#stage').getBoundingClientRect().bottom,
-  parked: TRV.solids[0].parked(), contexts: TRV.solids[0].contexts, frames: window.framesDrawn,
-}));
-check('334×500 offscreen preset click and clock step leave WebGL parked',
-  await preset.getAttribute('aria-pressed') === 'true' && after.bottom <= 0 &&
-  after.parked && after.contexts === before && after.frames === 0, JSON.stringify({ before, after }));
-await lab.locator('#stage').evaluate(el => el.scrollIntoView());
-await stageVisibility(true);
-await settle(lab);
-check('scroll back repaints the selected preset', await lab.evaluate(() =>
-  window.framesDrawn > 0 && !TRV.solids[0].parked() && TRV.solids[0].marks().some(m => m.key === 'selection')));
-await lab.context().close();
+  await T.goto(BOOK, ID, '?lang=en&embed=1', lab);
+  const preset = lab.locator('[data-preset="' + PRESETS[4] + '"]');
+  if (!early) {
+    await settle(lab);
+    check('live WebGL before scroll', await lab.evaluate(() => !TRV.solids[0].parked()));
+    await preset.evaluate(b => b.scrollIntoView({ block: 'center' }));
+  }
+  const parked = await until(lab, () => {
+    const sc = TRV.solids[0];
+    return sc.contexts > 0 && sc.parked() && sc.el.getBoundingClientRect().bottom <= 0 &&
+      !sc.el.hasAttribute('aria-busy') && !sc.el.querySelector('.solid-gl');
+  }, null, timeout);
+  check('park offscreen ' + (early ? 'during compile' : 'after settle'), parked &&
+    (!early || await lab.evaluate(() => window.busyOnExit === 'true')));
+  const before = await lab.evaluate(() => TRV.solids[0].contexts);
+  await preset.click({ timeout });
+  await lab.locator('#step').evaluate(b => b.click());
+  await settle(lab);
+  equal('offscreen edits allocate no context', await lab.evaluate(() => [
+    TRV.solids[0].parked(), TRV.solids[0].contexts, ENDOGENOUS42_DEBUG.state.card,
+  ]), [true, before, PRESETS[4]]);
+  await lab.locator('#stage').evaluate(el => el.scrollIntoView());
+  check('re-enter restores selected model after ' + (early ? 'early' : 'late') + ' scroll', await until(lab, () => {
+    const sc = TRV.solids[0];
+    return sc.el.getBoundingClientRect().bottom > 0 && !sc.parked() && !sc.el.hasAttribute('aria-busy') &&
+      sc.marks().some(m => m.key === 'hidden-5');
+  }, null, timeout));
+  await lab.close();
+}
 if (T.results.some(r => !r.ok)) await T.finish();
 
 const page = await T.goto(BOOK, ID, '?lang=en');
@@ -68,12 +100,16 @@ const current = () => page.evaluate(() => window.ENDOGENOUS42_DEBUG.state);
 const audit = await page.evaluate(() => window.ENDOGENOUS42_DEBUG.audit);
 equal('cold learning flip counts', audit.flips.slice(1, 9), [1, 1, 2, 0, 1, 1, 0, 0]);
 equal('cold reaches law at tick 6', audit.cold[6].brain12, 0xE76);
-equal('cold stays at law through tick 16', audit.cold.slice(6).map(u => u.brain12), audit.cold.slice(6).map(() => 0xE76));
-equal('cold ring has six bits at tick 16', audit.cold[16].rad48.toString(2).replaceAll('0', '').length, 6);
-equal('hot arrival and plateau through tick 16', audit.hot.map(u => u.brain12),
-  [0xAAA, 0xBAB, 0x98B, 0x18B, ...Array(13).fill(0xFFF ^ 0xE76)]);
-equal('hot ring wraps on tick 17', await page.evaluate(() =>
-  ENDOGENOUS42_DEBUG.stepClosedUniverse(0xE76, ENDOGENOUS42_DEBUG.audit.hot[16]).brain12), 0x199);
+equal('cold holds through 16 then wraps', audit.cold.slice(6).map(u => u.brain12), [...Array(11).fill(0xE76), 0xE66]);
+equal('cold stored bits and inverse count', [audit.cold[16].rad48, audit.recovered], [0x140CAn, 69]);
+equal('hot arrival, plateau and wrap', audit.hot.map(u => u.brain12),
+  [0xAAA, 0xBAB, 0x98B, 0x18B, ...Array(13).fill(0x189), 0x199]);
+equal('hot ring at tick 16', audit.hot[16].rad48, 0x335n);
+equal('all ones clamp pins all twelve wrong bits', audit.clamped.slice(4).map(u => u.brain12), Array(14).fill(0x189));
+equal('wrong row stays wrong and emits zero under clamp', await page.evaluate(() =>
+  [0, 1].map(y => ENDOGENOUS42_DEBUG.stepLearnAxis(y, 0, 1 - y, 1))),
+  [{ g4: 1, radOut: 0 }, { g4: 0, radOut: 0 }]);
+equal('page counts all inverse pairs', [audit.bijection256, (await current()).bijection256], [256, 256]);
 equal('scan and recoil through cold learning', audit.cold.slice(0, 7).map(u => [u.env3, u.past3, u.now3]),
   [[0, 0, 0], [3, 0, 2], [6, 2, 1], [1, 1, 1], [4, 1, 1], [7, 1, 5], [2, 5, 3]]);
 equal('backward unroll restores every cold register', audit.reverse, audit.cold[0]);
@@ -103,12 +139,12 @@ const cold = { env3: 0, past3: 0, now3: 0, brain12: 0xAAA, rad48: 0n };
 equal('cold start', audit.cold[0], cold);
 equal('saturated start', audit.hot[0], { ...cold, rad48: 0xFFFFFFFFFFFFn });
 const count = word => word.toString(2).split('1').length - 1;
-equal('each flipped bit enters the ring once', audit.cold.map(u => count(u.rad48)),
+equal('each flipped bit enters the ring once before wrap', audit.cold.slice(0, 17).map(u => count(u.rad48)),
   [0, 1, 2, 4, 4, 5, ...Array(11).fill(count(0xAAA ^ 0xE76))]);
 equal('hot and cold states invert at every tick', await page.evaluate(() => {
   const D = ENDOGENOUS42_DEBUG, { cold, hot } = D.audit;
   return [cold, hot].map(path => path.slice(1).map(u => D.invertClosedUniverse(0xE76, u)));
-}), [audit.cold.slice(0, 16), audit.hot.slice(0, 16)]);
+}), [audit.cold.slice(0, 17), audit.hot.slice(0, 17)]);
 const lut = await page.evaluate(() => {
   const D = ENDOGENOUS42_DEBUG;
   return Array.from({ length: 64 }, (_, i) => D.eval6Lut(D.LUT, i));
@@ -134,7 +170,7 @@ const select = async (p, index, n) => {
 };
 const read = id => page.textContent('#' + id);
 const handle = page.locator('button.handle#stageHandle');
-const maxima = [3, 16, 15, 16, 63];
+const maxima = [3, 17, 15, 17, 63];
 for (const [i, id] of PRESETS.entries()) {
   await select(page, i, 0);
   equal('selected card ' + id, (await current()).card, id);
@@ -162,11 +198,11 @@ for (const [i, id] of PRESETS.entries()) {
     await page.keyboard.press(key);
     equal(id + ' ' + key, +(await handle.getAttribute('aria-valuenow')), n);
   }
-  equal(id + ' in English', await cjkLeftovers(page), []);
+  equal(id + ' in English including hidden tooltips', await english(page), []);
 }
 await select(page, 0, 3);
 equal('floating addition exposes rounding loss', await read('round'), '(a + b) + 1 = 1   ·   a + (b + 1) = 0');
-equal('three layers cost three units, external load stays zero', [await read('load'), await read('external')], ['12 / 4 = 3', '0']);
+equal('three active gates cost three units, external load stays zero', [await read('load'), await read('external')], ['12 / 4 = 3', '0']);
 await select(page, 1, 3);
 equal('tick three has peak flips and lowest rate', [await read('flips'), await read('rate')], ['2', '4']);
 await page.locator('#tick').fill('6');
@@ -176,6 +212,11 @@ for (let i = 7; i <= 16; i++) {
   await page.keyboard.press('ArrowRight');
   equal('cruise at ' + i, [await read('errors'), await read('rate'), await read('flips')], ['0 / 0', '12', '0']);
 }
+equal('live ring, Hamming weight, inverse and axis audit', await Promise.all(['rad', 'weight', 'recovered', 'bijection256'].map(read)),
+  ['0x140CA', '6', '69/69', '256/256']);
+await page.keyboard.press('ArrowRight');
+equal('live cold wrap', (await current()).u.brain12, 0xE66);
+await page.keyboard.press('ArrowLeft');
 await page.keyboard.press('Home');
 equal('rewind from 16 restores actual live registers', (await current()).u, cold);
 await select(page, 2, 4);
@@ -188,14 +229,54 @@ equal('bath comparison', [await read('hot'), await read('match')], ['0x189', '12
 equal('hot readout includes arrival and wrap', [await read('arrival'), await read('hold'), await read('wrap')],
   ['0xAAA → 0xBAB → 0x98B → 0x18B → 0x189', '0x189', '0x189 → 0x199']);
 await select(page, 4, 63);
-equal('hardware polarity excludes 00', await page.evaluate(() => [0, 1, 2, 3].map(ENDOGENOUS42_DEBUG.polarity)), [null, -1, 1, 0]);
+equal('puncture only (1,1)', await page.evaluate(() => [0, 1, 2, 3].map(ENDOGENOUS42_DEBUG.polarity)), [0, -1, 1, null]);
 equal('last LUT row', await read('lookup'), '(LUT >> 63) & 1 = 0');
+equal('all affine truth tables', await page.evaluate(() => Array.from({ length: 16 }, (_, g) => g).filter(ENDOGENOUS42_DEBUG.affine)),
+  [0, 3, 5, 6, 9, 10, 12, 15]);
+equal('12 u64 weights', await page.evaluate(() => {
+  const { L1, L2 } = ENDOGENOUS42_DEBUG.audit;
+  return [L1.length, L2.length, L1.byteLength + L2.byteLength, L1.buffer === L2.buffer];
+}), [6, 6, 96, true]);
+// Independent truth tables and base-4 precession, including every hidden address.
+const words = await page.evaluate(() => {
+  const { L1, L2 } = ENDOGENOUS42_DEBUG.audit;
+  return [...L1, ...L2];
+});
+for (const [lane, word] of words.entries()) {
+  const expected = Array.from({ length: 64 }, (_, i) => lane < 6 ?
+    (count(i) + Number(lane > 0 && (i & (3 << (lane - 1))) === (3 << (lane - 1)))) % 2 :
+    count(i & (63 ^ (1 << (lane - 6)))) % 2);
+  equal('all addresses in word ' + lane, [...word.toString(2).padStart(64, '0')].reverse().map(Number), expected);
+}
+equal('64 hidden vectors × 64 throat inputs and inverses', await page.evaluate(() => {
+  const D = ENDOGENOUS42_DEBUG;
+  let passed = 0;
+  for (let h = 0; h < 64; h++) {
+    let x = 0n;
+    for (let j = 0; j < 6; j++) if ((h >> j) & 1) x |= 32n << BigInt(6 * j);
+    const delta = h ^ (h.toString(2).split('1').length % 2 === 0 ? 63 : 0);
+    for (let u = 0; u < 64; u++) {
+      const v = D.couple(x, u);
+      const out = parseInt([...((u ^ delta).toString(4).padStart(3, '0'))].map(d => '1320'[d]).join(''), 4);
+      const back = D.uncouple(x, out);
+      if (v.x36 === x && v.h6 === h && v.delta6 === delta && v.out6 === out && back.u6 === u && back.x36 === x) passed++;
+    }
+  }
+  return passed;
+}), 4096);
 
 await page.locator('#infoBtn').click();
 check('drawer contains all four neutral evidence tiers', await page.locator('#drawer .lean.num, #drawer .lean.model, #drawer .lean.argued, #drawer .lean.open').count() === 4);
 check('drawer has no green Lean box', await page.locator('#drawer .lean:not(.num):not(.model):not(.argued):not(.open)').count() === 0);
 equal('no theorem links', await page.locator('[data-lean-gid]').count(), 0);
-equal('English drawer has no Chinese leftovers', await cjkLeftovers(page), []);
+equal('English drawer has no Chinese leftovers', await english(page), []);
+equal('drawer computed inverse total', await read('auditAxis'), '256/256');
+check('ring weight, interpretation and literature have separate evidence', await page.evaluate(() => {
+  const box = cls => document.querySelector('#drawer .' + cls).innerText;
+  return box('num').includes('Hamming weight 6') && !/heat/i.test(box('num')) &&
+    /Landauer heat dissipation/.test(box('model')) && /low-entropy sink/.test(box('model')) &&
+    /Landauer \(1961\)/.test(box('argued')) && /Bennett \(1973\)/.test(box('argued'));
+}));
 await page.keyboard.press('Escape');
 
 // Measure the solid's longer projected span, excluding the HTML overlays.
@@ -239,9 +320,139 @@ for (const [width, height, lang, embed] of [[1440, 900, 'en'], [390, 844, 'zh'],
   }
   await frame.context().close();
 }
-const still = await openStill(T, BOOK, ID, PRESETS[1], 'en');
-check('still frame shows the six-bit result', (await still.textContent('#stageResult')).includes('6 heat bits'));
-await still.context().close();
+// Scan all rendered pixels, including the antialiased edges. Check the WebGL buffer
+// separately from the final image, where the HUD and CSS are also composited.
+async function colors(p, label, expectedSize) {
+  const png = await p.screenshot({ type: 'png', timeout });
+  const pixels = await bounded(p.evaluate(async data => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + data;
+    await image.decode();
+    const scan = source => {
+      const c = document.createElement('canvas');
+      c.width = source.width; c.height = source.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(source, 0, 0);
+      const rgba = ctx.getImageData(0, 0, c.width, c.height).data;
+      let green = 0, lit = 0;
+      for (let i = 0; i < rgba.length; i += 4) {
+        const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+        if (g > r && g > b) green++;
+        if (Math.max(r, g, b) > 100 && rgba[i + 3] > 128) lit++;
+      }
+      return { green, lit };
+    };
+    return { size: [image.width, image.height], gl: scan(document.querySelector('#stage .solid-gl')), rgb: scan(image) };
+  }, png.toString('base64')), 'RGB scan');
+  check(label + ' WebGL and composited RGB have no green pixels', pixels.gl.green === 0 && pixels.rgb.green === 0 &&
+    pixels.gl.lit > 100 && pixels.rgb.lit > 100 && isDeepStrictEqual(pixels.size, expectedSize), JSON.stringify(pixels));
+}
+const frames = [3, 6, 11, 8, 42];
+for (const [i, n] of frames.entries()) {
+  await select(page, i, n);
+  await colors(page, 'stage ' + i, [1440, 900]);
+  for (const lang of ['zh', 'en']) {
+    const still = await bounded(openStill(T, BOOK, ID, PRESETS[i], lang), 'open still');
+    equal('canonical still ' + i + ' ' + lang, await still.evaluate(() => ENDOGENOUS42_DEBUG.state.n), n);
+    if (i === 1) check('still labels stored bits', /(?:置位权重|Hamming weight) = 6/.test(await still.textContent('#stageResult')));
+    await colors(still, 'still ' + i + ' ' + lang, [800, 450]);
+    await still.context().close();
+  }
+}
+const cover = await T.open(BOOK, ID, '?lang=zh&thumb=1', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+await bounded(cover.evaluate(() => TRV_THUMB()), 'cover');
+await settle(cover);
+await colors(cover, 'cover', [1280, 720]);
+await cover.context().close();
+
+for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]]) {
+  const p = await T.open(BOOK, ID, '?lang=en&embed=figure&preset=' + PRESETS[0], { viewport: { width, height } });
+  const state = () => p.evaluate(() => ENDOGENOUS42_DEBUG.state);
+  const click = selector => p.locator('#stops ' + selector).click({ timeout });
+  for (const [i, n] of frames.entries()) {
+    await select(p, i, n);
+    check(width + 'px embedded controls fit ' + i, await p.evaluate(() => {
+      const stops = document.querySelector('main.center > .strip#stops');
+      const controls = [stops, ...stops.querySelectorAll('.choices:not([hidden]) :is(button,select)')];
+      return TRV.figure && controls.length > 1 && controls.every(el => {
+        const b = el.getBoundingClientRect();
+        return b.width > 0 && b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth;
+      }) && document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight;
+    }));
+    if (i === 0) {
+      await click('[data-tick="0"]');
+      equal('external load', (await state()).n, 0);
+      await click('#loadChoices [data-tick="3"]');
+      equal('internal gates', (await state()).n, 3);
+    } else if (i === 1) {
+      for (const tick of [6, 16, 17]) {
+        await click('#learnChoices [data-tick="' + tick + '"]');
+        equal('cold stop ' + tick, (await state()).u, audit.cold[tick]);
+      }
+      await click('#inverse');
+      equal('inverse stop', (await state()).u, cold);
+      check('inverse report', (await p.innerText('#stageResult')).includes('69/69'));
+    } else if (i === 2) {
+      for (const s of [1, 2, 3]) {
+        await click('[data-system="' + s + '"]');
+        equal('reasoning mode', (await state()).system, s);
+      }
+    } else if (i === 3) {
+      for (const tick of [4, 16, 17]) {
+        await click('[data-mode="hot"][data-tick="' + tick + '"]');
+        equal('hot stop ' + tick, (await state()).bath, audit.hot[tick]);
+      }
+      await click('[data-mode="clamp"]');
+      equal('clamp instead of wrap', (await state()).bath.brain12, 0x189);
+      await click('[data-mode="cold"]');
+      equal('cold wrap beside hot', (await state()).u.brain12, 0xE66);
+    } else {
+      const before = await state();
+      await p.selectOption('#slice', '5');
+      await p.locator('#timeline').fill('63');
+      await p.selectOption('#throat', '23');
+      await p.selectOption('#axis', 'Y');
+      await p.selectOption('#gateCode', '6');
+      const after = await state();
+      const x = (before.x36 & ((1n << 30n) - 1n)) | (63n << 30n);
+      equal('upper slice retains lower 30 bits and throat inverts', [after.proposal.x36, after.restored, after.gates], [x, { x36: x, u6: 23 }, 0xE66]);
+      const lookup = (word, addr) => Number(word.toString(2).padStart(64, '0')[63 - addr]);
+      const h = words.slice(0, 6).reduce((v, w, j) => v + lookup(w, Number((x >> BigInt(6 * j)) & 63n)) * 2 ** j, 0);
+      const delta = words.slice(6).reduce((v, w, j) => v + lookup(w, h) * 2 ** j, 0);
+      equal('live selected context', [after.proposal.h6, after.proposal.delta6], [h, delta]);
+      for (const [pair, sign] of ['0', '−1', '+1', '∅'].entries()) {
+        await click('[data-pair="' + pair + '"]');
+        check('pair ' + pair, (await p.innerText('#stageResult')).endsWith('→ ' + sign));
+      }
+    }
+    equal('English figure ' + i, await english(p), []);
+  }
+  await p.context().close();
+}
+
+// Start the reader's real embedded clock and pause on a fractional frame.
+const playback = await T.open(BOOK, ID, '?lang=en&embed=1&preset=' + PRESETS[1]);
+check('autoplay advances and pauses between ticks', await until(playback, () => {
+  const { t, playing } = ENDOGENOUS42_DEBUG.state;
+  if (!playing || t < 2.5 || t >= 3) return false;
+  document.querySelector('#play').click();
+  return true;
+}, null, timeout));
+const synced = async n => equal('clock, controls and integer step ' + n, await playback.evaluate(() => {
+  const s = ENDOGENOUS42_DEBUG.state;
+  return [s.t, s.n, s.playing, +document.querySelector('#tick').value, +document.querySelector('#timeline').value];
+}), [n, n, false, n, n]);
+await synced(2);
+await playback.locator('#stage').focus();
+await playback.keyboard.press('ArrowLeft');
+await synced(1);
+await playback.keyboard.press('ArrowRight');
+await synced(2);
+await playback.locator('#step').click();
+await synced(3);
+await playback.locator('#timeline').press('ArrowLeft');
+await synced(2);
+await playback.context().close();
 equal('English page has no Chinese leftovers', await cjkLeftovers(page), []);
 await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
 check('no browser errors', T.errors.length === 0, T.errors.join('\n'));
