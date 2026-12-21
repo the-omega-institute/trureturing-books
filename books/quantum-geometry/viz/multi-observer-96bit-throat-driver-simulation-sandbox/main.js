@@ -201,6 +201,10 @@ function render() {
   text('dialLabel', count());
   text('position', card === INTENT ? tick + ' · ' + point(tick) : tick + ' / ' + config.max);
   $('dial').value = $('tick').value = tick;
+  for (const button of $('ticks').children) {
+    button.setAttribute('aria-pressed', +button.dataset.stop === tick);
+    button.title = count() + ' ' + button.dataset.stop;
+  }
   $('back').disabled = tick === 0;
   $('step').disabled = tick === config.max;
   handle.title = L('左右拖动或按方向键', 'Drag left or right or use arrow keys') + ' · ' + count() + ' ' + tick;
@@ -234,6 +238,8 @@ function render() {
         exception.validCount + L(' 个码。', ' codes. ') + 'Δ = ' + exception.bestD + ' → 7 (' +
         L('代价 ', 'cost ') + exception.minTax + '), Δ = 42 → ' + otherDirection + '.');
   } else if (card === DRIVER) {
+    $('mode').value = mode;
+    for (const button of $('drivers').children) button.setAttribute('aria-pressed', button.dataset.mode === mode);
     $('external').hidden = mode === 'C';
     $('drive').max = mode === 'A' ? 63 : 7;
     $('drive').value = mode === 'A' ? raw : target;
@@ -372,7 +378,9 @@ function drawCube(f) {
 }
 function draw() {
   drawTrend();
-  if (!stageVisible()) return;
+  // An offscreen renderer can still be compiling. Its final sc.end() paints
+  // the 2D snapshot and releases the context once preparation completes.
+  if (!stageVisible() && (sc.parked() || !TRV.embed)) return;
   sc.begin();
   const f = frame();
   picks = [];
@@ -440,19 +448,24 @@ sc.refresh = () => { if (stageVisible()) paint(); };
 if (!TRV.embed && window.IntersectionObserver) {
   new IntersectionObserver(([entry]) => { if (entry.isIntersecting) paint(); }).observe(stage);
 }
+const discreteTick = Math.round;
 function update(t) {
-  const next = Math.floor(t);
+  const next = discreteTick(t);
+  if (!clock.playing && t !== next) clock.set(next, true);
+  $('tick').value = next;
   if (tick === next) return;
   while (tick !== next) advance(tick < next);
   verdict = '';
   render();
 }
-const clock = kit.clock({ play: $('play'), label: $('tau'), range: $('tick'), rangeStep: 1, max: 5, rate: 1.5,
-  format: (t, max) => Math.floor(t) + ' <small>/ ' + max + '</small>', onChange: update });
+const clock = kit.clock({ play: $('play'), label: $('tau'), range: $('tick'), rangeStep: 1, max: 5, rate: 1.5, keys: false,
+  format: (t, max) => discreteTick(t) + ' <small>/ ' + max + '</small>', onChange: update });
 function seek(t) {
   clock.pause();
   clock.set(t);
 }
+kit.keys({ ' ': clock.toggle, ArrowRight: () => seek(tick + 1), ArrowLeft: () => seek(tick - 1),
+  Home: () => seek(0), End: () => seek(clock.max) });
 const sources = kit.chips($('sources'), 'dual', value => {
   dual = value === '1';
   verdict = '';
@@ -477,7 +490,7 @@ const cards = kit.cards($('presets'), {
     $('node').value = selected;
     dual = true;
     sources.set(1, true);
-    mode = $('mode').value = 'C';
+    mode = 'C';
     raw = 22;
     target = 7;
     verdict = '';
@@ -487,6 +500,18 @@ const cards = kit.cards($('presets'), {
     $('agents').hidden = card !== LAB;
     home(opening ? 0 : 250);
     const config = presets[id];
+    $('drivers').hidden = card !== DRIVER;
+    $('sweep').hidden = card !== LAB;
+    const stops = card === DRIVER ? [] : card === LAB ? [0, 8, config.max] : range(config.max + 1);
+    $('ticks').replaceChildren(...stops.map(n => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chip';
+      button.dataset.stop = n;
+      button.textContent = (card === INTENT ? 'q' : 't') + n;
+      button.onclick = () => seek(n);
+      return button;
+    }));
     $('dial').max = config.max;
     clock.setMax(config.max, true);
     const autoplay = TRV.figure && opening && !TRV.still;
@@ -512,7 +537,13 @@ for (const field of ['past', 'now']) {
     render();
   };
 }
-$('mode').onchange = e => { mode = e.target.value; render(); };
+function setMode(value) {
+  clock.pause();
+  mode = value;
+  render();
+}
+$('mode').onchange = e => setMode(e.target.value);
+for (const button of $('drivers').children) button.onclick = () => setMode(button.dataset.mode);
 $('drive').oninput = e => {
   if (mode === 'A') raw = +e.target.value;
   else target = +e.target.value;
@@ -527,10 +558,12 @@ $('node').onchange = e => selectNode(+e.target.value);
 $('ctrl').oninput = e => { ctrls[selected] = +e.target.value; render(); };
 $('sweep').onclick = () => {
   seek(0);
+  const initial = world.slice();
   seek(presets[LAB].max);
-  const verified = recovery();
   seek(0);
+  const verified = matchedBits(world, initial);
   text('detail', '0 → 16 → 0   ·   ' + verified + ' / 96');
+  text('stageResult', '0 → 16 → 0   ·   ' + verified + ' / 96');
 };
 
 let drag, pointer;

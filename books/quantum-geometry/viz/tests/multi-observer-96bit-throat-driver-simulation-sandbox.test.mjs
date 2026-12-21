@@ -58,6 +58,41 @@ const click = s => act(page.click(s));
 const fill = (s, n) => act(page.locator(s).fill(String(n)));
 const choose = (s, n) => act(page.selectOption(s, String(n)));
 const key = k => act(page.locator('#stageHandle').press(k));
+async function pauseAt(time) {
+  await fill('#tick', Math.floor(time));
+  // Supply exact frame timestamps to the real clock, within its 100 ms delta cap.
+  return page.evaluate(time => {
+    const play = document.querySelector('#play');
+    const raf = window.requestAnimationFrame;
+    const frames = [];
+    let ms = 0;
+    const frame = () => frames.splice(0).forEach(fn => fn(ms));
+    try {
+      performance.now = () => ms;
+      window.requestAnimationFrame = fn => frames.push(fn);
+      play.click();
+      const end = (time % 1) * 1000 / 1.5;
+      while (ms < end) {
+        ms = Math.min(end, ms + 100);
+        frame();
+      }
+      const playing = MULTI96_DEBUG.state;
+      const slider = +document.querySelector('#tick').value;
+      play.click();
+      return [playing.playing, +playing.t.toFixed(6), playing.tick, slider];
+    } finally {
+      delete performance.now;
+      window.requestAnimationFrame = raf;
+      frame();
+    }
+  }, time);
+}
+async function checkPosition(name, tick, worlds) {
+  const s = await state(page);
+  eq(name, [s.playing, s.t, s.tick, s.world, +await page.inputValue('#tick'), +await page.inputValue('#dial'),
+    await page.innerText('#tau'), await page.innerText('#position'), await page.innerText('#stageTitle')],
+    [false, tick, tick, worlds[tick], tick, tick, tick + ' / 5', tick + ' / 5', 'Across the diagonal · Tick ' + tick]);
+}
 async function offscreenPreset() {
   const p = await T.open(BOOK, ID, '?embed=1&lang=en', {
     viewport: { width: 334, height: 500 }, reducedMotion: 'reduce'
@@ -102,6 +137,47 @@ async function offscreenPreset() {
   await p.context().close();
 }
 
+async function scrollDuringPreparation() {
+  const p = await T.newPage();
+  await p.setViewportSize({ width: 334, height: 500 });
+  // Keep the real renderer and shaders. Hold only the completion notification.
+  await p.route('**/solid-core.js', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `
+      import * as core from './solid-core.js?real';
+      export * from './solid-core.js?real';
+      export function createScene(opts) {
+        const scene = core.createScene(opts);
+        const prepare = scene.prepare;
+        scene.prepare = renderer => {
+          const hold = new Promise(resolve => { window.releaseShaders = resolve; });
+          return Promise.all([prepare(renderer), hold]);
+        };
+        return scene;
+      }`,
+  }));
+  await T.goto(BOOK, ID, '?embed=1&lang=en', p);
+  const stage = p.locator('#stage');
+  await stage.locator('canvas.solid-gl').waitFor({ state: 'attached' });
+  await p.locator(card(1)).evaluate(el => el.scrollIntoView({ block: 'start' }));
+  const busy = await stage.evaluate(el => new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) return;
+      observer.disconnect();
+      resolve(el.getAttribute('aria-busy'));
+    });
+    observer.observe(el);
+  }));
+  eq('stage leaves the viewport during shader preparation', busy, 'true');
+  await p.evaluate(() => window.releaseShaders());
+  await settle(p);
+  eq('completed offscreen frame releases WebGL', await p.evaluate(() =>
+    [TRV.solids[0].parked(), TRV.solids[0].contexts, document.querySelectorAll('.solid-gl').length]), [true, 1, 0]);
+  await pixels(p, 'parked 2D frame', '#cv');
+  await p.close();
+}
+
+await scrollDuringPreparation();
 await offscreenPreset();
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
@@ -114,6 +190,7 @@ const audit = await page.evaluate(({ vectors, controls, pairs }) => {
   const twoLayers = pairs.map((v, i) => m.stepCoupled2Layer(i % 8, v));
   const boundary = m.stepCubeWorld8(controls, vectors[0])[0];
   return {
+    firstTick: pairs.map((_, d) => m.stepCubeWorld8([d,0,0,0,0,0,0,0], vectors[1])),
     permutations: [m.swapXY3(7), m.swapYZ3(7), m.rotL3(7), m.swapXY3(1), m.rotL3(1),
       m.swapXY3(m.swapYZ3(1)), m.swapYZ3(m.swapXY3(1))],
     exception: m.compileIntentMinTax(64, 0, 0, 7),
@@ -125,6 +202,9 @@ const audit = await page.evaluate(({ vectors, controls, pairs }) => {
     intents: pairs.map(([h], i) => m.compileIntentMinTax(h, i % 8, Math.floor(i / 8), (i + 1) % 8)),
   };
 }, { vectors, controls, pairs });
+eq('64 vacuum commands give the same public state on tick 1', audit.firstTick.map(w => w.map(now)),
+  range(64).map(() => Array(8).fill(0)));
+eq('all 64 inputs are distinct in the private throat', new Set(audit.firstTick.map(w => w[0] >> 6)).size, 64);
 eq('Common fixed point 7, equal outputs on 1 and noncommuting orders', audit.permutations, [7,7,7,2,2,2,4]);
 eq('Non-vacuum H=64 target 7', [audit.exception.validCount, audit.exception.bestD,
   audit.exception.minTax, audit.targets], [12,0,0,[7,4]]);
@@ -143,8 +223,26 @@ eq('all control fibers and minima with changing external fields', audit.intents,
   pairs.map(([h], i) => intent(h, i % 8, Math.floor(i / 8), (i + 1) % 8)));
 // The interaction scenarios depend on these transitions being correct.
 if (T.results.some(result => !result.ok)) await T.finish();
+const firewalls = {
+  zh: [
+    'I · 历史锁定。past′₃ = now₃，每拍可改写历史的自由度为 0 位。',
+    'II · 当拍零瞬移。从真空出发，64 种六位指令的首拍公开位置都为 0（64 → 1）。',
+    'III · 喉口隐私。近邻只读取公开位置，读不到本地六位喉口。光锥每拍最多沿立方体传播 1 条棱。',
+    'IV · 方向编译与运动学钟慢。初态真空、两拍零场时，最小翻转税等于目标跨轴数。翻转带宽为 12 时，跨 0 至 3 轴的固有时滴答数依次为 [12, 6, 4, 3]。',
+  ],
+  en: [
+    'I · Historical lock. past′₃ = now₃ leaves 0 bits of freedom to rewrite history in a single tick.',
+    'II · No same-tick teleportation. From vacuum, all 64 six-bit commands give public position 0 on tick 1 (64 → 1).',
+    'III · Throat privacy. Nearest neighbors read only public positions. The local six-bit throat stays private. The light cone advances at most 1 cube edge per tick.',
+    'IV · Directional compilation and kinematic time dilation. From vacuum with zero field for both ticks, the minimum flip tax equals the number of target axes. With a flip bandwidth of 12, crossing 0 to 3 axes gives [12, 6, 4, 3] proper-time beats.',
+  ],
+};
 for (const lang of ['zh', 'en']) {
   await click('[data-lang-set="' + lang + '"]');
+  await click('#infoBtn');
+  eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer #firewalls span:visible').allInnerTexts(), firewalls[lang]);
+  await pixels(page, lang + ' drawer');
+  await click('#closeInfo');
   eq(lang + ' standalone breadcrumb', await page.locator('header .crumb[href="../"]:visible').allInnerTexts(),
     [lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
 }
@@ -170,6 +268,19 @@ for (let t = 1; t <= 5; t++) {
   if (t === 5) eq('Bob first receives 3', n[7], 3);
 }
 for (let t = 4; t >= 0; t--) eq('rewind pulse to ' + t, (await click('#back')).world, worlds[t]);
+for (const [time, tick] of [[1.75, 2], [2.6, 3], [3.6, 4]]) {
+  eq('playback at ' + time, await pauseAt(time), [true, time, tick, tick]);
+  await checkPosition('paused at ' + time, tick, worlds);
+  for (const id of ['#stage', '#tick', '#dial']) {
+    await act(page.locator(id).press('ArrowRight'));
+    await checkPosition(id + ' right from ' + time, tick + 1, worlds);
+    await act(page.locator(id).press('ArrowLeft'));
+    await checkPosition(id + ' left to ' + tick, tick, worlds);
+  }
+  await click('#step');
+  await checkPosition('step from ' + tick, tick + 1, worlds);
+}
+if (T.results.some(result => !result.ok)) await T.finish();
 
 await click(card(1));
 const concurrent = await fill('#dial', 2);
@@ -277,6 +388,36 @@ check('orbit and zoom', Object.keys(base).every(k => moved[k] !== base[k]));
 await act(page.locator('#stage').press('r'));
 eq('camera reset', await camera(), base);
 
+async function pixels(p, name, selector) {
+  const png = selector ? null : (await p.screenshot()).toString('base64');
+  const result = await p.evaluate(async ({ selector, png }) => {
+    if (selector === '.solid-gl') TRV.kit.flush();
+    const source = selector ? document.querySelector(selector) : new Image();
+    if (!selector) {
+      source.src = 'data:image/png;base64,' + png;
+      await source.decode();
+    }
+    const canvas = document.createElement('canvas');
+    const width = canvas.width = source.width, height = canvas.height = source.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(source, 0, 0);
+    const { data } = ctx.getImageData(0, 0, width, height);
+    let green = 0, lit = 0, first;
+    for (let i = 0; i < data.length; i += 4) {
+      if (!data[i + 3]) continue;
+      const r = data[i], g = data[i+1], b = data[i+2];
+      if (Math.max(r, g, b) > 80) lit++;
+      if (g > r && g > b) {
+        green++;
+        first ??= [i / 4 % width, Math.floor(i / 4 / width), r, g, b];
+      }
+    }
+    return { width, height, lit, green, first };
+  }, { selector, png });
+  check('nonblank, zero green pixels in ' + name, result.lit > 100 && !result.green, JSON.stringify(result));
+  return [result.width, result.height];
+}
+
 // Measure painted pixels, not the CSS canvas box. Include the amber control
 // and all visible tags in the collision check.
 async function measure(p) {
@@ -305,7 +446,19 @@ async function measure(p) {
     const clear = bounds.top + top * bounds.height / height >= title.bottom &&
       bounds.top + bottom * bounds.height / height <= legend.top;
     const extent = Math.max(right - left, bottom - top) / Math.min(width, height);
-    return { clear, overlaps, extent, height: bounds.height, clipped: left <= 0 || right >= width - 1 };
+    const strip = document.querySelector('main.center > .strip#stops');
+    const row = strip.getBoundingClientRect();
+    const buttons = [...strip.querySelectorAll('button')].filter(b => b.offsetWidth);
+    const rows = [...document.querySelectorAll('main.center > *, footer.rail')].filter(el => el.offsetHeight)
+      .map(el => el.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+    const fits = buttons.length > 0 && rows.every((b, i) => !i || b.top >= rows[i-1].bottom - 0.5) &&
+      buttons.every((button, i) => {
+        const r = button.getBoundingClientRect();
+        return r.left >= row.left && r.right <= row.right + 0.5 && r.top >= row.top && r.bottom <= row.bottom &&
+          button.scrollWidth <= button.clientWidth && button.scrollHeight <= button.clientHeight &&
+          (!i || r.left >= buttons[i-1].getBoundingClientRect().right);
+      }) && (!TRV.figure || rows.at(-1).bottom <= innerHeight + 0.5);
+    return { clear, fits, overlaps, extent, height: bounds.height, clipped: left <= 0 || right >= width - 1 };
   });
 }
 for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [360, 740, false], [334, 500, true]]) {
@@ -318,14 +471,70 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
     if (!embed) await p.locator(card(i)).evaluate(b => b.click());
     await settle(p);
     const m = await measure(p);
+    check(width + 'px comparison buttons fit their own row ' + i, m.fits, JSON.stringify(m));
+    if (width === 1440) {
+      await pixels(p, 'WebGL ' + i, '.solid-gl');
+      await pixels(p, 'trend ' + i, '#trend');
+      await pixels(p, 'desktop ' + i);
+    }
     check(width + 'px clear HUD and solid ' + ids[i], m.clear && !m.overlaps && !m.clipped && m.extent >= 0.54, JSON.stringify(m));
     eq(width + 'px no overflow ' + i, await overflowX(p), 0);
     eq(width + 'px English ' + i, await cjkLeftovers(p), []);
   }
   await p.context().close();
 }
-for (const [i, preset] of ids.entries()) {
-  const still = await openStill(T, BOOK, ID, preset, 'en');
+for (const [embed, lang] of [['figure', 'en'], ['1', 'zh']]) {
+  const p = await T.open(BOOK, ID, '?embed=' + embed + '&lang=' + lang + '&preset=' + ids[0],
+    { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
+  await settle(p);
+  await p.evaluate(() => TRV.kit.pause());
+  eq(lang + ' cited figure', await p.evaluate(() => TRV.figure), true);
+  const press = async selector => {
+    await p.click(selector);
+    await settle(p);
+    return state(p);
+  };
+  const stop = n => press('#stops [data-stop="' + n + '"]');
+  const next = () => press('[data-tour="next"]');
+  eq(lang + ' arrival', (await stop(5)).world, worlds[5]);
+  eq(lang + ' rewind', (await stop(1)).world, worlds[1]);
+  await next();
+  for (const [n, delta] of [[2, 0], [3, 2]]) {
+    const s = await stop(n);
+    eq(lang + ' contact at ' + n, now(s.world[0]) ^ now(s.solo[0]), delta);
+  }
+  await next();
+  for (const [n, beats] of [[0, 12], [1, 6], [3, 4], [7, 3]]) {
+    eq(lang + ' direction ' + n, (await stop(n)).intent.beats, beats);
+  }
+  await next();
+  let pair = (await press('#rew')).pair;
+  for (const mode of ['A', 'B', 'C']) {
+    const s = await press('#stops [data-mode="' + mode + '"]');
+    eq(lang + ' select ' + mode, [s.mode, s.pair, await p.inputValue('#mode')], [mode, pair, mode]);
+    const code = mode === 'A' ? 22 : intent(pair[0], 0, 0, 7).bestD;
+    pair = mode === 'C' ? nested(pair, 0) : [cell(pair[0], 0, code), pair[1]];
+    eq(lang + ' step ' + mode, (await press('#step')).pair, pair);
+  }
+  eq(lang + ' mixed rewind', (await press('#rew')).pair, [2688, 1361]);
+  await next();
+  const final = range(16).reduce(w => nextWorld(w, controls), seed);
+  eq(lang + ' forward 16', (await stop(16)).world, final);
+  eq(lang + ' reverse 16', (await stop(0)).world, seed);
+  const swept = await press('#stops #sweep');
+  eq(lang + ' sweep', [swept.tick, swept.world, swept.history, await p.innerText('#stageResult')],
+    [0, seed, [], '0 → 16 → 0   ·   96 / 96']);
+  await pixels(p, lang + ' figure');
+  await p.context().close();
+}
+const cover = await T.open(BOOK, ID, '?thumb=1&lang=zh', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+await cover.evaluate(() => window.TRV_THUMB());
+await settle(cover);
+eq('cover resolution', await pixels(cover, 'cover'), [1280, 720]);
+await cover.context().close();
+for (const lang of ['zh', 'en']) for (const [i, preset] of ids.entries()) {
+  const still = await openStill(T, BOOK, ID, preset, lang);
+  await pixels(still, lang + ' still ' + i);
   const s = await state(still);
   eq('still frame ' + i, [s.tick, s.playing], [[3, 3, 7, 2, 8][i], false]);
   const pair = nested(nested([2688, 1361], 0), 0);

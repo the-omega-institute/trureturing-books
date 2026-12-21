@@ -1,4 +1,12 @@
-/* Blue stays distinct from the amber selection at antialiased edges. */
+/* Keep antialiased blends of the selection and blue plates out of green. */
+:root {
+  --tr-ink: #f4efff;
+  --tr-blue: #416fff;
+  --tr-cyan: #99baff;
+  --tr-amber: #ff8458;
+  --tr-ok: var(--tr-blue);
+  --glow-amber: none;
+}
 #stage .sw.cy { background: var(--tr-blue); }
 #stage { container-type: size; height: 100%; }
 .observers { --muted: color-mix(in srgb, var(--dim) 58%, var(--ink)); }
@@ -36,6 +44,18 @@
 .stage.still .handle { pointer-events: none; }
 :root:is([data-shot], [data-thumb-mode]) .handle { display: none; }
 .observers .strip { height: 104px; order: 1; }
+#stops.strip {
+  display: flex; order: 0; height: 34px; gap: 4px;
+}
+#stops > div:not([hidden], :empty) { display: flex; flex: 1; gap: 4px; }
+#stops [hidden], #ticks:empty { display: none; }
+#stops .chip {
+  flex: 1 0 auto; padding: 4px; font: 600 12px/1.2 var(--font-data); text-transform: none;
+}
+#stops .chip[aria-pressed="true"] {
+  color: var(--amber); border-color: currentColor; background: var(--panel); box-shadow: none;
+}
+#firewalls p { margin: 0 0 8px; }
 .observers .strip canvas { height: 72px; }
 .observers .strip .head h2 { letter-spacing: 0; font-size: 12px; }
 #trendValue { font: 12px var(--font-data); }
@@ -99,3 +119,5 @@
 :root[data-embed] .app.lab.observers > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; }
 :root[data-embed] .observers .strip { height: 104px; }
 :root[data-embed][data-figure] #stage { height: 100%; min-height: 0; }
+:root[data-embed][data-figure] #stops { display: flex !important; }
+:root[data-embed][data-figure] .observers .center { grid-template-rows: minmax(0, 1fr) auto auto; }

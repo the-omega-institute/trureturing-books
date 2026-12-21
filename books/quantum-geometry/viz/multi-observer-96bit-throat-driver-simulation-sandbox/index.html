@@ -7,6 +7,17 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
+<script>
+  // The shared shell identifies a cited figure by embed=1 and a preset.
+  {
+    const url = new URL(location.href);
+    if (url.searchParams.get('embed') === 'figure') {
+      url.searchParams.set('embed', '1');
+      if (!url.searchParams.get('preset')) url.searchParams.set('preset', 'dual-observer-96bit-lightcone-and-rewind');
+      history.replaceState(history.state, '', url);
+    }
+  }
+</script>
 <script src="../assets/shell.js"></script>
 <script src="../assets/kit.js"></script>
 </head>
@@ -54,6 +65,15 @@
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span id="caption"></span></div>
       <button class="handle" type="button" id="stageHandle" aria-label="拖动或按方向键步进" data-aria-en="Drag or use arrow keys to step" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
       <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+    </div>
+    <div class="strip" id="stops" role="group" aria-label="对比实验" data-aria-en="Compare states">
+      <div id="ticks"></div>
+      <div id="drivers" hidden>
+        <button type="button" class="chip" data-mode="A"><span class="zh">A 玩家</span><span class="en">A Player</span></button>
+        <button type="button" class="chip" data-mode="B"><span class="zh">B 策略</span><span class="en">B Policy</span></button>
+        <button type="button" class="chip" data-mode="C"><span class="zh">C 24 位子壳</span><span class="en">C 24-bit sub-shell</span></button>
+      </div>
+      <button class="chip" id="sweep" type="button" hidden><span class="zh">正逆演</span><span class="en">Sweep</span> 0 → 16 → 0</button>
     </div>
     <div class="strip">
       <section class="panel">
@@ -106,7 +126,6 @@
         <select id="node"></select>
         <label for="ctrl"><span class="zh">六位控制码</span><span class="en">Six-bit control</span><output id="ctrlValue" for="ctrl"></output></label>
         <input type="range" id="ctrl" min="0" max="63" step="1">
-        <button class="chip" id="sweep" type="button"><span class="zh">正演 16 拍并倒回</span><span class="en">Run 16 ticks and reverse</span></button>
       </div>
     </section>
     <section class="panel sec">
@@ -142,8 +161,18 @@
       <span class="en">With controls fixed, p′ recovers n and the incoming flux. Undo u before solving for p. The compiler checks n after two ticks for all 64 codes and minimizes the number of flips.</span>
     </div></div>
     <div class="lean model"><span class="ok">MODEL</span><div>
-      <span class="zh">四道限制依次锁定过去、锁定当拍边界、只接收本地六位输入、每拍只跨一条邻边。并发实验把鲍勃移到 1 号节点。预算 12 下，每次本地滴答耗费 1 加翻转数。模式 C 固定外层的 n，让子胞先走两步，再用子胞的 u′ ⊕ 42 驱动外层。</span>
-      <span class="en">Four constraints fix the past, fix the immediate boundary, admit only a local six-bit input and limit transmission to one edge per tick. The concurrent run moves Bob to node 1. Each local beat spends one unit plus its flips from a budget of 12. Mode C holds the outer n fixed through two substeps, then feeds the inner u′ ⊕ 42 back to the outer port.</span>
+      <div id="firewalls">
+        <p><span class="zh">I · 历史锁定。past′₃ = now₃，每拍可改写历史的自由度为 0 位。</span>
+          <span class="en">I · Historical lock. past′₃ = now₃ leaves 0 bits of freedom to rewrite history in a single tick.</span></p>
+        <p><span class="zh">II · 当拍零瞬移。从真空出发，64 种六位指令的首拍公开位置都为 0（64 → 1）。</span>
+          <span class="en">II · No same-tick teleportation. From vacuum, all 64 six-bit commands give public position 0 on tick 1 (64 → 1).</span></p>
+        <p><span class="zh">III · 喉口隐私。近邻只读取公开位置，读不到本地六位喉口。光锥每拍最多沿立方体传播 1 条棱。</span>
+          <span class="en">III · Throat privacy. Nearest neighbors read only public positions. The local six-bit throat stays private. The light cone advances at most 1 cube edge per tick.</span></p>
+        <p><span class="zh">IV · 方向编译与运动学钟慢。初态真空、两拍零场时，最小翻转税等于目标跨轴数。翻转带宽为 12 时，跨 0 至 3 轴的固有时滴答数依次为 [12, 6, 4, 3]。</span>
+          <span class="en">IV · Directional compilation and kinematic time dilation. From vacuum with zero field for both ticks, the minimum flip tax equals the number of target axes. With a flip bandwidth of 12, crossing 0 to 3 axes gives [12, 6, 4, 3] proper-time beats.</span></p>
+      </div>
+      <span class="zh">并发实验把鲍勃移到 1 号节点。模式 C 固定外层的 n，让子胞先走两步，再用子胞的 u′ ⊕ 42 驱动外层。</span>
+      <span class="en">The concurrent run moves Bob to node 1. Mode C holds the outer n fixed through two substeps, then feeds the inner u′ ⊕ 42 back to the outer port.</span>
     </div></div>
     <div class="lean argued"><span class="ok">ARGUED</span><div>
       <span class="zh">同一拍的所有节点只读取旧快照。到对角至少要跨三条棱，所以第二拍才显现的扰动最早在第五拍抵达。</span>
