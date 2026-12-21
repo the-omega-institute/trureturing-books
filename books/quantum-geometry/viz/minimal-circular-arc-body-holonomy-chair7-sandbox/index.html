@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//MINIMAL-ARC-BODY · Minimal circular-arc body">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//MINIMAL-ARC-BODY · 极小圆弧体</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="minimal-circular-arc-body-holonomy-chair7-sandbox">
+<div class="app lab" id="minimal-arc-body-full-lab">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo">OMEGA<span>//</span>MINIMAL-ARC-BODY</h1>
+    </div>
+    <div class="status">
+      <span class="pill">§29.14 · A208</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="flat-cube-to-12arc-minimal-body-morph" aria-pressed="false"><span class="code">λ · 2³ → S²</span><span class="cn zh">立方体与十二弧</span><span class="cn en">Cube to sphere</span></button>
+        <button class="preset" type="button" data-preset="two-arc-cayley-rational-sphere-cascade" aria-pressed="false"><span class="code">(u, v) → (A, B, C)</span><span class="cn zh">两弧合成</span><span class="cn en">Two Cayley arcs</span></button>
+        <button class="preset" type="button" data-preset="octant-loop-90deg-vector-holonomy" aria-pressed="false"><span class="code">+X → +Y → +Z → +X</span><span class="cn zh">切向量和乐</span><span class="cn en">Vector holonomy</span></button>
+        <button class="preset" type="button" data-preset="spinor-quat-minus64-plus4096-double-cover" aria-pressed="false"><span class="code">q⁴ → q⁸</span><span class="cn zh">旋子双覆盖</span><span class="cn en">Spinor double cover</span></button>
+        <button class="preset" type="button" data-preset="punctured-chair7-throat42-3plus9-split" aria-pressed="false"><span class="code">12 = 3 + 9</span><span class="cn zh">Chair7 喉口</span><span class="cn en">Chair7 throat</span></button>
+      </div>
+      <p id="presetNote" class="note"></p>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">透镜</span><span class="en">Lens</span></h2>
+      <div class="chips lens-toggle" id="lenses" role="group" aria-label="读数透镜" data-aria-en="Readout lens">
+        <button class="chip" type="button" data-lens="num" aria-pressed="true">NUM</button>
+        <button class="chip" type="button" data-lens="model" aria-pressed="false">MODEL</button>
+      </div>
+      <div class="lean model" id="model" hidden><span class="ok">MODEL</span><span id="modelNote"></span></div>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="三维极小圆弧体交互舞台（WASD 旋转，加减号缩放，R 复位）" data-aria-en="Interactive 3D minimal circular-arc body stage (WASD orbit, plus or minus zoom, R reset)" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-label="可旋转的极小圆弧体" data-aria-en="Rotatable minimal circular-arc body"></canvas>
+      <button class="handle" type="button" id="stageHandle" aria-label="拖动或用方向键调节当前几何参数" data-aria-en="Drag or use arrow keys to adjust current geometric parameter"></button>
+      <div class="hud-tl">
+        <strong class="big" id="stageTitle"></strong>
+        <span class="sub" id="stageSub"></span>
+        <span class="sub" id="comparison"></span>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="stops" role="group" aria-label="对照状态" data-aria-en="Comparison states"></div>
+  </main>
+  <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">几何原理与依据</span><span class="en">Geometry and evidence</span></button>
+    <section class="panel sec">
+      <h2><span class="zh">参数</span><span class="en">Parameters</span></h2>
+      <label id="morphControl">λ <input type="range" id="lambda" min="0" max="1" step="0.01"><output for="lambda"></output></label>
+      <div id="cayleyControls" hidden>
+        <label>u <input type="range" id="u" min="0" max="5" step="1" value="2"><output for="u"></output></label>
+        <label>v <input type="range" id="v" min="0" max="5" step="1" value="3"><output for="v"></output></label>
+      </div>
+      <label id="loopControl" hidden>N <input type="range" id="loops" min="0" max="8" step="1"><output for="loops"></output></label>
+      <button id="puncture" class="chip" type="button" aria-pressed="true" hidden><span class="zh">移去 (+,+,+)</span><span class="en">Remove (+,+,+)</span></button>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="aside">NUM</span></h2>
+      <div class="key" id="hero"></div>
+      <dl id="readouts"></dl>
+    </section>
+    <div class="lean num"><span class="ok">NUM</span><span id="explain"></span></div>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="rew" aria-label="将演示归零" data-aria-en="Rewind demo">⏮</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示进度" data-aria-en="Demo progress">
+    </div>
+    <button class="chip" type="button" id="resetView"><span class="zh">视角复位</span><span class="en">Reset view</span></button>
+  </footer>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="sheet">
+    <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
+    <h2 id="drawerTitle"><span class="zh">§29.14 · 几何原理与依据</span><span class="en">§29.14 · Geometry and evidence</span></h2>
+    <p>
+      <span class="zh">正文 <a href="../../zh/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.html#sec-ch29-minimal-circular-arc-body-oksg-skeleton-holonomy-chair7" target="_top">§29.14</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A208</a></span>
+      <span class="en">Chapter <a href="../../en/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.html#sec-ch29-minimal-circular-arc-body-oksg-skeleton-holonomy-chair7" target="_top">§29.14</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A208</a></span>
+    </p>
+    <p><span class="zh">本页是数值实验，不是证明。</span><span class="en">This numerical experiment is not a proof.</span></p>
+    <div class="lean num"><span class="ok">NUM</span><span class="zh">u 确定 A/R 与截面半径 D/R，v 决定半径在 B/R、C/R 两轴上的分量。整数共用尺度 R。</span><span class="en">The first map sets A/R and the slice radius D/R from u. The second uses v to resolve D/R into B/R and C/R. Both parameters determine the common scale R.</span></div>
+    <p><code>(A, B, C, D, R) = ((1−u²)(1+v²), 2u(1−v²), 4uv, 2u(1+v²), (1+u²)(1+v²))</code></p>
+    <p><span class="zh">二阶截断 ℚ[η]/(η³) 只保留 1、η、η² 项。球面每个八分体有三个直角，角超为 3π/2 − π = π/2。</span><span class="en">The 2-jet cutoff ℚ[η]/(η³) keeps only 1, η and η². Each spherical octant has three right angles, giving excess 3π/2 − π = π/2.</span></p>
+    <p><span class="zh">平行移动依次绕 Z、X、Y 轴转动。每段上切向量的导数沿球面法向，因此切平面内的局部转角为零。</span><span class="en">Transport rotates about Z, X and Y in sequence. On each arc the derivative of the vector is normal to the sphere, so its local turn in the tangent plane is zero.</span></p>
+    <p><span class="zh">利普希茨整数四元数按右到左的顺序作用。每圈乘积为 (1+j)(1+i)(1+k) = 2(1+i)。归一化得到八阶旋子 (1+i)/√2。</span><span class="en">The Lipschitz integer quaternions act from right to left. One circuit gives (1+j)(1+i)(1+k) = 2(1+i). Normalizing gives the order-eight rotor (1+i)/√2.</span></p>
+    <p><span class="zh">以各弧的关联次数模 2 为对角元，所得投影的秩为奇数次弧数，零度为偶数次弧数。</span><span class="en">Use incidence parity on each arc as a diagonal projection. Its rank counts odd incidences and its nullity counts even ones.</span></p>
+    <div class="lean model"><span class="ok">MODEL</span><span class="zh">变形中途只作构形示意。把开口读作虫洞 42 并在其中嵌入子体是模型解释。</span><span class="en">The intermediate morph illustrates a change of shape. The wormhole at address 42 and its nested body are model interpretations.</span></div>
+    <div class="lean argued">
+      <span class="ok">ARGUED</span>
+      <ul>
+        <li><span class="zh">球面角超</span><span class="en">Spherical excess</span> · Girard (1629), Gauss (1827), Bonnet (1848)</li>
+        <li><span class="zh">克莱因瓶粘合</span><span class="en">Klein-bottle gluing</span> · Klein (1882), Hatcher (2002)</li>
+        <li><span class="zh">旋转、圆的有理参数化、正交映射与整数四元数</span><span class="en">Rotations, rational maps of the circle, orthogonal maps and integer quaternions</span> · Rodrigues (1840), Hamilton (1844), Cayley (1846), Lipschitz (1886), Hurwitz (1896)</li>
+        <li><span class="zh">测地平行移动与旋子双覆盖</span><span class="en">Geodesic parallel transport and the spinor double cover</span> · Levi-Civita (1917), Cartan (1922/1926), Dirac (1928)</li>
+        <li><span class="zh">单纯形曲率与格点规范链路</span><span class="en">Simplicial curvature and lattice gauge links</span> · Regge (1961), Wilson (1974)</li>
+        <li><span class="zh">Chair7 与 Chair44 自相似铺砖</span><span class="en">Chair7 and Chair44 rep-tiles</span> · Golomb (1964), Baake &amp; Grimm (2013), Tsiokos (2026)</li>
+      </ul>
+    </div>
+    <div class="lean open">
+      <span class="ok">OPEN</span>
+      <span class="zh">三个物理问题仍待解决。如何从嵌套的 Chair7 恢复连续统雷吉–杨–米尔斯作用量？手征费米子如何穿过三弧喉领并避免费米子倍增？能否从 3 + 9 剖分推出规范耦合常数的跑动而无需拟合参数？</span>
+      <span class="en">Three questions remain open. Can nested Chair7 cells recover the continuum Regge–Yang–Mills action? Can chiral fermions cross the three-arc collar without fermion doubling? Can the 3 + 9 split predict how gauge couplings run without free parameters?</span>
+    </div>
+    <p><span class="zh">§29.14 引用的 22 项结构基线各自只证明其前提下的数学陈述。它们不验证本页的数值实验或物理模型。</span><span class="en">Each of the 22 structural baselines cited in §29.14 establishes only its own mathematical statement under its stated assumptions. These results do not certify the simulations or physical models on this page.</span></p>
+    <p id="measurement"><span class="zh">以下八条声明的官方 Lean 后端测量均为零公理。依据为 trureturing 所钉提交的 D5 冻结记录</span><span class="en">The official Lean backend records an empty axiom list for each of the next eight declarations. The D5 measurements come from the pinned trureturing revision</span> <code>declarations[].axioms</code> · <code id="revision"></code></p>
+    <div class="lean" data-axiom-free>
+      <span class="ok">LEAN ✓</span>
+      <div>
+        <strong class="zh">8 项零公理基线</strong><strong class="en">8 zero-axiom baselines</strong>
+        <ol>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></li>
+          <li><a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></li>
+        </ol>
+      </div>
+    </div>
+    <div class="lean">
+      <span class="ok">LEAN ✓</span>
+      <div>
+        <strong class="zh">14 项通用冻结基线</strong><strong class="en">14 general frozen baselines</strong>
+        <ol start="9">
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" href="#" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></li>
+          <li><a data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" href="#" target="_blank" rel="noopener"><code>no_continuous_global_section</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" href="#" target="_blank" rel="noopener"><code>loop_iff</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" href="#" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></li>
+          <li><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components" href="#" target="_blank" rel="noopener"><code>clifford16_components</code></a></li>
+          <li><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent" href="#" target="_blank" rel="noopener"><code>clifford16_linearIndependent</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims" href="#" target="_blank" rel="noopener"><code>ps16_left_right_dims</code></a></li>
+          <li><a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></li>
+          <li><a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></li>
+          <li><a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></li>
+          <li><a data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" href="#" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></li>
+          <li><a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></li>
+          <li><a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
