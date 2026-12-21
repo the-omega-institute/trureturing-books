@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as same } from 'node:util';
 import { session, stageFirstChecks, settle, openStill, solidPixels } from '../../../../tools/node/viz-testkit.mjs';
 
 const book = 'quantum-geometry', id = 'punctured-3x21-wormhole42-polar-duality-sandbox';
+const chapter = 'ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md';
 const cards = [
   'cartesian-2x2cubed-to-polar-3x21-starburst',
   'nine-chair7-luban-collar-and-aperture-squeeze',
@@ -53,6 +55,8 @@ function verifyModel(s) {
   check('phase order matches the bit-plane rotation on all rays',
     s.rays.every(r => r.length === 3 && r.every((w,i) => rotate(w) === r[(i+1)%3])));
   check('first orbit runs through 0, 21, 63', same(s.rays[0], [0,21,63]));
+  check('each ray starts at phase 10, followed by 11 and 01', s.rays.every(r =>
+    same(r.map(w => coord(w ^ 42).find(Boolean)), [2,3,1])));
   const successor = new Map([[42,42]]);
   for (const r of s.rays) r.forEach((w,i) => successor.set(w, r[(i+1)%3]));
   const step = w => successor.get(w);
@@ -68,6 +72,9 @@ function verifyModel(s) {
   check('nine seven-site chairs, pairwise disjoint', s.chairs.length === 9 &&
     s.chairs.every(a => a.length === 7) && same(sorted(s.chairs.flat()), occupied));
   check('seven corner cuts, central chair and high collar', same(s.chairs.map(sorted), pieces));
+  check('§38.50.1 physical X, Y and Z chair masks', same(
+    [[1,6,0],[2,5,7],[4,3,8]].map(row => mask(row.flatMap(i => s.chairs[i]))),
+    [0x33003100009F00FFn,0x00CC02EC37603300n,0xCC33C813C800CC00n]));
   check('the two opposing chairs share precisely the missing vertex',
     same(central.filter(w => windows[7].includes(w)), [42]) &&
     mask(s.chairs.flat()) === BigInt.asUintN(64, ~(1n << 42n)));
@@ -88,6 +95,9 @@ function verifyModel(s) {
   check('ten six-bit slots and the foveated chain',
     s.word === '0x0AAAAAAAAAAAAAAA' && BigInt(s.word).toString(2) === '101010'.repeat(10) &&
     s.chain === 10*63+1);
+  check('both apertures account for the same 4096 addresses',
+    73*s.chairs.slice(0,8).flat().length + s.chairs[8].length + 1 === s.levels[1].size &&
+    3*s.levels[1].rays + 1 === 4096);
   check('five dimensions compare both apertures and both coordinates',
     s.matrix.length === 5 && s.matrix.every(r => r.length === 5 && r.every(Boolean)) &&
     same(s.matrix[0].slice(1), ['56+8','63+1','(2×2)³','3×21+1']) &&
@@ -180,11 +190,10 @@ async function comparison() {
 async function live() {
   const layout = await page.evaluate(() => ({
     strip: !!document.querySelector('#stage ~ .strip #plot'),
-    gids: new Set([...document.querySelectorAll('#drawer [data-lean-gid]')].map(a => a.dataset.leanGid)).size,
     cards: [...document.querySelectorAll('#presets [data-preset]')].map(b => b.dataset.preset)
   }));
   check('five citable presets in order', same(layout.cards,cards));
-  check('strip outside the stage and all 22 theorem links in the drawer', layout.strip && layout.gids === 22);
+  check('strip outside the stage', layout.strip);
   for (const [i,run] of [polar,puzzle,catalan,telescope,comparison].entries()) {
     await click('[data-preset="'+cards[i]+'"]');
     const s = await state(page);
@@ -204,7 +213,21 @@ async function live() {
 try {
   await T.goto(book,id,'?lang=en');
   await settle(page);
+  const registry = JSON.parse(readFileSync(new URL('../visualizations.json', import.meta.url), 'utf8'))
+    .visualizations.find(v => v.id === id);
+  const drawer = await page.locator('#drawer .lean').evaluateAll(boxes => boxes.map(box =>
+    [...box.querySelectorAll('[data-lean-gid]')].map(a => a.dataset.leanGid)));
+  const sidebar = await page.locator('#evidence .lean [data-lean-gid]').evaluateAll(
+    anchors => anchors.map(a => a.dataset.leanGid));
   for (const lang of ['zh', 'en']) {
+    const text = readFileSync(new URL('../../' + lang + '/' + chapter, import.meta.url), 'utf8');
+    const groups = [...text.matchAll(/^::: \{\.theorem .* lean="([^"]+)"/gm)].map(m => m[1].split(','));
+    const cited = new Set(groups.flat());
+    check(lang + ' §38.50 drawer matches both Lean groups', cited.size === 22 &&
+      same(groups.map(g => g.length), [8,14]) && same(drawer, groups));
+    check(lang + ' sidebar and registry cite only the chapter declarations',
+      same(sidebar, ['D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk']) &&
+      sidebar.every(gid => cited.has(gid)) && same(new Set(registry.lean.map(r => r.gid)), cited));
     const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
       anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
     check(lang + ' drawer links', same(links, [
