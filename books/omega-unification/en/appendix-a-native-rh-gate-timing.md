@@ -565,6 +565,35 @@ If the inequality fails, choose $\lambda$ strictly between the essential infimum
 
 On $Q_*=\delta_1+\delta_3$ with $q=1$ and $t=2$, the hinge difference is $0$ and $1$ at the two atoms. With ordinary mass conservation write $e(1)=-a$ and $e(3)=a$. The reciprocal cost is $4|a|/3$ and the loss is $a/3$, so the sharp loss is $\rho/4$. A zero carrier makes every residual identically zero. At budget zero, the test reduces to ordinary minimization on the band.
 
+#### A six-point test for a bounded carrier
+
+Assume the finite carrier is supported in $[c,s]$, and let $K$ be its topological support. For the proposed threshold $q$ and a fixed competitor $t$, use the smaller and larger thresholds as cuts and cover $K$ with the three closed regions they define. Keep the minimum and maximum of each nonempty intersection with $K$. This produces a set $E$ of at most six points. Empty intersections contribute no points and repeated endpoints count once. These are endpoints of the support within each region, so they may have zero mass and there may be gaps between them.
+
+For this fixed $t$, let $d=D/\rho$ with $\rho>0$. Errors of zero ordinary mass can reduce the residual gap by at most $D$ exactly when $D\ge0$ and every $x,y\in E$ satisfies
+$$
+|yF(x)-xF(y)|\le d(x+y).
+$$
+For a given slope $\lambda$, the function $F(w)-\lambda w$ is affine on each region, and its absolute value between the retained endpoints is bounded by the greater endpoint value. A continuous inequality holds almost everywhere exactly when it holds on $K$. It therefore suffices to intersect the slope intervals $[(F(x)-d)/x,(F(x)+d)/x]$ at the retained points. Comparing every lower endpoint with every upper endpoint gives the displayed inequalities. [Lean six-point certificate](https://github.com/the-omega-institute/trureturing/blob/fc28e71cd4deaf0cc56fa2a2d6f6348ebb3d7cf3/D5/S3/Geometry/ProbabilityTransport/MassRobustnessEndpoints.lean#L200)
+
+For example, at $q=1,t=2$, the least tolerance is $1/4$ on the support $\{1,3\}$ and $1/3$ on $\{1,2,3\}$, where the pair $(1,2)$ supplies the larger value. The two outer endpoints alone leave the least tolerance undetermined. Robustness still requires this test for every $t$ in the original closed band.
+
+#### The reciprocal cost of cancelling ordinary mass
+
+Let $Q_*$ be a nonzero finite measure on $[c,\infty)$ with $c>0$, and let $e$ be integrable with ordinary mass $a=\int e\,dQ_*$. Define the reciprocal distance to densities of zero ordinary mass by
+$$
+\inf_{\substack{h\text{ integrable}\\ \int h\,dQ_*=0}}
+\int \frac{|e(w)-h(w)|}{w}\,dQ_*(w).
+$$
+If the essential upper endpoint is finite and equals $s$, the infimum is $|a|/s$. If every open upper tail has positive mass, the infimum is zero. [Lean distance formula](https://github.com/the-omega-institute/trureturing/blob/dc30e3bb9e2f50fb15f9627b757937f02c203d02/D5/S3/Geometry/ProbabilityTransport/ReciprocalMassDistance.lean#L282)
+
+For a finite endpoint, a correction $u=e-h$ has $\int u\,dQ_*=a$, and
+$$
+|a|\le\int |u(w)|\,dQ_*(w)\le s\int\frac{|u(w)|}{w}\,dQ_*(w).
+$$
+For any $0<x<s$, normalize a constant on $(x,\infty)$ to give ordinary mass $a$. Its reciprocal cost is at most $|a|/x$. Let $x$ increase to $s$, or take $x$ arbitrarily large in the unbounded case. When $a=0$, use $h=e$. For $a\ne0$ and finite $s$, equality in the second inequality forces $u$ to vanish almost everywhere below $s$, so attainment requires an atom at $s$. An atom suffices by normalizing a constant there. In the unbounded case with $a\ne0$, zero distance cannot be attained because a zero reciprocal norm forces $u=0$ almost everywhere.
+
+For an unbounded carrier, fix an integrable baseline density and compare $q$ and $t$ on a closed band $[l,r]$ with $c\le l$. The approximation stays within the original positive budget $\rho$. If $e$ has reciprocal norm at most $\rho$, remove its ordinary mass with a tail correction of reciprocal norm at most $\delta>0$, then multiply the result by $\rho/(\rho+\delta)$. The resulting error has ordinary mass zero, stays within budget, and is within reciprocal distance $2\delta$ of $e$. Each residual gap changes by at most this distance times $|t-q|$. Thus for every proposed threshold the stability criterion under ordinary mass conservation equals the unrestricted criterion. [Lean robustness equivalence](https://github.com/the-omega-institute/trureturing/blob/dc30e3bb9e2f50fb15f9627b757937f02c203d02/D5/S3/Geometry/ProbabilityTransport/ReciprocalMassDistance.lean#L220)
+
 #### A finite approximation with original readouts
 
 Let the finite measure $\mu$ be carried by a measurable set $S$ of positive times, with a measurable readout $F$ integrable under $\mu$. Use $N\ge1$ time bins with endpoints $a q^{2i}$, where $a>0$ and $q\ge1$, and $M\ge1$ readout bins with endpoints $b+j\eta$, of width $\eta$. For strictly increasing cuts, each internal endpoint is assigned to the bin starting there and both outer endpoints are included. Coincident cuts assign the singleton window to the last bin. A negative readout width gives an empty window. Write $A$ for the points of $S$ that lie in the time window and have readout in the readout window.
