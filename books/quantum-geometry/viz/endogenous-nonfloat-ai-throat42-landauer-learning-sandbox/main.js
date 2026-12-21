@@ -366,15 +366,20 @@ function drawInspector({ model, px }) {
 const scenes = { [MASS]: drawMass, [LEARN]: drawLearning, [BATH]: drawBath, [PARITY]: drawParity, [INSPECT]: drawInspector };
 function show(result, rows) {
   text('stageResult', result);
-  $('readouts').replaceChildren(...rows.map(([id, label, value], i) => {
+  const details = new Set(['registers', 'errors', 'hold', 'complement', 'clampRule',
+    'frames', 'lookup', 'gate0', 'gate1', 'gate2', 'pole']);
+  const main = [], extra = [];
+  rows.forEach(([id, label, value], i) => {
     const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
     d.className = i ? 'wide' : 'key';
     dt.textContent = label;
     dd.id = id;
     dd.textContent = value;
     d.append(dt, dd);
-    return d;
-  }));
+    (details.has(id) ? extra : main).push(d);
+  });
+  $('readouts').replaceChildren(...main);
+  $('details').replaceChildren(...extra);
 }
 
 function readouts() {
@@ -393,7 +398,7 @@ function readouts() {
     const a = 2 ** 54, b = -a, c = 1;
     const rounding = '(a + b) + 1 = ' + ((a + b) + c) + '   ·   a + (b + 1) = ' + (a + (b + c));
     show('VRAM · ' + rate(0) + '     |     N_active = ' + n + ' · ⌊12 / (1 + ' + n + ')⌋ = ' + rate(n) +
-      (TRV.shot ? '\na = 2⁵⁴ · b = −a · ' + rounding : ''), [
+      (TRV.shot || TRV.figure ? '\na = 2⁵⁴ · b = −a · ' + rounding : ''), [
       ['load', L('内生帧率', 'Internal frame rate'), '12 / ' + (1 + n) + ' = ' + rate(n)],
       ['external', L('外置负载', 'Off-universe VRAM · internal load'), 0],
       ['mass', L('每步开销 · 基础 + 活跃门数', 'Step cost · base + active gates'), '1 + ' + n + ' × 1'],

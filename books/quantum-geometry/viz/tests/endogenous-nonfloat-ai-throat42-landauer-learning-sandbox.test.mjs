@@ -98,6 +98,40 @@ check('standalone index labels', await crumb.innerText() === '◂ Visualizations
 check('only non-theorem evidence', await page.locator('[data-lean-gid], .lean:not(.num,.model,.argued,.open), .okmark, .c-ok, .sw.ok, .ro .ok').count() === 0);
 const current = () => page.evaluate(() => window.ENDOGENOUS42_DEBUG.state);
 const audit = await page.evaluate(() => window.ENDOGENOUS42_DEBUG.audit);
+// Independent reference: three arrays of truth-table rows and a FIFO of packets.
+// Write the desired row directly. A changed row emits one, even on a correct
+// prediction under a saturated input. Only prediction error drives recoil.
+function expectedTrace(mode) {
+  const gates = Array.from({ length: 3 }, () => [0, 1, 0, 1]);
+  const law = [[0, 1, 1, 0], [1, 1, 1, 0], [0, 1, 1, 1]];
+  const ring = Array(16).fill(mode === 'cold' ? 0 : 7);
+  let past3 = 0, now3 = 0;
+  return Array.from({ length: 18 }, (_, tick) => {
+    const env3 = tick * 3 % 8;
+    const brain12 = gates.flat().reduceRight((n, bit) => 2 * n + bit, 0);
+    const rad48 = ring.reduceRight((n, packet) => 8n * n + BigInt(packet), 0n);
+    const snapshot = { env3, past3, now3, brain12, rad48 };
+    const [z, y, x] = env3.toString(2).padStart(3, '0').split('').map(Number);
+    const rows = [x + 2 * y, x + 2 * z, y + 2 * z];
+    const packet = ring.shift();
+    let emitted = 0, recoil = 0;
+    rows.forEach((row, k) => {
+      const target = law[k][row];
+      const incoming = mode === 'clamped' || Math.floor(packet / 2 ** k) % 2;
+      const next = incoming ? 1 - target : target;
+      if (gates[k][row] !== target) recoil += 2 ** k;
+      if (gates[k][row] !== next) emitted += 2 ** k;
+      gates[k][row] = next;
+    });
+    ring.push(emitted);
+    [past3, now3] = [now3, past3 ^ recoil];
+    return snapshot;
+  });
+}
+const expectedCold = expectedTrace('cold'), expectedHot = expectedTrace('hot');
+equal('independent cold FIFO and recoil', audit.cold, expectedCold);
+equal('independent saturated FIFO and recoil', audit.hot, expectedHot);
+equal('independent clamped trajectory', audit.clamped, expectedTrace('clamped'));
 equal('cold learning flip counts', audit.flips.slice(1, 9), [1, 1, 2, 0, 1, 1, 0, 0]);
 equal('cold reaches law at tick 6', audit.cold[6].brain12, 0xE76);
 equal('cold holds through 16 then wraps', audit.cold.slice(6).map(u => u.brain12), [...Array(11).fill(0xE76), 0xE66]);
@@ -144,7 +178,7 @@ equal('each flipped bit enters the ring once before wrap', audit.cold.slice(0, 1
 equal('hot and cold states invert at every tick', await page.evaluate(() => {
   const D = ENDOGENOUS42_DEBUG, { cold, hot } = D.audit;
   return [cold, hot].map(path => path.slice(1).map(u => D.invertClosedUniverse(0xE76, u)));
-}), [audit.cold.slice(0, 17), audit.hot.slice(0, 17)]);
+}), [expectedCold.slice(0, 17), expectedHot.slice(0, 17)]);
 const lut = await page.evaluate(() => {
   const D = ENDOGENOUS42_DEBUG;
   return Array.from({ length: 64 }, (_, i) => D.eval6Lut(D.LUT, i));
@@ -174,6 +208,8 @@ const maxima = [3, 17, 15, 17, 63];
 for (const [i, id] of PRESETS.entries()) {
   await select(page, i, 0);
   equal('selected card ' + id, (await current()).card, id);
+  check('one key result and at most six supporting readings', await page.locator('#readouts > .key').count() === 1 &&
+    await page.locator('#readouts > .wide').count() <= 6);
   const pos = await handle.boundingBox();
   check('visible projected handle ' + id, !!pos);
   if (!pos) continue;
@@ -393,12 +429,14 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]])
     if (i === 0) {
       await click('[data-tick="0"]');
       equal('external load', (await state()).n, 0);
+      const example = await p.innerText('#stageResult');
+      check('rounding visible in the cited HTML figure', example.includes('(a + b) + 1 = 1') && example.includes('a + (b + 1) = 0'));
       await click('#loadChoices [data-tick="3"]');
       equal('internal gates', (await state()).n, 3);
     } else if (i === 1) {
       for (const tick of [6, 16, 17]) {
         await click('#learnChoices [data-tick="' + tick + '"]');
-        equal('cold stop ' + tick, (await state()).u, audit.cold[tick]);
+        equal('cold stop ' + tick, (await state()).u, expectedCold[tick]);
         if (tick === 6) {
           await p.keyboard.press('Space');
           check('Space resumes after pointer stop', (await state()).playing);
@@ -423,7 +461,7 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]])
     } else if (i === 3) {
       for (const tick of [4, 16, 17]) {
         await click('[data-mode="hot"][data-tick="' + tick + '"]');
-        equal('hot stop ' + tick, (await state()).bath, audit.hot[tick]);
+        equal('hot stop ' + tick, (await state()).bath, expectedHot[tick]);
       }
       await click('[data-mode="clamp"]');
       equal('clamp instead of wrap', (await state()).bath.brain12, 0x189);
