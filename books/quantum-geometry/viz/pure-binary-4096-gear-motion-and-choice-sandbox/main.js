@@ -312,7 +312,7 @@ function drawCascade(s) {
   g.bead('42',[0,0,-.16],P.magenta,.077);
 }
 
-const agentColors = [P.blue, P.magenta, P.violet];
+const choiceColor = right => right ? P.magenta : P.cyan;
 function drawChoice(s) {
   const paths = [[-1.13,0,1],[1.13,0,1]], hub = [0,0,.27];
   const deep = s.agents.map((_,i) => [(i-1)*.54,0,-1.32]);
@@ -326,14 +326,14 @@ function drawChoice(s) {
   }
   for (const i of [0,1]) {
     g.line([hub, paths[i]], P.ink,.4);
-    g.block('branch'+i,paths[i],[.1,.1,.1],i === +s.choices[s.t] ? agentColors[s.t] : P.ink,.68);
+    g.block('branch'+i,paths[i],[.1,.1,.1],choiceColor(i),i === +s.choices[s.t] ? 1 : .45);
   }
   for (const [i,choice] of s.choices.entries()) {
-    const color = agentColors[i], active = i === s.t;
+    const color = choiceColor(choice), active = i === s.t;
     const offset = [0,0,(i-1)*.1];
     const p = add(hub,offset);
-    g.bead('deep'+i,deep[i],color,.09);
-    g.arrow(deep[i],p,color,active ? 5 : 2);
+    g.bead('deep'+i,deep[i],P.violet,.09);
+    g.arrow(deep[i],p,P.violet,active ? 5 : 2);
     g.arrow(p,add(paths[+choice],offset),color,active ? 6 : 2,active ? 1 : .58);
   }
   g.block('shell',hub,[.155,.155,.155],P.violet,.64);
@@ -414,7 +414,7 @@ function readouts(s) {
         [L('父角','Parent'),xor],[L('静止 + 跳跃','Static + jumps'),corners.length+' + '+jumps.length+' = '+(corners.length+jumps.length)],
         [L('MODEL · 空间平铺','MODEL · Spatial tiling'),scaleNote()]],
       L('固定父角后，两个过去和一个现在仍可任选。每个父角收下 2⁹ 个微态。','Fix a parent. Both past corners and one present corner remain free, giving 2⁹ microstates per parent.'));
-    return [L('哪几条棱通电？','Which edges carry current?'),s.switches.reverse()];
+    return [L('哪几条棱通电？','Which edges carry current?'),s.switches.slice().reverse()];
   }
   if (card === FREEZE) {
     cornerControl.set(s.t,true);
@@ -460,7 +460,7 @@ function readouts(s) {
     const action = Number(decision)+' ('+direction(decision)+')';
     display('K = '+k,label,L('分岔','Fork')+' · '+s.volume.toLocaleString('en-US')+' ∶ 1',
       rule+' → '+action,
-      agentLabels.map((name,i) => [['cy','mg','vi'][i],name+' → '+direction(s.choices[i])]),
+      agentLabels.map((name,i) => [s.choices[i] ? 'mg' : 'left',name+' → '+direction(s.choices[i])]),
       [[L('行动','Action'),action], [L('外壳','Shell'),tuple(a.shell)],
         [L('输入','Input'),tuple(push)],['('+popcnt(a.shell)+' + '+popcnt(push)+') mod 2',Number(!s.balanced)],
         ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
@@ -469,13 +469,14 @@ function readouts(s) {
     return [L('三人走哪一边？','Which way do A, B and C go?'),s.choices.map(Number)];
   }
   cases.set(s.t,true);
-  const msg = s.reveal ? 'some '+Number(s.prediction) : 'none';
+  const msg = s.reveal ? L('公开 ','some ')+Number(s.prediction) : L('保密','none');
   display(L('自己 · 预测','Own · prediction'),+s.own+' · '+ +s.prediction,
-    'Code == Data · 12 bit',msg+' → '+Number(s.act)+(s.reveal ? ' ≠ '+Number(s.prediction) : ''),
+    L('代码即数据 · 12 位','Code == Data · 12 bit'),msg+' → '+Number(s.act)+(s.reveal ? ' ≠ '+Number(s.prediction) : ''),
     [['cy',L('因果锥','Cone')],['vi',L('反相器','Inverter')],['mg',L('预测','Prediction')],
       ['ik',L('公开后逃逸','Escapes if disclosed')+' '+s.refuted+' / '+disclosed.length]],
     [[L('公开后被推翻','Disclosed and refuted'),s.refuted+' / '+disclosed.length],
-      ['ownChoice',s.own],['demonPred',s.prediction],['disclosedPred',msg],['reflectiveAct',s.act]],
+      [L('原选择','Own choice'),Number(s.own)],[L('预测','Prediction'),Number(s.prediction)],
+      [L('收到的预测','Disclosed prediction'),msg],[L('行动','Action'),Number(s.act)]],
     s.reveal ? L('公开预测进入因果锥，行动立即取反。','The disclosed bit enters the cone. The agent acts against it.') :
       L('预测留在锥外，行动保持原选择。','The prediction stays outside the cone. The agent keeps the original choice.'));
   return [L('四种输入的行动','Actions for four inputs'),seq(4).map(i => +experiment(i,reveal).act)];

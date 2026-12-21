@@ -45,10 +45,45 @@ async function rotation(p, n) {
     check(role+' projected rotation '+n,Math.abs(angle-expected) < .01,JSON.stringify({angle,expected,points}));
   }
 }
+async function edgeBits(p,h) {
+  const positions = await p.evaluate(() => {
+    const marks = new Map(TRV.solids[0].marks().map(m => [m.key,m]));
+    return BINARY_GEAR_DEBUG.state.edges.map(([a,b],i) => {
+      const dot = marks.get('bit'+i);
+      const distance = n => {
+        const corner = marks.get('corner'+n);
+        return Math.hypot(dot.x-corner.x,dot.y-corner.y);
+      };
+      return Number(distance(b) < distance(a));
+    });
+  });
+  eq('projected edge switches h='+h,positions,seq(12).map(i => (h >> i) & 1));
+}
+
+async function branchColors(p,expected) {
+  // Observe material arguments at the shared renderer boundary during a real repaint.
+  const result = await p.evaluate(() => {
+    const scene = TRV.solids[0], {poly,arrow} = scene, blocks = {}, arrows = [];
+    const role = color => color === TRV.palette.cyan ? 'left' : color === TRV.palette.magenta ? 'right' : color;
+    scene.poly = (name,mesh,style) => {
+      if (name.startsWith('branch')) blocks[name] = role(style.color);
+      return poly(name,mesh,style);
+    };
+    scene.arrow = (a,b,style) => {
+      if (Math.abs(b[0]-a[0]) > Math.abs(b[2]-a[2])) arrows.push(role(style.color));
+      return arrow(a,b,style);
+    };
+    try { paint.now(); } finally { Object.assign(scene,{poly,arrow}); }
+    return {blocks,arrows};
+  });
+  eq('materials follow direction '+expected,result,{blocks:{branch0:'left',branch1:'right'},arrows:expected});
+}
+
 async function math(p) {
   const click = selector => apply(p, selector);
   const fill = (selector, n) => apply(p, selector, n);
   const start = await click(card(0));
+  await edgeBits(p,2730);
   // Read the binary string from the most significant end. Count unequal present bits.
   const words = seq(4096).map(n => n.toString(2).padStart(12,'0'));
   const expected = words.map(word => parseInt([0,2,4].map(j => Number(word[j] !== word[j+6])).join(''),2));
@@ -86,6 +121,7 @@ async function math(p) {
   for (const i of seq(12)) {
     const s = await click('[data-bit="'+i+'"]');
     eq('toggle switch '+i,[s.h,s.stage],[2**(i+1)-1,2]);
+    await edgeBits(p,s.h);
   }
   const freeze = await click(card(1));
   eq('zero static self-loop solutions',freeze.staticSolutions,[]);
@@ -122,6 +158,12 @@ async function math(p) {
     check('wrap visible '+n,(await p.innerText('#subtitle')).endsWith('= 0'));
   }
   await click(card(3));
+  await branchColors(p,['left','right','right']);
+  await click('[data-memory-bit="0"]');
+  await branchColors(p,['right','right','right']);
+  await click('[data-push="1"]');
+  await branchColors(p,['left','left','left']);
+  await click('[data-agent="0"]');
   // XOR preserves the sum of the individual bit counts modulo two (§38.52.8).
   const weights = seq(512).map(n => n.toString(2).split('1').length - 1);
   const mismatch = await p.evaluate(weights => {
@@ -396,6 +438,13 @@ async function desktop(p) {
       eq(lang+' card '+i,s.card,presets[i]);
       await geometry(p,'desk '+lang+i);
       await appearance(p,lang,i);
+      if (lang === 'zh' && i === 4) {
+        for (const reveal of [0,1]) {
+          await apply(p,'[data-reveal="'+reveal+'"]');
+          const text = await p.innerText('#values');
+          check('Chinese disclosure '+reveal,text.includes(reveal ? '公开 0' : '保密') && !/[A-Za-z]/.test(text),text);
+        }
+      }
       if (lang === 'en') await interaction(p,i);
     }
     await apply(p,'#infoBtn');

@@ -9,6 +9,7 @@
 }
 body { background-image: none; }
 #stage .sw.cy { background: var(--tr-blue); }
+#stage .sw.left { background: var(--tr-cyan); }
 #stage {
   container-type: size;
   height: 100%;
