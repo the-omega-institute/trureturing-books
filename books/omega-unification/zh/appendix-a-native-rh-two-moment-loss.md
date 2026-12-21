@@ -195,7 +195,7 @@ $$
 
 ## 预算覆盖全部容量时的最优斜率
 
-设 $c_0=A>0$、$c_1=E>0$ 且 $B\ge A+E$。容量全部用尽时，均值为 $q=E/(A+E)$。对于连续凹读出，斜率 $b$ 最小化 $H_C$，当且仅当对每个 $t\in[0,1]$ 有 $F(t)-bt\le F(q)-bq$。
+设 $c_0=A>0$、$c_1=E>0$ 且 $B\ge A+E$。容量全部用尽时，均值为 $q=E/(A+E)$。对于连续凹读出，斜率 $b$ 最小化 $H_C$，当且仅当对每个 $t\in[0,1]$ 有 $F(t)-bt\le F(q)-bq$。 [最优斜率的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L229)
 
 取移除测度 $C$ 和增加测度 $(A+E)\delta_q$，即可达到等矩最大值。若斜率最优，把增加测度换成 $(A+E)\delta_t$ 后，校正收益至多等于原收益，因此得到上述支撑不等式。反过来，取任意可行对，把共同质量补足到 $A+E$。补足不改变校正收益，并使移除测度等于 $C$，因为被容量支配且总质量相等的有限测度必等于容量。支撑不等式控制校正后的增加读出，因此把所有校正收益界在等矩最大值以内。
 
@@ -204,4 +204,4 @@ $$
 b=\frac12\sqrt{\frac{A+E}{E}},
 \qquad M=\sqrt{E(A+E)}-E.
 $$
-固定 $A>0$，令 $E$ 在满足 $B\ge A+E$ 的范围内趋于零，归一化斜率 $\sqrt E\,b$ 趋于 $\sqrt A/2$，归一化最大值 $M/\sqrt E$ 趋于 $\sqrt A$。
+固定 $A>0$，令 $E$ 在满足 $B\ge A+E$ 的范围内趋于零，归一化斜率 $\sqrt E\,b$ 趋于 $\sqrt A/2$，归一化最大值 $M/\sqrt E$ 趋于 $\sqrt A$。 [归一化极限的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
