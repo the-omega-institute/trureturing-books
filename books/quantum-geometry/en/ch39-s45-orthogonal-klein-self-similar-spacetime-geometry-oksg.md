@@ -146,6 +146,14 @@ The master panorama below aligns **$\mathbf{OKSG}$ (spacetime geometry in Chapte
 `64 : [448 + 448] : 3136` (`1 : 14 : 49`) Convection, `{5, 7, 11, 13}` Prime Remainder Axes (`0xAAA = 2730`), Four Endogenous Logics, and Master `OKSG ↔ OQRC` Duality (`OMEGA//OKSG-COSMOS` · `sectors-1-14-49-primes-logics-oqrc-duality`): Audits the equal directional transition counts $448 - 448 = 0$ (zero net flux under symmetric weights and a uniform stationary distribution), the paraconsistent Klein fixed point $\neg_{\mathcal{K}}(42) = 42$, and tier-by-tier computation–spacetime duality (`NUM` / `MODEL`).
 :::
 
+How can you tell whether one trip around the Klein throat has brought you back to your starting point? Mark two points in the same row, one at $u=0$ and the other at $u=1$. Just before they cross the seam in the film, predict which column each will land in.
+
+::: {.film src="across-the-klein-seam"}
+Across the Klein Seam. On the cyan track, the spine point returns to column $0$ in one turn. Follow the amber dot on the magenta track from column $1$ to column $3$ and back to column $1$ on the second turn. Retrace both paths in the [full laboratory](#oksg-cosmos-full-lab) under “Klein throat”.
+:::
+
+The gluing rule determines how many turns each point needs. The ratio $1:14:49$ at the end of the film answers a different question. How many members of an input–output pair lie in the diagonal core? Once we have counted the three kinds of transitions, what would it take to explain the observed cosmological abundances?
+
 ---
 
 ## 39.15.4 The `OKSG` Pentad Model $\mathfrak{G}_{\mathrm{OKSG}}$, Ten-Channel Float-Free Audit, Open Frontiers, and Four-Tier Epistemic Accounting {#sec-ch39-45-4}
