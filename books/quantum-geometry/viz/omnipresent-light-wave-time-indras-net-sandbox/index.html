@@ -152,30 +152,19 @@
     </div>
     <p class="lede"><span class="zh">这幅图不是证明。位运算给出有限模型内的结果。</span><span class="en">This figure is not a proof. The bit operations give results within a finite model.</span></p>
     <div class="lean num"><span class="ok">NUM</span><div>
-      <p>Fix(κ₆) = {21,22,25,26,37,38,41,42}<br>
-        <span class="zh">静止字中有 0 / 8 个满足 κ₆ 不动条件。只有 42 也在三相旋转下不动。</span>
-        <span class="en">Of the static words, 0 / 8 are fixed by κ₆. Only 42 is fixed by both κ₆ and the three-phase rotation.</span></p>
+      <p><span id="fixedWords"></span><br><span id="jointFixed"></span></p>
       <p>§39.20.1 (39.20.2) · Φ₀,₀(p,n,42) = (n, p ⊕ Sn, 42)<br>
         n = x + 2y + 4z, Sn = y + 2z + 4x</p>
-      <p><span class="zh">当前三位循环右移一位，与过去三位异或。只有整字变化才计一拍。十五步后，2688 原地不动（0 / 15），2696 首次返回（15 / 15）。</span>
-        <span class="en">Rotate the current three bits right once and XOR with the past. Only changes count as ticks. In fifteen steps, 2688 stays fixed (0 / 15) and 2696 makes its first return (15 / 15).</span></p>
-      <p>𝔽₂[S]/(S³ − 1) ≅ 𝔽₂ × 𝔽₄<br>
-        <span class="zh">1 条各向同性对角环（周期 3），3 条纯横模环（周期 5），3 条耦合手性波环（周期 lcm(3,5) = 15）。</span>
-        <span class="en">One isotropic diagonal cycle of period 3, three pure transverse cycles of period 5, and three coupled chiral cycles of period lcm(3,5) = 15.</span></p>
+      <p><span class="zh">当前三位循环右移一位，与过去三位异或。只有整字变化才计一拍。</span>
+        <span class="en">Rotate the current three bits right once and XOR with the past. Only changes count as ticks.</span>
+        <span id="returns"></span></p>
+      <p>𝔽₂[S]/(S³ − 1) ≅ 𝔽₂ × 𝔽₄<br><span id="orbitTypes"></span></p>
       <p id="census"></p>
-      <p>E · B = E · k = B · k = 0<br>‖E‖² + ‖B‖² = 2<br>
-        <span class="zh">横波沿 k = (0,0,1) 传播。四相中每一步 (E,B) → (−B,E) 都保持 E × B = k。十五拍后还差一次四分之一转，因此不存在保相位的 15 到 4 投影。两者的乘积周期为 lcm(15, 4) = 60。</span>
-        <span class="en">Along k = (0,0,1), each quarter turn (E,B) → (−B,E) preserves E × B = k. After 15 steps the vectors are one turn short, ruling out a phase-preserving projection onto the four phases. The product period is lcm(15, 4) = 60.</span></p>
-      <p><span class="zh">腔内去程 (1,0,0,1) 和回程 (1,0,0,−1) 各为类光，Δτ² = 0。发射至返回的总位移 (2,0,0,0) 为类时，Δτ² = 4 &gt; 0，Δτ = 2。</span>
-        <span class="en">The outbound (1,0,0,1) and inbound (1,0,0,−1) legs are each null, Δτ² = 0. The emission-to-return separation (2,0,0,0) is timelike, Δτ² = 4 &gt; 0 and Δτ = 2.</span></p>
-      <p>Δτ² = Δt² − ‖Δx‖²<br>(15,0,0,0) ⇒ Δτ² = 225</p>
-      <p>0xAAA = 2730 · (42,42) ⇄ (10,10,10)<br>
-        κ₁₂(2730) = 2730 · Γ₁₂(2730) = (1,1,1) = π_pix(2730)<br>
-        <span class="zh">κ₁₂ 固定整字，Γ₁₂ 复现外帧。按波律 Φ₀,₀，2730 = ι₃,₃,₆(2,5,42) → 2725，所在十五拍环与 2696 的环不相交。</span>
-        <span class="en">κ₁₂ fixes the word and Γ₁₂ reproduces its outer frame. Under Φ₀,₀, 2730 = ι₃,₃,₆(2,5,42) → 2725 on a 15-cycle disjoint from the orbit of 2696.</span></p>
-      <p>T_a(w) = w ⊕ (a ⊕ 42) · T_a(a) = 42<br>
-        <span class="zh">每个中心 a 都有 21 条三相射线。每条射线的三字异或以及其余 63 字的异或都等于 a。0x0AAAAAAAAAAAAAAA 的十个六位壳均为 42。</span>
-        <span class="en">Each center a has 21 three-phase rays. The XOR of each triple and the XOR of all 63 other words both equal a. All ten six-bit layers of 0x0AAAAAAAAAAAAAAA read 42.</span></p>
+      <p><span id="fields"></span><br><span id="jointPeriod"></span></p>
+      <p id="legsAndReturn"></p>
+      <p>Δτ² = Δt² − ‖Δx‖²<br><span id="foldedCycle"></span></p>
+      <p><span id="slicings"></span><br><span id="coreMaps"></span><br><span id="coreCycle"></span></p>
+      <p><span id="recenter"></span><br><span id="rayCounts"></span></p>
       <span class="zh">三相异或归心</span><span class="en">Three-phase XOR recovers the center</span> · <span id="chartCount"></span>
     </div></div>
     <div class="lean model"><span class="ok">MODEL</span><div>

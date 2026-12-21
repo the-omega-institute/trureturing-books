@@ -57,13 +57,21 @@ eq('unlit word never ticks', data.waves[0], range(16).map(() => ({ word: 2688, t
 const orbit = [[0,1],[1,4],[4,3],[3,1],[1,7],[7,6],[6,4],[4,4],[4,6],[6,7],[7,1],[1,3],[3,4],[4,1],[1,0],[0,1]];
 eq('first bit follows the 15-tick orbit', data.waves[1], orbit.map(([p,n], ticks) => ({ word: 2688 + p + 8*n, ticks })));
 const words = range(64);
+// A fixed pair has unlike bits. Enumerate bit strings independently of the page's maps.
+const kleinFixed = words.filter(w => /^(01|10){3}$/.test(w.toString(2).padStart(6, '0')));
+const binaryPeriod = orbit.findIndex(([p,n],i) => i > 0 && p === 0 && n === 1);
+const orientations = ['+x', '-y', '-x', '+y'];
+const jointReturn = range(binaryPeriod * orientations.length + 1)
+  .find(i => i > 0 && !(i % binaryPeriod) && orientations[i % orientations.length] === '+x');
+const foldedSq = binaryPeriod ** 2; // The two endpoints share the same spatial coordinates.
+const periodText = `lcm(${binaryPeriod}, ${orientations.length}) = ${jointReturn}`;
 // Eq. 39.20.2 encodes (y,z,x) with the x input in the least significant bit.
 const S = [0,4,1,5,2,6,3,7];
 eq('linear transition on all 64 pairs', data.next, words.map(w => {
   const p = w % 8, n = Math.floor(w / 8);
   return 2688 + n + 8 * (p ^ S[n]);
 }));
-const advance = w => data.next[w] - 2688;
+const advance = w => Math.floor(w / 8) + 8 * (w % 8 ^ S[Math.floor(w / 8)]);
 check('T^15 fixes all 64 pairs', words.every(w => range(15).reduce(advance, w) === w));
 eq('nonzero orbit periods', sort(data.cycles.map(c => c.length)), [3,5,5,5,15,15,15]);
 eq('diagonal orbit', sort(data.cycles.find(c => c.length === 3) || []), [7,56,63]);
@@ -77,9 +85,9 @@ check('every cycle closes at 42', data.cycles.every(c => c.every((w,i) => data.n
 const x = [1,0,0], y = [0,1,0], nx = [-1,0,0], ny = [0,-1,0];
 eq('quarter-turn orientations', data.phases, [[x,y],[ny,x],[nx,ny],[y,nx],[x,y]]);
 eq('orthogonal frames carry positive flux', data.fields, range(5).map(() => [0,0,0,[0,0,1]]));
-const product = range(60).map(i => JSON.stringify([data.waves[1][i%15].word, data.phases[i%4]]));
-eq('four-phase and binary witnesses have 60 distinct joint phases', new Set(product).size, 60);
-eq('Minkowski intervals', data.intervals, [0,0,4,225,-28]);
+const product = range(jointReturn).map(i => JSON.stringify([data.waves[1][i%binaryPeriod].word, data.phases[i%orientations.length]]));
+eq('four-phase and binary witnesses have distinct joint phases', new Set(product).size, jointReturn);
+eq('Minkowski intervals', data.intervals, [0,0,4,foldedSq,-28]);
 eq('dual slicing and self-reference', [data.core,data.halves,data.gates,data.K12,data.total],
   [2*3*5*7*13,[42,42],[10,10,10],2730,42]);
 eq('hold gates reproduce the outer frame', [data.gamma, data.pixel], [[1,1,1],[1,1,1]]);
@@ -197,7 +205,7 @@ for (const slider of ['#lam', '#dial']) {
 await page.click('#step');
 await synced('Step advances the displayed frame', displayed + 1);
 await choose(page,1);
-check('product period in the vector preset', (await read('#presetNote')).includes('lcm(15, 4) = 60'));
+check('product period in the vector preset', (await read('#presetNote')).includes(periodText));
 for (const t of range(5)) {
   await slide(t);
   eq('transverse HUD ' + t, [await read('#dots'),await read('#flux'),await read('#electric')],
@@ -273,10 +281,58 @@ for (const key of ['a','d','w','s','+','-']) {
   eq('reset after ' + key, await camera(), home);
 }
 
+// Model-space landmarks and points between beads. Project using the prescribed
+// camera angles, independently of the scene's own projector and readouts.
+function landmarks(i) {
+  const turns = (r, f, z) => [r*Math.cos(2*Math.PI*f), r*Math.sin(2*Math.PI*f), z];
+  switch (i) {
+    case 0: return {
+      view: [-.42,.91], selected: turns(.68,5/15,.31), surface: true,
+      beads: ['inner42', ...[0,3,12,15,48,51,60,63].map(w => 'dark'+w),
+        ...orbit.slice(0,-1).flatMap(([p,n],t) => range(6).filter(j => (p+8*n) & (1<<j)).map(j => 'b'+t+'-'+j))],
+      probes: range(12).map(j => turns(.68,j/12,.275)),
+    };
+    case 1: return {
+      view: [-.56,.57], selected: [0,-.78,0], beads: ['field0','field1'],
+      probes: [-.5,-.25,.25,.5].flatMap(f => [turns(.52,f-.25,1.52*f), turns(.52,f,1.52*f)]),
+    };
+    case 2: return {
+      view: [-.23,.32], selected: [.25,0,.69], surface: true,
+      beads: ['event0','event1','event2','light'],
+      probes: [[-.32,0,0],[.5,0,-.345],[.5,0,.345],...[0,.69,-.69].map(z => [.5,.27,z])],
+    };
+    case 3: return {
+      view: [-.3,.38], selected: turns(.86,6.5/12,-.32),
+      beads: [0,1].flatMap(r => range(12).map(j => 'bit'+r+'-'+j)),
+      probes: range(12).map(j => turns(.705,(j+.5)/12,0)),
+    };
+    case 4: return {
+      view: [0,0], selected: [0,0,0], beads: words.filter(w => w !== 42).map(w => 'node-'+w),
+      probes: range(21).map(j => {
+        const a = j*2*Math.PI/21 + .34*5/6;
+        return [.94*5/6*Math.cos(a),0,.94*5/6*Math.sin(a)];
+      }),
+    };
+  }
+}
+
 // Check the raw WebGL pixels and the composited page, including antialiased edges.
-async function checkPalette(p, name) {
+async function checkPalette(p, name, scene) {
   const png = await p.screenshot({ fullPage: true, animations: 'disabled' });
-  const result = await p.evaluate(async src => {
+  const result = await p.evaluate(async ({src,scene}) => {
+    const sc = TRV.solids[0];
+    TRV.kit.flush();
+    const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
+    const box = canvas.getBoundingClientRect();
+    const upper = document.querySelector('.hud-tl'), lower = document.querySelector('.hud-bl');
+    const top = TRV.thumbMode ? 0 : upper.offsetTop + upper.offsetHeight + 4;
+    const bottom = TRV.thumbMode ? box.height : lower.offsetTop - 4;
+    const unit = .465 * Math.min(box.width,bottom-top);
+    function project([x,y,z]) {
+      const [yaw,pitch] = scene.view, {cos,sin} = Math;
+      const up = z*cos(pitch) + (x*sin(yaw)+y*cos(yaw))*sin(pitch);
+      return [box.width/2 + unit*(x*cos(yaw)-y*sin(yaw)), (top+bottom)/2 - unit*up];
+    }
     function scan(image) {
       const { width, height } = image;
       const ctx = new OffscreenCanvas(width, height).getContext('2d');
@@ -290,24 +346,54 @@ async function checkPalette(p, name) {
           green++;
         }
       }
-      return { green, first, ink };
+      if (!scene) return {green,first,ink};
+      const pixel = (x,y) => 4*(Math.floor(y)*width + Math.floor(x));
+      const [cx,cy] = project(scene.selected);
+      let amber = 0, sectors = 0;
+      for (let dx=-26; dx<=26; dx++) for (let dy=-26; dy<=26; dy++) {
+        const k = pixel(cx+dx+(image === img ? box.left : 0), cy+dy+(image === img ? box.top : 0));
+        if (data[k] > 175 && data[k+1] > 110 && data[k+2]+50 < data[k+1] && data[k+3] > 160) {
+          amber++;
+          if (Math.hypot(dx,dy) >= 7) sectors |= 1 << Math.floor((Math.atan2(dy,dx)/Math.PI+1)*8 % 16);
+        }
+      }
+      return {green,first,ink,amber,sectors,missing:scene.probes.filter(v => {
+        const [x,y] = project(v);
+        for (let dx=-2; dx<=2; dx++) for (let dy=-2; dy<=2; dy++)
+          if (data[pixel(x+dx,y+dy)+3] > 55) return false;
+        return true;
+      })};
     }
     const img = new Image();
     img.src = src;
     await img.decode();
-    TRV.kit.flush();
-    const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
-    return { stage: scan(canvas), page: scan(img) };
-  }, 'data:image/png;base64,' + png.toString('base64'));
+    const result = { stage: scan(canvas), page: scan(img) };
+    if (scene) {
+      const marks = sc.marks(), ring = marks.find(m => m.key === 'collar' && m.kind === 'ring');
+      const [x,y] = project(scene.selected);
+      result.marker = ring && !ring.hidden && Math.hypot(ring.x-box.left-x,ring.y-box.top-y) < 1 &&
+        getComputedStyle(document.querySelector('.handle')).display === 'none';
+      result.beads = marks.filter(m => m.kind === 'bead' && !['selection','rim','node-42'].includes(m.key)).map(m => m.key).sort();
+      result.surface = sc.faces > 0;
+    }
+    return result;
+  }, {src:'data:image/png;base64,' + png.toString('base64'),scene});
   check(name + ' drawn with zero green pixels', result.stage.ink > 0 &&
     result.stage.green === 0 && result.page.green === 0, JSON.stringify(result));
+  if (scene) {
+    check(name + ' hidden handle and unobstructed amber collar at selection', result.marker &&
+      [result.stage,result.page].every(s => s.amber >= 160 && s.sectors === 65535), JSON.stringify(result));
+    eq(name + ' scene beads', result.beads, scene.beads.sort());
+    check(name + ' projected geometry between beads', result.surface === !!scene.surface &&
+      result.stage.missing.length === 0, JSON.stringify(result.stage));
+  }
 }
 const cover = await T.open(book, id, '?thumb=1&lang=zh', {
   viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce',
 });
 await cover.evaluate(() => TRV_THUMB());
 await settle(cover);
-await checkPalette(cover, 'Cover');
+await checkPalette(cover, 'Cover', landmarks(0));
 await cover.context().close();
 async function layout(p) {
   return p.evaluate(() => {
@@ -347,7 +433,7 @@ for (const [i,key] of ids.entries()) {
   for (const lang of ['zh', 'en']) {
     const still = await openStill(T, book, id, key, lang);
     eq(lang + ' declared still ' + i, await still.locator('#'+stills[i][0]).textContent(), stills[i][1]);
-    await checkPalette(still, lang + ' still ' + i);
+    await checkPalette(still, lang + ' still ' + i, landmarks(i));
     await still.context().close();
   }
   const figure = await T.open(book, id, '?lang=en&embed=figure&preset=' + key, { viewport: { width: 334, height: 500 } });
@@ -412,12 +498,14 @@ for (const lang of ['zh','en']) {
   eq('zero Lean references',await p.locator('[data-lean-gid],.lean:not(.num,.model,.argued,.open)').count(),0);
   const num = await p.locator('#drawer .lean.num').innerText();
   check(lang + ' numerical witnesses in drawer', ['63 = 1×3 + 3×5 + 3×15','3 + 15 + 45 = 63','T¹⁵ = id₆₄',
-    'lcm(15, 4) = 60','(1,0,0,1)','(1,0,0,−1)','(2,0,0,0)','Δτ² = 4 > 0','κ₁₂(2730) = 2730',
+    periodText,'(1,0,0,1)','(1,0,0,−1)','(2,0,0,0)','Δτ² = 4 > 0','κ₁₂(2730) = 2730',
     'Γ₁₂(2730) = (1,1,1) = π_pix(2730)','(2,5,42) → 2725'].every(v => num.includes(v)), num);
   const model = await p.locator('#drawer .lean.model').innerText();
   check(lang + ' 15-tick cavity embedding in MODEL', model.includes('(15,0,0,0)') && model.includes('Δτ = 15'));
   check(lang + ' Klein, energy, interval and chart counts in NUM',
-    ['Fix(κ₆)', '‖E‖² + ‖B‖² = 2', 'Δτ² = 225', '4096 / 4096'].every(s => num.includes(s)));
+    [`Fix(κ₆) = {${kleinFixed.join(',')}}`, '‖E‖² + ‖B‖² = 2', `(${binaryPeriod},0,0,0) ⇒ Δτ² = ${foldedSq}`,
+      '0 / 8', '2688 → 2688 (0 / 15)', '2696 → 2696 (15 / 15)', '0xAAA = 2730 · (42,42) ⇄ (10,10,10)',
+      '4096 / 4096'].every(s => num.includes(s)), num);
   eq(lang + ' chapter and ledger destinations', await p.locator('#drawer footer a:visible')
     .evaluateAll(as => as.map(a => [a.innerText, a.getAttribute('href'), a.target])), [
     ['§39.20', '../../' + lang + '/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html', '_top'],
@@ -457,47 +545,23 @@ for (const lang of ['zh','en']) {
 const embed = await T.open(book,id,'?lang=en&embed=1&preset=' + ids[0],{viewport:{width:360,height:500}});
 await settle(embed);
 await embed.evaluate(() => {
-  document.getElementById('stage').style.transform = 'translateY(200vh)';
   document.getElementById('rew').click();
-});
-check('embed parked offscreen',await until(embed,() => TRV.solids[0].parked(),null,30000));
-const count = await embed.evaluate(() => {
   document.getElementById('play').click();
-  return TRV.solids[0].contexts;
+  document.getElementById('stage').style.transform = 'translateY(200vh)';
 });
-check('offscreen playback advances',await until(embed,() => INDRA_LIGHT_64_DEBUG.state.t >= 1,null,30000));
-eq('no offscreen context recreation',await embed.evaluate(() => {
-  TRV.kit.pause();
-  TRV.kit.flush();
-  return [TRV.solids[0].contexts,TRV.solids[0].parked()];
-}),[count,true]);
-check('offscreen playback updates readouts', await embed.evaluate(() => {
-  const tick = Math.round(INDRA_LIGHT_64_DEBUG.state.t);
-  return tick > 0 && document.getElementById('ticks').textContent === tick + ' / 15';
-}));
+check('scrolling a playing embed away parks the renderer and pauses the clock', await until(embed, () =>
+  TRV.solids[0].parked() && !INDRA_LIGHT_64_DEBUG.state.playing));
+const paused = await embed.evaluate(() => INDRA_LIGHT_64_DEBUG.state.t);
 await embed.evaluate(() => { document.getElementById('stage').style.transform = ''; });
-check('reentry creates a fresh frame',await until(embed,() => TRV.solids[0].contexts > 1 && !TRV.solids[0].parked(),null,30000));
+check('reentry creates a fresh frame',await until(embed,() => TRV.solids[0].contexts > 1 && !TRV.solids[0].parked()));
 await settle(embed);
-check('current tick on reentry',await embed.evaluate(() => {
-  const sc = TRV.solids[0], tick = Math.round(INDRA_LIGHT_64_DEBUG.state.t);
-  return tick > 0 && document.getElementById('ticks').textContent === tick + ' / 15' &&
-    sc.marks().some(m => m.key === 'selection');
-}));
+check('reentry preserves the paused tick',await embed.evaluate(t =>
+  INDRA_LIGHT_64_DEBUG.state.t === t && document.getElementById('ticks').textContent === t + ' / 15' &&
+  TRV.solids[0].marks().some(m => m.key === 'selection'), paused));
 await embed.context().close();
 
 const narrow = await T.open(book,id,'?lang=en',{viewport:{width:334,height:500}});
 await settle(narrow);
-await narrow.evaluate(() => {
-  const sc = TRV.solids[0];
-  window.hiddenCalls = [];
-  for (const method of ['refresh','begin']) {
-    const original = sc[method];
-    sc[method] = (...args) => {
-      if (sc.el.getBoundingClientRect().bottom <= 0) hiddenCalls.push(method);
-      return original(...args);
-    };
-  }
-});
 for (const i of [3,4]) {
   const button = narrow.locator('#presets [data-preset]').nth(i);
   await button.evaluate(b => b.scrollIntoView({block:'center'}));
@@ -505,14 +569,11 @@ for (const i of [3,4]) {
     el.getBoundingClientRect().bottom <= 0));
   await button.click();
   await settle(narrow);
-  eq('standalone offscreen pick ' + i, await narrow.evaluate(() => [
+  eq('standalone offscreen pick ' + i, await narrow.evaluate(key => [
     document.getElementById('stage').getBoundingClientRect().bottom <= 0,
-    INDRA_LIGHT_64_DEBUG.state.card, document.activeElement.id, hiddenCalls,
-  ]), [true,ids[i],'stage',[]]);
+    INDRA_LIGHT_64_DEBUG.state.card, document.activeElement.id, TRV.solids[0].marks().some(m => m.key === key),
+  ], i === 3 ? 'bit0-6' : 'node-42'), [true,ids[i],'stage',true]);
 }
-await narrow.locator('#stage').scrollIntoViewIfNeeded();
-check('standalone draws latest queued preset on return', await until(narrow, () =>
-  TRV.solids[0].marks().some(m => m.key === 'node-42')));
 await narrow.context().close();
 
 const fullEmbed = await T.open(book,id,'?embed=1&lang=en',{viewport:{width:334,height:500}});
@@ -521,32 +582,60 @@ const lastPreset = fullEmbed.locator('#presets [data-preset]').last();
 await lastPreset.scrollIntoViewIfNeeded();
 check('full embed stage is offscreen and parked', await until(fullEmbed, () =>
   document.getElementById('stage').getBoundingClientRect().bottom < 0 && TRV.solids[0].parked()));
-const beforePick = await fullEmbed.evaluate(() => TRV.solids[0].contexts);
+const beforePick = await fullEmbed.evaluate(() => {
+  window.previousImage = document.getElementById('cv').toDataURL();
+  return TRV.solids[0].contexts;
+});
 await lastPreset.click();
 await settle(fullEmbed);
-eq('offscreen preset click selects the card without creating a context', await fullEmbed.evaluate(() => [
-  TRV.solids[0].contexts,
-  TRV.solids[0].parked(),
-  document.getElementById('stage').getBoundingClientRect().bottom < 0,
-  document.querySelector('#presets [aria-pressed="true"]')?.dataset.preset,
-  INDRA_LIGHT_64_DEBUG.state.card,
-  document.getElementById('hub')?.textContent,
-]), [beforePick,true,true,ids[4],ids[4],'42']);
-eq('offscreen pointer selection restores stage focus', await fullEmbed.evaluate(() => document.activeElement?.id), 'stage');
+const refreshed = await fullEmbed.evaluate(() => {
+  const cv = document.getElementById('cv'), sc = TRV.solids[0];
+  window.savedImage = cv.toDataURL();
+  return {
+    changed: savedImage !== previousImage, visible: getComputedStyle(cv).visibility === 'visible',
+    offscreen: sc.el.getBoundingClientRect().bottom < 0, contexts: sc.contexts,
+    active: TRV.solids.filter(s => !s.parked()).length, canvases: document.querySelectorAll('.solid-gl').length,
+    preset: document.querySelector('#presets [aria-pressed="true"]')?.dataset.preset,
+    hub: document.getElementById('hub')?.textContent, focus: document.activeElement?.id,
+  };
+});
+eq('offscreen pick replaces the snapshot and releases the temporary renderer', refreshed, {
+  changed:true, visible:true, offscreen:true, contexts:beforePick+1,
+  active:0, canvases:0, preset:ids[4], hub:'42', focus:'stage',
+});
 await fullEmbed.keyboard.press('Space');
-check('focused offscreen stage toggles playback', await fullEmbed.evaluate(count =>
-  INDRA_LIGHT_64_DEBUG.state.playing && TRV.solids[0].contexts === count, beforePick));
-await fullEmbed.keyboard.press('Space');
-check('focused offscreen stage toggles playback back', await fullEmbed.evaluate(count =>
-  !INDRA_LIGHT_64_DEBUG.state.playing && TRV.solids[0].contexts === count, beforePick));
+await settle(fullEmbed);
+eq('hidden embed stays paused at the declared selection', await fullEmbed.evaluate(() => {
+  const {card,t,playing} = INDRA_LIGHT_64_DEBUG.state;
+  return [card,t,playing,TRV.solids[0].contexts,TRV.solids[0].parked()];
+}), [ids[4],42,false,refreshed.contexts,true]);
 await fullEmbed.locator('#stage').scrollIntoViewIfNeeded();
 check('full embed reentry restores the selected scene', await until(fullEmbed, count =>
-  TRV.solids[0].contexts > count && !TRV.solids[0].parked(), beforePick));
+  TRV.solids[0].contexts > count && !TRV.solids[0].parked(), refreshed.contexts));
 await settle(fullEmbed);
-check('selected card and hub are drawn on reentry', await fullEmbed.evaluate(() =>
-  document.querySelector('#presets [aria-pressed="true"]')?.dataset.preset === INDRA_LIGHT_64_DEBUG.state.card &&
-  document.getElementById('hub').textContent === '42' &&
-  TRV.solids[0].marks().some(m => m.key === 'node-42')));
+const similarity = await fullEmbed.evaluate(async () => {
+  const img = new Image();
+  img.src = savedImage;
+  await img.decode();
+  TRV.kit.flush();
+  const w = img.width, h = img.height;
+  const ctx = new OffscreenCanvas(w,h).getContext('2d');
+  const pixels = source => {
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(source,0,0,w,h);
+    return ctx.getImageData(0,0,w,h).data;
+  };
+  const saved = pixels(img), live = pixels(document.querySelector('.solid-gl'));
+  let overlap = 0, union = 0;
+  for (let i = 3; i < live.length; i += 4) {
+    if (saved[i] > 100 || live[i] > 100) union++;
+    if (saved[i] > 100 && live[i] > 100) overlap++;
+  }
+  return { overlap, ratio: overlap / union, nodes: TRV.solids[0].marks().filter(m => m.key.startsWith('node-')).length,
+    hub: document.getElementById('hub').textContent };
+});
+check('saved pixels match the live 64-node net on reentry', similarity.nodes === 64 && similarity.hub === '42' &&
+  similarity.overlap > 1000 && similarity.ratio > .98, JSON.stringify(similarity));
 await fullEmbed.context().close();
 check('no browser errors', !T.errors.length, T.errors.join('\n'));
 await T.finish();

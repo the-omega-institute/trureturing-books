@@ -113,7 +113,7 @@
   background: var(--panel);
   color: var(--ink);
 }
-.evidence-drawer::backdrop { background: color-mix(in srgb, var(--void-deep) 80%, transparent); }
+.evidence-drawer::backdrop { background: color-mix(in srgb, var(--tr-void-deep, var(--void)) 80%, transparent); }
 .evidence-drawer .sheet { padding: clamp(13px, 3vw, 26px); }
 .evidence-drawer .sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .evidence-drawer .sheet-header h2 { margin: 0 0 9px; }
@@ -143,6 +143,7 @@
 #stage { container-type: size; }
 .indra .crumb { text-transform: none; letter-spacing: 0; }
 #infoBtn kbd { margin-inline-start: .55em; }
+:root:is([data-shot], [data-thumb-mode]) .handle { display: none; }
 #stageHandle {
   position: absolute;
   z-index: 2;

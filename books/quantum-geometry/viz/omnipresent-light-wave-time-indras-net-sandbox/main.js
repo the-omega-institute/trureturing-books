@@ -26,7 +26,7 @@ function stepAutonomousWave12(h) {
 }
 function waveHistory(seed) {
   const rows = [{ word: seed, ticks: 0 }];
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < wavePeriod; i++) {
     const prev = rows[i], word = stepAutonomousWave12(prev.word);
     rows.push({ word, ticks: prev.ticks + Number(word !== prev.word) });
   }
@@ -48,9 +48,16 @@ function partition() {
   return cycles;
 }
 const dark = words.filter(isStaticDarkness6);
-const survivors = dark.filter(w => kleinSelfRef6(w) === w);
-const waves = [0, 1].map(bit => waveHistory(pack12(0, bit, 42)));
+const fixedWords = words.filter(w => kleinSelfRef6(w) === w);
+const survivors = fixedWords.filter(isStaticDarkness6);
+const jointFixed = fixedWords.filter(w => rotInner42(w) === w);
 const cycles = partition();
+const seeds = [0, 1].map(bit => pack12(0, bit, 42));
+const cycleOf = word => cycles.find(c => c.includes(word & 63));
+const wavePeriod = cycleOf(seeds[1]).length;
+const waves = seeds.map(waveHistory);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const lcm = (a, b) => a / gcd(a, b) * b;
 const periods = [...new Set(cycles.map(c => c.length))].sort((a,b) => a-b);
 const counts = periods.map(period => cycles.filter(c => c.length === period).length);
 const census = cycles.flat().length + ' = ' + periods.map((p,i) => counts[i] + '×' + p).join(' + ');
@@ -60,8 +67,15 @@ const dot3 = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2] || 0;
 const cross3 = ([x,y,z], [u,v,w]) => [y*w - z*v, z*u - x*w, x*v - y*u].map(n => n || 0);
 const stepTransverseArcWave = ([E, B]) => [B.map(x => -x || 0), E];
 const phases = [[[1, 0, 0], [0, 1, 0]]];
-for (let i = 0; i < 4; i++) phases.push(stepTransverseArcWave(phases[i]));
+do {
+  phases.push(stepTransverseArcWave(phases.at(-1)));
+} while (phases.at(-1).some((v, i) => dot3(v, phases[0][i]) !== 1));
+const vectorPeriod = phases.length - 1;
+const jointPeriod = 'lcm(' + wavePeriod + ', ' + vectorPeriod + ') = ' + lcm(wavePeriod, vectorPeriod);
 const properTimeSq = (dt, dx, dy, dz) => dt*dt - (dx*dx + dy*dy + dz*dz);
+const legs = [[1,0,0,1], [1,0,0,-1]];
+const roundTrip = legs[0].map((v, i) => v + legs[1][i]);
+const foldedCycle = [wavePeriod, 0, 0, 0];
 const core = 0xAAA;
 const halves = [core >> 6, core & 63];
 const gates = [0, 4, 8].map(shift => (core >> shift) & 15);
@@ -103,7 +117,7 @@ const [WAVE, ARC, CAVITY, WORD, NET] = ids;
 const presets = {
   [WAVE]: {
     comparison: 'wave',
-    end: 15, still: 5, rate: 2, view: [-.42, .91, 1], scene: drawWave,
+    end: wavePeriod, still: 5, rate: 2, view: [-.42, .91, 1], scene: drawWave,
     title: ['一位之差', 'One bit apart'], dial: ['更新步数', 'Update step'],
     caption: ['过去三位 ⊕ 当前三位右旋一位', 'Past XOR current rotated right by one bit'],
     note: ['从 2688 到 2696 只差一位。暗场原地不动，亮场在第十五拍回到起点。', 'One bit separates 2688 from 2696. The unlit word stays still. The lit word returns on tick fifteen.'],
@@ -112,10 +126,10 @@ const presets = {
   },
   [ARC]: {
     comparison: 'arc',
-    end: 4, still: 1, rate: 1, view: [-.56, .57, 1], scene: drawArc,
+    end: vectorPeriod, still: 1, rate: 1, view: [-.56, .57, 1], scene: drawArc,
     title: ['两横一纵 · 2 + 1 = 3', 'Two transverse axes, one ray'], dial: ['四分之一转', 'Quarter turns'],
     caption: ['(E, B) ↦ (−B, E) · k = (0, 0, 1)', '(E, B) ↦ (−B, E) · k = (0, 0, 1)'],
-    note: ['四相横波给出互补的矢量见证。十五拍后矢量仍差一相，两者同时复位需 lcm(15, 4) = 60 拍。', 'The four-phase vector wave complements the binary wave. After 15 ticks the vectors are one turn short. Both reset at lcm(15, 4) = 60.'],
+    note: ['四相横波给出互补的矢量见证。十五拍后矢量仍差一相，两者同时复位需 ' + jointPeriod + ' 拍。', 'The four-phase vector wave complements the binary wave. After 15 ticks the vectors are one turn short. Both reset at ' + jointPeriod + '.'],
     legend: [['cyan','电场 E','Field E'], ['magenta','磁场 B','Field B'], ['violet','光线 k','Ray k']],
     strip: ['横向分量', 'Transverse components'],
   },
@@ -322,8 +336,8 @@ function update(t) {
       ['null', L('自由光 Δτ²', 'Free Δτ²'), free],
       ['ray', L('光线 (Δt, Δz)', 'Ray (Δt, Δz)'), tuple([t, t])],
       ['fold', L('腔内 (Δt, Δz)', 'Cavity (Δt, Δz)'), tuple([t, displacement])],
-      ['legs', L('去程 / 回程 Δτ²', 'Out / back Δτ²'), [1,-1].map(z => properTimeSq(1,0,0,z)).join(' / ')],
-      ['round', L('往返两端 Δτ²', 'Endpoint Δτ²'), properTimeSq(2,0,0,0) + ' > 0'],
+      ['legs', L('去程 / 回程 Δτ²', 'Out / back Δτ²'), legs.map(v => properTimeSq(...v)).join(' / ')],
+      ['round', L('往返两端 Δτ²', 'Endpoint Δτ²'), properTimeSq(...roundTrip) + ' > 0'],
     ], 'Δτ² = Δt² − Δx² − Δy² − Δz²\nc = 1', 'Δz = ' + t + ' / ' + displacement);
   } else if (card === WORD) {
     const b = (core >> t) & 1;
@@ -389,27 +403,19 @@ function strip(t) {
   });
 }
 
-function stageOffscreen() {
-  const { top, bottom, left, right, width, height } = stage.getBoundingClientRect();
-  return !width || !height || bottom <= 0 || top >= innerHeight || right <= 0 || left >= innerWidth;
-}
-let pendingFrame = false;
 function draw() {
   const t = tick();
-  if (stageOffscreen()) {
-    pendingFrame = true;
-    strip(t);
-    // Finish the prepared scene once so kit.solid can copy and park it.
-    // Starting an empty frame here would erase the picture.
-    if (TRV.embed && !sc.parked()) sc.end();
-    return;
-  }
-  pendingFrame = false;
   sc.begin();
   const area = frame();
   const active = spec().scene(area, t);
-  // The DOM handle carries the amber accent, away from cyan WebGL edges.
-  bead(card === NET ? 'node-' + t : 'selection', active, P.sigma, area.size*1.65);
+  // Lift along the viewing ray so the collar stays centered on the selected
+  // point. The dark rim separates its antialiased amber edge from cyan paths.
+  const radius = TRV.still ? area.size * 2.2 : Math.min(area.size * 2.2, handle.offsetWidth / 4);
+  const front = add(active, scale(sc.facing(), area.r - sc.p(active)[2]));
+  const marker = add(front, scale(sc.facing(), 1.45 * radius * sc.lw / sc.unit));
+  bead('rim', front, P.stage, radius * 1.55);
+  sc.ring(marker, { key: 'collar', color: P.amber, r: radius });
+  bead(card === NET ? 'node-' + t : 'selection', marker, P.amber, radius * .47);
   sc.end();
   const [x,y] = sc.p(active), margin = handle.offsetWidth/2 + 3;
   handle.style.left = kit.clamp(x, margin, sc.W - margin) + 'px';
@@ -418,17 +424,13 @@ function draw() {
 }
 const paint = kit.painter(draw, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
-// kit.solid already schedules an embedded frame on reentry.
-if (!TRV.embed && window.IntersectionObserver) {
-  new IntersectionObserver(() => {
-    if (pendingFrame && !stageOffscreen()) paint();
-  }, { threshold: [0, Number.EPSILON] }).observe(stage);
-}
+let inView = !TRV.embed || !window.IntersectionObserver;
 let rendered;
 const clock = kit.clock({
   play: $('play'), label: $('tau'), step: 1,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
   onChange(t, c) {
+    if (c.playing && !inView) return c.pause();
     const n = Math.round(t);
     if (!c.playing && t !== n) c.set(n, true);
     if (rendered !== n) {
@@ -438,6 +440,12 @@ const clock = kit.clock({
     }
   },
 });
+if (TRV.embed && window.IntersectionObserver) {
+  new IntersectionObserver(entries => {
+    inView = entries.at(-1).isIntersecting;
+    if (!inView) clock.pause();
+  }).observe(stage);
+}
 function seek(n) {
   clock.pause();
   clock.set(n);
@@ -449,6 +457,53 @@ function copyAriaTitles() {
   }
 }
 document.addEventListener('DOMContentLoaded', copyAriaTitles);
+const compact = v => '(' + v.join(',').replaceAll('-', '−') + ')';
+const hex = word => word.toString(16).toUpperCase();
+function numericalEvidence() {
+  text('fixedWords', 'Fix(κ₆) = {' + fixedWords.join(',') + '}');
+  const ratio = survivors.length + ' / ' + dark.length;
+  text('jointFixed', L(`静止字中有 ${ratio} 个满足 κ₆ 不动条件。κ₆ 与三相旋转的共同不动点为 ${jointFixed}。`,
+    `Of the static words, ${ratio} are fixed by κ₆. The common fixed point of κ₆ and the three-phase rotation is ${jointFixed}.`));
+  const runs = waves.map(run => `${run[0].word} → ${run.at(-1).word} (${run.at(-1).ticks} / ${wavePeriod})`);
+  text('returns', L('静止与首次返回', 'Stasis and first return') + ' · ' + runs.join(' · '));
+  const names = L(['各向同性对角环','纯横模环','耦合手性波环'], ['Isotropic diagonal','pure transverse','coupled chiral']);
+  text('orbitTypes', periods.map((p,i) => names[i] + ' ' + counts[i] + ' × ' + p).join(' · ') +
+    ` · lcm(${periods[0]},${periods[1]}) = ${lcm(periods[0], periods[1])}`);
+  const superscript = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const subscript = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+  text('census', census + '\n' + subtotals + ' · T' + superscript(periods.reduce(lcm)) + ' = id' + subscript(words.length));
+
+  const invariant = f => [...new Set(phases.map(([e,b]) => f(e,b)))].join(', ');
+  const dots = invariant((e,b) => [...new Set([dot3(e,b),dot3(e,K),dot3(b,K)])].join(', '));
+  const energy = invariant((e,b) => dot3(e,e) + dot3(b,b));
+  const flux = invariant((e,b) => compact(cross3(e,b)));
+  text('fields', `E · B = E · k = B · k = ${dots} · ‖E‖² + ‖B‖² = ${energy} · E × B = k = ${flux}`);
+  const remaining = vectorPeriod - wavePeriod % vectorPeriod;
+  text('jointPeriod', L(`每步 (E,B) → (−B,E)。${wavePeriod} 拍后还差 ${remaining} 个四分之一转，无法保相位投影到 ${vectorPeriod} 相。乘积周期为 `,
+    `Each step sends (E,B) → (−B,E). After ${wavePeriod} ticks the vectors still need ${remaining} quarter turn to reset, ruling out a phase-preserving projection onto ${vectorPeriod} phases. The product period is `) + jointPeriod + L('。','.'));
+  const interval = v => compact(v) + ' ⇒ Δτ² = ' + properTimeSq(...v);
+  const sq = properTimeSq(...roundTrip);
+  text('legsAndReturn', L('类光去程 ', 'Null outbound leg ') + interval(legs[0]) +
+    L('，类光回程 ', ', null inbound leg ') + interval(legs[1]) +
+    L('。类时往返间隔 ', '. Timelike separation ') + interval(roundTrip) + ' > 0, Δτ = ' + Math.sqrt(sq));
+  text('foldedCycle', interval(foldedCycle));
+
+  text('slicings', `0x${hex(core)} = ${core} · ${compact(halves)} ⇄ ${compact(gates)}`);
+  text('coreMaps', `κ₁₂(${core}) = ${kleinSelfRef12(core)} · Γ₁₂(${core}) = ${compact(gamma)} = π_pix(${core})`);
+  const cycle = cycleOf(core);
+  const separate = !cycle.includes(seeds[1] & 63);
+  text('coreCycle', `Φ₀,₀ · ${core} = ι₃,₃,₆${compact(unpack(core))} → ${stepAutonomousWave12(core)} · ` +
+    L(`周期 ${cycle.length}，与 ${seeds[1]} 的环${separate ? '不相交' : '相交'}。`,
+      `Period ${cycle.length}, ${separate ? 'disjoint from' : 'sharing'} the orbit of ${seeds[1]}.`));
+  const common = f => [...new Set(charts.map(f))].join(', ');
+  const local = common((c,a) => toLocalCenterChart(a,a));
+  const rays = common(c => c.rays.length), others = common(c => c.rays.flat().length);
+  text('recenter', `T_a(w) = w ⊕ (a ⊕ ${local}) · T_a(a) = ${local}`);
+  const spineWord = '0x' + hex(spine).padStart(16, '0');
+  text('rayCounts', L(`每个中心有 ${rays} 条三相射线。每组三字和其余 ${others} 字的异或均为 a。${spineWord} 的 ${layers.length} 个六位壳均为 ${[...new Set(layers)]}。`,
+    `Each center has ${rays} rays. Each triple and all ${others} other words XOR to a. The ${layers.length} six-bit layers of ${spineWord} all read ${[...new Set(layers)]}.`));
+  text('chartCount', pairCount + ' / ' + charts.length * words.length);
+}
 function localize() {
   const p = spec();
   text('stageTitle', L(...p.title));
@@ -457,8 +512,7 @@ function localize() {
     'Drag or use A D W S to orbit, plus and minus to zoom, R to reset. Drag the amber ring horizontally or use the arrow keys to step.'));
   text('dialLabel', L(...p.dial));
   text('trendTitle', L(...p.strip));
-  text('census', census + '\n' + subtotals + ' · T¹⁵ = id₆₄');
-  text('chartCount', pairCount + ' / 4096');
+  numericalEvidence();
   $('legend').innerHTML = p.legend.map(([c, zh, en]) =>
     '<span><i class="sw ' + c + '"></i>' + L(zh,en) + '</span>').join('');
   copyAriaTitles();
@@ -507,17 +561,6 @@ $('stops').onclick = event => {
   } else seek(+data.tick);
   if (event.detail) stage.focus({ preventScroll: true });
 };
-// Hidden controls still change the card, but bypass kit.cards' unconditional release/refresh.
-for (const controls of [$('presets'), $('tour')]) {
-  controls.addEventListener('click', e => {
-    const b = e.target.closest('[data-preset], [data-tour]');
-    if (!b || (!TRV.embed && !stageOffscreen())) return;
-    e.stopPropagation();
-    if (b.dataset.preset) cards.pick(b.dataset.preset);
-    else cards.step(b.dataset.tour === 'prev' ? -1 : 1);
-    if (e.detail > 0) stage.focus({ preventScroll: true });
-  }, true);
-}
 for (const b of $('source').querySelectorAll('button')) b.onclick = () => {
   clock.pause();
   source(Number(b.dataset.bit));
