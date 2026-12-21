@@ -587,11 +587,11 @@ Interior carrier points can decide the result. Take $Q_*=\delta_2+\delta_3$ on t
 
 #### A three-point test with two conserved moments
 
-Impose both ordinary-mass and reciprocal-moment conservation on a carrier with finitely many positive-time atoms. Let $S$ be their locations and $m_x>0$ their masses. Put $u_x=m_x e(x)/x$. The conditions are $\sum_{x\in S}xu_x=0$ and $\sum_{x\in S}u_x=0$, with budget $\sum_{x\in S}|u_x|\le\rho$. Fix a pair of thresholds and retain the hinge difference $F$. The sharp residual loss is $\rho$ times the maximum of zero and the following expression over all $x<y<z$ in $S$.
+Impose both ordinary-mass and reciprocal-moment conservation on a carrier with finitely many positive-time atoms. Let $S$ be their locations and $m_x>0$ their masses. Put $u_x=m_x e(x)/x$ and recover the error by $e(x)=xu_x/m_x$. The conditions are $\sum_{x\in S}xu_x=0$ and $\sum_{x\in S}u_x=0$, with budget $\sum_{x\in S}|u_x|\le\rho$. Fix a pair of thresholds and retain the hinge difference $F$. The sharp residual loss is $\rho$ times the maximum of zero and the following expression over all $x<y<z$ in $S$.
 $$
 \frac12\left|F(y)-\frac{(z-y)F(x)+(y-x)F(z)}{z-x}\right|.
 $$
-At tolerance $d$, each time gives a strip $|F(x)-a-bx|\le d$ in the affine coefficient plane. On three points, shifting the line through the outer points by half the middle defect attains the least tolerance. Helly's theorem gives a single affine fit from the triple fits. Subtracting it leaves the pairing unchanged. A maximizing triple supports signed weights proportional to $(z-y,-(z-x),y-x)$, which cancel both moments. Scaling these weights and choosing their sign attains the bound. With fewer than three support points the loss is zero.
+At tolerance $d$, each time gives a strip $|F(x)-a-bx|\le d$ in the affine coefficient plane. On three points, shifting the line through the outer points by half the middle defect attains the least tolerance. Helly's theorem gives a single affine fit from the triple fits. Subtracting it leaves the pairing unchanged. A maximizing triple supports signed weights proportional to $(z-y,-(z-x),y-x)$, which cancel both moments. Scaling these weights and choosing their sign attains the bound. With fewer than three support points the loss is zero. [Helly (1930)](https://doi.org/10.1007/bf01696777) · [Lean sharp two-moment loss](https://github.com/the-omega-institute/trureturing/blob/26f47f5db1c8e85b6dfe10be80532f01fcefc048/D5/S3/Geometry/ProbabilityTransport/JointMomentTripleLoss.lean#L262)
 
 Attainment here uses positive mass at the three chosen points. On a general compact carrier the affine fit supplies an upper bound. Sharpness there requires a separate construction of perturbations conserving both moments.
 
