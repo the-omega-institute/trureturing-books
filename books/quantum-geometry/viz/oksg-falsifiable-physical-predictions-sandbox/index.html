@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//FALSIFIABLE-LAB · Falsifiable physical predictions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//FALSIFIABLE-LAB · 可证伪的物理预言</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="oksg-falsifiable-physical-predictions-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo">OMEGA<span>//</span>FALSIFIABLE-LAB</h1>
+    </div>
+    <p class="tagline"><span class="zh">同样多的粒子，排法不同，两只钟就走得不一样。</span><span class="en">With the same count, a different pattern changes the clock.</span></p>
+    <div class="status">
+      <span class="pill">§39.17 · A204</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="sterile-nu16-throat-and-3gen-12gauge-cap" aria-pressed="false">
+          <span class="code">νR · 2³ × 2</span>
+          <span class="cn zh">透明的第十六个角</span><span class="cn en">The transparent corner</span>
+        </button>
+        <button class="preset" type="button" data-preset="geometric-dark-sector-343to169-and-wimp-null" aria-pressed="false">
+          <span class="code">7³ / 8³</span>
+          <span class="cn zh">三层晶格的暗扇区</span><span class="cn en">The dark sector</span>
+        </button>
+        <button class="preset" type="button" data-preset="zero-dispersion-lightcone-and-octupole-0x69-noise" aria-pressed="false">
+          <span class="code">0x69 ↔ 0x96</span>
+          <span class="cn zh">光锥与八极噪声</span><span class="cn en">Light and octupoles</span>
+        </button>
+        <button class="preset" type="button" data-preset="same-32bit-entanglement-roughness-clock-redshift" aria-pressed="false">
+          <span class="code">32 / 64</span>
+          <span class="cn zh">等占据量的双钟</span><span class="cn en">Two clocks, 32 bits each</span>
+        </button>
+        <button class="preset" type="button" data-preset="nonsingular-blackhole-throat-core-and-dyadic-echoes" aria-pressed="false">
+          <span class="code">R² ↔ 1/R²</span>
+          <span class="cn zh">喉核与视界回声</span><span class="cn en">Throat and echoes</span>
+        </button>
+      </div>
+      <p id="presetNote" class="note"></p>
+    </section>
+    <section class="panel sec">
+      <label for="control" id="param"></label>
+      <output for="control" id="value"></output>
+      <input type="range" id="control" min="0" max="15" value="7" step="1">
+      <button type="button" class="chip" id="resetView"><span class="zh">复位视角与参数</span><span class="en">Reset view and parameter</span></button>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="stageTitle stageSub legend"></canvas>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
+      <div id="labels" class="thumb-hide" aria-hidden="true"></div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="question"></h2><span id="chartKey"></span></div>
+        <canvas id="plot" role="img" aria-labelledby="question chartKey"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">有限计算</span><span class="en">Finite counts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <div class="lean model"><span class="ok">MODEL</span><span id="model"></span></div>
+    <div class="lean open"><span class="ok">OPEN</span><span id="challenge"></span></div>
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">推导与定理</span><span class="en">Derivations and theorems</span></button>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="rew" aria-label="将演示归零" data-aria-en="Rewind demo">⏮</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示进度" data-aria-en="Demo progress">
+    </div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="sheet">
+    <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
+    <h2 id="drawerTitle">§39.17 · A204 · <span class="zh">从计数到预言</span><span class="en">From counts to predictions</span></h2>
+    <p>
+      <span class="zh">正文 <a href="../../zh/ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.html" target="_top">§39.17</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A204</a></span>
+      <span class="en">Chapter <a href="../../en/ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.html" target="_top">§39.17</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A204</a></span>
+    </p>
+    <p class="zh">这个实验室不是证明。有限模型的计数可以复算。以下五个物理解释都需要观测检验。</p>
+    <p class="en">This lab is not a proof. The finite counts can be checked directly. All five physical interpretations need observational tests.</p>
+    <ol class="zh">
+      <li>令 s 为前三位之和，d 为第四位。6(B−L) = 4s−6。把 6d−3 分给左手（s 偶）或右手（s 奇），另一手为零。Y = T₃R + (B−L)/2，Q = T₃L + Y。三色位相同才无色差。三阶截断与 8 + 3 + 1 个规范生成元是独立输入。</li>
+      <li>每层八个角去掉 111，三层都保留的有 7³ 个。另将 64 个态分成 8 和 56，统计有序对。Planck 2020 平直 ΛCDM 拟合给出 Ωₘ = 0.315 ± 0.007，图中余量取 1−Ωₘ。扇区比例与能量密度的对应是假说。</li>
+      <li>平格示例取 16 cos²(ka/2)，比较 ka = 0 和 π/2。包络速度取平方根后归一。将各角的比特映到 ±1，做三次和差变换，按掩码位数汇总平方。八极结构不直接给出噪声强度。</li>
+      <li>每字节先做或与再取异或。混合字节数 ρ 给出 N = 9−ρ。占据图样本身不能测定量子纠缠。</li>
+      <li>凯莱映射为 (1−|u|², 2u)/(1+|u|²)。u 与 u/|u|² 只改变首分量的符号。曲面为折叠示意。等间隔的示范脉冲振幅按 2⁻ᵏ 衰减，不能从两向各 448 个态推出。</li>
+    </ol>
+    <ol class="en">
+      <li>Let s count the first three bits and d be the fourth. Set 6(B−L) = 4s−6. Assign 6d−3 to the left for even s or the right for odd s, leaving the other zero. Y = T₃R + (B−L)/2 and Q = T₃L + Y. Equal colour bits remove anisotropy. Jet truncation and the 8 + 3 + 1 gauge generators are separate inputs.</li>
+      <li>Discard corner 111 at each level. There are 7³ surviving paths. Separately, split 64 states into 8 and 56 and count ordered pairs. The flat ΛCDM fit from Planck 2020 gives Ωₘ = 0.315 ± 0.007. We plot its complement alongside it. Identifying cell fractions with energy densities is hypothetical.</li>
+      <li>The flat example samples 16 cos²(ka/2) at 0 and π/2. Envelope speed uses the normalized square root. Map bits to ±1 and take three sum/difference passes. Group squares by mask weight. Octupole symmetry alone gives no noise amplitude.</li>
+      <li>XOR the OR and AND reductions of each byte. The mixed byte count ρ sets N = 9−ρ. Occupation alone cannot establish quantum entanglement.</li>
+      <li>The Cayley map is (1−|u|², 2u)/(1+|u|²). Replacing u by u/|u|² flips only the first coordinate. The surface illustrates this fold. Equally spaced pulses of amplitude 2⁻ᵏ are a separate hypothesis from the two counts of 448.</li>
+    </ol>
+    <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">文献结果，未在本书形式化。</span><span class="en">Literature result, not formalized here. </span><a href="https://doi.org/10.1051/0004-6361/201833910" target="_blank" rel="noopener">Planck 2018 VI (2020), A&amp;A 641, A6</a></span></div>
+    <h3><span class="zh">§39.17 的数学基础</span><span class="en">Mathematical foundations from §39.17</span></h3>
+    <p><span class="zh">下列链接只验证所列定理。它们不验证物理预言。</span><span class="en">These links certify only the named theorems. The physical predictions remain open.</span></p>
+    <div class="basis">
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" href="#" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" href="#" target="_blank" rel="noopener"><code>no_continuous_global_section</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" href="#" target="_blank" rel="noopener"><code>loop_iff</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" href="#" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components" href="#" target="_blank" rel="noopener"><code>clifford16_components</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent" href="#" target="_blank" rel="noopener"><code>clifford16_linearIndependent</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims" href="#" target="_blank" rel="noopener"><code>ps16_left_right_dims</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" href="#" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
