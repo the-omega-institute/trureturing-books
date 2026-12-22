@@ -1,6 +1,6 @@
 body { background-image: none; }
-/* Composite the lab separately to avoid subpixel color fringes in Chromium. */
-.app.lab { transform: translateZ(0); }
+/* The modal sits outside the lab. Composite both to avoid subpixel text fringes in Chromium. */
+.app.lab, .drawer { transform: translateZ(0); }
 button, input, select { accent-color: var(--amber); }
 :is(button, input, select):focus-visible { outline: 2px solid var(--amber); }
 /* Keep amber antialiasing off the blue panels and cyan glows. */
