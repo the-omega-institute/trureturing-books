@@ -1,6 +1,6 @@
 # E.8.1.20 Sharp Real Jung Bounds and Schatten Separations {#sec-appe-lp-jung-schatten}
 
-How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A separate account of the sites with very small weights extends the quartic value to every list size, by a manual derivation. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 For a nonempty list $X=(X_1,\ldots,X_k)$ in a normed space $E$, write $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$ and $R_p(X;z)=\max_i\|X_i-z\|^p$. A coefficient $c$ is admissible if every such list has an ambient center $z\in E$ with $R_p(X;z)\le c\Delta_p(X)$. Write $J_k(E)$ for the supremum of the minimum radius divided by the diameter over positive-diameter lists. Repeated sites allow shorter nonempty lists to be padded, and a zero-diameter list is centered at its common site. All finite-dimensional minima exist because the maximum site cost is continuous and tends to infinity with the norm of the center. This makes $J_k(E)^p$ the least admissible coefficient whenever positive-diameter lists exist.
 
@@ -101,6 +101,51 @@ There is a five-site list $X$ in real $\ell_4^{20}$ with $\|X_i\|_4^4=8$ for all
 For the five-site ordered-pair cloud, the site and pair powers are $8$ and $44$. The opposite entries cancel in the cube sum and the average-cost argument forces radius power at least $8$ at every center. Thus $8/44$ matches [@thm-appe-lp-jung-l4-five-upper]. The full proof is checked by the Lean kernel.
 :::
 
+**Every list length (`manual derivation`).** The estimate above first uses the $\lambda$ inequality to exclude weights below $1/(8k)$, and that substitution was made only for $k=4,5$. The coordinatewise inequality below accounts for such sites separately and gives $M\ge2F/k$ directly for every $k\ge2$. This derivation is not formalized and is not counted as Lean-verified.
+
+First discard zero weights. Let $I=\{i:\mu_i>0\}$ and $k'=|I|$. The quantities $W$, $M$, $P$ and the cubic balance involve only the sites in $I$, all of which are active, and $P\ge1/k'$. Assume from now on that every $\mu_i>0$ and write $k$ for $k'$. Since $c_k=(k-1)/(2(k+6))$ increases with $k$, the bound $F\le c_{k'}D$ obtained for $I$ also gives the bound at the original list length.
+
+Keep $b_i=\mu_i^{1/3}$, $q=k^{-1/3}$ and $v_i=(b_ia_{it})^2$, put $\tau=q/2$, and split the sites into $H=\{i:b_i\ge\tau\}$ and $L=\{i:b_i<\tau\}$. In a fixed coordinate,
+
+$$
+\Bigl(\sum_i b_iv_i\Bigr)^2+8\tau^3\sum_{j\in L}\frac{v_j^2}{b_j}
+\ge 8\tau\sum_{i\in H}(b_i-\tau)v_i^2 .
+$$
+
+To prove this, write $T=\sum_{i\in H}(b_i-\tau)v_i$, $S_H=\sum_{i\in H}v_i$, $y=\sum_{j\in L}b_jv_j$, $z=\sum_{j\in L}v_j^2/b_j$ and $Y=\tau S_H+y$. Then $\sum_ib_iv_i=T+Y$ and $(T+Y)^2=4TY+(T-Y)^2$. If $S_H=0$, the right side vanishes. Otherwise take a site of $H$ with the largest $v_i$, write $v_0$ and $b_0$ for its value and coefficient, and put $x=S_H-v_0$ and $d=v_0-x$. Every other site of $H$ has $v_i\le v_0$ and $v_i\le x$, so $Y\ge\tau S_H\ge2\tau v_i$. The maximizing site has $Y=2\tau v_0-(\tau d-y)$. Hence
+
+$$
+4TY\ge 8\tau\sum_{i\in H}(b_i-\tau)v_i^2-4(b_0-\tau)v_0(\tau d-y).
+$$
+
+If $\tau d\le y$, the inequality follows. Suppose $\tau d>y$, so $0<d\le v_0$. If $b_0\ge9\tau$, then $T\ge(b_0-\tau)v_0$ and $Y<2\tau v_0$ give $(T-Y)^2\ge(b_0-3\tau)^2v_0^2\ge4\tau(b_0-\tau)v_0^2$, which is at least the subtracted term. If $b_0<9\tau$, cubic balance gives $v_0^{3/2}\le x^{3/2}+\sum_{j\in L}v_j^{3/2}$. Since $x\le v_0$, we have $x^{3/2}\le xv_0^{1/2}$ and therefore $dv_0^{1/2}\le v_0^{3/2}-x^{3/2}$. Cauchy–Schwarz gives $\sum_{j\in L}v_j^{3/2}\le(yz)^{1/2}$, so $d^2v_0\le yz$. Thus $y>0$ and
+
+$$
+8\tau^3z\ge\frac{8\tau^3d^2v_0}{y}\ge4(b_0-\tau)v_0(\tau d-y),
+$$
+
+where the last step uses $y(\tau d-y)\le\tau^2d^2/4$ and $b_0-\tau<8\tau$.
+
+Now sum over coordinates. From $\sum_tv_{it}^2=b_i^4F$ and $8\tau^3=1/k$,
+
+$$
+M\ge F\Bigl[\sum_{i\in H}(4qb_i-2q^2)b_i^4-\frac1k\sum_{j\in L}\mu_j\Bigr].
+$$
+
+The termwise estimate above gives $(4qb_i-2q^2)b_i^4\ge4\mu_i/k-2/k^2$. With $n=|L|$ and $s=\sum_{j\in L}\mu_j$, the bracket is at least $2/k+2n/k^2-5s/k$. Every weight in $L$ is below $\tau^3=1/(8k)$, so $5s/k\le5n/(8k^2)$ and $M\ge2F/k$. Then $W=F+3M$ and $P\ge1/k$ give $(1+6/k)F\le(1-1/k)D/2$, that is, for every $k\ge2$,
+
+$$
+F\le\frac{k-1}{2(k+6)}D .
+$$
+
+For $p=4$ the ordered-pair cloud has site cost $2(k-1)$ and pair cost $4(k+6)$, and every center has maximal site cost at least $2(k-1)$. Together with the approximation and conditional-expectation arguments at the start of this section, for every $k\ge2$,
+
+$$
+J_k(L_4)^4=\frac{k-1}{2(k+6)} .
+$$
+
+At $k=2$ this is the midpoint value $1/16$, and at $k=4,5$ it is the frozen $3/20$ and $2/11$.
+
 ## E.8.1.20.3 A sextic bound from coordinate midranges
 
 ::: {.theorem #thm-appe-lp-jung-l6-four-upper title="Sextic upper bound for four real sites" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/CubicAndQuarticSchattenExactSeparation.real_l6_four_point_upper"}
@@ -171,5 +216,5 @@ This time the fifth powers sum to zero. The tangent argument gives $R_6(Y;Z)\ge3
 :::
 
 ::: {.problem #prob-appe-lp-jung-schatten title="Exact Schatten radii and separation at general exponents"}
-The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. On the matrix side they give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. Determine the exact values of $J_4(S_4)$ and $J_4(S_6)$, the quartic real constant $J_k(L_4)$ for general $k$, and the exponents $p$ for which $J_4(S_p)>J_4(L_p)$.
+The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.2 gives $J_k(L_4)^4=(k-1)/(2(k+6))$ for $k\ge2$. On the matrix side they give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. Determine the exact values of $J_4(S_4)$ and $J_4(S_6)$ and the exponents $p$ for which $J_4(S_p)>J_4(L_p)$.
 :::
