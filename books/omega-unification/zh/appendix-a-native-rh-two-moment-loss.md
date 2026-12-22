@@ -243,7 +243,7 @@ H((1-\lambda)b+\lambda c)\le
 (1-\lambda)H(b)+\lambda H(c)
 -\frac{m}{2M}\lambda(1-\lambda)(c-b)^2.
 $$
-[Lean 强凸性定理](https://github.com/the-omega-institute/trureturing/blob/e9a46eebb4904b82f9528792aef59f192d9b1c88/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L450)
+[Lean 强凸性定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.envelope_strongConvexOn)
 
 把取得 $H(b)$ 的可行对共同补足至质量 $m$，再把添加集中于选定的 $x$。取斜率 $c$ 下满足驻点条件的最大点 $y$。比较两点在两个斜率下的读出，得到 $(c-b)(x-y)\ge0$。结合单侧导数界以及 $F'(x)=b$、$F'(y)=c$，可知 $u=x-(c-b)/M$ 位于 $x$ 与 $y$ 之间。由 $F(t)+Mt^2/2$ 的凸性可得切线下界
 $$

@@ -243,7 +243,7 @@ H((1-\lambda)b+\lambda c)\le
 (1-\lambda)H(b)+\lambda H(c)
 -\frac{m}{2M}\lambda(1-\lambda)(c-b)^2.
 $$
-[Lean strong convexity theorem](https://github.com/the-omega-institute/trureturing/blob/e9a46eebb4904b82f9528792aef59f192d9b1c88/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L450)
+[Lean strong convexity theorem](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.envelope_strongConvexOn)
 
 Pad a pair attaining $H(b)$ to mass $m$ and concentrate its addition at the chosen $x$. For a stationary maximizing coordinate $y$ at $c$, the two payoff comparisons give $(c-b)(x-y)\ge0$. The ordered derivative bound and the equalities $F'(x)=b$ and $F'(y)=c$ place $u=x-(c-b)/M$ between $x$ and $y$. Convexity of $F(t)+Mt^2/2$ gives the tangent bound
 $$

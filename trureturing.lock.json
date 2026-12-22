@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5c2b939a3dd809a8bdc6d1240ea68f5c6041d245",
-  "pinned_at": "2026-12-21T19:28:16Z",
+  "commit": "fb2eb0d9be2a5a3a2ca1cc4bc8511252cf564190",
+  "pinned_at": "2026-12-22T03:16:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21569,6 +21569,19 @@
       "statement_id": "sha256:705b0ca86f6562b2fa7a18d720e0c99051ef43b52441b52696f31474da59b97f",
       "line": 389,
       "signature": "theorem exists_feasible_transfer_of_uniform_cdf_error (μ : Measure ℝ) [IsProbabilityMeasure μ] {A ε : ℝ} (hA : 0 < A) (hsupp : ∀ᵐ x ∂μ, x ∈ Icc (0 : ℝ) A) (hCDF : ∀ x ∈ Icc (0 : ℝ) A, |μ.real (Iic x) - x / A| ≤ ε) (P Q : Measure ℝ) (hPQ : (P = μ ∧ Q = ENNReal.ofReal (A⁻¹) • volume.restrict (Icc 0 A)) ∨ (P = ENNReal.ofReal (A⁻¹) • volume.restrict (Icc 0 A) ∧ Q = μ)) (h : ℝ → ℝ) (hm : Measurable h) (lo hi : ℝ≥0) (h0 : ∫ x, h x ∂P = 0) (hcap : ∀ᵐ x ∂P, |h x| ≤ (hi : ℝ) - (lo : ℝ)) (hpos : (∫ x, max (h x) 0 ∂P) ≤ min (1 - (lo : ℝ)) ((hi : ℝ) - 1)) : ∃ k : ℝ → ℝ, Measurable k ∧ (∫ x, k x ∂Q) = 0 ∧ ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.envelope_strongConvexOn": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives",
+      "name": "CostTransport.CutoffEnvelope.envelope_strongConvexOn",
+      "kind": "theorem",
+      "statement_id": "sha256:5a7b17d6832b02341a36d85d86f3206d73e01211546ad5442bfa7ab055d513bc",
+      "line": 434,
+      "signature": "theorem envelope_strongConvexOn {a z M B : ℝ} {F g : ℝ → ℝ} {C : FiniteMeasure ℝ} {I : Set ℝ} (hB : 0 ≤ B) (hM : 0 < M) (hF : ∀ t ∈ Icc a z, HasDerivAt F (g t) t) (hcurvature : ∀ x ∈ Icc a z, ∀ y ∈ Icc a z, x ≤ y → g x - g y ≤ M * (y - x)) (hC : ∀ᵐ t ∂(C : Measure ℝ), t ∈ Icc a z) (hI : Convex ℝ I) (hcontact : ∀ b ∈ I, ∃ x ∈ Icc a z, IsMaxOn (fun t => F t - b * t) (Icc a z) x ∧ g x = b) : StrongConvexOn I (min B (C.mass : ℝ) / M) (envelope (Icc a z) F C B)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
