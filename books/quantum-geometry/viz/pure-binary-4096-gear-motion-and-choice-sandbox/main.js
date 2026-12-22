@@ -424,8 +424,21 @@ function display(field, value, title, sub, legend, rows, insight) {
   handle.title = name;
   const html = legend.map(([c, text]) => '<span><i class="sw ' + c + '"></i>' + text + '</span>').join('');
   if ($('legend').innerHTML !== html) $('legend').innerHTML = html;
-  $('values').innerHTML = rows.map(([label, data], i) =>
-    '<div class="' + (i ? 'wide' : 'key') + '"><dt>' + label + '</dt><dd>' + data + '</dd></div>').join('');
+  // Keep the readouts attached across camera and clock repaints.
+  const values = $('values');
+  while (values.childElementCount > rows.length) values.lastElementChild.remove();
+  rows.forEach(([label, data], i) => {
+    let row = values.children[i];
+    if (!row) {
+      row = document.createElement('div');
+      row.className = i ? 'wide' : 'key';
+      row.append(document.createElement('dt'), document.createElement('dd'));
+      values.append(row);
+    }
+    if (row.firstElementChild.textContent !== label) row.firstElementChild.textContent = label;
+    if (row.lastElementChild.textContent !== String(data)) row.lastElementChild.textContent = data;
+  });
+  if (card !== CHOICE) values.querySelector('.key dd').style.color = '';
 }
 const path = xs => xs.join(' → ');
 const direction = x => x ? L('右','Right') : L('左','Left');

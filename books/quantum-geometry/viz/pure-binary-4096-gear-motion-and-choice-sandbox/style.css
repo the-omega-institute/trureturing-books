@@ -1,6 +1,7 @@
 body { background-image: none; }
-/* The modal sits outside the lab. Composite both to avoid subpixel text fringes in Chromium. */
-.app.lab, .drawer { transform: translateZ(0); }
+/* Composite text separately from the opaque sheet and sticky header in Linux Chromium. */
+.app.lab { transform: translateZ(0); }
+.drawer[open] :is(.sheet, .row) > * { will-change: opacity; }
 button, input, select { accent-color: var(--amber); }
 :is(button, input, select):focus-visible { outline: 2px solid var(--amber); }
 /* Keep amber antialiasing off the blue panels and cyan glows. */
