@@ -165,6 +165,56 @@ For every integer $0\le n\le2$, if $X_1,\ldots,X_n\in U_5(\mathbb Z)$ have pairw
 For zero rows take $Z=I$, which satisfies the vacuous condition. For one row take its inverse, giving product $I$. For two rows apply [@thm-appe-integral-u5-two-row-fit]. By [@thm-appe-integral-u5-witness-distances] and [@thm-appe-integral-u5-witness-obstruction], the three rows $A,B,C$ meet the distance constraint and give an obstruction. Symmetry handles the reversed pairs, and each row has distance zero from itself. The full proof is checked by the Lean kernel.
 :::
 
+For general radii and higher dimensions the same mechanism answers the first question completely (`manual derivation`; the part in $U_5(\mathbb Z)$ was also checked with the Lean kernel outside the repositories, is not frozen, and is not counted as Lean-verified): for every $n\ge5$ and every integer $r\ge1$, in the same kind of word metric on $U_n(\mathbb Z)$, a family of rows with pairwise distances at most $2r$ and no common fit of radius $r$ has at least three rows, and three rows suffice. The argument has three steps.
+
+**Two rows always fit.** Let $d(X,Y)\le2r$. Cut a representation of $XY^{-1}$ by at most $2r$ letters in the middle, $XY^{-1}=PQ$, with at most $r$ letters in each of $P$ and $Q$; with $Z=Y^{-1}Q^{-1}$ we get $XZ=P$ and $YZ=Q^{-1}$. This step does not depend on $n$ or $r$.
+
+**A three-row witness in $U_5(\mathbb Z)$.** Take the following three rows, all coordinates not listed being zero:
+
+$$
+\begin{aligned}
+A_r&:\quad a_{13}=1,\quad a_{23}=-1,\quad a_{24}=1,\quad a_{45}=r-1,\\
+B_r&:\quad a_{13}=1,\quad a_{23}=1,\quad a_{24}=2,\quad a_{45}=-(r-1),\\
+C_r&:\quad a_{34}=r.
+\end{aligned}
+$$
+
+Their horizontal projections are $(0,-1,0,r-1)$, $(0,1,0,-(r-1))$ and $(0,0,r,0)$, at pairwise $\ell_1$ distance $2r$, so by [@thm-appe-integral-u5-horizontal-bound] all three distances are at least $2r$. Increments add when letters of the same axis and sign are multiplied: a product of $k$ axis-four letters of sign $s$ can be any $P_4^{k}(s;x,y,z)=I+s\,(x,y,z,k,0)^{\mathsf T}e_5^{\mathsf T}$, and a product of $k$ axis-three letters of sign $s$ can be any $P_3^{k}(s;x,y)=I+s\,(x,y,k,0,0)^{\mathsf T}e_4^{\mathsf T}$, where $k\ge1$ and $x,y,z$ are arbitrary integers; for $k=0$ both denote $I$. Direct multiplication gives
+
+$$
+\begin{aligned}
+A_rB_r^{-1}&=R_2(-1;0,1,0)\,R_2(-1;0,0,0)\,P_4^{2r-2}(1;0,r-1,0),\\
+A_rC_r^{-1}&=P_3^{r}\bigl(-1;r,-(r+1)\bigr)\,R_2(-1;-1,0,0)\,P_4^{r-1}\bigl(1;0,-(r-1),r(r-1)\bigr),\\
+B_rC_r^{-1}&=P_3^{r}(-1;r,r-2)\,R_2(1;1,0,0)\,P_4^{r-1}\bigl(-1;0,-2(r-1),r(r-1)\bigr).
+\end{aligned}
+$$
+
+Each of the three words has $2r$ letters, so all three distances are exactly $2r$.
+
+Suppose $Z$ makes $\ell(A_rZ)$, $\ell(B_rZ)$ and $\ell(C_rZ)$ all at most $r$, and write $h(Z)=(p,q,m,t)$. The horizontal lower bound gives
+
+$$
+\begin{aligned}
+|p|+|q-1|+|m|+|t+r-1|&\le r,\\
+|p|+|q+1|+|m|+|t-(r-1)|&\le r,\\
+|p|+|q|+|m+r|+|t|&\le r.
+\end{aligned}
+$$
+
+Adding the first two and using $|q-1|+|q+1|\ge2$ and $|t+r-1|+|t-(r-1)|\ge2(r-1)$ gives $p=m=0$; the third then gives $q=t=0$. So all three products have horizontal norm $r$, and every representation by at most $r$ letters has exactly $r$ letters. The functional $-x_{23}+x_{45}$ takes the value $r$ on $A_rZ$ and at most $1$ on each letter, so every letter of $A_rZ$ is either an axis-two letter of sign $-1$ or an axis-four letter of sign $1$; by the entry $23$, exactly one of them has axis two. Likewise $B_rZ$ contains exactly one axis-two letter, of sign $1$, the others being axis-four letters of sign $-1$; and the $r$ letters of $C_rZ$ are all axis-three letters of sign $1$. From here the argument is that of the proof of [@thm-appe-integral-u5-witness-obstruction]: axis-four letters have identity upper-left $4\times4$ submatrix, so $W=A_rZ,B_rZ$ satisfy $W_{14}=sW_{13}W_{24}$, where $s$ is the entry $23$ of $W$; the increments of axis-three letters lie in the fourth and fifth columns only, so $(C_rZ)_{13}=0$. Write $a=z_{13}$, $b=z_{24}$, $c=z_{14}$; by $h(Z)=0$ and the multiplication formula,
+
+$$
+\begin{aligned}
+\bigl((A_rZ)_{13},(A_rZ)_{24},(A_rZ)_{14}\bigr)&=(1+a,1+b,c),\\
+\bigl((B_rZ)_{13},(B_rZ)_{24},(B_rZ)_{14}\bigr)&=(1+a,2+b,c),\\
+(C_rZ)_{13}&=a.
+\end{aligned}
+$$
+
+Hence $a=0$, $c=-(1+b)$ and $c=2+b$, that is, $2b=-3$, which has no integer solution. So no such $Z$ exists. For $r=3$ these three rows are not the matrices $A$, $B$, $C$ above, but the mechanism is the same.
+
+**Passing to $U_n(\mathbb Z)$.** Let $n\ge5$, and place $U_5(\mathbb Z)$ in the upper-left corner of $U_n(\mathbb Z)$, with the identity elsewhere. Letters of $U_5$, padded with zeros, are letters of $U_n$; conversely, taking the upper-left $5\times5$ submatrix is a group homomorphism that sends every letter of $U_n$ of axis $i\le4$ to a letter of $U_5$ of the same axis and sign, and every letter of axis $i\ge5$ to $I$. So the embedding does not change word length, and the three distances are still $2r$; if $Z\in U_n(\mathbb Z)$ were a fit of radius $r$ for the three rows, its upper-left $5\times5$ submatrix would be a fit in $U_5(\mathbb Z)$, contradicting the previous step. The same argument shows that, for fixed $r$, the minimum obstruction size does not increase with $n$.
+
 ::: {.problem #prob-appe-integral-u5-larger-dimension-radius title="Integral group fitting in higher dimensions and at general radii"}
-The frozen theorem [@thm-appe-integral-u5-minimum-three] gives the minimum obstruction size in $U_5(\mathbb Z)$ for conjugate-elementary word length at fitting radius $3$ and pairwise distance bound $6$. Equip $U_n(\mathbb Z)$ with the analogous generating set of conjugates of signed adjacent transvections. For $n>5$ and positive integer $r$, among row families of pairwise distances at most $2r$, what is the smallest size of an obstruction to a radius-$r$ fit, when one exists? What are the exact Jung constants of these metrics? More generally, what are the optimal chordal reconstruction constants in non-abelian nilpotent word metrics?
+The frozen theorem [@thm-appe-integral-u5-minimum-three] gives the minimum obstruction size in $U_5(\mathbb Z)$ for conjugate-elementary word length at fitting radius $3$ and pairwise distance bound $6$; the manual derivation above shows that, when $U_n(\mathbb Z)$ is equipped with the analogous generating set of conjugates of signed adjacent transvections, the minimum obstruction size is three for every $n\ge5$ and every radius $r\ge1$. What are the exact Jung constants of these metrics? More generally, what are the optimal chordal reconstruction constants in non-abelian nilpotent word metrics?
 :::
