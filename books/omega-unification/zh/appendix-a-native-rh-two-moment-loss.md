@@ -454,6 +454,28 @@ $$
 
 [Lipschitz 截断曲率的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffLipschitzCurvature.quadratic_cutoff_curvature_of_lipschitz)
 
+### 低于 Lipschitz 阈值时仍可实现每个容许区间
+
+固定 $0<\alpha<1$ 与 $0\le l\le1/4\le u<\infty$。令 $\beta=1/\alpha$，取中心 $a_n=2^{-n-3}$ 和半宽 $w_n=a_n^\beta/8$。在互不相交的三角脉冲上，从基线 $1/4$ 线性插值到中心值，偶数中心取 $u$，奇数中心取 $l+(1/4-l)/(n+2)$。记读数为 $k$，令 $g(t)=4tk(t)$。两列中心值与区间内的插值给出聚点集 $[l,u]$。即使 $l=0$，每个 $t>0$ 处的入端密度仍严格为正。
+
+同一加权脉冲在两点的差可用常数乘以下式控制：
+$$
+a_n\min\{1,|x-y|/w_n\}\le 8^\alpha|x-y|^\alpha .
+$$
+其中幅度界来自脉冲高度，斜率界来自脉冲宽度。每个扰动在支持区间端点为零，因此估计也覆盖一点在区间外的情形。对任意两点，最多两个扰动对差值有贡献，所以跨脉冲以及包含原点的两点对都满足同一个 Hölder 界。
+
+每个脉冲对原函数绝对余量的贡献至多为 $O(a_n w_n)$。与 $[0,t]$ 相交的脉冲满足 $a_n\le8t/7$，对几何尾和求和得到
+$$
+P(t)=\int_0^t g(y)\,dy=t^2/2+O(t^{1+\beta}).
+$$
+当 $\alpha>1/2$ 且聚点区间含多个点时，这一构造的原函数余量无法取得统一的 $O(t^3)$ 界。跨越整个脉冲时，余量的增量是 $4(v_n-1/4)a_nw_n$，其中 $v_n$ 为对应中心值。存在一列脉冲使 $|v_n-1/4|$ 具有远离零的下界，且 $1+\beta<3$。
+
+取同一个对称容量剖面 $f(x)=g(\min(|x+1|,|x|))$。实际截点 $-1+s/2,s/2$ 交换的质量均为 $P(s/2)$，两尾的常规曲率公式给出 $K(s)=k(s/2)$。两个转移区间相差一个单位平移，故 $E'(s)=P(s/2)$，从而 $E(s)/s^3\to1/24$。统一两点 Hölder 界与完整聚点区间在同一个容量及其固定预算下同时实现。锚点密度为零，因此锚点仍有 $C^2$ 正则性，且 $H''(1)=B/2$。
+
+[Hölder 曲率区间实现的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderCurvature.quadratic_cutoff_holder_cluster_realization)
+
+[二进 Hölder 剖面与原函数估计的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/DyadicHolderCurvaturePulseProfile.dyadic_holder_curvature_pulse_profile)
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义

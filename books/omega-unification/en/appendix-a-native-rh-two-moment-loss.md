@@ -454,6 +454,28 @@ In particular, the coefficients $c_L=c_R=1/2$ give the limit $1/4$. The primitiv
 
 [Lipschitz cutoff curvature in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffLipschitzCurvature.quadratic_cutoff_curvature_of_lipschitz)
 
+### Below the Lipschitz threshold every admissible interval persists
+
+Fix $0<\alpha<1$ and $0\le l\le1/4\le u<\infty$. Put $\beta=1/\alpha$, with centers $a_n=2^{-n-3}$ and half-widths $w_n=a_n^\beta/8$. On the disjoint tents, interpolate from the baseline $1/4$ to $u$ at even centers and to $l+(1/4-l)/(n+2)$ at odd centers. Call the resulting readout $k$ and set $g(t)=4tk(t)$. Its two sequences of center values and interpolation give the cluster set $[l,u]$. Even when $l=0$, the incoming density is strictly positive at each $t>0$.
+
+The difference between two values of the weighted perturbation on a tent is bounded by a constant times
+$$
+a_n\min\{1,|x-y|/w_n\}\le 8^\alpha|x-y|^\alpha .
+$$
+The amplitude bound comes from the tent height and the slope bound comes from its width. Each perturbation vanishes at the endpoints, so the estimate includes a pair with one point outside the support. At most two perturbations contribute for any pair of points, giving a single Hölder bound, including pairs in different tents and pairs with the origin.
+
+Each pulse contributes $O(a_n w_n)$ to the absolute primitive error. A pulse meeting $[0,t]$ satisfies $a_n\le8t/7$, so summing the geometric tail gives
+$$
+P(t)=\int_0^t g(y)\,dy=t^2/2+O(t^{1+\beta}).
+$$
+For $\alpha>1/2$ and a nonsingleton interval, the primitive error of this construction fails to be uniformly $O(t^3)$. Across a full tent its increment is $4(v_n-1/4)a_nw_n$, where $v_n$ is the corresponding center value. On one subsequence $|v_n-1/4|$ is bounded away from zero and $1+\beta<3$.
+
+Use the same symmetric cap $f(x)=g(\min(|x+1|,|x|))$. At the actual cutoffs $-1+s/2,s/2$, the exchanged masses both equal $P(s/2)$. The ordinary two-tail formula gives $K(s)=k(s/2)$. The unit translation between the exchanged intervals gives $E'(s)=P(s/2)$, hence $E(s)/s^3\to1/24$. Thus the uniform pairwise Hölder bound and the full interval hold for one cap and its fixed budget. The vanishing density at the anchor also gives $C^2$ regularity there with $H''(1)=B/2$.
+
+[Hölder curvature interval realization in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderCurvature.quadratic_cutoff_holder_cluster_realization)
+
+[Dyadic Hölder profile and primitive estimate in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/DyadicHolderCurvaturePulseProfile.dyadic_holder_curvature_pulse_profile)
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
