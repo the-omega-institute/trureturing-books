@@ -1,0 +1,26 @@
+{
+  "title": "One Bit of Light",
+  "title_zh": "一比特的光",
+  "summary": "Two twelve-bit words differ by one bit. Under the same rule one stays still for fifteen updates while the other changes on every one and comes home. A separate four-phase field keeps E × B on its ray and meets the wave again only at sixty. Each leg of light to a mirror is null, while emission and return are two ticks apart. The word 0xAAA reads 42 and 42, or 10, 10 and 10. In a net of 64 beads, re-centring by XOR makes any bead the center. Every count is exact arithmetic in a finite model.",
+  "summary_zh": "两个十二位字只差一位。在同一规则下，一个十五次更新都不变，另一个每次都变，并在第十五拍回到起点。独立的四相场让 E × B 始终沿着光线，与波要到第六十拍才再次同步。光射向镜子的每一段都是类光的，而发射与返回相隔两拍。同一个字 0xAAA 可读作 42 和 42，也可读作 10、10、10。在 64 颗珠子的网中，用异或重定中心，任何一颗都可以是中心。片中计数都是有限模型中的精确算术。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-22",
+  "duration": "1:53",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · a lit history torus, quarter-turn fields, a folded light clock, Indra's net",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "quantum-geometry_one-bit-of-light_720p_narrated.mp4",
+    "cover": "quantum-geometry_one-bit-of-light_cover.jpg"
+  }
+}
