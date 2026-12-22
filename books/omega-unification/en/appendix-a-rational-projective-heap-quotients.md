@@ -669,7 +669,7 @@ Its image $\bar M$ is therefore normal in $\mathcal P$, and
 $$
 \theta:\mathcal P\longrightarrow\operatorname{Aut}(F),\qquad
 \theta([h])(qM)=(hqh^{-1})M,\qquad F=G/M
-\tag{36}
+\qquad\text{(36)}
 $$
 
 is a homomorphism. It is defined for every rational ray: scalar

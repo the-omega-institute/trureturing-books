@@ -464,7 +464,7 @@ The symmetry moment and full-box formulas in the [comparison-weight appendix](ap
 
 The exact affine radii and fully debited floors are:
 
-| $p$ | original $k_p$ | affine $k_{\rm aff,p}$ | original post-crossing floor |
+| $p$ | original $k_p$ | affine $k_{\mathrm{aff,p}}$ | original post-crossing floor |
 | ---: | ---: | ---: | ---: |
 | $1169$ | $10828405$ | $10201113$ | $305725498963189/43008000000000$ |
 | $1170$ | $10973064$ | $10274759$ | $149914497172421/21504000000000$ |

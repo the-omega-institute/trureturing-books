@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5d000c2f252dd0c756cd22f1b64b17569282ba0c",
-  "pinned_at": "2026-12-21T04:30:36Z",
+  "commit": "9f38ae65dcdf3e5d900f24dd02b0792252243184",
+  "pinned_at": "2026-12-22T16:55:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11030,6 +11030,45 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.address_round_trips",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 118,
+      "signature": "theorem address_round_trips (i : Fin 42) (x : Address) : let encode",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.gate_round_trips": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.gate_round_trips",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 137,
+      "signature": "theorem gate_round_trips (c : Cell) (g : Gate) : let toGate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.prefix_staircase",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 251,
+      "signature": "theorem prefix_staircase : let place",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/OctantDilation.coarsen_reached_iff": {
       "module": "D5/S3/Combinatorics/Polycubes/OctantDilation",
       "name": "OctantDilation.coarsen_reached_iff",
@@ -21536,6 +21575,136 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.envelope_strongConvexOn": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives",
+      "name": "CostTransport.CutoffEnvelope.envelope_strongConvexOn",
+      "kind": "theorem",
+      "statement_id": "sha256:414720056a22e70931d0b721c60f78f37ceee1948062f0efd88cbc02aa931ec9",
+      "line": 434,
+      "signature": "theorem envelope_strongConvexOn {a z M B : ℝ} {F g : ℝ → ℝ} {C : FiniteMeasure ℝ} {I : Set ℝ} (hB : 0 ≤ B) (hM : 0 < M) (hF : ∀ t ∈ Icc a z, HasDerivAt F (g t) t) (hcurvature : ∀ x ∈ Icc a z, ∀ y ∈ Icc a z, x ≤ y → g x - g y ≤ M * (y - x)) (hC : ∀ᵐ t ∂(C : Measure ℝ), t ∈ Icc a z) (hI : Convex ℝ I) (hcontact : ∀ b ∈ I, ∃ x ∈ Icc a z, IsMaxOn (fun t => F t - b * t) (Icc a z) x ∧ g x = b) : StrongConvexOn I (min B (C.mass : ℝ) / M) (envelope (Icc a z) F C B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary",
+      "kind": "theorem",
+      "statement_id": "sha256:e1b44e981348b4099b37fc978c44a5d870d25a933ea0ab0f642c1b0fe1e45769",
+      "line": 359,
+      "signature": "theorem quadratic_cutoff_boundary {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hpos : ∀ x ∈ Icc (-1 : ℝ) 1, 0 < f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary_nonnegative": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_nonnegative",
+      "kind": "theorem",
+      "statement_id": "sha256:e1b44e981348b4099b37fc978c44a5d870d25a933ea0ab0f642c1b0fe1e45769",
+      "line": 313,
+      "signature": "theorem quadratic_cutoff_boundary_nonnegative {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hfr : 0 < f r) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature.quadratic_cutoff_complementary_densities_allow_stable_curvature": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_complementary_densities_allow_stable_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:1d4e07d2f357851f5005d81f400557c06e1fd58f2cda4c21e54d8cb37d535321",
+      "line": 700,
+      "signature": "theorem quadratic_cutoff_complementary_densities_allow_stable_curvature : let displacement",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureRate.quadratic_cutoff_boundary_curvature_power": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureRate",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_curvature_power",
+      "kind": "theorem",
+      "statement_id": "sha256:d4a3bb8702fdd21e1d6ed8d1ff290f239e4f9ad04758e80f15aa4ef0eed7fde0",
+      "line": 363,
+      "signature": "theorem quadratic_cutoff_boundary_curvature_power {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) (hcL : 0 < cL) (hcR : 0 < cR) (leftRate : Tendsto (fun t : ℝ => f (-1 + t) / t ^ (pL - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (rightRate : Tendsto (fun t : ℝ => f (r + t) / t ^ (pR - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cR)) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:8031da61d093920d260e345ec27fc0a3170e34b453e5e14e59505ecad5f298ee",
+      "line": 478,
+      "signature": "theorem quadratic_cutoff_primitive_rates_allow_oscillatory_curvature : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffPowerRemainder.quadratic_cutoff_boundary_power_remainder": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffPowerRemainder",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_power_remainder",
+      "kind": "theorem",
+      "statement_id": "sha256:165826df3c81a6b193c092be1b7f6c681435f3e1ab002ef7faa2639852e2d387",
+      "line": 396,
+      "signature": "theorem quadratic_cutoff_boundary_power_remainder {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) (hpL : 1 ≤ pL) (hpR : 1 ≤ pR) (hcL : 0 < cL) (hcR : 0 < cR) (leftRate : Tendsto (fun t : ℝ => f (-1 + t) / t ^ (pL - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (rightRate : Tendsto (fun t : ℝ => f (r + t) / t ^ (pR - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cR)) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffSmoothness.quadratic_cutoff_boundary_smoothness": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffSmoothness",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_smoothness",
+      "kind": "theorem",
+      "statement_id": "sha256:9751cbf2ce16655409996a6ad06fbd9c678a1ef17a51847de7fa2995f5c3d12d",
+      "line": 558,
+      "signature": "theorem quadratic_cutoff_boundary_smoothness {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticTwoTailCurvature.quadratic_two_tail_curvature": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticTwoTailCurvature",
+      "name": "CostTransport.CutoffEnvelope.quadratic_two_tail_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:78d3c326a764e3dd947ca73ce78f51bb9b9f3b4e652c058c2151d2c7cc698680",
+      "line": 315,
+      "signature": "theorem quadratic_two_tail_curvature {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hpos : ∀ x ∈ Icc (-1 : ℝ) 1, 0 < f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {B b L R : ℝ} (hL : -1 < L) (hLR : L < R) (hR : R < 1) (hcenter : L + R = -b) (hB : (C : Measure ℝ).real (Ico (-1) L ∪ Ioc R 1) = B) : ∃ left right : ℝ → ℝ, left b = L ∧ right b = R ∧ (∀ᶠ z in 𝓝 b, -1 < left z ∧ left z < right z ∧ right z < 1 ∧ left z + right z = -z ∧ (C : Measure ℝ).real (Ico (-1) (left z) ∪ Ioc (right z) 1) = B) ∧ HasDerivAt (",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticUniform.quadratic_uniform_envelope": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticUniform",
+      "name": "CostTransport.CutoffEnvelope.quadratic_uniform_envelope",
+      "kind": "theorem",
+      "statement_id": "sha256:275b65faef26f96a4477ac26c9ccd602bcb2cfa8b78dc5b08f88b5456f6cd2a7",
+      "line": 391,
+      "signature": "theorem quadratic_uniform_envelope {κ : ℝ≥0} (hκ : 0 < (κ : ℝ)) {B b : ℝ} (hB : 0 ≤ B) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference": {
       "module": "D5/S3/Geometry/ProbabilityTransport/DensityClippingCost",
       "name": "CostTransport.coupling_clipping_density_difference",
@@ -22118,6 +22287,19 @@
       "statement_id": "sha256:30bb4cc314f3515f46697a05316c8a8539475cabf183b79871edaf2e0578cc86",
       "line": 192,
       "signature": "theorem visible_count (v : ι → K) : Nat.card {axis // visible v axis} = Nat.card {i // v i ≠ 0}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProjectionRange/SightProjectionOperators.SightProjectionOperators.sightline_split": {
+      "module": "D5/S3/Geometry/ProjectionRange/SightProjectionOperators",
+      "name": "SightProjectionOperators.sightline_split",
+      "kind": "theorem",
+      "statement_id": "sha256:7688a9043fe95ffd490295c9652c3d8bd928a6fe1d9dbcc9e1c00b8d61ae2070",
+      "line": 126,
+      "signature": "theorem sightline_split (v : ι → K) : let L",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -50015,7 +50197,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 104,
-      "signature": "theorem pinching_discarded_coherence_mass (rho : QubitMatrix) : hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho) = Complex.normSq (rho 0 1) + Complex.normSq (rho 1 0)"
+      "signature": "theorem pinching_discarded_coherence_mass (rho : QubitMatrix) : hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho) = Complex.normSq (rho 0 1) + Complex.normSq (rho 1 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_orthogonal": {
       "module": "D5/S3/QuantumChannels/PinchingProjection",
@@ -50023,7 +50210,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 48,
-      "signature": "theorem pinching_hilbert_schmidt_orthogonal (rho : QubitMatrix) : hilbertSchmidtInner (pinching rho) (rho - pinching rho) = 0"
+      "signature": "theorem pinching_hilbert_schmidt_orthogonal (rho : QubitMatrix) : hilbertSchmidtInner (pinching rho) (rho - pinching rho) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean": {
       "module": "D5/S3/QuantumChannels/PinchingProjection",
@@ -50031,7 +50223,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 68,
-      "signature": "theorem pinching_hilbert_schmidt_pythagorean (rho : QubitMatrix) : hilbertSchmidtInner rho rho = hilbertSchmidtInner (pinching rho) (pinching rho) + hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho)"
+      "signature": "theorem pinching_hilbert_schmidt_pythagorean (rho : QubitMatrix) : hilbertSchmidtInner rho rho = hilbertSchmidtInner (pinching rho) (pinching rho) + hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredContraction.cyclic_future_kernel_eq_bot": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredContraction",

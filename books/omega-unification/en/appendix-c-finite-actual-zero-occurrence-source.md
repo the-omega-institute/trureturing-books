@@ -343,7 +343,7 @@ This formula includes a general spectator by replacing $X$ with an operator on $
 $$
 \widehat{\mathcal G}(Y_{DS})
 =\sum_oq_o |a_o\rangle\langle a_o|\otimes
-       \operatorname{Tr}_S(Y_{DS})\otimes\eta_S              \tag{A20}
+       \operatorname{Tr}_S(Y_{DS})\otimes\eta_S              \qquad\text{(A20)}
 $$
 
 is CPTP. Only its inserted ready-state restriction is used for the native execution and the consumer comparison. It resets the declared finite private register, not any other retained memory. The interface apparatus and initial head positions in the native machine start in the stated ready configuration; the comparison does not promise a native recovery protocol for an unmodeled machine configuration.

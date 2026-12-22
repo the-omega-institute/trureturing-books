@@ -373,13 +373,8 @@ const duality = [
 const plus = (a, b) => a.map((x, i) => x + b[i]);
 const path = (f, n = 72) => range(n + 1).map(i => f(i / n));
 
-// The meridian is reflected when v advances by 2π, including its tangent plane.
-function kleinPoint(u, v) {
-  const x = Math.sin(u), y = Math.sin(2 * u);
-  const c = Math.cos(v / 2), s = Math.sin(v / 2);
-  const r = 0.76 + 0.13 * Math.cos(u) + 0.35 * (c * x - s * y);
-  return [r * Math.cos(v), r * Math.sin(v), 0.44 * (s * x + c * y)];
-}
+// The immersion is shared with the film (model.js, where it is described).
+const kleinPoint = globalThis.OKSGKleinPoint;
 function throat(scene, color, shape, alpha) {
   scene.surface('klein', (u, v) => shape(u * tau, v * tau), {
     nu: 112, nv: 128, color: color('violet'), back: color('violet'), alpha,

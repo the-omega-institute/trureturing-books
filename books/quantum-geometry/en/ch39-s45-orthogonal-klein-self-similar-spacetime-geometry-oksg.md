@@ -146,6 +146,14 @@ The master panorama below aligns **$\mathbf{OKSG}$ (spacetime geometry in Chapte
 `64 : [448 + 448] : 3136` (`1 : 14 : 49`) Convection, `{5, 7, 11, 13}` Prime Remainder Axes (`0xAAA = 2730`), Four Endogenous Logics, and Master `OKSG ↔ OQRC` Duality (`OMEGA//OKSG-COSMOS` · `sectors-1-14-49-primes-logics-oqrc-duality`): Audits the equal directional transition counts $448 - 448 = 0$ (zero net flux under symmetric weights and a uniform stationary distribution), the paraconsistent Klein fixed point $\neg_{\mathcal{K}}(42) = 42$, and tier-by-tier computation–spacetime duality (`NUM` / `MODEL`).
 :::
 
+Look straight down a coordinate axis. You see a point and two lines. Move a little to one side and the point stretches into a line. Once three great circles divide the sphere into eight patches, follow the gold patch. Does the sphere gain a boundary when the patch turns out of sight?
+
+::: {.film src="across-the-klein-seam"}
+Across the Klein Seam. Remove two opposite caps from the sphere, straighten the belt into a cylinder and glue its rims together in reverse order. Where two sheets cross in the picture, stay on the same sheet. On the cyan track, one turn brings you back to column $0$. The amber dot on the magenta track travels from column $1$ to column $3$ and returns to column $1$ on the second turn. Retrace both paths in the [full laboratory](#oksg-cosmos-full-lab) under “Klein throat”.
+:::
+
+The gluing rule determines how many turns each point needs. The ratio $1:14:49$ at the end of the film answers a different question. How many members of an input–output pair lie in the diagonal core? Once we have counted the three kinds of transitions, what would it take to explain the observed cosmological abundances?
+
 ---
 
 ## 39.15.4 The `OKSG` Pentad Model $\mathfrak{G}_{\mathrm{OKSG}}$, Ten-Channel Float-Free Audit, Open Frontiers, and Four-Tier Epistemic Accounting {#sec-ch39-45-4}
@@ -208,7 +216,7 @@ This section enforces the monograph's four-tier epistemic contract (matching ver
 
 Now that "spheres," "background time," and every temporary binary chart have been conservatively dismantled like a bridge after crossing, before stepping into the Coda let us turn to **[§39.16 The Finitely Discrete yet Infinitely Nested Unit-Cell Universe (MODEL): Gravitational, Quantum, and Self-Referential Observer Analogues Across Multiscale Spacetime Geometry](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)** to synthesize this sphereless fractal tower into a multiscale unit-cell model uniting gravitational, quantum-coherence, and endogenous self-referential observer analogues!
 
-[]{#oksg-cosmos-full-lab}
+<a id="oksg-cosmos-full-lab"></a>
 
 ::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" height="620"}
 Full Interactive Laboratory (`OMEGA//OKSG-COSMOS`): Unites all five Orthogonal Klein Self-Similar Spacetime Geometry ($\mathbf{OKSG}$) experiment cards—`sphereless-cayley-waist-and-3d-duality` ($\binom{d}{2}=d\iff d=3\quad(d\in\mathbb{N}_+)$, Cayley waist-reflection identity, and ten-generation zoom fixed point $W_*$), `core-field-and-shell-chair44-now42` (one-point two-lines $2+1\equiv 3$ field conservation, two-sided sphere $\chi=2$, `56 = 8 × 7` chair octuple split, and `Now = 42`), `throat-klein16-spinor-wall-breaking` (one-sided Klein bottle $\mathcal{K}_{16}$ with $0$ global $\mathbb{Z}$-orientations and `8 + 8 = 16` monodromy split), `rank-collapse-12to3plus9-and-sedenion42` ($\eta^3=0$, sedenion `22 + 42 = 64` zero-divisor drop, and `12 = 3 + 9` rank–nullity split), and `sectors-1-14-49-primes-logics-oqrc-duality` (`1 : 14 : 49` convection, `0xAAA = 2730` prime lock, fourfold logic, and $\mathbf{OKSG}\leftrightarrow\mathbf{OQRC}$ duality)—with `NUM` / `MODEL` epistemic badges and `22` pinned Lean declarations ([@prob-ch39-oksg-continuum-action-mass-and-cosmology]).

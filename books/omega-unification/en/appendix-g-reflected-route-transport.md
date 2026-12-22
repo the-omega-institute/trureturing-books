@@ -47,7 +47,7 @@ $$
 $$
 These are the radii for any actual-zero panel containing index 142, as well as for the full native panel. Thus the calibrated coefficients at the tips are $1/256$ for the two shallow directions and $1/128$ for the deep direction, at power $\gamma^{-4}$.
 
-Use the tangent-coordinate representatives of the short branches and reflect height to the upper tip. Write $q_*^{\vphantom{1}}$ for the limiting unit normal, $v$ for its tangent coordinates in $q=(\sqrt{1-|v|^2},v)$ relative to that frame, and $c=1/\sqrt2$. In the comparable template the limiting four tangent vertices divided by $x$ are $(1,1,0),(0,1,1),(0,-1,1),(-1,-1,0)$. The reflection fixing the first, second and fourth sends the third to $(-4/3,1/3,-1/3)$. Upper-tip depth has leading derivative $dv_3$ in this mounting, so the fitted depth is $-x/3+o(x)$.
+Use the tangent-coordinate representatives of the short branches and reflect height to the upper tip. Write $q_*$ for the limiting unit normal, $v$ for its tangent coordinates in $q=(\sqrt{1-|v|^2},v)$ relative to that frame, and $c=1/\sqrt2$. In the comparable template the limiting four tangent vertices divided by $x$ are $(1,1,0),(0,1,1),(0,-1,1),(-1,-1,0)$. The reflection fixing the first, second and fourth sends the third to $(-4/3,1/3,-1/3)$. Upper-tip depth has leading derivative $dv_3$ in this mounting, so the fitted depth is $-x/3+o(x)$.
 
 In the cubic template the first and last vertices have leading coordinates $xe_2$ and $-xe_2$. Both joins have leading coordinates $xe_1$. Their exact middle chord is $x^3e_3+O(x^5)$. In the Gram frame the reflecting normal is $e_3+O(x^2)$, by its formula in $e_m,e_f$ and $s_2/s_3=O(x^2)$. Consequently $q_2-q'_2=2x^3e_3+O(x^5)$. In the two shallow mountings the depth of every vertex is $x^2/2+O(x^3)$. In the deep mounting the endpoints have common depth $b\sim x^2/2$, the first joint has depth $D\sim x$, and the second joint has depth $D$ or $D'=D+O(x^5)$. For the latter comparison the depth is $\pi/4-\arcsin(c(\sqrt{1-|v|^2}-v_1))$. The reflected change in $v_1$ is $O(x^5)$, and that in the squared norm is $O(x^6)$. These bounds keep the cubic reflections inside the belt.
 
@@ -469,8 +469,8 @@ Its difference is $O(x^{16})$. The two signed normalized volumes have the same s
 
 The Spin norm perpendicular to the departure axis for each route is asymptotic to $x^2/2$ from the cubic branch round return. The two overlap controls change the endpoints in the normal chart by $O(x^7)$, so that leading norm persists. The preceding scalar and axial differences give
 $$
-\left\|w_{\rm once}\mathbf v_{\rm once,\perp}\right\|
--\left\|w_{\rm twice}\mathbf v_{\rm twice,\perp}\right\|
+\left\|w_{\mathrm{once}}\mathbf v_{\mathrm{once},\perp}\right\|
+-\left\|w_{\mathrm{twice}}\mathbf v_{\mathrm{twice},\perp}\right\|
 \sim g(x),\qquad g(x)=\frac{u_0^2}{2}\,x^{10}.
 $$
 Indeed the difference of transverse squared norms is $-2(w_{\rm once}-w_{\rm twice})+o(x^{12})$, their sum of norms is asymptotic to $x^2$, and weighting by $w$ leaves the leading difference unchanged.

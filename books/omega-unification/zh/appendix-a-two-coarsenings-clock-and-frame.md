@@ -797,7 +797,7 @@ $$
 
 当 $b=0$ 时三腿顶点均位于由 $N_1,V,E_3$ 张成且含有子午轴的子空间。反射剩余方向 $E_2$ 是诱导度量等距变换，并固定这些顶点间的每条短测地线。其 Gauss 法向路径亦在该子空间中，故运输固定 $E_2$，有 $\chi_3(\epsilon,0)=0$。在相符的定向下，法向完整乘积运输公式给出
 $$
-\chi_{3,\rm round}=\frac{\sin(\epsilon a)\sin(\epsilon b)\sin\epsilon}{2\sqrt{1-H_0^2}},
+\chi_{3,\mathrm{round}}=\frac{\sin(\epsilon a)\sin(\epsilon b)\sin\epsilon}{2\sqrt{1-H_0^2}},
 \qquad H_0=\cos(\epsilon a)\cos(\epsilon b)\cos\epsilon .
 $$
 匹配构造中的物理与圆测地线解析比较在 $b$ 近零处一致给出 $O(\epsilon^4)$ 的运输误差。将单位端点方向的分子与范数均除以 $\epsilon$ 后具有解析延拓。因此实际与圆三腿运输的轴向差为解析函数，含因子 $\epsilon^4$，且在 $b=0$ 时消失，故含因子 $\epsilon^4 b$。由此

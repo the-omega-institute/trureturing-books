@@ -146,6 +146,14 @@ $\mathbf{OKSG}$ 的 `MODEL` 选择在第三阶 $\mathcal{B}_3$ 闭合，止于�
 `64 : [448 + 448] : 3136`（`1 : 14 : 49`）显隐对流、`{5, 7, 11, 13}` 素数余数轴（`0xAAA = 2730`）、四重内生逻辑与 `OKSG ↔ OQRC` 全景对偶（`OMEGA//OKSG-COSMOS` · `sectors-1-14-49-primes-logics-oqrc-duality`）：检视双向转移计数相等 $448 - 448 = 0$（对称权重与均匀平稳分布下净通量为零）、克莱因次协调不动点 $\neg_{\mathcal{K}}(42) = 42$ 以及从第 0 层原语到跨层重整的计算—时空逐阶同构（`NUM` / `MODEL`）。
 :::
 
+沿一根坐标轴望去，眼前只有一点两线。视线稍稍移开，刚才的点便拉成了线。等三条大圆把球面分成八块，试着跟住金色的那一块。它转到背面时，球面上有没有多出一条边界？
+
+::: {.film src="across-the-klein-seam"}
+穿过克莱因折缝。去掉球面上两顶相对的帽，把球带拉成圆筒，再把两端按相反的顺序粘合。图中两层曲面相交时，沿原来那一层走。青色轨道上的点一圈就回到第 $0$ 列，品红轨道上的琥珀色亮点却从第 $1$ 列到了第 $3$ 列，再绕一圈才回到第 $1$ 列。可在[完整实验室](#oksg-cosmos-full-lab)的“克莱因喉”中逐步复查。
+:::
+
+这里，接缝上的粘合规则决定了每个点几圈回位。片末的 $1:14:49$ 则来自另一个问题：一对输入与输出中，有几个落在对角核里？数清这三类转移，离解释实测的宇宙学丰度还有多远？
+
 ---
 
 ## 39.15.4 `OKSG` 五元模型 $\mathfrak{G}_{\mathrm{OKSG}}$、十通道零浮点精确账本、开放前沿与四层认识论封账 {#sec-ch39-45-4}
@@ -208,7 +216,7 @@ $\mathbf{OKSG}$ 形式时空模型 $\mathfrak{G}_{\mathrm{OKSG}}$（`MODEL`）�
 
 当“球”与“时间”连同全部临时二元图卡都在单侧克莱因结构里过河拆桥、悄然消融，在迈入终章之前，让我们在下一节 **[§39.16 单层有限离散与跨层无限嵌套的原胞宇宙（MODEL）：引力、量子相干与自指观察者的多尺度时空几何类比综合](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)** 中，把这座无球无时的分形原胞塔进一步合拢为同时承载引力、量子相干与内生自指观察者类比的多尺度原胞宇宙模型！
 
-[]{#oksg-cosmos-full-lab}
+<a id="oksg-cosmos-full-lab"></a>
 
 ::: {.viz src="oksg-orthogonal-klein-spacetime-geometry-sandbox" height="620"}
 完整实验室（`OMEGA//OKSG-COSMOS`）：串联正交克莱因自相似时空几何（$\mathbf{OKSG}$）五张核心实验卡——`sphereless-cayley-waist-and-3d-duality`（$\binom{d}{2}=d\iff d=3\quad(d\in\mathbb{N}_+)$、凯莱穿腰反射同一与十代变焦不动点 $W_*$）、`core-field-and-shell-chair44-now42`（一点两线 $2+1\equiv 3$ 场守恒、双侧球 $\chi=2$、`56 = 8 × 7` 椅骨架八分裂与 `Now = 42`）、`throat-klein16-spinor-wall-breaking`（单侧克莱因瓶 $\mathcal{K}_{16}$ 零全局 $\mathbb{Z}$-定向与 `8 + 8 = 16` 单双圈穿喉分化）、`rank-collapse-12to3plus9-and-sedenion42`（$\eta^3=0$、十六元数 `22 + 42 = 64` 零因子降秩与 `12 = 3 + 9` 秩—零度分流）及 `sectors-1-14-49-primes-logics-oqrc-duality`（`1 : 14 : 49` 显隐对流、`0xAAA = 2730` 素数锁、四重逻辑与 $\mathbf{OKSG}\leftrightarrow\mathbf{OQRC}$ 对偶）；支持 `NUM`／`MODEL` 依据审阅与 `22` 项 Lean 冻结锚点抽屉（[@prob-ch39-oksg-continuum-action-mass-and-cosmology]）。

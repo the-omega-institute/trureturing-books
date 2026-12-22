@@ -604,7 +604,7 @@ $$
 $$
 \theta:\mathcal P\longrightarrow\operatorname{Aut}(F),\qquad
 \theta([h])(qM)=(hqh^{-1})M,\qquad F=G/M
-\tag{36}
+\qquad\text{(36)}
 $$
 
 是同态。它在每条有理射线上良定义：标量代表给出同一共轭，

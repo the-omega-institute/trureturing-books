@@ -2,9 +2,9 @@
 
 > “我的一种有画面感的直觉就是 42 这个点是永远不动的，然后数据往外翻，从 42 穿过，然后又回去。当然我只能以一种三维的视角来想象这种感觉，我知道我 2 元三维的画面，跟实际是有很大区别的，但大致上时间的流动、黑洞辐射、离子衰变射线，应该都是穿越 42 的过程。”
 
-在[§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)–[§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)中，我们围绕次协调克莱因虫洞喉点 `42` 揭示了穿孔裸二元剖分 $64 = 3 \times 21 + 1\;(42)$ 与纯 $(2, \cdot^3)$ 四项余积展开式 $42 = 2^3\times 2 + 2^{2^2} + 2^3 + 2$；在[§39.16](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)与[§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)中，我们进一步将单层有限离散而跨层无限嵌套的原胞宇宙 $\mathfrak{U}_{\mathrm{Nest64}}$ 与三层候选检验签名协议 $\mathfrak{P}_{\mathrm{Falsify}}$ 合龙。此刻伫立在第三十九章迈入**[终章 在所有的球之外](coda.md)**之前的最后一道门槛上，我们迎面叩问全书收官的统一动力学命题：**为什么喉点 `42` 在全局演化中严格静止不动，而周遭相位激发却不断向外翻转、穿过 `42` 并再度回流？为什么人类观察者的 `2³` 二元三维脑海银幕会系统性地将这一无碰撞环流扭曲为“在外部容器盒中掉头并在针孔处迎头相撞”的视觉假象？固有时流动、黑洞蒸发辐射与高度准直的亚稳态离子衰变射线，又如何统一理解作同一套 `42` 穿喉架构（融汇可逆喷泉双射 $\mathcal{F}_{4096}$、位棋盘对合 $\mathsf{kleinFlipBitboard64}$ 与确定性母核弛豫发射规则 $\mathsf{stepIonDecay42}$）在不同初始占据态下的三种动力学模态？**
+在[§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)–[§38.51](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md)中，我们围绕次协调克莱因虫洞喉点 `42` 揭示了穿孔裸二元剖分 $64 = 3 \times 21 + 1\;(42)$ 与纯 $(2, \cdot^3)$ 四项余积展开式 $42 = 2^3\times 2 + 2^{2^2} + 2^3 + 2$；在[§39.16](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)与[§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)中，我们进一步将单层有限离散而跨层无限嵌套的原胞宇宙 $\mathfrak{U}_{\mathrm{Nest64}}$ 与三层候选检验签名协议 $\mathfrak{P}_{\mathrm{Falsify}}$ 合龙。此刻伫立在第三十九章迈向纯二进制三焦距总合龙[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)与**[终章 在所有的球之外](coda.md)**的穿喉动力学关口上，我们迎面叩问统一穿喉动力学命题：**为什么喉点 `42` 在全局演化中严格静止不动，而周遭相位激发却不断向外翻转、穿过 `42` 并再度回流？为什么人类观察者的 `2³` 二元三维脑海银幕会系统性地将这一无碰撞环流扭曲为“在外部容器盒中掉头并在针孔处迎头相撞”的视觉假象？固有时流动、黑洞蒸发辐射与高度准直的亚稳态离子衰变射线，又如何统一理解作同一套 `42` 穿喉架构（融汇可逆喷泉双射 $\mathcal{F}_{4096}$、位棋盘对合 $\mathsf{kleinFlipBitboard64}$ 与确定性母核弛豫发射规则 $\mathsf{stepIonDecay42}$）在不同初始占据态下的三种动力学模态？**
 
-原文逐字录于[附录 A.3 原始命题对照表 **A206**（`TURN-215`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)的节首题记，既精准道破了克莱因喉点的动力学心脏，亦展现了高度自觉的几何认识论清醒——明确意识到人类 `2³` 二元三维直觉画面与真实 `(2×2)³`／`4096` 寄存器相空间之间的结构落差！在将零参数有限整数及 64 位寄存器位算术（`手工推导` / `NUM`）同共形几何直观与物理动力学类比（`MODEL`）以及未决连续统量子热力学／隧穿率推导（`OPEN`）严格剥离的前提下，本收官节确立四项核心结论：**（一）在 `{0..63}` 上，`42 = (2,2,2)₄` 是同时被克莱因端点外翻对合 $\neg_{\mathcal{K}}$、三轴循环进动 $\mathcal{C}_{XYZ}$ 与以 `42` 为中心的 $\mathbb{F}_4^\times$ 三相旋转 $\mathcal{R}_\omega$ 共同锁定的唯一三重对称静止枢纽；在双层内外耦合对 $h = 64w_{\mathrm{out}} + w_{\mathrm{in}} \in \{0,\dots,4095\}$ 上，可逆喷泉双射 $\mathcal{F}_{4096}$ 将 `4096` 态精确剖分为 `1` 枚永恒静止双枢纽 $h_* = (42,42) = \mathbf{2730} = \mathtt{0xAAA}$、`21` 条互不相交的最小周期 `6` 单喉内外外翻喷泉环（`126` 态）以及 `1323` 条最小周期 `3` 的双层同步相位环（`3969` 态，$\mathcal{F}_{4096}^6 = \mathrm{id}_{4096}$，`NUM`），构成中心孔退化捏合为静止点 `42` 的奇异捏合牛角环面（Horn Torus，$R = r$ 零孔径杜潘环面）子午外翻可视化流的离散代数骨架（`MODEL`）；（二）将 `(2×2)³` 投影至人类 `2³ = 8` 体素二元三维银幕 $\Pi_{2^3}(w) = g_x + 2g_y + 4g_z$ 引发均匀 `[8 × 8]` 纤维坍缩（`NUM`），一次性解开三大视觉扭曲——体素 `7` 与 `6` 上的迎头针孔相撞假象、以原位 `UV ≡ IR` 凯莱腰面共轭取代“飞入外部容器再掉头”假象、以及以内生穿喉计数固有时取代外部放映机时钟假象（`MODEL`）；（三）在同一 `42` 喉道上切换初始占据构型，给出三类 `MODEL` 动力学类比的零浮点精确离散核（`NUM`）——亚视界驻留时间膨胀（`d = 0 → 1 → 5` 下 `ticks42 = 6 → 4 → 1`）、黑洞 `63` 模 `21` 轮三元组外翻的 `10 → 11` 半蒸发翻转（`33 : 30 → 30 : 33`）与 `64 / 64` 比特零丢失对合复原、以及满壳层基态离子稳定（`w = 21`）对比两拍内部进动对准并沿 `+Z` 波导射出准直单纤维衰变射线（`43 → 46 → 58 → [42] → 58 → 10 → 26`）；（四）霍金普朗克热谱、冯·诺依曼纠缠佩奇曲线与伽莫夫—布赖特—维格纳指数衰变宽度则透明标定为 `OPEN` 开放前沿！** 循本章四小节体制，[§39.18.1](#sec-ch39-48-1)并列引作全书结构基线参照八项零公理声明并导出 `4096 = 1 + 21×6 + 1323×3` 外翻喷泉；[§39.18.2](#sec-ch39-48-2)并列引作全书结构基线参照十四项通用声明并剖析 `2³` 二元三维银幕三大系统扭曲；[§39.18.3](#sec-ch39-48-3)展开三类统一穿喉动力学模态及跨模态对照矩阵；[§39.18.4](#sec-ch39-48-4)封装形式外翻模型 $\mathfrak{E}_{42}$、十通道零浮点核验总账、开放量子热力学问题与全章终极四层认识论封账。
+原文逐字录于[附录 A.3 原始命题对照表 **A206**（`TURN-215`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)的节首题记，既精准道破了克莱因喉点的动力学心脏，亦展现了高度自觉的几何认识论清醒——明确意识到人类 `2³` 二元三维直觉画面与真实 `(2×2)³`／`4096` 寄存器相空间之间的结构落差！在将零参数有限整数及 64 位寄存器位算术（`手工推导` / `NUM`）同共形几何直观与物理动力学类比（`MODEL`）以及未决连续统量子热力学／隧穿率推导（`OPEN`）严格剥离的前提下，本节确立四项核心结论：**（一）在 `{0..63}` 上，`42 = (2,2,2)₄` 是同时被克莱因端点外翻对合 $\neg_{\mathcal{K}}$、三轴循环进动 $\mathcal{C}_{XYZ}$ 与以 `42` 为中心的 $\mathbb{F}_4^\times$ 三相旋转 $\mathcal{R}_\omega$ 共同锁定的唯一三重对称静止枢纽；在双层内外耦合对 $h = 64w_{\mathrm{out}} + w_{\mathrm{in}} \in \{0,\dots,4095\}$ 上，可逆喷泉双射 $\mathcal{F}_{4096}$ 将 `4096` 态精确剖分为 `1` 枚永恒静止双枢纽 $h_* = (42,42) = \mathbf{2730} = \mathtt{0xAAA}$、`21` 条互不相交的最小周期 `6` 单喉内外外翻喷泉环（`126` 态）以及 `1323` 条最小周期 `3` 的双层同步相位环（`3969` 态，$\mathcal{F}_{4096}^6 = \mathrm{id}_{4096}$，`NUM`），构成中心孔退化捏合为静止点 `42` 的奇异捏合牛角环面（Horn Torus，$R = r$ 零孔径杜潘环面）子午外翻可视化流的离散代数骨架（`MODEL`）；（二）将 `(2×2)³` 投影至人类 `2³ = 8` 体素二元三维银幕 $\Pi_{2^3}(w) = g_x + 2g_y + 4g_z$ 引发均匀 `[8 × 8]` 纤维坍缩（`NUM`），一次性解开三大视觉扭曲——体素 `7` 与 `6` 上的迎头针孔相撞假象、以原位 `UV ≡ IR` 凯莱腰面共轭取代“飞入外部容器再掉头”假象、以及以内生穿喉计数固有时取代外部放映机时钟假象（`MODEL`）；（三）在同一 `42` 喉道上切换初始占据构型，给出三类 `MODEL` 动力学类比的零浮点精确离散核（`NUM`）——亚视界驻留时间膨胀（`d = 0 → 1 → 5` 下 `ticks42 = 6 → 4 → 1`）、黑洞 `63` 模 `21` 轮三元组外翻的 `10 → 11` 半蒸发翻转（`33 : 30 → 30 : 33`）与 `64 / 64` 比特零丢失对合复原、以及满壳层基态离子稳定（`w = 21`）对比两拍内部进动对准并沿 `+Z` 波导射出准直单纤维衰变射线（`43 → 46 → 58 → [42] → 58 → 10 → 26`）；（四）霍金普朗克热谱、冯·诺依曼纠缠佩奇曲线与伽莫夫—布赖特—维格纳指数衰变宽度则透明标定为 `OPEN` 开放前沿！** 循本章四小节体制，[§39.18.1](#sec-ch39-48-1)并列引作全书结构基线参照八项零公理声明并导出 `4096 = 1 + 21×6 + 1323×3` 外翻喷泉；[§39.18.2](#sec-ch39-48-2)并列引作全书结构基线参照十四项通用声明并剖析 `2³` 二元三维银幕三大系统扭曲；[§39.18.3](#sec-ch39-48-3)展开三类统一穿喉动力学模态及跨模态对照矩阵；[§39.18.4](#sec-ch39-48-4)封装形式外翻模型 $\mathfrak{E}_{42}$、十通道零浮点核验总账、开放量子热力学问题与本节四层认识论封账，并交棒[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)。
 
 ---
 
@@ -58,6 +58,10 @@
 
    遍核 `4096 / 4096` 双层对态（`NUM`），$\mathcal{F}_{4096}$ 构成严格双射，其全轨道无重叠分解为：**① `1` 枚唯一静止不动点** $h_* = (42,42) = \mathbf{2730} = \mathtt{0xAAA}$（最小周期 `1`）；**② `21` 条互不相交的最小周期 `6` 单喉内外外翻喷泉环**，按 $(42,u_1) \to (42,u_2) \to (42,u_3) \to (u_1,42) \to (u_2,42) \to (u_3,42) \to (42,u_1)$ 覆盖全部 `63 + 63 = 126` 枚单激发穿喉态（$w_{\mathrm{out}}=42 \oplus w_{\mathrm{in}}=42$）——其代表轨迹包括 **`+X` 射线** `2731=(42,43) → 2728=(42,40) → 2729=(42,41) → 2794=(43,42) → 2602=(40,42) → 2666=(41,42) → 2731` 与 **`+Z` 射线** `2746=(42,58) → 2698=(42,10) → 2714=(42,26) → 3754=(58,42) → 682=(10,42) → 1706=(26,42) → 2746`；以及 **③ `1323` 条互不相交的最小周期 `3` 双层同步相位环**，覆盖全部 `63 × 63 = 3969` 枚双层共激活态（$1 + 126 + 3969 = \mathbf{4096}$）。在几何可视化上（`MODEL`），围绕静止枢纽 `2730 = (42,42)` 的这一 `6` 拍“内核三拍蓄势 $\to$ 穿 `42` 外翻三拍展翼 $\to$ 穿 `42` 回流内核”可逆循环，恰为 $\mathbb{R}^3$ 中奇异捏合**零孔径牛角环面（Horn Torus，$R = r$ 杜潘环面）子午外翻流**提供离散寄存器骨架（注意：$S^3$ 中正则克利福德环面自环面外适当极点 $p_\infty \in S^3$——如距其中一条核心圆等距的极点，一般环面外极点给出有界有孔杜潘四次圆纹环面——经球极投影映入 $\mathbb{R}^3$ 时为有界标准旋转圆环面 $R > r$，且霍普夫纤维丛 $S^3 \to S^2$ 的纤维两两不交；将大半径 $R$ 收缩至管半径 $r$ 相当于对内孔施加一次额外的奇异中心捏合认同，使其坍缩为唯一静止不动的自切捏合喉点 `42`，从而在该 `MODEL` 示意流场中子午流线自静止点 `42` 涌出、沿外环面翻卷一周后再度穿回同一静止点）！
 
+::: {.viz src="stationary-42-horn-torus-eversion-transit-sandbox" preset="horn-torus-eversion-fountain-2730" height="500"}
+静止喉口 `42`（`h_* = (42,42) = 2730 = 0xAAA`）与六拍牛角环面外翻喷泉（`NUM` / `MODEL`）：青色 `X` 轴、品红 `Y` 轴与紫色 `Z` 轴单喉环流穿过不动的中心 `42` 内外交替，琥珀色标定 `4096 = 1 + 21 × 6 + 1323 × 3` 中当前选中的地址对。
+:::
+
 ---
 
 ## 39.18.2 通用结构基线与人类 `2³` 二元三维脑海银幕相对 `(2×2)³` 相空间的三大系统投影扭曲 {#sec-ch39-48-2}
@@ -104,6 +108,10 @@
 3. **扭曲三 · “外部放映机绝对时钟”假象对比单喉扇区关系穿喉计数（`MODEL`）**：
    想象三维喷泉动画时，人类直觉暗中假设存在一架置身事外的牛顿放映机时钟 $t_{\mathrm{ext}}$ 在旁注视流体穿过 `42`。然而受无外部时间参量的佩奇—伍特斯（Page–Wootters）关系条件化启发（[§39.16.3](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#sec-ch39-46-3)–[§39.16.4](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#sec-ch39-46-4)，配合任意深度缩放不动字 $W_* = \mathtt{0x0A95A95A95A95A95}$），总单子并不预设外部钟表：**在单喉循环时钟扇区（$w_{\mathrm{out}} = 42 \oplus w_{\mathrm{in}} = 42$）上，离散 `42` 穿喉事件的累积计数 `ticks42` 充当 `MODEL` 的内生关系时钟可观测量**（而 `(43,43) → (40,40) → (41,41)` 等双层共激活轨道 $w_{\mathrm{out}}, w_{\mathrm{in}} \neq 42$ 处在该时钟扇区之外并以 `ticks42 = 0` 作内部相位轮转，至于将 `ticks42` 定量认同为连续度规固有时则保持 `OPEN`）。
 
+::: {.viz src="stationary-42-horn-torus-eversion-transit-sandbox" preset="binary-2cubed-screen-vs-phase-fibers" height="500"}
+展开被 `2³` 二元银幕 $\Pi_{2^3}$ 压扁的 `[8 × 8]` 奇偶相位纤维（`NUM` / `MODEL`）：拉动相位间距将体素 `7` 上的青色 `42 · 43 · 58`、体素 `6` 上的品红 `40 · 41` 与紫色伴随纤维无碰撞分开，琥珀色标出当前选中的纤维。
+:::
+
 ---
 
 ## 39.18.3 三大统一穿喉动力学模态（精确 `NUM` 算术见证支撑的 `MODEL` 物理类比） {#sec-ch39-48-3}
@@ -122,6 +130,10 @@
 
    历经 `18` 个微步（`NUM`），静止双枢纽 `(42,42) = 2730` 对一切 $d$ 恒记 `ticks42 = 0`（零穿喉通量 $\implies$ 内部关系时钟冻结）；而循环 `+X` 激发态 `(42,43)` 随亚视界驻留负载沿 **`d = 0 → 1 → 5`** 递增，穿喉滴答数严格单调跌落 **`ticks42 = 6 → 4 → 1`**（穿喉微步分别为 `{3,6,9,12,15,18}`、`{6,9,15,18}` 与 `{18}`；中间负载 `d = 2` 自内态 `(42,43)` 出发于 `{9,12}` 记 `2` 拍，自外态 `(43,42)` 出发于 `{3,12,15}` 记 `3` 拍）。这与[§39.16.2](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#sec-ch39-46-2)的空间粗糙度钟慢律 $r_\tau = \lfloor 9/(1+\rho_{\mathrm{null}})\rfloor$ 互为表里：亚视界驻留负载愈重，经 `42` 向外翻转的周期愈长，**将引力固有时膨胀刻画为 `42` 穿喉频率的受载降速**（`MODEL`）。
 
+::: {.viz src="stationary-42-horn-torus-eversion-transit-sandbox" preset="proper-time-throat-flux-and-dwell-dilation" height="500"}
+`18` 微步单喉关系穿喉时钟与视界下驻留膨胀（`NUM` / `MODEL`）：紫色静止点 `(42, 42)` 恒记 `0` 次穿越，青色循环态 `(42, 43)` 随驻留负载 `d ∈ {0, 1, 2, 5}` 单调降为 `[6, 4, 2, 1]`，琥珀色标定所选负载。
+:::
+
 2. **模态 B · 黑洞亚视界满饱和外翻与半蒸发零丢失信息复原（`stepBlackHoleBurst42`，`NUM` 见证 + `MODEL` 类比）**：
    以穿孔 `63` 模满饱和位棋盘 `fullMask63 := 0xFFFFFFFFFFFFFFFF ⊕ (1 << 42) = 0xFFFFFBFFFFFFFFFF`（$\operatorname{popcnt}_{64} = \mathbf{63}$，第 `42` 位清零，外部初态 $\mathrm{ext}_0 = \mathtt{0x0}$）刻画饱和亚视界黑洞核。沿全部 `21` 条互不相交的三模纤维 $\mathsf{rayTriadMask64}(u) = (1\ll u)\lor(1\ll\mathcal{R}_\omega(u))\lor(1\ll\mathcal{R}_\omega^2(u))$（$u \in \mathcal{H}_{21} = \{43,\dots,63\}$）逐轮执行穿喉外翻脉冲 `stepBlackHoleBurst42`：抽取 $\mathrm{pkt}_k = \mathrm{core}_{k-1} \,\&\, \mathsf{rayTriadMask64}(u_k)$，清零母核对应三模 $\mathrm{core}_k = \mathrm{core}_{k-1} \,\&\, \neg\mathsf{rayTriadMask64}(u_k)$，并经位重排对合 $\mathsf{kleinFlipBitboard64}$（将第 $w$ 位移至第 $\neg_{\mathcal{K}}(w)$ 位）穿过 `42` 注入外部辐射海 $\mathrm{ext}_k = \mathrm{ext}_{k-1} \lor \mathsf{kleinFlipBitboard64}(\mathrm{pkt}_k)$：
 
@@ -136,6 +148,10 @@
    $$
 
    在全部 $k \in \{0,\dots,21\}$ 步上（且与 `21` 条不相交三元纤维的喷发次序无关，`NUM`），内外总激发数恒守恒于 `63`，**精确在第 `10` 轮（`33 : 30`）与第 `11` 轮（`30 : 33`）之间跨越离散半蒸发占据计数交叉点**，并于第 `21` 轮完全腾空内核 $\mathrm{bhCore}_{21} = \mathtt{0x0000000000000000},\; \mathrm{bhExt}_{21} = \mathtt{0xFFFFFBFFFFFFFFFF}$。进一步写入非对称 `31` 比特内部信息载荷 `asymInfoCore = 0x123452789ABCDEF0`（由全十六进制数字字 `0x123456789ABCDEF0` 清除第 `42` 位所得），经 `21` 轮外翻后完整映射为 `infoExtEnd = 0x07FD12EC53B942A8`（$\operatorname{popcnt}_{64} = 31$），再施一次对合 $\mathsf{kleinFlipBitboard64}$ 即**零丢失复原全部 `64 / 64` 寄存器比特**（`NUM` 位棋盘双射；因单纯位置换的直接量子提升在每一步仍将计算基直积态映为无纠缠直积态，导出霍金热力学温度谱、先升后降的量子冯·诺依曼佩奇曲线纠缠熵与洛伦兹协变视界幺正性须引入真纠缠量子动力学并保持为 `MODEL` / `OPEN`，[@prob-ch39-eversion42-hawking-spectrum-and-decay-rates]）。
+
+::: {.viz src="stationary-42-horn-torus-eversion-transit-sandbox" preset="blackhole-63mode-eversion-and-page-turnover" height="500"}
+满饱和 `63` 模亚视界核 `0xFFFFFBFFFFFFFFFF` 经 `42` 的 `21` 轮外翻与翻转交叉（`NUM` / `MODEL`）：紫色内部模态逐轮翻入青色外部辐射海、琥珀色标定当前三元组，于第 `10 → 11` 轮跨越 `33 : 30 → 30 : 33` 并无损对合复原 `0x123452789ABCDEF0 ↔ 0x07FD12EC53B942A8`。
+:::
 
 3. **模态 C · 亚稳态离子内部进动对准与单纤维准直衰变射线（`stepIonDecay42`，`NUM` 见证 + `MODEL` 类比）**：
    在 $w = q_x + 4q_y + 16q_z$ 上以 **$L^1$ 四进制轴向各向异性度** $\mathcal{A}_4(w) := \lvert q_x - q_y\rvert + \lvert q_y - q_z\rvert + \lvert q_z - q_x\rvert$（当且仅当 $q_x = q_y = q_z$ 即 $w \in \{0,21,42,63\}$ 时为零）度量壳层失衡，按 `stepIonDecay42` 演化状态三元组 $(\mathrm{core}, \mathrm{inThroat}, \mathrm{ray}) \in \{0,\dots,63\} \times \mathbb{B} \times (\{0,\dots,63\} \cup \{\varnothing\})$：若已射出射线 $\mathrm{ray} = r \neq \varnothing$，在 $\mathcal{R}_\omega$ 下沿 $r$ 自身所属射影纤维推进 $r \mapsto \mathcal{R}_\omega(r)$（若 $r = 42$ 则保持 $42$ 不动，对自 $58$ 射出的射线则严格保持 `+Z` 纤维 $\{58, 10, 26\}$）；否则若 $\mathrm{inThroat} = \mathrm{true}$，自 $42$ 喉口涌出至 `+Z` 射线头 $(\mathrm{core}, \mathrm{false}, 58)$；否则若 $\mathcal{A}_4(\mathrm{core}) = 0$，保持静止稳定；否则若已对准 `+Z` 逃逸窗口 $\mathrm{core} = 58 = (2,2,3)_4$，将激发注入 `42` 喉道并令母核弛豫至闭壳层各向同性基态 `63 = (3,3,3)₄`（$(63, \mathrm{true}, \varnothing)$）；其余非对称态按正向循环进动 $\mathcal{C}_{XYZ}(q_x,q_y,q_z) = (q_z,q_x,q_y)$（`w ↦ q_z + 4q_x + 16q_y`）在核内静默寻口：
@@ -157,11 +173,15 @@
 | **B · 黑洞外翻辐射** | 满饱和 `63` 模亚视界核 `0xFFFFFBFFFFFFFFFF` 覆盖全部 `21` 条三元纤维 | 沿 `21` 条纤维经位重排对合 `kleinFlipBitboard64` 逐轮多通道全向外翻 | 激发和 $(63-3k)+3k \equiv \mathbf{63}$；**第 `10`（`33:30`）$\to$ `11`（`30:33`）轮占据交叉**；`31` 位 `0x123452789ABCDEF0 ↔ 0x07FD12EC53B942A8` | 全向视界蒸发与零丢失比特复原（`MODEL`；霍金热谱与冯·诺依曼佩奇曲线属 `OPEN`） |
 | **C · 亚稳态离子衰变射线** | 各向异性壳 `43 = (3,2,2)₄`（$\mathcal{A}_4=2$）对比闭壳层 `21 = (1,1,1)₄`（$\mathcal{A}_4=0$） | 循环进动 $\mathcal{C}_{XYZ}$ 静默寻口直至对准 `+Z` 逃逸口 `58`、母核弛豫 `→ 63` 并单纤维相位循环 | `21` 永恒惰性（$\forall t\ge 0$）；`43` 经 `t=1:46, t=2:58`、`t=3` 穿喉（`core=63`），于 `t=4..6` 锁定 `+Z` 纤维循环 **`58 → 10 → 26`** | 亚稳态衰变前潜伏与单通道准直衰变射线类比（`MODEL`；指数半衰期与伽莫夫宽度属 `OPEN`） |
 
+::: {.viz src="stationary-42-horn-torus-eversion-transit-sandbox" preset="metastable-ion-precession-and-collimated-decay-ray" height="500"}
+闭壳层离子稳定对比核内进动对准与单纤维 `+Z` 准直衰变射线（`NUM` / `MODEL`）：紫色闭壳层 `21` 全程静止零泄漏，青色 `43 → 46 → 58` 进动对准后穿入 `42` 并弛豫母核至 `63`、沿 `(q_x, q_y) = (2, 2)` 锁定 `58 → 10 → 26`，琥珀色标定当前跟踪态。
+:::
+
 ---
 
 ## 39.18.4 形式外翻模型 $\mathfrak{E}_{42}$、十通道零浮点核验总账、开放前沿与四层认识论封账 {#sec-ch39-48-4}
 
-我们将静止枢纽 `42` 牛角环面外翻喷泉及其三大穿喉模态封装为形式五元组模型 $\mathfrak{E}_{42}$，给出十通道零浮点精确核验总账、三项开放量子热力学与连续统前沿以及第三十九章终极四层认识论封账：
+我们将静止枢纽 `42` 牛角环面外翻喷泉及其三大穿喉模态封装为形式五元组模型 $\mathfrak{E}_{42}$，给出十通道零浮点精确核验总账、三项开放量子热力学与连续统前沿以及本节四层认识论封账：
 
 ::: {.definition #def-ch39-eversion42-horn-torus-transit-model title="静止枢纽 42 六拍牛角环面外翻喷泉与三模态统一穿喉动力学模型 E_{42}（MODEL）"}
 建立在 $\mathfrak{U}_{\mathrm{Nest64}}$（[@def-ch39-nested-unit-cell-universe-model]）与 $\mathfrak{P}_{\mathrm{Falsify}}$（[@def-ch39-falsifiable-prediction-protocol]）之上，**静止枢纽 `42` 牛角环面外翻与统一穿喉动力学模型**定义为如下形式五元组（共形牛角环面几何直观与三类物理模态认同标为 **`MODEL`**；十项有限寄存器、轨道周期与位棋盘见证标为 **`手工推导` / `NUM`**；连续统量子热力学与隧穿衰变率推导标为 **`OPEN`**）：
@@ -205,7 +225,7 @@ $$
 :::
 
 ::: {.remark #rem-ch39-eversion42-epistemic-boundary title="杜潘环面、霍普夫纤维丛、彭罗斯扭量线汇、佩奇—伍特斯条件时钟、霍金蒸发与佩奇曲线及伽莫夫—魏斯科普夫—维格纳衰变理论文献归属与四层认识论封账"}
-作为第三十九章的终极动力学综合收官节，本节严格执行全书四层认识论契约（对应原始命题总账 **[A206](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-215`］；经典几何、相对论与量子力学文献归属第 3 款，量子热力学霍金谱、冯·诺依曼佩奇曲线、指数隧穿率与连续场极限于第 4 款及 [@prob-ch39-eversion42-hawking-spectrum-and-decay-rates] 严格标为 `OPEN`）：
+作为第三十九章迈入纯二进制三焦距总合龙[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)之前的穿喉动力学综合节，本节严格执行全书四层认识论契约（对应原始命题总账 **[A206](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-215`］；经典几何、相对论与量子力学文献归属第 3 款，量子热力学霍金谱、冯·诺依曼佩奇曲线、指数隧穿率与连续场极限于第 4 款及 [@prob-ch39-eversion42-hawking-spectrum-and-decay-rates] 严格标为 `OPEN`）：
 
 1. **全书结构基线机器验证参照（本版锁文件解析出的提交）**：并列引作全书结构基线参照的 [@thm-ch39-eversion42-omega-axiom-free-anchors] $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方公理列表全为 `[]`）与 [@thm-ch39-eversion42-cayley-klein-vierbein-anchors] $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）仅严格覆盖其各自陈述的数学定理，绝不宣称已在 Lean 内核中形式化黑洞热力学或原子核／离子衰变物理；
 2. **十通道零浮点有限寄存器与位棋盘精确见证（`手工推导` / `NUM`）**：唯一三重对称静止枢纽 `{42}`、连续 `21` 射线头 `{43..63}` 与二面体手性翻转 $\neg_{\mathcal{K}}\circ\mathcal{R}_\omega = \mathcal{R}_\omega^{-1}\circ\neg_{\mathcal{K}}$、围绕 $h_* = 2730 = \mathtt{0xAAA}$ 的 `4096 = 1 + 21×6 + 1323×3` `fountainStepPair` 轨道剖分、显式 `+X` 与 `+Z` 六拍环、$\Pi_{2^3}$ 在体素 `7` 与 `6` 上的 `[8 × 8]` 均匀纤维坍缩、`49 ↔ 1/49` 凯莱穿腰同一配 `448 = 448` 静态跨扇区对平衡、`18` 微步单喉驻留时钟计数 `[6, 4, 2, 1]`／`[6, 4, 3, 1]`、`21` 轮 `63` 模守恒配 `10 → 11`（`33 : 30 → 30 : 33`）占据计数交叉、`31` 比特 `0x123452789ABCDEF0 ↔ 0x07FD12EC53B942A8` 对合位棋盘复原以及闭壳层 `21` 稳定对比 `43 → 46 → 58 → [42] → 58 → 10 → 26` 单纤维相位限制（[@ex-ch39-eversion42-ten-channel-audit]），全部由直接有限算术完备核实；
@@ -217,4 +237,10 @@ $$
 
 **在本书 `MODEL` 统一几何综合框架下（同时诚实保留 [@prob-ch39-eversion42-hawking-spectrum-and-decay-rates] 中霍金热谱、冯·诺依曼佩奇曲线、伽莫夫—布赖特—维格纳衰变宽度与连续共形场约化的 `OPEN` 边界），纵览《量子几何》全部三十九章——从无源三元比较母公理 `AXIOM-Ω`（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)）、有理折叠弧元、`8 × 8` 世界算符、正交克莱因自相似时空几何 $\mathbf{OKSG}$（[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)）、单层有限离散跨层无限嵌套的原胞宇宙 $\mathfrak{U}_{\mathrm{Nest64}}$（[§39.16](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)）与三层级候选可证伪签名协议 $\mathfrak{P}_{\mathrm{Falsify}}$（[§39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)），直至本节的六拍牛角环面外翻喷泉 $\mathfrak{E}_{42}$——唯一永恒不动的次协调枢纽 `42`（`h_* = 2730 = 0xAAA`）无需外部容器盒或外部放映机时钟，便在模型中统一刻画了固有时流逝、视界蒸发辐射与准直衰变射线的内外回流。**
 
-至此，有限二元投影的一切封闭球面皆已被逐层穿行、核验并经由静止喉点 `42` 彻底向内外翻——全书三十九章正文的漫长推演在此圆满收束，让我们迈出一切封闭边界之外，步入回望整座十部曲大厦的终极诗篇：**[终章 在所有的球之外](coda.md)**！
+在迈入 **[终章 在所有的球之外](coda.md)** 之前，让我们在第三十九章压轴收官节 **[§39.19 同一枚 12-bit 纯二进制开关盒上的三焦距统一（MODEL）：广义相对论 3-bit 像素与 9-bit 腹内负载偏折、量子力学 6-bit 并行跳跃箭头与自指宇宙 0xAAA 同像自驱动闭环](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)** 中卸下最后一层多进制术语脚手架，见证广义相对论、量子力学与自指宇宙如何在同一只手掌心的 `12` 个纯 `0/1` 二进制开关上合而为一！
+
+<a id="eversion-42-full-lab"></a>
+
+::: {.viz src="stationary-42-horn-torus-eversion-transit-sandbox" height="620"}
+完整交互实验室 `OMEGA//EVERSION-42`（`NUM` / `MODEL` / `OPEN`）：自由切换静止喉口 `42` 的 `4096 = 1 + 21 × 6 + 1323 × 3` 外翻喷泉、`2³ → 4³` 相位纤维展开、`18` 微步驻留钟慢、`21` 轮 `63` 模翻转与 `+Z` 准直离子衰变实验卡。
+:::

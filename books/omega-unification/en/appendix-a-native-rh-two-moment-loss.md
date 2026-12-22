@@ -132,3 +132,377 @@ With a finite cap measure, a relaxed maximizer always exists for nonnegative bud
 Take Lebesgue measure on $[1,3]$, $h=\mathbf{1}_{[3/2,5/2]}$, $\rho=2$ and $F(t)=(t-2)^2$. In the relaxed problem, place half a unit of addition at each endpoint and remove the full baseline on $[3/2,5/2]$. Both measures have mass $1$ and mean $2$. The added readout is $1$ and the removed readout is $1/12$. Any admissible pair has payoff at most $\int(1-F)\,dN\le\int(1-F)h\,dQ_*=11/12$. In the density problem the first inequality is strict whenever the moved mass is positive, since $F<1$ almost everywhere. The density supremum is therefore $11/12$ and is unattained. For example, put equal amounts of added mass uniformly on the two endpoint intervals of width $0<\delta\le1/2$ and keep the same removal. The value is $11/12-\delta+\delta^2/3$ and tends to the relaxed maximum as $\delta$ decreases to zero.
 
 A cap of infinite mass can remove attainment even when the carrier is compact. Keep $Q_*$ equal to Lebesgue measure on $[1,3]$, $F(t)=(t-2)^2$ and $\rho=2$. Set $h(t)=1/|t-2|$ for $t\ne2$ and $h(2)=0$. Put half a unit of addition at each endpoint. For $0<\delta\le1$, remove a unit of mass uniformly on $[2-\delta,2+\delta]$. Its density $1/(2\delta)$ is at most $h$ almost everywhere on that interval. The first moments agree, and the payoff $1-\delta^2/3$ tends to $1$. Every feasible pair has payoff at most $1$, since the added readout is at most its mass and the removed readout is nonnegative. Equality would require unit removal mass supported on $\{2\}$, where $hQ_*$ is zero. The relaxed supremum is $1$ and is unattained.
+
+## The affine dual on compact support
+
+Keep the finite cap, the common mass at most $\rho/2$, and the compact carrier $K$. Temporarily allow different first moments. For a feasible pair write $x=\int t\,dP-\int t\,dN$ and $y=\int F\,dP-\int F\,dN$. For each real slope $b$, let $H(b)$ be the maximum of $y-bx$ over these pairs. If $M$ is the maximum with $x=0$, then
+$$
+M=\inf_{b\in\mathbb R}H(b).
+$$
+If feasible pairs realize both a positive and a negative $x$, a finite slope attains the infimum. [Lean affine duality theorem](https://github.com/the-omega-institute/trureturing/blob/09bce69237d2f027e2747bc235555f386f1b7649/D5/S3/Geometry/ProbabilityTransport/JointCappedCompactDual.lean#L240)
+
+The same unused-cap measure gives a compact feasible set before enforcing equal first moments. Mixing feasible pairs preserves the cap, common mass, and budget, so their $(x,y)$ image is convex. This image contains $(0,M)$. For any $\varepsilon>0$, strictly separate it from $(0,M+\varepsilon)$. Evaluating the separating linear form at these two points on the vertical line shows that its coefficient of $y$ is positive. Dividing by that coefficient gives a slope with $H(b)<M+\varepsilon$. All slopes give $H(b)\ge M$ by evaluating at $(0,M)$.
+
+For $x>0$ the inequality $y-bx\le M$ requires $b\ge(y-M)/x$, and for $x<0$ it requires $b\le(y-M)/x$. Connect any point with a positive $x$ to one with a negative $x$. At zero moment difference their chord stays inside the feasible image, so the chord height is at most $M$. This makes every lower constraint on $b$ at most every upper constraint. Taking the supremum of the lower constraints supplies a finite slope that satisfies both, since each family is nonempty.
+
+On $K=[0,1]$, take cap $C=\delta_0$, budget $\rho=2$ and readout $F(t)=\sqrt t$. The removal is carried by $\{0\}$. Equal first moments force the addition to be carried there as well, giving $M=0$. For any finite $b$ there is $t\in(0,1]$ with $\sqrt t-bt>0$. The pair $(\delta_t,\delta_0)$ then gives $H(b)>0$. For $b>0$, completing the square gives $\sqrt t-bt\le1/(4b)$ and hence $0<H(b)\le1/(4b)$. The infimum is zero and is approached as $b$ tends to positive infinity.
+
+## When an endpoint admits a minimizing slope
+
+Let $a=\min K$ and $z=\max K$ for a nonempty compact carrier, with a continuous readout on that carrier, a finite supported cap and positive budget. A positive first-moment defect is feasible exactly when $C(t<z)>0$. To realize it, remove a sufficiently small positive multiple of $C$ and add the same mass at $z$. The mean time removed is strictly below $z$. If the strict tail is null, the removal is carried by $\{z\}$ and the addition has mean at most $z$. A negative defect is feasible exactly when $C(t>a)>0$, by placing the addition at $a$. [Lean endpoint classification](https://github.com/the-omega-institute/trureturing/blob/770d681a7ea058bdeeda184ca1770b51cbab0981/D5/S3/Geometry/ProbabilityTransport/JointCappedEndpointSlope.lean#L370)
+
+When both tails have positive mass, the slope infimum is attained by the preceding criterion. If the cap has positive mass and one tail is null, the cap is carried by the corresponding endpoint $e$. Equal first moments then force addition to be carried there as well, giving $M=0$. A minimizing slope must satisfy $F(t)-bt\le F(e)-be$ for every $t\in K$. Indeed, any violation gives a positive corrected payoff by moving a small permitted mass from $e$ to $t$. Conversely the inequality bounds every corrected payoff above by zero. At the lower endpoint this means $b$ is at least every secant $(F(t)-F(e))/(t-e)$ for $t>e$. At the upper endpoint it means $b$ is at most every such secant for $t<e$.
+
+With zero budget, zero cap, or a singleton carrier, all feasible moment and readout differences are zero and every slope attains the infimum. On $[0,1]$ with a cap at $0$, the readout $F(t)=t^2$ gives exactly the slopes $b\ge1$. The square-root example has secants $1/\sqrt t$ for $t>0$, which are unbounded. For a cap at $1$ with $F(t)=(1-t)^2$, the slopes are exactly $b\le-1$.
+
+## Evaluating a fixed slope by a cutoff
+
+For a real slope $b$, put $G(t)=F(t)-bt$ and $m_b=\max_{t\in K}G(t)$. Assume $K$ is nonempty and compact, $F$ is continuous on $K$, and the finite cap $C$ is carried by $K$. Let $B=\rho/2$ be the common mass bound and $d(t)=m_b-G(t)$ the deficit. The fixed-slope maximum is
+$$
+H(b)=\min_{\tau\ge0}\left[B\tau+\int_K(d(t)-\tau)_+\,dC(t)\right].
+$$
+A minimizing cutoff can be chosen with $C(d>\tau)\le B$. For a positive cutoff it also satisfies $B\le C(d\ge\tau)$. [Lean fixed-slope cutoff theorem](https://github.com/the-omega-institute/trureturing/blob/e5ab22dbc620ee452356eac66fda4152e29baf15/D5/S3/Geometry/ProbabilityTransport/JointCappedMeasureCutoff.lean#L214)
+
+For a given removal $N$ of mass at most $B$, place the same mass at a maximizer of $G$. This gives payoff $\int d\,dN$ and no addition with that mass can do better. The inequality $d\le\tau+(d-\tau)_+$ and the domination $N\le C$ give the stated upper bound. At a positive cutoff, take the full restriction of $C$ to $d>\tau$, then the fraction of $C$ on $d=\tau$ needed to reach $B$. This removal attains the bound. At cutoff zero, take the strict positive-deficit tail. The payoff of the zero-deficit part is zero, so it can be left unused even when $B>C(K)$. The scalar minimum is the same positive-part formula that appears for tail averages of general loss distributions. [Rockafellar and Uryasev, Theorem 10](https://doi.org/10.1016/S0378-4266(02)00271-6)
+
+For $K=[0,1]$, $G(t)=t$, $C=\delta_0+\delta_1$ and $B=1/2$, the cutoff is $1$. The strict tail is empty and the level set at the cutoff has one unit of capacity. Removing half a unit at $0$ and adding it at $1$ gives $H(0)=1/2$ for $F(t)=t$. Substituting the cutoff formula into the preceding slope infimum recovers the maximum with equal first moments. The infimum over slopes can still fail to be attained, as in the square-root example.
+
+## Equality and near-optimality at a compact cutoff
+
+Keep $K,F,C,B$ and $b$ as above. Choose a maximizing point of $G$ and a nonnegative minimizing cutoff $\tau$. For any feasible addition $P$ and removal $N$ of common mass $u\le B$, let $S=C-N$ be the unused cap and $Q$ the corrected payoff. The exact loss is
+
+$$
+H(b)-Q
+=\int d\,dP+\tau(B-u)+\int(\tau-d)_+\,dN+\int(d-\tau)_+\,dS.
+$$
+
+Equal masses give $Q=\int d\,dN-\int d\,dP$. In the cutoff formula, split its positive-part integral using $C=N+S$. Applying $d=\tau+(d-\tau)_+-(\tau-d)_+$ on the removal gives the identity. By continuity on the compact carrier, all the integrals are finite. [Lean loss identity](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L27)
+
+Each term is nonnegative. Equality holds exactly when $P$ is carried by the maximizing set of $G$, $u=B$ if $\tau>0$, $N$ has zero mass on $d<\tau$, and $S$ has zero mass on $d>\tau$. At $d=\tau$ both parts of the cap may have mass. In the half-unit removal example above, the unused half-unit at $0$ lies on that level. At $\tau=0$, the budget term vanishes even when the budget exceeds the available cap. [Lean equality characterization](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L143)
+
+For any $\epsilon>0$, the same identity bounds the combined mass away from the three contact sets.
+
+$$
+P\{d\ge\epsilon\}+N\{d\le\tau-\epsilon\}
++S\{d\ge\tau+\epsilon\}\ \le\ \frac{H(b)-Q}{\epsilon}.
+$$
+
+On each indicated set the corresponding nonnegative integrand is at least $\epsilon$. The coefficient one is sharp. Take $K=\{0,1\}$, $F(t)=-t$, $b=0$, $C=\delta_1$ and $B=\tau=\epsilon=1$. The pair $P=N=\delta_1$ has payoff zero and violation mass one, while $H(0)=1$ is attained by adding at $0$. [Lean violation bound](https://github.com/the-omega-institute/trureturing/blob/1afae5cea753038bb7a1b45522623b43b752ea82/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoffLoss.lean#L189)
+
+## Matching first moments at a positive cutoff
+
+Suppose $B>0$ and $\tau>0$ is a cutoff satisfying $C\{d>\tau\}\le B\le C\{d\ge\tau\}$. Let $T=\{t\in K:d(t)=0\}$ be the maximizing set of $G$. Write $C_>$ for $C$ restricted to $d>\tau$ and $C_=$ for $C$ restricted to $d=\tau$. Every attaining pair uses common mass $B$. Its removal is $C_>+R$, where $R\le C_=$ has mass $r=B-C_>(K)$.
+
+An addition supported on $T$ can have any first moment in $[B\min T,B\max T]$. The endpoints come from concentrating all its mass at the extreme points of $T$, and mixtures attain the points between them. The removal moments are the moment $s=\int t\,dC_>(t)$ plus the first moments of submeasures $R\le C_=$ of mass $r$.
+
+To get the smallest plateau moment $\ell$, fill the smallest coordinates first. To get the largest moment $u$, fill the largest coordinates first. At a threshold coordinate take only the fraction of its capacity needed to reach $r$. Such thresholds exist by the quantile tail bounds. For the upper fill at coordinate $q$, every candidate satisfies $\int t\,dR\le qr+\int (t-q)_+\,dC_=$, and the upper fill attains this bound. The lower fill follows by reversing the coordinate. Mixtures of the two fills attain every moment between them. At $r=0$ the plateau moment is zero. At full plateau mass it is the first moment of $C_=$. [Integrated quantile formulas](https://doi.org/10.15559/17-vmsta88) [Lean upper fill](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L126) [Lean integral interval](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L239)
+
+An equal-moment pair attains the cutoff value exactly when $[B\min T,B\max T]$ intersects $[s+\ell,s+u]$. The shared moment makes the correction $b$ times the moment defect vanish. Its uncorrected payoff then attains the equal-moment maximum, and the chosen slope minimizes the fixed-slope maximum. At zero cutoff the budget need not be used in full. [Lean moment intersection](https://github.com/the-omega-institute/trureturing/blob/643a5e42005b5394f6a61ea8c1c46768db4a4fdf/D5/S3/Geometry/ProbabilityTransport/JointCappedPlateauMoments.lean#L462)
+
+For $G(t)=1-2|t-1/2|$ on $[0,1]$, $C=2\delta_0+\delta_1$ and $B=\tau=1$, the addition has moment $1/2$. Both cap atoms lie on the cutoff level, and the removal moment interval is $[0,1]$. Using one third of each atom gives moment $1/3$. Taking half a unit from each endpoint gives moment $1/2$ and attains payoff $1$ when added at $1/2$.
+
+## Matching first moments at cutoff zero
+
+Suppose $C\{d>0\}\le B$. Write $A=C|_{\{d>0\}}$ and $D=C|_{\{d=0\}}$. The cutoff value is $\int d\,dC$. An attaining addition is supported on $T$, and an attaining removal uses all of $A$. The unused cap is supported on $T$.
+
+Set $m=\min(B,C(K))$. If an attaining pair has common mass $u$, the unused cap has at least $m-u$ of mass. Take a submeasure of that mass from the unused cap and add it to both sides. The readout difference and moment defect are preserved. Thus equal-moment attainment can be tested at common mass $m$, even when $B$ exceeds the cap mass. [Lean common padding](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L93)
+
+At mass $m$, the removal has the form $A+R$ with $R\le D$ and $R(K)=r=m-A(K)$. Write $s=\int t\,dA(t)$ and let $[\ell,u_D]$ be the first-moment interval of the mass-$r$ submeasures of $D$, obtained by the coordinate fills above. An equal-moment pair attains the zero-cutoff value exactly when
+$$
+[m\min T,m\max T]\cap[s+\ell,s+u_D]\ne\varnothing .
+$$
+Each point in the intersection is realized on both sides by measures of mass $m$. This criterion also includes zero budget or zero cap, when both intervals are $\{0\}$. When $B\ge C(K)$, saturation uses the entire cap as the removal. [Lean moment intersection and saturated witnesses](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L141)
+
+If $T=\{t_0\}$, the addition has moment $mt_0$ and the plateau fill has moment $rt_0$. The criterion reduces to $\int t\,dA(t)=A(K)t_0$, with no division by the strict-tail mass. For $K=[0,1]$, $F(t)=-t^2$, $b=0$, $C=\delta_1$ and $B=1$, the maximizing point is $0$ and the strict-tail moment is $1$. The fixed-slope maximum is $1$, and every attaining pair has unequal first moments. [Lean singleton criterion](https://github.com/the-omega-institute/trureturing/blob/a6cbc43243687c0f2d304bf50a9dbac0a06b89bd/D5/S3/Geometry/ProbabilityTransport/JointCappedZeroMoments.lean#L199)
+
+## Moment differences and the one-sided slopes
+
+Take a cutoff $\tau\ge0$ with $C\{d>\tau\}\le B$ and, if $\tau>0$, $B\le C\{d\ge\tau\}$. Write $[a_-,a_+]$ for the addition moment interval and $[n_-,n_+]$ for the removal moment interval. Use common mass $B$ at a positive cutoff and $\min(B,C(K))$ at cutoff zero. At the chosen mass, every allowed moment in the first interval can be paired with every allowed moment in the second. The addition is carried by the maximizing set and the removal uses the strict tail plus a dominated level-set fill. At cutoff zero, common padding carries a slack optimizer to this mass and preserves its moment difference. Thus the full set of addition moments minus removal moments among optimizers is
+$$
+[a_- - n_+,\,a_+ - n_-].
+$$
+[Lean moment interval](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L42)
+
+Write $x$ for this moment difference and $y$ for the uncorrected readout difference. The fixed-slope objective is $H(b)=\max(y-bx)$ over the compact feasible image of $(x,y)$. The slope of an active affine function is $-x$. Danskin's formula takes the greatest active slope on the right and the least active slope on the left. Hence
+$$
+H'_-(b)=n_- - a_+,\qquad H'_+(b)=n_+ - a_-.
+$$
+The formulas concern the measure relaxation on a compact carrier. A zero cap or zero budget gives $H=0$ and both derivatives equal to zero. [Lean one-sided derivatives](https://github.com/the-omega-institute/trureturing/blob/c182ae127d021d7285c9323df695b1843cf1662c/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.lean#L287)
+
+For $K=\{0,1\}$, $F=0$, $C=\delta_0+\delta_1$, and $B=1$, the fixed-slope objective is $H(b)=|b|$. At $b=0$ every pair attains the corrected maximum. Moving one unit from one endpoint to the other gives the two extreme moment differences $-1$ and $1$. The ordinary left and right derivatives at zero are $-1$ and $1$. At nonzero slope the sole optimal moment difference is $1$ for $b<0$ and $-1$ for $b>0$.
+
+## Curvature of the fixed-slope optimum
+
+When the carrier is an interval $K=[a,z]$, the slopes of the active affine payoffs can be supplemented by a quantitative bound on how fast the envelope bends. Let $F$ be differentiable at every point of $K$ and suppose that for some $M>0$,
+$$
+F'(x)-F'(y)\le M(y-x)\qquad(a\le x\le y\le z).
+$$
+This follows from an $M$-Lipschitz derivative. Let $I$ be a convex set of slopes. For each $b\in I$, require at least one maximizer $x$ of $F(t)-bt$ on $K$ with $F'(x)=b$. An interior maximizer satisfies this condition, and an endpoint qualifies when its derivative also equals $b$. Write $m=\min(B,C(K))$ for the effective common mass. For $b,c\in I$ and $0\le\lambda\le1$,
+$$
+H((1-\lambda)b+\lambda c)\le
+(1-\lambda)H(b)+\lambda H(c)
+-\frac{m}{2M}\lambda(1-\lambda)(c-b)^2.
+$$
+[Lean strong convexity theorem](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.envelope_strongConvexOn)
+
+Pad a pair attaining $H(b)$ to mass $m$ and concentrate its addition at the chosen $x$. For a stationary maximizing coordinate $y$ at $c$, the two payoff comparisons give $(c-b)(x-y)\ge0$. The ordered derivative bound and the equalities $F'(x)=b$ and $F'(y)=c$ place $u=x-(c-b)/M$ between $x$ and $y$. Convexity of $F(t)+Mt^2/2$ gives the tangent bound
+$$
+F(u)\ge F(x)+b(u-x)-\frac{M}{2}(u-x)^2.
+$$
+Moving the addition to $u$ and keeping the same removal yields a feasible payoff at $c$. If the removal has moment $s$, this payoff is at least $H(b)+(s-mx)(c-b)+m(c-b)^2/(2M)$. Subtracting $mb^2/(2M)$ from the envelope therefore leaves a function with an affine lower support at each slope in $I$. Averaging the support at the interpolated slope gives the displayed inequality. The argument allows ties and changes in the optimizing removal. The stationary-contact condition keeps the trial coordinate in the constrained carrier. For the relation between a Lipschitz gradient and strong convexity of the Fenchel conjugate of an unconstrained convex function, see [Zhou, Theorem 1(ii)](https://arxiv.org/abs/1803.06573).
+
+For $K=[-1,1]$, $F(t)=-t^2$, $C=\delta_0$ and $B=1$, the modulus is $m/M=1/2$. For $|b|\le2$, the maximizing coordinate is $-b/2$ and $H(b)=b^2/4$, so the inequality attains equality. For $b\ge2$, the maximizing coordinate is $-1$ and $H(b)=b-1$. A slope interval of positive length in this exterior region has zero curvature.
+
+## Exact slope regimes for a uniform cap
+
+The removal measure can contribute additional curvature. Set $K=[-1,1]$, $F(t)=-t^2$ and $C=\kappa\,\mathrm{Leb}|_K$ with $\kappa>0$. For $B\ge0$ write $m=\min(B,2\kappa)$, $q=m/\kappa$, $r=1-q/2$ and $s=|b|$. The envelope for the original budget is
+$$
+H(b)=
+\begin{cases}
+\kappa s^2/2+2\kappa(1-r^3)/3,&s\le q,\\
+ms^2/4+\kappa(q-q^2/2)s+\kappa(q-q^2+q^3/3),&q\le s\le2,\\
+m(s-1)+\kappa(q-q^2/2)s+\kappa(q-q^2+q^3/3),&2\le s.
+\end{cases}
+$$
+[Lean piecewise envelope](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticUniform.quadratic_uniform_envelope)
+
+For $b\ge0$ the addition is concentrated at $\max(-1,-b/2)$. If $b\le q$, the interval of radius $r$ centered at $-b/2$ fits in $K$. The removal uses the two tails outside that interval. Their total length is $2-2r=q$. The readout deficit is $(t+b/2)^2$. Subtracting its integral over the excluded middle from its integral over $K$ gives the first formula. When $b\ge q$, the upper deficit tail is $[1-q,1]$ up to endpoints of zero measure. Integrating $t^2+bt$ over that tail supplies the same removal term in the last two formulas. The addition value changes at $b=2$ when its maximizing coordinate reaches $-1$. Reflection through zero preserves the cap and gives the formula at negative slopes.
+
+The formulas agree at $s=q$ and $s=2$, including saturation when $q=2$. Zero budget gives $H=0$. For a positive budget the second derivative on the interiors of the three regimes is respectively $\kappa$, $m/2$, and zero. In the two-tail regime the optimizing removal contributes the difference $\kappa-m/2$ to the addition's curvature.
+
+## Two-tail curvature for a nonuniform cap
+
+Keep $K=[-1,1]$ and $F(t)=-t^2$, and use the cap $C=f\,\mathrm{Leb}|_K$ with $f$ continuous and strictly positive on $K$. At slope $b_0$, suppose that $-1<L_0<R_0<1$, that $L_0+R_0=-b_0$, and that the two tails $[-1,L_0)\cup(R_0,1]$ have total cap mass $B$. There are cutoff functions $L(b),R(b)$ taking values $L_0,R_0$ at $b_0$. In a neighborhood of $b_0$, they satisfy $-1<L(b)<R(b)<1$ and $L(b)+R(b)=-b$, and the tails have cap mass $B$. The original envelope has second derivative
+$$
+H''(b_0)=\frac B2+(R_0-L_0)\frac{f(L_0)f(R_0)}{f(L_0)+f(R_0)}.
+$$
+[Lean two-tail curvature theorem](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticTwoTailCurvature.quadratic_two_tail_curvature)
+
+Fixing the total tail mass fixes the middle mass. Since $f(R_0)>0$, a local inverse of the density primitive determines the right cutoff from the left. The sum of the cutoffs increases strictly with the left cutoff, so another local inverse imposes $L+R=-b$. Differentiating the two constraints gives $L'+R'=-1$ and $f(L)L'=f(R)R'$. The cutoff level set has zero cap mass, and the two tails give the optimizing removal. The addition is concentrated at the unique maximizer $-b/2$, so $H'(b)$ is the first moment of the two tails plus $Bb/2$. Differentiating that moment and substituting the cutoff derivatives gives the second term in the formula.
+
+For $f=\kappa$, the total tail length gives $R_0-L_0=2-B/\kappa$, recovering curvature $\kappa$. With $B=1$ and $b_0=0$, the density $1+t/2$ takes values $3/4,5/4$ at the cutoffs $-1/2,1/2$. The tails still have mass $1$ and the curvature is $31/32$. A cutoff reaching a carrier endpoint requires analysis at the regime boundary. Coalescing cutoffs leave no middle interval, and saturation falls outside the scope of this formula.
+
+## Curvature at the transition to one tail
+
+Keep the continuous positive density $f$, the cap $C=f\,\mathrm{Leb}|_{[-1,1]}$, and the quadratic readout $F(t)=-t^2$. Choose $-1<r<1$ and fix the budget at $B=C((r,1])$. At slope $b_*=1-r$, the lower cutoff reaches $-1$ and the upper cutoff is $r$. The envelope has a continuous first derivative near $b_*$, with
+$$
+H'(b_*)=\int_{(r,1]}t\,dC(t)+\frac{B b_*}{2}.
+$$
+The left and right derivatives of this first derivative at the boundary are
+$$
+(H')'_-(b_*)=\frac B2+(r+1)\frac{f(-1)f(r)}{f(-1)+f(r)},
+\qquad
+(H')'_+(b_*)=\frac B2.
+$$
+[Lean cutoff boundary theorem](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary)
+
+To the left of the boundary, preserving the middle mass while increasing the sum of the endpoints moves the lower cutoff into the carrier. The two tails together supply the budget $B$. To the right, the root with the same deficit as $r$ is $-b-r\le -1$, and the fixed upper tail $(r,1]$ supplies the whole budget. The two first moments agree at the boundary. The fixed removal moment on the right leaves the addition's curvature $B/2$. On the left the removal also moves and adds curvature, strictly positive because both endpoint densities are positive. With $f=1$ and $r=0$, the transition occurs at $b_*=1$ and $B=1$, with left and right curvatures $1$ and $1/2$. This is a local transition where the lower cutoff reaches $-1$ and the upper cutoff stays interior.
+
+### Second-order smoothness at zero endpoint density
+
+The one-sided curvature formulas extend to continuous nonnegative densities on $[-1,1]$ with $f(r)>0$. The density may vanish on intervals away from $r$. Keep $B=C((r,1])$ and $b_*=1-r$. The envelope is twice continuously differentiable on a neighborhood of $b_*$ exactly when $f(-1)=0$. In that case $H''(b_*)=B/2$. For $f(t)=1+t$ and $r=0$, the budget is $3/2$ and the transition curvature is $3/4$.
+[Lean smoothness criterion](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary_nonnegative)
+
+The primitive of the density needs a local inverse at the upper cutoff, where $f(r)>0$. At the lower endpoint its derivative can vanish. The derivative of the sum of the cutoffs with respect to the lower cutoff is still $1+f(-1)/f(r)>0$. This preserves the two-tail construction on the left. Its curvature correction tends to zero when $f(-1)=0$, so the two regimes join with a continuous second derivative. When $f(-1)>0$, the left correction is positive and the two one-sided values differ.
+
+### Smoothness when the upper cutoff density vanishes
+
+For any continuous nonnegative density on $[-1,1]$ and interior $r$, keep $B=C((r,1])$ and $b_*=1-r$. The complete criterion is that $H$ is twice continuously differentiable on a neighborhood of $b_*$ exactly when $f(-1)f(r)=0$. When the product is zero, $H''(b_*)=B/2$. The density may vanish throughout an interval containing $r$.
+[Lean criterion for both cutoff densities](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffSmoothness.quadratic_cutoff_boundary_smoothness)
+
+Extend the cap primitive constantly below $-1$. For a qualifying cutoff pair $(L,R)$ the central mass $P(R)-P(L)$ is fixed, as is the cap, and $L+R=-b$. If the sum changes by $\delta$, moving either cutoff by all of $\delta$ brackets the required central mass. Some intermediate pair therefore has both displacements in the direction of $\delta$ or zero, with magnitude at most $|\delta|$. This argument permits a nonunique cutoff in a density gap.
+
+Let $m$ be the signed mass transferred into the lower tail. If the one-sided density readouts at the two cutoffs are $a$ and $d$, the primitive increments give
+$$
+ m=a\,\Delta L+o(|\delta|)=d\,\Delta R+o(|\delta|).
+$$
+Together with $\Delta L+\Delta R=\delta$, this gives the transfer rate $ad/(a+d)$, extended by zero when both readouts vanish. The first moment of the removed cap changes by $(L-R)m+o(|\delta|)$. At $L=-1$ the two one-sided values of $a$ can differ. If $f(r)=0$, a qualifying pair with that lower cutoff satisfies $P(R)=P(r)$, which also gives $f(R)=0$ by continuity and nonnegativity. The transfer rate is bounded above by the upper density, so the curvature correction tends to zero at such pairs.
+
+For $r=0$, the density $f(t)=t^2$ gives $B=1/3$ and $H''(1)=1/6$. The density $f(t)=\max(|t|-1/2,0)$ gives $B=1/8$ and $H''(1)=1/16$, with an entire interval of zero cap density around $r$.
+
+### Leading power correction at the cutoff
+
+Keep the same cap and fix $B=C((r,1])$. With $M=\int_{(r,1]}x\,dC(x)$, the quadratic
+$$
+Q(b)=H(b_*)+M(b-b_*)+\frac{B}{4}(b^2-b_*^2)
+$$
+agrees with $H$ for $b_*\le b<2$. Suppose that, as $t\downarrow 0$, $f(-1+t)/t^{p_L-1}\to c_L>0$ and $f(r+t)/t^{p_R-1}\to c_R>0$, with $p_L,p_R\ge1$. Set $p=\max(p_L,p_R)$ and $A_i=c_i/p_i$. Then
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H(b_*-\varepsilon)-Q(b_*-\varepsilon)}{\varepsilon^{p+1}}
+=\frac{r+1}{p+1}
+\left(\sum_{i\in\{L,R\}:\,p_i=p} A_i^{-1/p}\right)^{-p}.
+$$
+
+[Lean theorem for the leading remainder](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffPowerRemainder.quadratic_cutoff_boundary_power_remainder)
+
+On the two-tail side the cutoff displacements have sum $\varepsilon$. Each transferred mass equals $m$, with primitive asymptotics $m\sim A_i\Delta_i^{p_i}$ on side $i$. After dividing the displacement sum by $m^{1/p}$, a side with $p_i<p$ contributes zero in the limit. Equal exponents contribute both inverse-power coefficients. The derivative of $H(b_*-\varepsilon)-Q(b_*-\varepsilon)$ with respect to $\varepsilon$ is the upper transferred first moment minus the lower one. Each mass lies within $\varepsilon$ of its original cutoff, so the moment difference divided by $m$ tends to $r+1$. Integrating in $\varepsilon$ gives the factor $1/(p+1)$.
+
+At $r=0$, $f(x)=x^2$ gives $p_L=1$, $p_R=3$ and a leading correction $\varepsilon^4/12$. The density $f(x)=(1+x)|x|$ on $[-1,1]$ gives $p_L=p_R=2$, $c_L=c_R=1$ and a leading correction $\varepsilon^3/24$. An interval of zero density immediately to the right of either cutoff precludes a positive power coefficient there.
+
+### Leading curvature correction on the two-tail side
+
+The right-hand quadratic $Q$ has curvature $B/2$. On the two-tail side, the curvature also depends on the densities at the moving cutoffs. Under the same positive one-sided density limits, the ordinary second derivative exists at every sufficiently close slope below $b_*$. Write $A=\left(\sum_{i\in\{L,R\}:\,p_i=p} A_i^{-1/p}\right)^{-p}$ for the shared-mass coefficient from the preceding calculation. Then
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H''(b_*-\varepsilon)-B/2}{\varepsilon^{p-1}}
+=(r+1)pA.
+$$
+
+[Lean theorem for the curvature rate](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureRate.quadratic_cutoff_boundary_curvature_power)
+
+The limits themselves imply $p_L,p_R\ge1$. If $p_i<1$, dividing by $t^{p_i-1}$ multiplies a bounded density by a positive power of $t$, which forces a zero limit.
+
+At either inward-moving cutoff the density is asymptotic to $p_i A_i^{1/p_i} m^{1-1/p_i}$, where $m$ is the common transferred mass and $A_i=c_i/p_i$. The two-tail curvature law uses the reciprocal of the sum of the reciprocal densities. After scaling that reciprocal sum by $m^{1-1/p}$, only the sides with $p_i=p$ contribute. Multiplying its reciprocal by the cutoff separation and using $m\sim A\varepsilon^p$ gives the curvature limit.
+
+For the square density at $r=0$, the leading curvature excess is $\varepsilon^2$. For the tied-exponent density $(1+x)|x|$, it is $\varepsilon/4$.
+
+### Oscillating curvature with stable primitive rates
+
+The primitive rates control the integrated correction. To see what they determine about pointwise curvature, set $d(x)=\min(|x+1|,|x|)$ on $[-1,1]$ and take
+$$
+f(x)=d(x)\bigl(1+\tfrac12\sin(1/d(x))\bigr),
+$$
+with value zero at $d(x)=0$. This continuous nonnegative cap has $r=0$ and fixed budget $B=C((0,1])$. Both incoming density profiles equal $t(1+\tfrac12\sin(1/t))$ for $0<t\le 1/2$. Differentiating $t^3\cos(1/t)$ gives $\left|\int_0^u t\sin(1/t)\,dt\right|\le 4u^3$. Both primitives divided by $t^2$ therefore tend to $1/2$.
+
+For $0<\varepsilon<1$, the two cutoffs at slope $1-\varepsilon$ are $-1+\varepsilon/2$ and $\varepsilon/2$. Translation by one identifies the transferred masses and makes the upper-minus-lower transferred first moment equal to their common mass. The fixed-upper-tail quadratic is still $Q$ from above, with $b_*=1$. The derivative of $H(1-\varepsilon)-Q(1-\varepsilon)$ with respect to $\varepsilon$ equals the common mass, whose leading term is $\varepsilon^2/8$. Integrating gives
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H(1-\varepsilon)-Q(1-\varepsilon)}{\varepsilon^3}
+=\frac1{24}.
+$$
+The curvature law evaluates the density at the moving cutoffs. In this cap it gives
+$$
+\frac{H''(1-\varepsilon)-B/2}{\varepsilon}
+=\frac14\bigl(1+\tfrac12\sin(2/\varepsilon)\bigr).
+$$
+The sequences $2/(\pi/2+2\pi n)$ and $2/(3\pi/2+2\pi n)$ give subsequential limits $3/8$ and $1/8$. The ordinary second derivative exists throughout this two-tail interval and tends to $B/2$. The normalized curvature correction has no one-sided limit at the cutoff.
+
+[Lean theorem for the oscillatory cap](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature)
+
+### Stable curvature with complementary density oscillations
+
+Keep $r=0$, the readout $-x^2$, and the budget $B=C((0,1])$. Choose the two displacements for $0<s\le 1/4$ by
+$$
+\Delta_\pm(s)=\frac{s}{2}\pm\frac{s^2}{16}\sin(1/s),\qquad
+\Delta_\pm(0)=0.
+$$
+Their derivatives lie in $[13/32,19/32]$ for $0<s\le1/4$. Each branch is strictly increasing and has a continuous inverse. Define the incoming profiles by
+$$
+g_\pm(\Delta_\pm(s))=\frac{s/4}{\Delta_\pm'(s)},\qquad g_\pm(0)=0.
+$$
+The bound $0\le g_\pm(\Delta_\pm(s))\le8s/13$ gives continuity at zero. Put the minus profile at distance $x+1$ from $-1$ and the plus profile at distance $x$ from zero. Join the end of the left profile linearly to zero at $x=0$, and keep the end value of the right profile up to $x=1$. This gives one continuous nonnegative density $f$. The cap measure $C$ has density $f$ with respect to Lebesgue measure restricted to $[-1,1]$.
+
+The chain rule gives $\int_0^{\Delta_\pm(s)}g_\pm(t)\,dt=s^2/8$. Since $\Delta_\pm(s)/s\to1/2$, both incoming primitives divided by the square of the displacement tend to $1/2$. At slope $1-s$, the cutoffs $L=-1+\Delta_-(s)$ and $R=\Delta_+(s)$ sum to $-(1-s)$. The left tail gains the same mass that the right tail loses. Thus the strict tails together carry budget $B$. The derivative of $H(1-s)-Q(1-s)$ with respect to $s$ is the upper transferred first moment minus the lower one. Their difference divided by the common mass tends to one, since the two transferred intervals shrink to $0$ and $-1$. The anchored quadratic $Q$ agrees with $H$ on $[1,2)$, and integrating the moment difference gives $(H(1-s)-Q(1-s))/s^3\to1/24$.
+
+For $0<s<1/4$, the ordinary second derivative exists and uses the reciprocal density sum
+$$
+\frac{1}{f(L)}+\frac{1}{f(R)}
+=\frac{4}{s}\bigl(\Delta_-'(s)+\Delta_+'(s)\bigr)=\frac4s.
+$$
+Multiplying its reciprocal by $R-L=1+s^2\sin(1/s)/8$ gives
+$$
+\frac{H''(1-s)-B/2}{s}
+=\frac14+\frac{s^2}{32}\sin(1/s)\ \longrightarrow\ \frac14.
+$$
+At $s=1/(2\pi(n+1))$ the pair $(f(L)/\Delta_-(s),f(R)/\Delta_+(s))$ tends to $(8/9,8/7)$. At $s=1/(\pi+2\pi(n+1))$ it tends to $(8/7,8/9)$. Both pointwise density ratios fail to converge. Together the two examples show why the curvature limit depends on how the two density readouts combine at the same transferred mass.
+
+[Lean theorem for complementary density oscillations](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature.quadratic_cutoff_complementary_densities_allow_stable_curvature)
+
+## How far can a near-optimal moment difference move?
+
+Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
+$$
+\omega(\eta)=\sup_{t\in K,\ d(t)<\eta}\operatorname{dist}(t,[l,u]),
+\qquad D=\max K-\min K.
+$$
+For every $\eta>0$ the distance to the optimal interval satisfies
+$$
+\operatorname{dist}(x,J)\le
+m\omega(\eta)+D\left(
+\min\bigl\{m,\,\max\{C(0<\tau-d<\eta),C(0<d-\tau<\eta)\}\bigr\}+\frac{\delta}{\eta}
+\right).
+$$
+
+Use common mass $m=B$ at a positive cutoff and $m=\min(B,C(K))$ at zero. The qualifying tail bounds allow any input pair to be padded to $m$ with the same submeasure of the unused cap on both sides. This preserves $x$ and $Q$. On the removal side, replace the mass below the cutoff and fill the missing part of the strict tail. Resize the existing plateau fill by a submeasure or by a portion of the unused plateau capacity. If the below-cutoff removal mass is $\alpha$ and the missing strict-tail mass is $\beta$, the old and repaired removals share a submeasure that leaves residual mass $\max(\alpha,\beta)$ on each side. The residual moments lie in an interval of length $D\max(\alpha,\beta)$.
+
+[Lean cutoff moment stability theorem](https://github.com/the-omega-institute/trureturing/blob/4f13595ec399f2cecc47757608730d1118b4876b/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Stability.lean#L346)
+
+For the addition moment, mass with $d<\eta$ lies within $\omega(\eta)$ of $[l,u]$. The remaining mass contributes an error bounded by $D$ times its mass. The cutoff loss identity charges the three masses at deficit distance at least $\eta$ together against $\delta/\eta$. Use the larger capacity of the two punctured half bands, capped at the common mass $m$. The below-cutoff removal has mass at most $m$, and the strict-tail capacity is also at most $m$. Pairing the repaired removal with additions concentrated at $l$ and at $u$ then compares the original moment difference with the interval of exact optimizers.
+
+This estimate permits atoms at the cutoff and fractional plateau fills. With zero budget or zero capacity every feasible pair vanishes and $J=\{0\}$. The diameter factor in the removal estimate is attained on $K=\{0,1,2\}$ with $d(t)=2-t$, $\tau=1$ and cap weights $(1/2,1,1/2)$. At mass one, removal weights $(0,1/2,1/2)$ repair to $(1/2,1/2,0)$. Each residual has mass $1/2$ and the first moments differ by one.
+
+## A square-root rate under contact growth and linear bands
+
+Let $A,L$ satisfy the growth and band bounds
+$$
+\operatorname{dist}(t,[l,u])^2\le A d(t)\quad(t\in K),\qquad
+\max\{C(0<\tau-d<s),C(0<d-\tau<s)\}\le Ls\quad(s>0).
+$$
+Pad both sides by the same submeasure of the unused cap to the effective common mass $m$. For the padded measures $P,N$, write $\delta_-$ and $\delta_+$ for the two removal hinge integrals in order, and put
+$$
+\delta_P=\int d\,dP,\qquad
+\delta_N=\int(\tau-d)_+\,dN+\int(d-\tau)_+\,d(C-N).
+$$
+The exact cutoff loss identity gives $\delta=\delta_P+\delta_N$. The band condition gives $L\ge0$ by taking $s=1$. The budget term vanishes because the padded pair has mass $B$ at a positive cutoff and the cutoff itself is zero in the other case. For the original moment difference $x$ and optimal interval $J$,
+$$
+\operatorname{dist}(x,J)
+\le \sqrt{mA\delta_P}+D\sqrt{2L\max(\delta_-,\delta_+)}
+\le \sqrt{mA\delta_P}+D\sqrt{2L\delta_N}
+\le \sqrt{(mA+2LD^2)\delta}.
+$$
+
+[Lean square-root cutoff bound](https://github.com/the-omega-institute/trureturing/blob/59398d7727466aec256191ff0fd0da5c024d7318/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/SquareRoot.lean#L259)
+
+Cauchy–Schwarz and the growth inequality bound the addition moment's distance from $[ml,mu]$ by $\sqrt{mA\delta_P}$. For either removal violation, restrict the relevant measure to the set where its hinge is strictly positive. If that restricted measure has mass $a$, the linear band condition puts at least $a-Ls$ of mass at hinge values greater than or equal to $s$. Integrating in $s$ from $0$ to $a/L$ costs at least $a^2/(2L)$ when $L>0$. For $L=0$ a constant lower bound of $a$ at every scale forces $a=0$. The repair moves the larger of the two violation masses. Each squared mass is bounded by $2L$ times its own hinge integral. Both repairs have mass $m$, and the removal construction permits atoms and fractional fills at the cutoff. Replacing their maximum by the sum and applying Cauchy–Schwarz gives the total-gap bound. If $A<0$, the growth condition forces $d=0$ on $K$. A positive cutoff then has no closed-tail mass, so $m=0$. At zero cutoff both hinge integrals vanish directly. Either way all loss terms vanish. The delimited bands omit the plateau, including any atom it carries. A quantitative bathtub inequality for Lebesgue volume under a regular threshold and a positive normal derivative also relates a deficit to squared displacement, using $L^1$ distance between removal profiles. [Mazari–Ruiz-Balet, Proposition 24](https://arxiv.org/abs/2010.10798)
+
+On $K=[0,1]$, take $d(t)=t^2$, $b=0$, $B=\tau=1$ and $C=2\delta_1$. The pair $(\delta_t,\delta_1)$ uses half the cutoff atom. Here $J=\{-1\}$, $\delta_P=t^2$, $\delta_N=0$ and the distance is $t$. This attains the addition bound with $A=1$ and $L=0$. For a family with only removal loss, take $0<\epsilon\le1$, $d(t)=(2t-1)^2(1+\epsilon t)$, $C=2\delta_0+\epsilon\delta_1$, and $B=\tau=1$. The pair $(\delta_{1/2},\delta_0)$ has $\delta_P=0$, $\delta_N=\epsilon^2$ and moment distance $\epsilon$ to $J=\{1/2-\epsilon\}$. The growth and band bounds hold with $A=1/4$ and $L=1$ throughout the family. This gives the square-root order for the removal contribution.
+
+## Stability under small additions to the cap
+
+Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,
+$$
+0\le H_{C+E}(b)-H_C(b)\le E(K)\bigl(\max_K G-\min_K G\bigr),
+\qquad G(t)=F(t)-bt.
+$$
+The larger cap contains all the original feasible pairs. For the upper bound, evaluate its cutoff cost at a minimizing cutoff for $C$. The additional hinge integral is bounded by $E(K)$ times the oscillation of $G$. [Lean cap comparison](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L36)
+
+Now let $C$ have positive mass at the lower endpoint $a$ alone. Assume a positive budget and that outgoing secants from $a$ are unbounded above. The equal-moment maximum for $C+E$ tends to zero uniformly as $E(K)$ tends to zero. Indeed, the endpoint cap has slope infimum zero. Choose a fixed trial slope with small $H_C$, then use the cap bound at that slope. Adding positive capacity strictly above $a$ yields a minimizing slope by the two-sign criterion. [Lean endpoint perturbation theorem](https://github.com/the-omega-institute/trureturing/blob/1656c3002ab8002798f9f32d2b08642c579106c7/D5/S3/Geometry/ProbabilityTransport/JointCappedTailPerturbation.lean#L91)
+
+Every one of those minimizing slopes eventually exceeds any fixed $L$. Choose $t>a$ in $K$ whose secant exceeds $L$. Moving a fixed positive permitted mass from $a$ to $t$ gives a strictly positive payoff even at $L$. That same move gives at least as much payoff for every $b\le L$ and remains feasible under $C+E$. Once the equal-moment maximum falls below this positive bound, no $b\le L$ minimizes the slope objective. At the upper endpoint, secants unbounded below yield the reversed direction. Thus with the square-root readout and an initial cap at $0$ on $[0,1]$, every minimizing slope tends to positive infinity as the added off-endpoint cap vanishes. With $F(t)=\sqrt{1-t}$ and the initial cap at $1$, the direction is negative infinity.
+
+## Exact value for a cap at two endpoints
+
+Let the carrier be $[0,1]$, the continuous readout $F$ be concave, and the cap be $C=c_0\delta_0+c_1\delta_1$ with $c_0,c_1\ge0$. Write $B=\rho/2$ for the common mass limit and $m=\min(B,c_0+c_1)$. At $m=0$ the maximum is zero. For $m>0$ let
+$$
+I_m=\left[\max(0,1-c_0/m),\,\min(1,c_1/m)\right],
+\qquad D(q)=F(q)-(1-q)F(0)-qF(1).
+$$
+The equal-moment maximum is $m\max_{q\in I_m}D(q)$. At a maximizing mean $q$, the addition is $m\delta_q$ and the removal is $m(1-q)\delta_0+mq\delta_1$. [Lean exact maximum](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L346)
+
+To saturate the mass bound, take a feasible pair with mass $u\le m$. The unused cap has at least $m-u$ of mass. Add the same submeasure of that mass from the unused cap to both sides. This preserves the moment defect and the readout difference. [Lean common padding](https://github.com/the-omega-institute/trureturing/blob/eac6de5d21c050e96f60714179c609388a747259/D5/S3/Geometry/ProbabilityTransport/JointCappedTwoAtom.lean#L34) At mass $m$, writing $mq$ for the removal at $1$ gives the interval $I_m$ from the two capacity inequalities. The addition has the same mean $q$, so Jensen's inequality bounds its readout by $mF(q)$. Concentrating the addition at $q$ attains that bound for every feasible mean. A missing endpoint reduces the interval to a point and gives zero gain.
+
+For $F(t)=\sqrt t$ and $B=1$, the chord gap is $\sqrt q-q$, with its peak at $q=1/4$. With $(c_0,c_1)=(1,1/16)$, the allowed interval is $[0,1/16]$, so the maximum is $3/16$ at the right endpoint. With $(c_0,c_1)=(19/100,1)$, the interval is $[81/100,1]$ and the maximum is $9/100$ at the left endpoint. For the concave readout $F(t)=\min(t,2(1-t))$, the unrestricted peak is $2/3$ at $q=2/3$. With $B=2$ and $(c_0,c_1)=(1/4,3/4)$, the entire cap is used and the only mean is $3/4$, giving the value $1/2$.
+
+## Optimal slopes when the budget covers the full cap
+
+Suppose $c_0=A>0$, $c_1=E>0$ and $B\ge A+E$. The full-cap mean is $q=E/(A+E)$. For any continuous concave readout, a slope $b$ minimizes $H_C$ exactly when $F(t)-bt\le F(q)-bq$ for every $t\in[0,1]$. [Lean supporting-slope characterization](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L229)
+
+The pair with removal $C$ and addition $(A+E)\delta_q$ attains the equal-moment maximum. If a slope is optimal, replacing its addition by $(A+E)\delta_t$ can only lower the corrected payoff, which gives the supporting inequality. Conversely, take any feasible pair and pad it to common mass $A+E$. Padding preserves its corrected payoff and forces the new removal to equal $C$, since a dominated finite measure of the same total mass is equal to the cap. The supporting inequality bounds the added readout after slope correction, and hence bounds every corrected payoff by the equal-moment maximum.
+
+For $F(t)=\sqrt t$, the mean $q$ is an interior point. The only supporting slope there is $1/(2\sqrt q)$, and the exact maximum is $(A+E)(\sqrt q-q)$. [Lean exact square-root optimum](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L309) [Lean square-root attaining pair](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L338) Thus
+$$
+b=\frac12\sqrt{\frac{A+E}{E}},
+\qquad M=\sqrt{E(A+E)}-E.
+$$
+At fixed $A>0$, as $E$ decreases to zero with $B\ge A+E$, the normalized slope $\sqrt E\,b$ tends to $\sqrt A/2$ and the normalized value $M/\sqrt E$ tends to $\sqrt A$. [Lean normalized limits](https://github.com/the-omega-institute/trureturing/blob/8edc807b152fff52449f10eb3c8830a6bbaae94a/D5/S3/Geometry/ProbabilityTransport/JointCappedFullCapSlope.lean#L387)
+
+## Optimal slopes when the mass budget binds
+
+Keep both endpoint capacities positive and let $B>0$. Use the saturated mass $m=\min(B,A+E)$ and pick any maximizer $q$ of the chord gap $D$ on $I_m=[L,U]$. Define the corrected readout $G_b(t)=F(t)-bt$ and its endpoint chord $C_b(r)=(1-r)G_b(0)+rG_b(1)$. The slope $b$ minimizes $H_C$ if and only if $q$ maximizes $G_b$ on $[0,1]$ and minimizes $C_b$ on $I_m$. [Lean slope characterization](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L336)
+
+At the equal-moment maximizer the corrected payoff is $mD(q)$. Holding the removal fixed and replacing the addition by $m\delta_t$ tests the first condition. Holding the addition fixed and replacing the removal by $m(1-r)\delta_0+mr\delta_1$ for $r\in I_m$ tests the second. Conversely, pad any pair to mass $m$. The corrected addition is at most $mG_b(q)$, and the corrected removal is at least $mC_b(q)$. Their difference is bounded by $mD(q)$, which the equal-moment pair attains.
+
+If $L<U$, the removal condition requires $b\le F(1)-F(0)$ at $q=L$, $b\ge F(1)-F(0)$ at $q=U$, and equality at an interior $q$. When $L=U$, the condition holds for every $b$, as in the full-cap calculation. [Lean endpoint-chord condition](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L214)
+
+For $F(t)=\sqrt t$, let $q=\max(L,\min(U,1/4))$. Positive capacities ensure $0<q<1$. The only supporting slope at $q$ is $b=1/(2\sqrt q)$, and it satisfies the removal condition. The maximum at this slope is $m(\sqrt q-q)$. In the two $B=1$ examples above, the right-clipped mean $1/16$ gives slope $2$, while the left-clipped mean $81/100$ gives slope $5/9$. With $A=E=B=1$, the mean is $1/4$, the slope is $1$ and the value is $1/4$. [Lean square-root optimum](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L369)

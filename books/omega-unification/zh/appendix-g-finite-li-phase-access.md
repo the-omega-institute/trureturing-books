@@ -734,7 +734,7 @@ $$
 常数项保留 $a_0m_F$。由 $|X_v|\le B_v:=c+R_v$，遗漏绝对一阶矩、二阶矩分别至多 $B_v(1-m_F)$、$B_v^2(1-m_F)$；有限 Fejér 恒等式还给 $0\le d_n/p_o\le(a_0+S_n)/(2A)$，所以遗漏李和至多 $(a_0+S_n)(1-m_F)/(2A)$。归一化使任意有限穷尽的 $m_F\to1$，证明完整原律公式，不必操作性截尾。随后在固定评分表下让谐波、相位及加权残余误差趋零，得到 $\mu\to g\lambda_n$；逐条目趋零也由 $|y_j|\le1/(2gv_j)$ 的支配收敛保证。矩恒等式给二阶矩收敛，并由两个中心均值都在 $[-R_v,R_v]$ 得
 
 $$
-|\operatorname{Var}X_v-\operatorname{Var}X_{v,\rm ideal}|
+|\operatorname{Var}X_v-\operatorname{Var}X_{v,\mathrm{ideal}}|
 \le2R_v|\mu-g\lambda_n|.
 $$
 

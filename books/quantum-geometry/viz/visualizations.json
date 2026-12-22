@@ -17536,6 +17536,144 @@
       "capture_lock": "links"
     },
     {
+      "id": "discrete-nested-gr-qm-selfref-universe-sandbox",
+      "code": "OMEGA//NESTED-UNIVERSE",
+      "title": "离散嵌套宇宙中的引力、相干与自指",
+      "title_en": "Gravity, coherence and self-reference in nested cells",
+      "summary": "从一个 64 格原胞出发，比较逐层缩放、波前延迟、相干投影和观察者回路，再对照四种读法。",
+      "summary_en": "Follow one 64-site cell through a change of scale, a delayed wavefront, a diagonal measurement and an observer loop. Compare the four readings side by side.",
+      "path": "discrete-nested-gr-qm-selfref-universe-sandbox/",
+      "thumbnail": "discrete-nested-gr-qm-selfref-universe-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-20",
+      "chapter": 39,
+      "section": "39.16",
+      "presets": [
+        "discrete-tile-infinite-nesting-and-scale-invariant-c1",
+        "classical-gr-nullspace-mass-lapse-and-geodesic-deflection",
+        "quantum-subhorizon-chair44-coherence-and-window-collapse",
+        "selfref-observer-512to1-homoiconic-42-and-uv-ir-klein-loop",
+        "trinity-gr-qm-selfref-paradigm-synthesis-matrix"
+      ],
+      "preset_titles": {
+        "discrete-tile-infinite-nesting-and-scale-invariant-c1": {
+          "zh": "尺度减半，波速不变",
+          "en": "Half the scale, same speed"
+        },
+        "classical-gr-nullspace-mass-lapse-and-geodesic-deflection": {
+          "zh": "质量让波前落后",
+          "en": "Mass delays the wavefront"
+        },
+        "quantum-subhorizon-chair44-coherence-and-window-collapse": {
+          "zh": "测量留下八个极点",
+          "en": "Eight poles survive a reading"
+        },
+        "selfref-observer-512to1-homoiconic-42-and-uv-ir-klein-loop": {
+          "zh": "观察者回到同一点",
+          "en": "The observer returns"
+        },
+        "trinity-gr-qm-selfref-paradigm-synthesis-matrix": {
+          "zh": "同一原胞的四种读法",
+          "en": "Four readings of one cell"
+        }
+      },
+      "tags": [
+        "离散时空",
+        "重整化",
+        "相干",
+        "自指"
+      ],
+      "tags_en": [
+        "Discrete spacetime",
+        "Renormalization",
+        "Coherence",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§39.16",
+          "label_en": "§39.16",
+          "href": "../zh/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis",
+          "href_en": "../en/ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.html#sec-ch39-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis"
+        },
+        {
+          "label": "A203",
+          "label_en": "A203",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "chair44-stereoscopic-tape-u64-addressing-sandbox",
       "code": "OMEGA//CHAIR-TAPE64",
       "title": "Chair44 立体纸带与 u64 伸缩寻址",
@@ -18364,6 +18502,352 @@
       "capture_lock": "links"
     },
     {
+      "id": "foveated-attention-choice-experience-observer-time-sandbox",
+      "code": "OMEGA//OBSERVER-IS-TIME",
+      "title": "观察者与时间",
+      "title_en": "The observer and time",
+      "summary": "把焦点对准一个格子，在静止的晶格上比较两条路径。改变观察窗，数一数还能分辨几次变化。",
+      "summary_en": "Focus on one cell and compare two paths on a fixed crystal. Change the window and count the differences you can still see.",
+      "path": "foveated-attention-choice-experience-observer-time-sandbox/",
+      "thumbnail": "foveated-attention-choice-experience-observer-time-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.57",
+      "presets": [
+        "foveated-63k-plus-1-unfolding-vs-uniform-64k",
+        "attention-mask-equals-choice-gate-mask-s-xor-42",
+        "stuttering-quotient-twin-paths-on-static-crystal",
+        "anatomy-of-42-pure-transition-verb-vs-static-nouns",
+        "observer-window-coemergence-on-24bit-klein-loop"
+      ],
+      "preset_titles": {
+        "foveated-63k-plus-1-unfolding-vs-uniform-64k": {
+          "zh": "只展开焦点",
+          "en": "Unfold the focus"
+        },
+        "attention-mask-equals-choice-gate-mask-s-xor-42": {
+          "zh": "注意与选择",
+          "en": "Attention and choice"
+        },
+        "stuttering-quotient-twin-paths-on-static-crystal": {
+          "zh": "同一终点，两种时长",
+          "en": "One end, two durations"
+        },
+        "anatomy-of-42-pure-transition-verb-vs-static-nouns": {
+          "zh": "42 的三条变轴",
+          "en": "Three changes in 42"
+        },
+        "observer-window-coemergence-on-24bit-klein-loop": {
+          "zh": "观察窗与时间",
+          "en": "The observer’s window"
+        }
+      },
+      "tags": [
+        "注意",
+        "选择",
+        "固有时",
+        "观察窗"
+      ],
+      "tags_en": [
+        "Attention",
+        "Choice",
+        "Proper time",
+        "Observer window"
+      ],
+      "theory": [
+        {
+          "label": "§38.57",
+          "label_en": "§38.57",
+          "href": "../zh/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html",
+          "href_en": "../en/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html"
+        },
+        {
+          "label": "A215",
+          "label_en": "A215",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "omnipresent-light-wave-time-indras-net-sandbox",
+      "code": "OMEGA//INDRA-LIGHT-64",
+      "title": "光、波、时间与因陀罗网",
+      "title_en": "Light, waves, time and Indra’s net",
+      "summary": "翻转一位，追踪十五拍的波。比较光线和腔中时钟，再把 64 个节点逐一移到中心。",
+      "summary_en": "Flip one bit and trace fifteen ticks. Compare a ray with a cavity clock, then move any of 64 nodes to the center.",
+      "path": "omnipresent-light-wave-time-indras-net-sandbox/",
+      "thumbnail": "omnipresent-light-wave-time-indras-net-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.20",
+      "presets": [
+        "darkness-frustration-and-first-bit-15tick-chiral-wave",
+        "minimal-arc-90deg-transverse-eb-poynting-wave",
+        "null-cone-light-vs-cavity-folded-standing-wave-clock",
+        "homoiconic-0xaaa-2730-wave-is-gate-self-cause",
+        "indras-net-64node-everywhere-center-42-recentering"
+      ],
+      "preset_titles": {
+        "darkness-frustration-and-first-bit-15tick-chiral-wave": {
+          "zh": "一位点亮十五拍",
+          "en": "One bit, fifteen ticks"
+        },
+        "minimal-arc-90deg-transverse-eb-poynting-wave": {
+          "zh": "横波的四分之一转",
+          "en": "A quarter turn"
+        },
+        "null-cone-light-vs-cavity-folded-standing-wave-clock": {
+          "zh": "光线与腔中时钟",
+          "en": "Ray and cavity clock"
+        },
+        "homoiconic-0xaaa-2730-wave-is-gate-self-cause": {
+          "zh": "同一字的两种切法",
+          "en": "Two readings of 0xAAA"
+        },
+        "indras-net-64node-everywhere-center-42-recentering": {
+          "zh": "因陀罗网的中心",
+          "en": "The center of Indra’s net"
+        }
+      },
+      "tags": [
+        "手征波",
+        "横波",
+        "固有时",
+        "因陀罗网"
+      ],
+      "tags_en": [
+        "Chiral wave",
+        "Transverse wave",
+        "Proper time",
+        "Indra’s net"
+      ],
+      "theory": [
+        {
+          "label": "§39.20",
+          "label_en": "§39.20",
+          "href": "../zh/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html",
+          "href_en": "../en/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html"
+        },
+        {
+          "label": "A216",
+          "label_en": "A216",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox",
+      "code": "OMEGA//FOCAL-12BIT",
+      "title": "三个焦距下的十二位开关盒",
+      "title_en": "One 12-bit switchbox through three lenses",
+      "summary": "同一串十二位，分别读出像素负载、双跃迁路径在选定正负相位下的干涉与字自身的电路规则。",
+      "summary_en": "From one 12-bit word, read a pixel's 9-bit load and its own 3-gate circuit, and compare two jump arrows under chosen signed phases.",
+      "path": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/",
+      "thumbnail": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.19",
+      "presets": [
+        "focal1-gr-3bit-pixel-9bit-load-steering",
+        "focal2-qm-6bit-56arrows-interference-commutator",
+        "focal2b-macro-3bit-summary-idempotent-collapse",
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4",
+        "three-focal-lengths-pure-binary-synthesis-matrix"
+      ],
+      "preset_titles": {
+        "focal1-gr-3bit-pixel-9bit-load-steering": {
+          "zh": "波前为何转弯？",
+          "en": "Why does the front turn?"
+        },
+        "focal2-qm-6bit-56arrows-interference-commutator": {
+          "zh": "两条路径，一个终点",
+          "en": "Two paths, one endpoint"
+        },
+        "focal2b-macro-3bit-summary-idempotent-collapse": {
+          "zh": "快照留下什么？",
+          "en": "What survives a snapshot?"
+        },
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4": {
+          "zh": "字本身就是电路",
+          "en": "The word is the circuit"
+        },
+        "three-focal-lengths-pure-binary-synthesis-matrix": {
+          "zh": "三个焦距对读",
+          "en": "Compare three lenses"
+        }
+      },
+      "tags": [
+        "波前",
+        "干涉",
+        "自指"
+      ],
+      "tags_en": [
+        "Wavefront",
+        "Interference",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§39.19",
+          "label_en": "§39.19",
+          "href": "../zh/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html",
+          "href_en": "../en/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html"
+        },
+        {
+          "label": "A210",
+          "label_en": "A210",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "stationary-42-horn-torus-eversion-transit-sandbox",
+      "code": "OMEGA//EVERSION-42",
+      "title": "不动的 42 与角环面翻转",
+      "title_en": "Stationary 42 and horn-torus eversion",
+      "summary": "跟随一条纤维穿过 42，展开相位，比较驻留时钟，追踪 63 个模式和一束衰变射线。",
+      "summary_en": "Follow one fiber through 42, separate the phases, compare dwell clocks and trace 63 modes and a decay ray.",
+      "path": "stationary-42-horn-torus-eversion-transit-sandbox/",
+      "thumbnail": "stationary-42-horn-torus-eversion-transit-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.18",
+      "presets": [
+        "horn-torus-eversion-fountain-2730",
+        "binary-2cubed-screen-vs-phase-fibers",
+        "proper-time-throat-flux-and-dwell-dilation",
+        "blackhole-63mode-eversion-and-page-turnover",
+        "metastable-ion-precession-and-collimated-decay-ray"
+      ],
+      "preset_titles": {
+        "horn-torus-eversion-fountain-2730": {
+          "zh": "不动的喉口",
+          "en": "A stationary throat"
+        },
+        "binary-2cubed-screen-vs-phase-fibers": {
+          "zh": "展开相位纤维",
+          "en": "Unfold the phase fibers"
+        },
+        "proper-time-throat-flux-and-dwell-dilation": {
+          "zh": "驻留与固有时",
+          "en": "Dwell and proper time"
+        },
+        "blackhole-63mode-eversion-and-page-turnover": {
+          "zh": "黑洞内外翻转",
+          "en": "Page turnover"
+        },
+        "metastable-ion-precession-and-collimated-decay-ray": {
+          "zh": "进动与准直衰变",
+          "en": "A collimated decay ray"
+        }
+      },
+      "tags": [
+        "角环面",
+        "相位纤维",
+        "固有时",
+        "位板"
+      ],
+      "tags_en": [
+        "Horn torus",
+        "Phase fibers",
+        "Proper time",
+        "Bitboards"
+      ],
+      "theory": [
+        {
+          "label": "§39.18",
+          "label_en": "§39.18",
+          "href": "../zh/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics",
+          "href_en": "../en/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics"
+        },
+        {
+          "label": "A206",
+          "label_en": "A206",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "fractal-isomorphic-hierarchy-1to2-renormalization-sandbox",
       "code": "OMEGA//FRACTAL-HIERARCHY",
       "title": "ChairTile64 分形同构层级与 1:2 重整化",
@@ -18494,6 +18978,288 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "pure-binary-4096-gear-motion-and-choice-sandbox",
+      "code": "OMEGA//BINARY-GEAR-12",
+      "title": "二进制齿轮、运动与选择",
+      "title_en": "Binary gears, motion and choice",
+      "summary": "把 4096 态折回八个角。尝试冻结一个角，追踪每圈多出的一齿，再看深处的一位和一次公开的预测怎样改变选择。",
+      "summary_en": "Fold 4096 states into eight corners. Try to freeze a corner, trace the extra tooth on each turn and see how one deep bit or a disclosed prediction changes a choice.",
+      "path": "pure-binary-4096-gear-motion-and-choice-sandbox/",
+      "thumbnail": "pure-binary-4096-gear-motion-and-choice-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.52",
+      "presets": [
+        "pure-binary-3-6-12-to-3-closed-gear",
+        "freeze-attempt-zero-static-ring-oscillator",
+        "coprime-7to8-and-63to64-remainder-cascade",
+        "deep-512k-bifurcation-choice-42-vs-43",
+        "counter-predictive-selfref-spoiler-shield"
+      ],
+      "preset_titles": {
+        "pure-binary-3-6-12-to-3-closed-gear": {
+          "zh": "把 4096 态收回八个角",
+          "en": "Fold 4096 states into eight corners"
+        },
+        "freeze-attempt-zero-static-ring-oscillator": {
+          "zh": "能冻结一个角吗？",
+          "en": "Can a corner stay frozen?"
+        },
+        "coprime-7to8-and-63to64-remainder-cascade": {
+          "zh": "余下一格传到哪一层？",
+          "en": "Follow the extra tooth"
+        },
+        "deep-512k-bifurcation-choice-42-vs-43": {
+          "zh": "翻转深处的一位",
+          "en": "Flip one deep bit"
+        },
+        "counter-predictive-selfref-spoiler-shield": {
+          "zh": "把预测送进因果锥",
+          "en": "Disclose the prediction"
+        }
+      },
+      "tags": [
+        "粗粒化",
+        "扭环",
+        "互素齿轮",
+        "自指"
+      ],
+      "tags_en": [
+        "Coarse graining",
+        "Twisted ring",
+        "Coprime gears",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§38.52",
+          "label_en": "§38.52",
+          "href": "../zh/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html",
+          "href_en": "../en/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html"
+        },
+        {
+          "label": "A209",
+          "label_en": "A209",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox",
+      "code": "OMEGA//FEISTEL-DOF-12",
+      "title": "十二位可逆动力学与改写自由度",
+      "title_en": "Twelve-bit reversible dynamics and the freedom to rewrite",
+      "summary": "锁定过去的三位，改变内部六位。穷举第二拍的八个方向，比较可逆改写与擦除，再看改写预算如何限制刷新次数。",
+      "summary_en": "Lock the three past bits and rewrite the six inner bits. Count the eight outcomes on tick two, compare a permutation with erasure and see how the rewrite budget limits refreshes.",
+      "path": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox/",
+      "thumbnail": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.53",
+      "presets": [
+        "three-tier-3plus3plus6-dof-permission-locks",
+        "feistel-leapfrog-4096-bijection-and-four-gates",
+        "gauge-invisibility-tick1-and-8way-fanout-tick2",
+        "landauer-bijection-vs-irreversible-erasure-heat",
+        "bandwidth-proper-time-tax-and-causal-accountability"
+      ],
+      "preset_titles": {
+        "three-tier-3plus3plus6-dof-permission-locks": {
+          "zh": "三层写入权限",
+          "en": "Who can write each bit?"
+        },
+        "feistel-leapfrog-4096-bijection-and-four-gates": {
+          "zh": "四种门与可逆跳步",
+          "en": "Reverse the four gates"
+        },
+        "gauge-invisibility-tick1-and-8way-fanout-tick2": {
+          "zh": "第二拍的八个方向",
+          "en": "Eight ways out on tick two"
+        },
+        "landauer-bijection-vs-irreversible-erasure-heat": {
+          "zh": "擦掉一位的代价",
+          "en": "The cost of erasing a bit"
+        },
+        "bandwidth-proper-time-tax-and-causal-accountability": {
+          "zh": "改写预算与固有时",
+          "en": "A budget for proper time"
+        }
+      },
+      "tags": [
+        "可逆计算",
+        "自由度",
+        "规范自由",
+        "信息擦除",
+        "固有时"
+      ],
+      "tags_en": [
+        "Reversible computing",
+        "Degrees of freedom",
+        "Gauge freedom",
+        "Erasure",
+        "Proper time"
+      ],
+      "theory": [
+        {
+          "label": "§38.53",
+          "label_en": "§38.53",
+          "href": "../zh/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html",
+          "href_en": "../en/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html"
+        },
+        {
+          "label": "A211",
+          "label_en": "A211",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "multi-observer-96bit-throat-driver-simulation-sandbox",
+      "code": "OMEGA//MULTI-OBSERVER-96",
+      "title": "八节点可逆宇宙与喉口驱动",
+      "title_en": "Eight reversible cells and their throat drivers",
+      "summary": "从 0 号节点发出脉冲，看它何时传到对角。比较两位观察者的影响，寻找翻转最少的方向码，切换喉口驱动，再倒推八个节点的全部 96 位。",
+      "summary_en": "Send a pulse across a cube. Compare two observers, find the cheapest code for each direction, switch throat drivers and recover all 96 bits by running the cube backward.",
+      "path": "multi-observer-96bit-throat-driver-simulation-sandbox/",
+      "thumbnail": "multi-observer-96bit-throat-driver-simulation-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.54",
+      "presets": [
+        "dual-observer-96bit-lightcone-and-rewind",
+        "four-kernel-firewalls-and-anti-teleport-guard",
+        "intent-compiler-kinematic-bandwidth-dilation",
+        "pluggable-throat-driver-hotswap-24bit",
+        "arbitrary-96bit-multi-agent-time-reversal-lab"
+      ],
+      "preset_titles": {
+        "dual-observer-96bit-lightcone-and-rewind": {
+          "zh": "沿光锥倒带",
+          "en": "Rewind the light cone"
+        },
+        "four-kernel-firewalls-and-anti-teleport-guard": {
+          "zh": "两束信号何时相遇",
+          "en": "When signals meet"
+        },
+        "intent-compiler-kinematic-bandwidth-dilation": {
+          "zh": "方向与时钟",
+          "en": "Direction and clock rate"
+        },
+        "pluggable-throat-driver-hotswap-24bit": {
+          "zh": "热切换喉口驱动",
+          "en": "Switch throat drivers"
+        },
+        "arbitrary-96bit-multi-agent-time-reversal-lab": {
+          "zh": "八节点逆演",
+          "en": "Reverse all eight nodes"
+        }
+      },
+      "tags": [
+        "光锥",
+        "可逆计算",
+        "喉口驱动",
+        "固有时"
+      ],
+      "tags_en": [
+        "Light cone",
+        "Reversible computing",
+        "Throat drivers",
+        "Proper time"
+      ],
+      "theory": [
+        {
+          "label": "§38.54",
+          "label_en": "§38.54",
+          "href": "../zh/ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.html",
+          "href_en": "../en/ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.html"
+        },
+        {
+          "label": "A212",
+          "label_en": "A212",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "layerless-timeless-finite-window-projection-sandbox",
+      "code": "OMEGA//FINITE-WINDOW-24",
+      "title": "有限窗口里的层与时间",
+      "title_en": "Layers and time in a finite window",
+      "summary": "四个壳层首尾相接，哪一层算底？在同一组八个状态上改变窗口、读出时钟，再把 24 位分给层深和时长。",
+      "summary_en": "Where does a four-shell loop begin? Each shift permutes eight states and preserves the ensemble. Widen the window to read a local clock, then divide 24 bits between depth and time.",
+      "path": "layerless-timeless-finite-window-projection-sandbox/",
+      "thumbnail": "layerless-timeless-finite-window-projection-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.56",
+      "presets": [
+        "inductive-floor-vs-coinductive-klein-ouroboros",
+        "finite-bitwidth-caliper-and-residual-floor",
+        "page-wootters-timeless-crystal-vs-window-time",
+        "fixed-24bit-layer-depth-vs-time-horizon-balance",
+        "scale-gauge-shift-and-custom-seed-orbit-inspector"
+      ],
+      "preset_titles": {
+        "inductive-floor-vs-coinductive-klein-ouroboros": {
+          "zh": "塔有底，环有吗？",
+          "en": "Where does the loop start?"
+        },
+        "finite-bitwidth-caliper-and-residual-floor": {
+          "zh": "窗口下还剩多少？",
+          "en": "What falls below the floor?"
+        },
+        "page-wootters-timeless-crystal-vs-window-time": {
+          "zh": "静止中读出八拍",
+          "en": "Eight beats from a still set"
+        },
+        "fixed-24bit-layer-depth-vs-time-horizon-balance": {
+          "zh": "层深与时长如何分配？",
+          "en": "Depth or time?"
+        },
+        "scale-gauge-shift-and-custom-seed-orbit-inspector": {
+          "zh": "换种子，查周期",
+          "en": "Trace a different seed"
+        }
+      },
+      "tags": [
+        "余归纳",
+        "克莱因翻转",
+        "关系时间",
+        "有限窗口"
+      ],
+      "tags_en": [
+        "Coinduction",
+        "Klein flip",
+        "Relational time",
+        "Finite window"
+      ],
+      "theory": [
+        {
+          "label": "§38.56",
+          "label_en": "§38.56",
+          "href": "../zh/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html",
+          "href_en": "../en/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html"
+        },
+        {
+          "label": "A214",
+          "label_en": "A214",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
     },
     {
       "id": "formula42-bare-coproduct-and-staircase-sandbox",
@@ -18764,6 +19530,324 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox",
+      "code": "OMEGA//ENDOGENOUS-AI-42",
+      "title": "内生非浮点 AI 喉口 42 兰道尔学习",
+      "title_en": "Endogenous non-float AI throat 42 Landauer learning",
+      "summary": "检视 96 字节双层 6-LUT，比较冷环和全 1 环的学习轨迹。第 16 拍冷环 R₄₈ = 0x140CA，置位权重为 6（NUM）。参数静质量与兰道尔热耗散属于模型诠释（MODEL）。",
+      "summary_en": "Inspect a 96-byte two-layer 6-LUT and compare cold and all-ones rings. At tick 16 the cold ring stores R₄₈ = 0x140CA with Hamming weight 6 (NUM). Parameter rest mass and Landauer heat dissipation are model interpretations (MODEL).",
+      "path": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/",
+      "thumbnail": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.55",
+      "presets": [
+        "exogenous-float-vs-endogenous-throat42-rest-mass",
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76",
+        "subfractal-6lut-sequence-cortex-system1-vs-system2",
+        "thermal-death-radiation-bath-learning-blockade",
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector"
+      ],
+      "preset_titles": {
+        "exogenous-float-vs-endogenous-throat42-rest-mass": {"zh": "浮点外置与喉口参数静质量", "en": "Exogenous float vs throat rest mass"},
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76": {"zh": "十六拍可逆惊奇学习", "en": "Sixteen-tick reversible learning"},
+        "subfractal-6lut-sequence-cortex-system1-vs-system2": {"zh": "6-LUT 子喉口序列皮层", "en": "6-LUT subfractal cortex"},
+        "thermal-death-radiation-bath-learning-blockade": {"zh": "热寂辐射浴学习封锁", "en": "Thermal-death learning blockade"},
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector": {"zh": "非浮点三值同构检视", "en": "Non-float ternary isomorphism"}
+      },
+      "tags": ["非浮点", "主动推断", "兰道尔热", "6-LUT"],
+      "tags_en": ["Non-float", "Active inference", "Landauer heat", "6-LUT"],
+      "theory": [
+        {
+          "label": "§38.55",
+          "label_en": "§38.55",
+          "href": "../zh/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html",
+          "href_en": "../en/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html"
+        },
+        {
+          "label": "A213",
+          "label_en": "A213",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "punctured-3x21-wormhole42-polar-duality-sandbox",
+      "code": "OMEGA//WORMHOLE-42-POLAR",
+      "title": "42 号针孔与穿孔极坐标",
+      "title_en": "Pinhole 42 and punctured polar coordinates",
+      "summary": "固定 42 号点，将其余 63 个点排成 21 条射线。拼合九块椅形砖，再沿同一个孔深入下一层。",
+      "summary_en": "Keep site 42 fixed as 63 points line up on 21 rays. Fit nine chair pieces together and follow the same opening into the next cell.",
+      "path": "punctured-3x21-wormhole42-polar-duality-sandbox/",
+      "thumbnail": "punctured-3x21-wormhole42-polar-duality-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.50",
+      "presets": [
+        "cartesian-2x2cubed-to-polar-3x21-starburst",
+        "nine-chair7-luban-collar-and-aperture-squeeze",
+        "catalan-2cubed-plus-1-equals-3squared-matrix",
+        "recursive-42-wormhole-telescope-0x0aaa",
+        "dual-aperture-and-polar-representation-matrix"
+      ],
+      "preset_titles": {
+        "cartesian-2x2cubed-to-polar-3x21-starburst": {
+          "zh": "从方格到二十一条射线",
+          "en": "From a grid to 21 rays"
+        },
+        "nine-chair7-luban-collar-and-aperture-squeeze": {
+          "zh": "第九块椅形砖与针孔",
+          "en": "The ninth chair and the pinhole"
+        },
+        "catalan-2cubed-plus-1-equals-3squared-matrix": {
+          "zh": "九块椅形砖排成方阵",
+          "en": "Nine chairs form a square"
+        },
+        "recursive-42-wormhole-telescope-0x0aaa": {
+          "zh": "沿着 42 逐层深入",
+          "en": "Through 42 at every level"
+        },
+        "dual-aperture-and-polar-representation-matrix": {
+          "zh": "两种开口与两套坐标",
+          "en": "Two apertures and two coordinate systems"
+        }
+      },
+      "tags": [
+        "极坐标",
+        "射影几何",
+        "椅形砖",
+        "递归"
+      ],
+      "tags_en": [
+        "Polar coordinates",
+        "Projective geometry",
+        "Chair tiling",
+        "Recursion"
+      ],
+      "theory": [
+        {
+          "label": "§38.50",
+          "label_en": "§38.50",
+          "href": "../zh/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality",
+          "href_en": "../en/ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.html#sec-ch38-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality"
+        },
+        {
+          "label": "A205",
+          "label_en": "A205",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "minimal-circular-arc-body-holonomy-chair7-sandbox",
+      "code": "OMEGA//MINIMAL-ARC-BODY",
+      "title": "极小圆弧体、和乐与 Chair7",
+      "title_en": "The minimal circular-arc body, holonomy and Chair7",
+      "summary": "沿两条圆弧合成球面点，比较切向量与旋子的回归，再移去一个八分体，数出喉口的三条弧。",
+      "summary_en": "Construct a point with two arcs, compare vector and spinor returns, then remove one octant and count the three arcs around the opening.",
+      "path": "minimal-circular-arc-body-holonomy-chair7-sandbox/",
+      "thumbnail": "minimal-circular-arc-body-holonomy-chair7-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 29,
+      "section": "29.14",
+      "presets": [
+        "flat-cube-to-12arc-minimal-body-morph",
+        "two-arc-cayley-rational-sphere-cascade",
+        "octant-loop-90deg-vector-holonomy",
+        "spinor-quat-minus64-plus4096-double-cover",
+        "punctured-chair7-throat42-3plus9-split"
+      ],
+      "preset_titles": {
+        "flat-cube-to-12arc-minimal-body-morph": {
+          "zh": "立方体与十二弧",
+          "en": "Cube to sphere"
+        },
+        "two-arc-cayley-rational-sphere-cascade": {
+          "zh": "两弧合成",
+          "en": "Two Cayley arcs"
+        },
+        "octant-loop-90deg-vector-holonomy": {
+          "zh": "切向量和乐",
+          "en": "Vector holonomy"
+        },
+        "spinor-quat-minus64-plus4096-double-cover": {
+          "zh": "旋子双覆盖",
+          "en": "Spinor double cover"
+        },
+        "punctured-chair7-throat42-3plus9-split": {
+          "zh": "Chair7 喉口",
+          "en": "Chair7 throat"
+        }
+      },
+      "tags": [
+        "球面几何",
+        "和乐",
+        "旋子"
+      ],
+      "tags_en": [
+        "Spherical geometry",
+        "Holonomy",
+        "Spinors"
+      ],
+      "theory": [
+        {
+          "label": "§29.14",
+          "label_en": "§29.14",
+          "href": "../zh/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.html#sec-ch29-minimal-circular-arc-body-oksg-skeleton-holonomy-chair7",
+          "href_en": "../en/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.html#sec-ch29-minimal-circular-arc-body-oksg-skeleton-holonomy-chair7"
+        },
+        {
+          "label": "A208",
+          "label_en": "A208",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        }
+      ]
     }
   ]
 }

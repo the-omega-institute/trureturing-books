@@ -531,15 +531,15 @@ Reversal preserves duration. On the supported middle rows $d>0$ and the bias cha
 
 $$
 \begin{aligned}
-C_{\rm raw}
+C_{\mathrm{raw}}
  &=\bar\tau^{-1}\sum_q\mu(q)\int\sum_b d_b f_b\,\pi_q(du),\\
-C_{\star,\rm raw}
+C_{\star,\mathrm{raw}}
  &=\bar\tau^{-1}\sum_q\mu(q)\sum_b
    \left(\int d_b\,\pi_q(du)\right)\bar f_b(q),\\
-C_{\rm raw}-C_{\star,\rm raw}
+C_{\mathrm{raw}}-C_{\star,\mathrm{raw}}
  &=\bar\tau^{-1}\sum_q\mu(q)\sum_b\operatorname{Cov}_{\pi_q}(d_b,f_b).
 \end{aligned}
-\tag{20}
+\qquad\text{(20)}
 $$
 
 This is the [H.7.4 covariance](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-clock), with bounded summands after summing over the eight triples. It vanishes at zero product. At finite positive product (20) specifies the contrast without inferring a sign from (16). The pointwise test (19) transfers (20) directly.

@@ -571,7 +571,7 @@ $$
 
 ### 固定源价格下的非受限逆界
 
-在停止根保真度证明的每个继续步骤上保留源类型标记。若 $c_{r,o}$ 为源 $r$ 的条件期望计数，则末端亏损由 $\sum_r(1-|\langle\psi_{r,o},\psi_{r,o'}\rangle|)\sqrt{c_{r,o}c_{r,o'}}$ 控制，这是先对每种类型的步骤求和再使用 Cauchy–Schwarz。对固定正或负壳 $a\le h|\gamma|\le d$，同号的两个高度 $x,y$ 满足 $|\theta_x-\theta_y|\le h^2|x-y|/a^2$。故对每个固定 $\rho>0$ 及充分小的 $h$，时钟和 Cayley 的重叠亏损分别由 $h^2(x-y)^2/8$ 与 $\rho h^2(x-y)^2/8$ 控制。跨类型使用 Cauchy–Schwarz 即给出同单时钟逆界相同的中心数值分数界，此处条件成本为 $c_{\rm clock,o}+\rho c_{\rm Cayley,o}$。
+在停止根保真度证明的每个继续步骤上保留源类型标记。若 $c_{r,o}$ 为源 $r$ 的条件期望计数，则末端亏损由 $\sum_r(1-|\langle\psi_{r,o},\psi_{r,o'}\rangle|)\sqrt{c_{r,o}c_{r,o'}}$ 控制，这是先对每种类型的步骤求和再使用 Cauchy–Schwarz。对固定正或负壳 $a\le h|\gamma|\le d$，同号的两个高度 $x,y$ 满足 $|\theta_x-\theta_y|\le h^2|x-y|/a^2$。故对每个固定 $\rho>0$ 及充分小的 $h$，时钟和 Cayley 的重叠亏损分别由 $h^2(x-y)^2/8$ 与 $\rho h^2(x-y)^2/8$ 控制。跨类型使用 Cauchy–Schwarz 即给出同单时钟逆界相同的中心数值分数界，此处条件成本为 $c_{\mathrm{clock,o}}+\rho c_{\mathrm{Cayley,o}}$。
 
 在该壳上，由有限余弦公式及 $\theta'(\gamma)=-1/(\gamma^2+1/4)$，有 $a_n=c_n+O(h^2)$ 与 $a_n'=O(h^3)$。$a_ng_h$ 的导数以前述 $g_h$ 的主导导数乘 $c_n$，加上均匀低阶项。因此对实际正负零点使用同一互不相交配对及 Riemann 和论证，得到下界常数 $4A^2c_n^2s^2/\pi^2$。与嵌套分数结合即证明所列双边界。超出指定组合类的精确最优前导常数仍待确定。
 

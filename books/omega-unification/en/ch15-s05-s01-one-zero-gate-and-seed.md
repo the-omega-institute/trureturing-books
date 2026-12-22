@@ -580,8 +580,8 @@ Here $q\ge2$ means that at least one flip or erasure is allowed; the actual numb
 
 $$
 \begin{aligned}
-R_{\rm alt}(C;e,f)&=\left\lceil\frac{(k+1)(2e+f+1)}2\right\rceil,\\
-R_{\rm adapt,alt}(C;0,f)&=\left\lceil\log_2(k+1)\right\rceil+f.
+R_{\mathrm{alt}}(C;e,f)&=\left\lceil\frac{(k+1)(2e+f+1)}2\right\rceil,\\
+R_{\mathrm{adapt,alt}}(C;0,f)&=\left\lceil\log_2(k+1)\right\rceil+f.
 \end{aligned}
 $$
 
@@ -807,7 +807,7 @@ where every nonempty proper union $U$ of blocks must still have nonconvex $\part
 In fact, for alternating two-axis labels with arbitrary holds the noiseless fixed budget is
 
 $$
-\boxed{R_{\rm mid,alt}(C;0,0)=
+\boxed{R_{\mathrm{mid,alt}}(C;0,0)=
 \begin{cases}
 3,&k=3,\ L_2\text{ even},\\
 \lceil(k+1)/2\rceil,&\text{all other nonempty cases}.
@@ -822,7 +822,7 @@ First let $N=2s$, placing the larger palette block at positions $0,\ldots,M-1$, 
 
 For odd $N\ge7$, delete an endpoint of a largest palette block, apply the even matching to the remaining circle, and reconnect the deleted vertex to an old vertex of a different color. Every arc cut restricts to a nontrivial arc cut of the old circle or has a side consisting just of the new vertex. The old matching detects the former and the new edge detects the latter, using $\lceil N/2\rceil$ reads. For $N=3$, use a two-edge spanning tree. For $N=5$ with palette sizes $3,2$, the same deletion reduces to the balanced four-vertex case. For sizes $4,1$, place the alternating four-vertex block at $0,1,2,3$ and use $(0,3),(1,2),(2,4)$. All are permitted; their components are $\{0,3\}$ and $\{1,2,4\}$, neither an arc, so no arc cut is missed. This covers every odd boundary and attains the singleton degree bound outside the exception.
 
-For adaptive queries with marked erasures only, each preceding one-increment comparison still has nonidentity relative class and is available as a midpoint read. The same threshold binary search and the adversary erasing the first $f$ answers give $R_{\rm mid,adapt,alt}(C;0,f)=\lceil\log_2(k+1)\rceil+f$.
+For adaptive queries with marked erasures only, each preceding one-increment comparison still has nonidentity relative class and is available as a midpoint read. The same threshold binary search and the adversary erasing the first $f$ answers give $R_{\mathrm{mid,adapt,alt}}(C;0,f)=\lceil\log_2(k+1)\rceil+f$.
 
 ### The exact factor of two for a TFT ordered target
 
