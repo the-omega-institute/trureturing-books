@@ -873,3 +873,96 @@ $$
 =\frac{1}{32c^4}+\frac{5}{64c^5}+O(c^{-6}).
 $$
 Here $M_1(c)=1/2+1/(4c)+O(c^{-2})$ follows from $E(M,c)=M^2/c+O(c^{-3})$. Substituting $b_1=M_1(c)/c+O(c^{-3})$ and $\partial_MG_1=\sqrt{2M}-2b$ gives the second equality.
+
+### The exact limiting variational problem at a fixed grid ratio {#ou-rh-waist-one-join-mesh-variational}
+
+Fix $c>0$. Over finite grids of cells of length $c$, take nonnegative $1$-Lipschitz functions $p,q$ with free outer endpoint values, equal mass on every cell, and at least one whole cell on which both vanish. Require
+$$
+\int(p^2-q^2)\,dt\ge\frac13.
+$$
+Write $\mathcal M(c)$ for the infimum of their common total mass. Then the least physical cap with exact sampled clocks on the three routes satisfies
+$$
+\lim_{\mathrm{span}\to0,\ \ell/t_0\to c}\frac{T(V_\ell-v)}{2m_0}=\mathcal M(c).
+$$
+For fixed $c$, mass within $\varepsilon$ of the infimum is attainable with $O_c(\varepsilon^{-6})$ cells as $\varepsilon\downarrow0$. The function $\mathcal M(c)$ is locally Hölder continuous with exponent $2/3$.
+
+#### Finite controls and strict energy margin
+
+An extra cell can add arbitrarily small positive energy at vanishing mass cost. Take a triangle of height $h$ and slopes $+1,-1$ for $p$, and a triangle of height $h/2$ and slopes $+1/4,-1/4$ for $q$. Both have zero endpoint values when placed inside a cell of length $c>4h$. Both masses are $h^2$ and their squared-integral difference is $h^3/3$. Repeating these cells shows $\mathcal M(c)<\infty$ and gives a uniform mass bound on compact intervals of positive $c$. A single additional small triangle pair makes the energy requirement strict at arbitrarily small mass cost. Inserting a further zero cell preserves the required vacant cell.
+
+A finite pair with strict energy margin lifts to exact physical clocks and both single lengths by the cellwise corrections above. Insert enough zero cells in the vacant cell to obtain the physical grid length. The first and last boundary profiles retain their positions. Dilation to the actual cell ratio and arbitrarily small positive and slope margins preserve the strict energy advantage. Thus the upper limit of the physical cap is at most $\mathcal M(c)$.
+
+#### Truncating controls while preserving each retained cell mass
+
+Consider normalized physical schedules along a sequence attaining the lower limit. Their masses are bounded by the upper construction. For the shortest single and the double, the summable clock expansion of the preceding section gives cell mass mismatch $o(1)$ in $\ell^1$ and total quadratic advantage $1/3+o(1)$. Dilation from the actual normalized cell length to $c$ and, if needed, scaling the amplitudes by a factor tending to one give slope bound one and preserve these limits.
+
+Fix $0<\eta<c$ small and set $\zeta=\eta^2$ with $3\zeta<c$. Mark a cell at threshold $s$ if the supremum of at least one of its two defects exceeds $s$. When $s\le c$, such a cell contains a segment of length $s/2$ on which a defect is at least $s/2$. With both total masses bounded by a constant $M$, the number of marked cells is at most $8M/s^2$. Keep the maximal consecutive runs of cells marked at threshold $\zeta$ that contain a cell marked at threshold $\eta$. There are $O(M/\eta^2)$ such runs and $O(M/\zeta^2)$ retained cells. On discarded cells both defects are at most $\eta$, so the absolute squared-integral difference discarded is at most $2M\eta$.
+
+At any cut between a retained run and a discarded cell, the two boundary values $u,v$ lie in $[0,\zeta]$ by continuity. Attach one repair cell of length $c$ toward the discarded side. Inside it, let the defects descend from $u,v$ to zero at unit slope. Their masses are $u^2/2,v^2/2$. Add a triangle of slopes $+1,-1$ to the profile with smaller mass once its descent is complete, with area $|u^2-v^2|/2$. The two descending pieces and the extra triangle fit, because the triangle has width at most $\sqrt2\zeta$ and can start at distance at most $\zeta$ from the cut. The repair cell has equal masses and zero values at its far endpoint. Its added mass is $O(\zeta^2)$ and its energy difference has size $O(\zeta^3)$. Reflect this construction at a left cut. Free endpoints of the physical grid retain their values.
+
+Place the repaired runs together, with zero cells between them and a vacant cell in the grid. Preserve a retained initial run at the left endpoint and a retained final run at the right endpoint. The new profiles have total mass at most their original mass plus $O(M\zeta^2/\eta^2)$ and energy difference at least their original difference minus $O(M\eta+M\zeta^3/\eta^2)$. The number of cells is bounded by $O(M/\zeta^2)$ independently of the shrinking span. Pass to a subsequence of fixed finite grid length, adding zero cells if needed. The functions converge uniformly along a further subsequence by the common Lipschitz and height bounds. The mismatch on retained cells tends to zero, and the repairs agree in mass exactly. The limiting profiles therefore have exact cell mass equality and quadratic advantage at least $1/3-O(M\eta)$.
+
+Use an extra triangle pair to restore the energy threshold at mass cost $O((M\eta)^{2/3})$. Letting $\eta\downarrow0$ proves $\mathcal M(c)$ is no greater than the physical lower limit. This supplies the matching bound. Applying the same truncation directly to exact finite near-minimizers eliminates the compactness step and proves the stated size bound. For bounded $M$ the mass excess is $O_c(\eta^{2/3})$ and the cell count is $O_c(\eta^{-4})$.
+
+Finally, for $c'=\lambda c$ close to $c$, dilate time by $\lambda$ and multiply both amplitudes by $\min(1,\lambda)$. The new pair has slope bound one and exact cell mass equality. Its mass changes by $O(|c'-c|)$ and the energy shortfall below $1/3$, if any, is $O(|c'-c|)$. Repair that shortfall with a triangle pair of mass $O(|c'-c|^{2/3})$. The argument in both directions gives local Hölder continuity.
+
+For every positive integer $k$, $\mathcal M(kc)\le\mathcal M(c)$. Insert a stretch of zero cells long enough to make the fine-grid count a multiple of $k$ and to contain an entire group of $k$ consecutive cells in the grouping from the left endpoint. The grouped masses still agree, and both total mass and energy remain the same.
+
+#### The size of the fine-grid correction
+
+As $c\downarrow0$, the limiting value satisfies
+$$
+\frac{3}{2c}+\frac{c^2}{1944}\ \le\ \mathcal M(c)\
+\le\ \frac{3}{2c}
++\frac4{81}\left(\frac56-\frac1{3\sqrt2}\right)c^2+O(c^5).
+$$
+In particular the finite-grid correction above the leading fine-grid value has order $c^2$.
+
+Divide both time and deficit by $c$. The grid now has unit cells, common total mass $B=\mathcal M(c)/c^2$ at the infimum and required energy $D=1/(3c^3)$. Let $d=2/9$. For a cell of common mass $r$ define its loss as $dr-\int(p^2-q^2)$ in these units. The sharp cell variance estimate bounds this below by
+$$
+\operatorname{Var}(q)+
+\begin{cases}
+r(\sqrt r-\sqrt d)^2,&0\le r\le1/2,\\
+dr-1/12,&r\ge1/2.
+\end{cases}
+$$
+All cell losses are nonnegative. A cell with mass in $[d/4,3d/4]$ contributes loss at least $d^2/256$, using $\sqrt3/2<7/8$. If all masses are at most $d/4$, then the variance bound gives total energy at most $3dB/4$, so the total loss is at least $D/4$. Otherwise, in the absence of an intermediate mass, there are adjacent cells whose masses differ by at least $d/2$. This follows by passing from an active cell to a vacant one. In a unit cell whose endpoint value differs from its mean by $e$, the Lipschitz bound gives variance at least $\int_0^e(e-t)^2\,dt=e^3/3$, since $e\le1$. At the shared endpoint the two deviations sum to at least $d/2$. Their variances consequently sum to at least $d^3/96=1/8748$. For $D\ge1$ all three cases give total loss at least $1/8748$. Hence $B\ge D/d+1/1944$.
+
+For the upper bound take an odd number $N$ of active cells. Put the double at constant defect $r$ on those cells. The single alternates endpoint triangles of height $\sqrt{2r}$, so its last value is zero. The gain on each active cell is $g(r)=(2r)^{3/2}/3-r^2$. In the next cell let the double descend from $r$ to zero at unit slope. The single there takes an interior triangle of height $r/\sqrt2$ and slopes $+1,-1$. Both masses in that cell are $r^2/2$, and its energy gain is $-Kr^3$, where $K=(1-1/\sqrt2)/3$. Appending a zero cell makes the pair admissible.
+
+Choose $N$ to be the nearest odd integer to $(D+Kd^3)/g(d)$. Since $g(d)=d^2$ and $g'(d)=d$, one can solve $Ng(r)-Kr^3=D$ with $r=d+O(D^{-1})$ for large $D$. All profiles then fit in their cells. The excess mass above $D/d$ is
+$$
+N\bigl(r-g(r)/d\bigr)+r^2/2+Kr^3/d
+=d^2(1/2+K)+O(D^{-1}).
+$$
+The first term is $O(D^{-1})$ since $r-g(r)/d$ vanishes to second order at $d$. Multiplying by $c^2$ gives the asserted upper bound.
+
+#### A certified finite-dimensional approximation
+
+At fixed $c$ the infimum can be approximated by a finite quadratic optimization over piecewise-linear profiles. Start with the $N=O_c(\varepsilon^{-6})$ cells from the truncation bound. In each cell linearly interpolate on a uniform mesh of spacing $h=c/K$, with even $K$. The interpolation has slope bound one and uniform error at most $h$. Multiply both interpolants by $1-8h/c$ for sufficiently small $h$. Their mass difference in a cell has magnitude at most $2ch$. Add to the smaller-mass interpolant an appropriate multiple of the tent $\min(t,c-t)$ in local cell coordinates. This tent has integral $c^2/4$, so its coefficient is at most $8h/c$. The correction preserves nonnegativity, matches each cell mass, and keeps slope at most one. It vanishes at cell boundaries and leaves the common zero cell vacant. The midpoint is a mesh node.
+
+For uniformly bounded total mass, all heights are bounded in terms of $c$. These operations change mass and energy by at most $C_cNh$. An energy shortfall can be filled with the same two triangles used above, with height rounded up to a multiple of $h$ so all breakpoints are mesh nodes. This adds mass at most $C_c((Nh)^{2/3}+h^2)$ and uses at most one extra cell. Append a zero cell if necessary. Taking $h$ sufficiently small compared with $\varepsilon^{3/2}/N$ gives total mass error at most $\varepsilon$.
+
+At fixed mesh size and cell count, the nodal heights satisfy linear nonnegativity, Lipschitz, and trapezoidal mass-matching constraints. The energy condition is quadratic because on a mesh interval with endpoint values $u,v$, the squared integral is $h(u^2+uv+v^2)/3$. The required vacant cell is a finite choice of linear zero constraints. The objective is the linear total mass. For algebraic $c$ and tolerance, real polynomial optimization over these finitely many cases therefore gives a certified interval for $\mathcal M(c)$ of prescribed width.
+
+#### An explicit enclosure at ratio two
+
+The normalized cap mass satisfies $0.77557\le\mathcal M(2)<0.776228$. For the lower bound it suffices to exclude mass $M=77557/100000$. A smaller feasible mass could be increased to $M$ by inserting a cell with the same interior triangle on both routes into a common zero stretch and retaining a vacant cell. Let $x$ be the largest cell mass, $R=M-x$, $A(r)=(2r)^{3/2}/3$ and $g(r)=A(r)-r^2/2$. The endpoint-triangle and Cauchy–Schwarz bounds give a gain at most $g(r)$ per cell. Since $g(r)/r$ is increasing up to $M$, the total gain at $R\ge1/5$ is bounded by $Mg(M-1/5)/(M-1/5)<1/3$.
+
+Reflect so that the largest cell has a right neighbor. If the double's value at the join is $u$, the neighbor's defect dominates $(u-s)_+$ in its local coordinate $s$. Since $M<1$, this gives $u^2/2\le R$ and a compulsory neighboring energy of at least $u^3/3$. Let $Q(x,u)$ be the relaxed minimum double energy for mass $x$ in the largest cell under the ceiling $u+2-t$. It equals $x^2/2$ for $u\ge x/2$. Otherwise the minimizer is the clipped constant $\min(b,u+2-t)$, with
+$$
+x=2b-(b-u)^2/2,\qquad
+b=2+u-\sqrt{4+4u-2x},\qquad
+Q(x,u)=b^2(2+u)-2b^3/3-u^3/3.
+$$
+This profile minimizes $z^2-2bz$ pointwise under the ceiling. Write $H(x,u)=Q(x,u)+u^3/3$. For $0\le u<x/2$ its $u$ derivative is $u^2-(b-u)^2=b(2u-b)$, using the mass constraint. The level $b$ decreases with $u$, so the minimum is at $u_0(x)=4-\sqrt{16-2x}$, where $b=2u_0$. For $u\ge x/2$ the function is increasing. Consequently
+$$
+L(x,U):=\min_{0\le u\le U}H(x,u)=H(x,\min(U,u_0(x))).
+$$
+This is increasing in $x$ because $Q$ increases with mass at fixed $u$. It is decreasing in $U$ because the minimization interval grows. Summing the single's bounds $A(r)$, using $\sum_{j\ne j_{\max}}r_j^{3/2}\le R^{3/2}$, and subtracting the compulsory double energy bounds the gain on $R\in[l,h]$ by
+$$
+A(M-l)+A(h)-L(M-h,\sqrt{2h}).
+$$
+The exact replay covers $[0,1/5]$ by $635$ rational intervals and bounds every displayed upper bound strictly below $1/3$. For a square root of a rational $z\ge0$ it uses endpoints $k/S,(k+1)/S$ with $S=2^{100}$ and $k=\operatorname{isqrt}(\lfloor z S^2\rfloor)$. At the minimizing $u$ the replay encloses $u$ and $b$ in rational intervals $[u_-,u_+]$ and $[b_-,b_+]$ and uses $b_-^2(2+u_-)-2b_+^3/3$ as a lower bound on $L$.
+
+For the upper bound, use the two-cell profiles at $M=194057/250000$ and $u=281/2000$. The replay gives $G_2(M,2,u)-1/3>1.58\cdot10^{-7}$. The strict margin and continuity allow a slightly smaller mass. The exact sampled-clock lifting above applies with that margin and preserves the two single lengths and the common double length and cap in the shrinking-span limit.
