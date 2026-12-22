@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0c34a3693049a7bb4e7698c9404717e35b17d4f9",
-  "pinned_at": "2026-12-22T12:21:16Z",
+  "commit": "514036945227c1b68e5d0fa8bb4af423486b04af",
+  "pinned_at": "2026-12-22T13:33:45Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21614,11 +21614,24 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureRate.quadratic_cutoff_boundary_curvature_power": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureRate",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_curvature_power",
+      "kind": "theorem",
+      "statement_id": "sha256:d4a3bb8702fdd21e1d6ed8d1ff290f239e4f9ad04758e80f15aa4ef0eed7fde0",
+      "line": 363,
+      "signature": "theorem quadratic_cutoff_boundary_curvature_power {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) (hcL : 0 < cL) (hcR : 0 < cR) (leftRate : Tendsto (fun t : ℝ => f (-1 + t) / t ^ (pL - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (rightRate : Tendsto (fun t : ℝ => f (r + t) / t ^ (pR - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cR)) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffPowerRemainder.quadratic_cutoff_boundary_power_remainder": {
       "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffPowerRemainder",
       "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_power_remainder",
       "kind": "theorem",
-      "statement_id": "sha256:6f1f59b14ec5dac828f9537682fad3676f5ca7c32f9ffe072825cd07b084e50c",
+      "statement_id": "sha256:165826df3c81a6b193c092be1b7f6c681435f3e1ab002ef7faa2639852e2d387",
       "line": 396,
       "signature": "theorem quadratic_cutoff_boundary_power_remainder {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) (hpL : 1 ≤ pL) (hpR : 1 ≤ pR) (hcL : 0 < cL) (hcR : 0 < cR) (leftRate : Tendsto (fun t : ℝ => f (-1 + t) / t ^ (pL - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (rightRate : Tendsto (fun t : ℝ => f (r + t) / t ^ (pR - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cR)) : let b",
       "axioms": [
