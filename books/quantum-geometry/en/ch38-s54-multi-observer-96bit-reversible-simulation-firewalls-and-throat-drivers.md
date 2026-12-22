@@ -56,6 +56,10 @@ Restricting each observer's control port to $\Delta^{(i)} \in \{0,\dots,63\}$ do
 
    Starting from vacuum $H_{\mathrm{vac}} = (0,0,42)$ at $E = 0$, sweeping all `64` choices of $\Delta \in \{0,\dots,63\}$ maps Tick-`1` public position to the single outcome $n'_3 = \mathbf{0}$ (`64 -> 1` gauge invisibility), forbidding instantaneous zero-tick spatial teleportation!
 
+::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="four-kernel-firewalls-and-anti-teleport-guard" height="500"}
+Four physical firewalls and signal-contact test: step along the timeline to inspect zero free historical bits and the 64-to-1 first-tick public collapse on stage while concurrent impulses from two vertices remain causally blind on the second tick and deflect only when their discrete light cones meet on the third tick (with manual write-attempt stress controls in the full laboratory).
+:::
+
 2. **Firewall III -- Sub-Horizon Privacy Isolation, Five-Tick Light-Cone Wavefront, and Irreducible Collision of the "Other" (`NUM` + `MODEL`)**:
    Because $E_i(W)$ reads only public `3-bit` positions $n_{3,j}$ and never inspects neighbors' private `6-bit` registers $u_{6,j}$, internal sub-horizon preparation remains strictly private until projected into spatial motion. Define the public displacement bitmask $\mu(W) := \sum_{i=0}^{7}\mathbf{1}_{n_{3,i}\neq 0}\,2^i \in \{0,\dots,255\}$. Starting from uniform vacuum $W^{(0)} = (H_{\mathrm{vac}},\dots,H_{\mathrm{vac}})$ and injecting a single private gauge impulse $\Delta^{(0)} = \mathbf{22}$ at Node `0` (Observer A) on Tick `1` (`0` on all other nodes and on Ticks `2..5`), five exact ticks trace out the discrete cubic light cone (`NUM`):
 
@@ -80,6 +84,10 @@ Restricting each observer's control port to $\Delta^{(i)} \in \{0,\dots,63\}$ do
 
    At Tick `2`, Observer A's trajectory is completely blind to whether Observer B acted; at light-cone contact on Tick `3`, B's wave enters through $\sigma_{XY}(1) = 2$ as an unprogrammable deflection on Node `0` -- witnessing the **irreducible physical presence of the "Other"** inside a shared reversible world (`NUM` + `MODEL`)!
 
+::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="dual-observer-96bit-lightcone-and-rewind" height="500"}
+Dual-observer five-tick light cone and lossless step-by-step rewind: a single private impulse at vertex zero propagates from uniform vacuum across Manhattan shells to reach antipodal vertex seven on the fifth tick, and reconstructing pre-step fields from each cell's archived historical slot rewinds the entire trajectory back to vacuum without loss.
+:::
+
 3. **Firewall IV -- Initial-Vacuum Zero-Field Minimum-Tax Target Inverse Compilation and Emergent Kinematic Flip-Bandwidth Dilation (`NUM` + `MODEL`)**:
    As an **exact initial-vacuum zero-field result**, starting from $H_{\mathrm{vac}} = (0,0,42) = 2688$ with $E_t = E_{t+1} = 0$ and evaluating the two-tick target octant $n''_3(\Delta) \in \{0,\dots,7\}$ (injecting $\Delta$ on Tick `1` and `0` on Tick `2`), exhaustive enumeration over all `64` codes proves that every spatial octant $q \in \{0,\dots,7\}$ admits **exactly `8` valid `6-bit` gauge codes** (`8 × 8 = 64` uniform fibers), and the minimum internal Hamming bit-flip tax $\tau_{\min}(q)$ **equals the exact Manhattan axis count $\operatorname{wt}_{\mathrm{H}}(q)$** (whereas on general non-vacuum states $H$, fiber multiplicities and minimum taxes depend on $H$: e.g., at $H = 64 = (0,0,1)$ with zero field, target $q = 7$ admits `12` valid commands and is already reached at tax `0` by $\Delta = 0$, while $\Delta = 42$ lands on $q = 4$):
 
@@ -95,6 +103,10 @@ Restricting each observer's control port to $\Delta^{(i)} \in \{0,\dots,63\}$ do
    From initial vacuum $H_{\mathrm{vac}} = 2688$ ($E_t = E_{t+1} = 0$), resting at $q = 0$ costs `0` flips ($\Delta = 0$); stepping along one axis $+X$ ($q = 1$) costs at least `1` flip (e.g., $\Delta = 2$); stepping across a `2`-axis face diagonal ($q = 3$) costs at least `2` flips (e.g., $\Delta = 10$); and leaping across the `3`-axis body diagonal $q = 7 = (1,1,1)$ admits **one and only one weight-`3` optimal code among all `8` valid codes, namely wormhole pivot $\Delta^*(7) = \mathbf{42} = \mathtt{101010}_2$** (the remaining `7` redundant gauge codes cost `4..6` flips, `NUM`)!
 
    On this initial-vacuum zero-field baseline, each target octant's `8`-code gauge fiber splits cleanly into minimal-bandwidth geodesic commands versus excited internal nullspace modes burning extra sub-horizon flips: under finite local flip bandwidth $B = 12$, increasing spatial stride from vacuum across `0, 1, 2, 3` axes throttles internal proper-time refresh rate $\nu_{\mathrm{prop}}$ down the staircase **`12 -> 6 -> 4 -> 3`** (`4 : 1` dilation at body-diagonal speed) -- kinematic time dilation emerges directly from spatial stride consuming finite bit-flip bandwidth (`MODEL`)!
+
+::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="intent-compiler-kinematic-bandwidth-dilation" height="500"}
+Directional intent compilation and kinematic bandwidth dilation: step along the timeline across two-tick target spatial octants from initial vacuum at zero external field (or pick any target octant directly in the full laboratory) to isolate eight uniform gauge codes per octant with body-diagonal motion uniquely selecting three-flip minimal code forty-two and proper-time rate stepping down 12 -> 6 -> 4 -> 3.
+:::
 
 ---
 
@@ -120,6 +132,10 @@ $$
 
 Notice the exact **upper-triangular bijectivity** of Eq. (38.54.7): from $(H'_{\mathrm{macro}}, H'_{\mathrm{sub}})$, one reads $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ directly out of $H'_{\mathrm{sub}}$ to invert the macro step first (recovering $H_{\mathrm{macro}}$ and its archived $n_{3,\mathrm{macro}} = p'_{3,\mathrm{macro}}$), and then inverts both child steps under $n_{3,\mathrm{macro}}$ to recover $H_{\mathrm{sub}}$ losslessly across all $2^{24}$ pairs (`NUM`)!
 
+::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="pluggable-throat-driver-hotswap-24bit" height="500"}
+Comparing and hot-swapping the three six-bit throat drivers: without altering exterior lattice physics, the timeline steps sequentially across raw six-bit external switching, state-dependent feasible-fiber minimum-tax intent compilation, and the endogenous double-frequency twenty-four-bit parent-child reversible loop on the same port (with interactive driver hot-swap buttons in the full laboratory).
+:::
+
 Tested on stationary vacuum macro cell `2688` paired with active child seed `1361` at $E_{\mathrm{macro}} = 0$, $\Omega_0^{-1}(\Omega_0(2688, 1361)) = (2688, 1361)$ holds bit-for-bit while two autonomous coupled steps generate nonzero macroscopic displacement $n''_{3,\mathrm{macro}} \neq 0$ with zero external input (`NUM`). The four-column table below compares all three throat-port regimes:
 
 | Throat-Port Regime | Source of `6-Bit` Command $\Delta^{(i)}$ | Bit Width & Reversibility (`NUM`) | Physical & Simulation Role (`MODEL`) |
@@ -127,6 +143,10 @@ Tested on stationary vacuum macro cell `2688` paired with active child seed `136
 | **Regime I · External Raw `6-Bit` Switch** | Directly supplied external code $\Delta^{(i)} \in \{0,\dots,63\}$ | `12 bits`/cell (`96 bits`/world); exact global bijection $\Psi_{\mathbf{c}}^{-1}\circ\Psi_{\mathbf{c}}=\mathrm{id}$ given $\mathbf{c}$ | Kernel firewall stress testing, redundant gauge-heat auditing, & light-cone impulse calibration |
 | **Regime II · Feasible-Fiber Min-Tax** | Enumerates $\mathcal{F}(H,E_t,E_{t+1};q)$ & picks min-weight $\Delta\in\mathcal{F}$ when non-empty | `12 bits`/cell (`96 bits`/world); initial vacuum $H_{\mathrm{vac}}=2688$ ($E_t=E_{t+1}=0$) gives `8` codes/octant & unique $\Delta^*(7)=42$ ($H$-dependent generally) | Avatar / high-level intent port stripping redundant feasible-fiber gauge tax & exposing kinematic dilation |
 | **Regime III · Endogenous Sub-Cell Loop** | Zero external input: `2x` child cycle emits $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ | `24 bits`/node (`192 bits`/world); exact triangular bijection $\Omega^{-1}\circ\Omega=\mathrm{id}$ | Closed fractal agency prototype aligning port truncation with deep-nesting command emission |
+
+::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="arbitrary-96bit-multi-agent-time-reversal-lab" height="500"}
+Ninety-six-bit eight-node concurrent evolution and global time-reversal bench: follow the timeline forward as concurrent multi-tick private controls across all eight vertices mix public displacements through non-commutative three-axis permutations and then step backward to restore all ninety-six bits bit-for-bit (with custom eight-node control editing in the full laboratory).
+:::
 
 ---
 
@@ -193,3 +213,9 @@ We have now demonstrated that exposing each observer cell's `6-bit` throat port 
 - **The ultimate synthesis awaits**: what happens when we connect that `6-bit` throat port to a deterministic large language model or non-floating-point artificial intelligence whose weights, multi-layer reasoning, and learning live **completely endogenously** inside throat `42`?
 
 Carrying this question straight to the intersection of reversible physics and artificial intelligence, ahead of the coinductive ontological synthesis of [§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md), we step next into endogenous agency -- **[§38.55 Completely Endogenous Non-Float Intelligence Inside Throat 42: Logic-Gate and 6-LUT Sub-Fractal Cortex, Parameter Rest Mass, System-2 Dilation, and Reversible Landauer Surprise Learning](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md)**!
+
+<a id="multi-observer-96-full-lab"></a>
+
+::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" height="620"}
+Complete multi-observer ninety-six-bit reversible lattice laboratory: interactively explore the eight-vertex cubic arena, four kernel physical firewalls, five-tick causal light-cone propagation, minimum-tax kinematic clock dilation, three pluggable six-bit throat-driving regimes, and exact step-by-step global time reversal.
+:::

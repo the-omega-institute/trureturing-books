@@ -19052,6 +19052,76 @@
       "lean": []
     },
     {
+      "id": "multi-observer-96bit-throat-driver-simulation-sandbox",
+      "code": "OMEGA//MULTI-OBSERVER-96",
+      "title": "八节点可逆宇宙与喉口驱动",
+      "title_en": "Eight reversible cells and their throat drivers",
+      "summary": "从 0 号节点发出脉冲，看它何时传到对角。比较两位观察者的影响，寻找翻转最少的方向码，切换喉口驱动，再倒推八个节点的全部 96 位。",
+      "summary_en": "Send a pulse across a cube. Compare two observers, find the cheapest code for each direction, switch throat drivers and recover all 96 bits by running the cube backward.",
+      "path": "multi-observer-96bit-throat-driver-simulation-sandbox/",
+      "thumbnail": "multi-observer-96bit-throat-driver-simulation-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.54",
+      "presets": [
+        "dual-observer-96bit-lightcone-and-rewind",
+        "four-kernel-firewalls-and-anti-teleport-guard",
+        "intent-compiler-kinematic-bandwidth-dilation",
+        "pluggable-throat-driver-hotswap-24bit",
+        "arbitrary-96bit-multi-agent-time-reversal-lab"
+      ],
+      "preset_titles": {
+        "dual-observer-96bit-lightcone-and-rewind": {
+          "zh": "沿光锥倒带",
+          "en": "Rewind the light cone"
+        },
+        "four-kernel-firewalls-and-anti-teleport-guard": {
+          "zh": "两束信号何时相遇",
+          "en": "When signals meet"
+        },
+        "intent-compiler-kinematic-bandwidth-dilation": {
+          "zh": "方向与时钟",
+          "en": "Direction and clock rate"
+        },
+        "pluggable-throat-driver-hotswap-24bit": {
+          "zh": "热切换喉口驱动",
+          "en": "Switch throat drivers"
+        },
+        "arbitrary-96bit-multi-agent-time-reversal-lab": {
+          "zh": "八节点逆演",
+          "en": "Reverse all eight nodes"
+        }
+      },
+      "tags": [
+        "光锥",
+        "可逆计算",
+        "喉口驱动",
+        "固有时"
+      ],
+      "tags_en": [
+        "Light cone",
+        "Reversible computing",
+        "Throat drivers",
+        "Proper time"
+      ],
+      "theory": [
+        {
+          "label": "§38.54",
+          "label_en": "§38.54",
+          "href": "../zh/ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.html",
+          "href_en": "../en/ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.html"
+        },
+        {
+          "label": "A212",
+          "label_en": "A212",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "layerless-timeless-finite-window-projection-sandbox",
       "code": "OMEGA//FINITE-WINDOW-24",
       "title": "有限窗口里的层与时间",
