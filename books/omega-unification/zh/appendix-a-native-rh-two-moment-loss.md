@@ -340,6 +340,23 @@ $$
 
 取 $r=0$，密度 $f(x)=x^2$ 给出 $p_L=1$、$p_R=3$，首项修正为 $\varepsilon^4/12$。在 $[-1,1]$ 上取 $f(x)=(1+x)|x|$，则 $p_L=p_R=2$、$c_L=c_R=1$，首项修正为 $\varepsilon^3/24$。任一截点正右侧若有一段零密度区间，该侧就没有正的幂律系数。
 
+### 双尾一侧的首项曲率修正
+
+右侧二次式 $Q$ 的曲率为 $B/2$。双尾一侧的曲率还取决于移动截点处的密度。在同一组正的单侧密度极限下，所有充分接近且小于 $b_*$ 的斜率处都存在通常意义下的二阶导数。记 $A=\left(\sum_{i\in\{L,R\}:\,p_i=p} A_i^{-1/p}\right)^{-p}$ 为前文的共同转移质量系数，则
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H''(b_*-\varepsilon)-B/2}{\varepsilon^{p-1}}
+=(r+1)pA.
+$$
+
+[首项曲率修正的 Lean 证明](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureRate.quadratic_cutoff_boundary_curvature_power)
+
+密度极限本身推出 $p_L,p_R\ge1$。若 $p_i<1$，除以 $t^{p_i-1}$ 相当于将有界密度乘以 $t$ 的正次幂，所得极限为零。
+
+设 $m$ 为两侧共同的转移质量，$A_i=c_i/p_i$。第 $i$ 处移动截点的密度渐近于 $p_i A_i^{1/p_i}m^{1-1/p_i}$。双尾曲率公式取两处密度倒数之和的倒数。将倒数和乘以 $m^{1-1/p}$ 后，只有 $p_i=p$ 的截点保留贡献。取倒数、乘以截点间距，并代入 $m\sim A\varepsilon^p$，即得上述极限。
+
+取 $r=0$，平方密度的曲率超额首项为 $\varepsilon^2$。指数并列的密度 $(1+x)|x|$ 的首项为 $\varepsilon/4$。
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义
