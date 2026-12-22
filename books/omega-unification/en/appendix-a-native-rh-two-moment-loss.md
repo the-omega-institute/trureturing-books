@@ -282,6 +282,22 @@ Fixing the total tail mass fixes the middle mass. Since $f(R_0)>0$, a local inve
 
 For $f=\kappa$, the total tail length gives $R_0-L_0=2-B/\kappa$, recovering curvature $\kappa$. With $B=1$ and $b_0=0$, the density $1+t/2$ takes values $3/4,5/4$ at the cutoffs $-1/2,1/2$. The tails still have mass $1$ and the curvature is $31/32$. A cutoff reaching a carrier endpoint requires analysis at the regime boundary. Coalescing cutoffs leave no middle interval, and saturation falls outside the scope of this formula.
 
+## Curvature at the transition to one tail
+
+Keep the continuous positive density $f$, the cap $C=f\,\mathrm{Leb}|_{[-1,1]}$, and the quadratic readout $F(t)=-t^2$. Choose $-1<r<1$ and fix the budget at $B=C((r,1])$. At slope $b_*=1-r$, the lower cutoff reaches $-1$ and the upper cutoff is $r$. The envelope has a continuous first derivative near $b_*$, with
+$$
+H'(b_*)=\int_{(r,1]}t\,dC(t)+\frac{B b_*}{2}.
+$$
+The left and right derivatives of this first derivative at the boundary are
+$$
+(H')'_-(b_*)=\frac B2+(r+1)\frac{f(-1)f(r)}{f(-1)+f(r)},
+\qquad
+(H')'_+(b_*)=\frac B2.
+$$
+[Lean cutoff boundary theorem](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary)
+
+To the left of the boundary, preserving the middle mass while increasing the sum of the endpoints moves the lower cutoff into the carrier. The two tails together supply the budget $B$. To the right, the root with the same deficit as $r$ is $-b-r\le -1$, and the fixed upper tail $(r,1]$ supplies the whole budget. The two first moments agree at the boundary. The fixed removal moment on the right leaves the addition's curvature $B/2$. On the left the removal also moves and adds curvature, strictly positive because both endpoint densities are positive. With $f=1$ and $r=0$, the transition occurs at $b_*=1$ and $B=1$, with left and right curvatures $1$ and $1/2$. This is a local transition where the lower cutoff reaches $-1$ and the upper cutoff stays interior.
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
