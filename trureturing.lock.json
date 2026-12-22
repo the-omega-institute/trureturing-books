@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9127fc3fb6fce7e305f5be3f2d7b069f7feb47ea",
-  "pinned_at": "2026-12-22T09:24:47Z",
+  "commit": "d2d0f727acc309144f422c509af3d371c568410d",
+  "pinned_at": "2026-12-22T10:28:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21608,6 +21608,19 @@
       "statement_id": "sha256:e1b44e981348b4099b37fc978c44a5d870d25a933ea0ab0f642c1b0fe1e45769",
       "line": 313,
       "signature": "theorem quadratic_cutoff_boundary_nonnegative {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hfr : 0 < f r) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffSmoothness.quadratic_cutoff_boundary_smoothness": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffSmoothness",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_smoothness",
+      "kind": "theorem",
+      "statement_id": "sha256:4d4623c915eb4436af41460e1af088071bc54625a1a3178dde046cb2f33494ef",
+      "line": 558,
+      "signature": "theorem quadratic_cutoff_boundary_smoothness {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

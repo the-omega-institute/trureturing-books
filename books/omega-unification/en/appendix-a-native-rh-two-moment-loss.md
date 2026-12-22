@@ -305,6 +305,21 @@ The one-sided curvature formulas extend to continuous nonnegative densities on $
 
 The primitive of the density needs a local inverse at the upper cutoff, where $f(r)>0$. At the lower endpoint its derivative can vanish. The derivative of the sum of the cutoffs with respect to the lower cutoff is still $1+f(-1)/f(r)>0$. This preserves the two-tail construction on the left. Its curvature correction tends to zero when $f(-1)=0$, so the two regimes join with a continuous second derivative. When $f(-1)>0$, the left correction is positive and the two one-sided values differ.
 
+### Smoothness when the upper cutoff density vanishes
+
+For any continuous nonnegative density on $[-1,1]$ and interior $r$, keep $B=C((r,1])$ and $b_*=1-r$. The complete criterion is that $H$ is twice continuously differentiable on a neighborhood of $b_*$ exactly when $f(-1)f(r)=0$. When the product is zero, $H''(b_*)=B/2$. The density may vanish throughout an interval containing $r$.
+[Lean criterion for both cutoff densities](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffSmoothness.quadratic_cutoff_boundary_smoothness)
+
+Extend the cap primitive constantly below $-1$. For a qualifying cutoff pair $(L,R)$ the central mass $P(R)-P(L)$ is fixed, as is the cap, and $L+R=-b$. If the sum changes by $\delta$, moving either cutoff by all of $\delta$ brackets the required central mass. Some intermediate pair therefore has both displacements in the direction of $\delta$ or zero, with magnitude at most $|\delta|$. This argument permits a nonunique cutoff in a density gap.
+
+Let $m$ be the signed mass transferred into the lower tail. If the one-sided density readouts at the two cutoffs are $a$ and $d$, the primitive increments give
+$$
+ m=a\,\Delta L+o(|\delta|)=d\,\Delta R+o(|\delta|).
+$$
+Together with $\Delta L+\Delta R=\delta$, this gives the transfer rate $ad/(a+d)$, extended by zero when both readouts vanish. The first moment of the removed cap changes by $(L-R)m+o(|\delta|)$. At $L=-1$ the two one-sided values of $a$ can differ. If $f(r)=0$, a qualifying pair with that lower cutoff satisfies $P(R)=P(r)$, which also gives $f(R)=0$ by continuity and nonnegativity. The transfer rate is bounded above by the upper density, so the curvature correction tends to zero at such pairs.
+
+For $r=0$, the density $f(t)=t^2$ gives $B=1/3$ and $H''(1)=1/6$. The density $f(t)=\max(|t|-1/2,0)$ gives $B=1/8$ and $H''(1)=1/16$, with an entire interval of zero cap density around $r$.
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
