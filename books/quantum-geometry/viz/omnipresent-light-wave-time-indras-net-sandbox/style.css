@@ -1,5 +1,6 @@
-/* The modal renders in the top layer. Composite it separately to avoid Chromium's colored text fringes. */
-.app.lab.indra, .evidence-drawer { transform: translateZ(0); }
+/* Keep text on transparent layers above the opaque dialog and sticky header.
+   Linux Chromium can otherwise render green subpixel fringes on glyphs. */
+.app.lab.indra, .evidence-drawer .sheet, .evidence-drawer .sheet-header > * { transform: translateZ(0); }
 .app.lab.indra {
   --muted: color-mix(in srgb, var(--dim) 65%, var(--ink));
   /* Keep antialiased selection edges warm against the blue panels. */
