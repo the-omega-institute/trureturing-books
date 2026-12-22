@@ -253,6 +253,23 @@ Moving the addition to $u$ and keeping the same removal yields a feasible payoff
 
 For $K=[-1,1]$, $F(t)=-t^2$, $C=\delta_0$ and $B=1$, the modulus is $m/M=1/2$. For $|b|\le2$, the maximizing coordinate is $-b/2$ and $H(b)=b^2/4$, so the inequality attains equality. For $b\ge2$, the maximizing coordinate is $-1$ and $H(b)=b-1$. A slope interval of positive length in this exterior region has zero curvature.
 
+## Exact slope regimes for a uniform cap
+
+The removal measure can contribute additional curvature. Set $K=[-1,1]$, $F(t)=-t^2$ and $C=\kappa\,\mathrm{Leb}|_K$ with $\kappa>0$. For $B\ge0$ write $m=\min(B,2\kappa)$, $q=m/\kappa$, $r=1-q/2$ and $s=|b|$. The envelope for the original budget is
+$$
+H(b)=
+\begin{cases}
+\kappa s^2/2+2\kappa(1-r^3)/3,&s\le q,\\
+ms^2/4+\kappa(q-q^2/2)s+\kappa(q-q^2+q^3/3),&q\le s\le2,\\
+m(s-1)+\kappa(q-q^2/2)s+\kappa(q-q^2+q^3/3),&2\le s.
+\end{cases}
+$$
+[Lean piecewise envelope](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticUniform.quadratic_uniform_envelope)
+
+For $b\ge0$ the addition is concentrated at $\max(-1,-b/2)$. If $b\le q$, the interval of radius $r$ centered at $-b/2$ fits in $K$. The removal uses the two tails outside that interval. Their total length is $2-2r=q$. The readout deficit is $(t+b/2)^2$. Subtracting its integral over the excluded middle from its integral over $K$ gives the first formula. When $b\ge q$, the upper deficit tail is $[1-q,1]$ up to endpoints of zero measure. Integrating $t^2+bt$ over that tail supplies the same removal term in the last two formulas. The addition value changes at $b=2$ when its maximizing coordinate reaches $-1$. Reflection through zero preserves the cap and gives the formula at negative slopes.
+
+The formulas agree at $s=q$ and $s=2$, including saturation when $q=2$. Zero budget gives $H=0$. For a positive budget the second derivative on the interiors of the three regimes is respectively $\kappa$, $m/2$, and zero. In the two-tail regime the optimizing removal contributes the difference $\kappa-m/2$ to the addition's curvature.
+
 ## Two-tail curvature for a nonuniform cap
 
 Keep $K=[-1,1]$ and $F(t)=-t^2$, and use the cap $C=f\,\mathrm{Leb}|_K$ with $f$ continuous and strictly positive on $K$. At slope $b_0$, suppose that $-1<L_0<R_0<1$, that $L_0+R_0=-b_0$, and that the two tails $[-1,L_0)\cup(R_0,1]$ have total cap mass $B$. On a neighborhood of $b_0$, the cutoff points remain distinct and interior and satisfy the same budget and equal-deficit constraints. The original envelope has second derivative
