@@ -340,6 +340,23 @@ On the two-tail side the cutoff displacements have sum $\varepsilon$. Each trans
 
 At $r=0$, $f(x)=x^2$ gives $p_L=1$, $p_R=3$ and a leading correction $\varepsilon^4/12$. The density $f(x)=(1+x)|x|$ on $[-1,1]$ gives $p_L=p_R=2$, $c_L=c_R=1$ and a leading correction $\varepsilon^3/24$. An interval of zero density immediately to the right of either cutoff precludes a positive power coefficient there.
 
+### Leading curvature correction on the two-tail side
+
+The right-hand quadratic $Q$ has curvature $B/2$. On the two-tail side, the curvature also depends on the densities at the moving cutoffs. Under the same positive one-sided density limits, the ordinary second derivative exists at every sufficiently close slope below $b_*$. Write $A=\left(\sum_{i\in\{L,R\}:\,p_i=p} A_i^{-1/p}\right)^{-p}$ for the shared-mass coefficient from the preceding calculation. Then
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H''(b_*-\varepsilon)-B/2}{\varepsilon^{p-1}}
+=(r+1)pA.
+$$
+
+[Lean theorem for the curvature rate](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureRate.quadratic_cutoff_boundary_curvature_power)
+
+The limits themselves imply $p_L,p_R\ge1$. If $p_i<1$, dividing by $t^{p_i-1}$ multiplies a bounded density by a positive power of $t$, which forces a zero limit.
+
+At either inward-moving cutoff the density is asymptotic to $p_i A_i^{1/p_i} m^{1-1/p_i}$, where $m$ is the common transferred mass and $A_i=c_i/p_i$. The two-tail curvature law uses the reciprocal of the sum of the reciprocal densities. After scaling that reciprocal sum by $m^{1-1/p}$, only the sides with $p_i=p$ contribute. Multiplying its reciprocal by the cutoff separation and using $m\sim A\varepsilon^p$ gives the curvature limit.
+
+For the square density at $r=0$, the leading curvature excess is $\varepsilon^2$. For the tied-exponent density $(1+x)|x|$, it is $\varepsilon/4$.
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use

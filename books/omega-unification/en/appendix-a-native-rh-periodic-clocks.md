@@ -97,3 +97,233 @@ $$
 This estimate uses fixed-length blocks of a repeated cycle and is independent of the original cycle period. Taking $\delta=\tau^2$ and $H\asymp\tau^{-1/2}$ gives convergence.
 
 To remove the height bound, any cell competitive with idle for $\lambda>0$ has mean mass $\mu\le1/\lambda$, since its gain rate is at most one. Clip $U=x+y$ to $2R$ at fixed $x-y$. This preserves nonnegativity and the slope bound because $|U'|+|(x-y)'|\le2$ and $|x-y|\le\sqrt2$. The mass decreases and the gain changes by at most $\mu/R$, by integrating against the bounded primitive on the set $U>2R$. Consequently the unrestricted support function is at most $C_{2R}+1/(\lambda R)$. Each graph certificate yields $M(e)\ge [e-C_{2R}-1/(\lambda R)]/\lambda$. These lower bounds converge to $M(e)$ at every interior gain rate by taking a supporting slope of the convex function $M$, using its positive reciprocal as $\lambda$, and refining before removing the height cutoff. The replay checks the finite rational certificate on a coarse graph.
+
+### The exact periodic frontier {#ou-rh-waist-critical-clock-exact-transition}
+
+For $0<c<1$ set
+$$
+ b=\frac{1/3+c^2+2c-(2/3)c^3}{1-c^2},
+ \qquad m=(b+1)^2,\qquad
+ G=2b+\frac23-c-\frac{c^3}{3},\qquad
+ L=2(b+1)+c^{-1}-c .
+$$
+Then the periodic value is $M(G/L)=m/L$. The shared-height return attains its rates in the closure, and the following estimate applies to every periodic control. The gain rate increases from zero to one, so the formulas give the entire interior frontier. In particular $M(G/L)=4c(2-c)^2/[3(3-c)(1-c)]$. In the reference case $A=T=\rho=1$, the transition is
+$$
+ \kappa_c=\frac{2(3-c_*)}{c_*(c_*^2-3c_*+4)},\qquad
+ 73c_*^5-584c_*^4+1770c_*^3-2444c_*^2+1357c_*-108=0 .
+$$
+Here $0.09465031532071563963<c_*<0.09465031532071563964$. Exact rational evaluation gives $16.48083314679054794<\kappa_c<16.48083314679054796$.
+
+#### Minimizing the second deficit
+
+Shift the primitive to the strip $0\le P\le1$. Fix a periodic first deficit $x$ with nonnegative values and unit Lipschitz bound. Minimize $\int(x-P')^2$ over periodic $H^1$ primitives in the strip. A minimizer exists by weak compactness in $H^1$, uniform compactness on the period, and lower semicontinuity. Put $y=x-P'$. Upward variations where $P<1$ give distributional $y'\ge0$. Downward variations where $P>0$ give $y'\le0$. Consequently $y$ is constant on each interior strip interval. At a lower contact its one-sided limits satisfy $y_-\ge x\ge y_+$ because $P$ has a local minimum. Local monotonicity of $y$ gives the reverse order, so both limits equal $x$. At upper contacts the signs reverse and give the same equality. Thus $y$ is continuous and equals $x$ on contacts. Within each gap it is constant, and between two times the first and last intervening contacts transfer the Lipschitz bound of $x$ to $y$. It is nonnegative because each constant equals its contact values, or equals the mean of $x$ if the whole period has no contacts. This replacement reduces $\int y^2$ at fixed $x$ and preserves the constraints used for the estimate. The period is considered on a circle in this argument, so the replacing $y$ may start at any common periodic value.
+
+#### The global support bound
+
+Let the mass penalty be $\lambda>0$ and the proposed reward bound be $s>0$. On a gap let the constant $y$ be $r$, put $K=\lambda r+s$, and decompose $x-r$ into sign excursions. An excursion of magnitude $u$ with peak $d$, area $a$ and duration $t$ has $a\le1$ by monotonicity of $P$ there. The endpoint ramps of unit slope give $d^2\le a$, $\int u^2\le da-d^3/3$ and $t\ge d+a/d$. The last two inequalities follow by integrating $du-u^2$ and $d-u$ on both endpoint ramps. Hence the contribution of a positive excursion to $\int(x^2-y^2-\lambda x-s)$ is at most $a A(r)$, and of a negative excursion at most $a D(r)$, where
+$$
+ A(r)=2r-\lambda+2/3-2K,\qquad
+ D(r)=-2r+\lambda+d_r-d_r^3/3-K(d_r+1/d_r),\quad d_r=\min(r,1).
+$$
+Indeed after division by $a$ one can replace $a$ in the negative terms by one. The resulting function $d-d^3/3-K(d+1/d)$ is increasing for $0<d\le1$. A negative excursion is possible only for $r>0$.
+
+For the required supporting line take $s=c^2$ and $\lambda=(1-s)/(1+b)=3(1-c)^2/[2(2-c)]$. For $0<r\le1$ the polynomial $-r(A+D)$ in $r$ has degree-four Bernstein coefficients
+$$
+ s,\quad (\lambda+6s-2/3)/4,\quad (5\lambda+13s-3)/6,
+ \quad 2\lambda+3s-1,\quad 4(\lambda+s)-4/3.
+$$
+The first three nonconstant numerators after clearing positive factors $6(2-c)$, $2(2-c)$ and $2-c$ are $1-14c+81c^2-36c^3$, $3-24c+67c^2-26c^3$ and $1-5c+9c^2-3c^3$. For $0\le c\le1/2$, positive quadratic lower bounds follow from $c^3\le c^2/2$ and their negative discriminants. For $1/2\le c<1$, the first two coefficient signs follow from $6c^2\ge3/2$ and $13c^2\ge13/4$. The third numerator is at least $(2c-1)(3c-1)$ by $c^3\le c^2$. The last coefficient is positive since $2\lambda+3s\ge1$. Hence $A+D\le0$ for $r\le1$. For $r\ge1$ the sum is $4/3-4(\lambda r+s)\le0$. Thus a gap crossing from lower to upper has total contribution at most $A(r)$, a reverse crossing at most $D(r)$, and a same-edge gap at most zero. This follows by summing the excursion bounds, since positive area minus negative area is $1,-1$, or $0$ respectively. At $r=0$ there are only positive excursions, which obey the same applicable bounds. If the whole period has no contacts, the two areas agree and its contribution is at most zero.
+
+Set $R=\max(1,b)$ and $\Psi(r)=\lambda r^2+2sr$ up to $r=R$. Extend it linearly with slope $2\lambda R+2s$ for larger $r$. On contacts $x=y$ and $-\lambda x-s\le-\Psi'(y)|y'|/2$, since $|y'|\le1$. On the lower edge $y'$ is nonnegative and on the upper edge nonpositive, so periodic integration by parts yields
+$$
+ \int_{\rm contacts}\Psi'(y)|y'|
+ =\int(1-2P)(\Psi(y))'
+ =2\int\Psi(y)P'
+ =2\left(\sum_{\rm up}\Psi(r)-\sum_{\rm down}\Psi(r)\right).
+$$
+The two kinds of full crossings have matching finite counts because each traverses the unit strip with bounded derivative. A same-edge interval contributes zero to the last integral. Combining the bounds leaves at most $\sup(A-\Psi)+\sup(D+\Psi)$ per pair of full crossings.
+
+Up to $R$, $A-\Psi$ is a concave quadratic with maximizer $(1-s)/\lambda-1=b$. Above $R$ its slope is $2\lambda(b-R)\le0$. For $r\le1$, $D+\Psi=-r-r^3/3+sr-s/r$ is strictly concave with maximizer $\sqrt{s}=c$. If $R=b\ge1$, its derivative on $[1,R]$ is $-2-2\lambda+2\lambda r+2s\le-4\lambda<0$, and remains constant above $R$. If $R=1$, its slope above one is $-2+2s<0$. The maxima sum to $G-\lambda m-sL=0$. This gives the global bound $e-\lambda\mu\le s$. The shared-height return has equality because its positive and negative parts are the unit-slope excursions used in the estimates and its contact ramps have unit slope. For centered cells, use a one-sided tent to reach the lower edge, ramp both deficits together to $c$, and repeat the cycle. Undo the ramp and use the opposite tent to return to the strip center. The fixed connector costs vanish in the average, giving $M(G/L)=m/L$.
+
+Finally $G/L=c(c^2-3c+4)/(3-c)$ increases strictly from zero to one. Its derivative numerator is $12-2c(3-c)^2\ge4$ on $[0,1]$. More generally the transition for arbitrary $A,T,\rho$ is the unique solution of $64A^2\rho T\,c(2-c)^4=9(3-c)(1-c)^2(c^2-3c+4)$ on this branch. The normalized equality between the two physical cap branches is $4m^2=GL$. Clearing the positive denominator gives the displayed polynomial. Its rational endpoint signs certify existence in the stated interval, and strict monotonicity of $M(e)/\sqrt e$ on the periodic frontier gives uniqueness.
+
+#### Unit gain and the small-parameter transition
+
+Write $d=1-e$ for the distance from unit gain. The exact periodic frontier gives the bounds
+$$
+\frac{2}{3d}-\frac{2d}{3}< M(e)<\frac{2}{3d}-\frac d2
+\qquad(0<e<1).
+$$
+In particular $M(e)=2/(3d)-d/2-d^2/3+O(d^3)$ as $e\uparrow1$. To see this, put $z=1-c$, so $d=z(2+z^2)/(2+z)$. Direct substitution gives
+$$
+\frac{2/(3d)-M(e)}{d}
+   =\frac{4(3/2+z+z^2+z^3)}{3(2+z^2)^2}.
+$$
+After clearing the positive denominators, its excess over $1/2$ has numerator $z(8-4z+8z^2-3z^3)$, which is positive for $0<z<1$. Its deficit from $2/3$ has numerator $2(1-z)^2(1+z^2)$, also positive. Since $z=d+O(d^2)$, the ratio is $1/2+d/3+O(d^2)$.
+
+Let $r=A^2\rho T$ and let $\kappa_c$ denote the transition between the two leading cap coefficients. As $r\downarrow0$,
+$$
+ A T\kappa_c
+   =2+\frac83\sqrt r+\frac{16}3 r+\frac{80}9 r^{3/2}+O(r^2).
+$$
+Indeed the equality of cap coefficients is $\sqrt r=\sqrt e/(2M(e))$. With $x=4\sqrt r/3$ and $d_c=1-e_c$, the expansion just obtained gives
+$$
+ x=d_c-\frac12 d_c^2+\frac58 d_c^3+O(d_c^4),\qquad
+ d_c=x+\frac12 x^2-\frac18 x^3+O(x^4).
+$$
+The inverse is analytic at zero because the first map has derivative one there. Finally $AT\kappa_c=2/(1-d_c)$ gives the claimed coefficients. The expansion concerns the parameter of the limiting cap frontier.
+
+### Optimal additive clock with its direct reading fixed
+
+Assume the Riemann hypothesis and use the normalized signed occurrence kernel $C(t)=K(t)/M$, where $M=K(0)$. Work in the established short window where $C$ is positive and the clock $\tau(t)=-\log C(t)$ is strictly increasing and strictly concave. For three positive spans $t_1,t_2,t_3$ of sum $T$, write $u_i=\tau(t_i)$, $W=\tau(T)$, $D=\sum_i u_i-W$ and $B_i=u_i+\tau(T-t_i)-W$ for $i=1,3$.
+
+Among positive additive legs $\ell_i$ of sum $W$, the least maximum absolute error over all contiguous blocks is
+
+$$R=\max\bigl(D/3,\ B_1/2,\ B_3/2\bigr).$$
+
+To see the lower bound, put $d_i=u_i-\ell_i$. The single-leg errors sum to $D$, and the error for either outside leg plus its complementary two-leg error is $B_i$. For attainment put $d_i=\min(B_i,R)$ for $i=1,3$ and $d_2=D-d_1-d_3$. Strict concavity gives $B_1+B_3>D$. Strict increase and subadditivity give $0<B_i<\min(D,u_i)$ and $D-B_i<u_2$. Thus $2R\le D$. Each of $2R,R+B_1,R+B_3,B_1+B_3$ is at least $D-R$ and at least $\min(B_1,B_3)$, so $0\le d_2\le R$ and $d_2<u_2$. The other four errors lie in $[0,R]$ and both outside legs stay positive. Successively adjoining orthogonal components to the preceding span gives unit vectors with consecutive overlap $e^{-\ell_i}$ and direct signed overlap $e^{-W}=C(T)$. This attainment is in the continuous Gram model.
+
+Write $p_i=t_i/T$, let $H$ be the entropy of the three $p_i$, and write $h(p)=-p\log p-(1-p)\log(1-p)$. In natural logarithms the short-window estimate is
+
+$$\left|R-\frac{T}{2M}\max\{H/3,h(p_1)/2,h(p_3)/2\}\right|\le\frac32\left(\frac{2T^2}{M}+\left[\frac{T(\log(1/T)+1)}{M}\right]^2\right).$$
+
+Indeed the remainder for each $\tau(t)$ after its logarithmic cusp and linear term is bounded by the parenthesized expression, using $0\le -\log(1-z)-z\le z^2$ for $z=1-C(t)\le1/2$. The common linear term cancels in $D$ and $B_i$. At limiting gap ratios $1:2:1$, proportional fitting pays an additional $T\log 2/(8M)+o(T)$ above this optimum.
+
+The rational replay `rh-endpoint-fixed-log-clock.py` checks the optimizer on the 13 vertices of its affine regions. It also checks a periodic physical-clock example at $V=3/5$ in which the exact proper-time discrepancy closes and the normalized linear projection is at least $4787/2187$. The RH input supplies the occurrence-kernel representation and its signed Gram interpretation. [RH hypothesis declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+### Native attainment and the error at fixed spacing
+
+Use the fixed-endpoint logarithmic error above, with one real unit-quaternion preparation, signed native words, and exact products of consecutive overlaps on all contiguous blocks. Write $W=\tau(T)$ and $D=\sum_i\tau(t_i)-W$. For every sufficiently small $T>0$, the mounted words $(39),(15,210),(15)$ attain the continuous optimum $D/3$ on a symmetric schedule $(a,T-2a,a)$ with
+
+$$\frac{a}{T}=\frac14+\frac{W}{12}+o(W).$$
+
+For the fixed schedule $(T/4,T/2,T/4)$, the minimum over these signed native routes instead has excess $W^2/6+o(W^2)$ above $D/3$. Its leading value is $T^2\log^2(1/T)/(24M^2)$.
+
+For the comparable-length branch set the imaginary coordinates before mounting to $\sqrt{s}$ times $(1,k,z),(-z,1,-k),(z,-1,-k),(-1,-k,z)$, each with common real part $\sqrt{1-s(1+k^2+z^2)}$. Mount by left multiplication by $-i$. The native replay checks the three specified signed actions. The two distinct overlap-product equations have $(k,z)$ Jacobian $\left(\begin{smallmatrix}2&-2\\2&-4\end{smallmatrix}\right)$ at $(k,z,s)=(1,0,0)$ and derivatives $k'(0)=1/2$, $z'(0)=3/2$. The outer log-clock $L$ and middle log-clock $N$ satisfy $L=s+4s^2+O(s^3)$ and $N=2s+2s^2+O(s^3)$. Solving $2L+N=W$ fixes the signed endpoint exactly and gives $N-L=W/4-9W^2/32+O(W^3)$.
+
+The function $F(p)=\tau((1-2p)T)-\tau(pT)$ strictly decreases from $W$ to $-\tau(T/2)$. Its equation $F(p)=N-L$ fixes $p=a/T$ and makes all three single errors equal. As $p\to1/4$, the two complementary bounds in the continuous formula are strictly below $D/3$. The logarithmic cusp gives $F(1/4)=W/4-W^2/32+o(W^2)$. In a neighborhood of $1/4$, the first-order variation of $F$ has coefficient $-3W+o(W)$ with a uniform remainder $o(W^2)$. These estimates give the stated shift in $p$.
+
+At fixed spacing write $m=F(1/4)-(N-L)=W^2/4+o(W^2)$. The three single errors are $D/3-m/3,D/3+2m/3,D/3-m/3$. The complementary errors are smaller by order $T$. Every feasible route has all positive normal angles at most $\arccos(e^{-W})$. In the short-angle classification the comparable branch is unique at this endpoint, up to its symmetries. The cubic-middle branch has middle clock $o(W)$ and hence a middle error asymptotic to $W/2$. This gives the lower bound over the classified native routes. `rh-endpoint-fixed-native-attainment.py` verifies the exact word action and the quadratic coefficients. [Short-angle classification](appendix-g-matched-clock-prime-readouts.md)
+
+### A midpoint test for prescribed signed endpoints
+
+Let $P,Q$ be the signed endpoints of a short native triple with all contiguous overlap products and positive normal angles. In the RH clock setting, write $W=\tau(T)=-\log\langle P,Q\rangle$ and $M_*=(P+Q)/\|P+Q\|$. The short-angle classification puts $M_*$ near a unique binary octahedral seed $q_*$. In the seed frame its imaginary part lies on a coordinate axis. Its distance to the seed distinguishes the two branches.
+
+$$\lim_{W\to0}\frac{\|M_*-q_*\|}{W^{3/2}}=\begin{cases}3/16&\text{for comparable lengths},\\1/(4\sqrt2)&\text{for the thin middle leg}.\end{cases}$$
+
+For the comparable branch the endpoint imaginary coordinates are $x(1,k,z)$ and $x(-1,-k,z)$, with $k\to1$ and $|z|\sim3x^2/2$. The direct overlap is $1-2x^2(1+k^2)$, so $W\sim4x^2$. The midpoint numerator after division by two is $q_*(w+xz e_3)$, where $w\to1$. Normalization changes the leading distance by a factor tending to one, giving $3/16$.
+
+For the thin branch the endpoint imaginary coordinates are $(hz,x,hy)$ and $(hz,-x,-hy)$, with $h=\pm1$, $z\sim-hx^3/2$ and $y=O(x^5)$. The direct overlap is $1-2(x^2+y^2)$, so $W\sim2x^2$. The midpoint numerator is now $q_*(w+hz e_1)$ after division by two. This gives $1/(4\sqrt2)$. Both computations are invariant under the signed coordinate changes and reversal in the classification.
+
+Each branch determines one positive small scale from $W$, since its analytic direct log-clock has derivative $8x+O(x^3)$ or $4x+O(x^3)$ respectively. Thus at a fixed sufficiently small $W$ there are at most $48\cdot6\cdot2=576$ admissible midpoints, using the $48$ seeds, six axis directions and two scales. A prescribed endpoint pair must pass this finite midpoint test before either clock branch can be realized. [Explicit short-angle classification](appendix-g-matched-clock-prime-readouts.md)
+
+### Exact fixed-endpoint logarithmic fit at five stations
+
+Assume RH and take the positive, strictly positive-definite overlap matrix $G$ of five distinct stations in the short kernel window. For five real unit quaternions, minimize the maximum absolute log-overlap error with the direct overlap $G_{04}$ prescribed. This problem has an exact test using sixteen determinant polynomials.
+
+For each sign vector $s\in\{\pm1\}^5$ with $s_0=1$, form $H_s(u)$ by retaining the diagonal and direct entry of $G$ and replacing every other off-diagonal entry by $G_{ij}u^{-s_i s_j}$. Let $u_*>1$ be the smallest root above one of any of the determinants. The minimum log error is $\log u_*$. Multiplying the matrix by $u$ clears the denominators. A root exists because for a sign vector separating an adjustable pair, its two-by-two minor becomes negative as $u$ increases.
+
+All candidates start strictly positive definite at $u=1$. If $u<u_*$, pick the signs of any real vector $x$ up to a simultaneous sign change. For an overlap matrix $H$ with log error at most $\log u$ and fixed direct entry, the box of allowed overlaps gives $x^{\mathsf T}H x\ge x^{\mathsf T}H_s(u)x>0$ for $x\ne0$. A Gram matrix of five quaternions has rank at most four, so such an error is impossible. At $u_*$ a first-singular $H_s(u_*)$ is positive semidefinite by continuity, has positive entries and admits a rank-at-most-four Gram factorization. It attains the bound with the prescribed direct reading. If the endpoint vectors are given as well, their two-by-two Gram matrix permits a common orthogonal isometry aligning the factorization to that pair.
+
+For the exact test matrix $G_{ij}=2^{-|i-j|}$ with $G_{04}=1/16$, the minimizing signs are $(+,-,+,-,+)$ up to simultaneous reversal. The first root is isolated in $(28201/21482,6300/4799)$ and satisfies
+
+$$177u^8-60u^7-1384u^6+644u^5+1284u^4+6u^3-245u^2+10=0.$$
+
+`rh-five-station-fixed-endpoint-log.py` verifies the determinant and isolates the root using exact rational arithmetic. The underlying rank bound also excludes an exact product-overlap path with four positive legs, since the corresponding five-by-five product matrix is positive definite. Its Gram factorization uses the triangular recursion with diagonal $1,\sqrt{1-c_1^2},\ldots,\sqrt{1-c_4^2}$ for consecutive overlaps $0<c_i<1$.
+
+For the RH kernel on the equal grid $0,h,2h,3h,4h$, let $A_h=h\log(1/h)/(2M)$. The sharp fixed-endpoint logarithmic error is $A_h/6+o(A_h)$. In fact $G=\mathbf 1\mathbf 1^{\mathsf T}-A_h D+o(A_h)$ with $D_{ij}=|i-j|$. On the zero-sum subspace, $-x^{\mathsf T}Dx=2\sum_{k=0}^3 y_k^2$ for $y_k=\sum_{i=0}^k x_i$. Put $v_k=|y_k|$ and $v_{-1}=v_4=0$. The weighted off-diagonal perturbation on the adjustable pairs is at most $2\sum_{i<j,\,(i,j)\ne(0,4)}(v_i+v_{i-1})(v_j+v_{j-1})$. This quadratic form has a nonnegative matrix with row sums $12$, as checked in the replay. Equality in the resulting bound $12\sum v_k^2$ holds for $x=(1,-2,2,-2,1)$ with the alternating sign vertex.
+
+At $\log u=tA_h$ the first-order perturbation of each vertex on the zero-sum subspace therefore remains positive definite for $t<1/6$. The complementary eigenvalue tends to five and the off-diagonal block is $O(A_h)$, so the full matrix stays positive definite by the Schur complement. For $t>1/6$ the alternating vertex has a negative quadratic form at the displayed $x$. The first-singularity formula gives the claimed sharp coefficient.
+
+### Six stations with the exact direct reading
+
+Assume RH and write $A_h=h\log(1/h)/(2M)$, so that on the six-station equal grid $G_{ij}=1-A_h|i-j|+o(A_h)$. Let $E_6(h)$ be the minimum maximum absolute log-overlap error over six real unit quaternions with direct overlap exactly $G_{05}$. Then
+$$
+\lim_{h\downarrow0}\frac{E_6(h)}{A_h}
+=\min_{\substack{x_0=0,\ \|x_5\|^2=5\\x_1,\ldots,x_5\in\mathbb R^3}}
+\max_{i<j}\big|\|x_i-x_j\|^2-(j-i)\big|
+=:\Lambda_6 .
+$$
+An orthogonal change of coordinates sets the first quaternion to $(1,0,0,0)$. For fits of error $O(A_h)$, all real parts are $1+O(A_h)$ and the imaginary vectors divided by $\sqrt{2A_h}$ are bounded. The identity $1-\langle q_i,q_j\rangle=\|q_i-q_j\|^2/2$ makes their limiting squared distances the first-order overlap losses. The exact endpoint imposes $\|x_5\|^2=5$. Conversely, any such Euclidean configuration lifts to unit quaternions by assigning imaginary vectors $\sqrt{2A_h}\,s_hx_i$ and positive real parts, where $s_h^2=(1-G_{05}^2)/(10A_h)\to1$. The direct reading is exact and the log errors divided by $A_h$ converge to the displayed maximum. A finite feasible configuration gives the required $O(A_h)$ upper bound, and compactness after anchoring gives the lower bound and attainment of the Euclidean minimum.
+
+The coefficient satisfies
+$$
+\frac{61803}{250000}<\Lambda_6\le\frac{\sqrt5-1}{5}.
+$$
+For the lower bound use the five stations $0,2,3,4,5$. Their tangent squared-distance target is the ordered distance matrix $D$ with gaps $(2,1,1,1)$. Five points in $\mathbb R^3$ have a nonzero affine dependence $a$, so their squared-distance matrix has zero quadratic form on $a$. With $y_k=\sum_{i=0}^k a_i$ for $0\le k<4$, the target satisfies $-a^{\mathsf T}Da=2y^{\mathsf T}Wy$, where $W=\operatorname{diag}(2,1,1,1)$. Put $v_k=|y_k|$ and extend by zeros at the two ends. The absolute value of the quadratic form contributed by errors of size $t$ is bounded by $t v^{\mathsf T}Bv$, where $B=I^{\mathsf T}JI$, $I v$ lists the five adjacent sums of the extended sequence, and $J$ has ones on each adjustable pair and zeros on the diagonal and fixed endpoint pair. The largest generalized eigenvalue is $(9+\sqrt{141})/2$, from $\det(zW-B)=2z(z+2)(z^2-9z-15)$. Thus $2y^{\mathsf T}Wy\le t v^{\mathsf T}Bv\le t(9+\sqrt{141})y^{\mathsf T}Wy/2$.
+
+Use all six stations to test the tolerance $t=61803/250000$. Write the squared-distance matrix as $D+tE$ with $D_{ij}=|i-j|$, zero diagonal and fixed endpoint in $E$, and $|E_{ij}|\le1$. Let $R$ have rows $e_{i+1}^{\mathsf T}-e_i^{\mathsf T}$. The Gram matrix of the five increments is $K=I_5+(t/2)A(E)$ with $A(E)=-RER^{\mathsf T}$. In a three-dimensional realization $K$ is positive semidefinite with at least two zero eigenvalues. On $\bigwedge^2\mathbb R^5$, the map $L(K)(u\wedge v)=(Ku)\wedge v+u\wedge(Kv)$ has the pairwise eigenvalue sums of $K$, so it would be singular.
+
+The necessary inequality $q^{\mathsf T}Kq\ge0$ for $q=(7,-16,20,-16,7)$ cuts the adjustable error box by a halfspace. Each vertex of the intersection is either a retained box vertex or the intersection of the cutting hyperplane with a box edge. The replay checks all $15862$ retained vertices and $3630$ edge intersections by exact integer leading principal minors of $500000L(K)=1000000I_{10}+61803L(A(E))$ after clearing denominators. This matrix is affine in $E$, so positive definiteness at the vertices gives positive definiteness throughout the intersection. It excludes a three-dimensional realization at tolerance $61803/250000$. Since the Euclidean minimum is attained, this gives the strict lower bound.
+
+For the upper bound take the five successive increments in $\mathbb R^3$ to have axial component $1/\sqrt5$ and planar components of length $\sqrt{1-\sqrt5/5}$ pointing along the successive edges of a regular pentagon. A block of $k$ increments has squared length
+$$
+\frac{k^2}{5}+\left(1-\frac{\sqrt5}{5}\right)
+\frac{\sin^2(k\pi/5)}{\sin^2(\pi/5)} .
+$$
+For $k=1,2,3,4,5$ the signed errors from $k$ are $(-b,b,b,-b,0)$ with $b=(\sqrt5-1)/5$. This gives the exact endpoint and the stated upper bound. The coefficient at six stations is therefore strictly above the five-station coefficient $1/6$. The determinant and the five errors are checked by `rh-six-station-fixed-endpoint.py`.
+
+#### Sharp six-station coefficient
+
+In the six-station Euclidean problem above, the pentagon attains the minimum
+$$
+\Lambda_6=\tau=\frac{\sqrt5-1}{5}.
+$$
+Normalize the error at tolerance $\tau$ by writing the squared-distance matrix as $D+\tau E$, with diagonal and endpoint errors zero and every adjustable $E_{ij}$ in $[-1,1]$. Write $s_{ij}=-1$ for $j-i=1,4$ and $s_{ij}=1$ for $j-i=2,3$. These signs give the pentagon corner. Let $S=\sum_{ij}(1-s_{ij}E_{ij})$ over the fourteen adjustable pairs. The five-increment Gram matrix is $K=I_5+\tau A(E)/2$ with $A(E)=-RER^{\mathsf T}$. A three-dimensional realization requires $K\succeq0$ and $\operatorname{rank}K\le3$.
+
+First consider $S\le1/140$. At the pentagon corner, let $P$ be the orthogonal projection onto the sine and cosine modes of frequency two on the five increments. The corner matrix equals $I-P+(3-\sqrt5)Q/2$, where $Q$ is the orthogonal projection onto frequency one and $PQ=0$. In particular it vanishes on $P$ and is at least the identity on the complementary subspace. Set $\delta_{ij}=1-s_{ij}E_{ij}$. Each inward increment matrix $B_{ij}$, the derivative of $K$ in $\delta_{ij}$, has operator norm at most $2\tau<1/2$. Indeed it is $\tau/2$ times a signed sum of two outer products of columns of $R$, each of norm at most $\sqrt2$.
+
+Exactly two compressions $P B_{ij}P$, at $(0,3)$ and $(2,5)$, have trace zero. Write $S_0$ for their total weight and $S_+$ for the remaining weight. All the other compressions have trace greater than $1/10$. For the two traceless compressions $U,V$, the replay verifies $\operatorname{tr}(U^2)/2,\operatorname{tr}(V^2)/2>17/2000$ and $\operatorname{tr}(UV)/2>-3/1000$ over $\mathbb Q(\sqrt5)$. Thus for nonnegative $a,b$, $\|aU+bV\|\ge(a+b)/20$, using the two eigenvalues of a traceless symmetric matrix on the plane.
+
+On $P^\perp$ the block of $K$ has least eigenvalue at least $1-S/2\ge1/2$. If $K$ has rank at most three, its Schur complement on $P$ vanishes. The cross block has norm at most $S/2$, so $0\preceq PKP$ and $\operatorname{tr}(PKP)\le 2\cdot2(S/2)^2=S^2$. Consequently $S_+\le10S^2$ and $S_0/20\le\|PKP\|+S_+/2\le6S^2$. Hence $S\le130S^2$, which forces $S=0$ in the stated neighborhood.
+
+For $S\ge1/140$, intersect the error box with that halfspace and the three necessary inequalities $q^{\mathsf T}Kq\ge0$ for
+$$
+q=(7,-16,20,-16,7),\quad(10,29,-56,62,-45),\quad
+(45,-62,56,-29,-10).
+$$
+The additive exterior action $L(K)$ is affine in $E$. At the original box corners, it is positive definite except at the pentagon and four explicitly identified exceptions. For the positive corners the exact check uses the rational upper bound $123607/500000$ in place of $\tau$. Positivity propagates to the smaller $\tau$ by interpolating with $L(I_5)=2I$. At the pentagon it is positive semidefinite by the Fourier formula.
+
+At a vertex of the intersection with $k$ free error coordinates, $k$ linearly independent cutting equations determine those coordinates, so $k\le4$. If every corner of this free face is positive definite or the pentagon, convexity gives positive definiteness at the vertex, since $S\ge1/140$ excludes the pentagon itself. Otherwise the face contains one of the four exceptions. The replay enumerates all such faces and all independent choices of active cuts, solves the linear systems over $\mathbb Q(\sqrt5)$, and checks $L(K)$ by exact elimination at every feasible candidate. It also excludes the four exceptions directly by the cutting inequalities. Thus $L(K)$ is positive definite on the full intersection. Two zero eigenvalues of $K$ would force a zero eigenvalue of $L(K)$, excluding every three-dimensional realization there.
+
+The only feasible error vector at tolerance $\tau$ is the pentagon corner, and its maximum error is $\tau$. This proves the sharp coefficient and uniqueness of the optimal squared-distance data. Run `rh-six-station-fixed-endpoint-sharp.py` for the Fourier and convex-polytope checks.
+
+#### Equality and crossing heights on the periodic frontier
+
+Fix \(0<c<1\) and use the frontier parameters \(b,m,G,L\), \(s=c^2\) and \(\lambda=(1-s)/(1+b)\). On a period of length \(\ell>0\), let \(y_*\) minimize the second-deficit integral at fixed \(x\) as in the support proof. Write \(u_i,v_j\) for the constant values of \(y_*\) on the full crossings from the lower edge to the upper edge and in the reverse direction, respectively. Define
+$$
+U(r)=\lambda\begin{cases}(r-b)^2,&r\le b+1,\\ 2(r-b)-1,&r>b+1,\end{cases}
+\qquad
+V(r)=\begin{cases}s(r-c)^2,&0<r\le1,\\s(1-c)^2+2\lambda(r-1),&r>1.\end{cases}
+$$
+The integrated support deficit satisfies
+$$
+\int_0^\ell(s+\lambda x-x^2+y^2)\,dt
+\ \ge\ \int_0^\ell(y-y_*)^2\,dt+\sum_i U(u_i)+\sum_j V(v_j).
+$$
+Equality in the periodic support line holds exactly for integer repetitions of the shared-height return, up to a shift of the time origin.
+
+Use the same contact potential as in the support proof, now extending the quadratic \(\lambda r^2+2sr\) linearly at \(R=b+1\). The contact charge still holds because \(\Psi'(r)/2\le\lambda r+s\). The up-crossing envelope \(A-\Psi\) loses exactly \(U(r)\) from its maximum at \(b\). For \(r\le1\), the down-crossing envelope is \(-r-r^3/3+sr-s/r\), with derivative zero at \(c\) and second derivative \(-2r-2s/r^3\le-2s\). For \(r\ge1\), its derivative is at most \(-2-2\lambda+2\lambda(b+1)+2s=-2\lambda\). Its loss from the maximum at \(c\) is therefore at least \(V(r)\). The maxima sum to zero as before. The first variation at \(y_*\) along the segment to the original feasible primitive gives \(\int y_*(y-y_*)\ge0\). Expanding the second-deficit difference gives the squared distance in the inequality.
+
+For zero support deficit, every up-crossing has height \(b\), every down-crossing has height \(c\), and \(y=y_*\). The strict inequality \(A(r)+D(r)<0\) for \(r>0\) rules out sign excursions opposite to the crossing direction and rules out all same-edge gaps. A positive-time interval on which the difference vanishes costs \(\lambda r+s>0\) per unit time in the excursion estimate. A period with no full crossings has strict loss as well, by the same-edge estimate on its gaps and the strictly negative contact reward whenever the contact set has positive measure. With no contacts the two excursion areas balance and the same strict bound applies, including the constant case.
+
+Each full crossing now consists of just one excursion of area one. An excursion of smaller area \(a\) incurs a strict loss from the term \(-(\lambda r+s)d/a\) in the bound per unit area. The strictly increasing peak bound used for \(A\) and \(D\) forces the peaks \(1\) and \(c\), respectively. Equality in \(t\ge d+a/d\) forces unit-slope ascent and descent and permits a plateau only at the peak. Indeed each side contributes at least \(\int_0^d(d-u)\,du\) to the integral of \(d-u\), and equality requires monotonicity and unit speed below the peak. The up-crossing is therefore the unit tent, and the down-crossing has plateau length \(1/c-c\). Between successive crossings the contact loss vanishes only at \(|y'|=1\) almost everywhere. The lower contact increases from \(c\) to \(b\), and the upper contact decreases from \(b\) to \(c\). These four pieces form the stated return, and each has equality in its corresponding estimate.
+
+#### The finite-period cost of centering
+
+Let \(\theta>0\) be the minimum of the five Bernstein coefficients of \(-r(A+D)\) in the support proof. Then \(-(A+D)\ge\theta\) on \(r>0\), by the Bernstein representation through \(r=1\) and monotonicity of \(-(A+D)\) afterwards. For every centered cell of duration \(\ell\ge c\),
+$$
+s+\lambda\mu-e\ \ge\ \frac{1}{\ell}\min\left\{\frac{c^4}{4},\frac{c^3}{12},\frac{sc\theta}{2+\theta}\right\}.
+$$
+If there is a down-crossing at height \(v\le c/2\), its loss is at least \(c^4/4\). Otherwise, whenever there are full crossings, the minimum of \(y_*\) is attained at a down-crossing. Between successive crossings the profile can change only on contacts and can move only in the prescribed direction on that edge. Hence \(y_*>c/2\) throughout. Since \(y\) vanishes at both ends and is unit Lipschitz, the squared distance on the two end intervals of length \(c/2\) is at least \(c^3/12\).
+
+With no full crossings, \(y_*\) is constant. Indeed it is constant off the contacts and monotone on the contacts at the only edge visited, so periodicity forces constancy. Write \(r\) for its value and \(I=\int(x-r)_+=\int(r-x)_+\). The excursion estimate gives integrated support deficit at least \(\theta I\). Each excursion has peak at most one because its area is at most one and its slope at most one. Thus \(\int(x-r)^2\le2I\), and the constant-height support deficit is also at least \(s\ell-2I\). Combining gives the third alternative in the bound. At \(r=0\), the mean condition forces \(x=0\) and the bound follows directly.
+
+The order \(\ell^{-1}\) is attained for the infimum of the mean support deficit. Put \(a=1/\sqrt2\), use a one-channel tent of height \(a\) to move from the center to the lower edge, and ramp the common height from zero to \(c\). After the repetitions reverse the common ramp and use the opposite tent to return to the center. The two connectors together have length \(C=4a+2c\), mass \(1/2+c^2\), and zero gain. Fill the remaining time, less than one period \(L\), at rest. For every \(\ell\ge C\) this gives mean support deficit at most \([s(C+L)+\lambda(1/2+c^2)]/\ell\).
+
+The same order holds at the exact gain rate \(e(c)=G(c)/L(c)\). Let \(M_\ell(e)\) be the infimum of the mean mass among centered cells of duration \(\ell\) with gain rate exactly \(e\). The support deficit bound gives \(M_\ell(e(c))-M(e(c))\ge\min\{c^4/4,c^3/12,sc\theta/(2+\theta)\}/(\lambda\ell)\). For the reverse bound choose a fixed \(B>2C(c)G'(c)/(L(c)e'(c))\) and take \(N=\lfloor(\ell-B)/L(c)\rfloor\) periods. Use the nearby parameter \(c_\ell>c\) determined by \(N G(c_\ell)=e(c)\ell\). This is possible for all sufficiently large \(\ell\), since \(e'(c)>0\) and \(G'(c)=2b'(c)-1-c^2>0\). In fact the numerator of \(b\) is positive and its derivative exceeds \(2(1-c^2)\), so \(b'(c)>2\). Put \(\delta=\ell-N L(c)\in[B,B+L(c))\). Taylor expansion gives
+$$
+c_\ell-c=\frac{G(c)}{G'(c)}\frac{\delta}{\ell}+O(\ell^{-2}),\qquad
+\ell-NL(c_\ell)=\frac{L(c)e'(c)}{G'(c)}\delta+O(\ell^{-1}).
+$$
+The leftover time fits the two connectors at \(c_\ell\), and any remaining time is idle. Their gains cancel, so the centered cell has exactly the target gain and exactly zero net primitive increment. The mean mass satisfies \(N m(c_\ell)/\ell=e(c)m(c_\ell)/G(c_\ell)=M(e(c))+O(\ell^{-1})\), and the connectors contribute \(O(\ell^{-1})\). Thus \(M_\ell(e(c))-M(e(c))\) has sharp order \(\ell^{-1}\) at every interior gain rate.
