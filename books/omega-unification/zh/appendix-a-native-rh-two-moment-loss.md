@@ -402,3 +402,18 @@ $$
 当 $L<U$ 时，若 $q=L$，移除条件要求 $b\le F(1)-F(0)$。若 $q=U$，则要求 $b\ge F(1)-F(0)$。若 $q$ 位于区间内部，则要求等号成立。当 $L=U$ 时，每个 $b$ 都满足移除条件，和满容量情形一致。 [端点弦条件的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L214)
 
 对 $F(t)=\sqrt t$，取 $q=\max(L,\min(U,1/4))$。两端点容量为正保证 $0<q<1$。在 $q$ 处唯一的支撑斜率为 $b=1/(2\sqrt q)$，它也满足移除条件。该斜率下的最大值为 $m(\sqrt q-q)$。在上面的两个 $B=1$ 算例中，裁剪到右端点 $1/16$ 得到斜率 $2$，裁剪到左端点 $81/100$ 得到斜率 $5/9$。当 $A=E=B=1$ 时，均值为 $1/4$，最优斜率为 $1$，最大值为 $1/4$。 [平方根最优值的 Lean 声明](https://github.com/the-omega-institute/trureturing/blob/4418cb13924e7f5ebd352149596dcc0dadc0d239/D5/S3/Geometry/ProbabilityTransport/JointCappedActiveBudgetSlope.lean#L369)
+
+### 上截点密度为零时的光滑性
+
+对 $[-1,1]$ 上任意连续非负密度及内点 $r$，仍取 $B=C((r,1])$、$b_*=1-r$。$H$ 在 $b_*$ 的某个邻域内二阶连续可微，当且仅当 $f(-1)f(r)=0$。乘积为零时，$H''(b_*)=B/2$。密度可以在包含 $r$ 的整个区间上为零。
+[涉及两处截点密度的 Lean 判据](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffSmoothness.quadratic_cutoff_boundary_smoothness)
+
+将密度原函数在 $-1$ 以下作常值延拓。满足预算的截点对 $(L,R)$ 保持中段质量 $P(R)-P(L)$ 固定，并满足 $L+R=-b$。若截点之和变化 $\delta$，分别把全部位移 $\delta$ 分给一个截点，所得中段质量夹住所需值。由连续性可取中间的截点对，使两处位移沿 $\delta$ 的方向或为零，且绝对值均不超过 $|\delta|$。因此密度间隙中的截点可以不唯一。
+
+记 $m$ 为转入下尾的带符号质量。若两处截点的单侧密度读数为 $a$ 和 $d$，原函数的增量满足
+$$
+ m=a\,\Delta L+o(|\delta|)=d\,\Delta R+o(|\delta|).
+$$
+结合 $\Delta L+\Delta R=\delta$，质量转移率为 $ad/(a+d)$，两处读数均为零时取零。去除部分的一阶矩变化为 $(L-R)m+o(|\delta|)$。当 $L=-1$ 时，下截点的两个单侧密度读数 $a$ 可以不同。若 $f(r)=0$，有这一下截点且满足预算的截点对满足 $P(R)=P(r)$，连续性与非负性给出 $f(R)=0$。质量转移率的上界为上截点密度，故曲率修正趋于零。
+
+取 $r=0$ 时，密度 $f(t)=t^2$ 给出 $B=1/3$ 和 $H''(1)=1/6$。密度 $f(t)=\max(|t|-1/2,0)$ 给出 $B=1/8$ 和 $H''(1)=1/16$，且 $r$ 周围整个区间内的密度均为零。
