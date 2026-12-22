@@ -842,8 +842,8 @@ $$
 
 有符号出发轴能分辨两个旋转首项相同的有限余量情形。记正标量闭合 Spin 提升为 $(w,\mathbf v)$，令 $z=|\mathbf v\cdot T_A|$。对高度误差为 $o(\alpha)$ 的精确保钟原生解，连续与原生路线的轴向大小一致分别为
 $$
-z_{\rm 连续}=\frac{k(P)\alpha\beta}{4\sqrt2}(1+o(1)),\qquad
-z_{\rm 原生}=\frac{\alpha\beta}{4\sqrt2}(1+o(1)).
+z_{\text{连续}}=\frac{k(P)\alpha\beta}{4\sqrt2}(1+o(1)),\qquad
+z_{\text{原生}}=\frac{\alpha\beta}{4\sqrt2}(1+o(1)).
 $$
 两条路线的内点中点在端点平面外的投影范数皆渐近于 $\alpha/\sqrt2$。连续中段弦在垂直于此投影和端点平面的方向上有首项 $k(P)\beta$，原生中段弦对应的系数为一。令 $N=(B+C)/2$、$W=C-B$，由行列式多线性有 $\det(A,B,C,D)=\det(A,N,W,D)$。因此其绝对值渐近于 $\sqrt{1-c^2}\,\alpha\beta/\sqrt2$ 乘相应伸长系数。代入四顶点精确轴向公式，其近恒等因子为 $1/(4\sqrt{1-c^2})$，得到所述轴向值。[精确轴向 Spin 公式](appendix-g-reflected-route-transport.md)
 
