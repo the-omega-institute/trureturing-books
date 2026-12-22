@@ -626,3 +626,56 @@ Carry the original gate actions by the same orthogonal change of frame used to i
 The signed gate group is the finite bilateral Hurwitz group. An action whose image enters an $O(\beta)$ neighborhood of the original midpoint cluster must fix the limiting seed. Its tangent action belongs to the twelve tetrahedral rotations. At the scale of the outer leg, the displayed branch seed approaches the second coordinate direction and the two original interior points approach the first. The tetrahedral orbit of the second direction consists of all six signed coordinate directions, with two actions for each image. The two actions giving the first direction yield the two original interior points. The other group images remain separated from the midpoint cluster by at least a constant times the outer leg angle. [Signed Hurwitz group and point stabilizers](appendix-g-matched-clock-prime-readouts.md)
 
 The constructed points lie at signed midpoint distances $\mp k_+\beta/2+o(\beta)$ along $V_0$. The original pair lies at distances $\mp\beta/2+o(\beta)$, and the difference of their prescribed heights is $o(\beta)$. Each constructed waypoint therefore has its corresponding original interior point as nearest orbit vertex. Those two vertices are realized by the original words, giving the upper bound at the same coefficient. Arbitrarily long words in the original alphabet still have this fixed-seed approximation error.
+
+### Exact full-span clock for all thin common height profiles {#ou-rh-thin-all-common-clock}
+
+For all sufficiently short thin common profiles with waist start, two body-metric right joins and the exact full-span clock can be obtained at the original signed endpoints and four heights. Let $\beta$ be the source repair's middle angle, $P=H(h_2-h_1)/\beta^2$, and $R_*=6+4\sqrt2$. Uniformly over the common profiles, $P\ge2/3+o(1)$ and $P=O(\ell)$. Let $k(P)>0$ solve $k^2-(1-P)k-R_*P=0$. The best maximum waypoint movement is $\beta(k(P)-1)/2+o(\beta)$, whether or not the full-span clock equality is imposed on the body-right repair. Each adjacent reset excess is asymptotic to $(R_*-1)P\beta^2/2$ for every such repair with movement $O(\beta)$.
+
+Use normalized increment coordinates and denote the repaired and spectral Schur matrices by $R,S$. The repair chord-length vector $l$ reads out the terminal height in these coordinates. Put $s=\sqrt{1-c^2}$, $\rho=\beta/s$, $a=R^{1/2}l/s$ and $J=R^{1/2}S^{-1}R^{1/2}-I$. Whitened height coordinates have unit length and obey $x^{\mathsf T}Jx=0$. Write $x=za+y$ with $y\perp a$, reflecting to positive $z$. The repaired terminal column minus the spectral one is $\Delta=Rl-Sl$. Its middle entry is $(2/3+o(1))\beta$ and its outer entries are $O(\beta/\ell)$. These follow by dividing the unnormalized terminal column differences by the repair chord lengths after successive subtraction. In particular the middle numerator is $(1+c)[u(1-v)-(p-q)]\sim2\beta^2/3$. Thus $Ja=R^{1/2}S^{-1}\Delta/s$ and $a^{\mathsf T}Ja\sim4\rho^2/9$. On $a^\perp$ the first-order form of $\ell J$ is $-(\log2)\operatorname{diag}(1,2)$ in limiting directions $(0,1,0)$ and $(1,0,-1)/\sqrt2$, by the thin increment Gram difference.
+
+The negative quadratic term bounds $|y|=O(\rho\ell)$ via the equation $z^2a^{\mathsf T}Ja+2z a^{\mathsf T}Jy+y^{\mathsf T}Jy=0$. Moreover
+$$
+P=z^2 C_0+\frac{z d_2}{\rho\beta}(R^{1/2}y)_2,\qquad
+C_0=\frac{(1+c)u(1-v)}{\beta^2}\to1,
+$$
+where $d_2$ is the middle chord norm. The mixed term in the energy equation is $a^{\mathsf T}Jy=(2/3+o(1))\rho(R^{1/2}y)_2+O(\rho|y|/\ell)$. Absorb the last term into the negative quadratic up to $O(\rho^2/\ell)$. Substitution gives $0\le\rho^2[(4/9+o(1))z^2+(4/3+o(1))(P-z^2 C_0)]+O(\rho^2/\ell)$. With $z\to1$ this proves the lower bound on $P$. The bound on $|y|$ gives $P=O(\ell)$.
+
+For the geometric construction put $M_1=1+P$. In the original spatial midpoint frame, $A\cdot V_0/\beta=(P-1)/2+o(M_1)$ and $D\cdot V_0/\beta=(1-P)/2+o(M_1)$. These follow from the two original middle-chord identities using the radial spatial term $-P\beta^2/2+o(P\beta^2)$. Both $W$ projections are asymptotic to $\alpha/\sqrt2$. The projection of $D-A$ onto the spatial midpoint tangent plane is $O(\beta\ell)$ because $|y|=O(\rho\ell)$. Apply the symmetric stretch $k$, heading change $\nu M_1\beta/\alpha$, and midpoint rotation $\xi M_1\beta^2/\alpha$ while retaining both heights. The two rightness equations and full-span clock equation have the following scaled leading terms in $C^1$ on bounded parameter neighborhoods:
+$$
+\begin{aligned}
+\frac{F_1}{M_1\beta^2}
+&=\frac{-k^2+k(1-P)+R_*P}{2M_1}-\frac{k\nu}{\sqrt2}+o(1),\\
+\frac{F_1+F_2}{M_1\beta^2}
+&=\frac{-k^2+k(1-P)+R_*P}{M_1}+o(1),\\
+\frac{xyz-c}{M_1\beta^2}
+&=\frac{(1-P)(k-1)/2-3(k^2-1)/4}{M_1}+\sqrt2\xi+o(1).
+\end{aligned}
+$$
+Here $1-y\sim k^2\beta^2/2$ and each metric correction is $(R_*-1)P\beta^2/2+o(M_1\beta^2)$. In the sum equation the slight heading change contributes $O(\beta\ell)\, O(M_1\beta/\alpha)\, O(\beta)=o(M_1\beta^2)$ when paired with $D-A$. In the clock equation the radial stretch contributes $-3(k^2-1)\beta^2/4$. The $V_0$ changes contribute $(1-P)(k-1)\beta^2/2$ and the opposite heading changes cancel to first order. The common shift contributes $\sqrt2\xi M_1\beta^2$. The same estimates for the first parameter derivatives follow from the trigonometric parametrization.
+
+Along any subsequence with $P$ converging in $[2/3,\infty]$, the sum equation has a simple positive root. It is $k(P)$ in the finite limit and $R_*$ at infinity. The other equations determine $\nu,\xi$ with nonzero derivatives. The limiting Jacobian is nonsingular, so the exact solutions exist nearby. The two rotations add $o(\beta)$ movement. For a competing $O(\beta)$ right repair, $F_1=0$ forces its middle $W$ component to be $O(M_1\beta^2/\alpha)=o(\beta)$. Its signed middle $V_0$ component divided by $\beta$ then obeys the same limiting sum equation, because the radial pairing with $D-A$ is $o(M_1\beta^2)$. The negative root at finite $P$ has larger distance from one. The change in middle chord bounds twice the maximum waypoint movement, proving sharpness. The local reset excess follows by the exact logarithmic identity.
+
+In transverse coordinates $Y=y/(\rho\ell)$ the limiting common-height set is the ellipse $(\log2)(Y_2^2+2Y_-^2)=4Y_2/3$. The energy equation converges uniformly on bounded $Y$ sets to this quadratic equation, whose gradient is nonzero along the ellipse. Sign changes along its normals provide nearby exact common profiles. Any point with $Y_2>0$ yields $P\to\infty$. For bounded $P$, the energy estimate strengthens to $|y|=O(\rho\sqrt\ell)$. With $\zeta=y_-/(\rho\sqrt\ell)$ the limiting equation is $4(P-2/3)/3=2\log(2)\zeta^2$. Varying the middle coordinate at fixed $\zeta$ gives a nonzero limiting derivative, so every finite $P\ge2/3$ is realized in the limit. Thus the possible movement coefficients fill the interval from $(k(2/3)-1)/2$ to $(R_*-1)/2$.
+
+The proper-time and closed-transport comparisons extend uniformly to this entire family. The terminal height slack is $1-c^2-H^2=s^2|y|^2=O(\beta^2\ell^2)$. Hence every matched one-join route has an angular leg of angle $O(\beta\ell)=o(\alpha)$. At least one such route exists by the first-angular meridional construction, since equality in the terminal height bound would require $a^{\mathsf T}Ja=0$. For the double route both waypoint movements are $O(\beta)$ and the outer height gains stay asymptotic to $\alpha/\sqrt2$. The body lengths retain the respective equivalents $\sqrt2\lambda\alpha$ and $\sqrt2\alpha\sqrt{\lambda^2+\mu^2}$. At a common ultrastatic arrival time $\mathcal T$, the one-join proper time exceeds the double-join proper time by $\mu^2\alpha^2/\mathcal T\,(1+o(1))$. The one-join closed rotation is $O(\alpha\beta\ell)$, while the double rotation keeps the equivalent $\alpha^2/2$. Therefore the archived inversion-odd prime panel retains separation radius $\alpha^2/(2\sqrt2)$ to leading order, even under independent rotations of the tangent frames.
+
+For the positive-stretch construction at any of these profiles, the original signed gate orbit in the transported frame still has only two orbit points within $O(\beta)$ of the middle cluster. The heading and midpoint changes are $o(\beta)$ uniformly. The two constructed points are at signed spatial distances $\mp k(P)\beta/2+o(\beta)$, while the original orbit points are at $\mp\beta/2+o(\beta)$. The heights differ by $o(\beta)$. Thus the best fixed-orbit approximation to this construction has maximum angular error $\beta(k(P)-1)/2+o(\beta)$, even with arbitrarily long words.
+
+### Changing the canonical native seed at fixed heights {#ou-rh-thin-canonical-seed-heights}
+
+In the canonical cubic-middle word template, changing the seed with an endpoint-registering common orthogonal map gives smaller waypoint errors when only the signed endpoints and total clock are prescribed. Write the canonical source as
+$$
+A=(w,z_0,x_0,y_0),\quad B=(w,x_0,y_0,z_0),\quad
+C=(w,x_0,-y_0,-z_0),\quad D=(w,z_0,-x_0,-y_0).
+$$
+Here $\beta\sim x_0^3$ and $z_0\sim-\beta/2$. Keep $x'^2+y'^2=x_0^2+y_0^2$, take $z'=b z_0$ and $y'=a\beta/2+o(\beta)$, and register the pairs $(w',z')$, $(x',y')$ to the source by rotations in their respective two-dimensional planes. The two signed endpoints then agree exactly. The reset product equation has an analytic branch with $a=b-1+o(1)$, from the coefficient $1+a-b$ at order $x_0^4$ when parameterizing $y'=a x_0^3/2$. The midpoint and half-chord errors give maximum waypoint error $\beta\sqrt{2(b-1)^2+(b-k(P))^2}/2+o(\beta)$. Minimizing over $b$ gives error $\beta(k(P)-1)/\sqrt6+o(\beta)$ in this template.
+
+Exact interior heights impose an additional obstruction in the same word template. Consider any nearby choice with $x'>0$, signed endpoints registered by a common orthogonal map, and waypoint distances $O(\beta)$ from the constructed repair. Since the middle chord is $O(\beta)$, one has $y',z'=O(\beta)$, and endpoint equality gives $x'=x_0+O(\beta^2/x_0)$. In the canonical coordinates before registration the height axis projects to $H(D'-cA')/(1-c^2)$ in the endpoint span. The orthogonal remainder has norm $O(\beta\ell/\alpha)$. The two identities
+$$
+(D'-A')\cdot(C'-B')=4y'(x'+z'),
+\qquad
+A'\cdot(C'-B')=-2(x'y'+y'z')
+$$
+therefore give $h_2-h_1=2y'+o(\beta)$. The prescribed height difference is $o(\beta)$, so $y'=o(\beta)$.
+
+Write $p',v',p'$ for the new adjacent overlaps. Exact full clock gives $p'^2 v'=c=p^2v$, and $v'-v=O(\beta^2)$ gives $p'-p=O(\beta^2)$. The outer overlap is $p'=1-x'^2-y'^2-z'^2+x'(y'+z')+y'z'$. Using the fixed endpoint radius and $y'=o(\beta)$ gives $z'=z_0+o(\beta)$. Thus the new middle chord length is $\beta+o(\beta)$. The body-right sum equation requires a signed stretch with magnitude bounded away from one. For finite $P_0\ge2/3$ the polynomial $k^2-(1-P_0)k-R_*P_0$ is negative at both $k=1$ and $k=-1$. For $P\to\infty$ the only bounded root is $R_*$. Hence this template cannot give exact heights, exact full clock, and both body right joins in the $O(\beta)$ neighborhood, even with a variable seed and endpoint registration.
