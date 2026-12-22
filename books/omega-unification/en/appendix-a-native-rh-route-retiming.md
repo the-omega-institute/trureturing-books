@@ -232,3 +232,53 @@ Use the retained waist route, whose exact least cap agrees with the global refer
 For a long positive interval choose its end at time $rT$ and put the last rest immediately before it. Its duration is determined by $L_{\rm S}$, and is $(1-b+o(1))h/U$. On the intervening motion the single speed is $U-\zeta$. For the other profiles place the final rest at $7T/8$, choose its duration from $L_{\rm S}$ and use no intermediate slowing. After the join rest, outside the remainder of a long positive interval or the short final rest, choose the constant double speed from its remaining distance and arrival time. Each such outside speed is below the single speed since the remaining loss from $U$ there is $(1-b+o(1))h$. The prefix outside speed is likewise below the single speed. Thus the number of positive intervals is the number prescribed by the profiles, including the connection inside a long positive interval. All stop durations are positive for the strict parameter choices. These formulas make the traveled lengths and arrival times exact.
 
 For each fixed profile the resulting total double deficit is $Tf(v)+(\Theta+o(1))h^2/(2T)$, where $\Theta$ is its energy $\int(1-B')^2$. The total single deficit is $L_{\rm S}g(U)+o(h^2/T)$. Its deviation from the upper cap value is only from the connection with speed $U-\zeta$. These integrated deficits are continuous in $U$. At the exact least cap their difference is nonnegative by the cap inequality, and at an available cap with $\theta>\Theta$ it is strictly negative. Hence some effective cap yields exact equality. The position and clock estimates converge to those of the profiles with the short rests resolving their jumps. At a boundary one can approach the target coefficient with strict energy slack. If necessary shorten the post-join plateau by a vanishing normalized time to gain strict slack, with only $o(h)$ added to the position bound. At $\theta=0$, $J\ge2$, use the exact least-cap constructions. This gives the claimed sharp frontier. The replay evaluates the lifted profiles and their timing on thin-scale lengths.
+
+### The speed cap with bounded tangential acceleration {#ou-rh-waist-one-join-acceleration-cap}
+
+Keep the repaired thin middle-axis routes, equal reset clock and fixed arrival time $T$. Let $h$ be the double middle-leg length, $v=L_{\rm D}/T$, and impose $|v_i'|\le A$ for fixed $A>0$ on the absolutely continuous scalar spatial speeds. Endpoint speeds are free. In the native thin regime $h\asymp\alpha^3$ and $v\asymp\alpha$. For exact common total proper time, the least common speed cap with only endpoint time information satisfies
+$$
+V-v=(1+o(1))\frac{(3vh/\sqrt{2A})^{2/3}}{T}.
+$$
+If the schedules must also keep the maximum simultaneous position error $(1+o(1))h$, the least speed excess has the sharp order
+$$
+V-v\asymp \frac{v\sqrt{h/A}}{T}.
+$$
+The first formula includes its coefficient. The second gives matching orders at the optimal leading position precision.
+
+#### The endpoint time constraint
+
+Put $f(u)=1-\sqrt{1-u^2}$ and let $q_i=V-v_i\ge0$. These functions are $A$-Lipschitz. Write $m_i=\int_0^T q_i$ and $\Delta=L_{\rm D}-L_{\rm S}$, so $m_{\rm S}-m_{\rm D}=\Delta\ge(1+o(1))h$. For a nonnegative $A$-Lipschitz function with mass $m\downarrow0$, its least value $q_0$ is at most $m/T$. If its maximum is $Q$, integrating along a segment from the least to the greatest value gives, for every nonnegative $\psi$ on $[q_0,Q]$,
+$$
+\int_0^T\psi(q(t))\,dt\ge A^{-1}\int_{q_0}^Q\psi(s)\,ds.
+$$
+This follows by applying the chain rule to an antiderivative of $\psi$ along that segment. First use $\psi(s)=s$ to bound $Q=O(\sqrt{Am}+m/T)$. Then use $\psi(s)=Qs-s^2$ to get $\int q^2\le Qm-Q^3/(6A)+o(\sqrt A m^{3/2})$. Maximizing the cubic in $Q$ gives
+$$
+\int_0^T q^2\le (1+o(1))\frac{2\sqrt{2A}}{3}\,m^{3/2}.
+$$
+The one-sided triangle $q(t)=(\sqrt{2Am}-At)_+$ realizes the leading bound exactly for small $m$.
+
+Let $\bar v_{\rm S}=L_{\rm S}/T\le v$. Jensen gives double deficit at least $Tf(v)$. The single variance is at most the bound on $\int q_{\rm S}^2$ above. Since $f''=1+O(V^2)$ on the speed range, equal total deficits require
+$$
+Tf(v)-Tf(\bar v_{\rm S})\le (1+o(1))\frac{\sqrt{2A}}3 m_{\rm S}^{3/2}.
+$$
+For fixed $V$, the maximum single deficit among all absolutely continuous speeds with a given integral is nondecreasing in that integral. If a shorter route attained the desired deficit, replace its speed by $\min(V,v_{\rm S}+c)$ for some $c\ge0$ until its integral is $L_{\rm S,max}$. This map preserves the acceleration bound, increases the deficit, and is feasible because $L_{\rm S,max}<L_{\rm D}\le VT$. Therefore cap feasibility implies that at length $L_{\rm S,max}$ the upper deficit bound is at least $Tf(v)$. It suffices to consider $V-v=O((vh/\sqrt A)^{2/3}/T)$ for the lower bound. At the maximal single length, $\Delta=L_{\rm D}-L_{\rm S,max}\sim h$, so $Tf(v)-Tf(\bar v_{\rm S})\sim vh$ and $m_{\rm S}=T(V-v)+O(h)$. The displayed estimate then gives the first coefficient.
+
+For attainment take the retained waist route, for which $\Delta\sim h$. Run the double route uniformly at $v$ and use the one-sided triangle for $q_{\rm S}$ with mass $m$. Set $V=(L_{\rm S}+m)/T$. Its peak defect is $o(v)$ at the required scale since $h=o(v^2)$, so these speeds are positive and subluminal. The single deficit varies continuously with $m$. Its excess over $Tf(L_{\rm S}/T)$ is $(1+o(1))\sqrt{2A}m^{3/2}/3$ by the variance expansion. Hence masses a fixed factor below and above $(3vh/\sqrt{2A})^{2/3}$ bracket exact common proper time. Letting that factor tend to one gives the claimed coefficient.
+
+#### Additional cost of the whole-route position constraint
+
+Any paired schedule within $O(h)$ has $|s_{\rm D}(t)-s_{\rm S}(t)|=O(h)$ uniformly. By the whole-route localization, its waypoint has angular offset $O(\beta)$ and both long legs match the double angular axes to this accuracy. For corresponding legs the projected angular progress differs by $O(h)$ and its conversion to body arclength costs only $O(\beta^2/\alpha)=o(h)$. When the two paired points lie on different legs, their projections can be close only within $O(h)$ of the turn by the transverse angular directions. The same holds if one point is on the middle leg. This proves the relative progress bound. The difference $d=v_{\rm D}-v_{\rm S}$ is $2A$-Lipschitz. Starting at a point with magnitude $|d|$, a one-sided interval of length $|d|/(4A)$ has the same sign and at least half that magnitude. For the small speeds this interval fits on one side. The progress bound then yields $\|d\|_\infty=O(\sqrt{Ah})$.
+
+In this position class $\Delta\sim h$. Define $F_V(q)=f(V-q)-f(V)+f'(V)q$. The equality of total deficits gives $\int(F_V(q_{\rm S})-F_V(q_{\rm D}))=f'(V)\Delta$. For caps with $V\sim v$ the derivative satisfies $0\le F_V'(q)\le(1+o(1))q$. As $q_{\rm S}-q_{\rm D}=d$, this yields
+$$
+f'(V)\Delta\le(1+o(1))\frac{\|d\|_\infty}{2}(m_{\rm S}+m_{\rm D}).
+$$
+Thus $T(V-v)+h$ is at least of order $v\sqrt{h/A}$. The latter dominates $h$ since $h=o(v^2)$ and $A$ is fixed. This proves the position-constrained lower order. Caps farther from $v$ already satisfy the lower order.
+
+#### A position-compatible construction
+
+Use the retained waist route and let $t_P=a_1/v$ be the first double join time. Run the double route uniformly at $v$. For the single baseline speed use $u(t)=v-\Delta\psi(t)/\int\psi$, where $\psi$ is one on $[0,t_P/2]$, decreases linearly to zero at $t_P$, and stays zero. It has exact length $L_{\rm S}$ and spends both the middle and terminal windows at speed $v$. At the first double join its progress is $\Delta$ behind $P$. At the second it is $\ell=h-\Delta=o(h)$ beyond $P$, and the remaining outer lengths match. Its baseline deficit is below the double deficit by $(1+o(1))v h$. During the first window the progress lag is at most $\Delta$. During the middle it is at most $h+o(h)$ in spatial distance by comparison via $P$. On the last window the angular separation is $o(h)$ and the height gap is at most $h+o(h)$. The sharp position coefficient is therefore one.
+
+Add an arclength-preserving speed perturbation on an early shared interval of length $L=t_P/4$. The baseline there is constant and its position distance is at most $h/3+o(h)$. Set $d_0=\sqrt{Ah}/8$ and use $N=\lceil 4Avh/d_0^3\rceil$ equal cells of width $\tau=L/N$. In each cell add a nonnegative triangular function of width $\tau$ and peak $p=4d_0^2/(A\tau)$, minus a centered triangular dip of peak $d_0$, width $4d_0/A$, and slope magnitude $A/2$. Both functions have the same area $2d_0^2/A$, so each cell retains its original travel length and the maximum intermediate position shift is at most $h/32$. The dip fits inside the cell for small spans, $p=O(v\sqrt{h/A}/T)$, $p/d_0\to0$, and the total slope magnitude is at most $A/2+2p/\tau<A$. Speeds stay positive because $d_0=o(v)$. The rest of the trajectory keeps its baseline progress.
+
+The dip contributes $4d_0^3/(3A)$ to the squared perturbation integral in each cell, and the cross term costs at most $4p d_0^2/A=o(d_0^3/A)$. Thus the integral is at least $d_0^3/A$ per cell. Strong convexity and zero mean imply a full-amplitude deficit gain at least $N d_0^3/(2A)\ge2vh$. Scaling all perturbations by a common number in $[0,1]$ preserves the length, acceleration bound and position margin. Continuity supplies exact common proper time. The peak speed satisfies $V\le v+O(v\sqrt{h/A}/T)$, and at the second double join the latitude separation still gives the sharp location coefficient. This proves the upper order.
