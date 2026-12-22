@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "09bcd2185c8a99d17fbf70f79bc1b94cf71a286b",
-  "pinned_at": "2026-12-22T14:44:44Z",
+  "commit": "9f38ae65dcdf3e5d900f24dd02b0792252243184",
+  "pinned_at": "2026-12-22T16:55:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21608,6 +21608,19 @@
       "statement_id": "sha256:e1b44e981348b4099b37fc978c44a5d870d25a933ea0ab0f642c1b0fe1e45769",
       "line": 313,
       "signature": "theorem quadratic_cutoff_boundary_nonnegative {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hfr : 0 < f r) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature.quadratic_cutoff_complementary_densities_allow_stable_curvature": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_complementary_densities_allow_stable_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:1d4e07d2f357851f5005d81f400557c06e1fd58f2cda4c21e54d8cb37d535321",
+      "line": 700,
+      "signature": "theorem quadratic_cutoff_complementary_densities_allow_stable_curvature : let displacement",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
