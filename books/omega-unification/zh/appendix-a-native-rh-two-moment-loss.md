@@ -435,6 +435,25 @@ $$
 
 [有界曲率聚点区间的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureCluster.quadratic_cutoff_curvature_cluster_classification)
 
+### Lipschitz 入端剖面迫使曲率收敛
+
+记两个入端密度剖面为 $g_L(t)=f(-1+t)$ 与 $g_R(t)=f(t)$，并令 $P_i(t)=\int_0^t g_i(y)\,dy$，其中 $i=L,R$。保持 $[-1,1]$ 上的连续非负密度、读数 $-x^2$ 与固定预算 $B=C((0,1])$。假设两个剖面在某个 $0<\delta\le1$ 对应的 $[0,\delta]$ 上分别满足统一的两点 Lipschitz 界，且当 $t\downarrow0$ 时有 $P_i(t)/t^2\to c_i>0$。两个系数 $c_i$ 可以不同。
+
+固定任意 $\eta>0$，在 $t$ 与 $(1+\eta)t$ 之间对 $P_i$ 应用中值定理。设 $M_i$ 是 $g_i$ 的 Lipschitz 常数，则
+$$
+\left|\frac{g_i(t)}{t}-\frac{P_i((1+\eta)t)-P_i(t)}{\eta t^2}\right|\le M_i\eta.
+$$
+绝对值内第二项趋于 $(2+\eta)c_i$。先令 $t\downarrow0$，再令 $\eta\downarrow0$，得到 $g_i(t)/t\to2c_i$。
+
+在实际配平截点上，把这些密度极限作为一次幂输入代入常规曲率公式。上端密度极限给出 $f(0)=0$。边界光滑性判据随即给出 $1$ 处的 $C^2$ 正则性和 $H''(1)=B/2$。对充分小的 $s>0$，一阶和二阶常规导数均在 $1-s$ 处存在，且
+$$
+K(s)=\frac{H''(1-s)-B/2}{s}
+\longrightarrow \frac{2}{\bigl(c_L^{-1/2}+c_R^{-1/2}\bigr)^2}.
+$$
+特别地，系数 $c_L=c_R=1/2$ 给出极限 $1/4$。原函数的极限和 Lipschitz 界足以推出此结论。
+
+[Lipschitz 截断曲率的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffLipschitzCurvature.quadratic_cutoff_curvature_of_lipschitz)
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义
