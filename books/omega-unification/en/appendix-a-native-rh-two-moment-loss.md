@@ -231,6 +231,29 @@ The formulas concern the measure relaxation on a compact carrier. A zero cap or 
 
 For $K=\{0,1\}$, $F=0$, $C=\delta_0+\delta_1$, and $B=1$, the fixed-slope objective is $H(b)=|b|$. At $b=0$ every pair attains the corrected maximum. Moving one unit from one endpoint to the other gives the two extreme moment differences $-1$ and $1$. The ordinary left and right derivatives at zero are $-1$ and $1$. At nonzero slope the sole optimal moment difference is $1$ for $b<0$ and $-1$ for $b>0$.
 
+## How far can a near-optimal moment difference move?
+
+Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
+$$
+\omega(\eta)=\sup_{t\in K,\ d(t)<\eta}\operatorname{dist}(t,[l,u]),
+\qquad D=\max K-\min K.
+$$
+For every $\eta>0$ the distance to the optimal interval satisfies
+$$
+\operatorname{dist}(x,J)\le
+m\omega(\eta)+D\left(
+\min\bigl\{m,\,\max\{C(0<\tau-d<\eta),C(0<d-\tau<\eta)\}\bigr\}+\frac{\delta}{\eta}
+\right).
+$$
+
+Use common mass $m=B$ at a positive cutoff and $m=\min(B,C(K))$ at zero. The qualifying tail bounds allow any input pair to be padded to $m$ with the same submeasure of the unused cap on both sides. This preserves $x$ and $Q$. On the removal side, replace the mass below the cutoff and fill the missing part of the strict tail. Resize the existing plateau fill by a submeasure or by a portion of the unused plateau capacity. If the below-cutoff removal mass is $\alpha$ and the missing strict-tail mass is $\beta$, the old and repaired removals share a submeasure that leaves residual mass $\max(\alpha,\beta)$ on each side. The residual moments lie in an interval of length $D\max(\alpha,\beta)$.
+
+[Lean cutoff moment stability theorem](https://github.com/the-omega-institute/trureturing/blob/4f13595ec399f2cecc47757608730d1118b4876b/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Stability.lean#L346)
+
+For the addition moment, mass with $d<\eta$ lies within $\omega(\eta)$ of $[l,u]$. The remaining mass contributes an error bounded by $D$ times its mass. The cutoff loss identity charges the three masses at deficit distance at least $\eta$ together against $\delta/\eta$. Use the larger capacity of the two punctured half bands, capped at the common mass $m$. The below-cutoff removal has mass at most $m$, and the strict-tail capacity is also at most $m$. Pairing the repaired removal with additions concentrated at $l$ and at $u$ then compares the original moment difference with the interval of exact optimizers.
+
+This estimate permits atoms at the cutoff and fractional plateau fills. With zero budget or zero capacity every feasible pair vanishes and $J=\{0\}$. The diameter factor in the removal estimate is attained on $K=\{0,1,2\}$ with $d(t)=2-t$, $\tau=1$ and cap weights $(1/2,1,1/2)$. At mass one, removal weights $(0,1/2,1/2)$ repair to $(1/2,1/2,0)$. Each residual has mass $1/2$ and the first moments differ by one.
+
 ## Stability under small additions to the cap
 
 Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,

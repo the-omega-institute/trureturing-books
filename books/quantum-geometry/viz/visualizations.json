@@ -18980,6 +18980,78 @@
       "lean": []
     },
     {
+      "id": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox",
+      "code": "OMEGA//FEISTEL-DOF-12",
+      "title": "十二位可逆动力学与改写自由度",
+      "title_en": "Twelve-bit reversible dynamics and the freedom to rewrite",
+      "summary": "锁定过去的三位，改变内部六位。穷举第二拍的八个方向，比较可逆改写与擦除，再看改写预算如何限制刷新次数。",
+      "summary_en": "Lock the three past bits and rewrite the six inner bits. Count the eight outcomes on tick two, compare a permutation with erasure and see how the rewrite budget limits refreshes.",
+      "path": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox/",
+      "thumbnail": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.53",
+      "presets": [
+        "three-tier-3plus3plus6-dof-permission-locks",
+        "feistel-leapfrog-4096-bijection-and-four-gates",
+        "gauge-invisibility-tick1-and-8way-fanout-tick2",
+        "landauer-bijection-vs-irreversible-erasure-heat",
+        "bandwidth-proper-time-tax-and-causal-accountability"
+      ],
+      "preset_titles": {
+        "three-tier-3plus3plus6-dof-permission-locks": {
+          "zh": "三层写入权限",
+          "en": "Who can write each bit?"
+        },
+        "feistel-leapfrog-4096-bijection-and-four-gates": {
+          "zh": "四种门与可逆跳步",
+          "en": "Reverse the four gates"
+        },
+        "gauge-invisibility-tick1-and-8way-fanout-tick2": {
+          "zh": "第二拍的八个方向",
+          "en": "Eight ways out on tick two"
+        },
+        "landauer-bijection-vs-irreversible-erasure-heat": {
+          "zh": "擦掉一位的代价",
+          "en": "The cost of erasing a bit"
+        },
+        "bandwidth-proper-time-tax-and-causal-accountability": {
+          "zh": "改写预算与固有时",
+          "en": "A budget for proper time"
+        }
+      },
+      "tags": [
+        "可逆计算",
+        "自由度",
+        "规范自由",
+        "信息擦除",
+        "固有时"
+      ],
+      "tags_en": [
+        "Reversible computing",
+        "Degrees of freedom",
+        "Gauge freedom",
+        "Erasure",
+        "Proper time"
+      ],
+      "theory": [
+        {
+          "label": "§38.53",
+          "label_en": "§38.53",
+          "href": "../zh/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html",
+          "href_en": "../en/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html"
+        },
+        {
+          "label": "A211",
+          "label_en": "A211",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "layerless-timeless-finite-window-projection-sandbox",
       "code": "OMEGA//FINITE-WINDOW-24",
       "title": "有限窗口里的层与时间",
