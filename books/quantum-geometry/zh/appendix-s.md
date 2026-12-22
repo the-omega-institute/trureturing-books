@@ -578,12 +578,18 @@ $s$ 为常值或 $s = (\mathtt{10})^{N/2}$ 时 $d(s) = \infty$。对其余的 $s
 
 因此，每个 $N \ge 5$ 的环都可取一个含 `01010` 的配置作为无前驱态。
 
+记 $A_N$ 为周期环上一步更新所得的长度 $N$ 的输出词集合，$B_N$ 为双向无限线上一步更新后可读到的长度 $N$ 的连续输出词集合。把环输入周期延拓到直线，就能在直线上实现环的输出词。反过来，一段长度 $N$ 的输出只依赖覆盖它及其左右各一格的输入。
+
+::: {.theorem #thm-appendix-s-periodic-line-image-words title="周期环和直线的一步像词" lean="D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage.ring_image_subset_line_words D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage.line_words_eq_ring_interior D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage.ring_line_image_card_bounds"}
+对任意字母表上的半径一规则，当 $N \ge 1$ 时有 $A_N \subseteq B_N$。当 $N \ge 0$ 时，$B_N$ 恰为 $A_{N+2}$ 中各输出词删去首尾两格所得到的集合。若字母表有限，对 $N \ge 1$ 记 $a_N = |A_N|$、$b_N = |B_N|$，则 $a_N \le b_N \le a_{N+2}$。
+:::
+
 **有前驱的配置数与增长率（`手工推导` / `NUM`）。** 对 $b \in \{0, 1\}$，令 $M_b$ 为以相邻两格的取值 $(u, v)$ 为下标的 $4 \times 4$ 布尔矩阵，$M_b[(u, v), (v, w)] = 1$ 当且仅当 $f(u, v, w) = b$。环长 $N$ 上的配置 $s$ 有前驱，当且仅当布尔乘积 $M_{s_1} M_{s_2} \cdots M_{s_N}$ 的对角线上有非零元：一个前驱就是一条逐格读出 $s$ 并回到起点的闭路，见 [@thm-appendix-s-periodic-predecessor-closed-walk]。对 `Rule 110`，$M_0$ 与 $M_1$ 生成的布尔矩阵幺半群恰有 $75$ 个元素（含单位元）。记 $a_N$ 为环长 $N$ 上有前驱的配置数、$E_N = 2^N - a_N$ 为伊甸园态的个数，则对一切 $N \ge 2$
 
 $$
 a_N \;=\; 1 + P_N - Q_N, \qquad \begin{aligned} P_N &= 2P_{N-1} - P_{N-2} + P_{N-3} + P_{N-4}, & (P_0, P_1, P_2, P_3) &= (4, 2, 2, 5), \\ Q_N &= Q_{N-1} + Q_{N-4}, & (Q_0, Q_1, Q_2, Q_3) &= (4, 1, 1, 1), \end{aligned}
 $$
 
-其中 $P_N$ 与 $Q_N$ 分别是 $x^4 - 2x^3 + x^2 - x - 1$ 与 $x^4 - x^3 - 1$ 的四个复根的 $N$ 次幂之和。例如 $P_{16} = 28{,}166$、$Q_{16} = 173$，故 $a_{16} = 27{,}994$、$E_{16} = 37{,}542$，与按定义穷举所得一致；$N = 1$ 时公式给 $2$，而 $a_1 = 1$。前一个四次式在 $(1, 2)$ 内的实根 $\lambda = 1.8971794\ldots$ 的模严格大于两个四次式其余各根的模，所以 $a_N = \lambda^N (1 + o(1))$，有前驱的配置所占比例 $a_N / 2^N$ 按 $(\lambda / 2)^N \approx 0.9486^N$ 趋于零（$N = 100$ 时约为 $0.5\%$）：环越长，伊甸园态越是常态而不是例外。双向无限线上一步像中出现的长度 $N$ 的词数有同样的增长率，即一步像集的拓扑熵为 $\log_2 \lambda \approx 0.9239$ 比特每格。
+其中 $P_N$ 与 $Q_N$ 分别是 $x^4 - 2x^3 + x^2 - x - 1$ 与 $x^4 - x^3 - 1$ 的四个复根的 $N$ 次幂之和。例如 $P_{16} = 28{,}166$、$Q_{16} = 173$，故 $a_{16} = 27{,}994$、$E_{16} = 37{,}542$，与按定义穷举所得一致；$N = 1$ 时公式给 $2$，而 $a_1 = 1$。前一个四次式在 $(1, 2)$ 内的实根 $\lambda = 1.8971794\ldots$ 的模严格大于两个四次式其余各根的模，所以 $a_N = \lambda^N (1 + o(1))$，有前驱的配置所占比例 $a_N / 2^N$ 按 $(\lambda / 2)^N \approx 0.9486^N$ 趋于零（$N = 100$ 时约为 $0.5\%$）：环越长，伊甸园态越是常态而不是例外。由 [@thm-appendix-s-periodic-line-image-words] 的 $a_N \le b_N \le a_{N+2}$，双向无限线上一步像中出现的长度 $N$ 的词数有同样的指数增长率。一步像集的拓扑熵为 $\log_2 \lambda \approx 0.9239$ 比特每格。
 
 公式对一切 $N \ge 2$ 成立的依据是一条精确整数恒等式（`NUM`）：$a_N = u A^N v$，其中 $A$ 是上述 $75$ 态幺半群自动机的转移计数矩阵（$A$ 的 $(g, h)$ 元是满足 $g M_b = h$ 的 $b$ 的个数），行向量 $u$ 标出单位元，列向量 $v$ 标出对角线上有非零元的那些元素；令 $q(x) = (x - 1)(x^4 - 2x^3 + x^2 - x - 1)(x^4 - x^3 - 1)$，用大整数算得 $A^2 q(A) v = 0$，故 $a_N$ 自 $N = 2$ 起满足以 $q$ 为特征多项式的九阶递推；$1 + P_N - Q_N$ 满足同一递推，并在 $N = 2, \dots, 10$ 上与 $a_N$ 相等。另一个不共用代码的程序按定义穷举到 $N = 32$，结果相同。一步像集是正则语言、其增长率由有限自动机给出，这一方法见 Wolfram（1984）；该文的表只列对称且保持全零配置的规则，不含 `Rule 110`。

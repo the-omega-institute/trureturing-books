@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a946213bd6a4c5591a64590f3ec36786f7f03816",
-  "pinned_at": "2026-12-21T01:51:30Z",
+  "commit": "5d000c2f252dd0c756cd22f1b64b17569282ba0c",
+  "pinned_at": "2026-12-21T04:30:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -50301,6 +50301,44 @@
       "statement_id": "sha256:3a219ac2d68657b46c6067072d2f1d5d152d8cad1f42dfce21aecb571cf9a3a0",
       "line": 121,
       "signature": "theorem eigenvalue_lt_of_pos (a : E) (hB : B.IsPositive) (hBa : B a ≠ 0) (hn : finrank ℂ E = n) (k : Fin n) {s t : ℝ} (hst : s < t) (hpos : 0 < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k) : ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (s : ℂ) = (s : ℂ)))).eigenvalues hn k < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage.line_words_eq_ring_interior": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.PeriodicImageLanguage.line_words_eq_ring_interior",
+      "kind": "theorem",
+      "statement_id": "sha256:de6cc1ee0c81e3ff5c57ceb73e3e0becf1e48f8b5845ad0cc1ab9fb070cd6994",
+      "line": 65,
+      "signature": "theorem line_words_eq_ring_interior (n : Nat) : Set.range (lineWord rule (n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage.ring_image_subset_line_words": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.PeriodicImageLanguage.ring_image_subset_line_words",
+      "kind": "theorem",
+      "statement_id": "sha256:de6cc1ee0c81e3ff5c57ceb73e3e0becf1e48f8b5845ad0cc1ab9fb070cd6994",
+      "line": 31,
+      "signature": "theorem ring_image_subset_line_words (n : Nat) : Set.range (ringStep rule (n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage.ring_line_image_card_bounds": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/PeriodicImageLanguage",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.PeriodicImageLanguage.ring_line_image_card_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:de6cc1ee0c81e3ff5c57ceb73e3e0becf1e48f8b5845ad0cc1ab9fb070cd6994",
+      "line": 101,
+      "signature": "theorem ring_line_image_card_bounds [Finite Alphabet] (n : Nat) : let pad",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
