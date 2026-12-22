@@ -778,3 +778,77 @@ For the explicit profile the two Schur columns have asymptotically equal coeffic
 Near the threshold one can use a finite-span value instead of the limiting one. Let $x_0$ be the positive canonical source coordinate and take $L$ to be the actual normalized terminal slack. For all small $x_0>0$ there is an analytic threshold $L_{\rm crit}(x_0)=L_{\rm crit}+O(x_0^2)$ in a fixed neighborhood of $L_{\rm crit}$. There are respectively zero, one and two nearby positive-parameter solutions below, at and above this threshold. These solutions give the distinct interior height pairs at fixed endpoints.
 
 For the local argument parameterize the height axis directly by its scaled components $U,V$ in the perpendicular endpoint plane. Its terminal height is $s\sqrt{1-\rho^2(U^2+V^2)}$, with $s=\sqrt{1-c^2}$. At fixed direct overlap the clock equation first solves for the middle coordinate $z$. The body sum then solves for $A$ with nonzero derivative $R_*$. The difference equation can be solved in $U$ as a function of $V$ near the minimizing point. Its limiting derivative after eliminating $A$ is $-p/2\ne0$, because $p=(1+V)/R_*$ at leading order. This gives a smooth curve whose squared slack is $U(V,x_0)^2+V^2$. The limiting squared slack has a nondegenerate minimum by the strict second derivative above. Therefore the minimum and its parameter continue analytically, and the level equation has the stated root counts near the minimum. In the scaled equations all factors are analytic and even in $x_0$. This uses that the canonical source coordinates, the angle $\beta$, and the heights extend with odd parity and that the meridional factors are even in height. The threshold differs by $O(x_0^2)$. The full-scale reduction excludes the second configuration, and the positive minimum lies strictly below all feasible negative-parameter minima, so no additional branch enters this neighborhood.
+
+### Least height change on the native clock branches {#ou-rh-thin-native-height-minimum}
+
+Keep the signed endpoints of any sufficiently short thin common profile. In the source endpoint frame let $U_{\rm RH}$ be the height-axis radial component $m_U/\rho$, with $\rho=\beta/\sqrt{1-c^2}$, and let $L$ be its normalized perpendicular norm. Define the height error as the maximum absolute change of the two interior heights. The full clock and the two body-metric right joins are exact throughout.
+
+If $L$ tends to a finite value for which the real roots of
+$$
+f(p)=L^2,\qquad f(p)=4(1-1/p)^2+(R_*p-1)^2,\quad p\ne0
+$$
+are nonempty and simple, the least error is
+$$
+\frac{\beta}{2}\min_{f(p)=L^2}|2(1-1/p)-U_{\rm RH}|+o(\beta).
+$$
+The root set in this formula may be evaluated at the limiting $L$. Positive roots enter at the threshold above. Negative roots have their own strictly higher threshold. In fact $f(-s)=4(1+1/s)^2+(R_*s+1)^2$ for $s>0$ is strictly convex, and is larger than $f(s)$ for every $s$. At each threshold the corresponding finite-span branch count is determined by its own analytic minimum. The same endpoint-frame proof applies because the parameter derivative in the difference equation is $-p/2\ne0$. For each exact clock branch the midpoint height is $H/2+\beta U/2+o(\beta)$ and the middle increment is $o(\beta)$. The source midpoint has the same expansion with $U_{\rm RH}$. This gives the error formula. All competitors achieving a bounded error divided by $\beta$ are in the two configurations of the finite reduction, and the angle-difference obstruction excludes the second. Every simple limiting root is reached by the analytic equations of the first.
+
+If $L\to\infty$, there are exactly four first-configuration solutions near the prescribed leading heights for all sufficiently short spans, up to registrations with the same height components. Their radial components are respectively $L+o(1)$, $-L+o(1)$, and $2+o(1)$ for each of the other two. The least error is
+$$
+\frac{\beta}{2}\min\bigl\{|U_{\rm RH}-2|,\ L-|U_{\rm RH}|\bigr\}+o(\beta).
+$$
+
+For this case $L=O(\ell)$ by the common height ellipse. The same leading horizontal and finite-word reduction applies to competitors with $o(\alpha)$ height error. The second configuration again has middle radius $\delta\asymp x^2$, $y\asymp x^3$, $|z|\asymp x^2$, and angle difference $4(2-R_*)yz(1+o(1))$. Indeed, replacing the finite normalized slack by $L$ adds $O(x^2 L\delta)$ to the middle-height estimate and $O(x^3 L\delta)$ to the angle sum. At $\delta\asymp x^2$ this changes the middle-height estimate by $o(x^3)$. The signs of the clock residual at $\delta\ll x^2$ and $\delta\gg x^2$ persist since $xL\to0$. The extra contribution $O(x^3L)$ to midpoint height is $o(x^2)$. Thus the angle difference remains nonzero. In the first configuration the same sum and clock bound gives $\delta=O(\beta)$ and $y=O(\beta^2(1+L)/x)$, so $A=4xy/\beta^2=O(1+L)$.
+
+For uniform control of the first-configuration equations set $r=\sqrt{(1-c)/2}$, let $\beta=r^3 B(r^2)$ with $B(0)=1$ analytic, and use the coordinates $y=A\beta^2/(4r)$, $x=\sqrt{r^2-y^2}$ and $z=r^3 Z/2$. The defining body of the coordinates has $w^2=1-r^2-z^2$. The clock residual divided by $r^4$ is $1+Z+O(r^2\operatorname{poly}(1+|A|))$ on bounded $Z$, with the same estimate on first derivatives of the remainder. This follows by expanding $p=1-r^2-z^2+x(y+z)+yz$, $v=1-2(y^2+z^2)$. It solves for $Z=-1+o(1)$ uniformly on $|A|\le C(1+L)$ with first derivatives. For the registered frame use the exact height formulas
+$$
+h_N=\frac{H(w^2+xz)}{2(w^2+z^2)}
+       +\rho U\,\frac{w(x-z)}{\sqrt{w^2+z^2}},\qquad
+\Delta'=\frac{H y(x+z)}{r^2}+\rho V\,\frac{2(y^2-xz)}r .
+$$
+The endpoint height is $H=\sqrt{1-c^2}\sqrt{1-\rho^2(U^2+V^2)}$. The two angle equations, divided by $\beta^2$ for the sum and by $(R_*-1)r^2\beta^2$ for the difference, have respectively the leading expressions
+$$
+R_*A+(R_*-1)V-1,\qquad (U/2-1)(A+V)+1 .
+$$
+The remainders and their first derivatives are $O(r^2\operatorname{poly}(1+|A|+|U|+|V|))$. In the height formulas the square roots have arguments $1+O(r^2\operatorname{poly}(1+|A|+|U|+|V|))$. Expand them and the smooth even meridional factor through the first nonzero powers of $r$. The height difference starts at $r^5$ and the offset of $h_N$ from $H/2$ at $r^3$. Substitution into the exact sum and difference products gives the displayed estimates after cancelling $r^6$ and $r^8$ respectively. All polynomial factors in the estimates are absorbed by powers of $r$ since $L=O(\log(1/r))$. Solving the sum for $A$ leaves the equation
+$$
+(2-U)(1+V)=2R_*+o(1)
+$$
+on the circle of radius $L$, with the same $o(1)$ bound on first derivatives of the remainder.
+
+On this circle at least one coordinate has absolute value at least $L/\sqrt2$. A large $U$ forces $V=-1+O(1/L)$, and a large $V$ forces $U=2+O(1/L)$. Each sign gives one solution. For example near $|U|=L$, parameterize by $V$ with $U=\pm\sqrt{L^2-V^2}$. The derivative of the left side has magnitude asymptotic to $L$. Evaluating at $V=-1$ and $V=-1\mp C/L$ for a fixed sufficiently large $C$ gives opposite signs after subtracting $2R_*$. The analogous parameterization by $U$ gives one root near each $V=\pm L$. The derivative estimate gives uniqueness in each interval. This proves the four-solution classification. The exact height formulas give $h_N=H/2+\beta U/2+o(\beta)$ and $\Delta'=o(\beta)$ uniformly over these roots and the source. The best of the four errors is the displayed minimum. The constructed errors are $O(\beta L)=o(\alpha)$, so any better competitor also belongs to this exhaustive reduction.
+
+### Registered signed Spin on the native clock branches {#ou-rh-thin-native-registered-spin}
+
+Compare the continuous thin double-right repair at the four RH heights with any exact-clock native double-right solution whose altered interior heights have error $o(\alpha)$. Fix the signed endpoints. Let $L$ be the normalized perpendicular height-axis norm, $U_{\rm RH}$ the source radial height-axis component in those units, and $U$ the corresponding component of the native solution. Write
+$$
+\vartheta=\arccos(U/L),\qquad \vartheta_{\rm RH}=\arccos(U_{\rm RH}/L).
+$$
+Allow either common orthogonal registration of the endpoint-perpendicular plane. The least relative closed tangent rotation angle for this native branch is
+$$
+\alpha^2\sin\!\left(\tfrac12|\vartheta-\vartheta_{\rm RH}|\right)+o(\alpha^2).
+$$
+The comparison uses a common registered tangent frame and the same minor return arc. The positive-scalar Spin lifts have relative angle equal to half the tangent rotation angle.
+
+To verify the formula, write $T_A=(D-cA)/\sqrt{1-c^2}$ for the unit departure tangent to the direct arc, and let $u$ be the physical radial unit vector in the plane perpendicular to the endpoints. The candidate midpoint has perpendicular norm asymptotic to $\alpha/\sqrt2$. Its two adjacent vertices differ by $O(\beta)$ on every exact native branch from the first configuration. The same is true of the continuous height-preserving repair. The triangle with first waypoint and endpoints has leading rotation bivector $\alpha^2(u\wedge T_A)/2$. Indeed its tangent wedge has norm asymptotic to $\alpha^2$, so the spherical triangle formula gives half that leading angle. The remaining middle triangle has angle $O(\alpha\beta)=o(\alpha^2)$. Subtracting the infinitesimal generators in the common tangent frame gives relative angle $\alpha^2\|u-u_{\rm RH}\|/2+o(\alpha^2)$, since both $u$ vectors are perpendicular to $T_A$. In the endpoint-perpendicular plane each allowed $u$ has dot product $U/L$ with the unit height-axis projection. There are two azimuths when the dot product is strictly inside $(-1,1)$, related by reflection preserving the endpoints and the height axis. On the same side as $u_{\rm RH}$ their separation is $2\sin(|\vartheta-\vartheta_{\rm RH}|/2)$, and this minimizes the separation. The formula extends by continuity to endpoint azimuths.
+
+For a finite limiting slack $L$ with simple clock branches, the possible native angles are obtained by substituting $U=2(1-1/p)$ for the real roots of $f(p)=L^2$. The RH component satisfies $|U_{\rm RH}|\to\sqrt{L^2-1/9}$. In fact the common-height energy with transverse norm $O(\rho)$ gives middle transverse coordinate $-1/3+o(1)$ in units of $\rho$, since the mixed coefficient is $4/3$ and the constant is $4/9$. The endpoint-frame middle coordinate gives the same projection because it is aligned with the normalized middle chord at leading order. Consequently a leading rotation match can occur only when
+$$
+U_{\rm RH}\to 2-3R_*\quad\hbox{or}\quad U_{\rm RH}\to2-\tfrac32 R_*.
+$$
+These values come from $R_*p-1=\mp1/3$. Each yields a simple positive root and permits the leading match at its specified finite slack. Other simple finite slacks give a strictly positive coefficient of $\alpha^2$ after optimizing over all exact native clock branches.
+
+For growing slack the four native branches have limiting $U/L$ in $\{-1,0,1\}$. Thus if $U_{\rm RH}/L\to u_0$, the least relative angle divided by $\alpha^2$ tends to
+$$
+\min_{a\in\{0,\pi/2,\pi\}}\sin\!\left(\tfrac12|\arccos u_0-a|\right).
+$$
+The radial-coordinate error determining the least height change and the registered Spin separation are both determined by the same endpoint plane. Each uses its own metric on that plane.
+
+The signed departure axis resolves both finite-slack cases of leading rotation agreement. Write $(w,\mathbf v)$ for the positive-scalar closed Spin lift, and $z=|\mathbf v\cdot T_A|$. Uniformly over the native clock branches with height error $o(\alpha)$, the respective magnitudes are
+$$
+z_{\rm cont}=\frac{k(P)\alpha\beta}{4\sqrt2}(1+o(1)),\qquad
+z_{\rm nat}=\frac{\alpha\beta}{4\sqrt2}(1+o(1)).
+$$
+Both routes have an interior midpoint with perpendicular norm $\alpha/\sqrt2+o(\alpha)$. The continuous middle chord is $k(P)\beta$ to leading order in the direction perpendicular to this midpoint and the endpoint plane. The native middle chord has the same property with factor one. For $N=(B+C)/2$ and $W=C-B$, multilinearity gives $\det(A,B,C,D)=\det(A,N,W,D)$. Its magnitude is therefore $\sqrt{1-c^2}\,\alpha\beta/\sqrt2$ times the respective stretch, up to relative $o(1)$. Substituting in the exact four-vertex axial Spin formula, whose near-identity factor is $1/(4\sqrt{1-c^2})$, gives the displayed magnitudes. [Exact axial Spin identity](appendix-g-reflected-route-transport.md)
+
+Registrations fix the signed departure axis, and any sign change of the axial Spin component preserves its magnitude. Thus the relative angle is bounded below by $(k(P)-1)\alpha\beta/(2\sqrt2)(1+o(1))$, using the axial component difference of the two lifts. The archived doubled axial row at zero ordinate index $142$ gives an inversion-odd half-trace of $4w(\mathbf v\cdot T_A)$. Since $w=1+o(1)$, the common-report radius for this row alone, minimized over the two orientation signs, is asymptotic to $(k(P)-1)\alpha\beta/(2\sqrt2)$. The scalar full-span clock matches exactly throughout this comparison. [Archived prime-phase panel](appendix-a-native-rh-spectral-realization.md)
