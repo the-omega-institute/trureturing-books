@@ -282,3 +282,108 @@ Use the retained waist route and let $t_P=a_1/v$ be the first double join time. 
 Add an arclength-preserving speed perturbation on an early shared interval of length $L=t_P/4$. The baseline there is constant and its position distance is at most $h/3+o(h)$. Set $d_0=\sqrt{Ah}/8$ and use $N=\lceil 4Avh/d_0^3\rceil$ equal cells of width $\tau=L/N$. In each cell add a nonnegative triangular function of width $\tau$ and peak $p=4d_0^2/(A\tau)$, minus a centered triangular dip of peak $d_0$, width $4d_0/A$, and slope magnitude $A/2$. Both functions have the same area $2d_0^2/A$, so each cell retains its original travel length and the maximum intermediate position shift is at most $h/32$. The dip fits inside the cell for small spans, $p=O(v\sqrt{h/A}/T)$, $p/d_0\to0$, and the total slope magnitude is at most $A/2+2p/\tau<A$. Speeds stay positive because $d_0=o(v)$. The rest of the trajectory keeps its baseline progress.
 
 The dip contributes $4d_0^3/(3A)$ to the squared perturbation integral in each cell, and the cross term costs at most $4p d_0^2/A=o(d_0^3/A)$. Thus the integral is at least $d_0^3/A$ per cell. Strong convexity and zero mean imply a full-amplitude deficit gain at least $N d_0^3/(2A)\ge2vh$. Scaling all perturbations by a common number in $[0,1]$ preserves the length, acceleration bound and position margin. Continuity supplies exact common proper time. The peak speed satisfies $V\le v+O(v\sqrt{h/A}/T)$, and at the second double join the latitude separation still gives the sharp location coefficient. This proves the upper order.
+
+### The sharp acceleration-limited speed coefficient {#ou-rh-waist-acceleration-spatial-coefficient}
+
+In the repaired thin middle-axis geometry, fix arrival time $T$ and a scalar tangential acceleration bound $A>0$ for each route. Let $h$ be the double middle-leg length and $v=L_{\rm D}/T$. With free endpoint speeds, require equal total proper time and maximum simultaneous intrinsic distance $(1+o(1))h$. The minimum leading speed excess is
+$$
+ V-v=\left(rac{4\sqrt2}{3}+o(1)
+ight)rac{v\sqrt{h/A}}{T}.
+$$
+In particular every such family satisfies the corresponding lower bound, and a family using the retained waist route attains it.
+
+#### The sharp relative-progress inequality
+
+Suppose $p,q\ge0$ on a finite interval, $p$ is $1$-Lipschitz, $q$ is square-integrable, and an absolutely continuous primitive $P'=p-q$ has range of width at most $W>0$. Then
+$$
+ \int(p^2-q^2)\le \frac34\sqrt W\int p+5W\|p\|_\infty .
+$$
+Translate the primitive and rescale both time and deficits by $\sqrt W$, so that $|P|\le1/2$. First take $p$ to be polygonal. For each level $y\ge0$, retain a component $C$ of $\{p>y\}$ if $\int_C(p-y)\ge1$. The retained sets are nested as $y$ decreases. Let $r(t)$ be the supremum of retained levels at $t$, or zero when there are none. Thus $0\le r\le p$. To check that $r$ is $1$-Lipschitz, if $r(t)>r(u)+|t-u|$, choose a level strictly between $r(u)$ and $r(t)-|t-u|$. The whole segment from $t$ to $u$ lies above that level by the slope bound on $p$, so its component is retained at both points, a contradiction.
+
+Between consecutive vertex heights of $p$, each component's surplus decreases continuously and strictly in the level and crosses $1$ at most once. Away from the finitely many such crossing and vertex heights, $\{r>y\}$ is exactly the union of retained components. Consequently $r$ equals $p$ off its finitely many constant intervals. Use maximal intervals of constancy, up to their endpoints. On such an interval $J$ of height $c$, each positive component of $p-c$ has excess mass $a\le1$. Indeed, the full component of $\{p>c\}$ containing a point with $p>r=c$ has $r=c$ throughout. Levels below $c$ force $r\ge c$ throughout that component, while a retained level above $c$ anywhere in it would also retain the original point at some level above $c$. A surplus strictly above $1$ would persist at levels decreasing to $c$ from above and force retention.
+
+For a component of $p-c$ with zero at both endpoints, write $u=p-c$ and let $X=\max u$. Each ascent or descent between zero and $X$ contributes at least $\int_0^X(Xs-s^2)\,ds$ to $\int (Xu-u^2)$, by the slope bound and the chain rule. Hence
+$$
+ \int u^2\le Xa-X^3/3\le(2/3)a^{3/2}\le(2/3)a .
+$$
+At most two components meet the endpoints of the full time interval. Their squared integrals are each at most $\|p\|_\infty a\le\|p\|_\infty$. If $A_J=\int_J(p-c)$, the total squared residual $\int(p-r)^2$ is therefore bounded by $(2/3)\sum_J A_J+2\|p\|_\infty$.
+
+At almost every level $y$, assign each interior component of $\{r>y\}$ to its leftmost highest plateau $J$. A positive interior maximum has a plateau because the retained component shrinks as the level rises to its maximum but must retain surplus at least $1$. More precisely, for generic $u\uparrow c=\max_J r$, the component containing $J$ is retained and decreases to $J$, by continuity and maximality of that plateau. Its surplus converges to $A_J\ge1$. This also proves positive plateau length. A fixed $J$ can receive at most one component per level. If $d_J$ is the measure of the levels assigned to it, then $d_J\le c$. The one-dimensional coarea formula counts two boundary crossings per interior component and at most two extra crossings in total at each level for components meeting an endpoint. Thus
+$$
+ \operatorname{Var}(r)\le2\sum_J d_J+2\|p\|_\infty.
+$$
+Here $d_J=0$ for unassigned plateaus.
+
+On an assigned plateau the deficit $p-c$ vanishes at both endpoints and has slope at most $1$. The triangular envelope gives $A_J\le |J|^2/4$, so $\int_J p\ge A_J+2d_J$. Off the plateaus at each assigned component and level, the rise and fall between $y$ and $c$ require combined length at least $2(c-y)$. To see this, integrate $|r'|$ on the nonconstant parts to the left and right of the highest plateau and use $|r'|\le1$. Different components at a fixed level are disjoint. Integration in the level gives at least $d_J^2$ of off-plateau mass for each $J$, since any set of levels of measure $d_J$ below $c$ has integral of $2(c-y)$ at least $d_J^2$. The charges sum to at most $\int p$. An assigned plateau and its charges pay for the squared residual and variation because
+$$
+ \frac34(A_J+2d_J+d_J^2)-\left(\frac23 A_J+2d_J\right)
+ =\frac{A_J-1}{12}+\frac34(d_J-1/3)^2\ge0.
+$$
+An unassigned plateau pays its residual directly from $(2/3)A_J\le(3/4)\int_J p$.
+
+Finally, the square inequality and integration by parts give
+$$
+ \int(p^2-q^2)\le\int(p-r)^2+2\int rP'
+ \le\int(p-r)^2+\operatorname{Var}(r)+\|p\|_\infty.
+$$
+Combining the charges proves the claim for polygonal $p$. Uniform polygonal approximation preserves the slope bound. The resulting primitives differ uniformly by at most the interval length times the uniform approximation error, so the enlarged strip widths tend to $W$. Rescale and pass to the limit.
+
+#### A bound from the relative progress
+
+Use units $\sqrt{h/A}$ for time, $\sqrt{Ah}$ for speed and $h$ for arclength. Denote the scaled deficits from $V$ of the single and double speeds by $p,q$. They are nonnegative and $1$-Lipschitz. The scaled relative progress $D=(s_{\rm D}-s_{\rm S})/h$ has $D'=p-q$, with prime denoting scaled time. Put $M=v/\sqrt{Ah}$, so $M\to\infty$. To prove the lower bound it suffices to consider caps with $T(V-v)=O(hM)$, by the displayed construction below. The double and single deficit masses are $T(V-v)/h$ and $T(V-v)/h+\Delta/h$, where $\Delta=L_{\rm D}-L_{\rm S}=(1+o(1))h$ by whole-route localization and the intrinsic length comparison.
+
+Localization puts the single waypoint within angular distance $O(h)$ of the double turn. On the incoming legs use progress measured forward from their common start. Up to $o(h)$ this equals the axial angular displacement in units of body length. On the outgoing legs use the corresponding remaining progress to the common end. To see the uniform error, use angular exponential coordinates at the common endpoint. The angular tracks are radial rays with bearing difference $O(h/\alpha)$. Projecting the radial lengths to a common axis costs $O(\alpha(1-\cos(O(h/\alpha))))=O(h^2/\alpha)$. The sectional latitude slope $O(h/\alpha)$ contributes the same order. Comparing the two axial coordinates using the local body metric gives $|D|\le 1+o(1)$ on the common incoming interval and $|D-\Delta/h|\le 1+o(1)$ on the common outgoing interval. They need separate centers. In between, the two first-leg lengths differ by $O(h)$, the double middle length is $h$, and the whole-route progress difference is $O(h)$.
+
+The $1$-Lipschitz bounds and deficit masses $O(M)$ give $\|p\|_\infty+\|q\|_\infty=O(\sqrt M)$. Indeed the least value is bounded by the mass divided by the interval length, and a segment from the least to the greatest value costs at least half the difference of their squares. Since $V/v\to1$, the physical speeds are $v+o(v)$ uniformly. The middle interval between the common incoming and outgoing intervals lasts $O(h/v)$ in physical time. Its duration is $O(1/M)$ in scaled time, so it contributes $O(1)$ to the integral of $|p^2-q^2|$.
+
+Each outer interval has progress strip width $W=2+o(1)$. Apply the sharp inequality to each separately. The endpoint term is $O(\sqrt M)$ even with free endpoint speeds. Adding the middle estimate gives
+$$
+ \int (p^2-q^2)\le \left(rac{3\sqrt2}{4}+o(1)
+ight)rac{T(V-v)}h+o(M),
+$$
+because $\int p=T(V-v)/h+O(1)$.
+The scaled $D$ is bounded on the entire journey. Since $p-q=D'$ is $2$-Lipschitz, an interval next to a point where its magnitude is large has the same sign and area comparable to its squared magnitude. The bound on $D$ thus gives $\|p-q\|_\infty=O(1)$, and $\int |p^2-q^2|=O(M)$.
+
+For $f(u)=1-\sqrt{1-u^2}$, put $F_V(x)=f(V-x)-f(V)+f'(V)x$. Because $f''=1+O(v^2)$ on the speed interval, $F_V(x)-F_V(y)$ differs from $(x^2-y^2)/2$ by $O(v^2)|x^2-y^2|$. Exact matching of the total deficits therefore gives
+$$
+ \frac{\sqrt A\,h^{3/2}}2\left(\int (p^2-q^2)+o(M)\right)
+ = f'(V)\Delta \sim vh.
+$$
+Combining these formulas gives the lower coefficient $4\sqrt2/3$.
+
+#### A schedule from overlapping triangular pulses
+
+Take the retained single waist route and put $r=\sqrt2$, $b=r/3$. On a shared initial part of the incoming legs, use a scaled unit-slope triangular pulse $p$ with peak $b+r$. For its duration set $q=\min(p,b)$. The relative progress increases by $r^2=2$, the mass of $p$ is $m=(b+r)^2=32/9$, and the gain in the integral of squares is
+$$
+ \int (p^2-q^2)=2br^2+\frac23r^3=\frac{8\sqrt2}{3}.
+$$
+Next set $p=0$ and give $q$ a pulse of mass $2$, height $\eta\downarrow0$, and slopes of magnitude at most $1$. A trapezoid gives duration $O(1/\eta)$ and squared integral at most $2\eta$. This brings $D$ back to its initial value. Each full cycle has equal masses $m$, and its gain $G_\eta$ divided by $m$ tends to $3\sqrt2/4$.
+
+Prepare the initial lag $D=-1$ using a broad $q$-only pulse of physical mass $h$. Follow it by $N=(1+o(1))2M/G_\eta$ of the balanced cycles, then adjust to the lag $\Delta/h$ using a broad $p$-only pulse of physical mass $h+\Delta$. Take the broad pulses on fixed subintervals before the turn, with physical heights and slopes $O(h)$. With $\eta=\sqrt{v/(AT)}$, the cycles take $O(v/(A\eta))=o(T)$ units of physical time. All these operations can occur early on the common incoming leg. On this part the retained route is at waist latitude and the double incoming leg has latitude $o(h)$ in body length units. Hence $D$ in $[-1,1+o(1)]$ gives distance at most $(1+o(1))h$. After the pulses both routes use the same speed at constant lag $\Delta/h$. At the first double join the single route is $\Delta+o(h)$ short of the corresponding angular turn, and at the second it is within $o(h)$ of that turn. In the middle one can compare via the first joint, since the remaining horizontal distance and traversed middle length sum to $h+o(h)$. On the final legs the angular mismatch is $o(h)$ and the latitude difference is at most $h+o(h)$. The opposite-latitude join gives the lower spatial coefficient one.
+
+Scale both deficits of every balanced cycle by the same $s\in[0,1]$. Set $V=v+h\int q/T$, using the scaled-time integral. Both speeds then cover their specified lengths. The single mass exceeds the double mass by exactly $\Delta/h$. Amplitude scaling preserves the strips and the derivative bound. The broad adjustments contribute $O(h^2)=o(vh)$ to the physical squared integral. Uniformly in $s$, the cycles give $\sqrt A\,h^{3/2}s^2 N G_\eta$, with relative $O(v^2)$ in the corresponding quadratic clock approximation. Choosing a vanishing fractional overshoot of $N$ larger than those relative clock and length errors gives opposite signs of the clock difference at $s=0$ and $s=1$. A continuous choice of $s$ thus matches total proper time exactly, and the matching values satisfy $s\to1$. The resulting cap has
+$$
+ \frac{T(V-v)}{v\sqrt{h/A}}=\frac{sNm+O(1)}{M}=\frac{4\sqrt2}{3}+o(1).
+$$
+
+#### The number of excursions at the sharp cap
+
+Any asymptotically sharp schedule needs at least $(3/(4\sqrt2)-o(1))M$ positive components of $v_{\rm D}-v_{\rm S}$. The construction attains this leading count.
+
+In a unit strip with single deficit mass $m=\int p$, put $C_J=A_J+2d_J+d_J^2$ for each assigned plateau and $U=m-\sum_J C_J$. The proof of the strip inequality leaves nonnegative slack from $U/12$, the displayed plateau squares, and $\int(q-r)^2$. In detail, unassigned residuals use at most $(2/3)U$, while the mass accounting also gives $\sum_J(c_J|J|-2d_J)\le U$. When the energy is $(3/4+o(1))m$ and $\|p\|_\infty=o(m)$, these slack terms are all $o(m)$. For $n$ assigned plateaus, $n\le m$, hence $\sum_J A_J=n+o(m)$ and by Cauchy–Schwarz $\sum_J d_J=n/3+o(m)$ and $\sum_J d_J^2=n/9+o(m)$. It follows that $n=(9/16+o(1))m$.
+
+All but $o(m)$ assigned plateaus then satisfy $A_J=1+o(1)$, $d_J=1/3+o(1)$, $c_J|J|-2d_J=o(1)$, and $\int_J(q-c_J)^2=o(1)$, uniformly after discarding that exceptional set. Since $|J|\ge 2\sqrt{A_J}$ and $c_J\ge d_J$, they have $|J|=2+o(1)$ and $c_J=1/3+o(1)$. The unit-slope tent over $J$ bounds $p-c_J$ from above and has only $o(1)$ excess mass. The slope bounds upgrade this estimate and the bound on $q-c_J$ to uniform $o(1)$ errors. After trimming $o(1)$ from each end of $J$, the remaining interval has $p-q>0$ and integral $1-o(1)$. A positive component can contain at most one such interval because the strip has width one. For nonpolygonal $p$, approximate uniformly by a unit-Lipschitz polygonal function with the integrated error $o(1)$. The perturbed strip has width at most $1+o(1)$. Choose the trimming length larger than the uniform approximation and profile errors, so the witness intervals remain positive and keep mass $1-o(1)$ for the original pair.
+
+Apply this accounting on both outer legs after each has been scaled to a unit strip. The summed slack is $o(M)$, so no assumption on the separate mass proportions is needed. The combined mass in these strip units is $(2\sqrt2/3+o(1))M$, because scaling time and deficits by $1/\sqrt{2+o(1)}$ divides the mass by $2+o(1)$. The middle interval can connect at most one pair of positive components. The resulting count agrees with the cycle number in the construction.
+
+#### Accumulated proper time at the sharp cap
+
+At the sharp cap the least possible maximum accumulated proper-time difference is $(3/2+o(1))vh$. Let $H(t)$ be the accumulated deficit on the double route minus that on the single route, and define $e(t)=(2M)^{-1}\int_0^t(p^2-q^2)$ in scaled time. Uniformly,
+$$
+ H/(vh)=D-e+o(1).
+$$
+Exact final matching gives $e=1+o(1)$ at arrival. Cut either outer leg at any chosen time and apply the sharp strip inequality to the resulting pieces. The sum of their upper bounds is saturated to $o(M)$, since the middle contributes only $O(1)$ and each boundary error is $O(\sqrt M)$. Hence every prefix gain equals $(3\sqrt2/4)$ times its mass up to $o(M)$, uniformly over the cut. In particular $e$ differs by $o(1)$ from a nondecreasing mass function.
+
+If the incoming leg supplies at least half the gain to leading order, take its tail with a fixed small mass fraction $\varepsilon>0$. The same saturation estimate on that subinterval gives a near-full positive excursion by the plateau argument. It starts at $D=-1+o(1)$, while $e\ge 1/2-O(\varepsilon)-o(1)$. If the outgoing leg supplies more than half, use its initial $\varepsilon$ mass fraction instead. A near-full positive excursion ends at $D=2-o(1)$, with $e\le 1/2+O(\varepsilon)+o(1)$. Letting $\varepsilon$ tend to zero gives the lower bound.
+
+For attainment divide the balanced cells equally between an early incoming window and a window between $T-2T\rho$ and $T-T\rho$, where $\rho=v^{1/4}$. The cells occupy $o(T\rho)$. The remaining length identity puts the late cells on the two outgoing legs, with $O(vT\rho)$ length left, and their latitude separation is $o(h)$. In order, use positioning pulses of masses $h$ on the double route, $h+\Delta$ on the single route, $\Delta$ on the double route and $\Delta$ on the single route. The first and third prepare the lag before each cluster, and the others restore the cruising lag $\Delta/h$. This gives $D$ in $[-1,1+o(1)]$ on the incoming cluster and $[0,2+o(1)]$ on the outgoing cluster. The same position estimates apply. Broad pulses of duration comparable to $T\rho$ cost $O(h^2/\rho)=o(vh)$ in squared integral. Continuous tuning again gives the common final clock. During the first cluster $e$ stays between $0$ and $1/2$ up to $o(1)$, and during the other between $1/2$ and $1$ up to $o(1)$. On both clusters and the connecting segments $|D-e|\le 3/2+o(1)$.
