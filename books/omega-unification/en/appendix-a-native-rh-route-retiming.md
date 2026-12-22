@@ -287,8 +287,7 @@ The dip contributes $4d_0^3/(3A)$ to the squared perturbation integral in each c
 
 In the repaired thin middle-axis geometry, fix arrival time $T$ and a scalar tangential acceleration bound $A>0$ for each route. Let $h$ be the double middle-leg length and $v=L_{\rm D}/T$. With free endpoint speeds, require equal total proper time and maximum simultaneous intrinsic distance $(1+o(1))h$. The minimum leading speed excess is
 $$
- V-v=\left(rac{4\sqrt2}{3}+o(1)
-ight)rac{v\sqrt{h/A}}{T}.
+ V-v=\left(\frac{4\sqrt2}{3}+o(1)\right)\frac{v\sqrt{h/A}}{T}.
 $$
 In particular every such family satisfies the corresponding lower bound, and a family using the retained waist route attains it.
 
@@ -338,8 +337,7 @@ The $1$-Lipschitz bounds and deficit masses $O(M)$ give $\|p\|_\infty+\|q\|_\inf
 
 Each outer interval has progress strip width $W=2+o(1)$. Apply the sharp inequality to each separately. The endpoint term is $O(\sqrt M)$ even with free endpoint speeds. Adding the middle estimate gives
 $$
- \int (p^2-q^2)\le \left(rac{3\sqrt2}{4}+o(1)
-ight)rac{T(V-v)}h+o(M),
+ \int (p^2-q^2)\le \left(\frac{3\sqrt2}{4}+o(1)\right)\frac{T(V-v)}h+o(M),
 $$
 because $\int p=T(V-v)/h+O(1)$.
 The scaled $D$ is bounded on the entire journey. Since $p-q=D'$ is $2$-Lipschitz, an interval next to a point where its magnitude is large has the same sign and area comparable to its squared magnitude. The bound on $D$ thus gives $\|p-q\|_\infty=O(1)$, and $\int |p^2-q^2|=O(M)$.
