@@ -253,6 +253,18 @@ Moving the addition to $u$ and keeping the same removal yields a feasible payoff
 
 For $K=[-1,1]$, $F(t)=-t^2$, $C=\delta_0$ and $B=1$, the modulus is $m/M=1/2$. For $|b|\le2$, the maximizing coordinate is $-b/2$ and $H(b)=b^2/4$, so the inequality attains equality. For $b\ge2$, the maximizing coordinate is $-1$ and $H(b)=b-1$. A slope interval of positive length in this exterior region has zero curvature.
 
+## Two-tail curvature for a nonuniform cap
+
+Keep $K=[-1,1]$ and $F(t)=-t^2$, and use the cap $C=f\,\mathrm{Leb}|_K$ with $f$ continuous and strictly positive on $K$. At slope $b_0$, suppose that $-1<L_0<R_0<1$, that $L_0+R_0=-b_0$, and that the two tails $[-1,L_0)\cup(R_0,1]$ have total cap mass $B$. On a neighborhood of $b_0$, the cutoff points remain distinct and interior and satisfy the same budget and equal-deficit constraints. The original envelope has second derivative
+$$
+H''(b_0)=\frac B2+(R_0-L_0)\frac{f(L_0)f(R_0)}{f(L_0)+f(R_0)}.
+$$
+[Lean two-tail curvature theorem](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticTwoTailCurvature.quadratic_two_tail_curvature)
+
+Fixing the total tail mass fixes the middle mass. Since $f(R_0)>0$, a local inverse of the density primitive determines the right cutoff from the left. The sum of the cutoffs increases strictly with the left cutoff, so another local inverse imposes $L+R=-b$. Differentiating the two constraints gives $L'+R'=-1$ and $f(L)L'=f(R)R'$. The cutoff level set has zero cap mass, and the two tails give the optimizing removal. The addition is concentrated at the unique maximizer $-b/2$, so $H'(b)$ is the first moment of the two tails plus $Bb/2$. Differentiating that moment and substituting the cutoff derivatives gives the second term in the formula.
+
+For $f=\kappa$, the total tail length gives $R_0-L_0=2-B/\kappa$, recovering curvature $\kappa$. With $B=1$ and $b_0=0$, the density $1+t/2$ takes values $3/4,5/4$ at the cutoffs $-1/2,1/2$. The tails still have mass $1$ and the curvature is $31/32$. A cutoff reaching a carrier endpoint requires analysis at the regime boundary. Coalescing cutoffs leave no middle interval, and saturation falls outside the scope of this formula.
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
