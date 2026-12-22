@@ -450,3 +450,70 @@ $$
    \le (1+o(1))A\sigma h\,T/2.
 $$
 This proves the necessity in the uniformly near-$v$ class. The pulse construction supplies feasibility for every strict $AT\gamma>2$ in this class.
+
+### The near-rest branch of the critical clock tolerance {#ou-rh-waist-critical-clock-near-rest}
+
+Keep the thin waist model, with $h/v^3\to\rho>0$, free endpoint speeds and the same constraints on position, final clock, arrival time and acceleration. Let the maximum accumulated clock discrepancy be at most $(\kappa+o(1))v^2 h$, with fixed $\kappa>0$. The least speed cap has
+$$
+ V-v=\left(\frac1{2A}+o(1)\right)\frac{v^2}{T}
+ \qquad\left(0<\kappa\le\frac{128}{9}A\rho\right).
+$$
+The same conclusion holds for $\kappa\le2/(AT)$. A stronger sufficient condition is given below. The same coefficient is sharp when the clock tolerance divided by $vh$ is $\sigma$ with $v^2\ll\sigma\ll v$.
+
+#### Exact clock matching near departure
+
+Fix a small pulse height $u$ and let $J(u)=(2/A)\int_0^u f(s)\,ds$ be the proper-time deficit of the speed triangle with slopes $\pm A$. Use two consecutive double-route triangles of height $u$ with the single route at rest, then one single-route triangle of height $U$ with the double route at rest. Set $J(U)=2J(u)$. Each such cell has equal final deficits, internal discrepancy at most $2J(u)$, and net double-route progress
+$$
+ b(u)=(2u^2-U^2)/A
+   =(2-2^{2/3}+o(1))u^2/A .
+$$
+Here $J(u)\sim u^3/(3A)$ and $J$ is strictly increasing. Choose $u$ of order $(A B)^{1/3}$, where $B$ is the clock budget, small enough that $2J(u)\le B$. Use sufficiently many cells to cover $\Delta=L_{\rm D}-L_{\rm S}$ and reduce the last height to obtain $\Delta$ exactly, by continuity. There are $O(Ah/u^2+1)$ cells. Their time is $t_0=O(h/u+u/A)=o(v)$ both for $B\sim\kappa v^2h$ and for $B/(vh)\gg v^2$ with $B/(vh)=o(v)$. Their individual progress excursions are $o(h)$ in these ranges. The total distance traversed during the cells is $O(h)$, so they lie near the common start and preserve the bound $h+o(h)$.
+
+After the cells the two routes accelerate together from rest to $V$ at rate $A$ and cruise to arrival. Their lag is now exactly $\Delta$, which gives the required position precision through the joins and outgoing leg by the retained waist construction. The common speed profile keeps the total clocks equal. The double length identity is
+$$
+ L_{\rm D}=s_{\rm D}(t_0)+V(T-t_0)-V^2/(2A).
+$$
+Since $s_{\rm D}(t_0)=O(h)$ and $v t_0=o(v^2)$, its small root yields the claimed cap.
+
+#### Lower bounds for smaller caps
+
+Consider any sequence with $\Lambda=T(V-v)/v^2$ strictly below $1/(2A)$ by a fixed amount. The physical deficits $p=V-v_{\rm S}$ and $q=V-v_{\rm D}$ have integrals $\Lambda v^2+O(h)$ and $\Lambda v^2$. A deficit peak of size $b$ along one side of the interval consumes at least $b^2/(2A)$, since the deficit has slope bounded by $A$. Thus both speeds are at least $\gamma v$ for some fixed $\gamma>0$. At the sharp position tolerance the opposite-latitude join pins the single route within $o(h)$ of its waypoint in arclength. The whole-route split bound forces the angular waypoint displacement to be $o(h)$, and the individual outer-leg length differences are then $o(h)$ as well. Thus the lag at the second double join is $h+o(h)$ for the waist comparator, and at the first join is $o(h)$ for the nonwaist comparator. Take the active interval $I$ to be the prefix ending at the second join in the first case and the suffix starting at the first join in the second. It has net relative progress $h+o(h)$. Since $s_{\rm D}(t)=vt+O(v^2)$ uniformly and the two long legs have asymptotically equal lengths, $|I|=T/2+o(1)$.
+
+Let $g$ be the secant slope of $f$ between the two speeds, continuously extended at equal speeds. It has $g\ge(\gamma+o(1))v$, $|g'|\le(1+o(1))A$, and $g/v\to1$ in measure by the deficit mass bound. On $I$, integrate $H'=g(p-q)$ by parts. The boundary term is $O(B/v)=o(h)$, leaving
+$$
+ h+o(h)\le B\int_I |(1/g)'|\,dt+o(h)
+       \le(1+o(1)) B AT/(2v^2)+o(h).
+$$
+This requires $\kappa\ge2/(AT)$ for fixed $\kappa$ and excludes these smaller caps when $B/(vh)=o(v)$.
+
+The sharp strip estimate gives a further restriction. Let $P=H/f'(V)$, $a=g/f'(V)$ and $\omega=\operatorname{osc}P\le(2\kappa+o(1))v h$. The speed difference $p-q$ is $2A$-Lipschitz. Its sign persists on a one-sided interval of length proportional to its magnitude divided by $A$. Since $P'=a(p-q)$ with $a$ bounded below, the strip bound yields $\|p-q\|_\infty=O(v^2)$. Hence the absolute integral of $p^2-q^2$ is $O(v^4)$, and the signed quadratic expansion of the exact final clock gives $\int(p^2-q^2)=(2+o(1))vh$. Use the cap truncation $r$ from the strip proof, now with physical slope bound $A$. In its square identity one can replace $2\int r(p-q)$ by $2\int rP'$ with $O(v^5)$ error. Indeed $a^{-1}-1=O((p+q)/v)$, $|(a^{-1})'|=O(A/v)$, $r\le p$ and $|r'|\le A$. The total variation and endpoint sizes of $r(a^{-1}-1)$ are therefore $O(v)$, and integration by parts against $P=O(v^4)$ proves the claim. The resulting inequality is
+$$
+ \int(p^2-q^2)\le (3/4)\sqrt{A\omega}\int p+O(\omega\|p\|_\infty)+o(v^4).
+$$
+Consequently $\Lambda\ge (8/(3\sqrt2))\sqrt{\rho/(A\kappa)}+o(1)$. This excludes smaller caps throughout the stated near-rest range, including its upper endpoint.
+
+#### A bound retaining the finite duration
+
+Set $w=\sqrt{2A\kappa v h}$ and scale time by $w/A$ and physical deficits by $w$. On $I$ denote the scaled horizon by $L=(1+o(1))AT/(2w)$, the single mass by $m$ and the mass removed by the strip truncation by $J=\int(p-r)$ in these units. Use a width $1+o(1)$ strip or rescale to width one. Its plateau proof gives $m\ge J+2s+s^2/J$, where $s$ is the sum of assigned level measures. This follows from the same mass charges and Cauchy–Schwarz, since each of the assigned plateaus removes mass at least one. Retain the negative square $-\int(q-r)^2$ in the proof. The mass difference $\int(p-q)=A\Delta/w^2$ is $o(L)$, so Cauchy–Schwarz bounds that square integral below by $J^2/L+o(L)$. The active interval has physical gain $(2+o(1))vh$ by its relative progress and the $O(B)$ endpoint clock change. Its normalized gain is thus at most
+$$
+ 2\sqrt{mJ}-\frac43 J-\frac{J^2}{L}+o(L).
+$$
+Endpoint and exact-primitive errors are $o(L)$ by the previous estimates. With $e=2/(A\kappa T)$ and $\mu=2\Lambda/(\sqrt{2A\kappa\rho}\,T)$ this requires
+$$
+ \mu\ \ge j(2j+4/3)^2,\qquad 3j^2+(4/3)j=e,\quad j>0.
+$$
+Indeed the gain per unit time tends to $e$ and the mass per unit time is at most $\mu+o(1)$. Minimize $(e+4z/3+z^2)^2/(4z)$ over $z>0$ to obtain the displayed bound. Whenever its right-hand side times $\sqrt{2A\kappa\rho}\,T/2$ is at least $1/(2A)$, the near-rest construction attains the sharp coefficient. The finite-duration coefficient outside this range remains open.
+
+At the boundary $\kappa=2/(AT)$, the time restriction is strict for bounded smaller caps. In the unit-width scaling take $|P|\le1/2$ and set $U=p+q$. Its mean is bounded, $|U'|\le2$, and $\|P'\|_\infty$ is bounded by the speed-difference estimate. The same integration-by-parts correction with $U$ in place of $r$ gives gain $-\int U'P+o(L)$, since the new endpoints contribute at most $O(v^{-1})=o(L)$. If the gain per unit duration tends to one, then $\int(1-2|P|)=o(L)$. For a large fixed $R$, the part above $U_R=\min(U,R)$ contributes at most $|\{U>R\}|\le\int U/R$. In the clipped part replace $P$ by $\max(-1/2,\min(1/2,2P))$. This changes its integral against $U_R'$ by $o(L)$. The derivative of the new primitive is bounded and supported on $\{|P|<1/4\}$, which has measure $o(L)$. Integration by parts bounds the clipped contribution by $o(L)$, including an $O(R)$ endpoint term. Taking $R$ larger than twice the bounded mean of $U$ contradicts unit gain. Thus the near-rest coefficient also holds at $\kappa=2/(AT)$.
+
+#### Finite caps above the half-duration threshold
+
+For $\kappa>2/(AT)$ one can keep both speeds $v+O(v^2)$ with a finite cap coefficient. Fix $2/(AT)<\kappa'<\kappa$ and use unit-strip pulse scales with $\kappa'$ in place of $\kappa$. The single deficit rises to $b+1$ and falls at unit slopes, while the double deficit is clipped at $b$. The positive phase sweeps unit relative progress. A double-only return triangle of unit height has unit mass. The complete cell has single mass $(b+1)^2$, squared gain $2b$ and duration $2b+4$. Choose $b$ so $(2b)/(2b+4)>2/(A\kappa'T)$. The cells supplying gain $(2+o(1))vh$ then take limiting physical time $(2b+4)/(2bA\kappa')<T/2$.
+
+Slightly reduce the return area in each cell so the net progress of the cells is $\Delta$. Choose the common cap from total double length. Tuning the common overlap amplitude while fixing the net progress per cell gives exact final clock by continuity, just as with the identical cells for vanishing tolerance. The tuning tends to one because the needed gain and the integer cell count have vanishing relative discrepancy. Opposite broad positioning pulses of mass $\kappa'vh$ center the cell clocks. The exact total clock bounds the first and last boundary clocks by the same value $-(1+o(1))\kappa'v^2h$, and identical cells interpolate between those values. The internal rise is at most $(2+o(1))\kappa'v^2h$. Thus the clock constraint holds. The lag stays between $-o(h)$ and $\Delta+o(h)$ during the first leg and then equals $\Delta$ through the joins. The cap coefficient is at most
+$$
+ \Lambda\le \sqrt{\frac{\rho}{2A\kappa'}}\,\frac{(b+1)^2}{b}+o(1).
+$$
+This and the near-rest construction give two explicit upper bounds for the remaining finite-duration coefficient.
+
+For large fixed $\kappa$, choose $b=1/3$ and use a flat-topped return of height $\eta=2/(A\kappa' T)$ and unit mass. Its duration is $\eta+\eta^{-1}$ and its square integral is $\eta-\eta^3/3$. The total time tends to $3T/8$ as $\kappa'\to\infty$, leaving room for the positioning pulses. The cap coefficient from this choice is $(8/(3\sqrt2))\sqrt{\rho/(A\kappa')}(1+O(1/\kappa'))$. Taking $\kappa'\uparrow\kappa$ and using the strip lower bound also identifies the large-$\kappa$ asymptotic of the remaining coefficient.
