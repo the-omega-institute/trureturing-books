@@ -409,6 +409,32 @@ At $s=1/(2\pi(n+1))$ the pair $(f(L)/\Delta_-(s),f(R)/\Delta_+(s))$ tends to $(8
 
 [Lean theorem for complementary density oscillations](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature.quadratic_cutoff_complementary_densities_allow_stable_curvature)
 
+### All bounded curvature cluster intervals
+
+On $[-1,1]$, keep the readout $-x^2$, the baseline $r=0$, and the budget $B=C((0,1])$. Take a continuous nonnegative cap density against restricted Lebesgue measure, positive on short incoming intervals immediately to the right of $-1$ and $0$. Suppose both incoming primitives have quadratic coefficient $1/2$ and the anchored excess $E(s)=H(1-s)-Q(1-s)$ satisfies $E(s)/s^3\to1/24$. If
+$$
+K(s)=\frac{H''(1-s)-B/2}{s}
+$$
+is bounded for sufficiently small $s>0$, its cluster set as $s$ decreases to zero is exactly a closed interval $[l,u]$ with $0\le l\le 1/4\le u$. Every such finite interval occurs, including $l=0$ and the singleton $l=u=1/4$.
+
+For each small $s>0$, the left gain at displacement $p$ and the right loss at displacement $s-p$ agree at an interior value $0<p<s$. The difference changes sign between the two endpoints by strict positivity of the densities accumulated on the incoming intervals. The matched tails have total mass $B$. The ordinary curvature formula gives $K$ continuous and nonnegative on the punctured interval. In particular, boundedness and the intermediate value theorem fill the whole interval between the limits inferior and superior.
+
+At the anchor $E(0)=E'(0)=0$, and the clipped-tail derivative gives continuity of $E'$ there. In the interior $E''(s)=sK(s)$. Apply Cauchy's mean value theorem first to $E$ and $s^3$, then to $E'$ and $s^2$. For every small $s>0$ there is some $0<\rho<s$ with
+$$
+\frac{E(s)}{s^3}=\frac{K(\rho)}6.
+$$
+The cubic coefficient $1/24$ forces $1/4$ to lie in the cluster interval.
+
+For the converse, start the index at $n=0$ and take centers $a_n=2^{-n-3}$ and disjoint intervals of half-width $a_n^2$. A continuous profile on the positive axis has value $1/4$ between pulses, and interpolates linearly on each pulse from that value at the ends to $u$ at even centers and $l+(1/4-l)/(n+2)$ at odd centers. Write $k$ for this profile and set $g(t)=4tk(t)$, with $g(0)=0$. Each deviation from the baseline $g(t)=t$ contributes at most a constant times $a_n^3$ to the primitive. A pulse meeting $[0,t]$ has $a_n\le 8t/7$, so geometric summation gives
+$$
+\int_0^t g(y)\,dy=t^2/2+O(t^3).
+$$
+The odd-center values stay positive even for $l=0$. The center subsequences converge to the two cluster endpoints, and the intermediate values on the pulses give precisely $[l,u]$.
+
+The single cap $f(x)=g(\min(|x+1|,|x|))$ realizes this profile at both incoming ends. For $0<s<1$, the cutoffs $L=-1+s/2$, $R=s/2$ move equal mass, so the budget stays $B$. Their gap is one and their densities agree. The ordinary curvature gives $K(s)=k(s/2)$. The upper transferred first moment minus the lower one equals the common mass because the transfer intervals are translates by one. Thus $E'(s)=s^2/8+O(s^3)$, which gives the cubic coefficient $1/24$.
+
+[Lean theorem for the bounded curvature cluster intervals](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureCluster.quadratic_cutoff_curvature_cluster_classification)
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
