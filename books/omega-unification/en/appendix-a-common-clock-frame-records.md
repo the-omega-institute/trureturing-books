@@ -459,7 +459,7 @@ The analogous bound for $\|g\|_\infty$ has powers $r^{-1/2}$ and $r^{3/2}$. To s
 
 Global ellipticity gives $B_m\ge c m^2$ on each mode. For $f_m=e^{-h^2B_m}\psi_m$, set $r=h$ in the local bounds and use the spectral estimates for $B_m$, $|m|B_m$, and $|m|^3$ on heat images. The gauge derivative contributes only $|m|\,|\kappa'|\,|g|$. This gives each normal or angular derivative amplitude at most $C h^{-3/2}\|\psi_m\|_2$, uniformly in $m$. Parseval therefore gives
 $$
- \operatorname*{ess\,sup}_{u\ {\rm in\ the\ smaller\ belt}}
+ \operatorname*{ess\,sup}_{u\ {\text{in the smaller belt}}}
        \|\nabla e^{-h^2B}\psi(u,\cdot)\|_{L^2_\varphi}
        \le C h^{-3/2}\|\psi\|_2 .
 $$

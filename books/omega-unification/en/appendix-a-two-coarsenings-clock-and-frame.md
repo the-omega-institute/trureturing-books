@@ -797,7 +797,7 @@ Use the [analytic matching family](appendix-g-matched-clock-prime-readouts.md) w
 
 At $b=0$ all three-route vertices are in the subspace spanned by $N_1,V,E_3$, which contains the meridian axis. Reflection in the remaining direction $E_2$ is an induced-metric isometry and fixes every short geodesic between these vertices. Their Gauss-normal path also lies in that subspace, so transport fixes $E_2$ and $\chi_3(\epsilon,0)=0$. The normal full-product transport formula, with matching orientation, gives
 $$
-\chi_{3,\rm round}=\frac{\sin(\epsilon a)\sin(\epsilon b)\sin\epsilon}{2\sqrt{1-H_0^2}},
+\chi_{3,\mathrm{round}}=\frac{\sin(\epsilon a)\sin(\epsilon b)\sin\epsilon}{2\sqrt{1-H_0^2}},
 \qquad H_0=\cos(\epsilon a)\cos(\epsilon b)\cos\epsilon .
 $$
 The analytic comparison between physical and round geodesics from the matching construction gives a transport error $O(\epsilon^4)$ uniformly for $b$ near zero. The unit endpoint direction is analytic after division of its numerator and norm by $\epsilon$. Therefore the axial difference between actual and round three-route transports is analytic, divisible by $\epsilon^4$, and vanishes at $b=0$. It has the factor $\epsilon^4 b$. Hence

@@ -417,7 +417,7 @@ For fixed $m$, $b\asymp h$ and $v\asymp h^2$, the original signed route gap is s
 
 At the matched scale $b=\beta\sqrt v$, take $\beta$ in a fixed compact subinterval of $(0,\infty)$ and let $m$ be fixed. Put $R=H\sqrt v$ and
 $$
- G_m(R,\beta)=\mathbb E\!\left[(1-\cos(\beta Z))^m{\bf1}_{\{|Z|\le R\}}\right],
+ G_m(R,\beta)=\mathbb E\!\left[(1-\cos(\beta Z))^m{\mathbf{1}}_{\{|Z|\le R\}}\right],
  \qquad Z\sim N(0,1).
 $$
 The finite-height signed-zero calibration, with multiplicities and the inclusive upper endpoint, satisfies
@@ -555,7 +555,7 @@ At the full positive phase register there is no nonzero alias up to a common pha
 Move the common window center from $\log2$ to $\log2+\alpha\sqrt v$ while keeping the same positive delay protocol. At $b=\beta\sqrt v$, the finite-zero gain in units of $A_v$ becomes
 $$
  \mathbb E\!\left[(1-\cos(\beta Z))^m\cos(\alpha Z)
-                      {\bf1}_{\{|Z|\le R\}}\right]
+                      {\mathbf{1}}_{\{|Z|\le R\}}\right]
        +O_m\!\big(\sqrt v\log(2+1/v)\big).
 $$
 The error and its first $\alpha$ derivative have this bound uniformly for $\alpha,\beta$ in compact ranges and $H\ge0$. Use the complex Landau sum at $\log2$ and include $e^{i\alpha t\sqrt v}$ in the partial summation weight. Differentiating in $\alpha$ introduces one factor $u=t\sqrt v$ and preserves the scaled derivative bounds after multiplication by a fixed Gaussian-integrable polynomial.

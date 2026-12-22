@@ -546,8 +546,8 @@ Craig [11], §1, (1)–(10) and §1.3, starts with one left-handed $\mathbf{10}\
 Clauses 1–3 of [12], §33.9.1, organize horizontal gauge transport, vertical Higgs folding and Regge deficits under a single master connection and clock $\nu_0=c_{\rm light}/\ell_P$. The symbolic oscillatory weight contains
 
 $$
- \exp i\left(\Phi_{\rm arc\text{-}gauge}
- +\Phi_{\rm Higgs\text{-}Zitter}
+ \exp i\left(\Phi_{\text{arc-gauge}}
+ +\Phi_{\text{Higgs-Zitter}}
  +\tfrac1{8\pi}\sum_h N_h\delta_h\right),\qquad
  \delta_h=2\pi-\sum_{s\ni h}\theta_s .
 $$

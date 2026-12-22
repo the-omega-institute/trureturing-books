@@ -469,8 +469,8 @@ Its difference is $O(x^{16})$. The two signed normalized volumes have the same s
 
 The Spin norm perpendicular to the departure axis for each route is asymptotic to $x^2/2$ from the cubic branch round return. The two overlap controls change the endpoints in the normal chart by $O(x^7)$, so that leading norm persists. The preceding scalar and axial differences give
 $$
-\left\|w_{\rm once}\mathbf v_{\rm once,\perp}\right\|
--\left\|w_{\rm twice}\mathbf v_{\rm twice,\perp}\right\|
+\left\|w_{\mathrm{once}}\mathbf v_{\mathrm{once},\perp}\right\|
+-\left\|w_{\mathrm{twice}}\mathbf v_{\mathrm{twice},\perp}\right\|
 \sim g(x),\qquad g(x)=\frac{u_0^2}{2}\,x^{10}.
 $$
 Indeed the difference of transverse squared norms is $-2(w_{\rm once}-w_{\rm twice})+o(x^{12})$, their sum of norms is asymptotic to $x^2$, and weighting by $w$ leaves the leading difference unchanged.
