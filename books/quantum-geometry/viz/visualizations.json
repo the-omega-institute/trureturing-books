@@ -18572,6 +18572,76 @@
       "lean": []
     },
     {
+      "id": "omnipresent-light-wave-time-indras-net-sandbox",
+      "code": "OMEGA//INDRA-LIGHT-64",
+      "title": "光、波、时间与因陀罗网",
+      "title_en": "Light, waves, time and Indra’s net",
+      "summary": "翻转一位，追踪十五拍的波。比较光线和腔中时钟，再把 64 个节点逐一移到中心。",
+      "summary_en": "Flip one bit and trace fifteen ticks. Compare a ray with a cavity clock, then move any of 64 nodes to the center.",
+      "path": "omnipresent-light-wave-time-indras-net-sandbox/",
+      "thumbnail": "omnipresent-light-wave-time-indras-net-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.20",
+      "presets": [
+        "darkness-frustration-and-first-bit-15tick-chiral-wave",
+        "minimal-arc-90deg-transverse-eb-poynting-wave",
+        "null-cone-light-vs-cavity-folded-standing-wave-clock",
+        "homoiconic-0xaaa-2730-wave-is-gate-self-cause",
+        "indras-net-64node-everywhere-center-42-recentering"
+      ],
+      "preset_titles": {
+        "darkness-frustration-and-first-bit-15tick-chiral-wave": {
+          "zh": "一位点亮十五拍",
+          "en": "One bit, fifteen ticks"
+        },
+        "minimal-arc-90deg-transverse-eb-poynting-wave": {
+          "zh": "横波的四分之一转",
+          "en": "A quarter turn"
+        },
+        "null-cone-light-vs-cavity-folded-standing-wave-clock": {
+          "zh": "光线与腔中时钟",
+          "en": "Ray and cavity clock"
+        },
+        "homoiconic-0xaaa-2730-wave-is-gate-self-cause": {
+          "zh": "同一字的两种切法",
+          "en": "Two readings of 0xAAA"
+        },
+        "indras-net-64node-everywhere-center-42-recentering": {
+          "zh": "因陀罗网的中心",
+          "en": "The center of Indra’s net"
+        }
+      },
+      "tags": [
+        "手征波",
+        "横波",
+        "固有时",
+        "因陀罗网"
+      ],
+      "tags_en": [
+        "Chiral wave",
+        "Transverse wave",
+        "Proper time",
+        "Indra’s net"
+      ],
+      "theory": [
+        {
+          "label": "§39.20",
+          "label_en": "§39.20",
+          "href": "../zh/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html",
+          "href_en": "../en/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html"
+        },
+        {
+          "label": "A216",
+          "label_en": "A216",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox",
       "code": "OMEGA//FOCAL-12BIT",
       "title": "三个焦距下的十二位开关盒",
