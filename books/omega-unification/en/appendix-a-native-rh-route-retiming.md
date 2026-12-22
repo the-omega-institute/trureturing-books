@@ -817,3 +817,38 @@ $$
 on the circle of radius $L$, with the same $o(1)$ bound on first derivatives of the remainder.
 
 On this circle at least one coordinate has absolute value at least $L/\sqrt2$. A large $U$ forces $V=-1+O(1/L)$, and a large $V$ forces $U=2+O(1/L)$. Each sign gives one solution. For example near $|U|=L$, parameterize by $V$ with $U=\pm\sqrt{L^2-V^2}$. The derivative of the left side has magnitude asymptotic to $L$. Evaluating at $V=-1$ and $V=-1\mp C/L$ for a fixed sufficiently large $C$ gives opposite signs after subtracting $2R_*$. The analogous parameterization by $U$ gives one root near each $V=\pm L$. The derivative estimate gives uniqueness in each interval. This proves the four-solution classification. The exact height formulas give $h_N=H/2+\beta U/2+o(\beta)$ and $\Delta'=o(\beta)$ uniformly over these roots and the source. The best of the four errors is the displayed minimum. The constructed errors are $O(\beta L)=o(\alpha)$, so any better competitor also belongs to this exhaustive reduction.
+
+### Registered signed Spin on the native clock branches {#ou-rh-thin-native-registered-spin}
+
+Compare the continuous thin double-right repair at the four RH heights with any exact-clock native double-right solution whose altered interior heights have error $o(\alpha)$. Fix the signed endpoints. Let $L$ be the normalized perpendicular height-axis norm, $U_{\rm RH}$ the source radial height-axis component in those units, and $U$ the corresponding component of the native solution. Write
+$$
+\vartheta=\arccos(U/L),\qquad \vartheta_{\rm RH}=\arccos(U_{\rm RH}/L).
+$$
+Allow either common orthogonal registration of the endpoint-perpendicular plane. The least relative closed tangent rotation angle for this native branch is
+$$
+\alpha^2\sin\!\left(\tfrac12|\vartheta-\vartheta_{\rm RH}|\right)+o(\alpha^2).
+$$
+The comparison uses a common registered tangent frame and the same minor return arc. The positive-scalar Spin lifts have relative angle equal to half the tangent rotation angle.
+
+To verify the formula, write $T_A=(D-cA)/\sqrt{1-c^2}$ for the unit departure tangent to the direct arc, and let $u$ be the physical radial unit vector in the plane perpendicular to the endpoints. The candidate midpoint has perpendicular norm asymptotic to $\alpha/\sqrt2$. Its two adjacent vertices differ by $O(\beta)$ on every exact native branch from the first configuration. The same is true of the continuous height-preserving repair. The triangle with first waypoint and endpoints has leading rotation bivector $\alpha^2(u\wedge T_A)/2$. Indeed its tangent wedge has norm asymptotic to $\alpha^2$, so the spherical triangle formula gives half that leading angle. The remaining middle triangle has angle $O(\alpha\beta)=o(\alpha^2)$. Subtracting the infinitesimal generators in the common tangent frame gives relative angle $\alpha^2\|u-u_{\rm RH}\|/2+o(\alpha^2)$, since both $u$ vectors are perpendicular to $T_A$. In the endpoint-perpendicular plane each allowed $u$ has dot product $U/L$ with the unit height-axis projection. There are two azimuths when the dot product is strictly inside $(-1,1)$, related by reflection preserving the endpoints and the height axis. On the same side as $u_{\rm RH}$ their separation is $2\sin(|\vartheta-\vartheta_{\rm RH}|/2)$, and this minimizes the separation. The formula extends by continuity to endpoint azimuths.
+
+For a finite limiting slack $L$ with simple clock branches, the possible native angles are obtained by substituting $U=2(1-1/p)$ for the real roots of $f(p)=L^2$. The RH component satisfies $|U_{\rm RH}|\to\sqrt{L^2-1/9}$. In fact the common-height energy with transverse norm $O(\rho)$ gives middle transverse coordinate $-1/3+o(1)$ in units of $\rho$, since the mixed coefficient is $4/3$ and the constant is $4/9$. The endpoint-frame middle coordinate gives the same projection because it is aligned with the normalized middle chord at leading order. Consequently a leading rotation match can occur only when
+$$
+U_{\rm RH}\to 2-3R_*\quad\hbox{or}\quad U_{\rm RH}\to2-\tfrac32 R_*.
+$$
+These values come from $R_*p-1=\mp1/3$. Each yields a simple positive root and permits the leading match at its specified finite slack. Other simple finite slacks give a strictly positive coefficient of $\alpha^2$ after optimizing over all exact native clock branches.
+
+For growing slack the four native branches have limiting $U/L$ in $\{-1,0,1\}$. Thus if $U_{\rm RH}/L\to u_0$, the least relative angle divided by $\alpha^2$ tends to
+$$
+\min_{a\in\{0,\pi/2,\pi\}}\sin\!\left(\tfrac12|\arccos u_0-a|\right).
+$$
+The radial-coordinate error determining the least height change and the registered Spin separation are both determined by the same endpoint plane. Each uses its own metric on that plane.
+
+The signed departure axis resolves both finite-slack cases of leading rotation agreement. Write $(w,\mathbf v)$ for the positive-scalar closed Spin lift, and $z=|\mathbf v\cdot T_A|$. Uniformly over the native clock branches with height error $o(\alpha)$, the respective magnitudes are
+$$
+z_{\rm cont}=\frac{k(P)\alpha\beta}{4\sqrt2}(1+o(1)),\qquad
+z_{\rm nat}=\frac{\alpha\beta}{4\sqrt2}(1+o(1)).
+$$
+Both routes have an interior midpoint with perpendicular norm $\alpha/\sqrt2+o(\alpha)$. The continuous middle chord is $k(P)\beta$ to leading order in the direction perpendicular to this midpoint and the endpoint plane. The native middle chord has the same property with factor one. For $N=(B+C)/2$ and $W=C-B$, multilinearity gives $\det(A,B,C,D)=\det(A,N,W,D)$. Its magnitude is therefore $\sqrt{1-c^2}\,\alpha\beta/\sqrt2$ times the respective stretch, up to relative $o(1)$. Substituting in the exact four-vertex axial Spin formula, whose near-identity factor is $1/(4\sqrt{1-c^2})$, gives the displayed magnitudes. [Exact axial Spin identity](appendix-g-reflected-route-transport.md)
+
+Registrations fix the signed departure axis, and any sign change of the axial Spin component preserves its magnitude. Thus the relative angle is bounded below by $(k(P)-1)\alpha\beta/(2\sqrt2)(1+o(1))$, using the axial component difference of the two lifts. The archived doubled axial row at zero ordinate index $142$ gives an inversion-odd half-trace of $4w(\mathbf v\cdot T_A)$. Since $w=1+o(1)$, the common-report radius for this row alone, minimized over the two orientation signs, is asymptotic to $(k(P)-1)\alpha\beta/(2\sqrt2)$. The scalar full-span clock matches exactly throughout this comparison. [Archived prime-phase panel](appendix-a-native-rh-spectral-realization.md)
