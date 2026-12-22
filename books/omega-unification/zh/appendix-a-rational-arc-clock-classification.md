@@ -1,6 +1,6 @@
 # 有理弧体状态与等钟输运
 
-腰线标架与正则弧体上的控制见边界输运附录。[离开腰线的闭合控制](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls)
+腰线标架与正则弧体上的控制见边界输运附录。[离开腰线的闭合控制](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls) 下文比较两种读出途径，先固定三根轴测同一子午线上的两个端点，再用单一参考扫描弧长。
 
 ## 哪些精确有理旋转可以共用逐腿钟？ {#ou-rational-ordered-clock-classification}
 
@@ -489,6 +489,52 @@ $$
 
 `CERT` 四组固定输入 $(D,m,r,s)$ 为 $(5,7,2,3)$、$(29,41,0,9)$、$(169,239,6,21)$、$(985,1393,9,52)$。对每组按上式生成法线，直接取整数点积，核对 $UV=Q$、$NW=Q+1$，依次得到 $Q=1849,2692881,3235675689,3759942049249$。在 $D=5$ 时，$X=3,Y=4$，法线为 $(1,2,3,6),(1,0,0,7),(1,-3,2,6)$，给出 $N=50,U=V=43,W=37$，故 $R/P=1850/1849$。[固定提交中的原算例与构造](https://github.com/the-omega-institute/trureturing-books/blob/dfb6ed10849cab6ae5ab057f68e966aaf98d6588/books/omega-unification/zh/ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap)
 
+## 共同子午线方向未知时的记忆读数 {#ou-actual-body-memory-axes}
+
+`MODEL` 沿用[反射商上的端点制备](appendix-g-arc-body-reflection-quotient.md#ou-actual-body-global-hopf-quotient)。斜率 $t$ 给出径向参数 $m(t)=1/(1+t^2)$。若只知道两个端点在同一条子午线上，怎样选定读轴？允许整个标架相对仪器作未知的共同转动。于是子午线方向 $e$ 可为任意单位纯虚向量。等价地，可以把锚和两个端点共同右移，两个相对旋子的虚部随之作同一个转动。仪器在折叠为圆盘报告之前分别测量两个端点，保留端点和读轴的标签，每次只记录记忆份额与其正交补中较小的一份。以下要从已知的第一份径向参数 $p=m(n)$ 和观测恢复第二份 $q=m(u_n)$，不预先代入第二条射线的斜率。
+
+`ARGUED` 读轴 $w$ 对应记忆平面 $\operatorname{span}_{\mathbb R}\{1,w\}$。把相对旋量 $\sqrt p+e\sqrt{1-p}$ 投到平面外，得到能量 $(1-p)t_w$，其中 $t_w=1-(e\cdot w)^2$。令 $f(x)=\min(x,1-x)$。分别记两次读数为
+
+$$
+X_w=f((1-p)t_w),\qquad Y_w=f((1-q)t_w).
+$$
+
+取 $T(x)=\bar h xh$，其中 $h=(1+i+j+k)/2$。先用 $w=i,j,k$，也就是在同一扇窗前依次用恒等门、$T$、$T^2$。若 $0\le p,q\le1/4$，令 $E=\max_w|Y_w-X_w|$，任选达到最大值的轴 $w_*$。则
+
+$$
+\begin{aligned}
+E&=|p-q|\max_w t_w,\\
+\tfrac23|p-q|&\le E\le |p-q|,\\
+q&=p+(1-p)\frac{Y_{w_*}-X_{w_*}}{1-X_{w_*}}.
+\end{aligned}
+$$
+
+事实上，三个 $t_w$ 之和为 $2$。在 $t_w\ge2/3$ 的轴上，两个输入都至少为 $1/2$，故 $Y_w-X_w=(q-p)t_w$。其余轴由 $f$ 的 $1$-Lipschitz 性给出 $|Y_w-X_w|\le |p-q|t_w$。若 $p\ne q$，每根取到最大差的轴都有 $1-X_{w_*}=(1-p)t_{w_*}$。若 $p=q$，恢复式直接成立。取 $e=(i+j+k)/\sqrt3$ 和 $e=i$ 分别达到两端。每次读数的绝对误差至多为 $\varepsilon$ 时，$E$ 的误差至多为 $2\varepsilon$。
+
+**两根固定轴为什么不够？** 取任意不同的 $p,q\in[0,1/4]$。若两根轴同时满足 $t_w=1/(2-p-q)$，每根轴的两个输入之和都是 $1$，全部读数与第二个端点重复第一个端点时相同。这样的方向总能选出。先调换轴的正负使夹角不超过直角。单位角平分线在两轴上的投影都至少为 $1/\sqrt2$。将它转向两轴的共同法向，直到两个投影同时等于 $\sqrt{1-1/(2-p-q)}$ 即可。这里比较的是预先固定的实读轴。
+
+**算术斜率落在哪一侧？** 当 $n=3$，$p=1/10$ 而 $q=16/41$。取上述体对角方向，三个 $Y_w$ 都为 $50/123$。把 $q$ 换成 $9/82$，三个报告完全不变，格拉姆量却从 $49/410$ 变为 $(9-\sqrt{73})^2/820$。后一斜率是实数 $\sqrt{73}/3$，只用来检验从未知实斜率反演的范围。
+
+当 $n\ge4$，$u_n\ge u_4=15/8$，故 $p,q<1/4$。代入反射商一节的差角公式即可由 $p,q$ 还原 $D_n$。还可直接使用最大差 $E_n$。由差角公式，
+
+$$
+|p-q|=\sqrt{D_n}\,\frac{n+u_n}{\sqrt{1+n^2}\sqrt{1+u_n^2}}.
+$$
+
+这里的分式与 $1/n$ 同阶，单靠整数估计即可看出。对 $0\le j<n$，$n\binom{n-1}{j}$ 整除 $L_n$。逐个素数幂 $d$ 看阶乘比，其对相应素数指数的贡献为 $\lfloor n/d\rfloor-\lfloor j/d\rfloor-\lfloor(n-1-j)/d\rfloor$，只能是 $0$ 或 $1$，且 $d>n$ 时为 $0$。取最大的二项系数得 $L_n\ge2^{n-1}$，故 $u_n\ge b/2\ge(n-1)/2$。于是分式至少为 $1/\sqrt{1+n^2}$，至多为 $1/n+1/u_n$。
+
+因此 $n^5 E_n^2$ 与 $n^3D_n$ 互为常数倍上下界。即使每个 $n$ 的共同方向不同，[§15.5.1 的书面判据](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)仍等价于存在正整数 $C,N$，使每个 $n\ge\max(4,N)$ 都有 $n^5 E_n^2\le C h_n^4$。共同方向的制备与读轴的校准仍是模型输入。
+
+**若两端的方向可以各自改变。** 任取 $p,q\in[0,1/2]$，令 $c=1/4+(p+q)/2$。两端在三根正交轴上的记忆份额可以分别取为
+
+$$
+(1/2+p-q,c,c),\qquad (1/2+q-p,c,c).
+$$
+
+第一组三项都至少为 $p$，和为 $1+2p$。逐项减去 $p$ 再除以 $1-p$，恰得到一个单位方向的三个坐标平方。第二组对 $q$ 也一样。第一项互补，其余两项相同，故三根轴都报同读。这种制备甚至能让 $n=4$ 的 $D_4=1/17$ 在三轴比较中消失。
+
+这里改变的是读轴。若仪器只允许一根参考轴，还可改变弧长，考察整条响应曲线。
+
 ## 扫描弧长，一个参考能读出多少分割信息？ {#ou-pure-axis-angle-scan-details-derivation}
 
 `MODEL / ARGUED` 取 $i,j$ 或 $j,i$ 为腿轴，分割比为 $t=s/\pi$。用于零点钟时，采用[折叠指数制备](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-order-comparison)，条件密度为 $k_0\cosh(k_0(1-t))/\sinh k_0$，其中 $k_0=\pi A/\gamma$。把仪器标定到单位四元数 $k$。每次重新制备端点，只测一次命中。各角长 $L$ 共用同一分割比分布，两种先后次序给出相同的总体命中率 $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$。若在任意开的小弧区间精确知道这条曲线，就能恢复两腿的无序分割，即 $v=|2t-1|$ 的完整分布。交换两腿 $t\leftrightarrow1-t$ 保持每次试验的命中概率。
@@ -712,8 +758,6 @@ $$
 
 要取等号，在最大权反链上置 $F(S)=(-1)^{|S|}$，其余取零。每条链至多读到一个非零项，而反演到任意 $R$ 的各项符号都是 $(-1)^{|R|}$，故 $\|JF\|_1=W(D)$。只要 $D$ 含非空支撑，就有权重为二的单点，其权重大于空支撑的一，所以最大权反链不含空支撑。此时 $F(\varnothing)=0$，正负反演质量各有 $W(D)/2$。归一化就得到距离为 $2/W(D)$ 的两种不交分布。$F(\varnothing)=0$ 说明总有符号质量为零。若从制备中删去基准高度，则还须满足 $(JF)(\varnothing)=0$。例如，只有一个素数 $p$ 时，取 $F(\varnothing)=0$、$F(\{p\})=-1$，反演所得的质量为 $(JF)(\varnothing)=1$、$(JF)(\{p\})=-1$。只有一个支撑的族没有不交分布对。[任意有限下集的定理与配对证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350)
 
-`ARGUED` 为排除基准高度，取所有 $f=\mathrm{1}_U-\mathrm{1}_V$，其中两个上集均不含空支撑。记 $z_f=(Jf)(\varnothing)$，以 $v_f$ 表示其余反演坐标。精确范数是两个向量族中的最大 $\ell^1$ 范数，分别取满足 $z_f=0$ 的 $v_f$，以及满足 $z_f>0>z_g$ 的 $((-z_g)v_f+z_fv_g)/(z_f-z_g)$。因为满足 $F(\varnothing)=0$ 的链单位球是这些上集之差的凸包，而与 $(JF)(\varnothing)=0$ 相交后，公式中的单点和两点混合即足以生成截面。记这个最大值为 $W^\varnothing(D)$。若至少有两个非空支撑，最优记录距离为 $2/W^\varnothing(D)$。
-
 ### 素因子重复时的指数下集 {#ou-hurwitz-height-power-proof}
 
 `MODEL` 取相异的 $b,p_1,\ldots,p_k\equiv1\pmod4$，均为素数。允许的指数向量构成有限非空下集 $B\subseteq\mathbb Z_{\ge0}^k$，逐坐标排序，且保留 $x=0$。例如，对 $d=b\prod_i p_i^{x_i}$ 加乘积上限就得到下集。在总半角 $\pi/4$ 的公共壳上制备 $2d^2u$，其中 Hurwitz 单位 $u$ 固定，或按两个总体共用且与 $x$ 独立的分布抽取。两个总体各自可在 $B$ 上取任意联合分布 $P,Q$。观察者用独立随机种子选择带标号的非零有理四元数右乘，从归一化 Hopf 图像与过去的守卫结果作决定。成功要求结果的四坐标均为整数，单次运行由首次失败或主动停止结束。标量除法也属于允许的指令。[公共壳的首败实验](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-stopped-height-parity) · [四坐标守卫的单步确定性](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic)
@@ -800,8 +844,6 @@ $$
 
 对 $b=5$，取 $q=97$，其下九个允许素数为 $13,17,29,37,41,53,61,73,89$。合并两组截点所得的 $B\cup97B$ 共有 1,024 个不同的值。计算局部加权宽度时，将每个支撑 $S$ 替换为 $2^{|S|}$ 个互不可比的副本，把每个真子面的所有副本置于较大面的所有副本之下。由 Dilworth 定理与二部图匹配，宽度是总权重减去最大匹配数。将相同副本压缩后，顶点容量为 $2^{|S|}$，严格包含关系对应容量充分大的边。所得 $\kappa_5$ 的精确区间端点为 $88731700/95812041$ 和 $9833118193676/10617727404375$。若改取 $q=90$，下端点为 $14359588/15505425$。[R. P. Dilworth，*A Decomposition Theorem for Partially Ordered Sets*（1950）](https://doi.org/10.2307/1969503) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-antichain-width.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/f638cb55a4f51e622d6b7700a2f103c2112dd44f/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-antichain-width.cpp)
 
-`CERT` 取 $q=53$，同一精确匹配算法给出 $\kappa_{13}\in[5932/7049,5819540/6914271]$ 和 $\kappa_{17}\in[932/1113,14516/17329]$。两项计算均使用严格的区间下边界。
-
 ### 高度规律以多快的速度趋近极限？ {#ou-hurwitz-height-rate-proof}
 
 记 $W_b(X)=W(D_X)$、$K_b=C_b\kappa_b>0$。上文的两个极限都可用一个对素数分块截点一致的误差来估计。取整数 $q\ge2$，令 $E$ 为小于 $q$ 的允许素数集，写 $n=ms$，其中 $s$ 的素因子属于 $E$，$m$ 不含 $E$ 中的素因子。取 $t=X/m$，记 $h(t)$ 为 $s\le t$ 的完整局部宽度，$g(t)$ 为 $t/q<s\le t$ 的带内宽度。取 $H=g,h$ 得到的两个和 $S_H(X)=\sum_m w(m)H(X/m)$ 夹住 $W_b(X)$。将删去的元素放回一块，其宽度的增加量至多是这些元素的总权重。因此 $0\le S_h(X)-S_g(X)\le A_b(X/q)$。对每个固定的 $q$，极限系数 $k_H(q)=\lim_{Y\to\infty}S_H(Y)/Y$ 夹住 $K_b$，且相差至多 $C_b/q$。这对每个整数 $q$ 都成立。
@@ -831,8 +873,6 @@ $$
 $$
 
 在 $1/\delta$ 以下，被积函数至多为 $e/v$。在其上方令 $y=\delta v$ 并在 $T/2$ 处拆分，两段分别是 $O(e^{T/2}\log T)$ 和 $O(e^T/T)$。因此素数和为 $O(\log\ell+\sqrt{\ell}/\log\ell)=o(\ell/Q)$。由 $\delta\ell=Q+\ell/Q$ 及 $1/q=O(e^{-Q})$ 得 $W_b(X)/X=K_b+O_b(e^{-Q})$。再由 $K_b>0$ 和 $d_b(X)=2/W_b(X)$，$Xd_b(X)$ 以同一速率趋向 $2/K_b$。此宽度的最优误差以及能否节省一个固定幂次仍未确定。[高度收敛速率的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331646880)
-
-`ARGUED` 在 $qs$ 处离开高度带的跳跃多带一个因子 $q^{-\sigma}$，总变差因而可用 $(1+q^{-\sigma})\prod_{p\in E}(1+2p^{-\sigma})$ 控制。取 $T=\delta\log q=(\log\ell+\log\log\ell)/2$，素数和的代价至多为 $\ell/\log q$ 量级。配平这个代价与高度带缺口，对固定且充分大的 $B$ 及 $\ell=\log X$ 得到 $W_b(X)/X=K_b+O_b(\exp[-\sqrt{\ell((\log\ell+\log\log\ell)/2-B)}])$。改进出现在指数的次阶项。
 
 取 $b=5$、$q=20$ 可以直接检验带的严格下边界。小素数乘积为 $1,13,17,221$。在 $X=4419.5$，下界之和、上界之和与真实宽度均为 $852$。到 $X=4420$ 时，条件 $X/q<s$ 从 $m=1$ 的块中删去 $s=221$。下界之和降至 $848$，上界之和与真实宽度仍为 $852$。
 
@@ -866,8 +906,6 @@ $$
 要看四次根指数的障碍，先展开 $G_p$。在保留的分裂素数处，$z^4$ 的系数为 $-3$，惰性素数处则为 $+1$。提取 $\zeta(4s)^{-1}\beta(4s)^{-2}$ 后，这些四次项消去，除有限个素数外，剩余因子为 $1+O(p^{-5s})$，乘积在 $\Re s>1/5$ 内局部绝对收敛。固定非实 zeta 零点 $\rho$，取 $s_0=\rho/2$，于是 $\Re s_0=1/4$。由开临界带的零点定位，$s_0$ 和 $3s_0$ 处的 zeta、beta 因子都非零。$4s_0$ 位于 $\Re s=1$ 的非实部分，该处的因子也非零。其余有限与一般局部因子在 $s_0$ 处同样非零，特别是 $1+2p^{-s_0}=0$ 将要求 $p^{1/4}=2$，即 $p=16$。因而绝对收敛的剩余乘积在此处非零。$\zeta(2s)$ 的零点使 $\Gamma(s)D(s)$ 在 $s_0$ 处有至少二阶的极点。
 
 当 $\Re s>1$ 时，Mellin 变换 $\int_0^\infty S(X)X^{-s-1}\,dX$ 等于 $\Gamma(s)D(s)$。由于指数衰减，$X<1$ 的积分为整函数。对 $X\ge1$，两个显式幂项的积分延拓为在 $s_0$ 处正则的有理函数。若剩余误差的上界为 $O(X^{1/4})$，将 $s=s_0+\delta$ 代入它的变换并令实数 $\delta\downarrow0$，增长至多为 $O(1/\delta)$。这与至少二阶的极点矛盾。[完整推导与 Euler 因子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329942427)
-
-`ARGUED` 对任一合格的基准素数 $b$，更换基准给出 $C_b=7bC_5/(5(b+2))$ 和 $B_b=(1+2\cdot5^{-1/3})B_5/(1+2b^{-1/3})<0$。若 $P$ 是由保留的分裂素数组成的有限集合，排除该集合后，$j=1,1/3$ 处的留数各自乘以 $\prod_{p\in P}(1+2p^{-j})^{-1}$。在上文钉定的零点位置条件下，任取 $\zeta$ 的非平凡零点 $\rho$，置 $s_0=\rho/2$，则 $\Re s_0=1/4$。对素数 $p$ 和正整数 $j$，因 $|p^{-js_0}|<1$，因子 $1\pm p^{-js_0}$ 非零。分裂素数的因子 $1+2p^{-s_0}$ 非零，因为 $p^{1/4}\ne2$。因此，每个基准和有限排除集仍有至少二阶的极点，平滑权重计数的余项不能是 $O(X^{1/4})$。
 
 ## 删除正交接点时的有符号投影回路 {#ou-projector-cycle-right-join-coarsening}
 

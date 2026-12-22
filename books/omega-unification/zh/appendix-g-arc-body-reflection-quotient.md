@@ -29,6 +29,44 @@ $$
 $$
 球面反射商弧长为 $2\arcsin(D/2)$。当 $\delta\le1$ 时，上述两极值报告的弧体代表可取在同一子午线上，取到径向伸长界。因此反射不变的投影精确保留等价类，在腰部的逆连续模为平方根阶。[证明与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304837015)
 
+**黎曼投影判据在反射商上留下多少信息？** `MODEL` 先把 [§15.5.1 的两条有理射线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1) 放在同一条子午线上。取 $e=i\cos\phi+j\sin\phi$，写 $q(t)=(1+te)/\sqrt{1+t^2}$，记 $A=q(n)$、$B=q(u_n)$。这里 $u_n$ 是该节用最小公倍数构造的有理近似，$D_n$ 是归一化格拉姆行列式。方位 $\phi$ 可任取。
+
+`ARGUED` 令 $\alpha=\arctan n$、$\beta=\arctan u_n$。由线元可知，连接两点的任一路径长度至少为 $|\alpha-\beta|/\sqrt2$，沿子午线单调行走即取等。又有 $\bar A B=\cos(\beta-\alpha)+e\sin(\beta-\alpha)$。代入 [§15.5.2 的记忆窗](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-2)，$M_j$ 用平面 $\operatorname{span}_{\mathbb R}\{A,Aj\}$，得到
+
+$$
+\begin{aligned}
+D_n&=\sin^2(\sqrt2\,d_{\mathrm{body}}(A,B)),\\
+1-M_i(A,B)&=D_n\sin^2\phi,\\
+1-M_j(A,B)&=D_n\cos^2\phi.
+\end{aligned}
+$$
+
+沿 $i$ 方向，第一扇窗看不出差别。两窗的损失之和却总是 $D_n=|H_k(A)-H_k(B)|^2/4$。怎样用固定的记忆平面读出两项？令 $h=(1+i+j+k)/2$。[§15.5.3 的双侧门](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) $T(q)=\bar h qh$ 把 $(i,j,k)$ 依次送到 $(k,i,j)$。若能制备相对旋量 $R=\bar A B$，在同一记忆平面 $\operatorname{span}_{\mathbb R}\{1,i\}$ 上分别读 $R,T(R)$，就得到 $M_i(A,B),M_j(A,B)$。这里采用实单位旋量上的门作用，允许离开原来的子午面。
+
+若只保留圆盘报告，取半径之差 $\delta_n=\bigl||P(A)|-|P(B)|\bigr|$。当 $n=2$ 时，$u_2=1/2$，两点互为反射，故 $\delta_2=0$，而 $D_2=9/25$。当 $n\ge3$ 时，最小公倍数不减，故 $u_n\ge u_3=5/4$。两点都在腰面同侧，反射其中一点不会缩短距离，因而 $d_I([A],[B])=d_{\mathrm{body}}(A,B)$。圆盘半径分别为 $\sin(2\alpha)$ 与 $\sin(2\beta)$，故
+
+$$
+\begin{aligned}
+\delta_n&=|\sin(2\alpha)-\sin(2\beta)|
+=2\sqrt{D_n}\,|\cos(\alpha+\beta)|,\\
+\frac{22}{\sqrt{410}}\sqrt{D_n}&\le\delta_n\le2\sqrt{D_n}\qquad(n\ge3).
+\end{aligned}
+$$
+
+角和在 $(\pi/2,\pi)$ 内不减，下界在 $n=3$ 由 $|\cos(\alpha+\beta)|=11/\sqrt{410}$ 取到。又因 $L_n\ge n$，$u_n$ 趋于无穷，角和趋于 $\pi$。每逢 $n$ 是 $6$ 的倍数，$L_{n-1}=L_n$，相邻两个不同整数共用一个近似值，至少有一个格拉姆量非零，故上界系数也不能减小。
+
+也可以分别制备两个端点。$T^2$ 把 $i,j$ 送到 $j,k$，故同一扇窗读出 $m(t)=M_i(1,T^2(q(t)))=1/(1+t^2)$。记忆份额与其正交补的几何平均数乘以 $2$ 正好是圆盘半径 $2\sqrt{m(t)(1-m(t))}$。反射交换两份，半径不变。
+
+当 $n\ge3$ 时，两点原来的斜率都大于 $1$，所以即使两份读数只按大小排列，也能认出较小的一份 $m(t)$。取 $p=m(n),\,q=m(u_n)$，由正弦差角公式直接还原
+
+$$
+D_n=\bigl(\sqrt{p(1-q)}-\sqrt{q(1-p)}\bigr)^2.
+$$
+
+若两个端点的方位相差 $\eta$，两个半径及上述锐界仍然不变。余弦定理给出两报告的距离平方为 $\delta_n^2+2\sin(2\alpha)\sin(2\beta)(1-\cos\eta)$。
+
+于是把 §15.5.1 的 $n^3D_n\le C h_n^4$ 换成 $n^3\delta_n^2\le C' h_n^4$，允许另取常数和起始指标，得到等价的判据。这里转移的是对所有充分大整数的界。有限张圆盘读数不能代替该节的解析论证。 若标架方向未知，[三个记忆窗](appendix-a-rational-arc-clock-classification.md#ou-actual-body-memory-axes)也能从同一子午线上的端点读出 $D_n$（$n\ge4$）。
+
 ## 计时反射商的固有时 {#ou-actual-body-quotient-proper-time}
 
 `ARGUED` 取 $c=1$ 单位下的静态直积度规，绝对连续提升 $q$ 的速率满足 $|\dot q|_g\le1$ 几乎处处。在精确、连续的计时报告下，反射商确定该提升的固有时。若 $x$ 为弧体反射 $I$ 的不动点，反射商距离与弧体距离相同。若 $x\ne Ix$，只要 $d_{\rm body}(x,y)<d_{\rm body}(x,Ix)/2$，三角不等式也给出这一相等关系。因此绝对连续提升的度量速率与其商路径的速率几乎处处相同，固有时为沿计时商路径对 $\sqrt{1-|\dot{\pi q}|^2}$ 的积分。
