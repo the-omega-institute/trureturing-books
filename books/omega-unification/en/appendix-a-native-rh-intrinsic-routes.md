@@ -807,3 +807,69 @@ At $\ell/t_0\to c\in(0,\infty)$, the unsampled bound and the single-cell inequal
 In this regime the lower limit is strictly greater than one. If a subsequence attained one, the shortest defect would saturate the unsampled quadratic bound, while the double defect would have squared integral $o(m_0^{3/2})$. The near-extremal concentration argument places all but $o(m_0)$ of the shortest mass within an interval of length $O(t_0)$ adjacent to an endpoint. Enlarge it to the first or last fixed number of grid cells. The sampled clock equality transfers $m_0+o(m_0)$ to the double on their union. Cauchy–Schwarz there gives squared integral of order at least $m_0^2/t_0$, a contradiction.
 
 The lower limit is also strictly greater than $3/c$. To verify this, normalize cells to length one and defects to units $A\ell$. The total mass of either defect is bounded. The sum of the absolute differences of the cell masses tends to zero. This follows from the cell clock equation expanded at $V$ and the factor $A\ell/f'(V)=o(1)$ between scaled quadratic energy and scaled mass. Both normalized defects have bounded heights by their mass and slope bounds. Hence their squared cell means make only an $o(1)$ contribution to the total squared difference. Attaining $3/c$ would force the sum of the double's within-cell variances to tend to zero, because the shortest route already needs the entire sharp single-cell bound for its squared gain. Some cell must have a shortest defect mass bounded below. Otherwise the endpoint-triangle variance estimate gives total variance at most a constant times the total mass times the square root of the largest cell mass, tending to zero. The double mass is therefore bounded below on such a cell as well. On unit cells the common Lipschitz bound upgrades vanishing variances to uniformly vanishing deviations from the means. Continuity then makes neighboring cell means uniformly close. For every fixed number of adjacent cells on the longer side, their masses are bounded below by the same positive constant up to $o(1)$. This contradicts the bounded total mass. The exact coefficient for fixed positive $c$ remains a separate optimization.
+
+### Two-cell improvement in the finite-mesh acceleration problem {#ou-rh-waist-one-join-mesh-tail}
+
+Use the double route, the two single routes and the acceleration normalization above. Write $a_0=At_0$, so that $a_0t_0=2m_0$ and $a_0^2t_0=6v\Delta$. Fix a ratio $\ell/t_0\to c>0$ as the span shrinks. The mass of the normalized double defect is $M=T(V-v)/(2m_0)$. For the shortest single, exact sampled clocks give equality of the normalized mass on each cell to leading order, and the integral of its squared defect minus the double's squared defect tends to $1/3$.
+
+For $c\ge(25/4)^{1/3}$ let $M_1(c)$ be the smaller root of
+$$
+G_1(M,c)=\frac{(2M)^{3/2}}3-E(M,c)=\frac13,\qquad
+E(M,d)=b^2d-\frac{2b^3}3,\qquad b=d-\sqrt{d^2-2M}.
+$$
+This is the smallest feasible mass in the limiting single-endpoint-cell problem. Write $D_-(c),D_+(c)$ for the lower and upper limits of the optimal normalized mass $T(V_\ell-v)/(2m_0)$ at fixed $c$. For every such finite $c$,
+$$
+D_+(c)<M_1(c).
+$$
+As $c\to\infty$, both limits satisfy
+$$
+D_\pm(c)=M_1(c)-\frac{1}{32c^4}-\frac{5}{64c^5}+O(c^{-6}).
+$$
+The coefficient for $T(V_\ell-v)/m_0$ improves by $1/(16c^4)$ at this order. The limits in this statement first shrink the span at fixed $c$.
+
+#### The endpoint-cell value and a two-cell construction
+
+In normalized units the cell length is $c$ and the slope bound is one. For mass $M\le c^2/2$ the maximal squared integral in the endpoint cell is $(2M)^{3/2}/3$, by the endpoint-triangle majorization. For the double defect with an inner endpoint value zero, the minimum is attained by $\min(b,c-t)$, where $M=bc-b^2/2$. In fact a defect with this endpoint value is bounded above by $c-t$. The displayed profile minimizes $q^2-2bq$ pointwise under that bound and has the prescribed mass. The same upper and lower bounds apply to any single occupied cell with both endpoints fixed to zero. The derivative of $G_1$ with respect to $M$ is $\sqrt{2M}-2b$. It vanishes at $b=2c/5$, $M=8c^2/25$, giving the maximum $4c^3/75$. This proves the threshold and root assertion.
+
+Allow a value $u>0$ of the double defect at the first inner boundary. On the first cell use $q(t)=\min(b,c+u-t)$, and on the second use $q(c+s)=(u-s)_+$. For sufficiently small $u$, $q$ is continuous, $u<b$, and its total mass is $M=b(c+u)-b^2/2$. The single uses an endpoint triangle of mass $M-u^2/2$ in the first cell and a triangle with slopes $+1,-1$ of height $u/\sqrt2$ starting from zero at the second cell's left boundary. Its mass on the second cell is $u^2/2$. Thus the two cell masses agree separately. Their quadratic advantage is
+$$
+G_2(M,c,u)=\frac{(2M-u^2)^{3/2}}3+\frac{u^3}{3\sqrt2}-E(M,c+u).
+$$
+At fixed $M$, $\partial_d E(M,d)=-b^2$. In particular $\partial_u G_2(M,c,0)=b^2>0$. Choosing $u$ small at $M_1(c)$ gives a strict advantage above $1/3$. Continuity then permits a smaller $M$, also at the threshold where the two one-cell roots coincide.
+
+For large $c$, write $b_0=b(M,c)$ and $a=\sqrt{2M}$ for $M$ near $M_1(c)$. Then $b_0\sim1/(2c)$ and $a\to1$. Uniformly for $u=O(c^{-2})$,
+$$
+G_2(M,c,u)-G_1(M,c)
+=b_0^2u-\frac{a u^2}{2}+O(c^{-6}).
+$$
+This uses $\partial_d^2E(M,d)=2b(M,d)^2/(d-b(M,d))$ and the explicit cubic contribution of the second single triangle. Taking $u=b_0^2/a$ gives gain $b_0^4/(2a)+O(c^{-6})$. The derivative $\partial_MG_1(M,c)$ tends to one. By taking a mass within $O(c^{-6})$ above the root predicted by this gain, the strict margin needed for the following exact lifting is available.
+
+#### Realizing exact sampled clocks and both single lengths
+
+Any such pair of compact nonnegative normalized profiles with equal cell masses and quadratic advantage strictly above $1/3$ can be lifted. First scale both profiles by a common factor slightly below one and add small common nonnegative smooth interior bumps in each occupied cell. This gives a strict slope margin and a positive lower bound on the supports of two chosen correction bumps $h_j$, while keeping equal cell masses and strict energy advantage. Choose the perturbations small enough to preserve the desired cap bound. Rescale each cell to the actual ratio $\ell/t_0$ and let $q$ set the common cap by its exact double length.
+
+For each single start from $p_\theta=(1-\theta)q+\theta p$, $0\le\theta\le1$. In cell $j$ add $r_j(\theta)h_j$ to its normalized defect. Its proper-time deficit relative to the double is computed using $f(s)=1-\sqrt{1-s^2}$ at the corresponding physical speeds. With zero correction, the linear terms cancel by equal cell masses, and the clock difference divided by the common time scale is $a_0^2\int_j(p_\theta^2-q^2)/2+o(a_0^2)$. The derivative with respect to $r_j$ is $-(1+o(1))a_0v\int_j h_j$, uniformly for corrections of size $O(a_0/v)$. This uses $a_0/v\to0$ and $f''(v)\to1$. Monotonicity gives a unique continuous correction of that size with exact clock equality. The chosen positive and slope margins preserve admissibility, and all later cells use zero defect.
+
+At $\theta=0$ the corrections vanish. At $\theta=1$ the physical mass difference between the corrected single and the double is $(a_0^2t_0/(2v))(\int(p^2-q^2)+o(1))$. It exceeds $\Delta$ since $a_0^2t_0=6v\Delta$. Continuity therefore realizes each of the two required length differences separately with the same double profile and common cap. These controls differ from uniform arclength progress by $O(m_0)=o(\rho)$, which preserves the angle-scale position coefficient.
+
+#### The matching large-$c$ lower bound
+
+Normalize any competing schedules of bounded mass. Their normalized defect heights are bounded by the total mass and the unit Lipschitz bound. Expanding exact equality of the two cell clocks at the common cap and summing the absolute errors shows that their cell mass vectors differ in $\ell^1$ by $o(1)$ for each fixed $c$. More precisely the clock equation expresses each mass difference as $a_0/(2v)$ times the squared-integral difference plus an error whose total is $o(a_0/v)$. The prescribed length difference gives a total squared-integral advantage of $1/3+o(1)$. In the ensuing inequalities the cell masses can therefore be treated as equal after taking the shrinking-span limits at fixed $c$.
+
+For large $c$ consider masses $M\le M_1(c)$. Let $x$ be a largest cell mass and $R=M-x$. Bounding the single's squared integral by the sum of its cell triangle values gives at most $(2\sqrt2/3)\,M\sqrt{x}$. Since the needed advantage is $1/3$, this forces $M,x\to1/2$ and $R\to0$ along near-minimal schedules as $c\to\infty$. Reflect the largest cell if needed so that it has a neighboring cell on its right. If the double's value at that boundary is $u$, its mass in the neighbor is at least $u^2/2$, so $u\le\sqrt{2R}$. Indeed $u\ge c$ would already force a mass at least $c^2/2$ there.
+
+Within the largest cell the double is bounded above by $u+c-t$. The pointwise minimizer for its fixed mass $x$ is the corresponding clipped constant. If $b$ is its plateau and $0\le u<b$, its energy has derivative $-(b-u)^2$ with respect to $u$ at fixed $x$, as follows by differentiating $x=bc-(b-u)^2/2$. For larger $u$ the relaxed minimum is attained by a constant and has derivative zero. Since $b$ decreases with $u$, the energy saved from $u=0$ is at most $b(x,c)^2u$, where $b(x,c)=c-\sqrt{c^2-2x}$. The remaining single cells contribute a squared integral at most $(2R)^{3/2}/3$. The total advantage is therefore at most
+$$
+G_1(M,c)+b(M,c)^2\sqrt{2R}-(1-o(1))R
+\ \le\ G_1(M,c)+\frac{1+o(1)}{32c^4}.
+$$
+The first inequality uses $R\to0$ and $\partial_MG_1\to1$ between $x$ and $M$. The second maximizes the quadratic in $\sqrt{2R}$ and uses $b(M,c)\sim1/(2c)$. Since $G_1(M,c)\le1/3$ and the advantage must reach $1/3$, the first inequality also forces $R=O(c^{-4})$ and hence $u=O(c^{-2})$.
+
+For fixed $u$, retain the exact relaxed minimum of the double's largest cell at mass $M-R$. Its mass derivative is $2b$. Thus the sum of the two single triangle bounds minus this minimum is decreasing as $R$ ranges from $u^2/2$ to its actual value. Its derivative with respect to $R$ is $-\sqrt{2(M-R)}+\sqrt{2R}+2b$, which tends to $-1$ uniformly on this range. At $R=u^2/2$ the relaxed minimum on the largest cell is $E(M,c+u)-u^3/3$, because the missing second-cell triangle contributes $u^3/3$. The relaxed upper bound therefore equals $G_2(M,c,u)+(2-1/\sqrt2)u^3/3$. Since $u=O(c^{-2})$, maximizing the quadratic in the gain formula bounds the advantage by $G_1(M,c)+b_0^4/(2a)+O(c^{-6})$. This agrees with the constructive upper bound on the required mass to the stated precision.
+
+Writing $b_1=b(M_1(c),c)$, the resulting mass improvement is
+$$
+\frac{b_1^4}{2\sqrt{2M_1(c)}\,\partial_M G_1(M_1(c),c)}+O(c^{-6})
+=\frac{1}{32c^4}+\frac{5}{64c^5}+O(c^{-6}).
+$$
+Here $M_1(c)=1/2+1/(4c)+O(c^{-2})$ follows from $E(M,c)=M^2/c+O(c^{-3})$. Substituting $b_1=M_1(c)/c+O(c^{-3})$ and $\partial_MG_1=\sqrt{2M}-2b$ gives the second equality.
