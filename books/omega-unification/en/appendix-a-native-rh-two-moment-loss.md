@@ -298,6 +298,13 @@ $$
 
 To the left of the boundary, preserving the middle mass while increasing the sum of the endpoints moves the lower cutoff into the carrier. The two tails together supply the budget $B$. To the right, the root with the same deficit as $r$ is $-b-r\le -1$, and the fixed upper tail $(r,1]$ supplies the whole budget. The two first moments agree at the boundary. The fixed removal moment on the right leaves the addition's curvature $B/2$. On the left the removal also moves and adds curvature, strictly positive because both endpoint densities are positive. With $f=1$ and $r=0$, the transition occurs at $b_*=1$ and $B=1$, with left and right curvatures $1$ and $1/2$. This is a local transition where the lower cutoff reaches $-1$ and the upper cutoff stays interior.
 
+### Second-order smoothness at zero endpoint density
+
+The one-sided curvature formulas extend to continuous nonnegative densities on $[-1,1]$ with $f(r)>0$. The density may vanish on intervals away from $r$. Keep $B=C((r,1])$ and $b_*=1-r$. The envelope is twice continuously differentiable on a neighborhood of $b_*$ exactly when $f(-1)=0$. In that case $H''(b_*)=B/2$. For $f(t)=1+t$ and $r=0$, the budget is $3/2$ and the transition curvature is $3/4$.
+[Lean smoothness criterion](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary_nonnegative)
+
+The primitive of the density needs a local inverse at the upper cutoff, where $f(r)>0$. At the lower endpoint its derivative can vanish. The derivative of the sum of the cutoffs with respect to the lower cutoff is still $1+f(-1)/f(r)>0$. This preserves the two-tail construction on the left. Its curvature correction tends to zero when $f(-1)=0$, so the two regimes join with a continuous second derivative. When $f(-1)>0$, the left correction is positive and the two one-sided values differ.
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
