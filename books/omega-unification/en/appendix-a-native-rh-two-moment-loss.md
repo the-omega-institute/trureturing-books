@@ -272,7 +272,7 @@ The formulas agree at $s=q$ and $s=2$, including saturation when $q=2$. Zero bud
 
 ## Two-tail curvature for a nonuniform cap
 
-Keep $K=[-1,1]$ and $F(t)=-t^2$, and use the cap $C=f\,\mathrm{Leb}|_K$ with $f$ continuous and strictly positive on $K$. At slope $b_0$, suppose that $-1<L_0<R_0<1$, that $L_0+R_0=-b_0$, and that the two tails $[-1,L_0)\cup(R_0,1]$ have total cap mass $B$. On a neighborhood of $b_0$, the cutoff points remain distinct and interior and satisfy the same budget and equal-deficit constraints. The original envelope has second derivative
+Keep $K=[-1,1]$ and $F(t)=-t^2$, and use the cap $C=f\,\mathrm{Leb}|_K$ with $f$ continuous and strictly positive on $K$. At slope $b_0$, suppose that $-1<L_0<R_0<1$, that $L_0+R_0=-b_0$, and that the two tails $[-1,L_0)\cup(R_0,1]$ have total cap mass $B$. There are cutoff functions $L(b),R(b)$ taking values $L_0,R_0$ at $b_0$. In a neighborhood of $b_0$, they satisfy $-1<L(b)<R(b)<1$ and $L(b)+R(b)=-b$, and the tails have cap mass $B$. The original envelope has second derivative
 $$
 H''(b_0)=\frac B2+(R_0-L_0)\frac{f(L_0)f(R_0)}{f(L_0)+f(R_0)}.
 $$
