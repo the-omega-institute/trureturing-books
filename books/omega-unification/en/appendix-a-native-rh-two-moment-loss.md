@@ -320,6 +320,26 @@ Together with $\Delta L+\Delta R=\delta$, this gives the transfer rate $ad/(a+d)
 
 For $r=0$, the density $f(t)=t^2$ gives $B=1/3$ and $H''(1)=1/6$. The density $f(t)=\max(|t|-1/2,0)$ gives $B=1/8$ and $H''(1)=1/16$, with an entire interval of zero cap density around $r$.
 
+### Leading power correction at the cutoff
+
+Keep the same cap and fix $B=C((r,1])$. With $M=\int_{(r,1]}x\,dC(x)$, the quadratic
+$$
+Q(b)=H(b_*)+M(b-b_*)+\frac{B}{4}(b^2-b_*^2)
+$$
+agrees with $H$ for $b_*\le b<2$. Suppose that, as $t\downarrow 0$, $f(-1+t)/t^{p_L-1}\to c_L>0$ and $f(r+t)/t^{p_R-1}\to c_R>0$, with $p_L,p_R\ge1$. Set $p=\max(p_L,p_R)$ and $A_i=c_i/p_i$. Then
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H(b_*-\varepsilon)-Q(b_*-\varepsilon)}{\varepsilon^{p+1}}
+=\frac{r+1}{p+1}
+\left(\sum_{i\in\{L,R\}:\,p_i=p} A_i^{-1/p}\right)^{-p}.
+$$
+
+[Lean theorem for the leading remainder](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffPowerRemainder.quadratic_cutoff_boundary_power_remainder)
+
+On the two-tail side the cutoff displacements have sum $\varepsilon$. Each transferred mass equals $m$, with primitive asymptotics $m\sim A_i\Delta_i^{p_i}$ on side $i$. After dividing the displacement sum by $m^{1/p}$, a side with $p_i<p$ contributes zero in the limit. Equal exponents contribute both inverse-power coefficients. The derivative of $H(b_*-\varepsilon)-Q(b_*-\varepsilon)$ with respect to $\varepsilon$ is the upper transferred first moment minus the lower one. Each mass lies within $\varepsilon$ of its original cutoff, so the moment difference divided by $m$ tends to $r+1$. Integrating in $\varepsilon$ gives the factor $1/(p+1)$.
+
+At $r=0$, $f(x)=x^2$ gives $p_L=1$, $p_R=3$ and a leading correction $\varepsilon^4/12$. The density $f(x)=(1+x)|x|$ on $[-1,1]$ gives $p_L=p_R=2$, $c_L=c_R=1$ and a leading correction $\varepsilon^3/24$. An interval of zero density immediately to the right of either cutoff precludes a positive power coefficient there.
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use

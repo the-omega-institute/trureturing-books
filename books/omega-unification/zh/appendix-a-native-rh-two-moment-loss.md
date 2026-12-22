@@ -320,6 +320,26 @@ $$
 
 取 $r=0$ 时，密度 $f(t)=t^2$ 给出 $B=1/3$ 和 $H''(1)=1/6$。密度 $f(t)=\max(|t|-1/2,0)$ 给出 $B=1/8$ 和 $H''(1)=1/16$，且 $r$ 周围整个区间内的密度均为零。
 
+### 截点处的首个幂律修正
+
+沿用上述 cap，固定 $B=C((r,1])$。设 $M=\int_{(r,1]}x\,dC(x)$，则二次函数
+$$
+Q(b)=H(b_*)+M(b-b_*)+\frac{B}{4}(b^2-b_*^2)
+$$
+在 $b_*\le b<2$ 时与 $H$ 一致。设 $t\downarrow0$ 时，$f(-1+t)/t^{p_L-1}\to c_L>0$ 且 $f(r+t)/t^{p_R-1}\to c_R>0$，其中 $p_L,p_R\ge1$。记 $p=\max(p_L,p_R)$、$A_i=c_i/p_i$，则
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H(b_*-\varepsilon)-Q(b_*-\varepsilon)}{\varepsilon^{p+1}}
+=\frac{r+1}{p+1}
+\left(\sum_{i\in\{L,R\}:\,p_i=p} A_i^{-1/p}\right)^{-p}.
+$$
+
+[首项余量的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffPowerRemainder.quadratic_cutoff_boundary_power_remainder)
+
+在双尾一侧，两处截点位移之和为 $\varepsilon$。两边转移的质量均为 $m$，第 $i$ 侧的原函数给出 $m\sim A_i\Delta_i^{p_i}$。将位移和除以 $m^{1/p}$ 后，$p_i<p$ 一侧在极限中的贡献为零。指数相等时，两项逆幂系数都参与。$H(b_*-\varepsilon)-Q(b_*-\varepsilon)$ 对 $\varepsilon$ 的导数是上侧转移质量的一阶矩减去下侧一阶矩。两份质量都集中在距原截点不超过 $\varepsilon$ 的范围内，故矩差除以 $m$ 后趋于 $r+1$。对 $\varepsilon$ 积分得到因子 $1/(p+1)$。
+
+取 $r=0$，密度 $f(x)=x^2$ 给出 $p_L=1$、$p_R=3$，首项修正为 $\varepsilon^4/12$。在 $[-1,1]$ 上取 $f(x)=(1+x)|x|$，则 $p_L=p_R=2$、$c_L=c_R=1$，首项修正为 $\varepsilon^3/24$。任一截点正右侧若有一段零密度区间，该侧就没有正的幂律系数。
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义
