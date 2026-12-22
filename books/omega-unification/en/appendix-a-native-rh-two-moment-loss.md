@@ -254,6 +254,32 @@ For the addition moment, mass with $d<\eta$ lies within $\omega(\eta)$ of $[l,u]
 
 This estimate permits atoms at the cutoff and fractional plateau fills. With zero budget or zero capacity every feasible pair vanishes and $J=\{0\}$. The diameter factor in the removal estimate is attained on $K=\{0,1,2\}$ with $d(t)=2-t$, $\tau=1$ and cap weights $(1/2,1,1/2)$. At mass one, removal weights $(0,1/2,1/2)$ repair to $(1/2,1/2,0)$. Each residual has mass $1/2$ and the first moments differ by one.
 
+## A square-root rate under contact growth and linear bands
+
+Let $A,L$ satisfy the growth and band bounds
+$$
+\operatorname{dist}(t,[l,u])^2\le A d(t)\quad(t\in K),\qquad
+\max\{C(0<\tau-d<s),C(0<d-\tau<s)\}\le Ls\quad(s>0).
+$$
+Pad both sides by the same submeasure of the unused cap to the effective common mass $m$. For the padded measures $P,N$, write $\delta_-$ and $\delta_+$ for the two removal hinge integrals in order, and put
+$$
+\delta_P=\int d\,dP,\qquad
+\delta_N=\int(\tau-d)_+\,dN+\int(d-\tau)_+\,d(C-N).
+$$
+The exact cutoff loss identity gives $\delta=\delta_P+\delta_N$. The band condition gives $L\ge0$ by taking $s=1$. The budget term vanishes because the padded pair has mass $B$ at a positive cutoff and the cutoff itself is zero in the other case. For the original moment difference $x$ and optimal interval $J$,
+$$
+\operatorname{dist}(x,J)
+\le \sqrt{mA\delta_P}+D\sqrt{2L\max(\delta_-,\delta_+)}
+\le \sqrt{mA\delta_P}+D\sqrt{2L\delta_N}
+\le \sqrt{(mA+2LD^2)\delta}.
+$$
+
+[Lean square-root cutoff bound](https://github.com/the-omega-institute/trureturing/blob/59398d7727466aec256191ff0fd0da5c024d7318/D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/SquareRoot.lean#L259)
+
+Cauchy–Schwarz and the growth inequality bound the addition moment's distance from $[ml,mu]$ by $\sqrt{mA\delta_P}$. For either removal violation, restrict the relevant measure to the set where its hinge is strictly positive. If that restricted measure has mass $a$, the linear band condition puts at least $a-Ls$ of mass at hinge values greater than or equal to $s$. Integrating in $s$ from $0$ to $a/L$ costs at least $a^2/(2L)$ when $L>0$. For $L=0$ a constant lower bound of $a$ at every scale forces $a=0$. The repair moves the larger of the two violation masses. Each squared mass is bounded by $2L$ times its own hinge integral. Both repairs have mass $m$, and the removal construction permits atoms and fractional fills at the cutoff. Replacing their maximum by the sum and applying Cauchy–Schwarz gives the total-gap bound. If $A<0$, the growth condition forces $d=0$ on $K$. A positive cutoff then has no closed-tail mass, so $m=0$. At zero cutoff both hinge integrals vanish directly. Either way all loss terms vanish. The delimited bands omit the plateau, including any atom it carries. A quantitative bathtub inequality for Lebesgue volume under a regular threshold and a positive normal derivative also relates a deficit to squared displacement, using $L^1$ distance between removal profiles. [Mazari–Ruiz-Balet, Proposition 24](https://arxiv.org/abs/2010.10798)
+
+On $K=[0,1]$, take $d(t)=t^2$, $b=0$, $B=\tau=1$ and $C=2\delta_1$. The pair $(\delta_t,\delta_1)$ uses half the cutoff atom. Here $J=\{-1\}$, $\delta_P=t^2$, $\delta_N=0$ and the distance is $t$. This attains the addition bound with $A=1$ and $L=0$. For a family with only removal loss, take $0<\epsilon\le1$, $d(t)=(2t-1)^2(1+\epsilon t)$, $C=2\delta_0+\epsilon\delta_1$, and $B=\tau=1$. The pair $(\delta_{1/2},\delta_0)$ has $\delta_P=0$, $\delta_N=\epsilon^2$ and moment distance $\epsilon$ to $J=\{1/2-\epsilon\}$. The growth and band bounds hold with $A=1/4$ and $L=1$ throughout the family. This gives the square-root order for the removal contribution.
+
 ## Stability under small additions to the cap
 
 Keep the same nonempty compact carrier $K$, continuous readout $F$ and nonnegative budget. Write $H_C(b)$ for the fixed-slope maximum with cap $C$. For any finite additional cap $E$ carried by $K$,
