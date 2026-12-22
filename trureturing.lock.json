@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "514036945227c1b68e5d0fa8bb4af423486b04af",
-  "pinned_at": "2026-12-22T13:33:45Z",
+  "commit": "09bcd2185c8a99d17fbf70f79bc1b94cf71a286b",
+  "pinned_at": "2026-12-22T14:44:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21621,6 +21621,19 @@
       "statement_id": "sha256:d4a3bb8702fdd21e1d6ed8d1ff290f239e4f9ad04758e80f15aa4ef0eed7fde0",
       "line": 363,
       "signature": "theorem quadratic_cutoff_boundary_curvature_power {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) (hcL : 0 < cL) (hcR : 0 < cR) (leftRate : Tendsto (fun t : ℝ => f (-1 + t) / t ^ (pL - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (rightRate : Tendsto (fun t : ℝ => f (r + t) / t ^ (pR - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cR)) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:8031da61d093920d260e345ec27fc0a3170e34b453e5e14e59505ecad5f298ee",
+      "line": 478,
+      "signature": "theorem quadratic_cutoff_primitive_rates_allow_oscillatory_curvature : let d",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

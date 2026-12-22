@@ -357,6 +357,29 @@ $$
 
 取 $r=0$，平方密度的曲率超额首项为 $\varepsilon^2$。指数并列的密度 $(1+x)|x|$ 的首项为 $\varepsilon/4$。
 
+### 原函数幂律下的曲率振荡
+
+原函数的幂律控制积分后的修正。为考察它能确定多少点态曲率，在 $[-1,1]$ 上令 $d(x)=\min(|x+1|,|x|)$，取
+$$
+f(x)=d(x)\bigl(1+\tfrac12\sin(1/d(x))\bigr),
+$$
+并在 $d(x)=0$ 时取零。这一连续非负密度取 $r=0$，固定预算为 $B=C((0,1])$。在两处截点右侧，对 $0<t\le 1/2$，密度都等于 $t(1+\tfrac12\sin(1/t))$。对 $t^3\cos(1/t)$ 求导可得 $\left|\int_0^u t\sin(1/t)\,dt\right|\le 4u^3$。因此两个原函数除以 $t^2$ 后都趋于 $1/2$。
+
+当 $0<\varepsilon<1$ 时，斜率 $1-\varepsilon$ 对应的两截点为 $-1+\varepsilon/2$ 和 $\varepsilon/2$。把下段平移一单位可与上段重合，因而两处转移质量相等，上段与下段的转移一阶矩之差恰等于共同质量。沿用前文固定上尾的二次式 $Q$，此处 $b_*=1$。差值 $H(1-\varepsilon)-Q(1-\varepsilon)$ 对 $\varepsilon$ 的导数正是共同质量，其首项为 $\varepsilon^2/8$。积分可得
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H(1-\varepsilon)-Q(1-\varepsilon)}{\varepsilon^3}
+=\frac1{24}.
+$$
+曲率公式读取移动截点处的密度。在本例中，
+$$
+\frac{H''(1-\varepsilon)-B/2}{\varepsilon}
+=\frac14\bigl(1+\tfrac12\sin(2/\varepsilon)\bigr).
+$$
+沿 $2/(\pi/2+2\pi n)$ 与 $2/(3\pi/2+2\pi n)$，这一比值分别趋于 $3/8$ 与 $1/8$。通常二阶导数在这段双尾区间内处处存在，并趋于 $B/2$。归一化的曲率修正在截点处没有单侧极限。
+
+[振荡密度反例的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature)
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义
