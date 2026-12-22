@@ -385,3 +385,68 @@ Exact final matching gives $e=1+o(1)$ at arrival. Cut either outer leg at any ch
 If the incoming leg supplies at least half the gain to leading order, take its tail with a fixed small mass fraction $\varepsilon>0$. The same saturation estimate on that subinterval gives a near-full positive excursion by the plateau argument. It starts at $D=-1+o(1)$, while $e\ge 1/2-O(\varepsilon)-o(1)$. If the outgoing leg supplies more than half, use its initial $\varepsilon$ mass fraction instead. A near-full positive excursion ends at $D=2-o(1)$, with $e\le 1/2+O(\varepsilon)+o(1)$. Letting $\varepsilon$ tend to zero gives the lower bound.
 
 For attainment divide the balanced cells equally between an early incoming window and a window between $T-2T\rho$ and $T-T\rho$, where $\rho=v^{1/4}$. The cells occupy $o(T\rho)$. The remaining length identity puts the late cells on the two outgoing legs, with $O(vT\rho)$ length left, and their latitude separation is $o(h)$. In order, use positioning pulses of masses $h$ on the double route, $h+\Delta$ on the single route, $\Delta$ on the double route and $\Delta$ on the single route. The first and third prepare the lag before each cluster, and the others restore the cruising lag $\Delta/h$. This gives $D$ in $[-1,1+o(1)]$ on the incoming cluster and $[0,2+o(1)]$ on the outgoing cluster. The same position estimates apply. Broad pulses of duration comparable to $T\rho$ cost $O(h^2/\rho)=o(vh)$ in squared integral. Continuous tuning again gives the common final clock. During the first cluster $e$ stays between $0$ and $1/2$ up to $o(1)$, and during the other between $1/2$ and $1$ up to $o(1)$. On both clusters and the connecting segments $|D-e|\le 3/2+o(1)$.
+
+### The cap at a prescribed accumulated-clock tolerance {#ou-rh-waist-acceleration-clock-frontier}
+
+Retain the same sharp position tolerance and exact final clock. For fixed $\sigma>0$, impose maximum accumulated proper-time discrepancy at most $(\sigma+o(1))vh$. Then the leading coefficient of $V-v$ in units $v\sqrt{h/A}/T$ is
+$$
+ C(\sigma)=\frac83\int_0^1
+ \frac{dx}{\sqrt{\min(2,\,2\sigma,\,1+\sigma-\min(x,1-x))}} .
+$$
+It equals $8/(3\sqrt{2\sigma})$ for $0<\sigma\le 1/2$, and $4\sqrt2/3$ for $\sigma\ge3/2$. In between, putting $a=|\sigma-1|$ and $W_0=\min(2,2\sigma)$ gives
+$$
+ C(\sigma)=\frac{16}3\left[\frac{a}{\sqrt{W_0}}+
+  2\left(\sqrt{W_0}-\sqrt{\sigma+1/2}\right)\right].
+$$
+
+Use the scaled variables $D,e,M,H$ of the preceding section. For any bounded trial coefficient $C$, the same Taylor estimate gives $H/(vh)=D-e+o(1)$ uniformly, with $e=1+o(1)$ at arrival and only $O(1/M)$ variation in the turn window. When $e$ is near $x$, intersect the clock strip $[x-\sigma,x+\sigma]$ with $[-1,1]$ or $[0,2]$ for the respective outer leg. The larger width is $W(x)=\min(2,2\sigma,1+\sigma-\min(x,1-x))$. The incoming leg gives that width for $x\le1/2$, and the outgoing leg for $x\ge1/2$.
+
+Fix a partition of $[0,1-\varepsilon]$. For each consecutive pair $x_k,x_{k+1}$, use the interval from the last hit of $x_k$ before the first hit of $x_{k+1}$ to that first hit. Continuity confines $e$ to $[x_k,x_{k+1}]$ on this interval, and the intervals have disjoint interiors. Split them at the edges of the turn window if necessary. Each outer piece has width at most $W(x_k)+O(\mathrm{mesh})+o(1)$ and endpoint error $O(\sqrt M)$ in the sharp strip inequality. The entire turn window has absolute quadratic integral $O(1)$. The net gain $2M(x_{k+1}-x_k)$ therefore requires single deficit mass at least $(8M/3)(x_{k+1}-x_k)/\sqrt{W(x_k)+O(\mathrm{mesh})}+o(M)$. Sum over the fixed partition, refine it and send $\varepsilon$ to zero. The total single mass is $CM+O(1)$, which proves the integral lower bound even for nonmonotone $e$.
+
+For the reverse inequality first choose $\sigma'<\sigma$, partition $[0,1]$, and include the switch point $x_*=\max(1/2,1-\sigma')$. Put the blocks before $x_*$ on the early incoming leg and the others near the common endpoint of the outgoing legs. For $\sigma'\ge1/2$ this uses the widest leg at each $x$. When $\sigma'<1/2$, the entire clock strip fits in the incoming geometry up to $1-\sigma'$ and in the outgoing geometry from that point onwards. Across the turn set $D=\Delta/h=1+o(1)$, which satisfies the clock tolerance at $e=x_*+o(1)$.
+
+For a block $[x_k,x_{k+1}]$, use the intersection of its geometric strip and all clock strips $[x-\sigma',x+\sigma']$ for $x$ in the block. Its width is $W(x_k)+O(\mathrm{mesh})$ with $\sigma'$ used in $W$. Fill it with balanced clipped triangular cells at that width, starting each near the lower endpoint. Choose their count to supply gain $2M(x_{k+1}-x_k)$ with vanishing fractional overshoot. Their mass is $(8M/3)(x_{k+1}-x_k)/\sqrt{\mathrm{width}}+o(M)$. At milestones, broad pulses move $D$ between the chosen block positions inside the convex admissible interval. These shifts telescope to the exact terminal length difference. The late cells and shifts occur within $O(\rho v)$ length of the common end, where $\rho=v^{1/4}$ and the latitude gap is $o(h)$. The spatial mismatch is therefore at most $h+o(h)$. A fixed number of broad shifts costs negligible squared gain and the cells fit in the shrinking windows as before.
+
+The same common-amplitude adjustment gives exact equality of the final clocks. The required amplitude tends to one, and the cells remain inside their blocks' progress intervals. The accumulated gain follows the block milestones up to $o(1)$, so the slack $\sigma-\sigma'$ gives the requested clock bound. Taking finer partitions and then $\sigma'\uparrow\sigma$ attains the coefficient. The replay checks the exact block intervals, including the switch, and the formula for their limiting mass.
+
+#### Pulse schedules at tolerance proportional to the cruising speed
+
+Keep the sharp position tolerance, the common arrival time $T$, and the tangential acceleration bound $A$. Suppose $\sigma/v\to\gamma$ with $AT\gamma>2$. For $\lambda\ge0$ and $0<\eta<1$ put
+$$
+G=2\lambda+\frac23-\eta+\frac{\eta^3}3,\qquad
+J=2(1+\lambda)+\eta+\eta^{-1}.
+$$
+Each pair with $G>0$ and $J/G<AT\gamma/2$ gives a schedule with exact common final proper time and accumulated discrepancy at most $(1+o(1))\sigma vh$. Its cap satisfies
+$$
+\frac{T(V-v)\sqrt{\sigma}}{v\sqrt{h/A}}
+   \longrightarrow \frac{\sqrt2(1+\lambda)^2}{G}.
+$$
+Taking the infimum over these pairs gives an upper bound for the optimal cap. The admissible set is nonempty because $J/G\to1$ as $\lambda\to\infty$ at fixed $\eta$.
+
+Set $W=2\sigma$ and use the scaled time, speed defects and progress of the sharp strip inequality. Take an interior unit-slope triangular pulse $p$ of peak $(1+\lambda)\sqrt W$ for the single route and set $q=\min(p,\lambda\sqrt W)$ for the double route. The progress increases by $W$ and the gain in $\int(p^2-q^2)$ is $(2\lambda+2/3)W^{3/2}$. Then set $p=0$ and use a unit-slope trapezoid $q$ of height $\eta\sqrt W$ and mass $W$. Its duration is $(\eta+\eta^{-1})\sqrt W$ and its squared integral is $(\eta-\eta^3/3)W^{3/2}$. A balanced cell thus has mass $(1+\lambda)^2W$ on each route, net gain $GW^{3/2}$, and duration $J\sqrt W$.
+
+Put $M=v/\sqrt{Ah}$ and $\delta=(L_{\rm D}-L_{\rm S})/h=1+o(1)$ for the retained waist route. Use $N\sim2M/(GW^{3/2})$ identical cells with a vanishing fractional overshoot. Begin at progress difference $-\sigma$ using a broad double-only defect of physical mass $\sigma h$. Reduce the return mass in each cell by $\delta/N$ and finish with a broad single-only defect of physical mass $\sigma h$. These shifts give total difference $\delta h$. The physical time spent in the cells tends to $J/(A\gamma G)<T/2$. The two broad shifts fit in fixed intervals in the remaining time before the first turn, which is at $T/2+o(1)$. Set the common cap by the double defect mass. Its excess is $O(v\sqrt{h/\sigma})$ and the physical speed defects are uniformly $O(\sqrt{Ah\sigma})$, so both speeds are $v+o(v)$.
+
+For exact clock matching multiply both overlapping triangular profiles by a common $s$ near one, keep their durations fixed, and set the return mass to $sW-\delta/N$ at the same height $\eta\sqrt W$. The return has a positive flat part for $s$ sufficiently near one. The limiting normalized gain of a cell is $(2\lambda+2/3)s^2-\eta s+\eta^3/3$, whose derivative at one is positive. The broad shifts contribute $o(vh)$ to the squared integral. Using $f''=1+O(v^2)$ and $\delta\to1$, choose the vanishing overshoot larger than the relative errors in the signed quadratic clock expansion. The clock difference then takes opposite signs at $s=1$ and at a slightly smaller $s$. Continuity gives exact common final proper time with $s\to1$.
+
+At the root, the clocks at the start and finish of the packed cells both differ by $-(1+o(1))\sigma vh$, since the two broad shifts have opposite signs and the final clocks agree. Identical cells have identical net increments, so their boundary clock differences lie between these two readings. Inside each cell the clock difference first increases by at most $(2+o(1))\sigma vh$ and then decreases. This proves the uniform clock bound. The first legs coincide. During the cells the progress difference stays between $-\sigma$ and $\delta+\sigma$ in units of $h$. At the end of the second broad shift it equals $\delta$. The equal-speed continuation has the same position bound through the two joins and the final legs as the sharp-cap schedule. The double defect mass is $(1+o(1))hN(1+\lambda)^2W$, which gives the displayed cap coefficient.
+
+#### The time threshold for speeds uniformly asymptotic to $v$
+
+For schedules with both speeds uniformly $v+o(v)$ and a common cap $V=v+o(v)$, the condition $AT\gamma\ge2$ is necessary at the sharp spatial precision. To prove it, let $H$ be accumulated double-minus-single deficit and put
+$$
+\ell(t)=\int_0^1 f'\big((1-r)v_{\rm S}(t)+r v_{\rm D}(t)\big)\,dr,
+\qquad
+B(t)=f'(V)/\ell(t)-1.
+$$
+The speed assumptions give $\ell=(1+o(1))v$ and $B=o(1)$ uniformly. The acceleration bound and $f''=1+O(v^2)$ give $|\ell'|\le(1+o(1))A$, hence $|B'|\le(1+o(1))A/v$ almost everywhere. If $q_i=V-v_i$ and $F_V(q)=f(V-q)-f(V)+f'(V)q$, then
+$$
+F_V(q_{\rm S})-F_V(q_{\rm D})=BH',\qquad
+H'=\ell(v_{\rm D}-v_{\rm S}).
+$$
+Use the half-route time interval $I=[a,b]$ ending at the opposite-height join for waist first, or starting there for height first. The sharp spatial tolerance forces its relative length $d_I=\int_I(v_{\rm D}-v_{\rm S})$ to be $h+o(h)$, as in the critical-speed lower bound. Uniform speeds give $|I|=T/2+o(1)$. Since $\|H\|_\infty\le(1+o(1))\sigma vh$, the identity above and integration by parts yield
+$$
+(1+o(1))vh=f'(V)d_I-H(b)+H(a)=\int_I BH'
+   \le (1+o(1))A\sigma h\,T/2.
+$$
+This proves the necessity in the uniformly near-$v$ class. The pulse construction supplies feasibility for every strict $AT\gamma>2$ in this class.
