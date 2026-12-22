@@ -237,6 +237,27 @@ def fixture_site() -> config.Site:
     return dataclasses.replace(config.load_site(), base_url=BASE_URL)
 
 
+class PandocMathFallbackTest(unittest.TestCase):
+    def test_ship_only_converted_pdf_and_epub_math(self):
+        diagnostic = "[WARNING] Could not convert TeX math x^\\unsupported, rendering as TeX:"
+        result = subprocess.CompletedProcess(["pandoc"], 0, "fallback output", diagnostic)
+        with patch.object(tp, "pandoc_path", return_value="pandoc"), patch.object(tp.subprocess, "run", return_value=result):
+            for args, options, target in (
+                (["--to", "typst"], {"math_output": "Typst"}, "Typst"),
+                (["--to", "epub3", "--mathml"], {}, "MathML"),
+            ):
+                with self.subTest(target=target):
+                    with self.assertRaises(tp.PandocError) as failure:
+                        tp.run_pandoc(args, cwd=Path("."), **options)
+                    self.assertIn(f"{target} conversion failed", str(failure.exception))
+                    self.assertIn(diagnostic, str(failure.exception))
+
+    def test_valid_math_with_an_unrelated_warning_is_kept(self):
+        result = subprocess.CompletedProcess(["pandoc"], 0, "native math", "[WARNING] Duplicate link reference")
+        with patch.object(tp, "pandoc_path", return_value="pandoc"), patch.object(tp.subprocess, "run", return_value=result):
+            self.assertEqual(tp.run_pandoc(["--to", "typst"], cwd=Path("."), math_output="Typst"), "native math")
+
+
 class SourceCacheTest(unittest.TestCase):
     """Expensive shared inputs survive fresh staging directories; EPUB keeps its own converter."""
 
@@ -248,8 +269,9 @@ class SourceCacheTest(unittest.TestCase):
             model = load_edition(edition)
             stages = []
 
-            def convert(args, *, cwd, env):
+            def convert(args, *, cwd, env, math_output):
                 self.assertEqual(args[args.index("--to") + 1], "typst")
+                self.assertEqual(math_output, "Typst")
                 (cwd / "main.typ").write_text('Converted ' + (cwd / "book.md").read_text(), encoding="utf-8")
 
             def compile(main, output, **kwargs):
@@ -664,9 +686,10 @@ class LuaFilterTest(unittest.TestCase):
     META = {"tr-punct-open": " (", "tr-punct-close": ")", "tr-lean-label": "Lean", "tr-badge-lean-title": "verified"}
 
     def test_legacy_roman_label_in_body_and_environment_title(self):
-        source = ENV_MD.replace("Bound on $c$", r"$\overline{\rm MS}$")
+        source = ENV_MD.replace("Bound on $c$", r"$\overline{\rm MS}+\gamma_{\\!\rm E}$")
         source += "\n" + r"$J_{\rm c}+\overline{\rm MS}$" + "\n"
-        expected = source.replace(r"{\rm MS}", r"{\mathrm{MS}}").replace(r"{\rm c}", r"{\mathrm{c}}")
+        expected = source.replace(r"\rm MS", r"\mathrm{MS}").replace(r"\rm c", r"\mathrm{c}").replace(
+            r"\rm E", r"\mathrm{E}")
         self.assertEqual(run_filters(source, "typst", self.META),
                          run_filters(expected, "typst", self.META))
         with tempfile.TemporaryDirectory() as tmp:
@@ -675,7 +698,48 @@ class LuaFilterTest(unittest.TestCase):
             args = ["roman.md", "--from", tp.READER, "--to", "html5", "--mathml", *tp._filters()]
             out = tp.run_pandoc(args, cwd=path)
             self.assertIn('<mi mathvariant="normal">c</mi>', out)
+            self.assertIn('<mi mathvariant="normal">E</mi>', out)
             self.assertGreaterEqual(out.count('<mi mathvariant="normal">M</mi>'), 2)
+
+    def test_mathml_map_labels_respect_tex_groups(self):
+        from xml.etree import ElementTree as ET
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+
+            def presentation(tex, display=False):
+                delimiter = "$$" if display else "$"
+                (path / "map.md").write_text(delimiter + tex + delimiter, encoding="utf-8")
+                out = tp.run_pandoc(["map.md", "--from", tp.READER, "--to", "html5", "--mathml",
+                                     "--wrap", "none", *tp._filters(), "--lua-filter",
+                                     str(tp.FILTERS / "epub-math.lua")], cwd=path)
+                return ET.fromstring(out).find(".//{*}semantics")[0]
+
+            def parts(node):
+                return ["".join(child.itertext()).strip() for child in node]
+
+            for lower, shown in [(r"\text{a]b}", "a]b"), (r"{\left[0,1\right)}", "[0,1)"),
+                                 (r"\text{a\}b]c}", "a}b]c")]:
+                with self.subTest(lower=lower):
+                    row = presentation(r"x\xmapsto[" + lower + "]{g}y")
+                    self.assertEqual(parts(row), ["x", "↦" + shown + "g", "y"])
+                    self.assertEqual(parts(row.find("{*}munderover")), ["↦", shown, "g"])
+
+            row = presentation(r"x\xmapsto[{q\xmapsto[\text{a]b}]{u}r}]{g}y\xmapsto{v}z")
+            outer = row.find("{*}munderover")
+            self.assertEqual(parts(outer), ["↦", "q↦a]bur", "g"])
+            self.assertEqual(parts(outer[1].find("{*}munderover")), ["↦", "a]b", "u"])
+            self.assertEqual(parts(row.find("{*}mover")), ["↦", "v"])
+
+            # A row break before the letters xmapsto is not a command.
+            table = presentation(r"\begin{aligned}a&=b\\xmapsto[f]{g}&=u\\\xmapsto[\text{a]b}]{g}y&=z\end{aligned}",
+                                 display=True)
+            self.assertEqual(parts(table[1]), ["xmapsto[f]g", "=u"])
+            self.assertEqual(parts(table[2]), ["↦a]bgy", "=z"])
+
+            for broken in (r"x\xmapsto[\text{a]b}{g}y", r"x\xmapsto[f]", r"x\xmapsto[f]{g", r"x\xmapstoX[f]{g}"):
+                with self.subTest(broken=broken), self.assertRaisesRegex(tp.PandocError, "MathML conversion failed"):
+                    presentation(broken)
 
     def test_utf8_titles_do_not_depend_on_locale_whitespace(self):
         # These final UTF-8 bytes include A0, which some locales classify as whitespace.
@@ -924,6 +988,32 @@ class MetadataTest(unittest.TestCase):
             self.assertIn(b"<title>One two</title>", z.read("EPUB/text/ch001.xhtml"))
             self.assertTrue(all(i.date_time == (2026, 1, 2, 0, 0, 0) for i in infos))
 
+    def test_finalize_epub_normalizes_line_breaks_and_sized_slashes(self):
+        from xml.etree import ElementTree as ET
+
+        raw = self.tmp / "epub-xhtml-input.epub"
+        chapter = (
+            b'<html xmlns="http://www.w3.org/1999/xhtml"><body>'
+            b'<table><tr><td>Text<br><code>sample &lt;br&gt;</code><br /></td></tr></table>'
+            b'<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'
+            b'<mi>x</mi><mi minsize="120%" maxsize="120%" stretchy="true">/</mi><mi>y</mi>'
+            b'<mi>/</mi></mrow></math></body></html>'
+        )
+        with zipfile.ZipFile(raw, "w") as z:
+            z.writestr("EPUB/text/ch001.xhtml", chapter)
+        out = tp.finalize_epub(raw, self.tmp / "epub-xhtml-output.epub",
+                               specified_fonts=False, epoch=1767312000)
+        with zipfile.ZipFile(out) as z:
+            root = ET.fromstring(z.read("EPUB/text/ch001.xhtml"))
+        xhtml = "{http://www.w3.org/1999/xhtml}"
+        mathml = "{http://www.w3.org/1998/Math/MathML}"
+        self.assertEqual(len(list(root.iter(xhtml + "br"))), 2)
+        self.assertEqual(next(root.iter(xhtml + "code")).text, "sample <br>")
+        slash = next(root.iter(mathml + "mo"))
+        self.assertEqual(slash.text, "/")
+        self.assertEqual(slash.attrib, {"minsize": "120%", "maxsize": "120%", "stretchy": "true"})
+        self.assertEqual([element.text for element in root.iter(mathml + "mi")], ["x", "y", "/"])
+
     def test_finalize_epub_declares_mathml_in_nav(self):
         # Pandoc copies heading MathML into nav.xhtml but declares `mathml` only for chapters
         # (epubcheck OPF-014).
@@ -1106,11 +1196,58 @@ $$
                                25 * 72.27 / 25.4 / 12, places=3)
         self.assertNotIn('class="math display">$$', xhtml)
         # Pandoc exits zero on an unsupported command. Preserve both the formula and parser details.
-        (self.tmp / "unsupported.md").write_text(r"$$\unknownEpubCommand{x}$$")
+        (self.tmp / "unsupported.md").write_text(r"$$x\xmapsto[f]{g}\unknownEpubCommand{x}$$")
         with self.assertRaises(tp.PandocError) as error:
-            tp.run_pandoc(["unsupported.md", "--to", "html5", "--mathml"], cwd=self.tmp)
+            tp.run_pandoc(["unsupported.md", "--to", "html5", "--mathml", *tp._filters(),
+                           "--lua-filter", str(tp.FILTERS / "epub-math.lua")], cwd=self.tmp)
         self.assertIn(r"\unknownEpubCommand", str(error.exception))
         self.assertIn("unexpected", str(error.exception))
+
+    def test_epub_labelled_maps_and_inverse_limits(self):
+        from xml.etree import ElementTree as ET
+
+        book = make_book(self.tmp / "maps")
+        ed = book.edition("en")
+        source = ed.dir / "a.md"
+        source.write_text(source.read_text().replace("Size of $x$", r"Size of $x\xmapsto{r_{\mathrm{new}}}y$") + r"""
+
+$\varprojlim_n^m A_n$
+
+$$
+\begin{aligned}
+x &\xmapsto[f]{g} y\\
+\varprojlim_k A_k &= \gamma_{\!\rm E}\hbox{and}B
+\end{aligned}
+$$
+""")
+        with patch.dict(os.environ, TBOOK_EPUBCHECK="0"):
+            out = tp.build_epub(self.site, book, ed, load_edition(ed), None,
+                                self.tmp / "maps.epub", stage_dir=self.tmp / "stage-maps")
+        with zipfile.ZipFile(out) as archive:
+            chapter = next(archive.read(n) for n in archive.namelist()
+                           if n.endswith(".xhtml") and b"NOTE-A-TEXT" in archive.read(n))
+        root = ET.fromstring(chapter)
+        ns = "{http://www.w3.org/1998/Math/MathML}"
+
+        def parts(node):
+            return ["".join(child.itertext()).strip() for child in node]
+
+        # Check the presentation tree, not the TeX annotation.
+        title = root.find(".//*[@class='tr-env-title']")
+        arrow = next(title.iter(ns + "mover"))
+        self.assertEqual(parts(arrow), ["↦", "rnew"])
+        self.assertEqual(parts(arrow[1]), ["r", "new"])
+        limit = next(root.iter(ns + "msubsup"))
+        self.assertEqual(parts(limit), ["lim←", "n", "m"])
+        self.assertEqual(limit[0].tag, ns + "munder")
+        self.assertEqual(parts(limit[0]), ["lim", "←"])
+        rows = next(root.iter(ns + "mtable")).findall(ns + "mtr")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(parts(next(rows[0].iter(ns + "munderover"))), ["↦", "f", "g"])
+        self.assertEqual(parts(next(rows[1].iter(ns + "munder"))), ["lim←", "k"])
+        self.assertIn(["γ", "E"], [parts(s) for s in rows[1].iter(ns + "msub")])
+        self.assertEqual(next(rows[1].iter(ns + "mtext")).text, "and")
+        self.assertEqual(next(rows[1].iter(ns + "mspace")).get("width"), "-0.167em")
 
     def test_epub(self):
         old = os.environ.get("TBOOK_EPUBCHECK")
