@@ -274,6 +274,31 @@
         "propext"
       ]
     },
+    "D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.dephase_projection": {
+      "module": "D5/S0/Conventions/PairedRadixAddresses",
+      "name": "PairedRadixAddresses.dephase_projection",
+      "kind": "theorem",
+      "statement_id": "sha256:447ee8623b3eaa1471e1c5dbf08c12d984eaf6a6c3d47362598e93c6678e31ce",
+      "line": 213,
+      "signature": "theorem dephase_projection {A : Type} [Zero A] : let project",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.dephase_support": {
+      "module": "D5/S0/Conventions/PairedRadixAddresses",
+      "name": "PairedRadixAddresses.dephase_support",
+      "kind": "theorem",
+      "statement_id": "sha256:447ee8623b3eaa1471e1c5dbf08c12d984eaf6a6c3d47362598e93c6678e31ce",
+      "line": 190,
+      "signature": "theorem dephase_support : let coefficient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Diagonal/EscapeCount.IsEscaped": {
       "module": "D5/S0/Diagonal/EscapeCount",
       "name": "D5.S0.Diagonal.EscapeCount.IsEscaped",

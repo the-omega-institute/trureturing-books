@@ -124,10 +124,12 @@
    (8 + 56)^2 \;=\; \underbrace{\mathbf{64}}_{8 \to 8\;\text{（经典因果核）}} \;+\; \underbrace{\mathbf{448}}_{56 \to 8\;\text{（去相干信道）}} \;+\; \underbrace{\mathbf{448}}_{8 \to 56\;\text{（设 }X\text{ 造物信道）}} \;+\; \underbrace{\mathbf{3136}}_{56 \to 56\;\text{（超椅纯量子海）}} \;=\; \mathbf{4096}. \tag{38.33.2}
    $$
 
-   - **$8 \to 8$（$64$ 卦，占 $\frac{1}{64}$）· 经典相对论因果门**：从已确定二进制态映向已确定二进制态的宏观决定论转移（在 $4096$ 内部原样嵌出一枚同构的子 `Klein64`）；
-   - **$56 \to 8$（$448$ 卦，占 $\frac{7}{64}$）· 去相干测量漏斗**：将外围 $56$ 个四进制相干态折叠缩并入中心 $8$ 个二进制定义态——这 $448$ 道跃迁正是[§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)“去相干定义”在 $4096$ 空间中的几何实体，且 **$448 = 8^3 - 4^3 = 512 - 64 = 7 \times 64$** 分毫不差等于[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)第三尺度（$L = 3$）无修饰三维椅骨架 $\mathcal{B}_3$ 的体素总数；
-   - **$8 \to 56$（$448$ 卦，占 $\frac{7}{64}$）· 设 $X$ 逆去相干破壁信道**：从中心 $8$ 个二进制已定前提向 $56$ 个四进制未决相干壳张开开口信用凭证 $[X]$——这 $448$ 道跃迁正是[§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)–[§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md)有切证明与创造性造物的动力学通道（与去相干 $448$ 严格伴随对称）；
-   - **$56 \to 56$（$3136 = 56^2$ 卦，占 $\frac{49}{64}$）· 二阶超椅（`Superchair44` 八砖量子壳）纯量子幺正内海**：不触碰经典坍缩边界时，$56$ 态超椅量子壳内部的 $56 \times 56 = 3136$ 道相干流转（同时，若将 $16^3 = 4096$ 视作 $L = 4$ 空间盒 $[0, 16)^3$，按式 38.32.4 揭去右上前 $\frac{1}{8}$ 二进制角 $[8, 16)^3$［$8^3 = 512 = 64 + 448$ 格］，余下 $\frac{7}{8}$ 无修饰椅骨架 $\mathcal{B}_4$ 恰为 $4096 - 512 = \mathbf{3584} = 64 \times 56 = 448 + 3136$ 格！）。
+   这四个数各自回答一个计数问题。选一枚输入矩阵单位，再选一枚输出矩阵单位，能选出多少对？每对给出线性映射在矩阵单位基下的一个系数位置。填入具体映射后，系数可以为零。以下沿用模型的四个名称（`MODEL`）。
+
+   - **$8 \to 8$ · 经典相对论因果门。** 输入和输出都取对角基元，共 $64$ 个位置。在 [§38.27](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md) 的计算基去相干投影中，每个对角基元原样保留。因此这一块只有输入与输出相同的 $8$ 个位置取值为 $1$，其余为零。
+   - **$56 \to 8$ · 去相干测量漏斗。** 每个非对角输入都能与 $8$ 个对角输出配对。试取编号 $42$ 的输入，即矩阵单位 $E_{7,0}$。投影把它送到零矩阵，换成其余非对角基元也一样。这一块的 $448$ 个系数全为零。位置数 $448 = 8^3 - 4^3$ 也等于 [§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md) 第三尺度椅骨架的体素数。
+   - **$8 \to 56$ · 设 $X$ 逆去相干破壁信道。** 交换上一个扇区的输入和输出，得到同样多的 $448$ 个位置。模型借此比喻 [§38.28](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md) 至 [§38.30](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md) 引入辅助量的步骤。交换指标无法还原投影抹去的系数。
+   - **$56 \to 56$ · 二阶超椅（`Superchair44`）纯量子幺正内海。** 两端都取非对角基元，共 $3136$ 个位置。判定幺正性还需检查实际系数。按式（38.32.4），第四尺度椅骨架含 $4096 - 512 = 3584$ 格，恰与输出为非对角基元的两块合计 $448 + 3136$ 相等。
 
 ::: {.viz src="triad-radix-hexadecimal-4096-yilin-superoperator-sandbox" preset="yilin-four-channels-4096"}
 **实验卡 38.33d · 《焦氏易林》$4096 = (8 + 56)^2 = 64 + 448 + 448 + 3136$ 四大超算符信道与六爻四象解码（`NUM` / `MODEL`）。** 筛选分离经典因果门（$64$）、去相干测量漏斗（$448 = 8^3 - 4^3$）、设 $X$ 造物信道（$448$）与二阶超椅纯量子海（$3136$），并实时读取任选本卦—之卦 $(w_{\mathrm{in}}, w_{\mathrm{out}})$ 的单轴四象 $\{6,7,8,9\}$ 六爻串。
@@ -145,10 +147,12 @@
 
    审视式（38.33.3）第二行：首先，因子分解 $2730 = 42 \times 65$ 直接将[§38.25](ch38-s25-past-goal-intersection-is-now-42.md)的当下交点 **$42$** 与[§38.26](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md)的凯莱 $k = 8$ 折叠分母／卡西尼双锁常数 **$65 = 8^2 + 1 = 5 \times 13$** 熔铸为单一乘积；其次，由数论中的**冯·施陶特—克劳森定理**（Von Staudt & Clausen 1840，`文献结果`：对任意正偶数 $2m$，第 $2m$ 阶伯努利数 $B_{2m}$ 加上全体满足 $(p - 1) \mid 2m$ 的素数倒数之和恒为整数，故 $B_{2m}$ 的既约分母严格等于这组无平方因子素数之积），对应 **$12$ 段极小圆弧／$12$ 位易林超算符**的阶数 $2m = \mathbf{12}$ 满足 $(p - 1) \mid 12$ 的全体素数（因子 $p - 1 \in \{1, 2, 3, 4, 6, 12\}$ 中加 $1$ 为素数者）分毫不差正是 **$\{2, 3, 5, 7, 13\}$**（第 $12$ 阶伯努利数 $B_{12} = -\frac{691}{2730}$；同时在模算术与弦论／模形式文献中，$\frac{B_{12}}{2\times 12} = -\frac{691}{65520}$ 与权 $12$ 尖形式拉马努金 $\Delta$ 函数的艾森斯坦级数同余模 $691$ 紧密相连），其乘积**一分不差等于 $2730 = \mathtt{0xAAA}_{16}$**！钉版 Mathlib 的 `Bernoulli.vonStaudt_clausen` 给出整数性，素数和取遍满足条件且 $p<2m+2$ 的素数。对任意正整数 $m$，既约分母的素数乘积公式见[冻结声明](lean:D5/S3/Arith/McKeanTodaPrimes/Result.denominatorFormula)。 [钉版 Mathlib 定理](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Bernoulli.lean#L660-L665)
 
-::: {.theorem #thm-ch38-paired-radix-addresses title="整卦拼接、逐轴交织与四个索引扇区" lean="D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.block_partition"}
+::: {.theorem #thm-ch38-paired-radix-addresses title="整卦拼接、逐轴交织、四个索引扇区与对角投影" lean="D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.block_partition D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.dephase_support D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.dephase_projection"}
 取正整数基数 $b$，把三位输入 $i$ 与输出 $o$ 的各位按从低到高记为 $x,y,z$。整卦拼接先排输入三位，再排输出三位。逐轴交织把每轴的输入数字置于低位、输出数字置于高位。两种编码都是到 $\{0,\ldots,b^6-1\}$ 的双射，所得编码相同当且仅当 $i_y=i_z=o_x=o_y$。
 
 取 $b=4$，把每位都属于 $\{0,3\}$ 的字标为对角。每对输入输出恰属由两个对角标志指定的一个扇区。对角到对角、非对角到对角、对角到非对角、非对角到非对角四个扇区分别含 $64$、$448$、$448$ 和 $3136$ 对。
+
+对角投影保留对角字上的值，把其他值置零。按输入字和输出字排列它的系数，恰有 $8$ 个非零项，均为 $1$，都在对角到对角的扇区。取值集合只需有零元和至少一个非零元，投影就满足幂等律，且不存在从投影结果恢复所有原表的函数。
 :::
 
 | 体系维度 | **第 1 级：二进制（Base-2）** | **第 2 级：四进制（Base-4）** | **第 3 级：十六进制（Base-16）** |
