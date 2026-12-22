@@ -380,6 +380,35 @@ The sequences $2/(\pi/2+2\pi n)$ and $2/(3\pi/2+2\pi n)$ give subsequential limi
 
 [Lean theorem for the oscillatory cap](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature)
 
+### Stable curvature with complementary density oscillations
+
+Keep $r=0$, the readout $-x^2$, and the budget $B=C((0,1])$. Choose the two displacements for $0<s\le 1/4$ by
+$$
+\Delta_\pm(s)=\frac{s}{2}\pm\frac{s^2}{16}\sin(1/s),\qquad
+\Delta_\pm(0)=0.
+$$
+Their derivatives lie in $[13/32,19/32]$ for $0<s\le1/4$. Each branch is strictly increasing and has a continuous inverse. Define the incoming profiles by
+$$
+g_\pm(\Delta_\pm(s))=\frac{s/4}{\Delta_\pm'(s)},\qquad g_\pm(0)=0.
+$$
+The bound $0\le g_\pm(\Delta_\pm(s))\le8s/13$ gives continuity at zero. Put the minus profile at distance $x+1$ from $-1$ and the plus profile at distance $x$ from zero. Join the end of the left profile linearly to zero at $x=0$, and keep the end value of the right profile up to $x=1$. This gives one continuous nonnegative density $f$. The cap measure $C$ has density $f$ with respect to Lebesgue measure restricted to $[-1,1]$.
+
+The chain rule gives $\int_0^{\Delta_\pm(s)}g_\pm(t)\,dt=s^2/8$. Since $\Delta_\pm(s)/s\to1/2$, both incoming primitives divided by the square of the displacement tend to $1/2$. At slope $1-s$, the cutoffs $L=-1+\Delta_-(s)$ and $R=\Delta_+(s)$ sum to $-(1-s)$. The left tail gains the same mass that the right tail loses. Thus the strict tails together carry budget $B$. The derivative of $H(1-s)-Q(1-s)$ with respect to $s$ is the upper transferred first moment minus the lower one. Their difference divided by the common mass tends to one, since the two transferred intervals shrink to $0$ and $-1$. The anchored quadratic $Q$ agrees with $H$ on $[1,2)$, and integrating the moment difference gives $(H(1-s)-Q(1-s))/s^3\to1/24$.
+
+For $0<s<1/4$, the ordinary second derivative exists and uses the reciprocal density sum
+$$
+\frac{1}{f(L)}+\frac{1}{f(R)}
+=\frac{4}{s}\bigl(\Delta_-'(s)+\Delta_+'(s)\bigr)=\frac4s.
+$$
+Multiplying its reciprocal by $R-L=1+s^2\sin(1/s)/8$ gives
+$$
+\frac{H''(1-s)-B/2}{s}
+=\frac14+\frac{s^2}{32}\sin(1/s)\ \longrightarrow\ \frac14.
+$$
+At $s=1/(2\pi(n+1))$ the pair $(f(L)/\Delta_-(s),f(R)/\Delta_+(s))$ tends to $(8/9,8/7)$. At $s=1/(\pi+2\pi(n+1))$ it tends to $(8/7,8/9)$. Both pointwise density ratios fail to converge. Together the two examples show why the curvature limit depends on how the two density readouts combine at the same transferred mass.
+
+[Lean theorem for complementary density oscillations](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature.quadratic_cutoff_complementary_densities_allow_stable_curvature)
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use

@@ -380,6 +380,35 @@ $$
 
 [振荡密度反例的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature)
 
+### 互补密度振荡下的稳定曲率
+
+仍取 $r=0$、读出 $-x^2$ 与预算 $B=C((0,1])$。对 $0<s\le1/4$，选取两侧位移
+$$
+\Delta_\pm(s)=\frac{s}{2}\pm\frac{s^2}{16}\sin(1/s),\qquad
+\Delta_\pm(0)=0.
+$$
+当 $0<s\le1/4$ 时，两侧导数都在 $[13/32,19/32]$ 内。每条分支严格递增，并有连续的逆。定义两侧的移入密度剖面
+$$
+g_\pm(\Delta_\pm(s))=\frac{s/4}{\Delta_\pm'(s)},\qquad g_\pm(0)=0.
+$$
+界 $0\le g_\pm(\Delta_\pm(s))\le8s/13$ 保证剖面在零点连续。将负号剖面置于距 $-1$ 为 $x+1$ 的位置，将正号剖面置于距零点为 $x$ 的位置。从左侧剖面末端线性接到 $x=0$ 处的零值，并将右侧剖面的末端值保持到 $x=1$。由此得到同一个连续非负密度 $f$。帽测度 $C$ 由密度 $f$ 乘以限制在 $[-1,1]$ 上的 Lebesgue 测度得到。
+
+链式法则给出 $\int_0^{\Delta_\pm(s)}g_\pm(t)\,dt=s^2/8$。由于 $\Delta_\pm(s)/s\to1/2$，两侧的移入原函数除以位移平方均趋于 $1/2$。斜率为 $1-s$ 时，截止点 $L=-1+\Delta_-(s)$ 与 $R=\Delta_+(s)$ 之和为 $-(1-s)$。左尾增加的质量等于右尾失去的质量，因此两个严格尾部的总质量仍为 $B$。$H(1-s)-Q(1-s)$ 对 $s$ 的导数等于右侧减左侧的转移一阶矩。两个转移区间分别缩向 $0$ 和 $-1$，因此这项一阶矩之差除以共同质量趋于一。锚定二次式 $Q$ 在 $[1,2)$ 上等于 $H$。对这项一阶矩之差积分得到 $(H(1-s)-Q(1-s))/s^3\to1/24$。
+
+当 $0<s<1/4$ 时，通常的二阶导数存在，曲率公式中的密度倒数和为
+$$
+\frac{1}{f(L)}+\frac{1}{f(R)}
+=\frac{4}{s}\bigl(\Delta_-'(s)+\Delta_+'(s)\bigr)=\frac4s.
+$$
+将此和的倒数乘以 $R-L=1+s^2\sin(1/s)/8$，得到
+$$
+\frac{H''(1-s)-B/2}{s}
+=\frac14+\frac{s^2}{32}\sin(1/s)\ \longrightarrow\ \frac14.
+$$
+取 $s=1/(2\pi(n+1))$，数对 $(f(L)/\Delta_-(s),f(R)/\Delta_+(s))$ 趋于 $(8/9,8/7)$。取 $s=1/(\pi+2\pi(n+1))$，则趋于 $(8/7,8/9)$。两侧的归一化逐点密度均无极限。这两个例子说明，曲率极限取决于两个密度读数在同一转移质量处如何组合。
+
+[互补密度振荡的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffComplementaryCurvature.quadratic_cutoff_complementary_densities_allow_stable_curvature)
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义
