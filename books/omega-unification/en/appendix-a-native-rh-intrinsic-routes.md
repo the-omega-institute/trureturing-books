@@ -758,3 +758,52 @@ $$
 Writing the cubic as $P(Q_0)$, its loss from the maximum is $P(a)-P(Q_0)=(Q_0-a)^2(Q_0+2a)/(6A)$ for $a=\sqrt{2Am}$. It follows that $Q_0/a\to1$. Around a peak, the defect dominates the clipped line of slope $A$ on both sides. The longer side has mass at least $Q_0^2/(2A)=(1+o(1))m$. If the shorter side extends a distance $d$ from the peak, its mass is at least $Q_0d'-A(d')^2/2$ with $d'=\min(d,Q_0/A)$. Since only $o(m)$ mass is left, $d=o(a/A)$. The longer-side triangle is then wholly inside the corresponding endpoint cell and carries $(1+o(1))m$ of the defect.
 
 Equality of the sampled deficits on that cell forces the double defect there to have mass $m_0+o(m_0)$ as well. To see this, expand the cell deficits around $V$. The difference of linear terms is $f'(V)$ times the cell mass difference, and the quadratic terms are $O(m_0^{3/2})$. Dividing by $f'(V)\sim v$ gives mass difference $O(\Delta)=o(m_0)$. Cauchy–Schwarz in the endpoint cell, whose duration is at most $\tau$, forces double variance at least $m_0^2(\tau^{-1}-T^{-1})+o(m_0^2)$. The exact lift of the shortest maximum deficit must cover half this variance to leading order. The derivative of $\Phi_A$ therefore gives the matching cap increment $m_0^2(\tau^{-1}-T^{-1})/(Ta_*)$. Since $a_*\sim\sqrt{2Am_0}$, this is the stated premium. The lower and upper bounds use the same fixed set of observation times, and all constructed arclength errors are $O(m_0)=o(\rho)$.
+
+### Acceleration caps on a fine uniform clock grid {#ou-rh-waist-one-join-accelerated-mesh}
+
+Keep the three routes at bounded return-angle splits, with scalar tangential acceleration bound $A$, free endpoint speeds, and arrival time $T$. Use $v=L_{\rm D}/T$, $\Delta=L_{\rm D}-\min(L_{\rm w},L_{\rm h})\sim\lambda\beta$, $m_0=(3v\Delta/\sqrt{2A})^{2/3}$, and ramp time $t_0=\sqrt{2Am_0}/A$. Let $\ell=T/n$ and require exact equal accumulated proper times at every grid boundary. The sharp least common cap $V_\ell$ has the following two asymptotic regimes:
+$$
+\begin{aligned}
+V_\ell-V_A&\sim \frac{3v\Delta}{2AT\ell}
+&&\text{if }t_0\ll\ell\ll T,\\
+V_\ell-v&\sim \frac{9v\Delta}{A\ell T}
+&&\text{if }\frac{\sqrt{v\Delta/T}}{A}\ll\ell\ll t_0 .
+\end{aligned}
+$$
+Here $V_A$ is the exact least cap for equal totals. Both regimes attain the sharp joint position coefficient at scale $\rho=\alpha\epsilon^{2/3}$ and preserve the chosen return angles.
+
+#### Cells longer than the acceleration ramp
+
+Use the fixed-observation construction in the first cell, with the double speed defect nearly flat there and tapering over a width of order $t_0$. It has total mass $m_0(1+o(1))$, squared integral $(1+o(1))m_0^2/\ell$, and slope $o(A)$. The single endpoint triangles fit in the cell. At $V-V_A=O(m_0^2/(Ta_*\ell))$, where $a_*=\sqrt{2A(TV_A-l_{\min})}$, the single maximal deficit lifts by $(1+o(1))Ta_*(V-V_A)/2$, and the double incurs extra deficit $(1+o(1))m_0^2/(2\ell)$. The same interpolation gives exact agreement on every later cell as well. This cap increment is $o(m_0/T)$ because $t_0\ll\ell$. The concentration argument for a near-maximal shortest defect again places all but $o(m_0)$ of its mass in an endpoint cell. Equality of the deficit integrals there transfers that mass to the double defect, so Cauchy–Schwarz gives the matching lower bound. The progress adjustment is $O(m_0)=o(\rho)$.
+
+#### A sharp single-cell inequality
+
+If $p\ge0$ is $A$-Lipschitz on a cell of duration $\ell$, then
+$$
+\int (p-\bar p)^2\le\frac{2A\ell}{9}\int p .
+$$
+Normalize the cell and slope bound to one, and denote the normalized mass by $r$. For $r\le1/2$, the endpoint triangle majorizes any such profile with the same mass. This gives variance at most $2\sqrt2\,r^{3/2}/3-r^2$. After division by $r$ its maximum is $2/9$ at $r=2/9$. For $r\ge1/2$, the variance is at most $1/12$ by integrating the squared Lipschitz bound on all pairs of times. Dividing by mass gives at most $1/6$. Equality in the sharp bound is realized by an endpoint triangle of height $2A\ell/3$ and a zero plateau.
+
+#### Cells shorter than the acceleration ramp
+
+For the lower bound it suffices to consider caps in the asserted upper range. The speed defects from $V$ then have mass $O(v\Delta/(A\ell))$ and, by the slope bound, maximum $O(\sqrt{v\Delta/\ell})=o(v)$ in the thin regime. On each cell let $p=V-u_{\rm S}$ and $q=V-u_{\rm D}$. Equality of the cell deficits and Taylor expansion about each mean give
+$$
+\ell(\bar p-\bar q)\le \frac{1+o(1)}{2v}\int(p-\bar p)^2 .
+$$
+For a positive mean difference, the difference of the two uniform-speed deficits is at least $(1+o(1))v\ell(\bar p-\bar q)$, and the double variance is nonnegative. For a nonpositive difference the inequality holds directly. The errors are uniform over cells. Sum this bound for the shortest single route and apply the sharp variance estimate. This gives $\Delta\le (1+o(1))A\ell(TV-l_{\min})/(9v)$ and the required lower bound.
+
+For attainment take $N$ consecutive active cells starting at departure, where $N$ is the next odd integer above $(1+\eta)81v\Delta/(2A^2\ell^3)$ for a fixed $\eta>0$. The hypotheses give $N\to\infty$ and $N\ell=o(T)$. Put $d=2A\ell/9$ and give the double defect the value $d$ throughout those cells. On the next cell taper it linearly from $d$ to zero. Use zero defect thereafter. Set $V=v+d(N+1/2)\ell/T$ so the double has the exact prescribed length.
+
+For each single route choose a height $a$ and use defect $b+(a-At)_+$ in the first cell, with $b$ chosen to match exactly the double deficit there. Alternate with its time reflection, so neighboring cells have continuous speeds. The permitted heights range from $0$, giving $b=d$, to a unique $a_{\max}$ for which $b=0$. The latter satisfies $a_{\max}=(2/3+o(1))A\ell$ by comparing mean defects with the cell clock equation. The matching plateau $b$ varies continuously in $[0,d]$. After the odd number of cells the single defect ends at $b$. In the taper cell let it rise from $b$ to $d$ and return to $b$ at slope magnitude $2d/\ell$, then fall to zero at slope $d/\ell$. This fits the cell exactly and has the same defect distribution as the double's linear taper. Levels below $b$ are crossed once at speed $d/\ell$, and levels above $b$ twice at speed $2d/\ell$. Hence the taper matches both lengths and clocks exactly.
+
+At $a=0$ the two lengths coincide. At $a_{\max}$ the positive variance in each active cell gives single-minus-double defect mass $(1+o(1))2A^2\ell^3/(81v)$. This follows from the exact clock equation, the variance $4A^2\ell^3/81$ of the limiting triangle and $f'(V)\sim v$. Thus at $a_{\max}$ the total length reduction exceeds $\Delta$ for sufficiently short spans. By continuity choose a height separately for each single route to give its exact length. Every cell clock then agrees exactly. Letting $\eta$ decrease to zero proves the upper coefficient $9$.
+
+Each completed cell changes a relative progress by at most $O(A^2\ell^3/v)$ in the construction, and each partial cell by $O(A\ell^2)$. Thus the two single progress functions differ from the double by $O(\Delta+A\ell^2)=o(\rho)$ uniformly. Using the double progress as common time parameter preserves the uniform-arclength coupling and hence the sharp joint spatial tolerance.
+
+#### Bounds when the cell and ramp times are comparable
+
+At $\ell/t_0\to c\in(0,\infty)$, the unsampled bound and the single-cell inequality give $\liminf T(V_\ell-v)/m_0\ge\max(1,3/c)$. The same alternating-cell construction with a fixed odd $N>27/(4c^3)$ gives $\limsup T(V_\ell-v)/m_0\le4c^2(N+1/2)/9$, since $A^2t_0^3=6v\Delta$.
+
+In this regime the lower limit is strictly greater than one. If a subsequence attained one, the shortest defect would saturate the unsampled quadratic bound, while the double defect would have squared integral $o(m_0^{3/2})$. The near-extremal concentration argument places all but $o(m_0)$ of the shortest mass within an interval of length $O(t_0)$ adjacent to an endpoint. Enlarge it to the first or last fixed number of grid cells. The sampled clock equality transfers $m_0+o(m_0)$ to the double on their union. Cauchy–Schwarz there gives squared integral of order at least $m_0^2/t_0$, a contradiction.
+
+The lower limit is also strictly greater than $3/c$. To verify this, normalize cells to length one and defects to units $A\ell$. The total mass of either defect is bounded. The sum of the absolute differences of the cell masses tends to zero. This follows from the cell clock equation expanded at $V$ and the factor $A\ell/f'(V)=o(1)$ between scaled quadratic energy and scaled mass. Both normalized defects have bounded heights by their mass and slope bounds. Hence their squared cell means make only an $o(1)$ contribution to the total squared difference. Attaining $3/c$ would force the sum of the double's within-cell variances to tend to zero, because the shortest route already needs the entire sharp single-cell bound for its squared gain. Some cell must have a shortest defect mass bounded below. Otherwise the endpoint-triangle variance estimate gives total variance at most a constant times the total mass times the square root of the largest cell mass, tending to zero. The double mass is therefore bounded below on such a cell as well. On unit cells the common Lipschitz bound upgrades vanishing variances to uniformly vanishing deviations from the means. Continuity then makes neighboring cell means uniformly close. For every fixed number of adjacent cells on the longer side, their masses are bounded below by the same positive constant up to $o(1)$. This contradicts the bounded total mass. The exact coefficient for fixed positive $c$ remains a separate optimization.
