@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "138439e532d5440187a33bdf3290ce74b766167f",
-  "pinned_at": "2026-12-22T19:14:42Z",
+  "commit": "65e7362208cf4552ec0114904d7c2e51c90e9412",
+  "pinned_at": "2026-12-22T21:19:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21647,6 +21647,19 @@
       "statement_id": "sha256:d4a3bb8702fdd21e1d6ed8d1ff290f239e4f9ad04758e80f15aa4ef0eed7fde0",
       "line": 363,
       "signature": "theorem quadratic_cutoff_boundary_curvature_power {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) (hcL : 0 < cL) (hcR : 0 < cR) (leftRate : Tendsto (fun t : ℝ => f (-1 + t) / t ^ (pL - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (rightRate : Tendsto (fun t : ℝ => f (r + t) / t ^ (pR - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cR)) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffLipschitzCurvature.quadratic_cutoff_curvature_of_lipschitz": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffLipschitzCurvature",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_curvature_of_lipschitz",
+      "kind": "theorem",
+      "statement_id": "sha256:dc7e6b5e8570e97712e7e90e706baab0bdaee4d8bd3a948df46adf7f43fe02b0",
+      "line": 156,
+      "signature": "theorem quadratic_cutoff_curvature_of_lipschitz {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {δ cL cR : ℝ} {ML MR : ℝ≥0} (hδ : 0 < δ) (hcL : 0 < cL) (hcR : 0 < cR) (hL : LipschitzOnWith ML (fun t : ℝ => f (-1 + t)) (Icc 0 (min δ 1))) (hR : LipschitzOnWith MR f (Icc 0 (min δ 1))) (hPL : Tendsto (fun t : ℝ => (∫ x in (-1 : ℝ)..(-1 + t), f x) / t ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (hPR : Tendsto (fun t : ℝ => (∫ x in (0 : ℝ)..t, f x) / t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

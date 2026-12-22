@@ -435,6 +435,25 @@ The single cap $f(x)=g(\min(|x+1|,|x|))$ realizes this profile at both incoming 
 
 [Lean theorem for the bounded curvature cluster intervals](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureCluster.quadratic_cutoff_curvature_cluster_classification)
 
+### Lipschitz incoming profiles force a curvature limit
+
+Let the two incoming density profiles be $g_L(t)=f(-1+t)$ and $g_R(t)=f(t)$. Let $P_i(t)=\int_0^t g_i(y)\,dy$ for $i=L,R$. Keep the continuous nonnegative density on $[-1,1]$, the readout $-x^2$, and the fixed budget $B=C((0,1])$. Suppose each profile has a uniform pairwise Lipschitz bound on $[0,\delta]$ for some $0<\delta\le1$, and $P_i(t)/t^2\to c_i>0$ as $t\downarrow0$. The two constants $c_i$ may differ.
+
+For any fixed $\eta>0$, apply the mean value theorem to $P_i$ between $t$ and $(1+\eta)t$. If $M_i$ is the Lipschitz constant of $g_i$, then
+$$
+\left|\frac{g_i(t)}{t}-\frac{P_i((1+\eta)t)-P_i(t)}{\eta t^2}\right|\le M_i\eta.
+$$
+The second term inside the absolute value tends to $(2+\eta)c_i$. Taking $t\downarrow0$ and then $\eta\downarrow0$ gives $g_i(t)/t\to2c_i$.
+
+At the actual matched cutoffs, these density limits are the linear-power inputs to the ordinary curvature formula. The density limit on the upper side gives $f(0)=0$. The boundary smoothness criterion then gives $C^2$ regularity at $1$ and $H''(1)=B/2$. The first and second ordinary derivatives exist at $1-s$ for every sufficiently small $s>0$, and
+$$
+K(s)=\frac{H''(1-s)-B/2}{s}
+\longrightarrow \frac{2}{\bigl(c_L^{-1/2}+c_R^{-1/2}\bigr)^2}.
+$$
+In particular, the coefficients $c_L=c_R=1/2$ give the limit $1/4$. The primitive limits and Lipschitz bounds suffice for this conclusion.
+
+[Lipschitz cutoff curvature in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffLipschitzCurvature.quadratic_cutoff_curvature_of_lipschitz)
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
