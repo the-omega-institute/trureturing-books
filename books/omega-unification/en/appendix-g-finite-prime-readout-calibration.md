@@ -751,7 +751,7 @@ $$
 [t_{36,25}^+,t_{60,20}^-].
 $$
 
-One additional real scalar is necessary because $D$ has four-gate classes. At the error radius $6/65$ the closed cubes about a closest pair meet at their midpoint. At smaller radii they are disjoint. If the instrument reports probabilities $(1+F)/2$ and the analogous transverse probability, the sharp error radius is $3/65$. [Native bilateral gate conventions](../../quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+One additional real scalar is necessary because $D$ has four-gate classes. At the error radius $6/65$ the closed cubes about a closest pair meet at their midpoint. At smaller radii they are disjoint. If the instrument reports probabilities $(1+F)/2$ and the analogous transverse probability, the sharp error radius is $3/65$. [Native bilateral gate conventions](https://books.trureturing.org/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.html#sec-ch38-18-4)
 
 Varying the half-weight preparation increases the achievable gap. The rational ray $[100:75:-44:117]$ satisfies $100^2+75^2=(-44)^2+117^2$. With the same analyzer $(4j+3k)/5$, the 64 exact records have minimum separation $18816/78125=0.2408448$. When both choices vary, take the two circle pairs of the preparation with half-angle tangents $50/79$ and $87/100$, and the analyzer with half-angle tangent $29/97$. The exact separation is $6458259683245059/23583938091455641>0.27384$. This gives a stronger lower bound for joint optimization of preparation and analyzer.
 

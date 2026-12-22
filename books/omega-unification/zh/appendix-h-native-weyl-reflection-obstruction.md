@@ -546,8 +546,8 @@ Craig [11] §1 式 (1)–(10) 及 §1.3 从有限周期四维格子上 $SU(5)$ �
 文献 [12] §33.9.1 第 1–3 条在同一主联络与共同钟 $\nu_0=c_{\rm light}/\ell_P$ 下组织水平规范输运、垂直希格斯折叠与 Regge 角亏。其符号振荡权重含
 
 $$
- \exp i\left(\Phi_{\rm arc\text{-}gauge}
- +\Phi_{\rm Higgs\text{-}Zitter}
+ \exp i\left(\Phi_{\text{arc-gauge}}
+ +\Phi_{\text{Higgs-Zitter}}
  +\tfrac1{8\pi}\sum_h N_h\delta_h\right),\qquad
  \delta_h=2\pi-\sum_{s\ni h}\theta_s .
 $$

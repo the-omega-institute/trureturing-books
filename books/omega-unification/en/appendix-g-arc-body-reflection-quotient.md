@@ -633,8 +633,8 @@ $$
 At $X=xY$, let $P_X(\gamma)$ be the normalized per-occurrence resolvent weight $1/(X+\gamma^2)$ of an in-band positive zero ordinate. Every sum over ordinates below counts multiplicity. Write $\theta_\gamma(X)=\arcsin m_\gamma(X)$, where $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$. For any $\lambda>0$ and integer sequence $B_T/D_T^2\to\lambda$, the sum of squared overlaps with the reflected $B_T$-copy states has the following limit after averaging over the actual draw and the scale.
 $$
  \begin{aligned}
- &\frac1Y\int_Y^{2Y}\ \sum_{\gamma\ {\rm in\ band}}P_X(\gamma)
- \sum_{\gamma'\ {\rm in\ band}}
+ &\frac1Y\int_Y^{2Y}\ \sum_{\gamma\ {\text{in band}}}P_X(\gamma)
+ \sum_{\gamma'\ {\text{in band}}}
  \cos^{2B_T}\!\left(\frac{\theta_\gamma(X)+\theta_{\gamma'}(X)}2\right)\,dX\\
  &\hspace{1.6em}\longrightarrow
  \frac{\sqrt{\pi/\lambda}}{C_J}

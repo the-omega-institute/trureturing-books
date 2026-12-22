@@ -734,7 +734,7 @@ $$
 The constant remains $a_0m_F$. The bound $|X_v|\le B_v:=c+R_v$ bounds omitted absolute first and second moments by $B_v(1-m_F)$ and $B_v^2(1-m_F)$. The finite Fejer identity also gives $0\le d_n/p_o\le(a_0+S_n)/(2A)$, bounding the omitted Li sum by $(a_0+S_n)(1-m_F)/(2A)$. Normalization makes $m_F\to1$ along any finite exhaustion, proving the full-law formulas without operational truncation. Then, at fixed score table, send the harmonic, phase and weighted residual errors to zero to obtain $\mu\to g\lambda_n$. Pointwise vanishing errors suffice too, by dominated convergence using $|y_j|\le1/(2gv_j)$. The moment identity gives second-moment convergence, and both centered means lie in $[-R_v,R_v]$, giving
 
 $$
-|\operatorname{Var}X_v-\operatorname{Var}X_{v,\rm ideal}|
+|\operatorname{Var}X_v-\operatorname{Var}X_{v,\mathrm{ideal}}|
 \le2R_v|\mu-g\lambda_n|.
 $$
 

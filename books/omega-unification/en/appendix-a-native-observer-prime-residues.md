@@ -86,12 +86,12 @@ On the full left line, the functional equation and Stirling's formula give $\lef
 
 Return the full right line to $\Re s=3/2$ after changing variables. All shifted zeta arguments stay to the right of one along this translation. Its paired Mellin integral equals
 $$
- {\cal A}(u)=2\sum_m\frac{a_m}{\sqrt{x_m}}\sum_n
+ {\mathcal{A}}(u)=2\sum_m\frac{a_m}{\sqrt{x_m}}\sum_n
  K(T\log(n/x_m))\sum_{d\mid n}\mu(d)\cos(u\log(d^2/n)).
 $$
-The difference $P_{\rm clip}-{\cal A}$ is even and holomorphic on the shift strip. Its value at zero vanishes. The contour then integrates the entire function $2\Phi$, and the Dirichlet side has support only at $n=1$, outside the compact window for large $T$. Cauchy's estimate at zero and the uniform error elsewhere give
+The difference $P_{\mathrm{clip}}-{\mathcal{A}}$ is even and holomorphic on the shift strip. Its value at zero vanishes. The contour then integrates the entire function $2\Phi$, and the Dirichlet side has support only at $n=1$, outside the compact window for large $T$. Cauchy's estimate at zero and the uniform error elsewhere give
 $$
- P_{\rm clip}(u)={\cal A}(u)+O_{N,U_*,\beta}(u^2T^{-N}\sum_m|a_m|)
+ P_{\mathrm{clip}}(u)={\mathcal{A}}(u)+O_{N,U_*,\beta}(u^2T^{-N}\sum_m|a_m|)
  \qquad (|u|\le U_*).
 $$
 This error is integrable against $du/u^2$ down to zero. The same fixed shift range covers the high centers with the convolution cutoff.
@@ -540,7 +540,7 @@ for every fixed $N>0$. The directed zero statistic satisfies $|Z_\eta|\ll (T\log
 Use the long-factor transfer's coefficient $h_{mp}=c_\eta(\log p,\log(x_m/p))/\log(x_m/p)$. The bounded variation of the actual retained multiplier gives $|c_\eta(a,b)|\ll a$, as above, so $|h_{mp}|\ll(\log p)/L$. Replace the midpoint coefficient on the support of the kernel by $h_{mp}\log q$, with the already estimated $O_N(L^{-N})$ packet error. For each absolute dyadic long bin $[Q,2Q)$ put
 $$
  F_Q(t)=\sum_m \frac{a_m}{\sqrt{x_m}}\sum_{p\in\mathcal P_m(Q)}h_{mp}e^{it\log(x_m/p)},\qquad
- G_Q(t)=\sum_{Q\le q<2Q\atop q\ {\rm prime}}(\log q)q^{-it},
+ G_Q(t)=\sum_{\substack{Q\le q<2Q\\q\ {\mathrm{prime}}}}(\log q)q^{-it},
 $$
 where $\mathcal P_m(Q)$ intersects the selection with $[x_m e^{-A/T}/(2Q),x_m e^{A/T}/Q]$. The packet is $T^{-1}\sum_Q\int w(t/T)F_Q(t)G_Q(t)\,dt$ up to that error.
 

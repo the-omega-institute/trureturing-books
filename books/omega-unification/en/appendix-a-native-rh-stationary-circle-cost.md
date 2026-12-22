@@ -245,8 +245,8 @@ The resulting finite periodic mixture is strictly feasible at the same $\delta$.
 Starting with finite-cost laws approaching the full closed infimum, and using the class inclusions, gives
 
 $$
-V_H^{\rm closed}(\delta)=V_H^{\rm strict}(\delta)
-=V_{H,\rm per}^{\rm closed}(\delta)=V_{H,\rm per}^{\rm strict}(\delta)<\infty.
+V_H^{\mathrm{closed}}(\delta)=V_H^{\mathrm{strict}}(\delta)
+=V_{H,\mathrm{per}}^{\mathrm{closed}}(\delta)=V_{H,\mathrm{per}}^{\mathrm{strict}}(\delta)<\infty.
 $$
 
 Periodization alone would give $\delta+\epsilon$;

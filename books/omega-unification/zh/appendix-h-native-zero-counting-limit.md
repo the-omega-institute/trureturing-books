@@ -531,15 +531,15 @@ $$
 
 $$
 \begin{aligned}
-C_{\rm raw}
+C_{\mathrm{raw}}
  &=\bar\tau^{-1}\sum_q\mu(q)\int\sum_b d_b f_b\,\pi_q(du),\\
-C_{\star,\rm raw}
+C_{\star,\mathrm{raw}}
  &=\bar\tau^{-1}\sum_q\mu(q)\sum_b
    \left(\int d_b\,\pi_q(du)\right)\bar f_b(q),\\
-C_{\rm raw}-C_{\star,\rm raw}
+C_{\mathrm{raw}}-C_{\star,\mathrm{raw}}
  &=\bar\tau^{-1}\sum_q\mu(q)\sum_b\operatorname{Cov}_{\pi_q}(d_b,f_b).
 \end{aligned}
-\tag{20}
+\qquad\text{(20)}
 $$
 
 这是 [H.7.4 的协方差式](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-clock)，对八个三元组求和后各项有界。零乘积时它为零。对有限正乘积，(20) 给出概率差，不从 (16) 推断其符号。逐点检验 (19) 把 (20) 直接传给物质响应事件。

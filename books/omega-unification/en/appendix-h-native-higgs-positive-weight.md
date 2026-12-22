@@ -459,13 +459,13 @@ The open finite spatial box of [4, H.3.1] uses a two-spin wall, heat kernels and
 **Additional choices.** MODEL. On the minimal circular-arc simplicial complex $\mathcal K$, Clauses 1–3 of [3] use the common clock $\nu_0=c_{\rm light}/\ell_P$, horizontal connection, vertical Higgs folding and hinge deficits in the symbolic oscillatory functional
 
 $$
- \mathcal Z_{\rm AF\text{-}GUT}=
+ \mathcal Z_{\text{AF-GUT}}=
  \sum_{\{\Delta\mathcal T_\epsilon,U_\ell,\Phi_H,\psi\}}
  \exp i\left(
- \Phi_{\rm arc\text{-}gauge}[U_\ell]
- +\Phi_{\rm Higgs\text{-}Zitter}[U_\ell,\Phi_H,\psi]
+ \Phi_{\text{arc-gauge}}[U_\ell]
+ +\Phi_{\text{Higgs-Zitter}}[U_\ell,\Phi_H,\psi]
  +\frac1{8\pi}\sum_{h\in\mathcal K^{(1)}} N_h\delta_h(\Delta\mathcal T_\epsilon)\right).
- \tag{26}
+ \qquad\text{(26)}
 $$
 
 Here $\delta_h=2\pi-\sum_{s\ni h}\theta_s$ is the Regge deficit. As in [5, H.6.1], the product cover with circle charge $6Y$ acts via $(A_3,A_2,z)\mapsto(z^{-2}A_3,z^3 A_2)$ with $A_j\in SU(j)$ and $|z|=1$. For $(A,B)\in G$, taking $z^6=\det B$ gives surjectivity. The kernel is $(z^2I_3,z^{-3}I_2,z)$ with $z^6=1$. This identifies only the effective action on the fields. Equation (8) adopts the full-generation trace of Clause 4 and adds the periodic Euclidean lattice, one copy of each coordinate plaquette, nearest-neighbor unit-column differences, the profile and hard zeros of (7), the two cutoffs, bare stiffness and inverse temperature. Radii are inputs and all direction phases remain. Gauge invariance itself allows different weights on irreducible blocks and cannot force this universal prescription. We have neither Wick rotated (26) nor specified a physical joint weight.

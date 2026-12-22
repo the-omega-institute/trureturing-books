@@ -44,7 +44,7 @@ $$
 
 $$
 \frac{L}{\log L}\sum_{\gamma_o>0}p_o\,\delta_{L\theta_o}\ \longrightarrow\ \frac A{2\pi}\,dz
-\tag{2}
+\qquad\text{(2)}
 $$
 
 在 $[a,d]$ 上的极限来自离散 Riemann–von Mangoldt 计数 $N_+(H)=H(\log(H/(2\pi))-1)/(2\pi)+O(\log H)$。固定相位区间对应高度一致为 $\gamma=L/z+O(1/L)$。对光滑计数项及 $p=A/(b^2+\gamma^2)$ 作部分求和得上述极限，计数余项在重标前贡献 $O(\log L/L^2)$，包括端点跳跃。负高度给出反射极限。对该紧尺度中两个不交等长箱，可构造有限边权矩阵恰使用较小箱的总质量，依次耗尽其内出现项的剩余概率容量即可。对 (1) 的贡献至少为该较小质量的两倍乘 $L$ 再乘尺度坐标中绝对割线斜率下确界。在 $L\to\infty$ 后细化固定箱划分给出积分界，无需假定连续输入律。
@@ -648,7 +648,7 @@ $$
 $$
  \|M\|_\infty<874,\qquad
  \|M\mathcal F(c)\|_\infty<10^{-14},\qquad
- \sup_{\xi\ {\rm in\ box}}\max_i\sum_{j,k}
+ \sup_{\xi\ \text{in box}}\max_i\sum_{j,k}
  |\partial_j\partial_k\mathcal F_i(\xi)|<100 .
 $$
 为验证最后一个界，将 $\mathcal F$ 的十个分量全部展开为单项式。对 $\xi^\alpha$ 的系数 $d_\alpha$，每个非零二阶导数计入

@@ -537,9 +537,9 @@ If the two target rows have disjoint station sets and use at most five stations 
  =\left(\frac1{2730},-\frac2{15015},\frac1{15015},-\frac2{45045},\frac1{25740}\right).
 \]
 Wick expansion of a raw reading uses the matchings with each edge internal to one raw axis. For a matching with \(j\) edges internal to the marked slots, the generating polynomial for assigning eight of the sixteen edges to the second raw axis is
-\[
+$$
 [z^8](1+zy^2)^j(1+zy)^{8-2j}(1+z)^{8+j}.
-\]
+$$
 The sum of its \(y^h\) coefficients against \(w_h\) equals one for \(j=4\) and zero for \(j=0,1,2,3\). This leaves all four marked pairs internal. Each has inner product one, and the eight marks have \(7!!\) internal matchings. The residual matchings give the single-axis degree-24 reading \(M\) on the other slots. Gaussian radial separation gives
 \[
 \sum_S w_{|S\cap\mathrm{marks}|}x_S

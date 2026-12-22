@@ -136,10 +136,10 @@ $$
 
 置 $R=\max(1,b)$。在 $r\le R$ 取 $\Psi(r)=\lambda r^2+2sr$，在 $r>R$ 以斜率 $2\lambda R+2s$ 作线性延拓。在接触处 $x=y$，且由 $|y'|\le1$ 得 $-\lambda x-s\le-\Psi'(y)|y'|/2$。下缘的 $y'$ 非负，上缘的 $y'$ 非正，因此周期分部积分给出
 $$
- \int_{\rm 接触}\Psi'(y)|y'|
+ \int_{\text{接触}}\Psi'(y)|y'|
  =\int(1-2P)(\Psi(y))'
  =2\int\Psi(y)P'
- =2\left(\sum_{\rm 向上}\Psi(r)-\sum_{\rm 向下}\Psi(r)\right).
+ =2\left(\sum_{\text{向上}}\Psi(r)-\sum_{\text{向下}}\Psi(r)\right).
 $$
 两种全幅穿越次数相同且有限，因为每次都以有界导数走过单位带宽。同缘间隙对最后的积分贡献为零。合并各界后，每对全幅穿越至多贡献 $\sup(A-\Psi)+\sup(D+\Psi)$。
 

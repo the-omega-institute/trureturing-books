@@ -120,7 +120,7 @@ Use continuity for a positive finite limit of \(M/N\), \(G(x)=x\) near zero, and
 
 ### Three quaternion instructions for the balanced Cayley clock {#balanced-cayley-quaternion-clock}
 
-For positive integers \(M,N\) and a rational total angle \(\theta=a/b\) with \(b>0\), three ordered instructions generate the balanced schedule and multiply the spinor by its Cayley factors. The program uses the first-enabled model of [quaternion Ω-FRACTRAN](../../omega-math/en/ch16-omega-fractran-and-nonabelian-stack.md). In the Gaussian integer plane inside the integer quaternions, \((A,p)\) sends \(X\) to \(XA/p\) when \(p\) divides both coordinates of \(XA\).
+For positive integers \(M,N\) and a rational total angle \(\theta=a/b\) with \(b>0\), three ordered instructions generate the balanced schedule and multiply the spinor by its Cayley factors. The program uses the first-enabled model of [quaternion Ω-FRACTRAN](https://books.trureturing.org/omega-math/en/ch16-omega-fractran-and-nonabelian-stack.html). In the Gaussian integer plane inside the integer quaternions, \((A,p)\) sends \(X\) to \(XA/p\) when \(p\) divides both coordinates of \(XA\).
 
 Write \(M=Nq+r\) with \(0\le r<N\). For a tick count \(k\in\{q,q+1\}\), reduce the pair \((2bM,ak)\) to coprime integers \((x_k,y_k)\) with \(x_k>0\). Set \(h_k=2\) when both are odd and \(h_k=1\) otherwise, and put
 \[

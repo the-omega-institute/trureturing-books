@@ -414,7 +414,7 @@ $$
 
 在匹配尺度 $b=\beta\sqrt v$，令 $\beta$ 属于 $(0,\infty)$ 中一个固定紧区间，且 $m$ 固定。设 $R=H\sqrt v$，记
 $$
- G_m(R,\beta)=\mathbb E\!\left[(1-\cos(\beta Z))^m{\bf1}_{\{|Z|\le R\}}\right],
+ G_m(R,\beta)=\mathbb E\!\left[(1-\cos(\beta Z))^m\mathbf{1}_{\{|Z|\le R\}}\right],
  \qquad Z\sim N(0,1).
 $$
 按重数计入上端点的有限高度带符号零点校准满足
@@ -552,7 +552,7 @@ $N(V)=V[\log(V/(2\pi))-1]/(2\pi)+O(\log^2(2+V))$。换元 $V=Ru$ 后，主测度
 将公共观测窗的中心从 $\log2$ 移到 $\log2+\alpha\sqrt v$，使用同一正延时制备。在 $b=\beta\sqrt v$ 下，以 $A_v$ 计的有限零点增益变为
 $$
  \mathbb E\!\left[(1-\cos(\beta Z))^m\cos(\alpha Z)
-                      {\bf1}_{\{|Z|\le R\}}\right]
+                      \mathbf{1}_{\{|Z|\le R\}}\right]
        +O_m\!\big(\sqrt v\log(2+1/v)\big).
 $$
 在 $\alpha,\beta$ 的紧范围内，误差及其对 $\alpha$ 的一阶导数均满足此界，对 $H\ge0$ 一致。用 $\log2$ 处的复 Landau 和，将 $e^{i\alpha t\sqrt v}$ 乘入分部求和的权重。对 $\alpha$ 求导引入一个因子 $u=t\sqrt v$。新的缩放权重及其导数仍由高斯乘固定多项式控制。

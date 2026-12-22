@@ -214,8 +214,8 @@ $\Pi_b=(1-b)\Pi+b\Pi_0$，$0<b<1$，仍属于完整类。
 从趋近完整闭下确界的有限代价律出发，结合类包含关系，便得
 
 $$
-V_H^{\rm closed}(\delta)=V_H^{\rm strict}(\delta)
-=V_{H,\rm per}^{\rm closed}(\delta)=V_{H,\rm per}^{\rm strict}(\delta)<\infty.
+V_H^{\mathrm{closed}}(\delta)=V_H^{\mathrm{strict}}(\delta)
+=V_{H,\mathrm{per}}^{\mathrm{closed}}(\delta)=V_{H,\mathrm{per}}^{\mathrm{strict}}(\delta)<\infty.
 $$
 
 周期化本身只给 $\delta+\epsilon$；有限代价严格内点和上述凸余量才把容差保持不变。

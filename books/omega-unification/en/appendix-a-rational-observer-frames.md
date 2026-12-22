@@ -105,7 +105,7 @@ With (1)–(5), the written algebraic argument gives the following conclusions.
    $$
    B_h:G/N\longrightarrow G/N_h,
    \qquad qN\longmapsto\Phi_h(q)N_h
-   \tag{6}
+   \qquad\text{(6)}
    $$
 
    is a group and heap isomorphism. These isomorphisms extend to coherent transitions between all frame-indexed quotients. Each quotient is abstractly $A_4$. The formula $qN\mapsto\Phi_h(q)N$ gives a self-map of the fixed $G/N$ exactly when $N_h=N$, and then it is an automorphism. This condition fails, for example, at $h=1+i+j$.
@@ -664,7 +664,7 @@ The map
 $$
 \Delta:G\longrightarrow\prod_{h\in D^\times/\mathbb Q^\times}G/N_h,
 \qquad q\longmapsto(qN_h)_h
-\tag{C79.26}
+\qquad\text{(C79.26)}
 $$
 
 is a homomorphism, with kernel exactly $M$. Equality of two of its values is equivalent to $x^{-1}y\in M$. It therefore identifies its image with $G/M$. By (C79.4), equality in the two coordinates indexed by $1,h_0$ is equivalent to that same condition. Other coordinates add no further distinctions, even though all frame indices in (C79.26) are allowed. This is a statement about the indexed record on fixed state inputs; it does not impose equality between the records of $q$ and $\Phi_h(q)$.

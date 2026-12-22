@@ -660,9 +660,9 @@ $$
 $$
 The four in-plane readout amplitudes are the discrete Fourier transform of these entries. The label two positions from the true one has zero amplitude in every trial because the even and odd groups have equal sums. Pairing positive and negative zeros makes the two neighbors equiprobable. Put $F_1=F_\eta(g),F_2=F_\eta(2g)$. The per-trial probabilities are
 $$
-P_{\rm correct}=(3+4F_1+F_2)/8,\quad
-P_{\rm each\ neighbor}=(1-F_1)/8,\quad
-P_{\rm opposite}=0,\quad P_{\rm reject}=(3-2F_1-F_2)/8 .
+P_{\mathrm{correct}}=(3+4F_1+F_2)/8,\quad
+P_{\text{each neighbor}}=(1-F_1)/8,\quad
+P_{\mathrm{opposite}}=0,\quad P_{\mathrm{reject}}=(3-2F_1-F_2)/8 .
 $$
 They sum to one. The correct and rejection probabilities meet their first positive prime corner at $g=(\log2)/2$, with derivative jumps $+\eta\log2/(4Z\sqrt2)$ and its negative. The neighboring labels first meet a positive corner at $\log2$. These gain locations use the full-spectrum explicit formula. A finite zero table gives smooth readings.
 
