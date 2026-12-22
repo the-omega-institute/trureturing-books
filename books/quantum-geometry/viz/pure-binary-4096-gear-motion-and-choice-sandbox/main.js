@@ -172,9 +172,9 @@ const mix = (a, b, f) => a.map((x, i) => x + (b[i] - x) * f);
 const circle = (r, z, n = 64) => seq(n).map(i => polar(r, tau * i / n, z));
 const cube = corners.map(i => bits(i).map(x => 2 * x - 1));
 const faces = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]];
-function positionHandle([x, y, depth]) {
+function positionHandle([x, y, depth], top, bottom) {
   // solid-core places the orthographic camera 50 units along the facing axis.
-  handle.hidden = !(Number.isFinite(depth) && depth < 50 && x >= 0 && x <= sc.W && y >= 0 && y <= sc.H);
+  handle.hidden = !(Number.isFinite(depth) && depth < 50 && x >= 0 && x <= sc.W && y >= top && y <= bottom);
   if (handle.hidden) return;
   handle.style.left = x + 'px';
   handle.style.top = y + 'px';
@@ -218,7 +218,7 @@ function layout(points) {
     const center = add(anchor,scale(front,4));
     sc.bead(center, { key:'rim', color:P.stage, glow:0, r:r+2 });
     sc.bead(add(center,scale(front,(r+2)*sc.lw/sc.unit)), { key:'selection', color:P.amber, glow:0, r });
-    positionHandle(sc.p(anchor));
+    positionHandle(sc.p(anchor), top, bottom);
   }
   return { at, bead, line, arrow, block, select };
 }

@@ -434,7 +434,8 @@ async function geometry(p, name) {
 async function projectedHandle(p, i) {
   const frames = await p.evaluate(() => {
     const scene = TRV.solids[0], {yaw,pitch} = scene.cam;
-    const stage = document.querySelector('#stage'), handle = document.querySelector('#stageHandle');
+    const canvas = document.querySelector('#stage canvas.solid-gl') || document.querySelector('#cv');
+    const css = getComputedStyle(canvas), handle = document.querySelector('#stageHandle');
     const input = document.querySelector('#tick'), samples = [];
     for (const zoom of [1,2.6,1]) {
       scene.view([yaw,pitch,zoom],0);
@@ -443,17 +444,18 @@ async function projectedHandle(p, i) {
         input.dispatchEvent(new Event('input', {bubbles:true}));
         paint.now();
         const {x,y} = scene.marks().find(m => m.key === 'selection');
-        const box = stage.getBoundingClientRect(), rect = handle.getBoundingClientRect();
-        const left = box.left + stage.clientLeft, top = box.top + stage.clientTop;
+        const {left,top,right,bottom} = canvas.getBoundingClientRect(), rect = handle.getBoundingClientRect();
+        const inCanvas = x >= left && x <= right && y >= top && y <= bottom;
+        const inside = inCanvas && y >= top + parseFloat(css.getPropertyValue('--inset-top')) &&
+          y <= bottom - parseFloat(css.getPropertyValue('--inset-bottom'));
         const finite = Number.isFinite(x) && Number.isFinite(y);
-        const inside = x >= left && x <= left+stage.clientWidth && y >= top && y <= top+stage.clientHeight;
         const visible = rect.width > 0 && rect.height > 0 && getComputedStyle(handle).visibility === 'visible';
         const gap = Math.hypot(rect.x+rect.width/2-x,rect.y+rect.height/2-y);
         const styleGap = Math.hypot(Number.parseFloat(handle.style.left) - (x-left),
           Number.parseFloat(handle.style.top) - (y-top));
         const actual = BINARY_GEAR_DEBUG.state.t;
-        samples.push({zoom:scene.cam.zoom,t:actual,x,y,inside,visible,gap,styleGap,
-          ok:finite && scene.cam.zoom === zoom && actual === t &&
+        samples.push({zoom:scene.cam.zoom,t:actual,x,y,inCanvas,inside,visible,gap,styleGap,
+          ok:finite && scene.cam.zoom === zoom && actual === t && handle.hidden === !inside &&
             (inside ? visible && gap < 2 && styleGap < .01 : !handle.getClientRects().length)});
       }
     }
@@ -468,12 +470,16 @@ async function projectedHandle(p, i) {
 async function handleBounds(p) {
   const result = await p.evaluate(() => {
     const h = document.querySelector('#stageHandle'), stage = document.querySelector('#stage');
-    const w = stage.clientWidth, height = stage.clientHeight;
+    const canvas = stage.querySelector('canvas.solid-gl') || stage.querySelector('#cv');
+    const w = canvas.clientWidth, height = canvas.clientHeight;
     const css = getComputedStyle(stage);
-    const edges = [[0,10],[w,10],[10,0],[10,height]];
-    const outside = [[-.1,10],[w+.1,10],[10,-.1],[10,height+.1],[NaN,10],[10,Infinity]];
+    const top = parseFloat(css.getPropertyValue('--inset-top'));
+    const bottom = height - parseFloat(css.getPropertyValue('--inset-bottom'));
+    const mid = (top + bottom) / 2;
+    const edges = [[0,mid],[w,mid],[10,top],[10,bottom]];
+    const outside = [[-.1,mid],[w+.1,mid],[10,top-.1],[10,bottom+.1],[NaN,mid],[10,Infinity]];
     function probe([x,y],depth = 0) {
-      positionHandle([x,y,depth]);
+      positionHandle([x,y,depth],top,bottom);
       return h.getClientRects().length ? [parseFloat(h.style.left),parseFloat(h.style.top)] : null;
     }
     try {
@@ -481,11 +487,11 @@ async function handleBounds(p) {
         overflow:[css.overflowX,css.overflowY],
         onEdge:edges.every(pt => probe(pt)?.every((n,j) => n === pt[j])),
         outside:outside.every(pt => probe(pt) === null),
-        depth:[49,50,51,NaN,-Infinity].map(z => Boolean(probe([10,10],z)))
+        depth:[49,50,51,NaN,-Infinity].map(z => Boolean(probe([10,mid],z)))
       };
     } finally { paint.now(); }
   });
-  eq('stage edges inclusive, camera plane exclusive',result,
+  eq('visible canvas edges inclusive, HUD bands and camera plane excluded',result,
     {overflow:['hidden','hidden'],onEdge:true,outside:true,depth:[true,false,false,false,false]});
 }
 
@@ -632,6 +638,11 @@ async function desktop(p) {
     }
     await apply(p,'#infoBtn');
     check('drawer opens '+lang,await p.locator('#drawer #close:focus').isVisible());
+    check('modal stays centered outside the lab '+lang,await p.locator('#drawer').evaluate(drawer => {
+      const box = drawer.querySelector('.sheet').getBoundingClientRect();
+      return drawer.matches(':modal') && !drawer.closest('.app.lab') &&
+        Math.abs(box.left + box.width/2 - innerWidth/2) < 1 && Math.abs(box.top + box.height/2 - innerHeight/2) < 1;
+    }));
     const scale = await p.innerText('#drawer .model');
     check('MODEL scale '+lang,['2^116 ≈ 8.31 × 10^34','1.34 m',lang === 'en' ? 'Planck' : '普朗克'].every(x => scale.includes(x)),scale);
     check('OPEN calibration '+lang,(await p.innerText('#drawer .open')).includes(lang === 'en' ? 'Physical unit calibration' : '物理单位定标'));
@@ -639,8 +650,9 @@ async function desktop(p) {
     await p.keyboard.press('Escape');
     check('drawer returns focus '+lang,await p.locator('#infoBtn:focus').isVisible());
   }
-  check('maximum zoom covers visible and off-stage anchors',
-    zoomed.some(f => f.inside && f.visible) && zoomed.some(f => !f.inside && !f.visible));
+  check('maximum zoom covers visible, HUD-clipped and off-canvas anchors',
+    zoomed.some(f => f.inside && f.visible) && zoomed.some(f => f.inCanvas && !f.inside && !f.visible) &&
+    zoomed.some(f => !f.inCanvas && !f.visible));
   await apply(p,card(0));
   const initial = await camera(p);
   for (const [key,axis] of [['a','yaw'],['d','yaw'],['w','pitch'],['s','pitch'],['+','zoom'],['-','zoom']]) {
