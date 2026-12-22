@@ -327,3 +327,40 @@ c_\ell-c=\frac{G(c)}{G'(c)}\frac{\delta}{\ell}+O(\ell^{-2}),\qquad
 \ell-NL(c_\ell)=\frac{L(c)e'(c)}{G'(c)}\delta+O(\ell^{-1}).
 $$
 The leftover time fits the two connectors at \(c_\ell\), and any remaining time is idle. Their gains cancel, so the centered cell has exactly the target gain and exactly zero net primitive increment. The mean mass satisfies \(N m(c_\ell)/\ell=e(c)m(c_\ell)/G(c_\ell)=M(e(c))+O(\ell^{-1})\), and the connectors contribute \(O(\ell^{-1})\). Thus \(M_\ell(e(c))-M(e(c))\) has sharp order \(\ell^{-1}\) at every interior gain rate.
+
+### Seven stations with the exact direct reading {#ou-rh-seven-station-fixed-endpoint}
+
+Assume RH and retain the same small-spacing scale $A_h=h\log(1/h)/(2M)$. On the seven-station grid the target overlaps satisfy $G_{ij}=1-A_h(j-i)+o(A_h)$ for $i<j$. Fix the direct overlap to $G_{06}$. The compactness and lifting argument for six stations applies with squared endpoint distance $6$. The leading maximum absolute log-overlap error is therefore $\Lambda_7 A_h$, where
+
+$$
+\Lambda_7=\min_{\substack{x_0=0,\ \|x_6\|^2=6\\x_i\in\mathbb R^3}}
+             \max_{0\le i<j\le6} \left|\|x_i-x_j\|^2-(j-i)\right|.
+$$
+
+Here $7/25<\Lambda_7\le t<79/250$, where $t$ is the unique root in $(0.3159635192,0.3159635193)$ of
+
+$$
+20t^6+60t^5-167t^4-576t^3-375t^2+54t+40=0.
+$$
+
+For the upper bound, let $w=2+t$, $e=\sqrt{3/2+t}$, $c=(1+t)/e$ and $a=(1-t)/(2c)$. Set $b=\sqrt{5/6-t-a^2}$ and $d=\sqrt{w-w^2/6-c^2}$, taking positive square roots. The root equation is equivalent to $b^2d^2=(1+5t)^2/36$, so $bd=(1+5t)/6$. Use the seven points
+
+$$
+0,\quad (a,-b,1/\sqrt6),\quad (c,-d,w/\sqrt6),\quad
+(e,0,3/\sqrt6),\quad (c,d,(6-w)/\sqrt6),\quad
+(a,b,5/\sqrt6),\quad (0,0,\sqrt6).
+$$
+
+The squared endpoint distance is $6$. Sixteen adjustable distances have signed error $\pm t$. The errors of the four remaining pairs are
+
+$$
+E_{13}=E_{35}=1-2ae,\qquad
+E_{15}=4b^2-\frac43,\qquad
+E_{24}=4d^2+\frac{(2-2t)^2}{6}-2 .
+$$
+
+They have absolute value strictly below $t$. The rational interval verifies the signs at both polynomial endpoints, the negative derivative, positivity of the radicands and the four strict error inequalities. For the unit-quaternion lift use imaginary vectors $\sqrt{(1-G_{06}^2)/6}\,x_i$ and positive real parts. This enforces the direct reading exactly and gives maximum log error $t A_h+o(A_h)$.
+
+For the lower bound, keep stations $(0,2,3,4,5,6)$ and put $W=\operatorname{diag}(2,1,1,1,1)$. At tolerance $7/25$, write their squared distances as the target plus $(7/25)E$, where the diagonal and direct endpoint errors vanish and each of the fourteen other entries lies in $[-1,1]$. As in the six-station argument, the increment Gram matrix is $K=W-(7/50)RER^{\mathsf T}$, with $R$ the forward difference. Intersect the error box with the necessary condition $q^{\mathsf T}Kq\ge0$ for $q=(-26,50,-64,50,-14)$. Its vertices are the retained box corners and the crossings of the cutting hyperplane with box edges. The additive exterior action on $\bigwedge^2\mathbb R^5$ is positive definite at all $15711$ retained corners and $4338$ crossings by exact symmetric Bareiss elimination after clearing denominators. It is affine in the error matrix, so it is positive definite throughout the intersection. A positive semidefinite increment Gram matrix of rank at most three would give zero as the sum of two eigenvalues. This excludes the tolerance $7/25$. Attainment of the Euclidean minimum makes the lower bound strict.
+
+The replay checks all 21 witness distances and the entire cut polytope. The bracket leaves the sharp seven-station coefficient open.
