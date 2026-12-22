@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fb2eb0d9be2a5a3a2ca1cc4bc8511252cf564190",
-  "pinned_at": "2026-12-22T03:16:56Z",
+  "commit": "d80471730b910cde4c4f2cbc90b763d2dd0ab59a",
+  "pinned_at": "2026-12-22T04:51:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21579,9 +21579,22 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives",
       "name": "CostTransport.CutoffEnvelope.envelope_strongConvexOn",
       "kind": "theorem",
-      "statement_id": "sha256:5a7b17d6832b02341a36d85d86f3206d73e01211546ad5442bfa7ab055d513bc",
+      "statement_id": "sha256:414720056a22e70931d0b721c60f78f37ceee1948062f0efd88cbc02aa931ec9",
       "line": 434,
       "signature": "theorem envelope_strongConvexOn {a z M B : ℝ} {F g : ℝ → ℝ} {C : FiniteMeasure ℝ} {I : Set ℝ} (hB : 0 ≤ B) (hM : 0 < M) (hF : ∀ t ∈ Icc a z, HasDerivAt F (g t) t) (hcurvature : ∀ x ∈ Icc a z, ∀ y ∈ Icc a z, x ≤ y → g x - g y ≤ M * (y - x)) (hC : ∀ᵐ t ∂(C : Measure ℝ), t ∈ Icc a z) (hI : Convex ℝ I) (hcontact : ∀ b ∈ I, ∃ x ∈ Icc a z, IsMaxOn (fun t => F t - b * t) (Icc a z) x ∧ g x = b) : StrongConvexOn I (min B (C.mass : ℝ) / M) (envelope (Icc a z) F C B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticUniform.quadratic_uniform_envelope": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticUniform",
+      "name": "CostTransport.CutoffEnvelope.quadratic_uniform_envelope",
+      "kind": "theorem",
+      "statement_id": "sha256:cc60c6d4136347f14d797d27ba44417b465ebba028854f616b17636884c95295",
+      "line": 391,
+      "signature": "theorem quadratic_uniform_envelope {κ : ℝ≥0} (hκ : 0 < (κ : ℝ)) {B b : ℝ} (hB : 0 ≤ B) : let m",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
