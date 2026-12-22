@@ -46,6 +46,10 @@ For every macro target $\mathbf{t} \in \mathbb{B}^3$ (`8` targets), $\mathbf{p}_
 | **`6 bits` (Transition Space $\mathbb{B}^6 = \mathbb{B}^3\times\mathbb{B}^3$)** | $2^6 = \mathbf{64} = 8 + 56$ | "Base 4" is merely `2` ordinary bits $(\mathbf{p}, \mathbf{n})$ in $\{00,01,10,11\}$ per axis | Two-frame transition pair: `8` frozen static frames $\Delta_8$ plus `56` jump arrows (`42` flips all axes) |
 | **`12 bits` (Nested Space $\mathbb{B}^{12} = \mathbb{B}^6\times\mathbb{B}^6$)** | $2^{12} = \mathbf{4096} = 8 \times 512$ | "Base 16" is merely a `4-bit` gate table per axis (`6+6` gear or `12` edge switches) | Self-nested switchbox folding `512 : 1` via $\Pi_{12\to 3}$ (`9` internal bits) into a parent `3-bit` voxel |
 
+::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" preset="pure-binary-3-6-12-to-3-closed-gear" height="500"}
+Fold 4096 states into eight corners: strip away multi-radix labels to step along the timeline across the 3-bit eight-corner snapshot, the 6-bit split into 8 static frames plus 56 jump arrows (including full-axis throat 42), and the 12-bit coupled switchbox (double-throat 2730), verifying uniform 512 : 1 XOR coarse-graining back into 8 macro corners with 9 folded internal bits across 116 dyadic tiling levels while toggling individual parent and child switches in the full laboratory (NUM / MODEL).
+:::
+
 ---
 
 ## 38.52.2 The $2^{116}$ Dyadic Tiling Bridge to Visible Space and Two Clock-Free Boolean Frustration Mechanisms for Endogenous Motion {#sec-ch38-52-2}
@@ -79,6 +83,10 @@ Consider next the epigraph's sharpest dynamical insight: **"We need not talk abo
    \end{aligned} \tag{38.52.6}
    $$
 
+::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" preset="freeze-attempt-zero-static-ring-oscillator" height="500"}
+Can a corner stay frozen? Test all eight static corners under one-sided throat inversion to confirm 0 / 8 static solutions (while all eight self-consistent points including 42 are active jump arrows), and trace the three-bit twisted ring across 0 / 8 fixed points as it partitions into the period-6 primary cycle (0 -> 1 -> 3 -> 7 -> 6 -> 4 -> 0) plus the period-2 alternating cycle (2 <-> 5) spanning 6 + 2 = 8 states (NUM / MODEL).
+:::
+
 2. **The `7 : 8` and `63 : 64` Coprime Fractal Gear Residue Sweep (`NUM` Arithmetic + `MODEL` Cascade Reading)**:
    Across nested scales, puncturing the `8`-corner binary cube $2^3 = 8$ or `64`-slot register $2^6 = 64$ at its wormhole throat leaves the `7`-cell `Chair7` body ($8 - 1 = 7$, [§29.14](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)) and the `63`-slot three-channel body ($64 - 1 = 63 = 3\times 21$, [§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)). Consecutive integers are strictly coprime (`NUM`):
 
@@ -87,6 +95,10 @@ Consider next the epigraph's sharpest dynamical insight: **"We need not talk abo
    $$
 
    Under step iteration $k = 1,2,3,4,5,6,7$, each turn advances the phase offset $(8k)\bmod 7$ by $+1 \bmod 7$, sweeping through all six nonzero residues $1,\dots,6$ before realigning to $0$ only every $7$ turns at $k = 7$ (`[1, 2, 3, 4, 5, 6, 0]`, `NUM`). Within the physical **`MODEL`** layer, we interpret this algebraic absence of static fixed points (`0 / 8` on $\operatorname{Fix}(\mathcal{L}) \cap \Delta_8$ and on $\operatorname{Fix}(\mathcal{R}_3)$) combined with the `1`-slot irreducible coprime differential shift ($8 - 7 = 1$, $64 - 63 = 1$) spilling across throat `42` into nested child gears as clock-free endogenous motion.
+
+::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" preset="coprime-7to8-and-63to64-remainder-cascade" height="500"}
+Follow the extra tooth: step the 7-slot punctured body against the 8-corner cube (coprime with least common multiple 56) along the timeline (and switch in the full laboratory to the 63-slot three-channel body against the 64-slot register with least common multiple 4032), watching the irreducible +1 remainder shift sweep through 1, 2, 3, 4, 5, 6 before realigning to 0 on turn 7 and cascading across throat 42 into nested scales (NUM / MODEL).
+:::
 
 ---
 
@@ -115,6 +127,10 @@ We now address the epigraph's deepest philosophical and computational question: 
 
    Under an unbalanced single-axis external push ($(2 + 1)\bmod 2 = 1$), shell Hamming parity outputs `0` for all three; at a 3-axis Hamming-parity balanced crossroads ($(2 + 2)\bmod 2 = 0$), macro variables underdetermine the outcome, and a `1-bit` difference anywhere across the $512^K$ internal configurations concealed in $K$ folded layers--whether in $u^{(1)}$ ($43\oplus 0\oplus 42 = 1$), $u^{(2)}$ ($42\oplus 1\oplus 42 = 1$), or any deeper shell $u^{(r)}$--amplifies through odd-weight throat constant `42` into opposite macro decisions (`0` [Left] vs. `1` [Right], `MODEL`)!
 
+::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" preset="deep-512k-bifurcation-choice-42-vs-43" height="500"}
+Flip one deep bit: hold the visible 3-bit shell fixed at (1, 0, 1) and step along the timeline across agents A, B, and C where B and C each differ from A by one folded memory bit at balanced crossroads (1, 0, 1) (while switching to unbalanced push (1, 0, 0) or toggling any single bit across 512, 262144, and 134217728 deep states at depths 1 to 3 in the full laboratory) to see zero-dead-bit parity amplification through odd-weight constant 42 split macro decisions into 0 (Left) versus 1 (Right) (NUM / MODEL).
+:::
+
 2. **`12-Bit` Homoiconic Self-Determination (Unity of Circuit, Data, and Self, `MODEL`)**:
    In Newtonian mechanics or a classical cellular automaton (`Rule 110`, [§38.49](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md)), an external rule table sits above the grid while cell bits are passive data pushed by laws they do not own. In $\mathbb{B}^{12}$'s `4 + 4 + 4` Boolean gate encoding ([§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md), [§38.51.2](ch38-s51-formula-42-bare-coproduct-code-matter-lock-and-bit42-staircase.md#sec-ch38-51-2)), **there is no separate rulebook outside the bits**: the subject's deep `12-bit` configuration *is itself* the active switching circuit, so being determined by that encoding literally means **being determined by who the subject itself is**.
 
@@ -132,6 +148,10 @@ We now address the epigraph's deepest philosophical and computational question: 
    $$
 
    When external observers remain silent ($d = \varnothing$), the subject executes its undisturbed inclination $c \in \mathbb{B}$; whenever a prediction $p \in \mathbb{B}$ is disclosed into the subject's causal cone, **for this counter-predictive negation policy $\mathcal{E}$**, $\mathcal{E}(c, p) = \neg p \neq p$ holds across **all `4 / 4` Boolean pairs** $(c, p) \in \mathbb{B}^2$ (`NUM`). Stated with exact scope: a cooperative policy returning $p$ would agree with $p$, whereas **the physical realizability of $\mathcal{E}$ inside the subject's causal cone rules out any single internal predictor whose forecast is disclosed into the agent's causal cone achieving universal accuracy across all deterministic agents**! This minimal `1-bit` diagonalization connects distinctly to Turing's halting diagonalization [Turing 1936], Popper's classical predictor self-interference [Popper 1950], MacKay's agent-relativity of disclosed predictions [MacKay 1960, 1967], Wolpert's physical inference-device impossibility results [Wolpert 2008], and Lloyd's real-time unpredictability of self-referential physical decision-makers [Lloyd 2012].
+
+::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" preset="counter-predictive-selfref-spoiler-shield" height="500"}
+Disclose the prediction: atop the 12-bit homoiconic unity of switching gates and self-configuration, step along the timeline through all four Boolean pairs of inclination and forecast delivered into the subject's causal cone (and switch to silent undisclosed observation preserving undisturbed inclination in the full laboratory), verifying 4 / 4 counter-predictive diagonal refutation of every disclosed forecast (NUM / MODEL).
+:::
 
 ---
 
@@ -189,3 +209,9 @@ Corresponding to verbatim proposition **[A209](appendix-a-s03-verbatim-ledger.md
 We have now stripped away every beyond-binary illusion around `4096`, reducing it to the **`3 -> 6 -> 12 -> 3-bit` pure-binary closed gear**: not half a bit steps outside `{0, 1}`, zero-static-point Boolean self-feedback and `7 : 8` coprime remainders establish the finite algebraic foundation for our clock-free endogenous-motion `MODEL`, and the $512^K$ internal configurations across $K$ folded layers, `12-bit` homoiconic unity of circuit and state, and counter-predictive negation policy $\mathcal{E}$ anchor deep-self structural autonomous choice inside deterministic encoding (`NUM` / `MODEL`).
 
 Once the entire microscopic substrate stands exposed as one `12-bit` pure-binary switchbox, however, an immediate single-tick dynamical question demands an explicit circuit law: **what is the exact time-reversible transition equation advancing those `12` bits from one tick to the next, how many degrees of freedom can change per tick, and which specific bits are locked by causal history, coupled to public boundaries, or privately owned by the observer?** In **[§38.53, *12-Bit Pure-Binary Second-Order Reversible Dynamics (Feistel Leapfrog Circuit), Single-Tick 3 + 3 + 6 Degree-of-Freedom Permission Locks, and the Three Physical Bills of Observer Gauge Self-Rewriting (MODEL)*](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)**, we lay bare that single-tick engine and its three conservation bills, paving the path through multi-observer coupling toward **[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)**, which formulates the unified three-focal-length `MODEL` of General Relativity, Quantum Mechanics, and the self-referential universe on this same `12-bit` switchbox!
+
+<a id="binary-gear-12-full-lab"></a>
+
+::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" height="620"}
+Complete Interactive Laboratory for the Pure-Binary 4096 Closed Gear, Endogenous Motion, and Deep-Self Choice (OMEGA//BINARY-GEAR-12): explore the 3-to-6-to-12-to-3-bit 512 : 1 closed gear, one-sided 0 / 8 zero-static feedback and 6 + 2 = 8 twisted-ring cycles, 7 : 8 and 63 : 64 coprime remainder cascades, multilayer 512-power crossroads bifurcation (42 versus 43), and 4 / 4 counter-predictive escape in one unified workspace (NUM / MODEL).
+:::

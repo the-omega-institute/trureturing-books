@@ -18980,6 +18980,76 @@
       "capture_lock": "links"
     },
     {
+      "id": "pure-binary-4096-gear-motion-and-choice-sandbox",
+      "code": "OMEGA//BINARY-GEAR-12",
+      "title": "二进制齿轮、运动与选择",
+      "title_en": "Binary gears, motion and choice",
+      "summary": "把 4096 态折回八个角。尝试冻结一个角，追踪每圈多出的一齿，再看深处的一位和一次公开的预测怎样改变选择。",
+      "summary_en": "Fold 4096 states into eight corners. Try to freeze a corner, trace the extra tooth on each turn and see how one deep bit or a disclosed prediction changes a choice.",
+      "path": "pure-binary-4096-gear-motion-and-choice-sandbox/",
+      "thumbnail": "pure-binary-4096-gear-motion-and-choice-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.52",
+      "presets": [
+        "pure-binary-3-6-12-to-3-closed-gear",
+        "freeze-attempt-zero-static-ring-oscillator",
+        "coprime-7to8-and-63to64-remainder-cascade",
+        "deep-512k-bifurcation-choice-42-vs-43",
+        "counter-predictive-selfref-spoiler-shield"
+      ],
+      "preset_titles": {
+        "pure-binary-3-6-12-to-3-closed-gear": {
+          "zh": "把 4096 态收回八个角",
+          "en": "Fold 4096 states into eight corners"
+        },
+        "freeze-attempt-zero-static-ring-oscillator": {
+          "zh": "能冻结一个角吗？",
+          "en": "Can a corner stay frozen?"
+        },
+        "coprime-7to8-and-63to64-remainder-cascade": {
+          "zh": "余下一格传到哪一层？",
+          "en": "Follow the extra tooth"
+        },
+        "deep-512k-bifurcation-choice-42-vs-43": {
+          "zh": "翻转深处的一位",
+          "en": "Flip one deep bit"
+        },
+        "counter-predictive-selfref-spoiler-shield": {
+          "zh": "把预测送进因果锥",
+          "en": "Disclose the prediction"
+        }
+      },
+      "tags": [
+        "粗粒化",
+        "扭环",
+        "互素齿轮",
+        "自指"
+      ],
+      "tags_en": [
+        "Coarse graining",
+        "Twisted ring",
+        "Coprime gears",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§38.52",
+          "label_en": "§38.52",
+          "href": "../zh/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html",
+          "href_en": "../en/ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.html"
+        },
+        {
+          "label": "A209",
+          "label_en": "A209",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox",
       "code": "OMEGA//FEISTEL-DOF-12",
       "title": "十二位可逆动力学与改写自由度",
