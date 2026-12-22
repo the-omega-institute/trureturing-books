@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "77b602d773f4326ece34c04e8cb9d43036a5cd99",
-  "pinned_at": "2026-12-22T08:13:56Z",
+  "commit": "9127fc3fb6fce7e305f5be3f2d7b069f7feb47ea",
+  "pinned_at": "2026-12-22T09:24:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21592,9 +21592,22 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary",
       "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary",
       "kind": "theorem",
-      "statement_id": "sha256:7af52a0f7d3424c6712086fdd141ba9d2b611c195ce50b38fad43d0bc77e72cb",
-      "line": 192,
+      "statement_id": "sha256:e1b44e981348b4099b37fc978c44a5d870d25a933ea0ab0f642c1b0fe1e45769",
+      "line": 359,
       "signature": "theorem quadratic_cutoff_boundary {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hpos : ∀ x ∈ Icc (-1 : ℝ) 1, 0 < f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary_nonnegative": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary_nonnegative",
+      "kind": "theorem",
+      "statement_id": "sha256:e1b44e981348b4099b37fc978c44a5d870d25a933ea0ab0f642c1b0fe1e45769",
+      "line": 313,
+      "signature": "theorem quadratic_cutoff_boundary_nonnegative {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hfr : 0 < f r) (hB : (C : Measure ℝ).real (Ioc r 1) = B) : let b",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21605,8 +21618,8 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticTwoTailCurvature",
       "name": "CostTransport.CutoffEnvelope.quadratic_two_tail_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:46667845b3e6627854503138a6ab60ec9a56c9e5e4ea4dc37bcfd58e963b9951",
-      "line": 301,
+      "statement_id": "sha256:78d3c326a764e3dd947ca73ce78f51bb9b9f3b4e652c058c2151d2c7cc698680",
+      "line": 315,
       "signature": "theorem quadratic_two_tail_curvature {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hpos : ∀ x ∈ Icc (-1 : ℝ) 1, 0 < f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {B b L R : ℝ} (hL : -1 < L) (hLR : L < R) (hR : R < 1) (hcenter : L + R = -b) (hB : (C : Measure ℝ).real (Ico (-1) L ∪ Ioc R 1) = B) : ∃ left right : ℝ → ℝ, left b = L ∧ right b = R ∧ (∀ᶠ z in 𝓝 b, -1 < left z ∧ left z < right z ∧ right z < 1 ∧ left z + right z = -z ∧ (C : Measure ℝ).real (Ico (-1) (left z) ∪ Ioc (right z) 1) = B) ∧ HasDerivAt (",
       "axioms": [
         "Classical.choice",
