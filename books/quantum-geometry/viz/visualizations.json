@@ -18502,6 +18502,144 @@
       "capture_lock": "links"
     },
     {
+      "id": "foveated-attention-choice-experience-observer-time-sandbox",
+      "code": "OMEGA//OBSERVER-IS-TIME",
+      "title": "观察者与时间",
+      "title_en": "The observer and time",
+      "summary": "把焦点对准一个格子，在静止的晶格上比较两条路径。改变观察窗，数一数还能分辨几次变化。",
+      "summary_en": "Focus on one cell and compare two paths on a fixed crystal. Change the window and count the differences you can still see.",
+      "path": "foveated-attention-choice-experience-observer-time-sandbox/",
+      "thumbnail": "foveated-attention-choice-experience-observer-time-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.57",
+      "presets": [
+        "foveated-63k-plus-1-unfolding-vs-uniform-64k",
+        "attention-mask-equals-choice-gate-mask-s-xor-42",
+        "stuttering-quotient-twin-paths-on-static-crystal",
+        "anatomy-of-42-pure-transition-verb-vs-static-nouns",
+        "observer-window-coemergence-on-24bit-klein-loop"
+      ],
+      "preset_titles": {
+        "foveated-63k-plus-1-unfolding-vs-uniform-64k": {
+          "zh": "只展开焦点",
+          "en": "Unfold the focus"
+        },
+        "attention-mask-equals-choice-gate-mask-s-xor-42": {
+          "zh": "注意与选择",
+          "en": "Attention and choice"
+        },
+        "stuttering-quotient-twin-paths-on-static-crystal": {
+          "zh": "同一终点，两种时长",
+          "en": "One end, two durations"
+        },
+        "anatomy-of-42-pure-transition-verb-vs-static-nouns": {
+          "zh": "42 的三条变轴",
+          "en": "Three changes in 42"
+        },
+        "observer-window-coemergence-on-24bit-klein-loop": {
+          "zh": "观察窗与时间",
+          "en": "The observer’s window"
+        }
+      },
+      "tags": [
+        "注意",
+        "选择",
+        "固有时",
+        "观察窗"
+      ],
+      "tags_en": [
+        "Attention",
+        "Choice",
+        "Proper time",
+        "Observer window"
+      ],
+      "theory": [
+        {
+          "label": "§38.57",
+          "label_en": "§38.57",
+          "href": "../zh/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html",
+          "href_en": "../en/ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.html"
+        },
+        {
+          "label": "A215",
+          "label_en": "A215",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox",
+      "code": "OMEGA//FOCAL-12BIT",
+      "title": "三个焦距下的十二位开关盒",
+      "title_en": "One 12-bit switchbox through three lenses",
+      "summary": "同一串十二位，分别读出像素负载、双跃迁路径在选定正负相位下的干涉与字自身的电路规则。",
+      "summary_en": "From one 12-bit word, read a pixel's 9-bit load and its own 3-gate circuit, and compare two jump arrows under chosen signed phases.",
+      "path": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/",
+      "thumbnail": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.19",
+      "presets": [
+        "focal1-gr-3bit-pixel-9bit-load-steering",
+        "focal2-qm-6bit-56arrows-interference-commutator",
+        "focal2b-macro-3bit-summary-idempotent-collapse",
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4",
+        "three-focal-lengths-pure-binary-synthesis-matrix"
+      ],
+      "preset_titles": {
+        "focal1-gr-3bit-pixel-9bit-load-steering": {
+          "zh": "波前为何转弯？",
+          "en": "Why does the front turn?"
+        },
+        "focal2-qm-6bit-56arrows-interference-commutator": {
+          "zh": "两条路径，一个终点",
+          "en": "Two paths, one endpoint"
+        },
+        "focal2b-macro-3bit-summary-idempotent-collapse": {
+          "zh": "快照留下什么？",
+          "en": "What survives a snapshot?"
+        },
+        "focal3-selfref-12bit-2730-6plus6-4plus4plus4": {
+          "zh": "字本身就是电路",
+          "en": "The word is the circuit"
+        },
+        "three-focal-lengths-pure-binary-synthesis-matrix": {
+          "zh": "三个焦距对读",
+          "en": "Compare three lenses"
+        }
+      },
+      "tags": [
+        "波前",
+        "干涉",
+        "自指"
+      ],
+      "tags_en": [
+        "Wavefront",
+        "Interference",
+        "Self-reference"
+      ],
+      "theory": [
+        {
+          "label": "§39.19",
+          "label_en": "§39.19",
+          "href": "../zh/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html",
+          "href_en": "../en/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html"
+        },
+        {
+          "label": "A210",
+          "label_en": "A210",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "stationary-42-horn-torus-eversion-transit-sandbox",
       "code": "OMEGA//EVERSION-42",
       "title": "不动的 42 与角环面翻转",
@@ -18842,6 +18980,76 @@
       "lean": []
     },
     {
+      "id": "layerless-timeless-finite-window-projection-sandbox",
+      "code": "OMEGA//FINITE-WINDOW-24",
+      "title": "有限窗口里的层与时间",
+      "title_en": "Layers and time in a finite window",
+      "summary": "四个壳层首尾相接，哪一层算底？在同一组八个状态上改变窗口、读出时钟，再把 24 位分给层深和时长。",
+      "summary_en": "Where does a four-shell loop begin? Each shift permutes eight states and preserves the ensemble. Widen the window to read a local clock, then divide 24 bits between depth and time.",
+      "path": "layerless-timeless-finite-window-projection-sandbox/",
+      "thumbnail": "layerless-timeless-finite-window-projection-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.56",
+      "presets": [
+        "inductive-floor-vs-coinductive-klein-ouroboros",
+        "finite-bitwidth-caliper-and-residual-floor",
+        "page-wootters-timeless-crystal-vs-window-time",
+        "fixed-24bit-layer-depth-vs-time-horizon-balance",
+        "scale-gauge-shift-and-custom-seed-orbit-inspector"
+      ],
+      "preset_titles": {
+        "inductive-floor-vs-coinductive-klein-ouroboros": {
+          "zh": "塔有底，环有吗？",
+          "en": "Where does the loop start?"
+        },
+        "finite-bitwidth-caliper-and-residual-floor": {
+          "zh": "窗口下还剩多少？",
+          "en": "What falls below the floor?"
+        },
+        "page-wootters-timeless-crystal-vs-window-time": {
+          "zh": "静止中读出八拍",
+          "en": "Eight beats from a still set"
+        },
+        "fixed-24bit-layer-depth-vs-time-horizon-balance": {
+          "zh": "层深与时长如何分配？",
+          "en": "Depth or time?"
+        },
+        "scale-gauge-shift-and-custom-seed-orbit-inspector": {
+          "zh": "换种子，查周期",
+          "en": "Trace a different seed"
+        }
+      },
+      "tags": [
+        "余归纳",
+        "克莱因翻转",
+        "关系时间",
+        "有限窗口"
+      ],
+      "tags_en": [
+        "Coinduction",
+        "Klein flip",
+        "Relational time",
+        "Finite window"
+      ],
+      "theory": [
+        {
+          "label": "§38.56",
+          "label_en": "§38.56",
+          "href": "../zh/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html",
+          "href_en": "../en/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.html"
+        },
+        {
+          "label": "A214",
+          "label_en": "A214",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "formula42-bare-coproduct-and-staircase-sandbox",
       "code": "OMEGA//FORMULA-42",
       "title": "42 的裸余积与进位阶梯",
@@ -19110,6 +19318,51 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox",
+      "code": "OMEGA//ENDOGENOUS-AI-42",
+      "title": "内生非浮点 AI 喉口 42 兰道尔学习",
+      "title_en": "Endogenous non-float AI throat 42 Landauer learning",
+      "summary": "检视 96 字节双层 6-LUT，比较冷环和全 1 环的学习轨迹。第 16 拍冷环 R₄₈ = 0x140CA，置位权重为 6（NUM）。参数静质量与兰道尔热耗散属于模型诠释（MODEL）。",
+      "summary_en": "Inspect a 96-byte two-layer 6-LUT and compare cold and all-ones rings. At tick 16 the cold ring stores R₄₈ = 0x140CA with Hamming weight 6 (NUM). Parameter rest mass and Landauer heat dissipation are model interpretations (MODEL).",
+      "path": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/",
+      "thumbnail": "endogenous-nonfloat-ai-throat42-landauer-learning-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.55",
+      "presets": [
+        "exogenous-float-vs-endogenous-throat42-rest-mass",
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76",
+        "subfractal-6lut-sequence-cortex-system1-vs-system2",
+        "thermal-death-radiation-bath-learning-blockade",
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector"
+      ],
+      "preset_titles": {
+        "exogenous-float-vs-endogenous-throat42-rest-mass": {"zh": "浮点外置与喉口参数静质量", "en": "Exogenous float vs throat rest mass"},
+        "sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76": {"zh": "十六拍可逆惊奇学习", "en": "Sixteen-tick reversible learning"},
+        "subfractal-6lut-sequence-cortex-system1-vs-system2": {"zh": "6-LUT 子喉口序列皮层", "en": "6-LUT subfractal cortex"},
+        "thermal-death-radiation-bath-learning-blockade": {"zh": "热寂辐射浴学习封锁", "en": "Thermal-death learning blockade"},
+        "nonfloat-lgn-6lut-ternary-isomorphism-inspector": {"zh": "非浮点三值同构检视", "en": "Non-float ternary isomorphism"}
+      },
+      "tags": ["非浮点", "主动推断", "兰道尔热", "6-LUT"],
+      "tags_en": ["Non-float", "Active inference", "Landauer heat", "6-LUT"],
+      "theory": [
+        {
+          "label": "§38.55",
+          "label_en": "§38.55",
+          "href": "../zh/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html",
+          "href_en": "../en/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html"
+        },
+        {
+          "label": "A213",
+          "label_en": "A213",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
     },
     {
       "id": "punctured-3x21-wormhole42-polar-duality-sandbox",

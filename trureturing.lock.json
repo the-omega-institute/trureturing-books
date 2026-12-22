@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5d000c2f252dd0c756cd22f1b64b17569282ba0c",
-  "pinned_at": "2026-12-21T04:30:36Z",
+  "commit": "5c2b939a3dd809a8bdc6d1240ea68f5c6041d245",
+  "pinned_at": "2026-12-21T19:28:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11024,6 +11024,45 @@
       "statement_id": "sha256:75abc9a6c2f60b626ffc5ddbf3d19ef46893a21a9e0d36972d2d30bae00af356",
       "line": 66,
       "signature": "theorem pext_pdep (byte : BitVec 8) : pext (pdep byte) = byte",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.address_round_trips",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 118,
+      "signature": "theorem address_round_trips (i : Fin 42) (x : Address) : let encode",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.gate_round_trips": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.gate_round_trips",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 137,
+      "signature": "theorem gate_round_trips (c : Cell) (g : Gate) : let toGate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase": {
+      "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
+      "name": "Formula42Address.prefix_staircase",
+      "kind": "theorem",
+      "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
+      "line": 251,
+      "signature": "theorem prefix_staircase : let place",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -22118,6 +22157,19 @@
       "statement_id": "sha256:30bb4cc314f3515f46697a05316c8a8539475cabf183b79871edaf2e0578cc86",
       "line": 192,
       "signature": "theorem visible_count (v : ι → K) : Nat.card {axis // visible v axis} = Nat.card {i // v i ≠ 0}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProjectionRange/SightProjectionOperators.SightProjectionOperators.sightline_split": {
+      "module": "D5/S3/Geometry/ProjectionRange/SightProjectionOperators",
+      "name": "SightProjectionOperators.sightline_split",
+      "kind": "theorem",
+      "statement_id": "sha256:7688a9043fe95ffd490295c9652c3d8bd928a6fe1d9dbcc9e1c00b8d61ae2070",
+      "line": 126,
+      "signature": "theorem sightline_split (v : ι → K) : let L",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -50015,7 +50067,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 104,
-      "signature": "theorem pinching_discarded_coherence_mass (rho : QubitMatrix) : hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho) = Complex.normSq (rho 0 1) + Complex.normSq (rho 1 0)"
+      "signature": "theorem pinching_discarded_coherence_mass (rho : QubitMatrix) : hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho) = Complex.normSq (rho 0 1) + Complex.normSq (rho 1 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_orthogonal": {
       "module": "D5/S3/QuantumChannels/PinchingProjection",
@@ -50023,7 +50080,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 48,
-      "signature": "theorem pinching_hilbert_schmidt_orthogonal (rho : QubitMatrix) : hilbertSchmidtInner (pinching rho) (rho - pinching rho) = 0"
+      "signature": "theorem pinching_hilbert_schmidt_orthogonal (rho : QubitMatrix) : hilbertSchmidtInner (pinching rho) (rho - pinching rho) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean": {
       "module": "D5/S3/QuantumChannels/PinchingProjection",
@@ -50031,7 +50093,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89589cffec4065508d46b324a472f9464b0c1bf461d0ce87567073df22ff6147",
       "line": 68,
-      "signature": "theorem pinching_hilbert_schmidt_pythagorean (rho : QubitMatrix) : hilbertSchmidtInner rho rho = hilbertSchmidtInner (pinching rho) (pinching rho) + hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho)"
+      "signature": "theorem pinching_hilbert_schmidt_pythagorean (rho : QubitMatrix) : hilbertSchmidtInner rho rho = hilbertSchmidtInner (pinching rho) (pinching rho) + hilbertSchmidtInner (rho - pinching rho) (rho - pinching rho)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredContraction.cyclic_future_kernel_eq_bot": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredContraction",
