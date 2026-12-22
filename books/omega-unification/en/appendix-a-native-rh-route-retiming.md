@@ -537,7 +537,7 @@ In the adapted frame the endpoint direction tends to $(1/2,1/\sqrt2,1/2)$. The f
 
 Consequently the exact heights cannot be preserved by changing the two interior waypoints, even when all three acute clock parts may change. The sharp infimum of the maximum change of the two interior heights is
 $$
-\min\{\max(h_1,h_2),\ \max(h_1,H-h_2),\ \max(L-h_1,H-h_2)}.
+\min\{\max(h_1,h_2),\ \max(h_1,H-h_2),\ \max(L-h_1,H-h_2)\}.
 $$
 This follows by taking the distance to the closures of the three possible height sets. The middle term gives the infimum on the comparable schedule. The infimum on the thin schedule is asymptotic to $H/2$. For the explicit common profile formed from the two terminal Schur columns, the comparable answer is asymptotic to $H/4$. The Euclidean distance between normals and their spherical angle both bound the absolute height difference from below. Hence keeping the two right joins and the complete clock imposes a waypoint displacement of order at least $\sqrt e$ if the original height requirement is relaxed. A displacement of order $\sqrt e$ is possible by using either of the three constructions, since every station of either route is within $3\arccos c$ of the common start.
 
