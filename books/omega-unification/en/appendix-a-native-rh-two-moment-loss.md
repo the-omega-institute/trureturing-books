@@ -231,6 +231,28 @@ The formulas concern the measure relaxation on a compact carrier. A zero cap or 
 
 For $K=\{0,1\}$, $F=0$, $C=\delta_0+\delta_1$, and $B=1$, the fixed-slope objective is $H(b)=|b|$. At $b=0$ every pair attains the corrected maximum. Moving one unit from one endpoint to the other gives the two extreme moment differences $-1$ and $1$. The ordinary left and right derivatives at zero are $-1$ and $1$. At nonzero slope the sole optimal moment difference is $1$ for $b<0$ and $-1$ for $b>0$.
 
+## Curvature of the fixed-slope optimum
+
+When the carrier is an interval $K=[a,z]$, the slopes of the active affine payoffs can be supplemented by a quantitative bound on how fast the envelope bends. Let $F$ be differentiable at every point of $K$ and suppose that for some $M>0$,
+$$
+F'(x)-F'(y)\le M(y-x)\qquad(a\le x\le y\le z).
+$$
+This follows from an $M$-Lipschitz derivative. Let $I$ be a convex set of slopes. For each $b\in I$, require at least one maximizer $x$ of $F(t)-bt$ on $K$ with $F'(x)=b$. An interior maximizer satisfies this condition, and an endpoint qualifies when its derivative also equals $b$. Write $m=\min(B,C(K))$ for the effective common mass. For $b,c\in I$ and $0\le\lambda\le1$,
+$$
+H((1-\lambda)b+\lambda c)\le
+(1-\lambda)H(b)+\lambda H(c)
+-\frac{m}{2M}\lambda(1-\lambda)(c-b)^2.
+$$
+[Lean strong convexity theorem](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/Derivatives.envelope_strongConvexOn)
+
+Pad a pair attaining $H(b)$ to mass $m$ and concentrate its addition at the chosen $x$. For a stationary maximizing coordinate $y$ at $c$, the two payoff comparisons give $(c-b)(x-y)\ge0$. The ordered derivative bound and the equalities $F'(x)=b$ and $F'(y)=c$ place $u=x-(c-b)/M$ between $x$ and $y$. Convexity of $F(t)+Mt^2/2$ gives the tangent bound
+$$
+F(u)\ge F(x)+b(u-x)-\frac{M}{2}(u-x)^2.
+$$
+Moving the addition to $u$ and keeping the same removal yields a feasible payoff at $c$. If the removal has moment $s$, this payoff is at least $H(b)+(s-mx)(c-b)+m(c-b)^2/(2M)$. Subtracting $mb^2/(2M)$ from the envelope therefore leaves a function with an affine lower support at each slope in $I$. Averaging the support at the interpolated slope gives the displayed inequality. The argument allows ties and changes in the optimizing removal. The stationary-contact condition keeps the trial coordinate in the constrained carrier. For the relation between a Lipschitz gradient and strong convexity of the Fenchel conjugate of an unconstrained convex function, see [Zhou, Theorem 1(ii)](https://arxiv.org/abs/1803.06573).
+
+For $K=[-1,1]$, $F(t)=-t^2$, $C=\delta_0$ and $B=1$, the modulus is $m/M=1/2$. For $|b|\le2$, the maximizing coordinate is $-b/2$ and $H(b)=b^2/4$, so the inequality attains equality. For $b\ge2$, the maximizing coordinate is $-1$ and $H(b)=b-1$. A slope interval of positive length in this exterior region has zero curvature.
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
