@@ -226,7 +226,7 @@ $$
 
 记正向收缩为 $X_F$。偶数步的物理面算符词为 $A_m T_a A_{m-1}\cdots T_a A_0$，每面一项。奇数步再在左边作用 $Q_a$，最后的插入在其后。$m=0$ 时 $Q_a$ 之前只有 $A_0$。
 
-每半圆含正热时间，故这些映射均为 Hilbert–Schmidt 类。含热传播的段经有限多项式收缩后在紧链空间上有有界矩阵核，纯乘子段与面算符则有界。一般有界面算符无需逐点核。两侧用 $P\mathbf1_{[0,L]}(K)$ 压缩后令 $L\to\infty$。所得光滑有限秩核连同伴随在物理空间强收敛且一致有界。用有限秩逼近 Hilbert–Schmidt 因子可知左右相乘均按 Hilbert–Schmidt 范数收敛。这就包括整个偶代数$\mathcal B(\mathcal H_{\rm phys,+})\oplus\mathcal B(\mathcal H_{\rm phys,-})$，它保持两个宇称子空间，也容纳电场观测量。
+每半圆含正热时间，故这些映射均为 Hilbert–Schmidt 类。含热传播的段经有限多项式收缩后在紧链空间上有有界矩阵核，纯乘子段与面算符则有界。一般有界面算符无需逐点核。两侧用 $P\mathbf1_{[0,L]}(K)$ 压缩后令 $L\to\infty$。所得光滑有限秩核连同伴随在物理空间强收敛且一致有界。用有限秩逼近 Hilbert–Schmidt 因子可知左右相乘均按 Hilbert–Schmidt 范数收敛。这就包括整个偶代数$\mathcal B(\mathcal H_{\mathrm{phys},+})\oplus\mathcal B(\mathcal H_{\mathrm{phys},-})$，它保持两个宇称子空间，也容纳电场观测量。
 
 作反射 $j\mapsto-j$，保持空间定向，令 $v_j$ 对应 $v_{-j-1}^{-1}$，半链也相应交换。在反射后的自变量上共轭系数，交换 $\psi_i$ 与 $\bar\psi_i$，面算符取伴随，反线性地颠倒所有乘积。此反对合 $\Theta$ 将 $b_I p_{J'}$ 送到两端交换的 $b_{J'}p_I$，保持 $\psi_i\bar\psi_i$、加权收缩与 Haar 积分。反向热核自变量共轭于原逆元，且 $S(v)^\dagger=S(v^{-1})$。故反射开词收缩为 $X_F^\dagger$。把反转的 $r$ 个奇生成元排回原序付出 $(-1)^{r(r-1)/2}$，交换两个奇块付出负号，次数为 $d$ 的齐次算符越过 $J^\sigma$ 付出 $(-1)^{\sigma d}$。
 

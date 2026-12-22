@@ -86,12 +86,12 @@ $$
 
 改回 $s$ 变量后，把整条右竖线移回 $\Re s=3/2$。移动时全部 ζ 参数的实部都大于一。配对的 Mellin 积分为
 $$
- {\cal A}(u)=2\sum_m\frac{a_m}{\sqrt{x_m}}\sum_n
+ \mathcal{A}(u)=2\sum_m\frac{a_m}{\sqrt{x_m}}\sum_n
  K(T\log(n/x_m))\sum_{d\mid n}\mu(d)\cos(u\log(d^2/n)).
 $$
-差 $P_{\rm clip}-{\cal A}$ 在移位条带上为偶全纯函数，在零点取值为零。此时闭合积分的被积函数 $2\Phi$ 为整函数，而 Dirichlet 侧只在 $n=1$ 处有支撑，大 $T$ 时位于紧窗之外。在零点附近施用 Cauchy 估计，其余区间使用一致误差界，得到
+差 $P_{\mathrm{clip}}-\mathcal{A}$ 在移位条带上为偶全纯函数，在零点取值为零。此时闭合积分的被积函数 $2\Phi$ 为整函数，而 Dirichlet 侧只在 $n=1$ 处有支撑，大 $T$ 时位于紧窗之外。在零点附近施用 Cauchy 估计，其余区间使用一致误差界，得到
 $$
- P_{\rm clip}(u)={\cal A}(u)+O_{N,U_*,\beta}(u^2T^{-N}\sum_m|a_m|)
+ P_{\mathrm{clip}}(u)=\mathcal{A}(u)+O_{N,U_*,\beta}(u^2T^{-N}\sum_m|a_m|)
  \qquad (|u|\le U_*).
 $$
 该误差乘 $du/u^2$ 后可积分至零。同一固定移位范围也覆盖使用卷积截断的高中心。
@@ -157,7 +157,7 @@ $$
 
 对偶数个不同素因子的平方自由乘积，记各素因子对数为 $\ell_i$，任取一对 $a,b$。固定其余因子的符号，记其带符号对数和为 $H$、符号积为 $\epsilon_*$。完整尖锐中点权为
 $$
- C_{\sqrt n}(n)=-\frac12\sum_{\rm 补集}\epsilon_*
+ C_{\sqrt n}(n)=-\frac12\sum_{\text{补集}}\epsilon_*
        \left|[-a,a]\cap[-H-b,-H+b]\right|.
 $$
 事实上，系数为遍历约数的 $|\log(d^2/n)|$ 带符号和乘 $-1/4$。固定补集符号后，对 $|H|$ 作宽为 $2a,2b$ 的二重中心差分，等于区间交长的两倍。对分布二阶导数 $2\delta_0$ 积分即可。若尖锐系数非零，每一对素因子都必须允许 $R=n/(p_ip_j)$ 有约数 $d$ 满足 $|\log(d^2/R)|<a+b$。固定一对时，交长至多为 $(a+b-|H|)_+$。
@@ -540,7 +540,7 @@ $$
 使用长因子转移中的系数 $h_{mp}=c_\eta(\log p,\log(x_m/p))/\log(x_m/p)$。如前所述，实际截断乘子的总变差有界，故 $|c_\eta(a,b)|\ll a$，从而 $|h_{mp}|\ll(\log p)/L$。在核的支撑上把中点系数替换成 $h_{mp}\log q$，使用已有的 $O_N(L^{-N})$ 误差。对每个绝对二进长素数区间 $[Q,2Q)$，置
 $$
  F_Q(t)=\sum_m \frac{a_m}{\sqrt{x_m}}\sum_{p\in\mathcal P_m(Q)}h_{mp}e^{it\log(x_m/p)},\qquad
- G_Q(t)=\sum_{Q\le q<2Q\atop q\ {\rm prime}}(\log q)q^{-it},
+ G_Q(t)=\sum_{\substack{Q\le q<2Q\\ q\ \mathrm{prime}}}(\log q)q^{-it},
 $$
 其中 $\mathcal P_m(Q)$ 为所选集合与 $[x_m e^{-A/T}/(2Q),x_m e^{A/T}/Q]$ 的交集。在上述误差内，算术包为 $T^{-1}\sum_Q\int w(t/T)F_Q(t)G_Q(t)\,dt$。
 

@@ -165,7 +165,7 @@ $$
 $$
 三个坐标探针中至少两个满足 $b_n>0$。因为 $b_i^2+b_j^2+b_k^2=16c^2$，三者中 $b_n^2$ 的最大值至少为 $16c^2/3$。选择一个 $b_n>0$、能够分辨该切向变化的探针，加入精确以折叠为中心的投影矩阵报告，Frobenius 误差预算同取 $\delta$。此时每个相容状态都满足 $|\Delta|\le(\delta/b_n)(1+o(1))$。反之对充分小的 $\delta$，参数 $\Delta=\pm(\delta/b_n)(1-\sqrt\delta)$ 均相容，因为其投影误差为 $\delta-\delta^{3/2}+O(\delta^2)$，重叠误差为 $O(\delta^2)$。因此新的直径满足
 $$
-\operatorname{diam}_{\rm overlap+line}(\delta)\sim\frac{2c}{b_n}\delta.
+\operatorname{diam}_{\mathrm{overlap}+\mathrm{line}}(\delta)\sim\frac{2c}{b_n}\delta.
 $$
 在平衡折叠处，已建立的 $r=-yz$ 切向量的平方范数为 $99/7$，相对虚部方向为 $(-5\sqrt7/7,2-3\sqrt7/7,2+3\sqrt7/7)$。局部制备参数的正则变换对 $c,b_n$ 施加相同尺度因子，故经校准的 $j$ 探针给出精确直径系数 $2c/b_j=\sqrt{99/[2(62+12\sqrt7)]}$。两个直径结论均针对带折叠中心报告的指定局部固定赔率比族。
 
@@ -194,8 +194,8 @@ $$
 
 因此在该模型中，固定赔率比的物理折叠具有锐利局部不确定性渐近式
 $$
-\operatorname{diam}_{\rm overlap}(\delta(h))\sim \frac{2c}{\sqrt a}\sqrt{\frac{\mu_1}{2M}}\sqrt{h\log(1/h)},\qquad
-\operatorname{diam}_{\rm overlap+line}(\delta(h))\sim\frac{c\mu_1}{M b_n}\,h\log(1/h).
+\operatorname{diam}_{\mathrm{overlap}}(\delta(h))\sim \frac{2c}{\sqrt a}\sqrt{\frac{\mu_1}{2M}}\sqrt{h\log(1/h)},\qquad
+\operatorname{diam}_{\mathrm{overlap}+\mathrm{line}}(\delta(h))\sim\frac{c\mu_1}{M b_n}\,h\log(1/h).
 $$
 对于带 $j$ 探针的平衡例，两个领先系数分别是 $\sqrt{77}\sqrt{\mu_1/(2M)}/7$ 与 $\sqrt{99/[2(62+12\sqrt7)]}\,\mu_1/(2M)$。这些量确定了同一经校准谱平滑下从折叠投影到横截几何观测时的局部不确定性指数变化。导入的 RH 谱公式和独立系数测试探测器的校准是算术应用前提。几何直径结论仅依赖物理折叠与投影矩阵模型，其成立独立于 RH。精确系数恒等式由 `native-global-rh-fold-noise-calibration.py` 检查并经独立成功复演。
 

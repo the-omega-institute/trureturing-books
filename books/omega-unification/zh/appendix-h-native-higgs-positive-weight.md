@@ -459,13 +459,13 @@ $\beta=0$ 或 $\alpha=0$ 不在定义内。若把所有零次幂都取一，就�
 **增加了哪些选择。** MODEL。引文 3 第 1–3 条在极小圆弧单纯复形 $\mathcal K$ 上以共同钟 $\nu_0=c_{\rm light}/\ell_P$ 比较水平联络、垂直希格斯折叠和铰链角亏，给出符号振荡泛函
 
 $$
- \mathcal Z_{\rm AF\text{-}GUT}=
+ \mathcal Z_{\text{AF-GUT}}=
  \sum_{\{\Delta\mathcal T_\epsilon,U_\ell,\Phi_H,\psi\}}
  \exp i\left(
- \Phi_{\rm arc\text{-}gauge}[U_\ell]
- +\Phi_{\rm Higgs\text{-}Zitter}[U_\ell,\Phi_H,\psi]
+ \Phi_{\text{arc-gauge}}[U_\ell]
+ +\Phi_{\text{Higgs-Zitter}}[U_\ell,\Phi_H,\psi]
  +\frac1{8\pi}\sum_{h\in\mathcal K^{(1)}} N_h\delta_h(\Delta\mathcal T_\epsilon)\right).
- \tag{26}
+ \qquad\text{(26)}
 $$
 
 这里 $\delta_h=2\pi-\sum_{s\ni h}\theta_s$ 是 Regge 角亏。按引文 5 H.6.1，乘积覆盖群以圆周荷 $6Y$ 通过 $(A_3,A_2,z)\mapsto(z^{-2}A_3,z^3 A_2)$ 作用在本文的有效群上，$A_j\in SU(j)$、$|z|=1$。对 $(A,B)\in G$ 取 $z^6=\det B$ 给出满射，核为 $(z^2I_3,z^{-3}I_2,z)$，$z^6=1$。这只说明场上的有效作用。式 (8) 采用了第 4 条的整代迹读法，另选周期欧氏格、每个坐标方格一次、最近邻单位柱差、式 (7) 的形状与硬零、两个截断、裸刚度及逆温度。半径外给，所有方向相位保留。规范不变性本身允许各不可约块不同的权重，不能推出这个普适读法。这里没有从式 (26) 作 Wick 旋转，也没有指定物理的联合权重。

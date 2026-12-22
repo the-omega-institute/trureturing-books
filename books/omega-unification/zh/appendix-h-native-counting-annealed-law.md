@@ -683,12 +683,12 @@ $$
 
 $$
 \begin{aligned}
-\mathcal Z_{\rm AF\text{-}GUT}
+\mathcal Z_{\text{AF-GUT}}
  &=\sum_{\{\Delta\mathcal T_\epsilon,U_\ell,\Phi_H,\psi\}}
-       \exp(i\Phi_{\rm tot}),\\
-\Phi_{\rm tot}
- &=\Phi_{\rm arc\text{-}gauge}[U_\ell]
-   +\Phi_{\rm Higgs\text{-}Zitter}[U_\ell,\Phi_H,\psi]\\
+       \exp(i\Phi_{\mathrm{tot}}),\\
+\Phi_{\mathrm{tot}}
+ &=\Phi_{\text{arc-gauge}}[U_\ell]
+   +\Phi_{\text{Higgs-Zitter}}[U_\ell,\Phi_H,\psi]\\
  &\quad+\frac1{8\pi}\sum_h N_h\delta_h(\Delta\mathcal T_\epsilon).
 \end{aligned}
 $$
