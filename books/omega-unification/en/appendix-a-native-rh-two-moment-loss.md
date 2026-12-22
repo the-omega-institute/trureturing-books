@@ -357,6 +357,29 @@ At either inward-moving cutoff the density is asymptotic to $p_i A_i^{1/p_i} m^{
 
 For the square density at $r=0$, the leading curvature excess is $\varepsilon^2$. For the tied-exponent density $(1+x)|x|$, it is $\varepsilon/4$.
 
+### Oscillating curvature with stable primitive rates
+
+The primitive rates control the integrated correction. To see what they determine about pointwise curvature, set $d(x)=\min(|x+1|,|x|)$ on $[-1,1]$ and take
+$$
+f(x)=d(x)\bigl(1+\tfrac12\sin(1/d(x))\bigr),
+$$
+with value zero at $d(x)=0$. This continuous nonnegative cap has $r=0$ and fixed budget $B=C((0,1])$. Both incoming density profiles equal $t(1+\tfrac12\sin(1/t))$ for $0<t\le 1/2$. Differentiating $t^3\cos(1/t)$ gives $\left|\int_0^u t\sin(1/t)\,dt\right|\le 4u^3$. Both primitives divided by $t^2$ therefore tend to $1/2$.
+
+For $0<\varepsilon<1$, the two cutoffs at slope $1-\varepsilon$ are $-1+\varepsilon/2$ and $\varepsilon/2$. Translation by one identifies the transferred masses and makes the upper-minus-lower transferred first moment equal to their common mass. The fixed-upper-tail quadratic is still $Q$ from above, with $b_*=1$. The derivative of $H(1-\varepsilon)-Q(1-\varepsilon)$ with respect to $\varepsilon$ equals the common mass, whose leading term is $\varepsilon^2/8$. Integrating gives
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{H(1-\varepsilon)-Q(1-\varepsilon)}{\varepsilon^3}
+=\frac1{24}.
+$$
+The curvature law evaluates the density at the moving cutoffs. In this cap it gives
+$$
+\frac{H''(1-\varepsilon)-B/2}{\varepsilon}
+=\frac14\bigl(1+\tfrac12\sin(2/\varepsilon)\bigr).
+$$
+The sequences $2/(\pi/2+2\pi n)$ and $2/(3\pi/2+2\pi n)$ give subsequential limits $3/8$ and $1/8$. The ordinary second derivative exists throughout this two-tail interval and tends to $B/2$. The normalized curvature correction has no one-sided limit at the cutoff.
+
+[Lean theorem for the oscillatory cap](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffOscillatoryCurvature.quadratic_cutoff_primitive_rates_allow_oscillatory_curvature)
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
