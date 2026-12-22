@@ -18572,6 +18572,76 @@
       "lean": []
     },
     {
+      "id": "omnipresent-light-wave-time-indras-net-sandbox",
+      "code": "OMEGA//INDRA-LIGHT-64",
+      "title": "光、波、时间与因陀罗网",
+      "title_en": "Light, waves, time and Indra’s net",
+      "summary": "翻转一位，追踪十五拍的波。比较光线和腔中时钟，再把 64 个节点逐一移到中心。",
+      "summary_en": "Flip one bit and trace fifteen ticks. Compare a ray with a cavity clock, then move any of 64 nodes to the center.",
+      "path": "omnipresent-light-wave-time-indras-net-sandbox/",
+      "thumbnail": "omnipresent-light-wave-time-indras-net-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 39,
+      "section": "39.20",
+      "presets": [
+        "darkness-frustration-and-first-bit-15tick-chiral-wave",
+        "minimal-arc-90deg-transverse-eb-poynting-wave",
+        "null-cone-light-vs-cavity-folded-standing-wave-clock",
+        "homoiconic-0xaaa-2730-wave-is-gate-self-cause",
+        "indras-net-64node-everywhere-center-42-recentering"
+      ],
+      "preset_titles": {
+        "darkness-frustration-and-first-bit-15tick-chiral-wave": {
+          "zh": "一位点亮十五拍",
+          "en": "One bit, fifteen ticks"
+        },
+        "minimal-arc-90deg-transverse-eb-poynting-wave": {
+          "zh": "横波的四分之一转",
+          "en": "A quarter turn"
+        },
+        "null-cone-light-vs-cavity-folded-standing-wave-clock": {
+          "zh": "光线与腔中时钟",
+          "en": "Ray and cavity clock"
+        },
+        "homoiconic-0xaaa-2730-wave-is-gate-self-cause": {
+          "zh": "同一字的两种切法",
+          "en": "Two readings of 0xAAA"
+        },
+        "indras-net-64node-everywhere-center-42-recentering": {
+          "zh": "因陀罗网的中心",
+          "en": "The center of Indra’s net"
+        }
+      },
+      "tags": [
+        "手征波",
+        "横波",
+        "固有时",
+        "因陀罗网"
+      ],
+      "tags_en": [
+        "Chiral wave",
+        "Transverse wave",
+        "Proper time",
+        "Indra’s net"
+      ],
+      "theory": [
+        {
+          "label": "§39.20",
+          "label_en": "§39.20",
+          "href": "../zh/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html",
+          "href_en": "../en/ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.html"
+        },
+        {
+          "label": "A216",
+          "label_en": "A216",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "pure-binary-three-focal-lengths-gr-qm-selfref-sandbox",
       "code": "OMEGA//FOCAL-12BIT",
       "title": "三个焦距下的十二位开关盒",
@@ -18908,6 +18978,78 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox",
+      "code": "OMEGA//FEISTEL-DOF-12",
+      "title": "十二位可逆动力学与改写自由度",
+      "title_en": "Twelve-bit reversible dynamics and the freedom to rewrite",
+      "summary": "锁定过去的三位，改变内部六位。穷举第二拍的八个方向，比较可逆改写与擦除，再看改写预算如何限制刷新次数。",
+      "summary_en": "Lock the three past bits and rewrite the six inner bits. Count the eight outcomes on tick two, compare a permutation with erasure and see how the rewrite budget limits refreshes.",
+      "path": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox/",
+      "thumbnail": "pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-21",
+      "chapter": 38,
+      "section": "38.53",
+      "presets": [
+        "three-tier-3plus3plus6-dof-permission-locks",
+        "feistel-leapfrog-4096-bijection-and-four-gates",
+        "gauge-invisibility-tick1-and-8way-fanout-tick2",
+        "landauer-bijection-vs-irreversible-erasure-heat",
+        "bandwidth-proper-time-tax-and-causal-accountability"
+      ],
+      "preset_titles": {
+        "three-tier-3plus3plus6-dof-permission-locks": {
+          "zh": "三层写入权限",
+          "en": "Who can write each bit?"
+        },
+        "feistel-leapfrog-4096-bijection-and-four-gates": {
+          "zh": "四种门与可逆跳步",
+          "en": "Reverse the four gates"
+        },
+        "gauge-invisibility-tick1-and-8way-fanout-tick2": {
+          "zh": "第二拍的八个方向",
+          "en": "Eight ways out on tick two"
+        },
+        "landauer-bijection-vs-irreversible-erasure-heat": {
+          "zh": "擦掉一位的代价",
+          "en": "The cost of erasing a bit"
+        },
+        "bandwidth-proper-time-tax-and-causal-accountability": {
+          "zh": "改写预算与固有时",
+          "en": "A budget for proper time"
+        }
+      },
+      "tags": [
+        "可逆计算",
+        "自由度",
+        "规范自由",
+        "信息擦除",
+        "固有时"
+      ],
+      "tags_en": [
+        "Reversible computing",
+        "Degrees of freedom",
+        "Gauge freedom",
+        "Erasure",
+        "Proper time"
+      ],
+      "theory": [
+        {
+          "label": "§38.53",
+          "label_en": "§38.53",
+          "href": "../zh/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html",
+          "href_en": "../en/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html"
+        },
+        {
+          "label": "A211",
+          "label_en": "A211",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
     },
     {
       "id": "layerless-timeless-finite-window-projection-sandbox",
