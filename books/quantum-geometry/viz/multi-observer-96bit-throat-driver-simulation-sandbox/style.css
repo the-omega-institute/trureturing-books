@@ -91,7 +91,9 @@ input, button, select, input[type="range"] { accent-color: var(--amber); }
 #tick::-moz-range-track { background: var(--line-hot); }
 #drawer[open] { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; color: inherit; background: var(--void); }
 #drawer::backdrop { background: transparent; }
-#drawer .row { position: sticky; top: 0; background: var(--sheet); padding-block: 6px; }
+/* Composite the text separately to avoid green subpixel fringes in Linux Chromium. */
+#drawer[open] :is(.sheet, .row) > * { will-change: opacity; }
+#drawer .row { position: sticky; top: 0; z-index: 1; background: var(--sheet); padding-block: 6px; }
 #drawer .lean { font-size: 13px; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; margin-top: 9px; }
 #closeInfo { min-width: 36px; height: 36px; }
 @container (max-width: 540px) or (max-height: 440px) {
