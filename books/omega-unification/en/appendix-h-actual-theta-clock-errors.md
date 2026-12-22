@@ -155,7 +155,7 @@ If $\|\widetilde B-B\|\le\eta<|g|$, every matrix on the segment to $\widetilde B
 
 Suppose the two tangent matrices are $B_i=A_iR_i$ in the same registered orthonormal frame, with $R_i\in SO(3)$, $aI\preceq A_i\preceq bI$ for $0<a\le b$, and $\|A_1-A_2\|\le\delta$. For a two-dimensional isometry $P$ and a prescribed rotation gap $d=\|R_1-R_2\|$, the smallest possible $\|(B_1-B_2)P\|$ over this response class is
 $$
- \left[\min_{0\le t\le w}\left{d(a+t)-c\min\bigl(\delta,2\sqrt{t(w-t)}\bigr)\right}\right]_+,
+ \left[\min_{0\le t\le w}\left\{d(a+t)-c\min\bigl(\delta,2\sqrt{t(w-t)}\bigr)\right\}\right]_+,
  \qquad w=b-a,\qquad c=\sqrt{1-d^2/4},
 $$
 where $[z]_+=\max(0,z)$. This gives a sharp bound from the two spectral bounds and the drift bound alone. Applying it to a pair of separate graph responses requires bounds on those actual matrices.
