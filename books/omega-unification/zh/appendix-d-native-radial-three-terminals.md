@@ -249,8 +249,16 @@ p_1=a+b/4+q/6\le 9/200-b/8-11c/36\le9/200.
 $$
 三条臂同取 $(6,1,1)$ 的裸星已有 $p_1=227/4913>9/200$。端边只能提高或保持全等概率，因此这三条臂也无法补成目标表。[顶点数界与隐藏臂排除条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352876909)
 
+`ARGUED` 含一个隐藏点与三条直接端边的四点图里，这一连通率还给出每两条臂的必要条件。设六条边归一化为 $(x,1,z)$ 且 $x\ge1\ge z\ge0$，对隐藏臂 $a$ 记 $d_a=x_a+3z_a+8$、$\lambda_a=(x_a-z_a)/d_a$。对任意两个端点 $a\ne b$，
+
+$$
+\Pr(a\leftrightarrow_T b)\ \ge\ \lambda_a\lambda_b ,
+$$
+
+所以能补成目标表的臂满足 $\lambda_a\lambda_b\le1/25$，至多一条臂有 $\lambda>1/5$，即 $x>2z+2$。证明只数两条臂同时入选 $T$ 的事件。它要求两端都与隐藏点同射线，此时两臂各以 $1-z/x$ 的概率独立入选。再估计两端都与隐藏点同射线的概率 $P$。只留这两条臂时它等于 $x_ax_b/(d_ad_b)$；全图的联合律是这个两臂律乘以倾斜因子再归一化，倾斜因子等于这两端之间端边的权乘以第三端为中心、以隐藏点和这两端为叶的星和。三条边都满足 $x\ge1\ge z\ge0$ 的星和在三片叶子同射线时最大，端边的权也在同射线时最大，所以倾斜因子在该事件上取最大值，$P\ge x_ax_b/(d_ad_b)$。合起来，连通率不小于 $(1-z_a/x_a)(1-z_b/x_b)\,x_ax_b/(d_ad_b)=\lambda_a\lambda_b$。`CERT` 星和的这条最大性对十二个三端关系类逐一成立：把 $x=1+a$、$z=1-b$ 代入，差的每个系数在 $b\in[0,1]^3$ 上的伯恩斯坦系数都非负；例如两片叶子重合、第三片在另一陪集时，差是 $(x_3-1)(x_1x_2-1)+3(1-z_3)(1-z_1z_2)$。界能取到：三条臂同为 $(10/3,1,2/3)$ 或同为 $(26/11,1,2/11)$ 的裸星恰好给出三张目标表，每条臂都有 $\lambda=1/5$。上一段的 $(6,1,1)$ 臂有 $\lambda=5/17$，也被这条界排除。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/f6b8d026c9028fdef51ba3767c8b29651c5fe0da/experiments/ch39-omega-research/replay/native-arm-product-bound-certificate.py)
+
 ::: {.problem #prob-ou-native-radial-three-terminal-extrema title="固定三张端点表时的全图锐界"}
-在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？特别地，三角值能否被含三个非恒定隐藏臂且另有三条端点边的四点图进一步降低？三条臂相同时不能，见[同边缘的三角形](#ou-native-radial-three-terminal-triangle)一节；三条臂不同时未定。
+在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？特别地，三角值能否被含三个非恒定隐藏臂且另有三条端点边的四点图进一步降低？三条臂相同时不能，见[同边缘的三角形](#ou-native-radial-three-terminal-triangle)一节；三条臂不同时未定；这时每两条臂须满足上文的乘积界 $\lambda_a\lambda_b\le1/25$。
 :::
 
 ## 把正交事件接到平滑素数读数 {#ou-native-radial-three-terminal-prime-switch}
