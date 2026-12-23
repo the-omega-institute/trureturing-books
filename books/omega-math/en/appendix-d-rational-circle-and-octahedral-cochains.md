@@ -30,25 +30,39 @@ $$
 
 so $w$ comes from $[y:1+x]$. The one exception, $w=-1$, comes from $[1:0]$, the antipodal pole of Chapter 2.
 
-::: {.theorem #thm-om-appd-rational-circle-group title="The projective rational circle group and the normalized Cayley isomorphism" lean="PENDING/P4a"}
-Let $\mathbb{QP}^1$ be the set of nonzero rational pairs $(p,q)$ identified up to a common nonzero rational factor (each class contains a coprime integer representative, in agreement with the convention of Chapter 2). Let $S^1(\mathbb{Q})=\{(x,y)\in\mathbb{Q}^2:\ x^2+y^2=1\}$, with multiplication $(x_1,y_1)(x_2,y_2)=(x_1x_2-y_1y_2,\;x_1y_2+y_1x_2)$.
+::: {.remark #rem-om-appd-rational-circle-group title="The projective circle group and the normalized Cayley isomorphism (manual derivation)"}
+Let $K$ be a field in which $-1$ is not a square, as is the case for the rationals $\mathbb{Q}$. Identify nonzero pairs $(p,q)\in K^2$ up to a common nonzero factor and call the resulting set $K\mathbb{P}^1$. For $K=\mathbb{Q}$ each class contains a coprime integer representative, in agreement with $\mathbb{QP}^1$ in Chapter 2. Let $S^1(K)=\{(x,y)\in K^2:\ x^2+y^2=1\}$, with multiplication $(x_1,y_1)(x_2,y_2)=(x_1x_2-y_1y_2,\;x_1y_2+y_1x_2)$. Put $X=q^2-p^2$, $Y=2pq$, $R=p^2+q^2$, and mark the quantities of a product by the subscript $\odot$.
 
-1. **Group structure**: $\odot$ is well defined on $\mathbb{QP}^1$ and makes it a commutative group, with identity $[0:1]$ and with $[-p:q]$ the inverse of $[p:q]$.
-2. **Homogeneous homomorphism identities**: put $X=q^2-p^2$, $Y=2pq$, $R=p^2+q^2$, and mark the quantities of the product by the subscript $\odot$. Then
+1. **Group structure**: $\odot$ is well defined on $K\mathbb{P}^1$ and makes it a commutative group, with identity $[0:1]$ and with $[-p:q]$ the inverse of $[p:q]$.
+2. **Homogeneous identities**:
 
    $$
    X_\odot=X_1X_2-Y_1Y_2,\qquad Y_\odot=X_1Y_2+Y_1X_2,\qquad R_\odot=R_1R_2.
    $$
 
-3. **Isomorphism and explicit inverse**: $C([p:q])=(X/R,\,Y/R)$ is a group isomorphism from $(\mathbb{QP}^1,\odot)$ to $S^1(\mathbb{Q})$, with inverse
+3. **Isomorphism and explicit inverse**: $C([p:q])=(X/R,\,Y/R)$ is a group isomorphism from $(K\mathbb{P}^1,\odot)$ to $S^1(K)$, with inverse
 
    $$
    (x,y)\longmapsto\begin{cases}[\,y:1+x\,],&(x,y)\ne(-1,0),\\ [\,1:0\,],&(x,y)=(-1,0).\end{cases}
    $$
-:::
 
-::: {.proof}
-$\odot$ is the multiplication of the numbers $q+ip$, so commutativity and associativity are inherited. Rational factors can be pulled out, which makes the operation independent of representatives. The product of $(p,q)$ and $(-p,q)$ is $(0,p^2+q^2)$, the identity. Part 2 takes real and imaginary parts of $z_1^2z_2^2=(z_1z_2)^2$ and adds norm multiplicativity. In Part 3, the computation with $z=1+w$ above gives surjectivity, and the fact that $z/\bar z=1$ only when $p=0$ gives injectivity. The full proof is checked by the Lean kernel.
+Here is why. Since $-1$ is not a square, adjoining $i$ with $i^2=-1$ gives a field $L=K(i)$. For a pair $(p,q)$ write $z=q+ip$. The conjugation $\bar z=q-ip$ respects addition and multiplication.
+
+**Homogeneous identities.** The operation $\odot$ is the product $z_1z_2$ in $L$. Moreover $z^2=X+iY$ and $z\bar z=R$. Taking the two components of $(z_1z_2)^2=z_1^2z_2^2$ and expanding $(z_1z_2)\overline{(z_1z_2)}=(z_1\bar z_1)(z_2\bar z_2)$ gives the three formulas.
+
+**Closed and well defined.** A nonzero pair has $R\ne0$. If $R=0$ and $q\ne0$, then $(p/q)^2=-1$, against the assumption; if $q=0$, then $p^2=0$ and the pair is zero. Hence $R_\odot=R_1R_2\ne0$, and the product is again a nonzero pair. Scaling the two representatives by $\lambda,\mu\ne0$ scales the product by $\lambda\mu\ne0$, which leaves its class unchanged.
+
+**Group laws.** Associativity and commutativity come from multiplication in $L$. The pair $(0,1)$ corresponds to $z=1$, and $(p,q)\odot(-p,q)=(0,R)$ lies in the class of $(0,1)$.
+
+**Homomorphism.** Scaling a representative by $\lambda$ scales $X,Y,R$ by $\lambda^2$, so $C$ is well defined. It sends $[p:q]$ to $(X+iY)/R=z^2/(z\bar z)=z/\bar z$. This number times its own conjugate is 1, so the image lies on the circle. The quotient of a product is the product of the quotients, so $C$ is a homomorphism.
+
+**Injective.** If $z_1/\bar z_1=z_2/\bar z_2$, put $u=z_1/z_2$; then $u=\bar u$. Writing $u=c+id$ gives $2d=0$. In characteristic 2 we would have $-1=1$, a square, which is excluded. So $d=0$, $u\in K$, and the two pairs are proportional.
+
+**Surjective.** Let $w=x+iy$ with $w\bar w=1$. If $w\ne-1$, take $z=1+w\ne0$; then $z/\bar z=(1+w)/(1+w^{-1})=w$, which corresponds to $[y:1+x]$. If $w=-1$, take $z=i$; then $i/(-i)=-1$, which corresponds to $[1:0]$.
+
+The assumption on $-1$ cannot be dropped. If $K$ contains $i$ with $i^2=-1$, then $(i,1)\odot(-i,1)=(0,\,1+i^2)=(0,0)$, and two nonzero pairs multiply to the zero pair.
+
+For $K=\mathbb{Q}$ we may choose integer representatives. The norm identity $R_\odot=R_1R_2$ and the fact that images lie on the circle are then the frozen theorems [@thm-ch02-circle-mul-normsq] and [@thm-ch02-cayley-unit] cited above.
 :::
 
 ::: {.example #ex-om-appd-circle-composition title="Composing, recovering and doubling arcs (manual derivation / NUM)"}
@@ -131,25 +145,37 @@ The converse is where the content lies. Is a curl-free edge assignment always th
 
 Set $\varphi(+X)=0$ and read the potential at $+Y,-Y,+Z,-Z$ along edges $0,3,8,11$. The four faces $0,1,2,3$ containing $+X$ have zero curl, which is exactly what makes the edges $4,7,5,6$ on the $YZ$ great circle, in that order, agree with these four values. The remaining vertex $-X$ can be reached by four routes. Edge $1$ fixes its value, faces 4 and 5 then force edges $9$ and $10$ to agree, and face 6 forces edge $2$ to agree. All twelve edges are accounted for, and face 7 has not been used. Its curl needs no separate assumption either. Each edge lies between two faces, so the curls of all eight faces always sum to zero, and once the first seven vanish the eighth vanishes by itself.
 
-This count yields everything. The values on the five edges $0,3,8,11,1$ can be chosen freely, and faces 0 to 6 each determine one of the other seven edges, so these seven constraints are independent. On the closed shell $2^{12-7}=32$ assignments are curl-free, and all of them are gradients. The only relation among the eight constraints is that they sum to zero, so once at least one is dropped, those that remain are independent. With faces 0 and 7 removed there are six constraints left, and the number of curl-free assignments rises to $2^{12-6}=64$, exactly double.
+This count already settles the shell. The values on the five edges $0,3,8,11,1$ can be chosen freely, and faces 0 to 6 each determine one of the other seven edges, so these seven constraints are independent. On the closed shell $2^{12-7}=32$ assignments are curl-free, and all of them are gradients. With faces 0 and 7 removed there are six constraints left, and the number of curl-free assignments rises to $2^{12-6}=64$, exactly double. What if other faces are removed, or more of them? The key is that the eight constraints satisfy only one relation: they sum to zero.
 
-::: {.theorem #thm-om-appd-octahedral-cohomology title="First mod-2 cohomology of the octahedral shell and the six-face annulus" lean="PENDING/P4b"}
-With the numbering of [@def-om-appd-octahedral-cochains]:
+::: {.remark #rem-om-appd-octahedral-cohomology title="Mod-2 cohomology of the octahedral shell and of its punctured complexes (manual derivation)"}
+We keep the setting of [@def-om-appd-octahedral-cochains]. For a set $D$ of faces, let $d_1^{D}:C^1\to\mathbb{F}_2^{8-\lvert D\rvert}$ be $d_1$ evaluated only on the faces outside $D$, and let $H^1_D=\ker d_1^{D}/\operatorname{im}d_0$. The map $d_1^{\mathrm{wh}}$ is the case $D=\{0,7\}$.
 
-1. **Gradient**: $d_1\circ d_0=0$, $\ker d_0=\{0,63\}$, and $\lvert\operatorname{im}d_0\rvert=32$.
-2. **Closed shell**: $\ker d_1=\operatorname{im}d_0$, so $\lvert\ker d_1\rvert=32$ and $H^1(\mathcal{O};\mathbb{F}_2)=0$.
-3. **Six-face annulus**: $\lvert\ker d_1^{\mathrm{wh}}\rvert=64$, and there is a disjoint union
+1. **Gradient**: $d_1d_0=0$, $\ker d_0$ contains only the two constant potentials, and $\lvert\operatorname{im}d_0\rvert=2^5=32$.
+2. **The only relation among face constraints**: if the curls over a set of faces sum to zero for every $e\in C^1$, then the set is empty or consists of all eight faces. Every proper subset of the eight face constraints is therefore linearly independent.
+3. **Closed shell**: $\ker d_1=\operatorname{im}d_0$, that is $H^1(\mathcal{O};\mathbb{F}_2)=0$. The image $\operatorname{im}d_1$ consists exactly of the $2^7=128$ face assignments with sum zero, so $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$, read off by the sum.
+4. **Removing faces**: after $k\ge1$ faces are removed, $d_1^{D}$ is surjective and $\lvert\ker d_1^{D}\rvert=2^{4+k}$. Sending $e$ to its curls on $D$ induces an isomorphism
 
    $$
-   \ker d_1^{\mathrm{wh}}=\operatorname{im}d_0\;\sqcup\;(2113\oplus\operatorname{im}d_0),
+   H^1_D\;\cong\;\Bigl\{s\in\mathbb{F}_2^{D}:\ \sum_{f\in D}s_f=0\Bigr\}\;\cong\;\mathbb{F}_2^{\,k-1}.
    $$
 
-   so $H^1(\mathcal{O}_{\mathrm{wh}};\mathbb{F}_2)\cong\mathbb{F}_2$, generated by the class of $2113$.
-4. **Representative**: $d_1(2113)$ equals 1 on faces 0 and 7 and 0 on the other six faces, and $2113\notin\operatorname{im}d_0$.
-:::
+Here is why.
 
-::: {.proof}
-$d_1d_0=0$ is the statement that each end is counted twice. The edge graph of the octahedron is connected, so $\ker d_0$ contains only the two constant potentials and $\lvert\operatorname{im}d_0\rvert=64/2=32$. The construction from $+X$ above supplies a potential for every curl-free assignment on the shell. Removing two faces lowers the number of independent constraints from seven to six and raises the size of the kernel from 32 to 64. The cochain $2113$ lies in this kernel but has curl 1 on face 0, so it is not a gradient, and its coset supplies the other 32 elements. The full proof is checked by the Lean kernel.
+**Part 1.** On each face the potentials of the three vertices are counted twice each, which gives zero modulo 2. A zero gradient means that the two ends of every edge have equal potential. The edge graph of the octahedron is connected, so the potential is constant. Hence $\lvert\operatorname{im}d_0\rvert=2^6/2$.
+
+**Part 2.** Suppose the curls over a set $S$ of faces always sum to zero. Substituting the assignment equal to 1 only on edge $j$ shows that an even number of faces in $S$ contain $j$. Edge $j$ lies between exactly two faces, so either both belong to $S$ or neither does. Flipping one sign at a time leads from any face to any other across shared edges, so $S$ is empty or contains every face. Conversely, the eight curls do sum to zero, because every edge is counted twice.
+
+**Part 3.** By Part 2 the eight constraints have rank 7, so $\lvert\ker d_1\rvert=2^{12-7}=32$. By Part 1 the kernel contains $\operatorname{im}d_0$, which also has 32 elements, so the two are equal. The image $\operatorname{im}d_1$ has $2^7$ elements, all with sum zero. There are exactly $2^7$ face assignments with sum zero, so these two sets are equal as well.
+
+**Part 4.** The remaining $8-k$ constraints are linearly independent by Part 2, so $d_1^{D}$ is surjective and its kernel has $2^{12-(8-k)}=2^{4+k}$ elements. An assignment $e$ lies in this kernel if and only if $d_1e$ vanishes outside $D$. By Part 3 these $d_1e$ run through exactly the assignments supported on $D$ with sum zero, and $d_1e=0$ if and only if $e$ is a gradient. This is the stated isomorphism.
+
+The argument uses only three facts: every edge lies on exactly two faces, all faces can be reached by crossing edges, and the edge graph is connected. It therefore holds for every finite triangulation of a connected closed surface. With Euler characteristic $\chi$ and all vertices and edges kept, $\dim H^1=2-\chi$, and after $k\ge1$ faces are removed it is $1-\chi+k$. For the sphere $\chi=2$, which returns the values $0$ and $k-1$ above.
+
+**Six-face annulus.** For $D=\{0,7\}$ the kernel has $2^6=64$ elements and $H^1\cong\mathbb{F}_2$. The next example computes that $d_1(2113)$ equals 1 exactly on faces 0 and 7, so $2113$ represents the only nonzero class:
+
+$$
+\ker d_1^{\mathrm{wh}}=\operatorname{im}d_0\;\sqcup\;(2113\oplus\operatorname{im}d_0).
+$$
 :::
 
 ::: {.example #ex-om-appd-curl-2113 title="The curl of the cochain 2113, face by face (NUM)"}
@@ -175,7 +201,7 @@ The three edges of $2113$ were not picked at random. Cross edge $0$ from face 0 
 
 This also gives a test for whether a curl-free assignment $e$ on the annulus is a gradient (manual derivation): add $e_0,e_1,e_2,e_3$ around the $XY$ great circle. The four faces of the upper hemisphere are $0,2,4,6$. When their curls are added, every edge off the $XY$ great circle appears twice and cancels, leaving exactly this sum. Faces 2, 4 and 6 have zero curl, so the sum equals the circulation around face 0. If it is 0, then $e$ is curl-free on face 0 and therefore on face 7 as well, and $e$ is a gradient. If it is 1, then $e$ belongs to the class of $2113$. The class is thus the circulation once around the annulus. Checking the curls of the remaining faces one at a time cannot detect it; only the sum around the whole loop does.
 
-The same calculation shows two more things. First, the other two great circles give the same sum, so every representative of this class takes at least one edge on each of the three circles, and three edges is the minimum. Exactly six representatives attain it, one for each order in which the three signs can be flipped (`NUM`). Second, the extra class does not depend on the holes being antipodal. If any $k\ge1$ faces are removed, the remaining $8-k$ constraints are independent and the kernel has exactly $2^{12-(8-k)}=2^{4+k}$ elements. Dividing by the 32 gradients gives $\lvert H^1\rvert=2^{k-1}$ (manual derivation). With one face removed the kernel still has 32 elements, and with any two removed it has 64. The first opening creates no new class; from the second on, each further opening adds one bit.
+The same calculation shows two more things. First, the other two great circles give the same sum, so every representative of this class takes at least one edge on each of the three circles, and three edges is the minimum. Exactly six representatives attain it, one for each order in which the three signs can be flipped (`NUM`). Second, by Part 4 of [@rem-om-appd-octahedral-cohomology], the extra class does not depend on the holes being antipodal. With one face removed the kernel still has 32 elements, and with any two removed it has 64. The first opening creates no new class; from the second on, each further opening adds one bit.
 
 A different numbering changes none of this. The octahedron experiment card in [§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) of *Geometric Intuition of Quantum Computing* writes the third great circle as $ZX$ and keeps the same order of signs. The edge $\{+X,-Z\}$ then has number $9$ instead of $11$, and the same cochain is written $1+64+512=577=\mathtt{0x241}$.
 
@@ -203,7 +229,7 @@ The three cases compare as follows:
 | Octahedral shell $\mathcal{O}$ | Yes, $32=32$ | No, only $4096/32=128$ of $256$ |
 | Six-face annulus $\mathcal{O}_{\mathrm{wh}}$ | No, $64$ against $32$ | Yes, $4096/64=64$ |
 
-The counts in the last two rows are `NUM` and also follow from the hand count above. They show more than the failure of the cone formula: any homotopy put in its place must fail in some degree (manual derivation). Suppose the annulus had maps $h_1:C^1\to C^0$ and $h_2:\mathbb{F}_2^6\to C^1$, with $h_2$ sending zero to zero, such that $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$ for all $e$. Substituting $e=2113$ would give $2113=d_0(h_1\,2113)$, contradicting the fact that it is not a gradient. On the shell degree one has no obstruction; the obstruction has moved to degree two. The curls of the eight faces always sum to zero, so an assignment equal to 1 on a single face is not the curl of anything. The curls are exactly the 128 face assignments with sum zero, hence $H^2(\mathcal{O};\mathbb{F}_2)=C^2/\operatorname{im}d_1\cong\mathbb{F}_2$, read off by that sum. This bit records the sphere as a whole, just as $2113$ records the loop around the annulus. The Euler characteristics match accordingly: $1-0+1=2$ for the shell and $1-1+0=0$ for the annulus.
+The counts in the last two rows follow from [@rem-om-appd-octahedral-cohomology], and enumerating all 4096 edge assignments gives the same numbers (`NUM`). They show more than the failure of the cone formula: any homotopy put in its place must fail in some degree (manual derivation). Suppose the annulus had maps $h_1:C^1\to C^0$ and $h_2:\mathbb{F}_2^6\to C^1$, with $h_2$ sending zero to zero, such that $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$ for all $e$. Substituting $e=2113$ would give $2113=d_0(h_1\,2113)$, contradicting the fact that it is not a gradient. On the shell degree one has no obstruction; the obstruction has moved to degree two. The curls of the eight faces always sum to zero, so an assignment equal to 1 on a single face is not the curl of anything. What remains is $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$, read off by the sum. This bit records the sphere as a whole, just as $2113$ records the loop around the annulus. The Euler characteristics match accordingly: $1-0+1=2$ for the shell and $1-1+0=0$ for the annulus.
 
 ## Neighbouring Results and Limits of the Evidence {#sec-om-appd-circle-cochain-boundaries}
 
@@ -220,7 +246,7 @@ One dimension lower is the octahedron on three antipodal pairs. There $2113$ equ
 
 **Literature sources (literature results).** Orthogonal transformations given rationally by skew-symmetric matrices go back to A. Cayley ("Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)); in two dimensions they give the circle coordinates used here, missing only the point $(-1,0)$. Rational trigonometry, which replaces lengths and angles by quadratic quantities, is due to N. J. Wildberger (*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005). For homology defined through boundary relations, and Betti numbers defined from it in each dimension, see H. Poincaré ("Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895). For the duality of chains and cochains see J. W. Alexander ("On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)). A systematic treatment of exterior calculus by cochains on meshes is given by A. N. Hirani (*Discrete Exterior Calculus*, Ph.D. thesis, California Institute of Technology, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)).
 
-**Limits of this page.** The content of [@thm-om-appd-rational-circle-group] and [@thm-om-appd-octahedral-cohomology] is that of the cited declarations. The minimal number of edges, the counts for removing any number of faces, the comparison of the three complexes and the nonexistence of a homotopy are manual derivations or `NUM`. All counts use coefficients in $\mathbb{F}_2$. With integer coefficients the first cohomology of the annulus is $\mathbb{Z}$, and reduction modulo 2 gives the $\mathbb{F}_2$ found here (manual derivation).
+**Limits of this page.** Sentences with a `lean` link say what the cited declarations say. The arguments for [@rem-om-appd-rational-circle-group] and [@rem-om-appd-octahedral-cohomology] are written out in full on this page. Those for the minimal number of edges, the comparison of the three complexes and the nonexistence of a homotopy are given in the text as well. All of these are manual derivations. The list of six representatives with the fewest edges comes from enumeration and is `NUM`. All counts use coefficients in $\mathbb{F}_2$. With integer coefficients the annulus, being homotopy equivalent to a circle, has first cohomology $\mathbb{Z}$, and reduction modulo 2 gives the $\mathbb{F}_2$ found here (manual derivation).
 :::
 
 Taken together, the circle group loses nothing, since the Cayley map is one-to-one and onto. On the octahedron we can say exactly what is lost: anyone who only checks the curls of the six remaining faces one at a time misses the single bit that runs around the hole. The [next page](appendix-d-divided-power-jets.md) turns to local information and reads, in a nilpotent jet ring, everything a polynomial has to say to second order near a point.
