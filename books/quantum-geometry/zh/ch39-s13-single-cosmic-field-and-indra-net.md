@@ -140,6 +140,18 @@
 
      看清这道级数的物理画面了吗？第 $m = 0$ 项 $-(\sin\theta^*)\eta$ 是本珠的一阶直接折射，第 $m = 1$ 项 $+(\sin\theta^*)^2\mathcal{K}_\epsilon\eta$ 是“珠映他珠之影”，第 $m$ 项 $(-1)^{m+1}(\sin\theta^*)^{m+1}\mathcal{K}_\epsilon^m\eta$ 则是跨越全网 $m$ 次折返的“珠中珠中珠”高阶叠影——每一跳都精准乘以反相阻尼因子 $-\sin\theta^* \approx -0.673612$，令无穷重珠影既分明具足又严格可和！
 
+   - **倾角不必小：任意 $\eta$ 的唯一不动点、统一速率与指数收敛判据（`手工推导`）**：$\lVert\eta\rVert_\infty \ll 1$ 只供上面的线性展开使用。对任意连续倾角 $\eta$ 与任意不增大距离的映射 $\mathcal{K} : C(\mathrm{Net}, \mathbb{R}) \to C(\mathrm{Net}, \mathbb{R})$（即 $\lVert\mathcal{K}\Psi - \mathcal{K}\Phi\rVert_\infty \le \lVert\Psi - \Phi\rVert_\infty$，$\mathcal{K}_\epsilon$ 是其一例，线性与正性都用不到），$\mathcal{T}_\eta\Psi := \cos(\mathcal{K}\Psi + \eta)$ 恰有一个不动点 $\Psi^*_\eta$，且对一切初态与一切 $n \ge 1$，
+
+     $$
+     \lVert\mathcal{T}_\eta^n\Psi - \Psi^*_\eta\rVert_\infty \;\le\; D_n \;\le\; \sqrt{\frac{12}{n+2}}, \qquad D_1 = 2,\quad D_{n+1} = 2\sin\frac{D_n}{2}.
+     $$
+
+     道理在于 $\lvert u - v\rvert \le d$ 时 $\lvert\cos u - \cos v\rvert \le \varphi(d) := 2\sin\bigl(\tfrac12\min(d, \pi)\bigr)$，故像集 $\mathcal{T}_\eta^n\bigl(C(\mathrm{Net}, \mathbb{R})\bigr)$ 的直径至多为 $D_n$。当 $0 < y \le 1$ 时 $\sin^{-2}y \ge y^{-2} + \tfrac13$，取 $y = D_n/2$ 得 $D_{n+1}^{-2} \ge D_n^{-2} + \tfrac1{12}$，再由 $D_1^{-2} = \tfrac3{12}$ 归纳即得第二个不等式。于是每条轨道都是柯西列，极限就是唯一的不动点。
+
+     界 $D_n$ 不能改进，因而没有对一切倾角通用的指数速率；不动点对数据连续，同核时 $\lVert\Psi^* - \Psi'^*\rVert_\infty \le (24\lVert\eta - \eta'\rVert_\infty)^{1/3}$，指数与常数都最优。在有限网上取行随机矩阵 $\mathcal{K}$，指数收敛恰好只在一种情形失效：某个闭连通类上 $\cos\eta$ 处处为零，且沿路符号积只依赖端点与步数；特别地 $\lVert\eta\rVert_\infty < \tfrac{\pi}{2}$ 时必为指数收敛（证明见[附录 H.7](appendix-h.md#sec-appendix-h-7)）。
+
+     其中存在唯一与收敛性是 D. W. Boyd 与 J. S. W. Wong 压缩定理的特例（*On nonlinear contractions*, Proc. Amer. Math. Soc. 20, 458–464, 1969），迭代正弦的渐近式见 N. G. de Bruijn, *Asymptotic Methods in Analysis* 第 8 章（`文献结果，未在本书形式化`）。
+
 ::: {.viz src="indra-net-single-particle-sandbox" preset="dottie-infinite-reflection-convergence" height="500"}
 推进反射次数 $m \in [0, 24]$ 并调节镜面邻珠混合份额 $\varepsilon$：从仅点亮任一主珠 $\Psi^{(0)} = \delta_{x_0}$ 出发，非线性余弦阻尼迭代 $\Psi^{(m)} = \cos(K_\varepsilon\Psi^{(m-1)})$ 在全局利普希茨上界 $\sin 1 \approx 0.8415 < 1$ 下按渐近比 $e_m / e_{m-1} \to \sin\theta^* \approx 0.673612$ 指数收敛（$\varepsilon = 0.5$、中心主珠时 $e_{24} = 2.80 \times 10^{-5}$），全部 $13$ 种主珠语境共同落定于同一常数不动场 $\theta^* \approx 0.7390851332$（绿色 `LEAN ✓` 锚定 `rational_inverse_endpoint` 与 `objective_claim_requires_invariant_common_factor`，巴拿赫不动点定理标 `ARGUED`，逐轮误差实算标 `NUM`）。
 :::

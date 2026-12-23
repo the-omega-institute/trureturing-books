@@ -140,6 +140,18 @@ Inspect the spherical mirror of the chief jewel $x_0$ as it reflects the other $
 
      Each $m$-th term $(-1)^{m+1}(\sin\theta^*)^{m+1}\mathcal{K}_\epsilon^m\eta$ records the $m$-bounce inter-jewel echo ("the jewel inside the jewel inside the jewel"), damped geometrically by $(\sin\theta^*)^m \approx (0.673612)^m$ so that infinitely nested reflections remain both crystal-distinct and norm-summable!
 
+   - **The tilt need not be small: unique fixed point, uniform rate and exponential criterion for every $\eta$ (`manual derivation`)**: The condition $\lVert\eta\rVert_\infty \ll 1$ serves only the linear expansion above. For every continuous tilt $\eta$ and every map $\mathcal{K} : C(\mathrm{Net}, \mathbb{R}) \to C(\mathrm{Net}, \mathbb{R})$ that does not increase distances ($\lVert\mathcal{K}\Psi - \mathcal{K}\Phi\rVert_\infty \le \lVert\Psi - \Phi\rVert_\infty$; $\mathcal{K}_\epsilon$ is one example, and neither linearity nor positivity is needed), the map $\mathcal{T}_\eta\Psi := \cos(\mathcal{K}\Psi + \eta)$ has exactly one fixed point $\Psi^*_\eta$, and for every initial state and every $n \ge 1$,
+
+     $$
+     \lVert\mathcal{T}_\eta^n\Psi - \Psi^*_\eta\rVert_\infty \;\le\; D_n \;\le\; \sqrt{\frac{12}{n+2}}, \qquad D_1 = 2,\quad D_{n+1} = 2\sin\frac{D_n}{2}.
+     $$
+
+     The reason is that $\lvert u - v\rvert \le d$ implies $\lvert\cos u - \cos v\rvert \le \varphi(d) := 2\sin\bigl(\tfrac12\min(d, \pi)\bigr)$, so the image $\mathcal{T}_\eta^n\bigl(C(\mathrm{Net}, \mathbb{R})\bigr)$ has diameter at most $D_n$. For $0 < y \le 1$ one has $\sin^{-2}y \ge y^{-2} + \tfrac13$; with $y = D_n/2$ this gives $D_{n+1}^{-2} \ge D_n^{-2} + \tfrac1{12}$, and induction from $D_1^{-2} = \tfrac3{12}$ yields the second inequality. Every orbit is therefore Cauchy, and its limit is the unique fixed point.
+
+     The bound $D_n$ cannot be improved, so no exponential rate holds uniformly over all tilts; the fixed point depends continuously on the data, with $\lVert\Psi^* - \Psi'^*\rVert_\infty \le (24\lVert\eta - \eta'\rVert_\infty)^{1/3}$ for equal kernels, and both the exponent and the constant are optimal. On a finite net with $\mathcal{K}$ a row-stochastic matrix, exponential convergence fails in exactly one situation: on some closed communicating class $\cos\eta$ vanishes everywhere and the sign product along a walk depends only on its endpoints and length; in particular convergence is exponential whenever $\lVert\eta\rVert_\infty < \tfrac{\pi}{2}$ (proofs in [Appendix H.7](appendix-h.md#sec-appendix-h-7)).
+
+     Existence, uniqueness and convergence here are an instance of the contraction theorem of D. W. Boyd and J. S. W. Wong (*On nonlinear contractions*, Proc. Amer. Math. Soc. 20, 458–464, 1969), and the asymptotics of iterated sines are in N. G. de Bruijn, *Asymptotic Methods in Analysis*, Chapter 8 (`Literature result, not formalized in this book`).
+
 ::: {.viz src="indra-net-single-particle-sandbox" preset="dottie-infinite-reflection-convergence" height="500"}
 Advance the reflection depth $m \in [0, 24]$ and vary the neighbour-mixing share $\varepsilon$: starting from $\Psi^{(0)} = \delta_{x_0}$ with only the chief lit, the nonlinear cosine-damped iteration $\Psi^{(m)} = \cos(K_\varepsilon\Psi^{(m-1)})$ contracts beneath the global Lipschitz bound $\sin 1 \approx 0.8415 < 1$ at asymptotic ratio $e_m / e_{m-1} \to \sin\theta^* \approx 0.673612$ ($e_{24} = 2.80 \times 10^{-5}$ at $\varepsilon = 0.5$ for the central chief), landing all $13$ chief contexts on the identical uniform fixed field $\theta^* \approx 0.7390851332$ (green `LEAN ✓` anchors `rational_inverse_endpoint` and `objective_claim_requires_invariant_common_factor`; Banach contraction theorem: `ARGUED`; per-step error ratios: `NUM`).
 :::
