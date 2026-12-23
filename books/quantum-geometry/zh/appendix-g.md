@@ -12,6 +12,8 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
+G.7 另收一节手工推导的技术证明，服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)；它不在上述五条 Lean 定理之列。
+
 ---
 
 ## G.1 十四模以内马约拉纳码的低重逻辑算子 {#sec-appendix-g-1}
