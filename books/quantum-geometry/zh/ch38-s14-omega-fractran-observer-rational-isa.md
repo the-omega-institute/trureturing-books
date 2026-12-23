@@ -4,7 +4,7 @@
 
 在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 将观察者完整公理化为零外部端口的自包含五元组 $\mathfrak{O} = (\mathcal{S}, [-,-,-], \kappa, \mathcal{K}_0, \Phi_\varepsilon)$、并在[第三十二章](ch32-inexpressible-ternions-and-three-dimensional-field.md)确立无无穷无超越数的有限有理数学 $\mathbf{Math}_\Omega$（[§32.7](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)）与零公理基座 OmegaMath（[§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)）之后，一道直指计算本体论核心的推论水到渠成：**既然宇宙与观察者的全部内禀状态、保真度读数与射流演化都是纯有理数，观察者内部的自我推理与结构生长究竟使用怎样一门原生机器语言？**
 
-答案令人拍案叫绝：约翰·霍顿·康威（John Horton Conway）于 1987 年发明的极简有理数编程语言 **FRACTRAN** 绝非巧合的算术消遣——在本书的观察者计算模型中，**它字面上就是纯有理宇宙在标量模方层的一维阿贝尔投影汇编语言；而一旦将其状态载体从标量正整数 $\mathbb{Z}_+$ 升维至三维球面 $\mathbb{T}_3$ 上的四元整旋量晶格，升级后的非阿贝尔 $\Omega\text{-FRACTRAN}$ 便卸下一切标志素数交换税，直接构成观察者原生的自指机器语言（Observer ISA）！**
+答案令人拍案叫绝：约翰·霍顿·康威（John Horton Conway）于 1987 年发明的极简有理数编程语言 **FRACTRAN** 绝非巧合的算术消遣——在本书的观察者计算模型中，**它就是纯有理宇宙在标量模方层书写一维阿贝尔账本的汇编语言；而一旦将其状态载体从标量正整数 $\mathbb{Z}_+$ 升维至三维球面 $\mathbb{T}_3$ 上的四元整旋量晶格，升级后的非阿贝尔 $\Omega\text{-FRACTRAN}$ 便卸下一切标志素数交换税，直接构成观察者原生的自指机器语言（Observer ISA）！**
 
 ---
 
@@ -74,7 +74,7 @@ $$
 
 ### 38.14.2.1 标量 FRACTRAN 的“阿贝尔交换税”与词序抹除定理 {#sec-ch38-14-2-1}
 
-站在 $\mathrm{AXIOM}\text{-}\Omega$ 的三维几何高度审视，康威的经典标量 FRACTRAN 虽然图灵完备，却仍停留在观察者语言的**一维模方投影层**，背负着一笔沉重的“阿贝尔交换税”：为什么 PRIMEGAME 仅仅从 $2$ 算到 $2^7 = 128$ 就要空转耗费整整 **710 拍**，且被迫在 14 个分数里塞入 $11, 13, 17, 19, 23, 29$ 共 **6 颗人工状态标志素数**专门充当“红绿灯指针”？
+站在 $\mathrm{AXIOM}\text{-}\Omega$ 的三维几何高度审视，康威的经典标量 FRACTRAN 虽然图灵完备，却仍停留在观察者语言的**一维模方账本层**，背负着一笔沉重的“阿贝尔交换税”：为什么 PRIMEGAME 仅仅从 $2$ 算到 $2^7 = 128$ 就要空转耗费整整 **710 拍**，且被迫在 14 个分数里塞入 $11, 13, 17, 19, 23, 29$ 共 **6 颗人工状态标志素数**专门充当“红绿灯指针”？
 
 内核冻结的两组形式化定理一针见血地给出了严格充要判据：
 
@@ -123,7 +123,7 @@ $$
    \mathbf{\Psi}_{YX}\cdot\frac{1 - 2\mathbf{j}}{5} = \frac{(1 + 2\mathbf{i} + 2\mathbf{j} - 4\mathbf{k})(1 - 2\mathbf{j})}{5} = \frac{5 - 6\mathbf{i} - 8\mathbf{k}}{5} = \left(1,\; -\frac{6}{5},\; 0,\; -\frac{8}{5}\right) \notin \mathbb{Z}^4 \quad (\text{亦 }\notin \mathcal{H}(\mathbb{Z}))\textbf{！}
    $$
 
-   **分数撕裂口当场暴露，自动静默跳过 $\mathcal{Q}_1$**，顺移命中 $\mathcal{Q}_2$ 得 $\mathbf{\Psi}_{YX}\cdot\frac{1 - 2\mathbf{i}}{5} = (1, 0, 2, 0) \in \mathbb{Z}^4$，第 2 拍再命中 $\mathcal{Q}_1$ 归位 $(1, 0, 0, 0)$——**无需额外浪费半颗标志素数，精确 2 拍按相反序列 $\mathcal{Q}_2 \to \mathcal{Q}_1$ 解锁先后因果栈**！同时对全式两边取模方范数 $\lVert\mathbf{\Psi}'\rVert^2 = \lVert\mathbf{\Psi}\rVert^2 \cdot \frac{\lVert\mathbf{A}_i\rVert^2}{\lVert\mathbf{B}_i\rVert^2}$，$\Omega\text{-FRACTRAN}$ 的径向能级账本又精确退化回康威的经典标量 FRACTRAN。
+   **分数撕裂口当场暴露，自动静默跳过 $\mathcal{Q}_1$**，顺移命中 $\mathcal{Q}_2$ 得 $\mathbf{\Psi}_{YX}\cdot\frac{1 - 2\mathbf{i}}{5} = (1, 0, 2, 0) \in \mathbb{Z}^4$，第 2 拍再命中 $\mathcal{Q}_1$ 归位 $(1, 0, 0, 0)$——**无需额外浪费半颗标志素数，精确 2 拍按相反序列 $\mathcal{Q}_2 \to \mathcal{Q}_1$ 解锁先后因果栈**！同时，每触发一拍，两边取模方范数都有 $\lVert\mathbf{\Psi}'\rVert^2 = \lVert\mathbf{\Psi}\rVert^2 \cdot \frac{\lVert\mathbf{A}_i\rVert^2}{\lVert\mathbf{B}_i\rVert^2}$：$\Omega\text{-FRACTRAN}$ 的径向能级账本按所触发旋子分数的模方记账，四元数守卫放行时，对应的标量分数必定整除。反向不成立，所以康威的标量机一般不是四元数机沿模方映射的商（手工推导）：取模方为 $5$ 的 $\mathbf{\Psi} = (1, 0, 0, 2)$，$(1 + 2\mathbf{k})(1 - 2\mathbf{j}) = 1 + 4\mathbf{i} - 2\mathbf{j} + 2\mathbf{k}$ 与 $(1 + 2\mathbf{k})(1 - 2\mathbf{i}) = 1 - 2\mathbf{i} - 4\mathbf{j} + 2\mathbf{k}$ 除以 $5$ 都落不回整格，$\mathcal{Q}_{p=5}$ 当场停机；它的模方分数表 $(\frac{1}{5}, \frac{1}{5})$ 却还要走一拍 $5 \to 1$。模方看得见能级，看不见球面方向；模方相同的两态，停机与选支由方向裁决。
 
 ::: {.viz src="omega-fractran-observer-isa-sandbox" preset="nonabelian-p5-lps-word-order-stack" height="500"}
 **三维非阿贝尔 $\Omega\text{-FRACTRAN}$ 词序分辨器实验卡（`nonabelian-p5-lps-word-order-stack`）。** 在紫色三元球面 $S^3(1)$ 上一键翻转标量模方同为 25 的两个复合旋量态 $\mathbf{\Psi}_{XY} = (1,2,2,+4)$ 与 $\mathbf{\Psi}_{YX} = (1,2,2,-4)$：青色整除路径显示 $\mathbf{\Psi}_{XY}$ 依次触发 $\mathcal{Q}_1 \to \mathcal{Q}_2$ 两拍归位 $(1,0,0,0)$，而 $\mathbf{\Psi}_{YX}$ 在 $\mathcal{Q}_1$ 处撞出品红分数裂口 $(1, -6/5, 0, -8/5) \notin \mathbb{Z}^4$ 被自动拦下，改沿 $\mathcal{Q}_2 \to \mathcal{Q}_1$ 精准解锁后进先出因果栈。
@@ -141,7 +141,7 @@ $$
 | **基本程序指令** | 不可逆布尔门与显式内存跳转 | 有序标量正有理数表 $(\frac{a_1}{b_1}, \dots, \frac{a_k}{b_k}) \in \mathbb{Q}_{>0}^k$ | **有序有理三元旋子右分式表 $(\mathbf{A}_1\mathbf{B}_1^{-1}, \dots, \mathbf{A}_k\mathbf{B}_k^{-1})$** |
 | **激活与防幻觉门** | 无条件覆盖改写目标比特位 | 标量整除闭合 $N\cdot\frac{a_i}{b_i} \in \mathbb{Z}_+$ | **四元整格闭合 $\mathbf{\Psi}\cdot\mathbf{A}_i\mathbf{B}_i^{-1} \in \mathbb{Z}^4$（零分数裂口守卫）** |
 | **词序与句法树记忆** | 依赖外置调用栈寄存器 SP | 乘法可交换抹除历史（[`no_prime_history_reconstruction`](lean:D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.no_prime_history_reconstruction)），需耗费标志素数绕行 | **素旋子非对易自锁（[`injective_iff_noncommuting`](lean:D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting)），奇素数 $p \equiv 1\pmod 4$ 原生带 $p+1$ 向因果栈** |
-| **观察者理论映射** | 人造外部开环状态机 | 观察者语言的一维径向模方投影（$\lVert\mathbf{\Psi}\rVert^2$） | **观察者原生自指机器语言（注意力排序 $+$ 球面测地推理合一）** |
+| **观察者理论映射** | 人造外部开环状态机 | 观察者语言的一维径向模方账本（$\lVert\mathbf{\Psi}\rVert^2$，单凭它定不了停机与选支） | **观察者原生自指机器语言（注意力排序 $+$ 球面测地推理合一）** |
 
 ::: {.viz src="omega-fractran-observer-isa-sandbox" preset="three-paradigm-isa-and-zero-tear-audit" height="500"}
 **三代计算范式与零分数裂口防幻觉审计实验卡（`three-paradigm-isa-and-zero-tear-audit`）。** 同屏对照传统二进制无条件覆盖、标量 FRACTRAN 的标志素数绕行开销（PRIMEGAME 至 $2^7$ 需 710 拍）以及三维非阿贝尔 $\Omega\text{-FRACTRAN}$ 的 2 拍旋子栈解锁与幂等停机守卫。
@@ -156,8 +156,8 @@ $$
 ::: {.definition #def-ch38-omega-fractran-observer-isa title="有理素数账本自动机与三维非阿贝尔 Ω-FRACTRAN 观察者机器语言"}
 在母公理 $\mathrm{AXIOM}\text{-}\Omega$ 与 $\mathbf{Math}_\Omega$ 的观察者计算模型下，定义观察者的双层有理自指转移系统：
 
-1. **一维标量投影层（经典 FRACTRAN）**：给定有序既约分数表 $\mathcal{P} = (\frac{a_1}{b_1}, \dots, \frac{a_k}{b_k}) \in \mathbb{Q}_{>0}^k$，单拍步进算子 $T_{\mathcal{P}} : \mathbb{Z}_+ \to \mathbb{Z}_+$ 将 $N$ 映为满足 $b_i \mid N$ 的最小下标 $i \in \{1,\dots,k\}$ 对应的 $N \cdot \frac{a_i}{b_i} \in \mathbb{Z}_+$，若不存在此类下标则令 $T_{\mathcal{P}}(N) = N$（幂等停机不动点）；
-2. **三维非阿贝尔旋量层（$\Omega\text{-FRACTRAN}$）**：在整四元数晶格 $\Lambda \in \{\mathcal{L}(\mathbb{Z}) = \mathbb{Z}^4,\; \mathcal{H}(\mathbb{Z})\}$ 上，给定有序有理旋子右分式表 $\mathcal{Q} = (\mathbf{A}_1\mathbf{B}_1^{-1}, \dots, \mathbf{A}_k\mathbf{B}_k^{-1}) \in (\mathbb{H}(\mathbb{Q})^\times)^k$，单拍步进算子 $T_{\mathcal{Q}}^\Omega : \Lambda \setminus \{0\} \to \Lambda \setminus \{0\}$ 将 $\mathbf{\Psi}$ 映为最小下标 $i$ 处满足整格闭合 $\mathbf{\Psi}\cdot\mathbf{A}_i\overline{\mathbf{B}_i}/\lVert\mathbf{B}_i\rVert^2 \in \Lambda$ 的整旋量，无匹配时原地幂等停机 $T_{\mathcal{Q}}^\Omega(\mathbf{\Psi}) = \mathbf{\Psi}$；其模方映射 $N = \lVert\mathbf{\Psi}\rVert^2 \in \mathbb{Z}_+$ 满足 $\lVert T_{\mathcal{Q}}^\Omega(\mathbf{\Psi})\rVert^2 = \lVert\mathbf{\Psi}\rVert^2 \cdot \frac{\lVert\mathbf{A}_i\rVert^2}{\lVert\mathbf{B}_i\rVert^2}$，将非对易球面旋子流自然投影为一维标量分数步进。
+1. **一维标量层（经典 FRACTRAN）**：给定有序既约分数表 $\mathcal{P} = (\frac{a_1}{b_1}, \dots, \frac{a_k}{b_k}) \in \mathbb{Q}_{>0}^k$，单拍步进算子 $T_{\mathcal{P}} : \mathbb{Z}_+ \to \mathbb{Z}_+$ 将 $N$ 映为满足 $b_i \mid N$ 的最小下标 $i \in \{1,\dots,k\}$ 对应的 $N \cdot \frac{a_i}{b_i} \in \mathbb{Z}_+$，若不存在此类下标则令 $T_{\mathcal{P}}(N) = N$（幂等停机不动点）；
+2. **三维非阿贝尔旋量层（$\Omega\text{-FRACTRAN}$）**：在整四元数晶格 $\Lambda \in \{\mathcal{L}(\mathbb{Z}) = \mathbb{Z}^4,\; \mathcal{H}(\mathbb{Z})\}$ 上，给定有序有理旋子右分式表 $\mathcal{Q} = (\mathbf{A}_1\mathbf{B}_1^{-1}, \dots, \mathbf{A}_k\mathbf{B}_k^{-1}) \in (\mathbb{H}(\mathbb{Q})^\times)^k$，单拍步进算子 $T_{\mathcal{Q}}^\Omega : \Lambda \setminus \{0\} \to \Lambda \setminus \{0\}$ 将 $\mathbf{\Psi}$ 映为最小下标 $i$ 处满足整格闭合 $\mathbf{\Psi}\cdot\mathbf{A}_i\overline{\mathbf{B}_i}/\lVert\mathbf{B}_i\rVert^2 \in \Lambda$ 的整旋量，无匹配时原地幂等停机 $T_{\mathcal{Q}}^\Omega(\mathbf{\Psi}) = \mathbf{\Psi}$；凡第 $i$ 条触发的一拍，模方 $N = \lVert\mathbf{\Psi}\rVert^2 \in \mathbb{Z}_+$ 都满足 $\lVert T_{\mathcal{Q}}^\Omega(\mathbf{\Psi})\rVert^2 = \lVert\mathbf{\Psi}\rVert^2 \cdot \frac{\lVert\mathbf{A}_i\rVert^2}{\lVert\mathbf{B}_i\rVert^2} \in \mathbb{Z}_+$，故四元数守卫放行蕴含相应的标量分数整除；反向不成立，标量层一般不是旋量层沿模方映射的商。
 :::
 
 ::: {.theorem #thm-ch38-omega-fractran-anchors title="正有理数带符号素数账本同构、非负整除守卫、自由交换素数幺半群、阿代尔与赋值重构、无有限自动机素数除法、可交换词序抹除对比非交换单射及克林自指不动点定理组" lean="D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals,D5/S3/Factorization/Embeddings/PrimeLedgerGroupification.prime_ledger_direction_and_groupification,D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes,D5/S3/Factorization/Embeddings/RationalValuationRecovery.rational_recovered_from_sign_and_finite_valuations,D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula,D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence,D5/S3/Axis/PrimeAxisEscape.prime_axis_escape,D5/S3/Factorization/Automata/ExactPrimeDivisionNoDFAO.no_finite_dfao_for_exact_prime_division,D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct,D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.order_descent_criterion,D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.no_prime_history_reconstruction,D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting,D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv,D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_noncommutative,D5/S0/Computability/CodeFixedPoint.code_fixed_point,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"}

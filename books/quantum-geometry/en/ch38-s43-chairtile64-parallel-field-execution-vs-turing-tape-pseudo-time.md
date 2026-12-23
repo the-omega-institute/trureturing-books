@@ -225,7 +225,7 @@ This section enforces the monograph's four-tier epistemic boundary contract (cor
 
 Both implementations produce the same sequence of states in the pinhole maze. The serial implementation uses `704` cell updates and the word-parallel implementation uses `11` full-field logical updates. The mask `0x0000000000330033 << 42` identifies the eight-bit window used by `PEXT` and `PDEP` for parent–child exchange.
 
-Once a native `ChairTile64` engine strips away single-head scan and carry pseudo-time inside a single `u64`, an immediate compiler-design question follows: **Can existing imperative and functional software—written with `for` loops, `if-else` jumps, and 1D carry arithmetic—be automatically compiled onto `OQR-64` / `ChairTile64`, which loops collapse in parallel rounds, and which dependencies constrain each kernel?** We answer this systematically in [§38.44, *Spatial-Lifting Compilation to `OQR-64`, Translation Validation, and the $\mathbf{NC}$ vs. $\mathbf{P}$-Complete Boundary*](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md).
+Once a native `ChairTile64` engine strips away single-head scan and carry pseudo-time inside a single `u64`, an immediate compiler-design question follows: **Can existing imperative and functional software—written with `for` loops, `if-else` jumps, and 1D carry arithmetic—be automatically compiled onto `OQR-64` / `ChairTile64`, which loops collapse in parallel rounds, and which dependencies constrain each kernel?** We answer this systematically in [§38.44, *Spatial-Lifting Compilation from Imperative Programs to `OQR-64`*](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md).
 
 <a id="chair-exec64-full-lab"></a>
 

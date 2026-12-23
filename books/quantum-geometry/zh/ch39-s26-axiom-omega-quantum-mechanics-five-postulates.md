@@ -78,7 +78,7 @@ $$
 :::
 
 2. **公理二（可观测量公设）：切空间反自伴生成元 $90^\circ$ 翻转导出厄米算符与罗伯逊—薛定谔不确定性**：
-   教科书第二公设规定：一切物理可观测量由自伴（厄米）线性算符 $\hat{A} = \hat{A}^\dagger$ 表示，算符本征值为实数测量刻度。在 $\mathrm{AXIOM}\text{-}\Omega$ 中，厄米算符与测不准关系直接由三元数切空间曲率导出（手工推导与 Lean 内核声明联合锁定）：
+   教科书第二公设规定：一切物理可观测量由自伴（厄米）线性算符 $\hat{A} = \hat{A}^\dagger$ 表示，算符本征值为实数测量刻度。在单位四元数模型上取定相容复结构后，反自伴切生成元乘以虚单位便翻成厄米算符，它们的李括号给出测不准关系的下界（手工推导，配以下所引 Lean 内核声明）：
    - **保正迁移锁定反自伴切生成元**：法则 (II) 要求沿任意切方向 $\mathbf{X} \in T_o\mathbb{T}_3 \cong \mathfrak{su}(2)$ 推进无穷小圆弧 $\exp(\epsilon\mathbf{X})$ 时保持复内积保真度不变，对 $\epsilon = 0$ 求导立得 $\mathbf{X}^\dagger + \mathbf{X} = 0 \implies \mathbf{X}^\dagger = -\mathbf{X}$（完备复内积空间上满足 $U_0 = I$、$U_{s+t} = U_sU_t$、$U_t^\dagger U_t = I$ 且在 $0$ 处按算子范数可微的单参数族，其导数 $G$ 使 $\hat{\mathbf{i}}\hbar G$ 自伴（$\hbar \ne 0$），由 [`calibrated_group`](lean:D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup.calibrated_group) 锁定，见 [@thm-calibrated-unitary-group]；由此改写为 $G^\dagger = -G$ 是一行代数）；
    - **盲区翻回实轴成无迹厄米算符（配实标量零点平移张成全部厄米算符）**：纯虚反自伴生成元 $\mathbf{X} \in \mathfrak{su}(2)$ 指向 $90^\circ$ 盲区，本征值为纯虚数；观察者若要在自身实轴上将其变化率读作实数刻度，必须乘上正交虚单位 $\hat{\mathbf{i}}$ 将切向量旋转 $90^\circ$ 翻回实轴得到无迹厄米算符 $\hat{\mathbf{i}}\mathbf{X}$（再加上实标量零点偏置 $a_0 I_2,\; a_0 \in \mathbb{R}$ 即张成单比特全体厄米可观测量 $\hat{A} = a_0 I_2 + \hat{\mathbf{i}}\mathbf{X}$；每个 $2 \times 2$ 厄米矩阵 $M$ 都等于 $\frac{1}{2}\bigl(\operatorname{Re}\operatorname{Tr}M\, I_2 + \operatorname{bloch}(M)\cdot\boldsymbol{\sigma}\bigr)$，由 [`bloch_geometry_of_isHermitian`](lean:D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_geometry_of_isHermitian) 锁定）：
 
@@ -157,7 +157,7 @@ $$
 :::
 
 3. **公理五（复合系统张量积公设）：半双线性振幅乘积再生核与复局域层析生成张量空间，共享极小圆弧单态直抵齐雷尔松界 $2\sqrt{2}$**：
-   教科书第五公设规定：可区分复合系统 $A + B$ 的态空间是复张量积 $\mathcal{H}_A \otimes_{\mathbb{C}} \mathcal{H}_B$ 而非直和（不可区分全同玻色/费米置换统计另循[附录 E §E.5](appendix-e-s05-quantum-postulates.md#sec-appe-quantum) 第 5 条的 `T3` 对称化桥梁）。在 $\mathrm{AXIOM}\text{-}\Omega$ 下，这正是多座三元数场并置再投影（[§32.3](ch39-s20-ternion-field-composition-and-hilbert-reprojection.md)）的代数推论：
+   教科书第五公设规定：可区分复合系统 $A + B$ 的态空间是复张量积 $\mathcal{H}_A \otimes_{\mathbb{C}} \mathcal{H}_B$ 而非直和（不可区分全同玻色/费米置换统计另循[附录 E §E.5](appendix-e-s05-quantum-postulates.md#sec-appe-quantum) 第 5 条的 `T3` 对称化桥梁）。在单位四元数模型上取定相容复结构，再设复振幅配对逐座相乘、复局域层析成立，多座三元数场并置再投影（[§32.3](ch39-s20-ternion-field-composition-and-hilbert-reprojection.md)）便给出这条规则：
    - **乘积再生核与复局域层析完备性**：在 `T3` 选定相容复结构后，两座三元数场的复振幅内积核乘积 $K_{\mathrm{amp}}\bigl((\psi_A, \psi_B), (\phi_A, \phi_B)\bigr) = \langle\phi_A\mid\psi_A\rangle\langle\phi_B\mid\psi_B\rangle$ 由阿隆沙因再生核希尔伯特空间乘积定理（Aronszajn 1950，文献结果）等距生成复张量积 $\mathcal{H}_A \otimes_{\mathbb{C}} \mathcal{H}_B$；下沉至盲区相位不变的可观测层，联合射线保真度相乘 $\kappa_{\mathrm{ray}}^{(AB)}\bigl(([\psi_A], [\psi_B]), ([\phi_A], [\phi_B])\bigr) = \lvert\langle\phi_A\mid\psi_A\rangle\rvert^2 \lvert\langle\phi_B\mid\psi_B\rangle\rvert^2 = \operatorname{Tr}\bigl((\hat{\rho}_A\otimes\hat{\rho}_B)(\hat{\sigma}_A\otimes\hat{\sigma}_B)\bigr)$ 的厄米算符张成实维数恰好满足平方乘法恒等式 $d_A^2 \cdot d_B^2 = (d_A d_B)^2$（对比实双比特 $3 \times 3 = 9 < 10$ 的局域层析破缺，见[附录 E](appendix-e.md) [@ex-appe-qubit-cubic-and-tomography]），配合 `H7`（`T2`）复局域层析极小性唯一锁死平直展开账本为 $\mathcal{H}_A \otimes_{\mathbb{C}} \mathcal{H}_B$（局域层析重构文献结果）！
    - **贝尔—CHSH 破界与齐雷尔松紧上界 $2\sqrt{2}$ 的圆弧曲率本质**：当两座三元数场共享总自旋为零的纠缠纯态时，局域单场偏迹缩回球心最大混态 $\frac{1}{2}I_2$（对称贝尔态 $\lvert\Phi^+\rangle$ 的七重性质由 [`bell_pure_state_has_maximally_mixed_marginal`](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal) 锁定；经 Bob 端局域泡利旋转 $-i\hat{\sigma}_y$ 即精确互译为全向反对称自旋单态 $\lvert\Psi^-\rangle = \frac{1}{\sqrt{2}}(\lvert 01\rangle - \lvert 10\rangle)$，关联张量 $T_{\Psi^-} = -I_3$）。两地观察者以相对夹角 $\theta_{AB}$ 切割该共享单态圆弧时，单对测量提供保留二阶弦弧矢高 $1 - \cos\theta_{AB}$ 的球面余弦关联 $E_{\Psi^-}(\theta_{AB}) = -\cos\theta_{AB}$，由此拼成的**四组测量设定 CHSH 关联组合**平滑越过平直多边形局域隐变量与可交换算符的经典上限 $2$（[`classical_chsh_abs_le_two`](lean:D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_abs_le_two)；对每组非负且归一的有限纤维权重，上限 $2$ 都由某个确定性局域模型取到，即 $2$ 恰为 $\lvert\mathrm{CHSH}\rvert$ 的最大值，[`classical_chsh_bound_is_exact`](lean:D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact)；以及 [`chsh_square_eq_four_of_local_pair_commutes`](lean:D5/S3/QuantumBounds/LandauCommutingCollapse.chsh_square_eq_four_of_local_pair_commutes)），精确触及法则 (II) 格拉姆半正定矩阵所允许的最大球面曲率上界——**齐雷尔松界**（任意局域二元对合算符范数普适上界 $\lVert\hat{\mathcal{B}}_{\mathrm{CHSH}}\rVert \le 2\sqrt{2}$ 见 Cirel'son 1980 文献结果；标准 CHSH 见证算符在全体双比特量子态上的精确最大可达值 $2\sqrt{2}$ 由 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) 锁定）：
 
@@ -785,7 +785,7 @@ $$
 
 ## 39.3.3 形式化锚定主定理、文献与附录 E 边界、五大公理定量核验与迈向无外三元数本体 {#sec-ch39-26-3}
 
-我们将 $\mathrm{AXIOM}\text{-}\Omega$ 导出量子力学五大公理的投影映射定义、两个定理盒中的二十三项 Lean 4 内核定理、经典文献边界与定量核验正式确立如下：
+我们将量子力学五条公设的三元数投影映射定义、两个定理盒中的二十三项 Lean 4 内核定理、经典文献边界与定量核验正式确立如下：
 
 ::: {.definition #def-ch39-axiom-omega-five-qm-postulates-map title="从 AXIOM-Ω 三元数场到狄拉克—冯·诺依曼五大公设的五步几何投影映射（模型定义）"}
 在每个基本单场因子 $\mathbb{T}_3$ 各自满足母公理 $\mathrm{AXIOM}\text{-}\Omega$（[@def-ch39-axiom-omega-ternary-comparison-closure]）的 $N$ 重并置三元数场丛 $(\mathbb{T}_3)^N$（$N \ge 1$）与[附录 E §E.5](appendix-e-s05-quantum-postulates.md#sec-appe-quantum) 的 `T1–T4`（含 `H5` 非上下文可加性与 `H7` 多场局域层析复合）显式桥接条件下，定义**量子力学五大公设几何涌现映射** $\mathfrak{Q}_\Omega = (\Pi_{\mathrm{I}}, \dots, \Pi_{\mathrm{V}})$（模型设定）：

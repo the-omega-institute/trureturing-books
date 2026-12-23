@@ -722,7 +722,7 @@ section: "Part X · Non-Duality and Return to the Source"
 <div class="card mt">
   <ul class="plain">
     <li>Ch. 38 The observer is the ontological universe</li>
-    <li>Ch. 39 Origin-free PSD ternary comparison closure, five QM postulates under T1–T4 (MODEL) and the self-contained ternion with no exterior</li>
+    <li>Ch. 39 Origin-free ternary comparison, quantum projection and rational folded models: AXIOM-Ω, a projection model of the five QM postulates under T1–T4 (MODEL) and the conditions for no exterior</li>
   </ul>
 </div>
 

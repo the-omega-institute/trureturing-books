@@ -54,7 +54,7 @@
 
 ## 38.22.2 十四项通用冻结锚点与时间的纵向商流创生：不可交换切刀排队与自指欧几里得辗转连分数时钟 {#sec-ch38-22-2}
 
-如果所有定义切刀都像正交三轴那样两两可交换、一次求余便各安其位，在本书 `MODEL` 时空读法下整座宇宙在切下第一刀的瞬间就会凝固为永恒静止的晶体图案。**时间从何而来？**在展开严格推导前，我们先定格本版锁文件解析出的提交所钉的十四条通用冻结定理（整体佩戴**组级**绿色 **`LEAN ✓`** 徽章，页面渲染为 `LEAN ✓ · 依赖公理`；本钉下其中 `6` 条记录有非空官方声明级公理列表，`8` 条省略声明级公理字段）：
+如果所有定义切刀都像正交三轴那样两两可交换、一次求余便各安其位，在本书 `MODEL` 时空读法下整座宇宙在切下第一刀的瞬间就会凝固为永恒静止的晶体图案。**时间从何而来？**在展开严格推导前，我们先定格本版锁文件解析出的提交所钉的十四条通用冻结定理（整体佩戴**组级**绿色 **`LEAN ✓`** 徽章，页面渲染为 `LEAN ✓ · 依赖公理`；各条声明自身的公理以书末的形式化验证账本为准）：
 
 ::: {.theorem #thm-ch38-spacetime-crt-euclid-relativity-anchors title="中国剩余互素双射与闭子空间正交补投影六恒等式、物理定宽商余除法机与长除守恒、贝祖恒等式与有限连分数自动互素、交错行列式及斐波那契卡西尼范数、四元数 FRACTRAN 词序分离、道蒂全局余弦收敛以及圆周保真—展度恒一、闵氏零锥空间刚性、博戈留波夫保范与史瓦西各向同性喉道反演等距定理组" lean="D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective,D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities,D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct,D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant,D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity,D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime,D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant,D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation,D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S0/Certificates/MinkowskiNullConeRigidity.null_cone_spatial_rigidity,D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation,D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"}
 在本版锁文件解析出的提交所钉冻结声明集中，以下四组共十四项数学定理同时成立：
@@ -209,7 +209,7 @@
 
 **在本节 `MODEL` 商余时空综合图景下：未落定义切刀之前，量子全集浑然无间、既无上下四方亦无古往今来；定义切刀落下的刹那，可交换独立者因除不尽而横向并立为浩瀚空间，不可交换与自指辗转者因逐拍折叠而纵向流淌为不息时间——空间是留下的余，时间是除去的商，万古时空恰似一场恒定总预算下的带余除法！**
 
-既然空间是当下除不尽的余数、时间是纵向折叠的整除商流，那么在这条奔涌不息的求商链上，**已经过去的时空**与**尚未到来的未来时空**在代数与物理上各自扮演什么角色？下一节（[§38.23 过去即定义、未来即量子：诺特定义理想升链与稳定化、64 = 2^k × 2^(6−k) 乘性守恒、广义相对论—量子力学时间分界与穿喉引理重开](ch38-s23-past-as-definition-and-future-as-quantum.md)），我们将走上第三十八章的终极收束之巅：在本书 **`MODEL` 商余沙漏综合**下将过去诠释为累积的定义理想除数、将未来诠释为残余的量子商空间被除数，以及将广义相对论与量子力学诠释为分居当下求余视界两侧的互补账本！
+既然空间是当下除不尽的余数、时间是纵向折叠的整除商流，那么在这条奔涌不息的求商链上，**已经过去的时空**与**尚未到来的未来时空**在代数与物理上各自扮演什么角色？下一节（[§38.23 过去即定义、未来即量子：诺特定义理想升链与稳定化、64 = 2^k × 2^(6−k) 乘性守恒、广义相对论—量子力学时间分界与穿喉引理重开](ch38-s23-past-as-definition-and-future-as-quantum.md)）将在本书 **`MODEL` 商余沙漏综合**下把过去诠释为累积的定义理想除数、把未来诠释为残余的量子商空间被除数，并把广义相对论与量子力学诠释为分居当下求余视界两侧的互补账本！
 
 ::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" height="620"}
 完整实验室（`OMEGA//SPACETIME-QR`）：在同一座三维舞台上串联五张渐进实验卡（`crt-coprime-60-spatial-remainder-lattice`、`commuting-orthogonal-vs-tilted-45deg-slices`、`euclidean-continued-fraction-55-34-clock`、`sr-constant-dividend-cayley-budget`、`gr-mass-congestion-and-klein-throat-flip`），以 `BigInt` 精确整数与有理算术实时交互验证两两互素模 $(3, 4, 5)$ 模 $60$ 幂等重构对比非互素 $(2, 4, 6)$ 失配解释、正交对比 $45^\circ$ 斜切顺序差 $(-1, 1, 0)$、带 `Reset` 控件的 `(55, 34)` 八拍欧氏连分数 `[1; 1, 1, 1, 1, 1, 1, 2]` 步进、狭义相对论有理凯莱恒一预算及引力质量余数拥堵与 `u64` 并行／串行数据依赖通道；双透镜在「`数论与投影商余透镜`」与「`相对论与硅片时空读法`」间原地对照，青色标横向并存空间余数，品红标纵向折叠时间商流与失配死格，紫色标输入被除数与喉道反演核，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-noncommutative-crt-spacetime-and-horizon-inversion]）。

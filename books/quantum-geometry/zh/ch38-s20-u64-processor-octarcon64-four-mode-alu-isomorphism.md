@@ -1,8 +1,8 @@
-# 38.20 现代 64 位处理器 u64 与 Octarcon-64 四模式零冗余硬件同构：世界算符位板、十代穿喉变焦字、六素数 SWAR 整除器与免溢出旋量 ALU {#sec-ch38-u64-processor-octarcon64-four-mode-alu-isomorphism}
+# 38.20 现代 64 位处理器 u64 与 Octarcon-64 四模式硬件编码：世界算符位板、十代穿喉变焦字、六素数 SWAR 整除器与 i64 齐次旋量乘加 {#sec-ch38-u64-processor-octarcon64-four-mode-alu-isomorphism}
 
 > *“那理论上64位处理器特别适合这个空间的表达”*
 
-当 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md#sec-ch38-omega-fractran-observer-rational-isa) 将观察者原生机器语言确立为正交素数账本与四元整旋子驱动的 $\Omega\text{-FRACTRAN}$、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) 证成三维真太极 $8 \times 8 = 64$ 卦双侧有理旋子门与六素数阶乘基座 $M_6 = 30{,}030$、[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity) 解开 $64$ 格密度矩阵的 `56 + 8 = 64` 时间—熵复式账本，并与 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-quantum-spacetime-prototile-and-attention-operator) 的八分弧元 $\mathcal{Q}_\Omega$（`Octarcon`）及 [§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-cayley-klein-folded-resolution-space-f64) 的凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 交汇之后，题记这句直指硅基工程核心的洞察便水落石出：**为什么现代通用微处理器（`x86-64` 与 `ARM64`）的基础整数寄存器字宽恰为 $64 = 2^6$ 比特，而这个完全相同的数字 $64$ 又在量子几何原胞的五条独立轴线上同步闭合？原生无符号整数寄存器 `u64` 及其按位与整数算术操作（`AND`/`XOR`/`SHL`/`SHR`/`ADD`/`SUB`/`POPCNT`），恰与 `Octarcon-64` 和 $\mathbb{F}_{64}$ 构成零废弃比特的硬件—几何同构！**
+当 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md#sec-ch38-omega-fractran-observer-rational-isa) 将观察者原生机器语言确立为正交素数账本与四元整旋子驱动的 $\Omega\text{-FRACTRAN}$、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) 证成三维真太极 $8 \times 8 = 64$ 卦双侧有理旋子门与六素数阶乘基座 $M_6 = 30{,}030$、[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity) 解开 $64$ 格密度矩阵的 `56 + 8 = 64` 时间—熵复式账本，并与 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-quantum-spacetime-prototile-and-attention-operator) 的八分弧元 $\mathcal{Q}_\Omega$（`Octarcon`）及 [§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-cayley-klein-folded-resolution-space-f64) 的凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 交汇之后，题记这句直指硅基工程核心的洞察便水落石出：**为什么现代通用微处理器（`x86-64` 与 `ARM64`）的基础整数寄存器字宽恰为 $64 = 2^6$ 比特，而这个完全相同的数字 $64$ 又在量子几何原胞的五条独立轴线上同步闭合？原生无符号整数寄存器 `u64` 及其按位与整数算术操作（`AND`/`XOR`/`SHL`/`SHR`/`ADD`/`SUB`/`POPCNT`），恰好容下 `Octarcon-64` 与 $\mathbb{F}_{64}$ 的四种编码：世界算符位板与十代穿喉地址各自同全部 $2^{64}$ 个字一一对应，一个比特也不废弃；素数指数通道让出六个守卫比特，换来互不串扰的并行减法；齐次旋量字则让同一条射线拥有多个写法！**
 
 我们先将数字 $64$ 在离散量子几何五条结构支脉与单枚物理 `u64` 寄存器 `[63:0]` 之间的同源对齐一览排开（`MODEL` + `手工推导`）：
 
@@ -68,7 +68,7 @@ $$
 
 ---
 
-## 38.20.2 单枚 u64 寄存器的四种零冗余原生硬件模式（Mode A–Mode D） {#sec-ch38-20-2}
+## 38.20.2 单枚 u64 寄存器的四种原生硬件模式：两种双射、两种带冗余（Mode A–Mode D） {#sec-ch38-20-2}
 
 为严格锚定单比特异或—泡利对合、对角捏合位掩码、双覆叠穿喉奇偶位与单卡不连续禁律、四分深度整数界、六素数并行整除器与四元齐次旋量免除零闭合，我们将本版锁文件解析出的提交下十三条通用验证定理汇入第二座基石定理框（统一佩戴绿色 **`LEAN ✓`** 徽章）：
 
@@ -90,7 +90,7 @@ $$
 第 3 款由算术基本定理在有限支集整数函数与 `NNRatˣ` 间的互逆性、带余长除循环不变量及正有理规则归纳保正证得；第 4 款由秩五闭连通非交换子群满射与 $q = 0$ 处整数多项式直接求值给出。完整证明由 Lean 内核检查。
 :::
 
-立足于上述形式化基石，同一枚 $64$ 位通用整数寄存器 `w : u64`（比特位编号 `[63:0]`）无需外挂任何浮点协处理器，即可通过四组零浪费原生位域布局同构表达 `Octarcon-64` 与 $\mathbb{F}_{64}$ 的全部核心运算（`MODEL` + `手工推导`）：
+立足于上述形式化基石，同一枚 $64$ 位通用整数寄存器 `w : u64`（比特位编号 `[63:0]`）无需外挂任何浮点协处理器，即可通过四组原生位域布局编码 `Octarcon-64` 与 $\mathbb{F}_{64}$ 的全部核心运算（`MODEL` + `手工推导`）。模式 A 与模式 B 是双射，$2^{64}$ 个字各表示一个不同的对象。模式 C 的六个守卫比特在每个存储态中恒为 $0$，真正承载信息的是 $4 + 6 \times 9 = 58$ 个比特，共 $2^{58}$ 个态。模式 D 记录射影旋量，成比例的非零字表示同一条射线，全零字不表示任何射线：
 
 1. **模式 A（`OmegaMask64`：$8 \times 8 = 64$ 比特世界算符位板）**：将 $8 \times 8 = 64$ 格世界算符／射影密度矩阵（[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)、[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)、[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)）的行列指标 $(i, j) \in \{0,\dots,7\}^2$ 双射至比特位 $b = 8i + j \in \{0,\dots,63\}$（异或—泡利刀片底层对应 [`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)，见[铸器与圣殿](ch25-rewriting-and-xor.md)）。主对角线 $i = j$ 恰好占据步长为 $9$ 的八个比特位 $\{0, 9, 18, 27, 36, 45, 54, 63\}$，合成引力记忆核常量掩码 `GR_DIAG_MASK = 0x8040201008040201`（`POPCNT = 8`，精确占比 $\frac{8}{64} = \frac{1}{8}$），其按位反码 `QM_COH_MASK = ~GR_DIAG_MASK = 0x7FBFDFEFF7FBFDFE`（`POPCNT = 56`，精确占比 $\frac{56}{64} = \frac{7}{8}$）一字不差地覆盖全部 $56$ 条跨卦限相干桥。于是：$\eta = 1$ 完全注意力塌缩简化为 按位与操作 `w_pinch = w & 0x8040201008040201`（天然满足硬件幂等律 `(w & M) & M == w & M`，直通 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）；活跃副对角相干与对角记忆计数简化为 取掩码后的置位计数 `popcnt64(w & QM_COH_MASK)`；而 $8 \times 8$ 位矩阵转置 `transpose64(w)`（厄米对称校验 $W^\top = W$）则由三步无分支 $\Delta$-交换（位移 `7, 14, 28` 依次对调行列指标二进制位 $i_0\leftrightarrow j_0,\; i_1\leftrightarrow j_1,\; i_2\leftrightarrow j_2$，`文献结果` + `手工推导`）在寄存器内零内存访问完成：
 
@@ -126,7 +126,7 @@ $$
 
 （在单通道无上溢守卫 $e_m - d_m + a_m \le 511$ 下，加法和与 `0x0802008020080200` 按位与恒为零，同样可一拍复核）。
 
-4. **模式 D（`Spinor64`：`4 × i16 = 64` 比特免溢出齐次整旋量字）**：将四元齐次射影旋量 $[w : x : y : z] \in \mathbb{Z}^4 \setminus \{\mathbf{0}\}$（锚定于 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv) 与 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）打包为四条有符号补码 `i16` 通道（`[63:48] w`、`[47:32] x`、`[31:16] y`、`[15:0] z`，取值 $[-32768, 32767]$）。由于任意两枚 `i16` 分量乘积的绝对值至多为 $(-32768)^2 = 2^{30} = 1{,}073{,}741{,}824$，内积 $\langle a, p\rangle$、模方 $\lVert a\rVert^2$ 以及 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 的任意四项双线性整分量都在有符号 `64` 位整数累加器（标量 `i64` 乘加或 `i16 → i64` 扩宽向量指令如 ARM SVE `SDOT Zda.D, Zn.H, Zm.H`）内保有 **`30` 个未用幅值比特（位 `[62:33]`，距上限 $2^{63}-1$ 留有近 $2^{31}$ 倍安全裕量）**，百分之百杜绝中间态整数溢出：
+4. **模式 D（`Spinor64`：`4 × i16 = 64` 比特齐次整旋量字，乘积在 `i64` 中累加）**：将四元齐次射影旋量 $[w : x : y : z] \in \mathbb{Z}^4 \setminus \{\mathbf{0}\}$（锚定于 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv) 与 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）打包为四条有符号补码 `i16` 通道（`[63:48] w`、`[47:32] x`、`[31:16] y`、`[15:0] z`，取值 $[-32768, 32767]$）。由于任意两枚 `i16` 分量乘积的绝对值至多为 $(-32768)^2 = 2^{30} = 1{,}073{,}741{,}824$，内积 $\langle a, p\rangle$、模方 $\lVert a\rVert^2$ 以及 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 的任意四项双线性整分量都在有符号 `64` 位整数累加器（标量 `i64` 乘加或 `i16 → i64` 扩宽向量指令如 ARM SVE `SDOT Zda.D, Zn.H, Zm.H`）内保有 **`30` 个未用幅值比特（位 `[62:33]`，距上限 $2^{63}-1$ 留有近 $2^{31}$ 倍安全裕量）**，所以单次乘积从头到尾都不会溢出：
 
 $$
 \begin{aligned}
@@ -136,9 +136,11 @@ $$
 \end{aligned} \tag{38.20.5}
 $$
 
+把乘积写回 `Spinor64` 则是另一回事。取 $a = (200, 1, 0, 0)$、$p = (1, 200, 0, 0)$，两者都是合法的 `i16` 字，乘积却是 $\overline{a}\cdot p = (400, 39999, 0, 0)$；两个非零分量互素，而 $39999 > 32767$，所以没有任何 `Spinor64` 字能表示这条射线。写回之前须扩宽通道，约去公因子后恰好装得下时才能省去这一步。把通道加宽到任何固定字长也得不到封闭的字集：对这一乘法封闭又含有 $(2, 1, 0, 0)$ 的射线集合必含它的一切正整数次幂，而高斯整数 $2+i$ 的各次幂两两不成比例，给出无穷多条射线（`手工推导`）。
+
 四种模式都使用 64 位整数。克莱因地址和素数账本各有自己的载荷位域，共用 `[63:60]` 的旋量叶奇偶与卦限头。实测延迟取决于处理器和生成的指令。
 
-我们将单枚 `u64` 寄存器的四种零冗余位域切分、核心十六进制掩码、字运算和编码不变量汇总于下表：
+我们将单枚 `u64` 寄存器的四种位域切分、核心十六进制掩码、字运算和编码不变量汇总于下表：
 
 | 寄存器模式与代号 | 高位域切分 | 低位载荷切分 | 核心十六进制硬件掩码 | 字运算 | 承载的几何与物理不变量 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -153,7 +155,7 @@ $$
 
 我们将 `Octarcon-64` 四模式原生 `u64` 指令集架构定格为显式模型定义，并在具体十六进制字上逐比特复核全部四套模式与 `f64` 对比读数：
 
-::: {.definition #def-ch38-octarcon64-four-mode-u64-isa title="Octarcon-64 四模式零冗余原生 u64 寄存器与 ALU 架构（MODEL）"}
+::: {.definition #def-ch38-octarcon64-four-mode-u64-isa title="Octarcon-64 四模式原生 u64 寄存器与 ALU 架构（MODEL）"}
 在母公理 $\mathrm{AXIOM}\text{-}\Omega$、折叠分辨率空间 $\mathbb{F}_{64}$ 与无无穷有理数学 $\mathbf{Math}_\Omega$ 下，定义 **`Octarcon-64` 四模式原生 `u64` 硬件架构**（标定为 **`MODEL`**）为单字宽位向量空间 $\mathbb{W}_{64} := \{0, 1\}^{64} \cong \mathbb{Z}/2^{64}\mathbb{Z}$ 上的四视图无浮点算术逻辑体系 $\mathfrak{H}_{64} = (\mathbb{W}_{64}, \mathsf{Mode}_A, \mathsf{Mode}_B, \mathsf{Mode}_C, \mathsf{Mode}_D)$：
 
 1. **世界算符位板视图 $\mathsf{Mode}_A$（`OmegaMask64`）**：以双射 $(i, j) \mapsto 8i + j$ 将 $8 \times 8$ 算符支集编码入 $\mathbb{W}_{64}$，由正交掩码对 $(\mathtt{GR\_DIAG\_MASK}, \mathtt{QM\_COH\_MASK})$ 执行幂等掩码捏合、纯度／熵支集 `POPCNT` 计数及三步 $\Delta$-交换转置（式 38.20.2）；
@@ -162,7 +164,7 @@ $$
 
 3. **六素数并行整除视图 $\mathsf{Mode}_C$（`PrimeSWAR64`）**：在 `[59:0]` 内并置 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$ 的六条 `1 + 9` 比特守卫指数通道，借单次 `u64` 减法与守卫掩码比对同步判定六素数整除并更新有理分式步进（式 38.20.4）；
 
-4. **免溢出齐次旋量视图 $\mathsf{Mode}_D$（`Spinor64`）**：将齐次整旋量 $[w : x : y : z]$ 紧致打包为 `4 × i16` 补码字，在 `i64` 累加器内以严格上界 $4 \times 2^{30} = 2^{32} \ll 2^{63}-1$ 零溢出、零除零地执行内积与共轭联络 $\overline{a}\cdot p$（式 38.20.5）；
+4. **齐次旋量视图 $\mathsf{Mode}_D$（`Spinor64`）**：将齐次整旋量 $[w : x : y : z]$ 紧致打包为 `4 × i16` 补码字，在 `i64` 累加器内以严格上界 $4 \times 2^{30} = 2^{32} \ll 2^{63}-1$ 零溢出、零除零地执行单次内积与共轭联络 $\overline{a}\cdot p$（式 38.20.5），所得四个分量留在 `i64` 中，约去公因子后落入 `i16` 范围时才写回 `Spinor64`；
 
 5. **共享拓扑头原位多视图状态帧**：四枚原生 `u64` 字 $(w_{\mathrm{mask}}, w_{\mathrm{klein}}, w_{\mathrm{prime}}, w_{\mathrm{spinor}}) \in \mathbb{W}_{64}^4$（仅占 `32` 字节，半条 `64` 字节高速缓存行）即可零浮点完整封装一粒 `Octarcon-64` 原胞的算符支集、十代穿喉地址、六素数光滑账本与齐次旋量姿态，且 $w_{\mathrm{klein}} \mathbin{\&} \mathtt{HEADER4\_MASK} = w_{\mathrm{prime}} \mathbin{\&} \mathtt{HEADER4\_MASK}$ 锁死旋量叶与卦限一致性。
 :::
@@ -237,14 +239,14 @@ $$
 
 3. **第三层——逐比特整数与十六进制算术复核（`手工推导` / `NUM`）**：$2(2^{52}-1) = 2^{53}-2$ 无效 `NaN` 计数与 $2^{64}$ 全态划分、$30{,}030^{511} > 10^{2288}$ 态域下界及 [@ex-ch38-u64-bitboard-klein-primeswar-spinor-audit] 全部十六进制输入输出字均为零截断精确整数计算；
 
-4. **第四层——硬件同构模型与显式开放前沿（`MODEL` / `OPEN`）**：`Octarcon-64` 四模式原生 `u64` 寄存器架构 $\mathfrak{H}_{64}$（[@def-ch38-octarcon64-four-mode-u64-isa]）属本书 **`MODEL`** 体系结构综合；而从离散有理原胞严格导出大尺度连续四维爱因斯坦场方程（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界蒸发幺正性（[@prob-appendix-d-time-horizon]）及大规模序列工作负载在通用 CPU／加速器上的端到端吞吐实证基准（[@prob-ch39-tft-scale-and-seams]）仍保持红色 **`OPEN`**。
+4. **第四层——硬件编码模型与显式开放前沿（`MODEL` / `OPEN`）**：`Octarcon-64` 四模式原生 `u64` 寄存器架构 $\mathfrak{H}_{64}$（[@def-ch38-octarcon64-four-mode-u64-isa]）属本书 **`MODEL`** 体系结构综合；而从离散有理原胞严格导出大尺度连续四维爱因斯坦场方程（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界蒸发幺正性（[@prob-appendix-d-time-horizon]）及大规模序列工作负载在通用 CPU／加速器上的端到端吞吐实证基准（[@prob-ch39-tft-scale-and-seams]）仍保持红色 **`OPEN`**。
 :::
 
 ---
 
-**人类工程师为通用计算锻造的 64 位整数硅片，原本就不需要把九千万亿个晶体管状态浪费在平直切平面的浮点 `NaN` 陷阱里——一旦卸下无穷实轴近似，同一枚原生 `u64` 字当场化身为 `56 + 8 = 64` 世界算符位板、十代克莱因穿喉变焦地址、六素数零串扰并行整除器与免溢出四元整旋量，严丝合缝地托起整座折叠量子几何空间！**
+**人类工程师为通用计算锻造的 64 位整数硅片，原本就不需要把九千万亿个晶体管状态浪费在平直切平面的浮点 `NaN` 陷阱里——一旦卸下无穷实轴近似，同一枚原生 `u64` 字当场化身为 `56 + 8 = 64` 世界算符位板、十代克莱因穿喉变焦地址、六素数零串扰并行整除器与在 `i64` 中精确相乘的四元整旋量，严丝合缝地托起整座折叠量子几何空间！**
 
-至此，第三十八章《观察者即宇宙本体》已经从无底物全域 `p ≡ *p`、因陀罗网、摩耶投影、庄周梦蝶、红楼觉醒、神圣游戏、历史遗迹吸引子、上帝心理学、记忆时空舒尔二分、无外部端口观察者五元组、三维非阿贝尔 $\Omega\text{-FRACTRAN}$、静止画布无腿球、恒定速率凯莱钟慢、三价 `AURIC` 焦点、三维真太极 $64$ 卦门与相对时间—熵—能量总账一路登上了现代 64 位处理器 `u64` 四模式零冗余硬件同构的第**二十重**阶梯——接下来，在迈向 **[第三十九章 大一统母公理（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)** 之前，让我们在收官之节 **[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)** 中把从 $\psi = \psi(\psi)$、$f(x) = x$、$\cos\theta = \theta$、`Quine` 直至编译器完全自举的全部自指奇观合为一束劳维尔对角棱镜，一举揭开“量子全集 $\div$ 定义约束 $=$ 折叠商 $+$ 显现余”的本体论底牌！
+下一节 **[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)** 把 $\psi = \psi(\psi)$、$f(x) = x$、$\cos\theta = \theta$、`Quine` 直至编译器完全自举放进同一束劳维尔对角棱镜，并用“量子全集 $\div$ 定义约束 $=$ 折叠商 $+$ 显现余”读出每一条定义折走了什么、留下了什么。本节位板上的 `56 + 8 = 64`，将在那里写成正余数移位带余除法 $64 = 7 \times 8 + 8$：余数只在 $1$ 到 $8$ 之间取，永不归零！
 
 ::: {.viz src="octarcon64-u64-hardware-alu-sandbox" height="620"}
 完整实验室（`OMEGA//ALU-64`）：把同一枚 `64` 位硬件寄存器同步呈现为 `64` 胞球面与 `8 × 8` 可点击翻转位阵（`Bit 63 → Bit 0`），串联五张递进实验卡（`omegamask64-world-operator-bitboard`、`kleinaddr64-ten-generation-throat-zoom`、`primeswar64-six-prime-single-cycle-alu`、`spinor64-overflow-free-vs-ieee754-f64`、`four-mode-u64-silicon-isomorphism-atlas`）与 `A / B / C / D` 四种寄存器分区；双透镜切换在「`精确整数位运算与 Lean 内核透镜（LEAN ✓ / NUM）`」与「`八分弧元硅片硬件诠释透镜（MODEL）`」间原地对照；紫色绘制对角 `8` 位、卦限头、守卫位与 `w` 车道，青色绘制 `56` 位相干、单数代六位地址、指数车道 `2 / 5 / 11` 与 `x, z` 车道，暗墨色绘制双数代六位地址、指数车道 `3 / 7 / 13` 与步数位 `[63:60]` 及 `y` 车道，品红绘制奇偶位与清零／非对称位，中性墨色绘制坐标轴与底板，琥珀色专用于当前这一拍、选中的翻转位与舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的三枚未决 `OPEN` 边界（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch38-unrelativized-p-vs-np-and-independence]）。

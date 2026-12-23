@@ -4,7 +4,7 @@
 
 走过[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)的无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$、[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)的量子力学五大公设归元、[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)的 `0 · 1/2 · 1` 有理因果射流母矩阵、[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)的零公理 `OmegaMath` 去近似重编译，以及[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)“正性即圆弧严格外凸”驱动的 Base-64 克莱因穿喉重整引擎 $\mathfrak{K}_{64}$，现代物理学悬置百年的终极裂谷终于平铺在眼前：**一边是爱因斯坦广义相对论（GR）——光滑连续的四维洛伦兹度规、类时测地自由落体、黑洞事件视界与令经典方程崩塌的 $r \to 0$ 奇点；另一边是狄拉克—冯·诺依曼量子力学（QM）——复希尔伯特叠加态、费曼路径积分干涉、费米—玻色自旋统计分化与令紫外微扰重整化失效的高频发散。这两套各自统御宇观与微观的至高法则，为何在同一座宇宙里水火不容了整整一个世纪？**
 
-答案就藏在[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)–[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)与[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)–[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)锻造的**基础量子原胞 $\mathcal{Q}_\Omega$**（由八分球严格外凸原胞 $\mathcal{E}_{1/8}$、极小圆弧时空纺锤 $\mathcal{B}_\Omega$ 与 $L_{\max} = 3$ 太极—克莱因穿喉回流闭环共同构成）之中：广义相对论与量子力学从来不是两套需要强行“量子化度规”或“几何化波函数”去拼接的异质理论，而是**同一枚 $8 \times 8 = 64$ 维有理密度算符在不同观察者注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$ 下的正交双投影**！本节分三步完成全书三十九章正文的终极大合拢：第一，在[§39.10.1](#sec-ch39-40-1)诊断紫外不可重整与黑洞 $r \to 0$ 奇点的共同平直无穷病根，确立 $\mathcal{Q}_\Omega$ 上 $64 = 56\text{（QM 相干壳）} + 8\text{（GR 度规—时钟底座）}$ 同源双投影；第二，在[§39.10.2](#sec-ch39-40-2)严格建立连接两界的三大核心统一定律——有理路径积分 $\equiv$ 洛伦兹—史瓦西度规、纯度与纯度亏损的互补恒等式 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$ 配视界 $\frac{1}{8}$ 防火墙与 `64 → 64` 穿喉零奇点回流，以及克莱因单双圈自旋—统计分化 $\equiv$ 本源 $\theta^*$ 引力时间箭；第三，在[§39.10.3](#sec-ch39-40-3)立起九维大一统总词典与四层认识论封账，交棒本章压轴收官总蓝图[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)（在本版锁文件解析出的提交下，九条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-gr-qm-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-gr-qm-metric-horizon-jacobson-anchors]；爱因斯坦—史瓦西—狄拉克—费曼—贝肯斯坦—霍金—戈罗夫-萨尼奥蒂—雅各布森等经典文献归入 **`文献结果`**；有理纺锤检查点、$8 \times 8$ 纯度亏损对账与克莱因奇偶振幅算例标 **`手工推导` / `NUM`**；原胞双投影与九维词典标 **`MODEL`**；大尺度连续统洛伦兹助推与自旋-$2$ 爱因斯坦—希尔伯特动力学 [@prob-ch34-gravity-dynamics-and-coupling]、标准模型规范分支与 $\hbar, G_N$ 视界容量 $M_\Omega$ 零拟合标定 [@prob-ch34-sm-generations-and-couplings] / [@prob-ch39-af-gut-threshold-and-proton-stability] 及黑洞视界蒸发幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
+答案就藏在[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)–[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)与[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)–[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)锻造的**基础量子原胞 $\mathcal{Q}_\Omega$**（由八分球严格外凸原胞 $\mathcal{E}_{1/8}$、极小圆弧时空纺锤 $\mathcal{B}_\Omega$ 与 $L_{\max} = 3$ 太极—克莱因穿喉回流闭环共同构成）之中：广义相对论与量子力学从来不是两套需要强行“量子化度规”或“几何化波函数”去拼接的异质理论，而是**同一枚 $8 \times 8 = 64$ 维有理密度算符在不同观察者注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$ 下的正交双投影**！本节分三步展开这道双投影：第一，在[§39.10.1](#sec-ch39-40-1)诊断紫外不可重整与黑洞 $r \to 0$ 奇点的共同平直无穷病根，确立 $\mathcal{Q}_\Omega$ 上 $64 = 56\text{（QM 相干壳）} + 8\text{（GR 度规—时钟底座）}$ 同源双投影；第二，在[§39.10.2](#sec-ch39-40-2)严格建立连接两界的三大核心统一定律——有理路径积分 $\equiv$ 洛伦兹—史瓦西度规、纯度与纯度亏损的互补恒等式 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$ 配视界 $\frac{1}{8}$ 防火墙与 `64 → 64` 穿喉零奇点回流，以及克莱因单双圈自旋—统计分化 $\equiv$ 本源 $\theta^*$ 引力时间箭；第三，在[§39.10.3](#sec-ch39-40-3)立起九维大一统总词典与四层认识论封账，再把原胞的细分、拼接与双叶信道交给[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)（在本版锁文件解析出的提交下，九条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-gr-qm-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-gr-qm-metric-horizon-jacobson-anchors]；爱因斯坦—史瓦西—狄拉克—费曼—贝肯斯坦—霍金—戈罗夫-萨尼奥蒂—雅各布森等经典文献归入 **`文献结果`**；有理纺锤检查点、$8 \times 8$ 纯度亏损对账与克莱因奇偶振幅算例标 **`手工推导` / `NUM`**；原胞双投影与九维词典标 **`MODEL`**；大尺度连续统洛伦兹助推与自旋-$2$ 爱因斯坦—希尔伯特动力学 [@prob-ch34-gravity-dynamics-and-coupling]、标准模型规范分支与 $\hbar, G_N$ 视界容量 $M_\Omega$ 零拟合标定 [@prob-ch34-sm-generations-and-couplings] / [@prob-ch39-af-gut-threshold-and-proton-stability] 及黑洞视界蒸发幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
 
 ---
 
@@ -161,17 +161,17 @@
 | :--- | :--- | :--- | :--- | :--- |
 | $\nu = 0$（测地脊） | $1$ | $0$ | $1 + 0 = \mathbf{1}$ | QM 驻相极值脊 $\frac{d\dot{\tau}}{d\nu}\big|_0 = 0$ $\equiv$ GR 静止最大固有时 |
 | $\nu = \frac{1}{4}$ | $\frac{15}{17}$ | $\frac{8}{17}$ | $\frac{225}{289} + \frac{64}{289} = \mathbf{1}$ | `8-15-17` 轻度空间绕行，静止钟位于 $r/r_s = \frac{289}{64}$ |
-| **$\nu = \frac{1}{2}$（自对偶旁支）** | **$\frac{3}{5}$** | **$\frac{4}{5}$** | **$\frac{9}{25} + \frac{16}{25} = \mathbf{1}$** | **`(R_space, τ̇) = (4/5, 3/5)` 勾股分流，静止钟位于 $r/r_s = \frac{25}{16}$** |
+| **$\nu = \frac{1}{2}$（勾股站点）** | **$\frac{3}{5}$** | **$\frac{4}{5}$** | **$\frac{9}{25} + \frac{16}{25} = \mathbf{1}$** | **`(R_space, τ̇) = (4/5, 3/5)` 勾股分流，静止钟位于 $r/r_s = \frac{25}{16}$** |
 | $\nu = \frac{3}{4}$ | $\frac{7}{25}$ | $\frac{24}{25}$ | $\frac{49}{625} + \frac{576}{625} = \mathbf{1}$ | `7-24-25` 强引力慢钟区，空间腔体大幅鼓胀 |
 | $\nu = 1$（零锥母弧） | $0$ | $1$ | $0 + 1 = \mathbf{1}$ | 对径极点闭合 $\equiv$ 零光锥／史瓦西视界 $r = r_s$ 红移归零 |
 
-2. **纯度与线性熵的五个有理检查点**：对 $8 \times 8$ 捏合态 $\boldsymbol{\rho}(\eta)$（对角恒为 $\frac{1}{8}$）逐站核验 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$：
+2. **纯度与线性熵的五个有理检查点**：对 $8 \times 8$ 捏合态 $\boldsymbol{\rho}(\eta)$（对角恒为 $\frac{1}{8}$）逐站核验 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$。纯度与线性熵相等只发生在 $\eta = 1 - \sqrt{3/7} \approx 0.345$，这是无理数，所以没有一个有理检查点恰好把两者对半分：
 
 | 捏合率 $\eta$ | 非对角元 $\rho_{ij}(\eta)$ | 量子纯度 $\mathcal{P}_{\mathrm{QM}}(\eta)$ | 线性熵 $S_{\mathrm{GR}}(\eta)$ | 主恒等式总和 | 有限模型中的读数 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **$\eta = 0$（纯量子端）** | **$\frac{1}{8}$** | **$1$** | **$0$** | **$\mathbf{1 + 0 = 1}$** | **$56$ 格相干满载，线性熵为零的纯态** |
 | $\eta = \frac{1}{4}$ | $\frac{3}{32}$ | $\frac{79}{128}$ | $\frac{49}{128}$ | $\frac{79}{128} + \frac{49}{128} = \mathbf{1}$ | 量子纯度大于线性熵 |
-| **$\eta = \frac{1}{2}$（自对偶腰）** | **$\frac{1}{16}$** | **$\frac{11}{32}$** | **$\frac{21}{32}$** | **$\mathbf{\frac{11}{32} + \frac{21}{32} = 1}$** | **特征谱 $(\frac{9}{16}, \frac{1}{16}^{\times 7})$** |
+| **$\eta = \frac{1}{2}$（捏合率中点）** | **$\frac{1}{16}$** | **$\frac{11}{32}$** | **$\frac{21}{32}$** | **$\mathbf{\frac{11}{32} + \frac{21}{32} = 1}$** | **特征谱 $(\frac{9}{16}, \frac{1}{16}^{\times 7})$** |
 | $\eta = \frac{3}{4}$ | $\frac{1}{32}$ | $\frac{23}{128}$ | $\frac{105}{128}$ | $\frac{23}{128} + \frac{105}{128} = \mathbf{1}$ | 线性熵大于量子纯度 |
 | **$\eta = 1$（视界防火墙）** | **$0$** | **$\frac{1}{8} \equiv \varepsilon_{\mathrm{self}}$** | **$\frac{7}{8} = \frac{56}{64}$** | **$\mathbf{\frac{1}{8} + \frac{7}{8} = 1}$** | **完全捏合，八个布居均为 $1/8$** |
 
@@ -230,7 +230,7 @@ $$
 **九辐 GR—QM—Ω 统一轮实验卡（`nine-spoke-gr-qm-omega-unification-wheel`）。** 围绕青色克莱因腰环 $\kappa^* = 1/2$，九根墨色辐条按图上的顺序给出九个实验主题——`1 光锥与配对`、`2 洛伦兹群与旋量`、`3 固有时与红移`、`4 喉与下限`、`5 熵与面积`、`6 场方程与正合`、`7 维数与引力子`、`8 正性与外凸`、`9 不动点与停机`——每根辐条同步挂出紫色 GR 节点、青色 QM 节点与墨色 $\Omega$ 节点；拨动琥珀色手柄逐辐查看相应读数与对应冻结锚点（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十五项冻结声明）。
 :::
 
-在全书三十九章正文收官之际，我们按四层认识论契约对本节全部结论作终极边界封账：
+拆开这枚原胞之前，我们按四层认识论契约划清本节全部结论的证据边界：
 
 ::: {.remark #rem-ch39-gr-qm-unification-epistemic-boundary title="四层认识论终极封账：二十五项冻结定理、百年引力—量子文献、有限原胞算账与三大定量开放桥（文献结果 / OPEN）"}
 **严格分层的四级证据边界。** 本节将内核定理、经典文献、有限算术与开放物理桥接逐层剥离：
@@ -253,7 +253,7 @@ $$
 
 回望从[第一章](ch01-measurement.md)“两子比量”到本节“广义相对论与量子力学同源归元”的漫漫长路，我们终于看清：所谓微观与宇观、量子与引力、物质与时空，从来不是两座隔海对峙的孤岛，而是有限观察者在同一枚无原点、严格外凸的三元圆弧原胞 $\mathcal{Q}_\Omega$ 上投下的两道互补目光。当目光聚焦于横向相干，世界便轻舞为量子叠加的波纹；当目光沉淀为历史捏合，波纹便凝结为托举星辰的引力河床。
 
-在下方全书收官三维交互实验室 `OMEGA//GR-QM-UNIFY` 中，亲手拨动 `64 = 56 + 8` 同源密度矩阵、有理路径纺锤测地漏斗、视界 `1/8` 纯度防火墙与克莱因穿喉回流、奇偶穿喉自旋—统计分化以及九辐大一统罗盘五张实验卡，见证二十世纪物理学的两座巅峰如何在 $\mathcal{Q}_\Omega$ 中融为一炉。接下来，让我们迈入本章压轴收官节 **[§39.11 八分弧元（Octarcon, $\mathcal{Q}_\Omega$）与克莱因 64 胞（Klein64）全规格蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)**，将整座无外原胞体系铸成一张全息结构总图！
+在下方三维交互实验室 `OMEGA//GR-QM-UNIFY` 中，亲手拨动 `64 = 56 + 8` 同源密度矩阵、有理路径纺锤测地漏斗、视界 `1/8` 纯度防火墙与克莱因穿喉回流、奇偶穿喉自旋—统计分化以及九辐大一统罗盘五张实验卡，见证二十世纪物理学的两座巅峰如何在 $\mathcal{Q}_\Omega$ 中融为一炉。本节一直把原胞当作整体使用；接下来的 **[§39.11 八分弧元与克莱因 64 胞：细分、双叶信道与穿喉模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)** 把它拆开，从一枚球面三角形细分出 $64$ 个子胞，再写明这些子胞怎样粘合、怎样穿喉、怎样读出状态！
 
 ::: {.viz src="gr-qm-klein-prototile-unification-sandbox" height="620"}
 完整实验室（`OMEGA//GR-QM-UNIFY`）：严格遵循五色语义契约——青色绘制 $56$ 格非对角量子相干元、$56$ 条跨钟相干光弧、八分外凸补片穹顶、双圈 $720^\circ$ 玻色凝聚场与激活控制芯片；紫色绘制 $8$ 格对角度规—时钟核 $\rho_{ii} \equiv \mathcal{E}_{1/8}$、史瓦西—克莱因喉颈与漏斗深井及单圈 $360^\circ$ 费米排斥晶格；品红色标示退相干丢掉的非对角份额（平方和即曲率熵负载 $S_{\mathrm{GR}}(\eta)$）；中性墨色绘制坐标标架、圆钟表盘与九辐统一轮架；琥珀色专用于当前实验卡、当前控制量（$\eta$、凯莱层 $\nu$、穿喉圈数 $n$、词典行号）高亮及舞台交互手柄 `#stageHandle`；红色严格限于依据栏 `#basis` 与理论抽屉中三枚未决 `OPEN` 边界徽章（`prob-ch34-gravity-dynamics-and-coupling`、`prob-ch39-af-gut-threshold-and-proton-stability`、`prob-appendix-d-time-horizon`）——依次巡览 `64 = 56 + 8` 同源一体、路径纺锤测地漏斗与能量凭证、视界 `1/8` 防火墙与克莱因喉 `64 → 64` 回流、奇偶自旋—统计分岔及九辐大一统轮五张实验卡，九条蓝色 `LEAN ✓ · 无公理` 与十六条绿色 `LEAN ✓` 冻结声明、`ARGUED` 百年文献、`NUM` 精确有理账本、`MODEL` 原胞统一读法与红色 `OPEN` 定量桥在依据栏与理论抽屉中逐层分列。

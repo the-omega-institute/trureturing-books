@@ -47,7 +47,7 @@
 第 1 款在完备实内积空间 $E$ 中对闭子模 `visible` 直接调用正交投影范数勾股分解 `Submodule.norm_sq_eq_add_norm_sq_starProjection state visible`，将 $\lVert\mathrm{state}\rVert^2$ 拆为可见投影模方与正交补模方 `residualMass visible state` 之和，再代入假设 `hpurity` 与 `hcoordinates` 即得。第 2 款先由交叉项抵消 $A B^\dagger + B A^\dagger = 0$ 证得反自伴性 $(2 A B^\dagger)^\dagger = -2 A B^\dagger$（`relativeComplexStructure_is_skewAdjoint`），再结合矩阵结合律代入 $B^\dagger B = \frac{1}{2}I_n$ 与 $A A^\dagger = \frac{1}{2}I_n$ 证得右幺正性 $(2 A B^\dagger)(2 A B^\dagger)^\dagger = 4 A (B^\dagger B) A^\dagger = I_n$（`relativeComplexStructure_mul_conjTranspose`），最后调用 [`square_eq_neg_one_of_skewAdjoint_unitary`](lean:D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.square_eq_neg_one_of_skewAdjoint_unitary) 导出平方等于 $-I_n$。第 3 款展开携带证明的客观断言定义 `ObjectiveInterpretationClaim`，直接提取跨越全体满足 `isFixedMeaning context meaning` 对偶实例一致成立的公共因子见证 `commonFactor`。完整证明由 Lean 内核检查。
 :::
 
-站在第三十八章的收束高台回望全书十部征程，从[第一章](ch01-measurement.md)把“量子”还原为平视动词，到本章写出“观察者即宇宙本体”，我们走完了一座**分四步彻底砍净“隐藏第 3 点 $C$”的认知阶梯（`MODEL`（模型诠释））**。下框将这四重演进阶段列成一张总表，其后的图把它们画成一级级台阶：
+站在这里回望来路，从[第一章](ch01-measurement.md)把“量子”还原为平视动词，到本章写出“观察者即宇宙本体”，我们走完了一座**分四步彻底砍净“隐藏第 3 点 $C$”的认知阶梯（`MODEL`（模型诠释））**。下框将这四重演进阶段列成一张总表，其后的图把它们画成一级级台阶：
 
 ::: {.remark #rem-ch39-four-stage-endgame-table title="砍除隐藏“第 3 点 C”的四阶认知演进总表与单侧双覆叠全景图（本书模型，附文献背景）"}
 **本书的诠释模型（`MODEL`）；所引文献背景未在本书形式化，形式化内核定理标 `LEAN ✓`。** 下表综合对照近代认识论与计算机体系结构文献背景（见 [@rem-ch39-von-neumann-scott-reflexive-domain-literature]、[@rem-ch39-kant-yoneda-lemma-literature] 与 [@rem-ch39-cartan-penrose-hestenes-fierz-literature]）与本书十部曲四阶本体论演进模型（`MODEL`，形式化内核定理标为 `LEAN ✓`）：

@@ -159,7 +159,7 @@ $\mathbb{F}_2^3$ 三维布尔叉积非结合括号手性（`OMEGA//ORTHOLISP-64`
 
 ## 38.45.4 无指针三维同像语言模型 $\mathfrak{L}_{\mathrm{Ortho64}}$、零浮点精确账本、超深宏展开开放课题与四层认识论封账 {#sec-ch38-45-4}
 
-我们将 `OrthoLisp-64` 的寄存器位域语法、单比特克莱因同像翻转与 `Posit[X]` 环境帧语义封装为正式模型定义，并完成本章压轴的四层认识论封账：
+我们将 `OrthoLisp-64` 的寄存器位域语法、单比特克莱因同像翻转与 `Posit[X]` 环境帧语义封装为正式模型定义，并完成本节的四层认识论封账：
 
 ::: {.definition #def-ch38-ortholisp64-homoiconic-register-language-model title="OrthoLisp-64 单寄存器无指针三维正交同像语言模型（MODEL）"}
 **`OrthoLisp-64`** 的设计用以下五元组表示（`MODEL`）。前四项给出单字模型的布局与求值原语，第五项记录拟议的多字布局。

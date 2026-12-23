@@ -225,7 +225,7 @@ $$
 
 针孔迷宫的两种实现更新同一个状态序列。逐格实现用了 `704` 次格点更新，整字实现用了 `11` 次全场逻辑更新。跨尺度时，`0x0000000000330033 << 42` 确定了 `PEXT` 与 `PDEP` 使用的八位窗口。
 
-既然原生 `ChairTile64` 状态机能够在单枚 `u64` 上剥离单头扫描与进位伪时间，一个紧随其后的软件工程核心问题随之浮现：**人类几十年来写下的海量传统命令式与函数式程序（充满 `for` 循环、`if-else` 跳转与一维标量加法），能不能被编译器自动翻译到 `OQR-64`／`ChairTile64` 上运行，哪些内核能受益，各自又受到哪些依赖的约束？** 这正是下一节[§38.44 传统程序向 `OQR-64` 的空间升维编译、翻译等价性验证与 $\mathbf{NC}$／$\mathbf{P}$-完全性边界](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)即将展开的主题。
+既然原生 `ChairTile64` 状态机能够在单枚 `u64` 上剥离单头扫描与进位伪时间，一个紧随其后的软件工程核心问题随之浮现：**人类几十年来写下的海量传统命令式与函数式程序（充满 `for` 循环、`if-else` 跳转与一维标量加法），能不能被编译器自动翻译到 `OQR-64`／`ChairTile64` 上运行，哪些内核能受益，各自又受到哪些依赖的约束？** 这正是下一节[§38.44 从传统命令式程序到 `OQR-64` 的空间升维编译](ch38-s44-spatial-lifting-compiler-translation-validation-and-nc-pcomplete-boundary.md)即将展开的主题。
 
 <a id="chair-exec64-full-lab"></a>
 

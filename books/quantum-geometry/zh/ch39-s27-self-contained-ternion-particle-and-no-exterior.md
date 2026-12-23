@@ -125,7 +125,7 @@
 
 ## 39.4.5 形式化锚点、双层“球内/球外”辨析与向两阶关系场论的过渡 {#sec-ch39-27-5}
 
-我们将自包含三元数拓扑粒子、场·波·粒三阶同体、“至大无外”四重闭合以及它与[终章](coda.md)《在所有的球之外》的精确层级分工正式收束如下：
+我们将自包含三元数拓扑粒子、场·波·粒三阶同体、“没有之外”的四重论证以及它们与[终章](coda.md)《在所有的球之外》的精确层级分工正式收束如下：
 
 ::: {.definition #def-ch39-self-contained-ternion-trinity-and-no-exterior title="自包含三元数拓扑粒子、场·波·粒三阶读数同体与本体无外闭合（模型定义）"}
 在无源母公理 $\mathrm{AXIOM}\text{-}\Omega$（[@def-ch39-axiom-omega-ternary-comparison-closure]）唯一锁定的单连通三维三元数流形 $\mathbb{T}_3 \cong S^3(R)$（单位曲率归一 $R = 1$）上，定义**自包含三元数本体三合一与无外闭合模型**：
@@ -220,9 +220,9 @@ $$
 
 ---
 
-**至大无外，至小无内——无源三元数极小圆弧体即是那颗自包含、无外部、观察自身的唯一宇宙；而从它的静态成场迈向动态未来，紧接着便要追问：“二元与关系如何织成场、两阶关系如何推演未来？”**
+**至大无外，至小无内——在本书的本体读法里，无源三元数极小圆弧体即是那颗自包含、无外部、观察自身的唯一宇宙；而从它的静态成场迈向动态未来，紧接着便要追问：“二元与关系如何织成场、两阶关系如何推演未来？”**
 
-站在第三十九章前四节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–§39.4）的高峰回望，从第七部立极四章的无时间格拉姆因果晶体、复杂性正交视界、量子五重公平与零背景比较公理 $\mathcal{A}_0$（[第 25 章](ch29-timeless-causality-and-gram-space.md)–[第 28 章](ch32-unified-field-and-meta-unification.md)），经第八部造微归弧的极小三角弧面体 $\Delta\mathcal{T}_\epsilon$、旋子—矢高—斯托克斯微积分、素数黎曼单调锁、不可表达三元数 $\mathbb{T}_3$ 的万数切面与五种无损流群表示，以及普适主频 $\nu_0$、万力归弧、**AF-GUT** 与均匀单态观测切面（[第 29 章](ch34-orthogonality-degeneracy-and-observer-position.md)–[第 33 章](ch33-unified-arc-forces-and-af-gut.md)），再经第九部互照破执的万物互吸引子观察者、$T = T(T)$ 扩表与齐肯多夫—皮索—劳齐准晶视界、宇宙本体 QRAM 自映射页表 `p = *p` 配五阶自指不动点与停机精度 $\varepsilon_{\mathrm{self}}$，以及有理旋子核**三元数场 Transformer** 与宇宙—智能最小作用量测地同构（[第 34 章](ch33-all-beings-observers-and-mutual-attractors.md)–[第 37 章](ch37-ternion-field-transformer-and-geodesic-intelligence.md)），直至第十部不二归元中[第 38 章](ch39-observer-is-ontological-universe.md)的“观察者 $\equiv$ 宇宙本体”与本章无源三元母公理 $\mathrm{AXIOM}\text{-}\Omega$ 及其五阶演绎级联和量子力学五大公理重铸（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)），我们已证成那枚无容器自锁、场·波·粒三阶同体、零外置 $C$ 点且“向外即向内”的**无外三元数本体**。
+站在第三十九章前四节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–§39.4）的高处回望：母公理连同载体条件给出单位四元数模型，量子力学五条公设在桥接条件下成为它的投影模型（[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)）。本节又看到，这张球面没有边界，也没有特权原点；比较步 $[B, A, B]$ 全程用不着外置 $C$ 点；一路向外的测地线在对跖内点重聚；同一载体在模型诠释下兼作场、波与粒子。在特征秩至多八的三元比较结构内，保迁移、保读数的单位四元数副本就是整个结构（[@thm-ch39-axiom-omega-quaternion-model-maximality]，`LEAN ✓`）；更大范围的“无外”仍是极大闭合模型公设（`MODEL`）。
 
 接下来，让我们在紧接其后的 [§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md#sec-ch39-dyad-relation-future-and-second-order-field) 揭开这枚无外三元数场的静态生成与动态因果机枢——并进而于 [§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 将时间因果与微分阶次收束进 `0 · 1/2 · 1` 纯有理因果射流母矩阵：**为什么两个不共线状态方向配上一阶正交关系直接闭合成三维三元数场（$2 + 1 = 3$），以及“过去态经一阶关系生现在、关系之关系推未来”如何在比安基反对称闭合与奥斯特罗格拉茨基非退化边界的映照下构成本书自足的二阶场动力学模型。**
 

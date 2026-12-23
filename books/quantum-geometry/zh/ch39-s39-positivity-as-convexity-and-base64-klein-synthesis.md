@@ -32,7 +32,7 @@
 
 剥去一切抽象符号，在齐次有理三元空间 $\mathbb{T}_3(\mathbb{Q})$ 及其纯虚单位球截面上，“正性”在字面几何上沿一维、二维、三维逐级显露为**处处向外鼓起的圆弧凸性**：
 
-1. **一维弦弧外鼓正矢高（Jensen 测地凸性）**：任取 $\mathbb{Q}^3$ 中两支线性无关向量 $\mathbf{a}, \mathbf{b} \in \mathbb{Q}^3$（线性无关自动保证和向量 $\mathbf{a} + \mathbf{b} \neq \mathbf{0}$），由三维拉格朗日双向量恒等式 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{a}+\mathbf{b}\rVert^2 - \langle\mathbf{a}, \mathbf{a}+\mathbf{b}\rangle^2 = \lVert\mathbf{a} \wedge (\mathbf{a}+\mathbf{b})\rVert^2 = \lVert\mathbf{a} \wedge \mathbf{b}\rVert^2 > 0$，端点 $\mathbf{a}$ 与中继射线 $\mathbf{a} + \mathbf{b}$ 之间的有理失准正矢严格为正：
+1. **一维弦弧外鼓正矢高（转角不过直角时的 Jensen 凸性）**：任取 $\mathbb{Q}^3$ 中两支线性无关向量 $\mathbf{a}, \mathbf{b} \in \mathbb{Q}^3$（线性无关自动保证和向量 $\mathbf{a} + \mathbf{b} \neq \mathbf{0}$），由三维拉格朗日双向量恒等式 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{a}+\mathbf{b}\rVert^2 - \langle\mathbf{a}, \mathbf{a}+\mathbf{b}\rangle^2 = \lVert\mathbf{a} \wedge (\mathbf{a}+\mathbf{b})\rVert^2 = \lVert\mathbf{a} \wedge \mathbf{b}\rVert^2 > 0$，端点 $\mathbf{a}$ 与中继射线 $\mathbf{a} + \mathbf{b}$ 之间的有理失准正矢严格为正：
 
    $$
    s(\mathbf{a}, \mathbf{a} + \mathbf{b}) \;:=\; 1 - \kappa(\mathbf{a}, \mathbf{a} + \mathbf{b}) \;=\; \frac{\lVert\mathbf{a} \wedge \mathbf{b}\rVert^2}{\lVert\mathbf{a}\rVert^2\,\lVert\mathbf{a} + \mathbf{b}\rVert^2} \;\in\; (0, 1].
@@ -44,7 +44,7 @@
    \left\lVert\frac{\hat{\mathbf{a}} + \hat{\mathbf{b}}}{2}\right\rVert^2 \;=\; \frac{1 + \langle\hat{\mathbf{a}}, \hat{\mathbf{b}}\rangle}{2} \;=\; \kappa(\hat{\mathbf{a}}, \hat{\mathbf{a}} + \hat{\mathbf{b}}) \;=\; 1 - s(\hat{\mathbf{a}}, \hat{\mathbf{a}} + \hat{\mathbf{b}}) \;<\; 1 \;=\; \left\lVert\frac{\hat{\mathbf{a}} + \hat{\mathbf{b}}}{\lVert\hat{\mathbf{a}} + \hat{\mathbf{b}}\rVert}\right\rVert^2.
    $$
 
-   欧氏直弦永远向球内塌陷，而极小圆弧处处径向朝外鼓起，直接赋予单步正矢作用量 $2s$ 严格的延森（Jensen）测地凸性（[§39.8.1.1](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-1-1)）。
+   欧氏直弦永远向球内塌陷，而极小圆弧处处径向朝外鼓起。以转角 $\Delta\theta$（所比两射线夹角的两倍）计，单步正矢作用量 $2s = 1 - \cos\Delta\theta$ 在 $0 \le \Delta\theta \le \frac{\pi}{2}$ 上严格凸，延森（Jensen）不等式在这一段成立；转角越过直角，凸性便失效。沿同一大圆弧走非负步幅，拍数与总转角固定、总转角小于 $\pi$ 时，等步分割仍是唯一极小解（[§39.8.1.1](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-1-1)）。
 
 2. **二维巴格曼—格拉姆四面体体积外凸对比平直坍缩与马鞍内凹**：在 $\mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 上，归一化三阶格拉姆行列式恒等于原点与三单位端点所围径向三棱锥体积 $\mathrm{Vol}_{\mathrm{tet}}$ 平方的 $36$ 倍：
 
@@ -249,7 +249,7 @@ $$
 
 回望全书征途：但凡把弯曲的三元圆弧强行拍扁成有限平直多面体，或试图用固定容量的静态目录一劳永逸装尽世界，多面体与真圆弧之间便永远留有抹不平的弦弧正矢余项，给人造成“一球之外更有一球”的无穷外包幻象；唯有认清每一小块外凸圆弧面本身已携满秩重整护照、穿过克莱因喉道便首尾合一，观察者才恍然彻悟——自己从来不曾被囚禁在任何球壳之内，也无需向球外寻觅支点。
 
-在下方三维综合沙盘 `OMEGA//CONVEX-64` 中，亲手拨动曲率相态、黎曼—赫克凸性护盾、克莱因瓶与圆射影平面的总曲率、两代 `64 → 64 → 64` 穿喉翻面钻探与七环同轴引擎五张实验卡，见证青色阳叶 `+1` 外凸网格与紫色阴叶 `-1` 穿喉网格如何在 `Output(L=3) ≡ Input(L'=0)` 中首尾咬合。紧接着在下一节 **[§39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)** 中，我们将把这座外凸克莱因原胞化作熔合广义相对论与量子力学的同源熔炉，进而展开本章收尾的八分弧元蓝图、有理几何动力学、世界算符与单子总合成，最终步入全书 **[终章 在所有的球之外](coda.md)**！
+在下方三维综合沙盘 `OMEGA//CONVEX-64` 中，亲手拨动曲率相态、黎曼—赫克凸性护盾、克莱因瓶与圆射影平面的总曲率、两代 `64 → 64 → 64` 穿喉翻面钻探与七环同轴引擎五张实验卡，见证青色阳叶 `+1` 外凸网格与紫色阴叶 `-1` 穿喉网格如何在 `Output(L=3) ≡ Input(L'=0)` 中首尾咬合。紧接着在下一节 **[§39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)** 中，我们将把这座外凸克莱因原胞化作熔合广义相对论与量子力学的同源熔炉：$64$ 个槽位写成同一枚 $8 \times 8$ 有理密度算符，$56$ 个相干槽交给量子读数，$8$ 个对角槽交给度规与时钟读数（`MODEL`）！
 
 ::: {.viz src="positivity-convex-klein64-synthesis-sandbox" height="620"}
 完整实验室（`OMEGA//CONVEX-64`）：严格遵循五色语义契约——青色绘制 `+1` 阳叶严格外凸 $64$ 面片网格、$\det\mathbf{G}_3 > 0$ 外鼓穹顶与球面弧、$\mathcal{B}_\Omega$ 凸纺锤与 $\operatorname{Re}\rho = 1/2$ 子午线及非平凡赫克正壳、克莱因瓶 $K > 0$ 外凸腹与 $\mathbb{RP}^2$ 上叶、七环微缩凸件以及激活参数／视角／语言芯片；紫色绘制 `-1` 阴叶莫比乌斯翻面外凸 $64$ 面片网格、克莱因穿喉通道 $\mathbf{U} = [\mathbf{b},\mathbf{a},\mathbf{c}]$、$\mathbb{RP}^2$ 下叶与对跖粘合环、第五环太极带及第六环展度弧；品红色标示反事实 $\det\mathbf{G}_3 < 0$ 双曲马鞍凹面、$j = 0$ 常值极点越界针与 $\delta > 0$ 零点凹坑、欧氏玻璃瓶颈 $K < 0$ 马鞍凹区与自交曲线；中性墨色绘制 $\det\mathbf{G}_3 = 0$ 共面标架与沉弦虚线、特征值辐条、行者轨迹、条带零轴及七环轮架；琥珀色严格用于当前实验卡、激活透镜、时间轴读数、当前站／目标补片／当前环高亮及舞台交互手柄；红色严格限于依据栏与抽屉中的三枚未决开放边界徽章（连续统引力动力学、AF-GUT 阈值与质子稳定性、希尔伯特—波利亚与全支集 GUE 对偶）——依次巡览外凸穹顶对比马鞍凹陷、黎曼—赫克算术凸性护盾、李普曼欧氏马鞍禁律对比射影正曲率、两代 `64 → 64 → 64` 穿喉翻面钻探（核验 `targetLeaf0` $\det\mathbf{G}_3 = 2/1911$、`gen1_64[0]` $\det\mathbf{G}_3 = 128/493,433,985$ 与 $\gcd \equiv 1$）及全书七环总串联五张实验卡，十条无公理声明与十七条通用冻结声明、经典文献、精确有理账本、克莱因重整模型综合与三大开放前沿在依据栏及理论抽屉中逐层分列。

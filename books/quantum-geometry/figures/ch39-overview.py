@@ -1,5 +1,5 @@
-"""第三十九章地图：无原点三元闭合、五层级联与霍普夫投影。
-Chapter 39 at a glance: ternary closure, the five-tier cascade and Hopf projection.
+"""第三十九章地图：无原点三元闭合、圆弧几何与四组并列结果、霍普夫投影。
+Chapter 39 at a glance: ternary closure, arc geometry with four parallel groups of results, and Hopf projection.
 """
 
 import cmath
@@ -10,8 +10,8 @@ from _overview import label, title
 SIZE = (740, 280)
 WRAP = True
 ALT = {
-    "zh": "第一栏以圆上的三次比较和半正定重叠核示意大一统母公理，中心无外定原点。第二栏从几何与微积分逐级过渡到等节拍堆测地线。第三栏将同一霍普夫纤维的相位投到一个点，再给出两路玻恩权重和堆阶梯消去。",
-    "en": "Panel I illustrates the mother axiom with a triangle of comparisons and a PSD overlap kernel, without a distinguished external origin. Panel II traces five tiers from arc calculus to heap geodesics. Panel III maps a phase fiber to one Hopf base point and shows the two Born weights and heap cancellation.",
+    "zh": "第一栏以圆上的三次比较和半正定重叠核示意大一统母公理，中心无外定原点。第二栏由上到下列出五阶：第一阶是圆弧几何与微积分，其后等钟相对论、四力圆弧统一、临界算术谱与堆测地线四组结果并列，箭头只表示阅读次序。第三栏将同一霍普夫纤维的相位投到一个点，再给出两路玻恩权重和堆阶梯消去。",
+    "en": "Panel I illustrates the mother axiom with a triangle of comparisons and a PSD overlap kernel, without a distinguished external origin. Panel II lists five tiers from top to bottom: arc geometry and calculus first, then four parallel groups of results on equal-clock relativity, four-force unification, critical arithmetic and heap geodesics, with arrows for reading order only. Panel III maps a phase fiber to one Hopf base point and shows the two Born weights and heap cancellation.",
 }
 
 
@@ -37,7 +37,7 @@ def closure(panel):
 
 
 def cascade(panel):
-    title(panel, "II　五层推演", "II  Five-tier cascade")
+    title(panel, "II　几何与四组并列结果", "II  Geometry and four groups")
     contents = (
         ("圆弧几何与微积分", "Geometry and calculus"),
         ("等钟相对论", "Equal-clock relativity"),
@@ -53,7 +53,7 @@ def cascade(panel):
         if previous:
             panel.link(previous, level, "dim", head=6)
         previous = level
-    label(panel, 269, "母公理的桥接推演", "Axiom and its bridges", size=13, color="dim")
+    label(panel, 269, "箭头只表示阅读次序", "Arrows show reading order", size=13, color="dim")
 
 
 def hopf(panel):

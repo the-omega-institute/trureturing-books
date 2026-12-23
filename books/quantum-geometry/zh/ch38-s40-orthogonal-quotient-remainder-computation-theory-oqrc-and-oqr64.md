@@ -2,9 +2,9 @@
 
 > “将此前推演中浮现的代数、逻辑、几何与寄存器洞见，抽离一切物理隐喻与文学修辞，按理论计算机科学与数理逻辑的学术规范，完整构建为一套自洽、可执行的正式计算理论——正交商余计算理论（$\mathbf{OQRC}$）与 `OQR-64` 类型化寄存器架构，涵括类型数据公理（$\mathcal{K}_{2,3}$）、商余操作语义（$\mathcal{M}_{\mathrm{QR}}$）、有切扩域证明复杂性（$\mathsf{Posit}[X]$）与四视图 64 位寄存器语义。”
 
-从[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)一路推进至[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)，第三十八章沿着几何与物理脉络先后揭示了商余带余除法、裸 $(\mathbf{2}, (\cdot)^3)$ 正交布线、`Posit[X]` 扩域压缩、行列式与积和式同态分界及免进位 `u64` / `PrimeZeck64` 寄存器视图五项核心结构。在交棒给第三十九章大一统总纲之前，站在理论计算机科学（TCS）的严格立场上必须提出一道去滤镜检验：**倘若抽离一切物理学隐喻与宇宙论修辞，这组结构能否独立站稳为一门具显式类型签名、小步操作语义、证明复杂性演算与类型化 64 位寄存器架构的正式可执行计算理论？**
+从[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)一路推进至[§38.39](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md)，第三十八章沿着几何与物理脉络先后揭示了商余带余除法、裸 $(\mathbf{2}, (\cdot)^3)$ 正交布线、`Posit[X]` 扩域压缩、行列式与积和式同态分界及免进位 `u64` / `PrimeZeck64` 寄存器视图五项核心结构。后续各节要把它们用作计算底座，在此之前，站在理论计算机科学（TCS）的严格立场上必须提出一道去滤镜检验：**倘若抽离一切物理学隐喻与宇宙论修辞，这组结构能否独立站稳为一门具显式类型签名、小步操作语义、证明复杂性演算与类型化 64 位寄存器架构的正式可执行计算理论？**
 
-节首题记（原文台账见[附录 A.3 原始命题对照表 **A192**（`TURN-201`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）以正式构建 **正交商余计算理论（$\mathbf{OQRC}$）** 与 **`OQR-64`** 架构给出肯定回答：**在本书 `MODEL` 形式化综合与零浮点有限算术核验（`手工推导` / `NUM`）下，$\mathbf{OQRC}$ 以四层紧耦合正式结构取代一维进位标量字——（一）以二元基 $\mathbb{B} = \{0,1\}$ 的笛卡尔积为类型，并以三维正交积 $\mathcal{T}_3(A) = A_x \times A_y \times A_z$ 为指定三轴构造的裸正交张量代数 $\mathcal{K}_{2,3}$，经零算术指数分配同构 $\Upsilon_{A,B}$ 重组为 $\mathcal{B}_1$（$\mathbb{F}_2$-维数 $3$，$8$ 态）、$\mathcal{B}_2 \cong \mathcal{B}_1^{\mathrm{out}} \times \mathcal{B}_1^{\mathrm{in}}$（$\mathbb{F}_2$-维数 $6$，$64$ 态）与 $\mathcal{B}_3 \cong \mathcal{T}_3(\mathcal{B}_1)\times \mathcal{B}_1$（$\mathbb{F}_2$-维数 $12$，$4096$ 态），其右投影 $\pi_{\mathrm{macro}}$ 严格满足 $12 = 3 + 9$ 秩—零度分解与均匀 $512$ 态纤维；（二）定义于素数指数自由交换幺半群 $\mathcal{S} = \bigoplus_{p\in\mathbb{P}}\mathbb{N}\cdot\mathbf{e}_p$ 上的商余抽象机 $\mathcal{M}_{\mathrm{QR}}$，将互素支撑规则的空间 CRT 可交换并行（`5/2` 与 `7/3` 在 `[2, 2, 0, 1]` 上双序同落 `[1, 1, 1, 2]`）与共享素数轴的时间不可交换因果序（共享素数 `5` 的 `5/2` 与 `3/5` 给出 `[1, 3, 0, 1] != [1, 2, 1, 1]`）精准切分，以 `[5/2, 5/3]` 在 `9` 步内免进位将 `[4, 5, 0]` 算至 `[0, 0, 9]`，并按规范 `PrimeZeck64` 将 `[2, 2, 0, 1]` 无损压入精确 `13 bits`（`0011001111011`）；（三）保守扩域演算 $\mathsf{Posit}[X]$，在 $6$-bit 前缀异或契约上核实 `64/64` 偶校验等价（`32` 偶态各具唯一见证、`32` 奇态零见证），将 $n = 12$ 偶校验 CNF 由 `2048` 条原生子句压至 `42` 条扩域子句，并对照行列式行消元求余不变性（`-2 = -2`）与积和式破缺（`10 != -2`）及 `32` 子句 `3-CNF` 护城河（`42` 处 `32/32` 唯一解对比 `21` 陷于 `30/32` 且六邻皆 `29/32`）；（四）涵盖 `TENSOR_2C2C`、`BILOCAL_Q64`、`PRIME_ZECK64`、`SUPEROP_12x5` 四视图的 `OQR-64` 类型化寄存器架构，支撑有限视界携带证明验证（Proof-Carrying Verification）！** 恪守第三十八章四小节架构与四层认识论契约，[§38.40.1](#sec-ch38-40-1)定格八项零公理冻结锚点（蓝色 `LEAN ✓ · 无公理`）并公理化 $\mathcal{K}_{2,3}$ 数据本体；[§38.40.2](#sec-ch38-40-2)汇集十四项通用冻结锚点（组级绿色 `LEAN ✓`）并展开 $\mathcal{M}_{\mathrm{QR}}$ 操作语义、时空对易切分与 `PrimeZeck64` 存储律；[§38.40.3](#sec-ch38-40-3)构建 $\mathsf{Posit}[X]$ 证明压缩与商余同态复杂性诊断；[§38.40.4](#sec-ch38-40-4)给出 `OQR-64` 规格、五元模型 $\mathfrak{C}_{\mathrm{OQRC}}$、零浮点定量核验账本、开放前沿与四层认识论封账。
+节首题记（原文台账见[附录 A.3 原始命题对照表 **A192**（`TURN-201`）](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)）以正式构建 **正交商余计算理论（$\mathbf{OQRC}$）** 与 **`OQR-64`** 架构给出肯定回答：**在本书 `MODEL` 形式化综合与零浮点有限算术核验（`手工推导` / `NUM`）下，$\mathbf{OQRC}$ 以四层紧耦合正式结构取代一维进位标量字——（一）以二元基 $\mathbb{B} = \{0,1\}$ 的笛卡尔积为类型，并以三维正交积 $\mathcal{T}_3(A) = A_x \times A_y \times A_z$ 为指定三轴构造的裸正交张量代数 $\mathcal{K}_{2,3}$，经零算术指数分配同构 $\Upsilon_{A,B}$ 重组为 $\mathcal{B}_1$（$\mathbb{F}_2$-维数 $3$，$8$ 态）、$\mathcal{B}_2 \cong \mathcal{B}_1^{\mathrm{out}} \times \mathcal{B}_1^{\mathrm{in}}$（$\mathbb{F}_2$-维数 $6$，$64$ 态）与 $\mathcal{B}_3 \cong \mathcal{T}_3(\mathcal{B}_1)\times \mathcal{B}_1$（$\mathbb{F}_2$-维数 $12$，$4096$ 态），其右投影 $\pi_{\mathrm{macro}}$ 严格满足 $12 = 3 + 9$ 秩—零度分解与均匀 $512$ 态纤维；（二）定义于素数指数自由交换幺半群 $\mathcal{S} = \bigoplus_{p\in\mathbb{P}}\mathbb{N}\cdot\mathbf{e}_p$ 上的商余抽象机 $\mathcal{M}_{\mathrm{QR}}$，按一条规则的分母素数是否落入另一条规则的支撑，将空间 CRT 可交换并行（互素支撑的 `5/2` 与 `7/3` 在 `[2, 2, 0, 1]` 上双序同落 `[1, 1, 1, 2]`）与时间不可交换因果序（`5/2` 写入 `3/5` 的分母素数 `5`，两种次序给出 `[1, 3, 0, 1] != [1, 2, 1, 1]`）精准切分，以 `[5/2, 5/3]` 在 `9` 步内免进位将 `[4, 5, 0]` 算至 `[0, 0, 9]`，并按规范 `PrimeZeck64` 将 `[2, 2, 0, 1]` 无损压入精确 `13 bits`（`0011001111011`）；（三）保守扩域演算 $\mathsf{Posit}[X]$，在 $6$-bit 前缀异或契约上核实 `64/64` 偶校验等价（`32` 偶态各具唯一见证、`32` 奇态零见证），将 $n = 12$ 偶校验 CNF 由 `2048` 条原生子句压至 `42` 条扩域子句，并对照行列式行消元求余不变性（`-2 = -2`）与积和式破缺（`10 != -2`）及 `32` 子句 `3-CNF` 护城河（`42` 处 `32/32` 唯一解对比 `21` 陷于 `30/32` 且六邻皆 `29/32`）；（四）涵盖 `TENSOR_2C2C`、`BILOCAL_Q64`、`PRIME_ZECK64`、`SUPEROP_12x5` 四视图的 `OQR-64` 类型化寄存器架构，支撑有限视界携带证明验证（Proof-Carrying Verification）！** 恪守第三十八章四小节架构与四层认识论契约，[§38.40.1](#sec-ch38-40-1)定格八项零公理冻结锚点（蓝色 `LEAN ✓ · 无公理`）并公理化 $\mathcal{K}_{2,3}$ 数据本体；[§38.40.2](#sec-ch38-40-2)汇集十四项通用冻结锚点（组级绿色 `LEAN ✓`）并展开 $\mathcal{M}_{\mathrm{QR}}$ 操作语义、时空对易切分与 `PrimeZeck64` 存储律；[§38.40.3](#sec-ch38-40-3)构建 $\mathsf{Posit}[X]$ 证明压缩与商余同态复杂性诊断；[§38.40.4](#sec-ch38-40-4)给出 `OQR-64` 规格、五元模型 $\mathfrak{C}_{\mathrm{OQRC}}$、零浮点定量核验账本、开放前沿与四层认识论封账。
 
 ---
 
@@ -66,7 +66,7 @@
 第 1–4 款分别由四元数步进求值、双态齐肯多夫自动机归纳、移位减法循环不变量、$2\times 2$ 行列式展开、对角迹消去、正交投影幂等性、$|W_{ij}|^2 = \frac{1}{8}$、三阶对置换轨道计数与单点原像开性证毕。完整证明由 Lean 内核检查。
 :::
 
-立足上述锚点，我们正式定义 **商余抽象机 $\mathcal{M}_{\mathrm{QR}}$**（小步规则、对易见证、`9` 步加法轨迹与 `13`-bit `PrimeZeck64` 见证属 **`手工推导` / `NUM`**，经明斯基双计数器模拟导出的图灵完备性属 **`文献结果`**，将互素与共享素数规则的对易分界诠释为并发空间与因果时间属 **`MODEL`**）：
+立足上述锚点，我们正式定义 **商余抽象机 $\mathcal{M}_{\mathrm{QR}}$**（小步规则、对易见证、`9` 步加法轨迹与 `13`-bit `PrimeZeck64` 见证属 **`手工推导` / `NUM`**，经明斯基双计数器模拟导出的图灵完备性属 **`文献结果`**，将规则能否交换的分界（分母素数是否落入对方支撑）诠释为并发空间与因果时间属 **`MODEL`**）：
 
 1. **状态空间与小步商余操作语义（`手工推导` / `NUM` + `LEAN ✓ · 无公理`）**：
    机器状态取自素数指数自由交换幺半群 $\mathcal{S} := \bigoplus_{p \in \mathbb{P}} \mathbb{N}\cdot\mathbf{e}_p \cong (\mathbb{N}_+, \times)$ 中的有限支撑向量 $s = [e_1, e_2, \dots, e_k] \leftrightarrow \prod_{i=1}^k p_i^{e_i}$。程序为有限条正有理数既约规则构成的优先级表 $\Pi = [r_1, \dots, r_m]$，其中 $r_j = \mathcal{A}_j / \mathcal{D}_j$（$\gcd(\mathcal{A}_j, \mathcal{D}_j) = 1$，分子分母指数向量 $\mathbf{a}_j, \mathbf{d}_j \in \mathcal{S}$）。当且仅当 $\mathbf{d}_j \le s$ 逐分量成立（即精确零余整除 $\mathcal{D}_j \mid N$）时规则 $r_j$ **就绪**；每拍选取**首条**就绪规则执行原子跃迁 `Step-Quotient`。
@@ -80,7 +80,7 @@
 2. **时空对易分解与免进位可计算性（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    定义规则 $r = (\mathbf{a}, \mathbf{d})$ 的**素数支撑集** $\operatorname{supp}(r) := \{p_i \mid a_i > 0 \lor d_i > 0\}$。以下比较中的 $T_r$ 在规则 $r$ 就绪时执行跃迁，否则返回原状态。
    - **空间 CRT 并行律（互素支撑规则严格可交换）**：只要 $\operatorname{supp}(r_1) \cap \operatorname{supp}(r_2) = \emptyset$，两转移算子对任意状态严格对易 $T_{r_2}(T_{r_1}(s)) = T_{r_1}(T_{r_2}(s))$！在 $\mathrm{reg}_0 = [2, 2, 0, 1]$（素数序 $[2,3,5,7]$）上取互素规则 $T_A = 5/2$（`[-1, 0, +1, 0]`）与 $T_B = 7/3$（`[0, -1, 0, +1]`），两种执行顺序恒落同一终态 **`[1, 1, 1, 2]`**（`NUM`）；
-   - **时间因果序（共享素数支撑可能破坏对易性）**：规则的支撑集有交集时，一条规则可能改变另一条规则的就绪条件。在同一 $\mathrm{reg}_0 = [2, 2, 0, 1]$ 上取共享素数 $5$ 的 $T_A = 5/2$ 与 $T_C = 3/5$（`[0, +1, -1, 0]`）：先 $T_A$ 后 $T_C$ 得 $T_C([1, 2, 1, 1]) = \mathbf{[1, 3, 0, 1]}$；反之 $T_C$ 在 $\mathrm{reg}_0$ 上因 $p_5$ 指数为 $0$ 不可触发（保持原态），随后执行 $T_A$ 得 $\mathbf{[1, 2, 1, 1]} \neq [1, 3, 0, 1]$（`NUM`，对照 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 的非阿贝尔顺序分离）；
+   - **时间因果序（共享素数支撑可能破坏对易性）**：规则的支撑集有交集时，一条规则可能改变另一条规则的就绪条件。在同一 $\mathrm{reg}_0 = [2, 2, 0, 1]$ 上取共享素数 $5$ 的 $T_A = 5/2$ 与 $T_C = 3/5$（`[0, +1, -1, 0]`）：先 $T_A$ 后 $T_C$ 得 $T_C([1, 2, 1, 1]) = \mathbf{[1, 3, 0, 1]}$；反之 $T_C$ 在 $\mathrm{reg}_0$ 上因 $p_5$ 指数为 $0$ 不可触发（保持原态），随后执行 $T_A$ 得 $\mathbf{[1, 2, 1, 1]} \neq [1, 3, 0, 1]$（`NUM`，对照 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 的非阿贝尔顺序分离）。精确判据（`手工推导`）：两条不同的既约规则在每个状态上都可交换，当且仅当任一规则的分母素数都不落入另一规则的支撑；只共享分子素数并不妨碍交换（如 `5/2` 与 `5/3`），因为两条规则的触发判定互不影响，指数更新又都是加法，而一旦有分母素数落入对方支撑，就能让该素数的指数取临界值、其余指数充分大，使两种次序触发不同的规则；
    - **图灵通用性与显式免进位加法见证**：在指数无界的模型中，$\mathcal{M}_{\mathrm{QR}}$ 可模拟任意明斯基双计数器机，因而具有图灵完备性（Conway 1987，`文献结果`）。对给定的有限步数上限 $H$，至多模拟 $H$ 步即可判定机器是否在该步数内停机。具体地，双规则程序 $\Pi_{\mathrm{add}} = [5/2,\, 5/3]$ 从初态 $\mathrm{addInit} = [4, 5, 0]$（$2^4 \cdot 3^5$）出发，经 **`9` 步确定性跃迁**（$4$ 次 `5/2` 接 $5$ 次 `5/3`）停机于 **`[0, 0, 9]`**（$5^9$），纯靠指数搬运完成 $4 + 5 = 9$ 而全程无进位（`NUM`）！
 
 3. **规范 `PrimeZeck64` 存储律（`[2, 2, 0, 1]` 精确占 `13 bits`，`手工推导` / `NUM`）**：
@@ -125,7 +125,7 @@
 | :--- | :--- | :--- | :--- |
 | **`TENSOR_2C2C`** | $\mathbf{2}^3_{\mathrm{macro}} \times \mathbf{2}^3_{\mathrm{micro}}$（`idx = 8m + l`） | `XOR`、`AND`、`flipMicroX64`（`0x5555...`）、$8\times 8$ 位转置（`42 ↔ 21`） | 64 顶点并发正交位棋盘、布尔叉积与 `Posit[X]` 电路契约校验 |
 | **`BILOCAL_Q64`** | $\mathcal{B}_2 \cong \mathcal{B}_1^{\mathrm{out}} \times \mathcal{B}_1^{\mathrm{in}}$（$8\times 8$ 算符位板） | 对角掩码 `0x8040201008040201` 捏合对比 `56` 位非对角桥抽取 | 经典落锁与相干跃迁划分、捏合幂等性与双端边界匹配 |
-| **`PRIME_ZECK64`** | LSB-first `11` 自定界斐波那契素数指数流（$L \le 64$） | 逐字段 `11` 扫描；字宽界内（$L, L' \le 64$）免进位指数加减 | 光滑大数精确有理跃迁（`FRACTRAN` $\mathcal{M}_{\mathrm{QR}}$）、无硬件 `DIV` 之 `gcd`/`lcm` |
+| **`PRIME_ZECK64`** | LSB-first `11` 自定界斐波那契素数指数流（$L \le 64$） | 逐字段 `11` 扫描；字宽界内（$L, L' \le 64$）的指数加减在素数轴之间免进位，单轴内须作斐波那契正规化，可贯穿整个字段并改变码长 | 光滑大数精确有理跃迁（`FRACTRAN` $\mathcal{M}_{\mathrm{QR}}$）、无硬件 `DIV` 之 `gcd`/`lcm` |
 | **`SUPEROP_12x5`** | $5 \times 12\text{-bit}$ $\mathcal{B}_3$ 环 $+$ $4\text{-bit}$ 克莱因帧头（`60 + 4 = 64`） | 静态无损 `pack64`/`unpack64`；环移位配 $\pi_{\mathrm{macro}}$（`12 → 3 + 9`）异或折入帧头 | 五代滑窗，对移出环做 `512 : 1` 投影 |
 
 依托该类型化寄存器层，$\mathbf{OQRC}$ 天然确立了一种**携带证明的有限视界验证模型**（`MODEL`）：非受信任外部求解器或启发式搜索器离线寻获辅助见证 $X$，而极小零公理确定性微内核直接在 `OQR-64` 寄存器字内逐位核验 $\mathcal{D}_X(w, X) = 0$ 与目标结论，并在验证通过后保守消隐 $X$。
@@ -138,7 +138,7 @@
 **正交商余计算理论（$\mathbf{OQRC}$）** 封装为正式五元组 $\mathfrak{C}_{\mathrm{OQRC}} := \bigl(\mathcal{K}_{2,3},\; \mathcal{M}_{\mathrm{QR}},\; \mathsf{Posit}[X],\; \mathfrak{R}_{\mathrm{OQR\text{-}64}},\; \mathcal{V}_{\mathrm{TCB}}\bigr)$（将裸正交类型、素数幺半群跃迁、保守扩域证明、四视图 `OQR-64` 寄存器架构与有限视界携带证明核验统一为正式计算体系标为 **`MODEL`**；全部有限维数、秩—零度、对易轨迹、`13` 位 `PrimeZeck64` 编码、`64/64` 偶校验等价、行列式／积和式求值及 `32` 子句 `3-CNF` 计数标为 **`手工推导` / `NUM`** 并锚定于 [@thm-ch38-oqrc-omega-axiom-free-anchors]–[@thm-ch38-oqrc-quotient-machine-complexity-anchors]）：
 
 1. **公理化正交数据代数 $\mathcal{K}_{2,3}$**：以 $\mathbb{B}$ 的笛卡尔积形成类型，用三轴立方 $\mathcal{T}_3$ 与纯连线分配同构 $\Upsilon_{A,B}$（式 38.40.1）组织 $\mathcal{B}_1(8)$、$\mathcal{B}_2(64)$、$\mathcal{B}_3(4096)$，并以 $\pi_{\mathrm{macro}}$ 闭合 $12 = 3 + 9$ 秩—零度与均匀 $512$ 态纤维；
-2. **商余抽象机 $\mathcal{M}_{\mathrm{QR}}$**：在 $\bigoplus_{p\in\mathbb{P}}\mathbb{N}\cdot\mathbf{e}_p$ 上按优先级执行既约分数跃迁（式 38.40.2），以素数支撑集分离互素空间并发与共享素数因果序，并以规范 `PrimeZeck64` 编码状态；
+2. **商余抽象机 $\mathcal{M}_{\mathrm{QR}}$**：在 $\bigoplus_{p\in\mathbb{P}}\mathbb{N}\cdot\mathbf{e}_p$ 上按优先级执行既约分数跃迁（式 38.40.2），以“分母素数是否落入对方支撑”分离可交换的空间并发与不可交换的因果序，并以规范 `PrimeZeck64` 编码状态；
 3. **保守扩域证明演算 $\mathsf{Posit}[X]$**：划分无切子公式计算与辅助契约 $\mathcal{D}_X(w, X) = 0$ 引入／$\exists X$ 消隐，并配以商余同态诊断（行列式对比积和式及植入 `3-CNF` 护城河）；
 4. **类型化 64 位寄存器架构 $\mathfrak{R}_{\mathrm{OQR\text{-}64}}$**：在商用 `u64` 字上提供 `TENSOR_2C2C`、`BILOCAL_Q64`、`PRIME_ZECK64`、`SUPEROP_12x5` 四种零拷贝免进位视图；
 5. **有限视界携带证明核验器 $\mathcal{V}_{\mathrm{TCB}}$**：将不可信见证搜索与零公理确定性位棋盘检验彻底解耦。
@@ -178,7 +178,7 @@ $\mathbf{OQRC}$ 诚实标明三项开放计算机科学与系统工程前沿（`
 
 ---
 
-**抽离一切物理隐喻之后，正交商余计算理论（$\mathbf{OQRC}$）在四根正式支柱上巍然自立：以无进位 $(\mathbf{2}, (\cdot)^3)$ 张量代数 $\mathcal{K}_{2,3}$ 闭合秩 $3$／零度 $9$（$512$ 纤维）粗粒化；以素数幺半群商余语义 $\mathcal{M}_{\mathrm{QR}}$ 切分互素空间并发与共享素数因果序，并在 `PrimeZeck64` 中以 `13 bits` 无损编码 `[2,2,0,1]`；以保守扩域 $\mathsf{Posit}[X]$ 将指数偶校验 CNF（`2048 → 42`）压缩至线性并配以同态／护城河复杂性诊断；以四视图 `OQR-64` 类型化寄存器架构支撑有限视界携带证明验证。**
+**抽离一切物理隐喻之后，正交商余计算理论（$\mathbf{OQRC}$）在四根正式支柱上巍然自立：以无进位 $(\mathbf{2}, (\cdot)^3)$ 张量代数 $\mathcal{K}_{2,3}$ 闭合秩 $3$／零度 $9$（$512$ 纤维）粗粒化；以素数幺半群商余语义 $\mathcal{M}_{\mathrm{QR}}$ 按分母素数是否落入对方支撑切分空间并发与因果序，并在 `PrimeZeck64` 中以 `13 bits` 无损编码 `[2,2,0,1]`；以保守扩域 $\mathsf{Posit}[X]$ 将指数偶校验 CNF（`2048 → 42`）压缩至线性并配以同态／护城河复杂性诊断；以四视图 `OQR-64` 类型化寄存器架构支撑有限视界携带证明验证。**
 
 <a id="oqrc-64-full-lab"></a>
 
@@ -186,4 +186,4 @@ $\mathbf{OQRC}$ 诚实标明三项开放计算机科学与系统工程前沿（`
 §38.40 / A192 完整交互式 `OMEGA//OQRC-64` 实验室：自由切换五组实验（`tensor-fibers`、`qr-spacetime`、`prime-zeck64`、`posit-x`、`oqr64-register`）与 `NUM` / `MODEL` 透镜，通过圆环手柄或底部播放栏逐步步进，并同步查验实时读数与全部 `22` 项关联 Lean 锚点（`NUM` / `MODEL`）。
 :::
 
-随着 $\mathbf{OQRC}$ 与 `OQR-64` 确立起正式理论计算机科学基石，我们即将在 **[§38.41 正交商余计算理论（OQRC）与 `OQR-64` 在商用 64 位芯片上的工程落地](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)** 中将其直接推进至五大软件与系统工程场景、混合双轨分工及三大实证原型，随后迈入**[第三十九章](ch39-axiom-omega-grand-unification.md)**。
+随着 $\mathbf{OQRC}$ 与 `OQR-64` 确立起正式理论计算机科学基石，我们即将在 **[§38.41 正交商余计算理论（OQRC）与 `OQR-64` 在商用 64 位芯片上的工程落地](ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.md)** 中将其直接推进至五大软件与系统工程场景、混合双轨分工及三大实证原型。

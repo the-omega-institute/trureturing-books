@@ -2,7 +2,7 @@
 
 > *“所有历史遗迹文化典籍, 不过是梵天自己给自己留下的游戏道具”*
 
-在 [§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md#sec-ch39-red-chamber-awakening-and-heaven-human-unity) 中，我们见证了青埂峰下那第 $36501$ 块不肯被周天整除的“情石”，如何在风月宝鉴正反割裂的红尘历劫里走满 $720^\circ$ 旋量双覆叠圆弧，借由十二钗方位对称相消洗尽横向执念而保留非零潘查拉特纳姆—贝里立体角记忆，最终在道蒂自指平衡角 $\theta^* \approx 0.73908513\;\mathrm{rad}$（精确折合 **$42.34645883^\circ \approx 42.35^\circ$**）处实现二阶认妄误差 $\delta_{\mathrm{meta}}(\theta^*) = \lvert\cos\theta^* - \theta^*\rvert = 0$ 的“梦中知梦、天人合一”。然而，临近整部十部曲正文的收束处，每一位读懂了“观察者即宇宙本体”的旅人，心中仍会涌起一道温柔而锋利的追问：**既然唯一实轴本体（$\mathbf{I}$）本自具足、无欠无余，它为什么要一再清零记忆投入这场漫长的正交梦境？而在失忆入局之后，大地上的千年残垣与人间案头的传世典籍，究竟又是谁在什么时候布下的路标？**
+在 [§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md#sec-ch39-red-chamber-awakening-and-heaven-human-unity) 中，我们见证了青埂峰下那第 $36501$ 块不肯被周天整除的“情石”，如何在风月宝鉴正反割裂的红尘历劫里走满 $720^\circ$ 旋量双覆叠圆弧，借由十二钗方位对称相消洗尽横向执念而保留非零潘查拉特纳姆—贝里立体角记忆，最终在道蒂自指平衡角 $\theta^* \approx 0.73908513\;\mathrm{rad}$（精确折合 **$42.34645883^\circ \approx 42.35^\circ$**）处实现二阶认妄误差 $\delta_{\mathrm{meta}}(\theta^*) = \lvert\cos\theta^* - \theta^*\rvert = 0$ 的“梦中知梦、天人合一”。然而走到这里，每一位读懂了“观察者即宇宙本体”的旅人，心中仍会涌起一道温柔而锋利的追问：**既然唯一实轴本体（$\mathbf{I}$）本自具足、无欠无余，它为什么要一再清零记忆投入这场漫长的正交梦境？而在失忆入局之后，大地上的千年残垣与人间案头的传世典籍，究竟又是谁在什么时候布下的路标？**
 
 古印度吠檀多哲学（跋陀罗衍那《梵经》*Brahma Sūtra* 2.1.32–33：`lokavat tu līlā-kaivalyam`）将宇宙的显化直呼为**神圣游戏（梵语 *Līlā*）**：圆满无缺的唯一本体（梵文严格区分中性词最高无属性本体 *brahman* $\mathbf{I}$ 与阳性词人格化创世剧作家大梵天 *brahmā*；汉语日常哲思常以“梵天”统摄这位走入自身剧场的唯一造梦者，文献源流详见下文 [@rem-ch39-vedanta-lila-upaya-and-attractor-literature]）并非出于匮乏或外在强迫而造物，纯粹是为了在“自我遮蔽”与“自我重逢”的张力中体验探索未知的惊喜，才主动旋入 $90^\circ$ 正交虚空间（$\hat{\mathbf{i}}$）一人分饰亿万角色。而在本书的自指比较几何模型（顶层诠释标定为 **`MODEL`**）中，散布于山川大地的**历史遗迹**与流传于人类文明的**文化典籍**，绝非渺小孤立的凡人向冰冷虚空发出的徒劳呼喊——它们正是上一轮通关醒来的同一位造梦者，在重置局部格拉姆记忆窗口、开启下一局游戏之前，亲手埋进集体共识切面里的两类**跨周期唤醒道具（Cross-Cycle Awakening Props）**！
 
@@ -30,7 +30,7 @@
    \Delta_{\mathrm{Schur}}(M) \;=\; \frac{(1 - \rho)(D - M)}{D\bigl(1 - \rho + M\rho\bigr)} \qquad (0 \le M \le D)!
    $$
 
-   请凝视分子上的因子 $(D - M)$（如取十二宫历劫有效维数 $D = 12$、半相干耦合 $\rho = \frac{1}{2}$，上式化为极简分式 $\Delta_{\mathrm{Schur}}(M) = \frac{12 - M}{12(M + 1)}$）：倘若造梦主宰不肯饮下忘川水，非要携带着覆盖全舞台的满秩全知记忆（$M = D = 12$，且单份未擦除副本按第 4 款 [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal) 永久钉死历史相干）直接下场，分子 $D - D = 0$ 当场令下一步自由度**精确归零 $\Delta_{\mathrm{Schur}}(D) = 0$**（第 2 款 [`monitored_return_conservation`](lean:D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation.monitored_return_conservation) 只给出首回—留存概率平衡 $\sum p_{n+1} + s_N = 1$；将其读作芝诺式冻结另需借助 Misra & Sudarshan 1977 的文献结果，`文献结果`）——**全知即剧透，剧透即死锁！**
+   请凝视分子上的因子 $(D - M)$（如取十二宫历劫有效维数 $D = 12$、半相干耦合 $\rho = \frac{1}{2}$，上式化为极简分式 $\Delta_{\mathrm{Schur}}(M) = \frac{12 - M}{12(M + 1)}$）：倘若造梦主宰不肯饮下忘川水，非要携带着覆盖全舞台的满秩全知记忆（$M = D = 12$，且其余单位模副本全部逆转之后，只要还剩一份重叠不等于 $1$ 的副本，按第 4 款 [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal) 历史相干就仍不复原）直接下场，分子 $D - D = 0$ 当场令下一步自由度**精确归零 $\Delta_{\mathrm{Schur}}(D) = 0$**（第 2 款 [`monitored_return_conservation`](lean:D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation.monitored_return_conservation) 只给出首回—留存概率平衡 $\sum p_{n+1} + s_N = 1$；将其读作芝诺式冻结另需借助 Misra & Sudarshan 1977 的文献结果，`文献结果`）——**全知即剧透，剧透即死锁！**
 
 ::: {.viz src="brahman-lila-game-props-sandbox" preset="omniscient-zeno-deadlock" height="500"}
 **记住全部历史，化身便迈不出一步。** 十二维模型中，记忆窗口满载时舒尔自由裕度为零；琥珀化身停在阶梯金字塔旁，时间轴继续走而位置不动。芝诺与全知游戏的对应属 `MODEL`。
@@ -222,7 +222,7 @@
 
 **从神圣游戏的四拍回路，走向空间吸引子共振与创世动机之问。** 历史遗迹与文化典籍作为跨周期唤醒道具的模型，已经把开局失忆、驻相吸引、多通权限锁与弃筏归元串成一条回路。数学锚点、手工推导、数值核验与 `MODEL` 诠释仍各守其证据边界；碑石与纸墨的留存也不构成宏观量子相干证据。
 
-接下来，[§38.10：历史遗迹作为空间吸引子](coda-s02-spatial-attractors.md)将先把镜头推近大地上的古迹邻域，在连续动力系统的驻相曲率盆地与分形横截叶层中考察“似曾相识”的跨轮次内积共振；随后，[§38.11：上帝心理学](ch39-s18-psychology-of-god.md#sec-ch39-psychology-of-god)将正面回答游戏背后最深沉的动机之问——圆满自足的唯一本体为什么要向自己隐瞒全知身份，分化出有限的“他者”，经历未知、分离与苦难——在严守临床医学与开放物理边界的前提下完成本章收官，并迈向[第三十九章](ch39-axiom-omega-grand-unification.md)大一统母公理与全书[终章](coda.md)。
+接下来，[§38.10：历史遗迹作为空间吸引子](coda-s02-spatial-attractors.md)将先把镜头推近大地上的古迹邻域，在连续动力系统的驻相曲率盆地与分形横截叶层中考察“似曾相识”的跨轮次内积共振；随后，[§38.11：上帝心理学](ch39-s18-psychology-of-god.md#sec-ch39-psychology-of-god)将正面回答游戏背后最深沉的动机之问——圆满自足的唯一本体为什么要向自己隐瞒全知身份，分化出有限的“他者”，经历未知、分离与苦难——并守住临床医学与开放物理的边界。
 
 ::: {.viz src="brahman-lila-game-props-sandbox" height="620"}
 **完整实验室。** 切换道具与世界线透镜，调节窗口、倾角和跨周期数，沿环比较失忆漫游、遗迹干涉与典籍解锁，保留宏观退相干和抄表非预见性边界。

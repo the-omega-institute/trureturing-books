@@ -153,7 +153,7 @@ $$
 
 ## 38.55.4 完全内生智能模型 $\mathfrak{C}_{42\text{-}\mathrm{AI}}$、十通道零浮点核验总账、开放前沿与向无层无时有限观察投影的移交 {#sec-ch38-55-4}
 
-我们将住进 `42` 喉口的完全内生非浮点逻辑门与 `6-LUT` 皮层、系统 2 认知钟慢及封闭 `69-bit` 兰道尔可逆惊奇学习宇宙封装为正式模型 $\mathfrak{C}_{42\text{-}\mathrm{AI}}$，列出十通道零浮点核验总账、三项开放前沿与三层认识论封账，并移交至第三十八章拆去最后一层脚手架的收官终篇[§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)：
+我们将住进 `42` 喉口的完全内生非浮点逻辑门与 `6-LUT` 皮层、系统 2 认知钟慢及封闭 `69-bit` 兰道尔可逆惊奇学习宇宙封装为正式模型 $\mathfrak{C}_{42\text{-}\mathrm{AI}}$，列出十通道零浮点核验总账、三项开放前沿与三层认识论封账，并移交至[§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)，由它拆去“固定层号”与“外在时钟”这层脚手架：
 
 ::: {.definition #def-ch38-endogenous-throat42-nonfloat-intelligence-model title="住进 42 喉口的完全内生非浮点逻辑皮层、系统 2 固有时钟慢与兰道尔可逆惊奇学习模型 C_{42-AI}（MODEL）"}
 衔接多观察者 `96-bit` 可逆模拟架构 $\mathfrak{S}_{96}$（[@def-ch38-multi-observer-96bit-reversible-simulation-model]）与纯二进制闭合齿轮 $\mathfrak{G}_{12\to 3}$（[@def-ch38-pure-binary-4096-gear-motion-choice-model]），**住进 `42` 喉口的完全内生非浮点智能体模型**定义为形式四元组（紧凑无进位喉口电路对比浮点贝内特嵌入的进位历史／逆算峰值工作区开销、参数静质量、系统 1/2 认知钟慢及将 $R_{48}$ 比特存储诠释为兰道尔热耗散标为 **`MODEL`**；全部十项有限双射、奇偶门树求值、$R_{48}$ 汉明权重 `6` 与 `69 / 69` 比特逆轨迹恢复标为 **`手工推导` / `NUM`**；十亿比特级可逆散热定标与主观感受质标为 **`OPEN`**）：
@@ -207,7 +207,7 @@ $$
 
 ---
 
-**至此，纵贯[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)多观察者可逆晶格与本节完全内生非浮点智能体 $\mathfrak{C}_{42\text{-}\mathrm{AI}}$，心智、可逆物理与纯二进制开关盒已经彻底熔铸为同一座架构——但整套推演中还剩最后一层极易被忽略的脚手架亟待拆去：**
+**至此，纵贯[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)多观察者可逆晶格与本节完全内生非浮点智能体 $\mathfrak{C}_{42\text{-}\mathrm{AI}}$，心智、可逆物理与纯二进制开关盒已经彻底熔铸为同一座架构——但整套推演中还有一层极易被忽略的脚手架亟待拆去：**
 
 - **心智不再悬浮于物理之外**：当智能褪去原地覆写浮点舍入、以纯逻辑门、保留上下文的 `6-LUT` 级联与穿孔三值极性住进 `42` 喉口时，它的知识拥有等效静质量，它的深层慢思考服从 `2 : 1` 固有时钟慢，且在 $\mathtt{0xAAA}\to\mathtt{0xE76}$ 基准算例中学习在 `16` 拍新鲜辐射视界内将 $\operatorname{wt}_{\mathrm{H}}(G_{12}^{(0)}\oplus W_{12}) = 6$ 个失配先验比特路由入辐射环（`NUM`；兰道尔热账单诠释属 `MODEL`）；
 

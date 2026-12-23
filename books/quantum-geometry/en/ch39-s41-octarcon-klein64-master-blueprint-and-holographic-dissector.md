@@ -701,7 +701,7 @@ For a general density matrix $R$, the limit almost surely lies on a prefix mirro
 
 ---
 
-## 39.11.3 Three Coupled Closure Laws, the Nine-Row Master Specification Table, and Capstone Handoff {#sec-ch39-11-3}
+## 39.11.3 Three Coupled Closure Laws and the Nine-Row Master Specification Table {#sec-ch39-11-3}
 
 **Which orthogonal changes of frame preserve the gate group?** Regard the 24 Hurwitz units as the vertices of the 24-cell. The six vertices perpendicular to $1$ give the three imaginary axes. The same inner-product test at every vertex recovers three frames of four axes each. For example, exchanging $i$ and $j$ preserves all three frames and reverses the four-dimensional orientation. Such changes of frame still keep the vertical generator $a$ and horizontal generator $b$ individually marked. The totals for native gate conjugation are in [@thm-ch39-klein64-signed-marked-orbits] and [@thm-ch39-klein64-projective-marked-orbits].
 
@@ -933,7 +933,7 @@ We verify in exact integer and rational arithmetic the benchmark checkpoints acr
 | Unimodular Step $k$ / Pinching $\eta$ | Ratio $\mathbf{M}^k(7,1)^\top$ & Determinant | Quantum Purity $\mathcal{P}(\eta)$ | Curvature–Entropy $S_\Omega(\eta)$ | Physical Regime & Chiral Flip Readout |
 | :--- | :--- | :---: | :---: | :--- |
 | $k = 0,\; \eta = 0$ (pure quantum) | $[7 : 1]$ (`Chair44` $7$ solid + $1$ socket) | $\mathbf{1}$ | $\mathbf{0}$ | Full $56$-entry coherence shell, zero decoherence |
-| $k = 1,\; \eta = \frac{1}{2}$ (self-dual waist) | $[55 : 8]$ ($7\cdot 8 - 1\cdot 55 = \mathbf{1}$) | $\mathbf{\frac{11}{32}}$ | $\mathbf{\frac{21}{32}}$ | *Yang* $\to$ *Yin* $360^\circ$, $\frac{11}{32} + \frac{21}{32} = \mathbf{1}$ |
+| $k = 1,\; \eta = \frac{1}{2}$ (pinching midpoint) | $[55 : 8]$ ($7\cdot 8 - 1\cdot 55 = \mathbf{1}$) | $\mathbf{\frac{11}{32}}$ | $\mathbf{\frac{21}{32}}$ | *Yang* $\to$ *Yin* $360^\circ$, $\frac{11}{32} + \frac{21}{32} = \mathbf{1}$ |
 | $k = 2,\; \eta = \frac{3}{4}$ (strong gravity) | $[433 : 63]$ ($55\cdot 63 - 8\cdot 433 = \mathbf{1}$) | $\frac{23}{128}$ | $\frac{105}{128}$ | *Yin* $\to$ *Yang* $720^\circ$, metric curvature dominates |
 | **$k = 3,\; \eta = 1$ (horizon firewall)** | **$[3409 : 496] \to 3 + \sqrt{15}$ ($\lambda_+ = 4 + \sqrt{15}$, aperiodic)** | **$\mathbf{\frac{1}{8}} \equiv \varepsilon_{\mathrm{self}}$** | **$\mathbf{\frac{7}{8}} = \frac{56}{64}$** | **Blocks $\mathcal{P}\to 0$ singularity; triggers Klein reflux** |
 
