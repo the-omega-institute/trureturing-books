@@ -237,7 +237,7 @@ $$
 
 2. **第二层——浮点标准与寄存器内并行位算法经典文献（`文献结果`，未在本书形式化）**：二进制双精度浮点编码与舍入规则源于 `IEEE Std 754-1985` 与 `IEEE Std 754-2019`；利用守卫位阻断通道间借位传播的寄存器内并行计算（SIMD Within A Register，`SWAR`）源于 R. J. Fisher & H. G. Dietz（*Languages and Compilers for Parallel Computing*, LNCS **1656**, 290–305, 1998）；无分支种群计数 `POPCNT`、位板掩码技巧与三步 $\Delta$-交换 $8 \times 8$ 位矩阵转置源于 D. E. Knuth（*The Art of Computer Programming*, Vol. 4A: *Combinatorial Algorithms, Part 1*, §7.1.3, Addison-Wesley, 2011）与 H. S. Warren Jr.（*Hacker's Delight*, 2nd ed., §5-1 & §7-3, Addison-Wesley, 2012）；有理数自动机 FRACTRAN 源于 J. H. Conway（1987），锥形精度替代浮点格式 `Posit` 源于 J. L. Gustafson & I. T. Yonemoto（*Supercomput. Front. Innov.* **4**(2), 71–86, 2017）；
 
-3. **第三层——逐比特整数与十六进制算术复核（`手工推导` / `NUM`）**：$2(2^{52}-1) = 2^{53}-2$ 无效 `NaN` 计数与 $2^{64}$ 全态划分、$30{,}030^{511} > 10^{2288}$ 态域下界及 [@ex-ch38-u64-bitboard-klein-primeswar-spinor-audit] 全部十六进制输入输出字均为零截断精确整数计算；
+3. **第三层——逐比特整数与十六进制算术复核（`手工推导` / `NUM`）**：$2(2^{52}-1) = 2^{53}-2$ 无效 `NaN` 计数与 $2^{64}$ 全态划分、最大平滑整数的下界 $30{,}030^{511} > 10^{2288}$及 [@ex-ch38-u64-bitboard-klein-primeswar-spinor-audit] 全部十六进制输入输出字均为零截断精确整数计算；
 
 4. **第四层——硬件同构模型与显式开放前沿（`MODEL` / `OPEN`）**：`Octarcon-64` 四模式原生 `u64` 寄存器架构 $\mathfrak{H}_{64}$（[@def-ch38-octarcon64-four-mode-u64-isa]）属本书 **`MODEL`** 体系结构综合；而从离散有理原胞严格导出大尺度连续四维爱因斯坦场方程（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界蒸发幺正性（[@prob-appendix-d-time-horizon]）及大规模序列工作负载在通用 CPU／加速器上的端到端吞吐实证基准（[@prob-ch39-tft-scale-and-seams]）仍保持红色 **`OPEN`**。
 :::
