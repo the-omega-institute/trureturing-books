@@ -81,6 +81,25 @@ For a lower bound, put one hole in each contributing block, choosing $(2w-1,0,0)
 
 At $w=4$ the minimum radius is nine on all $2^{512}$ binary states of this bounded cube. The [attaining rule](lean:D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule) is monotone, fixes the two uniform states, and commutes with signed axis permutations at every admissible radius. The four dilation steps in Eq. (38.49.2) use the uniformly inflated input family. The locality theorem concerns a single bounded eight-block cube without walls.
 
+The dilation model also preserves occupied voxels at each step. In the arbitrary-state commuting problem this imposes the additional condition of extensivity, $x(p)\le T(x)(p)$ for every input $x$ and voxel $p$.
+
+::: {.theorem #thm-ch38-extensive-octant-voxel-radius lean="D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality.extensive_radius_iff" title="Sharp locality under extensivity"}
+With the same positive-width bounded eight-block cube, full-block readout and closed face-neighbor OR, the minimum Manhattan sensing radius of an extensive fine rule satisfying the exact commuting relation on every input is
+
+$$
+r_{\mathrm{ext}}(w)=4w-3 .
+$$
+
+:::
+
+::: {.proof}
+Give each block exactly one hole, with $p=(0,0,0)$ in the lower target block and $q=(2w-1,w-1,w-1)$ in its positive first-axis neighbor. The target output must be nonfull. Extensivity makes $p$ the only possible hole of that output. Filling $q$ in the input makes its block full, which forces the target output to be full. These inputs differ only at $q$ while their fine outputs differ at $p$, so the radius at $p$ must reach $q$. Their Manhattan distance is $4w-3$.
+
+Conversely every voxel in a target block sees all voxels in its own and face-adjacent blocks at that radius, since at most one coordinate distance can exceed $w-1$ and that coordinate is at most $2w-1$. The [attaining extensive rule](lean:D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality.canonical_extensive) takes the OR of the input voxel and the preceding canonical visible-block test. A full contributing input block fills the target, and a negative coarse output leaves its original holes in place. This rule is also monotone, fixes both uniform states, and is equivariant under signed axis permutations. It is pointwise least among all extensive exact realizing rules. Extensivity forces each previously lit bit and exactness forces every bit in a coarse-positive target block. The full proof is checked by the Lean kernel.
+:::
+
+For width four, imposing extensivity raises the all-state optimum from nine to thirteen. These are sensing distances for a single deterministic finite-cube update. Equation (38.49.2) still applies to its stated uniform-inflation domain and its prescribed four nearest-neighbor dilation steps; it does not give an arbitrary-state extensive realization at radius four.
+
 ---
 
 ## 38.49.2 Fourteen General Frozen Anchors and `bit 3` Klein Homoiconic Endogenous Rule Rewriting Across a Firewall (Breakthrough 2) {#sec-ch38-49-2}
