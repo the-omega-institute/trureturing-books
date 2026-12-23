@@ -241,6 +241,24 @@ The full proof is checked by the Lean kernel.
 
 Thus the loss of advance when a complementary pair is absent grows linearly with fine resolution, even though small odd widths can still attain the universal lower threshold. The limit holds with $D,L,R$ fixed; changing the coarse geometry with $b$, wall masks, and partial initial source occupancy are outside these hypotheses.
 
+The asymmetric family above also has an exact parity correction to the convex rate. Keep its margins and $D=2m+1$, and put $r=b-1$. In the doubled centered grid, let $p$ be the largest over probes of the smallest dot product with a feasible sign, using the negative probe coordinates as in the separation argument. At each width every dot product has parity $(m+1)r\bmod 2$. At small even widths, $p$ can be negative.
+
+::: {.theorem #thm-ch38-cooperative-fill-family-parity lean="D5/S3/Combinatorics/Polycubes/FamilyFillParity.family_exact_tick" title="Exact parity correction for the asymmetric margin family"}
+For $m\ge3$ and positive integer $b$, the earliest full tick is $b(2m+1)-((m+1)r-p)/2$, where
+$$
+p=\begin{cases}
+2\lfloor h/(m-1)\rfloor,&r=2h,\\
+r+2-m,&r\text{ odd},\ r<m-2,\\
+1+2\left\lfloor\dfrac{r-(m-1)}{2(m-1)}\right\rfloor,&r\text{ odd},\ r\ge m-2,\ m\text{ even},\\
+2\left\lfloor\dfrac{r-(m-2)}{2(m-1)}\right\rfloor,&r\text{ odd},\ r\ge m-2,\ m\text{ odd}.
+\end{cases}
+$$
+:::
+
+The direction negative on the first axis and positive on all others, together with the $m$ directions positive on the first axis and on one other axis, constrains each probe. At small odd $r$, if any tail coordinate is negative, a feasible direction takes the positive sign on the first axis and exactly those tail coordinates. This gives the bound in that case. A probe with equal tail coordinates attains the bound in each case. For odd width the excess above the universal lower tick is exactly $\lfloor h/(m-1)\rfloor$, so the previous strict cutoff $h<m-1$ follows. For example, the family with $m=3$ needs $17$ ticks at width three and $28$ ticks at width five.
+
+The convex distance for this family is $1/(m-1)$. The functional with first coefficient $1$ and remaining coefficients $1/(m-1)$ gives a uniform lower bound of $1/(m-1)$ on feasible directions. For equality, mix the direction negative on the first axis with the mean of the $m$ directions positive on the first axis and on a single remaining axis, giving the former weight $(m-2)/(2(m-1))$. The mixture is $(1/(m-1),0,\ldots,0)$. This matches the limiting slope obtained from the finite formula. The four cases apply to these fixed margins in the wall-free whole-block model.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
