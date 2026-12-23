@@ -725,7 +725,7 @@ $$
 
 ## J.1.1 哪些信道快照没有无记忆的来历 {#sec-appendix-j-memoryless-origin}
 
-[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)把八个地址写成三位二进制数，让每一类异或差 $m\ne0$ 以自己的速率 $r_m$ 失去相干。这里证明：$r_1=\cdots=r_6=1$ 而 $r_7>2$ 时，即使某一刻的快照是合法信道，也没有一条无记忆的演化能到达它（`手工推导`）。“无记忆”在这里指演化从恒等出发、对时间连续，并且任意两个时刻之间都由一个合法信道相连。
+[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)把八个地址写成三位二进制数，让每一类异或差 $m\ne0$ 以自己的速率 $r_m$ 失去相干。这里证明：$r_1=\cdots=r_6=1$ 而 $r_7>2$ 时，起步之后的任何一刻，即使快照是合法信道，也没有一条无记忆的演化能到达它（`手工推导`）。“无记忆”在这里指演化从恒等出发、对时间连续，并且任意两个时刻之间都由一个合法信道相连。
 
 取 $r_0=0$，保留系数 $C_{ij}=q^{r_{i\oplus j}}$，$0<q<1$，记快照为 $\Phi(\rho)=C\circ\rho$（逐元相乘）。设信道 $T_s$（$0\le s\le1$）对 $s$ 连续，$T_0=\mathrm{id}$，$T_1=\Phi$，且对一切 $s\le u$ 有信道 $V_{u,s}$ 使 $T_u=V_{u,s}T_s$。要证 $r_7\le2$。
 

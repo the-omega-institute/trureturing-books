@@ -725,7 +725,7 @@ The Lean reference covers the contradiction from the reduced equations. The pass
 
 ## J.1.1 Which Channel Snapshots Have No Memoryless Past {#sec-appendix-j-memoryless-origin}
 
-[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) writes the eight addresses as three-bit numbers and lets each XOR class $m\ne0$ lose coherence at its own rate $r_m$. We show that for $r_1=\cdots=r_6=1$ and $r_7>2$ no memoryless evolution reaches the snapshot at any instant, even at instants when it is a valid channel (`hand derivation`). Memoryless here means that the evolution starts at the identity, is continuous in time, and has a valid channel leading from each instant to every later one.
+[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) writes the eight addresses as three-bit numbers and lets each XOR class $m\ne0$ lose coherence at its own rate $r_m$. We show that for $r_1=\cdots=r_6=1$ and $r_7>2$ no memoryless evolution reaches the snapshot at any instant after the start, even at instants when it is a valid channel (`manual derivation`). Memoryless here means that the evolution starts at the identity, is continuous in time, and has a valid channel leading from each instant to every later one.
 
 Put $r_0=0$, take retention factors $C_{ij}=q^{r_{i\oplus j}}$ with $0<q<1$, and write the snapshot as the entrywise product $\Phi(\rho)=C\circ\rho$. Suppose the channels $T_s$, $0\le s\le1$, depend continuously on $s$, with $T_0=\mathrm{id}$ and $T_1=\Phi$, and that for all $s\le u$ there is a channel $V_{u,s}$ with $T_u=V_{u,s}T_s$. We show that $r_7\le2$.
 
