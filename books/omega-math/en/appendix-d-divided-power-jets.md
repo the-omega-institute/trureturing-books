@@ -29,19 +29,31 @@ Write $\eta:=(0,1,0)$ and identify $c\in R$ with $(c,0,0)$. The set of all secon
 
 The multiplication rule involves only addition and multiplication, never division, so nothing in it has to change with the coefficient ring.
 
-::: {.theorem #thm-om-appd-jet-ring title="The second-order jet ring over an arbitrary commutative ring" lean="PENDING/P5a"}
+::: {.remark #rem-om-appd-jet-ring title="The second-order jet ring over an arbitrary commutative ring (manual derivation)"}
 Let $R$ be a commutative ring with identity. The addition and multiplication of [@def-om-appd-second-order-jets] make $\mathcal{J}_2(R)$ a commutative ring with zero $(0,0,0)$ and identity $(1,0,0)$, and
 
 $$
 \eta^3=0,\qquad (a_0,a_1,a_2)=a_0+a_1\eta+a_2\eta^2 .
 $$
+
+This ring is the ring of truncated polynomials: fixing the elements of $R$ and sending $T$ to $\eta$ gives a ring isomorphism
+
+$$
+R[T]/(T^3)\;\cong\;\mathcal{J}_2(R).
+$$
+
+The argument runs as follows. Consider the map that keeps only the first three coefficients,
+
+$$
+\pi\colon R[T]\to\mathcal{J}_2(R),\qquad \pi\Bigl(\sum_kc_kT^k\Bigr)=(c_0,c_1,c_2).
+$$
+
+It preserves addition, is surjective, and satisfies $\pi(1)=(1,0,0)$. The $n$-th coefficient of a product of two polynomials is $\sum_{i+j=n}c_id_j$; for $n\le2$ it uses only the first three coefficients of each factor, and written out it is exactly the three slots of the definition, so $\pi(fg)=\pi(f)\pi(g)$. Associativity, commutativity, distributivity and the identity law are equations that hold in $R[T]$. Choose preimages of the given triples and carry each equation across by $\pi$; it then holds in $\mathcal{J}_2(R)$.
+
+The kernel of $\pi$ consists of the polynomials with $c_0=c_1=c_2=0$, which are precisely the multiples of $T^3$, so $\ker\pi=(T^3)$, and the first isomorphism theorem gives the stated isomorphism. Finally, $\pi(T)=\eta$ yields $\eta^3=\pi(T^3)=0$, and the image of $a_0+a_1T+a_2T^2$ yields the second identity.
 :::
 
-::: {.proof}
-Read a triple as the polynomial $a_0+a_1\eta+a_2\eta^2$. The given product is then ordinary polynomial multiplication with $\eta^3$ and all higher powers discarded. Commutativity is inherited from $R$. For a product of three jets, both bracketings have $n$-th coefficient $\sum_{i+j+k=n}a_ib_jc_k$ for $n\le2$, which is associativity. Direct multiplication gives $\eta^2=(0,0,1)$ and $\eta^2\cdot\eta=(0,0,0)$. The full proof is checked by the Lean kernel.
-:::
-
-Discarding the higher powers amounts to taking the quotient by the ideal $(\eta^3)$, so $\mathcal{J}_2(R)$ is $R[\eta]/(\eta^3)$; for $R=\mathbb{Q}$ this is [@def-ch07-jet2-ring]. With the ring in place, we can substitute $x+\eta$.
+From now on we write $\eta$ for $T$ as well and simply say that $\mathcal{J}_2(R)$ is $R[\eta]/(\eta^3)$; for $R=\mathbb{Q}$ this is [@def-ch07-jet2-ring], where the rational case of $\eta^3=0$ has the frozen declaration [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube). With the ring in place, we can substitute $x+\eta$.
 
 ## One Computation by Hand: $x^4-3x^2+5x+7$ {#sec-om-appd-jets-quartic}
 
@@ -121,18 +133,40 @@ P^{[2]}:=\sum_{k\ge2}\binom k2c_kX^{k-2}\in R[X].
 $$
 :::
 
-::: {.theorem #thm-om-appd-jet-taylor title="Jet substitution reads the value, the first derivative and the second divided-power derivative" lean="PENDING/P5b"}
-Let $R$ be a commutative ring with identity, $P\in R[X]$ and $x\in R$. In $\mathcal{J}_2(R)$,
+::: {.remark #rem-om-appd-jet-taylor title="Jet substitution and a second-order chain rule free of 2 (manual derivation)"}
+Let $R$ be a commutative ring with identity, $P\in R[X]$, and let $v=(v_0,v_1,v_2)\in\mathcal{J}_2(R)$ be an arbitrary jet. Then
 
 $$
-P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr),
+P(v)=\bigl(P(v_0),\;P'(v_0)\,v_1,\;P'(v_0)\,v_2+P^{[2]}(v_0)\,v_1^2\bigr),
 $$
 
-and $2P^{[2]}=P''$ in $R[X]$.
-:::
+and $2P^{[2]}=P''$ in $R[X]$. In particular, for $x\in R$ and $v=x+\eta=(x,1,0)$,
 
-::: {.proof}
-Substitution is linear in $P$, so it suffices to check $P=X^k$. The binomial expansion above gives the three coefficients $x^k$, $kx^{k-1}$ and $\binom k2x^{k-2}$, and the higher terms vanish because $\eta^3=0$. The second identity follows term by term from the integer identity $2\binom k2=k(k-1)$. The full proof is checked by the Lean kernel.
+$$
+P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr);
+$$
+
+and for $P,Q\in R[X]$, in $R[X]$,
+
+$$
+(P\circ Q)^{[2]}=P^{[2]}(Q)\,(Q')^2+P'(Q)\,Q^{[2]} .
+$$
+
+The argument runs as follows. Write $v=v_0+\delta$ with $\delta=v_1\eta+v_2\eta^2$, so that $\delta^2=v_1^2\eta^2$ and $\delta^3=0$. Since $\mathcal{J}_2(R)$ is a commutative ring, the binomial theorem applies, and every term containing $\delta^3$ or a higher power vanishes. Hence for every $k\ge0$
+
+$$
+(v_0+\delta)^k=v_0^k+k\,v_0^{k-1}\delta+\binom k2v_0^{k-2}\delta^2,
+$$
+
+where a term whose coefficient $k$ or $\binom k2$ is zero is read as zero. Let $P=\sum_kc_kX^k$. Multiplying by $c_k$ and summing gives
+
+$$
+P(v)=P(v_0)+P'(v_0)\,\delta+P^{[2]}(v_0)\,\delta^2 .
+$$
+
+Substituting $\delta$ and $\delta^2$ and collecting the coefficients of $1,\eta,\eta^2$ gives the first formula. The identity $2P^{[2]}=P''$ follows term by term from the integer identity $2\binom k2=k(k-1)$.
+
+For compositions, apply the first formula over the coefficient ring $R[X]$, with the indeterminate $X$ itself as base point. This gives $Q(X+\eta)=(Q,Q',Q^{[2]})$. Now substitute that jet into $P$: the left side is $(P\circ Q)(X+\eta)$, whose third slot is $(P\circ Q)^{[2]}$, and the third slot on the right is $P'(Q)\,Q^{[2]}+P^{[2]}(Q)\,(Q')^2$.
 :::
 
 The identity $2P^{[2]}=P''$ holds over every commutative ring, but how much it tells us depends on the status of $2$ in $R$ (manual derivation).
@@ -143,13 +177,7 @@ The identity $2P^{[2]}=P''$ holds over every commutative ring, but how much it t
 
 The third component of the jet is therefore always $P^{[2]}$; "half the second derivative" is another name for it when $2$ is invertible.
 
-The chain rule likewise has a form free of factors of $2$ (manual derivation). Write a general jet as $v_0+\delta$ with $\delta=v_1\eta+v_2\eta^2$. Then $\delta^2=v_1^2\eta^2$ and $\delta^3=0$, so
-
-$$
-P(v_0+\delta)=\bigl(P(v_0),\;P'(v_0)v_1,\;P'(v_0)v_2+P^{[2]}(v_0)v_1^2\bigr).
-$$
-
-When $(v_0,v_1,v_2)$ is $Q(x+\eta)$, the third component says $(P\circ Q)^{[2]}=P^{[2]}(Q)\,(Q')^2+P'(Q)\,Q^{[2]}$. Doubling both sides gives the familiar second-order chain rule of the kind stated in part 3 of [@thm-ch07-jet2-algebra-and-chain].
+The chain rule likewise has a form free of factors of $2$: it is the last identity of [@rem-om-appd-jet-taylor]. Doubling both sides gives $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$, the familiar second-order chain rule. Part 3 of [@thm-ch07-jet2-algebra-and-chain] ([`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)) gives an equation of the same shape for rational coefficients, when the inner jet has zero constant term and the coefficients involved are finite.
 
 ## Characteristic $2$: $P''$ Goes Dark, $P^{[2]}$ Does Not {#sec-om-appd-jets-char-two}
 
@@ -192,19 +220,23 @@ Finite fields also warn against two overstatements (manual derivation). First, a
 
 Polynomials need only addition and multiplication. Division enters for the first time with fractions, and all of it is concentrated in the constant term.
 
-::: {.theorem #thm-om-appd-jet-inverse title="Invertibility criterion and inverse formula for second-order jets" lean="PENDING/P5c"}
-Let $R$ be a commutative ring with identity and $b=(b_0,b_1,b_2)\in\mathcal{J}_2(R)$. Then $b$ is invertible if and only if $b_0$ is invertible in $R$, and in that case
+::: {.remark #rem-om-appd-jet-inverse title="Invertibility criterion and inverse formula for second-order jets (manual derivation)"}
+Let $R$ be a commutative ring with identity and $b=(b_0,b_1,b_2)\in\mathcal{J}_2(R)$. Then $b$ is invertible if and only if $b_0$ is invertible in $R$, and in that case the inverse is unique and equals
 
 $$
 b^{-1}=b_0^{-1}\Bigl(1-b_0^{-1}b_1\,\eta+\bigl(b_0^{-2}b_1^2-b_0^{-1}b_2\bigr)\eta^2\Bigr).
 $$
+
+The argument runs as follows. If $bc=1$, comparing constant terms gives $b_0c_0=1$, so $b_0$ is invertible. Conversely, let $b_0$ be invertible, factor it out, and write $b=b_0(1+u)$ with
+
+$$
+u=b_0^{-1}b_1\,\eta+b_0^{-1}b_2\,\eta^2,\qquad u^2=b_0^{-2}b_1^2\,\eta^2,\qquad u^3=0 .
+$$
+
+Then $(1+u)(1-u+u^2)=1+u^3=1$, so $b_0^{-1}(1-u+u^2)$ is an inverse of $b$; substituting $u$ and $u^2$ gives the formula. Inverses in a commutative ring are unique.
 :::
 
-::: {.proof}
-If $bc=1$, comparing constant terms gives $b_0c_0=1$, so $b_0$ is invertible. Conversely, factor out $b_0$ and write $b=b_0(1+u)$ with $u=b_0^{-1}b_1\eta+b_0^{-1}b_2\eta^2$. Then $u^2=b_0^{-2}b_1^2\eta^2$ and $u^3=0$, so $(1+u)(1-u+u^2)=1+u^3=1$. Expanding $b_0^{-1}(1-u+u^2)$ gives the formula. The full proof is checked by the Lean kernel.
-:::
-
-For $R=\mathbb{Q}$, part 2 of [@thm-ch07-jet2-algebra-and-chain] already supplies this right inverse when all three coefficients are finite and the constant term is nonzero. (The carrier of rationals used there also contains an "undefined" value, which is why finiteness is stated.) Over a general ring the formula stays exactly the same; what has to change is the wording of the criterion. In a field, nonzero and invertible mean the same thing; in a general ring the condition has to say invertible. Over $\mathbb{Z}$ the jet $2+\eta$ has a nonzero constant term but no inverse with integer coefficients.
+For $R=\mathbb{Q}$, part 2 of [@thm-ch07-jet2-algebra-and-chain] ([`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)) already supplies this right inverse when all three coefficients are finite and the constant term is nonzero. (The carrier of rationals used there also contains an "undefined" value, which is why finiteness is stated.) Over a general ring the formula stays exactly the same; what has to change is the wording of the criterion. In a field, nonzero and invertible mean the same thing; in a general ring the condition has to say invertible. Over $\mathbb{Z}$ the jet $2+\eta$ has a nonzero constant term but no inverse with integer coefficients.
 
 Rational functions now have exact readings (manual derivation). Let $A,B\in R[X]$ with $B(x)$ invertible in $R$, and write $A(x+\eta)=(a_0,a_1,a_2)$ and $B(x+\eta)=(b_0,b_1,b_2)$. The jet of $f=A/B$ is $A(x+\eta)\,B(x+\eta)^{-1}$, with components
 
@@ -238,21 +270,25 @@ The two parts of the $\eta^2$ term cancel, and $b^{-1}=(\omega+1)\bigl(1+(\omega
 
 Invertibility depends only on the constant term, and the other two slots are completely free. Over a finite ring, the invertible jets can therefore be counted directly.
 
-::: {.theorem #thm-om-appd-jet-unit-count title="Number of invertible jets over a finite ring" lean="PENDING/P5d"}
-Let $R$ be a finite commutative ring with identity. Then
+::: {.remark #rem-om-appd-jet-unit-count title="Parametrizing and counting invertible jets (manual derivation)"}
+Let $R$ be a commutative ring with identity. The map $(b_0,b_1,b_2)\mapsto\bigl(b_0,(b_1,b_2)\bigr)$ is a bijection of sets
 
 $$
-\bigl\lvert\mathcal{J}_2(R)^\times\bigr\rvert=\lvert R^\times\rvert\cdot\lvert R\rvert^2 .
+\mathcal{J}_2(R)^\times\;\longleftrightarrow\;R^\times\times R^2 .
 $$
 
-In particular, $\bigl\lvert\mathcal{J}_2(\mathbb{F}_4)^\times\bigr\rvert=3\cdot4^2=48$.
+Hence, when $R$ is finite,
+
+$$
+\bigl\lvert\mathcal{J}_2(R)^\times\bigr\rvert=\lvert R^\times\rvert\cdot\lvert R\rvert^2 ;
+$$
+
+when $R$ is a field with $q$ elements, the number is $(q-1)q^2$.
+
+The argument runs as follows. By [@rem-om-appd-jet-inverse], $(b_0,b_1,b_2)$ is invertible if and only if $b_0\in R^\times$, with no restriction at all on $b_1$ and $b_2$; this is the stated bijection. When $R$ is finite, there are $\lvert R^\times\rvert$ choices for $b_0$ and $\lvert R\rvert$ choices for each of $b_1$ and $b_2$. In a field with $q$ elements every nonzero element is invertible, so $\lvert R^\times\rvert=q-1$.
 :::
 
-::: {.proof}
-By [@thm-om-appd-jet-inverse], $(b_0,b_1,b_2)$ is invertible if and only if $b_0\in R^\times$. There are thus $\lvert R^\times\rvert$ choices for $b_0$ and $\lvert R\rvert$ choices for each of $b_1$ and $b_2$. The field $\mathbb{F}_4$ has three nonzero elements, all invertible. The full proof is checked by the Lean kernel.
-:::
-
-There are $4^3=64$ jets in $\mathcal{J}_2(\mathbb{F}_4)$, and the $16$ that are not invertible are exactly those with zero constant term. Putting each of the other $48$ into the formula of [@thm-om-appd-jet-inverse] and multiplying back gives $(1,0,0)$ every time (`NUM`). For the [Chinese remainder ring](appendix-d-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$, which has $576$ invertible elements, the number of invertible jets is $576\cdot2730^2=4\,292\,870\,400$ (manual derivation).
+For $R=\mathbb{F}_4$ the number is $3\cdot4^2=48$. There are $4^3=64$ jets in $\mathcal{J}_2(\mathbb{F}_4)$, and the $16$ that are not invertible are exactly those with zero constant term. Putting each of the other $48$ into the formula of [@rem-om-appd-jet-inverse] and multiplying back gives $(1,0,0)$ every time (`NUM`). For the [Chinese remainder ring](appendix-d-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$, which has $576$ invertible elements, the number of invertible jets is $576\cdot2730^2=4\,292\,870\,400$ (manual derivation).
 
 ## Where This Algebra Stops {#sec-om-appd-jets-boundary}
 
@@ -261,7 +297,7 @@ There are $4^3=64$ jets in $\mathcal{J}_2(\mathbb{F}_4)$, and the $16$ that are 
 
 **What has not.** The exponential, trigonometric and arctangent functions are not polynomials. [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) writes their coefficients as D-finite jets over $\mathbb{Q}$: the exponential and trigonometric functions need $\frac1{n!}$, and the arctangent needs $\frac1{2k+1}$. The former cannot be carried over verbatim to $\mathbb{Z}$ or to $\mathbb{F}_4$, since the $\eta^2$ coefficient of $\exp(\eta)$ is already $\frac12$; the latter has $\eta^3$ coefficient $-\frac13$, which is not in $\mathbb{Z}$ either. Nor does a jet come with an error bound. It gives Taylor coefficients at a point, and the remainder at a finite step has to be estimated separately. Integration, completeness and convergence of solutions of differential equations do not follow from this page. Formal composition of jets of arbitrary order is already in Chapter 8, and the stability and convergence of linear difference schemes have the classical Lax–Richtmyer theory (literature result). What remains `OPEN` is to join formal jets to interval streams with error bounds in one closed calculus of derivatives, and to give explicit error bounds to the continuum solution for concrete schemes on jet grids. The [Appendix D overview](appendix-d.md#sec-om-appd-open) gives the reference and the precise statements.
 
-**Computability.** The first three theorems above hold for every commutative ring with identity, and the counting theorem additionally requires only that $R$ be finite; none of the four requires $R$ to be effectively presented. Only when a machine is to carry out the computation must sums and products in $R$ be computable; reading a fraction also requires computing $b_0^{-1}$, and checking a result requires deciding equality. These are conditions for execution, not mathematical hypotheses.
+**Computability.** The ring structure, the readout by substitution and the invertibility criterion hold for every commutative ring with identity, and the counting formula additionally requires only that $R$ be finite; none of them requires $R$ to be effectively presented. Only when a machine is to carry out the computation must sums and products in $R$ be computable; reading a fraction also requires computing $b_0^{-1}$, and checking a result requires deciding equality. These are conditions for execution, not mathematical hypotheses.
 
 **Literature results.** For higher derivatives defined without division, see H. Hasse and F. K. Schmidt (*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)). The same construction gives $P^{[k]}$ for every $k$, with $k!\,P^{[k]}=P^{(k)}$, and reads through order $N$ at once in $R[\eta]/(\eta^{N+1})$. The description of infinitely near points by nilpotent algebras is due to A. Weil (*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953), and its development in synthetic differential geometry is presented by A. Kock (*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)).
 :::

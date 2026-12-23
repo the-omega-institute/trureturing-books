@@ -29,19 +29,31 @@ $$
 
 乘法规则只含加法和乘法，没有任何除法，所以换系数环时不需要改动一个字。
 
-::: {.theorem #thm-om-appd-jet-ring title="任意交换环上的二阶射流环" lean="PENDING/P5a"}
+::: {.remark #rem-om-appd-jet-ring title="任意交换环上的二阶射流环（手工推导）"}
 设 $R$ 为含幺交换环。[@def-om-appd-second-order-jets] 的加法与乘法使 $\mathcal{J}_2(R)$ 成为含幺交换环，零元为 $(0,0,0)$，单位元为 $(1,0,0)$，并且
 
 $$
 \eta^3=0,\qquad (a_0,a_1,a_2)=a_0+a_1\eta+a_2\eta^2 .
 $$
+
+这个环就是截断多项式环：保持 $R$ 的元素不动并把 $T$ 送到 $\eta$，给出环同构
+
+$$
+R[T]/(T^3)\;\cong\;\mathcal{J}_2(R).
+$$
+
+理由如下。考虑只留前三个系数的映射
+
+$$
+\pi\colon R[T]\to\mathcal{J}_2(R),\qquad \pi\Bigl(\sum_kc_kT^k\Bigr)=(c_0,c_1,c_2).
+$$
+
+它保持加法，是满射，且 $\pi(1)=(1,0,0)$。两个多项式之积的第 $n$ 个系数是 $\sum_{i+j=n}c_id_j$；当 $n\le2$ 时只用到双方的前三个系数，写出来正是定义中的三格，所以 $\pi(fg)=\pi(f)\pi(g)$。$R[T]$ 中的结合律、交换律、分配律与单位律都是等式，任取三元组的原像，把等式用 $\pi$ 送过来，便在 $\mathcal{J}_2(R)$ 中逐条成立。
+
+$\pi$ 的核由 $c_0=c_1=c_2=0$ 的多项式组成，它们恰是 $T^3$ 的倍式，即 $\ker\pi=(T^3)$；由环同态基本定理得到所述同构。最后，$\pi(T)=\eta$ 给出 $\eta^3=\pi(T^3)=0$，对 $a_0+a_1T+a_2T^2$ 取像给出第二个等式。
 :::
 
-::: {.proof}
-把三元组看成多项式 $a_0+a_1\eta+a_2\eta^2$，所给乘法就是普通多项式乘法丢掉 $\eta^3$ 及更高次项。交换律来自 $R$ 的交换律；三个射流连乘时，两种加括号方式的第 $n$ 个系数都是 $\sum_{i+j+k=n}a_ib_jc_k$（$n\le2$），这就是结合律。直接相乘得 $\eta^2=(0,0,1)$ 与 $\eta^2\cdot\eta=(0,0,0)$。完整证明由 Lean 内核检查。
-:::
-
-丢掉高次项等价于对理想 $(\eta^3)$ 取商，因此 $\mathcal{J}_2(R)$ 就是 $R[\eta]/(\eta^3)$；取 $R=\mathbb{Q}$ 便回到 [@def-ch07-jet2-ring]。环已经备好，接下来把 $x+\eta$ 代进去。
+以后把 $T$ 也写作 $\eta$，直接说 $\mathcal{J}_2(R)$ 就是 $R[\eta]/(\eta^3)$；取 $R=\mathbb{Q}$ 便回到 [@def-ch07-jet2-ring]，那里的有理系数 $\eta^3=0$ 有冻结声明 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)。环已经备好，接下来把 $x+\eta$ 代进去。
 
 ## 手算一次：$x^4-3x^2+5x+7$ {#sec-om-appd-jets-quartic}
 
@@ -121,18 +133,40 @@ P^{[2]}:=\sum_{k\ge2}\binom k2c_kX^{k-2}\in R[X].
 $$
 :::
 
-::: {.theorem #thm-om-appd-jet-taylor title="射流代入读出值、一阶导数与二阶除幂导数" lean="PENDING/P5b"}
-设 $R$ 为含幺交换环，$P\in R[X]$，$x\in R$。在 $\mathcal{J}_2(R)$ 中
+::: {.remark #rem-om-appd-jet-taylor title="射流代入与不含 2 的二阶链式法则（手工推导）"}
+设 $R$ 为含幺交换环，$P\in R[X]$，$v=(v_0,v_1,v_2)\in\mathcal{J}_2(R)$ 为任意射流。则
 
 $$
-P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr),
+P(v)=\bigl(P(v_0),\;P'(v_0)\,v_1,\;P'(v_0)\,v_2+P^{[2]}(v_0)\,v_1^2\bigr),
 $$
 
-并且在 $R[X]$ 中 $2P^{[2]}=P''$。
-:::
+并且在 $R[X]$ 中 $2P^{[2]}=P''$。特别地，对 $x\in R$ 取 $v=x+\eta=(x,1,0)$，
 
-::: {.proof}
-代入对 $P$ 是线性的，只须验证 $P=X^k$。上面的二项式展开给出三个系数 $x^k$、$kx^{k-1}$、$\binom k2x^{k-2}$，更高次项因 $\eta^3=0$ 消失。第二个等式逐项来自整数恒等式 $2\binom k2=k(k-1)$。完整证明由 Lean 内核检查。
+$$
+P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr);
+$$
+
+对 $P,Q\in R[X]$，在 $R[X]$ 中
+
+$$
+(P\circ Q)^{[2]}=P^{[2]}(Q)\,(Q')^2+P'(Q)\,Q^{[2]} .
+$$
+
+理由如下。写 $v=v_0+\delta$，其中 $\delta=v_1\eta+v_2\eta^2$，则 $\delta^2=v_1^2\eta^2$、$\delta^3=0$。$\mathcal{J}_2(R)$ 是交换环，二项式定理成立，含 $\delta^3$ 及更高次幂的项全部消失，于是对每个 $k\ge0$
+
+$$
+(v_0+\delta)^k=v_0^k+k\,v_0^{k-1}\delta+\binom k2v_0^{k-2}\delta^2,
+$$
+
+其中系数 $k$ 或 $\binom k2$ 为零的项理解为零。设 $P=\sum_kc_kX^k$，乘以 $c_k$ 再求和，得
+
+$$
+P(v)=P(v_0)+P'(v_0)\,\delta+P^{[2]}(v_0)\,\delta^2 .
+$$
+
+代入 $\delta$ 与 $\delta^2$，按 $1,\eta,\eta^2$ 收集系数，就是第一个公式。等式 $2P^{[2]}=P''$ 逐项来自整数恒等式 $2\binom k2=k(k-1)$。
+
+对复合，把第一个公式用在系数环 $R[X]$ 上，并以变元 $X$ 为基点。$Q(X+\eta)=(Q,Q',Q^{[2]})$；再把这个射流代入 $P$，左边是 $(P\circ Q)(X+\eta)$，第三格为 $(P\circ Q)^{[2]}$，右边的第三格就是 $P'(Q)\,Q^{[2]}+P^{[2]}(Q)\,(Q')^2$。
 :::
 
 等式 $2P^{[2]}=P''$ 在每个交换环上都成立，但它能告诉我们多少，要看 $2$ 在 $R$ 里的处境（手工推导）。
@@ -143,13 +177,7 @@ $$
 
 所以射流的第三分量始终是 $P^{[2]}$；“二阶导数的一半”是它在 $2$ 可逆时的另一个名字。
 
-链式法则也因此有了不含 $2$ 的写法（手工推导）。把一般射流写成 $v_0+\delta$，其中 $\delta=v_1\eta+v_2\eta^2$，则 $\delta^2=v_1^2\eta^2$、$\delta^3=0$，于是
-
-$$
-P(v_0+\delta)=\bigl(P(v_0),\;P'(v_0)v_1,\;P'(v_0)v_2+P^{[2]}(v_0)v_1^2\bigr).
-$$
-
-当 $(v_0,v_1,v_2)$ 是 $Q(x+\eta)$ 时，第三分量就是 $(P\circ Q)^{[2]}=P^{[2]}(Q)\,(Q')^2+P'(Q)\,Q^{[2]}$。两边乘以 $2$，得到 [@thm-ch07-jet2-algebra-and-chain] 第三款那种熟悉的二阶链式法则。
+链式法则因此也有不含 $2$ 的写法，就是 [@rem-om-appd-jet-taylor] 的最后一式。两边乘以 $2$，得到 $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$，这是熟悉的二阶链式法则。[@thm-ch07-jet2-algebra-and-chain] 的第三款（[`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)）在有理系数上、内层射流的常数项为零且所用系数有限时，给出了同形的等式。
 
 ## 特征 $2$：$P''$ 熄灭，$P^{[2]}$ 仍在 {#sec-om-appd-jets-char-two}
 
@@ -192,19 +220,23 @@ $$
 
 多项式只需要加法和乘法。遇到分式，除法才第一次真正出现，而且全部集中在常数项上。
 
-::: {.theorem #thm-om-appd-jet-inverse title="二阶射流的可逆判据与求逆公式" lean="PENDING/P5c"}
-设 $R$ 为含幺交换环，$b=(b_0,b_1,b_2)\in\mathcal{J}_2(R)$。则 $b$ 可逆当且仅当 $b_0$ 在 $R$ 中可逆；此时
+::: {.remark #rem-om-appd-jet-inverse title="二阶射流的可逆判据与求逆公式（手工推导）"}
+设 $R$ 为含幺交换环，$b=(b_0,b_1,b_2)\in\mathcal{J}_2(R)$。则 $b$ 可逆当且仅当 $b_0$ 在 $R$ 中可逆；此时逆元唯一，为
 
 $$
 b^{-1}=b_0^{-1}\Bigl(1-b_0^{-1}b_1\,\eta+\bigl(b_0^{-2}b_1^2-b_0^{-1}b_2\bigr)\eta^2\Bigr).
 $$
+
+理由如下。若 $bc=1$，比较常数项得 $b_0c_0=1$，故 $b_0$ 可逆。反过来设 $b_0$ 可逆，提出 $b_0$，写 $b=b_0(1+u)$，其中
+
+$$
+u=b_0^{-1}b_1\,\eta+b_0^{-1}b_2\,\eta^2,\qquad u^2=b_0^{-2}b_1^2\,\eta^2,\qquad u^3=0 .
+$$
+
+于是 $(1+u)(1-u+u^2)=1+u^3=1$，所以 $b_0^{-1}(1-u+u^2)$ 是 $b$ 的逆元；代入 $u$ 与 $u^2$ 即得公式。交换环中的逆元唯一。
 :::
 
-::: {.proof}
-若 $bc=1$，比较常数项得 $b_0c_0=1$，故 $b_0$ 可逆。反过来提出 $b_0$，写 $b=b_0(1+u)$，其中 $u=b_0^{-1}b_1\eta+b_0^{-1}b_2\eta^2$，则 $u^2=b_0^{-2}b_1^2\eta^2$、$u^3=0$，从而 $(1+u)(1-u+u^2)=1+u^3=1$。展开 $b_0^{-1}(1-u+u^2)$ 即得公式。完整证明由 Lean 内核检查。
-:::
-
-$R=\mathbb{Q}$ 时，[@thm-ch07-jet2-algebra-and-chain] 的第二款已经在三系数有限、常数项非零的条件下给出了这个右逆（那里的有理数载体另含一个“未定义”值，所以要写明有限）。换到一般环，公式一字不改，要改的是判据的写法。域里“非零”与“可逆”是一回事，一般环里必须写“可逆”：在 $\mathbb{Z}$ 上，$2+\eta$ 的常数项非零，却没有整系数逆元。
+$R=\mathbb{Q}$ 时，[@thm-ch07-jet2-algebra-and-chain] 的第二款（[`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)）已经在三系数有限、常数项非零的条件下给出了这个右逆（那里的有理数载体另含一个“未定义”值，所以要写明有限）。换到一般环，公式一字不改，要改的是判据的写法。域里“非零”与“可逆”是一回事，一般环里必须写“可逆”：在 $\mathbb{Z}$ 上，$2+\eta$ 的常数项非零，却没有整系数逆元。
 
 有理式随之有了精确的读数（手工推导）。设 $A,B\in R[X]$，且 $B(x)$ 在 $R$ 中可逆。记 $A(x+\eta)=(a_0,a_1,a_2)$、$B(x+\eta)=(b_0,b_1,b_2)$，则 $f=A/B$ 的射流是 $A(x+\eta)\,B(x+\eta)^{-1}$，三个分量为
 
@@ -238,21 +270,25 @@ $\eta^2$ 项的两部分相消，$b^{-1}=(\omega+1)\bigl(1+(\omega+1)\eta\bigr)=
 
 可逆与否只看常数项，后两格完全自由。因此有限环上的可逆射流可以直接数出来。
 
-::: {.theorem #thm-om-appd-jet-unit-count title="有限环上可逆射流的个数" lean="PENDING/P5d"}
-设 $R$ 为有限含幺交换环。则
+::: {.remark #rem-om-appd-jet-unit-count title="可逆射流的参数化与个数（手工推导）"}
+设 $R$ 为含幺交换环。映射 $(b_0,b_1,b_2)\mapsto\bigl(b_0,(b_1,b_2)\bigr)$ 给出集合之间的双射
 
 $$
-\bigl\lvert\mathcal{J}_2(R)^\times\bigr\rvert=\lvert R^\times\rvert\cdot\lvert R\rvert^2 .
+\mathcal{J}_2(R)^\times\;\longleftrightarrow\;R^\times\times R^2 .
 $$
 
-特别地，$\bigl\lvert\mathcal{J}_2(\mathbb{F}_4)^\times\bigr\rvert=3\cdot4^2=48$。
+因此当 $R$ 有限时
+
+$$
+\bigl\lvert\mathcal{J}_2(R)^\times\bigr\rvert=\lvert R^\times\rvert\cdot\lvert R\rvert^2 ;
+$$
+
+当 $R$ 是 $q$ 元域时，个数为 $(q-1)q^2$。
+
+理由如下。由 [@rem-om-appd-jet-inverse]，$(b_0,b_1,b_2)$ 可逆当且仅当 $b_0\in R^\times$，对 $b_1$ 与 $b_2$ 没有任何限制，这就是所述双射。$R$ 有限时，$b_0$ 有 $\lvert R^\times\rvert$ 种取法，$b_1$ 与 $b_2$ 各有 $\lvert R\rvert$ 种。$q$ 元域的非零元全部可逆，故 $\lvert R^\times\rvert=q-1$。
 :::
 
-::: {.proof}
-由 [@thm-om-appd-jet-inverse]，$(b_0,b_1,b_2)$ 可逆当且仅当 $b_0\in R^\times$。于是 $b_0$ 有 $\lvert R^\times\rvert$ 种取法，$b_1$ 与 $b_2$ 各有 $\lvert R\rvert$ 种。$\mathbb{F}_4$ 有三个非零元，且全部可逆。完整证明由 Lean 内核检查。
-:::
-
-$\mathcal{J}_2(\mathbb{F}_4)$ 共有 $4^3=64$ 个射流，不可逆的 $16$ 个正是常数项为零的那些。把其余 $48$ 个逐一代入 [@thm-om-appd-jet-inverse] 的公式再乘回去，每个都得到 $(1,0,0)$（`NUM`）。对[中国剩余环](appendix-d-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$，可逆元有 $576$ 个，所以可逆射流有 $576\cdot2730^2=4\,292\,870\,400$ 个（手工推导）。
+取 $R=\mathbb{F}_4$，个数是 $3\cdot4^2=48$。$\mathcal{J}_2(\mathbb{F}_4)$ 共有 $4^3=64$ 个射流，不可逆的 $16$ 个正是常数项为零的那些。把其余 $48$ 个逐一代入 [@rem-om-appd-jet-inverse] 的公式再乘回去，每个都得到 $(1,0,0)$（`NUM`）。对[中国剩余环](appendix-d-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$，可逆元有 $576$ 个，所以可逆射流有 $576\cdot2730^2=4\,292\,870\,400$ 个（手工推导）。
 
 ## 这套代数到哪里为止 {#sec-om-appd-jets-boundary}
 
@@ -261,7 +297,7 @@ $\mathcal{J}_2(\mathbb{F}_4)$ 共有 $4^3=64$ 个射流，不可逆的 $16$ 个�
 
 **没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本页推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把形式射流与带误差界的区间流接成封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[附录 D 总览](appendix-d.md#sec-om-appd-open)。
 
-**可计算性。** 上面前三条定理对任意含幺交换环成立，计数定理只另外要求 $R$ 有限；四条都不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
+**可计算性。** 环结构、代入读出与可逆判据对任意含幺交换环成立，计数公式只另外要求 $R$ 有限；它们都不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
 
 **文献结果。** 不经除法定义的高阶导数，见 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)）。同样的构造对每个 $k$ 给出 $P^{[k]}$，满足 $k!\,P^{[k]}=P^{(k)}$，并在 $R[\eta]/(\eta^{N+1})$ 中一次读到 $N$ 阶。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953），其在合成微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)）。
 :::
