@@ -348,3 +348,25 @@ $$
 | G.3 [@thm-appg-wigner-deficit-nonfactorization] | [`QubitWignerDeficitFactorRefutation.result`](lean:D5/S3/Quantum/Magic/QubitWignerDeficitFactorRefutation.result) | 存在反例（`¬ claim`） | 赤道密度态 $\rho$（$\operatorname{COne}(\rho) > 0$）与正卦限密度态 $\sigma$（$xyz > 0$） | 不存在通用函数 $f$ 使 $\operatorname{deficit}(\rho,\sigma) = \operatorname{COne}(\rho)f(\sigma)$ | 仅否定普遍单因子分解公式，不否定固定单点比值或一般双变量张量规则 |
 | G.4 [@thm-appg-clifford-third-moment-negative] | [`CliffordThirdMomentNegativity.result`](lean:D5/S3/Quantum/Magic/CliffordThirdMomentNegativity.result) | 全称反例（`¬ claim`） | 奇素数 $d \neq 2$、归一态 $\Psi$、随机拉格朗日子空间 $T$（见证取 $d=11, n=1$） | 否定 `ComplexOrder` 下普遍逐点界 $0 \le \kappa \le 1$（见证 $\kappa = -1196/64000 < 0$） | 保留复数 `ComplexOrder`；$d=11$ 不声称为最小反例维数；不混淆于 Wigner 负性或聚合界 |
 | G.5 [@thm-appg-steering-fthree-threshold] | [`SteeringEllipsoidFThreeThreshold.result`](lean:D5/S3/Quantum/Contextuality/SteeringEllipsoidFThreeThreshold.result) | 上界 + 尖锐阈值 | 双比特半正定迹一矩阵 $\rho$；`centreB` 含 `vlen(blochA)=1` 显式分支 | $\operatorname{fThree}(\rho) \le \max(\sqrt{3(1-t)}, 1)$，且对每个 $0 \le t < 2/3$ 存在违背态 $\operatorname{fThree} > 1$ | 严禁说所有 $t < 2/3$ 的态均违背（如 $\frac{1}{4}I_4$ 有 $t=0, F_3=0$），也不等同全部非局域性 |
+
+---
+
+## G.7 有限方向集上的链式最小值与限高复合的可达射线 {#sec-appendix-g-7}
+
+本节证明[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)的两条结论：每侧设置数固定时链式量 $I_n^{(1)}$ 的精确最小值，以及只限制每一步的高度时能到达的射线与它们的高度界。
+
+**链式最小值（`手工推导`）。** 设同一平面内可用的偏振方向组成有限集 $D$，对取正交方向封闭；把相差 $90^\circ$ 的方向视为同一个，得到长 $\pi/2$ 的圆周上的 $N$ 个点。从中取 $k$ 个点，相邻间隔为 $g_1,\dots,g_k$，$\sum_jg_j=\pi/2$，以 $V(k)$ 记 $\sum_j\sin^2g_j$ 在所有取法下的最小值。每侧 $n$ 个设置的链是 $D$ 中允许重复的 $2n$ 个方向 $x_0,\dots,x_{2n-1}$，$I_n^{(1)}=\sum_{i=1}^{2n-1}\sin^2(x_i-x_{i-1})+\cos^2(x_{2n-1}-x_0)$，末项是收尾一对通过的比例。要证的是：$I_n^{(1)}$ 的最小值恰为 $V(\min(2n,N))$；并且 $V(1)=1$，$N\ge2$ 时 $V(2)=1$，此后 $V(2)>V(3)>\cdots>V(N)$。
+
+把收尾项换成走到 $x_0+\pi/2$ 的一步，链就成为从 $x_0$ 出发的 $2n$ 步路，每步转过 $\lvert\delta_i\rvert\le\pi/2$，代价为 $\sin^2\delta_i$。把它提升到实数轴上，必要时取反射，使终点不小于 $x_0+\pi/2$。在首次到达或越过 $x_0+\pi/2$ 之前，把停留过且落在 $[x_0,x_0+\pi/2)$ 内的点排成 $x_0=t_0<\cdots<t_{r-1}$，再记 $t_r=x_0+\pi/2$，则 $r\le\min(2n,N)$。首次到达或越过 $t_j$ 的那一步从不高于 $t_{j-1}$ 的位置出发，所以盖住整段 $[t_{j-1},t_j]$。
+
+对 $x,y\ge0$、$x+y\le\pi/2$ 有 $\sin^2(x+y)-\sin^2x-\sin^2y=2\sin x\sin y\cos(x+y)\ge0$，故一步的代价不小于它盖住的各段的 $\sin^2$ 之和；往回走的和没有盖住新间隔的步代价非负。总代价因此不小于 $V(r)$。同一恒等式还说明，在小于 $\pi/2$ 的间隔里插入一点会使和严格减小，所以 $V(r)\ge V(\min(2n,N))$。反过来，依次停在最优的那些点上，多余的步原地不动，便取到这个值。
+
+取到最小值且 $\min(2n,N)\ge3$ 时，非零的步只能朝同一方向依次走过一组最优点：若一步盖住两段而不增加代价，它必转过 $\pi/2$，单这一步的代价已是 $1$。
+
+**限高复合（`手工推导`）。** 射线 $[P:Q]$ 由互素整数 $P,Q$ 表示，对应高斯整数 $P+Qi$，复合就是相乘后约去公因子。每一步是高度不超过 $M$（$M\ge2$）的射线 $[s:t]$，即 $s,t$ 互素且绝对值不超过 $M$。记 $c_M=M^2+(M-1)^2$，$\mathcal P(M)$ 为能写成 $a^2+b^2$（$1\le b<a\le M$）的奇素数的集合，$r$ 为它的元素个数。要证的是：步数不限时，能到达的既约射线正是 $P^2+Q^2$ 的奇素因子都在 $\mathcal P(M)$ 中的那些，它们构成群 $\mathbb Z/4\times\mathbb Z^r$；$n$ 步复合所得的既约射线满足 $P^2+Q^2\le c_M^n$，对每个 $n$ 都由 $[M:M-1]$ 自身复合 $n$ 次取到等号。
+
+设 $s,t$ 互素、绝对值不超过 $M$，奇素数 $p$ 整除 $s^2+t^2$，则 $p=a^2+b^2$，$a>b$。若 $s^2+t^2=p$，由表示唯一得 $a\le M$；否则 $M^2\ge(s^2+t^2)/2\ge p>a^2$。复合后的 $P^2+Q^2$ 整除各步的 $s^2+t^2$ 之积，必要性由此得出。
+
+反过来，互素的 $P+Qi$ 分解为单位、至多一个 $1+i$ 和若干 $a\pm bi$，每个因子都是一步。$(a+bi)(a-bi)=p$ 使两个共轭因子互为逆元，而 $(1+i)^4=-4$，所以由分解唯一，全部能到达的射线构成群 $\mathbb Z/4\times\mathbb Z^r$：$[1:1]$ 生成 $\mathbb Z/4$，每个 $p\in\mathcal P(M)$ 贡献一个无限阶生成元。
+
+高度的论证如下。既约的一步 $[s:t]$ 若 $\lvert s\rvert=\lvert t\rvert$ 则 $s^2+t^2=2$，否则 $s^2+t^2\le c_M$。$M+(M-1)i$ 既约，模方 $c_M$ 为奇数；奇素数在高斯整数中没有平方因子，所以整除它的 $n$ 次幂的有理素数必整除它自身。它的 $n$ 次幂因此仍既约，等号成立。
