@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "03fd11d71b7cdd3ab0a8812684f460eb63045521",
-  "pinned_at": "2026-12-23T14:38:15Z",
+  "commit": "7360005857536770f24b1b7a459bd49dab280f7e",
+  "pinned_at": "2026-12-23T15:22:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11102,6 +11102,45 @@
       "statement_id": "sha256:75abc9a6c2f60b626ffc5ddbf3d19ef46893a21a9e0d36972d2d30bae00af356",
       "line": 66,
       "signature": "theorem pext_pdep (byte : BitVec 8) : pext (pdep byte) = byte",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/CooperativeFillTime.actual_bounds": {
+      "module": "D5/S3/Combinatorics/Polycubes/CooperativeFillTime",
+      "name": "D5.S3.Combinatorics.Polycubes.CooperativeFillTime.actual_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:61a7127d36f3ef3b2274f4cfcbeff68535606bcaedad1cd4ef4f1a87961ab5e3",
+      "line": 532,
+      "signature": "theorem actual_bounds (hw : 0 < w) (left right : Fin d → ℕ) (S : Set (Offset d)) (hS : ∀ s ∈ S, coarseBox left right s) (D : ℕ) (hD : Closest S D) : (∀ n, FullAfter left right w S n → threshold (bilateralAxes left right).card w D ≤ n) ∧ (∀ n, FullAfter left right w S n → threshold d w D ≤ n) ∧ FullAfter left right w S (w*D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/CooperativeFillTime.actual_sharp": {
+      "module": "D5/S3/Combinatorics/Polycubes/CooperativeFillTime",
+      "name": "D5.S3.Combinatorics.Polycubes.CooperativeFillTime.actual_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:61a7127d36f3ef3b2274f4cfcbeff68535606bcaedad1cd4ef4f1a87961ab5e3",
+      "line": 584,
+      "signature": "theorem actual_sharp (hd : 0 < d) (hw : 0 < w) (D : ℕ) (left right : Fin d → ℕ) (hroom : ∀ k, magnitudes d D k ≤ left k ∧ magnitudes d D k ≤ right k) : ∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ ∀ n, FullAfter left right w S n ↔ threshold d w D ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/CooperativeFillTime.reflected_fill_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/CooperativeFillTime",
+      "name": "D5.S3.Combinatorics.Polycubes.CooperativeFillTime.reflected_fill_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:61a7127d36f3ef3b2274f4cfcbeff68535606bcaedad1cd4ef4f1a87961ab5e3",
+      "line": 568,
+      "signature": "theorem reflected_fill_iff (hw : 0 < w) (a left right : Fin d → ℕ) (hroom : ∀ k, a k ≤ left k ∧ a k ≤ right k) (n : ℕ) : FullAfter left right w (reflected a) n ↔ w * (∑ k : Fin d, a k) - (Finset.univ.filter (fun k => a k ≠ 0)).card * (w/2) ≤ n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
