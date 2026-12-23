@@ -1,6 +1,6 @@
 # C.14 用八个素数幂标定首两枚正纵标 {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明两个定位窗的半带宽都不能小于 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了这两个框中的任何一个；同一证法推过 $\log5$，第二定位窗的半带宽必须大于 $3727/2000$，第一定位窗的必须大于 $3527/2000$。[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框放宽：框半宽取 $10^{-4}$ 时素数和只需 $2,3,4$，取 $10^{-2}$ 时只需 $2,3$，框长约为 $1$ 时只需 $2$；素数和为空时，换一种窗的组成仍能证明 $(0,18]$ 与 $(18,22.7]$ 内各恰有一枚纵标。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
+[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明两个定位窗的半带宽都不能小于 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了这两个框中的任何一个；同一证法推过 $\log5$，第二定位窗的半带宽必须大于 $3731/2000$，第一定位窗的必须大于 $8831/5000$；反过来，在傅里叶一侧取多项式作定位窗，第二定位窗的半带宽可以取 $747/400$，第一定位窗的可以取 $17683/10000$。[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框放宽：框半宽取 $10^{-4}$ 时素数和只需 $2,3,4$，取 $10^{-2}$ 时只需 $2,3$，框长约为 $1$ 时只需 $2$；素数和为空时，换一种窗的组成仍能证明 $(0,18]$ 与 $(18,22.7]$ 内各恰有一枚纵标。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
 
 ## C.14.1 窗、支撑与计数下界 {#ou-eight-prime-power-windows}
 
@@ -104,7 +104,7 @@ $F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ �
 
 `NUM` 作为与证书无关的对照，同一程序还能把三个窗直接在 Arb 给出的前 $20000$ 枚正纵标上求和。部分和依次约为 $9.96615\times10^{-18}$、$1.20952\times10^{-20}$ 与 $2.060186035$，都落在上表的区间内。第二个框上，$\gamma_2$ 一项约为 $3.850\times10^{-20}$，其余纵标合计约为 $-2.641\times10^{-20}$，两者绝对值之比约为 $1.46$。
 
-## C.14.5 半带宽的一个下界 {#ou-first-two-ordinates-band-lower-bound}
+## C.14.5 半带宽的上下界 {#ou-first-two-ordinates-band-lower-bound}
 
 `ARGUED / CERT` 半带宽不能任意小。设 $B<\log5$，$j$ 为 $1$ 或 $2$，$H$ 是满足第 $j$ 个定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_j,U_j)$ 外非正，在框端点为零。则 $S(H)\le0$。所以两个定位窗的半带宽都至少是 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了这两枚纵标中的任何一枚。结论依赖框的宽度，[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框的半宽放到 $10^{-4}$ 后 $8/5<\log5$ 就够用。证明只用引理 5 的素数一侧，不用任何零点的位置。
 
@@ -141,27 +141,36 @@ $$
 
 这个论证用到 $B<\log5$ 的地方是素数和只含 $2,3,4$。上面的写法还让 $\psi_0$ 的指数型严格小于 $\tfrac12\log5$，这样 $\widetilde K$ 的指数型达不到 $\log5$，不必讨论 $n=5$ 处的边界项；下一段说明这一项本来就是零。另一条路线不用素数一侧，改用零点纵标的间隔与 Bernstein 不等式，它只能在 $B\le1121/1000$ 时对第二个框得到同一结论。[零点间隔路线的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound-certificate.py)
 
-`ARGUED / CERT` 同一证法推过 $\log5$。设 $B_0$ 对第二个框取 $3727/2000$，对第一个框取 $3527/2000$。两个数都在 $\log5$ 与 $\log7$ 之间，而 $\Lambda(6)=0$，所以素数和多出的只有 $n=5$ 一项。把 $V$ 里的求和换成 $n=2,3,4,5$，$\psi_0$ 的指数型 $\tau_0$ 取成满足 $2\tau_0\le B_0$ 的值（第二个框 $9/10$，第一个框 $17/20$），其余步骤不变。$\widehat{qF^2}$ 连续，在支撑的端点处为零，所以支撑恰好到达某个 $\log n$ 时那一项不出现，条件可以写成 $B\le B_0$，端点包括在内。结论是：在第二个框上，半带宽不超过 $3727/2000=1.8635$ 的定位窗不存在；在第一个框上，半带宽不超过 $3527/2000=1.7635$ 的定位窗不存在。程序判定的不等式里，左边分别小于 $0.267$ 与 $0.0866$，右边都大于 $0.9999998$。取 $B_0=\log5$ 时，同一个程序重做上面的结论，并补上端点 $B=\log5$。证明引用的整函数定理（Paley–Wiener 定理、Akhiezer 分解、半平面上的 Phragmén–Lindelöf 原理、Bernstein 椭圆上的切比雪夫系数界）是文献结果，未在本书形式化。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/d549b69d43fbe64ccdbcce6dd9ffbbc289f1c092/experiments/ch39-omega-research/replay/first-two-ordinates-band-obstruction.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/d549b69d43fbe64ccdbcce6dd9ffbbc289f1c092/experiments/ch39-omega-research/replay/first-two-ordinates-band-obstruction-certificate.py)
+`ARGUED / CERT` 同一证法推过 $\log5$。设 $B_0$ 对第二个框取 $3731/2000$，对第一个框取 $8831/5000$。两个数都在 $\log5$ 与 $\log7$ 之间，而 $\Lambda(6)=0$，所以素数和多出的只有 $n=5$ 一项。把 $V$ 里的求和换成 $n=2,3,4,5$，$\psi_0$ 的指数型 $\tau_0$ 取成满足 $2\tau_0\le B_0$ 的值（第二个框 $9/10$，第一个框 $17/20$），其余步骤不变。$\widehat{qF^2}$ 连续，在支撑的端点处为零，所以支撑恰好到达某个 $\log n$ 时那一项不出现，条件可以写成 $B\le B_0$，端点包括在内。结论是：在第二个框上，半带宽不超过 $3731/2000=1.8655$ 的定位窗不存在；在第一个框上，半带宽不超过 $8831/5000=1.7662$ 的定位窗不存在。程序判定的不等式里，左边分别小于 $0.675$ 与 $0.485$，右边都大于 $0.9999998$。取 $B_0=\log5$ 时，同一个程序重做上面的结论，并补上端点 $B=\log5$。证明引用的整函数定理（Paley–Wiener 定理、Akhiezer 分解、半平面上的 Phragmén–Lindelöf 原理、Bernstein 椭圆上的切比雪夫系数界）是文献结果，未在本书形式化。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/436f0e8bd1dd18bdd92c7be035f415b3b9a1cf9e/experiments/ch39-omega-research/replay/first-two-ordinates-band-obstruction.md) · [换参数后的运行](https://github.com/the-omega-institute/trureturing-experiments/blob/436f0e8bd1dd18bdd92c7be035f415b3b9a1cf9e/experiments/ch39-omega-research/replay/first-two-ordinates-band-obstruction-supplement.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/436f0e8bd1dd18bdd92c7be035f415b3b9a1cf9e/experiments/ch39-omega-research/replay/first-two-ordinates-band-obstruction-certificate.py)
 
-`NUM` 这两个界与 C.14.4 的 $15/8$ 之间还有距离，浮点计算提示第二定位窗真正的分界在 $1.867$ 附近，第一定位窗的在 $1.77$ 附近。对形如 $H=qF^2$ 的窗，其中 $F$ 是指数型 $B/2$ 的实整函数、$F^2$ 是偶函数，$S(H)>0$ 等价于
+`CERT` 另一侧也能收紧。取 $\tau=B/2$，$q(u)=(u^2-L_j^2)(U_j^2-u^2)$，
+
+$$
+H(u)=q(u)\,G(\tau u)^2,\qquad G(v)=\int_{-1}^{1}g(x)e^{ivx}\,dx ,
+$$
+
+其中 $g$ 是被 $(1-x^2)^2$ 整除的实系数偶多项式，次数 $602$，系数是复算程序列出的有理数。$g$ 在 $\pm1$ 处的二重零点使 $G$ 在每个水平带内按 $\lvert v\rvert^{-3}$ 衰减，所以 $H$ 是偶的整函数，满足 Guinand–Weil 公式的条件。$\widehat H$ 是两个多项式片段的卷积，支撑在 $[-B,B]$ 内。在正半轴，$H$ 于开框外非正，在框端点为零。公式的每一项因此化成有限个精确有理系数与一列积分矩的乘积和，不需要截断。第二个框取 $B=747/400=1.8675$，第一个框取 $B=17683/10000=1.7683$，两者都在 $\log5$ 与 $\log7$ 之间，素数和只含 $2,3,4,5$。程序用 $3000$ 位球算术得到 $S(H)\in[1.5242209277,1.5242209278]\times10^{-24}$ 与 $S(H)\in[8.8147188146,8.8147188147]\times10^{-21}$，两者都为正，所以两个开框内各至少有一枚纵标。配上 C.14.6 里 A 组半带宽为 $8/5$ 的计数窗，$(0,21.1]$ 内按重数至多有两枚纵标，所以两个框内各恰有一枚，三个窗的半带宽都不超过 $747/400$。去掉 $n=5$ 一项，或把框移到不含纵标的位置，程序都拒绝。证书不使用任何零点的数值。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/436f0e8bd1dd18bdd92c7be035f415b3b9a1cf9e/experiments/ch39-omega-research/replay/first-two-ordinates-fourier-locator.md) · [系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/436f0e8bd1dd18bdd92c7be035f415b3b9a1cf9e/experiments/ch39-omega-research/replay/first-two-ordinates-fourier-locator-certificate.py)
+
+`NUM` 对形如 $H=qF^2$ 的窗，其中 $F$ 是指数型 $B/2$ 的实整函数、$F^2$ 是偶函数，$S(H)>0$ 等价于
 
 $$
 \lambda(F)=\frac{q(\gamma_2)F(\gamma_2)^2}{\sum_{k\ne2}|q(\gamma_k)|F(\gamma_k)^2}>1 ,
 $$
 
-求和取遍其余正纵标。在有限维空间 $F(u)=\operatorname{sinc}(cu)^3\sum_{|k|\le400}a_k\operatorname{sinc}(su-k\pi)$（$c=1/8000$，$s+3c=B/2$，$a_{-k}=a_k$）里，把分母截到前 $25000$ 枚纵标，$\lambda$ 的最大值如下；系数改取 $a_{-k}=-a_k$ 时，最大值都小一个数量级以上。
+求和取遍其余正纵标；第一个框把 $\gamma_2$ 换成 $\gamma_1$。在上面这类 $g$ 张成的 $K$ 维空间里，$\lambda$ 的最大值可以从素数一侧的设计矩阵直接算出，只用到 $\gamma_j$ 的数值。
 
-| 框 | $B$ | $\lambda$ 的最大值 |
-| --- | --- | --- |
-| 第二个 | $8/5$ | $4.45\times10^{-8}$ |
-| 第二个 | $1867/1000$ | $0.941$ |
-| 第二个 | $467/250$ | $1.015$ |
-| 第一个 | $353/200$ | $0.761$ |
-| 第一个 | $177/100$ | $1.114$ |
+| 框 | $B$ | $K=150$ | $K=200$ | $K=300$ |
+| --- | --- | --- | --- | --- |
+| 第二个 | $1.8674$ |  |  | $0.99248$ |
+| 第二个 | $1.8675$ | $0.99527$ | $0.99838$ | $1.00003$ |
+| 第二个 | $1.868$ | $1.03365$ | $1.03687$ |  |
+| 第一个 | $1.768$ |  | $0.97608$ |  |
+| 第一个 | $1.7682$ |  |  | $0.99306$ |
+| 第一个 | $1.7683$ |  |  | $1.00067$ |
 
-表怎么读：每行一个框和一个半带宽，第三列大于 $1$ 表示这个空间里有 $S(H)>0$ 的定位窗，小于 $1$ 表示没有；第一个框的行把上式里的 $\gamma_2$ 换成 $\gamma_1$。按这组数值，第二定位窗的分界在 $1.867$ 与 $1.868$ 之间，第一定位窗的分界在 $1.765$ 与 $1.77$ 之间，$8/5<\log5$ 时比值比 $1$ 小七个数量级。这些数不是证明：有限维空间给出上确界的下估计，截断分母给出上估计，纵标取的是数值近似。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-extremal-ratio.py)
+表怎么读：每行一个框和一个半带宽，后三列是 $K$ 个基函数时 $\lambda$ 的最大值；大于 $1$ 表示这个空间里有 $S(H)>0$ 的定位窗。$K$ 从 $150$ 加到 $300$，第二个框 $B=1.8675$ 一行的增量逐次缩小（$K=250$ 时为 $0.99966$）。按这组数值，这一类窗里第二定位窗的分界约为 $1.86750$，第一定位窗的约为 $1.76829$，都在上面两个证书的半带宽以下不到 $10^{-4}$。$F$ 取奇函数时，这两个半带宽上 $K=100$ 的最大值不到 $0.02$；采样级数族在 $8/5<\log5$ 时的比值比 $1$ 小七个数量级。这些数不是证明：有限维空间只给出上确界的下估计，积分矩没有误差界，纵标取的是数值近似。[设计程序](https://github.com/the-omega-institute/trureturing-experiments/blob/436f0e8bd1dd18bdd92c7be035f415b3b9a1cf9e/experiments/ch39-omega-research/replay/first-two-ordinates-fourier-locator-design.py) · [采样级数族的程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-extremal-ratio.py)
 
-还没有严格结论的范围是：第二个框上 $3727/2000$ 与 $15/8$ 之间，第一个框上 $3527/2000$ 与 $15/8$ 之间。见 [@prob-ou-first-two-ordinates-smaller-band]。
+还没有严格结论的范围是：第二个框上 $3731/2000$ 与 $747/400$ 之间，第一个框上 $8831/5000$ 与 $17683/10000$ 之间。见 [@prob-ou-first-two-ordinates-smaller-band]。
 
 ## C.14.6 放宽定位框：三个、两个、一个与零个素数幂 {#ou-first-two-ordinates-box-width-ladder}
 
