@@ -113,7 +113,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    $$
 
    这一纯整多项式双线性映射同时具备四重精确几何刚性：
-   - **全局零奇点（免除零过喉）**：即便事件点落在 $w_p = 0$ 的赤道喉道上，只要 $a, p \neq \mathbf{0}$，由四元数模方可乘性 $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$，输出齐次整四元组永不归零、全程零除法；
+   - **全局零奇点（免除零过喉）**：即便事件点落在 $w_p = 0$ 的赤道喉道上，只要 $a, p \neq \mathbf{0}$，由四元数模方可乘性 $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$（[`normSq_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)，`LEAN ✓`），输出齐次整四元组永不归零、全程零除法；
    - **精确自归中（一步回原点）**：$a \ominus_{\mathcal{Q}} a = \overline{a}\cdot a = [\lVert a\rVert^2 : \mathbf{0}] \equiv [1 : 0 : 0 : 0]$，一步把观察者自身焦点精确拉回中央凹原点；
    - **全局 $\kappa$ 等距不变**：因四元数实内积满足 $\langle\overline{a}p, \overline{a}q\rangle = \lVert a\rVert^2\langle p, q\rangle$，恒有 $\kappa(p \ominus_{\mathcal{Q}} a, q \ominus_{\mathcal{Q}} a) = \frac{\lVert a\rVert^4\langle p,q\rangle^2}{(\lVert a\rVert^2\lVert p\rVert^2)(\lVert a\rVert^2\lVert q\rVert^2)} \equiv \kappa(p, q)$；
    - **局部仿射投影显影**：在局部仿射卡 $w_a = w_p = 1$（$\mathbf{u}_a = \mathbf{x}_a,\; \mathbf{u}_p = \mathbf{x}_p$，$1 + \mathbf{u}_a\cdot\mathbf{u}_p \neq 0$）下投影归一化，联络立即化为
@@ -140,7 +140,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \mathrm{PSO}(4, \mathbb{Q}):\;\; p \longmapsto \ell\,p\,\overline{r}\;\;(\text{保 }\kappa\text{ 等距}) \qquad\text{对比}\qquad \mathrm{Conf}(\mathbb{F}_{64}):\;\; \mathbf{U}_{\mathrm{Klein}}^{-1}\;\;(\text{64}\to\text{64 共形穿喉变焦},\; \det\mathbf{G}_3 > 0),
    $$
 
-   前者（$\ell, r \in \mathbb{H}(\mathbb{Q})^\times$）严格保持重叠核 $\kappa(p, q)$ 与球面体积元；后者在 $L_{\max} = 3$ 视界喉道处执行莫比乌斯换列逆标架变换 $\mathbf{U}_{\mathrm{Klein}}^{-1}$（$\det\mathbf{U}_{\mathrm{Klein}} < 0$），保持圆弧正交角与严格外凸符号 $\det\mathbf{G}_3 > 0$，同时把局部叶焦点无损放大为新一代全视场父格。
+   前者（$\ell, r \in \mathbb{H}(\mathbb{Q})^\times$）严格保持重叠核 $\kappa(p, q)$ 与球面体积元（对归一代表元，$\kappa=(2\kappa_{\mathcal{A}}-1)^2$，其中 $\kappa_{\mathcal{A}}(x,y)=\lVert(x+y)/2\rVert^2$ 的双侧不变性见 [`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)，`LEAN ✓`；归一这一步为手工推导）；后者在 $L_{\max} = 3$ 视界喉道处执行莫比乌斯换列逆标架变换 $\mathbf{U}_{\mathrm{Klein}}^{-1}$（$\det\mathbf{U}_{\mathrm{Klein}} < 0$），保持圆弧正交角与严格外凸符号 $\det\mathbf{G}_3 > 0$，同时把局部叶焦点无损放大为新一代全视场父格。
 
 ---
 

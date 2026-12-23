@@ -102,7 +102,7 @@ $$
 - **状态甲（先 $+x$ 后 $+y$）**：$\mathbf{\Psi}_{XY} = (1 + 2\mathbf{i})(1 + 2\mathbf{j}) = 1 + 2\mathbf{i} + 2\mathbf{j} + 4\mathbf{k} \equiv (1, 2, 2, +4) \in \mathbb{Z}^4$；
 - **状态乙（先 $+y$ 后 $+x$）**：$\mathbf{\Psi}_{YX} = (1 + 2\mathbf{j})(1 + 2\mathbf{i}) = 1 + 2\mathbf{i} + 2\mathbf{j} - 4\mathbf{k} \equiv (1, 2, 2, -4) \in \mathbb{Z}^4$。
 
-注意两者的标量模方完全相等：$\lVert\mathbf{\Psi}_{XY}\rVert^2 = \lVert\mathbf{\Psi}_{YX}\rVert^2 = 1 + 4 + 4 + 16 = \mathbf{25 = 5^2}$——在经典标量 FRACTRAN 眼中，它们坍缩成同一个数字 $25$，彻底无法分辨先后历史！但在 $\Omega\text{-FRACTRAN}$ 中，仅给出一张两指令有理旋子程序表
+注意两者的标量模方完全相等：$\lVert\mathbf{\Psi}_{XY}\rVert^2 = \lVert\mathbf{\Psi}_{YX}\rVert^2 = 1 + 4 + 4 + 16 = \mathbf{25 = 5^2}$——在经典标量 FRACTRAN 眼中，它们坍缩成同一个数字 $25$，彻底无法分辨先后历史！两者模方同为 $25$，而退卷 $+y$ 的分数门 $(1-2\mathbf{j})/5$ 能把 $\mathbf{\Psi}_{XY}$ 一拍送到 $(1,2,0,0)$，在 $\mathbf{\Psi}_{YX}$ 上却不能点火（[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)，`LEAN ✓`）；下面其余各拍为手工推导。但在 $\Omega\text{-FRACTRAN}$ 中，仅给出一张两指令有理旋子程序表
 
 $$
 \mathcal{Q}_{p=5} \;=\; \left(\mathcal{Q}_1 = \boldsymbol{\pi}_{5,+y}^{-1} = \frac{1 - 2\mathbf{j}}{5},\quad \mathcal{Q}_2 = \boldsymbol{\pi}_{5,+x}^{-1} = \frac{1 - 2\mathbf{i}}{5}\right),

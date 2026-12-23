@@ -91,7 +91,7 @@
    \underbrace{\left(\frac{c}{a + b}\,\langle\mathcal{C}\rangle_\eta - 1\right)^2}_{\mathcal{E}_{\mathrm{QM}}(\eta)^2 \;=\; (1 - \eta)^2} \;+\; \underbrace{2\,S_{\mathrm{Bell}}(\eta)}_{\mathcal{K}_{\mathrm{GR}}(\eta) \;=\; \eta(2 - \eta)} \;\equiv\; \mathbf{1}!
    $$
 
-   对任意有限维密度矩阵 $\rho$，固定基捏合 $D_\eta(\rho)=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 的纯度是 $\sum_i\rho_{ii}^2+(1-\eta)^2\sum_{i\ne j}|\rho_{ij}|^2$。纯态的线性熵因此满足 $S(\eta)=\eta(2-\eta)S(1)$。当 $S(1)>0$ 时，可写成 $(1-\eta)^2+S(\eta)/S(1)=1$，贝尔种子取 $S(1)=1/2$。模型把这一线性熵读成曲率预算。取三个捏合率可直接复算。
+   对任意有限维密度矩阵 $\rho$，固定基捏合 $D_\eta(\rho)=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 的纯度是 $\sum_i\rho_{ii}^2+(1-\eta)^2\sum_{i\ne j}|\rho_{ij}|^2$，这是捏合正交分解的勾股式（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)，`LEAN ✓`）用于 $D_\eta(\rho)$ 的结果。纯态的线性熵因此满足 $S(\eta)=\eta(2-\eta)S(1)$。当 $S(1)>0$ 时，可写成 $(1-\eta)^2+S(\eta)/S(1)=1$，贝尔种子取 $S(1)=1/2$。模型把这一线性熵读成曲率预算。取三个捏合率可直接复算。
 
    - **无捏合（$\eta=0$）**。$\mathcal E_{\mathrm{QM}}(0)^2=1$，$S_{\mathrm{Bell}}(0)=0$。
    - **固定测量的 CHSH 交叉点（$(3,4,5)$ 下 $\eta_c = \frac{4}{7}$）**：$\langle\mathcal{C}\rangle_{4/7} = 2$、$\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$、$S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$，精确满足 $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$；

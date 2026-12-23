@@ -102,7 +102,7 @@ The two rotors on the same axis commute. For example, $(1+2\mathbf{i})(1-2\mathb
 - **State XY ($+x$ then $+y$)**: $\mathbf{\Psi}_{XY} = (1 + 2\mathbf{i})(1 + 2\mathbf{j}) = 1 + 2\mathbf{i} + 2\mathbf{j} + 4\mathbf{k} \equiv (1, 2, 2, +4) \in \mathbb{Z}^4$;
 - **State YX ($+y$ then $+x$)**: $\mathbf{\Psi}_{YX} = (1 + 2\mathbf{j})(1 + 2\mathbf{i}) = 1 + 2\mathbf{i} + 2\mathbf{j} - 4\mathbf{k} \equiv (1, 2, 2, -4) \in \mathbb{Z}^4$.
 
-Both carry the **exact same scalar norm squared** $\lVert\mathbf{\Psi}_{XY}\rVert^2 = \lVert\mathbf{\Psi}_{YX}\rVert^2 = 1 + 4 + 4 + 16 = \mathbf{25 = 5^2}$—indistinguishable as $25$ to scalar FRACTRAN! Yet under the two-instruction $\Omega\text{-FRACTRAN}$ table
+Both carry the **exact same scalar norm squared** $\lVert\mathbf{\Psi}_{XY}\rVert^2 = \lVert\mathbf{\Psi}_{YX}\rVert^2 = 1 + 4 + 4 + 16 = \mathbf{25 = 5^2}$—indistinguishable as $25$ to scalar FRACTRAN! Both squared norms are $25$, while the fraction gate $(1-2\mathbf{j})/5$ that unwinds $+y$ sends $\mathbf{\Psi}_{XY}$ to $(1,2,0,0)$ in one beat and cannot fire on $\mathbf{\Psi}_{YX}$ ([`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation), `LEAN ✓`). The remaining beats below are manual derivations. Yet under the two-instruction $\Omega\text{-FRACTRAN}$ table
 
 $$
 \mathcal{Q}_{p=5} \;=\; \left(\mathcal{Q}_1 = \boldsymbol{\pi}_{5,+y}^{-1} = \frac{1 - 2\mathbf{j}}{5},\quad \mathcal{Q}_2 = \boldsymbol{\pi}_{5,+x}^{-1} = \frac{1 - 2\mathbf{i}}{5}\right),
