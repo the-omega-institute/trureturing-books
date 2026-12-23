@@ -1305,6 +1305,19 @@
       "line": 41,
       "signature": "noncomputable def silverSlope : Real"
     },
+    "D5/S1/Words/RunLength/DestutterRecovery.sampled_recovery_iff": {
+      "module": "D5/S1/Words/RunLength/DestutterRecovery",
+      "name": "D5.S1.Words.RunLength.DestutterRecovery.sampled_recovery_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0952c9a22a92b62ad093ee513efacf531866a3540325c47db57708e04527b411",
+      "line": 115,
+      "signature": "theorem sampled_recovery_iff [Nontrivial α] (N : Nat) (S : Set (Fin N)) : (∀ l m : List α, l.length = N → m.length = N → l.destutter (· ≠ ·) = m.destutter (· ≠ ·) → (∀ i : Fin N, i ∈ S → prefixChanges l i.val = prefixChanges m i.val) → l = m) ↔ ∀ i : Fin N, 0 < i.val → i.val + 1 < N → i ∈ S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S1/Words/SubstitutionPrefixEnvelope.prefix_envelope": {
       "module": "D5/S1/Words/SubstitutionPrefixEnvelope",
       "name": "D5.S1.Words.SubstitutionPrefixEnvelope.prefix_envelope",
