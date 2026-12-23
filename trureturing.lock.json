@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "63feb089493ae2e60635b14e35848a9fec338999",
-  "pinned_at": "2026-12-23T22:40:09Z",
+  "commit": "5a7ca257b9e2907b107478209e5a5c1c0c282ca5",
+  "pinned_at": "2026-12-23T23:46:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11421,6 +11421,19 @@
       "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
       "line": 233,
       "signature": "theorem timing_criterion {w : ℕ} (hw : 0 < w) (left right : Fin d → ℕ) (D n : ℕ) (hD : (bilateralAxes left right).card ≤ D) : (∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ FullAfter left right w S n) ↔ ∀ t : Point d w, ∃ σ, feasible left right D σ ∧ w*D ≤ n + ∑ i ∈ bilateralAxes left right, probeValue σ t i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.optimal_fill_shift_certificate": {
+      "module": "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate",
+      "name": "D5.S3.Combinatorics.Polycubes.OptimalFillShiftCertificate.optimal_fill_shift_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:2443ba6fa1f9eee1d95f238c8a4f697c35d7340ac92aa2bedc4008c9940fa299",
+      "line": 297,
+      "signature": "theorem optimal_fill_shift_certificate {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
