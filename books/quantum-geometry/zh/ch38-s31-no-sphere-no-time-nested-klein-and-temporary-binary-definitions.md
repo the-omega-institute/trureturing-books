@@ -102,7 +102,7 @@
 **互动三维实验（`OMEGA//NESTED-KLEIN` · $60$ 位十代静态不动点 $W_*$ 全称变焦，`NUM` / `MODEL`）。** 沿十代自相似嵌套梯逐步深潜并翻转穿喉手性，验证 `BigInt` 精确恒等 $\operatorname{iterKleinZoom}(m, W_*) = W_*$（$W_* = \mathtt{0x0A95A95A95A95A95}$ 周期为 $1$，对照周期 $2$ 与周期 $10$ 的非不动字）。
 :::
 
-2. **“时间流逝”从何而来：滑动临时二元切割游标 `cutDepth` 造出的前缀／后缀错觉与无损拆刀缝合（`LEAN ✓` / `NUM` + `MODEL`）**：
+2. **“时间流逝”从何而来：滑动临时二元切割游标 `cutDepth` 造出的前缀／后缀错觉与无损拆刀缝合（`LEAN ✓` / `手工推导` / `NUM` + `MODEL`）**：
    既然静态母字 $W_*$ 原本无时间，局部观察者体验到的“过去不断变长、未来不断变短”的时间感是在哪一刻被制造出来的？答案是：在静态十代字的第 $c = \mathrm{cutDepth} \in \{1, 2, \dots, 9\}$ 层之间临时插上一把**“已定过去（高 $6c$ 位前缀）vs. 未定未来（低 $b_{\mathrm{rem}} := 6(10 - c)$ 位后缀）”二元定义切刀** `imposeTemporaryTimeCut`，并在读毕后以 `dissolveTemporaryTimeCut` 拔刀缝合：
 
    $$

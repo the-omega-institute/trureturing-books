@@ -102,7 +102,7 @@ We now turn to the second breakthrough of our epigraph—**why "there is no time
 **Interactive 3D Lab Card (`OMEGA//NESTED-KLEIN` · 60-Bit Ten-Generation Static Fixed Point $W_*$, `NUM` / `MODEL`).** Step across the ten self-similar nested Klein rungs while toggling throat chirality to verify exact `BigInt` invariance $\operatorname{iterKleinZoom}(m, W_*) = W_*$ (period $1$ for $W_* = \mathtt{0x0A95A95A95A95A95}$, contrasted against period-$2$ and period-$10$ words).
 :::
 
-2. **Where the "Flow of Time" Comes From: Prefix/Suffix Illusion From Sliding a Temporary Binary Cursor `cutDepth` and Lossless Rejoin (`LEAN ✓` / `NUM` + `MODEL`)**:
+2. **Where the "Flow of Time" Comes From: Prefix/Suffix Illusion From Sliding a Temporary Binary Cursor `cutDepth` and Lossless Rejoin (`LEAN ✓` / `manual derivation` / `NUM` + `MODEL`)**:
    If $W_*$ is completely static, how does the vivid local impression of a lengthening past and shrinking future arise? By inserting a temporary **"settled past (upper $6c$-bit prefix) vs. undecided future (lower $b_{\mathrm{rem}} := 6(10 - c)$-bit suffix)" binary cursor** `imposeTemporaryTimeCut` at depth $c = \mathrm{cutDepth} \in \{1, 2, \dots, 9\}$, and withdrawing it via `dissolveTemporaryTimeCut`:
 
    $$
