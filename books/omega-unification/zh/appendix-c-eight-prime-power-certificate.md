@@ -1,6 +1,6 @@
 # C.14 用八个素数幂标定首两枚正纵标 {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明第二个框的第二定位窗的半带宽不能小于 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了这个框。[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框放宽：框半宽取 $10^{-4}$ 时素数和只需 $2,3,4$，取 $10^{-2}$ 时只需 $2,3$，框长约为 $1$ 时只需 $2$；素数和为空时，换一种窗的组成仍能证明 $(0,18]$ 与 $(18,22.7]$ 内各恰有一枚纵标。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
+[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明两个定位窗的半带宽都不能小于 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了这两个框中的任何一个。[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框放宽：框半宽取 $10^{-4}$ 时素数和只需 $2,3,4$，取 $10^{-2}$ 时只需 $2,3$，框长约为 $1$ 时只需 $2$；素数和为空时，换一种窗的组成仍能证明 $(0,18]$ 与 $(18,22.7]$ 内各恰有一枚纵标。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
 
 ## C.14.1 窗、支撑与计数下界 {#ou-eight-prime-power-windows}
 
@@ -106,9 +106,9 @@ $F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ �
 
 ## C.14.5 半带宽的一个下界 {#ou-first-two-ordinates-band-lower-bound}
 
-`ARGUED / CERT` 半带宽不能任意小。设 $B<\log5$，$H$ 是满足第二定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_2,U_2)$ 外非正，在框端点为零。则 $S(H)\le0$。所以这个框的第二定位窗的半带宽至少是 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了第二枚纵标。结论依赖框的宽度，[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框的半宽放到 $10^{-4}$ 后 $8/5<\log5$ 就够用。证明只用引理 5 的素数一侧，不用任何零点的位置。
+`ARGUED / CERT` 半带宽不能任意小。设 $B<\log5$，$j$ 为 $1$ 或 $2$，$H$ 是满足第 $j$ 个定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_j,U_j)$ 外非正，在框端点为零。则 $S(H)\le0$。所以两个定位窗的半带宽都至少是 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了这两枚纵标中的任何一枚。结论依赖框的宽度，[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框的半宽放到 $10^{-4}$ 后 $8/5<\log5$ 就够用。证明只用引理 5 的素数一侧，不用任何零点的位置。
 
-记 $q(u)=(u^2-L_2^2)(U_2^2-u^2)$、$w=U_2-L_2$、$p=-q(i/2)$。$K=H/q$ 是指数型至多为 $B$ 的偶整函数，在两个框 $\pm(L_2,U_2)$ 之外非负。令 $c=\max\bigl(0,-\min_{[L_2,U_2]}K\bigr)$。取一个实的偶整函数 $\psi_0$：指数型为 $4/5$，在框上不小于 $1$，在实轴上按 $|u|^{-6}$ 衰减；它由复算程序里的 $14$ 个有理系数给出。于是 $\widetilde K=K+c\,\psi_0^2$ 在整个实轴非负，指数型至多为 $\max(B,8/5)<\log5$。由 Akhiezer 的分解定理（文献结果，未在本书形式化），$\widetilde K=|F|^2$，其中 $F$ 是平方可积、指数型减半的整函数。把 $F$ 分成在实轴上取实值的两部分 $G$ 与 $J$，再各分成偶部与奇部，得 $\widetilde K=G_e^2+G_o^2+J_e^2+J_o^2$：交叉项是奇函数，而 $\widetilde K$ 是偶函数，所以交叉项为零。四个部分在实轴上的衰减由 $\widetilde K$ 控制；由 Phragmén–Lindelöf 原理（文献结果，未在本书形式化），它们在水平带内同样衰减。所以每个 $qG_\bullet^2$ 仍是引理 5 的检验函数，傅里叶支撑仍在 $(-\log5,\log5)$ 内。
+两个框的论证相同。记 $(L,U)=(L_j,U_j)$、$q(u)=(u^2-L^2)(U^2-u^2)$、$w=U-L$、$p=-q(i/2)$。$K=H/q$ 是指数型至多为 $B$ 的偶整函数，在 $\pm(L,U)$ 之外非负。令 $c=\max\bigl(0,-\min_{[L,U]}K\bigr)$。取一个实的偶整函数 $\psi_0$：指数型为 $4/5$，在框上不小于 $1$，在实轴上按 $|u|^{-6}$ 衰减；它由复算程序里的 $14$ 个有理系数给出，两个框各用一组。于是 $\widetilde K=K+c\,\psi_0^2$ 在整个实轴非负，指数型至多为 $\max(B,8/5)<\log5$。由 Akhiezer 的分解定理（文献结果，未在本书形式化），$\widetilde K=|F|^2$，其中 $F$ 是平方可积、指数型减半的整函数。把 $F$ 分成在实轴上取实值的两部分 $G$ 与 $J$，再各分成偶部与奇部，得 $\widetilde K=G_e^2+G_o^2+J_e^2+J_o^2$：交叉项是奇函数，而 $\widetilde K$ 是偶函数，所以交叉项为零。四个部分在实轴上的衰减由 $\widetilde K$ 控制；由 Phragmén–Lindelöf 原理（文献结果，未在本书形式化），它们在水平带内同样衰减。所以每个 $qG_\bullet^2$ 仍是引理 5 的检验函数，傅里叶支撑仍在 $(-\log5,\log5)$ 内。
 
 设 $F$ 在实轴上取实值，是偶函数或奇函数，且 $qF^2$ 是这样的检验函数。引理 5 给出
 
@@ -123,7 +123,7 @@ S(H)=-\mathcal Q_\Sigma+c\,\mathcal Q(\psi_0),\qquad
 \mathcal Q_\Sigma=\mathcal Q(G_e)+\mathcal Q(G_o)+\mathcal Q(J_e)+\mathcal Q(J_o).
 $$
 
-关键是 $\mathcal Q$ 在这类函数上非负，并且控制框内的点值：存在常数 $\mu_0,\mu_1$，使 $\mathcal Q_\Sigma\ge0$，且在框内 $G^2+J^2\le\mu_0\mathcal Q_\Sigma$、$G'^2+J'^2\le\mu_1\mathcal Q_\Sigma$。原因是 $|r|\ge256$ 时 $V$ 为正，$W(r)/4\pi$ 不小于 $r^4$ 的一个正倍数。把这一段换成它的下界后，得到的下方二次型在 Paley–Wiener 空间上有界，偶奇两个扇区互不耦合。程序在球贝塞尔函数给出的标准正交基上取每个扇区的前 $185$ 个基函数，用球算术证明截面矩阵正定，截面之外的部分用显式的尾界控制，由此算出 $\mu_0,\mu_1$。于是框内 $|\widetilde K'|\le2\sqrt{\mu_0\mu_1}\,\mathcal Q_\Sigma$。若 $c>0$，$K$ 在框内某点取值 $-c$，该点到较近端点的距离不超过 $w/2$，而端点处 $K\ge0$。记 $\Phi_1=\sup_{[L_2,U_2]}|(\psi_0^2)'|$，由中值定理 $c\le\tfrac w2\bigl(2\sqrt{\mu_0\mu_1}\,\mathcal Q_\Sigma+c\,\Phi_1\bigr)$。当 $\tfrac w2\Phi_1<1$ 时解出 $c$ 并代回上式，
+关键是 $\mathcal Q$ 在这类函数上非负，并且控制框内的点值：存在常数 $\mu_0,\mu_1$，使 $\mathcal Q_\Sigma\ge0$，且在框内 $G^2+J^2\le\mu_0\mathcal Q_\Sigma$、$G'^2+J'^2\le\mu_1\mathcal Q_\Sigma$。原因是 $|r|\ge256$ 时 $V$ 为正，$W(r)/4\pi$ 不小于 $r^4$ 的一个正倍数。把这一段换成它的下界后，得到的下方二次型在 Paley–Wiener 空间上有界，偶奇两个扇区互不耦合。程序在球贝塞尔函数给出的标准正交基上取每个扇区的前 $185$ 个基函数，用球算术证明截面矩阵正定，截面之外的部分用显式的尾界控制，由此算出 $\mu_0,\mu_1$。于是框内 $|\widetilde K'|\le2\sqrt{\mu_0\mu_1}\,\mathcal Q_\Sigma$。若 $c>0$，$K$ 在框内某点取值 $-c$，该点到较近端点的距离不超过 $w/2$，而端点处 $K\ge0$。记 $\Phi_1=\sup_{[L,U]}|(\psi_0^2)'|$，由中值定理 $c\le\tfrac w2\bigl(2\sqrt{\mu_0\mu_1}\,\mathcal Q_\Sigma+c\,\Phi_1\bigr)$。当 $\tfrac w2\Phi_1<1$ 时解出 $c$ 并代回上式，
 
 $$
 S(H)\le-\mathcal Q_\Sigma\left[1-\frac{w\sqrt{\mu_0\mu_1}\,\max(\mathcal Q(\psi_0),0)}{1-\tfrac w2\Phi_1}\right].
@@ -137,9 +137,9 @@ $$
 
 就有 $S(H)\le0$。
 
-数值输入都由精确有理数与球算术常数算出。程序得到 $\mu_0<6.52\times10^{6}$、$\mu_1<2.31\times10^{6}$、$\Phi_1<4.77\times10^{6}$ 与 $\mathcal Q(\psi_0)<9.03\times10^{-4}$，不等式左边小于 $2.10\times10^{-5}$，右边大于 $0.9856$。把框放宽到 $(21.01,21.03)$ 或去掉 $p\,F(i/2)^2$ 一项，程序都在截面矩阵正定这一步拒绝，说明证书确实依赖框宽与这一项。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction-certificate.py)
+数值输入都由精确有理数与球算术常数算出。对第二个框，程序得到 $\mu_0<6.52\times10^{6}$、$\mu_1<2.31\times10^{6}$、$\Phi_1<4.77\times10^{6}$ 与 $\mathcal Q(\psi_0)<9.03\times10^{-4}$，不等式左边小于 $2.10\times10^{-5}$，右边大于 $0.9856$。对第一个框，程序得到 $\mu_0<1.07\times10^{10}$、$\mu_1<2.59\times10^{9}$、$\Phi_1<2.06\times10^{5}$ 与 $\mathcal Q(\psi_0)<2.92\times10^{-6}$，左边小于 $9.17\times10^{-5}$，右边大于 $0.9993$。在第二个框上，把框放宽到 $(21.01,21.03)$ 或去掉 $p\,F(i/2)^2$ 一项，程序都在截面矩阵正定这一步拒绝，说明证书确实依赖框宽与这一项。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction-certificate.py)
 
-这个论证用到 $B<\log5$ 的地方是素数和只含 $2,3,4$。$\psi_0$ 的指数型也必须严格小于 $\tfrac12\log5$：否则 $\widetilde K$ 的指数型可以恰为 $\log5$，素数和会多出 $n=5$ 的边界项。另一条路线不用素数一侧，改用零点纵标的间隔与 Bernstein 不等式，它只能在 $B\le1121/1000$ 时得到同一结论。[零点间隔路线的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound-certificate.py)
+这个论证用到 $B<\log5$ 的地方是素数和只含 $2,3,4$。$\psi_0$ 的指数型也必须严格小于 $\tfrac12\log5$：否则 $\widetilde K$ 的指数型可以恰为 $\log5$，素数和会多出 $n=5$ 的边界项。另一条路线不用素数一侧，改用零点纵标的间隔与 Bernstein 不等式，它只能在 $B\le1121/1000$ 时对第二个框得到同一结论。[零点间隔路线的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound-certificate.py)
 
 `NUM` 这个下界与 C.14.4 的 $15/8$ 之间还有距离，浮点计算提示真正的分界靠近 $15/8$。对形如 $H=qF^2$ 的窗，其中 $F$ 是指数型 $B/2$ 的实整函数、$F^2$ 是偶函数，$S(H)>0$ 等价于
 
@@ -159,7 +159,7 @@ $$
 
 表怎么读：每行一个框和一个半带宽，第三列大于 $1$ 表示这个空间里有 $S(H)>0$ 的定位窗，小于 $1$ 表示没有；第一个框的行把上式里的 $\gamma_2$ 换成 $\gamma_1$。按这组数值，第二定位窗的分界在 $1.867$ 与 $1.868$ 之间，第一定位窗的分界在 $1.765$ 与 $1.77$ 之间，$8/5<\log5$ 时比值比 $1$ 小七个数量级。这些数不是证明：有限维空间给出上确界的下估计，截断分母给出上估计，纵标取的是数值近似。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-extremal-ratio.py)
 
-对第二个框，$\log5$ 与 $15/8$ 之间没有严格结论；对第一个框，同类的下界还没有证明。见 [@prob-ou-first-two-ordinates-smaller-band]。
+两个框上，$\log5$ 与 $15/8$ 之间都没有严格结论。见 [@prob-ou-first-two-ordinates-smaller-band]。
 
 ## C.14.6 放宽定位框：三个、两个、一个与零个素数幂 {#ou-first-two-ordinates-box-width-ladder}
 
