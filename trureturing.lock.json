@@ -33345,6 +33345,206 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.comp_constant": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.comp_constant",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 142,
+      "signature": "theorem comp_constant (f : Affine) (x : Cell) : comp f (constant x) = constant (eval f x)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.constant_ideal": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.constant_ideal",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 157,
+      "signature": "theorem constant_ideal : (∀ f x, comp f (constant x) ∈ Set.range constant ∧ comp (constant x) f ∈ Set.range constant) ∧ ∀ I : Set Affine, I.Nonempty → (∀ f g, g ∈ I → comp f g ∈ I) → (∀ f g, f ∈ I → comp f g ∈ I) → Set.range constant ⊆ I",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eq_iff_two_probes": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.eq_iff_two_probes",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 103,
+      "signature": "theorem eq_iff_two_probes (g f : Affine) : g = f ↔ eval g (0, 0, 0) = eval f (0, 0, 0) ∧ eval g (1, 1, 1) = eval f (1, 1, 1)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eval_comp": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.eval_comp",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 83,
+      "signature": "theorem eval_comp (g f : Affine) (x : Cell) : eval (comp g f) x = eval g (eval f x)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.fiber_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.fiber_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 221,
+      "signature": "theorem fiber_card (f : Affine) {y : Cell} (hy : y ∈ Set.range (eval f)) : Fintype.card {x : Cell // eval f x = y} = 4 ^ (3 - rank f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotent_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.idempotent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 416,
+      "signature": "theorem idempotent_iff (f : Affine) : comp f f = f ↔ ∀ i : Fin 3, digitAt f.scale i = 0 ∨ (digitAt f.scale i = 1 ∧ digitAt f.shift i = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_by_rank": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.idempotents_by_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 526,
+      "signature": "theorem idempotents_by_rank (r : Fin 4) : Fintype.card {f : {f : Affine // comp f f = f} // rank f.val = r.val} = Nat.choose 3 r.val * 4 ^ (3 - r.val)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.idempotents_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 474,
+      "signature": "theorem idempotents_card : Fintype.card {f : Affine // comp f f = f} = 125",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.identities_and_inverses": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.Arrow.identities_and_inverses",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 561,
+      "signature": "theorem identities_and_inverses (f : Arrow) : comp (id f.target) f = some f ∧ comp f (id f.source) = some f ∧ comp (inv f) f = some (id f.source) ∧ comp f (inv f) = some (id f.target)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.image_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.image_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 237,
+      "signature": "theorem image_card (f : Affine) : (Finset.univ.image (eval f)).card = 4 ^ rank f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.isUnit_iff_rank_three": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.isUnit_iff_rank_three",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 389,
+      "signature": "theorem isUnit_iff_rank_three (f : Affine) : IsUnit f ↔ rank f = 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.left_zero_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.left_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 148,
+      "signature": "theorem left_zero_iff (f : Affine) : (∀ g, comp f g = f) ↔ ∃ x, f = constant x",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_comp_le": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.rank_comp_le",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 187,
+      "signature": "theorem rank_comp_le (g f : Affine) : rank (comp g f) ≤ min (rank g) (rank f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_stratum_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.rank_stratum_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 329,
+      "signature": "theorem rank_stratum_card (r : ℕ) : Fintype.card {f : Affine // rank f = r} = Nat.choose 3 r * 3 ^ r * 64",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.support_comp": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.support_comp",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 176,
+      "signature": "theorem support_comp (g f : Affine) : support (comp g f) = support g ∩ support f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.two_probe_reconstruct": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.two_probe_reconstruct",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 98,
+      "signature": "theorem two_probe_reconstruct (f : Affine) : ⟨addCell (eval f (1, 1, 1)) (eval f (0, 0, 0)), eval f (0, 0, 0)⟩ = f",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension.rational_quarter_turn_extension": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
