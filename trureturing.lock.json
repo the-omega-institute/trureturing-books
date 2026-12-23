@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dec74e234944d08d916c2a4fcfe737c8fc775e76",
-  "pinned_at": "2026-12-23T12:53:24Z",
+  "commit": "f037100dab09d5517d5ec35a832186251e568efd",
+  "pinned_at": "2026-12-23T13:24:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12046,6 +12046,32 @@
       "statement_id": "sha256:b3a6f24a07cb03771c4b72f2e01b1a4c603ad11af27c96b3ec5cb9e9f615780f",
       "line": 183,
       "signature": "theorem realizable_iff (full : Bool) (radius : ℕ) (g : Summary → Summary) : (∃ T : Tile →ₗ[ZMod 2] Tile, (∀ p s, proper p s → T.comp (voxelPullback (signedOctant p s)) = (voxelPullback (signedOctant p s)).comp T) ∧ LocalAt radius T ∧ octantReadout full ∘ T = g ∘ octantReadout full) ↔ g = (fun _ _ => false) ∨ g = id ∨ (3 ≤ radius ∧ g = fun b => b ∘ antipode)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality.canonical_extensive": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.ExtensiveOctantLocality.canonical_extensive",
+      "kind": "theorem",
+      "statement_id": "sha256:bf781f6a5977bd2ca3a3f186c0ddcafae468641db783bb40202d7f3e5222778d",
+      "line": 197,
+      "signature": "theorem canonical_extensive {w : ℕ} (hw : 0 < w) {r : ℕ} (hr : extensiveRadius w ≤ r) : Local (sensing r) (extensiveRule (w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality.extensive_radius_iff": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.ExtensiveOctantLocality.extensive_radius_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bf781f6a5977bd2ca3a3f186c0ddcafae468641db783bb40202d7f3e5222778d",
+      "line": 235,
+      "signature": "theorem extensive_radius_iff {w : ℕ} (hw : 0 < w) (r : ℕ) : (∃ T : State w → State w, Local (sensing r) T ∧ Commutes T ∧ Extensive T) ↔ extensiveRadius w ≤ r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
