@@ -66,6 +66,8 @@ w_{24}(s_0, s_1, s_2, s_3) &\;:=\; \sum_{r=0}^{3} s_r\,2^{6r}, \qquad \kappa_6(g
 \end{aligned} \tag{38.56.3}
 $$
 
+若 $\mathcal{S}_{24}$ 固定一个态，则四壳相同，且公共壳被 $\kappa_6$ 固定。因此这类不动态恰有八个。四次迭代分别对每壳应用 $\kappa_6$，固定态的个数为 $8^4=4096$。
+
 从种子 $w_{24}(0, 1, 2, 43) = \mathtt{0xAC2040}$（`11,280,448`）生成的这一 `8` 元闭合轨道 $\Omega_{\mathrm{timeless}}$ 同时具备四项精确的**无时无层不变量**（`NUM`）：（1）**全局零演化**：作为 $\mathcal{C}_{24}$ 的子集，$\mathcal{S}_{24}(\Omega_{\mathrm{timeless}}) = \Omega_{\mathrm{timeless}}$ 整体严格静止；（2）**四壳绝对同分布（无层性）**：在每个壳槽 $r \in \{0, 1, 2, 3\}$ 上，`8` 个态投影出完全相同的 `8` 元边缘集 $\Sigma_8 := \{0, 1, 2, 40, 43, 61, 62, 63\}$（均匀权重 $1/8$），仅单独观测任意一壳时没有任何单壳边缘统计特征能区分“第 `0` 层”与“第 `3` 层”（更广的无层本体诠释属 `MODEL`）；（3）**零异或漂移与闭环零和乐**：每壳边缘异或恒为 $0\oplus 1\oplus 2\oplus 43\oplus 63\oplus 61\oplus 62\oplus 40 = 60 = \mathtt{0x3C}$（四壳打包字 $\mathtt{0xF3CF3C}$），故任意两壳间异或差 $60\oplus 60 = 0$、四壳总偶校验 $\bigoplus_{r=0}^3 60 = 0$、沿闭环八步跃迁异或总和 $\bigoplus_{m=0}^7 \bigl(w_{24}^{(m)}\oplus w_{24}^{((m+1)\bmod 8)}\bigr) = \mathtt{0x000000}$ 以及 $\mathcal{S}_{24}$ 前后系综总异或漂移 $\mathtt{0xF3CF3C}\oplus\mathtt{0xF3CF3C} = \mathtt{0x000000}$ 全数归零；（4）**精确半填充**：在全部 $8 \times 24 = 192$ 个比特中，每壳恰含 $0+1+1+2+4+5+5+6 = \mathbf{24}$ 个 `1`，总激活位数严格等于 **$96 / 192$（半填充 $1/2$）**。
 
 ### 38.56.2.2 12-bit 观察窗口的离散佩奇—伍特斯条件化：从静态闭合集涌现八拍关系时间 {#sec-ch38-56-2-2}
@@ -98,6 +100,8 @@ $$
 W = 24\text{ bits} \;\Longrightarrow\; K \cdot H &\;=\; \mathbf{8}, \qquad (K, H) \;\in\; \bigl\{(1, 8),\; (2, 4),\; (4, 2),\; (8, 1)\bigr\}.
 \end{aligned} \tag{38.56.5}
 $$
+
+矩形满载分配是将（层、帧、帧内比特）的三元组集合与 $W$ 个位址建立双射。[有限乘积的基数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Fintype/Prod.lean#L56)给出 $3KH$，[有限集合的单射条件](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Fintype/EquivFin.lean#L370)则给出一般的容纳条件 $3KH\le W$。例如，四层各保留两帧可放入 25 位并余一位，在 23 位中则无法容纳。仅保留一帧时，该记录中相邻帧对的数目为零。
 
 - **浅层长时档 $(K, H) = (1, 8)$（$3 \times 1 \times 8 = 24\text{ bits}$）**：仅追踪 $K = 1$ 层宏观粗粒化空间，却在窗内留存长达 $H = 8$ 帧连续演化轨迹（`7` 步前后对比跃迁），主观上呈现平滑流淌的宏观时间与未分辨深层静质量背景；
 - **双层多速率档 $(K, H) = (2, 4)$（$3 \times 2 \times 4 = 24\text{ bits}$）**：同时展开母子 $K = 2$ 层嵌套齿轮，每层保留 $H = 4$ 帧短程相位历史（每层 `12 bits`），兼顾跨层干涉耦合与局部时间方向；
