@@ -164,7 +164,7 @@ Over the model’s chosen $L_{\max} = 3$ ($4^3 = 64$-cell, nominal scale $\varep
 
 2. **Radical-free Cayley stereographic map $\Phi$.** Equation (30.13.2) maps $\mathbb Q^3$ bijectively onto $S^3(\mathbb Q)\setminus\{(-1,0,0,0)\}$. Every image point has unit norm. Substitution of $\mathbf u=(x,y,z)/(1+w)$ for a sphere point with $w\ne-1$ verifies the inverse using $x^2+y^2+z^2=1-w^2$. Extending along a coordinate axis to infinity adds the missing pole via the homogeneous circle parameter $[p:0]$ with $p\ne0$.
 
-3. **Orthant reading and waist flag $\mathcal E_{1/8}\times\mathbb Z_2$.** Read $\mathbf 1_{[w<0]}$ from the first component of $\Phi(\mathbf u)$ and pair it with the four absolute values as in (30.13.3). The projective point determines the absolute values. It determines the flag only at $w=0$, where the flag is $0$.
+3. **Orthant reading and waist flag $\mathcal E_{1/8}\times\mathbb Z_2$.** Read $\mathbf 1_{[w<0]}$ from the first component of $\Phi(\mathbf u)$ and pair it with the four absolute values as in (30.13.3). The projective point determines the absolute values. On the full sphere the two representatives give the same flag only on the equator $w=0$, where both give $0$. For finite inputs the polar class $[1:0:0:0]$ also determines the flag, since its only available representative is $\Phi(\mathbf 0)=(1,0,0,0)$ and the flag is $0$.
 
 4. **Squared half-chord length $d_{\mathbb F}^2$.** For two signed representatives, compute $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)} \in \mathbb{Q} \cap [0, 1]$.
 

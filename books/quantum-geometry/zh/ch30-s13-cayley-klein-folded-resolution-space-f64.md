@@ -164,7 +164,7 @@ $$
 
 2. **无根号凯莱球极映射 $\Phi$**。式（30.13.2）将 $\mathbb Q^3$ 双射到 $S^3(\mathbb Q)\setminus\{(-1,0,0,0)\}$。像点的模长恒为 $1$。将 $w\ne -1$ 的球面点代入逆式 $\mathbf u=(x,y,z)/(1+w)$，由 $x^2+y^2+z^2=1-w^2$ 即可验算。沿一条坐标轴延拓到无穷远时，齐次圆参数 $[p:0]$（$p\ne0$）补上遗漏的极点。
 
-3. **卦限读数与穿腰标志 $\mathcal E_{1/8}\times\mathbb Z_2$**。用 $\Phi(\mathbf u)$ 的首分量读取 $\mathbf 1_{[w<0]}$，再按（30.13.3）将标志与四个绝对值配对。射影点只确定其中的绝对值，在 $w=0$ 时也确定标志为 $0$。
+3. **卦限读数与穿腰标志 $\mathcal E_{1/8}\times\mathbb Z_2$**。用 $\Phi(\mathbf u)$ 的首分量读取 $\mathbf 1_{[w<0]}$，再按（30.13.3）将标志与四个绝对值配对。射影点确定四个绝对值。对整个球面，只有赤道 $w=0$ 上的两个代表元给出相同标志 $0$。若已知输入有限，极点类 $[1:0:0:0]$ 也确定标志为 $0$，因为只有 $\Phi(\mathbf 0)=(1,0,0,0)$ 可取。
 
 4. **平方半弦长 $d_{\mathbb F}^2$**。对两个带符号代表元计算 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)} \in \mathbb{Q} \cap [0, 1]$。
 
