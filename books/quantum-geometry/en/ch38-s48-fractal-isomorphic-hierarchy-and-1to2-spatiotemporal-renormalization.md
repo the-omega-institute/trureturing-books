@@ -512,6 +512,28 @@ The direction negative on the first axis and positive on all others, together wi
 
 A manual derivation gives the $L^1$ distance $\delta=1/(m-1)$ from the origin to the convex hull for this family. The functional with first coefficient $1$ and remaining coefficients $1/(m-1)$ gives a uniform lower bound of $1/(m-1)$ on feasible directions. For equality, mix the direction negative on the first axis with the mean of the $m$ directions positive on the first axis and on a single remaining axis, giving the former weight $(m-2)/(2(m-1))$. The mixture is $(1/(m-1),0,\ldots,0)$. This matches the limiting slope obtained from the finite formula. The four cases apply to these fixed margins in the wall-free whole-block model.
 
+The exact parity formula illustrates the width dependence in one family. For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
+
+::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
+There is a positive even integer $q$ such that $F_{b+q}\ge F_b+q\rho$ for every positive integer width $b$. There is also an integer threshold $K$ such that
+
+$$
+F_{b+q}=F_b+q\rho\qquad(b\ge K).
+$$
+
+Thus $F_b-b\rho$ is nondecreasing under shifts by $q$ and repeats with period $q$ from that threshold onward. Both $q$ and $K$ may depend on the fixed coarse margins and $D$.
+:::
+
+::: {.proof}
+Put $r=b-1$ and use probe coordinates $y_i=r-2t_i$. Let $P(r)$ be the maximum over the parity grid of the minimum dot product with a feasible direction. The continuous problem on the unit cube is a linear program with integer coefficients. At an extreme optimizer $y^\ast$, the active rows have full column rank and their Gram determinant $\Delta>0$ clears the denominators. With $q=2\Delta$, adding $qy^\ast$ sends every probe at radius $r$ to a probe of the same parity at radius $r+q$. If $s$ is $q$ times the continuous optimum, then $P(r+q)\ge P(r)+s$. Continuous optimality gives a nonnegative integer deficit $rs-qP(r)$. It is nonincreasing within each residue class modulo $q$ and therefore eventually constant. The exact timing criterion transfers this stabilization to $F_b$, and the convex error bound identifies the tick increment as $q\rho$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For general eventual quasipolynomial behavior in parametric integer programming, see [Shen, Theorem 1.3](https://arxiv.org/abs/1510.01343) and [Bogart, Goodrick and Woods, Corollary 1.16](https://arxiv.org/abs/1608.08520). The theorem above gives a sufficient even period and the existence of an onset. The least period and an explicit upper bound on the onset are outside its conclusion.
+
+For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a complementary pair gives $\delta=0$ and $\rho=5$. A manual derivation uses that pair to bound $P(r)\le0$. Increasing $r$ by two keeps the old probes and preserves their parity, so $-P(r)$ eventually stabilizes on both parity classes. The exact timing criterion then gives an eventual increase of $10$ ticks for a width shift of two. Widths two and four require $11$ and $22$ ticks. Their difference exceeds the eventual increment by one tick.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
