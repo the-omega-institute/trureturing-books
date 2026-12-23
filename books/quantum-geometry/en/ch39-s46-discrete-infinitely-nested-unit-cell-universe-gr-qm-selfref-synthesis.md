@@ -59,6 +59,16 @@ Alongside these structural baselines, the fractal unit-cell ontology resolves th
 Cyan marks the parent `ChairTile64` wavefront (`x = 3` amber arrow, `c = 1`), magenta outlines the `[2,4)³` throat window `0xCC00CC0000000000`, and violet shows the inflated child tile matching one parent step after two half-scale micro-steps across `256 / 256` window states (`NUM`).
 :::
 
+::: {.theorem #thm-ch39-existential-octant-linear-descent lean="D5/S3/ConceptDynamics/Sufficiency/BlockOccupancyDescent.descends_iff_zero_or_invertible_copy" title="Linear descent through existential octant occupancy"}
+Let $I$ be finite and $V=\mathbb{F}_2^m$ with $m\ge 2$. For $x\in V^I$, set $P(x)_j=[x_j\ne 0]$. A linear map $T:V^I\to V^I$ admits a map $g:\{0,1\}^I\to\{0,1\}^I$ with $P\circ T=g\circ P$ if and only if each output block $j$ is identically zero or has $(Tx)_j=L_j(x_i)$ for one input block $i$ and an invertible linear map $L_j:V\to V$ independent of $x$. This includes singular $T$ and the empty index set.
+:::
+
+::: {.proof}
+Within one output row, the restriction to a single input block sends either every nonzero vector to zero or every nonzero vector to a nonzero vector, since those inputs have the same occupancy. The latter restriction is invertible by finite dimensionality. Two invertible restrictions allow two states supported on the same pair of blocks whose images in that row respectively cancel and do not cancel. A descended row therefore uses at most one input block. Conversely, a zero row gives a constant zero bit and an invertible copy gives the corresponding input bit.
+:::
+
+In Eq. (39.16.1), each octant mask selects eight voxels, so the existential readout has $|I|=8$ and $m=8$. A single binary linear update that descends through this readout cannot combine distinct octants in one output block. At $m=1$ the readout is bijective, so $(x_1,x_2)\mapsto(x_1+x_2,0)$ descends although its first row combines two inputs. The projective tower and the paired-state commutation in Eq. (39.16.2) use $\mathsf{Coarsen}_{\forall}$. Locality, cubic symmetry, nonlinear coupling and continuum limits require separate arguments.
+
 ---
 
 ## 39.16.2 Classical Spacetime Slice (General Relativity Analogue): Sub-Octant Roughness Mass Proxy, Telescoping Gauss–Poisson Flux `30 = 30`, and Proper-Time Lapse Phase-Tilt Proxy {#sec-ch39-46-2}
