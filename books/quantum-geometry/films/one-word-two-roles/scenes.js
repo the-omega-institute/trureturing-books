@@ -81,29 +81,155 @@ function half(x, y, value, col, scale = 1, a = 1, progress = 1) {
   ctx.restore();
 }
 
-SCENES.word = S => {
-  const split = ease(at(S, 1, 1.1)), gap = 294 + split * 103;
-  const ask = at(S, 2, 0.5);
-  label(rotor, 960, 287, 122, C.white, at(S, 0, 0.9), F.orb, 9);
-  for (const side of [-1, 1]) {
-    const c = side < 0 ? C.cyan : C.mag, x = 960 + side * gap;
-    half(x, 484, 42, c, 1, 1, clamp((S.u - (side < 0 ? 0 : 0.55)) / 1.5));
-    line(x - 276, 584, x + 276, 584, c, split, 3);
-    label('42', x, 665, 85, c, split, F.orb);
+// Both trials run the very same maps. Colour names a key, gold marks the display.
+const setKey = 42;
+function pressKey(x, y, value, zh, en, col, press, a = 1) {
+  const dy = 14 * press, left = x - 230, top = y - 100;
+  const slab = (yy, r, inset, fill) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.roundRect(left + inset, yy + inset, 460 - 2 * inset, 200 - 2 * inset, r);
+    ctx.fill();
+  };
+  ctx.save();
+  ctx.globalAlpha = a;
+  slab(top + 16, 29, 0, mix(col, C.bg, 0.65));
+  const gloss = ctx.createLinearGradient(0, top + dy, 0, top + dy + 200);
+  gloss.addColorStop(0, mix(col, C.white, 0.3));
+  gloss.addColorStop(1, mix(col, C.bg, 0.55));
+  slab(top + dy, 28, 0, gloss);
+  slab(top + dy, 19, 9, mix(C.bg, col, 0.14 + 0.27 * press));
+  ctx.restore();
+  disc(x + 188, y - 59 + dy, 24, C.now, 0.34 * press * a);
+  disc(x + 188, y - 59 + dy, 10, press > 0.15 ? C.now : col, a);
+  label(value, x, y - 28 + dy, 90, C.white, a, F.orb);
+  label(zh, x - 67, y + 59 + dy, 49, C.white, a, F.zh);
+  label(en, x + 73, y + 59 + dy, 41, col, a, F.mono, 3);
+}
+function keys(pink, blue) {
+  pressKey(685, 577, setKey, '写入', 'SET', C.mag, pink);
+  pressKey(1235, 577, rotor, '前进', 'STEP', C.cyan, blue);
+}
+function display(value, pink, blue) {
+  const active = Math.max(pink, blue), col = pink > blue ? C.mag : C.cyan;
+  badge(1, 'computed');
+  box(615, 182, 690, 232, mix(C.dim, col, 0.38 + active * 0.62), 1, 4, C.bg);
+  for (const [x, c, hit] of [[685, C.mag, pink], [1235, C.cyan, blue]]) {
+    line(x, 414, x, 476, c, 0.5, 6);
+    disc(x, 476 - 62 * hit, 12, c, hit);
   }
-  label('42    →    ?', 960, 788, 59, C.now, ask, F.math);
+  label(value, 960, 306, 181 + 12 * active, C.now, 1, F.orb);
+  keys(pink, blue);
+}
+// The key cap travels down before the new value appears, then springs back.
+function push(t) { return ease(clamp(t / 0.25)) * (1 - ease(clamp((t - 0.35) / 0.56))); }
+function pathReadout(values, colors, alpha = 1) {
+  const start = 960 - (values.length - 1) * 184;
+  values.forEach((v, i) => {
+    const x = start + i * 368;
+    if (i) arrow(x - 263, 805, x - 105, 805, colors[i - 1], alpha, 7);
+    label(v, x, 805, 84, v === '?' ? C.now : C.white, alpha, F.mono);
+  });
+}
+function equation(left, right, answer, y, active = 1, a = 1) {
+  const colour = h => h === setKey ? C.mag : C.cyan;
+  for (const [i, h] of [left, right].entries()) {
+    const x = 465 + i * 493;
+    box(x - 180, y - 80, 360, 160, colour(h), a * active, 4, C.bg);
+    label(h, x, y, 92, colour(h), a, F.orb);
+  }
+  label('⋆', 712, y, 86, C.white, a, F.math);
+  label('=', 1242, y, 78, C.white, a);
+  label('写入', 1427, y - 29, 49, C.now, a, F.zh);
+  label('SET', 1427, y + 35, 42, C.now, a);
+  label(answer, 1640, y, 107, C.now, a, F.orb);
+}
+SCENES.write = S => {
+  const first = S.u - lineAt(S, 1).e + 0.52;
+  const again = S.u - lineAt(S, 2).e + 0.57;
+  const initial = Q(S, 2, 'Start from zero', 0.3) > 0.5 ? 0 : 63;
+  const hit = initial ? first : again;
+  display(hit < 0.22 ? initial : act(setKey, initial), push(hit), 0);
+  const intro = 1 - at(S, 1, 0.35), all = at(S, 3, 0.45);
+  label('数字也能发指令？', 960, 805, 68, C.white, intro, F.zh);
+  if (intro < 1) {
+    label(all > 0.5 ? '任意输入    ANY INPUT' : initial, 692, 805, all > 0.5 ? 50 : 80,
+      C.white, 1 - intro, F.zh);
+    arrow(986, 805, 1170, 805, C.mag, 1 - intro, 7);
+    label(hit < 0.22 ? '?' : setKey, 1300, 805, 87, C.now, 1 - intro);
+  }
+};
+SCENES.order = S => {
+  const demo = at(S, 0, 0.6), start = lineAt(S, 1).s;
+  const set = S.u - lineAt(S, 1).e + 1.02;
+  const step = S.u - lineAt(S, 2).s - 1.1;
+  const explain = at(S, 3, 0.38);
+  const b = act(setKey, 21), z = act(rotor, b);
+  const times = ['forty-two', 'twenty-one', 'back to zero'].map(s => S.u - phraseAt(S, 0, s));
+  const k = times.filter(t => t >= 0).length;
+  const blue = S.u < start ? Math.max(...times.map(t => push(t + 0.22))) : push(step);
+  display(S.u < start ? orbit[k % 3] : step > 0.22 ? z : set > 0.22 ? b : 21, push(set), blue);
+  if (S.u < start) pathReadout([...orbit, orbit[0]], [C.cyan, C.cyan, C.cyan], demo);
+  else pathReadout([21, set > 0.22 ? b : '?', step > 0.22 ? z : '?'], [C.mag, C.cyan], 1 - explain);
+  if (explain) {
+    equation(rotor, setKey, star(rotor, setKey), 806, 1, explain);
+    arrow(1090, 710, 383, 710, C.white, explain, 4);
+  }
+};
+SCENES.predict = S => {
+  const step = S.u - lineAt(S, 0).e + 0.65;
+  const v = step > 0.22 ? act(rotor, 21) : 21;
+  display(v, 0, push(step));
+  pathReadout([21, step > 0.22 ? v : '?', '?'], [C.cyan, C.mag]);
+  const pulse = Q(S, 1, 'pink') * (0.6 + 0.35 * Math.cos(5 * S.u));
+  box(432, 455, 506, 258, C.mag, pulse, 4);
+};
+SCENES.answer = S => {
+  const first = at(S, 1, 0.55), flip = at(S, 2, 0.4), general = at(S, 3, 0.45);
+  if (first < 0.5) {
+    const v = act(rotor, 21);
+    display(S.u > 0.22 ? act(setKey, v) : v, push(S.u), 0);
+    pathReadout([21, v, S.u > 0.22 ? setKey : '?'], [C.cyan, C.mag]);
+    return;
+  }
+  badge(1, 'computed');
+  const a = 1 - general;
+  label('先写入    SET FIRST', 960, 206, 56, C.mag, a, F.zh);
+  equation(rotor, setKey, star(rotor, setKey), 354, 1 - 0.8 * flip, a);
+  label('后写入    SET LAST', 960, 576, 56, C.mag, a * flip, F.zh);
+  equation(setKey, rotor, star(setKey, rotor), 726, 1, flip * a);
+  if (general) {
+    const result = at(S, 4, 0.45);
+    label('x  ∈  { 0, 1, … , 63 }', 960, 244, 58, C.white, general, F.math);
+    label('规则    RULE', 397, 386, 45, C.cyan, general, F.zh);
+    label('写入   SET (0, x)', 891, 386, 43, C.mag, general, F.zh);
+    label('写入答案    SET RESULT', 1518, 386, 43, C.now, result, F.zh);
+    label('H', 397, 529, 108, C.cyan, general, F.math);
+    label('⋆', 612, 529, 85, C.white, general, F.math);
+    label('x', 891, 529, 108, C.mag, general, F.math);
+    label('=', 1206, 529, 75, C.white, result);
+    label('T', 1415, 529, 100, C.now, result, F.math);
+    label('H', 1482, 574, 54, C.now, result, F.math);
+    label('(x)', 1600, 529, 98, C.now, result, F.math);
+    label('2730', 397, 748, 85, C.cyan, general, F.orb);
+    label('⋆', 612, 748, 76, C.white, general, F.math);
+    label('42', 891, 748, 85, C.mag, general, F.orb);
+    label('=', 1206, 748, 75, C.white, result);
+    label(star(rotor, setKey), 1518, 748, 85, C.now, result, F.orb);
+  }
 };
 
 SCENES.local = S => {
   badge(1, 'computed');
   const chain = ease(at(S, 2, 0.65)), rev = ease(at(S, 3, 0.9));
-  const start = Q(S, 0, 'right half'), end = Q(S, 0, 'left');
+  const start = Q(S, 1, 'right half'), end = Q(S, 1, 'left');
+  label('2730  =  64 × 42  +  42', 960, 568, 76, C.white, 1 - start, F.math);
   half(535, 272, 42, C.cyan, 0.86, 1 - chain);
   half(1385, 272, 42, C.mag, 0.86, 1 - chain);
   label('END   42', 535, 392, 45, C.cyan, end * (1 - chain));
   label('START   42', 1385, 392, 45, C.mag, start * (1 - chain));
   arrow(1170, 391, 750, 391, C.white, end * (1 - chain), 4);
-  wheel(960, 646, 129, [42], S.u, C.cyan, (1 - chain) * at(S, 1, 0.5));
+  wheel(960, 646, 129, [42], S.u, C.cyan, (1 - chain) * start);
   if (!chain) return;
   heading('LOCAL   /   64 × 64', 224, chain);
   for (const [i, from, to, c] of [[0, 21, 42, C.cyan], [1, 42, 63, C.mag]]) {
@@ -189,7 +315,13 @@ SCENES.axis = S => {
   });
   label('= ' + act(rotor, 42), 1725, 766, 58, C.white, at(S, 4, 0.5) * a);
   if (!turn) return;
-  wheel(620, 517, 240, orbit, S.u - lineAt(S, 5).s, C.mag, turn);
+  if (S.u >= lineAt(S, 6).s) {
+    pressKey(960, 348, setKey, '写入', 'SET', C.mag, push(S.u - lineAt(S, 6).s));
+    label('0  ⊙  x  ⊕  42  =  42', 960, 644, 101, C.white, 1, F.math);
+    label('任意输入    ANY INPUT', 960, 798, 53, C.mag, 1, F.zh);
+    return;
+  }
+  wheel(620, 517, 240, orbit, S.u - lineAt(S, 5).s, C.cyan, turn);
   label(rotor, 620, 515, 63, C.white, turn, F.orb);
   label('0 → 42 → 21 → 0', 1320, 440, 61, C.white, turn, F.math);
   label(fixed + '  →  ' + fixed, 1320, 620, 66, C.now, Q(S, 5, 'Sixty-three'), F.math);
@@ -237,59 +369,6 @@ SCENES.compose = S => {
   label('= ' + pack(m, b), 1420, 784, 60, C.now, reveal);
 };
 
-function slots(swap, answer, a) {
-  const lift = 128 * Math.sin(Math.PI * swap);
-  for (const [word, col, pos, dy] of [[rotor, C.cyan, swap, -lift], [42, C.mag, 1 - swap, lift]]) {
-    const x = lerp(470, 1030, pos), y = 408 + dy;
-    box(x - 193, y - 78, 386, 156, col, a, 3, C.bg);
-    label(word, x, y, 86, col, a, F.orb);
-  }
-  label('⋆', 750, 408, 84, C.white, a, F.math);
-  label('=', 1356, 408, 70, C.white, a);
-  label(answer, 1585, 408, 99, C.now, a, F.orb);
-}
-function journey(left, right, t, a) {
-  const x = 3, y = act(right, x), z = act(left, y);
-  const c = h => h === 42 ? C.mag : C.cyan;
-  for (const [i, h] of [right, left].entries()) {
-    const x0 = 424 + 536 * i, p = ease(clamp(t - i));
-    arrow(x0 + 78, 706, x0 + 458, 706, c(h), a, 4);
-    label(h === 42 ? 'RESET' : 'TURN', x0 + 268, 635, 35, c(h), a, F.mono, 3);
-    dot(x0 + 78 + p * 380, 706, 39, 'g', a);
-  }
-  [x, y, z].forEach((v, i) => point(424 + 536 * i, 706, v, i ? c(i === 1 ? right : left) : C.white, a, 60));
-}
-SCENES.data = S => {
-  badge(1, 'computed');
-  const next = at(S, 2, 0.6), a = 1 - next, flip = ease(at(S, 3, 1.4));
-  heading('CONSTANT   /   (0, x)', 215, a);
-  half(634, 337, 0, C.cyan, 0.92, a); half(1286, 337, 42, C.mag, 0.92, a);
-  for (const i of states) {
-    const x = 289 + (i % 8) * 41, y = 490 + Math.floor(i / 8) * 42;
-    const path = u => [lerp(x, 1515, u), lerp(y, 635, ease(u))];
-    curve(path, 28, C.mag, 0.17 * a, 1.7);
-    disc(x, y, 7, C.cyan, a);
-    disc(...path(ease(at(S, 1, 1.8, i * 0.016))), 7, C.now, a);
-  }
-  point(1515, 635, 42, C.mag, a, 79);
-  const rule = next * (1 - clamp(3 * flip));
-  label('H ⋆ x  =  T', 900, 203, 52, C.white, rule, F.math);
-  label('H', 1093, 222, 30, C.white, rule, F.math);
-  label('(x)', 1165, 203, 52, C.white, rule, F.math);
-  slots(flip, flip > 0 ? '?' : star(rotor, 42), next);
-  journey(rotor, 42, at(S, 2, 2.9) * 2, next * (1 - clamp(flip * 4)));
-  label('RIGHT FIRST', 960, 708, 44, C.white, flip, F.mono, 6);
-};
-SCENES.swap = S => {
-  const model = at(S, 1, 0.6);
-  badge(1 - model, 'computed');
-  label('MODEL', 960, 115, 28, C.now, model, F.mono, 5);
-  slots(1, star(42, rotor), 1);
-  journey(42, rotor, at(S, 0, 2.7) * 2, 1);
-  label('OPERATION', 470, 234, 37, C.white, model, F.mono, 3);
-  label('DATA', 1030, 234, 37, C.white, model, F.mono, 3);
-};
-
 // Four independent projections of the same cube. Zeroing a digit fixes that
 // coordinate at the shift. A small rotation keeps the four depth planes legible.
 function lattice(cx, r, p, t, col) {
@@ -314,7 +393,7 @@ SCENES.rank = S => {
   badge(1, 'computed');
   const counts = at(S, 2, 0.6), active = at(S, 3, 0.6), last = at(S, 4, 0.6);
   heading('DISTINCT OUTPUTS', 199, 1 - active);
-  label('104 ⋆ 1282    =    42       /       {x} ∩ {y, z}    =    ∅', 960, 199, 44, C.now, active * (1 - last), F.math);
+  label('合并后无法复原    NO WAY BACK', 960, 215, 51, C.now, active * (1 - last), F.zh);
   heading('4096    /    TRANSFORMATION MONOID', 199, last);
   const progress = [1, ease(at(S, 0, 2, 0.9)), ease(at(S, 1, 1.24)), ease(Q(S, 1, 'Three', 1.16))];
   layers.forEach(({ rank, count, size }, i) => {
@@ -326,33 +405,28 @@ SCENES.rank = S => {
     if (i === 0) line(x - 128, 831, x + 128, 831, C.now, at(S, 2, 0.4, 1.8), 4);
   });
 };
-function dual(t, y, scale) {
-  ctx.save(); ctx.translate(960, y); ctx.scale(scale, scale);
-  wheel(-462, 0, 190, [42], t, C.cyan);
-  wheel(462, 0, 190, orbit, t, C.mag);
-  label('LOCAL', -462, 0, 40, C.cyan, 1, F.orb, 3);
-  label('GLOBAL', 462, 0, 37, C.mag, 1, F.orb, 3);
-  label(rotor, 0, 0, 76, C.white, 1, F.orb, 3);
-  ctx.restore();
-}
 SCENES.close = S => {
-  const model = Q(S, 1, 'Reading'), open = at(S, 2, 0.6);
+  const model = at(S, 1, 0.4), open = at(S, 2, 0.6);
   badge(1 - model, 'computed');
   badge(open, 'open');
-  dual(S.u, 466, 1);
-  label('42 → 42', 498, 790, 46, C.cyan, 1 - model, F.math);
-  label('42 → 21', 1422, 790, 46, C.mag, 1 - model, F.math);
-  label('MODEL    /    DATA  +  OPERATION', 960, 790, 41, C.now, model * (1 - open));
-  label('QUANTUM AMPLITUDES FROM WITHIN?', 960, 790, 41, C.open, open);
+  label('MODEL', 960, 130, 36, C.now, model * (1 - open));
+  pressKey(960, 340, setKey, '写入', 'SET', C.mag, push(S.u - 0.42));
+  if (open < 0.5) {
+    label('写入 42', 960, 604, 99, C.white, 1, F.zh);
+    label('存一个数，就是存一条写入指令', 960, 787, 60, C.now, model, F.zh);
+  } else {
+    label('量子振幅从何而来？', 960, 618, 82, C.white, open, F.zh);
+    label('ORIGIN OF QUANTUM AMPLITUDES?', 960, 790, 48, C.open, open);
+  }
 };
 FILM.poster = () => {
   background(7, TL.scenes[0], 0, 0);
-  label('O R T H O    / /    Q U A N T U M', 960, 82, 26, C.cyan);
-  label(DATA.film.title_zh, 960, 209, 102, C.white, 1, F.zh, 5);
-  label(DATA.film.title.toUpperCase(), 960, 324, 57, C.white, 1, F.orb, 7);
-  dual(1.04, 692, 1.15);
-  half(820, 843, 42, C.cyan, 0.44);
-  half(1100, 843, 42, C.mag, 0.44);
-  bloom(0.65);
+  label(DATA.film.title_zh, 960, 259, 131, C.white, 1, F.zh, 6);
+  label(DATA.film.title.toUpperCase(), 960, 387, 56, C.white, 1, F.orb, 5);
+  pressKey(496, 586, setKey, '写入', 'SET', C.mag, 0);
+  pressKey(1424, 586, rotor, '前进', 'STEP', C.cyan, 0);
+  label('？', 960, 584, 140, C.now, 1, F.zh);
+  label('交换次序，结果会变吗？', 960, 815, 67, C.white, 1, F.zh);
+  bloom(0.45);
   post(3);
 };
