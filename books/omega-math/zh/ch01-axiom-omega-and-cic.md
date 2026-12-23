@@ -27,7 +27,7 @@
 
 当每条射线都有唯一规范代表元时，比较两个规范整数元组即可判定它们是否代表同一射线。[第二章](ch02-homogeneous-projective-line.md)先在齐次整数对上说明这种做法，[第三章](ch03-canonical-ternion-manifold.md)再把它用到整四元组。底层库也可以保留未约分的代表元，直接用射线等价关系比较。
 
-同一想法也能用在命题上。若每条断言都有唯一的有限编码，判断两条断言的外延是否相同，便只需比较编码。[附录 D](appendix-d-idempotent-projections-and-boolean-kernel.md#sec-om-appd-extension)给出一个可以整个枚举的模型，其中断言就是满足 $P\star P=P$ 的操作，它的像就是满足该断言的点。模型共有 $125$ 条断言，编码不同则外延不同。经过任一选定点的八条断言构成布尔代数，补元律 $P\lor\neg P=1$ 在其中成立；全部 $125$ 条合起来则不构成布尔代数。这是有限组合事实，不涉及 CIC 对任意命题是否承认排中律。
+同一想法也能用在命题上。若每个外延都只对应一个有限编码，判断两条断言的外延是否相同，便只需比较编码。[附录 D](appendix-d-idempotent-projections-and-boolean-kernel.md#sec-om-appd-extension)给出一个可以整个枚举的模型，其中断言就是满足 $P\star P=P$ 的操作，它的像就是满足该断言的点。模型共有 $125$ 条断言，不同的编码总有不同的外延。经过任一选定点的八条断言构成布尔代数，补元律 $P\lor\neg P=1$ 在其中成立，这里的 $1$ 是什么都不改动的恒等操作；全部 $125$ 条合起来则不构成布尔代数。这是有限组合事实，不涉及 CIC 对任意命题是否承认排中律。
 
 ::: {.remark #rem-ch01-cic-hedberg-literature title="CIC 元理论、赫德伯格定理与三公理审计（ARGUED）"}
 本节关于类型论元理论的结论属经典逻辑文献结果：归纳构造演算由 T. Coquand 与 C. Paulin-Mohring（*COLOG-88*, LNCS **417**, 50–66, 1990）系统奠基；Lean 4 的编译器与验证内核架构见 L. de Moura 与 S. Ullrich（*CADE-28*, LNCS **12699**, 625–635, 2021）；Lean 元理论与标准三大公理 `{propext, Classical.choice, Quot.sound}` 的形式刻画见 M. Carneiro（*The Type Theory of Lean*, CMU 硕士论文, 2019）。此外，M. Hedberg（*J. Funct. Program.* **8**(4), 413–436, 1998）证明了著名的**赫德伯格定理**：任何拥有构造性 `DecidableEq` 的类型，无需附加任何公理即可自动满足相等证明唯一性（UIP）。这保证了在[第三章](ch03-canonical-ternion-manifold.md)把规范谓词捆绑为子类型 `CanonProjTernion` 时，子类型本身同样保持零公理可判定相等，不会借道 `propext` 或 `Quot.sound`。
