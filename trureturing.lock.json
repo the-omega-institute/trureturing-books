@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "49ae24057987d8b3b58bb207820fa60881a0d4f8",
-  "pinned_at": "2026-12-23T11:04:03Z",
+  "commit": "dec74e234944d08d916c2a4fcfe737c8fc775e76",
+  "pinned_at": "2026-12-23T12:53:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12080,6 +12080,71 @@
       "statement_id": "sha256:56b0cc36b8ffe4d925f4aa0cf869e06cfa83dc028ce0ab8bde4e5c1fc22e43f5",
       "line": 97,
       "signature": "theorem descends_iff_avoids_target_or_invertible_copy [Finite I] (hm : 2 ≤ m) (a : Block[m]) (ha : a ≠ 0) (T : (I → Block[m]) →ₗ[ZMod 2] (I → Block[m])) : (∃ g : (I → Bool) → (I → Bool), targetOccupancy a ∘ T = g ∘ targetOccupancy a) ↔ ∀ j, (∀ x, T x j ≠ a) ∨ ∃ (i : I) (L : Block[m] ≃ₗ[ZMod 2] Block[m]), L a = a ∧ ∀ x, T x j = L (x i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.canonical_rule": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.NonlinearOctantLocality.canonical_rule",
+      "kind": "theorem",
+      "statement_id": "sha256:f00b7d323674b623c27df08472bc3ac49bffd60c95d045e398ad4941cab2b34b",
+      "line": 403,
+      "signature": "theorem canonical_rule {r : ℕ} (hr : 4 ≤ r) : Local (sensing r) (rule r) ∧ Commutes (rule r) ∧ (∀ x y, (∀ q, x q = true → y q = true) → ∀ p, rule r x p = true → rule r y p = true) ∧ (∀ p, rule r (fun _ => false) p = false ∧ rule r (fun _ => true) p = true) ∧ (∀ axes s x p, rule r (x ∘ signedVoxel axes s) p = rule r x (signedVoxel axes s p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.radius_iff": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.NonlinearOctantLocality.radius_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f00b7d323674b623c27df08472bc3ac49bffd60c95d045e398ad4941cab2b34b",
+      "line": 269,
+      "signature": "theorem radius_iff (r : ℕ) : (∃ T : State → State, Local (sensing r) T ∧ Commutes T) ↔ 4 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.realizes_iff": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.NonlinearOctantLocality.realizes_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f00b7d323674b623c27df08472bc3ac49bffd60c95d045e398ad4941cab2b34b",
+      "line": 105,
+      "signature": "theorem realizes_iff (B : I → Set X) (N : P → Set X) : (∃ F : (X → Bool) → P → Bool, Local N F ∧ (∀ x, (∀ p, F x p = true) ↔ target B x)) ↔ HoleCondition B N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.WideOctantLocality.canonical_rule",
+      "kind": "theorem",
+      "statement_id": "sha256:13af085afbf087308f2ae90dd178b427bd85abda2dedd22baf99262b38715a11",
+      "line": 395,
+      "signature": "theorem canonical_rule {w : ℕ} (hw : 0 < w) {r : ℕ} (hr : radius w ≤ r) : Local (sensing r) (rule (w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.radius_iff": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.WideOctantLocality.radius_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13af085afbf087308f2ae90dd178b427bd85abda2dedd22baf99262b38715a11",
+      "line": 219,
+      "signature": "theorem radius_iff {w : ℕ} (hw : 0 < w) (r : ℕ) : (∃ T : State w → State w, Local (sensing r) T ∧ Commutes T) ↔ radius w ≤ r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

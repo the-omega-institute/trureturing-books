@@ -61,6 +61,26 @@ Across seven decades of cellular-automata history—von Neumann's 29-state self-
 Bounded wall-free `512`-voxel fine stepping vs. `1 : 4` macro renormalization (`OMEGA//FRACTAL-CA` · `flat-512-96updates-vs-fractal-1to4-renormalization`): compares `12` fine ticks across eight halo-coupled `4×4×4` tiles (`96` tile updates) with `3` macro octant steps `0x01 → 0x17 → 0x7F → 0xFF` (`256 / 256` initial states commute, and full tiles rest under `(nxt ⊕ cur) = 0`) (`NUM` / `MODEL`).
 :::
 
+The finite dilation comparison starts from uniformly inflated tiles. If the same coarse rule is required on every binary state of the bounded eight-tile cube, locality can be measured directly at each output voxel. For positive block width $w$, split the cube $\{0,\ldots,2w-1\}^3$ at $w$ along each axis to get eight width-$w$ blocks. Let $U_w$ check full occupancy of each block and let $G$ take, at each block, the OR of its own bit and its three face-neighbor bits.
+
+::: {.theorem #thm-ch38-wide-octant-voxel-radius lean="D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.radius_iff" title="Sharp locality of the full-occupancy coarse update at any width"}
+For each positive integer $w$ and natural radius $r$, a deterministic fine update that satisfies $U_w\circ T=G\circ U_w$ on every input exists with Manhattan sensing radius at most $r$ at every output voxel if and only if
+
+$$
+r\ge 2w-1+\left\lfloor\frac{w}{2}\right\rfloor
+ =\left\lceil\frac{5w-3}{2}\right\rceil .
+$$
+
+:::
+
+::: {.proof}
+At the lower target block put $m=\lfloor w/2\rfloor$. The middle voxel $(m,m,m)$ differs from any voxel of a face neighbor by at most $2w-1-m$ in the normal coordinate and by at most $m$ in each tangential coordinate. Its distance to any voxel in its own block is at most $3m\le 2w-1+m$, so radius $2w-1+m$ covers all four relevant blocks. Reflections give the same cover for every target block. Each output is 1 if some relevant block's visible part is entirely lit. When the coarse result is 0, the middle voxel sees a hole in every relevant block and outputs 0. A full contributing input block forces every voxel of the target to output 1.
+
+For a lower bound, put one hole in each contributing block, choosing $(2w-1,0,0)$ and $(0,2w-1,w-1)$ in the positive $x$ and $y$ neighbors. Exact realization forces some output voxel to see both holes by the [local realization criterion](lean:D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.realizes_iff). Their distance is $5w-3$, so the triangle inequality forces $2r\ge5w-3$. The full proof is checked by the Lean kernel.
+:::
+
+At $w=4$ the minimum radius is nine on all $2^{512}$ binary states of this bounded cube. The [attaining rule](lean:D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule) is monotone, fixes the two uniform states, and commutes with signed axis permutations at every admissible radius. The four dilation steps in Eq. (38.49.2) use the uniformly inflated input family. The locality theorem concerns a single bounded eight-block cube without walls.
+
 ---
 
 ## 38.49.2 Fourteen General Frozen Anchors and `bit 3` Klein Homoiconic Endogenous Rule Rewriting Across a Firewall (Breakthrough 2) {#sec-ch38-49-2}
