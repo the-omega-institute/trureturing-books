@@ -89,7 +89,34 @@ Fix either octant readout $Q=\mathsf{Coarsen}_{\exists}$ or $Q=\mathsf{Coarsen}_
 Uniform inflation is a section of both readouts, so fine rotation equivariance and descent imply coarse rotation equivariance. By the two preceding classifications, each coarse row is zero or copies one input coordinate. The proper rotations are transitive on octants. The stabilizer of $000$ contains the cyclic permutation of the three axes, which fixes exactly $000$ and $111$. Equivariance forces a copied input index at $000$ to be fixed by that stabilizer. Transport under rotations then gives the identity or antipodal pullback at every octant; a zero row likewise forces all coarse rows to vanish. The antipode differs in all three bits, so below radius three two tiles agreeing on the local input blocks can have different required antipodal output bits. Zero and identity are realized at radius zero. Central inversion of the entire voxel tile, acting by $j\mapsto\bar j$ and $u\mapsto\bar u$, commutes with all proper rotations and realizes the antipodal case at radius three. The full proof is checked by the Lean kernel.
 :::
 
-In particular, at face-neighbor block radius one (and also at radius two), only constant zero and identity survive. On a summary with one occupied octant, the closed-neighbor OR update $\mathsf{stepCube}_8$ of Eq. (39.16.2) produces four occupied octants. Constant zero produces none, while identity and antipodal pullback each produce one. Consequently no binary linear fine rule commuting with all proper rotations realizes this nonlinear coarse update through either readout on all input configurations, at any block Hamming radius. The theorem classifies the induced summaries; fine mixing in full-readout rows whose image misses the full block can remain invisible. The locality radius here is measured in octant Hamming distance. The construction of nonlinear coupled rules, the comparison of their voxel-level locality with paired-scale dilation, and continuum limits remain open.
+In particular, at face-neighbor block radius one (and also at radius two), only constant zero and identity survive. On a summary with one occupied octant, the closed-neighbor OR update $\mathsf{stepCube}_8$ of Eq. (39.16.2) produces four occupied octants. Constant zero produces none, while identity and antipodal pullback each produce one. Consequently no binary linear fine rule commuting with all proper rotations realizes this nonlinear coarse update through either readout on all input configurations, at any block Hamming radius. The theorem classifies the induced summaries; fine mixing in full-readout rows whose image misses the full block can remain invisible. The locality radius here is measured in octant Hamming distance. The finite voxel-local realization question can be treated by a different class of fine rules.
+
+For a nonlinear realization, use the physical voxel locality instead. Let $X=\{0,1,2,3\}^3$, let $B_j$ be the eight voxels of octant $j$, and define $U(x)_j=[\forall q\in B_j,\ x_q=1]$. The prescribed coarse rule is $G(b)_j=\bigvee_{d_H(i,j)\le1}b_i$. For a voxel $p\in B_j$, the fine rule $T$ must compute $(Tx)_p$ using only $N_r(p)=\{q\in X:d_1(p,q)\le r\}$, where $d_1$ is Manhattan distance in physical voxel coordinates.
+
+::: {.theorem #thm-ch39-nonlinear-octant-voxel-radius lean="D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.radius_iff" title="Sharp voxel locality for exact nonlinear descent"}
+For each natural radius $r$, there exists a deterministic Boolean fine rule $T$ local to the sets $N_r(p)$ and satisfying $U\circ T=G\circ U$ on every input $x\in\{0,1\}^X$ if and only if $r\ge4$.
+:::
+
+::: {.proof}
+The [general local realization criterion](lean:D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.realizes_iff) says that, for any set of holes meeting all participating input blocks, there must be a common output voxel which sees a hole in each block. A local output bit must be true whenever one observed portion of a participating block is entirely true: the unobserved portion could be completed to a full block. Therefore, if the coarse output is required to be zero, some output voxel must see every necessary negative test. Conversely, the bit which is true exactly when one participating block has no observed hole realizes the coarse rule if this condition holds.
+
+For target $B_{000}$, use one hole per participating block, taking the holes in the positive $x$ and $y$ adjacent blocks at $(3,0,0)$ and $(0,3,1)$. Their Manhattan distance is seven. No radius-three ball can see both, by the triangle inequality. At radius four, the inward voxel $(1,1,1)$ sees all voxels in its own and its three face-adjacent blocks, since the distance is at most $2+1+1=4$. Axis reflections transport this to every target octant. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch39-nonlinear-octant-canonical-rule lean="D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.canonical_rule" title="A monotone rotation-equivariant update attaining radius four"}
+For each $r\ge4$, set
+$$
+(T_r x)_p=\bigvee_{d_H(i,j)\le1}\;\bigwedge_{q\in B_i\cap N_r(p)}x_q,
+\qquad p\in B_j.
+$$
+Then $T_r$ has voxel locality $r$ and satisfies $U\circ T_r=G\circ U$. It is monotone in the input bits, fixes the all-zero and all-one arrays, and commutes with every signed axis permutation of the cube, including its proper rotations.
+:::
+
+::: {.proof}
+The observation criterion gives locality and the exact commuting equality. The positive Boolean tests are monotone. Every output voxel has a point in each participating block within Manhattan distance two, obtained by clamping the one coordinate that may cross the octant boundary. For $r\ge4$, every observed portion is therefore nonempty, so zero input gives zero everywhere; a full input gives one everywhere. A signed coordinate permutation preserves distances, the block partition and face adjacency, and reindexes each test in the displayed expression. The full proof is checked by the Lean kernel.
+:::
+
+This solves the arbitrary-state commuting square on one finite, wall-free tile. The paired-state radius-two dilation of Eq. (39.16.2) has a smaller input domain. The canonical radius-four rule uses a different nonlinear update and does not assert a two-microstep realization by the existing stencil. Inter-tile transport and the continuum dynamical limit remain open.
 
 ---
 
