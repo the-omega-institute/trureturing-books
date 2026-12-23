@@ -69,6 +69,16 @@ Within one output row, the restriction to a single input block sends either ever
 
 In Eq. (39.16.1), each octant mask selects eight voxels, so the existential readout has $|I|=8$ and $m=8$. A single binary linear update that descends through this readout cannot combine distinct octants in one output block. At $m=1$ the readout is bijective, so $(x_1,x_2)\mapsto(x_1+x_2,0)$ descends although its first row combines two inputs. The projective tower and the paired-state commutation in Eq. (39.16.2) use $\mathsf{Coarsen}_{\forall}$. Locality, cubic symmetry, nonlinear coupling and continuum limits require separate arguments.
 
+::: {.theorem #thm-ch39-full-octant-linear-descent lean="D5/S3/ConceptDynamics/Sufficiency/FullBlockOccupancyDescent.descends_iff_avoids_target_or_invertible_copy" title="Linear descent through full octant occupancy"}
+Let $I$ be finite, $V=\mathbb{F}_2^m$, $m\ge2$, and fix $a\ne0$ in $V$. Define $U_a(x)_j=[x_j=a]$. A linear map $T:V^I\to V^I$ admits $g:\{0,1\}^I\to\{0,1\}^I$ with $U_a\circ T=g\circ U_a$ if and only if every output block $j$ satisfies one of the following conditions. Either $(Tx)_j\ne a$ for all $x$, or there exist a fixed input block $i$ and an invertible linear map $L_j:V\to V$ with $L_j(a)=a$ and $(Tx)_j=L_j(x_i)$ for all $x$. This includes singular updates and the empty index set.
+:::
+
+::: {.proof}
+Consider any state reaching $a$ in an output row. If one input block differs from $a$, varying it over all non-target values preserves the input summary. At width at least two, every vector is a difference of two non-target values, forcing the row's restriction to that input block to vanish. Every nonzero restriction is injective because a nonzero kernel increment would yield a reaching state with a non-target input in that block. Two invertible restrictions allow canceling increments, producing the same contradiction. Finiteness reconstructs the row from its restrictions, and the single active restriction fixes $a$. Conversely, a row avoiding $a$ supplies a constant zero bit, and an invertible copy fixing $a$ supplies its input bit.
+:::
+
+For the universal octant summary in Eq. (39.16.1), $a=(1,\ldots,1)$ and $|I|=m=8$. Linear mixing can occur in rows whose image omits $a$, so their output is always zero at the coarse level even when the fine block is nonzero. For a row that can fill, its coarse summary copies one input octant's full-occupancy bit. Together with [the existential classification](#thm-ch39-existential-octant-linear-descent), this identifies the different restrictions imposed by the two octant readouts. The result applies to a prescribed linear fine update on the finite occupancy carrier. Construction of a coupled nonlinear automaton, its paired-scale commutation, cubic symmetry, and a continuum dynamical limit remain separate obligations.
+
 ---
 
 ## 39.16.2 Classical Spacetime Slice (General Relativity Analogue): Sub-Octant Roughness Mass Proxy, Telescoping Gauss–Poisson Flux `30 = 30`, and Proper-Time Lapse Phase-Tilt Proxy {#sec-ch39-46-2}
