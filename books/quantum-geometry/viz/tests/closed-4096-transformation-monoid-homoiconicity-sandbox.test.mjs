@@ -151,6 +151,8 @@ equal('Both ranges change the product', (await read())[0], '1282 ⋆ 104 = 42');
 check('All 64 inputs agree', (await result()).includes('64/64'));
 
 const stills = [3, 2730, 42, 1, 2], maxima = [63, 4095, 63, 3, 3];
+// Stage labels each card shows on a stage at least 540 px wide at default zoom.
+const labelCounts = [3, 2, 2, 4, 3];
 const keys = ['2730 ⋆ 42 = 21', '2730 = (42, 42)', '262,144 / 262,144', '64 → 16', '4074 ∘ 2709 = 4053'];
 const handle = page.locator('#stageHandle');
 for (const [i, card] of cards.entries()) {
@@ -195,11 +197,19 @@ for (const [i, card] of cards.entries()) {
       equal('Atom evaluation, reversal and idempotence at ' + x, (await read()).slice(1),
         ['(0, ' + x + ')', '(0, ' + y + ') = ' + y, String(x), String(x), '262,144 / 262,144']);
     }
+    // 2730 and 1344 agree at 63, so change the operation where they differ.
+    await setTick(42);
+    check('The atom 42 separates 2730 from 1344', expected(2730, 42) === 21 && expected(1344, 42) === 42);
+    equal('2730 evaluates the atom 42', [(await read())[2], await result()],
+      ['(0, 21) = 21', '2730 ⋆ 42 = 21\u200342 ⋆ 2730 = 42']);
     await slide('#leftRange', 1344);
-    equal('Change the operation on the atom', (await read())[2], '(0, 63) = 63');
+    equal('Change the operation on the atom', [(await read())[2], await result()],
+      ['(0, 42) = 42', '1344 ⋆ 42 = 42\u200342 ⋆ 1344 = 42']);
   } else if (i === 3) {
+    const terms = ['Bijection', 'Planar projector', 'Axial projector', 'Constant'];
     for (const [j, h] of witnesses.entries()) {
       await setTick(j);
+      equal('NUM term at ' + h, await page.locator('#readouts dt').nth(1).textContent(), 'H₂ · ' + terms[j]);
       const rows = await read();
       equal('Image, square and rank census at ' + h, [rows[0], rows[2], rows[6]],
         ['64 → ' + 4 ** (3 - j), String(j ? h : 4053), '1728 / 1728 / 576 / 64']);
@@ -284,7 +294,18 @@ async function inspect(p, label, { strip = false, drawer = false } = {}) {
     const a = TRV.thumbMode ? stage.top : rect('.hud-tl').bottom;
     const b = TRV.thumbMode ? stage.bottom : rect('.hud-bl').top;
     const noRing = getComputedStyle(document.querySelector('#stageHandle')).display === 'none';
+    // Every shown stage label against the title block (even with its caption
+    // hidden), the legend block, the result line and the other labels.
+    const pills = [...document.querySelectorAll('#stage .tag')].filter(t => !t.hidden && t.getClientRects().length)
+      .map(t => [t.textContent, t.getBoundingClientRect()]);
+    const blocks = ['.hud-tl', '.hud-bl', '#result'].map(s => [s, rect(s)]);
+    const hit = (u, v) => Math.min(u.right, v.right) - Math.max(u.left, v.left) > 0 &&
+      Math.min(u.bottom, v.bottom) - Math.max(u.top, v.top) > 0;
+    const clashes = pills.flatMap(([text, box], k) => [...blocks, ...pills.slice(k + 1)]
+      .filter(([, other]) => hit(box, other)).map(([other]) => text + ' × ' + other));
     return {
+      tags: { count: pills.length, clashes, card: CLOSED_4096_DEBUG.state.card,
+        wide: !TRV.thumbMode && document.getElementById('cv').clientWidth >= 540 && sc.cam.zoom <= 1.05 },
       gl: !!canvas && sc.mode === 'webgl' && sc.faces > 0, output,
       // The rank strip's translucent bars have alpha 0.36.
       page: scan(image), strip: strip && scan(document.querySelector('#trend'), 64),
@@ -301,7 +322,9 @@ async function inspect(p, label, { strip = false, drawer = false } = {}) {
   if (strip) check(label + ' draws the strip', metrics.strip.share > 0.005, detail);
   equal(label + ' no horizontal overflow', metrics.overflow, 0);
   if (drawer) return;
-  const { output } = metrics;
+  const { output, tags } = metrics;
+  equal(label + ' stage labels clear the HUD, the result and each other', tags.clashes, []);
+  if (tags.wide) equal(label + ' shows every stage label', tags.count, labelCounts[cards.indexOf(tags.card)]);
   check(label + ' WebGL, both path colors, active selection, HUD clearance and ring alignment',
     metrics.gl && output.share > 0.01 && output.cyan > 20 && output.magenta > 20 && output.warm > 20 &&
     metrics.clear && metrics.ring, detail);
@@ -336,27 +359,101 @@ for (const lang of ['zh', 'en']) {
 }
 if (T.results.some(r => !r.ok)) await T.finish();
 
-for (const [i, card] of cards.entries()) {
-  const label = 'Scene ' + (i + 1);
-  await T.goto(book, id, '?lang=en&preset=' + card);
-  await page.evaluate(() => document.fonts.ready);
-  for (const [width, height] of [[1440, 900], [1081, 500], [390, 844], [334, 500]]) {
-    await page.setViewportSize({ width, height });
-    await inspect(page, label + ' ' + width + '×' + height, { strip: true });
-    equal(label + ' English view at ' + width, await cjkLeftovers(page), []);
-  }
-  await stage.focus();
-  for (const key of ['+', '+', '+', '+', 'a', 'w']) await page.keyboard.press(key);
-  await settle(page);
-  check(label + ' handle remains reachable after zoom and orbit', await page.evaluate(() => {
-    const rect = sel => document.querySelector(sel).getBoundingClientRect();
-    const ring = rect('#stageHandle');
-    return TRV.solids[0].cam.zoom > 1.5 && ring.top >= rect('.hud-tl').bottom && ring.bottom <= rect('.hud-bl').top &&
-      ring.left > rect('#stage').left && ring.right < rect('#stage').right;
+// Read Chromium's accessibility tree: the stage region and its one-language
+// description, and the one canvas that kit.solid currently shows.
+const help = {
+  zh: '拖动圆环调节选值。拖动画布或按 A D W S 旋转，+/− 缩放，R 复位。',
+  en: 'Drag the ring to adjust the value. Drag the canvas or use A D W S to orbit, +/− to zoom and R to reset.',
+};
+const regionName = { zh: '64 态变换的三维实验', en: '3D transformations on 64 states' };
+// Chinese allows single letters and keys (A D W S R, x, H, R3); English allows no Han.
+const otherLanguage = { zh: /[A-Za-z]{2,}/, en: /\p{Script=Han}/u };
+async function a11y(p, lang, label) {
+  const dom = await p.evaluate(() => ({
+    help: document.getElementById('controlsHelp').textContent,
+    live: ['result', 'plotValue', 'selected', 'tau'].map(k => document.getElementById(k).getAttribute('aria-live')),
+    title: document.getElementById('title').textContent,
+    canvases: [...document.querySelectorAll('#stage > canvas')].map(c => getComputedStyle(c).visibility === 'hidden'
+      ? [c.getAttribute('aria-hidden')] : [c.getAttribute('role'), c.getAttribute('aria-labelledby'), c.getAttribute('aria-hidden')]),
   }));
-  await page.click('#reset');
+  equal(label + ' localized controls help', dom.help, help[lang]);
+  equal(label + ' outputs do not announce every tick', dom.live, ['off', 'off', 'off', 'off']);
+  equal(label + ' shown canvas is named and the hidden one is aria-hidden', dom.canvases.slice().sort(),
+    (dom.canvases.length === 2 ? [['img', 'title caption', null], ['true']] : [['img', 'title caption', null]]).sort());
+  const cdp = await p.context().newCDPSession(p);
+  try {
+    const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+    const ids = [];
+    for (const selector of ['#stage', '#stage > canvas.solid-gl', '#cv']) {
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+      ids.push(nodeId ? (await cdp.send('DOM.describeNode', { nodeId })).node.backendNodeId : null);
+    }
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const exposed = backend => backend != null && nodes.find(n => n.backendDOMNodeId === backend && !n.ignored);
+    const [region, ...shown] = ids.map(exposed);
+    const description = region?.description?.value || '';
+    equal(label + ' stage region and name', [region?.role?.value, region?.name?.value], ['region', regionName[lang]]);
+    check(label + ' stage description has the help in one language',
+      description.includes(help[lang]) && !otherLanguage[lang].test(description), description);
+    const canvases = shown.filter(Boolean), name = canvases[0]?.name?.value || '';
+    check(label + ' exactly one canvas is exposed, as a named image', canvases.length === 1 &&
+      ['img', 'image'].includes(canvases[0].role?.value) && name.includes(dom.title) && !otherLanguage[lang].test(name),
+    JSON.stringify(canvases.map(n => [n.role?.value, n.name?.value])));
+  } finally {
+    await cdp.detach();
+  }
+}
+// Give the WebGL context back as a book frame does at rest. The 2D canvas
+// then shows the frame and must carry the name.
+async function parkedA11y(p, lang, label) {
+  await settle(p);
+  const state = await p.evaluate(async () => {
+    const sc = TRV.solids[0];
+    sc.park();
+    await Promise.resolve();
+    const cv = document.getElementById('cv');
+    return [sc.parked(), !!document.querySelector('#stage > canvas.solid-gl'), getComputedStyle(cv).visibility,
+      cv.getAttribute('role'), cv.getAttribute('aria-labelledby'), cv.getAttribute('aria-hidden')];
+  });
+  equal(label + ' resting context shows the named 2D canvas', state, [true, false, 'visible', 'img', 'title caption', null]);
+  await a11y(p, lang, label + ' at rest');
+}
+const compare = (i, p) => i === 0 ? pressStop('#swap', p) : setTick([0, 1344, 63, 3, 3][i], p);
+const compared = ['42 ⋆ 2730 = 42', 'H = 1344', '2730 ⋆ 63 = 63', '64 → 1', '2709 ∘ 4074'];
+for (const [i, card] of cards.entries()) {
   for (const lang of ['zh', 'en']) {
-    const name = lang + ' ' + label;
+    const name = lang + ' Scene ' + (i + 1);
+    await T.goto(book, id, '?lang=' + lang + '&preset=' + card);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[1440, 900], [1280, 500], [1081, 500], [740, 500], [390, 844], [334, 500]]) {
+      await page.setViewportSize({ width, height });
+      await inspect(page, name + ' ' + width + '×' + height, { strip: true });
+      if (lang === 'en') equal(name + ' English view at ' + width, await cjkLeftovers(page), []);
+    }
+    if (i === 3) equal(name + ' NUM tier term', await page.locator('#readouts dt').nth(1).textContent(),
+      'H₂ · ' + (lang === 'zh' ? '面投影' : 'Planar projector'));
+    await stage.focus();
+    for (const key of ['+', '+', '+', '+', 'a', 'w']) await page.keyboard.press(key);
+    await settle(page);
+    check(name + ' handle remains reachable after zoom and orbit', await page.evaluate(() => {
+      const rect = sel => document.querySelector(sel).getBoundingClientRect();
+      const ring = rect('#stageHandle');
+      return TRV.solids[0].cam.zoom > 1.5 && ring.top >= rect('.hud-tl').bottom && ring.bottom <= rect('.hud-bl').top &&
+        ring.left > rect('#stage').left && ring.right < rect('#stage').right;
+    }));
+    await page.click('#reset');
+    await page.setViewportSize({ width: 1280, height: 500 });
+    const labBefore = await result();
+    await compare(i);
+    const labAfter = await result();
+    check(name + ' comparison changes the lab', labAfter !== labBefore && labAfter.includes(compared[i]), labAfter);
+    for (const [width, height] of [[1280, 500], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await inspect(page, name + ' lab comparison ' + width + '×' + height, { strip: true });
+    }
+    await a11y(page, lang, name + ' lab');
+    await parkedA11y(page, lang, name + ' lab');
+
     const still = await openStill(T, book, id, card, lang);
     equal(name + ' declared still and readout', [await still.evaluate(() => CLOSED_4096_DEBUG.state.n), (await read(still))[0]],
       [stills[i], keys[i]]);
@@ -373,15 +470,20 @@ for (const [i, card] of cards.entries()) {
         stops.scrollWidth <= stops.clientWidth && document.body.scrollHeight <= innerHeight + 1 &&
         [...stops.querySelectorAll('button')].every(b => !b.offsetWidth || b.offsetHeight >= 24);
     }));
-    const before = await result(figure);
-    if (i === 0) await pressStop('#swap', figure);
-    else await setTick([0, 1344, 63, 3, 3][i], figure);
-    const after = await result(figure);
-    check(name + ' comparison changes the figure', after !== before &&
-      after.includes(['42 ⋆ 2730 = 42', 'H = 1344', '2730 ⋆ 63 = 63', '64 → 1', '2709 ∘ 4074'][i]), after);
+    await a11y(figure, lang, name + ' figure');
     await figure.setViewportSize({ width: 740, height: 500 });
     await settle(figure);
     equal(name + ' book width', await overflowX(figure), 0);
+    await inspect(figure, name + ' book figure');
+    const before = await result(figure);
+    await compare(i, figure);
+    const after = await result(figure);
+    check(name + ' comparison changes the figure', after !== before && after.includes(compared[i]), after);
+    for (const [width, height] of [[740, 500], [1280, 500], [1440, 900], [334, 500]]) {
+      await figure.setViewportSize({ width, height });
+      await inspect(figure, name + ' figure comparison ' + width + '×' + height);
+    }
+    await parkedA11y(figure, lang, name + ' figure');
     await figure.context().close();
   }
 }

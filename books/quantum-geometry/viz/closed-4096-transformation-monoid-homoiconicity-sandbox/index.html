@@ -64,12 +64,12 @@
     <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="64 态变换的三维实验" data-aria-en="3D transformations on 64 states" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
       <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas>
       <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
-      <div class="hud-bl"><output id="result"></output><div id="legend"></div></div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
       <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
     </div>
     <div class="strip" id="trendStrip">
       <section class="panel">
-        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue"></output></div>
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
         <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
       </section>
     </div>
@@ -108,7 +108,7 @@
   <aside class="side">
     <section class="panel sec" id="evidence">
       <button class="chip" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Method and evidence</span></button>
-      <label for="slider"><span id="parameter"></span><output id="selected" for="slider"></output></label>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
       <input type="range" id="slider" min="0">
       <div id="leftControl">
         <label for="h2"><span id="leftLabel">H₂</span><input type="number" min="0" max="4095" id="h2" aria-labelledby="leftLabel"></label>
@@ -118,7 +118,7 @@
         <label for="h1"><span id="rightLabel">H₁</span><input type="number" min="0" max="4095" id="h1" aria-labelledby="rightLabel"></label>
         <input type="range" min="0" max="4095" id="rightRange" aria-labelledby="rightLabel">
       </div>
-      <p hidden id="controlsHelp"><span class="zh">拖动圆环调节选值。拖动画布或按 A D W S 旋转，+/− 缩放，R 复位。</span><span class="en">Drag the ring to adjust the value. Drag the canvas or use A D W S to orbit, +/− to zoom and R to reset.</span></p>
+      <p hidden id="controlsHelp"></p>
     </section>
     <section class="panel sec">
       <h2><span class="zh">读数</span><span class="en">Readouts</span> · NUM</h2>
@@ -132,7 +132,7 @@
       <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
       <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
     </div>
-    <div class="clock"><output class="tau" id="tau" for="tick"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
     <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
   </footer>
 </div>

@@ -150,7 +150,7 @@ function describe() {
     readouts('R' + r + ' ' + h + ' = ' + pair(h) + ' 64 → ' + size + ' × ' + counts.ranks[r], [
       [L('像集大小', 'Image size'), '64 → ' + size],
       ['H₂ · ' +
-        [L('旋子', 'Rotor'), L('投影', 'Projector'), L('波导', 'Waveguide'), L('吸收子', 'Absorber')][n], h + ' = ' + pair(h)],
+        [L('双射', 'Bijection'), L('面投影', 'Planar projector'), L('轴投影', 'Axial projector'), L('常值元', 'Constant')][n], h + ' = ' + pair(h)],
       ['H₂ ⋆ H₂', star(h, h)], ['H₂ ⋆ H₁', h + ' ⋆ ' + h1 + ' = ' + composed],
       [L('支撑交集', 'Support intersection'), axesOf(h) + ' ∩ ' + axesOf(h1) + ' = ' + axesOf(composed)],
       ['r(H₂ ⋆ H₁) ≤ min(r₂, r₁)', rank(composed) + ' ≤ min(' + r + ', ' + rank(h1) + ')'],
@@ -180,11 +180,18 @@ const { add, scale } = kit.v3;
 const corners = indices(8).map(i => [1, 2, 4].map(bit => i & bit ? 1 : -1));
 const faces = [[0, 4, 6, 2], [1, 3, 7, 5], [0, 1, 5, 4], [2, 6, 7, 3], [0, 2, 3, 1], [4, 5, 7, 6]];
 const axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+// Measure the free band between the title and the legend once per paint.
+// fit() and the labels share it, so no label reads the layout again.
+let band = { top: 0, bottom: 0 };
+function measure() {
+  const above = $('caption').parentElement, below = $('legend').parentElement;
+  band = TRV.thumbMode ? { top: 0, bottom: sc.H } :
+    { top: above.offsetTop + above.offsetHeight, bottom: below.offsetTop };
+  stage.style.setProperty('--above', band.top + 'px');
+  stage.style.setProperty('--below', sc.H - band.bottom + 'px');
+}
 function fit(points, margin, anchor) {
-  const top = TRV.thumbMode ? 0 : $('caption').parentElement.offsetTop + $('caption').parentElement.offsetHeight;
-  const bottom = TRV.thumbMode ? sc.H : $('legend').parentElement.offsetTop;
-  stage.style.setProperty('--above', top + 'px');
-  stage.style.setProperty('--below', sc.H - bottom + 'px');
+  const { top, bottom } = band;
   const xy = points.map(sc.p);
   const radius = (i, c) => Math.max(...xy.map(p => Math.abs(p[i] - c)));
   const k = sc.cam.zoom * Math.min((sc.W / 2 - margin) / radius(0, sc.cx),
@@ -227,11 +234,18 @@ function route(key, points, color, width) {
   sc.arrow(points[mid - 4], points[mid + 4], { color, width: width * 0.94, headSize: width * 3.6 });
 }
 
-// Labels stay in the two outer margins. The leader points to a projected
-// state even if another lattice cell passes in front of it during orbit.
+// Labels stay in the two outer margins and inside the measured band. Level 0
+// is the top, 1 the bottom. The leader points to a projected state even if
+// another lattice cell passes in front of it during orbit.
 function label(key, point, text, side, level, color, cls) {
   if (TRV.thumbMode || sc.W < 540 || sc.cam.zoom > 1.05) return;
-  const x = side < 0 ? 66 : sc.W - 66, y = sc.cy + level * sc.H;
+  // A pill is about 23 px tall. Labels on one side sit at levels at least
+  // 2/3 apart, so a 39 px span keeps them at least 26 px apart; cards with
+  // two labels on one side hide them in a shorter band.
+  const padY = 20, span = band.bottom - band.top - 2 * padY;
+  if (span < 0 || (span < 39 && (card === RANK || card === COMPOSE || card === DUAL))) return;
+  const x = side < 0 ? 66 : sc.W - 66;
+  const y = band.top + padY + level * span;
   const [u, v] = sc.p(point);
   const end = axes.map(axis => {
     const [a, b] = sc.p(axis);
@@ -288,15 +302,15 @@ function cube() {
   }
   if (card === COMPOSE) {
     const mid = apply(h1, n);
-    label('input', point(n), 'x = ' + n, -1, 0.23, P.sigma, '');
-    label('first', point(mid), 'H₁ → ' + mid, 1, -0.2, P.cyan, 'c-cy');
-    label('second', point(apply(h2, mid)), 'H₂ → ' + apply(h2, mid), -1, -0.13, P.magenta, 'c-mg');
+    label('input', point(n), 'x = ' + n, -1, 0.9, P.sigma, '');
+    label('first', point(mid), 'H₁ → ' + mid, 1, 0.12, P.cyan, 'c-cy');
+    label('second', point(apply(h2, mid)), 'H₂ → ' + apply(h2, mid), -1, 0.15, P.magenta, 'c-mg');
   } else if (probeMode) {
-    label('zero', point(0), '0 → ' + probe(n).b, -1, 0.2, P.cyan, 'c-cy');
-    label('unit', point(21), '21 → ' + probe(n).unit, 1, -0.18, P.magenta, 'c-mg');
+    label('zero', point(0), '0 → ' + probe(n).b, -1, 0.85, P.cyan, 'c-cy');
+    label('unit', point(21), '21 → ' + probe(n).unit, 1, 0.15, P.magenta, 'c-mg');
   } else {
-    label('atom', point(n), 'x ⋆ H = ' + n, 1, -0.19, P.magenta, 'c-mg');
-    label('eval', point(star(h2, n)), 'H ⋆ x = ' + star(h2, n), -1, 0.19, P.cyan, 'c-cy');
+    label('atom', point(n), 'x ⋆ H = ' + n, 1, 0.15, P.magenta, 'c-mg');
+    label('eval', point(star(h2, n)), 'H ⋆ x = ' + star(h2, n), -1, 0.85, P.cyan, 'c-cy');
   }
   return point(anchor);
 }
@@ -324,10 +338,13 @@ function pyramid() {
         }
       }
     }
+    // The lowest tier reads at the bottom, the single point at the top.
     label('tier' + i, at(layer[0]), 'R' + rank(witnesses[i]) + ' · ' + layer.length, i % 2 ? 1 : -1,
-      0.27 - 0.17 * i, color, i === n ? 'c-mg' : 'c-cy');
+      1 - i / 3, color, i === n ? 'c-mg' : 'c-cy');
   });
   blocks(cells, at);
+  // Keep the singleton tier visible around the amber handle on small screens.
+  if (images[n].length === 1) sc.ring(front(at(anchor), 3), { color: P.magenta, r: 18 });
   return at(anchor);
 }
 
@@ -373,9 +390,9 @@ function dual() {
     if (!gap) sc.arrow(at(p), at(blend(p, s, 0.89)), { color: P.sigma, width: 3, headSize: 14 });
   }
   blocks(cells, at);
-  label('orbit', at(global[2]), n === 1 ? '42 ⋆ H' : '0 → 42 → 21', -1, -0.26, P.cyan, 'c-cy');
-  label('fixed', at(pole), '63 → ' + apply(n === 1 ? absorber : rotor, 63), -1, 0.26, P.sigma, '');
-  label('junction', at(loop ? [1.94, 0, 1.18] : chain[1]), (b >> 6) + (gap ? ' ≠ ' : ' = ') + (a & 63), 1, -0.26, P.magenta, 'c-mg');
+  label('orbit', at(global[2]), n === 1 ? '42 ⋆ H' : '0 → 42 → 21', -1, 0.05, P.cyan, 'c-cy');
+  label('fixed', at(pole), '63 → ' + apply(n === 1 ? absorber : rotor, 63), -1, 0.95, P.sigma, '');
+  label('junction', at(loop ? [1.94, 0, 1.18] : chain[1]), (b >> 6) + (gap ? ' ≠ ' : ' = ') + (a & 63), 1, 0.05, P.magenta, 'c-mg');
   return at(anchor);
 }
 
@@ -434,6 +451,7 @@ function update() {
 const paint = kit.painter(() => {
   trend();
   sc.begin();
+  measure();
   const anchor = card === RANK ? pyramid() : card === DUAL ? dual() : cube();
   // Keep the marker on the anchor's sightline, in front of the solids.
   // The dark rim separates amber and cyan at antialiased edges.
@@ -446,6 +464,21 @@ const paint = kit.painter(() => {
   sc.end();
 }, [stage, $('trend'), $('caption').parentElement, $('legend').parentElement]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
+// kit.solid inserts its WebGL canvas as a child of the stage and removes it
+// when the context rests. Name the canvas that shows and hide the other.
+function nameCanvas() {
+  for (const c of stage.querySelectorAll(':scope > canvas')) {
+    if (c.style.visibility === 'hidden') {
+      c.setAttribute('aria-hidden', 'true');
+    } else {
+      c.removeAttribute('aria-hidden');
+      c.setAttribute('role', 'img');
+      c.setAttribute('aria-labelledby', 'title caption');
+    }
+  }
+}
+new MutationObserver(nameCanvas).observe(stage, { childList: true });
+nameCanvas();
 const clock = kit.clock({
   play: $('play'), label: $('tau'), max: 63,
   step: 1,
@@ -479,6 +512,9 @@ function localize() {
     '<span><i class="sw box ' + c + '"></i>' + L(zh, en) + '</span>').join('');
   $('leftLabel').textContent = card === COMPOSE ? L('左操作 H₂', 'Left code H₂') : L('操作 H', 'Operation H');
   $('rightLabel').textContent = L('右操作 H₁', 'Right code H₁');
+  // One language only: a hidden description is read with all its text.
+  $('controlsHelp').textContent = L('拖动圆环调节选值。拖动画布或按 A D W S 旋转，+/− 缩放，R 复位。',
+    'Drag the ring to adjust the value. Drag the canvas or use A D W S to orbit, +/− to zoom and R to reset.');
   $('counts').textContent = L('双探针还原 ', 'Two-probe recovery ') + counts.recovered + '/4096 · ' +
     counts.ghosts + L(' 次碰撞。求值与复合相同 ', ' collisions. Evaluation matches composition for ') +
     number(counts.evaluations) + '/262,144' + L(' 对。各秩编码数 ', ' pairs. Rank counts ') +
