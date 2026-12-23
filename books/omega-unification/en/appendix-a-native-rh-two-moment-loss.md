@@ -454,6 +454,25 @@ In particular, the coefficients $c_L=c_R=1/2$ give the limit $1/4$. The primitiv
 
 [Lipschitz cutoff curvature in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffLipschitzCurvature.quadratic_cutoff_curvature_of_lipschitz)
 
+### The critical Hölder remainder forces a curvature limit
+
+Keep the carrier and readout. Let the real profile $f$ have continuous positive part $\max(f,0)$ on the carrier. Give $C$ this density and take the same budget rule. Form the incoming profiles from $f$ itself. Suppose that both profiles have uniform pairwise $\alpha$-Hölder bounds on $[0,\delta]$, where $0<\alpha\le1$ and $0<\delta\le1$. For $i=L,R$, take $c_i>0$ and assume
+$$
+R_i(t)=P_i(t)-c_i t^2=o(t^{1+1/\alpha}).
+$$
+
+The Hölder bounds give continuity on each incoming interval. Choose a short forward interval of length $h=\eta t^{1/\alpha}$ for fixed $0<\eta\le1$. If $M_i$ is the Hölder constant of $g_i$, the mean value theorem bounds
+$$
+\left|\frac{g_i(t)}{t}-2c_i\right|
+\le M_i\eta^\alpha+c_i\frac{h}{t}
+ +\frac{|R_i(t+h)|+|R_i(t)|}{ht}.
+$$
+The remainder term tends to zero because $ht=\eta t^{1+1/\alpha}$ and $0<t\le1$ gives $(t+h)/t\le1+\eta$. Also $h/t\le\eta$. Letting $t\downarrow0$ and then $\eta\downarrow0$ gives $g_i(t)/t\to2c_i$ on each side.
+
+Both linear density coefficients are positive. The profiles are therefore positive close to their incoming endpoints, and taking the positive part preserves them there. The matched cutoff formula gives $K(s)\to 2/(c_L^{-1/2}+c_R^{-1/2})^2$. For every sufficiently small $s>0$, both ordinary derivatives exist at $1-s$. The upper density vanishes at zero, so $H$ is $C^2$ at $1$ and $H''(1)=B/2$. In particular $c_L=c_R=1/2$ gives the single limit $1/4$. At $\alpha=1$ the remainder hypothesis reduces to $P_i(t)/t^2\to c_i$.
+
+[Hölder primitive remainder and ordinary cutoff curvature in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderPrimitiveRate.quadratic_cutoff_curvature_of_holder_primitive_remainder)
+
 ### Below the Lipschitz threshold every admissible interval persists
 
 Fix $0<\alpha<1$ and $0\le l\le1/4\le u<\infty$. Put $\beta=1/\alpha$, with centers $a_n=2^{-n-3}$ and half-widths $w_n=a_n^\beta/8$. On the disjoint tents, interpolate from the baseline $1/4$ to $u$ at even centers and to $l+(1/4-l)/(n+2)$ at odd centers. Call the resulting readout $k$ and set $g(t)=4tk(t)$. Its two sequences of center values and interpolation give the cluster set $[l,u]$. Even when $l=0$, the incoming density is strictly positive at each $t>0$.
@@ -468,7 +487,8 @@ Each pulse contributes $O(a_n w_n)$ to the absolute primitive error. A pulse mee
 $$
 P(t)=\int_0^t g(y)\,dy=t^2/2+O(t^{1+\beta}).
 $$
-For $\alpha>1/2$ and a nonsingleton interval, the primitive error of this construction fails to be uniformly $O(t^3)$. Across a full tent its increment is $4(v_n-1/4)a_nw_n$, where $v_n$ is the corresponding center value. On one subsequence $|v_n-1/4|$ is bounded away from zero and $1+\beta<3$.
+
+For a nonsingleton interval, the primitive error of this construction fails the $o(t^{1+\beta})$ bound. Across a full tent its increment is $4(v_n-1/4)a_nw_n$, where $v_n$ is the corresponding center value. On one subsequence $|v_n-1/4|$ is bounded away from zero. Both tent endpoints are asymptotic to $a_n$, and $a_nw_n=a_n^{1+\beta}/8$, so the increment has size at least a fixed positive multiple of $a_n^{1+\beta}$. When $\alpha>1/2$, the inequality $1+\beta<3$ also rules out a uniform $O(t^3)$ bound for this construction.
 
 Use the same symmetric cap $f(x)=g(\min(|x+1|,|x|))$. At the actual cutoffs $-1+s/2,s/2$, the exchanged masses both equal $P(s/2)$. The ordinary two-tail formula gives $K(s)=k(s/2)$. The unit translation between the exchanged intervals gives $E'(s)=P(s/2)$, hence $E(s)/s^3\to1/24$. Thus the uniform pairwise Hölder bound and the full interval hold for one cap and its fixed budget. The vanishing density at the anchor also gives $C^2$ regularity there with $H''(1)=B/2$.
 
