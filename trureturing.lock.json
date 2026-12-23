@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ed7705139e2027b78d8804afbffca46c0d5c41bc",
-  "pinned_at": "2026-12-23T19:09:36Z",
+  "commit": "e78d18abeb42afef1730f0297e7b085a430fff39",
+  "pinned_at": "2026-12-23T20:10:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11227,6 +11227,19 @@
       "statement_id": "sha256:d953e106cc0a5fe07554ba46174b285d2203f832e72669abf23d4050d253f763",
       "line": 543,
       "signature": "theorem family_exact_tick {m w : ℕ} (hm : 3 ≤ m) (hw : 0 < w) : (∃ S : Set (Offset (m+1)), (∀ s ∈ S, coarseBox (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) s) ∧ Closest S (2*m+1) ∧ FullAfter (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) w S (tickFormula m w)) ∧ ∀ n, (∃ S : Set (Offset (m+1)), (∀ s ∈ S, coarseBox (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) s) ∧ Closest S (2*m+1) ∧ FullAfter (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) w S n) → tickFormula m w ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period": {
+      "module": "D5/S3/Combinatorics/Polycubes/FillTimePeriodicity",
+      "name": "D5.S3.Combinatorics.Polycubes.FillTimePeriodicity.eventual_optimal_fill_period",
+      "kind": "theorem",
+      "statement_id": "sha256:a049847f26169fab80716422e231f144a97c3fe18f10e6ec4c57371390383bb2",
+      "line": 615,
+      "signature": "theorem eventual_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ u ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm u) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ ∀ n, AttainableBy left right w D n → N w ≤ n) ∧ ∃ q : ℕ, 0 < q ∧ Even q ∧ (∀ w, 0 < w → (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(bilateralAxes left right).card/2+l1Norm v/2) ≤ (N (w+q) : ℝ)) ∧ ∃ K : ℕ, ∀ w ≥ K, (N (w+q) : ℝ) = (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
