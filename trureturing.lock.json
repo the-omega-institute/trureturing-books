@@ -729,6 +729,14 @@
       "line": 24,
       "signature": "theorem lower_support_carry_barrier (P : List ℕ) (m j : ℕ) (hP : P.IsZeckendorfRep) (hm : 4 ≤ m) (hmin : ∀ k ∈ P, m ≤ k) (hj : m - 1 ≤ j) : ∀ k ∈ wdigits ((P.map Nat.fib).sum + Nat.fib j), m - 2 ≤ k"
     },
+    "D5/S1/Dynamics/PeriodicOrbits/OrbitCounting.multiplicity_eq_orbit_card": {
+      "module": "D5/S1/Dynamics/PeriodicOrbits/OrbitCounting",
+      "name": "D5.S1.Dynamics.PeriodicOrbits.OrbitCounting.multiplicity_eq_orbit_card",
+      "kind": "theorem",
+      "statement_id": "sha256:ce16b213cb0ab31b14738e2293eecac0b364fb7103a35dfc1d73dd14ea2261cf",
+      "line": 93,
+      "signature": "theorem multiplicity_eq_orbit_card (f : X → X) [Fintype X] {n : ℕ} (hn : 0 < n) : cycleLengthMultiplicity f n = Fintype.card (Orbits f n)"
+    },
     "D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.goldenReciprocalMap": {
       "module": "D5/S1/FixedPoints/Algebraic/GoldenFixedPoint",
       "name": "D5.S1.FixedPoints.Algebraic.GoldenFixedPoint.goldenReciprocalMap",

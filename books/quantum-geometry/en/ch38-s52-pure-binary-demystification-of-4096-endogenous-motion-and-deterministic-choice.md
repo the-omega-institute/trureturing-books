@@ -76,6 +76,8 @@ Consider next the epigraph's sharpest dynamical insight: **"We need not talk abo
    \end{aligned} \tag{38.52.5}
    $$
 
+   [Boolean negation has no fixed bit](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Bool/Basic.lean#L121). The fixed frame pairs are exactly the pairs $(\neg\mathbf n,\mathbf n)$, one for each of the eight choices of $\mathbf n$.
+
    Furthermore, coupling the three spatial axes on $\mathbb{B}^3$ through a single throat inversion forms the parameter-free 3-stage twisted binary ring (inverted-feedback shift ring) $\mathcal{R}_3(x,y,z) := (\neg z, x, y)$. Direct exhaustive `8`-state Boolean evaluation (`NUM`) confirms **`0` static fixed points (`0 / 8`)** on $\{0,\dots,7\}$ and partitions all `8` states bijectively into **`2` cycles of lengths `6 + 2 = 8` states**--`1` minimal-period-`6` primary cycle (`6` states) plus `1` minimal-period-`2` alternating cycle (`2` states), so every state has minimal period $\ge 2$ under iteration and satisfies $\mathcal{R}_3^6 = \mathrm{id}_8$ (`NUM`):
 
    $$
@@ -84,6 +86,8 @@ Consider next the epigraph's sharpest dynamical insight: **"We need not talk abo
    \{0,\dots,7\} &\;=\; \underbrace{(0 \to 1 \to 3 \to 7 \to 6 \to 4 \to 0)}_{\text{minimal period }6\text{ (}6\text{ states)}} \;\sqcup\; \underbrace{(2 \leftrightarrow 5)}_{\text{minimal period }2\text{ (}2\text{ states)}}, \qquad \mathcal{R}_3^6 \;=\; \mathrm{id}_8.
    \end{aligned} \tag{38.52.6}
    $$
+
+   The [periodic-orbit count](lean:D5/S1/Dynamics/PeriodicOrbits/OrbitCounting.multiplicity_eq_orbit_card) divides the number of points of each least period by that period. The displayed paths therefore give one cycle of length six and one of length two.
 
 ::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" preset="freeze-attempt-zero-static-ring-oscillator" height="500"}
 Can a corner stay frozen? Test all eight static corners under one-sided throat inversion to confirm 0 / 8 static solutions (while all eight self-consistent points including 42 are active jump arrows), and trace the three-bit twisted ring across 0 / 8 fixed points as it partitions into the period-6 primary cycle (0 -> 1 -> 3 -> 7 -> 6 -> 4 -> 0) plus the period-2 alternating cycle (2 <-> 5) spanning 6 + 2 = 8 states (NUM / MODEL).
@@ -95,6 +99,8 @@ Can a corner stay frozen? Test all eight static corners under one-sided throat i
    $$
    \gcd(7, 8) \;=\; 1 \quad (8 \bmod 7 = 1,\;\; \operatorname{lcm}(7, 8) = 56), \qquad \gcd(63, 64) \;=\; 1 \quad (64 \bmod 63 = 1,\;\; \operatorname{lcm}(63, 64) = 4032). \tag{38.52.7}
    $$
+
+   The [successor coprimality identity](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/GCD/Basic.lean#L118) and [coprime LCM rule](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/GCD/Basic.lean#L99) give the two products. Expanding $(m+1)k=mk+k$ gives the offset $k\bmod m$, so the first positive return for $m=7$ is at seven.
 
    Under step iteration $k = 1,2,3,4,5,6,7$, each turn advances the phase offset $(8k)\bmod 7$ by $+1 \bmod 7$, sweeping through all six nonzero residues $1,\dots,6$ before realigning to $0$ only every $7$ turns at $k = 7$ (`[1, 2, 3, 4, 5, 6, 0]`, `NUM`). Within the physical **`MODEL`** layer, we interpret this algebraic absence of static fixed points (`0 / 8` on $\operatorname{Fix}(\mathcal{L}) \cap \Delta_8$ and on $\operatorname{Fix}(\mathcal{R}_3)$) combined with the `1`-slot irreducible coprime differential shift ($8 - 7 = 1$, $64 - 63 = 1$) spilling across throat `42` into nested child gears as clock-free endogenous motion.
 
@@ -148,6 +154,8 @@ Flip one deep bit: hold the visible 3-bit shell fixed at (1, 0, 1) and step alon
    \forall (c, p) \in \mathbb{B}\times\mathbb{B},\qquad \mathcal{E}(c, p) &\;=\; \neg p \;=\; 1 - p \;\neq\; p \qquad (4 / 4).
    \end{aligned} \tag{38.52.10}
    $$
+
+   The disclosed prediction branch uses [Boolean negation's no-fixed-bit law](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Bool/Basic.lean#L121).
 
    When external observers remain silent ($d = \varnothing$), the subject executes its undisturbed inclination $c \in \mathbb{B}$; whenever a prediction $p \in \mathbb{B}$ is disclosed into the subject's causal cone, **for this counter-predictive negation policy $\mathcal{E}$**, $\mathcal{E}(c, p) = \neg p \neq p$ holds across **all `4 / 4` Boolean pairs** $(c, p) \in \mathbb{B}^2$ (`NUM`). Stated with exact scope: a cooperative policy returning $p$ would agree with $p$, whereas **the physical realizability of $\mathcal{E}$ inside the subject's causal cone rules out any single internal predictor whose forecast is disclosed into the agent's causal cone achieving universal accuracy across all deterministic agents**! This minimal `1-bit` diagonalization connects distinctly to Turing's halting diagonalization [Turing 1936], Popper's classical predictor self-interference [Popper 1950], MacKay's agent-relativity of disclosed predictions [MacKay 1960, 1967], Wolpert's physical inference-device impossibility results [Wolpert 2008], and Lloyd's real-time unpredictability of self-referential physical decision-makers [Lloyd 2012].
 
