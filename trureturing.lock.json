@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d7fb41f6cbca595bfff326b8b3c930c78e17e29b",
-  "pinned_at": "2026-12-23T09:30:50Z",
+  "commit": "361730882d38824fa9424fe36782f51ef2f734e3",
+  "pinned_at": "2026-12-23T10:21:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12033,6 +12033,19 @@
       "statement_id": "sha256:b55f21524da766a23f92398fe6a823d75c1b73ea6195926e9e1505970b2b1d53",
       "line": 124,
       "signature": "theorem descends_iff_zero_or_invertible_copy [Finite I] (hm : 2 ≤ m) (T : (I → Block[m]) →ₗ[ZMod 2] (I → Block[m])) : (∃ g : (I → Bool) → (I → Bool), occupancy ∘ T = g ∘ occupancy) ↔ ∀ j, (∀ x, T x j = 0) ∨ ∃ (i : I) (L : Block[m] ≃ₗ[ZMod 2] Block[m]), ∀ x, T x j = L (x i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/FullBlockOccupancyDescent.descends_iff_avoids_target_or_invertible_copy": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/FullBlockOccupancyDescent",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.FullBlockOccupancyDescent.descends_iff_avoids_target_or_invertible_copy",
+      "kind": "theorem",
+      "statement_id": "sha256:56b0cc36b8ffe4d925f4aa0cf869e06cfa83dc028ce0ab8bde4e5c1fc22e43f5",
+      "line": 97,
+      "signature": "theorem descends_iff_avoids_target_or_invertible_copy [Finite I] (hm : 2 ≤ m) (a : Block[m]) (ha : a ≠ 0) (T : (I → Block[m]) →ₗ[ZMod 2] (I → Block[m])) : (∃ g : (I → Bool) → (I → Bool), targetOccupancy a ∘ T = g ∘ targetOccupancy a) ↔ ∀ j, (∀ x, T x j ≠ a) ∨ ∃ (i : I) (L : Block[m] ≃ₗ[ZMod 2] Block[m]), L a = a ∧ ∀ x, T x j = L (x i)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
