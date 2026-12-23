@@ -26,6 +26,8 @@ $$
 \end{aligned} \tag{38.52.1}
 $$
 
+The two pair encodings use different digit orders. The radix-two interleaved case of the [paired-address formulas](lean:D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas) gives $\iota_6$. Treating each inner and outer word as three radix-four digits, the block form puts the inner word in the low bits and gives $\iota_{12}$.
+
 Inside $\mathbb{B}^6$, setting $\mathbf{p} = \mathbf{n}$ ($p_i = n_i \implies q_i = 3p_i \in \{0,3\}$ on all three axes) isolates `8` frozen static snapshots $\Delta_8$, leaving `56` active jump arrows where at least one axis bit flips; in particular, wormhole focus $w = 42 = 101010_2$ is the full-axis corner jump $(0,0,0) \to (1,1,1)$ (`NUM`):
 
 $$

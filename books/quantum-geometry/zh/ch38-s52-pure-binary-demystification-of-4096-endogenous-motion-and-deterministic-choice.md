@@ -26,6 +26,8 @@ $$
 \end{aligned} \tag{38.52.1}
 $$
 
+这里用了两种位序。[配对地址公式](lean:D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas) 的基数 2 逐轴交错形式给出 $\iota_6$。把内层与外层各视为三个四进制数字，再按内层低位、外层高位分块，基数 4 的分块形式给出 $\iota_{12}$。
+
 在 `6-bit` 空间中，$\mathbf{p} = \mathbf{n}$（三轴全部原地不动 $p_i = n_i \implies q_i = 3p_i \in \{0,3\}$）精确筛出 `8` 个冻结静态快照 $\Delta_8$，余下 `56` 个状态全为至少一轴翻转的主动跃迁箭头；特别地，虫洞焦点 $w = 42 = 101010_2$ 恰是三轴全开的跨角跃迁 $(0,0,0) \to (1,1,1)$（`NUM`）：
 
 $$

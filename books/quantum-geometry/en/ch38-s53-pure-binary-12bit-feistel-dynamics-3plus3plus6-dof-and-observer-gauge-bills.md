@@ -19,6 +19,8 @@ $$
 \end{aligned} \tag{38.53.1}
 $$
 
+The radix-two block case of the [paired-address formulas](lean:D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas) gives the low six bits $p_3 + 8n_3$. The past and current frames now occupy separate three-bit blocks. The high six bits still store $u_6$.
+
 Why does a direct state-overwriting first-order update—replacing input bits in place without retaining an invertible partner register—become many-to-one and irreversible when it applies universal NAND logic (since output `1` alone cannot recover whether the overwritten input was `00`, `01`, or `10`), whereas fundamental microphysics demands lossless time reversibility? The resolution is the pure-binary synthesis of **second-order leapfrog integration (Verlet leapfrog)** and **Feistel reversible round structures** (resonating directly with the second-order field closure of [§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md)): instead of overwriting $n_3$ directly with a gate output, $u_6$ acts on current coordinates $(n_0,n_1,n_2)$ as a **four-mode `2-bit` self-loaded Boolean force operator** $\mathbf{F}_3(n_3, u_6)$ whose output XOR-flips the historical register $p_3$! On each axis $k \in \{0,1,2\}$ ($X,Y,Z$, with cyclic orthogonal neighbors $n_{(k+1)\bmod 3}$ and $n_{(k+2)\bmod 3}$), the `2-bit` code $m_k \in \{0,1,2,3\}$ spans four elementary physical-logical force modes (`NUM` + `MODEL`):
 
 $$
