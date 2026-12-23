@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e78d18abeb42afef1730f0297e7b085a430fff39",
-  "pinned_at": "2026-12-23T20:10:14Z",
+  "commit": "63feb089493ae2e60635b14e35848a9fec338999",
+  "pinned_at": "2026-12-23T22:40:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11231,7 +11231,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.complementary_iff_origin",
       "kind": "theorem",
-      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "statement_id": "sha256:30538ba8dcc5821b8820c1c9b767f6c3059f3f7f96a2806b2279484b883cab5a",
       "line": 437,
       "signature": "theorem complementary_iff_origin (left right : Fin d → ℕ) (D : ℕ) : Complementary left right D ↔ (0 : Axis left right → ℝ) ∈ convexHull ℝ (feasibleVectors left right D)",
       "axioms": [
@@ -11244,7 +11244,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.optimal_fill_rate",
       "kind": "theorem",
-      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "statement_id": "sha256:30538ba8dcc5821b8820c1c9b767f6c3059f3f7f96a2806b2279484b883cab5a",
       "line": 515,
       "signature": "theorem optimal_fill_rate (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ y ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm y) ∧ (Complementary left right D ↔ l1Norm v = 0) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ (∀ m, AttainableBy left right w D m → N w ≤ m) ∧ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)-l1Norm v/2 ≤ (N w : ℝ) ∧ (N w : ℝ) ≤ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)+ ((bilateralA",
       "axioms": [
@@ -11292,6 +11292,32 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.effective_optimal_fill_period": {
+      "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.effective_optimal_fill_period",
+      "kind": "theorem",
+      "statement_id": "sha256:63c5c3b95c5d85522ecedfd6414d541972702ab815b7c1b59982605eb7f74d53",
+      "line": 660,
+      "signature": "theorem effective_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe": {
+      "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:63c5c3b95c5d85522ecedfd6414d541972702ab815b7c1b59982605eb7f74d53",
+      "line": 698,
+      "signature": "theorem optimal_fill_period_of_even_optimal_probe (left right : Fin d → ℕ) (D p : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) (hp : 0 < p) (hpe : Even p) (x : Option (Axis left right) → ℝ) (hx : x ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card)) (hxmax : ∀ y ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card), y none ≤ x none) (hcert : ∀ i : Axis left right, ∃ z : ℤ, (p : ℝ)*x (some i) = 2*(z : ℝ)) : le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FamilyFillParity.family_exact_tick": {
       "module": "D5/S3/Combinatorics/Polycubes/FamilyFillParity",
       "name": "D5.S3.Combinatorics.Polycubes.FamilyFillParity.family_exact_tick",
@@ -11309,8 +11335,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/FillTimePeriodicity",
       "name": "D5.S3.Combinatorics.Polycubes.FillTimePeriodicity.eventual_optimal_fill_period",
       "kind": "theorem",
-      "statement_id": "sha256:a049847f26169fab80716422e231f144a97c3fe18f10e6ec4c57371390383bb2",
-      "line": 615,
+      "statement_id": "sha256:578bd063dbf375802cf30522f05587c9e7be97c447a109431c32f4b2a080e652",
+      "line": 761,
       "signature": "theorem eventual_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ u ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm u) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ ∀ n, AttainableBy left right w D n → N w ≤ n) ∧ ∃ q : ℕ, 0 < q ∧ Even q ∧ (∀ w, 0 < w → (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(bilateralAxes left right).card/2+l1Norm v/2) ≤ (N (w+q) : ℝ)) ∧ ∃ K : ℕ, ∀ w ≥ K, (N (w+q) : ℝ) = (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(",
       "axioms": [
         "Classical.choice",
