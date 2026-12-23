@@ -88,6 +88,14 @@
    - **相反历史路径 $B \to A$**：累积过去算子翻转为 $\mathbf{h}_{BA} = \mathbf{e}_B \cdot \mathbf{e}_A = \mathbf{(1, 1, 1, -1)}$（叉积第四分量正负倒置）。
    定义正交未来准入超平面 $\mathcal{F}(\mathbf{h}) := \{\mathbf{q} \in \mathbb{Z}^4 \mid \langle\mathbf{h}, \mathbf{q}\rangle = 0\}$，考察未来候选跃迁态 $\mathbf{q}_{\mathrm{cand}} = (0, 0, -1, +1)$：在历史 $A \to B$ 下 $\langle\mathbf{h}_{AB}, \mathbf{q}_{\mathrm{cand}}\rangle = 0 + 0 - 1 + 1 = \mathbf{0}$（**准入未来量子锥**），而在经历完全相同两要素但顺序相反的历史 $B \to A$ 下 $\langle\mathbf{h}_{BA}, \mathbf{q}_{\mathrm{cand}}\rangle = 0 + 0 - 1 - 1 = \mathbf{-2} \neq 0$（**被过去定义切刀严格排除**）！
 
+   次序何时真能改变未来？写 $\mathbf{a} = \alpha + \mathbf{u}$、$\mathbf{b} = \beta + \mathbf{v}$，$\mathbf{u}, \mathbf{v}$ 为纯虚部，则 $\mathbf{ab} = \mathbf{c} + \mathbf{w}$、$\mathbf{ba} = \mathbf{c} - \mathbf{w}$，其中 $\mathbf{w} = \mathbf{u}\times\mathbf{v}$，$\mathbf{c} = (\alpha\beta - \mathbf{u}\cdot\mathbf{v}) + \alpha\mathbf{v} + \beta\mathbf{u}$ 与 $\mathbf{w}$ 正交。由范数相乘得（`手工推导`）
+
+   $$
+   \langle\mathbf{ab}, \mathbf{ba}\rangle = \lvert\mathbf{a}\rvert^2\lvert\mathbf{b}\rvert^2 - 2\lvert\mathbf{u}\times\mathbf{v}\rvert^2 .
+   $$
+
+   两个积等长，所以 $\mathbf{a}, \mathbf{b}$ 非零时，$\mathcal{F}(\mathbf{ab}) = \mathcal{F}(\mathbf{ba})$ 当且仅当 $\mathbf{ab} = \pm\mathbf{ba}$（非零整向量 $\mathbf{h}$ 的 $\mathcal{F}(\mathbf{h})$ 含全部 $h_i\mathbf{e}_j - h_j\mathbf{e}_i$，它们张成 $\mathbf{h}^\perp$，故 $\mathcal{F}(\mathbf{h})$ 决定 $\mathbf{h}$ 所在直线）。取正号即 $\mathbf{w} = 0$，两者交换。取负号即 $\mathbf{c} = 0$：若 $\alpha \neq 0$，则 $\mathbf{v} = -(\beta/\alpha)\mathbf{u}$，代入实部得 $\beta(\alpha^2 + \lvert\mathbf{u}\rvert^2) = 0$，从而 $\beta = 0$、$\mathbf{v} = 0$，与 $\mathbf{b} \neq 0$ 矛盾。同理 $\beta = 0$，于是两者同为纯虚元且 $\mathbf{u}\cdot\mathbf{v} = 0$。两个准入法向的夹角满足 $\cos\theta = 1 - 2\lvert\mathbf{u}\times\mathbf{v}\rvert^2/(\lvert\mathbf{a}\rvert^2\lvert\mathbf{b}\rvert^2)$。本例 $\cos\theta = \tfrac12$，调换历史次序使准入法向转过 $60^\circ$。
+
 ::: {.viz src="past-definition-future-quantum-hourglass-sandbox" preset="nonabelian-history-order-cone-tilt" height="500"}
 非阿贝尔过去词序 $A \to B$ 对比 $B \to A$ 倾转未来量子准入锥（`OMEGA//PAST-FUTURE` · `nonabelian-history-order-cone-tilt`，`MODEL` 表征）：整四元数历史积 $\mathbf{h}_{AB} = (1, 1, 1, +1)$ 与 $\mathbf{h}_{BA} = (1, 1, 1, -1)$ 因叉积第四分量反号而翻转未来准入超平面 $\langle\mathbf{h}, \mathbf{q}\rangle = 0$，使候选未来态 $\mathbf{q}_{\mathrm{cand}} = (0, 0, -1, +1)$ 在 $A \to B$ 下青色零内积准入（$0$），在 $B \to A$ 下品红非零残差阻断（$-2$）。
 :::
@@ -146,7 +154,7 @@ $L_{\max} = 3$ 克莱因穿喉引理封装与 `8 → 64` 未来重开（`OMEGA//
 
 1. **布尔状态环理想细化链与诺特稳定化 $(R_{64}, \{\mathcal{I}_\tau\})$**：在有限诺特布尔环 $R_{64} = \mathbb{F}_2^{\Omega_{64}}$ 上，历史约束序列生成理想升链 $(0) = \mathcal{I}_0 \subseteq \mathcal{I}_1 \subseteq \dots \subseteq \mathcal{I}_\tau$、同余关系式（38.23.1）$f \sim_\tau g \iff f - g \in \mathcal{I}_\tau$ 与递减未来存活纤维 $U_\tau = \{\omega \in \Omega_{64} \mid \forall p \in \mathcal{I}_\tau,\; p(\omega)=0\}$；每条升链必存在最小有限稳定化步 $\tau_* \in \mathbb{N}$ 使 $\mathcal{I}_\tau = \mathcal{I}_{\tau_*}\;(\forall \tau \ge \tau_*)$，且严格扩张跃迁次数满足 $\lvert\{\tau \in \mathbb{N} \mid \mathcal{I}_\tau \subsetneq \mathcal{I}_{\tau+1}\}\rvert \le 64$（相容仿射比特理想链至多 $6$ 次严格跃迁）；
 2. **过去—未来乘性容量守恒 $\mathcal{C}_{64}$**：在 $k \in \{0, \dots, 6\}$ 条独立相容仿射比特定义下，历史商类数与未来存活态数严格满足式（38.23.2）$2^k \times 2^{6-k} \equiv 64$（$k + (6-k) \equiv 6\;\text{bits}$）；
-3. **非阿贝尔历史词序锥偏转器 $\mathcal{Q}_{\mathbb{H}}$**：整四元数事件乘积 $\mathbf{h}_{AB} = \mathbf{e}_A\mathbf{e}_B \neq \mathbf{e}_B\mathbf{e}_A = \mathbf{h}_{BA}$ 通过正交准入核 $\langle\mathbf{h}, \mathbf{q}\rangle = 0$ 区分相反历史词序下的未来可达态；
+3. **非阿贝尔历史词序锥偏转器 $\mathcal{Q}_{\mathbb{H}}$**：整四元数事件乘积 $\mathbf{h}_{AB} = \mathbf{e}_A\mathbf{e}_B$ 与 $\mathbf{h}_{BA} = \mathbf{e}_B\mathbf{e}_A$ 当且仅当 $\mathbf{h}_{AB} \neq \pm\mathbf{h}_{BA}$ 时，通过正交准入核 $\langle\mathbf{h}, \mathbf{q}\rangle = 0$ 区分相反历史词序下的未来可达态（即两事件既不交换，也不同为彼此正交的纯虚元；$i, j$ 虽不交换，$ij = -ji$ 却给出同一超平面）；
 4. **过去定义负载—未来量子纯度恒一账本 $\mathcal{L}_{\mathrm{GR/QM}}$**：对任意逐点 $\boldsymbol{\psi} \in \mathbb{Q}^8 \setminus \{\mathbf{0}\}$ 与 $\eta_\tau \in \mathbb{Q}\cap[0,1]$，$\mathcal{S}_{\mathrm{Past}}(\boldsymbol{\psi},\eta_\tau) + \mathcal{P}_{\mathrm{Future}}(\boldsymbol{\psi},\eta_\tau) \equiv 1$（对固定振幅矢量 $\boldsymbol{\psi}$ 沿单调轨迹 $0 \le \eta_0 \le \eta_1 \le \dots \le 1$ 负载单调不减；在等幅态 $D_4/N^4 = \frac{1}{8}$ 下化为式（38.23.3）$\frac{7}{8}\eta_\tau(2-\eta_\tau) + [1 - \frac{7}{8}\eta_\tau(2-\eta_\tau)] \equiv 1$）；
 5. **穿喉引理封装与双端目标理想和 $\mathcal{T}_{\mathrm{throat/goal}}$**：在单帧秩 $k = 3$ 且满足**等幅八卦限态（$\lvert\psi_i\rvert = c > 0$）配完全捏合（$\eta_\tau = 1$）**独立 `MODEL` 触发假设（此时 $\mathcal{P}_{\mathrm{Future}} = \frac{1}{8}$）下，封装 `3-bit` 余核标签并重置子视界 `64` 态；给定未来目标理想 $\mathcal{I}_{\mathrm{Goal}}$ 时由理想和 $\mathcal{I}_{\mathrm{Past}} + \mathcal{I}_{\mathrm{Goal}}$ 取存活交集 $U_{\mathrm{Past}} \cap U_{\mathrm{Goal}}$。
 :::

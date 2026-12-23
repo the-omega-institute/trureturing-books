@@ -200,6 +200,26 @@ We verify all five finite arithmetic witnesses of $\mathfrak{C}_{2^3 \subset 4^3
 | **5. `u64` `[q₃\|d₃]` bitmask** | `(s & 0x38) == 0` and `Q10_COS_MASK` | `(w_core & Q10) = 0x0` (all-10 classical) | `(w_ddq & Q10) = 0x8` (flags `s₉ = 13`) | `Q10 \| D10 = 0x0FFFFFFFFFFFFFFF` splits $60$ bits |
 :::
 
+**How round can the four shells of one cell be?** This much can be computed exactly on a single cell (`manual derivation`). Give each point of the shells $S_0, S_1, S_2, S_3$ the weight $1971:297:27:1$, from the central core to the corners. The moment tensors $\sum_{\mathbf{x}} w(\mathbf{x})\,\mathbf{x}^{\otimes n}$ of orders $4$ and $6$ are then invariant under every spatial rotation, and these weights are unique up to a common factor. Odd moments vanish by central symmetry, and the second moment is isotropic by cubic symmetry alone. A rotation-invariant form of degree $2m$ is constant on spheres, so it is a multiple of $\lVert\mathbf{k}\rVert^{2m}$. Comparing coefficients, order $4$ requires $\langle x^4\rangle = 3\langle x^2y^2\rangle$, and order $6$ requires $\langle x^6\rangle = 5\langle x^4y^2\rangle$ and $\langle x^4y^2\rangle = 3\langle x^2y^2z^2\rangle$. If each point of $S_k$ has weight $w_k$, summing over the $64$ points turns these conditions into
+
+$$
+\begin{aligned}
+-w_0+13w_1-67w_2-81w_3&=0,\\
+-w_0+69w_1-659w_2-729w_3&=0,\\
+-w_0+5w_1+45w_2-729w_3&=0 .
+\end{aligned}
+$$
+
+Subtracting the first equation from the other two gives $7w_1=74w_2+81w_3$ and $w_1=14w_2-81w_3$, so $w_2=27w_3$, $w_1=297w_3$ and $w_0=1971w_3$. Uniform weights already fail the first equation. With these weights the eighth moment is no longer isotropic, because $\langle x^8\rangle - 7\langle x^6y^2\rangle = -5308416\,w_3$. Hence no nonzero weights make orders $4$, $6$ and $8$ isotropic together. Order $8$ by itself can be isotropic: the weights $(6561, 0, 0, -1)$, for example, make the eighth moment vanish.
+
+With $\pm3$ replaced by $\pm r$ ($r>0$, $r\neq1$), the same calculation gives the unique weight direction
+
+$$
+\bigl(r^4(3r^6-21r^4+11r^2-1),\ 2r^4(5r^2-1),\ 2r^4(r^2-5),\ r^6-11r^4+21r^2-3\bigr).
+$$
+
+It can be scaled to strictly positive weights if and only if $r>r_*$ or $r<1/r_*$, where $r_*\approx2.93227$ is the largest root of $r^6-11r^4+21r^2-3$. For $r>1$ the second component is always positive, and among the other three the last has the highest threshold for positivity. For $r<1$, dividing the coordinates by $r$ reverses the shell order and reduces to the previous case. The value $r=3$ of this section lies just above the threshold. Choosing weights on a multispeed point set for high-order isotropy is standard in the lattice Boltzmann method ([Shan, Yuan and Chen 2006](https://doi.org/10.1017/S0022112005008153), *J. Fluid Mech.* **550**, 413–441; Literature result, not formalized in this book). This concerns spatial rotations of one cell only; it says nothing about the coarse-graining limit, Lorentz covariance or gauge dynamics.
+
 ::: {.problem #prob-ch38-multiscale-vacuum-energy-and-continuum-renormalization title="Quantitative Renormalization Bridge From Multiscale (7/8)^L Sub-Horizon Quantum Reserves to Measured Vacuum Energy Density / Cosmological Constant and the Continuum Lorentz Limit (Open Problem)"}
 Our self-similar $2^3 \subset 4^3$ hypercube model $\mathfrak{C}_{2^3 \subset 4^3}$ (`MODEL`) points honestly toward two unresolved foundational physics challenges (`OPEN`; compare [@prob-ch34-past-hypothesis-and-cosmological-constant], [@prob-ch34-gravity-dynamics-and-coupling], and [@prob-appendix-d-time-horizon]):
 
