@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "74e5c84c5ff8aa145d2941628b65fca0affa626a",
-  "pinned_at": "2026-12-23T03:15:53Z",
+  "commit": "f2d05b580b21c53c11774743bdecb37aaaa60d63",
+  "pinned_at": "2026-12-23T05:58:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32336,11 +32336,24 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/DenseRealExtension.rational_rotation_affine_generates_dense": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/DenseRealExtension",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_rotation_affine_generates_dense",
+      "kind": "theorem",
+      "statement_id": "sha256:04361034bc4fa7e0dd6ddaa0164f87fdcfdb8854a54fda994d1fb25349a3e25a",
+      "line": 987,
+      "signature": "theorem rational_rotation_affine_generates_dense : (∃ R : Matrix.specialOrthogonalGroup Cell ℚ, DenseAffineExtension R) ∧ ¬ DenseAffineExtension 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension.rational_quarter_turn_extension": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
       "kind": "theorem",
-      "statement_id": "sha256:b1c9400c9b84342fe1a9dd0b76eaf8eee27082ecd24c2a5fcb3eb7b84892bdaa",
+      "statement_id": "sha256:2a8d5c860eb8d29cc7fc3853bb266384c123697f409c86003c8d114a158e10e1",
       "line": 357,
       "signature": "theorem rational_quarter_turn_extension (h : Cell) (hh : FullSupport h) : Algebra.adjoin ℚ forwardGenerators ≠ ⊤ ∧ ∃ R : CellMatrix, Rᵀ * R = 1 ∧ R.det = 1 ∧ walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h ∧ Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤",
       "axioms": [
