@@ -171,9 +171,33 @@ $$
 
 [独立反射源块定理](lean:D5/S3/Combinatorics/Polycubes/CooperativeFillTime.reflected_fill_iff)给出指定粗位移幅值 $a_j\ge 0$ 且遍历独立正负号时的精确满铺时间。若目标沿第 $j$ 根轴两侧都至少有 $a_j$ 块空间，令 $A=\sum_j a_j$，$r$ 为正幅值个数，则 $F=bA-r\lfloor b/2\rfloor$。每个目标格在各活跃轴上可分别选择符号以节省 $\max(t_j,b-1-t_j)$ 拍，此节省量在坐标上的最小值为 $\lfloor b/2\rfloor$。[尖锐性定理](lean:D5/S3/Combinatorics/Polycubes/CooperativeFillTime.actual_sharp)适用于正维数 $d\ge 1$。当 $D>0$ 时令 $r=\min(d,D)$，将幅值 $D-r+1$ 分配至第一根轴，其后 $r-1$ 根轴的幅值均为一，其余为零。当 $D=0$ 时幅值全零。若各轴两侧空间均容得下其所分配的幅值，则该构造取得 $F=bD-r\lfloor b/2\rfloor$。例如 $3\times3$ 网格的四角源块幅值为 $(1,1)$，满铺时间 $F=2b-2\lfloor b/2\rfloor$，即偶数块边长时为 $b$，奇数时为 $b+1$。
 
-外角处 $k=0$，任意维数均有 $F=bD$，由此恢复非空源集的每轴两块情形。普适尖锐界的取等构造要求足够的双侧空间，任意不对称边界余量下的精确最优值在此仍未确定。墙掩码与包含部分占据源块的初态超出本定理假设。距离变换是已有的标准方法（Meijster、Roerdink 与 Hesselink，[《A General Algorithm for Computing Distance Transforms in Linear Time》](https://doi.org/10.1007/0-306-47025-X_36)，§§1、3）；上述不等式与取等结论针对本书指定更新下的协同整块满铺。
+外角处 $k=0$，任意维数均有 $F=bD$，由此恢复非空源集的每轴两块情形。墙掩码与包含部分占据源块的初态超出本定理假设。距离变换是已有的标准方法（Meijster、Roerdink 与 Hesselink，[《A General Algorithm for Computing Distance Transforms in Linear Time》](https://doi.org/10.1007/0-306-47025-X_36)，§§1、3）；上述不等式与取等结论针对本书指定更新下的协同整块满铺。
 
 ---
+
+不对称边界下的精确容量取决于块边长的奇偶性。在同一无墙矩形网格中，令 $L_i,R_i$ 为第 $i$ 根轴上目标两侧的可用块数，定义
+
+$$
+c_i=\begin{cases}
+\min(L_i,R_i),& L_i>0,\ R_i>0,\\
+\max(L_i,R_i),&\text{其他情况},
+\end{cases}
+\qquad C=\sum_i c_i.
+$$
+
+::: {.theorem #thm-ch38-cooperative-fill-capacity lean="D5/S3/Combinatorics/Polycubes/BoundaryCapacity.capacity_criterion" title="偶数边长满铺下界取等的精确容量"}
+对任意正偶数块边长 $b$，存在最近粗粒距离为 $D$ 且取得 $F=bD-\min(k,D)(b/2)$ 的整块源族，当且仅当 $D\le C$。对任意正边长，包括奇数边长，$D\le C$ 都足以取得 $F=bD-\min(k,D)\lfloor b/2\rfloor$。
+:::
+
+::: {.proof}
+当 $D\le C$ 时，可把 $D$ 个整数单位分配到各轴，且不超过各轴容量 $c_i$。若 $D\le k$，在 $D$ 根双侧轴上各分配一个单位。若 $D>k$，先在所有双侧轴上各分配一个单位，再把剩余 $D-k$ 个单位分配至剩余容量。在双侧轴上独立反射所选幅值，在单侧轴上固定为可用方向。所得源集最近距离恰为 $D$，每个目标体素都可选择在各活跃双侧轴上至少节省 $\lfloor b/2\rfloor$ 拍的反射源块，其他轴可能另有节省。
+
+当 $b=2h$ 时，为证必要性，在单侧轴取外端点，在双侧轴根据较小的边界余量选取中间坐标 $h$ 或 $h-1$。若 $D\le k$，则 $D\le k\le C$。若 $D>k$，在下界时刻触及此探点要求存在距离恰为 $D$ 的源块，且每根双侧轴都节省 $h$ 拍。这迫使该轴的源位移符号朝向余量较小的一侧。因此各轴位移幅值不超过 $c_i$，其和 $D$ 不超过 $C$。
+
+完整证明由 Lean 内核检查。
+:::
+
+[奇数边长反例](lean:D5/S3/Combinatorics/Polycubes/BoundaryCapacity.odd_counterexample)取平移后的矩形粗网格 $[-1,2]^2$，块边长三，目标块位于原点，源块为 $(2,-1)$ 与 $(-1,2)$。此时 $D=3$，$k=C=2$，目标坐标 $(x,y)\in\{0,1,2\}^2$ 到两个源块的距离为 $7-x+y$ 与 $7+x-y$，较小距离在对角线上取得最大值 $7$。故虽 $D>C$，仍取得 $F=7=bD-k\lfloor b/2\rfloor$。任意边长在不能达到满铺下界时的精确最优值，以及完整的奇数边长容量判据，仍是独立问题。
 
 ## 38.48.3 分形粗糙度综合征 $\Sigma_{\mathrm{rough}}$、四层按需聚焦级联（`4` 焦点字对比 `16³ / 64` 字预展开剖分与 `32³ / 512` 字 `L0` 细网格）与“抽象的几何化” {#sec-ch38-48-3}
 
