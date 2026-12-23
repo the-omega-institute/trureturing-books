@@ -496,6 +496,30 @@ Use the same symmetric cap $f(x)=g(\min(|x+1|,|x|))$. At the actual cutoffs $-1+
 
 [Dyadic Hölder profile and primitive estimate in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/DyadicHolderCurvaturePulseProfile.dyadic_holder_curvature_pulse_profile)
 
+### Independent powers at the two incoming cutoffs
+
+Suppose $P'=g$ on a right-hand interval and $g$ has a uniform pairwise $\alpha$-Hölder bound there. For $\alpha>0$ and $p\ge1+\alpha$, set $\beta=(p-1)/\alpha$ and $q=p-1+\beta$. If $P(t)=ct^p+o(t^q)$ as $t\downarrow0$, then $g(t)/t^{p-1}\to pc$. The coefficient $c$ and the profile may have either sign. Use a forward window of length $h=\eta t^\beta$. The Hölder contribution divided by $t^{p-1}$ is at most a constant times $\eta^\alpha$. For fixed $\eta$ the primitive remainder contributes $o(1)$ because $ht^{p-1}=\eta t^q$ and $1\le(t+h)/t\le1+\eta$ for $t\le1$. The normalized secant of $ct^p$ approaches $pc$ uniformly as $\eta\downarrow0$, by continuity of the power at $1$. At $p=1+\alpha$, $q=p$, so the leading primitive asymptotic suffices.
+
+[Power density recovery in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.density_rate_of_holder_power_primitive)
+
+For the quadratic envelope on $[-1,1]$, fix $r\in(-1,1)$ and use $B=C((r,1])$ and $b=1-r$. Let the cap have density $\max(f,0)$, continuous on the carrier. Define $P_i(t)=\int_0^t g_i(y)\,dy$ for $g_L(t)=f(-1+t)$ and $g_R(t)=f(r+t)$. Apply the density estimate to these two primitives, each with its own Hölder exponent $\alpha_i>0$, power $p_i\ge1+\alpha_i$, and coefficient $c_i>0$. Both pairwise Hölder bounds hold on a common closed right-hand interval within the carrier. The recovered coefficients $p_i c_i$ are positive, so taking the positive part preserves both profiles near their incoming endpoints. Put $p=\max(p_L,p_R)$ and $\sigma=\sum_{i:\,p_i=p}c_i^{-1/p_i}$. For the same cap and budget, the envelope is $C^2$ at $b$, with $H''(b)=B/2$. Both ordinary derivatives exist at $b-s$ for every sufficiently small $s>0$, and
+$$
+\frac{H''(b-s)-B/2}{s^{p-1}}\longrightarrow (r+1)p\,\sigma^{-p}.
+$$
+If the powers differ, only the side with the larger power contributes to $\sigma$. If they agree, both coefficients contribute.
+
+[Fixed-budget power curvature in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.quadratic_cutoff_power_curvature_of_holder_primitive_remainders)
+
+For example, take $r=0$ and $f(x)=\min(|x+1|,|x|^2)$. The left incoming profile is $t$ near its endpoint and the right one is $t^2$. Their primitives are $t^2/2$ and $t^3/3$. Take $(\alpha_L,\alpha_R)=(1,1/2)$. The right power $p_R=3$ determines the scale and $3((1/3)^{-1/3})^{-3}=1$ is the normalized curvature limit.
+
+For $0<\alpha\le1$, $c>0$ and $p>1+\alpha$, the corresponding density implication fails with an $O(t^q)$ remainder. On $[0,T]$ with $0<T\le1$, take centers $a_n=T2^{-n}$ for $n\ge1$, half-widths $w_n=a_n^\beta/8$, and add nonnegative tents of height $a_n^{p-1}$ to $pc t^{p-1}$. The baseline is Hölder since $t^{p-1}=(t^\alpha)^\beta$, $t^\alpha$ is $\alpha$-Hölder and the outer power with $\beta>1$ is Lipschitz on a bounded nonnegative interval. Each tent satisfies a uniform pairwise Hölder estimate since $a_n^{p-1}/w_n^\alpha=8^\alpha$. Their supremum preserves the bound and disjointness makes the supremum agree pointwise with their sum. A contributing tent has $a_n\le8t/7$ and total mass $a_n^q/8$, so the geometric tail bounds the primitive error by $O(t^q)$. Since $q>p$, the leading primitive coefficient remains $c$. The normalized density is $pc+1$ at the centers and $pc$ at the gap points $3a_n/4$. This construction is a written argument for the density boundary.
+
+[Critical big-O density construction in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.power_primitive_sharpness)
+
+The construction also gives a fixed-budget curvature counterexample. Put $f(x)=g(\min(|x+1|,|x|))$ and use $r=0$. At $s=2t$, the actual cutoffs are $-1+t$ and $t$. Their densities agree, and $H''(1-2t)-B/2=g(t)/2$ for all sufficiently small $t>0$. The normalized curvature $(H''(1-s)-B/2)/s^{p-1}$ tends to $2^{-p}(pc+1)$ along the center sequence and to $2^{-p}pc$ along the gap sequence. Both incoming primitives retain their leading coefficient and critical big-O error. The envelope is $C^2$ at the anchor, with $H''(1)=B/2$, and its first and second ordinary derivatives exist at the corresponding nearby slopes $1-s$. This example includes $\alpha=1$ when $p>2$.
+
+[Fixed-budget curvature nonconvergence at the critical big-O scale in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.quadratic_cutoff_power_bigO_nonconvergence)
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use

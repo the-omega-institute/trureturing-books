@@ -496,6 +496,30 @@ $$
 
 [二进 Hölder 剖面与原函数估计的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/DyadicHolderCurvaturePulseProfile.dyadic_holder_curvature_pulse_profile)
 
+### 两个入端可取不同幂次
+
+设 $P'=g$ 成立于右侧区间，且 $g$ 在该区间满足统一的两点 $\alpha$-Hölder 界。对 $\alpha>0$ 与 $p\ge1+\alpha$，令 $\beta=(p-1)/\alpha$，$q=p-1+\beta$。若 $t\downarrow0$ 时 $P(t)=ct^p+o(t^q)$，则 $g(t)/t^{p-1}\to pc$。系数 $c$ 和剖面都允许取负。取长度为 $h=\eta t^\beta$ 的前向区间。Hölder 误差除以 $t^{p-1}$ 后至多为常数乘 $\eta^\alpha$。固定 $\eta$ 时，由于 $ht^{p-1}=\eta t^q$，且 $t\le1$ 时有 $1\le(t+h)/t\le1+\eta$，归一化后的原函数余量趋于零。由幂函数在 $1$ 处的连续性，$ct^p$ 的归一化割线斜率在 $\eta\downarrow0$ 时一致趋向 $pc$。当 $p=1+\alpha$ 时，$q=p$，只需原函数的首项渐近式。
+
+[幂次密度恢复的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.density_rate_of_holder_power_primitive)
+
+对 $[-1,1]$ 上的二次包络，固定 $r\in(-1,1)$，取 $B=C((r,1])$，$b=1-r$。容量的密度为 $\max(f,0)$，并在载体上连续。令 $g_L(t)=f(-1+t)$，$g_R(t)=f(r+t)$，并取 $P_i(t)=\int_0^t g_i(y)\,dy$。分别对两个原函数应用上述密度估计，允许两端各取 Hölder 指数 $\alpha_i>0$、幂次 $p_i\ge1+\alpha_i$ 和系数 $c_i>0$。两点 Hölder 界均成立于载体内同一个闭右侧区间。恢复出的系数 $p_i c_i$ 为正，因此取正部不改变入端附近的两个剖面。令 $p=\max(p_L,p_R)$，$\sigma=\sum_{i:\,p_i=p}c_i^{-1/p_i}$。在同一容量和固定预算下，包络在 $b$ 处为 $C^2$，且 $H''(b)=B/2$。对每个充分小的 $s>0$，两阶常规导数都存在于 $b-s$，并且
+$$
+\frac{H''(b-s)-B/2}{s^{p-1}}\longrightarrow (r+1)p\,\sigma^{-p}.
+$$
+两端幂次不同时，只有较大幂次所在一端对 $\sigma$ 有贡献。幂次相同时，两端系数都参与。
+
+[固定预算下幂次曲率的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.quadratic_cutoff_power_curvature_of_holder_primitive_remainders)
+
+例如，取 $r=0$ 与 $f(x)=\min(|x+1|,|x|^2)$。靠近各自入端时，左剖面为 $t$，右剖面为 $t^2$，相应的原函数分别为 $t^2/2$ 与 $t^3/3$。可取 $(\alpha_L,\alpha_R)=(1,1/2)$。右入端的幂次 $p_R=3$ 决定归一化尺度，曲率极限为 $3((1/3)^{-1/3})^{-3}=1$。
+
+对 $0<\alpha\le1$、$c>0$ 和 $p>1+\alpha$，若原函数余量放宽到 $O(t^q)$，密度结论可以失效。在 $[0,T]$ 上取中心 $a_n=T2^{-n}$，其中 $0<T\le1$、$n\ge1$， 和半宽 $w_n=a_n^\beta/8$，在基线 $pc t^{p-1}$ 上叠加高度为 $a_n^{p-1}$ 的非负三角脉冲。由于 $t^{p-1}=(t^\alpha)^\beta$，内层 $t^\alpha$ 满足 $\alpha$-Hölder 界，且 $\beta>1$ 时外层幂函数在有界非负区间上满足 Lipschitz 界，基线也满足所需的 Hölder 界。由 $a_n^{p-1}/w_n^\alpha=8^\alpha$，每个脉冲满足统一的两点 Hölder 界。取上确界仍保持这一界，而支持互不相交使上确界与逐点求和一致。对原函数积分有贡献的脉冲满足 $a_n\le8t/7$，每个脉冲的总质量是 $a_n^q/8$，故几何尾和把余量控制在 $O(t^q)$。由于 $q>p$，原函数首项系数仍为 $c$。归一化密度在中心处为 $pc+1$，在空隙点 $3a_n/4$ 处为 $pc$。这一构造给出了密度结论适用边界的书面论证。
+
+[临界大 $O$ 密度构造的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.power_primitive_sharpness)
+
+这一构造也给出固定预算曲率的反例。取 $f(x)=g(\min(|x+1|,|x|))$ 及 $r=0$。令 $s=2t$，实际截点是 $-1+t$ 与 $t$，两点的密度相同。对每个充分小的 $t>0$，有 $H''(1-2t)-B/2=g(t)/2$。归一化曲率 $(H''(1-s)-B/2)/s^{p-1}$ 沿中心序列趋于 $2^{-p}(pc+1)$，沿空隙序列趋于 $2^{-p}pc$。两端原函数仍具有相同的首项系数与临界大 $O$ 余量。包络在锚点为 $C^2$，$H''(1)=B/2$，并在相应的邻近斜率 $1-s$ 处具有一阶和二阶常规导数。当 $p>2$ 时，这一构造也适用于 $\alpha=1$。
+
+[临界大 $O$ 尺度下固定预算曲率不收敛的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.quadratic_cutoff_power_bigO_nonconvergence)
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义

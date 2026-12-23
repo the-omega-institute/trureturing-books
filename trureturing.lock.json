@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "16392fc23ffec24c4ab96598edff4ab86539450b",
-  "pinned_at": "2026-12-23T00:08:00Z",
+  "commit": "74e5c84c5ff8aa145d2941628b65fca0affa626a",
+  "pinned_at": "2026-12-23T03:15:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21626,6 +21626,58 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.density_rate_of_holder_power_primitive": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate",
+      "name": "CostTransport.CutoffEnvelope.density_rate_of_holder_power_primitive",
+      "kind": "theorem",
+      "statement_id": "sha256:29126900ecfe42c6bfdd4501530c3b556996161fe682437456e03a1a5fcd2723",
+      "line": 26,
+      "signature": "theorem density_rate_of_holder_power_primitive {P g : ℝ → ℝ} {c α δ M p : ℝ} (hpα : 1 + α ≤ p) (hα : 0 < α) (hδ : 0 < δ) (hD : ∀ t ∈ Ioo 0 δ, HasDerivAt P (g t) t) (hHolder : ∀ x ∈ Ioo 0 δ, ∀ y ∈ Ioo 0 δ, |g x - g y| ≤ M * |x - y| ^ α) (hR : (fun t : ℝ => P t - c * t ^ p) =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t ^ ((p - 1) + (p - 1) / α))) : Tendsto (fun t : ℝ => g t / t ^ (p - 1)) (𝓝[>] 0) (𝓝 (p * c))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.quadratic_cutoff_power_curvature_of_holder_primitive_remainders": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_power_curvature_of_holder_primitive_remainders",
+      "kind": "theorem",
+      "statement_id": "sha256:29126900ecfe42c6bfdd4501530c3b556996161fe682437456e03a1a5fcd2723",
+      "line": 188,
+      "signature": "theorem quadratic_cutoff_power_curvature_of_holder_primitive_remainders {f : ℝ → ℝ} (hclip : ContinuousOn (fun x => max (f x) 0) (Icc (-1 : ℝ) 1)) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r δ αL αR ML MR pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hδ : 0 < δ) (hαL : 0 < αL) (hαR : 0 < αR) (hpL : 1 + αL ≤ pL) (hpR : 1 + αR ≤ pR) (hcL : 0 < cL) (hcR : 0 < cR) (hL : ∀ x ∈ Icc 0 (min δ (1 - r)), ∀ y ∈ Icc 0 (min δ (1 - r)), |f (-1 + x) - f (-1 + y)| ≤ ML * |x - y| ^ αL) (hR : ∀ x ∈ Icc 0 (min δ (1 - r)), ∀ y ∈ Ic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.power_primitive_sharpness": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness",
+      "name": "CostTransport.CutoffEnvelope.power_primitive_sharpness",
+      "kind": "theorem",
+      "statement_id": "sha256:211009a188dd22db51d22a63db443882149084b2ffcc1e6b9b1b10152c196a8a",
+      "line": 380,
+      "signature": "theorem power_primitive_sharpness {α p c : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (hp : 1 + α < p) (hc : 0 < c) : ∃ g : ℝ → ℝ, Continuous g ∧ g 0 = 0 ∧ (∀ t > 0, 0 < g t) ∧ (∃ M : ℝ, ∀ x ∈ Icc (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1, |g x - g y| ≤ M * |x - y| ^ α) ∧ ((fun t : ℝ => (∫ x in (0 : ℝ)..t, g x) - c * t ^ p) =O[𝓝[>] (0 : ℝ)] (fun t : ℝ => t ^ ((p - 1) + (p - 1) / α))) ∧ Tendsto (fun t : ℝ => (∫ x in (0 : ℝ)..t, g x) / t ^ p) (𝓝[>] 0) (𝓝 c) ∧ ∀ a : ℝ, ¬ Tendsto (fun t : ℝ => g t / t ^ (p - 1)) (𝓝[>] 0) (𝓝 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.quadratic_cutoff_power_bigO_nonconvergence": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_power_bigO_nonconvergence",
+      "kind": "theorem",
+      "statement_id": "sha256:211009a188dd22db51d22a63db443882149084b2ffcc1e6b9b1b10152c196a8a",
+      "line": 509,
+      "signature": "theorem quadratic_cutoff_power_bigO_nonconvergence {α p c : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (hp : 1 + α < p) (hc : 0 < c) : ∃ (f : ℝ → ℝ) (hf : Continuous f), (∀ x, 0 ≤ f x) ∧ (∃ M : ℝ, (∀ x ∈ Icc 0 (1 / 2 : ℝ), ∀ y ∈ Icc 0 (1 / 2 : ℝ), |f (-1 + x) - f (-1 + y)| ≤ M * |x - y| ^ α) ∧ (∀ x ∈ Icc 0 (1 / 2 : ℝ), ∀ y ∈ Icc 0 (1 / 2 : ℝ), |f x - f y| ≤ M * |x - y| ^ α)) ∧ let q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary": {
       "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary",
       "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary",
@@ -32278,6 +32330,19 @@
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 31,
       "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension.rational_quarter_turn_extension": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
+      "kind": "theorem",
+      "statement_id": "sha256:b1c9400c9b84342fe1a9dd0b76eaf8eee27082ecd24c2a5fcb3eb7b84892bdaa",
+      "line": 357,
+      "signature": "theorem rational_quarter_turn_extension (h : Cell) (hh : FullSupport h) : Algebra.adjoin ℚ forwardGenerators ≠ ⊤ ∧ ∃ R : CellMatrix, Rᵀ * R = 1 ∧ R.det = 1 ∧ walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h ∧ Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
