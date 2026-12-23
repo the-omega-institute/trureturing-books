@@ -61,6 +61,26 @@
 有界无墙 `512` 体素逐拍传播对比 `1 : 4` 宏观重整化步进（`OMEGA//FRACTAL-CA` · `flat-512-96updates-vs-fractal-1to4-renormalization`）：左侧八枚 `4×4×4` 瓦片经内部六面光晕交换运行 `12` 拍（共 `96` 次瓦片更新），右侧单字节宏观八分体仅经 `3` 次宏更新 `0x01 → 0x17 → 0x7F → 0xFF` 即给出逐位一致的全称占据摘要（`256 / 256` 种初态对易，全满瓦片在 `(nxt ⊕ cur) = 0` 下进入休眠）（`NUM` / `MODEL`）。
 :::
 
+上述有限膨胀的对易式以各块均匀填充的状态为输入。若要求同一粗粒规则在有界八块立方体的任意二元状态上成立，可直接度量每个输出体素的观察半径。对正整数块宽 $w$，把 $\{0,\ldots,2w-1\}^3$ 划分为八块。记 $U_w$ 为各块的全满占据读出，$G$ 为自身及三个共享一个面的邻块比特的或运算。
+
+::: {.theorem #thm-ch38-wide-octant-voxel-radius lean="D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.radius_iff" title="任意块宽下全满占据粗粒更新的最小局部半径"}
+对每个正整数 $w$ 与自然数半径 $r$，存在确定性细粒更新 $T$，在任意输入上满足 $U_w\circ T=G\circ U_w$，且每个输出体素的 Manhattan 观察半径至多为 $r$，当且仅当
+
+$$
+r\ge 2w-1+\left\lfloor\frac{w}{2}\right\rfloor
+ =\left\lceil\frac{5w-3}{2}\right\rceil .
+$$
+
+:::
+
+::: {.proof}
+在低坐标目标块，令 $m=\lfloor w/2\rfloor$。中点体素 $(m,m,m)$ 与任一面邻块的体素在法向上的距离至多为 $2w-1-m$，两个切向上的距离各至多为 $m$。因此半径 $2w-1+m$ 覆盖全部四个参与块。沿坐标轴反射即得到任意目标块的覆盖。每个局部规则在有任一参与块的可见部分全亮时输出 1。若粗粒输出为零，中点在每个参与块都看到孔位，因此输出 0。若存在全满块，目标块内每个体素均输出 1。
+
+下界取每个参与块恰有一个孔位，正 $x$ 与正 $y$ 邻接块中的孔位分别取 $(2w-1,0,0)$ 和 $(0,2w-1,w-1)$。由[局部实现判据](lean:D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.realizes_iff)，精确实现要求某个输出体素能同时看到两个孔位。它们的 Manhattan 距离为 $5w-3$，故三角不等式给出 $2r\ge5w-3$。完整证明由 Lean 内核检查。
+:::
+
+在 $w=4$ 时，此有界立方体的全部 $2^{512}$ 个二元状态所需的最小半径为九。[达到下界的规则](lean:D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule) 单调，保持全零与全一状态，并与带符号坐标置换对易。式 (38.49.2) 的四步膨胀以均匀填充态为输入。超出此有界八块立方体的跨砖动力学与连续极限仍然开放。
+
 ---
 
 ## 38.49.2 十四项通用冻结锚点与 `bit 3` 克莱因同像内生规则改写：破除二维外生规则死锁（破壁二） {#sec-ch38-49-2}
