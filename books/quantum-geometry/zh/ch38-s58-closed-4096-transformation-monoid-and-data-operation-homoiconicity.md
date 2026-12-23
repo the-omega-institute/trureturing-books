@@ -234,7 +234,7 @@ $$
 3. **多原胞非可分扩张的克罗恩—罗兹群复杂度深度与降秩阶梯 $r = 3 \to 2 \to 1 \to 0$ 的热力学耗散界**：单原胞可分核 $\mathcal{M}_{4096}$ 的克罗恩—罗兹群复杂度虽已由上述满同态整除 $(R_5 \rtimes A_4)^3 \twoheadrightarrow \mathcal{M}_{4096}$ 界定为 `1`，但刻画耦合晶格上非可分多原胞纠缠扩张半群的圈积群层数深度，并针对给定输入先验分布（均匀先验下对应 `2`、`4` 或 `6` 香农比特容量缩减，与[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)一致）定量绑定支撑交集降秩在耦合辐射环中的最小兰道尔熵产下界，仍是待解的代数热力学问题。
 :::
 
-对于存在占据读出，[线性分类定理](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-existential-octant-linear-descent) 排除了在同一输出块内混合多个输入卦限的二元线性下降。投影塔使用全称占据读出。[其线性分类](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-full-octant-linear-descent) 允许像不包含全满块的输出行发生混合，能够达到全满块的行必须是固定全满块的可逆复制。[立方等变分类](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-cubic-linear-octant-maps) 进一步表明，在单枚 64 体素砖上，卦限 Hamming 半径一、与全部保定向旋转对易的二元线性下降只允许恒零与恒等两种粗粒映射。此有限障碍仍留下非线性耦合多原胞构造与连续极限问题。
+对于存在占据读出，[线性分类定理](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-existential-octant-linear-descent) 排除了在同一输出块内混合多个输入卦限的二元线性下降。投影塔使用全称占据读出。[其线性分类](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-full-octant-linear-descent) 允许像不包含全满块的输出行发生混合，能够达到全满块的行必须是固定全满块的可逆复制。[立方等变分类](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-cubic-linear-octant-maps) 进一步表明，在单枚 64 体素砖上，卦限 Hamming 半径一、与全部保定向旋转对易的二元线性下降只允许恒零与恒等两种粗粒映射。[精确非线性局部性定理](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-nonlinear-octant-voxel-radius) 给出单砖任意状态下全称占据闭邻域或运算的精确对易实现，且证明体素 Manhattan 半径四为最小值。多砖耦合动力学与连续极限问题仍开放。
 
 ---
 
