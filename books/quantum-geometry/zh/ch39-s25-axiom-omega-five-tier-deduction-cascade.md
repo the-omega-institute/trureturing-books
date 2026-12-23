@@ -683,7 +683,7 @@ $$
 
 现在额外制备十个同相和源 $z_{ij}=(u_i+u_j)/\sqrt{2+2H_{ij}}$，仍以 $\sqrt2$ 为比较系数。每对贡献 $\|u_i+u_j-\sqrt2\,z_{ij}\|^2=(\sqrt{2+2H_{ij}}-\sqrt2)^2$。十项总和为 $D_\xi=0.031033094894010\ldots$，低于单旋子混合下界 $B=5/[4(1+\sqrt2)^2]$。由上述三十对概率的误差界，$\delta\ge(B-D_\xi)/[20(2+4\sqrt2)]>0.00119783525450$。这个差值下界针对单旋子混合对目标表的拟合。把两种预言用于实验，要求装置能制备并校准十个相干和源，且按半角规则读数。[实际节点的区间计算与复现代码](https://github.com/the-omega-institute/trureturing-books/issues/897#issuecomment-7072394125)
 
-在这类两两实点积比较中，十五也是可以排除固定权重单旋子混合的最少设置数。至多十四个单位向量的任意格拉姆表都可写成秩至多四的单位对角格拉姆表的凸组合。理由是 $n\times n$ 单位对角实半正定矩阵集合的极点，其秩 $r$ 满足 $r(r+1)/2\le n$，$n\le14$ 时 $r\le4$（R. Grone, S. Pierce & W. Watkins, “Extremal correlation matrices”, *Linear Algebra Appl.* **134**, 63–70, 1990，[DOI](https://doi.org/10.1016/0024-3795(90)90006-X)，`文献结果`）。
+在这类两两实点积比较中，十五也是可以排除固定权重单旋子混合的最少设置数。至多十四个单位向量的任意格拉姆表都可写成秩至多四的单位对角格拉姆表的凸组合。理由是 $n\times n$ 单位对角实半正定矩阵集合的极点，其秩 $r$ 满足 $r(r+1)/2\le n$，$n\le14$ 时 $r\le4$（R. Grone, S. Pierce & W. Watkins, “Extremal correlation matrices”, *Linear Algebra Appl.* **134**, 63–70, 1990，[DOI](https://doi.org/10.1016/0024-3795(90)90006-X)，此处据 J. Kiukas 与 J.-P. Pellonpää 的转述，[arXiv:math/0612537](https://arxiv.org/abs/math/0612537)，`文献结果`）。
 
 上文整条实轴上的随机相位不能换成随机符号（手工推导）。若 $k(x,y)=\mathbb E[\epsilon(x)\epsilon(y)]$ 且 $\epsilon=\pm1$，则 $1-k(x,y)=2\,\mathbb P(\epsilon(x)\ne\epsilon(y))$ 满足三角不等式。归一化特征向量 $v=f/\|f\|$ 满足 $1-h_{\gamma,m}(x,y)=\|v(x)-v(y)\|^2/2$，在每个 $x\ne0$ 处可微；它的每个分量的辐角导数都不为零，故 $v'(x)\ne0$。于是步长 $\eta\to0^+$ 时，$1-h_{\gamma,m}(x,x+2\eta)$ 约为 $1-h_{\gamma,m}(x,x+\eta)$ 与 $1-h_{\gamma,m}(x+\eta,x+2\eta)$ 之和的两倍，三个足够近的等距节点就已违反三角不等式。所以在任何正长度的区间上，$h_{\gamma,m}$ 都不是随机符号函数的两点相关。上面五个相距很远的节点有符号混合，与此不冲突。
 

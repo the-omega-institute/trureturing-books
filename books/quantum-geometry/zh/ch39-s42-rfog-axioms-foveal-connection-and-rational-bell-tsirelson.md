@@ -297,7 +297,7 @@ $$
 ::: {.remark #rem-ch39-cutoff-readings-and-bell-data title="上限加在哪个量上：四种读法与已发表的贝尔数据（手工推导 / NUM / 文献结果 / MODEL）"}
 [@thm-ch39-rational-chsh-cutoff] 的上限 $C$ 加在一族测量的勾股三元组上：一侧的两个方向取在坐标轴上，另一侧的方向由斜边不超过 $C$ 的三元组给出。上表第 2 行要求独立定出这个上限，并验证它确实限制可实现的测角。下面列出把“有限”读作对实验的限制的四种方式、各自给出的数，以及两组已发表数据对它们的约束。读法本身是 `MODEL`。每种读法下，标准量子力学在同一限制内给出相同的数。
 
-**量。** 单态上每侧取 $n$ 个设置，链式贝尔量按概率归一记作 $I_n$。定域模型满足 $I_n\ge1$，量子力学的最小值是 $n\,(1-\cos\frac{\pi}{2n})$。链式不等式见 Pearle（*Phys. Rev. D* **2**，1418，1970，[10.1103/PhysRevD.2.1418](https://doi.org/10.1103/PhysRevD.2.1418) ）与 Braunstein、Caves（*Ann. Phys.* **202**，22–56，1990，[10.1016/0003-4916(90)90339-P](https://doi.org/10.1016/0003-4916%2890%2990339-P) ），不限制方向时的量子最小值见 Wehner（*Phys. Rev. A* **73**，022110，2006，[10.1103/PhysRevA.73.022110](https://doi.org/10.1103/PhysRevA.73.022110) ）；这些是文献结果，未在本书形式化。链上 $2n-1$ 对方向的夹角记作 $\theta_i$，收尾一对的夹角记作 $\theta_L$：
+**量。** 单态上每侧取 $n$ 个设置，链式贝尔量按概率归一记作 $I_n$。定域模型满足 $I_n\ge1$，量子力学的最小值是 $n\,(1-\cos\frac{\pi}{2n})$。链式不等式见 Pearle（*Phys. Rev. D* **2**，1418，1970，[10.1103/PhysRevD.2.1418](https://doi.org/10.1103/PhysRevD.2.1418) ）与 Braunstein、Caves（*Ann. Phys.* **202**，22–56，1990，[10.1016/0003-4916(90)90339-P](https://doi.org/10.1016/0003-4916%2890%2990339-P) ）（归属据 Jogenfors 与 Larsson，[arXiv:1706.06596](https://arxiv.org/abs/1706.06596)），不限制方向时的量子最小值见 Wehner（*Phys. Rev. A* **73**，022110，2006，[10.1103/PhysRevA.73.022110](https://doi.org/10.1103/PhysRevA.73.022110) ）；这些是文献结果，未在本书形式化。链上 $2n-1$ 对方向的夹角记作 $\theta_i$，收尾一对的夹角记作 $\theta_L$：
 
 $$
 I_n=1-\tfrac12\Bigl[(1-\cos\theta_L)-\sum_i(1-\cos\theta_i)\Bigr],\qquad \theta_L\le\sum_i\theta_i .
