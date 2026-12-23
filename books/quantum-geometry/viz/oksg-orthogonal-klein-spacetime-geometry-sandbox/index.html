@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//OKSG-COSMOS · Orthogonal Klein spacetime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//OKSG-COSMOS · 正交克莱因时空</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="oksg-orthogonal-klein-spacetime-geometry-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo">OMEGA<span>//</span>OKSG-COSMOS</h1>
+    </div>
+    <div class="tagline"><span class="zh">内外两点，折到同一处。</span><span class="en">Two reciprocal points fold into one.</span></div>
+    <div class="status">
+      <span class="pill">§39.15 · A194</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="sphereless-cayley-waist-and-3d-duality" aria-pressed="false"><span class="code">E₁/₈ → Mₖ</span><span class="cn zh">三维对偶与凯莱腰折</span><span class="cn en">3D duality and the Cayley fold</span></button>
+        <button class="preset" type="button" data-preset="core-field-and-shell-chair44-now42" aria-pressed="false"><span class="code">B₁ → B₂</span><span class="cn zh">截面、球壳与 Chair44</span><span class="cn en">Field, shell and Chair44</span></button>
+        <button class="preset" type="button" data-preset="throat-klein16-spinor-wall-breaking" aria-pressed="false"><span class="code">B₂ → B₃</span><span class="cn zh">克莱因喉与旋子</span><span class="cn en">Klein throat and spinors</span></button>
+        <button class="preset" type="button" data-preset="rank-collapse-12to3plus9-and-sedenion42" aria-pressed="false"><span class="code">π macro</span><span class="cn zh">秩塌缩与十六元数</span><span class="cn en">Rank collapse and sedenions</span></button>
+        <button class="preset" type="button" data-preset="sectors-1-14-49-primes-logics-oqrc-duality" aria-pressed="false"><span class="code">OKSG ↔ OQRC</span><span class="cn zh">宇宙分区、素数与逻辑</span><span class="cn en">Sectors, primes and logics</span></button>
+      </div>
+      <p id="presetNote" class="note"></p>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">透镜</span><span class="en">Lens</span></h2>
+      <div class="chips lens-toggle" id="lenses" role="group" aria-label="读数透镜" data-aria-en="Readout lens">
+        <button class="chip" type="button" data-lens="num" aria-pressed="true">NUM</button>
+        <button class="chip" type="button" data-lens="model" aria-pressed="false">MODEL</button>
+      </div>
+      <p class="note"><span class="zh">拖动画布旋转，拖动琥珀环重放过程。</span><span class="en">Drag the canvas to orbit. Drag the amber ring to scrub.</span></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1">
+      <canvas class="fill" id="cv" role="img" aria-label="可旋转的三维时空几何" data-aria-en="Rotatable 3D spacetime geometry"></canvas>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
+      <div class="hud-tr">
+        <select class="chip thumb-hide" id="inspect" aria-label="实验选项" data-aria-en="Experiment options" hidden></select>
+      </div>
+      <div class="hud-bl">
+        <strong id="stageFact"></strong>
+        <span id="legend"></span>
+        <div id="rankCensus" hidden></div>
+        <div id="stageDuality" hidden>
+          <b>MODEL</b>
+          <div><b>OKSG</b> <span id="stageGeometry"></span></div>
+          <div><b>OQRC</b> <span id="stageComputation"></span></div>
+        </div>
+      </div>
+      <button class="handle source" id="outer" type="button" aria-label="外点半径" data-aria-en="Outer radius">u<sub>out</sub></button>
+      <button class="handle source" id="inner" type="button" aria-label="内点半径" data-aria-en="Inner radius">u<sub>in</sub></button>
+      <button class="handle" id="scrubHandle" type="button" aria-controls="lam" aria-label="拖动或用方向键调节演示" data-aria-en="Drag or use arrow keys to scrub"></button>
+      <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel phase-strip">
+        <h2 class="phase-label" id="plotTitle"></h2>
+        <canvas id="trace" aria-labelledby="plotTitle"></canvas>
+        <div id="phases"></div>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
+    <section class="panel sec">
+      <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <section class="lean model" id="model" hidden>
+      <h2>MODEL</h2>
+      <p id="modelNote"></p>
+    </section>
+    <section class="lean model" id="duality" hidden>
+      <h2>MODEL · <span id="dualityTitle"></span></h2>
+      <p id="dualityNote"></p>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="rew" aria-label="将演示归零" data-aria-en="Rewind demo">⏮</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示进度" data-aria-en="Demo progress">
+    </div>
+    <div class="keys"><span class="zh">空格 播放／暂停 · ← → 步进</span><span class="en">Space play/pause · ← → step</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="sheet">
+    <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
+    <h2 id="drawerTitle"><span class="zh">§39.15 · 依据与开放问题</span><span class="en">§39.15 · Evidence and open questions</span></h2>
+    <p><span class="zh">这个实验室不是证明。下列声明支持正文中各自对应的结论。</span><span class="en">This lab is not a proof. Each declaration supports its corresponding result in the chapter.</span></p>
+    <details>
+      <summary><span class="zh">本卡的精确计算</span><span class="en">Exact calculations for this card</span></summary>
+      <dl class="audit-list" id="ledger"></dl>
+    </details>
+    <p><span class="zh">以下八项无公理标记依据所钉提交的冻结状态片官方声明级测量 </span><span class="en">The eight axiom-free badges use the official declaration-level measurement in the pinned frozen state </span><code>declarations[].axioms = []</code><span class="zh">，受检范围为各自所链接的声明。</span><span class="en"> for each linked declaration.</span> <code id="axiomCommit"></code></p>
+    <p class="source-links">
+      <a class="zh" href="../../zh/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html">§39.15 正文</a>
+      <a class="en" href="../../en/ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.html">Read §39.15</a>
+      <a class="zh" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A194 · 原命题</a>
+      <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A194 · Original proposition</a>
+    </p>
+    <div class="basis">
+      <div class="lean num"><span class="ok">NUM</span><span class="zh">有理数、整数、边界链和位运算给出精确读数。</span><span class="en">Rationals, integers, boundary chains and bit operations supply the exact readouts.</span></div>
+      <div class="lean argued"><span class="ok"><span class="zh">文献</span><span class="en">Literature</span></span><span class="zh">正文追溯球面角超、克莱因曲面、Chair44、正交模逻辑与冯·施陶特–克劳森定理。</span><span class="en">The chapter cites spherical excess, the Klein surface, Chair44, orthomodular logic and the Von Staudt–Clausen theorem.</span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span class="zh">三维过渡示意腰折、粘合与商投影。质量、曲率记忆及宇宙扇区的物理含义来自本章模型。</span><span class="en">The 3D transitions depict folding, gluing and projection. Physical readings of mass, curvature memory and the cosmological sectors belong to the chapter's model.</span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span class="zh">连续质量谱与实测宇宙丰度的定量推导仍待完成。</span><span class="en">Deriving the continuous mass spectrum and matching observed cosmological abundances remain open.</span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" href="#" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift" href="#" target="_blank" rel="noopener"><code>circle_double_cover_history_lift</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" href="#" target="_blank" rel="noopener"><code>loop_iff</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" href="#" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components" href="#" target="_blank" rel="noopener"><code>clifford16_components</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent" href="#" target="_blank" rel="noopener"><code>clifford16_linearIndependent</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims" href="#" target="_blank" rel="noopener"><code>ps16_left_right_dims</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" href="#" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
+    </div>
+  </div>
+</div>
+<script src="model.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

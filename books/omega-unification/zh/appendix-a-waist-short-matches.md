@@ -31,7 +31,7 @@ $
 精确计数给出每种安置的原三段出射各四个，短弧先行的一次转向出射各两个，长弧先行的一次转向出射各十五个，共 50 个带安置标记的目标。800 个仿射结式的有理一次根只有 $t=\pm1$，两根都强制回返首弧为直角。分母至多 65536 时，Python 与 C++ 独立枚举均得到 42 个目标，消元核验 672 个结式。超过该分母界后，两套枚举均在四种安置中各增加一个原出射控制 $-25690/82549$，末余弦均为 $2784/3145$。长弧先行负安置的一次转向新增 $-2573/160675$ 和 $-107525/236292$，正安置新增它们的相反数。共增加八个带安置标记的目标及 128 个结式。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-five-bounded-targets.py
+python3 experiments/ch39-omega-research/replay/waist-three-five-bounded-targets.py
 ~~~
 
 ### 三段目标上的代数匹配族必为偶数次
@@ -129,7 +129,7 @@ $$
 由 $L=-\cos b\,p-\sin b\,D$，整个急角图都有 $K\cdot Z=-(\cos b\,P_p+\sin b\,P_D)/q<-1/50$，这里 $0<q\le1$ 且 $\cos b+\sin b\ge1$。有符号半角控制 $(-1/20,1/10,3/4)$ 给出图中的一个急角直交路径。其负重叠排除固定起点正时钟。同一障碍适用于整个图，且先于重置与带符号 Spin 的匹配检验。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-clock-obstruction.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-clock-obstruction.py
 ~~~
 
 对中间顶点的符号 $(e_Z,e_F)$，实际短弧输运把 $u$ 送到 $-e_Ze_Fp$。前两段将向量送到 $-U$，第三段保持该法向。中间弧由 $e_ZZ$ 至 $e_FF$，用 $F=qU-\ell Z$ 可知该旋转把 $-U$ 送到 $e_Ze_FL$。第五段保持 $L$，末段把 $L$ 送到 $-p$。因此在全部急角控制区中，中间两符号相同便排除相同普通输运。
@@ -137,7 +137,7 @@ python3 books/omega-unification/replay/waist-three-six-clock-obstruction.py
 在 $a<0,b>0,c>0$ 区域，负时钟界排除了 $(+Z,-F)$。对 $(-Z,F)$，在 $Y,W$ 的正重叠令首末半角控制的绝对值均不超过 $1/2$。所用精确不等式为 $K\cdot A<(4/3)K\cdot w$ 与 $K\cdot D<(4/3)K\cdot p$。投影 $U\cdot H>1/4$ 使中间归一化离开零值。在所得紧控制盒内，两侧中间弧的余弦分别为 $-V\cdot L/q$ 和 $(U\cdot W)/q$，中央余弦为 $\ell$。区间回放将六个余弦的乘积和反余弦之和分别同目标的重置乘积和全长比较。经过 5996 次细分，每个子盒均被排除，因此整个区域无急角正时钟同步。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-octant-exclusion.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-octant-exclusion.py
 ~~~
 
 #### 短弧先行六段回复的一个完整实控制八分域 {#ou-waist-three-six-physical-octant}
@@ -166,7 +166,7 @@ $
 区间回放对半角盒 $[-1,0]\times[0,1]\times[0,1]$ 按三个坐标循环二分，端点为精确二进有理数。回放对上述公式作向外实球包络。一条段余弦或钟重叠无法为正，或者清分母后的复位差、实际长度差中有一项区间不含零时，便排除该盒。长度测试先把可行余弦限制在 $[0,1]$，再用反余弦在此区间的单调性。$q$ 的下界保证除法有效。4582 个盒全部排除，分别有 41 个由急角条件排除、95 个由钟排除、1774 个由复位排除、2672 个由长度排除。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-physical-octant.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-physical-octant.py
 ~~~
 
 #### 固定短弧先行六段回复的全部实控制八分域 {#ou-waist-three-six-all-clock-sectors}
@@ -193,7 +193,7 @@ $
 同一套区间检验排除另外五个目标的六段回复。它们是首半角正切为 $-8/25$、末余弦为 $84/205$ 的短弧先行正安置一次转向目标，以及首半角正切为 $35/86$、末余弦为 $2784/3145$ 的四个原出射目标。各目标分别计算其输运末标架、复位、长度和固定起点钟。对这六个目标，各自十六种符号组合的区间均已排除。内角接近零时也用正弦界定角度。第三、第四、第五段正弦分别为 $|N(V\cdot W)-M(V\cdot H)|$、$q$ 与 $|N|$。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-all-clock-sectors.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-all-clock-sectors.py
 ~~~
 
 #### 两个长弧先行一次转向目标的实六段回复 {#ou-waist-three-six-real-existence}
@@ -207,7 +207,7 @@ python3 books/omega-unification/replay/waist-three-six-all-clock-sectors.py
 八个固定目标也可统一用长度界判定 Spin 符号。它们的有理复位积都大于 $1/8$。由 $\log\cos$ 的凹性，$\rho_3\le\cos^3(L_3/3)$，所以 $L_3<\pi$。在单位四元数球面的圆度量下，每条边升举至恒等元的距离是该边角度的一半，四元数左乘与右乘均保持此度量。等长时两条完整升举至恒等元的距离各至多 $L_3/2$，故两者间距离至多 $L_3<\pi$。相反的单位四元数相距 $\pi$。因此对这些固定目标，普通输运与实际长度相等已经蕴含带符号升举相等。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-real-existence.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-real-existence.py
 ~~~
 
 #### 八个固定目标的有理六段回复均为有限 {#ou-waist-three-six-local-rational-finiteness}
@@ -232,7 +232,7 @@ $
 对其余 128 次大因子检验，回放均找到保持双次数、不可约且有光滑有理点的约化，并数出避开首项系数的简单分歧值。负安置的几何亏格下界至少为 93，正安置至少为 94。Faltings 定理给出各光滑正规化的有理点有限。平面奇点本身有限，复位方程又使中间坐标纤维有限。由此得到两个长弧先行一次转向目标在任意高度下的有理回复均有限。前述区间证明已排除其余六个固定目标的严格急角正钟实回复。两个长弧先行目标具体有哪些有理回复，仍待判定。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-outer-projection.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-outer-projection.py
 ~~~
 
 ### 三个固定四段目标均无法与五段匹配
@@ -268,12 +268,12 @@ $
 每种安置在该见证处用全部 16 个目标相位和 16 个五段符号给出 256 个仿射系统。四组总计 533 个互异非线性因子，由同一模 Frobenius 检验排除奇数次因子。唯一有理一次根为 $t=\pm1$，与非零复位矛盾。两个无穷图的原齐次方程无公共点。另一入射线和其目标末参考的叉积平方范数在四种安置下均非平方，所以奇数次数域上的归一化分母都非零。因此上述以剩余域次数作专门化的论证也适用，支配这条四段 Jacobi 曲线的代数匹配分支只能是偶数次。其他纤维上的个别有理匹配仍然开放。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-five-fixed-scan.py
-python3 books/omega-unification/replay/waist-three-six-bounded-outer.py
-python3 books/omega-unification/replay/waist-three-six-joint-residue.py
-python3 books/omega-unification/replay/waist-three-six-frame-collision.py
-python3 books/omega-unification/replay/waist-four-five-fixed-targets.py
-python3 books/omega-unification/replay/waist-four-five-fixed-four.py
+python3 experiments/ch39-omega-research/replay/waist-three-five-fixed-scan.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-bounded-outer.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-joint-residue.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-frame-collision.py
+python3 experiments/ch39-omega-research/replay/waist-four-five-fixed-targets.py
+python3 experiments/ch39-omega-research/replay/waist-four-five-fixed-four.py
 ~~~
 
 ### 三段目标曲线都有非挠有理点
@@ -297,7 +297,7 @@ $
 长弧先行的一次转向曲线的挠群由 $(0,0)$ 和四阶点 $(b(b+a),ab(b+a))$ 生成。它们的第一 Kummer 坐标的无平方因子代表元分别为 $2\cdot13\cdot29\cdot61$ 和 $2\cdot13\cdot41\cdot61$，乘积给出四种互异的第一坐标。因此 $(1,-1,-1)$ 在倍点商中给出一个独立于挠群像的方向。点 $(18132250/529,-1902199950750/12167)$ 的第一平方类含因子 $5$，再给出一个独立方向。四个独立方向达到 Selmer 上界，故秩恰为二。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-edge-base-ranks.py
+python3 experiments/ch39-omega-research/replay/waist-three-edge-base-ranks.py
 ~~~
 
 #### 两个固定长弧目标的全符号低分母排除 {#ou-waist-three-six-all-sign-inner-height24}
@@ -311,7 +311,7 @@ python3 books/omega-unification/replay/waist-three-edge-base-ranks.py
 对目标 $6$，若在 $31,59,71,83,151$ 五个素数处都有 $3c=1$ 的剩余类，则任意高度的有理标记也被排除。对每个符号组合，把该 $c$ 剩余类代入本原复位式和相位式后约化。检验保留 $a,b$ 的双齐次次数，计入两坐标的无穷远点。按素数顺序，空射影纤维分别排除尚存组合中的 $16,2,4,8,2$ 种，恰覆盖全部 $32$ 种。合并后的剩余类在实线上稠密。因此目标 $6$ 的两个已认证实解分支上都有无穷多个这样的有理 $c$，任何符号区都没有对应的有理标记。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-fixed-inner-elimination.py --height 24
+python3 experiments/ch39-omega-research/replay/waist-three-six-fixed-inner-elimination.py --height 24
 ~~~
 
 #### 二十次投影的单值群与低次数标记 {#ou-waist-three-six-outer-monodromy}
@@ -333,8 +333,8 @@ python3 books/omega-unification/replay/waist-three-six-fixed-inner-elimination.p
 三个射影变换把每个目标的多项式搜索缩到四个相位区。变换 $(a,c)\mapsto(-1/a,-c)$ 反向 $Y,V$ 且固定 $U,W$，翻转 $c$ 对应的外相位符号即保留方程。变换 $b\mapsto-1/b$ 反向 $W,L$，翻转第五边正弦符号后保留复位式，且相位式两边同时反号。变换 $c\mapsto-1/c$ 反向 $V,U$ 且固定 $W,L$，翻转第三边正弦符号后同样保留复位式并使相位式两边反号。回放清除齐次坐标幂，在 $\mathbb Q$ 上验证所有符号区的恒等式。三个符号可独立固定。检验物理急角时，须用逆坐标变换回到原符号区。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-outer-monodromy.py
-python3 books/omega-unification/replay/waist-three-six-sign-symmetry.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-outer-monodromy.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-sign-symmetry.py
 ~~~
 
 #### 公共复位保证正钟并固定 Spin 符号 {#ou-waist-three-six-clock-spin}
@@ -352,7 +352,7 @@ $$
 角长为 $\theta$ 的最短弧升 lift 在单位四元数上的圆度量距离为 $d(+1,Q)=\theta/2$。双不变性给出两条路径的乘积距 $+1$ 分别至多 $L_3/2,L_6/2$，都小于 $\pi/2$。普通输运相等时两个 lift 至多相差中心符号，而对跖点距离为 $\pi$，所以两者带符号相等。因此在这两个目标上，急角六段路径的复位和普通输运相等已保证正钟与带符号 Spin。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-clock-spin.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-clock-spin.py
 ~~~
 
 #### 射影同余排除任意高度的内控 {#ou-waist-three-six-inner-projective-classes}
@@ -366,7 +366,7 @@ python3 books/omega-unification/replay/waist-three-six-clock-spin.py
 这两个比例也是分母上限趋于无穷时，该检验排除的约分锐角控制比例。固定六个素数的积 $M$ 后，每个射影剩余类恰有 $\prod_{p\mid M}(p-1)$ 个模 $M$ 的本原提升。在 $0<|n|<d\le B$ 的整数对 $(n,d)$ 中用 Möbius 反演施加 $\gcd(n,d)=1$。对这些本原剩余类，反演中的公因数均与 $M$ 互素，模 $M$ 乘其逆元后，各剩余类具有相同的格点主项。边界误差之和为 $O_M(B\log B)$，所以每个射影剩余类的极限频率相同。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-inner-projective-classes.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-inner-projective-classes.py
 ~~~
 
 #### 由共同重置与输运得到的惰性素数筛 {#ou-waist-three-six-reset-prime-sieve}
@@ -388,7 +388,7 @@ $$v_p(C(a))+v_p(C(b))+v_p(C(c))+v_p(\ell)\le v_p(\rho).$$
 任一通过筛选的约分锐角控制 $a/b\in(-1,1)$，其 $b-a$ 与 $b+a$ 都不含某固定有限例外集之外的 $p\equiv3\pmod4$ 素因子。记 $f(n)$ 为不含这些素因子的完全乘性指标，$F(X)=\sum_{n\le X}f(n)$。由 $\log n=\sum_{p^j\mid n}\log p$ 及 Chebyshev 估计得 $\sum_{n\le X} f(n)\log n\ll X\sum_{n\le X}f(n)/n$，且 $\sum_{n\le X} f(n)\log(X/n)\le X$。调和和可由允许素数 $p\le X$ 的 $(1-1/p)^{-1}$ 之积控制。模四的 Mertens 估计给出此积为 $O(\sqrt{\log X})$，故 $F(X)\ll X/\sqrt{\log X}$。映射 $(a,b)\mapsto(b-a,b+a)$ 为单射，两项均在 $1$ 至 $2B$，所以通过筛选的控制至多有 $F(2B)^2$ 个。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-reset-prime-sieve.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-reset-prime-sieve.py
 ~~~
 
 #### 长度与重置在分裂素数处的补偿 {#ou-waist-split-prime-phase-budget}
@@ -412,7 +412,7 @@ $$\sum_j k_j=v_\pi(\Phi),\qquad \sum_{j:k_j=0}v_p(C_j)=v_p(\rho)+\sum_j|k_j|.$$
 半角控制 $c,b$ 对应第 $2,6$ 段，本原分子、分母奇偶相反。若首控 $a=n/d$ 的两项均奇，则首段为特殊段，且 $v_2(d^2-n^2)=3$。等价地，两个奇数平方模十六的剩余不同。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-edge.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-edge.py
 ~~~
 
 #### 三进复位限制余弦所在边 {#ou-waist-three-six-local-valuations}
@@ -428,7 +428,7 @@ $$
 在三处首末点为 $-e_1,e_1$，指定输运把入射法向 $e_3$ 送到 $e_2$，所以固定无向 $e_1$ 轴并交换无向 $e_2,e_3$ 轴。每个非单位余弦在普通输运中给出一个换位，总次数为奇。只换一次无法回到原无向顶点轴，而目标复位满足 $v_3(\rho)=4$，故恰有三次，三个赋值之和为四。从有序标架 $(e_1,e_2,e_3)$ 出发，在三条选定边交换顶点与切向，在接缝交换切向与法向。保留最终到达 $e_1$ 的各行，即得上表八项。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-mod3-placements.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-mod3-placements.py
 ~~~
 
 #### 模 27 的长度相位与输运限制赋值分配 {#ou-waist-three-six-mod27-allocations}
@@ -459,7 +459,7 @@ $$
 这是 $1+C_j+S_jN_j$ 除以 $1+C_j+i\epsilon_j S_j$ 的有理化。这个多项式写法在三处整。按时间顺序在左边乘上新因子。回放也把乘积与目标作模三比对，仍保留 18 种和 14 种，并确认其中 18 种和 10 种带该剩余类的满秩提升。沿提升乘积的模三剩余类不变。普通输运和长度相位的精确相同，使提升后乘积与目标的四元数共轭作用相同，且固定中心 $i$ 的四元数范数相同。它们的商是平方为一的中心标量，故为 $\pm1$。相同的非零剩余类迫使它为 $+1$。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-mod27-allocations.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-mod27-allocations.py
 ~~~
 
 #### 其余四种分配的 Hensel 证书 {#ou-waist-three-six-singular-hensel}
@@ -471,7 +471,7 @@ python3 books/omega-unification/replay/waist-three-six-mod27-allocations.py
 以各近似圆点为中心，用 Cayley 坐标扰动每条边。零偏移处圆对的导数为 $(-2S_j,2C_j)$。五式在这些偏移上都是整解析的。每份证书固定一个坐标，另外五个坐标的雅可比子式赋值为三。五个残差的赋值至少为十。多元 Hensel 不等式 $10>2\cdot3$ 给出偏移赋值至少为七的解。所需余弦赋值和非零正弦保持。模三下带符号的联合不变量在近似点已与目标相同，因而在根处也相同。再用前面的共轭与范数论证。故目标 $6$ 的 14 种剩余分配均有局部提升。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-singular-hensel.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-singular-hensel.py
 ~~~
 
 #### 七与十一处的整除位置 {#ou-waist-three-six-prime7-11-placements}
@@ -483,7 +483,7 @@ python3 books/omega-unification/replay/waist-three-six-singular-hensel.py
 在七处三位置集合中，三个赋值均为一。回放枚举标架与相位四个方程第一步的仿射解，取一个解使三个修正后的余弦除以七后模七非零，且这三个单位与另外三个单位余弦的乘积等于目标复位单位。此时标架和相位模 $7^2$ 相同，复位模 $7^4$ 相同。随后各步按 $7^{h+2}$ 缩放复位导数，三个非单位位置模七的系数为 $-S_j(\rho/7^3)/(C_j/7)$，其余为零。所选首位补上这一行后秩为五。逐位提升给出精确局部方程并保持带符号联合剩余类。七处 19 种和十一处六种均有局部提升。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-prime7-11-placements.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-prime7-11-placements.py
 ~~~
 
 #### 长度相位排除首边偶余弦 {#ou-waist-three-six-dyadic-phase-positions}
@@ -495,7 +495,7 @@ python3 books/omega-unification/replay/waist-three-six-prime7-11-placements.py
 作带符号比较时，若 $C_j$ 为奇，前述边因子 $J_j$ 在二处整，其四组分子均为偶数，包括含 $S_j$ 的两组。在唯一的偶余弦处取 $2J_j$。按原次序相乘即得 $2J$，从模 $16$ 的余弦、正弦与标架即可读出模 $8$ 的结果。两个目标也都只有一个偶余弦。将缩放后的乘积对模 $8$ 比较，第 $3$ 和第 $5$ 边都通过这个带符号剩余类检验。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-phase-positions.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-phase-positions.py
 ~~~
 
 两个目标的两个剩余位置都可提升。固定第六个圆坐标，对其余五个作 Cayley 偏移。沿用三进证书的记号，解三个非对角矩阵方程、相位的虚部残差和复位差。以下在模 $2^{40}$ 下精确核验。
@@ -510,7 +510,7 @@ python3 books/omega-unification/replay/waist-three-six-dyadic-phase-positions.py
 每个残差赋值都超过行列式赋值的两倍。Hensel 提升的修正赋值至少为二者之差，因此保持初始标架和相位模 $16$ 的剩余类、偶余弦位置及所有非零正弦。标架和相位最初都在模 $16$ 的恒等剩余类中，五式即给出完整标架和相位。缩放后的 $2J$ 保持指定模 $8$ 剩余类。目标的缩放乘积有一个奇坐标，两个可能符号在模 $8$ 可区分。由此得到带符号匹配方程的局部提升。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-hensel.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-hensel.py
 ~~~
 
 #### 227 处的六个位置都有局部解 {#ou-waist-three-six-prime227-witnesses}
@@ -520,7 +520,7 @@ python3 books/omega-unification/replay/waist-three-six-dyadic-hensel.py
 有限搜索把异常边放在两个三段半字之一，取两种正弦剩余类，枚举该半字其他两个圆点。目标标架确定互补半字的矩阵。因 $B$ 把 $e_3$ 送到 $-e_2$，互补半字的三个转动连同两处接缝可写为 $A_z(\alpha)A_{-y}(\beta)A_z(-\gamma)B^2$。去掉 $B^2$ 后，右下角是 $\cos\beta$。若 $\beta$ 的正弦非零，从第三列与第三行的其余元素读出 $\alpha,\gamma$ 的两个圆对。若该正弦为零，枚举首圆对后以首部的逆矩阵恢复末转动。回放核验完整乘积，再核验相位符号与秩，每个位置只需一个见证。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-prime227-witnesses.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-prime227-witnesses.py
 ~~~
 
 #### 四个已认证分量排除首控制分母至 65536 {#ou-waist-three-six-projective-fibre-bound}
@@ -538,7 +538,7 @@ python3 books/omega-unification/replay/waist-three-six-prime227-witnesses.py
 模 $29$ 的所有射影零点均为奇点，并均通过模 $29^2$。在各仿射图中代入两个新数位，将余项除以 $29^2$ 后模 $29$ 约化。回放用有限差分恢复此二元二次式。目标 $4$ 的每个分量有 $16$ 个射影剩余类对使其无根，目标 $6$ 的每个分量有 $18$ 个。任意高度的有理控制都排除这些剩余类对。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-projective-fibre-bound.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-projective-fibre-bound.py
 ~~~
 
 #### 六个余弦 Brauer 类的局部取值 {#ou-waist-three-six-outer-brauer}
@@ -572,9 +572,9 @@ $7,11,227$ 三处联合取值的和集覆盖全部六维奇校验向量。对重
 这也穷尽了形如 $(-1,f(a)g(b))$、且 $f,g$ 的除子支撑在 $0,\infty,\pm1,\pm i$ 上的非分歧类。每个外坐标的零纤维和无穷远纤维在另一坐标上都是不可约二十次式。每个纤维都可在某个惰性素数处保持次数并无重因子地约化，且有奇次数因子。在相应的奇次非分歧局部扩张中作 Hensel 提升，得到剩余域不含 $i$ 的纤维点。在该光滑点，零或无穷远坐标的阶为一，而由纤维的不可约性，另一坐标避开全部六个边界值。因此代数的延拓要求 $f,g$ 各自在零及无穷远处的阶为偶数。模平方与高斯范数，余下的非恒定因子只能是 $(t-1)(t+1)$，它与 $C(t)$ 相差常数和范数。故所述族由两个余弦类和常值类生成。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-outer-brauer.py
-python3 books/omega-unification/replay/waist-three-six-projective-letter-lifts.py
-python3 books/omega-unification/replay/waist-three-six-joint-evaluation.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-outer-brauer.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-projective-letter-lifts.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-joint-evaluation.py
 ~~~
 
 #### 选定外曲线的各处局部点 {#ou-waist-three-six-adelic-points}
@@ -617,8 +617,8 @@ $$
 其共轭作用给出边旋转，四元数范数为 $C_j-i\epsilon_jS_j$。故联合积 $J$ 和目标 $J_*$ 具有相同的共轭作用与范数。两者之比是平方为一的中央标量，因而在分量上为常数。$227$ 处精确复现得到的一个光滑带标记点把这个比值取为 $+1$。所以该开集上的重构带符号联合不变量与目标相等。每个局部域上的光滑曲线点附近都有避开任意有限例外集的点，故上述局部可解性也可在完整带符号重构图中实现。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-local-slices.py
-python3 books/omega-unification/replay/waist-three-six-geometric-reduction.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-local-slices.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-geometric-reduction.py
 ~~~
 
 #### 外控制圆坐标和差的分歧 {#ou-waist-three-six-mixed-letter-ramification}
@@ -639,7 +639,7 @@ $$
 见证素数惰性，也避开 $a,b=\pm i$。乘上除子支撑在 $0,\infty,\pm1,\pm i$ 的 $f(a)g(b)$ 无法抵消上述八种剩余检验。因此合并后的函数族所给非分歧子群模常数仍由两个外余弦类生成。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-mixed-letter-ramification.py
 ~~~
 
 #### 第三、第四边正弦符号的独立剩余 {#ou-waist-three-six-middle-sine-ramification}
@@ -666,8 +666,8 @@ python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification
 两处的驯剩余行因而为 $(0,[-1])$ 与 $([-1],0)$。八个图因子及可分离边界函数在这些切点均为单位，已在 $\operatorname{Br}(X)$ 的类在此也没有剩余。因此两个正弦符号之间以及与先前函数族之间都无法抵消这些分歧。有理点问题仍为开放问题。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-third-sine-ramification.py
-python3 books/omega-unification/replay/waist-three-six-degenerate-letter-residues.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-third-sine-ramification.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-degenerate-letter-residues.py
 ~~~
 
 #### 第二与第五正弦符号的剩余 {#ou-waist-three-six-fixed-sine-cuts}
@@ -692,7 +692,7 @@ Hensel 提升给出穿过指定剩余字的唯一解析分支，参数为 $u\in 
 任一由正弦、余弦、外坐标图与可分离外边界符号组成的无分歧组合，在这两个切点的剩余迫使 $(-1,S_2)$ 与 $(-1,S_5)$ 的系数为零。再用前文第三与第四正弦的切点，迫使 $(-1,S_3)$ 与 $(-1,S_4)$ 的系数为零。首尾两个正弦符号已包含在可分离外边界族中。由外边界与外坐标图的剩余检验可知，这一族的无分歧部分模常数恰为六个余弦类的张成空间，在每条曲线上维数均为五。前文对该空间的局部取值同时抵消法适用于这一整族的无分歧部分。有理点的存在性仍未判定。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-fixed-sine-cuts.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-fixed-sine-cuts.py
 ~~~
 
 #### 首控制投影伽罗瓦闭包的有限 étale 中间扩张 {#ou-waist-three-six-galois-etale-obstruction}
@@ -730,8 +730,8 @@ $$\operatorname{Res}\left(h_i(z),[x^{m_i/2}]F(\varepsilon+x,z)\right).$$
 这些整数均非零。令 $S$ 为两个外坐标上所有这些整数的素因子。对 $S$ 外的素数，若 $t$ 约化为 $\varepsilon$，则 $z$ 整且约化为某个二次因子的单根。Hensel 给出相应的 $\mathbb Z_p$ 二次方程根 $r$。局部展开中，$x^{m_i/2}$ 的系数由最后一个结式保证是单位，$y^{m_i}$ 的系数由纤维因式分解保证是单位，所有权重 $2u+v<m_i$ 的系数为零。当 $v_p(x),v_p(y)>0$，若 $v_p(x)<2v_p(y)$，纯 $x^{m_i/2}$ 项独有最小赋值，若 $v_p(x)>2v_p(y)$，纯 $y^{m_i}$ 项独有最小赋值。两者都与方程不相容，故 $v_p(x)=2v_p(y)$ 为偶数。在两个边界剩余值以外，包括无穷远处，$f_t$ 的赋值为零。因此物理有理点的负平方类 $d,e$ 只支撑在这个显式有限集合。所测扭曲在更大素数处的可解性及全局有理点仍待判定。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-cover-hensel.py
-python3 books/omega-unification/replay/waist-three-six-kummer-support.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-hensel.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-support.py
 ~~~
 
 #### 两个处处局部可解的四次扭曲 {#ou-waist-three-six-kummer-adelic-first}
@@ -747,9 +747,9 @@ python3 books/omega-unification/replay/waist-three-six-kummer-support.py
 其余更大素数的约化几何整。设光滑正规化的亏格为 $g$，算术亏格至多为 $39^2=1521$。一个 delta 不变量为 $d$ 的奇点，上方至多有 $d+1\le2d$ 个几何正规化点。故约化的光滑有理点数至少为 $p+1-2g\sqrt p-2(1521-g)$。当 $p>(2\cdot1521)^2=9\,253\,764$ 时该式为正。光滑射影剩余点在相应仿射图内由 Hensel 提升。目标 4 的两个扭曲完成了局部检验，其全局有理点仍未判定。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-cover-prime-sweep.py <certificate-directory> --start 103
-python3 books/omega-unification/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
-python3 books/omega-unification/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-prime-sweep.py <certificate-directory> --start 103
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
 ~~~
 
 #### 外侧 Kummer 控制的二进平方类 {#ou-waist-three-six-dyadic-twist}
@@ -766,7 +766,7 @@ $$
 精确复算在两个半词中同时保留外侧商的模八读数、标架、相位、复位量和有符号比较量 $2J$。偶余弦在第 $3$ 边时，留下的剩余类词包含全部十六种单位平方类配对。在第 $5$ 边时，两项目标留下的配对恰为 $\{1,3,5,7\}\times\{1,7\}$。这些排除由完整不变量的有限剩余类比较给出。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-twist.py
 ~~~
 
 #### 素数三处的局部平方类 {#ou-waist-three-six-kummer-twist-three}
@@ -784,7 +784,7 @@ python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
 将每个球缩放至整坐标并取本原多项式。其模 $3$ 约化恰有一个零点，齐次二次项在 $\mathbb F_3$ 上各向异性。以精确奇点为原点平移后，常数项、一次项均消失。在同一剩余类内的任一其他点，设两个坐标差的赋值最小者为 $m>0$。二次项的赋值为 $2m$，次数至少三的项赋值都至少为 $3m$，所以方程在该点不能为零。若孤立平面点上方有一个光滑 $\mathbb Q_3$ 点，该点会有一维局部解析邻域。有限正规化映射会把其中无穷多个点映为互异的近邻平面点。这就排除了光滑曲线上的最后两种配对。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-kummer-twist-three.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-twist-three.py
 ~~~
 
 #### 素数五处的局部平方类 {#ou-waist-three-six-kummer-twist-five}
@@ -817,7 +817,7 @@ $$
 在 $x,z$ 中，权重四部分只剩 $z^2$ 和 $x^4$ 两项，系数赋值分别为 $14$ 和 $21$。异于中心时，两项中有限的最小赋值因奇偶不同而唯一。记 $\eta=\min(v_5(x),v_5(z)/2)\ge22$，最小赋值至多为 $4\eta+21$，任何高阶项赋值均至少为 $5\eta$。故只剩孤立中心。若孤立平面点或边界纤维上方有光滑 $\mathbb Q_5$ 点，由局部解析参数和到平面曲线映射的有限性，必有离开这些有限点的近邻点。因而四条光滑曲线排除全部十六种双奇配对。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-kummer-twist-five.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-twist-five.py
 ~~~
 
 #### 素数七处的局部平方类与扭曲的共同支集 {#ou-waist-three-six-kummer-twist-seven}
@@ -829,5 +829,5 @@ python3 books/omega-unification/replay/waist-three-six-kummer-twist-five.py
 外控制 $t=a,b$ 的 $f_t=(t-1)/(t+1)$ 是单位，除非在有限图中 $t\equiv1$ 或 $-1\pmod p$。在这两个剩余类中，$t-1,t+1$ 恰有一项为非单位，且 $C(t)=(1-t^2)/(1+t^2)$ 的赋值为 $|v_p(f_t)|$。所以任一扭曲参数的奇赋值至少消耗一单位复位赋值。$11,227$ 处的预算排除共同素因子。结合局部表及标记匹配的[二进排除](#ou-waist-three-six-dyadic-twist)，整除 $\gcd(|d|,|e|)$ 的每个素数都同余于 $1\pmod4$，且异于 $5$。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-kummer-twist-seven.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-twist-seven.py
 ~~~

@@ -251,3 +251,55 @@ $$
 ::: {.figure src="ch24-half-fall"}
 **时间过半，只落了不到六分之一。** 墨色曲线是径向自由落体的摆线解：横轴是 $t/t_{\mathrm{ff}}$，纵轴是 $r/r_0$。三个点标在 $\frac14, \frac12, \frac34$ 处，高度 $0.961$、$0.837$、$0.597$；青色的半程点高 $\frac{1 + \sin\theta^*}{2}$，右边的括号是这时落下的 $0.163$。按上例的公式实算；落体模型本身是文献结果，未在本书形式化。
 :::
+
+## 从剩余半径读出剩余时间 {#sec-radial-collision-time-bounds}
+
+记 $\rho=r/r_0$、$\tau=1-t/t_{\mathrm{ff}}$。释放时 $(\rho,\tau)=(1,1)$，撞击时两者都为零。Slepian 与 Philcox 的均匀球对称坍缩模型也使用这个无量纲摆线，他们的角度为 $\eta/2$。[Slepian 与 Philcox，式（2）](https://arxiv.org/abs/2103.09823v2)
+
+::: {.theorem #thm-radial-kepler-remaining-time title="径向摆线的剩余时间" lean="D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.cycloidal_remainingTime"}
+对上述轨迹，初始半径为正，$0\le\eta\le\pi$，则 $\rho\in[0,1]$，且
+$$
+\tau(\rho)=\frac2\pi\left(\arcsin\sqrt{\rho}-\sqrt{\rho(1-\rho)}\right).
+$$
+:::
+
+::: {.proof #pf-radial-kepler-remaining-time}
+令 $E=\pi-\eta$。半角恒等式给出 $\sqrt{\rho}=\sin(E/2)$ 与 $\sqrt{\rho(1-\rho)}=\frac{\sin E}{2}$。故右侧等于 $(E-\sin E)/\pi$，两个端点也包括在内。完整证明由 Lean 内核检查。
+:::
+
+括号内两项关于 $\sqrt{\rho}$ 的首项相同。在开区间内对两项之差求导，得到 $\sqrt{\rho}/\sqrt{1-\rho}$。从零积分并换元，得到归一化函数
+$$
+F(\rho)=\frac{\tau(\rho)}{\rho^{3/2}}
+=\frac2\pi\int_0^1\frac{\sqrt v}{\sqrt{1-\rho v}}\,\mathrm dv,
+\qquad 0<\rho\le1 .
+$$
+撞击端令 $F(0)=4/(3\pi)$，即连续延拓值。记
+$$
+a_n=\frac{4}{\pi(2n+3)}\frac{\binom{2n}{n}}{4^n},
+\quad P_N(\rho)=\sum_{n<N}a_n\rho^n .
+$$
+
+::: {.theorem #thm-radial-kepler-sharp-remainder title="任意截断阶数的最佳余项常数" lean="D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.normalizedProfile_hasSum D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.normalizedTail_spec D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.sharp_remainder_bounds D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.remainingTime_bounds"}
+在 $[0,1]$ 上，$F(\rho)=\sum_{n\ge0}a_n\rho^n$ 绝对收敛。对任意自然数 $N$，商 $(F(\rho)-P_N(\rho))/\rho^N$ 可连续延拓到零，并在 $[0,1]$ 上严格递增，端点值分别为 $a_N$ 和 $1-P_N(1)$。因此，对实数 $L,U$，不等式组
+$$
+ L\rho^N\le F(\rho)-P_N(\rho)\le U\rho^N
+ \quad(0\le\rho\le1)
+$$
+成立的充要条件为 $L\le a_N$ 且 $U\ge1-P_N(1)$。特别地，
+$$
+\frac{4}{3\pi}\rho^{3/2}\le\tau(\rho)\le\rho^{3/2}.
+$$
+:::
+
+::: {.proof #pf-radial-kepler-sharp-remainder}
+展开二项核并积分得到正系数 $a_n$。端点处的控制函数 $(1-v)^{-1/2}$ 可积。Lean 证明利用中心二项系数的递推式将系数控制在可望远镜求和的差分之下，从而得到可求和性。归一化余项是移位级数 $\sum_{j\ge0}a_{N+j}\rho^j$。正的一次项系数给出严格递增性，在零和一处的函数值决定最佳常数。取 $N=0$ 得到剩余时间界。完整证明由 Lean 内核检查。
+:::
+
+::: {.example #ex-radial-kepler-half-radius title="半径剩下一半时的剩余时间"}
+当 $\rho=1/2$ 时，剩余时间分数是 $\tau=1/2-1/\pi$。保留归一化函数的一项，利用首个余项的最佳常数，有
+$$
+a_0+\frac{a_1}{2}\le 2\sqrt2\,\tau\le a_0+\frac{1-a_0}{2},
+\qquad a_0=\frac4{3\pi},\quad a_1=\frac2{5\pi}.
+$$
+两侧界与精确值采用相同的时间归一化，直接来自 $N=1$ 的最佳余项界。
+:::

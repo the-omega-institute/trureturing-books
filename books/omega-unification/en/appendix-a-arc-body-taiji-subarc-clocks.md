@@ -757,7 +757,7 @@ $$
 F_{a_1},F_{a_2},F_{a_3},G_{a_3},G_{a_4}>0,\qquad
 G_{a_i}F_{a_3}-G_{a_3}F_{a_i}<0\quad(i=1,2).
 $$
-The integer interval calculation and the derivative enclosures replay with Python 3 using the source file books/omega-unification/replay/short-orthogonal-clock-minimax.py.
+The integer interval calculation and the derivative enclosures replay with Python 3 using the source file experiments/ch39-omega-research/replay/short-orthogonal-clock-minimax.py.
 
 `ARGUED` Any competitor with objective at most $e_*$ lies in that box. Lower $a_4$ to $-e_*$, decreasing $G$ while leaving $F$ fixed. At the given first two coordinates the value of $F$ at $a_3=x_*$ is at most $-e_*$, where $x_*$ is the displayed root coordinate. The starting $F$ is at least $-e_*$. Thus lowering $a_3$ reaches $F=-e_*$ within the box and decreases $G$. Raise $a_1,a_2$ to $e_*$ along this level. At every increase, $F$ at the current $a_3$ is at least $-e_*$ and $F$ at $x_*$ is at most $-e_*$. Strict increase in $a_3$ fixes the next coordinate between $x_*$ and its current value. The constrained derivatives decrease $G$ during both increases. At the final point $(e_*,e_*,x_*,-e_*)$ one has $G=e_*$. The competitor therefore has $G\ge e_*$. Strictness of the derivative bounds also determines the minimizing coefficients up to reversal and simultaneous reversal of the $b_i$.
 
@@ -851,7 +851,7 @@ so $B>A$. Also $b_{AB}\ge d+C-B>t-B$. If $D$ precedes $A$, then $b_{DB}\le t-D-B
 
 The two-adic integrality of $c$ at a rational right join makes its reduced denominator $D$ odd, so an odd return requires $D^3\mid N$. In the exact rational Cayley setting $\tan(\alpha/2)=r/s$ in lowest terms, with $\gamma=s/(2r)$, the reduced denominator of $c$ is at least $(r^2+s^2)/2>2\gamma^2$. Thus $N>8\gamma^6$ on this rational calibration.
 
-Under RH take an actual positive zero ordinate $\gamma>1/2$ and the target overlap $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$. If an exact odd return with rational overlap $c'$ matches the per-leg clock $T_\gamma=-\log c_\gamma$ up to relative tolerance $\eta\ge0$, then $c'\ge c_\gamma^{1+\eta}$. Convexity gives $1-c'\le(1+\eta)(1-c_\gamma)$. The reduced denominator of $c'$ is at least $1/(1-c')$, so
+Using the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), take an actual positive zero ordinate $\gamma>1/2$ and the target overlap $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$. If an exact odd return with rational overlap $c'$ matches the per-leg clock $T_\gamma=-\log c_\gamma$ up to relative tolerance $\eta\ge0$, then $c'\ge c_\gamma^{1+\eta}$. Convexity gives $1-c'\le(1+\eta)(1-c_\gamma)$. The reduced denominator of $c'$ is at least $1/(1-c')$, so
 
 $$
 N\ge\left(\frac{4\gamma^2+1}{2(1+\eta)}\right)^3.
@@ -915,7 +915,7 @@ $$
 =\prod_i\bigl(T+a_i-\mathrm i(-1)^i\bigr).
 $$
 
-The two products are identical polynomials exactly when the even and odd offset multisets agree, as is seen from their roots with imaginary part $+1$. If the multisets agree, the arctangent increments cancel in pairs for sufficiently large $|T|$. They give arbitrarily small nonconstant periodic phases. If the polynomials differ, their equality permits only finitely many real $T$, so it excludes such a family approaching a common phase, which would require $|T|\to\infty$. This gives the criterion together with the seam equation. At a common $\lambda$ every step of $\lambda a_i$ is $\pm1$, so $\lambda a_i\equiv i\pmod2$. Thus equal-angle horizontal cyclic right routes are locally rigid up to a common phase. This includes any such route at a common Cayley angle under classical RH as input [@thm-ou-ch03-imported-rh].
+The two products are identical polynomials exactly when the even and odd offset multisets agree, as is seen from their roots with imaginary part $+1$. If the multisets agree, the arctangent increments cancel in pairs for sufficiently large $|T|$. They give arbitrarily small nonconstant periodic phases. If the polynomials differ, their equality permits only finitely many real $T$, so it excludes such a family approaching a common phase, which would require $|T|\to\infty$. This gives the criterion together with the seam equation. At a common $\lambda$ every step of $\lambda a_i$ is $\pm1$, so $\lambda a_i\equiv i\pmod2$. Thus equal-angle horizontal cyclic right routes are locally rigid up to a common phase. This includes any such route at a common Cayley angle obtained from the actual zeros using [@thm-ou-ch03-imported-rh].
 
 Variable angles give an exact round example with nonconstant phase motions. Set $K=\mathbf k$ and take six axes $(\mathbf i,\mathbf j,-\mathbf i,\mathbf j,\mathbf i,-\mathbf j)$ with positive tangents $(t,(2t)^{-1},2t,(2t)^{-1},t,t^{-1})$. Their offsets are $(0,2,1,0,2,1)$ and the seam equation holds. Let $W$ be the product of the unnormalized factors $1+U_i\tan\alpha_i$. At $t=1/8$ and $t=1/2$ the real parts are positive and $4(\Re W)^2-|W|^2$ is respectively $-659434929/65536$ and $267/2$. Continuity gives $\Re W/|W|=1/2$ between those values. Repeating that normalized motif three times returns to the negative lift in eighteen legs. The offset multisets agree along the full route, so the nonconstant phase family preserves every round right join. Exact reachability by the bilateral gates remains open.
 

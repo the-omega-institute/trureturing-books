@@ -207,6 +207,26 @@ $$
 
 单独一个 $-1$ 是整体符号，按下一节的讨论它不改变任何单路测量读数；只有让转过一整圈的分支与没有转的分支重新相遇（如 [@ex-rotor-two-turns] 末尾的干涉情形），这个符号才成为可以观测的相对相位。
 
+### 5.2.1 消掉前几阶谐波需要多少个有理平面相位因子？ {#sec-qg-dyadic-rational-planar-rule}
+
+设相对平面相位因子 $z=x+iy$ 出现的概率为 $w$，它对第 $k$ 阶谐波的贡献为 $wz^k$。计数使用的单位圆坐标就是 $z$。所有贡献之和为零时，这一阶谐波便被消掉。这里计算互不相同的有理单位相位数，并允许各点具有不同的正权重。
+
+::: {.proposition #prop-qg-dyadic-rational-planar-rule title="消掉二幂阶以内谐波的最小支撑" lean="D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction.lower D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/SharpSupport.attain"}
+令 $m=2^a$，其中 $a\ge0$ 为整数。在有理单位圆 $C(\mathbb Q)=\{x+iy:x,y\in\mathbb Q,\ x^2+y^2=1\}$ 上，对所有满足 $M_k=\mathbb E[z^k]=0$（$1\le k\le m$）的有限支撑正概率测度，支撑点数的最小值为 $2m$。有理正权重即可达到这个下界，即使允许任意正实权重，最小值也相同。
+:::
+
+::: {.proof #pf-qg-dyadic-rational-planar-rule}
+$1,z,\ldots,z^m$ 的格拉姆矩阵有矩阵元 $M_{k-j}$。由 $M_0=1$ 及 $M_{-k}=\overline{M_k}$，它是单位矩阵，故支撑点数 $n\ge m+1$。若 $m<n<2m$，设 $P(X)=\prod_{j=1}^n(X-z_j)=\sum_{j=0}^n p_j X^j$。对 $z^{-m}P(z)=0$ 取期望，除常数项外各项的指数绝对值都在 $1$ 与 $m$ 之间，故 $p_m=0$。
+
+将每个点写为 $(A+iB)/D$，其中 $(A,B,D)$ 互素且 $D>0$。在 $A^2+B^2=D^2$ 中看模四的平方数可知，$D$ 为奇数，两个直角边长的整数坐标一奇一偶。在允许奇分母的高斯整数环中模 $1+i$ 约化，每个点在 $\mathbb F_2$ 中都变为 $1$。于是 $P(X)=(1+X)^n=(1+X^m)(1+X)^{n-m}$。因为 $n-m<m$，右边的 $X^m$ 系数为一，与 $p_m=0$ 矛盾。
+
+为达到下界，从全部 $2m$ 次单位根上的等权测度出发，其中包括 $1,-1$。等比求和给出 $M_1=\cdots=M_m=0$。固定两个实点，用稠密的有理参数式 $z(t)=(1-t^2+2it)/(1+t^2)$，将上半圆内的 $m-1$ 个点及其共轭成对作小扰动。在 $m+1$ 个互异实部 $x_j$ 上解方程 $\sum_j W_j T_k(x_j)=\mathbf1_{k=0}$（$0\le k\le m$），其中 $T_k(\cos\theta)=\cos(k\theta)$。多项式 $T_k$ 的次数依次从零到 $m$，故求值矩阵可逆。扰动前，共轭对合并后的权重在端点为 $1/(2m)$，在每个内部横坐标为 $1/m$。解随节点连续变化，所以扰动足够小时仍为正。横坐标取有理数时，解也为有理数。把每个内部权重均分给共轭的两点，对 $1\le k\le m$，有 $\operatorname{Re}M_k=\sum_j W_jT_k(x_j)=0$，由共轭对称又有 $\operatorname{Im}M_k=0$。
+:::
+
+当 $m=4$ 时，给 $1,-1$ 各分配 $39/256$，给 $i,-i$ 各分配 $11/144$，再给 $(\pm3\pm4i)/5$ 的四种符号组合各分配 $625/4608$。权重和为一，前四个复矩均为零。当 $m=32$ 时，定理给出的最小带权节点数恰为 $64$。[两项算例的精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3307644b12088cb7f216a75622a19f007ced919d/experiments/ch39-omega-research/replay/route-readout-certificates/dyadic_planar_phases.py)
+
+改用等权时，即使允许重复选点，$64$ 项也无法消掉第四谐波。事实上，奇数的平方模八为一，因而本原三元组里的偶直角边一定能被四整除。由 $x=A/D$、$y=B/D$ 和 $D$ 为奇数，在奇分母有理数环中有 $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$。于是 $64$ 个四次幂的实部之和模 $128$ 为 $64$。这项计算的对象是平面单位相位。Octarcon 的双侧门由一对四元数旋子作用。[Octarcon 门模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) [Lean 验证](lean:D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth.equal_weight_fourth)
+
 ## 5.3 全局相位与相对相位：为什么单根线的自转不可见，唯有一组线的夹角才张出面积？ {#sec-global-vs-relative-phase}
 
 在彻底搞懂了“复相位就是二向量平面内的旋转角”之后，困扰无数学生的一道经典难题——**为什么全局相位 $e^{i\alpha}\lvert\psi\rangle$ 在物理上完全不可观测，而叠加态里的相对相位 $\lvert 0\rangle + e^{i\phi}\lvert 1\rangle$ 却能决定干涉条纹的生死？**——便迎刃而解了。
@@ -263,6 +283,40 @@ $$
 ::: proof
 三次参考曝光直接给出 $z,a,b$。终端读数扣除 $z$ 后，从 $(C,S)$ 到 $(u,v)$ 的矩阵两行为 $(a,b)$ 和 $(b,-a)$。它的平方是单位矩阵的 $G$ 倍。$G>0$ 时由此得到反演式，所还原向量的长度平方为 $H/G$。$G=0$ 时，不论旋转为何，两项终端读数都等于零位，半周旋转亦然。完整证明由 Lean 内核检查。
 :::
+
+**已知增益能省下一次读数吗？** 设增益 $g=\sqrt{a^2+b^2}>0$ 已知，偏置 $z$ 和探测器方向仍未知。两条路线都用同一对正交指针。记两条路线的有序读数对为 $A,B$，令 $j=(1,1)$。给定偏置 $z$，两个探测向量应为 $d=A-zj$ 和 $v=B-zj$。我们要测的转动把 $v$ 送到 $d$。
+
+::: {.theorem #thm-affine-known-gain-matched-fit title="已知增益时匹配读数的转动" lean="D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.matched_fit_iff"}
+设已知增益 $g>0$。在同一组有序标准正交基下，分别以 $A,B$ 记参考路和待测路的读数。令 $j=(1,1)$、$w=A-B$、$m=(A+B)/2$、$D=g^2-\|w\|^2/4$。
+
+- 若 $A=B$，存在拟合当且仅当 $(A_1-A_2)^2\le 2g^2$，相容转动只有恒等转动。
+- 若 $j\cdot w\ne0$，定义 $z_0=(m\cdot w)/(j\cdot w)$。存在拟合当且仅当 $\|m-z_0j\|^2=D$。此时转动唯一，余弦为 $1-\|w\|^2/(2g^2)$，正弦为 $\det(m-z_0j,w)/g^2$。
+- 若 $w\ne0$ 且 $j\cdot w=0$，存在拟合当且仅当 $m\cdot w=0$ 且 $D\ge0$。在相容的情形下，余弦为 $1-\|w\|^2/(2g^2)$，可能的正弦为 $\pm\sqrt{D/2}(w_2-w_1)/g^2$。若 $D=0$，只有半圈转动。若 $D>0$，有两个互逆转动。
+:::
+
+::: {.proof #pf-affine-known-gain-matched-fit}
+偏置可实现，当且仅当 $d=A-zj$ 与 $v=B-zj$ 的范数都为 $g$。公共范数为正，于是从 $v$ 到 $d$ 的转动唯一。将两个平方范数相减并取平均，得到等价条件
+
+$$
+(m-zj)\cdot w=0,\qquad \|m-zj\|^2=D.
+$$
+
+由弦长关系 $\|d-v\|^2=\|w\|^2$，转角余弦为 $1-\|w\|^2/(2g^2)$。按上面五次读数的定向，转角正弦为 $\det(v,d)/g^2=\det(m-zj,w)/g^2$。
+
+当 $w=0$ 时，$\|A-zj\|^2$ 关于 $z$ 的最小值为 $(A_1-A_2)^2/2$。配方可得，若 $(A_1-A_2)^2\le 2g^2$，相容的偏置为 $z=(A_1+A_2)/2\pm\sqrt{g^2/2-(A_1-A_2)^2/4}$。当 $j\cdot w\ne0$ 时，第一个方程把偏置唯一确定为 $z_0$。当 $w\ne0$ 且 $j\cdot w=0$ 时，第一个方程要求 $m\cdot w=0$，于是 $m-zj$ 位于 $j$ 张成的直线上。在这条直线上，$D=0$ 时中心只能为零，$D>0$ 时有两个相反的中心。这些中心对应偏置 $z=m_1\mp\sqrt{D/2}$。当 $D=0$ 时，两式都给出 $m_1$。当 $D>0$ 时，两个中心与 $w$ 的行列式非零且异号。完整证明由 Lean 内核检查。
+:::
+
+例如 $A=(0,g)$、$B=(g,0)$ 时，偏置 $0$ 和 $g$ 分别给出正向、反向的四分之一圈。换一组指针，能否对所有探测器和转动都消除这种歧义？
+
+::: {.theorem #thm-affine-known-gain-four-shot-collision title="四次固定曝光容许半圈歧义" lean="D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.four_shot_collision"}
+任选一个至多四次曝光的固定表，在读数前指定每次曝光的路线和单位指针。对任何给定的 $g>0$，都有两组增益等于 $g$、读数完全相同、有向转动相差半圈的参数。
+:::
+
+::: {.proof #pf-affine-known-gain-four-shot-collision}
+如果某条路线的指针至多张成一条直线，就取两个垂直于该直线、长度为 $g$ 且互为相反向量的探测向量。保持另一路的探测向量和偏置固定。每个读数相同，而两个转动相差半圈。否则每条路线都有两根线性无关的指针。设 $ae$、$bf$ 分别与本路线的两根指针点积都为 $1$，其中 $a,b>0$，而 $e,f$ 是单位向量。记正向四分之一圈为 $J$，取 $t=g/\sqrt{a^2+b^2}$。令 $d_\pm=t(\pm ae+bJe)$、$v_\pm=t(\pm bf-aJf)$，对应两组的共同偏置为 $\mp t$。四个向量的长度都等于 $g$。偏置变化抵消每根指针上的投影变化。若 $U$ 是把 $f$ 转到 $e$ 的保向转动，则 $UJv_+=d_+$、$-UJv_-=d_-$。这时两个可实现转动也相差半圈。 完整证明由 Lean 内核检查。
+:::
+
+上面的五次读数达到这个下界。参考路的两根反向指针直接确定公共偏置。
 
 ## 5.4 单比特常见量子门（$X, Y, Z, H, S, T$）的纯几何旋子图鉴 {#sec-single-qubit-gates-as-rotors}
 

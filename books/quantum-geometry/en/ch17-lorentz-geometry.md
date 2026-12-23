@@ -231,6 +231,138 @@ $$
 with **strict inequality** $\Delta\tau < \Delta t$ (time dilation) whenever the spatial displacement is nonzero ($\Delta w \neq 0$, or $\Delta x \neq 0$ in $1+1$ dimensions) and **equality** $\Delta\tau = \Delta t$ along a rest worldline ($\Delta w = 0$). By contrast, a photon propagates along a nonzero null displacement $\Delta w \neq 0$ on the null cone $q(\Delta v) = 0$ (where $\Delta\tau = 0$, the singular limit $\eta \to \pm\infty$) and possesses no comoving inertial rest frame. See R. P. Feynman, R. B. Leighton & M. Sands, *The Feynman Lectures on Physics*, Vol. I, chs. 15–17 (Addison–Wesley, 1963); and D. Hestenes, *Space-Time Algebra* (Gordon and Breach, 1966).
 :::
 
+### The resultant boost and rotation of two noncollinear boosts {#sec-two-boost-wigner}
+
+Boosts along one line add signed rapidities. With two different axes, the product also rotates the spatial frame. To give that rotation a sign, use active boosts and orient the spatial plane from $+z$ to $+x$ about $+y$. Use the real signed rapidities $a$ along the $+z$ axis and $b$ along the axis making an oriented angle $\theta$ from $+z$ toward $+x$. The first boost acts before the second.
+
+::: {.theorem #thm-two-boost-wigner-image title="Joint Image of the Resultant Rapidity and Wigner Angle" lean="D5/S3/Geometry/Lorentz/TwoBoostWigner.polar D5/S3/Geometry/Lorentz/TwoBoostWigner.reversal_and_rapidity D5/S3/Geometry/Lorentz/TwoBoostWigner.joint_image"}
+Let $\gamma\ge0$ be the resultant boost rapidity and $2\phi$ the signed Wigner rotation, with $|\phi|<\pi/2$. Put
+$$
+ A=\cosh(a/2)\cosh(b/2),\qquad B=\sinh(a/2)\sinh(b/2),\qquad
+ \rho=\cosh(\gamma/2).
+$$
+Then
+$$
+ \rho\cos\phi=A+B\cos\theta,\qquad
+ \rho\sin\phi=B\sin\theta .
+$$
+The attainable pairs $(\rho,\phi)$ are exactly the points on this circle expressed in polar coordinates, with $\rho>0$ and $|\phi|<\pi/2$. When $B\ne0$, each pair determines one relative direction modulo $2\pi$. Reversing the boost order sends $\phi$ to $-\phi$ and preserves $\gamma$. When $B=0$, every direction gives $(\rho,\phi)=(A,0)$.
+:::
+
+::: proof
+In the real two-dimensional spin representation, the first boost is $\operatorname{diag}(e^{a/2},e^{-a/2})$. The second is the corresponding diagonal matrix for $b$, conjugated by the planar spin rotation through $\theta/2$. In their ordered product $M$, half the trace is $x=A+B\cos\theta$ and half the lower-minus-upper off-diagonal difference is $y=B\sin\theta$. Since $x\ge A-|B|=\min(\cosh((a-b)/2),\cosh((a+b)/2))\ge1$, the angle of $(x,y)$ lies between $-\pi/2$ and $\pi/2$. Let $O(\phi)$ be the spin rotation at that angle. Then $P=MO(-\phi)$ is symmetric with trace $2\sqrt{x^2+y^2}$ and determinant one, so it is positive definite. The induced spatial rotation doubles the spin angle. The rest vector goes to $MM^{\mathsf T}=P^2$ in the spin representation, giving time component $2\rho^2-1=\cosh\gamma$. Reversing the order transposes $M$ and replaces the orthogonal polar factor by its transpose. When $B\ne0$, recover the relative direction by taking the angle of the unit vector $((\rho\cos\phi-A)/B,\rho\sin\phi/B)$. For $B<0$, using the positive circle radius $|B|$ replaces the direction parameter by $\theta+\pi$.
+:::
+
+::: {.theorem #thm-two-boost-wigner-fibers title="Two Possible Resultant Rapidities at a Fixed Signed Rotation" lean="D5/S3/Geometry/Lorentz/TwoBoostWigner.signed_fibers D5/S3/Geometry/Lorentz/TwoBoostWigner.radial_fibers"}
+Suppose $B>0$. The attainable half-angles are $|\phi|\le\arcsin(B/A)$. At each attainable angle the possible radial values are exactly
+$$
+ \rho_\pm=A\cos\phi\pm\sqrt{B^2-A^2\sin^2\phi}.
+$$
+Both values are positive. They coincide exactly at the two angular extremes, where the relative angle satisfies $\cos\theta=-B/A$. At every other attainable angle there are two distinct resultant rapidities. If $G_\pm=\cosh(\gamma_\pm)$ are their Lorentz factors, then
+$$
+ (G_-+1)(G_++1)=(\cosh a+\cosh b)^2 .
+$$
+At either angular extreme the common Lorentz factor is $\cosh a+\cosh b-1$. At zero rotation the opposing and aligned axes give $|a-b|$ and $|a+b|$, respectively. Equal nonzero rapidities on opposing axes give $\gamma=0$.
+
+For a fixed radius, the inverse question has the following answer. The attainable radii form $[A-B,A+B]$. At each radius in this interval the possible half-angles are
+$$
+ \phi_\pm=\pm\arccos\!\left(\frac{\rho^2+A^2-B^2}{2A\rho}\right).
+$$
+They are distinct in the interior and coincide at zero at the two endpoints.
+:::
+
+::: proof
+Substituting the polar coordinates into the circle equation gives a quadratic in $\rho$. Its discriminant vanishes exactly at tangency. The two roots multiply to $A^2-B^2>0$, and the positive sum $2A\cos\phi$ places both roots on the same ray. The identity $2(A^2-B^2)=\cosh a+\cosh b$ converts their product into the Lorentz-factor relation. Solving the circle equation for $\cos\phi$ gives the two signs at a fixed radius. The distances from the origin to the nearest and farthest points are $A-B$ and $A+B$. At these points the circle lies on the positive real axis.
+:::
+
+The forward Lorentz-factor relation is in O'Donnell and Visser (2011, eqs. 19–23). The angular extremum also follows from Alekseeva's hyperbolic triangle area maximum for two fixed sides (Theorem 2). The inverse formulas exhibit the two boost magnitudes on the same signed-rotation ray. [O'Donnell and Visser](https://arxiv.org/pdf/1102.2001v2) · [Alekseeva](https://arxiv.org/abs/0911.5319)
+
+For a different inverse problem, encode each boost direction in its axis so that its rapidity magnitude is nonnegative. Let $a,b\ge0$ be those magnitudes and write $s=a+b$. In the coordinates of [@thm-two-boost-wigner-image], write the phase point as $z=x+iy=\rho(\cos\phi+i\sin\phi)$.
+
+::: {.theorem #thm-two-boost-rapidity-disk title="The phase disk for a fixed total rapidity" lean="D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.phase_disk D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.inverse_split D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.right_tip"}
+For $s\ge0$, put $C=\cosh(s/2)$. The phase points reachable with total rapidity $s$, and those reachable with total rapidity at most $s$, both fill the closed disk of diameter $[1,C]$ on the real axis. Its inequalities are
+$$
+  1\le x\le C,\qquad y^2\le (x-1)(C-x).
+$$
+For a point in the disk with $x<C$, the sum $s$ fixes the two magnitudes up to exchange. They are $(s+d)/2$ and $(s-d)/2$, where
+$$
+  d=2\operatorname{arcosh}\!\left(x-\frac{y^2}{C-x}\right).
+$$
+At the right endpoint $z=C$, every split of $s$ works. The directions must agree when both boosts are nonzero. When one boost is zero, the angle $\theta$ is arbitrary.
+:::
+
+::: {.proof #pf-two-boost-rapidity-disk}
+With $A,B$ as above, the hyperbolic addition formulas give $A+B=C$ and $A-B=D=\cosh((a-b)/2)$. Each split traces the circle of diameter $[D,C]$, on which $y^2=(x-D)(C-x)$. The value of $D$ ranges from $1$ to $C$ as $|a-b|$ ranges from $0$ to $s$. For $x<C$, the circle equation gives $D=x-y^2/(C-x)$. The disk inequality gives $1\le D\le x<C$, so this split exists. Strict increase of $\cosh$ on $[0,\infty)$ makes the magnitudes unique up to exchange. At $x=C$ the disk forces $y=0$, and the circle reaches this point when $\cos\theta=1$ or $B=0$. As $s$ increases, the disks are nested, so the upper bound on the sum gives the same set.
+:::
+
+::: {.theorem #thm-two-boost-minimum-rapidity title="The least total rapidity for a prescribed phase point" lean="D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.attainable_sums D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.minimizing_splits"}
+The point $z=1$ is reachable with every nonnegative total rapidity. All other reachable points have $x>1$. For any $x>1$, the reachable sums are exactly $s\ge s_{\min}$, where
+$$
+  s_{\min}=2\operatorname{arcosh}\!\left(x+\frac{y^2}{x-1}\right).
+$$
+If $y\ne0$, a realization at this minimum has $a=b=s_{\min}/2$ and its direction is fixed modulo $2\pi$. With $C=\cosh(s_{\min}/2)$, the exact direction is given by
+$$
+  \cos\theta=\frac{2x-C-1}{C-1},\qquad \sin\theta=\frac{2y}{C-1}.
+$$
+If $y=0$, every split at the minimum is attainable with the directions specified at the right endpoint of [@thm-two-boost-rapidity-disk].
+:::
+
+::: {.proof #pf-two-boost-minimum-rapidity}
+For $x>1$, solve the disk inequality for $C$ to obtain $C\ge x+y^2/(x-1)$. At equality with $y\ne0$, the inverse formula gives $D=1$, which forces $a=b$. Then $A=(C+1)/2$ and $B=(C-1)/2>0$. Substitution into $x=A+B\cos\theta$ and $y=B\sin\theta$ gives the two direction equations, and they in turn realize $z$. For $y=0$, equality gives the right endpoint $C=x$. When $x=1$, the disk forces $y=0$, and equal magnitudes in opposite directions give $z=1$ at any sum.
+:::
+
+For $z=2+i$, the least total rapidity is $2\operatorname{arcosh}3$. At $a=b=\operatorname{arcosh}3$, the circle has $A=2$ and $B=1$, so the prescribed point occurs at $\theta=\pi/2$.
+
+**Close the path with a third boost.** In the polar decomposition $M=H O(\phi)$ of [@thm-two-boost-wigner-image], apply the inverse boost $H^{-1}$ on the left. The rest vector is represented by the identity matrix. The two forward boosts send it to $MM^{\mathsf T}=H^2$. The positive square root $H$ supplies the unique positive inverse boost $H^{-1}$ returning it to the identity. The remaining spatial rotation is $\Omega=2\phi$, with the same orientation convention as above. Write $c\ge0$ for the return rapidity. The positive matrix $H$ has determinant one and trace $2|z|$, so its eigenvalues are $e^{c/2},e^{-c/2}$ with $\cosh(c/2)=|z|$. Count all three lengths in $P=a+b+c$.
+
+::: {.theorem #thm-three-boost-signed-slice title="Signed angles at a fixed budget and return rapidity" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.signed_slice_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.inverse_slice D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.right_tip_slice"}
+Fix $P\ge0$ and $c\ge0$. Such a closed path exists exactly when $2c\le P$. Put $C=\cosh((P-c)/2)$ and $r=\cosh(c/2)$. When $2c\le P$, the attainable signed angles are exactly those satisfying
+$$
+|\Omega|\le 2\arccos\!\left(\frac{r^2+C}{(C+1)r}\right).
+$$
+If $2c<P$, set $x=r\cos(\Omega/2)$, $y=r\sin(\Omega/2)$, and
+$$
+D=x-\frac{y^2}{C-x},\qquad d=2\operatorname{arcosh}D,\qquad
+A=\frac{C+D}{2},\quad B=\frac{C-D}{2}.
+$$
+The two forward magnitudes are $(P-c+d)/2$ and $(P-c-d)/2$ in either order. Their relative direction is fixed modulo $2\pi$ by $\cos\theta=(x-A)/B$ and $\sin\theta=y/B$. If $2c=P$, then $\Omega=0$ and every split of $P-c$ is possible. Two nonzero forward boosts must align. A zero forward boost leaves the angle parameter free.
+:::
+
+::: {.proof #pf-three-boost-signed-slice}
+Left multiplication by $H^{-1}$ leaves the spin rotation $O(\phi)$. On the circle $x^2+y^2=r^2$, the disk condition in [@thm-two-boost-rapidity-disk] reduces to $(C+1)x\ge r^2+C$. The forward rapidity sum is $P-c=a+b\ge0$. Under this condition, the circle meets the disk exactly when $r\le C$. Both $c/2$ and $(P-c)/2$ are nonnegative, so monotonicity of $\cosh$ makes this equivalent to $2c\le P$. The allowed points on that circle give the stated interval. For $r<C$, one has $x<C$ and the inverse disk formula recovers $D$. Then $B>0$ and the circle parametrization gives the direction. For $r=C$, only the right endpoint of the disk remains, so the right endpoint conditions apply. At zero return rapidity with $P>0$, the same inverse gives $D=1$, $a=b=P/2$ and $\theta\equiv\pi\pmod{2\pi}$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-three-boost-total-rotation title="Largest signed rotation under a total rapidity budget" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality"}
+At fixed $P\ge0$, the attainable angles fill $[-\Omega_*,\Omega_*]$, where
+$$
+\Omega_*=2\arccos\!\left(\frac{3R^2-1}{2R^3}\right)
+=4\arctan\!\sqrt{\tanh(P/4)\tanh^3(P/12)},\qquad R=\cosh(P/6).
+$$
+For $P>0$, the two endpoint angles occur exactly at the realizations with $a=b=c=P/3$. Every intermediate angle is already attainable with $c=P/3$. For $P=0$, all three magnitudes and the rotation are zero.
+:::
+
+::: {.proof #pf-three-boost-total-rotation}
+Let $T=P/2$ and $u=c/2$. The argument of the inverse cosine in the fixed-return bound is
+$$
+F(u)=\frac{\cosh^2 u+\cosh(T-u)}{(1+\cosh(T-u))\cosh u},
+\qquad 0\le u\le T/2 .
+$$
+For $P>0$, differentiate and factor.
+
+$$
+F'(u)=\frac{\sinh u\,\sinh((3u-T)/2)\,\sinh T}
+{2\cosh^2 u\,\cosh^3((T-u)/2)}.
+$$
+
+On the interior of the allowed interval, the sign is that of $\sinh((3u-T)/2)$. Thus $F$ has its unique minimum at $u=T/3$. The two endpoint angles at this return length lie on the boundary of the forward disk, so its inverse gives $D=1$ and hence $a=b$. Substituting $u=T/3$ gives $F=(3R^2-1)/(2R^3)$. The half-angle identity for the inverse cosine, with $\tanh(3x)=(3\tanh x+\tanh^3 x)/(1+3\tanh^2 x)$ at $x=P/12$, gives the arctangent form. The full proof is checked by the Lean kernel.
+:::
+
+The hyperbolic area of the rapidity triangle gives the magnitude of the rotation (Rhodes and Semon, Eq. (113b)).[^rhodes-semon-wigner] At fixed perimeter $P$, the equilateral triangle maximizes that area (Hirsch et al., Proposition 3.7).[^hirsch-hyperbolic-polygons]
+
+[^rhodes-semon-wigner]: Rhodes, John A., and Mark D. Semon. 2004. “Relativistic Velocity Space, Wigner Rotation, and Thomas Precession.” *American Journal of Physics* 72 (7), 943–960. [10.1119/1.1652040](https://doi.org/10.1119/1.1652040).
+
+[^hirsch-hyperbolic-polygons]: Hirsch, Jack, Kevin Li, Jackson Petty, and Christopher Xue. 2021. “Certain Hyperbolic Regular Polygonal Tiles are Isoperimetric.” *Geometriae Dedicata* 214, 65–77. [10.1007/s10711-021-00605-2](https://doi.org/10.1007/s10711-021-00605-2).
+
 ## 17.4 Worldline segments and proper time {#sec-proper-time-segments}
 
 In axiomatic treatments of spacetime geometry, [@prop-null-cone-rigidity] is frequently packaged in existential form: any real quadratic form vanishing on the Minkowski null cone is a scalar multiple of $\operatorname{minkowski}_d$.
@@ -287,6 +419,51 @@ $$
 
 Segment-by-segment invariance of $q$ guarantees that every inertial frame computes $\tau(\gamma_{\mathrm{bent}}) = 8$ and $\tau(\gamma_{\mathrm{rest}}) = 10$, not that distinct worldlines sharing endpoints have equal proper time. Because spatial displacement enters $t^2 - \norm{\Delta w}^2$ with a minus sign, any spatial detour reduces total proper time. In the extreme null case $v_{\mathrm{null}} = (1, 1)$, $q(1, 1) = 1^2 - 1^2 = 0$ ($\Delta\tau = 0$), and a photon on the null cone admits no rest frame.
 :::
+
+**Fix the speed budget as well as the endpoints.** Let $T$ be the elapsed coordinate time in one inertial frame. For each inertial leg let $p_i$ be its duration divided by $T$ and let $v_i$ be its spatial velocity in units $c=1$. The mean velocity $m=\sum_i p_i v_i$ fixes the displacement $Tm$. An additional constraint fixes $s=\sum_i p_i\|v_i\|^2$, the time average of squared speed. We can vary the legs and their durations while keeping both quantities fixed.
+
+::: {.theorem #thm-worldline-proper-time-moments title="Exact proper-time interval at fixed velocity moments" lean="D5/S3/Geometry/Lorentz/WorldlineProperTimeMoments.properTime_moments"}
+In a nonzero real inner-product space, consider finite causal legs with $\|v_i\|\le1$. Write $a=\|m\|$. The given moments are feasible exactly when $a^2\le s\le1$. The exact interval of accumulated proper times is
+
+$$
+T\bigl[L(a,s),\,\sqrt{1-s}\bigr],\qquad
+L(a,s)=
+\begin{cases}
+1-s,& a\le s,\\[2pt]
+(1-a)\sqrt{\dfrac{1-s}{1-2a+s}},& s<a .
+\end{cases}
+$$
+
+Every value has a witness with at most five positive-duration collinear legs. The upper endpoint holds exactly when all positive-duration legs have squared speed $s$. For $a\le s$, the lower endpoint holds exactly when those legs have speed $0$ or $1$. For $s<a$, it holds exactly when all such legs point along $m$ and have speed $(a-s)/(1-a)$ or $1$.
+:::
+
+::: proof
+Cauchy–Schwarz bounds the mean of $\sqrt{1-\|v_i\|^2}$ by the square root of its second moment. The chord bound $\sqrt{1-r^2}\ge1-r^2$ gives the first lower endpoint, with rest and null legs as witnesses. For the second, write $\sqrt{1-r^2}=(1-r)\sqrt{(1+r)/(1-r)}$ for $r<1$. The tangent to the convex factor at $(a-s)/(1-a)$ gives the sharp lower bound after averaging, since the mean speed is at least $a$. The equality witness uses the tangent speed and the null speed, both along $m$. Allocating coordinate time between two extremizing paths realizes every intermediate value at the same two moments. The full proof is checked by the Lean kernel.
+:::
+
+In the two-leg example, $T=10$, $a=0$ and $s=9/25$. Both legs have speed $3/5$, so they attain the upper endpoint $8$. To attain the lower endpoint, spend $32/5$ units of coordinate time at rest and $9/5$ units on each of two opposite null legs. The total displacement is still zero and the second moment is still $9/25$. Only the rest leg adds proper time, giving $32/5$. The straight rest worldline spends all $10$ units at rest and has $s=0$.
+
+The same velocity moments determine the fewest legs needed to realize each proper time.
+
+::: {.theorem #thm-worldline-minimal-legs title="The fewest causal legs at fixed velocity moments" lean="D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.one_leg_iff D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.two_leg_range D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.three_legs_below"}
+Count only legs of positive duration. Suppose $a^2\le s\le1$ and let $U=\sqrt{1-s}$. One leg is possible exactly when $s=a^2$ and $\tau/T=U$. Then the weighted velocity variance is zero, and every path with these moments has velocity $m$ on every positive-duration leg. If $a^2<s$, the normalized proper times that need exactly two legs are the values in $[H,U]$, where
+
+$$
+H=(1-a)\sqrt{\frac{1-s}{1-2a+s}}.
+$$
+
+For $a^2<s$, each value $L(a,s)\le\tau/T<H$ needs three legs. Collinear velocities suffice for both the two- and three-leg constructions.
+:::
+
+::: {.proof #pf-worldline-minimal-legs}
+Sort the two speeds as $u\le v$, and put duration fraction $p$ on the faster leg. The reverse triangle inequality gives $pv-(1-p)u\le a$, so $s=uv+(v-u)(pv-(1-p)u)\le a+(1-a)u$. When $a<s<1$, this forces even the slower leg to have speed at least $(s-a)/(1-a)$. Write $r=(s-a)/(1-a)$. Both clock factors are at most $\sqrt{1-r^2}$, and the weighted mean of their squares is $1-s$. Dividing by $\sqrt{1-r^2}$ gives $\tau/T\ge H$. When $s\le a$, the earlier lower endpoint is already $H$. When $s=1$, every positive-duration leg is null and the proper time is zero.
+
+Choose a unit vector $e$ with $m=ae$. Set $V=s-a^2$ and use signed velocities $a+b$ and $a-V/b$ along $e$, giving the first a duration fraction $V/(V+b^2)$. As $b$ varies from $\sqrt{s}-a$ to $1-a$, both velocities stay in $[-1,1]$, both moments stay fixed, and the normalized proper time varies continuously from $U$ to $H$.
+
+If $L(a,s)\le\tau/T<H$, then $a<s<1$. Choose $0\le t<r$ with $(1-s)/\sqrt{1-t^2}=\tau/T$. Assign the fraction $w=(1-s)/(1-t^2)$ to velocity $-te$ and the remaining fractions $(1-w\pm(a+wt))/2$ to velocities $\pm e$. All three durations are positive, the mean velocity is $m$, and the mean squared speed is $s$. The full proof is checked by the Lean kernel.
+:::
+
+In the outbound-and-return example, $a=0$ and $s=9/25$. The shortest proper time with two legs is $40/\sqrt{34}$, attained with a null leg and a slower leg in the opposite direction. The path with proper time $32/5$ falls below that bound and requires all three legs.
 
 ::: {.viz src="rapidity-lightcone" preset="twins" height="500"}
 **Bent 4 + 4 = 8, rest 10.** The turning point $A$ moves from $(5, 0)$ to $(5, 3)$: the ticks on the cyan path drop from 10 to 8 (4 per leg), while the thick white rest worldline keeps all 10; each tick of the outbound leg sits on one of the faint cyan hyperbolas centred at $O$.

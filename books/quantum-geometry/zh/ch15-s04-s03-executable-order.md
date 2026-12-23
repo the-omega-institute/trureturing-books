@@ -2,7 +2,7 @@
 
 **应用：反复减半，保住同一底数的半阶幂。** 前面的 $12$ 已通过模幂检验，却把半阶幂压成了 $1$。我们可以继续问一个更小的问题：若把当前指数减半，同一个底数是否仍回到 $1$？若是，就减半再问；若否，就停下。这一步不需要先认出真阶，也不需要取得指数的完整素因子分解。它去掉的是返回指数中多余的因子 $2$；留下的奇数倍数仍可能大于真阶。
 
-先把规则写在最一般的范围内。取任意宇宙中的类型 $G:\operatorname{Type}\,u$，只要求 $G$ 是幺半群且相等性可判定，即 `Monoid G` 与 `DecidableEq G`。给定 $x\in G$ 与自然数 $m$，定义
+先把规则写在最一般的范围内。取任意带有可判定相等性的幺半群 $G$。给定 $x\in G$ 与自然数 $m$，定义
 
 ```text
 stripTwos x m =
@@ -14,7 +14,7 @@ stripTwos x m =
 这里的除法是自然数整除取商，三个条件必须同时成立才递归；否则原样返回当前指数。输入只有 $x,m$，未知的 $r=\operatorname{orderOf}(x)$ 不在输入中。幺半群只需结合律与单位元，不要求它是群、有限、交换或满足消去律；实际执行还需要可计算的乘法、单位元与相等性检验。每次递归都有 $0<m/2<m$：正的偶数至少为 $2$，而除以 $2$ 严格减小正自然数。因此自然数度量 $m$ 保证终止。$m=0$ 时首个条件为假，直接返回 $0$；终止性本身没有给出位运算或门复杂度。
 
 ::: {.theorem #thm-shor-verified-multiple-halving title="正返回指数的可执行减半" lean="D5/S3/FiniteGroups/Cyclic/VerifiedMultipleHalving.stripTwos_correct"}
-取任意幺半群 $G:\operatorname{Type}\,u$，且相等性可判定。对 $x\in G$ 与 $m\in\mathbb N$，假设 $m>0$ 且 $x^m=1$，令 $M=\operatorname{stripTwos}(x,m)$、$r=\operatorname{orderOf}(x)$。则同时有
+取任意带有可判定相等性的幺半群 $G$。对 $x\in G$ 与 $m\in\mathbb N$，假设 $m>0$ 且 $x^m=1$，令 $M=\operatorname{stripTwos}(x,m)$、$r=\operatorname{orderOf}(x)$。则同时有
 
 1. $M>0$；
 2. $M\mid m$；
@@ -25,40 +25,13 @@ stripTwos x m =
 7. 若 $r$ 为奇数，则 $M$ 也是奇数。
 :::
 
-这里的 $r$ 自动为正：由正的返回指数及 `orderOf_dvd_iff_pow_eq_one`，有 $r\mid m$，而 $0$ 不能整除正数。第三项同样给出 $r\mid M$，所以第五项的自然数商确实满足 $M=r(M/r)$；不是对非整除情形取下整后的断言。零输入虽然有定义，却不在这份正确性陈述中：每个元素都满足 $x^0=1$，包括没有正返回指数、`orderOf` 约定为 $0$ 的无限阶元素，因而不能从零次幂推出正阶。
+这里的 $r$ 自动为正：由正的返回指数与阶的整除性质有 $r\mid m$，而 $0$ 不能整除正数。第三项同样给出 $r\mid M$，所以第五项的自然数商确实满足 $M=r(M/r)$；不是对非整除情形取下整后的断言。零输入虽然有定义，却不在这份正确性陈述中：每个元素都满足 $x^0=1$，包括没有正返回指数（约定阶为 $0$）的无限阶元素，因而不能从零次幂推出正阶。
 
 ::: proof
-对当前正指数 $n$ 作强归纳，并同时保留四件事：输出为正、$n$ 是输出的某个 $2$ 的幂倍数、输出仍使 $x$ 返回 $1$、输出除以 $r$ 的商为奇数。继续分支把问题交给更小的 $n/2$，而不是继续对固定的原始 $m$ 作同一假设。若递归所得等式为 $n/2=2^kM$，守卫的偶性给出
-
-$$
-n=2(n/2)=2\cdot2^kM=2^{k+1}M.
-$$
-
-因此每次成功减半都把见证 $k$ 增加 $1$；终止分支取 $k=0$。这给出了第四项中真实的自然数见证，也给出第二项的整除关系；正性与返回性则由递归前提一路保留。
-
-终止时输出就是当前的正数 $n$，且 $x^n=1$。已知 $r\mid n$；若商是偶数，写 $n/r=2j$，便有
-
-$$
-n=2rj,\qquad n/2=rj,\qquad
-x^{n/2}=(x^r)^j=1.
-$$
-
-这样正性、偶性与半指数返回性三个条件全部成立，与在这里停止矛盾。所以终止商必为奇数。这是通常的阶整除与奇偶性论证；相应的终止性质也见 `SymbolicQuantum/Shor/ReductionLemmas.lean` 中的 `div_orderOf_odd_of_pow_ne_one`，不主张它是新的数学事实。
-
-最后写 $M/r=2t+1$。若 $r$ 为偶数，$M=r(2t+1)$ 为偶数，自然数除法给出
-
-$$
-\begin{aligned}
-M/2&=rt+r/2,\\
-x^{M/2}&=x^{rt}x^{r/2}
-=(x^r)^t x^{r/2}=x^{r/2}.
-\end{aligned}
-$$
-
-若 $r$ 为奇数，$M=r(2t+1)$ 就是两个奇数的乘积，也为奇数。所用幂全部属于同一个元素，无须交换不同元素，更无须消去律。完整证明由 Lean 内核检查。
+对当前正指数 $n$ 作强归纳，同时维护正性、$n=2^kM$、$x^M=1$ 与 $M/r$ 为奇数：每次减半将见证 $k$ 增 $1$，终止时若 $n/r=2j$ 为偶数则会推出 $x^{n/2}=(x^r)^j=1$ 与停止条件矛盾，故 $M/r=2t+1$ 必为奇数。由此若 $r$ 为偶数，则 $M$ 为偶数且 $x^{M/2}=x^{rt+r/2}=(x^r)^tx^{r/2}=x^{r/2}$；若 $r$ 为奇数，则 $M$ 为两奇数之积亦为奇数。全过程只涉及单个元素的幂，不需交换律或消去律。完整证明由 Lean 内核检查。
 :::
 
-**接回选择器时，底数不能换。** 固定前面同一个实际参数记录 $c$，保持 $a=c.\operatorname{base}$、$N=c.\operatorname{modulus}\ge2$ 与 $x=(a:\operatorname{ZMod}N)$。一次 `select a N L = some m` 已给出 $m>0$ 和 `Nat.powMod a m N = 1`。先前的 `Nat.powMod_def`、`Nat.cast_pow` 与剩余类转换恰把它接成 $x^m=1$，于是七项性质适用于这个 $x,m$。实际模运算可直接按下面的自然数版本执行；输入约定为 $a,m\in\mathbb N$、$N\ge2$，Python 的 `pow(a,e,N)` 计算 $a^e\bmod N$：
+**接回选择器时，底数不能换。** 固定前面同一个实际参数记录 $c$，保持 $a=c.\operatorname{base}$、$N=c.\operatorname{modulus}\ge2$ 与 $x=(a:\mathbb Z/N\mathbb Z)$。一次 `select a N L = some m` 已给出 $m>0$ 和 $a^m\bmod N=1$。前述模幂与剩余类的对应恰把它接成 $x^m=1$，于是七项性质适用于这个 $x,m$。实际模运算可直接按下面的自然数版本执行；输入约定为 $a,m\in\mathbb N$、$N\ge2$，Python 的 `pow(a,e,N)` 计算 $a^e\bmod N$：
 
 ```python
 def strip_twos_mod(a, m, N):
@@ -100,7 +73,7 @@ $$
 
 **再往前一步：给齐原指数的素因子，就能剥到真阶。** 减半只去掉多余的因子 $2$，所以 $132$ 仍会留下 $66$。若另有一个有限列表，包含原始返回指数的每个素因子，就可以逐个反复试除。这份额外输入与前面只凭观察值生成的菜单不同：选择器并不替我们取得它。
 
-对任意幺半群 $G:\operatorname{Type}\,u$、可判定相等性、元素 $x$ 和自然数 $p,m$，定义
+对任意带有可判定相等性的幺半群 $G$、元素 $x\in G$ 和自然数 $p,m$，定义
 
 ```text
 stripFactor x p m =
@@ -115,7 +88,7 @@ stripFactors x P m =
 每次成功试除都严格减小当前正指数，因为 $p>1$；不成功时返回当前值，再处理列表中的下一个数。输入只有 $x,P,m$，真阶不在输入中。列表按原顺序处理，不先去重，也不要求列表中的每项都是素数。
 
 ::: {.theorem #thm-shor-verified-prime-stripping title="原指数素因子覆盖下的可执行取阶" lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct"}
-取任意幺半群 $G:\operatorname{Type}\,u$，且相等性可判定。对 $x\in G$、有限自然数列表 $P$ 与 $m\in\mathbb N$，假设
+取任意带有可判定相等性的幺半群 $G$。对 $x\in G$、有限自然数列表 $P$ 与 $m\in\mathbb N$，假设
 
 $$
 m>0,\qquad x^m=1,\qquad
@@ -133,18 +106,7 @@ $$
 覆盖条件针对**原始输入 $m$**，要求每个素因子本身出现在 $P$ 中；它是正确性前提，不是函数另收取的证明参数。$P$ 可以重复，也可以额外含合数、$0$ 和 $1$。定理不要求群、有限性、交换性或消去律。$0$、$1$ 作为试除数时不触发递归；$m=0$ 则始终返回 $0$，但不属于上述正确性陈述。$m=1,P=[]$ 也包括在内。
 
 ::: proof
-记 $r=\operatorname{orderOf}(x)$。正的返回指数保证 $r>0$ 且 $r\mid m$。先对单个试除数的实际递归作强归纳：若 $n>0$ 且 $x^n=1$，输出 $M$ 满足
-
-$$
-M>0,\qquad n=p^kM\text{（某个 }k\in\mathbb N\text{）},\qquad
-x^M=1,
-$$
-
-而当 $p>1$ 时，还满足 $p\nmid M/r$。递归分支从 $n/p$ 的归纳结论与 $n=p(n/p)$ 得到分解，见证 $k$ 增加 $1$。终止分支若有 $M/r=pj$，则 $M=p(rj)$，从而 $p\mid M$ 且 $x^{M/p}=(x^r)^j=1$；四个递归条件全部成立，与停止矛盾。
-
-再对列表作归纳。输出始终是原输入的正返回因子，且每个已处理的、超过 $1$ 的数都不整除当前输出除以 $r$ 的商。后续处理把某个返回指数 $A$ 换成返回因子 $B$；因为 $B\mid A$ 且 $r$ 整除二者，有 $B/r\mid A/r$。所以先前排除的因子不会在后面的商中重新出现。这一步同时处理重复项与额外合数。
-
-最后，每个最终输出的素因子也整除原始 $m$，故必在 $P$ 中。若对最终输出除以这个素数后仍返回 $1$，阶整除性质便使该素数整除 $M/r$，与列表不变量矛盾。直接应用前述 `orderOf_eq_of_pow_and_pow_div_prime`，得到 $M=r$。这里证明的是实际递归与折叠的不变量；终端的阶判据沿用已有结果。完整证明由 Lean 内核检查。
+记 $r=\operatorname{orderOf}(x)>0$。先对单个试除数 $p>1$ 作强归纳，证输出保持正返回因子且 $p\nmid M/r$（否则 $M=p(rj)$ 会使四个递归条件全成立，与停止矛盾）；再沿列表 $P$ 归纳，由后续返回因子满足 $B\mid A\Rightarrow B/r\mid A/r$，先前排除的因子不会重现。最终 $M$ 的任一素因子 $p\mid m$ 必在 $P$ 中，因而 $p\nmid M/r$ 且 $x^{M/p}\ne 1$，由标准素因子取阶判据得 $M=r$。完整证明由 Lean 内核检查。
 :::
 
 **同一选择器的返回，现在可以继续处理。** 若前面的 `select a N L = some m`，保持同一实际参数 $c$、$N\ge2$ 与 $x=(a:\operatorname{ZMod}N)$，返回契约给出 $m>0,x^m=1$。只要给出覆盖这个原始 $m$ 的列表 $P$，本定理就使 `stripFactors x P m` 等于同一底数的真阶；无需原菜单先含真阶。`none` 仍只说明没有正的通过项，没有可供本定理处理的正指数。对正指数原生电路，仍先反射两个观察标号，构造原菜单并选择，再处理同一个底数；本步骤不更换抽样律。
@@ -168,10 +130,10 @@ stripFactorsCost x P m =
     (s.1, r.2 + s.2)) (m, 0)
 ```
 
-这里仍按原列表 $P$ 的原顺序折叠：第一分量传递当前指数，第二分量累加调用次数。记 $\Phi(n)=\operatorname{Nat.log}(2,n)$。对 $n>0$，它等于 $\lfloor\log_2 n\rfloor$；Lean 的全函数约定是 $\operatorname{Nat.log}(2,0)=0$。
+这里仍按原列表 $P$ 的原顺序折叠：第一分量传递当前指数，第二分量累加调用次数。记 $\Phi(n)=\lfloor\log_2 n\rfloor$（$n>0$），并约定 $\Phi(0)=0$。
 
 ::: {.theorem #thm-shor-prime-stripping-cost title="原输出不变与幂测试次数的对数界" lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStrippingCost.stripFactorsCost_spec"}
-对任意类型 $G:\operatorname{Type}\,u$ 上的幺半群结构与可判定相等性、任意元素 $x\in G$、任意有限自然数列表 $P$ 及任意 $m\in\mathbb N$，令
+对任意带有可判定相等性的幺半群 $G$、任意元素 $x\in G$、任意有限自然数列表 $P$ 及任意 $m\in\mathbb N$，令
 
 $$
 (M,C)=\operatorname{stripFactorsCost}(x,P,m).
@@ -182,7 +144,7 @@ $$
 $$
 \begin{aligned}
 M&=\operatorname{stripFactors}(x,P,m),\\
-C&\le P.\operatorname{length}+\operatorname{Nat.log}(2,m).
+C&\le |P|+\Phi(m).
 \end{aligned}
 $$
 :::
@@ -190,26 +152,12 @@ $$
 这个计数界不要求 $m>0$ 或 $x^m=1$，也不要求素因子覆盖、列表项为素数、列表无重复、有限幺半群、群结构或消去律。$m=0$ 时每项都在算术守卫处停止，返回 $(0,0)$；空列表返回 $(m,0)$。列表项 $0$、$1$ 不调用幂测试，其余任意自然数项按原守卫处理。前面的精确取阶定理仍需要原来的正性、返回条件与覆盖条件。
 
 ::: proof
-第一分量的等式由对当前指数的强归纳得到：两个程序在完全相同的条件下停止，或在相同的 $m/p$ 上递归；再沿列表折叠即可。
-
-对单个列表项，设输入为 $n$、输出为 $n'$、本项计数为 $c$，证明势能不等式
-
-$$
-c+\Phi(n')\le 1+\Phi(n).
-$$
-
-算术守卫失败时 $c=0,n'=n$；幂测试失败时 $c=1,n'=n$，两种终止分支都满足不等式。成功时 $p\ge2$ 且 $p\mid n$、$n>0$，故 $n\ge2$，并有
-
-$$
-\Phi(n/p)+1\le\Phi(n/2)+1=\Phi(n).
-$$
-
-因此这次成功测试消耗的 $1$ 由对数势能的下降支付，再应用商上的归纳结论。将单项不等式沿原列表相加，中间指数的势能逐项抵消，得到 $C+\Phi(M)\le P.\operatorname{length}+\Phi(m)$。去掉非负的末端势能就得到计数界。完整证明由 Lean 内核检查。
+强归纳证两程序在相同守卫下停止或递归于同一商 $m/p$，故第一分量恒相等。对单个列表项建立势能不等式 $c+\Phi(n')\le 1+\Phi(n)$：终止分支直接成立，成功试除时 $p\ge 2$ 使 $\Phi(n/p)+1\le\Phi(n/2)+1=\Phi(n)$，从而每次成功测试的代价 $1$ 由对数势能下降支付。沿列表 $P$ 求和消去中间势能并舍去非负的 $\Phi(M)$，即得 $C\le |P|+\Phi(m)$。完整证明由 Lean 内核检查。
 :::
 
 例如仍取 $N=21,a=2,m=132,P=[2,3,11]$。实际测试的指数依次是 $66,33,22,6$，相应余数为 $1,8,16,1$。前后两次成功，中间两次失败也计入，所以返回数对为 $(6,4)$。最后 $11\nmid6$，只检查算术守卫，不增加幂测试次数。
 
-反复试除的经典取阶算法见 Andrew V. Sutherland，MIT 18.783，Spring 2015，Lecture 8，§8.3，Algorithm 8.2，印刷页 3（[讲义](https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf)）。讲义从加法群中的返回倍数及其素因子分解出发；这里以乘法和单位元表述，并允许任意可判定幺半群及额外列表项，不主张算法原创性。上述计数定理是 trureturing 仓库对该经典算法的推导，不主张数学原创性。
+反复试除的经典取阶算法见 Andrew V. Sutherland，MIT 18.783，Spring 2015，Lecture 8，§8.3，Algorithm 8.2，印刷页 3（[讲义](https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf)）。讲义从加法群中的返回倍数及其素因子分解出发；这里以乘法和单位元表述，并允许任意可判定幺半群及额外列表项，不主张算法原创性。上述计数界是对该经典算法的直接推导，不主张数学原创性。
 
 这项条件算法没有提供取得 $P$ 的方法或高效完整因子分解。给定并核验覆盖后，正返回指数确实被处理成真阶；取得覆盖所需的信息仍是单独任务。上述对数界只计幂等式接口的调用，不计取得 $P$ 的成本、算术守卫的成本或模幂内部的乘法次数，也不给出运行时间、位复杂度、量子门复杂度或完整 Shor 复杂度。这里没有新的量子成功概率、均匀单位采样器、任意相关重复保证、硬件实现或完整递归整数分解结论。经典 Good 抽样与固定底数量子观察的概率仍须在明确的共同联合律下才可组合。
 
@@ -228,7 +176,7 @@ P&=\prod_{i\in I}G_i,\qquad k=|I|,\qquad \epsilon=(\epsilon_i)_{i\in I},\\
 \end{aligned}
 $$
 
-这里 $\operatorname{ord}$ 是群元素的真阶（Lean 的 `orderOf`），$/2$ 是自然数除法。则
+这里 $\operatorname{ord}$ 是群元素的真阶，$/2$ 是自然数除法。则
 
 $$
 |\operatorname{Bad}|\,2^{k-1}\le |P|.
@@ -238,28 +186,10 @@ $$
 :::
 
 ::: proof
-记 $d_i=\operatorname{ord}(x_i)>0$、$r=\operatorname{ord}(x)>0$，并以 $v_2(d)$ 表示正整数 $d$ 中素因子 $2$ 的指数，即 `d.factorization 2`。乘积中的阶是局部阶的最小公倍数，所以 $v_2(r)=\max_i v_2(d_i)$。
-
-先在一个循环群内取阶为 $d$ 的元素 $z$，设 $M>0$ 为偶数且 $d\mid M$。$(z^{M/2})^2=1$；循环群只有一个阶为 $2$ 的元素 $\epsilon$，因而这个半幂只能是 $1$ 或 $\epsilon$。又有
-
-$$
-z^{M/2}=1\ \Longleftrightarrow\ d\mid M/2
-\ \Longleftrightarrow\ 2d\mid M
-\ \Longleftrightarrow\ v_2(d)<v_2(M).
-$$
-
-最后一步中，其余素因子的指数不等式已由 $d\mid M$ 保证。因此 $z^{M/2}=\epsilon$ 恰好等价于 $v_2(d)=v_2(M)$。把 $M=r$ 代入各坐标可知：偶数阶时，失败恰是所有 $v_2(d_i)$ 都达到同一个最大值；奇数阶时，它们全为 $0$，也失败。于是
-
-$$
-x\in\operatorname{Bad}\ \Longleftrightarrow\ \exists t\in\mathbb N,\ \forall i\in I,\ v_2(d_i)=t.
-$$
-
-为每个循环群选满阶生成元 $g_i$。若 $n_i=|G_i|$，则 $n_i$ 为偶数且 $g_i^{n_i/2}=\epsilon_i$。映射 $z\mapsto zg_i$ 把 $z^{n_i/2}$ 在 $1$ 与 $\epsilon_i$ 之间切换。由刚才的判据，$v_2(\operatorname{ord}(zg_i))\ne v_2(\operatorname{ord}(z))$：若切换前后赋值相同，它们是否等于 $v_2(n_i)$ 也相同，与半幂切换矛盾。
-
-固定一个锚坐标 $i_0\in I$。将失败元组 $x$ 与其余 $k-1$ 个坐标上的布尔位 $b_i$ 编码为元组 $y$：保留 $y_{i_0}=x_{i_0}$；其余坐标在 $b_i=0$ 时取 $x_i$，在 $b_i=1$ 时取 $x_i g_i$。锚坐标给出原元组的共同赋值 $t$；其余编码坐标的赋值等于 $t$ 当且仅当 $b_i=0$。因此从编码可恢复每个布尔位，再消去生成元即可恢复 $x$。这给出从 $\operatorname{Bad}\times\{0,1\}^{I\setminus\{i_0\}}$ 到 $P$ 的注入，比较基数即得结论。$k=1$ 时没有布尔位，且每个元组都失败，故计数界为等式。完整证明由 Lean 内核检查。
+记局部阶 $d_i=\operatorname{ord}(x_i)$、全局阶 $r=\operatorname{lcm}_i d_i$，并以 $v_2(d)$ 表示 $d$ 的 $2$-进赋值。在每个偶阶循环因子中，对偶倍数 $M$ 有 $z^{M/2}=1\iff v_2(\operatorname{ord} z)<v_2(M)$，否则 $z^{M/2}=\epsilon_i$；因此 $x\in\operatorname{Bad}$ 恰等价于所有坐标的 $v_2(d_i)$ 取同一个值 $t$。在每个因子取满阶生成元 $g_i$ 后，乘以 $g_i$ 会在 $1$ 与 $\epsilon_i$ 间切换半幂并严格改变 $v_2$。固定锚坐标 $i_0\in I$，用其余 $k-1$ 个坐标是否乘以 $g_i$ 编码布尔位，由锚坐标读出 $t$ 即可唯一还原布尔位与 $x$，给出单射 $\operatorname{Bad}\times\{0,1\}^{I\setminus\{i_0\}}\hookrightarrow P$，比较基数即得结论。完整证明由 Lean 内核检查。
 :::
 
-这个共同赋值计数来自 Shor（1997）第 5 节、PDF 第 16 页的经典论证，不主张新的数学优先权。以下应用按所钉源码的 `Blueprint/D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization.md`、`Blueprint/D5/S3/Quantum/ShorContinuedFractions.md` 及 `Library/QuantumChannels/shor1997gateorbits.md` 的文献归属展开；它是上述计数与阶、同余、互素消去事实的推导，不把整个分解过程归入该 GID。
+这个共同赋值计数来自 Shor（1997）第 5 节的经典论证，不主张新的数学优先权。下面的应用结合该计数与阶、同余及互素消去性质展开，并不将整个分解过程归入上述定理。
 
 ::: {.example #ex-shor-actual-unit-factors title="实际单位群的 CRT 计数与同事件双侧因子证书"}
 **实际素数幂，而非无平方因子的替身。** 取任意奇数 $N>1$，令 $I$ 为 $N$ 的不同素因子集，$k=|I|$，并取
@@ -278,7 +208,7 @@ $$
 \mathcal E:U_N\ \simeq\ \prod_{p\in I}G_p.
 $$
 
-所钉构造是将 `Units.mapEquiv` 作用于 `ZMod.equivPi N hN` 的乘法同构，再复合 `MulEquiv.piUnits`（$h_N$ 为 $N\ne0$）。它保留真阶、每个自然数幂，并把字面的 $-1$ 送到逐坐标的 $-1$。因此，令
+该同构由中国剩余定理给出的环同构在单位群上的自然诱导，并将直积环的单位群等同于各素数幂单位群的直积。它保留真阶、每个自然数幂，并把字面的 $-1$ 送到逐坐标的 $-1$。因此，令
 
 $$
 \operatorname{Good}(u)\ \Longleftrightarrow\
@@ -286,7 +216,7 @@ $$
 u^{\operatorname{ord}(u)/2}\ne-1,
 $$
 
-就有 $\operatorname{Good}(u)\Longleftrightarrow\operatorname{Good}_{(-1)_p}(\mathcal E(u))$。限制 $\mathcal E$ 到失败子类型，得到实际失败单位与失败元组的双射；`Nat.card_congr` 将两者的基数相等连同整个载体的基数相等一起搬运。特别地，若
+就有 $\operatorname{Good}(u)\Longleftrightarrow\operatorname{Good}_{(-1)_p}(\mathcal E(u))$。限制 $\mathcal E$ 到失败子集，得到实际失败单位与失败元组的双射，从而同时保持失败子集与整个群载体的基数相等。特别地，若
 
 $$
 \begin{aligned}
@@ -303,7 +233,7 @@ $$
 =\frac ST=1-\frac FT\ge1-\frac1{2^{k-1}}.
 $$
 
-这是在**完整实际单位群上均匀抽样**的概率。单位元仍被抽到；其阶为 $1$，所以 Good 为假。若 $N$ 不是素数幂，素因子集非空且基数不为 $1$（`isPrimePow_iff_card_primeFactors_eq_one`），故 $k\ge2$，上界中的失败比例至多 $1/2$，成功比例至少 $1/2$。素数幂的 $k=1$ 情形仍在上述计数范围内，只给出成功比例至少 $0$；没有删去重复素因子，也没有要求 $N$ 无平方因子。
+这是在**完整实际单位群上均匀抽样**的概率。单位元仍被抽到；其阶为 $1$，所以 Good 为假。若 $N$ 不是素数幂，素因子集非空且基数不为 $1$，故 $k\ge2$，上界中的失败比例至多 $1/2$，成功比例至少 $1/2$。素数幂的 $k=1$ 情形仍在上述计数范围内，只给出成功比例至少 $0$；没有删去重复素因子，也没有要求 $N$ 无平方因子。
 
 **同一个 Good 同时给出两个真因子。** 这一确定性步骤只需自然数 $N>2$ 与 $\gcd(a,N)=1$，不要求 $N$ 为奇数。令 $u$ 为 $a$ 对应的单位，$r=\operatorname{ord}(u)$，并假设 $\operatorname{Good}(u)$。有限单位群给出 $r>0$；偶性给出 $m=r/2$ 满足 $0<m<r$。真阶的最小性排除 $u^m=1$，Good 排除 $u^m=-1$，而
 
@@ -311,7 +241,7 @@ $$
 (u^m)^2=u^{2m}=u^r=1.
 $$
 
-这一步使用真阶；任意偶数周期不能代替它。互素性与 $N>2$ 排除 $a=0$，所以 $a\ge1$，自然数 $x=a^m\ge1$。将单位幂投到 $\mathbb Z/N\mathbb Z$，$x$ 的剩余类就是 $u^m$；有了 $1\le x$，自然数减法 $x-1$ 才能按 `Nat.cast_sub` 转成环中的差。于是
+这一步使用真阶；任意偶数周期不能代替它。互素性与 $N>2$ 排除 $a=0$，所以 $a\ge1$，自然数 $x=a^m\ge1$。将单位幂投到 $\mathbb Z/N\mathbb Z$，$x$ 的剩余类就是 $u^m$；有了 $1\le x$，自然数减法 $x-1$ 才能在剩余类环中与环差一致。于是
 
 $$
 \begin{aligned}
@@ -335,7 +265,7 @@ $$
 a^m\equiv t\pmod N,\qquad b^m\equiv t\pmod N.
 $$
 
-这是同余，并非自然数等式。因 $a^m,b^m,t$ 均至少为 $1$，可以用 `Nat.ModEq.sub` 同减 $1$；加 $1$ 则直接保持同余。再用 `Nat.ModEq.gcd_eq` 得到
+这是同余，并非自然数等式。因 $a^m,b^m,t$ 均至少为 $1$，两边同减 $1$ 与同加 $1$ 均保持模 $N$ 同余；再由模同余保持与 $N$ 的最大公因数得
 
 $$
 \begin{aligned}

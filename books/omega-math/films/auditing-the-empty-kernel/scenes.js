@@ -367,7 +367,7 @@ SCENES.records = S => {
   badgeQ(S, [[0, null, 'lean']]);
   const X0 = 130, Y0 = 290, RH = 64;
   const cS = 1040, cA = 1370, cO = 1560;
-  panel(110, 185, 1700, 640, a, C.cyan, `FROZEN RECORDS · 冻结记录 @ ${(DATA.pin && DATA.pin.commit || '').slice(0, 12)}`);
+  panel(110, 185, 1700, 640, a, C.cyan, `FROZEN RECORDS · 冻结记录 @ ${DATA.film.subject_commit.slice(0, 12)}`);
   const s1 = a * Q(S, 0, 'The strict one', 0.6), s2 = a * Q(S, 1, 'keeps its own', 0.6), s3 = a * at(S, 2, 0.6);
   txt('declaration · 声明', X0 + 20, Y0 - 24, { size: 20, fam: F.zh, w: 700, c: C.dim, a });
   txt('strict_omega.libraries', cS, Y0 - 24, { size: 20, fam: F.mono, w: 700, c: C.cyan, a: s1 });

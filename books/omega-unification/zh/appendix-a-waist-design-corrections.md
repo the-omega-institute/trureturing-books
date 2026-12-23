@@ -118,7 +118,7 @@ $$
 
 经向同号时对 $c,s$ 盒最长边二分，反号时对 $c,s,b$ 盒最长边二分。排除超过长度上界或低于目标系数的区间。算术采用精确二进有理区间和外向平方根。若同号上限活跃，就沿 $c,s$ 的一阶偏导使用中心估计。重放以 8,637 个同号区间和 5,131 个反号区间核验上界。中央腿为经向时已有更小的上界。
 
-下界见证取 $c=8063/5000$、$b=98583/100000$、$\tan(\theta/2)=201/1000$，并取经向同号。外向区间重放核验 $M>U$ 和 $\sqrt{M^2+U^2}<T<M+U$，系数大于 $0.02032502$。在仓库根目录运行 `python3 books/omega-unification/replay/intrinsic-waist-design.py` 可复算这些界。
+下界见证取 $c=8063/5000$、$b=98583/100000$、$\tan(\theta/2)=201/1000$，并取经向同号。外向区间重放核验 $M>U$ 和 $\sqrt{M^2+U^2}<T<M+U$，系数大于 $0.02032502$。在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/intrinsic-waist-design.py` 可复算这些界。
 
 ### 唯一的最优腰部形状 {#ou-body-intrinsic-waist-maximizing-shape}
 
@@ -232,7 +232,7 @@ k\bar j+k_3\bar l+\frac{R}{12h}k^3\bar l
 $$
 在 $[0,1]$ 上仿射参数化短测地线，首阶纬度为 $l(t)=l_0+(l_1-l_0)t$，角速度为 $k$。由测地线方程可得，两端为零的三次修正在纬度方向的二阶导数为 $-Rk^2l(t)/h$，在角向弧长方向为 $2hk(l_1-l_0)l(t)/R$。积分 $\sin\lambda\,dr$ 得到上式。它也适用于从 $A$ 到一次接合折点的边，该边的角位移从三次阶开始。
 
-重放将端点与折点的三次展开代入，包括 $b=b_*-\nu\epsilon^2+O(\epsilon^4)$，并把各边输运复合至四次。在腰部配准标架中取反对称部分，再代入 Cayley 时钟展开。同时反转纬度和两个角坐标固定腰部顶点，并在该点作用为负恒等。它将 $\epsilon$ 异号时的闭路互相共轭，故配准后的矩阵是 $\epsilon$ 的偶函数。代入时钟即得所述余项。在仓库根目录运行 `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` 可复算区间界。
+重放将端点与折点的三次展开代入，包括 $b=b_*-\nu\epsilon^2+O(\epsilon^4)$，并把各边输运复合至四次。在腰部配准标架中取反对称部分，再代入 Cayley 时钟展开。同时反转纬度和两个角坐标固定腰部顶点，并在该点作用为负恒等。它将 $\epsilon$ 异号时的闭路互相共轭，故配准后的矩阵是 $\epsilon$ 的偶函数。代入时钟即得所述余项。在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/intrinsic-waist-holonomy.py` 可复算区间界。
 
 ### 共同标架如何读出双零分支的相对输运？ {#ou-waist-double-null-fixed-frame-expansion}
 
@@ -884,7 +884,7 @@ $$
 整数复算核验了七个素数的两次转弯构造和单素数壳分类。
 
 ~~~sh
-python3 books/omega-unification/replay/prime-power-waist-turns.py
+python3 experiments/ch39-omega-research/replay/prime-power-waist-turns.py
 ~~~
 
 ## 同端点等长腰面路线的径向快门 {#ou-waist-radial-shutters-derivation}

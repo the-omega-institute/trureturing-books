@@ -8,7 +8,7 @@ $$
 x_{k+1} = 1 + \frac{1}{x_k}, \qquad x_0>0.
 $$
 
-有限步展开只包含有限层分式，底部仍是初值 $x_0$。无穷连分数 $1+1/(1+1/(\cdots))$ 则表示这些有限截断的极限，须另证收敛；不能把它等同于每个有限的 $x_{k+1}$。收敛可以手算（手工推导）：从任意 $x_0 > 0$ 出发有 $x_1 > 1$，此后各项都不小于 $1$，而 $\lvert x_{k+1} - \varphi\rvert = \lvert 1/x_k - 1/\varphi\rvert = \lvert x_k - \varphi\rvert/(x_k\varphi) \le \lvert x_k - \varphi\rvert/\varphi$，误差每步至少缩到原来的 $1/\varphi \approx 0.618$ 倍。
+有限步展开只包含有限层分式，底部仍是初值 $x_0$。无穷连分数 $1+1/(1+1/(\cdots))$ 则表示这些有限截断的极限，须另证收敛；不能把它等同于每个有限的 $x_{k+1}$。收敛可直接手算：从任意 $x_0 > 0$ 出发有 $x_1 > 1$，此后各项都不小于 $1$，而 $\lvert x_{k+1} - \varphi\rvert = \lvert 1/x_k - 1/\varphi\rvert = \lvert x_k - \varphi\rvert/(x_k\varphi) \le \lvert x_k - \varphi\rvert/\varphi$，误差每步至少缩到原来的 $1/\varphi \approx 0.618$ 倍。
 
 这正是我们在[第二十三章](ch23-diophantine-definability.md)研究黄金整数佩尔方程时遇到的连分数生成元！在 Lean 模块 `D5/S1/FixedPoints/Algebraic/GoldenFixedPoint` 中，这一倒数残差自指映射被定义为 [`goldenReciprocalMap`](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.goldenReciprocalMap)。
 
@@ -35,13 +35,7 @@ $$
 :::
 
 ::: proof
-首先利用 [`golden_ratio_spec`](lean:D5/S0/Carrier/GoldenRatio.golden_ratio_spec) 将 $\frac{1 + \sqrt{5}}{2}$ 改写为 Mathlib 的 `Real.goldenRatio`。结论 1 直接由 `Real.goldenRatio_pos` 给出；结论 2 由倒数不动点恒等式 `golden_ratio_reciprocal_fixed_point`（$1 + 1/\varphi = \varphi$）给出。对结论 3，任取 $x > 0$（从而 $x \neq 0$）：若 $x = \varphi$，代入结论 2 即得不动点方程；反之，若 $1 + 1/x = x$，两边同乘非零实数 $x$（调用 `quadratic_fixed_point_iff`）等价转化为二次代数方程 $x^2 = x + 1$。结合 $\varphi^2 = \varphi + 1$，将两式相减作因式分解：
-
-$$
-(x - \varphi)(x + \varphi - 1) = x^2 - \varphi^2 - (x - \varphi) = (x + 1) - (\varphi + 1) - x + \varphi = 0.
-$$
-
-由实数域无零因子性知 $x - \varphi = 0$ 或 $x + \varphi - 1 = 0$。但因 $x > 0$ 且 $\varphi > 1$（`Real.one_lt_goldenRatio`），第二个因子严格为正：$x + \varphi - 1 > 0 + 1 - 1 = 0$，绝不可能为零！故必有 $x = \varphi = \frac{1 + \sqrt{5}}{2}$。完整证明由 Lean 内核检查。
+利用 [`golden_ratio_spec`](lean:D5/S0/Carrier/GoldenRatio.golden_ratio_spec) 将 $\varphi = \frac{1 + \sqrt{5}}{2}$ 识别为黄金比，立即得 $\varphi > 1 > 0$ 与 $1 + 1/\varphi = \varphi$。对任意 $x > 0$，不动点方程 $1 + 1/x = x$ 等价于 $x^2 = x + 1$；减去 $\varphi^2 = \varphi + 1$ 并因式分解得 $(x - \varphi)(x + \varphi - 1) = 0$。由于 $x > 0$ 且 $\varphi > 1$，第二因子严格为正，故必有 $x = \varphi$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="fixed-point-convergence" preset="golden" height="500"}
@@ -90,7 +84,7 @@ $$
 :::
 
 ::: proof
-`BinaryFractionalMap` 只有 $2^4 = 16$ 个元素。证明先把 $m$ 拆成四个分量并对每个分量分 $0$、$1$ 两种情形（`fin_cases`），用 `norm_num` 化简前提 `hm`，退化的情形随即被排除。在余下的每个情形里，结论 1 的存在性由直接给出对应的构造子并用 `decide` 判定得到，唯一性则对四个构造子逐一分情形、展开 `HasFate`、`fixedCoefficients` 与 `discriminant` 后化简得到；结论 2、3、4 都是有限情形上的可判定命题，由 `decide` 判定。完整证明由 Lean 内核检查。
+系数四元组 $(a, b, c, d) \in \{0, 1\}^4$ 共 $16$ 种情形。逐一排除 $ad - bc = 0$ 的退化情形后，余下恰 $6$ 个非退化映射，四项结论均由有限情形穷举判定。完整证明由 Lean 内核检查。
 :::
 
 非退化的二元分式映射一共只有六个，可以全部摆上桌面。
@@ -127,7 +121,7 @@ $$
 :::
 
 ::: proof
-先从 `golden_transfer_triangle` 取出恒等式 $\varphi - 1 = \varphi^{-1}$。正向：由 $x > 0$ 知 $x + 1 \neq 0$，于是 $\frac{1}{x+1} = x$ 等价于 $1 = x\,(x + 1)$；结合 $\varphi^2 = \varphi + 1$（`Real.goldenRatio_sq`）与 $\varphi > 1$（`Real.one_lt_goldenRatio`），非线性算术给出 $x = \varphi - 1 = \varphi^{-1}$。反向：代入 $x = \varphi^{-1}$，由 $\varphi^{-1} + 1 = \varphi$ 得 $\frac{1}{\varphi^{-1} + 1} = \frac{1}{\varphi} = \varphi^{-1}$。完整证明由 Lean 内核检查。
+由 $\varphi^2 = \varphi + 1$ 得 $\varphi - 1 = \varphi^{-1}$。当 $x > 0$ 时，$1/(x + 1) = x$ 等价于 $x^2 + x - 1 = 0$，结合 $\varphi > 1$ 解得唯一正根 $x = \varphi - 1 = \varphi^{-1}$；反方向直接代入即验。完整证明由 Lean 内核检查。
 :::
 
 到这里，黄金自指还是一件纯代数的事：加法、除法、一个二次方程。§24.4 将把它与余弦自指 $\cos\theta = \theta$ 放在一起对比（后者的经典分析与算术性质见 §24.4 的文献注记）。但这两种自指并非互不相干。黄金比本身就是一个余弦读数，读的是正五边形的角。
@@ -142,7 +136,7 @@ $$
 :::
 
 ::: proof
-结论 1 由 Mathlib 的闭式 `Real.cos_pi_div_five`（$\cos\frac{\pi}{5} = \frac{1 + \sqrt5}{4}$）乘以 $2$ 得到。对结论 2，把 $\frac{2\pi}{5}$ 写成 $2\cdot\frac{\pi}{5}$，用倍角公式 $\cos 2\alpha = 2\cos^2\alpha - 1$ 与同一闭式算出 $\cos\frac{2\pi}{5} = \frac{\sqrt5 - 1}{4}$（其中用到 $(\sqrt5)^2 = 5$），再由 `Real.inv_goldenRatio` 把 $\varphi^{-1}$ 改写为 $-\frac{1 - \sqrt5}{2}$ 对上。结论 3 把前两项相加，由 `Real.goldenRatio_sub_goldenConj` 得 $\sqrt5$。结论 4 由 $\varphi$ 的无理性（`Real.goldenRatio_irrational`）经取倒数保持无理性得到。完整证明由 Lean 内核检查。
+由 $\cos\frac{\pi}{5} = \frac{1 + \sqrt{5}}{4}$ 乘以 $2$ 即得结论 1；应用倍角公式 $\cos\frac{2\pi}{5} = 2\cos^2\frac{\pi}{5} - 1 = \frac{\sqrt{5} - 1}{4}$ 得结论 2；前两项相加即得 $\sqrt{5}$；最后由 $\varphi$ 的无理性取倒数得结论 4。完整证明由 Lean 内核检查。
 :::
 
 把 [@prop-pentagon-golden-cosines] 的前两项代入黄金不动点方程 $1 + \varphi^{-1} = \varphi$（[@cor-golden-fixed-point-unique] 的结论 2），它就变成一条三角恒等式：
@@ -286,9 +280,4 @@ $$
 
 由此可见，五角余弦仍停留在二次代数域内；至于当角本身等于自己的余弦（$\cos\theta^* = \theta^*$）时，这一不动点的超越性文献注记见第 24.4 节 [@rem-banach-dottie-hairy-ball-literature]，其与 $\pi$ 不可公度的推论见第 24.5 节 [@rem-dottie-angle-incommensurable]。
 
-**证据边界与配套档案（`ARGUED` / `NUM`）。** 上述矩阵幂与卡西尼—多卡涅恒等式、误差闭式与倒数共轭分支移位对偶、平衡三元分类计数、幺模唯一性与椭圆阶证明、二次范数屏障与渐近常数比较，以及切比雪夫与五次展开度恒等式，均由本小节书面论证（`ARGUED`）确立。经典背景取自上列文献，而单步残差、交比线性化、统一赫尔维茨下界与斐波那契渐近极限见 §24.3.1.1 与 §24.3.1.3 所引五条 `trureturing` 声明。
-
-配套有限穷举、双工作精度 Arb 区间包络与独立 Lean 辅助校验（不计入本书所钉 `trureturing` 账本的定理计数）均作为 `NUM` 证据由 `loning` 存于 [Issue #1190](https://github.com/the-omega-institute/trureturing-books/issues/1190) 关联的[固化校验档案](https://gist.github.com/loning/855b1541c06856ebc2014216057f1d30/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e)：
-
-- `cycle19_golden_self_reference_check`（[`golden_self_reference_check.lean`](https://gist.githubusercontent.com/loning/855b1541c06856ebc2014216057f1d30/raw/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e/golden_self_reference_check.lean)）：无显式导入的独立 Lean 辅助声明；
-- [`SHA256SUMS`](https://gist.githubusercontent.com/loning/855b1541c06856ebc2014216057f1d30/raw/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e/SHA256SUMS)：SHA-256 为 `5f112bb611452a3aea5f1da0277e05a9b8f507dbc85376ba4733f0054f6d8302`。
+**证据边界说明。** §24.3.1 中的矩阵幂与卡西尼—多卡涅恒等式、误差闭式与倒数共轭移位对偶、平衡三元分类与幺模黄金唯一性、二次范数屏障与渐近常数比较，以及切比雪夫与五次展开度恒等式，均由本小节书面推导给出（经典背景援引上列文献，而单步残差、交比线性化、统一赫尔维茨下界与斐波那契渐近极限已在 §24.3.1.1 与 §24.3.1.3 对应到五条冻结声明；有限既约分数穷举与数值包络为独立数值核验，不计入冻结定理数）。

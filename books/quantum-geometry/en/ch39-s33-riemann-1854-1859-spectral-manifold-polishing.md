@@ -252,7 +252,7 @@ To pin down the exact geometric obstructions, finite-spectrum Toeplitz mechanics
    | $5$ | $0$ | $0$ | $+0.003471$ | $+0.003471$ | $+0.004555$ |
    | $6$ | $0$ | $3$ | $+0.055554$ | $+0.007068$ | $+0.005981$ |
 
-   Complete reproduction scripts, dual-precision CSV tables, analysis notes, and manifest are archived at the immutable public Gist revision [`f932fcd015412f8e14fd39fa0ed174b7a5e04f00`](https://gist.github.com/loning/518f40cb465e7e1e4e91915e9d92ef11/f932fcd015412f8e14fd39fa0ed174b7a5e04f00) (pinned raw [`SHA256SUMS`](https://gist.githubusercontent.com/loning/518f40cb465e7e1e4e91915e9d92ef11/raw/f932fcd015412f8e14fd39fa0ed174b7a5e04f00/SHA256SUMS), itself having SHA-256 `b7a3b56c05413e9d06cb7a0474ee46e39a6b5fe98f149ead9fa21f6ee691b6f4`; independent verification log in [Issue #1050 comment](https://github.com/the-omega-institute/trureturing-books/issues/1050#issuecomment-7092135313)).
+   Complete reproduction scripts, dual-precision CSV tables, analysis notes, and manifest are archived at the pinned experiments-repository commit [`217664695225`](https://github.com/the-omega-institute/trureturing-experiments/tree/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/riemann-spectral-polishing) (pinned raw [`SHA256SUMS`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/riemann-spectral-polishing/SHA256SUMS), itself having SHA-256 `b7a3b56c05413e9d06cb7a0474ee46e39a6b5fe98f149ead9fa21f6ee691b6f4`; independent verification log in [Issue #1050 comment](https://github.com/the-omega-institute/trureturing-books/issues/1050#issuecomment-7092135313)).
 :::
 
 ---

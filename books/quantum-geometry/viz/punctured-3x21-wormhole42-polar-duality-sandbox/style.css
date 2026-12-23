@@ -1,0 +1,86 @@
+#stage { container-type: size; }
+#camera { position: relative; }
+#cameraTools {
+  position: absolute; bottom: calc(100% + 5px); left: 0; z-index: 4;
+  padding: 5px; white-space: nowrap; background: var(--stage-bg); border: 1px solid var(--line-hot);
+}
+#camera button:focus-visible { outline-offset: 1px; }
+#rayHandle {
+  position: absolute; z-index: 3; transform: translate(-50%, -50%);
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--amber); background: transparent;
+  box-shadow: 0 0 10px var(--amber); cursor: grab; touch-action: none;
+}
+#rayHandle:active { cursor: grabbing; }
+#rayHandle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#rayHandle.edge { background: var(--stage-bg); }
+#rayHandle.edge::after {
+  content: ""; display: block; margin: auto; width: 10px; height: 10px;
+  border: solid var(--amber); border-width: 2px 2px 0 0;
+  transform: rotate(calc(var(--angle) + 45deg));
+}
+.tagline em, .sheet li b { color: var(--cyan); }
+#stage .hud-tl .big { color: var(--sigma); }
+#stage .hud-bl { flex-wrap: wrap; }
+#stage.telescope .sub { white-space: pre-line; }
+#stage.telescope > canvas.fill { top: 62px; height: calc(100% - 88px); }
+#stage.still {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 12px 8px; gap: 6px;
+}
+#stage.still canvas { display: none; }
+#stage.still .hud-tl, #stage.still .hud-bl {
+  position: static; margin-inline: 10px; max-width: none;
+}
+#stage.still .hud-tl { grid-row: 1; }
+#stage.still .hud-bl { grid-row: 3; }
+#comparison {
+  grid-row: 2; width: 100%; height: 100%; table-layout: fixed; border-spacing: 3px;
+  font-size: 16px; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
+}
+#comparison :is(td, th) { padding: 1px; }
+#comparison tr > :nth-child(even) { color: var(--cyan); }
+#comparison tr > :is(:nth-child(3), :nth-child(5)) { color: var(--violet); }
+#comparison tbody :is(td, th) {
+  cursor: pointer; background: color-mix(in srgb, currentColor 7%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+#comparison tr:has([aria-pressed="true"]) > :is(td, th) {
+  color: var(--amber); background: color-mix(in srgb, currentColor 17%, transparent);
+  border-color: color-mix(in srgb, currentColor 62%, transparent);
+}
+#comparison button {
+  border: 0; padding: 0; width: 100%; background: transparent; color: inherit;
+  font: inherit; cursor: pointer; overflow-wrap: anywhere;
+}
+#comparison th:focus-within { outline: 2px solid var(--ink); }
+@container (max-width: 600px), (max-height: 300px) {
+  #comparison { font-size: 12px; border-spacing: 2px; }
+}
+@container (max-width: 400px) {
+  #comparison { font-size: 11px; }
+}
+#rows dd, #roNote, #drawer code { overflow-wrap: anywhere; }
+#rows .key dd b { color: inherit; }
+#rows > div:not(.key) dd { white-space: normal; }
+#drawer .lean a { display: block; margin-top: .4rem; }
+#drawer .lean > span:last-child { min-width: 0; }
+.lean[data-axioms] { flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.lean[data-axioms] .ok { display: block; white-space: normal; }
+.lean[data-axioms="none"] { border-color: color-mix(in srgb, var(--tr-axiom-free) 35%, transparent); }
+.lean[data-axioms="none"] .ok { color: var(--tr-axiom-free); }
+#plotMeta { color: var(--sigma); }
+#notation[hidden], #rayControl[hidden] { display: none; }
+@media (min-width: 1081px) and (max-height: 600px) {
+  .lab .strip { height: 106px; }
+}
+@container (max-width: 560px) {
+  .hud-tl .big { font-size: 14px; }
+  .hud-tl .sub, .hud-bl { font-size: 11px; }
+  .hud-bl { gap: 8px; }
+}
+@container (max-height: 300px), (max-width: 420px) {
+  #stage .hud-tl .big { font-size: 12px; }
+  #stage .hud-tl .sub { display: block; font-size: 9px; }
+  #stage .hud-bl { gap: 5px; font-size: 10px; }
+}

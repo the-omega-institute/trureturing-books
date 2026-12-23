@@ -120,6 +120,62 @@ $$
 
 却多出三条边单独看不见的东西：三根布洛赫向量撑开的有向体积。反着走一圈相当于交换 $\vv{b}$ 与 $\vv{c}$，体积变号，$\Delta$ 变成它的共轭；后面“反着走，手性翻转”那张卡里三个模平方都不变、指针却反向，原因就在这里。把这个辐角读成测地三角形的立体角，$\arg\Delta = \frac{\Omega}{2}$，还要用 Van Oosterom 与 Strackee 的立体角公式 $\tan\frac{\Omega}{2} = \frac{\vv{a}\cdot(\vv{b}\times\vv{c})}{1 + p + q + s}$（文献结果，未在本书形式化，见 [@rem-berry-pancharatnam-holonomy-literature]）。
 
+**从有向迹反求三条边。** 固定一圈的复数迹 $z=\Delta=x+iy$，再固定第一条边的重叠模平方 $u$。另外两条边还能怎样摆？把上一段的点积换成半角权重，三边的和由实部给定，积由模平方给定。于是给定 $u>0$ 后，余下两边只有一个二次方程要解。几何上的问题是，这些根能否拼成有指定手性的三角形。
+
+::: {.theorem #thm-bargmann-labeled-overlap-inverse title="固定巴格曼迹的三边重叠与单边判据" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.labeled_edges_iff D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.first_overlap_iff"}
+对有序单位布洛赫向量三元组，记 $u,v,t$ 为依次沿三条边取得的重叠模平方。给定 $z=x+iy$，令 $S=1+2x$、$w=x^2+y^2$。存在迹为 $z$、三边权重为 $(u,v,t)$ 的三元组，当且仅当
+
+$$
+u,v,t\in[0,1],qquad u+v+t=S,qquad uvt=w.
+$$
+
+只指定第一条边时，存在迹为 $z$ 且第一边权重为 $u$ 的三元组，当且仅当
+
+$$
+0\le u\le 1,\qquad u\le S,\qquad x\le 1,\qquad 4w\le u(S-u)^2.
+$$
+
+:::
+
+::: {.proof #pf-bargmann-labeled-overlap-inverse}
+[@thm-qubit-bargmann-bloch] 与上面的格拉姆恒等式给出和与积。反过来，令 $a=2u-1$、$b=2v-1$、$c=2t-1$、$d=4y$。和与积给出
+
+$$
+(b-ac)^2+d^2=(1-a^2)(1-c^2).
+$$
+
+取 $k=\sqrt{1-a^2}$。当 $k>0$ 时，把第一根向量放在北极，第二根放在同一条经线，三根向量的坐标可取为
+
+$$
+(0,0,1),qquad(k,0,a),qquad\left(\frac{b-ac}{k},\frac{d}{k},c\right).
+$$
+
+最后一根的长度由平方和等式保证。有向体积为 $d$，因此 $y$ 的符号也随坐标构造保留。若 $k=0$，等式迫使 $b=ac$、$d=0$，可取第三根为 $(\sqrt{1-c^2},0,c)$。
+
+单边判据的必要性来自 $v,t\in[0,1]$ 和 $(v+t)^2\ge 4vt$。反过来，当 $u>0$ 时，$v,t$ 是 $X^2-(S-u)X+w/u=0$ 的两根，三次不等式正是判别式非负的条件。三次不等式还给出 $(1-u)((2x-u)^2-u)\le0$，于是 $u<1$ 时有 $S-u\le2$。在 $u=1$ 处，同一上界由 $x\le1$ 给出。两根的和与积均非负，所以 $v,t\ge0$。又因 $(1-v)(1-t)=((x-u)^2+y^2)/u$，且 $2-v-t\ge0$，两根也都不超过 $1$。任一标号次序都可实现。若 $u=0$，须有 $z=0$，余下两边可取 $(v,1-v)$。若 $u=1$，首对射线重合，迹实且介于 $0$ 与 $1$，这正是实部上界在该端点的作用。完整证明由 Lean 内核检查。
+:::
+
+Zhang 在式 (6.7) 给出固定 $u$ 的条件椭圆，随后改写为同一个三次式。对非零的内部迹值，定理 6.3 的密度证明用到三次方程中界定可行区间的两个根。这里的坐标构造给出了每一组可行标号及两个退化端点的布洛赫向量。 [Zhang，第 6.2 节](https://arxiv.org/html/2610.25196v1#S6.SS2)
+
+::: {.theorem #thm-bargmann-overlap-interval title="固定巴格曼迹的重叠区间及等边边界" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.overlap_interval D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.equal_edges_at_threshold"}
+沿用上面的记号，设 $g(u)=u(S-u)^2$。
+
+1. 若 $z$ 可实现，则 $g(u)=4w$ 在 $[0,S/3]$ 上有唯一根 $\ell$，在 $[S/3,\min(1,S)]$ 上有唯一根 $h$。第一边权重的可行集恰为 $[\ell,h]$。
+2. 若 $x\le1$ 且 $27w=S^3$，则三边权重 $(u,v,t)$ 可实现，当且仅当 $u=v=t=S/3$。
+:::
+
+::: {.proof #pf-bargmann-overlap-interval}
+可行的三边权重之和至多为 $3$。若和为 $0$，三边权重全为零，于是 $w=0$，从而 $x=0$、$S=1$，矛盾。因此 $0<S\le3$。导数 $g'(u)=(S-u)(S-3u)$ 表明 $g$ 先严格上升，再严格下降，峰值为 $4S^3/27$，下降支可以退化为一个端点。任一可行边满足 $g(u)\ge4w$，因此 $4w$ 不超过峰值。又有 $g(0)=0$，而 $g(\min(1,S))$ 在 $S\le1$ 时为 $0$，在 $S\ge1$ 时为 $4x^2$，两种情形都不超过 $4w$。由连续性与单边判据得到两个端点及其间的整个区间。达到峰值 $27w=S^3$ 时，可行的 $g(u)$ 只能取最大值。分解
+
+$$
+4S^3-27g(u)=(S-3u)^2(4S-3u)
+$$
+
+迫使每条边的权重都等于 $S/3$。反过来，由 $S^3=27w\ge0$ 及 $x\le1$ 得到 $0\le S\le3$。这三个相同权重在 $[0,1]$ 内，且满足三边的和与积条件，所以三边构造也给出实际布洛赫向量。完整证明由 Lean 内核检查。
+:::
+
+$z=0$ 时两根为 $0$ 与 $1$，所以整个 $[0,1]$ 内的第一边权重都可以实现。对八分球回路，$z=(1+i)/4$ 给出 $S=3/2$、$w=1/8$，正落在等边边界。于是任何给出同一复数迹的三条边都须有重叠模平方 $1/2$。下面沿两条垂直经线张开三角形，看看离开这个特殊点时，迹的模和辐角怎样变化。
+
 ::: {.example #ex-bargmann-growing-triangles title="越张越大的测地三角形：Δ 的模在缩小，辐角跟着面积长"}
 取 $\vv{a} = \vv{e}_3$、$\vv{b} = (\sin\theta, 0, \cos\theta)$、$\vv{c} = (0, \sin\theta, \cos\theta)$：三角形的一个顶点在北极，另两个顶点在两条相互垂直的经线上、离北极都是 $\theta$。这时 $p = s = \cos\theta$、$q = \cos^2\theta$、$\vv{a}\cdot(\vv{b}\times\vv{c}) = \sin^2\theta$，由 [@thm-qubit-bargmann-bloch]
 
@@ -181,37 +237,23 @@ $$
 如果两台仪器拥有**完全相同**的静态效应元 $E_b = K_b^* K_b = L_b^* L_b$，它们在两步序贯测量中的联合概率分布会不会也必定相同？下面的冻结命题用一对极简的单比特仪器给出彻底否定的反例：静态效应完全相等，但两步联合权重一个是 $0$，另一个却是 $1$！
 
 ::: {.proposition #prop-static-sequential-separation title="相同静态效应元下两步序贯联合分布的严格分离" lean="D5/S3/Quantum/Measurement/StaticEffectSequentialSeparation.same_effects_different_two_step_joint_law"}
-在单比特矩阵代数 $\mathrm{QubitMatrix} = M_2(\mathbb{C})$ 中，记北极基态密度矩阵为 $P_0 = \operatorname{basisZeroDensity} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$，泡利翻转矩阵为 $X = \operatorname{qubitX} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$。定义两个以布尔值 $\mathrm{outcome} \in \mathrm{Bool}$ 为指标的测量仪器：
+在单比特矩阵代数 $M_2(\mathbb{C})$ 中，记北极基态密度矩阵为 $P_0 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$，泡利翻转矩阵为 $X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$。定义两个以 $\mathrm{outcome} \in \{\mathrm{true}, \mathrm{false}\}$ 为指标的测量仪器：
 
 $$
-\begin{aligned}
-\operatorname{projectiveKraus}(\mathrm{outcome}) &= \begin{cases} I - P_0, & \mathrm{outcome} = \mathrm{true}, \\ P_0, & \mathrm{outcome} = \mathrm{false}, \end{cases} \\
-\operatorname{flippedKraus}(\mathrm{outcome}) &= X \cdot \operatorname{projectiveKraus}(\mathrm{outcome}),
-\end{aligned}
+K(\mathrm{outcome}) = \begin{cases} I - P_0, & \mathrm{outcome} = \mathrm{true}, \\ P_0, & \mathrm{outcome} = \mathrm{false}, \end{cases}
+\qquad
+L(\mathrm{outcome}) = X \cdot K(\mathrm{outcome}),
 $$
 
-并定义效应映射 $\operatorname{effect}(K, b) = K(b)^* K(b)$、分支更新 $\operatorname{branch}(K, b, \rho) = K(b)\rho K(b)^*$ 及第二步探测效应 $\operatorname{secondEffect} = I - P_0$。则同时成立以下五条结论：
+其效应映射为 $E(M, b) = M(b)^* M(b)$，分支更新为 $\mathcal{B}(M, b, \rho) = M(b)\rho M(b)^*$，第二步探测效应为 $F = I - P_0$。则同时成立：
 
-1. 对一切 $\mathrm{outcome} \in \mathrm{Bool}$，$\operatorname{effect}(\operatorname{projectiveKraus}, \mathrm{outcome}) = \operatorname{effect}(\operatorname{flippedKraus}, \mathrm{outcome})$；
-2. $\sum_{\mathrm{outcome}} \operatorname{effect}(\operatorname{projectiveKraus}, \mathrm{outcome}) = I$；
-3. $\sum_{\mathrm{outcome}} \operatorname{effect}(\operatorname{flippedKraus}, \mathrm{outcome}) = I$；
-4. $\operatorname{bornProbability}\bigl(\operatorname{branch}(\operatorname{projectiveKraus}, \mathrm{false}, P_0),\, \operatorname{secondEffect}\bigr) = 0$；
-5. $\operatorname{bornProbability}\bigl(\operatorname{branch}(\operatorname{flippedKraus}, \mathrm{false}, P_0),\, \operatorname{secondEffect}\bigr) = 1$。
+1. 对一切 $b \in \{\mathrm{true}, \mathrm{false}\}$，$E(K, b) = E(L, b)$；
+2. $\sum_b E(K, b) = I$ 且 $\sum_b E(L, b) = I$；
+3. $\Tr\bigl(\mathcal{B}(K, \mathrm{false}, P_0)\,F\bigr) = 0$，而 $\Tr\bigl(\mathcal{B}(L, \mathrm{false}, P_0)\,F\bigr) = 1$。
 :::
 
 ::: proof
-因 $X^* = X$ 且 $X^2 = I$，对每个 $b \in \mathrm{Bool}$ 有
-
-$$
-L_b^* L_b = (X K_b)^* (X K_b) = K_b^* X^* X K_b = K_b^* K_b,
-$$
-
-故两族仪器的静态效应元逐项相等，且和均为 $(I - P_0) + P_0 = I$。取初态 $\rho = P_0$ 与第一步结果 $b = \mathrm{false}$：
-
-- 对投影仪器，$K_{\mathrm{false}} = P_0$，分支态为 $P_0 P_0 P_0^* = P_0$，与正交效应 $\operatorname{secondEffect} = I - P_0$ 相乘为零矩阵，故迹为 $0$；
-- 对翻转仪器，$L_{\mathrm{false}} = X P_0$，将北极态 $\lvert 0\rangle\langle 0\rvert$ 翻转至南极态 $X P_0 X = I - P_0$，再与 $\operatorname{secondEffect} = I - P_0$ 相乘得 $I - P_0$，其迹恰为 $1$。
-
-完整证明由 Lean 内核检查。
+由 $X^* = X$ 与 $X^2 = I$ 立得 $L_b^* L_b = K_b^* X^* X K_b = K_b^* K_b$，且两效应之和为 $(I - P_0) + P_0 = I$。从初态 $P_0$ 出发取第一步结果 $\mathrm{false}$：$K_{\mathrm{false}} = P_0$ 保持北极态不变，与 $F = I - P_0$ 正交得迹 $0$；$L_{\mathrm{false}} = X P_0$ 将其翻至南极态 $I - P_0$，与 $F$ 相乘得迹 $1$。完整证明由 Lean 内核检查。
 :::
 
 [@prop-static-sequential-separation] 是一剂清醒剂：在时间演化与序贯测量中，左乘幺正翻转 $X$ 虽然在静态效应 $K^* X^* X K = K^* K$ 中被共轭相消，却实实在在地把测量后的出口态从北极掀翻到了南极。因此，**任何声称“顺序无关”的定理，都绝不能把测量仪器压缩成静态效应元，更不能抹掉时间中的算符作用次序**。
@@ -219,6 +261,69 @@ $$
 ::: {.figure src="ch10-same-effect-two-exits"}
 **效应元相同，出口态不同。** 两行都从北极 $N$ 出发、都记下结果 $\mathrm{false}$，中间青色的框是同一个效应 $E = P_0$。上一行投影仪器 $K = P_0$ 让琥珀色的点留在北极，下一行翻转仪器 $L = XP_0$ 把它翻到南极；最右是第二道快门 $I - P_0$ 的读数，$0$ 与 $1$（[@prop-static-sequential-separation]）。
 :::
+
+如果第一步的测量轴已知，序贯记录能反推出多少静态效应的信息？固定第一步为沿 $Z$ 轴的二元 Lüders 测量，效应为 $E_b=(I+b\eta Z)/2$，其中 $b\in\{+1,-1\}$，$0\le\eta\le1$。两个分支随后经过同一个未知幺正算符 $U$，即 $K_b=U\sqrt{E_b}$。第二步固定使用秩一投影 $F$，把对应 $F$ 与 $I-F$ 的结果分别记为 $c=+1,-1$。
+
+对校准制备 $+X$ 与 $+Y$，记条件均值为 $m_{b,j}=\mathbb E[c\mid b,j]$。令
+$$
+A_j=\frac{m_{+,j}+m_{-,j}}{2},\qquad
+d_j=\frac{m_{+,j}-m_{-,j}}{2},\qquad r=\sqrt{A_X^2+A_Y^2}.
+$$
+每个制备的两条第一步分支各有概率 $1/2$，所以 $p(b,c\mid j)=(1+c\,m_{b,j})/4$。这四个均值编码了两张完整的联合概率表。几何上，平均项保留读出轴在赤道平面的投影，分支之差只保留该轴的竖直分量。测量会用两个不同的因子缩放这两部分。
+
+::: {.theorem #thm-luders-equatorial-strength title="赤道序贯数据确定的 Lüders 测量强度" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.admissible_table_strengths"}
+均值表可以由上述模型实现，当且仅当 $d_X=d_Y=d$ 且 $r+|d|\le1$。置 $s=|d|$ 和 $D=[1-(r+s)^2][1-(r-s)^2]$。可行表对应的全部测量强度为
+$$
+\left\{
+\sqrt{\frac{1+s^2-r^2-\sqrt D}{2}},
+\sqrt{\frac{1+s^2-r^2+\sqrt D}{2}}
+\right\}.
+$$
+当 $r+s=1$ 时，只有一个强度 $\sqrt s$。可行表若满足 $r+s<1$，则恰有两个不同强度。
+:::
+
+::: {.proof #pf-luders-equatorial-strength}
+对赤道输入 $\rho=(I+xX+yY)/2$，第一步的每个结果 $b$ 都有概率 $1/2$。施加 $U$ 以前，分支的归一化 Bloch 向量是 $(\sqrt{1-\eta^2}\,x,\sqrt{1-\eta^2}\,y,b\eta)$。将 $F$ 拉回成 $U^*FU=(I+\vv{n}\cdot\vv{\sigma})/2$，得到 $A_j=\sqrt{1-\eta^2}\,n_j$ 和 $d_X=d_Y=\eta n_z$。因此 $t=\eta^2$ 与 $w=n_z^2$ 满足 $tw=s^2$ 和 $(1-t)(1-w)=r^2$。两个单位向量 $(\sqrt t,\sqrt{1-t})$ 与 $(\sqrt w,\sqrt{1-w})$ 的内积给出 $r+s\le1$。反过来，交换 $t$ 与 $w$ 会保留这两个乘积。两数之和为 $1+s^2-r^2$，所以它们是同一个二次方程的两根。当 $r+s\le1$ 时，判别式 $D$ 非负，且两根都在 $[0,1]$ 内。任选一个根作 $t$，用另一个根确定 $n_z^2$，并按 $A$ 与 $d$ 恢复带符号的坐标。若 $\eta=0$，取轴的平面坐标为 $A$，并取 $n_z=\pm\sqrt{w}$。若 $\eta=1$，取 $n_z=d$，平面坐标取任意长度为 $\sqrt{1-d^2}$ 的向量。每个单位轴对应一个秩一投影。取一个将该投影共轭成 $F$ 的幺正算符，两个分支都使用它。完整证明由 Lean 内核检查。
+:::
+
+对校准表的一个实现，记 $U^*FU$ 的 Bloch 轴为 $\vv{n}$。将 $+X$ 与 $+Y$ 制备代入[拉回读出轴的联合概率律](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law)，得到 $A_j=\sqrt{1-\eta^2}\,n_j$ 和 $d=d_X=d_Y=\eta n_z$。将这些系数代回联合概率律，对任意满足 $x^2+y^2\le1$ 的输入 $(I+xX+yY)/2$，得到
+$$
+p(b,c\mid x,y)=\frac{1+c(A_X x+A_Y y+b d)}4.
+$$
+
+::: {.theorem #thm-luders-equatorial-indistinguishability title="全部赤道制备的序贯概率" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
+考虑沿 $Z$ 轴的二元 Lüders 测量的两个实现，第二步使用同一个固定的秩一读出投影 $F$。两个实现的强度 $\eta,\xi\in[0,1]$ 和测量后的幺正算符 $U,V$ 可以不同，每个实现的两个分支共用该实现的幺正算符。若两个实现对校准制备 $+X$ 与 $+Y$ 的每个分支都给出相同的条件均值，则对每个满足 $x^2+y^2\le1$ 的输入 $(I+xX+yY)/2$ 和每对结果标签 $b,c\in\{+1,-1\}$，两个实现给出的联合概率相等。
+:::
+
+例如，四个均值全为零时，$\eta=0$ 与 $\eta=1$ 都使每个赤道输入的四项联合概率各为 $1/4$。换用 $+Z$ 制备，第一步的[正结果概率](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal)为 $(1+\eta)/2$，可以直接区分这两个强度。
+
+### 由两个读出轴恢复测量强度 {#sec-luders-paired-readout}
+
+保持原来的两种制备，分别使用两个已校准的秩一读出。两个读出设置和第一个测量的两个分支都使用同一个未知酉算符 $U$。记 $A_{ij}$ 为第 $i$ 个读出在 $+j$ 制备上的两个分支条件均值的平均，$j=X,Y$。设 $P_1,P_2$ 为已校准的投影，定义
+
+$$
+g=2\operatorname{Re}\Tr(P_1 P_2)-1,\qquad
+G=\begin{pmatrix}1&g\\g&1\end{pmatrix}.
+$$
+
+其中 $g$ 是两个有向 Bloch 轴的内积。两轴不共线时，$|g|<1$。
+
+::: {.theorem #thm-luders-paired-readout title="两个读出轴确定 Lüders 测量强度" lean="D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout.maximum_readout_quotient"}
+当 $0\le\eta\le1$ 且 $|g|<1$ 时，两个已校准读出的分支均值满足
+
+$$
+\max_{k\in\mathbb R^2\setminus\{0\}}
+\frac{\|A^{\mathsf T}k\|^2}{k^{\mathsf T}Gk}=1-\eta^2.
+$$
+
+最大值可以取到。
+:::
+
+::: {.proof #pf-luders-paired-readout}
+令 $[B\mid z]$ 的两行分别为 $U^*P_1U$ 和 $U^*P_2U$ 的 Bloch 轴，其中列向量 $z$ 收集两个纵向坐标。赤道联合分布给出 $A=\sqrt{1-\eta^2}\,B$。酉共轭保持两个投影的迹配对，所以 $G=BB^{\mathsf T}+zz^{\mathsf T}$。因此商等于 $(1-\eta^2)(1-(z^{\mathsf T}k)^2/(k^{\mathsf T}Gk))$。对非零 $k$，分母为正。若 $z\ne0$，取 $k=(-z_2,z_1)^{\mathsf T}$ 即达到上界。若 $z=0$，任意非零 $k$ 都达到上界。完整证明由 Lean 内核检查。
+:::
+
+用一减去这个最大值，再取非负平方根，就得到 $\eta$。例如，选实验室 $X,Y$ 方向的读出并令 $U=I$。两组读出的分支差都为零，但 $A=\sqrt{1-\eta^2}\,I_2$ 仍可恢复强度。重复使用同一个读出可能保留单轴测量的不确定性。把同一个读出复制两次，在 $\eta=0$ 时把它的轴共轭到 $Z$，在 $\eta=1$ 时共轭到 $X$。两个实验在这两种赤道制备下都给出全零的条件均值表。
 
 ## 10.3 毛球、霍普纤维与旋转器球 {#sec-hairy-ball-hopf-rotors}
 
@@ -282,13 +387,13 @@ $$
 :::
 
 ::: {.theorem #thm-gram-unitary-reconstruction title="复格拉姆矩阵相等下的公共外围幺正重构定理" lean="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq"}
-设 $m$ 为具有可判等性的有限指标类型（`Fintype m`、`DecidableEq m`），$n$ 为任意有限指标类型（`Finite n`）。对任意两个复矩阵 $B, A \in M_{m \times n}(\mathbb{C})$，若它们的复格拉姆矩阵相等：
+设 $m, n$ 为有限指标集。对任意两个复矩阵 $B, A \in M_{m \times n}(\mathbb{C})$，若它们的复格拉姆矩阵相等：
 
 $$
 B^* B = A^* A,
 $$
 
-则存在外围幺正矩阵 $U \in \operatorname{unitaryGroup}(m, \mathbb{C})$，使得
+则存在外围幺正矩阵 $U \in U(m)$，使得
 
 $$
 B = U A.
@@ -296,7 +401,7 @@ $$
 :::
 
 ::: proof
-条件 $B^* B = A^* A$ 意味着对任意列系数向量 $v \in \mathbb{C}^n$，恒有 $\norm{Bv}^2 = v^* B^* B v = v^* A^* A v = \norm{Av}^2$。因此，在由 $A$ 的列空间张成的子空间 $\operatorname{range}(A) \subseteq \mathbb{C}^m$ 上，映射 $Av \mapsto Bv$ 是良定义的线性等距同构，将 $\operatorname{range}(A)$ 等距映为同维子空间 $\operatorname{range}(B)$。由于外围空间 $\mathbb{C}^m$ 有限维，其正交补 $\operatorname{range}(A)^\perp$ 与 $\operatorname{range}(B)^\perp$ 维数相同，故存在正交补之间的线性等距同构；将两部分直和拼合，即得到全空间 $\mathbb{C}^m$ 上的幺正变换 $U \in U(m)$ 满足对每一列均有 $(UA)_{-,j} = B_{-,j}$，即 $B = UA$。完整证明由 Lean 内核检查。
+由 $B^* B = A^* A$ 知对任意 $v \in \mathbb{C}^n$ 有 $\norm{Bv}^2 = \norm{Av}^2$，故 $Av \mapsto Bv$ 是从列空间 $\operatorname{range}(A)$ 到同维列空间 $\operatorname{range}(B)$ 的良定义线性等距同构；在有限维空间 $\mathbb{C}^m$ 中将它与正交补 $\operatorname{range}(A)^\perp \to \operatorname{range}(B)^\perp$ 上的等距同构直和拼合，即得幺正矩阵 $U \in U(m)$ 满足 $B = UA$。完整证明由 Lean 内核检查。
 :::
 
 细读 [@thm-gram-unitary-reconstruction] 的严密边界，每一条都极其重要：
@@ -308,20 +413,14 @@ $$
 特别地，如果一族记录态矢 `record : Index → E` 均已归一化为单位向量（$\norm{\operatorname{record}(i)} = 1$），那么在这张格拉姆表里，何时两个指标 $i$ 与 $j$ 代表完全同一个态矢？下面的冻结引理给出最干净的充要判据：当且仅当它们的两两内积精确等于 $+1$（并且该关系自动构成等价关系）！
 
 ::: {.lemma #lemma-unit-gram-equality title="单位态矢两两内积等于 1 的同一性判据与等价关系" lean="D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization"}
-设 $\mathbb{K}$ 为实数域或复数域（`RCLike 𝕜`），$E$ 为 $\mathbb{K}$ 上的赋范内积空间，$\mathrm{Index}$ 为任意指标类型，$\operatorname{record} : \mathrm{Index} \to E$ 为满足归一化条件 $\forall i,\; \norm{\operatorname{record}(i)} = 1$ 的向量族。则同时成立：
+设 $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$，$E$ 为 $\mathbb{K}$ 上的赋范内积空间，$\mathrm{Index}$ 为任意指标集，$\operatorname{record} : \mathrm{Index} \to E$ 满足归一化条件 $\forall i,\; \norm{\operatorname{record}(i)} = 1$。则同时成立：
 
 1. 对任意 $i, j \in \mathrm{Index}$，$\langle \operatorname{record}(i),\, \operatorname{record}(j)\rangle_{\mathbb{K}} = 1 \;\Longleftrightarrow\; \operatorname{record}(i) = \operatorname{record}(j)$；
 2. 关系 $(i, j) \mapsto \bigl(\langle \operatorname{record}(i),\, \operatorname{record}(j)\rangle_{\mathbb{K}} = 1\bigr)$ 是 $\mathrm{Index}$ 上的等价关系。
 :::
 
 ::: proof
-对任意单位向量 $u, v \in E$（$\norm{u} = \norm{v} = 1$），展开差向量的范数平方：
-
-$$
-\norm{u - v}^2 = \norm{u}^2 - 2\operatorname{Re}\langle u, v\rangle_{\mathbb{K}} + \norm{v}^2 = 2\bigl(1 - \operatorname{Re}\langle u, v\rangle_{\mathbb{K}}\bigr).
-$$
-
-若 $u = v$，则 $\langle u, v\rangle_{\mathbb{K}} = \norm{u}^2 = 1$；反之，若 $\langle u, v\rangle_{\mathbb{K}} = 1$，则 $\operatorname{Re}\langle u, v\rangle_{\mathbb{K}} = 1$，代入上式得 $\norm{u - v}^2 = 0$，由赋范空间非退化性知 $u = v$。由此第一条等价性成立；而第二条等价关系性质（自反、对称、传递）由“$\langle\operatorname{record}(i), \operatorname{record}(j)\rangle_{\mathbb{K}} = 1$ 等价于恒等关系 $\operatorname{record}(i) = \operatorname{record}(j)$”立即推出。完整证明由 Lean 内核检查。
+对单位向量 $u, v \in E$，由 $\norm{u - v}^2 = 2\bigl(1 - \operatorname{Re}\langle u, v\rangle_{\mathbb{K}}\bigr)$ 立知 $\langle u, v\rangle_{\mathbb{K}} = 1 \iff u = v$；该关系与记录相等一致，故自动为等价关系。完整证明由 Lean 内核检查。
 :::
 
 请注意 [@lemma-unit-gram-equality] 成立无需完备性或有限维假设，且判据是**内积本身等于 $1$**（$\langle u, v\rangle = 1$），而非模长等于 $1$（$|\langle u, v\rangle| = 1$ 只保证两向量在复数域上差一个相位因子、属于同一条射影射线）。
@@ -366,6 +465,70 @@ $$
 **反着走，手性翻转。** 同一个三角形改走 $N \to +Y \to +X \to N$：品红的面积一样大，琥珀色的箭头却往另一边转 $\frac{\pi}{2}$，右下角青色的指针停在 $-\frac{\pi}{4}$。三个相邻内积的模平方仍然都是 $\frac{1}{2}$：只看模平方，分不出这两种走法。
 :::
 
+四个态可以具有相同的三点乘积，却保留不同的四点相位。取带标签的单位向量 $\psi_1,\ldots,\psi_4$，满足 $\psi_1\perp\psi_3$ 和 $\psi_2\perp\psi_4$。定向相邻重叠 $12,23,34,41$ 的模长依次为正数 $a,b,c,d$，四点乘积记为 $abcdz$，其中 $z$ 为单位复数。调整各向量的相位，使沿环前三项重叠为正实数。按 $(1,3,2,4)$ 排列向量，所得标准格拉姆矩阵的两个对角块都是单位矩阵，右上块为
+$$
+B=\begin{pmatrix}a&d\overline z\\b&c\end{pmatrix}.
+$$
+设 $s=1-a^2-b^2$、$t=1-c^2-d^2$，并记 $T=(st-a^2d^2-b^2c^2)/(2abcd)$。
+
+::: {.theorem #thm-four-state-gram-phase title="四点相位的可行域与最小实现维数" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_exists_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_two_iff"}
+设 $a,b,c,d$ 为正数，$z$ 为单位复相位。恰在 $s,t\ge0$ 且 $\Re z\le T$ 时，存在实现这些重叠与相位的向量。恰在 $s,t\ge0$ 且 $st\ge(ad-bc)^2$ 时，至少存在一个可行相位。
+
+对可行相位，记 $D=st-|ad\overline z+bc|^2$。若 $D>0$，最小复维数为 $4$。若 $D=0$ 且 $s,t$ 至少一个为正，则为 $3$。若 $s=t=0$，则为 $2$。标准格拉姆矩阵的秩为 $2$ 当且仅当 $a=c,\ b=d,\ a^2+b^2=1,\ z=-1$。
+:::
+
+::: proof
+前三项重叠的模长与四点乘积的模已经决定了最后一边的模长。由 $abc>0$ 即可消去公因子，得到 $d$。对标准格拉姆矩阵的二次型配方，得到舒尔补 $I-B^*B$。它的对角元为 $s,t$，非对角元的模平方为 $|ad\overline z+bc|^2$。半正定等价于两个对角元及行列式非负。展开行列式即得 $\Re z$ 的上界，而 $z=-1$ 使非对角元的模最小。
+
+同一分块消元表明，原矩阵的秩等于 $2+\operatorname{rank}(I-B^*B)$。半正定格拉姆矩阵可在与其秩相等的维数中分解成向量，任何实现的向量张成空间都具有这个维数。秩为 $2$ 时舒尔补为零。非对角元给出 $ad=bc$ 与 $z=-1$，再由两个对角方程得到 $a=c$ 与 $b=d$。完整证明已由 Lean 内核核验。
+:::
+
+当 $s,t\ge0$ 时，若 $T<-1$，可行相位集为空。若 $T=-1$，可行集只有 $-1$。若 $-1<T<1$，可行集是以 $-1$ 为中心的一段闭弧。若 $T\ge1$，整个单位圆都可行。四条边的模长同为正数 $r$ 时，判据化为 $r^2(2+|1+z|)\le1$。写成 $z=e^{i\theta}$ 后，括号内为 $2+2|\cos(\theta/2)|$。严格不等式给出最小维数四。当且仅当 $r<1/2$ 时，它对所有相位成立。 [相位分支](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_ranges) · [等模长判据](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_iff) · [对所有相位成立的锐界](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_forall_posDef_iff)
+
+::: {.theorem #thm-four-state-gram-lower-degree title="两点与三点乘积无法确定四点相位" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.lower_degree_ambiguity"}
+取两个上述可行的四态格拉姆矩阵，固定相同的正相邻模长。两者的全部两点转移概率和三点巴格曼乘积都相等，包括带重复标签的乘积。定向四点乘积相等当且仅当相位相等。
+:::
+
+::: proof
+三个不同标签构成的三角形总经过一条正交边，乘积为零。带重复标签的乘积等于某个重叠的模平方或 $1$。定向四点乘积为 $abcdz$，且 $abcd>0$。完整证明已由 Lean 内核核验。
+:::
+
+取 $a=b=c=d=1/3$。相位 $z=1$ 和 $z=-1$ 的最小实现维数都是四。两组态的两点与三点数据相同，定向四点乘积则分别为 $1/81$ 和 $-1/81$。Chien 与 Waldron 的例 2.5 给出了循环乘积的相位机制。Reff 的增益环谱也可推出等模长判据，把格拉姆矩阵写作 $I+rA$ 即可，其中 $A$ 为单位增益环的邻接矩阵。 [Chien–Waldron](https://arxiv.org/abs/1312.5393) · [Reff](https://arxiv.org/abs/1110.4554)
+
+取 $n\ge4$ 个有标号的单位向量，规定相邻内积模长为 $a_1,\ldots,a_n>0$，非相邻内积全为零。调整各向量的相位，使从 $1$ 到 $n$ 的路径条目为正实数。此时沿方向闭合的条目为 $a_nz$，其中 $|z|=1$。归一化环乘积就是 $z$。
+
+记 $B$ 为顶点 $2,\ldots,n-1$ 的主 Gram 块。其对角元为一，相邻条目为 $a_2,\ldots,a_{n-2}$。只要整个环可实现，$B$ 就正定。若 $B$ 有核向量，在两个端点补零后，它在整个半正定 Gram 下的二次型也为零，因此属于整个矩阵的核。第一个端点方程和沿路非零的相邻条目逐次迫使各坐标为零。
+
+::: {.theorem #thm-weighted-gram-cycle-phase title="带权环的可行相位与最小实现维数" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.raw_cycle_invariants D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.feasible_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.realization_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.phase_exists_and_tight"}
+设 $B$ 正定，$D=\det B$，$L$ 与 $R$ 分别为大小 $n-3$ 的首尾主块行列式。令 $C=\prod_{j=2}^{n-2}a_j$、$\sigma=(-1)^{n-1}$，并记
+$$
+s=1-a_1^2R/D,\qquad t=1-a_{n-1}^2L/D,\qquad
+\rho=a_1a_{n-1}C/D.
+$$
+可行相位恰好满足
+$$
+s,t\ge0,\qquad
+st\ge a_n^2+\rho^2-2\sigma a_n\rho\operatorname{Re}z.
+$$
+
+对给定权重，只要 $B$ 正定、$s,t\ge0$ 且 $st\ge(a_n-\rho)^2$，就有可行相位，反之也成立。相位 $z=\sigma$ 使右端取最小值。
+
+在内部块中配方，留下一个二维 Schur 补。它的对角元是 $s,t$，右上角是 $a_n\overline z-\sigma\rho$。最小实现维数等于 $n-2$ 加上这个块的秩。行列式不等式严格时，维数为 $n$。取等时维数为 $n-1$，除非 $s=t=0$、$a_n=\rho$ 且 $z=\sigma$。这三个等式成立时，维数为 $n-2$。
+:::
+
+::: {.theorem #thm-weighted-gram-cycle-completion title="最低秩与五态不等权构造" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.corank_two_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.complete_corank_two D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.unequal_five_state"}
+要构造所有维数恰为 $n-2$ 的情形，任取一个正定的内部路径 $B$，并令
+$$
+a_1=\sqrt{D/R},\qquad a_{n-1}=\sqrt{D/L},\qquad
+a_n=C/\sqrt{LR},\qquad z=\sigma.
+$$
+这三个权重使 Schur 补为零。反过来，Schur 补为零也迫使三条模长与相位取上述值。
+
+例如五个顶点可取 $a_2=1/3$ 与 $a_3=1/2$。于是 $D=23/36$、$L=8/9$、$R=3/4$。五条边的模长平方依次为 $23/27,1/9,1/4,23/32,1/24$，彼此不同。这组权重只允许相位 $+1$，最小实现维数为三。
+:::
+
+Arroyo、Castro 与 Fillman 在周期 Jacobi 矩阵的闭合谱隙分类中已经给出五周期族，允许整体缩放与循环换标。上面的路径构造给出任意指定权重的实现判断和维数。[Arroyo–Castro–Fillman，定理 1.9(b)](https://arxiv.org/pdf/2308.12373#page=5)
+
 ### 10.4.1 无时间诠释：格拉姆几何如何约束因果相容空间？ {#sec-timeless-gram-causality}
 
 > **作者原话**：“顺序无关的本质就是根本不存在前后的时间......因果就是这样必然”,这句话直接把人类困扰了两千五百年的“时间之谜”与“休谟因果死结”一刀劈开了。
@@ -377,7 +540,7 @@ $$
 我们从四个层面展开这一洞见：
 
 1. **泰勒系数如何支撑“去序化”的图像，又在哪里止步？**
-   回想我们在[第三章](ch03-projectors-and-duality.md)探讨过的经典时间轴诞生机制，以及第六章剖析过的余弦泰勒级数：
+   回想我们在[第三章](ch03-projectors-and-duality.md)探讨过的经典时间轴诞生机制，以及[序曲 §0.5](README.md#sec-awakening)剖析过的余弦泰勒级数：
 
    $$
    \cos\theta = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k)!}\,\theta^{2k}.
@@ -452,42 +615,58 @@ $$
 
 逐行逐列核对可见，三行与三列共 $6$ 个三元上下文内部算子均两两对易：三行的算子乘积全等于 $+I_4$，前两列的乘积也等于 $+I_4$，唯独第三列因 $(X \otimes X)(Z \otimes Z) = (XZ) \otimes (XZ) = (-iY) \otimes (-iY) = -Y \otimes Y$ 而给出负乘积 $(X \otimes X)(Z \otimes Z)(Y \otimes Y) = -I_4$。由于这 $9$ 个算子在 $6$ 条上下文中**恰好各出现 $2$ 次**（一行加一列），若存在与上下文无关的赋值 $\nu(O) \in \{\pm 1\}$ 使每行每列赋值乘积都等于对应算子乘积符号，则三行乘积之积为 $(+1)(+1)(+1) = +1$，三列乘积之积却为 $(+1)(+1)(-1) = -1$，但两端又都等于同一个平方积 $\prod_{O} \nu(O)^2 = +1$，当场导出奇偶矛盾！
 
-将视野从 $9$ 点子网格扩展到双比特非恒等泡利算子张成的完整 $15$ 点、$15$ 线辛几何构型——即任意 $N \ge 2$ 量子比特泡利群中嵌入的四维非退化 $\mathbb{F}_2$ 辛子空间（广义四边形 $W(3,2)$，通称线性 doily）——奇偶阻碍呈现出一条不依赖嵌入维数 $N$ 的内禀不变量。按 Lean 源码精确定义：在相位空间 $(\mathbb{Z}_2 \times \mathbb{Z}_2)^N$（`Fin N → ZMod 2 × ZMod 2`）上，典范标签 `canonicalLabel` 将 $(0,0), (0,1), (1,0), (1,1)$ 分别映为单比特泡利算符 $I_2, Z, X, Y$（其中 $Y = iXZ = \bigl(\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\bigr)$），$\operatorname{observable}(v)$ 取相应的 $N$-比特克罗内克张量积算符；标准二元辛形式定义为
+将视野从 $9$ 点子网格扩展到双比特非恒等泡利算子张成的完整 $15$ 点、$15$ 线辛几何构型——即任意 $N \ge 2$ 量子比特泡利群中嵌入的四维非退化 $\mathbb{F}_2$ 辛子空间（广义四边形 $W(3,2)$，通称线性 doily）——奇偶阻碍呈现出一条不依赖嵌入维数 $N$ 的内禀不变量。在相位空间 $(\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ 上，将 $(0,0), (0,1), (1,0), (1,1)$ 依次映为单比特泡利算符 $I_2, Z, X, Y$（其中 $Y = iXZ = \bigl(\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\bigr)$），$\operatorname{observable}(v)$ 取相应的 $N$-比特克罗内克张量积算符；标准二元辛形式定义为
 
 $$
-B(v, w) := \sum_{j \in \mathrm{Fin}\,N} \bigl(v_{j,1} w_{j,2} + v_{j,2} w_{j,1}\bigr) \in \mathbb{Z}_2,
+B(v, w) := \sum_{j=0}^{N-1} \bigl(v_{j,1} w_{j,2} + v_{j,2} w_{j,1}\bigr) \in \mathbb{Z}_2,
 $$
 
-满足 $B(v, w) = 0$ 当且仅当对应泡利词对易。称 $\mathbb{Z}_2$-子模 $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ 为**线性 doily**（`IsLinearDoily U`），若 $\operatorname{finrank}_{\mathbb{Z}_2} U = 4$ 且 $B$ 在 $U$ 上非退化（即 $\forall u \in U,\; (\forall w \in U,\, B(u, w) = 0) \implies u = 0$）。其 $15$ 个非零点记为 $\operatorname{points}(U) := \{v \in U \mid v \neq 0\}$，$15$ 条全迷向三元射影线记为
+满足 $B(v, w) = 0$ 当且仅当对应泡利词对易。称子空间 $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ 为**线性 doily**（$\operatorname{IsLinearDoily}(U)$），若 $\dim_{\mathbb{Z}_2} U = 4$ 且 $B$ 在 $U$ 上非退化。其 $15$ 个非零点记为 $\operatorname{points}(U) := \{v \in U \mid v \neq 0\}$，$15$ 条全迷向三元射影线记为
 
 $$
 \operatorname{lines}(U) := \bigl\{\ell \subseteq \operatorname{points}(U) \;\big|\; |\ell| = 3 \;\land\; \forall u, v \in \ell,\; u \neq v \implies (u + v \in \ell \;\land\; B(u, v) = 0)\bigr\}.
 $$
 
-对每条线 $\ell \in \operatorname{lines}(U)$，因线上三算符两两对易，按列表顺序相乘所得矩阵 $\operatorname{lineProduct}(\ell) := (\ell.\mathrm{toList.map}\;\operatorname{observable}).\mathrm{prod}$ 与遍历次序无关；将乘积等于负单位阵的线收集为**负线集** $\operatorname{negativeLines}(U) := \{\ell \in \operatorname{lines}(U) \mid \operatorname{lineProduct}(\ell) = -1\}$。
+对每条线 $\ell \in \operatorname{lines}(U)$，因线上三算符两两对易，其算符乘积 $\operatorname{lineProduct}(\ell)$ 与顺序无关；将乘积等于 $-I$ 的线收集为**负线集** $\operatorname{negativeLines}(U) := \{\ell \in \operatorname{lines}(U) \mid \operatorname{lineProduct}(\ell) = -1\}$。
 
 ::: {.theorem #thm-doily-negative-line-parity title="线性 doily 的负线奇偶阻碍" lean="D5/S3/Quantum/Contextuality/LinearDoilyNegativeLineParity.result"}
-对任意满足 $N \ge 2$ 的自然数 $N$ 及 $(\mathrm{Fin}\,N \to \mathbb{Z}_2 \times \mathbb{Z}_2)$ 的任意 $\mathbb{Z}_2$-子模 $U$，若 $U$ 构成四维非退化辛子空间（`IsLinearDoily U`），则其负线集合的基数恒为奇数：
+对任意 $N \ge 2$ 及 $(\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ 的任意 $\mathbb{Z}_2$-子空间 $U$，若 $U$ 为四维非退化辛子空间（$\operatorname{IsLinearDoily}(U)$），则其负线集合的基数恒为奇数：
 
 $$
-\forall N \ge 2,\; \forall U \le (\mathrm{Fin}\,N \to \mathbb{Z}_2 \times \mathbb{Z}_2),\qquad \operatorname{IsLinearDoily}(U) \implies \operatorname{Odd}\bigl((\operatorname{negativeLines}\,U).\mathrm{card}\bigr).
+\operatorname{IsLinearDoily}(U) \implies \operatorname{Odd}\bigl(|\operatorname{negativeLines}(U)|\bigr).
 $$
 :::
 
 ::: proof
-在特征为 $2$ 的有限维向量空间上，因为 $\operatorname{IsLinearDoily}(U)$ 保证 $\dim_{\mathbb{F}_2} U = 4$ 且限制辛形式 $B|_{U \times U}$ 非退化，辛达布（Darboux）基底构造给出 $U$ 与标准双比特四维辛空间 $(\mathbb{Z}_2 \times \mathbb{Z}_2)^2$ 之间的辛线性同构，该同构保持 $15$ 个非零点与 $15$ 条全迷向三元线 $(u, v, u+v)$ 的关联几何。对任一 $N$-比特泡利嵌入，逐位核算 `observable(u) * observable(v)` 与 `observable(u + v)` 之间的符号因子可见：单比特或跨位辛基变换对各迷向线乘积符号的翻转总是成偶对出现，从而保持负线总数模 $2$ 的奇偶性不变；而在典范双比特实现中直接枚举 $15$ 条迷向线恰好得到 $3$ 条负线（奇数），故任意 $N \ge 2$ 下的任意线性 doily 均有 $\operatorname{Odd}\bigl((\operatorname{negativeLines}\,U).\mathrm{card}\bigr)$。完整证明由 Lean 内核检查。
+四维非退化条件给出 $U$ 与标准双比特辛空间 $(\mathbb{Z}_2 \times \mathbb{Z}_2)^2$ 之间的辛 Darboux 同构，保持全部 $15$ 点与 $15$ 条全迷向线；辛基变换引起的迷向线符号翻转总是成对出现，因而保持负线数模 $2$ 的奇偶性不变，而在典范双比特实现中恰有 $3$ 条负线。完整证明由 Lean 内核检查。
 :::
 
 在把 [@thm-doily-negative-line-parity] 纳入本章知识版图时，必须守住两条精确边界（与稳定子语境的进一步对照见[附录 G](appendix-g.md)）：第一，切勿把 $15$ 点线性 doily 上的“负线数为奇数”直接当作“把全部 $15$ 条线方程相乘即可导出全局赋值矛盾”——在完整 $W(3,2)$ 中，每个非零点同时穿过 **$3$ 条线**（入射度为奇数 $3$ 而非 $2$），将 $15$ 条线全部相乘并不会像上文 $9$ 点 Peres–Mermin 子方阵（每点恰好穿过 $2$ 条线）那样把所有点变量平方消成 $+1$；[@thm-doily-negative-line-parity] 形式化确立的是任意嵌入线性 doily 的负线奇偶不变量，而 $9$ 点方阵的非上下文赋值矛盾则是上文独立展示的度 $2$ 子网格手算推论。第二，多对易上下文交叠产生的 Kochen–Specker 语境性阻碍，针对的是跨上下文拼接非对易算符时的全局静态真值赋值，绝不否定单族态矢复格拉姆矩阵 $G = A^* A$ 的半正定重构定理，也不能与实格拉姆椭圆体外的几何不相容（$\det G < 0$）混为一谈。
 
-::: {.remark #rem-gram-hairy-ball-literature title="毛球与霍普障碍：文献结果，未在本书形式化"}
-**文献结果，未在本书形式化。** 本章第 3 节、第 1 节与第 4 节涉及的微分拓扑、几何相位与因果哲学经典文献，其严格前提与文献归属如下：
+**最好的经典赋值会错在哪些情境？** 十五条线上的方程共用十五个点值。把点看成六顶点完全图的一条边，把线看成覆盖六个顶点的三条互不相交的边，也就是一个完美匹配。把六个顶点分成两个三元组，跨越这道分界的六个匹配构成一个方格。一个方格有两组排法，每组恰好由三个互不共边的匹配组成。
 
-1. **庞加莱—霍普夫定理与偶维球面毛球定理**（参见 J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965）：在紧致定向光滑流形 $M$ 上，任何仅有孤立零点的光滑切向量场，其零点指标之和等于欧拉示性数 $\chi(M)$。对偶维球面 $S^{2n}$（$n \ge 1$），$\chi(S^{2n}) = 2 \neq 0$，故其上不存在处处非零的连续切向量场（连续情形由光滑逼近导出；如 [@ex-octant-berry-gram] 中的双极零点场 $v(p) = \vv{e}_3 - (p\cdot\vv{e}_3)p$，两极零点指标之和为 $1 + 1 = 2$）。
-2. **霍普夫主圆丛、第一陈数与狄拉克单极势**（参见 P. A. M. Dirac, *Quantised singularities in the electromagnetic field*, Proc. R. Soc. A **133**, 60–72, 1931, DOI [10.1098/rspa.1931.0130](https://doi.org/10.1098/rspa.1931.0130)；以及 M. Nakahara, *Geometry, Topology and Physics*, 2nd Ed., Institute of Physics Publishing, 2003）：霍普夫纤维化 $S^1 \hookrightarrow S^3 \to S^2$ 是 $S^2$ 上的非平凡主 $S^1$ 丛，其第一陈数模长为 $|c_1| = 1$；由于主丛存在全局连续截面当且仅当该主丛平凡，故 $S^3 \to S^2$ 不存在全局连续截面。在狄拉克单极联络约定下，北半球局部联络一形式 $A_N = \frac{1}{2}(1 - \cos\theta)\,d\varphi$ 与南半球局部联络一形式 $A_S = -\frac{1}{2}(1 + \cos\theta)\,d\varphi$ 在赤道带满足过渡关系 $A_N - A_S = d\varphi$，曲率二形式 $F = \frac{1}{2}\sin\theta\,d\theta\wedge d\varphi$ 满足 $\frac{1}{2\pi}\int_{S^2} F = 1$（注：此为指定单极联络约定；对应 $\gamma_B = -\Omega/2$ 的自旋朝上贝里曲率取相反符号）。切勿将球面切丛 $TS^2$（欧拉数 $2$）与霍普夫复线丛（第一陈数 $\pm 1$）混同。
-3. **三维旋转器球 $S^3 \cong \mathrm{SU}(2) \subset \mathrm{Cl}^+_{3,0}$ 的全局可平行化**：单位旋转器构成三维欧氏克利福德偶子代数 $\mathrm{Cl}^+_{3,0}$ 的单位球面 $S^3 \cong \mathrm{SU}(2)$，其欧拉示性数 $\chi(S^3) = 0$，且由显式左平移标架 $(pI_x, pI_y, pI_z)$ 给出全局非零正交切标架（而非仅凭 $\chi(S^3) = 0$ 推断可平行化）。映射 $\mathrm{SU}(2) \to \mathrm{SO}(3)$ 是二对一双覆盖而非同构；总空间 $S^3$ 的可平行化并不给出基空间 $S^2$ 上的全局截面。
-4. **贝里几何相位与西蒙和乐解释**（参见 M. V. Berry, *Quantal phase factors accompanying adiabatic changes*, Proc. R. Soc. A **392**, 45–57, 1984, DOI [10.1098/rspa.1984.0023](https://doi.org/10.1098/rspa.1984.0023)；以及 B. Simon, *Holonomy, the quantum adiabatic theorem, and Berry's phase*, Phys. Rev. Lett. **51**, 2167, 1983, DOI [10.1103/PhysRevLett.51.2167](https://doi.org/10.1103/PhysRevLett.51.2167)）：在剥离动力学相位并固定定向与自旋朝上本征支后，沿 $S^2$ 闭合回路绝热平行移动获得的几何相位为 $\gamma_B = -\Omega/2$。这一非平凡和乐在完整保留复内积信息时依然存在；格拉姆矩阵的两两自洽性并不抹杀物理算符的真实非对易性。
-5. **休谟因果问题、斯宾诺莎几何必然性与无时间量子关联文献**（参见 D. Hume, *A Treatise of Human Nature*, 1739 / *An Enquiry Concerning Human Understanding*, 1748；B. Spinoza, *Ethica, Ordine Geometrico Demonstrata*, 1677, Part I, Prop. 17 Scholium；以及[第二十五章](ch29-timeless-causality-and-gram-space.md)将详述的 B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967 与 D. N. Page, W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983）：本章第 4 节关于“顺序无关性与格拉姆几何因果刚性”的讨论，其代数核心是半正定格拉姆矩阵约束 $\det G(\mathbf{A},\mathbf{B},\mathbf{C}) \ge 0$ 与 [@thm-gram-unitary-reconstruction]；将其与休谟经验主义因果批判、斯宾诺莎几何必然性及无时间量子态诠释相联系属于科学哲学与基础物理诠释，未在本书 Lean 代码库中形式化。
+::: {.theorem #thm-doily-optimal-assignments title="单个 doily的精确失配与最优赋值" lean="D5/S3/Quantum/Contextuality/DoilyOptimalAssignments.result"}
+对十五个带标签的情境，用二进制向量 $x$ 表示点的赋值，用二进制向量 $s$ 表示量子线符号。若十个方格中的量子符号奇偶性均为奇，则一个情境集合能成为失配集，当且仅当它与每个方格都交于奇数条线。可达失配集共有 1,024 个，每个恰好对应 32 个带标签的点赋值。
+
+至少有三个情境失配。恰有三个失配的集合，正是某个方格中的一组三条互不相交的线。最优失配集共有 20 个，最优带标签赋值共有 640 个。标准两量子比特 Pauli doily满足上述关联模型与方格奇偶性假设。同时反转某个 Pauli 代表元的符号及该点的赋值，每条线的失配状态保持原样。
+:::
+
+::: proof
+令 $A$ 将每条线上的点值相加，$G$ 将每个方格中的线值相加，失配向量便为 $s+Ax$。任一点在一个方格中出现两次或零次，所以 $GA=0$。关联方程给出 $\ker G=\operatorname{im}A$，且 $\ker A$ 有五个自由二进制坐标。因此方格奇偶性也是充分条件，每个可达失配集对应 $2^5$ 个赋值。
+
+一条失配线属于四个方格。若恰好三条失配，就有十二次方格关联，其中一个方格含有全部三条，其余各含一条。两条线若在第一个方格中共点，就会同属另一个方格，因此三条失配线互不相交。反过来，同一组三条互不相交的线中，每对线共有的方格仅此一个，其余九次关联分落在另外九个方格。因而每组都通过奇偶条件。完整证明由 Lean 内核检查。
+:::
+
+最好的赋值满足十五条方程中的十二条。单个方格的矛盾解释了失配为何出现，而这里可以列出失配在整个带标签构型中的所有最优排法。情境性度数为三见 [Muller 等，命题 1](https://arxiv.org/html/2206.03599v2#S2.SS3)。方格关联与最优三条线的必要形状也见 [Li、Gupta 与 Ganesh，第 4 节](https://arxiv.org/html/2610.26465v1#S4)。
+
+::: {.remark #rem-gram-hairy-ball-literature title="毛球与霍普障碍：文献出处与边界总结（文献结果，未在本书形式化）"}
+**文献结果，未在本书形式化。** 本章第 1、3、4 节所引用的微分拓扑、几何相位与因果哲学经典文献及职责边界汇总如下（具体公式与手算构造已见 [@rem-berry-pancharatnam-holonomy-literature] 与 [@rem-hopf-dirac-monopole-literature]）：
+
+1. **庞加莱—霍普夫定理与偶维球面毛球定理**（J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965）：对任意偶维球面 $S^{2n}$（$n \ge 1$），$\chi(S^{2n}) = 2 \neq 0$，故其上不存在处处非零的连续切向量场（连续情形由光滑逼近导出）。
+2. **霍普夫主圆丛、第一陈数与狄拉克单极势**（P. A. M. Dirac, *Proc. R. Soc. A* **133**, 60–72, 1931, DOI [10.1098/rspa.1931.0130](https://doi.org/10.1098/rspa.1931.0130)；M. Nakahara, *Geometry, Topology and Physics*, 2nd Ed., 2003）：主圆丛 $S^1 \hookrightarrow S^3 \to S^2$ 的第一陈数模长为 $|c_1| = 1$，故无全局连续截面；注意勿将其与球面切丛 $TS^2$（欧拉数 $2$）混同，且狄拉克单极曲率与自旋朝上贝里曲率 $\gamma_B = -\Omega/2$ 约定符号相反。
+3. **三维旋转器球 $S^3 \cong \mathrm{SU}(2)$ 的可平行化边界**：$S^3$ 的全局可平行化来自显式左平移标架（见 [@rem-hopf-dirac-monopole-literature]），而非仅由 $\chi(S^3) = 0$ 推出；且 $\mathrm{SU}(2) \to \mathrm{SO}(3)$ 为二对一双覆盖，总空间可平行化不提供 $S^3 \to S^2$ 的全局截面。
+4. **贝里几何相位与西蒙和乐解释**（M. V. Berry, *Proc. R. Soc. A* **392**, 45–57, 1984, DOI [10.1098/rspa.1984.0023](https://doi.org/10.1098/rspa.1984.0023)；B. Simon, *Phys. Rev. Lett.* **51**, 2167, 1983, DOI [10.1103/PhysRevLett.51.2167](https://doi.org/10.1103/PhysRevLett.51.2167)）：在完整保留复内积信息时，闭合回路和乐依然存在，格拉姆矩阵的两两自洽性并不抹杀物理算符的非对易性。
+5. **休谟因果问题、斯宾诺莎几何必然性与无时间量子关联文献**（D. Hume, *A Treatise of Human Nature*, 1739 / *An Enquiry Concerning Human Understanding*, 1748；B. Spinoza, *Ethica*, 1677, Part I, Prop. 17 Scholium；以及[第二十五章](ch29-timeless-causality-and-gram-space.md)将详述的 B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967 与 D. N. Page & W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983）：第 4 节的代数核心是 $\det G(\mathbf{A},\mathbf{B},\mathbf{C}) \ge 0$ 与 [@thm-gram-unitary-reconstruction]，其与因果哲学及无时间诠释的衔接属于诠释层，未在本书 Lean 代码库中形式化。
 :::
 
 ::: {.viz src="berry-loop" height="560"}

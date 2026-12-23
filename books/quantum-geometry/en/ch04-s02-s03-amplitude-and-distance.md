@@ -204,3 +204,89 @@ So "a mixed state is a shortened line inside the ball" can be stated as a theore
 ::: {.viz src="bloch-noise" preset="distance" height="500"}
 **Two states only get closer.** The first pair of the example: $\rho$ at the north pole and $\sigma$ at $+x$, one step of amplitude damping ($\gamma = \frac{1}{2}$). $\rho$ stays, $\sigma$ is pulled north, and the distance on the white line drops from the dashed $0.707$ to $0.433$ ([@prop-trace-distance-metric-contraction]).
 :::
+
+## Which chords survive an excitation budget? {#sec-amplitude-damping-distance-interval}
+
+Take two qubit states at trace distance $d=1/2$. If their mean excited-state probability is at most $1/5$, their Bloch midpoint must have height at least $3/5$. The chord can stay horizontal with endpoints $(\pm 1/2,0,3/5)$. To tilt it toward the damping axis, try joining the north pole to $(-3/5,0,1/5)$. The half-chord is $(3/10,0,2/5)$, and the midpoint still has height $3/5$. These two orientations have the same input distance and different output distances. The geometry of the ball determines how far the tilt can go.
+
+::: {.theorem #thm-amplitude-damping-distance-interval title="Exact Output Trace Distances Under an Average Excitation Budget" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.traceDistance_dampedState D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval"}
+Let $0\le c\le1$ and $d\ge0$. Fix the input trace distance at $d$ and cap the average excited-state probability of the two inputs at $(1-c)/2$. The input pairs exist exactly when $d^2+c^2\le1$. Write their Bloch vectors as $\vv{m}\pm\vv{v}$. The possible values of $|v_z|$ are exactly $[0,T]$, where
+
+$$
+T=\begin{cases}
+d,&c\le1-d,\\
+1-c,&1-d<c\le1-d^2,\\
+d\sqrt{1-c^2/(1-d^2)},&1-d^2<c.
+\end{cases}
+$$
+
+The third branch occurs only for $0<d<1$.
+
+For the map $F_a(x,y,z)=(\sqrt a\,x,\sqrt a\,y,az+1-a)$ with $a=1-\gamma$ and $0\le a\le1$, an admissible chord with $t=|v_z|$ has output trace distance $\sqrt{ad^2-a(1-a)t^2}$. The possible output trace distances form the interval
+
+$$
+\left[\sqrt{ad^2-a(1-a)T^2},\ \sqrt a\,d\right].
+$$
+
+For $0<a<1$, a pair attains the lower endpoint exactly when $t=T$ and the upper endpoint exactly when $t=0$. At $a=0$ and $a=1$, the interval reduces to $\{0\}$ and $\{d\}$, respectively.
+:::
+
+::: proof
+The excitation bound gives $m_z\ge c$. Adding the two endpoint bounds $\lVert\vv{m}\pm\vv{v}\rVert^2\le1$ gives $d^2+c^2\le1$. The horizontal half-chord of length $d$ at height $c$ realizes every pair $(d,c)$ satisfying this condition.
+
+For fixed $0<d<1$, exchange the endpoints if needed so $v_z=t$. When $t\ge d^2$, the upper endpoint gives $m_z\le1-t$. Equality places that endpoint at the north pole $\vv{e}_z$ while the other endpoint $\vv{e}_z-2\vv{v}$ has squared norm $1-4t+4d^2\le1$.
+
+For $t\le d^2$, let $\vv{w}$ be the projection of $\vv{e}_z$ onto the plane perpendicular to $\vv{v}$, then scale it to length $\sqrt{1-d^2}$. Both $\vv{w}\pm\vv{v}$ are unit vectors. In the decomposition
+$$
+\vv{e}_z=\frac{\sqrt{1-t^2/d^2}}{\sqrt{1-d^2}}\vv{w}+\frac{t}{d^2}\vv{v},
+$$
+the coefficient of $\vv{w}$ is at least the coefficient of $\vv{v}$ because $t\le d^2$. Thus $\vv{e}_z$ is a nonnegative linear combination of $\vv{w}\pm\vv{v}$. Cauchy–Schwarz gives $(\vv{w}\pm\vv{v})\cdot(\vv{m}-\vv{w})\le0$ for each sign, so $m_z\le w_z=\sqrt{(1-d^2)(1-t^2/d^2)}$. The midpoint $\vv{w}$ attains this height. Both height formulas give $1-d^2$ at $t=d^2$. Requiring the maximum height to reach $c$ gives $[0,T]$. At $d=0$ the inputs coincide. At $d=1$ the midpoint is zero, and when $c=0$ every antipodal pair is admissible.
+
+The translation cancels when taking the difference of the two output vectors. The squared length of their half-chord is $ad^2-a(1-a)t^2$. This is continuous in $t$ and strictly decreases on $[0,T]$ under partial damping whenever $T>0$. For $T=0$, every admissible chord is horizontal.
+:::
+
+In the example above, $T=2/5$, so the chord with one endpoint at the north pole attains the smallest output distance. For $a=1/2$, the two squared output distances are $17/200$ and $1/8$. The unconstrained equatorial optimum appears in the signal-state analysis of Oleynik et al. (2024, §V-A, eq. 23) give the equatorial antipodal optimum for unconstrained input states. [Oleynik et al., journal article](https://orbilu.uni.lu/bitstream/10993/62343/1/Variational_Estimation_of_Optimal_Signal_States_for_Quantum_Channels.pdf#page=6)
+
+If each state has its own excitation budget, the chord can have a positive minimum tilt. Let the two endpoint heights be at least $c_1$ and $c_2$, with $0\le c_1,c_2\le1$. These floors cap the excited-state populations at $(1-c_1)/2$ and $(1-c_2)/2$. Put $h=\max(c_1,c_2)$, $b=\min(c_1,c_2)$, and $R(x)=\sqrt{1-x^2}$.
+
+Write $a\in[0,1]$ for the retention coefficient, $d$ for the input trace distance, $t=|v_z|$ for the absolute axial half-chord coordinate, and $D$ for the output trace distance. For fixed $(d,t)$, put $q=d^2$, $C=\max(h-t,b+t)$, and $F(t)=\sqrt{ad^2-a(1-a)t^2}$.
+
+::: {.theorem #thm-individual-excitation-joint-criterion title="Joint attainability under individual excitation caps" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_joint_iff"}
+A pair respecting its two excitation caps attains $(d,t,D)$ exactly when $0\le d\le1$, $0\le t\le d$, $D=F(t)$, and
+$$
+C\le1-t,\qquad t\le q\ \Longrightarrow\ qC^2\le(1-q)(q-t^2).
+$$
+This criterion uses no division by $d$ or $1-d^2$ and also holds at $d=0$ and $d=1$.
+:::
+
+::: proof
+Assign the stricter floor to the higher endpoint. If it was assigned to the lower one, both heights already meet that floor, so the assignments can be exchanged and the constructed endpoints put back in their labeled order. The two caps are equivalent to a midpoint height $m_z\ge C$. The preceding theorem's proof gives the maximum attainable midpoint height in each chord orientation. Requiring it to be at least $C$ gives the inequalities above. The low-tilt branch can be squared because $C\ge b+t\ge0$. At $d=0$ the inputs coincide. At $d=1$ the midpoint is zero and both floors must vanish, so equatorial antipodes give a witness.
+:::
+
+::: {.theorem #thm-individual-excitation-caps title="Exact chord orientations under individual excitation caps" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_chord_iff D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_distance_interval"}
+At input trace distance $d\ge0$, the two caps are feasible exactly when
+$$
+  2d^2\le 1-bh+R(b)R(h).
+$$
+On this domain, the attainable absolute axial half-chord coordinates $t=|v_z|$ form the closed interval $[L,U]$, with
+$$
+\begin{aligned}
+ L&=\max\{0,\ d^2h-dR(d)R(h)\},\\
+ U&=\begin{cases}
+   \min\{d,(1-b)/2\}, & b+2d^2\le 1,\\
+   dR(d)R(b)-d^2b, & 1<b+2d^2.
+ \end{cases}
+\end{aligned}
+$$
+The attainable output distances form $[F(U),F(L)]$. For $0<a<1$, the output distance equals $F(U)$ exactly when $t=U$ and equals $F(L)$ exactly when $t=L$. At $a=0$ all admissible pairs give zero, and at $a=1$ they give $d$.
+:::
+
+::: {.proof #pf-individual-excitation-caps}
+At heights $u$ and $v$, the transverse disks have radii $R(u)$ and $R(v)$. The farthest endpoints lie in opposite transverse directions, and their squared separation is $2(1-uv+R(u)R(v))$. This expression is nonincreasing in each nonnegative height. The farthest endpoints therefore occur at the two floors. Moving both toward the north pole by the same affine interpolation realizes every shorter distance.
+
+Let $M(t)$ be the largest midpoint height attainable at the prescribed orientation. The joint criterion is equivalent to $h\le M(t)+t$ and $b\le M(t)-t$. For $0<d<1$, the derivative of $M(t)$ on the low-tilt branch $[0,d^2]$ decreases from $0$ to $-1$, so the first right side increases and the second decreases. Beyond $d^2$ the two right sides are $1$ and $1-2t$. Solving the inequalities gives $L$ and $U$, and a midpoint at height $M(t)$ realizes every admitted orientation. The cases $d=0,1$ follow from coincident endpoints and antipodal endpoints, respectively. The damping formula reverses the order of the orientations under partial damping.
+:::
+
+For example, let $h=1$, $b=0$ and $d=1/2$. Pair the north pole with $(-\sqrt{3}/2,0,1/2)$ to get $t=1/4$, or with the origin to get $t=1/2$. At $a=1/2$ the output distances run from $1/4$ to $\sqrt{7}/8$. An average budget with the same two floors would permit a horizontal chord at this distance. The individual budget fixes the preparation with floor $1$ at the pole.
+
+With a common energy cap on each state, Huber, König, and Tomamichel (2020, §IV-B, eq. 26) define the energy-constrained Dobrushin curve by taking the supremum of the output distance under an upper bound on the input distance. [Huber et al., paper](https://arxiv.org/pdf/1808.03182v1#page=14)

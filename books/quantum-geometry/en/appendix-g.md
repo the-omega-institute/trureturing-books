@@ -201,7 +201,7 @@ We record the exact definitions in `CliffordThirdMomentNegativity`:
   \kappa(d, n, \Psi, T) := \operatorname{Tr}\bigl(R(d, n, T) \cdot \operatorname{stateCube}(\Psi)\bigr) \in \mathbb{C}.
   $$
 
-- **The refuted universal pointwise bound `claim`**: Under `open scoped ComplexOrder`—where $z \le w$ in $\mathbb{C}$ means $\operatorname{Re}(z) \le \operatorname{Re}(w) \land \operatorname{Im}(z) = \operatorname{Im}(w)$, so $0 \le \kappa \le 1$ **simultaneously requires $\operatorname{Im}(\kappa) = 0$ and $0 \le \operatorname{Re}(\kappa) \le 1$**—`claim` asserts that for every prime $d \neq 2$, every $n \in \mathbb{N}$, every $\Psi$ with $\sum_x \|\Psi(x)\|^2 = 1$, and every $T$ satisfying `IsStochasticLagrangian d T`, one has $0 \le \kappa(d, n, \Psi, T) \land \kappa(d, n, \Psi, T) \le 1$.
+- **The refuted universal pointwise bound `claim`**: Under the complex partial order `ComplexOrder`—where $z \le w$ in $\mathbb{C}$ means $\operatorname{Re}(z) \le \operatorname{Re}(w) \land \operatorname{Im}(z) = \operatorname{Im}(w)$, so $0 \le \kappa \le 1$ **simultaneously requires $\operatorname{Im}(\kappa) = 0$ and $0 \le \operatorname{Re}(\kappa) \le 1$**—`claim` asserts that for every prime $d \neq 2$, every $n \in \mathbb{N}$, every $\Psi$ with $\sum_x \|\Psi(x)\|^2 = 1$, and every $T$ satisfying `IsStochasticLagrangian d T`, one has $0 \le \kappa(d, n, \Psi, T) \land \kappa(d, n, \Psi, T) \le 1$.
 
 The source module constructs an explicit counterexample at prime dimension $d = 11$ and mode count $n = 1$, whose hypotheses can be verified directly by hand:
 

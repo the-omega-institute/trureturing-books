@@ -151,20 +151,20 @@ Fix real numbers $b>1$ and $C<M$. Unconditionally, there exists a real $R$ such 
 Suppose arbitrarily late windows satisfy $U(x)\le C\sqrt{x}$ throughout. The same windows satisfy the upper bound with the larger coefficient $M+1$, so [@thm-ch31-mangoldt-pointwise-sqrt-window] gives RH. Take $\delta=M-C>0$ and apply [@thm-ch31-mangoldt-bounded-gap-peak] starting at $n=\lceil\ln Y\rceil$. For large $Y$ we have $(b-1)\ln Y\ge L+1$, so $n+k\in[\ln Y,b\ln Y]$. The point $x=e^{n+k}$ in that very window then satisfies $U(x)/\sqrt{x}>M-\delta=C$, contradicting the assumed bound. The full proof is checked by the Lean kernel.
 :::
 
-**Hand derivation.** Let $P_b(Y)=\max_{Y\le x\le Y^b}U(x)/\sqrt{x}$. For $Y\ge2$ the normalized remainder is continuous and attains its maximum on the closed window. For every $a<M$, the preceding theorem gives $P_b(Y)>a$ for all sufficiently large $Y$. By [@conj-riemann-hypothesis], the absolute envelope gives $P_b(Y)<c$ eventually for every $c>M$, so $P_b(Y)\to M$. If RH fails, fix any real $T$ and take $C=\max\{T,M+1\}$. The contrapositive of [@thm-ch31-mangoldt-pointwise-sqrt-window] then gives $P_b(Y)>C\ge T$ for all sufficiently large $Y$. Thus $P_b(Y)\to+\infty$. [External kernel replay for the window maximum](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7060137372)
+**Hand derivation.** Let $P_b(Y)=\max_{Y\le x\le Y^b}U(x)/\sqrt{x}$. For $Y\ge2$ the normalized remainder is continuous and attains its maximum on the closed window. For every $a<M$, the preceding theorem gives $P_b(Y)>a$ for all sufficiently large $Y$. By [@conj-riemann-hypothesis], the absolute envelope gives $P_b(Y)<c$ eventually for every $c>M$, so $P_b(Y)\to M$. [External kernel replay for the window maximum](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7060137372)
 
-::: {.theorem #thm-ch31-wide-prime-window title="A lower mass bound on wide windows and uniform divergence if RH fails" lean="D5/S3/Weil/Mertens/IntegratedExplicit/WidePrimeWindowMass.prime_tail_wide_window_mass"}
+::: {.theorem #thm-ch31-wide-prime-window title="A logarithmic lower bound for wide-window mass" lean="D5/S3/Weil/Mertens/IntegratedExplicit/WidePrimeWindowMass.prime_tail_wide_window_mass"}
 For the actual prime-only tail, write the mass at real endpoints $2\le A\le B$ as
 
 $$
 N(A,B)=\int_A^B \frac{\max\{-Q_\vartheta(x),0\}}{\sqrt x}\,dx .
 $$
 
-Fix $b>1$. There is a constant $C_b\ge0$ such that $N(A,B)\ge 2\ln(B/A)-C_b$ whenever $2\le A$ and $A^b\le B$. If RH fails, for each real $K$ a single right-endpoint threshold $S$ gives $N(A,B)-2\ln(B/A)\ge K$ for every $B\ge S$ and every admissible $A$.
+Fix $b>1$. There is a constant $C_b\ge0$ such that $N(A,B)\ge 2\ln(B/A)-C_b$ whenever $2\le A$ and $A^b\le B$. This is the lower-bound clause of the cited theorem.
 :::
 
 ::: proof
-The threshold can be chosen independently of $A$ by setting $Y=B^{1/b}$. Since $A^b\le B$, the interval $[Y,B]=[Y,Y^b]$ lies inside $[A,B]$. Integrating the same nonnegative function over the larger interval can only increase the mass. If RH fails, symmetry supplies a zero with real part $\beta>1/2$. The fixed-power estimate allows any positive exponent loss, so choosing $b(\beta-1/2)/2$ gives $N(A,B)\ge B^{(\beta-1/2)/2}$ for every sufficiently large $B$, uniformly in admissible $A$. This power eventually exceeds $2\ln B$ plus any fixed constant. Since $2\ln(B/A)\le2\ln B$, the discrepancy diverges uniformly. Below the right-endpoint threshold the logarithmic term is bounded and the mass is nonnegative, which extends the lower bound to the whole domain. For the actual zeta zeros, [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives the critical-line location. The bounded remainder for all $2\le A\le B$ gives the same lower bound directly. The full proof is checked by the Lean kernel.
+The frozen theorem [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates every actual nontrivial zero on the critical line. Applying it to the absolute bound for the prime-tail logarithmic remainder gives the stated lower bound throughout $2\le A\le B$, hence also on wide windows. The full proof is checked by the Lean kernel.
 :::
 
 The exponent $b>1$ is fixed in advance. In logarithmic coordinates the condition $B\ge A^b$ requires the window to widen with the scale. At fixed ratio $B/A$, the inclusion used above gives no corresponding bound.

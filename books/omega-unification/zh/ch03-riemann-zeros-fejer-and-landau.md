@@ -16,7 +16,7 @@
 `New.grh` 将模 $q$ 的特征提升到模 $18480q$，使单侧判据适用于假定的右侧零点。在开临界带中，函数方程将左侧零点送到反特征的右侧。取模 $1$ 得到 $\zeta$，经典陈述显式排除平凡零点与 $s=1$。完整证明由 Lean 内核检查。
 :::
 
-[D5 主证明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Main.lean) · [单侧判据](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean) · [社区版终局](https://github.com/leanprover-community/riemann-hypothesis/blob/ffc851e551c2f7463f01e5715d42fc179fef3274/src/New/Reduction/OneSidedBound.lean)
+[D5 主证明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Main.lean) · [单侧判据](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean) · [社区版终局](https://github.com/leanprover-community/riemann-hypothesis/blob/ffc851e551c2f7463f01e5715d42fc179fef3274/src/New/Reduction/OneSidedBound.lean) · [紧凑版基线与开放前沿](appendix-i.md#sec-ou-appi-sota)
 
 由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部为 $1/2$。取 $F(x)=\xi(1/2+ix)$，其中 $\xi$ 是整的完成黎曼 $\zeta$ 函数，记 $L=F'/F$。为了比较零点间隙，将 $E=F+iF'$ 所定义的 de Branges 实边界核除以 $F(x)F(y)$ 和一个正的常数，得到 $K(x,y)=[L(x)-L(y)]/(y-x)$。探针避开零点，对角值取 $-L'(x)$。这里用到的临界线结论见 [@thm-ou-ch03-imported-rh]。在一个四根模型中，取 $F(z)=(z^2-1)(z^2-4)$，则 $K(x,y)=\sum_{r\in\{-2,-1,1,2\}}1/((x-r)(y-r))$。行探针 $(-5/6,-2/3,-1/2)$ 位于 $(-1,1)$，列探针 $(3/2,5/3,11/6)$ 位于 $(1,2)$。九个元素的最小值为 $16/35$，九个二阶子式的最小值为 $11727/30800$，三阶行列式却为 $-212232312/24631289375$。根 $1$ 对这块矩阵的贡献逐项为负，单独改变其权重只产生秩一改动。权重取 $1650/38041$ 时三阶行列式恰好为零。若行列用同一组探针，得到的 Gram 矩阵半正定，其主子式均非负。[精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262563115)
 
@@ -69,6 +69,12 @@
 ::: {.viz src="phase-readouts" preset="cayley-circle" height="500"}
 让测试点 $s=\beta+i$ 穿过临界线。在 $\beta=1/2$ 处，像点 $(s-1)/s$ 恰好落在单位圆上。
 :::
+
+**手工推导（ARGUED）。** 由 [@thm-ou-ch03-imported-rh]，实际非平凡零点给出上述单位圆上的点。给定其实数高度 $\gamma$ 的成员与有理区间证书，可取有理中点 $\eta$，由既有 $\Phi$ 精确表示其凯莱代理，并计入代理误差。[有理载体与实完备化](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch03-canonical-ternion-manifold.md#sec-ch03-real-shadow-completion)及[原生层与实阴影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch18-zero-axiom-kernel-and-shadow-bridge.md#sec-om-ch18-three-layer-architecture)说明了两类输入的对应；几何制备另用已指定的协议。
+
+在精确值层面，存在从观测像恢复目标的函数，当且仅当目标在各观测等价类上恒定。[有限相位访问](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-rational-record-table)列明相位副本、共同参考与读数协议的条件。对完整 $U(X)$（$X>1$），[有限证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7427652838)须同时计入保留项近似误差与全部遗漏质量，并保持原 $\sqrt X$ 因子和固定修正项。遗漏质量按实际重数计入预算。实际零点包围、数值求值与质量界仍须各自提供证书。
+
+**手工推导（ARGUED，标量求值）。** 遗漏质量预算用于谱截尾。若只求精确有理数 $X>1$ 处的完整标量，可从[既有有限斜坡和及完整显式公式](https://github.com/the-omega-institute/trureturing-books/blob/e8bbb39a018db53deaa86bc201b7f596a5fb232d/books/quantum-geometry/zh/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md?plain=1#L334)出发，逐步计算包围 $U(X)$ 与 $[U(X)-\log(2\pi)+\operatorname{trivialT}(\log X)]/\sqrt X$ 的有理区间，保留全部平凡零点修正。对每个固定有理精度 $\varepsilon>0$，两区间的宽度趋零；[无资源上限的纸面算法](https://github.com/the-omega-institute/trureturing-experiments/blob/92408191087e56a96e064ccb6adb32eabec75a35/experiments/ch39-omega-research/replay/catalogue-free-scalar/README.md#rational-interval-termination)据此逐点有限停机，无需零点目录。带 `max_stage`、`max_floor` 上限的参考 API 可返回未收敛或拒绝输入，不保证对全域输入都返回达标区间。算术求值本身不用 RH；由本章 RH 定理 [@thm-ou-ch03-imported-rh]，才把后一标量解释为包含正负纵标、按解析重数计数的完整临界线迹，不再乘 $2$。标量值不供应逐条目的相位态；有理代理、参数化微环、共同参考和联合读出仍遵循[原有协议](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-coherent-source-boundary)。
 
 以下两种实验均用经典 RH 定理 [@thm-ou-ch03-imported-rh] 把非平凡零点写在临界线上。三次离散定时读数可以渐近约束同一单位窗内失效时刻的间距。同样的三组权重也能压低连续扫钟的高频包络，并允许费耶尔读数与扫钟读数共用一份省略谱。[三点定时与三段扫钟的推导](ch03-s02-real-part-weights-and-phase-cancellation.md#sec-ou-timed-readings-and-triangular-sweep)
 

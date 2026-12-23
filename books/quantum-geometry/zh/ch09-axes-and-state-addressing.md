@@ -150,6 +150,56 @@ $$
 **夹角越小，转得越多。** 两根紫色转轴只差 $10^\circ$：每次绕 $b$ 只能把点推远至多 $20^\circ$，青色虚线一格一格往外挪；同一个离 $N$ 为 $110^\circ$ 的目标要十二个转动才到。夹角再缩小，这一圈圈螺旋就越来越密；夹角为 $0$ 时绕 $a$、绕 $b$ 都固定 $N$，一步也走不出去。这是页面的构造，不是最短字。
 :::
 
+**指定旋转字的精确状态可达性。** 设旋转轴按实际施加次序给定为单位向量 $a_1,\ldots,a_n$，初态 $x$ 也为单位向量。在第 $i$ 步可任选 $R_i\in\operatorname{axisCircle}(a_i)$，问题是哪些单位目标 $y$ 可以写为 $y=R_n\cdots R_1x$。用 $d(u,v)=\arccos\langle u,v\rangle$ 表示球面距离，并定义相邻角距
+
+$$
+s_1=d(x,a_1),\qquad s_i=d(a_{i-1},a_i)\quad (2\le i\le n).
+$$
+
+从 $L=U=0$ 开始，每处理一个角距 $s$ 就更新
+
+$$
+(L,U)\longmapsto
+\left(\max(0,L-s,s-U),\ \min(\pi,U+s,2\pi-L-s)\right).
+$$
+
+第一个角距给出单点区间 $[s_1,s_1]$。绕第一根轴任意旋转，就能遍历具有该余纬的整个圆。
+
+::: {.theorem #thm-prescribed-axis-word-latitude title="指定旋转字的精确可达余纬带" lean="D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word"}
+对于任意按施加次序列出的单位轴与单位初态 $x$，上述递推给出的端点与下列闭式公式相同。将每个角距折叠为 $b_i=\min(s_i,\pi-s_i)$，令
+
+$$
+S=\sum_i b_i,\qquad M=\max_i b_i,\qquad
+A=\max(0,2M-S),\qquad B=\min(\pi,S),
+$$
+
+其中空列表的最大值为零。令 $p$ 为严格大于 $\pi/2$ 的角距个数，则
+
+$$
+[L,U]=
+\begin{cases}
+[A,B] & p\text{ 为偶数},\\
+[\pi-B,\pi-A] & p\text{ 为奇数}.
+\end{cases}
+$$
+
+非空旋转字取 $a_*=a_n$，空旋转字取 $a_*=x$。单位目标 $y$ 可达当且仅当 $L\le d(a_*,y)\le U$。此外 $L\le U$，且闭区间中的每个余纬值都由某个可达单位状态实现。
+:::
+
+::: proof
+完整轴旋转圆保持余纬，并能在每个固定余纬的圆上实现任意两点之间的转移。设前一步绕某根轴的可达带为 $[L,U]$，下一根轴与它相距 $s$。前一步余纬为 $r$ 的点能够相对下一根轴拥有余纬 $t$，当且仅当
+
+$$
+|r-t|\le s,\qquad s\le r+t,\qquad r+t+s\le2\pi.
+$$
+
+这些是边长位于 $[0,\pi]$ 时的球面三角形可行条件。对于给定的两根轴和这些边长，可以在单位球面上构造相应的第三点，包含顶点重合或对跖的退化情形。等价地，$r$ 必须位于 $[|s-t|,\min(s+t,2\pi-s-t)]$。将这个区间与 $[L,U]$ 相交，交集非空的条件恰化为递推中 $t$ 的上下界。再利用下一根轴上固定余纬的传递性，就能到达每个允许余纬上的任意目标。
+
+对于折叠后的角距 $0\le b\le\pi/2$，把总和更新为 $S+b$、最大值更新为 $\max(M,b)$，递推式保持端点形式 $(\max(0,2M-S),\min(\pi,S))$。将一个角距替换为补角时，输出区间发生反射 $(L,U)\mapsto(\pi-U,\pi-L)$。反射与后续递推可交换，连续两次反射相消。对旋转字长度归纳即得奇偶公式。空旋转字的区间为相对 $x$ 的 $[0,0]$，唯一可达单位状态即 $x$。
+:::
+
+当各角距均不超过直角时，上端点取决于总和，下端点反映最大角距超过其余角距之和的部分。例如两个 $30^\circ$ 给出 $[0^\circ,60^\circ]$，而 $10^\circ$ 与 $50^\circ$ 则给出 $[40^\circ,60^\circ]$。两组角距均可在大圆上实现。总角距相同，但只有第一组能够到达最后一根轴。结论包含重复轴、对跖轴、极点目标及两个端点。每一步均使用指定轴的完整连续旋转圆。Hamada 研究的双轴最短算符分解问题则给定整个目标旋转。[Hamada, 2014](https://doi.org/10.1098/rsos.140145)。
+
 **把转动切细，交替着做：Lie–Trotter 公式。** [@thm-two-axis-finite-word] 只说两根轴的有限字存在，不说怎么拼。有一种拼法完全不用想：把绕 $a$ 的转动和绕 $b$ 的转动各切成 $n$ 份小转动，交替做 $n$ 轮。$n \to \infty$ 时，乘积收敛到把两个转动的“生成元”直接相加得到的那一次转动。这件事不只对转动成立，对任何完备的赋范代数都成立。
 
 ::: {.theorem #thm-lie-trotter title="Lie–Trotter 乘积公式" lean="D5/S3/Quantum/Analysis/TrotterProduct.trotter_product"}
@@ -186,6 +236,47 @@ $n = 1$ 一行值得多看一眼：先绕 $y$ 转 $90^\circ$、再绕 $x$ 转 $9
 :::
 
 > 两次转动不能交换，可切得足够细，先后之差就小到可以忽略：不对易留下的痕迹，按 $1/n$ 消退。
+
+**两轴转动的精确误差。** 用向量 $a,b\in\mathbb R^3$ 表示两次转动的轴与转角。记 $K(a)x=a\times x$、$r=\lVert a+b\rVert$、$C=\lVert a\times b\rVert$。对 $n\ge1$，令 $P_n=(e^{K(a)/n}e^{K(b)/n})^n$，目标为 $E=e^{K(a+b)}$。误差用欧氏算子范数度量。
+
+::: {.theorem #thm-two-axis-trotter-sharp-error title="精确一阶误差与交换次序对称性" lean="D5/S3/Geometry/Rotations/QuaternionOperatorNorm.tendsto_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.trotter_eq_of_cross_eq_zero D5/S3/Geometry/Rotations/QuaternionOperatorNorm.norm_trotter_error_reverse"}
+一阶误差的精确极限为
+$$
+\lim_{n\to\infty} n\,\lVert P_n-E\rVert
+   =\tfrac12 C\,|\operatorname{sinc}(r/2)|,\qquad
+\operatorname{sinc}(t)=
+\begin{cases}
+\sin(t)/t & t\ne0,\\
+1 & t=0 .
+\end{cases}
+$$
+交换每一步的两个因子，对任意 $n$ 都保持误差范数。若 $C=0$，则对所有 $n\ge1$ 都有 $P_n=E$。
+:::
+
+::: {.proof #pf-two-axis-trotter-sharp-error}
+令 $h=1/n$，并记 $S_h=e^{hK(a)/2}e^{hK(b)}e^{hK(a)/2}$。用 $e^{hK(a)/2}$ 共轭 $S_h^n$ 即得 $P_n$。$S_h$ 与 $e^{hK(a+b)}$ 的指数级数在 $h^2$ 次及以下各项一致。所有因子都是转动，逐项比较 $n$ 个因子的乘积，误差为 $O(n^{-2})$。因此 $n(P_n-E)$ 的极限来自共轭，为 $[K(a),E]/2$，其中 $[A,B]=AB-BA$。由 $E K(a) E^{-1}=K(Ea)$ 和 $\lVert K(v)\rVert=\lVert v\rVert$，其范数是 $\lVert a-Ea\rVert/2$。若 $r>0$，$a$ 垂直于 $a+b$ 的分量长为 $C/r$，转过角 $r$ 得到弦长 $2(C/r)|\sin(r/2)|$。若 $r=0$，则 $b=-a$，两因子抵消。一般地，$C=0$ 时两个生成元可交换。交换因子只翻转单步四元数虚部中垂直于 $a,b$ 所在平面的分量，实部保持，取幂也保留此关系。目标四元数的虚部在平面内，故两个相对四元数的实部相等。对单位提升 $p,q$，误差范数 $2\lVert\operatorname{Im}(\bar p q)\rVert$ 由该实部决定。 完整证明由 Lean 内核检查。
+:::
+
+由于 $\operatorname{sinc}(0)=1$，且它的正零点恰为 $\pi$ 的正整数倍，极限为零恰当且仅当 $C=0$，或 $r=2\pi m$ 且 $m$ 是正整数。
+
+在 [@ex-trotter-two-quarter-turns] 的两个四分之一转中，$C=\pi^2/4$、$r=\pi/\sqrt{2}$。一阶系数恰为 $\frac{\pi}{2\sqrt{2}}\sin\!\left(\frac{\pi}{2\sqrt{2}}\right)$，约为 $0.9952$。
+
+::: {.theorem #thm-two-axis-trotter-full-turn title="整周转动的精确二阶误差" lean="D5/S3/Geometry/Rotations/TwoAxisTrotterResonance.tendsto_resonant_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.exp_generator_full_turn"}
+若 $r=2\pi m$，其中 $m\ge1$ 是整数，且 $C>0$，则 $E=I$，并且
+$$
+\lim_{n\to\infty}n^2\,\lVert P_n-I\rVert=\frac{C^2}{24r}.
+$$
+:::
+
+::: {.proof #pf-two-axis-trotter-full-turn}
+令 $\psi_h\in[0,\pi]$ 为 $h>0$ 时单步四元数提升的半角。展开两个提升的乘积实部，得到
+$$
+\cos\psi_h=\cos(hr/2)+\frac{C^2}{96}h^4+O(h^6).
+$$
+由此有 $\psi_h/h\to r/2$。把余弦之差写成两个正弦因子的乘积，再用 $\sin t/t\to1$，得 $(\psi_h-hr/2)/h^3\to-C^2/(48r)$。$P_n$ 相对恒等转动的误差范数为 $2|\sin(n\psi_{1/n})|$。代入 $r/2=m\pi$ 并乘以 $n^2$，即得上述极限。 完整证明由 Lean 内核检查。
+:::
+
+例如，取 $a=(2\pi,1,0)$、$b=(0,-1,0)$。目标恰为一整周，且 $C=2\pi$，所以二阶系数为 $\pi/12$。
 
 ## 9.4 有理六轴覆盖与六色下界 {#sec-rational-six-axis-atlas}
 
@@ -249,6 +340,28 @@ $$
    $$
    当 $x \in \mathrm{UnitSphere}$（$\norm{x} = 1$）时，这给出 $2\langle x, a_i\rangle_{\mathbb{R}}^2 \ge 2M^2 \ge 6\norm{x}^2 = 6 > 5$，故 $x \in \operatorname{color}(i)$。完整证明由 Lean 内核检查。
 :::
+
+六轴构造留出了多大的覆盖余量？把上述整数 $2$ 换成实参数 $r\ge 1$，沿用循环排列 $(1,\pm r,0),(0,1,\pm r),(\pm r,0,1)$。设 $u_i(r)$ 为这六根轴分别除以 $\sqrt{1+r^2}$ 后的单位向量。
+
+::: {.theorem #thm-cyclic-six-axis-margin title="循环六轴的精确覆盖余量" lean="D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.score_isGreatest D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.golden_ratio_optimum D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.strict_cap_cover_iff"}
+对 $r\ge1$，令 $m(r)=\min_{x\in S^2}\max_i\langle x,u_i(r)\rangle^2$，$\varphi=(1+\sqrt5)/2$，$N=r^2+(r-1)^2$。则
+$$
+m(r)=\min\left\{\frac{(1+r)^2}{3(1+r^2)},\frac{r^4}{(1+r^2)N}\right\}.
+$$
+当 $1\le r<\varphi$，最坏方向恰为 $(r,r-1,0)/\sqrt N$ 的独立坐标变号及循环轮换。当 $r>\varphi$，最坏方向恰为八个带符号对角方向 $(\pm1,\pm1,\pm1)/\sqrt3$。
+在 $r=\varphi$，最小化方向恰为这两类方向的并集，且两类都取到下界。$m(r)$ 在 $[1,\varphi]$ 上严格递增，在 $[\varphi,\infty)$ 上严格递减，最大值为 $(5+2\sqrt5)/15$。
+六对严格 $45^\circ$ 对跖球冠覆盖整个球面，当且仅当 $1<r<2+\sqrt3$。
+:::
+
+::: proof
+取绝对坐标 $(a,b,c)$。符号配对给出 $M=\max(a+rb,b+rc,c+ra)$，于是最大的归一化投影平方为 $M^2/(1+r^2)$。
+按 $M$ 缩放可把问题化为三条线性约束都不超过 1 的非负三元组的最大平方范数。利用循环对称性，可假设 $c$ 最小。
+将每个坐标减去 $c$，把原三元组写成空间对角点 $(1,1,1)/(1+r)$ 与可行平面点的凸组合。平方范数的严格凸性保证只有端点可能取到最大值。
+在 $c=0$ 的平面，约束为 $0\le a\le1/r$ 与 $0\le b\le(1-a)/r$。沿此上边界平方范数是严格凸二次函数，最大值为 $N/r^4$，在 $r=1$ 两个端点并列。
+因此三维区域的两个可能最大平方范数为 $3/(1+r)^2$ 与 $N/r^4$。取其倒数并除以 $1+r^2$，再比较两支，得到上述结论。完整证明由 Lean 内核检查。
+:::
+
+代入本章的 $r=2$ 得 $m(2)=3/5$，比严格覆盖所需的阈值 $1/2$ 多 $1/10$。最坏方向是带符号的八个对角方向。黄金比例对应经典正二十面体的六根对跖轴，本定理同时给出整个连续参数族的覆盖余量。
 
 既然 6 块无正交对的开集已经够用，能不能再省一点，只用 5 块甚至 4 块开集就把球面盖住？下面的推论借助球面不可缩（布劳威尔型）拓扑阻碍，给出了斩钉截铁的否定回答：**6 是绝对不可逾越的拓扑下界**。
 

@@ -314,6 +314,6 @@ $$
 
 等号只可能在 $\xi_7=\xi_8=g/2$ 时成立，且上面的对称位移达到了它。这个最优性限于上述两个有符号三次系数。因为 $M_8(e)\ge R(e)$，所得构造给出本节开头的全局单侧界。无约束的最优系数和超三次精确缺陷族是否存在，仍是开放问题。
 
-在仓库根目录运行下述命令，可复算临界方向证书、极点私有余量以及 $C_{\mathrm{bal}}$ 的向外舍入区间。[整数区间证书](../replay/two-page-quaternion-check.py)
+在实验仓库根目录运行下述命令，可复算临界方向证书、极点私有余量以及 $C_{\mathrm{bal}}$ 的向外舍入区间。[整数区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --double-triangle
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --double-triangle

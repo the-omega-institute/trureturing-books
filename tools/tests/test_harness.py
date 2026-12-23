@@ -1,5 +1,7 @@
 """Behaviour at the native FILEMAP and release evidence boundaries."""
+import hashlib
 import json
+import runpy
 import os
 from pathlib import Path
 import subprocess
@@ -14,9 +16,11 @@ from ci import harness_accept as accept, harness_check as check, testing
 
 class Tree:
     def __init__(self, rows, *files):
-        self.data = {check.REGISTRY: {"schema_version": 2, "files": [row(check.REGISTRY), *rows]}}
+        self.data = {check.REGISTRY: {"schema_version": 2, "files": [row(check.REGISTRY), *rows],
+                                      "execution_plans": {"test:tbook": {}, "test:template-manifest": {}}}}
         self.files = {check.REGISTRY, *files}
         self.file_modes = dict.fromkeys(self.files, "100644")
+        self.objects = dict.fromkeys(self.files, "fixed-blob")
 
     def json(self, path):
         return self.data[path]
@@ -30,26 +34,192 @@ def row(path, target="test:tbook"):
             "edges": [{"kind": "test-execution", "to": target}]}
 
 
+class ProofRuntimeTests(unittest.TestCase):
+    def test_registered_proof_shell(self):
+        registry = check.ROOT / ".chrono-harness"
+        def registered_shell(platform):
+            config = json.loads((registry / f"config-{platform}.json").read_text())
+            return next(t for t in config["tools"] if t["id"] == "sh")
+
+        linux = registered_shell("linux-x86_64")
+        probe = linux["version_argv"]
+        host = registered_shell("macos-aarch64") if os.uname().sysname == "Darwin" else linux
+        projects = json.loads((registry / "projects.json").read_text())["projects"]
+        actions = next(p for p in projects if p["id"] == "tbook")["actions"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shell = root / "selected shell"
+            shell.symlink_to(host["program"])
+            mock = root / "mock"
+            mock.write_text(f'#!{host["program"]}\n' + Path(__file__).with_name("proof-shell.sh").read_text())
+            mock.chmod(0o755)
+            for command in ("readlink", "sh", "verus", "mktemp", "rm", "python"):
+                (root / command).symlink_to(mock)
+            env = dict(PATH=directory, TBOOK_PYTHON=str(root / "python"), SELECTED=str(shell))
+            for alias in ("/another/shell", "/usr/bin/dash"):
+                with self.subTest(alias=alias):
+                    result = subprocess.run([shell, *probe], env=dict(env, ALIAS=alias), capture_output=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertTrue(result.stdout.strip())
+            with self.subTest(capability="invalid trap signal"):
+                broken = [arg.replace("EXIT", "INVALID_SIGNAL") for arg in probe]
+                result = subprocess.run([shell, *broken], env=env, capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+            for action, role in (("exercise_filemap_inventory", "filemap-inventory"),
+                                 ("publication_check", "harness-projections")):
+                with self.subTest(role=role):
+                    self.assertEqual(actions[action]["tool"], "sh")
+                    result = subprocess.run([shell, *actions[action]["argv"]], cwd=check.ROOT,
+                                            env=dict(env, ROLE=role), capture_output=True)
+                    self.assertEqual(result.returncode, 42, result.stderr)
+                    self.assertEqual(result.stderr, b"proof failed\n")
+                    relative = subprocess.run([shell, *actions[action]["argv"], "sh"], cwd=check.ROOT,
+                                              env=dict(env, ROLE=role), capture_output=True)
+                    self.assertEqual(relative.returncode, 2, relative.stderr)
+                    self.assertIn(b"absolute shell path", relative.stderr)
+
+    def test_tbook_requires_the_documented_minimum_python_before_loading_the_cli(self):
+        import tbook
+        with patch.object(tbook.sys, "version_info", (3, 10, 19)):
+            with self.assertRaisesRegex(SystemExit, "requires Python 3.11 or newer"):
+                tbook.require_python()
+        for version in ((3, 11, 0), (3, 13, 1)):
+            with self.subTest(version=version), patch.object(tbook.sys, "version_info", version):
+                tbook.require_python()
+
+    def test_proof_runtime_uses_the_selected_python_and_replays_across_installations(self):
+        module = runpy.run_path(str(check.ROOT / ".chrono-harness/verification/proof-python.py"))
+        run = module["run"]
+        import io
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            expected = None
+            for prefix in (root / "first", root / "different prefix"):
+                stdlib = prefix / "stdlib"
+                stdlib.mkdir(parents=True)
+                binary = prefix / "python"
+                library = prefix / "libpython"
+                binary.write_bytes(b"selected interpreter")
+                library.write_bytes(b"loaded CPython")
+                member = stdlib / "enum.py"
+                member.write_bytes(b"contents")
+                with (patch("sys.executable", str(binary)), patch("sysconfig.get_path", return_value=str(stdlib)),
+                      patch.dict(run.__globals__, python_library=lambda: library),
+                      patch("venv.EnvBuilder.create"), patch("sys.stderr", new_callable=io.StringIO) as stderr,
+                      patch("subprocess.run", return_value=SimpleNamespace(returncode=0)) as child,
+                      patch.dict(os.environ, PATH=str(prefix), clear=True)):
+                    if expected:
+                        os.environ["TBOOK_REPLAY_PYTHON_SHA256"] = expected
+                    command = [str(prefix / "selected shell"), "-ec", "proof"]
+                    self.assertEqual(run("filemap-inventory", command), 0)
+                    self.assertEqual(child.call_args.args[0], command)
+                    self.assertTrue(child.call_args.kwargs["env"]["TBOOK_PYTHON"].endswith("/bin/python"))
+                    actual = stderr.getvalue().split("TBOOK_REPLAY_PYTHON_SHA256=")[-1].strip()
+                    self.assertRegex(actual, "^[a-f0-9]{64}$")
+                    if expected:
+                        self.assertEqual(actual, expected)
+                        for path in (member, library, binary):
+                            original = path.read_bytes()
+                            path.write_bytes(original + b" drift")
+                            child.reset_mock()
+                            with self.assertRaisesRegex(ValueError, "expected SHA-256"):
+                                run("filemap-inventory", command)
+                            child.assert_not_called()
+                            path.write_bytes(original)
+                    expected = actual
+
+    def test_proof_rejects_unsupported_interpreter_before_starting_child(self):
+        runtime = runpy.run_path(str(check.ROOT / ".chrono-harness/verification/proof-python.py"))
+        with patch("sys.version_info", (3, 10)), patch("subprocess.run") as child:
+            with self.assertRaisesRegex(ValueError, "requires Python 3.11"):
+                runtime["run"]("filemap-inventory", ["proof"])
+            child.assert_not_called()
+
+
+class XcodeRegistrationTests(unittest.TestCase):
+    def test_shipped_apple_inputs_follow_the_selected_xcode(self):
+        config = json.loads((check.ROOT / ".chrono-harness/config-macos-aarch64.json").read_text())
+        inputs = {entry["id"]: entry for entry in config["environment"]["inputs"]}
+        for name in ("clang", "ld"):
+            tool = inputs["apple-" + name]
+            self.assertIs(tool.get("xcrun_tool"), True, name)
+            self.assertEqual(tool["location"], name)
+
+        aliases = [entry for entry in inputs.values() if "sdk_alias" in entry]
+        self.assertTrue(aliases)
+        for entry in aliases:
+            alias = entry["sdk_alias"]
+            members = [entry["location"], alias["sdk_root"], alias["resolved"]]
+            members.extend(link["path"] for link in alias["links"])
+            for member in members:
+                with self.subTest(input=entry["id"], member=member):
+                    self.assertFalse(Path(member).is_absolute(), "the selected SDK supplies the installation root")
+
+
 class FilemapTests(unittest.TestCase):
-    def test_harness_reuses_landed_setup_only_for_template_release_tags(self):
-        workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
-        resolve = workflow.split("  resolve:\n", 1)[1].split("    runs-on:", 1)[0]
-        self.assertIn("github.event_name == 'workflow_dispatch' ||", resolve)
-        self.assertIn("github.event_name == 'push' && github.repository == 'the-omega-institute/trureturing-books-template' &&", resolve)
-        self.assertIn("github.ref_type == 'tag' && startsWith(github.ref_name, 'v')", resolve)
-        self.assertIn("!cancelled() && needs.resolve.outputs.template-release != 'true'", workflow)
-        step = workflow.split("      - name: Identify the template release tag\n", 1)[1].split("\n      - ", 1)[0]
-        self.assertIn("if: github.event_name == 'push'", step)
-        script = dedent(step.split("        run: |\n", 1)[1])
-        with tempfile.TemporaryDirectory() as tmp:
-            output = Path(tmp) / "output"
-            for tag in ("v1.33.2", "v2.0.0-rc.1", "V1.33.2", "v1/preview", "example-v1.0.0"):
-                with self.subTest(tag=tag):
-                    output.write_text("")
-                    subprocess.run(["bash", "-eu", "-c", script], check=True,
-                                   env=dict(os.environ, GITHUB_REF_NAME=tag, GITHUB_OUTPUT=str(output)))
-                    self.assertEqual(output.read_text(), "template-release=true\n"
-                                     if tag in ("v1.33.2", "v2.0.0-rc.1") else "")
+    def test_fixed_book_suite_selects_the_recorded_image_and_both_git_identities(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pin = root / ".chrono-harness/ci/book-runtime-image"
+            pin.parent.mkdir(parents=True)
+            image = "ghcr.io/example/book@sha256:" + "a" * 64
+            pin.write_text(image + "\n")
+            with patch.object(check.subprocess, "run") as run:
+                check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"], prepare_publishing=True)
+                calls = [invocation.args[0] for invocation in run.call_args_list]
+                self.assertEqual(calls[1][-1], f"{'b' * 40}:refs/heads/base")
+                self.assertEqual(calls[2][-1], f"{'c' * 40}:refs/heads/book")
+                for fetch in run.call_args_list[1:3]:
+                    self.assertEqual(fetch.kwargs["env"]["GIT_NO_LAZY_FETCH"], "0")
+                self.assertNotIn("env", run.call_args_list[-1].kwargs)
+                argv = calls[-1]
+                self.assertEqual(argv[0], "/usr/bin/docker")
+                self.assertIn(image, argv)
+                self.assertEqual(argv[-4:], ["c" * 40, "https://github.com/owner/library.git", "./tbook", "test"])
+                self.assertIn('git remote set-url origin "$2"', argv[argv.index("-c") + 1])
+                with self.assertRaisesRegex(ValueError, "public GitHub"):
+                    check.fixed_book_command(root, "b" * 40, "c" * 40, "token@example.com/owner/library", ["node"], prepare_publishing=True)
+                self.assertEqual(argv.count("--volume"), 1)
+                self.assertTrue(argv[argv.index("--volume") + 1].endswith("/source.git:/source:ro"))
+                self.assertNotIn(str(root), " ".join(argv))
+                self.assertIn("--read-only", argv)
+                scratch = [argv[i + 1] for i, arg in enumerate(argv) if arg == "--tmpfs"]
+                self.assertIn("/opt/tbook/node_modules/.vite", scratch)
+                self.assertIn("none", argv)
+                self.assertTrue(all(entry.kwargs["check"] for entry in run.call_args_list))
+                pin.write_text("ghcr.io/example/book:latest")
+                with self.assertRaisesRegex(ValueError, "pinned by SHA-256"):
+                    check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"], prepare_publishing=True)
+                self.assertEqual(run.call_count, 4)
+                self.assertIn('/container/prepare.py', argv[argv.index("-c") + 1])
+                pin.write_text(image + "\n")
+                check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library",
+                                         ["./tbook", "template", "list", "--json"], prepare_publishing=False)
+                inspect = run.call_args.args[0]
+                script = inspect[inspect.index("-c") + 1]
+                self.assertIn('git rev-parse HEAD', script)
+                self.assertNotIn('/container/prepare.py', script)
+                self.assertEqual(inspect[-4:], ["./tbook", "template", "list", "--json"])
+
+    def test_registered_actions_restore_the_repository_used_for_template_checks(self):
+        base, head = "a" * 40, "b" * 40
+        source = "publisher/books-template"
+        for repo in (source, "writer/books"):
+            with (self.subTest(repo=repo),
+                  patch.object(check.plan, "git", return_value=head.encode()),
+                  patch.object(check.template, "_origin_repo", return_value=repo),
+                  patch.object(check.template.TemplateConfig, "load", return_value=SimpleNamespace(repo=source)),
+                  patch.object(check, "fixed_book_command") as command,
+                  patch.object(check.sys, "platform", "linux"),
+                  patch.object(check.sys, "argv", ["harness-check", "--base", base, "--head", head,
+                                                    "--book-action", "inspect"]),
+                  patch.object(check.os, "chdir")):
+                check.main()
+                self.assertFalse(command.call_args.kwargs["prepare_publishing"])
+                args = command.call_args.args
+                self.assertEqual(args[:4], (check.ROOT, base, head, repo))
+                self.assertEqual(args[4][-4:], ["./tbook", "template", "list", "--json"])
+                self.assertEqual("template manifest --check" in " ".join(args[4]), repo == source)
 
     def test_native_file_check_installs_only_tools_for_selected_tests(self):
         args = SimpleNamespace(base="HEAD^", full=False, list=False, slow=False)
@@ -64,8 +234,8 @@ class FilemapTests(unittest.TestCase):
         ):
             selected = dict(unit_tests=units, browser_tests=browsers, suites=suites, layer_manifests=[])
             with (self.subTest(source=source, selected=selected),
-                  patch.dict(os.environ, CHRONO_CHECK_SOURCE=source),
-                  patch.object(testing, "working_changes", return_value=(None, None, [])),
+                  patch.dict(os.environ, CHRONO_CHECK_SOURCE=source, GITHUB_EVENT_NAME="push"),
+                  patch.object(testing, "working_changes", return_value=(SimpleNamespace(sha="base"), None, [])),
                   patch.object(testing.template, "_origin_repo", return_value="library"),
                   patch.object(check.plan, "impact", return_value=selected),
                   patch.object(testing, "run_tests") as tests,
@@ -80,83 +250,102 @@ class FilemapTests(unittest.TestCase):
                     self.assertEqual(commands[-1][:2], ["node", "tools/node/viz-test.mjs"])
                 self.assertEqual(tests.call_args_list, [call(units), call(browsers, required=True)])
 
-    def test_manual_harness_recovery_requires_the_open_pull_request_merge_tree(self):
-        workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
+    def test_registered_book_action_defers_only_to_the_matching_required_pr_check(self):
+        repo, base, head, merge = "owner/books", "a" * 40, "b" * 40, "c" * 40
+        workflow = ".github/workflows/ci.yml"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / workflow).parent.mkdir(parents=True)
+            (root / workflow).write_text("managed workflow")
+            manifest = testing.template.Manifest("template", "1", {workflow: testing.template.file_entry(root / workflow)})
+            (root / testing.template.MANIFEST_NAME).write_text(manifest.to_json())
+            policy = root / ".chrono-harness/pr-policy.json"
+            policy.parent.mkdir()
+            policy.write_text('{"required_checks":["Check"]}')
+            event = root / "event"
+            pr = {"base": {"sha": base, "repo": {"full_name": repo}},
+                  "head": {"sha": head, "repo": {"full_name": "fork/books"}}}
+            event.write_text(json.dumps({"pull_request": pr}))
+            env = {"CHRONO_CHECK_SOURCE": "ci", "GITHUB_EVENT_NAME": "pull_request", "GITHUB_REPOSITORY": repo,
+                   "GITHUB_EVENT_PATH": str(event), "CHRONO_WORKFLOW_REVISION": merge}
+            parents = f"{merge} {base} {head}".encode()
 
-        def script_for(name):
-            step = workflow.split(f"      - name: {name}\n", 1)[1]
-            body = step.split("        run: |\n", 1)[1]
-            return dedent(body.split("\n      - ", 1)[0].split("\n  setup:", 1)[0])
+            def check_action(delegated, git_outputs=(), platform="linux", ancestor=False, **changes):
+                with (patch.dict(os.environ, {**env, **changes}, clear=True), patch.object(check, "ROOT", root),
+                      patch.object(check.os, "chdir"), patch.object(check.plan, "ancestor", return_value=ancestor) as ancestry,
+                      patch.object(check.plan, "git", side_effect=[merge.encode(), *git_outputs]),
+                      patch.object(check.sys, "argv", ["harness-check", "--base", base, "--head", merge, "--book-action", "test"]),
+                      patch.object(check.sys, "platform", platform), patch.object(check, "fixed_book_command") as command,
+                      patch.object(check.subprocess, "run") as native, patch("builtins.print") as output):
+                    check.main()
+                    if ancestor:
+                        ancestry.assert_called_once_with(root, pr["base"]["sha"], base)
+                    if platform == "darwin":
+                        command.assert_not_called()
+                        native.assert_called_once()
+                        self.assertEqual(native.call_args.args[0], ["./tbook", "test", "--base", base])
+                        self.assertEqual(native.call_args.kwargs["env"]["TBOOK_NATIVE_BOOK_CHECK"], "1")
+                    elif delegated:
+                        command.assert_not_called()
+                        self.assertIn(f"{base}..{merge}", output.call_args.args[0])
+                        self.assertIn("Check", output.call_args.args[0])
+                    else:
+                        command.assert_called_once_with(root, base, merge, repo, ["./tbook", "test", "--base", base], prepare_publishing=True)
 
-        resolver = script_for("Resolve the pull request for a manual rerun")
-        require_tree = script_for("Require a resolved merge tree for a manual rerun")
-        verify_tree = script_for("Verify the pull request merge tree for a manual rerun")
-        check_filemap = script_for("Check the book FILEMAP for this change")
-        stubs = r"""
-gh() { printf '%s\n' "$PR_DETAILS"; }
-git() {
-    case "$*" in
-        "-c credential.helper= -c credential.helper=!gh auth git-credential fetch --no-tags origin $EXPECTED_MERGE") : ;;
-        "checkout --detach $EXPECTED_MERGE") echo selected ;;
-        "rev-list --parents -n 1 $EXPECTED_MERGE") printf '%s\n' "$MERGE_PARENTS" ;;
-        "merge-base --is-ancestor $EXPECTED_BASE origin/main") [[ "$BASE_MATCHES" == true ]] ;;
-        "rev-parse HEAD^1") echo base ;;
-        "rev-parse HEAD") echo "$EXPECTED_MERGE" ;;
-        *) return 1 ;;
-    esac
-}
-mise() { printf '%s\n' "$*"; }
-"""
-        with tempfile.TemporaryDirectory() as temporary:
-            output = Path(temporary) / "output"
-            base_sha = "a" * 40
-            merge_sha = "c" * 40
-            metadata = dict(
-                DEFAULT_BRANCH="main", GITHUB_REF_TYPE="branch", PR_NUMBER="17",
-                GITHUB_REPOSITORY="owner/repo", GITHUB_REF_NAME="feature", GITHUB_SHA="head",
-                GITHUB_OUTPUT=str(output), GITHUB_EVENT_NAME="workflow_dispatch", BEFORE="",
-                PR_DETAILS=f"open\tmain\t{base_sha}\towner/repo\tfeature\thead\t{merge_sha}",
-                MERGE_PARENTS=f"{merge_sha} {base_sha} head", BASE_MATCHES="true",
-                EXPECTED_BASE=base_sha, EXPECTED_MERGE=merge_sha,
-            )
+            for reported_merge in (merge, None, "d" * 40):
+                pr["merge_commit_sha"] = reported_merge
+                event.write_text(json.dumps({"pull_request": pr}))
+                check_action(True, [parents, b"", b""])
+            pr["base"]["sha"] = "e" * 40
+            event.write_text(json.dumps({"pull_request": pr}))
+            check_action(True, [parents, b"", b""], ancestor=True)
+            check_action(False, [parents])
+            del pr["base"]["sha"]
+            event.write_text(json.dumps({"pull_request": pr}))
+            check_action(False, [parents])
+            pr["base"]["sha"] = base
+            event.write_text(json.dumps({"pull_request": pr}))
+            check_action(False, [parents, b"", b""], platform="darwin")
+            check_action(False, [b"wrong parents"])
+            check_action(False, [parents], CHRONO_WORKFLOW_REVISION=head)
+            check_action(False, [parents, b"changed workflow or policy"])
+            check_action(False, [parents, b"", b"dirty"])
+            check_action(False, GITHUB_EVENT_NAME="push")
+            check_action(False, GITHUB_EVENT_NAME="workflow_dispatch")
+            check_action(False, CHRONO_CHECK_SOURCE="local")
+            check_action(False, GITHUB_EVENT_PATH="")
+            (root / workflow).write_text("custom workflow")
+            check_action(False)
+            (root / workflow).write_text("managed workflow")
+            policy.write_text('{"required_checks":[]}')
+            check_action(False)
 
-            def run(script, **overrides):
-                return subprocess.run(
-                    ["bash", "-eu", "-o", "pipefail", "-c", stubs + script],
-                    env={**os.environ, **metadata, **overrides}, capture_output=True, text=True,
-                )
-
-            self.assertEqual(run(resolver).returncode, 0)
-            self.assertEqual(output.read_text(), f"merge-sha={merge_sha}\nbase-sha={base_sha}\n")
-            for details in (f"closed\tmain\t{base_sha}\towner/repo\tfeature\thead\t{merge_sha}",
-                            f"open\tdev\t{base_sha}\towner/repo\tfeature\thead\t{merge_sha}",
-                            f"open\tmain\t{base_sha}\tother/repo\tfeature\thead\t{merge_sha}",
-                            f"open\tmain\t{base_sha}\towner/repo\tother\thead\t{merge_sha}",
-                            f"open\tmain\t{base_sha}\towner/repo\tfeature\tstale\t{merge_sha}",
-                            f"open\tmain\tbad-base\towner/repo\tfeature\thead\t{merge_sha}",
-                            f"open\tmain\t{base_sha}\towner/repo\tfeature\thead\tbad-merge"):
-                with self.subTest(details=details):
-                    self.assertNotEqual(run(resolver, PR_DETAILS=details).returncode, 0)
-            self.assertNotEqual(run(resolver, GITHUB_REF_TYPE="tag").returncode, 0)
-            self.assertNotEqual(run(resolver, PR_NUMBER="../17").returncode, 0)
-            self.assertEqual(run(require_tree, RESOLVER_RESULT="success").returncode, 0)
-            self.assertNotEqual(run(require_tree, RESOLVER_RESULT="failure").returncode, 0)
-            default_pr = metadata["PR_DETAILS"].replace("feature", "main")
-            self.assertNotEqual(run(resolver, GITHUB_REF_NAME="main", PR_DETAILS=default_pr).returncode, 0)
-            valid = run(verify_tree)
-            self.assertEqual(valid.returncode, 0, valid.stderr)
-            self.assertEqual(valid.stdout, "selected\n")
-            self.assertNotEqual(run(verify_tree, MERGE_PARENTS=f"{merge_sha} {base_sha} stale").returncode, 0)
-            self.assertNotEqual(run(verify_tree, MERGE_PARENTS=f"{merge_sha} {base_sha} head extra").returncode, 0)
-            stale_base = "b" * 40
-            self.assertNotEqual(run(verify_tree, MERGE_PARENTS=f"{merge_sha} {stale_base} head").returncode, 0)
-            self.assertNotEqual(run(verify_tree, MERGE_PARENTS=f"other {base_sha} head").returncode, 0)
-            wrong_branch = run(verify_tree, BASE_MATCHES="false")
-            self.assertNotEqual(wrong_branch.returncode, 0)
-            self.assertEqual(wrong_branch.stdout, "")
-            invocation = run(check_filemap)
-            self.assertEqual(invocation.returncode, 0, invocation.stderr)
-            self.assertEqual(invocation.stdout, f"run harness-check --ci --base base --head {merge_sha}\n")
+    def test_native_test_entry_runs_explicit_requests_and_defers_ordinary_pr_tests(self):
+        selected = dict(unit_tests=["unit"], browser_tests=["browser"], suites=["scene"], layer_manifests=["layer"])
+        for request in ("auto", "list", "full", "slow"):
+            args = SimpleNamespace(base="base", list=request == "list", full=request == "full", slow=request == "slow")
+            with (self.subTest(request=request), patch.dict(os.environ, clear=True),
+                  patch.object(testing, "working_changes", return_value=(SimpleNamespace(sha="base"), None, [])),
+                  patch.object(testing.template, "_origin_repo", return_value="owner/books"),
+                  patch.object(check.plan, "impact", return_value=selected) as select,
+                  patch.object(testing, "pr_check_owns_tests", return_value=True) as owns,
+                  patch.object(testing, "check_layer_manifests") as layers,
+                  patch.object(testing, "run_tests") as tests, patch.object(testing.subprocess, "run") as run):
+                self.assertEqual(testing.local(args), 0)
+                if request == "auto":
+                    owns.assert_called_once()
+                    select.assert_not_called()
+                else:
+                    owns.assert_not_called()
+                    select.assert_called_once()
+                if request in ("slow", "full"):
+                    layers.assert_called_once()
+                    self.assertEqual(tests.call_args_list, [call(["unit"]), call(["browser"], required=True)])
+                    self.assertEqual("--slow" in run.call_args.args[0], args.slow)
+                else:
+                    layers.assert_not_called()
+                    tests.assert_not_called()
+                    run.assert_not_called()
 
     def test_changed_edges_and_deleted_files_reach_the_native_judge(self):
         added = "pages/developer/index.html"
@@ -211,6 +400,80 @@ mise() { printf '%s\n' "$*"; }
                     check.selection(old, new, changes)
             run.assert_not_called()
 
+    def test_forward_registration_repair_keeps_edges_and_seeds_both_added_rows(self):
+        profile = ".chrono-harness/ci/check.json"
+        source = ".chrono-harness/filemap.publication.json"
+        en, zh = "books/title/en/appendix.md", "books/title/zh/appendix.md"
+        old = Tree([row(profile), row(source)], profile, source, en, zh)
+        new = Tree([row(profile), row(source)], profile, source, en, zh)
+        old.data[source] = {"files": []}
+        new.data[source] = {"files": [row(en), row(zh)]}
+        def execute(argv, *, input, **kwargs):
+            query = json.loads(input)
+            if argv == ["chrono-judge-registration", "filemap-view-v1"]:
+                docs = query["documents"]
+                return subprocess.CompletedProcess(argv, 0, stdout=json.dumps({
+                    "filemap": {**docs[check.REGISTRY], "files": docs[check.REGISTRY]["files"] + docs[source]["files"]},
+                    "file_origins": {p: {"path": source, "pointer": "/files/0"} for p in (en, zh)}}))
+            self.assertEqual(argv, ["chrono-judge-filemap", "closure-v1"])
+            self.assertEqual({seed["id"] for seed in query["seeds"]}, {source, en, zh})
+            self.assertEqual(query["base"], check.edges({r["path"]: r for r in old.data[check.REGISTRY]["files"]}))
+            for path in (en, zh):
+                self.assertIn({"from": "file:" + path, **row(path)["edges"][0]}, query["candidate"])
+            self.assertTrue(kwargs["check"])
+            return subprocess.CompletedProcess(argv, 0, stdout='{"selected_tests":["test:tbook"]}')
+        with patch.object(check.subprocess, "run", side_effect=execute) as run:
+            result = check.selection(old, new, [source])
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(result["selected_tests"], ["test:tbook"])
+        self.assertEqual(result["forward_file_registration"]["original_unregistered_files"], [en, zh])
+
+    def test_forward_registration_preserves_existing_row_shards(self):
+        first = ".chrono-harness/filemap.first.json"
+        second = ".chrono-harness/filemap.second.json"
+        tracked = [first, second, "listed.md", "missing.md"]
+        old = Tree([row(first), row(second)], *tracked)
+        new = Tree([row(first), row(second)], *tracked)
+        old.data[first] = {"files": [row("listed.md")]}
+        old.data[second] = {"files": []}
+        new.data[first] = {"files": []}
+        new.data[second] = {"files": [row("listed.md"), row("missing.md")]}
+        before = {p: row(p) for p in old.files - {"missing.md"}}
+        after = {**before, "missing.md": row("missing.md")}
+        with self.assertRaisesRegex(ValueError, "unregistered path in base: missing.md.*existing file row moved"):
+            check.forward_registration(old, new, before, after, [first, second])
+
+    def test_forward_registration_rejects_incomplete_or_noninventory_repairs(self):
+        profile = ".chrono-harness/ci/check.json"
+        en, zh = "missing.en.md", "missing.zh.md"
+        def inputs():
+            old = Tree([row(profile)], profile, en, zh)
+            new = Tree([row(profile), row(en), row(zh)], profile, en, zh)
+            return old, new
+        for case in ("incomplete", "row-edit", "metadata", "content", "add", "delete", "mode", "symlink", "identity", "oid-content", "missing-oid"):
+            old, new = inputs()
+            before = {r["path"]: r for r in old.data[check.REGISTRY]["files"]}
+            after = {r["path"]: r for r in new.data[check.REGISTRY]["files"]}
+            changed = {check.REGISTRY}
+            if case == "incomplete": del after[zh]
+            if case == "row-edit": after[profile] = row(profile, "test:template-manifest")
+            if case == "metadata": new.data[check.REGISTRY]["execution_plans"]["test:extra"] = {}
+            if case == "content": changed.add(en)
+            if case == "add": new.files.add("added")
+            if case == "delete": new.files.remove(zh)
+            if case == "mode": new.file_modes[profile] = "100755"
+            if case == "symlink": old.file_modes[en] = new.file_modes[en] = "120000"
+            if case == "identity": del new.objects
+            if case == "oid-content": new.objects[en] = "different-blob"
+            if case == "missing-oid": del new.objects[en]
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError, "unregistered path in base: missing.en.md"):
+                check.forward_registration(old, new, before, after, changed)
+        old, new = inputs()
+        new.data[check.REGISTRY]["files"] = old.data[check.REGISTRY]["files"]
+        with patch.object(check.subprocess, "run") as run, self.assertRaisesRegex(ValueError, "unregistered path in candidate"):
+            check.selection(old, new, [check.REGISTRY])
+        run.assert_not_called()
+
     def test_native_baseline_requires_registration_but_legacy_adoption_accepts_partial_map(self):
         profile = ".chrono-harness/ci/check.json"
         old = Tree([], "old-book.md")
@@ -240,7 +503,7 @@ mise() { printf '%s\n' "$*"; }
 
         def view(tree):
             return {
-                "filemap": {"schema_version": 2, "files": [
+                "filemap": {**tree.json(check.REGISTRY), "files": [
                     row(p) for p in sorted(tree.files) if p in (check.REGISTRY, solution, helper)
                 ]},
                 "file_origins": {
@@ -281,6 +544,23 @@ mise() { printf '%s\n' "$*"; }
             with self.assertRaises(subprocess.CalledProcessError):
                 check.selection(old, new, [solution])
 
+    def test_book_test_target_must_have_a_plan_at_the_same_endpoint(self):
+        source = ".chrono-harness/filemap.project.json"
+        test_id = "test:rotor-readout"
+        book = Tree([row(source)], source, "rotor.js")
+        book.data[source] = {"files": [row("rotor.js", test_id)],
+                             "execution_plans": {test_id: {"operations": ["verify.rotor"]}}}
+        merged = {**book.json(check.REGISTRY),
+                  "files": [*book.json(check.REGISTRY)["files"], *book.data[source]["files"]],
+                  "execution_plans": {**book.json(check.REGISTRY)["execution_plans"],
+                                      **book.data[source]["execution_plans"]}}
+        with patch.object(check, "filemap_view", return_value={"filemap": merged, "file_origins": {}}):
+            rows, *_ = check.registry(book, required=True)
+            self.assertEqual(rows["rotor.js"]["edges"], [{"kind": "test-execution", "to": test_id}])
+            del merged["execution_plans"][test_id]
+            with self.assertRaisesRegex(ValueError, "rotor.js.*" + test_id):
+                check.registry(book, required=True)
+
     def test_unknown_edges_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown.py"):
             check.registry(Tree([row("unknown.py", "test:missing")], "unknown.py"), required=True)
@@ -295,6 +575,120 @@ mise() { printf '%s\n' "$*"; }
 
 
 class AcceptanceTests(unittest.TestCase):
+    def test_covering_pages_can_recover_only_a_failed_deploy_after_successful_assembly(self):
+        repo, landed, deployed = "owner/books", "a" * 40, "b" * 40
+        host = json.dumps({"repository": repo, "base": "main", "required_checks": []})
+        pr = {"merged": True, "base": {"ref": "main", "repo": {"full_name": repo}},
+              "merge_commit_sha": landed, "html_url": "pr", "head": {"sha": "c" * 40}}
+        original = {"id": 10, "run_attempt": 2, "status": "completed", "conclusion": "failure",
+                    "html_url": "original"}
+
+        def job(name, conclusion, failing_step=None):
+            steps = [] if failing_step is None else [
+                {"name": failing_step, "status": "completed", "conclusion": "failure"}]
+            return {"name": name, "head_sha": landed, "status": "completed",
+                    "conclusion": conclusion, "steps": steps}
+
+        good_jobs = [job("Build the site", "success"),
+                     job("Deploy", "failure", "Deploy to GitHub Pages"),
+                     job("Confirm deployment coverage", "failure", "Require planned assembly and deployment")]
+        cases = [(good_jobs, True),
+                 ([job("Build the site", "failure", "Build everything"), *good_jobs[1:]], False),
+                 ([good_jobs[0], job("Deploy", "failure", "Recheck the live revision"), good_jobs[2]], False),
+                 ([*good_jobs, job("Prepare publication films (1)", "failure", "Build films")], False)]
+        for jobs, recover in cases:
+            with (self.subTest(jobs=jobs), patch.object(accept.Path, "read_text", return_value=host),
+                  patch.object(accept.sys, "argv", ["harness-accept", "--pr", "7", "--pages-sha", deployed]),
+                  patch.object(accept, "gh_json", return_value=pr),
+                  patch.object(accept, "push_run", return_value=original),
+                  patch.object(accept.subprocess, "check_output", return_value=json.dumps([{"jobs": jobs}])) as gh,
+                  patch.object(accept, "verify_covering_tree") as tree,
+                  patch.object(accept, "verify_run", return_value="success") as verify,
+                  patch("builtins.print") as printed):
+                if recover:
+                    accept.main()
+                    tree.assert_called_once_with(landed, deployed, release=False)
+                    verify.assert_called_once_with(repo, "main", deployed, "pages.yml", "Deploy",
+                                                   "Deploy to GitHub Pages", coverage=True, run_id=None)
+                    self.assertEqual(json.loads(printed.call_args.args[0])["original_pages"],
+                                     {"url": "original", "conclusion": "failure"})
+                else:
+                    with self.assertRaisesRegex(ValueError, "original Pages run is completed/failure"):
+                        accept.main()
+                    tree.assert_not_called()
+                    verify.assert_not_called()
+                gh.assert_called_once_with(["gh", "api", "--paginate", "--slurp",
+                                            "repos/owner/books/actions/runs/10/attempts/2/jobs?per_page=30"])
+
+    def test_pr_acceptance_checks_deployment_and_registered_native_jobs(self):
+        repo, sha = "owner/books", "a" * 40
+        pr = {"merged": True, "base": {"ref": "main", "repo": {"full_name": repo}},
+              "merge_commit_sha": sha, "html_url": "pr", "head": {"sha": "b" * 40}}
+        for checks in (["Check"], ["Check", "check"]):
+            host = json.dumps({"repository": repo, "base": "main", "required_checks": checks})
+            with (self.subTest(checks=checks), patch.object(accept.Path, "read_text", return_value=host),
+                  patch.object(accept.sys, "argv", ["harness-accept", "--pr", "7"]),
+                  patch.object(accept, "gh_json", return_value=pr), patch("builtins.print"),
+                  patch.object(accept, "verify_run", return_value="success") as verify):
+                accept.main()
+                jobs = [entry.args[4] for entry in verify.call_args_list]
+                self.assertEqual(jobs, (["check"] if "check" in checks else []) + ["Deploy"])
+                verify.reset_mock()
+                with patch.object(accept.sys, "argv", ["harness-accept", "--landed", sha]):
+                    accept.main()
+                verify.assert_called_once_with(repo, "main", sha, "file-checks.yml", "check",
+                                               "Require native result and assigned shard jobs")
+
+    def test_selected_pages_run_keeps_canceled_same_commit_push_in_receipt(self):
+        repo, sha = "owner/books", "a" * 40
+        host = json.dumps({"repository": repo, "base": "main", "required_checks": ["check"]})
+        pr = {"merged": True, "base": {"ref": "main", "repo": {"full_name": repo}},
+              "merge_commit_sha": sha, "html_url": "pr", "head": {"sha": "b" * 40}}
+        original = {"html_url": "original-page", "conclusion": "cancelled"}
+        with (patch.object(accept.Path, "read_text", return_value=host),
+              patch.object(accept.sys, "argv", ["harness-accept", "--pr", "7", "--pages-run", "321"]),
+              patch.object(accept, "gh_json", return_value=pr),
+              patch.object(accept, "push_run", return_value=original) as push,
+              patch.object(accept, "verify_run", side_effect=["file-check", "deployed"]) as verify,
+              patch("builtins.print") as output):
+            accept.main()
+        push.assert_called_once_with(repo, "main", sha, "pages.yml")
+        verify.assert_called_with(repo, "main", sha, "pages.yml", "Deploy", "Deploy to GitHub Pages",
+                                  coverage=False, run_id=321)
+        receipt = json.loads(output.call_args.args[0])
+        self.assertEqual(receipt["original_pages"], {"url": "original-page", "conclusion": "cancelled"})
+        self.assertEqual((receipt["file_checks"], receipt["pages"]), ("file-check", "deployed"))
+
+    def test_explicit_pages_run_checks_the_returned_run_and_its_exact_attempt(self):
+        repo, sha = "owner/books", "a" * 40
+        run = {"id": 321, "run_attempt": 2, "head_sha": sha, "event": "schedule",
+               "html_url": "https://github.com/owner/books/actions/runs/321"}
+        jobs = [{"name": "Build the site", "conclusion": "success"}, {"name": "Deploy", "conclusion": "success"}]
+        with (patch.object(accept, "gh_json", return_value=run) as read,
+              patch.object(accept, "judge") as judge,
+              patch.object(accept.subprocess, "check_output",
+                           return_value=json.dumps([{"jobs": [job]} for job in jobs]).encode()) as command):
+            result = accept.verify_run(repo, "main", sha, "pages.yml", "Deploy",
+                                       "Deploy to GitHub Pages", run_id=321)
+            self.assertEqual(result, run["html_url"] + "/attempts/2")
+            read.assert_called_once_with(f"repos/{repo}/actions/runs/321")
+            command.assert_called_once_with(["gh", "api", "--paginate", "--slurp",
+                                             f"repos/{repo}/actions/runs/321/attempts/2/jobs?per_page=30"])
+            self.assertEqual(judge.call_args_list, [
+                call("template-run-v1", dict(repository=repo, branch="main", sha=sha,
+                                             workflow="pages.yml", run=run)),
+                call("template-acceptance-v1", dict(sha=sha, jobs=jobs, required_jobs=["Deploy"],
+                                                    step="Deploy to GitHub Pages")),
+            ])
+            judge.reset_mock()
+            command.reset_mock()
+            read.return_value = dict(run, id=322)
+            with self.assertRaisesRegex(ValueError, "different run"):
+                accept.verify_run(repo, "main", sha, "pages.yml", "Deploy",
+                                  "Deploy to GitHub Pages", run_id=321)
+            judge.assert_not_called()
+            command.assert_not_called()
+
     def test_wrong_installed_version_stops_before_release_lookup(self):
         with patch.object(accept, "file_at", return_value=b'[template]\nrepo="test/books"\nversion="1.0.0"'):
             with self.assertRaisesRegex(ValueError, "has template 1.0.0"):
@@ -317,8 +711,485 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(diff.call_args_list[1].args[0][-3:], [landed, deployed, "--"])
 
 
+    def test_covering_pages_accepts_later_summary_and_filemap_additions(self):
+        landed, deployed = "a" * 40, "b" * 40
+        summary = "books/example/en/SUMMARY.md"
+        filemap = ".chrono-harness/filemap.manuscripts.json"
+        before = "# Contents\n\n# Appendix\n\n- [Appendix](appendix.md)\n  - [Existing](old.md)\n"
+        chapter = "  - [New](new.md)\n"
+        merged = before + chapter
+        live = before + "  - [Later](later.md)\n" + chapter
+        existing_row = {"path": "books/example/en/old.md", "owner": "publication"}
+        adopted_row = {"path": "books/example/en/new.md", "owner": "publication"}
+        later_row = {"path": "books/example/en/later.md", "owner": "publication"}
+
+        def verify(current_summary, current_rows, *, release=False):
+            summaries = (before, merged, current_summary)
+            maps = ([existing_row], [existing_row, adopted_row], current_rows)
+            blobs = {}
+            for revision, contents, rows in zip((landed + "^1", landed, deployed), summaries, maps):
+                blobs[f"{revision}:{summary}"] = contents
+                blobs[f"{revision}:{filemap}"] = json.dumps({"files": rows})
+
+            def git(command):
+                if command[1] == "diff":
+                    return f"{summary}\0{filemap}\0".encode()
+                self.assertEqual(command[1], "show")
+                return blobs[command[2]].encode()
+
+            with (patch.object(accept.subprocess, "run", return_value=SimpleNamespace(returncode=0)),
+                  patch.object(accept.subprocess, "check_output", side_effect=git)):
+                accept.verify_covering_tree(landed, deployed, release=release)
+
+        rows = [existing_row, later_row, adopted_row]
+        verify(live, rows)
+        for insecure_summary in (
+            live.replace(chapter, ""),
+            live.replace(chapter, "  - [Renamed](new.md)\n"),
+            live.replace(chapter, "- [New](new.md)\n"),
+            live.replace(chapter, "") + "  - [Duplicate](./old.md)\n" + chapter,
+            before.replace("  - [Existing]", chapter + "  - [Existing]"),
+            before + "- [Other](other.md)\n" + chapter,
+        ):
+            with self.subTest(summary=insecure_summary):
+                with self.assertRaisesRegex(ValueError, "SUMMARY.md"):
+                    verify(insecure_summary, rows)
+        for insecure_rows in (
+            [existing_row, later_row],
+            [existing_row, later_row, dict(adopted_row, owner="other")],
+            rows + [adopted_row],
+        ):
+            with self.subTest(rows=insecure_rows):
+                with self.assertRaisesRegex(ValueError, "filemap.manuscripts.json"):
+                    verify(live, insecure_rows)
+        with self.assertRaisesRegex(ValueError, "SUMMARY.md"):
+            verify(live, rows, release=True)
+
+    def test_covering_pages_preserves_the_cited_statement_after_a_neighbor_changes(self):
+        landed, deployed = "a" * 40, "b" * 40
+        path = "books/example/zh/chapter.md"
+        opening = '::: {.theorem #thm-a title="A" status="written-proof" proof="p"}'
+        cited = '::: {.theorem #thm-a title="A" lean="D5/Example/Source.Result"}'
+        prior = f"{opening}\nThe exact statement.\n:::\n\nBefore.\n"
+        merged = prior.replace(opening, cited)
+        live = merged.replace("Before.", "After.")
+
+        def verify(result, covering, *, release=False):
+            def git(args):
+                if args[1] == "diff":
+                    return f"{path}\0".encode()
+                self.assertEqual(args[1], "show")
+                return {
+                    f"{landed}^1:{path}": prior,
+                    f"{landed}:{path}": result,
+                    f"{deployed}:{path}": covering,
+                }[args[2]].encode()
+
+            with patch.object(accept.subprocess, "run") as ancestor, \
+                 patch.object(accept.subprocess, "check_output", side_effect=git):
+                ancestor.return_value.returncode = 0
+                accept.verify_covering_tree(landed, deployed, release=release)
+
+        verify(merged, live)
+        with self.assertRaisesRegex(ValueError, path):
+            verify(merged, live.replace("The exact statement.", "A different claim."))
+        with self.assertRaisesRegex(ValueError, path):
+            verify(merged, "~~~text\n" + live + "~~~\n")
+        with self.assertRaisesRegex(ValueError, path):
+            verify(merged.replace("Before.", "Also edited."), live)
+        with self.assertRaisesRegex(ValueError, path):
+            verify(merged, live, release=True)
+
+    def test_covering_pages_preserves_exact_chapter_paragraph_edits(self):
+        prior = ("# Chapter\n\nOpening context.\n\nFollowing context.\n\n"
+                 "Older conclusion.\n\nClosing context.\n\n## Other section\n\nEarlier text.\n")
+        merged = prior.replace(
+            "Opening context.\n\n",
+            "Opening context.\n\nFirst finding.\n\n第二项结果。\n\nThird finding.\n\n"
+        ).replace("Older conclusion.", "Revised conclusion.")
+        live = merged.replace("Earlier text.", "Later text.").replace(
+            "# Chapter\n\n", "# Chapter\n\nNew introduction.\n\n")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, live))
+        for bad in (
+            live.replace("第二项结果。\n\n", ""),
+            live.replace("Revised conclusion.", "Older conclusion."),
+            live.replace("First finding.", "Changed finding."),
+            live + "\nFirst finding.\n",
+            live.replace("Opening context.", "Changed context."),
+            live.replace("First finding.\n\n第二项结果。", "第二项结果。\n\nFirst finding."),
+            live.replace("# Chapter", "# Different chapter"),
+            "~~~markdown\n" + live + "~~~\n",
+            "<!--\n" + live + "-->\n",
+            "<div hidden>\n\n" + live + "\n</div>\n",
+        ):
+            with self.subTest(deployed=bad):
+                self.assertFalse(accept.covers_prose_edits(prior, merged, bad))
+        self.assertFalse(accept.covers_prose_edits(prior, prior, live))
+
+    def test_covering_pages_retains_prose_after_adjacent_insertions(self):
+        prior = "## Heading\n\nBefore.\n\nAfter.\n\nOther.\n"
+        merged = prior.replace("After.", "Landed.\n\nAfter.")
+        live = merged.replace("After.", "Later.\n\nAfter.")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, live))
+        subsection = live.replace("After.", "### New subsection {#new-subsection}\n\nAfter.")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, subsection))
+        for bad in (
+            live.replace("Landed.", "Altered."),
+            live.replace("Landed.\n\n", ""),
+            live.replace("Landed.", "Landed.\n\nLanded."),
+            live.replace("Before.\n\nLanded.", "Landed.\n\nBefore."),
+            live.replace("Later.", "## Another section\n\nLater."),
+            live.replace("Later.", "~~~text\nLater.\n~~~"),
+            live.replace("Later.", "Later. <span id=\"other\">Opaque HTML.</span>"),
+            live.replace("Landed.\n\nLater.", "Landed.\nLater."),
+            subsection.replace("After.\n\n", "## Different section\n\nAfter.\n\n"),
+        ):
+            with self.subTest(deployed=bad):
+                self.assertFalse(accept.covers_prose_edits(prior, merged, bad))
+
+    def test_covering_pages_retains_prose_before_the_next_explicit_heading(self):
+        prior = ("# Appendix {#appendix}\n\n"
+                 "## Previous section {#previous}\n\nOld context.\n\n"
+                 "## Results {#results}\n\nBefore.\n\n"
+                 "## Next section {#next}\n\nAfter.\n")
+        merged = prior.replace("## Next section", "Landed.\n\n## Next section")
+        live = merged.replace("## Next section", "Later.\n\n## Next section")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, live))
+        for bad in (
+            live.replace("{#results}", "{#different}"),
+            live.replace("{#next}", "{#different}"),
+            live.replace("{#next}", "{#results}"),
+            live.replace("{#previous}", "{#results}"),
+            live.replace("## Previous section {#previous}", "## Next"),
+            live.replace("{#results}", "{#results .class}"),
+            live.replace("{#results}", "{#other #results}"),
+            live.replace("## Previous section {#previous}", "## Results\n\n## Results").replace(
+                "{#results}", "{#results-1}"
+            ),
+            live.replace("Old context.", 'Old context. <span id="results">Duplicate.</span>'),
+            live.replace("Landed.\n\n", "").replace("After.", "Landed.\n\nAfter."),
+        ):
+            with self.subTest(deployed=bad):
+                self.assertFalse(accept.covers_prose_edits(prior, merged, bad))
+
+    def test_covering_pages_keeps_prose_under_the_same_setext_heading(self):
+        landed, deployed = "a" * 40, "b" * 40
+        path = "books/example/zh/chapter.md"
+        block = "Left anchor.\n\nNew claim.\n\nRight anchor.\n\n"
+
+        for positive, negative, newline, unambiguous in (
+            ("Positive results\n---", "Negative results\n---", "\n", True),
+            ("Positive results\n---", "Negative results\n---", "\r\n", True),
+            ("Positive results\n  ---  ", "  ## Negative results", "\n", True),
+            ("Positive results\n===\n\n## Results", "Negative results\n===\n\n## Results", "\n", True),
+            ("Positive\nresults\n---", "Negative\nresults\n---", "\n", False),
+            ("Results\n---", "Results\n---", "\n", False),
+        ):
+            merged = f"# Chapter\n\n{positive}\n\n{block}Other text.\n\n{negative}\n\nEarlier text.\n"
+            prior = merged.replace("New claim.", "Old claim.")
+            moved = merged.replace(block, "").replace("Earlier text.", block + "Earlier text.")
+            unrelated = merged.replace("Earlier text.", "Later text.")
+
+            def verify(covering, *, release=False):
+                with (patch.object(accept.subprocess, "run", return_value=SimpleNamespace(returncode=0)),
+                      patch.object(accept.subprocess, "check_output", side_effect=[
+                          f"{path}\0".encode(), f"{path}\0".encode(),
+                          *(text.replace("\n", newline).encode() for text in (prior, merged, covering)),
+                      ])):
+                    accept.verify_covering_tree(landed, deployed, release=release)
+
+            with self.subTest(positive=positive, negative=negative, newline=newline, edit="move"):
+                with self.assertRaisesRegex(ValueError, path):
+                    verify(moved)
+            if unambiguous:
+                with self.subTest(positive=positive, negative=negative, newline=newline, edit="unrelated"):
+                    verify(unrelated)
+                    with self.assertRaisesRegex(ValueError, path):
+                        verify(unrelated, release=True)
+
+    def test_covering_pages_respects_rendered_section_boundaries(self):
+        landed, deployed = "a" * 40, "b" * 40
+        path = "books/example/zh/chapter.md"
+        block = "Left anchor.\n\nNew claim.\n\nRight anchor.\n\n"
+        fixtures = [
+            ("list_top_level",
+             "# Positive\n\n- Note.\n\n  Shared label\n  ===\n\n{block}Other text.\n\n# Negative\n\nLater text.\n",
+             "# Positive\n\nOther text.\n\n# Negative\n\n- Note.\n\n  Shared label\n  ===\n\n{block}Later text.\n",
+             False),
+            ("repeated_sections",
+             "# Chapter\n\n Results\n---\n\n{block}First section text.\n\nResults\n---\n\nSecond section text.\n",
+             "# Chapter\n\nResults\n---\n\nFirst section text.\n\n Results\n---\n\n{block}Second section text.\n",
+             False),
+            ("thematic_break",
+             "# Chapter\n\n- Note.\n---\n\n{block}Other text.\n\n## Negative\n\nEarlier text.\n",
+             "# Chapter\n\n- Note.\n---\n\n{block}Other text.\n\n## Negative\n\nLater text.\n",
+             True),
+        ]
+        _, merged, live, covers = fixtures[1]
+        fixtures.append(("repeated_sections_mixed_atx_setext", merged.replace(" Results\n---", "## Results"),
+                         live.replace(" Results\n---", "## Results"), covers))
+        _, merged, _, _ = fixtures[0]
+        fixtures.append(("list_heading_retains_outer_section", merged,
+                         merged.replace("Later text.", "Unrelated change."), True))
+        fixtures.extend([
+            ("same_rendered_title_with_entity",
+             "# Chapter\n\n## Résultats\n\n{block}First section text.\n\n## R&eacute;sultats\n\nSecond section text.\n",
+             "# Chapter\n\n## R&eacute;sultats\n\nFirst section text.\n\n## Résultats\n\n{block}Second section text.\n",
+             False),
+            ("thematic_break_after_link_definition",
+             "# Chapter\n\n## Positive\n\n[note]: https://example.org\n---\n\n{block}Other text.\n\n## Negative\n\nLater text.\n",
+             "# Chapter\n\n## Positive\n\nOther text.\n\n## Negative\n\n[note]: https://example.org\n---\n\n{block}Later text.\n",
+             False),
+        ])
+        _, merged, _, _ = fixtures[-1]
+        unrelated = merged.replace("Later text.", "Unrelated change.")
+        fixtures.append(("link_definition_break_retains_section", merged, unrelated, True))
+        fixtures.append(("unique_rendered_entity_title", merged.replace("Positive", "R&eacute;sultats"),
+                         unrelated.replace("Positive", "R&eacute;sultats"), True))
+        fixtures.append(("unmodelled_inline_heading", merged.replace("Positive", "Positive *results*"),
+                         unrelated.replace("Positive", "Positive *results*"), False))
+        definition = '[note]: https://example.org "Multi\nline title"'
+        fixtures.append(("unmodelled_link_definition", merged.replace("[note]: https://example.org", definition),
+                         unrelated.replace("[note]: https://example.org", definition), False))
+        # mdBook 0.5.4 drops smart dashes, ellipses and quotes from automatic ids.
+        # In particular, every run of two or more literal hyphens becomes Unicode
+        # dashes, whereas a single ASCII hyphen remains part of the id.
+        collisions = [
+            ("same_rendered_title_with_smart_punctuation", "## Results --- follow-up",
+             "## Results &mdash; follow-up"),
+            ("smart_en_dash", "## Results -- follow-up", "Results &ndash; follow-up\n---"),
+            ("smart_dash_without_spaces", "## Follow---up", "## Followup"),
+            ("smart_ellipsis", "## Results ... follow-up", "## Results &hellip; follow-up"),
+            ("smart_double_quotes", '## Results "positive"', "## Results &ldquo;positive&rdquo;"),
+            ("smart_single_quotes", "## Results 'positive'", "## Results &lsquo;positive&rsquo;"),
+            ("smart_apostrophe", "## Author's results", "## Author&rsquo;s results"),
+        ]
+        # All residue classes of pulldown-cmark's long dash runs.
+        collisions.extend((f"smart_dash_run_{count}", f"## Results {'-' * count} follow-up",
+                           "## Results — follow-up") for count in range(4, 10))
+        for name, first, second in collisions:
+            fixtures.append((name,
+                             f"# Chapter\n\n{first}\n\n{{block}}First section text.\n\n{second}\n\nSecond section text.\n",
+                             f"# Chapter\n\n{second}\n\nFirst section text.\n\n{first}\n\n{{block}}Second section text.\n",
+                             False))
+        for name, heading, other, covers in (
+            ("single_hyphen_remains_distinct", "Results - follow-up", "Results -- follow-up", True),
+            ("unique_smart_dash_title", "Results --- follow-up", "Other results", True),
+            ("unique_smart_quotes_ellipsis", 'Results "positive" ...', "Other results", True),
+            ("smart_dash_next_to_entity", "Results --&mdash;- follow-up", "Results -- follow-up", True),
+            ("escaped_dash_requires_exact", r"Results \--- follow-up", "Other results", False),
+            ("numeric_dash_entity_requires_exact", "Results &#45;&#45; follow-up", "Other results", False),
+            ("code_dash_requires_exact", "Results `---` follow-up", "Other results", False),
+        ):
+            merged = f"# Chapter\n\n## {heading}\n\n{{block}}First section text.\n\n## {other}\n\nSecond section text.\n"
+            fixtures.append((name, merged, merged.replace("Second section text.", "Unrelated change."), covers))
+        merged = ("# Chapter\n\n## Positive\n\n{block}First section text.\n\n"
+                  "## Results --- follow-up\n\nOther text.\n\n## Results &mdash; follow-up\n\nLater text.\n")
+        fixtures.append(("unrelated_smart_dash_duplicates", merged,
+                         merged.replace("Later text.", "Unrelated change."), True))
+        for name, merged_template, live_template, covers in fixtures:
+            merged, live = (template.format(block=block) for template in (merged_template, live_template))
+            prior = merged.replace("New claim.", "Old claim.")
+
+            def verify(*, release=False, exact=False):
+                reads = {
+                    ("git", "diff", "--no-renames", "--name-only", "-z", landed + "^1", landed, "--"): f"{path}\0",
+                    ("git", "diff", "--no-renames", "--name-only", "-z", landed, deployed, "--"):
+                        "" if exact else f"{path}\0",
+                    ("git", "show", f"{landed}^1:{path}"): prior,
+                    ("git", "show", f"{landed}:{path}"): merged,
+                    ("git", "show", f"{deployed}:{path}"): merged if exact else live,
+                }
+                with (patch.object(accept.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as ancestry,
+                      patch.object(accept.subprocess, "check_output",
+                                   side_effect=lambda argv: reads[tuple(argv)].encode()) as git_read):
+                    try:
+                        accept.verify_covering_tree(landed, deployed, release=release)
+                    finally:
+                        ancestry.assert_called_once_with(["git", "merge-base", "--is-ancestor", landed, deployed])
+                        if release or exact:
+                            self.assertEqual(git_read.call_args_list, [
+                                call(list(args)) for args in reads if args[1] == "diff"
+                            ])
+
+            with self.subTest(fixture=name, release=False):
+                if covers:
+                    verify()
+                else:
+                    with self.assertRaisesRegex(ValueError, path):
+                        verify()
+            with self.subTest(fixture=name, release=True):
+                with self.assertRaisesRegex(ValueError, path):
+                    verify(release=True)
+            with self.subTest(fixture=name, exact=True):
+                verify(exact=True)
+
+    def test_covering_chapter_retains_a_citation_and_its_rewritten_proof_together(self):
+        path = "books/example/en/chapter.md"
+        prefix = "# Chapter\n\nAn earlier paragraph.\n\n"
+        suffix = "## Next section\n\nA later paragraph.\n"
+        before = prefix + (
+            '::: {.theorem #one status="written-proof" proof="pf-one" request="https://example.org/1"}\n'
+            "The conclusion.\n:::\n\n"
+            "::: {.proof #pf-one}\nThe original derivation.\n:::\n\n"
+        ) + suffix
+        landed = prefix + (
+            '::: {.theorem #one lean="D5/Example.one"}\n'
+            "The conclusion.\n:::\n\n"
+            "::: {.proof #pf-one}\nA short outline.\n:::\n\n"
+            "The original derivation, with a corrected cross-reference.\n\n"
+        ) + suffix
+        deployed = (landed.replace("An earlier paragraph.", "An updated paragraph.")
+                    .replace("A later paragraph.", "A further revision."))
+
+        def covered(original, accepted, live):
+            reads = {f"landed^1:{path}": original, f"landed:{path}": accepted,
+                     f"deployed:{path}": live}
+            with patch.object(accept.subprocess, "check_output",
+                              side_effect=lambda argv: reads[argv[2]].encode()):
+                return accept.covers_chapter_changes("landed", "deployed", path)
+
+        self.assertTrue(covered(before, landed, deployed))
+        for invalid in (
+            deployed.replace("D5/Example.one", "D5/Example.other"),
+            deployed.replace("A short outline.", "An unrelated outline."),
+            deployed.replace("with a corrected cross-reference", "with a different cross-reference"),
+            deployed.replace("## Next section", "## Renamed boundary"),
+            deployed + '\n::: {.theorem #one lean="D5/Example.one"}\nDuplicate.\n:::\n',
+        ):
+            with self.subTest(deployed=invalid):
+                self.assertFalse(covered(before, landed, invalid))
+        self.assertFalse(covered(before, landed.replace("A later paragraph.", "Accepted change."),
+                                 deployed))
+
+    def test_covering_chapter_retains_exact_proof_block_edits(self):
+        before = ("# Chapter\n\n<a id=\"earlier-result\"></a>\n\n"
+                  "::: {.proof}\nAn unlabelled proof.\n:::\n\n"
+                  "::: {.proof #pf-one}\nThe two cases exhaust the choices.\n:::\n\n"
+                  "## Another section\n\nAn earlier paragraph.\n")
+        landed = before.replace("exhaust the choices.",
+                                "exhaust the choices. [Cases](lean:D5/Example.cases)")
+        deployed = landed.replace("An earlier paragraph.", "A revised paragraph.")
+        path = "books/example/en/chapter.md"
+
+        def covered(original, accepted, live):
+            reads = {f"landed^1:{path}": original, f"landed:{path}": accepted,
+                     f"deployed:{path}": live}
+            with patch.object(accept.subprocess, "check_output",
+                              side_effect=lambda argv: reads[argv[2]].encode()):
+                return accept.covers_chapter_changes("landed", "deployed", path)
+
+        self.assertTrue(covered(before, landed, deployed))
+        for invalid in (
+            deployed.replace("D5/Example.cases", "D5/Example.other"),
+            deployed.replace("The two", "The three"),
+            deployed + "\n::: {.proof #pf-one}\nDuplicate.\n:::\n",
+            "~~~markdown\n" + deployed + "~~~\n",
+            "<!--\n" + deployed + "-->\n",
+            "<div hidden>\n\n" + deployed + "\n</div>\n",
+        ):
+            with self.subTest(deployed=invalid):
+                self.assertFalse(covered(before, landed, invalid))
+        self.assertFalse(covered(before, landed.replace("# Chapter", "# Edited"), deployed))
+        self.assertFalse(covered(before, landed.replace("An unlabelled proof.", "Changed."), deployed))
+
+    def test_covering_pages_checks_prose_before_the_preserved_lock(self):
+        landed, deployed = "a" * 40, "b" * 40
+        path = "books/example/zh/chapter.md"
+        prior = "# Chapter\n\nBefore.\n\nAfter.\n\n## Other\n\nLater.\n"
+        merged = prior.replace("Before.\n\n", "Before.\n\nNew finding.\n\n")
+        live = merged.replace("Later.", "Elsewhere.")
+        identity = dict(schema="trureturing-books.lock.v1", repo="test/math", branch="dev",
+                        commit="c" * 40, declarations={})
+        accepted_lock = dict(identity, declarations={"added": {"kind": "theorem"}})
+        live_lock = dict(identity, declarations={**accepted_lock["declarations"], "later": {}})
+        paths = (path + "\0trureturing.lock.json\0").encode()
+
+        def verify(chapter, lock, *, release=False):
+            def git(args):
+                if args[1] == "diff":
+                    return paths
+                self.assertEqual(args[1], "show")
+                documents = {
+                    f"{landed}^1:{path}": prior,
+                    f"{landed}:{path}": merged,
+                    f"{deployed}:{path}": chapter,
+                    f"{landed}^1:trureturing.lock.json": json.dumps(identity),
+                    f"{landed}:trureturing.lock.json": json.dumps(accepted_lock),
+                    f"{deployed}:trureturing.lock.json": json.dumps(lock),
+                }
+                return documents[args[2]].encode()
+
+            with patch.object(accept.subprocess, "run") as ancestor, \
+                 patch.object(accept.subprocess, "check_output", side_effect=git):
+                ancestor.return_value.returncode = 0
+                accept.verify_covering_tree(landed, deployed, release=release)
+
+        verify(live, live_lock)
+        with self.assertRaisesRegex(ValueError, path):
+            verify(live.replace("New finding.", "Different finding."), live_lock)
+        with self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+            verify(live, identity)
+        with self.assertRaisesRegex(ValueError, path):
+            verify(live, live_lock, release=True)
+
+    def test_covering_pages_keeps_the_landed_lock_declaration_changes(self):
+        landed, deployed = "a" * 40, "b" * 40
+        old_pin, landed_pin, new_pin = "c" * 40, "d" * 40, "e" * 40
+        lock = b"trureturing.lock.json\0"
+        identity = dict(schema="trureturing-books.lock.v1", repo="test/math", branch="dev")
+        prior = dict(identity, commit=old_pin, declarations={"removed": {}, "revised": {"line": 1}})
+        merged = dict(identity, commit=old_pin, declarations={"added": {}, "revised": {"line": 2}})
+        live = dict(identity, commit=new_pin, declarations={**merged["declarations"], "later": {}})
+
+        def verify(before, result, deployed_lock, *statuses, release=False):
+            with patch.object(accept.subprocess, "run") as run, \
+                 patch.object(accept.subprocess, "check_output") as output, \
+                 patch.object(accept, "gh_json",
+                              side_effect=[{"status": status} for status in statuses]) as compare:
+                run.return_value.returncode = 0
+                output.side_effect = [lock, lock, *(json.dumps(r).encode() for r in
+                                                    (before, result, deployed_lock))]
+                accept.verify_covering_tree(landed, deployed, release=release)
+            return compare
+
+        verify(prior, merged, live, "ahead").assert_called_once_with(
+            f"repos/test/math/compare/{old_pin}...{new_pin}?per_page=1")
+        verify(prior, merged, dict(live, commit=old_pin), "diverged").assert_not_called()
+        for changed in ({}, {"added": {}, "revised": {"line": 2}, "removed": {}}):
+            with self.subTest(declarations=changed), self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+                verify(prior, merged, dict(live, declarations=changed), "ahead")
+        with self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+            verify(prior, merged, live, "diverged")
+        advanced = dict(merged, commit=landed_pin)
+        self.assertEqual(verify(prior, advanced, live, "ahead", "ahead").call_args_list, [
+            call(f"repos/test/math/compare/{old_pin}...{landed_pin}?per_page=1"),
+            call(f"repos/test/math/compare/{landed_pin}...{new_pin}?per_page=1"),
+        ])
+        verify(prior, advanced, dict(live, commit=landed_pin), "ahead").assert_called_once_with(
+            f"repos/test/math/compare/{old_pin}...{landed_pin}?per_page=1")
+        with self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+            verify(prior, advanced, live, "diverged")
+        with self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+            verify(prior, advanced, dict(live, commit=old_pin), "ahead", "behind")
+        with self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+            verify(prior, advanced, dict(live, declarations={"revised": {"line": 2}}))
+        with self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+            verify(prior, advanced, live, release=True)
+
+
 def inventory_observations():
     """Exercise the Python adapter for the decisions checked by the Verus proof."""
+    import tbook
+    for major, minor in ((2, 99), (3, 10), (3, 11), (3, 13), (4, 0)):
+        with patch.object(tbook.sys, "version_info", (major, minor)):
+            try:
+                tbook.require_python()
+            except SystemExit:
+                supported = False
+            else:
+                supported = True
+            print("python", f"{major}.{minor}", str(supported).lower())
     for required in (False, True):
         for extra_file in (False, True):
             for extra_row in (False, True):
@@ -348,9 +1219,7 @@ def inventory_observations():
         for path in paths:
             print("working", path, str(path in observed).lower())
 
-    workflow_observations()
-    recipe_observations()
-    for name in ("file-checks", "check", "pages", "unrecognized-workflow"):
+    for name in ("file-checks", "pages", "unrecognized-workflow"):
         path = f".github/workflows/{name}.yml"
         print("maintenance", name, str(check.plan._harness_maintenance(path)).lower())
 
@@ -368,85 +1237,28 @@ def inventory_observations():
         print("release", str(cancelled).lower(), verify, site, ci, str(reused).lower(), str(allowed).lower())
 
 
-def recipe_observations():
-    """Run the actual composite action's recipe step with mise replaced at its call boundary."""
-    source = (check.ROOT / ".github/actions/harness-tools/action.yml").read_text()
-    shell = dedent(source.split("    - id: recipes\n", 1)[1].split("      run: |\n", 1)[1])
-    with tempfile.TemporaryDirectory() as temporary:
-        root = Path(temporary)
-        output = root / "outputs"
-        steps = {}
-        names = ("judge-registration", "judge-filemap", "judge-ci")
-        recipes = []
-        for i, tool in enumerate(names):
-            recipe = f'[tools."http:{tool}"]\nversion = "1.2.{i}"\n'
-            pin = root / f"{tool}.toml"
-            pin.write_text(recipe)
-            recipes.append(recipe)
-            steps[tool] = {"outputs": {"pin": str(pin), "executable": str(root / tool / "bin")}}
-        env = {"COMPONENT_STEPS": json.dumps(steps), "GITHUB_OUTPUT": str(output), "RUNNER_TEMP": temporary}
-        for limit in range(len(names) + 1):
-            def link(argv, *, check):
-                i = linked.call_count - 1
-                assert check and argv == ["mise", "link", "--force", f"http:{names[i]}@1.2.{i}", root / names[i]]
-                if i == limit:
-                    raise subprocess.CalledProcessError(1, argv)
-            with patch.dict(os.environ, env), patch.object(subprocess, "run", side_effect=link) as linked:
-                try:
-                    exec(compile(shell, "harness-tools/action.yml", "exec"), {})
-                except subprocess.CalledProcessError:
-                    pass
-            published = output.exists()
-            if published:
-                label, path = output.read_text().strip().split("=", 1)
-                assert label == "pins" and Path(path).read_text() == "".join(r.rstrip() + "\n\n" for r in recipes)
-                output.unlink()
-            print("recipes", limit, linked.call_count, str(published).lower())
+def check_managed_program_status(paths):
+    import hashlib
+    import os
+    from tbook import template
 
-
-def workflow_observations():
-    """Execute the shipping bash step with its two external commands substituted."""
-    workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
-    step = workflow.split("      - name: Check the book FILEMAP for this change\n", 1)[1]
-    step = step.split("\n      - ", 1)[0]
-    env_block, script = step.split("        run: |\n", 1)
-    for var, field in [("DEFAULT_BRANCH", "repository.default_branch"), ("BEFORE", "before"), ("FORCED", "forced")]:
-        if f"          {var}: ${{{{ github.event.{field} }}}}" not in env_block:
-            raise AssertionError(f"missing workflow environment binding for {var}")
-    stubs = r"""
-git() {
-    case "$*" in
-        "rev-parse HEAD^1") echo FirstParent ;;
-        "merge-base HEAD origin/main") echo MergeBase ;;
-        "cat-file -e incoming^{commit}") [[ "$PRESENT" == true ]] ;;
-        *) echo "unexpected Git arguments: $*" >&2; return 1 ;;
-    esac
-}
-mise() {
-    [[ $# == 7 && "$1 $2 $3 $4" == 'run harness-check --ci --base' &&
-        "$6 $7" == '--head candidate' ]] || return 1
-    if [[ "$5" == incoming ]]; then echo Before; else echo "$5"; fi
-}
-"""
-    for pr in (False, True):
-        for empty in (False, True):
-            for forced_branch in (False, True):
-                for present in (False, True):
-                    result = subprocess.run(
-                        ["bash", "-eu", "-o", "pipefail", "-c", stubs + dedent(script)],
-                        env=dict(os.environ, DEFAULT_BRANCH="main", BEFORE="0" * 40 if empty else "incoming",
-                                 GITHUB_EVENT_NAME="pull_request" if pr else "push",
-                                 GITHUB_REF_NAME="other" if forced_branch else "main",
-                                 FORCED=str(forced_branch).lower(), PRESENT=str(present).lower(), GITHUB_SHA="candidate"),
-                        capture_output=True, text=True, check=True,
-                    )
-                    print("workflow", str(pr).lower(), str(empty).lower(), str(forced_branch).lower(),
-                          str(present).lower(), result.stdout.strip())
+    root = check.ROOT
+    for name in paths:
+        path = root / name
+        if path.is_symlink():
+            expected = template.Entry(hashlib.sha256(os.fsencode(os.readlink(path))).hexdigest(), template.MODE_LINK)
+        else:
+            mode = template.MODE_EXEC if path.stat().st_mode & 0o111 else template.MODE_FILE
+            expected = template.Entry(hashlib.sha256(path.read_bytes()).hexdigest(), mode)
+        if template.file_entry(path) != expected:
+            raise AssertionError(f"incorrect installed template fingerprint for {name}")
 
 
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["--inventory-observations"]:
         inventory_observations()
+    elif sys.argv[1:2] == ["--managed-program-status"]:
+        check_managed_program_status(sys.argv[2:])
     else:
         unittest.main()

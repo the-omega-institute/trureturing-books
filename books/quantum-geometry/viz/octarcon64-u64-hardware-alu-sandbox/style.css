@@ -1,0 +1,168 @@
+/* OMEGA//ALU-64：版式与颜色由共享主题提供；这里只放本页自己的东西：舞台指针、琥珀手柄、舞台右上角的模式开关、
+   右栏的双透镜与模式切换、条带里的四张遥测卡与 8 × 8 位阵、读数与舞台标签的颜色角色、无公理的 LEAN ✓ 小标、
+   抽屉里克隆的依据框。
+   颜色只来自令牌（var(--cyan) 之类），不写色值，也不调色；舞台的颜色由脚本在每一帧从同一组令牌读取。
+   五种角色：紫 = 对角度规位、卦限位、守卫位与 w 车道；青 = 相干位、代数位与车道；品红 = 奇偶位与不对称的位；
+   墨 = 中性的车道、步数位与轴；琥珀只留给当前选择：激活的实验卡、透镜的激活半段、时间轴、这一拍改动的位、选中的位
+   与可拖的 #stageHandle，从不给实体上色。按下的 .chip（模式、视角与速度）用共享主题的青色。
+   红色只出现在依据栏与抽屉的 OPEN 框里，绿色只给 LEAN ✓ 框，蓝色（axiom-free 令牌）只标锁文件里不依赖任何公理的 LEAN ✓。
+   ?theme=dark|light 不改调色板：实验室页面只用共享的暗色令牌，页面不写 data-tr-palette。 */
+#stage { container-type: size; }
+.stage:not(.still) #cv { cursor: grab; touch-action: none; }
+.stage:not(.still) #cv:active { cursor: grabbing; }
+.stage.still #cv { cursor: default; touch-action: auto; }
+
+.logo span { color: var(--cyan); font-weight: 700; }
+.tagline em, .sheet li b { color: var(--cyan); }
+.hud-tl .big { color: var(--sigma); }
+.hud-tl .big, .hud-tl .sub, .strip .head h2, .strip .head span, .tau, .preset .code { text-transform: none; }
+.hud-tl .sub { line-height: 1.4; color: var(--ink); }
+.hud-tl .nb, #readouts .nb { white-space: nowrap; }
+.nm { font-family: var(--font-data); font-weight: 400; }
+/* 64 位的十六进制字不拆开 */
+.hx { font-family: var(--font-data); white-space: nowrap; }
+
+/* 舞台右上角：四个模式的快捷开关（按下用共享主题的青色），静态图里不出现 */
+.hud-tr .chip { text-transform: none; letter-spacing: 0; min-width: 26px; text-align: center; }
+.stage.still .hud-tr { display: none; }
+
+/* 右栏：理论按钮在最上面，然后是双透镜与模式、读数与依据 */
+.side > #infoBtn { flex: none; align-self: stretch; text-align: center; padding: 7px 9px; }
+.scene-chips { margin: 0 0 10px; flex-wrap: wrap; }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 8px; }
+.ctl .lab { flex: 1 0 100%; font-size: 12px; color: var(--dim); }
+.ctl .chips { margin: 0; flex-wrap: wrap; gap: 4px; }
+.ctl .chip { text-transform: none; letter-spacing: 0; padding: 4px 7px; line-height: 1.3; }
+
+.lens-toggle { display: flex; flex-direction: column; width: 100%; margin: 0 0 10px; padding: 0; border: 1px solid var(--line-hot);
+  background: none; cursor: pointer; font: inherit; color: var(--ink); }
+.lens-toggle .seg { flex: 1 1 auto; min-width: 0; padding: 7px 8px; font-size: 11.5px; line-height: 1.35; text-align: left; color: var(--dim); overflow-wrap: anywhere; }
+.lens-toggle .seg.on { border-top: 1px solid var(--line-hot); }
+.lens-toggle[aria-pressed="false"] .seg.off, .lens-toggle[aria-pressed="true"] .seg.on { background: var(--amber); color: var(--on-accent); font-weight: 600; }
+.lens-toggle:hover { border-color: var(--cyan); }
+.lens-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* 舞台上的手柄：当前的拍；它是按钮，所以拖它不会转动相机 */
+.handle { position: absolute; z-index: 3; width: 30px; height: 30px; padding: 0; margin: 0; border: 2px solid var(--amber); border-radius: 50%;
+  background: none; transform: translate(-50%, -50%); cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none; box-shadow: var(--glow-amber); }
+.handle::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--amber); opacity: 0.12; pointer-events: none; }
+.handle:active, .handle.dragging { cursor: grabbing; }
+.handle:active::before, .handle.dragging::before { opacity: 0.28; }
+.handle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.handle[hidden] { display: none; }
+.stage.still .handle { pointer-events: none; }
+:root[data-thumb-mode] .handle, :root[data-shot] .handle { display: none; }
+
+.tour .tour-l { grid-column: 1; grid-row: 1; display: flex; gap: 4px; }
+.tour .tour-clock { display: none; }
+:root[data-embed][data-figure] .tour .tour-clock { display: inline-grid; }
+:root[data-embed][data-figure] footer.rail #rew, :root[data-embed][data-figure] footer.rail #play { display: none; }
+.tour .tour-lens { display: none; }
+@media (max-width: 1080px) {
+  :root:not([data-figure]):not([data-thumb-mode]):not([data-shot]) .tour .tour-lens { display: inline-grid; place-items: center; padding: 0 8px; white-space: nowrap; }
+}
+:root[data-embed]:not([data-figure]):not([data-thumb-mode]):not([data-shot]) .tour .tour-lens { display: inline-grid; place-items: center; padding: 0 8px; white-space: nowrap; }
+@media (max-width: 480px) {
+  :root[data-embed][data-figure] .tour .tour-clock { display: none; }
+  :root[data-embed][data-figure] footer.rail #rew, :root[data-embed][data-figure] footer.rail #play { display: inline-grid; }
+}
+
+.keys #hint, .keys #formula { display: block; }
+.keys #formula { font-family: var(--font-data); color: var(--ink); font-size: 10.5px; margin-top: 2px; }
+
+dl.ro .v dd { color: var(--violet); }
+dl.ro .c dd { color: var(--cyan); }
+dl.ro .m dd { color: var(--magenta); }
+dl.ro .key dd output { color: var(--sigma); }
+dl.ro dd output { font: inherit; color: inherit; overflow-wrap: anywhere; }
+
+/* 依据栏：前八条 LEAN ✓ 在锁文件里不依赖任何公理，徽章改用蓝色（axiom-free 令牌） */
+.lean .ok:has(.af) { color: var(--tr-axiom-free, var(--ok)); }
+.lean:has(.ok .af) { border-color: var(--line-hot); border-left: 2px solid var(--tr-axiom-free, var(--ok)); }
+#basis .lean .ok .af { display: block; }
+#basis .lean .ok .af .sep { display: none; }
+.lean.model { border-color: var(--line-hot); }
+.lean.model .ok { color: var(--ink); }
+.drawer-evidence { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.drawer-evidence:empty { display: none; }
+
+.stage .tag.raw { text-transform: none; text-align: center; white-space: nowrap; }
+.stage .tag.c-vi { color: var(--violet); }
+.stage .tag.c-cy { color: var(--cyan); }
+.stage .tag.c-mg { color: var(--magenta); }
+.stage .tag.c-ik { color: var(--ink); }
+.stage .tag.c-am { color: var(--amber); }
+.stage .tag.small { font-size: 10.5px; }
+
+/* 宽舞台：标题块给右上角的模式开关留出位置 */
+@container (min-width: 621px) { .hud-tl { max-width: calc(100% - 170px); } }
+@container (max-width: 620px) {
+  .hud-tl { left: 12px; max-width: calc(100% - 24px); }
+  .hud-tr { right: 12px; }
+  .hud-tl .big { font-size: 12px; }
+  .hud-tl .sub { font-size: 10.5px; line-height: 1.35; }
+  .hud-bl { left: 12px; right: 12px; bottom: 9px; gap: 2px 10px; font-size: 10px; }
+  .stage .tag.raw { font-size: 10.5px; }
+  .stage .tag.small { font-size: 9.5px; }
+  .handle { width: 26px; height: 26px; }
+}
+
+/* ---------- 条带：四张遥测卡与 8 × 8 位阵（Bit 63 在左上，Bit 0 在右下） ---------- */
+.strip .panel.tele, .strip .panel.bits { min-width: 0; }
+.strip .head { padding-top: 5px; }
+
+.tele-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 4px 10px 8px; }
+.tcard { border: 1px solid var(--panel-edge); padding: 3px 7px 4px; display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.tcard .tl { font-size: 10px; color: var(--dim); line-height: 1.25; }
+.tcard .tv { font-family: var(--font-data); font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--sigma); overflow-wrap: anywhere; }
+.tcard .ts { font-size: 10px; color: var(--dim); line-height: 1.25; overflow-wrap: anywhere; }
+.tcard .ts b { color: var(--ink); font-weight: 600; }
+.bitlegend { display: flex; flex-wrap: wrap; gap: 1px 10px; padding: 2px 10px 0; font-size: 10px; color: var(--dim); line-height: 1.25; }
+.bitlegend i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; background: var(--role, var(--dim)); }
+.bitlegend i.hotk { background: none; outline: 1px dashed var(--amber); outline-offset: -1px; }
+.bitgrid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px 3px; padding: 4px 10px 8px; }
+/* 一位：左边是位号，右边是值；底边一道角色色。为 1 时铺一层 22% 的角色色 */
+.bit { --role: var(--dim); display: flex; justify-content: space-between; align-items: baseline; gap: 2px; min-width: 0; height: 18px; padding: 1px 5px 0;
+  border: 1px solid var(--panel-edge); border-bottom: 2px solid var(--role); background: none; cursor: pointer; font-family: var(--font-data); color: var(--dim); }
+.bit .i { font-size: 9px; color: var(--dim); }
+.bit .v { font-size: 11.5px; font-weight: 600; color: var(--dim); }
+.bit.on { background: color-mix(in srgb, var(--role) 22%, transparent); }
+.bit.on .v { color: var(--ink); }
+.bit:hover { border-color: var(--cyan); }
+.bit:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.r-vi { --role: var(--violet); } .r-cy { --role: var(--cyan); } .r-mg { --role: var(--magenta); } .r-ik { --role: var(--ink); } .r-dm { --role: var(--dim); }
+/* 这一拍改动的位：琥珀虚线框；选中的位：琥珀实框；与它耦合的位：细琥珀框 */
+.bit.hot { outline: 1px dashed var(--amber); outline-offset: -2px; }
+.bit.sel { box-shadow: inset 0 0 0 2px var(--amber); }
+.bit.mate { box-shadow: inset 0 0 0 1px var(--amber); }
+
+/* 正文里嵌入的完整实验室（?embed=1，不带 preset）与桌面整页：条带随内容长高 */
+:root[data-embed]:not([data-figure]) .lab .strip { height: auto; }
+@media (min-width: 1081px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .strip { height: auto; }
+}
+@media (max-width: 1080px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .center { grid-template-rows: minmax(min-content, max(460px, 66vh)) auto auto; }
+}
+@media (max-width: 520px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .center { grid-template-rows: minmax(min-content, max(440px, 56vh)) auto auto; }
+  .status .pill { white-space: normal; }
+  #basis .lean { display: block; }
+  #basis .lean .ok { float: left; margin-right: 8px; }
+  .bit { padding: 2px 3px 0; }
+  .bit .i { font-size: 8.5px; }
+  .bit .v { font-size: 11px; }
+  .tcard .tv { font-size: 13px; }
+}
+
+/* 桌面条带：遥测卡排成一列、每张两行，位阵的说明压成一行（放在文件末尾，盖过上面的基础样式） */
+@media (min-width: 1081px) {
+  .lab .strip { grid-auto-columns: auto; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+  /* 桌面：四张遥测卡排成一列，每张两行（名字一行，数值与说明一行），条带不比位阵高 */
+  .tele-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tcard { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+  .tcard .tl { flex: 1 0 100%; }
+  #bitMeta { display: none; }
+  .bitlegend { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+}

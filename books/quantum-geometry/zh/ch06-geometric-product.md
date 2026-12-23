@@ -55,7 +55,7 @@ $$
 | **公设二：可观测量公设**（物理量为厄米算符 $A^* = A$） | 每次锐利判别都是球面上的幂等投影线 $P^2 = P = P^*$；每一张旋转平面 $J^2 = -I$ 乘以 $i$ 即对偶于一根厄米对合观测轴 $(iJ)^* = iJ$ | [@def-record-measurement]（[第三章](ch03-projectors-and-duality.md)）、[@thm-relative-complex-structure-square]（[第五章](ch05-complex-phase-and-rotors.md)） |
 | **公设三：玻恩概率公设**（测量概率 $p = \Tr(\rho P) = |\langle\phi\mid\psi\rangle|^2$） | 砍掉外部第 3 点 $C$，以已知态自身为基，取几何积的内积共线投影 $\vv{A}\cdot\vv{B} = \cos\theta$（希尔伯特半角余弦平方 $\cos^2(\theta/2)$） | [@thm-born-modulus-square]、[@thm-rank-one-born-pairing]（[第二章](ch02-born-rule.md)） |
 | **公设四：幺正演化公设**（量子门与薛定谔演化 $\rho \mapsto U\rho U^*$） | 由几何积的外积有向面积 $\vv{A}\wedge\vv{B} = \sin\theta\,\vv{I}$ 驱动的克利福德旋子 $R(\theta) = \exp(-\vv{B}\theta/2)$ 双侧刚体旋转 | [@thm-balanced-sum-skew-adjoint]（[第五章](ch05-complex-phase-and-rotors.md)）、[@thm-calibrated-unitary-group]（[第七章](ch07-geometric-time-and-speed-limits.md)） |
-| **公设五：投影坍缩与退相干公设**（测量后状态投影更新） | 系统与环境记录正交耦合后对环境求偏迹，在希尔伯特—施密特空间中执行正交捏合投影 $\Pi(\rho)$，丢弃横向外积相干面积 | [@thm-nonselective-marginal]（[第四章](ch04-decoherence.md)）、[@cor-pinching-pythagorean]（本章） |
+| **公设五：投影坍缩与退相干公设**（测量后状态投影更新） | 系统与环境记录正交耦合后对环境求偏迹，在希尔伯特—施密特空间中执行正交捏合投影 $\Pi(\rho)$，丢弃横向外积相干面积 | [@thm-nonselective-marginal]（[第四章](ch04-decoherence.md)）、[@thm-pinching-pythagorean]（[§4.2.1](ch04-s02-s01-phase-and-environment.md)） |
 
 ::: {.viz src="qubit-geometry" preset="half" height="500"}
 **线与面积。** 青色粗线是 $\vv{B}$ 落在量尺 $\vv{A}$ 上的影子 $\vv{A}\cdot\vv{B} = \cos\theta$，品红色的面是两者撑开的 $\lvert\vv{A}\wedge\vv{B}\rvert = \sin\theta$。在球上拖动琥珀色的箭头：两个数此消彼长，夹角 $60^\circ$ 时线是 $0.5$、面积是 $0.87$。
@@ -126,13 +126,7 @@ $$
 :::
 
 ::: proof
-首先验证复内积 $\langle u, v\rangle_{\mathbb{C}}$ 的展开。因 $A, B$ 对称，对任意 $\psi \in E$ 有 $\langle\psi, A\psi\rangle_{\mathbb{C}} = \overline{\langle\psi, A\psi\rangle_{\mathbb{C}}}$，故期望值 $\langle\psi, A\psi\rangle_{\mathbb{C}}$ 与 $\langle\psi, B\psi\rangle_{\mathbb{C}}$ 均为纯实数；再利用 $\|\psi\| = 1$（即 $\langle\psi, \psi\rangle_{\mathbb{C}} = 1$）展开 $\langle A\psi - \langle\psi, A\psi\rangle_{\mathbb{C}}\psi,\, B\psi - \langle\psi, B\psi\rangle_{\mathbb{C}}\psi\rangle_{\mathbb{C}}$，交叉项合并后得到
-
-$$
-\langle u, v\rangle_{\mathbb{C}} = \langle A\psi, B\psi\rangle_{\mathbb{C}} - \operatorname{Re}\langle\psi, A\psi\rangle_{\mathbb{C}}\operatorname{Re}\langle\psi, B\psi\rangle_{\mathbb{C}}.
-$$
-
-再由算子对称性知 $\langle A\psi, B\psi\rangle_{\mathbb{C}} = \langle\psi, AB\psi\rangle_{\mathbb{C}}$ 且 $\overline{\langle A\psi, B\psi\rangle_{\mathbb{C}}} = \langle B\psi, A\psi\rangle_{\mathbb{C}} = \langle\psi, BA\psi\rangle_{\mathbb{C}}$。将任意复数 $z = \langle\psi, AB\psi\rangle_{\mathbb{C}}$ 按 $\operatorname{Re} z = \frac{1}{2}\operatorname{Re}(z + \overline{z})$ 与 $(\operatorname{Im} z : \mathbb{C}) = \frac{z - \overline{z}}{2i}$ 拆开，即得 $\operatorname{Re}\langle u, v\rangle_{\mathbb{C}} = \mathrm{cov}$ 与 $(\operatorname{Im}\langle u, v\rangle_{\mathbb{C}} : \mathbb{C}) = C_{1/2}$（结论 3）。由此得复模方分解 $\|\langle u, v\rangle_{\mathbb{C}}\|^2 = (\operatorname{Re}\langle u, v\rangle_{\mathbb{C}})^2 + (\operatorname{Im}\langle u, v\rangle_{\mathbb{C}})^2 = \mathrm{cov}^2 + \|C_{1/2}\|^2$；结合 [`gram_wedge_identity`](lean:D5/S3/QuantumBounds/RobertsonSchrodinger.gram_wedge_identity) 给出的 $\|u\|^2\|v\|^2 = \|\langle u, v\rangle_{\mathbb{C}}\|^2 + G$ 及 $G \ge 0$（由内积空间柯西—施瓦茨不等式 $\|\langle u, v\rangle_{\mathbb{C}}\| \le \|u\|\|v\|$ 平方即得），立即推出结论 1 与结论 2。完整证明由 Lean 内核检查。
+因 $A, B$ 对称且 $\|\psi\| = 1$，期望值 $\langle\psi, A\psi\rangle_{\mathbb{C}}$ 与 $\langle\psi, B\psi\rangle_{\mathbb{C}}$ 均为实数，展开中心化内积得 $\langle u, v\rangle_{\mathbb{C}} = \langle\psi, AB\psi\rangle_{\mathbb{C}} - \operatorname{Re}\langle\psi, A\psi\rangle_{\mathbb{C}}\operatorname{Re}\langle\psi, B\psi\rangle_{\mathbb{C}}$。将 $z = \langle\psi, AB\psi\rangle_{\mathbb{C}}$ 与 $\overline{z} = \langle\psi, BA\psi\rangle_{\mathbb{C}}$ 按实虚部拆分即得结论 3（$\operatorname{Re}\langle u, v\rangle_{\mathbb{C}} = \mathrm{cov}$、$(\operatorname{Im}\langle u, v\rangle_{\mathbb{C}} : \mathbb{C}) = C_{1/2}$）；结合 [`gram_wedge_identity`](lean:D5/S3/QuantumBounds/RobertsonSchrodinger.gram_wedge_identity) 与柯西—施瓦茨不等式立即给出结论 1 与结论 2。完整证明由 Lean 内核检查。
 :::
 
 看清 [@thm-robertson-schrodinger] 的结构了吗？传统海森堡—罗伯逊不确定性不等式 $\Delta A^2\,\Delta B^2 = \|u\|^2\|v\|^2 \ge \|C_{1/2}\|^2 = \frac{1}{4}|\langle [A, B]\rangle|^2$ 并不是什么模糊的“测量扰动玄学”，而是因为左端总几何容量 $\|u\|^2\|v\|^2$ 等于三个非负实平方项 $\mathrm{cov}^2 + \|C_{1/2}\|^2 + G$ 之和！只要两算子的非对易面积 $\|C_{1/2}\|^2 > 0$ 不为零，哪怕协方差 $\mathrm{cov} = 0$ 且格拉姆亏量 $G = 0$，涨落乘积也绝不可能压到对易子面积 $\|C_{1/2}\|^2$ 以下！
@@ -140,13 +134,13 @@ $$
 [@thm-robertson-schrodinger] 的前提是单位向量 $\psi$，也就是纯态。[第四章](ch04-decoherence.md)之后，球心附近的混合态同样是合法的状态，不确定关系在那里还成立吗？成立，而且证明仍然是一条柯西—施瓦茨不等式：只需把态向量 $\psi$ 换成矩阵 $\sqrt{\rho}$，把向量内积换成矩阵的希尔伯特—施密特内积。所钉仓库的模块 `D5/S3/QuantumBounds/Designs/MixedStateRobertson` 冻结了这条结论。
 
 ::: {.theorem #thm-mixed-state-robertson title="混合态下的罗伯逊不确定关系" lean="D5/S3/QuantumBounds/Designs/MixedStateRobertson.mixed_state_robertson_uncertainty"}
-设 $d$ 为有限指标类型（`[Fintype d]`、`[DecidableEq d]`），$\rho$ 为 $d$ 上的密度态（`DensityState d`：半正定且迹为 $1$ 的 $d \times d$ 复矩阵），$A, B$ 为 $d \times d$ 复厄米矩阵（`A.IsHermitian`、`B.IsHermitian`）。记 $\sqrt{\rho}$ 为 $\rho$ 的半正定平方根（`CFC.sqrt`），并令
+设 $d$ 为有限指标集，$\rho$ 为 $d \times d$ 复密度态（半正定且迹为 $1$），$A, B$ 为 $d \times d$ 复厄米矩阵。记 $\sqrt{\rho}$ 为 $\rho$ 的半正定平方根，并令
 
 $$
 u := \bigl(A - \Tr(\rho A)\cdot 1\bigr)\sqrt{\rho}, \qquad v := \bigl(B - \Tr(\rho B)\cdot 1\bigr)\sqrt{\rho} .
 $$
 
-以希尔伯特—施密特范数 $\norm{X} = \sqrt{\Tr(X^{\dagger}X)}$ 度量矩阵（Lean 模块中由内积 $\langle X, Y\rangle = \Tr(X^{\dagger}Y)$ 给出），则
+以希尔伯特—施密特范数 $\norm{X} = \sqrt{\Tr(X^{\dagger}X)}$（对应内积 $\langle X, Y\rangle = \Tr(X^{\dagger}Y)$）度量矩阵，则
 
 $$
 \norm{u}\,\norm{v} \;\ge\; \frac{1}{2}\,\bigl\lvert \Tr\bigl(\rho\,(AB - BA)\bigr) \bigr\rvert .
@@ -154,7 +148,7 @@ $$
 :::
 
 ::: proof
-记 $a = \Tr(\rho A)$、$b = \Tr(\rho B)$；$A, B$ 厄米而 $\rho$ 半正定，故 $a, b$ 为实数。由迹的循环性，$\langle u, v\rangle = \Tr\bigl(\sqrt{\rho}\,(A - a)(B - b)\sqrt{\rho}\bigr) = \Tr\bigl(\rho\,(A - a)(B - b)\bigr)$，同理 $\langle v, u\rangle = \Tr\bigl(\rho\,(B - b)(A - a)\bigr)$。两式相减，常数项全部抵消：$\langle u, v\rangle - \langle v, u\rangle = \Tr\bigl(\rho\,(AB - BA)\bigr)$。而 $\langle v, u\rangle = \overline{\langle u, v\rangle}$，所以左端等于 $2i\operatorname{Im}\langle u, v\rangle$。于是 $\frac{1}{2}\lvert\Tr(\rho\,(AB - BA))\rvert = \lvert\operatorname{Im}\langle u, v\rangle\rvert \le \lvert\langle u, v\rangle\rvert \le \norm{u}\,\norm{v}$，最后一步是柯西—施瓦茨不等式。完整证明由 Lean 内核检查。
+利用迹的循环性与 $a = \Tr(\rho A), b = \Tr(\rho B) \in \mathbb{R}$，交叉项相减恰好消去常数项，得 $2i\operatorname{Im}\langle u, v\rangle = \langle u, v\rangle - \langle v, u\rangle = \Tr\bigl(\rho\,(AB - BA)\bigr)$；由 $\lvert\operatorname{Im}\langle u, v\rangle\rvert \le \lvert\langle u, v\rangle\rvert \le \norm{u}\,\norm{v}$（柯西—施瓦茨不等式）即得结论。完整证明由 Lean 内核检查。
 :::
 
 定理里的 $\norm{u}$ 就是标准差。同样由迹的循环性（一行手工推导），
@@ -205,9 +199,50 @@ $$
 
 沿固定布洛赫方向向球心收缩时，方差不减；上述平方余量由混合度与协方差平方共同组成（$r_x r_y = 0$ 时只有混合度项）。
 
+四个观测量可以同时张开多大的对易子体积？固定一个有限维密度态 $\rho$。对厄米观测量 $A$ 写 $A^\circ=A-\operatorname{Tr}(\rho A)I$。用同一组内积构成两个四阶矩阵：
+
+$$
+G_{ij}=\operatorname{Re}\operatorname{Tr}(\rho A_i^\circ A_j^\circ),\qquad
+W_{ij}=\operatorname{Im}\operatorname{Tr}(\rho A_i^\circ A_j^\circ).
+$$
+
+这里 $W_{ij}=\operatorname{Tr}(\rho[A_i,A_j])/(2i)$。只考虑 $G$ 正定的四元组，使四个方向在剔除零方差方向后仍线性无关。比值 $\det W/\det G$ 在观测量的实线性换基下不变。
+
+中心化矩阵 $A^\circ\sqrt{\rho}$ 的希尔伯特–施密特范数平方就是方差。这个线性映射的核给出零方差方向。在 $\rho$ 的本征基中，对一个满足 $i<j$ 且 $p_i+p_j>0$ 的指标对，取两个厄米矩阵单位组合 $X_{ij}=E_{ij}+E_{ji}$、$Y_{ij}=-i(E_{ij}-E_{ji})$。平方满足 $X_{ij}^2=Y_{ij}^2=E_{ii}+E_{jj}$，按此顺序相乘得 $X_{ij}Y_{ij}=i(E_{ii}-E_{jj})$。因此两者的协方差范数均为 $\sqrt{p_i+p_j}$，二者的实协方差为零，且 $W(X_{ij},Y_{ij})=p_i-p_j$。归一化后，两个方向正交归一，对易子矩阵元素的绝对值为 $|p_i-p_j|/(p_i+p_j)$。若 $p_i=p_j=0$，则这对方向在商空间中为零。
+
+例如取 $\rho=\operatorname{diag}(1/2,1/3,1/6)$，三个指标对的权重为 $1/5,1/2,1/3$。从 $(1,3)$ 与 $(2,3)$ 两对各取两个归一化观测量，就有 $G=I_4$，两个交替块的强度分别为 $1/2$ 与 $1/3$，行列式比值为 $1/36$。这两对共用一个本征基指标，但占据不同的二维平面。
+
+::: {.theorem #thm-fixed-state-four-observable-range title="固定密度态的四观测量行列式比值" lean="D5/S3/QuantumBounds/Designs/FixedStateFourObservable.fixed_state_sharp_range D5/S3/QuantumBounds/Designs/FixedStateFourObservableSpecialCases.quotient_dimension_four_iff"}
+设 $\rho$ 的秩为 $r$，空间维数为 $d$，记 $D=r(2d-r)-1$。在 $\rho$ 的本征基中，对每个 $i<j$ 且 $p_i+p_j>0$ 的本征值对赋予权重 $|p_i-p_j|/(p_i+p_j)$。记最大的两个权重为 $c_1\ge c_2$，每对指标计一次，缺项补零。遍历全部满足 $G\succ0$ 的四元组，比值 $\det W/\det G$ 的取值集合恰为
+
+$$
+\begin{cases}
+\varnothing,&D<4,\\
+\{1\},&D=4,\\
+[0,(c_1c_2)^2],&D>4.
+\end{cases}
+$$
+
+等式 $D=4$ 恰在三维空间上的纯态时成立。
+:::
+
+::: {.proof #pf-fixed-state-four-observable-range}
+中心化后，协方差商空间有 $r-1$ 个实对角方向。每对满足 $p_i+p_j>0$ 的指标又给出一个实二维平面。除去双零指标对就得到维数 $D$。在协方差正交归一坐标里，交替形式对应的反对称算子 $T$ 在对角方向上为零，在每个二维平面上等于该平面的权重乘以定向四分之一转算子。实线性换基把 $G$ 化为单位阵，并同时消去两个行列式的相同因子。比值成为 $T$ 在四维子空间上的压缩行列式。
+
+压缩有两个旋转块。第一个块的强度至多为 $c_1$。四维子空间含有一个与某个最大权重平面正交的单位向量。压缩算子作用在这个向量上所得的范数，至少等于第二个块的强度，至多等于 $c_2$。取权重最大的两个平面可以达到上界。商空间维数小于四时，不存在这样的张成空间。维数等于四时，张成空间就是整个商空间，两个平面的权重均为一。若 $D>4$ 且上界为正，取一个与这两个平面正交的单位向量，用它连续转动第二个平面中的一个基向量。第二个压缩块可从原值连续缩到零。若上界为零，则每个可取的比值都为零，商空间维数保证存在满足条件的四元组。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-fixed-state-four-observable-equality title="正上界的等号条件" lean="D5/S3/QuantumBounds/Designs/FixedStateFourObservableEquality.fixed_state_maximum_iff"}
+设 $c_2>0$。令 $L$ 为四个观测量在协方差商空间里的像所张成的四维空间。比值等于 $(c_1c_2)^2$ 当且仅当 $T$ 保持 $L$，$L$ 包含每个权重严格大于 $c_2$ 的二维平面，且 $L$ 位于全部权重至少为 $c_2$ 的平面之和中。
+:::
+
+::: {.proof #pf-fixed-state-four-observable-equality}
+达到正上界时，压缩的两个旋转块分别达到强度 $c_1$ 和 $c_2$。若 $c_1>c_2$，第一个块达到全空间的范数上界，因此占据唯一权重最高的平面。第二个块落在它的正交补内，那里的范数上界为 $c_2$。若 $c_1=c_2$，全空间的同一个范数上界适用于两个块。两种情形中，投影到 $L$ 都保留这两个块的向量经 $T$ 作用后的范数，由此得到不变性和谱条件。反过来，这些条件使两个块具有所述权重。完整证明由 Lean 内核检查。
+:::
+
 ## 6.3 双缝干涉与惠勒延迟选择的纯几何拆解：拆掉面积还是保留面积？ {#sec-double-slit-delayed-choice}
 
-现在，让我们带着这把锋利的几何手术刀，走进费曼口中“包含了量子力学唯一真正奥秘”的**双缝干涉实验（double-slit interference）**与约翰·惠勒（John Archibald Wheeler）提出的**延迟选择思想实验（delayed-choice experiment）**。
+两个记录向量已经足以定义重叠与面积。用这两个量可以理解费曼口中“包含了量子力学唯一真正奥秘”的**双缝干涉实验（double-slit interference）**与约翰·惠勒（John Archibald Wheeler）提出的**延迟选择思想实验（delayed-choice experiment）**。
 
 当一颗光子或电子穿过左缝 $\lvert L\rangle$ 与右缝 $\lvert R\rangle$ 时，如果在狭缝后方有某个环境自由度（或者路径探测器）试图记录“粒子到底走了哪条缝”，那么左缝分支会耦合到单位环境记录态 $r_L \in E$（$\|r_L\| = 1$），右缝分支会耦合到单位环境记录态 $r_R \in E$（$\|r_R\| = 1$）。
 
@@ -243,7 +278,7 @@ $$
 :::
 
 ::: proof
-由内积空间柯西—施瓦茨不等式及单位范数条件 $\|r_L\| = \|r_R\| = 1$，有 $0 \le V = \|\langle r_L, r_R\rangle_{\mathbb{C}}\| \le \|r_L\|\|r_R\| = 1$，故 $1 - V^2 \ge 0$。对非负实数 $1 - V^2$ 取算术平方根后再平方，得 $D^2 = (\sqrt{1 - V^2})^2 = 1 - V^2$，移项即得 $D^2 + V^2 = 1$（性质 1）。若 $c = 0$，则 $V = \|0\| = 0$ 且 $D = \sqrt{1 - 0} = 1$（性质 2）。若 $V = 1$，则 $D = \sqrt{1 - 1^2} = 0$（性质 3 与性质 5）。反之若 $D = 1$，代入性质 1 得 $1 + V^2 = 1$，故 $V^2 = 0 \implies V = \|c\| = 0 \implies c = 0$，从而对任意 $a \in \mathbb{C}$ 均有 $c \cdot a = 0 \cdot a = 0$（性质 4）。完整证明由 Lean 内核检查。
+由柯西—施瓦茨不等式与单位范数条件知 $0 \le V \le 1$，故 $D^2 + V^2 = 1$（性质 1）；其余四条端点蕴含均由该等式与 $V = \|c\|$ 直接推出。完整证明由 Lean 内核检查。
 :::
 
 性质 3 是另一端：两支标记重合时 $V = 1$、$D = 0$，屏上是对比度满格的条纹。
@@ -258,25 +293,7 @@ $$
 **全是面积的一端。** $\vv{B}$ 与 $\vv{A}$ 垂直时，青色的线缩成一个点，品红的面积撑到最大：线 $\cos\theta = 0$，面积 $\sin\theta = 1$。用图下方的 ◀ 切到“全是线”的另一端，对照 [@thm-record-coherence-complementarity] 的两个极限。
 :::
 
-再看性质 2 那一端：从单比特约化密度矩阵 $\rho \in M_2(\mathbb{C})$ 的视角来看（回忆[第四章](ch04-decoherence.md)的 [@thm-pinching-pythagorean]），当环境记录彻底正交（$c = 0$）并执行标准基捏合投影 $\Pi(\rho)$（[`pinching`](lean:D5/S3/QuantumChannels/Pinching.pinching)）时，对角粒子布居 $\Pi(\rho)$ 与副对角波动相干残差 $\rho - \Pi(\rho)$ 在希尔伯特—施密特内积（[`hilbertSchmidtInner`](lean:D5/S3/QuantumChannels/Pinching.hilbertSchmidtInner)）下严格正交（[`pinching_hilbert_schmidt_orthogonal`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_orthogonal)）。我们将其作为本章几何积正交分解在算子空间上的对应图景重申如下：
-
-::: {.corollary #cor-pinching-pythagorean title="单比特捏合投影的正交勾股分解与副对角波动相干质量" lean="D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"}
-对任意单比特矩阵 $\rho \in M_2(\mathbb{C})$ 及标准基对角捏合算子 $\Pi(\rho)_{ij} = \delta_{ij}\rho_{ij}$（[`pinching`](lean:D5/S3/QuantumChannels/Pinching.pinching)），对角粒子部分 $\Pi(\rho)$ 与副对角相干残差 $\rho - \Pi(\rho)$ 在希尔伯特—施密特内积 $\langle X, Y\rangle_{\mathrm{HS}} = \Tr(X^* Y)$ 下正交（$\langle \Pi(\rho),\, \rho - \Pi(\rho)\rangle_{\mathrm{HS}} = 0$，[`pinching_hilbert_schmidt_orthogonal`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_orthogonal)），故总希尔伯特—施密特范数平方满足正交勾股分解
-
-$$
-\langle \rho, \rho\rangle_{\mathrm{HS}} = \langle \Pi(\rho), \Pi(\rho)\rangle_{\mathrm{HS}} + \langle \rho - \Pi(\rho),\, \rho - \Pi(\rho)\rangle_{\mathrm{HS}},
-$$
-
-且被捏合抹去的副对角波动相干质量恒等于
-
-$$
-\langle \rho - \Pi(\rho),\, \rho - \Pi(\rho)\rangle_{\mathrm{HS}} = |\rho_{01}|^2 + |\rho_{10}|^2.
-$$
-:::
-
-::: proof
-由 [`pinching_hilbert_schmidt_orthogonal`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_orthogonal) 知交叉内积 $\langle \Pi(\rho),\, \rho - \Pi(\rho)\rangle_{\mathrm{HS}} = 0$ 且 $\langle \rho - \Pi(\rho),\, \Pi(\rho)\rangle_{\mathrm{HS}} = 0$，对恒等分解 $\rho = \Pi(\rho) + (\rho - \Pi(\rho))$ 展开双线性内积即得勾股分解式；将 $2\times 2$ 矩阵 $\rho - \Pi(\rho) = \bigl(\begin{smallmatrix} 0 & \rho_{01} \\ \rho_{10} & 0 \end{smallmatrix}\bigr)$ 代入 $\Tr((\rho - \Pi(\rho))^*(\rho - \Pi(\rho)))$ 即得 $|\rho_{01}|^2 + |\rho_{10}|^2$。完整证明由 Lean 内核检查。
-:::
+再看性质 2 那一端：回到单比特约化密度矩阵 $\rho \in M_2(\mathbb{C})$，当环境记录彻底正交（$c = 0$）并执行标准基对角捏合投影 $\Pi(\rho)_{ij} = \delta_{ij}\rho_{ij}$（[`pinching`](lean:D5/S3/QuantumChannels/Pinching.pinching)）时，对角粒子布居 $\Pi(\rho)$ 与副对角波动相干残差 $\rho - \Pi(\rho)$ 在希尔伯特—施密特内积（[`hilbertSchmidtInner`](lean:D5/S3/QuantumChannels/Pinching.hilbertSchmidtInner)）下严格正交（[`pinching_hilbert_schmidt_orthogonal`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_orthogonal)）。因此[第四章 §4.2.1](ch04-s02-s01-phase-and-environment.md)已证的 [@thm-pinching-pythagorean] 恰好给出了本章几何积分解在算子空间上的精确投影：总范数平方正交拆为对角线部分与被抹去的副对角波动相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2$ 之和。
 
 现在再看惠勒的“延迟选择实验”，哪里还有半点“现在的测量窜改了光子几亿年前是粒子还是波的历史”的玄学惊悚？
 
@@ -287,7 +304,7 @@ $$
 \rho(\alpha) = \frac{1}{2}\begin{pmatrix} 1 & \cos\alpha \\ \cos\alpha & 1 \end{pmatrix}.
 $$
 
-由 [@thm-record-coherence-complementarity] 与 [@cor-pinching-pythagorean]，我们在三档典型实验夹角下直接算出粒子可区分度 $D$、干涉可见度 $V$ 及副对角相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2 = \frac{1}{2}\cos^2\alpha$：
+由 [@thm-record-coherence-complementarity] 与[§4.2.1](ch04-s02-s01-phase-and-environment.md)的 [@thm-pinching-pythagorean]，我们在三档典型实验夹角下直接算出粒子可区分度 $D$、干涉可见度 $V$ 及副对角相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2 = \frac{1}{2}\cos^2\alpha$：
 
 | 环境记录夹角 $\alpha$ | 记录内积 $c = \cos\alpha$ | 干涉可见度 $V$ | 路径可区分度 $D = \sin\alpha$ | 勾股校验 $D^2 + V^2$ | 约化态相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2$ | 物理图景（惠勒延迟选择） |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -301,6 +318,46 @@ $$
 ::: {.viz src="double-slit-marker" preset="erase" height="500"}
 **同一份未测准备，比较两种读法。** $\alpha = 90^\circ$，落点全部到齐之后才选读出方向。播放时，画面先显示按路径读的分组：同一批落点分成“左缝”“右缝”两行，都是没有条纹的品红鼓包；停一下，收回来显示另一种备选的擦除基分组：两行都是青色，“读作 +”的一行是条纹，“读作 −”的一行是错开半格的反条纹，最上面“全部落点”一行始终是同一个鼓包。这是同一未测准备的两种条件分组对照，不是先完成路径测量再把它擦除；真正的路径投影之后不会再恢复这些条件条纹。后来的选择没有移动屏上任何一个落点，只决定怎样把它们分开。
 :::
+
+**擦除读出的一行会收到多少击点？** 擦除图的两行各有完整的条纹反差。要算其中一行占多少次试验，令两路的先验概率为 $p$ 和 $q=1-p$。两个单位标记态的重叠模记为 $g=|\langle r_L,r_R\rangle|$。选定一个标记读出结果，它发生的概率记为 $s$。只看这一结果时的条纹可见度记为 $v$。
+
+若 $g<1$，可以选取右路径的相位，使标记重叠为实数 $g$。以左标记和右标记的正交分量构造标准正交基，两个标记的坐标就是 $(1,0)$ 和 $(g,\sqrt{1-g^2})$。设该二维空间内的单位秩一读出有共轭坐标 $(a,b)$，则未归一化的条件路径振幅为
+
+$$
+(A_L,A_R)=\bigl(\sqrt p\,a,\sqrt q\,(ga+\sqrt{1-g^2}\,b)\bigr).
+$$
+
+结果发生的概率为 $s=|A_L|^2+|A_R|^2$。当 $s>0$ 时，归一化得到 $(u_L,u_R)=(A_L,A_R)/\sqrt s$。平衡端口在扫描相位时给出可见度 $v=2|u_Lu_R|$。因此给定 $v$ 后，条件态的左路占比 $t=|u_L|^2$ 只有两种候选值。
+
+::: {.theorem #thm-quantum-eraser-success-visibility title="固定条件可见度时的精确概率范围" lean="D5/S3/Quantum/PureState/SingleOutcomeQuantumErasure.probability_visibility"}
+设 $0<p<1$ 且 $0\le g<1$。对任意 $0\le v\le1$，记
+
+$$
+d=\sqrt{1-v^2},\qquad t_\pm=\frac{1\pm d}{2},\qquad
+\Delta=pq(1-g^2),\qquad B=\sqrt{pq}\,gv.
+$$
+
+对 $t=t_+$ 或 $t=t_-$，记 $h_t=qt+p(1-t)$。在两个标记张成的空间内作单位读出时，选中结果的所有可达概率构成这两个区间的并集
+
+$$
+\left[\frac{\Delta}{h_t+B},\frac{\Delta}{h_t-B}\right]
+\qquad(t=t_+,t_-).
+$$
+
+两个分母均为正。两个区间相交当且仅当 $|p-q|d\le2B$。两个上端点不同当且仅当先验不等且 $v<1$。最大的可达概率为
+
+$$
+s_{\max}=\frac{2\Delta}{1-|p-q|d-2B}.
+$$
+
+取到上界要求 $(p-q)(2t-1)=|p-q|d$。当 $B>0$ 时，还要求在上述实重叠坐标中两个归一化的路径振幅同相。当 $B=0$ 时，相位不影响取等。
+:::
+
+::: proof
+由可见度公式得 $4t(1-t)=v^2$，解出两个占比。反解三角形的标记坐标方程，并代入 $|a|^2+|b|^2=1$，得到 $s=\Delta/(h_t-B\cos\phi)$，其中 $\phi$ 是在实重叠坐标中的相对相位。这里的分母是单位目标态原像的范数平方乘以正因子，所以始终为正。每个 $[-1,1]$ 内的余弦值都对应一个相位，归一化原像就构造出相应的单位读出。两个分母区间的中心相距 $|p-q|d$，半宽均为 $B$，由此可判定概率区间是否相交。要使分母最小，应取较小的中心，并在相位项非零时使两振幅同相。完整证明由 Lean 内核检查。
+:::
+
+擦除图的标记正交且两路等权，所以 $g=0$、$p=q=1/2$。若要求完整可见度，两个区间都缩成 $s=1/2$。沿两个标记的和与差读出，各得到一行完整条纹，两行的相对相位相差 $\pi$。把等权的两行加在一起，振荡项恰好抵消。若保持标记正交而取 $p=3/4$，零可见度只允许 $1/4$ 和 $3/4$ 两种概率，分别对应读出其中一个路径标记。
 
 ::: {.remark #rem-englert-greenberger-literature title="Wootters–Zurek、Greenberger–Yasin 与 Englert 波粒二象性不等式（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 本章的 [@thm-record-coherence-complementarity] 针对纯环境记录态 $\|r_L\| = \|r_R\| = 1$ 给出了以记录重叠度 $V = |\langle r_L, r_R\rangle|$ 定义的可见度与 $D = \sqrt{1 - V^2}$ 之间的精确勾股等式 $D^2 + V^2 = 1$。在量子光学与干涉学文献中，关于定量波粒二象性的历史演进与混合态推广包括：

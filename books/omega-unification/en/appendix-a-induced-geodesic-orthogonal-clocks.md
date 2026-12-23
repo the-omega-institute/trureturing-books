@@ -36,7 +36,7 @@ The right-hand side exceeds $2\ell/V$ and tends to $5\ell/2$ as $V$ increases to
 `CERT` For the seed $q=1$ the overlap is $1-h/2$, where $h$ is the number of differing address signs. The replay checks all native letters, several rational preparations and the algebraic threshold.
 
 ~~~sh
-python3 books/omega-unification/replay/native-inverse-two-step-clock-certificate.py
+python3 experiments/ch39-omega-research/replay/native-inverse-two-step-clock-certificate.py
 ~~~
 
 ### Timing a native orthogonal triple with a fixed Hamiltonian {#ou-native-autonomous-orthogonal-clock}
@@ -845,7 +845,7 @@ The initial relative tangent rotation has principal angle $2\theta$. Two correct
 At total angle $S=\pi$ the cosine condition has a genuine obstruction even with common rational endpoints. For a rational unit vertex $A$ and rational perpendicular tangent $V$ of squared norm $d$, a half-angle tangent $a\sqrt d$ gives next vertex $B=cA+kV$, where $c=(1-da^2)/(1+da^2)$ and $k=2a/(1+da^2)$. The forward tangent at $B$ of squared norm $d$ is $cV-dkA$. Use either signed cross product with $B$ to turn right. Starting at $(1,0,0)$, take $(d,V,a_1,a_2,a_3)=(2,(0,1,1),1/4,1/2,1/2)$ and $(5,(0,1,2),1/5,2/5,1/5)$, choosing the negative then positive cross signs. All legs are acute. Each total is $\pi$ because $d(a_1a_2+a_1a_3+a_2a_3)=1$ and the half-angle product is positive imaginary. The final normals are $(-41,64,28)/81$ and $(-41,68,16)/81$. The rational rotation about the starting axis with cosine $60/61$ and sine $11/61$ aligns them. Subdivide their common minor return into rational positive-overlap legs. The two forward norm products are $2(32/9)^2$ and $5(20/9)^2$, and the common return changes them by the same factor. Their signed or tangent outputs cannot be equalized by rational corrections of equal norm square class. This boundary example uses two right turns in each route.
 
 ~~~sh
-python3 books/omega-unification/replay/rational-waist-sharp-equalization.py
+python3 experiments/ch39-omega-research/replay/rational-waist-sharp-equalization.py
 ~~~
 
 ### Finite prime tests leave arbitrarily short equal-angle candidates {#ou-waist-finite-norm-tests}
@@ -891,7 +891,7 @@ The $U$-height of $4P$ is $121$. If a generator had index at least two in $P$ mo
 The replay then examines every $nP$ and $nP+T_2$ with $|n|\le240$, combining the symmetry $t\mapsto1/(2t)$ which leaves $c$ fixed. The exceptional points in the rational coordinate map lead to poles, $t=0$, or $t=1/2$, outside the real admissible interval. There are $42$ distinct real-admissible parameters on the smaller branch. Each has an odd valuation at a prime $p\equiv3\bmod4$, $p<20000$, in at least one of the three integer norm factors. The full search beyond $|n|=240$ remains open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-finite-norm-tests.py
+python3 experiments/ch39-omega-research/replay/waist-finite-norm-tests.py
 ~~~
 
 The same sequence can be checked through $|n|=5000$ without forming its large rational coordinates. Translation by $T_2$ gives $U'=12/U,\ W'=-12W/U^2$. Substituting in the formula for $t$ yields $t(Z+T_2)=1/(2t(Z))$, so this translation preserves the cosine and its carrier criterion. We test both signs of $W(nP)$.
@@ -901,7 +901,7 @@ For good odd primes, evaluate the elliptic division polynomials at $P$ modulo $p
 For each of those four, evaluate the rational group law about $P$ with certified $2$-adic precision. The odd unit part of $t$ is $3\bmod4$ in every case. A nonzero sum of two rational squares has odd unit part $1\bmod4$, as follows by scaling both squares to integral $2$-adic values with at least one unit and reducing modulo four or eight. A ratio of two such sums is again a norm. The four remaining parameters therefore violate the carrier condition on $A'$ and $B'$. This finishes the bounded exclusion through $|n|=5000$.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-modular-generator-sieve.py
+python3 experiments/ch39-omega-research/replay/waist-modular-generator-sieve.py
 ~~~
 
 The prescribed finite tests may include the $2$-adic norms of both $t$ and $2t^2-t+1$. Include a deep $2$-adic logarithm subgroup when choosing $Q_0$, deep enough that $t(P_0+Z)/\log_2 Z\equiv1\bmod4$ and $v_2(t)>2$. After the odd-prime parity adjustments, multiply by an odd integer coprime to $\mathcal S$ with the residue modulo four that makes the odd unit of $\log_2 Q$ equal to $1$. The Chinese remainder theorem permits that choice. Take $K=4\prod_{p\in\mathcal S}p$ in the real progression. The odd unit of $t$ stays $1\bmod4$, and $2t^2-t+1\equiv1\bmod4$, so both are norms from $\mathbb Q_2(i)$. The $2$-adic norm criterion follows from the unit calculation above and the fact that every $1\bmod4$ unit is a sum of two $2$-adic squares. For a $1\bmod8$ unit take a square root, and for a $5\bmod8$ unit subtract $4$ first.

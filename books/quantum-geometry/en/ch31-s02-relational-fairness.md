@@ -1,6 +1,6 @@
 # 27.2 Relational Fairness: No-Cloning and Entanglement Monogamy {#sec-ch31-monogamy}
 
-In the classical data economy, a monopolist can copy a bitstring a million times at negligible cost and pledge "hundred-percent exclusive" correlation to arbitrarily many partners simultaneously. Inside the tensor-product geometry of multi-qubit systems, **Relational Fairness (`MODEL`)** enforces an ethic at once tender and uncompromising: **profound entanglement cannot be wholesaled, and a living superposition cannot be pirated.**
+In the classical data economy, a monopolist can copy a bitstring a million times at negligible cost and pledge "hundred-percent exclusive" correlation to arbitrarily many partners simultaneously. Inside the tensor-product geometry of multi-qubit systems, our interpretive notion of **Relational Fairness** enforces an ethic at once tender and uncompromising: **profound entanglement cannot be wholesaled, and a living superposition cannot be pirated.**
 
 Within the Lean 4 kernel, two parameter-free theorems anchor this principle (collected as Conjuncts 3–4 of [@thm-ch31-seat-pythagorean-monogamy-fairness] below; monogamy in general is the literature result in [@rem-ch31-ckw-monogamy-literature]):
 
@@ -10,7 +10,7 @@ Within the Lean 4 kernel, two parameter-free theorems anchor this principle (col
 **More copies, each one shorter.** Copying an unknown state into $M$ copies leaves each cyan arrow only $\eta = (M+2)/(3M)$ long; magenta is what is lost, and the fidelity falls towards $2/3$ (the universal symmetric cloner, a literature result not formalized in this book). This machine treats every state alike, the poles included. The hollow rings at the poles mark something else: if one machine copies two states exactly, their inner product can only be $0$ or $1$ (Conjunct 3 of [@thm-ch31-seat-pythagorean-monogamy-fairness]), so an orthogonal pair such as $\lvert 0\rangle$, $\lvert 1\rangle$ can be copied exactly by a different machine built for that pair.
 :::
 
-2. **Maximally Mixed Marginal of a Pure Bell State** ([`bell_pure_state_has_maximally_mixed_marginal`](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal)): When two qubits bind into the rank-one maximally entangled Bell state `bellDensity`, tracing out the partner collapses the single-qubit marginal `traceEnvironment bellDensity` to $\frac{1}{2}I_2$ (which is strictly non-idempotent)—its local Bloch bias retreats completely to the origin, surrendering every drop of private purity to the shared relational plane!
+2. **Maximally Mixed Marginal of a Pure Bell State** ([`bell_pure_state_has_maximally_mixed_marginal`](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal)): When two qubits bind into the rank-one maximally entangled Bell state $\rho_{\mathrm{Bell}}$, tracing out the partner collapses the single-qubit marginal $\operatorname{Tr}_B(\rho_{\mathrm{Bell}})$ to $\frac{1}{2}I_2$ (which is strictly non-idempotent)—its local Bloch bias retreats completely to the origin, surrendering every drop of private purity to the shared relational plane!
 
 ::: {.viz src="quantum-fairness-ledger" preset="bell" height="500"}
 **A full bond.** The Bell state $\lvert\Phi^+\rangle_{AB}\otimes\lvert 0\rangle_C$: the magenta bond between $\mathbf{A}$ and $\mathbf{B}$ is full, the amber arrow of $\mathbf{A}$ shrinks to the centre, that is $\tfrac{1}{2}I_2$ (Conjunct 4 of [@thm-ch31-seat-pythagorean-monogamy-fairness]), and nothing is left for $\mathbf{C}$.
@@ -19,25 +19,20 @@ Within the Lean 4 kernel, two parameter-free theorems anchor this principle (col
 The formal theorem below unites the Born squared modulus, complementary centered-purity Pythagoras, no-cloning, and the Bell marginal collapse on a single Lean-verified foundation.
 
 ::: {.theorem #thm-ch31-seat-pythagorean-monogamy-fairness title="First Three Formal Pillars of Quantum Fairness: Born Squared Modulus, Complementary Pythagoras, No-Cloning, and Bell Marginal" lean="D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight D5/S3/Quantum/Tomography/ComplementaryContextProbabilityPythagoras.complementary_context_probability_pythagoras D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal"}
-Across the frozen finite-dimensional measurement, tomography, pure-state, and entanglement modules of `trureturing`, the following four structural fairness theorems hold simultaneously:
+In finite-dimensional quantum measurement, tomography, pure-state, and entanglement theory, the following four structural fairness theorems hold simultaneously:
 
-1. **Modulus-Square Law of Rank-One Born Pairing** ([`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight)): Let $n, \kappa$ be finite types (`[Fintype n] [DecidableEq n] [Fintype kappa]`), let $P : \kappa \to M_n(\mathbb{C})$ satisfy `IsRecordMeasurement P`, and let $\rho \in M_n(\mathbb{C})$ satisfy `rho.PosSemidef ∧ Matrix.trace rho = 1`. Whenever $P_k = \phi\phi^*$ (`Matrix.vecMulVec phi (star phi)`) and $\rho = \psi\psi^*$ (`Matrix.vecMulVec psi (star psi)`),
+1. **Modulus-Square Law of Rank-One Born Pairing** ([`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight)): Let $n, \kappa$ be finite index sets, let $P : \kappa \to M_n(\mathbb{C})$ be a record measurement family, and let $\rho \in M_n(\mathbb{C})$ be a positive semidefinite state with $\operatorname{Tr}(\rho) = 1$. Whenever $P_k = \phi\phi^*$ and $\rho = \psi\psi^*$, the record weight and unread posterior ensemble satisfy
 
    $$
    \begin{aligned}
-   &\operatorname{recordWeight}(P, \rho, k) \\
-   &\quad = \bigl(\|\phi^* \bullet_v \psi\|^2 : \mathbb{C}\bigr) \\
-   &{}\land\; \operatorname{recordWeight}(P, \rho, k) \\
-   &\quad = \operatorname{Tr}(\rho P_k) \\
-   &{}\land\; \operatorname{unreadState}(P, \rho) \\
-   &\quad = \sum_{j \in \kappa}\Bigl(\operatorname{recordWeight}(P, \rho, j) \\
-   &\qquad \bullet \operatorname{conditionalState}(P, \rho, j)\Bigr);
+   \operatorname{recordWeight}(P, \rho, k) &= \bigl(\|\phi^* \bullet_v \psi\|^2 : \mathbb{C}\bigr) = \operatorname{Tr}(\rho P_k), \\
+   \operatorname{unreadState}(P, \rho) &= \sum_{j \in \kappa}\operatorname{recordWeight}(P, \rho, j)\bullet \operatorname{conditionalState}(P, \rho, j);
    \end{aligned}
    $$
-2. **Complementary-Context Centered-Purity Pythagoras** ([`complementary_context_probability_pythagoras`](lean:D5/S3/Quantum/Tomography/ComplementaryContextProbabilityPythagoras.complementary_context_probability_pythagoras)): Let $d, L$ be finite types with $d$ nonempty, let $E$ be a complete real inner-product space, and let `visible` be a closed subspace of $E$. If the centered purity satisfies $\operatorname{Re}\operatorname{Tr}(\rho^2) - |d|^{-1} = \|\mathrm{state}\|^2$ and $\|\mathrm{visible.starProjection}(\mathrm{state})\|^2 = \sum_{l \in L}\sum_{j \in d}\bigl(\mathrm{probability}(l, j) - |d|^{-1}\bigr)^2$, then
+2. **Complementary-Context Centered-Purity Pythagoras** ([`complementary_context_probability_pythagoras`](lean:D5/S3/Quantum/Tomography/ComplementaryContextProbabilityPythagoras.complementary_context_probability_pythagoras)): Let $d, L$ be finite index sets with $d$ nonempty, let $E$ be a complete real inner-product space, and let $V \le E$ be a closed visible-context subspace. If the centered purity satisfies $\operatorname{Re}\operatorname{Tr}(\rho^2) - |d|^{-1} = \|\mathrm{state}\|^2$ and $\|P_V(\mathrm{state})\|^2 = \sum_{l \in L}\sum_{j \in d}\bigl(p(l, j) - |d|^{-1}\bigr)^2$, then
 
    $$
-   \operatorname{Re}\operatorname{Tr}(\rho^2) - |d|^{-1} \;=\; \sum_{l \in L}\sum_{j \in d}\bigl(\mathrm{probability}(l, j) - |d|^{-1}\bigr)^2 \;+\; \operatorname{residualMass}(\mathrm{visible}, \mathrm{state});
+   \operatorname{Re}\operatorname{Tr}(\rho^2) - |d|^{-1} \;=\; \sum_{l \in L}\sum_{j \in d}\bigl(p(l, j) - |d|^{-1}\bigr)^2 \;+\; \operatorname{residualMass}(V, \mathrm{state});
    $$
 
 3. **Inner-Product Idempotence Lock for Cloning Isometries** ([`no_cloning_inner_product_criterion`](lean:D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion)): Let $H$ be a complex inner-product space and $U : H \otimes_{\mathbb{C}} H \simeq_{\ell i} H \otimes_{\mathbb{C}} H$ a complex linear isometric isomorphism. If unit vectors $\|\psi\| = \|\phi\| = \|\mathrm{blank}\| = 1$ satisfy $U(\psi \otimes \mathrm{blank}) = \psi \otimes \psi$ and $U(\phi \otimes \mathrm{blank}) = \phi \otimes \phi$, then
@@ -46,15 +41,15 @@ Across the frozen finite-dimensional measurement, tomography, pure-state, and en
    \langle\phi, \psi\rangle_{\mathbb{C}} = \langle\phi, \psi\rangle_{\mathbb{C}}^2 \;\land\; \bigl(\phi = \psi \;\lor\; \langle\phi, \psi\rangle_{\mathbb{C}} = 0\bigr);
    $$
 
-4. **Maximally Mixed Marginal of the Pure Two-Qubit Bell State** ([`bell_pure_state_has_maximally_mixed_marginal`](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal)): The two-qubit Bell state vector satisfies $\mathrm{bellVector}^* \bullet_v \mathrm{bellVector} = 1$, and its density matrix $\mathrm{bellDensity}$ is positive semidefinite, trace-$1$, rank-$1$, and idempotent ($\mathrm{bellDensity}^2 = \mathrm{bellDensity}$), whereas its single-qubit partial trace collapses to the non-idempotent half-identity:
+4. **Maximally Mixed Marginal of the Pure Two-Qubit Bell State** ([`bell_pure_state_has_maximally_mixed_marginal`](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal)): The density matrix $\rho_{\mathrm{Bell}}$ of the normalized two-qubit Bell state is positive semidefinite, trace-$1$, rank-$1$, and idempotent ($\rho_{\mathrm{Bell}}^2 = \rho_{\mathrm{Bell}}$), whereas its single-qubit partial trace collapses to the non-idempotent half-identity:
 
    $$
-   \operatorname{traceEnvironment}(\mathrm{bellDensity}) = \tfrac{1}{2}I_2, \qquad \operatorname{traceEnvironment}(\mathrm{bellDensity})^2 \neq \operatorname{traceEnvironment}(\mathrm{bellDensity}).
+   \operatorname{Tr}_B(\rho_{\mathrm{Bell}}) = \tfrac{1}{2}I_2, \qquad \bigl(\operatorname{Tr}_B(\rho_{\mathrm{Bell}})\bigr)^2 \neq \operatorname{Tr}_B(\rho_{\mathrm{Bell}}).
    $$
 :::
 
 ::: proof
-Conjunct 1 combines `rank_one_pure_state_modulus_square_reduction` with `unread_eq_weighted_ensemble` (the reciprocity $\|\phi^* \bullet_v \psi\|^2 = \|\psi^* \bullet_v \phi\|^2$ is not part of Conjunct 1; it follows by hand from conjugate inversion of the dot product); Conjunct 2 applies `Submodule.norm_sq_eq_add_norm_sq_starProjection` across orthogonal projections in the complete real inner-product space $E$; Conjunct 3 uses isometric preservation of tensor inner products $\langle\phi, \psi\rangle\langle\mathrm{blank}, \mathrm{blank}\rangle = \langle\phi, \psi\rangle^2$ over the integral domain $\mathbb{C}$ via `eq_zero_or_one_of_sq_eq_self` and `inner_eq_one_iff_of_norm_eq_one`; Conjunct 4 evaluates the block partial trace of the $4\times 4$ projector and checks $(\frac{1}{2}I_2)^2 = \frac{1}{4}I_2 \neq \frac{1}{2}I_2$. The full proof is checked by the Lean kernel.
+Conjunct 1 combines rank-one outer-product trace reduction with the weighted posterior ensemble decomposition (reciprocity $\|\phi^* \bullet_v \psi\|^2 = \|\psi^* \bullet_v \phi\|^2$ follows directly by complex conjugation); Conjunct 2 substitutes the closed-subspace orthogonal decomposition in the complete real inner-product space $E$; Conjunct 3 uses isometric preservation of tensor inner products to force $\langle\phi, \psi\rangle = \langle\phi, \psi\rangle^2$, whose only solutions in $\mathbb{C}$ are $0$ and $1$, reducing unit-vector overlap $1$ to $\phi = \psi$; Conjunct 4 evaluates the block partial trace of the $4\times 4$ Bell projector and verifies $(\frac{1}{2}I_2)^2 = \frac{1}{4}I_2 \neq \frac{1}{2}I_2$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch31-cloning-lock"}
@@ -64,7 +59,7 @@ Conjunct 1 combines `rank_one_pure_state_modulus_square_reduction` with `unread_
 External quantum-information extensions to three-qubit and multipartite entanglement shares are recorded below:
 
 ::: {.remark #rem-ch31-ckw-monogamy-literature title="Three-Qubit CKW Entanglement Monogamy Inequality and Bell / W / GHZ Budget Audit (Literature Result, Not Formalized in This Book)"}
-**Literature result, not formalized in this book.** Quantitative monogamy bounds on shared bipartite entanglement belong to the external quantum-information literature and are not formalized in `trureturing@dev`:
+**Literature result, not formalized in this book.** Quantitative monogamy bounds on shared bipartite entanglement belong to the external quantum-information literature and are not formalized in this book:
 
 1. **Three-Qubit CKW Monogamy Inequality (V. Coffman, J. Kundu & W. K. Wootters, *Phys. Rev. A* **61**, 052306, 2000) and $n$-Qubit Generalization (T. J. Osborne & F. Verstraete, *Phys. Rev. Lett.* **96**, 220503, 2006)**: For any three-qubit state $\rho_{ABC}$ (pure or mixed), let $\tau(\mathbf{A}:\mathbf{B}) := C(\rho_{AB})^2$ and $\tau(\mathbf{A}:\mathbf{C}) := C(\rho_{AC})^2$ denote the squared Wootters concurrences (2-tangles), and write the reduced state $\rho_A = \operatorname{Tr}_{BC}(\rho_{ABC}) = \frac{1}{2}(I_2 + \mathbf{r}_A\cdot\boldsymbol{\sigma})$ with Bloch vector $\mathbf{r}_A \in \mathbb{R}^3$ ($\|\mathbf{r}_A\| \le 1$). All three marginals $\rho_{AB},\rho_{AC},\rho_A$ are actual partial traces of this same $\rho_{ABC}$.
 

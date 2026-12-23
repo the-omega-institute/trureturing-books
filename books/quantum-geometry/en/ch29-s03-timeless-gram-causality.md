@@ -1,6 +1,6 @@
 # 25.1 Order-Independence, the Timeless Web, and the Geometric Necessity of Causality {#sec-coda-timeless-causality}
 
-When the principle of Chapter 10 ("pairwise comparison is always consistent and order-independent") meets the four-tier Pythagorean escape of number and the prime–elliptic-curve cosine projection, a two-thousand-five-hundred-year knot in philosophy and physics—**the illusion of sequential time versus the necessity of causality**—is cut in a single stroke:
+Carrying forward the four-tier Pythagorean escape of number and arithmetic seams of [Chapter 23](ch23-diophantine-definability.md), when they meet Chapter 10's principle ("pairwise comparison is always consistent and order-independent"), a two-thousand-five-hundred-year knot in philosophy and physics—**the illusion of sequential time versus the necessity of causality**—is cut in a single stroke:
 
 > **Author's Epigraph**: *"The essence of order-independence is that sequential before-and-after time does not exist at all ... and that is precisely why causality is necessary."*
 
@@ -149,7 +149,7 @@ Cliques include the empty set and singletons. The vertex set may be empty, the g
 :::
 
 ::: proof
-Induct on the number of vertices. A nonempty chordal graph has a simplicial vertex $v$, whose remaining neighbors are pairwise adjacent. After deleting it, the induction hypothesis completes the remaining graph. Take real Gram factorizations of that completion and of the clique block formed by $v$ and its neighbors. The two neighbor families have equal Gram tables, so a contraction carries the local neighbor vectors to the old ones. Equality of neighbor norms makes its adjoint carry the old neighbors back to the local ones, ensuring that the contracted new vector has every prescribed overlap. A contraction can shorten its norm; one extra real coordinate orthogonal to the old space restores the prescribed squared norm. The resulting Gram matrix is the desired completion. Use the empty zero matrix for an empty vertex set; singular blocks require no inverse. The full proof is checked by the Lean kernel.
+Induct on the finite vertex count: a nonempty chordal graph has a simplicial vertex $v$; recursively complete the remaining graph, align the local and old neighbor vectors by a contraction from their equal Gram tables, and add one orthogonal real coordinate to restore $v$'s prescribed squared norm (singular blocks need no inverse). The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-ch29-rank-bounded-chordal-psd-completion title="Rank-bounded real PSD completion on chordal graphs" lean="D5/S3/QuadraticForms/RankBoundedChordalPsdCompletion.exists_posSemidef_completion_rank_le"}
@@ -163,7 +163,7 @@ Empty and singleton cliques, empty or disconnected graphs, and singular blocks a
 :::
 
 ::: proof
-Induct on the finite vertex count. Remove a simplicial vertex of the chordal graph and recursively complete the remainder in the same $\mathbb R^d$. The clique consisting of the removed vertex and its neighbours has a rank-controlled Gram factorization. Its local neighbour vectors and the old neighbour vectors have the same Gram table, so an ambient isometry carries the local family to the old one. Apply it to the root vector while leaving the old vectors fixed; all prescribed edge and diagonal inner products remain unchanged. The resulting Gram matrix is positive semidefinite, and its factor in $\mathbb R^d$ gives rank at most $d$. The empty case uses the zero matrix, and singular cases require no inverse. The full proof is checked by the Lean kernel.
+Induct on the finite vertex count: delete a simplicial vertex, recursively complete the remainder in the same $\mathbb R^d$, and apply an ambient isometry of $\mathbb R^d$ matching the equal neighbor Gram tables to insert the new vertex without raising the dimension or taking inverses. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.example #ex-ch29-swapped-probe-gram title="Which reading can complete two probes with interchanged projections?"}
@@ -248,9 +248,7 @@ if and only if $0\le t\le(\sqrt5-1)/2$.
 :::
 
 ::: proof
-The four-point matrix in the example already gives the upper bound. Write $q=h^{-1}gh$ and $m=K(q,g^2)$. Evaluate its quadratic form on $(x,-y,y,-x)$. The discriminant bound gives $(t-k)^2\le(1-t)(1-m)$, where $k=K(gh,hg)$. Positive semidefiniteness gives $t\le1$, and $m\ge0$. Setting $k=0$ yields $t^2+t\le1$.
-
-The ten symmetries of a regular pentagon realize the entire closed interval. Take $g$ to be the one-step rotation and $h$ a reflection. Order each coset of the rotation subgroup by rotation power. In each five-point block put one on the diagonal, $t$ between neighbors and zero elsewhere. Put zero between the blocks. Common left and right translations permute the cosets and preserve pentagon adjacency. The smallest eigenvalue of each block is $1-(1+\sqrt5)t/2$, so positive semidefiniteness holds at the upper endpoint as well. Both probe readings vanish, and $gh$ and $hg$ lie two steps apart on one pentagon, giving $k=0$. The full proof is checked by the Lean kernel.
+Necessity follows from the discriminant of the four-point matrix on $(x,-y,y,-x)$, giving $(t-k)^2\le(1-t)(1-m)$ and hence $t^2+t\le 1$ at $k=0$, $m\ge 0$. Sufficiency is realized on the full closed interval $[0,(\sqrt 5-1)/2]$ by the ten-element dihedral group of a regular pentagon, taking $1$ on diagonals, $t$ on adjacent rotations in each coset, and $0$ elsewhere (minimum block eigenvalue $1-(1+\sqrt 5)t/2\ge 0$). The full proof is checked by the Lean kernel.
 :::
 
 The pentagon realizes the readings for which the two orders are completely distinguishable. If we let the discrepancy $J=1-K(gh,hg)$ vary as well, must we change groups and probes to find all possible pairs of overlap $t=K(1,g)$ and discrepancy $J$? For $n>0$, picture two dials with $n$ positions each. One operation $a$ advances the left dial by a single step. Another operation $s$ interchanges the dials. For $n\ge2$, starting at zero, advancing and then interchanging leaves the step on a different dial from interchanging and then advancing.
@@ -268,7 +266,7 @@ If every entry of $K$ is rational, this same $L$ can be chosen with rational ent
 :::
 
 ::: proof
-Put $q=h^{-1}gh$ and write $P(i,j)=K(1,g^i q^j)$ at lattice site $(i,j)$. By left and right invariance the difference reading $P(i'-i,j'-j)$ is the original kernel entry between $g^i q^j$ and $g^{i'}q^{j'}$. Thus each finite table on the lattice is a Gram table. Average the tables before and after interchanging the axes, then put zero between elements of opposite interchange parity. The new table splits into two positive semidefinite blocks. Both $L(1,s)$ and $L(a,s)$ cross between them, while the reading between $(1,0)$ and $(0,1)$ retains $K(gh,hg)$. Averaging and filling with zeros preserve rational entries. The full proof is checked by the Lean kernel.
+Set $q=h^{-1}gh$ and $P(i,j)=K(1,g^i q^j)$ on the lattice, average $P$ with its axis-swapped copy, and put zero between elements of opposite interchange parity; this preserves positive semidefiniteness, rationality, and all target readings on $W_n$. The full proof is checked by the Lean kernel.
 :::
 
 For $n=6$, the rotation of the regular hexagon above satisfies $g^6=1$, so two six-position dials can also give $(t,J)=(3/4,3/4)$. Conversely, given a pair of dial readings, can we require the first source probe to return to its starting point for the first time after exactly $n$ steps?
@@ -282,7 +280,7 @@ Fix a natural number $n$ and real numbers $t,J$. For any fixed type universe of 
 :::
 
 ::: proof
-Condition 1 gives condition 3 by [@lem-ch29-coordinate-transfer]. Conversely, the unit step on the first dial has order exactly $n$ in $W_n$. The dials themselves therefore witness condition 2, transported along a group isomorphism into the chosen type universe if needed. Condition 2 implies condition 1. For $n=1$ the first step is the identity, leaving only $(1,0)$. For $n=0$ every $g$ satisfies $g^0=1$, so the two integer axes suffice to reproduce a pair of readings from any source group. The full proof is checked by the Lean kernel.
+Condition 1 implies 3 by [@lem-ch29-coordinate-transfer]; condition 3 implies 2 because the unit step on the first dial has exact order $n$ in $W_n$ (transported into the target universe if needed); condition 2 implies 1 directly. The full proof is checked by the Lean kernel.
 :::
 
 On the two dials, start at $(0,0)$, advance the left dial by one step, then turn the right dial back by one step, and repeat. Relative to the starting point, the first site $(1,0)$ reads $t$ and the second site $(1,-1)$ reads $1-J$. These two readings can therefore occupy consecutive positions of a single sequence.
@@ -292,7 +290,7 @@ Take a kernel $K$ as above on a group in any type universe, probes $g,h$, and a 
 :::
 
 ::: proof
-At times $2k$ and $2k+1$ the path visits $(k,-k)$ and $(k+1,-k)$. The displacement between two sites agrees with that of a path of the same length starting at zero, up to interchange of the dials and simultaneous sign reversal. Both operations preserve the dial kernel, so each difference table is a Gram table. Extending by zero on reflections gives two diagonal Gram blocks and zero between them. Switching the order of the probes gives a relative rotation of two steps up to sign, hence the reading $F(2)$. All entries come from the dial kernel or are zero. The full proof is checked by the Lean kernel.
+Restricting the dial kernel to the alternating path $(0,0),(1,0),(1,-1),\dots$ yields a positive-definite even profile $F$ via dial-swap and sign-reversal invariance; extending $F$ by zero on reflections produces the dihedral kernel $L$ while preserving rationality. The full proof is checked by the Lean kernel.
 :::
 
 For $n>0$ the dihedral carrier has $4n$ elements. Its unit rotation has order $2n$. For $n=0$ the hypothesis $g^0=1$ holds for every source probe, and the two readings lie on the integer line.
@@ -302,7 +300,7 @@ Fix any type universe for the source groups, and let $t,J$ be real. Some group i
 :::
 
 ::: proof
-Apply [@thm-ch29-order-dihedral-transfer] with $n=0$ to obtain the profile. Conversely, putting a given profile on the translations of the integer line and zero on its reflections gives a kernel on the infinite dihedral group. A copy of that group in the chosen type universe carries the same kernel and the same two readings. The full proof is checked by the Lean kernel.
+Taking $n=0$ in [@thm-ch29-order-dihedral-transfer] gives necessity; conversely, placing $F$ on integer translations and zero on reflections yields the required kernel on the infinite dihedral group. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.remark #rem-ch29-local-windows-common-history title="Local memory windows and a common history: a conditional model and its literature boundary"}
@@ -346,7 +344,7 @@ $$
 
 at every point. Such a pair would give a continuous $w=p_0+ip_1$ with $|w|=1$ and $w^2=z$, exactly the global section excluded by [@thm-circle-double-cover-history-lift]. The literal norm-one carrier here and the metric unit-sphere carrier of that theorem are homeomorphic by the identity on complex values.
 
-For each individual $z$, a square root exists, so a one-row Gram factor exists pointwise. With two rows, the continuous choice $P(z)=A(z)$ satisfies $P(z)^TP(z)=A(z)$. Thus constant rank and pointwise existence alone do not provide a continuous one-row choice; the example does not obstruct larger ambient dimensions. It supplies no probability law, dynamics, physical realization or claim about all parameter spaces. Classical context: Hatcher, [*Algebraic Topology*, Chapter 1](https://pi.math.cornell.edu/~hatcher/AT/ATch1.pdf), printed pp. 56 and 61, and [*Vector Bundles & K-Theory*, version 2.2](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf), printed pp. 7–8. The matrix correspondence and its boundaries are detailed in the owning [Blueprint application](https://github.com/the-omega-institute/trureturing/pull/30885).
+For each individual $z$, a square root exists, so a one-row Gram factor exists pointwise. With two rows, the continuous choice $P(z)=A(z)$ satisfies $P(z)^TP(z)=A(z)$. Thus constant rank and pointwise existence alone do not provide a continuous one-row choice; the example does not obstruct larger ambient dimensions. It supplies no probability law, dynamics, physical realization or claim about all parameter spaces. Classical context: Hatcher, [*Algebraic Topology*, Chapter 1](https://pi.math.cornell.edu/~hatcher/AT/ATch1.pdf), printed pp. 56 and 61, and [*Vector Bundles & K-Theory*, version 2.2](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf), printed pp. 7–8.
 :::
 
 ::: {.remark #rem-ch29-planar-cycle-compatibility title="A joint angle condition for planar cycle data"}
@@ -360,7 +358,7 @@ One common signing must close the entire cycle. Individually admissible edge ove
 
 To see both directions, identify the real plane isometrically with $\mathbb C$ and represent each unit vector by $z_i$ on the unit circle. The quotient $q_i=z_{i+1}/z_i$ has real part $a_i$, so its argument is $\varepsilon_i\arccos(a_i)$ for one of the two signs, including the real-axis endpoints. The quotient product telescopes to one, and the circle exponential has period $2\pi$, giving the integer winding condition. Conversely, use the prefix products of $\exp(i\varepsilon_i\theta_i)$ as vertex points. The total product is one, so the final edge wraps back to the initial point; cosine evenness gives each prescribed overlap.
 
-This is a written application of the existing circle, inner-product and finite-product APIs, without a separate retained Lean statement or new verification badge for the cycle variant. The full criterion and derivation are in the [source completion Blueprint application](https://github.com/the-omega-institute/trureturing/pull/30905). Classical sources are Eisenberg-Nagy–Laurent–Varvitsiotis, [arXiv:1203.6602v2](https://arxiv.org/abs/1203.6602v2), Definition 1.1 and Lemma 2.1, and Laurent–Varvitsiotis, [arXiv:1112.5960v1](https://arxiv.org/abs/1112.5960v1), Lemma 7; the latter locator refers specifically to v1. No uniqueness, dynamics, probability law or physical realization is asserted here; a separate three-dimensional completion criterion is given in [@thm-ch29-cycle-rank-three-completion].
+This is a written application of the existing circle, inner-product and finite-product APIs, without a separate retained Lean statement or new verification badge for the cycle variant. Classical sources are Eisenberg-Nagy–Laurent–Varvitsiotis, [arXiv:1203.6602v2](https://arxiv.org/abs/1203.6602v2), Definition 1.1 and Lemma 2.1, and Laurent–Varvitsiotis, [arXiv:1112.5960v1](https://arxiv.org/abs/1112.5960v1), Lemma 7; the latter locator refers specifically to v1. No uniqueness, dynamics, probability law or physical realization is asserted here; a separate three-dimensional completion criterion is given in [@thm-ch29-cycle-rank-three-completion].
 :::
 
 The planar criterion assigns one of two directions to each edge angle and asks for one common signing that closes the cycle. What changes when the unit vectors may leave a common plane? An individual bound $a_i\in[-1,1]$ still says only that this pair of vectors can exist. The question is whether **all** the edges can close in the **same real three-dimensional space**. The answer replaces the planar signed-angle equation by inequalities for every odd subset of edges.
@@ -388,73 +386,7 @@ Here $I\setminus F$ is the complement within the whole of $\operatorname{Fin}n$,
 :::
 
 ::: proof
-We explain the proof through angle constraints, closed chains of unit vectors in one three-dimensional space, and Gram matrices. Let $\vartheta$ be a finite list of angles in $[0,\pi]$. For a subset $F$ of its indices define
-
-$$
-C_{\vartheta}(F)
-=\sum_{i\in F}(\pi-\vartheta_i)
- +\sum_{i\notin F}\vartheta_i,
-$$
-
-where the second sum runs over all remaining indices of that list. Expanding the expression shows that the odd-subset inequality is exactly $C_{\vartheta}(F)\ge\pi$. Every summand is nonnegative. Two different subsets $F,G$ differ at some index, which contributes $(\pi-\vartheta_i)+\vartheta_i=\pi$ to their combined cost. Thus
-
-$$
-C_{\vartheta}(F)+C_{\vartheta}(G)\ge\pi\qquad(F\ne G).
-$$
-
-**Eliminate two consecutive edges simultaneously.** Write the angle list as $(\alpha,\beta,\vartheta)$, with $R$ the index set of $\vartheta$. We want to replace the first two edges by one edge of angle $\gamma$. The local triangle requires
-
-$$
-0\le\gamma\le\pi,\qquad
-|\alpha-\beta|\le\gamma
-\le\min(\alpha+\beta,\,2\pi-\alpha-\beta).
-$$
-
-This interval alone is insufficient: the same $\gamma$ must satisfy every odd-subset inequality for the shorter list $(\gamma,\vartheta)$. An odd subset that omits the new edge leaves an odd-cardinality $S\subseteq R$ and requires $\gamma\ge\pi-C_{\vartheta}(S)$. A subset that contains the new edge leaves an even-cardinality $S$ and requires $\gamma\le C_{\vartheta}(S)$.
-
-Take the finite maximum
-
-$$
-\begin{aligned}
-M&=\max\Bigl(\{0\}\cup
- \{\pi-C_{\vartheta}(S):S\subseteq R,\ |S|\text{ is odd}\}\Bigr),\\
-\gamma&=\max(|\alpha-\beta|,M).
-\end{aligned}
-$$
-
-Including $0$ makes the maximum defined even when there is no odd subset. For odd $S$, the original constraints obtained by including neither or both of the first two edges give
-
-$$
-\pi-C_{\vartheta}(S)
-\le\min(\alpha+\beta,\,2\pi-\alpha-\beta).
-$$
-
-For even $S$, including just one of those edges in turn gives $|\alpha-\beta|\le C_{\vartheta}(S)$. For odd $T$ and even $S$, the bound on the combined costs of different subsets gives $\pi-C_{\vartheta}(T)\le C_{\vartheta}(S)$. Consequently this **one** $\gamma$ satisfies all the lower and upper bounds simultaneously. The angle ranges and nonnegative costs also give $0\le\gamma\le\pi$. This transfers the global constraints to a shorter cycle; it does not choose separate, potentially incompatible intermediate angles for individual edges.
-
-**Insert a unit vector in three dimensions.** The triangle interval above is equivalent to requiring that each of $\alpha,\beta,\gamma\in[0,\pi]$ be at most the sum of the other two, with total at most $2\pi$. First take
-
-$$
-\begin{aligned}
-x&=(1,0,0),\\
-y&=(\cos\gamma,\sin\gamma,0),\\
-z(t)&=(\cos\alpha,\sin\alpha\cos t,\sin\alpha\sin t).
-\end{aligned}
-$$
-
-All three vectors have unit norm, and
-
-$$
-\langle y,z(t)\rangle
-=\cos\alpha\cos\gamma+\sin\alpha\sin\gamma\cos t.
-$$
-
-The triangle conditions place $\cos\beta$ between the values at $t=\pi$ and $t=0$, namely $\cos(\alpha+\gamma)$ and $\cos(\alpha-\gamma)$. When $\alpha+\gamma>\pi$, use $\cos(\alpha+\gamma)=\cos(2\pi-\alpha-\gamma)$ and the perimeter bound. Continuity and the intermediate value theorem supply the required $t$. There is no division by $\sin\alpha\sin\gamma$, so vanishing coefficients, coincident endpoints and antipodal endpoints remain covered.
-
-If the shorter chain already has endpoints $x',y'$, their unit norms and inner product $\cos\gamma$ give the same two-vector Gram table as $x,y$. The map sending $x,y$ to $x',y'$ first preserves inner products on their spans, then extends to an ambient isometry of $\mathbb R^3$ by choosing orthonormal bases in the orthogonal complements. This remains valid for linearly dependent endpoints. Apply the isometry to the new vector $z(t)$ and insert it between the old endpoints; every other vector in the old chain stays fixed.
-
-**Closed-chain induction and both directions.** Represent $m$ edges by $m+1$ unit vectors with equal first and last vectors, always in the same $\mathbb R^3$. The induction uses zero and one edge as base cases. For zero edges choose one unit vector. For one edge the only odd subset forces its angle to be zero, so repeat the same vector. For a longer list, simultaneous elimination supplies a shorter list. Construct its closed chain by induction, then insert the removed middle vector using the triangle construction. Equality of the endpoints survives, so the last cyclic edge also has its prescribed inner product. The resulting Gram matrix is $B=X^TX$, where $X$ has three rows. It is positive semidefinite, has diagonal one and all prescribed cyclic entries, and has real rank at most three.
-
-Conversely, factor a matrix $B$ from the first condition into real Gram vectors in the same $\mathbb R^3$, using its PSD property and rank bound. Diagonal one gives unit norms; each edge angle is precisely $\arccos(a_i)$. Remove the middle vector of three consecutive vectors and let $\gamma$ be the angle between the two outer ones. The angle triangle inequality gives the difference lower bound and $\gamma\le\alpha+\beta$. Applying it again after negating the middle vector gives $\gamma\le2\pi-\alpha-\beta$. Induction gives cost at least $\pi$ for every odd subset of the shorter chain. To restore the two edges, classify an original odd subset by whether it contains neither, one, or both of them. The corresponding costs are $\alpha+\beta+C_{\vartheta}(S)$, either $\pi-\alpha+\beta+C_{\vartheta}(S)$ or $\pi+\alpha-\beta+C_{\vartheta}(S)$, and $2\pi-\alpha-\beta+C_{\vartheta}(S)$. The shorter-chain bounds and triangle interval make each at least $\pi$. This recovers **every** original odd-subset condition. The full proof is checked by the Lean kernel.
+Define the nonnegative subset cost $C_\vartheta(F)=\sum_{i\in F}(\pi-\vartheta_i)+\sum_{i\notin F}\vartheta_i$; then the odd-subset inequalities read $C_\vartheta(F)\ge\pi$, and distinct subsets satisfy $C_\vartheta(F)+C_\vartheta(G)\ge\pi$. For **sufficiency**, induct on cycle length: eliminate two consecutive edges $(\alpha,\beta)$ into a single angle $\gamma=\max\bigl(|\alpha-\beta|,\;\max_{S\text{ odd}}(\pi-C_\vartheta(S))\bigr)$, which simultaneously sits inside the spherical triangle interval $[|\alpha-\beta|,\min(\alpha+\beta,2\pi-\alpha-\beta)]$ and preserves all odd-subset bounds on the shorter cycle; recursively build a closed unit-vector chain in $\mathbb R^3$, reinsert the middle vector via the intermediate value theorem and an ambient isometry (without dividing by $\sin\alpha\sin\gamma$, so degenerate endpoints remain covered), and take its Gram matrix of rank at most three. For **necessity**, factor $B$ into unit vectors in $\mathbb R^3$, delete a middle vector inductively, and classify each odd subset by whether it contains zero, one, or both deleted edges using the angle triangle inequalities. The full proof is checked by the Lean kernel.
 :::
 
 The classical source is E.-Nagy–Laurent–Varvitsiotis, [arXiv:1203.6602v2](https://arxiv.org/abs/1203.6602v2), Corollary 2.1, equation (5), and the subsequent discussion of the rank-three bound. Multiplying that paper's normalized angles by $\pi$ gives the inequalities here. See also Laurent–Varvitsiotis, [arXiv:1112.5960v1](https://arxiv.org/abs/1112.5960v1), Lemma 3. This is established mathematics.
@@ -527,24 +459,7 @@ The last two statements hold for every ordered triple $a,b,c\in V$, including re
 :::
 
 ::: proof
-Attach two signs to each vertex, giving $V\times\{0,1\}$. Traversing an original edge costs $\theta_{ab}$ when its endpoint signs agree and $\pi-\theta_{ab}$ when they differ. Every edge cost is nonnegative. On a simple cycle with an odd number of sign changes, the assertion that total cost is at least $\pi$ is exactly the corresponding odd-subset inequality.
-
-The same lower bound holds for every walk whose projection is closed but whose endpoint signs differ. At a repeated projected vertex, different signs isolate a shorter walk of this kind; equal signs allow removal of a closed segment with nonnegative cost. Induction on length reduces the assertion to simple cycles and two-edge backtracks. An opposite-sign backtrack costs $\theta_{ab}+(\pi-\theta_{ab})=\pi$.
-
-Now insert a missing pair $u,v$. Write $W(p)$ for a signed walk’s total cost and choose
-
-$$
-x=\sup\left(
-\{0\}\cup
-\{\pi-W(q):q:(u,0)\leadsto(v,1)\}
-\right).
-$$
-
-The set ranges over all such walks in the current graph. Nonnegative costs give $0\le x\le\pi$. Every opposite-sign walk $q$ satisfies $\pi-x\le W(q)$. For every same-sign walk $p:(u,0)\leadsto(v,0)$, append the reverse of the sign-flipped $q$. The opposite-sign closed-walk bound gives $x\le W(p)$. Thus this single $x$ satisfies all path lower and upper bounds simultaneously.
-
-On the four signed endpoint states, define a common boundary distance: at the same vertex it is $0$ or $\pi$, and at different vertices it is $x$ or $\pi-x$, according as the signs agree or differ. These distances satisfy the triangle inequality. Split walks at their new edges and apply that triangle inequality to preserve boundary-distance lower bounds. Splitting at the first new edge and appending the sign-flipped original prefix then preserves the $\pi$ lower bound for every opposite-sign closed walk.
-
-There are only finitely many simple graphs on the finite carrier. Choose a maximal supergraph preserving these properties. If an edge were missing, the insertion above would enlarge it, so it must be complete. Its common table is $\Gamma$. Three-edge opposite-sign closed walks in the complete graph give the angle triangle inequalities and perimeter bound; diagonal and interval bounds handle repeated vertices. The full proof is checked by the Lean kernel.
+On the doubled signed graph $V\times\{0,1\}$ with edge costs $\theta_{ab}$ (same sign) and $\pi-\theta_{ab}$ (opposite sign), the cycle inequalities equate to requiring every opposite-sign closed walk to have cost at least $\pi$. Any missing pair $\{u,v\}$ can be inserted with angle $x=\sup\bigl(\{0\}\cup\{\pi-W(q):q:(u,0)\leadsto(v,1)\}\bigr)$ while preserving this $\pi$ lower bound; taking a maximal supergraph on finite $V$ (necessarily complete) yields $\Gamma$, whose three-edge opposite-sign closed walks give the triangle and $2\pi$-perimeter bounds. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-ch29-partial-two-tree-rank-three-completion title="Rank-at-most-three completion under the partial-two-tree hypothesis" lean="D5/S3/QuadraticForms/PartialTwoTreePsdCompletion.partial_two_tree_rank_three_iff"}
@@ -582,25 +497,7 @@ Nonedge entries of $A$ need not belong to $[-1,1]$ and need not be preserved by 
 :::
 
 ::: proof
-For necessity, restrict $B$ to any simple cycle $c:I_m\to V$. The principal submatrix remains positive semidefinite, its rank cannot increase, and its diagonal and cyclic edge entries are preserved. The preceding cycle criterion supplies every odd-subset inequality for that cycle.
-
-For sufficiency, apply the common-angle-table lemma to $\theta=\arccos A$ and set
-
-$$
-T_{ij}=\cos\Gamma_{ij}.
-$$
-
-Every $H$-clique has at most three vertices. For three angles, the triangle inequalities and perimeter bound are exactly the three singleton odd-subset conditions and the full-set condition in the three-cycle criterion. The corresponding cosine block is therefore positive semidefinite. The formal proof embeds each nonempty clique into three slots and uses a left inverse to enumerate its vertices; slots may repeat for one- or two-vertex cliques, after which the matrix is restricted back to the clique. The empty clique uses the empty matrix. Each clique block has rank at most its cardinality, hence at most three.
-
-All these blocks come from **the same $T$**, so their shared entries already agree. Apply the rank-bounded chordal completion theorem with $d=3$. It supplies a global positive-semidefinite matrix $B$, of rank at most three, preserving the diagonal and all $H$-edge entries. Finally,
-
-$$
-\cos\Gamma_{ii}=1,\qquad
-\cos\Gamma_{ij}=\cos(\arccos A_{ij})=A_{ij}
-\quad(\{i,j\}\in E(G)),
-$$
-
-which gives the required completion. The full proof is checked by the Lean kernel.
+For **necessity**, restricting $B$ to any simple cycle yields its odd-subset inequalities via [@thm-ch29-cycle-rank-three-completion]. For **sufficiency**, build the common angle table $\Gamma$ from [@lem-ch29-joint-angle-table] and set $T_{ij}=\cos\Gamma_{ij}$; every $H$-clique has at most three vertices, so the triangle and perimeter bounds make each clique block PSD of rank at most $3$ with shared entries already agreeing, and [@thm-ch29-rank-bounded-chordal-psd-completion] with $d=3$ assembles the global rank-$\le 3$ PSD completion $B$ preserving all $G$-edges. The full proof is checked by the Lean kernel.
 :::
 
 The common table resolves agreement of fill values. Separate local clique realizations may assign different inner products to the same unspecified vertex pair, so those witnesses cannot directly supply the input to chordal assembly. Once common entries agree, the preceding rank-bounded assembly theorem aligns equal-Gram families by ambient isometries and assembles them in the same real three-dimensional space.
@@ -653,7 +550,7 @@ Across arithmetic quadratic lattices and inner-product spaces, discrete seam nor
 :::
 
 ::: proof
-Part 1 expands $(2a + b)^2 - 5b^2 = 4a^2 + 4ab + b^2 - 5b^2 = 4(a^2 + ab - b^2) = 4\,\operatorname{norm}(g)$ directly in ring arithmetic. Part 2 applies the Cauchy–Schwarz equality characterization for unit vectors (`inner_eq_one_iff_of_norm_eq_one`) to obtain $\langle \operatorname{record}(i), \operatorname{record}(j)\rangle_{\mathbb{K}} = 1 \iff \operatorname{record}(i) = \operatorname{record}(j)$ and lifts reflexivity, symmetry, and transitivity of equality to prove `Equivalence`. The full proof is checked by the Lean kernel.
+Part 1 expands $(2a+b)^2-5b^2 = 4(a^2+ab-b^2) = 4\,\operatorname{norm}(g)$; Part 2 uses the unit-vector Cauchy–Schwarz equality criterion to characterize $\langle\operatorname{record}(i),\operatorname{record}(j)\rangle_{\mathbb K}=1 \iff \operatorname{record}(i)=\operatorname{record}(j)$ and lifts equality to an equivalence relation. The full proof is checked by the Lean kernel.
 :::
 
 ---

@@ -664,7 +664,7 @@ Use integer division to round the real and imaginary parts of each upper-triangu
 
 Apply Bareiss elimination over the Gaussian integers to $R-2mI$. Its successive pivots are the leading principal minors. Each step checks that the pivot is positive real and that the divisions are exact. All $2397$ leading principal minors for $2\le\ell\le48$ are positive. Sylvester's criterion and diagonal congruence put the largest eigenvalue in each of those spins strictly below $\lambda_1$. The sharp constant for the two comparisons is therefore $125/(42\sqrt3)$ at every bandwidth $1\le L\le48$, with equality in spin one.
 
-Run `python3 books/omega-unification/replay/native-comparison-spin-certificate.py` from the repository root to replay each spin block.
+Run `python3 experiments/ch39-omega-research/replay/native-comparison-spin-certificate.py` from the experiment repository root to replay each spin block.
 
 ## The deterministic partition for equal-weight calibration {#ou-s3-native-deterministic-calibration-proof}
 
@@ -791,7 +791,7 @@ For the fixed rounded pair, the same scalar triple product for the skew-axis vec
 
 Bandwidth two supplies both highest spins and bandwidth three supplies spin six, which is below the range of the graph argument. For $L=2,3$, use all degree-$2L$ monomials in the four unit quaternion coordinates as inputs and form their pairwise $Q$ products. Evaluation and elimination over $\mathbb F_{1009}$ give ranks $165$ and $455$, respectively, the full dimensions $\binom{4L+3}{3}$ of the degree-$4L$ homogeneous spaces. The rational rotations have denominators that are powers of five. For the rounded rotations, use each projective quaternion $q$ over the coefficient field. The degree-$2L$ action substitutes the unnormalized quaternion and divides by $(q\cdot q)^L$. Both squared norms reduce to $875$ modulo $1009$, so this division commutes with specialization. Each pair attains the stated ranks in the prime field, hence also over its characteristic-zero field. The evaluation points are taken from $\mathbb F_{1009}^4$. Over the reals, radial homogeneity makes restriction to the unit sphere injective, with resulting space $V_{2L}$. The equivalent coordinates given by $SU(2)$ matrix entries give its complexification. In the calculation, coordinate $j$ of evaluation point $i$ is the SHA-256 digest of the ASCII string `L:i:j` interpreted as a big-endian integer modulo $1009$. The indices start at zero, with $\binom{4L+3}{3}$ evaluation points.
 
-Run `python3 books/omega-unification/replay/native-summed-moment-rank.py` from the repository root to recover the two finite-bandwidth ranks.
+Run `python3 experiments/ch39-omega-research/replay/native-summed-moment-rank.py` from the experiment repository root to recover the two finite-bandwidth ranks.
 
 - <a id="ou-s3-native-common-conjugacy"></a>[Recovering the Common Conjugacy Class from Traces](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-common-conjugacy)
 - <a id="ou-s3-native-full-angle-registration"></a>[Optimal Common Registration Near a Half-Turn](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-full-angle-registration)
@@ -899,7 +899,7 @@ Polarize $E_F$. The tensor square of the standard representation splits into a s
 
 The adjoint of the spin-two right map sends a symmetric traceless matrix $Y$ to the symmetric matrix $B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$. If the sum vanishes, both summands have range in the shared line $\mathbb R\nu$ of the two planes perpendicular to the axes and equal $\pm t\nu\nu^{\mathsf T}$. On the plane perpendicular to its axis, $B_r$ is invertible and $\nu^{\mathsf T}B_r^{-1}\nu=1/2$. Evaluating $\nu^{\mathsf T}Y\nu$ using both planes gives $t/4=-t/4$. The quadratic form of $Y$ therefore vanishes on both planes and is a multiple of $(u\cdot x)(v\cdot x)$. For the unrounded rational pair, the unit axes satisfy $u\cdot v=662/1187$. For the fixed rounded pair, the two relative skew-axis vectors reduce to $(599,215,304)$ and $(201,428,598)$ modulo $1009$ under the specialization $\sqrt3\mapsto149$, $\sqrt{14}\mapsto425$, $\sqrt{1+s^2}\mapsto229$. The denominators in the fillet and geodesic formulas are invertible at this specialization. The dot product reduces to $701$, so the rounded axes also have nonzero dot product. In either case the trace of the quadratic form forces the multiple to vanish. All twenty-five spin-two moments are visible. Together with the constant and the six spin-one moments, they give thirty-two visible dimensions, leaving three first moments in the right direction $\nu$.
 
-Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` from the repository root to reconstruct the rounded axes.
+Run `python3 experiments/ch39-omega-research/replay/native-rounded-axis-certificate.py` from the experiment repository root to reconstruct the rounded axes.
 
 ### Independent highest-weight replay and moment stability {#ou-s3-native-top-weight-exactness}
 

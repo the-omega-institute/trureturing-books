@@ -145,7 +145,7 @@ While the stack is nonempty:
 Compare the number of accepted intervals and their largest depth with the row.
 ~~~
 
-Here $I^2$ is one interval multiplication. The two children of every failed interval cover that interval including its midpoint. The verified 1174 accepted intervals thus cover all six bands. For each parameter in a band, the accepted depth and strict cone work for all three tiles. From the repository root, run `python3 books/quantum-geometry/replay/dimer-gap-certificate.py` to reproduce all six rows and the near-uniform estimates below.
+Here $I^2$ is one interval multiplication. The two children of every failed interval cover that interval including its midpoint. The verified 1174 accepted intervals thus cover all six bands. For each parameter in a band, the accepted depth and strict cone work for all three tiles. From the experiment repository root, run `python3 experiments/quantum-geometry/replay/dimer-gap-certificate.py` to reproduce all six rows and the near-uniform estimates below.
 
 **Analytic estimate up to $\rho=1$.** Let $\varepsilon=-\log\rho$ and $d=c/s$. A letter of weight $\omega=2,1,0$ for $A,B,C$, respectively, has $t=e^{-\varepsilon\omega}$. In the $F$ coordinates the unsigned, determinant-one step factors exactly as $R_\theta\exp(\varepsilon\omega K)$, where $R_\phi$ is counterclockwise rotation by $\phi$ and
 

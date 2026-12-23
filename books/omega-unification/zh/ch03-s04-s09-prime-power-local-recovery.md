@@ -584,47 +584,9 @@ $$
 
 `CERT` 取 $T=4096$，$t_1,t_2\in[0.999,1.001]$，$m_2,m_3\le0.001$，并假设校准报告为 $r_2=81/256$。截尾误差分别小于 $4\times10^{-6}$ 和 $3.1\times10^{-6}$，两窗总误差都可用 $0.001004$。由 $R(0.4994)>r_2+0.001004$ 和 $R(0.5006)<r_2-0.001004$ 夹住反演，再用 $999/1001$ 和 $1001/999$ 包住时长比。留出报告的保守外包为 $[0.31270,0.32012]$。此检验同时使用共用增益、指定的右支、固定原点与共同响应、独立时长记录、保留带符号谱系数的完整截断制备及经核验的仪器误差界。区间外的报告与这些条件的合取不相容。区间内的报告也容许两条路线具有不同增益。路线计时偏差与特定素数通道的系统偏移可给出相同的一对读数。 [零点计数原始界，推论 1.2](https://arxiv.org/abs/2107.06506v1)
 
-下面的有理数复算用 $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$，$z=(x-1)/(x+1)$。取前 $20$ 项，用几何级数控制余项。最后一项检验固定两路时长为 $1$ 但分别设 $g_1=1/20$、$g_2=3/40$ 的算例。同样的路线与时长可给出理想校准值 $81/256$，而留出值为 $2401/65536$，在整个误差预算下仍落在接受区间之外。
+有理数复算用 $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$，$z=(x-1)/(x+1)$。取前 $20$ 项，用几何级数控制余项。最后一项检验固定两路时长为 $1$ 但分别设 $g_1=1/20$、$g_2=3/40$ 的算例。同样的路线与时长可给出理想校准值 $81/256$，而留出值为 $2401/65536$，在整个误差预算下仍落在接受区间之外。
 
-```python
-from fractions import Fraction as Q
-
-def log_bounds(x):
-    z = (x - 1) / (x + 1)
-    lower = 2 * sum(z**(2*j + 1) / (2*j + 1) for j in range(20))
-    return lower, lower + 2*z**41 / (41*(1 - z*z))
-
-def response(u):
-    return (1 - u*u)**4
-
-h, T = Q(1, 10), 4096
-log2_lo, log2_hi = log_bounds(Q(2))
-log3_lo, _ = log_bounds(Q(3))
-assert log2_lo > h and 12*log2_hi < Q(42, 5)
-assert min(log_bounds(Q(3, 2))[0], log_bounds(Q(4, 3))[0]) > 2*h
-
-variation = 2*(144 + 384 + 2*Q(1152, 7)) + 768
-assert variation == Q(17376, 7)
-for p, lower, amplitude, limit in (
-    (2, log2_lo, Q(49, 100), Q(4, 10**6)),
-    (3, log3_lo, Q(63, 100), Q(31, 10**7)),
-):
-    assert lower**2 > p*amplitude**2
-    tail = 10*variation*(Q(42, 20) + Q(1, 16)) / (amplitude*h**4*T**4)
-    assert tail < limit
-
-r, e = Q(81, 256), Q(1004, 10**6)
-lo, hi = Q(4994, 10000), Q(5006, 10000)
-assert 0 < r - e < r + e < 1
-assert response(lo) > r + e and response(hi) < r - e
-v_min, v_max = lo*Q(999, 1001), hi*Q(1001, 999)
-assert 0 < v_min < v_max < 1
-left, right = response(v_max) - e, response(v_min) + e
-assert Q(31270, 10**5) < left <= right < Q(32012, 10**5)
-assert response(Q(1, 2)) == r and response(Q(3, 4)) == Q(2401, 65536)
-assert response(Q(3, 4)) + e < Q(31270, 10**5)
-assert response(Q(0)) == 1 and response(Q(1)) == 0
-```
+[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/prime-power-local-recovery.py)
 
 独立装置是否通过这项检验仍是实测问题。这里的区间来自实际素数幂的算术响应与给定误差预算，算例的校准值是预设输入。取得两路的外部时长、素数 $2$ 的校准报告和素数 $3$ 的留出报告，才有装置的检验结果。
 

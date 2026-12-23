@@ -247,3 +247,741 @@ At depth six only leaves with three readings per block can have a probability di
 `NUM` Sample the 380 heights with $500<\gamma\le1000$ uniformly. For the delay, mix the uniform laws on the second and third roots of unity with equal weights. Then $M_1=0$ and $M_3(p)=\sum_\gamma p^{6i\gamma}/760$. At $p=2647$ the optimal six-exposure total variation is about $0.00013819046$. This measures the distance between the two probability laws of a single record. [Finite-window calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353692840)
 
 If the two blocks independently redraw uniform mountings, their record laws agree at every finite depth because the averaging keeps only order zero in each block. With a common mounting and an unknown adjacent-height coupling, the paired Fourier coefficient depends on the coupling and the lower orders can disappear. [The 162-exposure threshold under adjacent-height coupling](appendix-g-waist-spin-calibration.md#ou-waist-adjacent-clock-depth)
+
+## A fixed native gate separates exact terminal-equivalent routes {#ou-native-qian-physical-right-guard}
+
+The 64-gate alphabet itself contains a candidate continuation whose physical right-join predicate separates the exact one-join and two-join routes with matched terminal data. The candidate is Qian, address $30030$. Its normal action is conjugation by $s=(1+i+j+k)/2$. For arbitrarily small positive rational $\varepsilon$, one can fix a rational unit normal $Q_\varepsilon$ for both endpoints. The candidate continuation is the actual short induced geodesic between the inverse Gauss images of $Q_\varepsilon$ and $sQ_\varepsilon\bar s$. It is exactly right after the two-join route. Its absolute incoming-outgoing cosine after the one-join route stays uniformly positive. [Equal endpoint, physical length, spin and clock construction](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence)
+
+Let $v_\varepsilon=\operatorname{Ad}_{(1+\varepsilon i)/\sqrt{1+\varepsilon^2}}(i+j+k)$ and take $Q_\varepsilon=(1+v_\varepsilon)/2$. It is a signed unit quaternion with scalar part $1/2$, inside the regular off-waist normal belt. Both normals are rational when $\varepsilon$ is rational, since the two factors of the Cayley conjugation have common normalization $\sqrt{1+\varepsilon^2}$. Qian cyclically permutes the three imaginary coordinates. The first derivative of $sQ_\varepsilon\bar s-Q_\varepsilon$ at zero is $i+j-2k$, a nonzero angular vector at $Q_0$. Write $P_\varepsilon=N^{-1}(Q_\varepsilon)$ for the fixed physical terminal point. In a common local trivialization, divide the outgoing geodesic logarithm based at $P_\varepsilon$ by $\varepsilon$. It extends smoothly through zero with nonzero angular limit, since the inverse Gauss differential preserves the angular plane. Normalizing the divided logarithm gives a smooth family $V_\varepsilon$, the actual outgoing unit tangent for $\varepsilon>0$.
+
+Use the terminal-equivalent family with outer limiting fractions $A=2/3$, $C_*=1/3$, and $D^2=A^2+C_*^2$. At each base near $P_0$, rotate the mounting about the meridian by a free azimuth $\phi$. Use angular orthonormal vectors $h,t$ and set $k=\tfrac12 U+\tfrac{\sqrt3}2t$, choosing the orientation of the frame so that $\langle U,n\rangle f'<0$. The four matching equations and their invertible derivative give a smooth family of exact solutions with this azimuth parameter, by the same implicit function theorem. Denote its common endpoint by $E(p,L,\phi)$. It has $E(p,0,\phi)=p$, so its derivative in $p$ at $L=0$ is the identity. Solve $E(p,L,\phi)=P_\varepsilon$ for the initial point smoothly near the limiting mounting. This preserves all four terminal equalities and the positive middle length given by the leading coefficient of $B(L)$.
+
+The incoming unit tangents extend smoothly to $L=0$ because their legs have positive length fractions there. The limiting triple and pair tangents are $(C_*h-Ak)/D$ and $(Ah-C_*k)/D$. At $\varepsilon=L=0$, the dot product of the first with $V_0$ is a sinusoid in $\phi$ of amplitude $\sqrt{C_*^2+3A^2/4}/D>0$. At a simple zero, the absolute dot product of the second with $V_0$ is
+$$
+ \frac{(\sqrt3/2)(A^2-C_*^2)}{D\sqrt{C_*^2+3A^2/4}}
+ =\frac{3\sqrt3}{4\sqrt5}.
+$$
+The simple zero persists by the implicit function theorem for independent small $\varepsilon,L$. Thus both histories admit the same addressed candidate at the same source normal, and only the two-join history satisfies the exact right-join predicate. Taking $\varepsilon=L$ along a positive rational sequence gives a separating addressed geodesic on the scale of the histories themselves.
+
+The geometric predicate supplies one bit to the existing one-shot address register. In the book's guarded macro $N_2/(17N_1)$, take $N_1=1$ and $N_2=30030$. Supply the token $17$ exactly when the right-join bit is set. A single first-enabled step then returns $30030$ on admission, and the token-free input $1$ halts on rejection. Any deterministic address program receiving identical states for the two histories gives identical results, so two distinct inputs are necessary for this decision. The token realizes that two-state lower bound for the calibrated binary comparison. The input bit is evaluated from the physical tangent and the fixed candidate. [Guarded one-shot address transitions](https://github.com/the-omega-institute/trureturing-books/blob/a86f39510cf8f3d6b5437314ecee5eea575ed074/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+The same continuation separates the shared-ordinate phase law after admission. The initial cumulative clocks agree exactly. On the history that proceeds, the additional overlap clock is $c_\varepsilon=-\log(Q_\varepsilon\cdot sQ_\varepsilon\bar s)$. On the halted history the increment is zero. Direct multiplication gives
+$$
+ Q_\varepsilon\cdot sQ_\varepsilon\bar s
+ =\frac{1-\varepsilon^2}{(1+\varepsilon^2)^2},
+ \qquad c_\varepsilon=3\varepsilon^2+O(\varepsilon^4).
+$$
+For fixed gain $\kappa>0$, the RH Poisson phase comparison therefore has deficit
+$$
+ 1-F(\kappa c_\varepsilon)
+ \sim \frac{3\kappa}{2Z}\varepsilon^2\log(1/\varepsilon),
+ \qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2.
+$$
+This uses the small-delay formula $1-F(x)\sim x\log(1/x)/(4Z)$ for a shared signed ordinate at width $1/2$. The initial phase comparison is exact for each ordinate. The post-guard phase difference is caused by the admitted leg's endpoint overlap. [Actual-arc RH phase law](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
+
+### Equality under further right-join tests {#ou-native-qian-continuation-equivalence}
+
+At a given physical endpoint, consider histories with common terminal length, signed transport in a common frame and accumulated overlap clock. A continuation query requests a sufficiently short induced geodesic from the current endpoint. Observe whether the requested leg is admitted, and on admission retain the new terminal quantities and its overlap phase. Two such histories agree on every finite sequence of these observations exactly when their incoming tangent lines coincide. Indeed, equal incoming lines give the same first answer. On admission the chosen leg determines the new incoming line and all terminal updates, so subsequent answers and readings agree for every common ordinate. For distinct incoming unit tangents $T,T'$ up to sign, choose the initial direction of the requested leg to be the normalized projection of $T'$ into $T^\perp$. The projection is nonzero and has a positive dot product with $T'$, while its dot product with $T$ vanishes. The separating leg may be taken arbitrarily short in the regular normal belt.
+
+If only the fixed native addresses are available, with deterministic destination and leg at the current endpoint, equality of the current answer masks suffices for all subsequent admission observations and suffix clock updates at common terminal data. On a common admission both updated states have the same last leg. A different mask already gives a differing first answer. This gives the continuation meaning of the finite masks below. The single Qian query exhibits that terminal equality alone can fail under further observations.
+
+### Four short native probes recover the incoming tangent line {#ou-native-four-short-tangent-probes}
+
+At the same $Q_\varepsilon$ with small positive $\varepsilon$, use addresses $30030,1155,546,1430$. For each address use the physical unit departure direction of the induced geodesic to its inverse-Gauss destination. The four absolute cosines with a unit incoming tangent recover its unoriented line, with a uniform inverse Lipschitz bound for the squared cosines. Four is minimal among fixed scalar absolute-projection probes for all unit tangent lines.
+
+For the finite calculation write $q_*=Q_0=s$. The chosen right trigram signs in order are $(+,+,+),(+,+,-),(+,-,+),(-,+,+)$. The left unit is $s b\bar s$ for the right unit $b$, so the left signs are the cyclic permutation $(b_3,b_1,b_2)$ of the right signs. Multiplying the primes in positive positions gives the addresses above. Each action fixes $s$. In the left-translated normal chart $\operatorname{Im}(\bar s N)$, the perturbation derivative is $d=(-1,0,1)$ because $\bar s(k-j)=k-i$. With right signs $u\in\{\pm1\}^3$, the first derivative of the gate displacement is $(u(u\cdot d)+u\times d-3d)/2$ by quaternion conjugation. The four resulting normal displacements are the columns
+$$
+ d_1=(2,-1,-1),\quad d_2=(1,-1,0),\quad d_3=(1,-1,-2),\quad d_4=(1,1,0).
+$$
+Their ordered triple determinants are $2,-2,4,4$. Each candidate has a nonzero short normal displacement. Its normalized physical departure direction tends to the normalization of the inverse Gauss differential applied to its column.
+
+In the translated chart the inverse Gauss differential $A$ has $A^{\mathsf T}A$ proportional to $S=I+(M-1)ww^{\mathsf T}$, with $w=(1,1,1)/\sqrt3$ and $M=(3+\sqrt6)^2$. Write $\beta=1/M$. For complementary pairs $(12,34),(13,24),(14,23)$, the inner products of the normal cross products with metric $S^{-1}=I+(\beta-1)ww^{\mathsf T}$ are respectively $-2\beta,-4+2\beta,-4+4\beta$. Their nonvanishing is equivalent to nonvanishing of the physical cross-product pairings, since $(Ax)\times(Ay)=\det(A)A^{-\mathsf T}(x\times y)$. The triple determinants also stay nonzero under $A$ and normalization. All these inequalities persist for the actual four unit departures $a_i$ at sufficiently small positive $\varepsilon$.
+
+Here is the unit-line argument. If unit tangents $T,T'$ give the same four absolute projections, each $a_i$ is perpendicular to at least one of $T+T'$ and $T-T'$. The latter two vectors are orthogonal. If both are nonzero, no three $a_i$ can lie in either perpendicular plane, so the four probes split into two pairs. The two vectors must then be parallel to their respective plane normals, contradicting the three tested cross-product pairings. Hence $T'=\pm T$. Conversely, with at most three fixed probes, split them into a group of at most one and a group of at most two. Choose a nonzero vector perpendicular to the second group and a nonzero vector perpendicular to it and to the first group. After a common normalization their sum and difference are unit vectors on distinct lines with identical absolute projections. This yields the lower bound even for arbitrary fixed physical directions. The upper bound applies to incoming directions of positive geodesic legs, which can have any prescribed unit tangent at a regular point.
+
+For the stability claim put $P=T T^{\mathsf T}$ and define the four squared scores by $P\mapsto(a_i^{\mathsf T}Pa_i)_i$. A difference of two such projectors is traceless of rank at most two. Every nonzero traceless symmetric rank-two tensor is a multiple of a difference of projectors on orthogonal unit lines by the spectral theorem. The proved injectivity therefore excludes all unit-Frobenius tensors of this type from the kernel. This set of tensors is compact. The four probes have a limit that passes the same tests, so there is a uniform $c>0$ such that the maximum change in squared score is at least $c\|P-P'\|_{\mathrm F}$ for all unit-line projectors and small positive $\varepsilon$. An estimate of the line obtained by minimizing the maximum squared-score residual has projector error at most $2\eta/c$ when each observation error is at most $\eta$. Evaluating a right continuation from the recovered line uses the same type of squared score for its departure direction.
+
+The same three-probe lower bound holds even if the required output is only the four native right-join answers. The four native directions cannot lie in the union of the perpendicular planes of the two nonzero orthogonal vectors chosen in that lower-bound argument. Thus some native direction has nonzero projections on both. Rescale the two vectors so that their sum is perpendicular to that direction and their difference is not. Common normalization gives an indistinguishable pair for the proposed scalar probes with different native guard answers.
+
+### The eight short native guards can require six register bits {#ou-native-eight-short-guard-patterns}
+
+A second rational calibration at the same latitude gives all eight original short native guards in general position. Replace $i$ by $r=(5i-4j-k)/3$ in the Cayley conjugation defining $v_\varepsilon$. The ambient derivative of the normal is $r\times(i+j+k)=(-1,-2,3)$, and the left-translated derivative is $d=(-3,1,2)$. For all eight sign triples in decreasing lexicographic order with $+>-$, choose the left factor by conjugating the right factor by $s$. Their addresses are $30030,1155,546,21,1430,55,26,1$. Substituting $d$ in the same displacement formula gives the ordered columns
+$$
+ (5,-4,-1),\ (4,-3,1),\ (2,-3,-5),\ (1,2,-1),\
+ (2,1,1),\ (5,2,-3),\ (1,-4,-3),\ (4,1,-5).
+$$
+The minimum absolute determinant over the $56$ triples is $4$. This integer check uses $\det(a,b,c)=a_1(b_2c_3-b_3c_2)+a_2(b_3c_1-b_1c_3)+a_3(b_1c_2-b_2c_1)$ on each three-element subset of the listed columns. The inverse Gauss differential is invertible, so all actual triple determinants stay nonzero for sufficiently small positive $\varepsilon$.
+
+The exact answer set for one incoming line is the list of departure directions perpendicular to it. General position allows the empty set, each singleton, and each pair. A pair occurs at the intersection line of its two perpendicular planes, which lies in no third plane. A singleton occurs away from finitely many lines in its plane, and the empty set occurs outside the union of the planes. Thus the eight probes give exactly $1+8+\binom82=37$ possible Boolean patterns. A fixed-width binary word representing that list needs at least six bits, and an enumeration of the $37$ patterns realizes six. This is a storage threshold for these eight candidate predicates in this calibration. The four unsigned analog probes still suffice to compute the list by tangent recovery. In fact the same subset of four addresses passes the inverse-metric pairing test, now with entries $92+10\beta,-228+44\beta,-320+34\beta$.
+
+A single first-enabled FRACTRAN program can dispatch any of the eight queries from this six-bit certificate. Assign the 37 subsets $S$ distinct squarefree codes $C(S)\mid 30030$, with $C(\varnothing)=1$. Keep $N_g$ for the gate address of query $g\in\{1,\ldots,8\}$. Define $J_0=0$, $E_g=J_{g-1}+1$, $A_g=E_g+1$, and $J_g=E_g+A_g$. The input is $17^{J_g}C(S)$. Each query block lists the 37 codes in decreasing numerical order. Its fraction for code $C(S)$ is $1/(17^{A_g}C(S))$ if $g\in S$ and $1/(17^{J_g}C(S))$ otherwise. After those fractions put $N_g/17^{E_g}$. Concatenate the eight blocks in decreasing query order.
+
+On input for query $g$, every higher block requires a larger exponent at $17$. Within block $g$, no larger code divides the input, while the exact code enables its own fraction. The first transition comes from that fraction. It leaves $17^{E_g}$ upon admission and $1$ upon rejection. At $17^{E_g}$ all earlier classification denominators still require too much of $17$, and the block's last fraction outputs $N_g$. The token-free state halts. An admitted query thus takes two transitions and a rejected one takes one. For address $1$ the transition count retains the distinction. This uses a single list of $8(37+1)=304$ fractions, the six address primes for the certificate, and powers of the original token $17$ for the query and its execution stage. [First-enabled FRACTRAN semantics](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff) [Exact integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c079d7f08574634aa1d596aa2fab637f875091a7/experiments/ch39-omega-research/replay/native-short-guard-register-replay.py)
+
+### Error tolerance for the exact short-gate predicates {#ou-native-short-guard-noise}
+
+Suppose each of the eight absolute cosines is zero or at least $\xi>0$. The fitted projector from the four squared readings has error at most $2\eta/c$ for a per-reading error at most $\eta$. The Euclidean chord between sign-aligned unit tangents is at most the Frobenius distance of their projectors. Thus each computed absolute cosine changes by at most $2\eta/c$, and thresholding at $\xi/2$ gives the exact mask for $\eta<c\xi/4$.
+
+The order in $\xi$ is sharp for arbitrary fixed or adaptive unit squared-projection probes. Choose a unit tangent $T_0$ perpendicular to one candidate $a_j$ and bounded away from all other perpendicular planes. This is possible uniformly for small perturbations by projecting a limiting such tangent onto the actual plane of $a_j$ and normalizing. Put $T_\xi=\sqrt{1-\xi^2}T_0+\xi a_j$. For small $\xi$ both tangents satisfy the gap promise, with different masks. The operator norm of the difference of their projectors is exactly $\xi$. Every unit squared probe consequently has a common feasible midpoint at error $\xi/2$, including each probe selected adaptively along that common record. Letting $\xi$ tend to zero also gives the absence of any positive uniform tolerance for exact mask recovery on all tangent lines.
+
+### Recovering the tangent from shared-ordinate overlap observations {#ou-native-short-guard-rh-recovery}
+
+Keep the last preceding waypoint of the incoming physical leg. At terminal point $P_\varepsilon$, write this waypoint as $P_-=\exp_{P_\varepsilon}(-\ell T)$ with $0<\ell\le C_0\varepsilon$. Its outward normal is $N_-=N(P_-)$. Use four reference normals $N_i$, consisting of $N_0=Q_\varepsilon$ and the three images by addresses $30030,1155,546$. At each reference read the calibrated real phase mean $F(\kappa B_i)$, where $B_i=-\log(N_-\cdot N_i)$ and the same signed Poisson ordinate at width $1/2$ is shared among the settings on each trial. All four clock arguments belong to $[0,K\varepsilon^2]$ for fixed $K$ by smoothness of $N$ and the unit-normal chord identity. The strictly decreasing small-delay formula for $F$ inverts each mean to its overlap. The matrix with rows $N_i^{\mathsf T}$ has inverse norm $O(\varepsilon^{-1})$. To see this, subtract the zeroth row from the other three and divide the resulting rows by $\varepsilon$. The limit consists of $Q_0$ and three independent tangent rows, by the determinant $2$ computed above. The four overlaps thus give $N_-$ exactly. Apply inverse Gauss and the normalized negative geodesic logarithm at $P_\varepsilon$ to obtain $T$.
+
+For errors of at most $\eta$ in the four mean readings, clip first to $[F(\kappa K\varepsilon^2),1]$. Since $|d F(\kappa B)/dB|$ is bounded below by a positive multiple of $\log(1/\varepsilon)$ on this small interval, the overlap errors are $O(\eta/\log(1/\varepsilon))$. Linear inversion and unit normalization then give normal error $O(\eta/[\varepsilon\log(1/\varepsilon)])$. Inverse Gauss and the geodesic logarithm are smooth with bounded derivatives in the chart. Normalization of the logarithm vector contributes $O(\ell^{-1})$ to the error when the reconstruction error is small compared to $\ell$. Hence the tangent error is $O(\eta/[\varepsilon\ell\log(1/\varepsilon)])$. Under the gap promise above, $\eta$ a sufficiently small multiple of $\varepsilon\ell\xi\log(1/\varepsilon)$ suffices to recover the whole mask.
+
+The known reference clock $B_i^0=-\log(Q_\varepsilon\cdot N_i)$ gives an estimator with smaller variance for a short preceding leg. Add the exact baseline mean $F(\kappa B_i^0)$ to the empirical mean of $\cos(\kappa\gamma B_i)-\cos(\kappa\gamma B_i^0)$, using the same ordinate in both readings of a trial. The normal chord identity gives $|B_i-B_i^0|=O(\varepsilon\ell)$. The squared residual is at most $2[1-\cos(\kappa\gamma(B_i-B_i^0))]$, so its variance is $O(\varepsilon\ell\log(1/(\varepsilon\ell)))$. By Bernstein and a union bound, the required mean accuracy holds jointly with probability at least $1-\delta$ with a sufficient number of shared draws of order
+$$
+ \frac{\log(8/\delta)\,\log(1/(\varepsilon\ell))}
+      {\varepsilon\ell\,\xi^2\,\log^2(1/\varepsilon)}.
+$$
+Here trials are independent, the gain is fixed, and one may use a known lower bound for $\ell$ in setting the number of draws. In the regime $\ell$ comparable to $\varepsilon$ this reduces to order $\log(8/\delta)/[\varepsilon^2\xi^2\log(1/\varepsilon)]$. The exact mask obtained from these calibrated waypoint observations can be sent directly into the preceding six-prime program.
+
+For a leg with $0<\ell\le c_0\varepsilon$ and sufficiently small fixed $c_0$, a single draw suffices with more accurate analog readings. Use the three gate images $N_1,N_2,N_3$ and the baseline $B_1^0$. The three unknown overlap clocks and $B_1^0$ are bounded above and below by positive multiples of $\varepsilon^2$, since the three reference separations from $Q_\varepsilon$ are of order $\varepsilon$. In the normal tangent chart write $N_-=\sqrt{1-|x|^2}Q_\varepsilon+x$ and $N_i=c_iQ_\varepsilon+w_i$. The matrix with tangent rows $w_i$ has smallest singular value of order $\varepsilon$, by the same determinant calculation. On the known ball $|x|\le Cc_0\varepsilon$ the nonlinear part of the overlap map, $(c_i\sqrt{1-|x|^2})_i$, has Lipschitz constant $O(c_0\varepsilon)$. For small $c_0$, the three-overlap map is therefore injective on that ball and its inverse is Lipschitz with constant $O(\varepsilon^{-1})$.
+
+Read the three actual cosines and the baseline cosine with one shared hidden ordinate. Put $q=\kappa|\gamma|$. The event $q\max(B_1,B_2,B_3,B_1^0)\le\pi/2$ has probability $1-O(\varepsilon^2\log(1/\varepsilon))$, and $q>10\kappa$ by the actual zero-height bound. On this event, all four phases lie between $c q\varepsilon^2$ and $\pi/2$ for a fixed $c>0$. With per-reading error at most $\zeta$ bounded by a sufficiently small multiple of $\varepsilon^4$, clipping to $[-1,1]$ and taking principal inverse cosines gives phase errors $O(\zeta/(q\varepsilon^2))$. Indeed the true cosines are separated from $1$ by at least a positive multiple of $q^2\varepsilon^4$, and that separation remains of the same order along the error interval. Divide each estimated phase by the estimated baseline phase and multiply by the known $B_1^0$. The recovered clock errors are $O(\zeta/(q^2\varepsilon^2))$. The baseline phase is at least a positive multiple of $q\varepsilon^2$, and the true ratios are bounded. Convert the clocks to overlaps and fit them over the known ball. The inverse Lipschitz estimate, inverse Gauss map and geodesic logarithm then give unit-tangent error $O(\zeta/(\varepsilon^3\ell))$. Thus under the same guard gap $\xi$, one draw with four cosine readings suffices when $\zeta$ is at most a sufficiently small constant times $\varepsilon^3\ell\xi$. The eight probes of the second rational calibration give the $37$-pattern register in this experiment.
+
+### Sharp draw count for noisy waypoint cosines {#ou-native-waypoint-minimax-draws}
+
+For the small-leg model above assume that $\ell$ and the sufficiently small positive gap $\xi$ are known. Let $\zeta$ bound the absolute error in each cosine and set $H=\sqrt{\zeta/(\varepsilon^3\ell\xi)}$. If $H\to\infty$ and $H\varepsilon^2\to0$, the minimax number of independent shared-ordinate trials for any fixed success probability strictly between $1/2$ and $1$ has order $H/\log H$.
+
+For the lower bound use the two incoming directions $T_0,T_\xi$ from the guard noise proof, with the same last-leg length $\ell$. Their last waypoint normals differ by $O(\ell\xi)$. At any reference normal within a fixed multiple of $\varepsilon$ of the terminal normal, their two overlap clocks differ by $O(\varepsilon\ell\xi)$ and each is $O(\varepsilon^2)$. The squared-chord identity and the bounded derivative of the negative logarithm on the positive overlaps give both estimates. For the common angular factor $q=\kappa|\gamma|$, the cosine difference is at most $C q^2\varepsilon^3\ell\xi$, using $|\sin y|\le |y|$. Under $|\gamma|\le cH$ with $c>0$ small enough, midpoint readings are feasible under both hypotheses for every reference in this neighborhood, including queries chosen adaptively. Coupling the identical signed draws and the observer's randomization gives equal-prior success at most $1-(1-p)^n/2$, where $p=\Pr(|\gamma|>cH)\asymp\log H/H$. This yields the asserted lower order.
+
+For the upper bound call a draw eligible when the measured baseline deficit lies in $[D H^2\varepsilon^4,10D H^2\varepsilon^4]$ for a sufficiently large constant $D$. Since $b_0=B_1^0/\varepsilon^2$ is bounded above and below, the band $q/H\in[3\sqrt D/b_0,4\sqrt D/b_0]$ guarantees eligibility for small $\varepsilon$. The scaled true deficit in this band ranges from $(9/2)D+o(1)$ to $8D+o(1)$, and the scaled error is at most $\zeta/(H^2\varepsilon^4)=\ell\xi/\varepsilon$. The band is within the principal inverse cosine range since $H\varepsilon^2\to0$, and its Poisson mass is of order $\log H/H$. On every eligible draw in the principal range, the bound $1-\cos y\le y^2/2$ implies $q^2\ge c_1D H^2$. Thus the cosine error divided by $q^2\varepsilon^4$ is small enough for the same inverse-cosine estimates, and the recovered tangent error is $O(\zeta/(q^2\varepsilon^3\ell))=O(\xi/D)$. Choosing $D$ large ensures exact mask recovery. Across $O(H/\log H)$ draws, the probability of any draw outside the principal range is $O(H\varepsilon^2\log(1/\varepsilon)/\log H)=o(1)$. This follows by splitting at $H=\varepsilon^{-1}$. Increasing the constant in the trial count gives a draw in the guaranteed band with the required fixed probability. The decoder uses the first eligible draw and four cosine readings per trial.
+
+### The finite folding scale of the waypoint observations {#ou-native-waypoint-finite-alias}
+
+Keep the last-waypoint model, positive fixed gain $\kappa$, known last-leg length $0<\ell\le c_0\varepsilon$ and a sufficiently small known guard gap $\xi>0$. Let $\zeta$ be the bound on arbitrary absolute errors in the cosine readings, $H=\sqrt{\zeta/(\varepsilon^3\ell\xi)}$ and $h=H\varepsilon^2$. Each trial uses one hidden signed ordinate throughout. For any fixed $0<h_-\le h\le h_+<\infty$, the sharp number of independent trials at fixed confidence is $\Theta(H/\log H)$ if $c_0$ is sufficiently small in terms of $h_+$ and the probe calibration. Five cosine readings per trial suffice. When $h_+$ is sufficiently small, the original four readings suffice. The reconstruction below uses the second rational calibration, which has 37 exact guard masks.
+
+Write $X=\kappa|\gamma|\varepsilon^2$, $\mu_\varepsilon=\varepsilon^2\log(1/\varepsilon)$ and $b=B/\varepsilon^2$ for a scaled clock. The signed Poisson tail gives
+$$
+ \frac{\Pr(X>x)}{\mu_\varepsilon}\longrightarrow\frac{\kappa}{\pi Zx},
+ \qquad x>0.
+$$
+Thus the scaled masses of compact intervals in $(0,\infty)$ converge to those of $\kappa\,dx/(\pi Z x^2)$. The mass above any fixed $M>0$ has limiting coefficient $\kappa/(\pi Z M)$. These statements follow by applying the signed Poisson tail to $x/(\kappa\varepsilon^2)$. They also give convergence for bounded moving intervals with positive distinct limits by squeezing their endpoints. The adaptive midpoint lower bound proved above gives $\Omega(H/\log H)$ at this scale as well. Its low-ordinate estimate only uses $|\sin y|\le |y|$.
+
+For the original baseline write $b_0=B_1^0/\varepsilon^2$, with positive limit $b_0^*$. The folded baseline angle $\theta=\arccos\cos(b_0 X)$ has, after division of probabilities by $\mu_\varepsilon$, limiting density on compact subintervals of $(0,\pi)$ proportional to
+$$
+ \sum_{k\in\mathbb Z}\frac{1}{(\theta+2\pi k)^2}
+ =\frac{1}{4\sin^2(\theta/2)}.
+$$
+The common constant is $\kappa b_0^*/(\pi Z)$. To prove the folding formula for interval mass, sum the preimages first over a bounded range of $X$, then use the tail coefficient to let the bound tend to infinity. The displayed equality is the classical partial fraction identity for $\csc^2$. The unwrapped branch $b_0 X\in(0,\pi)$ contributes the term $\theta^{-2}$. Its fraction of the density is $4\sin^2(\theta/2)/\theta^2$, which is at least $8/\pi^2$ for $0<\theta\le\pi/2$ by concavity of sine on $[0,\pi/4]$.
+
+Choose a fixed closed interval $I$ of angles strictly inside $(0,\pi/2)$ so small that $X=\theta/b_0$ in that interval puts every actual clock phase $XB_i/\varepsilon^2$ strictly inside $(0,\pi/2)$, uniformly bounded away from zero. The scaled clocks have uniform positive upper and lower bounds in the small-leg chart. Accept when the measured baseline cosine lies in the cosine image of $I$. Choose an interior closed interval $I_-$ and a slightly larger closed interval $I_+$ such that all clean first-branch angles in $I_-$ guarantee acceptance, and every possible acceptance has clean folded angle in $I_+$. These implications hold once $\zeta$ is below a fixed positive constant, by the strict monotonicity of the cosine on these intervals. The intervals can be chosen so that the limiting mass of first-branch angles in $I_-$ is larger than the limiting mass of folded angles in $I_+$ on all other branches combined. This follows from the strict fraction bound on $I$ and continuity of the interval integrals. Take $I_+$ small enough to retain the uniform interior bounds for the actual clock phases on the first branch.
+
+On each accepted first-branch trial the cosine inverses have bounded derivatives at the relevant phases, and the baseline gives $X$ with error $O(\zeta)$. The three clocks are recovered with errors $O(\varepsilon^2\zeta)$. The waypoint inverse estimate gives tangent error $O(\varepsilon\zeta/\ell)=O(h^2\xi)$, since $\zeta=h^2\ell\xi/\varepsilon$. Choose $h_+$ sufficiently small for decoding by threshold $\xi/2$ and for the acceptance margin above. Vote among eligible trials, restricting each decoded output to the valid masks. A guaranteed first-branch event contributes one correct vote and a non-first-branch event in $I_+$ contributes at most one incorrect vote. Their probabilities are respectively at least $a_1\mu_\varepsilon$ and at most $a_2\mu_\varepsilon$ for constants $a_1>a_2\ge0$. With $n=\lceil C/\mu_\varepsilon\rceil$ independent draws, the difference of these counts has expectation at least $(a_1-a_2)n\mu_\varepsilon$ and variance $O(n\mu_\varepsilon)$. Chebyshev's inequality with $C$ large enough gives any fixed confidence. The event bounds are on the ordinates themselves, so arbitrary dependence of the observation errors across trials does not affect this guarantee. In this regime $H/\log H$ is comparable to $1/\mu_\varepsilon$.
+
+For a general fixed finite upper bound $h_+$, use a shorter diagnostic reference in addition to the original four readings. Let $b_i^*= \lim B_i^0/\varepsilon^2$ for the three native images. Choose $X_0$ arbitrarily large, then choose $x_*\in[X_0,2X_0]$ so that every $x_*b_i^*$ has distance at least $d>0$ from $\pi\mathbb Z$. Such a choice exists with a fixed sufficiently small $d$. For each $i$, the excluded intervals cover at most $(2d/\pi)X_0+O(d/b_i^*)$ of the interval, and there are only three $i$. Choose a fixed $r>0$ so small that $x\in[x_*-2r,x_*+2r]$ puts each $xb_i^*$ at distance at least $d/2$ from $\pi\mathbb Z$ on the same cosine branch. For sufficiently small $\varepsilon$ and $c_0$, this continues to hold, with distance at least $d/4$, for the actual scaled clocks and the original baseline, because $B_i/\varepsilon^2=b_i^*+O(\varepsilon)+O(\ell/\varepsilon)$.
+
+The interval $[x_*-r/2,x_*+r/2]$ has a positive limiting mass coefficient $a$. Choose $M>x_*+2r$ so large that the tail above $M$ has coefficient below $a/4$. Make the diagnostic clock $B_{\rm d}=c\varepsilon^2$ with $c=\pi/(2M)$. It can be realized by a fixed calibrated reference normal with dot product $e^{-c\varepsilon^2}$ against $Q_\varepsilon$, at normal distance $O(\varepsilon)$ in the regular belt. This reference does not depend on the last waypoint. Accept when its measured cosine belongs to the image of $[x_*-r,x_*+r]$ under $x\mapsto\cos(cx)$. On $0\le X\le M$ that function is injective. For sufficiently small $\zeta$ the inner interval guarantees acceptance and every acceptance with $X\le M$ lies in $[x_*-2r,x_*+2r]$. There is a positive fixed tolerance for these implications, since the three nested intervals have distinct endpoints and the cosine is strictly decreasing there. The condition $\zeta\le h_+^2c_0\xi$ makes the tolerance achievable by reducing $c_0$.
+
+Invert the original baseline and the three actual cosines on the indicated branches. For bounded errors, use the nearest value in their enlarged branch intervals before inversion. The baseline yields $X$ to accuracy $O(\zeta)$ and the three phases have errors $O(\zeta)$. The constants for these errors can be bounded using $d$, independently of how short the diagnostic clock is. Consequently the scaled clock errors are $O(\zeta/X_0)$ and the tangent error is $O(\varepsilon\zeta/(X_0\ell))=O(h_+^2\xi/X_0)$. This follows by dividing each phase by the recovered $X$, then using the overlap inverse on the known waypoint ball. Choose $X_0$ sufficiently large in terms of $h_+$ for exact guard recovery under the gap promise. The order of choices is $X_0$, the three branch intervals, $M$, then the bound on $c_0$. On $O(1/\mu_\varepsilon)$ trials the reliable band count exceeds the total possible erroneous count above $M$ at any fixed confidence by the same expectation and variance comparison. This gives the five-reading upper bound.
+
+The hypotheses on observation error matter for an extension across finite values of $h$. If $\zeta\ge1$, reporting zero for every cosine is feasible for every history, so sampling cannot recover a differing guard mask. This can occur at fixed large $h$ when $\ell/\varepsilon$ and $\xi$ are fixed, since $\zeta=h^2(\ell/\varepsilon)\xi$.
+
+### The large folding scale of the waypoint observations {#ou-native-waypoint-large-folding}
+
+Use the same local-reference model and the second rational calibration. Let $h=H\varepsilon^2$ tend to infinity, take the known last-leg length to satisfy $\ell/\varepsilon\le c_0 h^{-4}$, and take the known gap $\xi$ sufficiently small and positive. For a sufficiently small constant $c_0$, the sharp number of independent shared-ordinate trials at fixed confidence is
+$$
+ \Theta\!\left(\frac{h^2/\varepsilon^2}{\log(h^2/\varepsilon^2)}\right).
+$$
+The upper bound uses three waypoint cosines, the original baseline, and a shorter calibrated baseline that depends on the known scale.
+
+For the lower bound take the same two preceding waypoints of length $\ell$ with different guard masks as in the local midpoint argument. Their clock difference is at most $C\varepsilon\ell\xi$ for every reference normal within the permitted $O(\varepsilon)$ neighborhood. Since cosine is 1-Lipschitz, their reading difference is bounded by $C\kappa|\gamma|\varepsilon\ell\xi$. Midpoint responses are admissible at every requested setting when $|\gamma|\le c\,\zeta/(\varepsilon\ell\xi)=c h^2/\varepsilon^2$, for a small fixed $c>0$. This covers adaptively chosen references and matches both histories on all such trials. The same coupling and the signed Poisson tail give the lower bound.
+
+For the upper bound choose $X_0=D h^2$, then $M=KX_0$, with fixed sufficiently large $D,K$ to be chosen. Use the diagnostic clock $\pi\varepsilon^2/(2M)$ and put $X=\kappa|\gamma|\varepsilon^2$ as before. The reference normal realizing this clock is at distance $O(\varepsilon/\sqrt M)$ from the terminal normal and lies in the allowed local neighborhood. For $X\le M$, clipped principal inversion of its noisy cosine gives a preliminary estimate $\widetilde X$. Keep only trials for which $\widetilde X\in[X_0/2,3X_0]$. For $K>4$, the diagnostic phase of any accepted estimate is confined to a fixed compact interval in $(0,\pi/2)$. For small enough noise, the true phase is also in a slightly larger compact interval there, so
+$$
+ |\widetilde X-X|\le C(K)\zeta X_0,\qquad X\asymp X_0.
+$$
+The same estimate and guaranteed acceptance in this first test hold whenever $X\in[X_0,2X_0]$. The parameter bound guarantees $\zeta X_0=D h^4(\ell/\varepsilon)\xi\le D c_0\xi$.
+
+Put $b_i^0=B_i^0/\varepsilon^2$, for $i=1,2,3$, using the actual reference clocks at this $\varepsilon$. They remain bounded above and below. Fix a small $d>0$. Keep the trial only if each $\widetilde X b_i^0$ has distance at least $2d$ from $\pi\mathbb Z$. For $X\le M$, the true phase $X b_i$ of each waypoint cosine is within distance $d$ of the calculated phase, since $b_i-b_i^0=O(\ell/\varepsilon)$ and both $\zeta X_0$ and $X_0\ell/\varepsilon$ are small enough. The true original baseline phase is also within that distance. The computed phases specify single monotone intervals on which the derivative of cosine stays bounded away from zero. Invert the original baseline and three waypoint cosines on those intervals, clipping to their respective ranges. The original baseline gives $X$ with error $O(\zeta)$. Dividing the estimated waypoint phases by this estimate gives their scaled clocks to accuracy $O(\zeta/X_0)$. By the chart inverse and normalization of the geodesic logarithm, the tangent error is $O(\varepsilon\zeta/(X_0\ell))=O(\xi/D)$. The constants in this last bound depend on $d$ and the geometry. Choose $D$ large enough for an exact mask. The constant $c_0$ can be chosen after $D,K$ so that all the branch and diagnostic accuracy conditions hold.
+
+A guaranteed good set is the portion of $[X_0,2X_0]$ where all distances of $X b_i^0$ to $\pi\mathbb Z$ exceed $3d$. Its total length is bounded below by a positive constant times $X_0$ for fixed small $d$, by counting excluded neighborhoods for each of the three phases. It comprises $O(X_0)$ intervals. Put $T=X_0/(\kappa\varepsilon^2)$. In positive-ordinate units the good set lies in $[T,2T]$ and has length at least a fixed positive multiple of $T$. Counting multiplicities, the Riemann–von Mangoldt formula gives the difference of its differentiable main term at the two ends of each interval, with error $O(\log T)$ per interval. Using half-open intervals changes only the endpoint conventions in this bound. The main term contributes at least $cT\log T$, and the total error $O(X_0\log T)$ is smaller by a factor $O(\varepsilon^2)$. This supplies a Poisson mass at least $c_1\log T/T$ because each occurrence in that window has weight comparable to $T^{-2}$. [Zero counting remainder](ch03-riemann-zeros-fejer-and-landau.md)
+
+The Poisson tail above $X=M$ is at most $C_1\log(KT)/(KT)$. Fix $K$ so large that this tail probability is less than half the guaranteed good probability for all small $\varepsilon$. The count of guaranteed good trials exceeds the total count of potential aliases with fixed target confidence after $O(T/\log T)$ independent trials, by the same variance argument as above. Vote on the eligible outputs. Since $T$ is a fixed multiple of $h^2/\varepsilon^2$, this gives the asserted upper order with five cosine readings per trial.
+
+#### Adaptive references permit a longer last leg {#ou-native-waypoint-adaptive-references}
+
+If calibrated local reference clocks may be selected within each shared-ordinate trial, the same sharp draw order holds under the weaker restriction $\ell/\varepsilon\le c_0 h^{-2}$. This allows $\zeta=h^2(\ell/\varepsilon)\xi$ to be bounded by a fixed small constant. Use the same diagnostic baseline and the same good set of ordinates as above. For draws with $X\le M$ that pass the first diagnostic test, the preliminary estimate produces an interval $[m-w,m+w]$ containing $X$, with $m\asymp X_0$ and $w\le C(K)\zeta X_0$. The initial interval may be intersected with the known coarse band for those accepted draws. Preserve an interval containing $X$ through the rest of its calibration.
+
+Take a constant $a>0$ with $2a<\pi/4$. When the current radius $w$ exceeds a fixed small $w_*>0$, take $b\in[a/w,2a/w]$ with $bm\in\pi/2+\pi\mathbb Z$. The grid of allowable $b$ has spacing $\pi/m$, smaller than $a/w$ for small enough $c_0$, so such a $b$ exists. Read the known clock $b\varepsilon^2$ on the same ordinate. On the old interval, $bX$ stays within $2a$ of $bm$. Cosine is monotone there with derivative magnitude at least $\cos(2a)$. Intersect the old interval with the inverse image of the readings allowed by the error bound. The new radius is at most $\zeta w/[a\cos(2a)]$. If the intersection is empty, reject the draw. Otherwise use its midpoint as the new $m$. Since the interval is nested in the original band and the radius decreases, the condition for finding the next $b$ persists. The clocks have $b\le 2a/w_*$, so each is realized by a known reference normal at distance $O(\varepsilon)$.
+
+Stop when the radius is at most $w_*$. With $C=1/[a\cos(2a)]$ and a known initial radius bound $w_0$, this requires at most the ceiling of $\max(0,\log(w_0/w_*))/\log(1/(C\zeta))$ additional readings. Enforce the same cap on every draw, including those with $X>M$. Choose $w_*$ so that the error in each assigned phase $mb_i^0$ is below the branch margin. For the waypoint phases, the additional drift is at most $C'X_0\ell/\varepsilon\le C'D c_0$, also below the margin after choosing $c_0$. Then the original baseline refines $X$ to $O(\zeta)$ accuracy and the three cosines recover the guard mask as before. The good set has the same mass bound from zero counting. Every incorrect vote still lies in the tail $X>M$, so the sharp number of independent draws follows from the same majority and lower bound. The number of extra reference readings is $O(1+\log X_0/\log(1/(C\zeta)))$ per draw.
+
+The total number of readings can also be bounded by the sharp draw order at fixed confidence. Read the initial diagnostic on every trial and take further readings only on coarse acceptance. Any coarse acceptance has $X\ge cX_0$, including draws above $M$. Hence in $n=\Theta(T/\log T)$ trials the expected number of coarse accepts is $O(1)$ by the Poisson tail, even for arbitrarily dependent bounded errors. Each costs at most $O(1+\log X_0)$ additional reads because the contraction factor is uniformly below one. The expected total is $n+O(1+\log X_0)=\Theta(n)$. For a deterministic bound at fixed confidence, first allocate half the failure probability to the uncapped decoder. Then cap the number of coarse accepts at a sufficiently large fixed integer. Markov bounds the probability of reaching the cap by the other half. The total reading budget is $O(n)$, and the independent-draw lower bound also bounds readings since every observed draw uses at least one.
+
+#### Ten fixed cosine readings also allow a longer last leg {#ou-native-waypoint-fixed-shifted-references}
+
+The restriction $\ell/\varepsilon\le c_0h^{-2}$ also admits an upper bound with ten settings fixed before the trial. Retain the short diagnostic clock and its first acceptance test. For $X\le M$ in that test, $X,\widetilde X\asymp X_0$ and $|\widetilde X-X|=O(\zeta X_0)$. For each native clock $b_i^0$, read its baseline, a shifted baseline with scaled clock $b_i^0+u/X_0$, and its waypoint cosine. Choose a fixed $u>0$ so small that the known coarse range puts $\Delta=uX/X_0$ and $\widetilde\Delta=u\widetilde X/X_0$ in a compact subinterval of $(0,\pi)$. The shifted baselines are calibrated normal overlaps at distance $O(\varepsilon)$ from the terminal normal. All ten readings use the same hidden ordinate.
+
+Write $\phi_i=Xb_i^0$. If the two measured baseline cosines are $y_i,y_i^+$, then
+$$
+ \widehat s_i=\frac{y_i\cos\widetilde\Delta-y_i^+}{\sin\widetilde\Delta}
+ =\sin\phi_i+O(\zeta).
+$$
+This follows from the cosine addition identity and $|\widetilde\Delta-\Delta|=O(\zeta)$. Require $|\widehat s_i|\ge 2d$ for all three references, using a fixed small $d>0$. For sufficiently small $\zeta$ this guarantees $|\sin\phi_i|\ge d$ and recovers its sign. The waypoint phase differs from $\phi_i$ by $\Delta_i=X(b_i-b_i^0)=O(X_0\ell/\varepsilon)$. With $c_0$ small this lies on the same monotone branch of cosine, separated from its extrema. Take the principal inverse cosines of the clipped waypoint and baseline readings. The difference, multiplied by the recovered sine sign, gives $\Delta_i$ to accuracy $O(\zeta)$. The sign is the derivative sign of $x\mapsto\arccos(\cos x)$ on that branch. This operation only needs the local phase difference.
+
+Divide the recovered difference by $\widetilde X$ and add $b_i^0$. The error in $b_i$ is $O(\zeta/X_0)+O(\zeta\ell/\varepsilon)=O(\zeta/X_0)$ since $X_0\ell/\varepsilon$ is bounded. As above this gives tangent error $O(\xi/D)$ and exact guard recovery for large fixed $D$. On $[X_0,2X_0]$, the set where all three $|\sin(Xb_i^0)|\ge3d$ guarantees acceptance and has the same positive mass lower bound by the interval count. The tail above $M$ supplies the only possible wrong votes. This gives the same sharp order for independent draws and total reads. The ten predetermined readings consist of one short baseline and three sets of a waypoint cosine and its two calibrated baselines.
+
+### Eight readings with the original gate clocks {#ou-native-waypoint-original-eight-reads}
+
+Under the large-folding assumptions $h\to\infty$, $\ell/\varepsilon\le c_0h^{-2}$ and fixed sufficiently small guard gap $\xi>0$, the optimal independent-draw and total-reading orders can be attained using only original native references. Read five waypoint cosines at addresses $30030,1,1155,26,546$ and three baseline cosines at $30030,1155,546$. These eight fixed readings use the same hidden ordinate in each trial. No estimate of the unfolded ordinate is required for the guard decision.
+
+In the second rational calibration, the selected five gate actions consist of two inverse pairs and a fifth action from a third inverse pair. Indeed negating all trigram signs conjugates both quaternion factors, hence sends a gate to its inverse. Every orthogonal action $G$ satisfies $Q_\varepsilon\cdot GQ_\varepsilon=Q_\varepsilon\cdot G^{-1}Q_\varepsilon$. Thus the two pairs share their baseline overlap exactly, at the given $\varepsilon$. Write $r=\ell/\varepsilon$, $X=\kappa|\gamma|\varepsilon^2$, $X_0=Dh^2$ and $M=KX_0$, with $D,K$ fixed and sufficiently large.
+
+Write $w_i=N_i-(Q_\varepsilon\cdot N_i)Q_\varepsilon$ for the tangent part of the $i$th normal reference and $c_i=Q_\varepsilon\cdot N_i$. For an incoming unit tangent $T$ define the five-row linear map by $(A_\varepsilon T)_i=\langle w_i,dN(T)\rangle/(\varepsilon c_i)$, with $dN$ at $P_\varepsilon$. The geodesic Taylor formula for the preceding waypoint gives
+$$
+ b_i-b_i^0=r(A_\varepsilon T)_i+O(r^2).
+$$
+In detail, the waypoint normal differs from $Q_\varepsilon$ by $-\ell dN(T)+O(\ell^2)$. Its first-order inner product with a reference uses $w_i$, since $dN(T)\perp Q_\varepsilon$. Differentiating the negative logarithm and dividing by $\varepsilon^2$ gives the claimed expansion. The constants are uniform in unit $T$. The limiting tangent rows come from the five corresponding displacement columns in the integer certificate, composed with invertible linear maps. Every three rows of $A_\varepsilon$ therefore have a uniformly positive least singular value.
+
+For any $v,v'\in\mathbb R^3$, compare the magnitudes of their five linear readings. Partition the rows according to whether their two signed readings have the same or opposite signs, assigning zeros to either permitted part. On each part the difference of magnitudes equals, up to sign, the corresponding reading of $v-v'$ or $v+v'$. At least three rows are in one part. The uniform least singular value bound gives
+$$
+ \min\bigl(\|v-v'\|,\|v+v'\|\bigr)
+ \le C\,\bigl\|\,|A_\varepsilon v|-|A_\varepsilon v'|\,\bigr\|_\infty.
+$$
+This holds without knowing either input norm.
+
+Fix a small $d>0$. Reject a trial if any measured baseline cosine has absolute value exceeding $\cos(2d)$. Otherwise, take the principal inverse cosines of the clipped waypoint and matching baseline readings. Keep the absolute value of each of the five differences. On trials with $X\le M$, the true baseline phases of accepted readings are at distance at least $d$ from $\pi\mathbb Z$ for small $\zeta$. Their waypoint phase differences are $O(Xr)$, which is uniformly small for $X\le M$ upon reducing $c_0$ after choosing $D,K$. Thus each pair of true phases lies on a single monotone branch of the folded angle. Its absolute difference of principal inverse cosines equals $|X(b_i-b_i^0)|$. The noisy inverse is Lipschitz on the permitted neighborhood and gives the magnitudes of $A_\varepsilon(XrT)$ up to $O(\zeta+Xr^2)$.
+
+Fit those five magnitudes over vectors of norm at most $Mr$ by minimizing the maximum residual. Reject if the fitted norm is less than $X_0r/2$. For $X\le M$, the fit differs from $XrT$ up to overall sign by $O(\zeta+Xr^2)$ by the magnitude stability bound. Since $\zeta/(X_0r)=\xi/D$, accepted draws satisfy $X\ge cX_0$ for large $D$ and small $r$. Normalizing the fit gives an incoming line with error $O(\xi/D+r)$. For fixed $\xi$, choose $D$ large and take the sufficiently small scales so that this error is below the guard threshold. If $\xi$ also tends to zero, the proof applies with the additional bound $r\le c_1\xi$ for a sufficiently small fixed $c_1$.
+
+A guaranteed good draw lies in $[X_0,2X_0]$ with all three baseline phases at distance at least $3d$ from $\pi\mathbb Z$. It passes both tests for the same constants. This set has positive relative length and $O(X_0)$ intervals, as in the previous zero count, so its Poisson mass is bounded below by a constant times $\log T/T$ for $T=X_0/(\kappa\varepsilon^2)$. The tail above $M$ has smaller mass for sufficiently large fixed $K$. The majority comparison then gives fixed confidence in $O(T/\log T)$ trials with eight readings per trial. The existing adaptive midpoint lower bound applies to this restricted set of native references and implies the matching sharp order. The argument applies throughout the large-folding regime with the stated length bound.
+
+#### Exact magnitude recovery for a shrinking guard gap {#ou-native-waypoint-exact-native-magnitude-recovery}
+
+Seven waypoint cosines and four matched baseline cosines give the sharp trial order under $\ell/\varepsilon\le c_0h^{-2}$ even when the known positive gap $\xi$ tends to zero. Use waypoint addresses $30030,1,1155,26,546,21,1430$ and baselines at $30030,1155,546,21$. The seven references include three inverse pairs. The 70 four-column determinants of the eight displacement vectors augmented by a last coordinate $1$ are nonzero, with minimum absolute value $4$. This calculation uses the integer columns from the second rational calibration, subtracting one of each four columns from the others and taking the corresponding three-dimensional determinant.
+
+Put $y=\varepsilon^{-1}\operatorname{proj}_{Q_\varepsilon^\perp}N_-$ and $z=(\sqrt{1-\varepsilon^2\|y\|^2}-1)/\varepsilon^2$. Use the local positive branch in the normal chart. The known positive length $\ell$ implies $\|y\|\asymp r$ and $-z\asymp r^2$ uniformly over unit incoming tangents. For each reference set $L_i=(w_i/(\varepsilon c_i),1)$ and use the lifted vector $U=X(y,z)$. The exact phase offset of its waveform is
+$$
+ F_i(U)=-\frac{X}{\varepsilon^2}\log\!\left(1+\frac{\varepsilon^2 L_iU}{X}\right).
+$$
+Here $F_i(0)=0$. These are individual phase offsets on a draw, distinct from the Poisson phase mean. The seven rows $L_i$ have uniformly invertible four-row submatrices by the affine determinant calculation and the convergence of the actual projected normal chords.
+
+The lifted vectors satisfy $X=-(\|U_{\rm t}\|^2+\varepsilon^2U_4^2)/(2U_4)$ for $X>0$, where $U_{\rm t}$ is the first three coordinates. In the formula for $F_i(U)=-L_iU+R_i(U)$, write $s=L_iU$, $V=\|U_{\rm t}\|^2+\varepsilon^2U_4^2$ and $\psi(t)=(t-\log(1+t))/t^2$, extended smoothly at zero. Then
+$$
+ R_i(U)=-2\varepsilon^2 U_4\,(s^2/V)\,\psi(-2\varepsilon^2U_4s/V).
+$$
+On the cone $|U_4|\le C r\|U_{\rm t}\|$, the nonzero vectors obey $|R_i(U)|\le C'\varepsilon^2 |U_4|$. The derivative is $O(\varepsilon^2)$ there. Indeed the bounded factor of $U_4$ is homogeneous of degree zero and its derivative is $O(1/\|U_{\rm t}\|)$ by the displayed rational expression, uniformly for small $\varepsilon,r$. For two points on the admissible set, either their distance is at least half the larger tangent norm, when the absolute estimate suffices, or the intervening segment stays in a fixed widening of the cone with tangent norm comparable to the larger one. In the latter case integrate the derivative bound. Thus $R_i$ is pairwise Lipschitz with constant $O(\varepsilon^2)$, including the vertex. Also $|R_i(U)+R_i(U')|\le C'\varepsilon^2\|U+U'\|$ since both fourth coordinates are nonpositive.
+
+Partition the seven indices by the relative signs of $F_i(U)$ and $F_i(U')$. On a part of at least four indices the magnitude differences yield, up to coordinatewise signs, either the differences or the sums of the signed offsets. In the first case use the Lipschitz bound for $R_i(U)-R_i(U')$, and in the second use the bound for their sum. The least singular value of the four selected rows absorbs the $O(\varepsilon^2)$ term in both cases. Hence
+$$
+ \min\bigl(\|U-U'\|,\|U+U'\|\bigr)
+ \le C\,\bigl\|\,|F(U)|-|F(U')|\,\bigr\|_\infty .
+$$
+
+Apply the same baseline screening and folded difference measurements as above. They give $|F_i(U)|$ to error $O(\zeta)$ on every accepted draw with $X\le M$, because all the exact waypoint offsets have size $O(Xr)$. This time fit the exact magnitudes over the compact set of physical inputs $T\in S^2$, $0\le X\le M$. Accept when the fitted tangent component has norm at least $c_* X_0r$, with $c_*>0$ small compared to the uniform lower bound on $\|y\|/r$. By stability the fit has tangent component within $O(\zeta)$ of the true one up to sign. Accordingly accepted draws with $X\le M$ have $X\ge cX_0$ and the guaranteed good band still passes the test for large $D$.
+
+For the known length let $J_\ell(T)=y(T)/\|y(T)\|$. This sphere map is $C^1$-close by $O(\ell)$ to $J_0(T)=-dN(T)/\|dN(T)\|$. The latter has a uniform inverse Lipschitz bound. Integrating the derivative of $J_\ell-J_0$ along a shortest great-circle arc, whose length is at most $\pi/2$ times its chord, gives the same lower Lipschitz bound up to a fixed constant for $J_\ell$. For a fit in the same sign branch, normalization of the two tangent components thus bounds the physical tangent error by $O(\zeta/(Xr))$. In the opposite branch the bound $\|U+U'\|\le C\zeta$ forces $(X+X')r^2\le C'\zeta$ by the common sign of both fourth coordinates. Since $J_\ell(-T)+J_\ell(T)=O(\ell)$ and $\ell=\varepsilon r\le C''\zeta/(Xr)$ in this branch, the inferred physical lines also differ by only $O(\zeta/(Xr))$. Taking large $D$ gives error $O(\xi/D)$ without a condition relating $r$ and $\xi$. The same count of good zero ordinates and tail votes then gives the sharp trial and total-read order.
+
+#### A uniform count down to finite folding {#ou-native-waypoint-original-finite-folding}
+
+The original eleven readings work uniformly for $h\ge h_->0$, with $\ell/\varepsilon\le c_0h^{-2}$ and $c_0$ sufficiently small depending on $h_-$. Choose $D$ large enough that $X_0=Dh^2$ has a sufficiently large fixed lower bound. Each distinct scaled baseline clock $b_i^0$ stays bounded above and below by positive constants. In $[X_0,2X_0]$, the subset where $\operatorname{dist}(Xb_i^0,\pi\mathbb Z)<3d$ has length at most $(6d/\pi)X_0+O(d)$ for each baseline and consists of $O(X_0+1)$ intervals. Thus the joint good set contains a fixed fraction of the band's length for small fixed $d$. Its number of intervals is $O(X_0)$ uniformly. In ordinate units let $T=X_0/(\kappa\varepsilon^2)$. The zero-counting main term on the good set is at least $cT\log T$, whereas the interval remainders total $O(X_0\log T)$. Their ratio is $O(\varepsilon^2)$ uniformly even when $h$ varies. The Poisson weight gives a good probability at least $c'\log T/T$. For large fixed $K$ the tail above $KX_0$ has probability less than half this bound. The phase offset bound $KX_0r\le KDc_0$, the known guard gap, and the same eleven-reading fit and vote apply with these constants. The midpoint obstruction using the bound $|\cos y-\cos y'|\le |y-y'|$ gives the matching order $\Theta(T/\log T)$. On a fixed positive bounded range of $h$, this is also $\Theta(H/\log H)$. No shorter programmable reference is used in this part of the finite-folding experiment.
+
+### Reading a prime-power jump with integer multiples of the Qian clock {#ou-native-qian-prime-grid}
+
+Keep the exact terminal-equivalent pair and let $G=1$ for the history admitted by Qian and $G=0$ for the history that halts. Put $a=\kappa c_\varepsilon$ at a fixed positive gain and choose a fixed prime power $m$ with $u=\log m$. The same signed Poisson ordinate of width $1/2$ is retained throughout each trial. A coherent reference at lag $u$ and the guarded read at lag $aG$ give the score $2\cos(\gamma u)(\cos(\gamma aG)-1)$. By the cosine addition formula this is the symmetric three-point difference at $u$ on admission and is zero on rejection. If that reference uses one Qian overlap, its reference gain must be $u/c_\varepsilon\sim u/(3\varepsilon^2)$.
+
+An integer grid allows a common fixed gain. On an independently prepared reference channel, traverse the actual short Qian arc back and forth. Its two orientations have the same positive overlap clock $c_\varepsilon$. Each reference leg uses the per-leg normal reset and retains the accumulated phase, giving a reference lag $ja$ after $j$ legs. The calibration channel is allowed to reverse at the endpoints, while the tested history executes the guarded continuation exactly once or halts. Set $j=\lfloor u/a\rfloor$, $v=ja$ and $\theta=u/a-j$. Read the reference at $v$ and $v+a$, and the guarded cosine at $aG$, with the same ordinate. The three readings give
+$$
+ Y=2[\cos(\gamma v)+\cos(\gamma(v+a))][\cos(\gamma aG)-1].
+$$
+Thus the trial costs three cosine readings and at most $j+1$ reference legs, with $j\asymp\varepsilon^{-2}$. The two reference readings use successive clock values in the same preparation. [Additive clock on the physical routes](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
+
+On admission $Y=D_j+D_{j+1}$, where $D_k$ is the centered $(1,-2,1)$ cosine difference at $ka$ with spacing $a$. Equivalently, the coefficients of $Y$ at the four consecutive nodes $(v-a,v,v+a,v+2a)$ are $(1,-1,-1,1)$. The explicit formula gives the derivative jump $J_m=\Lambda(m)/(2Z\sqrt m)$ at $u$. Taylor expansion on each side gives an affine term plus $J_m(s-u)_+$ and a remainder $O((s-u)^2)$. Consequently $\mathbb E D_j=J_ma(1-\theta)+O(a^2)$ and $\mathbb E D_{j+1}=J_ma\theta+O(a^2)$ uniformly in $\theta$. In particular $\mathbb E Y=J_ma+O(a^2)$ uniformly across every position of the prime power within the grid cell. Rejection gives $Y=0$ on every trial. [Explicit formula and derivative jump](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+For any fixed coefficients $d_i$ of sum zero on these four nodes, write $W(t)=\sum_{i\le t}d_i$ for their cumulative step function on the unit index grid. The variance of the corresponding linear combination of cosines is
+$$
+ \frac{a\log(1/a)}{4Z}\int W(t)^2\,dt+O(a).
+$$
+Indeed the cosine product formula gives half the contribution from the arguments $a|i-k|$ and half from the sum of the two nodes. The latter arguments are within $O(a)$ of $2u$, where the phase mean is locally Lipschitz. The sum-zero condition cancels the constant terms in both contributions. The cusp of $F$ at zero gives the coefficient $-\sum_{i,k}d_id_k|i-k|/(8Z)$ in the first contribution. Use $|i-k|=\int(\mathbf1_{i\le t}-\mathbf1_{k\le t})^2dt$ and $\sum_i d_i=0$ to obtain the integral above. The squared mean of the score is $O(a^2)$. For $(1,-1,-1,1)$ the three consecutive values of $W$ are $1,0,-1$. Hence
+$$
+ \operatorname{Var}(Y)=\frac{a\log(1/a)}{2Z}+O(a)
+$$
+on admission. For $n\sim s\log(1/a)/a$, $s>0$, bounded row variables and $n\operatorname{Var}(Y)\to\infty$ give $\overline Y/a\Rightarrow \mathcal N(J_m,1/(2Zs))$. The variance bound also gives any fixed relative mean-estimation precision at fixed confidence with $O(\log(1/a)/a)$ trials.
+
+If the fractional position $\theta$ is calibrated, the leading variance can be reduced among stencils on these four nodes that cancel constants and affine terms. The two adjacent centered differences span that space. Their covariance to leading order is $a\log(1/a)/(4Z)$ times the matrix with diagonal entries $2$ and off-diagonal entries $-1$, obtained from their cumulative vectors $(1,-1,0)$ and $(0,1,-1)$. Minimizing this positive definite quadratic form at unit jump response gives weights $(2-\theta,1+\theta)/[2(1-\theta+\theta^2)]$ on $(D_j,D_{j+1})$. Their leading variance coefficient is $3/[8Z(1-\theta+\theta^2)]$. The same three cosine readings implement these weights by replacing the unweighted sum of the reference cosines with the weighted sum. The unweighted estimator keeps the full jump without calibrating $\theta$.
+
+For arbitrary additive reading errors bounded by $\alpha$ on each reference and $\beta$ on the guarded cosine, the absolute difference between the expected observed and ideal scores is bounded by
+$$
+ 2\beta\,\mathbb E|\cos(\gamma v)+\cos(\gamma(v+a))|
+ +4\alpha[1-F(aG)]+4\alpha\beta.
+$$
+This follows by expanding the product, so the bound also holds on the absolute difference of expectations for errors depending on the ordinate. Reference-only error is multiplied by the gated deficit, whereas a guarded cosine error enters in first order even on rejection. In particular, small fixed multiples of $\alpha=1/\log(1/a)$ and $\beta=a$ suffice for fixed relative precision at fixed confidence, by the same variance bound for the ideal score and Markov's inequality for the average ideal gated deficit. These bounds use the common signed ordinate in each trial and a separate coherent reference channel.
+
+#### The sharp-height response of the integer-grid reading {#ou-native-qian-prime-grid-finite-height}
+
+Condition on the inclusive cutoff $0<|\gamma|\le H$. Keep all analytic multiplicities and write $q_H=\Pr(|\gamma|\le H)$ before conditioning. As $a\downarrow0$ and $aH\to h\in(0,\infty)$, the admitted mean and variance satisfy, uniformly in the fractional grid position $\theta$,
+$$
+ \frac{\mathbb E_H Y}{a}=J_m C_h(\theta)+o(1),\qquad
+ \frac{\operatorname{Var}_H(Y)}{a\log(1/a)}=V_h+o(1),
+$$
+where
+$$
+ C_h(\theta)=\frac{2}{\pi}\int_0^h
+ \frac{[\cos(y/2)-\cos(3y/2)]\cos((1/2-\theta)y)}{y^2}\,dy,
+ \qquad
+ V_h=\frac{1}{\pi Z}\int_0^h\frac{[\cos(y/2)-\cos(3y/2)]^2}{y^2}\,dy .
+$$
+The mean and variance on rejection are zero for every $H$. The mean transfer $C_h$ is strictly positive for every $h>0$ and $0\le\theta\le1$. It tends uniformly to $1$ as $h\to\infty$ and is $2h/\pi+O(h^3)$ as $h\downarrow0$. The variance transfer is independent of the offset inside the grid cell.
+
+To prove the mean formula put $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$. The admitted score is $\Re[e^{iu\gamma}f_\theta(a\gamma)]$ and is even in $\gamma$. For positive ordinates its unnormalized conditional mean uses the weight $1/[Z(\gamma^2+1/4)]$. By the sharp Landau estimate at the single fixed frequency $x=m$, the critical-line input gives
+$$
+ \sum_{0<\gamma\le t}e^{iu\gamma}=-\frac{\Lambda(m)}{2\pi\sqrt m}\,t+O_m(\log^2(2+t)).
+$$
+The multiplicity and cutoff in the sum are those of the readout. Write $f_\theta(y)=y^2 g_\theta(y)$, with uniformly bounded $g_\theta,g'_\theta$ on every fixed compact interval. Partial summation against $f_\theta(at)/(t^2+1/4)=a^2 g_\theta(at)t^2/(t^2+1/4)$ gives an error $O_m(a^2\log^2(2+H))$ for bounded $aH$. The boundary term has this size. In the integral the weight derivative is bounded by a constant times $a^3+a^2 t/(t^2+1/4)^2$, which gives the same bound. In the main term, replacing $t^2/(t^2+1/4)$ by $1$ costs $O(a^2)$ by integrability of their difference on the positive half-line. Take real parts, divide by $Zq_H$ and set $y=at$ to obtain $J_m a C_{aH}(\theta)/q_H$ with the stated error. Here $q_H\to1$. [Landau sum with right-closed cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+For the second moment use $(\Re z)^2=|z|^2/2+\Re(z^2)/2$. The second term uses the same Landau argument at $m^2$ with $f_\theta^2$ and contributes $O(a)$ uniformly. For the first term the rescaled positive-ordinate Poisson measure at $y=a\gamma$, divided by $a\log(1/a)$, converges on closed compact bands inside $(0,\infty)$ to $dy/(2\pi Z y^2)$ by the Riemann–von Mangoldt estimate and summation by parts. The contribution of $y\le b$ tends uniformly to zero as $b\downarrow0$ after this normalization. Indeed $|f_\theta(y)|^2\le C y^4$ near zero and the sum of $\gamma^2$ over $0<\gamma\le b/a$ is $O((b/a)^3\log(2+b/a))$. The fixed finite endpoint $h$ has zero mass in the limit, so the cutoff moving with $aH$ gives the displayed integral. The mean is $O(a)$ and its square disappears at this scale. [Poisson zero-count scaling for the actual overlap phase](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
+
+For positivity put $P_h(x)=\pi^{-1}\int_0^h(1-\cos(xy))y^{-2}\,dy$. Then $C_h(\theta)$ is exactly $P_h(1+\theta)-P_h(\theta)+P_h(2-\theta)-P_h(1-\theta)$. For $x>0$, $P_h'(x)=\pi^{-1}\int_0^{hx}(\sin t)/t\,dt>0$. The integral is positive on $(0,\pi]$. Beyond $\pi$, successive full half-period integrals have strictly decreasing absolute sizes, and the smallest partial value within any negative half-period is at its right endpoint. Thus the two displayed differences are both positive. As $h\to\infty$, $P_h(x)\to|x|/2$ with uniform error $O(1/h)$, giving the uniform full-height coefficient. Taylor expansion of the integrand at zero gives the small-$h$ coefficient.
+
+When $aH$ stays in a compact positive interval, the mean with the actual cutoff has error $O_m(a^2\log(1/a))$ and the variance has error $O_m(a)$ after subtracting $a\log(1/a)V_{aH}$. To save one logarithm in the mean, average the horizontal integral of $|m^s\zeta'(s)/\zeta(s)|$ over heights in $[T,T+1]$ and real parts in $[-1/4,2]$. On the right of the critical line, the local partial-fraction expansion gives $O(\log T)$ total multiplicity in a fixed-width interval of ordinates and an $O(\log T)$ remainder. Each local pole contributes a bounded double integral since $|s-\rho|^{-1}$ is locally integrable in two real variables. The functional equation gives the same bound on the left. At a height selected by the average, the right vertical edge gives the main term $\Lambda(m)T$ by the Dirichlet series. On the left edge its reflected Dirichlet series has nonzero frequencies $\log(mn)$. The gamma-factor derivative is $-\log(t/(2\pi))+O(1/t)$ there. After multiplication by $m^{it}$, integration by parts gives an $O_m(\log T)$ contribution. The residue sign of $-\zeta'/\zeta$ gives the negative prime term in the Landau sum. Returning to the right-closed cutoff changes only $O(\log T)$ ordinates with multiplicity, so the improved remainder holds at every $T$ and carries through the same partial summation. The discarded Poisson mass is $O(\log H/H)$, which absorbs $q_H^{-1}-1$ at this precision. [Local partial-fraction bound](https://github.com/the-omega-institute/trureturing/blob/289b46ff4159c949e14afa21826daae575084693/D5/S3/Weil/ZetaExplicit/Landau.lean#L521)
+
+For the improved variance error apply the Riemann–von Mangoldt formula by partial summation directly to $|f_\theta(at)|^2/(t^2+1/4)$. Its counting remainder contributes $O(a^2\log(1/a))$. In the main term the weight derivative of the zero-count main function contributes $\log(1/a)+\log(y/(2\pi))$ after the change of variable. The second logarithm gives only $O(a)$ because $f_\theta(y)=O(y^2)$ at zero. The $m^2$ term is already $O_m(a)$. This gives the stated error uniformly in $\theta$ with the actual height $aH$.
+
+#### Vanishing and unbounded scaled zero cutoffs {#ou-native-qian-prime-grid-extreme-heights}
+
+Keep the shared-ordinate admitted score and the inclusive conditional cutoff of the preceding finite-height calculation. Take $a\downarrow0$ and $H\to\infty$, with all zero multiplicities retained. The two extreme limits are
+$$
+\begin{array}{ll}
+ aH\to0:&\displaystyle \mathbb E_H Y\sim\frac{2J_m}{\pi}a^2H,\qquad
+ \operatorname{Var}_H(Y)\sim\frac{a^4H^3\log H}{3\pi Z},\\[4pt]
+ aH\to\infty:&\displaystyle \mathbb E_H Y\sim J_m a,\qquad
+ \operatorname{Var}_H(Y)\sim\frac{a\log(1/a)}{2Z}.
+\end{array}
+$$
+Both limits are uniform in $0\le\theta\le1$. The score on rejection is identically zero at every cutoff. In the first limit the logarithm in the variance is $\log H$. Its ratio to $\log(1/a)$ need not tend to one.
+
+For $aH\to0$ the bounded-height partial summation proof gives
+$$
+ \mathbb E_H Y=\frac{J_m a}{q_H}C_{aH}(\theta)+O_m(a^2\log^2(2+H)/q_H).
+$$
+Using $C_h(\theta)=2h/\pi+O(h^3)$ uniformly and $q_H\to1$ proves the mean assertion, since $\log^2(2+H)/H\to0$.
+
+For the variance, write the Taylor expansion on the entire admitted band as $Y=-2a^2\gamma^2\cos(u\gamma)+O(a^3|\gamma|^3)$, uniformly in $\theta$. Squaring it and summing with the positive-ordinate weight $1/[Zq_H(\gamma^2+1/4)]$ produces an error $O(a^5 H^4\log H/q_H)$, by the zero count. Replacing $\gamma^4/(\gamma^2+1/4)$ by $\gamma^2$ costs $O(a^4 H\log H/q_H)$. The cosine-square identity then gives
+$$
+ \mathbb E_H Y^2=\frac{2a^4}{Zq_H}
+ \sum_{0<\gamma\le H}\gamma^2[1+\cos(2u\gamma)]
+ +o(a^4H^3\log H).
+$$
+Riemann–von Mangoldt and summation by parts give $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$. Sharp Landau at the fixed prime power $m^2$ and the same partial summation give an oscillatory sum of size $O_m(H^3+H^2\log^2(2+H))$. The squared mean is $O_m(a^4H^2)$ and disappears at the second-moment scale. This proves the first variance assertion.
+
+For independent draws from the conditional law, $n\sim sH\log H$ with $s>0$ gives
+$$
+ \frac{\pi\overline Y}{2a^2H}\ \Rightarrow\ \mathcal N\left(J_m,\frac{\pi}{12Zs}\right).
+$$
+Indeed $|Y|\le C a^2 H^2$ and the standard deviation of the centered row sum is asymptotic to $\sqrt{s/(3\pi Z)}a^2H^2\log H$. The ratio tends to zero, verifying the Lindeberg condition. Apply the variance formula above to the scaled sample mean. The same bounded perturbation calculation as for the full-height readout gives expected absolute score perturbation at most $4\beta+4\alpha\mathbb E_H(1-\cos(a\gamma))+4\alpha\beta$ for reference and guard error bounds $\alpha,\beta$ on admission. Here $\mathbb E_H(1-\cos(a\gamma))=O(a^2H\log H)$ by $1-\cos t\le t^2/2$ and the zero count. Thus small fixed multiples of $1/\log H$ and $a^2H$ suffice for fixed relative precision at fixed confidence when $s$ is sufficiently large, and the corresponding little-oh bounds give a perturbation converging to zero in probability in the displayed normalized estimator by Markov's inequality.
+
+For $aH\to\infty$, put $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$. Both it and its derivative are uniformly bounded on the real line. The omitted mean is the real part of the sum over $\gamma>H$ of $e^{iu\gamma}f_\theta(a\gamma)/[Z(\gamma^2+1/4)]$. Write the Landau cumulative sum as $-\Lambda(m)t/(2\pi\sqrt m)+R_m(t)$, with $R_m(t)=O_m(\log^2(2+t))$. Partial summation on $(H,\infty)$ bounds the main integral by $O_m(H^{-1})$, the remainder boundary by $O_m(H^{-2}\log^2(2+H))$, and the integral of the remainder against the weight derivative by $O_m((a/H+H^{-2})\log^2(2+H))$. These estimates use the bound $C(a/t^2+t^{-3})$ for the derivative at $t\ge H\ge1$. The resulting total is $o(a)$ under the sole assumption $aH\to\infty$. Dividing by $q_H\to1$ and applying the full-height mean gives the second mean assertion.
+
+The absolute omitted Poisson mass is $O(\log H/H)$. With $h=aH\to\infty$, its ratio to $a\log(1/a)$ is bounded by a constant times $(1+\log h/\log(1/a))/h$, which tends to zero. The bounded score therefore has a conditional second moment differing from the original one by $o(a\log(1/a))$, including the effect of normalization by $q_H$. The full-height variance and bounded-row central limit theorem consequently hold also for this growing cutoff, with $n\sim s\log(1/a)/a$ and estimator $\overline Y/a$. No rate of growth of $h$ beyond divergence is needed.
+
+#### Optimal adjacent differences under a sharp cutoff {#ou-native-qian-prime-grid-optimal-stencil}
+
+Use the two scores $D_j=2\cos(\gamma v)[\cos(aG\gamma)-1]$ and $D_{j+1}=2\cos(\gamma(v+a))[\cos(aG\gamma)-1]$ implemented by the same three readings. Their mean vector on admission, divided by $J_m a$, approaches $c_h=(c_0,c_1)^T$ for $aH\to h\in(0,\infty)$, where
+$$
+ c_0=\frac{2}{\pi}\int_0^h\frac{(1-\cos y)\cos(\theta y)}{y^2}\,dy,
+ \qquad c_1=c_0\big|_{\theta\mapsto1-\theta}.
+$$
+The covariance matrix divided by $a\log(1/a)$ approaches
+$$
+ K_h=\begin{pmatrix} d&e\\ e&d\end{pmatrix},\quad
+ d=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2}{y^2}\,dy,\quad
+ e=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2\cos y}{y^2}\,dy.
+$$
+The convergence is uniform in the cell position and on compact positive height intervals when the integrals use the actual $h=aH$. For the means apply the finite-height Landau calculation separately with envelopes $-2(1-\cos y)e^{-i\theta y}$ and $-2(1-\cos y)e^{i(1-\theta)y}$. For the mixed second moment use the cosine product formula. The difference-frequency product gives $\cos y$ in the off-diagonal integral, and the sum-frequency product uses Landau at $m^2$, contributing $O_m(a)$. The diagonal computation is the same with the difference frequency zero. Both mean products are $O_m(a^2)$.
+
+The two eigenvalues $\lambda_\pm=d\pm e$ are positive because the integrands $(1-\cos y)^2(1\pm\cos y)/y^2$ are nonnegative and strictly positive on subintervals. Also $c_0+c_1=C_h(\theta)>0$. For $n\sim s\log(1/a)/a$, the minimum limiting variance among deterministic linear combinations with unit leading jump response is $1/(sQ_h)$, where
+$$
+ Q_h=c_h^T K_h^{-1}c_h=\frac{(c_0+c_1)^2}{2\lambda_+}+\frac{(c_0-c_1)^2}{2\lambda_-}.
+$$
+It is attained by $\overline{w_0D_j+w_1D_{j+1}}/a$ with $w=K_h^{-1}c_h/Q_h$. The response constraint is $w^Tc_h=1$. Cauchy–Schwarz for the positive quadratic form proves optimality. The centered estimator multiplied by $\sqrt{sQ_h}$ converges to the standard normal even for varying offsets $\theta$, using the actual $h=aH$. Indeed the weights are bounded uniformly on compact positive height intervals and the variance asymptotics are uniform, so bounded row variables give the Lindeberg condition. Along any convergent offset subsequence the estimator itself converges to the Gaussian with mean $J_m$ and the corresponding displayed variance. This choice uses the calibrated cell position; it introduces no additional reading. The unweighted sum with normalization by $C_h(\theta)$ uses only the symmetric direction.
+
+As $h\to\infty$, $c_h\to(1-\theta,\theta)^T$ uniformly and $K_h\to(4Z)^{-1}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$. These integrals follow either from the full-height calculation or by expanding the trigonometric products into $1-\cos(ky)$ and integrating. Thus the weights and variance reduce to the full-height optimal stencil. The same optimal covariance and response also apply in the simultaneous limit $aH\to\infty$, with no growth-rate restriction. Each individual score has a bounded complex envelope and derivative. The signed mean tail bound of the preceding long-height proof applies to each score, giving $o(a)$, and their bounded products have omitted moments $O(\log H/H)=o(a\log(1/a))$. The normalization by $q_H$ has the same negligible effect. Since the limiting full-height covariance is positive definite, its inverse and the optimal normalized variance converge uniformly in the offset. As $h\downarrow0$, Taylor expansion gives uniformly
+$$
+ c_0+c_1=2h/\pi+O(h^3),\quad c_0-c_1=(1-2\theta)h^3/(6\pi)+O(h^5),
+ \qquad \lambda_+=h^3/(6\pi Z)+O(h^5),\quad \lambda_-=h^5/(40\pi Z)+O(h^7).
+$$
+In the limiting finite-height experiment, the two weights have
+$$
+ w_0+w_1=\pi/h+O(h),\qquad w_0-w_1=5\pi(1-2\theta)/(9h)+O(h),\qquad
+ Q_h^{-1}=\pi h/(12 Z)+O(h^3).
+$$
+The relative information gain from the antisymmetric direction is $\frac{5}{108}(1-2\theta)^2h^2+O(h^4)$, obtained by dividing the second summand of $Q_h$ by its first. These expansions concern the finite-height transfer matrices. In a simultaneous short-height limit one must also account for the small sine response and the smaller eigenvalue, as follows.
+
+Let $H\to\infty$, $aH\to0$ at an arbitrary rate. Write $S=D_j+D_{j+1}$, $A=D_j-D_{j+1}$ and $u=\log m$. Their entire-band expansions are
+$$
+ S=-2(a\gamma)^2\cos(u\gamma)+O((a|\gamma|)^3),\qquad
+ A=-(a\gamma)^3\sin(u\gamma)+O((a|\gamma|)^4),
+$$
+uniformly in the cell position. The short-height calculation gives the leading mean and variance of $S$. The fixed-frequency Landau estimate gives a stronger directional bound for $A$,
+$$
+ |\mathbb E_H A|=O_m(a^4H^3+a^3 H\log^2(2+H)).
+$$
+Indeed its complex envelope is $-2(1-\cos y)(e^{-i\theta y}-e^{i(1-\theta)y})=iy^3+O(y^4)$. Its real part is $O(y^4)$, and the derivative of the full envelope divided by $t^2+1/4$, evaluated at $y=at$, has size $O(a^3)$ for $aH\le1$. The real Landau main term is therefore $O_m(a^4H^3)$ and the sharp-cutoff remainder contributes $O_m(a^3 H\log^2(2+H))$ by partial summation. Dividing by $q_H\to1$ preserves the bound.
+
+By Riemann–von Mangoldt, $\sum_{0<\gamma\le H}\gamma^4\sim H^5\log H/(10\pi)$. Squaring the expansion of $A$, replacing $\gamma^6/(\gamma^2+1/4)$ by $\gamma^4+O(\gamma^2)$, and using Landau at $m^2$ to bound the oscillatory term give
+$$
+ \operatorname{Var}_H A\sim\frac{a^6H^5\log H}{20\pi Z}.
+$$
+The squared Taylor error and its cross term are negligible because $aH\to0$, and the mean bound above gives a negligible squared mean. The leading mixed second moment of $S,A$ uses the weighted sum $\sum_{0<\gamma\le H}\gamma^3\sin(2u\gamma)$, whose absolute value is $O_m(H^3\log^2(2+H))$ by the imaginary part of Landau at $m^2$. The remaining terms are $O(a^6H^5\log H+a^5H^2\log H)$ after the same denominator replacement. Subtracting the mean product thus gives
+$$
+ \operatorname{Cov}_H(S,A)=o(a^5H^4\log H).
+$$
+These estimates imply asymptotic decorrelation after dividing the two scores by their respective standard deviations. Moreover $\mathbb E_H S/\sqrt{\operatorname{Var}_H S}\sim J_m\sqrt{12Z/(\pi H\log H)}$, while the standardized mean of $A$ is $O_m((aH+\log^2(2+H)/H)/\sqrt{H\log H})=o((H\log H)^{-1/2})$. If $\mu$ and $\Sigma$ denote the actual conditional mean and covariance of $(S,A)$, the quadratic-form optimum is consequently
+$$
+ \mu^T\Sigma^{-1}\mu\sim\frac{12ZJ_m^2}{\pi H\log H}.
+$$
+The covariance is positive definite for all sufficiently large $H$ along the limit, by asymptotic decorrelation. For every deterministic linear combination with nonzero mean the squared mean divided by its variance is bounded by this exact quadratic-form optimum. The unweighted $S$ attains the leading bound. In particular the minimum per-trial variance after calibrating the mean to $J_m$ is asymptotic to $\pi H\log H/(12Z)$, uniformly in $\theta$, even if the weights are allowed to diverge with the cutoff or offset. This makes the scale $H\log H$ sharp within the specified linear readouts. Both scores remain identically zero on rejection.
+
+#### A smaller effective cutoff from the same guarded reading {#ou-native-qian-prime-grid-virtual-cutoff}
+
+The sharp short-height linear bound concerns deterministic linear combinations of the two differences. The raw guarded cosine also permits a nonlinear selection. Keep the same fixed-gain, three-reading architecture, and let $K\to\infty$, $aK\to0$, while the actual inclusive cutoff $H\ge K$ is arbitrary, including $H=\infty$. Define
+$$
+ T=Y\,\mathbf 1\{\cos(aG\gamma)\ge\cos(aK)\}.
+$$
+No ordinate is directly read. The indicator uses the already retained guarded cosine. Under the conditional signed Poisson law at the actual cutoff, the admitted statistic has, uniformly in the grid offset,
+$$
+ \mathbb E_H T\sim\frac{2J_m}{\pi}a^2K,\qquad
+ \operatorname{Var}_H(T)\sim\frac{a^4K^3\log K}{3\pi Z}.
+$$
+It vanishes exactly on rejection. In particular independent draws $n\sim sK\log K$ give $\pi\overline T/(2a^2K)\Rightarrow\mathcal N(J_m,\pi/(12Zs))$. Thus when $K/H\to0$ the same three raw readings admit a nonlinear statistic with the sample scale of a smaller cutoff. The gain and the physical guarded continuation are unchanged.
+
+On admission, the retained interval about zero is $0<|\gamma|\le K$. There are also folded intervals about the nonzero multiples of $2\pi/a$. Write $I_j=[2\pi j/a-K,2\pi j/a+K]\cap(0,H]$ for $j\ge1$ on the positive axis. For $H=\infty$, let $q_H=1$. For general $H\ge K$, the principal interval contributes the short-height first and second moments at $K$, multiplied by $q_K/q_H\to1$.
+
+For an alias interval put $f_\theta(y)=-2(1-\cos y)(e^{-i\theta y}+e^{i(1-\theta)y})$, so the admitted score is $\Re(e^{iu\gamma}f_\theta(a\gamma))$. At each $2\pi j$ the envelope has a double zero. Throughout $I_j$ we have $|f_\theta(at)|\le C a^2K^2$, $|f'_\theta(at)|\le C aK$, and $t\asymp j/a$. Thus the weight $w(t)=f_\theta(at)/(t^2+1/4)$ obeys
+$$
+ \sup_{I_j}|w|\le C a^4K^2/j^2,\qquad
+ \int_{I_j}|w'|\le C a^4K^2/j^2.
+$$
+The same estimates hold when the actual upper cutoff truncates the interval. Apply sharp Landau at $m$ and partial summation on each closed or truncated interval. Its main integral is $O_m(a^4K^3/j^2)$, and its remainder, including both endpoint terms, is $O_m(a^4K^2\log^2(2+j/a)/j^2)$. The left endpoint uses the left limit of the cumulative sum if an ordinate lies exactly there, which has the same Landau remainder bound. Summing over all $j\ge1$, taking real parts and dividing by $Zq_H$, the total mean of the folded intervals is
+$$
+ O_m(a^4K^3+a^4K^2\log^2(1/a))=o(a^2K).
+$$
+This uses $aK\to0$ and $a\log^2(1/a)\to0$, and it requires no limit on $aH$.
+
+For the second moment, Riemann–von Mangoldt bounds the number of ordinates with multiplicity in $I_j$ by $C(K+1)\log(2+j/a)$. The positive-ordinate Poisson weight there is $O(a^2/j^2)$ and the squared score is $O(a^4K^4)$. Summing gives a total folded second moment $O(a^6K^5\log(1/a))$. Relative to the principal second moment its order is
+$$
+ (aK)^2\frac{\log(1/a)}{\log K}\longrightarrow0.
+$$
+Indeed if $\log K\ge\frac12\log(1/a)$ the ratio of logarithms is bounded. Otherwise $(aK)^2\le a$ and $a\log(1/a)/\log K\to0$. The squared mean is again negligible. This gives the two asserted moments. On every retained interval $|T|\le Ca^2K^2$, and for the stated sample count the centered row-sum standard deviation is of order $a^2K^2\log K$. The bounded-row Lindeberg argument therefore gives the claimed normal limit.
+
+There is also a bounded-reading-error version. Suppose each reference cosine has additive error at most $\alpha=o(1/\log K)$ and the guarded cosine at most $\beta=o(a^2K)$. Compute the same product and indicator using these observed values. On admission, the indicator changes only when the distance $d(t)$ of the positive ordinate $t$ from $(2\pi/a)\mathbb Z$ satisfies
+$$
+ |d(t)-K|\le C\beta/(a^2K)=:\delta=o(1).
+$$
+To see this, $1-\cos(a d)$ is strictly increasing for $0\le d\le\pi/a$. A guard ambiguity implies its value differs from $1-\cos(aK)$ by at most $\beta=o(a^2K^2)$, which puts $d$ between $K/2$ and $2K$ for sufficiently small $aK$. The derivative there is bounded below by a positive constant times $a^2 K$, giving the inequality.
+
+On the principal boundary band, the zero count is $O((\delta+1)\log K)$, and the magnitude of the exact score times the probability weight is $O(a^2)$ per ordinate. Thus its contribution to the expected absolute score perturbation is $O(a^2\log K)$. The corresponding bands about the folded interval endpoints have zero count $O((\delta+1)\log(2+j/a))$ and weighted score $O(a^4K^2/j^2)$ per ordinate. Their total is $O(a^4K^2\log(1/a))$. Both boundary contributions are $o(a^2K)$ uniformly in $H\ge K$. This argument allows an ordinate exactly on a threshold and arbitrary ordinate-dependent errors.
+
+Inside any interval retained by the observed indicator, $d(t)\le K+\delta$. The ideal gated deficit has expected value there of size $O(a^2K\log K)$ on the principal interval, by the zero count and $1-\cos(at)\le a^2t^2/2$. The aliases contribute at most $O(a^4K^3\log(1/a))=o(a^2K\log K)$ by the same absolute weight calculation. Expanding the three-reading product gives expected absolute error at most $4\beta+4\alpha\mathbb E_H[(1-\cos(a\gamma))\mathbf1_{\mathrm{observed\ retain}}]+4\alpha\beta$ on the retained set. Including the boundary errors therefore gives $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$. On rejection the product itself has absolute value at most $4(1+\alpha)\beta=o(a^2K)$. Markov's inequality for the sample average shows that the scaled observed and ideal estimators differ by a term converging to zero in probability, so the same normal limit and exact ideal rejection law yield a robust calibrated separation.
+
+#### One guarded cosine suffices with calibrated precision {#ou-native-qian-prime-grid-one-reading}
+
+The integer-grid reference lags are $ja$ and $(j+1)a$, where $j=\lfloor\log(m)/a\rfloor$. Let $z=\cos(aG\gamma)$ be just the guarded cosine. For the Chebyshev polynomials $T_k(\cos x)=\cos(kx)$ define
+$$
+ F_j(z)=2(z-1)[T_j(z)+T_{j+1}(z)].
+$$
+On admission $F_j(z)$ is exactly the original three-reading score $Y$. On rejection $z=1$ and both scores are zero. This identity is pointwise for each signed ordinate, with the original fixed gain and tested physical continuation. It replaces the separately prepared reference channel by deterministic numerical postprocessing of the single retained guard reading. In particular the effective-cutoff statistic is exactly
+$$
+ F_j(z)\,\mathbf1\{z\ge\cos(aK)\}.
+$$
+For arbitrary actual $H\ge K$ (including unbounded height), $K\to\infty$, $aK\to0$, this one-reading statistic has the same moments and normal limit as the preceding folded-cutoff result. Only the guarded physical leg or halt is needed. The degree $j+2$ of the polynomial grows at order $1/a$; it is used in postprocessing, without extra physical clock lags. The pinned Mathlib dependency already proves the polynomial evaluation identity as `Polynomial.Chebyshev.T_real_cos`. [Chebyshev evaluation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
+
+Suppose the single retained cosine has additive error bounded by $\beta$ and clip the observed value to $[-1,1]$ before evaluating the polynomial and threshold. Write
+$$
+ \delta=\frac{\beta}{a^2K}.
+$$
+A sufficient condition for the same limiting estimator at sample count $n\sim sK\log K$ is
+$$
+ \delta=o\big((\log K\,\log\log K)^{-1}\big).
+$$
+Here $K$ is sufficiently large that both logarithms are positive. This gives a bounded-error guarantee for the one-reading architecture with no reference readings. On rejection the clipped observed score has magnitude at most $4\beta$, so its normalized value tends to zero.
+
+To prove the bound, let $z'$ be the clipped observation. Clipping gives $|z'-z|\le\beta$. On admission write $d=d(t)$ for the distance of $t=|\gamma|$ to the nearest multiple of $2\pi/a$, so $z=\cos(ad)$. The observed indicator can differ from the ideal one only when $|d-K|\le C\delta$, by the threshold argument of the preceding proof. Its contribution to the expected absolute error from the ideal score is $O(a^2\log K+a^4K^2\log(1/a))=o(a^2K)$. On the observed retained set $d\le K+C\delta$, so throughout this set $ad=o(1)$.
+
+The polynomial evaluation error on this set satisfies
+$$
+ |F_j(z')-F_j(z)|\le C_m\big[\beta+\min(a^2d^2,\beta d)\big].
+$$
+Indeed expand the difference as $2(z'-z)[T_j(z')+T_{j+1}(z')]+2(z-1)[T_j(z')-T_j(z)+T_{j+1}(z')-T_{j+1}(z)]$. The first term is bounded by $4\beta$. If $1-z\le2\beta$, the second term is $O(\beta)$ by boundedness of $T_k$ on $[-1,1]$. Otherwise every intermediate value between $z$ and $z'$ has deficit comparable to $1-z\asymp a^2d^2$. For a point $r=\cos x$ on that segment, $|T_k'(r)|=k|\sin(kx)|/\sin x\le Ck/(ad)$, since $x\asymp ad$. Multiplying this derivative bound by $1-z$ gives $Ckad\le C_m d$ for $k=j,j+1$ because $a(j+1)\le \log m+a$. Boundedness also gives the second-term bound $C a^2d^2$. These two bounds prove the displayed minimum. The case $d=0$ is covered by the first case.
+
+For the principal interval $d=t$ put $M=\max(1,\beta/a^2)$, where $M\le K/2$ eventually. Sum $a^2t^2$ for $t\le M$ and $\beta t$ above $M$, with the positive-ordinate Poisson weights under the actual cutoff. Riemann–von Mangoldt gives a contribution bounded by
+$$
+ C_m\big[a^2M\log(2+M)+\beta\log(2+K)(1+\log((K+1)/M))\big].
+$$
+For the first term use $t^2/(t^2+1/4)\le1$ and $N(M)=O(M\log(2+M))$. For the second term use $t/(t^2+1/4)\le1/t$ and partial summation with $N(t)=O(t\log(2+t))$. If $\beta<a^2$, division of this bound by $a^2K$ gives $O(\log^2 K/K)$. If $\beta\ge a^2$, then $M=\delta K$ and the ratio is $O_m(\delta\log K(1+\log(1/\delta)))$. This tends to zero under the displayed precision assumption. In fact the function $r(1+\log(1/r))$ increases for $0<r<1$, and substitution of $r=\varepsilon/(\log K\log\log K)$ for $\varepsilon\to0$ gives the limit directly.
+
+On the folded intervals, use the upper choice $\beta d$ in the minimum. There $d\le K+C\delta$, and the bound for their total Poisson probability is $O(a^2K\log(1/a))$. Their contribution divided by $a^2K$ is therefore $O_m(\delta(aK)^2\log(1/a))$, which tends to zero since $(aK)^2\log(1/a)/\log K\to0$ as proved above. The constant $\beta$ term contributes only $O(\delta)$ after normalization. Together with the threshold-band bound this proves $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$, uniformly in the actual cutoff and grid offset. Markov's inequality for the sample mean transfers the normal limit of the ideal one-reading estimator to the perturbed one, even for errors depending on the ordinate.
+
+The logarithmic precision order is sharp for uniform preservation of this specific polynomial-and-threshold estimator under arbitrary ordinate-dependent bounded errors. Fix $\lambda>0$ and take the allowed error size
+$$
+ \beta=\lambda a^2K/(\log K\log\log K),\qquad M=\beta/a^2.
+$$
+There exist such errors producing a positive normalized bias bounded away from zero at $n\sim sK\log K$. In particular a uniform guarantee of the same centered normal limit for this estimator requires the little-oh precision condition whenever the error budget has a nonvanishing ratio to the displayed scale.
+
+To see this, restrict the error to the principal band $L<t\le U=K/2$ with $L=C_m M$ for a sufficiently large fixed constant $C_m$. Then $L\to\infty$ and $U/L\to\infty$. Differentiating the polynomial at $z=\cos(at)$ gives
+$$
+ F_j'(\cos(at))=2[\cos(jat)+\cos((j+1)at)]
+ -2\tan(at/2)[j\sin(jat)+(j+1)\sin((j+1)at)].
+$$
+Since $aj=u-\theta a$, uniformly for $t\le K$ this is $-2ut\sin(ut)+O_m(1+at^2)$. On the subset $|\sin(ut)|\ge1/2$ of the specified band, the derivative has magnitude at least $c_m t$ and keeps its sign throughout the segment of cosine values at distance at most $\beta$ from $z$. Indeed the deficit is comparable to $a^2t^2\gg\beta$ there, so the corresponding perturbed quotient $t'=\arccos(z')/a$ has $|t'-t|\le C\beta/(a^2t)=CM/t$. Taking $C_m$ large makes the phase change $u|t'-t|$ small enough, and $at'\to0$ uniformly. Both endpoints stay inside the principal retained interval. Choose the error $+\beta$ or $-\beta$ in the derivative's direction and use zero error elsewhere. The observed score then increases by at least $c_m\beta t$ on the subset and never decreases.
+
+Write $b(t)=t/(t^2+1/4)$. Riemann–von Mangoldt and partial summation give
+$$
+ \sum_{L<\gamma\le U} b(\gamma)\sim\frac{\log^2U-\log^2L}{4\pi}\asymp\log K\log\log K.
+$$
+The counting remainder contributes $O(\log L/L)$ and replacing $b(t)$ by $1/t$ in the main asymptotic costs $O(\log L/L^2)$. Applying Landau at $m^2$ to the same weight gives $\sum_{L<\gamma\le U} b(\gamma)\cos(2u\gamma)=O_m(\log(U/L)+\log^2(2+L)/L)$, which is smaller than the positive weight sum. Thus the weighted sum of $\sin^2(u\gamma)$ is asymptotically half the total. The pointwise inequality $\sin^2 x\le1/4+(3/4)\mathbf1\{|\sin x|\ge1/2\}$ implies that the selected subset carries a fixed positive fraction of the weight. Since $H\ge K$, its resulting expectation of score increase is at least $c_m\beta\log K\log\log K=c_m\lambda a^2K$ after Poisson normalization. The upper error estimate already proved bounds the normalized expectation by a constant at this precision order. On the chosen band the score change is at most $C_m\beta t$ by the derivative estimate, so the second moment of the change is $O_m(\beta^2K\log K)$. With $n\sim sK\log K$, the variance of its sample average divided by $a^4K^2$ tends to zero. The added normalized bias is therefore concentrated and has a positive lower bound. Along a subsequence it converges to a positive value, shifting the ideal Gaussian calibration. Larger budgets allow the same chosen errors. This proves sharpness for the specified statistic and adversarial error model.
+
+#### An exact Qian clock multiple forces Qian-sized legs {#ou-native-qian-prime-grid-right-cycle}
+
+At the Qian calibration, the eight short addressed actions fix the limiting normal $s=(1+i+j+k)/2$. In the chart $\operatorname{Im}(\bar s N)$ they are exact tetrahedral conjugations by the right units. Their products have a finite orbit of the initial normal and give integral orthogonal transformations of its first derivative $d=(-1,0,1)$. Each leading vertex $z$ has $\|z\|^2=2$. The squared chord between any two leading vertices is at most $8$. The original Qian displacement is $(2,-1,-1)$, with squared norm $6$. Consequently a leg from this orbit with the same normal-overlap clock as the original Qian leg must have leading squared normal chord $6$, by $-\log\langle N,N'\rangle=\|N-N'\|^2/2+O(\|N-N'\|^4)$ and finiteness of the orbit.
+
+If two such legs have leading displacements $p,q$, their limiting physical tangent pairing is proportional to $p\cdot q+(M-1)(\sum p_i)(\sum q_i)/3$, with $M=15+6\sqrt6$. This follows by applying the inverse Gauss differential to both chords and taking the leading geodesic logarithms at the middle point. For integer $p,q$, a zero pairing would force $p\cdot q=0$ by irrationality of $M$. But then $\|p+q\|^2=12$, strictly larger than the maximum squared chord $8$. All finitely many eligible pairings stay nonzero for sufficiently small positive $\varepsilon$. In fact their absolute physical angle cosines have a uniform positive lower bound. [Native orbit chart and inverse Gauss metric](#ou-native-four-short-tangent-probes)
+
+For rational $0<\varepsilon=s_0/t_0<1/4$ in lowest terms, an exact clock multiple also precludes mixing in the shorter legs. Conjugation by the tetrahedral group permutes the eight right units with scalar part $1/2$. Thus the overlaps available at any orbit point are the same as at the initial normal. The imaginary part of $\bar s Q_\varepsilon$ is $(-\varepsilon,-\varepsilon^2,\varepsilon)/(1+\varepsilon^2)$. For an axis sign triple $u$, the overlap is $1-3\|v\|^2/2+(u\cdot v)^2/2$ with this imaginary part $v$. Substitution gives precisely three values
+$$
+ A=\frac{1-\varepsilon^2}{(1+\varepsilon^2)^2},\qquad
+ B_+=\frac{(1+\varepsilon)(1-\varepsilon+2\varepsilon^2)}{(1+\varepsilon^2)^2},\qquad
+ B_-=\frac{(1-\varepsilon)(1+\varepsilon+2\varepsilon^2)}{(1+\varepsilon^2)^2}.
+$$
+The first is the original Qian overlap. A word of total overlap clock $j c_\varepsilon$ must obey $A^n B_+^{k_+}B_-^{k_-}=A^j$ for nonnegative counts $n,k_+,k_-$. If an odd prime $p$ divides $t_0$, its valuation on $A$ is $2v_p(t_0)$ and on either $B_\pm$ it is $v_p(t_0)$. The equality forces $k_++k_-=2(j-n)$. But $B_+^2>A$ and $B_-^2>A$ throughout $0<\varepsilon<1/4$. After multiplication by $(1+\varepsilon^2)^4/\varepsilon^2$, the respective differences are $(1+\varepsilon)(1+3\varepsilon-\varepsilon^2+5\varepsilon^3)$ and $(1-\varepsilon)(1-3\varepsilon-\varepsilon^2-5\varepsilon^3)$, both positive. Hence any positive short count contradicts the required equality.
+
+If $t_0$ is a power of two, $s_0$ is odd and $t_0$ is divisible by four. Each $f_\pm=t_0^2\mp s_0t_0+2s_0^2$ is greater than two and is congruent to two modulo four, so each has an odd prime factor. An odd prime dividing one $f_\pm$ cannot divide the other by their difference $2s_0t_0$. Such a prime divides neither $s_0$ nor $t_0$, by reduction of $f_\pm$ modulo those integers. It cannot divide $t_0\pm s_0$, since there the polynomial reduces to $2s_0^2$ or $4s_0^2$. It also cannot divide $t_0^2+s_0^2$, since subtracting this quantity from $f_\pm$ would give $t_0\equiv\pm s_0$ modulo that prime. In $B_\pm=t_0(t_0\pm s_0)f_\pm/(t_0^2+s_0^2)^2$ this odd prime therefore has positive valuation and occurs in neither other overlap. Comparing valuations forces the corresponding $k_\pm=0$.
+
+In either case every exact integer multiple of the Qian clock on this orbit uses only $A$ legs, and then $n=j$. For sufficiently small rational $\varepsilon>0$, any such word with $j\ge2$ already fails the physical right-join predicate at its first join. The fixed-gain integer-grid construction uses a separate reference channel with permitted reversals.
+
+#### No short right join anywhere in this Qian orbit {#ou-native-qian-orbit-right-join}
+
+At the same Qian source, the 12-point orbit under the eight short addressed actions contains no physical right join for all sufficiently small positive $\varepsilon$. Allow any two distinct orbit points as consecutive endpoints, using their unique short induced geodesic, including endpoints specified by a composite word. The proof checks the first two coefficients of the actual tangent pairing.
+
+Use the translated sphere chart $w=\operatorname{Im}(\bar s N)$ at $s$, with the scalar part of $\bar s N$ positive. The round metric is Euclidean to first order at $w=0$. The initial coordinate is $(-\varepsilon,-\varepsilon^2,\varepsilon)/(1+\varepsilon^2)$. Each generator rotates $w$ exactly by the right tetrahedral action. Its leading and next coefficients are therefore the orbit of $((-1,0,1),(0,-1,0))$ under the same integral rotations on both vectors. This orbit has 12 elements, with 12 different leading vectors.
+
+Write $S(p)=p_1+p_2+p_3$ and $B(p,q)=p\cdot q-S(p)S(q)/3$. For $D(\lambda)=(1/\sqrt2-\sec\lambda/2)^2$ the pullback metric is $g=D g_{\rm round}+(1/2-D)d\lambda^2$. At $w=0$ one has $\lambda=\pi/6$, $d\lambda(p)=-S(p)/\sqrt3$, and $\operatorname{Hess}\lambda(p,q)=-B(p,q)/\sqrt3$ from the round latitude metric. It follows that
+$$
+\begin{aligned}
+ g_0(p,q)&=(5/6-\sqrt6/3)B(p,q)+S(p)S(q)/6,\\
+ D_zg(p,q)&=\frac{\sqrt6-2}{9}S(z)B(p,q)
+   +\frac{\sqrt6-1}{9}[S(q)B(z,p)+S(p)B(z,q)].
+\end{aligned}
+$$
+Let $\mathcal C(p,q)=g_0(\Gamma_0(p,p),q)=D_pg(p,q)-D_qg(p,p)/2$ by the coordinate formula for the Levi-Civita connection. [Actual inverse-Gauss metric](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-matched-orthogonal-clocks)
+
+For the three ordered orbit points let $p,q$ be the consecutive differences of their leading coefficients, let $p_2,q_2$ be the consecutive differences of their second coefficients, and let $z$ be the middle leading coefficient. Use the negative log toward the first point for the incoming velocity and the log toward the last point for the outgoing velocity. The coordinate log for displacement $\delta$ based at $w$ is $\delta+\Gamma_w(\delta,\delta)/2+O(\|\delta\|^3)$ from the geodesic equation. Their physical pairing is therefore $\varepsilon^2 g_0(p,q)+\varepsilon^3 c+O(\varepsilon^4)$, with
+$$
+ c=g_0(p_2,q)+g_0(p,q_2)+D_zg(p,q)+\tfrac12[\mathcal C(q,p)-\mathcal C(p,q)].
+$$
+The minus sign uses the incoming velocity at the middle point. The finitely many choices have a common remainder bound.
+
+The replay enumerates the $12\cdot11^2=1452$ ordered joins with distinct endpoints on each leg. It computes the two coefficients in $\mathbb Q(\sqrt6)$. The quadratic coefficient vanishes for 144 ordered joins. Their cubic coefficients are the two signs of $(2-\sqrt6)/9$, $(17-7\sqrt6)/9$, $(19-8\sqrt6)/9$ and $(5-2\sqrt6)/3$, with multiplicities $24,24,12,12$ for each sign. None vanishes. Thus every nontrivial join in this orbit has nonzero physical tangent pairing for sufficiently small positive $\varepsilon$. A reference construction on this orbit that obeys the exact right-join rule cannot continue past its first leg. [Exact coefficient replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b95aa4a3b9e036e86fec1dce67e85006c71e6e57/experiments/ch39-omega-research/replay/native-qian-orbit-right-join-replay.py)
+
+The same conclusion holds at the second rational calibration used for the eight guard directions. Its Cayley axis $r=(5,-4,-1)/3$ is perpendicular to $(1,1,1)$ and has squared norm $14/3$. In the original imaginary normal the quadratic Cayley coefficient is $-\|r\|^2(1,1,1)$, and its left translation into the sphere chart gives the coefficient $(-7/3,-7/3,-7/3)$. The leading coefficient is $(-3,1,2)$. Use these two vectors in the same orbit calculation. There are again twelve distinct leading vertices, and among their 1452 ordered joins only six have zero quadratic coefficient. Each has cubic coefficient $(17-5\sqrt6)/9>0$. This extends the right-join obstruction to the native orbit of the calibration used in the waypoint decoder. [Second rational calibration](#ou-native-eight-short-guard-patterns)
+
+#### Fixed transverse Cayley axes and a moving-axis example {#ou-native-qian-transverse-axis}
+
+Apply Cayley conjugation about any fixed nonzero real axis $r\perp n=(1,1,1)$ and take the same tetrahedral orbit. For each such axis, sufficiently small positive $\varepsilon$ excludes every actual right join between distinct orbit points. The smallness threshold can depend on the axis.
+
+Put $d=(r\times n-n\times(r\times n))/2$. Then $d\perp n$ and $\|d\|^2=3\|r\|^2$. The Cayley formula in the translated sphere chart gives
+$$
+ w=\frac{\varepsilon d-\varepsilon^2\|d\|^2n/6}{1+\varepsilon^2\|d\|^2/3}.
+$$
+Writing $d=(x,y,-x-y)$ makes the second coefficient $-(x^2+xy+y^2)n/3$. A nonzero $d$ has twelve distinct leading orbit points. Otherwise, a nonidentity tetrahedral rotation would fix $d$. Such rotations have coordinate axes or axes directed along sign triples, and each meets the plane of coordinate sum zero only at the origin.
+
+Use the preceding induced metric and connection for the 1452 ordered joins. The quadratic and cubic terms of the actual tangent pairing are binary homogeneous forms over $\mathbb Q(\sqrt6)$. Set $y=1$ and combine the rational and $\sqrt6$ parts in this field before computing the greatest common divisor of the two polynomials. The only nonconstant monic result is $x^2+x+1$, occurring 12 times. It has no real root. At $y=0$, set $x=1$ and test the two leading coefficients directly. At least one actual coefficient is nonzero for every fixed real direction. The finite set of joins gives a common positive perturbation threshold for that direction. [Exact polynomial replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b95aa4a3b9e036e86fec1dce67e85006c71e6e57/experiments/ch39-omega-research/replay/native-qian-transverse-axes-replay.py)
+
+This threshold depends on the axis. Take $d=(x,1,-x-1)$ and the vertices given in order by the identity, the cyclic permutation $(x,y,z)\mapsto(y,z,x)$, and the half-turn about the first coordinate axis. The steps from the first vertex to the second and from the second to the third use original addresses $1$ and $55$, respectively. The quadratic pairing is $Q(x)=(5-2\sqrt6)x(1-x)/3$, and its cubic coefficient at $x=0$ is $-(5-2\sqrt6)/9$. The exact pairing divided by $\varepsilon^2$ is smooth near $(x,\varepsilon)=(0,0)$ and has nonzero derivative with respect to $x$ there. The implicit function theorem gives $x(\varepsilon)=\varepsilon/3+O(\varepsilon^2)$, for which the two positive-length geodesics meet exactly at a right angle. Normalizing the moving axis and absorbing its positive norm into the scale parameter still gives the example at arbitrarily small scales.
+
+#### A uniform obstruction to two native right joins with a moving transverse axis {#ou-native-qian-moving-two-joins}
+
+Use the same twelve-point tetrahedral orbit and allow the nonzero transverse Cayley axis to depend on scale. Put $t=|\varepsilon|\|d\|$, where $d$ is the first sphere-chart coefficient. For sufficiently small $t>0$, any three consecutive positive-length induced geodesic legs between orbit points have
+$$
+ \max(|\cos\vartheta_1|,|\cos\vartheta_2|)\ge c t^2
+$$
+for one constant $c>0$. The two angles are the physical incoming-outgoing tangent angles. The bound permits composite words as endpoints. Its power of $t$ is sharp, even with the first join exactly right. It follows that no right-join cycle on this orbit can pass two consecutive joins at small scales.
+
+Normalize $d$ by absorbing its length into the scale. The leading vertices stay uniformly distinct since the unit direction ranges over a circle and no nonidentity rotation fixes a nonzero transverse vector. Each leg length is therefore comparable to $t$, uniformly over directions and vertex choices. A backtrack gives an absolute cosine equal to one. For the other paths, both consecutive triples contain distinct vertices. There are $12\cdot11\cdot10\cdot10=13200$ ordered patterns, allowing the last vertex to equal the first.
+
+Near a finite projective direction write $d=(x,1,-x-1)$, using a signed scale $e$ to absorb the nonzero second coordinate. The chart for the other directions is $d=(1,x,-1-x)$. For each of the two joins let $F_i(x,e)$ be its incoming-outgoing tangent pairing divided by $e^2$, using geodesic logarithms in the common middle chart. It has an analytic expansion $Q_i(x)+e C_i(x)+e^2 D_i(x)+O(e^3)$. Before restricting to a projective chart the first two coefficient polynomials are homogeneous of degree two and three, with coefficients in $\mathbb Q(\sqrt6)$. If both pairings vanish, the limiting direction must satisfy $Q_1=Q_2=0$. Put $g=\gcd(Q_1,Q_2)$ in the chosen chart. The combination
+$$
+ (Q_2/g)F_1-(Q_1/g)F_2=e\big[(Q_2/g)C_1-(Q_1/g)C_2\big]+O(e^2)
+$$
+must also vanish. This gives a necessary condition using only a polynomial gcd and includes common roots of either multiplicity. The same conditions hold along a sequence with both $F_i=o(e^2)$.
+
+Exact interpolation and gcd computation for the 13200 patterns leave 48 candidates at each of the three real projective directions where one coordinate of $d$ vanishes. The finite-chart obstruction gcds with real roots are $x$ and $x+1$, each occurring 48 times. The only other nonconstant gcds are $x^2+x+1$, $x^2+3x+3$, $x^2+x+1/3$, and $x^2-x+1$, each occurring six times and having negative discriminant. The other chart gives 48 candidates at its origin. Cyclic permutation preserves the actual pulled-back metric, the exact orbit, and the transverse Cayley formula. It permutes the three possible directions, so the fourth-order computation can use the representative $x=0$ in the chart $d=(x,1,-x-1)$.
+
+For all 48 remaining patterns, both leading roots at $x=0$ are simple and both slopes $\sigma=-C_i(0)/Q'_i(0)$ agree. To compute the order-four residual $E_i$ of the unnormalized pairing, substitute $x=\sigma e$. In the translated sphere chart set $S=\sum_j w_j$, $b=(\sqrt{1-\|w\|^2}-S)/2$, and $U=1-b^2$. The degree-two metric jet is obtained from
+$$
+ g=D\left(I+\frac{ww^{\mathsf T}}{1-\|w\|^2}\right)
+ +\frac{1/2-D}{4U}\left(\mathbf1+\frac{w}{\sqrt{1-\|w\|^2}}\right)
+                  \left(\mathbf1+\frac{w}{\sqrt{1-\|w\|^2}}\right)^{\mathsf T},
+ \qquad D=\tfrac12+\tfrac1{4U}-\tfrac1{\sqrt{2U}}.
+$$
+Use $U=3/4+S/2+(\|w\|^2-S^2)/4+O(\|w\|^3)$. For a displacement $\delta$ based at $w$, the logarithm in these coordinates is
+$$
+ \delta+\tfrac12\Gamma_w(\delta,\delta)
+ +\tfrac16\big[(D_\delta\Gamma)_w(\delta,\delta)
+              +\Gamma_w(\delta,\Gamma_w(\delta,\delta))\big]+O(\|\delta\|^4).
+$$
+This follows by reversing the third-order endpoint expansion of the geodesic equation. At each join, use the negative logarithm toward the previous point and the positive logarithm toward the next. The script uses this formula with the degree-two metric jet and the exact Cayley coordinate through order three. The signed differences $E_1/Q'_1(0)-E_2/Q'_2(0)$ have magnitudes
+$$
+ 4+2\sqrt6,\quad (28+10\sqrt6)/9,\quad 1+2\sqrt6,\quad 7+2\sqrt6,\quad
+ (47+14\sqrt6)/9,\quad (103+34\sqrt6)/9.
+$$
+The first two occur six times per sign and the others three times per sign. An independent exact coordinate calculation gives the same values. [Exact coefficient replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b95aa4a3b9e036e86fec1dce67e85006c71e6e57/experiments/ch39-omega-research/replay/native-qian-two-joins-replay.py)
+
+The implicit function theorem gives the single-join root $x_i(e)=\sigma e-(E_i/Q'_i(0))e^2+O(e^3)$ locally. The two roots are separated by order $e^2$. If a sequence had both absolute cosines $o(t^2)$, compactness of the direction circle and finiteness of the paths would give a limiting pattern and direction among the 48 above, after a cyclic permutation. The actual axis would then be within $o(e^2)$ of both separated roots, which is impossible. This proves the uniform lower bound. Conversely, any one of the 48 patterns, evaluated along its first-join root, has first angle exactly right and second absolute cosine of order $t^2$. The sharp error occurs on the physical tangent comparison even when the leading and next coefficients can be made to agree.
+
+#### Two exact native right joins at varying latitude {#ou-native-qian-varying-latitude-two-joins}
+
+Allow the real part of the seed normal to vary with scale. In the same translated sphere chart choose $w=e(x,1,-1)$. Let $U(a,b,c)=(c,a,b)$ and $P(a,b,c)=(a,-b,-c)$. Follow the three distinct legs with ordered vertices $(w,Uw,Pw,UPw)$. The original step addresses are $30030,1155,30030$, acting by $U,PU^{-1},U$ on the chart. All four vertices have the same real normal coordinate $b=(\sqrt{1-e^2(x^2+2)}-ex)/2$ at each fixed scale.
+
+The coordinate transposition $S_{23}$ fixes $\mathbf1$. Every orthogonal chart transformation fixing $\mathbf1$ preserves the displayed actual metric, since it preserves both $\|w\|$ and $b$. On the seed family $S_{23}w=Pw$, and $S_{23} U S_{23}=U^{-1}$. Thus the isometry $US_{23}$ reverses the four vertices and matches the two interior angle pairings exactly. At the first join the quadratic pairing is $-(5-2\sqrt6)x(x+1)/3$. Its derivative at zero is nonzero, so the exact pairing divided by $e^2$ has a unique smooth local zero $x(e)$ with $x(0)=0$. Both joins are then exactly right. The cubic at $x=0$ vanishes and the order-four pairing there is $(5-2\sqrt6)/2$ by the same metric and logarithm jets. Hence $x(e)=3e^2/2+O(e^3)$, and the real normal coordinate is $1/2-e^2/2+O(e^3)$. This is a real analytic normal calibration.
+
+An additional $1155$ sends $UPw$ back to $w$. The two closing joins each have order-four tangent-pairing coefficient $5-2\sqrt6$ after inserting $x(e)$. The consecutive leading round chords there have squared norms $6$ and $2$ and both lie in the transverse plane. Dividing by the two actual tangent norms gives closing cosines $\sqrt3\,e^2+O(e^3)$. The closed address word therefore has exactly its two interior right joins for all sufficiently small nonzero $e$.
+
+The two endpoints of the open three-leg path have squared leading round chord $2$. In the full twelve-point leading orbit every positive squared chord is at least $2$. All leading chord coordinates at this calibration are integers. A leading physical right pair would force its round pairing to vanish by irrationality of the meridional-to-angular ratio. Then the squared chord between its endpoints would be the sum of two positive squared chords, at least $4$. This contradiction excludes a positive two-leg native right path between these same endpoints on the branch, including composite endpoints, before any length, signed Spin, or overlap clock comparison. [Exact opening, closing, and endpoint replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b95aa4a3b9e036e86fec1dce67e85006c71e6e57/experiments/ch39-omega-research/replay/native-qian-two-joins-replay.py)
+
+Even with a continuously selectable intermediate point, an exact right two-leg path cannot have the same physical length and endpoints as this particular three-leg branch. Its three leading chord norms are $\sqrt6,\sqrt2,\sqrt6$ and the direct leading chord norm is $\sqrt2$. They are all transverse, so their physical norms have the same angular metric factor. The ratio of physical total length to direct distance tends to $1+2\sqrt3$. For any proposed two-leg comparison of this total length, both legs are $O(|e|)$ and the intermediate point stays in the regular neighborhood. In normal coordinates at the join, the two endpoint logarithms are exactly perpendicular. If their lengths are $a$ and $b$, the direct distance is $(1+o(1))\sqrt{a^2+b^2}$, uniformly for such short paths, whereas $a+b\le\sqrt2\sqrt{a^2+b^2}$. This rules out matching the length. The same short-path calculation gives cumulative normal overlap clock $7e^2+O(e^3)$ on the three legs and $e^2+O(e^3)$ on the direct leg. With the common signed ordinate and fixed gain $\kappa$, their shared phase comparison has cosine deficit asymptotic to $(3\kappa/Z)e^2\log(1/|e|)$ under the width-$1/2$ Poisson law. [Shared-ordinate phase law](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
+
+The closed four-letter word also compares the signed gate action with actual geometric transport. In the translated chart the right factors of $30030$ and $1155$ are $(1+i+j+k)/2$ and $(1+i+j-k)/2$. Their chronological two-step product is $i$, so the four-step right factor is $-1$. The left factors are obtained by conjugation by $s$, giving the same $-1$ on the left. The signed bilateral pair is therefore $(-1,-1)$ and its projected action fixes every normal. On the other hand the physical geodesic quadrilateral has leading parallelogram with transverse sides $e(-1,-1,2)$ and $e(1,-1,0)$. Its area has leading magnitude $2\sqrt3 D_0 e^2$, with $D_0=(5-2\sqrt6)/6$ the angular factor of the pulled-back metric. If $R$ is the physical angular radius, then at the base $D_0=R^2/\cos^2(\pi/6)$ and the angular sectional curvature is $K_t=(1-\sin^2(\pi/6))/R^2$. Thus $K_tD_0=1$. The short-loop curvature expansion gives physical rotation angle $2\sqrt3 e^2+O(|e|^3)$ and signed Spin logarithm of norm $\sqrt3 e^2+O(|e|^3)$ near the identity. This compares the three-leg path and direct leg using the same endpoints and the reversed direct leg as closure. [Short-loop Spin expansion](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-offwaist-equivalence)
+
+#### The closing-angle sum at one latitude {#ou-native-qian-latitude-closing-sum}
+
+The closing defect also follows from the angular sphere. Consider a small induced-geodesic quadrilateral whose vertices at each scale share a meridian coordinate $u_0$, tending to the calibration meridian. Suppose its angular projection to the unit sphere, rescaled by $1/|e|$ in a tangent chart, tends to a nondegenerate rectangle with sides $a,b>0$. Let $f(u)$ be the angular warping radius in the physical metric $du^2+f(u)^2g_{S^2}$ and $u_*$ the limiting meridian coordinate. If the projected angles differ from right angles by $O(|e|)$, the sum of the four actual incoming-outgoing tangent cosines is
+$$
+ (1-f'(u_*)^2)ab,e^2+o(e^2).
+$$
+The projection of each short geodesic follows the short great circle of its angular endpoints. Write $\theta_j$ for its angular arc length. The meridian geodesic equation $u''=f f' |\omega'|^2$ on a unit parameter interval, with both endpoints at $u_0$, gives opposite radial slopes at the ends. Dividing by the angular speed in the physical metric, the initial slope is $-f'(u_0)\theta_j/2+o(\theta_j)$ and the terminal slope is its negative. Here $u-u_0=O(\theta_j^2)$ and $|\omega'|=\theta_j(1+O(\theta_j^2))$ by bounded geodesic acceleration and angular momentum conservation.
+
+The four short great-circle edges bound a convex angular quadrilateral for sufficiently small scale, with area $ab e^2+o(e^2)$. The exterior angles $\alpha_i$ have sum $2\pi-ab e^2+o(e^2)$ by Gauss–Bonnet. Expanding their cosines about $\pi/2$ therefore gives $\sum_i\cos\alpha_i=ab e^2+o(e^2)$. The radial dot product at the $i$th join contributes $-f'(u_0)^2\theta_{i-1}\theta_i/4+o(e^2)$ to the physical cosine. The angular normalization changes the angular cosine only by $o(e^2)$. Since $\sum_i\theta_{i-1}\theta_i=4ab e^2+o(e^2)$, the displayed sum follows. If all four actual joins were right, the meridian slope formula would itself give $|\alpha_i-\pi/2|=O(e^2)$, putting such a family within the scope of the formula and ruling it out whenever $|f'(u_*)|<1$. In the native example $ab=8/\sqrt3$ and $f'(u_*)^2=1/4$, giving $2\sqrt3 e^2+o(e^2)$. The two interior cosines vanish and reflection makes the closing pair equal, recovering each leading cosine $\sqrt3 e^2$.
+
+#### A second calibration matches physical length and separates the overlap clock {#ou-native-qian-meridional-clock-gap}
+
+Use the same word $30030,1155,30030$ at a second real calibration. Take the seed $w=e(x,1,-1+y)$ and apply the word starting at $\operatorname{diag}(-1,1,-1)w$. The leading chords at $(x,y)=(0,0)$ are $p=(1,-1,0)$, $q=(-1,-1,-2)$ and $-p$. Put $A=(5-2\sqrt6)/3$ and $B=(\sqrt6-2)/9$. The two leading angle-pairing coefficients are $-Ax(x-y+1)$ and $-Ax(x-1)$. At $x=0$ their cubic coefficients are respectively $B(y-2)(y^2-y+1)$ and its negative. Each angle equation therefore determines one local branch $x_i(e,y)$ with $x_i(0,y)=0$. The two branches have the same $e$ derivative at $y=0$. The derivative with respect to $y$ of $(x_2-x_1)/e$ at the origin is $(4+2\sqrt6)/3$. This quotient is analytic, so a second use of the implicit function theorem gives an actual branch on which both joins are right. [Exact coefficient replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b95aa4a3b9e036e86fec1dce67e85006c71e6e57/experiments/ch39-omega-research/replay/native-qian-two-joins-replay.py)
+
+In units of $|e|$, the outer physical length tends to $a=\sqrt{2D_0}$, and the middle and direct lengths tend to $b=\sqrt{29/9-2\sqrt6/9}$. The total tends to $L=b+2a$ with $b<L<\sqrt2 b$. At leading order a continuous intermediate point realizes perpendicular physical legs $P,Q$ with $P+Q=q$ and $|P|+|Q|=L$. Their lengths are distinct and positive, so the two constraint gradients $Q-P$ and $P/|P|-Q/|Q|$ are independent. Scaling the exact angle and length constraints in the local chart and applying the implicit function theorem gives an actual equal-total-length two-leg path with one right join and the same endpoints.
+
+Every such right comparison has a larger leading cumulative overlap clock. The squared round chord sum for the three legs is $10$ in units of $e^2$. Write $P=\alpha q+\beta n$ and $Q=(1-\alpha)q-\beta n$ in the leading physical metric, with $n$ unit and perpendicular to $q$. Perpendicularity and the length constraint give $0<\alpha<1$ and $\beta=|P||Q|/b=2a(1+a/b)$. The meridional component of $q$ has magnitude $4/\sqrt6$, and its angular component has norm $\sqrt{2D_0/3}$. It follows that $|n_{\rm ang}|\ge (4/\sqrt6)/b$. The sum of angular squared norms of $P,Q$ is $|q_{\rm ang}|^2/2+2|(\alpha-1/2)q_{\rm ang}+\beta n_{\rm ang}|^2$. The bounds $D_0<17/1000$, $\beta>39/100$, $(4/\sqrt6)/b>99/100$ and $|q_{\rm ang}|<11/100$ give a leading round squared-chord sum of at least
+$$
+ \frac{2(39\cdot99/10000-11/200)^2}{17/1000}>12.
+$$
+The bounds follow from $2449/1000<\sqrt6<49/20$. All exact equal-length comparisons have both legs $O(|e|)$. Compactness of the rescaled intermediate vertices transfers the strict leading gap to a uniform clock gap greater than $e^2$ for sufficiently small $e$, using the factor $1/2$ from the negative log overlap. Under the shared signed Poisson ordinate law and fixed gain, the phase comparison of these equal-length histories has a mean cosine deficit of order $e^2\log(1/|e|)$.
+
+## Scalar information after native projection-record erasure {#ou-native-erased-scalar-trichotomy}
+
+`MODEL / ARGUED` Use the [ordered code projections](appendix-g-finite-trigram-channel-moments.md#ou-native-ordered-code-projections) with $Jv=(v,v)/\sqrt2$, $v_\gamma=(1/2,\gamma)/\sqrt{\gamma^2+1/4}$ and the known bilateral gate $G(q)=Lq\bar R$ with $L,R=(1,\text{three signs})/2$. Here the first projection is $P=\operatorname{diag}(I_2,0_2)$ and the second is $Q=JJ^\dagger$. The two complete binary measurements are performed in order with no intermediate readout, and only the final record and physical output are accessible after the first record has been erased. Fresh independent repeats use the same fixed gate and occurrence. The good 32 addresses have right parity $\beta_1\beta_2\beta_3=1$. Write $GJ=(U,V)^\top/\sqrt2$ in the two coordinate planes. Integer quaternion multiplication gives
+$$
+W=U^\top V=\frac{\beta_1}2[(\alpha_2+\alpha_1\alpha_3)X+(\alpha_1\alpha_2-\alpha_3)Z].
+$$
+Thus positive left parity gives $W=\beta_1\alpha_2 X$ and negative left parity gives $W=\beta_1\alpha_1\alpha_2 Z$, each at 16 addresses, with eight of each matrix sign. The erased first measurement followed by the retained final outcome $\eta$ has decoded channel $\rho\mapsto(\rho+W\rho W^\dagger)/2$ and independent fair $\eta$. This follows from its two histories $F_\eta U/2$ and $\eta F_\eta V/2$ with $F_\eta w=(w,\eta w)/\sqrt2$, each of probability $1/4$ before erasure, and the known decoder $U^\top F_\eta^\dagger$.
+
+Put $x=1/(4\gamma^2+1)$ and $u=\gamma/(\gamma^2+1/4)$, so the original $v_\gamma$ has $Z$ expectation $2x-1$ and $X$ expectation $u$. The actual ordinates satisfy $|\gamma|>1$. To see this from the [completed-zeta theta integral](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-premises), for $0\le\Re z\le1$, $|\Im z|\le1$, write $\omega(t)=\sum_{n\ge1}e^{-\pi n^2t}$. Its formula $\xi(z)=1/2+[z(z-1)/2]\int_1^\infty(t^{z/2}+t^{(1-z)/2})\omega(t)dt/t$ has $|z(z-1)|\le2$, integrand factor of magnitude at most two, and $\int_1^\infty\omega(t)dt=\sum_{n\ge1} e^{-\pi n^2}/(\pi n^2)<1/[3(e^3-1)]<1/45$. Hence $|\xi(z)-1/2|<2/45$ in the rectangle. This elementary gap gives $x<1/5$, $|u|<4/5$, and $x=(1-\sqrt{1-u^2})/2$ on both signed tails.
+
+The decoded erased states $\operatorname{diag}(x,1-x)$ for $W=\pm Z$ and $(I+uX)/2$ for $W=\pm X$ are positive definite at each occurrence. Any finite-copy positive success map on such inputs has output support equal to the span of its Kraus ranges, independent of the occurrence. Exact recovery of the original pure ray would force these ranges into every promised line, hence their intersection is zero. Padding each finite stop count by unused copies and taking their countable union proves zero pure recovery probability even for arbitrary almost-sure finite-copy stopping.
+
+For the 16 $Z$ addresses the first-coordinate indicator retains the exact Bernoulli probability $x$. Its independent same-occurrence copies give the [sharp survival-series and logarithmic criterion](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold) with the same counted-copy resource. Any procedure from erased states can also be simulated by applying the gate and erasure channel to the same number of pure inputs, so the pure-input converse remains valid.
+
+For the 16 $X$ addresses each decoded state is a classical sign source of mean $u$. No almost-sure finite-stop procedure with nonnegative score $Y$ can have exact mean $x$. For integers $N,m\ge1$ the event $T\le N,Y\ge1/m$ defines a positive effect on $N$ input copies. Its probability is at most $mx$ on actual inputs. At the limiting reference $u=0$ its probability is zero by continuity along high ordinates. The reference input is positive definite, so the effect is zero on the entire input space. Taking the countable union over $N,m$ forces $Y=0$ almost surely at every occurrence, contradicting $x>0$. The reference is used only in finite-input effects.
+
+A bounded signed scalar reconstruction on the same $X$ addresses uses $c_n=(-1)^{n+1}\binom{1/2}{n}>0$, $\sum c_n=1$, and $x=\tfrac12\sum_{n\ge1}c_nu^{2n}$. Choose $N$ with probabilities $c_n$. Each new pair of signs gives its mean $B\in\{-1,0,1\}$, with expectation $u$ and nonzero probability $q=(1+u^2)/2$. Form the product of $2N$ such independent pair means, stopping at the first zero. Return half this product, with zero on early stop. The exact mean is $x$. With $G(q)=\sum_nc_nq^{2n}=1-\sqrt{1-q^2}$, the expected count and literal second moment are
+$$
+\mathbb E_u T=\frac{2(1-G(q))}{1-q}=2\sqrt{\frac{3+u^2}{1-u^2}},\qquad
+\mathbb E_uY^2=\frac{1-\sqrt{1-q^2}}4.
+$$
+The count follows by summing the nonzero-prefix probabilities, conditional on $N$. The score takes only the values $-1/2,0,1/2$, mean cost is uniformly below seven on $|u|<4/5$, and the tail satisfies $\Pr_u(T>2m)\le q^m$. Absolute convergence follows from $\sum c_n=1$.
+
+More generally for a real Taylor series $F(u)=a_0+\sum a_ku^k$ with $B_0=\sum_{k\ge1}|a_k|<\infty$, return the constant if $B_0=0$. Otherwise choose $k$ with probabilities $w_k=|a_k|/B_0$, stopping at the first zero pair-mean, and return $a_0+B_0\operatorname{sgn}(a_k)\prod_{j=1}^k B_j$, taking the product zero on early stop. Its increment is bounded by $B_0$, its exact conditional mean is $F(u)$, and its average count and incremental second moment are $2(1-\sum w_k q^k)/(1-q)$ and $B_0^2\sum w_k q^k$. This includes every real finite trigonometric polynomial in the Cayley angle, since $\sin\theta=u$, $\cos\theta=\sqrt{1-u^2}$ on the actual support, and the binomial series for the latter has absolutely summable coefficients. The $X$ addresses give bounded signed means even for functions whose exact nonnegative score is impossible. The $Z$ addresses directly supply the physical rare-event bit.
+
+### The logarithmic scalar threshold also survives the X-axis erasure {#ou-native-erased-x-log-threshold}
+
+For the same independent $X$-dephased inputs, whose signs have mean $u$ with $|u|<4/5$, consider $f_a(x)=a\int_0^1t^{a-1}x^t dt$, $a>0$, $x=(1-\sqrt{1-u^2})/2$. Exact occurrencewise numerical means with finite original-law expected copy count and score variance exist if and only if $a>1$. Necessity follows by simulating the dephased source from pure Cayley copies and using the [pure-input logarithmic theorem](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold). The construction below uses only the commuting sign outputs. As in the nonnegative-score obstruction above, every positive target tending to zero at $u=0$ requires signed scores.
+
+First obtain a numerical survival-power score for $s_0=1-u^2$. The original weight of $|u|\le z$ is $O(z\log(e/z))$ for $0<z\le1$, by the zero count, the tail $p_o=O(\gamma_o^{-2})$ and $|u|\asymp1/|\gamma|$. Dyadic shells beginning at $|u|=n^{-1/2}$ then give $\mathbb E_p e^{-\kappa n u^2}=O(\log(n+2)/\sqrt n)$ for every fixed $\kappa>0$.
+
+With $m=4n$, let $K$ be the count of positive signs in $m$ copies and define
+$$
+A_n(K)=\frac{4^n(K)_n(m-K)_n}{(m)_{2n}},
+$$
+where $(v)_j$ is the falling factorial and the value is zero when either count is below $n$. Ordered disjoint choices of $n$ positive and $n$ negative positions prove $\mathbb E_u A_n=(1-u^2)^n$. The maximum is at $K=2n$, where its value is $\prod_{j=n+1}^{2n}2j/(2j-1)<e^{1/2}<2$, so $A_n^4\le8A_n$.
+
+To avoid always consuming $4n$ signs, draw one independent uniform random variable $U\in(0,1)$. At each dyadic checkpoint $t_j=2^j<4n$ with signed sum $S_{t_j}$, set $a_j=\min(1,(j+2)^2e^{-cS_{t_j}^2/t_j})$ with $c=1/64$, and maintain $r_j=\min_{i\le j}a_i$. If $U>r_j$, stop with numerical score zero. On reaching all $m$ signs return $Z_n=A_n(K)/r$, where $r$ is the minimum over these checkpoints. In a latent full path, the probability of reaching the end is exactly $r$, hence $\mathbb E_u Z_n=(1-u^2)^n$ and $\mathbb E_uZ_n^2=\mathbb E_u(A_n^2/r)$.
+
+The second moment obeys a uniform exponential localization bound. Hoeffding's inequality and the normal integral for a squared exponential give, for $0<d<1/2$,
+$$
+\mathbb E_u e^{dS_t^2/t}\le (1-2d)^{-1/2}e^{dt u^2/(1-2d)}.
+$$
+Indeed the centered bounded-sign mgf is bounded by $e^{t\lambda^2/2}$, and integrating $\lambda=\sqrt{2d/t}$ times a standard normal variable gives the formula. Since $1/r\le1+\sum_j(j+2)^{-2}e^{c S_{t_j}^2/t_j}$, Cauchy–Schwarz with $A_n^4\le8A_n$ gives each exponential contribution at most $\sqrt8(1-4c)^{-1/4}e^{-nu^2/2+c t_j u^2/(1-4c)}$. As $t_j\le4n$, summable checkpoint weights imply $\mathbb E_u Z_n^2=O(e^{-13nu^2/30})$ uniformly. In particular $v_n=\mathbb E_p Z_n^2=O(\log(n+2)/\sqrt n)$.
+
+For cost, the probability of continuing from checkpoint $t_j$ is at most $\mathbb E_u a_j$. Hoeffding bounds the event $|S_t-tu|\ge t|u|/2$ by $2e^{-tu^2/8}$. On its complement use $|S_t|\ge t|u|/2$ in $a_j$, giving $\mathbb E_u a_j\le\min(1,3(j+2)^2e^{-t_j u^2/256})$. Split the occurrence law at $|u|=\sqrt{256\log(3(j+2)^2)/t_j}$ and into doubling shells above that value. Its mass bound yields $\mathbb E_p a_j=O(\min(1,t_j^{-1/2}\log(t_j+2)\sqrt{\log(j+2)}))$. Each continued path uses at most $t_j$ additional signs before the next checkpoint or the cap. Summing over the dyadic checkpoints gives expected count $c_n=O(\sqrt n\log(n+2)\sqrt{\ell_n})$, where $\ell_n=\log\log(n+e^e)$. At every fixed $u\ne0$ the same exponential continuation bound gives a finite conditional count uniformly in $n$.
+
+Consequently for coefficients $b_n\ge0$ with $B=\sum b_n$ and $S=\sum b_n\log(n+2)\ell_n^{1/4}<\infty$, the target $B-\sum b_n(1-u^2)^n$ is exactly achievable with both finite moments. If $B>0$, choose $n$ with weights proportional to $b_n n^{-1/2}\ell_n^{-1/4}$, omitting zero terms, and return $B-b_nZ_n/w_n$ using its normalized weight $w_n$. The cost sum $\sum w_nc_n$ and second-moment sum $\sum b_n^2v_n/w_n$ are bounded by constant multiples of $S$. Conditional absolute summability follows from the nonnegative $Z_n$ and $\sum b_n(1-u^2)^n\le B$.
+
+For the main singular term $G_a(u)=a\int_0^1t^{a-1}4^{-t}|u|^{2t}dt$, the binomial expansion gives this form with $B=a\int_0^1t^{a-1}4^{-t}dt$, $b_n=a\int_0^1 t^{a-1}4^{-t}c_n(t)dt$, $c_n(t)=(-1)^{n+1}\binom tn$. The bound $c_n(t)\le(t/n)e^{-t\log n}$ from its product formula gives $b_n\le a\Gamma(a+1)/[n\log(4n)^{a+1}]$. Hence $S<\infty$ precisely as needed for every $a>1$.
+
+The residual $R_a(u)=f_a(x(u))-G_a(u)$ is $C^2$ on every compact $|u|<1$. In fact $x(u)=u^2 H(u^2)/4$ with $H(s)=2/(1+\sqrt{1-s})$, and $H(s)^t-1=t s k_t(s)$ with $k_t$ and its first two derivatives uniformly bounded on compact subintervals of $s<1$ for $0<t\le1$. This follows from $H(s)^t-1=t\log H(s)\int_0^1 H(s)^{vt}dv$ and analyticity of $\log H(s)/s$ at zero. The residual integrand is thus $4^{-t}t|u|^{2t+2}k_t(u^2)$ with bounded continuous first and second derivatives, permitting integration and extension at zero. Take a bounded $C^2$ extension $F$ of $R_a$ to $[-1,1]$, agreeing on $[-4/5,4/5]$, by a smooth cutoff inside $(-1,1)$.
+
+A signed unbiased score for $F(u)$ with uniform finite cost and second moment follows from antithetic telescoping. Measure one fresh sign $X_0$ and independently choose $k\ge1$ with probability $p_k$ proportional to $2^{-3k/2}$. For two independent means $M_k,N_k$ each from $2^{k-1}$ signs, let $\Delta_k=F((M_k+N_k)/2)-(F(M_k)+F(N_k))/2$ and return $F(X_0)+\Delta_k/p_k$. The second-order Taylor bound $|\Delta_k|\le\|F''\|_\infty(M_k-N_k)^2/8$ and the fourth moment $O(2^{-2k})$ of the difference show $\sum\mathbb E\Delta_k^2/p_k<\infty$ and $\sum p_k2^k<\infty$. Expectations telescope to $F(u)$ by bounded convergence of the sample means. Adding this residual score to the singular-term score completes exact recovery of $f_a(x)$ and the threshold on the erased $X$ addresses.
+
+### Partial record loss and exact selected-arc price {#ou-native-projection-price}
+
+Keep a good address and the completed two-measurement instrument above. Suppose the first outcome $s=\pm$ is retained only through a classical channel $K(r\mid s,t)$ with finite or countable record $r$, conditional on the final outcome $t$. It is independent of the input, and there is no further access to the first measurement environment. The exact pure recovery optimum is
+$$
+\eta=\frac14\sum_{t,r:K(r\mid+,t)K(r\mid-,t)=0}[K(r\mid+,t)+K(r\mid-,t)].
+$$
+For each $t,r$ with both weights positive, its two Kraus matrices are proportional to $U,V$. The infinite-ray purity argument forces each successful recovery Kraus $B$ to satisfy $BU=aI$, $BV=bI$. A nonzero scalar gives invertible $B$, forcing proportional $U,V$, which is excluded by the nonscalar $U^\top V$. Thus ambiguous cells contribute zero exact success. A cell with one positive weight admits deterministic reversal of its known isometry and contributes that weight divided by four. This proves the optimum. A flagged erasure of probability $e$ gives $\eta=1-e$, whereas a binary symmetric record error of probability $0<e<1$ gives $\eta=0$. Before the two histories enter the same final plane, an additional $P$ measurement could recover the first outcome directly from its orthogonal ranges. The result concerns completed histories.
+
+For freely selectable intermediate projection planes, the [principal-arc theorem](appendix-g-finite-trigram-channel-moments.md#ou-native-code-plane-arc-optimality) gives selected-path recovery probability $p_m=\cos^{2m}(\Theta/m)$ between equal-dimensional planes with largest principal angle $0<\Theta\le\pi/2$, using $m$ projection slots. Price a fresh input at $c>0$ and each slot at $\lambda>0$, charging all slots in each selected-path attempt. Independent retries at the same occurrence yield the optimal fixed-$m$ expected price
+$$
+R_m=\frac{c+\lambda m}{p_m}.
+$$
+The minimum over permitted integers exists since $R_m\ge c+\lambda m\to\infty$. Put $\rho=c/\lambda$, $x=\Theta/m$, $D(x)=2(x\tan x+\log\cos x)$ and $S(m)=(\rho+m)D(x)$. The derivative of $\log R_m$ for continuous $m$ is $(1-S(m))/(\rho+m)$, and
+$$
+S'(m)=D(x)-2(1+\rho/m)x^2\sec^2x<0
+$$
+by $\log\cos x<0$ and $\sin x\cos x<x$. Also $S(m)\to0$. If $\Theta<\pi/2$ and $S(1)\le1$, the optimum is $m=1$. Otherwise the unique continuous minimum satisfies $S(m)=1$ (at orthogonal endpoints $S(1+)=\infty$), and an integer optimum is one of the two adjacent permitted integers.
+
+Writing $\epsilon=\sqrt{\lambda/c}$, $D(x)=x^2+x^4/2+O(x^6)$ yields $m_0=\Theta/\epsilon+\Theta^2/2+O(\epsilon)$ as $\epsilon\to0$. Indeed the equation first gives $m_0\sim\Theta/\epsilon$, and substitution gives its bounded correction $\Theta^2/2$. For $m=\Theta/\epsilon+O(1)$ expand $-\log p_m=\Theta\epsilon-(m-\Theta/\epsilon)\epsilon^2+O(\epsilon^3)$. Multiplying the reciprocal probability by $c+\lambda m$ cancels the rounding correction, giving
+$$
+\min_m R_m=c+2\Theta\sqrt{c\lambda}+\tfrac32\Theta^2\lambda+O(\lambda^{3/2}/\sqrt c).
+$$
+At $\Theta=\pi/2$, two selected steps have $R_2=4c+8\lambda$ and three have $R_3=(64/27)c+(64/9)\lambda$, strictly improving both charged components. On the good native addresses complete records instead permit deterministic recovery at $c+2\lambda$, and partial record channels with $\eta>0$ at $(c+2\lambda)/\eta$. The expression $R_m$ assumes all selected-path slots are charged. If rejected attempts immediately stop, the realized expected slot count depends on the prefix probabilities. Here the quoted native complete-record and partial-record prices charge the two slots as specified.
+
+Supplying each exact restored input through a fixed independent retry module of success probability $p$ and $m$ charged slots multiplies any downstream mean useful-input count $C$ by $(c+\lambda m)/p$ in expected price. This follows by conditioning on each reached input request and summing their nonnegative expected costs. The exact joint first and second harmonic preparation thus has mean price $5(c+\lambda m)/p$ in this composition by the [known-circle theorem](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics). On the erased $Z$ addresses the scalar survival-bit procedure uses the supplied erased carrier directly.
+
+### Sharp survival coefficients and power mixtures after X erasure {#ou-native-erased-x-survival-cone}
+
+The logarithmic threshold extends to the entire eventually one-sign survival series. For $q=1-u^2$ and a real series $F(q)=a_0+\sum_{n\ge1}a_nq^n$ converging at every $0\le q<1$, exact numerical means with finite original-law copy count and variance on the erased $X$ inputs exist if and only if $\sum_n|a_n|\log(n+2)<\infty$ when the coefficients eventually have one sign. The condition is sufficient for arbitrary signs.
+
+To remove the extra logarithm in the preceding stopping bound, keep its factorial-moment statistic $A_n$ and shared uniform variable. Let $J$ be the largest checkpoint index with $2^J<4n$, known from the chosen $n$. Replace only the checkpoint continuation bound by
+$$
+a_j=\min(1,(J-j+2)^2e^{-cS_{t_j}^2/t_j}),\qquad 0\le j\le J.
+$$
+The same minimum $r_j$ and the same terminal score $A_n/r$ give exact mean $q^n$. The summable inverse weights $\sum_{j=0}^J(J-j+2)^{-2}$ again give $\mathbb E_u Z_n^2=O(e^{-13nu^2/30})$, hence $v_n=O(\log(n+2)/\sqrt n)$. The continuation probability now obeys $\mathbb E_u a_j\le\min(1,3(J-j+2)^2e^{-t_j u^2/256})$. Splitting the occurrence law at $|u|=\sqrt{256\log(3(J-j+2)^2)/t_j}$ and summing doubling shells gives $\mathbb E_p a_j=O(\min(1,t_j^{-1/2}\log(t_j+2)\sqrt{\log(J-j+2)}))$. Consequently the expected consumed count obeys
+$$
+c_n\le1+O\left(\sum_{j=0}^J2^{j/2}\log(2^j+2)\sqrt{\log(J-j+2)}\right)=O(\sqrt n\log(n+2)).
+$$
+The last bound uses $2^J<4n$ and the convergent sum $\sum_{k\ge0}2^{-k/2}\sqrt{\log(k+2)}$. This choice puts the larger inverse-probability allowances at the less expensive early checkpoints.
+
+If any coefficients are nonzero, choose $n$ independently with probabilities $w_n$ proportional to $|a_n|/\sqrt n$ and return $a_0+a_nZ_n/w_n$. The conditional absolute sum is at most $\sum_n|a_n|$ because $Z_n\ge0$ and $\mathbb E_uZ_n=q^n$. Both $\sum_n w_nc_n$ and $\sum_n a_n^2v_n/w_n$ are finite by the displayed coefficient condition. The integer $n$ is finite almost surely and each term has a finite cap. Finite full-law moments imply finite conditional moments at each positive-mass occurrence. Constant targets need zero copies.
+
+For the converse, any erased-input score can be simulated from the pure Cayley input and thus satisfies the same centered disjoint-pair inequality in the Cayley angle. On sufficiently large positive height $H$, $q(\gamma)=1-u(\gamma)^2$ has $q'(\gamma)=2\gamma(\gamma^2-1/4)/(\gamma^2+1/4)^3\asymp H^{-3}$ on a fixed-width interval $[H,H+2L]$. Also $q(\gamma)^{n-1}$ is bounded below by a positive constant uniformly for $n\le H^2$ at sufficiently large $H$. For same-sign coefficients, each paired target slope across the two halves is thus at least a constant times $H^{-3}\sum_{n\le H^2}n|a_n|$. The actual occurrence count and weights in the [pure-input coefficient converse](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold) force the finite nonnegative sum $\sum_H H^{-3}\log H\sum_{n\le H^2}n|a_n|$. Interchanging sums and retaining $\sqrt n\le H\le2\sqrt n$ proves the required logarithmic summability. A finite prefix is a polynomial in $u$ and may be subtracted with a bounded finite-copy score.
+
+For a finite positive measure $\mu$ on $(0,1]$, the exact same inverse-moment condition as on pure and $Z$-erased inputs now holds on $X$-erased inputs for
+$$
+f(x)=c+\sigma\int_{(0,1]}x^t d\mu(t),\qquad
+\int_{(0,1]}t^{-1}d\mu(t)<\infty,
+$$
+where $\sigma=\pm1$. Indeed $x(u)^t=4^{-t}|u|^{2t}$ plus the preceding uniformly $C^2$ residual on $|u|\le4/5$. Integrating those residuals against the finite measure preserves the $C^2$ bound and the antithetic score supplies the exact mean. The singular term has the one-sign survival expansion with coefficients $b_n=\int4^{-t}c_n(t)d\mu(t)$ and $\sum_n b_n H_n=\int4^{-t}t^{-1}d\mu(t)$ by the harmonic-number identity. The exact condition follows by applying the sharpened criterion for sufficiency and the pure-input power-mixture converse for necessity. All three source interfaces share this finite-moment criterion, while the erased $X$ interface has the preceding obstruction to nonnegative scores.
+
+For bounded numerical outputs there is a stronger lower bound. If the score range has width $D>0$, then two actual sign means $u,v$ with finite conditional expected count $C_u$ obey
+$$
+C_u\ge\frac{2(1-v^2)|F(u)-F(v)|^2}{D^2(u-v)^2}.
+$$
+The relative entropy of a single sign is at most its chi-squared divergence $(u-v)^2/(1-v^2)$. For the complete stopped transcript the log likelihood ratio is a sum of bounded increments over the requested signs, so Wald summation gives relative entropy $C_u$ times the single-sign entropy. Parameter-independent randomness and stopping add no likelihood factor. Postprocessing cannot increase relative entropy, and Pinsker's inequality bounds the squared total variation by half the entropy. The absolute mean difference of a score in an interval of width $D$ is bounded by $D$ times the total variation. This proves the claim on the actual inputs.
+
+For the positive Mellin mixture, compare each occurrence in $[H,2H)$ with any occurrence in $[3H,4H)$ for large $H=2^k$. Their mean-sign difference is $O(H^{-1})$. For $0<t\le1$, $x(2H)^t-x(3H)^t\gtrsim t H^{-2t}$ uniformly, by the rational formula for $x$ and the fact that their ratio is uniformly below one. Since the first band's original mass is of order $\log H/H$, the one-sided count bound forces
+$$
+\sum_{k\ {\rm large}} k2^k\left(\int t2^{-2kt}d\mu(t)\right)^2<\infty
+$$
+for finite original-law cost with bounded scores. No comparator cost is counted, so comparators may be reused. Tonelli shows that this necessary condition fails if $\mu$ has positive mass below $t=1/4$ or an atom at $t=1/4$, since the nonnegative kernel $\sum_k k2^{k(1-2(t+s))}$ diverges for $t+s\le1/2$. In particular every logarithmic mixture $f_a$, $a>0$, is excluded from bounded-score finite-cost production even when $a>1$ permits finite variance and expected cost with unbounded signed outputs. The pure power $x^{1/8}$ exhibits the same separation.

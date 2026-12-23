@@ -759,7 +759,7 @@ $$
 
 Apply the fixed-frequency formula at $m^k>1$ for each of the eight nonzero bins. For continuous spherical area the entire normalized reading tends to zero: partial summation from $N(T)=O(T\log(2+T))$ gives $\sum_{0<\gamma\le T}1/\gamma=O(\log^2(2+T))$. The discrete residual is strictly negative when $m$ is a prime power and zero when $m$ has two distinct prime factors. Taking $A_2(T)-A_6(T)$ cancels the common equatorial term and gives a limit in $(-0.001934025,-0.001934024)$. Continuous angular averaging gives a zero limit at both settings. The prime-power response here depends on coupling the fixed rational observation directions to the zero spectrum.
 
-From the repository root, run `python3 books/omega-unification/replay/two-gate-clock-sampling.py` to reproduce the three experiments with the Python standard library. The program enumerates all 150 preparations and reports the degree-eight and degree-nine evaluation ranks, five rational orbit masses, and the fixed-frequency limits at $m=2$ and $m=6$ after subtracting the equatorial contribution.
+From the experiment repository root, run `python3 experiments/ch39-omega-research/replay/two-gate-clock-sampling.py` to reproduce the three experiments with the Python standard library. The program enumerates all 150 preparations and reports the degree-eight and degree-nine evaluation ranks, five rational orbit masses, and the fixed-frequency limits at $m=2$ and $m=6$ after subtracting the equatorial contribution.
 
 <a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
 

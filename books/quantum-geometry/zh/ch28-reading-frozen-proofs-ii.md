@@ -4,7 +4,7 @@
 
 当走完圣殿上篇及全书几何与算子的长征，回望[第一章](ch01-measurement.md)中“成对测量与向量重叠”的起点，以及[第二十四章](ch24-cosine-fixed-points-and-self-reference.md)中观察者自我映射的收缩不动点，读者会蓦然领悟题记里那句贯穿始终的感叹：**“这就是我们最早研究的 psi=psi(psi)”**！
 
-在量子几何的语言里，观察者对系统施加一次记录测量 $P = \{P_k\}_{k \in \kappa}$，既可以通过单分支条件化将状态更新为 $\rho_k = (\operatorname{recordWeight}(P, \rho, k))^{-1} P_k \rho P_k$，也可以通过非选择性未读演化把状态更新为 $\operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k$。什么时候一个量子态 $\rho$ 在自我测量的映射下达到**完全自洽的不动点** $\operatorname{unreadState}(P, \rho) = \rho$？答案不是哲学隐喻，而是 `trureturing@dev` 中被 Lean 4 内核一锤定音的双向充要定理：当且仅当所有异分支交叉干涉块 $P_k \rho P_l$（$k \neq l$）恒等于零！
+在量子几何的语言里，观察者对系统施加一次记录测量 $P = \{P_k\}_{k \in \kappa}$，既可以通过单分支条件化将状态更新为 $\rho_k = (\operatorname{recordWeight}(P, \rho, k))^{-1} P_k \rho P_k$，也可以通过非选择性未读演化把状态更新为 $\operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k$。什么时候一个量子态 $\rho$ 在自我测量的映射下达到**完全自洽的不动点** $\operatorname{unreadState}(P, \rho) = \rho$？答案不是哲学隐喻，而是 `trureturing` 中被 Lean 4 内核一锤定音的双向充要定理：当且仅当所有异分支交叉干涉块 $P_k \rho P_l$（$k \neq l$）恒等于零！
 
 本篇作为《[铸器与圣殿](sanctuary.md)》形式化公理圣殿审计的下篇，将逐行解剖连接纯态内积模方、迹配对权重、吕德斯条件态完备性与未读不动点充要判据的四条核心源码，并给出覆盖第四部至第六部代表性冻结声明的**全景源码审计表**。
 
@@ -16,14 +16,14 @@
 
 在[第一章](ch01-measurement.md)与[第二章](ch02-born-rule.md)中，我们曾指出：纯态 $\rho = \lvert\psi\rangle\langle\psi\rvert$ 在秩一投影 $P_k = \lvert\phi\rangle\langle\phi\rvert$ 下的迹配对 $\Tr(\rho P_k)$ 之所以化为内积模方 $\lvert\langle\phi \mid \psi\rangle\rvert^2$，完全源于外积矩阵 `Matrix.vecMulVec` 的乘法结合律与迹收缩恒等式。现在让我们打开 `D5/S3/Observer/BornReduction.lean:27`，审视其精确的 Lean 4 声明与内核证明（本章总览图左栏）。
 
-在 Mathlib 与 `Conditioning.lean` 中，对于任意有限指标类型 $n$（`[Fintype n]`）与复向量 $\phi, \psi : n \to \mathbb{C}$，秩一外积定义为 $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)_{ij} = \psi_i \overline{\psi_j}$，复厄米（Hermite）内积记作点积 `star phi ⬝ᵥ psi` $= \sum_{i \in n} \overline{\phi_i}\psi_i$，而记录权重定义为
+在 Mathlib 与 `Conditioning.lean` 中，对于任意有限指标类型 $n$ 与复向量 $\phi, \psi : n \to \mathbb{C}$，秩一外积定义为 $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)_{ij} = \psi_i \overline{\psi_j}$，复厄米（Hermite）内积记作点积 $\operatorname{star}\phi \bullet_{v} \psi = \sum_{i \in n} \overline{\phi_i}\psi_i$，而记录权重定义为
 
 $$
 \operatorname{recordWeight}(P, \rho, k) = \operatorname{bornProbability}(\rho, P_k) = \Tr(\rho \cdot P_k) \in \mathbb{C}.
 $$
 
 ::: {.theorem #thm-audit-rank-one-born title="秩一纯态与秩一投影下的玻恩内积模方归约定理（内核审计版）" lean="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction"}
-设 $n$ 为有限指标类型（`[Fintype n]`），$\kappa$ 为结果指标类型，$P : \kappa \to M_n(\mathbb{C})$ 为算符族，$\rho \in M_n(\mathbb{C})$ 为复方阵，$k \in \kappa$ 为给定结果，$\phi, \psi : n \to \mathbb{C}$ 为两个复向量。若满足秩一投影条件与秩一纯态条件：
+设 $n$ 为有限指标类型，$\kappa$ 为结果指标类型，$P : \kappa \to M_n(\mathbb{C})$ 为算符族，$\rho \in M_n(\mathbb{C})$ 为复方阵，$k \in \kappa$ 为给定结果，$\phi, \psi : n \to \mathbb{C}$ 为两个复向量。若满足秩一投影条件与秩一纯态条件：
 
 $$
 P_k = \operatorname{Matrix.vecMulVec}\bigl(\phi,\, \operatorname{star}\phi\bigr), \qquad \rho = \operatorname{Matrix.vecMulVec}\bigl(\psi,\, \operatorname{star}\psi\bigr),
@@ -37,30 +37,14 @@ $$
 :::
 
 ::: proof
-在源码文件 `D5/S3/Observer/BornReduction.lean:27` 中，完整证明脚本为：
+在源码文件 `D5/S3/Observer/BornReduction.lean:27` 中，证明先由一条串联 10 个等式重写引理的链条化简左端，再调用共轭乘积模方恒等式收束；让我们逐项追踪这 10 个重写与折叠动作：
 
-```lean
-theorem rank_one_pure_state_modulus_square_reduction
-    (P : kappa -> Matrix n n ℂ) (rho : Matrix n n ℂ) (k : kappa)
-    (phi psi : n -> ℂ)
-    (hProjection : P k = Matrix.vecMulVec phi (star phi))
-    (hPureState : rho = Matrix.vecMulVec psi (star psi)) :
-    recordWeight P rho k = ((‖star phi ⬝ᵥ psi‖ ^ 2 : ℝ) : ℂ) := by
-  rw [recordWeight, D5.S3.Quantum.FiniteDimensional.bornProbability, hPureState, hProjection,
-    Matrix.vecMulVec_mul_vecMulVec, Matrix.trace_vecMulVec, dotProduct_smul,
-    dotProduct_comm psi (star phi), Matrix.star_dotProduct, smul_eq_mul]
-  simpa only [RCLike.star_def, Complex.normSq_eq_norm_sq] using
-    (Complex.normSq_eq_conj_mul_self (z := star phi ⬝ᵥ psi)).symm
-```
-
-让我们逐项追踪 `rw` 链条中的 10 个重写动作：
-
-1. `recordWeight` 与 `bornProbability` 展开目标左端为 $\Tr(\rho \cdot P_k)$；
-2. `hPureState` 与 `hProjection` 将 $\rho$ 与 $P_k$ 替换为两个秩一外积 $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$ 与 $\operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$；
-3. `Matrix.vecMulVec_mul_vecMulVec` 执行外积收缩恒等式 $(\lvert\psi\rangle\langle\psi\rvert)(\lvert\phi\rangle\langle\phi\rvert) = (\operatorname{star}\psi \bullet_{v} \phi)\bullet \operatorname{vecMulVec}(\psi, \operatorname{star}\phi)$；
-4. `Matrix.trace_vecMulVec` 与 `dotProduct_smul` 将外积的迹化为点积 $\Tr(\operatorname{vecMulVec}(u, v)) = v \bullet_{v} u$，得到 $(\operatorname{star}\psi \bullet_{v} \phi) \bullet (\operatorname{star}\phi \bullet_{v} \psi)$；
-5. `dotProduct_comm psi (star phi)` 与 `Matrix.star_dotProduct` 将前一因子改写为 $\operatorname{star}(\operatorname{star}\phi \bullet_{v} \psi)$，再由 `smul_eq_mul` 化为复数乘法 $\overline{z} \cdot z$（其中 $z = \operatorname{star}\phi \bullet_{v} \psi$）；
-6. 最后调用 `Complex.normSq_eq_conj_mul_self.symm` 与 `Complex.normSq_eq_norm_sq`，将 $\overline{z} z$ 精确折叠为 `((‖star phi ⬝ᵥ psi‖ ^ 2 : ℝ) : ℂ)`。
+1. 展开 `recordWeight` 与 `bornProbability` 定义，将目标左端化为 $\Tr(\rho \cdot P_k)$；
+2. 代入秩一纯态与秩一投影前提，将 $\rho$ 与 $P_k$ 替换为两个秩一外积 $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$ 与 $\operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$；
+3. 调用 `Matrix.vecMulVec_mul_vecMulVec` 执行外积收缩恒等式 $(\lvert\psi\rangle\langle\psi\rvert)(\lvert\phi\rangle\langle\phi\rvert) = (\operatorname{star}\psi \bullet_{v} \phi)\bullet \operatorname{vecMulVec}(\psi, \operatorname{star}\phi)$；
+4. 调用 `Matrix.trace_vecMulVec` 与 `dotProduct_smul` 将外积的迹化为点积 $\Tr(\operatorname{vecMulVec}(u, v)) = v \bullet_{v} u$，得到 $(\operatorname{star}\psi \bullet_{v} \phi) \bullet (\operatorname{star}\phi \bullet_{v} \psi)$；
+5. 调用点积交换律 `dotProduct_comm` 与共轭分配律 `Matrix.star_dotProduct` 将前一因子改写为 $\operatorname{star}(\operatorname{star}\phi \bullet_{v} \psi)$，再由 `smul_eq_mul` 化为复数乘法 $\overline{z} \cdot z$（其中 $z = \operatorname{star}\phi \bullet_{v} \psi$）；
+6. 最后逆向应用 `Complex.normSq_eq_conj_mul_self` 并结合 `Complex.normSq_eq_norm_sq`，将 $\overline{z} z$ 精确折叠为嵌入复数域 $\mathbb{C}$ 的实模方 $\bigl(\norm{\operatorname{star}\phi \bullet_{v} \psi}^2 : \mathbb{R}\bigr)$。
 
 完整证明由 Lean 内核检查。
 :::
@@ -72,7 +56,7 @@ theorem rank_one_pure_state_modulus_square_reduction
 更进一步，在 `D5/S3/Observer/Conditioning/RankOneBornPairingWeight.lean:36` 中，单分支的秩一模方公式被无缝桥接到全套有限记录测量系综的分解定理上（本章总览图中上栏）。
 
 ::: {.lemma #lemma-audit-born-pairing-weight title="秩一玻恩配对权重与未读条件态凸组合的三合取桥接引理（内核审计版）" lean="D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"}
-设 $n$ 为具有可判等性的有限指标类型（`[Fintype n] [DecidableEq n]`），$\kappa$ 为有限结果类型（`[Fintype kappa]`），$P : \kappa \to M_n(\mathbb{C})$ 满足记录测量公理 `hP : IsRecordMeasurement P`，$\rho \in M_n(\mathbb{C})$ 满足正半定与单位迹条件 `hState : rho.PosSemidef ∧ Matrix.trace rho = 1`。若对指定结果 $k \in \kappa$ 及向量 $\phi, \psi : n \to \mathbb{C}$ 有
+设 $n$ 为具有可判等性的有限指标类型，$\kappa$ 为有限结果类型，$P : \kappa \to M_n(\mathbb{C})$ 满足完备正交记录测量公理 $\operatorname{IsRecordMeasurement}(P)$，$\rho \in M_n(\mathbb{C})$ 满足正半定性 $\rho \succeq 0$ 与单位迹条件 $\Tr(\rho) = 1$。若对指定结果 $k \in \kappa$ 及向量 $\phi, \psi : n \to \mathbb{C}$ 有
 
 $$
 P_k = \operatorname{Matrix.vecMulVec}\bigl(\phi,\, \operatorname{star}\phi\bigr), \qquad \rho = \operatorname{Matrix.vecMulVec}\bigl(\psi,\, \operatorname{star}\psi\bigr),
@@ -89,19 +73,19 @@ $$
 :::
 
 ::: proof
-在 `RankOneBornPairingWeight.lean:36` 中，证明通过 `refine ⟨?_, ?_, ?_⟩` 分为三个子目标：
+在 `RankOneBornPairingWeight.lean:36` 中，证明按三合取结构拆分为三个子目标：
 
-- 第一合取项直接调用 `rank_one_pure_state_modulus_square_reduction P rho k phi psi hProjection hPureState`；
-- 第二合取项由定义等价 `rfl` 直接成立；
-- 第三合取项调用 `Conditioning.lean:189` 的加权系综重构定理 `unread_eq_weighted_ensemble hP hState.1`。该定理对每个求和项 $j \in \kappa$ 按 `by_cases hk : recordWeight P rho j = 0` 分支：
-  - 若权重非零（$w_j \neq 0$），则由 `smul_smul` 与 `mul_inv_cancel₀ hk` 得 $w_j \bullet (w_j^{-1} \bullet (P_j \rho P_j)) = 1 \bullet (P_j \rho P_j) = P_j \rho P_j$；
-  - 若权重为零（$w_j = 0$），左边 $0 \bullet \operatorname{conditionalState}(P, \rho, j) = 0$，而右边调用关键引理 `compressed_eq_zero_of_recordWeight_eq_zero`：由于压缩矩阵 $P_j \rho P_j$ 是正半定的（`hCompressed : (P_j * rho * P_j).PosSemidef`）且其迹等于 $w_j = 0$，Mathlib 定理 `hCompressed.trace_eq_zero_iff.mp` 保证**迹为零的正半定矩阵必为零矩阵** $P_j \rho P_j = 0$！因此零概率分支不会留下任何幽灵算子残余。
+- 第一合取项直接调用定理 `rank_one_pure_state_modulus_square_reduction`；
+- 第二合取项由定义自反性直接成立；
+- 第三合取项调用 `Conditioning.lean:189` 的加权系综重构定理 `unread_eq_weighted_ensemble`。该定理对每个求和项 $j \in \kappa$ 按记录权重 $w_j = \operatorname{recordWeight}(P, \rho, j)$ 是否为零分两支讨论：
+  - 若权重非零（$w_j \neq 0$），则由标量结合律 `smul_smul` 与非零元右逆消去律 `mul_inv_cancel₀` 得 $w_j \bullet (w_j^{-1} \bullet (P_j \rho P_j)) = 1 \bullet (P_j \rho P_j) = P_j \rho P_j$；
+  - 若权重为零（$w_j = 0$），左边 $0 \bullet \operatorname{conditionalState}(P, \rho, j) = 0$，而右边调用关键引理 `compressed_eq_zero_of_recordWeight_eq_zero`：由于压缩矩阵 $P_j \rho P_j$ 是正半定的（$P_j \rho P_j \succeq 0$）且其迹等于 $w_j = 0$，Mathlib 定理 `PosSemidef.trace_eq_zero_iff` 保证**迹为零的正半定矩阵必为零矩阵** $P_j \rho P_j = 0$！因此零概率分支不会留下任何幽灵算子残余。
 
-源码文件第 57–91 行还附带了三组匿名 `example` 检验探针（分别位于第 57、72 与 88 行）：第一组探针（第 57 行）通过 `.2.1` 投影提取第二合取项迹配对恒等式 $\operatorname{recordWeight}(P, \rho, k) = \Tr(\rho P_k)$，第二组探针（第 72 行）通过 `.2.2` 投影提取第三合取项加权条件态系综重构恒等式 $\operatorname{unreadState}(P, \rho) = \sum_j \operatorname{recordWeight}(P, \rho, j)\bullet\operatorname{conditionalState}(P, \rho, j)$，第三组探针（第 88 行）证明 `Matrix.trace (0 : Matrix n n ℂ) ≠ 1`（即 $\Tr(0) \neq 1$），从而验证零矩阵 $\rho = 0$ 被单位迹状态假设 $\Tr(\rho) = 1$ 严格排除。完整证明由 Lean 内核检查。
+源码文件第 57–91 行还附带了三组匿名检验探针（分别位于第 57、72 与 88 行）：第一组探针（第 57 行）提取第二合取项迹配对恒等式 $\operatorname{recordWeight}(P, \rho, k) = \Tr(\rho P_k)$，第二组探针（第 72 行）提取第三合取项加权条件态系综重构恒等式 $\operatorname{unreadState}(P, \rho) = \sum_j \operatorname{recordWeight}(P, \rho, j)\bullet\operatorname{conditionalState}(P, \rho, j)$，第三组探针（第 88 行）证明零矩阵的迹不等于 $1$（$\Tr(0) \neq 1$），从而验证零矩阵 $\rho = 0$ 被单位迹状态假设 $\Tr(\rho) = 1$ 严格排除。完整证明由 Lean 内核检查。
 :::
 
 ::: {.figure src="ch28-bridge-skeleton"}
-**三合取桥：一项借上一条定理，一项按定义，一项逐项分两种情形。** 绿色的“① 秩一归约”就是 [@thm-audit-rank-one-born]；② 用 `rfl`；③ 用 `unread_eq_weighted_ensemble`，它对每个 $j$ 按 $w_j$ 是否为零分支——不为零时数乘互相抵消，为零时借虚线圈里的 $\rho \succeq 0$ 推出 $P_j \rho P_j = 0$。三路汇入绿色的 [@lemma-audit-born-pairing-weight]；图中 $\rho_j$ 即 $\operatorname{conditionalState}(P, \rho, j)$。
+**三合取桥：一项借上一条定理，一项按定义，一项逐项分两种情形。** 绿色的“① 秩一归约”就是 [@thm-audit-rank-one-born]；② 由定义自反性直接成立；③ 用 `unread_eq_weighted_ensemble`，它对每个 $j$ 按 $w_j$ 是否为零分支——不为零时数乘互相抵消，为零时借虚线圈里的 $\rho \succeq 0$ 推出 $P_j \rho P_j = 0$。三路汇入绿色的 [@lemma-audit-born-pairing-weight]；图中 $\rho_j$ 即 $\operatorname{conditionalState}(P, \rho, j)$。
 :::
 
 ## 吕德斯条件态完备性与未读不动点充要判据 {#sec-audit-conditional-state-and-fixed-point}
@@ -114,10 +98,10 @@ $$
 \operatorname{conditionalState}(P, \rho, k) = \bigl(\operatorname{recordWeight}(P, \rho, k)\bigr)^{-1} \bullet (P_k \rho P_k).
 $$
 
-在 Lean 4 与 Mathlib 中，复数的逆 `0⁻¹ = 0` 是全函数，因此 `conditionalState` 的定义本身无需携带非零证明；但要证明条件化后的算子仍是一个合法的物理量子态（正半定且迹等于 $1$），则必须显式提供非零权重前提 `hk : recordWeight P rho k ≠ 0`。
+在 Lean 4 与 Mathlib 中，复数域 $\mathbb{C}$ 上的求逆在零点取默认值 $0^{-1} = 0$ 而成为全函数，因此 `conditionalState` 的定义本身无需携带非零证明；但要证明条件化后的算子仍是一个合法的物理量子态（正半定且迹等于 $1$），则必须显式提供非零权重前提 $\operatorname{recordWeight}(P, \rho, k) \neq 0$。
 
 ::: {.proposition #prop-audit-conditional-state title="非零权重下吕德斯条件态的正半定与单位迹保持定理（内核审计版）" lean="D5/S3/Observer/Conditioning.conditionalState_isState"}
-设 $n$ 为具有可判等性的有限指标类型（`[Fintype n] [DecidableEq n]`），$\kappa$ 为有限结果类型（`[Fintype kappa]`），$P : \kappa \to M_n(\mathbb{C})$ 满足记录测量公理 `hP : IsRecordMeasurement P`，$\rho \in M_n(\mathbb{C})$ 满足正半定性 `hRho : rho.PosSemidef` 与单位迹 `hTr : Matrix.trace rho = 1`。若结果 $k \in \kappa$ 的记录权重非零（`hk : recordWeight P rho k ≠ 0`），则条件态满足：
+设 $n$ 为具有可判等性的有限指标类型，$\kappa$ 为有限结果类型，$P : \kappa \to M_n(\mathbb{C})$ 满足完备正交记录测量公理 $\operatorname{IsRecordMeasurement}(P)$，$\rho \in M_n(\mathbb{C})$ 满足正半定性 $\rho \succeq 0$ 与单位迹 $\Tr(\rho) = 1$。若结果 $k \in \kappa$ 的记录权重非零（$\operatorname{recordWeight}(P, \rho, k) \neq 0$），则条件态满足：
 
 $$
 \bigl(\operatorname{conditionalState}(P, \rho, k)\bigr).\operatorname{PosSemidef} \qquad\land\qquad \Tr\bigl(\operatorname{conditionalState}(P, \rho, k)\bigr) = 1.
@@ -125,17 +109,17 @@ $$
 :::
 
 ::: proof
-在 `D5/S3/Observer/Conditioning.lean:143` 中（注意源码以 `omit decEqKappa in` 显式标明该证明不依赖结果集 $\kappa$ 的可判等性），证明分四步完成：
+在 `D5/S3/Observer/Conditioning.lean:143` 中（源码头部显式省去结果集 $\kappa$ 的可判等性约束，表明该定理无需对结果指标作判等比较），证明分四步完成：
 
-1. **证明压缩分子 $P_k \rho P_k$ 正半定（`hCompressed`）**：由 `hP.selfAdjoint k` 知 $(P_k)^* = P_k$，故调用 `hRho.mul_mul_conjTranspose_same (P k)` 直接得到 `(P k * rho * P k).PosSemidef`；
-2. **证明压缩分子的迹等于记录权重（`hTraceCompressed`）**：利用 `Matrix.trace_mul_cycle`、`hP.idempotent k` 与 `Matrix.trace_mul_comm` 建立 `calc` 链：
+1. **证明压缩分子 $P_k \rho P_k$ 正半定**：由记录测量的自伴性知 $P_k^* = P_k$，故调用 `mul_mul_conjTranspose_same` 直接得到 $P_k \rho P_k \succeq 0$；
+2. **证明压缩分子的迹等于记录权重**：利用 `Matrix.trace_mul_cycle`、投影幂等性 $P_k^2 = P_k$ 与 `Matrix.trace_mul_comm` 建立等式链：
    $$
    \Tr(P_k \rho P_k) = \Tr(P_k P_k \rho) = \Tr(P_k \rho) = \Tr(\rho P_k) = \operatorname{recordWeight}(P, \rho, k);
    $$
-3. **证明记录权重非负且其逆非负**：调用 `(born_probability_skeleton rho hRho hTr).2.2 (P k) (hP.selfAdjoint k) (hP.idempotent k)` 得到复偏序下的 `hWeightNonneg : 0 ≤ recordWeight P rho k`，再由 `inv_nonneg.mpr hWeightNonneg` 得到逆因子非负 `0 ≤ (recordWeight P rho k)⁻¹`；
+3. **证明记录权重非负且其逆非负**：调用 `born_probability_skeleton` 的第三合取项并代入 $P_k^* = P_k$ 与 $P_k^2 = P_k$，得到复偏序下的权重非负性 $0 \le \operatorname{recordWeight}(P, \rho, k)$，再由 `inv_nonneg` 得到逆因子非负 $0 \le (\operatorname{recordWeight}(P, \rho, k))^{-1}$；
 4. **组装正半定性与单位迹**：
-   - 正半定性由正半定锥在非负标量数乘下的封闭性 `hCompressed.smul (inv_nonneg.mpr hWeightNonneg)` 证得；
-   - 单位迹由迹的线性性 `Matrix.trace_smul` 化为 $(\operatorname{recordWeight}(P, \rho, k))^{-1} \cdot \Tr(P_k \rho P_k)$，代入 `hTraceCompressed` 后由域上非零元左逆消去律 `inv_mul_cancel₀ hk` 化为 $1$！
+   - 正半定性由正半定锥在非负标量数乘下的封闭性 `PosSemidef.smul` 证得；
+   - 单位迹由迹的线性性 `Matrix.trace_smul` 化为 $(\operatorname{recordWeight}(P, \rho, k))^{-1} \cdot \Tr(P_k \rho P_k)$，代入第二步迹等式后由域上非零元左逆消去律 `inv_mul_cancel₀` 化为 $1$！
 
 完整证明由 Lean 内核检查。
 :::
@@ -151,7 +135,7 @@ $$
 :::
 
 ::: {.corollary #cor-audit-unread-fixed-iff title="未读记录测量不动点与异分支交叉块归零的充要定理（内核审计版）" lean="D5/S3/Observer/Conditioning.unreadState_fixed_iff"}
-设 $n$ 为具有可判等性的有限指标类型（`[Fintype n] [DecidableEq n]`），$\kappa$ 为有限结果类型（`[Fintype kappa]`），$P : \kappa \to M_n(\mathbb{C})$ 满足记录测量公理 `hP : IsRecordMeasurement P`，$\rho \in M_n(\mathbb{C})$ 为任意复方阵。则未读状态等于原状态，当且仅当所有相异分支之间的非对角投影块全为零：
+设 $n$ 为具有可判等性的有限指标类型，$\kappa$ 为有限结果类型，$P : \kappa \to M_n(\mathbb{C})$ 满足完备正交记录测量公理 $\operatorname{IsRecordMeasurement}(P)$，$\rho \in M_n(\mathbb{C})$ 为任意复方阵。则未读状态等于原状态，当且仅当所有相异分支之间的非对角投影块全为零：
 
 $$
 \operatorname{unreadState}(P, \rho) = \rho \;\Longleftrightarrow\; \forall k, l \in \kappa,\; k \neq l \longrightarrow P_k \rho P_l = 0.
@@ -161,15 +145,15 @@ $$
 ::: proof
 在 `D5/S3/Observer/Conditioning.lean:108` 中，双向等价证明极具对称美感：
 
-1. **必要性（`→`）**：假设 `hFixed : unreadState P rho = rho`，并任取 $k, l \in \kappa$ 满足 `hkl : k ≠ l`。将目标左端 $P_k \rho P_l$ 中的 $\rho$ 按 `← hFixed` 改写为 $P_k \cdot \operatorname{unreadState}(P, \rho) \cdot P_l$。先由左投影引理 `left_project_unread hP rho k` 将前两项化简为 $P_k \rho P_k$，于是整体变为
+1. **必要性（$\Rightarrow$）**：假设不动点方程 $\operatorname{unreadState}(P, \rho) = \rho$ 成立，并任取相异结果 $k, l \in \kappa$（$k \neq l$）。将目标左端 $P_k \rho P_l$ 中的 $\rho$ 逆向替换为 $P_k \cdot \operatorname{unreadState}(P, \rho) \cdot P_l$。先由左投影吸收引理 `left_project_unread` 将前两项化简为 $P_k \rho P_k$，于是整体变为
    $$
    (P_k \rho P_k) P_l = P_k \rho (P_k P_l).
    $$
-   由正交性 `hP.orthogonal k l hkl : P k * P l = 0`，右端立刻归零：$P_k \rho \cdot 0 = 0$！
-2. **充分性（`←`）**：假设 `hOffDiagonal : ∀ k l, k ≠ l → P k * rho * P l = 0`。先证一个按行吸收引理 `hRow (k : kappa) : P k * rho = P k * rho * P k`：
-   - 利用完备性公理 `hP.complete : ∑ l, P l = 1`，将左端改写为 $P_k \rho \cdot 1 = P_k \rho \bigl(\sum_{l \in \kappa} P_l\bigr) = \sum_{l \in \kappa} P_k \rho P_l$；
-   - 调用 `Finset.sum_eq_single k`：对一切 $l \neq k$，由假设 `hOffDiagonal k l hlk.symm` 知 $P_k \rho P_l = 0$，故整条求和坍缩为对角单点项 $P_k \rho P_k$！
-   - 最后对 $k \in \kappa$ 求和：
+   由相异分支两两正交公理 $P_k P_l = 0$，右端立刻归零：$P_k \rho \cdot 0 = 0$！
+2. **充分性（$\Leftarrow$）**：假设对一切 $k \neq l$ 均有非对角交叉块 $P_k \rho P_l = 0$。先证对任意 $k \in \kappa$ 成立按行吸收恒等式 $P_k \rho = P_k \rho P_k$：
+   - 利用完备分解公理 $\sum_{l \in \kappa} P_l = 1$ 与 `Matrix.mul_sum`，将左端改写为 $P_k \rho \cdot 1 = P_k \rho \bigl(\sum_{l \in \kappa} P_l\bigr) = \sum_{l \in \kappa} P_k \rho P_l$；
+   - 调用单点求和筛除引理 `Finset.sum_eq_single`：对一切 $l \neq k$，由非对角归零假设知 $P_k \rho P_l = 0$，故整条求和坍缩为对角单点项 $P_k \rho P_k$！
+   - 最后对全部 $k \in \kappa$ 求和并再次使用完备分解 $\sum_{k \in \kappa} P_k = 1$：
      $$
      \operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k = \sum_{k \in \kappa} P_k \rho = \Bigl(\sum_{k \in \kappa} P_k\Bigr)\rho = 1 \cdot \rho = \rho.
      $$
@@ -179,7 +163,7 @@ $$
 
 ## 第四至六部冻结声明全景审计表 {#sec-parts-iv-to-vi-frozen-audit-table}
 
-与[《走进 Lean 4 公理圣殿（上）》](ch27-reading-frozen-proofs-i.md)的第一至三部审计表相呼应，下表汇总了本书第四部（纠缠、贝尔边界与傅里叶对偶）、第五部（玻戈留波夫双曲变换、闵可夫斯基光锥刚性、规范完整群、张量网络流割与电路深度反例）以及第六部（对角拓扑逃逸、黎曼 $\zeta$ 欧拉乘积、艾森斯坦范数型与收缩不动点）在 `trureturing@dev`（提交 [{commit}](trureturing:)）中的精确源码坐标、语句摘要哈希前缀（`statement_id`）及形式化边界。
+与[《走进 Lean 4 公理圣殿（上）》](ch27-reading-frozen-proofs-i.md)的第一至三部审计表相呼应，下表汇总了本书第四部（纠缠、贝尔边界与傅里叶对偶）、第五部（玻戈留波夫双曲变换、闵可夫斯基光锥刚性、规范完整群、张量网络流割与电路深度反例）以及第六部（对角拓扑逃逸、黎曼 $\zeta$ 欧拉乘积、艾森斯坦范数型与收缩不动点）在 `trureturing`（提交 [{commit}](trureturing:)）中的精确源码坐标、语句摘要哈希前缀（`statement_id`）及形式化边界。
 
 | 所属章节 | 冻结声明 GID | 源码路径与行号 | `statement_id` 前缀 | 精确形式化范围与契约边界 |
 | :---------: | ---------------------------- | ---------------------------- | :------------------: | ----------------------------------------------------- |
@@ -211,12 +195,12 @@ $$
 | Ch 22 | [`D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj`](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj) | [{source}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj) | [{statement_id}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj) | $\xi(\overline{s}) = \overline{\xi(s)}$（一切 $s \in \mathbb{C}$） |
 | Ch 22 | [`D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj`](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj) | [{source}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj) | [{statement_id}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj) | $\xi(1-\overline{s}) = \overline{\xi(s)}$（一切 $s \in \mathbb{C}$） |
 | Ch 22 | [`D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) | [{source}](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) | [{statement_id}](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) | $\norm{(s-1)/s} = 1 \iff \operatorname{Re}(s) = \tfrac12$（一切 $s \in \mathbb{C}$） |
-| Ch 22 | [`D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion`](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{source}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{statement_id}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | `RiemannHypothesis` 等价于每个非平凡零点的对数径向亏量为零（等价改写，非证明） |
+| Ch 22 | [`D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion`](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{source}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{statement_id}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | 黎曼猜想命题等价于每个非平凡零点的对数径向亏量为零（等价改写，非证明） |
 | Ch 22 | [`D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization`](lean:D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization) | [{source}](lean:D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization) | [{statement_id}](lean:D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization) | $\delta,\gamma \ne 0$ 时离线四次式为整函数、具完全 $\zeta$ 对称性、恰有四个零点且全不在临界线上 |
 | Ch 23 | [`D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm`](lean:D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm) | [{source}](lean:D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm) | [{statement_id}](lean:D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm) | 整二次型 $a^2-ab+b^2$ 值域与艾森斯坦整数环范数像恒等 |
 | Ch 24 | [`D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize`](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) | [{source}](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) | [{statement_id}](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) | 有限集 $X$ 上仅删减更新 $U(S)\subseteq S$ 必在 $\le (S_0).\mathrm{ncard}$ 步内达不动点 |
 | Ch 24 | [`D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique`](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique) | [{source}](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique) | [{statement_id}](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique) | 黄金比正性（$0<\varphi$）、不动点方程 $\varphi=1+1/\varphi$（$\varphi^2=\varphi+1$）及正实数域 $(0,\infty)$ 上的唯一性 |
-| Ch 24 | [`D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates`](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{source}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{statement_id}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | 非退化二元分式映射恰有一种自作用命运；`live` 当且仅当属于 $\varphi$ 族 |
+| Ch 24 | [`D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates`](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{source}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{statement_id}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | 非退化二元分式映射恰有一种自作用命运；持续存活分支当且仅当属于 $\varphi$ 族 |
 | Ch 24 | [`D5/S3/Constants/PentagonCosines.pentagon_golden_cosines`](lean:D5/S3/Constants/PentagonCosines.pentagon_golden_cosines) | [{source}](lean:D5/S3/Constants/PentagonCosines.pentagon_golden_cosines) | [{statement_id}](lean:D5/S3/Constants/PentagonCosines.pentagon_golden_cosines) | $2\cos\frac{\pi}{5} = \varphi$、$2\cos\frac{2\pi}{5} = \varphi^{-1}$、两者之和为 $\sqrt{5}$、后者无理 |
 | Ch 24 | [`D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) | [{source}](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) | [{statement_id}](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) | $g\ a_0 = \operatorname{diagonal} f\ g \Rightarrow f(g\ a_0\ a_0) = g\ a_0\ a_0$ |
 | Ch 24 | [`D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) | [{source}](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) | [{statement_id}](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) | 无不动点扭转使一切列表逃逸（无有限性假设），且该前提不可去除 |
@@ -252,7 +236,7 @@ $$
 **文献结果，未在本书形式化。** 关于量子测量条件化、退相干不动点与自指不动点方程的经典文献背景如下：
 
 1. **冯·诺依曼—吕德斯投影更新规则**（J. von Neumann, *Mathematische Grundlagen der Quantenmechanik*, Springer, 1932；G. Lüders, *Über die Zustandsänderung durch den Meßprozeß*, Annalen der Physik **443**(5–8), 322–328, 1950, DOI [10.1002/andp.19504430510](https://doi.org/10.1002/andp.19504430510)）：吕德斯将冯·诺依曼的一维投影测量推广到任意维正交投影族 $\{P_k\}$，给出了条件化更新 $\rho \mapsto P_k \rho P_k / \Tr(\rho P_k)$ 与非选择性对角挤压信道 $\rho \mapsto \sum_k P_k \rho P_k$。在本书的冻结定理 [@prop-audit-conditional-state] 与 [@cor-audit-unread-fixed-iff] 中，这两条规则在任意有限维完备正交投影族上得到了无漏洞的内核级形式化（这一句说的是本书的冻结定理，不是文献结果）。
-2. **题记 $\psi = \psi(\psi)$ 的哲学综合与形式化纪律边界**：在本书中，符号 $\psi = \psi(\psi)$ 是统摄多条严格不动点定理的**哲学与几何母题**，它在各章分别具象化为具体的绿色冻结定理：在[第三章](ch03-projectors-and-duality.md)与本章中体现为未读挤压算子的幂等性与零相干不动点判据 $\operatorname{unreadState}(P, \rho) = \rho$（[@cor-audit-pinching-idempotent]、[@cor-audit-unread-fixed-iff]）；在第二十一章中体现为观察拓扑对角见证的四合取逃逸结算；在第二十四章中体现为有限集删减更新 $U(S)\subseteq S$ 在 $(S_0).\mathrm{ncard}$ 步内达不动点以及正实数域上黄金不动点 $\varphi = 1 + 1/\varphi$ 的唯一性。遵循本书的验证契约，我们绝不将未形式化的宇宙学或意识哲学外推包装成 `LEAN ✓` 定理——每一分绿色的确定性，都精准停留在 Lean 4 内核所签发的定义、前提与结论之内。
+2. **题记 $\psi = \psi(\psi)$ 的哲学综合与形式化纪律边界**：在本书中，符号 $\psi = \psi(\psi)$ 是统摄多条严格不动点定理的**哲学与几何母题**，它在各章分别具象化为具体的绿色冻结定理：在[第三章](ch03-projectors-and-duality.md)与本章中体现为未读挤压算子的幂等性与零相干不动点判据 $\operatorname{unreadState}(P, \rho) = \rho$（[@cor-audit-pinching-idempotent]、[@cor-audit-unread-fixed-iff]）；在第二十一章中体现为观察拓扑对角见证的四合取逃逸结算；在第二十四章中体现为有限集删减更新 $U(S)\subseteq S$ 在 $(S_0).\mathrm{ncard}$ 步内达不动点以及正实数域上黄金不动点 $\varphi = 1 + 1/\varphi$ 的唯一性。遵循本书的验证契约，我们绝不将未形式化的宇宙学或意识哲学外推包装成内核验证定理——每一分绿色的确定性，都精准停留在 Lean 4 内核所签发的定义、前提与结论之内。
 :::
 
-至此，《[铸器与圣殿](sanctuary.md)》的四篇可执行与内核审计导读已全部完成：我们亲手编写了零依赖的 3 比特克利福德几何代数与泡利辛重写法引擎（[把矩阵还原为异或：3 比特刀片与 XOR–Pauli 几何代数引擎](ch25-rewriting-and-xor.md)），构造了单量子比特 ZYZ 欧拉转子编译器（[单量子比特旋转器编译：布洛赫几何定理与 ZYZ 欧拉角编译器](ch26-single-qubit-rotor-compilation.md)），并走入 `trureturing@dev` 的源码圣殿完成了核心冻结声明的抽样精读（[走进 Lean 4 公理圣殿（上）：从平行四边形恒等式到有限记录挤压](ch27-reading-frozen-proofs-i.md)与本篇）。接下来，读者可继续翻阅[附录 A](appendix-a.md)–[附录 I](appendix-i.md) 的概念词典、代数速查手册、验证依据边界与专题形式化证章。
+至此，《[铸器与圣殿](sanctuary.md)》的四篇可执行与内核审计导读已全部完成：我们亲手编写了零依赖的 3 比特克利福德几何代数与泡利辛重写法引擎（[把矩阵还原为异或：3 比特刀片与 XOR–Pauli 几何代数引擎](ch25-rewriting-and-xor.md)），构造了单量子比特 ZYZ 欧拉转子编译器（[单量子比特旋转器编译：布洛赫几何定理与 ZYZ 欧拉角编译器](ch26-single-qubit-rotor-compilation.md)），并走入 `trureturing` 的源码圣殿完成了核心冻结声明的抽样精读（[走进 Lean 4 公理圣殿（上）：从平行四边形恒等式到有限记录挤压](ch27-reading-frozen-proofs-i.md)与本篇）。接下来，读者可继续翻阅[附录 A](appendix-a.md)–[附录 P](appendix-p.md) 的概念词典、代数速查手册、验证依据边界与专题形式化证章。

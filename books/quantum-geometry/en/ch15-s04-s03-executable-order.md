@@ -2,7 +2,7 @@
 
 **Application: halve repeatedly while preserving the same base's half-order power.** The exponent $12$ above passed the modular-power test but turned the half-order power into $1$. We can ask a smaller question: after halving the current exponent, does the same base still return to $1$? If it does, halve and ask again; otherwise stop. This step needs neither prior knowledge of the true order nor a complete prime factorization of the exponent. It removes excess factors of $2$ from a returning exponent. The odd multiple left behind can still exceed the true order.
 
-State the rule in its full generality. Let $G:\operatorname{Type}\,u$ be a monoid with decidable equality, expressed by `Monoid G` and `DecidableEq G`. For $x\in G$ and a natural number $m$, define
+State the rule in its full generality. Let $G$ be any monoid with decidable equality. For $x\in G$ and a natural number $m$, define
 
 ```text
 stripTwos x m =
@@ -14,7 +14,7 @@ stripTwos x m =
 Division here is natural-number quotient. All three conditions must hold for a recursive call; otherwise the current exponent is returned. The inputs are only $x,m$, with no unknown $r=\operatorname{orderOf}(x)$ supplied. A monoid needs associativity and an identity; it need not be a group, finite, commutative, or cancellative. Actual evaluation also requires computable multiplication, identity, and equality. Every recursive call has $0<m/2<m$: a positive even number is at least $2$, and division by $2$ strictly decreases a positive natural number. Thus the natural measure $m$ proves termination. At $m=0$ the first condition fails and the output is $0$. Termination alone gives no bit or gate complexity bound.
 
 ::: {.theorem #thm-shor-verified-multiple-halving title="Executable halving of a positive returning exponent" lean="D5/S3/FiniteGroups/Cyclic/VerifiedMultipleHalving.stripTwos_correct"}
-Let $G:\operatorname{Type}\,u$ be any monoid with decidable equality. For $x\in G$ and $m\in\mathbb N$, assume $m>0$ and $x^m=1$. Put $M=\operatorname{stripTwos}(x,m)$ and $r=\operatorname{orderOf}(x)$. Then all of the following hold:
+Let $G$ be any monoid with decidable equality. For $x\in G$ and $m\in\mathbb N$, assume $m>0$ and $x^m=1$. Put $M=\operatorname{stripTwos}(x,m)$ and $r=\operatorname{orderOf}(x)$. Then all of the following hold:
 
 1. $M>0$;
 2. $M\mid m$;
@@ -25,40 +25,13 @@ Let $G:\operatorname{Type}\,u$ be any monoid with decidable equality. For $x\in 
 7. if $r$ is odd, then $M$ is odd.
 :::
 
-Here $r$ is automatically positive: the positive returning exponent and `orderOf_dvd_iff_pow_eq_one` give $r\mid m$, and zero cannot divide a positive number. The third clause similarly gives $r\mid M$, so the natural quotient in the fifth clause satisfies $M=r(M/r)$. This is not a claim about the floor of a nonintegral ratio. Zero has a defined output but lies outside the correctness statement: every element satisfies $x^0=1$, including elements with no positive returning exponent, for which `orderOf` is defined to be $0$. A zeroth power therefore cannot establish positive order.
+Here $r$ is automatically positive: the positive returning exponent and order divisibility give $r\mid m$, and zero cannot divide a positive number. The third clause similarly gives $r\mid M$, so the natural quotient in the fifth clause satisfies $M=r(M/r)$. This is not a claim about the floor of a nonintegral ratio. Zero has a defined output but lies outside the correctness statement: every element satisfies $x^0=1$, including elements with no positive returning exponent (whose order is conventionally $0$). A zeroth power therefore cannot establish positive order.
 
 ::: proof
-Use strong induction on the current positive exponent $n$, retaining four properties together: the output is positive, $n$ is a power of $2$ times the output, the output still returns $x$ to $1$, and its quotient by $r$ is odd. A continuation passes the problem to the smaller $n/2$, rather than assuming the same claim again at the original fixed $m$. If recursion gives $n/2=2^kM$, the evenness test yields
-
-$$
-n=2(n/2)=2\cdot2^kM=2^{k+1}M.
-$$
-
-Each successful halving increments the witness $k$; a terminal branch uses $k=0$. This constructs the natural witness in the fourth clause and supplies the divisibility in the second. Positivity and return to the identity are retained through the recursive premises.
-
-At a terminal branch the output is the current positive $n$ and $x^n=1$. We have $r\mid n$. If the quotient were even, write $n/r=2j$; then
-
-$$
-n=2rj,\qquad n/2=rj,\qquad
-x^{n/2}=(x^r)^j=1.
-$$
-
-All three continuation conditions would hold, contradicting termination at that branch. The quotient must be odd. This uses the usual order-divisibility and parity argument; the corresponding terminal property also appears as `div_orderOf_odd_of_pow_ne_one` in `SymbolicQuantum/Shor/ReductionLemmas.lean`, with no claim that it is a new mathematical fact.
-
-Finally write $M/r=2t+1$. If $r$ is even, $M=r(2t+1)$ is even, and natural division gives
-
-$$
-\begin{aligned}
-M/2&=rt+r/2,\\
-x^{M/2}&=x^{rt}x^{r/2}
-=(x^r)^t x^{r/2}=x^{r/2}.
-\end{aligned}
-$$
-
-If $r$ is odd, $M=r(2t+1)$ is a product of odd numbers and is odd. Every power belongs to the same element; no interchange of different elements or cancellation law is needed. The full proof is checked by the Lean kernel.
+Strong induction on the current positive exponent $n$ tracks positivity, $n=2^kM$, $x^M=1$, and oddness of $M/r$: each halving increments $k$, while at termination an even quotient $n/r=2j$ would give $x^{n/2}=(x^r)^j=1$, contradicting the stopping guard, so $M/r=2t+1$ is odd. When $r$ is even, $M$ is even and $x^{M/2}=x^{rt+r/2}=(x^r)^tx^{r/2}=x^{r/2}$; when $r$ is odd, $M$ is a product of two odd integers and hence odd. Only powers of the single element $x$ appear, requiring neither commutativity nor cancellation. The full proof is checked by the Lean kernel.
 :::
 
-**Keep the base fixed when connecting the selector.** Fix the same actual parameter record $c$ as before, with $a=c.\operatorname{base}$, $N=c.\operatorname{modulus}\ge2$, and $x=(a:\operatorname{ZMod}N)$. A return `select a N L = some m` supplies $m>0$ and `Nat.powMod a m N = 1`. The earlier `Nat.powMod_def`, `Nat.cast_pow`, and residue conversion turn precisely this test into $x^m=1$, so the seven clauses apply to this $x,m$. The same guard can be evaluated using natural-number modular powers; for $a,m\in\mathbb N$ and $N\ge2$, Python's `pow(a,e,N)` computes $a^e\bmod N$:
+**Keep the base fixed when connecting the selector.** Fix the same actual parameter record $c$ as before, with $a=c.\operatorname{base}$, $N=c.\operatorname{modulus}\ge2$, and $x=(a:\mathbb Z/N\mathbb Z)$. A return `select a N L = some m` supplies $m>0$ and $a^m\bmod N=1$. The preceding correspondence between modular exponentiation and residues turns this test directly into $x^m=1$, so the seven clauses apply to this $x,m$. The same guard can be evaluated using natural-number modular powers; for $a,m\in\mathbb N$ and $N\ge2$, Python's `pow(a,e,N)` computes $a^e\bmod N$:
 
 ```python
 def strip_twos_mod(a, m, N):
@@ -100,7 +73,7 @@ This same-base halving rule also differs from Ekerå, *On completely factoring a
 
 **One step further: cover the original exponent's prime factors and strip down to the order.** Halving removes only excess factors of $2$, so $132$ can still leave $66$. If an additional finite list contains every prime divisor of the original returning exponent, we can repeatedly test division by each entry. This additional input differs from the menu computed solely from observations: the selector does not supply it.
 
-For any monoid $G:\operatorname{Type}\,u$ with decidable equality, an element $x$, and natural numbers $p,m$, define
+For any monoid $G$ with decidable equality, an element $x\in G$, and natural numbers $p,m$, define
 
 ```text
 stripFactor x p m =
@@ -115,7 +88,7 @@ stripFactors x P m =
 Each successful division strictly decreases the current positive exponent because $p>1$. Otherwise the current value is returned and the fold moves to the next entry. The inputs are only $x,P,m$, with no true order supplied. Entries are processed in their original order, without deduplication or a requirement that every entry be prime.
 
 ::: {.theorem #thm-shor-verified-prime-stripping title="Executable order recovery from original prime-support coverage" lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct"}
-Let $G:\operatorname{Type}\,u$ be any monoid with decidable equality. For $x\in G$, a finite list $P$ of natural numbers, and $m\in\mathbb N$, assume
+Let $G$ be any monoid with decidable equality. For $x\in G$, a finite list $P$ of natural numbers, and $m\in\mathbb N$, assume
 
 $$
 m>0,\qquad x^m=1,\qquad
@@ -133,18 +106,7 @@ $$
 Coverage concerns the **original input $m$**: each prime divisor must itself occur in $P$. It is a correctness premise, not a proof supplied as an additional function argument. The list may repeat entries or include extra composites, $0$, and $1$. No group, finiteness, commutativity, or cancellation assumption is required. Entries $0$ and $1$ never trigger recursion; the exponent $m=0$ always returns $0$ but lies outside this correctness statement. The case $m=1,P=[]$ is included.
 
 ::: proof
-Write $r=\operatorname{orderOf}(x)$. A positive returning exponent gives $r>0$ and $r\mid m$. First apply strong induction to the actual recursion for a single supplied factor. If $n>0$ and $x^n=1$, the output $M$ satisfies
-
-$$
-M>0,\qquad n=p^kM\text{ for some }k\in\mathbb N,\qquad
-x^M=1.
-$$
-
-When $p>1$, it also satisfies $p\nmid M/r$. In a recursive branch, combine the induction hypothesis at $n/p$ with $n=p(n/p)$, increasing the witness $k$ by $1$. At a terminal branch, $M/r=pj$ would give $M=p(rj)$. Hence $p\mid M$ and $x^{M/p}=(x^r)^j=1$: all four recursion conditions would hold, contradicting termination at this state.
-
-Next induct over the list. The output remains a positive returning divisor of the original input, and every processed entry greater than $1$ is excluded from dividing the current output's quotient by $r$. Later processing replaces a returning exponent $A$ by a returning divisor $B$. Since $B\mid A$ and $r$ divides both, $B/r\mid A/r$. A previously excluded factor therefore cannot reappear in the later quotient. This also handles repeated entries and extra composites.
-
-Every prime divisor of the final output divides the original $m$, so coverage places it in $P$. If division of the final exponent by this prime still returned to $1$, order divisibility would force the prime to divide $M/r$, contradicting the list invariant. Direct application of the existing `orderOf_eq_of_pow_and_pow_div_prime` gives $M=r$. The proof establishes invariants of the actual recursion and fold; the terminal order criterion retains its existing source. The complete proof is checked by the Lean kernel.
+Write $r=\operatorname{orderOf}(x)>0$. Strong induction on a single divisor $p>1$ shows that the output remains a positive returning divisor with $p\nmid M/r$ (otherwise $M=p(rj)$ would satisfy all four recursion guards, contradicting termination). Inducting along $P$, subsequent returning divisors satisfy $B\mid A\Rightarrow B/r\mid A/r$, so previously excluded factors cannot reappear. Every prime divisor $p$ of the final $M$ divides $m$ and hence lies in $P$, forcing $p\nmid M/r$ and $x^{M/p}\ne 1$; the standard prime-divisor order criterion then yields $M=r$. The full proof is checked by the Lean kernel.
 :::
 
 **Continue from the same selector's return.** Suppose the preceding `select a N L = some m` holds. Keep the same actual parameters $c$, $N\ge2$, and $x=(a:\operatorname{ZMod}N)$. The return contract gives $m>0,x^m=1$. A list $P$ covering this original $m$ therefore makes `stripFactors x P m` equal the same base's true order, even if that order was absent from the original menu. A return `none` still means no positive entry passed; it supplies no positive exponent to this theorem. With the native positive circuit, continue to reflect both observed labels before constructing the original menu and selecting, then process the same base. This step does not replace the sampling law.
@@ -168,10 +130,10 @@ stripFactorsCost x P m =
     (s.1, r.2 + s.2)) (m, 0)
 ```
 
-The fold still processes the original list $P$ in its original order: the first component carries the current exponent, and the second accumulates calls. Write $\Phi(n)=\operatorname{Nat.log}(2,n)$. For $n>0$ this equals $\lfloor\log_2 n\rfloor$; Lean's total-function convention is $\operatorname{Nat.log}(2,0)=0$.
+The fold still processes the original list $P$ in its original order: the first component carries the current exponent, and the second accumulates calls. Write $\Phi(n)=\lfloor\log_2 n\rfloor$ for $n>0$, with the convention $\Phi(0)=0$.
 
 ::: {.theorem #thm-shor-prime-stripping-cost title="Exact output and a logarithmic power-test bound" lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStrippingCost.stripFactorsCost_spec"}
-For every type $G:\operatorname{Type}\,u$ equipped with a monoid structure and decidable equality, every element $x\in G$, every finite list $P$ of natural numbers, and every $m\in\mathbb N$, put
+For every monoid $G$ with decidable equality, every element $x\in G$, every finite list $P$ of natural numbers, and every $m\in\mathbb N$, put
 
 $$
 (M,C)=\operatorname{stripFactorsCost}(x,P,m).
@@ -182,7 +144,7 @@ Then both clauses hold:
 $$
 \begin{aligned}
 M&=\operatorname{stripFactors}(x,P,m),\\
-C&\le P.\operatorname{length}+\operatorname{Nat.log}(2,m).
+C&\le |P|+\Phi(m).
 \end{aligned}
 $$
 :::
@@ -190,26 +152,12 @@ $$
 This count bound requires neither $m>0$ nor $x^m=1$. It also requires no prime-factor coverage, primality of entries, absence of duplicates, finiteness, group structure, or cancellation. For $m=0$, every entry stops at the arithmetic guard and the result is $(0,0)$; an empty list returns $(m,0)$. Entries $0$ and $1$ call no power test, while arbitrary other natural entries follow the original guards. The preceding exact-order theorem still requires its original positivity, returning, and coverage conditions.
 
 ::: proof
-Strong induction on the current exponent proves equality of the first components: both programs stop under exactly the same conditions or recurse at the same $m/p$. Carry this equality through the list fold.
-
-For one list entry, let $n$ be its input, $n'$ its output, and $c$ its count. Prove the potential inequality
-
-$$
-c+\Phi(n')\le 1+\Phi(n).
-$$
-
-If the arithmetic guard fails, $c=0,n'=n$; if the power test fails, $c=1,n'=n$. Both terminal branches satisfy the inequality. On success, $p\ge2$, $p\mid n$, and $n>0$, so $n\ge2$ and
-
-$$
-\Phi(n/p)+1\le\Phi(n/2)+1=\Phi(n).
-$$
-
-The decrease in logarithmic potential therefore pays the cost $1$ of this successful test; apply the induction hypothesis at the quotient. Sum the single-entry inequalities along the original list. Intermediate potentials cancel, giving $C+\Phi(M)\le P.\operatorname{length}+\Phi(m)$. Dropping the nonnegative final potential gives the count bound. The full proof is checked by the Lean kernel.
+Strong induction shows both programs stop under identical guards or recurse at the same $m/p$, establishing equality of the first components along the fold. For each entry, the potential inequality $c+\Phi(n')\le 1+\Phi(n)$ holds directly on terminal branches, while a successful test with $p\ge 2$ satisfies $\Phi(n/p)+1\le\Phi(n/2)+1=\Phi(n)$ so the drop in logarithmic potential pays the unit cost. Telescoping along $P$ and dropping the nonnegative $\Phi(M)$ yields $C\le |P|+\Phi(m)$. The full proof is checked by the Lean kernel.
 :::
 
 For example, retain $N=21,a=2,m=132,P=[2,3,11]$. The tested exponents are $66,33,22,6$, with residues $1,8,16,1$, respectively. The first and last tests succeed, and the two failed tests also count, so the returned pair is $(6,4)$. Finally $11\nmid6$: only the arithmetic guard is checked, with no additional power test.
 
-The classical repeated-division order algorithm appears in Andrew V. Sutherland, MIT 18.783, Spring 2015, Lecture 8, §8.3, Algorithm 8.2, printed page 3 ([lecture notes](https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf)). The notes start from a returning multiple in an additive group and its prime factorization. Here multiplication and the identity replace addition and zero; the statement permits arbitrary decidable monoids and extra list entries. No algorithmic originality is claimed. The count theorem above is derived in trureturing for that classical algorithm; no mathematical originality is claimed.
+The classical repeated-division order algorithm appears in Andrew V. Sutherland, MIT 18.783, Spring 2015, Lecture 8, §8.3, Algorithm 8.2, printed page 3 ([lecture notes](https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf)). The notes start from a returning multiple in an additive group and its prime factorization. Here multiplication and the identity replace addition and zero; the statement permits arbitrary decidable monoids and extra list entries. No algorithmic originality is claimed. The count bound above is a direct derivation for that classical algorithm; no mathematical originality is claimed.
 
 This conditional algorithm supplies no method for acquiring $P$ or efficiently factoring the exponent. With verified coverage, a positive returning exponent is indeed processed into the true order; obtaining the information needed for coverage remains a separate task. The logarithmic bound counts only calls to the power-equality interface. It excludes acquiring $P$, evaluating arithmetic guards, and multiplications inside modular exponentiation, and supplies no running-time, bit-complexity, quantum-gate, or complete Shor complexity bound. No new quantum success probability, uniform-unit sampler, guarantee for arbitrarily correlated repetitions, hardware implementation, or complete recursive integer-factorization result follows here. Combining the classical Good law with fixed-base quantum observations still requires an explicit common joint law.
 
@@ -228,7 +176,7 @@ P&=\prod_{i\in I}G_i,\qquad k=|I|,\qquad \epsilon=(\epsilon_i)_{i\in I},\\
 \end{aligned}
 $$
 
-Here $\operatorname{ord}$ is the true group-element order (Lean's `orderOf`), and $/2$ is natural-number division. Then
+Here $\operatorname{ord}$ is the true group-element order, and $/2$ is natural-number division. Then
 
 $$
 |\operatorname{Bad}|\,2^{k-1}\le |P|.
@@ -238,28 +186,10 @@ The factor sizes may differ, and the product $P$ need not be cyclic. The count i
 :::
 
 ::: proof
-Write $d_i=\operatorname{ord}(x_i)>0$ and $r=\operatorname{ord}(x)>0$. For a positive integer $d$, let $v_2(d)$ be its exponent of the prime $2$, namely `d.factorization 2`. The order in the product is the least common multiple of the local orders, so $v_2(r)=\max_i v_2(d_i)$.
-
-In one cyclic factor, take an element $z$ of order $d$ and a positive even multiple $M$ of $d$. Since $(z^{M/2})^2=1$ and the cyclic group has a unique element $\epsilon$ of order $2$, this half-power is either $1$ or $\epsilon$. Moreover,
-
-$$
-z^{M/2}=1\ \Longleftrightarrow\ d\mid M/2
-\ \Longleftrightarrow\ 2d\mid M
-\ \Longleftrightarrow\ v_2(d)<v_2(M).
-$$
-
-For the last equivalence, all other prime-exponent inequalities already follow from $d\mid M$. Thus $z^{M/2}=\epsilon$ exactly when $v_2(d)=v_2(M)$. Apply this with $M=r$ in each coordinate. If $r$ is even, failure means that every local valuation reaches the same maximum; if $r$ is odd, every local valuation is $0$ and failure also occurs. Hence
-
-$$
-x\in\operatorname{Bad}\ \Longleftrightarrow\ \exists t\in\mathbb N,\ \forall i\in I,\ v_2(d_i)=t.
-$$
-
-Choose a full-order generator $g_i$ in each factor. With $n_i=|G_i|$, the number $n_i$ is even and $g_i^{n_i/2}=\epsilon_i$. Multiplication $z\mapsto zg_i$ switches $z^{n_i/2}$ between $1$ and $\epsilon_i$. The preceding criterion implies $v_2(\operatorname{ord}(zg_i))\ne v_2(\operatorname{ord}(z))$: equal valuations would agree on whether they equal $v_2(n_i)$, contradicting the switch.
-
-Fix an anchor coordinate $i_0\in I$. Encode a failing tuple $x$ and Boolean bits $b_i$ on the other $k-1$ coordinates by retaining $y_{i_0}=x_{i_0}$ and setting $y_i=x_i$ when $b_i=0$, or $y_i=x_i g_i$ when $b_i=1$. The anchor reveals the original common valuation $t$. At every other coordinate the encoded valuation equals $t$ exactly when its bit is $0$. Thus the encoding recovers every bit, and cancellation of the generators recovers $x$. This is an injection from $\operatorname{Bad}\times\{0,1\}^{I\setminus\{i_0\}}$ into $P$; comparing cardinalities proves the bound. For $k=1$ there are no bits, every tuple fails, and the bound is equality. The full proof is checked by the Lean kernel.
+Write $d_i=\operatorname{ord}(x_i)$, $r=\operatorname{lcm}_i d_i$, and let $v_2(d)$ denote the $2$-adic valuation of $d$. In each even-order cyclic factor, for any even multiple $M$ of $\operatorname{ord}(z)$ we have $z^{M/2}=1\iff v_2(\operatorname{ord} z)<v_2(M)$ and $z^{M/2}=\epsilon_i$ otherwise; hence $x\in\operatorname{Bad}$ if and only if all coordinates share a common valuation $t=v_2(d_i)$. Choosing a full-order generator $g_i$ in each factor toggles the half-power between $1$ and $\epsilon_i$ and strictly changes $v_2$. Fixing an anchor coordinate $i_0\in I$ and toggling the remaining $k-1$ coordinates by $g_i$ according to Boolean bits yields an injection $\operatorname{Bad}\times\{0,1\}^{I\setminus\{i_0\}}\hookrightarrow P$ (the anchor recovers $t$, which recovers every bit and hence $x$), giving the bound. The full proof is checked by the Lean kernel.
 :::
 
-This common-valuation count is the classical argument in Shor (1997), Section 5, PDF page 16; no new mathematical priority is claimed. The application below follows the pinned `Blueprint/D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization.md`, `Blueprint/D5/S3/Quantum/ShorContinuedFractions.md`, and the attribution in `Library/QuantumChannels/shor1997gateorbits.md`. It derives consequences from the count and the order, congruence, and coprime-cancellation facts; the GID above does not certify an entire factoring procedure.
+This common-valuation count is the classical argument in Shor (1997), Section 5; no new mathematical priority is claimed. The application below derives consequences from that count together with order, congruence, and coprime-cancellation facts, without attributing an entire factoring procedure to the theorem above.
 
 ::: {.example #ex-shor-actual-unit-factors title="Actual-Unit CRT Counts and Both Factor Certificates on the Same Event"}
 **Full prime powers.** Take any odd natural $N>1$. Let $I$ be its set of distinct prime factors, $k=|I|$, and put
@@ -278,7 +208,7 @@ $$
 \mathcal E:U_N\ \simeq\ \prod_{p\in I}G_p.
 $$
 
-The pinned construction applies `Units.mapEquiv` to the multiplicative equivalence of `ZMod.equivPi N hN`, then composes with `MulEquiv.piUnits`, where $h_N$ proves $N\ne0$. It preserves true orders and every natural power, and sends literal $-1$ to coordinatewise literal $-1$. Consequently, for
+This isomorphism is induced directly by the Chinese remainder ring isomorphism on unit groups, identifying the units of the product ring with the product of the prime-power unit groups. It preserves true orders and every natural power, and sends literal $-1$ to coordinatewise literal $-1$. Consequently, for
 
 $$
 \operatorname{Good}(u)\ \Longleftrightarrow\
@@ -286,7 +216,7 @@ $$
 u^{\operatorname{ord}(u)/2}\ne-1,
 $$
 
-we have $\operatorname{Good}(u)\Longleftrightarrow\operatorname{Good}_{(-1)_p}(\mathcal E(u))$. Restricting $\mathcal E$ to the failure subtypes gives a bijection between actual failing units and failing tuples. `Nat.card_congr` transports their equal cardinalities together with equality of the full carrier cardinalities. In particular, if
+we have $\operatorname{Good}(u)\Longleftrightarrow\operatorname{Good}_{(-1)_p}(\mathcal E(u))$. Restricting $\mathcal E$ to the failure subsets gives a bijection between actual failing units and failing tuples, simultaneously preserving the cardinalities of both the failure subset and the full carrier. In particular, if
 
 $$
 \begin{aligned}
@@ -303,7 +233,7 @@ $$
 =\frac ST=1-\frac FT\ge1-\frac1{2^{k-1}}.
 $$
 
-This probability uses **uniform sampling of the full actual unit group**. The identity remains sampled and has false Good, since its order is $1$. If $N$ is not a prime power, its prime-factor set is nonempty and does not have cardinality $1$ (`isPrimePow_iff_card_primeFactors_eq_one`), so $k\ge2$. The failure proportion is then at most $1/2$ and success at least $1/2$. Prime powers with $k=1$ remain covered by the count, which gives only the lower bound $0$ for success. Every actual exponent is retained, with no squarefree restriction.
+This probability uses **uniform sampling of the full actual unit group**. The identity remains sampled and has false Good, since its order is $1$. If $N$ is not a prime power, its prime-factor set is nonempty and does not have cardinality $1$, so $k\ge2$. The failure proportion is then at most $1/2$ and success at least $1/2$. Prime powers with $k=1$ remain covered by the count, which gives only the lower bound $0$ for success. Every actual exponent is retained, with no squarefree restriction.
 
 **The same Good gives both proper factors.** This deterministic step requires only natural $N>2$ and $\gcd(a,N)=1$; it also applies to even $N$. Let $u$ be the unit represented by $a$, put $r=\operatorname{ord}(u)$, and assume $\operatorname{Good}(u)$. Finiteness gives $r>0$, and evenness gives $m=r/2$ with $0<m<r$. Minimality of the true order excludes $u^m=1$, Good excludes $u^m=-1$, and
 
@@ -311,7 +241,7 @@ $$
 (u^m)^2=u^{2m}=u^r=1.
 $$
 
-An arbitrary even period cannot replace the true order here. Coprimality and $N>2$ exclude $a=0$, so $a\ge1$ and the natural number $x=a^m\ge1$. Coercing the unit power to $\mathbb Z/N\mathbb Z$ identifies the residue of $x$ with $u^m$. The bound $1\le x$ permits `Nat.cast_sub` to identify natural subtraction $x-1$ with the ring difference. Therefore
+An arbitrary even period cannot replace the true order here. Coprimality and $N>2$ exclude $a=0$, so $a\ge1$ and the natural number $x=a^m\ge1$. Coercing the unit power to $\mathbb Z/N\mathbb Z$ identifies the residue of $x$ with $u^m$. The bound $1\le x$ ensures that natural subtraction $x-1$ matches the ring difference in $\mathbb Z/N\mathbb Z$. Therefore
 
 $$
 \begin{aligned}
@@ -335,7 +265,7 @@ $$
 a^m\equiv t\pmod N,\qquad b^m\equiv t\pmod N.
 $$
 
-These are congruences, not natural-number equalities. Since $a^m,b^m,t$ are all at least $1$, `Nat.ModEq.sub` permits subtraction of $1$ on both sides; addition of $1$ preserves congruence directly. Applying `Nat.ModEq.gcd_eq` gives
+These are congruences, not natural-number equalities. Since $a^m,b^m,t$ are all at least $1$, subtracting $1$ and adding $1$ both preserve congruence modulo $N$, and congruence modulo $N$ preserves the gcd with $N$, giving
 
 $$
 \begin{aligned}

@@ -185,6 +185,6 @@ $$
 
 凡归一化页中心趋向同一极限的弧也有这个有限转角。全局优化能否达到 $11/3$，以及是否存在任何超三次弧，仍是开放问题。
 
-在仓库根目录运行以下命令，可复核两个正关系、二次型所需的横向余量、闭帽覆盖、三角形支撑值与有限转角。区间端点以 $10^{-14}$ 为单位向外取整。[精确区间重放](../replay/two-page-quaternion-check.py)
+在实验仓库根目录运行以下命令，可复核两个正关系、二次型所需的横向余量、闭帽覆盖、三角形支撑值与有限转角。区间端点以 $10^{-14}$ 为单位向外取整。[精确区间重放](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --local-eight-exponent
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --local-eight-exponent

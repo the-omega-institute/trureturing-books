@@ -145,7 +145,7 @@ $$
 核对接受区间数及其最大深度与表中一致。
 ~~~
 
-这里 $I^2$ 表示一次区间乘法。每个未通过的区间由两个子区间完整覆盖，中点也包含在内。因此通过核验的 1174 个子区间覆盖全部六个参数带。每个带内的参数均有一个深度及该深度三个块的共同严格锥。 在书库根目录运行 `python3 books/quantum-geometry/replay/dimer-gap-certificate.py`，可复算这六行结果以及下文趋近均匀链时的估计。
+这里 $I^2$ 表示一次区间乘法。每个未通过的区间由两个子区间完整覆盖，中点也包含在内。因此通过核验的 1174 个子区间覆盖全部六个参数带。每个带内的参数均有一个深度及该深度三个块的共同严格锥。 在实验仓库根目录运行 `python3 experiments/quantum-geometry/replay/dimer-gap-certificate.py`，可复算这六行结果以及下文趋近均匀链时的估计。
 
 **逼近 $\rho=1$ 的解析估计。** 令 $\varepsilon=-\log\rho$、$d=c/s$。字母 $A,B,C$ 的权重 $\omega$ 分别为 $2,1,0$，对应 $t=e^{-\varepsilon\omega}$。在 $F$ 坐标中，无符号且行列式为一的单步矩阵精确分解为 $R_\theta\exp(\varepsilon\omega K)$，其中 $R_\phi$ 是逆时针旋转 $\phi$ 的矩阵，
 

@@ -30,6 +30,12 @@
 第 3 款对 `Hurwitz.Core` 与 `S5.Generator` 的有限构造子逐项核验模方 $4$ 与 $1^2 + (\pm 2)^2 = 5$ 及六阶切比雪夫—赫克递推迹；第 4 款对有限顶点链结构归纳消去内部中继顶点并在首尾同取 `base` 时归零，再由显式顶点锥同伦 $e(x, y) := F(\mathrm{base}, x, y)$ 配合 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 无选择公理地完成充要互推。完整证明由 Lean 内核检查。
 :::
 
+::: {.remark #rem-ch31-hurwitz-prime-metacommutation title="赫维茨素旋子的元交换"}
+**文献结果，未在本书形式化。** 取范数分别为不同素数 $p,q$ 的赫维茨素旋子 $P,Q$。交换范数的次序时，乘积 $PQ$ 可改写为 $Q'P'$，范数依次为 $q,p$。两因子之间可移入单位元及其逆。固定 $Q$，在左乘单位的等价类上，$P\mapsto P'$ 是一个置换。对奇素数 $p$，它置换 $p+1$ 个类，符号是勒让德符号 $\left(\frac{q}{p}\right)$。见 [H. Cohn、A. Kumar，*Metacommutation of Hurwitz Primes*（2015），定理 1.1](https://doi.org/10.1090/S0002-9939-2014-12358-6)。
+
+用 [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) 的六个素数检验这条结论。令 $p\in\{3,5,7,11,13\}$、$q\in\{2,3,5,7,11,13\}$ 且 $q\ne p$。对这 $25$ 个有序对，枚举范数为 $q$ 的赫维茨整数，以 $v\mapsto Q^{-1}vQ$ 计算在 $\mathbb F_p$ 上的射影零模方方向所受的置换。全部 $4{,}344$ 个置换的符号都与二次特征一致（有限计算，计算方法见同文定理 3.1）。这里先给定寄存器的素数与赫维茨整数环。细分规则、模型输入与第三层恰取最小六个素数的结论各有自己的依据。
+:::
+
 现在将 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md) 原初极小圆弧时空体 $\mathcal{B}_\Omega$ 在因果轴向区间 $u \in [0, 1]$ 上的双圆弧方程，与完备化黎曼函数 $\xi(s) = \operatorname{xiReading}(s)$ 在临界带实部区间 $\operatorname{Re}(s) \in [0, 1]$ 上的解析对称性并列对照（`MODEL` + `手工推导` + `LEAN ✓`）：
 
 $$
@@ -242,7 +248,7 @@ $$
 
 ### Cayley 滞后的精确加权容错预算 {#sec-ch31-9-cayley-weighted-lag-budget}
 
-`ARGUED` 沿用经典 RH 条件及四阶加权 Cayley 矩。每个节点 $z_\rho=(\rho-1)/\rho$ 都在开右半平面。事实上，对 $s=1/2+it$、$|t|\le1/2$，交错 Dirichlet eta 级数给出 $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$。到 $x=e^\pi$ 之前余弦非负，$[1,2]$ 内的实部贡献大于 $(7/4)(1-1/\sqrt2)>1/2$，尾部绝对值至多为 $2e^{-\pi/2}<1/2$。故临界线上 $|t|\le1/2$ 无零点。临界线上 $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$，在每个零点对应的节点上为正。
+`ARGUED` 沿用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的临界线定位及四阶加权 Cayley 矩。每个节点 $z_\rho=(\rho-1)/\rho$ 都在开右半平面。事实上，对 $s=1/2+it$、$|t|\le1/2$，交错 Dirichlet eta 级数给出 $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$。到 $x=e^\pi$ 之前余弦非负，$[1,2]$ 内的实部贡献大于 $(7/4)(1-1/\sqrt2)>1/2$，尾部绝对值至多为 $2e^{-\pi/2}<1/2$。故临界线上 $|t|\le1/2$ 无零点。临界线上 $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$，在每个零点对应的节点上为正。
 
 令 $T_n=(m_{j-k})_{0\le j,k<n}$、$D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$、$S=DT_nD$。对正且共轭对称的节点测度，实首一正交多项式 $P_j=(z-a)Q$ 对 $Q$ 正交，给出 $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$。根 $a$ 的实部为正。每个实根和每对共轭根都给出系数严格交错的因子。令 $C$ 按升幂排列归一正交多项式的系数，则 $CT_nC^\top=I$、$T_n^{-1}=C^\top C$。对矩阵元 $(i,k)$，每一非零乘积的符号都是 $(-1)^{i+k}$，且最后一行对每个位置均有贡献。故 $S^{-1}$ 逐项严格为正。
 
@@ -266,7 +272,7 @@ $$
 
 ### 反射 Cayley 四元组的两滞后分辨率 {#sec-ch31-9-two-lag-quartet-resolution}
 
-取由 $\rho=1/2+\alpha+i\gamma$ 生成并在共轭和反射下封闭的合成四元组，其中 $0<|\alpha|<1/2$、$\gamma>0$。写 $z=(\rho-1)/\rho=e^{u+i\theta}$，同高的反射点 Cayley 坐标为 $e^{-u+i\theta}$。取等权或四次权 $w=[\rho(1-\rho)]^{-2}=W+iZ$。反射点的权为 $\bar w$。对实际零点采用经典 RH 作为输入。每个对称有限截断的等权零点给出单位圆上的正矩测度。整个零点多重集用四次权时矩有限，因为权为 $O(\gamma^{-4})$，高度 $T$ 以内的零点计数为 $O(T\log T)$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+取由 $\rho=1/2+\alpha+i\gamma$ 生成并在共轭和反射下封闭的合成四元组，其中 $0<|\alpha|<1/2$、$\gamma>0$。写 $z=(\rho-1)/\rho=e^{u+i\theta}$，同高的反射点 Cayley 坐标为 $e^{-u+i\theta}$。取等权或四次权 $w=[\rho(1-\rho)]^{-2}=W+iZ$。反射点的权为 $\bar w$。由[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，实际非平凡零点全在临界线上。每个对称有限截断的等权零点给出单位圆上的正矩测度。整个零点多重集用四次权时矩有限，因为权为 $O(\gamma^{-4})$，高度 $T$ 以内的零点计数为 $O(T\log T)$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 若 $W>0$，令 $\tau=Z/W$、$a=m_1/m_0$、$b=m_2/m_0$、$x=\cos\theta$、$y=\sin\theta$、$C=\cosh u$、$S=\sinh u$。四元组给出 $a=Cx-\tau Sy$ 与 $b=(C^2+S^2)(x^2-y^2)-4\tau SCxy$。二阶实 Toeplitz 块恰在 $2a^2-1\le b\le1$ 时半正定。权虚部的一阶项在下边界亏量中抵消。
 $$
@@ -278,11 +284,11 @@ $$
 
 在 $\gamma\ge2$ 时有 $0<g<a<1$。等权的 $a$ 为 $B(B-1/2)/P$，四次权修正为 $0\le\tau\alpha\gamma/P\le4/(3P)$，小于等权到一的差 $(B/2-\alpha^2)/P$。另有 $P\ge\gamma^4$、$|\tau|\le4/3$。在 $(a,b)$ 的 $\ell^\infty$ 度量中，到半正定区域的精确距离是 $(4a+1)\epsilon-2\epsilon^2=g$ 的较小非负根。由于 $g<a$ 且 $b+g<1$，误差方形最先接触区域的角点是 $(a-\epsilon,b+\epsilon)$。距离首项为 $(2/5)\alpha^2\gamma^{-6}$。
 
-光学距离取两条欧氏弦距的最大值。在克利福德—霍普夫坐标中，将原始矩对编码为 $p=1+ai+bj$，并读出它对 $i,j$ 的归一化共轭。两轴保留两个原坐标，因为反演用带号横向分量除以 $2/(1+a^2+b^2)$。沿 $(v,w)$ 的微分最大弦速为 $2\sqrt{\max(v^2,w^2)+(bv-aw)^2}/(1+a^2+b^2)$。半正定下边界在 $(a,b)=(1,1)$ 的梯度为 $(-4,1)$。在此弦速度量下，其对偶范数是 $3\sqrt{10}/2$，由对 $-3v-(v-w)$ 使用柯西–施瓦茨不等式得到，方向 $(-3,-2)$ 取等。此方向也使上边界保持松弛。在 $(1,1)$ 的邻域中，坐标光滑且反演有界，最近比较的参数位移为 $O(g)$，故光学距离为 $2g/(3\sqrt{10})(1+O(\gamma^{-2}))$。这个编码模型中的两条有向读数对原始两矩亏量的分辨尺度为 $\alpha^2\gamma^{-6}$。原本的单位相位投影在进入此坐标前便合并四元组。代数和有理样例可用 `books/quantum-geometry/replay/two-lag-cayley-quartet-resolution.py` 复算。[克利福德—霍普夫读数](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
+光学距离取两条欧氏弦距的最大值。在克利福德—霍普夫坐标中，将原始矩对编码为 $p=1+ai+bj$，并读出它对 $i,j$ 的归一化共轭。两轴保留两个原坐标，因为反演用带号横向分量除以 $2/(1+a^2+b^2)$。沿 $(v,w)$ 的微分最大弦速为 $2\sqrt{\max(v^2,w^2)+(bv-aw)^2}/(1+a^2+b^2)$。半正定下边界在 $(a,b)=(1,1)$ 的梯度为 $(-4,1)$。在此弦速度量下，其对偶范数是 $3\sqrt{10}/2$，由对 $-3v-(v-w)$ 使用柯西–施瓦茨不等式得到，方向 $(-3,-2)$ 取等。此方向也使上边界保持松弛。在 $(1,1)$ 的邻域中，坐标光滑且反演有界，最近比较的参数位移为 $O(g)$，故光学距离为 $2g/(3\sqrt{10})(1+O(\gamma^{-2}))$。这个编码模型中的两条有向读数对原始两矩亏量的分辨尺度为 $\alpha^2\gamma^{-6}$。原本的单位相位投影在进入此坐标前便合并四元组。代数和有理样例可用 `experiments/quantum-geometry/replay/two-lag-cayley-quartet-resolution.py` 复算。[克利福德—霍普夫读数](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
 
 ### 逐滞后误差与 Cayley 最小特征值 {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
 
-`ARGUED` 沿用经典 RH 条件，记 $\mu_n$ 为 $T_n$ 的最小特征值，$\eta_n=1/K_n(-1,-1)$ 为统一实滞后误差预算。则
+`ARGUED` 继续使用上述临界线定位，记 $\mu_n$ 为 $T_n$ 的最小特征值，$\eta_n=1/K_n(-1,-1)$ 为统一实滞后误差预算。则
 
 $$
 \frac{\mu_n}{\eta_n}\sim\sqrt{\pi n}.
@@ -308,7 +314,7 @@ $$
 
 对任意模型高度 $\gamma>0$，令 $\alpha_\gamma=2\arctan(1/(2\gamma))$。若实际非平凡零点的正纵坐标为 $\gamma$，取冻结的经典黎曼猜想定理 [@conj-riemann-hypothesis] 为输入，得到 $\rho=1/2+i\gamma$，故 $\alpha_\gamma=\arg((\rho-1)/\rho)$。当 $\gamma>(2+\sqrt3)/2$ 时，三个坐标均非零的固定轴能够匹配，当且仅当某个符号三元组满足 $\gamma=1/(2|\epsilon\cdot u|)$ 且 $0<|\epsilon\cdot u|<2-\sqrt3$。至多两个不同的值可通过筛选。设绝对坐标依次为 $a\ge b\ge c>0$，四个带符号和的绝对值为 $a+b+c$、$a+b-c$、$a-b+c$ 与 $|a-b-c|$。前两个至少为 $a\ge1/\sqrt3$。后两个可同时通过，例如 $(12,10,1)/\sqrt{245}$ 给出几何高度 $\sqrt{245}/6$ 和 $\sqrt{245}/2$。
 
-若允许轴依赖于给定参数，则此范围内任意两个不同的几何高度均可匹配。将它们各取两倍再取倒数，按大小记作 $0<d<e<2-\sqrt3$。令 $c=(e-d)/2$、$A=(e+d)/2$ 和 $a,b=(\sqrt{2-2c^2-A^2}\pm A)/2$。由 $\sqrt{2-2c^2-A^2}>1>A+2c$，这给出一个单位向量的三个有序正坐标，且 $a-b+c=e$，$a-b-c=d$。以经典黎曼猜想为输入，这个构造也适用于两个给定的不同实际零点纵坐标，起点四元数可为每个目标分别选取。固定轴能否匹配某个实际高度，取决于相应的几何等式。
+若允许轴依赖于给定参数，则此范围内任意两个不同的几何高度均可匹配。将它们各取两倍再取倒数，按大小记作 $0<d<e<2-\sqrt3$。令 $c=(e-d)/2$、$A=(e+d)/2$ 和 $a,b=(\sqrt{2-2c^2-A^2}\pm A)/2$。由 $\sqrt{2-2c^2-A^2}>1>A+2c$，这给出一个单位向量的三个有序正坐标，且 $a-b+c=e$，$a-b-c=d$。借助前述定理的临界线定位，这个构造也适用于两个给定的不同实际零点纵坐标，起点四元数可为每个目标分别选取。固定轴能否匹配某个实际高度，取决于相应的几何等式。
 
 固定右因子和目标标量 $t$，使两个单位四元数的虚部同向即可最小化弦距离。所得距离为
 
@@ -318,7 +324,7 @@ $$
 
 当 $0<\alpha<\pi/12$ 时，每个右因子最近的标量纬面是它自己的纬面。若轴有零坐标，对右因子取最小所得距离为零。若每个坐标都非零而某个带符号和为零，最小距离为 $\alpha^2/(2\sqrt3)+O(\alpha^4)$。在对应半整数右因子上，标量部绝对值从 $1/2$ 变为 $(\cos\alpha)/2$。若坐标及带符号和均非零，最小距离为 $C(u)\alpha+O(\alpha^2)$，其中 $C(u)$ 是 $\min_i|u_i|$ 与 $\min_\epsilon|\epsilon\cdot u|/\sqrt3$ 中较小者。两项分别来自轴向纬面与半整数纬面。方向 $(1,2,3)/\sqrt{14}$ 和 $(1,2,4)/\sqrt{21}$ 分别给出二次情形和线性系数 $1/\sqrt{63}$。
 
-在经典黎曼猜想条件下，代入实际高度对应的 $\alpha_\gamma$，二次情形和线性情形的距离阶分别为 $\gamma^{-2}$ 与 $\gamma^{-1}$。这里的读出是在起点四元数可自由选择时，一个带符号端点的弦距离。固定门词、Hopf 提升或时钟会指定额外的数据。
+由 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点位于临界线上。代入实际高度对应的 $\alpha_\gamma$，二次情形和线性情形的距离阶分别为 $\gamma^{-2}$ 与 $\gamma^{-1}$。这里的读出是在起点四元数可自由选择时，一个带符号端点的弦距离。固定门词、Hopf 提升或时钟会指定额外的数据。
 
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
 

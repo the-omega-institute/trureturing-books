@@ -468,9 +468,9 @@ $$
 
 For any $T_0>4663/1000$, the trial using $(1-\varepsilon)T_0 Z_*$ gives a height lower bound linear in $T_0$. Any finite cubic coefficient thus exceeds $22.92852431031394$, the certified lower endpoint for $C_{\rm fix}(4663/1000)/(467/100)$. The displayed $C_{\rm fix}$ is within $0.035$ of the infimum of finite cubic coefficients for these fixed frames and ratios.
 
-The interval covers, rational vertices and restricted amplitude trial can be replayed from the repository root. The unrestricted optimized cubic coefficient, the existence of a supercubic eight-page arc and attainment of the exponent $11/3$ remain open. [Exact interval and rational certificate](../replay/two-page-quaternion-check.py)
+The interval covers, rational vertices and restricted amplitude trial can be replayed from the experiment repository root. The unrestricted optimized cubic coefficient, the existence of a supercubic eight-page arc and attainment of the exponent $11/3$ remain open. [Exact interval and rational certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --cubic-coefficient
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --cubic-coefficient
 
 ## How can seven critical pages be distributed among the slack orders? {#sec-appe-round-k4-seven-critical-exclusion}
 

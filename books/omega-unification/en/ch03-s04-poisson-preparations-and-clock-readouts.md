@@ -9,6 +9,10 @@ $$
  Z_a(u)=\sum_\gamma \frac{a}{a^2+(u-\gamma)^2}
        =\operatorname{Re}\frac{\xi'}{\xi}(1/2+a+iu).
 $$
+<a id="ou-center-zero-effective-source"></a>
+
+**How can the full law centered at zero be sampled exactly?** `ARGUED / MODEL` Set $u=0$ and width $b>0$, retaining both signs and every analytic multiplicity as labels $(\sigma,k)$, with original probabilities $p_{(\sigma,k)}=A_b/(b^2+\gamma_k^2)$ and $A_b=b/Z_b(0)$. [Exact Sampling and Costs of Zero Occurrences](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-main) constructs requested-precision rank enclosures and exact fair-bit sampling from the actual $\xi$ function: uniformly relative to any Cauchy name of $b$, and autonomously for computable $b$, with expected bit count between $H(p)$ and $H(p)+7$. Mean rank and absolute height are infinite; [actual costs](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-cost-integral) require a separate integrability proof. This result concerns center zero; other centers, geometric couplings and actual random sources below retain their own contracts.
+
 Take $u=\gamma_{11431}$. The central zero's fraction is $1/[aZ_a(u)]$. Its reciprocal is one plus the sum over the other zeros of $a^2/[a^2+(u-\gamma)^2]$, hence increases strictly with $a$. The two adjacent indexed zeros are separated from the center. Evaluating the logarithmic derivative by its zeta and gamma factors and bracketing the half-weight crossing gives $0.486195579875<a<0.486195579878$ at that crossing.
 
 At widths $0.1$, $0.5$ and $1$, respectively, the central fractions are approximately $0.94825$, $0.48888$ and $0.26080$. The nineteen positive ordinates from $11422$ to $11440$ together carry $0.99716$, $0.96348$ and $0.92237$. The denominator includes both signs of every zero, including all heights outside the finite window. Thus a Poisson weighting of the arithmetic shell can favor its central label strongly, with a quantitative resolution cost. The center and the map from each label to a physical observable remain model inputs.
@@ -16,6 +20,14 @@ At widths $0.1$, $0.5$ and $1$, respectively, the central fractions are approxim
 [Poisson preparations for quark mixing and native clocks](appendix-a-native-ckm-clock-harmonics.md#ou-ckm-four-center-poisson-clocks).
 
 A [clock filter for a selected prime frequency](ch03-s04-s04-prime-frequency-clock-filters.md) connects the four-center preparation to accepted records and the transported-frame readout.
+
+<a id="ou-fifth-clock-zero-preparations"></a>
+
+**Which fifth clock distinguishes two preparations that agree at four clocks?** Start with the signed Poisson preparation at $a=1/2$, $u=0$, and residue factor $c=1/4$. Accept the eight conjugate pairs with $|\gamma|<46$ and count every rejected draw as a zero reading. The first six pair weights can be changed while keeping them positive, preserving the acceptance probability and the means at $1,1.001,1.002,1.003$. The two source distributions have total-variation distance about $0.01622$. Among exterior settings $|x|\ge1$, the absolute difference of their means is largest at $x\approx1.000101830038$, where its magnitude is about $2.11710\times10^{-6}$. At $1.004$ it is about 621 times smaller. The rational setting $1.0001$ retains over $99.98\%$ of the maximum. If the exact mean alone is recorded and the unreported setting can vary around $1.0001$, the two possible mean intervals first touch at a setting uncertainty radius of about $4.334\times10^{-9}$. The physical instrument would need its own calibration. **MODEL / ARGUED** [Six-weight construction, all exterior extrema and the clock tolerance](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7422429961)
+
+<a id="ou-fifth-clock-gate-heights"></a>
+
+Can the 64 bilateral gates of Quantum Geometry §38.18 set that fifth clock? Choose the calibration $x=1/\kappa(a,b)$ and charge the largest absolute coordinate of the primitive integer rays prepared before applying any gates. To retain $99.99\%$ of the best mean difference with a fixed coordinate reference, the least input height is $99$ with no gates, $50$ if every raw gate output must be integral, and $43$ if half-integral outputs are allowed. The same labeled gate sends $(50,50,49,49)$ to $(99,1,0,0)$ and $(43,43,43,42)$ to $(171,1,1,1)/2$. If both rays can be prepared independently before any optional gates, the minimum drops to $8$, witnessed by $(7,6,6,0)$ and $(8,7,7,0)$. The height measures preparation cost. With continuous alignment error after preparation and nominal $x=1.0001$, the two exact-mean intervals first meet at an unreported relative-angle radius of about $2.167\times10^{-7}$ radians. **MODEL / ARGUED** [Gate actions, height lower bounds and angular precision](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7422430764)
 
 <a id="ou-octant-orthogonal-routes"></a>[Octant routes and transported frame clocks](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes).
 

@@ -16,9 +16,20 @@ $$
 
 其中 $\rho=\beta+i\gamma$ 按重数计，$\Lambda$ 是冯·曼戈尔特函数。这一步不使用黎曼假设。
 
-主项由最近的素数幂 $q$ 决定。当 $x=q$ 时，振荡积分化为 $J_T(0)=T$。
+固定底数后，恰逢素数幂时有 $J_T(0)=T$。每个固定的非零频差 $v$ 则使 $J_T(v)$ 保持有界。因此固定底数的极限留下素数幂系数。
 
-证明用到下文也会用的单位高度计数界。以 $u$ 为中心的任一单位区间内，正负高度合计的零点数按重数计至多为 $50\log(3+|u|)$。[C.7.3 的逐项证明](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-appc-landau-sharp-cutoff-proof)
+::: {.theorem #thm-ou-fixed-base-landau-cutoff title="含端点截断的固定底数陆道极限" lean="D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto"}
+固定实数 $x>1$。当 $x$ 等于自然数 $n$ 时，取 $\Lambda_{\mathbb R}(x)=\Lambda(n)$，在非整数处取零。将每个正纵坐标按解析重数计入，则
+
+$$
+\lim_{H\to\infty}\frac{1}{H}\sum_{0<\gamma\le H}e^{i\gamma\log x}
+=-\frac{\Lambda_{\mathbb R}(x)}{2\pi\sqrt x}.
+$$
+:::
+
+经典黎曼假设的证明 [@thm-ou-ch03-imported-rh] 将非平凡零点定位在临界线上，从而给出 $x^\rho=\sqrt{x}\,e^{i\gamma\log x}$。矩形积分恒等式除以 $H$ 后，只有右边的零频项留下。左边反射后的倒数底数严格小于一。改用附近的无零点高度只会改变 $O(\log(H+9))$ 的相位和，因此在所有实数截高都得到同一极限，包括截高恰为零点纵坐标时。极限对每个固定 $x$ 成立。上面的估计也适用于底数随截高变化的情形，并给出有限高度的显式误差界。[Gonek，公式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+统一估计用到下文也会用的单位高度计数界。以 $u$ 为中心的任一单位区间内，正负高度合计的零点数按重数计至多为 $50\log(3+|u|)$。[C.7.3 的逐项证明](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-appc-landau-sharp-cutoff-proof)
 
 **用 23 个相位设置计数（推导与有理证书）。** 取 $t=159035961673643793910/13^{40}$、$H=2\pi\cdot2^{124}/\log(1+t)$。对 $(H,2H]$ 内的零点纵坐标按重数计数。在相位 $\phi$ 处，纵坐标 $\gamma$ 的权重为 $P(4\gamma\log2+\phi)$，其中 $P$ 是始终固定的、次数至多为 $22$ 且哈尔均值为一的非负三角多项式。对 23 个等距相位取等权平均，所有非常数模式都抵消，即使相位一起转过一个角度也是如此。若各相位误差未测量且各自可在 $[-\eta,\eta]$ 内变化，对权重作循环平均可知，在此网格的固定概率权重中，等权使最坏绝对计数误差最小。以 $H/(2\pi)$ 为单位，记这个对快门和相位误差取最大值的误差为 $B(\eta)$。用经典 RH 的冻结定理将 $x^\rho$ 写成 $\sqrt{x}\,e^{i\gamma\log x}$，再在 $x=2^{4k}$ 处将上式的两个截断相减。所得归一化模式的主项为 $-(\log2)4^{-k}$，当 $1\le k\le22$ 时余项小于 $2^{-123}$。半径 $1/4$ 的泊松核给出所有快门的角导数上界，一个显式多项式的模平方给出下界。取 $\eta=1/200$，得到 $0.23306<200B(1/200)<0.23892$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [计数界与可复算证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318442908)
 

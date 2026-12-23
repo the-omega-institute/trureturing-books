@@ -48,7 +48,7 @@ $$
 由于实单位分支是圆群且分支群至多二阶，$P_C+[2n]P_C$ 在其所在实分支稠密。于是有不同的有理参数在锐角且端点弧相异的开邻域中累积到 $11/24$。对应路径长度均为 $r_0L$，固定起点法线钟的末值均为 $-\log H$。若每段重置的法线钟使用共同正增益 $g_0$，三段路线的钟值比两段路线大 $g_0\log(H/(ab\cos\gamma))>0$，因为 $\sigma=1$。相同端点和物理用时仍保留这一钟读数差。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-pinned-genus-one.py
+python3 experiments/ch39-omega-research/replay/waist-pinned-genus-one.py
 ~~~
 
 $P_C$ 的像的三倍点还给出第二个显式匹配。逆四次坐标为 $t=676476338332153/903778062580008$。精确复算验证了该参数的两项有理平方及严格锐角不等式。
@@ -171,7 +171,7 @@ $$
 共同的可行延续以同一个单位旋子左乘各带符号的开路输运，保持等价类与弦距。整个弧体内的共同直角延续必须从 $D$ 的子午线切向出发。任一段序的两个镜像到达切向，在闭合弦切向上具有共同的非零分量，在腰面横向上有相反的非零分量。二者张成腰面切平面，故在弧体三维切空间中的共同正交补恰是子午线方向。[实际腰面与子午延续](appendix-a-actual-normal-frame-dynamics.md)
 
 ~~~sh
-python3 books/omega-unification/replay/waist-pinned-clock-fibre.py
+python3 experiments/ch39-omega-research/replay/waist-pinned-clock-fibre.py
 ~~~
 
 ## 按路线选择直角延续可以使带符号输运相同 {#ou-waist-right-loop-correction}
@@ -356,8 +356,8 @@ $$
 更一般地，对标记法向皆为代数的内禀直角折线，非恒定子午段参与的任一直角接点必须在腰面。若在离腰处接合，另一段就有代数转点法向和两个代数端点，产生同一矛盾。因此正则带内由腰面到腰面的代数标记直角折线没有子午段。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-right-loop-correction.py
-python3 books/omega-unification/replay/waist-reflected-clock-band.py
+python3 experiments/ch39-omega-research/replay/waist-right-loop-correction.py
+python3 experiments/ch39-omega-research/replay/waist-reflected-clock-band.py
 ~~~
 
 ## 分别构造三段有理腰面返程 {#ou-waist-independent-rational-return}
@@ -436,7 +436,7 @@ $
 在每条返程曲线上选表中见证为原点。实数点和相应排除素数处的局部点群都是紧群，故无限阶有理点的倍点在两群的乘积中以原点为聚点。这给出在两种拓扑中都任意接近原见证的无穷多有理返程。锐角、时钟定义域在实邻域中保持。四段方程的约化和非零行列式在足够小的局部邻域中保持。因此每个排除都适用于无穷多条可行三段返程。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-independent-return.py
+python3 experiments/ch39-omega-research/replay/waist-independent-return.py
 ~~~
 
 ## 三段对四段的代数腰面同步 {#ou-waist-algebraic-three-four-return}
@@ -511,8 +511,8 @@ $
 回放逐臂检查 $1/2<F_w<1$。若两条固定起点钟读数之差为 $\delta$，对数的导数给出 $|F_1-F_2|\le|\delta|\le2|F_1-F_2|$。使用冻结的临界线输入与第一枚标记零点 $1/2+i\gamma_1$，其中 $14<\gamma_1<15$。钟读数 $C$ 对应的单位相位 $e^{i\gamma_1 C}$ 的弦差为 $2|\sin(\gamma_1\delta/2)|$。因为 $|F_1-F_2|\le2\sin s_*$，相位差的绝对值小于 $60\sin s_*<1$。所以弦差至少为 $2\gamma_1|\delta|/\pi$，严格大于 $98|F_1-F_2|/11$。这些有理下界中最小的是 $23395739136/6726183492925>0.0034$。只依赖同步终端量的读出在两路上取同值。共同时间的内点钟及其登记临界线相位能在八种情形区分两路。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [第一零点时钟校准](appendix-a-waist-genus-one.md#ou-waist-pinned-spin-gap)
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-three-real.py
-python3 books/omega-unification/replay/waist-four-three-elimination.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-real.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-elimination.py
 ~~~
 
 ## 有理同步返程两臂合计至少八段 {#ou-waist-rational-three-four-exclusion}
@@ -530,7 +530,7 @@ python3 books/omega-unification/replay/waist-four-three-elimination.py
 四种安置各有两种三段、四段的臂分配，回放分别计算 $32$ 个消去 $s$ 的结式。被除去的因子在任何可行返程均为严格正数。全部 $256$ 个结式均非零，也没有有理一次因子。若两个首角的半角正切有理，其中某个结式必有有理根 $t$。有理首点在有理标架上的投影给出有理半角正切，故三段对四段有理同步被排除。还待判定的最短分配是四段对四段及三段对五段。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-three-rational-scan.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-rational-scan.py
 ~~~
 
 ## 高度 15 的高斯素数对比 {#ou-waist-gaussian-early-contrast}
@@ -592,7 +592,7 @@ $
 每种安置的四个比值互异，两两相距大于 $1/1250$。在第一零点处，四个相位 $e^{i\gamma_1\log R_{\sigma_0,\sigma_1}}$ 的两两弦距大于 $1/100$。用已经登记的第一零点作相位参考，带符号相对相位的弦误差小于 $1/200$ 时，就能恢复两臂的出发符号。该检验只用到共同曝光之前的路线。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-gaussian-early-contrast.py
+python3 experiments/ch39-omega-research/replay/waist-gaussian-early-contrast.py
 ~~~
 
 ## 八组同步标记的数域次数为 48 {#ou-waist-marking-degree-48}
@@ -611,7 +611,7 @@ Hensel 提升给出 $K$ 向 $\mathbb Q_p$ 的嵌入，其中 $t$ 在对应剩余
 两个首角参数的本原最小多项式的系数绝对值都小于 $2^{691}$。Mahler 测度受系数的欧氏范数控制，故以二为底的绝对对数 Weil 高度都小于 $(691+\tfrac12\log_2 49)/48<14.46$。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-three-field.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-field.py
 ~~~
 
 ## 两臂各四段并匹配直接短弧输运 {#ou-waist-four-four-direct-transport}
@@ -755,12 +755,12 @@ $
 四种安置与两种段数奇偶共有八种互异的非平凡弧长相位平方类。因为 $e^{iL}=(X+iY)^2/N$ 在 $\mathbb Q(i)$ 中和 $N$ 同类，而正有理数在 $\mathbb Q(i)$ 中为平方当且仅当它在 $\mathbb Q$ 中为平方。完整路线也保留这些平方类。若两种不同情形的完整角长之比为互素正整数比 $m/n$，相位就满足 $z_1^n=z_2^m$。模平方时，只要一个指数为偶数、另一个为奇数，就会迫使一个平方类为平凡类。若两指数都是奇数，则迫使两类相同。因此这两个角长之比无理。选定对数 $iL_1,iL_2$ 的指数都是代数数，且 $e^{iL_1}$ 异于零和一，Gelfond–Schneider 定理进一步给出比值的超越性。对 $\log(-1)$ 取确定值 $i\pi$，同理得到每个完整 $L/\pi$ 都超越。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-real.py
-python3 books/omega-unification/replay/waist-four-four-direct-scan.py
-python3 books/omega-unification/replay/waist-four-four-fixed-transport.py
-python3 books/omega-unification/replay/waist-four-four-reflected-reverse.py
-python3 books/omega-unification/replay/waist-reflected-jacobi-descent.py
-python3 books/omega-unification/replay/waist-four-four-equal-first-elimination.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-real.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-direct-scan.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-fixed-transport.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-reflected-reverse.py
+python3 experiments/ch39-omega-research/replay/waist-reflected-jacobi-descent.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-equal-first-elimination.py
 ~~~
 
 ### 四个 48 次标记分量的几何亏格至少为 299 {#ou-waist-four-four-component-genus}
@@ -787,7 +787,7 @@ python3 books/omega-unification/replay/waist-four-four-equal-first-elimination.p
 | 长弧先行正安置 | $(-1,1,-1,1,1)$ | $(1,21)$、$(51,36)$ | $691$ |
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-component-genus.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-component-genus.py
 ~~~
 
 ### 四对四有理同步的有限性 {#ou-waist-four-four-global-finiteness}
@@ -815,7 +815,7 @@ python3 books/omega-unification/replay/waist-four-four-component-genus.py
 单张覆盖片的稳定子 $S_{47}$ 为极大子群，故几何输运映射没有非平凡中间覆盖。任一次数 $e<48$ 的非恒定到直线映射，与输运映射的联合像因此双有理。联合像在 $\mathbb P^1\times\mathbb P^1$ 上的算术亏格为 $47(e-1)$。由几何亏格下界，这些曲线的几何辐性至少为 $7$，四个几何亏格至少为 $299$ 的所选分量至少为 $8$。到亏格一曲线的 $e$ 次映射也满足同样的次数下界。直线无到亏格一曲线的非恒定映射，且此时乘积曲面给出的亏格上界为 $e+47(e-1)$。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-global-finiteness.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-global-finiteness.py
 ~~~
 
 ### 输运高度 2048 内无有理四对四匹配 {#ou-waist-four-four-global-height}
@@ -827,7 +827,7 @@ python3 books/omega-unification/replay/waist-four-four-global-finiteness.py
 按短弧先行负、正安置和长弧先行负、正安置的顺序，每种安置的八个因子合计分别剩余 $2972,3887,4153,4050$ 个精确纤维。同一输运在不同因子上分别计数。所有这些纤维均无 $\{0,1,-1\}$ 之外的有理首角根。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-global-height.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-global-height.py
 ~~~
 
 ## 有理四对四回返的两项有界排除 {#ou-waist-four-four-bounded-exclusions}
@@ -854,9 +854,9 @@ python3 books/omega-unification/replay/waist-four-four-global-height.py
 高度界 2048 还限制有向相对旋转本身。对既约输运 $a/b$，旋转的余弦和正弦具有相同既约分母 $(a^2+b^2)/\gcd(2,a^2+b^2)$。$a,b$ 互素，故 $a^2+b^2$ 与两个分子 $b^2-a^2$、$2ab$ 均无公共奇素因子。当 $a,b$ 均为奇数时，公共二因子恰为二。直接输运和半转已排除，故 $a,b$ 非零。因此任一有理四对四匹配的两个既约分母均至少为 $(2049^2+1)/2=2099201$。 [高度排除](#ou-waist-four-four-global-height)
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-unequal-first-scan.py
-python3 books/omega-unification/replay/waist-four-four-real-ratio-sieve.py
-python3 books/omega-unification/replay/waist-four-four-reset-lift.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-unequal-first-scan.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-real-ratio-sieve.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-reset-lift.py
 ~~~
 
 ### 射影输运同余排除与有理边界 {#ou-waist-four-four-degree48-residues}
@@ -924,7 +924,7 @@ $$
 在输运 $\tau=2$ 处，剩余类 $t=26$ 是模 59 单根，提升为标记曲线的 $\mathbb Q_{59}$ 点。该点判别式的单位约化为非平方数 23，故不能提升到无扭判别式覆盖。通过常数判别式扭曲作算术下降时，需要处理拉回分歧以及局部提升对扭曲的依赖。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-degree48-residues.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-degree48-residues.py
 ~~~
 
 ### 一个固定有理输运纤维的非奇异局部点 {#ou-waist-four-four-padical}
@@ -951,8 +951,8 @@ python3 books/omega-unification/replay/waist-four-four-degree48-residues.py
 允许输运在同一符号分支内变动可得到更多排除，对有理参数的高度没有限制。回放同样使用 $\tau$ 的本原射影坐标并检验全部 $p+1$ 个输运剩余类。对 $p=19,23,31,43,59,67,127$，分别排除 $2,7,21,14,28,18,49$ 类。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-padical.py
-python3 books/omega-unification/replay/waist-four-four-signed-inert.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-padical.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-signed-inert.py
 ~~~
 
 ### 模 59 的完整局部输运像 {#ou-waist-four-four-degree48-local}
@@ -976,5 +976,5 @@ $$
 将有理输运按既约高度排序，同时通过 $31,59,131$ 三处射影局部检验的极限比例为 $(11/32)(387/800)(93/132)=11997/102400$。由 Möbius 反演和中国剩余定理，高度盒内的本原整数对在任意固定素数幂精度的射影类中等分布。$59$ 进平方类圆盘的边界仅有三个临界值，故可用有限精度类从上下逼近。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-degree48-local.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-degree48-local.py
 ~~~

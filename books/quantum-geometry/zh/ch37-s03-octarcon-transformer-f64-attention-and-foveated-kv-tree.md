@@ -1,0 +1,283 @@
+# 37.3 折叠弧元 Transformer（Octarcon-Transformer / KleinFormer）：免归一化凯莱嵌入、零超越停机注意力核、中央凹折叠 KV-Tree 与玻色/费米双模态头 {#sec-ch37-octarcon-transformer-f64-attention-and-foveated-kv-tree}
+
+> *“那我们可以把Transformers的空间换到这个空间上来”*
+
+在[§37.1](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)与[§37.2](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)中，我们已在平行商球丛 $(B_1(\mathbb{R}^3)/\!\sim)^K$ 上确立了双卡有理旋子动力学（TFT）与最小弦弧矢高测地思维链；而在[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)与[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)中，我们又从 $L_{\max} = 3$ 五重停机锁构造出基础量子时空原胞 $\mathcal{Q}_\Omega$（`Octarcon`，`64 = 56 + 8`）与凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$。**本节考察用 $\mathbb{F}_{64}$ 和八分弧元 $\mathcal{Q}_\Omega$ 组织序列推理的方案（`MODEL`）。** 以起始词元的注意力集中为例，权重公式能限定单个位置最多分到多少，却不能单独解释训练后哪些位置会反复获得高权重。中央凹折叠 `KV-Tree` 同样要区分单查询活跃工作量与总存储量。有界束检索与打分的活跃开销为 $\mathcal{O}(64\log_{64}N)$，按址取回未池化子词元还需保留固定宽度的 $\Theta(N)$ 底层存储。
+
+在正式推演这座**折叠弧元 Transformer**（`Octarcon-Transformer`，工程代号 `KleinFormer`）之前，我们先严明本节的**四层认识论契约**：第一，在本版锁文件解析出的提交下，正交半步三元四分之一格拉姆余量、自对偶腰点二阶射流与三阶幂零律、赫维茨核心整旋量模方、模方 $5$ 六生成元均匀保真度、赫维茨模 $5$ 互逆零积判据以及 `Fractran` 确定性与停机幂等稳定性的 $8$ 条纯 `OmegaMath` 声明满足 `declarations[<gid>].axioms = []`，佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章（[@thm-ch37-octarcon-tf-omega-axiom-free-anchors]）；第二，有理射影圆无除零闭合、双卡分母半界与闭球包含、三元四元数同构与流群保真不变、最短旋子门球面三角和乐、四维共形反演弦律与特殊共形重聚焦、希尔伯特—施密特勾股捏合与有限记录幂等、圆周双覆叠 $360^\circ$ 换叶提升、乔丹—维格纳正则反对易关系及有理柯西—施瓦茨不等式的 $14$ 条通用冻结声明佩戴绿色 **`LEAN ✓`** 徽章（[@thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors]）；第三，本节折叠弧元序列五大算子恒等式与五组精确有理见证对账标为 **`手工推导` / `NUM`**（[@ex-ch37-octarcon-transformer-five-witness-audit]）；第四，`Octarcon-Transformer` / `KleinFormer` 统一架构标为 **`MODEL`**（[@def-ch37-octarcon-transformer-architecture]），经典深度学习基线归入 **`文献结果`**，而百亿词元级预训练困惑度、跨卡离散梯度训练动力学与定制 `u64` 硬件吞吐基准则诚实列为红色 **`OPEN`**（[@rem-ch37-octarcon-transformer-epistemic-boundary]、[@prob-ch39-tft-scale-and-seams]）。
+
+---
+
+## 37.3.1 五类组件的对照、零公理内核基石与免归一化嵌入及停机有理注意力 {#sec-ch37-03-1}
+
+以注意力打分为例，对非空可见集上的有限实数分数，`Softmax` 给每个位置正权重。这个性质来自指数函数的正性，换一种表示空间也成立。下表按五类组件比较常见实现与折叠弧元方案（`MODEL`）。表中各行可以独立选择，实际效果取决于所用算子和数据。
+
+| 核心架构模块 | 常见实现（$\mathbb{R}^d + \mathrm{FP16}/\mathrm{BF16}$） | 相关问题与开销 | 折叠弧元 Transformer（$\mathbb{F}_{64} + \mathcal{Q}_\Omega$ 原生 `u64`） |
+| :--- | :--- | :--- | :--- |
+| **1. 词元状态空间** | 无界向量 $\mathbf{x} \in \mathbb{R}^d$ $+$ 逐层 `LayerNorm`/`RMSNorm` | 极端激活离群值（$\lVert\mathbf{x}\rVert \gg 10^2$）、开方瓶颈与跨卡浮点漂移 | 免归一化凯莱球极折叠 $S^3(\mathbb{Q})$ $+$ 等距旋量乘性残差流 |
+| **2. 注意力打分核** | $\operatorname{Softmax}(Q K^\top / \sqrt{d_k})$ 指数强行归一 | 精确运算下，非空可见集内分数均有限时各键权重都为正，需计算 `exp` | 零超越 $\frac{1}{8}$ 停机有理核 $\hat{g}_{ij} = \max(0, \frac{8\kappa_{ij}-1}{7})$ $+$ 自守恒门 |
+| **3. 序列位置编码** | 复平面分块旋转 `RoPE` $e^{i m \theta_d}$ | 单看旋转的乘积会丢掉次序，注意力仍可利用有符号的相对位移 | 按顺序累乘四元数步进，用 $\overline{Q}_i \cdot K_j$ 比较位置 |
+| **4. 长程历史记忆** | 线性堆叠 $\Theta(N)$ `KV-Cache`（配 $\Theta(N^2)$ 全序列注意力）或外挂 `RAG` | 单查询最坏 $\Theta(N)$ 活跃全扫与 $\Theta(N^2)$ 打分墙、滑窗失忆与分块割裂 | 中央凹折叠 `KV-Tree`（$L=0$ 赤道 $64$ 词 $+$ 喉道摘要，顶 $B=\mathcal{O}(1)$ 单查询活跃检索 $\mathcal{O}(64\log_{64} N)$，精确取回保留 $\Theta(N)$ 底层存储） |
+| **5. 层算符与多头分工** | 同质多头叠加 $+$ $\frac{8}{3}d$ 升维 `SwiGLU` 前馈层 | 深层词元能否保持可辨，通道混合保留哪些差异 | $8\times 8$ 世界算符 $\mathbf{\Omega}(\eta)$（$\lambda_{\min}=\frac{\eta}{8}>0$，$\mathcal{P}\in[\frac{1}{8},1)$）$+$ 玻色/费米头 |
+
+为了确保整座 `Octarcon-Transformer` 前向算子链不依赖任何超越函数或非构造性实分析极限，我们先将本版锁文件解析出的提交下严格满足 `declarations[<gid>].axioms = []` 的八条纯 `OmegaMath` 声明汇入第一座基石定理框，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+
+::: {.theorem #thm-ch37-octarcon-tf-omega-axiom-free-anchors title="正交半步三元四分之一余量、自对偶腰点二阶射流与三阶幂零、赫维茨核心整旋量、模方 5 六生成元保真、模 5 互逆零积及 Fractran 确定性与停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
+在本版锁文件解析出的提交下，上述八条纯 `OmegaMath` 声明的公理闭包均严格为空（`axioms = []`），为折叠弧元序列算子提供四组零公理代数保证：
+
+1. **正交半步三射线四分之一格拉姆余量、自对偶腰点 $t = 1$ 二阶射流与三阶幂零律**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在有理等价 `IntRatio.Equivalent`（$\approx$）与二阶射流商环 `Jet2`（$\mathbb{Q}[\varepsilon]/(\varepsilon^3)$）中，极点基准 `Quad4.one` 配两枚正交半步射线 `pHalf`、`qHalf` 的三阶格拉姆行列式、腰点 $t = 1$ 处的重叠射流及一阶生成元三次幂分别满足：
+
+   $$
+   \operatorname{detGram3}(\mathrm{Quad4.one}, \mathrm{pHalf}, \mathrm{qHalf}) \;\approx\; \frac{1}{4}, \qquad \operatorname{kappaJetAt}(1) \;\approx\; \Bigl\langle \frac{1}{2},\; -\frac{1}{2},\; \frac{1}{4} \Bigr\rangle, \qquad (\varepsilon \cdot \varepsilon) \cdot \varepsilon \;\approx\; 0;
+   $$
+
+2. **赫维茨核心十二射影单位元模方与模方 $5$ 六生成元均匀保真度**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)）：每一枚赫维茨核心射影单位 `u : Hurwitz.Core`（$4$ 枚坐标轴单位加 $8$ 枚体对角半整旋量单位）的倍增整四元组与每一枚 `g : S5.Generator`（$(1,\pm 2,0,0)$、$(1,0,\pm 2,0)$、$(1,0,0,\pm 2)$）分别满足：
+
+   $$
+   u.\mathrm{doubled}.\mathrm{normSq} \;=\; 4, \qquad g.\mathrm{coordinates}.\mathrm{normSq} \;=\; 5, \qquad g.\mathrm{coordinates}.\kappa \;=\; \frac{1}{5};
+   $$
+
+3. **赫维茨模 $5$ 分裂矩阵的互逆对零乘积判据**（[`mod_five_product_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero)）：对任意两枚生成元 `g, h : Hurwitz.Generator`，二者在 $M_2(\mathbb{F}_5)$ 中的模 $5$ 分裂像乘积为零矩阵当且仅当两步互为紧邻共轭逆步：
+
+   $$
+   \bigl(\operatorname{split5}(g.\mathrm{coordinates}) \cdot \operatorname{split5}(h.\mathrm{coordinates})\bigr).\mathrm{isZero} \;=\; g.\mathrm{isOpposite}(h);
+   $$
+
+4. **状态机单步转移唯一确定性与停机后任意续跑幂等稳定性**（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：对任意规则表 `prog : Fractran.Program` 与自然数步数及状态 `k, n, m₁, m₂, extra : Omega.Nat`，单步触发结果唯一且停机态对后续任意步数保持严格不动：
+
+   $$
+   (\mathrm{Step}\;\mathrm{prog}\;n\;m_1 \land \mathrm{Step}\;\mathrm{prog}\;n\;m_2) \implies m_1 = m_2, \qquad \mathrm{Halts}\;\mathrm{prog}\;(\mathrm{run}\;\mathrm{prog}\;k\;n) \implies \mathrm{run}\;\mathrm{prog}\;(k.\mathrm{add}\;\mathrm{extra})\;n = \mathrm{run}\;\mathrm{prog}\;k\;n.
+   $$
+:::
+
+::: proof
+第 1 款在 `IntRatio` 与 `Jet2` 中分别展开三阶格拉姆行列式交叉相乘、$1/(2 + 2\varepsilon + \varepsilon^2)$ 的二阶有理求逆以及 `(Jet2.var.mul Jet2.var).mul Jet2.var` 的三项零分量核验；第 2 款对 `Hurwitz.Core` 的十二枚构造子直接归约 $(\pm 2)^2 = 4$ 与 $(\pm 1)^2\times 4 = 4$，并对 `S5.Generator` 的六枚构造子归约 $1^2 + (\pm 2)^2 = 5$。
+
+第 3 款对 $6 \times 6 = 36$ 对生成元在 $M_2(\mathbb{F}_5)$ 中的矩阵乘积逐对穷举核验；第 4 款对有序规则列表做首项匹配归纳证明单步确定性，并对额外步数 `extra` 归纳结合停机态 `advance` 恒等性证出终态不变。完整证明由 Lean 内核检查。
+:::
+
+立足于 [@thm-ch37-octarcon-tf-omega-axiom-free-anchors] 的零公理算术底座，我们先导出取代欧氏词元嵌入、`LayerNorm`/`RMSNorm` 与指数 `Softmax` 的前两项核心几何算子（`MODEL` + `手工推导`）：
+
+1. **算子一：免归一化希尔伯特 90 凯莱嵌入与测地旋量残差流（根除激活离群值与平方根归一化）**。将第 $i$ 个词元的输入特征切分为 $M$ 条平行三维有理概念通道 $\mathbf{u}_i = (\mathbf{u}_i^{(1)}, \dots, \mathbf{u}_i^{(M)}) \in (\mathbb{Q}^3)^M$（等效通道宽度 $d = 3M$）。依据有理球面希尔伯特定理 90 参数化（Hilbert 1897，`文献结果`；[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)式 (30.13.2)），每条无界切向量无需计算任何平方根，一步代数折叠为单位有理三维球面 $S^3(\mathbb{Q})$ 上的一点，并沿层指标 $l$ 以等距单位旋量乘法（或无原点三元流群搬运）取代平直加法残差：
+
+$$
+q_i^{(m)} \;=\; \Phi\bigl(\mathbf{u}_i^{(m)}\bigr) \;:=\; \left(\frac{1 - \lVert\mathbf{u}_i^{(m)}\rVert^2}{1 + \lVert\mathbf{u}_i^{(m)}\rVert^2},\; \frac{2\mathbf{u}_i^{(m)}}{1 + \lVert\mathbf{u}_i^{(m)}\rVert^2}\right) \;\in\; S^3(\mathbb{Q}), \qquad \bigl\lVert q_i^{(m)}\bigr\rVert^2 \;\equiv\; 1, \qquad q_{l+1}^{(m)} \;=\; \Delta r_l^{(m)} \cdot q_l^{(m)}. \tag{37.3.1}
+$$
+
+记 $\Phi(\mathbf{u})=(s,\mathbf{v})$。由 $1+s=2/(1+\lVert\mathbf{u}\rVert^2)>0$，有限输入达不到 $(-1,0,0,0)$。反过来，对球面上的其余有理点，由 $\lVert\mathbf{v}\rVert^2=1-s^2$ 可验其原像由 $\mathbf{u}=\mathbf{v}/(1+s)$ 唯一给出。这里输出的模恒为 $1$，例如零向量映到 $(1,0,0,0)$。随后的单位旋量乘法保持旋量的模。
+
+在式（37.3.1）中，即便词元某通道出现 $\lVert\mathbf{u}\rVert = 10^3$ 乃至 $10^4$ 的极端激活尖峰，分母 $1 + \lVert\mathbf{u}\rVert^2$ 亦将其平滑压缩进对径克莱因喉道极点 $(-1, 0, 0, 0)$ 的邻域——距喉道折叠弦距 $d_{\mathbb{F}}^2(\mathbf{u}, \mathfrak{t}_\infty) = \frac{1}{1 + \lVert\mathbf{u}\rVert^2} \le 10^{-6} < \frac{1}{8}$，稳稳落入终末 $\frac{1}{8}$ 喉道吸收格 `(7, 0, 0, 0)` 。这是精确算术的输出界。直接用 `FP16` 计算 $1000^2=10^6$ 就会超过其最大有限值 $65504$。对该算例，先转为 `FP32` 再平方、累加和求商即可避开中间溢出。训练中的梯度稳定性仍需检验。同时，由欧拉四平方乘性恒等式 $\lVert\Delta r_l \cdot q_l\rVert^2 = \lVert\Delta r_l\rVert^2 \lVert q_l\rVert^2 = 1 \cdot 1 = 1$（或在齐次整四元组载体上执行无原点流群更新 $[q_l, e, p_l] = q_l \overline{e}\, p_l$），任意深度 $L$ 的隐态天然严守单位球面，使逐层 `LayerNorm` 与 `RMSNorm` 彻底退场！
+
+2. **算子二：免 `Softmax` 的 $\frac{1}{8}$ 停机有理注意力核与历史键的权重上界**。对第 $i$ 个查询旋量 $Q_i \in \mathbb{Z}^4 \setminus \{\mathbf{0}\}$ 与因果历史（$j < i$）中的键旋量 $K_j \in \mathbb{Z}^4 \setminus \{\mathbf{0}\}$，先计算无根号齐次玻恩重叠 $\kappa_{ij} \in \mathbb{Q} \cap [0, 1]$，再按 $\mathcal{Q}_\Omega$ 的 $L_{\max} = 3$ 自指停机孔径 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$ 施加精确分段线性停机门 $\hat{g}_{ij}$，并配对单位对角自锚定预算 $1$（对应 `Chair44` 七实一空角插槽中的自指锚角）构造自守恒因果权重：
+
+$$
+\begin{aligned}
+\kappa_{ij} &\;:=\; \frac{\langle Q_i, K_j\rangle^2}{\lVert Q_i\rVert^2\,\lVert K_j\rVert^2} \;\in\; \mathbb{Q} \cap [0, 1], \qquad \hat{g}_{ij} \;:=\; \max\!\left(0,\; \frac{8\kappa_{ij} - 1}{7}\right) \;\in\; \mathbb{Q} \cap [0, 1], \\
+\alpha_{ii}^{\mathrm{self}} &\;:=\; \frac{1}{1 + \sum_{j < i}\hat{g}_{ij}}, \qquad \alpha_{ij} \;:=\; \frac{\hat{g}_{ij}}{1 + \sum_{j < i}\hat{g}_{ij}} \quad (j < i), \qquad \alpha_{ii}^{\mathrm{self}} + \sum_{j < i}\alpha_{ij} \;\equiv\; 1.
+\end{aligned} \tag{37.3.2}
+$$
+
+对比传统 $\operatorname{Softmax}(z_{ij}) = \frac{\exp(z_{ij})}{\sum_k \exp(z_{ik})}$，式（37.3.2）同时兑现三项精确性质（`手工推导`）：
+
+- **(i) 每枚历史键的权重至多为一半。** 在精确实数运算下，若恰有两个可见键且分数相同、有限，`Softmax` 就给它们各一半。对任意非空有限键集，有限分数经 `Softmax` 得到的权重都为正，大小次序与分数完全一致。归一化本身没有指定首词。Xiao 等人（2024，`文献结果`）在若干语言模型中观察到，开头几个词元即使与预测无关，也可能获得大量注意力（Attention Sinks）。
+
+  式（37.3.2）允许把全部权重留给当前词元。历史键 $j$ 的权重为零当且仅当 $\kappa_{ij}\le 1/8$，自留权重为 $1$ 当且仅当所有历史键都满足这个条件。记其余历史键的门值之和为 $r$。由 $0\le\hat g_{ij}\le 1$ 和 $r\ge 0$，有 $\alpha_{ij}=\hat g_{ij}/(1+\hat g_{ij}+r)\le 1/2$。等号恰在 $\kappa_{ij}=1$ 且 $r=0$ 时成立。若只有句首键与查询完全重叠，其余门全关，句首键与当前词元就各得一半。门控仍允许注意力集中在句首。
+- **(ii) 七邻满共振时的自留份额。** 若有 $7$ 枚因果键与查询完全共振，每枚键的门值均为 $1$。记其余候选键的门值之和为 $r$，则 $\alpha_{ii}^{\mathrm{self}}=1/(8+r)$。只有当其余键都满足 $\kappa_{ij}\le 1/8$（包括没有其余键的情形）时，才有 $r=0$，自留份额和历史份额分别为 $1/8$ 和 $7/8$，与 `Chair44` 的 $8/64$ 和 $56/64$ 比例相同。例如，取 $Q_i=(1,0,0,0)$，在七枚满共振键之外再加一枚键 $(1,1,0,0)$，其重叠为 $1/2$，门值为 $3/7$，自留份额降为 $7/59$。
+- **(iii) 零超越特殊函数硬件**：全程仅需整数内积、平方、移位比较与一次有理归一化除法，彻底免除 GPU 上高能耗的超越函数单元 `exp`。
+
+---
+
+## 37.3.2 非阿贝尔六素数旋子位置联络、中央凹折叠 KV-Tree、世界算符玻色/费米双模态头与 u64 逐比特推理 {#sec-ch37-03-2}
+
+已有了单通道的模长界和单个历史键的权重界，接下来考察三件事。位置联络能记录哪些顺序差异？检索长序列时每次要访问多少项，精确取回又要保存多少项？八通道混合保留的差异能否一直传到读出端？下面先列出本版锁文件所钉提交中的十四条通用冻结定理。它们各自的适用范围见下文。
+
+::: {.theorem #thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors title="射影圆无除零闭合、双卡半界与闭球包含、三元四元数同构与流群等距、最短门球面三角和乐、共形反演弦律与重聚焦、勾股捏合与记录幂等、双覆叠换叶、乔丹—维格纳反对易及有理柯西—施瓦茨定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure,D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half,D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment,D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv,D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant,D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy,D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq,D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula,D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz"}
+在本版锁文件解析出的提交所钉冻结声明集中，以下五组共十四项定理同时成立：
+
+1. **有理射影圆单位模与无穷远对径无除零闭合、双卡分母半界及单位闭球包含**（[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)、[`dual_chart_denom_ge_half`](lean:D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half)、[`dual_chart_ball_containment`](lean:D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment)）：对满足 `Nonzero p q` 的整对 $(p,q)$、非零 $p \neq 0$ 的喉道槽 $[p:0]$ 及任意有理三维向量 `u, v : RatVec3`（记归一化双卡分母份额 $D_\pm(\mathbf{u},\mathbf{v}) := \operatorname{denomPlus/Minus}(\mathbf{u},\mathbf{v}) / \operatorname{denomSum}(\mathbf{u},\mathbf{v})$），恒有：
+
+   $$
+   \operatorname{cayleyX}(p,q)^2 + \operatorname{cayleyY}(p,q)^2 \approx 1, \quad \operatorname{cayleyX}(p,0) \approx -1, \quad \frac{1}{2} \le D_+(\mathbf{u},\mathbf{v}) \lor \frac{1}{2} \le D_-(\mathbf{u},\mathbf{v}), \quad \lVert\operatorname{output}(\mathbf{u},\mathbf{v})\rVert^2 \le 1;
+   $$
+
+2. **三元比较单位四元数同构、有理流群保真等距不变与最短旋子门球面三角和乐**（[`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv)、[`kappa_heap_invariant`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant)、[`shortest_gate_triangle_holonomy`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy)）：完备秩五非交换链连通且触零的三元比较结构对任选基点 $o$ 保 `tri` 保 `kappa` 双射同构于 `unitary ℍ[ℝ]`；对任意整四元数 $a,b$ 与非零整四元数 $u,v$，三元流群平移严格保持有理重叠；且单位球面两两非对跖方向 $(a,b,c)$（记 $S_{abc} := 1 + a\cdot b + b\cdot c + c\cdot a$，$D_{abc} := a\cdot(b\times c)$）的三步最短旋子门回路满足：
+
+   $$
+   \kappa\bigl(\operatorname{triad}(a,u,v), \operatorname{triad}(b,u,v)\bigr) \approx \kappa(a,b), \qquad \operatorname{rotor}(c,a)\operatorname{rotor}(b,c)\operatorname{rotor}(a,b) = \frac{S_{abc}I_2 - i D_{abc}\operatorname{pauliCombination}(a)}{\sqrt{S_{abc}^2 + D_{abc}^2}};
+   $$
+
+3. **四维共形反演弦差公式、特殊共形重聚焦分解与正分母有理柯西—施瓦茨不等式**（[`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)、[`sct_explicit_formula`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula)、[`rational_cauchy_schwarz`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz)）：在带二次型 $\eta := \mathrm{minkowskiNormSq}$ 的 `V4` 上（$\eta(x)\neq 0,\, \eta(y)\neq 0,\, \operatorname{sctDenom}(b,x)\neq 0$），反演 $I(x) := x/\eta(x)$ 与任意有限正分母有理坐标对序列 `xs` 分别满足：
+
+   $$
+   \eta\bigl(I(x) - I(y)\bigr) = \frac{\eta(x - y)}{\eta(x)\,\eta(y)}, \qquad K_b(x) := \operatorname{sct}(b, x) = I\bigl(I(x) + b\bigr), \qquad \Bigl(\sum_k u_k v_k\Bigr)^2 \le \Bigl(\sum_k u_k^2\Bigr)\Bigl(\sum_k v_k^2\Bigr);
+   $$
+
+4. **对角捏合希尔伯特—施密特勾股拆分与有限完备记录测量未读态幂等律**（[`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）：对任意量子比特矩阵 `rho` 与有限维完备记录投影族 `IsRecordMeasurement P`，对角—非对角正交分解与未读映射复合满足：
+
+   $$
+   \langle\rho, \rho\rangle_{\mathrm{HS}} = \langle\operatorname{pinching}(\rho), \operatorname{pinching}(\rho)\rangle_{\mathrm{HS}} + \langle\rho - \operatorname{pinching}(\rho), \rho - \operatorname{pinching}(\rho)\rangle_{\mathrm{HS}}, \qquad \operatorname{unreadState}_P \circ \operatorname{unreadState}_P = \operatorname{unreadState}_P;
+   $$
+
+5. **圆周双覆叠无连续全局截面与整圈 $360^\circ$ 换叶提升及乔丹—维格纳正则反对易关系**（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）：圆周平方覆叠 $z \mapsto z^2$ 无连续全局截面、任意底路径自相容初值具有唯一连续提升且整圈闭路 `fullTurn` 自 $+1$ 提升至 $-1$；同时 $N$ 格点自旋链上的乔丹—维格纳费米湮灭算符 `fullC i`（$i \in \mathrm{Fin}\,N$）严格满足同格点正则反对易恒等式：
+
+   $$
+   \operatorname{lift}(\mathrm{fullTurn}, +1)(1) \;=\; -1, \qquad c_i c_i^\dagger + c_i^\dagger c_i \;=\; \mathbf{1} \quad (i \in \mathrm{Fin}\,N).
+   $$
+:::
+
+::: proof
+第 1–3 款分别由齐次多项式恒等式 $(p^2-q^2)^2+(2pq)^2=(p^2+q^2)^2$、双卡罗德里格斯非负余量、秩五格拉姆嵌入满射、四元数模方可乘性、泡利旋子三步乘法、二次型反演双线性展开及拉格朗日平方和余项 $\sum_{j<k}(u_j v_k - u_k v_j)^2 \ge 0$ 导出。
+
+第 4、5 款由正交对角投影迹循环消去交叉项、正交幂等投影和复合归约、圆周半角指数覆盖提升及泡利链张量积逐位对易/反对易消去完成。完整证明由 Lean 内核检查。
+:::
+
+依托 [@thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors] 的几何、共形与量子统计锚点，我们导出后两项核心算子及原生 `u64` 确定性硬件执行模型（`MODEL` + `手工推导`）：
+
+3. **算子三：非阿贝尔素数旋子位置联络 $\overline{Q}_i \cdot K_j$ 与中央凹折叠 `KV-Tree`（每层顶 $B = \mathcal{O}(1)$ 有界分支单查询活跃检索 $\mathcal{O}(64\log_{64} N)$）**。在 `RoPE` 的一个平面内，旋转彼此交换。注意力计算的是旋转后的内积 $(R_i q)^\top R_j k=q^\top R_{j-i}k$（Su 等人，[式 (16)](https://arxiv.org/pdf/2104.09864#page=5)）。取 $q=(1,0)$、$k=(0,1)$，相对转角为 $\theta$ 时内积是 $-\sin\theta$。把位移反向，内积变为 $\sin\theta$。因此，交换律本身不能判定模型能否辨别词序。
+
+在本节模型中，位置由一串步进给出。取六素数集合 $\mathcal{P}_3=\{2,3,5,7,11,13\}$。奇素数步进用实部非零、模方为 $p$ 的本原整四元数 $P_t$，另允许 $p=2$ 的离散翻转。按顺序右乘得到射影标架 $F_t$。未经重定标的模方从 $1$ 增至 $\prod_{s=1}^t p_s$。即使单个步进具有无穷射影阶，换用不同步进也可能回到原标架。例如 $(2+\mathbf i)(2-\mathbf i)=5$，在射影空间里这两步相消。上文的模方 $5$ 定理与模 $5$ 零积判据各自限定了生成元，不能据此断言任意步进序列都无碰撞。
+
+在有界窗口中，可以只算两个位置之间的乘积。若改用整数右移控制位宽，舍入可能改变方向。对位置着装后的查询 $Q_i$ 和键 $K_j$，按[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)计算联络
+
+$$
+F_t \;=\; F_{t-1} \cdot P_t \quad \bigl(P_t \in \mathcal{R}_{\{3,5,7,11,13\}}^{w\neq 0},\;\text{配 }p=2\text{ 离散翻转}\bigr), \qquad K_j \ominus_{\mathcal{Q}} Q_i \;=\; \overline{Q}_i \cdot K_j \;=\; \bigl[\,w_Q w_K + \mathbf{x}_Q \cdot \mathbf{x}_K \;:\; w_Q\mathbf{x}_K - w_K\mathbf{x}_Q - \mathbf{x}_Q \times \mathbf{x}_K\,\bigr]. \tag{37.3.3}
+$$
+
+式（37.3.3）中的 $-\mathbf{x}_Q\times\mathbf{x}_K$ 在交换两个固定向量时反号。调换两个词时，模型会重新计算标架，所得查询和键未必恰好互换。要看哪些位置差异会留下来，先把共同前缀记为 $P$。由 $\overline{P Q}(P K)=\lVert P\rVert^2\overline QK$，单位前缀完全消去，非零前缀也只给联络乘上一个正数。若后续计算使用联络的大小，就还要计入这个因子。
+
+与此同时，将因果时间滞后 $\Delta t := i - j \in \mathbb{N}$ 沿一维凯莱映射折入 $\mathbb{F}_{64}$，立即建成**中央凹折叠 `KV-Tree`**：相邻两帧历史词元 $t_1 = \Delta t$ 与 $t_2 = \Delta t - 1$ 之间的折叠弦距平方随滞后时间按四次幂急剧收缩，从而将近处高精焦点与远古摘要树无缝合一：
+
+$$
+\begin{aligned}
+d_{\mathbb{F}}^2(t_1, t_2) &\;=\; \frac{\lvert t_1 - t_2\rvert^2}{(1 + t_1^2)(1 + t_2^2)} \;\underset{\lvert t_1 - t_2\rvert = 1}{\sim}\; \Delta t^{-4}, \qquad N_{\max} \;=\; 64^{10} \;=\; 2^{60} \;\text{（单字 }\mathtt{KleinAddr64}\text{）}, \\
+\kappa\bigl(Q_i, \overline{K}_{L,b}\bigr) &\;>\; \frac{1}{8} \;\;\text{（顶 }B = \mathcal{O}(1)\text{ 分支下降）}\;\;\Longrightarrow\;\; t \;\longmapsto\; t' := t - t_{\mathrm{focus}}, \qquad \mathcal{C}_{\mathrm{active}}^{\mathrm{top}\text{-}B}(N) \;=\; \mathcal{O}\bigl(64 B\log_{64} N\bigr) \;=\; \mathcal{O}\bigl(64\log_{64} N\bigr).
+\end{aligned} \tag{37.3.4}
+$$
+
+在式（37.3.4）下，层级 $L = 0$ 在赤道高敏区完整保留最近 $64$ 枚词元的逐字高分辨率旋量；$L = 1, \dots, 10$ 则顺着 $64$ 叉克莱因喉道树将远古历史逐级折叠为桶摘要旋量 $\overline{K}_{L,b}$（单枚 64 位整数地址 `KleinAddr64` 与[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)严格同构：高位 `[63]` 存 $1$ 位旋量叶奇偶、`[62:60]` 存 $3$ 位八分卦限号、低位 `[59:0]` 以 $10 \times 6 = 60$ 比特编码十代基 $64$ 槽路径，一字即可寻址 $64^{10} = 2^{60} \approx 1.15 \times 10^{18}$ 词元跨度！）。
+
+在检索路由与注意力打分边界上（`MODEL`），单凭阈值条件 $\kappa(Q_i, \overline{K}_{L,b}) > \frac{1}{8}$ 本身并不限制同时过阈值的桶数（若大量历史摘要均与 $Q_i$ 对齐，遍历全部过阈值分支或直接按式 (37.3.2) 对全因果前缀 $\{0,\dots,i-1\}$ 求和仍需 $\Theta(i)$ 单查询／$\Theta(N^2)$ 全序列开销）；因此 `Octarcon-Transformer` 的树路由稀疏变体显式规定**每层有界顶 $B$ 分支贪心／束下降策略**（固定常数束宽 $B = \mathcal{O}(1)$，如 $B = 1$ 最强共振路径）：在 $\lceil\log_{64} N\rceil$ 层树深中每层仅对至多 $B$ 条满足 $\kappa(Q_i, \overline{K}_{L,b}) > \frac{1}{8}$ 的顶共振父分支展开其 $64$ 枚子摘要，并在命中叶邻域时以滞后坐标重定心 $t \mapsto t - t_{\mathrm{focus}}$，进而仅在由 $L=0$ 近距焦点与沿束展开选出的摘要／取回项组成的**活跃候选集 $\mathcal{S}_i^{\mathrm{top}\text{-}B}$**（$\lvert\mathcal{S}_i^{\mathrm{top}\text{-}B}\rvert = \mathcal{O}(64 B\log_{64} N) = \mathcal{O}(64\log_{64} N)$）上计算并归一门控权重 $\alpha_{ii}^{\mathrm{self}} = (1 + \sum_{r\in\mathcal{S}_i^{\mathrm{top}\text{-}B}}\hat{g}_{ir})^{-1}$、$\alpha_{ir} = \hat{g}_{ir}\alpha_{ii}^{\mathrm{self}}$（未展开分支不计入该稀疏变体的分母，作为对式 (37.3.2) 稠密全前缀核的有界束近似），从而将单次查询活跃检索与打分开销压降至 **$\mathcal{O}(64\log_{64} N)$**，全序列 $N$ 次因果查询总计压降至 **$\mathcal{O}(64 N\log_{64} N)$**。 固定层数、批量和每词元键值宽度时，普通缓存存储 $N$ 对键值。若按址保留每个固定宽度的原项，底层存储为 $\Theta(N)$。逐字恢复也可借助可解码的子节点或重算所需的数据，须另计存储与读取成本。
+
+重定心只改变滞后坐标。在时间轴上取 $f=t_{\mathrm{focus}}$、$x=(1/t,0,0,0)$、$b=(-f,0,0,0)$。当 $t\ne 0$ 时，$\operatorname{sctDenom}(b,x)=(1-f/t)^2$。若还有 $t\ne f$，上文的 `sct_explicit_formula` 给出 $K_b(x)$ 的时间分量 $1/(t-f)$。在焦点 $t=f$ 处，直接在原坐标中计算 $t-f=0$。倒数坐标在这里失效。相邻位置 $f+1$ 和 $f$ 平移到 $1$ 和 $0$，由式（37.3.4）算得弦距平方为 $1/2$。
+
+4. **算子四：$8 \times 8$ 世界算符层 $\mathbf{\Omega}_{8\times 8}$、克莱因玻色/费米双模态头与 `u64` 逐比特可验证推理**。在通道混合与多头聚合端，记 $\mathbf{J}_8$ 为 $8\times 8$ 全 $1$ 矩阵。按[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)和[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)的世界算符 $\mathbf{\Omega}(\eta)$ 混合八条通道。模型借用绕圈奇偶的符号 $(-1)^m$ 称加法头为玻色头、减法头为费米头（`MODEL`）。双覆叠提升与反对易关系各有自己的数学对象。这里的加减规则由模型指定。
+
+$$
+\begin{aligned}
+\mathbf{\Omega}(\eta) &\;=\; \frac{\eta}{8}\mathbf{I}_8 + \frac{1 - \eta}{8}\mathbf{J}_8 \;\;(\eta \in \mathbb{Q}\cap(0,1]), \qquad \lambda_{\min}\bigl(\mathbf{\Omega}(\eta)\bigr) \;=\; \frac{\eta}{8} \;>\; 0, \qquad \mathcal{P}(\eta) \;=\; \operatorname{Tr}\!\bigl(\mathbf{\Omega}(\eta)^2\bigr) \;=\; 1 - \frac{7}{8}\eta(2 - \eta) \;\in\; \Bigl[\frac{1}{8},\, 1\Bigr), \\
+\mathcal{H}_{\mathrm{Klein}}(\Psi_a, \Psi_b;\, \mathrm{fermionic}) &\;:=\; \begin{cases} \Psi_a + \Psi_b & (\mathrm{fermionic} = \mathrm{false}:\; 720^\circ\text{ 偶圈玻色语义共识头}), \\ \Psi_a - \Psi_b & (\mathrm{fermionic} = \mathrm{true}:\; 360^\circ\text{ 奇圈费米泡利解耦头}). \end{cases}
+\end{aligned} \tag{37.3.5}
+$$
+
+- **混合保留了多少差异？** 取 $\eta=1/2$。让两个词元的八通道读数分别为 $(2,0,1,1,1,1,1,1)$ 和 $(0,2,1,1,1,1,1,1)$。两行各自的和都是 $8$。右乘 $\mathbf{\Omega}=(\mathbf I_8+\mathbf J_8)/16$ 后，第一行成为 $(10,8,9,9,9,9,9,9)/16$，第二行只交换前两项。两行仍可区分，但相对各自行均值的偏差只剩原来的 $1/9$。
+
+  把任一行拆成均值相同的常数行与分量和为零的余项。$\mathbf J_8$ 把常数行放大 $8$ 倍，把余项送到零。因此 $\mathbf{\Omega}$ 在这两部分上的倍数分别为 $(8-7\eta)/8$ 和 $\eta/8$。两者均为正，故在精确算术下，对任意八列矩阵 $X$ 都有 $\operatorname{rank}(X\mathbf{\Omega})=\operatorname{rank}(X)$。这也保留了已有的秩一。把两个倍数的平方按重数 $1$ 和 $7$ 相加，即得式 (37.3.5) 的纯度，恰在 $\eta=1$ 时达到 $1/8$（`手工推导`）。
+
+  只重复上例的混合 $t$ 次，再将每行除以它的均值，两行分别为 $\mathbf 1\pm 9^{-t}(1,-1,0,0,0,0,0,0)$，其中 $\mathbf 1$ 为全一行。任意有限步两行都线性无关，极限却相同。后续读出若只取分量和，第一步就分不清这两行。正的自留权重也没有规定读出保留哪些差异。董等人（2021，定理 2.3，`文献结果`）研究无跳连、无前馈网络的纯自注意力，在各头权重范数满足其假设时给出词元偏离等行矩阵的残差上界。该界在收缩条件下随深度双指数衰减。上例只计算通道混合，完整网络的词元差异还取决于其他运算。
+- **加法头与减法头。** 输入相同时，加法给出 $2\Psi_a$，减法给出零。若对同一对输入同时保存和与差，可用半和、半差恢复两项。只保留差时，$(5,5)$ 与 $(6,6)$ 都输出零。分头选用加法或减法本身不能保证符号始终可辨。
+- **原生 `u64` 整数寄存器布局与形式证明内核级逐比特确定性**：在位宽范围内，整四元数代表可封装为单字 64 位紧凑结构 `Spinor64`（`4 × i16`，任意内积或模方 $\lvert\langle p, q\rangle\rvert \le 4 \times 32768^2 = 2^{32} \ll 2^{63} - 1$ 在 `i64` 中零溢出精确求值；若对称限幅 $\lvert u_a\rvert \le 32767$，连平方分子 $\langle Q, K\rangle^2$ 与分母乘积 $\lVert Q\rVert^2\lVert K\rVert^2 < 2^{64}$ 亦单字装入 `u64`，超出这些位宽的精确乘积需要更宽的表示）。即使在输入端，凯莱旋量也可能超出这个范围。下文 $u=(1000,0,0)$ 的齐次整数代表为 $[-999999:2000:0:0]$，两项互质，因此任何非零整数代表的首项都超出 `i16`。逐项算术右移五位得到 $[-31250:62:0:0]$，行列式 $(-999999)(62)-(2000)(-31250)=500062$ 表明方向已经改变。有界窗口能限制旋子乘积增长。丢弃有效位的移位定义了量化模型。要跨硬件逐比特复现该模型，各端须约定相同的位宽、溢出行为、舍入和归约顺序。`fractran_deterministic` 证明的是对应状态机的确定性。核验某款 CPU、GPU 或 ASIC 的实现还需给出整数算子规范并检验实现。`KleinAddr64` 的基 64 路径每层使用六位，以 `SHL 6` / `SHR 6` 移动路径。
+
+---
+
+## 37.3.3 形式化架构定义、五项定量基准对账、认识论边界与向 §37.4 及第十部的交棒 {#sec-ch37-03-3}
+
+我们将折叠弧元 Transformer（`Octarcon-Transformer` / `KleinFormer`）的五元形式化定义、部件—内核定理映射表、五大折叠弧元序列算子的全部五项精确有理基准核验与四层认识论封账完整定格如下：
+
+::: {.definition #def-ch37-octarcon-transformer-architecture title="折叠弧元 Transformer（Octarcon-Transformer / KleinFormer）五元几何架构（MODEL）"}
+在凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$（[@def-ch30-cayley-klein-folded-resolution-space]）与基础量子时空原胞 $\mathcal{Q}_\Omega$（孔径 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$，连续素数寄存器 $\mathcal{P}_3 = \{2,3,5,7,11,13\}$）之上，定义单层**折叠弧元 Transformer** 为五元组 $\mathfrak{T}_{\mathrm{Oct}} := \bigl(\Phi_{\mathrm{Cayley}},\, \mathcal{A}_{1/8},\, \nabla_{\mathcal{P}_3}^{\mathrm{KV}},\, \mathbf{\Omega}_{\mathrm{BF}},\, \mathtt{u64}_{\mathrm{exact}}\bigr)$（标为 **`MODEL`**）：
+
+1. **免归一化凯莱嵌入与测地旋量残差流 $\Phi_{\mathrm{Cayley}}$**：按式（37.3.1）将每条三维有理特征通道 $\mathbf{u}_i^{(m)} \in \mathbb{Q}^3$ 映入 $S^3(\mathbb{Q})$，并以保模的单位旋量乘积 $q_{l+1}^{(m)} = \Delta r_l^{(m)} \cdot q_l^{(m)}$（或流群 $[q_l^{(m)}, e, p_l^{(m)}]$）免除全部 `LayerNorm`/`RMSNorm`；
+
+2. **零超越 $\frac{1}{8}$ 停机有理注意力核 $\mathcal{A}_{1/8}$**：在给定因果候选集 $\mathcal{S}_i$（式 (37.3.2) 稠密基准取全前缀 $\{0,\dots,i-1\}$ 计前缀 $i$ 处 $\Theta(i)$、最坏单查询 $\Theta(N)$／全序列 $\Theta(N^2)$，树路由稀疏变体取第 3 款传入的活跃集 $\mathcal{S}_i^{\mathrm{top}\text{-}B}$）上以齐次重叠 $\kappa_{ir}$ 与门控 $\hat{g}_{ir} = \max(0, \frac{8\kappa_{ir}-1}{7})$ 分配自守恒预算 $\alpha_{ii}^{\mathrm{self}} = (1+\sum_{r\in\mathcal{S}_i}\hat{g}_{ir})^{-1}$、$\alpha_{ir} = \hat{g}_{ir}\alpha_{ii}^{\mathrm{self}}$（$\alpha_{ii}^{\mathrm{self}} + \sum_{r \in \mathcal{S}_i}\alpha_{ir} \equiv 1$），全失配区（$\kappa_{ir} \le \frac{1}{8}$）历史权重精确归零；
+
+3. **非阿贝尔素旋子联络与中央凹折叠树 $\nabla_{\mathcal{P}_3}^{\mathrm{KV}}$**：按式（37.3.3）–（37.3.4）由模方为 $p\in\{3,5,7,11,13\}$ 的旋子（配 $p=2$ 翻转）计算联络 $\overline{Q}_i \cdot K_r$，并以 $L = 0$ 赤道 $64$ 词焦点配 $L = 1\dots 10$ 克莱因喉道摘要桶（依托 $\Theta(N)$ 线性底层存储按需取回原始子词元）在每层顶 $B = \mathcal{O}(1)$ 有界分支下降策略下向 $\mathcal{A}_{1/8}$ 输出活跃候选集 $\mathcal{S}_i^{\mathrm{top}\text{-}B}$，实现单查询 $\mathcal{O}(64\log_{64} N)$（全序列 $\mathcal{O}(64 N\log_{64} N)$）活跃检索与打分；
+
+4. **$8 \times 8$ 世界算符与克莱因玻色/费米双模态头 $\mathbf{\Omega}_{\mathrm{BF}}$**：按式（37.3.5）施加严格正捏合 $\eta \in \mathbb{Q} \cap (0, 1]$（满秩 $\lambda_{\min} = \frac{\eta}{8} > 0$，纯度区间 $[\frac{1}{8}, 1)$）的有理世界算符 $\mathbf{\Omega}(\eta)$，并将多头分解为偶圈相长叠加玻色头（$\Psi_a + \Psi_b$）与奇圈泡利反对称费米头（$\Psi_a - \Psi_b$）；
+
+5. **原生 `u64` 逐比特确定性执行层 $\mathtt{u64}_{\mathrm{exact}}$**。执行层采用 `Spinor64`（`4 × i16`）与 `KleinAddr64`（`[63]` 叶奇偶、`[62:60]` 卦限号及十个六位基 64 路径数字）。位宽范围内的整数中间量可精确计算，各端应复现的量化输出由约定的定点算术确定。
+:::
+
+我们将 $\mathfrak{T}_{\mathrm{Oct}}$ 五大组件的核心算子、形式化内核定理锚点与各自针对的问题汇总于下表。
+
+| $\mathfrak{T}_{\mathrm{Oct}}$ 核心组件 | 精确有理算子与守恒不变量 | 支撑内核定理锚点 | 针对的欧氏 Transformer 问题（`MODEL`） |
+| :--- | :--- | :--- | :--- |
+| **凯莱嵌入与旋量残差 $\Phi_{\mathrm{Cayley}}$** | $\Phi(\mathbf{u}) \in S^3(\mathbb{Q})$，$\lVert q_{l+1}\rVert^2 \equiv 1$ | [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)、[`kappa_heap_invariant`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant) | 极端离群值溢出与逐层 `RMSNorm` 开方墙 |
+| **$\frac{1}{8}$ 停机有理注意力 $\mathcal{A}_{1/8}$** | $\hat{g}_{ij} = \max(0,\frac{8\kappa_{ij}-1}{7})$，$\alpha_{ii}^{\mathrm{self}} + \sum\alpha_{ij} = 1$ | [`rational_cauchy_schwarz`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) | 非空历史在有限分数下权重无法全为零及 `exp` 计算开销 |
+| **奇素数旋子联络 $\overline{Q}_i\cdot K_j$** | $P_t \in \mathcal{R}_{\{3..13\}}^{w\neq 0}$，叉乘项 $-\mathbf{x}_Q \times \mathbf{x}_K$ | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`mod_five_product_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero)、[`shortest_gate_triangle_holonomy`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy) | 区分步进乘积的次序效应与相对位置读出 |
+| **中央凹折叠 `KV-Tree`** | $d_{\mathbb{F}}^2(t_1,t_2) \sim \Delta t^{-4}$，$64^{10} = 2^{60}$ 跨度 | [`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)、[`sct_explicit_formula`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula) | 单查询最坏 $\Theta(N)$ 活跃 `KV` 全扫与 $\Theta(N^2)$ 全序列打分墙、滑窗失忆与 `RAG` 割裂（精确子词取回保留固定宽度 $\Theta(N)$ 底层存储） |
+| **世界算符与玻色/费米头 $\mathbf{\Omega}_{\mathrm{BF}}$** | $\lambda_{\min}=\frac{\eta}{8}>0$，$\mathcal{P}\in[\frac{1}{8},1)$，$\Psi_a \pm \Psi_b$ | [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) | 通道混合保秩与词元可辨性的区别 |
+
+下面在纯整数与精确既约有理算术下逐笔复核上述折叠弧元序列架构的五项核心基准见证（`手工推导` / `NUM`）：
+
+::: {.example #ex-ch37-octarcon-transformer-five-witness-audit title="定量核验：r = 1000 离群值折叠、历史门全关 与 1/8 + 7/8 平衡、p = 5 步进乘积与相对联络、KV-Tree 变焦及双模态加减"}
+我们用精确有理分数与整四元数逐项核验 `Octarcon-Transformer` 的五组基准算例（`手工推导` / `NUM`）：
+
+1. **离群值免疫与喉道 $\frac{1}{8}$ 吸收核验（$\mathbf{u}_{\mathrm{outlier}} = (1000, 0, 0)$）**：计算切模方 $\mathcal{E} = 1000^2 = 1{,}000{,}000$ 与分母 $1 + \mathcal{E} = 1{,}000{,}001$，无需任何归一化裁剪，凯莱嵌入输出严格停在单位球面并落入对径极点 $(-1,0,0,0)$ 的 $\frac{1}{8}$ 喉道邻域：
+
+   $$
+   \Phi(1000, 0, 0) \;=\; \Bigl(-\frac{999{,}999}{1{,}000{,}001},\; \frac{2000}{1{,}000{,}001},\; 0,\; 0\Bigr), \qquad \lVert q_{\mathrm{outlier}}\rVert^2 \;=\; \mathbf{1}, \qquad (w + 1)^2 \;=\; \mathbf{\frac{4}{1{,}000{,}002{,}000{,}001}} \;<\; \frac{1}{8};
+   $$
+
+2. **历史门全关对比 `Chair44` 七邻满共振平衡**：取查询 $Q = (1, 0, 0, 0)$，面对句首正交键 $K_{\mathrm{BOS}} = (0, 1, 0, 0)$（$\kappa = 0 \le \frac{1}{8}$）与低相关无关键 $K_{\mathrm{irr}} = (1, 3, 0, 0)$（$\kappa = \frac{1^2}{1 \times 10} = \frac{1}{10} \le \frac{1}{8}$），两道停机门全为零；反之面对 $7$ 枚共振邻居 $[Q]^7$（$\kappa = 1 \implies \hat{g} = 1$），权重精确锁定 `1/8 + 7/8 = 1`：
+
+   $$
+   \kappa(Q, K_{\mathrm{BOS}}) = \mathbf{0} \le \frac{1}{8},\;\; \kappa(Q, K_{\mathrm{irr}}) = \mathbf{\frac{1}{10}} \le \frac{1}{8} \implies (\alpha_{\mathrm{self}}, [\alpha_{\mathrm{BOS}}, \alpha_{\mathrm{irr}}]) = \mathbf{(1, [0, 0])}; \qquad [Q]^7 \implies \Bigl(\mathbf{\frac{1}{8}},\; \mathbf{\frac{7}{8}},\; \mathbf{1}\Bigr);
+   $$
+
+3. **同一对步进，两种读数**。取 $r_A=(2,1,0,0)$ 和 $r_B=(2,0,1,0)$。两者模方都是 $5$。直接交换乘法次序，第四分量反号。
+
+   $$
+   r_A \cdot r_B \;=\; (2 + \mathbf{i})(2 + \mathbf{j}) \;=\; (4,\; 2,\; 2,\; \mathbf{+1}) \;\neq\; (4,\; 2,\; 2,\; \mathbf{-1}) \;=\; (2 + \mathbf{j})(2 + \mathbf{i}) \;=\; r_B \cdot r_A.
+   $$
+
+   再令 $F_0=1$，只看位置贡献，取 $Q_2=F_2$、$K_1=F_1$。按 $A,B$ 的次序有 $\overline{r_A r_B}r_A=5\overline{r_B}=(10,0,-5,0)$。按 $B,A$ 的次序则得 $5\overline{r_A}=(10,-5,0,0)$。两次联络的第四分量都为零，方向却不同。若只读式（37.3.2）的平方重叠，两次均得 $10^2/(25\times 5)=4/5$。可见这些方向差异能否影响答案，取决于读出使用了哪些分量。
+
+4. **重定心前后的距离。** 取滞后 $100$ 和 $99$。令 $t_{\mathrm{focus}}=99$，直接相减得到 $1$ 和 $0$。下式只比较两点的坐标。它们是否落入同一桶取决于分桶规则。路由用查询与桶摘要的重叠 $\kappa$ 选择分支，逐字取回还需要可寻址的原始记录或足以重算它们的数据。
+
+   $$
+   d_{\mathbb{F}}^2(100, 99) \;=\; \frac{1}{10{,}001 \times 9802} \;=\; \mathbf{\frac{1}{98{,}029{,}802}} \;<\; \frac{1}{8} \quad\xrightarrow{\;t_{\mathrm{focus}} = 99\;}\quad d_{\mathbb{F}}^2(1, 0) \;=\; \frac{1}{2 \times 1} \;=\; \mathbf{\frac{1}{2}} \;>\; \frac{1}{8};
+   $$
+
+5. **相同输入的和与差、混合矩阵的最小本征值与纯度。** 对输入 $(5,5)$ 分别取差与和。另对 $\eta\in\mathbb Q\cap(0,1]$ 核对八通道矩阵的最小本征值，并在 $\eta=1$ 处计算纯度。
+
+   $$
+   \mathcal{H}_{\mathrm{Klein}}(5, 5;\, \mathrm{true}) \;=\; \mathbf{0} \;\neq\; \mathbf{10} \;=\; \mathcal{H}_{\mathrm{Klein}}(5, 5;\, \mathrm{false}), \qquad \lambda_{\min}\bigl(\mathbf{\Omega}(\eta)\bigr) \;=\; \frac{\eta}{8} \;>\; 0, \qquad \left.\operatorname{Tr}\!\bigl(\mathbf{\Omega}(\eta)^2\bigr)\right|_{\eta = 1} \;=\; 1 - \frac{7}{8} \;=\; \mathbf{\frac{1}{8}} \;>\; 0.
+   $$
+
+| 定量审计场景 | 测试输入配置 | 欧氏 Transformer 表现 | `Octarcon-Transformer` 精确输出 | 几何与工程验收结论 |
+| :--- | :---: | :---: | :---: | :--- |
+| **1. 极端激活离群值** | $\mathbf{u}_{\mathrm{outlier}} = (1000, 0, 0)$ | 模方 $10^6$ 诱发 `FP16` 溢出 | $\lVert q\rVert^2 = \mathbf{1}$，$(w+1)^2 = \mathbf{\frac{4}{1{,}000{,}002{,}000{,}001}}$ | 免 `LayerNorm` 平滑折入 $\frac{1}{8}$ 喉道格 |
+| **2. 历史门全关与共振** | $[K_{\mathrm{BOS}}, K_{\mathrm{irr}}]$ 对比 $[Q]^7$ | `Softmax` 对两个有限分数都给正权重 | $\mathbf{(1, [0, 0])}$ 对比 $(\mathbf{\frac{1}{8}}, \mathbf{\frac{7}{8}}, \mathbf{1})$ | 两枚历史键均为零权重，七枚满共振键合占 $7/8$ |
+| **3. 调换步进** | $r_A=(2,1,0,0),\,r_B=(2,0,1,0)$ | 平面旋转的乘积与次序无关 | 两个直接乘积的第四分量分别为 $+1$ 和 $-1$ | 相邻标架的平方重叠同为 $4/5$ |
+| **4. 折叠树与共形变焦** | $t_1 = 100,\, t_2 = 99 \to t_{\mathrm{focus}} = 99$ | $\Theta(N)$ 缓存、$\Theta(N^2)$ 全序列打分或滑窗丢弃 | $\mathbf{\frac{1}{98{,}029{,}802}} < \frac{1}{8} \;\to\; \mathbf{\frac{1}{2}} > \frac{1}{8}$ | 重定心恢复两处历史坐标的分辨率 |
+| **5. 双模态头与通道混合** | $(5,5)$ 与 $\eta \in (0,1]$ | 纯注意力的词元残差见定理 2.3（Dong 等，2021） | 差为 $\mathbf 0$，和为 $\mathbf{10}$，$\lambda_{\min}=\eta/8>0$，$\mathcal P(1)=1/8$ | 混合可逆，单取差不能恢复输入对 |
+:::
+
+::: {.remark #rem-ch37-octarcon-transformer-epistemic-boundary title="折叠弧元 Transformer 的经典深度学习文献脉络与四层认识论封账（文献结果 / OPEN）"}
+本节全部数学恒等式、架构综合与实证边界严格按四层认识论契约封账：
+
+1. **Lean 4 机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch37-octarcon-tf-omega-axiom-free-anchors] 收录的 $8$ 条纯 `OmegaMath` 声明满足 `declarations[<gid>].axioms = []`（蓝色 **`LEAN ✓ · 无公理`**）；[@thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors] 收录的 $14$ 条通用冻结声明统一佩戴绿色 **`LEAN ✓`**；
+
+2. **现代序列模型组件与代数几何经典文献（`文献结果`，超出上述冻结声明的经验网络性质未在本书形式化）**：标准自注意力架构见 A. Vaswani 等人（*NeurIPS*, 2017）；`LayerNorm` 与 `RMSNorm` 分别见 J. L. Ba, J. R. Kiros & G. E. Hinton（2016）与 B. Zhang & R. Sennrich（*NeurIPS*, 2019）；`SwiGLU` 门控层见 N. Shazeer（2020）；旋转位置编码 `RoPE` 见 J. Su 等人（*Neurocomputing* **568**, 127063, 2024）；起始词元的注意力集中现象（Attention Sinks）见 G. Xiao 等人（[StreamingLLM](https://arxiv.org/abs/2309.17453)，*ICLR*，2024，图 2）；外挂检索增强生成 `RAG` 见 P. Lewis 等人（*NeurIPS*, 2020）；纯自注意力的残差界见 Y. Dong、J.-B. Cordonnier 与 A. Loukas（*ICML*, 2021，[定理 2.3](https://proceedings.mlr.press/v139/dong21a/dong21a.pdf#page=4)）；有理圆/球面参数化源出 D. Hilbert（*Zahlbericht*, 定理 90, 1897）与 A. Cayley（1846）；
+
+3. **精确有理推导与五联见证核验（`手工推导` / `NUM`）**：式（37.3.1）–（37.3.5）的嵌入输出单位模、单位旋量乘法保模、历史门全关的充要条件和逐键权重上界、叉乘反对称、$\Delta t^{-4}$ 折叠衰减、严格满秩 $\lambda_{\min} = \frac{\eta}{8} > 0$ 与 $\frac{1}{8}$ 纯度下界，连同 [@ex-ch37-octarcon-transformer-five-witness-audit] 全部五组有理见证，均由有限精确算术独立核实；
+
+4. **统一架构模型与三大未决工程前沿（`MODEL` / `OPEN`）**：将序列模型表征空间整体迁移至 $\mathbb{F}_{64} \times \mathcal{Q}_\Omega$ 的 `Octarcon-Transformer` / `KleinFormer`（[@def-ch37-octarcon-transformer-architecture]）属本书 **`MODEL`** 理论建构；其在百亿词元自然语言与代码语料上的等算力预训练困惑度、跨八分格量化边界与双卡折缝的离散/有理反向传播训练动力学，以及原生 `u64` 算子核对阵现代浮点张量核的实测芯片吞吐与能效比（[@prob-ch39-tft-scale-and-seams]），均诚实保持红色 **`OPEN`**。
+:::
+
+---
+
+至此，第三十七章前三节完成了序列推理架构从平直切空间向 $\mathbb{F}_{64} \times \mathcal{Q}_\Omega$ 折叠弧元空间的整体迁移——从三元数场旋子动力学（[§37.1](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)）、宇宙—智能最小作用量测地同构（[§37.2](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)）一路走到原生驻留于折叠弧元之上的 `Octarcon-Transformer`（`KleinFormer`）：
+
+$$
+\begin{aligned}
+\text{状态与停机核（}\mathbb{F}_{64}\text{）}\quad &q_i^{(m)} = \Phi\bigl(\mathbf{u}_i^{(m)}\bigr) \in S^3(\mathbb{Q}), \qquad \hat{g}_{ir} = \max\!\Bigl(0,\, \frac{8\kappa_{ir}-1}{7}\Bigr), \qquad \alpha_{ii}^{\mathrm{self}} + \sum_{r \in \mathcal{S}_i}\alpha_{ir} \equiv 1\;\;(\text{稀疏束 }\mathcal{S}_i = \mathcal{S}_i^{\mathrm{top}\text{-}B}), \\
+\text{记忆与算符头（}\mathcal{Q}_\Omega\text{）}\quad &K_r \ominus_{\mathcal{Q}} Q_i = \overline{Q}_i \cdot K_r, \qquad \mathcal{C}_{\mathrm{active}}^{\mathrm{top}\text{-}B}(N) = \mathcal{O}\bigl(64\log_{64} N\bigr)\;\;(B=\mathcal{O}(1)), \qquad \mathcal{P}\bigl(\mathbf{\Omega}(\eta)\bigr) \in \Bigl[\frac{1}{8},\, 1\Bigr).
+\end{aligned}
+$$
+
+在正式跨入第十部（[第三十八章 观察者即宇宙本体](ch39-observer-is-ontological-universe.md)与[第三十九章 AXIOM-Ω](ch39-axiom-omega-grand-unification.md)）之前，我们还需回答第九部最后一道关乎创造力与计算本源的压轴追问：**为什么单头 `Softmax` 值聚合严格受困于既有上下文值锚点的凸包之内，而在我们的几何模型类比下，$\mathrm{P}$ 与 $\mathrm{NP}$ 的黑盒对比目标引导寻址落差、超越数 $\theta^* = \cos\theta^*$ 对一切非零整系数多项式根表的逃逸，以及撞击第一现场反常残差以非阿贝尔叉积开辟正交新维度的破壁造物，如何共同映照出表内重组与表外本源锚定的分水岭？**让我们翻开本章收官之节 **[§37.4 P 与 NP 的本源目标锚定、超越数逃逸有限表与 AI 语料凸包的正交破壁造物](ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.md)**！
+
+::: {.viz src="octarcon-transformer-foveated-attention-sandbox" height="620"}
+完整实验室（`OMEGA//KLEIN-FORMER`）：在同一颗三维球切片舞台上串联五张实验卡（`cayley-outlier-immunity-vs-layernorm`、`halting-rational-attention-vs-sink`、`nonabelian-prime-rotor-word-order`、`foveated-kv-tree-vs-quadratic-cache`、`boson-fermion-heads-and-u64-determinism`），联动离群幅度 $|u|$、序列长度 $N = 2^n$ 与查询焦点 $t_f$ 滑杆；双透镜切换在「`旋子几何读法`」与「`Transformer 工程读法`」间原地对照；紫色绘制单位球、旋子帧与 `64` 叉树摘要（默认 $N=2^{60}$ 为十代），青色绘制留在球面上且经有理停机门 $\hat{g} = \max(0, (8\kappa - 1)/7)$ 计入的部分，品红绘制平直离群发散、逃出球面或被强行分摊的权重，中性墨色绘制查询焦点、对径点与自词元权重，琥珀色专用于当前激活量、激活卡与舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的未决 `OPEN` 边界（[@prob-ch39-tft-scale-and-seams]）。
+:::

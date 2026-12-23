@@ -90,7 +90,7 @@ $$
 
 要将三柱块路径提升回原分量，记 $q_1$ 为锚点附加的词，$q_j$ 为初始相对位置 $\delta_j$ 的额外前缀附加的词。终端的进位截断给出 $|\delta_j+q_j-q_1|\le C r^N$。合法长度 $N$ 的词 $q_j$ 的复投影相隔至少 $(4/5)r^N$，故每个圆盘内只有常数个选择，与 $N$ 无关。每个带标记前缀的新游程确定本次数位，游程为零恰好表示追加零。因此三柱块路径确定锚点的附加词。附加词决定从所给实际集合出发的全部内部弧。提升数于是至多为三柱块路径数乘以一个只依赖 $k$ 的常数。因此，集合大小至少为三的各强连通分量的谱半径至多为 $1$。
 
-随文脚本核验折叠图、三柱块计数以及下文的行向量恒等式。由此，$T$ 中模大于 $\gamma=1.01$ 的特征值只可能是 $\beta,\rho,\lambda,\bar\lambda$，且各自为单根。每一个至多出现在一个对角分量中，并在该分量中为单根。由 $1.8<\beta<1.85,\ 1.39<\rho<1.40,\ -0.48<\nu<-0.47$ 以及 $|\lambda|^2=1/(\rho|\nu|)$，得 $1<\gamma<\rho r$ 与 $r<|\omega|<1$。根 $\alpha,\bar\alpha,\nu$ 的模均小于一。[有限整数证书](../replay/rauzy-entropy-subleading.py)
+随文脚本核验折叠图、三柱块计数以及下文的行向量恒等式。由此，$T$ 中模大于 $\gamma=1.01$ 的特征值只可能是 $\beta,\rho,\lambda,\bar\lambda$，且各自为单根。每一个至多出现在一个对角分量中，并在该分量中为单根。由 $1.8<\beta<1.85,\ 1.39<\rho<1.40,\ -0.48<\nu<-0.47$ 以及 $|\lambda|^2=1/(\rho|\nu|)$，得 $1<\gamma<\rho r$ 与 $r<|\omega|<1$。根 $\alpha,\bar\alpha,\nu$ 的模均小于一。[有限整数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/rauzy-entropy-subleading.py)
 
 以下直接给出独立于方块边长的系数界。设对所有 $n\ge b$ 有 $|E_f(n;t,\psi)|\le M$。取 $T/\rho$ 的特征多项式 $\chi$，由式 (6) 知它给出 $v_j=E_f(b+j;t,\psi)$ 的递推。令 $d=\deg\chi$，取 $Y_0=(v_0,\ldots,v_{d-1})^\top$。以 $C_\chi$ 表示伴随矩阵，它把这一串连续样本向前移动一个位置，并用 $\chi$ 给出的递推填入末坐标。对单根 $\zeta$，相应投影为
 
@@ -231,9 +231,9 @@ F(e)/a_0\le
 \tag{15}
 $$
 
-最后一个不等式用整数检查。每替换一个方向，亏损区间便先按这一误差向外扩张，再乘以 $\beta^n$，然后用区间乘法应用两个有符号滤波多项式。在 $Q_{\mathbb R}$ 中，$p_4(X)/(X-\rho)=X^3+\rho X^2+\rho^2 X+\rho^3-2$。由此仅用 Python 标准库即可得到式 (14)。其中每一项数值判定都采用整数算术。[复现脚本](../replay/rauzy-entropy-subleading.py)
+最后一个不等式用整数检查。每替换一个方向，亏损区间便先按这一误差向外扩张，再乘以 $\beta^n$，然后用区间乘法应用两个有符号滤波多项式。在 $Q_{\mathbb R}$ 中，$p_4(X)/(X-\rho)=X^3+\rho X^2+\rho^2 X+\rho^3-2$。由此仅用 Python 标准库即可得到式 (14)。其中每一项数值判定都采用整数算术。[复现脚本](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/rauzy-entropy-subleading.py)
 
-    python3 books/quantum-geometry/replay/rauzy-entropy-subleading.py
+    python3 experiments/quantum-geometry/replay/rauzy-entropy-subleading.py
 
 第一个区间给出 $B_m(1,0)\ne0$，第二个区间给出 $A_m(1,0)<A_m(1,\pi/4)$。由式 (2)，对每个充分小的固定正耦合，相应的两个 Ising 剖面也具有这两个性质。
 

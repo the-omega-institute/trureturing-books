@@ -192,7 +192,7 @@ $$
 m\in M=[-5/16,-9/32],\qquad p\in T=[7/32,9/32]
 $$
 
-内，其中 $m$ 是瓶颈截面的参数，$p$ 是瓶壁截面的参数。可将证书文件保存为 `klein-bottle-crossing-gap.py`，用 Python 3.7 或更新版本运行 `python3 klein-bottle-crossing-gap.py` 复算区间覆盖与以下界限。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-books/blob/286d735e24b32677ee77043d1ebcf59cb0a9f9e3/books/quantum-geometry/replay/klein-bottle-crossing-gap.py)
+内，其中 $m$ 是瓶颈截面的参数，$p$ 是瓶壁截面的参数。可将证书文件保存为 `klein-bottle-crossing-gap.py`，用 Python 3.7 或更新版本运行 `python3 klein-bottle-crossing-gap.py` 复算区间覆盖与以下界限。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/klein-bottle-crossing-gap.py)
 
 **匹配两叶。** 证书在 $M\times T$ 上验证整条瓶颈椭圆位于 $x<0$，瓶壁截面中心位于 $x>0$，且 $h_x(p)<0$，所以瓶壁截面角的余弦必须为正。证书还验证 $R(p)^2>R(m)^2$。取有符号的瓶颈角 $v_-$，令 $k=\cos v_-$，匹配原始 $z$ 坐标后，$(m,p)$ 满足两个水平坐标方程
 
@@ -271,7 +271,7 @@ $$
 V(k)=(X(k),Y(k))=(W(k),\cos(2u_+)-\cos(2u_-)).
 $$
 
-其沿 $(\cos\phi,\sin\phi)$ 的投影 $L_\phi(k)=X(k)\cos\phi+Y(k)\sin\phi$ 给出单位振幅的壁减颈有符号差。对匹配方程作隐函数微分后，精确区间证书在整个余弦区间上给出 $X,Y>0$、$X'<0<Y'$ 及 $\det(V',V'')<0$。因此弧线作为 $X$ 的函数严格凸，因为 $d^2Y/dX^2=\det(V',V'')/(X')^3>0$。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-books/blob/4ae84fc8bd41df3584f185e1f5f71e13407935a6/books/quantum-geometry/replay/klein-bottle-crossing-gap.py)
+其沿 $(\cos\phi,\sin\phi)$ 的投影 $L_\phi(k)=X(k)\cos\phi+Y(k)\sin\phi$ 给出单位振幅的壁减颈有符号差。对匹配方程作隐函数微分后，精确区间证书在整个余弦区间上给出 $X,Y>0$、$X'<0<Y'$ 及 $\det(V',V'')<0$。因此弧线作为 $X$ 的函数严格凸，因为 $d^2Y/dX^2=\det(V',V'')/(X')^3>0$。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/eb02cb182f78402636dee9a7f0d646702d929cbb/experiments/quantum-geometry/replay/klein-bottle-crossing-gap.py)
 
 沿投影方向从两侧移入垂直于该方向的直线，首次接触处给出有符号极值。记 $X_\pm=X(\pm1)$、$Y_\pm=Y(\pm1)$，令 $r=Y'/(-X')$。由 $r'=-\det(V',V'')/(X')^2>0$，当 $0<\phi<\pi$ 时，$L_\phi'=(-X')\sin\phi\,(r-\cot\phi)$ 至多由负变正一次。$\phi=0$ 时，$L_0=X$ 严格递减。两个端点的切线和连接端点的弦分别确定
 
@@ -316,7 +316,404 @@ Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 
 **瓶形浸入的自交与第四坐标嵌入实验卡（`lawson-s3-lift-zero-self-intersection`）。** $\lambda=0$ 时，瓶颈与瓶壁在三维交线上有重合点。沿播放栏将 $\lambda$ 推至 $1$，放大镜以三维位移示意第四坐标 $w=\sin 2u$ 分开两支（`MODEL`）。追踪交线的采样最小高度差约为 $1.698$，网格同桶近碰计数归零。正文的手工推导给出所有 $\lambda\ne0$ 时的光滑嵌入。
 :::
 
+### 各个平坦地址代数需要多少曲率？
+
+沿锥点绕行会改变八个有理地址坐标上的算子。考虑仅在四个顶点分歧的连通覆盖。在填回锥点的覆盖曲面上，保留所有锥点小回路都逐点固定的最大算子纤维。沿曲面上其他闭路输运，纤维中的算子仍可能发生变化。
+
+将地址写成 $(i,c)$，其中 $i$ 选择两个四面体之一，$c$ 是 $V=(\mathbb Z/2)^2$ 中的一个顶点标签。同时重标两份四面体的顶点，对矩阵作共轭就会一起置换行标和列标。
+
+::: {.theorem #thm-klein64-conjugate-translations title="与共轭子午圈可交换的条件" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff"}
+有理地址矩阵与第一坐标平移子群的每一种重标共轭都可交换，当且仅当它与 $V$ 的每个平移都可交换。
+:::
+
+::: {.theorem #thm-klein64-commutant-coordinates title="三种地址交换代数的坐标" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.flat_coordinates"}
+分别对第一坐标平移、所有平移和所有顶点置换取交换代数，可通过读取代表矩阵元得到有理线性坐标。对每一对有序四面体 $i,j$，三者的顶点代表对依次为 $((0,s),(d,t))$，其中 $s,d,t\in\mathbb Z/2$；$(0,v)$，其中 $v\in V$；以及 $((0,0),(0,0))$ 或 $((0,0),(0,1))$。每种取值映射都是线性同构，分别给出 $32$、$16$、$8$ 个坐标。
+:::
+
+::: {.theorem #thm-klein64-flat-curvature title="平坦地址纤维及其每层曲率代价" status="written-proof" proof="pf-klein64-flat-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Flat address fibers and curvature" request="https://github.com/the-omega-institute/trureturing-requests/issues/1550"}
+所有可能的纤维代数如下，矩阵系数域取 $\mathbb Q$。每行都有一个覆盖，同时达到该行的最小次数和最小的每层负角亏总量。
+
+| 纤维代数 | 维数 | 最小覆盖次数 | 每层最小负曲率质量 |
+| --- | ---: | ---: | ---: |
+| $M_2(\mathbb Q)^4$ | 16 | 1 | $4\pi$ |
+| $M_4(\mathbb Q)^2$ | 32 | 6 | $20\pi/3$ |
+| $M_8(\mathbb Q)$ | 64 | 2 | $8\pi$ |
+:::
+
+::: {.proof #pf-klein64-flat-curvature}
+在去掉锥点的覆盖曲面上，记闭路输运在 $S_4$ 中的像为 $H$，各锥点小回路在 $H$ 中生成的正规子群为 $N$。局部次数为 $e$ 的提升小回路作用为某个非恒等双换位的 $e$ 次幂的共轭。因此 $N$ 包含在正规四元群 $V_4$ 中。八个坐标由两个正则 $V_4$ 集合组成。当 $|N|=4,2,1$ 时，有理特征标重数分别为 $(2,2,2,2)$、$(4,4)$ 和 $(8)$，取中心化代数即得表中三行。设覆盖次数为 $D$，顶点 $i$ 的不同提升数为 $L_i$。负角亏总量除以层数等于 $12\pi-(2\pi/D)\sum_i L_i$。原曲面达到首行。末行要求所有局部次数均为偶数，在四个顶点都简单分歧的连通二重覆盖上达到下界。[锥点小回路对地址算子的作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)
+
+对中间一行，写 $N=\langle a\rangle$，其中 $a$ 是双换位。因 $H$ 中的元素均与 $a$ 交换，覆盖必先经过与 $C_{S_4}(a)$ 的逆像对应的三重覆盖。三层用 $V_4$ 的三个非恒等元标记，输运以共轭作用于这些标记。底曲面的每个锥点小回路都固定三层，其中恰有一层的提升小回路属于 $\langle a\rangle$：余类 $gC_{S_4}(a)$ 满足此条件当且仅当 $gag^{-1}$ 等于底曲面小回路的像。另两层上方后续的局部次数必须为偶数。写 $D=3m$，则 $m$ 为偶数且 $L_i\le m+2(m/2)=2D/3$，每层负曲率质量至少为 $20\pi/3$。
+
+在中间曲面上取二重覆盖，在八个不相容的提升点简单分歧，在四个相容提升点上无分歧。给上述八个小回路赋二元特征标一，给其余小回路和曲面生成元赋零，满足曲面关系且为满射。八个不相容的小回路在新覆盖上作用为恒等，其余四处仍给出 $\langle a\rangle$。所得覆盖次数为六，每个底顶点的提升数 $L_i=4$。负曲率原子质量为 $40\pi$，面的正曲率质量为 $24\pi$，欧拉示性数为 $-8$。[三档锐界与六重覆盖构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430923522)
+:::
+
+**达到锐界的六重覆盖上的全局平行截面。** 固定中间的克莱因瓶后，共有四个二元分歧特征。各锥点小回路的值已定，两个交叉帽生成元各贡献一个自由比特。恰有两个特征来自八阶二面体群 $D_8=C_{S_4}(a)$：选取满足 $r^2=a$ 的四轮换 $r$ 和一个不相容的双换位 $b$ 作为反射，来自该群的特征必须把 $b$ 映为一，而 $r$ 可取两个值。其核分别为循环群 $C_4$ 和由两个不相交单换位生成的子群。另外两个特征保留全部二面体群输运。在四面体的四个标号上，二面体群的正方形作用分解为两个有理直线与一个绝对不可约平面；循环群的作用是正则作用，有理群代数为 $\mathbb Q\times\mathbb Q\times\mathbb Q(i)$；两个不相交单换位分别作用在两对标号上，产生两条常数直线与两个不同的符号特征。八个地址使这些重数加倍。因此二面体、循环、两单换位这三种输运对应的全局平行截面代数的有理维数依次为 $12,16,24$。四个覆盖的局部纤维维数都是 32，曲率代价也相同。[全局截面代数与特征计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431009067)
+
 ---
+
+### 同时指定局部与全局输运
+
+记穿孔覆盖上全体闭路的像为 $H\le S_4$，各锥点提升处的小回路在其中生成的正规子群为 $N$。在八个有理地址坐标上，与 $N$ 交换的算子构成能跨过所有锥点的最大纤维，与 $H$ 交换的算子则构成其全局平行截面。
+
+::: {.theorem #thm-klein64-joint-holonomy title="地址系统的全局输运与局部惯性群" status="written-proof" proof="pf-klein64-joint-holonomy" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Joint holonomy and inertia" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在仅于四个锥点分歧的连通有限覆盖上，可实现的恰为满足 $N\le B=H\cap V_4$ 的正规子群对 $N\triangleleft H$。令 $d=[S_4:H]$，$t=|N|-1$。当 $N=B$ 时最小覆盖次数为 $d$，当 $N\subsetneq B$ 时为 $2d$。每层负曲率原子总质量的最小值为 $(8-4t/3)\pi$。每一对都有同一个覆盖同时达到这两个最小值。按 $S_4$ 中的同时共轭分类，共有二十种。
+:::
+
+::: {.proof #pf-klein64-joint-holonomy}
+每个提升小回路都与某个双换位的幂共轭，故上述条件必要。记 $s=|B|-1$。所有候选都经过与 $H$ 对应的 $d$ 次余类覆盖。在中间覆盖上，底锥点小回路固定的层中，像在 $N$ 内者占全体层的 $t/3$，像在 $B\setminus N$ 内者占 $(s-t)/3$，其余层两两交换。这是因为均匀随机置换把小回路共轭到三个等概率的双换位，而正规性保证是否属于 $N$ 可在余类上判定。再取 $m$ 重覆盖，每个不相容固定点上方的局部次数都必须为偶数。每个底锥点因而至多有 $dm(1+t/3)/2$ 个不同提升，若 $N\ne B$ 则 $m$ 必为偶数。把局部次数 $e$ 的负曲率质量 $3\pi e-2\pi$ 相加即得下界。
+
+若 $N=B$，它的每个非恒等元都在固定层上出现到共轭，余类覆盖已达到两个下界。否则在中间曲面上取二重覆盖，恰在 $4d(s-t)/3$ 个不相容点简单分歧。这个数是四的倍数。由曲面关系，具有所需小回路取值的二元特征存在，任意两个选择之差为紧中间曲面的特征。选择一个不能经 $H$ 分解的特征。其核仍然满射到 $H$，因为这个指数二正规子群的像若更小，就会诱导所排除的分解。
+
+这样的特征总能选到。若 $s=1$，$H$ 是一个双换位生成的群、四阶循环群或非传递四元群。此时 $d\ge6$，由分歧数得到紧中间曲面的欧拉示性数 $-2d(1-s/3)\le-8$。故至少有 $2^{10}$ 个选择，其中能经 $H$ 分解的至多 $|H|\le4$ 个。若 $s=3$，欧拉示性数为零，有四个选择。若 $N=1$，$V_4$ 的三个非恒等元不可能在同一特征下全部取值一。若 $|N|=2$，则 $H$ 包含 $V_4$ 且与 $N$ 的生成元交换，故 $|H/V_4|\le2$。可分解特征在 $V_4$ 上的限制已经给定，至多有两个。这样构造的二重覆盖保留 $H$，相容点上的未分歧小回路正规生成 $N$，其余小回路均作用为恒等，两个下界同时达到。
+
+按十一种子群类型计数。依次取平凡群、单换位群、双换位群、$C_3$、$C_4$、正则 $V_4$、非传递四元群、顶点稳定群 $S_3$、正方形群 $D_8$、$A_4$、$S_4$，正规子群的不等价选择数分别为 $1,1,2,1,2,3,2,1,3,2,2$。正则 $V_4$ 中的三个二阶子群在正规化子作用下共轭，而正方形群只保持居中的那一个。总数为二十。[联合实现及其锐界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431436646)
+:::
+
+### 哪些覆盖层数能保持同一曲率代价？
+
+在补全的曲面上作无分歧覆盖，每个锥点的环链和每一张面都按层数复制，平均每层的曲率质量因此保持。以克莱因瓶上的四层加盖为例，连通覆盖可以保留全部原有输运，而要求覆盖正规时，四层便可能做不到。
+
+::: {.corollary #cor-klein64-cover-towers title="最小曲率下的覆盖次数与正规加盖" status="written-proof" proof="pf-klein64-cover-towers" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Degrees and regular refinements at minimal curvature" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+对联合分类中的每对 $(H,N)$，设 $D_0$ 为其最小覆盖次数。可实现的次数恰为所有正整数倍 $mD_0$。每个次数都能达到同一每层最小负锥曲率质量。取等覆盖可以选在同一最小覆盖之上，使相对次数的整除关系给出覆盖分解。除 $N=V_4$ 且 $H=D_8$ 或 $S_4$ 两种情形外，对这个最小紧曲面的正规加盖可取任意正整数次。在这两种情形中，正规加盖的相对次数恰好是不能被四整除的正整数。
+:::
+
+::: {.proof #pf-klein64-cover-towers}
+任一候选都经由 $d=[S_4:H]$ 次陪集覆盖分解。当 $N\ne H\cap V_4$ 时，不相容的子午圈迫使其后的相对次数为偶数。这给出 $D_0$ 的整除条件。将同时达到两项最小值的覆盖补上锥点，得到紧曲面 $X$。写 $q:\pi_1(X)\twoheadrightarrow G=H/N$。子群 $L\le\pi_1(X)$ 对应的无分歧加盖保留 $H$ 的充要条件是 $q(L)=G$。它在穿孔曲面群中的原像包含原来所有子午圈的共轭。这些圈都成为提升的子午圈，正规生成同一个 $N$。总负曲率质量和总层数都乘以加盖次数。
+
+若 $\chi(X)<0$，由曲率质量公式有 $\chi(X)=-2D_0(1-(|N|-1)/3)\le-4$，故 $H_1(X;\mathbb Z)$ 的自由秩 $r$ 至少为五。$S_4$ 的每个子群都至多需要两个生成元。对每个素因数 $p\mid |G|$，从 $G$ 拉回的模 $p$ 特征所张成的空间维数至多为二。在自由部分的一组基上令整系数特征 $f$ 的第一个系数为一。这样的模 $p$ 仿射切片张成 $r$ 维空间，因此能选到一个不经由 $G$ 分解的特征。由中国剩余定理可同时满足各个素数的选择。于是 $f(\ker q)=\mathbb Z$，否则其指数的一个素因数必整除 $|G|$，并使 $f$ 模该素数时经由 $G$ 分解。取 $f$ 模 $m$ 的核，即得按整除关系嵌套的正规循环覆盖。
+
+最小紧曲面的欧拉示性数恰在 $N=V_4$ 时为零。对 $H=V_4,A_4$，它是可定向环面，商群 $G$ 分别为平凡群和 $C_3$。此时 $r=2$，拉回特征的空间至多一维，同一论证适用。对 $H=D_8,S_4$，输运包含反定向元素，故 $X$ 是克莱因瓶，而 $G$ 分别为 $C_2,S_3$。取生成关系 $aba^{-1}=b^{-1}$，其中 $a$ 反定向。在 $C_2$ 中仅 $a$ 的像非平凡。在 $S_3$ 中，$a$ 映为换位，$b$ 映为三循环。将 $m$ 写成奇数 $i$ 与二的幂 $j$ 的积。指数为 $m$ 的子群 $\langle a^i,b^j\rangle$ 都满射到 $G$，且按整除关系嵌套。保留反定向输运的正规子群含有某个 $a^k b^s$，其中 $k$ 为奇数。对它与 $b$ 取交换子得到 $b^{\pm2}$。该子群在水平指数坐标中的像具有奇指数，而竖直指数整除二。反过来，在 $j=1,2$ 时，上述构造确实给出正规子群。正规性的判据得证。[覆盖构造与指数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432193677)
+:::
+
+### 把八分片克莱因瓶的锥点光滑化
+
+[第 39.11 节的八分片配边](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2)在四个顶点各接合了六个直角。单个顶点附近的极坐标度量是 $dr^2+a^2\sin^2 r\,d\theta^2$，其中 $a=3/2$，$\theta$ 的周期为 $2\pi$。把锥尖换成光滑圆盘，需要多大的负曲率？
+
+::: {.theorem #thm-klein64-curvature-cap title="锥点光滑化所需负曲率的锐界" status="written-proof" proof="pf-klein64-curvature-cap" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Smoothing a cone of the eight-octant Klein bottle" request="https://github.com/the-omega-institute/trureturing-requests/issues/1547"}
+取充分小的 $\epsilon$，挖去半径 $\epsilon$ 的开锥盘。任何在边界邻域与原球面度量一致的光滑替代圆盘都满足 $\int K\,dA=2\pi(1-a\cos\epsilon)$，其极限为 $-\pi$。若还要求从一个光滑中心到距离 $\epsilon$ 的整条边界都可使用测地极坐标，则有下确界
+$$
+\inf_{\rm caps}\epsilon^2\max(-K)=t_\epsilon^2,\qquad
+\frac{\sinh t_\epsilon}{t_\epsilon}=\frac{a\sin\epsilon}{\epsilon},\quad t_\epsilon>0.
+$$
+光滑圆盘可以任意逼近此值，等号不能达到。当 $\epsilon\to0$ 时，该无量纲系数趋于 $2.6313096875\ldots$。
+
+若允许光滑圆盘自由选取内禀半径，令 $B=a\sin\epsilon$、$k=\cot\epsilon$。在具有指定球面边界邻域的全部光滑圆盘中，$\max(-K)$ 的下确界为
+$$
+\kappa_*=k^2-B^{-2}=\frac{a^2\cos^2\epsilon-1}{a^2\sin^2\epsilon}.
+$$
+这一界也不可达到。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $5/9$。
+:::
+
+::: {.proof #pf-klein64-curvature-cap}
+边界邻域给出的测地曲率积分为 $2\pi a\cos\epsilon$，圆盘上的高斯–博内公式给出有符号曲率积分。再设圆盘具有上述极坐标且 $K\ge-t^2/\epsilon^2$。以中心单位切圆上的角度为 $\theta$，角向长度密度 $G(r,\theta)$ 满足 $G_{rr}=-KG$、$G(0,\theta)=0$ 和 $G_r(0,\theta)=1$。与常负曲率的初值问题比较，得 $G(\epsilon,\theta)\le\epsilon\sinh(t)/t$。常负曲率解减去 $G$ 等于 $(t^2/\epsilon^2+K)G$ 与正核 $\sinh(tr/\epsilon)/(t/\epsilon)$ 的卷积。因边界邻域有 $K=1$，故在边界处不等式为严格。对 $\theta$ 积分并代入周长 $2\pi a\sin\epsilon$，得到 $t>t_\epsilon$。这里允许圆盘没有旋转对称性。
+
+为证明下界可逼近，固定 $t>t_\epsilon$，令 $x=r/\epsilon$，$H(x)=\sinh(tx)/t$，$C(x)=a\sin(\epsilon x)/\epsilon$，$s=H/C$。此比值在中心趋于 $1/a<1$，在边界大于一。用支撑充分靠近零的对称非负光滑磨光核与 $\min(s,1)$ 卷积，得到光滑凹函数 $\phi$，它在 $1/a$ 附近等于 $s$，在 $s(1)$ 附近等于一。由单调性、凹性及 $\phi(0)=0$ 有 $\phi'\ge0$ 和 $\phi-s\phi'\ge0$。写 $F=C\phi(H/C)$，则
+$$
+F''=\phi'H''+(\phi-s\phi')C''+C\phi''(s)(s')^2\le t^2 F,
+$$
+因为 $H''=t^2H$ 而 $C''=-\epsilon^2C$。度量 $dr^2+\epsilon^2 F(r/\epsilon)^2d\theta^2$ 在双曲中心光滑，角向长度在中心以外为正，边界邻域与要求的球面度量吻合。其曲率满足 $K=-F''/(\epsilon^2F)\ge-t^2/\epsilon^2$。令 $t$ 下降到 $t_\epsilon$ 即得下确界。最后，$\sinh t/t$ 在正半轴严格递增，故极限系数是 $\sinh t/t=3/2$ 的正根之平方。[锐界证明与圆盘构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430785513)
+
+半径自由时，边界周长 $L=2\pi B$，向内测地曲率为 $k$。记 $\kappa=\max(-K)$。当 $\epsilon$ 充分小时，高斯–博内公式给出 $\kappa>0$。若 $\kappa\ge k^2$，所需下界随即成立。否则从边界沿向内单位法线走到割点。法向坐标中的长度密度初值为一，初始导数为 $-k$。与曲率 $-\kappa$ 的雅可比方程比较可知，在割点以前，该密度至多为
+$$
+h(s)=\cosh(\sqrt\kappa s)-\frac{k}{\sqrt\kappa}\sinh(\sqrt\kappa s).
+$$
+规则最短法线段至迟在 $h$ 的首个零点 $R$ 终止。几乎每个内点都有唯一的规则最短法线，故圆盘面积 $A\le L\int_0^R h(s)\,ds=L/(k+\sqrt{k^2-\kappa})$。球面边界邻域有正面积，从而 $2\pi=kL+\int K\,dA>kL-\kappa A\ge L\sqrt{k^2-\kappa}$，得到 $\kappa>\kappa_*$。
+
+为逼近下界，固定 $\kappa>\kappa_*$，用圆周长度除以 $2\pi$ 作坐标 $s\in[0,B]$，取度量 $ds^2/q(s)+s^2d\theta^2$，其曲率为 $-q'(s)/(2s)$。取 $q_H=1+\kappa s^2$ 与 $q_S=a^2-s^2$ 的光滑最小值 $q=q_S+\phi(q_H-q_S)$，其中 $\phi$ 是 $\min(t,0)$ 与对称磨光核的卷积。核的支撑充分小时，$q$ 为正，在中心附近等于 $q_H$，在边界附近等于 $q_S$。其导数为两函数导数的凸组合，故 $q'\le2\kappa s$。中心光滑，在边界用 $s=a\sin r$ 即得指定球面邻域。令 $\kappa\downarrow\kappa_*$，证明在任意光滑圆盘类中下界亦锐。局部分歧次数为二时 $a=3$，半径自由的系数变为 $8/9$。[法向比较与逼近构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431053975)
+:::
+
+**延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
+
+### 只保留实振幅或布居时，奇偶误判率怎样衰减？
+
+::: {.corollary #cor-klein64-phase-error-rates title="实振幅与角点相位分别未知时的奇偶误判率" status="written-proof" proof="pf-klein64-phase-error-rates" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Comparing phase resources for parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+将同一个归一化四角输入重复制备 $m$ 份。奇、偶两类等先验，各类内部均匀抽取输运，记指定模型下单次判断的最小误判率为 $E_m$。只制备实纯态时，$\lim E_m^{1/m}=16/25$。要求读数在四个角点的相位分别任意改变时保持不变，则 $\lim E_m^{1/m}=13/14$，六份时最优成功率为 $149/288$。这些最优值允许在改变份数时重新选择制备态。
+:::
+
+::: {.proof #pf-klein64-phase-error-rates}
+对实输入，设三个非常值 Hadamard 振幅的绝对值依次为 $u\le v\le w$，取 $s=\min(v-u,w-v)$。固定每条配对线的两个换位，其最大重叠等于一减去另外两个振幅绝对值之差的平方，相应四循环的重叠也不超过该值。故全部奇置换的最大重叠为 $1-s^2$。这三个振幅的平方和至少为 $5s^2$，至多为一。取 Hadamard 坐标 $(0,0,1,2)/\sqrt5$ 即达到最大重叠 $4/5$。将每个偶置换与重叠最坏的奇平移配对，给出误判率下界。把测量投影到偶轨道的张成空间，随着份数增加，各条不同偶射线的 Gram 矩阵趋于恒等，由此得到相同的指数上界。将 $4/5$ 平方得到 $16/25$。
+
+各角相位可独立改变时，对称张量幂中每种占据数只张成一条权直线，因此四个角点的计数已包含判决所需的信息。把四个布居的平方根排序，其最小间距 $s$ 满足 $14s^2\le1$。交换最近的一对。两组分布的 Bhattacharyya 系数（对应概率乘积的平方根之和）为 $B=1-s^2$。当 $m$ 为偶数，两组的二元误判率至少为 $B^m/[2(m+1)]$。按对应概率乘积的平方根归一化后，被交换的两标号等概率。半份样本中这两个计数之差的分布对称，取值至多 $m+1$ 种，故两半相消的概率至少为 $1/(m+1)$。相消时两组似然相等。在所有输运间配对并取平均保留这一下界。奇数 $m$ 可用 $m+1$ 时的下界。反方向，取布居平方根 $(0,1,2,3)/\sqrt{14}$，与任何不同置换的系数都至多为 $13/14$。对其余 23 个似然比较取并集，得到 $23(13/14)^m$ 的误判率上界。[实振幅与相位不变模型的误判率证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433699246)
+
+六份时，计数组 $k$ 在奇、偶两类下的概率差含有行列式 $\det[p_j^{k_i}]$。只有 $(0,1,2,3)$ 的各个排序有贡献。对排好序的布居，最优成功率为 $1/2+30\prod_{i<j}(p_j-p_i)$。取最大值时最小布居必为零，因为减去正的最小值再归一化会增大每个间距。对其余三个根在总和固定下取对数导数，有 $\sum_{j\ne i}(p_i-p_j)^{-1}=6$。令 $P(t)=\prod_j(t-p_j)$，可得 $P''-12P'=-48P/t$。三个正布居是 $t^3-t^2+t/4-1/72$ 的根。该式的判别式为 $1/576$，根的乘积为 $1/72$，故四点 Vandermonde 乘积为 $1/1728$，代入即得 $149/288$。[六份输入的最优计数判决](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433711541)
+:::
+
+在复输入下，前导系数也取决于制备。记最优的最大奇重叠为 $D\simeq0.641348924$。固定达到该值的射线，只优化测量，得到 $E_m\sim2D^{2m}$。若按每个 $m$ 重新优化制备，则 $E_m\sim K D^{2m}$，其中 $K\simeq1.6582514$。它的精确表达式由六个达到上界的重叠函数的梯度给出。[前导系数与制备调整](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433618656)
+
+### 带标号的四面体能以多高的概率读出奇置换？
+
+::: {.theorem #thm-klein64-phase-parity title="相位信息与置换奇偶的读出" status="written-proof" proof="pf-klein64-phase-parity" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Phase information and parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+取四个角点的标准 Gram 矩阵，让同一个未知置换作用于所有寄存器。制备相同的复纯态，要使某个 $A_4$ 不变二值测量在适当输入上探测到奇置换，最少需要两份。若效应矩阵只含实数，最少需要三份；若读数在四个角点的相位分别任意改变时都保持不变，最少需要六份。
+
+设奇、偶两类等先验，每类中均匀抽取置换。两份相同纯态配合任意效应时，单次判断奇偶的最优成功率为 $2/3$。效应矩阵限于 $\mathbb Q(i)$ 时，$2/3$ 为严格上确界。任意有限份相同纯态都有正的最小误判率。分别制备两个不同的实纯态并作乘积输入，则能准确读出奇偶。
+:::
+
+::: {.proof #pf-klein64-phase-parity}
+用 $m$ 份相同输入时，概率分子是关于 $z,\bar z$ 的双次数为 $(m,m)$ 的实值多项式。反过来，其系数给出对称张量上的厄米形式，乘以足够小的正有理数再加半个恒等算子即得二值效应。交替分子的每个非零单项式必须具有四个不同的指数行。在双次数 $(2,2)$ 上，交替分子都是 $D=\det[\mathbf1,z,\bar z,|z|^2]$ 的倍数，列中的幂逐项计算。对输入取共轭使 $D$ 变号。实值四次式 $iD$ 在 $(0,1,i,2)$ 处即可探测奇偶。实效应在输入取共轭时读数相同，故至少要三份。取 $\det[\mathbf1,z,\bar z^2,z^2\bar z]$ 的实部，在实输入上即得 Vandermonde 行列式，三份足够。各角相位可独立改变时只剩布居 $p_j=|z_j|^2$。任何关于布居的交替式都被 $\prod_{j<k}(p_j-p_k)$ 整除，该乘积本身给出六份输入上的对角观测量。[次数下界与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433318006)
+
+两份输入所在的角点模对称平方按分拆记号分解成 $2[4]\oplus2[31]\oplus[22]$。限制到 $A_4$ 后，只有最后一项分成两条受奇置换交换的特征直线。群平均后，奇、偶两态的迹距离是 $|p_+-p_-|$，其中 $p_\pm$ 是输入在这两条直线上的权重。用 Hadamard 坐标 $(t,x,y,w)$，其中 $t$ 为常值方向。对三种两两配对作离散傅里叶变换给出
+$$
+p_\pm=\tfrac13|x^2+\omega^{\pm1}y^2+\omega^{\mp1}w^2|^2\le\tfrac13,\qquad \omega=e^{2\pi i/3}.
+$$
+按角点次序制备 $(0,1,\omega,\omega^2)/\sqrt3$，得到的两个权重为 $1/3$ 与 $0$，故成功率为 $(1+1/3)/2$。达到等号的效应必须在一条特征直线上取一，在另一条上取零。固定 $i$ 而使 $\sqrt3$ 变号的域自同构交换这两条直线，因此 $\mathbb Q(i)$ 上无法取到等号。把最优效应稍移向 $I/2$，再在留出的谱间隙内以高斯有理数逼近矩阵元素，即可任意逼近上确界。[特征直线与最优测量](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433324988)
+
+对归一化的 $z$，把 $\langle z,sz\rangle=1-|z_j-z_k|^2$ 在六个换位 $s=(jk)$ 上平均，得到 $(2+|\sum z_j|^2)/6$。选一个重叠至少为 $1/3$ 的 $s$，将每个偶置换 $g$ 与奇置换 $gs$ 配对。由迹距离的凸性及纯态距离公式，$m$ 份相同输入的误判率至少为 $(1-\sqrt{1-9^{-m}})/2$。要准确读出奇偶，可分别制备两条不同的 Hadamard 射线 $(1,1,-1,-1)/2$、$(1,-1,1,-1)/2$，并在 Hadamard 基下分别测量。两个有序结果确定三种两两配对所受的置换。每个角点换位都交换两种配对，故读出配对置换的符号即得输运的奇偶。[乘积制备与有限份误判下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433345298)
+:::
+
+::: {.theorem #thm-klein64-optimal-parity-exponent title="重复制备四角态的最优渐近误判率" status="written-proof" proof="pf-klein64-optimal-parity-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Optimal asymptotic error for repeated parity probes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+在标准内积的 $\mathbb C^4$ 上，均匀抽取一次角点置换，让它作用在 $m$ 份相同的单位纯态上。记 $E_m$ 为联合测量猜错奇偶的最小概率，输入态也可随 $m$ 优化。设 $c$ 为区间 $(0.1184273103,0.1184273104)$ 内满足 $c(c+2)^3(1-c)^2+(c+1)^2=4c(c+2)^2$ 的唯一实根，则
+$$
+\lim_{m\to\infty}E_m^{1/m}=\delta^2\simeq 0.411328442,\qquad
+\delta=\min_{\|\psi\|=1}\max_{g\in S_4\setminus A_4}|\langle\psi,g\psi\rangle|=\frac{2}{3+c}.
+$$
+:::
+
+::: {.proof #pf-klein64-optimal-parity-exponent}
+固定输入 $\psi$，选使重叠模最大的奇置换 $g$，记其重叠模为 $s$。把每个偶置换 $h$ 与 $hg$ 配对，两种输出在 $m$ 份上的重叠模为 $s^m$。迹距的凸性与两纯态的最小误判公式给出下界 $(1-\sqrt{1-s^{2m}})/2\ge s^{2m}/4$。反向取使 $s=\delta$ 的态，单位球的紧性保证它存在。从它的偶轨道中每条不同的射线各留一个代表。其 $m$ 次张量幂的 Gram 矩阵趋于单位阵，因为不同射线间的重叠模严格小于一。测量时投影到这些代表张量幂张成的空间，偶置换总能判对。当 Gram 矩阵最小特征值至少为 $1/2$ 时，用其逆矩阵计算投影，任一奇输出被误收的概率至多 $2\cdot12\,\delta^{2m}$。两类各占一半，故对充分大的 $m$ 有 $\delta^{2m}/4\le E_m\le 12\delta^{2m}$。[轨道与误判率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433425344)
+
+可直接制备达到 $\delta$ 的态。在前文的正交归一 Hadamard 基中，令 $b=1/(2+c)$，取
+$$
+\psi=\frac{(\sqrt{bc},\,u,\,\sqrt b,\,i\sqrt c)}{\sqrt{(1+b)(1+c)}},
+\qquad u=\frac{1-c}{2\sqrt b}+i\frac{1-b}{2\sqrt c}.
+$$
+根方程给出 $|u|^2=1$。对任意单位输入，记常数方向的权重为 $a$，其余三个振幅为 $v_i$，$q_i=|v_i|^2$，并对循环指标令 $h_i=\operatorname{Re}(\bar v_jv_k)$。固定第 $i$ 条分拆方向的两个换位在其余两线上同号交换，两个四循环异号交换并翻转固定线。因此这两对置换各自最大的重叠模为
+$$
+a+q_i+2|h_i|,\qquad \sqrt{(a-q_i)^2+4(q_jq_k-h_i^2)}.
+$$
+将上式用于未归一振幅，再除以 $(1+b)(1+c)$。三个换位最大值的分子均为 $D=1+bc$。固定权重 $1,c$ 的四循环也取 $D$，固定权重 $b$ 的四循环的分子平方比 $D^2$ 小 $2(1-b)[1-c(b+2)]>0$。十二个奇置换的最大重叠模于是为 $D/[(1+b)(1+c)]=2/(3+c)$。[代数制备与逐项核算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433468555)
+
+全局下界用有理区间作计算机辅助书面证明。将三个归一权重排为 $x\le y\le z=1-a-x-y$，相对的三个实内积记为 $r,s,t$。改变振幅符号可令 $r,s\ge0$，所有重叠模的最大值保持不变。三个复振幅视为平面向量，其实 Gram 行列式 $G=xyz+2rst-xr^2-ys^2-zt^2$ 为零。取 $T=641348926/10^9>2/(3+c)$，在质量单纯形上以整数细分，用上面两道重叠界和 Gram 关系排除不可行盒。共核查 51,399 个盒，所有最大重叠不超过 $T$ 的点都满足 $(a,x,y)$ 与 $(33955,71932,286719)/10^6$ 的逐坐标距离至多 $4/10^6$。原 Gram 关系与重叠界还给出 $r,s,t$ 的有理包围区间。
+
+在所得六维盒中，代数态使下列六个函数依次取到 $\delta,\delta,\delta,\delta,\delta^2,\delta^2$：
+$$
+a+x+2r,\quad a+y+2s,\quad a+z+2t,\quad a+z-2t,\quad
+(a-x)^2+4(yz-r^2),\quad (a-z)^2+4(xy-t^2).
+$$
+附上 $G$ 作第七个函数。从代数态的坐标向任一最大重叠相等或更小的点作线段，沿线段平均这七行梯度。所得矩阵乘以端点位移，前六项非正，末项为零。对六维盒中各梯度分量作有理区间估计，逐行删去前六行之一形成的六个有向最大子式全为负。余子式给出七行间的线性关系，故前六项也都为零。又因矩阵满列秩，位移为零，得到全局最优值。固定版本的核验程序可复算根区间、全部细分与余子式符号。[全局证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433519325) · [有理区间核验程序](https://github.com/the-omega-institute/trureturing-experiments/tree/d7f8a99bc94072b6222755f24d8a07031e12305f/experiments/octarcon-parity-rate)
+:::
+
+### 全局平行的地址算子
+
+固定四面体置换群 $S_4$ 的一个子群 $H$。全局平行算子沿覆盖曲面上的任何闭路输运后都必须恢复原值。这包括绕曲面生成元的回路和绕锥点的小回路。
+
+::: {.theorem #thm-klein64-global-holonomy-spectrum title="有限覆盖的输运群与全局地址算子" status="written-proof" proof="pf-klein64-global-holonomy-spectrum" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Holonomy spectrum of Klein64 covers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在仅于四个锥点分歧、剩余输运群为 $H$ 的连通覆盖中，最小次数是 $[S_4:H]$。若 $s$ 为 $H$ 中的双换位个数，则每层负曲率原子总质量的最小值为 $8\pi-4\pi s/3$。同一个覆盖同时达到这两个最小值。剩余输运群相同的覆盖具有相同的全局平行算子维数。末列给出下文寄存器定理所确定的代数，其中 $M_j=M_j(\mathbb Q)$。
+
+| $H$ 的共轭类型 | 最小次数 | $s$ | 全局维数 | 有理代数 |
+| --- | ---: | ---: | ---: | --- |
+| 平凡群 | 24 | 0 | 64 | $M_8$ |
+| 一个单换位生成的群 | 12 | 0 | 40 | $M_6\times M_2$ |
+| 一个双换位生成的群 | 12 | 1 | 32 | $M_4^2$ |
+| $C_3$ | 8 | 0 | 24 | $M_4\times M_2(\mathbb Q(\sqrt{-3}))$ |
+| $C_4$ | 6 | 1 | 16 | $M_2^2\times M_2(\mathbb Q(i))$ |
+| 正则作用的 $V_4$ | 6 | 3 | 16 | $M_2^4$ |
+| 两个不相交单换位生成的群 | 6 | 1 | 24 | $M_4\times M_2^2$ |
+| 固定一个顶点的 $S_3$ | 4 | 0 | 20 | $M_4\times M_2$ |
+| 作用于正方形的 $D_8$ | 3 | 3 | 12 | $M_2^3$ |
+| $A_4$ | 2 | 3 | 8 | $M_2^2$ |
+| $S_4$ | 1 | 3 | 8 | $M_2^2$ |
+:::
+
+::: {.proof #pf-klein64-global-holonomy-spectrum}
+记穿孔曲面的满射输运为 $\rho:\Gamma\to S_4$。像为 $H$ 的覆盖子群包含在 $\rho^{-1}(H)$ 中，故覆盖必经过 $\rho^{-1}(H)$ 的余类覆盖。后者次数为 $d=[S_4:H]$，像恰为 $H$。锥点小回路 $b$ 在各层上作用为对合。固定层占 $s/3$，因为 $g$ 均匀遍历 $S_4$ 时，$g^{-1}bg$ 均匀遍历三个双换位。故每个底锥点的不同提升数等于对合的循环数 $d(1+s/3)/2$。再取 $m$ 重覆盖，每个中间点至多有 $m$ 个提升，按层数平均的提升个数不能增大。每个局部次数 $e$ 贡献负曲率质量 $3\pi e-2\pi$，在四个底锥点上求和即得最小质量公式。
+
+两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到维数一列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
+:::
+
+::: {.corollary #cor-klein64-curvature-mass-count title="区分选胞概率所需的锥点曲率" status="written-proof" proof="pf-klein64-curvature-mass-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439633604" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在附录 J 的正交地址基中，设 $\rho$ 为八地址上的密度矩阵，读数为 $p_{ab}=|\rho_{ab}|^2/\operatorname{tr}(\rho^2)$。考虑只在原四个锥点处分歧的连通覆盖。把两个端点随输运同时置换以及交换端点所得的读数合为一类，并将其中的有序概率相加。要求至少能区分 $k$ 类时，每叶最小负锥曲率质量如下。
+
+| 所需概率类数 | 每叶最小负锥曲率质量 |
+|---|---|
+| $1\le k\le12$ | $4\pi$ |
+| $13\le k\le20$ | $20\pi/3$ |
+| $21\le k\le36$ | $8\pi$ |
+
+八个地址最多给出 $36$ 个含重复的无序对。给定有 $N$ 类的覆盖，即使限制到有理正定密度矩阵，类质量的仿射维数也恰为 $N-1$。
+:::
+
+::: {.proof #pf-klein64-curvature-mass-count}
+令 $f(g)$ 为剩余单值群 $H$ 的元素 $g$ 固定的四面体角数。八地址上有 $2f(g)$ 个不动点。计入相等端点和被交换的两个端点，$g$ 固定的无序对数为 $2f(g)^2+f(g^2)$。对 $H$ 取平均即得 $N$。按上表的十一行依次得到 $36,24,20,14,10,12,16,13,9,6,6$。结合前述每叶曲率公式，三个下界分别由正则四元群、单个双换位生成的群和平凡群的陪集覆盖达到，叶数分别为 $6,12,24$。
+
+若类质量的某个线性组合恒等于 $b$，用有理正定态趋近各基投影可见所有对角类的系数都是 $b$。对任意非对角类选代表 $(i,j)$，将 $I/8$ 改为 $I/8+t(E_{ij}+E_{ji})$，其中 $0<t<1/8$ 为有理数。纯度和该类未归一化质量都恰增 $2t^2$，故此类系数也是 $b$。归一化给出唯一的仿射约束。[计数、覆盖与曲率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439633604)
+
+若总叶数 $D$ 已给定，就在上面的单值群表中只保留最小叶数整除 $D$ 且类数至少为 $k$ 的行，再取其中最小曲率代价。没有这样的行时，该叶数无法分辨所需类数。必要性来自陪集覆盖的因子分解，充分性来自[覆盖塔推论](#cor-klein64-cover-towers)。例如要区分十三类，四叶时最少需要 $8\pi$，六叶时只需 $20\pi/3$，五叶时无法实现。 [由概率支撑判定密度秩](appendix-j.md#thm-klein64-support-rank-covers)
+:::
+
+::: {.theorem #thm-klein64-even-address-commutant title="一个地址寄存器上的偶置换与全置换" lean="D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff"}
+以同一方式重标两份四角坐标。八个地址上的有理矩阵与每个偶置换的输运矩阵交换，当且仅当它与全部四角置换的输运矩阵交换。
+:::
+
+::: {.theorem #thm-klein64-address-register-recovery title="从地址寄存器恢复输运群" status="written-proof" proof="pf-klein64-address-register-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Recovering holonomy from address registers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+记四个角标的空间为 $U=\mathbb Q^4$，两个对跖配对的四面体合成 $W=U\oplus U$。角标置换在两个直和项上作相同的置换。上表十一类子群给出十种有理代数 $\operatorname{End}_H(W)$ 的同构类型，仅 $A_4$ 与 $S_4$ 同型。在已标记的角标基底中，该代数在 $S_4$ 共轭作用下的逐点稳定子就是 $H$，唯一例外是 $A_4$ 的稳定子扩大为 $S_4$。若两个寄存器同步经历同一置换，$\operatorname{End}_H(W^{\otimes 2})$ 的逐点稳定子总是恰好等于 $H$。
+
+在适当选择的相同实纯态制备上，固定的 $A_4$ 不变二值测量可以通过输出概率的变化探测奇输运。允许使用两个四面体时恰需两份输入，只占用一个四面体时恰需三份。
+:::
+
+::: {.proof #pf-klein64-address-register-recovery}
+将有理置换模 $U$ 分解，再把各重数加倍。对 $C_3$，三循环给出单因子域 $\mathbb Q(\sqrt{-3})$。对 $C_4$，正则模分解成两条有理直线与 $\mathbb Q(i)$。正则四元群有四个有理特征。非传递四元群有两个常值方向及两个不同的符号特征。对正方形群，常值方向、绕正方形交替变号的直线及正方形的二维平面是两两不等价的绝对不可约项。对 $A_4$ 和 $S_4$，则只有常值直线和绝对不可约的三维零和空间。在各重数空间取自同态代数得到表中各项；单因子及其中心区分了十种类型。
+
+置换固定每个矩阵当且仅当它保持每个角标有序对轨道。对角轨道首先区分角点轨道，立即得到平凡群、单换位群、非传递四元群和顶点稳定子。对双换位，还须保持两个二点轨道之间的配对。对 $C_3,C_4$ 须保持有向循环，对正则 $V_4$ 须保持所有群差，对 $D_8$ 须保持正方形的边。这些条件分别恢复原群。$A_4,S_4$ 在四点上都二重传递，只有相等与不等两种有序对轨道。
+
+两个寄存器的矩阵有四个角标指标。固定各指标所属的四面体，取 $(1,2,3,4)$ 的 $H$ 轨道的指示矩阵。保持这个轨道的置换在全部四个角点上与某个 $H$ 元素一致。故固定代数确定了已标记的群。其维数为 $16|H|^{-1}\sum_{g\in H}|\operatorname{Fix}(g)|^4$，对 $A_4,S_4$ 分别为 $352,240$。一个四面体上的带符号形式 $E_{(a,b),(c,d)}=\varepsilon_{abcd}$ 也可区分这两个群。交换两对指标保持其符号，每个奇置换则令其变号。将该形式在其余坐标上延拓为零。若 $G$ 是正定不变的地址 Gram 矩阵，对应的自伴观测量为 $(G\otimes G)^{-1}E$。
+
+在这个四面体上制备相同的 $u\otimes u$ 时，$E$ 的读数为零。对一般实地址射线 $w=(x,y)$，取四次式
+$$
+F(x,y)=\det[\mathbf 1,x,y,x\circ y],
+$$
+其中 $\circ$ 表示逐项相乘。置换角标即置换行。在 $x=(0,0,1,1)$、$y=(0,1,0,1)$ 处行列式为 $-1$。只占用一个四面体时，其四个振幅的任何交替多项式在各超平面 $x_a=x_b$ 上均为零，故被六次 Vandermonde 多项式 $\prod_{a<b}(x_a-x_b)$ 整除。对 $m$ 份相同实输入，$A_4$ 不变效应的期望值之奇部具有 $2m$ 次分子和不变分母 $(w^TGw)^m$。因此单一四面体上 $m\ge3$，取互异振幅并使用 Vandermonde 多项式即达下界。允许使用两个四面体时，单份的两个交换子代数相等，仍无法区分奇偶。
+
+对上述任一个能探测奇偶的多项式，作对称极化得到 $m$ 个寄存器上的有理对称形式 $S$，其在 $w^{\otimes m}$ 上的取值即原多项式，奇置换使其变号。物理观测量 $O=(G^{\otimes m})^{-1}S$ 自伴，取足够小的正有理数 $\lambda$ 即得效应 $(I\pm\lambda O)/2$。对上述制备，奇输运交换两个结果的概率。[标架算子与实纯态证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433158794) · [物理 Gram 形式](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)
+:::
+
+对 $n$ 个角点、每点 $r$ 个标记坐标，设 $d_r(n)$ 是 $r$ 变量中 $n$ 个互异单项式的最小总次数。要用相同实输入的测量概率恢复任意标架子群，最坏情形恰需 $\lceil d_r(n)/2\rceil$ 份。[一般判据与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433194678)
+
+### 要求覆盖在原曲面上正规时，曲率代价怎样变化？
+
+在正规覆盖中，同一个底面顶点的所有提升都有相同的局部次数 $e_i$，它们的负锥曲率绝对值平均到每层为 $3\pi-2\pi/e_i$。因此，要求甲板变换在各层上传递作用会改变最优值。例如，要同时保留完整展开输运群 $S_4$ 和外围群 $V_4$，八层时每层至少需要 $11\pi/2$，二十四层时最小值降为 $5\pi$。
+
+::: {.theorem #thm-klein64-regular-cost title="正规覆盖的最优曲率代价" status="written-proof" proof="pf-klein64-regular-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Optimal curvature of regular covers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+对在原克莱因瓶上正规的覆盖，可实现的群对为 $(1,1)$ 以及 $H\in\{V_4,A_4,S_4\}$、$N\in\{1,V_4\}$ 的 $(H,N)$。除 $(S_4,V_4)$ 且次数能被四整除外，每对群的每层最小负锥曲率质量，都能在其最小次数的任意正整数倍上由正规覆盖达到。
+
+对这个例外群对，写 $D=2^k n$，其中 $n$ 为奇数且 $k\ge2$。每个最优正规覆盖恰在一个底面顶点处分歧。其每层代价为 $6\pi-2\pi/e$。这里 $e$ 取遍所有 $D$ 阶群的生成对 $x,y$ 来求，是在没有二值特征把 $x,y$ 同时映为一的条件下，$x^2y^2$ 的最小阶。若 $n=1$，代价为 $6\pi-4\pi/2^k$。若 $k=2$，任意奇数 $n$ 的代价均为 $5\pi$。以下混合次数有显式算术判据。
+
+| $2^k$ | 使代价为 $5\pi$ 的条件 | 其余奇数 $n$ 的代价 |
+| ---: | --- | ---: |
+| $8$ | $\gcd(n,21)>1$ | $11\pi/2$ |
+| $16$ | $\gcd(n,105)>1$ | $23\pi/4$ |
+| $32$ | $\gcd(n,3255)>1$ | $47\pi/8$ |
+:::
+
+::: {.proof #pf-klein64-regular-cost}
+正规覆盖子群使 $H,N$ 均正规于 $S_4$，且 $N\le H\cap V_4$，从而只剩上述七对。对 $N=V_4$，取等的无分歧覆盖来自闭克莱因瓶群 $aba^{-1}=b^{-1}$。子群 $\langle a^{2m},b^3\rangle$ 和 $\langle a^{2m},b\rangle$ 分别给出 $H=V_4,A_4$。对 $H=S_4$，正规子群须含一个反定向元素，它与 $b$ 的交换子给出 $b^{\pm2}$。水平指数是奇数，竖直指数整除二。相应次数都由 $\langle a^i,b^j\rangle$ 实现，其中 $i$ 为奇数且 $j=1,2$。
+
+对 $N=1$，四个局部次数均须为偶数，全为二时取到最小代价。对 $H=1$，在展开输运的核上再取水平指数模 $2m$ 的核。水平指数在展开核上的像是 $2\mathbb Z$，因为对应循环商是 $S_4$ 的商，且模二给出定向特征。这给出 $24m$ 层。对另三个 $H$，将 $S_4/H$ 商与一个 $2m$ 阶二面体群商合用。在二面体因子把两个交叉帽生成元映为单位元，把四个子午圈依次映为两个相邻反射，每个重复两次。子午圈的第一坐标平凡，第二坐标生成整个二面体因子。该二面体表示的核含一个反定向交叉帽，它的展开像正规于 $S_4$，故是整个 $S_4$。再取第一坐标的核，展开像恰为 $H$。[正规覆盖的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432263839)
+
+对 $(S_4,V_4)$，若至少两个底点分歧，代价已不低于 $6\pi$。取 $D$ 阶循环群，将交叉帽映为 $1,n-1$，将唯一分歧顶点的子午圈映为 $-2n$。它的阶为 $2^{k-1}$，定向特征不能经此群分解，代价严格低于 $6\pi$。恰有一个底点分歧时，曲面关系用两个交叉帽决定子午圈。定向特征经甲板群分解，当且仅当有二值特征把两个交叉帽都映为一。否则核的展开像是含奇置换的正规子群，故是整个 $S_4$。其余三条无分歧子午圈正规生成 $V_4$。这就证明了有限极小值公式。若甲板群有 $2^k$ 阶商，在此商中，二生成的非循环二群的两个生成元模平方和交换子后线性无关，从而定向特征会经此商分解。因此该商须为循环群，两个交叉帽的指数奇偶不同，使子午圈的阶为 $2^{k-1}$ 的倍数。
+
+在表中每一行，最大公因数条件所用常数的素因数恰为 $|\operatorname{GL}(k,2)|$ 的奇素因数。在互素情形中，甲板群在任一二子群上诱导的自同构群都是二群，因为在二元 Frattini 商上的作用之核具有二幂阶，而商空间维数至多为 $k$。Frobenius 正规补定理给出一个奇数阶正规子群，对应商的阶为 $2^k$。于是上段论证给出了表中的最小值。[David A. Craven《The Theory of Fusion Systems》定理 1.12](https://assets.cambridge.org/97811070/05969/excerpt/9781107005969_excerpt.pdf#page=8)
+
+若有公共奇素因数 $p$，令 $f=\operatorname{ord}_p(2)$。令 $C_n$ 的生成元在加法群 $V=\mathbb F_{2^f}$ 上乘以一个 $p$ 阶元素 $z$。两个交叉帽 $(0,1),(1,-1)$ 生成 $V\rtimes C_n$，其平方之积是非零平移 $z^2+z$。该群的交换化具有奇数阶。若 $k-f\le2$，再直乘 $2^{k-f}$ 阶循环因子，使两个交叉帽在此因子上的坐标为 $1,0$，外围元素仍为二阶，定向特征不能分解。只有 $k=5,p=3$ 需换用另一构造。令 $C_n$ 的生成元 $t$ 在 $Q_8$ 中循环置换 $i,j,k'$，令 $s$ 生成 $C_8$。在 $((Q_8\rtimes C_n)\times C_8)/\langle(-1,s^4)\rangle$ 中取 $(t,s),(it^{-1},1)$。由 $n$ 为奇数且共轭元生成 $Q_8$，它们生成全群。平方之积提升为 $(-i,s^2)$，取商后是非平凡二阶元。所有二值特征在四元数因子和奇阶循环因子上都平凡，故定向特征不能分解。这些构造都达到统一下界 $5\pi$。[算术构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432312269) · [四元数构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432349303)
+:::
+
+::: {.corollary #cor-klein64-odd-part-saturation title="固定奇数部分时的最终曲率成本" status="written-proof" proof="pf-klein64-odd-part-saturation" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Eventual regular curvature at fixed odd part" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $D=2^k n$，其中 $n$ 为奇数。记 $C_k(n)$ 为在原克莱因瓶上正规、保留完整输运 $S_4$ 和惯性 $V_4$ 的 $D$ 层覆盖中，每层负曲率质量的最小值。固定 $n>1$，则对所有充分大的 $k$，均有 $C_k(n)=5\pi$。若 $3\mid n$，从 $k=2$ 起即取等。若 $7\mid n$，从 $k=3$ 起即取等。若 $5\mid n$，从 $k=4$ 起即取等。对任一素因子 $p\ge5$，令 $f=\operatorname{ord}_p(2)$、$h=\max(1,f-3)$，则 $k\ge f+\lfloor(ph/2)\log_2(2p)\rfloor$ 是充分条件。例如 $p=11$ 时，$k\ge181$ 即可。一般 $n$ 的最早永久取等指数仍待确定。对于 $n=1$，$k\ge2$ 时有 $C_k(1)=(6-2^{2-k})\pi\longrightarrow6\pi$。
+:::
+
+::: {.proof #pf-klein64-odd-part-saturation}
+由[前一定理](#thm-klein64-regular-cost)，只需在一个底面顶点实现分歧指数二。以 $x,y$ 表示两个叉帽生成元；其余三个底面顶点的外围元取恒等，第四个为 $c=(x^2y^2)^{-1}$。以下曲面同调格构造使 $y$ 的阶为奇数，故把两个叉帽都送到 $1\in C_2$ 的定向特征不能经甲板群分解。覆盖子群的输运像正规且含奇置换，因而等于 $S_4$；未分歧的三个标记顶点给出 $V_4$ 惯性。
+
+先取 $n=p$ 为奇素数。在 $G_0=\mathbb F_{2^f}^+\rtimes C_p$ 中，让 $t$ 按阶为 $p$ 的域元素 $\alpha$ 作用，取 $x=t,\ y=vt^{-1}$，其中 $v=1$ 是平移向量。$xy$ 的共轭生成平移群，$x,y$ 均为 $p$ 阶，而 $x^2y^2$ 是非零平移。对 $p=3$，保留关系 $y^3=c^2=1$ 得到有二阶、三阶锥点的实射影平面的轨形群。其到 $A_4=G_0$ 的核 $K$ 无挠，欧拉示性数为 $12(1/2+1/3-1)=-2$。核中的 $x^3$ 反向，所以这是非定向四亏格面群。其阿贝尔化 $H$ 的自由商 $L$ 秩三，挠子群为 $C_2$。对 $r\ge1$，在 $2^rL/2^{r+1}L$ 中取 $A_4$ 模的组成列。简单因子维数只可能为一或二，因为正规二子群在简单二元模上作用平凡，剩下的是 $C_3$ 模。对每个中间格 $J\subset 2L$，它在 $H$ 中的全原像与它在 $2H\simeq2L$ 中的原像，指数恰差一倍。两种取法把每次至多二的指数幂跳跃填满，从 $k=5$ 起每个整数都出现。初始 $k=2,3,4$ 可由 $A_4$ 分别附加平凡群、$C_2$、$C_4$ 实现，把附加生成元赋给 $x$。
+
+对 $p\ge5$，再加 $x^p=1$，得到有向 $(p,p,2)$ 三角群。三个锥点的阶在 $G_0$ 中都保持，所以其核 $K$ 是有向闭面群，一阶同调秩为 $b=2+2^{f-1}(p-4)$。当 $p=7$ 时，在每个二进同调层取组成列，简单因子维数只可能为一或三。每个所得商仍有七阶 $x,y$；给 $x$ 附加 $C_2$ 或 $C_4$ 生成元可把二指数再加一或二，$x^7$ 生成整个附加因子且 $c$ 仍为二阶。因此从 $k=3$ 起每个指数均可实现。[三与七的覆盖构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432446094)
+
+一般地写 $V=\mathbb F_{2^f}^+$、$L=H_1(K;\mathbb Z_2)$，此处系数为二进整数。$L\otimes\mathbb Q_2$ 中 $V$ 的不变空间为零：中间的 $C_p$ 覆盖只在两个 $p$ 阶点全分歧，其紧化是球面，其余锥点只有有限阶，故轨形群的一阶有理同调为零。非平凡符号特征在 $t$ 下分成 $(2^f-1)/p$ 个轨道，每个轨道内重数相同，各轨道的平均重数为 $b/(2^f-1)>(p-4)/2$。因 $h\le p-4$，重数最大的两个轨道足以选出 $h$ 个秩 $p$ 的直和项。若只有一个轨道，由 $b/p\ge2^{f-1}/5$ 知其重数 $b/p\ge\max(1,f-3)$。沿每个轨道搬运特征空间的基，等变投影到选出的 $h$ 项。$L$ 的像 $L'$ 的秩为 $r=ph$，至多含 $2p$ 个不同特征。整同调的像稠密，故满射到 $L'$ 的每个有限商。
+
+令 $M$ 为 $L'$ 中各整特征格之和，其正秩记为 $m_j$，写 $[L':M]=2^s$。沿 $V$ 的一组基依次按对合分裂。一次分裂的两个特征空间秩若为 $u,v$，原格模两个整特征格之和可经投影嵌入任一侧的半格模整格，故这一步的指数幂至多为 $\min(u,v)$。二元熵给出 $2\min(u,v)\le(u+v)\log_2(u+v)-u\log_2u-v\log_2v$，其中 $0\log_2 0=0$。沿分裂树求和时中间项抵消，再用至多 $2p$ 个特征的熵上界，得到
+$$
+s\le\tfrac12\bigl(r\log_2 r-\sum_jm_j\log_2m_j\bigr)\le\tfrac{ph}{2}\log_2(2p).
+$$
+
+沿轨道搬运整基，使 $M$ 分解为 $h$ 个秩 $p$ 的块，每块模二是正则 $C_p$ 模。把一块缩放 $2^a$，指数幂增加 $pa$。在该块的下一模二层可取 $j$ 个维数为 $f$ 的非平凡因子，其中 $0\le j\le(p-1)/f$，还可独立地在 $h$ 块中的任意 $i$ 块选取平凡因子。这些不变格拉回给出三角群的正规子群。附加 $C_2$ 或 $C_4$ 又可增加一或二。因为 $h+2\ge f-1$，增量 $jf+i+\{0,1,2\}$ 覆盖从零到 $p-1$ 的全部余数，得到所有 $k\ge f+s$。最后对 $p\mid n$，把所得商的生成元与 $C_n$ 中的 $1,-1$ 配对。$y^p$ 生成 $C_n\to C_p$ 的核，故得到阶恰为 $2^kn$ 的纤维积，外围元仍为二阶。[任意奇数部分的阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831) · [多项式上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432595249)
+
+对 $p=5$，选出的块恰有五条特征直线。五个特征张成 $V$ 的四维不可约对偶空间且其和为零，所以 $V$ 可实现全部偶数次坐标变号。标量 $-I$ 保持 $L'$，故每个单独坐标的变号也保持 $L'$。以恒等减去该变号，可见 $L'$ 的每个坐标投影乘二后都落在 $M$。因此 $L'/M\subseteq(\tfrac12 M)/M\simeq\mathbb F_2^5$。像中若含单位向量，相应直线上的整特征格便可扩大，矛盾。故 $s\le4$，从 $k=8$ 起均可取等。前述仿射构造给出 $k=4,5,6$。
+
+对 $k=7$，取 $32$ 阶群 $E$，由四个对合 $e_0,\ldots,e_3$ 和中心对合 $\varepsilon$ 生成，$i\ne j$ 时 $e_i e_j=\varepsilon e_j e_i$。标准形 $\varepsilon^a\prod_i e_i^{b_i}$ 相乘时的中心修正为 $\sum_{i>j}b_i b'_j\bmod2$。乘积 $e_4=e_0e_1e_2e_3$ 也是对合，与前四个交换时均产生 $\varepsilon$，故循环置换五个 $e_i$ 保持全部关系，包括 $\prod_{i=0}^4 e_i=1$。用 $C_n$ 的生成元 $t$ 实现这一作用，以 $z$ 生成 $C_8$。在 $2^7n$ 阶群 $((E\rtimes C_n)\times C_8)/\langle(\varepsilon,z^4)\rangle$ 中取 $x=(t,z)$、$y=(e_0t^{-1},1)$。因 $n$ 为奇数，$x^n$ 生成最后一个循环因子，再由 $t$ 共轭得到全部 $e_i$。平方乘积提升为 $(e_2e_1,z^2)$，其像非平凡，平方恰为 $(\varepsilon,z^4)$。任一到 $C_2$ 的特征杀去换位子 $\varepsilon$ 和奇阶元 $t$。五个 $e_i$ 的像相同，而乘积为一迫使该像为零，故 $y$ 的像为零，定向特征不能下降。唯一有分歧的外围元阶为二，于是取到 $5\pi$。[奇数部分含五的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432640500)
+:::
+
+### 达到下界之后，最小值还会上升吗？
+
+取次数 $31\cdot2^k$。当 $k=7,8,9,10$ 时，每层最小负曲率质量依次为 $5\pi,11\pi/2,23\pi/4,5\pi$。因此，求出第一次达到 $5\pi$ 的指数以后，还要另外判定它是否在所有更大指数上保持。
+
+::: {.corollary #cor-klein64-curvature-rebound title="梅森素数奇部上的曲率回升" status="written-proof" proof="pf-klein64-curvature-rebound" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Curvature rebound at Mersenne odd parts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $p=2^f-1$ 为素数，$f\ge3$ 为奇数。考虑在原克莱因瓶上正规、展开输运群为 $S_4$、外围群为 $V_4$ 的覆盖。在次数 $2^k p$、$f\le k<2f$ 时，每层最小代价为 $6\pi-2\pi/e$，其中 $e=\max(2,2^{k-f-1})$。在 $k=2f$ 时最小值为 $5\pi$。
+:::
+
+::: {.proof #pf-klein64-curvature-rebound}
+由 Sylow 同余，$2^k p$ 阶甲板群 $G$ 的 Sylow $p$ 子群个数为一或 $2^f$。前一情形给出 $2^k$ 阶商，故单个底点分歧时外围元素的阶至少为 $2^{k-1}$。后一情形中，一个 Sylow 子群 $P$ 在共轭作用中只固定自身，且循环置换另外 $p$ 个点。因此该作用二重传递。由 Burnside 两素数定理，忠实置换像可解。其极小正规子群是初等阿贝尔群，且传递地作用，因而正则并同构于 $V=\mathbb F_2^f$。点稳定子嵌入 $\operatorname{GL}(V)$ 并正规化 Singer 循环群 $P$。这个循环群的线性正规化子由有限域的标量乘法和 Frobenius 幂组成，阶为奇数 $pf$。因此忠实像为 $V\rtimes P$。
+
+作用之核 $K$ 的阶为 $2^{k-f}$，其 Frattini 商维数小于 $f$，故 $P$ 在 $K$ 上作用平凡。令 $L$ 为 $V$ 的原像，$M=[L,P]$。则 $M$ 满射到 $V$，与 $K$ 可交换，且 $L=MK$。$M$ 的交换子在 $V$ 上诱导一个 $P$ 不变交替配对，取值于 $K$ 的中心二阶元和单位元。特征指数在模 $p$ 下形如 $2^j$，其中任意两个都不互为相反数，故配对为零。因此 $M$ 阿贝尔。由 $M=[M,P]$，$P$ 的一个生成元在 $M$ 上的作用减去恒等是双射，故 $M\cap K=1$，得到 $G=(V\rtimes P)\times K$。在 $K$ 上应用二群奇偶判据，即得外围元素阶的下界。取循环群 $K$，给 [@thm-klein64-regular-cost] 的两个仿射生成元附加一个生成元和零作为坐标，便达到下界。
+
+若 $k=2f$，取两个不同构的 $f$ 维不可约二元 $C_p$ 模；这样的模有 $(p-1)/f\ge2$ 个。在它们的直和上取仿射作用，用循环指数写两个交叉帽为 $(0,1),(v,-1)$，其中 $v$ 在两个直和项上的分量都非零。两极小多项式互素，故 $v$ 的轨道张成整个直和。两个生成元的平方之积是非零二阶平移，两个交叉帽都是奇阶，另三条子午圈取单位元。这就达到下界。[群分类与取等覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433013111)
+:::
+
+::: {.theorem #thm-klein64-mersenne-permanent title="梅森奇因子的永久曲率阈值" status="written-proof" proof="pf-klein64-mersenne-permanent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Earliest permanent curvature floor at a Mersenne odd part" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $p=2^f-1$ 为素数，$f\ge5$。对原 Klein 瓶上的正规覆盖，要求完整输运 $S_4$ 和局部惯性群 $V_4$。在次数 $2^kp$，每层最小负曲率质量从 $k=2f$ 起恒为 $5\pi$，且这是最早的永久阈值。例如 $p=31$ 时阈值为 $10$。若 $n$ 是 $p$ 的奇倍数，则 $k\ge 2f$ 时次数 $2^kn$ 也达到 $5\pi$。
+:::
+
+::: {.proof #pf-klein64-mersenne-permanent}
+要在每一档构造一组甲板变换，使唯一非平凡的周边元恰为二阶。取交叉帽生成元 $x,y$，令 $w=x^2y^2$。在 $\Delta=\langle x,y\mid x^p=y^p=w^2=1\rangle$ 中，平方在各个 $p$ 阶循环群内可逆，故这是 $(p,p,2)$ 三角群。将 $x,y$ 送到 $C_p$ 中的 $1,-1$。核 $K$ 对应的球面有 $p$ 个二阶锥点，锥生成元的乘积为一。模二 Frattini 商 $K/(K^2[K,K])$ 因而是维数 $p-1$ 的增广模，$C_p$ 循环置换所有锥点。由于 $2$ 模 $p$ 的阶为 $f$，每个非平凡单模各出现一次，维数都为 $f$。令 $F=\mathbb F_{2^f}$，取 $p$ 阶元 $\alpha$。以乘法 $\alpha,\alpha^{-1}$ 给出的单模 $U,U^*$ 不同构，因为 $f$ 为奇数。
+
+先构造一串二群 $A_i$。在 $K$ 的 pro-$2$ 完备化中取一个词，使其 Frattini 像恰在 $U,U^*$ 两个分量上非零。两个极小多项式互素，所以该向量的循环轨道张成 $U\oplus U^*$。商去该词的 $p$ 个旋转像的闭正规闭包，所得 $A$ 的生成秩为 $d=p-1-2f$。球面表示消去最后一个锥生成元后只需 $p$ 个平方关系，加上这批词至多有 $2p$ 个关系。对 $f\ge5$ 有 $p\ge4f+3$，故 $d^2\ge(p+1)^2/4>8p$。Golod–Shafarevich 不等式给出 $A$ 无限。其下指数二中心列给出共尾的有限商，在每步有限半直积中取主列细分。每个二群主因子都是初等阿贝尔群。正规二群在其上的不动点非零，且不动子空间在整个半直积下不变，故作用经过 $C_p$。于是 $u_i=\log_2|A_i|$ 从零无界上升，每步增加 $1$ 或 $f$。所有 $A_i$ 的 Frattini 商都是 $A$ 的 Frattini 商的商模，它们的单因子均在 $U,U^*$ 以外。[Ershov 的 Golod–Shafarevich 不等式，定理 3.4(a)](https://arxiv.org/pdf/1206.0490#page=13)
+
+再构造连续 $f$ 档的二群 $B_j$。给 $F^3$ 赋予 Heisenberg 乘法
+$$
+(a,b,c)(A,B,C)=(a+A,b+B,c+C+aB).
+$$
+换位子张成整个中心 $(0,0,F)$，Frattini 商为前两个坐标。令 $t$ 在三坐标上分别乘 $\alpha,\alpha^{-1},1$。在半直积中取 $x=t,\ y=(1,1,c)t^{-1}$。其 $p$ 次幂 $y^p$ 在中心，调节 $c$ 可令 $y^p=1$，因为 $p$ 为奇数。$yx$ 的循环轨道张成整个 Frattini 商，故这两个元素生成半直积。$w$ 的前两个坐标为 $\alpha^2+\alpha,\alpha^{-2}+\alpha^{-1}$，所以 $w^2$ 的中心坐标为非零元 $\alpha+\alpha^{-1}$。在中心商去一个包含此元的子空间，可让余下中心的维数取遍 $j=0,\ldots,f-1$。$w$ 在所得商中恰为二阶，二群核 $B_j$ 的阶为 $2^{2f+j}$，其 Frattini 商为 $U\oplus U^*$。
+
+用同一对 $x,y$ 将 $K$ 映入 $A_i\times B_j$。其像满射到两个因子，且在共同的 $x$ 作用下不变。若像为真子群，Goursat 引理给出两个有限二群的非平凡公共商，商同构与 $x$ 可交换。这个公共商有非零 Frattini 商，须同时为两边 Frattini 商的商模，而两边无共同单因子。故核的像是整个直积。得到的甲板群阶为 $2^{u_i+2f+j}p$，$w$ 恰为二阶，两个交叉帽均为奇数阶。由本节的单分歧点判据，此群实现 $5\pi$。各区间 $[2f+u_i,3f-1+u_i]$ 的起点之差至多为 $f$，覆盖所有 $k\ge2f$。前一推论在 $k=2f-1$ 给出严格大于 $5\pi$ 的值，故阈值精确。对 $p\mid n$，将生成元与 $C_n$ 中的 $1,-1$ 配对，提升后的 $y^p$ 生成 $C_n\to C_p$ 的核，周边仍为二阶。[构造与阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433808504) · [奇倍数提升](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831)
+:::
+
+::: {.corollary #cor-klein64-prime-pair-curvature title="两组二元表示给出的永久曲率界" status="written-proof" proof="pf-klein64-prime-pair-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434741756" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $p$ 为奇素数，$f=\operatorname{ord}_p(2)$，$d=p-1-2f>0$ 且 $d^2>8p$。对每个含因子 $p$ 的奇数 $n$，在原 Klein 瓶上正规、保留 $(S_4,V_4)$ 的 $2^k n$ 次覆盖中，只要 $k\ge2f$，每层最小负曲率质量就等于 $5\pi$。例如取 $p=73,89,109,113$，充分指数分别为 $18,22,72,56$。当奇数部分恰为所列的素数时，下文定理给出这些指数的最小性。
+:::
+
+::: {.proof #pf-klein64-prime-pair-curvature}
+沿用上一证明的三角群及其指标 $p$ 的核。从 $p$ 个锥点的二元增广模中选两个不同的单模 $U_1,U_2$。当 $f$ 为奇数时选互为对偶的两个模。除去在这两模上生成的一个向量的循环轨道，所得 pro-2 群的生成秩为 $d$，关系数至多为 $2p$。条件 $d^2>8p$ 保证此群无限。沿用上面的主因子列得到指数增量为 $1$ 或 $f$ 的有限商核 $A_i$。它们的 Frattini 商均不含所选的两个单模。
+
+还需构造二阶分歧、核的阶为 $2^{2f+j}$ 的商，其中 $0\le j<f$。当 $f$ 为奇数时，上面的 Heisenberg 群取任一 $p$ 阶域元素 $\alpha$ 即可。现在设 $f=2s$，置 $q=2^s$、$F=\mathbb F_{q^2}$ 和 $\bar a=a^q$。因 $2^s\equiv-1\pmod p$，可在范数一子群中从所选的两个 Frobenius 轨道各取一个 $p$ 阶元 $\alpha_i$。取群
+$$
+ B=\{(a,z)\in F^2:z+\bar z=a\bar a\},\qquad
+ (a,z)(b,w)=(a+b,z+w+\bar a b).
+$$
+其中心为 $(0,\mathbb F_q)$。平方映射给出 $(0,a\bar a)$，由域范数满射知中心就是 Frattini 子群。在两份 $B$ 上让 $t$ 分别作用为 $(a,z)\mapsto(\alpha_i a,z)$。取 $x=t$、$y=g t^{-1}$，其中 $g$ 的两个 $a$ 坐标均为一。$y^p$ 落在中心，调整 $g$ 的中心坐标可令 $y^p=1$。$yx$ 的轨道张成 $U_1\oplus U_2$，故 $x,y$ 生成整个半直积。$x^2y^2$ 的两个首坐标分别为 $\alpha_i^2+\alpha_i$，故其平方是联合中心内的一个非零向量。此中心的二元维数为 $f$，将该向量消去后可让剩余维数等于任意 $j=0,\ldots,f-1$。所得外围元恰为二阶。与 $A_i$ 按共同的 $C_p$ 商配对，两边 Frattini 商没有共同单因子，故所得核为直积。连续 $f$ 个指数遂填满相邻 $A_i$ 之间的间隙。奇数倍的提升沿用前述循环群构造。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434741756)
+:::
+
+::: {.theorem #thm-klein64-prime-window title="素数奇部的首段曲率" status="written-proof" proof="pf-klein64-prime-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Curvature in the first prime representation interval" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设次数为 $p2^k$，其中 $p\ge5$ 为素数，$f=\operatorname{ord}_p(2)$，且 $f\le k<2f$。在保持 $(S_4,V_4)$ 的原底面正规覆盖中，每层最小负锥曲率质量为 $(6-2/e)\pi$，其中
+$$
+ e=2^{\max(1,k-b-1)},\qquad b=\begin{cases}f&f\text{ 为奇数},\\3f/2&f\text{ 为偶数}.\end{cases}
+$$
+奇数部分恰为 $73,89,109,113$ 时，从此以后每一层都取 $5\pi$ 的首个指数分别为 $18,22,72,56$。
+:::
+
+::: {.proof #pf-klein64-prime-window}
+此次数为四的倍数，保持输运的正规覆盖必须有分歧。两个分歧顶点至少耗费 $6\pi$。单个分歧顶点的指数是外围元 $w=x^2y^2$ 的阶，其中两个交叉帽像 $x,y$ 生成甲板群 $G$。令 $J$ 为所有 Sylow $p$ 子群生成的正规子群。$G/J$ 是循环二群，否则在 Frattini 商上有字符把 $x,y$ 同时送到一，违反定向条件。若此循环商的阶为 $2^s>1$，恰有一个生成元像的指数为奇数，故 $w$ 在商中的阶为 $2^{s-1}$。
+
+由 Burnside 两素数定理，$J$ 可解。它由 $p$ 阶元生成，所以其非平凡阿贝尔化为 $C_p$。写 $J=P\rtimes\langle t\rangle$，则 $P=[P,t]$，因为 $J$ 没有非平凡二群像。当 $P\ne1$ 时，$P/\Phi(P)$ 中的非平凡不可约成分各有 $f$ 维，且没有平凡成分。因 $k<2f$，只能容下一个成分 $V$。又因 $|\Phi(P)|<2^f$，Frattini 自同构准则给出 $t$ 在 $\Phi(P)$ 上作用平凡。因此每个 $u^{-1}u^t$ 都中心化 $\Phi(P)$，故 $\Phi(P)$ 在 $P$ 中中心。令 $A=P_{\rm ab}$，倍乘给出从 $V$ 到平凡模 $2A/4A$ 的满射，迫使 $2A=0$。于是 $\Phi(P)=[P,P]$ 是初等阿贝尔二群，是外平方余不变量 $(\bigwedge^2V)_{C_p}$ 的商。分裂域上的特征标构成单个平方轨道，异号指标配对恰好给出平凡成分。$f$ 为奇数时没有配对，为偶数时有 $f/2$ 对。故 $|P|\le2^b$ 且 $s\ge k-b$，得到所述下界。
+
+当 $f$ 为奇数时，在仿射群 $J=\mathbb F_{2^f}^+\rtimes C_p$ 取 $x=t$、$y=g t^{-1}$，其中 $t$ 乘以 $p$ 阶标量 $\alpha$，$g$ 是平移一。二者生成 $J$ 且 $w$ 平移 $\alpha^2+\alpha\ne0$。只给 $x$ 配上阶为 $2^{k-f}$ 的循环直因子的生成元，$x^p$ 即生成该因子，外围元的阶恰为 $e$。
+
+当 $f$ 为偶数时，取上一推论中的一个范数群 $B$，令 $q=2^{f/2}$。其阶为 $2^b$，中心为 $\mathbb F_q^+$。在 $J=B\rtimes C_p$ 取同样的标记，$g$ 的第一坐标取一。$w$ 的第一坐标非零，平方为非零中心元 $\delta$。用包含 $\delta$ 的子空间取商，留下 $0$ 至 $f/2-1$ 维中心，再给 $x$ 配上阶为一、二或四的循环直因子，即以二阶外围元覆盖 $f$ 至 $b+1$。在 $b+2$ 取 $(J\times C_8)/\langle(\delta,z^4)\rangle$，此时 $(w,z^2)^2=1$，其第一坐标仍非零。更高各层取 $J\times C_{2^{k-b}}$，外围阶为 $2^{k-b-1}$。各构造都由标记对生成，每个二元字符在 $y$ 上为零，且 $p\ge5$ 排除了 $S_3$ 商。单分歧判据保证保全输运及惯性群。
+
+在 $k=2f-1$ 处，奇数 $f\ge5$ 或偶数 $f\ge8$ 给出 $e>2$。若另有从 $k=2f$ 起逐层达到 $5\pi$ 的构造，首个永久指数便是 $2f$。上一推论适用于上述四个素数，其乘法阶分别为 $9,11,36,28$。[首段曲率的上下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435957894)
+:::
+
+对于一般奇素数 $p$，令 $f=\operatorname{ord}_p(2)$。当 $p-1-2f>\sqrt{8p}$ 时，同一方法给出充分界 $k\ge2f$，适用于 $p$ 的所有奇倍数。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433844461)
+
+::: {.theorem #thm-klein64-eleven-permanent title="奇数部分为十一时的永久曲率下界" status="written-proof" proof="pf-klein64-eleven-permanent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Permanent curvature at odd part eleven" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设覆盖在原克莱因瓶上正规，保留完整输运 $H=S_4$ 与局部惯性 $N=V_4$，次数为 $11\cdot2^k$。每层最小负锥曲率质量如下。数值在第 18、19 层回升，第 20 层起永久取 $5\pi$。
+
+| 指数 $k$ | $10\le k\le17$ | $18$ | $19$ | $k\ge20$ |
+|---|---:|---:|---:|---:|
+| 每层最小质量 | $5\pi$ | $11\pi/2$ | $23\pi/4$ | $5\pi$ |
+:::
+
+::: {.proof #pf-klein64-eleven-permanent}
+若只有一个底面顶点分歧、局部次数为 $e$，质量就是 $(6-2/e)\pi$。两个顶点分歧已经用去至少 $6\pi$。设 $G$ 是覆盖变换群，$J$ 是其全部 11 阶子群生成的正规子群。完整输运要求原定向字符不能经 $G$ 分解。若两个交叉帽生成元在 $G/J$ 的 Frattini 商中线性无关，就能把二者都映到非零元而得到这个字符。因此 $G/J$ 为循环群，非平凡时恰有一个交叉帽映到奇数幂。若此商的阶为 $2^s>1$，外围乘积 $x^2y^2$ 的像具有阶 $2^{s-1}$。
+
+当 $k<20$ 时，Burnside 两素数定理给出 $J=P\rtimes C_{11}$，其中二群 $P=[P,C_{11}]$。若 $P$ 非平凡，其 Frattini 商是十维不可约二元表示 $V$，因为 $2$ 在模十一乘法群中阶为十。$C_{11}$ 中心化阶小于 $2^{10}$ 的 $\Phi(P)$，从而 $P=[P,C_{11}]$ 也中心化它。倍乘把 $P$ 的阿贝尔化映入平凡表示，所以该阿贝尔化的指数为二。于是 $\Phi(P)=[P,P]$ 是 $\bigwedge^2V$ 的平凡商，至多五维：十个非零字符配成五对相反字符。因此 $s\ge k-15$，在第 18、19 层分别强制 $e\ge4,8$。
+
+两界都可取等。在 $F=\mathbb F_{1024}$ 上用范数 $u\mapsto u^{33}$ 构造一个 $2^{15}$ 阶二群，其中心是 $E=\mathbb F_{32}$，中心商为 $F$，提升 $u$ 的平方是它的范数。十一阶标量作用保范数。外围元素在中心商非零，平方为某个 $\delta\ne0$。与 $C_8,C_{16}$ 作直积可分别取 $e=4,8$。把中心取商消去 $\delta$，可独立保留零至四个二元维数，再在第一个交叉帽上加阶一、二或四的循环因子，即覆盖 $k=10,\ldots,16$。以 $C_8=\langle z\rangle$ 作中心积、等同 $z^4$ 与 $\delta$，便在 $k=17$ 使外围元素恰为二阶。[群乘法与低层下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435283981)
+
+更高各层用十一位字记录反射的翻号位置及整平移。令 $t$ 循环移动一位，$s_i=t^is_0t^{-i}$。普通构造的翻号字为 $2046$，三个平移字依次为 $1026,96,144$。十一反射之积为恒等，因为每个坐标上的两次平移符号相反。取 $x=t^6,\ y=(t^{-1}s_0)^6$，便有 $x^2y^2=s_0$。取前 $r=1,2,3$ 个块，将平移核除以二所得格记为 $T$，各块的完整坐标格之和记为 $D$。在 $\mathbb F_2[X]/(1+X+\cdots+X^{10})$ 中，交换子坐标的三个子式分别为 $1019,544,36$，数值以二进制系数读出。因此 $T\bmod2D$ 有 $r$ 个十维不可约分量。翻转某一位以外的全部符号，再与原向量相加，给出该位投影的两倍，故 $2D=2T+[V,T]$。平移核没有非零的 $G_0$-不变二元字符，可以和前面的五维中心在共同的符号与循环置换商 $G_0=V\rtimes C_{11}$ 上独立组合。
+
+把 $2D$ 的首块再缩小 $2^m$ 倍，每次增加十一维。每块的下一层还可各取一个坐标和奇偶位。加上前述中心与循环因子提供的零至七个偏移，所得连续指数区间为 $[10+10r+11m,\,10+10r+11m+r+7]$。前两个块数给出 $20$ 至 $28$、$30$ 至 $39$；三个块从 $[40,50]$ 开始，每次向右移十一位，恰好首尾相接。
+
+第 29 层用两对“翻号字、平移字” $(15,3)$、$(63,12)$。它们的二次交换子共享一个十维分量，两行域系数之比为五。再读下一层的坐标和奇偶，三重交换子 $[[s_0,s_1],s_0]$ 与 $[[s_0,s_1],s_3]$ 分别给出 $(1,0)$、$(0,1)$。与五维中心合并后，二进平移子群的阶为 $2^{17}$；再计十维符号群及与 $C_8$ 的中心积，总指数为 $17+10+2=29$，外围平方抵消且外围元素仍非平凡。在上述标记中第二个交叉帽具有奇数阶，定向字符不能经覆盖变换群分解，群阶也排除了 $S_3$ 商，故保留了完整输运。每个 $k\ge20$ 都实现单个二阶分歧，而第 19 层的严格回升确定了最早永久指数。[完整构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435438913) · [整数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/06983ec710552343d5c47937373759761c2592e1/experiments/octarcon-eleven-curvature)
+:::
 
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 

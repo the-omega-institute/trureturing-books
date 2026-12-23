@@ -207,6 +207,26 @@ The second column is back at its starting point at $360^\circ$, when the third c
 
 A lone $-1$ is an overall sign, and by the discussion of the next section it changes no single-branch measurement reading; only when a branch that has been turned through a full turn is brought back together with a branch that has not (as in the interferometric setting at the end of [@ex-rotor-two-turns]) does the sign become an observable relative phase.
 
+### 5.2.1 How many rational planar phase factors cancel the first harmonics? {#sec-qg-dyadic-rational-planar-rule}
+
+Let the relative planar phase factor $z=x+iy$ occur with probability $w$. The circle coordinate being counted is $z$ itself. Its $k$th harmonic contributes $wz^k$. A collection cancels that harmonic when its contributions sum to zero. We count distinct rational unit phases and allow different positive weights.
+
+::: {.proposition #prop-qg-dyadic-rational-planar-rule title="Sharp support for dyadic harmonic cancellation" lean="D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction.lower D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/SharpSupport.attain"}
+Let $m=2^a$ for an integer $a\ge0$. Among finite positive probability measures on $C(\mathbb Q)=\{x+iy:x,y\in\mathbb Q,\ x^2+y^2=1\}$ whose moments $M_k=\mathbb E[z^k]$ vanish for $1\le k\le m$, the minimum support size is $2m$. Positive rational weights attain the minimum, even when arbitrary positive real weights are allowed in the comparison.
+:::
+
+::: {.proof #pf-qg-dyadic-rational-planar-rule}
+The Gram matrix of $1,z,\ldots,z^m$ has entries $M_{k-j}$. It is the identity because $M_0=1$ and $M_{-k}=\overline{M_k}$. A measure on $n$ distinct nodes therefore has $n\ge m+1$. Suppose $m<n<2m$ and set $P(X)=\prod_{j=1}^n(X-z_j)=\sum_{j=0}^n p_j X^j$. Averaging $z^{-m}P(z)=0$ leaves just $p_m$, as every other exponent has absolute value between $1$ and $m$.
+
+Write each node as $(A+iB)/D$ with coprime triple $(A,B,D)$ and $D>0$. The equation $A^2+B^2=D^2$ modulo four forces $D$ odd and the legs of opposite parity. In the Gaussian integers with odd denominators, reduction modulo $1+i$ sends every node to $1$ in $\mathbb F_2$. There $P(X)=(1+X)^n=(1+X^m)(1+X)^{n-m}$. Since $n-m<m$, its coefficient of $X^m$ is one, contradicting $p_m=0$.
+
+To attain the bound, start with the uniform measure on the $2m$-th roots of unity, which include $1$ and $-1$. A geometric sum gives $M_1=\cdots=M_m=0$. Keep both real nodes. Perturb each of the $m-1$ upper semicircle nodes and its conjugate together, using the dense rational parametrization $z(t)=(1-t^2+2it)/(1+t^2)$. At the $m+1$ distinct real parts $x_j$, solve $\sum_j W_j T_k(x_j)=\mathbf1_{k=0}$ for $0\le k\le m$, where $T_k(\cos\theta)=\cos(k\theta)$. The polynomials $T_k$ have successive degrees, so this evaluation matrix is invertible. Before perturbation the folded weights are $1/(2m)$ at the endpoints and $1/m$ at each interior abscissa. The solution varies continuously and stays positive for sufficiently small perturbations. Rational abscissas give rational weights. Split each interior weight equally between the two conjugates. For $1\le k\le m$, we have $\operatorname{Re}M_k=\sum_j W_jT_k(x_j)=0$, and $\operatorname{Im}M_k=0$ by conjugation.
+:::
+
+At $m=4$, give $1$ and $-1$ weight $39/256$ each, $i$ and $-i$ weight $11/144$ each, and each of the four values $(\pm3\pm4i)/5$ weight $625/4608$. These weights sum to one and their first four complex moments vanish. At $m=32$, the same theorem gives exactly $64$ weighted nodes. [Exact rational replay of both examples](https://github.com/the-omega-institute/trureturing-experiments/blob/3307644b12088cb7f216a75622a19f007ced919d/experiments/ch39-omega-research/replay/route-readout-certificates/dyadic_planar_phases.py)
+
+With equal weights, even $64$ entries, with repetitions allowed, cannot cancel the fourth harmonic. Indeed, odd squares equal one modulo eight, hence the even leg of the primitive triple is divisible by four. Since $x=A/D$, $y=B/D$ and $D$ is odd, $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$ in the rationals with odd denominator. The real parts of $64$ fourth powers sum to $64$ modulo $128$. This calculation concerns planar unit phases. The bilateral gates in the Octarcon act by a pair of quaternionic rotors. [Octarcon gate model](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) [Lean verification](lean:D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth.equal_weight_fourth)
+
 ## 5.3 Global Phase versus Relative Phase: Why Spinning a Single Line Is Invisible, and Only a Pair of Lines Spans an Area {#sec-global-vs-relative-phase}
 
 Understanding complex phase as a planar rotation angle immediately resolves one of the most persistent puzzles of beginner quantum mechanics: **why is a global phase factor $e^{i\alpha}\lvert\psi\rangle$ physically unobservable, whereas a relative phase $\lvert 0\rangle + e^{i\phi}\lvert 1\rangle$ between two branches controls interference completely?**
@@ -263,6 +283,40 @@ For any five real readings define $z=(r_++r_-)/2$, $a=(r_+-r_-)/2$, $b=r_J-z$, $
 ::: proof
 The three reference readings give $z,a,b$ directly. On subtracting $z$ from the terminal readings, the matrix sending $(C,S)$ to $(u,v)$ has rows $(a,b)$ and $(b,-a)$. Its square is $G$ times the identity. For $G>0$ this yields the inverse, with recovered squared length $H/G$. For $G=0$ both outputs equal the bias for every rotation, including the half turn. The full proof is checked by the Lean kernel.
 :::
+
+**What does a known gain save?** Suppose the magnitude $g=\sqrt{a^2+b^2}>0$ is supplied, while the bias $z$ and detector direction remain unknown. Try the same orthogonal pair of pointers on each route. Write $A,B$ for the two ordered pairs of readings and put $j=(1,1)$. At bias $z$ the two detector vectors would be $d=A-zj$ and $v=B-zj$. The rotation being measured takes $v$ to $d$.
+
+::: {.theorem #thm-affine-known-gain-matched-fit title="Matched readings at known gain" lean="D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.matched_fit_iff"}
+Let $g>0$ be the known gain, and let $A$ and $B$ be the reference and unknown-route readings in the same ordered orthonormal basis. Put $j=(1,1)$, $w=A-B$, $m=(A+B)/2$, and $D=g^2-\|w\|^2/4$.
+
+- If $A=B$, a fit exists exactly when $(A_1-A_2)^2\le 2g^2$. The only fitting rotation is the identity.
+- If $j\cdot w\ne0$, define $z_0=(m\cdot w)/(j\cdot w)$. A fit exists exactly when $\|m-z_0j\|^2=D$. In that case the rotation is unique, with cosine $1-\|w\|^2/(2g^2)$ and sine $\det(m-z_0j,w)/g^2$.
+- If $w\ne0$ and $j\cdot w=0$, a fit exists exactly when $m\cdot w=0$ and $D\ge0$. In this compatible case the cosine is $1-\|w\|^2/(2g^2)$ and the possible sines are $\pm\sqrt{D/2}(w_2-w_1)/g^2$. There is just the half turn if $D=0$, and there are two inverse rotations if $D>0$.
+:::
+
+::: {.proof #pf-affine-known-gain-matched-fit}
+A bias gives a fit exactly when $d=A-zj$ and $v=B-zj$ both have norm $g$. Their positive common norm determines the rotation from $v$ to $d$. Subtracting and averaging the squared norms gives the equivalent conditions
+
+$$
+(m-zj)\cdot w=0,\qquad \|m-zj\|^2=D.
+$$
+
+The chord relation $\|d-v\|^2=\|w\|^2$ gives the cosine $1-\|w\|^2/(2g^2)$. The orientation of the five-reading design gives the sine $\det(v,d)/g^2=\det(m-zj,w)/g^2$.
+
+When $w=0$, the minimum of $\|A-zj\|^2$ over $z$ is $(A_1-A_2)^2/2$. Completing the square, if $(A_1-A_2)^2\le 2g^2$ the compatible biases are $z=(A_1+A_2)/2\pm\sqrt{g^2/2-(A_1-A_2)^2/4}$. When $j\cdot w\ne0$, the first equation fixes the bias at $z_0$. When $w\ne0$ and $j\cdot w=0$, the first equation requires $m\cdot w=0$, which puts $m-zj$ on the line through $j$. On that line $D=0$ gives only the zero center, while $D>0$ gives two opposite centers. For these centers the biases are $z=m_1\mp\sqrt{D/2}$. At $D=0$ both formulas give $m_1$. At $D>0$ the two determinants with $w$ are nonzero and opposite. The full proof is checked by the Lean kernel.
+:::
+
+For instance, $A=(0,g)$ and $B=(g,0)$ admit biases $0$ and $g$. These give a positive and a negative quarter turn. Can a different choice of pointers remove such collisions for every detector and rotation?
+
+::: {.theorem #thm-affine-known-gain-four-shot-collision title="Four fixed shots admit a half-turn ambiguity" lean="D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.four_shot_collision"}
+Fix any table of at most four shots, with the route and unit pointer of every shot specified before reading the detector. For every supplied $g>0$ there are two worlds with gain $g$, identical readings and oriented rotations that differ by a half-turn.
+:::
+
+::: {.proof #pf-affine-known-gain-four-shot-collision}
+If the pointers on a route span at most a line, take opposite length-$g$ detector vectors perpendicular to that line. Keep the other route's vector and the bias fixed. Every reading agrees while the rotations differ by a half turn. Otherwise each route has two independent pointers. Let $ae$ and $bf$ be the vectors that have dot product 1 with both pointers on their respective routes, with $a,b>0$ and $e,f$ of unit length. Let $J$ turn vectors through a positive quarter-turn and set $t=g/\sqrt{a^2+b^2}$. Take detector vectors $d_\pm=t(\pm ae+bJe)$ and $v_\pm=t(\pm bf-aJf)$ with shared bias $\mp t$ in the corresponding world. All four vectors have length $g$. The bias change cancels each projection change. If $U$ is the proper rotation sending $f$ to $e$, then $UJv_+=d_+$ and $-UJv_-=d_-$. Thus the fitted rotations differ by a half-turn in this case as well. The full proof is checked by the Lean kernel.
+:::
+
+The five-reading design above supplies the matching upper bound. Its antipodal reference pair directly determines the shared bias.
 
 ## 5.4 Pure Geometric Rotor Atlas of Standard Single-Qubit Gates ($X, Y, Z, H, S, T$) {#sec-single-qubit-gates-as-rotors}
 

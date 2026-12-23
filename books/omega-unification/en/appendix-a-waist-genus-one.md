@@ -48,7 +48,7 @@ The map sends $O_C$ to infinity, so it is a homomorphism on the smooth elliptic 
 The points $P_C+[2n]P_C$ are dense in its real component, since the real identity component is a circle and the component group has order at most two. Distinct rational parameters thus accumulate at $11/24$ in the open acute and nonshared neighborhood. Each has common length $r_0L$ and the same terminal value $-\log H$ of the fixed-start normal clock. With a common positive leg-reset gain $g_0$ the three-leg clock exceeds the two-leg clock by $g_0\log(H/(ab\cos\gamma))>0$, since $\sigma=1$. The matched endpoints and elapsed time retain this distinction between the two clock readings.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-pinned-genus-one.py
+python3 experiments/ch39-omega-research/replay/waist-pinned-genus-one.py
 ~~~
 
 The third multiple of the image of $P_C$ also gives an explicit second match. The inverse quartic coordinate is $t=676476338332153/903778062580008$. The replay verifies both rational squares and the strict acute inequalities at that parameter.
@@ -171,7 +171,7 @@ The Riemann–von Mangoldt formula $N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e}+O(\l
 A shared admissible continuation multiplies the signed open transports by the same unit spinor. Their equality classes and chord gaps persist. A shared right join in the full body must use the meridional line at $D$. For either leg order, the two reflected arrival tangents have a common nonzero component along the closing-chord tangent and opposite nonzero transverse components in the waist tangent plane. They span that plane, so the meridional line is exactly their common orthogonal complement in the three-dimensional body tangent space. [Actual waist and meridional continuation](appendix-a-actual-normal-frame-dynamics.md)
 
 ~~~sh
-python3 books/omega-unification/replay/waist-pinned-clock-fibre.py
+python3 experiments/ch39-omega-research/replay/waist-pinned-clock-fibre.py
 ~~~
 
 ## Route-dependent right turns can restore signed transport {#ou-waist-right-loop-correction}
@@ -356,8 +356,8 @@ The common intrinsic alternative requires at least one nonalgebraic turning norm
 More generally, for an intrinsic right-join path with algebraic marked normals, any right join incident to a nonconstant meridional leg must lie at the waist. A non-waist join would force its other leg to have an algebraic turning normal and two algebraic endpoints, giving the same contradiction. Thus an algebraically marked right-join path from the waist to the waist in the regular band has no meridional leg.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-right-loop-correction.py
-python3 books/omega-unification/replay/waist-reflected-clock-band.py
+python3 experiments/ch39-omega-research/replay/waist-right-loop-correction.py
+python3 experiments/ch39-omega-research/replay/waist-reflected-clock-band.py
 ~~~
 
 ## Independent three-leg rational waist returns {#ou-waist-independent-rational-return}
@@ -436,7 +436,7 @@ The map to $E_\nu\colon Y_E^2=X_E(X_E-1)(X_E-\mu)$ is $X_E=k^2/v^2,\ Y_E=kxr/v^3
 Choose the displayed witness as the origin on its return curve. Multiples of a rational point of infinite order accumulate at the origin in the product of the real group and the local group at its exclusion prime, since both groups are compact. This gives infinitely many rational returns arbitrarily close to the witness in both topologies. The acute edges and clock domain hold on an open real neighborhood. The reduced four-edge quartic and its nonzero determinant are constant on a sufficiently small local neighborhood. Thus each exclusion extends to infinitely many admissible three-edge returns.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-independent-return.py
+python3 experiments/ch39-omega-research/replay/waist-independent-return.py
 ~~~
 
 ## Algebraic three-versus-four waist synchronization {#ou-waist-algebraic-three-four-return}
@@ -511,8 +511,8 @@ The formulas use rational $A,E,w$ and rational $(\cos s_*,\sin s_*)=(16383,256)/
 The replay checks $1/2<F_w<1$ for both arms. If $\delta$ is the difference of their fixed-start clock readings, the logarithm derivative gives $|F_1-F_2|\le|\delta|\le2|F_1-F_2|$. Use the frozen critical-line input and the first marked zero $1/2+i\gamma_1$, with $14<\gamma_1<15$. The normalized phase mark $e^{i\gamma_1 C}$ at clock reading $C$ gives chord $2|\sin(\gamma_1\delta/2)|$. Because $|F_1-F_2|\le2\sin s_*$, its phase difference has magnitude less than $60\sin s_*<1$. The chord is therefore at least $2\gamma_1|\delta|/\pi$, which is greater than $98|F_1-F_2|/11$. The least of these rational lower bounds is $23395739136/6726183492925>0.0034$. Any readout depending only on the synchronized terminal quantities gives identical values on the two routes. The common-time interior clock and the registered critical-line phase distinguish them in all eight cases. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [First-ordinate clock calibration](appendix-a-waist-genus-one.md#ou-waist-pinned-spin-gap)
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-three-real.py
-python3 books/omega-unification/replay/waist-four-three-elimination.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-real.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-elimination.py
 ~~~
 
 ## Rational synchronization needs at least eight suffix edges {#ou-waist-rational-three-four-exclusion}
@@ -530,7 +530,7 @@ These flips act only on the polynomial sign choices. They leave the actual candi
 On each of the four mountings and each assignment of three or four edges to the arms, the replay computes all $32$ resultants eliminating $s$. It removes only factors that are strictly positive at an admissible return. All $256$ resultants are nonzero and have no rational linear factor. A rational pair of first half-angle parameters would give a rational root in $t$ in one of the resultants. A rational first vertex gives a rational half-angle parameter by projection onto its rational frame, so no rational three-versus-four synchronization exists. The first lengths still to decide are four versus four and three versus five.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-three-rational-scan.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-rational-scan.py
 ~~~
 
 ## A Gaussian prime contrast at height 15 {#ou-waist-gaussian-early-contrast}
@@ -592,7 +592,7 @@ $
 In every mounting the four ratios are distinct, with pairwise distance greater than $1/1250$. At the first zero the phase values $e^{i\gamma_1\log R_{\sigma_0,\sigma_1}}$ have pairwise chord distance greater than $1/100$. Thus a signed relative phase measurement with registered first-zero reference and chord error below $1/200$ recovers both signs. The test uses no edges after the common exposure.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-gaussian-early-contrast.py
+python3 experiments/ch39-omega-research/replay/waist-gaussian-early-contrast.py
 ~~~
 
 ## The eight synchronized pairs have marking fields of degree 48 {#ou-waist-marking-degree-48}
@@ -611,7 +611,7 @@ All quantities in the phase elimination except the radii $r,q$ are now in $K$. T
 The primitive minimal polynomials of both first parameters have coefficients of absolute value less than $2^{691}$. The Mahler measure is bounded by the coefficient Euclidean norm, so their absolute logarithmic Weil heights in base two are less than $(691+\tfrac12\log_2 49)/48<14.46$.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-three-field.py
+python3 experiments/ch39-omega-research/replay/waist-four-three-field.py
 ~~~
 
 ## Four edges per arm with the direct signed transport {#ou-waist-four-four-direct-transport}
@@ -753,12 +753,12 @@ The period obstruction and quadratic field also hold for the entire crossed rout
 The eight pairs of mounting and edge parity have distinct nontrivial length-phase square classes in $\mathbb Q(i)$. Indeed $e^{iL}=(X+iY)^2/N$ has the class of $N$, and a positive rational is a square in $\mathbb Q(i)$ exactly when it is already a rational square. The same classes hold for the full routes. If two full angular lengths from different pairs had ratio $m/n$ with coprime positive integers $m,n$, their phases would satisfy $z_1^n=z_2^m$. Modulo squares, if one of the exponents is even the other would force a phase class to be trivial. If both are odd they would force the two classes to agree. Therefore these full angular lengths have irrational ratios. Gelfond–Schneider makes every such ratio transcendental, since the determinations $iL_1,iL_2$ exponentiate to algebraic numbers and $e^{iL_1}$ differs from zero and one. The same argument with the determination $i\pi$ of $\log(-1)$ makes each full $L/\pi$ transcendental.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-real.py
-python3 books/omega-unification/replay/waist-four-four-direct-scan.py
-python3 books/omega-unification/replay/waist-four-four-fixed-transport.py
-python3 books/omega-unification/replay/waist-four-four-reflected-reverse.py
-python3 books/omega-unification/replay/waist-reflected-jacobi-descent.py
-python3 books/omega-unification/replay/waist-four-four-equal-first-elimination.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-real.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-direct-scan.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-fixed-transport.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-reflected-reverse.py
+python3 experiments/ch39-omega-research/replay/waist-reflected-jacobi-descent.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-equal-first-elimination.py
 ~~~
 
 ### Four degree-48 marked components have geometric genus at least 299 {#ou-waist-four-four-component-genus}
@@ -785,7 +785,7 @@ The replay checks the same degree, multiplicity, rational reconstruction and aux
 | Long-first positive | $(-1,1,-1,1,1)$ | $(1,21)$, $(51,36)$ | $691$ |
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-component-genus.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-component-genus.py
 ~~~
 
 ### Finiteness of rational four-versus-four synchronizations {#ou-waist-four-four-global-finiteness}
@@ -813,7 +813,7 @@ Any of the certified simple branch values gives a transposition in the geometric
 The sheet stabilizer $S_{47}$ is maximal, so the geometric transport map has no nontrivial intermediate cover. Every nonconstant map to a line of degree $e<48$ is therefore birational onto its joint image with the transport projection. That image in $\mathbb P^1\times\mathbb P^1$ has arithmetic genus $47(e-1)$. The genus lower bounds give geometric gonality at least $7$ for all these curves, and at least $8$ for each selected component of genus at least $299$. For a map to a genus-one curve of degree $e$, the same argument applies because a line has no nonconstant map to a genus-one curve. The bound from the product surface is then $e+47(e-1)$, which gives the same lower bounds on $e$.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-global-finiteness.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-global-finiteness.py
 ~~~
 
 ### No rational four-versus-four match through transport height 2048 {#ou-waist-four-four-global-height}
@@ -825,7 +825,7 @@ Use the four representative phase sign systems in each mounting and both remaini
 In the order short-first negative, short-first positive, long-first negative and long-first positive, the remaining exact fibre counts across the eight factors per mounting are $2972,3887,4153,4050$. These counts include a transport once for each factor tested against it. None of these fibres contains a rational first-angle root outside $\{0,1,-1\}$.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-global-height.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-global-height.py
 ~~~
 
 ## Two bounded exclusions for rational four-versus-four returns {#ou-waist-four-four-bounded-exclusions}
@@ -852,9 +852,9 @@ In the positive mountings, the reset congruence constrains the next digit modulo
 The height bound $2048$ also constrains the directed relative rotation itself. For a reduced transport $a/b$, the rotation cosine and sine have the same reduced denominator $(a^2+b^2)/\gcd(2,a^2+b^2)$. Indeed coprimality of $a,b$ rules out any odd prime common to $a^2+b^2$ and either numerator $b^2-a^2$ or $2ab$. The common factor at two is exactly two when both are odd. The excluded half-turn and direct transports leave $a,b$ nonzero. Therefore each reduced denominator of a rational four-versus-four match is at least $(2049^2+1)/2=2099201$. [Height exclusion](#ou-waist-four-four-global-height)
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-unequal-first-scan.py
-python3 books/omega-unification/replay/waist-four-four-real-ratio-sieve.py
-python3 books/omega-unification/replay/waist-four-four-reset-lift.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-unequal-first-scan.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-real-ratio-sieve.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-reset-lift.py
 ~~~
 
 ### Projective transport exclusions and the rational boundary {#ou-waist-four-four-degree48-residues}
@@ -922,7 +922,7 @@ Over $\overline{\mathbb Q}(\tau)$ the two subfields of the $S_{48}$ Galois closu
 At transport $\tau=2$, the residue $t=26$ is a simple root modulo $59$. It lifts to a $\mathbb Q_{59}$ point on the marked curve, where the discriminant has nonsquare unit residue $23$. This point has no lift to the untwisted discriminant cover. Thus any arithmetic descent through constant discriminant twists must account for the ramified pullback and the twist dependence of local lifting.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-degree48-residues.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-degree48-residues.py
 ~~~
 
 ### Nonsingular local points in a fixed rational transport fibre {#ou-waist-four-four-padical}
@@ -949,8 +949,8 @@ For an edge reducing to $c_j=-1$, divide its quaternion and complex numerators b
 Allowing the transport to vary on this sign branch gives additional exclusions, valid at arbitrary rational heights. The replay reduces primitive projective pairs for $\tau$ in the same inert-prime chart and checks all $p+1$ transport residues. At $p=19,23,31,43,59,67,127$ the numbers excluded are $2,7,21,14,28,18,49$, respectively.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-padical.py
-python3 books/omega-unification/replay/waist-four-four-signed-inert.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-padical.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-signed-inert.py
 ~~~
 
 ### The complete local transport image at 59 {#ou-waist-four-four-degree48-local}
@@ -974,5 +974,5 @@ At $31$ all $11$ surviving projective residue discs contain a unit two-control J
 Among rational transports ordered by reduced height, the limiting fraction meeting the three projective local tests at $31,59,131$ is $(11/32)(387/800)(93/132)=11997/102400$. Primitive pairs in a height box are equidistributed among the projective classes at any fixed prime-power precision by Möbius inversion and the Chinese remainder theorem. The square-class discs at $59$ can be approximated from above and below by such classes because their boundaries consist of the three critical values.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-degree48-local.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-degree48-local.py
 ~~~

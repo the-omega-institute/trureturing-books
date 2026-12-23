@@ -606,7 +606,7 @@ These four readings can be obtained from prime powers. Use the critical-line the
 
 `MODEL` Consider a stationary, translation-invariant, gauge-invariant quasifree gas of spinless fermions on the line. Fix the momentum, energy, and time units, use the spatial Fourier convention $e^{2\pi i p x}$, and set $\hbar=1$. The preparation has occupation $n(p)$ and evolves with momentum-diagonal dispersion $E(p)$. Its one-body coherence is $C_E(x,t)=\int n(p)e^{i(2\pi px-tE(p))}\,dp$. An oriented triangle multiplies the first two edge coherences by the conjugate of the coherence at their sum. The standard ordered connected density response at signed transfer $q$ weights the gap $E(p+q)-E(p)$ by $n(p)[1-n(p+q)]$ and normalizes the resulting law.
 
-**Two preparations with identical coherence.** Under classical RH, retain the positive zero ordinates through height $T$ with multiplicity. Draw an ordered pair, allowing coincident entries, with probability proportional to $4/(4+(\gamma-\gamma')^2)$. Set $U=(\gamma-\gamma')/(8T)$ and prepare momentum uniformly on $[U-1,U+1]$. The occupation is $n(p)=\Pr(|p-U|\le1)/2$. Set $b=\max |U|$, $q=1/2$, and $E_\pm(p)=\pm\min(q,\max(0,p-1-b))$. Both dispersions vanish on the occupied band $[-1-b,1+b]$. Every coherence edge and every triangle therefore agrees. A transfer can reach the empty states on the right and give a signed mean gap. [@thm-ou-ch03-imported-rh]
+**Two preparations with identical coherence.** Using the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), retain the positive zero ordinates through height $T$ with multiplicity. Draw an ordered pair, allowing coincident entries, with probability proportional to $4/(4+(\gamma-\gamma')^2)$. Set $U=(\gamma-\gamma')/(8T)$ and prepare momentum uniformly on $[U-1,U+1]$. The occupation is $n(p)=\Pr(|p-U|\le1)/2$. Set $b=\max |U|$, $q=1/2$, and $E_\pm(p)=\pm\min(q,\max(0,p-1-b))$. Both dispersions vanish on the occupied band $[-1-b,1+b]$. Every coherence edge and every triangle therefore agrees. A transfer can reach the empty states on the right and give a signed mean gap. [@thm-ou-ch03-imported-rh]
 
 At $T=20$ there is one positive ordinate, so $U=0$ and the occupation is $1/2$ on $[-1,1]$. The transfer weight is $1/4$ on $[-1,1/2]$ and $1/2$ on $(1/2,1]$. Its integral is $5/8$, and the first-moment numerator is $\pm\tfrac12\int_0^{1/2} u\,du=\pm1/16$, giving means of $\pm1/10$. For any $1$-Lipschitz extension of the flat dispersion, the gap magnitude on the initial support is at most $\max(0,p+q-1)$. The two ramps attain the endpoints of the mean interval, and scaling them fills the interval. A mean reading with absolute error strictly below $1/10$ distinguishes the two preparations. [Positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
 
@@ -868,30 +868,4 @@ The remaining freedom aligns the third charge. Let $F,B$ be the two source and t
 
 On the whole input interval $I$, Arb interval arithmetic (`CERT`) bounds the charge-$-4$ leakage amplitudes $\sqrt{1-s^2}$ strictly below $0.671680$, $0.246989$ and $0.420772$ in character order $0,1,2$. For charges $1,2$, the amplitudes in characters $1,2$ are strictly below $0.218384$ and $0.260207$, respectively. The same calculation gives $e>0.671680$, so all five amplitudes lie below the value $e$ attained by charges $1,2$ in the trivial character. Under these conditions the direct sum is a unitary commuting with $S$ whose worst leakage attains the analytic lower bound. For every $g\in I$ the exact minimax leakage probability is $\sin^2((\psi-\theta)/2)$, enclosed by $0.4589387041351790002957666\pm4\times10^{-26}$. This is an optimization on the internal nineteen-site fiber. Realizing this unitary with one of the 64 native gates and extending it to full four-dimensional lattice dynamics are separate open problems (`OPEN`). The replay labels characters using $S^{-1}$, which exchanges rows $1$ and $2$ relative to the forward convention here.
 
-To reproduce both certificates, replace the line `h = acb.zeta_zero(8359).imag` in `run(prec)` of the cited replay with the following five lines at the same indentation.
-
-```python
-lo = arb("8462.06988642754236983937499373538")
-hi = arb("8462.06988642754236983937499373540")
-assert lo.zeta_nzeros() == 8358
-assert hi.zeta_nzeros() == 8359
-h = lo.union(hi)
-```
-
-The ball `h` encloses the whole of $I$. In the `for x,dst` loop, insert the following immediately after the strict-order assertion, at the same indentation. The output lists the one-based Laplacian ranks in increasing two-step mass order for each charge.
-
-```python
-if dst is P:
-    laplacian_ranks = {i: rank for rank, i in enumerate(perm, start=1)}
-else:
-    print("charge, two-step ranks", q,
-          tuple(laplacian_ranks[i] for i in perm[:3]))
-```
-
-After the assertion that both largest angles occur in the trivial character, insert the following at the assertion’s indentation. The replay calls $\psi$ `phi`.
-
-```python
-print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
-```
-
-Replace the final probability assertion with `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")` and run at both 256 and 320 bits. [Character-by-character derivation and point replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+The interval replay counts the zeros at both endpoints of $I$, then uses the whole interval to enclose the three-charge minimax probability. From the experiment repository root, run `python3 experiments/ch39-omega-research/replay/three-charge-minimax-interval.py` with `python-flint==0.9.0`. The program checks the ranks and leakage bounds at 256 and 320 bits. [Interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/978e75ff8faa2331df00ea4f3f0f33e9816b5823/experiments/ch39-omega-research/replay/three-charge-minimax-interval.py) · [Character-by-character derivation and point replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)

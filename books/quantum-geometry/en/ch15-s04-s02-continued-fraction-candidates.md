@@ -1,6 +1,5 @@
 # K.2 Continued-fraction candidates and observation events {#sec-ch15-s04-s02-continued-fraction-candidates}
 
-
 Passing from the distribution to postprocessing requires a number-theoretic bridge. The earlier $N=7,Q=4,r=3$ example concerns only the marginal: $N^2=49>4$, so it cannot instantiate the recovery results below. Now impose the resolution condition $N^2\le Q$ and ask a deterministic question: given the measured integer, which finite list is guaranteed to contain the required fraction?
 
 ::: {.definition #def-shor-observable-candidates title="Finite continued-fraction candidates from observable inputs" lean="D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.candidates"}
@@ -135,7 +134,7 @@ k(s,y)&=p_Q(s.\operatorname{val}/r,y),\qquad A=\frac4{\pi^2}.
 \end{aligned}
 $$
 
-The event $E$ is exactly the source predicate `r ∈ (candidates y.val Q N).map Rat.den`. The unknown $r$ defines success; the candidate computation still takes only $y.\operatorname{val},Q,N$. All quotients are real after casting natural numbers. By [@thm-shor-distribution-normalized], $\Pr_-(E)=\sum_{y\in E}p(y)$ is the event probability of this actual counting measurement. We will obtain
+The unknown $r$ defines success; the candidate computation still takes only $y,Q,N$. All quotients are real after casting natural numbers. By [@thm-shor-distribution-normalized], $\Pr_-(E)=\sum_{y\in E}p(y)$ is the event probability of this actual counting measurement. We will obtain
 
 $$
 \Pr_-(E)\ge\frac4{\pi^2}\frac{\varphi(r)}r,
@@ -144,7 +143,7 @@ $$
 
 This bound follows by combining the cited results with finite counting.
 
-**First find an admissible nearest label for each phase.** For $s\in\mathrm{Fin}\,r$, round the real number $x=Qs.\operatorname{val}/r$ to an integer $m$. The nearest-integer estimate `abs_sub_round` gives $|x-m|\le1/2$. Since $0<r<N$ and $N^2\le Q$ imply $r<Q$, we have
+**First find an admissible nearest label for each phase.** For $s\in\mathrm{Fin}\,r$, round the real number $x=Qs.\operatorname{val}/r$ to a nearest integer $m$, so $|x-m|\le1/2$. Since $0<r<N$ and $N^2\le Q$ imply $r<Q$, we have
 
 $$
 \begin{aligned}
@@ -194,7 +193,7 @@ $$
 \end{aligned}
 $$
 
-The last step is finite counting: `Fin.sum_univ_eq_sum_range` rewrites the sum over $\mathrm{Fin}\,r$ as a sum over $0\le s<r$, and `Nat.coprime_comm` aligns the coprimality predicate with the definition of `Nat.totient`. Thus $|\mathcal C|=\#\{a\in\mathbb N:a<r,\ \gcd(r,a)=1\}=\varphi(r)$. This ratio comes from the spectral weights and number of coprime phases for the same actual input; it assumes no additional experiment that samples a latent phase uniformly. For $r=1$, $\mathcal C=\{0\}$ and $\varphi(1)=1$; the sole phase and the only measurement outcome with nonzero probability are zero, and the zero candidate has denominator $1$. The actual event probability is $1$, so the bound still holds. The derivation needs no $r\mid Q$ and adds no width restriction beyond the existing resolution condition.
+The last step is finite counting: identifying $\mathrm{Fin}\,r$ with $0\le s<r$ and using symmetry of coprimality gives $|\mathcal C|=\#\{a\in\mathbb N:a<r,\ \gcd(r,a)=1\}=\varphi(r)$. This ratio comes from the spectral weights and number of coprime phases for the same actual input; it assumes no additional experiment that samples a latent phase uniformly. For $r=1$, $\mathcal C=\{0\}$ and $\varphi(1)=1$; the sole phase and the only measurement outcome with nonzero probability are zero, and the zero candidate has denominator $1$. The actual event probability is $1$, so the bound still holds. The derivation needs no $r\mid Q$ and adds no width restriction beyond the existing resolution condition.
 
 **Positive-exponent outputs use a reflected event.** If the final transform is $\mathcal F_+$ and $b$ is the observed label, use the involution $\rho(b)=(-b)\bmod Q$ defined above. The event is then
 
@@ -207,11 +206,11 @@ E_+&=\{b\in\mathrm{Fin}\,Q:\rho(b)\in E\},\\
 \end{aligned}
 $$
 
-The equality uses $P_+(b)=P_-(\rho(b))$ and $\rho^2=\mathrm{id}$. Both nearestness and candidate computation apply to the reflected label $\rho(b)$, so the list is `candidates (rho b).val Q N`. This does not replace the unreflected positive-exponent candidate event by $E$.
+The equality uses $P_+(b)=P_-(\rho(b))$ and $\rho^2=\mathrm{id}$. Both nearestness and candidate computation apply to the reflected label $\rho(b)$, forming $\operatorname{candidates}(\rho(b),Q,N)$. This does not replace the unreflected positive-exponent candidate event by $E$.
 
 This lower bound concerns the probability that the finite candidate list from one actual measurement contains the true order. It does not certify exact-order selection from the list, nor that every candidate denominator divides the true order. It specifies no joint law for two measurements; the next application adds an explicit independent-reset sampling premise. An exact least-common-multiple product law for ideal phase sampling, factor extraction, full bit or gate complexity, hardware realization, and empirical performance remain outside this single-run derivation. Concentration of a conditioned posterior comb has not been established by bounding the actual marginal event.
 
-**Application: two independent resets let two denominators recover the true order.** Reduction can remove prime factors from one recovered denominator; a second denominator can supply the missing factors. Following the two-reset application in the owning `ShorContinuedFractions` exposition, we ask whether the all-pairs least-common-multiple list computed from two observed integers contains the true order.
+**Application: two independent resets let two denominators recover the true order.** Reduction can remove prime factors from one recovered denominator; a second denominator can supply the missing factors. Under two independent resets, we now ask whether the all-pairs least-common-multiple list computed from two observed integers contains the true order.
 
 Fix the same actual parameter record $c$ throughout, with
 
@@ -256,7 +255,7 @@ L(y,z)&=\operatorname{flatMap}\!\left(D(y),
 \end{aligned}
 $$
 
-The source expressions are `(candidates y.val Q N).map Rat.den` and `(D y).flatMap (fun d => (D z).map (fun e => Nat.lcm d e))`. For each $d$ in the first list, form its least common multiple with every $e$ in the second, then concatenate those smaller lists. The computation uses only $y,z,Q,N$, with neither the unknown $r$ nor a latent phase index as input. Define success by
+For each $d$ in the first list, this forms its least common multiple with every $e$ in the second and concatenates those smaller lists. The computation uses only $y,z,Q,N$, with neither the unknown $r$ nor a latent phase index as input. Define success by
 
 $$
 E_2(y,z)\ \Longleftrightarrow\ r\in L(y,z),\qquad
@@ -279,7 +278,7 @@ d_s=\frac r{\gcd(s.\operatorname{val},r)}\in D(y_s),\qquad
 d_t=\frac r{\gcd(t.\operatorname{val},r)}\in D(y_t).
 $$
 
-Both gcds divide $r$. Applying `Nat.div_lcm_eq_div_gcd` and `Nat.gcd_gcd_gcd_right` gives the exact identity
+Both gcds divide $r$. Standard gcd–lcm identities give the exact formula
 
 $$
 \operatorname{lcm}(d_s,d_t)
@@ -395,15 +394,13 @@ For each work coordinate $u$, put $A_+(y)(u)=\operatorname{QFT}\,Q\,(k\mapsto V(
 
 $$
 \begin{aligned}
-e&=(\operatorname{ZMod.finEquiv}\,Q).\operatorname{toEquiv},&
-\nu(y)&=e^{-1}(-e(y)),\\
 \nu(0)&=0,&\nu(\nu(y))&=y,\\
 \nu(y).\operatorname{val}
 &=\begin{cases}0,&y=0,\\Q-y.\operatorname{val},&y\ne0.\end{cases}
 \end{aligned}
 $$
 
-The zero branch is essential: zero reflects to zero, not to the integer $Q$ outside $\mathrm{Fin}\,Q$. On each column of this same $V$, the positive kernel equals the negative kernel at the reflected label. In the nonzero branch their phases differ by the integral frequency $k.\operatorname{val}$; at zero they agree directly. Applying the existing `phase_conj` and `phase_shift_int` identities gives exact equality of the full work vectors:
+The zero branch is essential: zero reflects to zero, not to the integer $Q$ outside $\mathrm{Fin}\,Q$. On each column of this same $V$, the positive kernel equals the negative kernel at the reflected label. In the nonzero branch their phases differ by the integral frequency $k.\operatorname{val}$; at zero they agree directly. Phase conjugation and integer-shift invariance therefore yield exact equality of the full work vectors:
 
 $$
 A_+(y)=A_-(\nu(y)).
@@ -436,7 +433,7 @@ $$
 
 This positive product law is also nonnegative and normalized. Both observed labels must be reflected before candidate computation. No such bound is asserted here for the raw, unreflected positive event $r\in L(y,z)$. The argument reflects actual observations and assumes no equivariance of a nearest-label selection rule.
 
-[@thm-qft-circuit-action] connects the same conclusion to the actual native positive circuit. For every `OracleModel` and its `Interpretation`, let $M_n$ be the `onBinaryLabels` matrix of `Source.circuit oracles n` under that interpretation. The cited statement identifies its action with $\operatorname{QFT}\,Q$ on every vector. Applying it to each column $k\mapsto V(k)(u)$ of the same actual controlled state gives
+[@thm-qft-circuit-action] connects the same conclusion to the actual native positive circuit. For every oracle model and interpretation, let $M_n$ be the binary-label matrix of the native positive-exponent circuit. The cited statement identifies its action with $\operatorname{QFT}\,Q$ on every vector. Applying it to each column $k\mapsto V(k)(u)$ of the same actual controlled state gives
 
 $$
 \sum_{k\in\mathrm{Fin}\,Q}(M_n)_{y,k}V(k)(u)
@@ -449,9 +446,9 @@ Summing squared moduli over all $u$ gives exactly the same $p_+$. Its normalizat
 
 The combined application establishes precisely that the full all-pairs list computed from two observations contains their common true order with probability at least $8/\pi^4$, under independent resets of the same actual modular-multiplication experiment. It gives no certified exact-order selector from the full candidate least-common-multiple list. It also does not certify that taking the least common multiple of every entry in that list equals the true order: other candidates can introduce extra factors. Guarantees for arbitrary correlated repetitions, efficient uniform-unit sampling, recursive prime factorization, bit or gate complexity, and hardware performance remain outside this application. The uniform-unit Good bound and simultaneous gcd extraction below concern another sampling law. Without an explicit common joint law, their probabilities cannot simply be multiplied by this quantum event probability.
 
-The candidate-membership and list-length results come from `ShorContinuedFractions`, `FiniteRationalConvergents`, and `FiniteRationalConvergentsLength` at the pinned source. The rational-list and length proofs are supplied by aicyberg; the modules retain the provenance and Apache 2.0 license of *Finite-register phase estimation and spectral Shor order finding* ([solanaqubits/leanbook, fixed revision](https://github.com/solanaqubits/leanbook/tree/9b742770a2a5dbcf30cf9abc44e711194e957a00)). Source audit [#30614](https://github.com/the-omega-institute/trureturing/issues/30614) still has three validated items and one unfinished item: the broader clock statement and independent ideal-sampling product law are not settled by this specialization to the modular bound. The separate earlier marginal-source audit [#30521](https://github.com/the-omega-institute/trureturing/issues/30521) still has three validated and fifty-nine unfinished items. These statuses describe coverage, not a refutation of the mathematical proofs above. The single-run list-membership bound above combines conditional membership, the actual mixture, and finite coprime counting. The two-run all-pairs list event instead uses a sufficient half-density bound for jointly primitive phase pairs under an explicit independent-reset premise. Below, a separate finite cyclic-family count yields the Good proportion for uniformly sampled units and both factor certificates on the same event. Independence remains a sampling premise; arbitrary correlated repetitions, certification of each individual return, classical bit complexity, full quantum gate complexity, and hardware performance retain the boundaries in [@rem-grover-qft-shor-literature].
+The formalized candidate-membership and logarithmic list-length proofs retain the upstream provenance and Apache 2.0 license of *Finite-register phase estimation and spectral Shor order finding* ([solanaqubits/leanbook, fixed revision](https://github.com/solanaqubits/leanbook/tree/9b742770a2a5dbcf30cf9abc44e711194e957a00)); broader clock statements and independent ideal-sampling product laws are not settled by this modular specialization. The single-run list-membership bound above combines conditional membership, the actual mixture, and finite coprime counting. The two-run all-pairs list event instead uses a sufficient half-density bound for jointly primitive phase pairs under an explicit independent-reset premise. Below, a separate finite cyclic-family count yields the Good proportion for uniformly sampled units and both factor certificates on the same event. Independence remains a sampling premise; arbitrary correlated repetitions, certification of each individual return, classical bit complexity, full quantum gate complexity, and hardware performance retain the boundaries in [@rem-grover-qft-shor-literature].
 
-**Application: choose the least passing exponent from the observed list.** The preceding application combines two denominator lists into a finite menu and bounds the probability that the true order belongs to it. We now add a definite selection rule: test each exponent by modular exponentiation, then take the least value that passes. Following the selector application in the `ShorContinuedFractions` source exposition, we derive the result here from existing list and multiplicative-order properties.
+**Application: choose the least passing exponent from the observed list.** The preceding application combines two denominator lists into a finite menu and bounds the probability that the true order belongs to it. We now add a definite selection rule: test each exponent by modular exponentiation, then take the least value that passes. We derive its contract directly from basic list and multiplicative-order properties.
 
 For arbitrary natural numbers $a,N$ and any finite list $L$ of natural numbers, write
 
@@ -463,40 +460,40 @@ select a N L =
 
 This composes existing functions. The filter keeps positive exponents that pass the modular-power test; `List.argmin id` returns their least natural value as `some m`, or `none` if the filtered list is empty. Its only inputs are $a,N,L$. There is no unknown true-order input $r$, latent phase, or flag saying whether this attempt is exact. The domain retains list order, duplicates, and empty lists. We do not first replace the list by a set or assume that every entry divides the order.
 
-**Connect the executable test to the actual multiplicative order.** To interpret the output in terms of order, fix any actual parameter record $c:\operatorname{QuantumShorOrderFindingCore.Parameters}$ and put
+**Connect the executable test to the actual multiplicative order.** To interpret the output in terms of order, fix any actual parameter record $c$ and put
 
 $$
 \begin{aligned}
 a&=c.\operatorname{base},&N&=c.\operatorname{modulus}\ge2,\\
 r&=c.\operatorname{period}
-=\operatorname{orderOf}(a:\operatorname{ZMod}N)>0.
+=\operatorname{orderOf}(a:\mathbb Z/N\mathbb Z)>0.
 \end{aligned}
 $$
 
-The record also supplies $\gcd(a,N)=1$ and a work width large enough for the modulus. Thus $r$ is the actual order for this same base and modulus. The following list argument is independent of counting width, resolution, and how $L$ was obtained. By `Nat.powMod_def`, the test computes the natural residue $a^d\bmod N$. Since $1<N$, the literal residue $1$ is its canonical representative. `ZMod.natCast_eq_natCast_iff'` and `Nat.cast_pow` therefore give
+The record also supplies $\gcd(a,N)=1$ and a work width large enough for the modulus. Thus $r$ is the actual order for this same base and modulus. The following list argument is independent of counting width, resolution, and how $L$ was obtained. Modular exponentiation computes the natural residue $a^d\bmod N$; since $1<N$, the literal residue $1$ is its canonical representative, so modular exponentiation matches powers in the residue ring:
 
 $$
-\operatorname{Nat.powMod}(a,d,N)=1
+\operatorname{powMod}(a,d,N)=1
 \quad\Longleftrightarrow\quad
-(a:\operatorname{ZMod}N)^d=1.
+(a:\mathbb Z/N\mathbb Z)^d=1.
 $$
 
-Call the filtered list $S$. If $\operatorname{select}(a,N,L)=\operatorname{some}(m)$, then `List.argmin_mem` puts $m$ in $S$, yielding
+Call the filtered list $S$. If $\operatorname{select}(a,N,L)=\operatorname{some}(m)$, membership of the minimum puts $m$ in $S$, yielding
 
 $$
 m\in L,\qquad m>0,\qquad
-\operatorname{Nat.powMod}(a,m,N)=1,\qquad r\mid m.
+\operatorname{powMod}(a,m,N)=1,\qquad r\mid m.
 $$
 
-The last clause follows from `orderOf_dvd_of_pow_eq_one`. Every $d\in L$ that is positive and passes the modular-power test belongs to $S$, so `List.le_of_mem_argmin` gives
+The last clause follows from order divisibility. Every $d\in L$ that is positive and passes the modular-power test belongs to $S$, so minimality of the chosen element gives
 
 $$
 \forall d\in L,\quad
-\bigl(d>0\ \land\ \operatorname{Nat.powMod}(a,d,N)=1\bigr)
+\bigl(d>0\ \land\ \operatorname{powMod}(a,d,N)=1\bigr)
 \ \Longrightarrow\ m\le d.
 $$
 
-This is **minimality among passing entries of the supplied list**. Every positive passing exponent is a positive multiple of $r$, hence $r\le m$; `orderOf_le_of_pow_eq_one` also gives that inequality directly. Nonpassing entries do not enter the comparison, and missing exponents are not searched. A return therefore certifies positivity, a passing test, list membership, minimality within the list, and $r\mid m$. It carries no flag certifying $m=r$ and performs no search for smaller positive exponents outside the list that give residue one.
+This is **minimality among passing entries of the supplied list**. Every positive passing exponent is a positive multiple of $r$, hence $r\le m$ directly. Nonpassing entries do not enter the comparison, and missing exponents are not searched. A return therefore certifies positivity, a passing test, list membership, minimality within the list, and $r\mid m$. It carries no flag certifying $m=r$ and performs no search for smaller positive exponents outside the list that give residue one.
 
 **The selector returns the true order if and only if the menu contains it.** For every actual $c$ above and every finite $L$, the exact correspondence is
 
@@ -507,7 +504,7 @@ $$
 
 For the forward direction, the returned $r$ belongs to the filtered list $S$ and therefore to the original list $L$.
 
-For the reverse direction, suppose $r\in L$. Since $r>0$ and $(a:\operatorname{ZMod}N)^r=1$, it passes the modular-power test and belongs to $S$. By `List.argmin_eq_none`, a return of `none` would require $S=[]$. Here $S$ is nonempty, so the return is `some m`. This $m$ is a positive passing exponent, which gives $r\le m$ by the order property. Meanwhile, $r$ itself is a passing entry in the list, so minimality gives $m\le r$. The two inequalities force $m=r$. They connect two minima: $r$ is the least positive exponent giving residue one, while $m$ is the least such exponent present in the menu. Membership of $r$ makes them coincide.
+For the reverse direction, suppose $r\in L$. Since $r>0$ and $(a:\mathbb Z/N\mathbb Z)^r=1$, it passes the modular-power test and belongs to $S$. A return of `none` occurs only when $S=[]$; here $S$ is nonempty, so the return is `some m`. This $m$ is a positive passing exponent, which gives $r\le m$ by the order property. Meanwhile, $r$ itself is a passing entry in the list, so minimality gives $m\le r$. The two inequalities force $m=r$. They connect two minima: $r$ is the least positive exponent giving residue one, while $m$ is the least such exponent present in the menu. Membership of $r$ makes them coincide.
 
 The failure return has a complete equivalence as well:
 
@@ -515,23 +512,12 @@ $$
 \operatorname{select}(a,N,L)=\operatorname{none}
 \quad\Longleftrightarrow\quad
 \forall d\in L,\ \neg\bigl(d>0\ \land\
-\operatorname{Nat.powMod}(a,d,N)=1\bigr).
+\operatorname{powMod}(a,d,N)=1\bigr).
 $$
 
-Indeed, `argmin` returns `none` exactly when $S$ is empty, and the filter is empty exactly when the original list has no positive passing entry. Thus `none` reports failure of this menu; the actual parameter record still has a true order. An empty list returns `none`, zero exponents fail the positivity condition, and repeated passing entries remain repeated entries. On ties, `argmin` retains the first occurrence. Its score here is `id` on natural numbers, so tied scores are the same exponent and do not affect the contract. The case $r=1$ is included.
+Indeed, `argmin` returns `none` exactly when $S$ is empty, and the filter is empty exactly when the original list has no positive passing entry. Thus `none` reports failure of this menu; the actual parameter record still has a true order. An empty list returns `none`, zero exponents fail the positivity condition, and repeated passing entries remain repeated entries. On ties, `argmin` retains the first occurrence. Its score here is the identity on natural numbers, so tied scores are the same exponent and do not affect the contract. The case $r=1$ is included.
 
-**Rewrite membership probability as exact-output probability, one summand at a time.** Return to the same actual $c$ and counting width $n$ as in the preceding application, retaining $Q=2^n$ and $N^2\le Q$. Both runs still use the same $c.\operatorname{modularOperator}$, the same $c.\operatorname{input}=|1\rangle$, and the same full work carrier, including padded coordinates. To make the selector's input explicit, recall the list definitions:
-
-$$
-\begin{aligned}
-D(y)&=\operatorname{map}\bigl(\operatorname{den},
-\operatorname{candidates}(y.\operatorname{val},Q,N)\bigr),\\
-L(y,z)&=\operatorname{flatMap}\!\left(D(y),
- d\mapsto\operatorname{map}\bigl(e\mapsto\operatorname{lcm}(d,e),D(z)\bigr)\right).
-\end{aligned}
-$$
-
-The latter is `(D y).flatMap (fun d => (D z).map (Nat.lcm d))`, retaining all pairs and duplicates. Define the exact-output event by
+**Rewrite membership probability as exact-output probability, one summand at a time.** Return to the same actual $c$, counting width $n$ ($Q=2^n\ge N^2$), full work carrier, and denominator and all-pairs lists $D(y)$ and $L(y,z)$ defined above (retaining all pairs and duplicates). Define the exact-output event by
 
 $$
 X_2(y,z)\ \Longleftrightarrow\
@@ -559,46 +545,22 @@ $$
 
 The bound still comes from the actual phase mixture, the mass of the whole event within each jointly primitive component, and $2H_r\ge r^2$. No additional experiment independently sampling latent phases is assumed, and no injective choice of nearest-label witnesses is needed. An observed pair has a single exact-output indicator, however many occurrences of $r$ or successful denominator pairs its menu contains. Resolution, target padding, and actual input are the same, and $r\mid Q$ is still unnecessary. One or two zero observed labels are included.
 
-**Native positive Fourier circuit: reflect both observations before selection.** Use the same
-
-$$
-V=\operatorname{runControlled}\,c.\operatorname{modularOperator}\,n\,c.\operatorname{input}
-$$
-
-as above, together with $A_+(y)(u)=\operatorname{QFT}\,Q\,(k\mapsto V(k)(u))\,y$ and $p_+(y)=\operatorname{normSquared}(A_+(y))$. Reflection remains the negation involution $\nu$ transported through $\operatorname{ZMod.finEquiv}\,Q$, including $\nu(0)=0$ and $\nu(\nu(y))=y$. The full work-vector identity on this same controlled state gives
-
-$$
-A_+(y)=A_-(\nu(y)),\qquad p_+(y)=p_-(\nu(y)).
-$$
-
-The appropriate event is therefore
+**Native positive Fourier circuit: reflect both observations before selection.** Reusing the work-vector reflection $A_+(y)=A_-(\nu(y))$, marginal identity $p_+(y)=p_-(\nu(y))$, and native-circuit matrix equivalence [@thm-qft-circuit-action] proved above on the same controlled state $V$ (so the native positive circuit induces the same $p_+$), define the reflected exact-selection event under two independent positive-Fourier resets by
 
 $$
 X_{2,+}(y,z)\ \Longleftrightarrow\
 \operatorname{select}\bigl(a,N,L(\nu(y),\nu(z))\bigr)=\operatorname{some}(r).
 $$
 
-Reflect both labels first; a zero label still maps to zero. The two positive-Fourier experiments explicitly use the independent-reset law $p_+(y)p_+(z)$. Reindexing the finite sum by the involution $(y,z)\mapsto(\nu(y),\nu(z))$ gives
+Specializing the pair-predicate involutive reindexing identity established above to $F=X_2$ immediately gives
 
 $$
-\begin{aligned}
 \Pr_+^{(2)}(X_{2,+})
-&=\sum_{y,z\in\mathrm{Fin}\,Q}
-\mathbf1_{X_2(\nu(y),\nu(z))}p_+(y)p_+(z)\\
-&=\sum_{y,z\in\mathrm{Fin}\,Q}
-\mathbf1_{X_2(y,z)}p_-(y)p_-(z)\\
-&=\Pr_-^{(2)}(X_2)\ge\frac8{\pi^4}.
-\end{aligned}
+=\sum_{y,z\in\mathrm{Fin}\,Q}\mathbf1_{X_2(\nu(y),\nu(z))}p_+(y)p_+(z)
+=\Pr_-^{(2)}(X_2)\ge\frac8{\pi^4}.
 $$
 
-For every `OracleModel` and its `Interpretation`, [@thm-qft-circuit-action] identifies the action of the native positive circuit's `onBinaryLabels` matrix $M_n$ with $\operatorname{QFT}\,Q$ on the same column $k\mapsto V(k)(u)$. Thus, coordinate by coordinate,
-
-$$
-\sum_{k\in\mathrm{Fin}\,Q}(M_n)_{y,k}V(k)(u)
-=A_+(y)(u)=A_-(\nu(y))(u).
-$$
-
-Summing squared moduli over the full carrier gives the same $p_+$, so the reflected selection event applies to this same native circuit. The probability equality relies on involutive reindexing of both coordinates. It supplies no such bound for the unreflected positive-label menu $L(y,z)$. An unreset target, dependent repetitions, or an unspecified correlated state also cannot use this product law.
+This applies to the same native positive circuit, without asserting any bound for the unreflected positive-label menu $L(y,z)$; unreset targets, dependent repetitions, and unspecified correlated states remain excluded from the product law.
 
 **Minimization cannot supply an order missing from the menu.** Consider a finite deterministic calculation with
 
@@ -653,12 +615,12 @@ The former yields gcds $\gcd(63,21)=21$ and $\gcd(65,21)=1$; the latter yields $
 
 **Probability guarantee and certificates for individual returns.** Under the stated actual input, resolution, and independent-reset law, the probability that the returned value equals the true order is at least $8/\pi^4$. This is a bounded-error guarantee for exact output. A return `some m` carries no flag identifying whether this attempt was exact: it may be a larger positive multiple. A return `none` means only that no positive menu entry passed. This is not a Las Vegas procedure that certifies every returned order and recognizes every unsuccessful attempt. Repeating these returns alone supplies no exactness certificate; this application makes no probability-amplification claim.
 
-Exactness can be tested with additional resources. The existing `orderOf_eq_of_pow_and_pow_div_prime` says that a positive passing exponent $m$ is the order if every prime divisor $p\mid m$ satisfies
+Exactness can be tested with additional resources. The standard prime-divisor order criterion says that a positive passing exponent $m$ is the order if every prime divisor $p\mid m$ satisfies
 
 $$
-(a:\operatorname{ZMod}N)^{m/p}\ne1
+(a:\mathbb Z/N\mathbb Z)^{m/p}\ne1
 \quad\Longleftrightarrow\quad
-\operatorname{Nat.powMod}(a,m/p,N)\ne1
+\operatorname{powMod}(a,m/p,N)\ne1
 $$
 
 The mechanism is direct. Since $r\mid m$, write $m=rk$. If $k>1$, choose a prime divisor $p\mid k$. Then $r\mid m/p$, so this prime-division test must give residue $1$, a contradiction. Thus $k=1$. To use these tests as a finite certificate, a **complete verified prime factorization of $m$** is needed to cover all its distinct prime divisors; testing a few primes is insufficient. For $m=1$, the prime tests are empty, and positive passing already forces order $1$. Obtaining a complete factorization and verifying supplied factors are separate tasks. The selector does not supply the factors, and no efficient method for obtaining them is asserted here.

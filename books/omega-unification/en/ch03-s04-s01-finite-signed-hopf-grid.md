@@ -58,6 +58,153 @@ An integer quaternion gives a rational Hopf direction and cannot reach these dia
 
 For a finite calibration, $(0,8,3,-3)$ has $N=82$ and direction $(23,24,-24)/41$. Its least squared singular value is $529/3362$. An exact check of all $40{,}536$ nonzero labelled $D_4$ preparations with $N\le128$ finds no larger value. For $p=529/3362$ the test compares $\operatorname{tr}(B^{\mathsf T}B)-2p$ and $\det(B^{\mathsf T}B-pI)$ by rational arithmetic. Both would be strictly positive if both eigenvalues exceeded $p$. There are $96$ attainments, with least squared norm $82$.
 
+### Sharp denominator loss in Hopf phase inversion {#ou-hopf-conditioning-denominator-gap}
+
+`ARGUED` Use the memory-variance map of a fixed Hopf fiber and let $\lambda(x)$ be its smaller squared singular value. Write $\Delta(x)=1/6-\lambda(x)$ and $x=a/D$ for a rational unit direction with least positive denominator $D$. Then $\Delta(x)\ge1/(9D)$. The sharp lower-envelope constant for $D\Delta(x)$ as $D\to\infty$ is $2/(3\sqrt3)$. For integral quaternion rays in $D_4$ of squared norm $N$, one has $\Delta\ge2/(9N)$ and the sharp corresponding constant for $N\Delta$ is $4/(3\sqrt3)$. [Hopf memory-variance matrix and Pell preparations](#ou-finite-signed-hopf-memory-variance)
+
+Put $r_i=x_i^2$. The trace and determinant of the two-by-two Gram matrix are $(1+\sum_i r_i^2)/4$ and $3r_1 r_2 r_3/4$. If $r_i$ is minimal, evaluate the Rayleigh quotient on a unit vector perpendicular to row $i$ of the memory matrix. Its squared length there is $2 r_i r_j r_k/(1-r_i)^2\le r_i/2$, using $4r_jr_k\le(r_j+r_k)^2$. Hence $\lambda\le\min_i r_i/2$. With $m=\min_i|a_i|$, the three absolute integers cannot all coincide, since $D^2=3m^2$ has no positive integer solution. Thus $D^2\ge3m^2+2m+1$. If $m\ge D/3$, the Rayleigh bound gives $\Delta\ge(2m+1)/(6D^2)\ge1/(9D)$. If $m<D/3$, it gives $\Delta>1/9$.
+
+Along any sequence with $D\to\infty$ and $D\Delta$ bounded, that same Rayleigh bound gives $r_i=1/3+O(D^{-1})$. Put $u_i=r_i-1/3$, $S=\sum_i u_i^2$, and $P=u_1u_2u_3$. The exact Gram discriminant gives
+$$
+\Delta=\frac12\sqrt{2S/3-3P+S^2/16}-\frac{S}{8}.
+$$
+The absolute integer coordinates are $D/\sqrt3+O(1)$. Factoring their squared differences yields
+$$
+D^2 S=\frac49\sum_{i<j}(|a_i|-|a_j|)^2+o(1).
+$$
+Since the sum of integer squares is at least two, $\liminf D\Delta\ge2/(3\sqrt3)$. This sequence argument also gives a uniform bound with an arbitrarily small loss for all sufficiently large denominators.
+
+The Pell preparations $(0,A,B,-B)$ above have $N=A^2+2B^2=2D$ and reduced direction $(m,m+1,-m-1)/D$. Their smaller squared singular value is $m^2/(2D^2)$, so $D\Delta=(2m+1)/(3D)\to2/(3\sqrt3)$. For any integral $D_4$ quaternion the squared norm and all three Hopf numerators are even. The reduced denominator therefore satisfies $D\le N/2$. This gives the stated bound in $N$ and the lower-envelope constant by the same sequence argument, using the positive denominator bound on subsequences where $D$ stays bounded. The Pell preparations attain the constant with $N=2D$. The relative excess of the linear variance inversion gain over the real ideal is $3\Delta+O(\Delta^2)$.
+
+#### The directions near the sharp lower envelope
+
+Fix any $\tau$ strictly between $2/(3\sqrt3)$ and $2/3$. For all sufficiently large $D$, the directions with $D\Delta<\tau$ are exactly those whose sorted absolute numerators are $(m,m,m+1)$ or $(m,m+1,m+1)$. Indeed, for an ordered triple of distinct magnitudes or with a gap of at least two, the sum of squared pair differences is at least six. The same bounded-loss expansion then gives $\liminf D\Delta\ge2/3$. Either adjacent pattern gives the sum two and hence approaches the smaller constant.
+
+The denominators of these patterns are completely described by $u+D\sqrt3=(1+\sqrt3)(2+\sqrt3)^k$. Here $u=3m+1$ for $(m,m,m+1)$ and $u=3m+2$ for $(m,m+1,m+1)$. Both follow from $u^2-3D^2=-2$. For $D\ge2$, multiplication by $2-\sqrt3$ preserves the equation and gives a positive solution with smaller $D$, since $3D/2<u<2D$ and $u>D$. The terminal pair is $(u,D)=(1,1)$. The residue of $u$ modulo three alternates, so both patterns occur infinitely often, and the consecutive coordinates ensure the stated denominator is reduced.
+
+Both branches have a realization with $N=2D$. Start from $u+B\sqrt3=(1+\sqrt3)(2+\sqrt3)^k$. Setting $A=u+B$ gives the previously used ray, while $A=u-B$ gives $(A^2-2B^2,2AB,-2AB)=(-2AB-2,2AB,-2AB)$. In both cases $A$ is even. For these two realizations, the resulting Pell pair for the reduced direction is obtained by multiplying $(u+B\sqrt3)^2/2$ by $1+\sqrt3$ and by $-1+\sqrt3$, respectively. The exponents of $2+\sqrt3$ are therefore $2k+1$ and $2k$. Thus every sufficiently well-conditioned rational direction in the classification occurs on one of these $D_4$ ray families, up to signs and permutations of its direction coordinates.
+
+#### Common-frame transport of the Pell directions
+
+Let $\mathcal P$ be the rational unit directions with sorted absolute reduced numerators $(m,m,m+1)$ or $(m,m+1,m+1)$. A rotation $R\in SO(3)$ carries infinitely many points of $\mathcal P$ into $\mathcal P$ exactly when it is a signed coordinate permutation. For the forward implication take a subsequence with fixed source and target equality planes $x_i=\pm x_j$. The denominator on each side tends to infinity, so each sequence converges to an oriented body diagonal after a further subsequence. The two planes must map to each other because they share infinitely many transported points. Choose an orientation-preserving signed permutation that takes the source plane and its diagonal to the target plane and diagonal. After removing this permutation, the original rotation fixes the source diagonal and preserves its plane. The remaining rotation is the identity or the half turn about that diagonal.
+
+In the coordinates with positive diagonal and the unequal entry first, the half turn has matrix $2\boldsymbol 1\boldsymbol 1^{\mathsf T}/3-I$. It sends the two adjacent patterns to
+$$
+\frac{(3m+4,3m+1,3m+1)}{3D},\qquad
+\frac{(3m-1,3m+2,3m+2)}{3D},
+$$
+respectively for the original unequal entry $m$ or $m+1$. The new common denominator is reduced because the two numerators differ by three and are both prime to three. For $m\ge1$ the absolute numerator spread is three. Thus the half turn cannot carry an unbounded sequence into $\mathcal P$. Signed permutations preserve both the denominator and loss, giving the reverse implication. If no equality plane maps to another, the intersection test already gives at most 72 candidate oriented directions, since each pair of the six planes meets in one line.
+
+The fixed shorter rational waist example gives a stronger exclusion. Its two based return rays are $[1]$ and $[1960-369i+216j-108k]$. Let $M$ be the integer numerator matrix for the latter conjugation. For each source and target plane normal $n,n'\in\{e_i\pm e_j:i<j\}$, form the cross product $n\times M^{\mathsf T}n'$. In all 36 cases this is nonzero and has nonsquare squared norm. A line generated by a nonzero integer vector contains a rational unit direction exactly when its squared norm is an integer square. Thus no rational unit direction has a repeated absolute coordinate both before and after that relative return. [Fixed matched waist paths and their returns](appendix-a-waist-rational-closure.md#ou-waist-rational-equal-length-closure)
+
+#### Exclusion along the shrinking waist family
+
+Use the rational matched-length waist family parameterized by $v>0$ in the common frame of its registered returns. For all sufficiently small $v$, its relative rotation carries no point of $\mathcal P$ into $\mathcal P$. The rotation angle $\phi(v)>0$ tends to zero and its axis is the starting normal $A=a(1,-dt,d)$ up to sign, where $d,t>0$ tend to zero. The third component of $A$ is nonzero, and $|A_2|/|A_3|=t<1$. [Rational matched routes at arbitrarily small lengths](appendix-a-waist-rational-closure.md#ou-waist-rational-matched-small)
+
+Suppose a sequence $v\to0$ gives $x,R_vx\in\mathcal P$. If one of their denominators stays bounded on a subsequence, fix that direction and use the fact that the only accumulation points of $\mathcal P$ are the eight body diagonals. The other direction must eventually equal it. The fixed rational direction would then lie on $A(v)$ for infinitely many $v$, and the axis limit forces it to be $\pm e_1$. That is incompatible with the nonzero third component. Hence both denominators tend to infinity, and the source and image approach the same diagonal.
+
+Change coordinate signs so that the common diagonal is $\boldsymbol 1/\sqrt3$. Write $w_i=e_i-\boldsymbol 1/3$. The orthogonal projections of the source and image onto the diagonal's perpendicular plane are exactly $\eta w_i/D$ and $\eta' w_j/E$, where $D,E$ are their reduced denominators, and the sign records whether the unequal numerator is the larger or smaller one. Fix $i,j,\eta,\eta'$ on a subsequence. By the rotation formula, the projected displacement divided by $\phi$ tends to a nonzero multiple of $(0,-1,1)=w_3-w_2$, since the rotation axis tends to the first coordinate axis. It follows that $i\ne j$. In the basis $(w_2,w_3)$ the two limiting coefficient magnitudes are equal. In either of the bases $(w_1,w_2)$ and $(w_1,w_3)$ their ratio or its reciprocal is two, by $w_1+w_2+w_3=0$.
+
+Consequently $D/E$ is bounded above and away from zero, and its limit is among $1,2,1/2$. For the Pell sequence of denominators, any finite positive limiting ratio is an integral power of $2+\sqrt3$. This follows by taking a subsequence on which the bounded difference of the Pell exponents is constant. The only remaining case uses the unequal coordinates $2,3$ and has $D=E$ on that subsequence. The common denominator determines the adjacent pattern, so the source and image differ exactly by interchanging coordinates $2,3$ after their signs have been aligned with the diagonal. Preservation of the axis dot product forces $|A_2|=|A_3|$, contradicting the formula for $A$. This proves the exclusion for the shrinking family. By the sharp-envelope classification it also excludes simultaneous conditioning below any fixed threshold between $2/(3\sqrt3)$ and $2/3$ when both denominators are sufficiently large.
+
+#### Sharp angular margin for the shrinking family
+
+In this family let $\ell$ be the common arclength. The stated parameters give $d\asymp v$, $t\asymp v$, $\ell\asymp v$, and $\phi\sim16v^2$. There is a uniform constant $c>0$ such that for sufficiently small rational $v>0$,
+$$
+\|R_v x-y\|\ge c\ell^3\qquad(x,y\in\mathcal P).
+$$
+Suppose instead there were a sequence with residual $o(v^3)$. It is also $o(\phi)$, so the projected displacement argument still applies, with the same nonzero limiting coefficients. If one denominator stays bounded, discreteness away from the diagonals again gives $x=y$ fixed. For $x\ne\pm e_1$ its rotation chord is of order $\phi$. At $x=\pm e_1$ the chord has magnitude $2\sin(\phi/2)\sqrt{1-A_1^2}\asymp v^3$. For unbounded denominators the only remaining case again has $D=E$ and a swap in coordinates $2,3$. The coefficient limits give $D^{-1}\asymp\phi$. Since $R_v$ fixes its axis, the component of the residual along that axis has magnitude
+$$
+|A\cdot(R_vx-y)|=|A\cdot(x-y)|\ge \frac{||A_3|-|A_2||}{D}
+\asymp v\phi .
+$$
+Both cases contradict the assumed residual.
+
+The cubic order also occurs with arbitrarily large denominators on both arms. Take any growing Pell denominators $D$ and choose two positive adjacent-pattern directions that differ by swapping coordinates $2,3$, with the unequal coordinate in one of those slots. They have the same first coordinate. Choose their order so the rotation about the first axis in the required sense takes the first to the second. Its small angle $\theta_D$ satisfies $2\sqrt{1-x_1^2}\sin(\theta_D/2)=\sqrt2/D$, hence $\theta_D\sim\sqrt3/D$. By continuity and the quadratic asymptotic for $\phi$, choose a positive real parameter of order $D^{-1/2}$ with $\phi=\theta_D$, and choose a rational parameter close enough that $|\phi-\theta_D|=O(D^{-3/2})$. The actual axis differs from the signed first axis by $O(D^{-1/2})$. The rotation formula then gives residual $O(D^{-3/2})=O(\ell^3)$. Together the bounds give the cubic separation scale in the common frame, even when both probe denominators grow.
+
+The sharp normalized lower-envelope constant is $32\sqrt2$ for residual divided by $v^3$. To check it, consider any shrinking sequence with residual $O(v^3)$. The bounded-denominator case has $x=y=\pm e_1$ and residual asymptotic to $64v^3$, because $A_3/v\to4$ and $\phi/v^2\to16$. In the unbounded case, the limiting tangent coefficients of $w_3-w_2$ give $D\phi\to\sqrt3$. Thus the residual's absolute axis component is asymptotic to $64v^3/\sqrt3$. Let $d_0$ be the shared limiting unit diagonal and $z=R_vx-y$. Since $y\cdot z=-\|z\|^2/2$ and $y-d_0=O(v^2)$, the residual component along $d_0$ is $o(v^3)$. The axis projection onto $d_0^\perp$ has length tending to $\sqrt{2/3}$. Dividing the axis component by that length gives the lower constant $32\sqrt2$.
+
+For equality in the limit, use the positive-coordinate swapped directions and tune $\phi(v)=\theta_D+32v^3+o(v^3)$ instead of $\phi(v)=\theta_D$. This is possible with rational parameters because $\phi(v)-32v^3\sim16v^2$ is continuous and rational parameters are dense. As $A=e_1+4v e_3+o(v)$, expanding the rotation formula at $v=0$ gives the residual divided by $v^3$, up to an overall sign, as
+$$
+32(e_1\times d_0)+64(e_3\times d_0)+o(1).
+$$
+For $d_0=\boldsymbol 1/\sqrt3$ this vector tends to $32(-2,1,1)/\sqrt3$, of norm $32\sqrt2$. As $\ell/v\to12r_0$, the same lower-envelope constant in units of common arclength is $\sqrt2/(54r_0^3)$.
+
+#### The Pell angles governing the residual at each short length
+
+Restrict both probe denominators to be at least two, and let $G(v)$ be the infimum of $\|R_vx-y\|$ on those probes in $\mathcal P$. For each Pell denominator $D\ge2$, write $\theta_D$ for the positive first-axis angle between the two positive-coordinate probes that swap the unequal coordinate between slots $2$ and $3$. Then uniformly for small $v$,
+$$
+G(v)\asymp v^3 + \inf_{D\ge2}|\phi(v)-\theta_D|,
+$$
+where the infimum is over Pell denominators. For the upper bound, use the swapped probes at any such $D$, with their order chosen for the signed axis. Replacing the actual axis by the first axis costs $O(v^3)$ in operator norm and changing its angle costs at most the angle difference.
+
+For the lower bound, the angle infimum is at most $\phi(v)$ since $\theta_D$ tends to zero. Any sequence with residual of smaller order than the right side would thus have residual $o(\phi)$. A bounded denominator would force the two probes to be the same fixed rational direction. Since denominator one is excluded, its chord is of order $\phi$. With unbounded denominators the projected displacement argument forces the same-denominator swap. The sense of that first-axis swap agrees with the actual rotation for sufficiently small $v$, since the opposite sense would leave a residual of order $\phi$. Comparing both rotations about the first axis then gives $|\phi-\theta_D|=O(\|R_vx-y\|+v^3)$, using the circle radius tending to $\sqrt{2/3}$. The previous cubic lower bound absorbs $v^3$, proving the claimed uniform estimate.
+
+The centers $v_D$ of the cubic-accuracy intervals solve $\phi(v_D)=\theta_D$ with $v_D\sim\sqrt{\sqrt3/(16D)}$. Since $\phi'(v)\sim32v$, those intervals have width of order $v_D^2$ for a fixed positive angular tolerance multiple of $v^3$. The ratio of successive centers tends to $(2+\sqrt3)^{-1/2}$. At short lengths separated from all these angles by a fixed positive multiple of $v^2$, the best error for the nondegenerate Pell probes is of order $\ell^2$.
+
+#### Recovering the relative return from the reset clock
+
+On this waist family let $C$ be the one-turn reset clock minus the two-turn reset clock at unit gain. A common closing leg cancels from $C$. In the registered formulas write $c=\cos\beta$ and $\delta=1-c^2$. The one-turn overlap product is $a^2(c-\delta)$ and the two-turn product is $a^2c$, so
+$$
+C=-\log(1-\delta/c),\qquad \rho=1-e^{-C},\qquad c=\frac{\sqrt{4+\rho^2}-\rho}{2}.
+$$
+The last formula is the positive solution of $c^2+\rho c=1$. Given $c$, recover the two-turn mounting from the same branch by putting $h_0=1-c$ and
+$$
+x_0=\frac{2-h_0}{1+\sqrt{1+2h_0-h_0^2}},\qquad
+t=\sqrt{\frac{1-x_0}{1+x_0}},\qquad d=\sqrt{\frac{1-c^2}{1+t^2}}.
+$$
+These are the original positive parameters and give $A=(1,-dt,d)/\sqrt{1+\delta}$. The registered orientation and $phi=2\arctan(J/[(1+a)(1+b)])$ then specify the relative rotation in the common frame. The inversion assumes the fixed one-parameter family and its mounting. [Waist family and clock products](appendix-a-waist-rational-closure.md#ou-waist-rational-matched-small)
+
+At short length the exact formulas give $C=\delta+\delta^2+O(\delta^3)$ and $\phi=\delta+O(\delta^3)$. For the second expansion use $a=(1+\delta)^{-1/2}$, $b=a(c-\delta)$ and $J=a^2\delta(1+c)$. Both the ratio defining the clock and the half-angle tangent are regular at zero. It follows that $C-\phi=C^2+O(C^3)$. The cubic margin has lower-envelope constant $1/\sqrt2$ in units of $C^{3/2}$ since $C\sim16v^2$. Also, the best chord with both denominators at least two has order $C^{3/2}+\inf_D|C-\theta_D|$. Indeed replacing $\phi$ by $C$ changes the angular distance to the Pell set by at most $O(C^2)$, which is smaller than the cubic term. The exact clock centers are $C_D=C(v_D)=\theta_D+\theta_D^2+O(\theta_D^3)$.
+
+#### Sampling the cubic window with the signed Poisson clock
+
+Supply the same-mark coherent phases of the two reset clocks and a programmable reference lag. Use the symmetric full spectral law of width $1/2$ with the frozen RH input. The dark probability of one comparison with lag $u$ is $p(u)=(1-F(u))/2$, where $F$ is the signed characteristic function. To resolve the window of a known center $q=C_D$ consider actual lags $C$ in $|C-q|\le Mq^{3/2}$, where $M$ is fixed. Let $h=q^{3/2}$ and distinguish $|C-q|\le\alpha h$ from $\beta h\le|C-q|\le Mh$ for fixed $0\le\alpha<\beta\le M$. [Poisson delay cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) · [Same-mark phase comparison and retained-band estimates](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+Fresh independent dark samples at the uncompensated lag $C$ require order $q^{-2}/\log(1/q)$ trials. In this interval the probability is of order $q\log(1/q)$ and its slope is of order $\log(1/q)$. The separation of the probability bands is of order $h\log(1/q)$. An empirical frequency at this resolution has bounded error probability after order $q\log(1/q)/(h\log(1/q))^2$ trials by its Bernoulli variance. A pair on the same side of the center has one-trial relative entropy at most a constant times the squared probability difference divided by $q\log(1/q)$, giving the matching order. These costs concern a fixed direct dark port with a fresh mark on each trial.
+
+With an ideal full-band net comparison the known lag $-q$ gives $p(C-q)$. For small residual $u$, $p(u)\sim |u|\log(1/|u|)/(8Z)$. Its two probability bands are separated by order $h\log(1/h)$, and both have this order as an upper bound. The required number of fresh independent comparisons is therefore of order $1/(h\log(1/h))$, with the matching fixed-port lower bound from the pair $C=q$ and $C=q+\beta h$.
+
+The same faster order is attainable using a chart-capped band without exposing either clock to the full spectrum. Retain $|\Gamma|\le T$ with $T=\Lambda/q$ and $\Lambda>0$ sufficiently small for each uncompensated arm and the compensating lag. Each use of the relative comparison has bounded segment cost. At a residual of order $h$, a fresh mark at each use gives quadratic dark probability of order $h^2 T\log T$. Instead reuse each mark for $m\asymp1/(Th)$ coherent comparisons on one balanced qubit, and then reset. Take the constant in $m$ small enough that $mTMh$ remains small. The two block probabilities then differ by order $m^2h^2T\log T$. This follows from the truncated second moment and the monotonic first interval of $\sin^2$, comparing the residual thresholds $\alpha h$ and $\beta h$. Their variances are at most of that order. A count test costs order $1/(m^2h^2T\log T)$ blocks and order $1/(h\log T)$ elementary comparisons. When all access to the hidden mark is through this phase query, the block hybrid bound for the pair $0,\beta h$ gives the matching cost, even with adaptive quantum memory. With a block cap $B$, the cost is order $\max\{1/(h\log T),1/(BT h^2\log T)\}$. In particular $m$ of order $q^{-1/2}$ attains the full-band rate. In units of $\ell$, the independent uncompensated port costs order $\ell^{-4}/\log(1/\ell)$ and the coherent compensated comparison costs order $\ell^{-3}/\log(1/\ell)$. The two rates use their specified reset and coherence contracts.
+
+The programmed angle $\theta_D$ can replace the exact clock center $q$ at this resolution, since $q-\theta_D=O(q^2)=o(h)$. More generally a deterministic lag error bounded by $\epsilon h$ keeps the same sample orders when $2\epsilon<\beta-\alpha$. The conditional comparison then uses the widened near threshold and the reduced far threshold, which still have a fixed positive gap.
+
+#### Reset references from the Pell preparations
+
+Fix $u+B\sqrt3=(1+\sqrt3)(2+\sqrt3)^k$ and use the two minimal-norm representatives $P_\sigma=(0,u+\sigma B,B,-B)$ for $\sigma=\pm1$. Their squared norms are $2D$, where $D$ is the reduced denominator in the corresponding adjacent family. Let $g_0(q)=jq\bar i$ and $g_\sigma(q)=jq\bar h_\sigma$, where
+$$
+h_+=( -1+i-j+k)/2,\qquad h_-=(-1+i+j-k)/2.
+$$
+Both endpoints can be prepared by two acute literal bilateral letters for sufficiently large $D$. Define $X_\sigma=2B(u+\sigma B)$. Their raw overlaps with the seed are exactly $X_\sigma$ and $X_\sigma-\sigma$. For example, as polynomials in $w=u/B$, the overlaps divided by $B^2$ are $2w+2\sigma$ and $2w+2\sigma+\sigma(w^2-3)/2$. The Pell equation therefore gives the unit difference. For sufficiently large $D$ the normalized overlaps lie in $(0,1)$.
+
+If the geometric interface supplies a direct round segment from the seed to each prepared endpoint and its reverse, the two outward-and-return clocks have absolute difference
+$$
+C_{\rm ref}=2\left|\log\frac{X_\sigma}{X_\sigma-\sigma}\right|
+          =\frac{\sqrt3}{D}+O(D^{-2}).
+$$
+For the expansion use $D/B^2=3+\sigma\sqrt3+O(B^{-2})$ and $X_\sigma/B^2=2(\sqrt3+\sigma)+O(B^{-2})$. The endpoints are reset to the seed on both routes. Thus the reference agrees with the target clock center to $O(D^{-2})$, inside the cubic tolerance. A calibrated small net exposure can use this explicit value on the same retained mark. The clock in this construction uses the direct segment between the prepared points.
+
+The literal per-letter reset clocks on this same seed orbit obey a different constraint. With equal-dimensional real representatives, any $g$ in the bilateral group that fixes the limiting direction $(0,\sqrt3+\sigma,1,-1)$ fixes separately its rational part and its $\sqrt3$ coefficient. Thus it fixes the whole branch pointwise. By finiteness of the group, the nontrivial acute single-step clocks have a uniform positive lower bound along the branch.
+
+There is also an obstruction to using the difference of two sums with a bounded number of literal positive-clock letters, at unit gain on the same shell. Put $\lambda=2+\sqrt3$, $p=4+\sqrt3$, and write $\bar p=4-\sqrt3$. The exact letter check gives the positive limiting raw overlaps after division by $B^2$
+$$
+\begin{array}{c|l}
++ & 1,\ \lambda,\ p,\ \lambda\bar p,\ \sqrt3\lambda,\ 4+3\sqrt3\,\\
+- & 1,\ \lambda^{-1},\ \bar p,\ \lambda^{-1}p,\ \sqrt3,\ -1+2\sqrt3 .
+\end{array}
+$$
+There are no zero limiting overlaps. The same palettes apply at every reached point because conjugation by bilateral Hurwitz units preserves the literal alphabet. At a fixed limiting value the overlap polynomial can vary only by its coefficient of $w^2-3$. This coefficient varies only in the respective levels $\sqrt3\lambda$ and $\sqrt3$, by multiples of $1/2$.
+
+Suppose two literal sums have a difference tending to zero. After taking a fixed-word subsequence, the products of their normalized limiting overlaps agree. The norm in $\mathbb Q(\sqrt3)$ of the common normalization $6+2\sigma\sqrt3$ is 24. All positive numerators in the table have odd norms, so the valuation at two forces equal word lengths. The valuations at three and eleven force equal counts of the $\sqrt3$ level and the last entry. The two norm-13 factors have equal respective counts as well. Cancel common factors and reduce at the two roots $\pm4$ of three modulo 13 to distinguish $p$ from $\bar p$. All other uncanceled factors are nonzero at those roots. The remaining unit equation forces equal counts of $\lambda^{\sigma}$, and then equal counts of one. Within each common limiting level all first-order clock differences vanish except for the two levels with variable $w^2-3$ coefficients. Thus the leading coefficient of the lag difference multiplied by $D$ is an integer multiple of $(1+\sqrt3)/\lambda$ in the plus branch and of $\sqrt3-1$ in the minus branch. Each has norm $-2$, so none of its integer multiples equals $\pm\sqrt3$. These literal-clock sums therefore miss the target center by order $D^{-1}$ whenever tuned to vanish and compared at unit gain and the same shell.
+
+The same obstruction holds if each word has at most $\epsilon\log D$ letters, for a fixed sufficiently small $\epsilon>0$. Each limiting normalized overlap is $a/(6+2\sigma\sqrt3)$ with $a$ in the table. For two different limiting products with at most $n$ factors each, clear denominators to obtain positive $U,V\in\mathbb Z[\sqrt3]$. Their values in both embeddings have absolute value at most $10^{2n}$. A nonzero difference has nonzero integer field norm, so $|U-V|\ge 1/(2\cdot10^{2n})$ and $|\log U-\log V|\ge 1/(2\cdot10^{4n})$. The actual total lag difference differs from its limit by $O(n/D)$, uniformly in the chosen words. If the actual difference is $O(D^{-1})$ and $n\le(8\log 10)^{-1}\log D$, the nonzero lower bound would be at least $D^{-1/2}/2$. Thus the limiting products must agree. In that case the same integer lattice of first coefficients applies with error $O(n/D^2)$. Its positive distance from $\sqrt3$ gives a uniform $D^{-1}$ lower bound on the error of a unit-gain clock reference at this word budget.
+
+A single fixed reference gain also gives a literal construction when a relative gain is available. In the positive branch choose two literal edges in the $3+2\sqrt3$ level whose $w^2-3$ coefficients differ by $1/2$, and in the negative branch do the same in the $\sqrt3$ level. The palette check gives both choices. Their raw overlaps differ by one along the Pell recurrence. Traverse each edge and its inverse. The absolute difference of their two summed reset clocks is
+$$
+\frac{2(\sqrt3-1)}{D}+O(D^{-2})
+$$
+in both branches, because $(1+\sqrt3)/\lambda=\sqrt3-1$. Multiplying only this known reference lag by the same fixed gain $(3+\sqrt3)/4$ in either branch gives $\sqrt3/D+O(D^{-2})$. Thus an independent fixed reference gain suffices to place these literal two-step returns inside the cubic window. The programmable small net lag can use the evaluated difference. Applying the two large accumulated phases separately at high spectral cutoffs would require a compatible phase port for each.
+
 **How far apart can two preparations be when the Hopf direction is also unknown?** Draw $d\ge2$ independent uniform native bilateral hexagram gates and retain the words that preserve preparation-side clock equivalence. Write $V$ for the nine rank-two conditional variances, $X(M)=(M_{rs}^2)$ for the squared entries, and $\mathcal D$ for the four even diagonal sign matrices. With maximum entrywise error $h=\|\Delta X\|_{\max}$, the formula $V_{rs}=1/12+(-1/2)^d(M_{rs}^2/4-1/12)$ gives the first equality below. For every pair of rotations $R,S$,
 
 $$
@@ -433,23 +580,7 @@ $$
 
 `CERT` At 128-bit precision with FLINT 3.6.0, take the exact decimal rationals $a=14.1347251417346$ and $b=14.1347251417348$. At each $t=a,b$, compute $Z(t)=\operatorname{Re}(e^{i\theta(t)}\zeta(1/2+it))$, with $\theta(t)=\operatorname{Im}\log\Gamma(1/4+it/2)-(t/2)\log\pi$ and analytic log gamma. The signs are negative and positive, respectively. Call `arb.zeta_nzeros()` in Python-FLINT 0.9.0 at heights $a$ and $b$. The respective counts with multiplicity are $0$ and $1$. This encloses the first positive ordinate in $(a,b)$. [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
 
-~~~python
-from flint import acb, arb, ctx, fmpq
-ctx.prec = 128
-
-def check_height(numerator):
-    t = arb(fmpq(numerator, 10**13))
-    theta = acb(arb(1)/4, t/2).lgamma().imag - t * arb.pi().log()/2
-    value = (acb(0, theta).exp() * acb(arb(1)/2, t).zeta()).real
-    return value, t.zeta_nzeros()
-
-za, na = check_height(141347251417346)
-zb, nb = check_height(141347251417348)
-assert za < 0 < zb and (na, nb) == (0, 1)
-assert 2 * arb.pi() < 3 * arb(fmpq(141347251417347, 10**13))
-budget = fmpq(1, 64) + fmpq(1, 128) + fmpq(1, 10**13)
-assert budget == fmpq(234375000001, 10**13) < fmpq(11, 404)
-~~~
+[Replay source](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/first-zero-signed-hopf-budget.py)
 
 `CERT` Take the midpoint $\widehat\gamma=(a+b)/2$. Then $d_\gamma\le10^{-13}$ and $2\pi/(3\widehat\gamma)<1$. (`MODEL`) Take scale $N=64$ and per-reading instrument error at most $1/128$. (`CERT`) The combined per-reading bound for rounding, timing and instrument error is $234375000001/10^{13}<11/404$. (`ARGUED`) For this integer calibration seed, the three target phases and the twelve modeled readings, that budget satisfies the criterion for unique gate-class identification. [First-ordinate certificate](#ou-hopf-first-ordinate-certificate)
 
@@ -722,6 +853,92 @@ $$
 $$
 
 For $D=3,13,29$ the squared distances are $8/9,8/99,4/841$. The numerator is a positive integer, so $\delta_D\ge2/D$, with equality precisely when $2D^2-1$ is a square. Across all integer caps, $D\delta_D\to2$. Fix consecutive convergents $p/q,p^\prime/q^\prime$ to $\sqrt2$. For even $j>0$ the plane vectors $(q,jq+q^\prime)$ and $(p,jp+p^\prime)$ have determinant of absolute value one. The first squared length is odd and the second is twice an odd integer. Their matrix denominators are $M=q^2+(jq+q^\prime)^2$ and $N=(p^2+(jp+p^\prime)^2)/2$, and their squared distance is $4/(MN)$. For each sufficiently large $D$ take the largest even $j$ with $\max(M,N)\le D$. Successive values of this maximum have ratio tending to one, so $\max(M,N)/D\to1$. Since $N/M\to p^2/(2q^2)$, this gives $\limsup D\delta_D\le2\max(p/(\sqrt2 q),\sqrt2 q/p)$. Advancing the convergents gives the claimed limit. If the instrument can report any real matrix, error strictly below $\delta_D/2$ always distinguishes the bit. At half that distance a midpoint between nearest matrices can be a common report. [Factorization, asymptotic construction and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
+
+### Five hidden calls with a fixed Hopf pole {#ou-native-fixed-hopf-hidden-calls}
+
+MODEL / ARGUED. Keep the right Hopf pole at $i$. Each scalar trial resets the quaternion, applies the same unknown literal bilateral gate $G(q)=u_aq\bar u_b$ a chosen positive number of times consecutively, and then reads a coordinate of $H_i(q)=qi\bar q/\|q\|^2$. The number of applications, reset and analysis coordinate may depend on earlier scalar reports. Coordinate signs and pure-left native continuations may change the analyzer. Count hidden gate applications across all trials. These are calibrated scalar values with the address stable across resets. [Literal gate and endpoint equivalences](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification)
+
+Four scalar reports and five hidden calls are necessary in the worst case. Under conjugation each native rotor is a signed coordinate permutation, with four rotors for each of the two cyclic permutations. Fix the two underlying permutations of $u_a,u_b$. The group of candidates then contains sixteen gates. At any chosen exponent, the source and destination axes of the signed Hopf scalar are fixed within this group. For a chosen reset $q$, every answer is therefore one of the two signs of a single entry of $R_q$, where $R_q$ is conjugation by the unit normalization of $q$. A deterministic adaptive decision tree needs sixteen leaves in this group, hence at least four scalar reports in the worst case.
+
+With only one application per trial, the right side contributes $R_{u_b}^{-1}i$. Among the four right rotors in either permutation group this directed axis has two possible signs, with two rotors for each sign. Such a pair of right rotors gives identical first-depth scalar functions on every reset and every analyzer for the same left rotor. At least one reachable branch must use a trial with two or more hidden calls. If the total hidden budget were four, that branch would have at most three scalar reports. Its binary decision tree restricted to its group of sixteen would then have a leaf at depth at most three and all other leaves at depth at most four. Such a tree has at most fifteen leaves. This proves the five-call bound even with adaptive resets. The same bound holds for randomized strategies requiring zero error under a hard worst-case budget, since the catalogue is finite and one may fix a random choice that succeeds for every address.
+
+For attainment reset at the even-norm integer seed $z=(0,2,3,3)$. Its rotation matrix is
+$$
+R_z=\frac1{11}\begin{pmatrix}-7&6&6\\6&-2&9\\6&9&-2\end{pmatrix}.
+$$
+Read the three coordinates at depth one and the $i$ coordinate at depth two, each from a fresh reset. For a physical analyzer fixed at $i$, the native words $(2,3003)$ and $(1,1001)$ in execution order implement the $j$ and $k$ analyses. Both words have right product $1$. Their left products pull $i$ back to $j$ and $k$, respectively. The schedule uses five hidden applications and four known applications when those analyzer words are executed. All prefixes pass the integer guard since the native gates preserve the even norm $22$. [Integer guard](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-integer-gate-parity)
+
+For the first three coordinates, the two right column choices have absolute lists $(6,2,9)$ and $(6,9,2)$ divided by $11$. The two left cycles give four distinct ordered lists. Each list permits all eight signs, so the depth-one vector distinguishes 32 classes. Each remaining pair has the same left rotor and the same $R_{u_b}^{-1}i$, while its two values of $R_{u_b}i$ have opposite sign. Since $u_b^2=-\bar u_b$, at depth two the $i$ scalar uses an entry of the $j,k$ block of $R_z$ of magnitude $2/11$ or $9/11$. It separates that pair. Distinct first vectors either differ by a sign with a gap of at least $4/11$ or permute two magnitudes with a gap of at least $3/11$. This proves the minimum maximum-coordinate gap $3/11$, attained by addresses $30030$ and $1$ with records $(-2,6,9,-2)/11$ and $(-2,9,6,-2)/11$. An error less than $3/22$ in each scalar permits nearest-record decoding. The exact integer replay checks the 64 records, the known words and the gap.
+
+Allow known native words before, between or after the hidden calls. If each inserted word preserves the unoriented right pole $i$, the lower bound still holds. Within each group of sixteen the axis positions are determined by composing the underlying permutations, and the answers still branch into at most two signs. For a single hidden call, the known words on each side either fix or reverse $i$ on the right. Two hidden rotors with the same $R_{u_b}^{-1}i$ therefore still agree. The same decision-tree argument applies.
+
+A single setting that changes the effective right pole reduces the optimum to four hidden calls. Keep the first three trials. In the fourth, apply $G$ once, then the known gate $30030$, then read the physical $i$ scalar. The continuation pulls both axes to $k$. In each unresolved pair, the two right rotors agree on the inverse image of $i$ and differ by sign on the inverse image of $k$. All entries of $R_z$ are nonzero, so the added scalar separates the pair. The replay gives maximum-coordinate gap $4/11$, attained by addresses $2$ and $165$. The four-report lower bound still applies with the pole changes because each fixed-permutation group again has only two possible answers at each node. With native continuations executing the analyzer changes, this schedule uses four hidden and five known applications. [Axis changes for the full projective catalogue](#finite-hopf-four-scalar-gate)
+
+If both physical axes are fixed at $i$ and every known native call is charged along with the hidden calls, the minimum total is eight. Resets still supply the chosen input. On any fixed-permutation group the sixteen gates are parameterized by four independent sign bits, two per rotor, since the determinant fixes the third sign of each rotor. A native word multiplies these signs along fixed coordinate indices. On any adaptive transcript, each nonzero scalar report imposes one parity equation on the four bits, with indices and sign offset determined by the chosen controls and reset. Identification requires four independent equations on each successful transcript. Every one-call trial that obtains any information uses only $G$, so all one-call trials test the same parity.
+
+At least one independent report on each transcript costs three or more calls. To see this, simultaneously reverse rows $j,k$ in both hidden rotations. The new gate belongs to the same fixed-permutation group. All trials with at most two calls are invariant under this change. A single $G$ reads the two $i$ rows. Inserting one known gate before $G$ only changes the input. Appending one known gate pulls both axes to $\{j,k\}$, so both row signs reverse and their product is preserved. For $G^2$ the scalar uses the forward images of $i$, landing in $\{j,k\}$ on both sides, so the same cancellations hold. Thus cheap trials leave the stated ambiguity. Four independent reports consequently cost at least $1+2+2+3$. To attain eight, reset at $z$ four times, use $G$ once each time, and append the known words $\varnothing$, $(1)$, $(11)$ and $(13,39)$. These select $(i,i),(j,j),(j,k),(i,j)$. The integer replay at $z$ separates all 64 gates with minimum maximum-coordinate gap $4/11$, attained by $2$ and $385$.
+
+With both physical axes fixed and the right pole preserved by each inserted word, the sharp total is nine. A nonempty known word preserving the right pole costs at least two gates. A trial without a known word reads a power of $G$. Since $G^3=I$, these trials contribute at most two independent parities, available at costs one and two. A controlled, informative trial costs at least three. Four independent reports then cost at least $1+2+3+3$. The fixed-pole schedule above attains this bound.
+
+The signed scalar records can use the RH prime-two mean if the instrument supplies the calibrated lag $s(x)$ from a scalar $x$. For $Q\ge4096$, the secants of the bounded-score mean $R_Q$ lie in $[c,3c]$ with $c>0$. A four-coordinate record with maximum-coordinate gap $\Delta$ retains a gap of at least $c\Delta$ after applying $R_Q$ componentwise. Here $\Delta$ is $3/11$ for the fixed-pole schedule and $4/11$ for the eight-call schedule. With $n$ independent scores in $[-1,1]$ per setting, the probability that some mean error reaches $\eta\le c\Delta/2$ is at most $8e^{-n\eta^2/2}$. The gate and integer calculations use rational arithmetic. The prime-two transfer uses the frozen RH input and the specified conversion from the signed readout to a programmed lag. [Prime-two calibration and frozen explicit formula](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+#### Exact prime-two scores from binary readouts {#ou-exact-prime-two-binary-readouts}
+
+If the analyzer supplies independent signs with mean $x$, each setting has a known finite alphabet $X$ of possible means from the literal gate catalogue at $z$. Put $p=(1+x)/2$, $p_j=(1+x_j)/2$ for $x_j\in X$, and $m=|X|-1$. Write the Lagrange polynomial at node $p_j$ as $\ell_j(p)=\sum_{k=0}^m b_{kj}\binom{m}{k}p^k(1-p)^{m-k}$. The coefficients $b_{kj}$ are rational and depend only on the setting. Count the $K$ positive outcomes from $m$ fresh reset copies.
+
+At signed ordinate $\gamma$, let $F_Q(\gamma,x)$ be the calibrated weighted cosine at lag $s(x)$, with the indicator $|\gamma|\le Q$ in the prime-two score. A controller able to evaluate the score at the known nodes outputs
+$$
+B_{K,Q}(\gamma)=\sum_j b_{Kj}F_Q(\gamma,x_j).
+$$
+With common Bernoulli parameter $p$ and independent bits conditional on $\gamma$, its mean is exactly $F_Q(\gamma,x)$ on $X$. Every programmed lag is a known node. When only the spectral mean is required, the controller can use the fixed table $\sum_j b_{Kj}R_Q(x_j)$ without a live ordinate. That table uses the same signed Poisson law and full normalizer. [Spectral law and score](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+The reports have absolute value below $27/50$, uniformly in $\gamma$ and the cutoff. Let $v=\gamma-Y$ and $W=(\gamma^2+1/4)w_d(v)w_g(v)/M$. The common carrier has modulus one, so it suffices to bound $W|\sum_j b_{kj}e^{igx_jv}|$. The four node sets in units of $1/11$ are $\{\pm2,\pm9\}$, $\{\pm2,\pm6,\pm9\}$, $\{\pm2,\pm6,\pm7\}$ and $\{\pm6,\pm7,\pm9\}$. Their Bernstein row sums in absolute value are less than $178$. For $|v|\ge256$, use $w_dw_g\le16/(d^2g^2|v|^4)$ and $|\gamma|\le|v|+Y$, then evaluate the decreasing bound at 256. On $[-256,256]$, Arb encloses the complex sum and weight on intervals of width $1/16$. The certified bounds are $0.533,0.533,0.537,0.538$, respectively. If a marked source only supplies bounded reports at individual nodes, choose node $j$ with probability $|b_{Kj}|/178$, apply its sign and use a mean-zero report on the remaining probability. This gives the conditional mean divided by $178$.
+
+The minimum fixed copy counts per setting are $(3,5,5,3)$ for the fixed-pole records and $(3,5,5,5)$ for the eight-call records. Any processing of at most $r$ corresponding analyzer bits has a mean polynomial in $p$ of degree at most $r$, by padding unused bits if it stops early. The bound includes joint processing of diagonal analyzer records. At the first positive ordinate the leading Lagrange coefficient of the conditional target is nonzero for each node set. In the averaged model the replay verifies the leading coefficient at every cutoff $Q\ge4096$ by enclosing the signed prefixes through $H=20000$ with analytic multiplicities and $S=2+\gamma_{\rm E}-\log(4\pi)$. Beyond $H$, $N(t)\le t\log t$ and partial summation bound the remaining score per node by
+$$
+\frac{128(\log H/3+1/9)}{MS\,d^2 g^2(1-Y/H)^4 H^3}.
+$$
+Multiplying this by the absolute row sum of the leading Lagrange coefficients still leaves a lower bound above $5.79\cdot10^{-5}$ for the magnitude of every leading coefficient. Thus exact conditional and averaged scores both require the stated degrees when each setting uses only its own bits. Their exact means retain the prime-two address margin $c\Delta$ from the calibrated scalar records above. [Real-axis resolvent and zero count](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+
+#### Sharing the analyzer bits across four scores {#ou-joint-exact-prime-two-binary-readouts}
+
+Keep one gate address throughout a packet and prepare the four settings independently conditional on that address and, for a marked score, on the ordinate. Choose a fixed number of bit trials for each setting. Any score may use the counts from all four settings. Seven copies suffice at fixed pole, with allocation $(1,2,2,2)$. Eight copies suffice for the eight-call records, with allocation $(2,2,2,2)$. In this model these are the minimum total copy counts for the four exact means.
+
+Let $x=(x_1,\ldots,x_4)$ be the vector of signed means. Fixing the two unsigned rotor permutations gives four groups. In each group $g$, write $x_i=\sigma_i a_{gi}$ with $\sigma_i\in\{\pm1\}$. Hamilton replay gives all sixteen sign vectors in each group. In units of $1/11$ the two magnitude matrices are
+$$
+\begin{pmatrix}2&6&9&2\\9&6&2&9\\9&2&6&9\\2&9&6&2\end{pmatrix},
+\qquad
+\begin{pmatrix}2&7&6&6\\9&6&7&2\\9&6&9&6\\2&2&6&9\end{pmatrix}.
+$$
+The target function of coordinate $j$ has an even part on each group and an odd part multiplied by $\sigma_j$. With copy limits $m_i$, a monomial $\prod_i x_i^{e_i}$ is available for $0\le e_i\le m_i$. Its parity vector is $e\bmod 2$ and its four group coefficients are $\prod_i a_{gi}^{e_i}$. In the all-even block and each single-odd block, the exact rational replay solves the four group equations for every node value of the target. This gives polynomial scores with only the allowed exponents. To evaluate them without access to $x$, replace a first power by the mean of the observed signs and a square by the product of two signs from that setting. Independence across settings gives the exact expectation of each monomial. The resulting rational table acts on the joint counts.
+
+For a given count and output setting, write the resulting real score as $\sum_j b_jF_Q(\gamma,x_j)$ on the known nodes. The certificate uses the same interval mesh and sinc tail as the scalar construction. It bounds $W|\sum_j b_je^{igx_jv}|$ by $0.550$ for the fixed-pole packet and by $0.593$ for the eight-call packet. The absolute coefficient row sums are less than $81$ and $61$, respectively. For an averaged score, replace the node values by $R_Q(x_j)$ in the same table. The four output means have address gap at least $c\Delta$. With $n$ independent packets and a uniform score bound $B$, Hoeffding's inequality and a union bound give $8e^{-n\eta^2/(2B^2)}$ for the probability that some mean error reaches $\eta$. The four scores within a packet may be correlated.
+
+If independently generated bits at setting $i$ have a mean error at most $\varepsilon_i$ per bit, the resulting bias in every score is at most $B\sum_i m_i\varepsilon_i$. Each bit's law has total variation error at most $\varepsilon_i/2$, and coupling the product trials adds these bounds. The same argument works conditionally on the ordinate before averaging. Nearest-record decoding therefore succeeds whenever this bias and the sampling error sum to less than $c\Delta/2$.
+
+For minimality, the expectation of any rule with a fixed allocation has degree at most $m_i$ in each $x_i$. Averaging against each sign character on the sixteen possibilities extracts its corresponding parity block. A zero allocation leaves its own odd target undetermined, since both signs occur with the same other coordinates and the target separates those signs. It suffices to test allocations of total six and seven with each coordinate positive, since a shorter allocation can be padded. The replay checks all ten such allocations for the fixed-pole records and all twenty for the eight-call records. For each it finds a left-null vector of an even or single-odd block whose pairing with the target is nonzero. This is certified at the first positive zero for the conditional score. For the averaged score the null-vector weights on the known nodes are normalized to have absolute sum one. The certificate encloses the same signed prefixes up to 20000 and subtracts the spectral tail bound above. A strictly positive obstruction remains for every cutoff $Q\ge4096$, including the full law. The lower bound applies to the stated fixed allocation of analyzer bits.
+
+#### Choosing the measured signs randomly {#ou-random-exact-prime-two-binary-readouts}
+
+With a stable hidden gate, let the setting counts vary between packets, and put a hard bound on the total number of measured signs in each packet. Known random choices can be made before any signs are read. The exact four-score minimum is five signs for the fixed-pole records and three signs for the eight-call records, even if the lower bound permits adaptive choices. Each score lies in $[-1,1]$.
+
+Using the four magnitude groups above, consider the parity blocks with monomials restricted by $\sum_i e_i\le r$. For the fixed-pole records take $r=5$, and for the eight-call records take $r=3$. The rational interpolation forms all four targets $F_Q(\gamma,x_j)$ as a vector polynomial
+$$
+\sum_{|e|\le r} C_e(\gamma) x_1^{e_1}x_2^{e_2}x_3^{e_3}x_4^{e_4}.
+$$
+In each even or single-odd parity block the replay orders the allowed exponent tuples by total degree and then lexicographically. It takes the independent columns and solves the four group equations over the rationals for each known node value. This specifies $C_e$ as a vector of linear combinations of the known-node scores. Each polynomial has the correct evaluation on all 64 addresses.
+
+For the physical conditional model the controller can evaluate the coefficients at the supplied signed ordinate. Set $t_e=\max_j |(C_e)_j|$. The weighted cosine bounds certify $\sum_e t_e<1$ for every real ordinate, with an upper bound of $0.99$ in both cases. In detail, the sum of the maximum absolute coefficient row sums is below $237$. Outside $|v|\le256$ this gives the decreasing sinc tail bound from the previous construction. Inside it, subdivide the intervals of width $1/16$ whenever the interval bound for the sum exceeds $0.99$. The replay succeeds with 3210 and 3668 additional bisections, respectively. These bounds cover all cutoffs by the common indicator. For the averaged model use the fixed averaged coefficients $\overline C_e=\mathbb E_\mu[C_e(\Gamma)]$, which satisfy the same inequality by convexity.
+
+Choose one exponent tuple with probability $t_e$. Measure $e_i$ fresh independent signs at each setting $i$, take their product $P_e$, and output the vector $P_e C_e/t_e$. Omit zero-probability tuples and allocate the unused probability to the zero vector. In the averaged model use $\overline C_e$ in both the probabilities and the output. The vector has coordinate magnitudes at most one. Its expectation is the interpolating polynomial since $\mathbb E P_e=x^e$. Each packet needs at most $r$ copies, and the exact four means preserve the prime-two gap $c\Delta$.
+
+The lower bound permits a different setting after every earlier bit. Conditional on any fixed private random choice and signed ordinate, a path probability in a decision tree of depth $s$ is a product of at most $s$ factors $(1\pm x_i)/2$. Thus evaluations of all expectations on the finite catalogue lie in the space of total-degree-at-most-$s$ polynomials. This finite-dimensional linear space of evaluations is closed under integration. The lower total-degree parity blocks at $s=4$ and $s=2$ have left-null vectors with nonzero pairing against the target. The first positive ordinate gives a strict nonzero pairing in each case. For the averaged version the zero-prefix and spectral-tail calculation, using weights normalized to absolute sum one, gives a margin above $4.45\cdot10^{-8}$ for every cutoff $Q\ge4096$, including the full law. These lower bounds hold even for real-valued scores with finite expected absolute value.
+
+A physical call budget also charges the known native continuations needed to produce each bit. For the four settings of the fixed-pole record the costs are $(1,3,3,2)$, and for the four settings of the eight-call record they are $(1,2,2,3)$. Within these two menus, the optimal hard budget for producing all four exact scores by randomized or adaptive setting selection is respectively $11$ and $7$ total native calls. Count each bit on a fresh reset and include every applied gate in its cost.
+
+Use the same monomial construction, with exponent tuples of weighted degree $\sum_i w_i e_i\le r$ for the respective cost vector $w$. Sorting by weighted degree, then ordinary degree and lexicographic order, yields exact rational interpolation at $r=11,7$. The interval replay certifies $\sum_e \max_j|(C_e)_j|<0.99$ under both budgets. The random choice and sign product construction therefore achieves the weighted bound with four exact means and output coordinates in $[-1,1]$. For any adaptive tree of budget $r-1$, each path polynomial has weighted degree at most $r-1$. Projection to the sign-parity blocks and their left kernels gives a nonzero obstruction for both budgets at the first positive ordinate and after averaging at every $Q\ge4096$. These sharp bounds apply to these fixed menus, with any choice of setting within each menu at each step.
+
+For the conditional scores, a deterministic spectral label suffices exactly when it determines the finite vector of known-node scores $F_Q(\gamma,x_j)$, provided the sign trials depend only on the gate and the label is the sole spectral input. Two ordinates with the same label then give identical trial laws at every address. Exactness requires equal target scores at each node because every node occurs at some address and setting. Conversely, the vector supplies the coefficients for interpolation and randomization. An unsigned height label groups the two signs, but at $x=2/11$ the first positive and negative ordinates give a score difference between $0.00027705$ and $0.00027706$ by interval arithmetic. For the averaged scores, the fixed node table of $R_Q$ values suffices.
 
 ## Reflection of the visible constant-rate phase {#ou-visible-rh-clock-reflection}
 

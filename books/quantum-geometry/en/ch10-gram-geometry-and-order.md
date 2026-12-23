@@ -120,6 +120,62 @@ $$
 
 holds something no single side can see: the oriented volume spanned by the three Bloch vectors. Walking the loop backwards swaps $\vv{b}$ and $\vv{c}$, which flips the sign of the volume and turns $\Delta$ into its conjugate; this is why, in the card "Walked the other way, the handedness flips" below, the three squared moduli stay the same while the pointer turns the other way. Reading this argument as the solid angle of the geodesic triangle, $\arg\Delta = \frac{\Omega}{2}$, takes in addition the solid-angle formula of Van Oosterom and Strackee, $\tan\frac{\Omega}{2} = \frac{\vv{a}\cdot(\vv{b}\times\vv{c})}{1 + p + q + s}$ (literature result, not formalized in this book; see [@rem-berry-pancharatnam-holonomy-literature]).
 
+**Recovering the three sides from the oriented trace.** Fix the complex trace $z=\Delta=x+iy$ of one loop and the squared overlap $u$ on its first edge. What can the other two edges be? Converting the dot products above to half-angle weights gives a sum fixed by the real part and a product fixed by the squared modulus. For $u>0$, a quadratic then determines the two remaining weights. The geometric question is whether its roots can form a triangle with the prescribed handedness.
+
+::: {.theorem #thm-bargmann-labeled-overlap-inverse title="Labeled squared overlaps at a fixed Bargmann trace" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.labeled_edges_iff D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.first_overlap_iff"}
+For an ordered triple of unit Bloch vectors, let $u,v,t$ be the squared overlaps along its three successive edges. Given $z=x+iy$, put $S=1+2x$ and $w=x^2+y^2$. A triple with trace $z$ and labeled weights $(u,v,t)$ exists exactly when
+
+$$
+u,v,t\in[0,1],qquad u+v+t=S,qquad uvt=w.
+$$
+
+A triple with trace $z$ and prescribed first weight $u$ exists exactly when
+
+$$
+0\le u\le 1,\qquad u\le S,\qquad x\le 1,\qquad 4w\le u(S-u)^2.
+$$
+
+:::
+
+::: {.proof #pf-bargmann-labeled-overlap-inverse}
+The trace formula [@thm-qubit-bargmann-bloch] and the Gram identity above give the sum and product. For the converse, let $a=2u-1$, $b=2v-1$, $c=2t-1$, and $d=4y$. The sum and product equations give
+
+$$
+(b-ac)^2+d^2=(1-a^2)(1-c^2).
+$$
+
+Set $k=\sqrt{1-a^2}$. When $k>0$, place the first vector at the north pole and the second on a fixed meridian. The three vectors can be taken as
+
+$$
+(0,0,1),qquad(k,0,a),qquad\left(\frac{b-ac}{k},\frac{d}{k},c\right).
+$$
+
+The sum-of-squares identity makes the last vector a unit vector. The oriented volume is $d$, so the construction preserves the sign of $y$. For $k=0$, the identity forces $b=ac$ and $d=0$, and one can take the third vector to be $(\sqrt{1-c^2},0,c)$.
+
+Necessity of the single-edge criterion follows from $v,t\in[0,1]$ and $(v+t)^2\ge 4vt$. Conversely, for $u>0$, $v$ and $t$ are the roots of $X^2-(S-u)X+w/u=0$, and the cubic inequality makes its discriminant nonnegative. The cubic inequality also gives $(1-u)((2x-u)^2-u)\le 0$. It follows that $S-u\le2$ for $u<1$, and $x\le1$ gives the same bound at $u=1$. The nonnegative sum and product give $v,t\ge0$. Their complements $1-v,1-t$ also have nonnegative sum and product, since $(1-v)(1-t)=((x-u)^2+y^2)/u$. Thus both roots lie in $[0,1]$, and either labeling is attainable. At $u=0$ the trace must be zero, and the remaining weights can be $(v,1-v)$. At $u=1$ the first two rays coincide and the trace is real in $[0,1]$, where the real-part cap is needed. The full proof is checked by the Lean kernel.
+:::
+
+Zhang gives the conditional ellipse at fixed $u$ in Eq. (6.7) and derives the equivalent cubic below it. For a nonzero trace in the interior of the support, the proof of Theorem 6.3 uses the two roots that bound the attainable interval. The coordinates above realize each allowed labeling and both degenerate edge cases. [Zhang, Section 6.2](https://arxiv.org/html/2610.25196v1#S6.SS2)
+
+::: {.theorem #thm-bargmann-overlap-interval title="The overlap interval and its equal-edge boundary" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.overlap_interval D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.equal_edges_at_threshold"}
+With the same notation, let $g(u)=u(S-u)^2$.
+
+1. If $z$ is realized, then $g(u)=4w$ has a unique root $\ell$ in $[0,S/3]$ and a unique root $h$ in $[S/3,\min(1,S)]$. The attainable first weights form exactly $[\ell,h]$.
+2. If $x\le1$ and $27w=S^3$, the labeled weights $(u,v,t)$ are realized exactly when $u=v=t=S/3$.
+:::
+
+::: {.proof #pf-bargmann-overlap-interval}
+The sum of three feasible weights gives $S\le3$. If $S=0$, all three weights vanish, so $w=0$ would give $x=0$ and $S=1$. Thus $0<S\le3$. The derivative $g'(u)=(S-u)(S-3u)$ gives one strictly increasing branch and one strictly decreasing branch, with peak $4S^3/27$. A branch can reduce to its endpoint. Any feasible edge has $g(u)\ge4w$, so $4w$ is at most the peak. Also $g(0)=0$ and $g(\min(1,S))\le4w$. At the upper end, the value is zero if $S\le1$ and $4x^2$ if $S\ge1$. Continuity and the single-edge criterion now give the two endpoints and the full interval between them. At the peak $27w=S^3$, feasibility forces $g(u)$ to reach its maximum. The factorization
+
+$$
+4S^3-27g(u)=(S-3u)^2(4S-3u)
+$$
+
+forces each edge weight to equal $S/3$. Conversely, $S^3=27w\ge0$ and $x\le1$ give $0\le S\le3$. The three equal weights belong to $[0,1]$ and satisfy the sum and product equations, so the construction also gives actual Bloch vectors. The full proof is checked by the Lean kernel.
+:::
+
+When $z=0$, the two roots are $0$ and $1$, so any first weight in $[0,1]$ is possible. For the octant loop, $z=(1+i)/4$ gives $S=3/2$ and $w=1/8$, right on the equal-edge boundary. Every triangle with that same complex trace has squared overlap $1/2$ on each side. Opening the triangle along two perpendicular meridians lets us see how the modulus and argument move away from this special value.
+
 ::: {.example #ex-bargmann-growing-triangles title="Ever Larger Geodesic Triangles: the Modulus of Δ Shrinks While Its Argument Follows the Area"}
 Take $\vv{a} = \vv{e}_3$, $\vv{b} = (\sin\theta, 0, \cos\theta)$ and $\vv{c} = (0, \sin\theta, \cos\theta)$: one corner of the triangle sits at the north pole, the other two on two perpendicular meridians, both at distance $\theta$ from the pole. Then $p = s = \cos\theta$, $q = \cos^2\theta$ and $\vv{a}\cdot(\vv{b}\times\vv{c}) = \sin^2\theta$, and by [@thm-qubit-bargmann-bloch]
 
@@ -176,37 +232,92 @@ Before turning to global Gram reconstruction, let us enforce a crucial operation
 In quantum measurement theory, a binary qubit instrument is specified by Kraus operators $K_b \in M_2(\mathbb{C})$ ($b \in \mathrm{Bool}$). Its static POVM effects are $E_b = K_b^* K_b$ (summing to $I$), whereas its post-measurement branch update on state $\rho$ is $\rho \mapsto K_b \rho K_b^*$. If we left-multiply each Kraus operator by a unitary such as Pauli $X$, the static effects $L_b^* L_b = K_b^* X^* X K_b = K_b^* K_b$ remain completely unchanged — yet the post-measurement state is flipped! The following frozen proposition gives a hypothesis-free counterexample where two instruments have identical static effects for every outcome, but produce two-step joint Born weights $0$ and $1$.
 
 ::: {.proposition #prop-static-sequential-separation title="Separation of Two-Step Sequential Joint Laws Under Identical Static Effects" lean="D5/S3/Quantum/Measurement/StaticEffectSequentialSeparation.same_effects_different_two_step_joint_law"}
-In $\mathrm{QubitMatrix} = M_2(\mathbb{C})$, let $P_0 = \operatorname{basisZeroDensity} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $X = \operatorname{qubitX} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Define two $\mathrm{Bool}$-indexed instruments
+In $M_2(\mathbb{C})$, let $P_0 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Define two $\{\mathrm{true}, \mathrm{false}\}$-indexed instruments
 
 $$
-\begin{aligned}
-\operatorname{projectiveKraus}(\mathrm{outcome}) &= \begin{cases} I - P_0, & \mathrm{outcome} = \mathrm{true}, \\ P_0, & \mathrm{outcome} = \mathrm{false}, \end{cases} \\
-\operatorname{flippedKraus}(\mathrm{outcome}) &= X \cdot \operatorname{projectiveKraus}(\mathrm{outcome}),
-\end{aligned}
+K(\mathrm{outcome}) = \begin{cases} I - P_0, & \mathrm{outcome} = \mathrm{true}, \\ P_0, & \mathrm{outcome} = \mathrm{false}, \end{cases}
+\qquad
+L(\mathrm{outcome}) = X \cdot K(\mathrm{outcome}),
 $$
 
-along with $\operatorname{effect}(K, b) = K(b)^* K(b)$, $\operatorname{branch}(K, b, \rho) = K(b)\rho K(b)^*$, and $\operatorname{secondEffect} = I - P_0$. Then all five statements hold:
+with effects $E(M, b) = M(b)^* M(b)$, branch updates $\mathcal{B}(M, b, \rho) = M(b)\rho M(b)^*$, and second-step effect $F = I - P_0$. Then:
 
-1. For every $\mathrm{outcome} \in \mathrm{Bool}$, $\operatorname{effect}(\operatorname{projectiveKraus}, \mathrm{outcome}) = \operatorname{effect}(\operatorname{flippedKraus}, \mathrm{outcome})$;
-2. $\sum_{\mathrm{outcome}} \operatorname{effect}(\operatorname{projectiveKraus}, \mathrm{outcome}) = I$;
-3. $\sum_{\mathrm{outcome}} \operatorname{effect}(\operatorname{flippedKraus}, \mathrm{outcome}) = I$;
-4. $\operatorname{bornProbability}\bigl(\operatorname{branch}(\operatorname{projectiveKraus}, \mathrm{false}, P_0),\, \operatorname{secondEffect}\bigr) = 0$;
-5. $\operatorname{bornProbability}\bigl(\operatorname{branch}(\operatorname{flippedKraus}, \mathrm{false}, P_0),\, \operatorname{secondEffect}\bigr) = 1$.
+1. For every $b \in \{\mathrm{true}, \mathrm{false}\}$, $E(K, b) = E(L, b)$;
+2. $\sum_b E(K, b) = I$ and $\sum_b E(L, b) = I$;
+3. $\Tr\bigl(\mathcal{B}(K, \mathrm{false}, P_0)\,F\bigr) = 0$, whereas $\Tr\bigl(\mathcal{B}(L, \mathrm{false}, P_0)\,F\bigr) = 1$.
 :::
 
 ::: proof
-Since $X^* = X$ and $X^2 = I$, every outcome $b \in \mathrm{Bool}$ satisfies
-
-$$
-\operatorname{flippedKraus}(b)^* \operatorname{flippedKraus}(b) = K_b^* X^* X K_b = K_b^* K_b,
-$$
-
-establishing conjuncts 1–3. For the initial state $P_0$ and first outcome $\mathrm{false}$, the projective instrument leaves the branch state $P_0 P_0 P_0^* = P_0$, whose product with $\operatorname{secondEffect} = I - P_0$ has trace $0$; the flipped instrument sends $P_0$ to $X P_0 X = I - P_0$, whose product with $I - P_0$ equals $I - P_0$ and has trace $1$. The full proof is checked by the Lean kernel.
+Since $X^* = X$ and $X^2 = I$, we have $L_b^* L_b = K_b^* X^* X K_b = K_b^* K_b$ and both effect families sum to $(I - P_0) + P_0 = I$. Starting at $P_0$ with first outcome $\mathrm{false}$, $K_{\mathrm{false}} = P_0$ leaves $P_0$ orthogonal to $F = I - P_0$ (trace $0$), whereas $L_{\mathrm{false}} = X P_0$ flips it to $I - P_0$ (trace $1$). The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch10-same-effect-two-exits"}
 **Same effect, different exits.** Both rows start at the north pole $N$ and record the outcome $\mathrm{false}$, and the cyan box in the middle is the same effect $E = P_0$. In the top row the projective instrument $K = P_0$ leaves the amber point at the north pole; in the bottom row the flipped instrument $L = XP_0$ turns it over to the south pole. Far right are the readings of the second shutter $I - P_0$: $0$ and $1$ ([@prop-static-sequential-separation]).
 :::
+
+How much can a sequential record recover about the first measurement when its axis is known? Take a binary Lüders measurement along $Z$, with effects $E_b=(I+b\eta Z)/2$, where $b\in\{+1,-1\}$ and $0\le\eta\le1$. The same unknown unitary $U$ follows either branch, so $K_b=U\sqrt{E_b}$. The second measurement uses a fixed rank-one projector $F$, with $c=+1,-1$ labeling $F$ and $I-F$.
+
+For the calibrated $+X$ and $+Y$ preparations, write $m_{b,j}=\mathbb E[c\mid b,j]$ and put
+$$
+A_j=\frac{m_{+,j}+m_{-,j}}{2},\qquad
+d_j=\frac{m_{+,j}-m_{-,j}}{2},\qquad r=\sqrt{A_X^2+A_Y^2}.
+$$
+Each first outcome has probability $1/2$ on either preparation, so $p(b,c\mid j)=(1+c\,m_{b,j})/4$. The four means encode both complete joint tables. The averages keep the equatorial projection of the readout axis. The branch difference keeps its vertical component. The measurement scales these components by different factors.
+
+::: {.theorem #thm-luders-equatorial-strength title="Lüders strengths consistent with equatorial sequential data" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.admissible_table_strengths"}
+The table is attainable exactly when $d_X=d_Y=d$ and $r+|d|\le1$. Put $s=|d|$ and $D=[1-(r+s)^2][1-(r-s)^2]$. The complete set of strengths for an attainable table is
+$$
+\left\{
+\sqrt{\frac{1+s^2-r^2-\sqrt D}{2}},
+\sqrt{\frac{1+s^2-r^2+\sqrt D}{2}}
+\right\}.
+$$
+The boundary $r+s=1$ gives the unique strength $\sqrt s$. Every attainable table with $r+s<1$ gives exactly two distinct strengths.
+:::
+
+::: {.proof #pf-luders-equatorial-strength}
+For an equatorial input $\rho=(I+xX+yY)/2$, each first outcome has probability $1/2$. Before applying $U$, the normalized branch has Bloch vector $(\sqrt{1-\eta^2}\,x,\sqrt{1-\eta^2}\,y,b\eta)$. Pulling back $F$ to $U^*FU=(I+\vv{n}\cdot\vv{\sigma})/2$ gives $A_j=\sqrt{1-\eta^2}\,n_j$ and $d_X=d_Y=\eta n_z$. Thus $t=\eta^2$ and $w=n_z^2$ satisfy $tw=s^2$ and $(1-t)(1-w)=r^2$. The inner product of the unit vectors $(\sqrt t,\sqrt{1-t})$ and $(\sqrt w,\sqrt{1-w})$ gives $r+s\le1$. Exchanging $t$ and $w$ preserves both products. Their sum is $1+s^2-r^2$, so they are roots of the same quadratic. Conversely, $r+s\le1$ makes the discriminant $D$ nonnegative and puts both roots in $[0,1]$. Either root can serve as $t$, with the other giving $n_z^2$, and $A$ and $d$ fix the signed coordinates whenever the scaling factors are nonzero. At $\eta=0$ take the transverse coordinates to be $A$ and $n_z=\pm\sqrt{w}$. At $\eta=1$ take $n_z=d$ and any transverse vector of length $\sqrt{1-d^2}$. Each resulting unit axis defines a rank-one projector. Choose a unitary that conjugates this projector to $F$ and use it for both branches. The full proof is checked by the Lean kernel.
+:::
+
+For a realization of the calibrated table, let $\vv{n}$ be the Bloch axis of $U^*FU$. Evaluating the [joint law for the pulled-back readout axis](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law) on the $+X$ and $+Y$ preparations gives $A_j=\sqrt{1-\eta^2}\,n_j$ and $d=d_X=d_Y=\eta n_z$. Substituting these coefficients into the joint law gives
+$$
+p(b,c\mid x,y)=\frac{1+c(A_X x+A_Y y+b d)}4
+$$
+for every input $(I+xX+yY)/2$ with $x^2+y^2\le1$.
+
+::: {.theorem #thm-luders-equatorial-indistinguishability title="Sequential probabilities for all equatorial preparations" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
+Let two realizations of the binary $Z$-axis Lüders measurement use the same fixed rank-one readout projector $F$. Their strengths $\eta,\xi\in[0,1]$ and post-measurement unitaries $U,V$ may differ, with each unitary used on both branches of its realization. If the two realizations give the same conditional mean on each branch for the calibrated $+X$ and $+Y$ preparations, then their joint probabilities agree for every input $(I+xX+yY)/2$ with $x^2+y^2\le1$ and every pair of outcome labels $b,c\in\{+1,-1\}$.
+:::
+
+When all four means vanish, both $\eta=0$ and $\eta=1$ give probability $1/4$ to each joint outcome for every equatorial input. With a $+Z$ preparation, the first positive outcome has [probability $(1+\eta)/2$](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal), which separates the two strengths.
+
+### Recovering the strength from two readout axes {#sec-luders-paired-readout}
+
+Now keep the same preparations and use two calibrated rank-one readouts in separate runs. The unknown unitary $U$ stays the same across the two readouts and both first outcomes. Let $A_{ij}$ be the average of the two conditional means for readout $i$ and preparation $+j$, with $j=X,Y$. If $P_1,P_2$ are the calibrated projectors, define
+
+$$
+g=2\operatorname{Re}\Tr(P_1 P_2)-1,\qquad
+G=\begin{pmatrix}1&g\\g&1\end{pmatrix}.
+$$
+
+The entry $g$ is the dot product of the oriented Bloch axes. For axes that are neither parallel nor antiparallel, $|g|<1$.
+
+::: {.theorem #thm-luders-paired-readout title="Two readout axes determine the Lüders strength" lean="D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout.maximum_readout_quotient"}
+For $0\le\eta\le1$ and $|g|<1$, the branch averages from the two calibrated readouts satisfy
+
+$$
+\max_{k\in\mathbb R^2\setminus\{0\}}
+\frac{\|A^{\mathsf T}k\|^2}{k^{\mathsf T}Gk}=1-\eta^2.
+$$
+
+The maximum is attained.
+:::
+
+::: {.proof #pf-luders-paired-readout}
+Let the rows of $[B\mid z]$ be the Bloch axes of $U^*P_1U$ and $U^*P_2U$, with $z$ the column of vertical coordinates. The equatorial joint law gives $A=\sqrt{1-\eta^2}\,B$. Conjugation preserves the trace pairing of the projectors, so $G=BB^{\mathsf T}+zz^{\mathsf T}$. Therefore the quotient is $(1-\eta^2)(1-(z^{\mathsf T}k)^2/(k^{\mathsf T}Gk))$. The denominator is positive for nonzero $k$. If $z\ne0$, choose $k=(-z_2,z_1)^{\mathsf T}$ to attain the upper bound. If $z=0$, every nonzero $k$ attains it. The full proof is checked by the Lean kernel.
+:::
+
+The nonnegative square root of one minus this maximum gives $\eta$. For instance, take the laboratory $X$ and $Y$ readouts and $U=I$. The branch differences vanish on both readouts, while $A=\sqrt{1-\eta^2}\,I_2$ still recovers the strength. Repeating a readout can leave the ambiguity from one axis intact. With two copies of the same readout, conjugate its axis to $Z$ at $\eta=0$ and to $X$ at $\eta=1$. Both experiments give zero conditional means on the two equatorial preparations.
 
 ## 10.3 Hairy Ball, Hopf Fibers, and the Rotor Sphere {#sec-hairy-ball-hopf-rotors}
 
@@ -267,13 +378,13 @@ Whenever a second $m \times n$ matrix $B \in \mathbb{C}^{m \times n}$ has the ex
 :::
 
 ::: {.theorem #thm-gram-unitary-reconstruction title="Ambient Unitary Reconstruction from Equal Complex Gram Matrices" lean="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq"}
-Let $m$ be a finite index type with decidable equality (`Fintype m`, `DecidableEq m`) and let $n$ be any finite index type (`Finite n`). For any two complex matrices $B, A \in M_{m \times n}(\mathbb{C})$, if their complex Gram matrices are equal,
+Let $m$ and $n$ be finite index sets. For any two complex matrices $B, A \in M_{m \times n}(\mathbb{C})$, if their complex Gram matrices are equal,
 
 $$
 B^* B = A^* A,
 $$
 
-then there exists an ambient unitary matrix $U \in \operatorname{unitaryGroup}(m, \mathbb{C})$ such that
+then there exists an ambient unitary matrix $U \in U(m)$ such that
 
 $$
 B = U A.
@@ -281,7 +392,7 @@ $$
 :::
 
 ::: proof
-The equality $B^* B = A^* A$ implies $\norm{Bv}^2 = v^* B^* B v = v^* A^* A v = \norm{Av}^2$ for every column coefficient vector $v \in \mathbb{C}^n$. Hence the linear assignment $Av \mapsto Bv$ is a well-defined linear isometry from the column space $\operatorname{range}(A) \subseteq \mathbb{C}^m$ onto $\operatorname{range}(B) \subseteq \mathbb{C}^m$. Because $\mathbb{C}^m$ is finite-dimensional, the orthogonal complements $\operatorname{range}(A)^\perp$ and $\operatorname{range}(B)^\perp$ have equal dimension and admit a linear isometry between them; combining the two orthogonal summands yields a unitary matrix $U \in U(m)$ satisfying $B = UA$. The full proof is checked by the Lean kernel.
+Because $B^* B = A^* A$ implies $\norm{Bv}^2 = \norm{Av}^2$ for every $v \in \mathbb{C}^n$, the map $Av \mapsto Bv$ is a well-defined linear isometry from $\operatorname{range}(A)$ onto the equidimensional subspace $\operatorname{range}(B)$ in finite-dimensional $\mathbb{C}^m$; extending it by a linear isometry between their orthogonal complements yields $U \in U(m)$ with $B = UA$. The full proof is checked by the Lean kernel.
 :::
 
 Note the precise mathematical contract of [@thm-gram-unitary-reconstruction]:
@@ -299,14 +410,14 @@ Let us pause to appreciate why [@thm-gram-unitary-reconstruction] resolves the a
 Moreover, for any family of normalized vectors $\norm{\operatorname{record}(i)} = 1$ in an inner-product space over $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, unit overlap $\langle \operatorname{record}(i), \operatorname{record}(j)\rangle_{\mathbb{K}} = 1$ characterizes literal equality of records and defines an equivalence relation.
 
 ::: {.lemma #lemma-unit-gram-equality title="Unit-Overlap Characterization of Equality for Normalized Records" lean="D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization"}
-Let $\mathbb{K}$ be a real or complex scalar field (`RCLike 𝕜`), let $E$ be a normed inner-product space over $\mathbb{K}$, let $\mathrm{Index}$ be any index type, and let $\operatorname{record} : \mathrm{Index} \to E$ satisfy $\norm{\operatorname{record}(i)} = 1$ for all $i \in \mathrm{Index}$. Then:
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, let $E$ be a normed inner-product space over $\mathbb{K}$, let $\mathrm{Index}$ be any index set, and let $\operatorname{record} : \mathrm{Index} \to E$ satisfy $\norm{\operatorname{record}(i)} = 1$ for all $i \in \mathrm{Index}$. Then:
 
 1. For all $i, j \in \mathrm{Index}$, $\langle \operatorname{record}(i),\, \operatorname{record}(j)\rangle_{\mathbb{K}} = 1 \;\Longleftrightarrow\; \operatorname{record}(i) = \operatorname{record}(j)$;
 2. The relation $(i, j) \mapsto \bigl(\langle \operatorname{record}(i),\, \operatorname{record}(j)\rangle_{\mathbb{K}} = 1\bigr)$ is an equivalence relation on $\mathrm{Index}$.
 :::
 
 ::: proof
-For unit vectors $u, v \in E$, expanding $\norm{u - v}^2 = \norm{u}^2 - 2\operatorname{Re}\langle u, v\rangle_{\mathbb{K}} + \norm{v}^2 = 2(1 - \operatorname{Re}\langle u, v\rangle_{\mathbb{K}})$ shows that $\langle u, v\rangle_{\mathbb{K}} = 1$ implies $\norm{u - v}^2 = 0$, hence $u = v$; the converse is immediate from $\norm{u} = 1$. Since the relation coincides with equality of records, reflexivity, symmetry, and transitivity follow immediately. The full proof is checked by the Lean kernel.
+For unit vectors $u, v \in E$, $\norm{u - v}^2 = 2(1 - \operatorname{Re}\langle u, v\rangle_{\mathbb{K}})$ gives $\langle u, v\rangle_{\mathbb{K}} = 1 \iff u = v$, so the relation coincides with equality of records and is an equivalence relation. The full proof is checked by the Lean kernel.
 :::
 
 Notice that [@lemma-unit-gram-equality] requires overlap equal to $1$, not modulus $|\langle u, v\rangle_{\mathbb{K}}| = 1$ (which identifies rays rather than vectors in the complex case), and requires neither completeness nor finite dimensionality.
@@ -349,6 +460,70 @@ Notice that [@lemma-unit-gram-equality] requires overlap equal to $1$, not modul
 **Walked the other way, the handedness flips.** The same triangle taken as $N \to +Y \to +X \to N$: the magenta area is just as large, but the amber arrow turns $\frac{\pi}{2}$ the other way and the cyan needle at the lower right stops at $-\frac{\pi}{4}$. The three neighbouring squared moduli are still all $\frac{1}{2}$: squared moduli alone cannot tell the two walks apart.
 :::
 
+Four states can hide a phase even when all triangle products are known. Take labelled unit vectors $\psi_1,\ldots,\psi_4$ with $\psi_1\perp\psi_3$ and $\psi_2\perp\psi_4$. The oriented adjacent overlaps $12,23,34,41$ have positive moduli $a,b,c,d$, and their product is $abcdz$ for a unit complex number $z$. Rephasing the vectors makes the first three overlaps positive. In the order $(1,3,2,4)$, the resulting normal Gram matrix has identity diagonal blocks and upper off-diagonal block
+$$
+B=\begin{pmatrix}a&d\overline z\\b&c\end{pmatrix}.
+$$
+Define $s=1-a^2-b^2$, $t=1-c^2-d^2$, and $T=(st-a^2d^2-b^2c^2)/(2abcd)$.
+
+::: {.theorem #thm-four-state-gram-phase title="Feasible Four-Point Phase and Least Realization Dimension" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_exists_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_two_iff"}
+For positive $a,b,c,d$ and a unit phase $z$, these overlaps and phase are realizable exactly when $s,t\ge0$ and $\Re z\le T$. A phase exists exactly when $s,t\ge0$ and $st\ge(ad-bc)^2$.
+
+For a feasible phase, write $D=st-|ad\overline z+bc|^2$. The least complex dimension is $4$ if $D>0$, $3$ if $D=0$ and at least one of $s,t$ is positive, and $2$ if $s=t=0$. The normal Gram matrix has rank $2$ exactly when $a=c,\ b=d,\ a^2+b^2=1,\ z=-1$.
+:::
+
+::: proof
+The first three overlap moduli and the magnitude of the four-point product already force the closing modulus to be $d$, since $abc>0$. Completing the square in the quadratic form of the normal Gram matrix leaves the Schur complement $I-B^*B$. Its diagonal entries are $s,t$, and the squared modulus of its off-diagonal entry is $|ad\overline z+bc|^2$. Positive semidefiniteness requires nonnegative diagonal entries and determinant. Expanding the determinant gives the bound on $\Re z$. The smallest off-diagonal modulus occurs at $z=-1$.
+
+The same block elimination gives the rank as $2+\operatorname{rank}(I-B^*B)$. A positive semidefinite Gram matrix factors into vectors in a space of its rank. Every realization spans a space of that rank. Rank $2$ forces the Schur complement to vanish. Its off-diagonal then gives $ad=bc$ and $z=-1$. Its two diagonal equations give $a=c$ and $b=d$. The full proof is checked by the Lean kernel.
+:::
+
+When $s,t\ge0$, the phase set is empty for $T<-1$, equals $\{-1\}$ at $T=-1$, is a closed arc about $-1$ for $-1<T<1$, and is the whole unit circle for $T\ge1$. For common positive modulus $r$, feasibility reduces to $r^2(2+|1+z|)\le1$. With $z=e^{i\theta}$ the factor is $2+2|\cos(\theta/2)|$. The strict inequality gives dimension four, and holds for every phase exactly when $r<1/2$. [Phase cases](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_ranges) · [Equal moduli](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_iff) · [Sharp bound for all phases](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_forall_posDef_iff)
+
+::: {.theorem #thm-four-state-gram-lower-degree title="Pair and Triangle Products Cannot Determine a Feasible Four-Point Phase" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.lower_degree_ambiguity"}
+Fix the same positive adjacent moduli in two feasible four-state Grams of this form. Every pair transition probability and every three-point Bargmann product agrees between them, including products with repeated labels. The oriented four-point products agree exactly when their phases agree.
+:::
+
+::: proof
+Every triangle with three distinct labels contains an opposite pair, so its product vanishes. Repetition gives either a squared overlap modulus or $1$. The oriented cycle product is $abcdz$, and $abcd>0$. The full proof is checked by the Lean kernel.
+:::
+
+With $a=b=c=d=1/3$, the phases $z=1$ and $z=-1$ both give least dimension four. They give identical pair and triangle data and respective four-point products $1/81$ and $-1/81$. The cycle-product mechanism appears in Chien and Waldron, Example 2.5. Reff's gain-cycle spectrum gives the equal-modulus bound via the spectrum of $I+rA$, with $A$ the unit-gain cycle adjacency. [Chien–Waldron](https://arxiv.org/abs/1312.5393) · [Reff](https://arxiv.org/abs/1110.4554)
+
+Take $n\ge4$ labelled unit vectors whose consecutive overlap moduli are prescribed as $a_1,\ldots,a_n>0$. All nonneighbor overlaps vanish. Rephase the vectors so that the entries along the path from $1$ to $n$ are positive real. The oriented closing entry is then $a_nz$, where $|z|=1$. The normalized cycle product is $z$.
+
+Write $B$ for the principal Gram block on vertices $2,\ldots,n-1$. Its diagonal is one and its off-diagonals are $a_2,\ldots,a_{n-2}$. Any realization forces $B$ to be positive definite. A vector in the kernel of $B$, extended by zero to both endpoints, has zero quadratic form under the full positive semidefinite Gram. It therefore lies in the full kernel. The first endpoint equation and the consecutive nonzero edges force each coordinate to vanish.
+
+::: {.theorem #thm-weighted-gram-cycle-phase title="Feasible phases and least dimension for weighted cycles" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.raw_cycle_invariants D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.feasible_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.realization_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.phase_exists_and_tight"}
+For a positive definite $B$, let $D=\det B$. Let $L$ and $R$ be its leading and trailing principal determinants of size $n-3$. Put $C=\prod_{j=2}^{n-2}a_j$, $\sigma=(-1)^{n-1}$, and
+$$
+s=1-a_1^2R/D,\qquad t=1-a_{n-1}^2L/D,\qquad
+\rho=a_1a_{n-1}C/D.
+$$
+The feasible phase condition is
+$$
+s,t\ge0,\qquad
+st\ge a_n^2+\rho^2-2\sigma a_n\rho\operatorname{Re}z.
+$$
+
+For prescribed weights, some phase is feasible exactly when $B$ is positive definite, $s,t\ge0$, and $st\ge(a_n-\rho)^2$. The phase $z=\sigma$ attains the smallest right-hand side.
+
+Completing the square in the interior block leaves the two-dimensional Schur complement. Its diagonal is $s,t$, and its upper off-diagonal is $a_n\overline z-\sigma\rho$. The least realization dimension is $n-2$ plus the rank of that block. The determinant inequality is strict in dimension $n$. On equality the dimension is $n-1$ except when $s=t=0$, $a_n=\rho$ and $z=\sigma$, which gives dimension $n-2$.
+:::
+
+::: {.theorem #thm-weighted-gram-cycle-completion title="The least rank and an unequal five-state completion" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.corank_two_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.complete_corank_two D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.unequal_five_state"}
+To construct all examples of dimension $n-2$, choose any positive definite interior path $B$ and take
+$$
+a_1=\sqrt{D/R},\qquad a_{n-1}=\sqrt{D/L},\qquad
+a_n=C/\sqrt{LR},\qquad z=\sigma.
+$$
+The three choices set the Schur block to zero. Conversely its vanishing forces all three moduli and the phase.
+
+For five vertices choose $a_2=1/3$ and $a_3=1/2$. Then $D=23/36$, $L=8/9$ and $R=3/4$. The successive squared moduli are $23/27,1/9,1/4,23/32,1/24$. They are all different, and they require phase $+1$ in minimum dimension three.
+:::
+
+Arroyo, Castro, and Fillman already obtain the five-period family, up to scaling and cyclic shift, in their classification of closed Jacobi gaps. The path construction above provides the realization test and dimension for arbitrary prescribed weights. [Arroyo–Castro–Fillman, Theorem 1.9(b)](https://arxiv.org/pdf/2308.12373#page=5)
+
 ### 10.4.1 A Timeless Interpretation: How Gram Geometry Constrains Causally Compatible Choices {#sec-timeless-gram-causality}
 
 > **Author's Original Words**: *"The essence of order-independence is that sequential before-and-after time simply does not exist at all... and that is why causality is so necessary."* This single sentence slices straight through the 2,500-year-old "riddle of time" and "Hume's knot of causality."
@@ -360,7 +535,7 @@ Why is the pairwise inner-product ledger of the Gram matrix $G = A^* A$ so thoro
 Let us develop this insight across four interconnected pillars:
 
 1. **What Taylor Coefficients Contribute to the Image of "De-Ordering" — and Where They Stop**
-   Recall the emergence of the classical timeline analyzed in [Chapter 3](ch03-projectors-and-duality.md) together with the Taylor series of the cosine function examined in Chapter 6:
+   Recall the emergence of the classical timeline analyzed in [Chapter 3](ch03-projectors-and-duality.md) together with the Taylor series of the cosine function examined in [Section 0.5 of the Prelude](README.md#sec-awakening):
 
    $$
    \cos\theta = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k)!}\,\theta^{2k}.
@@ -435,42 +610,58 @@ $$
 
 Along each of the three rows and each of the three columns, the three observables commute pairwise: all three row products equal $+I_4$, the first two column products equal $+I_4$, and the third column product equals $(X \otimes X)(Z \otimes Z)(Y \otimes Y) = (-Y \otimes Y)(Y \otimes Y) = -I_4$ because $(XZ) \otimes (XZ) = (-iY) \otimes (-iY) = -Y \otimes Y$. Since every one of the $9$ observables belongs to **exactly two** of these $6$ contexts (one row and one column), any noncontextual assignment $\nu(O) \in \{\pm 1\}$ respecting the operator product sign on every row and column would make the product of the three row equations equal $(+1)(+1)(+1) = +1$ and the product of the three column equations equal $(+1)(+1)(-1) = -1$, whereas both equal $\prod_O \nu(O)^2 = +1$ — an immediate parity contradiction.
 
-Expanding from this 9-point subgrid to the full 15-point, 15-line symplectic configuration of nontrivial two-qubit Pauli observables — or more generally to any 4-dimensional nondegenerate $\mathbb{F}_2$-symplectic subspace embedded in the $N$-qubit Pauli group for $N \ge 2$ (the symplectic generalized quadrangle $W(3,2)$, known as a linear doily) — reveals an intrinsic parity invariant independent of the ambient qubit count $N$. In the Lean formalization on $(\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ (`Fin N → ZMod 2 × ZMod 2`), `canonicalLabel` sends $(0,0), (0,1), (1,0), (1,1)$ to the single-qubit Pauli matrices $I_2, Z, X, Y$ (with $Y = iXZ = \bigl(\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\bigr)$), and $\operatorname{observable}(v)$ takes the corresponding $N$-fold Kronecker Pauli word; the binary symplectic form is
+Expanding from this 9-point subgrid to the full 15-point, 15-line symplectic configuration of nontrivial two-qubit Pauli observables — or more generally to any 4-dimensional nondegenerate $\mathbb{F}_2$-symplectic subspace embedded in the $N$-qubit Pauli group for $N \ge 2$ (the symplectic generalized quadrangle $W(3,2)$, known as a linear doily) — reveals an intrinsic parity invariant independent of the ambient qubit count $N$. On $(\mathbb{Z}_2 \times \mathbb{Z}_2)^N$, map $(0,0), (0,1), (1,0), (1,1)$ to the single-qubit Pauli matrices $I_2, Z, X, Y$ (with $Y = iXZ = \bigl(\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\bigr)$), and let $\operatorname{observable}(v)$ denote the corresponding $N$-fold Kronecker Pauli word; the binary symplectic form is
 
 $$
-B(v, w) := \sum_{j \in \mathrm{Fin}\,N} \bigl(v_{j,1} w_{j,2} + v_{j,2} w_{j,1}\bigr) \in \mathbb{Z}_2,
+B(v, w) := \sum_{j=0}^{N-1} \bigl(v_{j,1} w_{j,2} + v_{j,2} w_{j,1}\bigr) \in \mathbb{Z}_2,
 $$
 
-which vanishes precisely when the associated Pauli words commute. A $\mathbb{Z}_2$-submodule $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ satisfies `IsLinearDoily U` when $\operatorname{finrank}_{\mathbb{Z}_2} U = 4$ and $B$ is nondegenerate on $U$ ($\forall u \in U,\; (\forall w \in U,\, B(u, w) = 0) \implies u = 0$). Its $15$ nonzero vectors form $\operatorname{points}(U) := \{v \in U \mid v \neq 0\}$, and its $15$ totally isotropic three-point projective lines form
+which vanishes precisely when the associated Pauli words commute. A $\mathbb{Z}_2$-subspace $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ is a **linear doily** ($\operatorname{IsLinearDoily}(U)$) when $\dim_{\mathbb{Z}_2} U = 4$ and $B$ is nondegenerate on $U$. Its $15$ nonzero vectors form $\operatorname{points}(U) := \{v \in U \mid v \neq 0\}$, and its $15$ totally isotropic three-point projective lines form
 
 $$
 \operatorname{lines}(U) := \bigl\{\ell \subseteq \operatorname{points}(U) \;\big|\; |\ell| = 3 \;\land\; \forall u, v \in \ell,\; u \neq v \implies (u + v \in \ell \;\land\; B(u, v) = 0)\bigr\}.
 $$
 
-Because the three observables on any line $\ell \in \operatorname{lines}(U)$ commute pairwise, their list product $\operatorname{lineProduct}(\ell) := (\ell.\mathrm{toList.map}\;\operatorname{observable}).\mathrm{prod}$ is independent of ordering, and the **negative lines** are collected in $\operatorname{negativeLines}(U) := \{\ell \in \operatorname{lines}(U) \mid \operatorname{lineProduct}(\ell) = -1\}$.
+Because the three observables on any line $\ell \in \operatorname{lines}(U)$ commute pairwise, their operator product $\operatorname{lineProduct}(\ell)$ is order-independent, and the **negative lines** are collected in $\operatorname{negativeLines}(U) := \{\ell \in \operatorname{lines}(U) \mid \operatorname{lineProduct}(\ell) = -1\}$.
 
 ::: {.theorem #thm-doily-negative-line-parity title="Negative-Line Parity Obstruction in a Linear Doily" lean="D5/S3/Quantum/Contextuality/LinearDoilyNegativeLineParity.result"}
-For every natural number $N \ge 2$ and every $\mathbb{Z}_2$-submodule $U \le (\mathrm{Fin}\,N \to \mathbb{Z}_2 \times \mathbb{Z}_2)$, if $U$ is a four-dimensional nondegenerate symplectic subspace (`IsLinearDoily U`), then the cardinality of its set of negative lines is odd:
+For every natural number $N \ge 2$ and every $\mathbb{Z}_2$-subspace $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$, if $U$ is a four-dimensional nondegenerate symplectic subspace ($\operatorname{IsLinearDoily}(U)$), then the number of its negative lines is odd:
 
 $$
-\forall N \ge 2,\; \forall U \le (\mathrm{Fin}\,N \to \mathbb{Z}_2 \times \mathbb{Z}_2),\qquad \operatorname{IsLinearDoily}(U) \implies \operatorname{Odd}\bigl((\operatorname{negativeLines}\,U).\mathrm{card}\bigr).
+\operatorname{IsLinearDoily}(U) \implies \operatorname{Odd}\bigl(|\operatorname{negativeLines}(U)|\bigr).
 $$
 :::
 
 ::: proof
-Because `IsLinearDoily U` supplies $\dim_{\mathbb{F}_2} U = 4$ and nondegeneracy of the restricted symplectic form $B|_{U \times U}$, a symplectic Darboux basis identifies $U$ with the standard two-qubit symplectic space $(\mathbb{Z}_2 \times \mathbb{Z}_2)^2$, preserving all $15$ nonzero points and $15$ isotropic triples $\{u, v, u+v\}$. Tracking the phase factors relating `observable(u) * observable(v)` to `observable(u + v)` across symplectic basis changes shows that sign flips of isotropic line products always occur in even pairs, leaving $(\operatorname{negativeLines}\,U).\mathrm{card} \bmod 2$ invariant; direct enumeration on the canonical two-qubit realization yields $3$ negative lines out of $15$ (an odd number), establishing $\operatorname{Odd}\bigl((\operatorname{negativeLines}\,U).\mathrm{card}\bigr)$ for every embedded linear doily with $N \ge 2$. The full proof is checked by the Lean kernel.
+Nondegeneracy in dimension $4$ gives a symplectic Darboux isomorphism from $U$ to the standard two-qubit symplectic space $(\mathbb{Z}_2 \times \mathbb{Z}_2)^2$, preserving all $15$ points and $15$ isotropic lines; symplectic basis changes flip isotropic line signs only in even pairs, preserving the parity of $|\operatorname{negativeLines}(U)|$, which equals $3$ (odd) on the canonical two-qubit realization. The full proof is checked by the Lean kernel.
 :::
 
 Two scope boundaries keep [@thm-doily-negative-line-parity] sharp (see [Appendix G](appendix-g.md) for the broader stabilizer and contextuality synthesis). First, an odd number of negative lines in the 15-point doily $W(3,2)$ does **not** yield a noncontextual-valuation contradiction simply by multiplying all $15$ line equations together: in the full doily, every point lies on **$3$ lines** (an odd incidence degree rather than $2$), so multiplying all $15$ lines leaves $\prod_v \nu(v)^3 = \prod_v \nu(v)$ uncancelled; [@thm-doily-negative-line-parity] proves the intrinsic symplectic parity invariant `Odd (negativeLines U).card`, whereas the valuation impossibility above comes from the standalone degree-$2$ Peres–Mermin 9-point subgrid calculation. Second, Kochen–Specker contextuality across overlapping commuting contexts obstructs global noncontextual truth-value assignments to noncommuting observables; it neither contradicts ambient unitary reconstruction from a single state family's positive-semidefinite Gram matrix $G = A^* A$ nor reduces to geometric Gram incompatibility ($\det G < 0$).
 
-::: {.remark #rem-gram-hairy-ball-literature title="Hairy Ball and Hopf Obstructions: Literature Result, Not Formalized in This Book"}
-**Literature result, not formalized in this book.** Classical results from differential topology, mathematical physics, and the philosophy of causation frame the geometric discussions in Sections 1, 3, and 4:
+**Which contexts can a best classical assignment miss?** The 15 line equations share the same 15 point values. Use an edge of the complete graph on six vertices for each point and a perfect matching for each line. Each split of the six vertices into two triples gives a grid of six crossing matchings. A ruling is a triple of these matchings that share no edge. Each grid has two rulings.
 
-1. **Poincaré–Hopf index theorem and the Hairy Ball Theorem** (J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965): For any smooth tangent vector field with isolated zeros on a compact oriented manifold $M$, the sum of the indices at its zeros equals the Euler characteristic $\chi(M)$. Because $\chi(S^{2n}) = 2$ for all $n \ge 1$, every continuous tangent field on $S^{2n}$ has a zero (the continuous case follows by smooth approximation), as illustrated on $S^2$ by the two-zero field $v(p) = \vv{e}_3 - (p\cdot\vv{e}_3)p$ of total index $1 + 1 = 2$.
-2. **Hopf principal circle bundle and Dirac monopole potentials** (P. A. M. Dirac, *Proc. R. Soc. A* **133**, 60–72, 1931, DOI [10.1098/rspa.1931.0130](https://doi.org/10.1098/rspa.1931.0130); M. Nakahara, *Geometry, Topology and Physics*, 2nd Ed., 2003): The Hopf fibration $S^1 \hookrightarrow S^3 \to S^2$ is a principal circle bundle whose first Chern number has magnitude $1$. Because a global continuous section would trivialize the bundle, no such section exists. With the Dirac monopole connection potentials $A_N = \frac{1}{2}(1 - \cos\theta)\,d\varphi$ and $A_S = -\frac{1}{2}(1 + \cos\theta)\,d\varphi$, one has $A_N - A_S = d\varphi$ and curvature $F = \frac{1}{2}\sin\theta\,d\theta\wedge d\varphi$ with $\frac{1}{2\pi}\int_{S^2} F = 1$ (under this connection convention; spin-up Berry curvature for $\gamma_B = -\Omega/2$ has the opposite sign). Do not conflate the tangent bundle $TS^2$ (Euler number $2$) with the Hopf line bundle (Chern number $\pm 1$).
-3. **Parallelizability of the rotor group $S^3 \cong \mathrm{SU}(2) \subset \mathrm{Cl}^+_{3,0}$**: Unit rotors form the norm-one sphere $S^3 \cong \mathrm{SU}(2)$ in the even Clifford algebra $\mathrm{Cl}^+_{3,0}$, which has $\chi(S^3) = 0$ and is globally parallelized by the explicit frame $(pI_x, pI_y, pI_z)$ (rather than inferring parallelizability from $\chi(S^3) = 0$ alone). The map $\mathrm{SU}(2) \to \mathrm{SO}(3)$ is a double cover, not an isomorphism, and parallelizability of the total space $S^3$ does not yield a global section over $S^2$.
-4. **Berry phase as bundle holonomy** (M. V. Berry, *Proc. R. Soc. A* **392**, 45–57, 1984, DOI [10.1098/rspa.1984.0023](https://doi.org/10.1098/rspa.1984.0023); B. Simon, *Phys. Rev. Lett.* **51**, 2167, 1983, DOI [10.1103/PhysRevLett.51.2167](https://doi.org/10.1103/PhysRevLett.51.2167)): For the adiabatically transported spin-up eigenline with dynamical phase removed and orientation fixed, the geometric phase is $\gamma_B = -\Omega/2$. This holonomy persists when all complex information is retained, and pairwise Gram consistency never erases physical noncommutativity.
-5. **Hume's problem of causation, Spinoza's geometric necessity, and timeless quantum correlations** (D. Hume, *A Treatise of Human Nature*, 1739 / *An Enquiry Concerning Human Understanding*, 1748; B. Spinoza, *Ethica, Ordine Geometrico Demonstrata*, 1677, Part I, Prop. 17 Scholium; and, as developed further in [Chapter 25](ch29-timeless-causality-and-gram-space.md), B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967, and D. N. Page, W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983): The algebraic core of Section 4's discussion of order-independence and causal rigidity is the positive-semidefinite Gram determinant constraint $\det G(\mathbf{A},\mathbf{B},\mathbf{C}) \ge 0$ together with [@thm-gram-unitary-reconstruction]; connecting this structure to Hume's critique of temporal causation, Spinoza's geometric determinism, and timeless quantum states belongs to the philosophical and physical interpretation layer and is not formalized in the Lean codebase.
+::: {.theorem #thm-doily-optimal-assignments title="Exact mismatch patterns and optimal assignments in one doily" lean="D5/S3/Quantum/Contextuality/DoilyOptimalAssignments.result"}
+For the 15 labeled contexts, encode the point valuation by a binary vector $x$ and the quantum line signs by a binary vector $s$. If the quantum signs have odd parity in each of the ten grids, the attainable mismatch sets are exactly those that meet every grid oddly. There are 1,024 such sets and each has exactly 32 labeled point valuations.
+
+At least three contexts are missed. A set of three occurs exactly when it is one of the two rulings of one grid. There are 20 distinct optimal sets and 640 optimal labeled valuations. The standard two-qubit Pauli doily gives the stated incidence model and satisfies the odd-grid hypothesis. Flipping a representative sign along with the assigned value at that point preserves every mismatch.
+:::
+
+::: proof
+Let $A$ add the point bits along each line and let $G$ add the line bits in each grid. Then the mismatch is $s+Ax$. Each point occurs twice or zero times in each grid, so $GA=0$. The incidence equations give $\ker G=\operatorname{im}A$ and exactly five free binary coordinates in $\ker A$. Thus grid parity is sufficient, and each attainable set has $2^5$ assignments.
+
+A missed line belongs to four grids. Three misses give twelve grid incidences and force one grid to contain all three and each other grid one. Two lines sharing a point in the first grid would lie together in a second grid, so the missed lines are disjoint. Conversely, each pair of lines in a ruling has its own grid as their only common grid. The nine remaining incidences go one apiece to the other grids. Every ruling therefore meets all the odd checks. The full proof is checked by the Lean kernel.
+:::
+
+A best valuation satisfies twelve of the fifteen constraints. This strengthens the one-grid contradiction by identifying every way to place the three misses across one full labeled doily. The contextuality degree three is established in [Muller et al., Proposition 1](https://arxiv.org/html/2206.03599v2#S2.SS3). The grid incidence and ruling necessity also appear in [Li, Gupta and Ganesh, §4](https://arxiv.org/html/2610.26465v1#S4).
+
+::: {.remark #rem-gram-hairy-ball-literature title="Hairy Ball and Hopf Obstructions: Literature Sources and Scope Summary (Literature Result, Not Formalized in This Book)"}
+**Literature result, not formalized in this book.** Classical sources and scope boundaries for the differential topology, geometric phase, and causal philosophy used in Sections 1, 3, and 4 (with explicit formulas already stated in [@rem-berry-pancharatnam-holonomy-literature] and [@rem-hopf-dirac-monopole-literature]):
+
+1. **Poincaré–Hopf index theorem and the Hairy Ball Theorem** (J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965): Because $\chi(S^{2n}) = 2 \neq 0$ for all $n \ge 1$, every continuous tangent vector field on $S^{2n}$ vanishes somewhere (the continuous case follows by smooth approximation).
+2. **Hopf principal circle bundle and Dirac monopole potentials** (P. A. M. Dirac, *Proc. R. Soc. A* **133**, 60–72, 1931, DOI [10.1098/rspa.1931.0130](https://doi.org/10.1098/rspa.1931.0130); M. Nakahara, *Geometry, Topology and Physics*, 2nd Ed., 2003): The principal circle bundle $S^1 \hookrightarrow S^3 \to S^2$ has $|c_1| = 1$ and admits no global continuous section; do not conflate it with $TS^2$ (Euler number $2$), and note that Dirac's monopole curvature has the opposite sign from the spin-up Berry curvature for $\gamma_B = -\Omega/2$.
+3. **Parallelizability boundaries on $S^3 \cong \mathrm{SU}(2)$**: Global parallelizability of $S^3$ comes from the explicit left-invariant frame of [@rem-hopf-dirac-monopole-literature] rather than from $\chi(S^3) = 0$ alone; $\mathrm{SU}(2) \to \mathrm{SO}(3)$ is a $2:1$ double cover, and triviality of $TS^3$ provides no global section of $S^3 \to S^2$.
+4. **Berry phase as bundle holonomy** (M. V. Berry, *Proc. R. Soc. A* **392**, 45–57, 1984, DOI [10.1098/rspa.1984.0023](https://doi.org/10.1098/rspa.1984.0023); B. Simon, *Phys. Rev. Lett.* **51**, 2167, 1983, DOI [10.1103/PhysRevLett.51.2167](https://doi.org/10.1103/PhysRevLett.51.2167)): Closed-loop holonomy persists when all complex phases are retained, and pairwise Gram consistency never erases physical noncommutativity.
+5. **Hume's problem of causation, Spinoza's geometric necessity, and timeless quantum correlations** (D. Hume, *A Treatise of Human Nature*, 1739 / *An Enquiry Concerning Human Understanding*, 1748; B. Spinoza, *Ethica*, 1677, Part I, Prop. 17 Scholium; and, as developed further in [Chapter 25](ch29-timeless-causality-and-gram-space.md), B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967, and D. N. Page & W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983): The algebraic core of Section 4 is $\det G(\mathbf{A},\mathbf{B},\mathbf{C}) \ge 0$ together with [@thm-gram-unitary-reconstruction]; its connection to Hume, Spinoza, and timeless quantum states belongs to the interpretive layer and is not formalized in Lean.
 :::
 
 ::: {.viz src="berry-loop" height="560"}

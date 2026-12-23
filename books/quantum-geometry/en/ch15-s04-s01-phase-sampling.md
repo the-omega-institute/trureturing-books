@@ -1,22 +1,15 @@
 # K.1 Actual counting distributions and phase sampling {#sec-ch15-s04-s01-phase-sampling}
 
 ::: {.corollary #cor-finite-poisson-period title="Finite Poisson Summation over an Additive Subgroup of ZMod m" lean="D5/S3/Fourier/FinitePoisson.finite_poisson_summation"}
-Let $m \in \mathbb{N}$ with `[NeZero m]`, let $H : \mathrm{AddSubgroup}(\mathrm{ZMod}\,m)$ be an additive subgroup, and let $f : \mathrm{ZMod}\,m \to \mathbb{C}$ be any complex-valued function. Then
+Let $m > 0$ be a positive integer, let $H \le \mathbb{Z}/m\mathbb{Z}$ be an additive subgroup, and let $f : \mathbb{Z}/m\mathbb{Z} \to \mathbb{C}$ be any complex-valued function. Then its sum over $H$ equals the scaled sum of its unnormalized discrete Fourier transform $\widehat{f}$ over the annihilator $H^\perp = \mathrm{annihilator}(H)$:
 
 $$
-\sum_{h : H} f(h.1) = \frac{(\mathrm{Fintype.card}\,H : \mathbb{C})}{(m : \mathbb{C})} \cdot \sum_{k : \mathrm{annihilator}(H)} \mathrm{ZMod.dft}\,f\,k.1.
+\sum_{h \in H} f(h) = \frac{|H|}{m} \cdot \sum_{k \in H^\perp} \widehat{f}(k).
 $$
 :::
 
 ::: proof
-Expanding `ZMod.dft` on the right-hand side and interchanging the finite sums over $k \in \mathrm{annihilator}(H)$ and $x \in \mathrm{ZMod}\,m$ gives
-
-$$
-\sum_{k : \mathrm{annihilator}(H)} \mathrm{ZMod.dft}\,f\,k.1
-= \sum_{x \in \mathrm{ZMod}\,m} f(x) \sum_{k : \mathrm{annihilator}(H)} \mathrm{character}(-k.1)(x).
-$$
-
-Since negation $k \mapsto -k$ is a bijection on the subgroup $\mathrm{annihilator}(H)$, [@prop-finite-character-cancellation] reduces the inner sum to $|\mathrm{annihilator}(H)|$ for $x \in H$ and $0$ for $x \notin H$. Multiplying by $\frac{|H|}{m}$ and using the cardinality identity $|H| \cdot |\mathrm{annihilator}(H)| = m$ cancels the prefactor to $1$, leaving $\sum_{h : H} f(h.1)$. The full proof is checked by the Lean kernel.
+Expanding the discrete Fourier transform on the right-hand side and interchanging the finite sums over $k \in H^\perp$ and $x \in \mathbb{Z}/m\mathbb{Z}$ yields $\sum_{x} f(x) \sum_{k \in H^\perp} \chi_{-k}(x)$. Since negation $k \mapsto -k$ is a bijection on $H^\perp$, [@prop-finite-character-cancellation] reduces the inner sum to $|H^\perp|$ for $x \in H$ and $0$ for $x \notin H$. Multiplying by $|H|/m$ and applying the cyclic cardinality identity $|H| \cdot |H^\perp| = m$ cancels the prefactor to $1$, leaving $\sum_{h \in H} f(h)$. The full proof is checked by the Lean kernel.
 :::
 
 
@@ -39,7 +32,7 @@ $$
 \operatorname{probability}\!\left(2^n,\frac{s.\operatorname{val}}{r},y\right).
 $$
 
-Here `normSquared` sums the squared moduli over every one of the $D$ physical target coordinates. The input is the record's computational basis vector at coordinate $1$; the equality gives the marginal probability of the specified counting outcome after summing over the entire work register.
+Here $\operatorname{normSquared}$ sums the squared moduli over every one of the $D$ physical target coordinates. The input is the record's computational basis vector at coordinate $1$; the equality gives the marginal probability of the specified counting outcome after summing over the entire work register.
 :::
 
 ::: proof
@@ -125,7 +118,7 @@ d_Q(\theta,j)&=\left\|\left(\theta-\frac{j.\operatorname{val}}Q:\mathbb R/\mathb
 \end{aligned}
 $$
 
-The last line is exactly Lean's `UnitAddCircle` norm: circular distance after reducing the error modulo integers, with values in $[0,1/2]$. We use $\varepsilon$ for the radius to distinguish it from the label reflection $\rho$ below.
+The last line is the circular distance after reducing the error modulo integers, with values in $[0,1/2]$. We use $\varepsilon$ for the radius to distinguish it from the label reflection $\rho$ below.
 
 ::: {.theorem #thm-qpe-circular-tail title="Circular-window tail for single-phase QPE" lean="D5/S3/Quantum/QPECircularTail.qpe_circular_tail_le"}
 For every $n\in\mathbb N$, every real phase $\theta\in\mathbb R$, and every real radius $\varepsilon>0$, put $Q=2^n$. Then
@@ -153,116 +146,40 @@ This applies the cited tail and normalization, without introducing another froze
 
 The supplied proof comes from QudeLeap Team's [Lean-QuantumAlg, fixed revision](https://github.com/QudeLeap/Lean-QuantumAlg/tree/971dc8be8a153a116b6d7cd748f984d545861b00), retaining its attribution and Apache 2.0 license. The single-shot estimate appears in Lin Lin, *Lecture Notes on Quantum Algorithms for Scientific Computation*, [arXiv:2201.08309v1](https://arxiv.org/abs/2201.08309v1), §3.5, equations (3.48)–(3.50). This sums only the existing inverse-Fourier single-phase kernel. The candidate-event bound below instead combines the actual mixture, the nearest-grid estimate, and number-theoretic recovery. The tail bound alone supplies no concentration result for every conditioned comb, repeated-sampling law, or factor-extraction guarantee. With a positive final $\mathcal F_+$, first reflect the label by $\rho(k)=(-k)\bmod Q$, as below, before using the same phase.
 
-::: {.remark #rem-shor-actual-input-marginal title="Actual-input derivation and the remaining Shor boundaries"}
-The following actual-input derivation explains the four statements about the marginal, normalization, and pointwise lower bounds. The later [@thm-shor-nearest-candidate] and [@thm-shor-coprime-candidate] give conditional continued-fraction candidate membership; we then use them to bound the probability that a single-run candidate list contains the true order. The boundaries for exact-order selection, repeated sampling, factor extraction, and full algorithmic complexity remain in [@rem-grover-qft-shor-literature].
+::: {.remark #rem-shor-actual-input-marginal title="Actual-input setup, sign reflection, and a non-divisible example"}
+The four frozen theorems above are already checked in full by the Lean kernel for the actual input $|1\rangle$; here we record the underlying physical setup, the sign reflection between $\mathcal F_+$ and $\mathcal F_-$, and a small non-divisible worked example. Conditional continued-fraction recovery follows in [@thm-shor-nearest-candidate] and [@thm-shor-coprime-candidate], while the full algorithmic boundaries remain in [@rem-grover-qft-shor-literature].
 
-**The actual input is $|1\rangle$.** Let the modulus be $N\ge2$ and the natural-number base $a$ satisfy $\gcd(a,N)=1$. The work register has $w$ qubits and dimension $D=2^w$, with only $N\le D$ required. Independently, the counting register has size $Q=2^n$ for any natural number $n$, including $0$. Work basis labels are $t\in\mathrm{Fin}\,D$; the padded modular permutation and its linear action are
-
-$$
-\begin{aligned}
-\pi_a(t)&=\begin{cases}at\bmod N,&t<N,\\t,&N\le t<D,\end{cases}\\
-U_a|t\rangle&=|\pi_a(t)\rangle.
-\end{aligned}
-$$
-
-Coprimality makes multiplication modulo $N$ a permutation, while the extra padding coordinates stay fixed. Set $r=\operatorname{orderOf}(a:\mathrm{ZMod}\,N)>0$ and write $t_j=a^j\bmod N$ for $0\le j<r$. These $r$ basis vectors are distinct, and $U_a|t_j\rangle=|t_{j+1\bmod r}\rangle$. The circuit starts in the basis vector $|1\rangle=|t_0\rangle$: it requires neither prior knowledge of $r$ nor preparation of an unknown eigenstate. The order $r$ is a parameter used to analyze this actual modular cycle.
-
-**Where does the uniform phase mixture come from?** On this cycle define the normalized Fourier vectors
+**Actual input and modular-orbit decomposition.** Let $N\ge 2$, $\gcd(a,N)=1$, work-register dimension $D=2^w\ge N$, and counting capacity $Q=2^n$ ($n\in\mathbb N$, including $n=0$). The padded modular permutation $\pi_a(t)=at\bmod N$ ($t<N$) and $\pi_a(t)=t$ ($N\le t<D$) induces $U_a|t\rangle=|\pi_a(t)\rangle$. The circuit starts in $|1\rangle=|t_0\rangle$ without prior knowledge of $r=\operatorname{orderOf}(a:\mathbb Z/N\mathbb Z)>0$ or preparation of an unknown eigenstate. On the length-$r$ modular cycle $t_j=a^j\bmod N$, the normalized Fourier vectors
 
 $$
-\begin{aligned}
-|u_s\rangle&=\frac{1}{\sqrt r}\sum_{j=0}^{r-1}e^{-2\pi i sj/r}|t_j\rangle,
-\qquad 0\le s<r,\\
-U_a|u_s\rangle&=e^{+2\pi i s/r}|u_s\rangle,\\
-\langle u_s\mid u_{s'}\rangle&=\delta_{ss'},
-\qquad |1\rangle=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}|u_s\rangle.
-\end{aligned}
+|u_s\rangle=\frac{1}{\sqrt r}\sum_{j=0}^{r-1}e^{-2\pi i sj/r}|t_j\rangle\quad(0\le s<r),
+\qquad
+U_a|u_s\rangle=e^{+2\pi i s/r}|u_s\rangle,
+\qquad
+|1\rangle=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}|u_s\rangle
 $$
 
-The negative sign in the first line matches the positive sign in the second: shifting the orbit index from $j$ to $j+1$ extracts $e^{+2\pi i s/r}$. Orthogonality follows by summing $r$th roots of unity. Summing over $s$ then leaves only $j=0$, yielding the last identity. This is a coherent decomposition of a pure state, without assuming an initially sampled classical phase. These vectors span the orbit subspace; they are not asserted to form an eigenbasis of the entire $D$-dimensional work space.
-
-**Two factors of $1/\sqrt Q$ give $1/Q$ in the amplitude.** After uniform preparation of the counting register, the binary control bits apply powers $U_a^{2^j}$. On branch $x=\sum_j x_j2^j$, their product is $U_a^x$. Thus the actual joint state before the Fourier transform is
+give a coherent pure-state decomposition of $|1\rangle$ (spanning only the orbit subspace, not claimed to be an eigenbasis of the full $D$-dimensional work space). Uniform counting preparation and controlled powers yield $|\Psi_{\mathrm{pre}}\rangle = Q^{-1/2}\sum_{x=0}^{Q-1}|x\rangle|a^x\bmod N\rangle$. Under the inverse Fourier transform $\mathcal F_-=\mathcal F_+^{-1}$ (matrix elements $Q^{-1/2}e^{-2\pi i kx/Q}$, combining with uniform preparation into the factor $1/Q$), the work vector and unconditional marginal probability at outcome $k$ are
 
 $$
-|\Psi_{\mathrm{pre}}\rangle
-=\frac{1}{\sqrt Q}\sum_{x=0}^{Q-1}|x\rangle U_a^x|1\rangle
-=\frac{1}{\sqrt Q}\sum_{x=0}^{Q-1}|x\rangle|a^x\bmod N\rangle.
+v_-(k)=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}A_Q(s/r,k)|u_s\rangle,
+\qquad
+P_-(k)=\sum_{t=0}^{D-1}|v_-(k)(t)|^2=\frac{1}{r}\sum_{s=0}^{r-1}p_Q(s/r,k).
 $$
 
-First use the source's inverse transform $\mathcal F_- =\mathcal F_+^{-1}$, whose matrix elements are $Q^{-1/2}e^{-2\pi i kx/Q}$. Let $v_-(k)$ be the work vector at counting outcome $k$ after this transform. Then
+Coordinates outside the orbit, including padding, have zero amplitude, and the uniform weight $1/r$ arises from orbit-eigenstate orthogonality rather than a comb conditioned on a single work outcome; both this expansion and $\sum_k P_-(k)=1$ hold without assuming $r\mid Q$, $Q>r^2$, or $n>0$ (covering the edge cases $n=0$ and $r=1$). Whenever $b$ satisfies the circular nearest-grid condition $|\frac{s}{r}-\frac{b}{Q}-z|\le\frac{1}{2Q}$, the finite geometric sum yields $|A_Q(s/r,b)|\ge\frac{2}{\pi}$, giving the pointwise bound $P_-(b)\ge\frac{4}{r\pi^2}$; because distinct phases $s$ may select the same $b$ (especially for $Q<r$), these pointwise bounds cannot simply be added as distinct measurement events.
+
+**The chapter's positive-exponent convention reflects the output.** Write $\rho(k)=(-k)\bmod Q$ for the label-reflection involution under the least-nonnegative identification of $\mathrm{Fin}\,Q$ with $\mathbb Z/Q\mathbb Z$. Then the positive-exponent transform $\mathcal F_+$ and inverse transform $\mathcal F_-$ satisfy
 
 $$
-\begin{aligned}
-v_-(k)&=\frac{1}{Q}\sum_{x=0}^{Q-1}e^{-2\pi i kx/Q}|a^x\bmod N\rangle\\
-&=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}A_Q(s/r,k)|u_s\rangle,\\
-A_Q(\theta,k)&=\frac{1}{Q}\sum_{x=0}^{Q-1}e^{2\pi i x(\theta-k/Q)},\\
-p_Q(\theta,k)&=|A_Q(\theta,k)|^2.
-\end{aligned}
+(\mathcal F_+f)(\rho(k))=(\mathcal F_-f)(k),
+\qquad
+v_+(\rho(k))=v_-(k),
+\qquad
+P_+(\rho(k))=P_-(k).
 $$
 
-The factor $1/Q$ includes both the $1/\sqrt Q$ from uniform input preparation and the $1/\sqrt Q$ from the inverse Fourier transform. Neither may be omitted.
-
-**The actual probability sums over every work outcome.** The unconditional counting-register marginal is
-
-$$
-\begin{aligned}
-P_-(k)&=\sum_{t=0}^{D-1}|v_-(k)(t)|^2\\
-&=\frac{1}{r}\sum_{s=0}^{r-1}p_Q(s/r,k).
-\end{aligned}
-$$
-
-The left side includes all $D$ coordinates. Coordinates outside the orbit, including the padding, have zero amplitude for this input. On the right, the uniform weight $1/r$ follows from eliminating cross terms with $\langle u_s\mid u_{s'}\rangle=\delta_{ss'}$. This is neither the probability for a single eigenphase nor the comb distribution conditioned on a particular work outcome. For any real phase $\theta$, expanding the square and using orthogonality of $Q$th roots of unity gives a direct normalization check:
-
-$$
-\begin{aligned}
-\sum_{k=0}^{Q-1}p_Q(\theta,k)
-&=\frac{1}{Q^2}\sum_{x,x'=0}^{Q-1}e^{2\pi i(x-x')\theta}
-  \sum_{k=0}^{Q-1}e^{-2\pi i k(x-x')/Q}\\
-&=\frac{1}{Q^2}\sum_{x=0}^{Q-1}Q=1,\\
-\sum_{k=0}^{Q-1}P_-(k)&=\frac{1}{r}\sum_{s=0}^{r-1}1=1.
-\end{aligned}
-$$
-
-Here $x,x'$ both range from $0$ to $Q-1$, so the inner sum is $Q$ precisely when $x=x'$ and is zero otherwise. At $n=0$, $Q=1$, the controlled-power sequence is empty, $A_1(\theta,0)=1$, and the sole counting outcome still has actual probability $P_-(0)=1$. At $r=1$, the orbit consists only of $|1\rangle$ and the mixture has just the phase-$0$ component, so $P_-(0)=1$ and every other counting outcome has probability zero. None of this uses $r\mid Q$, $Q>r^2$, or $n>0$.
-
-**The chapter's positive-exponent convention reflects the output.** Let $e:\mathrm{Fin}\,Q\simeq\mathrm{ZMod}\,Q$ be `ZMod.finEquiv`, identifying labels by their least nonnegative representatives, and write $\rho(k)=e^{-1}(-e(k))$, namely $(-k)\bmod Q$. For any coordinate function $f$ under this identification, the unnormalized negative-exponent `ZMod.dft` used in this section satisfies
-
-$$
-\begin{aligned}
-(\mathcal F_-f)(k)&=\frac{1}{\sqrt Q}(\mathrm{ZMod.dft}\,f)(e(k)),\\
-(\mathcal F_+f)(\rho(k))&=(\mathcal F_-f)(k).
-\end{aligned}
-$$
-
-Thus, if the final transform follows this chapter's $\mathcal F_+$ convention, the same work vector occurs at the reflected label: $v_+(\rho(k))=v_-(k)$, hence $P_+(\rho(k))=P_-(k)$. The phase label remains $s/r$. An inverse-transform outcome near $sQ/r$ corresponds to $\rho(k)$ for the positive transform; changing the Fourier sign cannot silently leave the peak label unchanged.
-
-**The nearest-grid lower bound is pointwise.** Fix any $s\in\mathrm{Fin}\,r$ and $b\in\mathrm{Fin}\,Q$ satisfying the circular nearest-grid condition
-
-$$
-\exists z\in\mathbb Z,\qquad
-\left|\frac{s}{r}-\frac{b}{Q}-z\right|\le\frac{1}{2Q}.
-$$
-
-Either midpoint choice is allowed, including a tie across the $0/1$ seam. Put $\delta=s/r-b/Q-z$; shifting the phase by an integer does not change $A_Q$. If $\delta=0$, then $A_Q(s/r,b)=1$. Otherwise, the finite geometric sum gives
-
-$$
-|A_Q(s/r,b)|
-=\frac{|\sin(\pi Q\delta)|}{Q|\sin(\pi\delta)|}
-\ge\frac{2Q|\delta|}{Q\pi|\delta|}
-=\frac{2}{\pi}.
-$$
-
-The inequalities are $|\sin u|\ge2|u|/\pi$ for $|\pi Q\delta|\le\pi/2$ and $|\sin u|\le|u|$. The denominator is strictly positive in this nonzero branch. Squaring gives separate bounds for a phase component and the actual marginal:
-
-$$
-\begin{aligned}
-p_Q(s/r,b)&\ge\frac{4}{\pi^2},\\
-P_-(b)&\ge\frac{1}{r}p_Q(s/r,b)\ge\frac{4}{r\pi^2},\\
-P_+(\rho(b))&\ge\frac{4}{r\pi^2}.
-\end{aligned}
-$$
-
-The quantifiers cover every $n\ge0$, every phase index $s<r$, and every $b<Q$ satisfying the nearest-grid condition. Different $s$ can select the same $b$, especially when $Q<r$. These pointwise bounds cannot simply be added as though they referred to distinct measurement events.
+Hence if the final transform uses this chapter's $\mathcal F_+$, an inverse-transform peak $k$ near $sQ/r$ moves to the reflected label $\rho(k)$ (with $P_+(\rho(b))\ge\frac{4}{r\pi^2}$); switching the Fourier sign cannot silently leave the peak label unchanged.
 
 **A small non-divisible example: $N=7,a=2,D=8,Q=4,r=3$.** The modular cycle is $1,2,4$, and the state before the transform is
 
@@ -289,7 +206,129 @@ Keep base 2 modulo 7, increase the counting space to eight positions, and report
 
 Each residue pairs two Fourier positions four apart. A cross term from an odd exponent difference changes sign between them and cancels. Exponents 2 and 5 therefore leave only diagonal terms, giving probability 1/4 to each residue. For exponents 0, 3, and 6, the cross term between 0 and 6 survives. It shifts the four residue probabilities by 1/6, 0, −1/6, and 0, respectively. The probability difference for an event is the sum of the differences for its residues. Only residue zero contributes a positive difference, so testing for zero attains the total variation distance of 1/6 between the two conditional distributions.
 
-The frozen mathematical source is [`D5/S3/Quantum/ShorCountingMarginal.lean`](https://github.com/the-omega-institute/trureturing/blob/0ee6636c21a9d8fb2bafd11c91a8fb6247154a25/D5/S3/Quantum/ShorCountingMarginal.lean) at the merged trureturing commit `0ee6636c21a9d8fb2bafd11c91a8fb6247154a25`: its `Parameters.shor_qpe_probability_mixture`, `shor_distribution_normalized`, and `shor_mixture_peak_lower_bound` are cited above, and its `QuantumPhaseEstimationGeneral.qpe_arbitrary_phase_lower_bound` supplies the per-phase estimate. The source parameters `modulus, base, width, dimension, period` correspond to $N,a,w,D,r$; `runQPE` uses $\mathcal F_-$, and `normSquared` sums squared coordinate moduli over the entire work register. The transplant preserves the supplier's Apache 2.0 notice and source reference in the Lean file. The literature basis for the surrounding algorithmic discussion is R. Cleve, A. Ekert, C. Macchiavello, and M. Mosca, *Quantum Algorithms Revisited*, [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016), §§5–6, Eqs. (5.2)–(5.4) and (6.1)–(6.4).
+The frozen declarations above retain their upstream Apache 2.0 notice and source attribution. The literature basis for the surrounding algorithmic discussion is R. Cleve, A. Ekert, C. Macchiavello, and M. Mosca, *Quantum Algorithms Revisited*, [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016), §§5–6, Eqs. (5.2)–(5.4) and (6.1)–(6.4).
 
-The derivation above gives the actual-input marginal, its normalization, and a pointwise nearest-grid lower bound. Below we add $N^2\le Q$, establish conditional candidate membership, and sum the same event within each phase component to obtain a single-run list-membership probability bound. An explicit independent-reset premise then yields an all-pairs least-common-multiple list-event bound for exactly two observations. Certification of each exact-order return, integer factorization, arbitrary correlated repetitions, and full gate complexity retain the boundaries in [@rem-grover-qft-shor-literature]. No guarantee for arbitrary non-power-of-two $Q$, every conditioned posterior comb, or hardware implementation follows here.
+The results above establish the actual-input marginal, its normalization, and a pointwise nearest-grid lower bound. Below we add $N^2\le Q$, establish conditional candidate membership, and sum the same event within each phase component to obtain a single-run list-membership probability bound. An explicit independent-reset premise then yields an all-pairs least-common-multiple list-event bound for exactly two observations. Certification of each exact-order return, integer factorization, arbitrary correlated repetitions, and full gate complexity retain the boundaries in [@rem-grover-qft-shor-literature]. No guarantee for arbitrary non-power-of-two $Q$, every conditioned posterior comb, or hardware implementation follows here.
 :::
+
+## Exact worst phases for the circular window
+
+Define the inclusive tail and the folded offset by
+
+$$
+T_Q(\theta,\varepsilon)=\sum_{\varepsilon\le d_Q(\theta,j)}p_Q(\theta,j),
+\qquad a=\operatorname{dist}(Q\theta,\mathbb Z)\in[0,1/2],
+\qquad r=Q\varepsilon.
+$$
+
+The radius $r$ is measured in grid spacings. The offset $a$ identifies a phase up to grid translation and reflection. For each $a\in[0,1/2]$ the phase $\theta=a/Q$ realizes it. The [circular kernel formula](lean:D5/S3/Quantum/QPECircularTailThreshold.probability_circular_kernel) gives probability $1$ at $d_Q=0$, and at positive distance gives
+
+$$
+p_Q(\theta,j)=\left(\frac{\sin(\pi a)}{Q\sin(\pi d_Q(\theta,j))}\right)^2.
+$$
+
+::: {.theorem #thm-qpe-tail-full-mass title="Exact threshold for full tail mass" lean="D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_one_iff"}
+For every $Q=2^n$ with $n\in\mathbb N$, and all real $\theta,\varepsilon$,
+
+$$
+T_Q(\theta,\varepsilon)=1\quad\Longleftrightarrow\quad r\le a.
+$$
+:::
+
+::: proof
+The minimum circular label distance in grid units is $a$. A nearest-integer lift of $Q\theta$ realizes this distance and gives a label of positive probability. If $r\le a$ every label enters the tail. If $r>a$ this positive-probability label is excluded, and normalization makes the remaining mass strictly smaller than one.
+:::
+
+Thus for $0<r\le1/2$ the maximum is one, attained precisely at offsets $a\ge r$. For $r\le0$ every phase has tail one.
+
+For an even grid $Q=2M$, the [folding permutation](lean:D5/S3/Quantum/QPECircularTailThreshold.evenGrid_fold) orders the distances in grid units as
+
+$$
+a,\;1-a,\;1+a,\;2-a,\;2+a,\;\dots,\;(M-1)-a,\;(M-1)+a,\;M-a.
+$$
+
+For $M=1$ this list consists of $a,1-a$. Consecutive ranks tie at $a=0$ or $a=1/2$. Write $D_i(a)$ for rank $i$, starting at zero, and let $F_N(a)$ denote the probability mass after discarding the first $N$ ranks at phase $a/Q$. The [rank-sum formula](lean:D5/S3/Quantum/QPECircularTailThreshold.evenGridFixedTail_eq_kernel) sums the circular kernel over ranks $i\ge N$. The [inclusive count identity](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_evenGridFixedTail) gives, for $M=2^k$,
+
+$$
+T_Q(\theta,\varepsilon)=F_{N(a,r)}(a),\qquad
+N(a,r)=\#\{i:D_i(a)<r\}.
+$$
+
+The strict inequality in the count keeps every boundary label in the tail.
+
+::: {.theorem #thm-qpe-fixed-count-monotonicity title="Strict increase at fixed excluded count" lean="D5/S3/Quantum/QPEFixedTailMonotonicity.evenGridFixedTail_strictMonoOn_and_continuousOn"}
+For $Q=2^{k+1}$ and integers $1\le N<Q$, $F_N$ is continuous and strictly increasing on $[0,1/2]$.
+:::
+
+::: proof
+The common probability numerator is $\sin^2(\pi a)$. For odd $N$, retained distances pair as $j-a,j+a$ with a final singleton $M-a$. Convexity of the reciprocal squared sine makes the denominator weights in each pair nondecreasing with $a$. For even $N$, the pairs are centered at half-integers. Put $b=\pi/Q$ and $t=b(1/2-a)$. If $G(t)$ sums the two reciprocal squared sine weights of a pair, its angles belong to $[b,\pi/2]$. The bounds $G'(0)=0$, $G''\le(2+6/b^2)G$ and monotonicity of $G$ give $G'(t)\le(2+6/b^2)tG(t)$. Since $2+6/b^2<2Q^2$ and $\tan(Qt)\ge Qt$, the pair probability $\cos^2(Qt)G(t)/Q^2$ strictly decreases with $t$. The finite Fourier amplitude expression gives continuity, including the endpoints.
+:::
+
+Now take $1/2<r<M$ and write $r=m+s$ with $m\in\mathbb N$ and $0\le s<1$.
+
+::: {.theorem #thm-qpe-tail-midpoint title="Midpoint maximum" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_midpoint_maximum"}
+For $Q=2^{k+1}$, $m<M$ and $0\le s\le1/2$ in the preceding radius range,
+
+$$
+T_Q(\theta,\varepsilon)\le F_{2m}(1/2)
+$$
+
+with equality exactly at $a=1/2$.
+:::
+
+::: proof
+At positive offset, the strict good count is $2m+1$ for $a<s$ and $2m$ for $a\ge s$. At $a=0$ the entire probability is at the center rank, which is excluded in this radius range. Since excluding more ranks cannot increase mass, strict monotonicity bounds each positive offset by the midpoint, where the count is $2m$.
+:::
+
+::: {.theorem #thm-qpe-tail-boundary-maximum title="Boundary and midpoint candidates" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_boundary_or_midpoint_maximum"}
+For $Q=2^{k+1}$, $0\le m<M$ and $1/2<s<1$, set
+
+$$
+b=1-s,\qquad L=F_{2m+1}(b),\qquad U=F_{2m+2}(1/2).
+$$
+
+Then $T_Q(\theta,\varepsilon)\le\max(L,U)$, with equality exactly when
+
+$$
+(a=b\ \text{and}\ U\le L)\quad\text{or}\quad
+(a=1/2\ \text{and}\ L\le U).
+$$
+:::
+
+::: proof
+On $0<a\le b$, the strict good count is $2m+1$. On $b<a\le1/2$, it is $2m+2$. The first interval includes the exact radius-equality point. Each nonempty retained sum increases strictly on its interval, so the largest values occur at their right endpoints. If $2m+2=Q$, the second sum is zero while $L>0$. The center has tail zero.
+:::
+
+::: {.theorem #thm-qpe-tail-unique-switch title="Unique switch between candidates" lean="D5/S3/Quantum/QPECircularTailMaximum.evenGridFixedTail_unique_radius_switch"}
+If $Q=2^{k+1}$ and $2m+2<Q$, there is a unique $b\in(0,1/2)$ satisfying
+
+$$
+F_{2m+1}(b)=F_{2m+2}(1/2).
+$$
+:::
+
+::: proof
+The strictly increasing continuous function on the left starts at zero and ends above the positive value on the right. The difference at the midpoint is the probability of rank $2m+1$, which is positive there. The intermediate value theorem gives a unique crossing.
+:::
+
+As the fractional radius $s$ increases, $b=1-s$ decreases. The boundary candidate wins before this crossing and the midpoint wins after it, with both maximizing at equality. If the midpoint sum is empty, the boundary candidate wins throughout.
+
+::: {.theorem #thm-qpe-tail-antipodal title="Antipodal and larger radii" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_large_radius"}
+For every $Q=2^n$ and $\varepsilon\ge1/2$,
+
+$$
+T_Q(\theta,\varepsilon)=
+\begin{cases}
+1 & Q=1,\ \varepsilon=1/2,\ a=1/2,\\
+0 & \text{otherwise}.
+\end{cases}
+$$
+:::
+
+::: proof
+A distance greater than $1/2$ is impossible on the circle. At equality on an even grid the antipodal label can occur only for a grid-center phase, whose mass is entirely at its center. On the singleton grid the sole label has probability one and its distance is $a$.
+:::
+
+Together with the full-mass threshold, this also classifies the singleton grid at every real radius.
+
+For two labels the [exact tail formula](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_two) is $1$ if $r\le a$, $\sin^2(\pi a/2)$ if $a<r\le1-a$, and $0$ otherwise. In particular, for $1/4<\varepsilon<1/2$ the [two-label maximum](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_two_middle) is $\sin^2(\pi(1/2-\varepsilon))$, attained precisely at $a=1-2\varepsilon$. At $Q=2,\varepsilon=1/3$, phase $\theta=1/3$ has tail $1/4$, while the midpoint phase $\theta=1/4$ has tail zero. The exact radius boundary determines the worst phase in this example.

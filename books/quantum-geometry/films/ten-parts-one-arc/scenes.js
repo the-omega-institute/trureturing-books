@@ -826,8 +826,6 @@ SCENES.close = S => {
       txt(r.short, x + wh + 12, y, { size, fam: F.mono, w: 700, c: C.lean, a: p3 });
     });
   }
-  const pin = DATA.pin || {};
-  if (pin.commit) txt(`github.com/${pin.repo} @ ${pin.commit.slice(0, 12)}`, cx, 800, { size: 20, fam: F.mono, align: 'center', c: C.dim, a: p3, ls: 1 });
 };
 
 /* ======================================================================= */

@@ -25,7 +25,7 @@ $$
 
 平方截断项使用相位 $e^{i\gamma_\rho\ln(x)/2}$，其平方是同一零点在 $\phi(\ln x)$ 中的相位。剩余对数密度受常数倍的 $x^{-3/10}$ 控制。在实际窗口上积分保留两端，误差界因而随窗口收缩而消失。[Costa Pereira 夹逼的复述](https://arxiv.org/html/2002.11068v2#S3.E16)
 
-这条估计也反推 RH。利用绝对收敛和已知的临界带界，两个端点原函数在截止点至少为 $1$ 时一致有界。立方项与幂次余项也都一致有界。如果这条估计对所有右端点成立，固定一个满足条件的 $a$ 后，$E(a,B)$ 随 $B$ 增长始终有界。若 RH 不成立，取 $B\ge a^2$，宽窗定理给出超出 $2\ln(B/a)$ 任意多的实际窗口质量。完整证明由 Lean 内核检查。
+这条估计也反推 RH。利用绝对收敛和已知的临界带界，两个端点原函数在截止点至少为 $1$ 时一致有界。立方项与幂次余项也都一致有界。如果这条估计对所有右端点成立，固定一个满足条件的 $a$ 后，$E(a,B)$ 随 $B$ 增长始终有界。若右半带存在零点，宽窗定理的发散判据会给出任意大的超额，与这一有界性矛盾。[@thm-right-half-strip-rh-forms] 因而给出临界线定位。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-ch31-rh-prime-fifth-window title="实际素数窗口的五次幂项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/RHFifthWindow.prime_window_fifth_of_rh"}

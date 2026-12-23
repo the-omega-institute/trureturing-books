@@ -1,0 +1,56 @@
+{
+  "voice": "af_heart",
+  "speed": 0.98,
+  "say": {"Cayley": "Kaylee", "Klein": "Kline"},
+  "music": {"bpm": 84, "progression": "a-minor"},
+  "scenes": [
+    {"id": "open", "name": "ONE SEAM", "lead": 2.4, "tail": 1.0, "music": [1.0, 0.4, 0.4, 0.0, 0.1], "lines": [
+      ["Four lanes run around a loop. One seam joins them with a twist.", "四条轨道绕成一圈，一道折缝把它们扭转着接起来。"],
+      ["Cross the seam once. Are you back where you started?", "穿过折缝一次，你回到原位了吗？"]
+    ], "cues": [{"line": 1, "at": 1.2, "kind": "chime"}]},
+    {"id": "fold", "name": "MIRROR FOLD", "lead": 0.5, "tail": 1.4, "music": [0.9, 0.5, 0.7, 0.0, 0.3], "lines": [
+      ["First, a simpler fold. Two points lie one way, at radius seven and one seventh.", "先看一个更简单的折叠。沿同一方向取两点，半径是 7 和 1/7。"],
+      ["The Cayley map puts both on the unit three-sphere. Only the sign of w tells them apart.", "凯莱映射把两点都送上单位三维球面，只有 w 的正负不同。"],
+      ["Drop that sign, and the two points become one.", "去掉这个符号，两点就成了一点。"]
+    ], "cues": [{"line": 2, "at": 1.5, "kind": "chime"}]},
+    {"id": "shell", "name": "CORE AND SHELL", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.8, 0.4, 0.4], "lines": [
+      ["Next, give each of three axes two bits: sixty-four states.", "再给三根轴各配两位，一共 64 个态。"],
+      ["When the bits match on every axis, the state is diagonal. Eight are. Fifty-six are not.", "每根轴上两位都相同，才是对角态：有 8 个，其余 56 个不是。"],
+      ["Forty-two is one zero, one zero, one zero. Not diagonal.", "42 写成 10 10 10，它不是对角态。"]
+    ]},
+    {"id": "space", "name": "SPHERE TO KLEIN", "lead": 0.8, "tail": 1.5, "music": [1.0, 0.75, 0.75, 0.55, 0.4], "lines": [
+      ["Look straight down one of the three axes. Two look like lines. The third looks like a point.", "沿一根轴看去，另两根是线，正对着你的这根缩成了一个点。"],
+      ["Move sideways. The point stretches into view. All three axes were there all along.", "把视线移向一侧。点拉成了线，三根轴一直都在。"],
+      ["Watch the tip of one axis turn towards the next. It traces a quarter circle.", "看一根轴的端点转向下一根轴，画出四分之一圆。"],
+      ["Complete the circle. Repeat in the other two planes, each at right angles to the others.", "把圆画完。再沿另外两个平面各画一圈，三个平面两两垂直。"],
+      ["Stretch a curved triangle between three arcs. Eight such patches cover the sphere.", "在三段弧之间铺一块曲面三角形。八块恰好铺满球面。"],
+      ["Follow the gold patch around the back. Turning the view leaves the sphere intact.", "跟着金色小块绕到背面。转动视角，球面仍完好无缺。"],
+      ["Now change the surface itself. Remove a cap at each of two opposite poles.", "现在改变曲面本身。在两个相对的极点各去掉一顶帽。"],
+      ["Two rims appear. Straighten the belt between them into a tube.", "两条边界露了出来。把中间的球带拉直，就成了圆筒。"],
+      ["Mark four places on each rim. Joining matching numbers in order would make a torus.", "在两端各标出四个位置。若按原顺序对接，就得到环面。"],
+      ["Instead, reverse the order. Zero and two stay put. One and three trade places.", "这次反过来接。零和二不动，一和三互换。"],
+      ["Watch the tube bend. Its cross section folds into a figure eight as the ends meet.", "看圆筒弯过来。截面折成八字形，两端逐渐靠拢。"],
+      ["Glue the rims with that reversal. The result is a Klein bottle.", "按刚才的反向对应粘合两端，就得到克莱因瓶。"],
+      ["Look from the side, then from above. Two sheets pass through each other in this three-dimensional picture.", "先从侧面看，再从上方看。在这个三维图像里，两层曲面相互穿过。"],
+      ["They stay separate on the surface. A traveller cannot switch sheets at the crossing.", "曲面上这两层依然分开。沿曲面走，不能在自交处换层。"],
+      ["Follow the cyan track from zero. One turn takes us home.", "从零出发，沿青色轨道走一圈就回到原处。"],
+      ["Now follow the amber marker from one along the magenta track. One turn lands on three.", "从一出发，跟着琥珀色亮点沿品红轨道走。一圈后到了三。"],
+      ["Go around again. Only now are we back at one.", "再绕一圈，这才回到一。"],
+      ["In four rows of four points, eight return in one turn. Eight need two.", "四行，每行四点。八个点一圈回位，另八个要两圈。"]
+    ], "cues": [{"line": 4, "at": 2.2, "kind": "chime"}, {"line": 11, "at": 1.2, "kind": "impact"}, {"line": 16, "at": 2.2, "kind": "chime"}]},
+    {"id": "project", "name": "TWELVE TO THREE", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.9, 0.5, 0.5], "lines": [
+      ["A separate map takes twelve bits and keeps just three.", "另一个独立的投影，从 12 位里只留下 3 位。"],
+      ["The other nine are free, so five hundred twelve inputs share each output.", "剩下 9 位任意取值，所以每个输出对应 512 个原像。"],
+      ["There are eight outputs. An output alone cannot say where you came from.", "输出一共 8 个。只看输出，认不出你从哪里来。"]
+    ]},
+    {"id": "count", "name": "ANOTHER COUNT", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.7, 0.8, 0.5, 0.4], "lines": [
+      ["Now split each twelve-bit word into a six-bit input and a six-bit output. Is the input diagonal? Is the output?", "现在把每个十二位字分成六位输入和六位输出。输入是对角态吗？输出呢？"],
+      ["In blocks of sixty-four, that gives one, seven, seven, and forty-nine.", "每块 64 个，得到 1、7、7、49 块。"],
+      ["Combine the two sevens. The ratio is one to fourteen to forty-nine.", "把两组七块合在一起，比例就是一比十四比四十九。"],
+      ["These are counts. Any link to observed cosmic abundances remains unproved.", "这是转移的计数。它与实测宇宙丰度的联系仍待证明。"]
+    ], "cues": [{"line": 3, "at": 3.6, "kind": "stamp"}]},
+    {"id": "close", "name": "HOME", "lead": 0.6, "tail": 4.2, "music": [1.0, 0.5, 0.5, 0.2, 0.2], "lines": [
+      ["So, does the seam bring you home? Zero and two, after one turn. One and three, after two.", "那么，穿过折缝会回到原位吗？0 和 2 一圈就回，1 和 3 要两圈。"]
+    ], "cues": [{"line": 0, "at": 5.7, "kind": "chime"}]}
+  ]
+}

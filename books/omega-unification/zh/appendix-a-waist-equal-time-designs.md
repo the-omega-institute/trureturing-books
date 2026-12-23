@@ -102,7 +102,7 @@ M(t)=h\sqrt{1+t},\qquad U(t)=R\sqrt{2-t}.
 $$
 当 $0\le t\le1$ 时，有 $M>U$，一次接合的最大长度是 $M+U$。
 
-`CERT` 对每格 $[i/128,(i+1)/128]$（$i=0,\dots,127$），用 $T(i/128)$ 给下界，用 $M((i+1)/128)+U(i/128)$ 给上界。外向有理平方根界在每格得到 $T-(M+U)>0.03$。在仓库根目录运行 `python3 books/omega-unification/replay/waist-design-certificates.py` 可复算三项有理区间及倾斜长度夹逼。
+`CERT` 对每格 $[i/128,(i+1)/128]$（$i=0,\dots,127$），用 $T(i/128)$ 给下界，用 $M((i+1)/128)+U(i/128)$ 给上界。外向有理平方根界在每格得到 $T-(M+U)>0.03$。在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/waist-design-certificates.py` 可复算三项有理区间及倾斜长度夹逼。
 
 `ARGUED` 若 $t$ 为负且 $M>U$，由平方根差公式及 $h>R$，一次接合长度上界 $M(t)+U(t)$ 至多为 $M(-t)+U(-t)$。若 $M\le U$，长度上界至多为 $2\sqrt3 R<h+2R\le T$。这覆盖全部取向。固定法向腿长的平方和时，可行极限设计是长度和正交取向所成紧集的闭子集。它排除相等法向腿长，故最优首项系数严格低于 $1/(24\sqrt3)$。
 

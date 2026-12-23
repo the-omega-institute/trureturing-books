@@ -97,65 +97,26 @@ The absolute row sum for the weight of multiplicity two gives this norm. The qua
 
 At fixed $x/y$, increasing $y$ decreases the displayed cost strictly. At $y=1$, the cost is bounded below by $4/[x^2(1-x)]$. The lower bound lets us restrict the search to a closed interval inside $(0,1)$, where continuity gives a minimum. The cost strictly decreases up to $x=2/3$ and has negative derivative there. Every minimizing design therefore uses $y=1$ and $x>2/3$ at every positive scale in the stated range. [Three-point optimum at positive scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
 
-**Uniqueness of the optimal design.** Set $y=1$ and write $s=\sqrt{1-tx}$. Subtract $t^2/2$ from the scaled amplification above and divide by the positive factor $8-2t$ to obtain
+**Uniqueness and errors near the optimum.** Set $y=1$ and write $s=\sqrt{1-tx}$. Subtract $t^2/2$ from the scaled amplification above and divide by the positive factor $8-2t$ to obtain
 $$
 \frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
 + \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
 $$
-On $0<x<1$, the affine factors $x$, $1-x$, and $1-tx$ are all positive. Their negative logarithms are convex. Each reciprocal product is the exponential of a nonnegative weighted sum of these negative logarithms. The exponential is increasing and convex, and the coefficients are nonnegative, so every displayed term is convex. The second derivative of $1/x^2$ is $6/x^4>0$, giving strict convexity of the sum even at $t=1$, where the last term vanishes. A minimum is attained, and every minimizer has $y=1$, so there is exactly one minimizing ordered pair. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+The first three reciprocal terms stay convex after subtracting quadratic terms with coefficients $3$, $1-t/4$, and $1$. The last two are nonnegative multiples of exponentials of nonnegative linear combinations of negative logs of positive affine factors. Strict convexity and attainment at $y=1$ give a unique optimum $(x_t,1)$. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum) Write $C(t,x,y)$ for the scaled inverse norm above. Rationalizing the difference of the normalized costs at $t$ and $1$ gives a term whose logarithm has strong convexity parameter at least $8$. The term is at least $2$, so exponentiation gives a parameter of at least $16$ before multiplication by $1-t$. At $t=1$, clearing positive denominators in the second derivative after subtraction of $64r^2$ reduces its sign to that of a polynomial in $\sqrt{1-r}$. Its Bernstein coefficients are nonnegative on four subintervals. The scale comparison gives $y^3 C(t,x,y)\ge C(t,x_t,1)+(64+8(1-t))(8-2t)(x/y-x_t)^2$. Thus the cost gap bounds the sum of the outer-depth penalty $(1-y^3)C(t,x,y)$ and the weighted squared ratio error. The estimate covers the common-error, multiplicity-three model at $0<t\le1$ and $0<x<y\le1$. [Scale-dependent quadratic cost gap](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_scale_dependent_quadratic_gap) At scale $t=1$ and outer ratio $y=1$, the legal ratio $r=369/625$ has cost $C(1,r,1)<C(1,x_1,1)+69(8-2)(r-x_1)^2$. [Endpoint counterexample](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.endpoint_coefficient_69_fails) At the endpoint $t=y=1$, write $F(r)=(C(1,r,1)-1/2)/6$ and $a=x_1$. The quotient $Q_a(r)=(F(r)-F(a))/(r-a)^2$ extends continuously at $a$ with value $F^{\prime\prime}(a)/2$. It is strictly convex and has a unique minimizer $b$ with $0<b<1491/2116<a$. The minimum $k=Q_a(b)$ lies in $[64,69)$. [Endpoint gap minimizer](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique) **Manual derivation.** Thus $C(1,r,1)\ge C(1,a,1)+6k(r-a)^2$ for $0<r<1$, with equality exactly at $r=a$ or $r=b$. At $a$ the squared distance vanishes. For $r\ne a$, equality means $Q_a(r)=k$, which holds only at $b$. For $t\le 3/8$, the coefficient $64+8(1-t)$ is at least $69$. More generally, for $t\le 1-(k-64)/8$ it is at least $k$. For every $0<t\le1$, put $F_t(r)=(C(t,r,1)-t^2/2)/(8-2t)$ and $a_t=x_t$. The quotient $Q_t(r)=(F_t(r)-F_t(a_t))/(r-a_t)^2$, extended by $F_t^{\prime\prime}(a_t)/2$ at $a_t$, is strictly convex and attains its minimum at a unique point of $(0,1)$. [Unique minimum at every scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.scale_gap_quotient_unique) **Manual derivation.** Its value $k_t=\min Q_t$ is the sharp normalized coefficient for that scale. The outer-depth comparison transfers the bound to all admissible designs. At $y=1$ the original gap is $(8-2t)(F_t(r)-F_t(a_t))$, so every larger coefficient fails at a point with $Q_t(r)$ below it. If the minimum occurs at $r=a_t$, continuity supplies such points with $r\ne a_t$. At every such scale, $Q_t$ is strictly increasing on $[2/3,1)$. The cost optimum satisfies $a_t>2/3$, so the quotient minimizer lies strictly to its left. The positive third derivative of the normalized cost at $r=2/3$ propagates to the right, and the Taylor integral remainder gives the stated monotonicity. [Location of the quotient minimizer](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.scale_gap_quotient_minimizer_left) For every $0<t\le1$ and $0<r<1$, the extended quotient satisfies $Q_t''(r)=\int_0^1 s^2(1-s)F_t^{(4)}(a_t+s(r-a_t))\,ds>0$. Stationarity at $a_t$ removes the first-order term from the quotient. Taylor's integral remainder gives the weight $1-s$, and differentiating twice adds the factor $s^2$. The intervening ratios stay in a compact subinterval of $(0,1)$ for $r$ near each fixed interior ratio. On the diagonal this gives $Q_t''(a_t)=F_t^{(4)}(a_t)/12$. The strictly positive curvature also holds at the actual quotient minimizer $b_t$. [Positive curvature of the extended quotient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleCurvature.gap_quotient_curvature) Write $b_t$ for the minimizing ratio of $Q_t$. The paths $t\mapsto a_t$ and $t\mapsto b_t$ extend as $C^1$ functions through $t=1$ and agree with the original ratios for admissible scales near $1$. With $F(t,r)=F_t(r)$, differentiation of the cost stationarity equation gives $a'_1=-F_{rt}(1,a_1)/F_{rr}(1,a_1)$. The curvature $F_{rr}(1,a_1)$ is at least $2k_1\ge128$ by comparison with the diagonal quotient value. At $b_1$, rational brackets give $F_{rr}(1,b_1)>138$. The derivative in $b$ of the quotient stationarity numerator $F_r(t,b)(b-a)-2(F(t,b)-F(t,a))$ is $(b-a)(F_{rr}(t,b)-2k_t)$ at a stationary ratio. At $t=1$ this is nonzero because $k_1<69$ and $b_1<a_1$. The implicit function theorem gives both local branches, and strict convexity identifies them with the original minima. [Smooth optimizer paths at unit scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one) Write $k_t=Q_t(b_t)$ and $d=a_1-b_1>0$. Stationarity of the quotient cancels the term containing $b'_1$ when differentiating the optimal value. Its left derivative is $[\partial_t F(1,b_1)-\partial_t F(1,a_1)]/d^2-2k_1a'_1/d$. Exact rational enclosures for the optimizer ratios and derivative terms give $-42<k'_-(1)<-41$. Consequently $k_t>k_1$ for admissible $t<1$ sufficiently close to $1$. [Left derivative of the sharp coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUnitSlope.unit_gap_coefficient_left_derivative) The attained coefficient $k_t$ strictly decreases throughout $(0,1]$. [Strict decrease at all positive scales](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingLowGapComparison.gap_strictAntiOn_all_positive) The lower range uses $306$ adjoining rational intervals. In the interval that meets zero, the comparison starts at a positive rational point below the smaller scale, so it uses only admissible positive scales. Rational interval certificates enclose both actual minimizing ratios on each cell and bound the scale derivative of the quotient at a fixed test ratio. For two scales in a cell, use the quotient minimizer at the earlier scale as a test ratio at the later scale. The comparisons join at shared endpoints, including the join at $99/100$. [Strict decrease from three quarters to unit scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters) On the narrower interval $9999/10000\le t\le1$, the fixed-ratio calculation gives the stronger slope bound $-3.85$ for the minimizing ratio at the earlier scale. [Explicit interval estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison) As $t\downarrow0$, the cost-minimizing ratio $a_t$ tends to $2/3$, the quotient-minimizing ratio $b_t$ tends to $1/\sqrt{3}$, and $k_t$ tends to $81/2+27\sqrt{3}$. Strict comparisons for the limiting objectives and convexity at positive scales bracket both moving optima. The normalized cost extends analytically to zero, and the inverse model uses positive scales. [Right limits of the two optimizers and the sharp coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingZeroGap.optimizer_limits_at_zero) The quotient-minimizing ratio satisfies $b_t=1/\sqrt3+((2\sqrt3-3)/81)t+o(t)$. The limiting ratios are separated, so the stationarity equation uses the off-diagonal quotient at sufficiently small positive scales. Factoring the zero-scale term extracts $b_t-1/\sqrt3$ with a factor that stays nonzero at the limit. [Exact right slope of the quotient-minimizing ratio](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/QuotientMinimizerSlope.quotient_minimizer_right_slope) **Manual derivation.** Strict decrease gives $k_t<k_{t/2}$ for each positive scale, so the right limit is the supremum of the positive-scale coefficients. The first-order approach to the endpoint is $k_t=81/2+27\sqrt{3}-(39/8+(17/4)\sqrt{3})t+o(t)$ as $t\downarrow0$. Comparing the quotient at $b_t$ and at the fixed $1/\sqrt{3}$ gives the same first-order rate on both sides of the minimum. [Exact right derivative of the sharp coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleSlope.gap_coefficient_right_slope) Substituting the cost minimizer’s second-order displacement and the quotient minimizer’s first-order displacement into the separated quotient gives $k_t=k_0+Lt-(1373/1152+(101/144)\sqrt{3})t^2+o(t^2)$, with $k_0$ and $L$ the right limit and right derivative above. [Exact second-order term of the sharp coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleQuadratic.gap_coefficient_right_quadratic) The two optimal ratios and the attained coefficient have convergent real Taylor series at zero. There are real analytic functions $A,B,K$ at zero with values $2/3$, $1/\sqrt3$, and $81/2+27\sqrt3$. At every sufficiently small positive scale, $(A(t),B(t))$ is the unique pair of interior ratios for which the second minimizes the extended gap quotient about the first. Its attained value is $K(t)$. A finite quotient minimum gives a quadratic lower bound for the cost with equality at the anchor. Differentiating there makes the anchor a stationary point of the strictly convex cost. The cost and quotient curvatures at their respective zero-scale minima are $729/4$ and $243(2+\sqrt3)$. They give analytic implicit branches, which the convergence of the actual minimizers identifies with the positive-scale optima. The distinct endpoint ratios keep the quotient denominator nonzero near zero. The Taylor series describe this local approach along positive scales, and the inverse sampling model uses $0<t\le1$. [Analytic optimizer paths at zero scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic.optimizer_analytic_at_zero) For each base scale $t_0\in(0,1]$, the two optimal ratios and the attained coefficient agree with three real analytic functions on the admissible part of an open neighborhood of $t_0$. The uniform gap bound and the diagonal quotient value give $F_{t_0}^{\prime\prime}(a_{t_0})\ge128$. The quotient curvature is positive at $b_{t_0}$, and $b_{t_0}<a_{t_0}$. These facts make the radial derivatives of both stationary equations nonzero. The analytic implicit function theorem gives the local branches, and strict convexity identifies them with the optima. Their separation makes the attained quotient analytic along the branches. At $t_0=1$ the neighborhood extends through one, with the optimizer interpretation on $0<t\le1$. [Analytic optimizer paths at positive scales](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleAnalytic.optimizer_analytic_at_positive) At every interior scale $0<t<1$, the attained coefficient satisfies $k'_t<0$. Fix $b_t$ at its minimizing ratio for the base scale $t$, and vary the cost anchor $a_u$ with the scale $u$. The resulting value $G(u)=Q_u(b_t)$ bounds $k_u$ from above and equals it at $u=t$. Analyticity and separation of the ratios give differentiability, so the local minimum of $G(u)-k_u$ gives $G'(t)=k'_t$. The rational certificates give a negative derivative for $G$ on a closed scale interval containing $t$. Its endpoints are distinct, so this derivative agrees with the ordinary derivative even when $t$ is a junction. The paths only need to select their minima near the scale where the derivative is taken. The statement uses the original three anchored readings with common absolute error and multiplicity cap three. [Strictly negative derivative of the attained coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapDerivative.attained_gap_deriv_neg) **Strictly negative scale curvature.** Under the same neighborhood-minimizer hypotheses, the attained coefficient satisfies $k''_t\le-10^{-9}$ at every $0<t<1$. The fixed-ratio quotient $G(u)=Q_u(b_t)$ touches $k_u$ from above at $u=t$. Both are twice differentiable, so $k''_t\le G''(t)$. The moving-anchor stationarity equation and the quotient rule express $(a_t-b_t)^2G''(t)$ in terms of the cost and its partial derivatives. Outward-rounded rational bounds verify that this expression is at most $-10^{-9}$ throughout a closed subdivision of the 562 boxes enclosing the scale, anchor, and quotient minimizer. Since $0<a_t-b_t<1$, the same upper bound holds for $G''(t)$. The conclusion concerns the ordinary second derivative at interior scales, including the junctions of the certified boxes. [Strictly negative second derivative of the attained coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapCurvature.attained_gap_deriv2_neg) **The sharp uniform coefficient.** For every $0<t<1$, the attained coefficient satisfies $k_t>k_1$. For $0<t\le3/4$, two Bernstein certificates give $F_{3/4}''(r)\ge138$ for $0<r<1$. The rationalized scale difference $F_t-F_{3/4}$ is convex, so the quadratic gap quotient at every such scale is at least $69$. Since $k_1<69$, this settles the smaller scales. Strict decrease on $[3/4,1]$ settles the larger scales. [Unit scale uniquely minimizes the coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingGlobalGapMinimum.gap_strictly_minimized_at_unit_scale) For three anchored readings with a common absolute error bound and multiplicity cap three, the greatest constant $K$ such that $C(t,a_t,1)+K(8-2t)(x/y-a_t)^2\le y^3 C(t,x,y)$ for all $0<t\le1$ and $0<x<y\le1$ is $K=k_1$. The full-outer-depth comparison and $k_1\le k_t$ give the bound. Equality at $t=y=1$ and $x=b_1<a_1$ has positive squared displacement, which rules out every larger $K$. [Sharp uniform bound for the original cost](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingGlobalGapMinimum.sharp_uniform_three_design_quadratic_gap)
 
-**How the optimal ratio varies with scale.** Let $x_t$ be the inner ratio of the unique optimal design at scale $t$. For $0<s<t\le1$, one has $x_s<x_t$. With $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$ the normalized cost at $y=1$, rationalization gives
-$$
-F(t,x)-F(s,x)
-=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
-$$
-
-On $2/3<x<1$, the sum $R=\sqrt{1-sx}+\sqrt{1-tx}$ satisfies $0<R\le2$ and $R'\le0$. The derivative of the expression in parentheses is positive because $4(2x-1)>(1-x)^2R$. The cost difference therefore strictly decreases on the interval containing both minimizers. The minimizing inequalities rule out $x_s>x_t$. Equal ratios would make both cost derivatives vanish there, although their difference has negative derivative. This orders the optimal designs for the same common absolute error bound on the three original readings, including at $t=1$. An exact formula for $x_t$ remains open. [Strict ordering by scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
-
-The same three readings can have different accuracies. Let $\alpha,\beta,\gamma$ bound the absolute errors of the original readings at depths $0,tx,ty$, respectively. Allow the error vector to range over the Cartesian product of these three intervals and measure the absolute error in each weight after linear inversion. The following expression gives the largest such error multiplied by the normalization factor $\pi t^3$.
+**Determining the optimal inner ratio.** For the three original readings with a common absolute error bound, let $x_t$ denote the unique optimal inner ratio at scale $0<t\le1$. It satisfies $2/3<x_t<5/7$. At any test ratio $r\in[2/3,5/7]$, set $u=1-r$ and $A=u^2-10u+4$, and define
 
 $$
-\pi t^3\bigl\|L_{x,y}(t)^{-1}\operatorname{diag}(\alpha,\beta,\gamma)\bigr\|_{\infty\to\infty}.
+S(r)=\frac{4u}{A+\sqrt{A^2-8u^3}},\qquad T(r)=\frac{1-S(r)^2}{r}.
 $$
 
-This is a deterministic model of reading errors. For optimal recovery with bounded observation errors, see the work of Ettehad and Foucart. [Source](https://arxiv.org/abs/2004.00192)
+Then $r<x_t$ exactly when $T(r)<t$, and $r=x_t$ exactly when $T(r)=t$. With $s=\sqrt{1-tr}$, the derivative of the normalized cost has the sign of $As-2u-u^2s^2$. Its root in $[0,1]$ is $S(r)$, and strict convexity translates the derivative sign and its zero into comparisons with the optimum. This gives a comparison rule for bisection at any desired precision. If $0<v<t\le1$, then $T(x_v)=v<t$, so $x_v<x_t$. [Exact threshold for the optimum](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold) · [Strict scale order](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered) The displacement per unit scale, $q(t)=(x_t-2/3)/t$, strictly increases on $(0,1]$ and has right limit $5/324$ at zero. Thus $x_t>2/3+(5/324)t$ for every positive admissible scale, and $5/324$ is the largest coefficient for a uniform linear lower bound. At $x_t$, subtract the stationarity polynomial from its value at $s=1$ and rationalize $1-s$. This gives $q(t)=x_t(4-10u-u^2s)/[12(1+s)]$, where $u=1-x_t$ and $s=\sqrt{1-tx_t}$. The numerator increases and the positive denominator decreases with $t$. Boundedness gives $x_t\to2/3$ and the expression for $q$ then gives its limit. [Sharp displacement of the optimum](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingSlope.original_minimizer_sharp_slope) Write $Q(t)=[x_t-2/3-(5/324)t]/t^2$ for the displacement left after subtracting the sharp linear term. Put $d=x_t-2/3$ and $s=\sqrt{1-tx_t}$. Splitting the slope formula at $s=1$ and using $(1-s)/t=x_t/(1+s)$ gives $Q(t)=[23/72+d(10-d)/24]q(t)+x_t^2(x_t^2+8x_t-5)/[24(1+s)^2]$. Both terms increase on $(0,1]$. The first uses $d>0$ and the strict increase of $q$, while the second uses the increase of $x_t$ and the decrease of $s$. Taking $t\to0^+$ gives $Q(t)\to199/23328$. Hence $x_t>2/3+(5/324)t+(199/23328)t^2$ at every admissible scale, and the right limit rules out any larger uniform quadratic coefficient. This bound uses the original inverse norm with three readings, equal absolute error tolerances, and multiplicity cap three. [Sharp quadratic displacement of the optimum](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic) The next quotient $R(t)=[x_t-2/3-(5/324)t-(199/23328)t^2]/t^3$ also increases strictly on $(0,1]$. Its right limit at zero is $24479/5038848$. Thus $x_t>2/3+(5/324)t+(199/23328)t^2+(24479/5038848)t^3$ at every admissible scale, and $24479/5038848$ is the greatest uniform cubic coefficient with the earlier terms fixed. The comparison uses the exact slope formula to show that the product $(10-d)q(t)^2$ increases, by grouping $(10-d)x_t$ as a factor in the numerator. The estimate applies to the original inverse norm with three readings, common absolute tolerance, and multiplicity cap three. [Sharp cubic displacement of the optimum](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic.original_minimizer_sharp_cubic)
 
-::: {.theorem #thm-app-m-nyman-weighted-outer-endpoint title="The optimal outer depth with unequal tolerances" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion"}
-Let the multiplicity cap be three, with $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the displayed cost attains a minimum over $0<x<y\le1$. Every minimizing design at every scale has $y=1$ if and only if $\alpha\le\gamma$. If $\gamma<\alpha$, every minimizing design at $t=1$ has $y<1$.
-:::
+With unequal reading tolerances, the tolerances also determine when the outer depth reaches its cap and how the optimal cost varies as that cap moves. [Optimal depths and costs in weighted three-reading sampling](appendix-m-nyman-weighted-sampling.md)
 
-::: proof
-After multiplication by the diagonal matrix, the row for the weight of multiplicity two still has the largest absolute entry in each column. Its inner-reading term gives a lower bound of $3\beta/[x^2(y-x)]$. This confines the search for a minimum to a closed set on which both $x$ and $y-x$ stay away from zero. The cost is continuous there and attains its minimum.
-
-If $\alpha\le\gamma$, fix $x/y$ and increase $y$. Rationalizing the differences of square roots shows that the absolute row sum multiplied by $y^3$ strictly decreases. Multiplying back by $y^{-3}$ preserves the strict decrease. If $\gamma<\alpha$, fix $x$ at $t=1$ and move the endpoint $y=1$ to $1-s^2$. The term linear in $s$ in the cost change has a negative coefficient, so it dominates the quadratic remainder for sufficiently small $s>0$. The full proof is checked by the Lean kernel.
-:::
-
-When the outer tolerance is tighter than the anchor tolerance, all optima at scale one are interior. At small scales the endpoint result holds uniformly over the tolerances.
-
-::: {.theorem #thm-app-m-nyman-weighted-outer-early-scale title="The optimal outer endpoint at small scales" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale"}
-Use the same deterministic error model for linear inversion of three readings, with $\alpha,\gamma\ge0$ and $\beta>0$. If $0<t\le1/2$, replacing a design $0<x<y<1$ by $(x/y,1)$ strictly decreases the cost. Thus every minimizing design over $0<x<y\le1$ has $y=1$.
-:::
-
-::: proof
-Fix $r=x/y$ and write the cost as a numerator divided by $(1-r)y^3$. The numerator depends on the physical outer depth $ty$ and separates into the anchor, inner-reading and outer-reading terms. The earlier radial comparison with zero anchor tolerance controls the last two terms. Rationalizing the square root differences in the anchor term gives a uniform bound proportional to $1-r$ on the difference between the reciprocal root sums, provided both outer depths are at most $1/2$. This gives the required decrease of the anchor term and preserves the strict comparison for the whole objective. The full proof is checked by the Lean kernel.
-:::
-
-The interval $0<t\le1/2$ is a uniform sufficient range.
-
-::: {.theorem #thm-app-m-nyman-weighted-outer-transition title="Uniqueness and the outer-depth transition" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition"}
-In the same three-reading inversion problem, assume $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the cost has a unique minimizer over $0<x<y\le1$. Let $v_*$ be the actual outer depth at the scale-one optimum. Then the actual outer depth at scale $t$ satisfies
-$$
-ty=\min(t,v_*).
-$$
-:::
-
-::: proof
-Write the two actual positive depths as $tx=a(2-a)$ and $ty=b(2-b)$, where $0<a<b\le1$. The gap between them factors as $(b-a)(2-a-b)$. After dividing by the common positive factor $t^3$ at each scale, the terms of the cost are nonnegative tolerances times positive quotients. Each quotient has a convex logarithm. The denominator of the inner-reading term contains both $a$ and $b-a$. At least one of them changes between any two distinct designs. Its negative logarithm gives a strict convexity inequality along the segment joining those designs. Since $\beta>0$, the total cost is strictly convex.
-
-In the new coordinates, the scale imposes only an upper bound on $b$. If the scale-one optimum satisfies this bound, it remains the unique optimum. If it exceeds the bound, any candidate strictly below the bound can move along the line toward the scale-one optimum until it reaches the bound, strictly lowering the cost. The optimal outer depth is therefore the smaller of the available depth and $v_*$. The full proof is checked by the Lean kernel.
-:::
-
-When $\alpha\le\gamma$, $v_*=1$. When $\gamma<\alpha$, the half-scale theorem and the exclusion of the endpoint at scale one give $1/2\le v_*<1$. In this case, the optimum uses the largest available outer depth through $t=v_*$. At larger scales, both actual sampling depths stay at those of the scale-one optimum. An explicit expression for $v_*$ in terms of the tolerances remains open.
+- <a id="thm-app-m-nyman-weighted-outer-endpoint"></a>[The optimal outer depth with unequal tolerances](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-weighted-outer-endpoint)
+- <a id="thm-app-m-nyman-weighted-outer-early-scale"></a>[The optimal outer endpoint at small scales](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-weighted-outer-early-scale)
+- <a id="thm-app-m-nyman-weighted-outer-transition"></a>[Uniqueness and the outer-depth transition](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-weighted-outer-transition)
 
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -384,6 +345,383 @@ $$
 
 For $t\ge0$, the derivative is $f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$, including at zero. For $Y=\sum_{i=1}^L p_i^2 X_i$, where the $X_i$ are independent rate-one exponentials, the rational product is $Q_p(u)=\mathbb E[e^{-Y/u^2}]$. Integrating $1-Q_p(u)$ gives $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$. The radial change of variables separates this moment into a Gamma moment and a simplex average. The squared knots may coincide or vanish. For $L=1$, the simplex integral evaluates at the sole knot and gives $|p_1|$. Multiplying this value of $M(p)$ by $2\binom{n+L-1}{L}$ gives the first-order term at zero depth. [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1)
 
+**The quadratic coefficient for arbitrary finite gaps at moving depth.** Fix a nonnegative integer $m$ and a gap count $L\ge1$, and put $a=1-x>0$. For the kernel $G_a(s)=(1+s)^{-2}(a+s)^{-m}$ on $s\ge0$, let $R_j$ be the signed remainder and $C_j(a)=R_j(a,0)$, so that
+$$
+G_a(s)=\sum_{j<L}(-s)^j C_j(a)+(-s)^L R_L(a,s),
+\qquad C_L(a)-R_L(a,s)=sR_{L+1}(a,s).
+$$
+Write $G_a$ as a positive constant times a finite product of factors $(1+rs)^{-1}$. Adding the factors one at a time gives nonnegative and continuous remainders. [Mixed-rate remainder expansion](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion)
+
+With $Q_p$ and $M(p)$ as above, write $S=\sum_i p_i^2$ and set
+$$
+J_L(a)=\frac4\pi\int_0^\infty R_L(a,u^2)\,du,\qquad
+I_L(a,p)=\frac4\pi\int_0^\infty Q_p(u)R_L(a,u^2)\,du.
+$$
+Subtract the actual integral loss $J_L(a)-I_L(a,p)$ from the first-order term $2C_L(a)M(p)$. The resulting $F(a,p)$ satisfies
+$$
+0\le F(a,p)\le J_{L+1}(a)S,\qquad
+\frac{F(a,p)}{S}\longrightarrow J_{L+1}(a_0).
+$$
+The bound holds for every $a>0$ and every real gap vector. The limit takes $a\to a_0>0$ and each $p_i\to0$, with $S>0$ eventually, along any countably generated filter. Gaps may coincide, vanish, or shrink at arbitrary relative rates. [Quadratic error bound](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound) · [Quadratic coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit)
+
+The remainder recurrence writes $F$ as $(4/\pi)\int_0^\infty u^2(1-Q_p(u))R_{L+1}(a,u^2)\,du$. With $h=S/u^2$, the bounds $h/(1+h)\le 1-Q_p(u)\le h$ put the normalized factor $u^2(1-Q_p(u))/S$ in $[0,1]$ and give its limit as one for each $u>0$. On a compact positive neighborhood of $a_0$, a constant multiple of $(1+u^2)^{-1}$ dominates $R_{L+1}(a,u^2)$. For $m=L=1$ at $a_0=1$, the remainder is $R_2(1,u^2)=3r+2r^2+r^3$, where $r=(1+u^2)^{-1}$. The Beta integrals above give $J_2(1)=35/4$. Applying the integral coefficient to an actual root displacement also requires the corresponding pole balance and a comparison with a truncated root.
+
+**The cubic correction and a quartic error bound.** The difference between the quadratic bound $J_{L+1}(a)S$ and $F(a,p)$ comes from the part of the rational deficit that its squared-gap approximation misses. Put
+$$
+H_p(u)=S-u^2(1-Q_p(u)),\qquad
+K(p)=\frac4\pi\int_0^\infty H_p(u)\,du .
+$$
+For $u>0$, the two rational bounds above give $0\le H_p(u)\le S^2/(u^2+S)$. The half-line Cauchy integral yields $0\le K(p)\le 2S\sqrt S$, including $S=0$. [Bound for the cubic mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound)
+
+For $G(a,p)=J_{L+1}(a)S-F(a,p)$, the same recurrence gives the sharper estimate
+$$
+0\le C_{L+1}(a)K(p)-G(a,p)\le J_{L+2}(a)S^2 .
+$$
+Indeed, $G$ is the integral of $H_p(u)R_{L+1}(a,u^2)$ with prefactor $4/\pi$. Subtracting it from $C_{L+1}(a)K(p)$ replaces the factor $R_{L+1}$ by $u^2R_{L+2}$. The inequality $0\le u^2H_p(u)\le S^2$ gives the quartic bound. It holds at every $a>0$ and for any fixed finite $L\ge1$, with no separation condition on the gaps. [Quartic error bound](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubic_quartic_bound)
+
+With the independent rate-one exponentials and the simplex coordinates above, put $Y=\sum_i p_i^2 X_i$, $d=L-1$, and $f_3(t)=\max(t,0)^{d+3/2}$. Then
+$$
+K(p)=\frac{8}{3\sqrt\pi}\,\mathbb E[Y^{3/2}]
+=2\int_{\Delta_d} f_3^{(d)}\!\left(\sum_i w_i p_i^2\right)\,dw .
+$$
+Since $\mathbb E[Y]=S$, the integrand $H_p(u)$ is the mean of $Y-u^2(1-e^{-Y/u^2})=\int_0^Y(1-e^{-t/u^2})\,dt$. Integrating first over $u>0$ gives $\int_0^Y\sqrt{\pi t}\,dt$. The radial change of variables then gives the simplex formula, with the same coordinate volume and at coincident or zero squared gaps. For equal $S=2$, the pair $(1,1)$ gives $K=5$, while $(\sqrt2,0)$ gives $K=4\sqrt2$. These values follow directly from the rational integrand and distinguish gap shapes that share the same quadratic coefficient. Applying this estimate to a zero still requires a pole balance and a comparison with a root of the balance truncated at the corresponding depth. [Fractional moment](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment) · [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral)
+
+**The quartic and quintic corrections.** Keep $L\ge1$, $a>0$ and $m\ge0$, and use the same $R_j$, $C_j$, $J_j$ and $Y=\sum_i p_i^2X_i$. Write $h_k=\mathbb E[Y^k]/k!$, with $h_0=1$. Subtract the first $k$ exponential terms and put
+$$
+H_k(u)=u^{2k}\mathbb E\!\left[(-1)^k\left(e^{-Y/u^2}
+              -\sum_{0\le j<k}\frac{(-Y/u^2)^j}{j!}\right)\right],
+\quad
+A_k=\frac4\pi\int_0^\infty H_k(u)R_{L+k}(a,u^2)\,du .
+$$
+Here $H_0=Q_p$, so $A_0=I_L(a,p)$. For $u>0$, $0\le H_k(u)\le h_k$ and $u^2(h_k-H_k(u))=H_{k+1}(u)$. Let $K_k$ be $4/\pi$ times the half-line integral of $h_k-H_k$. At $k\ge1$, Taylor's integral remainder writes this integrand as
+$$
+\mathbb E\!\left[\frac{1}{(k-1)!}\int_0^Y(Y-t)^{k-1}(1-e^{-t/u^2})\,dt\right].
+$$
+Integrating first in $u$ gives $\sqrt{\pi t}$, and the remaining integral is a beta integral. At $k=0$, use the half-line deficit formula directly. The identity $C_{L+k}(a)-R_{L+k}(a,u^2)=u^2R_{L+k+1}(a,u^2)$ gives
+$$
+\begin{aligned}
+K_k&=\frac{2}{\Gamma(k+3/2)}\mathbb E[Y^{k+1/2}],\\
+A_k&=h_kJ_{L+k}(a)-C_{L+k}(a)K_k+A_{k+1},\\
+0&\le A_{k+1}\le h_{k+1}J_{L+k+1}(a).
+\end{aligned}
+$$
+The formulas hold for every nonnegative integer $k$, including zero gaps and coincident squared gaps. [Higher-order integral recurrence](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence) · [Euler's beta integral](https://dlmf.nist.gov/5.12.E1)
+
+The error $C_{L+1}(a)K(p)-G(a,p)$ after the cubic correction above is $A_2$. The mixed moment of two distinct exponential coordinates is one, and the second moment of one coordinate is two. Thus $h_2=(S^2+\sum_i p_i^4)/2$. Taking $k=2$ gives
+$$
+A_2=\frac{S^2+\sum_i p_i^4}{2}J_{L+2}(a)
+    -\frac{16}{15\sqrt\pi}C_{L+2}(a)\mathbb E[Y^{5/2}]
+    +A_3,\qquad
+0\le A_3\le \frac{\mathbb E[Y^3]}6 J_{L+3}(a).
+$$
+For fixed $a,m,L$, scaling every gap by a real $\lambda$ scales the first two terms by $|\lambda|^4$ and $|\lambda|^5$ and the error bound by $|\lambda|^6$. With $S=2$, $(1,1)$ and $(\sqrt2,0)$ give quartic coefficients $3J_{L+2}(a)$ and $4J_{L+2}(a)$ respectively. An actual root displacement also requires the corresponding pole balance at the same depth and comparison with a root of the truncated balance. [Quartic and quintic corrections](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction)
+
+**When the finite-gap series converges.** Let $v=\max_i p_i^2$ and let $b$ be the largest inverse scale among the poles present in the kernel. There are two unit-scale factors and $m$ factors at scale $a$, so $b=1$ for $m=0$ and $b=\max(1,1/a)$ otherwise. In degree order, the term of degree $2k$ is $h_kJ_{L+k}(a)$ and that of degree $2k+1$ is $-C_{L+k}(a)K_k$. The series in this order converges exactly when $bv<1$. In that region it converges absolutely to $I_L(a,p)$, and the nonnegative remainder $A_{k+1}$ has a geometric upper bound.
+
+For $bv<1$, choose $b<d<t$ with $tv<1$. The positive coefficient generating function for the depth kernel gives $C_j(a)\le B d^j$. The exponential moment $M=\mathbb E e^{tY}$ is finite, and $(tY)^k/k!\le e^{tY}$ gives $h_k\le Mt^{-k}$. For $j\ge1$, integral comparison gives $J_j(a)\le2(C_j(a)+C_{j-1}(a))$. The inequalities $0\le h_k-H_k(u)\le h_k$ and $u^2(h_k-H_k(u))=H_{k+1}(u)$ give $K_k\le2(h_k+h_{k+1})$. A constant times $(d/t)^k$ bounds terms of both degrees and the remainder. Summing the recurrence and letting the remainder tend to zero gives the original integral.
+
+For $bv\ge1$, a pole at the largest inverse scale contributes $C_j(a)\ge a^{-m}b^j$. A gap coordinate attaining $v$ gives $Y\ge vX_i$, and the half-integer moment of a unit-rate exponential gives $K_k\ge2v^{k+1/2}$. The odd terms therefore have magnitude at least $2a^{-m}b^L\sqrt v\,(bv)^k$, which stays away from zero even at equality. Zero and repeated gaps are allowed. The conclusion concerns the individual terms in degree order. An application to an actual root still requires the pole balance at the same depth and a truncated-root comparison. [Convergence boundary for the finite-gap series](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries.finite_gap_series_convergence)
+
+**Adjacent pairs at the critical radius.** At $bv=1$, group the terms of degrees $2k$ and $2k+1$. The sum of the first $N$ pairs is exactly $A_0-A_N$. The depth list contains two unit rates and $m$ copies of $a^{-1}$. Write $d+1$ for the multiplicity of its maximum $b$ and $g+1$ for the multiplicity of the maximum squared gap $v$. Put $P_D=\prod_{r<b}(1-r/b)^{-1}$ and $P_G=\prod_{r<v}(1-r/v)^{-1}$, taking the products over all entries strictly below the maximum in the respective lists, with multiplicities. Then
+
+$$
+\lim_{k\to\infty}\frac{A_k}{k^{d+g}}
+=C,\qquad C=\frac{a^{-m}b^L P_D P_G}{\sqrt b\,d!\,g!}>0 .
+$$
+
+The paired partial sums have the finite limit $A_0-C$ exactly when $d=g=0$. This requires $m=1$, $0<a<1$, and a unique coordinate attaining the largest squared gap. In every other critical case the paired partial sums tend to $-\infty$. Convergence in degree order still requires $bv<1$.
+
+The depth remainder and the averaged exponential remainder for the gaps follow the same reciprocal-product recurrence. After dividing the lists by their respective maxima, each additional unit rate gives a partial sum of the previous list's remainders plus an order-independent correction. Binomial normalization yields both a pointwise limit and a bound at every order. At $bv=1$, the powers of the two maximal rates leave a factor $b^L$ in the product. A constant times $(1+u^2)^{-1}$ dominates the normalized integrand, and its limiting kernel is $bu^2/(1+bu^2)^2$. The integral of this kernel on the positive half-line, multiplied by $4/\pi$, equals $b^{-1/2}$. The depth and the finite gap vector stay fixed as the number of pairs tends to infinity. [Paired limit at the critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
+
+**Finite-order error of the depth remainder.** In a fixed finite list $D$, let the maximal rate $b>0$ occur $d+1$ times, and suppose every entry of the remaining list $T$ lies in $[0,b)$. Set $H=\prod_{t\in T}(1-t/b)^{-1}$, and let $P(D,j,s)$ be the order-$j$ positive remainder of the reciprocal-product recurrence. One constant $C_D\ge0$ bounds the deficit for every integer $j\ge0$ and real spectral argument $s\ge0$.
+
+$$
+0\le H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}\le\frac{C_D}{j+1}.
+$$
+
+When $d=0$, the same deficit is also bounded by $A\rho^j$, with $A\ge0$ and $0<\rho<1$. The constants depend only on the fixed rates and their multiplicities. The bounds include an empty tail, repeated subcritical rates and every permutation of the list.
+
+Scale the maximal rate to one. For a single unit rate, the coefficients of the tail at zero spectral argument admit a geometric bound with ratio strictly below one. Adding a unit rate sums the preceding binomial-weighted deficits through order $j$, together with an order-zero correction in $[0,1]$. Dividing by the binomial weight at the new multiplicity yields the inverse-linear estimate uniformly in the spectral argument. This bounds the depth factor in the paired integral. [Uniform depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
+
+When $d\ge 1$, the deficit has a signed first correction. Put $\mu_D=\sum_{t\in T}(t/b)/(1-t/b)$ and $q_D=bs/(1+bs)$. The same range of $j$ and $s$ admits one constant $C$ such that
+
+$$
+\left|H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}-H(\mu_D+q_D)\frac{d}{j+d}\right|
+\le \frac{C}{(j+1)^2}.
+$$
+
+The omitted zero-spectral tails have total mass $H(1+\mu_D)$ when summed over all starting orders. Summing the coefficients at $s$ and including the order-zero boundary for the second maximal rate leaves $H(\mu_D+q_D)$. Further prefix sums raise the binomial degree, and the ratio of adjacent binomial weights is $d/(j+d)$. With an empty tail and two maximal rates the formula is exact at every order. In the paired integral the depth term therefore enters with a minus sign in the normalized remainder, using $s=u^2$ and $j=n+k+1$. [Signed depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit)
+
+**When the radius moves with the truncation order.** Write $A_k(a,p)$ to display the depth and gap parameters. Keep $a>0$ fixed and multiply every gap by $c>0$. For every $k\ge 0$,
+
+$$
+\min(1,c^{-1})(c^2)^k A_k(a,p)
+\ \le\ A_k(a,cp)\ \le\
+\max(1,c^{-1})(c^2)^k A_k(a,p).
+$$
+
+Set $s=u^2$. The depth remainder $R_j(a,s)$ decreases in $s$, and $sR_j(a,s)$ increases in $s$ for $j\ge1$. Substituting $cu$ for $u$ in the integral multiplies the gap remainder by exactly $(c^2)^k$. Bounding the new depth remainder by these two monotonicities and including the substitution factor $c$ gives comparison factors independent of order. At the original integration argument, monotonicity of the gap remainder tightens one of these factors to $1$. The comparison allows zero gaps and applies away from criticality as well. [Two-sided remainder bounds under common dilation](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_dilate_bounds)
+
+If the baseline $p$ is critical with $bv=1$ and $c_k\to1$, then $c_k$ is eventually positive and both comparison factors tend to $1$. The normalized remainder again tends to $C$. [Normalized limit at a moving critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_moving_critical_limit)
+
+$$
+\lim_{k\to\infty}
+\frac{A_k(a,c_k p)}{(c_k^2)^k k^{d+g}}=C .
+$$
+
+It follows by exponentiation that if $2k\log c_k+(d+g)\log k\to x\in\mathbb R$, the unnormalized remainder tends to $Ce^x$. The common dilation preserves the multiplicity of the largest squared gap. A change in relative gaps can split that maximum and requires a separate estimate.
+
+**When two largest gaps split.** Keep the depth fixed and take exactly two gap coordinates. At a positive cutoff order $k$, let their squares be $v e^{\alpha/k}$ and $v e^{\beta/k}$, where $bv=1$ and $\alpha,\beta$ are fixed real numbers. Take $p_k$ to be their positive square roots. Write $C_{\mathrm{tie}}$ for the preceding constant at the double maximum $(v,v)$, so that $L=2$, $g=1$, and $P_G=1$. Then
+
+$$
+\lim_{k\to\infty}\frac{A_k(a,p_k)}{k^{d+1}}
+=C_{\mathrm{tie}}\int_0^1 e^{x\alpha+(1-x)\beta}\,dx .
+$$
+
+The factor is $e^\alpha$ when $\alpha=\beta$, and $(e^\alpha-e^\beta)/(\alpha-\beta)$ otherwise. For distinct rates $r,t$, the gap remainder at spectral argument $s=u^{-2}$ is the divided difference of $z^{k+1}/(1+sz)$ at $r,t$. On both moving rates, the bound $|z(1+sv)/(1+sz)-v|\le |z-v|$ holds for every $s\ge0$. After extracting $v^k$ and using $k(r-t)\to v(\alpha-\beta)$, this gives an error tending to zero relative to the fixed double-root remainder, uniformly in $s$. The nonnegative depth remainder preserves this comparison under integration. Equal parameters use the common dilation above. [Critical limit for two splitting gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit)
+
+**When the remaining gaps stay fixed.** Retain the two moving rates above and append $N$ fixed squared gap rates $q_i^2<v$. The same limit holds with $L=N+2$, $g=1$, and $P_G=\prod_i(1-q_i^2/v)^{-1}$ in $C_{\mathrm{tie}}$. A moving rate may pass below one of the fixed rates at a finite cutoff.
+
+Divide the rates by $v$. For each fixed order shift $i$, the normalized two-rate remainder at $k-i$ has the same limit as at $k$. The remainders of orders at most $k$, divided by $k+1$, have a common bound. The recurrence for adjoining a fixed rate $r=q_i^2/v$ gives a truncated convolution with weights $r^j$ and an order-zero correction multiplied by $r^k$. The bound dominates the convolution by a summable geometric sequence. Passing the limit through the sum gives the factor $1/(1-r)$. The fixed depth kernel then provides an integrable bound for the mass. This retains the integral factor of the moving pair and gives the stated product for the tail, including repeated or zero tail rates. [Critical limit with fixed smaller gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapFixedTail.twoGapSplitting_fixedTail_critical_limit)
+
+For $m=0$, $a=1$, one fixed rate $q_0^2=99/100$, and $\alpha=\beta=-1$, the limit is $A_k/k^2\to100/e$. If a third squared gap stays at $v$ and both exponents are zero, the fixed-gap theorem gives a positive limit after division by $k^{d+2}$.
+
+**When three maximal gaps split on the truncation scale.** At the same critical radius $bv=1$, take three squared gaps $v e^{\alpha/k}$, $v e^{\beta/k}$, and $v e^{\gamma/k}$ with fixed real exponents. The gap vector $p_k$ contains their positive square roots followed by the $N$ fixed gaps $q_i$, each satisfying $q_i^2<v$. Use the earlier fixed-gap constant $C_{\mathrm{tie}}$ with $L=N+3$, $g=2$, and $P_G=\prod_i(1-q_i^2/v)^{-1}$. Then
+$$
+\lim_{k\to\infty}\frac{A_k(a,p_k)}{k^{d+2}}
+= C_{\mathrm{tie}}\, 2\int_{\substack{x,y\ge0\\x+y\le1}}
+e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
+$$
+
+At zero spectral argument, the remainder recurrence gives a homogeneous sum over the triangular lattice. Dividing by $k^2$ turns the lattice sum into the triangle integral in the limit. For any nonnegative spectral argument and remainder order at most $k$, the remainder differs from the homogeneous sum times a one-rate reciprocal factor by a boundary term bounded linearly in the order. Each fixed tail rate then contributes its geometric series factor. The factor $2$ normalizes the coordinate triangle of area $1/2$ to a probability measure. When all three exponents equal $t$, the integral factor is $e^t$. Fixed tail rates may be zero or repeated. A tail rate approaching $v$ with $k$ requires a separate estimate of the geometric convolution. [Critical limit for three moving gaps with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit)
+
+**When one additional tail rate varies with the cutoff.** Append a squared gap $v r_k$ to the $N+3$ gaps above, with $0\le r_k<1$ and $k(1-r_k)\to\infty$. Write $A_k^+$ for the mass with this extra gap. Keep the fixed triple-tie constant $C_{\mathrm{tie}}$ for the original $N+3$ gaps. Then
+$$
+\lim_{k\to\infty}\frac{(1-r_k)A_k^+}{k^{d+2}}
+= b C_{\mathrm{tie}}\,2\int_{\substack{x,y\ge0\\x+y\le1}}
+e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
+$$
+Before adjoining the extra rate, the difference between adjacent remainder orders is at most a constant times $k+1$ at every nonnegative spectral argument and each order $j<k$. After normalization, shifting the order back by $j$ therefore costs at most a constant times $j/(k+1)$. The weights $(1-r_k)r_k^j$ have first moment $r_k/(1-r_k)$, and the terminal mass is at most $1/[k(1-r_k)]$. Both errors vanish, while the extra gap supplies a factor of $b$ in the depth pairing. For example, take $r_k=1-k^{-1/2}$ for $k\ge1$ and $r_0=0$. A finite limit of $k(1-r_k)$ gives the four-rate regime below. [Critical limit with a moving tail rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+
+**Four rates on the inverse-cutoff scale.** Take the same extra squared gap $v r_k$ and mass $A_k^+$ with $0\le r_k\le1$ and $k(1-r_k)\to\lambda\ge0$. Write $T=\{(x_1,x_2,x_3):x_i\ge0,\;x_1+x_2+x_3\le1\}$ and $x_4=1-x_1-x_2-x_3$. Then
+$$
+\lim_{k\to\infty}\frac{A_k^+}{k^{d+3}}
+=\frac{b C_{\mathrm{tie}}}{3}\,6\int_T
+e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
+$$
+The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, so for $j\le k$ the difference between their $j$th powers is at most $k|r_k-e^{-\lambda/k}|$. This controls the replacement throughout the lattice sum. The four counts summing to $k$ give a three-dimensional grid, and the coordinate volume $1/6$ accounts for the factor $6$. The new depth factor is $b$, and the four-way tie introduces $3!$ in place of $2!$ in the prefactor. The result allows equal exponents and any index with $r_k=1$. In particular, if $r_k=1$ and the three original exponents are zero, the limit is $b C_{\mathrm{tie}}/3$. [Critical limit with a fourth gap on the inverse-cutoff scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
+
+**How the two coefficients meet.** Keep the original three exponents fixed. Let $T_3(\eta)$ be the normalized triangle average for $(\alpha,\beta,\eta)$ and $T_4(\delta)$ the normalized tetrahedral average for $(\alpha,\beta,\gamma,\delta)$. Integrating in the third tetrahedral coordinate, from $0$ to $1-x_1-x_2$, gives
+
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+
+The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. It is the divided-difference recursion for the exponential under the Genocchi–Hermite simplex formula. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+
+For every real $\lambda\ge0$ the endpoint error satisfies
+
+$$
+\left|\frac{\lambda T_4(-\lambda)}3-T_3(\gamma)\right|
+\le \frac{C_e}{1+\lambda},\qquad
+C_e=4e^{|\alpha|+|\beta|}+2|\gamma|e^{|\alpha|+|\beta|+|\gamma|}.
+$$
+
+The multiplicative identity writes the signed difference as $-T_3(-\lambda)-\gamma T_4(-\lambda)/3$, including $\lambda+\gamma=0$. In each integral the factor $e^{-\lambda s}$ integrates along a slack interval of length at most one. Its integral is at most $2/(1+\lambda)$. Bounds on the remaining exponents give the constant above. [Uniform endpoint rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate)
+
+The endpoint error also has a signed first correction. Write
+$E(\lambda)=\lambda T_4(-\lambda)/3-T_3(\gamma)$ and
+$L(\alpha,\beta)=\int_0^1 e^{t\alpha+(1-t)\beta}\,dt$. For each fixed real triple of face exponents there is one $C_2\ge0$ such that for all real $\lambda\ge0$,
+$$
+\left|E(\lambda)+\frac{2L(\alpha,\beta)+\gamma T_3(\gamma)}{1+\lambda}\right|
+\le\frac{C_2}{(1+\lambda)^2}.
+$$
+Integrating one coordinate of the triangle gives $(\beta+\lambda)T_3(-\lambda)/2=L(\alpha,\beta)-L(\alpha,-\lambda)$. Together with the tetrahedral identity this determines the correction, and the same slack-interval bound controls the remaining segment integral. The two multiplicative identities include $\beta+\lambda=0$ and $\gamma+\lambda=0$. If all three fixed exponents vanish, then $L=T_3(0)=1$ and the signed correction is $-2/(1+\lambda)$. [Signed first correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order)
+
+**Hand derivation.** Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
+
+**A cutoff-uniform lattice bound.** Fix the three face exponents $\alpha,\beta,\gamma$. For an integer $k\ge1$ and $0\le r\le1$, put $\lambda=k(1-r)$ and write
+
+$$
+H_k(r)=\frac1{k^3}\sum_{n_1+n_2+n_3+n_4=k}
+r^{n_4}\exp\!\left(\frac{\alpha n_1+\beta n_2+\gamma n_3}{k}\right),
+$$
+
+where the counts are nonnegative integers and $0^0=1$. With the tetrahedral probability average $T_4$ above, there is a constant $C\ge0$ depending only on the three fixed exponents such that
+
+$$
+(1+\lambda)\left|H_k(r)-\frac{T_4(-\lambda)}6\right|\le\frac Ck
+$$
+
+for every such $k$ and $r$. [Uniform fourth-gap lattice error](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error)
+
+Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ on the tetrahedron. The $k$th moment of a weighted sum of four independent rate-one exponentials is $k!$ times the unnormalized lattice sum. Separating the Gamma radial variable from the uniform simplex gives the same moment as $(k+3)!\int_T Z^k\,dx$. This identifies the original lattice sum with the affine-power integral, including coincident weights and $r=0$. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
+
+**The signed lattice correction across the full fourth-gap range.** For the same rates, let $k\ge1$ and take real $0\le\lambda\le k$, with $r=1-\lambda/k$. On the coordinate tetrahedron $T$, put $h=1-x_1-x_2-x_3$ and
+$$
+A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
+\qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
+$$
+Write $I=\int_T e^A\,dx$ and $L=\int_T e^A(6+B-A^2/2)\,dx$. If $P_k$ is the positive remainder at zero spectral argument, a constant $C\ge0$ depending only on $\alpha,\beta,\gamma$ satisfies
+$$
+(1+\lambda)\left|\frac{P_k}{k^3}-I-\frac{L}{k}\right|\le\frac{C}{k^2}.
+$$
+With $Z=x_1e^{\alpha/k}+x_2e^{\beta/k}+x_3e^{\gamma/k}+hr$ and $N_k=(k+1)(k+2)(k+3)/k^3$, the same constant satisfies
+$$
+(1+\lambda)\int_T
+\left|N_kZ^k-e^A\left(1+\frac{6+B-A^2/2}{k}\right)\right|\,dx
+\le\frac{C}{k^2}.
+$$
+The first integral $I$ equals $T_4(-\lambda)/6$. Comparing $Z$ with $e^{A/k}$ gives the correction $B-A^2/2$ after taking the $k$th power, with the exponential decay in $\lambda h$ retained by a common upper bound on the two bases. The normalization gives $6/k$. Half the decay absorbs the polynomial in $\lambda h$ and the other half integrates to at most a constant times $(1+\lambda)^{-1}$. The exact simplex identity and the integral triangle inequality give the scalar bound. [Uniform signed lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction)
+
+For zero face exponents, integrate against the slack density $(1-h)^2/2$ and use $P_k=\binom{k+3}{3}$ and $P_k=\binom{k+2}{2}$ at the respective endpoints. The residual $E_k(\lambda)=P_k/k^3-I-L/k$ is then
+$$
+E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{2k^2}+\frac2{k^3}\right).
+$$
+Thus $k^2(1+\lambda)E_k(\lambda)$ tends to $11/6$ at $\lambda=0$ and $3$ at $\lambda=k$.
+
+**Lattice correction at two independent scales.** Add a second linear rate to obtain $[1-\lambda/k,e^{\alpha/k},e^{\beta/k},e^{\gamma/k},1-\rho/k]$, where $k\ge1$ and $0\le\lambda,\rho\le k$. On the coordinate four-simplex $T_4^{\mathrm{coord}}$, use barycentric coordinates $h_1,h_2,x,y,z$ with $h_1,h_2$ assigned to the two linear rates and $z$ determined by their total sum being one. Write $Z$ for the barycentric weighted sum of the rates, $A=\alpha x+\beta y+\gamma z-\lambda h_1-\rho h_2$, and $Q=(\alpha^2x+\beta^2y+\gamma^2z-A^2)/2$.
+
+Let $P_k$ be the order-$k$ positive remainder of the five rates at zero spectral argument. Set $I=\int_{T_4^{\mathrm{coord}}}e^A$, $L=\int_{T_4^{\mathrm{coord}}}e^A(10+Q)$, and $N_k=(k+1)(k+2)(k+3)(k+4)/k^4$. Write $R=N_kZ^k-e^A(1+(10+Q)/k)$ and $W=e^{-(\lambda h_1+
+ho h_2)/2}$. All integrals use coordinate volume. A constant $C\ge0$ depending only on the three fixed exponents satisfies
+
+$$
+\left|P_k/k^4-I-L/k\right| \le
+\int_{T_4^{\mathrm{coord}}}|R| \le \frac C{k^2}\int_{T_4^{\mathrm{coord}}}W
+\le \frac{16C}{k^2(1+\lambda)(1+\rho)}.
+$$
+
+The pointwise estimate combines the two linear rates through an effective scale and retains $e^{-\lambda h_1/2}e^{-\rho h_2/2}$. Integrating over the coordinate unit box that contains the simplex gives the two separate denominator factors. The bound includes simultaneous zero or unit rates and coincident rates. It applies at zero spectral argument before depth integration. [Two-scale signed lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoScaleSignedLatticeCorrection.twoScale_signed_lattice_correction)
+
+**The full-scale signed correction for tails of fixed length.** Use the same $I,L$. Removing $e^{\alpha/k}$ leaves three rates and the triangle integral in coordinate area
+
+$$
+F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
+$$
+
+Fix the three face exponents, a list length $\ell$, and a margin $\delta>0$. Let $T$ be any length-$\ell$ list of tail rates with $0\le t\le1-\delta$. The four moving rates retain the original $k$. Write $P_j^T(s)$ for the order-$j$ positive remainder after prepending $T$ to these four rates, and set
+
+$$
+\begin{aligned}
+M_T&=\prod_{t\in T}(1-t)^{-1},\\
+\mu_T&=\sum_{t\in T}\frac{t}{1-t},\\
+H&=\alpha I+F,\\
+q&=\frac{s}{1+s}.
+\end{aligned}
+$$
+
+One constant $C\ge0$ depends only on the three face exponents, $\ell$, and $\delta$. For every such $T$, integers $k\ge1$ and $0\le i\le k$, and real $0\le\lambda\le k$ and $s\ge0$,
+
+$$
+(1+\lambda)\left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
+-M_T\left[I+\frac{L-(q+i+\mu_T)H}{k}\right]\right|\le \frac{C(1+i)^2}{k^2}.
+$$
+
+The empty tail with $i=0$ gives the [uniform signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction) for the four moving rates. The shift contributes $-iH/k$. For each added tail rate $t$, the recurrence multiplies the comparison by the geometric mass $(1-t)^{-1}$ and includes the mean $t/(1-t)$ in the first-order correction. The bound $M_T\le\delta^{-\ell}$ lets the induction on length control the error constant before choosing the list. At $i=k$, the remainder is the order-zero reciprocal product. The bound applies to the gap remainder before the depth integral and allows zero and repeated tail rates. A nonempty tail requires $\delta\le1$. An empty tail allows any $\delta>0$. [Full-scale correction with fixed-length tails](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction)
+
+Omitting the first-order term gives a weighted error of order $O((1+i)/k)$ around the leading term $M_T I$. This uses the uniform bounds on $(1+\lambda)|L|$ and $(1+\lambda)|H|$ and the inequality $1+i\le 2k$. With an empty tail and zero shift this gives the leading-order estimate for four rates. [Uniform spectral estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error) · [Uniform estimate with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
+
+The zero-spectrum lattice sum has a signed correction throughout $0\le r<1$. Fix the face exponents $\alpha,\beta,\gamma$. Write $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$ and set
+$$
+A=\tfrac12 T_3(\gamma),\qquad
+S=L(\alpha,\beta)+L(\beta,\gamma)+L(\gamma,\alpha),\qquad
+D=L(\alpha,\beta)+\gamma A .
+$$
+There is a constant $C\ge0$ depending only on the exponents such that for every integer $k\ge1$ and $0\le r<1$,
+$$
+\left|\lambda H_k(r)-A-\frac{S/2-rD/(1-r)}{k}\right|
+\le \frac{C}{k^2(1-r)^2},\qquad \lambda=k(1-r).
+$$
+The fourth count $j$ leaves a triangle of side $1-j/k$. The three edge integrals of the unit triangle give the half-weight sum $S/2$. Replacing the edge integrals on the slice by their unit-triangle values contributes to the remainder. The derivative at side length one of the exponential integral over the triangle is $D$. Under the geometric weights $(1-r)r^j$, the expected value of $j$ is $r/(1-r)$, which gives the signed shift. Keeping the factor $1-r$ in the second moment gives the inverse-square bound in $\lambda$. The estimate includes $r=0$ and coincident exponents. At $\alpha=\beta=\gamma=0$ the coefficient is $3/2-r/(1-r)$. [Signed cutoff correction of the lattice sum](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction)
+
+For $\lambda>0$, the continuous expansion gives $\lambda T_4(-\lambda)/6=A-D/\lambda+O(\lambda^{-2})$. Combining the two expansions gives
+$$
+\lambda\bigl(H_k(r)-T_4(-\lambda)/6\bigr)=\frac{S/2+D}{k}+O(\lambda^{-2}),
+$$
+with an error constant depending only on the exponents. On each fixed interval $0\le r\le R<1$ this is an inverse-square cutoff error. For moving rates, the bound gives an error smaller than $1/k$ when $\lambda/\sqrt{k}\to\infty$. The spectral, fixed-tail and depth terms still enter the integrated mass.
+
+Let $R_k(r,s)$ be the order-$k$ positive remainder of the four rates $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ at spectral argument $s\ge0$. Then $R_k(r,0)/k^3=H_k(r)$. When $r<1$, the triangle and segment integrals give the signed coefficient in the endpoint normalization. With the same $A,S,D,L,\lambda$, write $q=s/(1+s)$. For all integers $k\ge1$, $0\le r<1$, and $s\ge0$, one constant depending only on the three exponents gives
+
+$$
+\left|\frac{(1-r)(1+s)}{k^2}R_k(r,s)
+ - A-\frac{S/2-rD/(1-r)-q\bigl(\alpha A+L(\beta,\gamma)\bigr)}{k}\right|
+ \le \frac{C}{\lambda^2}.
+$$
+
+Remove $e^{\alpha/k}$ in the exact resolvent recurrence. The remaining three rates have leading normalized value $L(\beta,\gamma)$ at order $k+1$, with error bounded by a constant times $1/\lambda$. This follows from the two-rate divided difference and the first moment of the geometric weights across the shifts. Expanding $e^{\alpha/k}$ supplies the term $\alpha A$. Both terms carry the factor $q$, which stays bounded as $s$ grows. Setting $s=0$ recovers the lattice expansion. [Signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction)
+
+In the weighted lattice-minus-continuum comparison, the correction becomes $[S/2+D-q(\alpha A+L(\beta,\gamma))]/k$ with the same $O(\lambda^{-2})$ error. At zero face exponents and $r=0$, the correction in the normalized remainder is $(3/2-q)/k$ and the residual is $(1+s)^{-2}/k^2$. The fixed-tail and depth factors remain to be expanded to the same order before identifying the integrated correction.
+
+For the endpoint expansion with a fixed tail, write $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$. Use $P(D,n,s)$ for the order-$n$ positive remainder of the list $D$ at spectral argument $s$.
+
+For the signed term, keep the same cutoff and let $T$ be a fixed finite list with entries in $[0,1)$. Its geometric mass is $M=\prod_{t\in T}(1-t)^{-1}$ and its normalized first count moment is $\mu=\sum_{t\in T}t/(1-t)$, with repetitions counted in both expressions. Using the preceding triangular integral and segment integrals, let $H=\alpha A+L(\beta,\gamma)$ and $B=S/2-rD/(1-r)-sH/(1+s)$. For $k\ge1$, $0\le i\le k$, $0\le r<1$, and $s\ge0$,
+
+$$
+\left|\frac{(1-r)(1+s)}{k^2}P(T\mathbin{+\!\!+}B_k,k-i,s)
+-M\left(A+\frac{B-(i+\mu)H}{k}\right)\right|
+\le \frac{C(1+i)^2}{[k(1-r)]^2}.
+$$
+
+The same constant $C$ applies throughout this range for fixed $T,\alpha,\beta,\gamma$. [Signed correction with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction)
+
+At $s=1$ the resolvent recurrence gives the forward order increment from the difference between the normalized remainders at $s=0$ and $s=1$. A second order difference bound transfers the increment to all $s\ge0$ and controls the sum back to order $k-i$. Each tail rate multiplies the affine comparison by $(1-t)^{-1}$ and increases its delay by $t/(1-t)$. For example, at zero face exponents and $r=s=i=0$, the tails $(1/2)$ and $(1/4,1/3)$ both give $M=2$. Their first coefficients are $1$ and $4/3$, respectively.
+
+**The finite-cutoff critical mass.** For each integer $k\ge1$ and $r\in[0,1]$, let $A_k^+(r)$ be the mass with moving squared gaps $v e^{\alpha/k}$, $v e^{\beta/k}$, $v e^{\gamma/k}$ and $vr$. Put $\lambda=k(1-r)$ and set $n=N+3$. Fix natural numbers $m,N,d$ and a depth parameter $a>0$. The depth list consists of two unit rates and $m$ copies of $a^{-1}$, with $d+1$ copies of its maximum $b$. The gap scale $v$ satisfies $bv=1$, and the $N$ fixed gap coordinates satisfy $q_j^2<v$. Use the depth product $P_D$ and the fixed gap product $P_G=\prod_j(1-q_j^2/v)^{-1}$. One constant $C\ge0$ depending only on these fixed data and the three face exponents satisfies
+
+$$
+\left|
+\frac{A_k^+(r)}{k^3\binom{n+k+1+d}{d}} -
+\frac{b^{n+1}P_D P_G}{6a^m\sqrt b}\,T_4(-\lambda)
+\right|
+\le\frac{C}{k(1+\lambda)}.
+$$
+
+In the depth integral the two estimates use the same $u>0$, with spectral arguments $u^2$ and $v/u^2$ after scaling the gap rates by $v$. After taking out the spectral denominators, multiply the gap error by the bounded depth factor and the depth error by the weighted gap comparison. The depth order is $n+k+1$, so its uniform deficit is bounded by a constant times $1/k$. The relation $bv=1$ cancels the cutoff-dependent powers, and the common kernel has mass $1/\sqrt b$ with the half-line prefactor $4/\pi$. The inequality includes $r=0$ and $r=1$. The fixed tail products include all repeats and have value one for an empty list. [Uniform bound for the integrated mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound)
+
+Write $M_k(r)$ for the normalized mass on the left and put $B=b^{n+1}P_D P_G/(2a^m\sqrt b)$. Multiplying the mass estimate by $\lambda$ bounds the difference from $B\lambda T_4(-\lambda)/3$ by $C/k$. Combining with the endpoint estimate gives
+
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)\right|
+\le\frac{C}{k}+\frac{BC_e}{1+\lambda}.
+$$
+
+The bound holds with the same fixed depth and gap data for all natural $k\ge1$ and real $r\in[0,1]$. If $k(1-r)$ tends to infinity along a sequence, both terms vanish and the scaled mass converges to the triangular coefficient.
+
+Keeping the signed correction in the comparison further gives
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)
++\frac{B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)}{1+\lambda}\right|
+\le\frac Ck+\frac{BC_2}{(1+\lambda)^2}
+$$
+under the same fixed depth and gap conditions. If $\lambda\to\infty$ and $(1+\lambda)/k\to0$, multiplication by $1+\lambda$ makes both error terms vanish. The scaled signed error $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ then tends to $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$. At fixed $r<1$, the first term $C/k$ becomes an order-one error after that multiplication. The signed mass estimate below gives the coefficient at fixed $r$.
+
+**The signed critical mass across the full scale range.** Fix the admissible depth list, the number $N$ of fixed gap coordinates, the three face exponents, and a margin $\delta>0$. Allow any gap vector with $q_i^2/v\le 1-\delta$. Write $\mu_D$ and $\mu_G$ for the geometric count means of the normalized depth and gap tails, counting each repetition. Put $j=n+k+1$, $w=d/(j+d)$, and $c=b^{n+1}/a^m$. Use the same simplex coefficients $I,L,H=\alpha I+F$ as above. One constant $C\ge0$ depends only on these fixed data. For $k\ge1$, $0\le\lambda\le k$, and $r=1-\lambda/k$,
+
+$$
+\left|\frac{A_k^+(r)}{k^3\binom{j+d}{d}}
+-\frac{cP_DP_G}{\sqrt b}\left[I+\frac{L-(\mu_G+1/4)H}{k}-I(\mu_D+3/4)w\right]\right|
+\le\frac{C}{k^2(1+\lambda)} .
+$$
+
+The integral of the pointwise absolute error over $u>0$ satisfies the same bound $C/[k^2(1+\lambda)]$. The normalized scalar mass uses $4/\pi$ times the signed integral of the exact normalized density. Compare the exact gap–depth product divided by $k^3\binom{j+d}{d}$ with
+$(Z+Bp)p(1-p)$, where $p=(1+bu^2)^{-1}$, $Z=cP_DP_G[I+(L-\mu_GH)/k-I(\mu_D+1)w]$, and $B=cP_DP_G[-H/k+Iw]$.
+After factoring the common kernel $p(1-p)$, the gap bounds retain the factor $(1+\lambda)^{-1}$ in both the main term and the correction. The fixed margin bounds the gap mass and mean uniformly. Integrating the kernel gives $\pi/(4\sqrt b)$ and averaging $p$ against it gives $1/4$, with complementary mean $3/4$ for the depth factor. The estimate covers $r=0$ and $r=1$. The depth correction vanishes at $d=0$. [Uniform signed critical mass and integrated absolute error](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction)
+
+**The signed correction to the critical mass.** Keep the same critical mass and fix any gap vector with $q_i^2<v$. The maximal depth rate has multiplicity $d+1$ for $d\ge0$. Let $j=n+k+1$, and let $\mu_D=\sum_{t<b}(t/b)/(1-t/b)$ and $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$ be the geometric count means of the depth and gap tails, with all repetitions counted. Set $K=b^{n+1}P_D P_G/(a^m\sqrt b)$ and use the triangle integral $A$, edge sum $S$, and the endpoint integrals defining $D$ and $H=\alpha A+L(\beta,\gamma)$. For every integer $k\ge1$ and every $0\le r<1$, one constant $C\ge0$ for the fixed data satisfies
+
+$$
+\left|\frac{(1-r)A_k^+(r)}{k^2\binom{j+d}{d}}-K\left[A+\frac{S/2-rD/(1-r)-(\mu_G+1/4)H}{k}-A(\mu_D+3/4)\frac{d}{j+d}\right]\right|
+\le\frac{C}{[k(1-r)]^2}.
+$$
+
+For the same $u>0$ in both factors, the depth fraction is $bu^2/(1+bu^2)$ and the gap fraction is $(v/u^2)/(1+v/u^2)$. They sum to one because $bv=1$. Write $p=(1+bu^2)^{-1}$. The common kernel is $p-p^2$, and multiplying it by the gap fraction gives $p^2-p^3$. The half-line moment ratio $\int_0^\infty(p^2-p^3)\,du/\int_0^\infty(p-p^2)\,du$ is $1/4$, so the corresponding depth ratio is $3/4$. Multiply the signed estimates before integrating. The two first corrections are $O(1/\lambda)$ and $O(1/k)$, and their product is bounded by a constant times $1/\lambda^2$ since $\lambda\le k$. [Signed critical mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction) · [Euler’s beta integral](https://dlmf.nist.gov/5.12.E3)
+
+For fixed $r<1$ the error is $O(k^{-2})$. When $r$ varies the estimate uses $\lambda=k(1-r)$, and it controls the error asymptotically if $\lambda\to\infty$. When the maximal depth rate occurs once, $d=0$ and the depth deficit decays geometrically in $j$, so the depth correction vanishes. At $r=1$ the full-scale estimate gives the signed correction.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
@@ -416,6 +754,84 @@ $$
 \longrightarrow -\frac{cC_k}{2d},
 $$
 where $C_k$ is the zero-depth coefficient above. The leading threshold scale gives $z_\varepsilon/\lambda\to c$. The equation for $w_\varepsilon$ gives $w_\varepsilon^d=\widetilde P_\varepsilon(\lambda w_\varepsilon)/B_\varepsilon(\lambda w_\varepsilon)\to 2m$, so $w_\varepsilon\to c$ as well. At $y=z_\varepsilon/\lambda$ the centered correction gives $F_\varepsilon(y)/N\to-c^dC_k$. The mean value theorem gives the difference from $F_\varepsilon(w_\varepsilon)=0$ using a point between the two arguments. The derivative there tends to $2dc^{d-1}$, which yields the displacement. The coefficient $C_k$ is positive, so the actual zero eventually lies below $\lambda w_\varepsilon$. This comparison allows the gap ratio $p/q$ to vary without a limit. [Signed displacement at odd order](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L343)
+
+**The cubic displacement from the quadratic truncation.** Use the same ordered gap paths and the same exact pole. Add the constant, linear and quadratic terms of the centered integral to $B_\varepsilon$. With $a=1-x$, $S=p^2+q^2$, and $M(p,q)$ the first-order gap mass, set
+$$
+B_{2,\varepsilon}(x)=B_\varepsilon(x)+N[J_2(a)-2C_2(a)M(p,q)+J_3(a)S],
+\qquad
+F_{2,\varepsilon}(y)=y^dB_{2,\varepsilon}(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+For $0<p<q$ and $x\le 1/2$, the integral $I_\varepsilon(x)$ satisfies
+$$
+0\le C_3(a)K(p,q)-\frac{B_{2,\varepsilon}(x)-NI_\varepsilon(x)}{N}
+\le J_4(a)S^2 .
+$$
+[Quartic error of the quadratic truncation](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.quadratic_gap_integral_error)
+
+For $0\le p<q$, partial fractions give $K(p,q)=2(q^5-p^5)/(q^2-p^2)\ge2q^3$. Thus $S^2/K(p,q)\le2q$. Let $z_\varepsilon\in(0,1-q^2)$ be an eventual family of actual zeros of the residual derivative of fixed order $k$. An eligible zero forces $k$ to be odd. The leading scale gives $z_\varepsilon\to0$, and the exact balance at the zero gives $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. The quartic bound and boundedness of $J_4(a)$ near $a=1$ then give
+$$
+\frac{B_{2,\varepsilon}(z_\varepsilon)-N P_\varepsilon(z_\varepsilon)}{N K(p,q)}
+\longrightarrow C_3(1).
+$$
+[Cubic imbalance at the actual zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_balance_limit)
+
+The depth bounds make the added correction uniformly Lipschitz in $y\in[c/2,3c/2]$ before multiplication by $N$. The corrected balance is therefore eventually strictly increasing on that interval and keeps opposite endpoint signs. The root lies in the open band and is unique on the closed band. The zero $w_{2,\varepsilon}$ converges to $c$ by the signs at fixed points on either side of $c$. The secant of the two-term balance between $w_{2,\varepsilon}$ and $z_\varepsilon/\lambda$ tends to $2dc^{d-1}$, and the added correction changes it by a quantity tending to zero. The rescaled numerator acquires the factor $(z_\varepsilon/\lambda)^d\to c^d$, which gives
+$$
+\frac{z_\varepsilon-\lambda w_{2,\varepsilon}}{\lambda N K(p,q)}
+\longrightarrow \frac{c C_3(1)}{2d}.
+$$
+At depth $a=1$, the kernel is $(1+s)^{-(m+2)}$, whose signed cubic coefficient is $C_3(1)=\binom{m+4}{3}>0$. Thus the actual zero eventually lies above the quadratic-truncation root in the original coordinate. The comparison applies to the three sampling depths $1,1-p^2,1-q^2$ along any path with $q\to0$ and eventually $0<p<q$, including paths on which $p/q$ has no limit. [Unique quadratic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [Cubic displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement) · [Upstream Blueprint](https://github.com/the-omega-institute/trureturing/blob/090ab3ae3aa0e1b0279acaa16811ba108acb69b3/Blueprint/D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.md)
+
+**Root displacement at every fixed truncation order.** For the two ordered gaps $0\le p<q$, the moments in the remainder recurrence have explicit divided differences.
+
+$$
+h_j=\frac{q^{2j+2}-p^{2j+2}}{q^2-p^2},\qquad
+K_j=2\frac{q^{2j+3}-p^{2j+3}}{q^2-p^2},\qquad j\ge0 .
+$$
+[Integer moment formula](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairMoment_formula) · [Half-integer moment formula](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula)
+
+Induction in the remainder recurrence writes $H_j(u)$ as a divided difference of two rational terms. Taking $u\to\infty$ gives $h_j$. Integrating the two weighted Cauchy tails in the deficit $h_j-H_j(u)$ gives $K_j$. The Cauchy mean value theorem for $x^{2j+3}$ and $x^{2j+2}$ gives $K_j/h_j=(2j+3)\xi/(j+1)$ for some $p<\xi<q$. In particular, $K_j/(q h_j)$ tends to $(2j+3)/(j+1)$ as $p/q\to1$. For every nonnegative integer $m$, positive integer $r$, and $a>0$, this yields
+
+$$
+0\le J_{r+2}(a)-\frac{A_r}{h_r}
+\le C_{r+2}(a)\frac{(2r+3)q}{r+1}.
+$$
+[Relative remainder bound](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairResidual_bound)
+
+Return to the three depths $1,1-p^2,1-q^2$. Fix natural numbers $k$ and $r\ge1$, and put $m=k+1$, $d=k+2$, $N=pq(p+q)$, $\lambda=N^{1/d}$, $c=(2m)^{1/d}$, and $a=1-x$. With the exact pole numerator, set
+
+$$
+B_{2r-1,\varepsilon}(x)=B_\varepsilon(x)
+   +N\sum_{j<r}\bigl[h_jJ_{j+2}(a)-C_{j+2}(a)K_j\bigr],
+\qquad
+F_{2r-1,\varepsilon}(y)=y^d B_{2r-1,\varepsilon}(\lambda y)
+   -\widetilde P_\varepsilon(\lambda y).
+$$
+
+As $\varepsilon\downarrow0$, with $q\to0$ and eventually $0<p<q$, this balance eventually has a root $w^{(r)}_\varepsilon$ in $(c/2,3c/2)$, unique on the closed band. Existence and uniqueness also hold for the empty sum, which gives the earlier two-term approximation. [Fixed-order truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root)
+
+Let $z_\varepsilon$ eventually be a zero of the $k$th residual derivative in $(0,1-q^2)$. Then
+
+$$
+\frac{z_\varepsilon-\lambda w^{(r)}_\varepsilon}{\lambda N h_r}
+\longrightarrow -\frac{c J_{r+2}(1)}{2d}.
+$$
+[Fixed-order displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.higher_gap_root_displacement)
+
+The finite sum is bounded and uniformly Lipschitz in the depth near one, with constants that can depend on the fixed orders. At the actual zero the integral recurrence leaves the error $-N A_r$ at depth $1-z_\varepsilon$. The relative remainder bound gives $A_r/h_r\to J_{r+2}(1)$ there. The secant slope of the truncated balance between $z_\varepsilon/\lambda$ and $w^{(r)}_\varepsilon$ tends to $2dc^{d-1}$. The gap ratio $p/q$ may oscillate. A truncation order varying with $\varepsilon$ requires estimates uniform in that order.
+
+**The fourth-order displacement from the cubic truncation.** At $r=2$, the formula gives $B_{3,\varepsilon}(x)=B_{2,\varepsilon}(x)-N C_3(a)K(p,q)$, where $K(p,q)=K_1$. Denote its unique truncation root by $w_{3,\varepsilon}$. Here $h_2=p^4+p^2q^2+q^4$, and the relative remainder bound is $0\le J_4(a)-A_2/h_2\le (7q/3) C_4(a)$. [Unique cubic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
+
+Fix $m$ and take $a\to a_0>0$ and $q\to0$ along any common filter with eventually $0\le p<q$. The coefficient $C_4(a)$ is eventually bounded and $J_4(a)\to J_4(a_0)$, so $A_2/h_2\to J_4(a_0)$. [Normalized fourth-order remainder](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+
+On the three-node path above, set $a=1-z_\varepsilon$ at an eligible actual zero $z_\varepsilon$. This gives
+
+$$
+\frac{z_\varepsilon-\lambda w_{3,\varepsilon}}{\lambda N h_2}
+\longrightarrow -\frac{c J_4(1)}{2d}.
+$$
+
+Here $J_4(1)>0$ because it is the half-line mass of the positive fourth-order remainder of $(1+s)^{-(m+2)}$. In the original coordinate, the actual zero eventually lies below the cubic-truncation root $\lambda w_{3,\varepsilon}$. [Fourth-order displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.quartic_gap_root_displacement)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
@@ -541,3 +957,5 @@ A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family
 Fix an interior $s$ and put $t=(2^q-1)(s-1)$ and $\tau=\min(t,1-t)/2$. For each integer $n\ge2$, use the parity witnesses above and write $u=(2^q-1)(s_n-1)\in[0,1]$ for their normalized first moment. Keep a fraction $\tau$ of each witness and fill the remaining mass with a common two-point law of normalized first moment $(t-\tau u)/(1-\tau)$. This value lies in $[0,1]$. The mixtures have first moment exactly $s$, are supported on $m\le2n$, and each has $q$-th moment at most $2-(1-t)/2-\tau/(2n)^q$. The common part cancels in the difference of the weights. Their first-moment weighted distance is exactly $3n\tau/(2n)^q$ and their full-curve discrepancy is at most $2\pi\tau/((2n)^q8^{n-1})$. [Instability at a prescribed first moment](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
 
 For fixed $q,s$ the fraction $\tau$ is positive and independent of $n$, so the upper and lower bounds still give the order $(\log(1/\delta))^{1-q}$ at each interior mean. The inverse modulus is zero within either endpoint class because that class contains a single weight sequence. The result concerns abstract probability weights. Whether actual zeros can realize the witness weights remains open.
+
+[^nyman-de-boor-2005]: Carl de Boor, *Divided Differences*, *Surveys in Approximation Theory* 1 (2005), 46–69. [arXiv:math/0502036v1](https://arxiv.org/abs/math/0502036v1).

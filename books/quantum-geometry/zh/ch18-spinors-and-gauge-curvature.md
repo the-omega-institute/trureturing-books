@@ -7,7 +7,7 @@
 1. **为什么有质量的自由狄拉克费米子不能像无质量手性外尔（Weyl）粒子那样将左、右手性分量彻底解耦，而必须由质量项 $m$ 在左右手性分量之间建立非对角线性耦合，使有质量的能量本征态成为左右手性的相干叠加（并在初始纯手性态或正负能叠加波包下展现出可计算的振荡与颤动）？**
 2. **为什么规范相互作用（电磁力与杨—米尔斯规范力）在几何上既不是牛顿式的超距拉拽，也不是单根无锚开放线段上的孤立相位，而是沿着闭合小方格绕行一圈后（或跨越锚定参考端点之间）无法被规范变换抹去的相位不变量？**
 
-章首题记点出了连接这两个问题的几何线索：当我们将“一维幂等判别线（粒子）”与“二维双矢量相位旋转（波与面积）”放到同一个时空网络上考察时，手性旋量耦合与规范联络曲率便显现为同一场论骨架的两个侧面。遵循全书的三层认识论契约，本章将先给出经 Lean 内核验证的二阶反交换对（[@lemma-qubit-clifford-pair]）与协变交换子恒等式（[@prop-covariant-commutator]），再严格证明任意命名图选定生成树上的 $U(1)$ 相位输运定理（[@thm-tree-phase-transport]）及有限图锚定回路相位分类定理（[@cor-anchored-phase-classification]），同时在文献注记中精确界定四维狄拉克方程颤动频率与非阿贝尔连续规范场的适用边界。
+章首题记点出了连接这两个问题的几何线索：当我们将“一维幂等判别线（粒子）”与“二维双矢量相位旋转（波与面积）”放到同一个时空网络上考察时，手性旋量耦合与规范联络曲率便显现为同一场论骨架的两个侧面。遵循全书的三层认识论契约，本章将先给出经 Lean 内核验证的二阶反交换对（[@lemma-qubit-clifford-pair]）与协变交换子恒等式（[@prop-covariant-commutator]），并在常系数模型中用三次矩形读数反演联络参数（[@thm-constant-su2-three-rectangle-inverse]）。随后严格证明任意命名图选定生成树上的 $U(1)$ 相位输运定理（[@thm-tree-phase-transport]）及有限图锚定回路相位分类定理（[@cor-anchored-phase-classification]），同时在文献注记中精确界定四维狄拉克方程颤动频率与非阿贝尔连续规范场的适用边界。
 
 ::: {.figure src="ch18-overview"}
 **图 18。** 本章地图：第 I 栏，二分量手性模型 $H = pZ + mX$ 的两个分量——蓝色的上分量 $Z = +1$ 与橙色斜纹的下分量 $Z = -1$——各自只带对角项 $\pm p$，质量 $m$ 是两者之间唯一的连线；第 II 栏，$3 \times 3$ 格点上青色的生成树是三行横边加最左一列，其余 $4 = m + 1 - n$ 条竖边是弦，品红的那一条弦与树一起围出品红的基本回路；第 III 栏，例题的单个方格在紫色的规范 $g = (1, i, -1, -i)$ 下，四条边中点的相位指针读作 $(i, i, i, -1)$，中心品红的回路相位仍是 $i$（[@cor-anchored-phase-classification]）。
@@ -309,6 +309,49 @@ $$
 **文献与适用边界。** R. L. Karp、F. Mansouri 与 J. S. Rno，`hep-th/9903221v1`，定理 8（DOI: [10.48550/arXiv.hep-th/9903221](https://doi.org/10.48550/arXiv.hep-th/9903221)）给出的是有序曲率曲面积分关系，并非这里逐字陈述的统一三阶界。其式 (48) 在 $(A_1,A_0)=(-A_\mu,-A_\nu)$ 的代入下给出 $-F$；式 (49)–(50) 的指标与路径次序须连同原文约定阅读，这里的符号则由上述 ODE 和四边顺序直接固定。[arXiv:2004.04700v2](https://arxiv.org/abs/2004.04700v2) 的式 (1.1)（DOI: [10.1088/1361-6382/abb874](https://doi.org/10.1088/1361-6382/abb874)）只给出正方形小回路的 $o(\varepsilon^2)$ 渐近式，也不是本注记的双边长统一三阶估计。这里的定量界是上面完整写出的手工应用，不冒用这些文献或一般估计的形式化证据。在物理势约定下，$-stF=(iq/\hbar)stF^{\mathrm{phys}}_{\mu\nu}(x)$，与上一注记的相位和定向一致。适用对象始终是固定邻域内同一光滑反厄米矩阵联络的实际平行移动；常数是局部的，不提供全局一致界、物理实证或任意晶格模型的连续极限。
 :::
 
+**用有限矩形读回联络参数。** 小回路近似说明曲率怎样进入输运。当两个坐标方向上的 $\mathfrak{su}(2)$ 联络系数恒定时，三个有限回路可以反过来确定部分联络参数。按上面的输运方程，设这两个系数为 $-\alpha u$ 和 $-\beta v$，其中 $\alpha,\beta\ge0$，$u,v$ 是单位纯四元数。记两条正向边长为 $s,t>0$，令累积角 $a=s\alpha$、$b=t\beta$。直接用这些累积角施加下文的角度界。两条正向边的输运分别为 $A=\cos a+u\sin a$ 和 $B=\cos b+v\sin b$。按上面输运方程的顺序，正向回路为 $B^{-1}A^{-1}BA$。用 $1$ 减去回路的归一化迹，等价于 $1$ 减去回路四元数的实部。记完整矩形与两次单独减半边长所得的这个差值为 $R,P,Q$，第一条边减半时读 $P$。
+
+::: {.theorem #thm-constant-su2-three-rectangle-inverse title="从三个矩形读数恢复参数" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_readings D5/S3/Quantum/Gauge/ConstantSU2Plaquette.positive_image"}
+若 $0<a,b<\pi$、$\kappa=1-(u\cdot v)^2>0$，则三个读数均为正，且
+
+$$
+x=\frac{R}{2P}-1=\cos a,\qquad y=\frac{R}{2Q}-1=\cos b,\qquad
+\kappa=\frac{R}{D(x,y)},\qquad D(x,y)=2(1-x^2)(1-y^2).
+$$
+
+正读数三元组可以在这一分支上实现，当且仅当 $x,y\in(-1,1)$、$R\le D(x,y)$。转角 $\arccos x,\arccos y$ 可取得该三元组。
+:::
+
+::: {.proof #pf-constant-su2-three-rectangle-inverse}
+对单位四元数 $U$，有 $1-\operatorname{Re}U=\|U-1\|^2/2$。将群交换子减一后乘以单位四元数，范数保持不变，并得到差 $BA-AB$。对单位纯轴，$uv-vu=2u\times v$，且 $\|u\times v\|^2=1-(u\cdot v)^2$。因此 $R=2\kappa\sin^2a\sin^2b$，$P$、$Q$ 的公式把对应角换成半角。半角公式先给出两个余弦，再由 $R$ 求出 $\kappa=R/D(x,y)$。若正三元组满足所述不等式，取 $a=\arccos x$、$b=\arccos y$ 并选点积为 $\sqrt{1-\kappa}$ 的单位轴，代回正向公式就得到三个读数。
+
+完整证明由 Lean 内核检查。
+:::
+
+在上述角度分支上，已知边长即可恢复两个系数的大小 $\alpha=a/s$、$\beta=b/t$。读数还确定两根轴的点积平方。
+
+::: {.theorem #thm-constant-su2-rectangle-omission title="短角分支的零读数与缺项读数" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.blind_iff D5/S3/Quantum/Gauge/ConstantSU2Plaquette.short_image D5/S3/Quantum/Gauge/ConstantSU2Plaquette.omission_fibers"}
+当 $0\le a,b\le\pi/2$ 时，三个读数全为零，当且仅当 $a=0$、$b=0$ 或两根轴共线。短角像集恰由零三元组与满足上一条像集条件且 $x,y\ge0$ 的正三元组组成。再取满足 $0<x,y<1$、$R<D(x,y)$ 的正短角读数。固定任意两项，余下的一项都可以在一个小的开区间内变化。三种改动都可实现，且每次非零改动都会改变恢复出的 $(x,y,\kappa)$。
+:::
+
+::: {.proof #pf-constant-su2-rectangle-omission}
+正弦在 $[0,\pi/2]$ 中只在零点消失，所以 $R$ 的乘积公式要求某个角为零或 $\kappa=0$。这些情形下 $P$ 和 $Q$ 也为零。足够小的改动仍满足像集的严格不等式，把反演结果代回正向公式又会得到改动后的三项读数。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-constant-su2-rectangle-stability title="三个读数的反演稳定性" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_stable"}
+设两组正短角读数的完整矩形读数为 $R,R'$，且 $\max(R,R')\ge\rho>0$。记对应读数之差的绝对值的最大值为 $\varepsilon$。两个余弦的差均至多为 $10\varepsilon/\rho$，两个 $\kappa$ 的差至多为 $(1/\rho+40/\rho^2)\varepsilon$。
+:::
+
+::: {.proof #pf-constant-su2-rectangle-stability}
+交换两组的次序，使 $R\ge\rho$。将 $2P(1+x)=R$ 与 $2P'(1+x')=R'$ 相减，得到 $2P(x-x')=(R-R')-2(1+x')(P-P')$。因为 $P\ge\rho/4$，第一个余弦的界成立。对 $Q$ 应用同一公式得到第二个界。$D$ 的两个偏导数的绝对值和在 $[0,1]^2$ 上至多为 $4$，故 $|D-D'|\le40\varepsilon/\rho$。最后用 $D(\kappa-\kappa')=R-R'-\kappa'(D-D')$，结合 $D\ge R\ge\rho$ 与 $0<\kappa'\le1$，就得到 $\kappa$ 的误差界。
+
+完整证明由 Lean 内核检查。
+:::
+
+下一节改看图上的 $U(1)$ 边输运，那里每条边的相位是模型的直接输入。
+
 ## 18.3 选定生成树上的相位输运 {#sec-tree-gauge-transport}
 
 现在，让我们在无需任何连续统微积分近似的前提下，把图上的阿贝尔 $U(1)$ 规范场彻底算穿。
@@ -430,14 +473,62 @@ $$
 :::
 
 ::: proof
-由 [@thm-tree-phase-transport] 的端点规范协变性（性质 3），弦边回路坐标中 $g(s(e))$ 与 $g(t(e))$ 成对消去，而锚点 $a \in R$ 满足 $g(a) = g(r) = 1$，故对两分量应用函数外延性（`Prod.ext` 与 `funext`）知 $\chi$ 在锚定规范轨道上恒定；反之，若 $\chi(u) = \chi(w)$，定义以根 $r$ 为基准的顶点树势比值 $g(v) = \operatorname{rootPhase}(w, v) \cdot \operatorname{rootPhase}(u, v)^{-1}$，则由根归一性与非根锚点坐标相等知 $g \in \operatorname{anchoredGroup}(R)$，且在树边（由性质 2 `hedge`）与弦边上逐边（`funext e`）验证 $\operatorname{gauge}(s, t, g, u) = w$。对于截面 $\sigma(z)$，由于 `sectionLoops` 在生成树 $T$ 上恒取 $1$，树支撑图上的边差分核定理给出 $\operatorname{rootPhase}(\operatorname{sectionLoops}(z), v) = 1$，再由端点规范协变性知 $\operatorname{rootPhase}(\sigma(z), v) = \operatorname{sectionPotential}(z, v)$，从而 $\chi(\sigma(z)) = z$（`RightInverse`）且 $\ker(\chi) = N$（结论 1–2）。由于 $\chi$ 与 $\sigma$ 均为紧 Hausdorff 拓扑群之间的连续同态且 $\chi \circ \sigma = \mathrm{id}$，商群诱导双边连续的拓扑群同构 $q$（结论 3）。最后，连通生成树满足树边数 $|T| = n - 1$，弦边数（独立基本回路数）为 $c = m - |T| = m + 1 - n$，非根锚点数为 $a = k - 1$，两者相加即得独立环面坐标维数 $c + a = m + k - n$（结论 4）。完整证明由 Lean 内核检查。
+由 [@thm-tree-phase-transport] 的端点规范协变性（性质 3），弦边回路坐标中 $g(s(e))$ 与 $g(t(e))$ 成对消去，而锚点 $a \in R$ 满足 $g(a) = g(r) = 1$，故对两分量应用函数与积外延性知 $\chi$ 在锚定规范轨道上恒定；反之，若 $\chi(u) = \chi(w)$，定义以根 $r$ 为基准的顶点树势比值 $g(v) = \operatorname{rootPhase}(w, v) \cdot \operatorname{rootPhase}(u, v)^{-1}$，则由根归一性与非根锚点坐标相等知 $g \in \operatorname{anchoredGroup}(R)$，且在树边（由性质 2 `hedge`）与弦边上逐边验证 $\operatorname{gauge}(s, t, g, u) = w$。对于截面 $\sigma(z)$，由于 `sectionLoops` 在生成树 $T$ 上恒取 $1$，树支撑图上的边差分核定理给出 $\operatorname{rootPhase}(\operatorname{sectionLoops}(z), v) = 1$，再由端点规范协变性知 $\operatorname{rootPhase}(\sigma(z), v) = \operatorname{sectionPotential}(z, v)$，从而 $\chi(\sigma(z)) = z$（`RightInverse`）且 $\ker(\chi) = N$（结论 1–2）。由于 $\chi$ 与 $\sigma$ 均为紧 Hausdorff 拓扑群之间的连续同态且 $\chi \circ \sigma = \mathrm{id}$，商群诱导双边连续的拓扑群同构 $q$（结论 3）。最后，连通生成树满足树边数 $|T| = n - 1$，弦边数（独立基本回路数）为 $c = m - |T| = m + 1 - n$，非根锚点数为 $a = k - 1$，两者相加即得独立环面坐标维数 $c + a = m + k - n$（结论 4）。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="lattice-gauge-loop" preset="two" height="500"}
 **相邻两格的回路相位相乘，就是外圈的回路相位。** 两格的格点上只转中间那条公共边（琥珀色）：左格的品红指针转了 $+150^\circ$，右格转了 $-150^\circ$（淡品红的弧），外圈的品红指针不动、没有弧。公共边在两格里走的方向相反，相乘时抵消，所以三个回路里只有 $c = m + 1 - n = 7 + 1 - 6 = 2$ 个独立（[@cor-anchored-phase-classification] 第 4 条）。
 :::
 
+**哪些相位乘积足以恢复？** 以圈数记录两个小方格的相位 $p,q$，外圈相位便是模 $1$ 的 $p+q$。若读出 $p$ 与 $p+q$，作差就能恢复 $q$。若读出 $p+q$ 与 $p-q$，同时把两格各转半圈，$(p+\tfrac12,q+\tfrac12)$ 的读数完全相同。这恰好给出同一对读数的两种可能。两解之差须满足 $2\Delta p=2\Delta q=0$，并且 $\Delta p=\Delta q$，等式均在 $\mathbb R/\mathbb Z$ 中成立。仅固定根锚点时，由 [@cor-anchored-phase-classification]，两种可能都对应实际的规范等价类。
+
+为了考察误差，记 $\mathbb T=\mathbb R/\mathbb Z$，以圈数为单位。用任意实数代表元定义相位距离 $d_{\mathbb T}(x,y)=\min_{k\in\mathbb Z}|x-y-k|$，并以各坐标距离的最大值度量相位元组。整数矩阵 $A$ 在 $\mathbb T$ 上按加法作用，因为将输入代表元改动整数圈，只会使每个输出代表元改动整数圈。
+
+::: {.theorem #thm-integer-phase-readout-stability title="整数相位读出的最优恢复误差" lean="D5/S3/Geometry/AngularReadouts/IntegerPhaseReadoutStability.sharp_inverse_bound"}
+在任意有限指标集上，若整数方阵 $A,B$ 满足 $BA=I$，则使 $d_\infty(x,x')\le C\,d_\infty(Ax,Ax')$ 恒成立的最小非负常数是 $C=\max_i\sum_j|B_{ij}|$。维数为零时取 $C=0$。 指标集非空时，对任意参考元组 $y$ 与任意 $0<t\le 1/(2\max(1,C))$，存在 $x$ 使 $d_\infty(Ax,Ay)=t$ 且 $d_\infty(x,y)=Ct$。
+:::
+
+::: proof
+把每个观测差选在 $[-\tfrac12,\tfrac12]$。乘以 $B$ 得到原相位差的一组代表元。模 $1$ 化简只会缩短各坐标到零的距离，因此各行绝对值之和给出上界。取绝对值之和最大的那一行，让观测差沿着该行各项的符号方向，再乘 $t$。由 $BA=I$ 也有 $AB=I$，因此应用 $B$ 就能实现这组观测差。平移见证可将基点移到给定的参考元组。观测差与逆像的每个坐标便都落在半圈之内。选定行的各项同向相加，达到上界。 完整证明由 Lean 内核检查。
+:::
+
+对读数 $(p,p+q)$，逆变换将 $(u,v)$ 送到 $(u,v-u)$，第二行的绝对值之和为 $2$。若读数误差为 $(-\varepsilon,\varepsilon)$，且 $0<\varepsilon<\tfrac14$，恢复的 $q$ 恰好偏离 $2\varepsilon$ 圈。这里度量的是规范等价类在相位坐标中的距离。坐标截面可以实现这样一对等价类，无需给依赖规范的边相位另定距离。
+
 > 未受锚点锁定的自由树枝相位可由局部规范变换抹平；而基本闭合回路围出的回路相位与连接各参考锚点的树路径相对相位，则是任何锚定规范变换都无法擦除的不变量。
+
+### 一个环路相位的冗余读数
+
+设环路相位 $x\in\mathbb T$ 有两个绕行读数 $px$、$qx$，其中 $p,q$ 是互素正整数。由平移不变性，比较两个输入相位等价于比较它们的相位差与零。记 $\|x\|_{\mathbb T}=d_{\mathbb T}(x,0)$，两个观测距离取较大者。
+
+::: {.theorem #thm-two-integer-phase-readouts title="两个互素相位读数的尖锐恢复界" lean="D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.coprime_pair_sharp_inverse_factor"}
+最小恢复因子等于满足 $pu+qv=1$ 的整数系数中 $|u|+|v|$ 的最小值 $C$。输入相位 $x=[C/(p+q)]$ 到零的距离为 $C/(p+q)$，两个观测相位到零的距离都是 $1/(p+q)$。
+:::
+
+::: proof
+任一贝祖系数对都给出 $x=u(px)+v(qx)$，由圆周距离的三角不等式得到上界。沿 $(q,-p)$ 的整数倍移动一组贝祖系数，使差 $s=u-v$ 落在 $[-(p+q)/2,(p+q)/2]$。由于两个乘数为正，加权和为一，两系数异号或有一个为零，所以 $|s|=|u|+|v|$。由 $ps=1-(p+q)v$ 和 $qs=(p+q)u-1$，输入 $[s/(p+q)]$ 的两个读数互为相反相位，距离均为 $1/(p+q)$。输入的居中提升给出距离 $|s|/(p+q)$，所以该系数代价达到最小值。相位取反保持这些距离。
+:::
+
+**三个连续奇数绕数。** 令 $m\ge1$ 为整数，三个绕数为 $2m-1,2m+1,2m+3$。给定相位差 $z\in\mathbb T$，记 $D_m(z)$ 为三个读数到零的距离中的最大值。
+
+::: {.theorem #thm-three-integer-phase-readouts title="三个连续奇数绕数的精确恢复界" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.sharp_inverse_factor D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.extremal_phase_readings D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.phase_eq_iff_of_two_le D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.unit_winding_phase_eq_iff"}
+使 $\|z\|_{\mathbb T}\le C D_m(z)$ 对所有相位成立的最小常数是 $C=m$。在 $z=[m/(2m+1)]$ 处，三个读数到零的距离依次为 $1/(2m+1),0,1/(2m+1)$。当 $m\ge2$ 时，取等恰发生在 $0$ 和 $\pm[m/(2m+1)]$。当 $m=1$ 时，取等相位到零的距离恰为 $\|z\|_{\mathbb T}\in\{0,\tfrac14\}\cup[\tfrac13,\tfrac12]$。
+:::
+
+::: {.proof #pf-three-integer-phase-readouts}
+利用相位取负的对称性，选代表元 $r\in[0,\tfrac12]$。若 $m\ge2$、$0<r<\tfrac12$ 且 $D_m(z)\le r/m$，则三个提升读数的最近整数成等差数列，因为它们的二阶差是绝对值至多为 $4D_m(z)<1$ 的整数。公差介于 $2r-2D_m(z)$ 与 $2r+2D_m(z)$ 之间。该区间包含于 $(0,2)$，所以公差为 $1$。此时最大误差等于中央读数的绝对误差加 $1-2r$。于是 $r\ge m/(2m+1)$，而中央误差至少为 $(2m+1)r-m$。合起来只能有 $r=m/(2m+1)$，代入即得取等读数。在 $r=\tfrac12$ 时三个读数到零的距离均为 $\tfrac12$。当 $m=1$ 时，第一个读数的距离就是 $r$，后两个读数到整数的距离同时不超过 $r$ 恰好给出定理中的取等范围。完整证明由 Lean 内核检查。
+:::
+
+固定整数行把三个读数线性组合后取模一，恢复原相位。该行的代价是三个系数绝对值之和，由圆周上的三角不等式给出恢复因子的上界。
+
+::: {.theorem #thm-consecutive-odd-winding-integer-row-cost title="固定整数重构的最小代价" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.minimum_integer_row_cost D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.odd_minimizing_row D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.even_minimizing_rows"}
+满足 $(2m-1)u+(2m+1)v+(2m+3)w=1$ 的整数行中，最小代价为 $2\lfloor m/2\rfloor+1$。当 $m=2h+1$ 时，唯一最优行为 $(h+1,0,-h)$。当 $m=2h>0$ 时，最优行为 $(h,1,-h)$、$(h+1,-1,1-h)$ 和 $(-h-1,0,h)$。
+:::
+
+::: {.proof #pf-consecutive-odd-winding-integer-row-cost}
+令 $S=u+v+w$、$T=w-u$，则重构方程为 $(2m+1)S+2T=1$，所以 $S$ 和行代价都是奇数。若行代价至多为 $m+1$，则 $|T|\le m+1$，只有 $(S,T)=(1,-m)$ 和 $(-1,m+1)$ 两种可能。两种情形的代价都至少为 $m$。当 $m$ 为奇数且代价为 $m$ 时，只能取第一组，且 $v=0$，从而得到所列的唯一一行。当 $m$ 为偶数时，代价至少为 $m+1$。取第一组时，$|v|\le1$，且 $u+w$ 为偶数，因此 $v$ 只能取 $1$ 或 $-1$，分别得到前两行。取第二组时，$|T|$ 已用尽全部代价，故 $v=0$，由此得到第三行。直接代入可核对各行的方程和代价。 完整证明由 Lean 内核检查。
+:::
+
+取 $m=2$ 就得到 $(3,5,7)$，在读数像集上的最优常数是 $2$，而固定整数重构的代价至少为 $3$。每个偶数 $m$ 都有这一单位的差距。
 
 ::: {.viz src="lattice-gauge-loop" preset="tree" height="500"}
 **沿生成树拧平：树边全变成 1，弦上只剩回路相位。** 四格的格点上，时间轴把每个顶点拧到它的树输运相位的倒数：青色的 8 条树边全部转到 $1$，4 条弦上剩下各自基本回路的相位——中间一列的弦等于它左边那一格，右边一列的弦等于同一行两格相乘。这正是截面 $\sigma$ 的形状（[@cor-anchored-phase-classification]）。

@@ -149,6 +149,56 @@ Keep the mathematical contract of [@thm-two-axis-finite-word] exact:
 **The smaller the angle, the more the turns.** With the violet axes only $10^\circ$ apart, each turn about $b$ pushes the point at most $20^\circ$ further out, and the cyan dashed circle creeps outward one step at a time; the same target, $110^\circ$ from $N$, now takes twelve turns. Shrink the angle further and the spiral winds ever tighter; at an angle of $0$ both turns fix $N$ and the point cannot take a single step. This is the page's construction, not a shortest word.
 :::
 
+**Exact state reachability for a prescribed word.** Suppose the axes are specified in chronological order $a_1,\ldots,a_n$, all unit vectors, and the initial state $x$ is a unit vector. At step $i$ we can choose any $R_i\in\operatorname{axisCircle}(a_i)$. We ask which unit targets $y$ have the form $y=R_n\cdots R_1x$. Write $d(u,v)=\arccos\langle u,v\rangle$ for spherical distance and define the links
+
+$$
+s_1=d(x,a_1),\qquad s_i=d(a_{i-1},a_i)\quad (2\le i\le n).
+$$
+
+Start with $L=U=0$ and process each link $s$ by
+
+$$
+(L,U)\longmapsto
+\left(\max(0,L-s,s-U),\ \min(\pi,U+s,2\pi-L-s)\right).
+$$
+
+The first link produces the singleton $[s_1,s_1]$. In particular, an arbitrary rotation about the first axis fills the circle of that colatitude.
+
+::: {.theorem #thm-prescribed-axis-word-latitude title="Exact latitude band of a prescribed rotation word" lean="D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word"}
+For any chronological list of unit axes and any unit input $x$, the recurrence gives the same endpoint pair as the following closed form. Fold each link to $b_i=\min(s_i,\pi-s_i)$ and put
+
+$$
+S=\sum_i b_i,\qquad M=\max_i b_i,\qquad
+A=\max(0,2M-S),\qquad B=\min(\pi,S),
+$$
+
+where the empty maximum is zero. Let $p$ be the number of links strictly greater than $\pi/2$. Then
+
+$$
+[L,U]=
+\begin{cases}
+[A,B] & p\text{ even},\\
+[\pi-B,\pi-A] & p\text{ odd}.
+\end{cases}
+$$
+
+Set $a_*=a_n$ for a nonempty word and $a_*=x$ for the empty word. A unit target $y$ is reachable exactly when $L\le d(a_*,y)\le U$. Moreover $L\le U$, and every colatitude in this closed interval is realized by a reachable unit state.
+:::
+
+::: proof
+A rotation in the full axis circle preserves colatitude, and the circle acts transitively at every fixed colatitude. Suppose the preceding band is $[L,U]$ about one axis and the new axis lies at spherical distance $s$ from it. A preceding point with colatitude $r$ can have colatitude $t$ about the new axis precisely when
+
+$$
+|r-t|\le s,\qquad s\le r+t,\qquad r+t+s\le2\pi.
+$$
+
+These are the spherical triangle feasibility conditions for side lengths in $[0,\pi]$. A triangle with the specified axes and these lengths can be constructed on the unit sphere, including coincident and antipodal vertices. Equivalently, $r$ must lie in $[|s-t|,\min(s+t,2\pi-s-t)]$. Intersect this interval with $[L,U]$. The condition of nonempty intersection reduces to the recurrence bounds on $t$. Transitivity about the new axis then gives every target at each allowed colatitude.
+
+For folded links $0\le b\le\pi/2$, the recurrence preserves the pair $(\max(0,2M-S),\min(\pi,S))$ when the sum is updated to $S+b$ and the maximum to $\max(M,b)$. Supplementing a link changes the output band by $(L,U)\mapsto(\pi-U,\pi-L)$. This reflection commutes with a further recurrence update and cancels with itself. Induction on the word therefore gives the stated parity formula. For the empty word the band is $[0,0]$ measured about $x$, and the only reachable unit state is $x$.
+:::
+
+The upper endpoint for links at most a right angle depends on their sum, while the lower endpoint detects the excess of the largest link over the others. For instance, two links of $30^\circ$ give $[0^\circ,60^\circ]$, whereas links of $10^\circ$ and $50^\circ$ give $[40^\circ,60^\circ]$. Both lists can be realized on a great circle. Their total angular separation is the same but only the first permits a target at the final axis. Repeated or antipodal axes, polar targets, and the two endpoints are included. The theorem uses full continuous rotation circles at each specified slot. Hamada's two-axis minimum-length operator factorization is a related problem with the entire rotation prescribed [Hamada, 2014](https://doi.org/10.1098/rsos.140145).
+
 **Cut the rotations fine and alternate them: the Lie–Trotter formula.** [@thm-two-axis-finite-word] only says that finite words in two axes exist; it does not say how to build them. One construction needs no thought at all: cut the rotation about $a$ and the rotation about $b$ into $n$ small rotations each, and alternate them for $n$ rounds. As $n \to \infty$, the product converges to the single rotation obtained by simply adding the two "generators". This is not special to rotations: it holds in every complete normed algebra.
 
 ::: {.theorem #thm-lie-trotter title="The Lie–Trotter Product Formula" lean="D5/S3/Quantum/Analysis/TrotterProduct.trotter_product"}
@@ -185,6 +235,47 @@ The row $n = 1$ deserves a second look: a quarter turn about $y$ followed by a q
 :::
 
 > Two rotations do not commute, but cut fine enough, the order hardly matters: what non-commutation leaves behind fades like $1/n$.
+
+**The sharp error for two rotation axes.** Regard $a,b\in\mathbb R^3$ as angular displacement vectors. Write $K(a)x=a\times x$, $r=\lVert a+b\rVert$, and $C=\lVert a\times b\rVert$. For $n\ge1$, let $P_n=(e^{K(a)/n}e^{K(b)/n})^n$ and let $E=e^{K(a+b)}$. Use the Euclidean operator norm.
+
+::: {.theorem #thm-two-axis-trotter-sharp-error title="The sharp first-order error and reversal symmetry" lean="D5/S3/Geometry/Rotations/QuaternionOperatorNorm.tendsto_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.trotter_eq_of_cross_eq_zero D5/S3/Geometry/Rotations/QuaternionOperatorNorm.norm_trotter_error_reverse"}
+The exact first-order limit is
+$$
+\lim_{n\to\infty} n\,\lVert P_n-E\rVert
+   =\tfrac12 C\,|\operatorname{sinc}(r/2)|,\qquad
+\operatorname{sinc}(t)=
+\begin{cases}
+\sin(t)/t & t\ne0,\\
+1 & t=0 .
+\end{cases}
+$$
+Reversing the two factors preserves the error norm for every $n$. If $C=0$, then $P_n=E$ for every $n\ge1$.
+:::
+
+::: {.proof #pf-two-axis-trotter-sharp-error}
+With $h=1/n$, set $S_h=e^{hK(a)/2}e^{hK(b)}e^{hK(a)/2}$. The product $P_n$ is $S_h^n$ conjugated by $e^{hK(a)/2}$. The exponential series of $S_h$ agrees with that of $e^{hK(a+b)}$ through degree two in $h$. Telescoping across the $n$ powers gives an $O(n^{-2})$ error, since all the factors are rotations. The conjugation contributes $[K(a),E]/2$ to the limit of $n(P_n-E)$, where $[A,B]=AB-BA$. Since $E K(a) E^{-1}=K(Ea)$ and $\lVert K(v)\rVert=\lVert v\rVert$, its norm is $\lVert a-Ea\rVert/2$. If $r>0$, the component of $a$ perpendicular to $a+b$ has length $C/r$. Its chord under rotation through $r$ has length $2(C/r)|\sin(r/2)|$. If $r=0$, then $b=-a$ and the factors cancel. More generally $C=0$ makes the generators commute. For reversal, the one-step quaternion lifts have the same scalar part and their imaginary parts differ only in the sign of the component perpendicular to the plane of $a,b$. The same holds after taking powers. The imaginary part of the target lift lies in that plane, so the two relative quaternions have equal scalar parts. For unit lifts $p,q$, the error norm is $2\lVert\operatorname{Im}(\bar p q)\rVert$, which is determined by that scalar part. The full proof is checked by the Lean kernel.
+:::
+
+Since $\operatorname{sinc}(0)=1$ and its positive zeros are the positive integer multiples of $\pi$, the limit vanishes exactly when $C=0$ or $r=2\pi m$ for a positive integer $m$.
+
+For the two quarter turns in [@ex-trotter-two-quarter-turns], $C=\pi^2/4$ and $r=\pi/\sqrt{2}$. The first-order coefficient is exactly $\frac{\pi}{2\sqrt{2}}\sin\!\left(\frac{\pi}{2\sqrt{2}}\right)$, about $0.9952$.
+
+::: {.theorem #thm-two-axis-trotter-full-turn title="The sharp second-order error at a full turn" lean="D5/S3/Geometry/Rotations/TwoAxisTrotterResonance.tendsto_resonant_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.exp_generator_full_turn"}
+If $r=2\pi m$ with $m\ge1$ an integer and $C>0$, then $E=I$ and
+$$
+\lim_{n\to\infty}n^2\,\lVert P_n-I\rVert=\frac{C^2}{24r}.
+$$
+:::
+
+::: {.proof #pf-two-axis-trotter-full-turn}
+Let $\psi_h\in[0,\pi]$ be the half-angle of the one-step quaternion lift for $h>0$. Expanding the scalar part of the product of the two lifts gives
+$$
+\cos\psi_h=\cos(hr/2)+\frac{C^2}{96}h^4+O(h^6).
+$$
+In particular $\psi_h/h\to r/2$. Factoring the difference of cosines into two sine factors and using $\sin t/t\to1$ gives $(\psi_h-hr/2)/h^3\to-C^2/(48r)$. The rotation $P_n$ has error norm $2|\sin(n\psi_{1/n})|$ relative to the identity rotation. Since $r/2=m\pi$, multiplying this error by $n^2$ gives the stated limit. The full proof is checked by the Lean kernel.
+:::
+
+For example, take $a=(2\pi,1,0)$ and $b=(0,-1,0)$. The target is a full turn and $C=2\pi$, so the second-order coefficient is $\pi/12$.
 
 ## 9.4 A Rational Six-Axis Cover and the Six-Color Lower Bound {#sec-rational-six-axis-atlas}
 
@@ -246,6 +337,29 @@ For the six subsets $\operatorname{color} : \operatorname{Fin} 6 \to \mathcal{P}
    $$
    yields $M^2 \ge 3(a^2 + b^2 + c^2) = 3\norm{x}^2$. By `signed_square`, for any $s, t \in \mathbb{R}$, $(|s| + 2|t|)^2$ equals $(s + 2t)^2$ or $(s - 2t)^2$ according to whether $s$ and $t$ have the same or opposite signs. Pairing the maximizing cyclic sum with its matching sign choice among the six axes $(a_0, a_1), (a_2, a_3), (a_4, a_5)$ gives (`large_projection`) an index $i \in \operatorname{Fin} 6$ with $\langle x, a_i\rangle_{\mathbb{R}}^2 = M^2 \ge 3\norm{x}^2$, hence $2\langle x, a_i\rangle_{\mathbb{R}}^2 \ge 2M^2 \ge 6\norm{x}^2$. For $x \in \mathrm{UnitSphere}$ ($\norm{x} = 1$), $2\langle x, a_i\rangle_{\mathbb{R}}^2 \ge 6 > 5$, so $x \in \operatorname{color}(i)$. The full proof is checked by the Lean kernel.
 :::
+
+How much margin does the six-axis construction leave? Replace the integer $2$ by a real parameter $r\ge1$, keeping the cyclic pattern $(1,\pm r,0),(0,1,\pm r),(\pm r,0,1)$. Let $u_i(r)$ be the six axes divided by their common length $\sqrt{1+r^2}$.
+
+::: {.theorem #thm-cyclic-six-axis-margin title="Exact Covering Margin of the Cyclic Six Axes" lean="D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.score_isGreatest D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.golden_ratio_optimum D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.strict_cap_cover_iff"}
+For $r\ge1$, let $m(r)=\min_{x\in S^2}\max_i\langle x,u_i(r)\rangle^2$, $\varphi=(1+\sqrt5)/2$, and $N=r^2+(r-1)^2$. Then
+$$
+m(r)=\min\left\{\frac{(1+r)^2}{3(1+r^2)},\frac{r^4}{(1+r^2)N}\right\}.
+$$
+For $1\le r<\varphi$, the worst directions are precisely the independent coordinate sign changes and cyclic shifts of $(r,r-1,0)/\sqrt N$.
+For $r>\varphi$, they are precisely the eight signed diagonals $(\pm1,\pm1,\pm1)/\sqrt3$.
+At $r=\varphi$, the minimizers are exactly the union of these two families, and both attain the bound. The margin increases strictly on $[1,\varphi]$, decreases strictly on $[\varphi,\infty)$, and attains the maximum $(5+2\sqrt5)/15$.
+The six strict $45^\circ$ antipodal cap pairs cover the entire sphere exactly when $1<r<2+\sqrt3$.
+:::
+
+::: proof
+Use absolute coordinates $(a,b,c)$. Maximizing over the pairs of signs gives $M=\max(a+rb,b+rc,c+ra)$, so the largest normalized squared projection is $M^2/(1+r^2)$.
+Scaling by $M$ reduces the problem to finding the largest squared norm of a nonnegative triple on which all three linear forms are at most 1. By cyclic symmetry we may take $c$ to be the least coordinate.
+Subtracting $c$ from each coordinate writes the original triple as a convex combination of the diagonal point $(1,1,1)/(1+r)$ and a feasible point in the plane $c=0$. Strict convexity of the squared norm excludes an interior point of this segment from equality.
+On the plane, $0\le a\le1/r$ and $0\le b\le(1-a)/r$. The squared norm along the upper boundary is a strictly convex quadratic, whose maximum is $N/r^4$. Its two endpoints tie at $r=1$.
+The two possible maximal squared norms of the original region are thus $3/(1+r)^2$ and $N/r^4$. Taking the reciprocal of the larger value, dividing by $1+r^2$, and comparing the branches gives the result. The full proof is checked by the Lean kernel.
+:::
+
+For the chapter's $r=2$, this gives $m(2)=3/5$, a surplus of $1/10$ over the strict covering threshold $1/2$. Its worst directions are the eight signed diagonals. The golden ratio gives the classical six pairs of antipodal icosahedral axes. The theorem describes the covering margin over the entire continuous family.
 
 Could five or four orthogonality-free open sets ever suffice to cover $S^2$? In the Lean module `SphereOrthogonalityCover`, a subset $U \subseteq S^2$ is called `OrthogonalityFree U` when
 

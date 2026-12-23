@@ -63,7 +63,7 @@ For any competitor at least as good as a construction, $a_i\in[-0.5403,0.5383]$,
 $$
 a_1,a_2\in[0.46,0.56],\quad a_3\in[0.15,0.315],\quad a_4\in[-0.56,-0.46].
 $$
-The order of moves from the tangent proof still applies to $F=S_5,G=S_6$. The finite-angle derivative signs on this larger box follow in 6,857 subintervals. Lower $a_4$ to the attaining $-E$ or $-RE$, then lower $a_3$ to the active first five-block sum. Raise $a_1,a_2$ to $E$ along that level. The bounds at the current and attaining $a_3$ keep the level inside the box during these moves. Every nontrivial move lowers $G$, while its final value is precisely the active six-block upper target. This proves the global minima. Run the integer interval certificate and rational five-block bounds with Python 3 using books/omega-unification/replay/short-orthogonal-clock-finite.py.
+The order of moves from the tangent proof still applies to $F=S_5,G=S_6$. The finite-angle derivative signs on this larger box follow in 6,857 subintervals. Lower $a_4$ to the attaining $-E$ or $-RE$, then lower $a_3$ to the active first five-block sum. Raise $a_1,a_2$ to $E$ along that level. The bounds at the current and attaining $a_3$ keep the level inside the box during these moves. Every nontrivial move lowers $G$, while its final value is precisely the active six-block upper target. This proves the global minima. Run the integer interval certificate and rational five-block bounds with Python 3 using experiments/ch39-omega-research/replay/short-orthogonal-clock-finite.py.
 
 ## The quartic corrections
 

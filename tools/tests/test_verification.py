@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import tempfile
 import textwrap
+import threading
 import unittest
 import urllib.error
 import urllib.parse
@@ -324,10 +325,10 @@ class LedgerAncestryTests(unittest.TestCase):
     def test_github_overrides_a_stale_checkout_and_a_checkout_no_stands_alone(self):
         h = self.h
         git(h.dir, "update-ref", "refs/remotes/origin/dev", h.a)  # stale: dev has moved to B since the last fetch
-        gh = self.github({**branch_answers("dev", h.b), compare_path(h.b, h.b): {"status": "identical"}})
+        gh = self.github(branch_answers("dev", h.b))
         led = lean.Ledger(TRU, checkout=h.dir)
         self.assertTrue(led.branch_contains(h.b, "dev").on_branch)
-        self.assertEqual(len(gh.requests), 2, "the head of dev, then compare")
+        self.assertEqual([r.full_url for r in gh.requests], [api(branch_path("dev"))])
         no = led.branch_contains(h.c, "dev")  # GitHub does not know C (404): the checkout's answer stands
         self.assertIs(no.on_branch, False)
         self.assertIn("not an ancestor of origin/dev", no.detail)
@@ -840,9 +841,13 @@ def plant_cache(commit: str, branch: str = "dev") -> None:
     write(paths.CACHE / "trureturing" / commit / lean.ANCESTRY_FILE, json.dumps({f"{TRU}@{branch}": "planted"}))
 
 
-def gha_if(expr: str, *, event: str, ref: str, default_branch: str | None = "main",
-           context: dict[str, str] | None = None, cancelled: bool = False, **outputs: str) -> bool:
-    """Evaluate a workflow step's ``if:`` written with the subset of GitHub's expression syntax used by the
+def gha_if(expr: str, **inputs) -> bool:
+    return bool(gha_value(expr, **inputs))
+
+
+def gha_value(expr: str, *, event: str, ref: str, default_branch: str | None = "main",
+              context: dict | None = None, cancelled: bool = False, **outputs: str):
+    """Evaluate a workflow expression written with the subset of GitHub's expression syntax used by the
     cache steps and job conditions: ``==``, ``!=``, ``!``, ``&&``, ``||``, parentheses, ``format``, ``startsWith``,
     ``contains`` (of a string), ``true`` / ``false`` / ``null``, ``cancelled()``. ``context`` gives further names
     (``inputs.browsers``, ``steps.<id>.outputs.cache-hit``, ``github.workflow_ref``…; a name it does not give is
@@ -850,6 +855,7 @@ def gha_if(expr: str, *, event: str, ref: str, default_branch: str | None = "mai
     py = expr.strip().removeprefix("${{").removesuffix("}}")
     py = py.replace("cancelled()", repr(cancelled))
     py = re.sub(r"format\(('[^']*'),\s*([\w.]+)\)", r"\1.format(\2)", py)
+    py = re.sub(r"startsWith\(('\{0\}/'\.format\(github\.repository\)),\s*('[^']*')\)", r"\1.startswith(\2)", py)
     py = re.sub(r"startsWith\(([\w.]+),\s*('[^']*')\)", r"\1.startswith(\2)", py)
     py = re.sub(r"contains\(([\w.]+),\s*('[^']*')\)", r"(\2 in \1)", py)
     literals = {"true": "True", "false": "False", "null": "None"}
@@ -863,7 +869,7 @@ def gha_if(expr: str, *, event: str, ref: str, default_branch: str | None = "mai
     bare = re.sub(r"'[^']*'", "''", py).replace(".format(", "(").replace(".startswith(", "(")
     if re.search(r"[A-Za-z_]\w*\.\w", bare):
         raise AssertionError(f"unsupported expression: {expr!r} -> {py!r}")
-    return bool(eval(py, {"__builtins__": {}}))  # noqa: S307 - a test reading its own workflows
+    return eval(py, {"__builtins__": {}})  # noqa: S307 - a test reading its own workflows
 
 
 def trureturing_cache_steps(workflow: Path) -> list[str]:
@@ -1049,6 +1055,77 @@ class PullRequestCacheTests(unittest.TestCase):
         with mock.patch.object(lean.urllib.request, "urlopen", side_effect=urllib.error.URLError("down")):
             self.assertEqual(self.check_lean(lock), [])
 
+    def test_parallel_frozen_reads(self):
+        os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+        answers = {**branch_answers(), compare_path(DEV_HEAD, COMMIT): {"status": "behind"}}
+        modules = [f"D1/S1/M{i}" for i in range(8)]
+        rows = {}
+        for module in modules:
+            answers[state_url(COMMIT, module)] = {"statement_id": "live", "declarations": [
+                {"declaration_name_key": name_key(name), "kind": "theorem"} for name in ("x", "y")]}
+            for name in ("x", "y"):
+                rows[f"{module}.{name}"] = dict(module=module, name=name, kind="theorem",
+                                                statement_id="live" if name == "x" else "stale")
+        # The module comes from the parsed citation, even when the lock disagrees.
+        rows[f"{modules[0]}.x"]["module"] = "D1/S1/Wrong"
+        # Whitespace is stripped by parse_gid. This alias sorts first but shares the last module.
+        alias = f" {modules[-1]}.x"
+        rows[alias] = dict(rows[alias.strip()], statement_id="old")
+        uses = [(Path("media"), i, gid) for i, gid in enumerate(reversed(rows), 1)]
+        gh = FakeGitHub(answers)
+        guard = threading.Lock()
+        wave = threading.Barrier(4, timeout=5)
+        active = peak = 0
+
+        def get(req, timeout=None):
+            nonlocal active, peak
+            if not req.full_url.startswith(RAW):
+                return gh(req, timeout)
+            with guard:
+                active += 1
+                peak = max(peak, active)
+            try:
+                wave.wait()
+                return gh(req, timeout)
+            finally:
+                with guard:
+                    active -= 1
+
+        issues = []
+        with mock.patch.object(lean.urllib.request, "urlopen", get):
+            check.check_lean({}, make_lock(rows), config.load_site(), issues, offline=False, extra_cited=uses)
+        self.assertEqual((peak, active), (4, 0))
+        self.assertEqual([r.full_url for r in gh.requests[:2]],
+                         [api(branch_path("dev")), api(compare_path(DEV_HEAD, COMMIT))])
+        self.assertCountEqual([r.full_url for r in gh.requests[2:]], [state_url(COMMIT, m) for m in modules])
+        self.assertEqual([m.split("=")[0] for m in messages(issues, "error")],
+                         [f"{alias}: lock says statement_id", f"{modules[0]}.x: lock says module"]
+                         + [f"{m}.y: lock says statement_id" for m in modules])
+
+    def test_failed_read_is_retried_for_next_citation_but_404_is_shared(self):
+        os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+        self.repo.book()
+        url = state_url(COMMIT, make_lock().declarations[GID_INT]["module"])
+        for status, attempts in ((404, 1), (503, 6)):
+            with self.subTest(status=status):
+                gh = self.net({**raw_states(COMMIT), **branch_answers(), compare_path(DEV_HEAD, COMMIT):
+                               {"status": "behind"}, url: status})
+                errors = messages(self.check_lean(make_lock()), "error")
+                self.assertEqual([r.full_url for r in gh.requests].count(url), attempts)
+                self.assertEqual(len(errors), 2)
+                if status == 404:
+                    self.assertEqual([e.split(":")[0] for e in errors], sorted([GID_INT, GID_DEF]))
+                else:
+                    self.assertEqual(errors, [f"GET {url}: HTTP 503"] * 2)
+
+    def test_pr_check_timings_do_not_change_issues(self):
+        os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+        with mock.patch.object(check, "monotonic", side_effect=[1, 4, 6, 7, 15]), \
+                mock.patch.object(check, "check_cache"), mock.patch("tbook.theme.write"), \
+                mock.patch.object(check, "check_theme"), redirect_stderr(io.StringIO()) as log:
+            self.assertEqual(check.run([]), [])
+        self.assertIn("books=3.00s requests=2.00s cache+other-books=1.00s lean=8.00s", log.getvalue())
+
     def test_workflows_cache_only_on_trusted_refs(self):
         trusted = [dict(event="push", ref="refs/heads/main"), dict(event="workflow_dispatch", ref="refs/heads/main"),
                    dict(event="push", ref="refs/tags/v1.2.0"), dict(event="push", ref="refs/tags/demo-v1.0.0"),
@@ -1107,7 +1184,8 @@ class PullRequestCacheTests(unittest.TestCase):
             restore = restores[path]
             self.assertEqual(save["with"]["key"], f"${{{{ steps.{restore['id']}.outputs.cache-primary-key }}}}", path)
             inputs = {"inputs.browsers": "true", "inputs.fonts": "true", "steps.films.outputs.install": "true",
-                      "steps.toolchain.outputs.preinstalled": "false", "steps.apt.outputs.image": "ubuntu24-1"}
+                      "steps.toolchain.outputs.preinstalled": "false", "steps.apt.outputs.image": "ubuntu24-1",
+                      "inputs.cache-read": "auto", "inputs.cache-write": "auto"}
             conds = {name: re.sub(r"hashFiles\([^)]*\)", "'h'", step.get("if", ""))
                      for step, name in ((restore, "restore"), (save, "save"))}
             for name, cond in conds.items():
@@ -1120,6 +1198,14 @@ class PullRequestCacheTests(unittest.TestCase):
                 for event in pull_requests:
                     self.assertFalse(gha_if(cond, event=event, ref="refs/pull/7/merge", context=context),
                                      f"{path}: {name} on {event}")
+            # New explicit gates may only tighten the default event policy.
+            for key in ("inputs.cache-read", "inputs.cache-write"):
+                for name, cond in conds.items():
+                    if key == "inputs.cache-read" or name == "save":
+                        context = {**inputs, key: "false", f"steps.{restore['id']}.outputs.cache-hit": ""}
+                        for event in trusted + pull_requests:
+                            self.assertFalse(gha_if(cond, event=event, ref="refs/heads/main", context=context),
+                                             f"{path}: {name} disabled by {key} on {event}")
             for key in ("inputs.browsers", "inputs.fonts", "steps.films.outputs.install"):
                 if key in conds["restore"]:
                     off = {**inputs, key: "false"}
@@ -1192,7 +1278,7 @@ class PullRequestCacheTests(unittest.TestCase):
                     self.assertRegex(step, r"(?m)^\s+cache:\s*npm\s*$", name)
         self.assertIn("lean-verify.yml", seen)
         self.assertGreater(caches, 0, "ci.yml's .cache/trureturing step was examined")
-        self.assertEqual(actions, {"setup", "build-cache", "resolve-lock", "harness-tools"})
+        self.assertEqual(actions, {"setup", "build-cache", "resolve-lock"})
         action_caches = 0
         for action in sorted(actions):
             for step in action_steps(action):
@@ -1292,7 +1378,8 @@ class ExportRegressionWorkflowTests(unittest.TestCase):
         self.assertEqual(browser['with']['browsers'], 'true')
         self.assertEqual(browser['with']['mdbook'], 'true')
         required, = [s for s in browser_steps if 'run.py browser ' in s.get('run', '')]
-        self.assertIn('--items-file "$RUNNER_TEMP/browser.json"', required['run'])
+        self.assertEqual(required['env']['BROWSER_SHARD'], '${{ matrix.shard }}')
+        self.assertIn('--shard "$BROWSER_SHARD"', required['run'])
         self.assertNotIn('continue-on-error', required)
         text = workflow.read_text()
         section = text.split('\n  browser:\n', 1)[1].split('\n  stills:\n', 1)[0]
@@ -1475,6 +1562,65 @@ class BuildCacheWorkflowTests(unittest.TestCase):
             self.assertFalse(gha_if(prune["if"], event=event, ref=ref,
                                     context={"inputs.mode": "save", "inputs.prune": "false"}))
 
+    def test_image_build_prepares_stills_for_the_example_tests(self):
+        image = workflow_jobs(GITHUB_DIR / "workflows/toolchain-image.yml")["image"]
+        check = next(step for step in image if step["name"] == "Check and build the example books in the container")
+        commands = [line.strip() for line in check["run"].splitlines()]
+        build = commands.index("./tbook build all")
+        self.assertLess(build, commands.index("PYTHONPATH=tools python -m unittest discover -s tools/tests"))
+        self.assertLess(build, commands.index("node tools/node/viz-test.mjs --full"))
+
+    def test_pr_toolchain_uses_a_published_digest_and_falls_back_for_missing_inputs(self):
+        jobs = workflow_jobs(self.WORKFLOWS / "ci.yml")
+        resolver = next(step for step in jobs["plan"] if step.get("id") == "pr-toolchain")
+        for task in ("stills", "films"):
+            with self.subTest(task=task):
+                selected = {f"steps.plan.outputs.{job}": str(job == task).lower()
+                            for job in ("browser", "build", "stills", "films")}
+                self.assertTrue(gha_if(resolver["if"], event="pull_request", ref="refs/pull/21/merge", context=selected))
+                self.assertFalse(gha_if(resolver["if"], event="push", ref="refs/heads/main", context=selected))
+        film_job = re.search(r"(?ms)^  films:\n(.*?)(?=^  \S|\Z)", (self.WORKFLOWS / "ci.yml").read_text())[1]
+        self.assertIn("    container: ${{ fromJSON(needs.plan.outputs.pr_toolchain || 'null') }}", film_job)
+        pages = workflow_jobs(self.WORKFLOWS / "pages.yml")
+        film_resolver = next(step for step in pages["plan"] if step.get("id") == "film-toolchain")
+        self.assertEqual(film_resolver["if"], "steps.plan.outputs.films == 'true'")
+        command = "bash tools/ci/resolve-toolchain.sh"
+        self.assertEqual(resolver["run"].strip(), command)
+        self.assertEqual(film_resolver["run"].strip(), command)
+        self.assertIn("    container: ${{ fromJSON(needs.plan.outputs.film_toolchain || 'null') }}",
+                      (self.WORKFLOWS / "pages.yml").read_text())
+        script = (self.WORKFLOWS.parents[1] / "tools/ci/resolve-toolchain.sh").read_text()
+        image = "ghcr.io/the-omega-institute/trureturing-books-toolchain"
+        key = "b" * 64
+        digest = "sha256:" + "a" * 64
+        mocks = """
+python3() { [[ "$*" == 'tools/container/prepare.py --image-key' ]] && echo "$KEY"; }
+docker() {
+    [[ "$*" == "buildx imagetools inspect $IMAGE:inputs-$KEY" ]] || exit 44
+    [[ "$CASE" != missing ]] || return 1
+    printf 'Name: %s\nDigest: %s\n' "$IMAGE" "$DIGEST"
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "output"
+            for case, value, ok in [("published", digest, True), ("missing", "", True),
+                                    ("invalid", "bad", False), ("empty", "", False),
+                                    ("short", digest[:-1], False)]:
+                with self.subTest(case=case):
+                    output.write_text("")
+                    result = subprocess.run(["bash", "-eu", "-c", mocks + script], capture_output=True,
+                                            env=dict(os.environ, GITHUB_OUTPUT=str(output), IMAGE=image, KEY=key,
+                                                     DIGEST=value, CASE=case))
+                    self.assertEqual(result.returncode == 0, ok, result.stderr)
+                    if not ok:
+                        self.assertIn(b"Invalid toolchain image digest", result.stderr)
+                    if case == "published":
+                        name, payload = output.read_text().strip().split("=", 1)
+                        self.assertEqual(name, "container")
+                        self.assertEqual(json.loads(payload)["image"], f"{image}@{digest}")
+                    else:
+                        self.assertEqual(output.read_text(), "")
+
     def test_pdf_and_epub_jobs_see_the_same_system_fonts(self):
         """PDF and EPUB keys include the font families Typst finds on the system, so every job that builds them
         installs one font set: fonts 'true', which also covers the fonts Playwright's --with-deps adds in the
@@ -1500,16 +1646,19 @@ class BuildCacheWorkflowTests(unittest.TestCase):
         text = (GITHUB_DIR / "actions" / "setup" / "action.yml").read_text(encoding="utf-8")
         block = re.search(r'if \[ "\$FONTS" = "true" \]; then\n(.*?)\n\s*fi\n', text, re.S).group(1)
         listed = set(re.findall(r"\b(x?fonts-[\w.-]+)", block))
-        deps = GITHUB_DIR.parent / "node_modules" / "playwright-core" / "lib" / "server" / "registry" / "nativeDeps.js"
-        if not deps.is_file():
+        package = GITHUB_DIR.parent / "node_modules" / "playwright-core"
+        if not package.exists():
             self.skipTest("node_modules/playwright-core is not installed")
-        r = subprocess.run(["node", "-e", "const d=require(process.argv[1]).deps['ubuntu24.04-x64'];"
-                            "console.log([...d.tools,...d.chromium].filter(p=>/^x?fonts-/.test(p)).join(' '))",
-                            str(deps)], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        playwright = set(r.stdout.split())
+        bundle = (package / "lib" / "coreBundle.js").read_text(encoding="utf-8")
+        groups = re.search(
+            r'"ubuntu24\.04-x64":\s*\{\s*tools:\s*(\[[^\]]*\]),\s*chromium:\s*(\[[^\]]*\])',
+            bundle,
+        )
+        self.assertIsNotNone(groups, "Playwright Ubuntu 24.04 tools/chromium dependency table changed")
+        packages = json.loads(groups[1]) + json.loads(groups[2])
+        playwright = {name for name in packages if name.startswith(("fonts-", "xfonts-"))}
         self.assertTrue(playwright)
-        self.assertLessEqual(playwright, listed, "fonts 'true' installs every font Playwright's --with-deps adds")
+        self.assertFalse(playwright - listed, f"Missing Playwright fonts in setup: {sorted(playwright - listed)}")
 
     def test_chromium_install_is_bounded_and_cleans_up_on_linux(self):
         install = next(step["run"] for step in action_steps("setup")
@@ -1646,7 +1795,34 @@ fc-cache() {
         """The workflow that saves the store and renders films for it runs one run at a time; a later run
         restores what the earlier one saved instead of rendering the same film again."""
         text = (self.WORKFLOWS / "pages.yml").read_text(encoding="utf-8")
-        self.assertRegex(text, r"(?m)^concurrency:\n  group: pages\n  cancel-in-progress: false$")
+        import tomllib
+        settings = tomllib.loads((self.WORKFLOWS.parents[1] / "site.toml").read_text())
+        host = settings.get("template", {}).get("workflows", {}).get("pages")
+        if host and "  workflow_run:" in text.split("\npermissions:", 1)[0]:
+            # Publishers share the serialization group. An ignored event cannot evict a pending publisher.
+            group = re.search(r"(?ms)^concurrency:\n  group: (.*?)\n  cancel-in-progress: false$", text)
+            self.assertIsNotNone(group)
+            expression = " ".join(group.group(1).removeprefix(">-").strip().split()).removeprefix("${{").removesuffix("}}").strip()
+            context = {"github.repository": host, "github.run_id": 17, "github.sha": "abc",
+                       "github.event.repository.fork": False, "github.event.repository.id": 18,
+                       "github.event.workflow_run.event": "push", "github.event.workflow_run.conclusion": "success",
+                       "github.event.workflow_run.head_branch": "main", "github.event.workflow_run.head_sha": "abc",
+                       "github.event.workflow_run.head_repository.id": 18}
+            for event, overrides, publishes in (
+                ("push", {}, True), ("push", {"github.repository": "consumer/topic"}, False),
+                ("workflow_run", {"github.repository": "consumer/topic"}, True),
+                ("workflow_run", {"github.repository": "consumer/topic", "github.event.workflow_run.head_sha": "old"}, False),
+                ("workflow_run", {"github.repository": "consumer/topic", "github.event.workflow_run.conclusion": "failure"}, False),
+            ):
+                with self.subTest(event=event, changes=overrides):
+                    args = {"event": event, "ref": "refs/heads/main", "context": context | overrides}
+                    self.assertEqual(gha_if(f"({expression}) == 'pages'", **args), publishes)
+                    if not publishes:
+                        other = expression.replace("github.run_id", "github.other_run_id")
+                        args["context"]["github.other_run_id"] = 18
+                        self.assertTrue(gha_if(f"({expression}) != ({other})", **args))
+        else:
+            self.assertRegex(text, r"(?m)^concurrency:\n  group: pages\n  cancel-in-progress: false$")
 
     def publish_step(self, workflow: str) -> dict:
         steps = workflow_jobs(self.WORKFLOWS / workflow)["publish"]

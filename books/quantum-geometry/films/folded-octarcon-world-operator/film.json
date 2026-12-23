@@ -1,0 +1,36 @@
+{
+  "title": "The Folded Octarcon and Its World Operator",
+  "title_zh": "折叠八分弧元与世界算符",
+  "summary": "Flat space errs more the farther out it reaches: the norm loss grows as r squared, a fixed angle opens into an ever longer lever gap (squared separations 1/4, 4, 64 at r = 1, 4, 16), and in 64-bit floats (10^20 + 1) - 10^20 is 0. Fold it instead: the Cayley map sends every rational point onto a sphere, and Lean checks that the projective circle closes at [p : 0] on (-1, 0) with no division by zero. Squared folded distances never pass 1; the far pair (16,0,0), (1000,0,0) sits at 968256/257000257 < 1/8 in one coordinatewise 1/8 throat bin; Lean checks the waist reading 1/2 with its jet (1/2, -1/2, 1/4) and the Gram determinant 1/4 of the octant corners 1, 1 + i, 1 + j. Refocusing is a division-free quaternion product conj(a) p that keeps every overlap: the binary star (1, 1000, 0, 0), (1, 1001, 0, 0) becomes (1000001, 0, 0, 0), (1001001, 1, 0, 0) and stays at d_F^2 = 1/1002003002002; only the separate chart translation u -> u - u_focus spreads it to 1/2. Pythagorean rotors climb a Bell staircase 14/5, 82/29, 478/169 with squares 8 - 4/c^2; Lean checks (2 sqrt 2)^2 = 8 and that 2 sqrt 2 is the greatest real trace expectation of the fixed witness CHSHWitness.chshOperator over positive-semidefinite trace-one two-qubit states, while the pinched (3,4,5) rotor with its threshold 4/7 is a model. One 8 x 8 operator holds 8 diagonal slots and 56 bridges; Lean checks that complete pinching (eta = 1, a complete orthogonal record) is an orthogonal projection, whereas damping the bridges by 1 - eta for 0 < eta < 1 is a model interpolation, not a projection; on the uniform seed the purity 1/8 + 7/8 (1 - eta)^2 and (1 - eta)^2 + eta (2 - eta) = 1 are a model calculation. Lean checks the Minkowski inversion distance law for nonzero q(x), q(y) and the isotropic Schwarzschild throat for M, r > 0 (areal radius at least 2M, inversion swapping the sheets); the Walsh pointer clock, the horizon purity 1/8 and linear entropy 7/8, and the bounce are model readings. The world operator, the u64 bitboard (one word masks the 64 slots, not their values), the KleinAddr64 address (bit 63 sheet parity, bits 62-60 octant, ten radix-64 throat slots), the PrimeSWAR64 lanes and the transformer are a model; continuum Einstein equations, horizon unitarity and Octarcon-Transformer training at scale remain open.",
+  "summary_zh": "平直空间越往远处误差越大：范数损失按 r² 增长，固定的夹角拉成越来越长的杠杆间隙（r = 1、4、16 时平方间距为 1/4、4、64），64 位浮点里 (10²⁰ + 1) − 10²⁰ 等于 0。那就把空间折起来：凯莱映射把每个有理点送上球面；Lean 检验了射影圆在 [p : 0] 处闭合到 (−1, 0)，全程不除以零。折叠后的平方距离从不超过 1；远处的 (16,0,0) 与 (1000,0,0) 相距 968256/257000257 < 1/8，落进同一个逐坐标的 1/8 喉道格；Lean 检验了腰线读数 1/2 及其射流 (1/2, −1/2, 1/4)，以及八分体三个角 1、1 + i、1 + j 的格拉姆行列式 1/4。转移注视点是一次不用除法的四元数乘积 conj(a)·p，所有重叠读数原样保留：双星 (1, 1000, 0, 0)、(1, 1001, 0, 0) 变为 (1000001, 0, 0, 0)、(1001001, 1, 0, 0)，d_F² 仍是 1/1002003002002；只有另行的坐标图平移 u ↦ u − u_焦点 才把它拉开到 1/2。毕达哥拉斯旋子攀上贝尔阶梯 14/5、82/29、478/169，平方为 8 − 4/c²；Lean 检验了 (2√2)² = 8，以及 2√2 是两比特半正定单位迹密度态在固定典范见证算符 CHSHWitness.chshOperator 上的最大实迹期望；被捏合的 (3,4,5) 旋子及其阈值 4/7 属于模型。一枚 8×8 算符装下 8 个对角槽位与 56 条桥；Lean 检验了完整捏合（η = 1，完整的正交记录）是正交投影，而 0 < η < 1 时把桥按 1 − η 缩小只是模型插值，不是投影；在均匀种子上，纯度 1/8 + 7/8 (1 − η)² 与 (1 − η)² + η(2 − η) = 1 是模型计算。Lean 还检验了 q(x)、q(y) 非零时闵可夫斯基反演的距离律，以及 M, r > 0 时各向同性施瓦西喉道（面积半径不小于 2M，反演交换两层）；沃尔什指针时钟、视界纯度 1/8 与线性熵 7/8、喉道反弹都是模型读法。世界算符、u64 位板（一个字只标记 64 个槽位，不存它们的值）、KleinAddr64 地址（第 63 位旋量层奇偶、第 62–60 位卦限、10 个 64 进制喉道槽）、PrimeSWAR64 通道与 Transformer 是模型；连续爱因斯坦方程、视界幺正性与 Octarcon-Transformer 的大规模训练仍是开放问题。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-06",
+  "duration": "2:40",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · a flat lever gap and a torn float grid, a glass sphere folding onto one lit octant with its 1/8 bins and amber throat cell, a quaternion refocus and a rational Bell staircase, a lit 8 x 8 relief whose 56 bridges sink to 8 pillars beside a quarter circle, UV and IR trading places, a Walsh slice and a throat bounce, a 64-bit mask board and prime lanes, a foveated tree and three open problems",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure",
+    "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one",
+    "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter",
+    "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell",
+    "D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest",
+    "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection",
+    "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq",
+    "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+  ],
+  "solid": true,
+  "outputs": {
+    "narrated_720p": "quantum-geometry_folded-octarcon-world-operator_720p_narrated.mp4",
+    "cover": "quantum-geometry_folded-octarcon-world-operator_cover.jpg"
+  }
+}

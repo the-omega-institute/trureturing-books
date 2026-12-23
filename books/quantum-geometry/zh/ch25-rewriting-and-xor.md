@@ -43,7 +43,7 @@ $$
 :::
 
 ::: proof
-在 Lean 4 源码 `D5/S3/Quantum/FiniteDimensional.lean:24` 中，证明通过四次 `constructor` 将五个合取项依次拆开，对每一条矩阵等式调用外延性策略 `ext i j`，并对有限指标 `i, j : Fin 2` 施行穷举分析 `fin_cases i <;> fin_cases j`，最后由 `simp [qubitX, qubitZ, pow_two, Matrix.mul_apply, Fin.sum_univ_two]` 直接展开 $2\times 2$ 矩阵乘法与共轭转置完成检验。用显式矩阵计算写出：
+在 Lean 4 源码 `D5/S3/Quantum/FiniteDimensional.lean:24` 中，证明依次拆开五个合取项，对每一条矩阵等式按分量外延性在有限指标 `i, j : Fin 2` 上逐项穷举，直接展开 `qubitX`、`qubitZ` 的 $2\times 2$ 矩阵乘法与共轭转置完成检验。用显式矩阵计算写出：
 
 $$
 \operatorname{qubitZ}\cdot\operatorname{qubitX} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = -\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = -(\operatorname{qubitX}\cdot\operatorname{qubitZ}),
@@ -75,7 +75,7 @@ $$
 \chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}) = \chi(\operatorname{qubitZ})\chi(\operatorname{qubitX}) = -\chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}),
 $$
 
-两边乘以 $\frac{1}{2}$（`linear_combination (1 / 2 : ℂ) * hSelfNegating`）即得 $\chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}) = 0$。由整环性质 `mul_eq_zero.mp`，必有 $\chi(\operatorname{qubitX}) = 0$ 或 $\chi(\operatorname{qubitZ}) = 0$。然而由 [@thm-qubit-weyl-star] 的平方归一性 $\operatorname{qubitX}^2 = 1$ 与 $\operatorname{qubitZ}^2 = 1$，又有 $\chi(\operatorname{qubitX})^2 = 1$ 且 $\chi(\operatorname{qubitZ})^2 = 1$；无论哪一个因子为 $0$，代入平方等式均导出 $0 = 1$ 的矛盾。完整证明由 Lean 内核检查。
+两边乘以 $\frac{1}{2}$ 即得 $\chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}) = 0$。由整环性质 `mul_eq_zero.mp`，必有 $\chi(\operatorname{qubitX}) = 0$ 或 $\chi(\operatorname{qubitZ}) = 0$。然而由 [@thm-qubit-weyl-star] 的平方归一性 $\operatorname{qubitX}^2 = 1$ 与 $\operatorname{qubitZ}^2 = 1$，又有 $\chi(\operatorname{qubitX})^2 = 1$ 且 $\chi(\operatorname{qubitZ})^2 = 1$；无论哪一个因子为 $0$，代入平方等式均导出 $0 = 1$ 的矛盾。完整证明由 Lean 内核检查。
 :::
 
 ## 无公共特征向量与无迹布洛赫算符核 {#sec-no-common-eigenvector-bloch-core}
@@ -99,13 +99,13 @@ $$
 :::
 
 ::: proof
-在 `D5/S3/Quantum/QubitWitnesses.lean:18` 中，对两个向量等式分别在坐标 $0$ 与 $1$ 处展开（`congrFun hX 0`、`congrFun hX 1`、`congrFun hZ 0`、`congrFun hZ 1`），得到四条标量分量方程：
+在 `D5/S3/Quantum/QubitWitnesses.lean:18` 中，对两个向量等式分别在坐标 $0$ 与 $1$ 处逐点求值展开，得到四条标量分量方程：
 
 $$
 \psi_1 = x\psi_0, \qquad \psi_0 = x\psi_1, \qquad \psi_0 = z\psi_0, \qquad -\psi_1 = z\psi_1.
 $$
 
-首先用反证法（`by_contra hPsi0`）证明 $\psi_0 = 0$：假设 $\psi_0 \neq 0$，则由 $\psi_0 = x\psi_1$ 知 $\psi_1 \neq 0$（否则 $\psi_0 = x\cdot 0 = 0$ 矛盾）；又由 $(z - 1)\psi_0 = z\psi_0 - \psi_0 = 0$ 及 $\psi_0 \neq 0$ 消去得 $z = 1$；将 $z = 1$ 代入第四式 $-\psi_1 = z\psi_1$ 得 $-\psi_1 = \psi_1$，线性组合乘以 $-\frac{1}{2}$ 得 $\psi_1 = 0$，与 $\psi_1 \neq 0$ 矛盾！故必有 $\psi_0 = 0$。再将 $\psi_0 = 0$ 代入第一式 $\psi_1 = x\psi_0$ 立得 $\psi_1 = 0$。最后由函数外延性 `funext i` 与 `fin_cases i` 证得 $\psi = 0$。完整证明由 Lean 内核检查。
+首先用反证法证明 $\psi_0 = 0$：假设 $\psi_0 \neq 0$，则由 $\psi_0 = x\psi_1$ 知 $\psi_1 \neq 0$（否则 $\psi_0 = x\cdot 0 = 0$ 矛盾）；又由 $(z - 1)\psi_0 = z\psi_0 - \psi_0 = 0$ 及 $\psi_0 \neq 0$ 消去得 $z = 1$；将 $z = 1$ 代入第四式 $-\psi_1 = z\psi_1$ 得 $-\psi_1 = \psi_1$，线性组合乘以 $-\frac{1}{2}$ 得 $\psi_1 = 0$，与 $\psi_1 \neq 0$ 矛盾！故必有 $\psi_0 = 0$。再将 $\psi_0 = 0$ 代入第一式 $\psi_1 = x\psi_0$ 立得 $\psi_1 = 0$。最后由函数外延性对分量 $i \in \operatorname{Fin} 2$ 逐项核验即证得 $\psi = 0$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.figure src="ch25-no-common-line"}
@@ -129,7 +129,7 @@ $$
 :::
 
 ::: proof
-在 `D5/S3/Quantum/Measurement/Bloch/QubitBloch.lean:31` 中，证明对矩阵指标调用 `ext i j` 与 `fin_cases i <;> fin_cases j`，将 `B`、`pauliMatrix`（其中 $\sigma_X = \operatorname{qubitX}$，$\sigma_Z = \operatorname{qubitZ}$，$\sigma_Y = i\operatorname{qubitX}\operatorname{qubitZ}$）、`qubitX` 与 `qubitZ` 的定义代入展开，并由 `ring` 逐分量核实 $(0,0)$、$(0,1)$、$(1,0)$、$(1,1)$ 四个矩阵元恒等。完整证明由 Lean 内核检查。
+在 `D5/S3/Quantum/Measurement/Bloch/QubitBloch.lean:31` 中，证明按矩阵指标对 $(i, j) \in \operatorname{Fin} 2 \times \operatorname{Fin} 2$ 逐元穷举，将 `B`、`pauliMatrix`（其中 $\sigma_X = \operatorname{qubitX}$，$\sigma_Z = \operatorname{qubitZ}$，$\sigma_Y = i\operatorname{qubitX}\operatorname{qubitZ}$）、`qubitX` 与 `qubitZ` 的定义代入展开，并由复数环代数化简逐分量核实 $(0,0)$、$(0,1)$、$(1,0)$、$(1,1)$ 四个矩阵元恒等。完整证明由 Lean 内核检查。
 :::
 
 ## 三比特刀片掩码、逆序符号与两比特辛泡利字 {#sec-three-bit-blade-masks-and-symplectic-pauli}

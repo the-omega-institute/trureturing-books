@@ -1,8 +1,6 @@
 # D.7 旋子时钟与原生门读数 {#spinor-ou-order-erased-spinor-gap}
 
-同一个只读时钟的旋子能同时拟合两种次序吗？
-
-`ARGUED` 在[原生正交方向的连续标定](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)中，沿坐标轴 $i,j$ 分别走正的急旋子角 $a,b$。从单位元出发，改变两腿次序得到 $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$。两者实部都是 $C=\cos a\cos b$，因此从单位元取直弧都得到时钟 $h=-\log C$。进一步要求一个抹去次序的直达预测同时逼近这两个**带符号端点**，并且预测的实部也等于 $C$。所有这种预测的最小最大弦差是
+`ARGUED` 同一个只读时钟的旋子能同时拟合两种次序吗？ 在[原生正交方向的连续标定](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)中，沿坐标轴 $i,j$ 分别走正的急旋子角 $a,b$。从单位元出发，改变两腿次序得到 $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$。两者实部都是 $C=\cos a\cos b$，因此从单位元取直弧都得到时钟 $h=-\log C$。进一步要求一个抹去次序的直达预测同时逼近这两个**带符号端点**，并且预测的实部也等于 $C$。所有这种预测的最小最大弦差是
 
 $$
 d_* = r\sqrt{\frac{2S}{S+\rho}},\qquad
@@ -40,9 +38,13 @@ $$
 
 <a id="spinor-ou-native-ternary-descent"></a>
 
-`ARGUED` 在给读数类套用拼接估计前，先要确认类本身能相乘。[原生 Hopf 纤维的算术比较](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)用带符号有理单位旋子群 $G$、三个坐标圆 $T_i,T_j,T_k$ 及其生成群 $K$，给出被全部原生双侧门保持的等价关系 $x\sim y\iff x^{-1}y\in K$。这是一种门作用下的商。若还要求 AXIOM-Ω 迁移 $[x,y,z]=xy^{-1}z$ 在类上与代表元无关，则必须且只须 $K\triangleleft G$。充分性来自商群运算；必要性来自取中槽为 $1$ 恢复乘法，再把 $n\sim1$ 左乘 $g$、右乘 $g^{-1}$，得到 $gng^{-1}\sim1$。这正是[《OMEGA MATH》§1.3“把整行相同的点合成一类”的正规性判据](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L310)。
+`ARGUED` 在有符号有理 $G$ 上，原始 $K$ 关系不是堆同余（$r=(1+2i+2j)/3$ 仍给出反例）；其正规包为 $N$ 且 $G/N\simeq A_4$。完整标架定理给出可直接执行的判据：按[分类证明](appendix-a-rational-observer-frames.md#ou-rational-frame-c80-classification)形成共轭矩阵 $C(h)$，令 $N'=N_{1+i+j}$，按 $\rho_4(C(h))$ 是否为有符号置换来检查 $\varepsilon([h])$。于是每个 $N_h$ 恰为 $N$ 或 $N'$，且 $N_h=N_g$ 当且仅当 $\rho_4(C(g^{-1}h))$ 为有符号置换，等价于 $\varepsilon([h])=\varepsilon([g])$。
 
-在此不受分母限制的 $G$ 中，$K$ 并不正规。坐标圆的本原方程 $A^2+B^2=C^2$ 模 $3$ 表明每个生成元的坐标分母都与 $3$ 互素。该性质在四元数乘法下保持，所以所有 $K$ 元素均如此。取 $r=(1+2i+2j)/3$，$N(r)=1$，且 $r^{-1}ir=(i+8j+4k)/9\notin K$。由于 $i\in K$，有 $1\sim i$，但 $[1,1,r]=r$ 与 $[i,1,r]=ir$ 不等价：其相对旋子正是上式。因此把一个输入换成等价代表元，就改变了输出类。有序缝合不能修复这个代数歧义；在这样的类上，连待比较的乘积都尚未定义。具有恰好这些整行类、又在全部左右平移下不变的保真度也不存在，否则上述正规性判据会迫使 $K$ 正规。 在全部三元替换下仍可保留的等价恰为同时辨认一对中心符号。 [正规核的两个旋转检验](appendix-a-rational-arc-clock-classification.md#ou-rational-coordinate-circle-normal-core)
+`ARGUED` 同类型成对记录是共同十二类商的对角线。对有序类型 $(N,N')$，相容的第一、第二目标 $(b,t),(c,t)$ 的原像是 $(b+c,b,t)$；对反向的 $(N',N)$ 则为 $(b+c,c,t)$。不同类型成对记录取遍 $(G/N_h)\mathop{\times}_{G/R}(G/N_g)$ 的 $48$ 个值，两种顺序的投影纤维均为四、投到 $G/R$ 的纤维均为十六。因此两个关系是否相等与单个标架的绝对类型是两项不同检查。
+
+`ARGUED` 未改变字典时，载体需分开说明。对齐单标架 $G/N$（$\varepsilon([h])=0$）有四种变换、每种十六个标签和九阶交换作用；公式 $F_{r,s}(b,t)=(\alpha^r b,t+r-s)$（$r,s\in\{1,-1\}$）给出 $3,9$ 两个轨道，固定输入的输出数在 $b=0$ 时为 $3$、在 $b\ne0$ 时为 $4$。倾斜单标架 $G/N'$（$\varepsilon([h])=1$）是十二状态载体，$64$ 个互异变换组成忠实的一百四十四阶作用，有一个十二点轨道且每个输入有十二个单步输出。不同类型的联合成对记录是 $48$ 状态的 $G/M$ 载体，保持此忠实作用，轨道为 $12,36$，单步输出为 $12,16$（重数分别按此处已有的 $8/4$ 规则），词相等由独立中心符号决定。同类型成对记录仍只是相应十二状态单商的对角线，所以 $(N,N)$ 使用对齐的 $3/9$、$3/4$ 数字，而 $(N',N')$ 使用倾斜的十二状态、十二输出数字。原生任务的堆商下界是 $12$，全部标架信息的下界是 $48$。
+
+`ARGUED` 协变作用把字典与 $\Phi_h$ 一起迁移；倾斜结论则固定原字典。地址 $30030=(u,u)$ 与 $2310=(u,v)$ 在完整成对记录和倾斜记录上都区分次序，而现有 $A_4\times C_3$ 算子账本丢失右轴向区别。[联合细化证明](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record)、十二参考记录、有符号／射影读数与缝合假设仍各有自己的载体和边界；这里没有加入 RH 或物理采集结论。
 
 `MODEL` 取正交直线 $j,k$ 为两条等时腰球路线迁移后的方向。下引素数窗口证书应用临界线定理 [@thm-ou-ch03-imported-rh] 标定前两个正零点纵坐标的区间并确定其次序。模型取这两个纵坐标为时钟设置，对任一路线施加同一平面转角 $\gamma\log3$。在每个纵坐标重复制备，保留四次共轭作用 $1,g,jg,ajg$ 的标签，其中 $a=e^{i\pi/3}$，$g\in\{1,a,a^2,j,aj,a^2j\}$ 表示按中心符号取商后的共轭作用。以第一读头为基准，偏角 $\alpha=0,\pi/8$ 的两个读头给出 $F_\alpha(\phi)=1/2+|\sin(2(\phi-\alpha))|/2$，由此解出探测坐标中的相位 $4\phi\bmod2\pi$。两条正交直线在每次曝光的读数都相同。每种候选拟合可为每轮试验另选一个安装偏角，同轮四次曝光共用。每次曝光解出的相位允许至多 $\varepsilon$ 圈的圆周误差。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [前两个正零点纵坐标的包络](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
@@ -60,7 +62,7 @@ $$
 \mathcal T(F(x),F(y),F(z))=F(xy^{-1}z).
 $$
 
-换用代表元 $ax,by,cz$，其中 $a,b,c\in\mathbb Q^\times$，只会把输出乘以 $ac/b$，所以该运算无歧义。它通过反演投影、计算射影乘积、重新编码实现，不是对十二个数逐项作乘法。这一完整射影观测没有上述 $qK$ 商的代表元障碍。
+换用代表元 $ax,by,cz$，其中 $a,b,c\in\mathbb Q^\times$，只会把输出乘以 $ac/b$，所以该运算无歧义。它通过反演投影、计算射影乘积、重新编码实现，不是对十二个数逐项作乘法。这一完整射影观测没有上述 $qK$ 商的代表元障碍。 这里的复合恢复的是射影端点。平方比较始终识别 $q$ 与 $-q$，不能替代下文带符号输运的符号检验。同一射影端点的不同路径仍须沿途的钟或姿态读数。
 
 `ARGUED` 在原生端点上，[锐参考预算](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-sharp-native-reference-budget)给出何时能精确解码 Hurwitz 单位群 $H$ 的射影群 $H/\{\pm1\}$，再以 $xy^{-1}z$ 精确复合。任意非空固定精确观测子集的记录类能承载这一三元运算，当且仅当记录映射单射。充分性由解码给出。若不同 $x,y$ 记录相同，选一条已测参考 $s$，左乘 $sx^{-1}$ 会把它们送到 $s$ 与 $sx^{-1}y\ne s$。前者对 $s$ 的保真度唯一等于 $1$，所以输出记录不同，与运算能下降到记录类矛盾。只保留端点时钟已有具体歧义。取 $u=(1+i+j+k)/2$，则 $u,u^{-1}$ 的 $|\operatorname{Re}|$ 都为 $1/2$，时钟均为 $\log2$。原生地址 $30$ 的 $q\mapsto uqu$ 取 $L=u,R=u^{-1}$，把两者分别送到 $-1,u$，对参考 $1$ 的保真度成为 $1,1/4$。[D.6 的 Bell 过程实现](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)提供这些平方比较的制备与控制契约。
 
@@ -93,8 +95,7 @@ $$
 设第 $j$ 个输入的真实表和所选可行射影拟合表都在同一报告的均方根误差半径 $\varepsilon_j$ 内。可行指拟合表确实属于 $F(\mathcal P)$；任意带噪十二元组未必如此。三角不等式先给出每个输入的 $d_F$ 误差至多 $2\varepsilon_j$，再由复合界得到输出表误差至多 $2\sum_{j=1}^3\varepsilon_j$；共同半径 $\varepsilon$ 时为 $6\varepsilon$。这是已有报告误差界下的确定性保证，不提供可行拟合的存在性、采样置信度或额外输出测量的误差。标定与制备误差也须计入报告预算。
 
 对两个指定的不同候选射线，闭均方根误差球恰在 $2\varepsilon<d_F(x,y)$ 时不相交，等号时两张表的中点同时兼容。正交射线达到最大距离 $D/\sqrt6$，相同射线给出零距离；上面的输出误差也可用这个直径截断。射线 $[1+ti]$ 在非零有理数 $t\to0$ 时趋于 $[1]$，所以不存在区分全部不同输入的统一正误差半径。
-
-这里的复合恢复的是射影端点。平方比较始终识别 $q$ 与 $-q$，不能替代下文带符号输运的符号检验。同一射影端点的不同路径仍须沿途的钟或姿态读数。以下说明重新抽样后仍能复合的均值，以及必须另外保留的联合信息。
+真实状态与候选同受坐标高度约束时，[有限高度的唯一标签条件](appendix-a-rational-height-separation.md#ou-rational-height-decoding)把这一中点判据用于 $qM$ 与 $qN'$。
 
 **随机射线的均值与纯度。** `ARGUED` 设每个参考使用同一个与参考无关的经典随机射线律 $\mu$，记 $\rho=\mathbb E P_X$。期望只涉及有界投影，适用于 $\mathcal P$ 上任意概率律。沿用[比较器的两种归一化](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，Bell 取 $B=A,G=D$，Pauli 均值取 $B=A+D/3,G=2D/3$。写 $m_r=B+G p_r$、$p_r=r^{\mathsf T}\rho r$。已有第四矩恒等式及 $\sum_r p_r=3$ 给出
 

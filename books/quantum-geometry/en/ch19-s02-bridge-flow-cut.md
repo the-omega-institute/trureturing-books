@@ -108,104 +108,7 @@ if and only if $2b\le3a$. Here $F^*$ is the conjugate transpose, the rows of $F$
 :::
 
 ::: {.proof #pf-bridge-native-saturation-iff}
-First prove necessity. If $F^*F=I_{2bq}$, the rank bound for a product and the number of rows of $F$ give
-
-$$
-\begin{aligned}
-2bq&=\operatorname{rank}(F^*F)\\
-&\le\operatorname{rank}F\le3aq.
-\end{aligned}
-$$
-
-Since $q>0$, cancelling $q$ yields $2b\le3a$.
-
-Conversely, suppose $2b\le3a$. Use zero-based indices throughout, with ranges
-
-$$
-\begin{aligned}
-0\le i<a,&\qquad0\le j<b,\\
-0\le\ell<3q,&\qquad0\le k<2q.
-\end{aligned}
-$$
-
-Let $\mathbf1_{\{P\}}$ be $1$ when $P$ holds and $0$ otherwise. Choose the three left slices
-
-$$
-\begin{aligned}
-(M_0)_{ij}&=\mathbf1_{\{i=j\}},\\
-(M_1)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)\}},\\
-(M_2)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)+1\}},
-\end{aligned}
-$$
-
-and the three right slices
-
-$$
-\begin{aligned}
-(N_0)_{\ell k}&=\mathbf1_{\{\ell=k\}},\\
-(N_1)_{\ell k}&=\mathbf1_{\{k<q,\ \ell=2q+k\}},\\
-(N_2)_{\ell k}&=\mathbf1_{\{q\le k,\ \ell=q+k\}}.
-\end{aligned}
-$$
-
-The last two left slices vanish when $j<a$; the difference $j-a$ matters only when $j\ge a$, where it is an ordinary nonnegative integer difference.
-
-To see how the slices move a column, define the output route for an input index $(j,k)$ by
-
-$$
-\begin{aligned}
-\rho(j,k)&=\begin{cases}
-(j,k),&j<a,\\
-\bigl(2(j-a),\,2q+k\bigr),&j\ge a,\ k<q,\\
-\bigl(2(j-a)+1,\,q+k\bigr),&j\ge a,\ q\le k.
-\end{cases}
-\end{aligned}
-$$
-
-Every output lies in the required range. In the first branch, $j<a$ and $k<2q<3q$. In the other two branches put $t=j-a$. Since $j+1\le b$ and $2b\le3a$,
-
-$$
-2(t+1)\le2(b-a)\le a.
-$$
-
-Thus both $2t$ and $2t+1$ are less than $a$, while the second output coordinate lies in $[2q,3q)$. When $b\le a$, every input takes the first branch.
-
-Write the input standard basis as $E_{j,k}=e_j\otimes e_k$ and the output standard basis as $U_{i,\ell}=e_i\otimes e_\ell$. When $j<a$, only term $0$ acts. When $j\ge a$, term $0$ vanishes, and terms $1$ and $2$ divide the inputs according to $k<q$ or $k\ge q$. Hence every column has exactly one nonzero entry, equal to $1$:
-
-$$
-F E_{j,k}=U_{\rho(j,k)}.
-$$
-
-We must also check that different columns never reach the same row. The first branch has second output coordinate below $2q$, disjoint from the other two branches. The latter have even and odd first output coordinates, respectively, so they too are disjoint. Within each branch the output uniquely recovers $j,k$: read both directly in the first branch; in the second recover $t$ from $i=2t$ and set $k=\ell-2q$; in the third recover $t$ from $i=2t+1$ and set $k=\ell-q$. In the last two branches set $j=a+t$. Thus $\rho$ is injective.
-
-This determines the entire column Gram matrix, including every off-diagonal entry. Abbreviate the input indices as $x=(j,k)$ and $y=(j',k')$, and use the usual complex inner product, conjugate-linear in its first argument. Then
-
-$$
-\begin{aligned}
-(F^*F)_{x,y}
-&=\langle F E_x,F E_y\rangle\\
-&=\langle U_{\rho(x)},U_{\rho(y)}\rangle\\
-&=\delta_{x,y}.
-\end{aligned}
-$$
-
-Here $\delta$ is the Kronecker symbol. Expanding the three terms also accounts for every cross term explicitly: term $0$ has a second output coordinate in a range disjoint from those of terms $1$ and $2$, while terms $1$ and $2$ have first output coordinates of opposite parity. Consequently, for $r\ne s$,
-
-$$
-(M_r^*M_s)\otimes(N_r^*N_s)=0.
-$$
-
-Each diagonal term is the coordinate projection onto its input branch, and the three branches partition the entire input index set. Therefore
-
-$$
-\begin{aligned}
-F^*F
-&=\sum_{r,s=0}^2(M_r^*M_s)\otimes(N_r^*N_s)\\
-&=I_{2bq}.
-\end{aligned}
-$$
-
-The zero-dimensional cases are included. If $b=0$, $F$ has no input columns, and both $F^*F$ and $I_0$ are the unique empty square matrix; the identity holds, and $2b\le3a$ always holds. If $a=0$, the threshold forces $b=0$. If instead $b>0$, positivity of $q$ makes the input dimension positive and the output dimension zero, already ruled out by the rank inequality in the necessity argument. The full proof is checked by the Lean kernel.
+Necessity follows directly from the rank bound $2bq = \operatorname{rank}(F^*F) \le \operatorname{rank}F \le 3aq$ after cancelling $q > 0$, giving $2b \le 3a$. For sufficiency, three disjoint coordinate-routing slices map the $2bq$ input basis vectors injectively to distinct output basis vectors ($j < a$ through channel $0$, and $j \ge a$ split by $k < q$ vs. $k \ge q$ into even and odd row slots through channels $1$ and $2$), so all cross terms vanish and $F^*F = I_{2bq}$ (including the zero-dimensional cases $a = 0$ or $b = 0$). The full proof is checked by the Lean kernel.
 :::
 
 Setting $a=2$, $b=3$, and $q=1$ gives exactly the six slices displayed in [@ex-bridge-two-three]: the first four input basis vectors retain their coordinates, and the remaining two follow
@@ -252,115 +155,7 @@ Here $F^*$ is the conjugate transpose, the rows of $F$ are indexed by $\operator
 :::
 
 ::: {.proof #pf-bridge-native-scalar-gram-exists}
-First construct a tensor sum with identity column Gram, then scale by a real scalar. Put
-
-$$
-q=\lfloor c/2\rfloor,\qquad c-q=\lceil c/2\rceil.
-$$
-
-Use indices starting at $0$ throughout, with ranges
-
-$$
-\begin{aligned}
-0\le i<a,&\qquad0\le j<b,\\
-0\le s<d,&\qquad0\le k<c.
-\end{aligned}
-$$
-
-As before, let $\mathbf1_{\{P\}}$ be the indicator of $P$. Take the same three unscaled left slices as in the preceding construction, now denoted by $L_r$:
-
-$$
-\begin{aligned}
-(L_0)_{ij}&=\mathbf1_{\{i=j\}},\\
-(L_1)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)\}},\\
-(L_2)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)+1\}}.
-\end{aligned}
-$$
-
-Choose the $d\times c$ right slices
-
-$$
-\begin{aligned}
-(N_0)_{sk}&=\mathbf1_{\{s=k\}},\\
-(N_1)_{sk}&=\mathbf1_{\{k<q,\ s=c+k\}},\\
-(N_2)_{sk}&=\mathbf1_{\{q\le k,\ s=c+(k-q)\}}.
-\end{aligned}
-$$
-
-The differences $j-a$ and $k-q$ matter only when $j\ge a$ and $k\ge q$, respectively, so both are ordinary nonnegative integer differences. For $G=\sum_{r=0}^2L_r\otimes N_r$, these factors give the route
-
-$$
-\begin{aligned}
-\rho(j,k)&=\begin{cases}
-(j,k),&j<a,\\
-\bigl(2(j-a),\,c+k\bigr),&j\ge a,\ k<q,\\
-\bigl(2(j-a)+1,\,c+(k-q)\bigr),&j\ge a,\ q\le k.
-\end{cases}
-\end{aligned}
-$$
-
-Check the coordinate ranges explicitly. If $j\ge a$, put $t=j-a$. Since $j+1\le b$ and $2b\le3a$,
-
-$$
-2(t+1)\le2(b-a)\le a.
-$$
-
-Thus $2t<a$ and $2t+1<a$. If $b\le a$, there are no inputs in these residual branches: every column takes the first branch.
-
-The required integer bound on the right is
-
-$$
-\begin{aligned}
-d&\ge\lceil3c/2\rceil\\
-&=c+\lceil c/2\rceil=c+(c-q)\ge c.
-\end{aligned}
-$$
-
-This follows exactly from $3c\le2d$. Explicitly, write $c=2q+\varepsilon$, where $\varepsilon\in\{0,1\}$. Then $2d\ge6q+3\varepsilon$, and integrality of $d$ gives $d\ge3q+2\varepsilon=c+(c-q)$. The first branch has $k<c\le d$; the second has
-
-$$
-c\le c+k<c+q\le c+(c-q)\le d;
-$$
-
-and the third has
-
-$$
-c\le c+(k-q)<c+(c-q)\le d.
-$$
-
-Thus $\rho(j,k)$ is always a valid output coordinate. The two right input blocks may differ in length; the additional output strip needs only as many rows as the longer block, namely $c-q$.
-
-Let $E_{j,k}=e_j\otimes e_k$ be the input standard basis and $U_{i,s}=e_i\otimes e_s$ the output standard basis. When $j<a$, the corresponding columns of $L_1,L_2$ vanish, leaving only term $0$. When $j\ge a$, we have $(L_0)_{ij}=0$ because $i<a$, and the other two terms divide the inputs according to $k<q$ and $q\le k$. Every column therefore has exactly one nonzero entry, equal to $1$, and
-
-$$
-G E_{j,k}=U_{\rho(j,k)}.
-$$
-
-Distinct inputs cannot collide. The first branch has second output coordinate below $c$, whereas the other two branches have second coordinate at least $c$. Although the latter share the additional right strip, their first output coordinates are even and odd, respectively, so their images are disjoint. Within each branch the output $(i,s)$ uniquely recovers the input: in the first, $(j,k)=(i,s)$; in the second, $j=a+i/2$ and $k=s-c$; in the third, $j=a+(i-1)/2$ and $k=q+s-c$. The divisions are exact in their respective parity branches. Hence $\rho$ is injective. For any input indices $x,y$, the usual complex inner product now gives
-
-$$
-\begin{aligned}
-(G^*G)_{x,y}
-&=\langle G E_x,G E_y\rangle\\
-&=\langle U_{\rho(x)},U_{\rho(y)}\rangle
-=\delta_{x,y}.
-\end{aligned}
-$$
-
-This determines every Gram entry directly. Finally, the actual original factors are
-
-$$
-\begin{aligned}
-M_r&=\sqrt{\lambda}\,L_r,\qquad N_r\ \text{as specified above},\\
-F&=\sqrt{\lambda}\,G,\\
-F^*F&=\overline{\sqrt{\lambda}}\sqrt{\lambda}\,G^*G
-=\lambda I_{bc},
-\end{aligned}
-$$
-
-because $\lambda>0$ makes $\sqrt{\lambda}$ real with square $\lambda$. Throughout, the argument uses the displayed original $a\times b$ and $d\times c$ factors.
-
-The zero-dimensional cases remain subject to both dimension hypotheses. If $b=0$ or $c=0$, the input index set is empty, and $F^*F$ and $\lambda I_0$ are the unique empty square matrix. If $a=0$, $2b\le3a$ forces $b=0$; if $d=0$, $3c\le2d$ forces $c=0$. Nor is $q>0$ needed: when $c=1$, $q=0$, the second branch is empty, and the third works as written. Zero or linearly dependent factors need not be excluded. The full proof is checked by the Lean kernel.
+Reuse the same three-branch injective coordinate routing, splitting the $c$ right input coordinates into blocks of lengths $q = \lfloor c/2\rfloor$ and $c - q = \lceil c/2\rceil$; the condition $3c \le 2d$ guarantees a spare right strip of at least $\lceil c/2\rceil$ rows for the longer block. This yields a three-term sum with column Gram $I_{bc}$, and scaling the left slices by $\sqrt{\lambda}$ gives $F^*F = \lambda I_{bc}$ (covering zero-dimensional and $c = 1$ boundary cases). The full proof is checked by the Lean kernel.
 :::
 
 ::: {.example #ex-bridge-native-scalar-gram-odd title="Nine-column routing with an odd right input dimension"}
@@ -400,18 +195,7 @@ Let $a,b,c,d\in\mathbb N$ and take arbitrary complex matrices $M_r\in M_{a\times
 :::
 
 ::: {.proof #pf-bridge-native-three-rectangular-bound}
-If $c=0$, the bound follows immediately. Otherwise $a<b$ gives $b>0$, and the Gram identity makes $F$ injective, so $a$ and $d$ are both positive. Divide $F$ by $\sqrt{\lambda}$ to obtain an isometry $\widehat F$. Choose a shortest representation $\widehat F=\sum_r X_r\otimes Y_r$ with $m\le3$ terms. A linear relation among either family would allow one term to be absorbed into the others, so both families are linearly independent. Orthonormalize the right factors for the inner product $c^{-1}\operatorname{Tr}(Y_r^*Y_s)$ and apply the inverse transpose of that change of basis to the left factors. This preserves the tensor sum. The normalized right partial trace of $\widehat F^*\widehat F=I_{bc}$ now gives $\sum_r X_r^*X_r=I_b$.
-
-Stack the left factors into the isometry $Sx=(X_rx)_r$. Then $b\le ma$, ruling out $m\le1$. For a coefficient matrix $T$, define the compression $\Phi(T)=S^*(T\otimes I_a)S$. Concatenate the right factors as $W=[Y_r]_r$ and let $P=W^*W$. Expanding $\widehat F^*\widehat F$ shows that for each pair of right input coordinates $(\ell,j)$ the residual coefficient matrix $R_{\ell j}$ has $(r,s)$ entry $(Y_r^*Y_s)_{\ell j}-\delta_{rs}\delta_{\ell j}$ and satisfies $\Phi(R_{\ell j})=0$. The compression preserves adjoints, so both Hermitian parts of $R_{\ell j}$ lie in the Hermitian compression kernel.
-
-A nonzero semidefinite coefficient matrix in the kernel would, by spectral decomposition, force a nontrivial combination $\sum_r u_r X_r$ to vanish, contradicting independence. An invertible indefinite Hermitian matrix with $m=2$ or $m=3$ has smaller inertia index $1$. Every neutral subspace for $T\otimes I_a$ therefore has dimension at most $a$, since its projection onto the smaller sign subspace is injective. If $\Phi(T)=0$, the $b$-dimensional image of $S$ would be such a neutral subspace, contradicting $a<b$.
-
-When $m=2$, every nonzero indefinite Hermitian matrix is invertible. The Hermitian compression kernel is therefore zero, so $R_{\ell j}=0$. The Gram of $W$ is $I_{2c}$, giving $2c\le d$. When $m=3$, the kernel consists of singular Hermitian matrices. For these independent left factors and this injective stack, the [coefficient-kernel geometry theorem](lean:D5/S3/Quantum/Algebra/CompressionKernel/NativeThreeKernelGeometry.native_three_compression_kernel_geometry) gives two alternatives.
-
-- If every Hermitian matrix in the kernel annihilates the same unit vector $v$, then $R_{\ell j}v=0$. Thus $Z=\sum_s v_sY_s$ satisfies $Y_r^*Z=v_r I_c$, and hence $Z^*Z=I_c$. Choose $v_i\ne0$ and let $W_r=Y_r-\overline{v_r/v_i}\,Y_i$ for $r\ne i$. Both $W_r$ have image in the orthogonal complement of the image of $Z$. If they both killed a nonzero $y$, we would have $Y_r y=\overline{v_r/v_i}\,Y_i y$ for every right factor. The left combination $\sum_r\overline{v_r/v_i}\,X_r$ maps a $b$-dimensional space into an $a$-dimensional one and has a nonzero null vector $x$. This would give $\widehat F(x\otimes y)=0$, contradicting isometry. Stacking the two $W_r$ therefore gives an injection, so $c\le2(d-c)$, or $3c\le2d$.
-- If there is a common two-dimensional neutral plane $L$, then $u^*R_{\ell j}v=0$ for $u,v\in L$. Take the columns of $V$ to be an orthonormal basis of $L$ and set $C=V\otimes I_c$. Applying the pairing identity to each pair of right input coordinates gives $C^*(P-I_{3c})C=0$. Thus $(WC)^*(WC)=I_{2c}$, giving $2c\le d$ and hence $3c\le2d$.
-
-The full proof is checked by the Lean kernel.
+Aside from the trivial case $c = 0$, write $F/\sqrt{\lambda}$ as a shortest tensor sum of $m \le 3$ terms with linearly independent factors on both sides, and whiten the right factors for the Hilbert–Schmidt inner product so the left stack $Sx = (X_rx)_r$ is isometric ($b \le ma$, ruling out $m \le 1$). Expanding the isometry identity places both Hermitian parts of each right-input residual coefficient matrix into the compression kernel $\Phi(T) = S^*(T\otimes I_a)S = 0$, where $a < b$ excludes nonzero semidefinite or invertible indefinite Hermitian matrices. Thus $m = 2$ forces a zero kernel and $2c \le d$, while $m = 3$ reduces by the [coefficient-kernel geometry theorem](lean:D5/S3/Quantum/Algebra/CompressionKernel/NativeThreeKernelGeometry.native_three_compression_kernel_geometry) to either a common kernel vector $v$ (yielding an injection into the orthogonal complement of $Z = \sum_s v_s Y_s$, hence $c \le 2(d-c)$) or a common two-dimensional neutral plane $L$ (giving $2c \le d$); both imply $3c \le 2d$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-bridge-native-scalar-gram-iff title="Complete dimension classification for positive scalar column Grams at width three" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeScalarGramClassification.native_scalar_gram_iff"}
@@ -443,13 +227,7 @@ When $0<b$ and $0<c$, either $a=0$ or $d=0$ rules out a realization. So does eit
 :::
 
 ::: {.proof #pf-bridge-native-scalar-gram-iff}
-If $b=0$ or $c=0$, both sides of the Gram equation are the unique empty square matrix, and zero factors suffice. Now take $b,c>0$. Since $\lambda>0$, the Gram identity forces $F$ to be injective, so $a,d$ are positive. If both input factors fit into their output spaces, meaning $b\le a$ and $c\le d$, the dimensions already satisfy the second condition.
-
-If $a<b$, the stack $x\mapsto(M_0x,M_1x,M_2x)$ is injective. Any nonzero vector in its kernel would give a nonzero tensor in the kernel of $F$ when paired with any nonzero right input vector. Hence $b\le3a$. When $2b\le3a$, [@thm-bridge-native-three-rectangular-bound] gives $3c\le2d$. When $3a<2b$ and $b\le2a$, [@thm-bridge-native-rectangular-bound] gives $2c\le d$. When $2a<b\le3a$, [@thm-bridge-scalar-gram-obstruction] gives $3c\le d$. These intervals exhaust the possible dimensions when the left factor shrinks.
-
-Swapping the tensor factors on both input and output replaces $F$ by $\sum_r N_r\otimes M_r$ and relabels the dimensions as $(d,c,b,a)$. The swaps are unitary permutations, so the new column Gram is the unitary conjugate of the original by the input permutation. The scalar identity is therefore equivalent before and after the swap. When $d<c$, the left-shrinking bounds on the swapped dimensions give the fourth condition.
-
-Conversely, [@thm-bridge-native-scalar-gram-exists] supplies the construction for the first left-shrinking interval. A single block construction covers the other cases on this side. Given $k\le3$, $b\le ka$, and $kc\le d$, split the left input coordinates into $k$ blocks of size at most $a$. Each block has its own left matrix embedding it into the same left output coordinates. The corresponding right matrix embeds all $c$ input coordinates into a dedicated block of $c$ output coordinates. The right output blocks are disjoint, so each input basis vector maps to exactly one output basis vector and all images are distinct. Pad with zero terms and multiply the left matrices by $\sqrt{\lambda}$ to obtain column Gram $\lambda I_{bc}$. Use $k=1$ when both factors fit, and $k=2$ and $k=3$ in the remaining two left-shrinking intervals, respectively. When the right factor shrinks, construct on the swapped dimensions and swap back. The full proof is checked by the Lean kernel.
+The zero-dimensional and two-sided embedding ($b \le a, c \le d$) cases hold directly. When $a < b$, injectivity of the left stack forces $b \le 3a$, and the necessary bounds across the three ratio intervals follow from [@thm-bridge-native-three-rectangular-bound], [@thm-bridge-native-rectangular-bound], and [@thm-bridge-scalar-gram-obstruction]; sufficiency uses [@thm-bridge-native-scalar-gram-exists] in the first interval and $k$-block disjoint right-output coordinate embeddings ($k \in \{1, 2, 3\}$) scaled by $\sqrt{\lambda}$ in the rest. Swapping the two tensor factors is a unitary permutation exchanging $(a,b,c,d)$ with $(d,c,b,a)$, yielding the $d < c$ equivalences. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-bridge-native-four-staircase title="The staircase construction and exact large-ratio classification for width-four scalar column Grams" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.staircase_sufficient, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.native_four_scalar_gram_iff, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.native_four_scalar_gram_swap_iff, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.pure_rank_two_kernel_bound, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.exact_width_four_at_three_four"}
@@ -500,30 +278,7 @@ Both equivalences allow $a$ or $d$ to be zero.
 :::
 
 ::: {.proof #pf-bridge-native-four-staircase}
-The general necessary conditions at width four in the small-ratio regime $a<b\le2a$ remain open. In particular, four-term attainment of a positive scalar column Gram is open at $(4,5,4,5)$, $(5,6,4,5)$, and $(5,6,5,6)$.
-
-If $b=0$ or $c=0$, take zero factors. Otherwise, partition the input grid into at most four rectangles and translate them along the two coordinate axes into disjoint rectangles in the output grid. Each translation gives one Kronecker product whose factors vanish outside the corresponding input intervals. The sum sends each input basis vector to a distinct output basis vector. Pad to four terms with zeros and scale the left factors by $\sqrt{\lambda}$ to obtain the desired Gram. Exchanging the Kronecker factors permutes the input and output coordinates, preserving the scalar column Gram and changing the dimension tuple to $(d,c,b,a)$.
-
-- In the rows with $b\le ka$ and $kc\le d$, use the corresponding $k\in\{1,2,3,4\}$. Each block of at most $a$ left input coordinates gets its own interval of $c$ right output coordinates.
-- At the $4/3$ and $3/2$ steps, first place one $a\times c$ block. The remaining input has width $e=b-a$. Cut it along the right input axis into at most three or two pieces of height at most $s=d-c$ and place them side by side in the spare rectangle of width $a$ and height $s$. The two steps give $3e\le a$ and $c\le3s$, or $2e\le a$ and $c\le2s$, respectively.
-- At the $5/3$ step, use two full blocks if $2c\le d$. Otherwise, after placing the first $a\times c$ block, move an $e\times s$ rectangle from the remaining input into the spare rectangle. Split the part of height $c-s$ along the left input axis into two pieces of width at most $a-e$ and stack them within the spare rectangle's remaining width. Here $3e\le2a$ and $2(c-s)\le s$.
-- At the $5/2$ step, use two right output intervals of length $c$ for two $a\times c$ blocks. Cut the remaining input of width $b-2a$ along the right input axis into at most two pieces and put them side by side in the area of width $a$ and height $d-2c$. The inequalities $2(b-2a)\le a$ and $c\le2(d-2c)$ make both pieces fit.
-
-For necessity in the large-ratio regime on the left, first divide $F$ by $\sqrt{\lambda}$. Since $c>0$, tensoring a nonzero vector in the kernel of the left stack with any nonzero right input vector would give a nonzero vector in the kernel of $F$. The left stack is therefore injective and $b\le4a$. If either family of factors is linearly dependent, absorb one term and apply [@thm-bridge-scalar-gram-obstruction] to get $3c\le d$. The three-term left stack also gives $b\le3a$.
-
-If both families are linearly independent, use the normalized right partial trace argument above. Orthonormalize the right factors and apply the inverse transpose change to the left factors to obtain $\sum_r X_r^*X_r=I_b$. Expanding $F^*F=I_{bc}$ shows that the residual coefficient matrix $R_{\ell j}$, with $(r,s)$ entry $(Y_r^*Y_s)_{\ell j}-\delta_{rs}\delta_{\ell j}$, satisfies $\Phi(R_{\ell j})=0$. Compression preserves adjoints, so the kernel's geometry applies separately to the two Hermitian parts of $R_{\ell j}$. For a Hermitian matrix with zero compression, projection onto the nonpositive eigendirections is injective on the image of $S$, since a nonzero vector with zero projection would have strictly positive quadratic form. Negating the matrix gives the corresponding bound for the other sign. Thus $2a<b$ allows at most one eigenvalue of each sign, and $3a<b$ forces the kernel to vanish. See the [Hermitian rank bound](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.hermitian_rank_bound).
-
-When every element of the Hermitian kernel has rank at most $2$, the [coefficient kernel geometry theorem](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.coefficient_geometry) gives three possibilities.
-
-- If the Hermitian kernel is zero, then $R_{\ell j}=0$. The four right factors are isometric embeddings with mutually orthogonal ranges, so $4c\le d$.
-- If there is a common three-dimensional neutral subspace, take an orthonormal basis of that subspace as coefficients for combinations of the right factors. Each $R_{\ell j}$ compresses to zero on the subspace, so the three combinations are isometric embeddings with mutually orthogonal ranges, giving $3c\le d$.
-- If there is a common unit kernel vector $v$, then $R_{\ell j}v=0$, so $Z=\sum_r v_rY_r$ satisfies $Y_r^*Z=v_r I_c$ and $Z^*Z=I_c$. Write $Y_r=\bar v_r Z+W_r$. The ranges of the $W_r$ lie in the orthogonal complement of the range of $Z$, and $\sum_r v_r W_r=0$. Put $U=\sum_r\bar v_r X_r$. Restrict the left input to $\ker U$, of dimension $p\ge b-a$. The term $U\otimes Z$ vanishes and the linear relation among the remaining right factors reduces the sum to three terms. Using orthonormal bases for the restricted input and the right output complement gives an isometry on the dimension tuple $(a,p,c,d-c)$.
-
-In the common-kernel case, $2a<b$ ensures $a<p$, so [@thm-bridge-native-three-rectangular-bound] gives $3c\le2(d-c)$, or $5c\le2d$. If $5a<2b$, then $3a<2p$ and [@thm-bridge-native-rectangular-bound] gives $2c\le d-c$, or $3c\le d$. The other cases give bounds at least this strong, and $3a<b$ forces zero kernel and hence $4c\le d$. Each upper endpoint is included, and the last three staircase rows supply sufficiency. Swapping the factors yields the large-ratio equivalence on the right.
-
-Under the pure rank-two kernel hypotheses, the same three kernel cases apply directly. The common-kernel case requires only $a<b$, which gives $p>0$. Swap the factors and use injectivity of the three-term stack to obtain $c\le3(d-c)$, or $4c\le3d$. The bounds in the other two cases also imply this inequality.
-
-At $(3,4,3,4)$, both upper bounds at the $4/3$ step hold with equality and give a four-term realization. The necessary bound for three terms would require $9\le8$, which rules out a three-term realization. The full proof is checked by the Lean kernel.
+Eight-step staircase sufficiency partitions the input grid into at most four rectangles—via $k \in \{1,2,3,4\}$ full blocks or spare-strip tilings at ratios $4/3, 3/2, 5/3, 5/2$—translates them to disjoint output rectangles, pads with zeros, and scales by $\sqrt{\lambda}$; swapping the tensor factors covers the symmetric tuple. For large-ratio necessity, injectivity of the left stack gives $b \le 4a$, and linearly dependent factors reduce to three terms via [@thm-bridge-scalar-gram-obstruction]; for independent factors, whitening and the [Hermitian rank bound](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.hermitian_rank_bound) restrict Hermitian compression-kernel elements to rank at most $2$ for $2a < b$ (and zero for $3a < b$), after which the [coefficient kernel geometry theorem](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.coefficient_geometry) splits into zero kernel, a common three-dimensional neutral subspace, or a common kernel vector (reducing on $\ker U$ to three terms via [@thm-bridge-native-three-rectangular-bound] and [@thm-bridge-native-rectangular-bound]), yielding both the large-ratio thresholds and the pure rank-two bound $4c \le 3d$. At $(3,4,3,4)$, the $4/3$ step gives a four-term realization while the three-term bound requires $9 \le 8$, fixing the minimum width at four. The full proof is checked by the Lean kernel.
 :::
 
 A pure rank-two kernel is one possibility. Bounds on the right-hand dimensions can also follow from the structure of the entire kernel or from a single rank-three matrix in it.
@@ -542,27 +297,7 @@ Let $a,b,c,d\in\mathbb N$ with $a<b$. Take any $X\colon\operatorname{Fin}4\to M_
 :::
 
 ::: {.proof #pf-bridge-native-four-clifford-rank-three}
-For $c=0$ the bounds hold directly. If the right factors are linearly dependent, absorb one term and apply [@thm-bridge-native-three-rectangular-bound] to get $3c\le2d$, which implies all the bounds. Assume below that $c>0$ and that the right factors are linearly independent.
-
-**Part 1.** For each pair of right input coordinates $(\ell,m)$ let $G_{\ell m}=((Y_i^*Y_j)_{\ell m})_{ij}$ and set $H=c^{-1}\sum_\ell G_{\ell\ell}$. Expanding $F^*F$ shows that $G_{\ell m}-\delta_{\ell m}H$ has zero compression. Its two Hermitian parts do as well. After congruence and reordering the basis, the deviations therefore lie in the complex span of the Pauli–Clifford matrices in that basis. They have two $2\times2$ scalar diagonal blocks of opposite sign and two linked off-diagonal blocks.
-
-Independence of the right factors makes $H$ positive definite. Diagonalize the two diagonal blocks of the transformed $H$ by separate unitary changes that preserve the block relations. The new right factors $A,B$ have orthogonal ranges, as do $C,D$. Write $M,N$ for the smaller Gram matrix in each pair. The opposite deviations cancel in $M+N$, which is a positive multiple of the identity, so $\operatorname{rank}M+\operatorname{rank}N\ge c$. A strict gap between the two diagonal coefficients makes the larger Gram positive definite. The sum of ranks in that pair is then $c$ plus the smaller rank. With equal coefficients the sum is twice the smaller rank. Each pair's sum is at most $d$. If either gap is strict, these inequalities give $4c\le3d$.
-
-If both gaps vanish and $M$ is invertible, the first pair gives $2c\le d$. Otherwise let $\Pi$ project onto the common kernel $\ker M$. Testing the linked off-diagonal relations on a nonzero kernel vector makes their scalar identity terms vanish. The ranges of $C\Pi,D\Pi$ are then orthogonal to both ranges of the first pair. Since $M+N$ is a positive multiple of the identity, the second pair is injective on $\ker M$. Thus $A+C\Pi$ and $B+D\Pi$ are injective with orthogonal ranges, again giving $2c\le d$.
-
-**Part 2.** Scale to $F^*F=I_{bc}$, normalize the left stack to an isometry, and diagonalize the rank-three kernel element. After permuting the indices and choosing the overall sign, the compression relation reads $rX_0^*X_0=sX_1^*X_1+tX_2^*X_2$ with $s,t>0$. Thus $\ker X_0\subseteq\ker X_1\cap\ker X_2$, and $X_3$ is injective on $\ker X_0$. Since $a<b$, $X_3(\ker X_0)$ and $\operatorname{im}X_0$ intersect nontrivially. Using a vector in that intersection to pair the left inputs in the Gram identity gives a right isometry $J=Y_3$ and a nontrivial combination $V$ of the first three right factors with $J^*V=0$. Hence $\operatorname{rank}V\le d-c$. Make $V$ one of the right factors and restrict the right input to $E=\ker V$, of dimension $e\ge2c-d$. At most three terms survive, so the width-three bound gives $3e\le2d$ and therefore $6c\le5d$.
-
-If $4c>3d$, then $d<2e$. The neutral-plane case of the width-three kernel argument would require $2e\le d$. In its common-kernel case, $J|_E$ must be proportional to the isometric right direction supplied by the common kernel. Otherwise the two directions could be orthogonalized to give two isometries with orthogonal ranges, again requiring $2e\le d$. Thus the cross Grams of the two other right factors on $E$ with $J|_E$ are scalar matrices. Absorb those scalar components into the left factor paired with $J$. The remaining two right factors on $E$ have ranges orthogonal to $J(E)$ and are linearly independent, since a two-term isometry with $a<b$ would require $2e\le d$.
-
-Write $L$ for the left factor paired with $J$. On $E$, the two residual terms have Gram $(I_b-L^*L)\otimes I_e$. Every combination of their right factors maps into a space of dimension $d-e<e$ and hence has a nonzero kernel. Applying the residual Gram identity to product vectors shows that the kernel of every nontrivial combination of the two residual left factors lies in $\ker(I_b-L^*L)$. On the other hand, the isometry identity for $F$ would turn any nonzero cross Gram coefficient into such a left combination with range orthogonal to $L(\ker(I_b-L^*L))$. The latter space has dimension $\dim\ker(I_b-L^*L)$, so the two dimension bounds contradict $a<b$. Thus only the term paired with $J$ contributes to the entire output slice $J(E)$.
-
-Compress the row-defect projection $I_{ad}-FF^*$ to the tensor product of the left output with $J(E)$. Its compression is $(I_a-LL^*)\otimes I_e$. As $ad-bc<2c-d\le e$, the rank bound forces $LL^*=I_a$. The other two left factors vanish on $\operatorname{im}L^*$ by independence of their right factors on $E$. The isometry identity and $J^*V=0$ then make the term paired with $V$ vanish there as well. Projecting onto the right output perpendicular to $\operatorname{im}J$ leaves three terms of rank at most $(b-a)(d-c)$ each. The projected column range and the compressed row defect together span this output, so
-
-$$
-a(d-c)\le ad-bc+3(b-a)(d-c).
-$$
-
-Rearranging and canceling $b-a>0$ gives $c\le3(d-c)$, contrary to $4c>3d$. The full proof is checked by the Lean kernel.
+The case $c = 0$ is immediate, and linearly dependent right factors reduce to three terms giving $3c \le 2d$ by [@thm-bridge-native-three-rectangular-bound]. For Part 1, diagonalizing the two $2\times 2$ blocks inside the Pauli–Clifford congruence cancels opposite diagonal deviations in the sum $M + N$ of smaller pair Grams, forcing $\operatorname{rank}M + \operatorname{rank}N \ge c$ and hence $4c \le 3d$ (and $2c \le d$ when both diagonal gaps vanish). For Part 2, diagonalizing the rank-three kernel element extracts a right isometry $J = Y_3$ orthogonal to a combination $V$ of the other three right factors, so restricting to $\ker V$ reduces to three terms and gives $6c \le 5d$; under $ad - bc < 2c - d$, compressing the row-defect projection forces the left factor paired with $J$ to have full row rank, ruling out $4c > 3d$. The full proof is checked by the Lean kernel.
 :::
 
 At $(4,5,4,5)$, $(5,6,4,5)$, and $(5,6,5,6)$, the row defects $ad-bc$ are $0,1,0$, below the respective thresholds $2c-d=3,3,4$. All three sizes have $4c>3d$. Part 2 therefore rules out a Hermitian compression kernel containing a rank-three matrix at each size, and Part 1 rules out kernels congruent into the Pauli–Clifford span. Mixed rank-two and rank-four Hermitian compression kernels, general necessity in the small-ratio regime $a<b\le2a$, and four-term realization at these three sizes remain open.

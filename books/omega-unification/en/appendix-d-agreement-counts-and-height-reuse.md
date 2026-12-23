@@ -405,6 +405,253 @@ At $t_j=jL$, the central Gram matrix is the identity. The three-band matrix has 
 
 The thresholds $1/(2c_n)$ decrease strictly from $1$ to $1/2$. Positive semidefiniteness at every finite order is therefore equivalent to $r\le1/2$. A stationary determinantal point process also requires an occupation bounded above by $1$ almost everywhere and the local trace-class condition. The example above has all-order positivity at $r=1/4$ and separately satisfies $f_\phi\le3/4$. [Finite tridiagonal Toeplitz spectrum, Eq. (4)](https://doi.org/10.1002/nla.1811) · [Determinantal existence criterion, Soshnikov, Theorem 3](https://doi.org/10.1070/RM2000v055n05ABEH000321)
 
+With several side bands, integer lattice probes still suffice, but the distances between their sites enter the test. For example, when the positive side bands are at $L$ and $2L$, three consecutive sites and three sites sampled every other step use different coefficients.
+
+::: {.theorem #thm-ou-appa-multiband-finite-positivity title="Finite positivity test for a multiband autocorrelation" lean="D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns"}
+Let $L>0$ and let $u\in L^2(\mathbb R;\mathbb C)$ be nonzero and vanish almost everywhere outside an interval of width $w<L$. Use the normalized autocorrelation $H$ from above. For an integer $q\ge0$, let $a_{-\ell}=\overline{a_\ell}$ and $a_\ell=0$ when $|\ell|>q$. Put $k(s)=\sum_{\ell=-q}^{q}a_\ell H(s-\ell L)$. For each fixed integer $n\ge1$, the following conditions are equivalent.
+
+- The matrix $[k(t_j-t_i)]_{i,j}$ is positive semidefinite for every tuple of $n$ real probes, including repeated positions.
+- The matrix $[a_{m_j-m_i}]_{i,j}$ is positive semidefinite for every strictly increasing integer tuple $m_0,\ldots,m_{n-1}$ starting at $m_0=0$ with successive gaps in $\{1,\ldots,q+1\}$.
+
+The normalized kernel has $a_0=1$. The equivalence allows any real $a_0$.
+:::
+
+::: {.proof}
+At $t_j=m_jL$, the identities $H(0)=1$ and $H(dL)=0$ for every nonzero integer $d$ make the real probe matrix equal to the integer matrix. For the converse, assign the probes coefficients $v_j$ and write $F(x)=\sum_jv_ju(x+t_j)$. Split the integral by the residue of $x$ modulo $L$. On almost every orbit, each shifted generator occupies at most one integer site, so $F$ occupies at most $n$ sites. Its quadratic form on that orbit uses $a_{m_i-m_j}$, the transpose of the integer test matrix. Transposition preserves positive semidefiniteness.
+
+Pad any smaller set to $n$ sites before taking its principal submatrix. Translate the integer tuple to start at zero and shorten each successive gap greater than $q+1$ to $q+1$. Every pair crossing a shortened gap stays at distance at least $q+1$, where the coefficient is zero. All other pair distances stay fixed. The tested matrix therefore gives a nonnegative quadratic form on each orbit, and integration over one period gives the required positivity.
+:::
+
+For five bands with ordered negative coefficients, a smaller family of integer sections suffices at every probe count.
+
+::: {.theorem #thm-ou-appa-five-band-no-isolated-unit-gap title="Five-band positivity without isolated unit gaps" lean="D5/S3/Analytic/MomentMinors/FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap"}
+With the generator, period and support from [@thm-ou-appa-multiband-finite-positivity], take $q=2$, $a_0=1$, $a_{\pm1}=-x$, and $a_{\pm2}=-r$ for real $0\le x\le r$. For every $n\ge1$, positivity at all real $n$-probe tuples is equivalent to positivity of the integer sections with gaps in $\{1,2\}$ in which each gap of length one has a neighboring gap of length one.
+:::
+
+::: {.proof}
+Keep the unit gaps that belong to a neighboring pair of unit gaps and set the other gaps to two. An entry spanning one gap can only gain weight because $x\le r$. An original nonzero entry spanning two gaps comes from two unit gaps, which are both retained. All entries spanning more gaps vanish. Thus the new section is $I-B$, with $B$ dominating the original nonnegative matrix $A$ entrywise. For each complex vector $c$, the real part of $c^*(I-A)c$ is at least $|c|^\top(I-B)|c|$, where $|c|$ is the vector of coordinate moduli. Hence positivity transfers even when the new section is singular. The bounded lattice test then gives positivity at all real probes, including repeated positions. The full proof is checked by the Lean kernel.
+:::
+
+At six probes this leaves twelve five-gap words. There is one all-two word, ten words with a single unit run of length at least two, and one word with two unit runs. The reduction applies to the specified real coefficients and probe count.
+
+For arbitrary complex coefficients with $q=2$ and three probes, the gap tests give an explicit region. Consecutive sites, sites taken every other step, and sites with mixed gaps each impose one constraint.
+
+::: {.theorem #thm-ou-appa-five-band-triple-positivity title="Three-probe positivity of a five-band autocorrelation" lean="D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity.three_probes_posSemidef_iff"}
+Use the normalized autocorrelation and strict support width $w<L$ from [@thm-ou-appa-multiband-finite-positivity]. Set $q=2$, $a_0=1$, $a_1=a$, and $a_2=b$ for arbitrary complex $a,b$. Negative indices have conjugate coefficients and the out-of-band coefficients vanish. The matrix is positive semidefinite at every triple of real probes exactly when all three inequalities hold.
+
+$$
+|b-a^2|\le 1-|a|^2,\qquad
+2|b|^2\le 1,\qquad
+|a|^2+|b|^2\le 1.
+$$
+:::
+
+::: {.proof}
+Write the integer gaps as $g,h\in\{1,2,3\}$, with $x=a_g$, $y=a_h$, and $z=a_{g+h}$. Move the middle site's unit diagonal entry into the first position. Its Schur complement has diagonal entries $1-|x|^2$ and $1-|y|^2$, with upper entry $z-xy$. This two-by-two Hermitian matrix is positive semidefinite exactly when both diagonal entries and the determinant are nonnegative, including the boundary where a diagonal entry vanishes.
+
+The gaps $(1,1)$ give $x=y=a$ and $z=b$. The two diagonal entries coincide, so the determinant and diagonal conditions give the first inequality. Every other gap pair has $z=0$, making the determinant $1-|x|^2-|y|^2$. The pairs $(2,2)$ and $(1,2)$ give the second and third inequalities. Reversing the mixed gaps gives the same bound. A gap of length three has coefficient zero, and the third inequality already bounds the modulus of the other coefficient by one. The full proof is checked by the Lean kernel.
+:::
+
+Each constraint can fail on its own. The pair $(a,b)=(3/4,-1/2)$ violates only the first, and $(4/5,7/10)$ violates only the third. The independence of the second can be seen directly on the lattice. Take $(a,b)=(1/4,3/4)$. At $(0,1,2)$, the quadratic form at $(x,y,z)$ is
+
+$$
+\tfrac14|x+y|^2+\tfrac14|y+z|^2+\tfrac34|x+z|^2+\tfrac12|y|^2.
+$$
+
+At $(0,2,4)$, the vector $(1,-3/2,1)$ gives $-1/4$. Only the second inequality fails, and testing consecutive sites alone misses the loss of positivity at this real probe tuple. The criterion addresses positivity at order three. Constructing a stationary determinantal point process also requires the occupation and local trace-class conditions above.
+
+Passing the finite test also bounds how far the full symbol can dip below zero. Band $j$ connects lattice sites $jL$ apart, and the estimate weights each band by the square of its offset.
+
+::: {.theorem #thm-ou-appa-multiband-symbol-lower title="A lower bound on the multiband symbol from finite probe positivity" lean="D5/S3/Analytic/MomentMinors/MultibandSymbolLowerBound.symbol_lower_of_all_probes"}
+Use $L,u,w,H,a,k$ from [@thm-ou-appa-multiband-finite-positivity] and take integers $0\le q<n$. If the matrix $[k(t_j-t_i)]_{i,j}$ is positive semidefinite for every tuple of $n$ real probes, then every complex $z$ with $|z|=1$ satisfies
+
+$$
+S(z)=\operatorname{Re}a_0+2\sum_{j=1}^q\operatorname{Re}(a_jz^j)
+\ \ge\
+-2\left(1-\cos\frac{\pi}{n+1}\right)\sum_{j=1}^q j^2|a_j|.
+$$
+
+For $q=0$ the sums are empty and the bound reads $a_0\ge0$.
+:::
+
+::: {.proof}
+Take consecutive lattice probes $t_i=iL$. Set $\theta=\pi/(n+1)$, normalize the vector $(\sin((i+1)\theta))_{i=0}^{n-1}$ to a unit vector $v$, and extend it by zero. Write $\rho_j=\sum_i v_i v_{i+j}$. Evaluating the positive semidefinite quadratic form on the vector with entries $v_i z^i$ gives $\operatorname{Re}a_0+2\sum_{j=1}^q \rho_j\operatorname{Re}(a_jz^j)\ge0$. The sine recurrence with zero boundary values gives $\rho_1=\cos\theta$.
+
+Let $T$ shift an integer-indexed sequence by one site. This shift preserves the norm and $2(1-\rho_j)=\|v-T^jv\|_2^2$. The triangle inequality over successive shifts gives $1-\rho_j\le j^2(1-\rho_1)$. Restoring the original weight $1$ to band $j$ can lower the sum by at most $2(1-\rho_j)|a_j|$. The full proof is checked by the Lean kernel.
+:::
+
+For fixed coefficients, $2(1-\cos\theta)\le\theta^2$, so the error is at most a constant times $(n+1)^{-2}$. If the tests pass at every finite order, taking $n$ to infinity gives $S(z)\ge0$. The finite-order bound can be attained. Take $n=2$, $q=1$, $a_0=1$, and $a_{\pm1}=-1$. The three-band threshold above permits a side coefficient of modulus $1$. Both sides equal $-1$ at $z=1$. Under the convention $k(s)=\int f(p)e^{2\pi i ps}\,dp$, shifting $H$ to $H(s-jL)$ contributes the factor $e^{-2\pi i pjL}$. Thus $f(p)=|\widehat u(p)|^2 S(e^{-2\pi i pL})/\|u\|_2^2$. The tests at all orders give nonnegativity of this density. A stationary determinantal point process also requires $f\le1$ almost everywhere and the local trace-class condition. [Classical Toeplitz spectral bounds and limits, Gray, Section 4](https://ee.stanford.edu/~gray/toeplitz.pdf)
+
+The lag pairings of the normalized sine vector can be evaluated exactly. Write $\theta=\pi/(n+1)$. For $0\le j<n$ set
+
+$$
+\rho_{n,j}=\frac{(n-j)\cos(j\theta)+\sin((j+1)\theta)/\sin\theta}{n+1},
+\qquad
+E_{\mathrm{exact}}=2\sum_{j=1}^q(1-\rho_{n,j})|a_j|.
+$$
+
+::: {.theorem #thm-ou-appa-multiband-symbol-exact title="The multiband symbol bound with exact sine weights" lean="D5/S3/Analytic/MomentMinors/MultibandExactSine.symbol_lower_exact"}
+Use the generator, kernel, coefficients, and probes from [@thm-ou-appa-multiband-symbol-lower]. If $q<n$ and every real $n$-probe Gram matrix is positive semidefinite, then $S(z)\ge-E_{\mathrm{exact}}$ for every $|z|=1$.
+:::
+
+::: {.proof}
+Write each product of two sines as half a difference of cosines. Summing over the $n-j$ overlapping sites gives a constant term and an arithmetic progression of cosine arguments centered at $\pi$. Its sum gives half the numerator in $\rho_{n,j}$. At $j=0$ this calculation gives the unnormalized squared norm $(n+1)/2$. Normalizing therefore gives exactly $\rho_{n,j}$ for the lag pairing. Substitute these weights in the phase-modulated quadratic form and use $|a_j|$ to bound the loss from removing each weight. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-appa-multiband-exact-error title="Strict improvement for higher bands" lean="D5/S3/Analytic/MomentMinors/MultibandExactSine.exact_error_comparison"}
+For any complex coefficients and $0\le q<n$, let $E_{\mathrm{quad}}=2(1-\cos\theta)\sum_{j=1}^q j^2|a_j|$. Then $0\le E_{\mathrm{exact}}\le E_{\mathrm{quad}}$. The inequality is strict exactly when some $a_j$ with $2\le j\le q$ is nonzero.
+:::
+
+::: {.proof}
+Pad the normalized sine vector with zeros in a cycle of length $2n$. Its first displacement and the translate of that displacement differ at a padding boundary coordinate. The parallelogram identity gives a two-step displacement of norm strictly below twice the one-step norm. Applying the triangle inequality one step at a time preserves strictness for every lag $2\le j<n$. The first-lag pairing is $\cos\theta$, so both errors have the same first-band weight. Multiplication by the nonnegative coefficient moduli gives strictness exactly when a higher band is present. The full proof is checked by the Lean kernel.
+:::
+
+At $n=2$, $a_0=1$, and $a_{\pm1}=-1$, both bounds still equal $-1$ at $z=1$. For $q=0$ both errors vanish.
+
+At $n=3$ and $q=2$, the five-band criterion [@thm-ou-appa-five-band-triple-positivity] gives the full domain of feasible coefficients. The consecutive and doubled-gap probes together determine the best uniform lower bound.
+
+::: {.theorem #thm-ou-appa-five-band-sharp-symbol title="The sharp five-band symbol floor at three probes" lean="D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor"}
+Fix a nonzero square-integrable generator and a band period $L>0$ satisfying the support condition above. Take coefficients with $a_0=1$, $a_{-j}=\overline{a_j}$, and $a_j=0$ for $|j|>2$. Suppose every real three-probe Gram matrix is positive semidefinite. With $r=1/\sqrt{2}$ and $s=\sqrt{(1-r)/2}$, every $|z|=1$ satisfies
+
+$$
+S(z)=1+2\operatorname{Re}(a_1z+a_2z^2)\ \ge\ 1-2(r+s).
+$$
+
+For the same generator and period, the coefficients $a_1=-s$ and $a_2=-r$ satisfy the three-probe condition and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Put $x=a_1z$ and $y=a_2z^2$. The unit phase preserves $|x|$ and $|y-x^2|$, so the consecutive-probe constraint gives $|y-x^2|\le 1-|x|^2$. The identity $\operatorname{Re}(x^2)+|x|^2=2(\operatorname{Re}x)^2$ yields $\operatorname{Re}y\ge 2(\operatorname{Re}x)^2-1$. The doubled-gap probes also give $\operatorname{Re}y\ge -r$.
+
+If $\operatorname{Re}x\ge -s$, adding the two lower bounds suffices. If $p=-\operatorname{Re}x>s$, the consecutive probes raise the lower bound on $\operatorname{Re}y$ above $-r$ by $2(p-s)(p+s)$. Since $s\ge 1/4$, this gain covers the shortfall $p-s$. The real attaining coefficients make the consecutive and doubled-gap constraints equalities. The mixed-gap constraint is $s^2+r^2\le 1$. The full proof is checked by the Lean kernel.
+:::
+
+The sharp floor at three probes is negative. A stationary determinantal point process also requires the full spectral occupation to lie in $[0,1]$ almost everywhere and the local trace-class condition.
+
+At four probes the consecutive and doubled-gap constraints still control the optimal value. A symmetric vector reads the joint restriction on the two bands in the consecutive section, and the mixed patterns must admit the same attaining coefficients.
+
+::: {.theorem #thm-ou-appa-five-band-four-probe-sharp-symbol title="The sharp five-band symbol floor at four probes" lean="D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor"}
+Fix a nonzero complex square-integrable generator and a band period $L>0$ satisfying the support condition above. Take coefficients with $a_0=1$, $a_{-j}=\overline{a_j}$, and $a_j=0$ for $|j|>2$. Suppose every real four-probe Gram matrix is positive semidefinite. Set
+
+$$
+r=\frac{\sqrt{5}-1}{2},\qquad m=\frac{\sqrt{5+4r}-1}{2}.
+$$
+
+For every $|z|=1$, $S(z)=1+2\operatorname{Re}(a_1z+a_2z^2)\ge 1-2m$. For the same generator and period, the coefficients $a_1=-(m-r)$ and $a_2=-r$ satisfy the four-probe condition and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Write $x=\operatorname{Re}(a_1z)$ and $y=\operatorname{Re}(a_2z^2)$. In the consecutive section, modulating $(p,1,1,p)$ by the unit phase gives the quadratic-form inequality $p^2+1+(2p+1)x+2py\ge0$. The doubled-gap section retains only the second band. The same test with $p=r$ and $r^2+r=1$ gives $y\ge-r$. With $p=-(x+y)$ in the consecutive inequality, this gives $p^2+p\le1+r=m^2+m$, hence $p\le m$.
+
+For attainment, the bounded lattice reduction leaves the 27 gap patterns in $\{1,2,3\}^3$. Each candidate section has the form $I-A$ with $A$ symmetric and entrywise nonnegative. A strictly positive weight vector $v$ with $Av\le v$ gives positivity by applying $2ab\le a^2+b^2$ to the scaled variables. The consecutive and doubled-gap sections use $(m,1,1,m)$ and $(r,1,1,r)$, respectively. Integer weights certify the remaining patterns even with the entries in the first and second bands bounded above by $1/4$ and $5/8$. The full proof is checked by the Lean kernel.
+:::
+
+The sharp floor remains negative. A stationary determinantal point process requires the full spectral occupation to lie in $[0,1]$ almost everywhere and the local trace-class condition.
+
+**Five probes.** The next probe changes both the optimal coefficients and the positive weight vector in the consecutive section.
+
+::: {.theorem #thm-ou-appa-five-band-five-probe-sharp-symbol title="The sharp five-band symbol floor at five probes" lean="D5/S3/Analytic/MomentMinors/FiveBandFiveProbeSharpSymbol.sharp_five_probe_symbol_floor"}
+Under the same generator, support, and coefficient hypotheses, suppose every real five-probe Gram matrix is positive semidefinite. Set
+
+$$
+r=\frac{1}{\sqrt{3}},\qquad
+p=\frac{1+2r}{2(1+r)},\qquad
+x=\sqrt{\frac{(p-r)(1-r)}{p+1}}.
+$$
+
+Then $S(z)\ge 1-2(x+r)$ for every $|z|=1$. For each fixed generator and period, the coefficients $a_1=-x$ and $a_2=-r$ pass the five-probe tests and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Write $X=\operatorname{Re}(a_1z)$, $Y=\operatorname{Re}(a_2z^2)$, and $q=\sqrt{p+1}/2$. At the doubled sites, test the vector $(r,1,2r,1,r)$ modulated by $z^2$. Only the second band contributes off the diagonal. Dividing the quadratic form by two gives $2+6rY\ge0$, hence $Y+r\ge0$. At the consecutive sites, test $(p,q,1,q,p)$ modulated by $z$. Half of this quadratic form vanishes at $(X,Y)=(-x,-r)$, the values at the attaining coefficients and $z=1$. Thus its nonnegativity gives $A(X+x)+B(Y+r)\ge0$, where $A=2q(p+1)$ and $B=2p+q^2$. Since $A\ge B$ and $A>0$, the two tests imply $X+Y\ge-(x+r)$.
+
+For attainment, the same vectors give exact weighted row equalities in their respective sections. In the reduction to gaps in $\{1,2,3\}$, retain every unit gap that belongs to a pair of consecutive unit gaps and set every other gap to two. Because $x\le r$, this only increases the entries of the nonnegative matrix subtracted from the identity. Up to reversing the sites, the resulting mixed sections have gap words $(1,1,1,2)$, $(1,1,2,2)$, and $(2,1,1,2)$. Their positive row weights are $(5,7,6,8,5)$, $(7,3,11,10,6)$, and $(3,5,2,5,3)$, respectively. The row inequalities hold using the upper bounds $x\le 1/6$ and $r\le 7/12$. Entrywise comparison extends these inequalities to every original gap word. The full proof is checked by the Lean kernel.
+:::
+
+The five-probe bound is still negative. A stationary determinantal point process requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
+
+**Six probes.** The consecutive and doubled-gap sections still determine the floor. The attainment test now includes a gap word with two separate runs of unit gaps.
+
+::: {.theorem #thm-ou-appa-five-band-six-probe-sharp-symbol title="The sharp five-band symbol floor at six probes" lean="D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor"}
+Use the same generator, strict support-width condition, and normalized five-band coefficients. Suppose every real six-probe Gram matrix is positive semidefinite, allowing repeated probes. Set $r=1/(2\cos(\pi/7))$, the root of $r^3-2r^2-r+1=0$ in $(277/500,14/25)$. Take $x\in(0,1/8)$ satisfying
+
+$$
+(1-x-r^2)(1-x^2)-((1+r)x+r)^2=0.
+$$
+
+For real coefficients $a_1=-x'$ and $a_2=-r$, the largest $x'\in[0,r]$ for which the consecutive six-site section is positive semidefinite is $x$. For every $|z|=1$, $S(z)\ge 1-2(x+r)$. For each fixed generator and period, the coefficients $a_1=-x$ and $a_2=-r$ pass all six-probe tests and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Set $q=((1+r)x+r)/(1-x^2)$ and $p=xq+r$. The equation for $x$ gives $q=xp+x+r$ and $1=x+(x+r)q+rp$. Thus the positive vector $(p,q,1,1,q,p)$ makes the consecutive quadratic form vanish at the attaining pair. At the doubled sites, the cubic for $r$ gives the corresponding row equalities for $(1-r,(1-r)/r,1,1,(1-r)/r,1-r)$.
+
+Write $X=\operatorname{Re}(a_1z)$ and $Y=\operatorname{Re}(a_2z^2)$. Modulating the second vector by $z^2$ gives $Y+r\ge0$. Modulating the first by $z$ gives $A(X+x)+B(Y+r)\ge0$, where $A=2pq+2q+1$ and $B=2p+2q$. The weights satisfy $A>B$ and $A>0$, so $X+Y\ge-(x+r)$. For real coefficients $-x'$ and $-r$ at $z=1$, the consecutive test gives $x'\le x$.
+
+For attainment, it suffices to test the twelve lattice patterns with gaps one or two in which every unit gap has a unit neighbor. The positive vectors above certify the consecutive and doubled-gap patterns. Each of the ten mixed patterns has positive integer weights satisfying $Mv\le v$ at the common rational upper bounds $(1/8,14/25)$, with section $I-M$. Decreasing the two band magnitudes to $(x,r)$ preserves all the row inequalities. Gap reduction then gives positivity at every real six-probe tuple. The full proof is checked by the Lean kernel.
+:::
+
+**Seven probes.** The same two lattice sections still determine the floor. Testing attainment now involves nineteen mixed gap patterns.
+
+::: {.theorem #thm-ou-appa-five-band-seven-probe-sharp-symbol title="The sharp five-band symbol floor at seven probes" lean="D5/S3/Analytic/MomentMinors/FiveBandSevenProbeSharpSymbol.sharp_seven_probe_symbol_floor"}
+Use the normalized five-band kernel with a square-integrable generator of positive norm, supported almost everywhere on an interval of width $w<L$. These hypotheses imply $L>0$. Suppose the Gram matrix is positive semidefinite at every real seven-probe tuple, including repeated probes. Set $r=1/(2\cos(\pi/8))$, the root of $2r^4-4r^2+1=0$ in $(5411/10000,5412/10000)$. Take $x\in(93/1000,47/500)$ satisfying
+$$
+(1-r-r^2)(1-2r^2)-(4+5r+4r^2)x^2+2x^4=0.
+$$
+This is the largest real $x'$ for which the consecutive seven-site section with $a_1=-x'$ and $a_2=-r$ is positive semidefinite. For every $|z|=1$, $S(z)\ge 1-2(x+r)$. For each fixed generator and period, $a_1=-x$ and $a_2=-r$ pass every seven-probe test and attain equality at $z=1$.
+:::
+
+::: {.proof}
+The doubled section saturates at $-r$ on the positive vector $(r^2,r,1-r^2,2r(1-r^2),1-r^2,r,r^2)$. Testing with this vector at the corresponding phase gives $\operatorname{Re}(a_2z^2)+r\ge0$. The consecutive section saturates on $(p,q,s,1,s,q,p)$. With $d=1-r-r^2-(2+r)x^2$, its coordinates are
+$$
+q=\frac{r(1-r-r^2)+(1+r)x^2}{d},\qquad
+s=\frac{(1-x^2)x+(1+r)xr}{d},\qquad p=xq+rs.
+$$
+The consecutive test gives a linear inequality in $\operatorname{Re}(a_1z)+x$ and $\operatorname{Re}(a_2z^2)+r$, weighted by $2pq+2qs+2s$ and $2ps+2q+s^2$, respectively. Rational bounds on $p,q,s$ give a first weight at least as large as the second. Adding the difference times $\operatorname{Re}(a_2z^2)+r$ gives the bound on $S(z)$.
+
+Gap reduction leaves 21 lattice patterns. The two saturated vectors certify the consecutive and doubled sections. Each mixed section has positive integer weights satisfying $Mv\le v$ at $x=47/500$ and $r=271/500$, where $I-M$ is the section. Entrywise monotonicity preserves the inequalities at the attaining pair, and the gap reduction gives positivity at all real seven-probe tuples.
+:::
+
+**The critical support width.** The lattice reduction depends on autocorrelation at integer multiples of the band spacing. At equality of the support width and spacing, the same integer sections still determine the finite-probe test.
+
+::: {.theorem #thm-ou-appd-critical-support-width title="The lattice criterion at the critical support width" lean="D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.all_probes_posSemidef_iff_bounded_patterns_at_critical_width"}
+Let a complex square-integrable generator have positive squared norm and almost-everywhere support in $[b,b+w]$, with $w\le L$ and $L>0$. For a nonnegative integer band radius $q$, assume $a_d=0$ when $|d|>q$ and $a_{-d}=\overline{a_d}$. For each integer $n>0$, the normalized multiband kernel gives positive semidefinite Gram matrices at all real $n$-probe tuples if and only if $(a_{p_j-p_i})_{ij}$ is positive semidefinite for every increasing integer $n$-tuple starting at zero with successive gaps at most $q+1$. Real probes may coincide.
+:::
+
+::: {.proof}
+Continuity of $L^2$ translations gives continuity of the autocorrelation $C$. For every nonzero integer $m$ and every $s>L$, strict support width gives $C(ms)=0$. Letting $s$ decrease to $L$ gives $C(mL)=0$. Together with $C(0)=\lVert u\rVert_2^2$, this identifies each lattice Gram matrix with its coefficient section entry by entry. For the converse, the integer criterion is independent of the spacing. When it holds, every larger spacing $s>L$ gives a positive semidefinite Gram matrix at each fixed real tuple. Continuity of the entries and closedness of the positive semidefinite cone give the result at $L$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-appd-support-width-obstruction title="A two-probe obstruction above the spacing" lean="D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.bounded_pattern_test_fails_above_spacing"}
+For every $L>0$ and $w>L$, there exist a complex square-integrable generator of positive squared norm supported almost everywhere in $[0,w]$ and conjugate-symmetric radius-one coefficients with $a_0=1$. Every normalized two-site integer section of gap at most two is positive semidefinite. A real two-probe tuple has a normalized multiband Gram matrix that fails positive semidefiniteness.
+:::
+
+::: {.proof}
+Set $d=\min(L/2,(w-L)/2)$. Take the generator equal to $1$ on $(0,d]$, equal to $-1$ on $(L,L+d]$, and zero elsewhere. Then $C(0)=2d$, $C(\pm L)=-d$, and $C(\pm 2L)=0$. With $a_{-1}=a_0=a_1=1$, the integer gaps one and two give the all-ones matrix and the identity. The actual kernel is zero at zero and equals $1/2$ at $\pm L$. The probes $(0,L)$ give quadratic form $-1$ at $(1,-1)$. The full proof is checked by the Lean kernel.
+:::
+
+The obstruction gives sharpness for a guarantee uniform over generators subject to an interval-width bound.
+
+For general measurable supports, the reduction depends on how the support meets its period translates.
+
+::: {.theorem #thm-ou-appd-multiband-measurable-support title="Measurable supports for finite multiband probe reduction" lean="D5/S3/Analytic/MomentMinors/MultibandMeasurableSupport.uniform_bounded_patterns_iff_null_period_overlaps"}
+Fix $L>0$ and a Lebesgue-measurable set $S\subseteq\mathbb R$. The two positivity tests in [@thm-ou-appa-multiband-finite-positivity] are equivalent for every nonzero complex $L^2$ generator vanishing almost everywhere outside $S$, every probe count $n\ge1$, every band radius $q\ge0$, and every conjugate-symmetric coefficient sequence supported in $[-q,q]$, exactly when
+$$
+  \lambda\bigl(S\cap(S-jL)\bigr)=0
+  \qquad\text{for every nonzero }j\in\mathbb Z.
+$$
+Here $S-jL=\{x:x+jL\in S\}$ and $\lambda$ denotes Lebesgue measure. The real probes may repeat. The integer sections start at zero, are strictly increasing, and have consecutive gaps at most $q+1$.
+:::
+
+::: {.proof}
+The null overlaps give $H(jL)=0$ for $j\ne0$, so the lattice Gram matrices are the coefficient sections. For real probes $t_i$ and coefficients $v_i$, let $F(x)=\sum_i v_i u(x+t_i)$. For each $i$ and each pair of distinct lattice indices, the set where both sites contribute to $u(x+t_i)$ is null after translation. The union over pairs and probes is countable. Outside that union, the sequence $(F(x+jL))_{j\in\mathbb Z}$ has at most $n$ occupied sites. Its quadratic form uses the transpose of a coefficient section, and the bounded integer tests control that section after padding and shortening gaps. The real quadratic-form density is integrable by the $L^2$ pairing bound. Summing the integrals of its absolute value over the translated periods gives its finite $L^1$ norm, so the sum and integral may be interchanged. Integration over $(0,L]$ gives positivity of the real Gram matrix.
+
+For the converse translate the overlap if necessary so its shift is $h=jL$ with $j>0$. Choose a measurable piece $E$ of finite positive measure in an interval shorter than $h$, with $E$ and $E+h$ contained in $S$ up to null sets. For $u=\boldsymbol{1}_E-\boldsymbol{1}_{E+h}$, the normalized autocorrelation satisfies $H(0)=1$, $H(\pm h)=-1/2$, and $H(\pm2h)=0$. Put $q=j$ and take $a_0=a_q=a_{-q}=1$, with all other coefficients zero. Each increasing integer two-site section is the all-ones matrix at gap $q$ and the identity at the other gaps. At the real probes $(0,h)$, the diagonal is zero and both off-diagonal entries are $1/2$. The quadratic form at $(1,-1)$ equals $-1$.
+:::
+
+The support can be unbounded. For $L=1$, the union of the intervals $(2^{-(j+1)},2^{-j}]+j^2$ over integers $j\ge1$ has pairwise disjoint representatives in one period. The counterexample selects its generator and band radius from the overlap.
+
+The six- and seven-probe floors are negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class. [Determinantal existence criterion, Soshnikov, Theorem 3](https://doi.org/10.1070/RM2000v055n05ABEH000321)
+
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## Four clicks distinguish short-window models with identical pair statistics {#ou-homometric-four-click-window}

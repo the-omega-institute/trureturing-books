@@ -457,9 +457,9 @@ $$
 
 对任意 $T_0>4663/1000$，在三次试探中取 $(1-\varepsilon)T_0 Z_*$，仍给出与 $T_0$ 成正比的高度下界。因此任何有限三次系数都严格大于 $22.92852431031394$，即 $C_{\rm fix}(4663/1000)/(467/100)$ 的认证下端点。所构造的 $C_{\rm fix}$ 与这组固定标架、固定比例中有限三次系数的下确界相差不到 $0.035$。
 
-两族的区间覆盖、有理顶点及限制幅度的试探可从仓库根目录复算。无约束的最优三次系数、超三次八页弧的存在性和指数能否达到 $11/3$ 仍是开放问题。[精确区间与有理证书](../replay/two-page-quaternion-check.py)
+两族的区间覆盖、有理顶点及限制幅度的试探可从实验仓库根目录复算。无约束的最优三次系数、超三次八页弧的存在性和指数能否达到 $11/3$ 仍是开放问题。[精确区间与有理证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --cubic-coefficient
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --cubic-coefficient
 
 ## 七张临界页的余量阶能怎样分配？ {#sec-appe-round-k4-seven-critical-exclusion}
 

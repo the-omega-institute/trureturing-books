@@ -104,9 +104,25 @@ $$
 对单比特去相位取 $m=2,a=e_0,b=e_1$，对角纯态保持不动、副对角元乘以 $\lambda^n$，恰好满足以上条件。因此 $d=2$ 时 $N\le3$，任意初始环境密度都不能支持一直到第四步的精确共同前缀。这只是所述自主模型的必要界；四步窗口的三能级可达性另见 [@rem-four-step-qutrit]。该必要界本身不提供一般窗口的精确最小环境维数、一般可达性、近似误差界或任意谱矩数据的物理实现，也不把该条件结论当作普遍物理定律。未受干预的边缘信道恒等式同样不确定保留环境的完整联合态历史或带中间干预的过程张量。上述通用应用的形式化状态仍未核定，不能因其组成结果已有验证而将它称为 Lean 已验证。
 :::
 
+取上面的单比特模型，并令 $\lambda=0$。完全去相位 $\mathcal D_0$ 保留计算基上的对角元，把两个副对角元置零。对同一初始密度 $\sigma$ 和同一联合酉 $W$，每步的约化映射仍是 $\Psi_n$。
+
+::: {.theorem #thm-complete-dephasing-prefix title="完全去相位窗口的精确维数" lean="D5/S3/Quantum/Decoherence/CompleteDephasingPrefix.prefix_bound D5/S3/Quantum/Decoherence/CompleteDephasingPrefix.prefix_iff D5/S3/Quantum/Decoherence/CompleteDephasingPrefix.clock_step_periodic"}
+设环境维数 $d\ge1$，窗口长度 $N\ge0$。存在一个迹一半正定初态 $\sigma$ 和一个固定联合酉 $W$，使得对每个 $1\le n\le N$ 和每个单比特矩阵 $X$ 都有 $\Psi_n(X)=\mathcal D_0(X)$，当且仅当 $N+1\le d^2$。因此最小环境维数是 $\lceil\sqrt{N+1}\rceil$。
+
+给定 $d$，取 $\sigma=I_d/d$，令 $\zeta$ 为本原 $d^2$ 次单位根。用两个环境酉算子 $A e_j=\zeta^j e_j$ 和 $B e_j=e_{j+1\bmod d}$ 分别控制计算基的两个分支。由此得到的 $\Psi_n$ 在 $n$ 是 $d^2$ 的倍数时为恒等映射，其余时刻为 $\mathcal D_0$。三能级环境由此得到八步完全去相位，第九步恢复恒等映射。
+:::
+
+在完全去相位的窗口内，分支历史给出环境矩阵空间上的酉算子 $T(Y)=AYB^*$，其轨道满足 $\operatorname{Tr}(\sigma)=1$ 和 $\operatorname{Tr}(T^n\sigma)=0$（$1\le n\le N$）。若前 $N+1$ 个轨道向量线性相关，先用 $T^{-j}$ 把关系中首个非零系数所在的向量移回 $\sigma$，再取迹，就只剩这个非零系数。由此得到维数界。构造中的移位 $B^{-n}$ 在 $d\nmid n$ 时没有固定坐标。在 $n=dq$ 时，迹是公比为 $(\zeta^d)^q$ 的等比数列之和，故只有 $d^2\mid n$ 时才恢复相干。后文用 Fourier 基写出了同一个零参数构造。
+
+::: {.theorem #thm-complete-dephasing-revival title="饱和窗口之后的约化映射" lean="D5/S3/Quantum/Decoherence/CompleteDephasingPrefix.saturated_prefix_revival D5/S3/Quantum/Decoherence/CompleteDephasingPrefix.dimension_one_next_channel"}
+设 $d\ge2$。若固定的初态和联合酉实现了 $d^2-1$ 步完全去相位，那么这个联合酉在整个环境上由计算基的两个分支控制。在时刻 $d^2$，存在单比特对角酉矩阵 $D$，使得对每个 $X$ 都有 $\Psi_{d^2}(X)=DXD^*$。因此非对角元恢复初始模长，并获得一个相位。若 $d=1$，最长窗口为空，而且第一步的约化映射恰好可以是任意单比特酉共轭。
+:::
+
+饱和时，$\sigma,T(\sigma),\ldots,T^{d^2-1}(\sigma)$ 构成整个环境矩阵空间的基。这迫使两个物理分支的历史各自张成整个环境。在这组基中，$T^{d^2}(\sigma)$ 沿 $\sigma$ 的系数等于 $\det T$ 乘上一个符号，因此模长为一。迹读出的正是这个系数。
+
 ::: {.remark #rem-four-step-qutrit title="一个三能级环境的四步共同实现（书面推导）"}
 
-**普通书面推导，未在本书形式化。** 前面的必要界排除了四步窗口中的二级环境，却没有给出三级环境。这里把环境拆成一条静止的线与一个旋转的二维平面：静止线贡献常数，两套条件旋转在平面上的迹重叠贡献两个余弦。恰当选择它们的角度与权重，就能让同一个六阶酉矩阵的前四个非平凡幂产生所需的等比相干。这里的“平面”是复二维子空间，迹重叠是代数机制，不另引入一个随时间更新的随机环境。
+**普通书面推导，未在本书形式化。** [@rem-arbitrary-density-prefix] 的必要界排除了四步窗口中的二级环境。下面对所述范围内的每个实参数给出三级环境构造。这里把环境拆成一条静止的线与一个旋转的二维平面：静止线贡献常数，两套条件旋转在平面上的迹重叠贡献两个余弦。恰当选择它们的角度与权重，就能让同一个六阶酉矩阵的前四个非平凡幂产生所需的等比相干。这里的“平面”是复二维子空间，迹重叠是代数机制，不另引入一个随时间更新的随机环境。
 
 **对象与量词。** 固定任意实数 $-1<\lambda<1$，系统为 $S=\mathbb C^2$，环境为 $E=\mathbb C^3$。对任意复矩阵 $X=(x_{ij})\in M_2(\mathbb C)$，定义
 

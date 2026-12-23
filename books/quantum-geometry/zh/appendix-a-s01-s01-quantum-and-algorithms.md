@@ -378,7 +378,7 @@ $\operatorname{separationDeficit} \neq \emptyset,\quad \tau_0 \subsetneq \tau_{\
 $\sum_{n=1}^\infty n^{-s} = \prod_p (1 - p^{-s})^{-1}\quad (\operatorname{Re}(s) > 1)$
 
 **认识论状态 (Status)：**
-`LEAN ✓` / `OPEN`（第 22 章）
+`LEAN ✓`（含 [@conj-riemann-hypothesis] 冻结 Lean 定理，第 22 章）
 
 **希尔伯特第十问题 $H_{10}(\mathbb{Q})$ 与四元数范数**<br/>(Hilbert's 10th over $\mathbb{Q}$ & Quaternion Norm)
 

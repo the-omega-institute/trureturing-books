@@ -180,7 +180,7 @@ $$
  A=Q(0,0,559674646),\quad B=Q(140944875,0,1794074670),\quad
  C=Q(15384930454,0,-1143172749),
 $$
-and reverse by inversion. The three possible triangle cosines are $A^2\cdot B,AB\cdot C,BA\cdot C$. Their minimum $d_*$ is below one and exceeds the degree-eight Taylor upper bound $1-E^2/2+E^4/24-E^6/720+E^8/40320$ for $\cos E$. Hence $0<e<E$. The loop with product $U=CA^{-3}$ starts at vertex zero. Translate it by one vertex and go out and back along edge $01$ to obtain $AUA^{-1}$ at the same base vertex. The squared norm of the cross product of their imaginary parts exceeds $.00059925$, so the two loop products do not commute. [Rational certificate](../replay/cubic-path-quaternion-bound.py)
+and reverse by inversion. The three possible triangle cosines are $A^2\cdot B,AB\cdot C,BA\cdot C$. Their minimum $d_*$ is below one and exceeds the degree-eight Taylor upper bound $1-E^2/2+E^4/24-E^6/720+E^8/40320$ for $\cos E$. Hence $0<e<E$. The loop with product $U=CA^{-3}$ starts at vertex zero. Translate it by one vertex and go out and back along edge $01$ to obtain $AUA^{-1}$ at the same base vertex. The squared norm of the cross product of their imaginary parts exceeds $.00059925$, so the two loop products do not commute. [Rational certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/cubic-path-quaternion-bound.py)
 
 For any finitely supported quaternion sequence $f_i$, take $w=.02201776238$ and consider
 $$

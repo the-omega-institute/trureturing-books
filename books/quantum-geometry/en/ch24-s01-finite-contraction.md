@@ -36,3 +36,30 @@ Combining `hS` and `hU` shows $S(n+1) = U(S(n)) \subseteq S(n)$ for every $n \in
 ::: {.figure src="ch24-three-stops"}
 **They all stop, but not necessarily at the same place.** All three rows start from $S_0 = \{0, 1, 2\}$ and apply the update once per step to the right until two neighbours agree; the box where a row stops is outlined in cyan, and the small loop says one more step gives it again. Row one is the text's example, 'drop the largest element above $0$', stopping at $\{0\}$; row two, $U(A) = A$, stops at once at $\{0, 1, 2\}$; row three, $U(A) = \varnothing$, stops at the empty set. All three meet the hypotheses of [@thm-finite-contracting-updates-stabilize] and stop within $|S_0| = 3$ steps.
 :::
+
+## Fair schedules for several pruning rules {#sec-fair-pruning-schedules}
+
+A pruning process can alternate several rules. Each rule $U_r$ only deletes elements and preserves inclusion. Thus $U_r(A)\subseteq A$, and $A\subseteq D$ implies $U_r(A)\subseteq U_r(D)$. The state $A_n$ is the set after $n$ calls. A schedule is fair when every rule is called at arbitrarily late times.
+
+::: {.theorem #thm-fair-pruning-core title="Fair pruning reaches the greatest common fixed subset" lean="D5/S1/FixedPoints/FairPruningStabilization.fair_stabilizes_at_core"}
+Let the ambient set be finite. Every fair schedule for a nonempty finite indexed family of monotone deletion rules eventually stabilizes at the greatest common fixed subset $C$ of $A_0$. In particular,
+$$
+C=\bigcup\{F\subseteq A_0 : U_r(F)=F \text{ for every rule } r\}.
+$$
+:::
+
+::: {.proof #pf-fair-pruning-core}
+Every common fixed subset of $A_0$ survives each update by monotonicity. The decreasing sequence of sets has only finitely many strict decreases, so it has a constant tail. Fairness makes every rule act on the tail value and hence fix it. The tail value is therefore the greatest common fixed subset. It is nonempty exactly when $A_0$ contains a nonempty common fixed subset.
+:::
+
+::: {.theorem #thm-fair-pruning-sharp-time title="Sharp call counts for bounded-gap pruning" lean="D5/S1/FixedPoints/FairPruningStabilization.exact_stabilization_time"}
+Suppose each window of $B$ consecutive calls includes every one of the $m$ rule labels. Such a schedule exists exactly when $B\ge m$. Put $d=|A_0\setminus C|$. The sharp uniform maximum number of calls to first reach $C$ is $d$ when $m=1$ and $Bd$ when $2\le m\le B$.
+:::
+
+::: {.proof #pf-fair-pruning-sharp-time}
+A window of $B$ calls starting before first arrival must contain a strict deletion. If its state stayed constant, every rule would fix that state. There are only $d$ elements to remove, so $Bd$ calls suffice. With one rule, any unchanged call already certifies stability, and $d$ calls suffice.
+
+To attain the bound, order the disposable elements and let one rule delete the least one present. Retaining a disposable element requires a smaller one to be present, and that condition persists when the input grows. The rule is therefore monotone. For multiple labels, let the other rules act as identities. Repeat a period of $B$ calls containing every rule, with the deleting rule appearing only in the last position. Each length-$B$ window sees all labels, and the $d$-th deleting call lands at time $Bd$. A single label calls the deleting rule every time and attains $d$.
+:::
+
+Apt’s chaotic iteration theorem identifies the stable core in the reverse inclusion order. The bound above counts the calls between strict changes as well. Under fairness alone, even a single required deletion can follow an arbitrarily long initial run of identity calls. [Apt, *The Essence of Constraint Propagation*, Theorem 7 and Corollary 8](https://ir.cwi.nl/pub/17342/17342A.pdf)

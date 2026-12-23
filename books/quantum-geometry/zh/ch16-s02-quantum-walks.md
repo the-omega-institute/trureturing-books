@@ -44,20 +44,119 @@ $$
 
 
 ::: {.lemma #lemma-symmetric-coin-walk title="循环图 Hadamard 量子游走中对称硬币最大化多模几何纠缠引理" lean="D5/S3/Quantum/Walks/SymmetricCoinMaximalWalkEntanglement.result"}
-源码声明 `theorem result : claim` 中的命题 `claim` 完整展开如下：对任意自然数 $p \in \mathbb{N}$（满足 $1 \le p$，由此赋予 `NeZero p`）、任意步数 $n \in \mathbb{N}$ 以及任意硬币旋量 $c : \mathrm{Fin}\,2 \to \mathbb{C}$，若 $c$ 满足单位归一化条件 `UnitSpinor c`，则恒有
+对任意圈长 $p \ge 1$、任意步数 $n \in \mathbb{N}$ 以及任意单位硬币旋量 $c \in \mathbb{C}^2$（$|c_0|^2 + |c_1|^2 = 1$），圆偏振对称硬币 $c_* = (1/\sqrt{2},\, i/\sqrt{2})$ 恒最大化单激发多模几何纠缠：
 
 $$
-\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr).
+\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c_*)\bigr).
 $$
 :::
 
 ::: proof
-在源码模块 `SymmetricCoinMaximalWalkEntanglement` 中，首先由线性分解引理 `walk_linearity` 与实反射对称引理 `walk_reflection` 推出 `walk_pair_probabilities`：对任意位置 $x \in \mathrm{ZMod}\,p$ 与任意单位硬币 $c$，镜像配对模式 $(0, x)$ 与 $(1, -x)$ 的占据概率之和保持定值 $|\mathrm{walkState}(p, n, c)(0, x)|^2 + |\mathrm{walkState}(p, n, c)(1, -x)|^2 = a^2 + b^2$，而正交对称硬币 $\mathrm{cStar} = (1/\sqrt{2}, i/\sqrt{2})$ 使每一对镜像模式的概率恰好均分为 $(a^2 + b^2)/2$。随后源码通过固定和配对均衡引理 `pair_balancing` 与有限集归纳引理 `pair_average_le`（逐对作用于 $((0, x), (1, -x))$，利用在两项和固定时相等分配最大化乘积并最小化 $\mathrm{gMax}$），证明 $\mathrm{gMax}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr) \le \mathrm{gMax}\bigl(\mathrm{walkState}(p, n, c)\bigr)$，两边同被 $1$ 相减即得 $\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr)$。完整证明由 Lean 内核检查。
+由游走的线性性与实反射对称性，对每个位置 $x \in \mathbb{Z}_p$ 及任意单位硬币 $c$，镜像模式对 $(0, x)$ 与 $(1, -x)$ 的占据概率之和保持不变，而圆偏振硬币 $c_*$ 恰好将每对镜像模式的概率严格均分。对所有镜像对应用固定和均衡不等式，即知 $c_*$ 最小化最大乘积态重叠 $\mathrm{gMax}$，从而最大化 $1 - \mathrm{gMax}$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="walk-spreading" preset="coin" height="500"}
 **一半一半还不够，要那个 $i$。** 证明梗概里的那一对：每个位置 $x$ 一根柱，下段是模式 $(0, x)$ 的概率，上段是镜像模式 $(1, -x)$ 的概率，短横标出一半。换成同样一半一半的实硬币 $(1, 1)/\sqrt{2}$，走 $50$ 步：每一对的总高仍正好落在虚线上（虚线是硬币取 $c_*$ 时同一对的总高），两段却一高一低，品红是下段离一半的差，一对里两段最多差 $0.145$。硬币取 $c_*$ 时两段等高，品红消失。图里画的是概率，不是 [@lemma-symmetric-coin-walk] 所说的几何纠缠。
 :::
+
+**哪些硬币态也能取得相同的最大值？** 对位置 $x\in\mathbb Z/p\mathbb Z$，记 $a_x,b_x$ 为在指定步数 $n$ 下，以两个基硬币态 $(1,0)$、$(0,1)$ 出发时模式 $(0,x)$ 的实振幅。对单位硬币态 $c$，定义
+
+$$
+Z=|c_0|^2-|c_1|^2,\qquad X=2\operatorname{Re}(\overline{c_0}c_1),
+\qquad v_x=(a_x^2-b_x^2,2a_xb_x).
+$$
+
+记 $E(c)=\mathrm{geometricEntanglement}(\mathrm{walkState}(p,n,c))$ 与 $\lambda_c=\mathrm{walkState}(p,n,c)$。
+
+::: {.theorem #thm-walk-coin-entanglement-equality title="对称硬币界的精确等号条件" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_iff"}
+对任意 $p\ge1$、$n\in\mathbb N$ 与单位硬币态 $c$，
+
+$$
+\begin{aligned}
+E(c)=E(c_*)&\iff \forall x,\quad |\lambda_c(0,x)|^2=|\lambda_c(1,-x)|^2\\
+&\iff \forall x,\quad v_x\cdot(Z,X)=0 .
+\end{aligned}
+$$
+:::
+
+::: proof
+实际镜像对的概率和为 $a_x^2+b_x^2$，概率差为 $(a_x^2-b_x^2)Z+2a_xb_xX$。对于平衡的参考分布，将振幅相位吸收到局部乘积因子，并取实坐标非负的最优乘积态。若某个真空坐标为零，只有相应的模式能够贡献重叠。其镜像模式具有相同的振幅模长。在该镜像对取两个局部坐标均为 $1/\sqrt2$，其余模式取真空因子，就能达到至少原来的重叠值。因此存在所有真空坐标严格为正的最优乘积态。
+
+固定其余因子。两个活跃因子的双线性表达式对应矩阵 $\begin{pmatrix}r&b\\a&0\end{pmatrix}$，其中 $r$ 是非负的其余模式贡献，$a,b$ 是包含共同正因子的两个系数。最大奇异值的平方为
+
+$$
+\frac{r^2+a^2+b^2+\sqrt{(r^2+a^2+b^2)^2-4a^2b^2}}{2}.
+$$
+
+在 $a^2+b^2$ 固定时，减小 $a^2b^2$ 会使该值严格增加。因此只要一个镜像对从平衡变为不平衡，最大重叠平方就严格增加。其余镜像对应用非严格的成对比较即可。反过来，所有镜像对都平衡时，每个模式的概率与参考分布相同，由局部相位不变性得到等号。
+:::
+
+[秩二判据](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.response_rank_two_iff) 来自恒等式
+
+$$
+\det(v_x,v_y)=2(a_xb_y-b_xa_y)(a_xa_y+b_xb_y).
+$$
+
+因此只要两个实振幅行既不平行也不正交，就有独立的响应方程。范数守恒保证至少一个响应行非零。
+
+::: {.theorem #thm-walk-coin-maximizer-rank title="响应矩阵的秩决定最大值对应的射线" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_rank_one D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_iff_circular_of_rank_two"}
+若任意两个响应行的行列式均为零，则存在非零行 $v_x$，等号条件等价于单一方程 $v_x\cdot(Z,X)=0$。它与硬币 Bloch 球面的交集为一个大圆。若某两个响应行的行列式非零，则等号条件为 $c_1=ic_0$ 或 $c_1=-ic_0$。此时只有分别由 $(1,i)/\sqrt2$ 和 $(1,-i)/\sqrt2$ 表示的两条最大值射线。
+:::
+
+::: proof
+秩为一时，所有响应行都是某个非零行的倍数。秩为二时，两个独立齐次方程强制 $Z=X=0$。对归一化双分量旋量，这意味着两个分量模长相等且相对相位为 $\pm\pi/2$。两种选择都满足全部响应方程。
+:::
+
+::: {.theorem #thm-walk-coin-all-times title="对所有步数同时最优的硬币态" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.all_times_iff_circular"}
+对于每个 $p\ge1$ 与单位硬币态 $c$，在所有 $n\in\mathbb N$ 均有 $E(c)=E(c_*)$ 当且仅当 $c_1=\pm ic_0$。
+:::
+
+::: proof
+[前两步的精确条件](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_zero_one) 给出零步时 $Z=0$，一步时 $X=0$。两条件共同确定两条圆偏振射线。这两条射线的两个响应坐标均为零，因而在每个步数都取得最大值。
+:::
+
+秩为二也可在固定步数上实现。当 $p\ge5$ 时，位置 $-3,-1,1$ 的[三步精确振幅行](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.three_step_rows) 分别为 $(1,1),(2,0),(-1,1)$ 乘以 $1/(\sqrt2)^3$。前两个位置的响应行线性独立，因此三步时的[最优射线](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_three_iff_circular) 恰为两条圆偏振射线。对于其他有限环长度与步数，实际响应方程包含循环绕回产生的所有碰撞与相消。
+
+在 $\mathbb Z/p\mathbb Z$ 中记 $d=p/\gcd(p,2)$、$x_j=-n+2j$。走 $n>0$ 步后落在左移模式的路径若有 $j$ 次右移，就满足 $0\le j<n$，终点为 $x_j$。两个右移次数给出同一位置，当且仅当它们的差能被 $d$ 整除。记 $x_j$ 处的镜像概率差为 $\Delta_j=|\lambda_c(0,x_j)|^2-|\lambda_c(1,-x_j)|^2$。
+
+::: {.theorem #thm-hadamard-cycle-edge-recovery title="从两个镜像概率差恢复硬币坐标" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_before_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_at_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_before_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_at_collision"}
+若 $3\le n\le d$，前两个镜像概率差先给出 $X$，再给出 $Z$。
+
+$$
+X=2^{n-1}\Delta_0,\qquad
+Z=\frac{2^n\Delta_1-2(n-1)(n-3)X}{4(n-2)}.
+$$
+
+若 $n=d+1$ 且 $d\ge3$，令 $s=(-1)^{d-1}$。同样的两个差先给出 $Z$，再给出 $X$。
+
+$$
+Z=s\cdot 2^{n-2}\Delta_0,\qquad
+X=\frac{2^n\Delta_1-4(d-1)Z}{2d(d-2)}.
+$$
+
+在这两个范围内，单位硬币态恰在两个概率差都为零时达到最大几何纠缠。取到最大值的恰是两条圆偏振射线。
+:::
+
+::: {.proof #pf-hadamard-cycle-edge-recovery}
+若 $3\le n\le d$，落在 $x_0$ 左移模式的唯一一条路径全程向左。落在 $x_1$ 的路径恰有一次右移，可发生在前 $n-1$ 步中的任一步。对第二个初始硬币分量，只有第一步右移才会改变符号。因此两条实振幅行分别为 $2^{-n/2}(1,1)$ 和 $2^{-n/2}(n-1,n-3)$。代入 $v_x\cdot(Z,X)$ 就得到 $2^n\Delta_0=2X$ 和 $2^n\Delta_1=4(n-2)Z+2(n-1)(n-3)X$。
+
+当 $n=d+1$ 时，另一种右移次数也能到达 $x_0$。对应的唯一路径先连续右移 $d$ 次，再向左一步。连续右移贡献符号 $s$，第一步向右使第二个硬币分量的符号再反转一次。此时两条振幅行分别为 $2^{-n/2}(1+s,1-s)$ 和 $2^{-n/2}(d,d-2)$，于是 $2^n\Delta_0=4sZ$，$2^n\Delta_1=4(d-1)Z+2d(d-2)X$。两组公式的分母在各自范围内均非零。两个差同时为零等价于 $Z=X=0$，再由全体位置上的等号判据得出两条圆偏振最优射线。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-hadamard-four-cycle-rank-one title="四点环首次碰撞时的秩一响应" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result"}
+当 $p=4$、$n=3$ 时，镜像响应的秩为一。单位硬币态达到最大几何纠缠当且仅当 $Z=0$。因此存在两条圆偏振射线之外的最优射线。
+:::
+
+::: {.proof #pf-hadamard-four-cycle-rank-one}
+此时 $d=2$、$s=-1$。同样的路径求和给出两个可达左移模式位置的概率差 $\Delta_0=-Z/2$、$\Delta_1=Z/2$。其余位置的响应行均为零。因此所有镜像方程都归结为 $Z=0$。
+
+完整证明由 Lean 内核检查。
+:::
+
+单位实硬币态 $(1,1)/\sqrt2$ 的两个分量等模，所以 $Z=0$，且相对相位为零。它给出了圆偏振射线之外的一个最优例子。
+
 在理解 [@lemma-symmetric-coin-walk] 时，必须严格划清两条概念边界：
 
 1. **多模单激发 W 态几何纠缠 vs 硬币—位置二分约化熵**：定理中的 `geometricEntanglement` 是把全部 $2p$ 个（硬币 $\times$ 位置）模式视作单粒子占据模，计算单激发 W 态相对于 $2p$ 个模式逐模乘积态的几何纠缠 $1 - \mathrm{gMax}$，**绝不能将其篡改或简写为通常教材里的“硬币对位置求偏迹后的二分冯·诺依曼纠缠熵”**。
@@ -68,7 +167,7 @@ $$
 :::
 
 ::: {.remark #rem-qsvt-walks-literature title="完整 QSVT 可实现性与黏合树加速（文献结果，未在本书形式化）"}
-**文献结果，未在本书形式化。** 这里登记完整 QSVT 与图游走的文献结论。Theorem 3 在旋转约定下的充分性，以及同一补全的有符号圆分解，已在下文 [@thm-polynomial-phase-synthesis]、[@thm-signed-circle-phase-factorization] 中单独形式化；以下完整充要刻画、实部电路与查询语义仍按文献边界陈述；任意原始投影酉算子的复多项式提升另见 [@thm-projected-unitary-polynomial-lifting]、[@thm-native-phase-projected-lifting]。Haah 的完整 Laurent 环有序分解另见 [@thm-haah-laurent-factorization]。
+**文献结果，未在本书形式化。** 这里登记完整 QSVT 与图游走的文献结论。Theorem 3 在旋转约定下的充分性与同一补全的有符号圆分解、以及原始投影酉算子的复多项式提升，已在[附录 L](appendix-l.md) 的 [@thm-polynomial-phase-synthesis]、[@thm-signed-circle-phase-factorization]、[@thm-projected-unitary-polynomial-lifting] 与 [@thm-native-phase-projected-lifting] 中单独形式化；Haah 的完整 Laurent 环有序分解见下文 [@thm-haah-laurent-factorization]；以下完整充要刻画、实部电路与查询语义仍按文献边界陈述。
 
 1. **量子奇异值变换（QSVT）的复幺正补全与实目标多项式提取定理**（A. Gilyén, Y. Su, G. H. Low, and N. Wiebe, *Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics*, Proc. 51st ACM STOC, 193–204, 2019, [10.1145/3313276.3316366](https://doi.org/10.1145/3313276.3316366)，Theorem 3 与 Theorem 17 / Corollary 18）：设矩阵 $A$ 通过块编码（block encoding）嵌入幺正算子 $U$ 的投影块 $\tilde{\Pi} U \Pi = A$（$\norm{A}_{\mathrm{op}} \le 1$）。文献严格区分两层可实现性定理：
    - **直接二维复多项式量子信号处理（QSP，Theorem 3）**：复多项式对 $(P_{\mathrm{c}}, Q_{\mathrm{c}}) \in \mathbb{C}[x]^2$ 能直接作为单一交替相位序列算子 $U_{\Phi}(x)$ 的二维矩阵元实现，当且仅当 $\deg(P_{\mathrm{c}}) \le d$、$\deg(Q_{\mathrm{c}}) \le d - 1$，$P_{\mathrm{c}}$ 具有确定奇偶性 $d \bmod 2$，$Q_{\mathrm{c}}$ 具有相反奇偶性 $(d-1) \bmod 2$，且在一切 $x \in [-1, 1]$ 上满足复模方幺正归一恒等式 $|P_{\mathrm{c}}(x)|^2 + (1 - x^2)|Q_{\mathrm{c}}(x)|^2 = 1$。
@@ -101,30 +200,7 @@ $$
 :::
 
 ::: proof
-**为何能从末端剥去一个因子？** Haah 的 Definition 1 把系数取伴随定义为 $F^{\dagger}(t)=\sum_j C_j^{\dagger}t^j$；它不反转指数。因此在单位圆上应写 $F(\eta)^*=F^{\dagger}(\eta^{-1})$，一般不能写成 $F^{\dagger}(\eta)$。圆上无穷多个取值把幺正与行列式关系提升为 Laurent 恒等式：对每个矩阵元乘以足够高的 $t$ 次幂后，普通多项式在无穷多个点为零，故各系数为零。对于 $n>0$，比较极端系数得到
-
-$$
-\begin{aligned}
-\det C_n&=\det C_{-n}=0,\\
-C_{-n}^{\dagger}C_n&=0,\qquad C_nC_{-n}^{\dagger}=0.
-\end{aligned}
-$$
-
-非零的端点矩阵于是秩为一。文献利用这些关系选出唯一的末端投影 $P$，满足 $C_n(I-P)=0$ 与 $C_{-n}P=0$。在 $n>0$ 且 $C_n\ne0$ 的分支，投影到 $C_n$ 的行空间便给出
-
-$$
-P=P_n=\frac{C_n^{\dagger}C_n}{\Tr(C_n^{\dagger}C_n)}.
-$$
-
-分母在这个分支严格为正；常数情形不使用此式。若选用非零的负端点，文献的平行论证从 $C_{-n}$ 的行空间选出互补投影，同样满足两条消去条件；无需把原假设中的“或”改成额外的正端点假设。
-
-令 $G(t)=F(t)\bigl(t^{-1}P+t(I-P)\bigr)=F(t)E_P(t)^{-1}$。把支撑外的 $C_j$ 约定为零，乘法的系数更新是
-
-$$
-G_j=C_{j+1}P+C_{j-1}(I-P).
-$$
-
-两条消去条件使 $t^{n+1}$ 与 $t^{-n-1}$ 项消失，奇偶支撑再把次数上界降至 $n-1$；单位圆上的 $\mathrm{SU}(2)$ 性质仍保留。次数恰为 $n-1$：否则由 $F=GE_P$、$\deg F\le\deg G+1$ 会与 $F$ 的实际次数 $n$ 矛盾。这样可对 $G\in\mathcal{E}_{n-1}$ 归纳，再在右侧接回 $P_n=P$。任一长度恰为 $n$ 的分解，其末端投影都必须满足同样的端点消去条件，因而被非零端点唯一确定；逐步剥离便得到整个有序列表及剩余常矩阵的唯一性。完整证明由 Lean 内核检查。
+记系数伴随 $F^\dagger(t) = \sum_j C_j^\dagger t^j$，在单位圆上有 $F(\eta)^* = F^\dagger(\eta^{-1})$。圆上无穷多点的 $\mathrm{SU}(2)$ 关系提升为逐系数 Laurent 恒等式；对 $n > 0$ 比较两端极值项得 $\det C_n = \det C_{-n} = 0$ 且 $C_{-n}^\dagger C_n = C_n C_{-n}^\dagger = 0$，故非零端点矩阵秩为一。据此可唯一选出秩一正交投影 $P$ 满足 $C_n(I - P) = 0$ 与 $C_{-n}P = 0$（在 $C_n \neq 0$ 时 $P = C_n^\dagger C_n / \Tr(C_n^\dagger C_n)$；在 $C_{-n} \neq 0$ 时由其行空间给出互补投影）。令 $G(t) = F(t) E_P(t)^{-1}$，其系数更新为 $G_j = C_{j+1}P + C_{j-1}(I - P)$；两条消去条件删去 $t^{\pm(n+1)}$ 项并保持单位圆 $\mathrm{SU}(2)$ 性质，使 $G \in \mathcal{E}_{n-1}$ 实际次数恰为 $n - 1$。对 $n$ 归纳即得存在性；又因任何恰长 $n$ 分解的末端投影都必满足同一端点消去条件而被唯一锁定，逐层剥离立得全列表与 $E_0$ 的唯一性。完整证明由 Lean 内核检查。
 :::
 
 例如直接展开并用 $P(I-P)=0$ 得 $E_P(t)E_{I-P}(t)=I$：人为补长的列表不具有上述唯一性。

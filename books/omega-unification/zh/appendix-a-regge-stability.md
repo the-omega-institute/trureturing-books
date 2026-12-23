@@ -40,26 +40,9 @@ $$
 
 `ARGUED` 由附录 A，全协方差在零动量外连续，而 $s=\pi/4$ 的时间圆避开零动量。圆上双偶子空间在全海森矩阵作用下不变，故全谱协方差限制到该块后与上述降维协方差相同。这里的 $f=T_{e_1}f_1$ 是将固定版本中的探针 $f_1$ 平移 $e_1$ 所得。令 $P=(12)(34)$、$\Theta_1=-(13)(24)$、$\Theta_2=-(14)(23)$，则 $\Theta_2=P\Theta_1=\Theta_1P$。$P$ 固定圆上的动量和 $f$ 的投影符号，因此两个反射后的符号在圆上相同。`NUM` 下列重放对平移后的探针按 $dt/(2\pi)$ 归一化，在 $3200$ 个节点上用 Arb 计算，谱修正项的梯形求积误差小于 $0.000972$。对两个反射，$f$ 的时间平均配对均小于 $-0.100$，故 $J$ 的时间平均配对均小于 $-0.400$。`ARGUED` 严格负号在一个开横向邻域内保持，其中包括 $s=\pi/4$ 附近的一段区间。取在两个反射下均不变的空间滤波函数，再用足够大的半径作有限截断，得到一个有限支撑实守恒源，全部边端点都在 $1\le n\le3$，在两个反射下的配对均严格为负。[探针 $f_1$ 的定义](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py#L392) · [区间算法](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py) · [全晶格协方差](appendix-a-regge-stability.md#ou-regge-infinite-gaussian-reflection)
 
-在固定版本的区间脚本及其同目录依赖所在的目录运行以下代码。两个反射各自重算有理基项，谱修正项的条带半宽取 $1/250$。
+从实验仓的复算目录运行条带界程序。两个反射各自重算有理基项，谱修正项的条带半宽取 $1/250$。
 
-```python
-from runpy import run_path
-
-r = run_path("ch39-regge-plus-sector-infinite-volume-reflection.py")
-K, Gd, W, _, _ = r["PS"]["symbols"]()
-ex = r["Exact"](K, Gd, W)
-f = [((n + 1, m + 1), mask, r["Fr"](int(c.p), int(c.q)))
-     for (n, m), mask, c in r["PS"]["F1"]]
-s = r["fmpq"](1, 4)
-Y = r["acb"].exp_pi_i(r["acb"](s))
-wits = [ex.witness(f, r["theta"](f, pi)) for pi in r["SITE_REFL"]]
-base = [r["Trace"](ex, w, Y).integral("base") for w in wits]
-results, _, _ = r["spectral_block"](
-    ex, wits, s, r["arb"](r["fmpq"](1, 250)), 3200, [], None, None, base)
-for result in results:
-    assert result["err"] < r["arb"]("0.000972")
-    assert result["Einf"] < r["arb"]("-0.100")
-```
+[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/regge-reflection-strip-bounds.py)
 
 ## 有限体积读数与曲率辨号
 

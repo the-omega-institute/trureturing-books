@@ -138,6 +138,73 @@ In every row the three counts agree, and the closed colorings on three strands a
 **$\sigma_1$ and $\sigma_1^3$ count differently.** $\sigma_1$ on the left, $\sigma_1^3$ on the right, both starting from $(0, 1)$: the left one clashes when closed up (magenta), the right one matches (cyan). Colorings that come back: $3$ on the left, $9$ on the right; since $3 \ne 9$, by [@thm-quandle-coloring-markov-invariant] the two are not Markov equivalent.
 :::
 
+## What the two-strand coloring counts recover {#sec-affine-two-strand-coloring-spectrum}
+
+The three-color example measures one crossing rule at three powers. For a finite field $\mathbb F_q$ of characteristic $p$, take a finite-dimensional color space $V$ with an invertible linear map $t$. Set $x\star y=(1-t)x+t y$ and write $T=-t$. In coordinates $(y,d)=(y,x-y)$, the crossing $B(x,y)=(x\star y,x)$ sends $(y,d)$ to $(y+d,Td)$. After $k\ge1$ crossings the first coordinate has advanced by $S_k(T)d$, where $S_k(X)=1+X+\cdots+X^{k-1}$. If that advance vanishes then $T^kd=d$, by $(X-1)S_k(X)=X^k-1$. Thus $y$ is free and the difference ranges over one kernel.
+
+::: {.theorem #thm-affine-two-strand-kernel title="The geometric-sum kernel counts closed colorings" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_zpow"}
+For the closed-coloring count $C_k$ of an integer braid power $B^k$, the formula is $C_k=q^{\dim V+\dim\ker S_{|k|}(T)}$, with $S_0=0$.
+:::
+
+::: {.proof #pf-affine-two-strand-kernel}
+For positive powers the block coordinates above identify the fixed colors with $V\times\ker S_k(T)$. The inverse of a bijection has the same fixed points. At zero, every color pair is fixed. The full proof is checked by the Lean kernel.
+:::
+
+For each multiplicative order $m$ of a nonzero eigenvalue of $T$, sum $\min(e,b)$ over its Jordan blocks of sizes $e$ over a splitting field, counting all conjugate roots. Write this sum $N_m(b)$. A rational block for an irreducible $f$ of degree $d$ contributes $d\min(e,b)$ at the order of a root of $f$. When $k=p^a u$ with $p\nmid u$, the exponent of the count is
+
+$$
+\dim V+N_1(p^a-1)+\sum_{\substack{m\mid u\\m>1}}N_m(p^a).
+$$
+
+The characteristic raises each root multiplicity to $p^a$. The division by $X-1$ removes one at the root $1$. The count at $k=1$ gives the dimension. Reading $k=p^a$ gives the order-one part. For every other order coprime to $p$, subtract the entries for proper divisors in increasing order. This is divisor Möbius inversion.
+
+::: {.theorem #thm-affine-two-strand-reconstruction title="The sampled block sums determine the count sequence" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.exists_primary_decomposition D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_sampled D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.closed_count_eq_iff"}
+Over a fixed finite field, two transports give the same closed-coloring count at every positive braid power if and only if their dimensions and sampled block sums agree. The samples are $N_1(p^a-1)$ and $N_m(p^a)$ for $m>1$ coprime to $p$, for every natural $a$.
+:::
+
+::: {.proof #pf-affine-two-strand-reconstruction}
+On a cyclic primary block $f^e$, the kernel of the geometric sum has dimension $\deg(f)\min(e,v_f(S_k))$. The geometric polynomial gives the displayed multiplicities. Recover the block sums in the stated divisor order. Conversely, substitute the equal sums into the formula. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-affine-two-strand-first-collision title="First collisions at a fixed scalar eigenvalue" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.block_fixed_scalar_spectrum D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.missed_depth_collision D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.fixed_scalar_reconstruction"}
+Fix a nonzero scalar $\lambda$ and suppose it is the sole eigenvalue of $T$ over a splitting field. Let $b+1$ be the first positive depth absent from the samples for that eigenvalue. Below dimension $2(b+1)$, the counts determine the transport up to linear similarity. At that dimension the block sizes $(b+2,b)$ and $(b+1,b+1)$ have equal counts and give distinct similarity classes. A zero-size block is omitted.
+:::
+
+::: {.proof #pf-affine-two-strand-first-collision}
+Successive differences recover the numbers of blocks of size at least $j$ for $1\le j\le b$. Below the bound at most one block exceeds $b$, and its size follows from the total dimension. The two partitions at the boundary agree at every sampled depth and differ at $b+1$. The full proof is checked by the Lean kernel.
+:::
+
+For a hand calculation, take $T$ on $\mathbb F_3^2$ with sole eigenvalue $1$. Compare $I_2$ with one Jordan block of size two. At $a=0$ the sample depth $3^a-1$ is zero. At $a\ge1$ the depth is at least two, so both operators give the full two-dimensional kernel. Each sequence has 9 colorings when $3\nmid k$ and 81 when $3\mid k$. The two operators have different dimensions of the kernel of $T-I$, so they belong to distinct similarity classes. The closure sequence reads the sampled depths in the formula.
+
+## Closed colorings of the alternating three-strand braid {#sec-alternating-three-braid-colorings}
+
+Now alternate the first crossing with the inverse of the second. Let $A=\sigma_1\sigma_2^{-1}$, with the rightmost crossing acting first. Over a finite field $K$ of size $q$, choose a nonzero scalar $t$ and use $x\star y=x+t(y-x)$. For $n\ge 0$, let $C_n$ count the triples fixed by $A^n$. Put $\tau=1-t-t^{-1}$, $f(X)=X^2-\tau X+1$, and $S_n(X)=\sum_{j=0}^{n-1}X^j$, with $S_0=0$.
+
+::: {.theorem #thm-alternating-three-braid-count title="The geometric-sum kernel counts closed colorings on three strands" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_eq"}
+The number of closed colorings is $C_n=q^{1+\deg\gcd(f,S_n)}$, where the gcd is taken in $K[X]$.
+:::
+
+::: {.proof #pf-alternating-three-braid-count}
+One traversal sends $(x,y,z)$ to $(x+t(z-x),x,z+t^{-1}(y-z))$. Write $d=x-y$, $e=t(z-x)$ and $w=(d,e)$. In coordinates $(y,w)$ the action is $(y+d,Rw)$, with $R(d,e)=(e,-d+\tau e)$. After $n$ traversals the first coordinate has advanced by the first component of $S_n(R)w$. If the triple closes, $(R-I)S_n(R)w=(R^n-I)w=0$, so the two components of $S_n(R)w$ agree. Both then vanish. Conversely, $S_n(R)w=0$ gives closure, with $y$ free. The vectors $(0,1)$ and $R(0,1)$ form a basis, and $f(R)=0$. Thus $R$ acts as multiplication by $X$ on $K[X]/(f)$. With $g=\gcd(f,S_n)$, multiplication by $f/g$ identifies $K[X]/(g)$ with the kernel of $S_n(R)$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-alternating-three-braid-period title="Exact counts and the least positive period" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_period_iff D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_neg_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_separable"}
+Write $p$ for the characteristic of $K$. The positive count sequence is periodic, with the following values and least period.
+
+| Case | Count $C_n$ for $n>0$ | Least period |
+|---|---|---|
+| $f$ separable, $m$ the multiplicative order of either root in a splitting field | $q^3$ if $m\mid n$, $q$ otherwise | $m$ |
+| $\tau=-2$, $p$ odd | $q^3$ if $2p\mid n$, $q^2$ if $n$ is even and $p\nmid n$, $q$ if $n$ is odd | $2p$ |
+| $\tau=2$, $p$ odd | $q^3$ if $p\mid n$, $q$ otherwise | $p$ |
+| $\tau=0$, $p=2$ | $q^3$ if $4\mid n$, $q^2$ if $n\equiv 2\pmod 4$, $q$ if $n$ is odd | $4$ |
+:::
+
+::: {.proof #pf-alternating-three-braid-period}
+Since $X^n-1=(X-1)S_n(X)$, the exponent is also the degree of $\gcd((X-1)f,X^n-1)$. Write $n=p^a u$, $p\nmid u$. Each root of $X^u-1$ is simple and its multiplicity in $X^n-1$ is $p^a$. The two distinct roots of $f$ are reciprocal and enter this gcd together. At the repeated roots, $(X-1)f$ is $(X-1)(X+1)^2$ for the odd-characteristic case $\tau=-2$, and $(X-1)^3$ for $\tau=2$. Counting multiplicities gives the table. In each row the full count occurs exactly at positive multiples of the displayed period. Any positive shift preserving the sequence must take its first full count to another full count, so it is a multiple of that period. The Lean results check the count formulas and the equivalence between a shift preserving the sequence and divisibility by the order of the action.
+:::
+
+For example, take $t$ to be a root of $X^2+X+1$ in $\mathbb F_4$. Then $\tau=0$ and the first four counts are $4,16,4,64$. On the two difference coordinates $R^2=I$. After two traversals the common coordinate still advances by $d+e$, so closure imposes $d+e=0$ and leaves exactly two free field coordinates.
+
 ::: {.remark #rem-alexander-markov-literature title="Artin, Alexander, and Markov: From Algebraic Markov Classes to Link Invariants (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** The statement of [@thm-quandle-coloring-markov-invariant] contains no geometric object. Reading it as an invariant of links takes three classical theorems (braids and links below are smooth or piecewise linear):
 

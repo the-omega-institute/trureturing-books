@@ -138,6 +138,73 @@ $$
 **$\sigma_1$ 与 $\sigma_1^3$ 数出不同的数。** 左边 $\sigma_1$，右边 $\sigma_1^3$，颜色都从 $(0, 1)$ 出发：左边接回来对不上（品红），右边对得上（青色）。回得来的着色左边 $3$ 个，右边 $9$ 个；$3 \ne 9$，按 [@thm-quandle-coloring-markov-invariant] 两者不是 Markov 等价的。
 :::
 
+## 二股辫着色数能恢复什么 {#sec-affine-two-strand-coloring-spectrum}
+
+上面的三色例子取了同一条交叉规则的三个幂次。设 $\mathbb F_q$ 是特征为 $p$ 的有限域，颜色空间 $V$ 是其上的有限维向量空间，$t$ 是可逆线性算子。取 $x\star y=(1-t)x+t y$，记 $T=-t$。改用坐标 $(y,d)=(y,x-y)$，交叉 $B(x,y)=(x\star y,x)$ 把 $(y,d)$ 送到 $(y+d,Td)$。做 $k\ge1$ 次交叉后，第一坐标的位移是 $S_k(T)d$，其中 $S_k(X)=1+X+\cdots+X^{k-1}$。若位移为零，由 $(X-1)S_k(X)=X^k-1$ 可知 $T^kd=d$。因此 $y$ 可任取，差坐标遍历一个核。
+
+::: {.theorem #thm-affine-two-strand-kernel title="几何和的核给出闭合着色数" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_zpow"}
+若 $C_k$ 是整数幂 $B^k$ 的闭合着色数，则 $C_k=q^{\dim V+\dim\ker S_{|k|}(T)}$，其中 $S_0=0$。
+:::
+
+::: {.proof #pf-affine-two-strand-kernel}
+对正整数幂，上述坐标把不动着色空间等同于 $V\times\ker S_k(T)$。双射与其逆具有相同的不动点。零次幂固定所有颜色对。完整证明由 Lean 内核检查。
+:::
+
+把分裂域中非零特征值按乘法阶 $m$ 分组，对每组所有大小为 $e$ 的约当块求和 $\min(e,b)$，包括各个共轭根，记作 $N_m(b)$。等价地，不可约多项式 $f$ 的有理初等因子块按一个根的阶分组，贡献 $\deg(f)\min(e,b)$。写 $k=p^a u$，其中 $p\nmid u$。着色数作为 $q$ 的幂，其指数是
+
+$$
+\dim V+N_1(p^a-1)+\sum_{\substack{m\mid u\\m>1}}N_m(p^a).
+$$
+
+在特征 $p$ 下，每个根的重数变为原来的 $p^a$ 倍。除以 $X-1$ 将根 $1$ 的重数减一。$k=1$ 给出空间维数。$k=p^a$ 给出阶一的项。对其余与 $p$ 互素的阶，按从小到大的顺序减去真因子的贡献，即可用因子上的莫比乌斯反演逐项恢复。
+
+::: {.theorem #thm-affine-two-strand-reconstruction title="抽样块和决定着色数序列" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.exists_primary_decomposition D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_sampled D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.closed_count_eq_iff"}
+在同一个有限域上，两种算子在所有正整数辫幂下的闭合着色数相同，当且仅当其空间维数和抽样块和相同。抽样项为 $N_1(p^a-1)$，以及所有与 $p$ 互素的 $m>1$ 对应的 $N_m(p^a)$，其中 $a$ 遍历自然数。
+:::
+
+::: {.proof #pf-affine-two-strand-reconstruction}
+在循环初等因子块 $f^e$ 上，几何和的核维数是 $\deg(f)\min(e,v_f(S_k))$。几何和多项式给出上式的重数。按真因子从小到大的顺序恢复各项。反过来，把相等的抽样项代入公式即可。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-affine-two-strand-first-collision title="固定标量特征值时的首个碰撞" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.block_fixed_scalar_spectrum D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.missed_depth_collision D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.fixed_scalar_reconstruction"}
+固定非零标量 $\lambda$，设它是 $T$ 在分裂域上的唯一特征值。记 $b+1$ 为该特征值下第一个没有抽到的正深度。维数低于 $2(b+1)$ 时，着色数唯一确定算子的线性相似类。达到这个维数时，块大小 $(b+2,b)$ 与 $(b+1,b+1)$ 的着色数相同，两者属于不同的相似类。大小为零的块省去。
+:::
+
+::: {.proof #pf-affine-two-strand-first-collision}
+将相邻深度的截断和相减，得到各个 $1\le j\le b$ 对应的大小至少为 $j$ 的块数。维数低于界时，至多有一个块大于 $b$，总维数决定其大小。达到界时，两种块分解在每个抽样深度的和相同，在 $b+1$ 处不同。完整证明由 Lean 内核检查。
+:::
+
+手算一个例子。取 $V=\mathbb F_3^2$，比较单位算子 $I_2$ 和特征值为 $1$ 的二阶约当块。$a=0$ 时，抽样深度 $3^a-1$ 为零。$a\ge1$ 时，深度至少为二，两者的核都达到全空间。于是两条序列在 $3\nmid k$ 时都给出 9 种着色，在 $3\mid k$ 时都给出 81 种着色。两个算子的 $T-I$ 核维数不同，因此落在不同的相似类。闭合着色数读到的是公式中指定的抽样深度。
+
+## 三股交替辫的闭合着色 {#sec-alternating-three-braid-colorings}
+
+现在交替施加第一处交叉和第二处交叉的逆。记 $A=\sigma_1\sigma_2^{-1}$，先施加最右边的交叉。在有 $q$ 个元素的有限域 $K$ 中，取非零标量 $t$，定义 $x\star y=x+t(y-x)$。对 $n\ge 0$，记 $C_n$ 为 $A^n$ 固定的着色三元组的个数。令 $\tau=1-t-t^{-1}$、$f(X)=X^2-\tau X+1$，并记 $S_n(X)=\sum_{j=0}^{n-1}X^j$，其中 $S_0=0$。
+
+::: {.theorem #thm-alternating-three-braid-count title="几何和的核给出三股辫的闭合着色数" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_eq"}
+闭合着色数为 $C_n=q^{1+\deg\gcd(f,S_n)}$。最大公因式在 $K[X]$ 中取。
+:::
+
+::: {.proof #pf-alternating-three-braid-count}
+一次作用把 $(x,y,z)$ 送到 $(x+t(z-x),x,z+t^{-1}(y-z))$。令 $d=x-y$、$e=t(z-x)$、$w=(d,e)$。在坐标 $(y,w)$ 中，作用是 $(y+d,Rw)$，其中 $R(d,e)=(e,-d+\tau e)$。重复 $n$ 次后，第一个坐标的增量是 $S_n(R)w$ 的第一分量。着色若闭合，则 $(R-I)S_n(R)w=(R^n-I)w=0$，所以 $S_n(R)w$ 的两个分量相等，从而都为零。反过来，$S_n(R)w=0$ 保证闭合，此时 $y$ 自由选取。$(0,1)$ 与 $R(0,1)$ 构成一组基，且 $f(R)=0$。所以 $R$ 等价于在 $K[X]/(f)$ 上乘以 $X$。记 $g=\gcd(f,S_n)$，乘以 $f/g$ 给出 $K[X]/(g)$ 到 $S_n(R)$ 的核的同构。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-alternating-three-braid-period title="精确着色数与最小正周期" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_period_iff D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_neg_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_separable"}
+记 $p$ 为 $K$ 的特征。正轮数的着色数序列具有下表的取值与最小周期。
+
+| 情形 | $n>0$ 时的着色数 $C_n$ | 最小周期 |
+|---|---|---|
+| $f$ 可分，$m$ 为分裂域中任一根的乘法阶 | $m\mid n$ 时为 $q^3$，其余为 $q$ | $m$ |
+| $\tau=-2$，$p$ 为奇数 | $2p\mid n$ 时为 $q^3$，$n$ 偶且 $p\nmid n$ 时为 $q^2$，$n$ 奇时为 $q$ | $2p$ |
+| $\tau=2$，$p$ 为奇数 | $p\mid n$ 时为 $q^3$，其余为 $q$ | $p$ |
+| $\tau=0$，$p=2$ | $4\mid n$ 时为 $q^3$，$n\equiv2\pmod4$ 时为 $q^2$，$n$ 奇时为 $q$ | $4$ |
+:::
+
+::: {.proof #pf-alternating-three-braid-period}
+由 $X^n-1=(X-1)S_n(X)$，指数也等于 $\gcd((X-1)f,X^n-1)$ 的次数。写 $n=p^a u$，其中 $p\nmid u$。$X^u-1$ 的根都是单根，在 $X^n-1$ 中，每个根的重数是 $p^a$。若 $f$ 有两个不同根，它们互为倒数，同时进入这个最大公因式。若 $p$ 为奇数且 $\tau=-2$，则 $(X-1)f=(X-1)(X+1)^2$。若 $\tau=2$，则 $(X-1)f=(X-1)^3$。计算截断后的重数就得到表中的取值。每一行都恰好在所列周期的正整数倍处出现全着色数。任何保持序列的正平移都必须把第一次全着色送到另一次全着色，故平移量是所列周期的倍数。Lean 核查了着色数公式，以及平移保持着色数序列当且仅当平移量是作用的阶的倍数。
+:::
+
+例如，在 $\mathbb F_4$ 中取 $X^2+X+1$ 的一个根作 $t$。此时 $\tau=0$，前四个着色数是 $4,16,4,64$。两个差坐标上有 $R^2=I$。两次作用后，共同颜色坐标仍增加 $d+e$。闭合要求 $d+e=0$，因而恰好剩下两个可自由取值的域坐标。
+
 ::: {.remark #rem-alexander-markov-literature title="Artin、Alexander 与 Markov：从代数 Markov 类到链环不变量（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** [@thm-quandle-coloring-markov-invariant] 的陈述中没有任何几何对象。把它读成链环的不变量，需要三条经典定理（以下的编织与链环都指光滑或分段线性的）：
 

@@ -29,7 +29,7 @@ $$
 
 `ARGUED` Write $Pw=(w_9,w_8)^{\mathsf T}$. The response matrix above gives $Y(w)-Y(Pw)=(4/7)(w_8-w_9)(1,-1)^{\mathsf T}$. The centers are $(4/7)|w_8-w_9|$ apart in each coordinate, so the boxes are disjoint exactly when $2\eta<(4/7)|w_8-w_9|$. When the distance is positive and equals $2\eta$, they meet only at the midpoint of the centers. For error-free readings, $Y_L+Y_R=(6/7)(w_8+w_9)$ and $|Y_L-Y_R|=(4/7)|w_8-w_9|$. Once the window labels are dropped, the unordered readings and these two quantities determine each other.
 
-`ARGUED` Now use the actual zeta zeros under classical RH [@thm-ou-ch03-imported-rh]. The projection $\rho\mapsto\gamma$ can be inverted by $\rho=1/2+i\gamma$ and counts each occurrence with its analytic multiplicity. An even test folds together the conjugate halves, and $\zeta(1/2)\ne0$ excludes ordinate $0$. With the angular-frequency convention $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$, use
+`ARGUED` Now use the actual zeta zeros with their critical-line location from [@thm-ou-ch03-imported-rh]. The projection $\rho\mapsto\gamma$ can be inverted by $\rho=1/2+i\gamma$ and counts each occurrence with its analytic multiplicity. An even test folds together the conjugate halves, and $\zeta(1/2)\ne0$ excludes ordinate $0$. With the angular-frequency convention $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$, use
 
 $$
 \begin{aligned}
@@ -105,6 +105,51 @@ Split the background integral in $s=c+du$ at $u=-8,-7,-6,-1,0,1,6,7,8$. Subtract
 The biases reverse order by size between $H=512$ and $1024$.
 
 [Main result in Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
+
+::: {.proposition #prop-ou-poisson-tail-prime-cube title="Poisson tail Gram matrices and the six-prime cube" status="written-proof" proof="pf-ou-poisson-tail-prime-cube" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436040105" request="https://github.com/the-omega-institute/trureturing-requests/issues/1597"}
+Fix a width $a>0$. The full Poisson law assigns weight proportional to $(a^2+\gamma^2)^{-1}$ to the signed ordinates of the actual $\zeta$ zeros, counted with multiplicity. Condition this law on $|\gamma|>H$ and write $F_H(s)=\mathbb E[\cos(s\gamma)\mid |\gamma|>H]$. For any fixed grid of distinct real times $t_1,\ldots,t_d$, let $K_H(i,j)=F_H(t_i-t_j)$. Put $L_H=\log(H/(2\pi))+1$, $B_{ii}=0$, and $B_{ij}=b(t_i-t_j)$ for $i\ne j$, where $b(s)=\Lambda(e^{|s|})e^{-|s|/2}$ and $\Lambda$ vanishes outside the integer prime powers. Then in operator norm,
+
+$$
+K_H=I-\frac{B}{L_H}+O(H^{-1}) .
+$$
+
+On a fixed grid the error is uniform over every bounded range $0<a\le A$. The Gram matrix of the original full Poisson law on the same grid is strictly positive definite.
+
+Choose $(p_1,\ldots,p_6)=(2,3,5,7,11,13)$ and take as the $64$ time addresses the logarithms $t_S=\log\prod_{i\in S}p_i$ of the squarefree subset products, including $0$ for the empty subset. The nonzero entries of the limit $B=\lim_{H\to\infty}L_H(I-K_H)$ lie exactly on the $192$ undirected edges of the six-dimensional Boolean cube. Its Walsh eigenvalues are $\lambda_\epsilon=\sum_{i=1}^6\epsilon_i(\log p_i)/\sqrt{p_i}$ for $\epsilon\in\{-1,1\}^6$. Their minimum spacing $\Delta$ satisfies the strict bounds
+
+$$
+0.0064602246089990<\Delta<0.0064602246089991 .
+$$
+:::
+
+::: {.proof #pf-ou-poisson-tail-prime-cube}
+Use the classical RH input from this section to write the zeros as $\rho=1/2+i\gamma$. Pairing positive and negative ordinates doubles each cosine contribution, so the factor $2$ cancels in the normalized mean over the positive ordinates. [Classical Riemann hypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For a fixed nonzero lag $s$, the fixed-frequency Landau tail formula above gives the main density $-b(s)/(2\pi)$. At zero lag, the Riemann–von Mangoldt count gives the main density $\log(u/(2\pi))/(2\pi)$. Write $M_s$ for the cosine sum over the positive tail weighted by $w(u)=(a^2+u^2)^{-1}$, so $M_0$ is the unnormalized tail mass. Bound the two right-closed prefix remainders by $C_s\log(2u)$ and $C_0\log(2u)$ for all $u\ge H$. For $H\ge 2\pi$, partial summation gives an endpoint term and an integral term. Using $w(u)\le u^{-2}$ and $|w'(u)|\le 2u^{-3}$, their combined absolute value is at most $C_jD_H$ for $j=s,0$, where $D_H=(2\log(2H)+1/2)/H^2$.
+
+In the two main-density integrals replace $w(u)$ by $u^{-2}$, using $0\le u^{-2}-w(u)\le a^2u^{-4}$ to bound the error. With $h=L_H/(2\pi H)$, the difference of $M_s$ from $-b(s)/(2\pi H)$ is bounded by $E_s$, and the difference of $M_0$ from $h$ is bounded by $E_0$, where
+
+$$
+\begin{aligned}
+E_s &= C_sD_H+\frac{b(s)a^2}{6\pi H^3},\\
+E_0 &= C_0D_H+\frac{a^2}{2\pi H^3}
+       \left(\frac{\log(H/(2\pi))}{3}+\frac19\right).
+\end{aligned}
+$$
+
+If $E_0<h$, the quotient $F_H(s)=M_s/M_0$ gives
+
+$$
+\left|F_H(s)+\frac{b(s)}{L_H}\right|
+\le r_s:=\frac{E_s+(b(s)/L_H)E_0}{h-E_0}.
+$$
+
+For each fixed lag, $r_s=O(H^{-1})$, uniformly for $0<a\le A$ by bounding the errors with $A$. The diagonal is exactly $1$. The maximum absolute row sum of the symmetric remainder is at most $(d-1)\max_s r_s$, with the maximum over the grid's nonzero lags. This bounds the operator norm, and the single-point case follows directly. The full Gram is an average of outer products of phase vectors, so its quadratic form dominates the positive tail probability times the quadratic form of $K_H$. Since $K_H\to I$, the least eigenvalue of $K_H$ is at least $1/2$ for all sufficiently large $H$. This proves strict positive definiteness of the full Gram.
+
+By unique factorization the ratio of the larger address product to the smaller is an integer prime power exactly when the subsets differ by one prime $p_i$, in which case the ratio is $p_i$. Thus $B=\sum_{i=1}^6[(\log p_i)/\sqrt{p_i}]X_i$, where $X_i$ flips bit $i$. Each bit contributes $32$ undirected edges. The normalized Walsh vector $S\mapsto 2^{-3}\prod_{i\in S}\epsilon_i$ has eigenvalue $\epsilon_i$ under $X_i$. Distinct Walsh vectors are orthogonal by summing over a bit on which their signs differ. They form an orthonormal basis and give the stated limiting spectrum. To enclose each $\log p$, take $140$ terms of the inverse hyperbolic tangent series and bound its remainder by a geometric tail. Enclose $\sqrt p$ by integer square roots. The rational replay sorts the intervals of the signed sums, verifies that they are disjoint, and subtracts adjacent intervals to certify the strict enclosure for the minimum spacing. [Source proof, full remainder constants, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+
+At a height $H\ge2\pi$ where the prefix bounds hold and $E_0<h$, suppose $63 L_H\max_s r_s<\Delta/2$. Then Weyl's perturbation bound places each ordered eigenvalue of $L_H(I-K_H)$ within $63 L_H\max_s r_s$ of the corresponding eigenvalue of $B$, so the finite-height eigenvalue intervals are disjoint. The certified lower endpoint for $\Delta$ can serve in this sufficient condition.
+:::
 
 ## Four Gaussian readings at a fixed latitude {#ou-four-gaussian-latitude-inverse}
 
@@ -590,216 +635,11 @@ Its width is $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$. The replay uses 
 
 <a id="grouped-prime-power-tail-replay"></a>
 
-**Rational replay for the signed tail at a closed cutoff (`CERT`).** Run the following code with Python 3. It rebuilds the twelve groups of weights from the fixed primes, signs and coefficient equations and checks the outward rounding for both the signed tail and the closed-window sum.
+**Rational replay for the signed tail at a closed cutoff (`CERT`).** The Python 3 program rebuilds the twelve groups of weights from the fixed primes, signs and coefficient equations and checks the outward rounding for both the signed tail and the closed-window sum.
 
 The replay sums the four bounds across all twelve groups and checks that their sum is below $6\times10^{-61}$. It brackets $p^{-1/4}$ at scale $10^{58}$ by integer fourth powers and evaluates the integral for $D$ by rational interpolation on $1{,}200$ panels with $36$ symmetric nodes per panel. The near translation term includes the factor $96/15625$, and the group weights use outward rounding at scale $10^{72}$. For $F(x)=\phi(x)\sin(125x/2)/x$, the Cauchy radius $\min(1-x,48/125)$ gives $|F^{(36)}(x)|/36!<(375/2)144^{36}$. Indeed, the identity $\sin(125z/2)/z=\int_0^{125/2}\cos(tz)\,dt$ bounds the sine factor in the disk by $(125/2)e^{24}$. Put $d=1-x$. For $d\le48/125$, use the bump bound $e\,e^{-1/(4d)}$ and maximize $d^{-36}e^{-1/(4d)}$ at $1/(4d)=36$, giving $(144/e)^{36}$. For $d>48/125$, the Cauchy bound is at most $(125/2)e^{25}(125/48)^{36}$, also below $(375/2)144^{36}$. The formula for the sine factor extends to $x=0$, and flatness gives the bound at $x=1$. The product of the $36$ node factors on the normalized panel $[-1,1]$ has absolute value at most $1$ by pairing opposite nodes. The integrated interpolation error is therefore at most $(375/2)(144/2400)^{36}$. The program adds this error to the outward-rounded Taylor evaluations. It evaluates $e^{-z}$ with $z=x^2/(1-x^2)$ by reducing the argument by $256$ before squaring eight times. At $z\ge200$, it uses $0\le e^{-z}<10^{-70}$. The sine and cosine use argument reduction by $64$ followed by six double-angle steps. Their reduced arguments have absolute value below $1$, so the first omitted terms bound the alternating remainders. Machin's formula supplies the rational bounds on $\pi$. It then subtracts the tail interval from the full-spectrum interval using the same prime weights and the bounds on $P,I$ above. [Pinned test data](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/en/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
 
-```python
-"""Replay the grouped prime-power certificate at U = T/32 using Python 3."""
-
-from fractions import Fraction as F
-from math import factorial, isqrt
-
-PRIMES = (150001, 150011, 160001, 160009, 194483,
-          194507, 234259, 234271, 279847, 279857)
-SIGNS = (1, -1, -1, 1, 1, -1, -1, 1, 1, -1)
-X = 300000**12
-H = F(1, 4 * (X + 1))
-U = 250 * (X + 1)
-SCALE = 10**70
-
-
-def bracket(value):
-    lower = value.numerator // value.denominator
-    upper = -(-value.numerator // value.denominator)
-    return lower, upper
-
-
-def coefficients():
-    def weight(k, j):
-        return sum(F(m, k**m - 1) for m in (8 + j, 12 + j))
-
-    original = [[weight(k, j) for j in range(5)] for k in range(20, 24)]
-    rows = [row[:4] + [-row[4]] for row in original]
-    for j in range(4):
-        pivot = next(i for i in range(j, 4) if rows[i][j])
-        rows[j], rows[pivot] = rows[pivot], rows[j]
-        rows[j] = [entry / rows[j][j] for entry in rows[j]]
-        for i, row in enumerate(rows):
-            if i != j:
-                rows[i] = [entry - row[j] * value
-                           for entry, value in zip(row, rows[j])]
-    result = [row[-1] for row in rows] + [F(1)]
-    assert all(sum(a * b for a, b in zip(row, result)) == 0 for row in original)
-    return result
-
-
-def prime_groups():
-    weights = coefficients()
-    root_scale, output_scale = 10**58, 10**72
-    lo, hi, absolute, pole = ([0] * 12 for _ in range(4))
-    for p, sign in zip(PRIMES, SIGNS):
-        s = isqrt(p)
-        assert p > 1 and all(p % d for d in range(2, s + 1))
-        radicand = p * root_scale**4
-        root = isqrt(isqrt(radicand))
-        assert root**4 <= radicand < (root + 1)**4
-        x_lo, x_hi = F(root_scale, root + 1), F(root_scale, root)
-        for i in range(12):
-            r = i + 1
-            terms = [sorted((c * x_lo**(r * m), c * x_hi**(r * m)))
-                     for j, c in enumerate(weights) for m in (8 + j, 12 + j)]
-            lower, upper = map(sum, zip(*terms))
-            assert 0 < lower <= upper
-            p_lo, p_hi = sorted((sign * lower / r, sign * upper / r))
-            lo_i, _ = bracket(output_scale * p_lo)
-            _, hi_i = bracket(output_scale * p_hi)
-            lo[i] += lo_i
-            hi[i] += hi_i
-            absolute[i] += bracket(output_scale * upper * (s + 1)**r / (22 * r))[1]
-            pole[i] += bracket(output_scale * upper * p**r / (22 * r))[1]
-    return tuple([F(entry, output_scale) for entry in row]
-                 for row in (lo, hi, absolute, pole))
-
-
-def add(x, y):
-    return x[0] + y[0], x[1] + y[1]
-
-
-def negate(x):
-    return -x[1], -x[0]
-
-
-def multiply(x, y):
-    products = [a * b for a in x for b in y]
-    return min(products) // SCALE, -(-max(products) // SCALE)
-
-
-def scale(x, factor):
-    a, b = sorted(factor * entry for entry in x)
-    return bracket(a)[0], bracket(b)[1]
-
-
-def fixed(value):
-    return bracket(SCALE * value)
-
-
-def series(x, start, terms, stride):
-    # Evaluate the alternating Taylor series on the input interval.
-    term = (SCALE, SCALE) if start == 0 else x
-    total = term
-    power = x if stride == 1 else multiply(x, x)
-    for degree in range(start + stride, start + stride * terms, stride):
-        divisor = degree if stride == 1 else degree * (degree - 1)
-        term = scale(multiply(power, term), F(-1, divisor))
-        total = add(total, term)
-    # The first omitted term has magnitude below one fixed-point unit.
-    return total[0] - 1, total[1] + 1
-
-
-def integrand(x):
-    z = x*x / (1 - x*x)
-    if z >= 200:
-        return scale((-1, 1), 1 / x)
-    exponential = series(fixed(z / 256), 0, 65, 1)
-    for _ in range(8):
-        exponential = multiply(exponential, exponential)
-    angle = fixed(F(125, 128) * x)
-    sine = series(angle, 1, 33, 2)
-    cosine = series(angle, 0, 33, 2)
-    for _ in range(6):
-        sine, cosine = (scale(multiply(sine, cosine), 2),
-                        add(multiply(cosine, cosine), negate(multiply(sine, sine))))
-    return scale(multiply(exponential, sine), 1 / x)
-
-
-def quadrature():
-    order, panels = 36, 1200
-    nodes = [F(2*j + 1 - order, order) for j in range(order)]
-    weights = []
-    for node in nodes:
-        # Integrate the Lagrange basis polynomial exactly.
-        basis = [F(1)]
-        for other in nodes:
-            if node != other:
-                basis = [-other * a + b
-                         for a, b in zip(basis + [F(0)], [F(0)] + basis)]
-        integral = sum(2 * basis[i] / (i + 1) for i in range(0, order, 2))
-        denominator = sum(a * node**i for i, a in enumerate(basis))
-        weights.append(integral / denominator)
-    for i in range(order):
-        moment = F(2, i + 1) if i % 2 == 0 else F(0)
-        assert sum(w * x**i for w, x in zip(weights, nodes)) == moment
-    result = (0, 0)
-    for i in range(panels):
-        for node, weight in zip(nodes, weights):
-            x = (2*i + 1 + node) / (2 * panels)
-            result = add(result, scale(integrand(x), weight / (2 * panels)))
-    remainder = F(375, 2) * F(144, 2 * panels)**order
-    return F(result[0], SCALE) - remainder, F(result[1], SCALE) + remainder
-
-
-def pi_interval():
-    def arctangent(k):
-        terms = 64
-        lower = sum(F((-1)**j, (2*j + 1) * k**(2*j + 1)) for j in range(terms))
-        return lower, lower + F(1, (2*terms + 1) * k**(2*terms + 1))
-
-    a, b = arctangent(5), arctangent(239)
-    return 16*a[0] - 4*b[1], 16*a[1] - 4*b[0]
-
-
-def main():
-    e_lo = F(1359, 500)
-    assert e_lo < sum(F(1, factorial(k)) for k in range(7))
-    assert sum(F(1, factorial(k)) for k in range(5)) + F(1, 100) < F(11, 4)
-    assert F(11, 4)**11 < min(PRIMES)
-    assert 2*U < e_lo**161 and e_lo**200 > SCALE and H*U == F(125, 2)
-    assert all(factorial(n) > SCALE for n in (65, 66, 67))
-
-    p_lo, p_hi, absolute, pole = prime_groups()
-    # Translation on the near and far regions, prime coefficient, continuous terms.
-    errors = [F(0)] * 4
-    for r, (lower, upper, mass) in enumerate(zip(p_lo, p_hi, absolute), 1):
-        largest = max(PRIMES)**r
-        band = F(1, 2 * (largest + 1))
-        assert H + band < F(1, largest + 1)
-        assert band*U > 1 and U - 4 >= 16 and 3*U + 12 < 4*U
-        errors[0] += F(96, 15625) * 4 * H * mass * 1100 * (6 / band + 2)
-        errors[1] += F(64, 3) * 10**6 * mass / (band*U/2)**3
-        errors[2] += 4 * H * max(abs(lower), abs(upper)) / band
-        errors[3] += 4 * (isqrt(largest + 1) + 1) * 4 * H * mass * 109
-    limits = (F(5733, 10**64), F(7158, 10**67), F(4343, 10**68), F(2690, 10**80))
-    assert all(error < limit for error, limit in zip(errors, limits))
-    assert sum(errors) < F(6, 10**61)
-
-    q_lo, q_hi = quadrature()
-    pi_lo, pi_hi = pi_interval()
-    assert q_lo > 0 and pi_lo > 3
-    factor_lo, factor_hi = 1 - 2*q_hi/pi_lo, 1 - 2*q_lo/pi_hi
-    assert factor_hi < 0 and sum(p_lo) > 0
-    lower = -factor_hi * sum(p_lo) - sum(errors)
-    upper = -factor_lo * sum(p_hi) + sum(errors)
-    refined_lo = F(2731879038729397618745629725385244796, 10**66)
-    refined_hi = F(2731879038729397618745629725385253362, 10**66)
-    assert refined_hi - refined_lo == F(8566, 10**66)
-    assert refined_lo < lower <= upper < refined_hi
-    tail_lo = F(2731879038729397618745629725382, 10**60)
-    tail_hi = F(2731879038729397618745629725389, 10**60)
-    assert tail_lo < lower <= upper < tail_hi
-    continuous = 16 * H * sum(pole) + 8 * H * sum(absolute)
-    closed_lo = -sum(p_hi) - continuous - tail_hi
-    closed_hi = -sum(p_lo) + continuous - tail_lo
-    assert F(-9070752, 10**31) < closed_lo <= closed_hi < F(-9070751, 10**31)
-    print("Tail endpoints at scale 10^66:", bracket(lower * 10**66)[0],
-          bracket(upper * 10**66)[1])
-    print("Closed-window endpoints at scale 10^37:", bracket(closed_lo * 10**37)[0],
-          bracket(closed_hi * 10**37)[1])
-
-
-if __name__ == "__main__":
-    main()
-```
+[Replay source](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/grouped-prime-power-tail.py)
 
 <a id="ou-waist-tent-delay-contact-calculation"></a>
 
@@ -991,3 +831,159 @@ For this bound use the sixth-order remainder $|x|^6/720$ for each cosine and $\c
 Set $\theta=2\gamma\log m$ for a fixed integer $m\ge2$, counting $0<\gamma\le X$ with analytic multiplicity. With the [book's verified classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis), the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^8$ gives $-\Lambda(m)/(2\pi m^4)$ as the limit of the sum of $\cos4\theta$ divided by $X$. The additional height-normalized error of the four-route difference is at most $2N(X)B^2/(15X)$, which tends to zero for $B=1/\log X$. With absolute error at most $\eta$ per coherent reading, the height-normalized measurement error is at most $192\eta N(X)/(XB^4)$. For $B=1/\log X$, the sufficient condition $\eta=o((\log X)^{-5})$ makes this error vanish.
 
 `CERT` At $B=1/4$ and height 284, 128-bit ball arithmetic on the first 128 positive ordinates gives the summed scaled differences divided by 284 as $-0.02942,-0.05601,-0.00105$ for $m=2,4,6$ respectively, rounded to five decimal places. The same endpoint budget thus permits different leading angular harmonics according to the symmetry of the four-route preparation.
+
+## Can six prime references detect a shared clock? {#ou-shared-prime-clock-experiment}
+
+Fix $a>0$. Weight the signed ordinates $|\gamma|>H$ of the actual $\zeta$ zeros by $(a^2+\gamma^2)^{-1}$, counting analytic multiplicity, and normalize to obtain the Poisson high-tail law. For $p_j=2,3,5,7,11,13$, prepare bit $j$ in $(\lvert0\rangle+e^{i\Gamma_j\log p_j}\lvert1\rangle)/\sqrt2$. The shared-clock preparation uses one draw $\Gamma_j=\Gamma$ for all six bits, while the independent preparation redraws from the same law for each bit. The two preparations have equal priors. Each conditional state is a six-qubit product, so both averaged states are fully separable. Sharing refers to the random ordinate driving the reference phases.
+
+::: {.proposition #prop-ou-shared-prime-clock-readout title="Local and collective discrimination of six-prime clocks" status="written-proof" proof="pf-ou-shared-prime-clock-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436162030" request="https://github.com/the-omega-institute/trureturing-requests/issues/1603"}
+Use the preparations above and the book's classical Riemann hypothesis input [@thm-ou-ch03-imported-rh]. Set $L=\log(H/(2\pi))+1$ and $b_j=(\log p_j)/\sqrt{p_j}$. Measure Pauli $X$ on each bit. For any set $S$ of $k=2,\ldots,6$ distinct reference bits, the joint cumulant under the shared preparation is
+
+$$
+-\frac{(k-1)!}{L^k}\prod_{j\in S}b_j+O(H^{-1}),
+$$
+
+so it is strictly negative for sufficiently large $H$. Under independent redraws the joint cumulants vanish exactly. As $H\to\infty$, the optimal collective success probability $P_{\rm joint}$ and the success probability $P_X$ of local $X$ measurements with the optimal classical decision both have the expansion
+
+$$
+\frac12+\frac{C_2}{L^2}+\frac{C_4}{L^4}+\frac{C_6}{L^6}+O(H^{-1}).
+$$
+
+For $x\in\{-1,1\}^6$, write $e_k(x)=\sum_{|S|=k}\prod_{j\in S}b_jx_j$. For $k=2,4,6$, $C_k=256^{-1}\sum_x\operatorname{sign}(e_2(x))e_k(x)$. The three coefficients lie in the respective rational open intervals
+
+$$
+\begin{aligned}
+&(0.3166583167852744,\,0.3166583167852745),\\
+&(-0.0529809744523630,\,-0.0529809744523629),\\
+&(-0.0052902754098362,\,-0.0052902754098361).
+\end{aligned}
+$$
+
+The difference satisfies $0\le P_{\rm joint}-P_X=O(L^2/H^2)$.
+:::
+
+::: {.proof #pf-ou-shared-prime-clock-readout}
+Write $F_H(s)=\mathbb E\cos(s\Gamma)$ for the tail mean. With the classical RH input, use the fixed-frequency Landau tail estimate on this page at power $m=2$. Replacing $\gamma^{-2}$ by $(a^2+\gamma^2)^{-1}$ costs $O_a(H^{-3}\log H)$ in the positive tail, by the pointwise bound $a^2\gamma^{-4}$ and the zero count. Partial summation of the positive zero count with main density $\log(u/(2\pi))/(2\pi)$ gives tail mass $L/(2\pi H)+O_a(H^{-2}\log H)$. The factor $2$ from the two signs cancels upon normalization. Thus at fixed $s\ne0$ we have $F_H(s)=-\Lambda(e^{|s|})e^{-|s|/2}/L+O_{s,a}(H^{-1})$, where $\Lambda$ vanishes outside integer prime powers. [Fixed-frequency Landau tail estimate](#ou-app-prime-pair-signed-tail) · [High-tail calculation and error terms](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+
+Given the ordinates, the $X$ outcomes are independent with means $\cos(\Gamma_j\log p_j)$. Each marginal mean is $m_j=F_H(\log p_j)=-b_j/L+O(H^{-1})$. For a shared draw, a product of cosines at two or more distinct primes expands into cosines at frequencies $s=\sum_{j\in S}\pm\log p_j$. By unique factorization, $e^{|s|}$ is neither one nor an integer prime power, so each shared product moment of this kind is $O(H^{-1})$. In the partition formula for the joint cumulant, only the partition into singletons can contribute above that error scale. Its coefficient $(-1)^{k-1}(k-1)!$ times $\prod_{j\in S}m_j$ gives the negative leading term. Independent outcomes have zero mixed cumulants.
+
+In the computational basis, let $T$ mark the bits set to $1$, at address $t_T=\log\prod_{j\in T}p_j$. The $(T,U)$ entry of the shared state $\rho$ is $F_H(t_T-t_U)/64$. Only addresses differing in a single bit $j$ contribute an off-diagonal leading term $-b_j/L$ to $64\rho$. With $X_j$ the bit flip on coordinate $j$, this gives $\rho=(I-\sum_j b_jX_j/L)/64+O(H^{-1})$. Symmetry of the signed tail gives zero sine means, so the independent state is $\sigma=2^{-6}\bigotimes_j(I+m_jX)$.
+
+Write $\delta=\rho-\sigma=D+E$ with $D=\operatorname{diag}_X\delta$ and $E$ the off-diagonal part in the product $X$ basis. This is the Walsh basis on the address cube, indexed by the sign record $x$. Expanding the product for $\sigma$ gives $\|E\|=O(H^{-1})$ in fixed dimension and
+
+$$
+D_{xx}=-\frac1{64}\sum_{k=2}^6(-1)^k e_k(x)L^{-k}+O(H^{-1}).
+$$
+
+For equal priors, the optimal classical decision chooses the preparation more likely to produce $x$. This gives $P_X=1/2+\|D\|_1/4$, where $\|\cdot\|_1$ is the trace norm. A binary collective measurement uses an effect $0\le M\le I$ to decide for the shared preparation and succeeds with probability $1/2+\operatorname{Tr}(M\delta)/2$. The positive spectral projector of $\delta$ maximizes this expression, giving $P_{\rm joint}=1/2+\|\delta\|_1/4$.
+
+The rational replay encloses the $b_j$ and enumerates all $64$ sign records, certifying $\min_x|e_2(x)|>0.0674954$ and the coefficient intervals above. For sufficiently large $H$, the sign of $D_{xx}$ is therefore $-\operatorname{sign}(e_2(x))$ and $|D|\succeq cL^{-2}I$ for some $c>0$. Pairing $x$ with $-x$ after taking absolute values cancels the odd powers and leaves $C_2,C_4,C_6$. [Source proof and full rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436162030)
+
+For Hermitian $A$ and positive definite $Y$, apply Hilbert–Schmidt Cauchy–Schwarz to $Y^{1/2}$ and $Y^{-1/2}|A|$, then use $2uv\le u^2+v^2$ to get $2\operatorname{Tr}|A|\le\operatorname{Tr}Y+\operatorname{Tr}(A^2Y^{-1})$. Set $A=D+E$ and $Y=|D|$. The terms linear in $E$ vanish in the trace because $E$ has zero diagonal. Hence
+
+$$
+0\le\|D+E\|_1-\|D\|_1
+\le\tfrac12\operatorname{Tr}(E^2|D|^{-1})=O(L^2/H^2).
+$$
+
+This gives the same expansion in logarithmic powers for both measurements and allows a finite-height advantage for the collective measurement.
+:::
+
+## Uniform error for a moving three-phase prime window {#ou-three-phase-prime-window-error}
+
+`ARGUED` Let $a_j=m_j\omega+n_j\nu>0$ for $1\le j\le3$, where $m_j,n_j\in\mathbb Z$ and $\omega>0$. Suppose $\alpha=\nu/\omega$ satisfies $\|k\alpha\|\ge\kappa |k|^{-\sigma}$ for all $k\ne0$, with $\kappa>0$ and $1\le\sigma<2$. Here $\|\cdot\|$ is distance to the nearest integer. For real offsets $\phi=(\phi_1,\phi_2,\phi_3)$ and any map $H:\{\pm1\}^3\to[-1,1]$, put
+
+$$
+f_\phi(t)=H\bigl((s(a_jt+\phi_j))_{j=1}^3\bigr),
+\qquad
+C_\phi=\int_{\mathbb T^2}H\bigl((s(m_jx+n_jy+\phi_j))_{j=1}^3\bigr)\,\frac{dx\,dy}{(2\pi)^2}.
+$$
+
+Use $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and $s(u)=\operatorname{sgn}(\cos u)$ with a fixed sign at zeros. Write $S_f(B,T)=\sum_{B<\log p\le B+T}(\log p)f_\phi(\log p)/p$ and let $W(B,T)$ be the same sum with $f_\phi=1$. The window has left endpoint $B\ge0$ and length $T>0$. There exist constants $K,A>0$ that depend only on the frequency representation and the Diophantine parameters, such that for all offsets, maps $H$ and windows,
+
+$$
+\begin{aligned}
+|S_f(B,T)-C_\phi W(B,T)|&\le K+A(1+B)^2e^{-B/2},\\
+|W(B,T)-T|&\le A(1+B)^2e^{-B/2}.
+\end{aligned}
+$$
+
+Hence for $W(B,T)>0$ the normalized mean differs from $C_\phi$ by at most the first bound divided by $W(B,T)$. In particular the error is $O(T^{-1})$ as $T$ grows uniformly in $B$ and $\phi$. The term involving $B$ comes from the prime weights.
+
+Taking the supremum over $|H|\le1$ and dividing by two bounds the total variation distance between the full three-sign prime law and the torus law by $(K+A(1+B)^2e^{-B/2})/(2W(B,T))$.
+
+**Continuous windows.** Put $L=2\pi/\omega$. The shift by $B$ adds $a_jB$ to the offsets and leaves $C_\phi$ unchanged by torus translation. Thus we may take the left endpoint as zero for the continuous integral. Write
+
+$$
+F(v)=\int_0^L H\bigl((s(a_ju+\phi_j+n_jv))_{j=1}^3\bigr)\,du.
+$$
+
+A complete block of length $L$ with index $r$ contributes $F(2\pi r\alpha)$. On $[0,L]\times[0,2\pi]$ every sign boundary has form $u=(\pi/2+\ell\pi-\phi_j-n_jv)/a_j$ for an integer $\ell$. The number of lines meeting the rectangle is bounded in terms of the frequency data uniformly in $\phi$. Add $u=0,L$. Between successive intersections in $v$, the order and the sign labels of consecutive intervals in $u$ are fixed, so $F$ is affine there. Identically coincident lines can be treated as one boundary. For each $v$ only finitely many $u$ are cosine zeros, so dominated convergence gives continuity at intersections and at the periodic join. The slopes and number of pieces are uniformly bounded. Consequently $F'$ has uniformly bounded variation, and integration by parts on the pieces gives $|\widehat F(k)|\le M/k^2$ for $k\ne0$, with a uniform $M$. In the mean of $F$ change variables to $x=\omega u$, $y=\nu u+v$ modulo $2\pi$. The inner $v$ integral covers a whole circle, so $\widehat F(0)=LC_\phi$.
+
+For $N\le k<2N$, their points $k\alpha\bmod1$ and zero have pairwise circular separation at least $\kappa/(2N)^\sigma$. If their distances from zero are sorted as $d_1\le\cdots\le d_N$, at most two points of each successive separation length fit on the two sides of zero, so $d_j\ge\kappa j/(2(2N)^\sigma)$. It follows that $\sum_{N\le k<2N}\|k\alpha\|^{-1}=O_{\kappa,\sigma}(N^\sigma\log(2N))$. Since $|1-e^{2\pi ik\alpha}|\ge4\|k\alpha\|$, summing dyadic blocks gives
+
+$$
+\sum_{k\ne0}\frac{|\widehat F(k)|}{|1-e^{2\pi ik\alpha}|}<\infty
+$$
+
+uniformly in $H,\phi$. The geometric sum over any number of complete blocks costs at most $2/|1-e^{2\pi ik\alpha}|$ for mode $k$. Absolute convergence and an incomplete final block of discrepancy at most $2L$ give $|\int_B^{B+T} f_\phi(t)\,dt-C_\phi T|\le K$ for one uniform $K$.
+
+**Prime windows.** The [prime-weight comparison for intervals of log length at most one](ch15-s05-s02-prime-octant-records.md#ou-spin-fixed-pair-prime-extension) gives a bound $O((1+j)^2e^{-j/2})$ on each subinterval of $[j,j+1]$ for integer $j\ge0$, including either endpoint convention, using the frozen RH Chebyshev estimate. In a unit cell the three cosines have a bounded number of zeros in terms of $a$. Split the part of the window in that cell into intervals of constant $f_\phi$ and include tied prime atoms separately. Each such atom costs at most $(j+1)e^{-j}$. Sum over $j\ge\lfloor B\rfloor$ to get $S_f(B,T)=\int_B^{B+T}f_\phi(t)\,dt+O_a((1+B)^2e^{-B/2})$. The same estimate with the constant reading gives the result for $W$. The constants remain uniform even when a prime is at the right endpoint or at a cosine zero.
+
+The arithmetic error can also be evaluated directly. For all $x\ge1$, $|\theta(x)-x|\le8\sqrt x(1+\log x)^2$. Above $5000$ combine the frozen bound for $\psi(x)$ with $\psi(x)-\theta(x)\le \sqrt x(\log x)^2/\log 2$. Below $5000$, use $|\theta(x)-x|\le x(1+\log x)$ and $\sqrt x/(1+\log x)<8$. On a half-open subinterval of $[j,j+1]$, partial summation has two endpoint terms and an integral of log length at most one. Each costs at most $8(j+2)^2 e^{-j/2}$. Reinstating the prescribed value at a right endpoint costs at most $2(j+1)e^{-j}$. The number of constant pieces in a cell is at most $M_a=4+\sum_j\lceil a_j/\pi\rceil$. With $b=\lfloor B\rfloor$, $q=e^{-1/2}$, put
+
+$$
+P(B)=26(b+2)^2e^{-b/2}\frac{1+q}{(1-q)^3}.
+$$
+
+Summing the cell bounds uses $b+r+2\le(b+2)(r+1)$ and $\sum_{r\ge0}(r+1)^2q^r=(1+q)/(1-q)^3$. Thus the unnormalized comparison errors for $S_f$ and $W$ are at most $M_aP(B)$ and $P(B)$, respectively. In particular, $T>P(B)$ guarantees positive prime mass.
+
+**Finite parity experiment.** For $a=(1,\sqrt2,1+\sqrt2)$, take $(\omega,\nu)=(1,\sqrt2)$. If $m$ is nearest to $k\sqrt2$, then $|2k^2-m^2|\ge1$ gives $\|k\sqrt2\|\ge(2\sqrt2|k|+1/2)^{-1}$. Hence this triple satisfies the hypothesis with $\sigma=1$. With zero offsets and $H(x)=x_1x_2x_3$, its torus mean is $1/2$ by the [three-sign calculation](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity). Uniform even masks make all pair marginals exactly uniform at each nonempty prime window and preserve its parity. Flipping one registered sign under the second hypothesis yields equal-prior optimal success $(1+|S_f(B,T)/W(B,T)|)/2$ with the calibrated gain-one read. The estimate above gives $3/4+O(T^{-1})$ uniformly over the window origin.
+
+**Sharp order at the prefix.** Set $B=0$, take $H(x)=x_1x_2x_3$ and suppose $|C_\phi|<1$. Put $D(T)=S_f(0,T)-C_\phi W(0,T)$ and $G(T)=\int_0^T(f_\phi(t)-C_\phi)\,dt$. The summable cell errors show that $D(T)-G(T)$ converges to a constant. Let $L=\limsup_{T\to\infty}|D(T)|$. If $L$ is finite, then for every $\epsilon>0$ the oscillation of $G$ on a sufficiently late tail is at most $2(L+\epsilon)$. On an interval of length $T$ in that tail, $G$ is monotone on each constant-sign piece. There are at most $4+T\sum_j a_j/\pi$ such pieces, by the spacing of the cosine zeros. Its total variation per unit time tends to $1-C_\phi^2$ since $|f_\phi-C_\phi|=1-C_\phi f_\phi$ almost everywhere. Bounding the variation of each piece by the tail oscillation and sending $\epsilon$ to zero gives
+
+$$
+\limsup_{T\to\infty} T\left|\frac{S_f(0,T)}{W(0,T)}-C_\phi\right|
+\ge \frac{\pi(1-C_\phi^2)}{2\sum_j a_j}.
+$$
+
+Here $W(0,T)/T\to1$ and the inequality also holds when $L$ is infinite. Half the lower bound applies to the total variation error by testing with parity. The same is true for absolute error in calibrated success, since $S_f/W$ converges to $C_\phi$ and thus the absolute-value map preserves their difference eventually. This also holds for every cutoff if $C_\phi=0$. For the resonant zero-offset example the success-error lower bound after multiplication by $T$ is $3\pi/[32(1+\sqrt2)]$.
+
+**Finite bound from a zero-ordinate certificate.** The prime-window comparison above uses only the three fixed positive frequencies. It can be combined with a finite certificate when the full integer-relation lattice is unknown. Use the squared Fejér kernel and its normalization $A_m=(2m^2+1)/(3m)$ from the [three-sign calculation](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity). Let $m\ge2$, $d=2m-2$, and suppose
+
+$$
+\Delta\le |k_1a_1+k_2a_2+k_3a_3|
+\quad\text{for every all-odd }k\in\mathbb Z^3\text{ with } |k_j|\le d,
+\qquad \Delta>0.
+$$
+
+For $H(x)=x_1x_2x_3$, put $J_d=(4/\pi)\sum_{1\le k\le d,\,k\ \mathrm{odd}}1/k$. Then
+
+$$
+\left|\int_B^{B+T} f_\phi(t)\,dt\right|
+\le \frac{6T}{A_m}+\frac{4\pi}{A_m}\sum_{j=1}^3\frac1{a_j}
+     +J_d^3\min\{T,2/\Delta\}.
+$$
+
+Indeed each smoothed sign has uniform bound one and period $2\pi/a_j$ as a function of time. Its $L^1$ error from the original sign, averaged over that period, is at most $2/A_m$. The error is nonnegative, so the integral over the remaining partial period is at most the full-period integral $4\pi/(a_jA_m)$. Telescope the three factors to get the first two terms. The smoothed product has only the indicated odd modes, whose absolute coefficients sum to at most $J_d^3$ by the cosine-sign coefficients and the probability normalization of the kernel. Integrating each exponential over the window costs at most $\min\{T,2/\Delta\}$, independently of the offsets. Add $M_aP(B)$ to the right side and divide by $W(B,T)$ to bound the absolute normalized prime parity mean. For the ordinates $(\gamma_1,\gamma_4,\gamma_5)$, the integer interval certificate in the cited calculation gives $\Delta=(30560-8991)/10^9$ for $m=500$. This yields a finite-window upper bound on the calibrated parity advantage for these actual ordinates using only their tabulated intervals and the frozen Chebyshev input.
+
+**A smaller bound using the mode weights.** For the same three ordinate intervals and $m=500$, the integrated smoothed product has magnitude less than $1.1$ in every window. In the continuous bound above this replaces $J_d^3\min\{T,2/\Delta\}$ by $\min\{J_d^3T,1.1\}$.
+
+Let $h=(14134725142,30424876126,32935061588)$ be the tabulated centers at scale $10^9$. Write $N_v=\sum_{|s|<m}(m-|s|)(m-|v-s|)_+$, where $x_+=\max(x,0)$. The squared Fejér taper at $v$ is $N_v/N_0$. For positive odd $v\le d$ put
+
+$$
+Q=10^{12},\qquad L_0=10^5,\qquad
+c_v=\left\lceil\frac{637L_0N_v}{1000vN_0}\right\rceil,
+\qquad Q_1=2\sum_{v=1,3,\ldots,997}c_v .
+$$
+
+Because $2/\pi<637/1000$, $c_v/L_0$ bounds the absolute smoothed sign coefficient for both modes $\pm v$. For each positive odd $i\le d$ and signed odd $j$ with $|j|\le d$, define $k_0=2\lfloor-(h_1i+h_2j)/(2h_3)\rfloor+1$. It is a nearest odd integer to the center of the third coordinate resonance. Enumerate $k=k_0+2r$ for $-16\le r\le16$ and retain $|k|\le d$. For retained triples set $D_{ijk}=|h_1i+h_2j+h_3k|-3(i+|j|+|k|)>0$. The integration bound on the retained terms, including their simultaneous negatives, is at most
+
+$$
+\frac1Q\sum_{\text{retained }(i,j,k)}
+\left\lceil\frac{4\cdot 10^9 Q\,c_i c_{|j|} c_{|k|}}{D_{ijk}L_0^3}\right\rceil .
+$$
+
+The factor four includes the bound $2/|k\cdot a|$ on one exponential and the two simultaneous signs. Each omitted third coordinate is at center distance at least $33h_3$ in the scaled linear form. Subtracting the largest possible ordinate error gives a gap of at least $(33h_3-9d)/10^9$. The omitted sum is bounded by $2\cdot10^9(Q_1/L_0)^3/(33h_3-9d)$. Using integer division with the displayed ceilings gives $N_0=83333500$, $Q_1=448858$, and $15139311$ retained triples. The retained numerator is $924762796301$, and the omitted bound rounded up to units $1/Q$ is $166411942295/Q$. Their sum is less than $1.1$. For the full continuous parity integral add the smoothing and partial-period errors from above. For the prime law add $M_aP(B)$ and normalize by $W(B,T)$.
+
+For example, $B\ge50$ and $T\ge1200$ guarantee that calibrated success for these three ordinates is less than $0.5095$ at every offset. Indeed $M_a=30$, $(4\pi/A_{500})\sum_j a_j^{-1}<0.006$, and $P(B)\le P(50)<10^{-4}$. The last inequality follows from $e>27/10$, $q<5/8$, and the formula for $P$. Then $(6T/A_{500}+1.106+30\cdot10^{-4})/[2(T-10^{-4})]<0.0095$ for $T\ge1200$ by direct comparison.

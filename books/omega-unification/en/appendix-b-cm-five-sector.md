@@ -11,11 +11,7 @@ Fix $N=512$, $M=1024$, $m=NM=524288$, $h=10/m$, $\Delta=10/N$, and $T=2\pi/h$. T
 For each arithmetic displacement $r_n=(d_n+\theta_n)h$, $0\le\theta_n<1$, the complete matching block is
 
 $$
-\begin{aligned}
-A_n&=(1-\theta_n)B_{d_n}+\theta_nB_{d_n+1},\\
-V^{pp}&=\frac12\sum_n a_n
- \left(e^{ipTr_n}A_n+e^{-ipTr_n}A_n^*\right).
-\end{aligned}
+\begin{aligned} A_n&=(1-\theta_n)B_{d_n}+\theta_nB_{d_n+1},\\ V^{pp}&=\frac12\sum_n a_n  \left(e^{ipTr_n}A_n+e^{-ipTr_n}A_n^*\right). \end{aligned}
 $$
 
 The sum keeps all $322$ signed terms, including the primitive corrections at $25,625,15625$. Retain the established bounds $A:=\sum_n|a_n|<97$ and $\|V_{10}\|<1269/50$. The three-sector, $1536$-dimensional receipts cannot certify these $2560$-dimensional blocks. Complex conjugation sends $(s,p)$ to $(-s,-p)$ and preserves both forms. Since $S_5$ is balanced, certificates for positive carriers also cover negative ones.
@@ -25,11 +21,7 @@ The sum keeps all $322$ signed terms, including the primitive corrections at $25
 Put $w_s=e^{2\pi is/M}$, $W=\operatorname{diag}(w_s)$, $D_0=I-W$, $J=\mathbf1\mathbf1^*$, and
 
 $$
-\begin{aligned}
-(C_b)_{st}&=\frac1M\sum_{k=0}^{b-1}(w_t/w_s)^k,\\
-K_b&=WJ/M-C_bD_0,\\
-H_b(z)&=D_0+(1-z)K_b,\qquad |z|=1.
-\end{aligned}
+\begin{aligned} (C_b)_{st}&=\frac1M\sum_{k=0}^{b-1}(w_t/w_s)^k,\\ K_b&=WJ/M-C_bD_0,\\ H_b(z)&=D_0+(1-z)K_b,\qquad |z|=1. \end{aligned}
 $$
 
 For $d=aM+b$, $0\le b<M$, the bilateral envelope symbol satisfies $B_d(z)-B_{d+1}(z)=z^aW^bH_b(z)$. The finite operator is its orthogonal compression to the original $N$ cells, retaining both outer endpoints and the carry at $b=M-1$. The matrix $C_b$ compresses a coordinate projection by a Fourier isometry. Thus $0\preceq C_b\preceq I$, and
@@ -43,81 +35,56 @@ The [complete reproduction sources and acceptance receipts](https://gist.github.
 Every angle lies within $\pi/128$ of the grid. The bound for $K_b$ gives
 
 $$
-\kappa_5:=\sup_d\|B_d-B_{d+1}\|
- <\frac{33}{2000}+\frac{22}{7\cdot128}\frac{123}{7168}
- =\frac{6792357}{401408000}<\frac{17}{1000}.
+\kappa_5:=\sup_d\|B_d-B_{d+1}\|  <\frac{33}{2000}+\frac{22}{7\cdot128}\frac{123}{7168}  =\frac{6792357}{401408000}<\frac{17}{1000}.
 $$
 
 **A Gamma estimate retaining cancellation between carrier signs.** First write the complete compressed resolvent. Let $0<\rho<1$, $u=1-\rho$, $\beta=\rho^M$, let $\mathsf U$ be the zero-extended one-step shift on the original $N$ envelope cells, and set
 
 $$
-\begin{aligned}
-(a_\rho)_s&=(1-\rho w_s)^{-1},\qquad b_\rho=Wa_\rho,\\
-A_\rho&=\operatorname{diag}_s\frac{1-w_s}{1-\rho w_s},\\
-\mathcal R_\rho&:=F^*(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}F\\
- &=A_\rho\otimes I_N+
- \frac{u(1-\beta)}M b_\rho a_\rho^{\mathsf T}\otimes
- (I_N-\mathsf U)(I_N-\beta\mathsf U)^{-1}.
-\end{aligned}
+\begin{aligned} (a_\rho)_s&=(1-\rho w_s)^{-1},\qquad b_\rho=Wa_\rho,\\ A_\rho&=\operatorname{diag}_s\frac{1-w_s}{1-\rho w_s},\\ \mathcal R_\rho&:=F^*(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}F\\  &=A_\rho\otimes I_N+  \frac{u(1-\beta)}M b_\rho a_\rho^{\mathsf T}\otimes  (I_N-\mathsf U)(I_N-\beta\mathsf U)^{-1}. \end{aligned}
 $$
 
 The tensor factors are ordered by sector and envelope; the transpose takes no complex conjugate. This finite identity retains both outer endpoints: $\mathsf U^N=0$, so the inverse is a finite geometric sum. At $\rho=0$ it extends continuously to $F^*(I-\mathsf S_1)F$. To verify the formula, first solve $y_k-\rho y_{k+1}=w_t^k$, $y_M=zy_0$, in the bilateral envelope symbol $|z|=1$:
 
 $$
-y_k=\frac1{1-\rho w_t}
- \left(w_t^k+\frac{(z-1)\rho^{M-k}}{1-\beta z}\right).
+y_k=\frac1{1-\rho w_t}  \left(w_t^k+\frac{(z-1)\rho^{M-k}}{1-\beta z}\right).
 $$
 
 Pairing $y_k-y_{k+1}$ with $w_s^k$ and using $\sum_{k=0}^{M-1}\rho^{M-k}w_s^{-k}=\rho w_s(1-\beta)/(1-\rho w_s)$ gives the displayed five-dimensional diagonal-plus-rank-one symbol with $\mathsf U=z$. Compress its nonnegative shift powers back to the original interval to obtain the finite identity. Directly from the finite boundary-difference sum,
 
 $$
-\mathcal R_\rho=\sum_{d=0}^{m-1}\rho^d(B_d-B_{d+1}),
-\qquad \|u\mathcal R_\rho\|\le\kappa_5.
+\mathcal R_\rho=\sum_{d=0}^{m-1}\rho^d(B_d-B_{d+1}), \qquad \|u\mathcal R_\rho\|\le\kappa_5.
 $$
 
 For each $\alpha_\ell=\ell+1/2$, put $\rho_\ell=e^{-\alpha_\ell h}$. Fine-cell triangle and rectangle integration gives the error block
 
 $$
-(E_\ell)^{pq}=\frac{u_\ell}h
- \left[\frac{\mathcal R_{\rho_\ell}}
- { (\alpha_\ell-ipT)(\alpha_\ell-iqT)}+
- \frac{\mathcal R_{\rho_\ell}^*}
- { (\alpha_\ell+ipT)(\alpha_\ell+iqT)}\right].
+(E_\ell)^{pq}=\frac{u_\ell}h  \left[\frac{\mathcal R_{\rho_\ell}}  { (\alpha_\ell-ipT)(\alpha_\ell-iqT)}+  \frac{\mathcal R_{\rho_\ell}^*}  { (\alpha_\ell+ipT)(\alpha_\ell+iqT)}\right].
 $$
 
 Taking absolute values term by term loses cancellation between the carrier signs. Instead use the operator from carriers to Gamma terms
 
 $$
-(\mathcal L_Jc)_\ell=\sum_{p\ne0}\frac{c_p}{\alpha_\ell-ipT},
-\qquad 0\le\ell<J.
+(\mathcal L_Jc)_\ell=\sum_{p\ne0}\frac{c_p}{\alpha_\ell-ipT}, \qquad 0\le\ell<J.
 $$
 
 The coefficients $c_p$ may be vectors in the envelope space. For $p>0$, put $e_p=(c_p+c_{-p})/\sqrt2$, $o_p=(c_p-c_{-p})/\sqrt2$. Then $\mathcal L_Jc=\mathcal L_e e+i\mathcal L_o o$, with the two real kernels
 
 $$
-(\mathcal L_e)_{\ell p}=\frac{\sqrt2\alpha_\ell}{\alpha_\ell^2+p^2T^2},
-\qquad
-(\mathcal L_o)_{\ell p}=\frac{\sqrt2pT}{\alpha_\ell^2+p^2T^2}.
+(\mathcal L_e)_{\ell p}=\frac{\sqrt2\alpha_\ell}{\alpha_\ell^2+p^2T^2}, \qquad (\mathcal L_o)_{\ell p}=\frac{\sqrt2pT}{\alpha_\ell^2+p^2T^2}.
 $$
 
 These kernels can be summed completely first. For an absolutely continuous integrable function $f$ of finite total variation, integration on each unit interval gives the midpoint error $|\sum_{\ell\ge0}f(\ell+1/2)-\int_0^\infty f(x)\,dx|\le\frac12\int_0^\infty|f'(x)|\,dx$. For $a=pT$, $b=qT$,
 
 $$
-\int_0^\infty\frac{x^2\,dx}{(x^2+a^2)(x^2+b^2)}
- =\int_0^\infty\frac{ab\,dx}{(x^2+a^2)(x^2+b^2)}
+\int_0^\infty\frac{x^2\,dx}{(x^2+a^2)(x^2+b^2)}  =\int_0^\infty\frac{ab\,dx}{(x^2+a^2)(x^2+b^2)}
  =\frac\pi{2(a+b)}.
 $$
 
 The first integrand is unimodal with maximum $(a+b)^{-2}$; the second decreases from $(ab)^{-1}$. Consequently, the Gram kernels, including those for any partial sum, satisfy the entrywise bounds
 
 $$
-\begin{aligned}
-(\mathcal L_e^*\mathcal L_e)_{pq}
- &\le\frac\pi{T(p+q)}+\frac2{T^2(p+q)^2}
- \le\frac\pi{T(p+q)}+\frac1{2T^2pq},\\
-(\mathcal L_o^*\mathcal L_o)_{pq}
- &\le\frac\pi{T(p+q)}+\frac1{T^2pq}.
-\end{aligned}
+\begin{aligned} (\mathcal L_e^*\mathcal L_e)_{pq}  &\le\frac\pi{T(p+q)}+\frac2{T^2(p+q)^2}  \le\frac\pi{T(p+q)}+\frac1{2T^2pq},\\ (\mathcal L_o^*\mathcal L_o)_{pq}  &\le\frac\pi{T(p+q)}+\frac1{T^2pq}. \end{aligned}
 $$
 
 The Hilbert matrix $(p+q)^{-1}$ has norm at most $\pi$: use Schur weights $p^{-1/2}$ and bound the decreasing sum in $q$ by $\int_0^\infty x^{-1/2}/(p+x)\,dx=\pi p^{-1/2}$. The rank-one kernel $(pq)^{-1}$ has norm $\sum_{p\ge1}p^{-2}<2$. Apply these entrywise bounds to the absolute values of the coefficients; an entrywise comparison is not being treated as a positive-semidefinite order. Thus
@@ -139,12 +106,7 @@ $$
 Here $D_J$ must use the same partial Gamma diagonal. The reflection $\mathsf P$ is a unitary involution and $\|\mathcal M_J\|\le\kappa_5$. Hence, for every $J$, every finite signed carrier set and all its sector couplings,
 
 $$
-\begin{aligned}
-\|G_J-D_J\|&\le\kappa_5\left(\frac{4\pi^2}{hT}+\frac6{hT^2}\right)
- =\kappa_5\left(2\pi+\frac3{\pi T}\right)\\
- &<\frac{17}{1000}\left(\frac{44}7+\frac3{1024000}\right)
- =\frac{765952357}{7168000000}<\frac{107}{1000}<\frac18.
-\end{aligned}
+\begin{aligned} \|G_J-D_J\|&\le\kappa_5\left(\frac{4\pi^2}{hT}+\frac6{hT^2}\right)  =\kappa_5\left(2\pi+\frac3{\pi T}\right)\\  &<\frac{17}{1000}\left(\frac{44}7+\frac3{1024000}\right)  =\frac{765952357}{7168000000}<\frac{107}{1000}<\frac18. \end{aligned}
 $$
 
 This uses $hT=2\pi$, $25/8<\pi<22/7$, and $T>327680$. Any finite carrier set is an orthogonal compression of the operator on all signed carriers, so the finite set itself need not be closed under reflection. The bound follows analytically, with no new matching-block enumeration or truncation of the complete Gamma tail.
@@ -152,11 +114,7 @@ This uses $hT=2\pi$, $25/8<\pi<22/7$, and $T>327680$. Any finite carrier set is 
 The parent section's full-integer Hilbert commutator and the complete Gamma estimate above give
 
 $$
-\begin{aligned}
-\|V_{\mathrm{off}\ p}\|&<\eta_5:=\frac{1649}{1000},\\
-\|G_J-D_J\|&<\varepsilon_5:=\frac{107}{1000}<\frac18,\\
-\varepsilon_5/2+\eta_5&=\frac{3405}{2000}.
-\end{aligned}
+\begin{aligned} \|V_{\mathrm{off}\ p}\|&<\eta_5:=\frac{1649}{1000},\\ \|G_J-D_J\|&<\varepsilon_5:=\frac{107}{1000}<\frac18,\\ \varepsilon_5/2+\eta_5&=\frac{3405}{2000}. \end{aligned}
 $$
 
 The same uniform partial-form comparison and monotone-convergence argument identify the exact domain as
@@ -191,12 +149,7 @@ recovers every finite entry. The two terms are the contributions entering and le
 The lowest carrier uses a sharper fourth-power certificate. Put $d=2560$, $E=4096$, and truncate the real and imaginary entries of $EQ_1^2$ toward zero to obtain an integer Hermitian matrix $R$. Each complex entry has error below $2/E$, so
 
 $$
-\begin{aligned}
-\|Q_1^2-R/E\|&\le2d/E,\\
-\|R\|&\le378654,\\
-\|Q_1^2\|&\le\frac{378654+5120}{4096}
- =\frac{191887}{2048}.
-\end{aligned}
+\begin{aligned} \|Q_1^2-R/E\|&\le2d/E,\\ \|R\|&\le378654,\\ \|Q_1^2\|&\le\frac{378654+5120}{4096} =\frac{191887}{2048}. \end{aligned}
 $$
 
 The second line uses all scalar rows of $R^2$: twice their row sum is at most $286756372760$, and $2\cdot378654^2$ is no smaller than this integer. Taking another upward square root and adding $\delta_5$ gives
@@ -291,13 +244,7 @@ The full bilateral symbol is again compressed orthogonally to the original $N$ e
 The signed Cauchy-kernel estimate is independent of the envelope-factor dimension. The finite resolvent, reflection factorization and Hilbert-matrix bound above therefore apply to seven sectors and give
 
 $$
-\begin{aligned}
-\|G_J-D_J\|&<\varepsilon_7
- :=\frac1{40}\left(\frac{44}7+\frac3{1024000}\right)
- =\frac{45056021}{286720000}<\frac4{25},\\
-\|V_{\mathrm{off}\ p}\|&<\eta_7:=\frac{97}{40},\\
-\varepsilon_7/2+\eta_7&=\frac{1435648021}{573440000}.
-\end{aligned}
+\begin{aligned} \|G_J-D_J\|&<\varepsilon_7  :=\frac1{40}\left(\frac{44}7+\frac3{1024000}\right)  =\frac{45056021}{286720000}<\frac4{25},\\ \|V_{\mathrm{off}\ p}\|&<\eta_7:=\frac{97}{40},\\ \varepsilon_7/2+\eta_7&=\frac{1435648021}{573440000}. \end{aligned}
 $$
 
 The first line holds for every Gamma prefix and every finite subset of Gamma indices; $D_J$ must use the same indices as $G_J$. It is uniform over finite signed carrier sets, retaining both carrier signs, all cross-sector terms and the complete Gamma tail. The arithmetic bound still includes all $322$ signed terms and the three primitive corrections. Independent exact checks also cover $2205$ finite resolvent entries, $441$ twisted-symbol entries and three signed quadratic factorizations.
@@ -446,11 +393,7 @@ Finite carrier sums form a core; the weighted tail condition cannot be replaced 
 Gamma growth at high carriers cannot replace a matching-block certificate at the lowest carrier. For $p=1$, retaining all nine sectors, all $322$ signed arithmetic terms and both finite endpoints gives
 
 $$
-\begin{aligned}
-L_1&=\frac{14655530859}{500000000},\\
-\|V^{11}\|&\le C_1:=\frac{10916271}{1048576},\\
-\frac{L_1}{2}-C_1&=\frac{8693685402357}{2048000000000}.
-\end{aligned}
+\begin{aligned} L_1&=\frac{14655530859}{500000000},\\ \|V^{11}\|&\le C_1:=\frac{10916271}{1048576},\\ \frac{L_1}{2}-C_1&=\frac{8693685402357}{2048000000000}. \end{aligned}
 $$
 
 Here $L_1<\tau_0(T)$. Use the first $64$ terms of the complete positive Gamma series above and its integral tail bound: at $t=327680<T$, the tail bound is $\log(1+4t^2/129^2)$. Write each logarithm argument as $2^e y$, $1\le y<2$, use $2\sum_{k=0}^{11}((y-1)/(y+1))^{2k+1}/(2k+1)$ to bound $\log y$ and $\log2$ below, and round down to denominator $10^9$. All omitted logarithm-series terms are positive.
@@ -458,11 +401,7 @@ Here $L_1<\tau_0(T)$. Use the first $64$ terms of the complete positive Gamma se
 **An operator norm from the complete finite matrix.** Put $D=2^{20}$ and $W_0=2^{25}$. Round phases and weighted finite-overlap coefficients at denominator $W_0$, then their products at denominator $D$, to obtain a Hermitian block-Toeplitz matrix $Q$. Each weighted term has modulus below $49$, and each phase and coefficient has rounding error below $3/W_0$ in modulus. Thus $200/W_0+2/D$ bounds the product error per term. Integer intervals also check $d_n\not\equiv1023\pmod{1024}$ for every actual fine-cell shift, so adjacent interpolation shifts share two envelope lags; zero extension discards lags beyond the original interval. Each row has at most two lags, nine target sectors and two Hermitian orientations, giving
 
 $$
-\begin{aligned}
-\|V^{11}-Q\|&\le\delta_9,\\
-\delta_9&=36\cdot322\left(\frac{200}{2^{25}}+\frac2{2^{20}}\right)
- =\frac{47817}{524288}.
-\end{aligned}
+\begin{aligned} \|V^{11}-Q\|&\le\delta_9,\\ \delta_9&=36\cdot322\left(\frac{200}{2^{25}}+\frac2{2^{20}}\right)  =\frac{47817}{524288}. \end{aligned}
 $$
 
 All norms below are operator norms on complex Euclidean space. Write $Q_{ij}=q_{j-i}/D$, $q_{-d}=q_d^*$, where $q_d$ is a nine-by-nine Gaussian-integer matrix and $0\le i,j<N$. For $S_{ij}=\sum_{k=0}^{N-1}q_{k-i}q_{j-k}$, shifting the finite summation index gives
@@ -479,7 +418,19 @@ $$
 \|Q^2-R/E\|\le\frac{2\cdot4608}{E}=\frac94.
 $$
 
-The complete integer computation covers $R^2$ in all $4608$ scalar rows. For the ratio $\min(|\Re z|,|\Im z|)/\max(|\Re z|,|\Im z|)$, rational chords at $0,5/12,3/4,1$ bound complex moduli. The corresponding square-root upper bounds are $1,13/12,5/4,99/70$; convexity gives the upper direction. After upward integer rounding, twice every absolute row sum is at most $B=364595699334$, with $2\cdot426963^2<B\le2\cdot426964^2$. Hermitian symmetry also bounds the column sums, and the Euclidean operator norm satisfies $\|A\|^2=\|A^2\|$ for Hermitian matrices, hence
+The complete integer computation covers $R^2$ in all $4608$ scalar rows. Put $x=\max(|\Re z|,|\Im z|)$ and $y=\min(|\Re z|,|\Im z|)$, so $0\le y\le x$. The rational chords at $0,5/12,3/4,1$ retain the square-root upper bounds $1,13/12,5/4,99/70$, but follow directly from homogeneous squared differences:
+
+$$
+\begin{aligned}
+(10x+2y)^2-100(x^2+y^2)&=8y(5x-12y),\\
+(7x+4y)^2-64(x^2+y^2)&=(12y-5x)(3x-4y),\\
+(53x+46y)^2-4900(x^2+y^2)&=(4y-3x)(697x-696y).
+\end{aligned}
+$$
+
+On the first branch $12y\le5x$, the second branch $5x\le12y$ with $4y\le3x$, and the third branch $3x\le4y$, the corresponding factors on the right are nonnegative; the third also uses $697x-696y=x+696(x-y)\ge0$. The linear expressions on the left are nonnegative too, so dividing them by $5,4,35$, respectively, gives bounds at least $2|z|$. This includes $x=y=0$, with no ratio or division-by-zero branch. The integer upward ceilings are $2x+\lfloor(2y+4)/5\rfloor$, $\lfloor(7x+4y+3)/4\rfloor$ and $\lfloor(53x+46y+34)/35\rfloor$, exactly the $\chi(x,y)$ used below.
+
+After upward integer rounding, twice every absolute row sum is at most $B=364595699334$, with $2\cdot426963^2<B\le2\cdot426964^2$. Hermitian symmetry also bounds the column sums, and the Euclidean operator norm satisfies $\|A\|^2=\|A^2\|$ for Hermitian matrices, hence
 
 $$
 \begin{aligned}
@@ -575,426 +526,16 @@ The other $1015$ phase sectors remain outside this subspace. The full continuous
 
 ## The Eleven-Sector Boundary and Its High-Carrier Domain {#sec-ou-appb-cm-eleven-sector-boundary}
 
-The complete nine-sector floor still controls only part of the fine-cell phase directions. Add one direction on each side, taking $S_{11}=\{-5,-4,\ldots,4,5\}$, and keep the same $N,M,h,T$, interval length, and zero extension at both endpoints. Every nonzero signed carrier has an independent eleven-sector envelope. We first control the complete crossing cost of these added directions, then determine which carriers Gamma growth can cover. These are manual derivations (ARGUED), not yet Lean verification.
+Eleven sectors add one phase direction on each side, requiring new control of the complete boundary and enlarged matching blocks. The [eleven-sector appendix](appendix-b-cm-eleven-sector.md) connects the boundary, integer norm certificates, and mixed floors in one complete argument; the [original endpoint table](appendix-b-cm-endpoints.md) retains the block evidence.
 
 ### The Complete Boundary Symbol
 
-Use the preceding $W,D_0,C_b,K_b,H_b$, with sector indices enlarged to $S_{11}$. For $0\le d<m$ and $d=aM+b$, the finite boundary difference is still an orthogonal compression of the bilateral envelope symbol $z^aW^bH_b(z)$. Since $C_b$ is a Fourier compression of a coordinate projection, $0\preceq C_b\preceq I$, and
-
-$$
-\begin{aligned}
-K_b&=W\mathbf1\mathbf1^*/M-C_bD_0,\qquad
-H_b(z)=D_0+(1-z)K_b,\\
-\|K_b\|&\le11/M+2\sin(5\pi/M)<\frac{297}{7168}.
-\end{aligned}
-$$
-
-For all $1024$ residues and eight angular samples, exact interval arithmetic checks
-
-$$
-(3/80)^2I-H_b(e^{2\pi i j/8})^*H_b(e^{2\pi i j/8})
-\succ0\qquad(0\le j<8).
-$$
-
-This gives $8192$ complete eleven-by-eleven matrices and $90112$ strictly positive LDL pivots, retaining all $55$ cross-sector pairs in every elimination. Interval endpoints are integers at scale $10^{40}$; Machin's alternating formula encloses $\pi$, a degree-sixty Taylor polynomial with remainder $4^{62}/62!$ encloses cosine after reduction to $|x|<4$, and every division requires a strictly positive denominator lower endpoint. Acceptance uses no floating eigenvalues.
-
-The preceding supporting-sinusoid lemma controls the gaps between the eight samples. At a global norm-maximizing angle, choose a maximizing unit input and its normalized image. The resulting scalar sinusoid attains its global maximum at the same point. At angular distance $\delta$, its loss is at most $\|K_b\|(1-\cos\delta)\le\|K_b\|\delta^2/2$. Thus, without assuming simplicity of the largest singular value,
-
-$$
-\begin{aligned}
-\kappa_{11}:=\sup_d\|B_d-B_{d+1}\|
-&<\frac3{80}+\frac{297}{7168}\frac{(22/7)^2}{2\cdot8^2}\\
-&=\frac{2287077}{56197120}<\frac1{24}.
-\end{aligned}
-$$
-
-Orthogonal compression cannot increase the norm, so both outer endpoints and the carry at $b=M-1$ remain in this result. Independent exact arithmetic over $\mathbb Q(\sqrt3,i)$ checks $40293$ finite-overlap entries at $M=12,N=3$ with eleven distinct sectors, including $35816$ entries touching an outer endpoint and $3267$ at carry residues. These checks establish identities, without extrapolating the small-scale spectrum to $M=1024$.
+The interval boundary certificate retains every sector coupling, zero extension at both endpoints, and carry residues; see the [boundary symbol](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-symbol).
 
 ### Complete Crossing Budgets and the High-Carrier Floor
 
-The finite resolvent formula above is unchanged apart from its eleven-dimensional sector factor. Its rank-one term still uses a transpose without conjugation, and the envelope shift still satisfies $\mathsf U^N=0$. Independent exact checks cover $5445$ finite resolvent entries, $1089$ twisted-symbol entries, and three signed quadratic factorizations.
-
-The signed Cauchy-operator bound is independent of the sector dimension. For any finite Gamma index set $J$ and any finite signed-carrier set, use the same indices to form the diagonal $D_J$. The reflection factorization and $\|\mathcal L_J\|^2\le2\pi^2/T+3/T^2$ give
-
-$$
-\begin{aligned}
-\|G_J-D_J\|&<\varepsilon_{11}
- :=\frac1{24}\left(\frac{44}7+\frac3{1024000}\right)
- =\frac{45056021}{172032000}<\frac{27}{100},\\
-\|V_{\mathrm{off}\ p}\|&<\eta_{11}:=\frac{97}{24},\\
-\frac{\varepsilon_{11}}2+\eta_{11}
- &=\frac{1435648021}{344064000}.
-\end{aligned}
-$$
-
-These budgets retain the complete Gamma tail, coupling between carrier signs, all $322$ signed arithmetic terms, and the primitive corrections at $25,625,15625$. A finite carrier set need not be closed under sign reversal: it is an orthogonal compression of the bounded error operator on the full signed space. Monotone convergence of the positive partial forms, together with the uniform bounded error, also gives the exact domain
-
-$$
-\mathcal S_{11}\cap\operatorname{Dom}\mathfrak g
-=\left\{\sum_{p\ne0}c_p:
-\sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
-$$
-
-Finite carrier sums form a core; bare $L^2$ convergence remains insufficient. Restricting to high carriers also restricts the indices on the right.
-
-Use the positive Gamma head and logarithmic tail lower bound above, substitute $p=150000$, and round down at denominator $10^9$. This gives
-
-$$
-L_{150000}=\frac{3321740179}{62500000},\qquad
-\frac{L_{150000}}2-\frac{1269}{50}
-=\frac{149240179}{125000000}.
-$$
-
-Monotonicity of $\tau_0$ and the complete arithmetic bound $\|V_{10}\|<1269/50$ control every matching block with $|p|\ge150000$. After subtracting all the crossing losses above, every nonzero $f$ in the exact Gamma form domain of the eleven-sector closure restricted to these carriers satisfies
-
-$$
-\begin{aligned}
-\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
-&>\frac{149240179}{125000000}
- -\frac{1435648021}{344064000}\\
-&=-\frac{16013478709693}{5376000000000}>-3.
-\end{aligned}
-$$
-
-The strict margin is $114521290307/5376000000000$. The same monotone sufficient criterion first passes at $p=146839$; failure of that criterion at the preceding integer is not a negative Rayleigh-quotient witness.
-
-[Exact eleven-sector reproduction sources and complete pivot receipts](https://gist.github.com/AlyciaBHZ/a364ef3e175c9dec86618cfe153a1575/e845b665a620422eba5cc4c48294acc77f0f6763) provide the interval and algebraic evidence for the boundary, crossing budgets and high-carrier floor above. Low carriers require separate control of their complete matching blocks because Gamma growth alone is insufficient.
+The Gamma comparison retaining cancellation between carrier signs supplies complete crossing budgets, while Gamma growth controls the high carriers; see the [crossing budgets and form domain](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-crossings).
 
 ### A Complete Lower Bound for the Lowest Carriers
 
-For $p=1$, apply the nine-sector finite-matrix method to all eleven sectors, retaining every ordered cross-sector product, all $322$ signed arithmetic terms and both finite endpoints. The complete $5632$-dimensional certificate gives
-
-$$
-\begin{aligned}
-L_1&=\frac{14655530859}{500000000}<\tau_0(T),\\
-\|V^{11}\|&\le C_1:=\frac{11153551}{1048576},\\
-\frac{L_1}{2}-C_1&=\frac{8230247902357}{2048000000000}.
-\end{aligned}
-$$
-
-The Gamma lower endpoint still evaluates the series at $t=327680<T$, using its first $64$ positive terms and the integral tail $\log(1+4t^2/129^2)$. The twelve-term positive rational logarithm expansion above, rounded down at denominator $10^9$, gives $L_1$. An independent fifty-term logarithm enclosure with an explicit positive tail also exceeds this endpoint.
-
-**The enlarged complete integer norm certificate.** Keep the phase and weight denominator $W_0=2^{25}$ and coefficient denominator $D=2^{20}$. Each weighted compression entry has modulus below $49$; phase and weight rounding each have modulus error below $3/W_0$, and each product error is at most $200/W_0+2/D$. Every actual displacement still satisfies $d_n\not\equiv1023\pmod{1024}$. Each row therefore needs only two envelope lags, eleven target sectors and both Hermitian orientations; lag $512$ is discarded by zero extension. The resulting Hermitian matrix $Q$ satisfies
-
-$$
-\|V^{11}-Q\|\le\delta_{11}
-=44\cdot322\left(\frac{200}{2^{25}}+\frac2{2^{20}}\right)
-=\frac{58443}{524288}.
-$$
-
-The finite Toeplitz-square recurrence above still retains the added left endpoint and removed right endpoint on eleven-by-eleven sector blocks, without interchanging the products. Set $E=4096$ and truncate each real and imaginary component of $EQ^2$ toward zero to obtain a Hermitian Gaussian-integer matrix $R$. Every complex entry error is below $2/E$, so the finite Schur row-and-column bound gives
-
-$$
-\|Q^2-R/E\|\le\frac{2\cdot5632}{4096}=\frac{11}{4}.
-$$
-
-For $R^2$, the complete integer computation covers all $5632$ scalar rows and $15862528$ upper-triangle entries, using the rational chords above and integer ceiling divisions to bound complex moduli. The largest upper bound on twice the absolute row sum is $B=391623085889$, with $2\cdot442505^2<B\le2\cdot442506^2$. Hermitian symmetry controls the column sums. In the complex Euclidean operator norm, $\|A\|^2=\|A^2\|$ for Hermitian matrices, giving
-
-$$
-\begin{aligned}
-\|R\|&\le442506,\\
-\|Q^2\|&\le\frac{442506+11264}{4096}=\frac{226885}{2048},\\
-\|Q\|&\le\frac{11036665}{1048576},\\
-\|V^{11}\|&\le\frac{11036665}{1048576}+\delta_{11}=C_1.
-\end{aligned}
-$$
-
-The final square root is rounded upward by the exact integer inequalities $11036664^2\cdot4096<D^2(442506+11264)\le11036665^2\cdot4096$. The program checks integer ranges before multiplication, endpoint updates and row-sum accumulation. Arbitrary-precision integer arithmetic independently checks $605$ first-square entries and five fourth-power entries, covering interior positions and both endpoints; the norm certificate uses every row, rather than these samples. [Eleven-sector lowest-carrier reproduction sources and complete receipts](https://gist.github.com/AlyciaBHZ/934ff83429256cebeb7ca127c15b5f1a/4dabd699d37a333cf2d34acd489ef4deadf73aeb) retain the exact interval coefficients, integer program and complete crossing suppliers. This is manual mathematics with integer certificates, not Lean verification.
-
-**The two signed unit carriers.** Complex conjugation sends $(s,1)$ to $(-s,-1)$ and preserves the balanced sector set and both complete forms, so the same matching bound covers $p=-1$. Write $\mathcal S_{11,\pm1}$ for the eleven-sector subspace containing only these two carriers. It is finite-dimensional and lies in the complete Gamma form domain. After subtracting the complete crossing loss above, every nonzero $f\in\mathcal S_{11,\pm1}$ satisfies
-
-$$
-\begin{aligned}
-\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
-&>\frac{8230247902357}{2048000000000}
- -\frac{1435648021}{344064000}\\
-&=-\frac{6620796675503}{43008000000000}>-\frac4{25}.
-\end{aligned}
-$$
-
-The strict margin above $-4/25$ is $260483324497/43008000000000$. This negative lower bound proves neither positivity nor a negative Rayleigh-quotient witness. It includes the complete Gamma tail, coupling between carrier signs and every signed arithmetic term.
-
-**From unit carriers to a finite carrier band.** For each $p=2,\ldots,368$, set $t_p=327680p<pT$ and use the same complete Gamma head and positive logarithmic tail bound to obtain $L_p<\tau_0(pT)$. Each complete matching block still has dimension $5632$ and retains the original length-ten interval, all $322$ signed arithmetic terms, the three primitive corrections and zero extension at both endpoints. Complete reproduction sources and original integer receipts are grouped by carrier: [$2\le p\le16$](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65), [$17\le p\le32$](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b), [$33\le p\le48$](https://gist.github.com/AlyciaBHZ/3835faa11ef166b5656a35d404bda0c9/50cffbdefb5f1f8bf005c89aa10d4cf3d98f98a9), [$49\le p\le64$](https://gist.github.com/AlyciaBHZ/0ec6976ba90d7f9a663b6a12279c9eba/cb04d785c068dde0e7657774f92eb18ec7a68b6d), [$65\le p\le80$](https://gist.github.com/AlyciaBHZ/5e4160a172406dccd9e4a9831ab9db9c/55b8d7fef2f7451adb439f94959366534c8e5723), [$81\le p\le96$](https://gist.github.com/AlyciaBHZ/a111dd58bbb62811aeb94d671d85e528/a6f60608e0bcd65f905e78e5b05d6f98447b2778), [$97\le p\le112$](https://gist.github.com/AlyciaBHZ/40488b0add18c373b90f899f2a25443a/97c775c755098505a12a86737e74b66753fe61f6), [$113\le p\le128$](https://gist.github.com/AlyciaBHZ/1c2dbd13c395eae50c716aaacf0fb944/01dbf574883e0f84877bc092b7b9525069294144), [$129\le p\le144$](https://gist.github.com/AlyciaBHZ/ff394ce1af433fd698548addbe449d01/d6e0eb9780099598b62f41ebe831e38226285a6d), [$145\le p\le160$](https://gist.github.com/AlyciaBHZ/c34f2eef1b38f209c98c71629280d79a/4140c6d325e2ef6d6f997fbd106e066f7157354c), [$161\le p\le176$](https://gist.github.com/AlyciaBHZ/fba47ae7508c739bb52ff857380a22d2/e2c9b99f963fa1d4baaf4630e82f0c05b45e6e44), [$177\le p\le192$](https://gist.github.com/AlyciaBHZ/9e9fa2b69ccb299a7087d54b4367b33c/ce6813d8ac72dfdaa584e696e1abcf93e4a43a7c), [$193\le p\le208$](https://gist.github.com/AlyciaBHZ/744e1dd191a4a98a1b660006107f155a/042f791ede17dc37f6747add13b321fe81bb0490), [$209\le p\le224$](https://gist.github.com/AlyciaBHZ/c82a6f8066fc92e28275ac26b6aa9d35/4a76b99b49d82d468085addf7933807080cdb316), [$225\le p\le240$](https://gist.github.com/AlyciaBHZ/fec575fd37b700576e7b8215a9bedbd6/f882861cc7764ff079c0cc3f7e5ca921ba1a841a), [$241\le p\le256$](https://gist.github.com/AlyciaBHZ/ff9036448c693ea5e4bcb868c327d08f/b5531587746900cbcbf88ad67cf53562e648b39d), [$257\le p\le272$](https://gist.github.com/AlyciaBHZ/8b1e23e7777eee10e950bf8d9372fe47/174bc4ac6de86aa0bc684926a2e1482a57fd6d42), [$273\le p\le288$](https://gist.github.com/AlyciaBHZ/f29ce16da437ac52d9d9cd09747b7ef2/73eea5f2577cdb5185756c5b462b86e68ef9f7dd), [$289\le p\le304$](https://gist.github.com/AlyciaBHZ/b7607e40420e2045394a6ddc3322690d/ac15a2d677490d7e49726c7211db683ab305f56c), [$305\le p\le320$](https://gist.github.com/AlyciaBHZ/b765116b3ced32bfdc6c75c80c6df3f9/42aa2729f5d95605f0420d9b85d7130fed29ea97), [$321\le p\le336$](https://gist.github.com/AlyciaBHZ/649954b2af2c9a1bc5a6f21b9baaff67/526764df115ba9bf70dfede5a653a40fc857c6ac), [$337\le p\le352$](https://gist.github.com/AlyciaBHZ/228190a0c57013cd0767e27292c5cbf8/9f9e84314d50fe3c432ae21f672708f1480ad109), [$353\le p\le368$](https://gist.github.com/AlyciaBHZ/7c5b9c3ba6578b6cf889cc5dee6c9cde/155805ed88239e814f0a1c491d2c57db851ec3c2). Read each row from left to right for the exact rational endpoints; $C_p$ bounds $\|V^{pp}\|$ above.
-
-| $p$ | $L_p$ | $C_p$ | $p$ | $L_p$ | $C_p$ |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| $2$ | $30697356079/1000000000$ | $10781591/1048576$ | $3$ | $6301657259/200000000$ | $11252715/1048576$ |
-| $4$ | $802091261/25000000$ | $1384461/131072$ | $5$ | $32529937543/1000000000$ | $10806389/1048576$ |
-| $6$ | $2055911291/62500000$ | $5571093/524288$ | $7$ | $1037590063/31250000$ | $10871619/1048576$ |
-| $8$ | $33469944801/1000000000$ | $11063581/1048576$ | $9$ | $4213188859/125000000$ | $11057363/1048576$ |
-| $10$ | $1059882247/31250000$ | $1374819/131072$ | $11$ | $34106852263/1000000000$ | $11339819/1048576$ |
-| $12$ | $34280875017/1000000000$ | $695425/65536$ | $13$ | $34440960433/1000000000$ | $11001191/1048576$ |
-| $14$ | $34589176377/1000000000$ | $11352907/1048576$ | $15$ | $868179053/25000000$ | $2745861/262144$ |
-| $16$ | $17428119581/500000000$ | $11077133/1048576$ | $17$ | $17488744203/500000000$ | $11143039/1048576$ |
-| $18$ | $35091805233/1000000000$ | $11128629/1048576$ | $19$ | $8799984919/250000000$ | $2808369/262144$ |
-| $20$ | $7060505253/200000000$ | $11052443/1048576$ | $21$ | $35400106593/1000000000$ | $5512839/524288$ |
-| $22$ | $69322552/1953125$ | $11013725/1048576$ | $23$ | $35582050149/1000000000$ | $2852783/262144$ |
-| $24$ | $17833584689/500000000$ | $11022651/1048576$ | $25$ | $35748813367/1000000000$ | $11135525/1048576$ |
-| $26$ | $17913627397/500000000$ | $348945/32768$ | $27$ | $718054709/20000000$ | $10941417/1048576$ |
-| $28$ | $17987735369/500000000$ | $11010029/1048576$ | $29$ | $18022826689/500000000$ | $1393429/131072$ |
-| $30$ | $36113456481/1000000000$ | $10915099/1048576$ | $31$ | $36179036127/1000000000$ | $5473411/524288$ |
-| $32$ | $36242533523/1000000000$ | $342293/32768$ | $33$ | $36304076841/1000000000$ | $5640965/524288$ |
-| $34$ | $36363782767/1000000000$ | $11273969/1048576$ | $35$ | $36421757841/1000000000$ | $5502143/524288$ |
-| $36$ | $7295619919/200000000$ | $11097101/1048576$ | $37$ | $36532897543/1000000000$ | $11019291/1048576$ |
-| $38$ | $36586234037/1000000000$ | $5505119/524288$ | $39$ | $3663818501/100000000$ | $10806891/1048576$ |
-| $40$ | $18344410313/500000000$ | $2746673/262144$ | $41$ | $36738205851/1000000000$ | $10986729/1048576$ |
-| $42$ | $18393200477/500000000$ | $11054799/1048576$ | $43$ | $36833461949/1000000000$ | $11284587/1048576$ |
-| $44$ | $7375888197/200000000$ | $2760615/262144$ | $45$ | $36924386697/1000000000$ | $11140677/1048576$ |
-| $46$ | $36968344511/1000000000$ | $10934943/1048576$ | $47$ | $37011356921/1000000000$ | $11139703/1048576$ |
-| $48$ | $37053463739/1000000000$ | $2715567/262144$ | $49$ | $18547351157/500000000$ | $706333/65536$ |
-| $50$ | $2320944233/62500000$ | $169979/16384$ | $51$ | $37174712983/1000000000$ | $702477/65536$ |
-| $52$ | $7442709831/200000000$ | $11128775/1048576$ | $53$ | $7450329109/200000000$ | $11217261/1048576$ |
-| $54$ | $37289029811/1000000000$ | $174585/16384$ | $55$ | $4665716011/125000000$ | $1374125/131072$ |
-| $56$ | $37361765099/1000000000$ | $1378937/131072$ | $57$ | $37397164253/1000000000$ | $5551599/524288$ |
-| $58$ | $37431947739/1000000000$ | $10964419/1048576$ | $59$ | $7493227321/200000000$ | $5653741/524288$ |
-| $60$ | $18749875421/500000000$ | $5615663/524288$ | $61$ | $18766404723/500000000$ | $11099093/1048576$ |
-| $62$ | $4695666311/125000000$ | $2734539/262144$ | $63$ | $3759733117/100000000$ | $11370667/1048576$ |
-| $64$ | $9407206971/250000000$ | $5523011/524288$ | $65$ | $37659836257/1000000000$ | $1383317/131072$ |
-| $66$ | $18845185601/500000000$ | $5453539/524288$ | $67$ | $9430111739/250000000$ | $2795329/262144$ |
-| $68$ | $4718759641/125000000$ | $10985223/1048576$ | $69$ | $37779274727/1000000000$ | $2785297/262144$ |
-| $70$ | $18904026101/500000000$ | $11039241/1048576$ | $71$ | $1182388171/31250000$ | $5533323/524288$ |
-| $72$ | $9466098489/250000000$ | $10975351/1048576$ | $73$ | $189459903/5000000$ | $5420037/524288$ |
-| $74$ | $1184974747/31250000$ | $1377979/131072$ | $75$ | $7589207589/200000000$ | $11260319/1048576$ |
-| $76$ | $18986264199/500000000$ | $11023771/1048576$ | $77$ | $37998672561/1000000000$ | $5424397/524288$ |
-| $78$ | $38024479371/1000000000$ | $11011335/1048576$ | $79$ | $38049957423/1000000000$ | $11283397/1048576$ |
-| $80$ | $38075114987/1000000000$ | $10961077/1048576$ | $81$ | $38099960027/1000000000$ | $5579055/524288$ |
-| $82$ | $9531125053/250000000$ | $706453/65536$ | $83$ | $38148742933/1000000000$ | $11329433/1048576$ |
-| $84$ | $7634539063/200000000$ | $1388599/131072$ | $85$ | $38196364231/1000000000$ | $11268579/1048576$ |
-| $86$ | $3821975631/100000000$ | $1399183/131072$ | $87$ | $7648575591/200000000$ | $11031053/1048576$ |
-| $88$ | $38265735347/1000000000$ | $11032111/1048576$ | $89$ | $38288334457/1000000000$ | $10941839/1048576$ |
-| $90$ | $19155340529/500000000$ | $10901255/1048576$ | $91$ | $38332780731/1000000000$ | $10950453/1048576$ |
-| $92$ | $4794329859/125000000$ | $11133333/1048576$ | $93$ | $1199258147/31250000$ | $5554671/524288$ |
-| $94$ | $19198825641/500000000$ | $11199061/1048576$ | $95$ | $38418815501/1000000000$ | $10823953/1048576$ |
-| $96$ | $38439758101/1000000000$ | $11786585/1048576$ | $97$ | $1538419347/40000000$ | $11012173/1048576$ |
-| $98$ | $1539239867/40000000$ | $11009819/1048576$ | $99$ | $19250650709/500000000$ | $11171061/1048576$ |
-| $100$ | $3852140209/100000000$ | $11230723/1048576$ | $101$ | $38541302751/1000000000$ | $11220271/1048576$ |
-| $102$ | $2410062959/62500000$ | $2743575/262144$ | $103$ | $19290259847/500000000$ | $5508457/524288$ |
-| $104$ | $9649960879/250000000$ | $11044879/1048576$ | $105$ | $19309491209/500000000$ | $11284443/1048576$ |
-| $106$ | $19318969953/500000000$ | $2762015/262144$ | $107$ | $38656719387/1000000000$ | $11178441/1048576$ |
-| $108$ | $9668831043/250000000$ | $10984531/1048576$ | $109$ | $19346878741/500000000$ | $5406157/524288$ |
-| $110$ | $38712022449/1000000000$ | $5500355/524288$ | $111$ | $968253053/25000000$ | $11092381/1048576$ |
-| $112$ | $1937402973/50000000$ | $11042189/1048576$ | $113$ | $7753167471/200000000$ | $10930389/1048576$ |
-| $114$ | $19391729307/500000000$ | $5595581/524288$ | $115$ | $19400462987/500000000$ | $10830557/1048576$ |
-| $116$ | $388182421/10000000$ | $11117471/1048576$ | $117$ | $38835409587/1000000000$ | $10945521/1048576$ |
-| $118$ | $38852430967/1000000000$ | $11127215/1048576$ | $119$ | $1214665897/31250000$ | $5517875/524288$ |
-| $120$ | $38886045203/1000000000$ | $5458003/524288$ | $121$ | $38902642809/1000000000$ | $11530033/1048576$ |
-| $122$ | $38919103807/1000000000$ | $1392507/131072$ | $123$ | $9733857607/250000000$ | $5529761/524288$ |
-| $124$ | $38951624849/1000000000$ | $10877321/1048576$ | $125$ | $4870961149/125000000$ | $1416447/131072$ |
-| $126$ | $9745906383/250000000$ | $1391301/131072$ | $127$ | $38999435891/1000000000$ | $5722345/524288$ |
-| $128$ | $7803024449/200000000$ | $11079191/1048576$ | $129$ | $19515343263/500000000$ | $2888479/262144$ |
-| $130$ | $39046130619/1000000000$ | $42843/4096$ | $131$ | $9765364091/250000000$ | $10954305/1048576$ |
-| $132$ | $39076665563/1000000000$ | $1369155/131072$ | $133$ | $19545879987/500000000$ | $11195257/1048576$ |
-| $134$ | $19553370659/500000000$ | $11087403/1048576$ | $135$ | $1564864451/40000000$ | $10994333/1048576$ |
-| $136$ | $39136371489/1000000000$ | $5600687/524288$ | $137$ | $39151023569/1000000000$ | $2734483/262144$ |
-| $138$ | $611962017/15625000$ | $1434547/131072$ | $139$ | $2448750599/62500000$ | $1412459/131072$ |
-| $140$ | $39194346563/1000000000$ | $5431721/524288$ | $141$ | $19604290749/500000000$ | $11137243/1048576$ |
-| $142$ | $39222715833/1000000000$ | $5591301/524288$ | $143$ | $19618375489/500000000$ | $2875971/262144$ |
-| $144$ | $39250688317/1000000000$ | $11283481/1048576$ | $145$ | $19632264601/500000000$ | $5510907/524288$ |
-| $146$ | $39278274961/1000000000$ | $10921485/1048576$ | $147$ | $39291926891/1000000000$ | $1379733/131072$ |
-| $148$ | $7861097253/200000000$ | $1394285/131072$ | $149$ | $3931895433/100000000$ | $10722335/1048576$ |
-| $150$ | $19666166153/500000000$ | $5565125/524288$ | $151$ | $39345621391/1000000000$ | $11031963/1048576$ |
-| $152$ | $39358822759/1000000000$ | $11494533/1048576$ | $153$ | $984298439/25000000$ | $2767893/262144$ |
-| $154$ | $19692483461/500000000$ | $1374253/131072$ | $155$ | $39397911951/1000000000$ | $10928949/1048576$ |
-| $156$ | $9852693433/250000000$ | $1426653/131072$ | $157$ | $2463972083/62500000$ | $5466125/524288$ |
-| $158$ | $4929531473/125000000$ | $5417395/524288$ | $159$ | $19724435061/500000000$ | $11087941/1048576$ |
-| $160$ | $9865352337/250000000$ | $5994925/524288$ | $161$ | $2467116903/62500000$ | $11156165/1048576$ |
-| $162$ | $9871563597/250000000$ | $1367409/131072$ | $163$ | $39498562119/1000000000$ | $11190919/1048576$ |
-| $164$ | $39510794573/1000000000$ | $356821/32768$ | $165$ | $7904590533/200000000$ | $11099007/1048576$ |
-| $166$ | $19767518647/500000000$ | $1405631/131072$ | $167$ | $19773524671/500000000$ | $5488491/524288$ |
-| $168$ | $9889747419/250000000$ | $5567105/524288$ | $169$ | $39570859147/1000000000$ | $2808067/262144$ |
-| $170$ | $1236958081/31250000$ | $5757391/524288$ | $171$ | $39594388831/1000000000$ | $84601/8192$ |
-| $172$ | $39606050671/1000000000$ | $1377439/131072$ | $173$ | $39617644907/1000000000$ | $10975783/1048576$ |
-| $174$ | $9907293079/250000000$ | $5536613/524288$ | $175$ | $7928126733/200000000$ | $5464791/524288$ |
-| $176$ | $9913007427/250000000$ | $693137/65536$ | $177$ | $39663361183/1000000000$ | $2777021/262144$ |
-| $178$ | $19837314409/500000000$ | $5616237/524288$ | $179$ | $39685833329/1000000000$ | $2794507/262144$ |
-| $180$ | $39696975419/1000000000$ | $1411527/131072$ | $181$ | $1985402789/50000000$ | $11418925/1048576$ |
-| $182$ | $9929768773/250000000$ | $5541089/524288$ | $183$ | $39730034023/1000000000$ | $86331/8192$ |
-| $184$ | $39740933233/1000000000$ | $10924019/1048576$ | $185$ | $4968971671/125000000$ | $11352477/1048576$ |
-| $186$ | $7952511013/200000000$ | $11083585/1048576$ | $187$ | $39773278951/1000000000$ | $5596847/524288$ |
-| $188$ | $39783945643/1000000000$ | $11266761/1048576$ | $189$ | $9948638937/250000000$ | $11116775/1048576$ |
-| $190$ | $19902554931/500000000$ | $11090999/1048576$ | $191$ | $19907804287/500000000$ | $10876111/1048576$ |
-| $192$ | $19913026231/500000000$ | $10877383/1048576$ | $193$ | $7967288419/200000000$ | $5535137/524288$ |
-| $194$ | $9961694509/250000000$ | $5516461/524288$ | $195$ | $7971412167/200000000$ | $2754013/262144$ |
-| $196$ | $9966822759/250000000$ | $11172457/1048576$ | $197$ | $1595098767/40000000$ | $11011323/1048576$ |
-| $198$ | $39887595779/1000000000$ | $10945211/1048576$ | $199$ | $39897671367/1000000000$ | $11047679/1048576$ |
-| $200$ | $39907696451/1000000000$ | $5497043/524288$ | $201$ | $19958835767/500000000$ | $11113627/1048576$ |
-| $202$ | $4990949639/125000000$ | $2745969/262144$ | $203$ | $9984368419/250000000$ | $2818363/262144$ |
-| $204$ | $7989460341/200000000$ | $5554555/524288$ | $205$ | $9989270419/250000000$ | $10965173/1048576$ |
-| $206$ | $7993362811/200000000$ | $5587139/524288$ | $207$ | $4997062413/125000000$ | $10871407/1048576$ |
-| $208$ | $39986137877/1000000000$ | $5480941/524288$ | $209$ | $19997865111/500000000$ | $11199993/1048576$ |
-| $210$ | $40005276779/1000000000$ | $5451785/524288$ | $211$ | $8002955597/200000000$ | $11546931/1048576$ |
-| $212$ | $40024234267/1000000000$ | $5537789/524288$ | $213$ | $40033646049/1000000000$ | $11244795/1048576$ |
-| $214$ | $10010753437/250000000$ | $11169361/1048576$ | $215$ | $20026168887/500000000$ | $11375067/1048576$ |
-| $216$ | $40061618533/1000000000$ | $5687963/524288$ | $217$ | $1602834257/40000000$ | $10940673/1048576$ |
-| $218$ | $40080051843/1000000000$ | $5661993/524288$ | $219$ | $40089205177/1000000000$ | $11016065/1048576$ |
-| $220$ | $4009831681/100000000$ | $2809935/262144$ | $221$ | $40107387121/1000000000$ | $2799199/262144$ |
-| $222$ | $40116416481/1000000000$ | $5534377/524288$ | $223$ | $40125405261/1000000000$ | $2734145/262144$ |
-| $224$ | $40134353821/1000000000$ | $11015695/1048576$ | $225$ | $20071631261/500000000$ | $10995937/1048576$ |
-| $226$ | $10038032929/250000000$ | $10976661/1048576$ | $227$ | $40160961753/1000000000$ | $11237701/1048576$ |
-| $228$ | $2510609561/62500000$ | $10878493/1048576$ | $229$ | $1607140229/40000000$ | $2740421/262144$ |
-| $230$ | $8037444067/200000000$ | $11772971/1048576$ | $231$ | $40195897139/1000000000$ | $11331923/1048576$ |
-| $232$ | $40204536461/1000000000$ | $10986927/1048576$ | $233$ | $321705109/8000000$ | $11151739/1048576$ |
-| $234$ | $10055425987/250000000$ | $11140981/1048576$ | $235$ | $20115116373/500000000$ | $11508763/1048576$ |
-| $236$ | $2514920333/62500000$ | $5523023/524288$ | $237$ | $20123591/500000$ | $5495809/524288$ |
-| $238$ | $8051120613/200000000$ | $11349239/1048576$ | $239$ | $40263988821/1000000000$ | $1462987/131072$ |
-| $240$ | $10068084891/250000000$ | $11002325/1048576$ | $241$ | $8056131117/200000000$ | $5582397/524288$ |
-| $242$ | $4028893717/100000000$ | $11168657/1048576$ | $243$ | $10074296151/250000000$ | $5582415/524288$ |
-| $244$ | $5038174771/125000000$ | $5486767/524288$ | $245$ | $40313578139/1000000000$ | $11074329/1048576$ |
-| $246$ | $40321724789/1000000000$ | $11190943/1048576$ | $247$ | $40329838391/1000000000$ | $11071903/1048576$ |
-| $248$ | $4033791921/100000000$ | $1364291/131072$ | $249$ | $40345967511/1000000000$ | $11143331/1048576$ |
-| $250$ | $40353983553/1000000000$ | $11259813/1048576$ | $251$ | $10090491899/250000000$ | $11169847/1048576$ |
-| $252$ | $40369919893/1000000000$ | $11163615/1048576$ | $253$ | $8075568139/200000000$ | $11401027/1048576$ |
-| $254$ | $10096432563/250000000$ | $5426729/524288$ | $255$ | $5049198601/125000000$ | $5602957/524288$ |
-| $256$ | $40401416607/1000000000$ | $5661921/524288$ | $257$ | $40409213887/1000000000$ | $5461519/524288$ |
-| $258$ | $40416980887/1000000000$ | $5598295/524288$ | $259$ | $40424717841/1000000000$ | $343877/32768$ |
-| $260$ | $2021621249/50000000$ | $11245531/1048576$ | $261$ | $10110025633/250000000$ | $11011939/1048576$ |
-| $262$ | $1617910029/40000000$ | $5492105/524288$ | $263$ | $20227684891/500000000$ | $5587315/524288$ |
-| $264$ | $10115739981/250000000$ | $1390341/131072$ | $265$ | $4047052137/100000000$ | $11239969/1048576$ |
-| $266$ | $8095610867/200000000$ | $10979491/1048576$ | $267$ | $20242779517/500000000$ | $11137645/1048576$ |
-| $268$ | $40493035679/1000000000$ | $11033009/1048576$ | $269$ | $40500484477/1000000000$ | $10879653/1048576$ |
-| $270$ | $10126976409/250000000$ | $1376443/131072$ | $271$ | $40515299359/1000000000$ | $11008365/1048576$ |
-| $272$ | $810453317/20000000$ | $1387049/131072$ | $273$ | $10132501327/250000000$ | $5444931/524288$ |
-| $274$ | $4053731793/100000000$ | $2730539/262144$ | $275$ | $40544603913/1000000000$ | $11170345/1048576$ |
-| $276$ | $40551863449/1000000000$ | $10902089/1048576$ | $277$ | $4055909673/100000000$ | $2841447/262144$ |
-| $278$ | $8113260789/200000000$ | $2770113/262144$ | $279$ | $40573485281/1000000000$ | $2762457/262144$ |
-| $280$ | $10145160231/250000000$ | $2807409/262144$ | $281$ | $2536735691/62500000$ | $10967103/1048576$ |
-| $282$ | $2029743793/50000000$ | $11211637/1048576$ | $283$ | $40601955513/1000000000$ | $11025715/1048576$ |
-| $284$ | $20304505097/500000000$ | $5641975/524288$ | $285$ | $20308020039/500000000$ | $5519147/524288$ |
-| $286$ | $40623045339/1000000000$ | $5556563/524288$ | $287$ | $40630026149/1000000000$ | $11276315/1048576$ |
-| $288$ | $20318491339/500000000$ | $2737765/262144$ | $289$ | $20321957547/500000000$ | $5597447/524288$ |
-| $290$ | $10162705891/250000000$ | $11073337/1048576$ | $291$ | $10164427063/250000000$ | $2760357/262144$ |
-| $292$ | $20332284661/500000000$ | $11127105/1048576$ | $293$ | $5083925867/125000000$ | $11067627/1048576$ |
-| $294$ | $10169555313/250000000$ | $1382339/131072$ | $295$ | $4068501243/100000000$ | $2827671/262144$ |
-| $296$ | $20345890313/500000000$ | $1354391/131072$ | $297$ | $8139705199/200000000$ | $11051313/1048576$ |
-| $298$ | $40705248691/1000000000$ | $11233935/1048576$ | $299$ | $636124201/15625000$ | $11121947/1048576$ |
-| $300$ | $40718626667/1000000000$ | $10902911/1048576$ | $301$ | $40725282247/1000000000$ | $11105141/1048576$ |
-| $302$ | $5091489469/125000000$ | $10957227/1048576$ | $303$ | $40738527329/1000000000$ | $11107547/1048576$ |
-| $304$ | $127328491/3125000$ | $11145485/1048576$ | $305$ | $40751685271/1000000000$ | $1382543/131072$ |
-| $306$ | $20379115961/500000000$ | $11127459/1048576$ | $307$ | $40764757213/1000000000$ | $11050761/1048576$ |
-| $308$ | $10192815321/250000000$ | $11195269/1048576$ | $309$ | $40777744271/1000000000$ | $2782925/262144$ |
-| $310$ | $40784206313/1000000000$ | $1371381/131072$ | $311$ | $20395323771/500000000$ | $5658363/524288$ |
-| $312$ | $40797068093/1000000000$ | $5555605/524288$ | $313$ | $40803468099/1000000000$ | $5601153/524288$ |
-| $314$ | $40809847689/1000000000$ | $11518291/1048576$ | $315$ | $8163241399/200000000$ | $11099961/1048576$ |
-| $316$ | $8164509229/200000000$ | $11128019/1048576$ | $317$ | $8165773053/200000000$ | $11144621/1048576$ |
-| $318$ | $40835164483/1000000000$ | $11032295/1048576$ | $319$ | $40841443923/1000000000$ | $11193597/1048576$ |
-| $320$ | $40847703709/1000000000$ | $11049349/1048576$ | $321$ | $10213485991/250000000$ | $10858757/1048576$ |
-| $322$ | $40860164809/1000000000$ | $696973/65536$ | $323$ | $10216591591/250000000$ | $5559089/524288$ |
-| $324$ | $40872548749/1000000000$ | $5689709/524288$ | $325$ | $20439356041/500000000$ | $11230783/1048576$ |
-| $326$ | $255530353/6250000$ | $1371837/131072$ | $327$ | $40890982059/1000000000$ | $2763175/262144$ |
-| $328$ | $20448544467/500000000$ | $5557497/524288$ | $329$ | $40903177219/1000000000$ | $1369511/131072$ |
-| $330$ | $40909247027/1000000000$ | $11000093/1048576$ | $331$ | $10228824617/250000000$ | $5659597/524288$ |
-| $332$ | $8184266331/200000000$ | $10842101/1048576$ | $333$ | $20463673349/500000000$ | $5840475/524288$ |
-| $334$ | $5116667963/125000000$ | $5658405/524288$ | $335$ | $40939322781/1000000000$ | $11304999/1048576$ |
-| $336$ | $20472642019/500000000$ | $11142941/1048576$ | $337$ | $20475613789/500000000$ | $5443685/524288$ |
-| $338$ | $40957153509/1000000000$ | $5673801/524288$ | $339$ | $10240765483/250000000$ | $11003065/1048576$ |
-| $340$ | $40968952953/1000000000$ | $11099961/1048576$ | $341$ | $2560926667/62500000$ | $10950465/1048576$ |
-| $342$ | $5122585399/125000000$ | $5491821/524288$ | $343$ | $10246630653/250000000$ | $10984593/1048576$ |
-| $344$ | $5124043129/125000000$ | $11001253/1048576$ | $345$ | $5124768819/125000000$ | $2714055/262144$ |
-| $346$ | $10250984817/250000000$ | $5627991/524288$ | $347$ | $20504855639/500000000$ | $11057437/1048576$ |
-| $348$ | $41015466677/1000000000$ | $11027597/1048576$ | $349$ | $20510602781/500000000$ | $2784201/262144$ |
-| $350$ | $41026928027/1000000000$ | $5566709/524288$ | $351$ | $8206526833/200000000$ | $5618627/524288$ |
-| $352$ | $41038324069/1000000000$ | $11135379/1048576$ | $353$ | $41043997831/1000000000$ | $5607119/524288$ |
-| $354$ | $5131206943/125000000$ | $5468749/524288$ | $355$ | $41055297297/1000000000$ | $5562419/524288$ |
-| $356$ | $41060923179/1000000000$ | $11141943/1048576$ | $357$ | $41066533281/1000000000$ | $5674715/524288$ |
-| $358$ | $4107212769/100000000$ | $2807753/262144$ | $359$ | $8215541299/200000000$ | $2802885/262144$ |
-| $360$ | $41083269781/1000000000$ | $1365299/131072$ | $361$ | $20544408817/500000000$ | $5668845/524288$ |
-| $362$ | $41094350141/1000000000$ | $5542637/524288$ | $363$ | $20549933693/500000000$ | $10949115/1048576$ |
-| $364$ | $41105369453/1000000000$ | $5584225/524288$ | $365$ | $1644434257/40000000$ | $10990803/1048576$ |
-| $366$ | $642442631/15625000$ | $11500925/1048576$ | $367$ | $20560892707/500000000$ | $10939111/1048576$ |
-| $368$ | $20563613797/500000000$ | $5823365/524288$ |  |  |  |
-
-These upper bounds use the same interval coefficients, error $\delta_{11}$ and ordered finite-endpoint recurrence. Complete squared-row bounds are inconclusive for all 367 blocks; this supplies no counterexample. For each block, continue with the complete rounded fourth power above: let $R_p$ be the componentwise truncation of $EQ_p^2$ toward zero, let $B_p$ be an integer upper bound on the maximum of twice the absolute row sums of $R_p^2$, and choose an integer $r_p$ satisfying
-
-$$
-\begin{aligned}
-2(r_p-1)^2&<B_p\le2r_p^2,\\
-\|Q_p^2\|&\le\frac{r_p+11264}{4096},\\
-C_p^{\mathrm{old}}&=\frac{\left\lceil D\sqrt{(r_p+11264)/4096}\right\rceil}{D}+\delta_{11}.
-\end{aligned}
-$$
-
-Except at $p=2,3$, the table uses $C_p=C_p^{\mathrm{old}}$. These two carriers use complete row bounds for their original rounding errors, retaining the original $B_p,r_p$, Gamma endpoints and matrices. Put $n=5632$; both components $\Re U_{p,ij},\Im U_{p,ij}$ of the Gaussian-integer remainder have absolute value below $P$. The preceding rational chords and integer ceilings bound twice the complex modulus:
-
-$$
-\begin{aligned}
-A_p&:=DQ_p,\qquad P:=D^2/E=2^{28},\qquad U_p:=A_p^2-PR_p,\\
-Q_p^2-R_p/E&=U_p/D^2,\\
-\chi(x,y)&:=\begin{cases}
-2x+\lceil2y/5\rceil,&12y\le5x,\\
-\lceil(7x+4y)/4\rceil,&12y>5x,\ 4y\le3x,\\
-\lceil(53x+46y)/35\rceil,&4y>3x,
-\end{cases}\\
-H_p&:=\max_i\sum_j\chi\left(\max(|\Re U_{p,ij}|,|\Im U_{p,ij}|),\min(|\Re U_{p,ij}|,|\Im U_{p,ij}|)\right),\\
-\|Q_p^2-R_p/E\|&\le H_p/(2D^2),\qquad
-\|Q_p\|^2\le r_p/E+H_p/(2D^2),\\
-2(k_p-1)^2&<2r_pP+H_p\le2k_p^2,\qquad C_p=k_p/D+\delta_{11}.
-\end{aligned}
-$$
-
-Componentwise truncation preserves Hermitian symmetry, so the row bound also controls columns; the finite Schur inequality follows by applying weighted Cauchy–Schwarz to each row and then summing. This uses the Euclidean identities $\|Q_p^2\|=\|Q_p\|^2$ and $\|R_p^2\|=\|R_p\|^2$ for Hermitian matrices, without requiring the truncated $R_p$ to be positive semidefinite. The [complete error rows, reproduction sources and original matrix hashes](https://gist.github.com/AlyciaBHZ/c988ecc2506837909aa8547f55914684/89c8c70c695d9c1d55b5873a3124b8a7ee5afb6d) give the following table, with $\ell_{11}:=1435648021/344064000$; $i_*$ is the zero-based maximizing row:
-
-| $p$ | $(B_p,r_p)$ | $H_p$ | $i_*$ | $k_p$ | $L_p/2-C_p$ | $L_p/2-C_p-\ell_{11}$ |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| $2$ | $(351676337050,419331)$ | $2345212417286$ | $2829$ | $10664705$ | $10376297703021/2048000000000$ | $38446249138441/43008000000000$ |
-| $3$ | $(418788713682,457597)$ | $2342841513839$ | $2817$ | $11135829$ | $2057305236341/409600000000$ | $7312209438161/8601600000000$ |
-
-The two upward square roots satisfy these doubled integer-square comparisons, respectively:
-
-$$
-\begin{aligned}
-227471822815232&<227471828817158\le227471865474050,\\
-248013330491168&<248013360232303\le248013375034482.
-\end{aligned}
-$$
-
-The complete error enumeration covers $11264$ scalar rows and $63438848$ scalar entries. All original coefficient-array hashes and both rounded-matrix hashes match the original receipts, so the original fourth-power bounds remain applicable. Arbitrary-precision direct products check $1210$ first-square entries; an independent direct signed-$128$-bit producer recomputes eight complete rows, including both endpoints, the middle and both actual maximizing rows, agreeing with the complete enumeration. This is not an independent full audit. For maximum coefficient component $M_q$, the checks $512^2\cdot11M_q^2<2^{62}$ and $99\cdot6\cdot512\cdot11M_q^2<2^{63}$ cover the actual signed-$64$-bit products, endpoint recurrence and chord operations; error-row sums use $128$-bit accumulators with $H_p<3nP<2^{61}$. The complete Gamma tail, product order and both finite endpoints remain present.
-
-Coefficients and complex products use signed $64$-bit integers, and first-square row sums use $128$-bit integers; the fourth-power check $8n^2M_R^2<2^{61}$ also covers the complete chord row sums, where $n=5632$ and $M_R$ is the largest absolute component of $R_p$. All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The 367 complete fourth powers cover $2066944$ scalar rows and $5821547776$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $222035$ first-square entries and $1835$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence $\min_{2\le p\le368}(L_p/2-C_p)=L_3/2-C_3=2057305236341/409600000000$, and $L_3/2-C_3-149240179/125000000=7679543057719/2048000000000>0$.
-
-The same argument covers any certified carrier set. For a nonempty finite set $I\subseteq\{2,\ldots,368\}$ of certified positive carriers, put $m_I:=\min_{p\in I}(L_p/2-C_p)$ and $\ell_{11}:=1435648021/344064000$. The signed subspace $|p|\in I$ has dimension $2\lvert I\rvert\cdot5632$; conjugation covers negative carriers. Every nonzero $f$ retains the complete Gamma form, all arithmetic terms and all crossings, and satisfies $\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}>m_I-\ell_{11}$.
-
-The complete integer receipts give a minimizing carrier $p_*$, its fourth-power integer parameters and both exact endpoints:
-
-| $I$ | $p_*$ | $(B_{p_*},r_{p_*})$ | $m_I$ | $m_I-\ell_{11}$ |
-| ---: | ---: | ---: | ---: | ---: |
-| $17\le p\le32$ | $17$ | $(390093674892,441642)$ | $14053200080869/2048000000000$ | $115661199073249/43008000000000>5/2$ |
-| $33\le p\le48$ | $33$ | $(410642098240,453124)$ | $7570177576967/1024000000000$ | $69245727803807/21504000000000>3$ |
-| $49\le p\le64$ | $49$ | $(413575022225,454739)$ | $994504307471/128000000000$ | $19337180585657/5376000000000>7/2$ |
-| $65\le p\le80$ | $67$ | $(395679085151,444792)$ | $4196807467611/512000000000$ | $43268956163581/10752000000000>4$ |
-| $81\le p\le96$ | $96$ | $(492136023583,496053)$ | $16341638467299/2048000000000$ | $163718405188279/43008000000000>19/5$ |
-| $97\le p\le112$ | $105$ | $(411021105952,453333)$ | $17505910261657/2048000000000$ | $188168112869797/43008000000000>35/8$ |
-| $113\le p\le128$ | $121$ | $(449336671628,473992)$ | $17316710533291/2048000000000$ | $184194918574111/43008000000000>17/4$ |
-| $129\le p\le144$ | $129$ | $(453199014698,476025)$ | $4350295203781/512000000000$ | $46492198623151/10752000000000>17/4$ |
-| $145\le p\le160$ | $160$ | $(528143703482,513880)$ | $8495403695551/1024000000000$ | $88675476294071/21504000000000>4$ |
-| $161\le p\le176$ | $170$ | $(446882388662,472696)$ | $9021416902229/1024000000000$ | $99721753634309/21504000000000>9/2$ |
-| $177\le p\le192$ | $181$ | $(431686288720,464590)$ | $3671692245619/409600000000$ | $41214336632999/8601600000000>19/4$ |
-| $193\le p\le208$ | $203$ | $(409364445629,452419)$ | $4719378026681/512000000000$ | $54242937904051/10752000000000>5$ |
-| $209\le p\le224$ | $211$ | $(452066728512,475430)$ | $3684506609453/409600000000$ | $41483438273513/8601600000000>19/4$ |
-| $225\le p\le240$ | $230$ | $(489791720368,494870)$ | $3631525927733/409600000000$ | $40370843957393/8601600000000>9/2$ |
-| $241\le p\le256$ | $253$ | $(428893194607,463084)$ | $3815855602461/409600000000$ | $44241767126681/8601600000000>5$ |
-| $257\le p\le272$ | $260$ | $(405181186096,450101)$ | $3887775089029/409600000000$ | $45752076344609/8601600000000>21/4$ |
-| $273\le p\le288$ | $277$ | $(423431784549,460126)$ | $966685518201/102400000000$ | $11327595750971/2150400000000>21/4$ |
-| $289\le p\le304$ | $295$ | $(414994579937,455519)$ | $978513652041/102400000000$ | $11575986561611/2150400000000>21/4$ |
-| $305\le p\le320$ | $314$ | $(447445089671,472994)$ | $19292621924161/2048000000000$ | $225689057782381/43008000000000>5$ |
-| $321\le p\le336$ | $333$ | $(474161211946,486910)$ | $9547623775001/1024000000000$ | $110772097962521/21504000000000>5$ |
-| $337\le p\le352$ | $338$ | $(420633418744,458603)$ | $9888420018483/1024000000000$ | $117928819075643/21504000000000>21/4$ |
-| $353\le p\le368$ | $368$ | $(468445680410,483966)$ | $9683380762503/1024000000000$ | $113622994700063/21504000000000>21/4$ |
-| $2\le p\le368$ | $3$ | $(418788713682,457597)$ | $2057305236341/409600000000$ | $7312209438161/8601600000000>17/20$ |
-
-The weakest matching endpoint can be interior: on $177\le|p|\le192$ it occurs at $p=181$, with strict margin $356736632999/8601600000000$ above $19/4$. The minimum for $193\le|p|\le208$ occurs at $p=203$, with strict margin $482937904051/10752000000000$ above $5$. The minimum for $209\le|p|\le224$ occurs at $p=211$, with strict margin $625838273513/8601600000000$ above $19/4$; its certificate floor is below the preceding subband's $5$. The minimum for $225\le|p|\le240$ occurs at $p=230$, with strict margin $1663643957393/8601600000000$ above $9/2$; its certificate floor is again below the preceding subband's $19/4$. The minimum for $241\le|p|\le256$ occurs at $p=253$, with strict margin $1233767126681/8601600000000$ above $5$. The minimum for $257\le|p|\le272$ occurs at $p=260$, with strict margin $593676344609/8601600000000$ above $21/4$. The minimum for $273\le|p|\le288$ occurs at $p=277$, with strict margin $37995750971/2150400000000$ above $21/4$. The minimum for $289\le|p|\le304$ occurs at $p=295$, with strict margin $286386561611/2150400000000$ above $21/4$. The minimum for $305\le|p|\le320$ occurs at $p=314$, with strict margin $10649057782381/43008000000000$ above $5$; this certificate floor is below $21/4$ by $102942217619/43008000000000$, which does not refute a stronger bound for the actual form. The minimum for $321\le|p|\le336$ occurs at $p=333$, with strict margin $3252097962521/21504000000000$ above $5$. The minimum for $337\le|p|\le352$ occurs at $p=338$, with strict margin $5032819075643/21504000000000$ above $21/4$. The minimum for $353\le|p|\le368$ occurs at $p=368$, with strict margin $726994700063/21504000000000$ above $21/4$. Gamma growth alone identifies neither the minimum nor monotonicity of the certified floor. The certificate for $81\le|p|\le96$ still gives only a floor above $19/5$; it neither establishes nor refutes the stronger floor $4$. Every $m_I$ for a $16$-carrier subband in the table strictly exceeds the $p=3$ matching endpoint. Joining bands takes the minimum matching endpoint and subtracts the complete crossing loss once; separate bands' lower bounds cannot be added.
-
-The final row takes $I=\{2,\ldots,368\}$, comprising 734 signed carriers, and proves positivity of the complete mixed form on dimension $4133888$, with strict margin $849438161/8601600000000$ above $17/20$. Orthogonal compression cannot increase the complete crossing-error operator norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Each $16$-positive-carrier subband has dimension $180224$.
-
-Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $4145152$-dimensional band $1\le|p|\le368$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
-
-The lowest carrier satisfies $L_1/2-C_1-149240179/125000000=5785096809621/2048000000000>14/5$, and all 367 blocks in the table exceed the same target. Thus, on the exact weighted Gamma form domain, the carrier union $\mathcal P:=\{p:1\le|p|\le368\}\cup\{p:|p|\ge150000\}$ admits the same complete crossing budget and the preceding common floor strictly above $-3$, retaining all coupling between low and high carriers.
-
-$$
-\mathcal D_{\mathcal P}=\left\{(c_p)_{p\in\mathcal P}:c_p\in\mathbb C^{5632},\quad\sum_{p\in\mathcal P}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
-$$
-
-Finite carrier sums form a core for this domain: weighted diagonal tails tend to zero and the complete crossing error is bounded. Every nonzero coefficient family has a nonzero component with a strictly positive diagonal margin, so the strict lower bound survives form closure.
-
-For the corresponding floor on the entire eleven-sector space, a sufficient remaining obligation is to certify every complete matching block with $369\le p\le149999$ by proving $L_p/2-\|V^{pp}\|>149240179/125000000$. These $149631$ positive blocks remain unresolved. Nine-sector certificates cannot replace these enlarged blocks. The other $1013$ phase sectors, the full continuous tail and the finite-rank-corrected $17/2$ Schur gap remain unresolved. These finite-band results are manual integer-certificate arguments, not Lean verification.
-
-All results above are manual derivations (`ARGUED`). The reference baseline remains the $76{,}149$-line compact Dirichlet GRH proof (November 25, 2026) and the [Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Classical RH and Dirichlet GRH have existing frozen Lean proofs; general Dedekind, Hecke and Artin GRH, zero simplicity and an independent complete human-readable proof retain their separate outstanding obligations.
+The lowest carriers require enlarged integer norm certificates. Their matching bounds incur the common crossing debit once; see the [lowest carriers](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-low-carriers) and [mixed carrier-band floors](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-mixed-floors).

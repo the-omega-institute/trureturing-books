@@ -429,10 +429,10 @@ $$
 $$
 在同一四顶点实验上，加上相同归一化后的根处交叉差，在 $N=35$ 时落在 $(0.13284409178549,0.13284409178551)$，在 $N=207$ 时落在 $(0.13053346376326,0.13053346376328)$，在 $N=1222$ 时落在 $(0.12510277136495,0.12510277136498)$。每项乘积先在整张图上复合，再压缩至根。
 
-区间复算使用 SymPy、mpmath 与 python-flint。从仓库根目录运行。
+区间复算使用 SymPy、mpmath 与 python-flint。从实验仓库根目录运行。
 
 ~~~sh
-python3 books/omega-unification/replay/rational-spin-resonant-clock.py
+python3 experiments/ch39-omega-research/replay/rational-spin-resonant-clock.py
 ~~~
 
 ## 同一原生生成元上的有向字簇与素数钟 {#ou-original-prime-directed-clusters}
@@ -776,10 +776,10 @@ $$
 
 在实际四顶点图上取 $m=1$、$t=1/4$、$\varepsilon=1/2$、$N=35$。Arb 给出低于 $14$ 的正纵坐标个数为零、低于 $15$ 的个数为一。复算使用各网格平方以内的全部素数幂，并将 $[14,15]$ 分成 1024 个闭频率区间。复根读数与首个纵坐标构成的全区间模板之差，模长小于 $0.074573$。在整个区间内 $|Z_{35}|>0.6657$，所以阈值 $1/2$ 保留整个区间。$\Im Z_{35}$ 的导数介于 $-1.027$ 与 $-0.1249$。唯一过零点在 $(14.1247859813,14.1247859815)$，经认证的首个纵坐标高出 $(0.0099391602,0.0099391605)$。这个相位过零点给出一个有限网格候选，其中心偏差已有区间界。
 
-从仓库根目录用 SymPy 和 python-flint 运行区间复算。
+从实验仓库根目录用 SymPy 和 python-flint 运行区间复算。
 
 ~~~sh
-python3 books/omega-unification/replay/rh-resonant-scan-finite-arb.py
+python3 experiments/ch39-omega-research/replay/rh-resonant-scan-finite-arb.py
 ~~~
 
 ## 用等钟后续路径恢复可复合输运类 {#ou-actual-composable-transport}
@@ -807,7 +807,7 @@ $$
 下列复算核验精确有理乘积以及 Gram 矩阵的正主元。
 
 ~~~sh
-python3 books/omega-unification/replay/rational-spin-context.py
+python3 experiments/ch39-omega-research/replay/rational-spin-context.py
 ~~~
 
 ### 六个等钟迹确定切向输运 {#ou-actual-six-tangent-traces}
@@ -838,7 +838,7 @@ $$
 对非零整数四元数 $X,Y$，同一观测给出直接的射线判定。令 $N$ 为范数平方，行采用观测约定的共轭后坐标。观测相等写成 $(D_i\cdot X)^2N(Y)=(D_i\cdot Y)^2N(X)$。取一行使 $\beta=D_i\cdot X\ne0$，置 $\alpha=D_i\cdot Y$。于是 $\alpha^2N(X)=\beta^2N(Y)$，且 $\alpha\ne0$。整数向量 $\alpha X-\beta Y$ 与 $\alpha X+\beta Y$ 正交。由同一个平方差恒等式，每行对两向量之一的读数必为零。互补行的论证给出其中一个向量为零，得到整数射线乘子。反向由二次缩放得到。
 
 ~~~sh
-python3 books/omega-unification/replay/rational-six-tangent-traces.py
+python3 experiments/ch39-omega-research/replay/rational-six-tangent-traces.py
 ~~~
 
 ## 有理标记闭路的精确总钟 {#ou-actual-rational-swapped-closure}
@@ -878,5 +878,5 @@ $$
 下列命令可复算这些有理弧读数。
 
 ~~~sh
-python3 books/omega-unification/replay/rational-swapped-arc-replay.py
+python3 experiments/ch39-omega-research/replay/rational-swapped-arc-replay.py
 ~~~

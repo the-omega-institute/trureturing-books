@@ -16,7 +16,7 @@
 
 取 $\lambda=76801/90801$，两路各自的全正票、全负票概率均为 $87049/604160$。另一种报告只在分票时记多数票的符号，将两种全票都记为零。由零报告可等概率还原两种全票，由非零报告可等概率还原少数票的三个位置。这一还原规则对两路相同，故分票报告保留完整三票分布的总变差 $3/160$。
 
-改用经典 RH 下的实际零点 $\rho=1/2+i\gamma$，在 $|\gamma|\le T$ 内按重数给两侧纵标赋归一化权重，权重正比于 $e^{-s^2\gamma^2/T}$。用同一相位参照，取 $X=\frac{3}{5\sqrt2}\sum_{j=1}^6 w_j\cos(j\gamma\log 2)$，其中 $w=(1200849,18670,-279858,129,79009,-18799)/1000003$。在 $\sqrt{\log 2}/4\le s\le\sqrt{\log 2}$ 内，随 $T$ 增大，高斯窗的素数幂项使 $\mu$ 为负且按 $1/\log T$ 趋零，$\mathbb E X^3$ 则趋于正的傅里叶常数项。按实际 $s$ 标定共用概率，仍可使 $3\mu+\nu=0$。这一概率一致渐近于 $\kappa/\log T$，其中 $\kappa\approx2812.619548$，此时分票报告仍可还原三票分布。[高斯显式公式](ch03-s04-s04-prime-frequency-clock-filters.md) · [热谱标定的推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298025312)
+使用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)定位的实际零点 $\rho=1/2+i\gamma$，在 $|\gamma|\le T$ 内按重数给两侧纵标赋归一化权重，权重正比于 $e^{-s^2\gamma^2/T}$。用同一相位参照，取 $X=\frac{3}{5\sqrt2}\sum_{j=1}^6 w_j\cos(j\gamma\log 2)$，其中 $w=(1200849,18670,-279858,129,79009,-18799)/1000003$。在 $\sqrt{\log 2}/4\le s\le\sqrt{\log 2}$ 内，随 $T$ 增大，高斯窗的素数幂项使 $\mu$ 为负且按 $1/\log T$ 趋零，$\mathbb E X^3$ 则趋于正的傅里叶常数项。按实际 $s$ 标定共用概率，仍可使 $3\mu+\nu=0$。这一概率一致渐近于 $\kappa/\log T$，其中 $\kappa\approx2812.619548$，此时分票报告仍可还原三票分布。[高斯显式公式](ch03-s04-s04-prime-frequency-clock-filters.md) · [热谱标定的推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298025312)
 
 <a id="ou-shared-clock-six-records"></a>
 
@@ -279,46 +279,13 @@ $$
 r(D)=\tfrac12\sqrt{1-S_7(D)/S_{11}(D)},\qquad r(D_0)\approx0.045360708.
 $$
 
-在等号处取 $w_{11}=1/2+r(D_0)$、$w_7=1/2$，两钟恰好打平。更大的误差半径允许 $7$ 反超 $11$。若两个高度还可各偏离真值 $0.005$，则共同间距落在 $[D_0-0.01,D_0+0.01]$。在这个区间内，$11$ 保持等曝光首位，$7$ 仍是最强的竞争者，且 $S_7/S_{11}$ 严格递减。锐半径因此为 $r(D_0-0.01)\approx0.030763532$。取 $a=\gamma_1+0.005$、$b=\gamma_2-0.005$，再让 $11$ 取这一间距的端点权重、$7$ 保持等曝光，两钟恰好打平。这里限制的是曝光比例和高度的误差，射线标定中的加权欧氏半径则约束原始强度误差。[等曝光的间距证书](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389119850) · [权重阈值与覆盖全区间的 32 个 Arb 区间](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389433954) · [权重阈值区间代码的固定版本](https://github.com/the-omega-institute/trureturing-books/blob/8619709aecd330cef470e3327aaa768146062518/books/omega-unification/zh/appendix-g-fixed-clock-shutters.md#ou-two-height-exposure-weight-arb)
+在等号处取 $w_{11}=1/2+r(D_0)$、$w_7=1/2$，两钟恰好打平。更大的误差半径允许 $7$ 反超 $11$。若两个高度还可各偏离真值 $0.005$，则共同间距落在 $[D_0-0.01,D_0+0.01]$。在这个区间内，$11$ 保持等曝光首位，$7$ 仍是最强的竞争者，且 $S_7/S_{11}$ 严格递减。锐半径因此为 $r(D_0-0.01)\approx0.030763532$。取 $a=\gamma_1+0.005$、$b=\gamma_2-0.005$，再让 $11$ 取这一间距的端点权重、$7$ 保持等曝光，两钟恰好打平。这里限制的是曝光比例和高度的误差，射线标定中的加权欧氏半径则约束原始强度误差。[等曝光的间距证书](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389119850) · [权重阈值与覆盖全区间的 32 个 Arb 区间](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389433954) · [权重阈值区间代码的固定版本](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/two-height-exposure-weight-radii.py)
 
 <a id="ou-two-height-exposure-weight-arb"></a>
 
-**两个曝光权重半径的区间复算。** 以下用 python-flint 的 192 位 Arb 球区间计算前两个正纵标。32 个闭区间覆盖允许的高度差。在每个区间上比较六只钟的强度，并检查 $S_7/S_{11}$ 的导数分子为负。末两行分别给出实测高度差及允许的左端点处的半径。
+**两个曝光权重半径的区间复算。** 复算程序用 python-flint 的 192 位 Arb 球区间计算前两个正纵标。32 个闭区间覆盖允许的高度差。在每个区间上比较六只钟的强度，并检查 $S_7/S_{11}$ 的导数分子为负。程序分别输出实测高度差及允许的左端点处的半径。
 
-```python
-from flint import acb, arb, ctx
-
-ctx.prec = 192
-primes = (2, 3, 5, 7, 11, 13)
-first, second = acb.zeta_zeros(1, 2)
-gap = second.imag - first.imag
-frequency = {p: 2 * arb(p).log() for p in primes}
-
-
-def strength(p, d):
-    return (frequency[p] * d).sin() ** 2
-
-
-def slope(p, d):
-    return frequency[p] * (2 * frequency[p] * d).sin()
-
-
-def radius(d):
-    return (1 - strength(7, d) / strength(11, d)).sqrt() / 2
-
-
-for index in range(32):
-    center = gap + arb(2 * index + 1 - 32) / 3200
-    cell = center + arb(0, arb(1) / 3200)
-    assert strength(11, cell) > strength(7, cell)
-    assert all(strength(7, cell) > strength(p, cell)
-               for p in primes if p not in (7, 11))
-    numerator = slope(7, cell) * strength(11, cell) - strength(7, cell) * slope(11, cell)
-    assert numerator < 0
-
-for d in (gap, gap - arb(1) / 100):
-    print(radius(d).str(27))
-```
+[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/two-height-exposure-weight-radii.py)
 
 <a id="ou-two-height-exposure-allocation"></a>
 

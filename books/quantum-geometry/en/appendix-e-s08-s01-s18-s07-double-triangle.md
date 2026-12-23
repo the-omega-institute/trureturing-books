@@ -314,6 +314,6 @@ $$
 
 Equality requires $\xi_7=\xi_8=g/2$, and the symmetric shifts above attain it. This optimality is within the two signed cubic coefficients specified here. Since $M_8(e)\ge R(e)$, the construction gives the one-sided global bound at the start of the section. The unrestricted optimal coefficient and the existence of a supercubic exact-defect family remain open.
 
-Run the following command from the repository root to reproduce the critical angular certificate, the strict private margins at the poles, and the outward-rounded enclosure of $C_{\mathrm{bal}}$. [Integer interval certificate](../replay/two-page-quaternion-check.py)
+Run the following command from the experiment repository root to reproduce the critical angular certificate, the strict private margins at the poles, and the outward-rounded enclosure of $C_{\mathrm{bal}}$. [Integer interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --double-triangle
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --double-triangle

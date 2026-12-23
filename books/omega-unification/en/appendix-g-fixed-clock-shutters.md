@@ -16,7 +16,7 @@ Start with a two-point model for the conditional sign mean $X$ on the first rout
 
 Set $\lambda=76801/90801$. On either route, each of the two unanimous outcomes then has probability $87049/604160$. A second report gives the majority sign on a split vote and zero on a unanimous vote. From zero, choose either unanimous outcome with equal probability. From a nonzero report, choose the position of the minority sign uniformly. This reconstruction applies to both routes, so the split-vote report preserves the full sign record's total variation of $3/160$.
 
-Now use the actual zeros $\rho=1/2+i\gamma$ under classical RH, with both signs and multiplicities included up to $|\gamma|\le T$. Normalize weights proportional to $e^{-s^2\gamma^2/T}$. With a common phase reference take $X=\frac{3}{5\sqrt2}\sum_{j=1}^6 w_j\cos(j\gamma\log 2)$, where $w=(1200849,18670,-279858,129,79009,-18799)/1000003$. For $\sqrt{\log 2}/4\le s\le\sqrt{\log 2}$ and large $T$, the Gaussian prime-power term makes $\mu$ negative and of order $1/\log T$, while $\mathbb E X^3$ tends to a positive constant Fourier coefficient. Calibrating the sharing probability at the actual $s$ again gives $3\mu+\nu=0$. The probability is uniformly asymptotic to $\kappa/\log T$ with $\kappa\approx2812.619548$, and the split-vote report again recovers the full law. [Gaussian explicit formula](ch03-s04-s04-prime-frequency-clock-filters.md) · [Heat calibration derivation and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298025312)
+Now use the actual zeros $\rho=1/2+i\gamma$ as located by [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), with both signs and multiplicities included up to $|\gamma|\le T$. Normalize weights proportional to $e^{-s^2\gamma^2/T}$. With a common phase reference take $X=\frac{3}{5\sqrt2}\sum_{j=1}^6 w_j\cos(j\gamma\log 2)$, where $w=(1200849,18670,-279858,129,79009,-18799)/1000003$. For $\sqrt{\log 2}/4\le s\le\sqrt{\log 2}$ and large $T$, the Gaussian prime-power term makes $\mu$ negative and of order $1/\log T$, while $\mathbb E X^3$ tends to a positive constant Fourier coefficient. Calibrating the sharing probability at the actual $s$ again gives $3\mu+\nu=0$. The probability is uniformly asymptotic to $\kappa/\log T$ with $\kappa\approx2812.619548$, and the split-vote report again recovers the full law. [Gaussian explicit formula](ch03-s04-s04-prime-frequency-clock-filters.md) · [Heat calibration derivation and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298025312)
 
 <a id="ou-shared-clock-six-records"></a>
 
@@ -279,46 +279,13 @@ $$
 r(D)=\tfrac12\sqrt{1-S_7(D)/S_{11}(D)},\qquad r(D_0)\approx0.045360708.
 $$
 
-At equality, $w_{11}=1/2+r(D_0)$ and $w_7=1/2$ give an exact tie. A larger radius allows $7$ to overtake $11$. If each height may also depart from its true value by $0.005$, the shared gap lies in $[D_0-0.01,D_0+0.01]$. Throughout that interval $11$ leads at equal exposure, $7$ remains the strongest competitor, and $S_7/S_{11}$ strictly decreases. The sharp radius is therefore $r(D_0-0.01)\approx0.030763532$. The tie is attained by taking $a=\gamma_1+0.005$ and $b=\gamma_2-0.005$, with an endpoint weight for $11$ and equal exposure for $7$ at this gap. These bounds concern exposure fractions and heights. The weighted Euclidean radius in the ray calibration concerns errors on the raw intensities. [Equal-exposure gap certificate](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389119850) · [Weight thresholds and 32 Arb intervals covering the gap range](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389433954) · [Pinned source of the interval calculation](https://github.com/the-omega-institute/trureturing-books/blob/8619709aecd330cef470e3327aaa768146062518/books/omega-unification/en/appendix-g-fixed-clock-shutters.md#ou-two-height-exposure-weight-arb)
+At equality, $w_{11}=1/2+r(D_0)$ and $w_7=1/2$ give an exact tie. A larger radius allows $7$ to overtake $11$. If each height may also depart from its true value by $0.005$, the shared gap lies in $[D_0-0.01,D_0+0.01]$. Throughout that interval $11$ leads at equal exposure, $7$ remains the strongest competitor, and $S_7/S_{11}$ strictly decreases. The sharp radius is therefore $r(D_0-0.01)\approx0.030763532$. The tie is attained by taking $a=\gamma_1+0.005$ and $b=\gamma_2-0.005$, with an endpoint weight for $11$ and equal exposure for $7$ at this gap. These bounds concern exposure fractions and heights. The weighted Euclidean radius in the ray calibration concerns errors on the raw intensities. [Equal-exposure gap certificate](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389119850) · [Weight thresholds and 32 Arb intervals covering the gap range](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389433954) · [Pinned source of the interval calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/two-height-exposure-weight-radii.py)
 
 <a id="ou-two-height-exposure-weight-arb"></a>
 
 **Interval calculation for the two exposure-weight radii.** The calculation uses python-flint with 192-bit Arb balls for the first two positive ordinates. Its 32 closed intervals cover the allowed height gaps. On each interval it compares all six strengths and checks that the numerator of the derivative of $S_7/S_{11}$ is negative. The two printed radii are evaluated at the measured gap and at the left endpoint of the allowed range.
 
-```python
-from flint import acb, arb, ctx
-
-ctx.prec = 192
-primes = (2, 3, 5, 7, 11, 13)
-first, second = acb.zeta_zeros(1, 2)
-gap = second.imag - first.imag
-frequency = {p: 2 * arb(p).log() for p in primes}
-
-
-def strength(p, d):
-    return (frequency[p] * d).sin() ** 2
-
-
-def slope(p, d):
-    return frequency[p] * (2 * frequency[p] * d).sin()
-
-
-def radius(d):
-    return (1 - strength(7, d) / strength(11, d)).sqrt() / 2
-
-
-for index in range(32):
-    center = gap + arb(2 * index + 1 - 32) / 3200
-    cell = center + arb(0, arb(1) / 3200)
-    assert strength(11, cell) > strength(7, cell)
-    assert all(strength(7, cell) > strength(p, cell)
-               for p in primes if p not in (7, 11))
-    numerator = slope(7, cell) * strength(11, cell) - strength(7, cell) * slope(11, cell)
-    assert numerator < 0
-
-for d in (gap, gap - arb(1) / 100):
-    print(radius(d).str(27))
-```
+[Replay source](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/two-height-exposure-weight-radii.py)
 
 <a id="ou-two-height-exposure-allocation"></a>
 

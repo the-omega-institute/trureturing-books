@@ -8,7 +8,7 @@
 
 遵循全书的三层认识论契约与离散多面体粘接原则（R3），本章严格区分三个层次：
 
-1. **Lean 内核验证的有限维桥图与开边界 MPS 定理**：在 `BridgeGraph` 模块族中，针对宽度为 $3$（指标取 $\operatorname{Fin} 3$）的双节点克罗内克桥图收缩 $\operatorname{flow}(M, N) = \sum_{r \in \operatorname{Fin} 3} M_r \otimes N_r$，我们逐条证明最大流可达引理（[@lemma-bridge-flow-attained]）、最大流不超过最小割上界命题（[@prop-bridge-flow-cut-bound]）、二次锥域内的最小割简化推论（[@cor-bridge-cone-mincut]），以及锥域内的离散量子最大流最小割定理（[@thm-bridge-quantum-maxflow-mincut]）；随后在键维数 $2$ 的一维齐次开边界矩阵乘积态（MPS）模块中，证明可观测图表内由三格点未归一化前缀边缘矩阵恢复全局纯态，至多相差一个全局单位相位（[@thm-mps-observable-phase-recovery]），以及链长 $3 + m \ge 5$ 时任意内部三格点未归一化边缘在非空开稠密主轨迹上具有同样恢复性质的内禀一般性（[@thm-mps-generic-interior-recovery]）；
+1. **Lean 内核验证的有限维桥图与开边界 MPS 定理**：在 `BridgeGraph` 模块族中，针对宽度为 $3$（指标取 $\operatorname{Fin} 3$）的双节点克罗内克桥图收缩 $\operatorname{flow}(M, N) = \sum_{r \in \operatorname{Fin} 3} M_r \otimes N_r$，我们逐条证明最大流可达引理（[@lemma-bridge-flow-attained]）、最大流不超过最小割上界命题（[@prop-bridge-flow-cut-bound]）、二次锥域内的最小割简化推论（[@cor-bridge-cone-mincut]），以及锥域内的离散量子最大流最小割定理（[@thm-bridge-quantum-maxflow-mincut]）；随后在键维数 $2$ 的一维齐次开边界矩阵乘积态（MPS）模块中，证明可观测图表内由三格点未归一化前缀边缘矩阵恢复全局纯态，至多相差一个全局单位相位（[@thm-mps-observable-phase-recovery]），以及链长 $3 + m \ge 5$ 时任意内部三格点未归一化边缘在非空开稠密主轨迹上具有同样恢复性质的内禀一般性（[@thm-mps-generic-interior-recovery]）。在相应的归一化轨迹上，两个正交全局态的全部真子系统边缘可以任意接近（[@thm-mps-no-uniform-recovery]）；
 2. **离散对数容量分片与接缝粘接图像（R3）**：通过对数腿容量坐标下的三张仿射超平面下包络（[@ex-log-capacity-facets]），展示有限维矩阵秩上界如何在离散格点上拼出多面体分片与瓶颈转移接缝；
 3. **连续统全息对偶的文献边界**：将多尺度纠缠重整化拟设（MERA）与连续统 AdS/CFT 中的 Ryu–Takayanagi（RT）极小曲面公式严格置于文献注记（[@rem-ryu-takayanagi-literature]）内，绝不把特定宽度三桥图的有限维矩阵秩定理夸大为任意张量网络或连续时空全息对偶的普遍证明。
 

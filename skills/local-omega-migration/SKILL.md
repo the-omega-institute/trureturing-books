@@ -57,7 +57,7 @@ python3 skills/local-omega-migration/omega_inventory.py --book quantum-geometry
 
 1. `git -C "$TRURETURING_DIR" fetch origin dev`，`./tbook pin --refresh`。
 2. 先改权威版本（`zh`）再同步 `en`：`lean="…"`、正文的 `lean:` 链接、视频 `film.json` 与 `scenes.js`、演示文稿的 `gid=`、可视化里的 GID，位置与顺序逐语言一致。
-3. 定理框按新的 Lean 陈述重写，假设与结论逐项对齐：`IntRatio.Equivalent` 写“两个比值相等”，有限性、非零分母一类前提照写，不沿用旧声明的措辞。`proof` 块可以说明证据所覆盖的后端及其公理依赖，结语仍是固定句。
+3. 定理框按新的 Lean 陈述重写，假设与结论逐项对齐：`IntRatio.Equivalent` 写“两个比值相等”，有限性、非零分母一类前提照写，不沿用旧声明的措辞；同族陈述保留证据支持的最强真实表述，不并列残留已被取代的旧弱版本。`proof` 块保持简明（直觉骨架及证据所覆盖的后端与公理依赖，结语仍是固定句；不抄录长段机械形式化推导，删留须双语同步）。修改 `#id` 或 `lean=` 前先核对 `books/<slug>/viz/tests/dependencies.json` 及关联 `.test.mjs` 的断言。
 4. `lean=` 有增删时运行 `python3 books/quantum-geometry/viz/lean-declaration-map/gen-data.py` 与 `node tools/node/viz-thumbs.mjs quantum-geometry lean-declaration-map`；由锁文件算数的静态图运行 `./tbook fig build --book quantum-geometry`（`PROJECT.md` 第 6 节第 6 条）。
 5. `./tbook check` 0 错误，构建并抽查受影响章节，提 PR，正文附上游 PR 链接与追踪 Issue。
 

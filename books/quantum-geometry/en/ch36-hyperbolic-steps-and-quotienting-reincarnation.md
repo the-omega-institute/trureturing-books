@@ -33,3 +33,4 @@ Within our geometric observer model (`MODEL`), the instant a bounded observer sl
 - [35.5 p-adic Zero-Carry Lookup Trees, Prime Observer Expansion, and Blocking Reincarnation](ch36-s04-padic-table-expansion.md)
 - [35.6 Zeckendorf, Pisot, and Rauzy: The Eight-Concept Self-Referential Synthesis Sandtable](ch39-s05-pisot-clifford-rauzy.md)
 - [35.7 The `trureturing` "Golden Cut" Formal Primitives and the Geometric Interpretation of Soul–Ruin Attractors](coda-s03-golden-cut-observers.md)
+- [35.8 Why Does the Universe Teem with the Golden Ratio and Fibonacci? Anti-Crystal Repulsion, Folded Reciprocal-Scale Self-Reference, the 65 − 64 = 1 Cassini Lock, Fermionic No-11 Coding, and 3D Orthogonal Borromean Icosahedral Quasicrystals](ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.md)

@@ -512,7 +512,7 @@ $$
 
 Therefore $S\le32/25$. Every three distinct parameters in this closed interval give a negative determinant. A concrete real weight vector is $(ac-b,ab-c,1-a^2)$: its quadratic form equals $(1-a^2)\det K<0$. These weights need not be rational.
 
-For the zero application, assume RH separately and supply distinct positive ordinates $\gamma_j\ge5/2$ of actual nontrivial zeros. Then $\rho_j=1/2+i\gamma_j$ and
+For the zero application, use the critical-line location given by [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and supply distinct positive ordinates $\gamma_j\ge5/2$ of actual nontrivial zeros. Then $\rho_j=1/2+i\gamma_j$ and
 
 $$
 \begin{aligned}

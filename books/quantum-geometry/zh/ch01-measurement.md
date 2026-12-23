@@ -273,6 +273,37 @@ $$
 **相邻两两扣住，相位就锁成一个。** 上行六个刻盘是对角幺正 $A$ 在六个模式上的相位，五条青色的边是测试射线 $e_i + e_{i+1}$，把六个模式连成一串，所有指针指同一个方向：$A = cI$（[@thm-ray-phase-rigidity]）。下行 $2$ 号与 $3$ 号之间那条边断了，左右两座孤岛的指针各指一个方向，$c_2 \neq c_1$，剩下的四条测试仍都通过；这是定理的连通前提不成立时的手算反例，不在定理之内。
 :::
 
+**相邻检验容许多大的端点相位差？** 仍假定幺正矩阵精确保持所有坐标射线。取 $N$ 条边与 $N+1$ 个坐标相位 $z_0,\dots,z_N$，其中 $|z_j|=1$。对相邻两模的归一化叠加态 $(e_j+e_{j+1})/\sqrt{2}$，测量演化后未通过原射线投影的概率。
+
+::: {.theorem #thm-phase-chain-loss-range title="固定端点时链上总失败量的可达区间" lean="D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.balanced_failure_of_coordinate_tests D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.phase_chain_image"}
+第 $j$ 条边的失败概率为 $1-|\frac{z_j+z_{j+1}}{2}|^2=|z_j-z_{j+1}|^2/4$。记这些概率之和为 $E$，两端相位的主角为 $\theta\in[0,\pi]$，并令 $C_N(t)=N\sin^2(t/(2N))$。当 $N\ge1$ 且固定两个端点时，$E$ 的可达值恰好填满闭区间
+
+$$
+[C_N(\theta),\ N-C_N(\theta')],\qquad
+\theta'=\begin{cases}\theta,&N\text{ 为偶数},\\ \pi-\theta,&N\text{ 为奇数}.\end{cases}
+$$
+:::
+
+::: proof
+一条边上的返回振幅是两个相位的均值。各边主角之和至少为 $\theta$。若总角长超过 $\theta$，将每个绝对角长乘以 $\theta$ 与总角长之比。由于 $\sin^2(t/2)$ 在 $[0,\pi]$ 上递增，这只会减小代价。缩小后至多一个角大于 $\pi/2$。它与任一其他角之和至多为 $\pi$，由余弦和角公式可知，取这两角的平均不会增大代价，且平均后的两角均不超过 $\pi/2$。在 $[0,\pi/2]$ 上由凸性得到等步长的最小值。将最短圆弧等分即可取到该值，只有一条边时总失败量直接由端点确定。把第 $j$ 个相位乘以 $(-1)^j$，则每条边的失败概率从 $p$ 变为 $1-p$，且仅在 $N$ 为奇数时翻转末端相位，由此得到上端点。固定两端并连续移动中间各相位，可从一组取等配置走到另一组，因而取得所有中间值。完整证明由 Lean 内核检查。
+:::
+
+::: {.corollary #cor-phase-chain-loss-budget title="总失败预算给出的最坏端点误差" lean="D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.sharp_budget_attainment"}
+对于 $B\ge0$，在满足 $E\le B$ 的 $N$ 边链中，端点不保真度 $|z_0-z_N|^2/4$ 的最大值在 $N=0$ 时为零。当 $N>0$ 时，最大值为
+
+$$
+\sin^2\!\left(N\arcsin\sqrt{\frac{\min\{B,C_N(\pi)\}}{N}}\right).
+$$
+:::
+
+::: proof
+零条边时两端是同一个相位。$N>0$ 时，下端点 $C_N(\theta)$ 在 $[0,\pi]$ 上递增。将 $B$ 截在 $C_N(\pi)$ 后反解角度，再以该角度等步长构造取等链。完整证明由 Lean 内核检查。
+:::
+
+等步长的最小值对应经典约瑟夫森环中的余弦能量。[^phase-chain-cosine-minimum] 这里对相位交替取反，得到归一化射线检验的另一端界。$B=0$ 时所有相位一致，退回图中的精确刚性检验。
+
+[^phase-chain-cosine-minimum]: Gianluca Rastelli、Ioan M. Pop 与 Frank W. J. Hekking，*Quantum phase-slips in Josephson junction rings*，Phys. Rev. B 87（2013），174513，第 III.2 节式（5）至（8）。[期刊](https://doi.org/10.1103/PhysRevB.87.174513) · [全文](https://arxiv.org/html/1201.0539#S3.SS2)
+
 在标准纯态射线描述下，[@thm-ray-phase-rigidity] 刻画了保持这些射线的幺正自由度。对归一化的 $\lvert\psi\rangle = \binom{\alpha}{\beta}$，我们可以直接改用外积投影算子 $\rho = \lvert\psi\rangle\langle\psi\rvert$——一旦把 $\lvert\psi\rangle$ 换成 $c\lvert\psi\rangle$（$\norm{c}=1$），就有 $(c\lvert\psi\rangle)(\bar{c}\langle\psi\rvert) = |c|^2 \lvert\psi\rangle\langle\psi\rvert = \lvert\psi\rangle\langle\psi\rvert$，全局相位自动蒸发！
 
 更妙的是，对于单量子比特，任何一个这样的 $2\times 2$ 厄米无迹方向部分，都与三维实欧氏空间 $\mathbb{R}^3$ 中的一根普通实向量 $\vv{a} = (a_0, a_1, a_2)$ 严丝合缝地一一对应。在 Lean 模块 `QubitBloch` 中，取泡利矩阵三元组

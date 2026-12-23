@@ -40,26 +40,9 @@ $$
 
 `ARGUED` By Appendix A the full covariance is continuous off zero, and the $s=\pi/4$ time circle avoids zero. The double-even block is invariant under the full Hessian on this circle, so the restriction of the full spectral covariance agrees with the reduced covariance above. Here $f=T_{e_1}f_1$ is the pinned probe $f_1$ translated by $e_1$. Write $P=(12)(34)$, $\Theta_1=-(13)(24)$, and $\Theta_2=-(14)(23)$. Then $\Theta_2=P\Theta_1=\Theta_1P$. Since $P$ fixes the momenta and the projected symbol of $f$ on the circle, the two reflected symbols agree there. `NUM` The replay below uses the translated probe with normalization $dt/(2\pi)$. Arb arithmetic at $3200$ nodes gives a trapezoid error below $0.000972$ for the spectral correction. The reflected time average of $f$ is below $-0.100$ for both reflections, so the average for $J$ is below $-0.400$. `ARGUED` The strict negative sign persists in an open transverse neighborhood, including an interval around $s=\pi/4$. Using a spatial filter invariant under both reflections and taking a sufficiently large finite truncation gives a real, finite-support conserved source with all edge endpoints in $1\le n\le3$ and a strictly negative pairing under both reflections. [Definition of $f_1$](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py#L392) · [Interval method](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py) · [Full-lattice covariance](appendix-a-regge-stability.md#ou-regge-infinite-gaussian-reflection)
 
-Run the following in the directory containing the pinned interval script and its sibling replay modules. It recomputes the rational base separately for each reflection and uses a strip half-width of $1/250$.
+Run the strip-bound calculation from the experiment replay directory. It recomputes the rational base separately for each reflection and uses a strip half-width of $1/250$.
 
-```python
-from runpy import run_path
-
-r = run_path("ch39-regge-plus-sector-infinite-volume-reflection.py")
-K, Gd, W, _, _ = r["PS"]["symbols"]()
-ex = r["Exact"](K, Gd, W)
-f = [((n + 1, m + 1), mask, r["Fr"](int(c.p), int(c.q)))
-     for (n, m), mask, c in r["PS"]["F1"]]
-s = r["fmpq"](1, 4)
-Y = r["acb"].exp_pi_i(r["acb"](s))
-wits = [ex.witness(f, r["theta"](f, pi)) for pi in r["SITE_REFL"]]
-base = [r["Trace"](ex, w, Y).integral("base") for w in wits]
-results, _, _ = r["spectral_block"](
-    ex, wits, s, r["arb"](r["fmpq"](1, 250)), 3200, [], None, None, base)
-for result in results:
-    assert result["err"] < r["arb"]("0.000972")
-    assert result["Einf"] < r["arb"]("-0.100")
-```
+[Replay source](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/regge-reflection-strip-bounds.py)
 
 ## Finite volume readings and curvature signs
 

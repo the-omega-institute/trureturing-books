@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//OQR-COMPILER · Spatial lifting compiler">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//OQR-COMPILER · 空间提升编译器</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="imperative-to-oqr64-spatial-compiler-sandbox">
+<div class="app lab compiler" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>OQR-COMPILER</h1>
+      <p class="tagline"><span class="zh">64 个格点能同时算，下一轮仍要等这一轮算完。</span><span class="en">All 64 cells can update together. The next round still needs their result.</span></p>
+    </div>
+    <div class="status">
+      <span class="reference">§38.44 / A197 <code>TURN-206</code></span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-label="简体中文">ZH</button>
+        <button type="button" data-lang-set="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="deck" aria-label="编译步序" data-aria-en="Compiler passes">
+    <h2><span class="zh">编译步序</span><span class="en">Compiler passes</span></h2>
+    <div class="presets cards" id="presets">
+      <button class="preset" type="button" data-preset="cfg-spatial-lift" aria-pressed="false">
+        <kbd>1</kbd><span class="code">1–2 / CFG → u64</span><span class="cn zh">循环与分支提升</span><span class="cn en">Loop &amp; branch lifting</span>
+      </button>
+      <button class="preset" type="button" data-preset="posit-carry-save" aria-pressed="false">
+        <kbd>2</kbd><span class="code">3 / Posit[X]</span><span class="cn zh">进位暂存折叠</span><span class="cn en">Carry-save folding</span>
+      </button>
+      <button class="preset" type="button" data-preset="superop-squaring" aria-pressed="false">
+        <kbd>3</kbd><span class="code">2 / Λ<sub>f</sub></span><span class="cn zh">超算子平方</span><span class="cn en">Superoperator squaring</span>
+      </button>
+      <button class="preset" type="button" data-preset="translation-verifier" aria-pressed="false">
+        <kbd>4</kbd><span class="code">4 / SSA</span><span class="cn zh">有界翻译验证</span><span class="cn en">Bounded validation</span>
+      </button>
+      <button class="preset" type="button" data-preset="nc-pcomplete-dispatch" aria-pressed="false">
+        <kbd>5</kbd><span class="code">NC / P</span><span class="cn zh">混合派发</span><span class="cn en">Hybrid dispatch</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote"></p>
+
+    <section class="panel sec controls-panel" id="controls">
+      <h2 id="inspectorTitle"><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
+      <div id="fieldControls" hidden>
+        <label class="input-row"><span class="zh">初始位板</span><span class="en">Initial field</span><select id="seed"></select></label>
+        <label class="input-row"><span class="zh">自定义位（0–63）</span><span class="en">Custom bit (0–63)</span><input id="bitIndex" type="number" min="0" max="63" step="1" value="0"></label>
+        <button class="chip" id="toggleBit" type="button"><span class="zh">翻转该位</span><span class="en">Toggle bit</span></button>
+      </div>
+      <div id="sumControls" hidden>
+        <label class="input-row"><span class="zh">操作数三元组</span><span class="en">Operand triple</span><select id="sumSample"></select></label>
+      </div>
+      <div id="matrixControls" hidden>
+        <label class="input-row" for="horizon"><span class="zh">循环长度</span><span class="en">Loop horizon</span><output id="horizonValue" for="horizon"></output></label>
+        <input id="horizon" type="range" min="1" max="64" step="1" value="42">
+        <div class="choices" id="horizonQuick">
+          <button class="chip" type="button" data-horizon="1">T = 1</button>
+          <button class="chip" type="button" data-horizon="42">T = 42</button>
+          <button class="chip" type="button" data-horizon="64">T = 64</button>
+        </div>
+      </div>
+      <div id="verifyControls" hidden>
+        <button class="chip" id="injectBug" type="button" aria-pressed="false"><span class="zh">移除 negX 掩码</span><span class="en">Remove negX mask</span></button>
+        <label class="input-row"><span class="zh">SSA 寄存器</span><span class="en">SSA register</span><select id="register"></select></label>
+        <div class="bit-plane" id="registerPlane" role="img"></div>
+        <div class="bit-plane-key"><span>bit 0</span><span>bit 63</span></div>
+      </div>
+      <div id="dispatchControls" hidden>
+        <label class="input-row"><span class="zh">源内核</span><span class="en">Source kernel</span><select id="kernel"></select></label>
+        <label class="input-row" for="workSize"><span id="workLabel"></span><output id="workSizeValue" for="workSize"></output></label>
+        <input type="range" id="workSize" min="1" max="64" step="1" value="64">
+      </div>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1">
+      <canvas class="fill" id="cv" role="img" aria-label="拖动旋转三维电路" data-aria-en="Drag to rotate the 3D circuit"></canvas>
+      <div class="hud-tl"><span class="pass-number" id="passNumber"></span><strong class="big" id="stageTitle"></strong>
+      <div class="lane-caption"><span id="laneA"></span><span id="laneB"></span></div></div>
+      <div class="hud-bl" id="legend"></div>
+      <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
+    </div>
+    <div class="strip compiler-strip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><span id="plotNow"></span></div>
+        <canvas id="compilerPlot" role="img" aria-labelledby="plotTitle plotNow"></canvas>
+      </section>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
+    </div>
+  </main>
+
+  <aside class="side" id="inspector" aria-label="实验读数" data-aria-en="Experiment readouts">
+    <section class="panel sec readouts-panel">
+      <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="tier num" id="readoutTier">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <div class="formula-rail">
+      <div id="equation" class="equation"></div>
+      <output id="stageResult" class="stage-result"></output>
+    </div>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">核验范围</span><span class="en">Scope</span>
+      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">证据</span><span class="en">Evidence</span><kbd>E</kbd></button>
+      </h2>
+      <p class="note" id="scopeNote"></p>
+    </section>
+  </aside>
+
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-keyshortcuts="R" aria-label="重置" data-aria-en="Reset">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-keyshortcuts="S ArrowRight" aria-label="单步" data-aria-en="Step">▸▏</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" min="0" max="1" value="0" aria-label="演示进度" data-aria-en="Execution progress"></div>
+    <div class="rail-actions">
+      <button class="chip" id="inspectBtn" type="button" aria-controls="inspector" aria-expanded="false"><span class="zh">输入与读数</span><span class="en">Inputs &amp; readouts</span></button>
+    </div>
+  </footer>
+</div>
+
+<dialog class="evidence-drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
+  <div class="sheet">
+    <header class="sheet-header">
+      <div><p class="reference">§38.44 / A197</p><h2 id="drawerTitle"><span class="zh">证据与开放问题</span><span class="en">Evidence and open questions</span></h2></div>
+      <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence" autofocus>✕</button>
+    </header>
+    <div class="basis">
+      <div><span class="tier formal">LEAN ✓</span><span class="zh">蓝色的八条零公理记录来自所钉提交 <code data-lock-commit>trureturing.lock.json</code> 在官方 Lean 4 内核后端的声明公理测量 <code>declarations[gid].axioms = []</code>。该结果仅覆盖相应冻结定理。</span><span class="en">The eight blue axiom-free badges reflect the official Lean 4 kernel’s declaration-axiom measurement <code>declarations[gid].axioms = []</code> at pinned commit <code data-lock-commit>trureturing.lock.json</code>. Each badge covers its linked frozen theorem.</span></div>
+      <div><span class="tier num">NUM</span><span class="zh">精确位运算复算有限样本。这不是证明。编译器的普遍正确性仍须另行证明。</span><span class="en">Exact bit operations reproduce finite cases. The experiment is not a proof of general compiler correctness.</span></div>
+      <div><span class="tier model">MODEL</span><span class="zh">图中连线代表数据依赖，派发计数采用各内核的成本模型。深链只是一种电路示例，不能证明复杂度下界。</span><span class="en">Edges show data dependencies. Dispatch counts use each kernel’s cost model. The deep circuit is an example and gives no complexity lower bound.</span></div>
+      <div><span class="tier open">OPEN</span><span class="zh">真实编译器集成、硬件延迟和吞吐量仍待实测。</span><span class="en">Compiler integration, hardware latency and throughput remain open.</span></div>
+    </div>
+    <h3><span class="zh">本次计算的细节</span><span class="en">Calculation details</span></h3>
+    <dl id="details"></dl>
+    <h3><span class="zh">正文引用的 Lean 声明</span><span class="en">Lean declarations cited in the chapter</span></h3>
+    <div class="evidence-list" id="leanList">
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one" href="#" target="_blank" rel="noopener"><code>mod_five_rank_one</code></a>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero" href="#" target="_blank" rel="noopener"><code>mod_five_product_zero</code></a>
+      </div>
+      <div class="lean" data-axiom-free>
+        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" href="#" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a>
+      </div>
+      <div class="lean">
+        <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
+        <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<!-- KaTeX MathML templates. The simulator fills the numeric nodes at runtime. -->
+<template id="formula-cfg-spatial-lift">
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn data-value="cells"></mn><mo>×</mo><mn data-value="ticks"></mn><mo>=</mo><mn data-value="steps"></mn><mtext>  </mtext><mo>⟶</mo><mtext>  </mtext><mn data-value="ticks"></mn></mrow></math></span>
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">X</mi></mrow><mn>64</mn></msub><mo stretchy="false">(</mo><mi>M</mi><mo separator="true">,</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>B</mi><mo>⊕</mo><mo stretchy="false">(</mo><mi>M</mi><mo>∧</mo><mo stretchy="false">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow></math></span>
+</template>
+<template id="formula-posit-carry-save">
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mi>a</mi><mo>⊕</mo><mi>b</mi><mo>⊕</mo><mi>c</mi></mrow></math></span>
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi><mo>=</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>a</mi><mo>∧</mo><mi>b</mi><mo stretchy="false">)</mo><mo>∨</mo><mo stretchy="false">(</mo><mi>b</mi><mo>∧</mo><mi>c</mi><mo stretchy="false">)</mo><mo>∨</mo><mo stretchy="false">(</mo><mi>a</mi><mo>∧</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>≪</mo><mn>1</mn></mrow></math></span>
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>+</mo><mi>Q</mi><mo>≡</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mspace></mspace><mspace width="0.4444em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><msup><mn>2</mn><mn>64</mn></msup><mo stretchy="false">)</mo></mrow></math></span>
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mn data-value="column"></mn></msub><mo>=</mo><mn data-value="carry"></mn></mrow></math></span>
+</template>
+<template id="formula-superop-squaring">
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi mathvariant="normal">Λ</mi><mi>f</mi><mn data-value="horizon"></mn></msubsup><mspace></mspace><mspace width="0.1111em"/><mo lspace="0em" rspace="0.17em"></mo><mtext> ⁣</mtext><mo lspace="0em" rspace="0em">:</mo><mspace width="0.3333em"/><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>⟶</mo><mi>O</mi><mo stretchy="false">(</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>T</mi><mo stretchy="false">)</mo></mrow></math></span>
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">⌊</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mn data-value="horizon"></mn><mo stretchy="false">)</mo><mo stretchy="false">⌋</mo><mo>=</mo><mn data-value="squarings"></mn></mrow></math></span>
+</template>
+<template id="formula-translation-verifier">
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi mathvariant="normal">Δ</mi><mn data-value="tick"></mn></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mn data-value="tick"></mn></msub><mo>⊕</mo><msub><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi><mn>64</mn></mrow><mn data-value="tick"></mn></msub></mrow></math></span>
+</template>
+<template id="formula-nc-pcomplete-dispatch">
+  <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo>=</mo><mn data-value="serial"></mn><mo separator="true">,</mo><mspace width="1em"/><mi>D</mi><mo>=</mo><mn data-value="depth"></mn><mo separator="true">,</mo><mspace width="1em"/><mi>S</mi><mo>−</mo><mi>D</mi><mo>=</mo><mn data-value="stripped"></mn></mrow></math></span>
+</template>
+<script type="module" src="main.js"></script>
+</body>
+</html>

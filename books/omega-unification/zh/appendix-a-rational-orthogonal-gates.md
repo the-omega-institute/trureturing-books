@@ -664,7 +664,7 @@ $$
 
 用高斯整数上的 Bareiss 消去核对 $R-2mI$。消去的主元依次给出顺序主子式。每步均核对主元为正实数且除法整除。自旋 $2\le\ell\le48$ 的全部 $2397$ 个顺序主子式均为正。由 Sylvester 判据及对角合同变换，各自旋的最大特征值严格小于 $\lambda_1$。因此两项比较的锐常数为 $125/(42\sqrt3)$，适用于每个带宽 $1\le L\le48$，自旋一仍达到等号。
 
-在仓库根目录运行 `python3 books/omega-unification/replay/native-comparison-spin-certificate.py`，即可逐块复算证书。
+在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/native-comparison-spin-certificate.py`，即可逐块复算证书。
 
 ## 确定性等权校准的分割证明 {#ou-s3-native-deterministic-calibration-proof}
 
@@ -791,7 +791,7 @@ $$
 
 带宽二补足两个最高自旋，带宽三补足图论证尚未覆盖的自旋六。对 $L=2,3$，使用单位四元数四坐标中所有 $2L$ 次单项式作为输入，将其两两配对构造 $Q$。在素域 $\mathbb F_{1009}$ 中作评价并消去，分别得到秩 $165$ 和 $455$，等于四坐标中 $4L$ 次齐次空间的维数 $\binom{4L+3}{3}$。有理闭路的分母是五的幂。固定圆角闭路可用分式域中的射影四元数 $q$。次数 $2L$ 的右乘系数由未归一化代入除以 $(q\cdot q)^L$ 得到。两个提升的平方范数在模 $1009$ 下均为 $875$，可以约化。两种闭路在该特化下都达到上述满秩，故在各自特征零数域上也满秩。这里的评价点取自 $\mathbb F_{1009}^4$。实数上，径向齐次性保证 $4L$ 次齐次多项式限制到单位球面时为单射，所得限制空间正是 $V_{2L}$。其复化也可由 $SU(2)$ 矩阵元的等价坐标得到。计算中第 $i$ 个评价点的第 $j$ 个坐标是 ASCII 字符串 `L:i:j` 的 SHA-256 摘要按大端整数读取后模 $1009$，其中 $i,j$ 从零开始，共取 $\binom{4L+3}{3}$ 个点。
 
-在仓库根目录运行 `python3 books/omega-unification/replay/native-summed-moment-rank.py`，复算两个有限带宽的秩。
+在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/native-summed-moment-rank.py`，复算两个有限带宽的秩。
 
 - <a id="ou-s3-native-common-conjugacy"></a>[从迹读数恢复共同共轭类](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-common-conjugacy)
 - <a id="ou-s3-native-full-angle-registration"></a>[接近半转时的最佳共同配准](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-full-angle-registration)
@@ -899,7 +899,7 @@ $$
 
 自旋二的右侧映射在对称无迹矩阵 $Y$ 上的伴随为 $Y\mapsto B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$，取值为对称矩阵。若其值为零，则两个加数的像均在两轴垂直平面的交线 $\mathbb R\nu$ 上，故可写成 $\pm t\nu\nu^{\mathsf T}$。$B_r$ 在相应平面上可逆，且 $\nu^{\mathsf T}B_r^{-1}\nu=1/2$。从两个平面分别求 $\nu^{\mathsf T}Y\nu$ 得 $t/4=-t/4$。因此 $Y$ 的二次型在两平面上都消失，只能是 $(u\cdot x)(v\cdot x)$ 的倍数。对未圆滑的有理闭路，单位轴满足 $u\cdot v=662/1187$。对固定圆角闭路，在模 $1009$ 的特化 $\sqrt3\mapsto149$、$\sqrt{14}\mapsto425$、$\sqrt{1+s^2}\mapsto229$ 下，两项相对旋转的反对称部分给出轴向量 $(599,215,304)$ 与 $(201,428,598)$。圆角与测地线公式的分母在该特化下均可逆。两向量点积的余数为 $701$，故固定圆角闭路的两轴点积也非零。两种情形下，无迹条件都迫使该倍数为零。因此全部二十五个自旋二矩可见。连同常数和自旋一，合计三十二维，余下的三个一阶矩沿右侧的 $\nu$ 方向。
 
-在仓库根目录运行 `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` 可复算圆角闭路的轴向量。
+在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/native-rounded-axis-certificate.py` 可复算圆角闭路的轴向量。
 
 ### 最高两权的独立复算与矩稳定性 {#ou-s3-native-top-weight-exactness}
 

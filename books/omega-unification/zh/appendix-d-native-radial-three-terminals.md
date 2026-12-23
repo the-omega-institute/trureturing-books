@@ -77,7 +77,7 @@ $$
 0.030791813311668<q_\triangle=\frac{72z^3}{Z}<0.030791813311670<\frac{129}{4000}.
 $$
 
-用 Python 3 运行同版证书，即可以有理数运算枚举 $12^3$ 个三元组、核对两棵星的完整联合表，并复算根区间与读数界。 [有理复算程序](../assets/native-three-terminal-radial-certificate.py)
+用 Python 3 运行同版证书，即可以有理数运算枚举 $12^3$ 个三元组、核对两棵星的完整联合表，并复算根区间与读数界。 [有理复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/native-three-terminal-radial-certificate.py)
 
 `ARGUED` 这个三角读数也适用于所有能逐次消去度数至多二的隐藏点、最后只剩三端的图。消元时自环为常数，平行边可合并成一条，度数按不同邻点计。消去至多一个邻点的隐藏点只给常数，消去有两个邻点的隐藏点给它们一条有效边。上面的两端闭合性保证这些操作仍给出径向锥权。若三端间缺边，补常数权。全表各项为正，故剩下的每条边在三个关系类中都给正权。
 
@@ -105,7 +105,7 @@ $$
 \frac1{12}\,\mathbb E\!\left[R\sum_d\prod_{a=1}^3 (u_a E_a(d)-v_a D_a(d))\right].
 $$
 
-`CERT` 八个三次单项式的系数全为正。可用上表的六行复算其符号。固定一个单项式，对每行 $(i,j)$ 令 $g$ 为满足所选三个关系的隐藏标签个数在该行的均值，并乘 $(-1)^{\#v}$，其中 $\#v$ 为单项式中 $v$ 的个数。记 $w_{ij}=n_{ij}x^iz^j$，$B_f$ 的行是 $(1,i,j,f)$。由最小二乘正规方程的舒尔补，系数与 $\det(B_O^T\operatorname{diag}(w)B_g)$ 同号，因为前三列的 Gram 行列式与归一化因子均为正。将此行列式按四行子集展开，每项是两个四阶子式与对应四个 $w_{ij}$ 的乘积。用上面的有理根区间，正项取权重下端、负项取权重上端，八个和的下界均严格为正。[逐标签枚举与有理数下界](../assets/native-three-terminal-radial-certificate.py)
+`CERT` 八个三次单项式的系数全为正。可用上表的六行复算其符号。固定一个单项式，对每行 $(i,j)$ 令 $g$ 为满足所选三个关系的隐藏标签个数在该行的均值，并乘 $(-1)^{\#v}$，其中 $\#v$ 为单项式中 $v$ 的个数。记 $w_{ij}=n_{ij}x^iz^j$，$B_f$ 的行是 $(1,i,j,f)$。由最小二乘正规方程的舒尔补，系数与 $\det(B_O^T\operatorname{diag}(w)B_g)$ 同号，因为前三列的 Gram 行列式与归一化因子均为正。将此行列式按四行子集展开，每项是两个四阶子式与对应四个 $w_{ij}$ 的乘积。用上面的有理根区间，正项取权重下端、负项取权重上端，八个和的下界均严格为正。[逐标签枚举与有理数下界](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/native-three-terminal-radial-certificate.py)
 
 任一臂为常数时，二邻点消元给出 $q=q_\triangle$，故解析展开的每个非零项都含有每条臂的至少一个变量。由 $v_a\le u_a$，四阶及以上的项合计为 $O(u_1u_2u_3\max_a u_a)$。单凭 $u_1u_2u_3$ 的正系数就足以控制这项余量。
 

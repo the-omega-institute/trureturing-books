@@ -191,11 +191,11 @@ $$
 
 共轭轨道使 $\ell_\perp$ 转过四个直角，并可反转 $\ell_3$。因此对每个 $r$，有一个轨道见证的线性变化至多为 $-2\min(\|\ell_\perp\|/\sqrt2,\ell_3)\|r\|$，其中正向见证有 $\ell_3>0$。在 $h$ 的 1024 个区间上，重放程序验证这个正系数，并把三个取等项各自的梯度误差的欧氏范数验证为严格小于该系数。它也验证整个局部立方体中的第二提升横向平方量为正，其余三个读数有严格余量。于是沿从零点到所取坐标点的线段积分区间梯度，得到盒距至多为 $F$ 的见证。
 
-重放使用 binary64 就近舍入，并在每次算术运算后用 `nextafter` 外舍入。接受步骤所用的三角函数数据仅用于选择可行见证方向。已核对的运行有 446,554 个通过的外部盒、9,081 个局部盒，待处理列表为空，局部梯度比较余量大于 $0.1982$。在仓库根目录，用支持 binary64 的 C++17 工具链运行。
+重放使用 binary64 就近舍入，并在每次算术运算后用 `nextafter` 外舍入。接受步骤所用的三角函数数据仅用于选择可行见证方向。已核对的运行有 446,554 个通过的外部盒、9,081 个局部盒，待处理列表为空，局部梯度比较余量大于 $0.1982$。在实验仓库根目录，用支持 binary64 的 C++17 工具链运行。
 
 ```sh
 c++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off \
-  books/omega-unification/replay/native-quarter-turn-frame-certificate.cpp \
+  experiments/ch39-omega-research/replay/native-quarter-turn-frame-certificate.cpp \
   -o /tmp/native-quarter-turn-frame-certificate
 /tmp/native-quarter-turn-frame-certificate
 ```
@@ -323,11 +323,11 @@ $$
 
 `ARGUED` 由已有的等权距离公式，在每条射线占 $1/12$ 时，$L_w(u,v)=[1-(u\cdot v)^2]/6$。因此每个正交对的均方差都是 $1/6$，均方根差为 $1/\sqrt6$。任意权重的最坏分离量也至多是 $1/6$。以 $1/3$ 的概率均匀抽取六个无序坐标轴对中的一对，以 $2/3$ 的概率取 $(e_0+e_1)/\sqrt2$ 与 $(e_0-e_1)/\sqrt2$。在两类测试中，坐标探针的平均平方差分别为 $1/2$ 与 $0$，半整探针的平均平方差分别为 $0$ 与 $1/4$，所以混合后每个探针的平均平方差都是 $1/6$。任何归一权重下，这个平均值都给最小值一个上界。[十二参考的等权距离公式](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout) · [两类正交测试](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077)
 
-`CERT` 为判定等号，取 $35$ 对有有理代表的正交射线作行，十二条固定探针作列。矩阵 $M$ 的元素是将输入代表单位化后所得的保真度差的平方。四组输入依次为六个轴对、一个 $e_0\mathbin{\pm}e_1$ 对、$24$ 个 $5e_i\mathbin{\pm}(3e_j+4\epsilon e_k)$ 对（$i,j,k$ 互异，$j<k$，$\epsilon=\pm1$），以及四个 $(1,a,1,b),(1,a,-1,-b)$ 对（$a,b=\pm1$）。各组总概率依次为 $1/3,2/9,2/9,2/9$，组内均分。精确有理复算得到列秩 $12$，各行概率严格为正，各列的加权均值均为 $1/6$。[第二条评论的 Python 代码块，见四组输入、列均值断言与秩循环（正文第 21–56 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077) [固定版本复算源码](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-weights.py)
+`CERT` 为判定等号，取 $35$ 对有有理代表的正交射线作行，十二条固定探针作列。矩阵 $M$ 的元素是将输入代表单位化后所得的保真度差的平方。四组输入依次为六个轴对、一个 $e_0\mathbin{\pm}e_1$ 对、$24$ 个 $5e_i\mathbin{\pm}(3e_j+4\epsilon e_k)$ 对（$i,j,k$ 互异，$j<k$，$\epsilon=\pm1$），以及四个 $(1,a,1,b),(1,a,-1,-b)$ 对（$a,b=\pm1$）。各组总概率依次为 $1/3,2/9,2/9,2/9$，组内均分。精确有理复算得到列秩 $12$，各行概率严格为正，各列的加权均值均为 $1/6$。[第二条评论的 Python 代码块，见四组输入、列均值断言与秩循环（正文第 21–56 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077) [固定版本复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/4d66c9a4af7496cc3b5c72cc105d2910a66b7d8f/experiments/ch39-omega-research/replay/native-hurwitz-probe-weights.py)
 
 `ARGUED` 若某个权重使所有实正交单位输入对的分离量至少为 $1/6$，上述 $35$ 行也都至少为 $1/6$。由于行概率全为正且加权平均恰为 $1/6$，每一行都必须取等。列满秩使方程 $Mw=\mathbf 1/6$ 至多有一个解，故等射线权重是这十二探针下的唯一最优解。[从有限见证判定等号](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077)
 
-`CERT` 沿用门步数检验的原样整数种子 $(2,0,0,0)$。对上述 $64$ 个显式地址只执行一道门，$64$ 次都通过模四整除。按门后射线汇总，四条坐标射线各有八个地址，八条半整射线各有四个地址。[书内的整数制备](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification) · [第一条评论的 Python 代码块，见模四断言与地址计数（正文第 26–34 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359328706) [固定版本复算源码](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-distance.py)
+`CERT` 沿用门步数检验的原样整数种子 $(2,0,0,0)$。对上述 $64$ 个显式地址只执行一道门，$64$ 次都通过模四整除。按门后射线汇总，四条坐标射线各有八个地址，八条半整射线各有四个地址。[书内的整数制备](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification) · [第一条评论的 Python 代码块，见模四断言与地址计数（正文第 26–34 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359328706) [固定版本复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/4d66c9a4af7496cc3b5c72cc105d2910a66b7d8f/experiments/ch39-omega-research/replay/native-hurwitz-probe-distance.py)
 
 `ARGUED` 同一射线上的地址给出相同的保真度，故最优地址权重恰是使这 $64$ 个可显式指定的一步地址在每条射线上的总权重为 $1/12$ 的分配。若在每条射线内均分，坐标射线的每个地址权重为 $1/96$，半整射线的每个地址权重为 $1/48$。[按输出射线汇总](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077) · [已有的均分配权](appendix-a-native-haar-moment-denominators.md#ou-native-projective-sixth-moment)
 

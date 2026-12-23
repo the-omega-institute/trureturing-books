@@ -299,9 +299,7 @@ $$
 
 五个点排成一个无向整圈，顺时针与逆时针是两个不同的后继置换，却给出完全相同的边。忘掉方向时，必须识别的是这两个实际表示，而不只是把一个计数除以二。下面在原来的标号顶点上完成这个对应；已知边甚至可以已经组成整圈。
 
-本节的完整应用见 trureturing 的 [RotationFaces 书面推导](https://github.com/the-omega-institute/trureturing/blob/2731c2994260e6ac22ed3385bbc04b37a63ac7a3/Blueprint/D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.md)。其中调用的冻结结果是 [`cycle_boundary_walk`](lean:D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.cycle_boundary_walk)：它从实际旋转系统、简单闭游走及一个精确的二元面边界，辨认游走的两个方向。下面的较广陈述还要从原始图与置换构造这些输入，因此保留完整书面证明，不将整条应用标为 Lean 验证。
-
-::: {.theorem #thm-undirected-cycle-orientation-fibers title="同一无向整圈的定向纤维与加边对应" status="written-proof" proof="pf-undirected-cycle-orientation-fibers" repository="https://github.com/the-omega-institute/trureturing" source="RotationFaces, orientation-fiber application" request="https://github.com/the-omega-institute/trureturing-requests/issues/12"}
+::: {.theorem #thm-undirected-cycle-orientation-fibers title="同一无向整圈的定向纤维与加边对应" lean="D5/S3/Combinatorics/Graph/LinearForests/CycleLiftQuotient.reversal_quotient_and_added_edges"}
 设 $V$ 为有限标号集，$|V|\ge3$，$F$ 为 $V$ 上任意简单图。令
 
 $$
@@ -343,56 +341,10 @@ $$
 :::
 
 ::: {.proof #pf-undirected-cycle-orientation-fibers}
-**先从原始图得到一个实际表示。** 在有限连通二正则简单图 $C$ 中，从任意顶点出发沿边行走，每次避开刚经过的边。度为二使下一步唯一；有限性使行走最终重复顶点。首次重复只能回到起点：若首次重复的是别的顶点，它在已走过的简单路径中已有两个邻点，再次进入会造成第三个邻点，或立即沿原边折返。所得是简单闭游走 $p$。圈上每个点的两条边已全部占用，不会再有连到圈外的边；连通性因此使其支撑为全部 $V$，其无向边恰为 $C$ 的全部边。
-
-按 $p$ 的次序指定后继，得到 $V$ 上的整圈置换 $\tau$。因为 $|V|\ge3$，$\tau$ 没有不动点，也没有二循环；于是它的无向影图正是 $C$。对 $F\le C$，定义
-
-$$
-E_\tau(x,y)\quad\Longleftrightarrow\quad
-F.\operatorname{Adj}(x,y)\ \text{且}\ \tau(x)=y.
-$$
-
-每条 $F$ 边在 $\tau$ 中恰有一个方向。入、出邻点各至多一个，故 $(E_\tau,\tau)$ 是实际提升，证明满射所需的存在性。这里没有先给 $F$ 一个定向、路径分解或完成图。
-
-**任意实际提升的影图与定向。** 反过来，任取 $(E,\sigma)\in\mathcal L(F)$。整圈条件使每个顶点的轨道长度为 $|V|$，故 $\sigma(v)\ne v$，且 $\sigma(v)\ne\sigma^{-1}(v)$。影图在 $v$ 的邻点恰为这两个不同的点，因此它是简单二正则图；整条置换轨道又给出连通性。$E$ 对每条 $F$ 边所选的方向被 $\sigma$ 延伸，所以 $F\le C_\sigma$。更精确地，对所有 $x,y$ 都有
-
-$$
-E(x,y)\quad\Longleftrightarrow\quad
-F.\operatorname{Adj}(x,y)\ \text{且}\ \sigma(x)=y.
-$$
-
-从右向左的蕴含若失效，$E$ 就必须选择反方向，迫使 $\sigma(x)=y$ 与 $\sigma(y)=x$ 同时成立，违反无二循环。因而 $\sigma$ 决定的是整个二元组，而不只是一个选定构造的像。
-
-**用实际面边界穷尽两个方向。** 固定上述原始 $C$ 与覆盖全部顶点的 $p$，再任取影图为 $C$ 的整圈置换 $\sigma$。把实际有向边 $d=(x,y)$ 称为 dart；在每个顶点交换指向 $\sigma(x)$ 与 $\sigma^{-1}(x)$ 的两个 dart，得到旋转系统 $R$。它的旋转轨道恰为首顶点相同的两个 dart，满足旋转系统的定义。面后继先反向 dart，再作这次交换。给 dart 标上
-
-$$
-\ell(x,y)=
-\begin{cases}1,&\sigma(x)=y,\\0,&\sigma^{-1}(x)=y,\end{cases}
-\qquad\ell(x,y)\in\mathbb F_2.
-$$
-
-面后继将 $(x,\sigma(x))$ 送到 $(\sigma(x),\sigma^2(x))$，将 $(x,\sigma^{-1}(x))$ 送到 $(\sigma^{-1}(x),\sigma^{-2}(x))$，所以保持标签。由于面后继是置换，其逆也保持标签；故 $\ell$ 在全部整数步的实际面轨道上恒定，下降为面商集上的函数 $z$，满足 $z(R.\operatorname{face}(d))=\ell(d)$。相反的 dart 标签相反，每条无向边上的二元面边界都是 $1$。$p$ 恰好经过 $C$ 的全部边，故这个边界正是 $p$ 的边指标。
-
-现在冻结的 `cycle_boundary_walk` 的所有输入都已构造：实际图是 $C$，旋转是 $R$，简单闭游走是 $p$，面函数是 $z$，边界等式逐边成立。它给出 $q=p$ 或 $q=p^{\mathrm{reverse}}$，并对每个实际 dart 给出
-
-$$
-\bigl(z(R.\operatorname{face}(d)),z(R.\operatorname{face}(d^{\mathrm{op}}))\bigr)=(1,0)
-\quad\Longleftrightarrow\quad d\in q.\operatorname{darts}.
-$$
-
-左边恰是 $\sigma$ 的后继方向，故 $\sigma=\tau$ 或 $\sigma=\tau^{-1}$。这适用于每个实际提升，没有把全局定向一致性作为假设；也没有使用 Euler 方程。
-
-**实际二元组、取商与加边。** 将刚得的结论用于同一影图的两个任意提升，其置换相等或互逆；定向的强制公式使二元组相等或互为反向。反向两次还原原二元组。若一个提升等于其反向，就有 $\sigma^2=\operatorname{id}$，与长度至少三的整圈矛盾。因此每个纤维恰有上述两个不同元素。满射及这个精确纤维描述使反向轨道与完成图一一对应，而且每个类仍送到同一个 $C_\sigma$，所以逐项保持邻接事件。
-
-最后，从 $\mathcal L(F+uv)$ 出发，保持 $\sigma$，仅将 $E$ 限制到 $F$ 的边；其影图仍含 $uv$。反向从右边任意元素出发，保持 $\sigma$，定义
-
-$$
-E'(x,y)\quad\Longleftrightarrow\quad
-(F+uv).\operatorname{Adj}(x,y)\ \text{且}\ \sigma(x)=y.
-$$
-
-影图含 $F+uv$，无二循环使每条边恰选一次方向；入、出度约束由置换保证。强制定向公式说明限制与扩张互逆，且扩张唯一。两者保留影图；把 $\sigma$ 换为逆置换正好反转所有选择，所以它们与 $\iota$ 交换。整个论证容许加边后已经封成整圈。以上为书面证明，由作者与评审负责。
+沿连通二正则图的整圈走一遍，就得到后继置换及其逆。指定边的方向由后继唯一决定，所以同一个影图恰好对应两个互为反向的提升。增加一条指定边时，只需选出影图含这条边的提升，再按同一个后继给新边定向。完整证明由 Lean 内核检查。
 :::
+
+较早的书面推导用旋转系统的面边界辨认整圈的两个方向。[RotationFaces 书面推导](https://github.com/the-omega-institute/trureturing/blob/2731c2994260e6ac22ed3385bbc04b37a63ac7a3/Blueprint/D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.md) · [面边界定理](lean:D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.cycle_boundary_walk)
 
 简单整圈的两个置换表示有经典先例：Greenhill、Janson、Kim 与 Wormald，*Permutation pseudographs and contiguity*，[10.1017/S0963548301005065](https://doi.org/10.1017/S0963548301005065)，原文第 3 页给出二正则伪图的置换重数。本节使用至少三个顶点的普通简单整圈；两顶点时逆置换相同，断开的多个圈也不是一个整圈置换的影图。该出处说明经典重数的谱系，不单独承担本节全部增强的对应与加边结论。
 

@@ -911,7 +911,7 @@ $$
 
 若 $s_a=0$，共同的首转动正规化原生空间群，因而可通过共轭左作用消去。由同一无理性，$b,c$ 的正弦与余弦均非零，故剩余两个矩阵的唯一零项分别位于第二行第三列与第二行第一列。固定第二行的偶置换只能是恒等。将第三列移到第一列要求首行两项满足 $|s|=|t|$，这会使 $a,b$ 同为 $\pi$ 的有理倍数。故只剩 $s_c=0$。此时两个末转动都是底层置换奇偶性相同的正定向带符号置换，其商是原生作用，故完整标架右等价。旋子提升的中心符号也是原生作用。
 
-该精确条件给出实际零点上 $O(1/\log T)$ 的重合比例。这里使用冻结的临界线定理，将 Landau 和中的 $x^\rho$ 写成 $\sqrt{x}x^{i\gamma}$。在角度 $4c$ 使用非负 Fejér 核，次数 $M=\lfloor\log T/(32\log p_3)\rfloor$，均值为一且在零点的值为 $M+1$。对 $c$ 的模态次数至多为 $4M$，由单素数 Landau 界得实际均值 $O(1)$，故 $4c=0$ 的原子质量至多为 $O(1/(M+1))$。 [临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [精确因式分解](../replay/native-prime-paired-noncoincidence.py)
+该精确条件给出实际零点上 $O(1/\log T)$ 的重合比例。这里使用冻结的临界线定理，将 Landau 和中的 $x^\rho$ 写成 $\sqrt{x}x^{i\gamma}$。在角度 $4c$ 使用非负 Fejér 核，次数 $M=\lfloor\log T/(32\log p_3)\rfloor$，均值为一且在零点的值为 $M+1$。对 $c$ 的模态次数至多为 $4M$，由单素数 Landau 界得实际均值 $O(1)$，故 $4c=0$ 的原子质量至多为 $O(1/(M+1))$。 [临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [精确因式分解](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/native-prime-paired-noncoincidence.py)
 
 角环面归一化 Haar 测度满足 $m\{|F|\le\epsilon\}=O(\epsilon(1+\log(1/\epsilon))^2)$。固定 $b,c$，括号可写作 $r\sin(2a+\phi)$，其中 $r\sin\phi=(2+st)c_c$。由 $|\sin\phi|\le |\sin(2a)|+|\sin(2a+\phi)|$，在分母非零时，$a$ 的条件测度至多为 $C\min(1,\epsilon/(|t-s|\,|s_c c_c|))$。两个分母因子有简单零点且对应独立角度。任一因子不超过 $\epsilon$ 的区域测度为 $O(\epsilon)$，其余区域对两个截断倒数积分，各得一个对数因子。在 $a=c=0$、$b=\pi/4$ 附近，三个外部因子分别简单为零，括号远离零，因此局部下界也达到这个阶。
 

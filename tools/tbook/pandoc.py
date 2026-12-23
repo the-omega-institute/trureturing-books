@@ -197,15 +197,17 @@ _PANDOC_NOISE = (
 )
 
 
-def run_pandoc(args: list[str], *, cwd: Path, env: dict | None = None) -> str:
+def run_pandoc(args: list[str], *, cwd: Path, env: dict | None = None,
+               math_output: str | None = None) -> str:
     cmd = [pandoc_path(), *args]
     proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env={**os.environ, **(env or {})})
     lines = [ln for ln in proc.stderr.splitlines()
              if ln.strip() and not any(p.search(ln) for p in _PANDOC_NOISE) and not ln.startswith("  ")]
     if proc.returncode != 0:
         raise PandocError(f"pandoc failed ({proc.returncode}) in {paths.rel(cwd)}:\n{proc.stderr.strip()}")
-    if "--mathml" in args and "[WARNING] Could not convert TeX math" in proc.stderr:
-        raise PandocError(f"MathML conversion failed in {paths.rel(cwd)}:\n{proc.stderr.strip()}")
+    target = math_output or ("MathML" if "--mathml" in args else None)
+    if target and "[WARNING] Could not convert TeX math" in proc.stderr:
+        raise PandocError(f"{target} conversion failed in {paths.rel(cwd)}:\n{proc.stderr.strip()}")
     for ln in lines:
         print(f"  pandoc: {ln}", file=sys.stderr)
     return proc.stdout
@@ -382,11 +384,11 @@ _HTML_BLOCK_TAGS = ("address|article|aside|base|basefont|blockquote|body|caption
                     "param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul")
 _HTML_BLOCKS = [
     (re.compile(r"<(?:script|pre|style|textarea)(?=[\s>]|$)", re.I),
-     re.compile(r"</(?:script|pre|style|textarea)>", re.I)),
-    (re.compile(r"<!--"), re.compile(r"-->")),
-    (re.compile(r"<\?"), re.compile(r"\?>")),
-    (re.compile(r"<![A-Za-z]"), re.compile(r">")),
-    (re.compile(r"<!\[CDATA\["), re.compile(r"\]\]>")),
+     re.compile(r"</(?:script|pre|style|textarea)>", re.I).search),
+    (re.compile(r"<!--"), lambda line: "-->" in line),
+    (re.compile(r"<\?"), lambda line: "?>" in line),
+    (re.compile(r"<![A-Za-z]"), lambda line: ">" in line),
+    (re.compile(r"<!\[CDATA\["), lambda line: "]]>" in line),
     (re.compile(r"</?(?:" + _HTML_BLOCK_TAGS + r")(?=[\s/>]|$)", re.I), None),
 ]
 # Block-quote and list-item markers before a line's own text (an HTML block may sit in either).
@@ -656,7 +658,7 @@ def _raw_html_lines(lines: list[str], scan: mdscan.BlockScan) -> list[bool]:
     other indentation of the first line is no container."""
     hidden = scan.hidden
     raw = [False] * len(lines)
-    end: re.Pattern | None = None  # what ends the open HTML block (None: a blank line)
+    end = None  # what ends the open HTML block (None: a blank line)
     inside: list[int] = []  # the containers of the open HTML block (_containers)
     open_ = para = False  # an HTML block goes on; the line before goes on with a paragraph
     para_quotes = 0  # the block quotes of the paragraph's first line
@@ -673,7 +675,7 @@ def _raw_html_lines(lines: list[str], scan: mdscan.BlockScan) -> list[bool]:
                 open_ = False  # its container ended, or a blank line ended it
             else:
                 raw[i] = True
-                open_ = end is None or not end.search(line, pos)
+                open_ = end is None or not end(line[pos:])
                 continue
         stack, pos = _containers(line)
         body = line[pos:]
@@ -705,7 +707,7 @@ def _raw_html_lines(lines: list[str], scan: mdscan.BlockScan) -> list[bool]:
                 m = start.match(text)
                 if m:
                     raw[i], end = True, stop
-                    open_ = stop is None or not stop.search(text, m.end())
+                    open_ = stop is None or not stop(text[m.end():])
                     break
             else:
                 if not para and _TAG_RE.fullmatch(text.rstrip()):  # type 7
@@ -1733,7 +1735,7 @@ def typst_source(site, book, edition, model, lock, staged: Stage | None = None,
             "--output", "main.typ", "--wrap", "preserve",
             "--metadata", f"lang={edition.bcp47}",
             *_filter_meta(edition.lang), *_filters(),
-        ], cwd=staged.dir, env={"SOURCE_DATE_EPOCH": str(source_date_epoch(book))})
+        ], cwd=staged.dir, env={"SOURCE_DATE_EPOCH": str(source_date_epoch(book))}, math_output="Typst")
 
     if shared:
         unit = buildcache.typst_unit(site, book, edition.lang, staged.dir / "main.typ", lock=lock, model=model)
@@ -1970,23 +1972,26 @@ _XHTML_TITLE_RE = re.compile(rb"<title>[^<]*\.xhtml</title>")
 _H1_RE = re.compile(rb"<h1[^>]*>(.*?)</h1>", re.S)
 _EPUB_MATH_RE = re.compile(rb'<math\b[^>]*>.*?</math>', re.S)
 _EPUB_TABLE_RE = re.compile(rb'<table\b[^>]*>|</table>')
+_EPUB_HTML_BREAK_RE = re.compile(rb"<br[ \t\r\n]*>", re.I)
+_EPUB_SIZED_SLASH_RE = re.compile(rb'<mi(?=[^>]* (?:minsize|maxsize|stretchy)=")([^>]*)>/</mi>')
 
 
 def _epub_scroll_containers(xhtml: bytes) -> bytes:
-    """Contain unbreakable native mathematics and tables without rewriting their content.
-
-    Pandoc writes unprefixed MathML and XHTML tables. Insert HTML containers around
-    those elements, retaining their original bytes, namespaces, ids and links.
-    """
+    """Contain tables and native MathML, correcting Pandoc's EPUB serialization."""
     def math(m: re.Match) -> bytes:
-        kind = b"block" if b'display="block"' in m.group(0).split(b">", 1)[0] else b"inline"
-        return b'<span class="tr-math-scroll tr-math-' + kind + b'">' + m.group(0) + b'</span>'
+        fragment = m.group(0)
+        kind = b"block" if b'display="block"' in fragment.split(b">", 1)[0] else b"inline"
+        # MathML permits delimiter sizing on mo operators, not mi identifiers.
+        fragment = _EPUB_SIZED_SLASH_RE.sub(rb'<mo\1>/</mo>', fragment)
+        return b'<span class="tr-math-scroll tr-math-' + kind + b'">' + fragment + b'</span>'
 
     def table(m: re.Match) -> bytes:
         if m.group(0) == b"</table>":
             return m.group(0) + b"</div>"
         return b'<div class="tr-table-scroll" tabindex="0">' + m.group(0)
 
+    # Pandoc preserves raw inline HTML. Close bare line breaks for XML readers.
+    xhtml = _EPUB_HTML_BREAK_RE.sub(b"<br />", xhtml)
     return _EPUB_TABLE_RE.sub(table, _EPUB_MATH_RE.sub(math, xhtml))
 
 

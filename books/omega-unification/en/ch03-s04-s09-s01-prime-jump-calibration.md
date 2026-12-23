@@ -194,88 +194,7 @@ Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<1
 
 **Rational replay (`CERT`).** Use the exact data above. Each fourth-root bracket is checked by $b^4\le pJ^4<(b+1)^4$, with $J=10^{45}$. Bound $p^{-1/4}$ by $[J/(b+1),J/b]$ and choose endpoints according to the signs of the coefficients. The program checks primality by trial division and verifies a positive lower endpoint for each $E_n$. The inequalities $11r<\log(p^r)<13r$ and the integer square-root bounds give rational estimates for $A,B$. The bounds on $e$ come from its series, whose remainder after $1/4!$ is less than $1/100$. Using $hT=2000$ and $e<11/4$ gives $3\times10^{-65}<D_{22}/T^{21}<3.896\times10^{-33}$. Widen the interval for $-C$ at each end by the upper bounds for $16hB+8hA$ and the tail, then round outward. The program checks the rational inequalities. The analytic argument above identifies the enclosed quantity with the sum over zeros. [Exact test data](#jump-signed-prime-power-test-data)
 
-```python
-from fractions import Fraction as F
-from math import factorial, isqrt
-
-primes = (150001, 150011, 160001, 160009, 194483,
-          194507, 234259, 234271, 279847, 279857)
-signs = (1, -1, -1, 1, 1, -1, -1, 1, 1, -1)
-X = 300000**12
-h = F(1, 4 * (X + 1))
-T = 8000 * (X + 1)
-J, Q = 10**45, 10**55
-
-def W(k, j):
-    return sum(F(m, k**m - 1) for m in (8 + j, 12 + j))
-
-def floor(x):
-    return x.numerator // x.denominator
-
-def ceil(x):
-    return -floor(-x)
-
-rows = [[W(k, j) for j in range(4)] + [-W(k, 4)]
-        for k in (20, 21, 22, 23)]
-for j in range(4):
-    pivot = next(i for i in range(j, 4) if rows[i][j] != 0)
-    rows[j], rows[pivot] = rows[pivot], rows[j]
-    rows[j] = [x / rows[j][j] for x in rows[j]]
-    for i in range(4):
-        if i != j:
-            factor = rows[i][j]
-            rows[i] = [x - factor * y for x, y in zip(rows[i], rows[j])]
-c = [row[-1] for row in rows] + [F(1)]
-assert all(sum(c[j] * W(k, j) for j in range(5)) == 0
-           for k in (20, 21, 22, 23))
-
-e_lo = F(1359, 500)
-e_hi = F(11, 4)
-assert e_lo < sum(F(1, factorial(k)) for k in range(7))
-assert sum(F(1, factorial(k)) for k in range(5)) + F(1, 100) < e_hi
-assert e_hi**11 < min(primes) and max(primes) < e_lo**13
-assert T < e_lo**161 and h * T == 2000
-
-prime_lo = prime_hi = a_lo = a_hi = b_hi = 0
-for p, sign in zip(primes, signs):
-    s = isqrt(p)
-    assert p > 1 and all(p % d != 0 for d in range(2, s + 1))
-    b = isqrt(isqrt(p * J**4))
-    assert b**4 <= p * J**4 < (b + 1)**4
-    x_lo, x_hi = F(J, b + 1), F(J, b)
-    for r in range(1, 13):
-        lo = hi = F(0)
-        for j, weight in enumerate(c):
-            for m in (8 + j, 12 + j):
-                v = weight * x_lo**(r * m)
-                w = weight * x_hi**(r * m)
-                lo += min(v, w)
-                hi += max(v, w)
-        assert 0 < lo <= hi
-        v, w = sign * lo / r, sign * hi / r
-        prime_lo += floor(Q * min(v, w))
-        prime_hi += ceil(Q * max(v, w))
-        a_lo += floor(Q * lo * s**r / (26 * r))
-        a_hi += ceil(Q * hi * (s + 1)**r / (22 * r))
-        b_hi += ceil(Q * hi * (s + 1)**(2 * r) / (22 * r))
-
-A_lo, A_hi, B_hi = F(a_lo, Q), F(a_hi, Q), F(b_hi, Q)
-derivative_lo = F(4, 3) * A_lo * factorial(22) / 2000**21
-derivative_hi = 11 * A_hi * factorial(22) * 4**21 * factorial(20) / 2000**21
-assert F(3, 10**65) < derivative_lo <= derivative_hi < F(3896, 10**36)
-count_factor = 22 * (F(16, 5) * (F(161, 21) + F(1, 21**2)) + F(11, 105))
-assert count_factor == F(1195546, 2205)
-tail = count_factor * derivative_hi
-assert tail < F(2113, 10**33)
-correction = 16 * h * B_hi + 8 * h * A_hi
-assert correction < F(2122, 10**82)
-error = correction + tail
-endpoints = (floor(-prime_hi - Q * error), ceil(-prime_lo + Q * error))
-assert endpoints == (-9070745513978753948782663367803,
-                     -9070703273478554604049064264525)
-print(prime_lo, prime_hi)
-print(*endpoints)
-```
+[Replay source](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/prime-jump-rational-calibration.py)
 
 <a id="jump-signed-prime-power-grouped-tail"></a>
 
@@ -990,3 +909,79 @@ Changing the ratio of leg durations can separate ordered rates on a finite catal
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 [At which weights is recovery from the prime-power reading stable?](ch03-s04-s09-prime-power-local-recovery.md#prime-local-mangoldt-probe-stability)
+
+## Optimal stopped scalar estimation of a prime-window jump {#ou-prime-jump-stopped-scalar-optimum}
+
+`MODEL / ARGUED` Use the original signed occurrence law $p_o=A/(b^2+\gamma_o^2)$, $b>0$, and its real characteristic function $F_b(t)=\sum_op_o e^{it\gamma_o}$. Fix $s>0$ and set $h=s/k$ for integers $k\to\infty$. The only occurrence-bearing information supplied to the processor is fresh independent pure base-clock copies $(|0\rangle+e^{ih\gamma_o}|1\rangle)/\sqrt2$ at the same retained occurrence. A stopped scalar protocol returns a numerical score $Y$, potentially unbounded, with finite variance and exact conditional mean
+$$
+g_h(\gamma_o)=2\cos(s\gamma_o)(\cos(h\gamma_o)-1)/h.
+$$
+Write $C=\mathbb E_p T$ for its average input copy count, $V=\operatorname{Var}_p Y$. For almost-surely finite stopping at every actual occurrence,
+$$
+\frac4{\pi^2}\le\liminf_{h\downarrow0}\frac{h^2\inf CV}{A^2s^2\log^2(1/h)}\le\limsup_{h\downarrow0}\frac{h^2\inf CV}{A^2s^2\log^2(1/h)}\le1.
+$$
+The aggregate mean equals $\Delta_h F_b(s)=[F_b(s+h)+F_b(s-h)-2F_b(s)]/h$. In particular at $s=\log m$ it tends to $A\Lambda(m)/\sqrt m$. The local smooth-branch formula makes the mean bounded as $h\downarrow0$ for every fixed $s>0$. [Explicit-formula slope jump](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+### A scalar protocol with deferred harmonic preparation
+
+First measure $X_1$ on one supplied clock copy. If the outcome is $+1$, return zero immediately. Otherwise prepare the exact $k$th harmonic from fresh copies at the same occurrence by the [stopped harmonic walk](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics) with pointwise mean $k^2$, measure its $X_k$, and return $-4 X_k/h$. The conditional probability of reaching this branch is $[1-\cos(h\gamma_o)]/2$. This procedure has exactly the same conditional score law as preparing both independent pure harmonics before reading $2X_k(X_1-1)/h$. Its mean and second moment are
+$$
+\mathbb E_pY=\Delta_h F_b(s),\quad
+\mathbb E_pY^2=8D(h)/h^2,\quad C=1+k^2D(h)/2,
+$$
+where $D(h)=1-F_b(h)$. The original full law obeys the [Poisson cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), $D(h)\sim(A/2)h\log(1/h)$. Hence
+$$
+CV\sim A^2s^2h^{-2}\log^2(1/h).
+$$
+Joint pure-output preparation instead has sharp mean $k^2+1$ and the same score variance. The scalar protocol saves the expensive harmonic on the zero-score branch. All original batches count, including those giving zero.
+
+### Converse on the actual zero phases
+
+Let $t_o=\mathbb E_oT$, $m_o=\mathbb E_o(Y-\mathbb E_pY)^2$, and let $Q_o$ be the conditional score law. The averaged centered moments equal $V$. Assume both $C,V$ are finite. For two occurrences with base-clock angles $\phi,\phi'$, the [stopped root fidelity estimate](appendix-g-finite-trigram-channel-moments.md#ou-hopf-stopped-scalar-li) gives
+$$
+1-\mathcal F(Q_o,Q_{o'})\le(1-|\cos((\phi-\phi')/2)|)\sqrt{t_ot_{o'}}\le(\phi-\phi')^2(t_o+t_{o'})/16 .
+$$
+It uses the stop/continue flag at every finite horizon and sums the fidelity deficits allocated to continuing branches. By Cauchy–Schwarz applied to $(\sqrt{dQ_o}-\sqrt{dQ_{o'}})(\sqrt{dQ_o}+\sqrt{dQ_{o'}})(Y-\mathbb E_pY)$ under a dominating measure,
+$$
+|g_h(\gamma_o)-g_h(\gamma_{o'})|\le2\sqrt{(m_o+m_{o'})(1-\mathcal F(Q_o,Q_{o'}))}.
+$$
+For any collection of disjoint occurrence pairs, put $w=\min(p_o,p_{o'})$ for each pair. Summing the previous two inequalities with weights and using Cauchy–Schwarz gives
+$$
+\sum_{\text{pairs}}2w\frac{|g_h(\gamma_o)-g_h(\gamma_{o'})|}{h|\gamma_o-\gamma_{o'}|}\le\sqrt{CV}.
+$$
+
+Under the frozen RH input, the argument remainder in the Riemann–von Mangoldt formula is $O(\log H/\log\log H)$ at high height $H$, including one-sided limits. Thus each interval of fixed positive width in $[1/h,2/h]$ has $\Theta(\log(1/h))$ positive occurrences uniformly, counting multiplicities. [RH argument remainder and multiplicities](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-target-heights)
+
+For the sharp-order constant, fix $0<a<d<\infty$ and an even integer $J\ge8$. In every complete period $P=2\pi/s$ contained in $[a/h,d/h]$, divide into $J$ consecutive cells of length $P/J$, then each cell into two half-open subintervals of width $\ell=P/(2J)$. Pair as many distinct occurrences as possible across the halves of each cell. The uniform counting estimate holds on this range too, giving $(1+o(1))\ell\log(1/h)/(2\pi)$ pairs in every cell. The endpoint convention assigns all multiplicities at one height to one half. Repeat for the reflected negative ordinates.
+
+Let $\beta_j=\min_{[2\pi j/J,2\pi(j+1)/J]}|\sin x|$ and $\alpha_J=J^{-1}\sum_j\beta_j$. The sign of $\sin(s\gamma)$ is constant within each cell. For paired heights $x<y$ in cell $j$, integration of the derivative of the target gives
+$$
+\frac{|g_h(y)-g_h(x)|}{y-x}\ge\frac{2s}{h}\beta_j\min_{\rm cell}(1-\cos(h\gamma))-2 .
+$$
+The term $-2$ bounds the derivative of the low-frequency factor. Uniformly over the cells, $w=(1+o(1))Ah^2/u^2$ when $u$ is $h$ times a representative height. The low-frequency factor differs from its cell minimum by $O(hP)$. The combined negative term contributes at most $O(\log(1/h))$, because the total original mass in these ranges is $O(h\log(1/h))$. For the positive periods the weighted sum in the converse is bounded below using their pair multiplicities and the Riemann sum $h\sum_r f(hrP)\to P^{-1}\int_a^d f(u)\,du$. Including both signs gives
+$$
+\liminf_{h\downarrow0}\frac{h\sqrt{CV}}{\log(1/h)}
+\ge\frac{2As\alpha_J}{\pi}\int_a^d\frac{1-\cos u}{u^2}\,du .
+$$
+The finite-sum lower bound is uniform in the allowed protocol because its right side only uses target values and counts. Take even $J\to\infty$ to obtain $\alpha_J\to2/\pi$, then $a\downarrow0,d\uparrow\infty$ to obtain the integral $\pi/2$. This gives the stated lower constant $4/\pi^2$. The upper protocol attains the stated upper constant one. The exact optimal leading constant remains open.
+
+### Exact Green-window scalar calibration {#ou-prime-jump-exact-stopped-green}
+
+Keep the clock-only resource contract, with $h=s/k<s$. For a bandwidth $\beta>0$ put $W(x)=\sinh(\beta(h-|x|))/\beta$ on $|x|\le h$ and zero elsewhere, $W_0=W(0)$, $K=W/W_0$ and $d=\cosh(\beta h)-1$. Define the normalized Green contrast $\mathcal H_{\beta,h}F(s)=[F(s+h)+F(s-h)-2(1+d)F(s)]/W_0$. The distributional identity $(\partial^2-\beta^2)W=\delta_{-h}+\delta_h-2(1+d)\delta_0$ follows from the derivative jumps at the endpoints and center. For $\beta=b$ the [explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yields
+$$
+\mathcal H_{b,h}F_b(s)+A\int_{-h}^h K(x)B(s+x)\,dx
+=A\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}K(\log m-s),
+$$
+where $B(t)=2\cosh(t/2)-e^{-t/2}/(1-e^{-2t})$. At a sole centered atom the right side is exactly its coefficient, including finite nonzero $h$. Endpoint atoms have zero weight.
+
+The occurrencewise clock score target is $g_{\beta,h}(\gamma)=2\cos(s\gamma)[\cos(h\gamma)-(1+d)]/W_0$. On one base-clock copy the effect $[(1+d)I-X]/(2+d)$ has eigenvalues $d/(2+d),1$ and probability $r_o=[1-\cos(h\gamma_o)+d]/(2+d)$. On rejection return zero. On acceptance prepare the exact $k$th harmonic using the stopped walk, read $X_k$, and return $Z=-2(2+d)X_k/W_0$. The conditional mean is $g_{\beta,h}$. Its actual second moment and cost are
+$$
+\mathbb E_p Z^2=\frac{4(2+d)[D(h)+d]}{W_0^2},\qquad C=1+\frac{k^2[D(h)+d]}{2+d}.
+$$
+A known mixture of an automatic acceptance, of probability $d/(2+d)$, and an $X$ negative-outcome test, chosen with probability $2/(2+d)$, realizes the same acceptance and score laws, while saving $d/(2+d)$ expected clock copies. The deterministic archimedean integral added to every batch changes only the mean.
+
+For fixed $b,\beta,s$ as $h=s/k\downarrow0$, $W_0=h+O(h^3)$ and $d=O(h^2)$. The aggregate mean is bounded by the finite Green identity for $\beta=b$. For other fixed $\beta$, the change in contrast from $\beta=b$ is $O(h)$ times a bounded trace plus an $O(h^2)$ scaling. The product $CV$ of the explicit estimator is asymptotic to $A^2s^2h^{-2}\log^2(1/h)$. The preceding centered-pair converse gives the same normalized lower constant $4/\pi^2$ for the exact Green target. Indeed its derivative divided by $h$ is
+$$
+\frac{2s}{hW_0}(1-\cos(h\gamma)+d)\sin(s\gamma)-\frac{2}{W_0}\sin(h\gamma)\cos(s\gamma),
+$$
+so on every fixed rescaled shell the earlier leading derivative is unchanged up to a relative factor $1+O(h^2)$ and a uniformly $O(1)$ additive term. Apply the same disjoint sign-cell matching and limits. This proves sharp order with the same two-sided leading-constant bracket for the exact isolated-atom estimator. At a fixed isolated window, a uniform absolute error bound $\varepsilon$ on each of the three trace values gives exact worst-case amplification $2b\coth(bh/2)\varepsilon$ for the corrected coefficient. Alternating endpoint and center errors attain it.

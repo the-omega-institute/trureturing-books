@@ -18,7 +18,7 @@ $$
 
 `ARGUED` 七个后缀的下界可用下列有限整数组合检验复算。对每对不同行 $(U,U')$ 建立 64 位掩码，其第 $j$ 位等于一当且仅当 $v_U(j)\ne v_{U'}(j)$。去重后有 7649 个掩码。删除包含另一个掩码为真子集的项，余 5800 个。一个后缀集合能辨认全部候选，恰当其比特掩码与每个保留掩码的按位与均非零。任一非空集合可将其中一个序号异或平移至零。左右两侧分别翻转固定的虚坐标符号会置换候选行，重新规范 $l$ 时把 $r$ 同时换号即可保持乘积。故只需查含零的七元集合。删除已被零号列区分的项，还剩 2389 个掩码。遍历 $\{1,\ldots,63\}$ 的六元子集，将每个子集加上零号列测试，共 $\binom{63}{6}=67945521$ 次，满足全部掩码者为零。因此八是此仪器对原生算子作非自适应精确辨认的最小设置数。
 
-使用 Python 3.10 或更高版本，在书库根目录运行 `python3 books/omega-unification/replay/native-fixed-suffix-traces.py` 即可用整数重建 288 行读数。程序把含零号设置的其余六项分为两个三元组，对 39,711 个首组三元组逐一检验是否存在能区分全部算子的搭配。
+使用 Python 3.10 或更高版本，在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/native-fixed-suffix-traces.py` 即可用整数重建 288 行读数。程序把含零号设置的其余六项分为两个三元组，对 39,711 个首组三元组逐一检验是否存在能区分全部算子的搭配。
 
 <a id="measurement-arc-seven-observer-selected-native-suffixes"></a>
 
@@ -26,11 +26,11 @@ $$
 
 `ARGUED` 七次足够。第一步使用序号零。此后，对于每个后缀，把当前候选按其读数分组并将各组大小从大到小排列。只考虑能分出至少两组的后缀。选这列组大小字典序最小的后缀，平局取序号最小者。按实际读数保留对应组，直到候选唯一。
 
-`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 直接用前面的整数表执行，深度 $1,2,3,4,5,6,7$ 的叶子数依次为 $2,0,30,64,116,60,16$。这合计覆盖全部 288 个算子。在均匀先验下该策略的平均实验数是 $1400/288=175/36$。
+`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 直接用前面的整数表执行，深度 $1,2,3,4,5,6,7$ 的叶子数依次为 $2,0,30,64,116,60,16$。这合计覆盖全部 288 个算子。在均匀先验下该策略的平均实验数是 $1400/288=175/36$。
 
 下界可用同一张表递推。以 $F(S,d)$ 表示在剩余 $d$ 次内能否区分候选集 $S$。单元素集为真，$d=0$ 且至少有两个候选时为假。其余情形，逐列检查是否存在某个后缀，使该列分成至少两个非空子集，且每个子集的 $F(\cdot,d-1)$ 都为真。每列至多七个整数值，可直接删去 $|S|>7^d$ 的状态。用候选行的位集记忆化即可复算。首列由符号翻转对称性可固定为零。
 
-`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 在此首列上，读数 $-4,-2,-1,0,1,2,4$ 的组大小为 $1,16,64,126,64,16,1$。给各组再用五次实验，其递推值依次为真、真、真、假、真、真、真。首读为零的分支已排除总深度六。因此观察者按读数选门的最优最坏成本为七次，比全部预设后缀少一次。
+`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 在此首列上，读数 $-4,-2,-1,0,1,2,4$ 的组大小为 $1,16,64,126,64,16,1$。给各组再用五次实验，其递推值依次为真、真、真、假、真、真、真。首读为零的分支已排除总深度六。因此观察者按读数选门的最优最坏成本为七次，比全部预设后缀少一次。
 
 <a id="measurement-arc-native-suffix-trace-error-distance"></a>
 
@@ -787,7 +787,7 @@ $$
 
 把这组权原样用于第二对零点，剩余留数的模在 $(0.03261974487,0.03261974489)$ 内。这给出一次未参与选权的检验。上述区间可沿用[四倍角的格壳计算](#mirror-arc-octant-angular-first-zero)。对 $1\le k\le3$ 将调和多项式换为 $\Re((x+iy)^{8k})$，两项上不完全伽马函数的阶换为 $s+4k$ 和 $1-s+4k$。取 200 位球运算，截到 $N=30+8k$，置 $n=N+1$。完成态 Mellin 积分的尾部绝对值小于 $(40/9)n^{4k+1}e^{-\pi n}/(\pi n-4k)$，因为从第 $n$ 层起相邻界之比小于 $1/10$。$k=0$ 用等权计数的黎曼与模四狄利克雷分子。在两个包围区间计算 $\zeta'$ 都排除了零。原始制备全被保留，消去哪个频率取决于选定的角向权重。
 
-读者可安装 `python3 -m pip install python-flint==0.8.0`，在书库根目录运行 `python3 books/omega-unification/replay/positive-angular-prime-clock.py`。程序对整数范数壳层求和，以显式几何尾界包住余项，分别在 160 位与 224 位精度下求解。二阶唯一候选在 $x=\cos\theta=-1$ 处约为 $-0.54561810645507$。三阶权在整个角域至少为 $1/100$，第一对的精确相消由重心恒等式给出，第二对的留数模约为 $0.032619744876232$。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/positive-angular-prime-clock.py)
+读者可安装 `python3 -m pip install python-flint==0.8.0`，在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/positive-angular-prime-clock.py`。程序对整数范数壳层求和，以显式几何尾界包住余项，分别在 160 位与 224 位精度下求解。二阶唯一候选在 $x=\cos\theta=-1$ 处约为 $-0.54561810645507$。三阶权在整个角域至少为 $1/100$，第一对的精确相消由重心恒等式给出，第二对的留数模约为 $0.032619744876232$。[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/positive-angular-prime-clock.py)
 
 ## 转动标架与角向素数钟
 
@@ -827,7 +827,7 @@ $$
 
 要区分反射的方向，可再把仪器沿已知方向转一个物理角 $\beta_0$，使 $\cos\beta_0=3/5,\sin\beta_0=4/5$。在同一角坐标约定中再求一次 $x'=\cos(\delta+4\beta_0)$。因 $\sin(4\beta_0)=-336/625$，可由 $(x\cos(4\beta_0)-x')/\sin(4\beta_0)$ 读出 $\sin\delta$。这样恢复四倍角模 $2\pi$，对应物理方位模 $\pi/2$。
 
-安装 `python-flint==0.8.0` 后，运行 `python3 books/omega-unification/replay/positive-angular-prime-clock.py --frames` 可复算碰撞、第二实通道及两次方位读数。把物理观察角取为余弦 $5/13$、正弦 $12/13$，以 $(3/5,4/5)$ 作已知转角，程序会重建 $(\cos 4\beta,\sin 4\beta)=(-239/28561,-28560/28561)$。
+安装 `python-flint==0.8.0` 后，运行 `python3 experiments/ch39-omega-research/replay/positive-angular-prime-clock.py --frames` 可复算碰撞、第二实通道及两次方位读数。把物理观察角取为余弦 $5/13$、正弦 $12/13$，以 $(3/5,4/5)$ 作已知转角，程序会重建 $(\cos 4\beta,\sin 4\beta)=(-239/28561,-28560/28561)$。
 
 <a id="mirror-arc-octant-positive-angular-two-nulls"></a>
 
