@@ -76,6 +76,8 @@ $$
    \end{aligned} \tag{38.52.5}
    $$
 
+   [布尔取反没有不动位](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Bool/Basic.lean#L121)。不动帧对恰为 $(\neg\mathbf n,\mathbf n)$，后帧 $\mathbf n$ 的八种取值各给出一对。
+
    进一步，在三维位置空间 $\mathbb{B}^3$ 上将三轴首尾串接并跨单侧喉口反相，即构成无外部参数的三级扭转二进制环（反馈反相移位环）$\mathcal{R}_3(x,y,z) := (\neg z, x, y)$。对全部 `8` 个布尔状态的穷举求值（`NUM`）直接证实：$\mathcal{R}_3$ 在 $\{0,\dots,7\}$ 上同样具有 **`0` 个静止不动点（`0 / 8`）**，并将全部 `8` 个状态双射划分为 **`2` 条循环轨道（长度 `6 + 2 = 8` 态）**——`1` 条最小周期为 `6` 的主循环（`6` 个态）加 `1` 条最小周期为 `2` 的交替循环（`2` 个态），每个状态在步进迭代下最小周期均 $\ge 2$ 且统一满足六步归元 $\mathcal{R}_3^6 = \mathrm{id}_8$（`NUM`）：
 
    $$
@@ -84,6 +86,8 @@ $$
    \{0,\dots,7\} &\;=\; \underbrace{(0 \to 1 \to 3 \to 7 \to 6 \to 4 \to 0)}_{\text{最小周期 }6\text{（}6\text{ 态）}} \;\sqcup\; \underbrace{(2 \leftrightarrow 5)}_{\text{最小周期 }2\text{（}2\text{ 态）}}, \qquad \mathcal{R}_3^6 \;=\; \mathrm{id}_8.
    \end{aligned} \tag{38.52.6}
    $$
+
+   用[周期轨道计数](lean:D5/S1/Dynamics/PeriodicOrbits/OrbitCounting.multiplicity_eq_orbit_card)将各最小周期的点数除以该周期。上列轨迹因此各给出一个长度为六和为二的周期。
 
 ::: {.viz src="pure-binary-4096-gear-motion-and-choice-sandbox" preset="freeze-attempt-zero-static-ring-oscillator" height="500"}
 能冻结一个角吗？逐一尝试锁定八个静止角落，检验单侧穿喉反相在冻结态上仅有 0 / 8 个静止解（全部八个自洽点含 42 皆为跨角跃迁箭头），并观察三维扭转二进制环以 0 / 8 个不动点双射分解为周期六主循环（0 → 1 → 3 → 7 → 6 → 4 → 0）与周期二交替循环（2 ↔ 5）共 6 + 2 = 8 态的无外钟振荡底座（NUM / MODEL）。
@@ -95,6 +99,8 @@ $$
    $$
    \gcd(7, 8) \;=\; 1 \quad (8 \bmod 7 = 1,\;\; \operatorname{lcm}(7, 8) = 56), \qquad \gcd(63, 64) \;=\; 1 \quad (64 \bmod 63 = 1,\;\; \operatorname{lcm}(63, 64) = 4032). \tag{38.52.7}
    $$
+
+   由[相邻数互素](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/GCD/Basic.lean#L118)和[互素数最小公倍数规则](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/GCD/Basic.lean#L99)得到两项乘积。展开 $(m+1)k=mk+k$，余数即为 $k\bmod m$，故 $m=7$ 时首次正步回归在第七步。
 
    在步进迭代 $k = 1,2,3,4,5,6,7$ 下，每轮把相位偏移 $(8k)\bmod 7$ 推进 $+1 \bmod 7$，依次扫过全部六个非零余数 $1,\dots,6$ 并仅在每满 $7$ 轮（$k = 7$）时重新对齐回 $0$（`[1, 2, 3, 4, 5, 6, 0]`，`NUM`）。在物理 **`MODEL`** 诠释层中，我们将 $\operatorname{Fix}(\mathcal{L}) \cap \Delta_8$ 与 $\operatorname{Fix}(\mathcal{R}_3)$ 在二值布尔域上的静态平衡解缺席（`0 / 8`）以及每轮啮合多出的 `1` 格不可消互素差速位移（$8 - 7 = 1$，$64 - 63 = 1$）跨虫洞 `42` 的层间传递，解读为无需外部主时钟推动的自发分形差速内生运动。
 
@@ -148,6 +154,8 @@ $$
    \forall (c, p) \in \mathbb{B}\times\mathbb{B},\qquad \mathcal{E}(c, p) &\;=\; \neg p \;=\; 1 - p \;\neq\; p \qquad (4 / 4).
    \end{aligned} \tag{38.52.10}
    $$
+
+   公开预测分支的不相等来自[布尔取反无不动位](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Bool/Basic.lean#L121)。
 
    当外部预测保持静默（$d = \varnothing$）时，主体原样执行内生初衷 $c \in \mathbb{B}$；一旦预言 $p \in \mathbb{B}$ 向主体因果锥披露，**对于采用该反预测否定策略 $\mathcal{E}$ 的主体**，在全部 `4 / 4` 组布尔输入 $(c, p) \in \mathbb{B}^2$ 上均有 $\mathcal{E}(c, p) = \neg p \neq p$（`NUM`）。这里保持边界完全透明：若某个顺从型主体采用返回 $p$ 的合作策略，预测自然可以命中；但**只要反预测策略 $\mathcal{E}$ 在主体因果锥内物理可实现，就没有任何将预言披露进主体因果锥的单一内部预测器能对一切确定性主体达成普遍正确预测**！这一最简 `1-bit` 对角反证分别与图灵停机自指对角化［Turing 1936］、波普尔经典物理内部预测机自干扰不决定性［Popper 1950］、麦凯关于向决策者自身披露预言的主体相对性论证［MacKay 1960, 1967］、沃尔珀特物理推断机普遍不可能定理［Wolpert 2008］以及劳埃德自指决策系统实时不可预判性分析［Lloyd 2012］形成清晰的文献呼应。
 
