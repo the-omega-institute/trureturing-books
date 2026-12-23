@@ -144,8 +144,12 @@
           "42 在左边，发出指令，把结果改写为 42。"
         ],
         [
-          "Any value can be stored this way. Write it first, then apply the rule.",
-          "任意一个六位数都能这样存。先写入，再按下一条规则。"
+          "Pick a number from zero to sixty-three. Write it, then apply a rule.",
+          "从 0 到 63 中选一个数，先写入它，再执行规则。"
+        ],
+        [
+          "Together they make one button that writes the answer.",
+          "这两步合起来，就是一个写入答案的按钮。"
         ]
       ],
       "cues": [

@@ -140,7 +140,9 @@ function equation(left, right, answer, y, active = 1, a = 1) {
   }
   label('⋆', 712, y, 86, C.white, a, F.math);
   label('=', 1242, y, 78, C.white, a);
-  label(answer, 1477, y, 107, C.now, a, F.orb);
+  label('写入', 1427, y - 29, 49, C.now, a, F.zh);
+  label('SET', 1427, y + 35, 42, C.now, a);
+  label(answer, 1640, y, 107, C.now, a, F.orb);
 }
 SCENES.write = S => {
   const first = S.u - lineAt(S, 1).e + 0.52;
@@ -197,12 +199,23 @@ SCENES.answer = S => {
   label('后写入    SET LAST', 960, 576, 56, C.mag, a * flip, F.zh);
   equation(setKey, rotor, star(setKey, rotor), 726, 1, flip * a);
   if (general) {
-    label('先写入，再运算', 960, 280, 88, C.white, general, F.zh);
-    label('H   ⋆   x   =', 746, 524, 105, C.cyan, general, F.math);
-    label('T', 1215, 524, 105, C.cyan, general, F.math);
-    label('H', 1280, 568, 62, C.cyan, general, F.math);
-    label('(x)', 1416, 524, 105, C.cyan, general, F.math);
-    label('2730   ⋆   42    =    21', 960, 744, 80, C.now, general, F.math);
+    const result = at(S, 4, 0.45);
+    label('x  ∈  { 0, 1, … , 63 }', 960, 244, 58, C.white, general, F.math);
+    label('规则    RULE', 397, 386, 45, C.cyan, general, F.zh);
+    label('写入   SET (0, x)', 891, 386, 43, C.mag, general, F.zh);
+    label('写入答案    SET RESULT', 1518, 386, 43, C.now, result, F.zh);
+    label('H', 397, 529, 108, C.cyan, general, F.math);
+    label('⋆', 612, 529, 85, C.white, general, F.math);
+    label('x', 891, 529, 108, C.mag, general, F.math);
+    label('=', 1206, 529, 75, C.white, result);
+    label('T', 1415, 529, 100, C.now, result, F.math);
+    label('H', 1482, 574, 54, C.now, result, F.math);
+    label('(x)', 1600, 529, 98, C.now, result, F.math);
+    label('2730', 397, 748, 85, C.cyan, general, F.orb);
+    label('⋆', 612, 748, 76, C.white, general, F.math);
+    label('42', 891, 748, 85, C.mag, general, F.orb);
+    label('=', 1206, 748, 75, C.white, result);
+    label(star(rotor, setKey), 1518, 748, 85, C.now, result, F.orb);
   }
 };
 
