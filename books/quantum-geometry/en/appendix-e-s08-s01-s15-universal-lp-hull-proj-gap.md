@@ -316,6 +316,32 @@ because $\|y_a-y_b\|_1\le1$. Up to permutations of the labels, the sign patterns
 Thus for $3\le d\le9$ and for $d=11,15,19$ the lower bound in the table is all that the path construction can give. For $d=10$ one has $7/8\le J(\ell_1^{10})\le385/438$, see [@prob-appe-l1-jung-ten-exact], so this construction gives at most $385/219$. Raising the lower bound for $\kappa_d$ above $3/2$ at $d=5,6$ requires a different chordal graph or gain.
 :::
 
+::: {.remark #rem-appe-lp-sign-average-projection-gap title="The optimal sign-average constant: projection constants and gaps near $p=1$"}
+The projection-constant bounds of the previous remark are weak near $p=1$, because $L_{d,p}$ only interpolates between the $\ell_1$ estimate and the fourth-moment estimate. The trace estimate itself admits the optimal constant. Let $\Lambda_{d,p}=A_d$ for even $d$ and $\Lambda_{d,p}=A_{d-1}(d/(d-1))^{1/p}$ for odd $d$. Equality is attained at $\mathbf 1$ in the first case and at $\mathbf 1$ with one coordinate removed in the second.
+
+**Hand derivation.** Write $r(s)=\Gamma(\tfrac{s+1}2)/(\sqrt\pi\,\Gamma(\tfrac s2+1))$ and $g(s)=s\,r(s)$. From $|y|=\tfrac2\pi\int_0^\infty(1-\cos ty)t^{-2}dt$ we get $M_d(x)=\tfrac2\pi\int_0^\infty(1-\prod_i\cos tx_i)t^{-2}dt$. For positive weights $w_i$ summing to $1$ on the support, the weighted arithmetic–geometric mean inequality gives $\prod_i|\cos tx_i|\le\sum_iw_i|\cos tx_i|^{1/w_i}$, hence
+
+$$
+M_d(x)\ge\sum_iw_i|x_i|\,g(1/w_i).
+$$
+
+Here $g(s)=\tfrac2\pi\int_0^\infty(1-|\cos v|^s)v^{-2}dv$. Folding the integral onto $[0,\pi/2]$ with $\sum_{k\in\mathbb Z}(v+k\pi)^{-2}=\sin^{-2}v$ and integrating by parts gives $g(s)=\tfrac{2s}\pi\int_0^{\pi/2}\cos^sv\,dv$, which is the Gamma form above. For even $d$, $g(d)=A_d$.
+
+Let $\|x\|_p=1$, take $w_i=u_i=|x_i|^p$, and put $\Phi(u)=u^{1+1/p}g(1/u)$, $\mu=\Lambda_{d,p}d^{-1/p}$ and $U=\mu^p$. If some $|x_i|\ge\mu$, conditioning gives $M_d(x)\ge|x_i|\ge\mu$. Otherwise every $u_i<U$. For even $d$, if the tangent $\ell$ of $\Phi$ at $1/d$ satisfies $\ell(0)<0$ and lies below $\Phi$ on $(0,U]$, then $M_d(x)\ge\sum_i\ell(u_i)=d\,\Phi(1/d)=\mu$. For odd $d$, combine this bound with $M_d(x)\ge(A_d/d)\|x\|_1$ using weights $\theta$ and $1-\theta$. Choose $\theta$ so that $H(s)=s^{1-1/p}(\theta r(s)+(1-\theta)A_d/d)$ has zero derivative at $s=d-1$. If $H\ge\mu$ on $[1/U,\infty)$, then each coordinate contributes at least $\mu u_i$. These one-dimensional inequalities are checked at the exponents $p_1(d)$ below with $160$-bit interval arithmetic. $\Phi$ is increasing and $r$ is decreasing, and convexity near the tangency point is estimated piece by piece from the monotonicity of digamma and trigamma differences. Since $\log\|x\|_{1/t}$ is convex in $t$, the logarithm of the target constant is affine in $t$, and at $p=1$ the target inequality is $M_d(x)\ge(A_d/d)\|x\|_1$, the inequality $\Lambda_{d,p}\|x\|_p\le d^{1/p}M_d(x)$ holds for all $1\le p\le p_1(d)$. The trace estimate then gives $\lambda(\ell_p^d)\ge\Lambda_{d,p}$. For even $d$ this reads $\lambda(\ell_p^d)\ge\lambda(\ell_1^d)$.
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.338 | 1.628 | 1.471 | 1.669 | 1.535 | 1.698 | 1.578 | 1.718 | 1.610 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.735 | 1.635 | 1.747 | 1.655 | 1.758 | 1.671 | 1.767 | 1.685 | 1.775 |
+
+$\log C_{d,p}-\log\Lambda_{d,p}$ is affine in $1/p$ with positive slope. Hence $C_{d,p}<\Lambda_{d,p}$ exactly when $p>p^C_d$, where $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$ for even $d$ and $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$ for odd $d$. For $d=16,18,20,21,22$ we have $p^C_d\approx1.40019$, $1.24731$, $1.13757$, $1.05544$, $1.05441$ and $p_1(d)\ge p'_d$. Together with the previous remark, a reconstruction bound lies strictly below $\lambda(\ell_p^d)$ for every $p^C_d<p\le2$. For $d=15,17,19$, the hull cap is strictly below $\lambda(\ell_p^d)$ on $(p^C_d,p_1(d)]$ with $p^C_d\approx1.46210$, $1.27366$, $1.14720$. For $d=12,13,14$, direct insertion is strictly below $\lambda(\ell_p^d)$ on $[1.6187,1.718]$, $[1.5784,1.610]$ and $[1.5615,1.735]$. Gaps remain between these intervals and $[p'_d,2]$. The check passes at the tabulated $p_1(d)$ and fails at $p_1(d)+0.001$: the interval test breaks down for $u$ near $U$ (for $d=5$ near $u\approx1/3$), where $U$ lies between $0.41$ and $0.47$, so one coordinate carries more than two fifths of the $\ell_p$ mass. This is a limit of this separable estimate, not a statement about $\lambda(\ell_p^d)$. The full proof is in the [note](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md). The [replay script](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py) checks each of these intervals. Run it from the root of the experiments repository:
+
+    python3 experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $5\le d\le22$ and $1\le p\le2$, at the parameters still uncovered by the hull bounds, the Euclidean comparison and the direct insertion above, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? If so, which sharper estimate can establish it?
+For $5\le d\le22$ and $1\le p\le2$, at the parameters where none of the estimates above gives a strict gap, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ in every dimension, such as $[1,p^C_{22}]$ for $d=22$. They also include most $p<p'_d$ for $d\le11$, and the gaps listed in the previous remark. If such a bound exists, which finer estimate establishes it?
 :::

@@ -316,6 +316,32 @@ $$
 所以在 $3\le d\le9$ 以及 $d=11,15,19$，表中的下界就是路径构造所能给出的全部。$d=10$ 时 $7/8\le J(\ell_1^{10})\le385/438$，见 [@prob-appe-l1-jung-ten-exact]，这一构造至多给出 $385/219$。要在 $d=5,6$ 把 $\kappa_d$ 的下界抬过 $3/2$，须换用别的弦图或增益。
 :::
 
+::: {.remark #rem-appe-lp-sign-average-projection-gap title="符号平均的最优常数：$p$ 靠近 $1$ 时的投影常数与间隙"}
+前一条备注的投影常数下界在 $p$ 靠近 $1$ 时偏弱，因为 $L_{d,p}$ 只是 $\ell_1$ 估计与四阶矩估计的插值。迹估计本身允许取最优常数。记 $\Lambda_{d,p}$ 在偶数 $d$ 时为 $A_d$，在奇数 $d$ 时为 $A_{d-1}(d/(d-1))^{1/p}$。前者在 $\mathbf 1$ 处取等号，后者在去掉一个坐标的 $\mathbf 1$ 处取等号。
+
+**手工推导。** 记 $r(s)=\Gamma(\tfrac{s+1}2)/(\sqrt\pi\,\Gamma(\tfrac s2+1))$、$g(s)=s\,r(s)$。由 $|y|=\tfrac2\pi\int_0^\infty(1-\cos ty)t^{-2}dt$，有 $M_d(x)=\tfrac2\pi\int_0^\infty(1-\prod_i\cos tx_i)t^{-2}dt$。对支撑上和为 $1$ 的正权重 $w_i$，加权算术—几何平均给出 $\prod_i|\cos tx_i|\le\sum_iw_i|\cos tx_i|^{1/w_i}$，故
+
+$$
+M_d(x)\ge\sum_iw_i|x_i|\,g(1/w_i).
+$$
+
+这里 $g(s)=\tfrac2\pi\int_0^\infty(1-|\cos v|^s)v^{-2}dv$。用 $\sum_{k\in\mathbb Z}(v+k\pi)^{-2}=\sin^{-2}v$ 把积分折到 $[0,\pi/2]$，再分部积分，得 $g(s)=\tfrac{2s}\pi\int_0^{\pi/2}\cos^sv\,dv$，即上面的 Gamma 形式。偶数 $d$ 时 $g(d)=A_d$。
+
+设 $\|x\|_p=1$，取 $w_i=u_i=|x_i|^p$，令 $\Phi(u)=u^{1+1/p}g(1/u)$、$\mu=\Lambda_{d,p}d^{-1/p}$、$U=\mu^p$。若某个 $|x_i|\ge\mu$，由条件期望得 $M_d(x)\ge|x_i|\ge\mu$。否则所有 $u_i<U$。偶数 $d$ 时，若 $\Phi$ 在 $1/d$ 处的切线 $\ell$ 满足 $\ell(0)<0$，且在 $(0,U]$ 上位于 $\Phi$ 之下，则 $M_d(x)\ge\sum_i\ell(u_i)=d\,\Phi(1/d)=\mu$。奇数 $d$ 时，把上式与 $M_d(x)\ge(A_d/d)\|x\|_1$ 以权 $\theta$ 和 $1-\theta$ 组合。取 $\theta$ 使 $H(s)=s^{1-1/p}(\theta r(s)+(1-\theta)A_d/d)$ 在 $s=d-1$ 处导数为零；若 $H\ge\mu$ 在 $[1/U,\infty)$ 上成立，则每个坐标贡献至少 $\mu u_i$。这些一维不等式在下表的 $p_1(d)$ 处用 $160$ 位区间算术核验：$\Phi$ 递增而 $r$ 递减，切点附近的凸性用 digamma 与 trigamma 之差的单调性逐段估计。$\log\|x\|_{1/t}$ 关于 $t$ 凸，目标常数的对数关于 $t$ 线性，$p=1$ 时目标不等式就是 $M_d(x)\ge(A_d/d)\|x\|_1$。因此对 $1\le p\le p_1(d)$ 都有 $\Lambda_{d,p}\|x\|_p\le d^{1/p}M_d(x)$，迹估计给出 $\lambda(\ell_p^d)\ge\Lambda_{d,p}$。偶数 $d$ 时这就是 $\lambda(\ell_p^d)\ge\lambda(\ell_1^d)$。
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.338 | 1.628 | 1.471 | 1.669 | 1.535 | 1.698 | 1.578 | 1.718 | 1.610 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.735 | 1.635 | 1.747 | 1.655 | 1.758 | 1.671 | 1.767 | 1.685 | 1.775 |
+
+$\log C_{d,p}-\log\Lambda_{d,p}$ 是 $1/p$ 的一次函数，且系数为正。所以 $C_{d,p}<\Lambda_{d,p}$ 当且仅当 $p>p^C_d$，其中偶数 $d$ 时 $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$，奇数 $d$ 时 $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$。对 $d=16,18,20,21,22$，有 $p^C_d\approx1.40019$、$1.24731$、$1.13757$、$1.05544$、$1.05441$，且 $p_1(d)\ge p'_d$。连同前一条备注，对全部 $p^C_d<p\le2$，都有严格低于 $\lambda(\ell_p^d)$ 的重构界。对 $d=15,17,19$，凸包界在 $(p^C_d,p_1(d)]$ 上严格低于 $\lambda(\ell_p^d)$，其中 $p^C_d\approx1.46210$、$1.27366$、$1.14720$。对 $d=12,13,14$，直接插入界在 $[1.6187,1.718]$、$[1.5784,1.610]$、$[1.5615,1.735]$ 上严格低于 $\lambda(\ell_p^d)$。这些区间与 $[p'_d,2]$ 之间还有空隙。验证在表中的 $p_1(d)$ 处通过，在 $p_1(d)+0.001$ 处不再通过：区间检验在 $u$ 接近 $U$ 处失败（$d=5$ 时在 $u\approx1/3$ 处），而 $U$ 在 $0.41$ 与 $0.47$ 之间，即一个坐标占去四成以上的 $\ell_p$ 质量。这是这一可分离估计的界限，不是关于 $\lambda(\ell_p^d)$ 的结论。完整证明见[说明](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md)。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py)逐项核验上述区间；在实验仓库根目录运行：
+
+    python3 experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
-对 $5\le d\le22$ 及 $1\le p\le2$，在上述凸包界、欧氏比较与直接插入均未给出严格间隙的参数处，是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？存在时，哪种更精细的估计能够建立它？
+对 $5\le d\le22$ 及 $1\le p\le2$，在上述各条估计均未给出严格间隙的参数处，是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括每个维数在 $p=1$ 右侧的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$；也包括 $d\le11$ 时 $p<p'_d$ 的大部分参数，以及上一条备注所列的空隙。存在时，哪种更精细的估计能够建立它？
 :::
