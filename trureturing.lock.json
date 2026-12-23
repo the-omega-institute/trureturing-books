@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e78d18abeb42afef1730f0297e7b085a430fff39",
-  "pinned_at": "2026-12-23T20:10:14Z",
+  "commit": "63feb089493ae2e60635b14e35848a9fec338999",
+  "pinned_at": "2026-12-23T22:40:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -6888,6 +6888,14 @@
         "propext"
       ]
     },
+    "D5/S3/Arith/Coding/FullCRTBlindCountAndDistance.full_crt_blind_count_distance_and_detection_limit": {
+      "module": "D5/S3/Arith/Coding/FullCRTBlindCountAndDistance",
+      "name": "D5.S3.Arith.Coding.FullCRTBlindCountAndDistance.full_crt_blind_count_distance_and_detection_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ef80a9e91e94362c28fe301418e8b8d7af37b7545a83fa1bf5fbde9213b742b0",
+      "line": 36,
+      "signature": "theorem full_crt_blind_count_distance_and_detection_limit (m : ℕ → ℕ) (n : ℕ) (hn : 0 < n) (hstrict : ∀ i j, i < j → j < n → m i < m j) (hmodulus : ∀ i, i < n → 2 ≤ m i) (hcoprime : ∀ i j, i < n → j < n → i ≠ j → Nat.Coprime (m i) (m j)) : maximumBlindCoordinateCount m n (prefixProduct m n) = n - 1 ∧ residueMinimumDistance m n (prefixProduct m n) = 1 ∧ (∀ x y, x < prefixProduct m n → y < prefixProduct m n → residueWord m n x = residueWord m n y → x = y) ∧ ∃ x y, x < y ∧ y < prefixProduct m n ∧ hammingDist (residueWord m n x) (residueWord m n y) = 1"
+    },
     "D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt": {
       "module": "D5/S3/Arith/Coding/HorizontalCompletenessDepth",
       "name": "D5.S3.Arith.Coding.HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt",
@@ -6951,6 +6959,17 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul": {
+      "module": "D5/S3/Arith/EuclidLemma",
+      "name": "D5.S3.Arith.EuclidLemma.euclid_prime_dvd_mul",
+      "kind": "theorem",
+      "statement_id": "sha256:914631bf5137962b1e030874e027d0a63081071d6ae862a7c40d18e21828ac8d",
+      "line": 21,
+      "signature": "public theorem euclid_prime_dvd_mul {p a b : Nat} (hp : Nat.Prime p) (h : Exists (fun k => Eq (a.mul b) (p.mul k))) : Or (Exists (fun k => Eq a (p.mul k))) (Exists (fun k => Eq b (p.mul k)))",
+      "axioms": [
         "propext"
       ]
     },
@@ -9856,6 +9875,14 @@
       "line": 328,
       "signature": "theorem uniform_undirected_completion (hn : 3 ≤ Fintype.card V) (F : SimpleGraph V) (hF : Nonempty (CompletedGraph F)) : ∃ (μ : PMF (Lift F)) (ν : PMF (CompletedGraph F)), (∀ l, μ l = (Nat.card (Lift F) : ℝ≥0∞)⁻¹) ∧ (∀ C, ν C = (Nat.card (CompletedGraph F) : ℝ≥0∞)⁻¹) ∧ μ.map (forget hn) = ν"
     },
+    "D5/S3/Combinatorics/Graph/OctahedralCochainSharpness.antipodal_repair_sharpness": {
+      "module": "D5/S3/Combinatorics/Graph/OctahedralCochainSharpness",
+      "name": "D5.S3.Combinatorics.Graph.OctahedralCochainSharpness.antipodal_repair_sharpness",
+      "kind": "theorem",
+      "statement_id": "sha256:e4fdf7b755ed61817b7b2056479607ab96c058f58cf2cb79ba7c7838a8eec9c7",
+      "line": 92,
+      "signature": "theorem antipodal_repair_sharpness : Fintype.card Cube = 16 ∧ Fintype.card Face = 32 ∧ Fintype.card ValidTriangle = 32 ∧ Function.Bijective triangleAsValid ∧ (∀ b : Cube, (tetraVertices b).card = 4 ∧ ∀ i : Fin 4, triangleVertices (i, drop i b) ⊆ tetraVertices b) ∧ weight path = 4 ∧ defects path = 2 ∧ (∀ b : Cube, d2 path b ≠ 0 ↔ b = (false, false, false, false) ∨ b = (true, true, true, true)) ∧ (∀ e : EdgeCochain, 4 ≤ weight (path + d1 e))"
+    },
     "D5/S3/Combinatorics/Graph/PlanarMatching/RotationBoundary.Face": {
       "module": "D5/S3/Combinatorics/Graph/PlanarMatching/RotationBoundary",
       "name": "D5.S3.Combinatorics.Graph.PlanarMatching.Rotation.Face",
@@ -10194,6 +10221,30 @@
       "statement_id": "sha256:7fa3504e6e42b586bd337c96028d75e41c85579311a538860891faf4ce12e679",
       "line": 113,
       "signature": "theorem changes_le_twice_jumps (cuts : Fin n → ℕ) (monotone : Monotone cuts) (lo hi : ι → ℕ) : (∑ b : Fin (n + 1), if paddedParity cuts lo hi b.val = paddedParity cuts lo hi (b.val + 1) then 0 else 1) ≤ 2 * Fintype.card ι"
+    },
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.ker_d1_eq_im_d0": {
+      "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
+      "name": "D5.S3.Combinatorics.Graph.TripartiteH1Repair.ker_d1_eq_im_d0",
+      "kind": "theorem",
+      "statement_id": "sha256:f72efe82da4e4b0aa6b3ea96983aee14014a442a6c3ded1234008018e2a200bf",
+      "line": 33,
+      "signature": "theorem ker_d1_eq_im_d0 {A B C : Type*} [Nonempty A] [Nonempty B] [Nonempty C] (f : Edge A B C) : (∀ a b c, d1 f a b c = 0) ↔ ∃ g : Potential A B C, d0 g = f"
+    },
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.sharp_three_edge_witness": {
+      "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
+      "name": "D5.S3.Combinatorics.Graph.TripartiteH1Repair.sharp_three_edge_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:f72efe82da4e4b0aa6b3ea96983aee14014a442a6c3ded1234008018e2a200bf",
+      "line": 191,
+      "signature": "theorem sharp_three_edge_witness : (∀ (f : BitEdge) (x : Cube), (∀ a b c, d1 f a b c ≠ 0 ↔ (a, b, c) = x ∨ (a, b, c) = antipode x) → let w"
+    },
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.universal_repair": {
+      "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
+      "name": "D5.S3.Combinatorics.Graph.TripartiteH1Repair.universal_repair",
+      "kind": "theorem",
+      "statement_id": "sha256:f72efe82da4e4b0aa6b3ea96983aee14014a442a6c3ded1234008018e2a200bf",
+      "line": 318,
+      "signature": "theorem universal_repair (p q : ℕ) : (∀ f : BitEdge, ∃ g : BitPotential, q * weight (f + d0 g) ≤ p * defects f) ↔ 3 * q ≤ 2 * p"
     },
     "D5/S3/Combinatorics/Graph/Walks/FreshMeetingArm.fresh_edge_after_first_arm": {
       "module": "D5/S3/Combinatorics/Graph/Walks/FreshMeetingArm",
@@ -11159,7 +11210,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.complementary_iff_origin",
       "kind": "theorem",
-      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "statement_id": "sha256:30538ba8dcc5821b8820c1c9b767f6c3059f3f7f96a2806b2279484b883cab5a",
       "line": 437,
       "signature": "theorem complementary_iff_origin (left right : Fin d → ℕ) (D : ℕ) : Complementary left right D ↔ (0 : Axis left right → ℝ) ∈ convexHull ℝ (feasibleVectors left right D)",
       "axioms": [
@@ -11172,7 +11223,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.optimal_fill_rate",
       "kind": "theorem",
-      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "statement_id": "sha256:30538ba8dcc5821b8820c1c9b767f6c3059f3f7f96a2806b2279484b883cab5a",
       "line": 515,
       "signature": "theorem optimal_fill_rate (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ y ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm y) ∧ (Complementary left right D ↔ l1Norm v = 0) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ (∀ m, AttainableBy left right w D m → N w ≤ m) ∧ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)-l1Norm v/2 ≤ (N w : ℝ) ∧ (N w : ℝ) ≤ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)+ ((bilateralA",
       "axioms": [
@@ -11220,6 +11271,32 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.effective_optimal_fill_period": {
+      "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.effective_optimal_fill_period",
+      "kind": "theorem",
+      "statement_id": "sha256:63c5c3b95c5d85522ecedfd6414d541972702ab815b7c1b59982605eb7f74d53",
+      "line": 660,
+      "signature": "theorem effective_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe": {
+      "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:63c5c3b95c5d85522ecedfd6414d541972702ab815b7c1b59982605eb7f74d53",
+      "line": 698,
+      "signature": "theorem optimal_fill_period_of_even_optimal_probe (left right : Fin d → ℕ) (D p : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) (hp : 0 < p) (hpe : Even p) (x : Option (Axis left right) → ℝ) (hx : x ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card)) (hxmax : ∀ y ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card), y none ≤ x none) (hcert : ∀ i : Axis left right, ∃ z : ℤ, (p : ℝ)*x (some i) = 2*(z : ℝ)) : le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FamilyFillParity.family_exact_tick": {
       "module": "D5/S3/Combinatorics/Polycubes/FamilyFillParity",
       "name": "D5.S3.Combinatorics.Polycubes.FamilyFillParity.family_exact_tick",
@@ -11237,8 +11314,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/FillTimePeriodicity",
       "name": "D5.S3.Combinatorics.Polycubes.FillTimePeriodicity.eventual_optimal_fill_period",
       "kind": "theorem",
-      "statement_id": "sha256:a049847f26169fab80716422e231f144a97c3fe18f10e6ec4c57371390383bb2",
-      "line": 615,
+      "statement_id": "sha256:578bd063dbf375802cf30522f05587c9e7be97c447a109431c32f4b2a080e652",
+      "line": 761,
       "signature": "theorem eventual_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ u ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm u) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ ∀ n, AttainableBy left right w D n → N w ≤ n) ∧ ∃ q : ℕ, 0 < q ∧ Even q ∧ (∀ w, 0 < w → (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(bilateralAxes left right).card/2+l1Norm v/2) ≤ (N (w+q) : ℝ)) ∧ ∃ K : ℕ, ∀ w ≥ K, (N (w+q) : ℝ) = (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(",
       "axioms": [
         "Classical.choice",
@@ -13034,6 +13111,22 @@
       "statement_id": "sha256:948f581f4c54ea111495e1f0467dfd1210f011e8a9042821a5c8716e7eb1d301",
       "line": 61,
       "signature": "theorem prime_log_indep (S : Finset ℕ) (k : ℕ → ℤ) (hp : ∀ p ∈ S, p.Prime) (h : ∑ p ∈ S, (k p : ℝ) * Real.log p = 0) : ∀ p ∈ S, k p = 0"
+    },
+    "D5/S3/Factorization/PrimePowers/BoundedIntegerCrtCompleteness.bounded_integer_crt_complete_iff": {
+      "module": "D5/S3/Factorization/PrimePowers/BoundedIntegerCrtCompleteness",
+      "name": "D5.S3.Factorization.PrimePowers.BoundedIntegerCrtCompleteness.bounded_integer_crt_complete_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b62b4e53228b0515ab723aa845de0f192771a0904742bae7f691fe561531fbea",
+      "line": 54,
+      "signature": "theorem bounded_integer_crt_complete_iff (N : Nat) (S : Finset Nat) (kappa : Nat -> Nat) (hS : forall p, p ∈ S -> Nat.Prime p) : Function.Injective (primePowerResidueReading N S kappa) ↔ N ≤ primePowerProduct S kappa"
+    },
+    "D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing": {
+      "module": "D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt",
+      "name": "D5.S3.Factorization.PrimePowers.FiniteCompatibleCrt.finite_crt_gluing",
+      "kind": "theorem",
+      "statement_id": "sha256:26e949a37ba381a4424ed426c643b20f1de59efe69b409982d0cbc308e05ef6f",
+      "line": 112,
+      "signature": "theorem finite_crt_gluing {ι : Type*} [Fintype ι] (m : ι → ℕ) (a : ι → ℤ) : ((Pairwise fun i j => Nat.Coprime (m i) (m j)) → ∃! z : ZMod (∏ i, m i), ∀ i, ZMod.castHom (Finset.dvd_prod_of_mem m (Finset.mem_univ i)) (ZMod (m i)) z = (a i : ZMod (m i))) ∧ ((∀ i j, Int.ModEq (Nat.gcd (m i) (m j) : ℤ) (a i) (a j)) ↔ ∃ x : ℤ, ∀ y : ℤ, (∀ i, Int.ModEq (m i : ℤ) y (a i)) ↔ Int.ModEq ((Finset.univ.lcm m : ℕ) : ℤ) y x) ∧ ((∀ i, m i ≠ 0) → ∀ x : ℤ, ∃ y : ℤ, y ≠ x ∧ ∀ i, Int.ModEq (m i : ℤ) y x)"
     },
     "D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization.failure_count_le": {
       "module": "D5/S3/FiniteGroups/Cyclic/HalfOrderSynchronization",
