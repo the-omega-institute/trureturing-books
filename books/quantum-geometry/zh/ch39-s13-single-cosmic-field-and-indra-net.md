@@ -140,6 +140,24 @@
 
      看清这道级数的物理画面了吗？第 $m = 0$ 项 $-(\sin\theta^*)\eta$ 是本珠的一阶直接折射，第 $m = 1$ 项 $+(\sin\theta^*)^2\mathcal{K}_\epsilon\eta$ 是“珠映他珠之影”，第 $m$ 项 $(-1)^{m+1}(\sin\theta^*)^{m+1}\mathcal{K}_\epsilon^m\eta$ 则是跨越全网 $m$ 次折返的“珠中珠中珠”高阶叠影——每一跳都精准乘以反相阻尼因子 $-\sin\theta^* \approx -0.673612$，令无穷重珠影既分明具足又严格可和！
 
+   - **倾角不必小：任意 $\eta$ 的唯一不动点、统一速率与指数收敛判据（`手工推导`）**：$\lVert\eta\rVert_\infty \ll 1$ 只供上面的线性展开使用。对任意连续倾角 $\eta$ 与任意不增大距离的映射 $\mathcal{K} : C(\mathrm{Net}, \mathbb{R}) \to C(\mathrm{Net}, \mathbb{R})$（即 $\lVert\mathcal{K}\Psi - \mathcal{K}\Phi\rVert_\infty \le \lVert\Psi - \Phi\rVert_\infty$，$\mathcal{K}_\epsilon$ 是其一例，线性与正性都用不到），$\mathcal{T}_\eta\Psi := \cos(\mathcal{K}\Psi + \eta)$ 恰有一个不动点 $\Psi^*_\eta$，且对一切初态与一切 $n \ge 1$，
+
+     $$
+     \lVert\mathcal{T}_\eta^n\Psi - \Psi^*_\eta\rVert_\infty \;\le\; D_n \;\le\; \sqrt{\frac{12}{n+2}}, \qquad D_1 = 2,\quad D_{n+1} = 2\sin\frac{D_n}{2}.
+     $$
+
+     道理在于 $\lvert u - v\rvert \le d$ 时 $\lvert\cos u - \cos v\rvert \le \varphi(d) := 2\sin\bigl(\tfrac12\min(d, \pi)\bigr)$，故像集 $\mathcal{T}_\eta^n\bigl(C(\mathrm{Net}, \mathbb{R})\bigr)$ 的直径至多为 $D_n$。当 $0 < y \le 1$ 时 $\sin^{-2}y \ge y^{-2} + \tfrac13$，取 $y = D_n/2$ 得 $D_{n+1}^{-2} \ge D_n^{-2} + \tfrac1{12}$，再由 $D_1^{-2} = \tfrac3{12}$ 归纳即得第二个不等式。于是每条轨道都是柯西列，极限就是唯一的不动点。
+
+     界 $D_n$ 不能改进：在有限网 $\{0, 1, \dots, n\}$ 上取移位核 $(\mathcal{K}\Psi)(0) = \Psi(0)$、$(\mathcal{K}\Psi)(j) = \Psi(j-1)$，令 $\eta_1 = 0$ 而其余 $\eta_j = -\tfrac{\pi}{2}$，不动点为 $p_0 = 0$、$p_1 = 1$、$p_{j+1} = \sin p_j$（$j \ge 1$）。从 $\Psi(0) = \pi$、$\Psi(j) = p_j$（$j \ge 1$）出发，$n$ 步后第 $n$ 站的读数恰为 $-p_n$，误差正是 $2p_n = D_n$。因 $D_n \sim \sqrt{12/n}$，对一切倾角通用的指数速率并不存在；零倾角时上文的压缩率 $\sin 1$ 要强得多。
+
+     不动点对数据连续。设两组数据 $(\mathcal{K}, \eta)$、$(\mathcal{K}', \eta')$ 的不动点 $\Psi^*, \Psi'^*$ 相距 $d$，记 $\delta = \lVert(\mathcal{K}\Psi'^* + \eta) - (\mathcal{K}'\Psi'^* + \eta')\rVert_\infty$（同核时 $\delta = \lVert\eta - \eta'\rVert_\infty$）。同一条余弦不等式给出 $d \le \varphi(d + \delta)$，即 $\delta \ge 2\arcsin\frac d2 - d$，因而 $d \le (24\delta)^{1/3}$。单点网上取恒等核即达到前一个不等式，所以指数 $\tfrac13$ 与常数 $24$ 都不能改进。
+
+     何时仍是指数收敛？设网有限、$\mathcal{K}$ 为行随机矩阵。称一个闭连通类 $C$ 为**相干的**，若 $\cos\eta$ 在 $C$ 上处处为零，且取 $\sigma = -\sin\eta \in \{\pm1\}$ 后，沿 $C$ 内任一条路把除末站外各站的 $\sigma$ 相乘，乘积只依赖起点、终点与步数。**存在与初态无关的 $c$ 与 $q < 1$ 使误差恒不超过 $c\,q^n$，当且仅当没有相干的闭连通类。** 特别地，$\lVert\eta\rVert_\infty < \tfrac{\pi}{2}$ 时必为指数收敛；若 $\mathcal{K}$ 的矩阵元全为正，唯一的例外是 $\eta$ 模 $2\pi$ 恒等于 $\tfrac{\pi}{2}$ 或恒等于 $-\tfrac{\pi}{2}$。
+
+     先设无相干类。不动点处的导数为 $A = \operatorname{diag}(s)\mathcal{K}$，$s_x^2 = 1 - \Psi^*_\eta(x)^2$。若 $Af = \lambda f$ 而 $\lvert\lambda\rvert = 1$，在 $\lvert f\rvert$ 取最大值的站上三角不等式处处取等，故 $\lvert s_x\rvert = 1$，且 $f$ 沿每条边 $x \to y$ 满足 $f(y) = \lambda s_x f(x)$。这些站含一个闭连通类，其上 $\Psi^*_\eta = \cos\eta = 0$、$s = \sigma$，于是符号积只依赖端点与步数，即该类相干，矛盾。故 $A$ 的谱半径小于 $1$，结合上面的统一入轨得到指数速率。反之设 $C$ 相干，则在 $C$ 上为零的函数经 $\mathcal{T}_\eta$ 仍在 $C$ 上为零，故 $\Psi^*_\eta|_C = 0$。在 $C$ 的每个循环类中取一个代表，令 $f_N(y)$ 为从代表走 $N$ 步到 $y$ 的符号积（$N$ 充分大时处处有定义，起点所在的循环类由 $y$ 与 $N$ 定出）。对每条边 $x \to y$ 有 $f_N(y) = \sigma_x f_{N-1}(x)$，而 $C$ 上 $\cos(u + \eta_x) = \sigma_x\sin u$，所以 $\Psi|_C = r f_N$ 一步变为 $(\sin r) f_{N-1}$，其中 $0 < r \le 1$。误差于是至少是 $r$ 的 $n$ 次迭代正弦，约为 $\sqrt{3/n}$，慢于任何指数。有限性不可去掉：网取 $\mathbb{N}$、$\mathcal{K}$ 取恒等、$\eta_j = -\tfrac{\pi}{2} + \tfrac1j$ 时没有相干类，各站速率却趋于 $1$。
+
+     其中存在唯一与收敛性是 D. W. Boyd 与 J. S. W. Wong 压缩定理的特例（*On nonlinear contractions*, Proc. Amer. Math. Soc. 20, 458–464, 1969），迭代正弦的渐近式见 N. G. de Bruijn, *Asymptotic Methods in Analysis* 第 8 章（`文献结果，未在本书形式化`）。
+
 ::: {.viz src="indra-net-single-particle-sandbox" preset="dottie-infinite-reflection-convergence" height="500"}
 推进反射次数 $m \in [0, 24]$ 并调节镜面邻珠混合份额 $\varepsilon$：从仅点亮任一主珠 $\Psi^{(0)} = \delta_{x_0}$ 出发，非线性余弦阻尼迭代 $\Psi^{(m)} = \cos(K_\varepsilon\Psi^{(m-1)})$ 在全局利普希茨上界 $\sin 1 \approx 0.8415 < 1$ 下按渐近比 $e_m / e_{m-1} \to \sin\theta^* \approx 0.673612$ 指数收敛（$\varepsilon = 0.5$、中心主珠时 $e_{24} = 2.80 \times 10^{-5}$），全部 $13$ 种主珠语境共同落定于同一常数不动场 $\theta^* \approx 0.7390851332$（绿色 `LEAN ✓` 锚定 `rational_inverse_endpoint` 与 `objective_claim_requires_invariant_common_factor`，巴拿赫不动点定理标 `ARGUED`，逐轮误差实算标 `NUM`）。
 :::
