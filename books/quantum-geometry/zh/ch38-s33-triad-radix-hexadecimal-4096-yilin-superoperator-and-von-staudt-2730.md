@@ -141,7 +141,7 @@
    $$
    \begin{aligned}
    T_{\mathrm{pair}}(42, 42) &\;=\; 64 \times 42 + 42 \;=\; \mathbf{42 \times 65} \;=\; \mathbf{2730} \;=\; \mathtt{1010\_1010\_1010}_2 \;=\; \mathtt{0xAAA}_{16} \;\equiv\; T_{\mathrm{axis}}(42, 42), \\
-   \mathbf{2730} &\;=\; \underbrace{(2 \times 3 \times 7)}_{\text{当下核 }\mathbf{42}} \;\times\; \underbrace{(5 \times 13)}_{\text{折叠分母 }\mathbf{65} = 8^2+1} \;=\; \mathbf{2 \times 3 \times 5 \times 7 \times 13} \;=\; \prod_{(p - 1)\,\mid\, 12} p \;=\; \operatorname{den}(B_{12})!
+   \mathbf{2730} &\;=\; \underbrace{(2 \times 3 \times 7)}_{\text{当下核 }\mathbf{42}} \;\times\; \underbrace{(5 \times 13)}_{\text{折叠分母 }\mathbf{65} = 8^2+1} \;=\; \mathbf{2 \times 3 \times 5 \times 7 \times 13} \;=\; \prod_{(p - 1)\,\mid\, 12} p \;=\; \operatorname{den}(B_{12}).
    \end{aligned} \tag{38.33.3}
    $$
 
