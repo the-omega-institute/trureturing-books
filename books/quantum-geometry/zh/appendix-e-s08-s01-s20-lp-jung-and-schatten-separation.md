@@ -1,6 +1,6 @@
 # E.8.1.20 实空间的最优 Jung 界与 Schatten 分离 {#sec-appe-lp-jung-schatten}
 
-给定有限点云的直径，包住它的球需要多大？前一节用最远点处的符号来约束实 $\ell_1$ 空间中的包围半径。在光滑的坐标范数中，相应的导数平衡给出任意列表长度的最优三次界，以及四点与五点的最优四次界。一段手工推导把精确常数推广到一切不小于二的实指数与任意列表长度。到了矩阵空间，答案发生变化。四个复矩阵在指数四和六时所需的相对半径都可以严格更大。按手工推导，指数三时矩阵空间的值与实空间相同，列表长度为四或六时它在每个大于三的指数下都严格更大，指数四时它有一个显式上界。[实 $\ell_1$ 的 Jung 常数](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+给定有限点云的直径，包住它的球需要多大？前一节用最远点处的符号来约束实 $\ell_1$ 空间中的包围半径。在光滑的坐标范数中，相应的导数平衡给出任意列表长度的最优三次界，以及四点与五点的最优四次界。一段手工推导把精确常数推广到一切不小于二的实指数与任意列表长度。到了矩阵空间，答案发生变化。四个复矩阵在指数四和六时所需的相对半径都可以严格更大。按手工推导，指数三时矩阵空间的值与实空间相同，列表长度为四或六时它在每个大于三的指数下都严格更大。指数四时，它对任意列表长度有一个显式上界，三点时与实空间的值相同，四点时四次幂恰为 $9/56$。[实 $\ell_1$ 的 Jung 常数](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 对赋范空间 $E$ 中的非空列表 $X=(X_1,\ldots,X_k)$，记 $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$，以及 $R_p(X;z)=\max_i\|X_i-z\|^p$。如果每个这类列表都有环境空间中的中心 $z\in E$ 满足 $R_p(X;z)\le c\Delta_p(X)$，就称系数 $c$ 可用。记 $J_k(E)$ 为所有正直径列表的最小半径与直径之比的上确界。较短的非空列表可通过重复点补齐，直径为零时取公共点为中心。在有限维空间中，最大点距离的幂连续，并随中心的范数趋于无穷而趋于无穷，因此最小值总能达到。只要存在正直径列表，$J_k(E)^p$ 就是最小的可用系数。
 
@@ -311,7 +311,7 @@ $$
 
 的符号决定。$h$ 是四项指数和。由 Rolle 定理归纳，$n$ 项指数和按重数计至多有 $n-1$ 个实零点。而 $h(1)=h(2)=h(3)=0$，且 $p\to\infty$ 时 $h(p)\to+\infty$。因此 $p>3$ 时 $h>0$，$2<p<3$ 时 $h<0$。于是对 $k=4$、$k=6$ 以及其余存在这种矩阵 $U$ 的 $k$，每个实指数 $p>3$ 都有 $J_k(S_p)>J_k(L_p)$，$p=3$ 时两者相等。$2<p<3$ 时矩阵见证严格低于实空间的值。
 
-**矩阵一侧四次常数的上界（`手工推导`）。** 对每个 $k\ge2$ 有 $J_k(S_4)^4\le\frac{k(k-1)}{2(k+2)^2}$。取 $k=4$，结合 [@thm-appe-lp-jung-s4-four-lower]，得到 $9/56\le J_4(S_4)^4\le1/6$。这段推导未形式化，不计入 Lean 验证。
+**矩阵一侧四次常数的上界（`手工推导`）。** 对每个 $k\ge2$ 有 $J_k(S_4)^4\le\frac{k(k-1)}{2(k+2)^2}$。$k=2$ 时这就是精确值 $1/16$。后面两段推导给出 $k=3$ 与 $k=4$ 时的精确值，它们都小于这个上界。这段推导未形式化，不计入 Lean 验证。
 
 从复矩阵化为 Hermitian 矩阵以及过渡到 $S_4$ 的论证都与三次情形相同，只需把三次幂换成四次幂。因此设各点 $X_i$ 为 Hermitian 矩阵，取使 $\max_i\operatorname{Tr}(X_i-Z)^4$ 最小的 Hermitian 中心 $Z$，记 $A_i=X_i-Z$，最小值为 $F$。代价 $Z\mapsto\operatorname{Tr}(X_i-Z)^4$ 为凸且连续可微，梯度为 $-4A_i^3$，所以有支撑在活跃点上的权重 $\mu_i\ge0$，$\sum_i\mu_i=1$，满足 $\sum_i\mu_iA_i^3=0$。零权重的点在下面不起作用。以下所有和式只对 $\mu_i>0$ 的点求和，这样的点至多 $k$ 个，每个都有 $\operatorname{Tr}A_i^4=F$。令
 
@@ -361,6 +361,151 @@ $$
 F\le\frac{k(k-1)}{2(k+2)^2}\,\Delta_4(X).
 $$
 
+**三点的四次情形（`手工推导`）。** $J_3(S_4)^4=J_3(L_4)^4=1/9$，所以在这个指数下三个点不能把矩阵空间与实空间分开。这段推导未形式化，不计入 Lean 验证。
+
+值 $J_3(L_4)^4=1/9$ 是 E.8.1.20.3 末尾推导中 $p=4$、$k=3$ 的情形。同一个值也是矩阵一侧的下界。取对角矩阵 $X_1=\operatorname{diag}(1,0,-1)$、$X_2=\operatorname{diag}(-1,1,0)$ 与 $X_3=\operatorname{diag}(0,-1,1)$。每个差的对角元按某种次序为 $2,-1,-1$，所以 $\Delta_4(X)=18$。平均代价 $\frac13\sum_i\operatorname{Tr}(X_i-Z')^4$ 是 Hermitian 矩阵 $Z'$ 的凸函数，它在 $Z'=0$ 处的梯度为 $-\frac43\sum_iX_i^3=-\frac43\sum_iX_i=0$。因此对每个 Hermitian 矩阵 $Z'$，三个代价中的最大者至少是零处的平均代价，即 $2=\Delta_4(X)/9$。从复中心化为 Hermitian 中心以及过渡到 $S_4$ 的论证，在这里和下文都与三次情形相同。由此得 $J_3(S_4)^4\ge1/9$。
+
+对上界，沿用前一段推导在 $k=3$ 时的设定：Hermitian 点 $X_i$、取到最小值的 Hermitian 中心 $Z$、$A_i=X_i-Z$、最小值 $F$，以及活跃点上满足 $\sum_i\mu_iA_i^3=0$ 的权重 $\mu_i$。加权代价 $\Psi(Z')=\sum_i\mu_i\operatorname{Tr}(X_i-Z')^4$ 是 Hermitian 矩阵 $Z'$ 的凸函数，梯度为 $-4\sum_i\mu_i(X_i-Z')^3$，且该梯度在 $Z'=Z$ 处为零。所以 $Z$ 使 $\Psi$ 取最小值，且
+
+$$
+F=\Psi(Z)\le\Psi(Z')\qquad\text{对每个 Hermitian 矩阵 }Z' .
+$$
+
+因此只需找到一个满足 $\Psi(Z')\le\Delta_4(X)/9$ 的矩阵 $Z'$；它不必是取到最小值的中心。若只有一个点的权重为正，则 $F\le\Psi(X_i)=0$。若恰有两个点的权重为正，取它们的中点得 $F\le\|X_i-X_j\|_4^4/16\le\Delta_4(X)/16$。下面设 $\mu_1,\mu_2,\mu_3>0$。
+
+第一个要素是六个四次幂之间的一个线性关系。设 $l_1,\ldots,l_6$ 是两个变量 $a,b$ 的实线性型，其中任意两个都不成比例；对 $l=pa+qb$ 与 $l'=p'a+q'b$ 记 $[l,l']=pq'-p'q$。则
+
+$$
+\sum_{m=1}^{6}\frac{l_m^4}{\prod_{n\ne m}[l_m,l_n]}=0 .
+$$
+
+对变量作线性变换会使每个括号乘以同一个行列式，所以可设没有一个 $l_m$ 是 $b$ 的倍数。于是 $l_m=\gamma_m(a-\zeta_mb)$，其中 $\gamma_m\ne0$，各 $\zeta_m$ 互不相同，且 $[l_m,l_n]=\gamma_m\gamma_n(\zeta_m-\zeta_n)$，所以第 $m$ 项等于 $(a-\zeta_mb)^4/\prod_{n\ne m}(\zeta_m-\zeta_n)$ 除以 $\prod_n\gamma_n$。固定 $a,b$，函数 $\phi(\zeta)=(a-\zeta b)^4$ 是次数至多为四的多项式。它在六个节点 $\zeta_m$ 上的 Lagrange 插值多项式就是 $\phi$ 本身，而该多项式中 $\zeta^5$ 的系数为 $\sum_m\phi(\zeta_m)/\prod_{n\ne m}(\zeta_m-\zeta_n)$。所以这个和为零。
+
+现设 $\nu_1,\nu_2,\nu_3>0$ 且 $\nu_1+\nu_2+\nu_3=1$。对实数 $x_1,x_2,x_3$ 令 $w_i=x_i-\sum_j\nu_jx_j$，并使用变量 $a=x_1-x_3$ 与 $b=x_2-x_3$。于是 $w_1=(1-\nu_1)a-\nu_2b$、$w_2=-\nu_1a+(1-\nu_2)b$、$w_3=-\nu_1a-\nu_2b$，而三个差 $x_1-x_3$、$x_2-x_3$、$x_1-x_2$ 分别是 $a$、$b$、$a-b$。这六个线性型的括号为
+
+$$
+\begin{aligned}
+&[w_1,w_2]=\nu_3,\quad [w_1,w_3]=-\nu_2,\quad [w_2,w_3]=\nu_1,\quad [a,b]=1,\quad [a,a-b]=-1,\quad [b,a-b]=-1,\\
+&[w_1,a]=\nu_2,\quad [w_1,b]=1-\nu_1,\quad [w_1,a-b]=-\nu_3,\\
+&[w_2,a]=-(1-\nu_2),\quad [w_2,b]=-\nu_1,\quad [w_2,a-b]=-\nu_3,\\
+&[w_3,a]=\nu_2,\quad [w_3,b]=-\nu_1,\quad [w_3,a-b]=1-\nu_3 .
+\end{aligned}
+$$
+
+它们都不为零，所以这些线性型两两不成比例。六个乘积 $\prod_{n\ne m}[l_m,l_n]$ 对 $w_1,w_2,w_3$ 分别为 $\nu_2^2\nu_3^2(1-\nu_1)$、$\nu_1^2\nu_3^2(1-\nu_2)$、$\nu_1^2\nu_2^2(1-\nu_3)$，对 $a$、$b$、$a-b$ 分别为 $-\nu_2^2(1-\nu_2)$、$-\nu_1^2(1-\nu_1)$、$-\nu_3^2(1-\nu_3)$。因此上面的关系成为
+
+$$
+\sum_{i<j}\pi_{ij}(x_i-x_j)^4=\sum_im_iw_i^4,\qquad
+\pi_{ij}=\frac{1}{\nu_k^2(1-\nu_k)},\qquad
+m_i=\frac{1}{\nu_j^2\nu_k^2(1-\nu_i)},
+$$
+
+其中每个公式里的 $i,j,k$ 就是这三个下标。所有系数都为正。
+
+第二个要素把这类关系搬到矩阵上。对 Hermitian 矩阵 $H_1,H_2$ 与实数 $\alpha,\beta$，由迹的循环性得
+
+$$
+\operatorname{Tr}(\alpha H_1+\beta H_2)^4=\alpha^4\operatorname{Tr}H_1^4+4\alpha^3\beta\operatorname{Tr}(H_1^3H_2)+\alpha^2\beta^2\bigl[4\operatorname{Tr}(H_1^2H_2^2)+2\operatorname{Tr}(H_1H_2H_1H_2)\bigr]+4\alpha\beta^3\operatorname{Tr}(H_1H_2^3)+\beta^4\operatorname{Tr}H_2^4 .
+$$
+
+关系 $\sum_mc_m(p_ma+q_mb)^4=0$ 对所有实数 $a,b$ 成立，意味着对 $r=0,\ldots,4$ 有 $\sum_mc_mp_m^{4-r}q_m^r=0$。上面的展开式是同样五个单项式 $\alpha^{4-r}\beta^r$ 的组合，其系数是与 $\alpha,\beta$ 无关的迹。所以这样的关系蕴含 $\sum_mc_m\operatorname{Tr}(p_mH_1+q_mH_2)^4=0$。取 $H_1=X_1-X_3$、$H_2=X_2-X_3$ 与 $Z_\nu=\sum_i\nu_iX_i$，得到
+
+$$
+\sum_{i<j}\pi_{ij}\|X_i-X_j\|_4^4=\sum_im_i\|X_i-Z_\nu\|_4^4 .
+$$
+
+其次，对每个这样的 $\nu$ 有 $\sum_{i<j}\pi_{ij}\le\frac19\sum_im_i$。把两个和都乘以 $\nu_1^2\nu_2^2\nu_3^2\prod_n(1-\nu_n)$，并利用 $(1-\nu_i)(1-\nu_j)=\nu_k+\nu_i\nu_j$。记 $q_2=\nu_1\nu_2+\nu_2\nu_3+\nu_3\nu_1$ 与 $q_3=\nu_1\nu_2\nu_3$，第一个和成为 $\sum_k\nu_i^2\nu_j^2(\nu_k+\nu_i\nu_j)=q_2q_3+(q_2^3-3q_2q_3+3q_3^2)=q_2^3-2q_2q_3+3q_3^2$，第二个和成为 $\sum_i\nu_i^2(\nu_i+\nu_j\nu_k)=(1-3q_2+3q_3)+q_3=1-3q_2+4q_3$。所以要证的是
+
+$$
+\Xi(q_2,q_3)=1-3q_2+4q_3-9\bigl(q_2^3-2q_2q_3+3q_3^2\bigr)\ge0 .
+$$
+
+这里 $0<q_2\le\frac13$，因为 $1=(\nu_1+\nu_2+\nu_3)^2\ge3q_2$；且 $q_3\le q_2^2/3$，因为 $q_2^2-3q_3=\frac12\sum_{i<j}\nu_k^2(\nu_i-\nu_j)^2$。固定 $q_2$，多项式 $\Xi$ 在整条半直线 $q_3\le q_2^2/3$ 上关于第二个变量递增，因为在那里 $\partial\Xi/\partial q_3=4+18q_2-54q_3\ge4+18q_2-18q_2^2>0$。对和为一的三个非负数，Schur 不等式 $\sum_i\nu_i(\nu_i-\nu_j)(\nu_i-\nu_k)\ge0$ 写成 $1-4q_2+9q_3\ge0$。所以 $q_3\ge(4q_2-1)/9$，代入这个下限值得
+
+$$
+\Xi(q_2,q_3)\ge\Xi\bigl(q_2,\tfrac{4q_2-1}{9}\bigr)=\tfrac19(1-3q_2)(2+q_2+27q_2^2)\ge0 .
+$$
+
+最后选取 $\nu$，使各 $m_i$ 与各 $\mu_i$ 成比例。经过上面的乘法，$m_i$ 与 $\nu_i^2/(1-\nu_i)$ 成比例。函数 $x\mapsto x^2/(1-x)$ 在 $[0,1)$ 上从 $0$ 连续递增到 $\infty$。对 $\varsigma>0$，令 $\nu_i(\varsigma)\in(0,1)$ 为 $\nu_i^2/(1-\nu_i)=\varsigma\mu_i$ 的解。和 $\nu_1(\varsigma)+\nu_2(\varsigma)+\nu_3(\varsigma)$ 关于 $\varsigma$ 连续递增，$\varsigma\to0$ 时趋于 $0$，$\varsigma\to\infty$ 时趋于 $3$，所以对某个 $\varsigma$ 等于 $1$。对这个 $\nu$ 有 $m_i=\mu_i\sum_nm_n$，因此
+
+$$
+F\le\Psi(Z_\nu)=\frac{\sum_{i<j}\pi_{ij}\|X_i-X_j\|_4^4}{\sum_im_i}\le\frac{\sum_{i<j}\pi_{ij}}{\sum_im_i}\,\Delta_4(X)\le\frac19\,\Delta_4(X).
+$$
+
+**四点的四次情形：精确值（`手工推导`）。** $J_4(S_4)^4=9/56$。下界是 [@thm-appe-lp-jung-s4-four-lower]；上界是对每个四点列表都有 $F\le\frac9{56}\Delta_4(X)$。这段推导未形式化，不计入 Lean 验证。
+
+沿用一般 $k$ 的上界推导的设定与记号，取 $k=4$，并记 $\eta=\sum_i\mu_i^2$。若 $F=0$ 则无需证明，故设 $F>0$。那里有 $W=F+2T+E\le(1-\eta)\Delta_4(X)/2$，所以只需证明
+
+$$
+W\ge\tfrac{28}{9}(1-\eta)F .
+$$
+
+第一步仍是对点对的估计，这次要减去一个矩阵。令 $\bar A=\sum_i\mu_iA_i$ 与 $\Theta=\sum_i\mu_i(1-2\mu_i)A_i^2$。对每个 Hermitian 矩阵 $\Lambda$ 与所有 $i\ne j$ 有 $\operatorname{Tr}\bigl[\frac12(A_i+A_j)^2-\Lambda\bigr]^2\ge0$。以权重 $\mu_i\mu_j$ 对有序点对 $i\ne j$ 求和。对全部有序点对，平衡条件给出 $\sum_{i,j}\mu_i\mu_j\operatorname{Tr}(A_i+A_j)^4=2F+4T+2E=2W$，且 $\sum_{i,j}\mu_i\mu_j(A_i+A_j)^2=2Q+2\bar A^2$。$i=j$ 的项对第一个和贡献 $16\eta F$，对第二个和贡献 $4\sum_i\mu_i^2A_i^2$，且 $\sum_{i\ne j}\mu_i\mu_j=1-\eta$。由于 $2Q+2\bar A^2-4\sum_i\mu_i^2A_i^2=2(\bar A^2+\Theta)$，得到
+
+$$
+0\le\tfrac14\bigl(2W-16\eta F\bigr)-2\operatorname{Tr}\bigl(\Lambda(\bar A^2+\Theta)\bigr)+(1-\eta)\operatorname{Tr}\Lambda^2 ,
+$$
+
+取 $\Lambda=(\bar A^2+\Theta)/(1-\eta)$ 得
+
+$$
+W\ge8\eta F+\frac{2}{1-\eta}\operatorname{Tr}\bigl(\bar A^2+\Theta\bigr)^2 .
+$$
+
+特别地 $W\ge8\eta F$。若 $\eta\ge\frac7{25}$，则 $8\eta\ge\frac{28}{9}(1-\eta)$，结论成立。所以设 $\eta<\frac7{25}$。若权重为正的点不超过三个，则 $\eta\ge\frac13$，所以四个权重都为正。记 $\mu_i=(1-\xi_i)/4$，则 $\sum_i\xi_i=0$；再记 $\chi=\sum_i\xi_i^2$，有 $\eta=\frac14+\frac{\chi}{16}$，所以 $\chi<\frac{12}{25}$，且对每个 $i$ 有 $|\xi_i|<0.7$。特别地 $0<\mu_i<\frac12$，矩阵 $\Theta$ 半正定，$\operatorname{Tr}(\bar A^2\Theta)\ge0$，且 $\operatorname{Tr}(\bar A^2+\Theta)^2\ge\operatorname{Tr}\Theta^2$。
+
+第二步给出混合矩的下界。记 $g_{ij}=\operatorname{Tr}(A_i^2A_j^2)$，于是 $g_{ii}=F$。与前面一样记 $A_i=P_i-N_i$ 与 $B=\sum_i\mu_iP_i^3=\sum_i\mu_iN_i^3$，并对每个点取一对正数 $a_j,b_j$。则
+
+$$
+\sum_{i,j}a_ib_j\,g_{ij}\ge F\sum_j\Bigl[a_jb_j+2\mu_ja_j^{1/2}-\frac{\mu_j^2}{b_j}\Bigr].
+$$
+
+令 $\Pi_+=\sum_ia_iP_i^2$ 与 $\Pi_-=\sum_ia_iN_i^2$。由于 $a_iP_i^2\le\Pi_+$，且平方根保持半正定矩阵的序，有 $P_i\le a_i^{-1/2}\Pi_+^{1/2}$，所以 $\operatorname{Tr}P_i^4=\operatorname{Tr}(P_i^{3/2}P_iP_i^{3/2})\le a_i^{-1/2}\operatorname{Tr}(\Pi_+^{1/2}P_i^3)$。乘以 $\mu_ia_i^{1/2}$ 并对 $i$ 求和，右边成为 $\operatorname{Tr}(\Pi_+^{1/2}B)=\sum_j\mu_j\operatorname{Tr}(\Pi_+^{1/2}N_j^3)$。由迹内积的 Cauchy–Schwarz 不等式以及算术—几何平均不等式，
+
+$$
+\operatorname{Tr}(\Pi_+^{1/2}N_j^3)=\operatorname{Tr}\bigl((\Pi_+^{1/2}N_j)\,N_j^2\bigr)\le\bigl[\operatorname{Tr}(\Pi_+N_j^2)\operatorname{Tr}N_j^4\bigr]^{1/2}\le\frac{b_j}{2\mu_j}\operatorname{Tr}(\Pi_+N_j^2)+\frac{\mu_j}{2b_j}\operatorname{Tr}N_j^4 .
+$$
+
+把正部与负部的角色互换，取同样的 $b_j$，同样成立。把两条不等式链相加，并利用 $\operatorname{Tr}P_j^4+\operatorname{Tr}N_j^4=F$，得到
+
+$$
+F\sum_i\mu_ia_i^{1/2}\le\frac12\sum_jb_j\bigl[\operatorname{Tr}(\Pi_+N_j^2)+\operatorname{Tr}(\Pi_-P_j^2)\bigr]+\frac F2\sum_j\frac{\mu_j^2}{b_j}.
+$$
+
+由于 $\Pi_++\Pi_-=\sum_ia_iA_i^2$ 且 $P_j^2+N_j^2=A_j^2$，方括号等于 $\sum_ia_ig_{ij}-\operatorname{Tr}(\Pi_+P_j^2)-\operatorname{Tr}(\Pi_-N_j^2)$，而 $\operatorname{Tr}(\Pi_+P_j^2)\ge a_j\operatorname{Tr}P_j^4$、$\operatorname{Tr}(\Pi_-N_j^2)\ge a_j\operatorname{Tr}N_j^4$。所以方括号至多为 $\sum_ia_ig_{ij}-a_jF$，移项即得该不等式。现设 $d_j>0$ 与 $\varrho>0$，把它用于 $a_j=d_j/\varrho^2$ 与 $b_j=d_j$。乘以 $\varrho^2$ 后，
+
+$$
+\operatorname{Tr}\Bigl(\sum_jd_jA_j^2\Bigr)^2=\sum_{i,j}d_id_j\,g_{ij}\ge F\Bigl[\sum_jd_j^2+2\varrho\sum_j\mu_jd_j^{1/2}-\varrho^2\sum_j\frac{\mu_j^2}{d_j}\Bigr].
+$$
+
+第三步把两者结合起来。矩阵 $\Theta$ 的系数为 $d_j=\mu_j(1-2\mu_j)=(1-\xi_j^2)/8$。取 $\varrho=1/(4\sqrt2)$。则 $d_j^2=(1-\xi_j^2)^2/64$、$2\varrho\mu_jd_j^{1/2}=\frac1{32}(1-\xi_j)(1-\xi_j^2)^{1/2}$、$\varrho^2\mu_j^2/d_j=\frac1{64}(1-\xi_j)/(1+\xi_j)$，所以 $\operatorname{Tr}\Theta^2\ge\frac F{64}\sum_j\vartheta(\xi_j)$，其中
+
+$$
+\vartheta(\xi)=(1-\xi^2)^2+2(1-\xi)(1-\xi^2)^{1/2}-\frac{1-\xi}{1+\xi}.
+$$
+
+对 $0\le y\le1$ 有 $(1-y)^{1/2}\ge1-\frac y2-\frac{y^2}2$：记 $v=(1-y)^{1/2}$，两边之差为 $\frac12v(v+2)(1-v)^2$。代入 $y=\xi^2$，并利用 $\frac{1-\xi}{1+\xi}=1-2\xi+2\xi^2-2\xi^3+\frac{2\xi^4}{1+\xi}$。由于 $1-\xi>0$，得到
+
+$$
+\vartheta(\xi)\ge2-5\xi^2+3\xi^3+\xi^5-\frac{2\xi^4}{1+\xi},
+\qquad\text{所以}\qquad
+\operatorname{Tr}\Theta^2\ge\frac F{64}\Bigl[8-5\chi+\sum_j\Bigl(3\xi_j^3+\xi_j^5-\frac{2\xi_j^4}{1+\xi_j}\Bigr)\Bigr].
+$$
+
+由第一步，结论可由 $2\operatorname{Tr}\Theta^2\ge(1-\eta)\bigl[\frac{28}{9}(1-\eta)-8\eta\bigr]F$ 推出。这里 $1-\eta=(12-\chi)/16$ 且 $\frac{28}{9}(1-\eta)-8\eta=(12-25\chi)/36$，所以右边为 $(12-\chi)(12-25\chi)F/576$。乘以 $576/F$ 后，只需 $144-90\chi+18\sum_j\bigl(3\xi_j^3+\xi_j^5-2\xi_j^4/(1+\xi_j)\bigr)\ge144-312\chi+25\chi^2$，即
+
+$$
+\sum_j\Bigl[222\,\xi_j^2+54\,\xi_j^3+18\,\xi_j^5-\frac{36\,\xi_j^4}{1+\xi_j}\Bigr]\ge25\chi^2 .
+$$
+
+对 $|\xi|<0.7$ 有 $54\xi^3\ge-37.8\,\xi^2$、$18\xi^5\ge-6.2\,\xi^2$ 与 $36\xi^4/(1+\xi)\le58.8\,\xi^2$。所以左边至少为 $(222-37.8-6.2-58.8)\chi=119.2\,\chi$，而 $25\chi^2\le12\chi$。这就证明了结论，并由此得到
+
+$$
+F\le\frac{1-\eta}{2\cdot\frac{28}{9}(1-\eta)}\,\Delta_4(X)=\frac{9}{56}\,\Delta_4(X).
+$$
+
+对上面 $k=4$ 时见证中的四个矩阵 $u_i$，每一步都取等号：此时 $\mu_i=\frac14$、$F=2$、对 $i\ne j$ 有 $(u_i+u_j)^2=\frac23I$、$\bar A=0$、$\Theta=\frac14I$ 且 $W=\frac73F$。
+
 ::: {.problem #prob-appe-lp-jung-schatten title="精确 Schatten 半径与一般指数下的分离"}
-冻结界及其在环境空间中的推论给出 $k\ge2$ 时 $J_k(L_3)^3=(k-1)/(2(k+2))$，以及 $J_4(L_4)^4=3/20$、$J_5(L_4)^4=2/11$ 和 $J_4(L_6)^6\le3/64$。E.8.1.20.3 末尾的手工推导对每个实数 $p\ge2$ 与每个 $k\ge2$ 给出 $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$。矩阵空间一侧，冻结界给出 $J_4(S_4)^4\ge9/56>85153/532832>3/20$ 与 $J_4(S_6)^6\ge27/416>3/64$。E.8.1.20.5 末尾的手工推导给出三条结论。$k\ge2$ 时 $J_k(S_3)=J_k(L_3)$。$k=4$、$k=6$ 或 $k$ 存在那里所述的酉矩阵时，每个实数 $p>3$ 都有 $J_k(S_p)>J_k(L_p)$。$k\ge2$ 时 $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$，于是 $9/56\le J_4(S_4)^4\le1/6$。求 $J_4(S_4)$ 与 $J_4(S_6)$ 的精确值；$J_4(S_4)^4$ 是否等于 $9/56$？对 $2<p<3$ 与 $k\ge3$，$J_k(S_p)$ 能否超过 $J_k(L_p)$？上面的矩阵见证在这个范围内不给出分离。$p>3$ 时是否有 $J_3(S_p)=J_3(L_p)$？
+冻结界及其在环境空间中的推论给出 $k\ge2$ 时 $J_k(L_3)^3=(k-1)/(2(k+2))$，以及 $J_4(L_4)^4=3/20$、$J_5(L_4)^4=2/11$ 和 $J_4(L_6)^6\le3/64$。E.8.1.20.3 末尾的手工推导对每个实数 $p\ge2$ 与每个 $k\ge2$ 给出 $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$。矩阵空间一侧，冻结界给出 $J_4(S_4)^4\ge9/56>85153/532832>3/20$ 与 $J_4(S_6)^6\ge27/416>3/64$。E.8.1.20.5 末尾的手工推导给出五条结论。$k\ge2$ 时 $J_k(S_3)=J_k(L_3)$。$k=4$、$k=6$ 或 $k$ 存在那里所述的酉矩阵时，每个实数 $p>3$ 都有 $J_k(S_p)>J_k(L_p)$。$k\ge2$ 时 $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$。三点时 $J_3(S_4)=J_3(L_4)$。四点时 $J_4(S_4)^4=9/56$。求 $J_4(S_6)$ 的精确值，以及 $k\ge5$ 时 $J_k(S_4)$ 的精确值。对 $2<p<3$ 与 $k\ge3$，$J_k(S_p)$ 能否超过 $J_k(L_p)$？上面的矩阵见证在这个范围内不给出分离。$p>3$ 且 $p\ne4$ 时是否有 $J_3(S_p)=J_3(L_p)$？
 :::

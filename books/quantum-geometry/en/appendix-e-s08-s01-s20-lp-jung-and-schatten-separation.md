@@ -1,6 +1,6 @@
 # E.8.1.20 Sharp Real Jung Bounds and Schatten Separations {#sec-appe-lp-jung-schatten}
 
-How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at exponent three, it is strictly larger at every exponent above three for lists of four or six sites, and at exponent four it obeys an explicit upper bound. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at exponent three, and it is strictly larger at every exponent above three for lists of four or six sites. At exponent four it obeys an explicit upper bound for every list size, it equals the real value for three sites, and its fourth power is exactly $9/56$ for four sites. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 For a nonempty list $X=(X_1,\ldots,X_k)$ in a normed space $E$, write $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$ and $R_p(X;z)=\max_i\|X_i-z\|^p$. A coefficient $c$ is admissible if every such list has an ambient center $z\in E$ with $R_p(X;z)\le c\Delta_p(X)$. Write $J_k(E)$ for the supremum of the minimum radius divided by the diameter over positive-diameter lists. Repeated sites allow shorter nonempty lists to be padded, and a zero-diameter list is centered at its common site. All finite-dimensional minima exist because the maximum site cost is continuous and tends to infinity with the norm of the center. This makes $J_k(E)^p$ the least admissible coefficient whenever positive-diameter lists exist.
 
@@ -311,7 +311,7 @@ $$
 
 The function $h$ is an exponential sum with four terms. By induction with Rolle's theorem, an exponential sum with $n$ terms has at most $n-1$ real zeros counted with multiplicity. Here $h(1)=h(2)=h(3)=0$, and $h(p)\to+\infty$ as $p\to\infty$. So $h>0$ for $p>3$ and $h<0$ for $2<p<3$. Hence for $k=4$, for $k=6$, and for every other $k$ that admits such a matrix $U$, $J_k(S_p)>J_k(L_p)$ at every real exponent $p>3$, while the two are equal at $p=3$. For $2<p<3$ the matrix witness stays strictly below the real value.
 
-**An upper bound on the matrix side for exponent four (`manual derivation`).** For every $k\ge2$ one has $J_k(S_4)^4\le\frac{k(k-1)}{2(k+2)^2}$. For $k=4$, together with [@thm-appe-lp-jung-s4-four-lower], this gives $9/56\le J_4(S_4)^4\le1/6$. This derivation is not formalized and is not counted as Lean-verified.
+**An upper bound on the matrix side for exponent four (`manual derivation`).** For every $k\ge2$ one has $J_k(S_4)^4\le\frac{k(k-1)}{2(k+2)^2}$. At $k=2$ this is the exact value $1/16$. The two derivations after this one give the exact values at $k=3$ and $k=4$, which are smaller than this bound. This derivation is not formalized and is not counted as Lean-verified.
 
 The reduction from complex matrices to Hermitian ones and the passage to $S_4$ are the same as in the cubic case, with fourth powers in place of third powers. So let the sites $X_i$ be Hermitian matrices, take a Hermitian center $Z$ minimizing $\max_i\operatorname{Tr}(X_i-Z)^4$, put $A_i=X_i-Z$, and let $F$ be the minimum. The cost $Z\mapsto\operatorname{Tr}(X_i-Z)^4$ is convex and continuously differentiable with gradient $-4A_i^3$, so there are weights $\mu_i\ge0$ with $\sum_i\mu_i=1$, supported on the active sites, such that $\sum_i\mu_iA_i^3=0$. Sites of weight zero play no role below; let all sums run over the sites with $\mu_i>0$, of which there are at most $k$, and each of which has $\operatorname{Tr}A_i^4=F$. Put
 
@@ -361,6 +361,151 @@ $$
 F\le\frac{k(k-1)}{2(k+2)^2}\,\Delta_4(X).
 $$
 
+**Three sites at exponent four (`manual derivation`).** $J_3(S_4)^4=J_3(L_4)^4=1/9$, so three sites do not separate the matrix space from the real one at this exponent. This derivation is not formalized and is not counted as Lean-verified.
+
+The value $J_3(L_4)^4=1/9$ is the case $p=4$, $k=3$ of the derivation at the end of E.8.1.20.3. The same value is a lower bound on the matrix side. Take the diagonal matrices $X_1=\operatorname{diag}(1,0,-1)$, $X_2=\operatorname{diag}(-1,1,0)$ and $X_3=\operatorname{diag}(0,-1,1)$. Each difference has the diagonal entries $2,-1,-1$ in some order, so $\Delta_4(X)=18$. The mean cost $\frac13\sum_i\operatorname{Tr}(X_i-Z')^4$ is a convex function of the Hermitian matrix $Z'$, and its gradient at $Z'=0$ is $-\frac43\sum_iX_i^3=-\frac43\sum_iX_i=0$. So for every Hermitian $Z'$ the largest of the three costs is at least the mean cost at zero, which is $2=\Delta_4(X)/9$. The reduction from complex centers to Hermitian ones and the passage to $S_4$ are the same as in the cubic case, here and below. This gives $J_3(S_4)^4\ge1/9$.
+
+For the upper bound keep the setting of the preceding derivation with $k=3$: Hermitian sites $X_i$, a minimizing Hermitian center $Z$, $A_i=X_i-Z$, the minimum $F$, and weights $\mu_i$ on the active sites with $\sum_i\mu_iA_i^3=0$. The weighted cost $\Psi(Z')=\sum_i\mu_i\operatorname{Tr}(X_i-Z')^4$ is a convex function of the Hermitian matrix $Z'$ with gradient $-4\sum_i\mu_i(X_i-Z')^3$, and this gradient vanishes at $Z'=Z$. So $Z$ minimizes $\Psi$, and
+
+$$
+F=\Psi(Z)\le\Psi(Z')\qquad\text{for every Hermitian }Z' .
+$$
+
+It is therefore enough to find one matrix $Z'$ with $\Psi(Z')\le\Delta_4(X)/9$; it need not be a minimizing center. If only one site has positive weight, then $F\le\Psi(X_i)=0$. If exactly two have, their midpoint gives $F\le\|X_i-X_j\|_4^4/16\le\Delta_4(X)/16$. Suppose from now on that $\mu_1,\mu_2,\mu_3>0$.
+
+The first ingredient is a linear relation among six fourth powers. Let $l_1,\ldots,l_6$ be real linear forms in two variables $a,b$, no two of them proportional, and for $l=pa+qb$ and $l'=p'a+q'b$ write $[l,l']=pq'-p'q$. Then
+
+$$
+\sum_{m=1}^{6}\frac{l_m^4}{\prod_{n\ne m}[l_m,l_n]}=0 .
+$$
+
+A linear change of the variables multiplies every bracket by the same determinant, so one may assume that no $l_m$ is a multiple of $b$. Then $l_m=\gamma_m(a-\zeta_mb)$ with $\gamma_m\ne0$ and distinct numbers $\zeta_m$, and $[l_m,l_n]=\gamma_m\gamma_n(\zeta_m-\zeta_n)$, so the $m$-th term equals $(a-\zeta_mb)^4/\prod_{n\ne m}(\zeta_m-\zeta_n)$ divided by $\prod_n\gamma_n$. For fixed $a,b$ the function $\phi(\zeta)=(a-\zeta b)^4$ is a polynomial of degree at most four. Its Lagrange interpolation polynomial at the six nodes $\zeta_m$ is $\phi$ itself, and the coefficient of $\zeta^5$ in that polynomial is $\sum_m\phi(\zeta_m)/\prod_{n\ne m}(\zeta_m-\zeta_n)$. So this sum is zero.
+
+Now let $\nu_1,\nu_2,\nu_3>0$ with $\nu_1+\nu_2+\nu_3=1$. For real numbers $x_1,x_2,x_3$ put $w_i=x_i-\sum_j\nu_jx_j$, and use the variables $a=x_1-x_3$ and $b=x_2-x_3$. Then $w_1=(1-\nu_1)a-\nu_2b$, $w_2=-\nu_1a+(1-\nu_2)b$ and $w_3=-\nu_1a-\nu_2b$, and the three differences $x_1-x_3$, $x_2-x_3$, $x_1-x_2$ are $a$, $b$, $a-b$. The brackets of these six forms are
+
+$$
+\begin{aligned}
+&[w_1,w_2]=\nu_3,\quad [w_1,w_3]=-\nu_2,\quad [w_2,w_3]=\nu_1,\quad [a,b]=1,\quad [a,a-b]=-1,\quad [b,a-b]=-1,\\
+&[w_1,a]=\nu_2,\quad [w_1,b]=1-\nu_1,\quad [w_1,a-b]=-\nu_3,\\
+&[w_2,a]=-(1-\nu_2),\quad [w_2,b]=-\nu_1,\quad [w_2,a-b]=-\nu_3,\\
+&[w_3,a]=\nu_2,\quad [w_3,b]=-\nu_1,\quad [w_3,a-b]=1-\nu_3 .
+\end{aligned}
+$$
+
+None of them is zero, so no two of the forms are proportional. The six products $\prod_{n\ne m}[l_m,l_n]$ are $\nu_2^2\nu_3^2(1-\nu_1)$, $\nu_1^2\nu_3^2(1-\nu_2)$, $\nu_1^2\nu_2^2(1-\nu_3)$ for $w_1,w_2,w_3$ and $-\nu_2^2(1-\nu_2)$, $-\nu_1^2(1-\nu_1)$, $-\nu_3^2(1-\nu_3)$ for $a$, $b$, $a-b$. The relation above therefore reads
+
+$$
+\sum_{i<j}\pi_{ij}(x_i-x_j)^4=\sum_im_iw_i^4,\qquad
+\pi_{ij}=\frac{1}{\nu_k^2(1-\nu_k)},\qquad
+m_i=\frac{1}{\nu_j^2\nu_k^2(1-\nu_i)},
+$$
+
+where in each formula $i,j,k$ are the three indices. All coefficients are positive.
+
+The second ingredient carries such relations to matrices. For Hermitian matrices $H_1,H_2$ and real numbers $\alpha,\beta$, cyclicity of the trace gives
+
+$$
+\operatorname{Tr}(\alpha H_1+\beta H_2)^4=\alpha^4\operatorname{Tr}H_1^4+4\alpha^3\beta\operatorname{Tr}(H_1^3H_2)+\alpha^2\beta^2\bigl[4\operatorname{Tr}(H_1^2H_2^2)+2\operatorname{Tr}(H_1H_2H_1H_2)\bigr]+4\alpha\beta^3\operatorname{Tr}(H_1H_2^3)+\beta^4\operatorname{Tr}H_2^4 .
+$$
+
+A relation $\sum_mc_m(p_ma+q_mb)^4=0$ that holds for all real $a,b$ means that $\sum_mc_mp_m^{4-r}q_m^r=0$ for $r=0,\ldots,4$. The expansion above is a combination of the same five monomials $\alpha^{4-r}\beta^r$, with traces that do not depend on $\alpha,\beta$. So such a relation implies $\sum_mc_m\operatorname{Tr}(p_mH_1+q_mH_2)^4=0$. With $H_1=X_1-X_3$, $H_2=X_2-X_3$ and $Z_\nu=\sum_i\nu_iX_i$ this gives
+
+$$
+\sum_{i<j}\pi_{ij}\|X_i-X_j\|_4^4=\sum_im_i\|X_i-Z_\nu\|_4^4 .
+$$
+
+Next, $\sum_{i<j}\pi_{ij}\le\frac19\sum_im_i$ for every such $\nu$. Multiply both sums by $\nu_1^2\nu_2^2\nu_3^2\prod_n(1-\nu_n)$ and use $(1-\nu_i)(1-\nu_j)=\nu_k+\nu_i\nu_j$. With $q_2=\nu_1\nu_2+\nu_2\nu_3+\nu_3\nu_1$ and $q_3=\nu_1\nu_2\nu_3$, the first sum becomes $\sum_k\nu_i^2\nu_j^2(\nu_k+\nu_i\nu_j)=q_2q_3+(q_2^3-3q_2q_3+3q_3^2)=q_2^3-2q_2q_3+3q_3^2$, and the second becomes $\sum_i\nu_i^2(\nu_i+\nu_j\nu_k)=(1-3q_2+3q_3)+q_3=1-3q_2+4q_3$. So the claim is
+
+$$
+\Xi(q_2,q_3)=1-3q_2+4q_3-9\bigl(q_2^3-2q_2q_3+3q_3^2\bigr)\ge0 .
+$$
+
+Here $0<q_2\le\frac13$, because $1=(\nu_1+\nu_2+\nu_3)^2\ge3q_2$, and $q_3\le q_2^2/3$, because $q_2^2-3q_3=\frac12\sum_{i<j}\nu_k^2(\nu_i-\nu_j)^2$. For fixed $q_2$ the polynomial $\Xi$ increases in its second argument on the whole half-line $q_3\le q_2^2/3$, since there $\partial\Xi/\partial q_3=4+18q_2-54q_3\ge4+18q_2-18q_2^2>0$. Schur's inequality $\sum_i\nu_i(\nu_i-\nu_j)(\nu_i-\nu_k)\ge0$ reads $1-4q_2+9q_3\ge0$ for three nonnegative numbers of sum one. So $q_3\ge(4q_2-1)/9$, and inserting this lower value gives
+
+$$
+\Xi(q_2,q_3)\ge\Xi\bigl(q_2,\tfrac{4q_2-1}{9}\bigr)=\tfrac19(1-3q_2)(2+q_2+27q_2^2)\ge0 .
+$$
+
+Finally choose $\nu$ so that the $m_i$ are proportional to the $\mu_i$. After the multiplication above, $m_i$ is proportional to $\nu_i^2/(1-\nu_i)$. The function $x\mapsto x^2/(1-x)$ increases continuously from $0$ to $\infty$ on $[0,1)$. For $\varsigma>0$ let $\nu_i(\varsigma)\in(0,1)$ be the solution of $\nu_i^2/(1-\nu_i)=\varsigma\mu_i$. The sum $\nu_1(\varsigma)+\nu_2(\varsigma)+\nu_3(\varsigma)$ is continuous and increasing in $\varsigma$, tends to $0$ as $\varsigma\to0$ and to $3$ as $\varsigma\to\infty$, so it equals $1$ for some $\varsigma$. For this $\nu$ one has $m_i=\mu_i\sum_nm_n$, and therefore
+
+$$
+F\le\Psi(Z_\nu)=\frac{\sum_{i<j}\pi_{ij}\|X_i-X_j\|_4^4}{\sum_im_i}\le\frac{\sum_{i<j}\pi_{ij}}{\sum_im_i}\,\Delta_4(X)\le\frac19\,\Delta_4(X).
+$$
+
+**Four sites at exponent four: the exact value (`manual derivation`).** $J_4(S_4)^4=9/56$. The lower bound is [@thm-appe-lp-jung-s4-four-lower]; the upper bound is $F\le\frac9{56}\Delta_4(X)$ for every list of four sites. This derivation is not formalized and is not counted as Lean-verified.
+
+Keep the setting and the notation of the derivation of the upper bound for general $k$, with $k=4$, and write $\eta=\sum_i\mu_i^2$. If $F=0$ there is nothing to prove, so let $F>0$. There $W=F+2T+E\le(1-\eta)\Delta_4(X)/2$, so it is enough to prove
+
+$$
+W\ge\tfrac{28}{9}(1-\eta)F .
+$$
+
+The first step is again an estimate over pairs, now with a matrix subtracted. Put $\bar A=\sum_i\mu_iA_i$ and $\Theta=\sum_i\mu_i(1-2\mu_i)A_i^2$. For every Hermitian matrix $\Lambda$ and all $i\ne j$ one has $\operatorname{Tr}\bigl[\frac12(A_i+A_j)^2-\Lambda\bigr]^2\ge0$. Sum over the ordered pairs $i\ne j$ with the weights $\mu_i\mu_j$. Over all ordered pairs, the balance condition gives $\sum_{i,j}\mu_i\mu_j\operatorname{Tr}(A_i+A_j)^4=2F+4T+2E=2W$, and $\sum_{i,j}\mu_i\mu_j(A_i+A_j)^2=2Q+2\bar A^2$. The terms with $i=j$ contribute $16\eta F$ to the first sum and $4\sum_i\mu_i^2A_i^2$ to the second, and $\sum_{i\ne j}\mu_i\mu_j=1-\eta$. Since $2Q+2\bar A^2-4\sum_i\mu_i^2A_i^2=2(\bar A^2+\Theta)$, this gives
+
+$$
+0\le\tfrac14\bigl(2W-16\eta F\bigr)-2\operatorname{Tr}\bigl(\Lambda(\bar A^2+\Theta)\bigr)+(1-\eta)\operatorname{Tr}\Lambda^2 ,
+$$
+
+and the choice $\Lambda=(\bar A^2+\Theta)/(1-\eta)$ gives
+
+$$
+W\ge8\eta F+\frac{2}{1-\eta}\operatorname{Tr}\bigl(\bar A^2+\Theta\bigr)^2 .
+$$
+
+In particular $W\ge8\eta F$. If $\eta\ge\frac7{25}$, then $8\eta\ge\frac{28}{9}(1-\eta)$ and the claim holds. So let $\eta<\frac7{25}$. With three or fewer sites of positive weight one would have $\eta\ge\frac13$, so all four weights are positive. Write $\mu_i=(1-\xi_i)/4$; then $\sum_i\xi_i=0$, and with $\chi=\sum_i\xi_i^2$ one has $\eta=\frac14+\frac{\chi}{16}$, so $\chi<\frac{12}{25}$ and $|\xi_i|<0.7$ for every $i$. In particular $0<\mu_i<\frac12$, the matrix $\Theta$ is positive semidefinite, $\operatorname{Tr}(\bar A^2\Theta)\ge0$, and $\operatorname{Tr}(\bar A^2+\Theta)^2\ge\operatorname{Tr}\Theta^2$.
+
+The second step bounds mixed moments from below. Write $g_{ij}=\operatorname{Tr}(A_i^2A_j^2)$, so that $g_{ii}=F$. With $A_i=P_i-N_i$ and $B=\sum_i\mu_iP_i^3=\sum_i\mu_iN_i^3$ as before, let $a_j,b_j$ be positive numbers, one pair for each site. Then
+
+$$
+\sum_{i,j}a_ib_j\,g_{ij}\ge F\sum_j\Bigl[a_jb_j+2\mu_ja_j^{1/2}-\frac{\mu_j^2}{b_j}\Bigr].
+$$
+
+Put $\Pi_+=\sum_ia_iP_i^2$ and $\Pi_-=\sum_ia_iN_i^2$. Since $a_iP_i^2\le\Pi_+$ and the square root preserves the order of positive semidefinite matrices, $P_i\le a_i^{-1/2}\Pi_+^{1/2}$, so $\operatorname{Tr}P_i^4=\operatorname{Tr}(P_i^{3/2}P_iP_i^{3/2})\le a_i^{-1/2}\operatorname{Tr}(\Pi_+^{1/2}P_i^3)$. Multiply by $\mu_ia_i^{1/2}$ and sum over $i$: the right-hand side becomes $\operatorname{Tr}(\Pi_+^{1/2}B)=\sum_j\mu_j\operatorname{Tr}(\Pi_+^{1/2}N_j^3)$. By the Cauchy–Schwarz inequality for the trace inner product and the inequality between the geometric and the arithmetic mean,
+
+$$
+\operatorname{Tr}(\Pi_+^{1/2}N_j^3)=\operatorname{Tr}\bigl((\Pi_+^{1/2}N_j)\,N_j^2\bigr)\le\bigl[\operatorname{Tr}(\Pi_+N_j^2)\operatorname{Tr}N_j^4\bigr]^{1/2}\le\frac{b_j}{2\mu_j}\operatorname{Tr}(\Pi_+N_j^2)+\frac{\mu_j}{2b_j}\operatorname{Tr}N_j^4 .
+$$
+
+The same holds, with the same numbers $b_j$, when the roles of the positive and the negative parts are exchanged. Adding the two chains and using $\operatorname{Tr}P_j^4+\operatorname{Tr}N_j^4=F$ gives
+
+$$
+F\sum_i\mu_ia_i^{1/2}\le\frac12\sum_jb_j\bigl[\operatorname{Tr}(\Pi_+N_j^2)+\operatorname{Tr}(\Pi_-P_j^2)\bigr]+\frac F2\sum_j\frac{\mu_j^2}{b_j}.
+$$
+
+Since $\Pi_++\Pi_-=\sum_ia_iA_i^2$ and $P_j^2+N_j^2=A_j^2$, the bracket equals $\sum_ia_ig_{ij}-\operatorname{Tr}(\Pi_+P_j^2)-\operatorname{Tr}(\Pi_-N_j^2)$, and $\operatorname{Tr}(\Pi_+P_j^2)\ge a_j\operatorname{Tr}P_j^4$, $\operatorname{Tr}(\Pi_-N_j^2)\ge a_j\operatorname{Tr}N_j^4$. So the bracket is at most $\sum_ia_ig_{ij}-a_jF$, and rearranging gives the inequality. Now let $d_j>0$ and $\varrho>0$, and apply it to $a_j=d_j/\varrho^2$ and $b_j=d_j$. After multiplication by $\varrho^2$,
+
+$$
+\operatorname{Tr}\Bigl(\sum_jd_jA_j^2\Bigr)^2=\sum_{i,j}d_id_j\,g_{ij}\ge F\Bigl[\sum_jd_j^2+2\varrho\sum_j\mu_jd_j^{1/2}-\varrho^2\sum_j\frac{\mu_j^2}{d_j}\Bigr].
+$$
+
+The third step puts the two together. The matrix $\Theta$ has the coefficients $d_j=\mu_j(1-2\mu_j)=(1-\xi_j^2)/8$. Take $\varrho=1/(4\sqrt2)$. Then $d_j^2=(1-\xi_j^2)^2/64$, $2\varrho\mu_jd_j^{1/2}=\frac1{32}(1-\xi_j)(1-\xi_j^2)^{1/2}$ and $\varrho^2\mu_j^2/d_j=\frac1{64}(1-\xi_j)/(1+\xi_j)$, so $\operatorname{Tr}\Theta^2\ge\frac F{64}\sum_j\vartheta(\xi_j)$ with
+
+$$
+\vartheta(\xi)=(1-\xi^2)^2+2(1-\xi)(1-\xi^2)^{1/2}-\frac{1-\xi}{1+\xi}.
+$$
+
+For $0\le y\le1$ one has $(1-y)^{1/2}\ge1-\frac y2-\frac{y^2}2$: with $v=(1-y)^{1/2}$ the difference of the two sides is $\frac12v(v+2)(1-v)^2$. Insert $y=\xi^2$, and $\frac{1-\xi}{1+\xi}=1-2\xi+2\xi^2-2\xi^3+\frac{2\xi^4}{1+\xi}$. Since $1-\xi>0$, this gives
+
+$$
+\vartheta(\xi)\ge2-5\xi^2+3\xi^3+\xi^5-\frac{2\xi^4}{1+\xi},
+\qquad\text{so}\qquad
+\operatorname{Tr}\Theta^2\ge\frac F{64}\Bigl[8-5\chi+\sum_j\Bigl(3\xi_j^3+\xi_j^5-\frac{2\xi_j^4}{1+\xi_j}\Bigr)\Bigr].
+$$
+
+By the first step, the claim follows from $2\operatorname{Tr}\Theta^2\ge(1-\eta)\bigl[\frac{28}{9}(1-\eta)-8\eta\bigr]F$. Here $1-\eta=(12-\chi)/16$ and $\frac{28}{9}(1-\eta)-8\eta=(12-25\chi)/36$, so the right-hand side is $(12-\chi)(12-25\chi)F/576$. After multiplication by $576/F$ it suffices that $144-90\chi+18\sum_j\bigl(3\xi_j^3+\xi_j^5-2\xi_j^4/(1+\xi_j)\bigr)\ge144-312\chi+25\chi^2$, that is,
+
+$$
+\sum_j\Bigl[222\,\xi_j^2+54\,\xi_j^3+18\,\xi_j^5-\frac{36\,\xi_j^4}{1+\xi_j}\Bigr]\ge25\chi^2 .
+$$
+
+For $|\xi|<0.7$ one has $54\xi^3\ge-37.8\,\xi^2$, $18\xi^5\ge-6.2\,\xi^2$ and $36\xi^4/(1+\xi)\le58.8\,\xi^2$. So the left-hand side is at least $(222-37.8-6.2-58.8)\chi=119.2\,\chi$, while $25\chi^2\le12\chi$. This proves the claim, and with it
+
+$$
+F\le\frac{1-\eta}{2\cdot\frac{28}{9}(1-\eta)}\,\Delta_4(X)=\frac{9}{56}\,\Delta_4(X).
+$$
+
+Every step is an equality for the four matrices $u_i$ of the witness above with $k=4$: there $\mu_i=\frac14$, $F=2$, $(u_i+u_j)^2=\frac23I$ for $i\ne j$, $\bar A=0$, $\Theta=\frac14I$ and $W=\frac73F$.
+
 ::: {.problem #prob-appe-lp-jung-schatten title="Exact Schatten radii and separation at general exponents"}
-The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give three results. For $k\ge2$, $J_k(S_3)=J_k(L_3)$. When $k=4$, $k=6$, or $k$ admits a unitary matrix of the kind described there, $J_k(S_p)>J_k(L_p)$ at every real $p>3$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$, so that $9/56\le J_4(S_4)^4\le1/6$. Determine the exact values of $J_4(S_4)$ and $J_4(S_6)$; is $J_4(S_4)^4=9/56$? For $2<p<3$ and $k\ge3$, can $J_k(S_p)$ exceed $J_k(L_p)$? The matrix witness above gives no separation in that range. Is $J_3(S_p)=J_3(L_p)$ for $p>3$?
+The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give five results. For $k\ge2$, $J_k(S_3)=J_k(L_3)$. When $k=4$, $k=6$, or $k$ admits a unitary matrix of the kind described there, $J_k(S_p)>J_k(L_p)$ at every real $p>3$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$. For three sites, $J_3(S_4)=J_3(L_4)$. For four sites, $J_4(S_4)^4=9/56$. Determine the exact value of $J_4(S_6)$, and of $J_k(S_4)$ for $k\ge5$. For $2<p<3$ and $k\ge3$, can $J_k(S_p)$ exceed $J_k(L_p)$? The matrix witness above gives no separation in that range. Is $J_3(S_p)=J_3(L_p)$ for $p>3$ with $p\ne4$?
 :::
