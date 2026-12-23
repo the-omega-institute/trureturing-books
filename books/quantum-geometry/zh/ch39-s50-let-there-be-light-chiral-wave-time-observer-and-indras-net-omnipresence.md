@@ -162,7 +162,7 @@ $$
 
 | 节首题记命题环 | 纯二进制几何与动力学算子 | 零浮点精确算术见证（`NUM`） | 物理—本体诠释与边界（`MODEL` / `OPEN`） |
 | :--- | :--- | :--- | :--- |
-| **1. “上帝说要有光”** | 单侧穿喉对合 $\kappa_6$；`1-bit` 初态种子 $(0,1,42)$ 对比 $(0,0,42)$ | $\kappa_6$ 下静态黑暗 $\Delta_8$ 存活 **`0 / 8`**；$\operatorname{Fix}(\kappa_6)\cap\operatorname{Fix}(\mathcal{R}_{\omega,42})=\{\mathbf{42}\}$；`2688` 恒驻，初态 `2696 = 2688 ⊕ 8` | $\kappa_6$ 排除静态 $\Delta_8$；在 $\Phi_{0,0}$ 下（`2688` 恒驻）给定 `1-bit` 初态 `2696` 激发 `15` 拍混合手性轨道（`MODEL`） |
+| **1. “上帝说要有光”** | 单侧穿喉对合 $\kappa_6$；`1-bit` 初态种子 $(0,1,42)$ 对比 $(0,0,42)$ | $\kappa_6$ 下静态黑暗 $\Delta_8$ 存活 **`0 / 8`**；$\operatorname{Fix}(\kappa_6)\cap\operatorname{Fix}(\mathcal{R}_{\omega,42})=\{\mathbf{42}\}$；`2688` 恒驻，初态 `2696 = 2688 ⊕ 8` | $\kappa_6$ 排除静态 $\Delta_8$，但它既不与 $\Phi_{0,0}$ 对易，也不是其时间反演；把 $\Phi_{0,0}$ 反转的是交换 $(\mathbf{p},\mathbf{n})\mapsto(\mathbf{n},\mathbf{p})$，其不动点集正是 $\Delta_8$（`NUM`）。在 $\Phi_{0,0}$ 下（`2688` 恒驻）给定 `1-bit` 初态 `2696` 激发 `15` 拍混合手性轨道（`MODEL`） |
 | **2. “光就是波”** | 模式 `2` 手性门 $\mathbf{F}_3(\mathbf{n},42)=S\mathbf{n}$；互补四分弧 $\mathcal{Q}_{\perp}$ | $\operatorname{lcm}(3,5)=\mathbf{15}$ 拍闭合手性波（`63 = 3 + 15 + 45`）；`4` 相 $\mathbf{E}\times\mathbf{B}\equiv\mathbf{+\mathbf{k}}$ | `15` 拍对角加横模混合手性轨道与独立四相坡印廷横波矢量模型（`MODEL`；连续 $U(1)$ 场属 `OPEN`） |
 | **3. “波就是时间”** | 去口吃固有时泛函 $\tau_{\mathrm{proper}}(h_0,\dots,h_N)=\sum\mathbf{1}_{h_{t+1}\neq h_t}$ | 空寂 `2688` 推进 `15` 步得 **`0` 拍**；首光 `2696` 推进 `15` 步得 **`15 / 15` 拍** | 时间非外置背景容器，正是波相位的不可口吃递进计数（`MODEL`） |
 | **4. “时间就是观察者”** | 离散闵氏度规 $\Delta\tau^2 = \Delta t^2 - \lVert\Delta\mathbf{x}\rVert^2$ 零锥段与腔事件对偶 | 单程零锥段 $(1,0,0,1)$ 得 $\Delta\tau_{\mathrm{null}}^2=\mathbf{0}$；腔发射—折返间隔 $(2,\mathbf{0})$ 得 $\Delta\tau_{\mathrm{cav}}^2=\mathbf{4}>0$ | 自由光段零固有时编织因果锥，腔折返驻波事件定义观察者光钟（`MODEL`；成质阈值属 `OPEN`） |

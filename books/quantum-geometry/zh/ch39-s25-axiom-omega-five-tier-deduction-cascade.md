@@ -231,7 +231,7 @@ p(x)=\frac{|x^*Ax|^2}{\|x\|^2\|Ax\|^2}
     =\frac{1}{(v^*Gv)(v^*G^{-1}v)}.
 $$
 
-若 $m,M$ 为 $G$ 的最小和最大本征值，则谱上的 $(M-\eta)(\eta-m)\ge0$ 给出 $G+MmG^{-1}\le(M+m)I$。算术–几何平均不等式随即给出 $p(x)\ge 4k/(1+k)^2$，其中 $k=M/m$。等权混合两个极端本征向量可达到下界（`手工推导`）。
+若 $m,M$ 为 $G$ 的最小和最大本征值，则谱上的 $(M-\eta)(\eta-m)\ge0$ 给出 $G+MmG^{-1}\le(M+m)I$。算术–几何平均不等式随即给出 $p(x)\ge 4k/(1+k)^2$，其中 $k=M/m$。等权混合两个极端本征向量可达到下界（`手工推导`）。这就是康托罗维奇不等式（R. A. Horn & C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press, 2012, §7.4，[DOI](https://doi.org/10.1017/CBO9781139020411)，`文献结果`）。
 
 向外舍入的区间证书覆盖整个能窗内的所有三点组，给出 $k<110$。任意列相位只对 $G$ 作对角酉共轭，故几何要求 $p(x)>440/111^2$。表 2 在 $1,3,10,100\,\mathrm{TeV}$ 的四个矩形盒各含十项味输入，每项可独立偏离中心至四倍边际半宽。四盒内所有广义本征线均有 $p(x)<0.035$。以 $1\,\mathrm{TeV}$ 中心为例，取 $p_*=\max_x p(x)$，由下界反解，公共本征线要求 $k\ge(1+\sqrt{1-p_*})^2/p_*\approx44{,}910.82$，远高于球壳的条件数上界 $110$（`NUM`）。复三维中，自伴系数矩阵的共同不变平面会给出公共本征线，故两扇区系数作用不可约。在这种采用标准源权重的三投影源读出中，同一个三维自伴算子的两个实函数会共享本征基，因此不能生成这两套系数。[夹角判据与全窗区间证书](https://github.com/the-omega-institute/trureturing-books/issues/860#issuecomment-7071603276)
 
@@ -392,7 +392,7 @@ U(t,x)=\frac{1}{\sqrt t}\sum_n w_n e^{-\pi(x-n)^2/t},\qquad
 V(t,x)=\sum_n w_n e^{-\pi t n^2}\cos(2\pi n x).
 $$
 
-两式都满足热方程 $\partial_x^2 u=4\pi\partial_t u$。在原点，尺度倒置给出 $U(t,0)=V(t,0)$。对 $t$ 求各阶导数便得到全部偶数阶空间导数相等，奇数阶空间导数由偶性为零。两式在固定 $t>0$ 时都是 $x$ 的整函数，因任一紧集上各项及所需导数可用稍慢衰减的高斯级数控制。因此处处有 $U=V$。整数频率使 $V$ 的周期为一，所以 $U(t,k)=U(t,0)$ 对每个整数 $k$ 成立。两边乘 $\sqrt t$ 再令 $t\downarrow0$，中心在 $k$ 的高斯和逐项留下 $w_k$，右边留下 $w_0$。反向把单位权代入，泊松求和即给出尺度倒置。[雅可比变换公式](https://dlmf.nist.gov/20.7.E32)
+两式都满足热方程 $\partial_x^2 u=4\pi\partial_t u$。在原点，尺度倒置给出 $U(t,0)=V(t,0)$。对 $t$ 求各阶导数便得到全部偶数阶空间导数相等，奇数阶空间导数由偶性为零。两式在固定 $t>0$ 时都是 $x$ 的整函数，因任一紧集上各项及所需导数可用稍慢衰减的高斯级数控制。因此处处有 $U=V$。整数频率使 $V$ 的周期为一，所以 $U(t,k)=U(t,0)$ 对每个整数 $k$ 成立。两边乘 $\sqrt t$ 再令 $t\downarrow0$，中心在 $k$ 的高斯和逐项留下 $w_k$，右边留下 $w_0$。反向把单位权代入，泊松求和即给出尺度倒置。[雅可比变换公式](https://dlmf.nist.gov/20.7.E32) 这种由函数方程定出全部系数的唯一性，在 $\zeta$ 函数一侧是汉布格尔定理（H. Hamburger, “Über die Riemannsche Funktionalgleichung der $\zeta$-Funktion”, *Math. Z.* **10**, 240–254, 1921，[DOI](https://doi.org/10.1007/BF01211612)，`文献结果`）；这里用热方程直接论证 $\theta$ 一侧的情形。
 
 若只在 $m$ 个尺度测量这项条件，可同时扰动 $m+1$ 对非零模的权重。保持这 $m$ 个等式只给扰动量施加 $m$ 个齐次线性条件，总有非零解，缩小扰动即可保持全部权重为正。互易等式两侧在 $\operatorname{Re}t>0$ 全纯，因此若精确测试尺度在正实轴上有聚点，恒等定理就足以确定全部模权。对所得单位权，对 $\operatorname{Re}s>1$ 逐项积分得
 
@@ -671,7 +671,7 @@ $$
 
 现在额外制备十个同相和源 $z_{ij}=(u_i+u_j)/\sqrt{2+2H_{ij}}$，仍以 $\sqrt2$ 为比较系数。每对贡献 $\|u_i+u_j-\sqrt2\,z_{ij}\|^2=(\sqrt{2+2H_{ij}}-\sqrt2)^2$。十项总和为 $D_\xi=0.031033094894010\ldots$，低于单旋子混合下界 $B=5/[4(1+\sqrt2)^2]$。由上述三十对概率的误差界，$\delta\ge(B-D_\xi)/[20(2+4\sqrt2)]>0.00119783525450$。这个差值下界针对单旋子混合对目标表的拟合。把两种预言用于实验，要求装置能制备并校准十个相干和源，且按半角规则读数。[实际节点的区间计算与复现代码](https://github.com/the-omega-institute/trureturing-books/issues/897#issuecomment-7072394125)
 
-在这类两两实点积比较中，十五也是可以排除固定权重单旋子混合的最少设置数。至多十四个单位向量的任意格拉姆表都可写成秩至多四的单位对角格拉姆表的凸组合。[降秩分解与设置数下界](https://github.com/the-omega-institute/trureturing-books/issues/897#issuecomment-7072463348)
+在这类两两实点积比较中，十五也是可以排除固定权重单旋子混合的最少设置数。至多十四个单位向量的任意格拉姆表都可写成秩至多四的单位对角格拉姆表的凸组合。理由是 $n\times n$ 单位对角实半正定矩阵集合的极点，其秩 $r$ 满足 $r(r+1)/2\le n$，$n\le14$ 时 $r\le4$（R. Grone, S. Pierce & W. Watkins, “Extremal correlation matrices”, *Linear Algebra Appl.* **134**, 63–70, 1990，[DOI](https://doi.org/10.1016/0024-3795(90)90006-X)，`文献结果`）。
 
 **两个量子比特怎样复现全部读数？** 算术节点及其十个和源都在五个向量的实张成空间中。取一组正交归一基，便可对两组十五设置使用同一读出。 取 Pauli 矩阵 $X,Y,Z$ 及单位阵 $I$，在 $\mathbb C^2\otimes\mathbb C^2$ 上令 $\Gamma=(X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y,Z\otimes Z)$。这五个无迹厄米矩阵两两反对易且平方为单位阵。设置 $x$ 对应二值可观测量 $A_x=\sum_i x_i\Gamma_i$，其结果 $a=\pm1$ 的投影为 $\Pi_a^x=(I_4+aA_x)/2$。从 $I_4/4$ 出发，用 Lüders 规则先测 $A_x$ 再测 $A_y$。利用 $\operatorname{Tr}(A_xA_y)=4x\cdot y$，联合概率为 $\operatorname{Tr}(\Pi_b^y\Pi_a^x)/4=(1+ab\,x\cdot y)/4$。相同结果的概率恰为 $\kappa(x,y)$。这给出了使用联合可观测量、顺序读出和张量积的物理实现条件。 独立的四维误差界见 [@thm-ch39-fifteen-setting-gap]。
 
