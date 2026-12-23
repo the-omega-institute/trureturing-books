@@ -18572,6 +18572,79 @@
       "lean": []
     },
     {
+      "id": "closed-4096-transformation-monoid-homoiconicity-sandbox",
+      "code": "OMEGA//CLOSED-4096-STAR",
+      "title": "4096 个变换的闭合幺半群与数据—操作同像性",
+      "title_en": "The closed monoid of 4096 transformations and data–operation homoiconicity",
+      "summary": "在 64 态立方体上交换两个操作，用两次探测还原任一编码。追踪像集从立方体缩到一点，再比较 2730 作为旋子和自环的两种读法。",
+      "summary_en": "Swap two operations on a 64-state cube and recover any code with two probes. Watch the image shrink to a point, then compare 2730 as a rotor and as a self-loop.",
+      "path": "closed-4096-transformation-monoid-homoiconicity-sandbox/",
+      "thumbnail": "closed-4096-transformation-monoid-homoiconicity-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-23",
+      "chapter": 38,
+      "section": "38.58",
+      "chapters": [
+        "ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity"
+      ],
+      "presets": [
+        "h2-star-h1-closed-composition-and-role-swap",
+        "two-probe-0-and-21-zero-ghost-faithfulness",
+        "eval-equals-compose-homoiconic-data-atoms",
+        "four-tier-rank-pyramid-1728-1728-576-64",
+        "rotor-2730-absorber-42-and-groupoid-arrows"
+      ],
+      "preset_titles": {
+        "h2-star-h1-closed-composition-and-role-swap": {
+          "zh": "交换两个操作",
+          "en": "Swap the operations"
+        },
+        "two-probe-0-and-21-zero-ghost-faithfulness": {
+          "zh": "两次探测还原编码",
+          "en": "Recover a code in two probes"
+        },
+        "eval-equals-compose-homoiconic-data-atoms": {
+          "zh": "求值就是复合",
+          "en": "Evaluation is composition"
+        },
+        "four-tier-rank-pyramid-1728-1728-576-64": {
+          "zh": "从立方体到一点",
+          "en": "From cube to point"
+        },
+        "rotor-2730-absorber-42-and-groupoid-arrows": {
+          "zh": "旋子还是自环？",
+          "en": "Rotor or self-loop?"
+        }
+      },
+      "tags": [
+        "变换幺半群",
+        "同像性",
+        "秩",
+        "群胚"
+      ],
+      "tags_en": [
+        "Transformation monoid",
+        "Homoiconicity",
+        "Rank",
+        "Groupoid"
+      ],
+      "theory": [
+        {
+          "label": "§38.58",
+          "label_en": "§38.58",
+          "href": "../zh/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.html#sec-ch38-closed-4096-transformation-monoid-and-data-operation-homoiconicity",
+          "href_en": "../en/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.html#sec-ch38-closed-4096-transformation-monoid-and-data-operation-homoiconicity"
+        },
+        {
+          "label": "A217",
+          "label_en": "A217",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "omnipresent-light-wave-time-indras-net-sandbox",
       "code": "OMEGA//INDRA-LIGHT-64",
       "title": "光、波、时间与因陀罗网",

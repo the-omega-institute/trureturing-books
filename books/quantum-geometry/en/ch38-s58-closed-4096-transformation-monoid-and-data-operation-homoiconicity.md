@@ -58,6 +58,10 @@ $$
 
 Equation `(38.58.3)` proves that $H \mapsto T_H$ embeds $(\{0,\dots,4095\}, \star, 1344)$ injectively into the full transformation monoid on `{0,…,63}`: two `12-bit` words are equal if and only if their state transformations agree everywhere on `{0,…,63}`, and indeed if and only if they agree on the probe pair `(0, 21)` (`NUM`).
 
+::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" preset="two-probe-0-and-21-zero-ghost-faithfulness" height="500"}
+Recovering a code in two probes $(0, 21)$ with zero ghosts (`NUM`): on the $64$-state violet lattice, the cyan "From 0" path locates the amber-marked "Shift b" ($0 \to 42$ at $H = 2730$) and the magenta "From 21" path maps $21 \to 0$, recovering multiplier $a = 42$ by XOR ($4096 / 4096$ zero collisions); compare $H \in \{0, 42, 1344, 2730, 4095\}$.
+:::
+
 ---
 
 ## 38.58.2 Homoiconicity Without an External Interpreter: "Data ≡ Operation" and Evaluation-as-Composition Under `⋆` {#sec-ch38-58-2}
@@ -74,6 +78,10 @@ H \star x &\;=\; (a, b) \star (0, x) \;=\; \bigl(a \odot_4 0,\; (a \odot_4 x) \o
 $$
 
 Contrast this with von Neumann stored-program machines ([§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md), where instructions and data share undifferentiated memory words yet execution routes instruction words through an external fetch-decode-ALU control cycle rather than applying one closed algebraic binary product to arbitrary word pairs) and McCarthy's recursive symbolic list-evaluator model ([§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md), where program forms and data share linked pair lists yet evaluation dispatches through an external recursive evaluator specification): across all $4096 \times 64 = 262{,}144$ pairs, `(38.58.4)` proves that **inside $\mathcal{M}_{4096}$, evaluating operation $H$ on data $x$ and composing two transformations $H$ and $x$ are literally one and the same closed binary operation $\star$** (`NUM` + `MODEL`)!
+
+::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" preset="eval-equals-compose-homoiconic-data-atoms" height="500"}
+Evaluation is composition under one product $\star$ (`NUM` / `MODEL`): at amber "Atom x" ($x = 42$) on the violet lattice, the cyan "H ⋆ x" path evaluates $2730 \star 42 = 21$ while the magenta "x ⋆ H" loop returns the left-zero reverse product $42 \star 2730 = 42$ ($262{,}144 / 262{,}144$ pairs); compare $x \in \{0, 21, 42, 63\}$.
+:::
 
 ### 38.58.2.2 Higher-Order Self-Modification and Positional Role Relativity (Left of `⋆` = Operation, Right of `⋆` = Data) {#sec-ch38-58-2-2}
 
@@ -98,6 +106,10 @@ The table below contrasts stored-program architectures, pointer-based symbolic l
 | **2. Evaluation vs. Composition** | Single-instruction execution (evaluation) and routine sequencing (composition) operate at distinct semantic levels | Dispatches function application via a recursive evaluation procedure; composing operators builds a new composite expression | **Evaluation is composition**: $H \star x = T_H(x)$ holds across all `262,144 / 262,144` pairs (`NUM`; interpreter-free reading `MODEL`) |
 | **3. Higher-Order Fixed-Width Closure** | In-place self-modifying machine code is constrained by opcode validity and pipeline synchronization rather than total word product | Dynamically constructing composite functions in conventional linked-list runtimes typically builds fresh pair-cell nodes | All $4096^2 = 16{,}777{,}216$ products $H_2 \star H_1$ close `100%` within fixed `12-bit` register width `{0,…,4095}` |
 | **4. Extensional Faithfulness** | Equivalence is undecidable for unrestricted programs, and remains syntactically many-to-one even for decidable total `64`-state routines | Infinitely many distinct linked expression trees encode the same `64`-state map (abundant syntactic redundancy) | Two-probe `(0, 21)` guarantees **`4096 / 4096` zero-ghost bijection**: equal behavior on `{0,…,63}` iff equal `12-bit` code |
+
+::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" preset="h2-star-h1-closed-composition-and-role-swap" height="500"}
+Closed composition $H_2 \star H_1$ and left-right role swap (`NUM` / `MODEL`): from amber "Input" ($x = 3$), the cyan "First" arc via $H_1 = 42$ lands on $42$, the magenta "Second" arc via $H_2 = 2730$ lands on $21$, and the neutral "Direct" shortcut via $2730 \star 42 = 21$ hits the exact same endpoint ($64 / 64$); swap to $42 \star 2730 = 42$ or test $2730 \star 2730 = 4053$.
+:::
 
 ### 38.58.2.3 Formal Five-Tuple Definition of the Closed 4096 Homoiconic Transformation Monoid Model {#sec-ch38-58-2-3}
 
@@ -135,6 +147,10 @@ The table below shows how the four rank tiers (whose single-axis idempotents are
 | **Rank `1` (Dual-axis collapse)** | `9 × 64 = 576` (`48` projectors) | `64 → 4` (`16 : 1` axial image) | Axial-image affine stratum (`1`-axis bijection + `2` zero-multiplier axes clamped to $b_i$, `48` idempotents; `MODEL`: dual-axis decoherence waveguide) | Idempotent axial projector `104 = (1, 40)` (clamps $y,z$ to $b_y=b_z=2$, $104^{\star 2} = 104$, $104 \star 1282 = 42$) |
 | **Rank `0` (Full point collapse)** | `1 × 64 = 64` (`64` idempotents) | `64 → 1` (`64 : 1` point reset) | Minimal two-sided ideal / left-zero idempotent constant atoms $\mathcal{I}_0$ (`MODEL`: complete projective state reset) | Throat left-absorber `42 = (0, 42)` ($42 \star H = 42$ across all `4096` elements, $42 \star 42 = 42$) |
 
+::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" preset="four-tier-rank-pyramid-1728-1728-576-64" height="500"}
+Four-tier rank image pyramid $64 \to 16 \to 4 \to 1$ (`NUM` / `MODEL`): four cyan "Image" strata (counts $1728 / 1728 / 576 / 64$) shrink by four per zeroed axis, with magenta highlighting the "Active tier" (shown at Rank-$2$ projector $1282$ with amber on "Image of 0", composing orthogonally with $H_1 = 104$ to $1282 \star 104 = 42$).
+:::
+
 ### 38.58.3.2 Algebraic Anatomy of `2730 = 0xAAA` and `42`: Order-3 Monoid Rotor Versus Groupoid Loop and Rotor-Reset Non-Commutativity {#sec-ch38-58-3-2}
 
 Superimposing the local transition groupoid $\mathcal{G}_{4096}$ and global affine monoid $\mathcal{M}_{4096}$ onto the monograph's recurring wormhole hub **`2730 = 0xAAA`** and constant throat atom **`42`** exposes both the dual roles of the same `12-bit` integer under the two closures and the non-commutativity of a reversible rotor with a constant state reset (`manual derivation` / `NUM`, with measurement-order interpretation in `MODEL`):
@@ -149,6 +165,10 @@ $$
 - **Global Rotor Face Versus Local Self-Loop Face of `2730 = 0xAAA`**: In the global monoid $\mathcal{M}_{4096}$, `2730 = (42, 42)` is an **order-`3` reversible Rank-`3` rotor** (its per-axis map $(2\odot_4 u)\oplus 2$ cycles $0 \mapsto 2 \mapsto 1 \mapsto 0$ and fixes $3 \mapsto 3$, leaving **`63` as unique fixed point** on `{0,…,63}` and partitioning the remaining `63` states into $21$ disjoint `3`-cycles `1 + 3 × 21 = 64` including `0 -> 42 -> 21 -> 0`); in the local groupoid $\mathcal{G}_{4096}$, the exact same integer `2730 = 64 × 42 + 42` is the **idempotent throat self-projector** `(42 ← 42)` ($2730 \circ 2730 = 2730$);
 - **Dual Faces of `4053` and `2709`**: In $\mathcal{M}_{4096}$, $4053 = (63, 21) = 2730^{\star 2}$ is the inverse rotor of `2730` (cycling `0 -> 21 -> 42 -> 0` while fixing `63`), whereas `2709 = (42, 21)` encodes the throat-fixing rotation $\mathcal{R}_{\omega,42} = T_{2709}$ of [§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md) and [§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md) (**uniquely fixing `42`** with $2709 \star 42 = 42$ while cycling `0 -> 21 -> 63 -> 0`); in $\mathcal{G}_{4096}$, `2709 = (42 ← 21)` composes with `4074 = (63 ← 42)` into `4053 = (63 ← 21)`;
 - **Order-Sensitive Non-Commutativity of Bijection and Constant Reset (`2730 ⋆ 42 = 21 ≠ 42 = 42 ⋆ 2730`)**: Under the defined `12-bit` affine monoid composition $\star$ (in contrast to commutative ordinary integer multiplication $2730 \times 42 \equiv 4068 \pmod{4096}$), applying constant reset map `42` (which returns `42` on every input, unlike a Hilbert-space linear projector $\lvert 42\rangle\langle 42\rvert$ that annihilates orthogonal states) first and then applying Rank-`3` rotor `2730` outputs `21`, whereas applying `2730` first and then resetting via `42` outputs `42` (`NUM`, furnishing the `MODEL` order-dependence analogue of evolution and reset collapse).
+
+::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" preset="rotor-2730-absorber-42-and-groupoid-arrows" height="500"}
+Global monoid "Global ⋆" versus local groupoid "Local ∘" (`NUM` / `MODEL`): the left cyan three-cycle traces $2730 \to 4053 \to 1344$ ($0 \to 42 \to 21$ with neutral fixed pole $63 \to 63$, switchable to $42 \star H = 42$), while the right magenta arrows from amber "Source" test $2730 \circ 2730 = 2730$, matched $4074 \circ 2709 = 4053$ ($42 = 42$), and blocked reverse $63 \neq 21$.
+:::
 
 ### 38.58.3.3 Ten-Channel Float-Free Audit Ledger, Four-Tier Epistemic Provenance, and Open Frontiers {#sec-ch38-58-3-3}
 
@@ -189,3 +209,9 @@ Extending the single-cell closed `4096` transformation monoid model $\mathfrak{M
 ---
 
 Across all fifty-eight sections, **Chapter 38 (*The Observer Is the Ontological Universe*)** now seals its architecture upon two interlocking ontological identities -- **Observer $\equiv$ Time Itself** and **Data $\equiv$ Operation**: **unattended regions rest coinductively folded as one, finite attention unfolds $63K + 1$ resolved states whose $s \oplus 42$ steering mask threads stuttering-free proper time, and over the `64`-state cell $\mathbb{F}_4^3$, independently pairing `64` three-axis $\mathbb{F}_4$ multipliers with `64` three-axis XOR translations forms the `64 × 64 = 4096`-element closed transformation monoid $\mathcal{M}_{4096}$ housing those `64` states themselves as its Rank-`0` constant ideal $\mathcal{I}_0$ -- needing neither an external clock nor an external interpreter at the model level, every `12-bit` word standing to the right of $\star$ is passive data, standing to the left of $\star$ is active operation, evaluation is literally composition ($H \star x = T_H(x)$), and reversible evolution (Rank `3`) cohabits one closed algebra with rank-dropping collapse (Ranks `2, 1, 0`)**. Carrying this clock-free, interpreter-free self-referential edifice, we step directly into the monograph's unifying mother-axiom synthesis -- **[Chapter 39, *Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models*](ch39-axiom-omega-grand-unification.md)**, ascending from the origin-free positive-semidefinite ternary comparison closure axiom $\mathrm{AXIOM}\text{-}\Omega$ through rational spherical spectral analysis and the world-operator quantum-gravity complementarity circle to the `12-bit` three-focal-length and *"Let There Be Light"* Indra's-net omnipresence culmination across [§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)--[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)!
+
+<a id="closed-4096-star-full-lab"></a>
+
+::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" height="620"}
+Full interactive laboratory `OMEGA//CLOSED-4096-STAR` (`NUM` / `MODEL` / `OPEN`): explore closed $H_2 \star H_1$ composition and role swapping, two-probe $(0, 21)$ zero-ghost code recovery, evaluation-as-composition $H \star x = T_H(x)$, the $[1728, 1728, 576, 64]$ rank image pyramid, and the dual faces of $2730$ and $42$ under global $\star$ and local $\circ$.
+:::
