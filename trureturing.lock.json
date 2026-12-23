@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f2d05b580b21c53c11774743bdecb37aaaa60d63",
-  "pinned_at": "2026-12-23T05:58:07Z",
+  "commit": "49b80db273600c5489cb65a855de868e655ef5e2",
+  "pinned_at": "2026-12-23T07:52:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32336,11 +32336,24 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/DenseComplexExtension.gaussian_rational_unitary_affine_generates_dense": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/DenseComplexExtension",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.gaussian_rational_unitary_affine_generates_dense",
+      "kind": "theorem",
+      "statement_id": "sha256:15a8ac3e7430b81943ecf8ffdca7674735c19bb299f3c4f3c1f90400fef1e495",
+      "line": 987,
+      "signature": "theorem gaussian_rational_unitary_affine_generates_dense : (∃ U : specialUnitaryGroup Cell ℂ, GaussianRationalEntries U.1 ∧ DenseComplexAffineExtension U) ∧ ¬ DenseComplexAffineExtension 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/DenseRealExtension.rational_rotation_affine_generates_dense": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/DenseRealExtension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_rotation_affine_generates_dense",
       "kind": "theorem",
-      "statement_id": "sha256:04361034bc4fa7e0dd6ddaa0164f87fdcfdb8854a54fda994d1fb25349a3e25a",
+      "statement_id": "sha256:e3b2de58b91bfba291ffbf53f24b32c0f146e7ef9b68d45fb4263573bb4ef5f8",
       "line": 987,
       "signature": "theorem rational_rotation_affine_generates_dense : (∃ R : Matrix.specialOrthogonalGroup Cell ℚ, DenseAffineExtension R) ∧ ¬ DenseAffineExtension 1",
       "axioms": [
