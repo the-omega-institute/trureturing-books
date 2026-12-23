@@ -449,11 +449,13 @@ $$
 X_t=E_tx+M_t,\qquad E_t=e^{(c-b/2)t+\sqrt b\,B_t},\qquad M_t=\sqrt a\int_0^t\frac{E_t}{E_s}\,dW_s .
 $$
 
-给定 $B$ 时，$M_t$ 是协方差为 $a\int_0^t(E_t/E_s)^2ds\,I$ 的高斯向量，其中的积分与 $V_t=\int_0^tE_u^2du$ 同分布。因 $t^{-1}\log E_t\to c-b/2<0$，有 $E_t\to0$、$V_\infty<\infty$，所以从任意起点出发，$X_t$ 依分布收敛到 $\sqrt{aV_\infty}\,G$ 的律 $\nu$，$G$ 是独立的标准高斯向量。$\nu$ 旋转不变，且对该方程的半群 $S_t\varphi(x)=\mathbb E\,\varphi(E_tx+M_t)$ 不变，由上一段它就是第 2 条中的律。投影 $PX$ 满足同形的 $k$ 维方程，$S_t(g\circ P)(x)=\mathbb E\,g(E_tPx+PM_t)$ 只依赖 $Px$。
+给定 $B$ 时，$M_t$ 是协方差为 $a\int_0^t(E_t/E_s)^2ds\,I$ 的高斯向量，其中的积分与 $V_t=\int_0^tE_u^2du$ 同分布。因 $t^{-1}\log E_t\to c-b/2<0$，有 $E_t\to0$、$V_\infty<\infty$，所以从任意起点出发，$X_t$ 依分布收敛到 $\sqrt{aV_\infty}\,G$ 的律 $\nu$，$G$ 是独立的标准高斯向量。$\nu$ 旋转不变，且对该方程的半群 $S_t\varphi(x)=\mathbb E\,\varphi(E_tx+M_t)$ 不变，而 Itô 公式给出 $S_t\varphi-\varphi=\int_0^tS_sL\varphi\,ds$（$\varphi\in C_c^\infty$），对 $\nu$ 积分得 $\int L\varphi\,d\nu=0$，所以由上一段它就是第 2 条中的律。投影 $PX$ 满足同形的 $k$ 维方程，$S_t(g\circ P)(x)=\mathbb E\,g(E_tPx+PM_t)$ 只依赖 $Px$。
 
-**常系数时过程唯一。** 设 $\varphi\in C_c^\infty(\mathbb R^d)$ 的支撑在 $|x|\le K$ 内，$u_t=S_t\varphi$。在期望内求导，$\nabla u_t=\mathbb E[E_t\nabla\varphi(X_t)]$，二阶导数类似。$E_t$ 的各阶矩有限，而在 $\varphi(X_t)\ne0$ 处 $|E_tx|\le K+|M_t|$，所以 $u_t$、$\nabla u_t$、$\nabla^2u_t$、$x\cdot\nabla u_t$ 与 $\sum x_ix_j\partial_i\partial_ju_t$ 对 $x$ 有界，对有限时段内的 $t$ 一致；Itô 公式给出 $\partial_tu_t=Lu_t$。取截断 $\chi_R(x)=\chi(|x|/R)$，$\chi$ 光滑，在 $[0,1]$ 上为一、在 $2$ 以外为零，则 $L(u_t\chi_R)-\chi_RLu_t$ 对 $R$ 一致有界，且在 $|x|<R$ 上为零。
+**常系数时过程唯一。** 设 $\varphi\in C_c^\infty(\mathbb R^d)$ 的支撑在 $|x|\le K$ 内，$u_t=S_t\varphi$。在期望内求导，$\nabla u_t=\mathbb E[E_t\nabla\varphi(X_t)]$，二阶导数类似。$E_t$ 的各阶矩有限，而在 $\varphi(X_t)\ne0$ 处 $|E_tx|\le K+|M_t|$，所以 $u_t$、$\nabla u_t$、$\nabla^2u_t$、$x\cdot\nabla u_t$ 与 $\sum x_ix_j\partial_i\partial_ju_t$ 对 $x$ 有界，对有限时段内的 $t$ 一致；对 $u_t$ 用 Itô 公式，并注意 $S_hu_t=u_{t+h}$，得 $\partial_tu_t=Lu_t$。取截断 $\chi_R(x)=\chi(|x|/R)$，$\chi$ 光滑，在 $[0,1]$ 上为一、在 $2$ 以外为零，则 $L(u_t\chi_R)-\chi_RLu_t$ 对 $R$ 一致有界，且在 $|x|<R$ 上为零。
 
 由此得两个结论。其一，对以 $L$ 为生成元的鞅问题的任一从 $x$ 出发的解，$\mathbb E_x[u_{t-s}(X_s)]$ 对 $s\in[0,t]$ 的导数是 $\mathbb E_x[(\partial_su_{t-s}+Lu_{t-s})(X_s)]=0$，所以 $\mathbb E_x\varphi(X_t)=S_t\varphi(x)$，即 $T_t=S_t$。第 2 条因而推出第 1 条。其二，对任一平稳概率 $\pi$，令 $R\to\infty$ 得 $\int Lu_t\,d\pi=0$，故 $\int S_t\varphi\,d\pi$ 与 $t$ 无关，再令 $t\to\infty$ 得 $\int\varphi\,d\pi=\int\varphi\,d\nu$，平稳律唯一。
+
+以 $\nu$ 为平衡律的这个过程还是可逆的，所以满足 §39.2 的全部条件。概率流为零，故光滑的 $g,h$ 中只要有一个具紧支撑，就有 $\int g\,Lh\,d\nu=-\tfrac12\int\nabla g\cdot\Sigma\nabla h\,d\nu$。取 $\varphi,\psi\in C_c^\infty(\mathbb R^d)$，$0\le s\le t$，记 $u=S_s\varphi$、$w=S_{t-s}\psi$，则 $\int(w\,Lu-u\,Lw)\chi_R\,d\nu=-\tfrac12\int(w\,\Sigma\nabla u-u\,\Sigma\nabla w)\cdot\nabla\chi_R\,d\nu$。由上面的有界性，右端不超过 $\nu(|x|>R)$ 的常数倍，随 $R\to\infty$ 趋于零。于是 $\int S_s\varphi\,S_{t-s}\psi\,d\nu$ 不依赖 $s$，比较 $s=0$ 与 $s=t$ 得 $\int\varphi\,S_t\psi\,d\nu=\int\psi\,S_t\varphi\,d\nu$。
 
 最后处理 $\pi$ 只有几乎处处为正的密度、未假设旋转不变的情形。常系数已由上文得到，$L$ 与旋转对易，$\pi$ 对正交群的平均仍平稳且旋转不变，由此得 $2c<b$，再由平稳律唯一得 $\pi=\nu$。证毕。
 

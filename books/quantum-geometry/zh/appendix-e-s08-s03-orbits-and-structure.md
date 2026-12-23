@@ -414,7 +414,7 @@ $D$ 中的自伴算子 $S$ 使 $\langle Sv, v\rangle$ 在单位球面上为常�
 
 反过来，设 $K$ 是 $D^2$ 上全体单位标量的右乘，$h = \bar{x}_1 y_1 + \bar{x}_2 y_2$。则 $\langle xq, y\rangle = \operatorname{Re}(\bar{q}h)$，$s_K(x, y) = \lvert h\rvert$。方程 $h = 0$ 的解 $y$ 构成一条右 $D$-直线，其单位向量恰是一条轨道。映射 $H(x) = (2x_1\bar{x}_2, \lvert x_1\rvert^2 - \lvert x_2\rvert^2)$ 把单位球面映满 $D \oplus \mathbb{R}$ 的单位球面，纤维是 $K$-轨道，且 $\langle H(x), H(y)\rangle = 2\lvert h\rvert^2 - 1$，所以以 $\arccos s_K$ 为距离时类空间是半径 $\frac{1}{2}$ 的球面，正交的类是对径点。
 
-$V = \mathbb{R}^4$ 时 $D = \mathbb{C}$，$K = \{\cos\chi + J\sin\chi\}$，$J^2 = -1$，$J^{\mathsf T} = -J$。以 $L_a$、$R_b$ 记左乘与右乘，反对称矩阵唯一地写成 $J = L_a + R_b$，$a, b$ 为纯虚四元数，$J^2 = -\lvert a\rvert^2 - \lvert b\rvert^2 + 2L_aR_b$。$L_aR_b$ 的迹为零，所以 $a = 0$ 或 $b = 0$，$K$ 是右迁移或左迁移中的一个圆周。左迁移中的圆周不被全体左迁移正规化，右迁移与左迁移对易，所以 [L] 只留下右迁移中的圆周。
+$V = \mathbb{R}^4$ 时 $D = \mathbb{C}$，$K = \{\cos\chi + J\sin\chi\}$，$J^2 = -1$，$J^{\mathsf T} = -J$。以 $L_a$、$R_b$ 记左乘与右乘，反对称矩阵唯一地写成 $J = L_a + R_b$，$a, b$ 为纯虚四元数，$J^2 = -\lvert a\rvert^2 - \lvert b\rvert^2 + 2L_aR_b$。$L_aR_b$ 的迹为零，所以 $a = 0$ 或 $b = 0$，$K$ 是右迁移或左迁移中的一个圆周。左迁移中的圆周不被全体左迁移正规化，右迁移与左迁移对易，所以 [@rem-ch39-axiom-omega-readings-classification] 的条件 [L]（$K$ 在左迁移下正规）只留下右迁移中的圆周。
 
 **有限门下的平衡对易代数。** 在 $A\otimes B=\mathbb C^2\otimes\mathbb C^4$ 上取逐因子幺正门对，两边按同一顺序复合。设联合射影像 $K\leq\mathrm{PU}(2)\times\mathrm{PU}(4)$ 有限，$p:K\to G$ 为二能级因子的投影。用 $K$ 在 $\mathrm{SU}(2)\times\mathrm{SU}(4)$ 中的有限原像 $\widehat K$ 计算张量表示。标量相位对共轭作用无影响。若全复对易代数为 $\mathbb C\oplus M_2(\mathbb C)$，且两个极小中心投影的支撑秩均为 4，就称它为平衡的。此时归一化迹为 $\tau(z,M)=z/2+\operatorname{Tr}(M)/4$。
 
