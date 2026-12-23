@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "bedb287072925232dbcd1f8f458e3d81b75d115a",
-  "pinned_at": "2026-12-23T18:31:42Z",
+  "commit": "ed7705139e2027b78d8804afbffca46c0d5c41bc",
+  "pinned_at": "2026-12-23T19:09:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -728,6 +728,14 @@
       "statement_id": "sha256:ea8a899189d2e4774d88659058663a63e0461381a8c19bd2f2748bb8383724f6",
       "line": 24,
       "signature": "theorem lower_support_carry_barrier (P : List ℕ) (m j : ℕ) (hP : P.IsZeckendorfRep) (hm : 4 ≤ m) (hmin : ∀ k ∈ P, m ≤ k) (hj : m - 1 ≤ j) : ∀ k ∈ wdigits ((P.map Nat.fib).sum + Nat.fib j), m - 2 ≤ k"
+    },
+    "D5/S1/Dynamics/PeriodicOrbits/OrbitCounting.multiplicity_eq_orbit_card": {
+      "module": "D5/S1/Dynamics/PeriodicOrbits/OrbitCounting",
+      "name": "D5.S1.Dynamics.PeriodicOrbits.OrbitCounting.multiplicity_eq_orbit_card",
+      "kind": "theorem",
+      "statement_id": "sha256:ce16b213cb0ab31b14738e2293eecac0b364fb7103a35dfc1d73dd14ea2261cf",
+      "line": 93,
+      "signature": "theorem multiplicity_eq_orbit_card (f : X → X) [Fintype X] {n : ℕ} (hn : 0 < n) : cycleLengthMultiplicity f n = Fintype.card (Orbits f n)"
     },
     "D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.goldenReciprocalMap": {
       "module": "D5/S1/FixedPoints/Algebraic/GoldenFixedPoint",
@@ -4028,7 +4036,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/CancellationRay",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FirstVariation.CancellationRay.moving_cap_fixed_reference_cancellation_ray",
       "kind": "theorem",
-      "statement_id": "sha256:a02d0e4b08258bfbb948421d216c6598e6103e86dbed7f008354b631c153dd51",
+      "statement_id": "sha256:759a946e55b1b9e498878cfab54bf3c1f80f06c2e0979ce874859d72fa695203",
       "line": 255,
       "signature": "theorem moving_cap_fixed_reference_cancellation_ray : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -11227,6 +11235,19 @@
       "statement_id": "sha256:bfb6b5ad832695802535b16ce74b71df3e673730510aec1468f1521dc04ff54c",
       "line": 568,
       "signature": "theorem reflected_fill_iff (hw : 0 < w) (a left right : Fin d → ℕ) (hroom : ∀ k, a k ≤ left k ∧ a k ≤ right k) (n : ℕ) : FullAfter left right w (reflected a) n ↔ w * (∑ k : Fin d, a k) - (Finset.univ.filter (fun k => a k ≠ 0)).card * (w/2) ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FamilyFillParity.family_exact_tick": {
+      "module": "D5/S3/Combinatorics/Polycubes/FamilyFillParity",
+      "name": "D5.S3.Combinatorics.Polycubes.FamilyFillParity.family_exact_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:d953e106cc0a5fe07554ba46174b285d2203f832e72669abf23d4050d253f763",
+      "line": 543,
+      "signature": "theorem family_exact_tick {m w : ℕ} (hm : 3 ≤ m) (hw : 0 < w) : (∃ S : Set (Offset (m+1)), (∀ s ∈ S, coarseBox (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) s) ∧ Closest S (2*m+1) ∧ FullAfter (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) w S (tickFormula m w)) ∧ ∀ n, (∃ S : Set (Offset (m+1)), (∀ s ∈ S, coarseBox (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) s) ∧ Closest S (2*m+1) ∧ FullAfter (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) w S n) → tickFormula m w ≤ n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
