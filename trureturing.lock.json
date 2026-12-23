@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "65e7362208cf4552ec0114904d7c2e51c90e9412",
-  "pinned_at": "2026-12-22T21:19:10Z",
+  "commit": "16392fc23ffec24c4ab96598edff4ab86539450b",
+  "pinned_at": "2026-12-23T00:08:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -268,6 +268,31 @@
       "statement_id": "sha256:447ee8623b3eaa1471e1c5dbf08c12d984eaf6a6c3d47362598e93c6678e31ce",
       "line": 155,
       "signature": "theorem block_partition : let size",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.dephase_projection": {
+      "module": "D5/S0/Conventions/PairedRadixAddresses",
+      "name": "PairedRadixAddresses.dephase_projection",
+      "kind": "theorem",
+      "statement_id": "sha256:447ee8623b3eaa1471e1c5dbf08c12d984eaf6a6c3d47362598e93c6678e31ce",
+      "line": 213,
+      "signature": "theorem dephase_projection {A : Type} [Zero A] : let project",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.dephase_support": {
+      "module": "D5/S0/Conventions/PairedRadixAddresses",
+      "name": "PairedRadixAddresses.dephase_support",
+      "kind": "theorem",
+      "statement_id": "sha256:447ee8623b3eaa1471e1c5dbf08c12d984eaf6a6c3d47362598e93c6678e31ce",
+      "line": 190,
+      "signature": "theorem dephase_support : let coefficient",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21588,6 +21613,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/DyadicHolderCurvaturePulseProfile.dyadic_holder_curvature_pulse_profile": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/DyadicHolderCurvaturePulseProfile",
+      "name": "CostTransport.CutoffEnvelope.DyadicHolderPulse.dyadic_holder_curvature_pulse_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:825d98d83a73b622a4764f6ea8ff2a30bbf15a6efa64e82525c908d3e990a834",
+      "line": 623,
+      "signature": "theorem dyadic_holder_curvature_pulse_profile {l u α : ℝ} (hl0 : 0 ≤ l) (hl : l ≤ 1 / 4) (hu : 1 / 4 ≤ u) (hα : 0 < α) (hα1 : α < 1) : ∃ g k : ℝ → ℝ, Continuous g ∧ g 0 = 0 ∧ (∀ t > 0, 0 < g t) ∧ (∀ t, g t = 4 * t * k t) ∧ (∀ t, k t ∈ Icc l u) ∧ (∀ t > 0, |(∫ x in 0..t, g x) - t ^ 2 / 2| ≤ ((2 * u) * (4 / 3) * (8 / 7 : ℝ) ^ 2 * (8 / 7 : ℝ) ^ (α⁻¹ - 1)) * t ^ (1 + α⁻¹)) ∧ (∀ x ∈ Icc (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1, |g x - g y| ≤ (1 + 32 * u * (8 : ℝ) ^ α) * |x - y| ^ α) ∧ {z | MapClusterPt z (𝓝[>] (0 : ℝ)) k} = Icc l u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary.quadratic_cutoff_boundary": {
       "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffBoundary",
       "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_boundary",
@@ -21631,7 +21669,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffCurvatureCluster",
       "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_curvature_cluster_classification",
       "kind": "theorem",
-      "statement_id": "sha256:cd6e56e1880f4f82c619f09ccbc00e0f2f97d6cb1e564450402dd666ff19251a",
+      "statement_id": "sha256:fb83aba8008f862c7f90a4347275bcd1fcd5772a7bb1342708852b77f9260a12",
       "line": 569,
       "signature": "theorem quadratic_cutoff_curvature_cluster_classification : let budget",
       "axioms": [
@@ -21647,6 +21685,32 @@
       "statement_id": "sha256:d4a3bb8702fdd21e1d6ed8d1ff290f239e4f9ad04758e80f15aa4ef0eed7fde0",
       "line": 363,
       "signature": "theorem quadratic_cutoff_boundary_curvature_power {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) (hn : ∀ x ∈ Icc (-1 : ℝ) 1, 0 ≤ f x) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r B pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hB : (C : Measure ℝ).real (Ioc r 1) = B) (hcL : 0 < cL) (hcR : 0 < cR) (leftRate : Tendsto (fun t : ℝ => f (-1 + t) / t ^ (pL - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cL)) (rightRate : Tendsto (fun t : ℝ => f (r + t) / t ^ (pR - 1)) (𝓝[>] (0 : ℝ)) (𝓝 cR)) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderCurvature.quadratic_cutoff_holder_cluster_realization": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderCurvature",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_holder_cluster_realization",
+      "kind": "theorem",
+      "statement_id": "sha256:1eaf0a311b3969d6935677aad977653c2cabf779734a8f3515968c04e0405358",
+      "line": 50,
+      "signature": "theorem quadratic_cutoff_holder_cluster_realization {α : ℝ} (hα : 0 < α) (hα1 : α < 1) : let budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderPrimitiveRate.quadratic_cutoff_curvature_of_holder_primitive_remainder": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderPrimitiveRate",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_curvature_of_holder_primitive_remainder",
+      "kind": "theorem",
+      "statement_id": "sha256:85553483b42f539e3ccf8d3673771ccfbefb869269d3578c61db3673b664e421",
+      "line": 156,
+      "signature": "theorem quadratic_cutoff_curvature_of_holder_primitive_remainder {f : ℝ → ℝ} (hclip : ContinuousOn (fun x => max (f x) 0) (Icc (-1 : ℝ) 1)) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {δ α ML MR cL cR : ℝ} (hδ : 0 < δ) (hα : 0 < α) (hα1 : α ≤ 1) (hcL : 0 < cL) (hcR : 0 < cR) (hL : ∀ x ∈ Icc 0 (min δ 1), ∀ y ∈ Icc 0 (min δ 1), |f (-1 + x) - f (-1 + y)| ≤ ML * |x - y| ^ α) (hR : ∀ x ∈ Icc 0 (min δ 1), ∀ y ∈ Icc 0 (min δ 1), |f x - f y| ≤ MR * |x - y| ^ α) (hPL : (fun t : ℝ => (∫ x in (-1 : ℝ)..(-1 + t), f x) - cL *",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
