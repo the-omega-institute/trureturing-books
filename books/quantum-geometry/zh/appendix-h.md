@@ -393,7 +393,7 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 
 ---
 
-## H.10 黄金读数分开两数的级数 {#sec-appendix-h-golden-readout-levels}
+## H.10 黄金读数在第几级分开两数 {#sec-appendix-h-golden-readout-levels}
 
 第 $l$ 级读数 $\lfloor\varphi^l x\rfloor$ 只看得见 $x$ 落在哪一格 $[m/\varphi^l,(m+1)/\varphi^l)$。只有有限级读数的观察者，读到第几级才保证能把两数分开？本节证明[§38.2](ch39-s02-relations-as-entities.md)中黄金读数图之后的几句话（`手工推导`）。其中 $\varphi=(1+\sqrt5)/2$，$L_n$ 是卢卡斯数：$L_0=2$，$L_1=1$，$L_{n+1}=L_n+L_{n-1}$。要证的是：
 
