@@ -4,11 +4,11 @@
   "subject": "https://github.com/the-omega-institute/trureturing",
   "publication_basis": "pinned",
   "released": "2026-12-23",
-  "duration": "2:51",
-  "resolution": "1280x720@30",
+  "duration": "2:59",
+  "resolution": "1920x1080@30",
   "style": "trureturing cyberpunk · split register, traced orbits and merging point lattices",
-  "summary": "Split the twelve bits of 2730 into two halves. Both read 42. As an arrow the word loops at 42. As an affine map it sends 42 to 21. Two probes recover the word, a reset turns composition into evaluation, and four point clouds show which of the 4096 maps can be undone.",
-  "summary_zh": "把 2730 的十二个二进制位从中间分开，两半都是 42。读作箭头，它让 42 回到原地。读作逐轴仿射变换，它把 42 送到 21。用两个输入还原这个字，交换它和常值映射的次序，再从四组点阵看清 4096 个变换中哪些可逆。",
+  "summary": "Two buttons, one display. One writes 42, the other moves one step around a loop. Predict what changes when you swap them, then look inside the twelve bits that encode each rule.",
+  "summary_zh": "一个显示屏，两个按钮。粉色键写入 42，蓝色键沿着圈走一步。先猜交换次序会显示什么，再拆开每个按钮背后的十二位，看看数据如何成为操作。",
   "narration": {
     "language": "en",
     "engine": "Kokoro-82M v1.0 (onnx)",
@@ -21,6 +21,7 @@
   "lean": [],
   "outputs": {
     "narrated_720p": "quantum-geometry_one-word-two-roles_720p_narrated.mp4",
-    "cover": "quantum-geometry_one-word-two-roles_cover.jpg"
+    "cover": "quantum-geometry_one-word-two-roles_cover.jpg",
+    "narrated": "quantum-geometry_one-word-two-roles_1080p_narrated.mp4"
   }
 }

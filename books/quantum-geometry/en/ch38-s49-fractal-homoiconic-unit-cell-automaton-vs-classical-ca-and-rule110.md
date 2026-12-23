@@ -81,6 +81,49 @@ For a lower bound, put one hole in each contributing block, choosing $(2w-1,0,0)
 
 At $w=4$ the minimum radius is nine on all $2^{512}$ binary states of this bounded cube. The [attaining rule](lean:D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule) is monotone, fixes the two uniform states, and commutes with signed axis permutations at every admissible radius. The four dilation steps in Eq. (38.49.2) use the uniformly inflated input family. The locality theorem concerns a single bounded eight-block cube without walls.
 
+The dilation model also preserves occupied voxels at each step. In the arbitrary-state commuting problem this imposes the additional condition of extensivity, $x(p)\le T(x)(p)$ for every input $x$ and voxel $p$.
+
+::: {.theorem #thm-ch38-extensive-octant-voxel-radius lean="D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality.extensive_radius_iff" title="Sharp locality under extensivity"}
+With the same positive-width bounded eight-block cube, full-block readout and closed face-neighbor OR, the minimum Manhattan sensing radius of an extensive fine rule satisfying the exact commuting relation on every input is
+
+$$
+r_{\mathrm{ext}}(w)=4w-3 .
+$$
+
+:::
+
+::: {.proof}
+Give each block exactly one hole, with $p=(0,0,0)$ in the lower target block and $q=(2w-1,w-1,w-1)$ in its positive first-axis neighbor. The target output must be nonfull. Extensivity makes $p$ the only possible hole of that output. Filling $q$ in the input makes its block full, which forces the target output to be full. These inputs differ only at $q$ while their fine outputs differ at $p$, so the radius at $p$ must reach $q$. Their Manhattan distance is $4w-3$.
+
+Conversely every voxel in a target block sees all voxels in its own and face-adjacent blocks at that radius, since at most one coordinate distance can exceed $w-1$ and that coordinate is at most $2w-1$. The [attaining extensive rule](lean:D5/S3/ConceptDynamics/Sufficiency/ExtensiveOctantLocality.canonical_extensive) takes the OR of the input voxel and the preceding canonical visible-block test. A full contributing input block fills the target, and a negative coarse output leaves its original holes in place. This rule is also monotone, fixes both uniform states, and is equivariant under signed axis permutations. It is pointwise least among all extensive exact realizing rules. Extensivity forces each previously lit bit and exactness forces every bit in a coarse-positive target block. The full proof is checked by the Lean kernel.
+:::
+
+For width four, imposing extensivity raises the all-state optimum from nine to thirteen. These are sensing distances for a single deterministic finite-cube update. Equation (38.49.2) still applies to its stated uniform-inflation domain and its prescribed four nearest-neighbor dilation steps; it does not give an arbitrary-state extensive realization at radius four.
+
+The radius criterion is one instance of an exact observation-set condition. Let $b:X\to I$ assign fine sites to blocks, with $B_i=b^{-1}(i)$, and let $J(i,j)$ mean that full occupancy of source block $j$ contributes to the coarse output at target $i$. Let $N(p)\subseteq X$ be the input sites observed at output $p$. As usual, an empty block is full by vacuity. This convention matters if some block indices have no fine sites.
+
+::: {.theorem #thm-ch38-extensive-observation-support lean="D5/S3/ConceptDynamics/Sufficiency/ExtensiveObservation.realizes_iff" title="Exact observations for extensive block descent"}
+For arbitrary site and block sets, block map $b$, participating-block relation $J$ and observation sets $N$, an extensive deterministic local fine rule realizes the full-occupancy coarse OR on every input if and only if each target $i$ satisfies one of the following conditions.
+
+- At least one participating block is empty.
+- The target participates in its own update, and every $p\in B_i$ observes itself and every site of each other participating block, so that
+
+$$
+\{p\}\cup\bigcup_{\substack{j\ne i\\ J(i,j)}}B_j\subseteq N(p).
+$$
+
+:::
+
+::: {.proof}
+An empty participating block makes the coarse output identically one. In its absence, lighting just the whole target block and applying extensivity forces that block to participate in the OR. To force observation of a site $q$ in another participating block, put the sole target hole at $p$ and the sole hole of that source block at $q$. Leave all remaining blocks unlit. The negative output must keep $p$ unlit. Filling $q$ alone makes the target output full. Thus $q$ is indispensable in the view of $p$; filling the unique target hole itself proves self-observation.
+
+Conversely, the rule lights $p$ when the target has an empty participating block, when $p$ is initially lit, or when another participating block is full. The observation condition makes this rule local, and its full-block readout realizes the coarse OR. The full proof is checked by the Lean kernel.
+:::
+
+The [canonical rule and dominance criterion](lean:D5/S3/ConceptDynamics/Sufficiency/ExtensiveObservation.canonical_rule) also show that a fine rule lies pointwise above this canonical rule exactly when it is extensive and makes every coarse-positive target full. When every participating block is nonempty and the target participates, a target voxel needs to observe itself and every voxel of each other participating block. The remaining input voxels in its own block need not be observed. This theorem concerns exact set-valued observation support, including infinite observation sets. A finite implementation or time bound for computing an infinite full-occupancy predicate requires additional conditions.
+
+The [separate locality and commutation criteria](lean:D5/S3/ConceptDynamics/Sufficiency/ExtensiveObservationUniqueness.canonical_conditions) apply even when just one property holds. Locality is exactly the stated observation requirement at targets with no empty participant. Exact commutation is exactly the condition that each target has an empty participant or participates in its own update. Every monotone, extensive, exactly commuting fine rule equals that canonical rule. Thus the criterion also characterizes [unique existence of a monotone local realizer](lean:D5/S3/ConceptDynamics/Sufficiency/ExtensiveObservationUniqueness.unique_realizer).
+
 ---
 
 ## 38.49.2 Fourteen General Frozen Anchors and `bit 3` Klein Homoiconic Endogenous Rule Rewriting Across a Firewall (Breakthrough 2) {#sec-ch38-49-2}

@@ -5,7 +5,7 @@
 把十二位字 $101010\,101010$ 从中间分开，两半都读作 $42$。若前半记终点、后半记起点，这支箭头从 $42$ 出发，绕回 $42$。换一种读法，让前半指定乘子、后半指定平移，同一串位却把 $42$ 送到了哪里？
 
 ::: {.film src="one-word-two-roles"}
-先跟着亮点走一圈，再把 $2730$ 和 $42$ 对调。哪一步决定了最后停在 $21$ 还是 $42$？
+粉色键把屏幕上的数改写为 $42$，蓝色键让它沿 $0\to42\to21\to0$ 走一步。从 $21$ 开始，两个键各按一次。先按哪个键，最后会显示 $42$？
 :::
 
 在[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)、[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)与[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)中，我们已经把 `6-bit` 双帧原胞 $\{0,\dots,63\}$（$2^6 = 64$）与双层嵌套 `12-bit` 开关盒 $\{0,\dots,4095\}$（$64 \times 64 = 4096$）还原为纯二值几何齿轮、二阶可逆蛙跳电路以及“观察者 $\equiv$ 时间本身”的中央凹按需变焦，并在[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)中展示了无指针寄存器上的同像语法树。站在整章收官的最高处，读者自然会提出一道直指计算与物理底座的终极追问：**一个 `64` 元集合到自身的任意无结构映射明明有 $64^{64} = 2^{384}$ 种（需 `384 bits` 才能穷举真值表），究竟凭什么几何与代数约束，原胞宇宙恰好从这浩瀚函数海中筛出 `64 × 64 = 4096` 种状态变换，令它们在单枚 `12-bit` 字内自身对复合严格闭合，并且在无需任何外部解释器的前提下同时充当被动数据与主动操作？**
