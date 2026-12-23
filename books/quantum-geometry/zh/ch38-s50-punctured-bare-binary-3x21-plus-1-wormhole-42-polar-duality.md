@@ -187,6 +187,30 @@
    | **连续几何精确类比** | 仿射笛卡尔坐标 $\mathbb{R}^3 = \mathbb{R}_x \times \mathbb{R}_y \times \mathbb{R}_z$ | **穿孔极坐标／霍普夫射影丛 $\{0\} \sqcup (\mathbb{F}_4^\times \times \mathbb{PG}(2,\mathbb{F}_4))$（`1` 原点 $+$ `3` 相位径向阶 $\times$ `21` 射影角方向）** |
    | **跨尺度递归延伸** | 均匀张量幂 $((2\times 2)^3)^K$ 全域同步膨胀 | **唯经原点虫洞 `42` 逐层向内伸缩（$K=10$ 贯通脊 `0x0AAAAAAAAAAAAAAA`，中央凹 $63K + 1$ 位）** |
 
+以上图卡以 `42` 为极点。再取焦点 $a \neq b$，记 $\Delta := a \oplus b$，数乘逐轴进行。这里约定（`MODEL`）：焦点 $s$ 的图卡是先施[§38.57.1](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md#sec-ch38-57-1)的 $T_s(w) = w \oplus (s \oplus 42)$，再用 `42` 的图卡读数，故 $w$ 的偏离为 $w \oplus s$；相位旋转取 $\mathcal{R}_\omega^{(s)}(w) := T_s\bigl(\mathcal{R}_\omega(T_s(w))\bigr) = \omega w \oplus \omega^2 s$。于是对每个 $w$ 有（`手工推导`；以下计数另对全部 $63$ 个 $\Delta$ 穷举核对，`NUM`）
+
+$$
+\mathcal{R}_\omega^{(b)}(w) \;=\; \mathcal{R}_\omega^{(a)}(w) \oplus \omega^2\Delta, \qquad \mathcal{R}_\omega^{(a)}\bigl(\mathcal{R}_\omega^{(b)}(w)\bigr) \;=\; \mathcal{R}_\omega^{(b)}\bigl(\mathcal{R}_\omega^{(a)}(w)\bigr) \oplus \omega\Delta.
+$$
+
+两个旋转在任何状态上都不交换；它们生成的 $12$ 元群在直线 $\{a,\, b,\, a \oplus \omega\Delta,\, a \oplus \omega^2\Delta\}$ 上忠实地给出全部偶置换，故同构于 $A_4$。这条直线是一条轨道，其余 $60$ 态分成五条 $12$ 态轨道。图卡过渡则只是平移 $\delta \mapsto \delta \oplus \Delta$，这类平移彼此交换。直线上除焦点外的两态射影点不变；其余 $60$ 态的射影点都改变，且 $a$ 图卡中同一束光纤的三态进入 $b$ 图卡的三束不同光纤。
+
+再比较载体（b）的 $\mathsf{toSpatialChannels}$ 信道（不是式（38.50.2）的位掩码）。数字 $1, 2, 3$ 即 $\omega^0, \omega^1, \omega^2$，故权 3 的余数由乘积 $\delta_0\delta_1\delta_2$ 决定。下标按模 $3$ 计，令
+
+$$
+U_i \;:=\; \bigl\{\delta \colon \delta_i \in \{0,1\},\;\; \delta_{i+2} = \omega^i\,\delta_{i+1}^2\bigr\}, \qquad i \in \{0,1,2\}.
+$$
+
+平方在 $\mathbb{F}_4$ 上保持加法，故 $U_i$ 是 $8$ 元子群。逐权检查可知，$U_i$、$\omega U_i$、$\omega^2 U_i$ 两两只交于 $0$，非零元都在信道 $i$；九个子群因 $9 \times 7 = 63$ 恰好铺满非零偏离。设其中含 $\Delta$ 的是 $U^*$。若 $\delta$ 与 $\delta \oplus \Delta$ 同在一个子群，它必为 $U^*$，除焦点外有 $6$ 态；若依次在不同的 $U, U'$ 中，则由 $\Delta$ 在 $U, U'$ 中的唯一分解，两者都不是 $U^*$ 时恰有一态，否则没有。同信道而不含 $U^*$ 的有序对 $(U, U')$，在 $\Delta$ 所属信道有 $2$ 个，另两条信道各有 $6$ 个，故 $62$ 个非焦点态中同信道者恒为
+
+$$
+6 + 2 + 6 + 6 \;=\; 20
+$$
+
+个，与 $\Delta$ 无关。信道与槽位都相同的状态不存在，因为二者合起来决定偏离。
+
+最后是一条集合事实。设上述 $60$ 态分成不交的 $S_a$ 与 $S_b$，前者由完整的 $a$ 图卡光纤组成，后者由完整的 $b$ 图卡光纤组成。两者互为补集，故都在两个旋转下不变，只能各取整条轨道：共 $2^5 = 32$ 种分法，没有 $30 + 30$。直线上另两态所在的光纤在两张图卡中都含对方的焦点，因此无法以完整光纤归入任一方而不带入该焦点。这只约束按完整光纤分配的规则，不是冲突消解协议。以上推导未形式化，不计入 Lean 验证。
+
 ---
 
 ## 38.50.4 单孔虫洞射影极对偶模型 $\mathfrak{W}_{42}$、十通道零浮点核验总账、开放课题与第三十八章倒数第二节收束 {#sec-ch38-50-4}
@@ -225,16 +249,16 @@ $$
 
 1. **`56 + 8` 宽孔径与 `63 + 1` 单孔虫洞的动态孔径缩放仲裁**：在同一流水线周期内根据局部粗糙度综合征 $\Sigma_{\mathrm{rough}}$ 动态将 $\mathrm{CollarChair7}$ 在“跨层下潜窗口”与“本层第三正交信道束”之间切换的无毛刺硬件门控电路与形式验证尚待建立；
 2. **$\mathbb{PG}(2, \mathbb{F}_4)$ 二十一射影光纤交叉开关的物理布线拥塞与单点容错**：所有跨尺度流量汇聚于唯一针孔 `bit 42` 时，如何在三维硅片互连层上利用 `21` 束三相异或中性光纤做冗余散列以避免针孔热瓶颈与单比特翻转失效，尚待实测标定；
-3. **共享 `ChairTile64` 织物上多观察者异位虫洞（`42` 与 `42 ⊕ Δ`）的极坐标过渡图册**：当同一局部场内存在两个以上相对偏离 $\Delta \neq 0$ 的并发观察者焦点时，两个穿孔射影极坐标系之间的非交换联络过渡与冲突消解协议仍属开放前沿。
+3. **共享 `ChairTile64` 织物上多观察者异位虫洞（`42` 与 `42 ⊕ Δ`）的位棋盘过渡与冲突消解**：状态空间上两个穿孔射影极坐标图卡之间的过渡已在[§38.50.3](#sec-ch38-50-3)末尾给出。当同一局部场内存在两个以上相对偏离 $\Delta \neq 0$ 的并发观察者焦点时，针孔移位后九座 `Chair7` 与式（38.50.2）三条位掩码应如何重新剖分并相互过渡，以及请求与冲突如何定义、何种冲突消解协议与之相应，仍属开放前沿。
 :::
 
 ::: {.remark #rem-ch38-wormhole42-epistemic-boundary title="卡特兰—米哈伊列斯库背景定理、有限射影空间 PG(k, 𝔽_{p^n})、舒伯特—埃雷斯曼胞腔分解与椅形代换铺砌文献归属及四层认识论封账"}
-本节严格履行全书四层认识论边界契约（对应原始命题总账 **[A205](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-214`］；外部数论、有限射影几何、胞腔分解与代换铺砌文献归属第 3 款，动态孔径硬件门控、二十一光纤容错互连与多观察者极图册过渡保持第 4 款及 [@prob-ch38-wormhole42-adaptive-aperture-and-routing] 的 `OPEN` 状态）：
+本节严格履行全书四层认识论边界契约（对应原始命题总账 **[A205](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-214`］；外部数论、有限射影几何、胞腔分解与代换铺砌文献归属第 3 款，动态孔径硬件门控、二十一光纤容错互连与多观察者冲突消解及位棋盘过渡保持第 4 款及 [@prob-ch38-wormhole42-adaptive-aperture-and-routing] 的 `OPEN` 状态）：
 
 1. **机器验证结构基线参照（本版锁文件解析出的提交）**：并列引作全书结构基线参照的 [@thm-ch38-wormhole42-axiom-free-anchors] 之 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-wormhole42-general-anchors] 之 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学定理；
 2. **零浮点精确位掩码、$\mathbb{PG}(2,\mathbb{F}_4)$ 二十一光纤、十层贯通脊与显式穿孔双射账本（`手工推导` / `NUM`）**：`CollarChair7 = 0xCC00C80000000000` 归还 `Chair44` 构成的 `9 × 7 = 63` 双口鲁班锁孔及三条 `21-bit` 正交位掩码、`42` 原点下 `3 + 9 + 9 = 21` 显式空间双射 $\mathsf{toSpatialChannels} / \mathsf{fromSpatialChannels}$（权 1/2 壳层 $S_3$ 轴等变，权 3 体态为对称破缺模 `3` 陪集索引）、$\mathcal{R}_\omega$ 唯一不动点 `42` 与 `21` 束异或和恒为 `42` 的三相射影光纤及借 $\mathbb{B}^2$ 上辅助 $\mathbb{F}_4^\times$ 乘法实现的双射 $\mathsf{toProjectiveBundle} / \mathsf{fromProjectiveBundle}$、初等奇因子恒等式 $2^3 + 1 = 3^2$ 与二阶平方和因子 $(2^3)^2 + 1 = 65$、以及唯经 `42` 下潜的多级伸缩 `4096 = 3 × 1365 + 1`（双层贯通核 `2730 = 0xAAA`，其与 $B_{12}$ 冯·施陶特—克劳森分母的重合明确标定为纯算术数值巧合）与 `u64` 十层贯通虫洞脊 `0x0AAAAAAAAAAAAAAA`（[@ex-ch38-wormhole42-polar-ten-channel-audit]）均由精确有限整数与位算术直接核实；
 3. **外部数论、有限射影几何、胞腔分解与代换铺砌文献归属（文献结果，未在本书形式化）**：仅作为不参与初等有限算术恒等式 $2^3 + 1 = 3^2$ 推导的经典唯一性背景，连续幂差方程 $x^a - y^b = 1$（$x,y>0,\; a,b>1$）仅具唯一正整数解 $3^2 - 2^3 = 1$ 的猜想由 E. C. Catalan（"Note extraite d'une lettre adressée à l'éditeur", *J. Reine Angew. Math.* **27**, 192, 1844）提出，并由 P. Mihăilescu（"Primary cyclotomic units and a proof of Catalan's conjecture", *J. Reine Angew. Math.* **572**, 167–195, 2004）给出完整证明，而伯努利数分母素数积公式（$\operatorname{den}(B_{12}) = 2730$）归属 K. G. C. von Staudt（*J. Reine Angew. Math.* **21**, 372–374, 1840）与 T. Clausen（*Astron. Nachr.* **17**, 351–352, 1840）；素域有限射影几何（含 `7` 点平面 $\mathbb{PG}(2,\mathbb{F}_2)$）归属 G. Fano（"Sui postulati fondamentali della geometria proiettiva in uno spazio lineare a un numero qualunque di dimensioni", *Giornale di Matematiche* **30**, 106–132, 1892），而一般素数幂伽罗瓦域有限射影空间 $\mathbb{PG}(k,\mathbb{F}_{p^n})$（含 $q = 4 = 2^2$ 时 $|\mathbb{PG}(2,\mathbb{F}_4)| = 21$）归属 O. Veblen 与 W. H. Bussey（"Finite projective geometries", *Trans. Amer. Math. Soc.* **7**(2), 241–259, 1906）及 J. W. P. Hirschfeld（*Projective Geometries over Finite Fields*, 2nd ed., Oxford Univ. Press, 1998）；经典枚举舒伯特演算背景归属 H. Schubert（*Kalkül der abzählenden Geometrie*, Teubner, 1879），射影空间与格拉斯曼流形的胞腔分解（$q^2 + q + 1 = 16 + 4 + 1 = 21$）归属 C. Ehresmann（"Sur la topologie de certains espaces homogènes", *Ann. of Math.* (2) **35**(2), 396–443, 1934）；平面自相似重铺图形（planar rep-tiles）归属 S. W. Golomb（"Replicating figures in the plane", *Math. Gazette* **48**, 403–412, 1964），高维／三维块状与椅形代换铺砌（3D block & chair substitution tilings）归属 M. Baake 与 U. Grimm（*Aperiodic Order, Vol. 1: A Mathematical Invitation*, Cambridge Univ. Press, 2013），手性三维非周期单砖 `Chair44` 归属 Tsiokos（2026，`arXiv:2609.19214v1`）；
-4. **单孔虫洞射影极对偶综合模型与开放前沿（`MODEL` / `OPEN`）**：六元组模型 $\mathfrak{W}_{42}$（[@def-ch38-punctured-wormhole42-polar-model]）、唯在槽位 `42` 处挂载新分配子层级的架构伸缩约定、在 `(2, ·³)` 范式下将 `(2 × 2)³` 诠释为无观察者笛卡尔仿射标架并将 `3 × 21 + 1 (42)` 诠释为观察者锚定穿孔极坐标对偶图卡、以及将 `56 + 8` 宽窗与 `63 + 1` 单孔虫洞诠释为同一 `ChairTile64` 的双孔径观测模式均属 **`MODEL`**；硬件零停顿孔径切换、二十一光纤片上容错布线与多观察者双虫洞过渡图册严格保持红色 **`OPEN`**（[@prob-ch38-wormhole42-adaptive-aperture-and-routing]）。
+4. **单孔虫洞射影极对偶综合模型与开放前沿（`MODEL` / `OPEN`）**：六元组模型 $\mathfrak{W}_{42}$（[@def-ch38-punctured-wormhole42-polar-model]）、唯在槽位 `42` 处挂载新分配子层级的架构伸缩约定、在 `(2, ·³)` 范式下将 `(2 × 2)³` 诠释为无观察者笛卡尔仿射标架并将 `3 × 21 + 1 (42)` 诠释为观察者锚定穿孔极坐标对偶图卡、以及将 `56 + 8` 宽窗与 `63 + 1` 单孔虫洞诠释为同一 `ChairTile64` 的双孔径观测模式均属 **`MODEL`**；硬件零停顿孔径切换、二十一光纤片上容错布线与多观察者双虫洞的冲突消解及位棋盘过渡严格保持红色 **`OPEN`**（[@prob-ch38-wormhole42-adaptive-aperture-and-routing]）。
 :::
 
 ---
