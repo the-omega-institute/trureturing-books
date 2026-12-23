@@ -144,7 +144,7 @@ SCENES.count = S => {
   if (!independent) return;
   for (let i = 0; i < 3; i++) {
     const x = 1095 + i * 253;
-    label('XYZ'[i], x, 255, 38, C.white, independent);
+    label('ZYX'[i], x, 255, 38, C.white, independent);
     for (let j = 0; j < 4; j++) {
       const dx = x + (j - 1.5) * 49;
       disc(dx, 336, 9, C.cyan, independent * (1 - field));
@@ -177,7 +177,7 @@ SCENES.axis = S => {
     const p = ease(at(S, 1, 0.7, s)), q = Q(S, 3, 'is three', 0.5, s);
     const r = Q(S, 3, 'is one', 0.35, s);
     const v = mul(m[i], u);
-    label(['× 16', '× 4', '× 1'][i], x, 449, 32, C.white, lanes * a * 0.8, F.math);
+    label(['Z  ×  16', 'Y  ×  4', 'X  ×  1'][i], x, 449, 32, C.white, lanes * a * 0.8, F.math);
     line(x - 164, 492, x + 164, 492, C.cyan, p * a, 2);
     label(m[i], x - 140, 563, 64, C.cyan, p * a);
     label('⊙', x - 70, 563, 49, C.white, p * a, F.math);
