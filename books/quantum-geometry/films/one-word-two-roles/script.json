@@ -1,0 +1,215 @@
+{
+  "voice": "af_heart",
+  "speed": 1.01,
+  "say": {
+    "1344": "thirteen forty-four",
+    "2730": "twenty-seven thirty",
+    "4053": "forty fifty-three",
+    "4096": "four thousand and ninety-six",
+    "XOR": "ex-or",
+    "384th": "three hundred and eighty-fourth",
+    "24th": "twenty-fourth"
+  },
+  "music": {
+    "bpm": 80,
+    "progression": "a-minor"
+  },
+  "scenes": [
+    {
+      "id": "word",
+      "name": "ONE WORD",
+      "lead": 1.9,
+      "tail": 0.7,
+      "music": [1, 0.3, 0.25, 0, 0.1],
+      "lines": [
+        ["Look closely at this twelve-bit word, 2730.", "看这串十二位的二进制数，写成十进制是 2730。"],
+        ["Split it down the middle. Each half reads forty-two.", "从中间切开，两半都读作 42。"],
+        ["Where does it send forty-two?", "它会把 42 送到哪里？"]
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "at": 0.5,
+          "kind": "chime"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "name": "LOCAL ARROW",
+      "lead": 0.4,
+      "tail": 0.8,
+      "music": [0.9, 0.5, 0.45, 0.15, 0.2],
+      "lines": [
+        ["Read the right half as the start of an arrow, the left as its end.", "把右半读作箭头的起点，左半读作终点。"],
+        ["So 2730 takes forty-two straight back to itself.", "这样读，2730 就让 42 回到原地。"],
+        ["These two arrows meet at forty-two. Together they make 4053.", "这两支箭头在 42 相接，合成的箭头编码为 4053。"],
+        ["Reverse their order and the endpoints no longer match.", "交换次序，两个端点就接不上了。"]
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "at": 2.6,
+          "kind": "chime"
+        },
+        {
+          "line": 3,
+          "at": 1,
+          "kind": "glitch"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "name": "WHY 4096",
+      "lead": 0.4,
+      "tail": 0.7,
+      "music": [0.9, 0.55, 0.6, 0.25, 0.25],
+      "lines": [
+        ["A rule for every input? There are two to the 384th power possible maps.", "要给全部输入指定输出，任意映射共有 2³⁸⁴ 种。"],
+        ["Even three independent axes allow two to the 24th power.", "即使三条轴各自独立，仍有 2²⁴ 种。"],
+        ["On each axis, choose a multiplier and a shift in the four-element field.", "在四元域中，给每条轴各选一个乘子和一个平移量。"],
+        ["Sixteen choices on each of three axes give 4096 rules.", "每轴 16 种，三轴合起来有 4096 条规则。"]
+      ],
+      "cues": [
+        {
+          "line": 3,
+          "at": 1.6,
+          "kind": "impact"
+        }
+      ]
+    },
+    {
+      "id": "axis",
+      "name": "ONE AXIS",
+      "lead": 0.4,
+      "tail": 0.8,
+      "music": [0.9, 0.6, 0.7, 0.35, 0.3],
+      "lines": [
+        ["Now the left half multiplies and the right half shifts.", "现在用左半作乘子，右半作平移量。"],
+        ["Read forty-two in pairs of bits. Each pair is a two.", "把 42 的二进制位两两分组，每组都表示 2。"],
+        ["Field addition is XOR. Nothing carries between axes.", "域加法就是异或，轴与轴之间没有进位。"],
+        ["In this field, two times two is three. Three XOR two is one.", "在这个域里，2 乘 2 得 3，再与 2 异或得 1。"],
+        ["Three ones in base four give twenty-one.", "三个 1 排成四进制数，正好是 21。"],
+        ["Keep going. Zero, forty-two, twenty-one, back to zero. Sixty-three stays put.", "继续走，0 到 42，再到 21，又回到 0。63 始终不动。"]
+      ],
+      "cues": [
+        {
+          "line": 4,
+          "at": 2.2,
+          "kind": "chime"
+        }
+      ]
+    },
+    {
+      "id": "compose",
+      "name": "CLOSURE",
+      "lead": 0.4,
+      "tail": 0.8,
+      "music": [0.9, 0.6, 0.75, 0.4, 0.35],
+      "lines": [
+        ["Apply the right word first. The two affine rules combine into one.", "先做右边的变换，两条仿射规则仍能合成一条。"],
+        ["Apply 2730 twice to get 4053. A third turn gives the identity, 1344.", "2730 做两次得 4053，做三次得恒等变换 1344。"],
+        ["Can you recover a hidden word from just two outputs?", "只看两个输出，能还原藏起来的字吗？"],
+        ["Input zero reveals the shift. Here it's forty-two.", "输入 0 就读出了平移量，这里是 42。"],
+        ["Twenty-one is one on every axis. XOR its output with the shift.", "21 在每条轴上都是 1，把它的输出与平移量异或。"],
+        ["That gives the multiplier. We can recover all 4096 words.", "这样就得到了乘子。4096 个字都能逐一还原。"]
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "at": 3,
+          "kind": "chime"
+        },
+        {
+          "line": 5,
+          "at": 0.8,
+          "kind": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "DATA",
+      "lead": 0.4,
+      "tail": 2.6,
+      "music": [0.85, 0.45, 0.5, 0.2, 0.2],
+      "lines": [
+        ["To store a value, set the multiplier to zero.", "要存一个数，就把乘子置零。"],
+        ["The word forty-two now sends every input to forty-two.", "编码 42 把任意输入都送到 42。"],
+        ["Reset first, then turn. We get twenty-one just by composing.", "先重置，再轮换，复合的结果就是求值的答案 21。"],
+        ["Now swap the two words. Where do we land?", "把两个字对调，最后会停在哪里？"]
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "at": 1,
+          "kind": "impact"
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "name": "TWO ROLES",
+      "lead": 0.3,
+      "tail": 0.8,
+      "music": [1, 0.65, 0.7, 0.45, 0.35],
+      "lines": [
+        ["Forty-two. The reset comes last, so it always wins.", "是 42。最后一步重置，前一步的结果就被覆盖了。"],
+        ["The same word acts as data on the right and an operation on the left.", "同一个字，在右边是数据，放到左边就成了操作。"]
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "at": 0.1,
+          "kind": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "rank",
+      "name": "RANK",
+      "lead": 0.4,
+      "tail": 0.9,
+      "music": [0.9, 0.6, 0.7, 0.4, 0.35],
+      "lines": [
+        ["Set one multiplier to zero. Sixty-four points merge into sixteen.", "把一个乘子置零，64 个点就合并成 16 个。"],
+        ["Two zeros leave four. Three leave just one.", "两个零留下 4 个点，三个零只剩 1 个。"],
+        ["Count the words in each layer. Only the first layer is reversible.", "再数每层有多少个字。只有第一层的变换可逆。"],
+        ["An axis survives composition only if both maps preserve its variation.", "一条轴要在复合后仍能变化，两个变换都得保留它。"],
+        ["With composition and an identity, these maps form a monoid.", "这些变换对复合封闭，满足结合律，又有幺元，构成幺半群。"]
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "at": 2,
+          "kind": "impact"
+        },
+        {
+          "line": 4,
+          "at": 2.4,
+          "kind": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "name": "ONE WORD, TWO ROLES",
+      "lead": 0.4,
+      "tail": 3.5,
+      "music": [1, 0.45, 0.35, 0.1, 0.1],
+      "lines": [
+        ["So 2730 can loop at forty-two or carry it on to twenty-one.", "同一个 2730，读作自环让 42 留在原地，读作变换把它送到 21。"],
+        ["The arithmetic is exact. Reading data as operations is the model's idea.", "计算是精确的。让数据兼作操作，是这个模型的想法。"],
+        ["Can quantum amplitudes arise from within this model? That's still open.", "量子振幅能从这个模型内部产生吗？这个问题仍然开放。"]
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "at": 2.4,
+          "kind": "chime"
+        }
+      ]
+    }
+  ]
+}
