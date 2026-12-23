@@ -1,6 +1,6 @@
 {
   "voice": "af_heart",
-  "speed": 1.01,
+  "speed": 0.94,
   "say": {
     "1344": "thirteen forty-four",
     "2730": "twenty-seven thirty",
@@ -16,20 +16,142 @@
   },
   "scenes": [
     {
-      "id": "word",
-      "name": "ONE WORD",
-      "lead": 1.9,
+      "id": "write",
+      "name": "SET",
+      "lead": 1.3,
       "tail": 0.7,
-      "music": [1, 0.3, 0.25, 0, 0.1],
+      "music": [
+        0.8,
+        0.25,
+        0.25,
+        0,
+        0.1
+      ],
       "lines": [
-        ["Look closely at this twelve-bit word, 2730.", "看这串十二位的二进制数，写成十进制是 2730。"],
-        ["Split it down the middle. Each half reads forty-two.", "从中间切开，两半都读作 42。"],
-        ["Where does it send forty-two?", "它会把 42 送到哪里？"]
+        [
+          "How can a number be an instruction?",
+          "一个数，怎么会是一条指令？"
+        ],
+        [
+          "The screen shows sixty-three. Press the pink button.",
+          "屏幕上是 63。按一下粉色键。"
+        ],
+        [
+          "It writes forty-two. Start from zero and try again.",
+          "它写入了 42。换成 0，再按一次。"
+        ],
+        [
+          "Still forty-two. Whatever was there gets erased.",
+          "还是 42。原来的数被覆盖了。"
+        ],
+        [
+          "That's how we store a number here. We use a rule that writes it.",
+          "存一个数，就是存一条把它写上去的规则。"
+        ]
       ],
       "cues": [
         {
-          "line": 1,
-          "at": 0.5,
+          "line": 3,
+          "at": 0.1,
+          "kind": "chime"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "name": "SET THEN STEP",
+      "lead": 0.4,
+      "tail": 0.9,
+      "music": [
+        0.9,
+        0.5,
+        0.55,
+        0.1,
+        0.1
+      ],
+      "lines": [
+        [
+          "Follow the blue button around this loop. Zero, forty-two, twenty-one, back to zero.",
+          "蓝色键每次走一步，从 0 到 42，到 21，再回到 0。"
+        ],
+        [
+          "Start at twenty-one. Press pink to write forty-two.",
+          "从 21 开始，先按粉色键，写入 42。"
+        ],
+        [
+          "Now press blue. From forty-two we go to twenty-one.",
+          "再按蓝色键，从 42 走到 21。"
+        ],
+        [
+          "We write the first button on the right. Read from right to left.",
+          "先按的键写在右边。看算式时，从右往左读。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "at": 1.3,
+          "kind": "chime"
+        }
+      ]
+    },
+    {
+      "id": "predict",
+      "name": "SWAP",
+      "lead": 0.35,
+      "tail": 2.75,
+      "music": [
+        0.8,
+        0.3,
+        0.1,
+        0,
+        0.1
+      ],
+      "lines": [
+        [
+          "Same start. This time press blue first.",
+          "仍从 21 开始。这次先按蓝色键。"
+        ],
+        [
+          "That takes us to zero. Now what will pink do?",
+          "走到了 0。再按粉色键，会得到几？"
+        ]
+      ]
+    },
+    {
+      "id": "answer",
+      "name": "STEP THEN SET",
+      "lead": 0.15,
+      "tail": 0.9,
+      "music": [
+        1,
+        0.5,
+        0.4,
+        0.15,
+        0.2
+      ],
+      "lines": [
+        [
+          "Forty-two. The last button overwrites the screen.",
+          "42。最后按下的写入键覆盖了屏幕。"
+        ],
+        [
+          "On the right, forty-two supplies the input.",
+          "42 在右边，给下一步提供输入。"
+        ],
+        [
+          "On the left, it commands us to write forty-two.",
+          "42 在左边，发出指令，把结果改写为 42。"
+        ],
+        [
+          "Any value can be stored this way. Write it first, then apply the rule.",
+          "任意一个六位数都能这样存。先写入，再按下一条规则。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "at": 0.2,
           "kind": "chime"
         }
       ]
@@ -39,12 +161,30 @@
       "name": "LOCAL ARROW",
       "lead": 0.4,
       "tail": 0.8,
-      "music": [0.9, 0.5, 0.45, 0.15, 0.2],
+      "music": [
+        0.9,
+        0.5,
+        0.45,
+        0.15,
+        0.2
+      ],
       "lines": [
-        ["Read the right half as the start of an arrow, the left as its end.", "把右半读作箭头的起点，左半读作终点。"],
-        ["So 2730 takes forty-two straight back to itself.", "这样读，2730 就让 42 回到原地。"],
-        ["These two arrows meet at forty-two. Together they make 4053.", "这两支箭头在 42 相接，合成的箭头编码为 4053。"],
-        ["Reverse their order and the endpoints no longer match.", "交换次序，两个端点就接不上了。"]
+        [
+          "Why the label 2730? Its twelve bits split into two forty-twos.",
+          "蓝色键为什么标着 2730？它的十二位分成了两个 42。"
+        ],
+        [
+          "As an arrow, the right half starts at forty-two. The left ends there.",
+          "读作箭头，右半是起点，左半是终点。都在 42。"
+        ],
+        [
+          "Arrows join only where their ends meet.",
+          "两支箭头只有首尾相接，才能拼起来。"
+        ],
+        [
+          "Swap them, and the ends miss.",
+          "把它们对调，端点就接不上了。"
+        ]
       ],
       "cues": [
         {
@@ -64,12 +204,30 @@
       "name": "WHY 4096",
       "lead": 0.4,
       "tail": 0.7,
-      "music": [0.9, 0.55, 0.6, 0.25, 0.25],
+      "music": [
+        0.9,
+        0.55,
+        0.6,
+        0.25,
+        0.25
+      ],
       "lines": [
-        ["A rule for every input? There are two to the 384th power possible maps.", "要给全部输入指定输出，任意映射共有 2³⁸⁴ 种。"],
-        ["Even three independent axes allow two to the 24th power.", "即使三条轴各自独立，仍有 2²⁴ 种。"],
-        ["On each axis, choose a multiplier and a shift in the four-element field.", "在四元域中，给每条轴各选一个乘子和一个平移量。"],
-        ["Sixteen choices on each of three axes give 4096 rules.", "每轴 16 种，三轴合起来有 4096 条规则。"]
+        [
+          "A button needs a rule for every input.",
+          "按钮得能处理每个输入。"
+        ],
+        [
+          "Split each input into three pairs of bits.",
+          "把输入的六位分成三对，各管一条轴。"
+        ],
+        [
+          "Each axis gets four multipliers and four shifts.",
+          "每轴可选四个乘子和四个平移量。"
+        ],
+        [
+          "Sixteen choices per axis give 4096 rules.",
+          "每轴 16 种，三轴共有 4096 条规则。"
+        ]
       ],
       "cues": [
         {
@@ -84,14 +242,42 @@
       "name": "ONE AXIS",
       "lead": 0.4,
       "tail": 0.8,
-      "music": [0.9, 0.6, 0.7, 0.35, 0.3],
+      "music": [
+        0.9,
+        0.6,
+        0.7,
+        0.35,
+        0.3
+      ],
       "lines": [
-        ["Now the left half multiplies and the right half shifts.", "现在用左半作乘子，右半作平移量。"],
-        ["Read forty-two in pairs of bits. Each pair is a two.", "把 42 的二进制位两两分组，每组都表示 2。"],
-        ["Field addition is XOR. Nothing carries between axes.", "域加法就是异或，轴与轴之间没有进位。"],
-        ["In this field, two times two is three. Three XOR two is one.", "在这个域里，2 乘 2 得 3，再与 2 异或得 1。"],
-        ["Three ones in base four give twenty-one.", "三个 1 排成四进制数，正好是 21。"],
-        ["Keep going. Zero, forty-two, twenty-one, back to zero. Sixty-three stays put.", "继续走，0 到 42，再到 21，又回到 0。63 始终不动。"]
+        [
+          "Now the two halves say multiply, then shift.",
+          "现在，两半的意思变成了先乘，再平移。"
+        ],
+        [
+          "Forty-two splits into three twos.",
+          "42 拆成三组，每组都是 2。"
+        ],
+        [
+          "We use the four-element field. Addition is XOR.",
+          "运算用四元域，加法就是异或。"
+        ],
+        [
+          "In this field, two times two is three. Three XOR two is one.",
+          "在这个域里，2 乘 2 得 3，再与 2 异或得 1。"
+        ],
+        [
+          "Three ones in base four give twenty-one.",
+          "三个 1 对应 16 加 4 加 1，得到 21。"
+        ],
+        [
+          "There's our loop. Sixty-three stays fixed.",
+          "这就得到了开头的循环。63 则始终不动。"
+        ],
+        [
+          "For the pink button, multiply by zero. Only the shift, forty-two, remains.",
+          "粉色键把输入乘以 0，只留下平移量 42。"
+        ]
       ],
       "cues": [
         {
@@ -106,14 +292,38 @@
       "name": "CLOSURE",
       "lead": 0.4,
       "tail": 0.8,
-      "music": [0.9, 0.6, 0.75, 0.4, 0.35],
+      "music": [
+        0.9,
+        0.6,
+        0.75,
+        0.4,
+        0.35
+      ],
       "lines": [
-        ["Apply the right word first. The two affine rules combine into one.", "先做右边的变换，两条仿射规则仍能合成一条。"],
-        ["Apply 2730 twice to get 4053. A third turn gives the identity, 1344.", "2730 做两次得 4053，做三次得恒等变换 1344。"],
-        ["Can you recover a hidden word from just two outputs?", "只看两个输出，能还原藏起来的字吗？"],
-        ["Input zero reveals the shift. Here it's forty-two.", "输入 0 就读出了平移量，这里是 42。"],
-        ["Twenty-one is one on every axis. XOR its output with the shift.", "21 在每条轴上都是 1，把它的输出与平移量异或。"],
-        ["That gives the multiplier. We can recover all 4096 words.", "这样就得到了乘子。4096 个字都能逐一还原。"]
+        [
+          "Any two buttons together act like one button.",
+          "任意两个按钮连按，都等同于按一个按钮。"
+        ],
+        [
+          "Two blue presses give 4053. A third restores every input.",
+          "蓝色键按两次得 4053。按第三次，所有输入都回到原值。"
+        ],
+        [
+          "Can two inputs identify any button?",
+          "只试两个输入，能认出任意按钮吗？"
+        ],
+        [
+          "Zero reveals the shift.",
+          "输入 0，直接读出平移量。"
+        ],
+        [
+          "Twenty-one is all ones. XOR its output with the shift.",
+          "21 的三个分量都是 1。将输出与平移量异或。"
+        ],
+        [
+          "That reveals the multiplier. Both halves are back.",
+          "乘子也找回来了。两半就都知道了。"
+        ]
       ],
       "cues": [
         {
@@ -129,55 +339,38 @@
       ]
     },
     {
-      "id": "data",
-      "name": "DATA",
-      "lead": 0.4,
-      "tail": 2.6,
-      "music": [0.85, 0.45, 0.5, 0.2, 0.2],
-      "lines": [
-        ["To store a value, set the multiplier to zero.", "要存一个数，就把乘子置零。"],
-        ["The word forty-two now sends every input to forty-two.", "编码 42 把任意输入都送到 42。"],
-        ["Reset first, then turn. We get twenty-one just by composing.", "先重置，再轮换，复合的结果就是求值的答案 21。"],
-        ["Now swap the two words. Where do we land?", "把两个字对调，最后会停在哪里？"]
-      ],
-      "cues": [
-        {
-          "line": 1,
-          "at": 1,
-          "kind": "impact"
-        }
-      ]
-    },
-    {
-      "id": "swap",
-      "name": "TWO ROLES",
-      "lead": 0.3,
-      "tail": 0.8,
-      "music": [1, 0.65, 0.7, 0.45, 0.35],
-      "lines": [
-        ["Forty-two. The reset comes last, so it always wins.", "是 42。最后一步重置，前一步的结果就被覆盖了。"],
-        ["The same word acts as data on the right and an operation on the left.", "同一个字，在右边是数据，放到左边就成了操作。"]
-      ],
-      "cues": [
-        {
-          "line": 0,
-          "at": 0.1,
-          "kind": "stamp"
-        }
-      ]
-    },
-    {
       "id": "rank",
       "name": "RANK",
       "lead": 0.4,
       "tail": 0.9,
-      "music": [0.9, 0.6, 0.7, 0.4, 0.35],
+      "music": [
+        0.9,
+        0.6,
+        0.7,
+        0.4,
+        0.35
+      ],
       "lines": [
-        ["Set one multiplier to zero. Sixty-four points merge into sixteen.", "把一个乘子置零，64 个点就合并成 16 个。"],
-        ["Two zeros leave four. Three leave just one.", "两个零留下 4 个点，三个零只剩 1 个。"],
-        ["Count the words in each layer. Only the first layer is reversible.", "再数每层有多少个字。只有第一层的变换可逆。"],
-        ["An axis survives composition only if both maps preserve its variation.", "一条轴要在复合后仍能变化，两个变换都得保留它。"],
-        ["With composition and an identity, these maps form a monoid.", "这些变换对复合封闭，满足结合律，又有幺元，构成幺半群。"]
+        [
+          "Set one multiplier to zero. Sixty-four points merge into sixteen.",
+          "把一个乘子置零，64 个点就合并成 16 个。"
+        ],
+        [
+          "Two zeros leave four. Three leave just one.",
+          "两个零留下 4 个点，三个零只剩 1 个。"
+        ],
+        [
+          "Only the first group keeps all inputs distinct.",
+          "只有第一组能分辨所有输入，所以只有它可逆。"
+        ],
+        [
+          "Once two points merge, no later button can tell them apart.",
+          "两点一旦合并，后面再按什么键也分不开了。"
+        ],
+        [
+          "Together with the do-nothing button, these rules form a monoid.",
+          "这些规则对复合封闭，满足结合律，又有恒等变换，构成幺半群。"
+        ]
       ],
       "cues": [
         {
@@ -197,11 +390,26 @@
       "name": "ONE WORD, TWO ROLES",
       "lead": 0.4,
       "tail": 3.5,
-      "music": [1, 0.45, 0.35, 0.1, 0.1],
+      "music": [
+        1,
+        0.45,
+        0.35,
+        0.1,
+        0.1
+      ],
       "lines": [
-        ["So 2730 can loop at forty-two or carry it on to twenty-one.", "同一个 2730，读作自环让 42 留在原地，读作变换把它送到 21。"],
-        ["The arithmetic is exact. Reading data as operations is the model's idea.", "计算是精确的。让数据兼作操作，是这个模型的想法。"],
-        ["Can quantum amplitudes arise from within this model? That's still open.", "量子振幅能从这个模型内部产生吗？这个问题仍然开放。"]
+        [
+          "Remember the pink button. It always writes forty-two.",
+          "记住粉色键。它总是写入 42。"
+        ],
+        [
+          "Reading that instruction as data is the idea of this model.",
+          "把这种写入指令当作数据，就是这个模型的想法。"
+        ],
+        [
+          "Can the model itself produce quantum amplitudes? We still don't know.",
+          "模型内部能产生量子振幅吗？这个问题仍然开放。"
+        ]
       ],
       "cues": [
         {
