@@ -134,4 +134,4 @@
 - [38.56 无层无时的余归纳自嵌套本体与有限观察窗口的层数—时间双投影（MODEL）：零比特余代数种子、24-bit 四壳克莱因无时闭环、离散佩奇—伍特斯关系时间与固定位宽层时兑换律](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)
 - [38.57 信息膨胀即有限观察者注意力的中央凹变焦与“注意力 = 选择 = 经历 = 时间 = 观察者”同一律（MODEL）：63K + 1 按需展开、s ⊕ 42 同像掩码、静止晶体去口吃固有时与 24-bit 视界同生共灭](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)
 - [38.58 64 × 64 = 4096 闭合状态变换代数与“即是数据、又是操作”同像同一律（MODEL）：局部转移群胚对比三维 𝔽₄ 仿射变换幺半群、双探针 (0, 21) 零幽灵忠实重构、求值即复合 H ⋆ x = T_H(x) 与 (3 + 1)³ × 64 四级秩谱](ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md)
-- [38.59 用闭合 4096 与 42 喉口余归纳重构传统数学五大支柱（MODEL）：125 枚幂等投影与布尔八元核、0xAAA = 2730 五素数零进位中国剩余环、佩尔 √2 喉口收缩流、64 → 4096 → 256 离散外微分虫洞上同调与 η³ ≡ 0 零极限射流微积分](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)
+- [38.59 用闭合 4096 与 42 喉口余归纳重构传统数学五大支柱（MODEL）：125 枚幂等投影与布尔八元核、0xAAA = 2730 五素数零进位中国剩余环、佩尔 √2 喉口收缩流、64 → 4096 → 256 / 64 球壳与虫洞外微分上同调与 η³ ≡ 0 零极限射流微积分](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)
