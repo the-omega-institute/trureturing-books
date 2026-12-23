@@ -197,7 +197,25 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-[奇数边长反例](lean:D5/S3/Combinatorics/Polycubes/BoundaryCapacity.odd_counterexample)取平移后的矩形粗网格 $[-1,2]^2$，块边长三，目标块位于原点，源块为 $(2,-1)$ 与 $(-1,2)$。此时 $D=3$，$k=C=2$，目标坐标 $(x,y)\in\{0,1,2\}^2$ 到两个源块的距离为 $7-x+y$ 与 $7+x-y$，较小距离在对角线上取得最大值 $7$。故虽 $D>C$，仍取得 $F=7=bD-k\lfloor b/2\rfloor$。任意边长在不能达到满铺下界时的精确最优值，以及完整的奇数边长容量判据，仍是独立问题。
+[奇数边长反例](lean:D5/S3/Combinatorics/Polycubes/BoundaryCapacity.odd_counterexample)取平移后的矩形粗网格 $[-1,2]^2$，块边长三，目标块位于原点，源块为 $(2,-1)$ 与 $(-1,2)$。此时 $D=3$，$k=C=2$，目标坐标 $(x,y)\in\{0,1,2\}^2$ 到两个源块的距离为 $7-x+y$ 与 $7+x-y$，较小距离在对角线上取得最大值 $7$。故虽 $D>C$，仍取得 $F=7=bD-k\lfloor b/2\rfloor$。
+
+对任意正块边长 $b$，可用容纳在矩形中的源方向计算最优满铺时间。令 $B$ 为双侧轴集合，$k=|B|$。方向 $\sigma\in\{-1,+1\}^{B}$ 的容量为
+
+$$
+T(\sigma)=\sum_{i\notin B}\max(L_i,R_i)+\sum_{i\in B}\begin{cases}R_i,&\sigma_i=+1,\\L_i,&\sigma_i=-1.\end{cases}
+$$
+
+若 $T(\sigma)\ge D$，则此方向在距离 $D$ 可行。对目标细格坐标 $t_i\in\{0,\ldots,b-1\}$，记 $s_i(+1,t_i)=t_i$，$s_i(-1,t_i)=b-1-t_i$。
+
+::: {.theorem #thm-ch38-cooperative-fill-timing-criterion lean="D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.timing_criterion" title="整块满铺时刻的精确可行判据"}
+若 $D\ge k$，存在最近粗粒距离恰为 $D$、到第 $n$ 拍已满铺目标的合规整块源族，当且仅当每个双侧细格探点 $t$ 都有一个可行方向 $\sigma$ 满足 $bD\le n+\sum_{i\in B}s_i(\sigma_i,t_i)$。
+:::
+
+因此，对可达的 $D\ge k$，最优首次满铺时刻为 $bD-\min_t\max_{\sigma:T(\sigma)\ge D}\sum_{i\in B}s_i(\sigma_i,t_i)$。若无可行方向，就不存在最近距离为 $D$ 的配置。对 $D<k$，每根双侧轴至少贡献一个容量单位，容量定理已给出达到下界的源族。证明必要性时，把单侧坐标移到外端点，使任一合规源在该轴的节省均为零。证明充分性时，先在每根双侧轴按所选方向分配一个单位，再于剩余容量内分配 $D-k$ 个单位。取距离为 $D$ 的全部合规源块作为初始源族。
+
+当 $b=2h+1$ 为奇数且 $D\ge k$ 时，置 $x_i=t_i-h$。[奇数边长取等判据](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.probe_criterion)指出，下界 $bD-kh$ 取等当且仅当每个 $x\in[-h,h]^B$ 的整数探点都存在可行方向 $\sigma$，使 $\sum_{i\in B}\sigma_i x_i\ge0$。[互补可行方向对](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.complementary_criterion)总是充分，因为两方向与探点的内积之和为零。若每根双侧轴均满足 $h\ge |R_i-L_i|$，则存在互补对也成为必要条件。取探点 $x_i=L_i-R_i$，每个能覆盖它的可行方向 $\sigma$ 都满足 $T(-\sigma)\ge T(\sigma)\ge D$。
+
+[半宽阈值的尖锐参数族](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.family_attainment)取 $m+1$ 根双侧轴，$m\ge3$，左余量全为一，右余量为 $(m,2,\ldots,2)$，且 $D=2m+1$。互补方向的容量和为 $4m+1<2D$，但满铺下界恰在 $h<m-1$ 时可达。对小半宽，取在后 $m$ 根轴正向、首轴负向的方向，以及首轴与恰一根后续轴正向的 $m$ 个方向。如果所有这些方向都漏掉某整数探点，写 $y_i=-x_i$、$H=\sum_{j\ge1}y_j$，则 $H-y_0\ge1$ 且每个 $j$ 均满足 $y_0+2y_j-H\ge1$。求和迫使 $y_0\ge m-1$。取 $m=3$ 时，宽三的例子虽无互补可行方向对，仍在第 $17$ 拍达到下界。这里的可行方向族是加权阈值族（Johan Håstad，[《On the Size of Weights for Threshold Gates》](https://www.csc.kth.se/~johanh/threshweights.pdf)，§1）。结论限于该有限曼哈顿模型的无墙矩形与整块源初态。
 
 ## 38.48.3 分形粗糙度综合征 $\Sigma_{\mathrm{rough}}$、四层按需聚焦级联（`4` 焦点字对比 `16³ / 64` 字预展开剖分与 `32³ / 512` 字 `L0` 细网格）与“抽象的几何化” {#sec-ch38-48-3}
 
