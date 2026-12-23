@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6e93887a99c7f602b5981ba67edade83d2cc3a02",
-  "pinned_at": "2026-12-22T22:32:25Z",
+  "commit": "16392fc23ffec24c4ab96598edff4ab86539450b",
+  "pinned_at": "2026-12-23T00:08:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21698,6 +21698,19 @@
       "statement_id": "sha256:1eaf0a311b3969d6935677aad977653c2cabf779734a8f3515968c04e0405358",
       "line": 50,
       "signature": "theorem quadratic_cutoff_holder_cluster_realization {α : ℝ} (hα : 0 < α) (hα1 : α < 1) : let budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderPrimitiveRate.quadratic_cutoff_curvature_of_holder_primitive_remainder": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/QuadraticCutoffHolderPrimitiveRate",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_curvature_of_holder_primitive_remainder",
+      "kind": "theorem",
+      "statement_id": "sha256:85553483b42f539e3ccf8d3673771ccfbefb869269d3578c61db3673b664e421",
+      "line": 156,
+      "signature": "theorem quadratic_cutoff_curvature_of_holder_primitive_remainder {f : ℝ → ℝ} (hclip : ContinuousOn (fun x => max (f x) 0) (Icc (-1 : ℝ) 1)) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {δ α ML MR cL cR : ℝ} (hδ : 0 < δ) (hα : 0 < α) (hα1 : α ≤ 1) (hcL : 0 < cL) (hcR : 0 < cR) (hL : ∀ x ∈ Icc 0 (min δ 1), ∀ y ∈ Icc 0 (min δ 1), |f (-1 + x) - f (-1 + y)| ≤ ML * |x - y| ^ α) (hR : ∀ x ∈ Icc 0 (min δ 1), ∀ y ∈ Icc 0 (min δ 1), |f x - f y| ≤ MR * |x - y| ^ α) (hPL : (fun t : ℝ => (∫ x in (-1 : ℝ)..(-1 + t), f x) - cL *",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
