@@ -7285,6 +7285,19 @@
       "line": 339,
       "signature": "theorem splitting_progression_power_tail (ε : ℝ) (hε : 0 < ε) : ∀ᶠ x : ℝ in atTop, ∀ q b m A L : ℕ, b%4=3 → 4 ∣ m → (∀ p : ℕ, p.Prime → p ∣ m → (p:ℝ) ≤ x^(1/2+ε/2) ∨ cutoff x < p) → exp (x^(ε/5)*(log x)^2)/(4*exp (4*x^(ε/5))) ≤ L → ((failures x ε q b m A L).card:ℝ) ≤ L*exp (-(min ε 1/38400)*x^(ε/5)*(log x)^2)"
     },
+    "D5/S3/Combinatorics/FunctionalBatch/ProjectiveOrbit.natCard_projectivization": {
+      "module": "D5/S3/Combinatorics/FunctionalBatch/ProjectiveOrbit",
+      "name": "D5.S3.Combinatorics.FunctionalBatch.ProjectiveOrbit.natCard_projectivization",
+      "kind": "theorem",
+      "statement_id": "sha256:3719310d192c0c99a5582f1f25116b4d461d25875569db1b278218e936a36911",
+      "line": 121,
+      "signature": "public theorem natCard_projectivization : Nat.card (Projectivization K V) = projectiveCount (Nat.card K) (finrank K V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Geometry/EuclideanSimplex/RationalUnitSimplex.rational_unit_simplex_iff": {
       "module": "D5/S3/Combinatorics/Geometry/EuclideanSimplex/RationalUnitSimplex",
       "name": "D5.S3.Combinatorics.Geometry.EuclideanSimplex.RationalUnitSimplex.rational_unit_simplex_iff",
