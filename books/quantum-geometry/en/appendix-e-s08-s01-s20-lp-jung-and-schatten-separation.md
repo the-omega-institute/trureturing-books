@@ -1,6 +1,6 @@
 # E.8.1.20 Sharp Real Jung Bounds and Schatten Separations {#sec-appe-lp-jung-schatten}
 
-How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at every exponent from two to three and for every list size; it is strictly larger at every exponent above three for every list of at least four sites, so for such lists the two agree exactly when the exponent is at most three; and it is strictly larger at every exponent above four for three sites. At every exponent from two on, the matrix value obeys an upper bound that tends, as the list grows, to the limit of the real values, so the two spaces have the same constant when the list size is unrestricted. At exponent four it obeys an explicit upper bound for every list size, it equals the real value for three sites, and its fourth power is exactly $9/56$ for four sites. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at every exponent from two to three and for every list size; it is strictly larger at every exponent above three for every list of at least four sites, so for such lists the two agree exactly when the exponent is at most three; and it is strictly larger at every exponent above four for three sites. For three sites and exponents between three and four it equals the real value, by a manual derivation that uses one literature result, so for three sites the two agree exactly when the exponent is at most four. At every exponent from two on, the matrix value obeys an upper bound that tends, as the list grows, to the limit of the real values, so the two spaces have the same constant when the list size is unrestricted. At exponent four it obeys an explicit upper bound for every list size, it equals the real value for three sites, and its fourth power is exactly $9/56$ for four sites. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 For a nonempty list $X=(X_1,\ldots,X_k)$ in a normed space $E$, write $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$ and $R_p(X;z)=\max_i\|X_i-z\|^p$. A coefficient $c$ is admissible if every such list has an ambient center $z\in E$ with $R_p(X;z)\le c\Delta_p(X)$. Write $J_k(E)$ for the supremum of the minimum radius divided by the diameter over positive-diameter lists. Repeated sites allow shorter nonempty lists to be padded, and a zero-diameter list is centered at its common site. All finite-dimensional minima exist because the maximum site cost is continuous and tends to infinity with the norm of the center. This makes $J_k(E)^p$ the least admissible coefficient whenever positive-diameter lists exist.
 
@@ -632,6 +632,138 @@ $$
 F\le\Psi(Z_\nu)=\frac{\sum_{i<j}\pi_{ij}\|X_i-X_j\|_4^4}{\sum_im_i}\le\frac{\sum_{i<j}\pi_{ij}}{\sum_im_i}\,\Delta_4(X)\le\frac19\,\Delta_4(X).
 $$
 
+**Three sites at exponents from three to four (`manual derivation`, with one literature result on the matrix side).** Let $p$ be a real number with $3\le p\le4$, let $x_1,x_2,x_3$ be three functions in the real space $L_p(m)$ over a positive measure $m$, and put $\Delta_p=\max_{i,j}\|x_i-x_j\|_p^p$. Then the triangle with vertices $x_1,x_2,x_3$ contains a point $z$ with
+
+$$
+\max_i\|x_i-z\|_p^p\le\frac{\Delta_p}{1+2^{p-1}} .
+$$
+
+Together with the embedding theorem cited at the end of this derivation, $J_3(S_p)=J_3(L_p)$ for $3<p<4$. Hence, for three sites, the two constants are equal for $2\le p\le4$ and the matrix constant is strictly larger for $p>4$. This derivation is not formalized and is not counted as Lean-verified.
+
+The notation of this derivation is local to it. Put $q=p-1\in[2,3]$ and $h=2^q-2$, so that $2^q=h+2$ and $1+2^{p-1}=h+3$; put also $D=\Delta_p^{1/p}$ and $\rho=(h+3)^{-1/p}$. The claim is that the triangle contains $z$ with $\max_i\|x_i-z\|_p\le\rho D$. Note first that $\rho\ge3^{-1/2}$: this is equivalent to $3^{-q}+2(2/3)^q+(4/3)^q\le3$, and the left side is a convex function of $q$ equal to $25/9$ at $q=2$ and to $3$ at $q=3$.
+
+The first step reduces the claim to weighted sums. Write $\mathcal T$ for the triangle. It suffices to prove that for all weights with $\mu_i\ge0$ and $\sum_i\mu_i=1$ there is $z\in\mathcal T$ with $\sum_i\mu_i\|x_i-z\|_p\le\rho D$. Indeed, let $\mathcal C$ be the set of triples $(v_1,v_2,v_3)$ for which some $z\in\mathcal T$ satisfies $\|x_i-z\|_p\le v_i$ for every $i$. The norm is convex and $\mathcal T$ is compact, so $\mathcal C$ is closed and convex, and increasing any coordinate of a point of $\mathcal C$ stays in $\mathcal C$. Let $R_*$ be the minimum of $\max_i\|x_i-z\|_p$ over $\mathcal T$. If $R_*>\rho D$, choose $R'$ with $\rho D<R'<R_*$; then $\mathcal C$ is disjoint from the convex set $\{v:v_i\le R'\text{ for every }i\}$. A linear functional separating the two convex sets can be written $\sum_i\mu_iv_i$ with $\mu_i\ge0$, because the coordinates in $\mathcal C$ can be increased without bound, and it can be normalized to $\sum_i\mu_i=1$. Its supremum over the second set is $R'$, so $\sum_i\mu_i\|x_i-z\|_p\ge R'>\rho D$ for every $z\in\mathcal T$, contrary to the assumption.
+
+The second step is a pointwise inequality. Put $\theta=q-1\in[1,2]$. For $x>0$ let $\varphi(x)=(1+x)^q+(1-x)^q-2$ when $x\le1$ and $\varphi(x)=(1+x)^q-(x-1)^q-2$ when $x\ge1$. By the strict convexity of $t\mapsto t^q$, $\varphi$ is positive on $(0,1]$; its derivative is $q\lambda$ with $\lambda(x)=(1+x)^\theta-|1-x|^\theta>0$, so $\varphi$ is increasing. We show that $x\varphi'(x)/\varphi(x)$ is non-increasing in $x$. For $j\ge1$, the numerator $\theta(\theta-1)(\theta-2)\cdots(\theta-2j)$ of the binomial coefficient $\binom{\theta}{2j+1}$ has two non-negative factors followed by $2j-1$ non-positive ones, so $\gamma_j=-\binom{\theta}{2j+1}\ge0$. Hence $\lambda(x)=2x\bigl[\theta-\sum_j\gamma_jx^{2j}\bigr]$ for $0<x<1$ and $\lambda(x)=2x^{\theta-1}\bigl[\theta-\sum_j\gamma_jx^{-2j}\bigr]$ for $x>1$, and both brackets are positive. With $\upsilon(x)=x\lambda'(x)/\lambda(x)$,
+
+$$
+\upsilon(x)=1-\frac{2\sum_jj\,\gamma_jx^{2j}}{\theta-\sum_j\gamma_jx^{2j}}\quad(0<x<1),\qquad
+\upsilon(x)=\theta-1+\frac{2\sum_jj\,\gamma_jx^{-2j}}{\theta-\sum_j\gamma_jx^{-2j}}\quad(x>1).
+$$
+
+Each branch is non-increasing. For $\theta>1$ the function $\lambda$ is continuously differentiable, and for $\theta=1$ the function $\upsilon$ drops from $1$ to $0$ at $x=1$, so $\upsilon$ is non-increasing on $(0,\infty)$. Since $\varphi(x)\to0$ as $x\to0$, we get $x\lambda(x)=\int_0^x(1+\upsilon(w))\lambda(w)\,dw\ge(1+\upsilon(x))\varphi(x)/q$, that is, $x\varphi'/\varphi\ge1+\upsilon$; and the derivative of $x\varphi'/\varphi$ equals $(q\lambda/\varphi)\bigl[1+\upsilon-x\varphi'/\varphi\bigr]\le0$.
+
+Fix $0<\beta<1$ and put $Y=\varphi(1)/\varphi(1/\beta)$, so $0<Y<1$. For real $t$ let
+
+$$
+G(t)=Y\bigl(|1+t|^p+|1-t|^p\bigr)+2(1-Y)|t|^p-|\beta+t|^p-|\beta-t|^p .
+$$
+
+Then $G(t)\ge G(\beta)$ for every real $t$. The function $G$ is even. With $f(x)=x|x|^{q-1}$ we have $f(t+\sigma)+f(t-\sigma)-2f(t)=t^q\varphi(\sigma/t)$ for $t>0$ and $\sigma>0$, so for $t>0$
+
+$$
+G'(t)=p\,t^q\,\varphi(1/t)\Bigl[Y-\frac{\varphi(\beta/t)}{\varphi(1/t)}\Bigr].
+$$
+
+The monotonicity just proved says that $\log\varphi(e^y)$ is a concave function of $y$, so the ratio $\varphi(\beta/t)/\varphi(1/t)$ is non-increasing in $t$, and it equals $Y$ at $t=\beta$. Therefore $G$ is non-increasing on $(0,\beta]$ and non-decreasing on $[\beta,\infty)$.
+
+Now let $i,j,k$ be the three indices. For real numbers $x_1,x_2,x_3$ take $z=\frac{1-\beta}2(x_i+x_j)+\beta x_k$ and put $b=G(\beta)/(1-\beta)^p$. With $\sigma=\frac12(x_i+x_j)-x_k$ and $t'=\frac12(x_i-x_j)$ we have $x_i-x_k=\sigma+t'$, $x_j-x_k=\sigma-t'$, $x_i-x_j=2t'$, $x_i-z=\beta\sigma+t'$, $x_j-z=\beta\sigma-t'$ and $x_k-z=-(1-\beta)\sigma$. For $\sigma\ne0$ apply $G(t)\ge G(\beta)$ to $t=t'/\sigma$ and multiply by $|\sigma|^p$; for $\sigma=0$ both sides of the next display equal $2|t'|^p$. Thus
+
+$$
+Y\bigl(|x_i-x_k|^p+|x_j-x_k|^p\bigr)+(1-Y)\,2^{1-p}|x_i-x_j|^p\ge|x_i-z|^p+|x_j-z|^p+b\,|x_k-z|^p .
+$$
+
+Applying this pointwise to the functions and integrating gives $\|x_i-z\|_p^p+\|x_j-z\|_p^p+b\,\|x_k-z\|_p^p\le\bigl[2Y+(1-Y)2^{1-p}\bigr]D^p$.
+
+The third step records closed forms. Take $\beta=r/(2+r)$ with $r>0$, and let $\psi(u)=(1+u)^q-u^q$ and
+
+$$
+E(r)=(h+2)\,\psi(1/r)-2,\qquad B(r)=(h-r)(1+r)^q+r^{q+1}+(h+1)r+h .
+$$
+
+Then $\varphi(1)=h$ and $\varphi(1/\beta)=\varphi(1+2/r)=E(r)$, so $Y=h/E$. Substituting this into $(2+r)^pG(\beta)=Y\bigl[2^p(1+r)^p+2^p-2r^p\bigr]-(2^p-2)r^p$ and simplifying gives $b=B/E$. With $a=(2h+3)/(h+2)$ and
+
+$$
+M=2+\frac BE,\qquad U=3+a\Bigl(\frac{h(h+3)}E-1\Bigr),
+$$
+
+we have $(h+3)\bigl[2Y+(1-Y)2^{1-p}\bigr]=U$, and the conclusion of the second step reads $\|x_i-z\|_p^p+\|x_j-z\|_p^p+b\,\|x_k-z\|_p^p\le U D^p/(h+3)$.
+
+The fourth step uses Hölder's inequality. Let the weights be $\mu_k=b/M$, $\mu_i=(1+d)/M$ and $\mu_j=(1-d)/M$ with $0\le d<1$. Put $p'=1+1/q$ and $\varkappa(d)=\frac12\bigl[(1+d)^{p'}+(1-d)^{p'}\bigr]$. Writing $\mu_l\|x_l-z\|_p$ as $\mu_lc_l^{-1/p}\cdot c_l^{1/p}\|x_l-z\|_p$ with $c_i=c_j=1$ and $c_k=b$ (here $b=B/E>0$, as the beginning of the sixth step shows), Hölder's inequality gives
+
+$$
+\Bigl(\sum_l\mu_l\|x_l-z\|_p\Bigr)^p\le\Bigl(\mu_i^{p'}+\mu_j^{p'}+\mu_k^{p'}b^{-1/q}\Bigr)^q\,\frac{U D^p}{h+3}=\Bigl[1+\frac2M\bigl(\varkappa(d)-1\bigr)\Bigr]^q\,\frac UM\cdot\frac{D^p}{h+3}.
+$$
+
+So $\sum_l\mu_l\|x_l-z\|_p\le\rho D$ as soon as the $q$-th power of the bracket is at most $M/U$.
+
+The fifth step chooses the center. Let weights $\mu$ be given. If some $\mu_k\ge1-\rho$, take $z=x_k$; then $\sum_l\mu_l\|x_l-x_k\|_p\le(1-\mu_k)D\le\rho D$. Otherwise every $\mu_l$ lies in $(2\rho-1,1-\rho)$. Choose $k$ maximizing $|\mu_k-\frac13|$ and put $d=|\mu_i-\mu_j|/(\mu_i+\mu_j)$. The other two deviations $\mu_i-\frac13$ and $\mu_j-\frac13$ add up to $-(\mu_k-\frac13)$ and are at most $|\mu_k-\frac13|$ in absolute value, so they do not have opposite signs and their difference is at most $|\mu_k-\frac13|$ in absolute value. The beginning of the sixth step shows that $M(r)$ is continuous and increasing in $r$, tends to $2$ as $r\to0$, and satisfies $M(1)=3$ and $M(4/3)\ge\frac72$. Since $\rho\ge3^{-1/2}$, the number $2/(1-\mu_k)$ lies in $\bigl(\frac1{1-\rho},\frac2\rho\bigr)\subset\bigl[\frac{3+\sqrt3}2,2\sqrt3\bigr]$, so there is $r\in(0,\frac43)$ with $M(r)=2/(1-\mu_k)$. Then $\mu_k=b/M$ and $\mu_i+\mu_j=2/M$, the weights have the form of the fourth step, and $d\le\frac M2\cdot\frac{2|M-3|}{3M}=|M-3|/3$. Because $\varkappa$ is increasing on $[0,1)$, everything reduces to the following: for $q\in[2,3]$ and $r>0$ with $\frac{3+\sqrt3}2\le M(r)\le2\sqrt3$,
+
+$$
+\Bigl[1+\frac2M\Bigl(\varkappa\bigl(\tfrac{|M-3|}3\bigr)-1\Bigr)\Bigr]^q\le\frac MU .
+$$
+
+The sixth step proves this inequality. Put $g=qh/2$, $\alpha=(h+1)/(h+2)=1-2^{-q}\in[\frac34,\frac78]$ (so $a=1+\alpha$), $\epsilon=q-2\in[0,1]$, $\tau=1.05\,(q+1)/(9q)\le0.175$, and $S=B-h(h+3)$, $V=h(h+3)-E$. Then
+
+$$
+M-3=\frac{S+V}E,\qquad M-U=\frac{S-\alpha V}E .
+$$
+
+We first list the facts needed. First, $h\ge q$: the function $2^q-2-q$ vanishes at $q=2$ and has positive derivative. Second, direct computation gives $B(1)=E(1)=h(h+3)$, $B'(1)=g(h+1)$, $B'(0)=(q+1)h$ and $B''(r)=q(1+r)^{q-2}\bigl[h(q-1)-2-(q+1)r\bigr]+q(q+1)r^{q-1}$. By the mean value theorem $(1+r)^\epsilon-r^\epsilon\le\epsilon r^{\epsilon-1}$, so $r^{q-1}\ge(r-\epsilon)(1+r)^\epsilon$ and therefore $B''(r)\ge q(q-1)(h-q)(1+r)^{q-2}\ge0$. Since also $B(0)=2h>0$, the function $B$ is convex, increasing and positive. Third, $\psi'>0$, $\psi''=q(q-1)\bigl[(1+u)^{q-2}-u^{q-2}\bigr]\ge0$ and $\psi'''=q(q-1)(q-2)\bigl[(1+u)^{q-3}-u^{q-3}\bigr]\le0$, with $\psi(0)=1$, $\psi(1)=h+1$, $\psi'(1)=g$ and $\psi''(1)=q(q-1)(h-2)/4$. Hence $E$ is decreasing in $r$ with $E>h$, and $M$ is continuous and increasing in $r$; as $r\to0$ we have $B\to2h$, $E\to\infty$ and $M\to2$, while $M(1)=3$. Fourth, $M(4/3)\ge\frac72$: by the tangent line, $B(4/3)\ge h(h+3)+g(h+1)/3\ge h(4h+10)/3$; by the convexity of $\psi$, $\psi(3/4)\le\frac14\psi(0)+\frac34\psi(1)=(3h+4)/4$, so $E(4/3)\le h(3h+10)/4$; thus $B/E\ge\frac43(4h+10)/(3h+10)$, and the right side increases with $h$ and equals $\frac32$ at $h=2$. In particular $M(r)\le2\sqrt3$ forces $r<\frac43$. Fifth, $\psi''(1)/(2\psi'(1))=(q-1)(h-2)/(4h)\ge\epsilon/3$: after cross-multiplication this is $2^q(5-q)\ge4(q+1)$; the function $q\ln2+\ln(5-q)-\ln(q+1)-\ln4$ vanishes at $q=2$ and at $q=3$ and has second derivative $(q+1)^{-2}-(5-q)^{-2}\le0$, so it is non-negative on $[2,3]$.
+
+Put $t=r-1$ and $\delta=t/r=1-1/r$; let $K=0$ when $r\le1$ and $K=\epsilon/3$ when $r\ge1$. By the convexity of $B$, $S\ge S_0=g(h+1)\,t$. Also $V=(h+2)\bigl[\psi(1)-\psi(1/r)\bigr]$: for $r\le1$ by the convexity of $\psi$, and for $r\ge1$ by $\psi'''\le0$ (so $\psi''\ge\psi''(1)$ on $[1/r,1]$) and the fifth fact, we get $V\le V_0=g(h+2)(\delta-K\delta^2)$ in both cases. From $\alpha(h+2)=h+1$ and $t-\delta=t^2/r$,
+
+$$
+\begin{aligned}
+S_0-\alpha V_0&=g(h+1)\frac{t^2}r\Bigl(1+\frac Kr\Bigr)\ge0,\\
+S_0+V_0&=g\,t\Bigl[(h+1)+\frac{h+2}r(1-K\delta)\Bigr],\\
+h(h+3)-V_0&=g\Bigl[\frac{2(h+3)}q-(h+2)(\delta-K\delta^2)\Bigr].
+\end{aligned}
+$$
+
+Let $\Gamma(\varsigma,v)=\bigl(h(h+3)-v\bigr)(\varsigma-\alpha v)-\tau(\varsigma+v)^2$, so that $\Gamma(S,V)=E^2\bigl[(M-U)-\tau(M-3)^2\bigr]$. We show that $\Gamma(S,V)\ge\Gamma(S_0,V)\ge\Gamma(S_0,V_0)\ge0$ whenever $M(r)\le2\sqrt3$. For $\varsigma\in[S_0,S]$, the derivative $\partial\Gamma/\partial\varsigma$ at $(\varsigma,V)$ equals $E-2\tau(\varsigma+V)\ge E\bigl(1-2\tau\max(M-3,0)\bigr)>0$, because $2\tau(M-3)\le0.35\cdot0.47$. This gives the first inequality. For $v\in[V,V_0]$, $-\partial\Gamma/\partial v$ at $(S_0,v)$ equals $(S_0-\alpha v)+\alpha\bigl(h(h+3)-v\bigr)+2\tau(S_0+v)$, and its first term is at least $S_0-\alpha V_0\ge0$. For $r\ge1$ we have $S_0\ge0$ and $v\ge V\ge0$, and $v\le V_0<g(h+2)/4<h(h+3)$ because $\delta<\frac14$ and $h(h+3)=2g(h+3)/q\ge\frac23g(h+3)$; all three terms are non-negative. For $r\le1$ we have $v\le V_0\le0$ and $|S_0|=\alpha r|V_0|\le\alpha|v|$, so the last two terms add up to at least $\alpha h(h+3)+|v|\bigl[\alpha-2\tau(1+\alpha)\bigr]\ge0$, because $\alpha(1-2\tau)\ge0.75\cdot0.65>0.35\ge2\tau$. This gives the second inequality.
+
+It remains to prove $\Gamma(S_0,V_0)\ge0$. It vanishes for $t=0$; for $t\ne0$ divide by $g^2t^2$. Consider first $r\le1$, where $K=0$. After multiplication by $r^2$ the claim is $(h+1)\bigl[\frac{2(h+3)}q\,r+(h+2)(1-r)\bigr]-\tau\bigl[(h+1)r+(h+2)\bigr]^2\ge0$. The left side is concave in $r$, so it suffices to check $r=0$ and $r=1$. At $r=0$ it equals $(h+2)^2(\alpha-\tau)>0$. At $r=1$, after division by $(h+2)^2$ and multiplication by $9q$, it is $18\alpha(2-\alpha)-1.05\,(q+1)(1+\alpha)^2$; here $\alpha(2-\alpha)=1-4^{-q}\ge\frac{15}{16}$, so it is at least $16.875-1.05\cdot4\cdot(15/8)^2>2$.
+
+Consider next $1\le r<\frac43$. Put $u=1/r\in(\frac34,1]$, so $\delta=1-u$ and $K=\epsilon/3\le\frac13$. After division by $(h+2)^2$ the claim is $\mathcal N(u)\ge\tau\,\mathcal D(u)^2$ with
+
+$$
+\mathcal N(u)=\alpha\,u(1+Ku)\Bigl[\frac{2(2-\alpha)}q-\delta+K\delta^2\Bigr],\qquad
+\mathcal D(u)=\alpha+u(1-K\delta).
+$$
+
+The quotient $\mathcal N/\mathcal D^2$ is increasing in $u$ on $[\frac34,1]$. The bracket is at most $2(2-\alpha)/q\le\frac54$ and at least $\frac23-\frac14$, and its derivative in $u$ is $1-2K\delta\ge1-K/2$, so $\mathcal N'/\mathcal N\ge1+\frac K{1+K}+\frac45\bigl(1-\frac K2\bigr)\ge\frac95+\frac7{20}K$. On the other hand $0<\mathcal D'=1-K+2Ku\le1+K$ and $\mathcal D\ge\mathcal D(\frac34)\ge\frac34+\frac34\cdot\frac{11}{12}=\frac{23}{16}$, so $2\mathcal D'/\mathcal D\le\frac{32}{23}(1+K)$. The difference of the two bounds is at least $\frac{47}{115}-\frac{479}{460}K$, which is positive for $K\le\frac13$. So it suffices to check $u=\frac34$, where
+
+$$
+\frac{\mathcal N}{\mathcal D^2}=\frac{\alpha}{\bigl(\alpha+\frac34(1-\frac\epsilon{12})\bigr)^2}\cdot\frac34\Bigl(1+\frac\epsilon4\Bigr)\Bigl[\frac{2(2-\alpha)}q-\frac14+\frac\epsilon{48}\Bigr].
+$$
+
+By the convexity of $2^q$ we have $2^q\le4(1+\epsilon)$, that is, $\alpha\le\alpha_1=(3+4\epsilon)/(4(1+\epsilon))$. The first factor is decreasing in $\alpha$ for $\alpha\ge\frac34(1-\frac\epsilon{12})$, and so is the bracket, so replacing $\alpha$ by $\alpha_1$ can only decrease the right side. With $\alpha_1$ and $q=2+\epsilon$ we get $\mathcal D=(24+27\epsilon-\epsilon^2)/(16(1+\epsilon))$, the bracket becomes $(96+62\epsilon-9\epsilon^2+\epsilon^3)/(48(1+\epsilon)(2+\epsilon))$, and $\tau=1.05\,(3+\epsilon)/(9(2+\epsilon))$. After multiplication by $9216(1+\epsilon)^2(2+\epsilon)$, the inequality $\mathcal N\ge\tau\mathcal D^2$ becomes
+
+$$
+9(3+4\epsilon)(4+\epsilon)(96+62\epsilon-9\epsilon^2+\epsilon^3)\ge4.2\,(3+\epsilon)(24+27\epsilon-\epsilon^2)^2 ,
+$$
+
+and the left side minus the right side equals $3110.4+4363.2\,\epsilon-937.8\,\epsilon^2-1378.8\,\epsilon^3+61.2\,\epsilon^4+31.8\,\epsilon^5$, which is at least $3110.4+(4363.2-2316.6)\epsilon>0$ for $0\le\epsilon\le1$.
+
+Thus $M-U\ge\tau(M-3)^2$ whenever $\frac{3+\sqrt3}2\le M\le2\sqrt3$, and in particular $U\le M$. It remains to deduce the inequality of the fifth step. Put $d_*=|M-3|/3\le0.2114$; the fifth step reduced everything to the case $d=d_*$. The binomial series gives $\varkappa(d_*)-1=\sum_{j\ge1}\binom{p'}{2j}d_*^{2j}$ with $\binom{p'}2=(q+1)/(2q^2)$; the ratio of consecutive coefficients, $(2j-p')(2j+1-p')/((2j+1)(2j+2))$, lies between $0$ and $1$ and is at most $\frac5{54}$ for $j=1$, because $p'\ge\frac43$. Hence $\varkappa(d_*)-1\le\frac{q+1}{2q^2}d_*^2\bigl[1+\frac5{54}\frac{d_*^2}{1-d_*^2}\bigr]\le1.005\,\frac{q+1}{2q^2}d_*^2$. Let $\xi=\frac2M(\varkappa(d_*)-1)$; then $\xi\le1.005\,\frac{q+1}{9q^2}\cdot\frac{(M-3)^2}M$. Here $(q+1)/q^2\le\frac34$, and $(M-3)^2/M$ is decreasing for $M\le3$ and increasing for $M\ge3$, with values below $0.17$ and $0.07$ at the two ends of the interval, so $\xi\le0.0143$. By the mean value theorem, $(1+\xi)^q-1\le q\xi(1+\xi)^{q-1}\le1.0143^2\,q\xi$. Therefore
+
+$$
+U\bigl[(1+\xi)^q-1\bigr]\le M\cdot1.0143^2\,q\xi\le1.005\cdot1.0143^2\cdot\frac{q+1}{9q}(M-3)^2\le\tau(M-3)^2\le M-U ,
+$$
+
+that is, $(1+\xi)^q\le M/U$ (note that $U>3-a>1$). This proves the real side. As before, Helly's theorem then shows that for $3\le p\le4$ finitely many points lying in one two-dimensional real affine subspace of $L_p(m)$ have a center in that plane satisfying the same bound, whatever their number.
+
+The condition $p\le4$ cannot be dropped. Take three functions $x_1,x_2,x_3$ of norm one with pairwise disjoint supports, so that $\Delta_p=2$. For every point $z=\sum_i\nu_ix_i$ of their affine plane, with $\sum_i\nu_i=1$, we have $\|x_i-z\|_p^p=|1-\nu_i|^p+\sum_{j\ne i}|\nu_j|^p$, and the average of the three is $\frac13\sum_i\bigl(|1-\nu_i|^p+2|\nu_i|^p\bigr)$. The function $\nu\mapsto|1-\nu|^p+2|\nu|^p$ is convex, so this average is at least its value $(2^p+2)/3^p$ at $\nu=\frac13$. Hence $\max_i\|x_i-z\|_p^p\ge\frac{1+2^{p-1}}{3^p}\Delta_p$. For $p>4$ we have $3^{p/2}<1+2^{p-1}$, so the right side is strictly larger than $\Delta_p/(1+2^{p-1})$, while some center in the ambient space still stays within the latter bound. Thus, for $p\ge3$, every three sites admit a center in their triangle within the bound $\Delta_p/(1+2^{p-1})$ exactly when $p\le4$. Whether a center in the triangle stays within this bound for $2<p<3$ is not discussed here; the matrix result for those exponents uses the minimal center in the ambient space.
+
+Finally, the matrix side. It uses a literature result, not formalized in this book: for Hermitian matrices $H_1,H_2$ of the same order there is a positive measure $\mu_{H_1,H_2}$ on the plane $\mathbb R^2$ such that for every $p>0$ and all real $y_1,y_2$
+
+$$
+\operatorname{Tr}|y_1H_1+y_2H_2|^p=p(p+1)\int_{\mathbb R^2}|y_1u_1+y_2u_2|^p\,d\mu_{H_1,H_2}(u_1,u_2);
+$$
+
+consequently the span of any two elements of $S_p$ is isometric to a subspace of some $L_p(\mu)$ (O. Heinävaara, *Tracial joint spectral measures*, [arXiv:2310.03227v1, Theorem 1.4 and Corollary 1.5](https://arxiv.org/abs/2310.03227v1)). Let $X_1,X_2,X_3$ be Hermitian matrices of the same order and take $H_1=X_1-X_3$ and $H_2=X_2-X_3$. In the real space $L_p(\mu_{H_1,H_2})$ take the functions $x_1=(p(p+1))^{1/p}u_1$, $x_2=(p(p+1))^{1/p}u_2$ and $x_3=0$. The displayed identity says that every real linear combination of the differences $x_i-x_j$ has the same norm as the same combination of the differences $X_i-X_j$ has in the Schatten norm. Applying the result above to these three functions gives $z=\sum_i\nu_ix_i$ with $\nu_i\ge0$ and $\sum_i\nu_i=1$; with $Z=\sum_i\nu_iX_i$, the norm of $X_i-Z=\sum_j\nu_j(X_i-X_j)$ equals $\|x_i-z\|_p$, so $\max_i\|X_i-Z\|_p^p\le\Delta_p(X)/(1+2^{p-1})$. General complex matrices are replaced by the Hermitian matrices $\begin{pmatrix}0&X\\X^*&0\end{pmatrix}$; then $Z$ has the same shape, and its upper right block is a center for the original list. The passage to $S_p$ is as before. Hence $J_3(S_p)^p\le1/(1+2^{p-1})$ for $3\le p\le4$, while the lower bound $J_3(S_p)\ge J_3(L_p)$ was obtained for every $p>1$ at the end of the derivation for exponents from two to three. For $p=3$ and $p=4$ the equality was proved above without the literature result; for $3<p<4$ it depends on it.
+
 **Four sites at exponent four: the exact value (`manual derivation`).** $J_4(S_4)^4=9/56$. The lower bound is [@thm-appe-lp-jung-s4-four-lower]; the upper bound is $F\le\frac9{56}\Delta_4(X)$ for every list of four sites. This derivation is not formalized and is not counted as Lean-verified.
 
 Keep the setting and the notation of the derivation of the upper bound for general $k$, with $k=4$, and write $\eta=\sum_i\mu_i^2$. If $F=0$ there is nothing to prove, so let $F>0$. There $W=F+2T+E\le(1-\eta)\Delta_4(X)/2$, so it is enough to prove
@@ -707,5 +839,5 @@ $$
 Every step is an equality for the four matrices $u_i$ of the witness above with $k=4$: there $\mu_i=\frac14$, $F=2$, $(u_i+u_j)^2=\frac23I$ for $i\ne j$, $\bar A=0$, $\Theta=\frac14I$ and $W=\frac73F$.
 
 ::: {.problem #prob-appe-lp-jung-schatten title="Exact Schatten radii and separation at general exponents"}
-The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give seven results. For every $k\ge2$ and every real $p$ with $2\le p\le3$, $J_k(S_p)=J_k(L_p)$. For every real $p\ge2$ and every $k\ge2$, $J_k(S_p)^p\le(k-1)/(2(k+p-2))$, so $\sup_kJ_k(S_p)=\sup_kJ_k(L_p)=2^{-1/p}$. For every $k\ge4$, $J_k(S_p)>J_k(L_p)$ at every real $p>3$, so for $k\ge4$ the two constants are equal exactly when $p\le3$. For three sites, $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ at every real $p>4$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$. For three sites, $J_3(S_4)=J_3(L_4)$. For four sites, $J_4(S_4)^4=9/56$. So at exponent four the matrix constant exceeds the real one exactly when $k\ge4$. Determine the exact value of $J_4(S_6)$, of $J_k(S_4)$ for $k\ge5$, and of $J_3(S_p)$ for $p>4$. Is $J_3(S_p)=J_3(L_p)$ for $3<p<4$?
+The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give eight results, the last of which also uses a literature result not formalized in this book. For every $k\ge2$ and every real $p$ with $2\le p\le3$, $J_k(S_p)=J_k(L_p)$. For every real $p\ge2$ and every $k\ge2$, $J_k(S_p)^p\le(k-1)/(2(k+p-2))$, so $\sup_kJ_k(S_p)=\sup_kJ_k(L_p)=2^{-1/p}$. For every $k\ge4$, $J_k(S_p)>J_k(L_p)$ at every real $p>3$, so for $k\ge4$ the two constants are equal exactly when $p\le3$. For three sites, $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ at every real $p>4$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$. For three sites, $J_3(S_4)=J_3(L_4)$. For four sites, $J_4(S_4)^4=9/56$. So at exponent four the matrix constant exceeds the real one exactly when $k\ge4$. For three sites, $J_3(S_p)=J_3(L_p)$ also for $3<p<4$, so for three sites the two constants are equal exactly when $p\le4$. Determine the exact value of $J_4(S_6)$, of $J_k(S_4)$ for $k\ge5$, and of $J_3(S_p)$ for $p>4$.
 :::
