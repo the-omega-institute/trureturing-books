@@ -263,7 +263,7 @@ $\mathcal{J}_2(\mathbb{F}_4)$ 共有 $4^3=64$ 个射流，不可逆的 $16$ 个�
 
 **可计算性。** 上面四条定理对任意含幺交换环成立，不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
 
-**文献结果。** 不经除法定义的高阶导数归属 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937）。同样的构造对每个 $k$ 给出 $P^{[k]}$，满足 $k!\,P^{[k]}=P^{(k)}$，并在 $R[\eta]/(\eta^{N+1})$ 中一次读到 $N$ 阶。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, Colloq. Géom. Différ. Strasbourg, CNRS, 1953），其在综合微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006）。
+**文献结果。** 不经除法定义的高阶导数，见 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)）。同样的构造对每个 $k$ 给出 $P^{[k]}$，满足 $k!\,P^{[k]}=P^{(k)}$，并在 $R[\eta]/(\eta^{N+1})$ 中一次读到 $N$ 阶。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953），其在综合微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)）。
 :::
 
 回到开头的问题。换掉系数环以后，环的结构、代入读出和求逆都留了下来，只有两处措辞必须收紧：“非零”改为“可逆”，“二阶导数的一半”改为“二阶除幂导数”。第七章在 $\mathbb{Q}$ 上看到的，是这两对说法恰好重合的情形。

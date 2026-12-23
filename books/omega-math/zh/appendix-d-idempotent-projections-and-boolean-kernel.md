@@ -111,7 +111,7 @@ $$
 
 逐轴验证即可。若某根轴上有一个映射是恒等，三条在该轴上都成立。若两个都是常值 $b_i,c_i$，则复合分别为 $b_i$ 与 $c_i$；$b_i=c_i$ 时三条都成立，$b_i\ne c_i$ 时交集为空，而复合的像非空，三条都不成立。
 
-单轴的 $25$ 对中，可交换的有 $9+4=13$ 对，所以 $125^2=15625$ 对里有 $13^3=2197$ 对可交换。同样的逐轴观察还表明 $\mathcal E_{125}$ 对 $\star$ 封闭，且恒有 $P\star Q\star P=P\star Q$。在半群理论中，这样的结构叫左正则带（`文献结果`，K. S. Brown, “Semigroups, Rings, and Markov Chains”, *J. Theoret. Probab.* **13**(3), 871–938, 2000）。
+单轴的 $25$ 对中，可交换的有 $9+4=13$ 对，所以 $125^2=15625$ 对里有 $13^3=2197$ 对可交换。同样的逐轴观察还表明 $\mathcal E_{125}$ 对 $\star$ 封闭，且恒有 $P\star Q\star P=P\star Q$。在半群理论中，这样的结构叫左正则带（`文献结果`，K. S. Brown, “Semigroups, Rings, and Markov Chains”, *J. Theoret. Probab.* **13**(3), 871–938, 2000, [10.1023/A:1007822931408](https://doi.org/10.1023/A:1007822931408)）。
 :::
 
 现在可以回答平行平面的谜题。空集不在 $125$ 个像之中，所以两条矛盾的断言找不到一个字来表示它们的合取，复合便退回到左边那条断言。要得到完整的布尔运算，应当让所有断言至少共享一个点。
@@ -234,7 +234,7 @@ $x\sqcup \kappa_6(x)=63$ 逐轴要求状态为 `00` 或 `11`，所以恰对 $\{0
 ::: {.remark #rem-om-appd-paraconsistent-reading title="次协调读法的身份（MODEL 与文献结果）"}
 “$42$ 是一条亦真亦假的断言”是诠释（`MODEL`），[@thm-om-appd-kappa-fixed-points] 只涉及对合与不动点。
 
-单轴上的后承语义已有经典文献（`文献结果`）。取“告知为真”的状态 `10`、`11` 为指定值，要求前提都取指定值时结论也取指定值，便得到一级衍推的四值语义，见 J. M. Dunn（“Intuitive Semantics for First-Degree Entailments and ‘Coupled Trees’”, *Philos. Stud.* **29**, 149–168, 1976）与 N. D. Belnap Jr.（“A Useful Four-Valued Logic”, in *Modern Uses of Multiple-Valued Logic*, Reidel, 5–37, 1977）。它不会由矛盾推出一切：$A$ 取 `10` 时 $A$ 与 $\neg A$ 都取指定值，而另一命题 $B$ 可以取 `00`。去掉 `01` 后，三值片段给出 G. Priest 的悖论逻辑的语义（“The Logic of Paradox”, *J. Philos. Logic* **8**(1), 219–241, 1979）。
+单轴上的后承语义已有经典文献（`文献结果`）。取“告知为真”的状态 `10`、`11` 为指定值，要求前提都取指定值时结论也取指定值，便得到一级衍推的四值语义，见 J. M. Dunn（“Intuitive Semantics for First-Degree Entailments and ‘Coupled Trees’”, *Philos. Stud.* **29**, 149–168, 1976, [10.1007/BF00373152](https://doi.org/10.1007/BF00373152)）与 N. D. Belnap Jr.（“A Useful Four-Valued Logic”, in *Modern Uses of Multiple-Valued Logic*, Reidel, 5–37, 1977, [10.1007/978-94-010-1161-7_2](https://doi.org/10.1007/978-94-010-1161-7_2)）。它不会由矛盾推出一切：$A$ 取 `10` 时 $A$ 与 $\neg A$ 都取指定值，而另一命题 $B$ 可以取 `00`。去掉 `01` 后，三值片段给出 G. Priest 的悖论逻辑的语义（“The Logic of Paradox”, *J. Philos. Logic* **8**(1), 219–241, 1979, [10.1007/BF00258428](https://doi.org/10.1007/BF00258428)）。
 
 尚缺的是把两处否定放进同一个系统。$\neg$ 作用于高六位的投影开关，$\kappa_6$ 作用于低六位的状态，两者的定义域不同。怎样的后承关系能同时尊重 $\mathcal B_8$ 的布尔运算、$\star$ 的复合与 $\kappa_6$ 的否定，列入[总览页的开放问题](appendix-d.md#sec-om-appd-open)。
 :::
@@ -256,7 +256,7 @@ $$
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="文献归属与证据分层"}
-四个定理盒之外的计数与等价均为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。类演算意义下的布尔代数归属 G. Boole（*An Investigation of the Laws of Thought*, 1854），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908）。
+四个定理盒之外的计数与等价均为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。把逻辑写成类的代数演算，见 G. Boole（*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)）。
 
 “以幂等操作取代集合容器”是 `MODEL`。它在本页的数学内容是 $125$ 个轴平行子空间与 $125$ 个操作的双射，不为 ZFC 中的任意子集、幂集或无穷集合提供表示。
 :::

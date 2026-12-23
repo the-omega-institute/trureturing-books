@@ -290,9 +290,9 @@ $$
 :::
 
 ::: {.remark #rem-om-appd-crt-literature title="文献归属与证据分层（文献结果）"}
-两两互素模数的同余组见《孙子算经》卷下第 26 题“物不知数”；一般解法及本节所用的重构系数见 C. F. Gauss，*Disquisitiones Arithmeticae*，Fleischer，1801，§36。伯努利数分母的定理见 K. G. C. von Staudt，“Beweis eines Lehrsatzes, die Bernoullischen Zahlen betreffend”，*J. Reine Angew. Math.* **21**，372–374，1840，以及 T. Clausen，“Theorem”，*Astron. Nachr.* **17**，351–352，1840。用余数坐标做机器算术见 H. L. Garner，“The Residue Number System”，*IRE Trans. Electron. Comput.* **EC-8**(2)，140–147，1959；进位传播受限的冗余记数法见 A. Avizienis，“Signed-Digit Number Representations for Fast Parallel Arithmetic”，*IRE Trans. Electron. Comput.* **EC-10**(3)，389–400，1961。
+两两互素模数的同余组见《孙子算经》卷下第 26 题“物不知数”；一般解法及本节所用的重构系数见 C. F. Gauss，*Disquisitiones Arithmeticae*，Fleischer，1801，第 36 条，[10.5479/sil.324926.39088000932822](https://doi.org/10.5479/sil.324926.39088000932822)。伯努利数分母的定理见 K. G. C. von Staudt，“Beweis eines Lehrsatzes, die Bernoullischen Zahlen betreffend”，*J. Reine Angew. Math.* **21**，372–374，1840，[10.1515/crll.1840.21.372](https://doi.org/10.1515/crll.1840.21.372)，以及 T. Clausen，“Theorem”，*Astron. Nachr.* **17**，351–352，1840，[10.1002/asna.18400172204](https://doi.org/10.1002/asna.18400172204)。用余数坐标做机器算术见 H. L. Garner，“The Residue Number System”，*IRE Trans. Electron. Comput.* **EC-8**(2)，140–147，1959，[10.1109/TEC.1959.5219515](https://doi.org/10.1109/TEC.1959.5219515)；进位传播受限的冗余记数法见 A. Avizienis，“Signed-Digit Number Representations for Fast Parallel Arithmetic”，*IRE Trans. Electron. Comput.* **EC-10**(3)，389–400，1961，[10.1109/TEC.1961.5219227](https://doi.org/10.1109/TEC.1961.5219227)。
 
-潜无穷与实无穷的区分可追溯到亚里士多德《物理学》第三卷；反对把无穷当作已完成的量，见 Gauss 1831 年 7 月 12 日致 H. C. Schumacher 的信。本节对潜无穷的使用是 `MODEL` 读法，不把它归给上述算术文献。
+潜无穷与实无穷的区分可追溯到亚里士多德《物理学》第三卷；反对把无穷大量当作已完成之物来用，见 Gauss 1831 年 7 月 12 日致 H. C. Schumacher 的信（*Briefwechsel zwischen C. F. Gauss und H. C. Schumacher*，C. A. F. Peters 编，第 2 卷，第 396 号，268–271，Altona，1860）。那封信反驳的是一个借助无穷大三角形的平行线论证，谈的不是集合论。本节对潜无穷的使用是 `MODEL` 读法，不把它归给上述算术文献。
 :::
 
 本节处理的都是整数，每次展开都会停止。下一节 [佩尔嵌套区间流与可计算实数](appendix-d-pell-interval-streams.md#sec-om-appd-pell-streams)转向不会停止的展开：每一步仍是有限的有理算术，输出的区间却一层套一层地收缩。
