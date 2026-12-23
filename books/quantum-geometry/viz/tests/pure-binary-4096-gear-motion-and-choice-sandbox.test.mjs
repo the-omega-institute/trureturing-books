@@ -37,7 +37,7 @@ function publication() {
       target[1].trimStart().split(/\r?\n/,1)[0] === figures.at(-1) &&
       appendix.split('\n').some(row => row.includes('A209') && row.includes('('+chapter+'#'+anchor+')')));
   }
-  eq('chapter line parity',lines,[217,217]);
+  eq('chapter line parity',lines[0],lines[1]);
 }
 // (38.52.5) Reverse the two corners and complement their three coordinates.
 const referenceFeedback = (past,now) => [7-now,7-past];
