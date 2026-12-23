@@ -105,10 +105,12 @@
 
 ::: {.theorem #thm-ch39-nonlinear-octant-canonical-rule lean="D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.canonical_rule" title="达到半径四的单调旋转等变更新"}
 对每个 $r\ge4$，定义
+
 $$
 (T_r x)_p=\bigvee_{d_H(i,j)\le1}\;\bigwedge_{q\in B_i\cap N_r(p)}x_q,
 \qquad p\in B_j.
 $$
+
 则 $T_r$ 具有体素局部半径 $r$，且满足 $U\circ T_r=G\circ U$。它对输入比特单调，固定全零与全一状态，并与立方体所有带符号坐标置换（含保定向旋转）对易。
 :::
 

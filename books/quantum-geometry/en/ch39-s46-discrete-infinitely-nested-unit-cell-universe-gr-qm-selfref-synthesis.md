@@ -105,10 +105,12 @@ For target $B_{000}$, use one hole per participating block, taking the holes in 
 
 ::: {.theorem #thm-ch39-nonlinear-octant-canonical-rule lean="D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.canonical_rule" title="A monotone rotation-equivariant update attaining radius four"}
 For each $r\ge4$, set
+
 $$
 (T_r x)_p=\bigvee_{d_H(i,j)\le1}\;\bigwedge_{q\in B_i\cap N_r(p)}x_q,
 \qquad p\in B_j.
 $$
+
 Then $T_r$ has voxel locality $r$ and satisfies $U\circ T_r=G\circ U$. It is monotone in the input bits, fixes the all-zero and all-one arrays, and commutes with every signed axis permutation of the cube, including its proper rotations.
 :::
 
