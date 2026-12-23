@@ -52,7 +52,7 @@ H_C(u)&=\sum_{j=-23}^{23}\operatorname{sinc}(41(u-j)/120)^6 .
 \end{aligned}
 $$
 
-每个 $M_i$ 都是偶数，所以符号条件与 C.14.1 相同：在正半轴，$H_j$ 于开框外非正，在框端点为零。乘积的傅里叶变换是各因子变换的卷积，支撑相加，落在 $[-\sum_ic_iM_i,\sum_ic_iM_i]$ 内；计数窗有 $6\cdot41/120=41/20$。所以三个 $\widehat H$ 的支撑都在 $[-41/20,41/20]$ 内，而 $\log7<41/20<\log8$，素数和只含 $n=2,3,4,5,7$。$P_j$ 关于 $y$ 的次数是 $456$，核的指数之和是 $916$，于是 $H_j$ 在每个固定水平带内按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减。引理 5 只要求衰减指数大于 $1$，三个窗仍是合格的检验函数。[设计根、核的宽度与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-five-prime-power-certificate.py)
+每个 $M_i$ 都是偶数，所以符号条件与 C.14.1 相同：在正半轴，$H_j$ 于开框外非正，在框端点为零。乘积的傅里叶变换是各因子变换的卷积，支撑相加，落在 $[-\sum_ic_iM_i,\sum_ic_iM_i]$ 内；计数窗有 $6\cdot41/120=41/20$。所以三个 $\widehat H$ 的支撑都在 $[-41/20,41/20]$ 内，而 $\log7<41/20<\log8$，素数和只含 $n=2,3,4,5,7$。$P_j$ 关于 $y$ 的次数是 $456$，核的指数之和是 $916$，于是 $H_j$ 在每个固定水平带内按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减。引理 5 只要求衰减指数大于 $1$，三个窗仍是合格的检验函数。[设计根、核的宽度与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/4b94fea81ebd0ec7617db0a1d50205585166d23f/experiments/ch39-omega-research/replay/first-two-ordinates-five-prime-power-certificate.py)
 
 计数下界照 C.14.1 推导，指数 $8$ 换成 $6$。令 $c=41/120$。由 $6c^2/(6-(2.5c)^2)<0.133$，在 $|x|\le2.5$ 有 $\operatorname{sinc}(cx)^6\ge e^{-0.133x^2}$，于是
 
@@ -68,7 +68,7 @@ $$
 | $S(H_2)$ | $[1.28426,1.38092]\times10^{2834}$ |
 | $S(H_C)$ | $[10.71838726,10.71839053]$ |
 
-两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $41/20<\log8$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5,7$。同一程序的另一组设计表明，C.14.1 的单宽度窗族本身也能越过 $\log11$：取 $\operatorname{sinc}(239u/40000)^{400}$ 与 $92$ 个二重设计根，半带宽为 $239/100$，素数和含 $2,3,4,5,7,8,9$，三个检验和满足 $S(H_1)\in[1.92917,1.92919]\times10^{797}$、$S(H_2)\in[3.63267,3.63468]\times10^{793}$、$S(H_C)\in[10.68112759,10.68112761]$，计数阈值为 $3m>11.41380674$。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-five-prime-power-certificate.py)
+两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $41/20<\log8$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5,7$。同一程序的另一组设计表明，C.14.1 的单宽度窗族本身也能越过 $\log11$：取 $\operatorname{sinc}(239u/40000)^{400}$ 与 $92$ 个二重设计根，半带宽为 $239/100$，素数和含 $2,3,4,5,7,8,9$，三个检验和满足 $S(H_1)\in[1.92917,1.92919]\times10^{797}$、$S(H_2)\in[3.63267,3.63468]\times10^{793}$、$S(H_C)\in[10.68112759,10.68112761]$，计数阈值为 $3m>11.41380674$。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/4b94fea81ebd0ec7617db0a1d50205585166d23f/experiments/ch39-omega-research/replay/first-two-ordinates-five-prime-power-certificate.py)
 
 第二个框上的余量已经不大：$S(H_2)$ 的误差半径约为中心值的 $4\%$。
 
@@ -88,7 +88,7 @@ $$
 
 $F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ 于开框外非正，在框端点为零。这一点不依赖系数取什么值。$\operatorname{sinc}(su\mp k\pi)$ 是 $\operatorname{sinc}(su)$ 的平移，傅里叶支撑仍在 $[-s,s]$ 内；乘上 $\operatorname{sinc}(cu)^3$ 后，支撑在 $[-(s+3c),s+3c]=[-15/16,15/16]$ 内。平方使支撑加倍，乘多项式不扩大支撑，所以 $\widehat H_j$ 的支撑在 $[-15/8,15/8]$ 内；计数窗有 $6\cdot5/16=15/8$。由 $\log5<15/8<\log7$，素数和只含 $n=2,3,4,5$。
 
-方括号里的级数等于 $\sin(su)\,T(su)$，其中 $T(x)=\sum_{|k|\le J_j}(-1)^ka_{j,|k|}/(x-k\pi)$。它在每个固定水平带内按 $|u|^{-1}$ 衰减，于是 $H_j$ 按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减，三个窗都是引理 5 的合格检验函数。[系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-four-prime-power-certificate.py)
+方括号里的级数等于 $\sin(su)\,T(su)$，其中 $T(x)=\sum_{|k|\le J_j}(-1)^ka_{j,|k|}/(x-k\pi)$。它在每个固定水平带内按 $|u|^{-1}$ 衰减，于是 $H_j$ 按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减，三个窗都是引理 5 的合格检验函数。[系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/4b94fea81ebd0ec7617db0a1d50205585166d23f/experiments/ch39-omega-research/replay/first-two-ordinates-four-prime-power-certificate.py)
 
 计数窗的四个权都为正，指数是偶数，所以它在整个实轴非负。它在 $[0,21.1]$ 上的下界这次直接由球算术给出：把区间分成 $21100$ 个等长小段，逐段取下界，得 $H_C(u)\ge m$，其中 $m>1.00156425$，$3m>3.00469276$。
 
@@ -100,7 +100,7 @@ $F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ �
 | $S(H_2)$ | $[1.20265,1.21728]\times10^{-20}$ |
 | $S(H_C)$ | $[2.06018603,2.06018604]$ |
 
-两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $15/8<\log7$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5$。系数归一到最大绝对值为 $1$；$(u^2-L_j^2)(U_j^2-u^2)$ 在框上不超过 $1.6\times10^{-14}$，定位和的量级也相应地小。证书仍不使用任何零点的数值。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-four-prime-power-certificate.py)
+两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $15/8<\log7$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5$。系数归一到最大绝对值为 $1$；$(u^2-L_j^2)(U_j^2-u^2)$ 在框上不超过 $1.6\times10^{-14}$，定位和的量级也相应地小。证书仍不使用任何零点的数值。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/4b94fea81ebd0ec7617db0a1d50205585166d23f/experiments/ch39-omega-research/replay/first-two-ordinates-four-prime-power-certificate.py)
 
 `NUM` 作为与证书无关的对照，同一程序还能把三个窗直接在 Arb 给出的前 $20000$ 枚正纵标上求和。部分和依次约为 $9.96615\times10^{-18}$、$1.20952\times10^{-20}$ 与 $2.060186035$，都落在上表的区间内。第二个框上，$\gamma_2$ 一项约为 $3.850\times10^{-20}$，其余纵标合计约为 $-2.641\times10^{-20}$，两者绝对值之比约为 $1.46$。
 
@@ -137,7 +137,7 @@ $$
 
 就有 $S(H)\le0$。
 
-数值输入都由精确有理数与球算术常数算出。对第二个框，程序得到 $\mu_0<6.52\times10^{6}$、$\mu_1<2.31\times10^{6}$、$\Phi_1<4.77\times10^{6}$ 与 $\mathcal Q(\psi_0)<9.03\times10^{-4}$，不等式左边小于 $2.10\times10^{-5}$，右边大于 $0.9856$。对第一个框，程序得到 $\mu_0<1.07\times10^{10}$、$\mu_1<2.59\times10^{9}$、$\Phi_1<2.06\times10^{5}$ 与 $\mathcal Q(\psi_0)<2.92\times10^{-6}$，左边小于 $9.17\times10^{-5}$，右边大于 $0.9993$。在第二个框上，把框放宽到 $(21.01,21.03)$ 或去掉 $p\,F(i/2)^2$ 一项，程序都在截面矩阵正定这一步拒绝，说明证书确实依赖框宽与这一项。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction-certificate.py)
+数值输入都由精确有理数与球算术常数算出。对第二个框，程序得到 $\mu_0<6.52\times10^{6}$、$\mu_1<2.31\times10^{6}$、$\Phi_1<4.77\times10^{6}$ 与 $\mathcal Q(\psi_0)<9.03\times10^{-4}$，不等式左边小于 $2.10\times10^{-5}$，右边大于 $0.9856$。对第一个框，程序得到 $\mu_0<1.07\times10^{10}$、$\mu_1<2.59\times10^{9}$、$\Phi_1<2.06\times10^{5}$ 与 $\mathcal Q(\psi_0)<2.92\times10^{-6}$，左边小于 $9.17\times10^{-5}$，右边大于 $0.9993$。在第二个框上，把框放宽到 $(21.01,21.03)$ 或去掉 $p\,F(i/2)^2$ 一项，程序都在截面矩阵正定这一步拒绝，说明证书确实依赖框宽与这一项。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/4b94fea81ebd0ec7617db0a1d50205585166d23f/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/4b94fea81ebd0ec7617db0a1d50205585166d23f/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction-certificate.py)
 
 这个论证用到 $B<\log5$ 的地方是素数和只含 $2,3,4$。$\psi_0$ 的指数型也必须严格小于 $\tfrac12\log5$：否则 $\widetilde K$ 的指数型可以恰为 $\log5$，素数和会多出 $n=5$ 的边界项。另一条路线不用素数一侧，改用零点纵标的间隔与 Bernstein 不等式，它只能在 $B\le1121/1000$ 时对第二个框得到同一结论。[零点间隔路线的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/6353fa00efb2e4e9ee60f5d7141c8c44ba0048f7/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound-certificate.py)
 
@@ -195,7 +195,7 @@ $$
 | B | $[2.18929,2.18930]\times10^{-4}$ | $[3.18292,3.18315]\times10^{-6}$ | $[2.11266435,2.11266436]$ | $3.00501878$ |
 | C | $[1.47651,1.47653]$ | $[1.10154,1.10200]\times10^{-2}$ | $[2.27051039,2.27051040]$ | $3.00507869$ |
 
-每一组的两个定位和都为正，计数和都小于 $3m$，两个框都在计数区间内，所以各自证明：$(0,21.1]$ 内按重数恰有两枚纵标，两个框内各一枚。公式里只留 $n=2$ 一项，就能把首两枚纵标各定在一个长度不超过 $1.1$ 的区间内；添上 $n=3$ 定到 $\pm10^{-2}$，再添上 $n=4$ 定到 $\pm10^{-4}$。程序运行时核对进入素数和的素数幂恰为表中所列。证书不使用任何零点的数值。[系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-box-width-ladder-certificate.py)
+每一组的两个定位和都为正，计数和都小于 $3m$，两个框都在计数区间内，所以各自证明：$(0,21.1]$ 内按重数恰有两枚纵标，两个框内各一枚。公式里只留 $n=2$ 一项，就能把首两枚纵标各定在一个长度不超过 $1.1$ 的区间内；添上 $n=3$ 定到 $\pm10^{-2}$，再添上 $n=4$ 定到 $\pm10^{-4}$。程序运行时核对进入素数和的素数幂恰为表中所列。证书不使用任何零点的数值。[系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/4b94fea81ebd0ec7617db0a1d50205585166d23f/experiments/ch39-omega-research/replay/first-two-ordinates-box-width-ladder-certificate.py)
 
 `ARGUED / CERT` D 组的素数和是空的：四个窗的半带宽都不超过 $693/1000<\log2$，公式右边只剩 $H(i/2)$ 与伽马项。这一组只用一个定位窗，第二枚纵标靠计数夹出。记 $N(X)$ 为 $(0,X]$ 内按重数计的纵标个数。
 
