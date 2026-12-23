@@ -82,7 +82,7 @@ Four physical firewalls and signal-contact test: step along the timeline to insp
    \end{aligned} \tag{38.54.5}
    $$
 
-   At Tick `2`, Observer A's trajectory is completely blind to whether Observer B acted; at light-cone contact on Tick `3`, B's wave enters through $\sigma_{XY}(1) = 2$ as an unprogrammable deflection on Node `0` -- witnessing the **irreducible physical presence of the "Other"** inside a shared reversible world (`NUM` + `MODEL`)!
+   At Tick `2`, Observer A's trajectory is completely blind to whether Observer B acted; at light-cone contact on Tick `3`, B's wave enters through $\sigma_{XY}(1) = 2$ and, with all later inputs zero, deflects Node `0` by the XOR difference $2$. A's private control can cancel this deflection, but only through a command injected on Tick `2` (for example $\Delta = 8$; `12` commands work), when the public frame of Tick `1` that A sees is identical with and without B; a command issued after the deflection appears can change A's position no earlier than Tick `5` -- witnessing the **irreducible physical presence of the "Other"** inside a shared reversible world (`NUM` + `MODEL`)!
 
 ::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="dual-observer-96bit-lightcone-and-rewind" height="500"}
 Dual-observer five-tick light cone and lossless step-by-step rewind: a single private impulse at vertex zero propagates from uniform vacuum across Manhattan shells to reach antipodal vertex seven on the fifth tick, and reconstructing pre-step fields from each cell's archived historical slot rewinds the entire trajectory back to vacuum without loss.
