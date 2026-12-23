@@ -263,6 +263,22 @@ The direction negative on the first axis and positive on all others, together wi
 
 A manual derivation gives the $L^1$ distance $\delta=1/(m-1)$ from the origin to the convex hull for this family. The functional with first coefficient $1$ and remaining coefficients $1/(m-1)$ gives a uniform lower bound of $1/(m-1)$ on feasible directions. For equality, mix the direction negative on the first axis with the mean of the $m$ directions positive on the first axis and on a single remaining axis, giving the former weight $(m-2)/(2(m-1))$. The mixture is $(1/(m-1),0,\ldots,0)$. This matches the limiting slope obtained from the finite formula. The four cases apply to these fixed margins in the wall-free whole-block model.
 
+The bounded width correction has an exact repetition law. Keep the same coarse margins and reachable $D\ge k$, and let $\rho=D-k/2+\delta/2$ be the convex rate.
+
+::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
+There is a positive even integer $q$ such that $F_{b+q}\ge F_b+q\rho$ for every positive integer $b$. There is also a threshold $K$ such that
+
+$$
+F_{b+q}=F_b+q\rho\qquad(b\ge K).
+$$
+
+Thus $F_b-b\rho$ is nondecreasing under shifts by $q$ and repeats with period $q$ from that threshold onward.
+:::
+
+Since $D\ge k$, every feasible direction has a source offset at distance $D$ with a nonzero displacement of the prescribed sign on each bilateral axis. Write $P(r)$ for the largest, over parity-compatible probes in the radius-$r$ integer cube, of the least feasible-sign dot product, and take $r=b-1$ as above. Maximizing the corresponding real dot-product bound on the unit cube is a bounded linear program with integer coefficients. At an extreme optimizer the active rows have full column rank. Their Gram determinant clears the denominators. Taking an even multiple of that determinant gives a displacement that can be added to every integer probe, preserving both the box and its parity. The discrete correction is then nonincreasing in each residue class of $r$ and takes values in a fixed discrete set bounded below. It reaches its minimum in each class. The exact timing criterion and the uniform convex bound transfer this stabilization to $F_b$ and identify the increment $q\rho$. General eventual quasipolynomial behavior for parametric integer programs is given by [Bobby Shen, Theorem 1.3](https://arxiv.org/abs/1510.01343) and [Bogart, Goodrick and Woods, Corollary 1.16](https://arxiv.org/abs/1608.08520).
+
+For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a complementary pair gives $\delta=0$ and $\rho=5$. The origin attains the optimal continuous score of zero, so a shift of two preserves each centered integer probe and its parity. Widths two and four require $11$ and $22$ ticks. Their difference is one tick more than the eventual increment $2\rho=10$. The recurrence fixes the coarse margins and applies to the wall-free model with whole source blocks. The least period and a uniform numerical bound for the stabilization threshold remain open.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
