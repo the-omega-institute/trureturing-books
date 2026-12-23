@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1af06b8d6703f80949d00e1d6cf1c91181ca37a2",
-  "pinned_at": "2026-12-23T16:48:37Z",
+  "commit": "d17a429db932d860659c07876455afbd502be941",
+  "pinned_at": "2026-12-23T17:37:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11060,7 +11060,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/BoundaryCapacity",
       "name": "D5.S3.Combinatorics.Polycubes.BoundaryCapacity.capacity_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:b73609513c1e23c2af49d38e7f77e393f1dbda0ac9a6851a52172926f4989f7c",
+      "statement_id": "sha256:3aaa5ca0e7e31d06f5f321e42981666ad9b75982e97ee671fe1b969a9594d2e4",
       "line": 334,
       "signature": "theorem capacity_criterion (hw : 0 < w) (left right : Fin d → ℕ) (D : ℕ) : (D ≤ capacitySum left right → ∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ ∀ n, FullAfter left right w S n ↔ threshold (bilateralAxes left right).card w D ≤ n) ∧ (Even w → (∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ FullAfter left right w S (threshold (bilateralAxes left right).card w D)) → D ≤ capacitySum left right)",
       "axioms": [
@@ -11073,7 +11073,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/BoundaryCapacity",
       "name": "D5.S3.Combinatorics.Polycubes.BoundaryCapacity.odd_counterexample",
       "kind": "theorem",
-      "statement_id": "sha256:b73609513c1e23c2af49d38e7f77e393f1dbda0ac9a6851a52172926f4989f7c",
+      "statement_id": "sha256:3aaa5ca0e7e31d06f5f321e42981666ad9b75982e97ee671fe1b969a9594d2e4",
       "line": 358,
       "signature": "theorem odd_counterexample : ∃ (left right : Fin 2 → ℕ) (S : Set (Offset 2)), (∀ s ∈ S, coarseBox left right s) ∧ Closest S 3 ∧ capacitySum left right = 2 ∧ (bilateralAxes left right).card = 2 ∧ ∀ n, FullAfter left right 3 S n ↔ 7 ≤ n",
       "axioms": [
@@ -11219,6 +11219,58 @@
       "statement_id": "sha256:d38730bac55a30d4bc945450ac7391b1582c2292013ac73b4ed1fb66b18b9100",
       "line": 175,
       "signature": "theorem coarsen_reached_iff (width : Nat) (hw : 0 < width) (source : Octant → Prop) (n : Nat) (u : Octant) : (∀ p, inBlock width u p → reached width source n p) ↔ ∃ v, source v ∧ blockCost width u v ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.complementary_criterion": {
+      "module": "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity",
+      "name": "D5.S3.Combinatorics.Polycubes.OddBoundaryCapacity.complementary_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
+      "line": 354,
+      "signature": "theorem complementary_criterion (left right : Fin d → ℕ) (D h : ℕ) (hD : (bilateralAxes left right).card ≤ D) : (Complementary left right D → Attains left right (2*h+1) D) ∧ ((∀ i ∈ bilateralAxes left right, left i ≤ right i + h ∧ right i ≤ left i + h) → Attains left right (2*h+1) D → Complementary left right D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.family_attainment": {
+      "module": "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity",
+      "name": "D5.S3.Combinatorics.Polycubes.OddBoundaryCapacity.family_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
+      "line": 560,
+      "signature": "theorem family_attainment {m : ℕ} (hm : 3 ≤ m) (h : ℕ) : (Attains (fun _ : Fin (m+1) => 1) (Fin.cons m (fun _ : Fin m => 2)) (2*h+1) (2*m+1) ↔ h < m-1) ∧ ¬ Complementary (fun _ : Fin (m+1) => 1) (Fin.cons m (fun _ : Fin m => 2)) (2*m+1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.probe_criterion": {
+      "module": "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity",
+      "name": "D5.S3.Combinatorics.Polycubes.OddBoundaryCapacity.probe_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
+      "line": 242,
+      "signature": "theorem probe_criterion (left right : Fin d → ℕ) (D h : ℕ) (hD : (bilateralAxes left right).card ≤ D) : Attains left right (2*h+1) D ↔ ∀ t : Point d (2*h+1), ∃ σ, feasible left right D σ ∧ coversProbe left right σ t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.timing_criterion": {
+      "module": "D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity",
+      "name": "D5.S3.Combinatorics.Polycubes.OddBoundaryCapacity.timing_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
+      "line": 233,
+      "signature": "theorem timing_criterion {w : ℕ} (hw : 0 < w) (left right : Fin d → ℕ) (D n : ℕ) (hD : (bilateralAxes left right).card ≤ D) : (∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ FullAfter left right w S n) ↔ ∀ t : Point d w, ∃ σ, feasible left right D σ ∧ w*D ≤ n + ∑ i ∈ bilateralAxes left right, probeValue σ t i",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

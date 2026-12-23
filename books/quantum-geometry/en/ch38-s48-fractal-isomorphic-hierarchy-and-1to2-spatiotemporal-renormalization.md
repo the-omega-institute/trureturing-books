@@ -197,7 +197,25 @@ For necessity when $b=2h$, use the outward endpoint on one-sided axes and the mi
 The full proof is checked by the Lean kernel.
 :::
 
-The [odd-width counterexample](lean:D5/S3/Combinatorics/Polycubes/BoundaryCapacity.odd_counterexample) uses the two source blocks $(2,-1)$ and $(-1,2)$ in a translated rectangular grid $[-1,2]^2$, width three and central target at zero. Now $D=3$, $k=C=2$, and the distances from target coordinate $(x,y)\in\{0,1,2\}^2$ to the two sources are $7-x+y$ and $7+x-y$. Their minimum attains its maximum $7$ on the diagonal. Hence $F=7=bD-k\lfloor b/2\rfloor$ although $D>C$. The exact optimum at arbitrary widths when the timing bound cannot be attained, and the complete odd-width margin criterion, remain separate questions.
+The [odd-width counterexample](lean:D5/S3/Combinatorics/Polycubes/BoundaryCapacity.odd_counterexample) uses the two source blocks $(2,-1)$ and $(-1,2)$ in a translated rectangular grid $[-1,2]^2$, width three and central target at zero. Now $D=3$, $k=C=2$, and the distances from target coordinate $(x,y)\in\{0,1,2\}^2$ to the two sources are $7-x+y$ and $7+x-y$. Their minimum attains its maximum $7$ on the diagonal. Hence $F=7=bD-k\lfloor b/2\rfloor$ although $D>C$.
+
+For arbitrary positive width $b$, the optimum can be evaluated from the source directions that fit inside the rectangle. Write $B$ for the set of bilateral axes and $k=|B|$. A direction $\sigma\in\{-1,+1\}^{B}$ has capacity
+
+$$
+T(\sigma)=\sum_{i\notin B}\max(L_i,R_i)+\sum_{i\in B}\begin{cases}R_i,&\sigma_i=+1,\\L_i,&\sigma_i=-1.\end{cases}
+$$
+
+It is feasible at distance $D$ when $T(\sigma)\ge D$. At a target fine coordinate $t_i\in\{0,\ldots,b-1\}$, let $s_i(+1,t_i)=t_i$ and $s_i(-1,t_i)=b-1-t_i$.
+
+::: {.theorem #thm-ch38-cooperative-fill-timing-criterion lean="D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.timing_criterion" title="Exact feasible full-block timing"}
+If $D\ge k$, there is an admissible whole-block source family at nearest distance $D$ filling the target by tick $n$ if and only if every bilateral probe $t$ admits a feasible direction $\sigma$ satisfying $bD\le n+\sum_{i\in B}s_i(\sigma_i,t_i)$.
+:::
+
+For reachable $D\ge k$, the optimal first full tick is therefore $bD-\min_t\max_{\sigma:T(\sigma)\ge D}\sum_{i\in B}s_i(\sigma_i,t_i)$. If no direction is feasible, no configuration has nearest distance $D$. For $D<k$, the capacity theorem already attains the lower bound because every bilateral axis contributes at least one unit of capacity. The necessity uses probes at the outward endpoint on each one-sided axis, where every allowed source saves zero on that axis. For sufficiency, give every bilateral axis one unit in its selected direction and distribute $D-k$ remaining units within the residual capacities. Take the full shell of admissible source blocks at distance $D$ as the initial source family.
+
+For odd $b=2h+1$ and $D\ge k$, put $x_i=t_i-h$. The [odd-width attainment criterion](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.probe_criterion) says that the lower bound $bD-kh$ is attained precisely when every integer $x\in[-h,h]^B$ has a feasible $\sigma$ with $\sum_{i\in B}\sigma_i x_i\ge0$. A [complementary feasible pair](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.complementary_criterion) always suffices, since the two dot products sum to zero. If $h\ge |R_i-L_i|$ on every bilateral axis, then it is also necessary. Probe at $x_i=L_i-R_i$. Any feasible $\sigma$ that reaches this probe satisfies $T(-\sigma)\ge T(\sigma)\ge D$.
+
+The [sharp half-width family](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.family_attainment) has $m+1$ bilateral axes for $m\ge3$, all left margins one, right margins $(m,2,\ldots,2)$, and $D=2m+1$. The complementary capacities sum to $4m+1<2D$, yet the lower bound is attained exactly for $h<m-1$. For the small half-widths, use the direction positive on all last $m$ axes and negative on the first, together with the $m$ directions positive on the first and one last axis. If all these directions missed an integer probe, write $y_i=-x_i$ and $H=\sum_{j\ge1} y_j$. Then $H-y_0\ge1$ and $y_0+2y_j-H\ge1$ for each $j$. Summing forces $y_0\ge m-1$. At $m=3$ the width-three example attains the bound at tick $17$ despite having no complementary feasible pair. The sign family here is a weighted threshold family (Johan Håstad, [*On the Size of Weights for Threshold Gates*](https://www.csc.kth.se/~johanh/threshweights.pdf), §1). The claim concerns this particular finite Manhattan model with full source blocks and no walls.
 
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
