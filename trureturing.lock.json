@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e32a93ac0d3e9cc65e407164c964857e9feb73ed",
-  "pinned_at": "2026-12-23T12:04:00Z",
+  "commit": "dec74e234944d08d916c2a4fcfe737c8fc775e76",
+  "pinned_at": "2026-12-23T12:53:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12098,6 +12098,32 @@
       "statement_id": "sha256:f00b7d323674b623c27df08472bc3ac49bffd60c95d045e398ad4941cab2b34b",
       "line": 105,
       "signature": "theorem realizes_iff (B : I → Set X) (N : P → Set X) : (∃ F : (X → Bool) → P → Bool, Local N F ∧ (∀ x, (∀ p, F x p = true) ↔ target B x)) ↔ HoleCondition B N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.WideOctantLocality.canonical_rule",
+      "kind": "theorem",
+      "statement_id": "sha256:13af085afbf087308f2ae90dd178b427bd85abda2dedd22baf99262b38715a11",
+      "line": 395,
+      "signature": "theorem canonical_rule {w : ℕ} (hw : 0 < w) {r : ℕ} (hr : radius w ≤ r) : Local (sensing r) (rule (w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.radius_iff": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.WideOctantLocality.radius_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13af085afbf087308f2ae90dd178b427bd85abda2dedd22baf99262b38715a11",
+      "line": 219,
+      "signature": "theorem radius_iff {w : ℕ} (hw : 0 < w) (r : ℕ) : (∃ T : State w → State w, Local (sensing r) T ∧ Commutes T) ↔ radius w ≤ r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
