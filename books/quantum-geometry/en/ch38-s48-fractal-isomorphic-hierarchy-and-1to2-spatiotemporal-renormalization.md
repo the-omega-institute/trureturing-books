@@ -241,10 +241,10 @@ The full proof is checked by the Lean kernel.
 
 Thus the loss of advance when a complementary pair is absent grows linearly with fine resolution, even though small odd widths can still attain the universal lower threshold. The limit holds with $D,L,R$ fixed; changing the coarse geometry with $b$, wall masks, and partial initial source occupancy are outside these hypotheses.
 
-The asymmetric family above also has an exact parity correction to the convex rate. Keep its margins and $D=2m+1$, and put $r=b-1$. In the doubled centered grid, let $p$ be the largest over probes of the smallest dot product with a feasible sign, using the negative probe coordinates as in the separation argument. At each width every dot product has parity $(m+1)r\bmod 2$. At small even widths, $p$ can be negative.
+The asymmetric family above also has an exact parity correction to the convex rate. Keep its margins and $D=2m+1$, and put $r=b-1$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-family-parity lean="D5/S3/Combinatorics/Polycubes/FamilyFillParity.family_exact_tick" title="Exact parity correction for the asymmetric margin family"}
-For each integer $m\ge3$ and each positive integer width $b$, set $F=b(2m+1)-((m+1)r-p)/2$. Within the fixed margins above, some admissible whole-block source family at nearest coarse Manhattan distance exactly $D=2m+1$ fills the target by tick $F$. If any such family fills the target by tick $n$, then $F\le n$. The score $p$ is given by
+For each integer $m\ge3$ and each positive integer width $b$, set $F=b(2m+1)-((m+1)r-p)/2$. Within the fixed margins above, some admissible whole-block source family at nearest coarse Manhattan distance exactly $D=2m+1$ fills the target by tick $F$. If any such family fills the target by tick $n$, then $F\le n$. Define the numerical offset $p$ by
 
 $$
 p=\begin{cases}
@@ -256,6 +256,8 @@ r+2-m,&r\text{ odd},\ r<m-2,\\
 $$
 
 :::
+
+In the doubled centered coordinates $y_i=r-2t_i$, a grid lemma in the Lean proof identifies the numerical offset $p$ with the largest over probes of the smallest dot product with a feasible sign. At each width every dot product has parity $(m+1)r\bmod 2$. At small even widths, $p$ can be negative. [Grid lemma](https://github.com/the-omega-institute/trureturing/blob/ed7705139e2027b78d8804afbffca46c0d5c41bc/D5/S3/Combinatorics/Polycubes/FamilyFillParity.lean#L452)
 
 The direction negative on the first axis and positive on all others, together with the $m$ directions positive on the first axis and on one other axis, constrains each probe. At small odd $r$, if any tail coordinate is negative, a feasible direction takes the positive sign on the first axis and exactly those tail coordinates. This gives the bound in that case. A probe with equal tail coordinates attains the bound in each case. For odd width the excess above the universal lower tick is exactly $\lfloor h/(m-1)\rfloor$, so the previous strict cutoff $h<m-1$ follows. For example, the family with $m=3$ needs $17$ ticks at width three and $28$ ticks at width five.
 
