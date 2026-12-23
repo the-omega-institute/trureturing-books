@@ -12,7 +12,7 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
-G.7 另收一节手工推导的技术证明，服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)；它不在上述五条 Lean 定理之列。
+G.7 至 G.9 另收三节手工推导的技术证明，G.7 与 G.8 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -372,3 +372,45 @@ $$
 反过来，互素的 $P+Qi$ 分解为单位、至多一个 $1+i$ 和若干 $a\pm bi$，每个因子都是一步。$(a+bi)(a-bi)=p$ 使两个共轭因子互为逆元，而 $(1+i)^4=-4$，所以由分解唯一，全部能到达的射线构成群 $\mathbb Z/4\times\mathbb Z^r$：$[1:1]$ 生成 $\mathbb Z/4$，每个 $p\in\mathcal P(M)$ 贡献一个无限阶生成元。
 
 高度的论证如下。既约的一步 $[s:t]$ 若 $\lvert s\rvert=\lvert t\rvert$ 则 $s^2+t^2=2$，否则 $s^2+t^2\le c_M$。$M+(M-1)i$ 既约，模方 $c_M$ 为奇数；奇素数在高斯整数中没有平方因子，所以整除它的 $n$ 次幂的有理素数必整除它自身。它的 $n$ 次幂因此仍既约，等号成立。
+
+---
+
+## G.8 有理测量方向的 CHSH 取值集 {#sec-appendix-g-rational-chsh}
+
+本节证明[§39.12.2](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-2)的一条结论：四个测量方向各自取遍三维单位球面上的有理点时，CHSH 读数取到哪些有理数，以及它们离 $2\sqrt2$ 有多远。
+
+**取值集。** 对种子 $\lvert00\rangle+\lvert11\rangle$ 和有理测量方向，读数在 $\lvert s\rvert<2\sqrt2$ 之内受到的唯一算术限制来自素数 $2$：$s=a_0\cdot b_0+a_0\cdot b_1+a_1\cdot b_0-a_1\cdot b_1$（$a_i,b_j\in\mathbb{Q}^3$ 为单位向量）恰好取遍 $s^2<8$ 且既约分母为奇数的有理数（`手工推导`）。种子的关联是 $a_xb_x-a_yb_y+a_zb_z$，把 $b_y$ 换成 $-b_y$ 就化为点积；单态的关联是 $-a\cdot b$，读数集合相同。
+
+**必要性。** 把有理单位向量写成 $A/m$，$A$ 是本原整向量，$A\cdot A=m^2$。平方数模 $4$ 余 $0$ 或 $1$，所以 $A$ 恰有一个坐标是奇数，$m$ 是奇数（Godsil 与 Zaks，*Colouring the sphere*，引理 1.2 的证明，[arXiv:1201.0486](https://arxiv.org/abs/1201.0486) ），$s$ 的分母便是奇数。又 $\lvert b_0+b_1\rvert^2+\lvert b_0-b_1\rvert^2=4$ 给出 $\lvert s\rvert\le\lvert b_0+b_1\rvert+\lvert b_0-b_1\rvert\le2\sqrt2$，而 $8$ 不是有理数的平方，所以 $s^2<8$。四个方向共面时，取与它们都正交的本原整向量 $n$。$A/m$ 模 $2$ 等于奇坐标所在的基向量，由 $n\cdot A=0$ 知 $n$ 在该位置的坐标是偶数；$n$ 至少有一个奇坐标，所以四个奇坐标至多占两个位置。此时 $b_0+b_1$ 与 $a_0+a_1$ 模 $2$ 各为零或同为这两个基向量之和，$s\equiv(a_0+a_1)\cdot(b_0+b_1)\equiv0$，分子是偶数。
+
+**充分性。** 设 $s=p/q$ 既约，$q$ 为奇数，$p^2<8q^2$。$p$ 为偶数时取 $k=0$、$e=1$；$p$ 为奇数时取 $m=2n^2+1$、$k=1/m$、$e=(2n^2+2n\mathrm{i})/m$，$n$ 大到使 $8-4k^2-s^2>0$。两种情形都有 $\lvert e\rvert^2+k^2=1$。前者 $8-s^2=(2/q)^2\bigl(2q^2-(p/2)^2\bigr)$，括号内的正整数模 $8$ 余 $1$、$2$ 或 $6$；后者 $(qm)^2(8-4k^2-s^2)=8q^2m^2-p^2m^2-4q^2$ 模 $8$ 余 $3$。它们都不是 $4^a(8b+7)$ 形的数，所以[是三个有理数的平方和](lean:D5/S3/QuadraticForms/LegendreThreeSquares.rational_ternary_iff)，于是 $8-4k^2-s^2=v_1^2+v_2^2+v_3^2$，$v_i$ 为有理数。在四元数中令 $v=v_1\mathrm{i}+v_2\mathrm{j}+v_3\mathrm{k}$、$G=e+\mathrm{j}$，$\lvert G\rvert^2=2-k^2$，并令 $G(s+v)/\lvert G\rvert^2$ 的四个坐标依次组成两个复数 $x$、$y$。范数可乘，所以 $\lvert x\rvert^2+\lvert y\rvert^2=4$；它与 $G$ 的内积是 $s$，即 $\operatorname{Re}(\bar e x)+\operatorname{Re}y=s$。取 $b_0=(1,0,0)$、$b_1=\bigl(\tfrac14(\lvert x\rvert^2-\lvert y\rvert^2),\tfrac12\operatorname{Re}(xy),\tfrac12\operatorname{Im}(xy)\bigr)$，把 $\mathbb{C}\times\mathbb{R}$ 与 $\mathbb{R}^3$ 等同，则 $\lvert b_1\rvert=1$、$\lvert b_0+b_1\rvert=\lvert x\rvert$、$\lvert b_0-b_1\rvert=\lvert y\rvert$。两个等长的有理向量相等，或由沿其差的反射互换，这个反射是有理的。把送 $(x,0)$ 到 $b_0+b_1$ 的变换作用在 $(e,k)$ 上得 $a_0$，把送 $(y,0)$ 到 $b_0-b_1$ 的变换作用在 $(1,0,0)$ 上得 $a_1$，四个方向都是有理单位向量，读数就是 $s$。
+
+**亏格。** 对取到的既约读数 $s=p/q$，$8-s^2=(8q^2-p^2)/q^2$。$p$ 为奇数时分子模 $8$ 余 $7$，所以不小于 $7$；$p=2j$ 时分子是 $4(2q^2-j^2)\ge4$，取等即 $j^2-2q^2=-1$，正整数解由 $j+q\sqrt2=(1+\sqrt2)^{2r+1}$ 给出，$r=0$ 是 $s=\pm2$，$r\ge1$ 是[§39.12.2](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-2) 的佩尔阶梯。
+
+---
+
+## G.9 捏合圆律的等距判据与 CHSH 纯度上界的等号情形 {#sec-appendix-g-circle-law}
+
+本节证明[§39.13.1](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)的两条结论：哪些线性映射在全部态上满足捏合的圆律，以及哪些两量子比特态取到 CHSH 的纯度上界。除注明的文献结果外，全部为 `手工推导`。
+
+**圆律即等距。** 设 $\mathcal L$ 是 $d$ 阶厄米矩阵空间上的实线性映射，内积取 $\operatorname{Tr}(XY)$，$\mathcal L_\eta=(1-\eta)\,\mathrm{id}+\eta\mathcal L$，$A=2\mathcal L-\mathrm{id}$，$S_{\mathrm{lin}}(X)=1-\operatorname{Tr}X^2$。圆律是等式 $S_{\mathrm{lin}}(\mathcal L_\eta(X))-S_{\mathrm{lin}}(X)=\eta(2-\eta)\,(S_{\mathrm{lin}}(\mathcal L(X))-S_{\mathrm{lin}}(X))$。代入 $\mathcal L=\tfrac12(\mathrm{id}+A)$ 与 $\mathcal L_\eta=(1-\tfrac\eta2)\,\mathrm{id}+\tfrac\eta2A$ 并展开，两边 $\operatorname{Tr}(XA(X))$ 的系数相同，左边减右边恰为 $\tfrac12\eta(1-\eta)(\lVert A(X)\rVert^2-\lVert X\rVert^2)$。所以 $A$ 是希尔伯特—施密特等距时，圆律对一切厄米矩阵与一切实数 $\eta$ 成立。反过来，设它在某一个 $\eta\ne0,1$ 处对全部态成立，令 $B(X,Y)=\operatorname{Tr}(A(X)A(Y))-\operatorname{Tr}(XY)$，则对每个态 $\rho$ 有 $B(\rho,\rho)=0$。取纯态 $p,q$ 与 $(p+q)/2$，得 $B(p,q)=0$；纯态张成厄米矩阵空间，故 $B=0$，$A$ 是等距。
+
+**保迹的解。** 设 $\mathcal L$ 保迹，则伴随满足 $A^*(I)=I$，等距又给出 $A(I)=AA^*(I)=I$。所以保迹的解恰是 $\mathcal L=\tfrac12(\mathrm{id}+A)$，其中 $A$ 固定 $I$，在无迹厄米矩阵上是任意正交变换 $R\in O(d^2-1)$；它们必定保单位元。
+
+**量子比特。** $d=2$ 时 $R\in O(3)$ 作用在布洛赫矢量上。若 $\det R=1$，则 $\mathcal L(\rho)=\tfrac12(\rho+U\rho U^*)$，$U$ 幺正，总是完全正的。若 $\det R=-1$，则 $-R$ 是某个 $V\in\mathrm{SU}(2)$ 的旋转，$\mathcal L(\rho)=\tfrac12(\rho+V(\operatorname{Tr}(\rho)I-\rho)V^*)$。后者是任意维数下 $\mathcal L(\rho)=\tfrac12\bigl(\rho+V(\tfrac2d\operatorname{Tr}(\rho)I-\rho)V^*\bigr)$ 的特例，$V$ 幺正。记 $\Omega=\sum_ie_i\otimes e_i$、$v=(I\otimes V)\Omega$，它的 Choi 矩阵的两倍是 $\tfrac2dI+\Omega\Omega^*-vv^*$。两个向量的范数平方都是 $d$，内积是 $\operatorname{Tr}V$，所以 $\Omega\Omega^*-vv^*$ 的秩不超过 $2$、迹为零，非零特征值是 $\pm\sqrt{d^2-\lvert\operatorname{Tr}V\rvert^2}$。按 Choi 判据（M.-D. Choi, *Linear Algebra Appl.* **10**, 285–290, 1975，[DOI](https://doi.org/10.1016/0024-3795%2875%2990075-0)，`文献结果`），完全正当且仅当 $\lvert\operatorname{Tr}V\rvert^2\ge d^2-4/d^2$。$d=2$ 时这就是 $\lvert\operatorname{Tr}V\rvert^2\ge3$，即 $V$ 的布洛赫转角不超过 $60^\circ$。对全部态满足圆律的保迹量子比特信道恰是第一族，以及第二族中满足这一转角条件的那些。
+
+**更高维。** 设 $d\ge2$，$J(\mathcal L)=\sum_{i,j}E_{ij}\otimes\mathcal L(E_{ij})$。$J(\mathcal L)-I/d$ 是厄米且迹为零的 $d^2$ 阶矩阵，希尔伯特—施密特范数等于 $\tfrac12\lVert\mathrm{id}+R\rVert_{\mathrm{HS}}$，而迹为零的 $n$ 阶厄米矩阵 $D$ 的最小特征值不小于 $-\sqrt{(n-1)/n}\,\lVert D\rVert_{\mathrm{HS}}$。因此 $\lVert\mathrm{id}+R\rVert_{\mathrm{HS}}\le2/\sqrt{d^2-1}$ 时 $\mathcal L$ 完全正。这只是充分条件。它说明解集在完全去极化（$R=-\mathrm{id}$）附近含有 $O(d^2-1)$ 的一个非空开集，维数为 $(d^2-1)(d^2-2)/2$；$d\ge3$ 时这大于 $d^2-1$，所以有限多个各由一个幺正矩阵参数化的光滑族不能穷尽它。$A$ 本身完全正的情形则很少：这时 $J(A)\ge0$、$\operatorname{Tr}J(A)=d$、$\operatorname{Tr}J(A)^2=d^2$，迫使 $J(A)$ 秩一，从而 $A(X)=UXU^*$。若只要求 $A$ 为正映射，它把纯态送到纯态并保持 $\operatorname{Tr}(pq)$，由维格纳定理（Gy. P. Gehér, *Phys. Lett. A* **378**, 2054–2057, 2014，[DOI](https://doi.org/10.1016/j.physleta.2014.05.039)，`文献结果`）得 $A(X)=UXU^*$ 或 $UX^{\mathsf T}U^*$。
+
+**只检验纯态。** 设 $\mathcal L$ 保迹。圆律在纯态上（某个 $\eta\ne0,1$ 处）成立即 $B(p,p)=0$ 对一切纯态 $p$ 成立。若 $\mathcal L$ 还保单位元且 $d\le3$，则圆律对全部态成立：此时 $B(I,\cdot)=0$，对任一态的谱投影 $p_1,\dots,p_d$ 有 $\sum_{j\ne i}B(p_i,p_j)=0$，$d\le3$ 时由此得每个 $B(p_i,p_j)=0$。两个条件都不能去掉。取定单位向量 $u$，信道 $\rho\mapsto\tfrac12(\rho+\operatorname{Tr}(\rho)uu^*)$ 在纯态上满足圆律，在每个混合态上（$\eta\ne0,1$）都不满足。$d\ge4$ 时，令 $A(I)=I$；对无迹厄米矩阵 $X$，令 $A(X)=-X$，只把第 $3,4$ 行、第 $1,2$ 列的块 $X_b=\begin{pmatrix}a&b\\c&e\end{pmatrix}$ 换成 $-(\cos\theta\,X_b+\sin\theta\,K(X_b))$，$K(X_b)=\begin{pmatrix}\bar e&-\bar c\\-\bar b&\bar a\end{pmatrix}$，共轭块相应改变。由 $K^2=\mathrm{id}$、$K$ 保范数以及 $\operatorname{Re}\operatorname{Tr}(X_b^*K(X_b))=2\operatorname{Re}\det X_b$，得 $\lVert A(X)\rVert^2-\lVert X\rVert^2=4\sin2\theta\,\operatorname{Re}\det X_b$。秩一矩阵的 $2$ 阶子式为零，所以纯态满足圆律；$0<\theta<\pi/2$ 时，$\tfrac12(vv^*+ww^*)$（$v=(e_1+e_3)/\sqrt2$，$w=(e_2+e_4)/\sqrt2$）的 $\det X_b=1/16$，不满足。映射 $\mathcal L=\tfrac12(\mathrm{id}+A)$ 与完全去极化之差的希尔伯特—施密特范数是 $2\sqrt2\sin(\theta/2)$，它不超过 $1/d$ 时 $\mathcal L$ 是保单位元的信道。
+
+**CHSH 的纯度上界。** 设 $\rho$ 是两量子比特态，$\mathbf r,\mathbf s$ 是两侧的布洛赫向量，$T_{ij}=\operatorname{Tr}\rho(\sigma_i\otimes\sigma_j)$，$\langle\mathcal C\rangle_{\max}$ 是对全部自旋测量方向取的最大 CHSH 读数。要证的是：$\langle\mathcal C\rangle^2\le8\operatorname{Tr}\rho^2$，且某组方向取到等号，当且仅当局域幺正变换能把 $\rho$ 化为 $D_\eta(\lvert\Phi^+\rangle\langle\Phi^+\rvert)=(1-\eta)\lvert\Phi^+\rangle\langle\Phi^+\rvert+\eta\operatorname{diag}(\tfrac12,0,0,\tfrac12)$，$\eta\in[0,1]$，这个 $\eta$ 由 $\rho$ 唯一确定。不等式本身是 Santos 的结果（E. Santos, [arXiv:quant-ph/0301171v5](https://arxiv.org/abs/quant-ph/0301171v5), 2004，定理 1、式 (11)，`文献结果`），下面的缺额公式也给出它。
+
+取局域基使 $T=\operatorname{diag}(t_1,t_2,t_3)$，$|t_3|$ 最小，符号不限。由 [§13.2 的 Horodecki 判据](ch13-s02-bell-states.md)，$\langle\mathcal C\rangle_{\max}^2=4(t_1^2+t_2^2)$。纯度满足 $4\operatorname{Tr}\rho^2=1+|\mathbf r|^2+|\mathbf s|^2+t_1^2+t_2^2+t_3^2$。态在该基下四个贝尔态上的权重 $p_\beta=\langle\beta\rvert\rho\lvert\beta\rangle$ 只含 $t_i$：$4p_{\Psi^\mp}=1-t_3\mp(t_1+t_2)$，$4p_{\Phi^\pm}=1+t_3\pm(t_1-t_2)$。于是 $16(p_{\Psi^-}p_{\Psi^+}+p_{\Phi^-}p_{\Phi^+})=2(1+t_3^2-t_1^2-t_2^2)$，从而
+
+$$
+8\operatorname{Tr}\rho^2-\langle\mathcal C\rangle_{\max}^2=2(|\mathbf r|^2+|\mathbf s|^2)+16\,(p_{\Psi^-}p_{\Psi^+}+p_{\Phi^-}p_{\Phi^+})\ge0 .
+$$
+
+某组方向取到等号时，$\langle\mathcal C\rangle_{\max}$ 也取到等号，右边各项为零。这时 $\mathbf r=\mathbf s=0$ 且 $T$ 对角，态在贝尔基下对角，并且至多两个权重非零。四个贝尔态的 $(t_1,t_2,t_3)$ 是正四面体的顶点。一侧绕坐标轴转 $180^\circ$ 改变其中两个分量的符号，两侧同时轮换坐标轴则轮换三个分量；这些局域旋转生成四面体的旋转群，能把任意两个顶点依次变为任意另外两个。所以可把权重较大的贝尔态变为 $\Phi^+$，另一个变为 $\Phi^-$，而 $D_\eta(\lvert\Phi^+\rangle\langle\Phi^+\rvert)$ 正是二者以权重 $1-\eta/2$ 与 $\eta/2$ 的混合。
+
+反过来，这一混合的 $T=\operatorname{diag}(1-\eta,-(1-\eta),1)$，$\mathbf r=\mathbf s=0$，所以 $\langle\mathcal C\rangle_{\max}^2=4\bigl(1+(1-\eta)^2\bigr)=8\operatorname{Tr}\rho^2$。局域幺正变换不改变 $T$ 的奇异值 $1,1-\eta,1-\eta$，所以 $\eta$ 唯一。

@@ -213,6 +213,8 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
 
 用 Euclid 参数写出归一化边差 $D(m,n)=(m^2-2mn-n^2)/(m^2+n^2)$。它随比值 $n/m$ 严格递减，反射参数 $(m+n,m-n)$ 让 $D$ 变号。在 Pell 档，这两条边界射线张成行列式为 $\pm1$ 的整数基底。任何严格减小 $|D|$ 的整数参数，在该基底下有两个正整数系数。两系数各取 1 时，得到下一档 $(2m+n,m)$，也得到严格改善所需的最小斜边。把这一结论代入 $8-\langle\mathcal C\rangle_0^2=4D^2$ 即可逐档求出最大值。 [逐上限的精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2197)
 
+放开平面限制，前两个子寄存器仍取种子 $\lvert00\rangle+\lvert11\rangle$，让四个测量方向各自取遍三维单位球面上的有理点，方向 $(x,y,z)$ 对应算符 $xX+yY+zZ$；有 $Y$ 分量时，矩阵元在 $\mathbb{Q}(i)$ 中。这时 CHSH 读数恰好取遍满足 $s^2<8$ 且既约分母为奇数的全部有理数 $s$（`手工推导`，证明见[附录 G.8](appendix-g.md#sec-appendix-g-rational-chsh)）：$7/3$ 取得到，$5/2$ 永远取不到。读数写成既约分数 $p/q$ 时，$8-s^2\ge4/q^2$，除 $s=\pm2$ 外，恰好在上面佩尔阶梯的各档及其反号处取等。四个方向共面时 $p$ 必为偶数，所以 $31/11$ 这样分子为奇数的读数要离开平面才能得到。这里的 $q$ 是读数的分母，不是方向的分母；限制方向的分母时，最大值见 [@rem-ch39-cutoff-readings-and-bell-data] 的读法一。
+
 3. **固定 $(3,4,5)$ 测量的 CHSH 交叉点 $\eta_c = \frac{4}{7}$**：当观察者注意力捏合率 $\eta$ 从 $0$ 增大至 $1$ 时，跨卦限相干元 $\frac{1-\eta}{2}$ 被线性压低（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)）。令 $\langle\mathcal{C}\rangle_{\eta_c} = \frac{a+b}{c}(2 - \eta_c) = 2$，即得精确有理**该组测量的交叉点**：
 
    $$
@@ -400,7 +402,7 @@ $$
 | [标量谱](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 在指定规范模型中冻结径向模。 | 谱中缺少希格斯通道观测到的自旋零粒子。 | 实测质量为 $125.13\pm0.11\,\mathrm{GeV}$。模型谱中没有可用于作差的对应质量。 [PDG 列表](https://pdg.lbl.gov/2026/listings/rpp2026-list-higgs-boson.pdf) |
 | [中性流轴向耦合](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 全谱塔固定零接触项。三站源补全采用另一套源规则。 | 指定全塔给出约 $-0.744$。不同源补全可把读数移至实测区间附近，结果依赖所给源。 | CHARM II 给出 $-0.503\pm0.017$。全塔相差 $0.241$，约为报告总不确定度的 $14.2$ 倍。 |
 | [谱匹配尺度与能量加倍](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 若要求物理能标，须独立标定能量到谱参数的换算。比值实验先定半响应点再加倍能量，并独立确认守恒横向源及光子、$Z$ 留数。 | 两个候选尺度的指定读数差大于 $0.00111$。半值校准后加倍能量，谱塔给出 $0.330835577$，树级单极点给出 $0.2$。 | 每个读数误差至多 $0.00055$ 可区分所选尺度。加倍对照的计算差为 $0.130835577$，尚缺匹配的源测量。 |
-| [十五设置与顺序回测](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-fifteen-arithmetic-probes) | 固定半角概率读出，独立校准十个同相和源。顺序回测须在一轮内沿用同一旋子样本。 | 固定权重的单旋子混合逼近三十项概率时，最大误差在正交目标表上超过 $0.00140048$，在实际算术节点上超过 $0.00119783525450$。标准复量子读出复现两张目标表。 | 固定样本的 $i,j,i$ 回测至少有一对比吕德斯预测高逾 $0.02784487$。区分方案时，将对应读数的总误差控制在所用差距内。 |
+| [十五设置与顺序回测](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-fifteen-arithmetic-probes) | 固定半角概率读出，独立校准十个同相和源。顺序回测须在一轮内沿用同一旋子样本。 | 固定权重的单旋子混合逼近三十项概率时，最大误差在正交目标表上超过 $0.00140048$（[@thm-ch39-fifteen-setting-gap]），在实际算术节点上超过 $0.00119783525450$；手工推导把这两个下界分别收紧到 $0.0019089$ 与 $0.0017063$。标准复量子读出复现两张目标表。 | 固定样本的 $i,j,i$ 回测至少有一对比吕德斯预测高逾 $0.02784487$。区分方案时，将对应读数的总误差控制在所用差距内。 |
 | [静态纵横响应](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-isotropic-scale-response) | 固定算术轴向边缘、静态源的单位和零场归一化。 | $h=16$ 的横、纵读数约为 $0.780327$、$0.527664$。五个纵向读数的加权和约为 $-0.00002712547$，零场值有限的正谱给非负值。 | 每个归一化读数的绝对误差至多为 $0.000027$ 时，加权和仍为负。 |
 | [隐藏分量与三时刻读数](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-projected-diffusion-memory) | 选同一平衡态和时距。四阶矩对照另用全内部正交对称和非退化扩散假设。 | 该扩散若给出自主的三分量马尔可夫过程，四阶矩比至少为 $3$。算术边缘给约 $2.791103$。 | 四阶矩比距阈值约 $0.208897$。直接测三时刻差时，估计值须超过两项绝对误差之和。 |
 | [有限频率与等时方差](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-equal-time-variance) | 在同一零温态独立标定等时方差 $V$、零频增益 $D_0$ 和频率尺度 $M$。滤波另标定时间常数。 | $\lvert\omega\rvert/M=16$ 时，全谱响应要求 $V/(D_0M)\gtrsim12.4852241$。取滤波参数 $L=16$，归一化读数约为 $0.575087$，全谱给 $0.780327$。 | 该点两种频率响应相差约 $0.205240$。方差检验则使用同一态的独立误差界。 |
