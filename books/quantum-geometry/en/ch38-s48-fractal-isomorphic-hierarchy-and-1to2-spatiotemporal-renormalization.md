@@ -285,6 +285,40 @@ For general eventual quasipolynomial behavior in parametric integer programming,
 
 For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a complementary pair gives $\delta=0$ and $\rho=5$. A manual derivation uses that pair to bound $P(r)\le0$. Increasing $r$ by two keeps the old probes and preserves their parity, so $-P(r)$ eventually stabilizes on both parity classes. The exact timing criterion then gives an eventual increase of $10$ ticks for a width shift of two. Widths two and four require $11$ and $22$ ticks. Their difference exceeds the eventual increment by one tick.
 
+A single period and stabilization width suffice for all the sign families with the same number of bilateral axes.
+
+::: {.theorem #thm-ch38-cooperative-fill-effective-period lean="D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.effective_optimal_fill_period" title="An explicit stabilization width for cooperative fill"}
+Keep the fixed margins, the reachable distance $D\ge k$ and the rate $\rho$ above. Set
+
+$$
+M=\operatorname{lcm}(1,\ldots,(k+1)!),\qquad q=2M,\qquad K=1+3kM.
+$$
+
+Then $F_{b+q}\ge F_b+q\rho$ for every positive integer width $b$, with equality for every $b\ge K$.
+:::
+
+::: {.proof}
+Introduce a score coordinate $z$ on the unit cube with bounds $|z|\le k$ and $z\le\sigma\cdot y$ for every feasible direction $\sigma$. At each vertex, a square system of $k+1$ independent active rows has integer coefficients of magnitude at most one. Its nonzero determinant has magnitude at most $(k+1)!$, so multiplying the vertex by $M$ clears all denominators. The gap from any nonmaximizing vertex to the optimal score is at least $1/M$.
+
+At radius $b-1+q$, rounding each probe coordinate within one unit bounds the optimal lattice score deficit by $k$. Write an optimal lattice probe together with its score as a scaled convex combination of at most $k+2$ vertices. The total weight is $b-1+q$, with at most $kM$ on nonmaximizing vertices. The maximizing vertices of this affinely independent family lie in a $k$-dimensional score hyperplane, so there are at most $k+1$ of them. When $b\ge K$, their total weight is at least $(k+1)q$, and one has weight at least $q$. Subtracting $q$ times that vertex leaves a feasible probe and score at radius $b-1$. The subtracted coordinates are even integers, which preserves the required parity. This reverse step and forward translation give equality in the score recurrence. The exact timing criterion transfers it to $F_b$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The bounds depend only on $k$ and apply within the fixed wall-free whole-block model and the range $D\ge k$. They give sufficient values for the period and onset. For example, with one bilateral axis the theorem gives $q=4$ and $K=7$.
+
+::: {.theorem #thm-ch38-cooperative-fill-certified-period lean="D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe" title="A common onset for certified even width shifts"}
+Under the same hypotheses, take a maximizer $(y,z)$ of the continuous score polytope described above. If $p$ is a positive even integer and every coordinate of $py$ is an even integer, then $F_{b+p}\ge F_b+p\rho$ for every positive integer $b$, with equality for every $b\ge K=1+3kM$.
+:::
+
+::: {.proof}
+At a continuous optimum the score $z$ equals the minimum sign dot product. Thus $py$ supplies an admissible parity-grid probe with even integer score $pz$. Translation shows that $P(r)-rz$ is nondecreasing along steps of $p$. From $r\ge K-1$ this correction has period $q$. After $q$ steps of $p$ it returns to its original value, so each intervening step preserves it. The finite timing criterion gives the stated equality.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Lean reverses both the sign vector and the probe coordinate, preserving each dot product and the even-integer condition. With left margin $2$, right margin $1$ and $D=2$ on one axis, the sole feasible direction is $-1$ and a maximizing probe is $y=-1$. The step $p=2$ is certified and the same $K=7$ applies.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
