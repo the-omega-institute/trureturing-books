@@ -25,6 +25,8 @@ The lookup table below maps core concepts and symbols of classical ZFC + real/co
 | Turing tape, mutable byte arrays, and irreversible logic gates | Non-Abelian $\Omega$-FRACTRAN quaternion spinor divisibility gates (paired with zero-axiom `Mat2` Cayley–Hamilton and mod-$5$ rank-one splitting) | [Ch 16](ch16-omega-fractran-and-nonabelian-stack.md) |
 | External real clock $t \in \mathbb{R}$ and fixed background spacetime | Observer-internal rational structural time $\tau = \sum(\Delta\mathcal{I}_{\mathrm{Schur}} + \Delta b_1)$ and static-canvas memory split $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$ | [Ch 17](ch17-observer-universe-and-single-gradient.md) |
 | `noncomputable` `Mathlib.Real` carrying three classical axioms | The import closure of the selected strict library roots (`OmegaInit`, `OmegaMath`) replays in an empty kernel with no transitive axiom dependencies. This core is separated from classical analysis by the one-way shadow functor $\Pi_{\mathbb{R}}$ (`OmegaShadowBridge`) | [Ch 1](ch01-axiom-omega-and-cic.md), [Ch 18](ch18-zero-axiom-kernel-and-shadow-bridge.md) |
+| Finite instances of propositional logic, modular arithmetic, and mod-2 cohomology | Idempotent words, the five-prime ring modulo $2730$, and octahedral cochains on the finite code words $\{0,\dots,4095\}$ (one encoding, three different operations) | [Appendix D](appendix-d.md) |
+| An individual real number obtained from a Dedekind cut or Cauchy quotient | Computable streams of nested rational intervals with modulus $2^{-k}$, as in the Pell stream around $\sqrt2$; these give exactly the computable reals | [Appendix D](appendix-d.md#sec-om-appd-demarcation) |
 
 ## B.2 Six-Tier Epistemic Evidence Stratification Ledger {#sec-om-appb-epistemic-ledger}
 

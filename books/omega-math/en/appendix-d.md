@@ -1,0 +1,181 @@
+# Appendix D Closed 4096 and Throat-42 Coinduction: Finite Witnesses for Five Pillars of Traditional Mathematics
+
+The six volumes have done without completed infinity, transcendental constants and hidden axioms. How large is what remains? This appendix presses the question to its end. Can we fix a carrier small enough to print in a single table, add one stream that unfolds on demand, and have logic, arithmetic, the real numbers, topology and calculus each leave behind a witness that a reader can check by hand?
+
+The carrier comes from the companion volume, *Geometric Intuition of Quantum Computing*, [§38.58](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md) and [§38.59](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md): a single 12-bit binary word, with only $2^{12}=4096$ possible values. This page explains how the word computes, how the stream unfolds, how the five witnesses divide the work and where they stop. The theorems and proofs are left to the five pages that follow.
+
+## D.1 Is One Word Plus One Stream Enough? {#sec-om-appd-question}
+
+Start with the word alone. Given 4096 values and a closed operation, every product can be computed and every instance of associativity can be checked. Nothing hides behind an "and so on". The price is just as plain. There is no largest natural number, and the rational brackets around $\sqrt2$ have no last step, so neither fits in a finite table.
+
+Now add a stream: each step emits a piece of the result and hands over the place from which to continue. Integers may then be as long as we like and intervals as narrow as we like, while the data in hand at any moment stay finite. One condition is easy to miss: **the state handed over cannot itself be confined to a 12-bit word.** With only $n$ possible states, the process stops or enters a cycle within $n$ steps, and from then on its output repeats. A repeating sequence of nested intervals must be constant, and if its widths also tend to zero, it has shrunk to a single rational point. In other words, a finite-state generator can write only rational numbers, and $\sqrt2$ has to be written by a state that can keep growing. The 12-bit word is a brick, not the house.
+
+So the answer has a definite shape. One word plus one stream holds the part of the five pillars that is finite and decidable, together with the part that a finite program can generate piece by piece. It cannot hold completed uncountable objects, and it does not try to. [Section D.5](#sec-om-appd-demarcation) draws the line item by item.
+
+## D.2 The Carrier: Three Axes, Four Numbers, One Composition {#sec-om-appd-carrier}
+
+Cut the 12-bit word in the middle. Call the high six bits $a$ and the low six bits $b$, and split each into three 2-bit symbols, one for each coordinate axis. A 2-bit symbol is exactly enough to write the four-element field
+
+$$
+\mathbb F_4=\{0,1,\omega,\omega+1\}\quad\text{(encoded in this order as }0,1,2,3\text{)},\qquad \omega^2=\omega+1.
+$$
+
+In this encoding addition is bitwise exclusive or, written $\oplus$. Multiplication $\odot_4$ rotates the three nonzero elements, and it is enough to remember $2\odot_4 2=3$, $2\odot_4 3=1$ and $3\odot_4 3=2$. The integer $x=x_0+4x_1+16x_2$ stands for the vector $(x_0,x_1,x_2)\in\mathbb F_4^3$. Both $\oplus$ and $\odot_4$ act axis by axis, with no carry from one axis to another.
+
+::: {.definition #def-om-appd-carrier title="The Closed 4096 Transformation Monoid"}
+For $a,b\in\{0,\dots,63\}$, write the integer $H=64a+b\in\{0,\dots,4095\}$ as $(a,b)$, and let it act on $\{0,\dots,63\}\cong\mathbb F_4^3$ by
+
+$$
+T_{(a,b)}(x)=(a\odot_4 x)\oplus b .
+$$
+
+The composition of two words is
+
+$$
+(a,b)\star(c,d)=\bigl(a\odot_4 c,\;(a\odot_4 d)\oplus b\bigr),
+$$
+
+which applies the word on the right first and the word on the left second. Write $\mathcal M_{4096}=(\{0,\dots,4095\},\star)$. Its identity element is $(21,0)=1344$.
+:::
+
+Two facts behind the definition need checking, and both follow by expanding one axis (manual derivation). First, distributivity gives $a\odot_4\bigl((c\odot_4 x)\oplus d\bigr)\oplus b=\bigl((a\odot_4 c)\odot_4 x\bigr)\oplus(a\odot_4 d)\oplus b$. Hence $T_{(a,b)\star(c,d)}=T_{(a,b)}\circ T_{(c,d)}$, and associativity is inherited from composition of maps. Second, different words give different maps: $T_{(a,b)}(0)=b$ and $T_{(a,b)}(21)\oplus T_{(a,b)}(0)=a$, so two test points recover the whole word. Thus $\mathcal M_{4096}$ is the direct product of three copies of the monoid of affine maps on one axis. It may be written $(\mathbb F_4\rtimes\mathbb F_4)^3$, where the translations use the addition of $\mathbb F_4$ and the multipliers use its multiplication. Because a multiplier may be zero, this is a monoid and not a group.
+
+::: {.example #ex-om-appd-word-by-hand title="Two Words Taken Apart Digit by Digit (NUM)"}
+Take $H=2730$. It equals $64\cdot42+42$, or $101010\,101010$ in binary, so $a=b=42=(2,2,2)$: on every axis, multiply by $2$ and then exclusive-or with $2$. Applied to $42=(2,2,2)$, each axis gives $(2\odot_4 2)\oplus 2=3\oplus 2=1$. Therefore $T_{2730}(42)=(1,1,1)=21$.
+
+Take $K=1282=64\cdot20+2$. Here $a=20=(0,1,1)$ and $b=2=(2,0,0)$: the first axis is overwritten with $2$ whatever it held, and the other two are left alone. For example, $39=(3,1,2)$ goes to $(2,1,2)=38$. A second application leaves $38$ unchanged, because $K\star K=K$. A word of this kind is a projection.
+
+Composing the two words in the two possible orders gives different results:
+
+$$
+K\star H=1282\star2730=(40,42)=2602,\qquad
+H\star K=2730\star1282=(40,41)=2601 .
+$$
+
+To check this from $39$: $T_{2730}(39)=19$ and $T_{1282}(19)=18=T_{2602}(39)$. In the other order, $T_{1282}(39)=38$ and $T_{2730}(38)=17=T_{2601}(39)$.
+:::
+
+The lowest 64 words $(0,b)$ have a useful property: $(a,b)\star(0,x)=\bigl(0,T_{(a,b)}(x)\bigr)$. The datum $x$ is itself a word, and applying an operation to it is the same computation as composing two words. The companion volume reads this as data and operation sharing one form. Here it is simply the case $c=0$ of the formula above.
+
+One convention should be fixed now. Later pages use other operations on the same set $\{0,\dots,4095\}$ or on part of it, namely addition and multiplication modulo $2730$ and bitwise exclusive or on twelve edges. They share an encoding with $\star$, but they are different algebras. "The same carrier" means the same collection of code words. It does not mean that all five pillars are derived from $\star$.
+
+## D.3 The Throat and the Stream: A Finite Program That Emits the Next Piece on Demand {#sec-om-appd-throat-stream}
+
+In [§38.56](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md), the companion volume singles out $42$ (binary $101010$) among 64 addresses as the entrance to the next level and calls it the **throat**. The other 63 addresses are leaves that unfold no further. As a functor this reads $F(X)=\mathbf{63}\sqcup X_{42}$, where the subscript records the address at which $X$ is attached and has no effect on the set itself.
+
+This functor points the way but emits nothing. To make it write digits or intervals, we give every step a payload and merge the 63 leaves into a single stop marker.
+
+::: {.definition #def-om-appd-throat-coalgebra title="Payload Throat Endofunctor and Pointed Coalgebras (MODEL)"}
+Let $O$ be a set of payloads and let $\mathbf1=\{*\}$. The **payload throat endofunctor** is defined on sets by
+
+$$
+F_O(X)=O\times(\mathbf1\sqcup X_{42}).
+$$
+
+A **pointed $F_O$-coalgebra** is a triple $(S,s_0,\gamma)$, where $S$ is a set of states, $s_0\in S$ is the initial state and $\gamma\colon S\to F_O(S)$ is the transition. If $\gamma(s)=(o,*)$, it emits $o$ and stops. If $\gamma(s)=(o,s')$, it emits $o$ and takes $s'$ as the next state. Applying $\gamma$ repeatedly from $s_0$ produces a finite or infinite sequence of payloads, called the **readout**.
+
+This appendix uses only **effective** coalgebras: the elements of $S$ and $O$ have finite encodings, and $\gamma$ is a computable function defined everywhere.
+:::
+
+The word "coalgebra" sounds abstract, but only two things are involved: a program $\gamma$ that can be written down in full and a starting datum $s_0$. It differs from an inductive definition in direction. Induction builds upward from a least element. Coinduction unfolds outward from a state, and the user decides how far to go.
+
+::: {.example #ex-om-appd-limb-unfolding title="Splitting 8255 into Two Pieces (NUM)"}
+Take $S=\mathbb Z_{\ge0}$ and $O=\{0,\dots,2729\}$. Let $\gamma(N)$ emit $N\bmod2730$. If $\lfloor N/2730\rfloor=0$ it stops, and otherwise this quotient becomes the next state. Start from $8255=3\cdot2730+65$. The first step emits $65$ and hands over the state $3$. The second step emits $3$ and stops. The readout is $(65,3)$, and $65+3\cdot2730=8255$.
+:::
+
+Replace $\gamma$ by the rule "emit the interval between two adjacent Pell fractions and hand over the next pair of integers", and a stream that never stops closes in on $\sqrt2$. In both cases the program and the state at any moment are finite, while the number of steps has no upper bound. Here "infinite" means only that another step is always possible, which is potential infinity.
+
+This reading has a boundary that must be respected. In classical set theory all the readouts together also form a set, the union of the nonempty finite sequences and the infinite sequences over $O$. As soon as $O$ has two elements, that set is uncountable. This appendix does not treat the totality as an object. It handles pointed effective coalgebras one at a time. There are only countably many programs, but no procedure decides which of them are total and have the properties we need, so every stream must carry its own proof.
+
+## D.4 A Map of the Five Pillars {#sec-om-appd-pillar-map}
+
+With carrier and stream in place, each pillar takes what it needs. The table lists the central witness on each page and the chapters it continues.
+
+| Pillar | Finite witness | Tools used | Page | Main chapters |
+| :--- | :--- | :--- | :--- | :--- |
+| **Logic and sets** | Exactly $5^3=125$ words satisfy $P\star P=P$, and they correspond one to one with the axis-parallel affine subspaces of $\mathbb F_4^3$. Eight of them form the Boolean algebra of a three-element set | The composition $\star$ of [D.2](#sec-om-appd-carrier) | [Idempotent projections and the Boolean core](appendix-d-idempotent-projections-and-boolean-kernel.md#sec-om-appd-idempotent-logic) | [Chapter 1](ch01-axiom-omega-and-cic.md) |
+| **Arithmetic and number theory** | $2730=2\cdot3\cdot5\cdot7\cdot13$. Addition and multiplication modulo $2730$ split into five residue channels with no carry between them, and larger integers unfold limb by limb | Code words $0$ to $2729$ and the terminating streams of [D.3](#sec-om-appd-throat-stream) | [The five-prime residue ring modulo 2730 and limb streams](appendix-d-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730) | [Chapter 13](ch13-computable-arithmetic-horizon.md), [Chapter 14](ch14-adelic-closure-and-hurwitz-primes.md) |
+| **Constructive real numbers** | Since $p_k^2-2q_k^2=(-1)^{k+1}$, the intervals between adjacent Pell fractions tighten at every step around $\sqrt2$ | The non-terminating streams of [D.3](#sec-om-appd-throat-stream) | [Pell interval streams and computable reals](appendix-d-pell-interval-streams.md#sec-om-appd-pell-streams) | [Chapter 12](ch12-algebraic-extensions-and-schur-positivity.md), [Chapter 13](ch13-computable-arithmetic-horizon.md) |
+| **Geometry and topology** | A multiplication on integer pairs gives the rational circle group, and the octahedral cochains $2^6\to2^{12}\to2^8$ count whether there is a hole | Homogeneous integer pairs and bitwise exclusive or on twelve edges | [The rational circle group and octahedral mod-2 cochains](appendix-d-rational-circle-and-octahedral-cochains.md#sec-om-appd-circle-and-cochains) | [Chapter 2](ch02-homogeneous-projective-line.md), [Chapter 9](ch09-telescoping-stokes-and-arc-manifold.md) |
+| **Calculus** | Substituting $x+\eta$ in a ring where $\eta^3=0$ reads off $P$, $P'$ and the divided second derivative $P^{[2]}$ in one evaluation | Any commutative ring with identity, including $\mathbb F_4$ | [Divided-power derivatives in nilpotent jet rings](appendix-d-divided-power-jets.md#sec-om-appd-divided-power-jets) | [Chapter 7](ch07-second-order-jet-calculus.md) |
+
+The "tools used" column shows that the five pages do not lean equally on the 12-bit word. The first lives entirely inside $\mathcal M_{4096}$ and should be read first. The second switches to arithmetic modulo $2730$ on the same code words and uses a stream for the first time. The third lets the stream run without stopping and reads best directly after the second. On the fourth page, the rational circle group is independent of the first three and continues Chapter 2, while the cochain complex returns to the 4096 code words with exclusive or on edges as the operation. The fifth asks nothing special of its ring. When the ring is $\mathbb F_4$, it comes back to the four numbers of [D.2](#sec-om-appd-carrier): $\mathbb F_4[\eta]/(\eta^3)$ has exactly $4^3=64$ elements, so one jet fits into six bits.
+
+Two echoes between the pages are worth watching for. The idempotent words of the first page and the Chinese remainder basis of the second both solve $e^2=e$. The former cut out subspaces, and the latter cut out prime channels. The Pell norm on the third page and the circle group on the fourth both advance by the multiplicativity of a quadratic form, which is $p^2-2q^2$ in one case and $u^2+v^2$ in the other. Readers interested in a single branch can go straight to its page after [D.2](#sec-om-appd-carrier) or [D.3](#sec-om-appd-throat-stream).
+
+## D.5 The Six-Tuple Model and Its Boundary with ZFC {#sec-om-appd-demarcation}
+
+The five witnesses can be gathered under one name. This is classification, not inference. Setting them side by side yields no conclusion that an individual page has not proved.
+
+::: {.definition #def-om-appd-six-tuple title="The Six-Tuple Model on Closed 4096 and Throat 42 (MODEL)"}
+The five-pillar reconstruction model is the six-tuple
+
+$$
+\mathfrak F_{4096}=\Bigl((\mathcal E_{125},\mathcal B_8,\kappa_6),\;(\mathbb Z/2730\mathbb Z,\Phi,\gamma_{\mathrm{limb}}),\;\mathcal S^{\mathrm{real}}_{42},\;(\mathbb{QP}^1,\boxplus,\Psi),\;(C^\bullet(\mathcal O;\mathbb F_2),d_0,d_1,d_1^{\mathrm{wh}}),\;R[\eta]/(\eta^3)\Bigr),
+$$
+
+with the following components:
+
+1. $\mathcal E_{125}$ is the set of idempotents of $\mathcal M_{4096}$, $\mathcal B_8=\{(a,0)\colon a_i\in\{0,1\}\}$ is the eight-element Boolean algebra inside it, and $\kappa_6$ is the involution on 6-bit words that, on the two bits of each axis, exchanges `00` with `11` and fixes `01` and `10`;
+2. $\Phi$ is the residue isomorphism from $\mathbb Z/2730\mathbb Z$ to $\mathbb Z/2\times\mathbb Z/3\times\mathbb Z/5\times\mathbb Z/7\times\mathbb Z/13$, and $\gamma_{\mathrm{limb}}$ is the remainder-and-quotient coalgebra on $\mathbb Z_{\ge0}$;
+3. $\mathcal S^{\mathrm{real}}_{42}$ is the family of effective pointed coalgebras whose payloads are rational closed intervals and whose readouts never stop, where the $k$-th interval $I_k$ satisfies $I_{k+1}\subseteq I_k$ and has width at most $2^{-k}$;
+4. $\Psi([u:v])=\bigl(\frac{v^2-u^2}{v^2+u^2},\frac{2uv}{v^2+u^2}\bigr)$ is the Cayley map from $\mathbb{QP}^1$ to the rational unit circle $S^1(\mathbb Q)$, and $[u_1:v_1]\boxplus[u_2:v_2]=[u_1v_2+u_2v_1:v_1v_2-u_1u_2]$;
+5. $C^\bullet(\mathcal O;\mathbb F_2)$ is the mod-2 cochain complex of the regular octahedron, and $d_1^{\mathrm{wh}}$ is the coboundary after a pair of opposite faces has been removed;
+6. $R[\eta]/(\eta^3)$ is the second-order jet ring over an effectively represented commutative ring $R$ with identity.
+:::
+
+Item 6 follows the terminology of [Chapter 7](ch07-second-order-jet-calculus.md). The companion volume calls this ring "third-order nilpotent" because $\eta^3=0$. Chapter 7 calls it "second-order" because terms are kept up to $\eta^2$. The ring is the same.
+
+Before setting the six-tuple beside classical set theory, ZFC, we should say what is being compared. Every object above exists in ZFC, and the two sides agree on every finite computation about them. They differ only in which objects are admitted. ZFC accepts completed infinite sets and their power sets. The model accepts only finite data and the programs that generate them piece by piece. The table records, branch by branch, what the witness covers and what is explicitly left outside.
+
+| Branch | Usual route in ZFC | Witness in this appendix | What it covers | What is left outside |
+| :--- | :--- | :--- | :--- | :--- |
+| **Logic and sets** | First-order logic with separation, which takes subsets of a given set by a property | 125 idempotent words and the Boolean algebra $\mathcal B_8$ | Finite propositional operations on three axes, with a subspace and the operation that extracts it written as one word | Quantifiers and general set constructions, the 288 oblique lines and 72 oblique planes of $\mathbb F_4^3$, and a non-explosive consequence relation |
+| **Natural numbers and arithmetic** | The axiom of infinity supplies a completed $\omega$ | The five-channel ring modulo $2730$ and limb expansion | Addition, subtraction and multiplication modulo $2730$ without carries between channels, and a finite base-$2730$ expansion of every nonnegative integer | Carries between limbs and comparison of size, which need separate work, and the natural numbers as a completed set |
+| **Real numbers** | Dedekind cuts or Cauchy sequences give an uncountable $\mathbb R$ | Streams of rational intervals with a modulus of convergence, with $\sqrt2$ as the example | Exactly the computable real numbers | Noncomputable reals such as Chaitin's $\Omega$ and the limit of a Specker sequence, and a general decision procedure for equality of two streams |
+| **Geometry and topology** | Manifolds, arc length and angle, usually with $\sin$, $\cos$ and $\pi$ | The rational circle group and octahedral mod-2 cochains | Exact closure of rotations at rational points, and complete counts of first cohomology for the sphere and the annulus | Arc length and angles with irrational coordinates, such as $60^\circ$, together with general manifolds and integral coefficients |
+| **Calculus** | $\varepsilon$–$\delta$ limits on $\mathbb R$ | One evaluation in $R[\eta]/(\eta^3)$ | Polynomials, and rational expressions whose denominator is invertible at the point | General continuous or differentiable functions, and the integration theory that recovers a function from its derivative |
+| **Higher nonconstructive objects** | Iterated power sets and the full axiom of choice | No counterpart is provided | By definition the model admits only effectively encoded objects | Uncountable power sets and the nonmeasurable sets used in the Banach–Tarski decomposition |
+
+Three entries deserve a further word.
+
+**"Exactly the computable reals" depends on the modulus of convergence.** A computable sequence of nested intervals with widths at most $2^{-k}$ determines a unique real number, and the endpoints of $I_k$ compute it to any required precision. Conversely, if $x$ is computable, choose rationals $r_k$ with $\lvert x-r_k\rvert\le2^{-k-1}$ and put $I_k=\bigcap_{j\le k}[r_j-2^{-j-1},\,r_j+2^{-j-1}]$. This is a stream of the required kind (manual derivation). Without the modulus the statement fails. Specker's example is a computable sequence of rationals, monotone and bounded, whose limit is not computable. What the model excludes is that limit, not the sequence of rationals.
+
+**"No carries" holds only inside one limb.** Modulo $2730$ the five channels do not interfere, but what they return is a residue. The sum $777+2026=2803$ has gone once around, and the channels retain only $73$. To know how many turns were made, one must reconstruct integers from the residues and compare them.
+
+**The last row is a choice, not a refutation.** The model does not prove that uncountable sets fail to exist or that the axiom of choice is inconsistent. It simply leaves such objects out of its domain. As with the one-way shadow functor of [Chapter 18](ch18-zero-axiom-kernel-and-shadow-bridge.md), classical analysis remains available in the outer layer.
+
+## D.6 Evidence Tiers and Sources {#sec-om-appd-evidence}
+
+The five pages mix evidence of different strengths. Their places in the six tiers of [Appendix B.2](appendix-b.md#sec-om-appb-epistemic-ledger) are as follows.
+
+::: {.remark #rem-om-appd-evidence-and-literature title="Evidence Tiers and Literature (Manual Derivation, NUM, MODEL and Literature Results)"}
+**Evidence tiers.**
+
+- **Frozen Lean theorems.** Each theorem box on the five pages links to a frozen declaration and states only what that declaration states. Whether it belongs to Tier 1 or Tier 3 is settled by the library and axiom records of its declaration row and is not changed by its inclusion in this appendix.
+- **Manual derivations and literature results (Tier 4).** The arguments on this page about the composition law, faithfulness, finite-state generators and computable reals, and the passages outside theorem boxes marked "manual derivation" on the five pages, are the responsibility of the author and reviewers.
+- **Exact arithmetic (Tier 5, `NUM`).** Examples marked `NUM` involve only integers and fractions and can be recomputed line by line.
+- **Models and open problems (Tier 6).** [@def-om-appd-throat-coalgebra], [@def-om-appd-six-tuple] and readings such as "throat", "potential infinity" and "data as operation" are `MODEL`. The questions in [@prob-om-appd-open-frontiers] are `OPEN`.
+
+**Literature.** None of the classical results behind the pillars originates in this book.
+
+- **Set theory and choice.** E. Zermelo, "Untersuchungen über die Grundlagen der Mengenlehre. I" (*Math. Ann.* **65**, 261–281, 1908); A. Fraenkel, "Zu den Grundlagen der Cantor-Zermeloschen Mengenlehre" (*Math. Ann.* **86**, 230–237, 1922); S. Banach and A. Tarski, "Sur la décomposition des ensembles de points en parties respectivement congruentes" (*Fund. Math.* **6**, 244–277, 1924).
+- **Boolean algebra and many-valued logic.** G. Boole, *An Investigation of the Laws of Thought* (1854); M. H. Stone, "The theory of representations for Boolean algebras" (*Trans. Amer. Math. Soc.* **40**, 37–111, 1936); N. D. Belnap, "A useful four-valued logic" (in *Modern Uses of Multiple-Valued Logic*, 5–37, 1977); G. Priest, "The logic of paradox" (*J. Philos. Logic* **8**, 219–241, 1979).
+- **Congruences and potential infinity.** *Sunzi Suanjing*, Book III, Problem 26; C. F. Gauss, *Disquisitiones Arithmeticae* (1801), Article 36, and his letter to H. C. Schumacher of 12 July 1831.
+- **Coalgebra.** J. J. M. M. Rutten, "Universal coalgebra: a theory of systems" (*Theoret. Comput. Sci.* **249**, 3–80, 2000).
+- **Computable and constructive analysis.** A. M. Turing, "On computable numbers, with an application to the Entscheidungsproblem" (*Proc. London Math. Soc.* (2) **42**, 230–265, 1936); E. Specker, "Nicht konstruktiv beweisbare Sätze der Analysis" (*J. Symb. Logic* **14**, 145–158, 1949); E. Bishop, *Foundations of Constructive Analysis* (1967); G. J. Chaitin, "A theory of program size formally identical to information theory" (*J. ACM* **22**, 329–340, 1975).
+- **Rational geometry and cohomology.** A. Cayley, "Sur quelques propriétés des déterminants gauches" (*J. Reine Angew. Math.* **32**, 119–123, 1846); N. J. Wildberger, *Divine Proportions* (2005); H. Poincaré, "Analysis Situs" (*J. Éc. Polytech.* (2) **1**, 1895); J. W. Alexander, "On the chains of a complex and their duals" (*Proc. Natl. Acad. Sci. USA* **21**, 509–511, 1935); A. N. Hirani, *Discrete Exterior Calculus* (PhD thesis, California Institute of Technology, 2003).
+- **Divided-power derivatives and nilpotent jets.** H. Hasse and F. K. Schmidt, "Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten" (*J. Reine Angew. Math.* **177**, 215–237, 1937); A. Weil, "Théorie des points proches sur les variétés différentiables" (in *Géométrie Différentielle*, Colloques Internationaux du CNRS, Strasbourg, 1953); A. Kock, *Synthetic Differential Geometry* (second edition, 2006).
+:::
+
+## D.7 Three Directions That Remain Open {#sec-om-appd-open}
+
+The entries in the last column of the table are not all equally distant. Some have known answers that have yet to be connected to the 12-bit word. One is blocked by a known theorem. Only the rest are questions, so each item below first sets aside what is already known.
+
+::: {.problem #prob-om-appd-open-frontiers title="Oblique Subspaces and Consequence, Internal Analysis on Interval Streams, and Convergence Bounds for Jet Grids (OPEN)"}
+1. **Oblique subspaces, consequence and power objects.** If the axes are allowed to mix and the multiplier becomes a $3\times3$ matrix over $\mathbb F_4$, a transformation occupies $18+6=24$ bits, and every nonempty affine subspace is the image of some idempotent affine map. The cost is that the projection is no longer unique and products no longer give intersections. Every polarity of a finite projective plane has absolute points (R. Baer, "Polarities in finite projective planes", *Bull. Amer. Math. Soc.* **52**, 77–93, 1946). The lattice of linear subspaces of $\mathbb F_4^3$ therefore has no orthocomplementation, and the orthomodular structure of quantum logic cannot be carried over unchanged. On the four states of one axis, Belnap's definition supplies a consequence relation that reduces to the classical one on `00` and `11`. The open questions are whether composition of words, in $\mathcal M_{4096}$ or a coupled extension, can realize intersections and sums of oblique subspaces, with the negation of $\mathcal B_8$, the negation $\kappa_6$ and the composition $\star$ all respecting one consequence relation, and what kind of power objects the category assembled from effective throat coalgebras has, obtained without borrowing ambient power sets. The classical construction of the effective topos (J. M. E. Hyland, "The effective topos", in *The L. E. J. Brouwer Centenary Symposium*, 165–216, 1982) is the benchmark for comparison, not the answer.
+2. **Internal analysis on interval streams.** Arithmetic on computable reals, including inversion away from zero, is standard in computable analysis. What remains is to develop these operations internally on $\mathcal S^{\mathrm{real}}_{42}$, together with integration and spectral theory, using only streams and the relation of overlapping at every level, with no external quotient, and to supply formal proofs. Convergence theorems must carry explicit moduli: Specker's example shows that monotonicity and boundedness alone do not yield a computable limit. On the topological side, the first integral cohomology of the fixed annulus is simply $\mathbb Z$. Reduction modulo $2$ gives $\mathbb F_2$, and subdivision does not change the result. The unsettled case is the limit when every level opens new holes, so that the space itself changes with the level.
+3. **Jet grids and continuum equations.** [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) already supplies exponential, trigonometric and Cayley jets, with their formal composition, in jet rings of arbitrary order. What remains is to couple formal jets to interval streams carrying effective error bounds, giving a calculus of differentiation closed under computable elementary and special functions. For partial differential equations, stability and convergence of linear difference schemes have a classical theory (P. D. Lax and R. D. Richtmyer, "Survey of the stability of linear finite difference equations", *Comm. Pure Appl. Math.* **9**, 267–293, 1956). Whether particular schemes built from grids over $R[\eta]/(\eta^3)$ admit explicit error bounds for wave equations, and especially for nonlinear curvature flows, remains to be proved.
+:::
+
+All three directions start from the same boundary. Finite data can be checked completely, and generating rules can be executed step by step, but the passage from a rule to its limit needs a proof of its own. The five pages that follow set out to make the first two secure, and the first of them begins with the simplest equation, $P\star P=P$.

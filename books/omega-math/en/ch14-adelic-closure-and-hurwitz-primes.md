@@ -74,6 +74,10 @@ Verify [@thm-ch14-adelic-product-formula] step by step across the opening intege
 Checking $r = -18/35$ directly: $\frac{18}{35} \cdot \frac{1}{2} \cdot \frac{1}{9} \cdot 5 \cdot 7 = \frac{18 \cdot 35}{35 \cdot 18} = 1$. Even when numerator and denominator live in disjoint prime sectors, the rational product closes to $1$ with zero remainder.
 :::
 
+One can also open just a small finite window onto the prime channels. Take the five primes $2,3,5,7,13$ and record only the remainder at each, which gives the ring $\mathbb{Z}/2730\mathbb{Z}$: a nonzero integer $n$ is invertible there if and only if all five $|n|_p$ equal $1$. This window sees the three contractions of $42 = 2\cdot3\cdot7$, misses the contraction of the escape witness $31$, and cannot tell the divisibility orders of $2$ and $4$ apart. It is therefore a finite special case of the adelic picture: it neither implies the product formula above nor depends on it. For the construction and hand computation of the five channels, see the [modulo-2730 section of Appendix D](appendix-d-crt-2730-and-limb-streams.md#sec-om-appd-adelic-window).
+
+Back to all primes: so far they have been only contraction factors on scalar channels. The next section lets them act on three-dimensional rotations.
+
 ## 14.3 Hurwitz Prime Spinor Splitting and the Norm-5 Six-Generator Set S₅
 
 On the scalar integer line $\mathbb{Z}_+$, prime multiplication is commutative ($2 \cdot 3 = 3 \cdot 2$) and therefore blind to non-commuting three-dimensional rotational word order. When we lift arithmetic into the four-dimensional integer quaternions — the **Lipschitz ring** $\mathcal{L}(\mathbb{Z}) = \mathbb{Z}[\mathbf{i}, \mathbf{j}, \mathbf{k}] \cong \mathbb{Z}^4$ and the maximal **Hurwitz ring** $\mathcal{H}(\mathbb{Z}) = \mathcal{L}(\mathbb{Z}) \cup (\mathbb{Z} + \frac{1}{2})^4$ — every odd prime $p$ undergoes a striking **non-abelian spinor splitting**.

@@ -17,6 +17,8 @@
 | **第五卷 · 算术与谱论**（第 13–15 章） | 复平面解析延拓、素数对数 $\ln p$、无理根号 $\sqrt{p}$ 与非构造无穷欧拉乘积 | 构造性欧几里得素数逃逸、有限连分数与整数四分深度预算；阿代尔乘积归元与 $S_5$ 模 $5$ 非消去／自由群 $F_3 \hookrightarrow \mathrm{SO}(3,\mathbb{Q})$ 伴随单射；无复数赫克—拉马努金有理半正定判据 $4p\langle f,f\rangle_{\mathbb{Q}} - \langle \widehat{T}_p f, \widehat{T}_p f\rangle_{\mathbb{Q}} \ge 0$ | 消去复数域 $\mathbb{C}$、$\ln p$、$\sqrt{p}$ 与非构造解析极限 |
 | **第六卷 · 计算、观察者与审计**（第 16–18 章） | 冯·诺依曼可变字节数组、外置实数时间河 $t \in \mathbb{R}$、实数圆周恒等式等依赖三条标准公理的 `noncomputable` 证明 | 非阿贝尔 $\Omega$-FRACTRAN 旋子栈、$P_\Omega$ 停机见证与零公理 `Mat2` 行列式乘性／凯莱—哈密顿；无外端口观察者与静止画布记忆切分 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$；选定严格库闭包的空内核重放、D5 双端公理记录与单向阴影桥 $\Pi_{\mathbb{R}}$ | 消去外置时钟/指针、`noncomputable` 传染与隐蔽经典公理 |
 
+上表按卷次比较两条路线。若把载体进一步收紧到一枚 12 位字，再配一条按需展开的流，哪些对象仍装得下，哪些明确留在外面，见[附录 D 的划界表](appendix-d.md#sec-om-appd-demarcation)。
+
 ## 收官沉思：当证明回归计算，几何回归关系 {#sec-om-coda-philosophical-synthesis}
 
 回望百年数学基础史，许多人曾以为“放弃实无穷与选择公理”必然意味着退回残缺的有限组合学，再也写不出微积分、旋转群、调和分析与谱理论。这六卷的演绎实践给出了截然相反的答案：**微积分、球面几何、调和分析与拉马努金谱隙之所以在传统教材里显得离不开 $\infty$、$\pi$、$e$ 与 `noncomputable` 实数，并不是这些数学结构本身需要实无穷，而是因为我们习惯先把弯曲的有限有理关系压扁在平直笛卡尔坐标纸上，再去偿还那笔永无止境的无穷级数欠条。**
@@ -39,6 +41,7 @@
 | **第六卷 第 16 章**（$\Omega$-FRACTRAN 与二维矩阵环） | [§38.14 康威 FRACTRAN 与三维非阿贝尔 $\Omega$-FRACTRAN 观察者语言](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s14-omega-fractran-observer-rational-isa.md) | 康威乘法器 18 拍、`PRIMEGAME` 素数结晶、宏引理压缩与三代计算范式对比 |
 | **第六卷 第 17 章**（观察者即宇宙、结构时间与静止画布记忆切分） | [§38.12–§38.15 时空记忆切分、观察者即宇宙与静止画布](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md) | 古尔斯特兰德—潘勒韦倾倒视界锥、AF-GUT 温伯格 $3/8$、TFT 与本体 QRAM |
 | **第六卷 第 18 章**（空内核审计、单向阴影函子与四模式工作台） | [§32.8 Lean 4 零公理基座](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch39-s36-lean4-zero-axiom-omega-math-architecture.md) 与 [§39.8 全书去近似重编译](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md) | 五阶编译流水线沙盘、十二赫维茨晶核图谱与 [终章 C.3 十部曲阅读导图](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/coda-s06-reading-map.md) |
+| **附录 D**（[闭合 4096 与 42 喉口余归纳](appendix-d.md)：五支柱的有限见证） | [§38.56–§38.59 闭合变换、按需展开与五支柱重构](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md) | 无层余归纳与有限窗口、`12-bit` 闭合变换幺半群、`42` 喉口上的流，以及逻辑、算术、实数、拓扑与微积分的逐页对照 |
 
 若需在一份精炼演示中纵览全书六卷的零公理骨架、关键冻结定理、交互实验台与开放问题边界，可直接打开下方的双语全景演示文稿：
 
@@ -46,4 +49,4 @@
 全书全景演示文稿：从裸 CIC 与母公理 AXIOM-Ω 出发，串讲六卷零公理有理数学的核心图像、关键冻结声明、单向阴影函子、四座三维交互实验室与开放问题边界。
 :::
 
-[附录 A](appendix-a.md) 列出严格库主要模块、D5 双端记录、单向桥接定理与复核命令。[附录 B](appendix-b.md) 收录符号词典、证据总账、媒体索引和构建生成的全书统计。
+[附录 A](appendix-a.md) 列出严格库主要模块、D5 双端记录、单向桥接定理与复核命令。[附录 B](appendix-b.md) 收录符号词典、证据总账、媒体索引和构建生成的全书统计。[附录 D](appendix-d.md) 用一枚 12 位字和一条按需展开的流，为传统数学的五根支柱各留下一件可核对的见证。

@@ -1,0 +1,181 @@
+# 附录 D 闭合 4096 与 42 喉口余归纳：传统数学五大支柱的有限见证
+
+六卷正文已经撤去实无穷、超越常数与隐藏公理。剩下的东西有多大？本附录把这个问题问到底：能不能选定一个小到可以整个列在一张表里的载体，再配一条按需展开的流，让逻辑、算术、实数、拓扑与微积分各自在上面留下一件可以亲手核对的见证？
+
+载体取自姊妹卷[《量子计算的几何直觉》§38.58](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md)与[§38.59](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)：一枚 12 位二进制字，全部只有 $2^{12}=4096$ 个取值。本页交代这枚字怎样运算、流怎样展开、五件见证如何分工，以及它们止步于何处；定理与证明留给随后的五个子页。
+
+## D.1 一枚字加一条流，够不够 {#sec-om-appd-question}
+
+先试着只用一枚字。4096 个取值配上一个封闭的运算，全部乘积可以逐一算出，结合律可以逐组检查，没有任何东西藏在“以此类推”里。代价同样明显：自然数没有最大者，$\sqrt2$ 的有理夹逼没有最后一步，它们都放不进一张有限的表。
+
+再加一条流：每次吐出一段结果，同时交出“下一段从哪里接着算”。整数由此可以任意长，区间可以任意窄，而每一时刻手里仍然只有有限的数据。这里有一个容易忽略的条件：**交出去的状态不能也限定为一枚 12 位字。** 状态若只有 $n$ 种，至多 $n$ 步便会停机或进入循环，输出从此周而复始；一列循环的嵌套区间只能逐级相等，宽度又趋于零，于是缩成一个有理点。换言之，状态有限的生成器只写得出有理数，$\sqrt2$ 必须由能够不断变长的状态来写。12 位字是砖，不是整座房子。
+
+所以答案有明确的形状。一枚字加一条流，装得下五根支柱中有限可判定的部分和能由有限程序逐段生成的部分；它装不下已经完成的不可数对象，也不打算装下。两侧的分界在 [D.5](#sec-om-appd-demarcation) 逐项列出。
+
+## D.2 载体：三根轴、四个数、一种复合 {#sec-om-appd-carrier}
+
+把 12 位字从中间切开，前 6 位记作 $a$，后 6 位记作 $b$，每 6 位再分成三个 2 位码元，各占一根坐标轴。2 位码元恰好写下四元域
+
+$$
+\mathbb F_4=\{0,1,\omega,\omega+1\}\quad\text{（依次编码为 }0,1,2,3\text{）},\qquad \omega^2=\omega+1.
+$$
+
+在这套编码下，加法就是按位异或 $\oplus$；乘法 $\odot_4$ 在非零元上是三阶轮换，只需记住 $2\odot_4 2=3$、$2\odot_4 3=1$、$3\odot_4 3=2$。整数 $x=x_0+4x_1+16x_2$ 代表向量 $(x_0,x_1,x_2)\in\mathbb F_4^3$，$\oplus$ 与 $\odot_4$ 都逐轴进行，轴与轴之间没有进位。
+
+::: {.definition #def-om-appd-carrier title="闭合 4096 变换幺半群"}
+对 $a,b\in\{0,\dots,63\}$，把整数 $H=64a+b\in\{0,\dots,4095\}$ 记作 $(a,b)$，并令它作用在 $\{0,\dots,63\}\cong\mathbb F_4^3$ 上：
+
+$$
+T_{(a,b)}(x)=(a\odot_4 x)\oplus b .
+$$
+
+两枚字的复合定义为
+
+$$
+(a,b)\star(c,d)=\bigl(a\odot_4 c,\;(a\odot_4 d)\oplus b\bigr),
+$$
+
+即先施行右边的字，再施行左边的字。记 $\mathcal M_{4096}=(\{0,\dots,4095\},\star)$，其幺元为 $(21,0)=1344$。
+:::
+
+定义里需要核对的只有两件事，逐轴展开即可（手工推导）。其一，分配律给出 $a\odot_4\bigl((c\odot_4 x)\oplus d\bigr)\oplus b=\bigl((a\odot_4 c)\odot_4 x\bigr)\oplus(a\odot_4 d)\oplus b$，所以 $T_{(a,b)\star(c,d)}=T_{(a,b)}\circ T_{(c,d)}$，结合律随映射复合而来。其二，不同的字给出不同的映射：$T_{(a,b)}(0)=b$，$T_{(a,b)}(21)\oplus T_{(a,b)}(0)=a$，试两个点就能把整枚字读回。因此 $\mathcal M_{4096}$ 恰是三份“单轴仿射映射”幺半群的直积，可写成 $(\mathbb F_4\rtimes\mathbb F_4)^3$，这里平移部分用 $\mathbb F_4$ 的加法，乘子部分用 $\mathbb F_4$ 的乘法。乘子允许为零，所以它是幺半群而不是群。
+
+::: {.example #ex-om-appd-word-by-hand title="把两枚字逐位拆开（NUM）"}
+取 $H=2730$。它等于 $64\cdot42+42$，二进制是 $101010\,101010$，所以 $a=b=42=(2,2,2)$：每根轴先乘 $2$，再异或 $2$。作用在 $42=(2,2,2)$ 上，每轴得 $(2\odot_4 2)\oplus 2=3\oplus 2=1$，故 $T_{2730}(42)=(1,1,1)=21$。
+
+取 $K=1282=64\cdot20+2$。这里 $a=20=(0,1,1)$，$b=2=(2,0,0)$：第一轴无论原来是什么都改写为 $2$，另外两轴不动。例如 $39=(3,1,2)$ 被送到 $(2,1,2)=38$。再作用一次仍是 $38$，因为 $K\star K=K$；这样的字是一枚投影。
+
+两枚字按两种次序复合，结果不同：
+
+$$
+K\star H=1282\star2730=(40,42)=2602,\qquad
+H\star K=2730\star1282=(40,41)=2601 .
+$$
+
+从 $39$ 出发验算：$T_{2730}(39)=19$、$T_{1282}(19)=18=T_{2602}(39)$；反过来 $T_{1282}(39)=38$、$T_{2730}(38)=17=T_{2601}(39)$。
+:::
+
+最低的 64 枚字 $(0,b)$ 有一个有用的性质：$(a,b)\star(0,x)=\bigl(0,T_{(a,b)}(x)\bigr)$。数据 $x$ 也是一枚字，“把操作用在数据上”与“复合两枚字”是同一次计算。姊妹卷把它读作数据与操作同像；在这里它只是上面公式取 $c=0$ 的特例。
+
+还要记下一个约定。后面的子页会在同一个集合 $\{0,\dots,4095\}$ 或它的一段上使用别的运算：模 $2730$ 的加法与乘法，或十二条棱上的按位异或。它们与 $\star$ 共用编码，却不是同一种代数。“同一载体”说的是同一批码字，不是说五根支柱都由 $\star$ 推出。
+
+## D.3 喉口与流：按需吐出下一段的有限程序 {#sec-om-appd-throat-stream}
+
+姊妹卷 [§38.56](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md) 在 64 个地址中指定 $42$（二进制 $101010$）作为通向下一层的入口，称为**喉口**；其余 63 个地址是不再展开的叶。写成函子就是 $F(X)=\mathbf{63}\sqcup X_{42}$，下标只记录 $X$ 挂在哪个地址上，对集合本身没有影响。
+
+这个函子只会指路，不会输出。要让它写出数字或区间，得给每一步添上一份载荷，并把 63 片叶合并为一个停机标记。
+
+::: {.definition #def-om-appd-throat-coalgebra title="带载荷喉口自函子与带点余代数（MODEL）"}
+设 $O$ 为载荷集合，$\mathbf1=\{*\}$。**带载荷喉口自函子**在集合上定义为
+
+$$
+F_O(X)=O\times(\mathbf1\sqcup X_{42}).
+$$
+
+一个**带点 $F_O$-余代数**是三元组 $(S,s_0,\gamma)$，其中 $S$ 为状态集，$s_0\in S$ 为初态，$\gamma\colon S\to F_O(S)$ 为转移。若 $\gamma(s)=(o,*)$，则输出 $o$ 后停止；若 $\gamma(s)=(o,s')$，则输出 $o$，并以 $s'$ 为下一状态。从 $s_0$ 反复施行 $\gamma$，得到一列有限或无穷的载荷，称为它的**读出**。
+
+本附录只使用**有效**的余代数：$S$ 与 $O$ 的元素都有有限编码，$\gamma$ 是处处有定义的可计算函数。
+:::
+
+余代数的名字听来抽象，拆开只有两样东西：一段写得完的程序 $\gamma$，一个起始数据 $s_0$。它与归纳定义的差别在方向上。归纳从最小元素往上搭，余归纳从一个状态往外拆；拆到哪一步，由取用的人决定。
+
+::: {.example #ex-om-appd-limb-unfolding title="把 8255 拆成两段（NUM）"}
+取 $S=\mathbb Z_{\ge0}$、$O=\{0,\dots,2729\}$，令 $\gamma(N)$ 输出 $N\bmod2730$；若 $\lfloor N/2730\rfloor=0$ 则停止，否则以这个商为下一状态。从 $8255$ 出发，$8255=3\cdot2730+65$，第一步输出 $65$ 并交出状态 $3$；第二步输出 $3$ 并停止。读出是 $(65,3)$，而 $65+3\cdot2730=8255$。
+:::
+
+把 $\gamma$ 换成“输出相邻两个佩尔分数围成的区间，并把下一对整数交出去”，永不停止的流便夹住 $\sqrt2$。两种情形里，有限的是程序和每一时刻的状态，没有上界的是步数。“无穷”在这里只表示总能再走一步，也就是潜无穷。
+
+这一解读需要守住一条边界。在经典集合论中，全部读出同样构成一个集合，即 $O$ 上非空有限列与无穷列之并；只要 $O$ 有两个元素，它就不可数。本附录不把这个整体当作对象，只处理一个一个带点的有效余代数。代码只有可数多份，但“哪些代码处处停机并满足所需性质”没有判定程序，所以每一条流都须附上自己的证明。
+
+## D.4 五根支柱的导图 {#sec-om-appd-pillar-map}
+
+载体与流备齐之后，五根支柱各取所需。下表给出每一页的核心见证和它所承接的正文章节。
+
+| 支柱 | 有限见证 | 用到的工具 | 子页 | 对应主章 |
+| :--- | :--- | :--- | :--- | :--- |
+| **逻辑与集合** | 满足 $P\star P=P$ 的字恰有 $5^3=125$ 枚，与 $\mathbb F_4^3$ 中轴平行的仿射子空间一一对应；其中八枚构成三元集的布尔代数 | [D.2](#sec-om-appd-carrier) 的复合 $\star$ | [幂等投影、布尔八元核与逻辑支柱](appendix-d-idempotent-projections-and-boolean-kernel.md#sec-om-appd-idempotent-logic) | [第一章](ch01-axiom-omega-and-cic.md) |
+| **算术与数论** | $2730=2\cdot3\cdot5\cdot7\cdot13$，模 $2730$ 的加法与乘法拆到五个互不进位的余数通道；更大的整数逐段展开 | 码字 $0$ 至 $2729$；[D.3](#sec-om-appd-throat-stream) 中会停止的流 | [模 2730 五素数中国剩余环与肢节流](appendix-d-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730) | [第十三章](ch13-computable-arithmetic-horizon.md)、[第十四章](ch14-adelic-closure-and-hurwitz-primes.md) |
+| **构造性实数** | $p_k^2-2q_k^2=(-1)^{k+1}$ 使相邻佩尔分数围成的区间逐级收紧，夹住 $\sqrt2$ | [D.3](#sec-om-appd-throat-stream) 中不停止的流 | [佩尔嵌套区间流与可计算实数](appendix-d-pell-interval-streams.md#sec-om-appd-pell-streams) | [第十二章](ch12-algebraic-extensions-and-schur-positivity.md)、[第十三章](ch13-computable-arithmetic-horizon.md) |
+| **几何与拓扑** | 整数对的乘法给出有理单位圆群；正八面体的 $2^6\to2^{12}\to2^8$ 上链数出“有没有洞” | 齐次整数对；十二条棱上的按位异或 | [有理圆群与八面体模 2 上链复形](appendix-d-rational-circle-and-octahedral-cochains.md#sec-om-appd-circle-and-cochains) | [第二章](ch02-homogeneous-projective-line.md)、[第九章](ch09-telescoping-stokes-and-arc-manifold.md) |
+| **微积分** | 在 $\eta^3=0$ 的环里代入 $x+\eta$，一次求值同时读出 $P$、$P'$ 与除幂二阶导数 $P^{[2]}$ | 任意含幺交换环，包括 $\mathbb F_4$ | [幂零射流环上的除幂导数](appendix-d-divided-power-jets.md#sec-om-appd-divided-power-jets) | [第七章](ch07-second-order-jet-calculus.md) |
+
+从左往右看“用到的工具”一栏，可以看出五页并不等距地依赖这枚 12 位字。第一页完全住在 $\mathcal M_{4096}$ 之内，应当最先读。第二页改用同一批码字上的模 $2730$ 算术，并第一次启用流；第三页让流不再停止，接着第二页读最顺。第四页的有理圆群与前三页无关，只承接第二章；它的上链复形则重新用到 4096 个码字，不过换成了棱上的异或。第五页对环没有特别要求，取 $\mathbb F_4$ 时又回到 [D.2](#sec-om-appd-carrier) 的四个数：$\mathbb F_4[\eta]/(\eta^3)$ 恰有 $4^3=64$ 个元素，一个射流正好写进 6 位。
+
+五页之间还有两处呼应，值得边读边找。第一页的幂等字与第二页的中国剩余基都解方程 $e^2=e$，前者切出子空间，后者切出素数通道。第三页的佩尔范数与第四页的圆群都靠二次型的乘性推进，前者守住 $p^2-2q^2$，后者守住 $u^2+v^2$。只关心某一分支的读者，读完 [D.2](#sec-om-appd-carrier) 或 [D.3](#sec-om-appd-throat-stream) 便可直接进入相应子页。
+
+## D.5 六元组模型与 ZFC 的分界 {#sec-om-appd-demarcation}
+
+五件见证可以收成一个总名。这一步是归类而不是推理：把它们并列在一起，不会产生任何单独一页没有证明的结论。
+
+::: {.definition #def-om-appd-six-tuple title="闭合 4096 与 42 喉口的六元组模型（MODEL）"}
+五支柱重构模型是六元组
+
+$$
+\mathfrak F_{4096}=\Bigl((\mathcal E_{125},\mathcal B_8,\kappa_6),\;(\mathbb Z/2730\mathbb Z,\Phi,\gamma_{\mathrm{limb}}),\;\mathcal S^{\mathrm{real}}_{42},\;(\mathbb{QP}^1,\boxplus,\Psi),\;(C^\bullet(\mathcal O;\mathbb F_2),d_0,d_1,d_1^{\mathrm{wh}}),\;R[\eta]/(\eta^3)\Bigr),
+$$
+
+其分量依次为：
+
+1. $\mathcal E_{125}$ 是 $\mathcal M_{4096}$ 的幂等元集，$\mathcal B_8=\{(a,0)\colon a_i\in\{0,1\}\}$ 是其中的八元布尔代数，$\kappa_6$ 是 6 位字上的对合，在每根轴的两位上互换 `00` 与 `11`，固定 `01` 与 `10`；
+2. $\Phi$ 是 $\mathbb Z/2730\mathbb Z$ 到 $\mathbb Z/2\times\mathbb Z/3\times\mathbb Z/5\times\mathbb Z/7\times\mathbb Z/13$ 的取余同构，$\gamma_{\mathrm{limb}}$ 是 $\mathbb Z_{\ge0}$ 上的取余—取商余代数；
+3. $\mathcal S^{\mathrm{real}}_{42}$ 是有效的带点余代数之族，其载荷为有理闭区间，读出永不停止，且第 $k$ 个区间 $I_k$ 满足 $I_{k+1}\subseteq I_k$ 与宽度不超过 $2^{-k}$；
+4. $\Psi([u:v])=\bigl(\frac{v^2-u^2}{v^2+u^2},\frac{2uv}{v^2+u^2}\bigr)$ 是由 $\mathbb{QP}^1$ 到有理单位圆 $S^1(\mathbb Q)$ 的凯莱映射，$[u_1:v_1]\boxplus[u_2:v_2]=[u_1v_2+u_2v_1:v_1v_2-u_1u_2]$；
+5. $C^\bullet(\mathcal O;\mathbb F_2)$ 是正八面体的模 2 上链复形，$d_1^{\mathrm{wh}}$ 是删去一对对径面后的上边缘；
+6. $R[\eta]/(\eta^3)$ 是有效表示的含幺交换环 $R$ 上的二阶射流环。
+:::
+
+第 6 项沿用[第七章](ch07-second-order-jet-calculus.md)的叫法。姊妹卷按 $\eta^3=0$ 称它“三阶幂零”，第七章按保留到 $\eta^2$ 称它“二阶”，说的是同一个环。
+
+把六元组放到经典集合论 ZFC 旁边，要先说清比较的是什么。上面每个对象在 ZFC 里都存在，关于它们的有限计算在两边也没有分歧。差别只在允许哪些对象登场：ZFC 接纳已完成的无穷集合及其幂集，这里只接纳有限数据和逐段生成它们的程序。下表逐个分支写出见证的覆盖范围，以及明确留在外面的东西。
+
+| 分支 | ZFC 的通常做法 | 本附录的见证 | 覆盖到哪里 | 留在外面的 |
+| :--- | :--- | :--- | :--- | :--- |
+| **逻辑与集合** | 一阶逻辑与分离公理，由性质从既有集合中取出子集 | 125 枚幂等字与八元布尔代数 $\mathcal B_8$ | 三根轴上的有限命题运算；子空间与取出它的操作由同一枚字表示 | 量词与一般集合构造；$\mathbb F_4^3$ 中 288 条斜线与 72 张斜面；不爆炸的后承关系 |
+| **自然数与算术** | 无穷公理给出已完成的 $\omega$ | 模 $2730$ 的五通道环与肢节展开 | 模 $2730$ 的加、减、乘无跨通道进位；每个非负整数经有限步写成基 $2730$ 的肢节 | 跨肢节的进位与大小比较仍须另算；全体自然数不作为已完成的集合出现 |
+| **实数** | 戴德金分割或柯西列给出不可数的 $\mathbb R$ | 带收敛模的有理区间流，以 $\sqrt2$ 为例 | 建模的对象恰是可计算实数 | 不可计算实数，例如蔡廷的 $\Omega$ 与施佩克尔序列的极限；两个流是否相等一般不可判定 |
+| **几何与拓扑** | 流形、弧长与角度，常用 $\sin$、$\cos$ 与 $\pi$ | 有理单位圆群与八面体模 2 上链 | 有理点的旋转精确封闭；球壳与环筒的一阶上同调可以数完 | 弧长与坐标为无理数的角，如 $60^\circ$；一般流形；整系数信息 |
+| **微积分** | $\mathbb R$ 上的 $\varepsilon$–$\delta$ 极限 | $R[\eta]/(\eta^3)$ 中的一次求值 | 多项式，以及分母在该点可逆的有理式 | 一般连续或可微函数；由导数反推函数的积分理论 |
+| **高阶非构造对象** | 反复取幂集，使用完全选择公理 | 不设对应物 | 模型在定义上只收有效编码的对象 | 不可数幂集、巴拿赫—塔斯基分球所用的不可测集 |
+
+有三格值得多说一句。
+
+**“恰是可计算实数”依赖收敛模。** 宽度不超过 $2^{-k}$ 的可计算嵌套区间确定唯一的实数，取 $I_k$ 的端点即可把它算到任意精度。反过来，若 $x$ 可计算，取有理数 $r_k$ 使 $\lvert x-r_k\rvert\le2^{-k-1}$，令 $I_k=\bigcap_{j\le k}[r_j-2^{-j-1},\,r_j+2^{-j-1}]$，便得到合格的流（手工推导）。去掉收敛模就不成立：施佩克尔的例子是一列可计算的有理数，单调有界，极限却不可计算。被排除的是这个极限，不是那列有理数。
+
+**“无进位”只在一个肢节之内。** 模 $2730$ 时五个通道互不干扰，但读出的是余数。$777+2026=2803$ 已经越过一圈，通道里只剩 $73$；要知道越过了几圈，必须把余数重构成整数再比较。
+
+**最后一行是选择，不是反驳。** 模型没有证明不可数集合不存在，也没有证明选择公理有矛盾；它只是不把这些对象列入自己的定义域。与[第十八章](ch18-zero-axiom-kernel-and-shadow-bridge.md)的单向阴影函子一样，经典分析仍可在外层照常使用。
+
+## D.6 证据分层与文献归属 {#sec-om-appd-evidence}
+
+五个子页混用了几种不同强度的证据，下面按[附录 B.2](appendix-b.md#sec-om-appb-epistemic-ledger) 的六层分法说明各自的位置。
+
+::: {.remark #rem-om-appd-evidence-and-literature title="证据分层与文献归属（手工推导、NUM、MODEL 与文献结果）"}
+**证据分层。**
+
+- **Lean 冻结定理。** 子页中的定理盒各自链接一条冻结声明，盒内只写该声明陈述的内容。它属于第 1 层还是第 3 层，由该声明行的库与公理记录决定，不因列入本附录而改变。
+- **手工推导与文献结果（第 4 层）。** 本页对复合律、忠实性、有限状态生成器与可计算实数的论证，以及子页中定理盒之外标明“手工推导”的部分，由作者与评审负责。
+- **精确算术（第 5 层，`NUM`）。** 标有 `NUM` 的算例只涉及整数与分数，可逐行复算。
+- **模型与开放问题（第 6 层）。** [@def-om-appd-throat-coalgebra]、[@def-om-appd-six-tuple]，以及“喉口”“潜无穷”“数据即操作”等读法属 `MODEL`；[@prob-om-appd-open-frontiers] 中的问题属 `OPEN`。
+
+**文献归属。** 各支柱所用的经典结果均非本书首创。
+
+- **集合论与选择公理。** E. Zermelo，“Untersuchungen über die Grundlagen der Mengenlehre. I”（*Math. Ann.* **65**, 261–281, 1908）；A. Fraenkel，“Zu den Grundlagen der Cantor-Zermeloschen Mengenlehre”（*Math. Ann.* **86**, 230–237, 1922）；S. Banach 与 A. Tarski，“Sur la décomposition des ensembles de points en parties respectivement congruentes”（*Fund. Math.* **6**, 244–277, 1924）。
+- **布尔代数与多值逻辑。** G. Boole，*An Investigation of the Laws of Thought*（1854）；M. H. Stone，“The theory of representations for Boolean algebras”（*Trans. Amer. Math. Soc.* **40**, 37–111, 1936）；N. D. Belnap，“A useful four-valued logic”（载 *Modern Uses of Multiple-Valued Logic*, 5–37, 1977）；G. Priest，“The logic of paradox”（*J. Philos. Logic* **8**, 219–241, 1979）。
+- **同余与潜无穷。** 《孙子算经》卷下第二十六题“物不知数”；C. F. Gauss，*Disquisitiones Arithmeticae*（1801）第 36 条，以及他 1831 年 7 月 12 日致 H. C. Schumacher 的信。
+- **余代数。** J. J. M. M. Rutten，“Universal coalgebra: a theory of systems”（*Theoret. Comput. Sci.* **249**, 3–80, 2000）。
+- **可计算与构造性分析。** A. M. Turing，“On computable numbers, with an application to the Entscheidungsproblem”（*Proc. London Math. Soc.* (2) **42**, 230–265, 1936）；E. Specker，“Nicht konstruktiv beweisbare Sätze der Analysis”（*J. Symb. Logic* **14**, 145–158, 1949）；E. Bishop，*Foundations of Constructive Analysis*（1967）；G. J. Chaitin，“A theory of program size formally identical to information theory”（*J. ACM* **22**, 329–340, 1975）。
+- **有理几何与上同调。** A. Cayley，“Sur quelques propriétés des déterminants gauches”（*J. Reine Angew. Math.* **32**, 119–123, 1846）；N. J. Wildberger，*Divine Proportions*（2005）；H. Poincaré，“Analysis Situs”（*J. Éc. Polytech.* (2) **1**, 1895）；J. W. Alexander，“On the chains of a complex and their duals”（*Proc. Natl. Acad. Sci. USA* **21**, 509–511, 1935）；A. N. Hirani，*Discrete Exterior Calculus*（加州理工学院博士论文，2003）。
+- **除幂导数与幂零射流。** H. Hasse 与 F. K. Schmidt，“Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten”（*J. Reine Angew. Math.* **177**, 215–237, 1937）；A. Weil，“Théorie des points proches sur les variétés différentiables”（载 *Géométrie Différentielle*, Colloques Internationaux du CNRS, Strasbourg, 1953）；A. Kock，*Synthetic Differential Geometry*（第二版，2006）。
+:::
+
+## D.7 仍然开放的三个方向 {#sec-om-appd-open}
+
+分界表右侧的几格并非都同样遥远。有些已有现成答案，只是尚未接进这枚 12 位字；有些被一条已知定理挡住；余下的才是问题。下面每一项都先把已知的部分划出去。
+
+::: {.problem #prob-om-appd-open-frontiers title="斜子空间与后承语义、区间流的内生分析、射流网格的收敛界（OPEN）"}
+1. **斜子空间、后承语义与幂对象。** 允许轴与轴混合，把乘子换成 $3\times3$ 的 $\mathbb F_4$ 矩阵，一枚变换便占 $18+6=24$ 位，此时每个非空仿射子空间都是某个幂等仿射映射的像。代价是投影不再唯一，乘积也不再给出交集。由于有限射影平面的每个配极都有绝对点（R. Baer，“Polarities in finite projective planes”，*Bull. Amer. Math. Soc.* **52**, 77–93, 1946），$\mathbb F_4^3$ 的线性子空间格不存在正交补，因而不能照搬量子逻辑的正交模结构。单轴四态上的后承关系可取贝尔纳普的定义，它在 `00`、`11` 上还原为经典后承。待解决的是：能否在 $\mathcal M_{4096}$ 或其耦合扩张中，用字的复合实现斜子空间的交与和，并使 $\mathcal B_8$ 的否定、$\kappa_6$ 的否定与复合 $\star$ 服从同一个后承关系；以及由有效喉口余代数组装的范畴带有何种幂对象，能否不借用外部幂集而得到。有效拓扑斯的经典构造（J. M. E. Hyland，“The effective topos”，载 *The L. E. J. Brouwer Centenary Symposium*, 165–216, 1982）是对照的基准，不是答案。
+2. **区间流上的内生分析。** 可计算实数的四则运算与远离零的求逆在可计算分析中早有标准做法。待完成的是：在 $\mathcal S^{\mathrm{real}}_{42}$ 上只用流与逐级相交关系、不取外部商集，把这些运算连同积分与谱理论内生地建立起来，并给出形式化证明。收敛定理必须带显式的模；施佩克尔的例子表明，单调有界本身不足以给出可计算的极限。拓扑一侧，固定环筒的整系数一阶上同调就是 $\mathbb Z$，它模 $2$ 取余便给出 $\mathbb F_2$，细分不改变结果；待定的是每一层都开出新孔、空间随层数变化时的极限。
+3. **射流网格与连续方程。** [第八章](ch08-dfinite-jets-and-cayley-unification.md)已给出任意阶射流环中的指数、三角与凯莱射流及其形式复合。待完成的是把形式射流与带有效误差界的区间流耦合起来，得到对可计算初等函数与特殊函数封闭的求导演算。对偏微分方程，线性差分格式的稳定性与收敛已有经典理论（P. D. Lax 与 R. D. Richtmyer，“Survey of the stability of linear finite difference equations”，*Comm. Pure Appl. Math.* **9**, 267–293, 1956）；由 $R[\eta]/(\eta^3)$ 网格构造的具体格式能否对波动方程，特别是对非线性曲率流，给出显式误差界，仍待证明。
+:::
+
+这三个方向都从同一处边界出发：有限数据可以完整核对，生成规则可以逐步执行，而从规则通向极限的那一段必须另交证明。五个子页要做的，就是先把前两件事做扎实。第一页从最简单的方程 $P\star P=P$ 开始。

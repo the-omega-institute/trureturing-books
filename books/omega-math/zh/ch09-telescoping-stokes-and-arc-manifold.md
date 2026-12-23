@@ -159,10 +159,10 @@ $$
 
 回到有限有序完全单纯形 $K_n = \{0, \dots, n-1\}$（$n \ge 4$）上的交错有理上链空间 $C^j(K_n; \mathbb{Q})$，由 [@thm-ch09-cone-homotopy-exactness] 的二阶拆分 $F = \delta_1(H_2 0\, F) + H_3 0\,(\delta_2 F)$ 还可直接读出精确秩与零第二贝蒂数（手工推导）：限制到含顶点 $0$ 的三角形诱导同构 $\ker\delta_2 = \operatorname{im}\delta_1 \cong \mathbb{Q}^{\binom{n-1}{2}}$，故 $\operatorname{rank}\delta_1 = \binom{n-1}{2}$、$\operatorname{rank}\delta_2 = \binom{n-1}{3}$ 且 $\beta_2(K_n) = 0$。
 
-下图直观并置了这两套无细分代数骨架：左侧标出四顶点双面元粗网格的反向共边与第二面的锚定路径 $0	o1$，右侧展示由显式基点 $b$ 发起的顶点锥同伦算子 $e = H_2 b\, F$ 如何将任意闭 $2$-上链（$\delta_2 F = 0$）无选择公理地拉回为边势 $1$-上链。
+下图直观并置了这两套无细分代数骨架：左侧标出四顶点双面元粗网格的反向共边与第二面的锚定路径 $0\to1$，右侧展示由显式基点 $b$ 发起的顶点锥同伦算子 $e = H_2 b\, F$ 如何将任意闭 $2$-上链（$\delta_2 F = 0$）无选择公理地拉回为边势 $1$-上链。
 
 ::: {.figure src="ch09-coarse-stokes-cone"}
-**粗网格内边伸缩相消与无选择公理顶点锥同伦。** 左侧呈现四顶点双面元圆盘（[@ex-ch09-coarse-two-plaquette-stokes]）上的内部对角线 $(1,3)$ 与锚定边 $0	o1$。以该边锚定第二面，按 $\mathbf{W}_1\widetilde{\mathbf{W}}_2$ 相乘，逆元相邻消去，得到青色外边界的和乐；右侧呈现以显式基点 $b$ 为锥顶的单纯形锥同伦算子 $e(x, y) = (H_2 b\, F)(x, y) = F(b, x, y)$（[@def-ch09-cone-homotopy]），直观展现闭 $2$-上链经 $\delta_1(H_2 b\, F) = F$ 构造性还原为精确边势（[@thm-ch09-cone-homotopy-exactness]）。
+**粗网格内边伸缩相消与无选择公理顶点锥同伦。** 左侧呈现四顶点双面元圆盘（[@ex-ch09-coarse-two-plaquette-stokes]）上的内部对角线 $(1,3)$ 与锚定边 $0\to1$。以该边锚定第二面，按 $\mathbf{W}_1\widetilde{\mathbf{W}}_2$ 相乘，逆元相邻消去，得到青色外边界的和乐；右侧呈现以显式基点 $b$ 为锥顶的单纯形锥同伦算子 $e(x, y) = (H_2 b\, F)(x, y) = F(b, x, y)$（[@def-ch09-cone-homotopy]），直观展现闭 $2$-上链经 $\delta_1(H_2 b\, F) = F$ 构造性还原为精确边势（[@thm-ch09-cone-homotopy-exactness]）。
 :::
 
 而在不预先指定基点 $b$、仅假定有限非空顶点集 `[Fintype V]`、`[Nonempty V]` 的一般情形下，上述正合性判据及其面向**非闭合上链**的定量缺陷计数双侧界，已由所钉内核的另一条冻结定理严格验证：
@@ -197,6 +197,8 @@ $$
 ::: {.remark #rem-ch09-choice-free-boundary title="显式基点零公理正合性与抽象有限集定量修复的公理边界"}
 请对照本节两条内核认证定理的公理边界：[@thm-ch09-cone-homotopy-exactness] 接收显式基点 $b \in V$ 作为输入，对**任意**顶点类型 $V$（无须有限性，亦无须 `[Nonempty V]`）均以空公理闭包认证锥同伦恒等式与二阶正合性，完全免除 `Classical.choice`；而 [@thm-ch09-simplex-cochain-repair] 则在未指定基点的抽象 `[Fintype V]`、`[Nonempty V]` 上借 `Classical.choice` 挑出最优参考锚点 $r \in V$，将结论推进至非闭合 $2$-上链的定量近似修复双侧界。
 :::
+
+锥同伦能够成立，靠的是基点与每个顶点都相连：上链定义在全部有序顶点组上，$e(b,x)$ 处处有值。换成一张只含部分棱和面的曲面，这个条件就会落空，无旋的边赋值也可能不再来自任何势。附录 D 在正八面体上用模 2 系数[把两种结局逐一数清](appendix-d-rational-circle-and-octahedral-cochains.md#sec-om-appd-octahedral-complex)：完整球壳上无旋必为梯度，删去一对对径面后恰好多出一个绕环筒的类。整体形状会这样留下痕迹，下一节便转向流形本身。
 
 ## 9.3 二阶吻合三元球流形 $\mathcal{M}_\Omega$ 与紧致螺线管编织 {#sec-ch09-osculating-manifold}
 
