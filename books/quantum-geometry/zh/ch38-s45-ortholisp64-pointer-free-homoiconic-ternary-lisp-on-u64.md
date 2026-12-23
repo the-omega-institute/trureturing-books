@@ -91,6 +91,8 @@
      * `OrthoLisp-64` 用根算子 `0xE`（`LET_POSIT`）实现有界顺序绑定。先在帧 `(e0,e1,e2)` 下对 `subX` 求值得到 `xBound`，再在 `(xBound,e1,e2)` 下对 `subY` 求值得到 `yBound`，最后返回帧 `(xBound,yBound,e2)` 下的 `subZ` 求值结果。绑定保留完整四位，局部帧随返回释放，无需堆分配。子树算子 `0xE` 表示 `ENV_X`，直接返回当前 `envX` 的四位值，忽略三个叶槽。
      * `0xF` 在根处表示 `META_EVAL`。先在当前帧中对 `subY` 求值得到完整四位值 `opData`。仅接受 `0`、`1`、`2`、`3`、`5`，由 `unquote` 依次映射到 `ID`、`XOR`、`AND`、`CROSS`、`EQ`。若接受，依次在同一帧下对 `subX`、`subZ` 求值，再应用分派出的值算子。动态 `ID` 也先对两个槽求值，然后取左值的低三位。其他数据码 `4`、`6`、`7`、`8..15` 均立即报错。子树算子 `0xF` 被求值时也报错。任一实际求值的操作数出错即停止并传播错误，忽略的槽不会引发错误。这两类拒绝及其传播覆盖全部求值错误。
 
+**三槽重命名与卫生宏展开（`MODEL` / `手工推导` / `NUM`）。** 把绑定推广到任意深的树形项：$\mathtt{let}\;x=a\;\mathtt{in}\;b$ 可写任一槽，只在 $b$ 内有效，其余规则照旧。各输入占一槽，只许为绑定选槽。一个项放得进三槽，当且仅当它的自由变量至多 `3` 个，且每个绑定处 $\lvert\operatorname{FV}(b)\cup\{x\}\rvert\le 3$（$x$ 未用也计入）。自顶向下为 $x$ 选一个未存放 $b$ 中其他自由变量的槽即可，求值不变。宏体与实参都已写成三槽项且共用输入帧时，只改宏体绑定的槽，实参照抄。展开放得下，当且仅当宏体每个绑定处，上述集合并上 $b$ 内实参的自由变量仍至多 `3` 个。印出的 `LET_POSIT` 更窄。单字两层链的三段各为一个普通算子时，若可重排输入帧，条件是 `subZ` 至多读一个输入，`subY` 与 `subZ` 合计至多读两个。例如宏 `(let ((t h1)) (cond t t h2))` 取 `h1 = (xor y 3)`、`h2 = x`，帧为 `(1,1,0)`。直接代入得 `0x011888C00983099E → 2`，`h2` 误读 `t`。把 `t` 改放 `envY` 得 `0x011899C3099000EE → 3`，结果正确。以上推导未形式化，不计入 Lean 验证。
+
 ---
 
 ## 38.45.3 四大零指针求值核验（`0x000307A201B2059C` 压缩、`META_EVAL` 动态造算子、$\mathbb{F}_2^3$ 非结合手性与 `let*` 架桥）及五维架构对照表 {#sec-ch38-45-3}
@@ -188,11 +190,11 @@ $$
 | **`let*`／`Posit[X, Y]` 寄存器内架桥** | `(let* ((X (cross 1 2)) (Y (xor X 1))) (cond X Y 2))`<br>$w_{\mathrm{let}} = \mathtt{0x000298C1089201BE}$ | $X = \mathbf{4} \to \mathrm{envX}$，$Y = 4\oplus 1 = \mathbf{5} \to \mathrm{envY}$，主体的逐位掩码混合 `cond(4,5,2)` 输出 **`6`**。单字求值器在返回时丢弃局部帧，无需堆回收 |
 :::
 
-::: {.problem #prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill title="任意深度高阶闭包跨 ChairTile64 数组溢出协议、卫生宏（Hygienic Macros）位级重命名算法与通用符号工作负载端到端吞吐基准（OPEN）"}
+::: {.problem #prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill title="任意深度高阶闭包跨 ChairTile64 数组溢出协议、卫生宏（Hygienic Macros）展开的剩余部分与通用符号工作负载端到端吞吐基准（OPEN）"}
 将 `OrthoLisp-64` 扩展到多字时，首先要确定如何绑定和求值跨字操作数。这一问题与以下三项课题均属 `OPEN`。
 
 1. **跨字逃逸高阶函数闭包的线性所有权管理**：当内层函数捕获的环境生命周期超出单枚 `u64` 顶部 `12-bit` 帧且跨越多块 `ChairTile64` 原胞逃逸时，如何在保持免追踪式 GC 的前提下结合线性类型／区域内存（Linear / Region Memory）静态回收跨字闭包仍待完整编译器实现；
-2. **位棋盘级卫生宏展开（Bit-Level Hygienic Macro Expansion）**：Scheme 式的编译期卫生宏在 `4-bit` 环境槽（仅 `envX, envY, envZ` 三个局部寄存器名）上如何自动完成 $\alpha$-重命名与跨层槽位寄存器分配而不引发变量捕获，尚需形式化宏展开器验证；
+2. **位棋盘级卫生宏展开（Bit-Level Hygienic Macro Expansion）的剩余部分**：[§38.45.2](#sec-ch38-45-2) 已手工推出树形项放进三个环境槽的条件、不引发变量捕获的展开方法和单字两层链的条件。仍待解决的是多字项的编码，放不下时在内联、重算与跨字存放之间的最优取舍，逃逸闭包、生成宏的宏以及 `META_EVAL` 根与绑定组合时的卫生性，以及经形式化验证的宏展开器；
 3. **大规模符号代数与定理证明工作负载上的端到端实测**：`OrthoLisp-64` 数组表示相对现代压缩指针（Compressed-OOP / NaN-boxing）与竞技场分配（Arena-allocated）LISP／Rust AST 内核在百万节点级改写任务上的真实缓存命中率与墙钟加速比尚待基准实测。
 :::
 
@@ -202,7 +204,7 @@ $$
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-ortholisp64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-ortholisp64-page-cross-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学结论；
 2. **零浮点精确 `OrthoLisp-64` 位级编码与元循环求值账本（`手工推导` / `NUM`）**：`52 + 12 = 64 bits`（$13 \times 4 + 3 \times 4 = 64$）位域锁合、`0x000307A201B2059C`（`8 Bytes`，无指针解引用）与所示补齐式 `cons` 链表（`16` 个 `ConsCell`，`256 Bytes`，未计对象头，完整遍历访问 `16` 个单元）按同一套有界算子规则求值均得 `4`、`quote(0xB) = 3` 与 `unquote(3) = 0xB` 及 `META_EVAL` 动态合成算子（`0x000000220190001F -> 4`、`0x000000210090001F -> 3`）、$\mathbb{F}_2^3$ 布尔叉积非结合左右手性（`0x00000020000101BB -> 0` vs. `0x000201B00000001B -> 2`）以及 `LET_POSIT` 链式绑定 `0x000298C1089201BE -> 6`（[@ex-ch38-ortholisp64-vs-cons-heap-audit]）均由精确 64 位整数算术直接核实；
 3. **外部编程语言与体系结构文献归属（文献结果，未在本书形式化）**：LISP 语言、S-表达式元循环求值器 `eval`/`apply` 及 IBM 704 36 位字 `CAR`/`CDR` 位段起源归属 J. McCarthy（*Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I*, *CACM* 3(4), 1960）；后来 Scheme 的词法作用域和 λ 演算闭包语义见 G. L. Steele Jr. & G. J. Sussman（*Scheme: An Interpreter for Extended Lambda Calculus*, MIT AI Memo 349, 1975；*Lambda: The Ultimate Imperative*, 1976）。`let*` 是 Scheme 中顺序引入词法绑定的形式。紧凑链表编码（CDR-coding）与免追踪式 GC 线性 LISP 探索归属 W. J. Hansen（1969）、G. L. Steele Jr.（1977）与 H. G. Baker（*Lively Linear Lisp — 'Look Ma, No Garbage!'*, *ACM SIGPLAN Notices* 27(8), 1992）；嵌套数据并行函数式树扁平化编译与寄存器位运算技巧分别归属 G. E. Blelloch（*NESL*, 1990/1994）与 H. S. Warren Jr.（*Hacker's Delight*, 2012）；
-4. **`OrthoLisp-64` 三维同像寄存器语言模型与开放语言工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{L}_{\mathrm{Ortho64}}$（[@def-ch38-ortholisp64-homoiconic-register-language-model]）将麦卡锡同像 S-表达式从二元 `cons` 指针堆提升至单枚 `u64` 的 `52 + 12 = 64 bits` 三叉正交砖，并规定 `bit 3` 的克莱因翻转与 `Posit[X,Y,Z]` 的局部帧规则。单字模型的求值无需堆回收，多字数组属于拟议布局。跨字操作数绑定与求值、逃逸高阶闭包所有权、位级卫生宏展开与大规模通用符号负载基准严格保持红色 **`OPEN`**（[@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill]）。
+4. **`OrthoLisp-64` 三维同像寄存器语言模型与开放语言工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{L}_{\mathrm{Ortho64}}$（[@def-ch38-ortholisp64-homoiconic-register-language-model]）将麦卡锡同像 S-表达式从二元 `cons` 指针堆提升至单枚 `u64` 的 `52 + 12 = 64 bits` 三叉正交砖，并规定 `bit 3` 的克莱因翻转与 `Posit[X,Y,Z]` 的局部帧规则。单字模型的求值无需堆回收，多字数组属于拟议布局。跨字操作数绑定与求值、逃逸高阶闭包所有权、卫生宏展开的剩余部分（多字项、放不下时的最优取舍与形式化验证等）和大规模通用符号负载基准严格保持红色 **`OPEN`**（[@prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill]）。
 :::
 
 ---
