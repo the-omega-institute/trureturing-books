@@ -1,6 +1,6 @@
 # 附录 S OQR-0 的证明强度与证书构造：乘法器、时序电路与元胞自动机 {#sec-appendix-s}
 
-本附录给出[§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2)、[§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3)与[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)中几条结论的构造与逐步论证，正文只保留结论、证据层级与直觉。S.1 是单次写入证书以线性代价模拟冲突掩码证书的影子门构造；S.2 是两种规则与扩展弗雷格系统 `EF` 互相多项式模拟的三个方向，及鸽巢原理的一份不经该模拟的显式证书；S.3 是切口宽度降到 `2` 时不完备的反例；S.4 是按加法单元给出的乘法器的计数网证书及其执行记录；S.5 是基 4（无符号与有符号）与无符号基 8 布斯乘法器的两段证书，以及逐行相加的任意基 $2^k$ 布斯乘法器的证书，附执行记录；S.6 是进位暂存累加器的归纳证书；S.7 是环上元胞自动机伊甸园态的证书；S.8 是 `Rule 110` 环上伊甸园态的计数与增长率。记号、两条原语与冲突掩码变体沿用[§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2)。所引文献的书目信息见 [@rem-ch38-oqr0-epistemic-boundary]。
+本附录给出[§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2)、[§38.46.3](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-3)与[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)中几条结论的构造与逐步论证，正文只保留结论、证据层级与直觉。S.1 是单次写入证书以线性代价模拟冲突掩码证书的影子门构造；S.2 是两种规则与扩展弗雷格系统 `EF` 互相多项式模拟的三个方向，及鸽巢原理的一份不经该模拟的显式证书；S.3 是切口宽度降到 `2` 时不完备的反例；S.4 是按加法单元给出的乘法器的计数网证书及其执行记录；S.5 是基 4（无符号与有符号）与无符号基 8 布斯乘法器的两段证书，以及逐行相加的任意基 $2^k$ 布斯乘法器的证书，附执行记录；S.6 是进位暂存累加器的归纳证书；S.7 是环上元胞自动机伊甸园态的证书；S.8 是 `Rule 110` 环上伊甸园态的计数与增长率；S.9 是三维六邻域扩张中证书格数线性上界的推导。记号、两条原语与冲突掩码变体沿用[§38.46.2](ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md#sec-ch38-46-2)。所引文献的书目信息见 [@rem-ch38-oqr0-epistemic-boundary]。
 
 ## S.1 影子门构造：单次写入证书模拟冲突掩码证书 {#sec-appendix-s-1}
 
@@ -634,3 +634,95 @@ $$
 其中 $P_N$ 与 $Q_N$ 分别是 $x^4 - 2x^3 + x^2 - x - 1$ 与 $x^4 - x^3 - 1$ 的四个复根的 $N$ 次幂之和。例如 $P_{16} = 28{,}166$、$Q_{16} = 173$，故 $a_{16} = 27{,}994$、$E_{16} = 37{,}542$，与按定义穷举所得一致；$N = 1$ 时公式给 $2$，而 $a_1 = 1$。前一个四次式在 $(1, 2)$ 内的实根 $\lambda = 1.8971794\ldots$ 的模严格大于两个四次式其余各根的模，所以 $a_N = \lambda^N (1 + o(1))$，有前驱的配置所占比例 $a_N / 2^N$ 按 $(\lambda / 2)^N \approx 0.9486^N$ 趋于零（$N = 100$ 时约为 $0.5\%$）：环越长，伊甸园态越是常态而不是例外。由 [@thm-appendix-s-periodic-line-image-words] 的 $a_N \le b_N \le a_{N+2}$，双向无限线上一步像中出现的长度 $N$ 的词数有同样的指数增长率。一步像集的拓扑熵为 $\log_2 \lambda \approx 0.9239$ 比特每格。
 
 公式对一切 $N \ge 2$ 成立的依据是一条精确整数恒等式（`NUM`）：$a_N = u A^N v$，其中 $A$ 是上述 $75$ 态幺半群自动机的转移计数矩阵（$A$ 的 $(g, h)$ 元是满足 $g M_b = h$ 的 $b$ 的个数），行向量 $u$ 标出单位元，列向量 $v$ 标出对角线上有非零元的那些元素；令 $q(x) = (x - 1)(x^4 - 2x^3 + x^2 - x - 1)(x^4 - x^3 - 1)$，用大整数算得 $A^2 q(A) v = 0$，故 $a_N$ 自 $N = 2$ 起满足以 $q$ 为特征多项式的九阶递推；$1 + P_N - Q_N$ 满足同一递推，并在 $N = 2, \dots, 10$ 上与 $a_N$ 相等。另一个不共用代码的程序按定义穷举到 $N = 32$，结果相同。一步像集是正则语言、其增长率由有限自动机给出，这一方法见 Wolfram（1984）；该文的表只列对称且保持全零配置的规则，不含 `Rule 110`。
+
+## S.9 三维六邻域扩张中证书格数的线性上界 {#sec-appendix-s-9}
+
+本节给出[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)中上界 $W(T) \le C\,T$ 的推导，末尾是二维的对照（均为 `手工推导`）。$\lvert x \rvert$ 记 $\mathbb{Z}^3$ 上的 $L^1$ 范数，$B_T(c)$ 记半径 $T$ 的闭球，$e_1, e_2, e_3$ 是坐标向量，$t^{+} = \max(t, 0)$。$D$ 是暗格集，可以是无限集，其余的格是亮格；不在任何 $B_T(z)$（$z \in D$）中的格叫**洞**。亮格 $v$ 可作证书中心，当且仅当 $B_T(v)$ 不含洞；这时以 $v$ 为中心的证书是 $D$ 的一个子集，它的各个半径 $T$ 球盖住 $B_T(v)$。要证：存在绝对常数 $C$，只要 $D$ 有证书中心，就有某个证书中心带着至多 $C\,T$ 格的证书。
+
+**贪心引理。** 设 $Q$ 是有限格集，每个 $q \in Q$ 指定了一个暗格 $z(q)$，$\lvert q - z(q) \rvert \le T$。把 $Q$ 分成若干类，每类排定一个次序；在每一类中按次序扫过，$q$ 若还没有被本类已选出的各格所指定的暗格的球盖住，就选出它。这样选出的各格所指定的暗格盖住 $Q$，并且同一类中先选出的 $q_i$ 与后选出的 $q_j$ 满足 $\lvert q_j - z(q_i) \rvert \ge T + 1$。所以只需把 $Q$ 分成个数有界的类，并证明每类中选出的格数为 $O(T)$。
+
+**靠近暗格的证书中心。** 若证书中心 $v$ 与某个暗格 $z$ 的距离为 $r$，$1 \le r \le T$，则它有至多 $96\,r\,(T+1) + 1$ 格的证书。$z$ 盖住满足 $\lvert u - v \rvert \le T - r$ 的全部格，剩下的格在 $r$ 个球面 $\lvert u - v \rvert = \rho$（$T - r < \rho \le T$）上，每个球面是 $8$ 个面片 $\{u : \sigma \cdot (u - v) = \rho,\ \sigma_k (u - v)_k \ge 0\}$（$\sigma \in \{\pm 1\}^3$）的并。取盖住一个面片的极小暗格族，其中每个暗格 $z'$ 都有面片上一个只由它盖住的格 $p$。记 $u = p - z'$，取两个坐标 $i, j$ 使 $\lvert u_i \rvert + \lvert u_j \rvert \ge 2\lvert u \rvert / 3$，把 $z'$ 分给面片内过 $p$、方向为 $\sigma_i e_i - \sigma_j e_j$ 的直线。沿这条直线，到 $z'$ 的距离在含 $p$ 的 $\lvert u_i \rvert + \lvert u_j \rvert + 1$ 个相继的格上不超过 $\lvert u \rvert$，两端之外每步增加 $2$，所以 $B_T(z')$ 在这条直线上盖住至少 $\lvert u_i \rvert + \lvert u_j \rvert + T - \lvert u \rvert \ge 2T/3$ 个相继的格。设分给同一条直线的格依次为 $p_1, p_2, \dots$：中间一个暗格的球含 $p_m$ 而不含 $p_{m-1}$ 与 $p_{m+1}$，故 $p_{m+1}$ 与 $p_{m-1}$ 至少相隔 $2T/3 + 1$ 步；五个就要跨过 $4T/3 + 2 > \rho$ 步，而面片上一条直线至多 $\rho + 1$ 格。所以每条直线至多分到 $4$ 个暗格；三个方向各至多 $\rho + 1$ 条直线，每个面片至多 $12(T+1)$ 个暗格，$r$ 个球面共至多 $96\,r\,(T+1)$ 个，再加上 $z$。
+
+**归约。** $T < 64$ 时，为 $B_T(v)$ 的每一格取一个盖住它的暗格，证书至多 $\lvert B_T(v) \rvert < 5500\,T$ 格。以下设 $T \ge 64$。若某个证书中心与 $D$ 的距离不超过 $2$，上一段给出至多 $192(T+1) + 1$ 格的证书。否则有
+
+（A）与某个暗格的距离不超过 $2$ 的亮格都不能作证书中心，即它的半径 $T$ 球内有洞。
+
+在（A）之下，下面证明每个证书中心都有 $O(T)$ 格的证书。任取证书中心 $v$，平移使 $v = 0$，记 $S = B_T(0)$，$S$ 不含洞。令 $\theta = T/16$，$L = \lfloor \theta \rfloor \ge 4$。把 $\mathbb{Z}^3$ 切成边长 $L$ 的立方盒，同一盒中两格的各坐标之差的绝对值小于 $\theta$。对每个 $q \in S$，取 $z(q)$ 为 $B_T(q)$ 中到 $q$ 的欧氏距离最小的一个暗格，记 $a = q - z(q)$；$\lvert z(q) \rvert \le 2T$，所以只涉及至多 $80^3$ 个盒。向量的一个坐标若绝对值不小于 $\theta$，称为大坐标。对 $Q = S$ 用贪心引理，类由下面各情形中的有限个标签与 $z(q)$ 所在的盒给出。以下 $q_i, q_j$ 是同一类中选出的两格，$z_i = z(q_i)$，$a_i = q_i - z_i$，$d = z_j - z_i$，于是 $q_j - z_i = a_j + d$。
+
+**情形 I：$\lvert a \rvert \le T - \theta$。** 整个情形作为一类。$T + 1 \le \lvert q_j - z_i \rvert \le \lvert q_j - q_i \rvert + T - \theta$，故 $\lvert q_j - q_i \rvert > \theta$。边长 $\lfloor \theta/3 \rfloor + 1$ 的立方块的 $L^1$ 直径不超过 $\theta$，至多含一个选出的格，所以至多选出 $97^3$ 格。
+
+**情形 II：$\lvert a \rvert > T - \theta$，且 $a$ 至少有两个大坐标。** 类：一对大坐标 $k, l$，它们的符号 $s_k, s_l$，盒。次序：按 $s_k z_k + s_l z_l$ 递减。设 $q_i$ 先于 $q_j$，且第三个坐标 $m$ 上 $d_m = 0$。因 $\lvert d_k \rvert < \theta \le \lvert a_{jk} \rvert$，有 $\lvert a_{jk} + d_k \rvert = \lvert a_{jk} \rvert + s_k d_k$，对 $l$ 同理，于是 $\lvert q_j - z_i \rvert = \lvert a_j \rvert + s_k d_k + s_l d_l \le \lvert a_j \rvert \le T$，与贪心引理矛盾。所以同一类中选出的各格，$z$ 的第三个坐标互不相同，至多 $L$ 格。
+
+**情形 III：$\lvert a \rvert > T - \theta$，且 $a$ 恰有一个大坐标。**（没有大坐标时 $\lvert a \rvert < 3\theta$，不可能。）由坐标置换与反射，设它是第三个坐标且为负：$a = (a', -c)$，$\lvert a_1 \rvert, \lvert a_2 \rvert < \theta$，$c > T - 3\theta$；六种对称的情形各自处理。记 $z = z(q)$。
+
+*五个洞。* 格 $z - e_3$ 与 $z \pm e_k - e_3$（$k = 1, 2$）都在 $B_T(q)$ 中：它们到 $q$ 的 $L^1$ 距离分别是 $\lvert a \rvert - 1$ 与至多 $\lvert a \rvert$。它们到 $q$ 的欧氏距离都小于 $z$ 的，因为平方距离的改变量至多是 $2\lvert a_k \rvert + 2 - 2c < 0$。由 $z$ 的取法，这五格都是亮格；它们与 $z$ 的距离不超过 $2$，由（A），各自的半径 $T$ 球内有一个洞 $g$。记 $b = g - z$，则 $\lvert b \rvert \ge T + 1$。对 $z - e_3$：$\lvert b + e_3 \rvert \le T$，故 $\lvert b \rvert = T + 1$ 且 $b_3 \le -1$。对 $z + s e_k - e_3$（$s = \pm 1$）：$\lvert b \rvert - \lvert b - s e_k + e_3 \rvert \ge 1$，左边是两项之和，第 $k$ 个坐标的一项在 $s b_k \ge 1$ 时为 $+1$、否则为 $-1$，第三个坐标的一项在 $b_3 \le -1$ 时为 $+1$、否则为 $-1$；所以两项都是 $+1$，即 $s b_k \ge 1$，$b_3 \le -1$，并且 $\lvert b \rvert = T + 1 + w$，$w \in \{0, 1\}$。对每个 $q$，为五个标签 $0$、$(k, s)$ 各取定这样一个洞；这些洞以及下面各情形中为 $q$ 取定的符号、标签与坐标，都在贪心之前取定，只依赖 $q$。$S$ 中没有洞。
+
+*次序与不等式（K）。* 除情形 III.2a 外，各类都按 $z_3$ 递增排序，这时同一类中选出的两格总满足
+
+$$
+\lvert d_3 \rvert \le \lvert d_1 \rvert + \lvert d_2 \rvert - 1. \tag{K}
+$$
+
+设 $q_j$ 在后，则 $0 \le d_3 < \theta < c_j$，于是 $T + 1 \le \lvert q_j - z_i \rvert = \lvert a_j' + d' \rvert + c_j - d_3 \le T + \lvert d' \rvert - d_3$，其中 $d' = (d_1, d_2)$。特别地，同一类中选出的两格总有 $d' \ne 0$。
+
+*三点论证。* 设 $\{l, m\} = \{1, 2\}$。若同一类中选出的格里，凡 $z_m$ 相同的两格都满足 $\lvert d_3 \rvert = \lvert d_l \rvert - 1$，则 $z_m$ 的每个值上至多选出两格：三格按 $z_l$ 排列，相邻间隔 $t, t' \ge 1$，两段高度差的绝对值是 $t - 1$ 与 $t' - 1$，它们的代数和的绝对值至多 $t + t' - 2$，而首尾两格要求它等于 $t + t' - 1$。这样的类至多选出 $2L$ 格。
+
+**情形 III.1：某个标签的 $b$ 在前两个坐标中有大坐标。** 类：第一个这样的标签，$b$ 的大坐标的集合 $N$ 与这些坐标的符号 $s_k$，盒。洞 $g_i = z_i + b_i$ 不被 $z_j$ 盖住，所以 $\lvert b_i - d \rvert \ge T + 1 \ge \lvert b_i \rvert - 1$；对 $k \in N$ 有 $\lvert b_{ik} - d_k \rvert = \lvert b_{ik} \rvert - s_k d_k$，其余坐标上至多是 $\lvert b_{ik} \rvert + \lvert d_k \rvert$。交换 $i$ 与 $j$ 再做一次，得
+
+$$
+\Bigl\lvert \sum_{k \in N} s_k d_k \Bigr\rvert \le 1 + \sum_{k \notin N} \lvert d_k \rvert .
+$$
+
+取 $l \in N \cap \{1, 2\}$（两个都在 $N$ 中时取 $l = 1$），$m$ 为前两个坐标中的另一个。$d_m = 0$ 时，上式在 $3 \in N$ 时给出 $\lvert s_l d_l + s_3 d_3 \rvert \le 1$，在 $3 \notin N$ 时给出 $\lvert d_l \rvert \le 1 + \lvert d_3 \rvert$，两种情况下都有 $\lvert d_3 \rvert \ge \lvert d_l \rvert - 1$；与（K）合起来是 $\lvert d_3 \rvert = \lvert d_l \rvert - 1$。由三点论证，每类至多选出 $2L$ 格。
+
+**情形 III.2：五个标签的 $b$ 在前两个坐标中都没有大坐标。** 这时 $b = (b', -h)$，$\lvert b_1 \rvert, \lvert b_2 \rvert < \theta$，$h = T + 1 + w - \lvert b' \rvert > \theta$。同一盒中的两格，洞 $g_i$ 不被 $z_j$ 盖住；因 $h_i > \theta > \lvert d_3 \rvert$，这就是 $\lvert b_i' - d' \rvert + h_i + d_3 \ge T + 1$，也就是
+
+$$
+d_3 \ge \lvert b_i' \rvert - \lvert b_i' - d' \rvert - w_i . \tag{M}
+$$
+
+记 $z = (x, z_3)$，$x \in \mathbb{Z}^2$，$\lvert x \rvert = \lvert x_1 \rvert + \lvert x_2 \rvert$。按 $z_3$ 与 $\lvert x \rvert$ 的大小再分三种。
+
+*III.2a：$z_3 \le \lvert x \rvert$。* 类：满足 $\sigma_1 x_1 + \sigma_2 x_2 = \lvert x \rvert$ 的一组符号 $\sigma$（$x_k = 0$ 时取 $\sigma_k = +1$），盒。经前两个坐标的反射，设类中各格都有 $x_1, x_2 \ge 0$，于是 $z_3 \le x_1 + x_2$。对选出的 $q_j$，记 $p_j = (q_{j1}, q_{j2})$，
+
+$$
+\Delta_j = T + q_{j3} - q_{j1} - q_{j2} \ge 0, \qquad \kappa_j = \tfrac{1}{2}(x_{j1} + x_{j2} - z_{j3}) \ge 0 .
+$$
+
+同一盒中 $z_{j3} \ge q_{i3}$，用 $\lvert t \rvert = 2t^{+} - t$ 展开得 $\lvert q_i - z_j \rvert = T + 2\bigl[\sum_k (x_{jk} - p_{ik})^{+} - \kappa_j - \Delta_i/2\bigr]$，所以
+
+$$
+z_j \text{ 盖住 } q_i \iff \sum_{k=1,2} (x_{jk} - p_{ik})^{+} \le \kappa_j + \Delta_i/2 . \tag{P}
+$$
+
+取 $y_j = p_j + \tau$，其中 $\tau \in (\tfrac{1}{2}\mathbb{Z})^2$，$0 \le \tau_k \le (x_{jk} - p_{jk})^{+}$，$\tau_1 + \tau_2 = \min\bigl(\Delta_j/2,\ \sum_k (x_{jk} - p_{jk})^{+}\bigr)$。于是 $\sum_k (y_{jk} - p_{jk})^{+} \le \Delta_j/2$；又由 $i = j$ 时的（P），$\sum_k (x_{jk} - y_{jk})^{+} \le \kappa_j$。若逐坐标有 $y_j \le y_i$，则
+
+$$
+\sum_k (x_{jk} - p_{ik})^{+} \le \sum_k (x_{jk} - y_{ik})^{+} + \sum_k (y_{ik} - p_{ik})^{+} \le \sum_k (x_{jk} - y_{jk})^{+} + \Delta_i/2 \le \kappa_j + \Delta_i/2 ,
+$$
+
+即 $z_j$ 盖住 $q_i$。本类按 $y_1 + y_2$ 递增排序：$q_j$ 先于 $q_i$ 时不能有 $y_j \le y_i$；而 $y_i \le y_j$ 会迫使 $y_i = y_j$，同样不可能。所以选出各格的 $y$ 两两不可比，第一个坐标互不相同。$y_{j1}$ 是半整数，介于 $p_{j1}$ 与 $x_{j1}$ 之间，落在一个长度小于 $3\theta$ 的区间里，所以每类至多选出 $6\theta + 1$ 格。
+
+*III.2b：$z_3 = \lvert x \rvert + 1$。* 类与反射同上，于是 $z_3 = x_1 + x_2 + 1$，$d_3 = d_1 + d_2$。若 $d_1 d_2 \ge 0$，则 $\lvert d_3 \rvert = \lvert d_1 \rvert + \lvert d_2 \rvert$，与（K）矛盾。所以选出各格的 $x_1$ 互不相同，每类至多 $L$ 格。
+
+*III.2c：$z_3 \ge \lvert x \rvert + 2$。* 对符号 $\varepsilon = (\varepsilon_1, \varepsilon_2)$ 记 $\varphi_\varepsilon(z) = z_3 + \varepsilon \cdot x - 2T$。由 $q \in S$ 得 $q_3 + \varepsilon \cdot (x + a') \le T$，而 $q_3 = z_3 - c$，所以对每个 $\varepsilon$，
+
+$$
+\varphi_\varepsilon(z) \le c - \varepsilon \cdot a' - T \le \lvert a \rvert - T \le 0 . \tag{1}
+$$
+
+设 $g = z + b$ 是标签 $(k, s)$ 的洞。$\lvert g \rvert \ge T + 1$，故有符号 $(\varepsilon, \varepsilon_3)$ 使 $\varepsilon \cdot (x + b') + \varepsilon_3 (z_3 - h) \ge T + 1$。$\varepsilon_3 = -1$ 会给出 $z_3 \le \lvert x \rvert + 1$，已排除；所以 $\varepsilon_3 = +1$，代入 $h$ 得
+
+$$
+\varphi_\varepsilon(z) \ge 2 + w - 2\beta, \qquad \beta = \sum_{m \in \{1,2\},\ \varepsilon_m b_m > 0} \lvert b_m \rvert . \tag{2}
+$$
+
+为四个洞各取定这样一个 $\varepsilon$。由（1）与（2），$\beta \ge 1$。
+
+先看有**好洞**的格：某个标签 $(k, s)$ 的洞取定的 $\varepsilon$ 满足 $\varepsilon_k = -s$；取第一个这样的标签。因 $s b_k \ge 1$，坐标 $k$ 不计入 $\beta$，所以对另一个坐标 $l$ 有 $\varepsilon_l b_l = \beta =: E \ge 1$。类：这个标签，$\varepsilon$，盒。设同一类中两格的 $x_k$ 相同，由（K）它们的 $x_l$ 不同，记 $z_i = z_j + (t\,\varepsilon_l e_l,\ \delta)$，$t \ge 1$，$\delta$ 是第三个坐标之差。对 $q_j$ 的这个洞用（M），得 $\delta \ge E_j - \lvert E_j - t \rvert - w_j = 2\min(t, E_j) - t - w_j$，于是 $\varphi_\varepsilon(z_i) = \varphi_\varepsilon(z_j) + \delta + t \ge \varphi_\varepsilon(z_j) + 2\min(t, E_j) - w_j$。若 $t \ge E_j$，由（2）得 $\varphi_\varepsilon(z_i) \ge 2$，与（1）矛盾。所以 $t < E_j$，$\delta \ge t - 1$，再由（K）得 $\delta = t - 1$。由三点论证，每类至多选出 $2L$ 格。
+
+再看**没有好洞**的格：四个标签 $(k, s)$ 的洞取定的 $\varepsilon$ 都满足 $\varepsilon_k = s$。记 $R$ 为这四个洞的 $\lvert b' \rvert$ 的最大值，$1 \le R < 2\theta$。由（2），四个 $\varepsilon$ 都满足 $\varepsilon \cdot x + z_3 \ge 2T + 2 - 2R$；由（1），$\lvert x \rvert + z_3 \le 2T$；所以 $\lvert x \rvert - \varepsilon \cdot x \le 2R - 2$。若 $x_k \ne 0$，取 $s = -\operatorname{sgn} x_k$ 的标签 $(k, s)$，它的 $\varepsilon$ 使 $\lvert x_k \rvert - \varepsilon_k x_k = 2\lvert x_k \rvert$，故 $\lvert x_k \rvert \le R - 1$：这样的格到竖直轴的距离以它自己的洞的尺度为界。类：满足 $2^\nu \le R < 2^{\nu+1}$ 的 $\nu$，取到 $R$ 的标签，这个洞的一个满足 $\lvert b_m \rvert \ge R/2$ 的坐标 $m$ 与 $b_m$ 的符号 $s$，盒。固定 $x$ 的另一个坐标（少于 $2^{\nu+2}$ 个值），把 $x_m$ 的少于 $2^{\nu+2}$ 个可能值切成至多 $9$ 段，每段是 $\lceil 2^{\nu-1} \rceil$ 个相继的整数。同一段中的两格，设 $z_i = z_j + (t\,s\,e_m,\ \delta)$，$1 \le t < 2^{\nu-1} \le \lvert b_{jm} \rvert$；对 $q_j$ 的取到 $R$ 的那个洞用（M）得 $\delta \ge t - w_j \ge t - 1$，再由（K）得 $\delta = t - 1$。由三点论证，每段至多选出 $2$ 格（$\nu = 0$ 时一段只有一个值，由（K）至多 $1$ 格）。所以每类至多 $72 \cdot 2^\nu$ 格；对 $\nu$ 求和是几何级数，$2^\nu \le R < 2\theta$，合计至多 $288\,\theta$ 格。
+
+**合计。** 各情形的标签个数都是绝对常数，每一类（最后一种情形中是对 $\nu$ 求和后的每一族）选出 $O(T)$ 格。粗略地数：每个盒中情形 II 至多 $12L$ 格，情形 III 的六种对称情形各至多 $6090\,L$ 格，共至多 $80^3$ 个盒，再加情形 I 的 $97^3$ 格，得 $C < 2 \times 10^9$。这个常数未作优化。
+
+**二维的对照。** 在 $\mathbb{Z}^2$ 的四邻域扩张中，同样定义的最大值至多为 $8$。用坐标 $(p, q) = (x + y,\ x - y)$：格是 $p \equiv q \pmod 2$ 的整点，半径 $T$ 的球是正方形 $\max(\lvert p \rvert, \lvert q \rvert) \le T$，四个邻居是 $(\pm 1, \pm 1)$。设 $v = 0$ 是证书中心，$S$ 是它的正方形。先有两条引理。（a）若 $(\pm 1, \pm 1)$、$(0, \pm 2)$ 或 $(\pm 2, 0)$ 之一是暗格，则 $v$ 有至多 $5$ 格的证书：这个暗格盖住 $S$ 中除一行一列或两行（两列）以外的全部格，而 $S$ 的一行可由 $2$ 个暗格盖住（在盖住该行最后一格的暗格中取伸得最远的一个；它若没有盖完，盖住下一格的暗格不含最后一格，因而一直盖到第一格）。（b）若某个 $(0, 2k)$ 或 $(2k, 0)$（$1 \le \lvert k \rvert \le T$）是暗格，则有一个证书中心带着至多 $5$ 格的证书：取 $k > 0$ 最小，$0 \le i < k$ 时 $(0, 2i)$ 的正方形含于 $S \cup B_T((0, 2k))$，所以 $(0, 2k - 2)$ 也是证书中心，对它用（a）。现在设证书中心 $v = 0$ 有一个不能作证书中心的邻居 $u$（暗格不是证书中心，由连通性这样的 $v$ 存在）。$u$ 是暗格时用（a）。否则由对称设 $u = (1, 1)$，它的正方形内有一个不在 $S$ 中的洞，由对称设为 $g = (T + 1, y)$，$y = T + 1$ 或 $\lvert y \rvert \le T - 1$。$y = T + 1$ 时，盖住 $(T, T)$ 的暗格 $z$ 满足 $0 \le z_1, z_2 \le 2T$，又不盖住 $g$，故 $z_1 = 0$ 或 $z_2 = 0$，用（b）。$\lvert y \rvert \le T - 1$ 时，盖住 $(T - 1, y)$ 的暗格 $z$ 满足 $-1 \le z_1 \le 0$；$z_1 = 0$ 时用（b），否则 $z = (-1, a)$，$a$ 为奇数。经反射设 $a > 0$，并在全部暗格 $(\pm 1, a)$（$a > 0$）中取 $a$ 最小的一个，仍设为 $z = (-1, a)$。$a = 1$ 时用（a）。$a \ge 3$ 时 $m = (-1, a - 2)$ 是亮格，它的正方形中第 $a - T$ 行及以上由 $z$ 盖住，其余两行除 $f = (-T - 1,\ a - T - 2)$ 外都在 $S$ 中。$f$ 被盖住时 $m$ 是证书中心，$m + (0, 2)$ 是暗格，用（a）。$f$ 是洞时，盖住 $(-T + 1,\ a - T - 2)$ 的暗格 $z'$ 满足 $0 \le z'_1 \le 1$；$z'_1 = 0$ 时用（b），否则 $z' = (1, a')$，由 $a$ 的最小性 $a' < 0$。于是 $z$ 盖住 $S$ 的第 $a - T$ 行及以上除第 $T$ 列以外的格，$z'$ 盖住第 $a - T - 2$ 行及以下除第 $-T$ 列以外的格，余下的在第 $T$ 列、第 $-T$ 列与第 $a - T - 1$ 行上，各用 $2$ 个暗格，共 $2 + 6 = 8$ 格。$T = 1, 2, 3$ 时穷举给出这个最大值恰为 $4$（`NUM`）；它对一切 $T$ 是否都是 $4$ 未知。
