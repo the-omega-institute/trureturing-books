@@ -12,7 +12,7 @@ Once we step **beyond the boundary of the stabilizer polytope and local hidden-s
 
 This appendix answers all five questions through explicit finite-dimensional hand calculations paired with five frozen Lean 4 kernel-verified theorems (verification boundaries in [Appendix C](appendix-c.md)). All five come from the published literature: question 1 from M. B. Hastings (*Quantum Inf. Comput.* **17**, 2017); question 2 is Conjecture 5.6 in S. Dutta and Tushar, *A Phase-Space Geometric Measure of Magic in Qubit Systems*, and question 3 tests the factorization clause of their Conjecture 5.5 in the strictly positive octant ([arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)); question 4 is the pointwise clause of Conjecture 2 in H. Zhu, C. Mao, and C. Yi, *Third moments of qudit Clifford orbits and 3-designs based on magic orbits* ([arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)); question 5 comes from A. F. Ducuara, C. E. Susa, and P. Skrzypczyk (*Phys. Rev. A* **110**, 022435, 2024). At the outset, we state an explicit epistemic boundary: the unifying mathematical thread across Sections G.1–G.5 is **where finite algebraic and polyhedral characterizations close cleanly and where naive extrapolations break down on explicit counterexamples**; this book **does not claim** that binary Hamming code weight, single- and two-qubit Wigner $\ell^1$ distances, odd-prime Clifford third moments, and the three-setting steering parameter are mutually equivalent resource measures.
 
-Sections G.7–G.9 add manually derived technical proofs: G.7 and G.8 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), and G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md). They are not among the five Lean theorems above.
+Sections G.7–G.10 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), and G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md). They are not among the five Lean theorems above.
 
 ---
 
@@ -414,3 +414,105 @@ $$
 If some choice of directions attains equality, so does $\langle\mathcal C\rangle_{\max}$, and every term on the right vanishes. Then $\mathbf r=\mathbf s=0$ and $T$ is diagonal, so the state is diagonal in the Bell basis, and at most two weights are nonzero. The triples $(t_1,t_2,t_3)$ of the four Bell states are the vertices of a regular tetrahedron. A half-turn about a coordinate axis on one side flips the signs of two entries, and permuting the axes cyclically on both sides permutes the three entries cyclically. These local rotations generate the rotation group of the tetrahedron, which carries any two vertices, in order, to any other two. The Bell state with the larger weight can thus be carried to $\Phi^+$ and the other one to $\Phi^-$, and $D_\eta(\lvert\Phi^+\rangle\langle\Phi^+\rvert)$ is precisely their mixture with weights $1-\eta/2$ and $\eta/2$.
 
 Conversely, this mixture has $T=\operatorname{diag}(1-\eta,-(1-\eta),1)$ and $\mathbf r=\mathbf s=0$, so $\langle\mathcal C\rangle_{\max}^2=4\bigl(1+(1-\eta)^2\bigr)=8\operatorname{Tr}\rho^2$. Local unitaries preserve the singular values $1,1-\eta,1-\eta$ of $T$, so $\eta$ is unique.
+
+## G.10 The Pell Staircase of CHSH Maxima under a Bound on Pairwise Relative Height {#sec-appendix-g-pell-staircase}
+
+This section proves the maximum stated in Reading 2 of [§39.12.3](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-3) (`manual derivation`).
+
+**Statement.** An angle $\theta\in[0,\pi]$ has height at most $M$ if $\tan(\theta/2)=t/s$ with coprime integers $s,t\ge0$ and $\max(s,t)\le M$; here $s=0$ means $\theta=\pi$. Its ray is $(s,t)$, also written $[s:t]$. Put $P_0=0$, $P_1=1$, $P_{k+1}=2P_k+P_{k-1}$ and $H_k=P_k+P_{k-1}$. Let $a_0,a_1,b_0,b_1$ be unit vectors in a real inner-product space of dimension at least $2$, let $\theta_{ij}$ be the angle between $a_i$ and $b_j$, and put $S=a_0\cdot b_0+a_0\cdot b_1+a_1\cdot b_0-a_1\cdot b_1$. Only the four angles $\theta_{ij}$ are required to have height at most $M$. If $M\ge3$ and $H_k\le M<H_{k+1}$, then
+
+$$
+\lvert S\rvert\le S^*:=\frac{2H_{2k-1}}{P_{2k-1}},\qquad 8-(S^*)^2=\frac{4}{P_{2k-1}^2}.
+$$
+
+The value $S=S^*$ occurs exactly when two of the angles $\theta_{00},\theta_{01},\theta_{10},\pi-\theta_{11}$ have ray $(P_k,P_{k-1})$, the other two have ray $(H_k,H_{k-1})$, and $\theta_{11}=\theta_{00}+\theta_{01}+\theta_{10}$. The four vectors are then coplanar, and there are six such tables of angles. The value $-S^*$ occurs exactly for the six complementary tables. For $M=1$ the maximum of $\lvert S\rvert$ is $2$. For $M=2$ it is $12/5$ in dimension at least $3$ and $2$ in the plane.
+
+**Step 1: one inequality carries the geometry.** Let $x,y,z$ be unit vectors, $\alpha$ the angle between $x$ and $y$, and $\beta$ the angle between $y$ and $z$. Write $x=\cos\alpha\,y+\sin\alpha\,x'$ and $z=\cos\beta\,y+\sin\beta\,z'$ with unit vectors $x',z'$ orthogonal to $y$. Then $x\cdot z\ge\cos\alpha\cos\beta-\sin\alpha\sin\beta=\cos(\alpha+\beta)$, so the angle between $x$ and $z$ is at most $\alpha+\beta$ (trivially so if $\alpha+\beta>\pi$). If $\alpha,\beta>0$, $\alpha+\beta<\pi$ and equality holds, then $x'=-z'$ and $x,y,z$ lie in one plane.
+
+Put $\theta_1,\theta_2,\theta_3=\theta_{00},\theta_{01},\theta_{10}$ and $\theta_4=\pi-\theta_{11}$. Taking the supplement interchanges $s$ and $t$, so $\theta_4$ also has height at most $M$. Going from $a_1$ through $b_0$ and $a_0$ to $b_1$ gives $\theta_{11}\le\theta_{10}+\theta_{00}+\theta_{01}$, that is, $\sum_i\theta_i\ge\pi$. This necessary condition holds in every dimension, and the upper bound below uses nothing else about the geometry. It therefore covers all configurations, coplanar or not. With $u_i=\theta_i-\frac\pi4\in[-\frac\pi4,\frac{3\pi}4]$ and $G(u)=1-\cos u+\sin u-u$,
+
+$$
+S=\sum_{i=1}^4\cos\bigl(\tfrac\pi4+u_i\bigr),\qquad \sum_iu_i\ge0,\qquad \sqrt2\,(2\sqrt2-S)=\sum_i(1-\cos u_i+\sin u_i)=\sum_iu_i+\sum_iG(u_i).
+$$
+
+Conversely, if $\sum_iu_i=0$, place $a_1,b_0,a_0,b_1$ on a circle at the angles $0$, $\theta_3$, $\theta_3+\theta_1$, $\theta_3+\theta_1+\theta_2=\pi-\theta_4$. This realizes the four angles in a plane. If $\sum_iu_i=0$ and all $\theta_i$ lie in $(0,\pi)$, both triangle inequalities used are equalities with sums below $\pi$. So $a_1,b_0,a_0$ are coplanar, and $a_1,a_0,b_1$ are coplanar. Since $a_0$ and $a_1$ are linearly independent, all four vectors lie in one plane. Finally, replacing $a_0,a_1$ by $-a_0,-a_1$ turns every angle into its supplement and $S$ into $-S$, so it suffices to bound $S$ from above.
+
+**Step 2: the two Pell rays.** Let $k\ge2$, $p=P_k$, $q=P_{k-1}$, $r=q/p$, $e_1=(p,q)$ and $e_2=(p+q,p-q)$. The recurrence gives $e_2=(H_k,H_{k-1})$, $P_{k+1}=2p+q$ and $H_{k+1}=3p+q$. Also $r=\frac12$ for $k=2$, $r=\frac25$ for $k=3$, and $r$ becomes $1/(2+r)$ when $k$ increases by one. Hence $r\in[\frac25,\frac12]$ always, and $r\in[\frac25,\frac5{12}]$ for $k\ge3$. Three identities are needed.
+
+- $p^2-2pq-q^2=(-1)^{k-1}$, because the form changes sign under $(p,q)\mapsto(2p+q,p)$ and equals $1$ at $(1,0)$.
+- $P_{2k-1}=p^2+q^2$. This is the upper left entry of $A^{k-1}A^{k-1}=A^{2k-2}$ for $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$, whose powers are $A^n=\begin{pmatrix}P_{n+1}&P_n\\P_n&P_{n-1}\end{pmatrix}$ for $n\ge1$.
+- $H_n^2-2P_n^2=(-1)^n$, because $(p+q)^2-2p^2=-(p^2-2pq-q^2)$.
+
+For a ray $(s,t)$ with $u=2\arctan(t/s)-\frac\pi4$ we have $\sin u=-(s^2-2st-t^2)/(\sqrt2\,(s^2+t^2))$. Define $\delta\in(0,\frac\pi4)$ by $\sin\delta=1/(\sqrt2\,P_{2k-1})$. The angle of $e_1$ is below $\frac\pi2$, since $q<p$, so the first two identities give $u(e_1)=(-1)^k\delta$. From $(p+iq)\bigl((p+q)+i(p-q)\bigr)=(1+i)(p^2+q^2)$, the half-angles of $e_1$ and $e_2$ add up to $\frac\pi4$, so $u(e_2)=-u(e_1)$. The third identity gives $\cos\delta=H_{2k-1}/(\sqrt2\,P_{2k-1})$. Therefore the choice $e_1,e_1,e_2,e_2$ has $\sum_iu_i=0$ and $S=2\sqrt2\cos\delta=S^*$. All its coordinates are at most $H_k\le M$, so $S^*$ is attained in a plane. The third identity also gives $8-(S^*)^2=4(2P_{2k-1}^2-H_{2k-1}^2)/P_{2k-1}^2=4/P_{2k-1}^2$.
+
+By Step 1, $S\ge S^*$ is equivalent to
+
+$$
+C:=\sum_iu_i+\sum_iG(u_i)\le B:=4(1-\cos\delta).
+$$
+
+It remains to show that $C\le B$ and $\sum_iu_i\ge0$ force the choice $e_1,e_1,e_2,e_2$. For $k=2$ we have $\sin\delta=1/(5\sqrt2)$, and for $k\ge3$ we have $\sin\delta\le1/(29\sqrt2)$. With $\sin x\ge x-x^3/6$ this gives $\delta<0.1419$ for all $k\ge2$, $\delta<0.0244$ for $k\ge3$, and $\sin\delta>0.9966\,\delta$. Moreover $B\le2\delta^2<0.0403$.
+
+**Step 3: which rays lie near $45^\circ$.** No ray has $u=0$, because $\tan\frac\pi8=\sqrt2-1$ is irrational. Say that a ray has type A if its $u$ has the sign of $u(e_1)$, and type B otherwise. Put $w=e_1+e_2=(P_{k+1},P_k)$. All rays considered have height at most $M<H_{k+1}$.
+
+*The only such ray strictly between $e_1$ and $e_2$ is $w$, and it is available only if $M\ge P_{k+1}$.* The determinant of $e_1,e_2$ is $p(p-q)-q(p+q)=\pm1$, so they form a basis of $\mathbb Z^2$, and a ray strictly between them is $xe_1+ye_2$ with integers $x,y\ge1$. If $(x,y)\ne(1,1)$, its first coordinate is at least $2p+(p+q)=H_{k+1}>M$, so its height exceeds $M$.
+
+*The ray $w$ has type B, and $g=\lvert u(w)\rvert/\delta$ satisfies $\frac16<g<\frac15$.* Step 2 for $k+1$ gives $u(w)=(-1)^{k+1}\gamma$ with $\sin\gamma=1/(\sqrt2\,P_{2k+1})$. Put $\varrho=P_{2k-1}/P_{2k+1}$. From $P_{2k+1}=6P_{2k-1}-P_{2k-3}$ and $P_1=1$, $P_3=5$, induction gives $5P_{2k-3}\le P_{2k-1}\le6P_{2k-3}$, hence $\frac6{35}\le\varrho\le\frac5{29}$. Since $\sin x/x$ decreases, $g\le\sin\gamma/\sin\delta=\varrho<\frac15$. Also $g\ge\sin\gamma/\delta=\varrho\sin\delta/\delta>0.9966\cdot\frac6{35}>\frac16$.
+
+So every type B ray other than $w$ has $\lvert u\rvert\ge\delta$, with equality only for $e_2$, and every type A ray other than $e_1$ has $\lvert u\rvert>\delta$.
+
+*Every type A ray $z=(s,t)\ne e_1$ has $\lvert u(z)\rvert\ge1.8\,\delta$.* Suppose not. The half-angles $\varphi_1$ of $e_1$ and $\varphi$ of $z$ differ by $d=\frac12(\lvert u(z)\rvert-\delta)\in(0,0.4\,\delta)$. Since the determinant of $e_1,z$ is a nonzero integer, $\sin d\ge1/(\lvert e_1\rvert\lvert z\rvert)$. Because $\varphi\le\varphi_1+d$ and $\tan\varphi_1=r\le\frac12$,
+
+$$
+\frac{\lvert z\rvert}{\lvert e_1\rvert}=\frac sp\cdot\frac{\cos\varphi_1}{\cos\varphi}\le\frac{s/p}{\cos d-\frac12\sin d},\qquad\text{so}\qquad \sin d\ge\sqrt2\,\sin\delta\cdot\frac ps\,\bigl(\cos d-\tfrac12\sin d\bigr),
+$$
+
+where $\lvert e_1\rvert^2=P_{2k-1}=1/(\sqrt2\sin\delta)$ was used. For $k=2$ we have $s\le6=3p$ and $d<0.0568$, so $\sin d\ge\frac{\sqrt2}3\cdot0.969\cdot0.9966\,\delta>0.45\,\delta$. For $k\ge3$ we have $s<H_{k+1}=(3+r)p\le\frac{41}{12}p$ and $d<0.0098$, so $\sin d\ge\frac{12\sqrt2}{41}\cdot0.995\cdot0.9966\,\delta>0.41\,\delta$. Both contradict $\sin d<d<0.4\,\delta$.
+
+**Step 4: the ray $w$ is not used.** Then $\lvert u_i\rvert\ge\delta$ for all $i$. Put
+
+$$
+c(u)=1-\cos u+\sin u-\frac{\sin\delta}\delta\,u-(1-\cos\delta),
+$$
+
+so that $c(\pm\delta)=0$. On $[-\frac\pi4,\frac\pi4]$ we have $c''=\cos u-\sin u\ge0$, with equality only at $\frac\pi4$. So $c$ is strictly convex there, and $c>0$ for $\delta<\lvert u\rvert\le\frac\pi4$. On $[\frac\pi4,\frac{3\pi}4]$ the function $c$ is concave, $c(\frac\pi4)>0$, and $c(\frac{3\pi}4)>1+\sqrt2-\frac{3\pi}4-\frac B4>0.058-0.011>0$, so $c>0$ there too. Hence
+
+$$
+C=\sum_ic(u_i)+\frac{\sin\delta}\delta\sum_iu_i+B\ge B,
+$$
+
+with equality only if every $u_i=\pm\delta$ and $\sum_iu_i=0$, that is, for two rays $e_1$ and two rays $e_2$.
+
+**Step 5: the ray $w$ is used $m\ge1$ times.** We show $C>B$. Suppose $C\le B$. Since $G'(u)=\sin u+\cos u-1$ is negative on $[-\frac\pi4,0)$, positive on $(0,\frac\pi2)$ and negative on $(\frac\pi2,\frac{3\pi}4]$, $G\ge0$ grows with $\lvert u\rvert$ on each side of $0$ up to $\frac\pi2$. On $[\frac\pi2,\frac{3\pi}4]$ it is at least $G(\frac{3\pi}4)=1+\sqrt2-\frac{3\pi}4>0.058>B$. Therefore $0\le\sum_iu_i\le B\le2\delta^2$, $\sum_iG(u_i)\le B\le2\delta^2$, and all $u_i<\frac\pi2$. Taylor bounds for sine and cosine give
+
+$$
+G(-v)\ge\tfrac{v^2}{2}\ \ (0\le v\le\tfrac\pi4),\qquad G(v)\ge\tfrac{v^2}{2}\left(1-\tfrac{v}{3}-\tfrac{v^2}{12}\right)\ \ (0\le v\le\tfrac\pi2).
+$$
+
+With $\delta<0.1419$, a ray with $\lvert u\rvert\ge\kappa\delta$ of either type therefore has $G(u)$ at least $0.475\,\delta^2$, $0.588\,\delta^2$, $1.062\,\delta^2$, $1.473\,\delta^2$ for $\kappa=1$, $1.116$, $1.516$, $1.8$ respectively.
+
+Put $x_i=\lvert u_i\rvert/\delta$ for type B and $x_i=-\lvert u_i\rvert/\delta$ for type A. Then $\lvert\sum_ix_i\rvert\le2\delta<0.284$. By Step 3 each $x_i$ equals $g\in(\frac16,\frac15)$ (the ray $w$), or is at least $1$ (another type B ray), or equals $-1$ (the ray $e_1$), or is at most $-1.8$.
+
+- $m=4$: the sum is $4g>0.66$, impossible.
+- $m=3$: the fourth term is at least $1$ or at most $-1$, so the sum is above $1$ or below $-0.4$, impossible.
+- $m=2$: if the other two terms have the same sign, the sum is above $2$ or below $-1.6$, impossible. So they are $y\ge1$ and $x\le-1$. If $x=-1$, the sum is at least $2g>0.33$, impossible. So $x\le-1.8$ and $y\ge1.8-0.4-0.284=1.116$. Then $\sum_iG(u_i)\ge(1.473+0.588)\delta^2>2\delta^2$, a contradiction.
+- $m=1$ and none or all of the other three rays of type A: the sum is above $3$ or below $-2.8$, impossible.
+- $m=1$ and at least one of the other three has $x\le-1.8$: then $\sum_iG(u_i)\ge(1.473+2\cdot0.475)\delta^2>2\delta^2$, a contradiction.
+- $m=1$ and exactly one of the other three is $e_1$, the remaining two of type B: the sum is at least $g-1+2>1$, impossible.
+- $m=1$ and exactly two of the other three are $e_1$, the last of type B with value $y$: then $y\ge2-0.2-0.284=1.516$, so $\sum_iG(u_i)\ge(2\cdot0.475+1.062)\delta^2=2.012\,\delta^2>2\delta^2$, a contradiction.
+
+So $S\ge S^*$ only for the choice $e_1,e_1,e_2,e_2$ with $\sum_iu_i=0$. By Step 1 the vectors are coplanar and $\theta_{11}=\theta_{00}+\theta_{01}+\theta_{10}$. The two rays $e_1$ can be placed in $\binom{4}{2}=6$ ways.
+
+**Step 6: the size of the deficit.** Since $H_k\le M<H_{k+1}$,
+
+$$
+\frac{29}{289}\le\frac{1+r^2}{(3+r)^2}<\frac{P_{2k-1}}{M^2}\le\frac{1+r^2}{(1+r)^2}\le\frac{29}{49},
+$$
+
+because on $[\frac25,\frac12]$ the left fraction increases with $r$ and the right one decreases. Hence $(98/29)^2M^{-4}\le8-(S^*)^2<(578/29)^2M^{-4}$. The lower bound is attained at $M=7$.
+
+**Step 7: $M=1$ and $M=2$.** For $M=1$ all cosines are $0$ or $\pm1$, so $S$ is an integer. Since $\sum_iu_i\ge0$ and $G\ge0$, Step 1 gives $S\le2\sqrt2$, so $S\le2$, and equal vectors attain $2$.
+
+For $M=2$ we have $\theta_i\in\{0,\alpha,\frac\pi2,\pi-\alpha,\pi\}$ with $\cos\alpha=\frac35$ and $\frac\pi4<\alpha<\frac\pi3$. If no $\theta_i$ is $0$, then $S\le\frac{12}5$, with equality only if all four equal $\alpha$. If exactly one is $0$, then $3\alpha<\pi$ forces another to be at least $\frac\pi2$, so $S\le1+0+\frac65=\frac{11}5$. If exactly two are $0$, the other two add up to at least $\pi$, their cosines add up to at most $0$, and $S\le2$. If three are $0$, the fourth is $\pi$ and $S=2$. The vectors $a_0=(1,0,0)$, $a_1=(0,1,0)$, $b_0=\frac15(3,3,\sqrt7)$ and $b_1=\frac15(3,-3,\sqrt7)$ attain $\frac{12}5$.
+
+In the plane, going once around $a_0,b_0,a_1,b_1,a_0$ shows that $\pm\theta_{00}\pm\theta_{10}\pm\theta_{11}\pm\theta_{01}$ is a multiple of $2\pi$ for some choice of signs. By the previous paragraph $S>2$ leaves, up to order, only $(\theta_i)=(\alpha,\alpha,\alpha,\alpha)$ and $(0,\frac\pi2,\alpha,\alpha)$. As $\theta_{11}=\pi-\theta_4$, the signed sum is $j\alpha$ plus an odd multiple of $\pi$ in the first case and $j\alpha$ plus an odd multiple of $\frac\pi2$ in the second, with an integer $j$. For $j=0$ this is not a multiple of $2\pi$. For $j\ne0$, $j\alpha$ would be a multiple of $\frac\pi2$, so $(3+4i)^{4\lvert j\rvert}=5^{4\lvert j\rvert}$. But $(3+4i)^2=-7+24i\equiv3+4i\pmod{5}$, so every positive power of $3+4i$ is congruent to $3+4i$ and is not divisible by $5$, a contradiction. So the planar maximum is $2$. The example of equal vectors attains it.

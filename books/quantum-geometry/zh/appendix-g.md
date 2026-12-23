@@ -12,7 +12,7 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
-G.7 至 G.9 另收三节手工推导的技术证明，G.7 与 G.8 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)；它们不在上述五条 Lean 定理之列。
+G.7 至 G.10 另收四节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -414,3 +414,105 @@ $$
 某组方向取到等号时，$\langle\mathcal C\rangle_{\max}$ 也取到等号，右边各项为零。这时 $\mathbf r=\mathbf s=0$ 且 $T$ 对角，态在贝尔基下对角，并且至多两个权重非零。四个贝尔态的 $(t_1,t_2,t_3)$ 是正四面体的顶点。一侧绕坐标轴转 $180^\circ$ 改变其中两个分量的符号，两侧同时轮换坐标轴则轮换三个分量；这些局域旋转生成四面体的旋转群，能把任意两个顶点依次变为任意另外两个。所以可把权重较大的贝尔态变为 $\Phi^+$，另一个变为 $\Phi^-$，而 $D_\eta(\lvert\Phi^+\rangle\langle\Phi^+\rvert)$ 正是二者以权重 $1-\eta/2$ 与 $\eta/2$ 的混合。
 
 反过来，这一混合的 $T=\operatorname{diag}(1-\eta,-(1-\eta),1)$，$\mathbf r=\mathbf s=0$，所以 $\langle\mathcal C\rangle_{\max}^2=4\bigl(1+(1-\eta)^2\bigr)=8\operatorname{Tr}\rho^2$。局域幺正变换不改变 $T$ 的奇异值 $1,1-\eta,1-\eta$，所以 $\eta$ 唯一。
+
+## G.10 限制成对相对高度时 CHSH 最大值的佩尔阶梯 {#sec-appendix-g-pell-staircase}
+
+本节证明 [§39.12.3](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-3) 读法二中的最大值（`手工推导`）。
+
+**陈述。** 角 $\theta\in[0,\pi]$ 的高度不超过 $M$，是指 $\tan(\theta/2)=t/s$，其中 $s,t\ge0$ 是互素整数，$\max(s,t)\le M$；$s=0$ 表示 $\theta=\pi$。它的射线是 $(s,t)$，也写作 $[s:t]$。记 $P_0=0$、$P_1=1$、$P_{k+1}=2P_k+P_{k-1}$，$H_k=P_k+P_{k-1}$。设 $a_0,a_1,b_0,b_1$ 是维数至少为 $2$ 的实内积空间中的单位向量，$\theta_{ij}$ 是 $a_i$ 与 $b_j$ 的夹角，$S=a_0\cdot b_0+a_0\cdot b_1+a_1\cdot b_0-a_1\cdot b_1$。只要求四个角 $\theta_{ij}$ 的高度不超过 $M$。若 $M\ge3$ 且 $H_k\le M<H_{k+1}$，则
+
+$$
+\lvert S\rvert\le S^*:=\frac{2H_{2k-1}}{P_{2k-1}},\qquad 8-(S^*)^2=\frac{4}{P_{2k-1}^2}.
+$$
+
+$S=S^*$ 当且仅当 $\theta_{00},\theta_{01},\theta_{10},\pi-\theta_{11}$ 中有两个的射线是 $(P_k,P_{k-1})$，另两个的射线是 $(H_k,H_{k-1})$，并且 $\theta_{11}=\theta_{00}+\theta_{01}+\theta_{10}$。这时四个向量共面，这样的角度表共六张。$-S^*$ 恰在六张取补角的表上取到。$M=1$ 时 $\lvert S\rvert$ 的最大值是 $2$；$M=2$ 时，维数至少为 $3$ 则最大值是 $12/5$，平面内是 $2$。
+
+**第一步：几何只进入一条不等式。** 设 $x,y,z$ 是单位向量，$x,y$ 的夹角为 $\alpha$，$y,z$ 的夹角为 $\beta$。写 $x=\cos\alpha\,y+\sin\alpha\,x'$、$z=\cos\beta\,y+\sin\beta\,z'$，其中 $x',z'$ 是与 $y$ 正交的单位向量。于是 $x\cdot z\ge\cos\alpha\cos\beta-\sin\alpha\sin\beta=\cos(\alpha+\beta)$，所以 $x,z$ 的夹角不超过 $\alpha+\beta$（$\alpha+\beta>\pi$ 时显然成立）。若 $\alpha,\beta>0$、$\alpha+\beta<\pi$ 且等号成立，则 $x'=-z'$，$x,y,z$ 在同一平面内。
+
+记 $\theta_1,\theta_2,\theta_3=\theta_{00},\theta_{01},\theta_{10}$，$\theta_4=\pi-\theta_{11}$。取补角只是交换 $s$ 与 $t$，所以 $\theta_4$ 的高度也不超过 $M$。从 $a_1$ 经 $b_0$、$a_0$ 走到 $b_1$，得 $\theta_{11}\le\theta_{10}+\theta_{00}+\theta_{01}$，即 $\sum_i\theta_i\ge\pi$。这个必要条件在任何维数都成立，下面的上界只用到这一条几何事实，因此覆盖一切配置，不论是否共面。令 $u_i=\theta_i-\frac\pi4\in[-\frac\pi4,\frac{3\pi}4]$，$G(u)=1-\cos u+\sin u-u$，则
+
+$$
+S=\sum_{i=1}^4\cos\bigl(\tfrac\pi4+u_i\bigr),\qquad \sum_iu_i\ge0,\qquad \sqrt2\,(2\sqrt2-S)=\sum_i(1-\cos u_i+\sin u_i)=\sum_iu_i+\sum_iG(u_i).
+$$
+
+反过来，若 $\sum_iu_i=0$，把 $a_1,b_0,a_0,b_1$ 依次放在圆上角度 $0$、$\theta_3$、$\theta_3+\theta_1$、$\theta_3+\theta_1+\theta_2=\pi-\theta_4$ 处，就在平面内实现了这四个角。若 $\sum_iu_i=0$ 且各 $\theta_i$ 都在 $(0,\pi)$ 内，则所用的两次三角不等式都取等号，且和都小于 $\pi$。所以 $a_1,b_0,a_0$ 共面，$a_1,a_0,b_1$ 也共面；$a_0,a_1$ 线性无关，四个向量于是同在一个平面内。最后，把 $a_0,a_1$ 换成 $-a_0,-a_1$，每个角变成补角，$S$ 变成 $-S$，所以只需从上方估计 $S$。
+
+**第二步：两条佩尔射线。** 设 $k\ge2$，$p=P_k$，$q=P_{k-1}$，$r=q/p$，$e_1=(p,q)$，$e_2=(p+q,p-q)$。由递推式，$e_2=(H_k,H_{k-1})$，$P_{k+1}=2p+q$，$H_{k+1}=3p+q$。又 $k=2$ 时 $r=\frac12$，$k=3$ 时 $r=\frac25$，$k$ 加一时 $r$ 变成 $1/(2+r)$。所以总有 $r\in[\frac25,\frac12]$，$k\ge3$ 时 $r\in[\frac25,\frac5{12}]$。需要三条恒等式。
+
+- $p^2-2pq-q^2=(-1)^{k-1}$：这个二次型在 $(p,q)\mapsto(2p+q,p)$ 下变号，在 $(1,0)$ 处等于 $1$。
+- $P_{2k-1}=p^2+q^2$：取 $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$，当 $n\ge1$ 时 $A^n=\begin{pmatrix}P_{n+1}&P_n\\P_n&P_{n-1}\end{pmatrix}$，比较 $A^{k-1}A^{k-1}=A^{2k-2}$ 的左上角即得。
+- $H_n^2-2P_n^2=(-1)^n$：因为 $(p+q)^2-2p^2=-(p^2-2pq-q^2)$。
+
+对射线 $(s,t)$，令 $u=2\arctan(t/s)-\frac\pi4$，则 $\sin u=-(s^2-2st-t^2)/(\sqrt2\,(s^2+t^2))$。用 $\sin\delta=1/(\sqrt2\,P_{2k-1})$ 定义 $\delta\in(0,\frac\pi4)$。由 $q<p$，$e_1$ 的角小于 $\frac\pi2$，前两条恒等式于是给出 $u(e_1)=(-1)^k\delta$。由 $(p+iq)\bigl((p+q)+i(p-q)\bigr)=(1+i)(p^2+q^2)$，$e_1$ 与 $e_2$ 的半角之和是 $\frac\pi4$，所以 $u(e_2)=-u(e_1)$。第三条恒等式给出 $\cos\delta=H_{2k-1}/(\sqrt2\,P_{2k-1})$。因此取 $e_1,e_1,e_2,e_2$ 时 $\sum_iu_i=0$，$S=2\sqrt2\cos\delta=S^*$。各坐标都不超过 $H_k\le M$，所以 $S^*$ 在平面内取到。第三条恒等式还给出 $8-(S^*)^2=4(2P_{2k-1}^2-H_{2k-1}^2)/P_{2k-1}^2=4/P_{2k-1}^2$。
+
+由第一步，$S\ge S^*$ 等价于
+
+$$
+C:=\sum_iu_i+\sum_iG(u_i)\le B:=4(1-\cos\delta).
+$$
+
+余下要证：$C\le B$ 与 $\sum_iu_i\ge0$ 迫使四条射线是 $e_1,e_1,e_2,e_2$。$k=2$ 时 $\sin\delta=1/(5\sqrt2)$，$k\ge3$ 时 $\sin\delta\le1/(29\sqrt2)$。用 $\sin x\ge x-x^3/6$，得一切 $k\ge2$ 有 $\delta<0.1419$，$k\ge3$ 有 $\delta<0.0244$，并且 $\sin\delta>0.9966\,\delta$。又 $B\le2\delta^2<0.0403$。
+
+**第三步：$45^\circ$ 附近有哪些射线。** 由于 $\tan\frac\pi8=\sqrt2-1$ 是无理数，没有射线满足 $u=0$。若一条射线的 $u$ 与 $u(e_1)$ 同号，称它为甲类，否则称为乙类。令 $w=e_1+e_2=(P_{k+1},P_k)$。以下射线的高度都不超过 $M<H_{k+1}$。
+
+*严格夹在 $e_1$ 与 $e_2$ 之间的这种射线只有 $w$，而且只在 $M\ge P_{k+1}$ 时可用。* $e_1,e_2$ 的行列式是 $p(p-q)-q(p+q)=\pm1$，所以它们是 $\mathbb Z^2$ 的一组基，严格夹在中间的射线是 $xe_1+ye_2$，$x,y\ge1$ 为整数。若 $(x,y)\ne(1,1)$，它的第一个坐标至少是 $2p+(p+q)=H_{k+1}>M$，高度就超过 $M$。
+
+*$w$ 属于乙类，且 $g=\lvert u(w)\rvert/\delta$ 满足 $\frac16<g<\frac15$。* 对 $k+1$ 用第二步，得 $u(w)=(-1)^{k+1}\gamma$，$\sin\gamma=1/(\sqrt2\,P_{2k+1})$。令 $\varrho=P_{2k-1}/P_{2k+1}$。由 $P_{2k+1}=6P_{2k-1}-P_{2k-3}$ 与 $P_1=1$、$P_3=5$ 归纳，得 $5P_{2k-3}\le P_{2k-1}\le6P_{2k-3}$，因此 $\frac6{35}\le\varrho\le\frac5{29}$。$\sin x/x$ 递减，所以 $g\le\sin\gamma/\sin\delta=\varrho<\frac15$；另一方面 $g\ge\sin\gamma/\delta=\varrho\sin\delta/\delta>0.9966\cdot\frac6{35}>\frac16$。
+
+所以除 $w$ 外的乙类射线都有 $\lvert u\rvert\ge\delta$，等号只在 $e_2$ 处成立；除 $e_1$ 外的甲类射线都有 $\lvert u\rvert>\delta$。
+
+*除 $e_1$ 外的甲类射线 $z=(s,t)$ 都有 $\lvert u(z)\rvert\ge1.8\,\delta$。* 设不然。$e_1$ 的半角 $\varphi_1$ 与 $z$ 的半角 $\varphi$ 相差 $d=\frac12(\lvert u(z)\rvert-\delta)\in(0,0.4\,\delta)$。$e_1,z$ 的行列式是非零整数，所以 $\sin d\ge1/(\lvert e_1\rvert\lvert z\rvert)$。由 $\varphi\le\varphi_1+d$ 与 $\tan\varphi_1=r\le\frac12$，
+
+$$
+\frac{\lvert z\rvert}{\lvert e_1\rvert}=\frac sp\cdot\frac{\cos\varphi_1}{\cos\varphi}\le\frac{s/p}{\cos d-\frac12\sin d},\qquad\text{所以}\qquad \sin d\ge\sqrt2\,\sin\delta\cdot\frac ps\,\bigl(\cos d-\tfrac12\sin d\bigr),
+$$
+
+这里用了 $\lvert e_1\rvert^2=P_{2k-1}=1/(\sqrt2\sin\delta)$。$k=2$ 时 $s\le6=3p$，$d<0.0568$，所以 $\sin d\ge\frac{\sqrt2}3\cdot0.969\cdot0.9966\,\delta>0.45\,\delta$。$k\ge3$ 时 $s<H_{k+1}=(3+r)p\le\frac{41}{12}p$，$d<0.0098$，所以 $\sin d\ge\frac{12\sqrt2}{41}\cdot0.995\cdot0.9966\,\delta>0.41\,\delta$。两者都与 $\sin d<d<0.4\,\delta$ 矛盾。
+
+**第四步：没有用到 $w$。** 这时每个 $\lvert u_i\rvert\ge\delta$。令
+
+$$
+c(u)=1-\cos u+\sin u-\frac{\sin\delta}\delta\,u-(1-\cos\delta),
+$$
+
+则 $c(\pm\delta)=0$。在 $[-\frac\pi4,\frac\pi4]$ 上 $c''=\cos u-\sin u\ge0$，只在 $\frac\pi4$ 处为零，所以 $c$ 在这里严格凸，$\delta<\lvert u\rvert\le\frac\pi4$ 时 $c>0$。在 $[\frac\pi4,\frac{3\pi}4]$ 上 $c$ 是凹的，$c(\frac\pi4)>0$，$c(\frac{3\pi}4)>1+\sqrt2-\frac{3\pi}4-\frac B4>0.058-0.011>0$，所以 $c$ 在这里也为正。于是
+
+$$
+C=\sum_ic(u_i)+\frac{\sin\delta}\delta\sum_iu_i+B\ge B,
+$$
+
+等号只在每个 $u_i=\pm\delta$ 且 $\sum_iu_i=0$ 时成立，也就是两条 $e_1$ 与两条 $e_2$。
+
+**第五步：$w$ 用到 $m\ge1$ 次。** 要证 $C>B$。假设 $C\le B$。$G'(u)=\sin u+\cos u-1$ 在 $[-\frac\pi4,0)$ 上为负，在 $(0,\frac\pi2)$ 上为正，在 $(\frac\pi2,\frac{3\pi}4]$ 上为负。所以 $G\ge0$，在 $0$ 的两侧随 $\lvert u\rvert$ 增大，直到 $\frac\pi2$；在 $[\frac\pi2,\frac{3\pi}4]$ 上，$G$ 至少是 $G(\frac{3\pi}4)=1+\sqrt2-\frac{3\pi}4>0.058>B$。因此 $0\le\sum_iu_i\le B\le2\delta^2$，$\sum_iG(u_i)\le B\le2\delta^2$，并且每个 $u_i<\frac\pi2$。由正弦与余弦的泰勒估计，
+
+$$
+G(-v)\ge\tfrac{v^2}{2}\ \ (0\le v\le\tfrac\pi4),\qquad G(v)\ge\tfrac{v^2}{2}\left(1-\tfrac{v}{3}-\tfrac{v^2}{12}\right)\ \ (0\le v\le\tfrac\pi2).
+$$
+
+代入 $\delta<0.1419$：不论哪一类，$\lvert u\rvert\ge\kappa\delta$ 的射线在 $\kappa=1$、$1.116$、$1.516$、$1.8$ 时，$G(u)$ 依次至少是 $0.475\,\delta^2$、$0.588\,\delta^2$、$1.062\,\delta^2$、$1.473\,\delta^2$。
+
+对乙类射线令 $x_i=\lvert u_i\rvert/\delta$，对甲类射线令 $x_i=-\lvert u_i\rvert/\delta$，则 $\lvert\sum_ix_i\rvert\le2\delta<0.284$。由第三步，每个 $x_i$ 或等于 $g\in(\frac16,\frac15)$（射线 $w$），或至少是 $1$（其他乙类射线），或等于 $-1$（射线 $e_1$），或至多是 $-1.8$。
+
+- $m=4$：和是 $4g>0.66$，不可能。
+- $m=3$：第四项至少是 $1$ 或至多是 $-1$，和大于 $1$ 或小于 $-0.4$，不可能。
+- $m=2$：另两项若同号，和大于 $2$ 或小于 $-1.6$，不可能。所以它们是 $y\ge1$ 与 $x\le-1$。若 $x=-1$，和至少是 $2g>0.33$，不可能。所以 $x\le-1.8$，$y\ge1.8-0.4-0.284=1.116$。于是 $\sum_iG(u_i)\ge(1.473+0.588)\delta^2>2\delta^2$，矛盾。
+- $m=1$，另三条射线中没有甲类或全是甲类：和大于 $3$ 或小于 $-2.8$，不可能。
+- $m=1$，另三条中至少有一条满足 $x\le-1.8$：$\sum_iG(u_i)\ge(1.473+2\cdot0.475)\delta^2>2\delta^2$，矛盾。
+- $m=1$，另三条中恰有一条是 $e_1$，其余两条是乙类：和至少是 $g-1+2>1$，不可能。
+- $m=1$，另三条中恰有两条是 $e_1$，最后一条是乙类，值为 $y$：$y\ge2-0.2-0.284=1.516$，所以 $\sum_iG(u_i)\ge(2\cdot0.475+1.062)\delta^2=2.012\,\delta^2>2\delta^2$，矛盾。
+
+所以 $S\ge S^*$ 只在取 $e_1,e_1,e_2,e_2$ 且 $\sum_iu_i=0$ 时成立。由第一步，四个向量共面，且 $\theta_{11}=\theta_{00}+\theta_{01}+\theta_{10}$。两条 $e_1$ 的位置有 $\binom{4}{2}=6$ 种。
+
+**第六步：亏格的大小。** 由 $H_k\le M<H_{k+1}$，
+
+$$
+\frac{29}{289}\le\frac{1+r^2}{(3+r)^2}<\frac{P_{2k-1}}{M^2}\le\frac{1+r^2}{(1+r)^2}\le\frac{29}{49},
+$$
+
+因为在 $[\frac25,\frac12]$ 上，左边的分式随 $r$ 递增，右边的分式随 $r$ 递减。所以 $(98/29)^2M^{-4}\le8-(S^*)^2<(578/29)^2M^{-4}$，下界在 $M=7$ 时取到。
+
+**第七步：$M=1$ 与 $M=2$。** $M=1$ 时各余弦是 $0$ 或 $\pm1$，$S$ 是整数。由 $\sum_iu_i\ge0$ 与 $G\ge0$，第一步给出 $S\le2\sqrt2$，所以 $S\le2$；四个向量相同时取到 $2$。
+
+$M=2$ 时 $\theta_i\in\{0,\alpha,\frac\pi2,\pi-\alpha,\pi\}$，其中 $\cos\alpha=\frac35$，$\frac\pi4<\alpha<\frac\pi3$。若没有 $\theta_i$ 为 $0$，则 $S\le\frac{12}5$，等号只在四个角都是 $\alpha$ 时成立。若恰有一个为 $0$，由 $3\alpha<\pi$，另三个中至少有一个不小于 $\frac\pi2$，所以 $S\le1+0+\frac65=\frac{11}5$。若恰有两个为 $0$，另两个之和至少是 $\pi$，余弦之和不超过 $0$，$S\le2$。若三个为 $0$，第四个是 $\pi$，$S=2$。取 $a_0=(1,0,0)$、$a_1=(0,1,0)$、$b_0=\frac15(3,3,\sqrt7)$、$b_1=\frac15(3,-3,\sqrt7)$，得到 $\frac{12}5$。
+
+在平面内，沿 $a_0,b_0,a_1,b_1,a_0$ 绕一圈，可知对某组正负号，$\pm\theta_{00}\pm\theta_{10}\pm\theta_{11}\pm\theta_{01}$ 是 $2\pi$ 的整数倍。由上一段，$S>2$ 时不计次序只剩 $(\theta_i)=(\alpha,\alpha,\alpha,\alpha)$ 与 $(0,\frac\pi2,\alpha,\alpha)$。因为 $\theta_{11}=\pi-\theta_4$，这个带符号的和在前一情形是 $j\alpha$ 加 $\pi$ 的奇数倍，在后一情形是 $j\alpha$ 加 $\frac\pi2$ 的奇数倍，$j$ 为整数。$j=0$ 时它不是 $2\pi$ 的整数倍。$j\ne0$ 时，$j\alpha$ 须是 $\frac\pi2$ 的整数倍，于是 $(3+4i)^{4\lvert j\rvert}=5^{4\lvert j\rvert}$。但 $(3+4i)^2=-7+24i\equiv3+4i\pmod{5}$，所以 $3+4i$ 的每个正整数次幂都与 $3+4i$ 同余，不被 $5$ 整除，矛盾。所以平面内的最大值是 $2$，四个向量相同时取到。
