@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d17a429db932d860659c07876455afbd502be941",
-  "pinned_at": "2026-12-23T17:37:38Z",
+  "commit": "bedb287072925232dbcd1f8f458e3d81b75d115a",
+  "pinned_at": "2026-12-23T18:31:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11128,6 +11128,32 @@
       "statement_id": "sha256:75abc9a6c2f60b626ffc5ddbf3d19ef46893a21a9e0d36972d2d30bae00af356",
       "line": 66,
       "signature": "theorem pext_pdep (byte : BitVec 8) : pext (pdep byte) = byte",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ConvexFillRate.complementary_iff_origin": {
+      "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
+      "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.complementary_iff_origin",
+      "kind": "theorem",
+      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "line": 437,
+      "signature": "theorem complementary_iff_origin (left right : Fin d → ℕ) (D : ℕ) : Complementary left right D ↔ (0 : Axis left right → ℝ) ∈ convexHull ℝ (feasibleVectors left right D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate": {
+      "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
+      "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.optimal_fill_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "line": 515,
+      "signature": "theorem optimal_fill_rate (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ y ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm y) ∧ (Complementary left right D ↔ l1Norm v = 0) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ (∀ m, AttainableBy left right w D m → N w ≤ m) ∧ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)-l1Norm v/2 ≤ (N w : ℝ) ∧ (N w : ℝ) ≤ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)+ ((bilateralA",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

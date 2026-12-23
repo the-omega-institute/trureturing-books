@@ -217,6 +217,30 @@ $$
 
 [半宽阈值的尖锐参数族](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.family_attainment)取 $m+1$ 根双侧轴，$m\ge3$，左余量全为一，右余量为 $(m,2,\ldots,2)$，且 $D=2m+1$。互补方向的容量和为 $4m+1<2D$，但满铺下界恰在 $h<m-1$ 时可达。对小半宽，取在后 $m$ 根轴正向、首轴负向的方向，以及首轴与恰一根后续轴正向的 $m$ 个方向。如果所有这些方向都漏掉某整数探点，写 $y_i=-x_i$、$H=\sum_{j\ge1}y_j$，则 $H-y_0\ge1$ 且每个 $j$ 均满足 $y_0+2y_j-H\ge1$。求和迫使 $y_0\ge m-1$。取 $m=3$ 时，宽三的例子虽无互补可行方向对，仍在第 $17$ 拍达到下界。这里的可行方向族是加权阈值族（Johan Håstad，[《On the Size of Weights for Threshold Gates》](https://www.csc.kth.se/~johanh/threshweights.pdf)，§1）。结论限于该有限曼哈顿模型的无墙矩形与整块源初态。
 
+可行方向判据还确定了细化过程的最优满铺时间尺度。固定粗粒矩形、目标块以及可达的最近源距离 $D\ge k$。令 $Q=\operatorname{conv}\{\sigma:T(\sigma)\ge D\}\subseteq\mathbb{R}^k$，定义其到原点的 $L^1$ 距离
+
+$$
+\delta=\min_{v\in Q}\sum_{i\in B}|v_i|,\qquad \rho=D-\frac{k}{2}+\frac{\delta}{2}.
+$$
+
+[原点判据](lean:D5/S3/Combinatorics/Polycubes/ConvexFillRate.complementary_iff_origin)精确确定了该边界余量阈值方向族中 $\delta=0$ 的条件。若存在互补可行方向对，其中点即原点。若不存在，任一可行方向均有 $T(\sigma)-T(-\sigma)\ge1$，故线性泛函 $\sigma\mapsto\sum_i (R_i-L_i)\sigma_i$ 在 $Q$ 上均至少为一，将原点排除在凸包外。
+
+::: {.theorem #thm-ch38-cooperative-fill-convex-rate lean="D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate" title="块边长增大时的最优细格满铺时刻"}
+对任意正整数块边长 $b$，令 $F_b$ 为最近粗粒距离 $D$ 的合规整块源配置所能达到的最早首次满铺时刻，则
+
+$$
+b\rho-\frac{\delta}{2}\le F_b\le b\rho+\frac{k-\delta}{2},\qquad \lim_{b\to\infty}\frac{F_b}{b}=\rho.
+$$
+:::
+
+::: {.proof}
+使用双倍中心探点坐标 $z_i=2t_i-(b-1)$，记 $r=b-1$。方向 $\sigma$ 的双侧节省量之和为 $(kr+\sigma\cdot z)/2$。任一合规探点都存在可行方向使 $\sigma\cdot z\ge-r\delta$，因为 $Q$ 中任一最小 $L^1$ 范数点满足该不等式，且它是可行方向的凸组合。反过来，当 $\delta>0$ 时，将 $Q$ 与半径为 $\delta$ 的 $L^1$ 开球分离。把分离泛函规范化，使各系数绝对值不超过一，且在 $Q$ 上取值至少为 $\delta$（Boyd 与 Vandenberghe，[《Convex Optimization》](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)，§2.5.1）。把其负向泛函乘以 $r$，再舍入到探点网格，每个坐标的误差至多一。在该探点，每个可行方向的内积均不超过 $-r\delta+k$。若 $\delta=0$，连续中心点零给出相同的舍入界。将这两个估计代入精确时刻判据得到所述区间，其长度为与 $b$ 无关的 $k/2$ 拍；再除以 $b$ 即得极限。
+
+完整证明由 Lean 内核检查。
+:::
+
+因此，缺乏互补可行方向所造成的提前量损失随细分辨率线性增长，尽管较小的奇数边长仍能达到普适下界。此极限固定 $D,L,R$；随 $b$ 变化的粗粒几何、墙掩码及部分占据的源初态超出本定理假设。
+
 ## 38.48.3 分形粗糙度综合征 $\Sigma_{\mathrm{rough}}$、四层按需聚焦级联（`4` 焦点字对比 `16³ / 64` 字预展开剖分与 `32³ / 512` 字 `L0` 细网格）与“抽象的几何化” {#sec-ch38-48-3}
 
 存在粗粒化与全称粗粒化之间的分岔非但不是缺陷，反而直接给出了无需外部启发式即可在寄存器内按位异或算出的**自适应网格细化（AMR）局部触发器**（以下粗糙度性质与四层级联字值均属 **`手工推导` / `NUM`**；将三类跨层投影统一为抽象几何化属 **`MODEL`**）：
