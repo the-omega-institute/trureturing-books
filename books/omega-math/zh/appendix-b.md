@@ -25,6 +25,8 @@
 | 图灵纸带、可变字节数组与不可逆逻辑门 | 非阿贝尔 $\Omega$-FRACTRAN 四元数旋子精确整除闸门（配零公理 `Mat2` 凯莱—哈密顿与模 $5$ 秩一分裂） | [第 16 章](ch16-omega-fractran-and-nonabelian-stack.md) |
 | 外置实数时钟 $t \in \mathbb{R}$ 与刚性背景时空 | 自包含观察者内部有理结构时间 $\tau = \sum(\Delta\mathcal{I}_{\mathrm{Schur}} + \Delta b_1)$ 与静止画布记忆切分 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$ | [第 17 章](ch17-observer-universe-and-single-gradient.md) |
 | 携带三大经典公理的 `noncomputable` `Mathlib.Real` | 所选严格库根 `OmegaInit`、`OmegaMath` 的导入闭包经空内核重放，传递公理依赖为空。该核心经单向阴影函子 $\Pi_{\mathbb{R}}$（`OmegaShadowBridge`）隔离对接经典分析 | [第 1 章](ch01-axiom-omega-and-cic.md)、[第 18 章](ch18-zero-axiom-kernel-and-shadow-bridge.md) |
+| 命题逻辑、模 $n$ 算术与模 2 上同调的有限实例 | 有限码字 $\{0,\dots,4095\}$ 上的幂等字、模 $2730$ 五素数环与八面体上链（三者共用编码，运算各不相同） | [附录 D](appendix-d.md) |
+| 由戴德金分割或柯西商集取得的单个实数 | 带收敛模 $2^{-k}$ 的可计算有理嵌套区间流，以佩尔流夹住 $\sqrt2$ 为例；所得恰为可计算实数 | [附录 D](appendix-d.md#sec-om-appd-demarcation) |
 
 ## B.2 六层认识论证据分层总账 {#sec-om-appb-epistemic-ledger}
 
