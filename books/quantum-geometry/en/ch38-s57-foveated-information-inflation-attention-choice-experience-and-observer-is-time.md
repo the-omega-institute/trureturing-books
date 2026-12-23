@@ -57,6 +57,8 @@ T_7(0) \;=\; 45 \;\neq\; 0 \;=\; T_{42}(0) \quad (\text{ordered local chart labe
 \end{aligned} \tag{38.57.3}
 $$
 
+The [range XOR formula](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/Bitwise.lean#L332) gives zero for the six-bit words $0$ through $63$, since $63$ is $3$ modulo $4$. Removing $s$ leaves XOR $s$. The chart permutes the words and sends $s$ to $42$, so the relabelled complement has XOR $42$.
+
 Equation `(38.57.3)` lays bare the holographic conservation law behind information inflation: whichever of the `64` sectors attention probes, the `63` unfolded high-resolution channels cancel back to aperture **`42`** in foveal coordinates (and back to summary node **`s`** in ambient coordinates) with zero net bit creation (`NUM` + `MODEL`).
 
 ::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="foveated-63k-plus-1-unfolding-vs-uniform-64k" height="500"}

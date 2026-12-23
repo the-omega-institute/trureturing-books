@@ -57,6 +57,8 @@ T_7(0) \;=\; 45 \;\neq\; 0 \;=\; T_{42}(0) \quad (\text{有序局部标签随焦
 \end{aligned} \tag{38.57.3}
 $$
 
+六位字对应从 $0$ 到 $63$ 的整数。$63$ 模 $4$ 余 $3$，由[区间异或公式](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/Bitwise.lean#L332)，全体六位字的异或为零。删去 $s$ 后，外围字的异或为 $s$。图卡置换全体字并把 $s$ 送到 $42$，因此重标后的外围字异或为 $42$。
+
 式（38.57.3）以最干净的位代数挑明了信息膨胀的全息守恒底牌：无论观察者把焦点投向 `64` 个扇区中的哪一个、展开出多么细腻的 `63` 路外围纹理，这些新显影的局部细节在异或总账上从未脱出母喉口 `42`（及原母节点 $s$）的零净创生平衡（`NUM` + `MODEL`）。
 
 ::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="foveated-63k-plus-1-unfolding-vs-uniform-64k" height="500"}
