@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//MATH-4096-PILLARS · Five pillars of mathematics with the closed 4096 and throat 42">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//MATH-4096-PILLARS · 闭合 4096 与 42 喉口的数学五支柱</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'idempotent-125-flats-and-boolean-8-lattice');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="closed-4096-math-pillars-reconstruction-sandbox">
+<div class="app lab">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1>OMEGA<span>//</span>MATH-4096-PILLARS</h1>
+      <p class="tagline"><span class="zh">一步只算有限个数，能走多远？</span><span class="en">How far can a finite step take us?</span></p>
+    </div>
+    <div class="status">
+      <span>§38.59 / A218</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese"><span>ZH</span></button><button data-lang-set="en" aria-label="English"><span>EN</span></button>
+      </div>
+    </div>
+  </header>
+  <aside class="deck" id="rail" aria-label="实验" data-aria-en="Experiments">
+    <section class="panel sec">
+      <h2><span class="zh">实验</span><span class="en">Experiments</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="idempotent-125-flats-and-boolean-8-lattice" aria-pressed="false">
+          <span class="code">01 / P ⋆ P = P · 125</span><span class="cn zh">选出不动的点</span><span class="cn en">Find the fixed points</span>
+        </button>
+        <button class="preset" data-preset="crt-2730-five-prime-carryfree-gears" aria-pressed="false">
+          <span class="code">02 / 0xAAA = 2730</span><span class="cn zh">让五枚齿轮并行运算</span><span class="cn en">Run five gears in parallel</span>
+        </button>
+        <button class="preset" data-preset="throat42-pell-sqrt2-contraction-stream" aria-pressed="false">
+          <span class="code">03 / √2 @ 42</span><span class="cn zh">逐层夹住 √2</span><span class="cn en">Narrow the bounds on √2</span>
+        </button>
+        <button class="preset" data-preset="octahedral-4096-cochain-and-wormhole-h1" aria-pressed="false">
+          <span class="code">04 / 64 → 4096 → 256</span><span class="cn zh">挖去两个对径面</span><span class="cn en">Remove two opposite faces</span>
+        </button>
+        <button class="preset" data-preset="nilpotent-jet3-limitfree-quartic-calculus" aria-pressed="false">
+          <span class="code">05 / η³ ≡ 0</span><span class="cn zh">一次读出两阶导数</span><span class="cn en">Read two derivatives at once</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="数学五支柱三维实验" data-aria-en="Five mathematical pillars in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+    <div class="strip" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+      <div data-compare="flat" hidden>
+        <button data-flat="42">42</button><button data-flat="104">104</button>
+        <button data-flat="1282">1282</button><button data-flat="1344">1344</button>
+        <button data-flat="320">B₈ · 320</button>
+      </div>
+      <div data-compare="crt" hidden>
+        <button data-pair="42,65">42, 65</button><button data-pair="1365,1999">1365, 1999</button>
+        <button data-pair="777,2026">777, 2026</button>
+      </div>
+      <div data-compare="pell" hidden>
+        <span>k</span>
+        <button data-tick="0">0</button><button data-tick="1">1</button><button data-tick="2">2</button><button data-tick="3">3</button><button data-tick="4">4</button><button data-tick="5">5</button><button data-tick="6">6</button><button data-tick="7">7</button>
+      </div>
+      <div data-compare="oct" hidden>
+        <button data-belt="0"><span class="zh">球面</span><span class="en">Sphere</span></button>
+        <button data-belt="1"><span class="zh">穿孔带</span><span class="en">Belt</span></button>
+        <button id="field">2113</button>
+        <button data-tick="0">[1:2]</button><button data-tick="1">[2:3]</button><button data-tick="2">⊞</button>
+      </div>
+      <div data-compare="jet" hidden>
+        <span>x</span>
+        <button data-tick="0">−4</button><button data-tick="1">−3</button><button data-tick="2">−2</button>
+        <button data-tick="3">−1</button><button data-tick="4">0</button><button data-tick="5">1</button>
+        <button data-tick="6">2</button><button data-tick="7">3</button><button data-tick="8">4</button>
+      </div>
+    </div>
+    <nav class="tour" id="tour" aria-label="导览" data-aria-en="Experiment tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
+    </nav>
+  </main>
+  <aside class="side">
+    <section class="panel sec" id="evidence">
+      <button class="chip" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Method and evidence</span></button>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <div id="boolean" hidden>
+        <label><span><span class="zh">布尔核</span><span class="en">Boolean</span> P</span><select id="boolP"></select></label>
+        <label><span><span class="zh">布尔核</span><span class="en">Boolean</span> Q</span><select id="boolQ"></select></label>
+      </div>
+      <div id="operands" hidden>
+        <label for="operandA">A<input type="number" id="operandA" min="0" max="2729"></label>
+        <label for="operandB">B<input type="number" id="operandB" min="0" max="2729"></label>
+        <input type="range" min="0" max="2729" id="rangeB" aria-label="B">
+      </div>
+      <div id="potential" hidden>
+        <label for="phi"><span><span class="zh">顶点势</span><span class="en">Potential</span> φ</span><output for="phi" id="phiValue" aria-live="off"></output></label>
+        <input type="range" min="0" max="63" id="phi">
+      </div>
+      <p hidden id="controlsHelp"></p>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span> · NUM</h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+  </footer>
+</div>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
+  <section class="sheet">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">五种有限计算</span><span class="en">Five finite calculations</span> · §38.59 / A218</h2>
+      <button class="chip" id="close" autofocus><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。拖动圆环选值，拖动画布旋转。各卡共用有限编码，各自的运算法则不同。</span><span class="en">This visualization is not a proof. Drag the ring to select a value or the canvas to orbit. Each experiment uses its own operations on finite codes.</span></p>
+    <ol>
+      <li><span class="zh">对 𝔽₄³ 中的每条轴，保留它或固定为四个常值之一。一次投影后，像中的每个点都固定不动。布尔核只保留偏置为零的投影。底元的像是原点。</span><span class="en">Keep each axis in 𝔽₄³ or fix it at one of four values. A second projection fixes every image point. The Boolean core uses zero shifts only. Its bottom projects onto the origin.</span>
+        <p>P = 64a + b · P ⋆ P = P<br>P ∧ Q = P ⋆ Q ¬P = (a ⊕ 21, 0)<br>P ∨ Q = ¬(¬P ⋆ ¬Q)<br>P ∧ ¬P = 0 = (0, 0) P ∨ ¬P = 1344</p>
+        κ₆(g, p) = (1 − p, 1 − g) κ₆(42) = 42</li>
+      <li>ℤ/2730ℤ ≅ ℤ₂ × ℤ₃ × ℤ₅ × ℤ₇ × ℤ₁₃<br>0xAAA = 2 × 3 × 5 × 7 × 13 φ(2730) = 576
+        <p><span class="zh">每个齿轮只在自己的模数下加乘。基元在本轴余 1，在其余轴余 0。将余数加权求和，再取一次模即可还原。</span><span class="en">Each gear adds and multiplies in its own modulus. Each weight is one on its own axis and zero on the others. Reduce the weighted sum once to recover the answer.</span></p>
+        Σ rᵢeᵢ (mod 2730) e = (1365, 910, 546, 1170, 1470)<br>1365 = 0x555 546 = 13 × 42 Σ eᵢ = 5461 ≡ 1</li>
+      <li><span class="zh">从 k = 0 的 1/1 起，每步把佩尔差变号。相邻分数分居 √2 两侧，交叉相乘相差 1。以它们为端点的闭区间 Iₖ 逐层嵌套，每步保留一个端点。</span><span class="en">Start at 1/1 for k = 0. Each step negates the Pell difference. Consecutive fractions straddle √2 and their cross products differ by one. They bound a closed interval Iₖ. Each nested interval keeps one endpoint and moves the other inward.</span>
+        <p>(p, q) ↦ (p + 2q, p + q)<br>pₖ² − 2qₖ² = (−1)ᵏ⁺¹<br>Iₖ₊₁ ⊂ Iₖ Δ = 1/(qₖ qₖ₊₁) &lt; 1/qₖ²</p></li>
+      <li>[u:v] ↦ (v² − u², 2uv, v² + u²)<br>[u₁:v₁] ⊞ [u₂:v₂] = [u₁v₂ + u₂v₁ : v₁v₂ − u₁u₂]
+        <p><span class="zh">用有理坐标合成圆上的点，无需 π。球壳上的弧按下列顺序编号，每个大圆都从 (+,+) 象限开始。</span><span class="en">Compose rational circle points without π. On the sphere, number the arcs in the same cyclic order on each circle, starting at (+,+).</span></p>
+        XY 0–3 YZ 4–7 XZ 8–11<br>(+,+) → (−,+) → (−,−) → (+,−)
+        <p>2113 = 0x841 = 2⁰ + 2⁶ + 2¹¹ ↔ {0, 6, 11}<br>0 (+X,+Y) 6 (−Y,−Z) 11 (+X,−Z)</p>
+        <span class="zh">d₀ 对弧的两端取异或，d₁ 对面的三条弧取异或。删去 (−,−,−) 和 (+,+,+) 后，2113 在剩余六面上无旋，沿两个孔口的环量各为 1，故不是梯度。</span><span class="en">d₀ takes the XOR of two endpoints and d₁ the XOR of three boundary arcs. Remove (−,−,−) and (+,+,+). The field 2113 has zero curl on all six remaining faces and circulation one around each hole, so it cannot be a gradient.</span>
+        <p>|H¹| = |ker d₁| / |im d₀|</p></li>
+      <li>ℤ[η]/(η³) P(x) = x⁴ − 3x² + 5x + 7<br>P(x + η) = P(x) + P′(x)η + P<sup>[2]</sup>(x)η²
+        <p><span class="zh">每次乘以 x + η，丢掉三次和更高次项。一次代入同时读出函数值、斜率和哈斯–施密特二阶除幂导数。</span><span class="en">Discard powers of degree three and higher at every multiplication by x + η. One evaluation yields the value, slope and second Hasse–Schmidt divided derivative.</span></p>
+        P′(x) = 4x³ − 6x + 5 P<sup>[2]</sup>(x) = 6x² − 3<br>P″(x) = 2P<sup>[2]</sup>(x) = 12x² − 6</li>
+    </ol>
+    <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span>
+      <span class="zh">42 喉口表示按需展开下一位或下一层。隧道用对数尺度显示区间收缩。</span><span class="en">Throat 42 represents opening a new limb or layer on demand. The tunnel shows contraction on a logarithmic scale.</span>
+    </span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span>
+      <span class="zh">构造性分析参见 Bishop（1967），除幂导数参见 Hasse 与 Schmidt（1937）。这些文献结果未在本书形式化。</span><span class="en">See Bishop (1967) on constructive analysis and Hasse and Schmidt (1937) on divided derivatives. These results are unformalized here.</span>
+    </span></div>
+    <div class="lean open" id="prob-ch38-math-4096-higher-topos-measure-and-pde"><span class="ok">OPEN</span><span>
+      <span class="zh">如何补入斜交子空间，在喉口流上构造测度积分，并控制多尺度射流逼近偏微分方程的误差？</span><span class="en">How can the model include oblique subspaces, integrate over throat streams and bound errors for multiscale jets in partial differential equations?</span>
+    </span></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.html#sec-ch38-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction">§38.59 · 闭合 4096 与 42 喉口重构数学五支柱</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a218">附录 A.3 · 原始命题总账 A218</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.html#sec-ch38-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction">§38.59 · Reconstructing five pillars of mathematics</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a218">Appendix A.3 · Verbatim ledger A218</a></span>
+    </footer>
+  </section>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
