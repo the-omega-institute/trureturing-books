@@ -312,7 +312,7 @@ $$
 3. **多原胞非可分扩张的克罗恩—罗兹群复杂度深度与降秩阶梯 $r = 3 \to 2 \to 1 \to 0$ 的热力学耗散界**：单原胞可分核 $\mathcal{M}_{4096}$ 的克罗恩—罗兹群复杂度已由上述满同态整除 $(R_5 \rtimes A_4)^3 \twoheadrightarrow \mathcal{M}_{4096}$ 界定为 `1`；耦合门取自轴间剪切、轴置换与任意两轴可逆 $\mathbb{F}_4$-仿射门时，多原胞扩张半群的圈积群层数深度也已定出，等于 $h(D^{\Pi})$（`手工推导`，见本框之前的“剪切与轴置换耦合扩张的群复杂度”一段）。降秩写入辐射环的香农熵也已定出（`手工推导`，见本框之前的“降秩写入辐射环的熵”一段）：对给定的输入先验，环自身的熵至少增加 $H(\xi \mid \xi \cdot s)$，复位环上的最小值为 $H(m_p)$，均匀先验下线性部分秩为 $r$ 的仿射元素恰写出 $2(n - r)$ 比特（单原胞为 `2`、`4` 或 `6` 比特，与[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)一致）。仍待解的是：耦合门不能由这些门生成时（例如不是 $\mathbb{F}_4$-仿射映射的门，或作用在三条以上轴上的一般可逆仿射门）这一深度的取值；以及为辐射环导出有效温度与热流方程，使这一香农下界成为该模型内部的热力学耗散下界（[@prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer] 第 2 款）。二者仍是待解的代数热力学问题。
 :::
 
-对于存在占据读出，[线性分类定理](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-existential-octant-linear-descent) 排除了在同一输出块内混合多个输入卦限的二元线性下降。投影塔使用全称占据读出，上述耦合多原胞问题仍开放。
+对于存在占据读出，[线性分类定理](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-existential-octant-linear-descent) 排除了在同一输出块内混合多个输入卦限的二元线性下降。投影塔使用全称占据读出。[其线性分类](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-full-octant-linear-descent) 允许像不包含全满块的输出行发生混合，能够达到全满块的行必须是固定全满块的可逆复制。[立方等变分类](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-cubic-linear-octant-maps) 进一步表明，在单枚 64 体素砖上，卦限 Hamming 半径一、与全部保定向旋转对易的二元线性下降只允许恒零与恒等两种粗粒映射。此有限障碍仍留下非线性耦合多原胞构造与连续极限问题。
 
 ---
 
