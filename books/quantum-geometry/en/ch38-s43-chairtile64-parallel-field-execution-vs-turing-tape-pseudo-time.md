@@ -124,6 +124,22 @@ The `0x0000000000330033 << 42` window shift law and `PEXT`/`PDEP` parent–child
 4. **Phase 4 · Fixed-Point Remainder Single-Tile Stability and the Multi-Word Physical Memory Boundary (`manual derivation` / `NUM` + `MODEL`)**:
    With fixed obstacles and no external input, `(next ^ curr) == 0` detects a fixed point for the entire word. One `u64` holds 64 cells and an `AVX-512` vector holds eight such words. A 32-thread GPU warp covers 2,048 cells when each thread handles one word. Beyond register capacity, memory traffic and scheduling constrain throughput. An active wavefront mask can track tiles with local changes or incoming boundary updates.
 
+   **How much adjacent tiles must exchange (`manual derivation` / `NUM`; the setting with synchronization only every several steps is `MODEL`).** Let two tiles meet along one $4\times4$ face, with all other neighbors dark. Write $w$ and $u$ for the fields of the receiver and the sender, and $h(u)$ for the sender's boundary face moved to the opposite face of the receiver ([§38.49.1](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-1)). The receiver's next state is
+
+   $$
+   \mathcal{F}_{\mathrm{obs}}(w) \;\big|\; \bigl(h(u) \mathbin{\&} \neg\mathrm{obs}\bigr).
+   $$
+
+   Without walls and with $w = 0$ this is just $h(u)$, and the $2^{16}$ boundary faces give $2^{16}$ results, so a single isolated step needs exactly `16` bits per face and direction in the worst case. When both sides know the walls of both tiles and $w$, exactly $2^m$ messages are needed; $m$ is the number of receiver boundary cells that satisfy the following: neither the cell nor its counterpart in the sender is a wall, and the cell is not in $\mathcal{F}_{\mathrm{obs}}(w)$.
+
+   Over consecutive steps an exchange in every round is not necessary. Let the two tiles have no walls and no other input. Write $D(S)$ for a set $S$ in the face together with its neighbors in the face, and $S_j$ for the lit set of the sender's boundary face after $j$ steps of its own evolution. After $r$ steps, what the sender has lit in the receiver's layer at distance $k$ from the contact face ($0 \le k < r$) is exactly $S_{r-1-k}$. The realizable sequences are exactly the chains with $D(S_{j-1}) \subseteq S_j$, where $S_j = D(S_{j-1})$ always holds for $j \ge 4$. With a single message at the start, the number $N_r$ of messages needed for $r$ steps is therefore
+
+   $$
+   N_2 = \sum_{S} 2^{\,16 - \lvert D(S)\rvert} = 536453, \qquad N_3 = 1209830, \qquad N_4 = 1899839,
+   $$
+
+   which takes `20`, `21`, and `21` bits respectively, so two steps already need fewer than `32` bits. Since $S_0, \dots, S_3$ determine all later terms, a receiver that keeps its own state needs only these `21` bits at the start to compute every later step. None of the derivations above is formalized, and none is counted as Lean-verified.
+
 ::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="xor-fixedpoint-halt-and-active-wavefront" height="500"}
 Fixed-point remainder stability and active-wavefront scheduling (`OMEGA//CHAIR-EXEC64` · `xor-fixedpoint-halt-and-active-wavefront`): detects single-tile stability via `(next ^ curr) == 0` under fixed obstacles and inputs, and models multi-tile active-wavefront tracking (`NUM` / `MODEL`).
 :::
@@ -208,7 +224,7 @@ Every bitmask identity, serial-versus-parallel equivalence, and two-scale throat
 Scaling `ChairTile64` parallel execution beyond register-resident horizons (`u64` / `AVX-512` / GPU warp) to million-voxel workloads leaves three concrete engineering questions strictly open (`OPEN`):
 
 1. **Empirical Memory-Wall Throughput Limits on Multi-Word `ChairTile64` Wavefront Scheduling**: Once active tile counts exceed CPU register files and L1/L2 caches, finite DRAM bus bandwidth re-batches inter-tile loads; wall-clock speedups and bandwidth utilization of active-wavefront bitmask scheduling relative to tuned GPU 3D stencil kernels (CUDA / Metal) have not yet been measured here;
-2. **Same-Scale Face-Halo Exchange.** A stencil across adjacent tiles needs a separate exchange of the old state of the corresponding $4 \times 4$ face, or an equivalent representation of its `16` bits. Eq. (38.43.4) only describes the eight-bit parent–child summary. The cost of SIMD or GPU shuffles for a face exchange remains open.
+2. **Joint Information Content and Implementation Cost of the Same-Scale Face Exchange.** A stencil across adjacent tiles needs a separate exchange of the state of the corresponding $4 \times 4$ face. A single isolated step needs exactly `16` bits per face and direction in the worst case, and two wall-free tiles can need fewer over consecutive steps; see [§38.43.2](#sec-ch38-43-2). Eq. (38.43.4) only describes the eight-bit parent–child summary and cannot replace this exchange. When all `26` neighbors of a tile are present and synchronization happens only every several steps, the joint minimum is not yet determined; the cost of SIMD or GPU register shuffles remains to be measured.
 3. **Native Carry-Free `ChairTile64` Synthesis on 3D Processing-in-Memory (3D PIM) and FPGA LUT Fabrics**: Compiling $\mathcal{F}_{\mathrm{obs}}$ and `bit 42` throat traps directly into large-scale FPGA LUT meshes or 3D-stacked PIM silicon to eliminate off-chip memory-bus serialization altogether remains an open hardware frontier.
 :::
 
