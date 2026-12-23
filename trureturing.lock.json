@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1364f9f0033a6698be2dcaa663482366344fac74",
-  "pinned_at": "2026-12-23T01:12:32Z",
+  "commit": "d7b3236682f9d07ad7718ecfa03630719467cd86",
+  "pinned_at": "2026-12-23T02:02:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21646,6 +21646,32 @@
       "statement_id": "sha256:29126900ecfe42c6bfdd4501530c3b556996161fe682437456e03a1a5fcd2723",
       "line": 188,
       "signature": "theorem quadratic_cutoff_power_curvature_of_holder_primitive_remainders {f : ℝ → ℝ} (hclip : ContinuousOn (fun x => max (f x) 0) (Icc (-1 : ℝ) 1)) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r δ αL αR ML MR pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hδ : 0 < δ) (hαL : 0 < αL) (hαR : 0 < αR) (hpL : 1 + αL ≤ pL) (hpR : 1 + αR ≤ pR) (hcL : 0 < cL) (hcR : 0 < cR) (hL : ∀ x ∈ Icc 0 (min δ (1 - r)), ∀ y ∈ Icc 0 (min δ (1 - r)), |f (-1 + x) - f (-1 + y)| ≤ ML * |x - y| ^ αL) (hR : ∀ x ∈ Icc 0 (min δ (1 - r)), ∀ y ∈ Ic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.power_primitive_sharpness": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness",
+      "name": "CostTransport.CutoffEnvelope.power_primitive_sharpness",
+      "kind": "theorem",
+      "statement_id": "sha256:211009a188dd22db51d22a63db443882149084b2ffcc1e6b9b1b10152c196a8a",
+      "line": 380,
+      "signature": "theorem power_primitive_sharpness {α p c : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (hp : 1 + α < p) (hc : 0 < c) : ∃ g : ℝ → ℝ, Continuous g ∧ g 0 = 0 ∧ (∀ t > 0, 0 < g t) ∧ (∃ M : ℝ, ∀ x ∈ Icc (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1, |g x - g y| ≤ M * |x - y| ^ α) ∧ ((fun t : ℝ => (∫ x in (0 : ℝ)..t, g x) - c * t ^ p) =O[𝓝[>] (0 : ℝ)] (fun t : ℝ => t ^ ((p - 1) + (p - 1) / α))) ∧ Tendsto (fun t : ℝ => (∫ x in (0 : ℝ)..t, g x) / t ^ p) (𝓝[>] 0) (𝓝 c) ∧ ∀ a : ℝ, ¬ Tendsto (fun t : ℝ => g t / t ^ (p - 1)) (𝓝[>] 0) (𝓝 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.quadratic_cutoff_power_bigO_nonconvergence": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_power_bigO_nonconvergence",
+      "kind": "theorem",
+      "statement_id": "sha256:211009a188dd22db51d22a63db443882149084b2ffcc1e6b9b1b10152c196a8a",
+      "line": 509,
+      "signature": "theorem quadratic_cutoff_power_bigO_nonconvergence {α p c : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (hp : 1 + α < p) (hc : 0 < c) : ∃ (f : ℝ → ℝ) (hf : Continuous f), (∀ x, 0 ≤ f x) ∧ (∃ M : ℝ, (∀ x ∈ Icc 0 (1 / 2 : ℝ), ∀ y ∈ Icc 0 (1 / 2 : ℝ), |f (-1 + x) - f (-1 + y)| ≤ M * |x - y| ^ α) ∧ (∀ x ∈ Icc 0 (1 / 2 : ℝ), ∀ y ∈ Icc 0 (1 / 2 : ℝ), |f x - f y| ≤ M * |x - y| ^ α)) ∧ let q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
