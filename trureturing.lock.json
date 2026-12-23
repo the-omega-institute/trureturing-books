@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "16392fc23ffec24c4ab96598edff4ab86539450b",
-  "pinned_at": "2026-12-23T00:08:00Z",
+  "commit": "1364f9f0033a6698be2dcaa663482366344fac74",
+  "pinned_at": "2026-12-23T01:12:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21620,6 +21620,32 @@
       "statement_id": "sha256:825d98d83a73b622a4764f6ea8ff2a30bbf15a6efa64e82525c908d3e990a834",
       "line": 623,
       "signature": "theorem dyadic_holder_curvature_pulse_profile {l u α : ℝ} (hl0 : 0 ≤ l) (hl : l ≤ 1 / 4) (hu : 1 / 4 ≤ u) (hα : 0 < α) (hα1 : α < 1) : ∃ g k : ℝ → ℝ, Continuous g ∧ g 0 = 0 ∧ (∀ t > 0, 0 < g t) ∧ (∀ t, g t = 4 * t * k t) ∧ (∀ t, k t ∈ Icc l u) ∧ (∀ t > 0, |(∫ x in 0..t, g x) - t ^ 2 / 2| ≤ ((2 * u) * (4 / 3) * (8 / 7 : ℝ) ^ 2 * (8 / 7 : ℝ) ^ (α⁻¹ - 1)) * t ^ (1 + α⁻¹)) ∧ (∀ x ∈ Icc (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1, |g x - g y| ≤ (1 + 32 * u * (8 : ℝ) ^ α) * |x - y| ^ α) ∧ {z | MapClusterPt z (𝓝[>] (0 : ℝ)) k} = Icc l u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.density_rate_of_holder_power_primitive": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate",
+      "name": "CostTransport.CutoffEnvelope.density_rate_of_holder_power_primitive",
+      "kind": "theorem",
+      "statement_id": "sha256:29126900ecfe42c6bfdd4501530c3b556996161fe682437456e03a1a5fcd2723",
+      "line": 26,
+      "signature": "theorem density_rate_of_holder_power_primitive {P g : ℝ → ℝ} {c α δ M p : ℝ} (hpα : 1 + α ≤ p) (hα : 0 < α) (hδ : 0 < δ) (hD : ∀ t ∈ Ioo 0 δ, HasDerivAt P (g t) t) (hHolder : ∀ x ∈ Ioo 0 δ, ∀ y ∈ Ioo 0 δ, |g x - g y| ≤ M * |x - y| ^ α) (hR : (fun t : ℝ => P t - c * t ^ p) =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t ^ ((p - 1) + (p - 1) / α))) : Tendsto (fun t : ℝ => g t / t ^ (p - 1)) (𝓝[>] 0) (𝓝 (p * c))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate.quadratic_cutoff_power_curvature_of_holder_primitive_remainders": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderPrimitiveRate",
+      "name": "CostTransport.CutoffEnvelope.quadratic_cutoff_power_curvature_of_holder_primitive_remainders",
+      "kind": "theorem",
+      "statement_id": "sha256:29126900ecfe42c6bfdd4501530c3b556996161fe682437456e03a1a5fcd2723",
+      "line": 188,
+      "signature": "theorem quadratic_cutoff_power_curvature_of_holder_primitive_remainders {f : ℝ → ℝ} (hclip : ContinuousOn (fun x => max (f x) 0) (Icc (-1 : ℝ) 1)) {C : FiniteMeasure ℝ} (hC : (C : Measure ℝ) = (volume.restrict (Icc (-1 : ℝ) 1)).withDensity (fun x => ENNReal.ofReal (f x))) {r δ αL αR ML MR pL pR cL cR : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) (hδ : 0 < δ) (hαL : 0 < αL) (hαR : 0 < αR) (hpL : 1 + αL ≤ pL) (hpR : 1 + αR ≤ pR) (hcL : 0 < cL) (hcR : 0 < cR) (hL : ∀ x ∈ Icc 0 (min δ (1 - r)), ∀ y ∈ Icc 0 (min δ (1 - r)), |f (-1 + x) - f (-1 + y)| ≤ ML * |x - y| ^ αL) (hR : ∀ x ∈ Icc 0 (min δ (1 - r)), ∀ y ∈ Ic",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
