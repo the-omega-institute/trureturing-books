@@ -204,7 +204,7 @@ $$
 若 $bc=1$，比较常数项得 $b_0c_0=1$，故 $b_0$ 可逆。反过来提出 $b_0$，写 $b=b_0(1+u)$，其中 $u=b_0^{-1}b_1\eta+b_0^{-1}b_2\eta^2$，则 $u^2=b_0^{-2}b_1^2\eta^2$、$u^3=0$，从而 $(1+u)(1-u+u^2)=1+u^3=1$。展开 $b_0^{-1}(1-u+u^2)$ 即得公式。完整证明由 Lean 内核检查。
 :::
 
-$R=\mathbb{Q}$ 时，[@thm-ch07-jet2-algebra-and-chain] 的第二款已经在三系数有限、常数项非零的条件下给出了这个右逆；新增的是判据的写法。域里“非零”与“可逆”是一回事，一般环里必须写“可逆”：在 $\mathbb{Z}$ 上，$2+\eta$ 的常数项非零，却没有整系数逆元。
+$R=\mathbb{Q}$ 时，[@thm-ch07-jet2-algebra-and-chain] 的第二款已经在三系数有限、常数项非零的条件下给出了这个右逆（那里的有理数载体另含一个“未定义”值，所以要写明有限）。换到一般环，公式一字不改，要改的是判据的写法。域里“非零”与“可逆”是一回事，一般环里必须写“可逆”：在 $\mathbb{Z}$ 上，$2+\eta$ 的常数项非零，却没有整系数逆元。
 
 有理式随之有了精确的读数（手工推导）。设 $A,B\in R[X]$，且 $B(x)$ 在 $R$ 中可逆。记 $A(x+\eta)=(a_0,a_1,a_2)$、$B(x+\eta)=(b_0,b_1,b_2)$，则 $f=A/B$ 的射流是 $A(x+\eta)\,B(x+\eta)^{-1}$，三个分量为
 
@@ -257,13 +257,13 @@ $\mathcal{J}_2(\mathbb{F}_4)$ 共有 $4^3=64$ 个射流，不可逆的 $16$ 个�
 ## 这套代数到哪里为止 {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="适用范围、可计算性与文献归属"}
-**已经得到的。** 对多项式，以及在采样点处分母可逆的有理式，二阶以内的导数是有限次环运算的精确输出，既不取极限，也不除以 $2$。这是微积分中代数的那一部分，不是整个微积分。
+**已经得到的。** 对多项式，以及在采样点处分母可逆的有理式，二阶以内的导数是有限次环运算的精确输出，有理式另加一次标量求逆；全程既不取极限，也不除以 $2$。这是微积分中代数的那一部分，不是整个微积分。
 
-**没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数，那里需要 $\frac1{n!}$，因而不能原样搬到 $\mathbb{Z}$ 或 $\mathbb{F}_4$ 上：$\exp(\eta)$ 的 $\eta^2$ 系数就是 $\frac12$。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本页推出。把任意阶射流与带误差界的可计算函数接成封闭的演算、并控制离散网格到连续解的误差，仍是 `OPEN` 问题，见[附录 D 总览](appendix-d.md)。
+**没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本页推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把形式射流与带误差界的区间流接成封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[附录 D 总览](appendix-d.md#sec-om-appd-open)。
 
-**可计算性。** 上面四条定理对任意含幺交换环成立，不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
+**可计算性。** 上面前三条定理对任意含幺交换环成立，计数定理只另外要求 $R$ 有限；四条都不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
 
-**文献结果。** 不经除法定义的高阶导数，见 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)）。同样的构造对每个 $k$ 给出 $P^{[k]}$，满足 $k!\,P^{[k]}=P^{(k)}$，并在 $R[\eta]/(\eta^{N+1})$ 中一次读到 $N$ 阶。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953），其在综合微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)）。
+**文献结果。** 不经除法定义的高阶导数，见 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)）。同样的构造对每个 $k$ 给出 $P^{[k]}$，满足 $k!\,P^{[k]}=P^{(k)}$，并在 $R[\eta]/(\eta^{N+1})$ 中一次读到 $N$ 阶。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953），其在合成微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)）。
 :::
 
 回到开头的问题。换掉系数环以后，环的结构、代入读出和求逆都留了下来，只有两处措辞必须收紧：“非零”改为“可逆”，“二阶导数的一半”改为“二阶除幂导数”。第七章在 $\mathbb{Q}$ 上看到的，是这两对说法恰好重合的情形。
