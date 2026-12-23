@@ -18645,6 +18645,79 @@
       "lean": []
     },
     {
+      "id": "closed-4096-math-pillars-reconstruction-sandbox",
+      "code": "OMEGA//MATH-4096-PILLARS",
+      "title": "闭合 4096 与 42 喉口的数学五支柱",
+      "title_en": "Five pillars of mathematics with the closed 4096 and throat 42",
+      "summary": "从 125 个投影中选出布尔八元核，用五个余数拼回整数。逐层夹住 √2，比较球面与穿孔带的模 2 上同调 |H¹| 与两孔环量，再从一枚射流读出两阶导数。",
+      "summary_en": "Explore eight Boolean projections among 125 flats and reconstruct integers from five residues. Bound √2, compare mod-2 cohomology |H¹| and rim parities on a sphere and a punctured belt, then read two derivatives from one jet.",
+      "path": "closed-4096-math-pillars-reconstruction-sandbox/",
+      "thumbnail": "closed-4096-math-pillars-reconstruction-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-23",
+      "chapter": 38,
+      "section": "38.59",
+      "chapters": [],
+      "presets": [
+        "idempotent-125-flats-and-boolean-8-lattice",
+        "crt-2730-five-prime-carryfree-gears",
+        "throat42-pell-sqrt2-contraction-stream",
+        "octahedral-4096-cochain-and-wormhole-h1",
+        "nilpotent-jet3-limitfree-quartic-calculus"
+      ],
+      "preset_titles": {
+        "idempotent-125-flats-and-boolean-8-lattice": {
+          "zh": "选出不动的点",
+          "en": "Find the fixed points"
+        },
+        "crt-2730-five-prime-carryfree-gears": {
+          "zh": "让五枚齿轮并行运算",
+          "en": "Run five gears in parallel"
+        },
+        "throat42-pell-sqrt2-contraction-stream": {
+          "zh": "逐层夹住 √2",
+          "en": "Narrow the bounds on √2"
+        },
+        "octahedral-4096-cochain-and-wormhole-h1": {
+          "zh": "挖去两个对径面",
+          "en": "Remove two opposite faces"
+        },
+        "nilpotent-jet3-limitfree-quartic-calculus": {
+          "zh": "一次读出两阶导数",
+          "en": "Read two derivatives at once"
+        }
+      },
+      "tags": [
+        "幂等投影",
+        "中国剩余定理",
+        "佩尔方程",
+        "上同调",
+        "射流"
+      ],
+      "tags_en": [
+        "Idempotents",
+        "Chinese remainder theorem",
+        "Pell equation",
+        "Cohomology",
+        "Jets"
+      ],
+      "theory": [
+        {
+          "label": "§38.59",
+          "label_en": "§38.59",
+          "href": "../zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.html#sec-ch38-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction",
+          "href_en": "../en/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.html#sec-ch38-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction"
+        },
+        {
+          "label": "A218",
+          "label_en": "A218",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a218",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a218"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "omnipresent-light-wave-time-indras-net-sandbox",
       "code": "OMEGA//INDRA-LIGHT-64",
       "title": "光、波、时间与因陀罗网",
