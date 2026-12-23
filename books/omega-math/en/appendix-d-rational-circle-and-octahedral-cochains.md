@@ -145,7 +145,25 @@ The converse is where the content lies. Is a curl-free edge assignment always th
 
 Set $\varphi(+X)=0$ and read the potential at $+Y,-Y,+Z,-Z$ along edges $0,3,8,11$. The four faces $0,1,2,3$ containing $+X$ have zero curl, which is exactly what makes the edges $4,7,5,6$ on the $YZ$ great circle, in that order, agree with these four values. The remaining vertex $-X$ can be reached by four routes. Edge $1$ fixes its value, faces 4 and 5 then force edges $9$ and $10$ to agree, and face 6 forces edge $2$ to agree. All twelve edges are accounted for, and face 7 has not been used. Its curl needs no separate assumption either. Each edge lies between two faces, so the curls of all eight faces always sum to zero, and once the first seven vanish the eighth vanishes by itself.
 
-This count already settles the shell. The values on the five edges $0,3,8,11,1$ can be chosen freely, and faces 0 to 6 each determine one of the other seven edges, so these seven constraints are independent. On the closed shell $2^{12-7}=32$ assignments are curl-free, and all of them are gradients. With faces 0 and 7 removed there are six constraints left, and the number of curl-free assignments rises to $2^{12-6}=64$, exactly double. What if other faces are removed, or more of them? The key is that the eight constraints satisfy only one relation: they sum to zero.
+This count already settles the shell. The values on the five edges $0,3,8,11,1$ can be chosen freely, and faces 0 to 6 each determine one of the other seven edges, so these seven constraints are independent. On the closed shell $2^{12-7}=32$ assignments are curl-free, and all of them are gradients. With faces 0 and 7 removed there are six constraints left, and the number of curl-free assignments rises to $2^{12-6}=64$, exactly double.
+
+The construction does not depend on having only two vertices on each axis. View $\pm X$, $\pm Y$ and $\pm Z$ as three groups. The edges of the octahedron join exactly the vertices in different groups, and the faces take one vertex from each. The conclusion survives when the three groups are arbitrary nonempty sets.
+
+::: {.theorem #thm-om-appd-tripartite-exactness title="On a complete tripartite complex, curl-free means gradient" lean="D5/S3/Combinatorics/Graph/TripartiteH1Repair.ker_d1_eq_im_d0"}
+Let $A,B,C$ be arbitrary nonempty sets of vertices. Edges join two vertices in different groups, and a face consists of one vertex from each group. A mod-2 edge assignment $f$ is given by three functions $f_{AB}:A\times B\to\mathbb{F}_2$, $f_{AC}:A\times C\to\mathbb{F}_2$ and $f_{BC}:B\times C\to\mathbb{F}_2$. Then
+
+$$
+f_{AB}(a,b)+f_{AC}(a,c)+f_{BC}(b,c)=0\quad\text{for all }a\in A,\ b\in B,\ c\in C
+$$
+
+if and only if there is a vertex potential $\varphi$ such that the value of $f$ on every edge is the sum of the potentials at its two ends.
+:::
+
+::: {.proof}
+An edge assignment given by a potential counts each of the three vertices of a face twice, so its sum there is zero. Conversely, fix $a_0,b_0,c_0$ and put $\varphi(a)=f_{AB}(a,b_0)$, $\varphi(b)=f_{AB}(a_0,b)+f_{AB}(a_0,b_0)$ and $\varphi(c)=f_{AC}(a_0,c)+f_{AB}(a_0,b_0)$. An edge $\{b,c\}$ is checked with one face, an edge $\{a,c\}$ with two, and an edge $\{a,b\}$ with four; all other terms occur twice and cancel. The full proof is checked by the Lean kernel.
+:::
+
+With $A=\{\pm X\}$, $B=\{\pm Y\}$ and $C=\{\pm Z\}$ this gives $\ker d_1=\operatorname{im}d_0$ on the closed shell. What happens when some faces are removed? The key is that the eight constraints satisfy only one relation: they sum to zero.
 
 ::: {.remark #rem-om-appd-octahedral-cohomology title="Mod-2 cohomology of the octahedral shell and of its punctured complexes (manual derivation)"}
 We keep the setting of [@def-om-appd-octahedral-cochains]. For a set $D$ of faces, let $d_1^{D}:C^1\to\mathbb{F}_2^{8-\lvert D\rvert}$ be $d_1$ evaluated only on the faces outside $D$, and let $H^1_D=\ker d_1^{D}/\operatorname{im}d_0$. The map $d_1^{\mathrm{wh}}$ is the case $D=\{0,7\}$.
@@ -165,7 +183,7 @@ Here is why.
 
 **Part 2.** Suppose the curls over a set $S$ of faces always sum to zero. Substituting the assignment equal to 1 only on edge $j$ shows that an even number of faces in $S$ contain $j$. Edge $j$ lies between exactly two faces, so either both belong to $S$ or neither does. Flipping one sign at a time leads from any face to any other across shared edges, so $S$ is empty or contains every face. Conversely, the eight curls do sum to zero, because every edge is counted twice.
 
-**Part 3.** By Part 2 the eight constraints have rank 7, so $\lvert\ker d_1\rvert=2^{12-7}=32$. By Part 1 the kernel contains $\operatorname{im}d_0$, which also has 32 elements, so the two are equal. The image $\operatorname{im}d_1$ has $2^7$ elements, all with sum zero. There are exactly $2^7$ face assignments with sum zero, so these two sets are equal as well.
+**Part 3.** The equality $\ker d_1=\operatorname{im}d_0$ is a special case of [@thm-om-appd-tripartite-exactness]. Here we obtain it once more by counting, which also yields $\operatorname{im}d_1$. By Part 2 the eight constraints have rank 7, so $\lvert\ker d_1\rvert=2^{12-7}=32$. By Part 1 the kernel contains $\operatorname{im}d_0$, which also has 32 elements, so the two are equal. The image $\operatorname{im}d_1$ has $2^7$ elements, all with sum zero. There are exactly $2^7$ face assignments with sum zero, so these two sets are equal as well.
 
 **Part 4.** The remaining $8-k$ constraints are linearly independent by Part 2, so $d_1^{D}$ is surjective and its kernel has $2^{12-(8-k)}=2^{4+k}$ elements. An assignment $e$ lies in this kernel if and only if $d_1e$ vanishes outside $D$. By Part 3 these $d_1e$ run through exactly the assignments supported on $D$ with sum zero, and $d_1e=0$ if and only if $e$ is a gradient. This is the stated isomorphism.
 
@@ -199,9 +217,27 @@ Where does an attempt to build a potential break down? With $\varphi(+X)=0$ we g
 
 The three edges of $2113$ were not picked at random. Cross edge $0$ from face 0 into face 1, cross edge $11$ into face 3, and cross edge $6$ into face 7. Each crossing flips one sign. The cochain records a shortest corridor joining the two openings. Every face along the way is entered once and left once, so its curl cancels, and a 1 survives only at each end.
 
+Could the corridor be shorter? For any pair of antipodal faces the answer is no, and a corridor of three edges can always be written down.
+
+::: {.theorem #thm-om-appd-antipodal-three-edges title="A three-edge representative and lower bound between antipodal faces" lean="D5/S3/Combinatorics/Graph/TripartiteH1Repair.sharp_three_edge_witness"}
+Write a face of the octahedron as its vertex set $x=\{s_1X,s_2Y,s_3Z\}$ with $s_i\in\{+,-\}$, and its antipodal face as $-x$. Let $f$ be an edge assignment whose curl is nonzero exactly on the two faces $x$ and $-x$. Let $w_x$ be the edge assignment equal to 1 on exactly these three edges:
+
+$$
+\{-s_1X,\,-s_2Y\},\qquad\{-s_1X,\,s_3Z\},\qquad\{s_2Y,\,s_3Z\}.
+$$
+
+Then the curl of $w_x$ is also nonzero exactly on $x$ and $-x$, there is a vertex potential $\varphi$ with $f\oplus d_0\varphi=w_x$, and for every vertex potential $\psi$ the assignment $f\oplus d_0\psi$ equals 1 on at least three edges.
+:::
+
+::: {.proof}
+Adding a gradient does not change the curl. Pick a vertex of $x$ and add the curls of the four faces containing it. The face $x$ is among them and $-x$ is not, so the sum is 1. Edges containing that vertex occur twice and cancel, leaving the sum over the four edges of the opposite great circle. Each of the three great circles therefore has at least one edge with value 1. The curl of $w_x$ is checked directly. The assignment $f\oplus w_x$ is curl-free everywhere, so it is a gradient by [@thm-om-appd-tripartite-exactness]. The full proof is checked by the Lean kernel.
+:::
+
+For $x$ equal to face 7, that is $(-,-,-)$, the three edges are $\{+X,+Y\}$, $\{+X,-Z\}$ and $\{-Y,-Z\}$, which are edges $0,11,6$, and $w_x$ is exactly $2113$. For $x$ equal to face 0 the three edges are $2,9,4$, which gives another representative of the same class, $4+16+512=532$.
+
 This also gives a test for whether a curl-free assignment $e$ on the annulus is a gradient (manual derivation): add $e_0,e_1,e_2,e_3$ around the $XY$ great circle. The four faces of the upper hemisphere are $0,2,4,6$. When their curls are added, every edge off the $XY$ great circle appears twice and cancels, leaving exactly this sum. Faces 2, 4 and 6 have zero curl, so the sum equals the circulation around face 0. If it is 0, then $e$ is curl-free on face 0 and therefore on face 7 as well, and $e$ is a gradient. If it is 1, then $e$ belongs to the class of $2113$. The class is thus the circulation once around the annulus. Checking the curls of the remaining faces one at a time cannot detect it; only the sum around the whole loop does.
 
-The same calculation shows two more things. First, the other two great circles give the same sum, so every representative of this class takes at least one edge on each of the three circles, and three edges is the minimum. Exactly six representatives attain it, one for each order in which the three signs can be flipped (`NUM`). Second, by Part 4 of [@rem-om-appd-octahedral-cohomology], the extra class does not depend on the holes being antipodal. With one face removed the kernel still has 32 elements, and with any two removed it has 64. The first opening creates no new class; from the second on, each further opening adds one bit.
+Two more points deserve mention. First, an assignment on the annulus that is curl-free but not a gradient has nonzero curl exactly on faces 0 and 7, so by [@thm-om-appd-antipodal-three-edges] every representative of this class uses at least three edges. Exactly six representatives use three, one for each order in which the three signs can be flipped (`NUM`); $2113$ and $532$ are two of them. Second, by Part 4 of [@rem-om-appd-octahedral-cohomology], the extra class does not depend on the holes being antipodal. With one face removed the kernel still has 32 elements, and with any two removed it has 64. The first opening creates no new class; from the second on, each further opening adds one bit.
 
 A different numbering changes none of this. The octahedron experiment card in [§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) of *Geometric Intuition of Quantum Computing* writes the third great circle as $ZX$ and keeps the same order of signs. The edge $\{+X,-Z\}$ then has number $9$ instead of $11$, and the same cochain is written $1+64+512=577=\mathtt{0x241}$.
 
@@ -219,7 +255,7 @@ $$
 
 Take $V$ to be the six vertices and $A=\mathbb{F}_2$, and part of Chapter 9 restricts directly to the octahedron. Modulo 2 the minus signs disappear, and $\delta_1\delta_0f=0$ ([`d1_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0)), evaluated on the eight faces, is the identity $d_1d_0=0$ used here. The vanishing of a gradient summed along a closed vertex chain ([`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)) applies as well. It gives another reason why $2113$ is not a gradient: along $+X\to+Y\to-X\to-Y\to+X$ it sums to 1.
 
-Exactness does not restrict in this way. The cone formula reads $e(b,x)$ and $(\delta_1e)(b,x,y)$, so the base vertex must share an edge with every other vertex and span a face with every edge that does not contain it. Each vertex of the octahedron has an antipode it is not joined to, and for $b=+X$ there is no value $e(+X,-X)$. When we built the potential above, the first five vertices used the cone formula itself. At $-X$ we had to go around, relying on the face constraints to make the routes agree. So $H^1=0$ on the shell is a fact about the octahedron, not a consequence of the theorem in Chapter 9.
+Exactness does not restrict in this way. The cone formula reads $e(b,x)$ and $(\delta_1e)(b,x,y)$, so the base vertex must share an edge with every other vertex and span a face with every edge that does not contain it. Each vertex of the octahedron has an antipode it is not joined to, and for $b=+X$ there is no value $e(+X,-X)$. When we built the potential above, the first five vertices used the cone formula itself. At $-X$ we had to go around, relying on the face constraints to make the routes agree. So $H^1=0$ on the shell is not a consequence of the theorem in Chapter 9. It comes from the tripartite structure and is given by [@thm-om-appd-tripartite-exactness]: the base vertex cannot reach the other vertices of its own group, but any two vertices in different groups span a face with every vertex of the third.
 
 The three cases compare as follows:
 
@@ -238,7 +274,7 @@ One dimension higher, a frozen result describes the same kind of phenomenon. Its
 ::: {.remark #rem-om-appd-cross-polytope-sharpness title="One dimension higher: antipodal defects on the four-dimensional cross-polytope"}
 Although its module name says "octahedral", [`antipodal_repair_sharpness`](lean:D5/S3/Combinatorics/Graph/OctahedralCochainSharpness.antipodal_repair_sharpness) concerns the complex on four antipodal pairs of vertices, the boundary of the four-dimensional cross-polytope, with 32 triangles and 16 tetrahedra. It exhibits a mod-2 two-cochain equal to 1 on exactly four triangles, whose coboundary is nonzero only on two antipodal tetrahedra, and proves that adding the curl of any edge assignment leaves at least four nonzero triangles.
 
-One dimension lower is the octahedron on three antipodal pairs. There $2113$ equals 1 on exactly three edges, its curl is nonzero only on two antipodal faces, and adding any gradient leaves at least three nonzero edges. The last statement follows from the great-circle sums on this page (manual derivation). It is not a special case of the frozen theorem.
+One dimension lower is the octahedron on three antipodal pairs. There $2113$ equals 1 on exactly three edges, its curl is nonzero only on two antipodal faces, and adding any gradient leaves at least three nonzero edges. The last statement is given by [@thm-om-appd-antipodal-three-edges]. That theorem and the four-dimensional result above are separate and concern two different complexes. On the octahedron there is also an estimate not limited to antipodal faces. If the curl of an edge assignment $f$ is nonzero on $t$ faces, some gradient can be added so that at most $\frac32t$ edges remain nonzero, and $\frac32$ is the smallest constant that works for all $f$ ([`universal_repair`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.universal_repair)).
 :::
 
 ::: {.remark #rem-om-appd-circle-cochain-sources title="Two uses of 4096, literature sources and evidence layers"}
@@ -246,7 +282,7 @@ One dimension lower is the octahedron on three antipodal pairs. There $2113$ equ
 
 **Literature sources (literature results).** Orthogonal transformations given rationally by skew-symmetric matrices go back to A. Cayley ("Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)); in two dimensions they give the circle coordinates used here, missing only the point $(-1,0)$. Rational trigonometry, which replaces lengths and angles by quadratic quantities, is due to N. J. Wildberger (*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005). For homology defined through boundary relations, and Betti numbers defined from it in each dimension, see H. Poincaré ("Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895). For the duality of chains and cochains see J. W. Alexander ("On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)). A systematic treatment of exterior calculus by cochains on meshes is given by A. N. Hirani (*Discrete Exterior Calculus*, Ph.D. thesis, California Institute of Technology, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)).
 
-**Limits of this page.** Sentences with a `lean` link say what the cited declarations say. The arguments for [@rem-om-appd-rational-circle-group] and [@rem-om-appd-octahedral-cohomology] are written out in full on this page. Those for the minimal number of edges, the comparison of the three complexes and the nonexistence of a homotopy are given in the text as well. All of these are manual derivations. The list of six representatives with the fewest edges comes from enumeration and is `NUM`. All counts use coefficients in $\mathbb{F}_2$. With integer coefficients the annulus, being homotopy equivalent to a circle, has first cohomology $\mathbb{Z}$, and reduction modulo 2 gives the $\mathbb{F}_2$ found here (manual derivation).
+**Limits of this page.** Sentences with a `lean` link say what the cited declarations say. The arguments for [@rem-om-appd-rational-circle-group] and [@rem-om-appd-octahedral-cohomology] are written out in full on this page. Those for the comparison of the three complexes and the nonexistence of a homotopy are given in the text as well. All of these are manual derivations. The list of six representatives with the fewest edges comes from enumeration and is `NUM`. All counts use coefficients in $\mathbb{F}_2$. With integer coefficients the annulus, being homotopy equivalent to a circle, has first cohomology $\mathbb{Z}$, and reduction modulo 2 gives the $\mathbb{F}_2$ found here (manual derivation).
 :::
 
 Taken together, the circle group loses nothing, since the Cayley map is one-to-one and onto. On the octahedron we can say exactly what is lost: anyone who only checks the curls of the six remaining faces one at a time misses the single bit that runs around the hole. The [next page](appendix-d-divided-power-jets.md) turns to local information and reads, in a nilpotent jet ring, everything a polynomial has to say to second order near a point.
