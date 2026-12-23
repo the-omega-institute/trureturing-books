@@ -135,7 +135,7 @@ $$
 R_{48}^{(0)} = \mathtt{0xFFFFFFFFFFFF} = 2^{48} - 1 \;\implies\; G_{12,\mathrm{hot}}^{(4)} = G_{12,\mathrm{hot}}^{(8)} = \dots = G_{12,\mathrm{hot}}^{(16)} \;=\; \neg W_{12} \;=\; \mathtt{0xFFF} \oplus \mathtt{0xE76} \;=\; \mathbf{\mathtt{0x189}} \qquad (\mathbf{0 / 12}\text{ matching bits}). \tag{38.55.8}
 $$
 
-Without an unsaturated low-entropy radiation sink to absorb displaced prior bits, sustained endogenous learning is physically blockaded (`MODEL`)!
+Without an unsaturated low-entropy radiation sink to absorb displaced prior bits, sustained endogenous learning is physically blockaded (`MODEL`)! The amount of cold radiation needed has a lower bound independent of the learning rule (`manual derivation`): write a state of the world as (gate table, everything else), let $\mathcal{G}$ and $\mathcal{M}$ be the finite sets of states of the two parts, and let $\mathcal{C} \subseteq \mathcal{M}$ be the allowed starting environments; if a reversible evolution, at one tick common to all starts, turns the gate table of every start in $\mathcal{G}\times\mathcal{C}$ into the same given table, then $\lvert\mathcal{G}\rvert\,\lvert\mathcal{C}\rvert \le \lvert\mathcal{M}\rvert$, because the final states are distinct while their tables agree, so only the rest of the world can tell them apart; in the `69-bit` world above $\lvert\mathcal{G}\rvert = 2^{12}$ and $\lvert\mathcal{M}\rvert = 2^{57}$, so at most $2^{45}$ starting environments allow every prior to be taught.
 
 The five-column comparison table below contrasts external floating-point models, semi-endogenous discrete avatars, and completely endogenous throat-`42` logic cortices across parameter rest mass, reversibility, proper-time dilation, and thermodynamic learning:
 

@@ -135,7 +135,7 @@ $$
 R_{48}^{(0)} = \mathtt{0xFFFFFFFFFFFF} = 2^{48} - 1 \;\implies\; G_{12,\mathrm{hot}}^{(4)} = G_{12,\mathrm{hot}}^{(8)} = \dots = G_{12,\mathrm{hot}}^{(16)} \;=\; \neg W_{12} \;=\; \mathtt{0xFFF} \oplus \mathtt{0xE76} \;=\; \mathbf{\mathtt{0x189}} \qquad (\mathbf{0 / 12}\text{ 匹配位}). \tag{38.55.8}
 $$
 
-没有未饱和的低熵辐射汇承接被置换出的错误先验比特，任何完全内生智能体都无法维持稳态学习（`MODEL`）！
+没有未饱和的低熵辐射汇承接被置换出的错误先验比特，任何完全内生智能体都无法维持稳态学习（`MODEL`）！冷辐射的用量有一个与学习规则无关的下限（`手工推导`）：把世界的状态写成（门表，其余部分），$\mathcal{G}$、$\mathcal{M}$ 为两者各自的有限状态集，$\mathcal{C} \subseteq \mathcal{M}$ 为允许的起始环境，若某个可逆演化在所有起始态共用的同一拍，把 $\mathcal{G}\times\mathcal{C}$ 中每个起始态的门表都变成同一张给定的表，则 $\lvert\mathcal{G}\rvert\,\lvert\mathcal{C}\rvert \le \lvert\mathcal{M}\rvert$，因为这些末态互异而门表相同，只能靠其余部分区分；在上述 `69-bit` 世界中 $\lvert\mathcal{G}\rvert = 2^{12}$、$\lvert\mathcal{M}\rvert = 2^{57}$，故能使任意先验都学成的起始环境至多 $2^{45}$ 种。
 
 下表从参数质量、微观可逆性、思考钟慢与热力学边界四个维度，系统对照外挂浮点模型、半内生离散阿凡达与完全内生 `42` 喉口逻辑皮层：
 
