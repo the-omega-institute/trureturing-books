@@ -1,6 +1,6 @@
 # E.8.1.20 Sharp Real Jung Bounds and Schatten Separations {#sec-appe-lp-jung-schatten}
 
-How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at every exponent from two to three and for every list size; it is strictly larger at every exponent above three for every list of at least four sites, so for such lists the two agree exactly when the exponent is at most three; and it is strictly larger at every exponent above four for three sites. At exponent four it obeys an explicit upper bound for every list size, it equals the real value for three sites, and its fourth power is exactly $9/56$ for four sites. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at every exponent from two to three and for every list size; it is strictly larger at every exponent above three for every list of at least four sites, so for such lists the two agree exactly when the exponent is at most three; and it is strictly larger at every exponent above four for three sites. At every exponent from two on, the matrix value obeys an upper bound that tends, as the list grows, to the limit of the real values, so the two spaces have the same constant when the list size is unrestricted. At exponent four it obeys an explicit upper bound for every list size, it equals the real value for three sites, and its fourth power is exactly $9/56$ for four sites. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 For a nonempty list $X=(X_1,\ldots,X_k)$ in a normed space $E$, write $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$ and $R_p(X;z)=\max_i\|X_i-z\|^p$. A coefficient $c$ is admissible if every such list has an ambient center $z\in E$ with $R_p(X;z)\le c\Delta_p(X)$. Write $J_k(E)$ for the supremum of the minimum radius divided by the diameter over positive-diameter lists. Repeated sites allow shorter nonempty lists to be padded, and a zero-diameter list is centered at its common site. All finite-dimensional minima exist because the maximum site cost is continuous and tends to infinity with the norm of the center. This makes $J_k(E)^p$ the least admissible coefficient whenever positive-diameter lists exist.
 
@@ -418,6 +418,44 @@ $$
 
 whatever the number of sites. For at most $d+1$ sites this follows directly from the bound, because $(k-1)/(2(k-2+2^{p-1}))$ is increasing in $k$. For more sites, the sets $\{Z\in V:\|X_i-Z\|_p^p\le\frac{d}{2(d-1+2^{p-1})}\Delta_p(X)\}$ are convex. Any $d+1$ of them have a common point: apply the previous conclusion to the corresponding $d+1$ sites; the resulting center lies in their affine hull, hence in $V$, and the diameter of these sites is at most that of the whole list. By Helly's theorem in $V$ all of them have a common point. For $d=2$ the coefficient on the right is $1/(1+2^{p-1})$, the constant for three sites.
 
+**An upper bound at every exponent, and the constant for unrestricted list size (`manual derivation`).** For every real $p\ge2$ and every $k\ge2$,
+
+$$
+J_k(S_p)^p\le\frac{k-1}{2(k+p-2)}<\frac12,\qquad\text{hence}\qquad\sup_kJ_k(S_p)=\sup_kJ_k(L_p)=2^{-1/p}.
+$$
+
+This derivation is not formalized and is not counted as Lean-verified.
+
+At $p=2$ the bound is $(k-1)/(2k)$, which is contained in the equality above. Let $p>2$. For real $t$ and $s\ge0$ put $h_s(t)=\varepsilon_t(|t|-s)_+$. Let $A,B$ be Hermitian matrices of the same size. In the inequality $\operatorname{Tr}(|X|-s)_+^2\ge2\operatorname{Tr}(XZ)-\operatorname{Tr}Z^2-2s\|Z\|_1$ of the first step above, take $X=A-B$ and $Z=h_s(A)-h_s(B)$. Then $\|Z\|_1\le\operatorname{Tr}|h_s(A)|+\operatorname{Tr}|h_s(B)|$, and for real $a$ one has $2a\,h_s(a)-h_s(a)^2-2s|h_s(a)|=(|a|-s)_+^2$, so
+
+$$
+\operatorname{Tr}(|A-B|-s)_+^2\ge\operatorname{Tr}(|A|-s)_+^2+\operatorname{Tr}(|B|-s)_+^2-2\operatorname{Tr}\bigl(A\,h_s(B)\bigr)-2\operatorname{Tr}\bigl(B\,h_s(A)\bigr)+2\operatorname{Tr}\bigl(h_s(A)h_s(B)\bigr).
+$$
+
+Multiply by $\frac12p(p-1)(p-2)s^{p-3}$ and integrate in $s$. Since $p(p-1)(p-2)\int_0^\infty h_s(t)\,s^{p-3}\,ds=p\,t|t|^{p-2}$, this gives
+
+$$
+\operatorname{Tr}|A-B|^p\ge\operatorname{Tr}|A|^p+\operatorname{Tr}|B|^p-p\operatorname{Tr}\bigl(A|A|^{p-2}B\bigr)-p\operatorname{Tr}\bigl(B|B|^{p-2}A\bigr)+\mathcal I(A,B),
+$$
+
+where $\mathcal I(A,B)=p(p-1)(p-2)\int_0^\infty s^{p-3}\operatorname{Tr}\bigl(h_s(A)h_s(B)\bigr)\,ds$, and $\mathcal I(A,A)=2\operatorname{Tr}|A|^p$.
+
+Keep the sites, the minimizing center, the weights and the balance condition as above; they are available for every real $p>1$. Apply this inequality to $A_i,A_j$ and sum over the ordered pairs $i\ne j$ with weights $\mu_i\mu_j$. As above, the first two terms sum to $2(1-P)F$ and the mixed terms to $2pPF$, while
+
+$$
+\sum_{i\ne j}\mu_i\mu_j\,\mathcal I(A_i,A_j)=p(p-1)(p-2)\int_0^\infty s^{p-3}\Bigl[\operatorname{Tr}\Bigl(\sum_i\mu_ih_s(A_i)\Bigr)^2-\sum_i\mu_i^2\operatorname{Tr}h_s(A_i)^2\Bigr]ds\ge-2PF .
+$$
+
+Hence $2W\ge\bigl(2+(2p-4)P\bigr)F$. Together with $W\le(1-P)\Delta_p(X)/2$ and $P\ge1/k$ this gives
+
+$$
+F\le\frac{1-P}{2+(2p-4)P}\,\Delta_p(X)\le\frac{k-1}{2(k+p-2)}\,\Delta_p(X).
+$$
+
+Complex matrices and $S_p$ are handled by the reductions above.
+
+The right-hand side is below $\frac12$ for every $k$. On the other hand $J_k(S_p)\ge J_k(L_p)$, and the formula $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ of E.8.1.20.3 tends to $\frac12$ as $k$ grows. So both suprema equal $2^{-1/p}$, and neither is attained at a finite $k$: the separation found below for $p>3$ occurs only at finite list sizes, and the two constants tend to the same limit as the list grows. For $2<p\le3$ this bound is weaker than the exact value above, and at $p=4$ it is weaker than the bound $k(k-1)/(2(k+2)^2)$ below.
+
 **The same witness at a general exponent (`manual derivation`).** For a general $p\ge1$ keep $\|A\|_p^p=\operatorname{Tr}((A^*A)^{p/2})$. The power sums in the table determine the spectra of both kinds of matrices. Direct computation gives $\operatorname{Tr}Y_i=0$ and $\operatorname{Tr}Y_i^2=24$, and with the entries $288$ and $3456$ of the table this yields $\sum_\lambda\lambda^2(\lambda^2-12)^2=0$, where $\lambda$ runs over the eigenvalues of $Y_i$. So the eigenvalues of $Y_i$ are $\pm2\sqrt3$ and a double zero. For $i\ne j$, the first and third powers of $Y_i-Y_j$ have trace zero, $\operatorname{Tr}(Y_i-Y_j)^2=64$, and with the entry $1792$ the characteristic polynomial is $x^4-32x^2+64$, with roots $\pm(2\sqrt3+2)$ and $\pm(2\sqrt3-2)$. Hence for every $p\ge1$,
 
 $$
@@ -669,5 +707,5 @@ $$
 Every step is an equality for the four matrices $u_i$ of the witness above with $k=4$: there $\mu_i=\frac14$, $F=2$, $(u_i+u_j)^2=\frac23I$ for $i\ne j$, $\bar A=0$, $\Theta=\frac14I$ and $W=\frac73F$.
 
 ::: {.problem #prob-appe-lp-jung-schatten title="Exact Schatten radii and separation at general exponents"}
-The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give six results. For every $k\ge2$ and every real $p$ with $2\le p\le3$, $J_k(S_p)=J_k(L_p)$. For every $k\ge4$, $J_k(S_p)>J_k(L_p)$ at every real $p>3$, so for $k\ge4$ the two constants are equal exactly when $p\le3$. For three sites, $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ at every real $p>4$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$. For three sites, $J_3(S_4)=J_3(L_4)$. For four sites, $J_4(S_4)^4=9/56$. So at exponent four the matrix constant exceeds the real one exactly when $k\ge4$. Determine the exact value of $J_4(S_6)$, of $J_k(S_4)$ for $k\ge5$, and of $J_3(S_p)$ for $p>4$. Is $J_3(S_p)=J_3(L_p)$ for $3<p<4$?
+The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give seven results. For every $k\ge2$ and every real $p$ with $2\le p\le3$, $J_k(S_p)=J_k(L_p)$. For every real $p\ge2$ and every $k\ge2$, $J_k(S_p)^p\le(k-1)/(2(k+p-2))$, so $\sup_kJ_k(S_p)=\sup_kJ_k(L_p)=2^{-1/p}$. For every $k\ge4$, $J_k(S_p)>J_k(L_p)$ at every real $p>3$, so for $k\ge4$ the two constants are equal exactly when $p\le3$. For three sites, $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ at every real $p>4$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$. For three sites, $J_3(S_4)=J_3(L_4)$. For four sites, $J_4(S_4)^4=9/56$. So at exponent four the matrix constant exceeds the real one exactly when $k\ge4$. Determine the exact value of $J_4(S_6)$, of $J_k(S_4)$ for $k\ge5$, and of $J_3(S_p)$ for $p>4$. Is $J_3(S_p)=J_3(L_p)$ for $3<p<4$?
 :::
