@@ -145,6 +145,8 @@ The cost of erasing a bit: shown inline on the non-injective single-bit reset cr
    \end{aligned} \tag{38.53.9}
    $$
 
+   A mask of weight $w$ corresponds to its set of $w$ flipped bit positions. The [fixed-size subset count](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Finset/Powerset.lean#L211) gives $\binom{6}{w}$. The frame count uses the stated budget of one unit for a step and one extra unit per flipped bit.
+
    At benchmark budget $B = 14$, coasting at $\Delta = 0$ ($\operatorname{wt}_{\mathrm{H}} = 0$) refreshes **`14` external proper-time frames** per window; flipping `1` internal bit ($\Delta = 1$) halves external refresh to **`7` frames**; flipping all `6` private bits simultaneously ($\Delta = 63, \operatorname{wt}_{\mathrm{H}} = 6$) drops external proper-time refresh to **`2` frames** (a `7`-fold slowdown)! **Which gate direction the observer chooses is gauge-private at tick $t$, whereas how intensely the observer flips internal switches is gravitationally public as local proper-time dilation and an effective gravitational redshift well** (`MODEL`)!
 
 3. **Third Physical Bill -- Next-Tick Causal Accountability and Self-Referential Liveness Floor (Rewriting Bits Rewires Your Own Steering Wheel, `MODEL`)**:
