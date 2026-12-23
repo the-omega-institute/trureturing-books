@@ -514,6 +514,12 @@ $$
 
 对 $0<\alpha\le1$、$c>0$ 和 $p>1+\alpha$，若原函数余量放宽到 $O(t^q)$，密度结论可以失效。在 $[0,T]$ 上取中心 $a_n=T2^{-n}$，其中 $0<T\le1$、$n\ge1$， 和半宽 $w_n=a_n^\beta/8$，在基线 $pc t^{p-1}$ 上叠加高度为 $a_n^{p-1}$ 的非负三角脉冲。由于 $t^{p-1}=(t^\alpha)^\beta$，内层 $t^\alpha$ 满足 $\alpha$-Hölder 界，且 $\beta>1$ 时外层幂函数在有界非负区间上满足 Lipschitz 界，基线也满足所需的 Hölder 界。由 $a_n^{p-1}/w_n^\alpha=8^\alpha$，每个脉冲满足统一的两点 Hölder 界。取上确界仍保持这一界，而支持互不相交使上确界与逐点求和一致。对原函数积分有贡献的脉冲满足 $a_n\le8t/7$，每个脉冲的总质量是 $a_n^q/8$，故几何尾和把余量控制在 $O(t^q)$。由于 $q>p$，原函数首项系数仍为 $c$。归一化密度在中心处为 $pc+1$，在空隙点 $3a_n/4$ 处为 $pc$。这一构造给出了密度结论适用边界的书面论证。
 
+[临界大 $O$ 密度构造的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.power_primitive_sharpness)
+
+这一构造也给出固定预算曲率的反例。取 $f(x)=g(\min(|x+1|,|x|))$ 及 $r=0$。令 $s=2t$，实际截点是 $-1+t$ 与 $t$，两点的密度相同。对每个充分小的 $t>0$，有 $H''(1-2t)-B/2=g(t)/2$。归一化曲率 $(H''(1-s)-B/2)/s^{p-1}$ 沿中心序列趋于 $2^{-p}(pc+1)$，沿空隙序列趋于 $2^{-p}pc$。两端原函数仍具有相同的首项系数与临界大 $O$ 余量。包络在锚点为 $C^2$，$H''(1)=B/2$，并在相应的邻近斜率 $1-s$ 处具有一阶和二阶常规导数。当 $p>2$ 时，这一构造也适用于 $\alpha=1$。
+
+[临界大 $O$ 尺度下固定预算曲率不收敛的 Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.quadratic_cutoff_power_bigO_nonconvergence)
+
 ## 近最优对的一阶矩差能偏离多远
 
 沿用上文的非空紧载体、连续读出、有限容量、共同预算和合格截点。令 $J$ 为固定斜率 $b$ 下所有最优对的一阶矩差区间。对矩差为 $x$、校正收益为 $Q$ 的可行对，记 $\delta=H(b)-Q$。令 $l,u$ 为最大点集合 $T$ 的最小点和最大点，定义

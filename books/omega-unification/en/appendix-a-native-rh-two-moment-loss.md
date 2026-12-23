@@ -514,6 +514,12 @@ For example, take $r=0$ and $f(x)=\min(|x+1|,|x|^2)$. The left incoming profile 
 
 For $0<\alpha\le1$, $c>0$ and $p>1+\alpha$, the corresponding density implication fails with an $O(t^q)$ remainder. On $[0,T]$ with $0<T\le1$, take centers $a_n=T2^{-n}$ for $n\ge1$, half-widths $w_n=a_n^\beta/8$, and add nonnegative tents of height $a_n^{p-1}$ to $pc t^{p-1}$. The baseline is Hölder since $t^{p-1}=(t^\alpha)^\beta$, $t^\alpha$ is $\alpha$-Hölder and the outer power with $\beta>1$ is Lipschitz on a bounded nonnegative interval. Each tent satisfies a uniform pairwise Hölder estimate since $a_n^{p-1}/w_n^\alpha=8^\alpha$. Their supremum preserves the bound and disjointness makes the supremum agree pointwise with their sum. A contributing tent has $a_n\le8t/7$ and total mass $a_n^q/8$, so the geometric tail bounds the primitive error by $O(t^q)$. Since $q>p$, the leading primitive coefficient remains $c$. The normalized density is $pc+1$ at the centers and $pc$ at the gap points $3a_n/4$. This construction is a written argument for the density boundary.
 
+[Critical big-O density construction in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.power_primitive_sharpness)
+
+The construction also gives a fixed-budget curvature counterexample. Put $f(x)=g(\min(|x+1|,|x|))$ and use $r=0$. At $s=2t$, the actual cutoffs are $-1+t$ and $t$. Their densities agree, and $H''(1-2t)-B/2=g(t)/2$ for all sufficiently small $t>0$. The normalized curvature $(H''(1-s)-B/2)/s^{p-1}$ tends to $2^{-p}(pc+1)$ along the center sequence and to $2^{-p}pc$ along the gap sequence. Both incoming primitives retain their leading coefficient and critical big-O error. The envelope is $C^2$ at the anchor, with $H''(1)=B/2$, and its first and second ordinary derivatives exist at the corresponding nearby slopes $1-s$. This example includes $\alpha=1$ when $p>2$.
+
+[Fixed-budget curvature nonconvergence at the critical big-O scale in Lean](lean:D5/S3/Geometry/ProbabilityTransport/CutoffEnvelope/PowerCutoffHolderSharpness.quadratic_cutoff_power_bigO_nonconvergence)
+
 ## How far can a near-optimal moment difference move?
 
 Keep the nonempty compact carrier, continuous readout, finite cap, common budget and qualifying cutoff of the preceding sections. Let $J$ be the full interval of first-moment differences attained at the fixed slope $b$. For a feasible pair with moment difference $x$ and corrected payoff $Q$, write $\delta=H(b)-Q$. If $l$ and $u$ are the least and greatest points of the maximizing set $T$, use
