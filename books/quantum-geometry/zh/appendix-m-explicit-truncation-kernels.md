@@ -3,8 +3,8 @@
 [§22.4 的两条注记](ch22-s04-critical-line-and-rh.md#rem-ch22-higher-order-bspline-certificate)用冻结的积分显式公式，从前 $K$ 个零点判定 $[2,N]$ 内每个整数是不是素数幂。那里的 B 样条证书在 RH 轨需要 $K\sim\frac{e}{4\pi}N\log^2N$ 个零点。[@prob-ch22-truncated-explicit-remainder-resolution] 问这个数还能压低多少。这里给出三条回答：
 
 1. 核的支撑留在 $[n-1,n+1]$ 内时，首项常数可以从 $\frac{e}{4\pi}$ 降到 $\frac{1}{4\pi}$，并且在下面说明的一类证书里不能再小。
-2. 让核的支撑变宽，靠在其余整数处取零来排除邻居，阶降到 $N\log N$，首项常数是 $\frac12$。
-3. $[2,100]$ 上的门槛从 $1305$（RH 轨）与 $1920$（无条件轨）降到 $199$ 与 $213$。
+2. 让核的支撑变宽，靠在其余整数处取零来排除邻居，阶降到 $N\log N$，首项常数是 $\frac12$。对在其余整数处为零、$\int_1^\infty x^{-3/2}\lvert\varphi(x)\rvert\,dx\le1$ 的核，上确界乘总质量的证书连第二项 $-\frac12(1+\log2)N$ 也不能改进。
+3. $[2,100]$ 上的门槛从 $1305$（RH 轨）与 $1920$（无条件轨）降到 $199$ 与 $213$。再用前几百个零点的位置逐个定界，两条轨道都降到 $154$；对所用的核，$154$ 已是真实门槛。
 
 本页的结论都是**手工推导与区间算术核验（`NUM`，未在本书形式化）**。分析起点与 §22.4 的注记相同：冻结的 [`U`](lean:D5/S3/Arith/Robin/CompleteMertensPeak.U)、[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`actual_complex_pairWeight_hasSum`](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum) 与 [`actual_height_gt_ten`](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten)；RH 轨另用 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)。记号沿用该注记：$\log$ 是自然对数，$R(T)$ 是高度 $T$ 以上零点的剩余谱质量，$C(T)=\sqrt{1+T^{-2}}$，半隙记作 $h_0=\frac12\log2$。渐近结论用到 §22.4 注记第 4 条中的 $R(T)\sim\frac{\log T}{\pi T}$ 与零点计数公式，它们来自那里所引的文献，未在本书形式化。
 
@@ -76,7 +76,7 @@ $$
 g_N:=\sqrt{2\pi N(\lambda+\log\lambda+c)}\quad\text{（RH 轨，}c>2\log\tfrac{2}{\sqrt\pi\,h_0}\approx2.361\text{）},\qquad g_N:=\sqrt{4\pi N(\lambda+\tfrac12\log\lambda+c)}\quad\text{（无条件轨，}c>\log\tfrac{\sqrt2}{\sqrt\pi\,h_0}\approx0.834\text{）}.
 $$
 
-则存在 $N_0$，使 $N\ge N_0$ 且 $T\ge\pi N+g_N$ 时，上面的证书对全部 $n\in[2,N]$ 小于 $h_0$。所需零点数因而是
+则存在 $N_0$（显式值见本节末），使 $N\ge N_0$ 且 $T\ge\pi N+g_N$ 时，上面的证书对全部 $n\in[2,N]$ 小于 $h_0$。所需零点数因而是
 
 $$
 K=\tfrac12N\log N-\tfrac12(1+\log2)N+O\bigl(\sqrt N\log^{3/2}N\bigr),
@@ -88,7 +88,23 @@ $$
 (1+o(1))\,\frac{2\sqrt2}{\pi}\cdot\frac{T\log T}{g_N}\,e^{-g_N^2/(4\pi N)}=(1+o(1))\,\frac{2}{\sqrt\pi}\,e^{-c/2},
 $$
 
-$c>2.361$ 时它小于 $h_0$。无条件轨多一个因子 $\sqrt{r_0}\sim\sqrt N$，由 $g_N$ 里加倍的指数抵消。节点 $n<46\lambda$ 取 $\sigma=\frac{n-1}{2(2\sqrt\lambda+1)}$ 与 $\theta=\frac{1}{10}$，贡献不超过 $e^{-\pi N/10+O(\lambda^2)}$。截断项 $\varepsilon_E$ 带因子 $e^{-2\lambda}=N^{-2}$。这里 $N_0$ 没有写成显式的数；有限区间由下面的区间算术单独给出。
+$c>2.361$ 时它小于 $h_0$。无条件轨多一个因子 $\sqrt{r_0}\sim\sqrt N$，由 $g_N$ 里加倍的指数抵消。节点 $n<46\lambda$ 取 $\sigma=\frac{n-1}{2(2\sqrt\lambda+1)}$ 与 $\theta=\frac{1}{10}$，贡献不超过 $e^{-\pi N/10+O(\lambda^2)}$。截断项 $\varepsilon_E$ 带因子 $e^{-2\lambda}=N^{-2}$。用冻结的零点计数界，$N_0$ 可以写成显式的数。[`zetaZeroConfig_large_count_explicit`](lean:D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit) 给出：对 $\lvert t\rvert\ge4$，满足 $t<\operatorname{Im}\rho\le t+1$ 的非平凡零点按重数计不超过 $128\log(\lvert t\rvert+3)$ 个。把 $\lvert\operatorname{Im}\rho\rvert>T$ 切成长 $1$ 的窗口，并用 $\operatorname{Re}\frac1{\rho(1-\rho)}\le(\operatorname{Im}\rho)^{-2}$，对 $T\ge4$ 得到（手工推导，不用 RH）
+
+$$
+R(T)\le256\Bigl[\frac{\log(T+4)}{T}+\frac{\log(T+4)}{T^2}+\frac14\log\Bigl(1+\frac4T\Bigr)\Bigr].
+$$
+
+由此（`NUM`），RH 轨取 $c=16,17,18,20,24$ 时 $N_0=94278,39498,30947,26161,24392$；无条件轨取 $c=8,9,10,12,16$ 时 $N_0=204483941,53650428,38339836,33065467,32345971$。做法是把 $[2,N]$ 全部节点的证书值放大成 $\lambda$ 的显式函数 $\Phi(\lambda)$，计数定理只用来给剩余谱质量 $R(T)$ 定上界；在 $[\lambda_0,60]$ 上把 $\lambda$ 切成长 $\frac1{500}$ 的区间，用球算术求包络；$\lambda\ge60$ 一段用逐项单调的强函数在 $\lambda=60$ 处的值。上面的质量上界比 $R(T)\sim\frac{\log T}{\pi T}$ 大约 $256\pi\approx804$ 倍，所以这些强函数比上面的渐近估计松得多，在 RH 轨 $c\ge15.76$、无条件轨 $c\ge7.54$ 时才小于 $h_0$，上面列出的 $c$ 都在这一范围内。$c$ 只进入 $g_N$，不改变所需零点数的前两项。$c\ge12$ 时无条件轨的 $N_0$ 几乎不再随 $c$ 下降：$\lambda_0$ 处 $\Phi$ 几乎全来自节点 $n\ge46\lambda$ 的截断项 $\varepsilon_E$，它只通过 $T$ 依赖 $c$。$N_0$ 只是这一放大的门槛，不是最小值；$1000<N<N_0$ 既不在下面的有限门槛内，也不在这里的结论内。
+
+**宽核的下界。** 核在其余整数处为零时，上确界乘总质量的证书仍然要用到高度接近 $\pi N$ 的零点（手工推导）。设 $\varphi$ 满足上面的正则性条件，$\varphi(n)=1$，在 $n$ 以外的整数处为零，并且 $\int_1^\infty x^{-3/2}\lvert\varphi(x)\rvert\,dx\le1$。则对 $0<\varepsilon<\pi$ 与 $0<T\le(\pi-\varepsilon)n$，
+
+$$
+\mathsf S(T)\ge\frac{\pi}{\sqrt2}\cdot\frac Tn\cdot\frac{1-\frac{4P}{\varepsilon}e^{-\varepsilon^2n/(4\pi)}}{1+3e^{-2\pi n}},\qquad P=1.924\,n+1.373\sqrt n+\frac{5.18}{\varepsilon}.
+$$
+
+证明的骨架如下。Fourier 反演给出 $\varphi(k)=\frac1{2\pi}\int\widehat\psi(\gamma)k^{1/2-i\gamma}\,d\gamma$，对每个整数 $k\ge1$ 成立。乘系数 $c_k=(-1)^{k-n}e^{-\pi(k-n)^2/(2n)}$ 求和，左边只剩 $c_n=1$，于是 $2\pi=\int\widehat\psi\,\ell$，$\ell(\gamma)=\sum_kc_kk^{1/2-i\gamma}$。泊松求和再把积分路径转到射线 $\arg z=\pm\frac{\pi n-\gamma}{2\pi n}$，得 $\lvert\ell(\gamma)\rvert\le2P\,e^{-(\pi n-\gamma)^2/(4\pi n)}$；又处处 $\lvert\ell\rvert\le\sqrt2\,n(1+3e^{-2\pi n})$。所以 $\lvert\gamma\rvert<T$ 的一段至多贡献 $\frac{8\pi P}{\varepsilon}e^{-\varepsilon^2n/(4\pi)}$，其余部分由 $\mathsf S(T)$ 控制。本页的宽核满足质量条件。门槛表所用的核取 $\sigma\le1.2\sqrt{n/\pi}$，支撑在 $(1,2n)$ 内，所以 $\int x^{-3/2}\lvert\varphi\rvert\le\sqrt{2\pi}\,\sigma\sqrt{2n}/n^2\le2.4/n$，$n\ge3$ 时不超过 $1$；$n=2$ 时截断窗口缩到 $(1,3)$ 之内，$\sigma\le0.245$，这个积分不超过 $0.27$。求 $N_0$ 所用的核支撑也在 $(1,2n)$ 内：$n\ge46\lambda$ 时 $\sigma=\sqrt{n/\pi}$，积分不超过 $2/n$；$n<46\lambda$ 时 $\sigma<n/(4\sqrt\lambda+2)$，积分小于 $\sqrt{\pi/n}/(2\sqrt\lambda+1)<1$。
+
+证书值不小于 $n\,\mathsf S(T)R(T)$。前 $600$ 个零点给出 $\min_{K\le600}\gamma_KR(\gamma_K)=\gamma_1R(\gamma_1)=0.51158\ldots$，由此节点 $100$ 处证书通过要求 $\gamma_K>219.159$，即 $K\ge91$。在前 $3200$ 个零点上这个最小值仍在 $K=1$ 取到，由此节点 $1000$ 处 $K\ge2247$（`NUM`）。取 $\varepsilon=\sqrt{8\pi\log N/N}$：当 $100\le N\le1344$ 时，$\pi N-\sqrt{8\pi N\log N}<\gamma_{3200}\approx3731.08$，节点 $N$ 处证书通过要求 $\gamma_K>\pi N-\sqrt{8\pi N\log N}$（`NUM`）。只用 $R(T)\sim\frac{\log T}{\pi T}$ 与零点计数公式，也有渐近形式：使证书对一切 $K\ge K_0$ 都通过的最小 $K_0$ 满足 $K_0\ge\frac12N\log N-\frac12(1+\log2)N-O(\sqrt N\log^{3/2}N)$。所以上面的零点数在这类证书里连第二项也不能改进。$[2,100]$ 上这类证书的最小门槛没有算出：下界是 $91$，宽核证书是 $199$。
 
 ## 有限门槛 {#sec-appm-explicit-thresholds}
 
@@ -111,14 +127,35 @@ $c>2.361$ 时它小于 $h_0$。无条件轨多一个因子 $\sqrt{r_0}\sim\sqrt 
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | RH 轨 | $4$ | $4$ | $5$ | $6$ | $7$ | $9$ | $10$ | $12$ | $13$ |
 | 无条件轨 | $5$ | $5$ | $6$ | $7$ | $9$ | $10$ | $12$ | $13$ | $15$ |
+| 逐零点，RH 轨 | $1$ | $1$ | $1$ | $1$ | $2$ | $3$ | $4$ | $5$ | $5$ |
+| 逐零点，无条件轨 | $1$ | $1$ | $1$ | $1$ | $2$ | $3$ | $4$ | $5$ | $5$ |
 
-表怎么读：每格是该节点的证书值首次小于 $h_0$ 的零点数；证书值随 $K$ 单调不增，所以更大的 $K$ 也通过。$K=10$ 时 RH 轨已经判定 $2$ 到 $8$ 的全部节点，其中 $6$ 不是素数幂；$9$ 与 $10$ 分别要 $12$ 与 $13$ 个零点。
+表怎么读：前两行每格是该节点的证书值首次小于 $h_0$ 的零点数；证书值随 $K$ 单调不增，所以更大的 $K$ 也通过。$K=10$ 时 RH 轨已经判定 $2$ 到 $8$ 的全部节点，其中 $6$ 不是素数幂；$9$ 与 $10$ 分别要 $12$ 与 $13$ 个零点。后两行来自下面的逐零点证书，与前两行不同源：它另用前 $200$ 个零点的位置，只用八组核参数；每格是使该节点对一切 $K\ge K_0$ 都通过的最小 $K_0$，$K_0-1$ 处八组参数都不通过。按这两行，$K=5$ 时两条轨道都判定了 $[2,10]$ 的全部节点。
 
-证书比真实误差保守。用同一族核（$\sigma^2=n/\pi$，截断从 $n\pm4\sigma$ 开始、过渡宽 $1.5\sigma$；$n\le11$ 时把 $\sigma$ 缩小，使支撑留在 $(1,\infty)$ 内）直接求积，$[2,100]$ 的 $99$ 个节点上截断误差的最大值在 $K=100$ 时是 $1.86$，$K=150$ 时是 $0.41$，$K=153$ 时是 $0.372$，$K=154$ 时是 $0.331$，$K=199$ 时是 $1.5\times10^{-4}$。高度 $\pi N\approx314$ 对应第 $147$ 个零点附近：误差在越过这个高度之后才掉下来，从第 $154$ 个零点起低于 $h_0$。这组数是浮点求积的结果，不是证书。
+证书比真实误差保守。用同一族核（$\sigma^2=n/\pi$，截断从 $n\pm4\sigma$ 开始、过渡宽 $1.5\sigma$；$n\le11$ 时把 $\sigma$ 缩小，使支撑留在 $(1,\infty)$ 内）直接求积，$[2,100]$ 的 $99$ 个节点上截断误差的最大值在 $K=100$ 时是 $1.86$，$K=150$ 时是 $0.41$，$K=153$ 时是 $0.372$，$K=154$ 时是 $0.331$，$K=199$ 时是 $1.5\times10^{-4}$。高度 $\pi N\approx314$ 对应第 $147$ 个零点附近：误差在越过这个高度之后才掉下来，从第 $154$ 个零点起低于 $h_0$。这组数是浮点求积的结果，不是证书；下面的逐零点证书在区间算术里确认，对它所用的八组核，分界同样在 $K=153$ 与 $154$ 之间。
+
+**逐零点证书。** 上确界乘总质量的证书对全部更高的 $\gamma$ 取上确界。若再用前 $K'$ 个零点的位置，可以把 $K<j\le K'$ 的零点逐个定界。这里假设前 $K'$ 个零点是临界线上的单零点并且无遗漏，与上面对前 $K$ 个零点的假设相同。于是两条轨道都可以对这些零点用 RH 轨的尾项界，$A$ 与 $\varepsilon_E$ 都取 RH 轨的形式：$\lvert Z_j\rvert\le b_j:=e^{-\gamma_j\theta_j}A(\theta_j)+\varepsilon_E/(\frac14+\gamma_j^2)$。由此（手工推导）
+
+$$
+\lvert\Lambda(n)-\Lambda_K(n)\rvert\le n\bigl[D(K)+\tau(K')\bigr],
+$$
+
+其中 $n\,\tau(K')$ 是上面的证书在 $T=\gamma_{K'}$ 处的值，$D(K)$ 取三者之一：$2\sum_{K<j\le K'}\lvert Z_j\rvert$（逐个取模）、$2\sum_{K<j\le K'}\lvert\operatorname{Re}Z_j\rvert$（只取实部）或 $\bigl\lvert\sum_{K<j\le K'}2\operatorname{Re}Z_j\bigr\rvert$（精确部分和）。$Z_j=Z(\frac12+i\gamma_j)$ 由球算术求积给出；$2nb_j\le10^{-7}$ 的零点不求积，直接用 $b_j$ 放大。$K\ge K'$ 时沿用上面的证书。
+
+| 区间 | 定界方式 | RH 轨 | 无条件轨 | $K'$ |
+| :--- | :--- | ---: | ---: | ---: |
+| $[2,10]$ | 逐个取模 | $5$ | $5$ | $200$ |
+| $[2,100]$ | 逐个取模 | $161$ | $161$ | $226$ |
+| $[2,100]$ | 只取实部 | $157$ | $157$ | $226$ |
+| $[2,100]$ | 精确部分和 | $154$ | $155$ | $226$ |
+| $[2,100]$ | 精确部分和 | | $154$ | $600$ |
+| $[2,1000]$ | 逐个取模 | $2693$ | $2693$ | $3200$ |
+
+表怎么读：每格是使 $[2,N]$ 的全部节点对一切 $K\ge K_0$ 都通过的最小 $K_0$；$K_0-1$ 处节点 $N$ 的两种证书值对八组核参数都严格大于 $h_0$（`NUM`）。这张表与上面门槛表的“宽核”一列不同源：它只用八组参数，宽核一列在包含这八组的 $60$ 组参数里挑选，所以两者不能逐格相减。$K'$ 取小了门槛会升高：$[2,100]$ 逐个取模、$K'=214$ 时无条件轨是 $171$。精确部分和的 $154$ 对所用的核已是真实门槛：$K=153$ 时节点 $100$ 的截断误差对八组参数都大于 $0.3534>h_0$（用冻结的 RH 与前 $600$ 个零点），与上一段的浮点结果一致。[逐零点证书与显式 $N_0$ 的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/91fb48f80fe0181424624b55f92d6fe75ae55504/experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py) · [证明说明](https://github.com/the-omega-institute/trureturing-experiments/blob/91fb48f80fe0181424624b55f92d6fe75ae55504/experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.md)
 
 ## 没有解决的 {#sec-appm-explicit-open}
 
-- 首项常数 $\frac12$ 是否最优。只用总谱质量与前 $K$ 个零点的证书是否都必须用到高度约 $\pi N$ 的零点，没有证明。
-- 有限门槛与真实误差之间的差距（$[2,100]$ 上是 $199$ 对 $154$）来自对全部更高的 $\gamma$ 取上确界。逐个零点定界或利用相位相消能省多少，没有做。
-- 上面的 $N_0$ 没有显式值。
+- 首项常数 $\frac12$ 在上确界乘总质量的证书里已是最优，前提是核在其余整数处为零且 $\int x^{-3/2}\lvert\varphi\rvert\le1$（见“宽核的下界”）。只在素数幂处为零的核、不满足这一质量条件且支撑比 $[n-1,n+1]$ 宽的核，以及利用零点位置的证书，是否也必须用到高度约 $\pi N$ 的零点，没有证明。
+- 逐零点证书在 $[2,100]$ 上已达到所用八组核的真实门槛 $154$。换别的核能否更低，以及上确界乘总质量的证书在 $[2,100]$ 上的最小门槛（介于下界 $91$ 与 $199$ 之间），没有算出。
+- 显式的 $N_0$ 来自冻结的单位窗计数界。这条界比真实的零点密度大约 $800$ 倍，所以上面所列的 $N_0$ 在 RH 轨最小是 $24392$，在无条件轨最小是 $32345971$。$1000<N<N_0$ 时既没有逐区间的证书，也不在 $N_0$ 的结论内。要缩小这段空白，需要常数更好的显式零点计数，或把逐区间的证书推到更大的 $N$。
 - 零点和恰好有限的核做不成：那要求 $\psi(v)=e^{-v/2}\varphi(e^v)$ 的 Fourier 变换有紧支撑，$\psi$ 就是整函数；冻结的公式只在 $x>1$ 成立，要求 $\psi$ 在 $v\le0$ 上为零，这样的整函数只有零。
