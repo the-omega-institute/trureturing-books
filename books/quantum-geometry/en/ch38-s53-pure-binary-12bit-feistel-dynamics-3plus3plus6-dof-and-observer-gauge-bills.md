@@ -41,6 +41,8 @@ $$
 \end{aligned} \tag{38.53.3}
 $$
 
+Translate each digit by the corresponding digit of the pivot $42$. The phase then multiplies each translated digit by $\omega$. Its three distinct nonzero scalar powers cover $\mathbb F_4^\times$, so the only fixed word is the pivot and the other orbits each consist of the nonzero vectors of a one-dimensional subspace, which represents one projective point. The [projective count](lean:D5/S3/Combinatorics/FunctionalBatch/ProjectiveOrbit.natCard_projectivization) gives $(4^3-1)/(4-1)=21$.
+
 Exhaustive evaluation across $\{0,\dots,63\}$ confirms that **wormhole pivot $u_6 = 42$ is the unique internal fixed point of $\mathcal{R}_{42}$**, while the remaining `63` codes partition into **`21` disjoint 3-cycles** (for instance, pure inertia precesses along $0 \to 21 \to 63 \to 0$) with exact three-beat closure $\mathcal{R}_{42}^{-1} = \mathcal{R}_{42}^2$. Coupling outer leapfrog propagation, external neighbor boundary flux $E \in \{0,\dots,7\}$, and the observer's single-tick self-rewrite mask $\Delta \in \{0,\dots,63\}$ yields the **`12-bit` pure-binary second-order reversible Feistel leapfrog transition** $\Phi_{E,\Delta}$ and its explicit lossless inverse $\Phi_{E,\Delta}^{-1}$ (`NUM` + `MODEL`):
 
 $$
