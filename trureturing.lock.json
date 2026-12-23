@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "49b80db273600c5489cb65a855de868e655ef5e2",
-  "pinned_at": "2026-12-23T07:52:46Z",
+  "commit": "d7fb41f6cbca595bfff326b8b3c930c78e17e29b",
+  "pinned_at": "2026-12-23T09:30:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12025,6 +12025,19 @@
       "statement_id": "sha256:c730293a4a5199eaaf6a82d8ab56dba5408c8b42370666ab5245a86a28c39941",
       "line": 37,
       "signature": "theorem revision_conflict_noncommutation : let A : Set (Fin 3)"
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/BlockOccupancyDescent.descends_iff_zero_or_invertible_copy": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/BlockOccupancyDescent",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.BlockOccupancyDescent.descends_iff_zero_or_invertible_copy",
+      "kind": "theorem",
+      "statement_id": "sha256:b55f21524da766a23f92398fe6a823d75c1b73ea6195926e9e1505970b2b1d53",
+      "line": 124,
+      "signature": "theorem descends_iff_zero_or_invertible_copy [Finite I] (hm : 2 ≤ m) (T : (I → Block[m]) →ₗ[ZMod 2] (I → Block[m])) : (∃ g : (I → Bool) → (I → Bool), occupancy ∘ T = g ∘ occupancy) ↔ ∀ j, (∀ x, T x j = 0) ∨ ∃ (i : I) (L : Block[m] ≃ₗ[ZMod 2] Block[m]), ∀ x, T x j = L (x i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift": {
       "module": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift",

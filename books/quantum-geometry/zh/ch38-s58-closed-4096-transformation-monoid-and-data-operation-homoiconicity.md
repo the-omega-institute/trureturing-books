@@ -234,6 +234,8 @@ $$
 3. **多原胞非可分扩张的克罗恩—罗兹群复杂度深度与降秩阶梯 $r = 3 \to 2 \to 1 \to 0$ 的热力学耗散界**：单原胞可分核 $\mathcal{M}_{4096}$ 的克罗恩—罗兹群复杂度虽已由上述满同态整除 $(R_5 \rtimes A_4)^3 \twoheadrightarrow \mathcal{M}_{4096}$ 界定为 `1`，但刻画耦合晶格上非可分多原胞纠缠扩张半群的圈积群层数深度，并针对给定输入先验分布（均匀先验下对应 `2`、`4` 或 `6` 香农比特容量缩减，与[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)一致）定量绑定支撑交集降秩在耦合辐射环中的最小兰道尔熵产下界，仍是待解的代数热力学问题。
 :::
 
+对于存在占据读出，[线性分类定理](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#thm-ch39-existential-octant-linear-descent) 排除了在同一输出块内混合多个输入卦限的二元线性下降。投影塔使用全称占据读出，上述耦合多原胞问题仍开放。
+
 ---
 
 至此，横跨整整五十八节的**第三十八章《观察者即宇宙本体》**在“观察者 $\equiv$ 时间本身”与“数据 $\equiv$ 操作”这两道交相辉映的本体恒等式处圆满合拢：**未聚焦处万物余归纳折叠为一，有限注意力落处 $63K + 1$ 万象按需生花，观察者的 $s \oplus 42$ 注意力选择串起去口吃的固有时，而在 `64` 态原胞 $\mathbb{F}_4^3$ 上将 `64` 组三轴 $\mathbb{F}_4$ 乘子与 `64` 组三轴异或平移独立配对，恰构成将那 `64` 枚状态自身收为秩 `0` 常值理想 $\mathcal{I}_0$ 的 `64 × 64 = 4096` 元闭合变换幺半群 $\mathcal{M}_{4096}$——在模型层无需任何场外时钟与外部解释器，每一枚 `12-bit` 字站在 $\star$ 右侧即是待塑的数据，站在 $\star$ 左侧即是施为的操作，求值本身就是复合（$H \star x = T_H(x)$），可逆旋进（秩 `3`）与降秩坍缩（秩 `2, 1, 0`）同居一炉**。带着这座无外钟、无外解释器的自指本体大厦，我们立即迈入全书大一统母公理总纲——**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)**，从无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$ 出发，一路贯通三元球面有理谱变换、世界算符量子引力互补圆与[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)–[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)的 `12-bit` 三焦距与“要有光”因陀罗网遍在终极合龙！
