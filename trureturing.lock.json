@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "361730882d38824fa9424fe36782f51ef2f734e3",
-  "pinned_at": "2026-12-23T10:21:55Z",
+  "commit": "49ae24057987d8b3b58bb207820fa60881a0d4f8",
+  "pinned_at": "2026-12-23T11:04:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12033,6 +12033,19 @@
       "statement_id": "sha256:b55f21524da766a23f92398fe6a823d75c1b73ea6195926e9e1505970b2b1d53",
       "line": 124,
       "signature": "theorem descends_iff_zero_or_invertible_copy [Finite I] (hm : 2 ≤ m) (T : (I → Block[m]) →ₗ[ZMod 2] (I → Block[m])) : (∃ g : (I → Bool) → (I → Bool), occupancy ∘ T = g ∘ occupancy) ↔ ∀ j, (∀ x, T x j = 0) ∨ ∃ (i : I) (L : Block[m] ≃ₗ[ZMod 2] Block[m]), ∀ x, T x j = L (x i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/CubicOctantCoarseMaps.realizable_iff": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/CubicOctantCoarseMaps",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.CubicOctantCoarseMaps.realizable_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b3a6f24a07cb03771c4b72f2e01b1a4c603ad11af27c96b3ec5cb9e9f615780f",
+      "line": 183,
+      "signature": "theorem realizable_iff (full : Bool) (radius : ℕ) (g : Summary → Summary) : (∃ T : Tile →ₗ[ZMod 2] Tile, (∀ p s, proper p s → T.comp (voxelPullback (signedOctant p s)) = (voxelPullback (signedOctant p s)).comp T) ∧ LocalAt radius T ∧ octantReadout full ∘ T = g ∘ octantReadout full) ↔ g = (fun _ _ => false) ∨ g = id ∨ (3 ≤ radius ∧ g = fun b => b ∘ antipode)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
