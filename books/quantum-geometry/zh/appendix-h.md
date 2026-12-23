@@ -331,3 +331,34 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 :::
 
 纵览从首坐标提取（[@thm-apph-current-readout]）、有限状态视界稳定化（[@thm-apph-finite-horizon-stability]）、极小预测商泛分解（[@thm-apph-predictive-minimal-quotient]）到螺线管隐藏纤维余循环（[@thm-apph-hidden-fiber-cocycle]）与历史账本核判据（[@thm-apph-ledger-recovery-kernel]）的五级代数阶梯，“有限观察者认识世界”的精确数学骨架已清晰呈现：在可见预测一侧，商化把一切同未来轨迹的状态无损压缩到极小记忆核上；在隐藏纤维一侧，每一本新增的历史账本都通过子群核交集把盲区向内挤压，而未被账本覆盖的高阶纤维相位则以余循环差的形式诚实地标记着已知与未知的边界。
+
+---
+
+## H.7 任意倾角余弦迭代的最优界、数据连续性与指数收敛判据 {#sec-appendix-h-7}
+
+本节为[§38.5.2](ch39-s13-single-cosmic-field-and-indra-net.md#sec-ch39-13-2) 的重珠互映方程证明三件事：统一误差界不能改进，不动点对数据的连续模最优，以及有限网上指数收敛的充要条件（手工推导）。
+
+记 $C(\mathrm{Net}, \mathbb{R})$ 为网 $\mathrm{Net}$ 上有界连续实函数的空间，配上确界范数；倾角 $\eta$ 取自其中，映射 $\mathcal{K} : C(\mathrm{Net}, \mathbb{R}) \to C(\mathrm{Net}, \mathbb{R})$ 不增大距离，$\mathcal{T}_\eta\Psi := \cos(\mathcal{K}\Psi + \eta)$。令 $D_1 = 2$、$D_{n+1} = 2\sin\frac{D_n}{2}$。若 $\lvert u - v\rvert \le d$，则 $\lvert\cos u - \cos v\rvert \le \varphi(d) := 2\sin\bigl(\tfrac12\min(d, \pi)\bigr)$；§38.5.2 由此得出 $\mathcal{T}_\eta$ 恰有一个不动点 $\Psi^*_\eta$，且对一切初态与一切 $n \ge 1$ 有 $\lVert\mathcal{T}_\eta^n\Psi - \Psi^*_\eta\rVert_\infty \le D_n \le \sqrt{12/(n+2)}$。以下的误差均指左端。
+
+界 $D_n$ 不能改进：在有限网 $\{0, 1, \dots, n\}$ 上取移位核 $(\mathcal{K}\Psi)(0) = \Psi(0)$、$(\mathcal{K}\Psi)(j) = \Psi(j-1)$，令 $\eta_1 = 0$ 而其余 $\eta_j = -\tfrac{\pi}{2}$，不动点为 $p_0 = 0$、$p_1 = 1$、$p_{j+1} = \sin p_j$（$j \ge 1$）。从 $\Psi(0) = \pi$、$\Psi(j) = p_j$（$j \ge 1$）出发，$n$ 步后第 $n$ 站的读数恰为 $-p_n$，误差正是 $2p_n = D_n$。因 $D_n \sim \sqrt{12/n}$，对一切倾角通用的指数速率并不存在；零倾角且 $\mathcal{K}$ 为平均算子时，[§38.5.2](ch39-s13-single-cosmic-field-and-indra-net.md#sec-ch39-13-2) 的压缩率 $\sin 1$ 要强得多。
+
+不动点对数据连续。设两组数据 $(\mathcal{K}, \eta)$、$(\mathcal{K}', \eta')$ 的不动点 $\Psi^*, \Psi'^*$ 相距 $d$，记 $\delta = \lVert(\mathcal{K}\Psi'^* + \eta) - (\mathcal{K}'\Psi'^* + \eta')\rVert_\infty$（同核时 $\delta = \lVert\eta - \eta'\rVert_\infty$）。上述余弦不等式给出 $d \le \varphi(d + \delta)$，即 $\delta \ge 2\arcsin\frac d2 - d$，因而 $d \le (24\delta)^{1/3}$。单点网上取恒等核即达到前一个不等式，所以指数 $\tfrac13$ 与常数 $24$ 都不能改进。
+
+何时仍是指数收敛？设网有限、$\mathcal{K}$ 为行随机矩阵，$\mathcal{K}_{xy} > 0$ 时连边 $x \to y$；闭连通类指其中各站沿边互相可达、又没有边通向类外的一组站。称一个闭连通类 $C$ 为**相干的**，若 $\cos\eta$ 在 $C$ 上处处为零，且取 $\sigma = -\sin\eta \in \{\pm1\}$ 后，沿 $C$ 内任一条路把除末站外各站的 $\sigma$ 相乘，乘积只依赖起点、终点与步数。**存在与初态无关的 $c$ 与 $q < 1$ 使误差对一切 $n \ge 1$ 不超过 $c\,q^n$，当且仅当没有相干的闭连通类。** 特别地，$\lVert\eta\rVert_\infty < \tfrac{\pi}{2}$ 时必为指数收敛；若 $\mathcal{K}$ 的矩阵元全为正，唯一的例外是 $\eta$ 模 $2\pi$ 恒等于 $\tfrac{\pi}{2}$ 或恒等于 $-\tfrac{\pi}{2}$（此时全网是唯一的类，两步路 $x \to z \to y$ 的符号积 $\sigma_x\sigma_z$ 须与 $z$ 无关，故 $\sigma$ 为常数）。
+
+先设无相干类。不动点处的导数为 $A = \operatorname{diag}(s)\mathcal{K}$，$s = -\sin(\mathcal{K}\Psi^*_\eta + \eta)$，故 $s_x^2 = 1 - \Psi^*_\eta(x)^2$。若 $Af = \lambda f$ 而 $\lvert\lambda\rvert = 1$，在 $\lvert f\rvert$ 取最大值的站上三角不等式处处取等，故 $\lvert s_x\rvert = 1$，且 $f$ 沿每条边 $x \to y$ 满足 $f(y) = \lambda s_x f(x)$。这些站含一个闭连通类，其上 $\Psi^*_\eta = \cos\eta = 0$、$s = \sigma$，于是符号积只依赖端点与步数，即该类相干，矛盾。故 $A$ 的谱半径小于 $1$，再由统一界 $D_n \to 0$，一切初态在同一步数内进入不动点的一个固定邻域，于是得到指数速率。反之设 $C$ 相干，则在 $C$ 上为零的函数经 $\mathcal{T}_\eta$ 仍在 $C$ 上为零，故 $\Psi^*_\eta|_C = 0$。在 $C$ 的每个循环类中取一个代表，令 $f_N(y)$ 为从代表走 $N$ 步到 $y$ 的符号积（$N$ 充分大时处处有定义，起点所在的循环类由 $y$ 与 $N$ 定出）。对每条边 $x \to y$ 有 $f_N(y) = \sigma_x f_{N-1}(x)$，而 $C$ 上 $\cos(u + \eta_x) = \sigma_x\sin u$，所以 $\Psi|_C = r f_N$ 一步变为 $(\sin r) f_{N-1}$，其中 $0 < r \le 1$。对给定的 $n$ 取 $N$ 足够大，$n$ 步后的误差便至少是 $r$ 的 $n$ 次迭代正弦，约为 $\sqrt{3/n}$，慢于任何指数。有限性不可去掉：网取 $\mathbb{N}$、$\mathcal{K}$ 取恒等、$\eta_j = -\tfrac{\pi}{2} + \tfrac1j$ 时没有相干类，各站速率却趋于 $1$。
+
+---
+
+## H.8 有限封闭射线集的大小与成对读数判据 {#sec-appendix-h-8}
+
+本节为[§38.13.1](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md#sec-ch38-13-1) 证明有限观察者全集的尺寸定理与成对读数判据（手工推导）。
+
+对非零有理四元数的射线 $x, y, z \in \mathbb{QP}^3$，取 $[x, y, z] = x y^{-1} z$ 与射线读数 $\kappa_{\mathrm{ray}}(x, y) = \dfrac{\langle x, y\rangle^2}{\lVert x\rVert^2\lVert y\rVert^2}$，在 $(\mathbb{QP}^3)^K$ 上逐坐标运算与读数；集合**封闭**，指它对 $[\cdot, \cdot, \cdot]$ 封闭。要证的是：
+
+- 非空有限封闭集 $\mathcal{S} \subset (\mathbb{QP}^3)^K$ 的元素个数整除 $24^K$，各坐标读数只能取 $0, \tfrac14, \tfrac12, \tfrac34, 1$；$24^K$ 的每个正因子都会出现；
+- 任给非空 $F \subset (\mathbb{QP}^3)^K$，由它生成的封闭集有限，**当且仅当** $F$ 中任意两态的各坐标读数都属于这五个值。
+
+先看 $K = 1$。取 $o \in \mathcal{S}$，$H = o^{-1}\mathcal{S}$ 含 $1$、对乘法封闭且有限，因而是射影四元数群的子群，且 $\kappa_{\mathrm{ray}}(ox, oy) = \kappa_{\mathrm{ray}}(x, y)$。元素 $g$ 在三维纯四元数上的共轭作用以 $\chi(g) = 4\kappa_{\mathrm{ray}}(1, g) - 1$ 为迹；有限阶使 $\chi(g)$ 既是有理数又是代数整数，故 $g \ne 1$ 时 $\chi(g) \in \{-1, 0, 1, 2\}$，读数由此只剩五值。对每个 $k$，$\sum_{g \in H}\chi(g)^k$ 是 $\lvert H\rvert$ 的倍数（张量幂中不变量维数乘以 $\lvert H\rvert$），所以 $\sum_{g \in H}(\chi + 1)\chi(\chi - 1)(\chi - 2)$ 也是；此和只剩 $g = 1$ 一项，等于 $4\cdot3\cdot2\cdot1 = 24$。一般的 $K$ 逐坐标投影，$H$ 落在各投影的直积内。射线组 $\{i\}$、$\{1{+}i{+}j{+}k\}$、$\{1{+}i\}$、$\{3{+}i{+}j{+}k\}$、$\{1{+}i, j\}$、$\{1{+}i{+}j{+}k, i\}$、$\{1{+}i, 1{+}j\}$ 依次生成 $2, 3, 4, 6, 8, 12, 24$ 阶群，连同平凡群并取直积，即得 $24^K$ 的全部因子。
+
+成对判据的必要性已含在其中：生成的封闭集若有限，其中任意两态的读数都取这五值。再看充分性，同样逐坐标讨论，先设 $F$ 有限。为每条射线固定一个有理代表，记 $a_{xy} = 2\langle x, y\rangle/\lVert y\rVert^2$，则 $a_{xy}a_{yx} = 4\kappa_{\mathrm{ray}}(x, y) \in \mathbb{Z}$。循环乘积 $a_{x_1x_2}a_{x_2x_3}\cdots a_{x_lx_1}$ 与反向的乘积相等，故它是平方为整数的有理数，因而是整数。于是从固定的 $x_0$ 出发，全体向量 $a_{x_0x_1}\cdots a_{x_{l-1}x_l}\,x_l$ 在每个连通块（以 $\langle x, y\rangle \ne 0$ 连边）内生成一个格（系数乘上一条固定返程的非零乘积便成整数，故分母有界），关于 $F$ 中各射线的反射 $s_x$ 保持它；保持格与正定长度的群有限，这就是晶体学反射群的判据。而 $s_xs_y(z) = \dfrac{\lVert y\rVert^2}{\lVert x\rVert^2}\,(xy^{-1})\,z\,(y^{-1}x)$，故全体左因子 $xy^{-1}$ 在射影四元数群中生成有限群，由 $F$ 生成的封闭集正是它的一个陪集，至多 $24$ 个元素。$F$ 无限时对其有限子集用这一结论，得 $\lvert F\rvert \le 24$，矛盾。
