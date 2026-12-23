@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d7b3236682f9d07ad7718ecfa03630719467cd86",
-  "pinned_at": "2026-12-23T02:02:23Z",
+  "commit": "74e5c84c5ff8aa145d2941628b65fca0affa626a",
+  "pinned_at": "2026-12-23T03:15:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32330,6 +32330,19 @@
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 31,
       "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension.rational_quarter_turn_extension": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
+      "kind": "theorem",
+      "statement_id": "sha256:b1c9400c9b84342fe1a9dd0b76eaf8eee27082ecd24c2a5fcb3eb7b84892bdaa",
+      "line": 357,
+      "signature": "theorem rational_quarter_turn_extension (h : Cell) (hh : FullSupport h) : Algebra.adjoin ℚ forwardGenerators ≠ ⊤ ∧ ∃ R : CellMatrix, Rᵀ * R = 1 ∧ R.det = 1 ∧ walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h ∧ Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
