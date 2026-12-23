@@ -171,9 +171,51 @@ For the lower bound, probe one target voxel. On a two-sided axis use the middle 
 
 The [reflected source theorem](lean:D5/S3/Combinatorics/Polycubes/CooperativeFillTime.reflected_fill_iff) proves an exact fill time for a set of sources with prescribed magnitudes $a_j\ge 0$ of the coarse displacements and every independent choice of their signs. When the target has at least $a_j$ blocks on each side of axis $j$, put $A=\sum_j a_j$ and let $r$ count the positive $a_j$. Its exact time is $F=bA-r\lfloor b/2\rfloor$. Indeed, signs can be chosen separately at each voxel to save $\max(t_j,b-1-t_j)$ per active axis. The minimum of this saving over each voxel coordinate is $\lfloor b/2\rfloor$. The [attainment theorem](lean:D5/S3/Combinatorics/Polycubes/CooperativeFillTime.actual_sharp) works in positive dimension $d\ge 1$. For $D>0$ it sets $r=\min(d,D)$, assigns $D-r+1$ to the first axis, one to each of the following $r-1$ axes, and zero to the rest. For $D=0$ every magnitude is zero. If both margins along each axis fit its assigned magnitude, the construction attains $F=bD-r\lfloor b/2\rfloor$. For example, the four-corner source family in the $3\times3$ grid has magnitudes $(1,1)$ and $F=2b-2\lfloor b/2\rfloor$, so $F=b$ at even widths and $b+1$ at odd widths.
 
-At an outer corner $k=0$, hence $F=bD$ in any dimension, recovering the two-block-per-axis case for nonempty sources. The universal attainable bound uses sufficient room for the reflected family, and the exact optimum under arbitrary asymmetric margins remains open here. Wall masks and initial states containing partially occupied source blocks are outside this theorem's assumptions. The distance-transform viewpoint is standard (Meijster, Roerdink and Hesselink, [*A General Algorithm for Computing Distance Transforms in Linear Time*](https://doi.org/10.1007/0-306-47025-X_36), §§1, 3); the inequalities and attainment above concern cooperative full-block filling under this book's specified update.
+At an outer corner $k=0$, hence $F=bD$ in any dimension, recovering the two-block-per-axis case for nonempty sources. Wall masks and initial states containing partially occupied source blocks are outside this theorem's assumptions. The distance-transform viewpoint is standard (Meijster, Roerdink and Hesselink, [*A General Algorithm for Computing Distance Transforms in Linear Time*](https://doi.org/10.1007/0-306-47025-X_36), §§1, 3); the inequalities and attainment above concern cooperative full-block filling under this book's specified update.
 
 ---
+
+The exact capacity of asymmetric margins depends on parity. For the same wall-free rectangular grid, write $L_i,R_i$ for the number of available blocks on each side of the target on axis $i$, and define
+
+$$
+c_i=\begin{cases}
+\min(L_i,R_i),& L_i>0,\ R_i>0,\\
+\max(L_i,R_i),&\text{otherwise},
+\end{cases}
+\qquad C=\sum_i c_i.
+$$
+
+::: {.theorem #thm-ch38-cooperative-fill-capacity lean="D5/S3/Combinatorics/Polycubes/BoundaryCapacity.capacity_criterion" title="Exact even-width capacity for attaining the timing bound"}
+For every positive even block width $b$, there exists a whole-block source family with nearest distance $D$ attaining $F=bD-\min(k,D)(b/2)$ precisely when $D\le C$. For every positive width, including odd widths, $D\le C$ suffices to attain $F=bD-\min(k,D)\lfloor b/2\rfloor$.
+:::
+
+::: {.proof}
+To construct such a family for $D\le C$, allocate $D$ integral units among the axes within the capacities $c_i$. If $D\le k$, use a single unit on each of $D$ bilateral axes. If $D>k$, allocate one unit to every bilateral axis and then allocate the remaining $D-k$ units among the residual capacities. Reflect the selected magnitudes independently on bilateral axes, and fix the available direction on one-sided axes. The nearest source distance is $D$, and every target voxel has a choice of reflected source saving at least $\lfloor b/2\rfloor$ on each active bilateral axis, in addition to any savings on other axes.
+
+For necessity when $b=2h$, use the outward endpoint on one-sided axes and the middle coordinate $h$ or $h-1$ on bilateral axes according to which margin is smaller. If $D\le k$, then $D\le k\le C$. If $D>k$, reaching the probe at the lower threshold forces a source at distance exactly $D$ that saves $h$ on every bilateral axis. Each such saving requires the source to lie toward the smaller margin. Its displacement magnitude on each axis is therefore bounded by $c_i$, so the sum $D$ is at most $C$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The [odd-width counterexample](lean:D5/S3/Combinatorics/Polycubes/BoundaryCapacity.odd_counterexample) uses the two source blocks $(2,-1)$ and $(-1,2)$ in a translated rectangular grid $[-1,2]^2$, width three and central target at zero. Now $D=3$, $k=C=2$, and the distances from target coordinate $(x,y)\in\{0,1,2\}^2$ to the two sources are $7-x+y$ and $7+x-y$. Their minimum attains its maximum $7$ on the diagonal. Hence $F=7=bD-k\lfloor b/2\rfloor$ although $D>C$.
+
+For arbitrary positive width $b$, the optimum can be evaluated from the source directions that fit inside the rectangle. Write $B$ for the set of bilateral axes and $k=|B|$. A direction $\sigma\in\{-1,+1\}^{B}$ has capacity
+
+$$
+T(\sigma)=\sum_{i\notin B}\max(L_i,R_i)+\sum_{i\in B}\begin{cases}R_i,&\sigma_i=+1,\\L_i,&\sigma_i=-1.\end{cases}
+$$
+
+It is feasible at distance $D$ when $T(\sigma)\ge D$. At a target fine coordinate $t_i\in\{0,\ldots,b-1\}$, let $s_i(+1,t_i)=t_i$ and $s_i(-1,t_i)=b-1-t_i$.
+
+::: {.theorem #thm-ch38-cooperative-fill-timing-criterion lean="D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.timing_criterion" title="Exact feasible full-block timing"}
+If $D\ge k$, there is an admissible whole-block source family at nearest distance $D$ filling the target by tick $n$ if and only if every bilateral probe $t$ admits a feasible direction $\sigma$ satisfying $bD\le n+\sum_{i\in B}s_i(\sigma_i,t_i)$.
+:::
+
+For reachable $D\ge k$, the optimal first full tick is therefore $bD-\min_t\max_{\sigma:T(\sigma)\ge D}\sum_{i\in B}s_i(\sigma_i,t_i)$. If no direction is feasible, no configuration has nearest distance $D$. For $D<k$, the capacity theorem already attains the lower bound because every bilateral axis contributes at least one unit of capacity. The necessity uses probes at the outward endpoint on each one-sided axis, where every allowed source saves zero on that axis. For sufficiency, give every bilateral axis one unit in its selected direction and distribute $D-k$ remaining units within the residual capacities. Take the full shell of admissible source blocks at distance $D$ as the initial source family.
+
+For odd $b=2h+1$ and $D\ge k$, put $x_i=t_i-h$. The [odd-width attainment criterion](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.probe_criterion) says that the lower bound $bD-kh$ is attained precisely when every integer $x\in[-h,h]^B$ has a feasible $\sigma$ with $\sum_{i\in B}\sigma_i x_i\ge0$. A [complementary feasible pair](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.complementary_criterion) always suffices, since the two dot products sum to zero. If $h\ge |R_i-L_i|$ on every bilateral axis, then it is also necessary. Probe at $x_i=L_i-R_i$. Any feasible $\sigma$ that reaches this probe satisfies $T(-\sigma)\ge T(\sigma)\ge D$.
+
+The [sharp half-width family](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.family_attainment) has $m+1$ bilateral axes for $m\ge3$, all left margins one, right margins $(m,2,\ldots,2)$, and $D=2m+1$. The complementary capacities sum to $4m+1<2D$, yet the lower bound is attained exactly for $h<m-1$. For the small half-widths, use the direction positive on all last $m$ axes and negative on the first, together with the $m$ directions positive on the first and one last axis. If all these directions missed an integer probe, write $y_i=-x_i$ and $H=\sum_{j\ge1} y_j$. Then $H-y_0\ge1$ and $y_0+2y_j-H\ge1$ for each $j$. Summing forces $y_0\ge m-1$. At $m=3$ the width-three example attains the bound at tick $17$ despite having no complementary feasible pair. The sign family here is a weighted threshold family (Johan Håstad, [*On the Size of Weights for Threshold Gates*](https://www.csc.kth.se/~johanh/threshweights.pdf), §1). The claim concerns this particular finite Manhattan model with full source blocks and no walls.
 
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
