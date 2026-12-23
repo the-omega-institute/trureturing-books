@@ -163,7 +163,7 @@ $$
 
 `ARGUED` 设 $(x,z)\ne(1,1)$ 在锥内且 $x\le4$，记 $L=(\log A,\log B,\log C)$。沿线段 $tL$（$0\le t\le1$）求导，$\frac d{dt}Q(tL)=\rho_0\log A+\rho_1\log B+\rho_3\log C$，偏导数取在 $tL$ 处。若 $\log A\le0$，由上面三个偏导数的比较与 $\log B\le0\le\log C$，右端不小于 $\frac13\lvert\rho_1\rvert\,(\log A-3\log B+2\log C)>0$。若 $\log A>0$，乘子 $(A^t,B^t,C^t)$ 留在上面的盒子里，$\rho_0>0$，右端三项都不小于零且第一项为正。两种情形导数都为正，积分得 $q=Q(L)>Q(0,0,0)=q_\triangle$。
 
-再看 $x\ge4$。有锥内拟合时 $X\ge1\ge Z$，各类的 $X^iZ^j$ 都不超过 $X^3$，而 $\sum_kn_ks_k=12(x+3z+8)^3$，所以全同类的概率 $p_0\ge s_0/(x+3z+8)^3$；同射线对的边际 $3p_0+p_1+p_2=\frac{69}{200}$ 又给出 $p_0<\frac{23}{200}$。$x\ge11$ 时 $200s_0-23(x+3z+8)^3\ge200x^3-23(x+11)^3>0$，两者矛盾。`CERT` $4\le x\le11$、$0\le z\le1$ 时，把这个矩形分成 $814$ 个盒，每个盒上拟合出的端边都满足 $Z>1$ 或 $X+Z<2$，不在锥内。这里的恒等式、$N_k$ 的展开、$P_a$ 与 $P_b$ 的非负性（Bernstein 系数，有理数运算）、乘子盒（有理数分盒）以及两处对拟合根的包围（带外向舍入的球算术与 Krawczyk 判别）由同一个程序复算。三条臂互不相同且区分三类关系时，方向仍未判定。[对称臂的复算程序](../assets/native-symmetric-arm-certificate.py)
+再看 $x\ge4$。有锥内拟合时 $X\ge1\ge Z$，各类的 $X^iZ^j$ 都不超过 $X^3$，而 $\sum_kn_ks_k=12(x+3z+8)^3$，所以全同类的概率 $p_0\ge s_0/(x+3z+8)^3$；同射线对的边际 $3p_0+p_1+p_2=\frac{69}{200}$ 又给出 $p_0<\frac{23}{200}$。$x\ge11$ 时 $200s_0-23(x+3z+8)^3\ge200x^3-23(x+11)^3>0$，两者矛盾。`CERT` $4\le x\le11$、$0\le z\le1$ 时，把这个矩形分成 $814$ 个盒，每个盒上拟合出的端边都满足 $Z>1$ 或 $X+Z<2$，不在锥内。这里的恒等式、$N_k$ 的展开、$P_a$ 与 $P_b$ 的非负性（Bernstein 系数，有理数运算）、乘子盒（有理数分盒）以及两处对拟合根的包围（带外向舍入的球算术与 Krawczyk 判别）由同一个程序复算。三条臂互不相同且区分三类关系时，方向仍未判定。[对称臂的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/native-symmetric-arm-certificate.py)
 
 ## 任意有限图的严格界 {#ou-native-radial-three-terminal-bound}
 

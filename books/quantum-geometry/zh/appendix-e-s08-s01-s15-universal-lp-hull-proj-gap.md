@@ -309,9 +309,9 @@ $$
 R=\sum_a\alpha_as_a\cdot y_a=\sum_{a<b}w_{ab}\cdot(y_a-y_b)\le\sum_{a<b}\|w_{ab}\|_\infty ,
 $$
 
-因为 $\|y_a-y_b\|_1\le1$。按标签置换归并，权重唯一且都小于 $1/4$ 的符号型在 $d=5$ 有 $2$ 类，在 $d=6$ 有六标签的 $5$ 类与七标签的 $9$ 类。每一类都有一组有理向量，使右端在 $d=5$ 为 $13/18$，在 $d=6$ 的六标签型为 $13/18$ 或 $3/4$，在七标签型至多为 $31/42$。这与 $R>3/4$ 矛盾，而四阶 Hadamard 点云补零后半径为 $3/4$。闭球的有限交性质和紧性把结论推广到有界点云。复算程序枚举这些符号型，并用有理数核验每一组向量：
+因为 $\|y_a-y_b\|_1\le1$。按标签置换归并，权重唯一且都小于 $1/4$ 的符号型在 $d=5$ 有 $2$ 类，在 $d=6$ 有六标签的 $5$ 类与七标签的 $9$ 类。每一类都有一组有理向量，使右端在 $d=5$ 为 $13/18$，在 $d=6$ 的六标签型为 $13/18$ 或 $3/4$，在七标签型至多为 $31/42$。这与 $R>3/4$ 矛盾，而四阶 Hadamard 点云补零后半径为 $3/4$。闭球的有限交性质和紧性把结论推广到有界点云。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py)枚举这些符号型，并用有理数核验每一组向量；在实验仓库根目录运行：
 
-    python3 books/quantum-geometry/replay/l1-jung-five-six-certificate.py
+    python3 experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py
 
 所以在 $3\le d\le9$ 以及 $d=11,15,19$，表中的下界就是路径构造所能给出的全部。$d=10$ 时 $7/8\le J(\ell_1^{10})\le385/438$，见 [@prob-appe-l1-jung-ten-exact]，这一构造至多给出 $385/219$。要在 $d=5,6$ 把 $\kappa_d$ 的下界抬过 $3/2$，须换用别的弦图或增益。
 :::

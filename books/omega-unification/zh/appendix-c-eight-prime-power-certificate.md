@@ -1,6 +1,6 @@
 # C.14 用八个素数幂标定首两枚正纵标 {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明对这两个框，半带宽不超过 $1121/1000$ 时这种认证不可能，所以它们的第二定位窗的支撑必须越过 $\log3$。[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框放宽：框半宽取 $10^{-4}$ 时素数和只需 $2,3,4$，取 $10^{-2}$ 时只需 $2,3$，框长约为 $1$ 时只需 $2$；素数和为空时，换一种窗的组成仍能证明 $(0,18]$ 与 $(18,22.7]$ 内各恰有一枚纵标。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
+[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明第二个框的第二定位窗的半带宽不能小于 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了这个框。[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框放宽：框半宽取 $10^{-4}$ 时素数和只需 $2,3,4$，取 $10^{-2}$ 时只需 $2,3$，框长约为 $1$ 时只需 $2$；素数和为空时，换一种窗的组成仍能证明 $(0,18]$ 与 $(18,22.7]$ 内各恰有一枚纵标。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
 
 ## C.14.1 窗、支撑与计数下界 {#ou-eight-prime-power-windows}
 
@@ -14,7 +14,7 @@ H_C(u)&=\sum_{j=-23}^{23}\operatorname{sinc}(8(u-j)/25)^8 .
 \end{aligned}
 $$
 
-$P_j$ 关于 $y$ 的次数为 $54$。在正半轴，$H_j$ 于开框外非正，在框端点为零，因为其余因子都是平方或偶次幂。这一点不依赖 $r_{j,k}$ 取什么值。三个窗都是偶的整函数，在实轴上取实值，并在每个固定水平带内至少按 $|u|^{-8}$ 衰减，满足该算例所引引理 5 的检验函数条件。[设计根与完整复算程序](../assets/first-two-ordinates-eight-prime-power-certificate.py)
+$P_j$ 关于 $y$ 的次数为 $54$。在正半轴，$H_j$ 于开框外非正，在框端点为零，因为其余因子都是平方或偶次幂。这一点不依赖 $r_{j,k}$ 取什么值。三个窗都是偶的整函数，在实轴上取实值，并在每个固定水平带内至少按 $|u|^{-8}$ 衰减，满足该算例所引引理 5 的检验函数条件。[设计根与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-eight-prime-power-certificate.py)
 
 $\operatorname{sinc}(cu)^M$ 的傅里叶变换支撑在 $[-Mc,Mc]$ 内。两族窗都有 $Mc=64/25$，因为 $120\cdot8/375=8\cdot8/25=64/25$。乘多项式相当于对变换求导，平移相当于乘一个三角多项式，都不扩大支撑。所以三个 $\widehat H$ 的支撑都在 $[-64/25,64/25]$ 内。由 $\log11<64/25<\log13$，素数和只含 $n=2,3,4,5,7,8,9,11$。
 
@@ -34,7 +34,7 @@ $$
 | $S(H_2)$ | $[4.20929,4.20940]\times10^{170}$ |
 | $S(H_C)$ | $[9.96995992,9.96996093]$ |
 
-两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $64/25<\log13$ 时，$(0,21.1]$ 内按解析重数仍恰有两枚零点，两个开框各占一重。证书不使用任何零点的数值：设计根只用来压低框外的贡献，证明只把它们当作多项式系数。用 Python 与 python-flint 0.9.0 运行所链接的程序即可复算。[复算程序](../assets/first-two-ordinates-eight-prime-power-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
+两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $64/25<\log13$ 时，$(0,21.1]$ 内按解析重数仍恰有两枚零点，两个开框各占一重。证书不使用任何零点的数值：设计根只用来压低框外的贡献，证明只把它们当作多项式系数。用 Python 与 python-flint 0.9.0 运行所链接的程序即可复算。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-eight-prime-power-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
 
 定位和的量级是 $10^{173}$，误差半径约为 $10^{166}$；计数和与 $3m$ 相差约 $1.0$。
 
@@ -52,7 +52,7 @@ H_C(u)&=\sum_{j=-23}^{23}\operatorname{sinc}(41(u-j)/120)^6 .
 \end{aligned}
 $$
 
-每个 $M_i$ 都是偶数，所以符号条件与 C.14.1 相同：在正半轴，$H_j$ 于开框外非正，在框端点为零。乘积的傅里叶变换是各因子变换的卷积，支撑相加，落在 $[-\sum_ic_iM_i,\sum_ic_iM_i]$ 内；计数窗有 $6\cdot41/120=41/20$。所以三个 $\widehat H$ 的支撑都在 $[-41/20,41/20]$ 内，而 $\log7<41/20<\log8$，素数和只含 $n=2,3,4,5,7$。$P_j$ 关于 $y$ 的次数是 $456$，核的指数之和是 $916$，于是 $H_j$ 在每个固定水平带内按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减。引理 5 只要求衰减指数大于 $1$，三个窗仍是合格的检验函数。[设计根、核的宽度与完整复算程序](../assets/first-two-ordinates-five-prime-power-certificate.py)
+每个 $M_i$ 都是偶数，所以符号条件与 C.14.1 相同：在正半轴，$H_j$ 于开框外非正，在框端点为零。乘积的傅里叶变换是各因子变换的卷积，支撑相加，落在 $[-\sum_ic_iM_i,\sum_ic_iM_i]$ 内；计数窗有 $6\cdot41/120=41/20$。所以三个 $\widehat H$ 的支撑都在 $[-41/20,41/20]$ 内，而 $\log7<41/20<\log8$，素数和只含 $n=2,3,4,5,7$。$P_j$ 关于 $y$ 的次数是 $456$，核的指数之和是 $916$，于是 $H_j$ 在每个固定水平带内按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减。引理 5 只要求衰减指数大于 $1$，三个窗仍是合格的检验函数。[设计根、核的宽度与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-five-prime-power-certificate.py)
 
 计数下界照 C.14.1 推导，指数 $8$ 换成 $6$。令 $c=41/120$。由 $6c^2/(6-(2.5c)^2)<0.133$，在 $|x|\le2.5$ 有 $\operatorname{sinc}(cx)^6\ge e^{-0.133x^2}$，于是
 
@@ -68,7 +68,7 @@ $$
 | $S(H_2)$ | $[1.28426,1.38092]\times10^{2834}$ |
 | $S(H_C)$ | $[10.71838726,10.71839053]$ |
 
-两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $41/20<\log8$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5,7$。同一程序的另一组设计表明，C.14.1 的单宽度窗族本身也能越过 $\log11$：取 $\operatorname{sinc}(239u/40000)^{400}$ 与 $92$ 个二重设计根，半带宽为 $239/100$，素数和含 $2,3,4,5,7,8,9$，三个检验和满足 $S(H_1)\in[1.92917,1.92919]\times10^{797}$、$S(H_2)\in[3.63267,3.63468]\times10^{793}$、$S(H_C)\in[10.68112759,10.68112761]$，计数阈值为 $3m>11.41380674$。[复算程序](../assets/first-two-ordinates-five-prime-power-certificate.py)
+两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $41/20<\log8$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5,7$。同一程序的另一组设计表明，C.14.1 的单宽度窗族本身也能越过 $\log11$：取 $\operatorname{sinc}(239u/40000)^{400}$ 与 $92$ 个二重设计根，半带宽为 $239/100$，素数和含 $2,3,4,5,7,8,9$，三个检验和满足 $S(H_1)\in[1.92917,1.92919]\times10^{797}$、$S(H_2)\in[3.63267,3.63468]\times10^{793}$、$S(H_C)\in[10.68112759,10.68112761]$，计数阈值为 $3m>11.41380674$。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-five-prime-power-certificate.py)
 
 第二个框上的余量已经不大：$S(H_2)$ 的误差半径约为中心值的 $4\%$。
 
@@ -88,7 +88,7 @@ $$
 
 $F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ 于开框外非正，在框端点为零。这一点不依赖系数取什么值。$\operatorname{sinc}(su\mp k\pi)$ 是 $\operatorname{sinc}(su)$ 的平移，傅里叶支撑仍在 $[-s,s]$ 内；乘上 $\operatorname{sinc}(cu)^3$ 后，支撑在 $[-(s+3c),s+3c]=[-15/16,15/16]$ 内。平方使支撑加倍，乘多项式不扩大支撑，所以 $\widehat H_j$ 的支撑在 $[-15/8,15/8]$ 内；计数窗有 $6\cdot5/16=15/8$。由 $\log5<15/8<\log7$，素数和只含 $n=2,3,4,5$。
 
-方括号里的级数等于 $\sin(su)\,T(su)$，其中 $T(x)=\sum_{|k|\le J_j}(-1)^ka_{j,|k|}/(x-k\pi)$。它在每个固定水平带内按 $|u|^{-1}$ 衰减，于是 $H_j$ 按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减，三个窗都是引理 5 的合格检验函数。[系数与完整复算程序](../assets/first-two-ordinates-four-prime-power-certificate.py)
+方括号里的级数等于 $\sin(su)\,T(su)$，其中 $T(x)=\sum_{|k|\le J_j}(-1)^ka_{j,|k|}/(x-k\pi)$。它在每个固定水平带内按 $|u|^{-1}$ 衰减，于是 $H_j$ 按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减，三个窗都是引理 5 的合格检验函数。[系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-four-prime-power-certificate.py)
 
 计数窗的四个权都为正，指数是偶数，所以它在整个实轴非负。它在 $[0,21.1]$ 上的下界这次直接由球算术给出：把区间分成 $21100$ 个等长小段，逐段取下界，得 $H_C(u)\ge m$，其中 $m>1.00156425$，$3m>3.00469276$。
 
@@ -100,39 +100,46 @@ $F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ �
 | $S(H_2)$ | $[1.20265,1.21728]\times10^{-20}$ |
 | $S(H_C)$ | $[2.06018603,2.06018604]$ |
 
-两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $15/8<\log7$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5$。系数归一到最大绝对值为 $1$；$(u^2-L_j^2)(U_j^2-u^2)$ 在框上不超过 $1.6\times10^{-14}$，定位和的量级也相应地小。证书仍不使用任何零点的数值。[复算程序](../assets/first-two-ordinates-four-prime-power-certificate.py)
+两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $15/8<\log7$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5$。系数归一到最大绝对值为 $1$；$(u^2-L_j^2)(U_j^2-u^2)$ 在框上不超过 $1.6\times10^{-14}$，定位和的量级也相应地小。证书仍不使用任何零点的数值。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-four-prime-power-certificate.py)
 
 `NUM` 作为与证书无关的对照，同一程序还能把三个窗直接在 Arb 给出的前 $20000$ 枚正纵标上求和。部分和依次约为 $9.96615\times10^{-18}$、$1.20952\times10^{-20}$ 与 $2.060186035$，都落在上表的区间内。第二个框上，$\gamma_2$ 一项约为 $3.850\times10^{-20}$，其余纵标合计约为 $-2.641\times10^{-20}$，两者绝对值之比约为 $1.46$。
 
 ## C.14.5 半带宽的一个下界 {#ou-first-two-ordinates-band-lower-bound}
 
-`ARGUED / CERT` 半带宽不能任意小。设 $B\le1121/1000$，$H$ 是满足第二定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_2,U_2)$ 外非正，在框端点为零。则 $S(H)\le0$，这个半带宽无法在这个框上认证第二枚纵标。因为 $1121/1000>\log3$，这个框的第二定位窗的傅里叶支撑必须越过 $\log3$：公式里 $n=2$ 与 $n=3$ 的素数项都不能靠支撑条件去掉。
+`ARGUED / CERT` 半带宽不能任意小。设 $B<\log5$，$H$ 是满足第二定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_2,U_2)$ 外非正，在框端点为零。则 $S(H)\le0$。所以这个框的第二定位窗的半带宽至少是 $\log5$：傅里叶支撑留在 $(-\log5,\log5)$ 内、素数和只含 $2,3,4$ 的窗认证不了第二枚纵标。结论依赖框的宽度，[C.14.6](#ou-first-two-ordinates-box-width-ladder) 把框的半宽放到 $10^{-4}$ 后 $8/5<\log5$ 就够用。证明只用引理 5 的素数一侧，不用任何零点的位置。
 
-记 $q(u)=(u^2-L_2^2)(U_2^2-u^2)$、$w=U_2-L_2$。$K=H/q$ 是指数型至多为 $B$ 的偶整函数，在两个框 $\pm(L_2,U_2)$ 之外非负。去掉 $\pm\gamma_2$ 后，零点纵标在 $-\gamma_1$ 与 $\gamma_1$ 之间、$\gamma_1$ 与 $\gamma_3$ 之间各留下一段空隙。为了补上它们，取 $a_1=6517/2000$、$a_2=43483/5000$、$b=12233/625$、$\varepsilon=7/2500$，令
+记 $q(u)=(u^2-L_2^2)(U_2^2-u^2)$、$w=U_2-L_2$、$p=-q(i/2)$。$K=H/q$ 是指数型至多为 $B$ 的偶整函数，在两个框 $\pm(L_2,U_2)$ 之外非负。令 $c=\max\bigl(0,-\min_{[L_2,U_2]}K\bigr)$。取一个实的偶整函数 $\psi_0$：指数型为 $4/5$，在框上不小于 $1$，在实轴上按 $|u|^{-6}$ 衰减；它由复算程序里的 $14$ 个有理系数给出。于是 $\widetilde K=K+c\,\psi_0^2$ 在整个实轴非负，指数型至多为 $\max(B,8/5)<\log5$。由 Akhiezer 的分解定理（文献结果，未在本书形式化），$\widetilde K=|F|^2$，其中 $F$ 是平方可积、指数型减半的整函数。把 $F$ 分成在实轴上取实值的两部分 $G$ 与 $J$，再各分成偶部与奇部，得 $\widetilde K=G_e^2+G_o^2+J_e^2+J_o^2$：交叉项是奇函数，而 $\widetilde K$ 是偶函数，所以交叉项为零。四个部分在实轴上的衰减由 $\widetilde K$ 控制；由 Phragmén–Lindelöf 原理（文献结果，未在本书形式化），它们在水平带内同样衰减。所以每个 $qG_\bullet^2$ 仍是引理 5 的检验函数，傅里叶支撑仍在 $(-\log5,\log5)$ 内。
 
-$$
-\Theta(u)=u^2(u^2-a_1^2)^2(u^2-a_2^2)^2(u^2-b^2)^2\operatorname{sinc}(\varepsilon u)^{10} .
-$$
-
-$\Theta$ 在实轴非负，指数型为 $10\varepsilon$，在 $0,\pm a_1,\pm a_2,\pm b$ 处为零，当 $|u|\ge b$ 时不超过 $\varepsilon^{-10}u^4$。令 $K_\Theta=K\Theta$、$B_\Theta=B+10\varepsilon$。由引理 5 的衰减条件，$K_\Theta$ 在实轴上有界可积；它的指数型至多为 $B_\Theta$，在两个框之外非负。令 $\eta=\sup_{\mathbb R}|K_\Theta|$。由 Bernstein 不等式 $|K_\Theta'|\le B_\Theta\eta$，而 $K_\Theta$ 在框端点非负，框内每一点到较近的端点不超过 $w/2$，所以框内 $K_\Theta\ge-\tfrac{w}{2}B_\Theta\eta$。取框中点 $m_2$ 与 $c_0=1.000001$，令 $\varphi(u)=c_0[\operatorname{sinc}(B_\Theta(u-m_2)/4)^4+\operatorname{sinc}(B_\Theta(u+m_2)/4)^4]$。它非负，指数型为 $B_\Theta$，在两个框上不小于 $1$，所以 $\widetilde K=K_\Theta+\tfrac{w}{2}B_\Theta\eta\varphi$ 在整个实轴非负。由 Akhiezer 的分解定理（文献结果，未在本书形式化），$\widetilde K=|F|^2$，其中 $F$ 是平方可积、指数型至多为 $B_\Theta/2$ 的整函数。
-
-令 $\Lambda$ 为除 $\pm\gamma_2$ 外的全体零点纵标再添上 $0,\pm a_1,\pm a_2,\pm b$，$\delta$ 为其相邻点间隔的一个上界，$w_\lambda\le\delta$ 为各点的 Voronoi 胞长。在每个胞的两半上用 Wirtinger 不等式，再用 $\|F'\|_2\le(B_\Theta/2)\|F\|_2$，得 $(1-\delta B_\Theta/2\pi)^2\|F\|_2^2\le\sum_{\lambda\in\Lambda}w_\lambda|F(\lambda)|^2$。又有 $|F(x)|^2\le(B_\Theta/2\pi)\|F\|_2^2$。记 $A'=(B_\Theta/2\pi)(1-\delta B_\Theta/2\pi)^{-2}$ 与 $\Phi=\sum_{\lambda\in\Lambda}w_\lambda\varphi(\lambda)$。因为 $K_\Theta\ge-\tfrac{w}{2}B_\Theta\eta$ 且 $\tfrac{w}{2}B_\Theta<1$，有 $\eta=\sup K_\Theta\le\sup\widetilde K\le A'\sum_{\lambda\in\Lambda}w_\lambda\widetilde K(\lambda)$。添上的七个点处 $K_\Theta=0$，其余的点都在框外，那里 $K_\Theta\ge0$。再用 $w_\lambda\le\delta$ 与偶性，得
+设 $F$ 在实轴上取实值，是偶函数或奇函数，且 $qF^2$ 是这样的检验函数。引理 5 给出
 
 $$
-\eta\,\bigl(1-A'\tfrac{w}{2}B_\Theta\Phi\bigr)\le2A'\delta\sum_{k\ne2}K(\gamma_k)\Theta(\gamma_k).
+\mathcal Q(F):=-S(qF^2)=p\,F(i/2)^2+\frac1{4\pi}\int_{\mathbb R}W(r)F(r)^2\,dr,\qquad W=-qV,
 $$
 
-另一方面，$\gamma_2$ 在框内，其余正纵标都在框外，那里 $q<0$ 而 $K\ge0$。记 $q_{\max}$ 为 $q$ 在框上的最大值，$\Theta_{\min}$ 为 $\Theta$ 在框上的最小值，$\rho$ 为 $\Theta/|q|$ 在其余正纵标上的一个上界。则 $K(\gamma_2)\le\eta/\Theta_{\min}$，而 $k\ne2$ 时 $|q(\gamma_k)|K(\gamma_k)\ge K(\gamma_k)\Theta(\gamma_k)/\rho$，于是 $S(H)\le q_{\max}\eta/\Theta_{\min}-\rho^{-1}\sum_{k\ne2}K(\gamma_k)\Theta(\gamma_k)$。所以只要
+其中 $V(r)=D(r)-2\sum_{n=2,3,4}\Lambda(n)n^{-1/2}\cos(r\log n)$，$D(r)=\operatorname{Re}\dfrac{\Gamma'}{\Gamma}\bigl(\tfrac14+\tfrac{ir}2\bigr)-\log\pi$ 是公式里的伽马项。素数和只有这三项，正是因为支撑在 $(-\log5,\log5)$ 内。由 $H=q\widetilde K-c\,q\psi_0^2$ 与线性，
 
 $$
-q_{\max}\cdot2A'\delta\rho\le\Theta_{\min}\,\bigl(1-A'\tfrac{w}{2}B_\Theta\Phi\bigr),
+S(H)=-\mathcal Q_\Sigma+c\,\mathcal Q(\psi_0),\qquad
+\mathcal Q_\Sigma=\mathcal Q(G_e)+\mathcal Q(G_o)+\mathcal Q(J_e)+\mathcal Q(J_o).
+$$
+
+关键是 $\mathcal Q$ 在这类函数上非负，并且控制框内的点值：存在常数 $\mu_0,\mu_1$，使 $\mathcal Q_\Sigma\ge0$，且在框内 $G^2+J^2\le\mu_0\mathcal Q_\Sigma$、$G'^2+J'^2\le\mu_1\mathcal Q_\Sigma$。原因是 $|r|\ge256$ 时 $V$ 为正，$W(r)/4\pi$ 不小于 $r^4$ 的一个正倍数。把这一段换成它的下界后，得到的下方二次型在 Paley–Wiener 空间上有界，偶奇两个扇区互不耦合。程序在球贝塞尔函数给出的标准正交基上取每个扇区的前 $185$ 个基函数，用球算术证明截面矩阵正定，截面之外的部分用显式的尾界控制，由此算出 $\mu_0,\mu_1$。于是框内 $|\widetilde K'|\le2\sqrt{\mu_0\mu_1}\,\mathcal Q_\Sigma$。若 $c>0$，$K$ 在框内某点取值 $-c$，该点到较近端点的距离不超过 $w/2$，而端点处 $K\ge0$。记 $\Phi_1=\sup_{[L_2,U_2]}|(\psi_0^2)'|$，由中值定理 $c\le\tfrac w2\bigl(2\sqrt{\mu_0\mu_1}\,\mathcal Q_\Sigma+c\,\Phi_1\bigr)$。当 $\tfrac w2\Phi_1<1$ 时解出 $c$ 并代回上式，
+
+$$
+S(H)\le-\mathcal Q_\Sigma\left[1-\frac{w\sqrt{\mu_0\mu_1}\,\max(\mathcal Q(\psi_0),0)}{1-\tfrac w2\Phi_1}\right].
+$$
+
+所以只要
+
+$$
+w\sqrt{\mu_0\mu_1}\,\max(\mathcal Q(\psi_0),0)<1-\tfrac w2\Phi_1,
 $$
 
 就有 $S(H)\le0$。
 
-数值输入如下。由 C.14.2 的证书，$(0,21.1]$ 内只有 $\gamma_1,\gamma_2$，所以其余正纵标都在第一个框与 $[21.1,\infty)$ 的并集内，$\rho$ 取 $\Theta/|q|$ 在这个并集上的上界：$[21.1,4000]$ 按宽 $1/20$ 的小段用球算术取界，$4000$ 以外用 $\Theta\le u^{14}(\varepsilon u)^{-10}$ 与 $|q|\ge u^4(1-U_2^2/u^2)^2$，得 $\rho<3.3802\times10^{25}$。另有 $\Theta_{\min}>3.7957\times10^{16}$ 与 $q_{\max}<1.6\times10^{-14}$。$\Lambda$ 在正半轴上最低的四个间隔依次不超过 $3.2585$、$5.4381$、$5.43813$、$5.43808$。Hardy 的 $Z$ 函数在 $[21.1,160000]$ 上步长 $1/4$ 的格点处有 $228060$ 次由球算术判定的变号，最后一次在高度 $159990$ 以上。每次变号给出一个含零点纵标的小段；相邻纵标的间隔不超过后一小段的右端减前一小段的左端，这个差超过 $\delta$ 的地方把小段二分加细。加细后，$b$ 到 $\gamma_3$ 的间隔小于 $5.43806$，再往上的间隔都小于 $5.43293$。更高处的间隔用零点计数界 $|N(T)-F(T)|<0.137\log T+0.443\log\log T+1.588$（$F(T)=\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+\tfrac78$；Rosser 1941，文献结果，未在本书形式化；这里只用到 $T\ge159990$）控制：左端点不低于 $159990$、长为 $27191/5000$ 的区间必含零点纵标。于是可取 $\delta=27191/5000$。胞 $C_\lambda$ 里的点与 $\lambda$ 相距不超过 $\delta/2$，所以 $w_\lambda\varphi(\lambda)\le\int_{C_\lambda}\varphi^\ast$，其中 $\varphi^\ast(x)=\sup_{|y-x|\le\delta/2}\varphi(y)$。$\varphi$ 不超过两个单峰函数 $c_0\min\{1,(4/(B_\Theta|u\mp m_2|))^4\}$ 之和，每个单峰函数这样取上确界后积分增加 $c_0\delta$，所以 $\Phi\le2c_0(\delta+32/(3B_\Theta))<29.45$。$B=1121/1000$ 时 $\delta B_\Theta/2\pi<0.99448$，$A'<5998$，不等式左边小于 $3.5082\times10^{16}$，右边大于 $3.7934\times10^{16}$。[复算程序](../assets/first-two-ordinates-band-lower-bound-certificate.py)
+数值输入都由精确有理数与球算术常数算出。程序得到 $\mu_0<6.52\times10^{6}$、$\mu_1<2.31\times10^{6}$、$\Phi_1<4.77\times10^{6}$ 与 $\mathcal Q(\psi_0)<9.03\times10^{-4}$，不等式左边小于 $2.10\times10^{-5}$，右边大于 $0.9856$。把框放宽到 $(21.01,21.03)$ 或去掉 $p\,F(i/2)^2$ 一项，程序都在截面矩阵正定这一步拒绝，说明证书确实依赖框宽与这一项。[完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction-certificate.py)
 
-这个论证要求 $\delta B_\Theta<2\pi$。$\delta$ 受两处限制。低处的空隙可以靠给 $\Theta$ 添零点补上，但每添一对零点，$\Theta$ 的次数加四，$\rho/\Theta_{\min}$ 随之变大，而不等式的余量只有 $q_{\max}^{-1}$ 那么多。这里在 $\gamma_1$ 与 $\gamma_3$ 之间只添一个点，$\delta$ 就不小于 $(\gamma_3-\gamma_1)/2>5.438$，$B_\Theta$ 因而小于 $1.156$。高处的间隔由零点计数界控制，上面的计数界在高度 $10^5$ 处还给不出这个 $\delta$。
+这个论证用到 $B<\log5$ 的地方是素数和只含 $2,3,4$。$\psi_0$ 的指数型也必须严格小于 $\tfrac12\log5$：否则 $\widetilde K$ 的指数型可以恰为 $\log5$，素数和会多出 $n=5$ 的边界项。另一条路线不用素数一侧，改用零点纵标的间隔与 Bernstein 不等式，它只能在 $B\le1121/1000$ 时得到同一结论。[零点间隔路线的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound-certificate.py)
 
 `NUM` 这个下界与 C.14.4 的 $15/8$ 之间还有距离，浮点计算提示真正的分界靠近 $15/8$。对形如 $H=qF^2$ 的窗，其中 $F$ 是指数型 $B/2$ 的实整函数、$F^2$ 是偶函数，$S(H)>0$ 等价于
 
@@ -150,9 +157,9 @@ $$
 | 第一个 | $353/200$ | $0.761$ |
 | 第一个 | $177/100$ | $1.114$ |
 
-表怎么读：每行一个框和一个半带宽，第三列大于 $1$ 表示这个空间里有 $S(H)>0$ 的定位窗，小于 $1$ 表示没有；第一个框的行把上式里的 $\gamma_2$ 换成 $\gamma_1$。按这组数值，第二定位窗的分界在 $1.867$ 与 $1.868$ 之间，第一定位窗的分界在 $1.765$ 与 $1.77$ 之间，$8/5<\log5$ 时比值比 $1$ 小七个数量级。这些数不是证明：有限维空间给出上确界的下估计，截断分母给出上估计，纵标取的是数值近似。[复算程序](../assets/first-two-ordinates-extremal-ratio.py)
+表怎么读：每行一个框和一个半带宽，第三列大于 $1$ 表示这个空间里有 $S(H)>0$ 的定位窗，小于 $1$ 表示没有；第一个框的行把上式里的 $\gamma_2$ 换成 $\gamma_1$。按这组数值，第二定位窗的分界在 $1.867$ 与 $1.868$ 之间，第一定位窗的分界在 $1.765$ 与 $1.77$ 之间，$8/5<\log5$ 时比值比 $1$ 小七个数量级。这些数不是证明：有限维空间给出上确界的下估计，截断分母给出上估计，纵标取的是数值近似。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-extremal-ratio.py)
 
-对这两个框，$1121/1000$ 与 $15/8$ 之间没有严格结论，见 [@prob-ou-first-two-ordinates-smaller-band]。
+对第二个框，$\log5$ 与 $15/8$ 之间没有严格结论；对第一个框，同类的下界还没有证明。见 [@prob-ou-first-two-ordinates-smaller-band]。
 
 ## C.14.6 放宽定位框：三个、两个、一个与零个素数幂 {#ou-first-two-ordinates-box-width-ladder}
 
@@ -188,7 +195,7 @@ $$
 | B | $[2.18929,2.18930]\times10^{-4}$ | $[3.18292,3.18315]\times10^{-6}$ | $[2.11266435,2.11266436]$ | $3.00501878$ |
 | C | $[1.47651,1.47653]$ | $[1.10154,1.10200]\times10^{-2}$ | $[2.27051039,2.27051040]$ | $3.00507869$ |
 
-每一组的两个定位和都为正，计数和都小于 $3m$，两个框都在计数区间内，所以各自证明：$(0,21.1]$ 内按重数恰有两枚纵标，两个框内各一枚。公式里只留 $n=2$ 一项，就能把首两枚纵标各定在一个长度不超过 $1.1$ 的区间内；添上 $n=3$ 定到 $\pm10^{-2}$，再添上 $n=4$ 定到 $\pm10^{-4}$。程序运行时核对进入素数和的素数幂恰为表中所列。证书不使用任何零点的数值。[系数与完整复算程序](../assets/first-two-ordinates-box-width-ladder-certificate.py)
+每一组的两个定位和都为正，计数和都小于 $3m$，两个框都在计数区间内，所以各自证明：$(0,21.1]$ 内按重数恰有两枚纵标，两个框内各一枚。公式里只留 $n=2$ 一项，就能把首两枚纵标各定在一个长度不超过 $1.1$ 的区间内；添上 $n=3$ 定到 $\pm10^{-2}$，再添上 $n=4$ 定到 $\pm10^{-4}$。程序运行时核对进入素数和的素数幂恰为表中所列。证书不使用任何零点的数值。[系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/first-two-ordinates-box-width-ladder-certificate.py)
 
 `ARGUED / CERT` D 组的素数和是空的：四个窗的半带宽都不超过 $693/1000<\log2$，公式右边只剩 $H(i/2)$ 与伽马项。这一组只用一个定位窗，第二枚纵标靠计数夹出。记 $N(X)$ 为 $(0,X]$ 内按重数计的纵标个数。
 

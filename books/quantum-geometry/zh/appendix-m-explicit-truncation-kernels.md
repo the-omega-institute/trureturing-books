@@ -103,7 +103,7 @@ $c>2.361$ 时它小于 $h_0$。无条件轨多一个因子 $\sqrt{r_0}\sim\sqrt 
 | $[2,1000]$，RH | | | | $7122$ | $2880$ |
 | $[2,1000]$，无条件 | | | | $>9000$ | $2954$ |
 
-表怎么读：第二列是 §22.4 的门槛。第三、四、六列是区间算术证书在所列 $K$ 处通过的值；参数（样条阶数、$\alpha$、$\sigma$ 与截断宽度）只在小范围内挑选，所以它们是够用的值，不是各自一类里的最小值。第三列用 §22.4 的等距差分算子；对数尺度的 B 样条给出 $26$、$43$、$926$、$1348$。第五列是下界：在节点 $N$ 处，支撑在 $[N-1,N+1]$ 内的任何核，其上确界乘总质量的证书在零点数小于该值时都不可能通过；$[2,1000]$ 无条件轨只算到 $9000$ 个零点，到那里仍不可能通过。宽核在 $[2,100]$ 与 $[2,1000]$ 上低于这条下界，降阶必须放宽支撑。空格表示没有计算。[窄核的复算程序](../replay/explicit-truncation-narrow-kernel-certificate.py) · [宽核与下界的复算程序](../replay/explicit-truncation-wide-kernel-certificate.py)
+表怎么读：第二列是 §22.4 的门槛。第三、四、六列是区间算术证书在所列 $K$ 处通过的值；参数（样条阶数、$\alpha$、$\sigma$ 与截断宽度）只在小范围内挑选，所以它们是够用的值，不是各自一类里的最小值。第三列用 §22.4 的等距差分算子；对数尺度的 B 样条给出 $26$、$43$、$926$、$1348$。第五列是下界：在节点 $N$ 处，支撑在 $[N-1,N+1]$ 内的任何核，其上确界乘总质量的证书在零点数小于该值时都不可能通过；$[2,1000]$ 无条件轨只算到 $9000$ 个零点，到那里仍不可能通过。宽核在 $[2,100]$ 与 $[2,1000]$ 上低于这条下界，降阶必须放宽支撑。空格表示没有计算。[窄核的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/quantum-geometry/replay/explicit-truncation-narrow-kernel-certificate.py) · [宽核与下界的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/quantum-geometry/replay/explicit-truncation-wide-kernel-certificate.py)
 
 [@prob-ch22-truncated-explicit-remainder-resolution] 还问 $K=10$ 附近能否分开 $[2,10]$ 里的 $6,8,9,10$。宽核证书逐节点的门槛如下。
 
