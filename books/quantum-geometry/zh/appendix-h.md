@@ -373,11 +373,11 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 
 两部分都在 $\mathbb F_2$ 上进行，$\oplus$ 是逐位异或，也用于映射逐点相加。对二元 $d\times d$ 矩阵 $A$，$T_A(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus A\mathbf n)$ 是 $\mathbb F_2^{2d}$ 上的可逆线性映射，$T_A^{-1}(\mathbf p,\mathbf n)=(\mathbf n\oplus A\mathbf p,\mathbf p)$。
 
-**周期上限。** $T_A$ 保持 $\mathbb F_2^{2d}$ 上某个非退化交错形式，由 P. Spiga 对特征 $2$ 有限辛群最大元素阶的确定，$T_A$ 的阶不超过 $2^{d+1}-1$（`文献结果`，未在本书形式化；*Comm. Algebra* **43**，1417–1434，2015，[arXiv:1302.0359](https://arxiv.org/abs/1302.0359)，定理 1.1 与引理 2.3）。要证的是：存在 $A$ 使某态的周期为 $2^{d+1}-1$，当且仅当 $d+1$ 是 $2$ 的幂（`手工推导`，其中只用到上述上限）。
+**周期上限。** 每个方阵都有可逆对称矩阵 $B$ 使 $BA=A^{\mathsf T}B$（O. Taussky 与 H. Zassenhaus, "On the similarity transformation between a matrix and its transpose", *Pacific J. Math.* **9** (1959), 893–896，定理 1，[DOI](https://doi.org/10.2140/pjm.1959.9.893)，`文献结果`）；$T_A$ 于是保持 $\mathbb F_2^{2d}$ 上的非退化交错形式 $\omega\bigl((\mathbf p,\mathbf n),(\mathbf p',\mathbf n')\bigr)=\mathbf p^{\mathsf T}B\mathbf n'+\mathbf n^{\mathsf T}B\mathbf p'$。由 P. Spiga 对特征 $2$ 有限辛群最大元素阶的确定，$T_A$ 的阶不超过 $2^{d+1}-1$（`文献结果`，未在本书形式化；*Comm. Algebra* **43**，1417–1434，2015，[arXiv:1302.0359](https://arxiv.org/abs/1302.0359)，定理 1.1 与引理 2.3）。要证的是：存在 $A$ 使某态的周期为 $2^{d+1}-1$，当且仅当 $d+1$ 是 $2$ 的幂（`手工推导`，其中只用到上述文献结果）。
 
-先证充分性。$d+1=2^k$ 时，对 $m=1,2,4,\dots,2^{k-1}$ 各取一个阶为 $2^m+1$ 的 $\lambda$，则 $\zeta=\lambda+\lambda^{-1}$ 在 $\mathbb F_2$ 上的次数为 $m$。令 $A$ 为这些 $\zeta$ 的极小多项式的友矩阵的直和，它的阶数为 $1+2+\cdots+2^{k-1}=d$。各个 $2^m+1$ 两两互素，乘积是 $2^{2^k}-1=2^{d+1}-1$，每个分量都不为零的态便有这个周期。
+先证充分性。$d+1=2^k$ 时，对 $m=1,2,4,\dots,2^{k-1}$ 各取一个阶为 $2^m+1$ 的 $\lambda$，则 $\zeta=\lambda+\lambda^{-1}$ 在 $\mathbb F_2$ 上的次数为 $m$。令 $A$ 为这些 $\zeta$ 的极小多项式的友矩阵的直和，它的阶数为 $1+2+\cdots+2^{k-1}=d$。各个 $2^m+1$ 两两互素，乘积是 $2^{2^k}-1=2^{d+1}-1$，次数为 $m$ 的块上，$\lambda$ 在 $\mathbb F_2$ 上的次数是 $2m$，等于该块的维数，所以该块没有真不变子空间，每个非零态的周期都是 $2^m+1$；每个分量都不为零的态便以这个乘积为周期。
 
-再证必要性。若某态的周期为 $2^{d+1}-1$，它就是映射 $T_A$ 的阶。阶为奇数使 $T_A$ 半单，$T_A\oplus T_A^{-1}$ 也半单，它把 $A$ 同时作用于两帧，所以 $A$ 半单。$A$ 的一个 $m$ 次不可约分量给出 $T_A$ 的特征值 $\lambda$，满足 $\lambda+\lambda^{-1}=\zeta\in\mathbb F_{2^m}^\times$，$\lambda$ 的阶整除 $2^m-1$ 或 $2^m+1$；$A$ 的零分量上阶为 $1$。
+再证必要性。若某态的周期为 $2^{d+1}-1$，它就是映射 $T_A$ 的阶。阶为奇数使 $T_A$ 半单，$T_A\oplus T_A^{-1}$ 也半单，它把 $A$ 同时作用于两帧，所以 $A$ 半单。$A$ 的一个 $m$ 次不可约分量给出 $T_A$ 的特征值 $\lambda$，满足 $\lambda+\lambda^{-1}=\zeta\in\mathbb F_{2^m}^\times$，$\lambda$ 的阶整除 $2^m-1$ 或 $2^m+1$。$A$ 没有零分量，因为 $T_A$ 在零分量上只是对调两帧，阶为 $2$。所以 $T_A$ 的阶是各个 $\lambda$ 的阶的最小公倍数，前一种 $\lambda$ 的阶小于 $2^m$。
 
 把后一种 $m$ 按所含 $2$ 的幂次 $v$ 分类，同类的各个 $2^m+1$ 有不小于 $3$ 的公因子，所以阶至多为 $2^d\prod_v(1+2^{-m_v})$，$m_v$ 是第 $v$ 类中最小的次数。令 $k$ 为使 $m_k=2^k$ 不成立的最小指标，$u=2^{-2^k}$，前 $k$ 个因子之积是 $2(1-u)$，且 $d\ge2^k-1$。
 
