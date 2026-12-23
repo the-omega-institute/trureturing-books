@@ -217,6 +217,30 @@ For odd $b=2h+1$ and $D\ge k$, put $x_i=t_i-h$. The [odd-width attainment criter
 
 The [sharp half-width family](lean:D5/S3/Combinatorics/Polycubes/OddBoundaryCapacity.family_attainment) has $m+1$ bilateral axes for $m\ge3$, all left margins one, right margins $(m,2,\ldots,2)$, and $D=2m+1$. The complementary capacities sum to $4m+1<2D$, yet the lower bound is attained exactly for $h<m-1$. For the small half-widths, use the direction positive on all last $m$ axes and negative on the first, together with the $m$ directions positive on the first and one last axis. If all these directions missed an integer probe, write $y_i=-x_i$ and $H=\sum_{j\ge1} y_j$. Then $H-y_0\ge1$ and $y_0+2y_j-H\ge1$ for each $j$. Summing forces $y_0\ge m-1$. At $m=3$ the width-three example attains the bound at tick $17$ despite having no complementary feasible pair. The sign family here is a weighted threshold family (Johan Håstad, [*On the Size of Weights for Threshold Gates*](https://www.csc.kth.se/~johanh/threshweights.pdf), §1). The claim concerns this particular finite Manhattan model with full source blocks and no walls.
 
+The sign criterion also determines how optimal timing scales with refinement. Fix the coarse rectangle, target, and reachable nearest source distance $D\ge k$. Let $Q=\operatorname{conv}\{\sigma:T(\sigma)\ge D\}\subseteq\mathbb{R}^k$ and define its distance from zero in the $L^1$ norm by
+
+$$
+\delta=\min_{v\in Q}\sum_{i\in B}|v_i|,\qquad \rho=D-\frac{k}{2}+\frac{\delta}{2}.
+$$
+
+The [origin criterion](lean:D5/S3/Combinatorics/Polycubes/ConvexFillRate.complementary_iff_origin) identifies exactly when $\delta=0$ in this margin-threshold family. If a feasible complementary pair exists, its midpoint is zero. Otherwise every feasible direction has $T(\sigma)-T(-\sigma)\ge1$, so the linear functional $\sigma\mapsto\sum_i (R_i-L_i)\sigma_i$ is at least one throughout $Q$ and excludes the origin.
+
+::: {.theorem #thm-ch38-cooperative-fill-convex-rate lean="D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate" title="Optimal fine-grid timing at growing block width"}
+For every positive integer block width $b$, let $F_b$ be the least first full-target tick achievable by an admissible whole-source-block configuration at nearest coarse distance $D$. Then
+
+$$
+b\rho-\frac{\delta}{2}\le F_b\le b\rho+\frac{k-\delta}{2},\qquad \lim_{b\to\infty}\frac{F_b}{b}=\rho.
+$$
+:::
+
+::: {.proof}
+Use the doubled centered probe coordinate $z_i=2t_i-(b-1)$ and write $r=b-1$. The sum of bilateral savings of direction $\sigma$ is $(kr+\sigma\cdot z)/2$. For every allowed probe some feasible sign satisfies $\sigma\cdot z\ge-r\delta$, since any point of $Q$ of minimum $L^1$ norm satisfies that inequality and is a convex combination of feasible signs. Conversely, separate $Q$ from the open $L^1$ ball of radius $\delta$ when $\delta>0$. Normalize the separating functional so each coefficient has magnitude at most one and its value on $Q$ is at least $\delta$ (Boyd and Vandenberghe, [*Convex Optimization*](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf), §2.5.1). The negative functional scaled by $r$ can be rounded into the probe grid with coordinate error at most one. At that probe every feasible dot product is at most $-r\delta+k$. If $\delta=0$, the continuous centered point zero gives the same rounding bound. Substituting these two estimates into the exact timing criterion gives the stated interval. Its width is $k/2$ ticks, independent of $b$, so division by $b$ gives the limit.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Thus the loss of advance when a complementary pair is absent grows linearly with fine resolution, even though small odd widths can still attain the universal lower threshold. The limit holds with $D,L,R$ fixed; changing the coarse geometry with $b$, wall masks, and partial initial source occupancy are outside these hypotheses.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
