@@ -1,6 +1,6 @@
 # E.8.1.20 Sharp Real Jung Bounds and Schatten Separations {#sec-appe-lp-jung-schatten}
 
-How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A separate account of the sites with very small weights extends the quartic value to every list size, by a manual derivation. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at exponent three, it is strictly larger at every exponent above three for lists of four or six sites, and at exponent four it obeys an explicit upper bound. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 For a nonempty list $X=(X_1,\ldots,X_k)$ in a normed space $E$, write $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$ and $R_p(X;z)=\max_i\|X_i-z\|^p$. A coefficient $c$ is admissible if every such list has an ambient center $z\in E$ with $R_p(X;z)\le c\Delta_p(X)$. Write $J_k(E)$ for the supremum of the minimum radius divided by the diameter over positive-diameter lists. Repeated sites allow shorter nonempty lists to be padded, and a zero-diameter list is centered at its common site. All finite-dimensional minima exist because the maximum site cost is continuous and tends to infinity with the norm of the center. This makes $J_k(E)^p$ the least admissible coefficient whenever positive-diameter lists exist.
 
@@ -101,50 +101,7 @@ There is a five-site list $X$ in real $\ell_4^{20}$ with $\|X_i\|_4^4=8$ for all
 For the five-site ordered-pair cloud, the site and pair powers are $8$ and $44$. The opposite entries cancel in the cube sum and the average-cost argument forces radius power at least $8$ at every center. Thus $8/44$ matches [@thm-appe-lp-jung-l4-five-upper]. The full proof is checked by the Lean kernel.
 :::
 
-**Every list length (`manual derivation`).** The estimate above first uses the $\lambda$ inequality to exclude weights below $1/(8k)$, and that substitution was made only for $k=4,5$. The coordinatewise inequality below accounts for such sites separately and gives $M\ge2F/k$ directly for every $k\ge2$. This derivation is not formalized and is not counted as Lean-verified.
-
-First discard zero weights. Let $I=\{i:\mu_i>0\}$ and $k'=|I|$. The quantities $W$, $M$, $P$ and the cubic balance involve only the sites in $I$, all of which are active, and $P\ge1/k'$. Assume from now on that every $\mu_i>0$ and write $k$ for $k'$. Since $c_k=(k-1)/(2(k+6))$ increases with $k$, the bound $F\le c_{k'}D$ obtained for $I$ also gives the bound at the original list length.
-
-Keep $b_i=\mu_i^{1/3}$, $q=k^{-1/3}$ and $v_i=(b_ia_{it})^2$, put $\tau=q/2$, and split the sites into $H=\{i:b_i\ge\tau\}$ and $L=\{i:b_i<\tau\}$. In a fixed coordinate,
-
-$$
-\Bigl(\sum_i b_iv_i\Bigr)^2+8\tau^3\sum_{j\in L}\frac{v_j^2}{b_j}
-\ge 8\tau\sum_{i\in H}(b_i-\tau)v_i^2 .
-$$
-
-To prove this, write $T=\sum_{i\in H}(b_i-\tau)v_i$, $S_H=\sum_{i\in H}v_i$, $y=\sum_{j\in L}b_jv_j$, $z=\sum_{j\in L}v_j^2/b_j$ and $Y=\tau S_H+y$. Then $\sum_ib_iv_i=T+Y$ and $(T+Y)^2=4TY+(T-Y)^2$. If $S_H=0$, the right side vanishes. Otherwise take a site of $H$ with the largest $v_i$, write $v_0$ and $b_0$ for its value and coefficient, and put $x=S_H-v_0$ and $d=v_0-x$. Every other site of $H$ has $v_i\le v_0$ and $v_i\le x$, so $Y\ge\tau S_H\ge2\tau v_i$. The maximizing site has $Y=2\tau v_0-(\tau d-y)$. Hence
-
-$$
-4TY\ge 8\tau\sum_{i\in H}(b_i-\tau)v_i^2-4(b_0-\tau)v_0(\tau d-y).
-$$
-
-If $\tau d\le y$, the inequality follows. Suppose $\tau d>y$, so $0<d\le v_0$. If $b_0\ge9\tau$, then $T\ge(b_0-\tau)v_0$ and $Y<2\tau v_0$ give $(T-Y)^2\ge(b_0-3\tau)^2v_0^2\ge4\tau(b_0-\tau)v_0^2$, which is at least the subtracted term. If $b_0<9\tau$, cubic balance gives $v_0^{3/2}\le x^{3/2}+\sum_{j\in L}v_j^{3/2}$. Since $x\le v_0$, we have $x^{3/2}\le xv_0^{1/2}$ and therefore $dv_0^{1/2}\le v_0^{3/2}-x^{3/2}$. Cauchy–Schwarz gives $\sum_{j\in L}v_j^{3/2}\le(yz)^{1/2}$, so $d^2v_0\le yz$. Thus $y>0$ and
-
-$$
-8\tau^3z\ge\frac{8\tau^3d^2v_0}{y}\ge4(b_0-\tau)v_0(\tau d-y),
-$$
-
-where the last step uses $y(\tau d-y)\le\tau^2d^2/4$ and $b_0-\tau<8\tau$.
-
-Now sum over coordinates. From $\sum_tv_{it}^2=b_i^4F$ and $8\tau^3=1/k$,
-
-$$
-M\ge F\Bigl[\sum_{i\in H}(4qb_i-2q^2)b_i^4-\frac1k\sum_{j\in L}\mu_j\Bigr].
-$$
-
-The termwise estimate above gives $(4qb_i-2q^2)b_i^4\ge4\mu_i/k-2/k^2$. With $n=|L|$ and $s=\sum_{j\in L}\mu_j$, the bracket is at least $2/k+2n/k^2-5s/k$. Every weight in $L$ is below $\tau^3=1/(8k)$, so $5s/k\le5n/(8k^2)$ and $M\ge2F/k$. Then $W=F+3M$ and $P\ge1/k$ give $(1+6/k)F\le(1-1/k)D/2$, that is, for every $k\ge2$,
-
-$$
-F\le\frac{k-1}{2(k+6)}D .
-$$
-
-For $p=4$ the ordered-pair cloud has site cost $2(k-1)$ and pair cost $4(k+6)$, and every center has maximal site cost at least $2(k-1)$. Together with the approximation and conditional-expectation arguments at the start of this section, for every $k\ge2$,
-
-$$
-J_k(L_4)^4=\frac{k-1}{2(k+6)} .
-$$
-
-At $k=2$ this is the midpoint value $1/16$, and at $k=4,5$ it is the frozen $3/20$ and $2/11$.
+**Every list length (`manual derivation`).** The estimate above first uses the $\lambda$ inequality to exclude weights below $1/(8k)$, and that substitution was made only for $k=4,5$. The manual derivation at the end of E.8.1.20.3 does not need this step. It gives $M\ge2F/k$ directly for every $k\ge2$, and hence $J_k(L_4)^4=(k-1)/(2(k+6))$; at $k=2$ this is the midpoint value $1/16$.
 
 ## E.8.1.20.3 A sextic bound from coordinate midranges
 
@@ -155,6 +112,96 @@ For any integer $d\ge0$, every four-site list $X$ in real $\ell_6^d$ has a cente
 ::: {.proof #pf-appe-lp-jung-l6-four-upper}
 Take $z_t$ to be the midpoint of the minimum and maximum at coordinate $t$. If $X_{it}\ge z_t$, its residual is at most half its distance to the minimum. If $X_{it}\le z_t$, use the maximum. In either case the sixth power of the residual is at most $2^{-6}\sum_{j\ne i}|X_{it}-X_{jt}|^6$, since the selected distance is either zero or appears in the sum. Summing coordinates gives at most $2^{-6}$ times three pair costs, each bounded by $\Delta_6(X)$. The full proof is checked by the Lean kernel.
 :::
+
+**Every list length and every real exponent from two on (`manual derivation`).** The coefficient $3/64$ of [@thm-appe-lp-jung-l6-four-upper] is not optimal. Let $p\ge2$ be a real number. The estimate below gives $F\le\frac{k-1}{2(k-2+2^{p-1})}\Delta_p(X)$ for every $k\ge2$, and the ordered-pair cloud attains this bound. This derivation is not formalized and is not counted as Lean-verified.
+
+The minimizing center and the weights of E.8.1.20.1 exist for every $p>1$: the coordinate cost $|a|^p$ is continuously differentiable with derivative $p\,a|a|^{p-2}$, and the argument is unchanged. So $\sum_i\mu_ia_{it}|a_{it}|^{p-2}=0$ in every coordinate, and $W\le(1-P)\Delta_p(X)/2\le(1-1/k)\Delta_p(X)/2$.
+
+For real numbers $a,b$ put
+
+$$
+\kappa(a,b)=|a-b|^p-|a|^p-|b|^p+p\bigl(a|a|^{p-2}b+b|b|^{p-2}a\bigr).
+$$
+
+Fix a coordinate and drop the index $t$. Write $m=\sum_i\mu_i|a_i|^p$ and $K=\sum_{i,j}\mu_i\mu_j\kappa(a_i,a_j)$, where the sum runs over all ordered pairs, including $i=j$. When $|a_i-a_j|^p$ is summed with the weights $\mu_i\mu_j$, the balance condition removes the mixed terms, so this coordinate contributes $2m+K$ to $2W$. Since $\sum_tm_t=F$, summing over the coordinates gives $2W=2F+\sum_tK_t$.
+
+Let $S=\sum_i|a_i|^p$, summed over all $k$ sites without weights. We show that
+
+$$
+K\cdot S\ge(2^p-4)\,m^2 .
+$$
+
+For $p=2$ one has $\kappa(a,b)=2ab$ and $K=2(\sum_i\mu_ia_i)^2\ge0$, which is the claim. Let $p>2$. One has $\kappa(a,0)=0$, $\kappa(-a,-b)=\kappa(a,b)$ and $\kappa(a,a)=(2p-2)|a|^p$. Sites with $a_i=0$ therefore contribute to none of the terms, and the sums below run over the sites with $a_i\ne0$. For $a,b>0$ put $\omega(a,b)=\kappa(a,-b)=(a+b)^p-a^p-b^p-p(a^{p-1}b+ab^{p-1})$. At the end of the derivation it is shown that
+
+$$
+\omega(a,b)=p(p-1)(p-2)(p-3)\int_0^a\!\!\int_0^b(a-\sigma)(b-\tau)(\sigma+\tau)^{p-4}\,d\tau\,d\sigma .
+$$
+
+The Cauchy–Schwarz inequality gives $m^2\le S\sum_i\mu_i^2|a_i|^p$ for every $p$.
+
+Suppose first that $2<p\le3$. For $a,b>0$ put $\theta(a,b)=(a+b)^p+|a-b|^p-2a^p-2b^p$, so that $\kappa(a,b)=\theta(a,b)-\omega(a,b)$ and $\theta(a,a)=(2^p-4)a^p$. Here $\theta\ge0$: the power mean inequality gives $\frac12\bigl[(a+b)^p+|a-b|^p\bigr]\ge(a^2+b^2)^{p/2}$, and $(a^2+b^2)^{p/2}\ge a^p+b^p$. Let $\varepsilon_i=\pm1$ be the sign of $a_i$. Then
+
+$$
+K=\sum_{\varepsilon_i=\varepsilon_j}\mu_i\mu_j\,\theta(|a_i|,|a_j|)-\sum_{i,j}\varepsilon_i\varepsilon_j\mu_i\mu_j\,\omega(|a_i|,|a_j|),
+$$
+
+where the first sum runs over the ordered pairs of sites with the same sign and the second over all ordered pairs. For $p=3$ the function $\omega$ vanishes. For $2<p<3$ insert $(\sigma+\tau)^{p-4}=\Gamma(4-p)^{-1}\int_0^\infty x^{3-p}e^{-x(\sigma+\tau)}\,dx$ into the integral for $\omega$. All integrands are positive, so the order of integration may be exchanged. Put $\Phi_a(x)=\int_0^a(a-\sigma)e^{-x\sigma}\,d\sigma$ and $c_p=p(p-1)(p-2)(3-p)/\Gamma(4-p)>0$. Since $0\le\Phi_a(x)\le\min(a^2/2,\,a/x)$, the integral below is finite, and
+
+$$
+-\sum_{i,j}\varepsilon_i\varepsilon_j\mu_i\mu_j\,\omega(|a_i|,|a_j|)=c_p\int_0^\infty x^{3-p}\Bigl(\sum_i\varepsilon_i\mu_i\Phi_{|a_i|}(x)\Bigr)^2dx\ge0 .
+$$
+
+All terms of the first sum are nonnegative. Keeping only those with $i=j$ gives $K\ge(2^p-4)\sum_i\mu_i^2|a_i|^p$, and the claim follows. The balance condition is not used in this step.
+
+Now let $p>3$. The integral for $\omega$ shows that $\omega\ge0$; in particular $c=\omega(1,1)=2^p-2-2p\ge0$. At the end of the derivation it is also shown that, for $a,b>0$,
+
+$$
+2(a^p+b^p)\,\omega(a,b)\ge c\,(ab)^{p-1}(a+b)^2 .
+$$
+
+Moreover $\kappa(a,b)\ge0$ when $a$ and $b$ have the same sign: for $0<b\le a$ and $x=b/a$, Bernoulli's inequality $(1-x)^p\ge1-px$ gives $\kappa(a,b)\ge a^px^{p-1}(p-x)\ge0$. Split the sites by the sign of $a_i$ into a positive and a negative side; write $\alpha_i>0$ for the values on the positive side and $\beta_j>0$ for the absolute values on the negative side. Then $K\ge(2p-2)\sum_i\mu_i^2|a_i|^p+2\Omega$, where $\Omega=\sum\mu_i\mu_j\,\omega(\alpha_i,\beta_j)$ is summed over $i$ on the positive side and $j$ on the negative side. The balance condition says that the two sides have the same sum $\sum\mu|a|^{p-1}$; call it $s$. If $s=0$, every site of positive weight has $a_i=0$, and $m=0$. Otherwise multiply the part of $m$ on the positive side by the sum $s$ of the negative side, and the part on the negative side by the sum $s$ of the positive side:
+
+$$
+ms=\sum\mu_i\mu_j(\alpha_i\beta_j)^{p-1}(\alpha_i+\beta_j),
+$$
+
+with the same range of summation as in $\Omega$. Apply the Cauchy–Schwarz inequality with the weights $\mu_i\mu_j(\alpha_i\beta_j)^{p-1}$, whose sum is $s^2$; this gives $m^2\le\sum\mu_i\mu_j(\alpha_i\beta_j)^{p-1}(\alpha_i+\beta_j)^2$. Since $c\ge0$ and $\omega\ge0$, the displayed inequality and $\alpha_i^p+\beta_j^p\le S$ give
+
+$$
+c\,m^2\le\sum\mu_i\mu_j\cdot2(\alpha_i^p+\beta_j^p)\,\omega(\alpha_i,\beta_j)\le2S\,\Omega .
+$$
+
+Adding this to $(2p-2)m^2\le(2p-2)S\sum_i\mu_i^2|a_i|^p$ gives the coefficient $(2p-2)+c=2^p-4$.
+
+Now sum over the coordinates. A coordinate with $S_t=0$ has $m_t=0$. On the others $K_t\ge(2^p-4)m_t^2/S_t$, and one more application of the Cauchy–Schwarz inequality gives $\sum_tK_t\ge(2^p-4)(\sum_tm_t)^2/\sum_tS_t$. The denominator is $\sum_i\|X_i-z\|_p^p\le kF$, so $\sum_tK_t\ge(2^p-4)F/k$. Hence
+
+$$
+\Bigl(1+\frac{2^{p-1}-2}{k}\Bigr)F\le W\le\Bigl(1-\frac1k\Bigr)\frac{\Delta_p(X)}{2},
+$$
+
+which is $F\le\frac{k-1}{2(k-2+2^{p-1})}\Delta_p(X)$.
+
+The ordered-pair cloud has site cost $2(k-1)$ and pair cost $2^{p+1}+4(k-2)$, and the average-cost argument of E.8.1.20.1 holds for every $p\ge1$. Together with the approximation and conditional-expectation arguments at the beginning of this section, for every real $p\ge2$ and every $k\ge2$,
+
+$$
+J_k(L_p)^p=\frac{k-1}{2(k-2+2^{p-1})} .
+$$
+
+For $p=2$ this is $(k-1)/(2k)$. For $p=4$ it is $(k-1)/(2(k+6))$, which at $k=4,5$ gives the values $3/20$ and $2/11$ of the frozen theorems; in the notation of E.8.1.20.2 one has $\kappa(a,b)=6a^2b^2$ and $\sum_tK_t=6M$, so the estimate is $M\ge2F/k$. For $p=6$ it is $(k-1)/(2(k+30))$, which at $k=4$ equals $3/68<3/64$.
+
+It remains to prove the integral for $\omega$ when $p>2$ and the displayed inequality when $p>3$. Put $r=p-2$. For $s\ge0$ and $t>0$ one has $\partial_t\bigl[(s+t)^r-s^r-t^r\bigr]=r\bigl[(s+t)^{r-1}-t^{r-1}\bigr]=r(r-1)\int_0^s(\sigma+t)^{r-2}\,d\sigma$. The function $(\sigma+\tau)^{r-2}$ is positive, and it is integrable over the rectangle $[0,s]\times[0,t]$ because $r>0$. The difference $(s+t)^r-s^r-t^r$ is continuous for $t\ge0$ and vanishes at $t=0$, and $t^{r-1}$ is integrable near $0$. Integrating in $t$ therefore gives $(s+t)^r-s^r-t^r=r(r-1)\int_0^s\!\int_0^t(\sigma+\tau)^{r-2}\,d\tau\,d\sigma$. In the same way $\omega(s,t)$ vanishes when $s=0$ or $t=0$, and its mixed derivative is $p(p-1)\bigl[(s+t)^r-s^r-t^r\bigr]$. Integrating once more and exchanging the order of integration gives the integral for $\omega$.
+
+Let $p>3$. Write $g=(ab)^{1/2}$, $a=ge^{u}$ and $b=ge^{-u}$, and rescale $\sigma$ by $a$ and $\tau$ by $b$:
+
+$$
+\omega(a,b)=p(p-1)(p-2)(p-3)\,g^p\int_0^1\!\!\int_0^1(1-\sigma)(1-\tau)\,(e^{u}\sigma+e^{-u}\tau)^{p-4}\,d\tau\,d\sigma .
+$$
+
+The weight $(1-\sigma)(1-\tau)$ is symmetric in $\sigma$ and $\tau$, so the last factor may be replaced by $E_u(\sigma,\tau)$, its average with $(e^{-u}\sigma+e^{u}\tau)^{p-4}$. At $u=0$ this is $E_0=(\sigma+\tau)^{p-4}$, and the integral with $E_0$ gives $\omega(g,g)=c\,g^p$.
+
+If $p\ge4$, write $e^{u}\sigma+e^{-u}\tau=2(\sigma\tau)^{1/2}\cosh(u+\delta)$ with $\delta=\frac12\ln(\sigma/\tau)$; exchanging $\sigma$ and $\tau$ replaces $\delta$ by $-\delta$. The function $\psi(v)=(\cosh v)^{p-4}$ is even and convex, since $\psi''(v)=(p-4)(\cosh v)^{p-6}\bigl(1+(p-4)\sinh^2v\bigr)\ge0$. So $u\mapsto\frac12[\psi(u+\delta)+\psi(u-\delta)]$ is even and convex, and therefore smallest at $u=0$. Thus $E_u\ge E_0$ and $\omega(a,b)\ge c\,(ab)^{p/2}$. The displayed inequality follows from $(ab)^{p/2-1}(a+b)^2\le4\bigl(\frac{a+b}{2}\bigr)^p\le2(a^p+b^p)$.
+
+If $3<p<4$, the function $z\mapsto z^{p-4}$ is convex on the positive axis, and the mean of $e^{u}\sigma+e^{-u}\tau$ and $e^{-u}\sigma+e^{u}\tau$ is $(\sigma+\tau)\cosh u$. So $E_u\ge(\cosh u)^{p-4}E_0$, and with $\cosh u=(a+b)/(2g)$ this is $\omega(a,b)\ge c\,(ab)^2\bigl(\frac{a+b}{2}\bigr)^{p-4}$. The displayed inequality then reduces to $(ab)^{p-3}\bigl(\frac{a+b}{2}\bigr)^{6-p}\le\frac{a^p+b^p}{2}$, which holds because $(ab)^{1/2}\le\frac{a+b}{2}$ and $\bigl(\frac{a+b}{2}\bigr)^p\le\frac{a^p+b^p}{2}$.
 
 ## E.8.1.20.4 Four Hermitian sites and complex ambient centers
 
@@ -215,6 +262,105 @@ For the same list $Y$ in $S_6^4$, every complex center $Z$ satisfies $R_6(Y;Z)\g
 This time the fifth powers sum to zero. The tangent argument gives $R_6(Y;Z)\ge3456$, and dividing by $53248$ yields $27/416$. The strict comparison with $3/64$ gives separation from [@thm-appe-lp-jung-l6-four-upper]. The full proof is checked by the Lean kernel.
 :::
 
+**No matrix separation at exponent three (`manual derivation`).** For every $k\ge2$, $J_k(S_3)^3=J_k(L_3)^3=(k-1)/(2(k+2))$. This derivation is not formalized and is not counted as Lean-verified.
+
+The key is a matrix form of the scalar inequality in the proof of [@thm-appe-lp-jung-l3-upper]. For Hermitian matrices $A,B$ of the same size, with $|A|=(A^2)^{1/2}$,
+
+$$
+\operatorname{Tr}|A-B|^3\ge\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3-3\operatorname{Tr}(A|A|B)-3\operatorname{Tr}(B|B|A).
+$$
+
+Put $S=|A|+|B|$ and $X=A-B$. Since $A$ commutes with $|A|$, cyclicity of the trace gives $\operatorname{Tr}(|A|X^2)=\operatorname{Tr}|A|^3-2\operatorname{Tr}(A|A|B)+\operatorname{Tr}(|A|B^2)$, and likewise for $|B|$. On the other hand $\operatorname{Tr}S^3=\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3+3\operatorname{Tr}(A^2|B|)+3\operatorname{Tr}(|A|B^2)$. Hence the right-hand side of the inequality equals $\frac32\operatorname{Tr}(SX^2)-\frac12\operatorname{Tr}S^3$. With $T=|X|$, so that $T^2=X^2$, the inequality becomes
+
+$$
+\operatorname{Tr}S^3-3\operatorname{Tr}(ST^2)+2\operatorname{Tr}T^3\ge0 .
+$$
+
+This is Klein's inequality for the positive semidefinite matrices $S,T$ and the convex function $t\mapsto t^3$. Take a unit eigenvector $\varphi$ of $T$ with eigenvalue $t\ge0$. Expanding $\varphi$ in eigenvectors of $S$ and using $s^3-t^3-3t^2(s-t)=(s-t)^2(s+2t)\ge0$ for each eigenvalue $s\ge0$ of $S$ gives $\langle\varphi,S^3\varphi\rangle\ge t^3+3t^2(\langle\varphi,S\varphi\rangle-t)$. Summing over an eigenbasis of $T$ proves it.
+
+Let the sites $X_i$ be Hermitian. Take a Hermitian center $Z$ minimizing $\max_i\operatorname{Tr}|X_i-Z|^3$, write $A_i=X_i-Z$, and let $F$ be the minimum. The function $Z\mapsto\operatorname{Tr}|X_i-Z|^3$ is convex and continuously differentiable with gradient $-3A_i|A_i|$. As in E.8.1.20.1, there are weights $\mu_i$ supported on the active sites with $\sum_i\mu_iA_i|A_i|=0$. Sum the inequality above over ordered pairs $i\ne j$ with weights $\mu_i\mu_j$. If the terms with $i=j$ are included, the right-hand sides total $2F$, because the balance condition cancels the mixed terms. Each term with $i=j$ equals $-4\mu_i^2F$. Hence $2W\ge(2+4P)F$, where $W=\sum_{i<j}\mu_i\mu_j\|X_i-X_j\|_3^3\le(1-P)\Delta_3(X)/2$. Therefore
+
+$$
+F\le\frac{1-P}{2(1+2P)}\Delta_3(X)\le\frac{k-1}{2(k+2)}\Delta_3(X).
+$$
+
+For a general list of complex matrices, replace each $X$ by the Hermitian matrix $\begin{pmatrix}0&X\\X^*&0\end{pmatrix}$, which doubles the cube of every distance. Take a center $\tilde Z$ of these Hermitian sites. Conjugation by $U=\operatorname{diag}(I,-I)$ sends every site to its negative, so the site costs at $-U\tilde ZU$ equal those at $\tilde Z$. The average of the two has only off-diagonal blocks and does not increase any site cost, and its upper right block is a center for the original list. Approximating the sites by finite-rank compressions, the argument given for $L_p$ at the start of this section carries the bound to $S_3$. Conversely, diagonal matrices embed $\ell_3^d$ isometrically in $S_3^d$, taking the diagonal part of a matrix does not increase the Schatten norm and fixes diagonal matrices, and replacing the diagonal entries by their real parts does not increase the distance to any real diagonal site, so the ordered-pair cloud keeps its minimal radius in the matrix space. Together with [@thm-appe-lp-jung-l3-attainment] this gives the equality.
+
+**The same witness at a general exponent (`manual derivation`).** For a general $p\ge1$ keep $\|A\|_p^p=\operatorname{Tr}((A^*A)^{p/2})$. The power sums in the table determine the spectra of both kinds of matrices. Direct computation gives $\operatorname{Tr}Y_i=0$ and $\operatorname{Tr}Y_i^2=24$, and with the entries $288$ and $3456$ of the table this yields $\sum_\lambda\lambda^2(\lambda^2-12)^2=0$, where $\lambda$ runs over the eigenvalues of $Y_i$. So the eigenvalues of $Y_i$ are $\pm2\sqrt3$ and a double zero. For $i\ne j$, the first and third powers of $Y_i-Y_j$ have trace zero, $\operatorname{Tr}(Y_i-Y_j)^2=64$, and with the entry $1792$ the characteristic polynomial is $x^4-32x^2+64$, with roots $\pm(2\sqrt3+2)$ and $\pm(2\sqrt3-2)$. Hence for every $p\ge1$,
+
+$$
+\|Y_i\|_p^p=2\cdot12^{p/2},\qquad
+\|Y_i-Y_j\|_p^p=2\bigl[(2\sqrt3+2)^p+(2\sqrt3-2)^p\bigr].
+$$
+
+For an arbitrary complex center $Z$, take $V_i=Y_i/(2\sqrt3)$. Its eigenvalues are $\pm1$ and a double zero, and $\sum_iV_i=0$. Hölder's inequality for Schatten norms gives $2^{1-1/p}\|Y_i-Z\|_p\ge\operatorname{Re}\operatorname{Tr}((Y_i-Z)V_i)=4\sqrt3-\operatorname{Re}\operatorname{Tr}(ZV_i)$. Averaging over $i$ removes the term containing $Z$, so $\max_i\|Y_i-Z\|_p\ge2^{1/p}\cdot2\sqrt3$, that is, $\max_i\|Y_i-Z\|_p^p\ge2\cdot12^{p/2}$. Therefore, for every $p\ge1$,
+
+$$
+J_4(S_p)^p\ge\frac{1}{(1+x)^p+(1-x)^p},\qquad x=3^{-1/2},
+$$
+
+which is $9/56$ at $p=4$ and $27/416$ at $p=6$.
+
+Let $k\ge4$, and suppose there is a $k\times k$ unitary matrix $U$ with zero diagonal whose off-diagonal entries all have modulus $(k-1)^{-1/2}$. Then the same lower bound holds with $x=(k-1)^{-1/2}$. Let $e_1,\ldots,e_k$ be the standard basis of $\mathbb C^k$, and put $f_i=Ue_i$ and $u_i=e_ie_i^*-f_if_i^*$. Since $\langle e_i,f_i\rangle=U_{ii}=0$, the eigenvalues of $u_i$ are $\pm1$ and zeros, and $\sum_iu_i=I-UU^*=0$. For $i\ne j$ write $u_i-u_j$ as $(e_ie_i^*+f_jf_j^*)-(e_je_j^*+f_if_i^*)$. Each of $e_i,f_j$ is orthogonal to each of $e_j,f_i$, so the two brackets act on two mutually orthogonal planes. When the inner product of two unit vectors has modulus $x$, the sum of the projections onto them has eigenvalues $1\pm x$ on the plane they span. So the eigenvalues of $u_i-u_j$ are $\pm(1+x)$, $\pm(1-x)$ and zeros, $\|u_i\|_p^p=2$, and $\|u_i-u_j\|_p^p=2[(1+x)^p+(1-x)^p]$. Replacing both $Y_i$ and $V_i$ by $u_i$ in the Hölder argument above gives $\max_i\|u_i-Z\|_p^p\ge2$ for every center $Z$. For $k=6$ one may take $U=C/\sqrt5$, where $C$ is the symmetric matrix with zero diagonal whose first row is $(0,1,1,1,1,1)$ and whose remaining $5\times5$ block is the circulant matrix with first row $(0,1,-1,-1,1)$. For $k=3$ there is no such matrix: the inner product of two rows would consist of a single non-zero term.
+
+By the derivation at the end of E.8.1.20.3, $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))=1/(2+(2^p-2)x^2)$ for every real $p\ge2$, with the same $x$. For fixed $0<x<1$, which of the two values is larger is decided by the sign of
+
+$$
+h(p)=2+(2^p-2)x^2-(1+x)^p-(1-x)^p .
+$$
+
+The function $h$ is an exponential sum with four terms. By induction with Rolle's theorem, an exponential sum with $n$ terms has at most $n-1$ real zeros counted with multiplicity. Here $h(1)=h(2)=h(3)=0$, and $h(p)\to+\infty$ as $p\to\infty$. So $h>0$ for $p>3$ and $h<0$ for $2<p<3$. Hence for $k=4$, for $k=6$, and for every other $k$ that admits such a matrix $U$, $J_k(S_p)>J_k(L_p)$ at every real exponent $p>3$, while the two are equal at $p=3$. For $2<p<3$ the matrix witness stays strictly below the real value.
+
+**An upper bound on the matrix side for exponent four (`manual derivation`).** For every $k\ge2$ one has $J_k(S_4)^4\le\frac{k(k-1)}{2(k+2)^2}$. For $k=4$, together with [@thm-appe-lp-jung-s4-four-lower], this gives $9/56\le J_4(S_4)^4\le1/6$. This derivation is not formalized and is not counted as Lean-verified.
+
+The reduction from complex matrices to Hermitian ones and the passage to $S_4$ are the same as in the cubic case, with fourth powers in place of third powers. So let the sites $X_i$ be Hermitian matrices, take a Hermitian center $Z$ minimizing $\max_i\operatorname{Tr}(X_i-Z)^4$, put $A_i=X_i-Z$, and let $F$ be the minimum. The cost $Z\mapsto\operatorname{Tr}(X_i-Z)^4$ is convex and continuously differentiable with gradient $-4A_i^3$, so there are weights $\mu_i\ge0$ with $\sum_i\mu_i=1$, supported on the active sites, such that $\sum_i\mu_iA_i^3=0$. Sites of weight zero play no role below; let all sums run over the sites with $\mu_i>0$, of which there are at most $k$, and each of which has $\operatorname{Tr}A_i^4=F$. Put
+
+$$
+Q=\sum_i\mu_iA_i^2,\qquad T=\operatorname{Tr}Q^2,\qquad E=\sum_{i,j}\mu_i\mu_j\operatorname{Tr}(A_iA_jA_iA_j).
+$$
+
+By the cyclicity of the trace, $\operatorname{Tr}(A-B)^4=\operatorname{Tr}A^4+\operatorname{Tr}B^4-4\operatorname{Tr}(A^3B)-4\operatorname{Tr}(AB^3)+4\operatorname{Tr}(A^2B^2)+2\operatorname{Tr}(ABAB)$ for Hermitian $A,B$. Sum over all ordered pairs with the weights $\mu_i\mu_j$. The balance condition removes the terms that contain a cube, since for example $\sum_{i,j}\mu_i\mu_j\operatorname{Tr}(A_i^3A_j)=\operatorname{Tr}\bigl((\sum_i\mu_iA_i^3)(\sum_j\mu_jA_j)\bigr)=0$. This gives $2W=2F+4T+2E$, that is, $W=F+2T+E$, where $W=\sum_{i<j}\mu_i\mu_j\|X_i-X_j\|_4^4\le\bigl(1-\sum_i\mu_i^2\bigr)\Delta_4(X)/2$ and $\sum_i\mu_i^2\ge1/k$.
+
+The first estimate uses pairs. For real $\lambda$ the matrix $K_{ij}=\frac12(A_iA_j+A_jA_i)+\frac\lambda2(A_i^2+A_j^2)$ is Hermitian, so $\operatorname{Tr}K_{ij}^2\ge0$. Expanding and summing over all ordered pairs with the weights $\mu_i\mu_j$, the balance condition again removes the terms with a cube, and the sum equals $\frac12(E+T)+\frac{\lambda^2}{2}(F+T)$. The terms with $i=j$ contribute $(1+\lambda)^2F\sum_i\mu_i^2$, and the others are nonnegative. Hence
+
+$$
+E+(1+\lambda^2)T\ge\Bigl[2(1+\lambda)^2\sum_i\mu_i^2-\lambda^2\Bigr]F .
+$$
+
+The second estimate is $T\ge2F/k$. Write $A_i=P_i-N_i$ with positive semidefinite $P_i,N_i$ and $P_iN_i=0$. Then $A_i^2=P_i^2+N_i^2$, $A_i^3=P_i^3-N_i^3$ and $A_i^4=P_i^4+N_i^4$. The balance condition says that $\sum_i\mu_iP_i^3$ and $\sum_i\mu_iN_i^3$ are the same matrix; call it $B$. Put $Q_+=\sum_i\mu_iP_i^2$ and $Q_-=\sum_i\mu_iN_i^2$, so that $Q=Q_++Q_-$, and, without weights,
+
+$$
+\mathcal P=\Bigl(\sum_iP_i^4\Bigr)^{1/2},\qquad \mathcal N=\Bigl(\sum_iN_i^4\Bigr)^{1/2},\qquad R_+=\operatorname{Tr}\mathcal P^2,\qquad R_-=\operatorname{Tr}\mathcal N^2 .
+$$
+
+Then $R_++R_-=\sum_i\operatorname{Tr}A_i^4\le kF$. The square root preserves the order of positive semidefinite matrices: if $0\le X\le Y$ and $v$ is a unit eigenvector of $D=Y^{1/2}-X^{1/2}$ with eigenvalue $\delta$, then $Y-X=Y^{1/2}D+DX^{1/2}$ gives $0\le\langle v,(Y-X)v\rangle=\delta\langle v,(Y^{1/2}+X^{1/2})v\rangle$; if the last factor is zero then $Y^{1/2}v=X^{1/2}v=0$ and $\delta=0$, and otherwise $\delta\ge0$. Applying this twice to $P_i^4\le\mathcal P^2$ gives $P_i\le\mathcal P^{1/2}$, and likewise $N_i\le\mathcal N^{1/2}$.
+
+Let $F_+=\sum_i\mu_i\operatorname{Tr}P_i^4$ and $F_-=\sum_i\mu_i\operatorname{Tr}N_i^4$, so that $F=F_++F_-$. From $P_i\le\mathcal P^{1/2}$ one gets $\operatorname{Tr}P_i^4=\operatorname{Tr}(P_i^{3/2}P_iP_i^{3/2})\le\operatorname{Tr}(\mathcal P^{1/2}P_i^3)$, so
+
+$$
+F_+\le\operatorname{Tr}(\mathcal P^{1/2}B)=\sum_j\mu_j\operatorname{Tr}(\mathcal P^{1/2}N_j^3)\le\sum_j\mu_j\operatorname{Tr}(N_j\mathcal P^{1/2}N_j\mathcal N^{1/2}),
+$$
+
+where the last step uses $\operatorname{Tr}(\mathcal P^{1/2}N_j^3)=\operatorname{Tr}(C_jN_j)$ with $C_j=N_j\mathcal P^{1/2}N_j\ge0$, together with $\operatorname{Tr}(C_jN_j)=\operatorname{Tr}(C_j^{1/2}N_jC_j^{1/2})\le\operatorname{Tr}(C_j^{1/2}\mathcal N^{1/2}C_j^{1/2})$, which follows from $N_j\le\mathcal N^{1/2}$. The Cauchy–Schwarz inequality for the trace inner product gives $\operatorname{Tr}(N_j\mathcal P^{1/2}N_j\mathcal N^{1/2})=\operatorname{Tr}((\mathcal P^{1/2}N_j)^*(N_j\mathcal N^{1/2}))\le[\operatorname{Tr}(N_j^2\mathcal P)\operatorname{Tr}(N_j^2\mathcal N)]^{1/2}$, and the Cauchy–Schwarz inequality over $j$ with the weights $\mu_j$ then gives $F_+\le[\operatorname{Tr}(Q_-\mathcal P)\operatorname{Tr}(Q_-\mathcal N)]^{1/2}$. In the same way $F_-\le[\operatorname{Tr}(Q_+\mathcal P)\operatorname{Tr}(Q_+\mathcal N)]^{1/2}$. For every $t>0$ the inequality between the geometric and the arithmetic mean therefore gives
+
+$$
+F\le\tfrac12\operatorname{Tr}\bigl(Q\,(t\mathcal P+\mathcal N/t)\bigr)\le\tfrac12\,T^{1/2}\,\bigl[t^2R_++R_-/t^2+2\operatorname{Tr}(\mathcal P\mathcal N)\bigr]^{1/2},
+$$
+
+and $\operatorname{Tr}(\mathcal P\mathcal N)\le(R_+R_-)^{1/2}$. If $R_+=0$ or $R_-=0$, then all $P_i$ or all $N_i$ vanish, so $B=0$, all $A_i$ vanish and $F=0$. Otherwise take $t^2=(R_-/R_+)^{1/2}$: the bracket is at most $4(R_+R_-)^{1/2}\le2(R_++R_-)$. Hence $F^2\le\frac12T(R_++R_-)\le\frac12kTF$, which is $T\ge2F/k$. The same argument without the equal traces gives $\operatorname{Tr}(Q^2)\sum_i\operatorname{Tr}A_i^4\ge2\bigl(\sum_i\mu_i\operatorname{Tr}A_i^4\bigr)^2$, with equality for $A_2=-A_1$ and $\mu_1=\mu_2=\frac12$.
+
+Now take $\lambda=2/k$. Since $k\ge2$, one has $1-\lambda^2\ge0$, so the estimate $T\ge2F/k$ may be multiplied by $1-\lambda^2$. By the two estimates and $\sum_i\mu_i^2\ge1/k$,
+
+$$
+2T+E=(1-\lambda^2)T+\bigl[E+(1+\lambda^2)T\bigr]\ge\Bigl[\frac{2(1-\lambda^2)}{k}+\frac{2(1+\lambda)^2}{k}-\lambda^2\Bigr]F=\Bigl(\frac4k+\frac4{k^2}\Bigr)F .
+$$
+
+So $\frac{(k+2)^2}{k^2}F\le W\le\bigl(1-\frac1k\bigr)\frac{\Delta_4(X)}{2}$, that is,
+
+$$
+F\le\frac{k(k-1)}{2(k+2)^2}\,\Delta_4(X).
+$$
+
 ::: {.problem #prob-appe-lp-jung-schatten title="Exact Schatten radii and separation at general exponents"}
-The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.2 gives $J_k(L_4)^4=(k-1)/(2(k+6))$ for $k\ge2$. On the matrix side they give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. Determine the exact values of $J_4(S_4)$ and $J_4(S_6)$ and the exponents $p$ for which $J_4(S_p)>J_4(L_p)$.
+The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give three results. For $k\ge2$, $J_k(S_3)=J_k(L_3)$. When $k=4$, $k=6$, or $k$ admits a unitary matrix of the kind described there, $J_k(S_p)>J_k(L_p)$ at every real $p>3$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$, so that $9/56\le J_4(S_4)^4\le1/6$. Determine the exact values of $J_4(S_4)$ and $J_4(S_6)$; is $J_4(S_4)^4=9/56$? For $2<p<3$ and $k\ge3$, can $J_k(S_p)$ exceed $J_k(L_p)$? The matrix witness above gives no separation in that range. Is $J_3(S_p)=J_3(L_p)$ for $p>3$?
 :::
