@@ -72,6 +72,26 @@ $$
 注意与选择的 $s \oplus 42$ 掩码逐位同一（`NUM` / `MODEL`）：在 $64$ 格紫色圆环与琥珀色目标 $s = 19$ 下，上排青色注意掩码与下排品红旋前选择掩码升起完全相同的一组翻转位（$111001 = 111001$，$64 / 64$ 全相符）；可切换目标 $s \in \{0, 7, 19, 42, 63\}$。
 :::
 
+**移焦的账单（`手工推导`）。** 把焦点从 $s_1$ 移到 $s_2$ 时，图卡标签的变换是平移 $T_{s_2} \circ T_{s_1}(w) = w \oplus s_1 \oplus s_2$，它是 `64` 个标签的置换，不抹除信息。原胞里的转向掩码则还要计入进动。设某一拍的旋前中间转向字是 $s_1$，从该拍起共进动 $k$ 次，其间没有再改位，此时腹内字是 $\mathcal{R}_{\omega,42}^{k}(s_1)$，使下一个旋前中间转向字等于 $s_2$ 的掩码唯一：
+
+$$
+\Delta \;=\; \mathcal{R}_{\omega,42}^{k}(s_1) \oplus s_2.
+$$
+
+因为 $\mathcal{R}_{\omega,42}^{3} = \mathrm{id}_{64}$（式（38.53.3）），而 `42` 以外的内态都在长度为 `3` 的轨道上，这个掩码等于 $s_1 \oplus s_2$，当且仅当 $3 \mid k$ 或 $s_1 = 42$；紧接着在下一拍移焦时 $k = 1$，只有 $s_1 = 42$ 时两者才相同。掩码在事后仍保留，或能由保留的数据重算时，这次改位可逆。若掩码由本胞的腹内字算出（$\Delta = u_6 \oplus s_2$），事后又不保留，则一切 $u_6$ 都变成 $\mathcal{R}_{\omega,42}(s_2)$，丢失的信息是 $u_6$ 在其余保留数据下的条件熵，至多 `6` 比特。
+
+按[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)的式（38.54.3），移焦当拍的公开位 $p'_3$、$n'_3$ 与掩码的取值无关。到下一拍，旋前中间转向字取 $s_2$ 与仍取 $s_1$ 相比，本胞公开位置相差 $\mathbf{F}_3(n'_3, \mathcal{R}_{\omega,42}(s_1)) \oplus \mathbf{F}_3(n'_3, \mathcal{R}_{\omega,42}(s_2))$，邻胞的公开位置在这一拍仍不受影响。`NUM`：遍历全部 $8 \times 4096$ 组 $(n'_3; s_1, s_2)$，使这个差为零的有序对 $(s_1, s_2)$（含 $s_1 = s_2$ 的 `64` 对）在 $n'_3 \in \{0, 7\}$ 时各有 `512` 个，在其余六个位置各有 `640` 个；$s_1 \neq s_2$ 时，至少有一个位置 $n'_3$ 使这个差不为零。
+
+再看外围节点的折叠与展开。设两条深度为 $K$ 的聚焦路径前 $j$ 步相同，第 $j + 1$ 步分别进入旧焦点 $s_1$ 与新焦点 $s_2$（这里的下标区分新旧，不是路径的步数），记 $d = K - j - 1$。$d = 0$ 时活跃叶的集合不变，只换标签。$d \ge 1$ 时，旧焦点之下的 $63d + 1$ 片叶折成一个摘要，新焦点的摘要展开成同样多的叶，总数仍是 $63K + 1$。前文没有规定节点存放什么，也没有定义边界交换通量与截断；这里取定（`MODEL`）：通量是越过原胞边界的比特数，以香农熵 $H(\cdot)$ 计；截断是指至多只有 $C$ 比特能移出，存入事先复位的存储，其余进入初态与各项数据独立的热库；新叶内容 $Y$ 与它的摘要 $\sigma(Y)$ 都由原胞外的状态 $Z$ 决定，$Z$ 自身不变。记旧叶内容为 $X$，摘要为 $\sigma(X)$，原胞内其余保留的数据为 $A$，此外原胞内没有别的存放处。因为重折叠之后的全部状态要能决定 $X$，无损时至少要移出
+
+$$
+h \;=\; H\bigl(X \mid \sigma(X), A, Z\bigr)
+$$
+
+比特；因为 $Y$ 要由原胞内的数据与移入的信息算出，至少要移入 $H(Y \mid \sigma(Y), A, X)$ 比特；截断时，热库的熵至少增加 $h - C$ 比特，$h > C$ 时这才构成限制。若 $X$ 的各叶是独立均匀的 $b$ 比特，并与 $(A, Z)$ 独立，摘要取各叶的逐位异或，则 $h = 63db$，移出量的下界与整数 $C \le h$ 时的熵增下界都取得到。若 $X$ 能由 $\sigma(X)$、$A$、$Z$ 算出，则 $h = 0$。每叶至少 `1` 比特时，$63d + 1 \ge 64$ 片叶已放不进一枚 `12-bit` 原胞，所以 $h$ 的具体数值还取决于给原胞另配怎样的存储。
+
+若 $h > 0$，移出只能经由本胞每拍 `3` 比特的公开位置，并且此前本胞的 $(p_3, n_3, u_6)$ 与 $X$ 无关，则从第一个依赖 $X$ 的掩码写入那一拍算起，至少需要 $\lceil h/3 \rceil + 1$ 拍，因为当拍的公开位与掩码无关。这只是下界，没有说明邻胞能否收存这些比特。热库温度为 $T$ 时，每抹除 `1` 比特至少放热 $k_{\mathrm{B}} T \ln 2$（`文献结果`：Landauer 1961；Bennett 1973）。以上推导未形式化，不计入 Lean 验证。
+
 ### 38.57.2.2 第二与第三环（选择 → 去口吃经历 → 多对一固有时计数）：静止 64 态晶体上的去口吃商与 0 / 1 / 4 拍对比 {#sec-ch38-57-2-2}
 
 紧接着考察注意力—选择序列 $\boldsymbol{\Delta} = (\Delta_0,\dots,\Delta_{M-1}) \in \{0,\dots,63\}^M$ 如何直接生成“观察者经历了什么”以及“观察者经历了多少固有时”。在静止 `64` 态无时晶体上，采用[§38.53.1](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md#sec-ch38-53-1)以 `42` 为唯一不动点的 $120^\circ$ $\mathbb{F}_4^\times$ 伽罗瓦旋转 $\mathcal{R}_{\omega,42}$（单轴四进制轮换 $0 \mapsto 1 \mapsto 3 \mapsto 0$ 且固定 $2 \mapsto 2$，其逆算子 $\mathcal{R}_{\omega,42}^{-1} = \mathcal{R}_{\omega,42}^2$ 单轴映 $0 \mapsto 3 \mapsto 1 \mapsto 0$ 且 $2 \mapsto 2$），受控单步转移为 $w_{m+1} := \mathcal{R}_{\omega,42}(w_m \oplus \Delta_m)$。当外部步进指标 $m$ 递增而观察者读出的前后两帧毫无变化（$f_{m+1} = f_m$，在位字帧上等价于 $f_{m+1} \oplus f_m = 0$）时，寄存器内未发生任何可分辨物理事件；定义消去一切连续重复相邻帧的**去口吃（stuttering-quotient）经历序列** $\operatorname{stut}(f_0,\dots,f_M)$，并将该可分辨经历链的跃迁步数（作为去口吃经历上的多对一计数统计量）定义为模型层**内禀经历固有时** $\tau_{\mathrm{prop}}$（`NUM` + `MODEL`）：
@@ -183,13 +203,13 @@ $$
 1. **零浮点精确有限位算术（`手工推导` / `NUM`）**：局部图卡对合 $T_s^2 = \mathrm{id}_{64}$、$T_s(s) = 42$ 与穿孔像基数 `63`（全像 `63 + 1 = 64`）、线性聚焦计数 $N_{\mathrm{fovea}}(K) = 63K + 1$（`[1, 64, 127, 190, 253]` 对比 $64^4 = 16{,}777{,}216$）、外围无序异或恒归 `42`（环境异或恒归 $s$）、`64 / 64` 扇区旋前转向掩码同一 $\Delta_{\mathrm{attn}}(s) \equiv \Delta_{\mathrm{steer}}(s) = s \oplus 42$（及旋后逆旋挂载 $\Delta_{\mathrm{mount}}(g) = 42 \oplus \mathcal{R}_{\omega,42}^{-1}(g)$）、静止 `64` 态晶体上三条受控轨迹的 `0 / 1 / 4` 拍多对一去口吃计数、`[8, 24, 24, 8]` 跃迁壳与 $\tau_6(42) = 3$ 以及 $\mathcal{C}_{24}$ 上按 $W=24$ 系综闭合读出跨 $W \in \{0,6,12,18,24\}$ 的 `[0, 8, 8, 8, 0]` 谱（对比单点不商化 `[0, 8, 8, 8, 8]`，[@ex-ch38-foveated-observer-is-time-ten-channel-audit]）均为精确有限位算术事实；
 2. **中央凹信息膨胀与“观察者 $\equiv$ 时间”本体综合（`MODEL`）**：五元组模型 $\mathfrak{O}_{\mathrm{time}}$（[@def-ch38-foveated-observer-is-time-model]）、将宏观表观信息膨胀诠释为围绕有限注意力的 $63K + 1$ 按需分辨率显影、将 $s \oplus 42$ 掩码同一诠释为“注意力 = 选择”、将多对一去口吃跃迁计数诠释为内禀经历与固有时、以及由 $\tau_6(42) = 3$ 与 `[0, 8, 8, 8, 0]` 系综视界谱凝练“观察者 $\equiv$ 时间本身”，均属本书 **`MODEL`** 本体综合诠释而非由单纯整数计数自动推出的物理公理；
 3. **外部多分辨率视觉、时序逻辑去口吃等价、参与式宇宙、关系时间与余代数文献归属（`文献结果`）**：人类与计算视觉中围绕注视中心的中央凹多分辨率金字塔与按需渲染架构归属 P. J. Burt 与 E. H. Adelson（"The Laplacian pyramid as a compact image code", *IEEE Trans. Commun.* **31**(4), 532–540, 1983）及 B. Guenter 等（"Foveated 3D graphics", *ACM Trans. Graph.* **31**(6), 164, 2012）；状态序列时序逻辑中连续相等状态（口吃步 $f_{m+1} = f_m$）不贡献任何可观测时间跃迁的去口吃等价（stuttering equivalence）归属 L. Lamport（"What good is temporal logic?", *Information Processing 83*, IFIP, 657–668, 1983；"The temporal logic of actions", *ACM Trans. Program. Lang. Syst.* **16**(3), 872–923, 1994）；参与式观察者创生与“万物源于比特（It from Bit）”纲领、无时关系条件化及余归纳按需展开分别归属 J. A. Wheeler（"Law without law", 1983；"Information, physics, quantum: The search for links", in *Complexity, Entropy, and the Physics of Information*, Addison-Wesley, 3–28, 1990）、D. N. Page 与 W. K. Wootters（*Phys. Rev. D* **27**, 2885, 1983）、C. Rovelli（*Int. J. Theor. Phys.* **35**, 1637, 1996）及 J. J. M. M. Rutten（*Theor. Comput. Sci.* **249**, 3, 2000）；
-4. **跨原胞移焦热力学代价、多观察者去口吃洛伦兹同步与连续中央凹度规极限（`OPEN`）**：耦合晶格中注意力中心切换的耗散界、多观察者固有时互校准以及 $K \to \infty$ 连续中央凹黎曼／芬斯勒度规极限均严格保持为 **`OPEN`**（[@prob-ch38-foveated-attention-thermodynamics-and-multi-observer-time-sync]）。
+4. **跨原胞移焦热力学代价、多观察者去口吃洛伦兹同步与连续中央凹度规极限（`OPEN`）**：由耦合晶格动力学定出的移焦条件熵与多胞同时移焦时的可移出容量、多观察者固有时互校准以及 $K \to \infty$ 连续中央凹黎曼／芬斯勒度规极限均严格保持为 **`OPEN`**（[@prob-ch38-foveated-attention-thermodynamics-and-multi-observer-time-sync]）。
 :::
 
 ::: {.problem #prob-ch38-foveated-attention-thermodynamics-and-multi-observer-time-sync title="耦合晶格跨焦点移焦热力学账单、多观察者去口吃度量洛伦兹同步与连续中央凹度规极限（OPEN）"}
 将“注意力 = 选择 = 经历 = 时间 = 观察者”形式模型 $\mathfrak{O}_{\mathrm{time}}$ 推向多主体耦合晶格与连续流形极限时，三项前沿课题严格保持开放（`OPEN`）：
 
-1. **多原胞耦合可逆晶格中中央凹焦点从 $s_1$ 切换至 $s_2$ 的热力学代价与边界通量界**：在[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)的多观察者 `96-bit` 耦合晶格中，当观察者将旧焦点 $s_1$ 重新折叠回粗摘要节点并按 $s_1 \oplus s_2$ 掩码重展开新焦点 $s_2$ 时，维持无损可逆重折叠所需的最小边界交换通量与非理想截断下的兰道尔排热下界仍待定量刻画；
+1. **多原胞耦合可逆晶格中移焦账单的内容熵与多胞并发通量**：焦点从 $s_1$ 切换至 $s_2$ 的掩码与公开显露，以及给定节点内容分布时的通量与熵增下界，已在 38.57.2.1 节末给出。仍待给出的是：由[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)的多观察者 `96-bit` 耦合晶格动力学确定外围节点与摘要各存放什么，从而算出条件熵 $H(X \mid \sigma(X), A, Z)$；以及多枚原胞同时移焦、共用每胞 `3-bit` 的公开位置时，邻胞能无损收存多少移出的内容；
 2. **持不同注意力—选择策略的多观察者去口吃固有时洛伦兹同步与因果共识条件**：当两位相邻观察者在同一底晶格上分别执行粗直达策略（低 $\tau_{\mathrm{prop}}$）与细探索策略（高 $\tau_{\mathrm{prop}}$）并在公共边界重逢时，如何从去口吃跃迁度量严格导出离散双生子固有时差与多观察者洛伦兹协变时钟同步协议尚待证明；
 3. **聚焦深度 $K \to \infty$ 下的连续中央凹信息度规极限**：随着线性按需展开态数 $63K + 1$ 向深层连续缩放，离散重定中心图卡族 $\{T_s\}$ 在连续统极限下收敛向何种黎曼或芬斯勒连续中央凹度规（如共形光学度规或费希尔—拉奥［Fisher–Rao］注意力信息度规），仍是待解的几何分析问题。
 :::
