@@ -6,7 +6,7 @@
 
 遵循与[附录 E](appendix-e.md) 一致的三层认识论诚实契约（验证边界见[附录 C](appendix-c.md)）：以下五条核心定理全部对应所钉提交中经 Lean 4 内核检查的定理声明；各节配套的有限状态手算例与 H.6 节在同一泛螺线管上串联五条定理的综合算例均明确标定为**手工推导**，绝不将跨模块的实例化联系冒充为单条自动导出的总定理，亦不将代数核包含关系夸大为热力学时间箭头或有效重构算法。
 
-H.7 至 H.9 另收三节手工推导的技术证明，分别服务于[第 38.5 节](ch39-s13-single-cosmic-field-and-indra-net.md)、[第 38.13 节](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)与[第 39.20 节](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)；它们不在上述五条 Lean 定理之列。
+H.7 至 H.10 另收四节手工推导的技术证明，分别服务于[第 38.5 节](ch39-s13-single-cosmic-field-and-indra-net.md)、[第 38.13 节](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)、[第 39.20 节](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)与[第 38.2 节](ch39-s02-relations-as-entities.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -390,3 +390,23 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 长为 $L$ 的偶重字上，旋转的最小多项式与特征多项式都是 $b_L=(x^L+1)/(x+1)$。在 $\mathbb F_2$ 上，$(x+1)^2g_N=(x^2+1)^{N+1}+x^{N+2}+x^N$ 等于 $(x^N+1)(x^{N+2}+1)$，当且仅当 $(x^2+1)^{N+1}=x^{2N+2}+1$，即 $N+1$ 是 $2$ 的幂。所以拆分要求 $N=2^m-1$。
 
 反过来，此时 $N$ 为奇数，$b_N$ 与 $b_{N+2}$ 互素，两条带的直和也由一个向量生成，最小多项式同为 $g_N$，故与 $T$ 共轭；它的阶是互素的 $N$ 与 $N+2$ 之积。
+
+---
+
+## H.10 黄金读数分开两数的级数 {#sec-appendix-h-golden-readout-levels}
+
+第 $l$ 级读数 $\lfloor\varphi^l x\rfloor$ 只看得见 $x$ 落在哪一格 $[m/\varphi^l,(m+1)/\varphi^l)$。只有有限级读数的观察者，读到第几级才保证能把两数分开？本节证明[§38.2](ch39-s02-relations-as-entities.md)中黄金读数图之后的几句话（`手工推导`）。其中 $\varphi=(1+\sqrt5)/2$，$L_n$ 是卢卡斯数：$L_0=2$，$L_1=1$，$L_{n+1}=L_n+L_{n-1}$。要证的是：
+
+- 设 $0\le a<b$。若 $\varphi^l(b-a)\ge1$，第 $l$ 级分开两数；对任何 $l$，常数 $1$ 都不能再小，即使把前面各级一并用上；
+- 若还有 $b<1$、$b\ge\varphi^{-l}$，则 $\varphi^l(b-a)\ge\varphi^2/3$ 就保证第 $l$ 级或更早的某一级分开两数；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的；
+- $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种。
+
+把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便成为 $m\varphi^j$（$0\le j\le l$，$m\ge 1$），$[0,1)$ 成为 $[0,\varphi^l)$。小于 $\varphi^l$ 的 $m\varphi^j$ 必有 $j<l$，所以在这一段里可以允许一切 $j\ge 0$。不同 $j$ 的格界互不重合，因为 $\varphi$ 的非零整数次幂是无理数。若两数在第 $l$ 级及以前都不分开，它们就同在相邻两条格界之间的一个半开区间里。由取整即知，差至少为一格时第 $l$ 级必分开；取 $a=0$ 并让 $b$ 从下方趋于 $\varphi^{-l}$，可见常数 $1$ 不能再小。
+
+*上界。* 取 $n\ge 1$。Rayleigh（1894，§92a）指出：$0<x<1$ 为无理数时，任意两个相邻正整数之间恰有一个形如 $m/x$ 或 $m/(1-x)$ 的数。取 $x=1/\varphi$，则 $1-x=1/\varphi^2$，于是 $(n,n+1)$ 内恰有一个 $c=m\varphi^i$，$i\in\{1,2\}$。设 $c$ 到较近端点 $p\in\{n,n+1\}$ 的距离为 $t$，并记 $\beta=1/(3\varphi^2)$，则 $1-\beta=\varphi^2/3$。若 $t\ge\beta$，每一段至多长 $1-\beta$。若 $t<\beta$，记斐波那契数 $F_1=F_2=1$。对与 $i$ 同奇偶的 $j\ge i$，由 $\varphi^{-j}=(-1)^{j+1}(F_j\varphi-F_{j+1})$ 得 $\varphi^{-j}-F_j\varphi^{-i}\in\mathbb{Z}$，因此 $p+F_j\varphi^{j-i}(c-p)$ 是 $\varphi^j$ 的整数倍。这些点与 $c$ 在 $p$ 的同一侧，到 $p$ 的距离为 $r_jt$，$r_j=F_j\varphi^{j-i}$，相邻两个之比 $r_{j+2}/r_j=\varphi^2F_{j+2}/F_j$ 大于 $1$ 且不超过 $3\varphi^2$。取满足 $r_Jt<1$ 的最大 $J$，则 $r_Jt\ge\beta$。于是 $p$ 到 $c$ 的一段短于 $\beta$，相邻两点之间的一段短于 $1-\beta$，最后一段至多长 $1-\beta$。各段长都属于 $\mathbb{Z}[\varphi]$，而 $\varphi^2/3=(1+\varphi)/3$ 不属于它，所以每一段都严格短于 $\varphi^2/3$。条件 $b\ge\varphi^{-l}$ 排除了紧靠 $0$ 的第一格，结论得证。
+
+*常数最小。* 设 $M\equiv 6\pmod 8$。卢卡斯数模 $3$ 以 $8$ 为周期，依次为 $2,1,0,1,1,2,0,2$，故 $3\mid L_M$。取 $n+1=L_M/3$ 与 $l=M-2$，此时 $n+1<\varphi^l$。对 $0\le j<M$ 有 $L_M\varphi^{-j}=L_{M-j}-(-1)^j\varphi^{j-M}+\varphi^{-M-j}$。若 $j\ge 1$ 且某个 $m\varphi^j$ 落在 $(n,n+1)$ 内，则 $j\le M-3$，它到 $n+1$ 的距离 $s$ 等于 $\varphi^j$ 乘 $L_M\varphi^{-j}/3$ 的小数部分。当 $3\nmid L_{M-j}$ 时，小数部分至少为 $(1-\varphi^{-3})/3>0.254$，由 $s<1$ 得 $j\le 2$。当 $3\mid L_{M-j}$ 时，$j$ 是 $4$ 的倍数且 $M-j\ge 6$，小数部分大于 $0.98$，$s>1$，矛盾。取 $j=2$，由 $L_{M-2}\equiv 1\pmod 3$ 得 $s=\frac{\varphi^2}{3}(1-\sqrt5\,\varphi^{-M})$；由 $(n,n+1)$ 内只有一条 $j\in\{1,2\}$ 的格界，这就是其中唯一的格界。因此 $n+1$ 左侧有一段长为 $s$ 的空当，令 $M\to\infty$ 即知 $\varphi^2/3$ 不能再小。
+
+*读数串的个数。* 各级读数都随 $x$ 不减，不同的格给出不同的读数串。$[0,1)$ 内部没有第 $0$ 级的格界，第 $l\ge 1$ 级有 $\lfloor\varphi^l\rfloor$ 条，且彼此不重合，所以第 $0$ 至 $N$ 级共有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor$ 种读数串。由 $L_l=\varphi^l+(-1/\varphi)^l$，$l$ 为奇数时 $\lfloor\varphi^l\rfloor=L_l$，$l\ge 2$ 为偶数时 $\lfloor\varphi^l\rfloor=L_l-1$；再用 $\sum_{l=1}^{N}L_l=L_{N+2}-3$ 即得 $L_{N+2}-2-\lfloor N/2\rfloor$。这个数列收录于 OEIS A020956（下标为 $N+1$）。
+
+文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956).
