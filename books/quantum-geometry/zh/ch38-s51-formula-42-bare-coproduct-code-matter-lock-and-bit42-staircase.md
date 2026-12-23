@@ -75,6 +75,12 @@ $$
 `Ontology42` 全 `42 / 42` 地址逐项解码与回编双射核验（`NUM` / `MODEL`）：拨动琥珀色地址游标遍历青色 `[0..15]` 微胞、紫色 `[16..31]` 逻辑塔、品红 `[32..39]` 空间砖与墨色 `[40..41]` 极性切片，逐格核实 `encodeOntology42(decodeOntology42(i)) = i`。
 :::
 
+**分化展开式是不是范式（`手工推导` / `NUM`；项的语言与改写规则的取法属 `MODEL`）**：题记是成立的算术恒等式，这里只问它能否充当重写系统的范式。设改写可在和式的任一加项上进行，且值为 $16$ 的项中不可再改写的至多一个。$2^{2^2}$ 与 $2^3\times 2$ 是值同为 $16$ 的两个不同的项，至少有一个可改写，所以同含两者的和式都可改写，题记式不是范式。两个前提都不能去掉：去掉前者，可规定每个展开式一步改写为任意指定的代表；去掉后者，可以不设任何规则。
+
+合流的系统是有的。（一）不计加项与因子的次序，取 $X^3\to X\times X\times X$、$2^2\to 2\times 2$、$2^{X\times 2}\to 2^X\times 2^X$、$2^{X+Y}\to 2^X\times 2^Y$、分配律与 $X+X\to X\times 2$：它终止且合流，每个正偶数的唯一范式由二进制数字读出，$42$ 给出 $2\times 2\times 2\times 2\times 2+2\times 2\times 2+2$。（二）只记加项 $2^e$（$e\ge 1$）的指数，禁用若干大于 $1$ 的指数，留下无穷多个可用：被禁的 $2^e$ 改写为 $2^{e-1}+2^{e-1}$；可用的 $2^e$ 每满 $2^k$ 个就合为 $2^{e+k}$，$e+k$ 是下一个可用指数。它终止且合流，范式是混合进位表示。只禁 $5$ 时，$42$ 的范式正是式（38.51.1）的同质双 `16` 式；此后把一份 $2^{2^2}$ 改记为 $2^3\times 2$ 才得题记式，这步改记若并作规则，余下的 $2^{2^2}$ 也可改写。
+
+题记式也不决定更大常数的展开。只禁 $5$、禁模 $6$ 余 $5$ 的指数、禁不小于 $5$ 的素数指数，三者在 $42$ 上相同，而 `2730` 依次有 $7$、$8$、$9$ 项，十层脊 `0x0AAAAAAAAAAAAAAA` 依次有 $31$、$40$、$45$ 项。若只要求每个 $2^e$（$e\ge 1$）至多用两次，则 $W_{42}^{(K)}$ 恰有 $F_{6K-1}$ 种写法（$F_1=F_2=1$；按末位奇偶递推），三个常数依次为 $5$、$89$、`956,722,026,041` 种。以上推导未形式化，不计入 Lean 验证。
+
 ---
 
 ## 38.51.2 十四项通用冻结基线、$2^d \times 2 = 2^{2^2}$ 的全局 $d = 3$ 维数唯一性、`代码 ↔ 物质` 容量锁合（`MODEL`）与 `18 + 24 = 42` 重组桥 {#sec-ch38-51-2}
@@ -194,7 +200,7 @@ $$
 
 ## 38.51.4 裸余积分解模型 $\mathfrak{D}_{42}$、十通道零浮点核验总账、开放课题与向 §38.52–§38.56 的移交总结 {#sec-ch38-51-4}
 
-我们将 `42` 的裸 `(2, ·³)` 四项余积展开封装为正式理论模型，给出十通道零浮点精确核验总账、三项开放理论与硬件课题及四层认识论归属，并总结前五十一节（§38.1–§38.51）的代数合龙以移交至[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)–[§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)：
+我们将 `42` 的裸 `(2, ·³)` 四项余积展开封装为正式理论模型，给出十通道零浮点精确核验总账、两项开放理论与硬件课题及四层认识论归属，并总结前五十一节（§38.1–§38.51）的代数合龙以移交至[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)–[§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)：
 
 ::: {.definition #def-ch38-formula42-bare-coproduct-model title="42 的裸 (2, ·³) 四项余积、d = 3 代码—物质锁合与 ChairTile64 前置阶梯模型（MODEL）"}
 在本书 **`MODEL`** 空间代数与同像本体综合层中，**`42` 的裸 `(2, ·³)` 四项余积分解模型**定义为四元组
@@ -227,16 +233,16 @@ $$
 将 $\mathfrak{D}_{42}$ 从有限类型双射与前置位掩码推进至规范代数唯一性定理及 `OQR-64` 硅片综合时，两项数学与工程问题严格保持开放（`OPEN`）：
 
 1. **`OQR-64` 硅片中跨 `0x000003FFFFFFFFFF` 的零开销硬件余积标签译码**：在只计 `6-LUT` 的网络模型里，分发 `[0..15]`、`[16..31]`、`[32..39]`、`[40..41]` 四段非均匀位切片与虫洞位 `(1 << 42)` 的五路使能的级数已由[§38.51.3](#sec-ch38-51-3)定出：六线地址输入恰一级，独热字恰两级，任意字的前置优先译码恰三级（`手工推导` / `NUM`）；因此单级预算对地址输入与前缀字可行，对任意字的前置优先译码不可行。仍然开放的是工程一侧：计入进位链与专用多路器之后的实际级数、“零开销”的度量方式，以及选定器件上的 RTL 布局布线与时序收敛；
-2. **高阶超幂（tetration）与多字遗传 `(2, ·³)` 展开的合流范式唯一性**：当允许同时使用 $2^{2^2}$ 与 $2^3\times 2$ 的分化 `(2, ·³)` 展开推广至 `2730 = 0xAAA` 及十层虫洞脊 `0x0AAAAAAAAAAAAAAA` 等多级跨尺度常数时，其合流重写规则与范式唯一性定理仍属开放理论前沿。
+2. **高阶超幂（tetration）与多字遗传 `(2, ·³)` 展开的合流范式唯一性**：当允许同时使用 $2^{2^2}$ 与 $2^3\times 2$ 的分化 `(2, ·³)` 展开推广至 `2730 = 0xAAA` 及十层虫洞脊 `0x0AAAAAAAAAAAAAAA` 等多级跨尺度常数时，范式唯一性一问已有否定答案：只要改写可在和式的任一加项上进行，且值为 $16$ 的项中不可再改写的至多一个，同含这两项的展开式就都不是范式；合流且范式唯一的系统存在，但题记式要在禁用指数 $5$ 的范式之后再改记一步才得到，也不决定后两个常数的展开（见[§38.51.1](#sec-ch38-51-1)，`手工推导` / `NUM`）。仍然开放的是选择准则：能否由本节的类型构造（$\mathbb{B}$、$\mathcal{T}_3$、`×`、`→`、`⊔`）给出一条明确的准则，选定唯一一组被禁的指数与唯一一条改记规则，从而为每个多级常数定出一个分化展开。
 :::
 
 ::: {.remark #rem-ch38-formula42-epistemic-boundary title="遗传基-b 表示、十六种二元布尔真值函数与谢弗 NAND 完备性、迭代幂塔记号及连续完全幂文献归属与四层认识论封账"}
-本节严格履行全书四层认识论边界契约（对应原始命题总账 **[A207](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-216`］；外部数理逻辑、开关代数、幂塔记号与数论文献归属第 3 款，硅片余积标签译码与多字 `(2, ·³)` 范式唯一性保持第 4 款及 [@prob-ch38-formula42-natural-isomorphism-and-isa] 的 `OPEN` 状态）：
+本节严格履行全书四层认识论边界契约（对应原始命题总账 **[A207](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-216`］；外部数理逻辑、开关代数、幂塔记号与数论文献归属第 3 款，硅片余积标签译码与多字 `(2, ·³)` 展开的选择准则保持第 4 款及 [@prob-ch38-formula42-natural-isomorphism-and-isa] 的 `OPEN` 状态）：
 
 1. **机器验证结构基线参照（本版锁文件解析出的提交）**：并列引作全书结构基线参照的 [@thm-ch38-formula42-axiom-free-anchors] 之 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-formula42-general-anchors] 之 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学定理； 地址、门与位前缀的形式化结论见 [@thm-ch38-formula42-address-round-trips]、[@thm-ch38-formula42-gate-round-trips] 与 [@thm-ch38-formula42-prefix-staircase]。
 2. **零浮点精确求值、余积双射、全局 $d = 3$ 唯一性与前置阶梯掩码（`手工推导` / `NUM`）**：右结合求值 $2^3\times 2 + 2^{(2^2)} + 2^3 + 2 = 16 + 16 + 8 + 2 = 42$、`42 / 42` 互逆双射 $(\mathsf{encodeOntology}_{42}, \mathsf{decodeOntology}_{42})$、全体 $d \in \mathbb{N}$ 上 $2^d \times 2 = 2^{2^2}$ 的唯一解 $d = 3$、`16 / 16` 双射 $(\mathsf{kleinCellToLogicGate}, \mathsf{logicGateToKleinCell})$、借初等恒等式 $2^3 + 1 = 3^2$ 导出的 $42 = 18 + 24$ 与 $21 = 9 + 12$、以及 `ChairTile64` 四块不交前置层板并集 `0x000003FFFFFFFFFF` 满足 `0x000003FFFFFFFFFF + 1 = (1 << 42)` 与补集三分 `42 + (1 + 7 + 14) = 64`（[@ex-ch38-formula42-ten-channel-audit]）均由精确有限算术直接核实；
 3. **外部遗传基-2、布尔功能完备性、迭代幂塔记号与连续完全幂文献归属（文献结果，未在本书形式化）**：纯遗传基-$b$ 范式展开归属 R. L. Goodstein（"On the restricted ordinal theorem", *J. Symbolic Logic* **9**(2), 33–41, 1944）；16 种双输入二元布尔真值算子中单一竖线联结词的功能完备性归属 H. M. Sheffer（"A set of five independent postulates for Boolean algebras, with application to logical constants", *Trans. Amer. Math. Soc.* **14**(4), 481–488, 1913，或非／谢弗竖线完备性；单一与非 `NAND` 公理化归约见 J. Nicod, *Proc. Cambridge Philos. Soc.* **19**, 32–41, 1917），16 种二元布尔算子的继电开关电路综合归属 C. E. Shannon（"A symbolic analysis of relay and switching circuits", *Trans. AIEE* **57**(12), 713–723, 1938），二值真值函数克隆格完整分类归属 E. L. Post（*The Two-Valued Iterative Systems of Mathematical Logic*, Princeton Univ. Press, 1941）；迭代幂右结合 $a^{b^c} = a^{(b^c)}$ 属标准数学约定，显式上箭号超幂塔记号 $a \uparrow (b \uparrow c)$ 由 D. E. Knuth（"Mathematics and computer science: Coping with finiteness", *Science* **194**(4271), 1235–1242, 1976）系统化；仅作不参与初等有限恒等式 $2^3 + 1 = 3^2$ 求值的经典唯一性背景，连续完全幂差唯一性 $x^a - y^b = 1$（$3^2 - 2^3 = 1$）归属 E. C. Catalan（*J. Reine Angew. Math.* **27**, 192, 1844）与 P. Mihăilescu（*J. Reine Angew. Math.* **572**, 167–195, 2004），手性三维非周期单砖 `Chair44` 归属 Tsiokos（2026，`arXiv:2609.19214v1`）；
-4. **裸 `(2, ·³)` 同像 `代码 == 物质` 综合诠释、前置阶梯读法与开放前沿（`MODEL` / `OPEN`）**：四元组模型 $\mathfrak{D}_{42}$（[@def-ch38-formula42-bare-coproduct-model]）、在 $d = 3$ 处将 $2^3 \times 2 = 2^{2^2}$ 诠释为 `Code == Matter` 同像容量锁合、以及将 `0x000003FFFFFFFFFF` 上的位置 `+ 1` 进位诠释为踏上 `(1 << 42)` 的结构前置阶梯均属 **`MODEL`**；`24` 个保运算双射的分类（含计入门的复合之后的分类）及对 $\mathbb{B}$ 自然的双射不存在见 [§38.51.2](#sec-ch38-51-2)，属 `手工推导` / `NUM`；单周期硅片余积标签译码与多字 `(2, ·³)` 范式唯一性严格保持红色 **`OPEN`**（[@prob-ch38-formula42-natural-isomorphism-and-isa]）。
+4. **裸 `(2, ·³)` 同像 `代码 == 物质` 综合诠释、前置阶梯读法与开放前沿（`MODEL` / `OPEN`）**：四元组模型 $\mathfrak{D}_{42}$（[@def-ch38-formula42-bare-coproduct-model]）、在 $d = 3$ 处将 $2^3 \times 2 = 2^{2^2}$ 诠释为 `Code == Matter` 同像容量锁合、以及将 `0x000003FFFFFFFFFF` 上的位置 `+ 1` 进位诠释为踏上 `(1 << 42)` 的结构前置阶梯均属 **`MODEL`**；`24` 个保运算双射的分类（含计入门的复合之后的分类）及对 $\mathbb{B}$ 自然的双射不存在见 [§38.51.2](#sec-ch38-51-2)，属 `手工推导` / `NUM`；单周期硅片余积标签译码与多字 `(2, ·³)` 展开的选择准则（同含 $2^{2^2}$ 与 $2^3\times 2$ 的展开式不是范式，见 [§38.51.1](#sec-ch38-51-1)）严格保持红色 **`OPEN`**（[@prob-ch38-formula42-natural-isomorphism-and-isa]）。
 :::
 
 ---
