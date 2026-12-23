@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e78d18abeb42afef1730f0297e7b085a430fff39",
-  "pinned_at": "2026-12-23T20:10:14Z",
+  "commit": "6de3873d2e5a812d609ad8501e2d1a410677fad2",
+  "pinned_at": "2026-12-23T23:05:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1357,6 +1357,58 @@
       "statement_id": "sha256:f11c048d09045d9921a1dedb612046edd93de287e291bd20862b73855d983861",
       "line": 147,
       "signature": "theorem uniform_log_squared : ∃ C : ℝ, 0 < C ∧ ∀ s m : ℕ, |(signedWordSum (factor W s m) : ℝ)| ≤ C * (Real.log (m+2))^2"
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.aeval_add_increment",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 162,
+      "signature": "theorem aeval_add_increment (P : R[X]) (x : R) (k : Fin (n + 1)) : (aeval (algebraMap R (Jet R n) x + increment) P).coeff k = (hasseDeriv k P).eval x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_increment": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.aeval_increment",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 128,
+      "signature": "theorem aeval_increment (P : R[X]) (i : Fin (n + 1)) : (aeval (increment : Jet R n) P).coeff i = P.coeff i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_jet": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.aeval_jet",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 149,
+      "signature": "theorem aeval_jet (P : R[X]) (r : R) {d : Jet R n} (hd : d.coeff 0 = 0) (k : Fin (n + 1)) : (aeval (algebraMap R (Jet R n) r + d) P).coeff k = ∑ j ∈ range (k + 1), (hasseDeriv j P).eval r * (d ^ j).coeff k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.hasseDeriv_comp_eq_sum": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.hasseDeriv_comp_eq_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 171,
+      "signature": "theorem hasseDeriv_comp_eq_sum (P Q : R[X]) (k : ℕ) : hasseDeriv k (P.comp Q) = ∑ j ∈ range (k + 1), (hasseDeriv j P).comp Q * ((∑ i ∈ Icc 1 k, monomial i (hasseDeriv i Q) : R[X][X]) ^ j).coeff k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Algebra/ScalarLatticeJacobi.jacobiLaurent_eq_zero_iff": {
       "module": "D5/S3/Algebra/ScalarLatticeJacobi",
@@ -6962,6 +7014,61 @@
         "propext"
       ]
     },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.cross_determinant_alternates": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.cross_determinant_alternates",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 342,
+      "signature": "public theorem cross_determinant_alternates (n : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.denominator_product_upper_bound": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.denominator_product_upper_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 767,
+      "signature": "public theorem denominator_product_upper_bound (k : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.norm_alternates": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.norm_alternates",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 331,
+      "signature": "public theorem norm_alternates (n : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.sharp_denominator_modulus": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.sharp_denominator_modulus",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 633,
+      "signature": "public theorem sharp_denominator_modulus (k : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.strict_nesting_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 501,
+      "signature": "public theorem strict_nesting_iff (n : Nat) : let e",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul": {
       "module": "D5/S3/Arith/EuclidLemma",
       "name": "D5.S3.Arith.EuclidLemma.euclid_prime_dvd_mul",
@@ -11210,7 +11317,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.complementary_iff_origin",
       "kind": "theorem",
-      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "statement_id": "sha256:30538ba8dcc5821b8820c1c9b767f6c3059f3f7f96a2806b2279484b883cab5a",
       "line": 437,
       "signature": "theorem complementary_iff_origin (left right : Fin d → ℕ) (D : ℕ) : Complementary left right D ↔ (0 : Axis left right → ℝ) ∈ convexHull ℝ (feasibleVectors left right D)",
       "axioms": [
@@ -11223,7 +11330,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.optimal_fill_rate",
       "kind": "theorem",
-      "statement_id": "sha256:a2676b0dc85f08585ffd2e9da418e7174443b27d433c4f4eef0ec7411006c09a",
+      "statement_id": "sha256:30538ba8dcc5821b8820c1c9b767f6c3059f3f7f96a2806b2279484b883cab5a",
       "line": 515,
       "signature": "theorem optimal_fill_rate (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ y ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm y) ∧ (Complementary left right D ↔ l1Norm v = 0) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ (∀ m, AttainableBy left right w D m → N w ≤ m) ∧ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)-l1Norm v/2 ≤ (N w : ℝ) ∧ (N w : ℝ) ≤ (w : ℝ)*(D-(bilateralAxes left right).card/2+l1Norm v/2)+ ((bilateralA",
       "axioms": [
@@ -11288,8 +11395,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/FillTimePeriodicity",
       "name": "D5.S3.Combinatorics.Polycubes.FillTimePeriodicity.eventual_optimal_fill_period",
       "kind": "theorem",
-      "statement_id": "sha256:a049847f26169fab80716422e231f144a97c3fe18f10e6ec4c57371390383bb2",
-      "line": 615,
+      "statement_id": "sha256:578bd063dbf375802cf30522f05587c9e7be97c447a109431c32f4b2a080e652",
+      "line": 761,
       "signature": "theorem eventual_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ u ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm u) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ ∀ n, AttainableBy left right w D n → N w ≤ n) ∧ ∃ q : ℕ, 0 < q ∧ Even q ∧ (∀ w, 0 < w → (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(bilateralAxes left right).card/2+l1Norm v/2) ≤ (N (w+q) : ℝ)) ∧ ∃ K : ℕ, ∀ w ≥ K, (N (w+q) : ℝ) = (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(",
       "axioms": [
         "Classical.choice",
