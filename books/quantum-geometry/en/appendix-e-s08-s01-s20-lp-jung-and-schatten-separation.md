@@ -1,6 +1,6 @@
 # E.8.1.20 Sharp Real Jung Bounds and Schatten Separations {#sec-appe-lp-jung-schatten}
 
-How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at exponent three, and for three sites at every exponent from two to three, where the derivation rests on a literature result; it is strictly larger at every exponent above three for every list of at least four sites, and it is strictly larger at every exponent above four for three sites. At exponent four it obeys an explicit upper bound for every list size, it equals the real value for three sites, and its fourth power is exactly $9/56$ for four sites. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+How much room does a ball need to enclose a finite cloud of a given diameter? The preceding section bounds the real $\ell_1$ radius using the signs at the farthest sites. In smooth coordinate norms, the corresponding balance of derivatives gives sharp cubic bounds for every list size and sharp quartic bounds for four and five sites. A manual derivation extends the exact constant to every real exponent from two on and to every list size. Matrix geometry changes the answer. Four complex matrices can require a strictly larger relative radius at both exponents four and six. By manual derivations, the matrix value equals the real one at every exponent from two to three and for every list size; it is strictly larger at every exponent above three for every list of at least four sites, so for such lists the two agree exactly when the exponent is at most three; and it is strictly larger at every exponent above four for three sites. At exponent four it obeys an explicit upper bound for every list size, it equals the real value for three sites, and its fourth power is exactly $9/56$ for four sites. [Real $\ell_1$ Jung constants](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 For a nonempty list $X=(X_1,\ldots,X_k)$ in a normed space $E$, write $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$ and $R_p(X;z)=\max_i\|X_i-z\|^p$. A coefficient $c$ is admissible if every such list has an ambient center $z\in E$ with $R_p(X;z)\le c\Delta_p(X)$. Write $J_k(E)$ for the supremum of the minimum radius divided by the diameter over positive-diameter lists. Repeated sites allow shorter nonempty lists to be padded, and a zero-diameter list is centered at its common site. All finite-dimensional minima exist because the maximum site cost is continuous and tends to infinity with the norm of the center. This makes $J_k(E)^p$ the least admissible coefficient whenever positive-diameter lists exist.
 
@@ -262,63 +262,161 @@ For the same list $Y$ in $S_6^4$, every complex center $Z$ satisfies $R_6(Y;Z)\g
 This time the fifth powers sum to zero. The tangent argument gives $R_6(Y;Z)\ge3456$, and dividing by $53248$ yields $27/416$. The strict comparison with $3/64$ gives separation from [@thm-appe-lp-jung-l6-four-upper]. The full proof is checked by the Lean kernel.
 :::
 
-**No matrix separation at exponent three (`manual derivation`).** For every $k\ge2$, $J_k(S_3)^3=J_k(L_3)^3=(k-1)/(2(k+2))$. This derivation is not formalized and is not counted as Lean-verified.
-
-The key is a matrix form of the scalar inequality in the proof of [@thm-appe-lp-jung-l3-upper]. For Hermitian matrices $A,B$ of the same size, with $|A|=(A^2)^{1/2}$,
+**No matrix separation at exponents from two to three (`manual derivation`).** For every $k\ge2$ and every real $p$ with $2\le p\le3$,
 
 $$
-\operatorname{Tr}|A-B|^3\ge\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3-3\operatorname{Tr}(A|A|B)-3\operatorname{Tr}(B|B|A).
+J_k(S_p)^p=J_k(L_p)^p=\frac{k-1}{2(k-2+2^{p-1})} .
 $$
 
-Put $S=|A|+|B|$ and $X=A-B$. Since $A$ commutes with $|A|$, cyclicity of the trace gives $\operatorname{Tr}(|A|X^2)=\operatorname{Tr}|A|^3-2\operatorname{Tr}(A|A|B)+\operatorname{Tr}(|A|B^2)$, and likewise for $|B|$. On the other hand $\operatorname{Tr}S^3=\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3+3\operatorname{Tr}(A^2|B|)+3\operatorname{Tr}(|A|B^2)$. Hence the right-hand side of the inequality equals $\frac32\operatorname{Tr}(SX^2)-\frac12\operatorname{Tr}S^3$. With $T=|X|$, so that $T^2=X^2$, the inequality becomes
+At $p=3$ this is $(k-1)/(2(k+2))$. This derivation is not formalized and is not counted as Lean-verified.
+
+The key is a matrix form of the scalar estimate in E.8.1.20.3. For Hermitian matrices $A,B$ of the same size take spectral decompositions $A=\sum_ka_k\Pi_k$ and $B=\sum_lb_l\Pi'_l$, with distinct $a_k$, distinct $b_l$, and the projection for the eigenvalue zero included, so that each family of projections sums to the identity. For a function $g$ of two real variables write
 
 $$
-\operatorname{Tr}S^3-3\operatorname{Tr}(ST^2)+2\operatorname{Tr}T^3\ge0 .
+\langle g\rangle_{A,B}=\sum_{k,l}\operatorname{Tr}(\Pi_k\Pi'_l)\,g(a_k,b_l).
 $$
 
-This is Klein's inequality for the positive semidefinite matrices $S,T$ and the convex function $t\mapsto t^3$. Take a unit eigenvector $\varphi$ of $T$ with eigenvalue $t\ge0$. Expanding $\varphi$ in eigenvectors of $S$ and using $s^3-t^3-3t^2(s-t)=(s-t)^2(s+2t)\ge0$ for each eigenvalue $s\ge0$ of $S$ gives $\langle\varphi,S^3\varphi\rangle\ge t^3+3t^2(\langle\varphi,S\varphi\rangle-t)$. Summing over an eigenbasis of $T$ proves it.
-
-Let the sites $X_i$ be Hermitian. Take a Hermitian center $Z$ minimizing $\max_i\operatorname{Tr}|X_i-Z|^3$, write $A_i=X_i-Z$, and let $F$ be the minimum. The function $Z\mapsto\operatorname{Tr}|X_i-Z|^3$ is convex and continuously differentiable with gradient $-3A_i|A_i|$. As in E.8.1.20.1, there are weights $\mu_i$ supported on the active sites with $\sum_i\mu_iA_i|A_i|=0$. Sum the inequality above over ordered pairs $i\ne j$ with weights $\mu_i\mu_j$. If the terms with $i=j$ are included, the right-hand sides total $2F$, because the balance condition cancels the mixed terms. Each term with $i=j$ equals $-4\mu_i^2F$. Hence $2W\ge(2+4P)F$, where $W=\sum_{i<j}\mu_i\mu_j\|X_i-X_j\|_3^3\le(1-P)\Delta_3(X)/2$. Therefore
+The weights $\operatorname{Tr}(\Pi_k\Pi'_l)$ are nonnegative, $\langle u(a)v(b)\rangle_{A,B}=\operatorname{Tr}(u(A)v(B))$ and $\langle u(a)\rangle_{A,B}=\operatorname{Tr}u(A)$. Put $\gamma(a,b)=|a-b|^p$ when $ab\le0$ and $\gamma(a,b)=2|a|^p+2|b|^p-(|a|+|b|)^p$ when $ab>0$. The claim is that for $2\le p\le3$,
 
 $$
-F\le\frac{1-P}{2(1+2P)}\Delta_3(X)\le\frac{k-1}{2(k+2)}\Delta_3(X).
+\operatorname{Tr}|A-B|^p\ge\langle\gamma\rangle_{A,B}.
 $$
 
-For a general list of complex matrices, replace each $X$ by the Hermitian matrix $\begin{pmatrix}0&X\\X^*&0\end{pmatrix}$, which doubles the cube of every distance. Take a center $\tilde Z$ of these Hermitian sites. Conjugation by $U=\operatorname{diag}(I,-I)$ sends every site to its negative, so the site costs at $-U\tilde ZU$ equal those at $\tilde Z$. The average of the two has only off-diagonal blocks and does not increase any site cost, and its upper right block is a center for the original list. Approximating the sites by finite-rank compressions, the argument given for $L_p$ at the start of this section carries the bound to $S_3$. Conversely, diagonal matrices embed $\ell_3^d$ isometrically in $S_3^d$, taking the diagonal part of a matrix does not increase the Schatten norm and fixes diagonal matrices, and replacing the diagonal entries by their real parts does not increase the distance to any real diagonal site, so the ordered-pair cloud keeps its minimal radius in the matrix space. Together with [@thm-appe-lp-jung-l3-attainment] this gives the equality.
+Let $\varepsilon_a$ be the sign of the real number $a$, with value zero at $a=0$. Expanding with the function $\omega$ of E.8.1.20.3 gives $\gamma(a,b)=|a|^p+|b|^p-p\bigl(a|a|^{p-2}b+b|b|^{p-2}a\bigr)-\varepsilon_a\varepsilon_b\,\omega(|a|,|b|)$. At $p=3$ one has $\omega=0$ and the inequality reads $\operatorname{Tr}|A-B|^3\ge\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3-3\operatorname{Tr}(A|A|B)-3\operatorname{Tr}(B|B|A)$, a matrix form of the scalar inequality in the proof of [@thm-appe-lp-jung-l3-upper]. At $p=2$ one has $\gamma(a,b)=(a-b)^2$ and the two sides are equal. The proof has four steps.
 
-**Three sites between exponents two and three (`manual derivation` resting on a literature result).** For every real $p$ with $2\le p\le3$, $J_3(S_p)^p=J_3(L_p)^p=1/(1+2^{p-1})$. This derivation is not formalized and is not counted as Lean-verified.
-
-The first step is on the real side: for $2\le p\le3$ the bound of E.8.1.20.3 holds with a center in the affine hull of the sites. Let $X_1,\ldots,X_k$ lie in the real space $L_p(m)$ of a positive measure $m$. Let $V$ be their affine hull and $V_0$ the linear span of the differences $X_i-X_j$. The function $z\mapsto\max_i\|X_i-z\|_p^p$ is continuous and convex on the finite-dimensional space $V$ and tends to infinity with $\|z\|_p$, so it has a minimizer $z_0\in V$. Put $a_i=X_i-z_0\in V_0$ and let $F$ be the minimum. For $v\in V_0$ the cost $s\mapsto\int|a_i-sv|^p\,dm$ is differentiable at $s=0$ with derivative $-p\int a_i|a_i|^{p-2}v\,dm$, because for $|s|\le1$ the difference quotients are dominated by the integrable function $p(|a_i|+|v|)^{p-1}|v|$. As in E.8.1.20.1 there are weights $\mu_i\ge0$ with $\sum_i\mu_i=1$, positive only at sites of cost $F$, such that
+The first step treats positive semidefinite matrices. Let $T_1,T_2$ be positive semidefinite of the same size and let $p\ge2$ be real. Then
 
 $$
-\sum_i\mu_i\int a_i|a_i|^{p-2}\,v\,dm=0\qquad\text{for every }v\in V_0 .
+\operatorname{Tr}|T_1-T_2|^p+\bigl\langle(x+y)^p\bigr\rangle_{T_1,T_2}\ge2\operatorname{Tr}T_1^p+2\operatorname{Tr}T_2^p .
 $$
 
-Integrate the identity $|a_i-a_j|^p=|a_i|^p+|a_j|^p-p\bigl(a_i|a_i|^{p-2}a_j+a_j|a_j|^{p-2}a_i\bigr)+\kappa(a_i,a_j)$ and sum with the weights $\mu_i\mu_j$ over all ordered pairs. For fixed $j$, the sum over $i$ of the first mixed terms is the balance above tested with $v=a_j$; for fixed $i$, the sum over $j$ of the second is the balance tested with $v=a_i$. Both functions lie in $V_0$, so the mixed terms sum to zero. Hence $2W=2F+\int K\,dm$, where $K=\sum_{i,j}\mu_i\mu_j\kappa(a_i,a_j)$ is formed pointwise. For $2\le p\le3$ the pointwise bound $K\ge(2^p-4)\sum_i\mu_i^2|a_i|^p$ of E.8.1.20.3 was obtained without the balance condition. Integrating it and using $\|a_i\|_p^p=F$ at the sites of positive weight gives $2W\ge\bigl(2+(2^p-4)P\bigr)F$. With $W\le(1-P)\Delta_p(X)/2$ and $P\ge1/k$,
+At $p=2$ the two sides are equal. Let $p>2$ and write $(u)_+=\max(u,0)$. For real $t$ one has $|t|^p=\frac12p(p-1)(p-2)\int_0^\infty(|t|-s)_+^2\,s^{p-3}\,ds$. So it suffices to prove, for every $s\ge0$,
 
 $$
-F\le\frac{1-P}{2+(2^p-4)P}\,\Delta_p(X)\le\frac{k-1}{2(k-2+2^{p-1})}\,\Delta_p(X),
+\operatorname{Tr}(|T_1-T_2|-s)_+^2+\bigl\langle(x+y-s)_+^2\bigr\rangle_{T_1,T_2}\ge2\operatorname{Tr}(T_1-s)_+^2+2\operatorname{Tr}(T_2-s)_+^2 ,
 $$
 
-and the center $z_0$ lies in the affine hull of the sites. For $p>3$ the bound for $K$ in E.8.1.20.3 uses the balance condition at every point, and this step is not available.
+and then to multiply by $\frac12p(p-1)(p-2)s^{p-3}$ and integrate in $s$. Every term vanishes once $s$ exceeds the sum of the norms of the two matrices, and $s^{p-3}$ is integrable near zero.
 
-The second step carries two matrices into such a space. For Hermitian matrices $H_1,H_2$ of the same size there is a positive measure $\mu_{H_1,H_2}$ on $\mathbb R^2$ such that, for every $p>0$ and all real $x,y$,
-
-$$
-\operatorname{Tr}|xH_1+yH_2|^p=p(p+1)\int_{\mathbb R^2}|xa+yb|^p\,d\mu_{H_1,H_2}(a,b)
-$$
-
-(Literature result, not formalized in this book: O. Heinävaara, "Tracial joint spectral measures", preprint arXiv:2310.03227v1, 2023, [10.48550/arXiv.2310.03227](https://doi.org/10.48550/arXiv.2310.03227), Theorem 1.4 applied to $f(t)=|t|^p$; Corollary 1.5 there states that the span of two elements of $S_p$ is isometric to a subspace of $L_p(\mu)$ for some positive measure $\mu$; only the displayed identity is used below). Put $m=p(p+1)\mu_{H_1,H_2}$ and let $g_1(a,b)=a$ and $g_2(a,b)=b$ be the coordinate functions. Then $g_1,g_2\in L_p(m)$ and $\|xg_1+yg_2\|_{L_p(m)}=\|xH_1+yH_2\|_p$ for all real $x,y$.
-
-Now let $X_1,X_2,X_3$ be Hermitian sites and take $H_1=X_1-X_3$ and $H_2=X_2-X_3$. The functions $x_1=g_1$, $x_2=g_2$ and $x_3=0$ form a three-site list in $L_p(m)$ with the same three pairwise distances as $X$, and its affine hull consists of the functions $\alpha g_1+\beta g_2$ with real $\alpha,\beta$. By the first step with $k=3$ there are real numbers $\alpha,\beta$ with $\|x_i-(\alpha g_1+\beta g_2)\|_{L_p(m)}^p\le\Delta_p(X)/(1+2^{p-1})$ for $i=1,2,3$. Put $Z=X_3+\alpha H_1+\beta H_2$. The differences $X_1-Z$, $X_2-Z$, $X_3-Z$ are $(1-\alpha)H_1-\beta H_2$, $-\alpha H_1+(1-\beta)H_2$ and $-\alpha H_1-\beta H_2$, with the same coefficients as the corresponding differences of functions, so
+For Hermitian matrices $X,Z$ and $s\ge0$ one has $\operatorname{Tr}(|X|-s)_+^2\ge2\operatorname{Tr}(XZ)-\operatorname{Tr}Z^2-2s\|Z\|_1$. Indeed, let $Y$ be the matrix obtained by clipping the eigenvalues of $X$ to the interval $[-s,s]$, and put $D=X-Y$. Then $\operatorname{Tr}D^2=\operatorname{Tr}(|X|-s)_+^2$, the inequality $\operatorname{Tr}(D-Z)^2\ge0$ gives $\operatorname{Tr}D^2\ge2\operatorname{Tr}(DZ)-\operatorname{Tr}Z^2$, and since the eigenvalues of $Y$ have absolute value at most $s$, $\operatorname{Tr}(YZ)\le s\|Z\|_1$. Take $X=T_1-T_2$ and $Z=G_1-G_2$ with $G_i=(T_i-s)_+$. Then $\|Z\|_1\le\operatorname{Tr}G_1+\operatorname{Tr}G_2$ and $T_iG_i=G_i^2+sG_i$, and after substitution
 
 $$
-\max_i\|X_i-Z\|_p^p\le\frac{\Delta_p(X)}{1+2^{p-1}} .
+\operatorname{Tr}(|T_1-T_2|-s)_+^2\ge\operatorname{Tr}G_1^2+\operatorname{Tr}G_2^2-2\operatorname{Tr}(T_1G_2)-2\operatorname{Tr}(T_2G_1)+2\operatorname{Tr}(G_1G_2).
 $$
 
-The reduction from complex sites to Hermitian ones, the passage to $S_p$ and the lower bound by the diagonal ordered-pair cloud are those of the cubic case, with $p$-th powers in the place of cubes; they hold for every real $p>1$. This gives the equality.
+The last three terms on the right equal $-\bigl\langle2x(y-s)_++2y(x-s)_+-2(x-s)_+(y-s)_+\bigr\rangle_{T_1,T_2}$, and $\operatorname{Tr}G_1^2+\operatorname{Tr}G_2^2=\bigl\langle(x-s)_+^2+(y-s)_+^2\bigr\rangle_{T_1,T_2}$. So the inequality reduces to the following one for $x,y\ge0$:
 
-The cited paper notes that an analogous embedding is in general impossible for more than two matrices when $1\le p<\infty$ and $p\ne2$, so this argument is limited to affine hulls of dimension at most two. Within that limit, and still for $2\le p\le3$, the number of sites does not matter. If finitely many, and at least three, Hermitian sites lie in one real affine plane $V$ of dimension two, the sets $\{Z\in V:\|X_i-Z\|_p^p\le\Delta_p(X)/(1+2^{p-1})\}$ are convex. Any three of them have a common point, because the center $Z$ found above lies in the affine hull of the three sites, hence in $V$, and the diameter of three of the sites is at most that of the whole list. By Helly's theorem in the plane all of them have a common point $Z$, so $\max_i\|X_i-Z\|_p^p\le\Delta_p(X)/(1+2^{p-1})$ whatever the number of sites.
+$$
+(x+y-s)_+^2\ge(x-s)_+^2+(y-s)_+^2+2x(y-s)_++2y(x-s)_+-2(x-s)_+(y-s)_+ .
+$$
+
+If $x,y\ge s$, the left side minus the right side equals $s^2$. If $x\ge s>y$ it equals $y^2$, and if $y\ge s>x$ it equals $x^2$. If $x,y<s$ the right side is zero.
+
+The second step is a superadditivity statement. On the space of complex matrices of the given size take the inner product $(Y,Y')=\operatorname{Tr}(Y^*Y')$. For a positive semidefinite matrix $C$ let $\mathcal L_C$ be left multiplication $Y\mapsto CY$ and $\mathcal R_C$ right multiplication $Y\mapsto YC$. Both are positive semidefinite operators on this inner product space, and left multiplications commute with right multiplications. If $C=\sum_kc_k\Pi_k$ and $D=\sum_ld_l\Pi'_l$ are spectral decompositions, the joint spectral projections of $\mathcal L_C$ and $\mathcal R_D$ are $Y\mapsto\Pi_kY\Pi'_l$, so for a function $g$ of two variables $\bigl(I,g(\mathcal L_C,\mathcal R_D)I\bigr)=\langle g\rangle_{C,D}$, where $I$ is the identity matrix.
+
+Let $\lambda>0$ and let $\mathcal L$ and $\mathcal R$ be commuting positive semidefinite operators on a finite-dimensional inner product space. For every vector $v$,
+
+$$
+\bigl(v,\mathcal L\mathcal R(\lambda+\mathcal L+\mathcal R)^{-1}v\bigr)=\inf_{v_1+v_2+v_3=v}\Bigl[(v_1,\mathcal Lv_1)+(v_2,\mathcal Rv_2)+\lambda^{-1}(v_3,\mathcal L\mathcal Rv_3)\Bigr].
+$$
+
+In a common eigenbasis the three quadratic forms are diagonal and the problem separates into coordinates. For a joint eigenvalue $(x,y)$ and a complex number $c$ one needs the infimum of $x|c_1|^2+y|c_2|^2+\lambda^{-1}xy|c_3|^2$ subject to $c_1+c_2+c_3=c$. For $x,y>0$ the Cauchy–Schwarz inequality gives $|c|^2\bigl(\frac1x+\frac1y+\frac{\lambda}{xy}\bigr)^{-1}=|c|^2\frac{xy}{\lambda+x+y}$. For $x=0$ or $y=0$ the infimum is zero.
+
+Now let $C_1,D_1,C_2,D_2$ be positive semidefinite matrices of the same size, put $T_1=C_1+D_1$ and $T_2=C_2+D_2$, and write $\rho_\lambda(x,y)=xy/(\lambda+x+y)$. Then
+
+$$
+\langle\rho_\lambda\rangle_{T_1,T_2}\ge\langle\rho_\lambda\rangle_{C_1,D_2}+\langle\rho_\lambda\rangle_{D_1,C_2}.
+$$
+
+Indeed $\mathcal L_{T_1}=\mathcal L_{C_1}+\mathcal L_{D_1}$, $\mathcal R_{T_2}=\mathcal R_{D_2}+\mathcal R_{C_2}$, and
+
+$$
+\mathcal L_{T_1}\mathcal R_{T_2}-\mathcal L_{C_1}\mathcal R_{D_2}-\mathcal L_{D_1}\mathcal R_{C_2}=\mathcal L_{C_1}\mathcal R_{C_2}+\mathcal L_{D_1}\mathcal R_{D_2}
+$$
+
+is a positive semidefinite operator, because $(Y,CYC')=\|C^{1/2}YC'^{1/2}\|_2^2\ge0$ for positive semidefinite $C,C'$. So for every decomposition $I=v_1+v_2+v_3$, the three-term sum for the pair $(\mathcal L_{T_1},\mathcal R_{T_2})$ is at least the three-term sum for $(\mathcal L_{C_1},\mathcal R_{D_2})$ plus the one for $(\mathcal L_{D_1},\mathcal R_{C_2})$, and each of these two is at least its own infimum. Taking the infimum on the left gives the claim. Multiplying $C_1,D_1$ by $\sigma>0$ and $C_2,D_2$ by $\tau>0$ gives the same inequality for the function $xy/(\lambda+\sigma x+\tau y)$. This step needs no orthogonality condition.
+
+The third step is a regrouping inequality. For $x,y\ge0$ write $\Upsilon(x,y)=(x+y)^p-x^p-y^p$. Suppose the four matrices above also satisfy $C_1C_2=0$ and $D_1D_2=0$, and let $2\le p\le3$. Then
+
+$$
+\langle\Upsilon\rangle_{T_1,T_2}\le\langle\Upsilon\rangle_{C_1,D_2}+\langle\Upsilon\rangle_{D_1,C_2}.
+$$
+
+At $p=2$ one has $\Upsilon=2xy$ and $\operatorname{Tr}(T_1T_2)=\operatorname{Tr}(C_1D_2)+\operatorname{Tr}(D_1C_2)$, because $\operatorname{Tr}(C_1C_2)=\operatorname{Tr}(D_1D_2)=0$. At $p=3$ one has $\Upsilon=3x^2y+3xy^2$. In the expansion of $\operatorname{Tr}(T_1^2T_2)$, every term other than $\operatorname{Tr}(C_1^2D_2)$ and $\operatorname{Tr}(D_1^2C_2)$ contains, cyclically under the trace, adjacent factors $C_1,C_2$ or adjacent factors $D_1,D_2$, and so vanishes; the same holds for $\operatorname{Tr}(T_1T_2^2)$. Equality holds in both cases.
+
+Let $2<p<3$ and put $r=p-2$. The function $\Upsilon$ vanishes on both coordinate axes and has mixed partial derivative $p(p-1)(x+y)^r$, so
+
+$$
+\Upsilon(x,y)=p(p-1)\,xy\int_0^1\!\!\int_0^1(\sigma x+\tau y)^r\,d\tau\,d\sigma ,
+$$
+
+while for $u\ge0$ one has $u^r=\frac{\sin\pi r}{\pi}\int_0^\infty\lambda^{r-1}\frac{u}{\lambda+u}\,d\lambda$. Fix $\sigma,\tau\in(0,1]$ and $\lambda>0$, and put $u=\sigma x+\tau y$. Then $xy\,\frac{u}{\lambda+u}=xy-\lambda\,\frac{xy}{\lambda+\sigma x+\tau y}$. The first term $xy$ has the same value on both sides of the inequality; this is the case $p=2$, and it is the only place where the orthogonality conditions are used. By the second step, the value of the second term on the left is at most its value on the right. So the regrouping inequality holds for each function $xy\,u/(\lambda+u)$. These functions are nonnegative and bounded by $xy\min(1,u/\lambda)$, so one may multiply by $\lambda^{r-1}$ and integrate in $\lambda$, and then in $\sigma$ and $\tau$.
+
+The fourth step. Let $C,D$ be positive semidefinite of the same size and let $2\le p\le3$. Then
+
+$$
+\operatorname{Tr}(C+D)^p\ge\bigl\langle(x+y)^p\bigr\rangle_{C,D}.
+$$
+
+At $p=2$ and $p=3$ expansion shows that the two sides are equal. Let $2<p<3$ and $r=p-2$. For $t\ge0$ one has $t^p=\frac{\sin\pi r}{\pi}\int_0^\infty\lambda^{r-1}\frac{t^3}{\lambda+t}\,d\lambda$; applying it to every eigenvalue of $C+D$ and to every $x+y$ writes both sides as integrals in $\lambda$. Moreover $\frac{t^3}{\lambda+t}=t^2-\lambda t+\lambda^2-\frac{\lambda^3}{\lambda+t}$, and $\operatorname{Tr}(C+D)^j=\langle(x+y)^j\rangle_{C,D}$ for $j=0,1,2$. So it suffices to prove, for every $\lambda>0$,
+
+$$
+\Bigl\langle\frac1{\lambda+x+y}\Bigr\rangle_{C,D}\ge\operatorname{Tr}(\lambda+C+D)^{-1}.
+$$
+
+Put $\mathcal M=\lambda+\mathcal L_C+\mathcal R_D$, a positive definite operator; by the spectral formula of the second step the left side equals $(I,\mathcal M^{-1}I)$. For a positive definite operator $\mathcal M$ and arbitrary vectors $v,w$, expanding $\bigl(w-\mathcal M^{-1}v,\mathcal M(w-\mathcal M^{-1}v)\bigr)\ge0$ gives $(v,\mathcal M^{-1}v)\ge2\operatorname{Re}(v,w)-(w,\mathcal Mw)$. Take $v=I$ and $w=Q$ with $Q=(\lambda+C+D)^{-1}$. Then $(I,Q)=\operatorname{Tr}Q$ and $(Q,\mathcal MQ)=\operatorname{Tr}\bigl(Q(\lambda Q+CQ+QD)\bigr)=\operatorname{Tr}\bigl(Q^2(\lambda+C+D)\bigr)=\operatorname{Tr}Q$. So the left side is at least $\operatorname{Tr}Q$.
+
+Now combine the four steps. Given Hermitian matrices $A,B$, let $A_+,A_-$ be the positive and negative parts of $A$, so that $A=A_+-A_-$ and $A_+A_-=0$, and likewise for $B$. Take $C_1=A_+$, $C_2=A_-$, $D_1=B_-$ and $D_2=B_+$. Then $A-B=T_1-T_2$, $C_1C_2=0$ and $D_1D_2=0$. The inequality of the first step can be written as $\operatorname{Tr}|T_1-T_2|^p\ge\operatorname{Tr}T_1^p+\operatorname{Tr}T_2^p-\langle\Upsilon\rangle_{T_1,T_2}$. Using the first, third and fourth steps in turn, and the symmetry of $\Upsilon$:
+
+$$
+\begin{aligned}
+\operatorname{Tr}|A-B|^p&\ge\operatorname{Tr}T_1^p+\operatorname{Tr}T_2^p-\langle\Upsilon\rangle_{T_1,T_2}\\
+&\ge\operatorname{Tr}T_1^p+\operatorname{Tr}T_2^p-\langle\Upsilon\rangle_{A_+,B_+}-\langle\Upsilon\rangle_{A_-,B_-}\\
+&\ge\bigl\langle(x+y)^p\bigr\rangle_{A_+,B_-}+\bigl\langle(x+y)^p\bigr\rangle_{A_-,B_+}-\langle\Upsilon\rangle_{A_+,B_+}-\langle\Upsilon\rangle_{A_-,B_-}.
+\end{aligned}
+$$
+
+The matrices $A_\pm$ and $B_\pm$ are functions of $A$ and of $B$, so the last line can be written with the spectral projections of $A$ and $B$ as $\langle g\rangle_{A,B}$. With $a^+=\max(a,0)$ and $a^-=\max(-a,0)$, one has $g(a,b)=(a^++b^-)^p+(a^-+b^+)^p-\Upsilon(a^+,b^+)-\Upsilon(a^-,b^-)$. For $a\ge0\ge b$ this is $(a+|b|)^p$, for $a,b\ge0$ it is $a^p+b^p-\Upsilon(a,b)$, and the other two cases are symmetric. Hence $g=\gamma$, which proves the two-matrix inequality.
+
+Let the sites $X_i$ be Hermitian. Take a Hermitian center $Z$ minimizing $\max_i\operatorname{Tr}|X_i-Z|^p$, write $A_i=X_i-Z$, and let $F$ be the minimum. If $F=0$ there is nothing to prove. The function $Z\mapsto\operatorname{Tr}|X_i-Z|^p$ is convex and continuously differentiable with gradient $-p\,A_i|A_i|^{p-2}$. As in E.8.1.20.1, there are weights $\mu_i\ge0$ with $\sum_i\mu_i=1$, positive only at sites of cost $F$, such that $\sum_i\mu_iA_i|A_i|^{p-2}=0$. By the expansion of $\gamma$, the two-matrix inequality gives
+
+$$
+\operatorname{Tr}|A_i-A_j|^p\ge\operatorname{Tr}|A_i|^p+\operatorname{Tr}|A_j|^p-p\operatorname{Tr}\bigl(A_i|A_i|^{p-2}A_j\bigr)-p\operatorname{Tr}\bigl(A_j|A_j|^{p-2}A_i\bigr)+N_{ij},
+$$
+
+where $N_{ij}=-\bigl\langle\varepsilon_a\varepsilon_b\,\omega(|a|,|b|)\bigr\rangle_{A_i,A_j}$. Sum over ordered pairs $i\ne j$ with weights $\mu_i\mu_j$. The left sides total $2W$, where $W=\sum_{i<j}\mu_i\mu_j\|X_i-X_j\|_p^p\le(1-P)\Delta_p(X)/2$. The first two terms on the right total $2(1-P)F$. If the terms with $i=j$ are included, the two kinds of mixed terms total zero by the balance condition, and the mixed terms with $i=j$ amount to $-2p\mu_i^2F$, so the mixed terms with $i\ne j$ total $2pPF$.
+
+It remains to treat $N_{ij}$. For $2<p<3$ the integral representation in E.8.1.20.3 gives $-\omega(a,b)=c_p\int_0^\infty x^{3-p}\Phi_a(x)\Phi_b(x)\,dx$ for $a,b>0$. For real $t$ put $f_x(t)=\varepsilon_t\Phi_{|t|}(x)$. Then $N_{ij}=c_p\int_0^\infty x^{3-p}\operatorname{Tr}\bigl(f_x(A_i)f_x(A_j)\bigr)\,dx$, and the integral converges because $0\le\Phi_a(x)\le\min(a^2/2,\,a/x)$. Hence
+
+$$
+\sum_{i\ne j}\mu_i\mu_jN_{ij}=c_p\int_0^\infty x^{3-p}\Bigl[\operatorname{Tr}\Bigl(\sum_i\mu_if_x(A_i)\Bigr)^2-\sum_i\mu_i^2\operatorname{Tr}f_x(A_i)^2\Bigr]dx\ge-\sum_i\mu_i^2N_{ii}.
+$$
+
+Since $\omega(a,a)=(2^p-2-2p)a^p$, one has $N_{ii}=(2p+2-2^p)\operatorname{Tr}|A_i|^p$. At $p=3$, $N_{ij}=0$. At $p=2$, $\omega(a,b)=-2ab$ and $N_{ij}=2\operatorname{Tr}(A_iA_j)$, and again $\sum_{i\ne j}\mu_i\mu_jN_{ij}\ge-\sum_i\mu_i^2N_{ii}$. So these terms total at least $-(2p+2-2^p)PF$, and altogether
+
+$$
+2W\ge\bigl[2(1-P)+2pP-(2p+2-2^p)P\bigr]F=\bigl(2+(2^p-4)P\bigr)F .
+$$
+
+At most $k$ sites have positive weight, so $P\ge1/k$, and $(1-P)/(2+(2^p-4)P)$ is decreasing in $P$. Therefore
+
+$$
+F\le\frac{1-P}{2+(2^p-4)P}\,\Delta_p(X)\le\frac{k-1}{2(k-2+2^{p-1})}\,\Delta_p(X).
+$$
+
+For a general list of complex matrices, replace each $X$ by the Hermitian matrix $\begin{pmatrix}0&X\\X^*&0\end{pmatrix}$, which doubles the $p$-th power of every distance. Take a center $\tilde Z$ of these Hermitian sites. Conjugation by $U=\operatorname{diag}(I,-I)$ sends every site to its negative, so the site costs at $-U\tilde ZU$ equal those at $\tilde Z$. The average of the two has only off-diagonal blocks and does not increase any site cost, and its upper right block is a center for the original list. Approximating the sites by finite-rank compressions, the argument given for $L_p$ at the start of this section carries the bound to $S_p$. Conversely, diagonal matrices embed $\ell_p^d$ isometrically in $S_p^d$, taking the diagonal part of a matrix does not increase the Schatten norm and fixes diagonal matrices, and replacing the diagonal entries by their real parts does not increase the distance to any real diagonal site, so the ordered-pair cloud keeps its minimal radius in the matrix space. Together with the real formula of E.8.1.20.3 this gives the equality; at $p=3$ the real side is [@thm-appe-lp-jung-l3-upper] with [@thm-appe-lp-jung-l3-attainment]. The reduction, the passage to $S_p$ and the lower bound of this paragraph hold for every real $p>1$ and are used again below.
+
+The third and fourth steps and the integral representation of the kernel $-\omega$ all use $p\le3$. The witnesses below show that the conclusion itself fails for $k\ge4$ and $p>3$.
+
+The argument above still holds when the center is restricted to the real affine hull of the sites, again for $2\le p\le3$. Let $V$ be the real affine hull of the Hermitian sites $X_1,\ldots,X_k$ and $V_0$ the real linear span of the differences $X_i-X_j$. Take a minimizing center $Z$ in $V$; the balance condition becomes $\sum_i\mu_i\operatorname{Tr}\bigl(A_i|A_i|^{p-2}H\bigr)=0$ for every $H\in V_0$. Each $A_j=X_j-Z$ lies in $V_0$, and the summation above uses the balance condition only at $H=A_j$, so the same bound holds, with $Z\in V$. Replacing matrices by functions in a real space $L_p(m)$ over a positive measure $m$ and traces by integrals, and using pointwise the bound $K\ge(2^p-4)\sum_i\mu_i^2|a_i|^p$ of E.8.1.20.3, gives the same conclusion: the derivation there does not use the balance condition, and for $v\in V_0$ the cost $s\mapsto\int|a_i-sv|^p\,dm$ is differentiable at $s=0$, because for $|s|\le1$ the difference quotient is dominated by the integrable function $p(|a_i|+|v|)^{p-1}|v|$.
+
+Consequently the constant depends only on the dimension of the affine hull. Let $d\ge1$ and let finitely many Hermitian sites lie in one real affine subspace $V$ of dimension $d$. Then there is $Z\in V$ with
+
+$$
+\max_i\|X_i-Z\|_p^p\le\frac{d}{2(d-1+2^{p-1})}\,\Delta_p(X),
+$$
+
+whatever the number of sites. For at most $d+1$ sites this follows directly from the bound, because $(k-1)/(2(k-2+2^{p-1}))$ is increasing in $k$. For more sites, the sets $\{Z\in V:\|X_i-Z\|_p^p\le\frac{d}{2(d-1+2^{p-1})}\Delta_p(X)\}$ are convex. Any $d+1$ of them have a common point: apply the previous conclusion to the corresponding $d+1$ sites; the resulting center lies in their affine hull, hence in $V$, and the diameter of these sites is at most that of the whole list. By Helly's theorem in $V$ all of them have a common point. For $d=2$ the coefficient on the right is $1/(1+2^{p-1})$, the constant for three sites.
 
 **The same witness at a general exponent (`manual derivation`).** For a general $p\ge1$ keep $\|A\|_p^p=\operatorname{Tr}((A^*A)^{p/2})$. The power sums in the table determine the spectra of both kinds of matrices. Direct computation gives $\operatorname{Tr}Y_i=0$ and $\operatorname{Tr}Y_i^2=24$, and with the entries $288$ and $3456$ of the table this yields $\sum_\lambda\lambda^2(\lambda^2-12)^2=0$, where $\lambda$ runs over the eigenvalues of $Y_i$. So the eigenvalues of $Y_i$ are $\pm2\sqrt3$ and a double zero. For $i\ne j$, the first and third powers of $Y_i-Y_j$ have trace zero, $\operatorname{Tr}(Y_i-Y_j)^2=64$, and with the entry $1792$ the characteristic polynomial is $x^4-32x^2+64$, with roots $\pm(2\sqrt3+2)$ and $\pm(2\sqrt3-2)$. Hence for every $p\ge1$,
 
@@ -377,7 +475,7 @@ On the real side $J_3(L_p)^p=1/(1+2^{p-1})$ for $p\ge2$. The exponential sum $1+
 
 **An upper bound on the matrix side for exponent four (`manual derivation`).** For every $k\ge2$ one has $J_k(S_4)^4\le\frac{k(k-1)}{2(k+2)^2}$. At $k=2$ this is the exact value $1/16$. The two derivations after this one give the exact values at $k=3$ and $k=4$, which are smaller than this bound. This derivation is not formalized and is not counted as Lean-verified.
 
-The reduction from complex matrices to Hermitian ones and the passage to $S_4$ are the same as in the cubic case, with fourth powers in place of third powers. So let the sites $X_i$ be Hermitian matrices, take a Hermitian center $Z$ minimizing $\max_i\operatorname{Tr}(X_i-Z)^4$, put $A_i=X_i-Z$, and let $F$ be the minimum. The cost $Z\mapsto\operatorname{Tr}(X_i-Z)^4$ is convex and continuously differentiable with gradient $-4A_i^3$, so there are weights $\mu_i\ge0$ with $\sum_i\mu_i=1$, supported on the active sites, such that $\sum_i\mu_iA_i^3=0$. Sites of weight zero play no role below; let all sums run over the sites with $\mu_i>0$, of which there are at most $k$, and each of which has $\operatorname{Tr}A_i^4=F$. Put
+The reduction from complex matrices to Hermitian ones and the passage to $S_4$ are the same as in the case of exponents from two to three above, with fourth powers in place of $p$-th powers. So let the sites $X_i$ be Hermitian matrices, take a Hermitian center $Z$ minimizing $\max_i\operatorname{Tr}(X_i-Z)^4$, put $A_i=X_i-Z$, and let $F$ be the minimum. The cost $Z\mapsto\operatorname{Tr}(X_i-Z)^4$ is convex and continuously differentiable with gradient $-4A_i^3$, so there are weights $\mu_i\ge0$ with $\sum_i\mu_i=1$, supported on the active sites, such that $\sum_i\mu_iA_i^3=0$. Sites of weight zero play no role below; let all sums run over the sites with $\mu_i>0$, of which there are at most $k$, and each of which has $\operatorname{Tr}A_i^4=F$. Put
 
 $$
 Q=\sum_i\mu_iA_i^2,\qquad T=\operatorname{Tr}Q^2,\qquad E=\sum_{i,j}\mu_i\mu_j\operatorname{Tr}(A_iA_jA_iA_j).
@@ -427,7 +525,7 @@ $$
 
 **Three sites at exponent four (`manual derivation`).** $J_3(S_4)^4=J_3(L_4)^4=1/9$, so three sites do not separate the matrix space from the real one at this exponent. This derivation is not formalized and is not counted as Lean-verified.
 
-The value $J_3(L_4)^4=1/9$ is the case $p=4$, $k=3$ of the derivation at the end of E.8.1.20.3. The same value is a lower bound on the matrix side. Take the diagonal matrices $X_1=\operatorname{diag}(1,0,-1)$, $X_2=\operatorname{diag}(-1,1,0)$ and $X_3=\operatorname{diag}(0,-1,1)$. Each difference has the diagonal entries $2,-1,-1$ in some order, so $\Delta_4(X)=18$. The mean cost $\frac13\sum_i\operatorname{Tr}(X_i-Z')^4$ is a convex function of the Hermitian matrix $Z'$, and its gradient at $Z'=0$ is $-\frac43\sum_iX_i^3=-\frac43\sum_iX_i=0$. So for every Hermitian $Z'$ the largest of the three costs is at least the mean cost at zero, which is $2=\Delta_4(X)/9$. The reduction from complex centers to Hermitian ones and the passage to $S_4$ are the same as in the cubic case, here and below. This gives $J_3(S_4)^4\ge1/9$.
+The value $J_3(L_4)^4=1/9$ is the case $p=4$, $k=3$ of the derivation at the end of E.8.1.20.3. The same value is a lower bound on the matrix side. Take the diagonal matrices $X_1=\operatorname{diag}(1,0,-1)$, $X_2=\operatorname{diag}(-1,1,0)$ and $X_3=\operatorname{diag}(0,-1,1)$. Each difference has the diagonal entries $2,-1,-1$ in some order, so $\Delta_4(X)=18$. The mean cost $\frac13\sum_i\operatorname{Tr}(X_i-Z')^4$ is a convex function of the Hermitian matrix $Z'$, and its gradient at $Z'=0$ is $-\frac43\sum_iX_i^3=-\frac43\sum_iX_i=0$. So for every Hermitian $Z'$ the largest of the three costs is at least the mean cost at zero, which is $2=\Delta_4(X)/9$. The reduction from complex centers to Hermitian ones and the passage to $S_4$ are the same as in the case of exponents from two to three, here and below. This gives $J_3(S_4)^4\ge1/9$.
 
 For the upper bound keep the setting of the preceding derivation with $k=3$: Hermitian sites $X_i$, a minimizing Hermitian center $Z$, $A_i=X_i-Z$, the minimum $F$, and weights $\mu_i$ on the active sites with $\sum_i\mu_iA_i^3=0$. The weighted cost $\Psi(Z')=\sum_i\mu_i\operatorname{Tr}(X_i-Z')^4$ is a convex function of the Hermitian matrix $Z'$ with gradient $-4\sum_i\mu_i(X_i-Z')^3$, and this gradient vanishes at $Z'=Z$. So $Z$ minimizes $\Psi$, and
 
@@ -571,5 +669,5 @@ $$
 Every step is an equality for the four matrices $u_i$ of the witness above with $k=4$: there $\mu_i=\frac14$, $F=2$, $(u_i+u_j)^2=\frac23I$ for $i\ne j$, $\bar A=0$, $\Theta=\frac14I$ and $W=\frac73F$.
 
 ::: {.problem #prob-appe-lp-jung-schatten title="Exact Schatten radii and separation at general exponents"}
-The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give seven results. For $k\ge2$, $J_k(S_3)=J_k(L_3)$. For three sites, $J_3(S_p)=J_3(L_p)$ at every real $p$ with $2\le p\le3$; this one rests on a literature result. For every $k\ge4$, $J_k(S_p)>J_k(L_p)$ at every real $p>3$. For three sites, $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ at every real $p>4$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$. For three sites, $J_3(S_4)=J_3(L_4)$. For four sites, $J_4(S_4)^4=9/56$. So at exponent four the matrix constant exceeds the real one exactly when $k\ge4$. Determine the exact value of $J_4(S_6)$, of $J_k(S_4)$ for $k\ge5$, and of $J_3(S_p)$ for $p>4$. For $2<p<3$ and $k\ge4$, can $J_k(S_p)$ exceed $J_k(L_p)$? The matrix witnesses above give no separation in that range. Is $J_3(S_p)=J_3(L_p)$ for $3<p<4$?
+The frozen bounds and their ambient consequences give $J_k(L_3)^3=(k-1)/(2(k+2))$ for $k\ge2$, $J_4(L_4)^4=3/20$, $J_5(L_4)^4=2/11$ and $J_4(L_6)^6\le3/64$. The manual derivation at the end of E.8.1.20.3 gives $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$ for every real $p\ge2$ and every $k\ge2$. On the matrix side the frozen bounds give $J_4(S_4)^4\ge9/56>85153/532832>3/20$ and $J_4(S_6)^6\ge27/416>3/64$. The manual derivations at the end of E.8.1.20.5 give six results. For every $k\ge2$ and every real $p$ with $2\le p\le3$, $J_k(S_p)=J_k(L_p)$. For every $k\ge4$, $J_k(S_p)>J_k(L_p)$ at every real $p>3$, so for $k\ge4$ the two constants are equal exactly when $p\le3$. For three sites, $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ at every real $p>4$. For $k\ge2$, $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$. For three sites, $J_3(S_4)=J_3(L_4)$. For four sites, $J_4(S_4)^4=9/56$. So at exponent four the matrix constant exceeds the real one exactly when $k\ge4$. Determine the exact value of $J_4(S_6)$, of $J_k(S_4)$ for $k\ge5$, and of $J_3(S_p)$ for $p>4$. Is $J_3(S_p)=J_3(L_p)$ for $3<p<4$?
 :::

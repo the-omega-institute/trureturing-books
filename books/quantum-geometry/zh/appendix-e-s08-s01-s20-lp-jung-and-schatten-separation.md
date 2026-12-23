@@ -1,6 +1,6 @@
 # E.8.1.20 实空间的最优 Jung 界与 Schatten 分离 {#sec-appe-lp-jung-schatten}
 
-给定有限点云的直径，包住它的球需要多大？前一节用最远点处的符号来约束实 $\ell_1$ 空间中的包围半径。在光滑的坐标范数中，相应的导数平衡给出任意列表长度的最优三次界，以及四点与五点的最优四次界。一段手工推导把精确常数推广到一切不小于二的实指数与任意列表长度。到了矩阵空间，答案发生变化。四个复矩阵在指数四和六时所需的相对半径都可以严格更大。按手工推导，指数三时矩阵空间的值与实空间相同，三点时这一相等对二到三之间的每个指数都成立（这一条的推导依赖一条文献结果）；列表长度至少为四时，它在每个大于三的指数下都严格更大；三点时，它在每个大于四的指数下都严格更大。指数四时，它对任意列表长度有一个显式上界，三点时与实空间的值相同，四点时四次幂恰为 $9/56$。[实 $\ell_1$ 的 Jung 常数](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+给定有限点云的直径，包住它的球需要多大？前一节用最远点处的符号来约束实 $\ell_1$ 空间中的包围半径。在光滑的坐标范数中，相应的导数平衡给出任意列表长度的最优三次界，以及四点与五点的最优四次界。一段手工推导把精确常数推广到一切不小于二的实指数与任意列表长度。到了矩阵空间，答案发生变化。四个复矩阵在指数四和六时所需的相对半径都可以严格更大。按手工推导，对二到三之间的每个指数与任意列表长度，矩阵空间的值都与实空间相同；列表长度至少为四时，它在每个大于三的指数下都严格更大，所以这时两者相等当且仅当指数不超过三；三点时，它在每个大于四的指数下都严格更大。指数四时，它对任意列表长度有一个显式上界，三点时与实空间的值相同，四点时四次幂恰为 $9/56$。[实 $\ell_1$ 的 Jung 常数](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 对赋范空间 $E$ 中的非空列表 $X=(X_1,\ldots,X_k)$，记 $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$，以及 $R_p(X;z)=\max_i\|X_i-z\|^p$。如果每个这类列表都有环境空间中的中心 $z\in E$ 满足 $R_p(X;z)\le c\Delta_p(X)$，就称系数 $c$ 可用。记 $J_k(E)$ 为所有正直径列表的最小半径与直径之比的上确界。较短的非空列表可通过重复点补齐，直径为零时取公共点为中心。在有限维空间中，最大点距离的幂连续，并随中心的范数趋于无穷而趋于无穷，因此最小值总能达到。只要存在正直径列表，$J_k(E)^p$ 就是最小的可用系数。
 
@@ -262,63 +262,161 @@ $$
 这次五次幂之和为零。切线论证给出 $R_6(Y;Z)\ge3456$，除以 $53248$ 即得 $27/416$。它严格大于 $3/64$，故得到与 [@thm-appe-lp-jung-l6-four-upper] 的分离。完整证明由 Lean 内核检查。
 :::
 
-**三次时矩阵空间不产生分离（`手工推导`）。** 对每个 $k\ge2$ 有 $J_k(S_3)^3=J_k(L_3)^3=(k-1)/(2(k+2))$。这段推导未形式化，不计入 Lean 验证。
-
-关键是 [@thm-appe-lp-jung-l3-upper] 的证明中那条数值不等式的矩阵形式。对同阶 Hermitian 矩阵 $A,B$，记 $|A|=(A^2)^{1/2}$，则
+**指数二到三之间矩阵空间不产生分离（`手工推导`）。** 对每个 $k\ge2$ 与每个满足 $2\le p\le3$ 的实数 $p$，
 
 $$
-\operatorname{Tr}|A-B|^3\ge\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3-3\operatorname{Tr}(A|A|B)-3\operatorname{Tr}(B|B|A).
+J_k(S_p)^p=J_k(L_p)^p=\frac{k-1}{2(k-2+2^{p-1})} .
 $$
 
-令 $S=|A|+|B|$ 与 $X=A-B$。$A$ 与 $|A|$ 可交换，再由迹的循环性得 $\operatorname{Tr}(|A|X^2)=\operatorname{Tr}|A|^3-2\operatorname{Tr}(A|A|B)+\operatorname{Tr}(|A|B^2)$，对 $|B|$ 同理。另一方面 $\operatorname{Tr}S^3=\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3+3\operatorname{Tr}(A^2|B|)+3\operatorname{Tr}(|A|B^2)$。因此不等式的右边等于 $\frac32\operatorname{Tr}(SX^2)-\frac12\operatorname{Tr}S^3$。记 $T=|X|$，则 $T^2=X^2$，所要的不等式成为
+$p=3$ 时它是 $(k-1)/(2(k+2))$。这段推导未形式化，不计入 Lean 验证。
+
+关键是 E.8.1.20.3 中数值估计的矩阵形式。对同阶 Hermitian 矩阵 $A,B$，取谱分解 $A=\sum_ka_k\Pi_k$ 与 $B=\sum_lb_l\Pi'_l$，其中各 $a_k$ 互不相同，各 $b_l$ 互不相同，零特征值的投影也计入，所以两组投影的和都是单位矩阵。对二元实函数 $g$，记
 
 $$
-\operatorname{Tr}S^3-3\operatorname{Tr}(ST^2)+2\operatorname{Tr}T^3\ge0 .
+\langle g\rangle_{A,B}=\sum_{k,l}\operatorname{Tr}(\Pi_k\Pi'_l)\,g(a_k,b_l).
 $$
 
-这是半正定矩阵 $S,T$ 与凸函数 $t\mapsto t^3$ 的 Klein 不等式。取 $T$ 的单位特征向量 $\varphi$，特征值为 $t\ge0$。把 $\varphi$ 按 $S$ 的特征向量展开，对 $S$ 的每个特征值 $s\ge0$ 使用 $s^3-t^3-3t^2(s-t)=(s-t)^2(s+2t)\ge0$，得到 $\langle\varphi,S^3\varphi\rangle\ge t^3+3t^2(\langle\varphi,S\varphi\rangle-t)$。对 $T$ 的一组特征基求和即得。
-
-设各点 $X_i$ 为 Hermitian 矩阵。取使 $\max_i\operatorname{Tr}|X_i-Z|^3$ 最小的 Hermitian 中心 $Z$，记 $A_i=X_i-Z$，最小值为 $F$。函数 $Z\mapsto\operatorname{Tr}|X_i-Z|^3$ 为凸且连续可微，梯度为 $-3A_i|A_i|$。与 E.8.1.20.1 相同，有支撑在活跃点上的权重 $\mu_i$，满足 $\sum_i\mu_iA_i|A_i|=0$。把上面的不等式按 $\mu_i\mu_j$ 对有序点对 $i\ne j$ 求和。若把 $i=j$ 的项一并计入，右边的总和为 $2F$，因为平衡条件使混合项为零。$i=j$ 的项各为 $-4\mu_i^2F$。因此 $2W\ge(2+4P)F$，其中 $W=\sum_{i<j}\mu_i\mu_j\|X_i-X_j\|_3^3\le(1-P)\Delta_3(X)/2$。于是
+各权重 $\operatorname{Tr}(\Pi_k\Pi'_l)$ 非负，并且 $\langle u(a)v(b)\rangle_{A,B}=\operatorname{Tr}(u(A)v(B))$，$\langle u(a)\rangle_{A,B}=\operatorname{Tr}u(A)$。令 $\gamma(a,b)=|a-b|^p$（$ab\le0$ 时）与 $\gamma(a,b)=2|a|^p+2|b|^p-(|a|+|b|)^p$（$ab>0$ 时）。下面证明，$2\le p\le3$ 时
 
 $$
-F\le\frac{1-P}{2(1+2P)}\Delta_3(X)\le\frac{k-1}{2(k+2)}\Delta_3(X).
+\operatorname{Tr}|A-B|^p\ge\langle\gamma\rangle_{A,B}.
 $$
 
-对一般的复矩阵列表，把每个 $X$ 换成 Hermitian 矩阵 $\begin{pmatrix}0&X\\X^*&0\end{pmatrix}$，所有距离的三次幂都乘以二。取这组 Hermitian 点的中心 $\tilde Z$。用 $U=\operatorname{diag}(I,-I)$ 共轭把每个点变为其相反数，所以 $-U\tilde ZU$ 处的各点代价与 $\tilde Z$ 处相同，两者的平均只含非对角块，各点代价不增大，它的右上块就是原列表的中心。用有限秩压缩逼近各点，本节开头对 $L_p$ 的论证同样把这个上界带到 $S_3$。反过来，对角矩阵把 $\ell_3^d$ 等距嵌入 $S_3^d$，取矩阵的对角部分不增大 Schatten 范数并保持对角矩阵不动，再把对角元换成实部也不增大它到各实对角点的距离，所以有序对点云在矩阵空间中的最小半径不变。结合 [@thm-appe-lp-jung-l3-attainment] 即得等式。
+记 $\varepsilon_a$ 为实数 $a$ 的符号，$a=0$ 时取零。用 E.8.1.20.3 的 $\omega$ 直接展开，得 $\gamma(a,b)=|a|^p+|b|^p-p\bigl(a|a|^{p-2}b+b|b|^{p-2}a\bigr)-\varepsilon_a\varepsilon_b\,\omega(|a|,|b|)$。$p=3$ 时 $\omega=0$，上面的不等式成为 $\operatorname{Tr}|A-B|^3\ge\operatorname{Tr}|A|^3+\operatorname{Tr}|B|^3-3\operatorname{Tr}(A|A|B)-3\operatorname{Tr}(B|B|A)$，这是 [@thm-appe-lp-jung-l3-upper] 的证明中那条数值不等式的矩阵形式。$p=2$ 时 $\gamma(a,b)=(a-b)^2$，两边相等。证明分四步。
 
-**指数在二与三之间的三点情形（`手工推导`，依赖一条文献结果）。** 对每个满足 $2\le p\le3$ 的实数 $p$ 有 $J_3(S_p)^p=J_3(L_p)^p=1/(1+2^{p-1})$。这段推导未形式化，不计入 Lean 验证。
-
-第一步在实空间一侧：$2\le p\le3$ 时，E.8.1.20.3 的上界在中心限制于各点仿射包内时仍然成立。设 $X_1,\ldots,X_k$ 属于正测度 $m$ 上的实空间 $L_p(m)$，$V$ 为它们的仿射包，$V_0$ 为各差 $X_i-X_j$ 张成的线性空间。函数 $z\mapsto\max_i\|X_i-z\|_p^p$ 在有限维空间 $V$ 上连续且凸，并随 $\|z\|_p$ 趋于无穷，所以它在 $V$ 中有极小点 $z_0$。令 $a_i=X_i-z_0\in V_0$，$F$ 为极小值。对 $v\in V_0$，代价 $s\mapsto\int|a_i-sv|^p\,dm$ 在 $s=0$ 处可微，导数为 $-p\int a_i|a_i|^{p-2}v\,dm$，因为 $|s|\le1$ 时差商被可积函数 $p(|a_i|+|v|)^{p-1}|v|$ 控制。与 E.8.1.20.1 相同，存在权重 $\mu_i\ge0$，$\sum_i\mu_i=1$，只在代价为 $F$ 的点上为正，使得
+第一步处理半正定矩阵。设 $T_1,T_2$ 为同阶半正定矩阵，$p\ge2$ 为实数，则
 
 $$
-\sum_i\mu_i\int a_i|a_i|^{p-2}\,v\,dm=0\qquad\text{对每个 }v\in V_0 .
+\operatorname{Tr}|T_1-T_2|^p+\bigl\langle(x+y)^p\bigr\rangle_{T_1,T_2}\ge2\operatorname{Tr}T_1^p+2\operatorname{Tr}T_2^p .
 $$
 
-把恒等式 $|a_i-a_j|^p=|a_i|^p+|a_j|^p-p\bigl(a_i|a_i|^{p-2}a_j+a_j|a_j|^{p-2}a_i\bigr)+\kappa(a_i,a_j)$ 积分，并以权重 $\mu_i\mu_j$ 对全部有序对求和。固定 $j$ 对 $i$ 求和，第一类混合项就是上面的平衡条件取 $v=a_j$；固定 $i$ 对 $j$ 求和，第二类混合项就是取 $v=a_i$。两者都属于 $V_0$，所以混合项的总和为零。于是 $2W=2F+\int K\,dm$，其中 $K=\sum_{i,j}\mu_i\mu_j\kappa(a_i,a_j)$ 逐点构成。$2\le p\le3$ 时，E.8.1.20.3 的逐点界 $K\ge(2^p-4)\sum_i\mu_i^2|a_i|^p$ 的推导没有用到平衡条件。把它积分，并在权重为正的点上用 $\|a_i\|_p^p=F$，得 $2W\ge\bigl(2+(2^p-4)P\bigr)F$。再由 $W\le(1-P)\Delta_p(X)/2$ 与 $P\ge1/k$，
+$p=2$ 时两边相等。设 $p>2$，记 $(u)_+=\max(u,0)$。对实数 $t$ 有 $|t|^p=\frac12p(p-1)(p-2)\int_0^\infty(|t|-s)_+^2\,s^{p-3}\,ds$。所以只需对每个 $s\ge0$ 证明
 
 $$
-F\le\frac{1-P}{2+(2^p-4)P}\,\Delta_p(X)\le\frac{k-1}{2(k-2+2^{p-1})}\,\Delta_p(X),
+\operatorname{Tr}(|T_1-T_2|-s)_+^2+\bigl\langle(x+y-s)_+^2\bigr\rangle_{T_1,T_2}\ge2\operatorname{Tr}(T_1-s)_+^2+2\operatorname{Tr}(T_2-s)_+^2 ,
 $$
 
-并且中心 $z_0$ 属于各点的仿射包。$p>3$ 时，E.8.1.20.3 中 $K$ 的界在每一点都用到平衡条件，这一步不再可用。
+再乘以 $\frac12p(p-1)(p-2)s^{p-3}$ 对 $s$ 积分。各项在 $s$ 超过两个矩阵的范数之和后为零，而 $s^{p-3}$ 在零附近可积。
 
-第二步把两个矩阵搬进这样的空间。对同阶 Hermitian 矩阵 $H_1,H_2$，存在 $\mathbb R^2$ 上的正测度 $\mu_{H_1,H_2}$，使得对每个 $p>0$ 与一切实数 $x,y$，
-
-$$
-\operatorname{Tr}|xH_1+yH_2|^p=p(p+1)\int_{\mathbb R^2}|xa+yb|^p\,d\mu_{H_1,H_2}(a,b)
-$$
-
-（文献结果，未在本书形式化：O. Heinävaara，“Tracial joint spectral measures”，预印本 arXiv:2310.03227v1，2023，[10.48550/arXiv.2310.03227](https://doi.org/10.48550/arXiv.2310.03227)，定理 1.4 取 $f(t)=|t|^p$；该文推论 1.5 陈述：$S_p$ 中两个元素张成的空间等距于某个正测度 $\mu$ 的 $L_p(\mu)$ 的子空间；下面只用到上面的恒等式）。令 $m=p(p+1)\mu_{H_1,H_2}$，并取坐标函数 $g_1(a,b)=a$ 与 $g_2(a,b)=b$。则 $g_1,g_2\in L_p(m)$，且对一切实数 $x,y$ 有 $\|xg_1+yg_2\|_{L_p(m)}=\|xH_1+yH_2\|_p$。
-
-现在设 $X_1,X_2,X_3$ 为 Hermitian 点，取 $H_1=X_1-X_3$ 与 $H_2=X_2-X_3$。函数 $x_1=g_1$、$x_2=g_2$ 与 $x_3=0$ 构成 $L_p(m)$ 中的三点列表，三个两两距离与 $X$ 相同，它的仿射包由全体 $\alpha g_1+\beta g_2$（$\alpha,\beta$ 为实数）组成。由第一步取 $k=3$，存在实数 $\alpha,\beta$，使 $\|x_i-(\alpha g_1+\beta g_2)\|_{L_p(m)}^p\le\Delta_p(X)/(1+2^{p-1})$ 对 $i=1,2,3$ 成立。令 $Z=X_3+\alpha H_1+\beta H_2$。差 $X_1-Z$、$X_2-Z$、$X_3-Z$ 分别为 $(1-\alpha)H_1-\beta H_2$、$-\alpha H_1+(1-\beta)H_2$ 与 $-\alpha H_1-\beta H_2$，系数与相应的函数之差相同，所以
+对 Hermitian 矩阵 $X,Z$ 与 $s\ge0$ 有 $\operatorname{Tr}(|X|-s)_+^2\ge2\operatorname{Tr}(XZ)-\operatorname{Tr}Z^2-2s\|Z\|_1$。事实上，把 $X$ 的特征值截断到区间 $[-s,s]$ 得到矩阵 $Y$，并令 $D=X-Y$。则 $\operatorname{Tr}D^2=\operatorname{Tr}(|X|-s)_+^2$，由 $\operatorname{Tr}(D-Z)^2\ge0$ 得 $\operatorname{Tr}D^2\ge2\operatorname{Tr}(DZ)-\operatorname{Tr}Z^2$，而 $Y$ 的特征值的绝对值不超过 $s$，故 $\operatorname{Tr}(YZ)\le s\|Z\|_1$。取 $X=T_1-T_2$ 与 $Z=G_1-G_2$，其中 $G_i=(T_i-s)_+$。这时 $\|Z\|_1\le\operatorname{Tr}G_1+\operatorname{Tr}G_2$，且 $T_iG_i=G_i^2+sG_i$，代入并整理得
 
 $$
-\max_i\|X_i-Z\|_p^p\le\frac{\Delta_p(X)}{1+2^{p-1}} .
+\operatorname{Tr}(|T_1-T_2|-s)_+^2\ge\operatorname{Tr}G_1^2+\operatorname{Tr}G_2^2-2\operatorname{Tr}(T_1G_2)-2\operatorname{Tr}(T_2G_1)+2\operatorname{Tr}(G_1G_2).
 $$
 
-从复矩阵点到 Hermitian 点的约化、到 $S_p$ 的过渡，以及对角有序对点云给出的下界，都与三次情形相同，只需把三次幂换成 $p$ 次幂；它们对每个实数 $p>1$ 成立。由此得到等式。
+右边的后三项等于 $-\bigl\langle2x(y-s)_++2y(x-s)_+-2(x-s)_+(y-s)_+\bigr\rangle_{T_1,T_2}$，而 $\operatorname{Tr}G_1^2+\operatorname{Tr}G_2^2=\bigl\langle(x-s)_+^2+(y-s)_+^2\bigr\rangle_{T_1,T_2}$。于是所要的不等式归结为：对 $x,y\ge0$，
 
-所引论文指出，$1\le p<\infty$ 且 $p\ne2$ 时，对多于两个矩阵一般不存在类似的嵌入，所以这个论证只适用于维数不超过二的仿射包。在这个限度内，仍设 $2\le p\le3$，点的个数无关紧要。若有限多个（至少三个）Hermitian 点落在同一个二维实仿射平面 $V$ 内，则各集合 $\{Z\in V:\|X_i-Z\|_p^p\le\Delta_p(X)/(1+2^{p-1})\}$ 都是凸集。其中任意三个都有公共点，因为上面得到的中心 $Z$ 属于这三点的仿射包，从而属于 $V$，而三点的直径不超过整个列表的直径。由平面上的 Helly 定理，它们全体有公共点 $Z$，于是无论点数多少都有 $\max_i\|X_i-Z\|_p^p\le\Delta_p(X)/(1+2^{p-1})$。
+$$
+(x+y-s)_+^2\ge(x-s)_+^2+(y-s)_+^2+2x(y-s)_++2y(x-s)_+-2(x-s)_+(y-s)_+ .
+$$
+
+若 $x,y\ge s$，左边减右边等于 $s^2$。若 $x\ge s>y$，它等于 $y^2$，$y\ge s>x$ 时等于 $x^2$。若 $x,y<s$，右边为零。
+
+第二步是一条超可加性。在同阶复矩阵构成的空间上取内积 $(Y,Y')=\operatorname{Tr}(Y^*Y')$。对半正定矩阵 $C$，记 $\mathcal L_C$ 为左乘 $Y\mapsto CY$，$\mathcal R_C$ 为右乘 $Y\mapsto YC$。它们都是这个内积空间上的半正定算子，左乘与右乘可交换。若 $C=\sum_kc_k\Pi_k$ 与 $D=\sum_ld_l\Pi'_l$ 是谱分解，则 $\mathcal L_C$ 与 $\mathcal R_D$ 的联合谱投影是 $Y\mapsto\Pi_kY\Pi'_l$，所以对二元函数 $g$ 有 $\bigl(I,g(\mathcal L_C,\mathcal R_D)I\bigr)=\langle g\rangle_{C,D}$，其中 $I$ 是单位矩阵。
+
+设 $\lambda>0$，$\mathcal L$ 与 $\mathcal R$ 是有限维内积空间上可交换的半正定算子。对每个向量 $v$，
+
+$$
+\bigl(v,\mathcal L\mathcal R(\lambda+\mathcal L+\mathcal R)^{-1}v\bigr)=\inf_{v_1+v_2+v_3=v}\Bigl[(v_1,\mathcal Lv_1)+(v_2,\mathcal Rv_2)+\lambda^{-1}(v_3,\mathcal L\mathcal Rv_3)\Bigr].
+$$
+
+在公共特征基下三个二次型都是对角的，问题按坐标分离。对联合特征值 $(x,y)$ 与复数 $c$，要求 $x|c_1|^2+y|c_2|^2+\lambda^{-1}xy|c_3|^2$ 在 $c_1+c_2+c_3=c$ 下的下确界。$x,y>0$ 时，Cauchy–Schwarz 不等式给出 $|c|^2\bigl(\frac1x+\frac1y+\frac{\lambda}{xy}\bigr)^{-1}=|c|^2\frac{xy}{\lambda+x+y}$。$x=0$ 或 $y=0$ 时下确界为零。
+
+现设 $C_1,D_1,C_2,D_2$ 为同阶半正定矩阵，$T_1=C_1+D_1$，$T_2=C_2+D_2$，并记 $\rho_\lambda(x,y)=xy/(\lambda+x+y)$。则
+
+$$
+\langle\rho_\lambda\rangle_{T_1,T_2}\ge\langle\rho_\lambda\rangle_{C_1,D_2}+\langle\rho_\lambda\rangle_{D_1,C_2}.
+$$
+
+事实上 $\mathcal L_{T_1}=\mathcal L_{C_1}+\mathcal L_{D_1}$，$\mathcal R_{T_2}=\mathcal R_{D_2}+\mathcal R_{C_2}$，且
+
+$$
+\mathcal L_{T_1}\mathcal R_{T_2}-\mathcal L_{C_1}\mathcal R_{D_2}-\mathcal L_{D_1}\mathcal R_{C_2}=\mathcal L_{C_1}\mathcal R_{C_2}+\mathcal L_{D_1}\mathcal R_{D_2}
+$$
+
+是半正定算子，因为对半正定矩阵 $C,C'$ 有 $(Y,CYC')=\|C^{1/2}YC'^{1/2}\|_2^2\ge0$。所以对 $I$ 的任一分解 $I=v_1+v_2+v_3$，算子对 $(\mathcal L_{T_1},\mathcal R_{T_2})$ 的三项之和不小于 $(\mathcal L_{C_1},\mathcal R_{D_2})$ 的三项之和加上 $(\mathcal L_{D_1},\mathcal R_{C_2})$ 的三项之和，后两者又分别不小于各自的下确界。对左边取下确界即得。把 $C_1,D_1$ 乘以 $\sigma>0$、把 $C_2,D_2$ 乘以 $\tau>0$，同一不等式对函数 $xy/(\lambda+\sigma x+\tau y)$ 成立。这一步不需要任何正交条件。
+
+第三步是重组不等式。对 $x,y\ge0$ 记 $\Upsilon(x,y)=(x+y)^p-x^p-y^p$。设上面的四个矩阵还满足 $C_1C_2=0$ 与 $D_1D_2=0$，且 $2\le p\le3$，则
+
+$$
+\langle\Upsilon\rangle_{T_1,T_2}\le\langle\Upsilon\rangle_{C_1,D_2}+\langle\Upsilon\rangle_{D_1,C_2}.
+$$
+
+$p=2$ 时 $\Upsilon=2xy$，而 $\operatorname{Tr}(T_1T_2)=\operatorname{Tr}(C_1D_2)+\operatorname{Tr}(D_1C_2)$，因为 $\operatorname{Tr}(C_1C_2)=\operatorname{Tr}(D_1D_2)=0$。$p=3$ 时 $\Upsilon=3x^2y+3xy^2$。展开 $\operatorname{Tr}(T_1^2T_2)$，除 $\operatorname{Tr}(C_1^2D_2)$ 与 $\operatorname{Tr}(D_1^2C_2)$ 外，每一项在迹的循环意义下都含相邻的 $C_1,C_2$ 或相邻的 $D_1,D_2$，故为零，$\operatorname{Tr}(T_1T_2^2)$ 同理。这两种情形都取等号。
+
+设 $2<p<3$ 并令 $r=p-2$。$\Upsilon$ 在两条坐标轴上为零，混合偏导数为 $p(p-1)(x+y)^r$，所以
+
+$$
+\Upsilon(x,y)=p(p-1)\,xy\int_0^1\!\!\int_0^1(\sigma x+\tau y)^r\,d\tau\,d\sigma ,
+$$
+
+而对 $u\ge0$ 有 $u^r=\frac{\sin\pi r}{\pi}\int_0^\infty\lambda^{r-1}\frac{u}{\lambda+u}\,d\lambda$。固定 $\sigma,\tau\in(0,1]$ 与 $\lambda>0$，令 $u=\sigma x+\tau y$，则 $xy\,\frac{u}{\lambda+u}=xy-\lambda\,\frac{xy}{\lambda+\sigma x+\tau y}$。第一项 $xy$ 在不等式两边的值相等，这就是 $p=2$ 的情形，正交条件只用在这里。由第二步，第二项在左边的值不大于它在右边的值。所以重组不等式对每个函数 $xy\,u/(\lambda+u)$ 成立。这些函数非负，且不超过 $xy\min(1,u/\lambda)$，故可以乘以 $\lambda^{r-1}$ 对 $\lambda$ 积分，再对 $\sigma$ 与 $\tau$ 积分。
+
+第四步。设 $C,D$ 为同阶半正定矩阵，$2\le p\le3$，则
+
+$$
+\operatorname{Tr}(C+D)^p\ge\bigl\langle(x+y)^p\bigr\rangle_{C,D}.
+$$
+
+$p=2$ 与 $p=3$ 时展开即知两边相等。设 $2<p<3$，$r=p-2$。对 $t\ge0$ 有 $t^p=\frac{\sin\pi r}{\pi}\int_0^\infty\lambda^{r-1}\frac{t^3}{\lambda+t}\,d\lambda$，把它用于 $C+D$ 的每个特征值与每个 $x+y$，两边都写成 $\lambda$ 的积分。又 $\frac{t^3}{\lambda+t}=t^2-\lambda t+\lambda^2-\frac{\lambda^3}{\lambda+t}$，而 $\operatorname{Tr}(C+D)^j=\langle(x+y)^j\rangle_{C,D}$ 对 $j=0,1,2$ 成立。所以只需对每个 $\lambda>0$ 证明
+
+$$
+\Bigl\langle\frac1{\lambda+x+y}\Bigr\rangle_{C,D}\ge\operatorname{Tr}(\lambda+C+D)^{-1}.
+$$
+
+记 $\mathcal M=\lambda+\mathcal L_C+\mathcal R_D$，它是正定算子，由第二步的谱公式，左边等于 $(I,\mathcal M^{-1}I)$。对正定算子 $\mathcal M$ 与任意向量 $v,w$，展开 $\bigl(w-\mathcal M^{-1}v,\mathcal M(w-\mathcal M^{-1}v)\bigr)\ge0$ 得 $(v,\mathcal M^{-1}v)\ge2\operatorname{Re}(v,w)-(w,\mathcal Mw)$。取 $v=I$ 与 $w=Q$，其中 $Q=(\lambda+C+D)^{-1}$。则 $(I,Q)=\operatorname{Tr}Q$，且 $(Q,\mathcal MQ)=\operatorname{Tr}\bigl(Q(\lambda Q+CQ+QD)\bigr)=\operatorname{Tr}\bigl(Q^2(\lambda+C+D)\bigr)=\operatorname{Tr}Q$。所以左边不小于 $\operatorname{Tr}Q$。
+
+现在合并四步。给定 Hermitian 矩阵 $A,B$，记 $A_+,A_-$ 为 $A$ 的正部与负部，于是 $A=A_+-A_-$ 且 $A_+A_-=0$，对 $B$ 同理。取 $C_1=A_+$、$C_2=A_-$、$D_1=B_-$ 与 $D_2=B_+$。则 $A-B=T_1-T_2$，$C_1C_2=0$，$D_1D_2=0$。第一步的不等式可写成 $\operatorname{Tr}|T_1-T_2|^p\ge\operatorname{Tr}T_1^p+\operatorname{Tr}T_2^p-\langle\Upsilon\rangle_{T_1,T_2}$。依次使用第一、第三与第四步，并注意 $\Upsilon$ 对称：
+
+$$
+\begin{aligned}
+\operatorname{Tr}|A-B|^p&\ge\operatorname{Tr}T_1^p+\operatorname{Tr}T_2^p-\langle\Upsilon\rangle_{T_1,T_2}\\
+&\ge\operatorname{Tr}T_1^p+\operatorname{Tr}T_2^p-\langle\Upsilon\rangle_{A_+,B_+}-\langle\Upsilon\rangle_{A_-,B_-}\\
+&\ge\bigl\langle(x+y)^p\bigr\rangle_{A_+,B_-}+\bigl\langle(x+y)^p\bigr\rangle_{A_-,B_+}-\langle\Upsilon\rangle_{A_+,B_+}-\langle\Upsilon\rangle_{A_-,B_-}.
+\end{aligned}
+$$
+
+$A_\pm$ 与 $B_\pm$ 分别是 $A$ 与 $B$ 的函数，所以最后一行可以用 $A$ 与 $B$ 的谱投影写成 $\langle g\rangle_{A,B}$。记 $a^+=\max(a,0)$ 与 $a^-=\max(-a,0)$，则 $g(a,b)=(a^++b^-)^p+(a^-+b^+)^p-\Upsilon(a^+,b^+)-\Upsilon(a^-,b^-)$。$a\ge0\ge b$ 时 $g=(a+|b|)^p$，$a,b\ge0$ 时 $g=a^p+b^p-\Upsilon(a,b)$，另外两种情形对称。故 $g=\gamma$，两矩阵不等式得证。
+
+设各点 $X_i$ 为 Hermitian 矩阵。取使 $\max_i\operatorname{Tr}|X_i-Z|^p$ 最小的 Hermitian 中心 $Z$，记 $A_i=X_i-Z$，最小值为 $F$。$F=0$ 时无需证明。函数 $Z\mapsto\operatorname{Tr}|X_i-Z|^p$ 为凸且连续可微，梯度为 $-p\,A_i|A_i|^{p-2}$。与 E.8.1.20.1 相同，有权重 $\mu_i\ge0$，$\sum_i\mu_i=1$，只在代价为 $F$ 的点上为正，满足 $\sum_i\mu_iA_i|A_i|^{p-2}=0$。由 $\gamma$ 的展开式，两矩阵不等式给出
+
+$$
+\operatorname{Tr}|A_i-A_j|^p\ge\operatorname{Tr}|A_i|^p+\operatorname{Tr}|A_j|^p-p\operatorname{Tr}\bigl(A_i|A_i|^{p-2}A_j\bigr)-p\operatorname{Tr}\bigl(A_j|A_j|^{p-2}A_i\bigr)+N_{ij},
+$$
+
+其中 $N_{ij}=-\bigl\langle\varepsilon_a\varepsilon_b\,\omega(|a|,|b|)\bigr\rangle_{A_i,A_j}$。按权重 $\mu_i\mu_j$ 对有序点对 $i\ne j$ 求和。左边的总和为 $2W$，其中 $W=\sum_{i<j}\mu_i\mu_j\|X_i-X_j\|_p^p\le(1-P)\Delta_p(X)/2$。右边前两项的总和为 $2(1-P)F$。若把 $i=j$ 的项一并计入，两类混合项的总和因平衡条件为零，而 $i=j$ 的混合项合计为 $-2p\mu_i^2F$，所以 $i\ne j$ 的混合项总和为 $2pPF$。
+
+再看 $N_{ij}$。$2<p<3$ 时，E.8.1.20.3 的积分表示给出 $-\omega(a,b)=c_p\int_0^\infty x^{3-p}\Phi_a(x)\Phi_b(x)\,dx$（$a,b>0$）。对实数 $t$ 令 $f_x(t)=\varepsilon_t\Phi_{|t|}(x)$，则 $N_{ij}=c_p\int_0^\infty x^{3-p}\operatorname{Tr}\bigl(f_x(A_i)f_x(A_j)\bigr)\,dx$，积分的收敛由 $0\le\Phi_a(x)\le\min(a^2/2,\,a/x)$ 保证。于是
+
+$$
+\sum_{i\ne j}\mu_i\mu_jN_{ij}=c_p\int_0^\infty x^{3-p}\Bigl[\operatorname{Tr}\Bigl(\sum_i\mu_if_x(A_i)\Bigr)^2-\sum_i\mu_i^2\operatorname{Tr}f_x(A_i)^2\Bigr]dx\ge-\sum_i\mu_i^2N_{ii}.
+$$
+
+由 $\omega(a,a)=(2^p-2-2p)a^p$ 得 $N_{ii}=(2p+2-2^p)\operatorname{Tr}|A_i|^p$。$p=3$ 时 $N_{ij}=0$。$p=2$ 时 $\omega(a,b)=-2ab$，$N_{ij}=2\operatorname{Tr}(A_iA_j)$，同样有 $\sum_{i\ne j}\mu_i\mu_jN_{ij}\ge-\sum_i\mu_i^2N_{ii}$。所以这一项的总和不小于 $-(2p+2-2^p)PF$，合起来得
+
+$$
+2W\ge\bigl[2(1-P)+2pP-(2p+2-2^p)P\bigr]F=\bigl(2+(2^p-4)P\bigr)F .
+$$
+
+权重为正的点至多 $k$ 个，故 $P\ge1/k$，而 $(1-P)/(2+(2^p-4)P)$ 关于 $P$ 递减。因此
+
+$$
+F\le\frac{1-P}{2+(2^p-4)P}\,\Delta_p(X)\le\frac{k-1}{2(k-2+2^{p-1})}\,\Delta_p(X).
+$$
+
+对一般的复矩阵列表，把每个 $X$ 换成 Hermitian 矩阵 $\begin{pmatrix}0&X\\X^*&0\end{pmatrix}$，所有距离的 $p$ 次幂都乘以二。取这组 Hermitian 点的中心 $\tilde Z$。用 $U=\operatorname{diag}(I,-I)$ 共轭把每个点变为其相反数，所以 $-U\tilde ZU$ 处的各点代价与 $\tilde Z$ 处相同，两者的平均只含非对角块，各点代价不增大，它的右上块就是原列表的中心。用有限秩压缩逼近各点，本节开头对 $L_p$ 的论证同样把这个上界带到 $S_p$。反过来，对角矩阵把 $\ell_p^d$ 等距嵌入 $S_p^d$，取矩阵的对角部分不增大 Schatten 范数并保持对角矩阵不动，再把对角元换成实部也不增大它到各实对角点的距离，所以有序对点云在矩阵空间中的最小半径不变。结合 E.8.1.20.3 的实空间公式即得等式，$p=3$ 时实空间一侧就是 [@thm-appe-lp-jung-l3-upper] 与 [@thm-appe-lp-jung-l3-attainment]。本段的约化、过渡与下界对每个实数 $p>1$ 成立，下文沿用。
+
+第三、第四步与核 $-\omega$ 的积分表示都用到 $p\le3$。下文的见证表明，$k\ge4$ 且 $p>3$ 时结论本身不再成立。
+
+上面的论证在中心限制于各点的实仿射包时仍然成立，仍设 $2\le p\le3$。设 $V$ 为 Hermitian 点 $X_1,\ldots,X_k$ 的实仿射包，$V_0$ 为各差 $X_i-X_j$ 张成的实线性空间。在 $V$ 上取极小中心 $Z$，平衡条件成为：对每个 $H\in V_0$ 有 $\sum_i\mu_i\operatorname{Tr}\bigl(A_i|A_i|^{p-2}H\bigr)=0$。每个 $A_j=X_j-Z$ 都属于 $V_0$，而上面的求和只在 $H=A_j$ 处用到平衡条件，所以同一上界成立，并且 $Z\in V$。把矩阵换成正测度 $m$ 上实空间 $L_p(m)$ 中的函数、把迹换成积分，并逐点使用 E.8.1.20.3 的界 $K\ge(2^p-4)\sum_i\mu_i^2|a_i|^p$，结论相同：那里的推导没有用到平衡条件，而对 $v\in V_0$，代价 $s\mapsto\int|a_i-sv|^p\,dm$ 在 $s=0$ 处可微，因为 $|s|\le1$ 时差商被可积函数 $p(|a_i|+|v|)^{p-1}|v|$ 控制。
+
+由此，常数只取决于仿射包的维数。设 $d\ge1$，有限多个 Hermitian 点落在同一个 $d$ 维实仿射子空间 $V$ 内，则存在 $Z\in V$，使
+
+$$
+\max_i\|X_i-Z\|_p^p\le\frac{d}{2(d-1+2^{p-1})}\,\Delta_p(X),
+$$
+
+无论点数多少。点数不超过 $d+1$ 时这由上界直接得出，因为 $(k-1)/(2(k-2+2^{p-1}))$ 关于 $k$ 递增。点数更多时，各集合 $\{Z\in V:\|X_i-Z\|_p^p\le\frac{d}{2(d-1+2^{p-1})}\Delta_p(X)\}$ 都是凸集。其中任意 $d+1$ 个都有公共点：把刚才的结论用于相应的 $d+1$ 个点，所得中心属于它们的仿射包，从而属于 $V$，而这些点的直径不超过整个列表的直径。由 $V$ 上的 Helly 定理，它们全体有公共点。$d=2$ 时右边的系数是 $1/(1+2^{p-1})$，即三点的常数。
 
 **同一见证在一般指数下的取值（`手工推导`）。** 对一般的 $p\ge1$ 仍取 $\|A\|_p^p=\operatorname{Tr}((A^*A)^{p/2})$。上表的幂和确定了两类矩阵的谱。直接计算给出 $\operatorname{Tr}Y_i=0$ 与 $\operatorname{Tr}Y_i^2=24$，再由表中的 $288$ 与 $3456$ 得 $\sum_\lambda\lambda^2(\lambda^2-12)^2=0$，其中 $\lambda$ 取遍 $Y_i$ 的特征值。故 $Y_i$ 的特征值为 $\pm2\sqrt3$ 与二重的零。对 $i\ne j$，$Y_i-Y_j$ 的一次与三次幂的迹为零，$\operatorname{Tr}(Y_i-Y_j)^2=64$，再由表中的 $1792$ 得特征多项式 $x^4-32x^2+64$，特征值为 $\pm(2\sqrt3+2)$ 与 $\pm(2\sqrt3-2)$。于是对每个 $p\ge1$，
 
@@ -377,7 +475,7 @@ $$
 
 **矩阵一侧四次常数的上界（`手工推导`）。** 对每个 $k\ge2$ 有 $J_k(S_4)^4\le\frac{k(k-1)}{2(k+2)^2}$。$k=2$ 时这就是精确值 $1/16$。后面两段推导给出 $k=3$ 与 $k=4$ 时的精确值，它们都小于这个上界。这段推导未形式化，不计入 Lean 验证。
 
-从复矩阵化为 Hermitian 矩阵以及过渡到 $S_4$ 的论证都与三次情形相同，只需把三次幂换成四次幂。因此设各点 $X_i$ 为 Hermitian 矩阵，取使 $\max_i\operatorname{Tr}(X_i-Z)^4$ 最小的 Hermitian 中心 $Z$，记 $A_i=X_i-Z$，最小值为 $F$。代价 $Z\mapsto\operatorname{Tr}(X_i-Z)^4$ 为凸且连续可微，梯度为 $-4A_i^3$，所以有支撑在活跃点上的权重 $\mu_i\ge0$，$\sum_i\mu_i=1$，满足 $\sum_i\mu_iA_i^3=0$。零权重的点在下面不起作用。以下所有和式只对 $\mu_i>0$ 的点求和，这样的点至多 $k$ 个，每个都有 $\operatorname{Tr}A_i^4=F$。令
+从复矩阵化为 Hermitian 矩阵以及过渡到 $S_4$ 的论证都与上面指数二到三的情形相同，只需把 $p$ 次幂换成四次幂。因此设各点 $X_i$ 为 Hermitian 矩阵，取使 $\max_i\operatorname{Tr}(X_i-Z)^4$ 最小的 Hermitian 中心 $Z$，记 $A_i=X_i-Z$，最小值为 $F$。代价 $Z\mapsto\operatorname{Tr}(X_i-Z)^4$ 为凸且连续可微，梯度为 $-4A_i^3$，所以有支撑在活跃点上的权重 $\mu_i\ge0$，$\sum_i\mu_i=1$，满足 $\sum_i\mu_iA_i^3=0$。零权重的点在下面不起作用。以下所有和式只对 $\mu_i>0$ 的点求和，这样的点至多 $k$ 个，每个都有 $\operatorname{Tr}A_i^4=F$。令
 
 $$
 Q=\sum_i\mu_iA_i^2,\qquad T=\operatorname{Tr}Q^2,\qquad E=\sum_{i,j}\mu_i\mu_j\operatorname{Tr}(A_iA_jA_iA_j).
@@ -427,7 +525,7 @@ $$
 
 **三点的四次情形（`手工推导`）。** $J_3(S_4)^4=J_3(L_4)^4=1/9$，所以在这个指数下三个点不能把矩阵空间与实空间分开。这段推导未形式化，不计入 Lean 验证。
 
-值 $J_3(L_4)^4=1/9$ 是 E.8.1.20.3 末尾推导中 $p=4$、$k=3$ 的情形。同一个值也是矩阵一侧的下界。取对角矩阵 $X_1=\operatorname{diag}(1,0,-1)$、$X_2=\operatorname{diag}(-1,1,0)$ 与 $X_3=\operatorname{diag}(0,-1,1)$。每个差的对角元按某种次序为 $2,-1,-1$，所以 $\Delta_4(X)=18$。平均代价 $\frac13\sum_i\operatorname{Tr}(X_i-Z')^4$ 是 Hermitian 矩阵 $Z'$ 的凸函数，它在 $Z'=0$ 处的梯度为 $-\frac43\sum_iX_i^3=-\frac43\sum_iX_i=0$。因此对每个 Hermitian 矩阵 $Z'$，三个代价中的最大者至少是零处的平均代价，即 $2=\Delta_4(X)/9$。从复中心化为 Hermitian 中心以及过渡到 $S_4$ 的论证，在这里和下文都与三次情形相同。由此得 $J_3(S_4)^4\ge1/9$。
+值 $J_3(L_4)^4=1/9$ 是 E.8.1.20.3 末尾推导中 $p=4$、$k=3$ 的情形。同一个值也是矩阵一侧的下界。取对角矩阵 $X_1=\operatorname{diag}(1,0,-1)$、$X_2=\operatorname{diag}(-1,1,0)$ 与 $X_3=\operatorname{diag}(0,-1,1)$。每个差的对角元按某种次序为 $2,-1,-1$，所以 $\Delta_4(X)=18$。平均代价 $\frac13\sum_i\operatorname{Tr}(X_i-Z')^4$ 是 Hermitian 矩阵 $Z'$ 的凸函数，它在 $Z'=0$ 处的梯度为 $-\frac43\sum_iX_i^3=-\frac43\sum_iX_i=0$。因此对每个 Hermitian 矩阵 $Z'$，三个代价中的最大者至少是零处的平均代价，即 $2=\Delta_4(X)/9$。从复中心化为 Hermitian 中心以及过渡到 $S_4$ 的论证，在这里和下文都与指数二到三的情形相同。由此得 $J_3(S_4)^4\ge1/9$。
 
 对上界，沿用前一段推导在 $k=3$ 时的设定：Hermitian 点 $X_i$、取到最小值的 Hermitian 中心 $Z$、$A_i=X_i-Z$、最小值 $F$，以及活跃点上满足 $\sum_i\mu_iA_i^3=0$ 的权重 $\mu_i$。加权代价 $\Psi(Z')=\sum_i\mu_i\operatorname{Tr}(X_i-Z')^4$ 是 Hermitian 矩阵 $Z'$ 的凸函数，梯度为 $-4\sum_i\mu_i(X_i-Z')^3$，且该梯度在 $Z'=Z$ 处为零。所以 $Z$ 使 $\Psi$ 取最小值，且
 
@@ -571,5 +669,5 @@ $$
 对上面 $k=4$ 时见证中的四个矩阵 $u_i$，每一步都取等号：此时 $\mu_i=\frac14$、$F=2$、对 $i\ne j$ 有 $(u_i+u_j)^2=\frac23I$、$\bar A=0$、$\Theta=\frac14I$ 且 $W=\frac73F$。
 
 ::: {.problem #prob-appe-lp-jung-schatten title="精确 Schatten 半径与一般指数下的分离"}
-冻结界及其在环境空间中的推论给出 $k\ge2$ 时 $J_k(L_3)^3=(k-1)/(2(k+2))$，以及 $J_4(L_4)^4=3/20$、$J_5(L_4)^4=2/11$ 和 $J_4(L_6)^6\le3/64$。E.8.1.20.3 末尾的手工推导对每个实数 $p\ge2$ 与每个 $k\ge2$ 给出 $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$。矩阵空间一侧，冻结界给出 $J_4(S_4)^4\ge9/56>85153/532832>3/20$ 与 $J_4(S_6)^6\ge27/416>3/64$。E.8.1.20.5 末尾的手工推导给出七条结论。$k\ge2$ 时 $J_k(S_3)=J_k(L_3)$。三点时 $J_3(S_p)=J_3(L_p)$ 在每个满足 $2\le p\le3$ 的实数 $p$ 处成立，这一条依赖一条文献结果。对每个 $k\ge4$，$J_k(S_p)>J_k(L_p)$ 在每个实数 $p>3$ 处成立。三点时 $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ 在每个实数 $p>4$ 处成立。$k\ge2$ 时 $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$。三点时 $J_3(S_4)=J_3(L_4)$。四点时 $J_4(S_4)^4=9/56$。因此在指数四下，矩阵常数大于实空间常数当且仅当 $k\ge4$。求 $J_4(S_6)$ 的精确值、$J_k(S_4)$ 在 $k\ge5$ 时的精确值，以及 $J_3(S_p)$ 在 $p>4$ 时的精确值。对 $2<p<3$ 与 $k\ge4$，$J_k(S_p)$ 能否超过 $J_k(L_p)$？上面的矩阵见证在这个范围内不给出分离。$J_3(S_p)=J_3(L_p)$ 是否对 $3<p<4$ 成立？
+冻结界及其在环境空间中的推论给出 $k\ge2$ 时 $J_k(L_3)^3=(k-1)/(2(k+2))$，以及 $J_4(L_4)^4=3/20$、$J_5(L_4)^4=2/11$ 和 $J_4(L_6)^6\le3/64$。E.8.1.20.3 末尾的手工推导对每个实数 $p\ge2$ 与每个 $k\ge2$ 给出 $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$。矩阵空间一侧，冻结界给出 $J_4(S_4)^4\ge9/56>85153/532832>3/20$ 与 $J_4(S_6)^6\ge27/416>3/64$。E.8.1.20.5 末尾的手工推导给出六条结论。对每个 $k\ge2$ 与每个满足 $2\le p\le3$ 的实数 $p$，$J_k(S_p)=J_k(L_p)$。对每个 $k\ge4$，$J_k(S_p)>J_k(L_p)$ 在每个实数 $p>3$ 处成立，所以 $k\ge4$ 时两个常数相等当且仅当 $p\le3$。三点时 $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ 在每个实数 $p>4$ 处成立。$k\ge2$ 时 $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$。三点时 $J_3(S_4)=J_3(L_4)$。四点时 $J_4(S_4)^4=9/56$。因此在指数四下，矩阵常数大于实空间常数当且仅当 $k\ge4$。求 $J_4(S_6)$ 的精确值、$J_k(S_4)$ 在 $k\ge5$ 时的精确值，以及 $J_3(S_p)$ 在 $p>4$ 时的精确值。$J_3(S_p)=J_3(L_p)$ 是否对 $3<p<4$ 成立？
 :::
