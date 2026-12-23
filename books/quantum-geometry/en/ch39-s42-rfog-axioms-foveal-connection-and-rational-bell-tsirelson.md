@@ -113,7 +113,7 @@ The squared chord distance and reciprocal inversion below use the full rational 
    $$
 
    This purely polynomial bilinear connection simultaneously enjoys four exact geometric properties:
-   - **Global nonsingularity across the $w = 0$ throat**: Even on $w_p = 0$, norm multiplicativity $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$ guarantees a nonzero homogeneous integer output with zero divisions;
+   - **Global nonsingularity across the $w = 0$ throat**: Even on $w_p = 0$, norm multiplicativity $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$ ([`normSq_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul), `LEAN ✓`) guarantees a nonzero homogeneous integer output with zero divisions;
    - **Exact self-centering (one-step origin pull)**: $a \ominus_{\mathcal{Q}} a = \overline{a}\cdot a = [\lVert a\rVert^2 : \mathbf{0}] \equiv [1 : 0 : 0 : 0]$, placing the observer's focus directly at the foveal origin;
    - **Exact global $\kappa$-isometry**: Because quaternionic inner products obey $\langle\overline{a}p, \overline{a}q\rangle = \lVert a\rVert^2\langle p, q\rangle$, one has $\kappa(p \ominus_{\mathcal{Q}} a, q \ominus_{\mathcal{Q}} a) = \frac{\lVert a\rVert^4\langle p,q\rangle^2}{(\lVert a\rVert^2\lVert p\rVert^2)(\lVert a\rVert^2\lVert q\rVert^2)} \equiv \kappa(p, q)$;
    - **Local affine chart projection**: In the affine chart $w_a = w_p = 1$ ($\mathbf{u}_a = \mathbf{x}_a,\; \mathbf{u}_p = \mathbf{x}_p$, $1 + \mathbf{u}_a\cdot\mathbf{u}_p \neq 0$), projective normalization yields
@@ -140,7 +140,7 @@ The squared chord distance and reciprocal inversion below use the full rational 
    \mathrm{PSO}(4, \mathbb{Q}):\;\; p \longmapsto \ell\,p\,\overline{r}\;\;(\kappa\text{-isometric}) \qquad\text{vs.}\qquad \mathrm{Conf}(\mathbb{F}_{64}):\;\; \mathbf{U}_{\mathrm{Klein}}^{-1}\;\;(\text{64}\to\text{64 conformal zoom},\; \det\mathbf{G}_3 > 0),
    $$
 
-   where $\ell, r \in \mathbb{H}(\mathbb{Q})^\times$ preserve $\kappa(p, q)$ and spherical measure, whereas the Möbius column-swap inverse frame $\mathbf{U}_{\mathrm{Klein}}^{-1}$ across the $L_{\max} = 3$ throat ($\det\mathbf{U}_{\mathrm{Klein}} < 0$) preserves circular-arc orthogonality and strict outward convexity $\det\mathbf{G}_3 > 0$ while magnifying a local leaf into a fresh full-field parent.
+   where $\ell, r \in \mathbb{H}(\mathbb{Q})^\times$ preserve $\kappa(p, q)$ and spherical measure (on normalized representatives $\kappa=(2\kappa_{\mathcal{A}}-1)^2$, where the two-sided invariance of $\kappa_{\mathcal{A}}(x,y)=\lVert(x+y)/2\rVert^2$ is [`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul), `LEAN ✓`; the normalization step is a manual derivation), whereas the Möbius column-swap inverse frame $\mathbf{U}_{\mathrm{Klein}}^{-1}$ across the $L_{\max} = 3$ throat ($\det\mathbf{U}_{\mathrm{Klein}} < 0$) preserves circular-arc orthogonality and strict outward convexity $\det\mathbf{G}_3 > 0$ while magnifying a local leaf into a fresh full-field parent.
 
 ---
 
