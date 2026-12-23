@@ -6,7 +6,7 @@ This appendix distills that tension into a single transparent algebraic question
 
 Following the strict three-tier epistemic contract of [Appendix E](appendix-e.md) (verification boundaries in [Appendix C](appendix-c.md)), all five flagship theorems below correspond directly to kernel-checked Lean 4 theorems at the pinned commit. Companion finite-state hand calculations and the five-step unified instantiation on the universal solenoid in Section H.6 are explicitly labeled as **manual derivations**; conceptual bridges across modules are never misrepresented as automatic implications without explicit maps, nor are algebraic kernel inclusions inflated into thermodynamic arrows of time or algorithmic complexity bounds.
 
-Sections H.7 to H.10 add four manually derived technical proofs, serving [Section 38.5](ch39-s13-single-cosmic-field-and-indra-net.md), [Section 38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md), [Section 39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md) and [Section 38.2](ch39-s02-relations-as-entities.md); they are not among the five Lean theorems above.
+Sections H.7 to H.11 add five manually derived technical proofs, serving in turn [Section 38.5](ch39-s13-single-cosmic-field-and-indra-net.md), [Section 38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md), [Section 39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md), [Section 38.2](ch39-s02-relations-as-entities.md) and [Section 39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md); they are not among the five Lean theorems above.
 
 ---
 
@@ -410,3 +410,51 @@ Rescale so that a cell of level $l$ has length $1$. The boundaries of levels $0$
 *The number of readout strings.* Every readout is nondecreasing in $x$, so different cells give different strings. The interior of $[0,1)$ contains no boundary of level $0$ and $\lfloor\varphi^l\rfloor$ boundaries of each level $l\ge 1$, all distinct, so levels $0$ through $N$ give $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor$ strings. From $L_l=\varphi^l+(-1/\varphi)^l$ we get $\lfloor\varphi^l\rfloor=L_l$ for odd $l$ and $\lfloor\varphi^l\rfloor=L_l-1$ for even $l\ge 2$, and $\sum_{l=1}^{N}L_l=L_{N+2}-3$ yields $L_{N+2}-2-\lfloor N/2\rfloor$. The sequence is OEIS A020956 (at index $N+1$).
 
 References: Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. "Problem 3173." *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. "A020956." *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956).
+
+## H.11 Autonomous Projections of Rotation-Invariant Diffusions and Their Equilibrium Laws {#sec-appendix-h-autonomous-projection}
+
+This section proves the classification used in [§39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-projected-diffusion-memory): when some, but not all, coordinates of a rotation-invariant diffusion are watched, it says when those coordinates predict their own future (manual derivation).
+
+**Setting.** Take integers $1\le k<d$, $Px=(x_1,\dots,x_k)$, $r=|x|$, and the diffusion generator
+
+$$
+Lf=c(r)\,x\cdot\nabla f+\tfrac12\sum_{i,j}\bigl[a(r)\delta_{ij}+b(r)x_ix_j\bigr]\partial_i\partial_jf .
+$$
+
+The drift $c(r)x$ and the covariance $\Sigma=a(r)I+b(r)xx^{\mathsf T}$ are continuous on $\mathbb R^d$, and $\Sigma$ is positive definite everywhere. Let $X$ be a time-homogeneous stationary Markov process with continuous paths and equilibrium law $\pi$, such that $\varphi(X_t)-\varphi(X_0)-\int_0^tL\varphi(X_s)\,ds$ is a martingale for every $\varphi\in C_c^\infty(\mathbb R^d)$. Assume that $\pi$ is rotation-invariant, or that it has a density that is positive almost everywhere. Write $T_tg(x)=\mathbb E[g(X_t)\mid X_0=x]$. The claim is that the following two statements are equivalent:
+
+1. for all $t>0$ and all bounded measurable $g$, $T_t(g\circ P)$ depends almost everywhere on $Px$ only;
+2. $a,b,c$ are constants with $a>0$, $b\ge0$, $2c<b$, and $\pi$ is the Gaussian law $N(0,\sigma^2I)$ with $\sigma^2=a/(-2c)$ when $b=0$, and the Student law with density proportional to $(a+br^2)^{-(n+d)/2}$ and $n=1-2c/b$ degrees of freedom when $b>0$.
+
+Every triple of constants satisfying the inequalities in 2 occurs, and condition 2 does not mention $k$, so if one projection evolves autonomously then orthogonal projections of every rank do. When $X$ is reversible, statement 1 is also equivalent to $PX$ being a Markov process in its own history, by the three-time identity in [@rem-ch39-projected-diffusion-memory].
+
+**The radial law.** First let $\pi$ be rotation-invariant. Let $m$ be the distribution of $|x|$ on $(0,\infty)$, $A=a+br^2$ and $\beta=cr+(d-1)a/(2r)$. For radial $\varphi$ we have $L\varphi=\tfrac12A\varphi''+\beta\varphi'$. Stationarity, $\int L\varphi\,d\pi=0$, gives $\tfrac12(Am)'-\beta m=C_0$ in the sense of distributions, with $C_0$ constant. So $Am$ has locally bounded variation, $m$ has a locally bounded density, and $v=Am$ is locally Lipschitz. A radial $\varphi\in C_c^\infty(\mathbb R^d)$ equal to one near the origin yields $C_0=0$. Hence $v'=(2\beta/A)v$, and $v$ is either identically zero or positive everywhere. If it were zero, $\pi$ would sit at the origin, but then $\int L\varphi\,d\pi=\tfrac12\Sigma(0):\nabla^2\varphi(0)$ would not vanish for all $\varphi$. So away from the origin $\pi$ has a density $p$ that is positive everywhere, with $v$ proportional to $Ar^{d-1}p$. Under either assumption on $\pi$, every $\pi$-null set is Lebesgue-null.
+
+**From statement 1 to constant coefficients.** For $\pi$-almost every starting point $x$ the processes above are martingales under the conditional law $\mathbb P_x$ for all $\varphi$ at once, because a countable dense family of $\varphi$ suffices. Let $\tau$ be the first time at unit distance from $x$. Take test functions equal to $|w-x|^2$ and $|w-x|^4$ on that unit ball, where $L|w-x|^2\le C$ and $L|w-x|^4\le C|w-x|^2$. Then
+
+$$
+\mathbb E_x|X_{t\wedge\tau}-x|^2\le Ct,\qquad
+\mathbb P_x(\tau\le t)\le\mathbb E_x|X_{t\wedge\tau}-x|^4\le\tfrac12C^2t^2 .
+$$
+
+Let $f\in C_c^\infty(\mathbb R^k)$ and $F=f\circ P$, and let $\widetilde F\in C_c^\infty(\mathbb R^d)$ equal $F$ on the ball. Along a path the two can differ only if $\tau\le t$, so $T_tF(x)-F(x)-\mathbb E_x\int_0^tL\widetilde F(X_s)\,ds=O(t^2)$, and dividing by $t$ and letting $t\to0$ gives the limit $LF(x)$. Taking the limit along $t=1/j$, statement 1 makes $LF$ depend almost everywhere on $y=Px$ only.
+
+Let $f$ equal $y_1$ and then $y_1^2$ on $|y|<1$. The first choice gives $c(r)y_1$, and the second, after subtracting $2c(r)y_1^2$, gives $a(r)+b(r)y_1^2$; for $|y|<1$ both depend almost everywhere on $y$ only. By Fubini's theorem, for almost every $y$ the radius $r$ takes almost all values in $(|y|,\infty)$ as the hidden coordinates vary; this is where $k<d$ enters. Taking $y_1\ne0$ and $y\to0$ shows that $c$ is constant. Subtracting the readings at two points $y$ with different $y_1^2$ shows that $b$, and then $a$, is constant for $r$ larger than both lengths; now let both points tend to zero. Positive definiteness gives $a>0$ and $b\ge0$. The step works for $k=1$ as well.
+
+**Solving for the equilibrium law.** Keep $\pi$ rotation-invariant. For constant coefficients $v'=(2\beta/A)v$ becomes $(a+br^2)p'=(2c-(d+1)b)\,r\,p$, whose solutions are proportional to $e^{cr^2/a}$ ($b=0$) or $(a+br^2)^{-(n+d)/2}$ ($b>0$, $n=1-2c/b$). The first is integrable exactly when $c<0$ and the second exactly when $n>0$; together this says $2c<b$. The same equation shows that the probability current $cxp-\tfrac12\operatorname{div}(\Sigma p)$ vanishes everywhere, so integration by parts gives $\int L\varphi\,p\,dx=0$. If $\pi$ had an additional mass $m_0$ at the origin, then $\tfrac12m_0\,\Sigma(0):\nabla^2\varphi(0)=0$ for all $\varphi$, so $m_0=0$.
+
+**The linear equation.** Let $a>0$, $b\ge0$, $2c<b$ be constants and take the Itô equation $dX=cX\,dt+\sqrt a\,dW+\sqrt b\,X\,dB$, with $B$ a one-dimensional Brownian motion independent of $W$. Its generator is $L$ and its solution is
+
+$$
+X_t=E_tx+M_t,\qquad E_t=e^{(c-b/2)t+\sqrt b\,B_t},\qquad M_t=\sqrt a\int_0^t\frac{E_t}{E_s}\,dW_s .
+$$
+
+Given $B$, $M_t$ is a Gaussian vector with covariance $a\int_0^t(E_t/E_s)^2ds\,I$, and this integral has the same distribution as $V_t=\int_0^tE_u^2du$. Since $t^{-1}\log E_t\to c-b/2<0$, we have $E_t\to0$ and $V_\infty<\infty$. From every starting point $X_t$ therefore converges in law to the distribution $\nu$ of $\sqrt{aV_\infty}\,G$, with $G$ an independent standard Gaussian vector. The law $\nu$ is rotation-invariant and is invariant under the semigroup $S_t\varphi(x)=\mathbb E\,\varphi(E_tx+M_t)$ of the equation, so by the previous paragraph it is the law in statement 2. The projection $PX$ satisfies the $k$-dimensional equation of the same form, and $S_t(g\circ P)(x)=\mathbb E\,g(E_tPx+PM_t)$ depends on $Px$ only.
+
+**Uniqueness of the process for constant coefficients.** Let $\varphi\in C_c^\infty(\mathbb R^d)$ be supported in $|x|\le K$ and $u_t=S_t\varphi$. Differentiating under the expectation gives $\nabla u_t=\mathbb E[E_t\nabla\varphi(X_t)]$, and similarly for second derivatives. All moments of $E_t$ are finite, and $|E_tx|\le K+|M_t|$ wherever $\varphi(X_t)\ne0$. Hence $u_t$, $\nabla u_t$, $\nabla^2u_t$, $x\cdot\nabla u_t$ and $\sum x_ix_j\partial_i\partial_ju_t$ are bounded in $x$, uniformly for $t$ in finite intervals, and the Itô formula gives $\partial_tu_t=Lu_t$. Take cut-offs $\chi_R(x)=\chi(|x|/R)$ with $\chi$ smooth, equal to one on $[0,1]$ and zero beyond $2$. Then $L(u_t\chi_R)-\chi_RLu_t$ is bounded uniformly in $R$ and vanishes for $|x|<R$.
+
+Two conclusions follow. First, for any solution of the martingale problem for $L$ started at $x$, the derivative of $\mathbb E_x[u_{t-s}(X_s)]$ with respect to $s\in[0,t]$ is $\mathbb E_x[(\partial_su_{t-s}+Lu_{t-s})(X_s)]=0$, so $\mathbb E_x\varphi(X_t)=S_t\varphi(x)$, that is, $T_t=S_t$. Statement 2 therefore implies statement 1. Second, for any stationary probability $\pi$, letting $R\to\infty$ gives $\int Lu_t\,d\pi=0$, so $\int S_t\varphi\,d\pi$ does not depend on $t$, and letting $t\to\infty$ gives $\int\varphi\,d\pi=\int\varphi\,d\nu$. The stationary law is unique.
+
+It remains to treat a $\pi$ with an almost everywhere positive density that is not assumed rotation-invariant. The coefficients are already known to be constant, and $L$ commutes with rotations, so the average of $\pi$ over the orthogonal group is again stationary, and it is rotation-invariant. This gives $2c<b$, and uniqueness of the stationary law gives $\pi=\nu$. This completes the proof.
+
+**Moments.** One coordinate of a Student law has a density of order $|y|^{-n-1}$ at infinity, so its absolute moment of order $q$ is finite if and only if $q<n$. If all moments of one coordinate are finite, then $b=0$ and the equilibrium law is Gaussian. For $n>4$ one has $\mu_4/\mu_2^2=3(n-2)/(n-4)>3$.
