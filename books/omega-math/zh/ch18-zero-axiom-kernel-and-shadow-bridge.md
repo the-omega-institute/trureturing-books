@@ -4,14 +4,14 @@
 
 六卷从齐次射影闭环铺展到非阿贝尔旋子机与自包含观察者，最后回到两个可以在 Lean 4 中核对的问题。严格库的哪些导入闭包能在空内核中重放？依赖这些库的书用定理在两种后端各用了哪些公理？
 
-第 18.1 节从六条射影圆周定理出发，经整数四分深度预算与 `OmegaShadowBridge` 读到经典实数层。第 18.2 节用 `Init.Rat` 教学原型对照严格库，并分清库重放与 D5 双端证据。第 18.3 节回到四模式三维工作台 `OMEGA//LAB`。
+第 18.1 节从六条射影圆周定理出发，经 `OmegaShadowBridge` 读到经典实数层，并用四分深度预算给出 `Mathlib` 内部由整数到实数的平行一例。第 18.2 节用 `Init.Rat` 教学原型对照严格库，并分清库重放与 D5 双端证据。第 18.3 节回到四模式三维工作台 `OMEGA//LAB`。
 
 ## 18.1 三层架构、严格后端的核心定理与单向阴影函子 {#sec-om-ch18-three-layer-architecture}
 
 在 Lean 4 中重建无无穷、无超越数的数学，既不需要修改编译器底层归纳构造演算（CIC）内核，也绝不能用 `axiom` 关键字硬塞自定义公理（自定义 `axiom` 不仅阻断内核 $\iota$-归约，一旦漏写零元组等边界前提还会三行推出 `False`，且必遭独立内核审计拒收）。正确的形式化工程划分为彼此隔离的三层（`MODEL` 架构分层配冻结 **`LEAN ✓`** 声明）：
 
 1. **第 0 层：免商规范整数载体（消除 `Quot.sound`）**：
-   - 在严格后端的 `OmegaInit` $+$ `OmegaMath` 中，每个源文件均以 `module` 与 `prelude` 开篇，彻底关闭对官方 `Init` 的隐式导入；`Omega.Nat`、`Omega.Int`、`Omega.Ratio` 与 `Omega.IntRatio` 用正分母前驱存储有限比值、以交叉相乘定义等价 `IntRatio.Equivalent` 并将零分母传递为 `undefined`，全程不触碰任何商类型公理 `Quot.sound`；
+   - 在严格后端 `OmegaInit` $+$ `OmegaMath` 两个库根的导入闭包中，每个源文件均以 `module` 与 `prelude` 开篇，彻底关闭对官方 `Init` 的隐式导入，审计也拒收闭包内任何指向官方 `Init` 的导入；`Omega.Nat`、`Omega.Int`、`Omega.Ratio` 与 `Omega.IntRatio` 用正分母前驱存储有限比值、以交叉相乘定义等价 `IntRatio.Equivalent` 并将零分母传递为 `undefined`，全程不触碰任何商类型公理 `Quot.sound`；
    - 基于 `Init` 的反射算例用最大公约数约分 `QRat` 整数对。本节原型的 `ProjTernion` 存储四个原始整数，包含零元组和未约分的倍数。第 3 章对非零射线除去公因子并令首个非零分量为正，由此取得 `CanonProjTernion` 的规范代表。
 2. **第 1 层 · 用类型类字段表达模型定律**
    第 1 章的 `OmegaSpace` 示意接口列出三元消去律、结合律，以及读数的自反性、对称性和左右不变性。完整的 AXIOM-Ω 模型还须给出读数分离性、非负性、格拉姆正性、可趋零性与非交换见证，并指定判断最小性的比较类。第 3 章在规范代表上给出手工推导。姊妹卷的 `QRat` 原型核验有限个算例的合取。要构造 `OmegaSpace` 实例，还须给出各全称字段的证明。
@@ -23,7 +23,7 @@
 ::: {.theorem #thm-om-ch18-wave1-zero-axiom-circle title="射影圆周冻结定理组：射影缩放、补和守恒、凯莱单位圆、对径闭合与模方乘性" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq"}
 以下六条 D5 定理使用 `OmegaInit` 与 `OmegaMath` 接口。
 
-1. **自然数正倍缩放不变性**（`ProjectiveOverlapScaling.kappa_scale`）：对任意 `p q k : Omega.Nat`，缩放后读数与原读数在 `Omega.Ratio.Equivalent` 下等价，包括 $p = q = 0$ 时两端同取未定义值的情形；
+1. **自然数正倍缩放不变性**（`ProjectiveOverlapScaling.kappa_scale`）：对任意 `p q k : Omega.Nat`，以 `k.succ`（即 $k + 1$）同乘两坐标后的读数 `Omega.Projective.kappa (p.mul k.succ) (q.mul k.succ)` 与原读数 `Omega.Projective.kappa p q` 在 `Omega.Ratio.Equivalent` 下等价，包括 $p = q = 0$ 时两端同取未定义值的情形；
 2. **有号非零整数缩放不变性**（`OmegaCircleClosure.kappa_scale`）：对任意 `p q k : Omega.Int` 及 `hk : Not (Eq k Int.zero)`，有 `IntRatio.Equivalent (kappa (k.mul p) (k.mul q)) (kappa p q)`；
 3. **保真度与失准度补和恒一**（`OmegaCircleClosure.kappa_add_spread_eq_one`）：对任意满足 `Nonzero p q` 的整数对 $(p, q)$，有 `IntRatio.Equivalent ((kappa p q).add (spread p q)) (IntRatio.ofInt Int.one)`；
 4. **凯莱圆周单位性**（`OmegaCircleClosure.cayley_circle_unit`）：对任意 `Nonzero p q`，有理凯莱像 `(cayleyX p q, cayleyY p q)` 满足平方和在 `IntRatio.Equivalent` 下等价于 `IntRatio.ofInt Int.one`；
@@ -32,16 +32,16 @@
 :::
 
 ::: {.proof}
-六条结论均在 `module` $+$ `prelude` 隔离环境中直接由 `Omega.Nat`、`Omega.Int` 与 `Omega.IntRatio` 的归纳算术恒等式构造证明：缩放恒等式由平方因子约去与零元分支分类给出，补和与凯莱单位圆由 $(q^2 - p^2)^2 + (2pq)^2 = (p^2 + q^2)^2$ 的纯整环展开导出，对径点直接代入 $q = 0$ 约去非零 $p^2$，模方乘性则由婆罗摩笈多—斐波那契两平方恒等式直接证毕。完整证明由 Lean 内核检查。
+六条结论均在 `module` $+$ `prelude` 隔离环境中直接由 `Omega.Nat`、`Omega.Int` 与 `Omega.IntRatio` 的归纳算术恒等式构造证明：缩放恒等式由平方因子约去与零元分支分类给出，补和由两个分子之和 $q^2 + p^2$ 恰为公共分母直接得到，凯莱单位圆由 $(q^2 - p^2)^2 + (2pq)^2 = (p^2 + q^2)^2$ 的纯整环展开导出，对径点直接代入 $q = 0$ 约去非零 $p^2$，模方乘性则由婆罗摩笈多—斐波那契两平方恒等式直接证毕。完整证明由 Lean 内核检查。
 :::
 
-而第 2 层单向阴影函子 $\Pi_{\mathbb{R}}$ 的标准范式，由如下冻结的整数四分深度预算定理与无极限实数传递桥示范。
+单向传递的同一模式，在第 2 层内部也有一个平行的例子：下面两条四分深度定理都是 `Mathlib` 声明，先在标准自然数上独立证明整数不等式，再把它嵌入实数，不经过 $\Pi_{\mathbb{R}}$。核心层的整数不等式是另一条冻结声明 [@thm-ch13-omega-quarter-depth-integer]，严格端公理为 `[]`，它与这里的整数版本如何对应见[第十三章](ch13-computable-arithmetic-horizon.md)的手工推导。下面两条的冻结声明行没有公理字段，官方端以标准三公理为许可上界。
 
 ::: {.theorem #thm-om-ch18-shadow-bridge title="整数四分深度预算的精确整数可靠与无极限实数单向传递桥" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_real_sound"}
 设 `rationalQuarterDepth c d p q := Nat.log 4 ((c * q) / (d * p))`。对自然数 $c, d, p, q, N \in \mathbb{N}$，若 $0 < d$、$0 < p$ 且 `rationalQuarterDepth c d p q ≤ N`，则：
 
-1. **核心层精确整数不等式**（`rationalQuarterDepth_integer_sound`）：严格成立 $c \cdot q < (d \cdot p) \cdot 4^{N + 1}$；
-2. **外层单向无极限实数传递**（`rationalQuarterDepth_real_sound`）：若进一步有 $0 < q$ 且实主控常数 $C \in \mathbb{R}$ 满足 $C \le \frac{c}{d}$，则无需任何极限或收敛滤子即严格成立 $(\frac{1}{4})^{N+1} C < \frac{p}{q}$。
+1. **第 2 层精确整数不等式**（`rationalQuarterDepth_integer_sound`）：严格成立 $c \cdot q < (d \cdot p) \cdot 4^{N + 1}$；
+2. **第 2 层单向无极限实数传递**（`rationalQuarterDepth_real_sound`）：若进一步有 $0 < q$ 且实主控常数 $C \in \mathbb{R}$ 满足 $C \le \frac{c}{d}$，则无需任何极限或收敛滤子即严格成立 $(\frac{1}{4})^{N+1} C < \frac{p}{q}$。
 :::
 
 ::: {.proof}
@@ -83,7 +83,7 @@
 
 ## 18.2 六卷集成原型与诚实编译器公理审计 {#sec-om-ch18-six-volume-prototype-and-honest-audit}
 
-为使读者在一页代码内俯瞰全书六卷的统一代数骨架，下面展示一份紧凑可读的六卷集成 `OmegaMath.Core` 原型蓝图，依次涵盖齐次射影线 `QProj1`（卷 I）、原始整数四元组 `ProjTernion` 与球面格拉姆行列式 `detGram3`（卷 I–II）、二阶幂零射流 `Jet2`（卷 III）、无 $\pi$ 球面切比雪夫谐波 `SphericalFourier`（卷 IV）、模方 $5$ 赫克迹 `heckeT5Chi1`（卷 V）与非阿贝尔旋子整除闸门 `omegaFractranStep?`（卷 VI），并以统一合取核验 `omega_math_grand_kernel_verified` 串起六卷算例：
+为使读者在一页代码内俯瞰全书六卷的统一代数骨架，下面展示一份紧凑可读的六卷集成 `OmegaMath.Core` 原型蓝图，依次涵盖齐次射影线 `QProj1`（卷 I）、原始整数四元组 `ProjTernion` 与球面格拉姆行列式 `detGram3`（卷 I–II）、二阶幂零射流 `Jet2`（卷 III）、无 $\pi$ 球面切比雪夫谐波 `SphericalFourier`（卷 IV）、模方 $5$ 归一化赫克迹 `heckeT5Chi1`（卷 V）与非阿贝尔旋子整除闸门 `omegaFractranStep?`（卷 VI），并以统一合取核验 `omega_math_grand_kernel_verified` 串起六卷算例：
 
 ```lean
 -- 可读教学原型（使用标准库 Init.Rat 以便直览六卷代数骨架；
@@ -146,10 +146,12 @@ namespace SphericalFourier
 def chi1 (k : Rat) : Rat := 4 * k - 1
 def chi2 (k : Rat) : Rat := 16 * k * k - 12 * k + 1
 def haarMoment : Nat → Rat
-  | 0 => 1 | 1 => 1 / 4 | 2 => 1 / 8 | 3 => 5 / 64 | _ => 0
+  | 0 => 1
+  | n + 1 => haarMoment n * (2 * n + 1) / (2 * (n + 2))
 end SphericalFourier
 
-/-- 卷 V：模方 5 赫维茨旋子在 j = 1 壳上的有理赫克迹（κ = 1/5） -/
+/-- 卷 V：归一化赫克算子 T̂₅/6 在 j = 1 壳上的迹 χ₁(κ = 1/5) = -1/5；
+    第 15 章的同名函数是六项和 T̂₅χ₁，本征值为 -2/5 -/
 def heckeT5Chi1 : Rat := SphericalFourier.chi1 (1 / 5)
 
 /-- 卷 VI：非阿贝尔 Ω-FRACTRAN 精确整除闸门 -/
@@ -179,9 +181,9 @@ end OmegaMath.Core
 ::: {.remark #rem-om-ch18-honest-compiler-audit title="诚实编译器公理审计：Init.Rat 原型与真零公理 QRat / OmegaInit 栈的硬边界"}
 上面的 `Init.Rat` 教学原型、`QRat` 可执行原型、严格库、双端 D5 消费模块与实数桥接各有相应的核验证据。
 
-1. **`Init.Rat` 教学原型。** 在 Lean `v4.35.0` 中，`Rat.add`、`Rat.mul`、`Rat.div` 依赖 `propext`、`Classical.choice` 和 `Quot.sound`，`Rat.inv` 只依赖 `propext` 和 `Quot.sound`。单独定义 `fun (a b : Rat) => a == b` 的公理依赖为空。对等式 `(1 : Rat) + 1 = 2`，`by decide` 在 `Rat.add` 的归约处停住。
-2. **基于 `Init` 的 `QRat` 原型。** 姊妹专著 §32.8 的 `QRat` 用 `Nat.gcd` 约分整数对。有限例证 `omega_zero_axiom_master_check` 由 `by decide` 检查，`#print axioms` 给出空依赖。
-3. **严格库重放与 D5 双端核对**。严格库以 `prelude` 关闭隐式官方 `Init` 导入。`OmegaChecks.Audit` 对选定库根的传递导入闭包检查公理与声明种类，再在 `mkEmptyEnvironment` 中重放。D5 消费端分别编译并核对导出，在有成对测量的声明行中，`strict_omega.axioms` 给出严格端依赖，`axioms` 给出官方端依赖。复现入口见 [附录 A §A.6](appendix-a.md#sec-om-appa-audit-checklist)。
+1. **`Init.Rat` 教学原型。** 在 Lean `v4.35.0` 中，`Rat.add`、`Rat.mul`、`Rat.div` 依赖 `propext`、`Classical.choice` 和 `Quot.sound`，`Rat.inv` 只依赖 `propext` 和 `Quot.sound`。单独定义 `fun (a b : Rat) => a == b` 的公理依赖为空。对等式 `(1 : Rat) + 1 = 2`，`by decide` 在 `Rat.add` 的归约处停住。上面的八项合取命题 `omega_math_grand_kernel_verified` 展开定义后由 `decide +kernel` 证得，该证明依赖同样的三条公理（`NUM`）。
+2. **基于 `Init` 的 `QRat` 原型。** 姊妹专著 §32.8 的 `QRat` 用 `Nat.gcd` 约分整数对。有限例证 [`omega_zero_axiom_master_check`](https://github.com/the-omega-institute/trureturing-books/blob/86897995c4811c633ef1e17387af649f44cc3ed5/books/quantum-geometry/zh/ch39-s36-lean4-zero-axiom-omega-math-architecture.md#L122-L255) 由 `by decide` 检查，`#print axioms` 给出空依赖。
+3. **严格库重放与 D5 双端核对**。严格库以 `prelude` 关闭隐式官方 `Init` 导入。`OmegaChecks.Audit` 对选定库根的传递导入闭包检查公理与声明种类，再在 `mkEmptyEnvironment` 中重放。D5 消费端分别编译并核对导出，在有成对测量的声明行中，`strict_omega.axioms` 给出严格端依赖，`axioms` 给出官方端依赖。审计器在 `omegamath` 仓库中，所钉版本记在 trureturing 提交 [{commit}](trureturing:) 根目录的 `lake-manifest.json`；检出该版本后以 `lake test -- <库根>` 重放。严格库与 D5 双端核对的说明见 [附录 A §A.6](appendix-a.md#sec-om-appa-audit-checklist)。
 
 | 实现层级 | 导入范围 | 公理证据 | 核验方式 | 工程角色 |
 | :--- | :--- | :--- | :---: | :--- |
@@ -202,10 +204,10 @@ end OmegaMath.Core
 
 为使全书六卷的每一个抽象构造都成为可拖动、可逐拍核验的几何与算术实体，全书配备了**四座交互三维实验室（`OMEGA//SPIN`、`OMEGA//LAB`、`OMEGA//JET`、`OMEGA//ARC`，合计 16 张独立实验卡）**、**19 幅双语定制静态图**与双语概览演示文稿 **`overview`**（完整索引见 [附录 B §B.3](appendix-b.md#sec-om-appb-media-map)）；而在全书收官处，压轴的**四模式六卷三维全息交互工作台 `OMEGA//LAB`** 将巴格曼—格拉姆三角、二阶射流、无 $\pi$ 哈尔积分与 $p = 5$ 赫克谱四座核心舞台收束于同一屏。建议读者按以下四步亲手走完六卷闭环：
 
-1. **模式一 · 巴格曼—格拉姆三角与齐次射影几何（卷 I–II）**：在三维规范射影三元球 $\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$ 与齐次射影闭环 $\mathbb{QP}^1$ 上拖动整数射线与球面三元组，核对对径北极 $[1 : 0]$ 的有限闭合、无原点流群三元搬运 $[a, b, c]$ 与利雅三元恒常单位曲率 $K \equiv +1$，以及巴格曼—格拉姆 $3\times 3$ 球面三角行列式 $\det G_3 = 1 + 2c_{12}c_{23}c_{31} - c_{12}^2 - c_{23}^2 - c_{31}^2 \ge 0$ 与有理球面正弦／勾股律如何无须三角表锁死球面闭合性。
+1. **模式一 · 巴格曼—格拉姆三角与齐次射影几何（卷 I–II）**：在三维规范射影三元球 $\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$ 与齐次射影闭环 $\mathbb{QP}^1$ 上拖动整数射线与球面三元组，核对对径北极 $[1 : 0]$ 的有限闭合、无原点流群三元搬运 $[a, b, c]$ 与利雅三元恒常单位曲率 $K \equiv +1$，以及巴格曼—格拉姆 $3\times 3$ 球面三角行列式 $\det G_3 = 1 + 2c_{12}c_{23}c_{31} - c_{12}^2 - c_{23}^2 - c_{31}^2 \ge 0$（[@thm-ch06-detgram3-nonneg]）与有理球面正弦／勾股律如何无须三角表锁死球面闭合性。
 2. **模式二 · 无极限二阶射流微积分（卷 III）**：在二阶幂零商环 $\mathbb{Q}[\eta]/(\eta^3)$ 中沿有理切点滑动 $x_0 \in \mathbb{Q}$，比对无 $\lim$ 两项求逆直接吐出的精确三元组（如 $x_0 = 1$ 处精确输出 $(\frac{1}{2}, -\frac{1}{2}, \frac{1}{4})$）与经典平直割线逼近，直观检验对称中点凯莱驻球守恒、任意阶凯莱—三角复合统一与流群精确伸缩。
-3. **模式三 · 无 $\pi$ 哈尔积分与彼得—魏尔自旋壳（卷 IV）**：检视三维球面 $S^3$ 上整系数偶次切比雪夫自旋壳特征标 $E_n(\kappa) = U_{2n}(\sqrt{\kappa})$ 与卡塔兰阶乘有理哈尔矩 $\int_{S^3}\kappa^n\,d\mu_{\mathrm{Haar}} = \frac{(2n)!}{4^n n!(n+1)!}$，亲眼核验全阶偶次谐波壳如何在零 $\pi$、零勒贝格测度下满足 $\langle E_m, E_n\rangle_{\mathrm{Haar}} \equiv \delta_{m,n}$。
-4. **模式四 · $p = 5$ 赫克谱与非阿贝尔旋子（卷 V–VI）**。逐个加入模方 $5$ 的赫维茨旋子，查看六次跳跃如何把 $\chi_1$ 的读数乘以 $-\frac{2}{5}$，以及对应的谱裕度 $\frac{496}{25}$。相应冻结声明的两端公理记录可在 [附录 A §A.3](appendix-a.md#sec-om-appa-frozen-registry) 查阅。
+3. **模式三 · 无 $\pi$ 哈尔积分与彼得—魏尔自旋壳（卷 IV）**：检视三维球面 $S^3$ 上整系数偶次切比雪夫自旋壳特征标 $E_n(\kappa) = U_{2n}(\sqrt{\kappa})$ 与卡塔兰阶乘有理哈尔矩 $\int_{S^3}\kappa^n\,d\mu_{\mathrm{Haar}} = \frac{(2n)!}{4^n n!(n+1)!}$，亲眼核验全阶偶次谐波壳如何在零 $\pi$、零勒贝格测度下满足 $\langle E_m, E_n\rangle_{\mathrm{Haar}} \equiv \delta_{m,n}$（[@thm-ch11-all-degree-peter-weyl-orthonormal]）。
+4. **模式四 · $p = 5$ 赫克谱与非阿贝尔旋子（卷 V–VI）**。逐个加入模方 $5$ 的赫维茨旋子，查看六次跳跃如何把 $\chi_1$ 的读数乘以 $-\frac{2}{5}$，以及对应的谱裕度 $\frac{496}{25}$（[@thm-ch15-hecke-t5-chi1-eigenvalue]、[@thm-ch15-hecke-t5-ramanujan-margin]）。相应冻结声明的两端公理记录可在 [附录 A §A.3](appendix-a.md#sec-om-appa-frozen-registry) 查阅。
 
 在下方工作台切换四种模式，查看几何构造与精确算术读数。
 
