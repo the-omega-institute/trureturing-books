@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "0bf6a07cc067bdfdd71eb426d8c5c92fc9d77737",
-  "pinned_at": "2026-12-24T14:19:22Z",
+  "pinned_at": "2026-12-24T14:47:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12293,6 +12293,19 @@
       "statement_id": "sha256:75abc9a6c2f60b626ffc5ddbf3d19ef46893a21a9e0d36972d2d30bae00af356",
       "line": 66,
       "signature": "theorem pext_pdep (byte : BitVec 8) : pext (pdep byte) = byte",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ClassCountFillRate.compressed_fill_rate": {
+      "module": "D5/S3/Combinatorics/Polycubes/ClassCountFillRate",
+      "name": "D5.S3.Combinatorics.Polycubes.ClassCountFillRate.compressed_fill_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:75196b5a538405bb71243e92c48c9fd3311753012fda72ba127ad238c8cc936f",
+      "line": 414,
+      "signature": "theorem compressed_fill_rate (D : ℕ) (e : Fin k ≃ Axis L R) (hk : (bilateralAxes L R).card ≤ D) (ha : (feasibleVectors L R D).Nonempty) : ∃ (n : ℕ) (m g : Fin n → ℕ) (b : (Σ j : Fin n, Fin (m j)) ≃ Fin k), StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j i, marginGap L R (e (b ⟨j, i⟩)) = g j) ∧ let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

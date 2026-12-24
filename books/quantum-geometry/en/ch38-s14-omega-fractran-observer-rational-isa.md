@@ -170,7 +170,7 @@ Across prime-factorization ledgers, automata and computability, quaternion terna
 :::
 
 ::: proof
-Group 1 follows from unique prime factorization between finitely supported integer functions and $\mathbb{Q}_{>0}^\times$ together with positive/negative part decomposition; Group 2 uses coprime prime-power recovery, archimedean/$p$-adic norm cancellation, prime-power uniqueness, and Euclid's primorial-plus-one construction; Group 3 uses finite-state pigeonhole pumping and Euclidean division invariants; Group 4 combines two-letter commutation witnesses, Fine–Wilf word-length induction, rank-five Gram quaternion embedding, partial-recursive diagonalization, and orthogonal projector idempotence. The full proof is checked by the Lean kernel.
+Group 1 follows from unique prime factorization between finitely supported integer functions and $\mathbb{Q}_{>0}^\times$ together with positive/negative part decomposition; Group 2 uses coprime prime-power recovery, archimedean/$p$-adic norm cancellation, prime-power uniqueness, and Euclid's primorial-plus-one construction; Group 3 uses finite-state pigeonhole pumping and Euclidean division invariants; Group 4 combines two-letter commutation witnesses, strong induction on the total length of the two words, rank-five Gram quaternion embedding, partial-recursive diagonalization, and orthogonal projector idempotence. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.remark #rem-ch38-conway-fractran-hurwitz-lps-literature title="Literature Boundaries: Conway's FRACTRAN, Minsky Counter Machines, Hurwitz Integral Quaternions, and LPS Ramanujan Graphs"}

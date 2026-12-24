@@ -126,7 +126,7 @@
      $$
 
      由巴拿赫压缩映射不动点定理（Banach 1922，`文献结果`）联立下文 [@thm-ch39-single-cosmic-field-and-indra-net] 第 4 款道蒂余弦根唯一性定理 [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)（$\cos\theta^* = \theta^* \in (0, 1)$）及 $\mathcal{K}_\epsilon\mathbf{1} = \mathbf{1}$，从全空间**任何**初始分布出发，无穷阶互映迭代 $\Psi_{n+1} = \mathcal{T}_0\Psi_n$ 均全局唯一指数收敛至处处相等的均匀自指不动点 $\Psi^*(x) \equiv \theta^* \approx 0.7390851332\;\mathrm{rad}$！
-   - **局部渐近雅可比阻尼 $\sin\theta^* \approx 0.673612$ 与 $m$ 重珠影诺伊曼级数**：在均匀不动点 $\Psi^* = \theta^*\mathbf{1}$ 处对含微扰互映方程 $\Psi = \cos(\mathcal{K}_\epsilon\Psi + \eta)$（$\lVert\eta\rVert_\infty \ll 1$ 为局部观测切面倾角偏置）取弗雷歇（Fréchet）导数，得线性化算子 $D\mathcal{T}_0|_{\theta^*\mathbf{1}} = -(\sin\theta^*)\mathcal{K}_\epsilon$，其精确渐近谱范数与单步珠影阻尼率为
+   - **局部渐近雅可比阻尼 $\sin\theta^* \approx 0.673612$ 与 $m$ 重珠影诺伊曼级数**：在均匀不动点 $\Psi^* = \theta^*\mathbf{1}$ 处对含微扰互映方程 $\Psi = \cos(\mathcal{K}_\epsilon\Psi + \eta)$（$\lVert\eta\rVert_\infty \ll 1$ 为局部观测切面倾角偏置）取弗雷歇（Fréchet）导数，得线性化算子 $D\mathcal{T}_0|_{\theta^*\mathbf{1}} = -(\sin\theta^*)\mathcal{K}_\epsilon$，其精确算子范数与单步珠影阻尼率为
 
      $$
      \bigl\lVert D\mathcal{T}_0\big|_{\theta^*\mathbf{1}}\bigr\rVert_{\infty\to\infty} \;=\; \sin\theta^* \;=\; \sqrt{1 - (\theta^*)^2} \;\approx\; 0.6736120292 \;<\; 1.

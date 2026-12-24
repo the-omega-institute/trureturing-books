@@ -119,7 +119,7 @@ We summarize the structural contrast across classical real-line Fourier analysis
 | **Underlying Carrier** | Open tangent error axis $(-\infty, +\infty)$ | Two-sphere $S^2$ ($\chi = 2$ vortex, non-group) | **Compact exteriorless ternion heap $\mathbb{T}_3 \cong S^3(1)$ & solenoid** |
 | **Basis Kernel** | Transcendental $e^{-\hat{\mathbf{i}}2\pi\xi x}$ ($\pi, e$) | Associated Legendre with factorial radicals | **Rational Chebyshev–Wigner $U_{2j}(\sqrt{\kappa})$ / two-sided homogeneous ratios** |
 | **Spectrum Topology** | Unbounded continuum $\xi \in (-\infty, +\infty)$ | Integer orbital $\ell \in \{0, 1, 2, \dots\}$ only | **Half-integer spin shells $j \in \{0, \frac{1}{2}, 1, \dots\}$ $\oplus$ $\sigma = \frac{1}{2}$ Mellin primes** |
-| **Convolution & Order** | Abelian scalar product, pinned at $x = 0$ | Lacks intrinsic symmetric convolution | **Origin-free heap convolution $\to$ $(2j+1)$ matrix product $\widehat{f}_j\widehat{g}_j^\dagger\widehat{h}_j$** |
+| **Convolution & Order** | Abelian scalar product, pinned at $x = 0$ | No intrinsic group convolution (must be lifted to $\mathrm{SO}(3)$) | **Origin-free heap convolution $\to$ $(2j+1)$ matrix product $\widehat{f}_j\widehat{g}_j^\dagger\widehat{h}_j$** |
 | **Lowest Three Modes** | No discrete fundamental mode | $\ell = 0$ scalar, $\ell = 1$ vector (misses spinors) | **`0` past memory · `1/2` present spinor slice · `1` future curvature** |
 | **Truncation Behavior** | $\approx 8.95\%$ Wilbraham–Gibbs ringing | Polar latitude–longitude crowding | **Positive rational Fejér/Jackson (`0%` overshoot) $+$ RH/Dirichlet GRH lock** |
 
