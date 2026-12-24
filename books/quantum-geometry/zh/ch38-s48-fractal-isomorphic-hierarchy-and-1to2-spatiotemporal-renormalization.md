@@ -379,6 +379,20 @@ $$
 
 [^cooperative-fill-symmetry]: Stephen Boyd 与 Lieven Vandenberghe，*Convex Optimization*，Cambridge University Press，2004，习题 4.4。[作者公开版](https://web.stanford.edu/~boyd/cvxbook/)。
 
+共同见证足以推出对所有半径的公式。对偶数半径，最优的单类边界有一条更弱的判据。记 $\delta=\min_{q\in C}\sum_j|2q_j-m_j|$，并以各自取得的后缀最小值 $u_a$ 定义 $M=\max_{0\le a\le n}S_a$。这些最小值的差分可以不满足容量。
+
+::: {.theorem #thm-ch38-cooperative-fill-best-even-boundary lean="D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill.class_boundary_even_criterion" title="单个类边界在所有偶数半径最优的判据"}
+在可达且 $D\ge k$ 的无墙矩形整块源模型中，偶数半径 $r$ 处的类边界 $a$ 阶跃探点得分为 $rS_a$。其对齐坐标在边界前取 $0$，从边界起取 $r$。固定边界 $a$ 在所有偶数半径都达到全格点最优，当且仅当 $S_a=\delta$。因此最佳边界对所有偶数半径有效的充要条件是 $M=\delta$。对任意自然半径 $r$，若 $r(\delta-S_a)>k$，则全格点得分严格大于数值 $rS_a$。
+:::
+
+::: {.proof}
+该探针的点积只依赖后缀总量。这个线性读数在可行符号集及其凸包上有相同的最小值。类计数投影保持读数，提升一个取得 $u_a$ 的整数计数向量给出等号，因而分值为 $rS_a$。方向凸包给出全格点得分的上界 $r\delta$。从精确时刻恒等式和一致时刻界得到 $P(r)\ge r\delta-k$。$S_a$ 与 $\delta$ 相等时，实际阶跃探点达到上界。若 $S_a<\delta$，则在足够大的偶数半径处，下界将严格超过 $rS_a$。
+
+完整证明由 Lean 内核检查。
+:::
+
+例如，取左余量 $(1,1,1,1)$、右余量 $(2,3,4,4)$ 且 $D=10$。间隙为 $(1,2,3)$、类大小为 $(1,1,2)$、需求为 $6$。独立的后缀最小值为 $(2,2,1,0)$，差分的容量只有 $5$。两个可行计数 $(0,0,2)$ 与 $(1,1,1)$ 等权混合得到 $(1/2,1/2,3/2)$，代价为 $1$。偶数半径处，取到最大值的边界阶跃得分 $r$，给出相等的连续下界。因此这里 $M=\delta=1$，同时缺少共同见证。判据适用于偶数半径。
+
 外层最大化有时要求多个组同时采用两种坐标。取半径十、十根双侧轴，左边距全为一，右边距为 $(3,3,11,11,11,11,12,12,43,43)$，最近粗距离为 108。正符号所选的间隙之和至少为 98 才可行。轴从零编号。
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="只允许一个组分裂可能错过最优值"}

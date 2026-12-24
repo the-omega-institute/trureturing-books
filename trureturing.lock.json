@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "90d7174f1cb4b0967f4d200aa50d6265a2ff6e5d",
-  "pinned_at": "2026-12-24T13:57:52Z",
+  "commit": "11931c856fd6f4d8547664ca950b15968ecffbaf",
+  "pinned_at": "2026-12-24T14:27:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12329,7 +12329,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
       "kind": "theorem",
-      "statement_id": "sha256:535115d2c24f52cf837c7c8f6a1029b4d55febc875dbac036933631d83ba7677",
+      "statement_id": "sha256:90de101714fc9e8b6cdd4cf152e4ae2d27ec25719b2578162a090aad5c47be7e",
       "line": 333,
       "signature": "theorem complementary_fill_shift_classifier {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hOpp : ∃ σ : Fin d → Bool, feasible left right D σ ∧ feasible left right D (fun i => !(σ i))) : let A",
       "axioms": [
@@ -12436,6 +12436,19 @@
       "statement_id": "sha256:9817a6f5fd5b05b64b81c243dcd451e5d44a5e44140db36ede2fd0f98df88bae",
       "line": 698,
       "signature": "theorem optimal_fill_period_of_even_optimal_probe (left right : Fin d → ℕ) (D p : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) (hp : 0 < p) (hpe : Even p) (x : Option (Axis left right) → ℝ) (hx : x ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card)) (hxmax : ∀ y ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card), y none ≤ x none) (hcert : ∀ i : Axis left right, ∃ z : ℤ, (p : ℝ)*x (some i) = 2*(z : ℝ)) : le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill.class_boundary_even_criterion": {
+      "module": "D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill",
+      "name": "D5.S3.Combinatorics.Polycubes.EvenClassBoundaryFill.class_boundary_even_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:bcf6c0cf236edb8de6f4af701e33c68beb0ad107bc36eed0f968b3df799481f5",
+      "line": 261,
+      "signature": "theorem class_boundary_even_criterion (e : Fin k ≃ Axis L R) (D : ℕ) (hk : (bilateralAxes L R).card ≤ D) (hne : (feasibleVectors L R D).Nonempty) : let hA",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32956,8 +32969,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_least_feature_rank",
       "kind": "theorem",
-      "statement_id": "sha256:ffbd9cb4dfa7ca59035be8c119601de0fe0f0c75657ff7c3a813360bc92c13bf",
-      "line": 115,
+      "statement_id": "sha256:50a3609347dd668098416f9632963be1c6cd3f8fd8ffc14f848bcc6d919683c0",
+      "line": 134,
       "signature": "theorem exchangeableReading_least_feature_rank [IsProbabilityMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hm : ∫ q, q ∂μ = 0) (hN : 1 ≤ N) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, exchangeableReading μ N x y = ⟪φ x, φ y⟫_ℝ} (if μ (Set.Ioo (-1) 1) = 0 then 1 + 4 ^ N else 5 ^ N)",
       "axioms": [
         "Classical.choice",
@@ -32969,8 +32982,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_twoPointLaw",
       "kind": "theorem",
-      "statement_id": "sha256:ffbd9cb4dfa7ca59035be8c119601de0fe0f0c75657ff7c3a813360bc92c13bf",
-      "line": 234,
+      "statement_id": "sha256:50a3609347dd668098416f9632963be1c6cd3f8fd8ffc14f848bcc6d919683c0",
+      "line": 240,
       "signature": "theorem exchangeableReading_twoPointLaw (ε : ℝ≥0) (N : ℕ) : exchangeableReading (twoPointLaw ε) N = iteratedReading ε N",
       "axioms": [
         "Classical.choice",
@@ -33099,7 +33112,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.eq_sum_flip",
       "kind": "theorem",
-      "statement_id": "sha256:6fb100a11cd36ca80748f9ba485faf997e366962123ba30469ef93a9271a6ec6",
+      "statement_id": "sha256:b0baa0fb17b0d9c53c73e1c6f8e45c71776016afdd3ed8ddcdea8f2f172fee63",
       "line": 229,
       "signature": "theorem IsMarginalReading.eq_sum_flip (hκ : IsMarginalReading κ) (x y : Fin N → unitary ℍ[ℝ]) : κ x y = ∑ A : Finset (Fin N), κ 1 (signFlip A) * ∏ a, if a ∈ A then 1 - quaternionModel.kappa (x a) (y a) else quaternionModel.kappa (x a) (y a)",
       "axioms": [
@@ -33112,7 +33125,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.isLeast",
       "kind": "theorem",
-      "statement_id": "sha256:6fb100a11cd36ca80748f9ba485faf997e366962123ba30469ef93a9271a6ec6",
+      "statement_id": "sha256:b0baa0fb17b0d9c53c73e1c6f8e45c71776016afdd3ed8ddcdea8f2f172fee63",
       "line": 248,
       "signature": "theorem IsMarginalReading.isLeast (hκ : IsMarginalReading κ) : IsLeast (Set.range fun p : (Fin N → unitary ℍ[ℝ]) × (Fin N → unitary ℍ[ℝ]) => κ p.1 p.2) (Finset.univ.inf' Finset.univ_nonempty fun A : Finset (Fin N) => κ 1 (signFlip A))",
       "axioms": [
@@ -33320,7 +33333,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSimplexCodes",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingSimplexCodes.isLeast_feature_dim_iff",
       "kind": "theorem",
-      "statement_id": "sha256:cab0b945efe6ba913fd0f37ee9f2f507090706d8c2bf0f39a986ae95c0337fee",
+      "statement_id": "sha256:c12ee365b1e356ac6cf0a6999618e8ea76ebd91fb3a31149de367704dc7e45e3",
       "line": 367,
       "signature": "theorem isLeast_feature_dim_iff : IsLeast {r : ℕ | ∃ κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ, IsMarginalReading κ ∧ (∀ x y, 0 ≤ κ x y) ∧ ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ} (1 + 2 ^ (N - 1) * rankFactor N) ↔ ∃ k, 2 ≤ k ∧ 2 ^ k ≤ N + 3 ∧ N ≤ 2 ^ k",
       "axioms": [
