@@ -66,6 +66,16 @@ $$
 
 (`manual derivation`). The counting principle, that a composition of two involutions of a finite set has half as many symmetric cycles as the two involutions have fixed points in total, is a `literature result`: J. A. G. Roberts and F. Vivaldi ("Signature of time-reversal symmetry in polynomial automorphisms over finite fields", *Nonlinearity* 18, 2171–2192, 2005, Proposition 1; quoted and used in their 2009 paper `arXiv:0905.4135`). If $N$ cells are updated simultaneously with fixed gate words and controls, and the $E$ of each cell depends only on the current positions $n$ of its neighbors, the same argument gives at least $2^{3N-1}$ such cycles, so this motion never joins all states into a single cycle.
 
+Once the gate word moves, exchanging the frames is no longer enough. Let $\beta(p_3, n_3, u_6) = (p_3 \oplus \mathbf{F}_3(n_3, u_6) \oplus E,\, n_3,\, u_6)$. This map keeps the current position and the gate word, undoes itself when applied twice, and satisfies
+
+$$
+\beta\,\Phi_{E,\Delta}^{-1}\,\beta\,(p_3, n_3, u_6) \;=\; \bigl(n_3,\;\; p_3 \oplus \mathbf{F}_3(n_3, u_6) \oplus E,\;\; \mathcal{R}_{42}^{-1}(u_6 \oplus \widetilde{\Delta})\bigr), \qquad \widetilde{\Delta} \;=\; \mathcal{R}_{42}(\Delta) \oplus 21
+$$
+
+(`manual derivation`). The right side is the machine of Eq. (38.53.4) again, except that its gate codes turn backward, $0 \to 3 \to 1 \to 0$, and the control $\Delta$ is replaced by $\widetilde{\Delta}$. So a history of $n_3$ played backward is exactly a history of the machine with the reversed turn. The same holds for many cells coupled through the $n_3$ of their neighbors and for controls that change from tick to tick. The leapfrog itself has no direction of time. The direction lies entirely in the sense in which the gate word turns around `42`. If the gate word stands still, like that of the light wave in [§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md), which is locked at `42`, the direction disappears as well.
+
+Can one see this direction from the public positions alone? Under constant control, yes. Take $E = 0$ and $\Delta = 0$, and let the state on tick $0$ be $(p_3, n_3, u_6) = (0, 0, 0)$. On ticks $-4$ to $3$ the values of $n_3$ are $7, 7, 7, 0, 0, 0, 7, 0$. With $E = 0$ the reversed sequence $0, 7, 0, 0, 0, 7, 7, 7$ does not occur for any initial state under any constant control. If the control may be chosen freely on every tick, every sequence of public positions can occur (`manual derivation`). That every tick can be undone therefore does not mean that the machine played backward is the same machine. This is a statement about a finite machine, not about the arrow of physical time. [Full proof and recomputation](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/feistel-network-relabelling-symmetry-and-reversal.md)
+
 ---
 
 ## 38.53.2 The Single-Tick `3 + 3 + 6 = 12-Bit` Permission Lock: `0` Free Historical Bits, `3` Public Boundary Bits, and `6` ($6K$) Private Gauge Bits {#sec-ch38-53-2}

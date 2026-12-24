@@ -133,6 +133,24 @@ $$
 
 这里数的是一个信号在一个固定的实对称混合下张成的维数。各点等价的前提不能省：以 $(0,1,0)$、$(1,0,1)$、$(0,1,1)$ 为行的三节点矩阵没有非平凡对称，三个节点却都见全 $3$ 维，而 $3$ 不是 $2$ 的幂。支柱 B 允许动用整个局域算子代数，回答的是另一个问题；这条计数也不为本节的模型诠释作证。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/visible-dimension-transitive-nets.md)
 
+看全了，就一定按时回得来吗？上面让全网反复混合信号，现在改让信号自己走：$\delta_x$ 从节点 $x$ 出发，每拍走一次幺正步 $U = e^{-i\tau K}$，$\tau > 0$ 是一拍的长度；走完就按 [§7.3](ch07-geometric-time-and-speed-limits.md#sec-monitored-finite-deadline) 的监测问一次“回到 $x$ 了吗”。在各点等价的网里，只要 $K$ 的不同本征值 $\lambda$ 给出不同的相位 $e^{-i\tau\lambda}$，平均问 $v(K)$ 次就会听到“是”（由 [@prob-monitored-spectral-mean]，`手工推导`）：可见维数也是平均归期。但平均不是保证。有没有一拍，到那时信号必定已经回来过？
+
+::: {.remark #rem-ch38-certain-return-transitive-nets title="信号何时必定恰在第 $N$ 拍首次回来：节点数 $N$ 是 $2$ 的幂，本征值落在等距的阶梯上（手工推导）"}
+**手工推导。** 沿用 [@rem-ch38-visible-dimension-transitive-nets] 的记号与上面的监测。设网有 $N \ge 2$ 个节点，连通，各点等价，不同节点之间的权重都不为负。若问过某一拍之后，“从未听到是”的概率为 $0$，就说信号有**期限**，最早的这一拍记作 $d$。若 $K$ 的不同本征值给出不同的 $e^{-i\tau\lambda}$，就说 $\tau$ **分得清**本征值；除去至多可数个，每个 $\tau$ 都分得清。
+
+1. 对任何 $\tau > 0$，期限 $d$ 若存在就整除 $N$，并且 $d = N$ 当且仅当 $\tau$ 分得清本征值。
+2. 有某个分得清本征值的 $\tau$ 使信号有期限，当且仅当 $N = 2^r$，节点可以用 $\mathbb{F}_2^r$ 编号使 $K(x, y) = w(x + y)$，并且 $\hat{w}(\xi) = \alpha + \beta n_\xi$，其中 $\alpha$ 是实数，$\beta > 0$，$N$ 个整数 $n_\xi$ 除以 $N$ 的余数恰好取遍 $0, 1, \dots, N - 1$。这时 $\tau = \frac{2\pi}{N\beta}$ 就是这样的一个。对每个这样的 $\tau$，第 $1$ 到第 $N - 1$ 拍必定答“否”，第 $N$ 拍必定答“是”，$N$ 个态 $U^k\delta_x$（$0 \le k < N$）两两正交。
+3. 若 $t \ne 0$ 处非零的 $w(t)$ 恰好落在 $\mathbb{F}_2^r$ 的一组基上，第 2 款对 $\hat{w}$ 的条件成立，当且仅当这 $r$ 个权重按某个次序为 $\gamma m_1, 2\gamma m_2, 4\gamma m_3, \dots, 2^{r-1}\gamma m_r$，其中 $\gamma > 0$，各 $m_i$ 为奇数。
+
+单个信号何时有期限，见 F. A. Grünbaum、L. Velázquez、A. H. Werner 与 R. F. Werner（*Commun. Math. Phys.* **320**, 543–569, 2013, DOI [10.1007/s00220-012-1645-2](https://doi.org/10.1007/s00220-012-1645-2)，第 5 节）；在等距能级上依次走过 $N$ 个正交态的量子钟，见 A. Peres（*Am. J. Phys.* **48**, 552–557, 1980, DOI [10.1119/1.12061](https://doi.org/10.1119/1.12061)）。
+:::
+
+证明的转折在最大的本征值。由 [@thm-monitored-finite-deadline]，有期限就是 $\delta_x, U\delta_x, U^2\delta_x, \dots$ 两两正交直到闭合；换成谱的说法，$\delta_x$ 占据的 $d$ 个相位权重各为 $\frac{1}{d}$，并且恰是同一个数的全部 $d$ 次方根。各点等价时，一个本征值在 $\delta_x$ 上的权重是它的重数除以 $N$；网连通而权重不为负，最大的本征值便是单重的，权重只有 $\frac{1}{N}$。所以有期限而 $\tau$ 又分得清时，全部本征值都得是单重，节点只能排成 $\mathbb{F}_2^r$；圆周上等分的方根则要求本征值落在一架等距的阶梯上，模 $N$ 的每一级恰好占一次。
+
+回到四颗珠。键权重为 $1, 2$ 时本征值是 $3, 1, -1, -3$，取 $\tau = \frac{\pi}{4}$，四个相位恰是 $-1$ 的四个四次方根：信号前三拍必定不在，第四拍必定回来。权重换成 $1, 3$，本征值 $4, 2, -2, -4$ 仍两两不同，每颗珠照样见全 $4$ 维；但 $1$ 与 $3$ 都是奇数，不合第 3 款，任何分得清的 $\tau$ 都给不出期限。对这样的 $\tau$，看全是必要的，却不够。$\tau$ 分不清时，期限可以更短，也不必看全：取 $\tau = \frac{\pi}{2}$，权重 $1, 1$ 与 $1, 3$ 都让信号第 $1$ 拍跳到对角的那颗珠，第 $2$ 拍必定回来。六十四个节点配上 $1, 2, 4, 8, 16, 32$，取 $\tau = \frac{\pi}{64}$，见全的六十四维就成了一座六十四拍的钟。
+
+十三珠网当不成这样的钟。把 $K$ 取为上文按 $\sqrt{d_x d_y}$ 重新标度的游走矩阵，每步保留份额 $1 - \varepsilon$，则无论 $c > 0$、$0 < \varepsilon \le 1$ 与 $\tau > 0$ 怎样取，外层珠都没有期限，中心珠若有期限也只能是第 $1$ 拍。权重不落在一组基上时，第 2 款只给出谱上的判据，还没有第 3 款那样的权重清单。这里的探测与拍长都是理想的，这座钟也不为本节的模型诠释作证。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/certain-return-deadlines-on-transitive-nets.md)
+
 3. **第三律：球面镜 $\cos^2\theta$ 往返投影畸变与“主伴互换而宝网不动”（`手工推导` + `LEAN ✓`）**。
    既然网上每颗摩尼宝珠在本体上 $100\%$ 全同，为什么从任何一颗珠子内部向外望去，映出的宇宙却呈现出“近处清晰稠密、远处稀疏红移、最终消隐于视界边缘”的强烈透视不均？答案就在每颗宝珠表面那弯**极小圆弧球面镜**的几何曲率里（`手工推导`）：选定宝珠 $x_0$ 为当前观察者焦点（自指实轴 $\mathbf{I}_{x_0}$），全网其余均匀场沿法向倾角 $\theta \in [0, \frac{\pi}{2}]$ 投射到珠面时，依吕德斯—玻恩往返双投影律 $P_{\mathbf{I}}P_{\mathbf{V}(\theta)}P_{\mathbf{I}} = (\cos^2\theta)P_{\mathbf{I}}$（[§29.4](ch34-s19-roundtrip-projection-and-imaginary-blindspot.md#sec-ch34-roundtrip-projection-and-imaginary-blindspot) [@thm-ch34-roundtrip-born-and-imaginary-blindspot]）：
 

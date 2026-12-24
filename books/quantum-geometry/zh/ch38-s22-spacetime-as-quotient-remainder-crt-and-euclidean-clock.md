@@ -78,11 +78,29 @@
    将 §38.22.1 中的第二把切刀从正交轴 $\mathbf{d}_y = (0, 1, 0)$ 旋转 $45^\circ$ 为斜切定义轴 $\mathbf{d}_{\mathrm{diag}} = (1, 1, 0)$（$\langle\mathbf{d}_x, \mathbf{d}_{\mathrm{diag}}\rangle = 1 \neq 0$）。尽管两轴张成平面的公共正交补 $\operatorname{Span}(\mathbf{d}_x, \mathbf{d}_{\mathrm{diag}})^\perp = \{x = y = 0\}$ 仍是一维 $Z$ 轴，但**单拍顺序求余算子不再可交换**（因为施加 $Q_{\mathrm{diag}}$ 会将已落入 $\mathbf{d}_x^\perp$ 的向量重新踢出 $\mathbf{d}_x^\perp$，且 $[P_x, P_{\mathrm{diag}}] \neq 0$ 不存在公共正交本征基；由 [`norm_rankOne_projection_commutator`](lean:D5/S3/HilbertOperators/RankOneProjectionCommutator.norm_rankOne_projection_commutator)（`LEAN ✓`），夹角为 $\theta$ 的两条轴给出 $\lVert[P_x,P_{\mathrm{diag}}]\rVert=\lvert\sin\theta\cos\theta\rvert$（取单位轴向量代入，手工推导），$45^\circ$ 时取到最大值 $1/2$）：对同一输入探针 $\mathbf{v}_0 = (2, 2, 3)$，
    - **先切 $\mathbf{d}_x$、后切 $\mathbf{d}_{\mathrm{diag}}$**：第 1 拍 $Q_x(2, 2, 3) = (0, 2, 3)$（折叠商 $2\mathbf{d}_x$），第 2 拍 $Q_{\mathrm{diag}}(0, 2, 3) = (0,2,3) - \frac{2}{2}(1,1,0) = \mathbf{(-1, 1, 3)}$（折叠商 $1\mathbf{d}_{\mathrm{diag}}$）；
    - **先切 $\mathbf{d}_{\mathrm{diag}}$、后切 $\mathbf{d}_x$**：第 1 拍 $Q_{\mathrm{diag}}(2, 2, 3) = (2,2,3) - \frac{4}{2}(1,1,0) = (0, 0, 3)$（折叠商 $2\mathbf{d}_{\mathrm{diag}}$），第 2 拍 $Q_x(0, 0, 3) = \mathbf{(0, 0, 3)}$（折叠商 $0\mathbf{d}_x$）。
-   颠倒切刀顺序在精确有理算术上产生非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 3) - (0, 0, 3) = \mathbf{(-1, 1, 0)} \neq \mathbf{0}$（`NUM`，这与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 中相反词序四元旋量的整除分离在非交换次序敏感性上相呼应）！在本节 **`MODEL` 时间诠释**下，无法在同一“当下”交换并存的切刀唯有沿纵向排成先后因果队列。
+   颠倒切刀顺序在精确有理算术上产生非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 3) - (0, 0, 3) = \mathbf{(-1, 1, 0)} \neq \mathbf{0}$（`NUM`，这与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 中相反词序四元旋量的整除分离在非交换次序敏感性上相呼应）！在本节 **`MODEL` 时间诠释**下，两把不可交换的切刀无法在同一“当下”并存，只能沿纵向排出先后；切刀更多时，能从余数读回的因果队列一般只是偏序（[@rem-ch38-remainder-cut-orders]）。
 
 ::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" preset="commuting-orthogonal-vs-tilted-45deg-slices" height="500"}
 正交可交换空间切刀对比 $45^\circ$ 斜切不可交换因果顺序差（`OMEGA//SPACETIME-QR` · `commuting-orthogonal-vs-tilted-45deg-slices`）：在三维向量探针 $\mathbf{v}_0 = (2, 2, 3)$ 上，正交切刀对 $(\mathbf{d}_x, \mathbf{d}_y)$ 无论何种先后顺序均重合于青色余数 $(0, 0, 3)$；旋转至 $45^\circ$ 斜切刀 $\mathbf{d}_{\mathrm{diag}} = (1, 1, 0)$ 后，先切 $X$ 后斜切余 $(-1, 1, 3)$ 而先斜切后切 $X$ 余 $(0, 0, 3)$，张开品红非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 0)$（模方 $2$）。
 :::
+
+上面两把斜交的切刀谁先谁后，从 $(2,2,3)$ 的余数就看得出来。切刀多于两把时，能从最终余数里读回整条次序吗？
+
+::: {.remark #rem-ch38-remainder-cut-orders title="余数记得哪些先后（手工推导）"}
+设 $\mathbf{d}_1,\dots,\mathbf{d}_n$ 是实内积空间中线性无关的方向，余数算子 $Q_{\mathbf{d}_i}$ 按[§38.22.1](#sec-ch38-22-1)的公式定义。每把刀恰用一次；次序 $s$ 先切 $\mathbf{d}_{s(1)}$，最后切 $\mathbf{d}_{s(n)}$。算子 $E_s = Q_{\mathbf{d}_{s(n)}}\cdots Q_{\mathbf{d}_{s(2)}}Q_{\mathbf{d}_{s(1)}}$ 把每个输入向量变成它的最终余数。
+
+1. **读得回什么**：对两个次序 $s$ 与 $t$，$E_s = E_t$ 当且仅当每一对不正交的方向在 $s$ 与 $t$ 中先后相同。这时逐次对调相邻的正交两刀，就能把 $s$ 变成 $t$。
+2. **分得出多少种次序**：以各方向为顶点，在每一对不正交的方向之间连边，得图 $G$。全部 $n!$ 个次序恰好给出 $a(G)$ 个不同的算子，其中 $a(G)$ 是给 $G$ 的每条边定向而不出现有向圈的方法数。方向两两正交时它是 $1$，任何两个都不正交时它是 $n!$。
+3. **一遍能否切净**：$E_s$ 等于到公共正交补 $\operatorname{Span}(\mathbf{d}_1,\dots,\mathbf{d}_n)^\perp$ 的正交投影，当且仅当全部方向两两正交。所以要么每个次序都切得净，要么没有一个次序切得净。
+:::
+
+证明把一遍切割写成一个方程组。最终余数是 $\mathbf{v} - \sum_i \gamma_i\mathbf{d}_i$，其中沿 $\mathbf{d}_i$ 的那一刀切掉 $\gamma_i\mathbf{d}_i$，系数满足 $\langle\mathbf{d}_i,\mathbf{d}_i\rangle\gamma_i + \sum_{j\text{ 先于 }i}\langle\mathbf{d}_i,\mathbf{d}_j\rangle\gamma_j = \langle\mathbf{d}_i,\mathbf{v}\rangle$；“$j$ 先于 $i$”指次序 $s$ 先切 $\mathbf{d}_j$、后切 $\mathbf{d}_i$。次序只决定哪些内积进入求和，为零的内积进不进都一样。方向线性无关时，$E_s$ 反过来定出全部 $\gamma_i$，从而定出哪些非零内积进入了求和，也就读回每一对不正交方向的先后。
+
+第 2 款把 $G$ 的每条边从先切的方向指向后切的方向，这样得到的定向没有有向圈。反过来，没有有向圈的定向总有一个无箭头指入的顶点；先切它，再对余下的照做，就得到一个给出该定向的次序。第 3 款再用一步：正交投影自伴，而 $E_s$ 的伴随是倒序的乘积；倒序颠倒每一对的先后，由第 1 款，不正交的对一对也不能有。
+
+拿上文的 $X$ 切刀与斜切刀，再加一把 $\mathbf{d}_w = (0,1,1)$。$X$ 轴与 $\mathbf{d}_w$ 正交，斜切轴与两者都不正交，$G$ 有两条边，$a(G) = 2^2 = 4$。六个次序作用于 $(2,2,3)$，只留下四个余数：斜切最先，得 $(0,-\frac{3}{2},\frac{3}{2})$；斜切最后，得 $(\frac{1}{4},-\frac{1}{4},\frac{1}{2})$；依次切 $X$、斜切、$\mathbf{d}_w$，得 $(-1,-1,1)$；倒过来切，得 $(0,-\frac{5}{4},\frac{1}{2})$。前两种情形里，$X$ 与 $\mathbf{d}_w$ 谁先谁后已无从得知。由第 3 款，线性无关的切刀要“一次求余便各安其位”，非两两正交不可。上文先斜切、后切 $X$，余数恰落在 $Z$ 轴上，只因探针的前两个坐标相等；换成 $(3,1,3)$，同一次序留下 $(0,-1,3)$。
+
+线性无关不能省。本节用过的 $\mathbf{d}_x$、$\mathbf{d}_y$、$\mathbf{d}_{\mathrm{diag}}$ 共面，图同样是两条边，六个次序却只给出三个算子：斜切最先或最后，都一遍切净，把 $(a,b,c)$ 变成 $(0,0,c)$，它与另两把刀的先后就此消失。以上说的都是算子，把先后读作时间仍是 `MODEL`。$a(G) = (-1)^n\chi_G(-1)$，其中 $\chi_G$ 是 $G$ 的色多项式，见 R. P. Stanley（1973, *Discrete Math.* **5**, 171–178, *Acyclic orientations of graphs*, [doi:10.1016/0012-365X(73)90108-8](https://doi.org/10.1016/0012-365X%2873%2990108-8)）；把一遍投影化为三角方程组的做法见 Å. Björck & T. Elfving（1979, *BIT* **19**, 145–163, *Accelerated projection methods for computing pseudoinverse solutions of systems of linear equations*, [doi:10.1007/BF01930845](https://doi.org/10.1007/BF01930845)），均为 `文献结果`。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/remainder-cut-orders-and-acyclic-orientations.md)
 
 2. **自指 $\psi = \psi(\psi)$ 的欧几里得辗转求商引擎、有限连分数展开与 `(55, 34)` 八拍极值唯一性定理（`手工推导` / `NUM` + `LEAN ✓` + `文献结果` + `MODEL`）**：
    更深刻的是：即便没有任何外手在场外更换切刀，单凭**“拿第 $k$ 步除不尽的非零余数 $r_k$ 充当第 $k+1$ 步去整除旧尺子 $r_{k-1}$ 的新除数”**，便自动运转起经典的**欧几里得辗转相除法**（在本节 **`MODEL` 时间诠释**下读作无外自指系统的内生时间节拍）！设初态对为正整数 $(r_{-1}, r_0) := (a, b)$（$1 \le b < a$），当 $r_{k-1} > 0$ 时第 $k$ 步执行标准欧氏带余除法并直接输出本步余数 $r_k$：

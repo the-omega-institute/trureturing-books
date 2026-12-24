@@ -20,8 +20,30 @@ $$
    D_\infty \;\cong\; [D_\infty \to D_\infty].
    $$
 
-   在该同构域底层，不存在任何脱离映射结构而孤立堆放的“死原子常数”：每一个元素 $x \in D_\infty$ 既是可被读取的域状态点，又同时是作用于整座域上的连续变换算子，使无底物的全域自应用在拓扑序意义下严格良定义。良定义保证每个 $x(x)$ 都有值，等式 $x(x)=x$ 则是更强的要求：$D_\infty$ 中有元素 $K$ 使 $K(x)(y)=x$ 恒成立，若 $K(K)=K$，则对一切 $y$ 有 $K(y)=K(K)(y)=K$，从而每个 $x=K(x)(y)=K(y)=K$，整座域只剩一点，所以在非平凡的 $D_\infty$ 里它不会对一切元素都成立（`手工推导`）。作为 $D_\infty$ 中的方程，$\psi=\psi(\psi)$ 由特定的元素求解：恒等映射是一个解；当每个 $d\in D_0$ 以取值恒为 $d$ 的常值映射嵌入 $D_1$ 时，对一切 $y$ 满足 $a(y)=a$ 的元素 $a$ 恰好是 $D_0$ 的那些点，它们也都是解（`手工推导`）。
+   在该同构域底层，不存在任何脱离映射结构而孤立堆放的“死原子常数”：每一个元素 $x \in D_\infty$ 既是可被读取的域状态点，又同时是作用于整座域上的连续变换算子，使无底物的全域自应用在拓扑序意义下严格良定义。良定义保证每个 $x(x)$ 都有值，等式 $x(x)=x$ 则是更强的要求：$D_\infty$ 中有元素 $K$ 使 $K(x)(y)=x$ 恒成立，若 $K(K)=K$，则对一切 $y$ 有 $K(y)=K(K)(y)=K$，从而每个 $x=K(x)(y)=K(y)=K$，整座域只剩一点，所以在非平凡的 $D_\infty$ 里它不会对一切元素都成立（`手工推导`）。作为 $D_\infty$ 中的方程，$\psi=\psi(\psi)$ 有两种现成的解：恒等映射是一个解；当每个 $d\in D_0$ 以取值恒为 $d$ 的常值映射嵌入 $D_1$ 时，对一切 $y$ 满足 $a(y)=a$ 的元素 $a$ 恰好是 $D_0$ 的那些点，它们也都是解（`手工推导`）。
 :::
+
+恒等映射与 $D_0$ 的点都满足 $\psi=\psi(\psi)$，$K$ 不满足。那么满足它的元素究竟有多少？
+
+::: {.remark #rem-ch38-self-applied-solutions-in-scott-domain title="满足 ψ = ψ(ψ) 的元素与全体元素一样多（手工推导）"}
+**手工推导。** 设 $D_0$ 是多于一点的连续格，$D_\infty$ 是 [@rem-ch39-von-neumann-scott-reflexive-domain-literature] 第 2 项的构造：$i_0$ 把 $d$ 送到取值恒为 $d$ 的映射，$j_0$ 取映射在 $D_0$ 最小元处的值，以后各级按 $i_{n+1}(f)=i_n\circ f\circ j_n$、$j_{n+1}(g)=j_n\circ g\circ i_n$ 递推。记 $\bot$、$\top$ 为 $D_\infty$ 的最小元与最大元，$I$ 为恒等映射。对 $c\in D_\infty$，记 $M(c)$ 为映射 $y\mapsto y\wedge c$，$J(c)$ 为映射 $y\mapsto y\vee c$，它们也都是 $D_\infty$ 的元素。满足 $x(x)=x$ 的 $x$ 称为**解**。
+
+1. **每个元素各给出一个解。** 对每个 $p\in D_\infty$，$\psi_p=M(J(p))$ 是解，而且 $\psi_p(\top)(\bot)=p$。$\psi_p\le\psi_q$ 当且仅当 $p\le q$。所以解与全体元素一样多（基数相同），解集里还有整座 $D_\infty$ 的一份保序副本。
+2. **恒等映射位于一条由解排成的链的正中。** 有一族解 $x_r$（$0\le r\le1$）随 $r$ 严格递增，$x_0=\bot$，$x_{1/2}=I$，$x_1=\top$，并且
+
+   $$
+   x_r=M(x_{2r})\quad(r\le\tfrac12),\qquad x_r=J(x_{2r-1})\quad(r\ge\tfrac12).
+   $$
+
+   这族解对作用封闭：$x_r(x_s)=x_t$，$t$ 是 $2r-1$、$s$、$2r$ 三数中居中的一个。$x_r$ 与 $x_s$ 在 $D_n$ 中的分量相同，当且仅当 $\lfloor2^nr\rfloor=\lfloor2^ns\rfloor$。
+3. **避开 $K$ 是必要的，但不充分。** 设 $A\subseteq D_\infty$ 对作用封闭，至少有两个元素。若 $A$ 的元素全是解，$A$ 里就没有元素 $k$ 能对一切 $a,b\in A$ 满足 $k(a)(b)=a$。反过来不成立：设 $u$ 是取值恒为 $I$ 的映射，则 $\{I,u\}$ 封闭，其中也没有这样的 $k$，但 $u(u)=I\ne u$。
+:::
+
+第 1 款的证明只有两行。对每个 $y$ 都有 $y\wedge J(p)\le y\le y\vee p$，即 $\psi_p\le I\le J(p)$，所以 $\psi_p(\psi_p)=\psi_p\wedge J(p)=\psi_p$。再依次代入 $\top$ 与 $\bot$：$\psi_p(\top)=J(p)$，$J(p)(\bot)=p$，$p$ 便原样读了回来。造出 $\psi_p$ 与读回 $p$ 都保持次序，所以次序也一并复制。
+
+第 2 款里，若 $r<1$ 的二进制写法有限，它的各位数字就是从 $\bot$ 搭建 $x_r$ 的步骤：$0$ 是 $M$，$1$ 是 $J$，由外向内读。例如 $\frac38$ 的二进制写法是 $0.011$，于是 $x_{3/8}=M(J(J(\bot)))=M(J(I))$，正是 $p=I$ 时的 $\psi_p$。让它作用于自己，$x_{3/8}(x_{3/8})=x_{3/8}\wedge x_{3/4}=x_{3/8}$；用居中的数来算也一样，$-\frac14$、$\frac38$、$\frac34$ 里居中的是 $\frac38$。
+
+所以用 $K$ 作的反证，只说明含有第 3 款那种 $k$ 的封闭集（至少两个元素）不会全由解组成，整座 $D_\infty$ 便是一例。第 2 款的链里没有这样的 $k$，它全由解组成，有连续统那么多个元素，任意两个不同的元素至少在 $\bot$ 或 $\top$ 处取值不同。全体解放在一起却对作用不封闭，它们的次序结构也还没有完全弄清。这些结论只谈格 $D_\infty$，把 $\psi$ 读作宇宙仍是 `MODEL`。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/self-applied-fixed-points-in-scott-d-infinity.md)
 
 回到本书的有限组合与算术底层（对照 [@rem-ch39-von-neumann-scott-reflexive-domain-literature] 的连续域背景），当自应用脱离外部底座直接在最简二元字母表 $\{0, 1\}$（即 `Fin 2`）上闭合时，究竟什么样的自指律才不会坍缩成死局？让我们在进入形式化定理前先亲手算清这张 $2\times 2$ 账本！
 

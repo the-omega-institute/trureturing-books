@@ -66,6 +66,16 @@ $$
 
 个（`手工推导`）。有限集上两个对合之复合的对称环数等于两者不动点总数的一半，这一计数原理属 `文献结果`：J. A. G. Roberts 与 F. Vivaldi（"Signature of time-reversal symmetry in polynomial automorphisms over finite fields", *Nonlinearity* 18, 2171–2192, 2005，命题 1；其 2009 年论文 `arXiv:0905.4135` 引用并沿用了它）。若 $N$ 枚原胞同步更新，门字与控制都固定，且各胞的 $E$ 只取决于邻胞的当前位置 $n$，同一论证给出至少 $2^{3N-1}$ 个这样的环，所以这种运动从不把全部状态连成一个环。
 
+门字转动起来，只对调两帧就不够了。令 $\beta(p_3, n_3, u_6) = (p_3 \oplus \mathbf{F}_3(n_3, u_6) \oplus E,\, n_3,\, u_6)$。它不改当前位置与门字，连做两次回到原处，并且
+
+$$
+\beta\,\Phi_{E,\Delta}^{-1}\,\beta\,(p_3, n_3, u_6) \;=\; \bigl(n_3,\;\; p_3 \oplus \mathbf{F}_3(n_3, u_6) \oplus E,\;\; \mathcal{R}_{42}^{-1}(u_6 \oplus \widetilde{\Delta})\bigr), \qquad \widetilde{\Delta} \;=\; \mathcal{R}_{42}(\Delta) \oplus 21
+$$
+
+（`手工推导`）。右边仍是式（38.53.4）的机器，只是门码改按 $0 \to 3 \to 1 \to 0$ 倒转，控制由 $\Delta$ 换成 $\widetilde{\Delta}$。所以把 $n_3$ 的历史倒放，得到的恰是倒转机器的历史；许多原胞经邻胞的 $n_3$ 耦合、控制逐拍变化时也是如此。蛙跳本身不分时间的方向，方向全在门字绕 `42` 的转向里。门字若停住不动，例如[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)锁在 `42` 的光波，这个方向也随之消失。
+
+只看公开位置，能分辨这个方向吗？控制恒定时可以。取 $E = 0$、$\Delta = 0$，让 $(p_3, n_3, u_6) = (0, 0, 0)$ 位于第 $0$ 拍，第 $-4$ 至第 $3$ 拍的 $n_3$ 依次是 $7, 7, 7, 0, 0, 0, 7, 0$。倒过来的 $0, 7, 0, 0, 0, 7, 7, 7$，在 $E = 0$ 时无论取哪个初态、配哪个恒定控制，都走不出来。控制若可逐拍任选，则任何一串公开位置都走得出来（`手工推导`）。所以，每拍都能倒推，并不等于倒放之后还是同一台机器。这说的是有限机器，不是对物理时间之矢的论断。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/feistel-network-relabelling-symmetry-and-reversal.md)
+
 ---
 
 ## 38.53.2 单拍 `3 + 3 + 6 = 12-bit` 自由度三级权限锁：`0` 自由历史位、`3` 公共边界位与 `6`（$6K$）私有自指规范位 {#sec-ch38-53-2}
