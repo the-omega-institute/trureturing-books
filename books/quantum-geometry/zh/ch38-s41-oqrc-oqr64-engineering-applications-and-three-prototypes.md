@@ -32,7 +32,7 @@
    - 极小微内核将每条局部三端口正交契约 $\mathcal{D}_X(w, X) = 0$ 编译为有限寄存器视界上的 `TENSOR_2C2C` 位棋盘操作，无需动态指针遍历即可确定性完成校验，并在导出目标结论后执行保守 $\exists X$ 消隐。对于 $n = 12$ 的偶校验公式，精确 CNF 表示规模为原生编码的 `2048` 条子句与引入前缀异或 `[设 X]` 辅助变量后的 `42` 条子句（`NUM`，[§38.40.3](ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.md#sec-ch38-40-3)）。将该扩域方法用于含大量异或链与进位树的电路证明检查、压缩实际证明证书并保持可信校验器紧凑可审计，均属 `MODEL` 工程设想。
 
 ::: {.viz src="oqrc-oqr64-engineering-applications-sandbox" preset="posit-x-circuit-microkernel" height="500"}
-`Posit[X]` 电路等价性证明检查微内核（`OMEGA//OQRC-APP` · `posit-x-circuit-microkernel`）：对照 $n = 12$ 偶校验原生无切 CNF（`2048` 条子句）与引入局部前缀异或辅助变量 `[设 X]` 后的扩域证书（`42` 条三元子句，精确压缩比 `2048 : 42`，`NUM`），展示极小 `TENSOR_2C2C` 位棋盘微内核如何在有限视界上确定性校验局部契约并执行保守 $\exists X$ 消隐（`MODEL`）。
+`Posit[X]` 电路等价性证明检查微内核（`OMEGA//OQRC-APP` · `posit-x-circuit-microkernel`）：对照 $n = 12$ 偶校验原生无切 CNF（`2048` 条子句）与引入局部前缀异或辅助变量 `[设 X]` 后的扩域证书（`42` 条子句，其中三元 `40` 条、二元 `2` 条，精确压缩比 `2048 : 42`，`NUM`），展示极小 `TENSOR_2C2C` 位棋盘微内核如何在有限视界上确定性校验局部契约并执行保守 $\exists X$ 消隐（`MODEL`）。
 :::
 2. **场景 2——可形式化验证的离散逻辑门神经网络（`MODEL` + `文献结果`）与原型 1（`Bitboard LogicNet`，`手工推导` / `NUM`）**：
    标准浮点神经网络（`FP16` / `BF16` 矩阵乘加配 `Softmax`）在安全关键场景存在两项固有短板：浮点加法不满足结合律导致跨芯片、跨批次推理难以逐比特一致；连续稠密权重构成黑盒，难以对全输入域给出穷举式安全证明。以**离散逻辑门网络**取代浮点稠密层——训练期通过连续松弛在 $16$ 种二元布尔门（单轴十六进制算子，[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)）上学习路由，部署期硬化为纯粹无进位 `u64` 位指令流——可同时收获跨平台逐比特确定性与全输入域穷举审计能力。
