@@ -514,4 +514,4 @@
   - [S.10 三焦点只写时最少轮数规则的完整证明](appendix-s-s10-three-foci-round-rule.md)
   - [S.11 规则 134 族最长暂态上界的证明](appendix-s-s11-rule-134-transient-upper-bound.md)
   - [S.12 宽度 3 的窗口传播的完备性](appendix-s-s12-width-three-propagation.md)
-  - [S.13 宽度 4 与 5 的窗口传播的完备性](appendix-s-s13-width-four-five-propagation.md)
+  - [S.13 宽度 4 至 6 的窗口传播的完备性](appendix-s-s13-width-four-five-propagation.md)
