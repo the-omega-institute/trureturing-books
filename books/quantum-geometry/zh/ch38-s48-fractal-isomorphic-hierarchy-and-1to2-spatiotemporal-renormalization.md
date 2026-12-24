@@ -327,7 +327,9 @@ $$
 从 $t=T$ 开始，逐组在 $0\le p\le m_j$ 上取最小值。每个候选值是 $c_j(p)$ 加上后续各组在需求 $\max\{0,t-g_jp\}$ 下的最小值。空尾在需求为零时返回零，其余状态不可达。遍历所有合法探点配置所得递推值的最大值正是 $P(r)$。宽度 $r+1$ 在第 $n$ 拍可铺满，当且仅当每个配置的递推值 $v$ 都满足 $2(r+1)D+v\le 2n+kr$。施加阈值之前，计数组合数为 $\prod_j(m_j+1)\le 2^k$，只要有一组包含至少两条轴就是严格不等式。
 :::
 
-同一组里交换正负符号不改容量。把正符号放在最小的坐标上达到组内最小贡献，因此满足总容量阈值的每个计数组合都由真实方向实现。平衡定理给出达到原最大值的合法配置，每个配置也能还原为原网格上的探点。没有双侧轴时，空计数的得分为零。递推仍适用于零间隙组。需求取值至多为 $T$，固定配置可按剩余需求共享计算，外层仍需最大化探点得分。[Staudacher、Wagner 与 Filipp 的 Algorithm 1](https://www.econstor.eu/bitstream/10419/257583/1/games-13-00006-v2.pdf#page=7) 采用逐个选入的容量更新来统计联盟数。
+同一组里交换正负符号不改容量。把正符号放在最小的坐标上达到组内最小贡献，因此满足总容量阈值的每个计数组合都由真实方向实现。平衡定理给出达到原最大值的合法配置，每个配置也能还原为原网格上的探点。没有双侧轴时，空计数的得分为零。递推仍适用于零间隙组。需求取值至多为 $T$，固定配置可按剩余需求共享计算，外层仍需最大化探点得分。[Staudacher、Wagner 与 Filipp 的 Algorithm 1](https://www.econstor.eu/bitstream/10419/257583/1/games-13-00006-v2.pdf#page=7) 采用逐个选入的容量更新来统计联盟数。[^weighted-voting-capacity-update]
+
+[^weighted-voting-capacity-update]: Jochen Staudacher, Felix Wagner, and Jan Filipp. 2022. “Dynamic Programming for Computing Power Indices for Weighted Voting Games with Precoalitions.” *Games* 13 (1), article 6. [10.3390/g13010006](https://doi.org/10.3390/g13010006).
 
 对任意固定的无墙粗粒矩形、目标块及可达的最近距离 $D\ge k$，整块源模型的有界边长修正都有最终周期。沿用凸包速率 $\rho=D-k/2+\delta/2$ 和最优首次满铺时刻 $F_b$。
 
