@@ -1340,7 +1340,7 @@
         case 'bell':
           return f > 0 ? `η ${approx(etaAt(v), 3)}` : `η = ${fstr(ETAS[Math.min(k, 3)])}`;
         default:
-          return f > 0 ? `${['I', 'II', 'III'][k]} → ${['I', 'II', 'III'][Math.min(k + 1, 2)]}` : `${L('预言', 'prediction')} ${['I', 'II', 'III'][Math.min(k, 2)]}`;
+          return f > 0 ? `${['I', 'II', 'III'][k]} → ${['I', 'II', 'III'][Math.min(k + 1, 2)]}` : `${L('方案', 'proposal')} ${['I', 'II', 'III'][Math.min(k, 2)]}`;
       }
     },
     onChange: (t, c) => {
