@@ -648,7 +648,7 @@ $$
 
    两个原胞即使各自测得同一个斜相位信道，也还需指定同次运行中两个误差标签的联合分布。这里取一个预制单态，两边先施加泡利门，再施加同一个固定旋转。令 $d=\sqrt{c^2+w^2}$，边缘概率均为 $(1+c+2d,1-c,1-c,1+c-2d)/4$（按 $I,X,Y,Z$ 排列）。各向同性输出的关联张量为 $-tI_3$ 时，在所有满足边缘条件的联合分布中，可达参数恰为 $\max(-1/3,2d-1)\le t\le1$。[固定泡利边缘下的冻结定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/WernerPauliCoupling.exists_hopfWernerTensor_iff)
 
-   在上面的有理三角形中 $d=7/15$，所以最小的 $t$ 是 $-1/15$。同一单胞信道允许 $t=0$ 的完全混合输出，也允许 $t=3/4$。后一组用 $A_0=-X,A_1=-Y$、$B_{0,1}=(3X\pm4Y)/5$ 测得 CHSH 值 $21/10$，超过界 $2$。各分支只施加局域幺正门，可分输入保持可分。共享单态的制备和联合分布的选择都是这套两胞模型的输入。[两胞精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f01b3a08cf0f927adc04a15ed09303f39524d7ab/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#同一单胞信道的两胞-bell-读数)
+   有理三角形 $1,(3+4i)/5,(-5+12j)/13$ 给出 $c=7/25$，再取 $w=28/75$，则 $d=7/15$，所以最小的 $t$ 是 $-1/15$。同一单胞信道允许 $t=0$ 的完全混合输出，也允许 $t=3/4$。后一组用 $A_0=-X,A_1=-Y$、$B_{0,1}=(3X\pm4Y)/5$ 测得 CHSH 值 $21/10$，超过界 $2$。各分支只施加局域幺正门，可分输入保持可分。共享单态的制备和联合分布的选择都是这套两胞模型的输入。[两胞精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f01b3a08cf0f927adc04a15ed09303f39524d7ab/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#同一单胞信道的两胞-bell-读数)
 
    允许三轴相关强度各自变化时，可把输出写成四个 Bell 态的概率混合。记两侧相同的泡利标签边缘为 $p$，异或标签的分布为 $q$，其中 $0$ 表示恒等门。可达的 $q$ 恰好是概率单纯形内满足
    $1-q_0-q_k\le 2\min(p_0+p_k,1-p_0-p_k)$ 的点，其中 $k=X,Y,Z$。每条约束把标签分成 $\{0,k\}$ 和补集。两个方向的跨组概率相等，各自受两侧概率预算的限制。充分性用三个非零差分的边权构造联合表。共同旋转只改变关联张量的坐标。 [三条切割约束的冻结定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts.exists_coupling_iff)
