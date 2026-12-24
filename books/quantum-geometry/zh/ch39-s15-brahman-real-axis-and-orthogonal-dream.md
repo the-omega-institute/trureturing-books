@@ -53,7 +53,7 @@ $$
    \langle \mathbf{I} \mid \psi_A \rangle_{\mathbb{C}} \;=\; 0, \qquad \operatorname{Tr}\!\bigl(\lvert\mathbf{I}\rangle\langle\mathbf{I}\rvert\,\lvert\psi_A\rangle\langle\psi_A\rvert\bigr) \;=\; \bigl\lvert\langle \mathbf{I} \mid \psi_A \rangle_{\mathbb{C}}\bigr\rvert^2 \;=\; 0,
    $$
 
-   而倾斜叠加态 $\lvert\Psi(\theta)\rangle = \cos\theta\,\lvert\mathbf{I}\rangle - i\sin\theta\,\lvert\psi_A\rangle$ 则在计算基捏合下严格服从希尔伯特—施密特勾股质量分解（[@thm-ch39-brahman-real-axis-and-orthogonal-dream] 第 2 款 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)）与固定对角可观测量族的相对相位失明律（[`diagonal_prime_observables_cannot_recover_relative_phase`](lean:D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase)，`LEAN ✓`）。
+   而倾斜叠加态 $\lvert\Psi(\theta)\rangle = \cos\theta\,\lvert\mathbf{I}\rangle - i\sin\theta\,\lvert\psi_A\rangle$ 则在计算基捏合下严格服从希尔伯特—施密特勾股质量分解（[@thm-ch39-brahman-real-axis-and-orthogonal-dream] 第 2 款 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)，`LEAN ✓`），也服从固定对角可观测量族的相对相位失明律：$\lvert\Psi(\theta)\rangle$ 与 $\lvert\Psi(-\theta)\rangle$ 在一切对角可观测量 $O$ 上读数相同（`手工推导`：在基 $\{\lvert\mathbf{I}\rangle, \lvert\psi_A\rangle\}$ 下记 $Z = \operatorname{diag}(1, -1)$，则 $\lvert\Psi(-\theta)\rangle = Z\lvert\Psi(\theta)\rangle$ 而 $ZOZ = O$；等幅叠加态与其相位翻转态的情形由 [`diagonal_prime_observables_cannot_recover_relative_phase`](lean:D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase) 给出，`LEAN ✓`）。
 
 区分这两种构造后，“梵天之梦”的保范图景与轴向投影各有明确的数学边界（`MODEL`）：
 
