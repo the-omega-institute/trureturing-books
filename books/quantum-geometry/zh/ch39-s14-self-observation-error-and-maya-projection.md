@@ -223,7 +223,7 @@ $$
     \sum_{n=0}^{N-1} p_{n+1} + s_N = 1.
     $$
 
-16. **完备赋范代数上的算子指数泰勒余项上界（[`exp_tail_le`](lean:D5/S3/Observer/Linear/ExactTaylorObservationRemainder.exp_tail_le)）**：在 $\mathbb{K}$ 上的任意完备赋范含幺代数 $\mathcal{A}$ 中，对任意元素 $z \in \mathcal{A}$、实上界 $r \ge 0$（满足 $\|z\| \le r$）及截断阶数 $n \in \mathbb{N}$，指数级数前 $n$ 项部分和的逼近余项满足：
+16. **完备赋范代数上的算子指数泰勒余项上界（[`exp_tail_le`](lean:D5/S3/Observer/Linear/ExactTaylorObservationRemainder.exp_tail_le)）**：在 $\mathbb{K}$ 上的任意完备赋范含幺代数 $\mathcal{A}$（$\|1\| = 1$）中，对任意元素 $z \in \mathcal{A}$、实上界 $r \ge 0$（满足 $\|z\| \le r$）及截断阶数 $n \in \mathbb{N}$，指数级数前 $n$ 项部分和的逼近余项满足：
 
     $$
     \left\|\exp(z) - \sum_{k=0}^{n-1} \frac{1}{k!}z^k\right\| \le \frac{r^n}{n!}e^r.

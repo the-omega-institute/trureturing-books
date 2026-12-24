@@ -54,7 +54,7 @@
 
 纵向投影为 $L=\mathbf v\mathbf v^\top/S$，屏投影为 $P=I-L$。两者均对称且幂等，并满足 $LP=PL=0$。$L$ 的像与 $P$ 的核都等于 $\mathbf v$ 张成的直线。在 $d$ 维中，$L$ 的秩和迹均为 $1$，$P$ 的秩和迹均为 $d-1$。因此三维屏投影的秩和迹始终为 $2$，即使斜视时三根轴的屏投影均非零。
 
-屏上的第 $i$ 根轴恰在 $\mathbf v$ 是 $\mathbf e_i$ 的非零倍数时坍缩为零。沿主轴观看时，其余两根单位轴保持不变。以 $\mathbf v\cdot\mathbf x>0$ 为可见条件，每个非零坐标恰贡献一个可见的带符号半轴，零坐标贡献零个。
+屏上的第 $i$ 根轴恰在 $\mathbf v$ 是 $\mathbf e_i$ 的非零倍数时坍缩为零。沿主轴观看时，其余单位轴均保持不变。以 $\mathbf v\cdot\mathbf x>0$ 为可见条件，每个非零坐标恰贡献一个可见的带符号半轴，零坐标贡献零个。
 :::
 
 ::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="binary-one-point-two-lines-field"}

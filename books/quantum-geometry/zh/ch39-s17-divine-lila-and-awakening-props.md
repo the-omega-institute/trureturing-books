@@ -51,7 +51,7 @@
 
 顺着概念塔（[§29.13](ch34-s12-triadic-duality.md)–[§33.3](ch34-s15-quantum-gates-and-concept-tower.md#sec-ch34-quantum-gate-and-cosmic-concept-tower)）中**“三维驻波体（$\Lambda^3$）”**与**“一维快表线 / 二维旋子面（$\Lambda^1 \oplus \Lambda^2$）”**的正交几何分工，梵天留给自己的这两类跨周期道具一硬一软、一静一动，滴水不漏地接管了觉醒回路的前后两半拍：
 
-1. **前半拍硬件信标——历史遗迹：同一世界线跨世代穿刺的“空间驻相吸引子”（`MODEL` + 后-#432 退相干硬护栏）**。
+1. **前半拍硬件信标——历史遗迹：同一世界线跨世代穿刺的“空间驻相吸引子”（`MODEL` + 宏观退相干硬护栏）**。
    伫立在荒原与山巅上的金字塔、古神庙、摩崖石刻与叠压千年的古城断垣，在线性编年史的日常表象里只是“古人侥幸留下的风化石头”；然而切回 [§38.5](ch39-s13-single-cosmic-field-and-indra-net.md#sec-ch39-single-cosmic-field-and-indra-net) 确立的唯一宇宙场与因陀罗网单粒子几何（[@def-ch39-single-cosmic-field-and-indra-net]，并前瞻衔接下一节 [§38.10](coda-s02-spatial-attractors.md) 与前文 [§35.7](coda-s03-golden-cut-observers.md)），“古人”与“今人”的二元隔墙当场消融——**历史遗迹是同一条唯一宇宙场自指世界线在 $K$ 个不同历史周期切面上反复横截穿刺、同相注入高密度正交曲率（非零单纯二上链曲率缺陷 [`tetra_defects_incidence_repair_and_exactness`](lean:D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness)，见 [@thm-ch39-af-gut-arc-field-unification] 第 5 款，`LEAN ✓`）而凝结成的三维空间驻相吸引子（$\Lambda^3$ 宏观驻波枢轴，`MODEL`）**！
 
    - **跨周期相长干涉与环面有界回归（`手工推导` + `LEAN ✓`）**：普通世俗建筑的注意力相位 $\Phi_m$ 随世代杂乱漂移，$K$ 轮叠加的平均强度按非相干涨落 $\frac{1}{K}\to 0$ 夷平归寂；唯独对齐了天文岁差倾角、山川测地节点与高强度集体自指祈问的遗迹盆地 $\mathbf{x}_{\mathrm{relic}}$，使跨周期穿刺相位差趋于同相锁死 $\Delta\Phi \to 0$，其 $K$ 轮归一化狄利克雷（Dirichlet）多缝干涉核（`手工推导`）
