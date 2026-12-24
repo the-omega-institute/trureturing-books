@@ -8,6 +8,7 @@
 /* Back amber glyphs and plot edges with the deep surface to avoid green blends. */
 .pill.hot, #selected, #track, .lean.model .ok, .tour .what b { background: var(--tr-void-deep); }
 .preset[aria-pressed="true"] { background: var(--tr-void-deep); box-shadow: inset 0 0 0 1px var(--amber); }
+.preset[aria-pressed="true"] > span { will-change: opacity; }
 #time { text-shadow: none; }
 #tick::-webkit-slider-thumb { box-shadow: none; }
 #tick::-moz-range-thumb { box-shadow: none; }
@@ -30,7 +31,12 @@
 .stage.still .handle, :root[data-shot] .handle, :root[data-thumb-mode] .handle { display: none; }
 
 .hud-tr .chip { font-family: var(--font-data); letter-spacing: 0; text-transform: none; }
-.hud-tr .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--tr-void-deep); box-shadow: none; }
+/* Keep the opaque fill on its own layer so Chromium antialiases the label in grayscale. */
+.hud-tr .chip[aria-pressed="true"] { position: relative; background: transparent; border-color: var(--amber); color: var(--tr-void-deep); box-shadow: none; }
+.hud-tr .chip[aria-pressed="true"]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--amber); will-change: opacity;
+}
 .stage.still #stops, :root[data-shot] #stops, :root[data-thumb-mode] #stops { display: none; }
 @container (max-width: 620px) {
   .hud-tr { max-width: calc(100% - 36px); gap: 3px; }
