@@ -2,7 +2,7 @@
 
 在正文各卷中，我们已经从几条相交的几何线索触及了不可逆量子过程的信息账本：[第 4 章](ch04-decoherence.md)将退相干与量子噪声看作把球面纯态拉入球内混合态弦的收缩与捏合；[第 8 章](ch08-erasure-and-time-arrows.md)追踪了状态可区分性在擦除与粗粒化下的单调耗散；[第 13 章](ch13-entanglement-and-chsh.md)用关联几何区分了可分凸包与量子纠缠；[第 14 章](ch14-cloning-codes-and-braids.md)及其[§14.3](ch14-s03-logical-recovery.md)则在正交综合征子空间内给出了等距逻辑恢复。一旦追问这些局部图像背后的定量变分边界——**两个非对易正规正泛函之间的凸散度能否由一个具体的经典逆测试达到？多组正定矩阵在几何平均意义下的运输重心如何检验唯一最优？经典—量子系综每次测量究竟能读出多少可提取信息、留下多少猜测误差？只在一个投影子空间上完备的恢复算子族如何补全为全空间上的迹保持量子通道？而当目标算子落在无纠缠可分锥之外时，又如何不靠试错搜索而直接给出严格分离的对偶残差证书？**——就需要把散度可达性、矩阵运输几何、子熵界、通道补全与凸锥残差对偶放在同一张审视台面上逐环核验。
 
-为保持严格的认识论边界，本附录在展开之前先行声明范围契约：下文 I.1–I.5 依次建立**一般凸逆测试的扩展值最小代价可达性**、**正定矩阵 Bures–Wasserstein 重心的对偶平衡证书**、**经典—量子条件子熵与猜测误差界**、**投影支撑 Kraus 族的重置通道补全**以及**可分锥最近点的规范负残差见证**。这五节在概念上沿着“变分可达表示 $\to$ 正定矩阵运输几何 $\to$ 可读信息与猜测下界 $\to$ 子空间通道构造性补全 $\to$ 锥逼近不可达分离证书”的脉络递进；附录标题中的“近似恢复对偶”指明的是将**可实现通道构造**（I.4）与**凸锥逼近障碍的对偶见证**（I.5）并置对照的问题方向，**并不声称**本组冻结定理已经证明了任意量子通道的统一近似恢复主定理，也未证明 I.4 的重置补全与 I.5 的可分锥残差构成同一个恢复优化问题的原始—对偶配对。各节的定义域、载体维数与总函数边界将在 I.6 节集中审计。I.7 另收第 39 章三处手工推导的证明，独立于上述五项结果，也不属于标题所列的主题。I.8 证明第 39 章关于 $\mathbb{Q}^3$ 射线上概率的断言，I.9 证明其中关于 $\mathbb{Q}^n$（$n\ge4$）射线的断言，两节同样独立于上述五项结果。
+为保持严格的认识论边界，本附录在展开之前先行声明范围契约：下文 I.1–I.5 依次建立**一般凸逆测试的扩展值最小代价可达性**、**正定矩阵 Bures–Wasserstein 重心的对偶平衡证书**、**经典—量子条件子熵与猜测误差界**、**投影支撑 Kraus 族的重置通道补全**以及**可分锥最近点的规范负残差见证**。这五节在概念上沿着“变分可达表示 $\to$ 正定矩阵运输几何 $\to$ 可读信息与猜测下界 $\to$ 子空间通道构造性补全 $\to$ 锥逼近不可达分离证书”的脉络递进；附录标题中的“近似恢复对偶”指明的是将**可实现通道构造**（I.4）与**凸锥逼近障碍的对偶见证**（I.5）并置对照的问题方向，**并不声称**本组冻结定理已经证明了任意量子通道的统一近似恢复主定理，也未证明 I.4 的重置补全与 I.5 的可分锥残差构成同一个恢复优化问题的原始—对偶配对。各节的定义域、载体维数与总函数边界将在 I.6 节集中审计。I.7 另收第 39 章三处手工推导的证明，独立于上述五项结果，也不属于标题所列的主题。I.8 证明第 39 章关于 $\mathbb{Q}^3$ 射线上概率的断言，I.9 证明其中关于 $\mathbb{Q}^n$（$n\ge4$）射线的断言，I.10 收第 38 章 §38.26 中两条探针界的证明，I.11 证明第 39 章 §39.18 关于存活概率所需能级数的断言，I.12 证明第 39 章 §39.3 关于奇数维中两两不相关设置个数的断言，I.13 证明第 39 章关于 $\mathbb{Q}(i)^n$ 射线的断言，I.14 给出第 39 章 §39.2 中现场势代价的常数，七节同样独立于上述五项结果。
 
 ---
 
@@ -453,3 +453,230 @@ $H$ 在 $3$ 处分裂，所以范数 $1$ 的群在 $3$ 处不紧，可对位集 
 若 $f$ 还取值于 $[0,1]$ 且 $w=1$，则由有理方向稠密，$A$ 半正定、迹为 $1$；若又有 $f(\mathbb{Q}\psi)=1$，则 $A$ 是到 $\psi$ 的正交投影，$f(\mathbb{Q}v)=(v\cdot\psi)^2/(N(v)N(\psi))$。
 
 所用的已知定理：四元数代数的强逼近定理见 J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer, 2021，定理 28.5.3；维特消去定理（定理 4）、非退化的四元及四元以上 $p$ 进二次型表示一切非零数（定理 6 的推论）以及哈塞—闵可夫斯基定理（定理 8 及推论 1）见 J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973，第四章（`文献结果，未在本书形式化`）。
+
+## I.10 §38.26 中两条探针界的证明 {#sec-appendix-i-10}
+
+本节证明[§38.26.4](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md#sec-ch38-26-4)开放问题框前一段的两条手工推导。记号同那里：未知除数为正整数 $d$，探针 $a$ 是自选的自然数，读数是 $a \bmod d$。它们没有冻结的 Lean 声明。
+
+### I.10.1 事先定好的探针（`手工推导`） {#sec-appendix-i-10-1}
+
+称探针 $a_1,\dots,a_k$ 分辨全部 $d \le N$，是指 $d \mapsto (a_1 \bmod d,\dots,a_k \bmod d)$ 在 $\{1,\dots,N\}$ 上是单射。先记两个事实。写 $a = qd + s$（$0 \le s < d$），则 $a \bmod 2d$ 在 $q$ 为偶数时是 $s$、为奇数时是 $s+d$，所以 $a \bmod d = a \bmod 2d$ 当且仅当 $\lfloor a/d \rfloor$ 是偶数。对 $d < e$，记 $g = \gcd(d,e)$、$d = gu$、$e = gv$，写 $a = te + s$（$0 \le s < e$），则 $a \bmod d = a \bmod e$ 当且仅当 $s < d$ 且 $u \mid t$；特别地，$[d,e)$ 中的探针总能分辨 $d$ 与 $e$。
+
+下界：设 $k \ge 1$、$N \ge 27^{2^{k+1}}$，则任意 $k$ 个不超过 $N$ 的探针都不能分辨全部 $d \le N$。令 $\theta_i = a_i/N \in [0,1]$，排成 $\theta_1 \ge \dots \ge \theta_k$，并记 $\theta_{k+1} = 0$。取 $s$ 为使 $\theta_{j+1} \le \theta_1 \cdots \theta_j/(3 \cdot 9^j)$ 的最小 $j \in \{0,\dots,k\}$（空积为 $1$；$j = k$ 总满足），则 $\theta_1,\dots,\theta_s > 0$。对 $0 \le j \le s$ 记 $R_j = 9^j/(\theta_1 \cdots \theta_j)$，则 $R_0 = 1$，且由 $s$ 的取法，$j < s$ 时 $\theta_{j+1} > 1/(3R_j)$，即 $R_{j+1} = 9R_j/\theta_{j+1} < 27R_j^2$，归纳得 $R_j \le 27^{2^j-1}$。若 $s = 0$，各 $\theta_i \le \tfrac13$，取 $z = 1$。否则对 $i \le s$ 令 $M_i = \lceil 8/\theta_i \rceil \le 9/\theta_i$，把 $[0,1)^s$ 分成 $Q = M_1 \cdots M_s \le R_s$ 个小盒，第 $i$ 个坐标方向的边长为 $1/M_i$。$q = 0,1,\dots,Q$ 给出的 $Q+1$ 个点（第 $i$ 个坐标是 $q\theta_i$ 的小数部分）中有两个落在同一小盒，取它们的 $q$ 之差，可得 $1 \le q \le Q$ 使每个 $q\theta_i$（$i \le s$）与最近整数之差不超过 $1/M_i \le \theta_i/8$；取 $z = q + \tfrac14$。对 $i \le s$，$\theta_i z$ 减去某整数后落在 $[\theta_i/8, 3\theta_i/8]$ 内。对 $i > s$，由 $\theta_i \le \theta_{s+1} \le 1/(3R_s)$ 与 $R_s \ge 9$ 得 $0 \le \theta_i z \le (R_s + \tfrac14)/(3R_s) \le \tfrac13 + \tfrac{1}{108} < \tfrac38$。所以每个 $\theta_i z$ 的小数部分都不超过 $\tfrac38$，且 $1 \le z \le Z := 27^{2^k-1} + \tfrac14$，而 $32Z^2 < 33 \cdot 27^{2^{k+1}-2} < 27^{2^{k+1}} \le N$。令 $d = \lfloor N/(2z) \rfloor \ge 1$、$z' = N/(2d)$，则 $z \le z' < z/(1 - 2z/N) \le z + 4z^2/N$，于是 $\theta_i z'$ 比 $\theta_i z$ 至多大 $4Z^2/N < \tfrac18$，它的小数部分因此仍小于 $\tfrac12$。而 $a_i/d = 2\theta_i z'$，故每个 $\lfloor a_i/d \rfloor$ 都是偶数，$d$ 与 $2d \le N$ 的读数相同。由此，对一切 $N \ge 2$，探针不超过 $N$ 时所需个数大于 $\log_2 \ln N - 3$：$N < 27^4$ 时 $\ln N < 16$，右端小于 $1$；$N \ge 27^4$ 时取使 $27^{2^{k+1}} \le N$ 的最大 $k$，则 $N < 27^{2^{k+2}}$，所需个数至少是 $k+1 > \log_2 \ln N - 1 - \log_2 \ln 27$，而 $\log_2 \ln 27 < 1.73$。
+
+上界：设 $N \ge 496$、$B \ge N-1$、$\rho = 32/31$，则 $N-1$、$\lfloor N\rho^{-j} \rfloor$（$j = 1,\dots,90$）再加 $\lceil 5.61\ln N \rceil$ 个适当选取的 $[\lceil N/2 \rceil, N-1]$ 中的探针能分辨全部 $d \le N$，共至多 $5.61\ln N + 92$ 个。先看 $d > N/16$ 的对 $d < e$。若 $u \ge 16$：$e = N$ 时 $N-1 \in [d,e)$；否则 $t = \lfloor (N-1)/e \rfloor$ 介于 $1$ 与 $15$ 之间，不被 $u$ 整除，探针 $N-1$ 即分辨二者。若 $u \le 15$：$e/d \ge 16/15 > \rho^2$，区间 $[d\rho, d\rho^2)$ 恰含一个 $N\rho^{-j}$；由 $d\rho^2 \le \tfrac{15}{16}\rho^2 N < N$ 与 $d\rho > N\rho/16$ 得 $1 \le j \le 86$，又 $d \ge 32$ 使 $d\rho - 1 \ge d$，所以 $\lfloor N\rho^{-j} \rfloor$ 落在 $[d,e)$ 中。再看 $d \le N/16$ 的对。在 $[\lceil N/2 \rceil, N-1]$ 中均匀随机取 $a$，满足 $s < d$ 且 $u \mid t$ 的 $a$ 至多有 $d\bigl((N/2 + d)/(ue) + 1\bigr) = (N/2 + d)/v + d \le \tfrac{11N}{32}$ 个（$v \ge 2$），而这个区间至少含 $(N-1)/2$ 个整数，所以一次碰撞的概率至多 $\tfrac{11N}{16(N-1)} < 0.7$。这样的对少于 $N^2/16$ 个，独立取 $k$ 个这样的探针后仍未分辨的对，其个数的期望小于 $\tfrac{N^2}{16} 0.7^k$；$k \ge 5.61\ln N$ 时它小于 $1$，故必有一种取法分辨全部这样的对。
+
+### I.10.2 位数代价的常数（`手工推导`） {#sec-appendix-i-10-2}
+
+设 $d$ 没有先验上界，后一问可依前面的答案选定，问法在 $d$ 上的代价 $C(d)$ 是认出 $d$ 之前所问全部探针的二进制位数之和。下面证明：对任何问法，$\limsup_{d \to \infty} C(d)/\log_2 d \ge 5$；而有问法使这一上极限等于 $3 + 2\sqrt{2}$。
+
+上界：取 $\rho = 1 + 1/\sqrt{2}$、$\ell_j = \lceil \rho^j \rceil$（它严格递增）与 $A_j = 2^{\ell_j} - 1$，依次问 $A_1, A_2, \dots$，到读数 $r$ 首次小于 $A_k$ 时，$A_k - r$ 是 $d$ 的正倍数，再问 $A_k - r - 1$ 得 $d - 1$。此时 $d > A_{k-1}$，故 $\log_2 d \ge \ell_{k-1}$，而代价至多 $\ell_1 + \dots + \ell_k + \ell_k$。二者之比在 $k \to \infty$ 时趋于 $\rho^2/(\rho - 1) + \rho$，这是该式在 $\rho > 1$ 上的最小值（在 $2\rho^2 - 4\rho + 1 = 0$ 处取得），等于 $3 + 2\sqrt{2}$。这个值确实达到：$k \ge 3$ 时取 $d = 2^{\ell_{k-1}}$，读数到第 $k$ 问才首次小于探针，末问 $2^{\ell_k} - d - 1$ 恰有 $\ell_k$ 位，所以代价恰为 $\ell_1 + \dots + \ell_k + \ell_k$，而 $\log_2 d = \ell_{k-1}$。
+
+下界：设某问法有 $c < 5$ 使充分大的 $d$ 都满足 $C(d) < c\log_2 d$。看读数一直等于探针的那条路径（$d$ 大于已问的全部探针时就走这条路），记其上依次刷新最大值的探针为 $m_1 < m_2 < \cdots$。这一列是无穷的，否则比它们都大的无穷多个 $d$ 读数相同。记 $m_i$ 的位数为 $b_i$，$S_i = b_1 + \dots + b_i$。取 $d = m_i + 1$，则 $\log_2 d \le b_i$，且 $M = m_{i+1}$ 之前所问的探针都不超过 $m_i$，读数等于探针本身，所以 $d$ 沿这条路径一直问到 $M$，$C(d) \ge S_{i+1}$。若 $M \ge 2d$，令 $n = M - (M \bmod d)$，它是 $d$ 的倍数且 $n \ge 2d$；对不超过 $m_i$ 的探针，$n$ 与 $d$ 都读出探针本身，又 $n \le M < 2n$ 使 $M \bmod n = M - n = M \bmod d$，所以到 $M$ 为止二者的全部读数相同；此后小于 $d$ 的探针仍分不开它们，必须再问一个不小于 $d$ 的探针，所以 $C(d) \ge S_{i+1} + b_i$。若 $M < 2d$，则 $M \le 2m_i + 1$，$b_{i+1} \le b_i + 1$。于是对充分大的 $i$ 总有 $S_{i+1} \le c(S_i - S_{i-1})$；前一情形还有 $S_{i+1} \le (c-1)(S_i - S_{i-1})$，后一情形有 $S_{i+1} - S_i \le S_i - S_{i-1} + 1$。令 $x_i = S_i/S_{i-1}$，由第一式与 $x_{i+1} > 1$ 得 $x_i > c/(c-1)$，所以 $S_i$ 至少按公比 $c/(c-1)$ 增长，$\sum_i 1/S_i < \infty$。前一情形 $x_{i+1} \le (c-1)(1 - 1/x_i) \le x_i - \delta$，其中 $\delta = 2\sqrt{c-1} - (c-1) > 0$ 是因为 $c - 1 < 4$；后一情形 $x_{i+1} \le 2 - 1/x_i + 1/S_i \le x_i + 1/S_i$。前一情形若出现无穷多次，后一情形的增量之和有限，$x_i$ 终将小于 $1$。若只出现有限次，则 $y_i = x_i - 1$ 此后有界，满足 $y_i > 1/(c-1)$ 与 $y_{i+1} \le y_i/(1 + y_i) + 1/S_i \le y_i - \eta + 1/S_i$，其中 $\eta > 0$ 是固定常数，$y_i$ 也终将为负。两者都与 $x_i > 1$ 矛盾，所以上极限至少是 $5$。
+
+## I.11 按固定比例衰减的存活概率需要多少能级（`手工推导`） {#sec-appendix-i-11}
+
+本节证明[§39.18.3](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md#sec-ch39-48-3)模态 C 中只要求概率的各条断言。设 $0<x<1$，$r=\sqrt{x}$。$n$ 个能级“守到第 $T$ 拍”，指 $\mathbb{C}^n$ 上有幺正 $U$ 与单位向量 $\psi$，使 $a_t=\langle\psi,U^t\psi\rangle$ 对 $t=1,\dots,T$ 满足 $\lvert a_t\rvert^2=x^t$；$x$ 就是正文的 $\lvert c\rvert^2$。这些结论没有冻结的 Lean 声明。记 $\psi$ 在 $U$ 的各特征方向上的权重为 $p_1,\dots,p_n$（和为 $1$，可以为零），特征值为 $e^{i\theta_1},\dots,e^{i\theta_n}$，则 $a_t=\sum_kp_ke^{it\theta_k}$。
+
+**何时 $T$ 个能级就够。** 记 $M_T$ 为 $T+1$ 阶矩阵，对角元为 $1$，其余元素为 $-r^{\lvert i-j\rvert}$。$T$ 个能级能守到第 $T$ 拍，当且仅当 $M_T$ 不是正定的。若 $M_T$ 正定，则 $\psi,U\psi,\dots,U^T\psi$ 的格拉姆矩阵 $A$ 对任何 $v\ne0$ 满足 $v^*Av\ge\lvert v\rvert^{\mathsf T}M_T\lvert v\rvert>0$（$\lvert v\rvert$ 指逐个分量取模），这 $T+1$ 个向量线性无关。若 $M_T$ 不正定，取 $a_t=r^te^{i\pi\tau}$（$1\le t\le T$），让 $\tau$ 从 $0$ 走到 $1$：相应的托普利茨矩阵从正定的 $(r^{\lvert i-j\rvert})$ 走到 $M_T$，途中第一次变为奇异时仍半正定，因而是某 $T+1$ 个向量的格拉姆矩阵，这些向量张成的空间至多 $T$ 维；把第 $i$ 个向量移到第 $i+1$ 个是保内积的，可以扩充为这个空间上的幺正变换。$r\le\frac13$ 时 $M_T$ 每行非对角元的绝对值之和小于 $\frac{2r}{1-r}\le1$，所以 $M_T$ 对每个 $T$ 都正定，必须用 $T+1$ 个能级；$r>\frac13$ 时 $M_T$ 全部元素之和除以 $T+1$ 趋于 $1-\frac{2r}{1-r}<0$，所以 $T$ 充分大时 $T$ 个能级就够。又因非对角部分的最大特征值随 $r$ 严格上升，$M_T$ 的正定性只在 $\det M_T=0$ 的最小正根处丧失一次，所以 $T=2,3,4$ 时 $T$ 个能级就够分别当且仅当 $x\ge\frac13$、$9x^3+5x^2+3x\ge1$、$x\ge\frac{\sqrt{13}-2}{9}$。
+
+**$n$ 个能级能守多久。** 必有 $T\le(n-1)\frac{1+x}{1-x}$。矩阵 $K=(x^{\lvert i-j\rvert})_{0\le i,j\le T}$ 的元素是 $\lvert a_{j-i}\rvert^2=\sum_{k,l}p_kp_le^{i(j-i)(\theta_k-\theta_l)}$，其中 $k=l$ 的各项合成 $s\mathbf{1}\mathbf{1}^{\mathsf T}$，$s=\sum_kp_k^2\ge\frac1n$，其余各项之和半正定。所以 $K-s\mathbf{1}\mathbf{1}^{\mathsf T}$ 半正定，$s\,\mathbf{1}^{\mathsf T}K^{-1}\mathbf{1}\le1$；而 $K^{-1}\mathbf{1}$ 的首末两个分量是 $\frac1{1+x}$，其余是 $\frac{1-x}{1+x}$，故 $n\ge\frac1s\ge\mathbf{1}^{\mathsf T}K^{-1}\mathbf{1}=1+T\frac{1-x}{1+x}$。
+
+**两个能级守不到第 `3` 拍。** 记相位差为 $\theta$，前两拍给出 $4\cos^2\frac\theta2=1+x$，第 `3` 拍则要求 $(4\cos^2\frac\theta2-1)^2=1+x+x^2$，即 $x^2=1+x+x^2$，不可能。
+
+**三个能级的方程。** 设 $\{i,j,k\}=\{1,2,3\}$，$y_k=\cos(\theta_i-\theta_j)$，$q_k=\frac{4p_ip_j}{1-x}\sin^2\frac{\theta_i-\theta_j}{2}$。由 $1-\lvert a_t\rvert^2=\sum_{i<j}4p_ip_j\sin^2\frac{t(\theta_i-\theta_j)}{2}$ 对 $t$ 取二阶差分，守到第 $T$ 拍等价于 $q_1+q_2+q_3=1$ 且 $\sum_kq_k\cos\bigl(t(\theta_i-\theta_j)\bigr)=-\frac{(1-x)x^{t-1}}{2}$（$1\le t\le T-1$），即矩 $m_t=\sum_kq_ky_k^t$ 在 $t\le T-1$ 时取定值
+
+$$
+m_1=\frac{x-1}{2},\quad m_2=\frac{x^2-x+2}{4},\quad m_3=\frac{x^3-x^2+3x-3}{8},\quad m_4=\frac{x^4-x^3+4x^2-4x+6}{16}.
+$$
+
+记 $e=y_1+y_2+y_3$，$e_2=y_1y_2+y_2y_3+y_3y_1$，$e_3=y_1y_2y_3$。三个相位差之和为零，即 $1-e^2+2e_2+2e_3=0$；$T\ge4$ 时又有 $m_3-em_2+e_2m_1-e_3=0$。两式解得
+
+$$
+e_3=\frac{2(x-1)e^2-2(x^2-x+2)e+x^3-x^2+x-1}{4(1+x)},\qquad e_2=\frac{e^2-1}{2}-e_3.
+$$
+
+**三个能级守不到第 `5` 拍。** 这时还有 $m_4-em_3+e_2m_2-e_3m_1=0$，代入上式后化为 $4e^2+(6-2x)e+x^2-x+2=0$，其判别式为 $4(1+x)(1-3x)$，所以 $x\le\frac13$；而前面的界在 $n=3$、$T=5$ 时给出 $x\ge\frac37$。两者矛盾。
+
+**三个能级守到第 `4` 拍，当且仅当 $x\ge\frac12$。** 两个能级守不到第 `3` 拍，所以三个权重都大于零，三个特征值互不相同，$y_k<1$。若 $y_1=y_2=u$，则 $y_3=2u^2-1$，$(y-u)(y-y_3)$ 及其 $y$ 倍对矩取值为零，给出两个关于 $u$ 的方程，其结式为 $\frac{x^2(1+x)^4}{64}\ne0$，所以 $y_1,y_2,y_3$ 互不相同，$q_k=\dfrac{m_2-(y_i+y_j)m_1+y_iy_j}{(y_k-y_i)(y_k-y_j)}$。令 $A_k=4p_ip_j=\frac{2(1-x)q_k}{1-y_k}$，则 $p_1+p_2+p_3=1$ 等价于 $(A_1A_2+A_2A_3+A_3A_1)^2=4A_1A_2A_3$。它对 $y_1,y_2,y_3$ 对称，代入 $e_2,e_3$ 并约去不为零的因子后成为 $F(e,x)=0$，$F$ 对 $e$ 为六次，首项系数 $64x(x^3-2x^2+2)$ 在 $(0,1)$ 内为正。反过来，若 $F$ 的一个实根给出互异的 $y_k\in[-1,1)$ 与全为正的 $q_k$，则相位差之和为零的条件给出三个相位，取 $p_k=\frac12\sqrt{A_iA_j/A_k}$，便得到守到第 `4` 拍的三个能级。以下用计算机代数作精确消元与实根隔离。记 $D$ 为以 $y_1,y_2,y_3$ 为根的三次式的判别式。$F$ 与 $D$ 对 $e$ 的结式在 $0<x<1$ 时没有零点，所以沿 $F$ 的实根 $D$ 不变号；$F$ 对 $e$ 的判别式在 $(0,1)$ 内只有三个零点，约为 $0.27269$、$0.46565$ 与恰好 $\frac12$。在 $x=\frac1{10},\frac3{10},\frac{12}{25}$ 处 $F$ 分别有 `6`、`4`、`2` 个实根，在前两个零点处各有一个二重实根，这些根处都有 $D<0$；其余实根都能沿 $x$ 延续到这三个取样点之一。所以 $x<\frac12$ 时 $y_1,y_2,y_3$ 不能全为实数，三个能级不够。
+
+$x=\frac12$ 时 $F$ 有二重根 $e=-\frac14$，此时 $y_1,y_2,y_3$ 是 $32y^3+8y^2-16y-1=0$ 的三个根，权重约为 $0.3817,0.4742,0.1441$，确能守到第 `4` 拍。$x=\frac35$ 时 $F$ 的单根 $e\approx-0.62871$ 给出互异的 $y_k\in(-1,1)$ 与全为正的 $q_k$。$x$ 在 $(\frac12,1)$ 内变动时这个根一直延续：$y_k$ 因 $D>0$ 保持互异的实数；若某个 $y_k$ 先到达 $1$，由相位差之和为零知另两个相等，矛盾；互异的 $y_k$ 至多有一个等于 $-1$，此时另两个满足 $\lvert y_i\rvert,\lvert y_j\rvert<1$，由 $(1-y_i^2)(1-y_k^2)=(y_j-y_iy_k)^2$ 知第三个不越过 $-1$；若某个 $q_k$ 先到达 $0$，由 $A_k$ 的关系知另有一个 $q$ 也为 $0$，于是 $m_2=m_1^2$，即 $1+x=0$，不可能。所以 $x\ge\frac12$ 时三个能级都够。证毕。
+
+更长的时段没有这样整齐的规律（`NUM`，双精度区间计算）：四个能级能守到第 `5` 拍，当且仅当 $x$ 不小于一个约为 $0.35953$ 的数；在 $x=\frac12$ 与 $x=\frac35$ 处四个能级能守到第 `6` 拍，在 $x=0.55$ 处却不能，所以衰减得更慢时所需的能级反而可能更多。一般的 $T$ 与 $x$ 所需的最少能级数，本书没有确定。
+
+## I.12 奇数维中两两不相关的可重复设置（`手工推导`） {#sec-appendix-i-12}
+
+本节证明[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)中关于 $H=I$ 的断言，它们没有冻结的 Lean 声明。复维数为 $d$ 时，一个设置由厄米矩阵 $A$（$-I\le A\le I$，效应为 $(I\pm A)/2$）与得到结果 $\pm$ 之后的态 $\sigma^\pm$ 组成，立即重复确定就是 $\operatorname{Tr}(\sigma^\pm A)=\pm1$。$H=I$ 指任意两个不同的设置 $i,j$ 都满足 $\operatorname{Tr}(\sigma_i^\pm A_j)=0$。$r(d)$ 是这样一组设置的最大个数。反过来，这样一组设置总能由测量后重新制备 $\sigma_i^\pm$ 的仪器实现，初态取 $(\sigma_1^++\sigma_1^-)/2$ 时各设置的首测都无偏。
+
+记 $T_i=\sigma_i^++\sigma_i^-$，$D_i=(\sigma_i^+-\sigma_i^-)/2$，$S$ 为全体 $T_i$ 的实线性张成，$m=\dim S$，$n$ 为设置个数。下面的正交都按内积 $\operatorname{Tr}(XY)$ 理解。
+
+### I.12.1 计数、三维与奇数维的上界 {#sec-appendix-i-12-1}
+
+**基本关系。** $\sigma_i^\pm$ 支撑在 $A_i$ 的 $\pm1$ 特征空间上，所以 $A_i$ 与 $T_i$ 对易，在 $T_i$ 的支撑上 $A_i^2=I$，$D_i=\frac12T_iA_i$，而 $T_i$ 的非零特征值分成和各为 $1$ 的两组。由 $\operatorname{Tr}(D_iA_j)=\delta_{ij}$ 与 $\operatorname{Tr}(T_iA_j)=0$ 得：
+
+1. 各 $A_i$ 线性无关，都落在 $S^\perp$ 中，故 $n\le d^2-m$；取等号时它们是 $S^\perp$ 的基。
+2. 若在 $T_i$ 的支撑上 $A_j=\pm A_i$，则 $i=j$。$T_i=T_j=T$ 而 $i\ne j$ 时，$\operatorname{Tr}(TA_iA_j)=0$。
+3. 设 $d\ge3$，$m=2$。各 $T_i$ 的迹都是 $2$，所以落在一条直线 $T(s)=T_0+sK$ 上，$\operatorname{Tr}K=0$，$K\ne0$，且 $\operatorname{Tr}(A_iK)=0$。若 $T_i=T(s_i)$ 可逆且以 $1$ 为特征值，则这个特征值是单重的，独自成为一组；以 $u$ 记其单位特征向量，$A_i=\pm(2uu^\dagger-I)$，于是 $\langle u,Ku\rangle=0$，即经过 $1$ 的那支特征值在 $s_i$ 处导数为零。
+4. 若半正定的 $T(s),T(s')$ 之间有一个奇异的 $T(s'')$，则 $T(s'')$ 的核向量 $e$ 同时被 $T(s)$ 与 $T(s')$ 消去，从而对一切 $s$ 都有 $T(s)e=0$。把 $T$ 换成 $I-T$ 同样成立。
+
+**奇数维的一般上界。** 设 $d\ge3$ 为奇数，则 $r(d)\le d^2-2$。$m\ge2$ 时这就是第 1 条。$m=1$ 时各 $T_i$ 等于同一个 $T$。$T$ 不能是 $\frac2dI$，因为一组特征值之和 $1$ 要求 $d/2$ 为整数。所以 $T$ 至少有两个不同特征值，与它对易的厄米矩阵构成至多 $(d-1)^2+1$ 维的空间，再与 $T$ 正交，得 $n\le(d-1)^2\le d^2-2$。
+
+**三维：$r(3)=6$。** 对每个 $d$，取 $k<l$ 与 $\zeta\in\{1,i\}$，令 $A=\zeta E_{kl}+\bar\zeta E_{lk}$、$\sigma^\pm=(E_{kk}+E_{ll}\pm A)/2$，就得到 $d^2-d$ 个两两不相关的设置，三维时为六个。以下证明六是上界。$m\ge3$ 时第 1 条给出 $n\le6$，设 $m\le2$。三个特征值分成和为 $1$ 的两组，必有一个等于 $1$，所以 $T_i$ 的谱是 $(1,1,0)$ 或 $(1,x,1-x)$，$0<x<1$。取前一种 $T$ 的设置至多三个，因为 $A_i$ 限制在支撑平面上是两两正交的无迹矩阵；取后一种 $T$ 时，单重的特征值 $1$ 独自成组，$A$ 除符号外唯一，由第 2 条只有一个设置。于是 $m=1$ 时 $n\le3$。$m=2$ 时至少有两个不同的点 $s_i$，三次多项式 $\det(T(s)-I)$ 在每个这样的点上都至少有二重零点：谱为 $(1,1,0)$ 时 $T-I$ 的核是二维的，另一种情形用第 3 条。所以它恒为零。各 $T_i\le I$，由第 4 条有单位向量 $u$ 使 $T(s)=uu^\dagger+\tau(s)$，$\tau(s)$ 作用在 $u^\perp$ 上，迹为 $1$。谱为 $(1,x,1-x)$ 的设置有 $A=\pm(2uu^\dagger-I)$。谱为 $(1,1,0)$ 的设置有 $\tau=vv^\dagger$；取单位向量 $w\perp u,v$，则 $A=x(uu^\dagger-vv^\dagger)+(y\,uv^\dagger+\bar y\,vu^\dagger)+z\,ww^\dagger$。另取一点 $T_j=uu^\dagger+\tau_j$，$t=\langle v,\tau_jv\rangle<1$，由 $\operatorname{Tr}(T_jA)=0$ 得 $(x+z)(1-t)=0$，故 $z=-x$，$A=x(2uu^\dagger-I)+(y\,uv^\dagger+\bar y\,vu^\dagger)$。所以全部 $A_i$ 落在由 $2uu^\dagger-I$ 与各 $uv^\dagger+vu^\dagger$（$v\perp u$）张成的五维空间中，$n\le5$。
+
+### I.12.2 每个奇数 $d\ge5$ 有 $d^2-d+1$ 个设置 {#sec-appendix-i-12-2}
+
+设 $d=2q+1$，$q\ge2$。把标准基记为 $e_0$ 与两组各 $q$ 个向量，下标集为 $X,Y$。记 $L_{kl}(\zeta)=\zeta E_{kl}+\bar\zeta E_{lk}$。下面每种情形中 $T$ 是对角的，$A^2$ 是 $T$ 的支撑上的投影，$A$ 与 $T$ 对易，$\sigma^\pm=T(I\pm A)/2$。
+
+- **第一类，$2q^2$ 个。** $x\in X$，$y\in Y$，$\zeta\in\{1,i\}$：$A=L_{xy}(\zeta)$，$T=E_{xx}+E_{yy}$。
+- **第二类，$6q$ 个。** 称 $Y$ 中的一对下标 $\{y,y'\}$ 连同一个相位 $\eta\in\{1,i\}$ 为 $Y$ 的一个槽，$X$ 的槽同理，两边各有 $q(q-1)\ge q$ 个。给每个 $x\in X$ 分配 $Y$ 的一个槽，不同的 $x$ 用不同的槽，$\zeta$ 取三个三次单位根：$A=L_{0x}(\zeta)+L_{yy'}(\eta)$，$T=\frac23(E_{00}+E_{xx})+\frac13(E_{yy}+E_{y'y'})$。再交换 $X$ 与 $Y$ 的角色。
+- **第三类，$2q(q-2)$ 个。** 两边各剩 $q(q-2)$ 个槽，将它们一一配对。对配成一对的 $(\{x,x'\},\xi)$、$(\{y,y'\},\eta)$ 与 $\varepsilon=\pm1$：$A=L_{xx'}(\xi)+\varepsilon L_{yy'}(\eta)$，$T=\frac12(E_{xx}+E_{x'x'}+E_{yy}+E_{y'y'})$。
+- **第四类，一个。** $A=\sum_{x\in X}E_{xx}-\sum_{y\in Y}E_{yy}$，$T=\frac1q\bigl(\sum_{x\in X}E_{xx}+\sum_{y\in Y}E_{yy}\bigr)$。
+
+总数为 $4q^2+2q+1=d^2-d+1$。每种情形都有 $\operatorname{Tr}T=2$、$\operatorname{Tr}(TA)=0$，所以 $\sigma^\pm$ 是态且 $\operatorname{Tr}(\sigma^\pm A)=\pm1$。还须对不同的设置验证 $\operatorname{Tr}(T_iA_j)=0$ 与 $\operatorname{Tr}(T_iA_iA_j)=0$。前三类的 $A$ 对角元为零，与每个对角的 $T$ 正交；第四类的 $A$ 与前三类的 $T$ 正交，因为这些 $T$ 在 $X$ 与 $Y$ 上的迹相等。第四类与前三类之间，第二个式子是对角矩阵与非对角矩阵之积的迹，为零。前三类之间，$\operatorname{Tr}(T_iA_iA_j)$ 只由两者共有的位置贡献，每处贡献 $2t\operatorname{Re}(\zeta_i\bar\zeta_j)$，$t$ 是 $T_i$ 在该处的权重。位置 $(x,y)$ 只在第一类出现，相位 $1$ 与 $i$ 给出零。同一对下标的两个不同的槽相位也是 $1$ 与 $i$。第二类中 $x$ 相同而 $\zeta$ 不同的两个设置给出 $2\bigl(\frac23\cdot(-\frac12)+\frac13\bigr)=0$，第三类中只有 $\varepsilon$ 不同的两个设置给出 $2(\frac12-\frac12)=0$。证毕。$q=1$ 时 $X$、$Y$ 内没有下标对，第二类无从构造，这与 $r(3)=6$ 一致。
+
+### I.12.3 五维至多二十二个 {#sec-appendix-i-12-3}
+
+上一小节给出 $r(5)\ge21$。设 $d=5$ 而有 $n=23$ 个设置，由第 1 条 $m\le2$。以下推出矛盾。
+
+**同一个 $T$ 上的设置。** 把 $T$ 的五个特征值（含零）按重数编号。$\kappa$ 是和为 $1$ 的下标对的个数，$e$ 是任取一个这样的下标对时，它与另外三个下标之间特征值相等的对数，$N$ 是取这个 $T$ 的设置个数的上界。
+
+| 类型 | 谱 | $\kappa$ | $e$ | $N$ |
+| :--- | :--- | :--- | :--- | :--- |
+| A | $(\frac12,\frac12,\frac12,\frac12,0)$ | $6$ | $4$ | $15$ |
+| B | $(a,a,b,b,0)$，$a+b=1$，$a\ne b$，$a,b>0$ | $4$ | $2$ | $6$ |
+| C | $(1,1,0,0,0)$ | $6$ | $3$ | $3$ |
+| D | $(a,b,b,g,h)$，$a+b=1$，$0<a<\frac12<b$，$g+h=a$，$g,h>0$ | $2$ | $1$ | $4$ |
+| E | $(\frac12,\frac12,\frac12,g,h)$，$g+h=\frac12$，$g,h>0$ | $3$ | $2$ | $3$ |
+| F | 其余 | 不定 | 不定 | $1$ |
+
+理由如下。特征值 $1$ 出现两次即 C 类，$A$ 在支撑平面上是两两正交的无迹矩阵，至多三个。$1$ 恰出现一次时它独自成组，$A$ 在支撑上除符号外唯一，由第 2 条只有一个。没有特征值 $1$ 时，每组至少有两个非零特征值。秩为四时两组各两个：四个都是 $\frac12$ 即 A 类，$A$ 限制在 $\mathbb C^4$ 上是两两正交的无迹矩阵，至多 $15$ 个；谱为 B 类时每组含一个 $a$ 与一个 $b$，$A$ 在两个二维特征空间上各自无迹，至多 $3+3$ 个；其余情形分组唯一，$A$ 除符号外唯一。秩为五时，一组是和为 $1$ 的一对 $\{a,b\}$，另外三个特征值都为正，和为 $1$。和为 $1$ 的另一个下标对不能与这一对不相交，否则第五个特征值为零，所以它重复 $a$ 或 $b$；两者也不能都重复，理由相同。若没有重复，$A$ 除符号外唯一。若 $a=b=\frac12$ 且有重复，即 E 类，除整体符号外，$A$ 在三维特征空间上是 $I-2Q$，在其余空间上是 $-I$，$Q$ 是秩一投影，两个设置的 $\frac12\operatorname{Tr}(TAA')=\pm\operatorname{Tr}(QQ')$，为零当且仅当 $Q\perp Q'$，至多三个。若 $a\ne b$ 而 $b$ 的重数为 $1+k$，$k\ge1$，则除整体符号外，$A$ 在 $a$ 的特征向量上是 $1$，在 $b$ 的特征空间上是 $2P-I$，在其余空间上是 $-I$，$P$ 是秩一投影，$\frac12\operatorname{Tr}(TAA')=\pm\bigl(1-2b(1-\operatorname{Tr}PP')\bigr)$。它为零要求 $b\ge\frac12$，而另外三个正数含 $k$ 个 $b$，和为 $1$，所以 $k=1$ 且 $b>\frac12$，即 D 类；此时各 $P$ 的布洛赫向量两两内积都是 $-\frac ab<0$，$\mathbb R^3$ 中这样的向量至多四个。
+
+此外，D 类点上若有四个设置，四个布洛赫向量 $\mathbf m_i$ 的内积全相等且为负，所以 $\sum_i\mathbf m_i=0$，且它们张成 $\mathbb R^3$。设 $m=2$，记 $K$ 在 $a$ 的特征向量、$b$ 的特征空间与其余空间上的对角块为 $K_a,K_b,K_c$，$\operatorname{Tr}(A_iK)=0$ 即 $K_a+\operatorname{Tr}\bigl((\mathbf m_i\cdot\boldsymbol\sigma)K_b\bigr)-\operatorname{Tr}K_c=0$。对 $i$ 求和得 $K_a=\operatorname{Tr}K_c$，所以各 $\operatorname{Tr}\bigl((\mathbf m_i\cdot\boldsymbol\sigma)K_b\bigr)=0$，$K_b$ 是数量矩阵：取值 $b$ 的两支特征值在该点的一阶导数相等。
+
+**奇异点。** $m=1$ 时表给出 $n\le15$，以下设 $m=2$，$n=23$，各 $A_i$ 是 $S^\perp$ 的基。沿直线把 $T(s)$ 的五支特征值取为实解析函数 $\lambda_1,\dots,\lambda_5$。若点 $T_i$ 中有三个奇异，或某两个 $T_i$ 之间严格有奇异点，由第 4 条全部 $T(s)$ 有公共核向量，各 $D_i$ 成为 $\mathbb C^4$ 上的无迹矩阵，$n\le15$。所以奇异的点 $T_i$ 至多两个，没有一支特征值恒为零。若某个 A 类点上有 $15$ 个设置，它们的 $D_i$ 张成支撑 $\mathbb C^4$ 上的全部无迹厄米矩阵，其余每个 $A_j$ 压缩到 $\mathbb C^4$ 上便是数量矩阵，又与 $T$ 正交，故压缩为零；这样的 $A_j$ 秩至多为二，又以 $\pm1$ 为特征值，所以 $T_j$ 属 C 类。于是只剩一个别的奇异点，$n\le15+3$。因此可设每个 A 类点至多 $14$ 个设置。
+
+**没有可逆的 $T_i$ 以 $1$ 为特征值。** 假若有，由第 3 条，凸函数 $\lambda_{\max}(T(s))$ 在该点取值 $1$ 且导数为零，所以处处不小于 $1$；各 $T_i\le I$，故每个 $T_i$ 都以 $1$ 为特征值。奇异的点至多两个，各至多三个设置。可逆的点各一个设置；若有两个，它们之间 $\lambda_{\max}\le1$，因而等于 $1$，由第 4 条有公共的特征向量 $u$，两个设置都是 $\pm(2uu^\dagger-I)$，与第 2 条矛盾。所以 $n\le7$，矛盾。由此每个 $T_i$ 都有 $\kappa\ge1$。
+
+**有两支特征值之和恒为 $1$。** 令 $G(s)=\prod_{i<j}(\lambda_i+\lambda_j-1)$，它是次数至多为 $10$ 的多项式。若 $G\not\equiv0$，它在 $s_i$ 处的零点阶数不小于该点的 $\kappa$，所以各点 $\kappa$ 之和至多为 $10$。表中除 A 类外 $N\le2\kappa$，A 类的 $14$ 等于 $2\kappa+2$，且至多出现一次，所以 $n\le22$，矛盾。故 $G\equiv0$，可设 $\lambda_1+\lambda_2\equiv1$，从而 $\lambda_3+\lambda_4+\lambda_5\equiv1$。不相交的两对不能同时如此，否则第五支恒为零。所以和为 $1$ 的一对根作为集合是唯一的，在特征多项式的伽罗瓦群下不变，$f(\lambda)=(\lambda-\lambda_1)(\lambda-\lambda_2)$ 与 $g(\lambda)=(\lambda-\lambda_3)(\lambda-\lambda_4)(\lambda-\lambda_5)$ 的系数都是 $s$ 的实多项式。令 $R(s)=\prod_{i\le2<j}(\lambda_i-\lambda_j)$，次数至多为 $6$。
+
+**情形一：$R\not\equiv0$。** 设 $R$ 的实零点按重数共 $\rho\le6$ 个，在 $s_i$ 处的阶数为 $\rho_i$。在 $s_i$ 处 $\{1,2\}$ 是一个和为 $1$ 的下标对，所以 $\rho_i\ge e$；D 类点有四个设置时，两支取值 $b$ 的特征值一支在这一对之内、一支在外，且一阶导数相等，故 $\rho_i\ge2$。先看可逆、属 F 类且只有一个和为 $1$ 的下标对的点。那里 $\rho_i=0$，只有一个设置，$A_i=\pm(2P(s_i)-I)$，$P(s)$ 是前两支特征值的谱投影。取多项式 $\alpha,\beta$ 使 $\alpha f+\beta g=R$，则 $P(s)=\beta(T(s))g(T(s))/R(s)$ 是有理的，在实轴上有界，所以约分后分母 $\delta$ 只含 $R$ 的非实零点，次数至多 $6-\rho$，分子次数不超过分母。于是各 $\delta(s)(2P(s)-I)$ 落在至多 $7-\rho$ 维的空间中，由线性无关，这种设置至多 $7-\rho$ 个。以 $n_i$ 记点 $s_i$ 上的设置数，对其余的点求和，$n\le7+\sum_i(n_i-\rho_i)$，且 $\sum_i\rho_i\le6$。逐类比较：A 类 $n_i-\rho_i\le10$，$\rho_i\ge4$；奇异的 F 类 $n_i-\rho_i\le1$；其余各类 $n_i-\rho_i\le2\rho_i$（B 类为 $4$ 与 $2$，C 类为 $0$ 与 $3$，E 类为 $1$ 与 $2$，D 类为 $2$ 与 $1$ 或 $2$ 与 $2$；可逆的 F 类若有至少两个和为 $1$ 的下标对，则 $\rho_i\ge1$，差不超过 $0$）。A 类至多一次，奇异点至多两个。有 A 类点时 $\sum_i(n_i-\rho_i)\le10+2\cdot2+1=15$，没有时至多 $2\cdot6+2=14$。所以 $n\le22$，矛盾。
+
+**情形二：$R\equiv0$。** 可设 $\lambda_1\equiv\lambda_3=:\ell$，则 $\lambda_2\equiv1-\ell$，$\lambda_4+\lambda_5\equiv1-\ell$。$\lambda_4,\lambda_5$ 都不恒等于 $\lambda_2$，否则另一支恒为零。若 $\ell$ 不是 $s$ 的有理函数，与它共轭的 $\lambda_2\ne\ell$ 也是 $g$ 的根，同样不可能。所以 $\ell$ 是次数至多为 $1$ 的实多项式，$M(s)=T(s)-\ell(s)I$ 是奇异的厄米矩阵束。用厄米矩阵束的克罗内克标准形（F. De Terán, A. Dmytryshyn & F. M. Dopico, *SIAM J. Matrix Anal. Appl.* **45**(1), 260–283, 2024, DOI [10.1137/22M1523297](https://doi.org/10.1137/22M1523297)，定理 2.1，文献结果）：$M$ 在常可逆矩阵的合同变换下成为直和，其中有 $c$ 个阶数为 $2\epsilon+1$ 的奇异块，$\epsilon$ 是最小指标，$c$ 是 $M(s)$ 对一般 $s$ 的零度，其余为正则部分，阶数是 $5-c-2\sum\epsilon$。奇异块在每个 $s$ 处秩都是 $2\epsilon$，所以 $M(s)$ 在各有限点的秩亏损之和不超过正则部分的阶数。最小指标为零的块给出常值的核向量，指标为 $1$ 的块给出形如 $w_0+sw_1$ 的核向量。若常值子空间 $V$ 对一切 $s$ 约化 $T(s)$，则 $V$ 与 $V^\perp$ 之间的耦合块全体与每个 $T(s)$ 正交，含于 $S^\perp$，因此各 $A_i$ 的耦合块必须张成全部耦合空间，其实维数为 $2\dim V\dim V^\perp$；而 $A_i$ 与 $T_i$ 对易，只耦合 $T_i$ 的相等特征值。
+
+- **$\ell\not\equiv\frac12$，且 $\ell\not\equiv\lambda_4,\lambda_5$。** 此时 $c=2$，$\sum\epsilon\le1$。若两个指标都为零，$V=\ker M$ 是常值的二维空间，耦合空间 $12$ 维，耦合只出现在秩亏损的点，总亏损至多为 $3$。在这种点上 $\ell$ 的重数至少为三，所以该点是 A 类（亏损 $2$，耦合至多 $2\cdot2\cdot2=8$ 维），或属 C、E、F 类（亏损至少 $1$，至多三个设置），总共至多 $8+3=11$ 维。若指标为 $0$ 与 $1$，正则部分为一阶；取 $V=\mathbb Ce$，$e$ 是常值核向量，$w_0,w_1\in V^\perp$，耦合空间 $8$ 维。$A_ie$ 落在 $\ker M(s_i)$ 中，而除去至多一个点外 $\ker M(s)$ 由 $e$ 与 $w_0+sw_1$ 张成，例外的点至多添一个向量，所以 $A_ie$ 在 $V^\perp$ 中的分量落在至多三个复维的子空间，达不到四维的 $V^\perp$。
+- **$\ell\not\equiv\frac12$，而 $\ell\equiv\lambda_4$（或 $\lambda_5$）。** 谱为 $(\ell,\ell,\ell,1-\ell,1-2\ell)$。$\ell$ 不是常数，否则谱不变，而 $\lVert T(s)\rVert\to\infty$。所以 $c=3$，$M$ 恰在 $\ell=\frac12$ 与 $\ell=\frac13$ 两点亏损，正则部分阶数 $2-2\sum\epsilon\ge2$，指标全为零，$V=\ker M$ 是常值的三维空间，耦合空间 $12$ 维。$\ell=\frac12$ 处的点是 A 类，耦合至多 $6$ 维；$\ell=\frac13$ 处谱为 $(\frac13,\frac13,\frac13,\frac13,\frac23)$，至多一个设置。总共至多 $7$ 维。
+- **$\ell\equiv\frac12$。** 谱为 $(\frac12,\frac12,\frac12,\lambda_4,\lambda_5)$，$\lambda_4+\lambda_5\equiv\frac12$，$c=3$，$\sum\epsilon\le1$，每个 $T_i$ 都属 A 类或 E 类。若指标为 $0,0,1$，正则部分为零阶，$\ker M(s)$ 总由两个常值向量与 $w_0+sw_1$ 张成；取 $V$ 为这两个常值向量张成的平面，$w_0,w_1\in V^\perp$，耦合空间 $12$ 维，只能达到 $V$ 与 $w_0,w_1$ 之间的至多 $8$ 维。若指标全为零，$V=\ker M$ 是常值的三维空间，$T(s)=\frac12I_V\oplus\tau(s)$，$\operatorname{Tr}\tau=\frac12$，耦合空间仍为 $12$ 维。耦合只出现在 A 类点，每点至多 $6$ 维，所以两个奇异点都是 A 类，$\tau=\frac12w_1w_1^\dagger$ 与 $\frac12w_2w_2^\dagger$，单位向量 $w_1,w_2$ 不共线。对第一点上的设置，$A$ 在 $V^\perp$ 上的块为 $h\,w_1w_1^\dagger+z\,v_1v_1^\dagger$，$v_1\perp w_1$，在 $V$ 上的块记为 $A_V$。与第一点的 $T$ 正交给出 $\operatorname{Tr}A_V+h=0$，与第二点的 $T$ 正交给出 $\operatorname{Tr}A_V+hc+z(1-c)=0$，$c=\lvert\langle w_1,w_2\rangle\rvert^2<1$，故 $z=h$。第二点同理。E 类点上 $A$ 在 $V^\perp$ 上本来就是数量矩阵 $hI$，没有耦合，与 $T$ 正交同样给出 $\operatorname{Tr}A_V=-h$。所以全部 $A_i$ 落在耦合空间与 $\{B\oplus(-\operatorname{Tr}B)I_{V^\perp}\}$ 之和中，维数至多 $12+9=21<23$。
+
+每种情形都有矛盾，所以 $r(5)\le22$。证毕。$22$ 个设置能否实现，以上论证没有判定。
+
+## I.13 $\mathbb{Q}(i)^n$ 射线上的可加指派（`手工推导`） {#sec-appendix-i-13}
+
+记 $K=\mathbb{Q}(i)$，$\langle u,v\rangle=\sum_k\bar u_kv_k$，$N(v)=\langle v,v\rangle$（$v$ 的范数，即模方），对 $z\in K$ 也写 $N(z)=\lvert z\rvert^2$。射线指 $Kv$（$v\in K^n$，$v\ne0$），标架指 $n$ 条两两正交的射线。设实值函数 $f$ 在每个标架上的和都等于 $w$；不假设 $f$ 非负、有界或连续。结论：$n\ge4$ 时存在唯一的复厄米矩阵 $A$，使 $f(Kv)=v^*Av/v^*v$，且 $\operatorname{Tr}A=w$（$A$ 的元素一般是复数；它们都在 $K$ 中，当且仅当 $f$ 只取有理值）；$n=1$ 时只有一条射线，结论也成立，$A=(w)$；$n=2,3$ 时有不取这种形式的 $f$。$n=2$ 时每条射线只属于一个标架，在各标架内只要和为 $w$ 就可任意指派；例如令 $f(1,0)=1$，$f(0,1)=0$，$f$ 在其余射线上都取 $1/2$，写成 $v^*Av/v^*v$ 时由 $(1,0),(0,1),(1,1),(1,i)$ 上的值得 $A=\operatorname{diag}(1,0)$，它在 $(1,2)$ 上却取 $1/5$。以下先给 $n=3$ 的例子，再证 $n\ge4$。
+
+**$n=3$ 的例子。** 每条射线取代表 $v\in\mathbb{Z}[i]^3$，坐标不全被 $3$ 整除。$3$ 在 $\mathbb{Z}[i]$ 中是素数，$\mathbb{Z}[i]/3$ 是九元域。记 $e=(1,1,1)$。若 $v\equiv\lambda e\pmod3$，则 $3\mid N(v)$；按 $N(v)/3\equiv\lvert\lambda\rvert^2$、$-\lvert\lambda\rvert^2$ 或 $0\pmod3$，令 $f(v)=2/3$、$0$ 或 $1/3$；若 $v$ 模 $3$ 不与 $e$ 成比例，令 $f(v)=1/3$。以与 $3$ 互素的高斯整数 $\mu$ 乘 $v$，$\lambda$ 变为 $\mu\lambda$，$N(v)/3$ 与 $\lvert\lambda\rvert^2$ 都乘以 $\lvert\mu\rvert^2$，所以 $f$ 是射线的函数。
+
+它在每个标架 $v_1,v_2,v_3$ 上和为 $1$。三个值都是 $1/3$ 时显然；否则设 $f(v_1)\ne1/3$，把 $v_1$ 乘以适当的高斯整数，可设 $v_1\equiv e\pmod3$，$N(v_1)=3\nu$，$3\nmid\nu$。模 $3$ 看，$v_2,v_3$ 落在 $e$ 的正交补中，这是九元域上含 $e$ 的二维空间，厄米形式在其上的秩为 $1$，核由 $e$ 张成；$v_2$ 与 $v_3$ 正交，所以至少有一个模 $3$ 与 $e$ 成比例。设 $v_j$（$j=2$ 或 $3$）是这样的一个，乘以高斯整数后可设 $v_j=v_1+3y$，$y\in\mathbb{Z}[i]^3$。由 $\langle v_1,v_j\rangle=0$ 得 $\langle v_1,y\rangle=-\nu$，于是 $N(v_j)=3\nu+6\operatorname{Re}\langle v_1,y\rangle+9N(y)\equiv-3\nu\pmod9$，即 $f(v_1)$ 与 $f(v_j)$ 一为 $2/3$、一为 $0$。若 $v_2$ 与 $v_3$ 都与 $e$ 成比例，把同一计算用于 $v_2,v_3$ 这一对，余数 $\nu,-\nu,-\nu$ 中后两个也应互为相反数，不可能；所以余下的一条射线取值 $1/3$，和为 $1$。例如 $(1,1,1),(1,1,-2),(1,-1,0)$ 得 $2/3,0,1/3$。
+
+这个 $f$ 在 $e_j$、$e_j+e_k$、$e_j+ie_k$ 上都取 $1/3$，写成 $v^*Av/v^*v$ 就迫使 $A=I/3$，与 $f(1,1,1)=2/3$ 矛盾。它在每条射线处都不连续：$f(v)$ 只依赖 $v$ 模 $9$，任给非零的 $x\in\mathbb{Z}[i]^3$，$M\to\infty$ 时 $(1,1,1)+9Mx$、$(1,1,-2)+9Mx$、$(1,0,0)+9Mx$ 的射线都趋于 $x$ 的射线，$f$ 却恒为 $2/3$、$0$、$1/3$。正文在 $\mathbb{Q}^3$ 上只看范数的规则不能照搬到这里：以 $1+i$ 乘 $v$ 使范数加倍，按那条规则 $2/3$ 与 $0$ 便互换，所得不是射线的函数；即使一律取坐标互素的代表，和也不必为 $1$：$(1,i,2i),(1,2+i,-1-i),(4+i,-1-2i,1-i)$ 两两正交，范数为 $6,8,24$，按那条规则得 $0,1/3,0$，和不为 $1$，所以这里要与 $\lvert\lambda\rvert^2$ 比较。$f$ 不取 $1$，因此它不涉及 $n=3$ 时再要求某个 $\psi$ 的概率为 $1$ 的情形。
+
+更一般地，设素数 $q\equiv3\pmod4$，$p\in\mathbb{Z}[i]^3$ 不被 $q$ 整除而 $q\mid N(p)$，$g$ 是模 $q$ 剩余类上不恒为零的实值奇函数。取坐标不全被 $q$ 整除的代表 $v$，$v\equiv\lambda p\pmod q$ 时令 $f(v)=\frac{1}{3}+g\bigl(\lvert\lambda\rvert^{-2}N(v)/q\bigr)$，否则令 $f(v)=\frac{1}{3}$。同样的论证（以 $q$ 代替 $3$）说明 $f$ 在每个标架上和为 $1$；它不取上述形式，因为 $f$ 在范数为 $1$ 或 $2$ 的向量上都是 $1/3$，而 $N(p+qy)/q\equiv N(p)/q+2\operatorname{Re}\langle p,y\rangle\pmod q$ 取遍模 $q$ 的一切余数。
+
+**$n\ge4$。第一步：实平面。** 令 $F(v)=N(v)f(Kv)$，$F(0)=0$，则 $F(\lambda v)=\lvert\lambda\rvert^2F(v)$（$\lambda\in K$）。记 $\mathcal{S}$ 为 $\mathbb{Q}_2$ 中非零平方数的集合，即 $4^k(1+8\mathbb{Z}_2)$（$k\in\mathbb{Z}$）诸集之并；极限与“充分接近”凡涉及 $\mathcal{S}$ 者都指 $2$ 进意义，$\mathcal{S}$ 与它在 $\mathbb{Q}_2^\times$ 中的补集都是开集。设 $v_1,v_2\in K^n$ 在 $K$ 上线性无关，$\langle v_1,v_2\rangle\in\mathbb{Q}$，称 $P=\mathbb{Q}v_1+\mathbb{Q}v_2$ 为实平面（其中任意两向量的内积都是有理数），$d(P)=N(v_1)N(v_2)-\langle v_1,v_2\rangle^2>0$；换基只使 $d(P)$ 乘以有理平方数。断言：若 $-d(P)\notin\mathcal{S}$，则 $F|_P$ 是二次型。取 $P$ 的正交基 $u_1,u_2$，范数为 $\alpha,\beta$。由四平方和定理，有有理四元数 $w_1$ 使 $N(w_1)=\alpha$；因 $-d(P)$ 与 $-\alpha\beta$ 只差有理平方因子，$-\alpha\beta\notin\mathcal{S}$，故 $\alpha\beta$ 是三个有理数的平方和，$\beta/\alpha=\alpha\beta/\alpha^2$ 也是，于是有纯虚的有理四元数 $y$ 使 $N(y)=\beta/\alpha$，而 $w_2=w_1y$ 的范数为 $\beta$，且因 $\bar w_1w_2=\alpha y$ 的实部为零而与 $w_1$ 正交。于是 $w_1,w_2\in\mathbb{Q}^4\subseteq\mathbb{Q}^n\subset K^n$。$u,v\in K^n$ 满足 $N(u)=N(v)$、$u\ne v$ 时，令 $r=u-v$，则由柯西—施瓦茨不等式 $\langle r,u\rangle\ne0$，且 $x\mapsto x-r\langle r,x\rangle/\langle r,u\rangle$ 是把 $u$ 变为 $v$ 的幺正变换，固定与 $r$ 正交的向量；先用它把 $u_1$ 变为 $w_1$，再把 $u_2$ 的像变为 $w_2$（这两个向量都与 $w_1$ 正交，所以 $w_1$ 不动；相等的一步略去），得幺正变换 $g$，使 $gu_1=w_1$、$gu_2=w_2$。$\mathbb{Q}^n$ 的标架也是 $K^n$ 的标架，所以由 I.9，$F\circ g^{-1}$ 在 $\mathbb{Q}^n$ 上是二次型，$F$ 在 $P\subset g^{-1}\mathbb{Q}^n$ 上也就是二次型。
+
+**第二步：复平面内的可加性。** 设 $\Pi\subset K^n$ 是 $K$ 上的二维子空间，$e_1,e_2$ 是它的正交基，范数为 $a,b$。令 $U=\{z\in K^\times:-abN(z)\notin\mathcal{S}\}$，
+
+$$
+c(z)=F(e_1+ze_2)-F(e_1)-N(z)F(e_2).
+$$
+
+$U$ 乘以非零有理数不变；$-ab$ 与 $-2ab$ 不都属于 $\mathcal{S}$，所以 $1$ 与 $1+i$ 中至少有一个属于 $U$。对 $z\in U$，实平面 $\mathbb{Q}e_1+\mathbb{Q}ze_2$ 满足第一步的条件，故 $c(yz)=yc(z)$（$y\in\mathbb{Q}$）。
+
+设 $z,t\in U$，$s\in K$，$T=s+2^{-4j}t$，$Z=z+T$。断言：$j$ 充分大时 $T,Z\in U$，且 $c(Z)=c(z)+c(T)$。$j\to\infty$ 时 $N(T)/N(2^{-4j}t)$ 与 $N(Z)/N(T)$ 都趋于 $1$，所以 $T,Z\in U$。若 $T\in\mathbb{Q}z$，等式由上一段得出。否则 $\operatorname{Im}(\bar zT)\ne0$；令 $y=2^{5j}$，
+
+$$
+x=\frac{a-by^2N(Z)}{by\,(N(T)-N(z))},\qquad u_1=e_1+xze_2,\quad u_2=e_1-xTe_2,\quad u_3=e_1+yZe_2.
+$$
+
+$N(T)$ 的 $2$ 进赋值为 $-8j$ 加常数，所以 $y^2N(Z)$ 的赋值为 $2j$ 加常数，$x$ 的赋值为 $3j$ 加常数，$x$ 有定义且不为零，$N(x^2\bar zT)$ 的赋值为 $4j$ 加常数。直接展开得
+
+$$
+\operatorname{Im}\bigl(\langle u_1,u_2\rangle\langle u_2,u_3\rangle\langle u_3,u_1\rangle\bigr)=ab\,x^2\operatorname{Im}(\bar zT)\bigl(bxy(N(T)-N(z))-a+by^2N(Z)\bigr)=0,
+$$
+
+而三个内积的虚部是 $\operatorname{Im}(\bar zT)$ 的非零倍数，所以都不为零。因此 $u_1$、$u_2'=u_2/\langle u_1,u_2\rangle$、$u_3'=u_3/\langle u_1,u_3\rangle$ 两两的内积都是有理数；$u_1,u_2'$ 在 $K$ 上线性无关，$u_3'$ 用它们表示的系数由有理线性方程组定出，所以三者同在实平面 $P=\mathbb{Q}u_1+\mathbb{Q}u_2'$ 中。$d(P)=abx^2N(Z)/N(a-bx^2\bar zT)$，其中 $N(1-\frac{b}{a}x^2\bar zT)\to1$，$N(Z)$ 与 $N(t)$ 最终只差 $\mathcal{S}$ 中的因子，故 $-d(P)\notin\mathcal{S}$，$F|_P$ 是二次型。$z$ 与 $T$ 在 $\mathbb{Q}$ 上线性无关，取 $\mathbb{Q}$ 线性函数 $\ell:K\to\mathbb{R}$ 使 $\ell(z)=c(z)$、$\ell(T)=c(T)$；它形如 $\ell(\zeta)=\operatorname{Re}(\gamma\zeta)$（$\gamma\in\mathbb{C}$），所以
+
+$$
+H(\xi e_1+\eta e_2)=\lvert\xi\rvert^2F(e_1)+\lvert\eta\rvert^2F(e_2)+\operatorname{Re}(\gamma\bar\xi\eta)
+$$
+
+是 $\Pi$ 上的厄米形式，且 $H(e_1+\zeta e_2)=F(e_1+\zeta e_2)$ 对 $\zeta\in\mathbb{Q}z\cup\mathbb{Q}T$ 成立。$P$ 中与 $u_1$ 垂直的直线是 $e_1-\frac{a}{bxN(z)}ze_2$ 的倍数，它与 $u_1$、$u_2'$ 是 $P$ 中三条不同的直线（$\langle u_1,u_2\rangle\ne0$），二次型 $(F-H)|_P$ 在其上都为零，所以恒为零。于是 $c(yZ)=\ell(yZ)$，除以 $y$ 即得断言。
+
+由此，$z,z',z+z'\in U$ 时 $c(z+z')=c(z)+c(z')$：取 $T=2^{-4j}t$，$j$ 充分大，用两种方式得 $c(z+z')+c(T)=c(z+z'+T)=c(z)+c(z'+T)=c(z)+c(z')+c(T)$。取 $t\in U$，则 $t'=(1+8i)t\in U$（$N(1+8i)=65\in\mathcal{S}$），$t,t'$ 在 $\mathbb{Q}$ 上线性无关；任意 $z\in U$ 写成 $\alpha t+\beta t'$（$\alpha,\beta\in\mathbb{Q}$），便有 $c(z)=\alpha c(t)+\beta c(t')$。所以 $\Pi$ 上有厄米形式 $H$，在 $e_1$、$e_2$ 与一切 $e_1+ze_2$（$z\in U$）上等于 $F$。
+
+**第三步：换基。** 上述 $H$ 由射线 $Ke_1$ 决定，记为 $H_{e_1}$：把它与另一个这样的形式相减，差在 $e_1+2^kte_2$（$t\in U$，$k\in\mathbb{Z}$）上为零，展开成 $2^k$ 的多项式便知为零；交换 $e_1$ 与 $e_2$ 不改变条件，故 $H_{e_1}=H_{e_2}$。对不正交的两向量 $e,u\in\Pi$ 令
+
+$$
+\kappa(e,u)=1-\frac{N(e)N(u)}{\lvert\langle e,u\rangle\rvert^2}\le0,
+$$
+
+它只依赖两条射线，关于两者对称，仅当两射线相同时为零；$\kappa(e_1,e_1+ze_2)=-bN(z)/a$，所以 $\kappa(e,u)\notin\mathcal{S}$ 时 $F(u)=H_e(u)$。此时还有 $H_e=H_u$：取 $e_1=e$，不妨设两条射线不同，对 $t\in U$ 令 $x_k=e_1+2^kte_2$，则 $F(x_k)=H_e(x_k)$；$k\to\infty$ 时 $\kappa(u,x_k)\to\kappa(u,e)$，后者不属于 $\mathcal{S}$ 且不为零，故 $k$ 充分大时也有 $F(x_k)=H_u(x_k)$；如前，$H_e-H_u$ 作为 $2^k$ 的多项式为零，而 $U$ 含有 $\mathbb{Q}$ 上线性无关的两个 $t$，所以 $H_e=H_u$。
+
+要证 $H_e=H_u$ 对 $\Pi$ 中任意两条射线成立。设 $e=e_1$，$u=e_1+ze_2$（$z\ne0$），$\kappa=\kappa(e,u)=-bN(z)/a\in\mathcal{S}$。令
+
+$$
+s=\frac{4\kappa-(1-\kappa)(1+i)}{4\kappa},\qquad x=e_1+zse_2 .
+$$
+
+$\kappa<0$，故 $1-\kappa\bar s=(1-\kappa)(5-i)/4\ne0$，$\langle u,x\rangle=a(1-\kappa s)\ne0$。直接计算得
+
+$$
+\kappa(u,x)=\frac{1}{13\kappa}\notin\mathcal{S},\qquad \kappa(e,x)=\frac{13\kappa^2-6\kappa+1}{8\kappa},
+$$
+
+所以 $H_u=H_x$，可以用 $x$ 代替 $u$。$\kappa\in\mathcal{S}$ 的赋值为偶数。赋值不为零时，$\kappa(e,x)$ 与 $2$ 或 $26$ 相差 $\mathcal{S}$ 中的因子（依赋值为正或负），不属于 $\mathcal{S}$，故 $H_x=H_e$。赋值为零时，$\kappa=1-\delta$，$\delta$ 的赋值 $m\ge3$，且
+
+$$
+1-\kappa(e,x)=\frac{12\delta-13\delta^2}{8\kappa}
+$$
+
+的赋值为 $m-1$。若 $m=3$，$\kappa(e,x)\equiv5\pmod8$，不属于 $\mathcal{S}$；若 $m>3$，以 $x$ 代替 $u$ 重复，$m-3$ 次后化为 $m=3$。所以 $H_e=H_u$；$u$ 与 $e$ 正交的情形上文已证。于是 $F(u)=H_u(u)=H_e(u)$ 对一切 $u\in\Pi$ 成立，$F|_\Pi$ 是厄米形式。
+
+**第四步：合成。** $K^n$ 中任意两个向量 $u,v$ 都在某个二维子空间 $\Pi$ 中，$F$ 在其上是厄米形式，因此 $F(u+v)+F(u-v)=2F(u)+2F(v)$ 处处成立，$B(u,v)=\frac{1}{4}\bigl(F(u+v)-F(u-v)\bigr)$ 是对称的 $\mathbb{Q}$ 双线性函数，$B(v,v)=F(v)$。$F(iv)=F(v)$ 给出 $B(iu,iv)=B(u,v)$，所以 $h(u,v)=B(u,v)-iB(u,iv)$ 是厄米形式，且 $h(v,v)=F(v)$。取 $A$ 为 $h$ 在标准基下的矩阵，$F(v)=v^*Av$；坐标标架给出 $\operatorname{Tr}A=w$，$A$ 由 $F$ 在 $e_j$、$e_j+e_k$、$e_j+ie_k$ 上的值唯一确定。这些值都是有理数时，$A$ 的元素在 $K$ 中；$A$ 的元素在 $K$ 中时，$v^*Av\in K\cap\mathbb{R}=\mathbb{Q}$，$f$ 只取有理值。反过来，每个复厄米矩阵 $A$ 都给出这样的 $f$，各标架上的和为 $\operatorname{Tr}A$。证毕。
+
+若 $f$ 还取值于 $[0,1]$ 且 $w=1$，由 $K^n$ 的射线在复射线中稠密，$A$ 半正定、迹为 $1$；若又有 $f(K\psi)=1$，则 $A$ 是到 $\psi$ 的正交投影，$f(Kv)=\lvert\langle\psi,v\rangle\rvert^2/(N(v)N(\psi))$。证明中只有第一步用到 $n\ge4$：$n=3$ 时 $\mathbb{Q}^3$ 上的相应结论不成立。
+
+所用的事实：正有理数 $m$ 是三个有理数的平方和，当且仅当 $-m$ 在 $\mathbb{Q}_2$ 中不是平方数，见 J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973，第四章附录引理 A；四平方和定理是同一附录的推论 1（`文献结果，未在本书形式化`）。
+
+## I.14 §39.2 中现场势代价的常数（`手工推导`） {#sec-appendix-i-14}
+
+[§39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md) 说，固定 $B$–$C$ 磁边幅度、只在 $[-t,t]$ 内作对称时间平均时，最优现场势峰值渐近于 $C/t^2$。本节给出 $C$ 的公式并证明误差为 $O(1)$。
+
+沿用该节的记号，时间以跳跃幅度的倒数为单位。$H$ 是九点壳上的磁跳跃矩阵，$P_1,\dots,P_6$ 是它的能级投影，$X_{BC}$ 是 $H$ 中 $B$–$C$ 磁边的部分。等距 $E:\mathbb C^4\to\mathbb C^9$ 把前三个基向量送到源点 $A,B,C$ 的单位基矢（可带相位），把第四个送到支撑与源点不交的单位暗向量 $d$。一个标架指 $\mathbb C^4$ 中四个两两正交的秩一投影 $\Pi_1,\dots,\Pi_4$，这里取定不动。对 $[-t,t]$ 上的对称概率测度 $\mu$，记 $\mathcal A_\mu(X)=\int e^{iuH}Xe^{-iuH}\,d\mu(u)$，$m_2=\int u^2\,d\mu(u)$。所求代价 $V(t)$ 是 $\max_j\lvert v_j\rvert$ 的下确界，对 $\mu$、现场势 $v\in\mathbb R^9$ 与六个实的能级平移 $\lambda_a$ 取，要求 $E^*\bigl(\mathcal A_\mu(\operatorname{diag}v+X_{BC})+\sum_a\lambda_aP_a\bigr)E=\sum_k\kappa_k\Pi_k$，且四个 $\kappa_k$ 互异，从而正谱读出可以任意指定。
+
+记 $\mathcal L=\operatorname{span}_{\mathbb R}\{E^*P_aE,\Pi_k\}$，$\mathcal D$ 为四阶实对角阵的空间，$T_1w=\frac12E^*[H,[H,\operatorname{diag}w]]E$，$W_0$ 为满足 $w_A=w_B=w_C=\sum_j\lvert d_j\rvert^2w_j$ 的 $w\in\mathbb R^9$ 的空间（前三个下标指源点）。
+
+**结论。** 设 (a) $E^*X_{BC}E\notin\mathcal L+\mathcal D$；(b) $\mathcal L+\mathcal D+T_1(W_0)$ 是全部四阶厄米矩阵；(c) $\mathcal L\cap\mathcal D=\mathbb RI$，且 $\mathcal L$ 是九维的。令
+
+$$
+C=\min\bigl\{\max_j\lvert w_j\rvert:\ w\in W_0,\ E^*X_{BC}E-T_1w\in\mathcal L+\mathcal D\bigr\}.
+$$
+
+则 $C>0$。对可行的 $w$，把 $E^*X_{BC}E-T_1w$ 写成 $\mathcal L$ 与 $\mathcal D$ 中各一个元素之和，前者在四个 $\Pi_k$ 上的系数除公共平移外由 $w$ 唯一确定，称为极限谱值。若某个最优的 $w$ 给出互异的极限谱值，则 $t\to0$ 时 $V(t)=C/t^2+O(1)$，在 $\pm t$ 等权即达到这一精度。
+
+**下界。** 由 $\lvert\cos s-1+s^2/2\rvert\le s^4/24$ 与 $\int u^4\,d\mu\le t^2m_2$，
+
+$$
+\mathcal A_\mu(X)=X-\tfrac{m_2}{2}[H,[H,X]]+O(t^2m_2)\lVert X\rVert.
+$$
+
+由 (b)，线性规划的可行集 $\mathcal F$ 是非空的仿射子空间，故最小值可达；由 (a)，$0\notin\mathcal F$，故 $C>0$。$E^*\operatorname{diag}(w)E$ 总是实对角阵，对角元为 $w_A,w_B,w_C,\sum_j\lvert d_j\rvert^2w_j$，由 (c)，它属于 $\mathcal L$ 当且仅当 $w\in W_0$。若 $m_2=0$，匹配要求 $E^*X_{BC}E\in\mathcal L+\mathcal D$，与 (a) 矛盾。设 $m_2>0$，$v$ 可行，$w=m_2v$。匹配条件乘以 $m_2$，模 $\mathcal L$ 得
+
+$$
+E^*\operatorname{diag}(w)E+m_2\bigl(E^*X_{BC}E-T_1w\bigr)=O(t^2m_2)(1+\lVert w\rVert).
+$$
+
+所以首项模 $\mathcal L$ 为 $O(m_2)(1+\lVert w\rVert)$，$w=w_0+O(m_2)(1+\lVert w\rVert)$，其中 $w_0\in W_0$。再模 $\mathcal L+\mathcal D$ 并除以 $m_2$，得 $E^*X_{BC}E-T_1w_0=O(t^2)(1+\lVert w\rVert)$。由 (b)，$T_1$ 把 $W_0$ 映满商空间，所以 $w$ 到 $\mathcal F$ 的距离为 $O(t^2)(1+\lVert w\rVert)$，从而 $\max_j\lvert w_j\rvert\ge C-O(t^2)$，常数与 $\mu$ 无关。于是 $\max_j\lvert v_j\rvert\ge(C-O(t^2))/m_2\ge C/t^2-O(1)$，因为 $m_2\le t^2$，等号只在 $\pm t$ 等权时成立。
+
+**上界。** 取 $\pm t$ 等权，$m_2=t^2$。设 $w^*$ 为所说的最优解，令 $w=w^*+w'+t^2r$，$w'\in W_0$，$r\in\mathbb R^9$。上式除以 $t^2$ 后，是关于 $(w',r)$ 的线性方程，系数是映射 $(w',r)\mapsto E^*\operatorname{diag}(r)E-T_1w'$ 的 $O(t^2)$ 扰动。由 (b)，这个映射映满厄米矩阵模 $\mathcal L$ 的商空间，所以小 $t$ 时有解，$w'=O(t^2)$，$r$ 有界，峰值为 $C/t^2+O(1)$。$\mathcal L$ 为九维时，$E^*P_aE$ 与 $\Pi_k$ 之间只有 $\sum_aE^*P_aE=\sum_k\Pi_k$ 一个线性关系，所以 $\kappa_k$ 除公共平移外唯一，并随 $t$ 连续地趋于极限谱值，小 $t$ 时仍互异。证毕。
+
+**数值（`NUM`）。** §39.2 的八个标架都满足 (a)–(c)，极限谱值的最小间隔在 $4.4\times10^{-6}$ 与 $2.6\times10^{-5}$ 之间。其中一个标架 $C\approx1.1778$，其余七个的 $C$ 在 $0.9053$ 与 $0.9641$ 之间。$C$ 属于所取的标架，不由零点与能标决定：对第 $242$ 个零点与 $100\,\mathrm{TeV}$ 的中心值，八个标架之一给出 $1.1778$，另一组同样精确匹配该中心值的正定扩张给出 $0.9076$。首项只在很短的时间内够用：$t=0.1$ 时，$\pm t$ 采样的最优峰值乘以 $t^2$ 仍在 $2.7$ 与 $2.9$ 之间；$t=0.005$ 时，它在七个标架中与 $C$ 相差不到 $1\%$，在 $C\approx1.1778$ 的标架中还差约 $10\%$。
