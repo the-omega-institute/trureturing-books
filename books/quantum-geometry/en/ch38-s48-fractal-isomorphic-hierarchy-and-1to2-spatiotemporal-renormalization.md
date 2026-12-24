@@ -379,6 +379,20 @@ The argument includes zero gaps. If there are no bilateral axes, the class sum i
 
 [^cooperative-fill-symmetry]: Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, Exercise 4.4. [Author-hosted edition](https://web.stanford.edu/~boyd/cvxbook/).
 
+A common witness is a sufficient condition for the all-radius formula. At even radii there is a weaker criterion for an optimal single class boundary. Write $\delta=\min_{q\in C}\sum_j|2q_j-m_j|$ and $M=\max_{0\le a\le n}S_a$, using the independent suffix minima $u_a$ even when their differences are infeasible.
+
+::: {.theorem #thm-ch38-cooperative-fill-best-even-boundary lean="D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill.class_boundary_even_criterion" title="When one class boundary is optimal at every even radius"}
+In the reachable wall-free rectangular whole-block model with $D\ge k$, the step at boundary $a$ has worst score $rS_a$ for every even radius $r$. Its aligned coordinates are $0$ before the boundary and $r$ from there on. This fixed boundary attains the full-grid maximum at every even radius exactly when $S_a=\delta$. In particular, the best boundary works at every even radius exactly when $M=\delta$. For every natural radius $r$ with $r(\delta-S_a)>k$, the full-grid score strictly exceeds the value $rS_a$.
+:::
+
+::: {.proof}
+The probe's dot product depends only on the suffix total. The minimum of that linear functional is the same on the feasible signs and their convex hull. The class-count projection transports it, and lifting an integer count vector attaining $u_a$ gives the score $rS_a$. The convex hull of directions bounds the full-grid score above by $r\delta$. The exact tick identity and the uniform timing bound give $P(r)\ge r\delta-k$. Equality of $S_a$ and $\delta$ makes the realized step reach the upper bound. If $S_a<\delta$, the lower bound eventually exceeds $rS_a$ along the even radii.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For example, take margins $(1,1,1,1)$ and $(2,3,4,4)$ with $D=10$. The gaps are $(1,2,3)$ with class sizes $(1,1,2)$ and demand $6$. Their independent suffix minima are $(2,2,1,0)$, whose differences have capacity $5$. The feasible vectors $(0,0,2)$ and $(1,1,1)$ mix to $(1/2,1/2,3/2)$, with cost $1$. An attaining boundary step has score $r$ at even radius, proving the matching continuous lower bound. Thus $M=\delta=1$ without a common witness. The criterion applies to even radii.
+
 The outer maximization can require several two-level classes at once. Consider radius ten with ten bilateral axes, left margins all one, right margins $(3,3,11,11,11,11,12,12,43,43)$ and nearest distance 108. The demand is 98 in the positive-gap sum. Number the axes from zero.
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="One split class can miss the optimum"}
