@@ -18,7 +18,7 @@ $$
 
 Both sides are natural numbers, so $R_\psi(m)$ is decided by finitely many integer operations. The sentence contains no $e$, no $\gamma$, no logarithm, and no precision index.
 
-**Hand derivation (`ARGUED`).** Write $\psi(m)=\log\operatorname{lcm}(1,\dots,m)$. After division by $(2E)!$, the right-hand side of $R_\psi(m)$ is the sum of the first $2E+1$ terms of the power series of $e^E$, which is less than $e^E$. Hence $R_\psi(m)$ implies
+**Hand derivation (`ARGUED`).** Write $\psi(m)=\log\operatorname{lcm}(1,\dots,m)$. This is the value at integers of the Chebyshev function $\psi(x)=\sum_{n\le x}\Lambda(n)$: the exponent of a prime $p$ in $\operatorname{lcm}(1,\dots,m)$ is the largest $k$ with $p^k\le m$, so $\log\operatorname{lcm}(1,\dots,m)=\sum_{p^k\le m}\log p=\sum_{n\le m}\Lambda(n)$; the frozen theorems cited below are stated for this Chebyshev function. After division by $(2E)!$, the right-hand side of $R_\psi(m)$ is the sum of the first $2E+1$ terms of the power series of $e^E$, which is less than $e^E$. Hence $R_\psi(m)$ implies
 
 $$
 \psi(m)<m+\lfloor\sqrt m\rfloor\,b(m)^2 .
@@ -38,7 +38,7 @@ $$
 \sum_{j>2E}\frac{E^j}{j!}\ \le\ \frac1{2E+1}\sum_{j\ge0}j\,\frac{E^j}{j!}=\frac{E}{2E+1}\,e^E<\frac{e^E}2 ,
 $$
 
-so $\sum_{j\le2E}E^j/j!>e^E/2\ge\operatorname{lcm}(1,\dots,m)$, which is $R_\psi(m)$. The remaining range $1\le m<5000$ is a finite integer check. The term $j=E$ of the right-hand sum is $E^E(2E)!/E!$, and induction with $(1+1/E)^E\ge2$ gives $E!\cdot2^{E-1}\le E^E$, so $\operatorname{lcm}(1,\dots,m)\le2^{E(m)-1}$ already implies $R_\psi(m)$. This integer inequality was verified for each $1\le m\le6000$; for $1\le m\le200$ the original form was also evaluated term by term, and it holds in every case.
+so $\sum_{j\le2E}E^j/j!>e^E/2\ge\operatorname{lcm}(1,\dots,m)$, which is $R_\psi(m)$. The remaining range $1\le m<5000$ is a finite integer check. The term $j=E$ of the right-hand sum is $E^E(2E)!/E!$, and induction with $(1+1/E)^E\ge2$ gives $E!\cdot2^{E-1}\le E^E$, so $\operatorname{lcm}(1,\dots,m)\le2^{E(m)-1}$ already implies $R_\psi(m)$. This integer inequality was verified for each $1\le m\le6000$; for $1\le m\le200$ the original form was also evaluated term by term, and it holds in every case ([replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/4e301fac2c5d313836ab1f882d4c9d50b310716a/experiments/ch39-omega-research/replay/canonical-sentence-finite-check.py)).
 
 On the classical stack the critical-line theorem is frozen, so the canonical sentence is a theorem, and the second paragraph above is its proof. The first paragraph shows that nothing is lost: a proof of the sentence in the zero-axiom library, carried back to the classical stack, yields the Riemann hypothesis again. The sentence does not involve the sharp constant $e^\gamma$ of Robin's inequality; the pointwise Robin statement remains the task of the [judge of Appendix C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision).
 

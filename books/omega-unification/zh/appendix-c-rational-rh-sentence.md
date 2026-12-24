@@ -18,7 +18,7 @@ $$
 
 两边都是自然数，判定 $R_\psi(m)$ 只需有限次整数运算。式中没有 $e$、$\gamma$、对数，也没有精度索引。
 
-**手工推导（`ARGUED`）。** 记 $\psi(m)=\log\operatorname{lcm}(1,\dots,m)$。把 $R_\psi(m)$ 两边除以 $(2E)!$，右端是 $e^E$ 的幂级数的前 $2E+1$ 项之和，小于 $e^E$。所以 $R_\psi(m)$ 推出
+**手工推导（`ARGUED`）。** 记 $\psi(m)=\log\operatorname{lcm}(1,\dots,m)$。它是切比雪夫函数 $\psi(x)=\sum_{n\le x}\Lambda(n)$ 在整数点的值：$\operatorname{lcm}(1,\dots,m)$ 中素数 $p$ 的指数是满足 $p^k\le m$ 的最大 $k$，所以 $\log\operatorname{lcm}(1,\dots,m)=\sum_{p^k\le m}\log p=\sum_{n\le m}\Lambda(n)$；下面引用的冻结定理都是对这个切比雪夫函数陈述的。把 $R_\psi(m)$ 两边除以 $(2E)!$，右端是 $e^E$ 的幂级数的前 $2E+1$ 项之和，小于 $e^E$。所以 $R_\psi(m)$ 推出
 
 $$
 \psi(m)<m+\lfloor\sqrt m\rfloor\,b(m)^2 .
@@ -38,7 +38,7 @@ $$
 \sum_{j>2E}\frac{E^j}{j!}\ \le\ \frac1{2E+1}\sum_{j\ge0}j\,\frac{E^j}{j!}=\frac{E}{2E+1}\,e^E<\frac{e^E}2 ,
 $$
 
-所以 $\sum_{j\le2E}E^j/j!>e^E/2\ge\operatorname{lcm}(1,\dots,m)$，即 $R_\psi(m)$。余下的 $1\le m<5000$ 是有限的整数检查。右端求和中 $j=E$ 的一项是 $E^E(2E)!/E!$，而由 $(1+1/E)^E\ge2$ 归纳得 $E!\cdot2^{E-1}\le E^E$，所以只要 $\operatorname{lcm}(1,\dots,m)\le2^{E(m)-1}$ 就有 $R_\psi(m)$。这一整数不等式对 $1\le m\le6000$ 逐个验证成立；$1\le m\le200$ 另按原式逐项判定，全部成立。
+所以 $\sum_{j\le2E}E^j/j!>e^E/2\ge\operatorname{lcm}(1,\dots,m)$，即 $R_\psi(m)$。余下的 $1\le m<5000$ 是有限的整数检查。右端求和中 $j=E$ 的一项是 $E^E(2E)!/E!$，而由 $(1+1/E)^E\ge2$ 归纳得 $E!\cdot2^{E-1}\le E^E$，所以只要 $\operatorname{lcm}(1,\dots,m)\le2^{E(m)-1}$ 就有 $R_\psi(m)$。这一整数不等式对 $1\le m\le6000$ 逐个验证成立；$1\le m\le200$ 另按原式逐项判定，全部成立（[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/4e301fac2c5d313836ab1f882d4c9d50b310716a/experiments/ch39-omega-research/replay/canonical-sentence-finite-check.py)）。
 
 在经典栈里临界线定理已经冻结，规范句子因此是定理，上面第二段就是它的证明。第一段说明它没有丢掉内容：在零公理库里证明这条句子，再搬回经典栈，就重新得到黎曼猜想。这条句子不涉及 Robin 不等式的锐常数 $e^\gamma$，逐点的 Robin 陈述仍由[附录 C.1 的判官](appendix-c.md#sec-ou-appc-robin-explicit-precision)承担。
 
