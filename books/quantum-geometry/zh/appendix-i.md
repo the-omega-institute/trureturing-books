@@ -541,16 +541,50 @@ $x>\frac18$ 时，第 `4` 拍以后没有像三个能级那样整齐的结论（
 
 **三维：$r(3)=6$。** 对每个 $d$，取 $k<l$ 与 $\zeta\in\{1,i\}$，令 $A=\zeta E_{kl}+\bar\zeta E_{lk}$、$\sigma^\pm=(E_{kk}+E_{ll}\pm A)/2$，就得到 $d^2-d$ 个两两不相关的设置，三维时为六个。以下证明六是上界。$m\ge3$ 时第 1 条给出 $n\le6$，设 $m\le2$。三个特征值分成和为 $1$ 的两组，必有一个等于 $1$，所以 $T_i$ 的谱是 $(1,1,0)$ 或 $(1,x,1-x)$，$0<x<1$。取前一种 $T$ 的设置至多三个，因为 $A_i$ 限制在支撑平面上是两两正交的无迹矩阵；取后一种 $T$ 时，单重的特征值 $1$ 独自成组，$A$ 除符号外唯一，由第 2 条只有一个设置。于是 $m=1$ 时 $n\le3$。$m=2$ 时至少有两个不同的点 $s_i$，三次多项式 $\det(T(s)-I)$ 在每个这样的点上都至少有二重零点：谱为 $(1,1,0)$ 时 $T-I$ 的核是二维的，另一种情形用第 3 条。所以它恒为零。各 $T_i\le I$，由第 4 条有单位向量 $u$ 使 $T(s)=uu^\dagger+\tau(s)$，$\tau(s)$ 作用在 $u^\perp$ 上，迹为 $1$。谱为 $(1,x,1-x)$ 的设置有 $A=\pm(2uu^\dagger-I)$。谱为 $(1,1,0)$ 的设置有 $\tau=vv^\dagger$；取单位向量 $w\perp u,v$，则 $A=x(uu^\dagger-vv^\dagger)+(y\,uv^\dagger+\bar y\,vu^\dagger)+z\,ww^\dagger$。另取一点 $T_j=uu^\dagger+\tau_j$，$t=\langle v,\tau_jv\rangle<1$，由 $\operatorname{Tr}(T_jA)=0$ 得 $(x+z)(1-t)=0$，故 $z=-x$，$A=x(2uu^\dagger-I)+(y\,uv^\dagger+\bar y\,vu^\dagger)$。所以全部 $A_i$ 落在由 $2uu^\dagger-I$ 与各 $uv^\dagger+vu^\dagger$（$v\perp u$）张成的五维空间中，$n\le5$。
 
-### I.12.2 每个奇数 $d\ge5$ 有 $d^2-d+1$ 个设置 {#sec-appendix-i-12-2}
+### I.12.2 每个奇数 $d\ge3$ 有 $d^2-\frac{d+3}2$ 个设置 {#sec-appendix-i-12-2}
 
-设 $d=2q+1$，$q\ge2$。把标准基记为 $e_0$ 与两组各 $q$ 个向量，下标集为 $X,Y$。记 $L_{kl}(\zeta)=\zeta E_{kl}+\bar\zeta E_{lk}$。下面每种情形中 $T$ 是对角的，$A^2$ 是 $T$ 的支撑上的投影，$A$ 与 $T$ 对易，$\sigma^\pm=T(I\pm A)/2$。
+对每个奇数 $d\ge3$ 有 $r(d)\ge d^2-\frac{d+3}2$；$d=3,5,7,9,11$ 时右边依次为 $6,21,44,75,114$。$d=3$ 就是上一小节的六个设置。以下设 $d=2q+1$，$q\ge2$，标准基的下标取为 $0,\pm1,\dots,\pm q$。给每一对下标取定一个次序 $(k,l)$，对 $\lvert\zeta\rvert=1$ 记 $L_{kl}(\zeta)=\zeta E_{kl}+\bar\zeta E_{lk}$。下面每个 $T$ 都是对角的，对角元记为 $T_k$，并满足条件 $(\ast)$：差 $T_j-T_{-j}$ 对 $j=1,\dots,q$ 都相同。
 
-- **第一类，$2q^2$ 个。** $x\in X$，$y\in Y$，$\zeta\in\{1,i\}$：$A=L_{xy}(\zeta)$，$T=E_{xx}+E_{yy}$。
-- **第二类，$6q$ 个。** 称 $Y$ 中的一对下标 $\{y,y'\}$ 连同一个相位 $\eta\in\{1,i\}$ 为 $Y$ 的一个槽，$X$ 的槽同理，两边各有 $q(q-1)\ge q$ 个。给每个 $x\in X$ 分配 $Y$ 的一个槽，不同的 $x$ 用不同的槽，$\zeta$ 取三个三次单位根：$A=L_{0x}(\zeta)+L_{yy'}(\eta)$，$T=\frac23(E_{00}+E_{xx})+\frac13(E_{yy}+E_{y'y'})$。再交换 $X$ 与 $Y$ 的角色。
-- **第三类，$2q(q-2)$ 个。** 两边各剩 $q(q-2)$ 个槽，将它们一一配对。对配成一对的 $(\{x,x'\},\xi)$、$(\{y,y'\},\eta)$ 与 $\varepsilon=\pm1$：$A=L_{xx'}(\xi)+\varepsilon L_{yy'}(\eta)$，$T=\frac12(E_{xx}+E_{x'x'}+E_{yy}+E_{y'y'})$。
-- **第四类，一个。** $A=\sum_{x\in X}E_{xx}-\sum_{y\in Y}E_{yy}$，$T=\frac1q\bigl(\sum_{x\in X}E_{xx}+\sum_{y\in Y}E_{yy}\bigr)$。
+**对角的 $q-1$ 个设置。** 设 $X=\{x\in\mathbb R^q:\sum_kx_k=0\}$，取最大范数。在它的单位球中取 $x^{(1)},\dots,x^{(q-1)}$，使它们在 $X$ 中的行列式绝对值最大。$X$ 上的线性泛函 $\varphi_i$ 由 $\varphi_i(x^{(j)})=\delta_{ij}$ 决定；用单位球中任一 $x$ 换掉 $x^{(i)}$，行列式乘以 $\varphi_i(x)$，所以 $\lvert\varphi_i(x)\rvert\le1$，$\varphi_i$ 的范数为 $1$（奥尔巴赫引理的论证）。由哈恩—巴拿赫定理把它保范延拓到 $\mathbb R^q$，即 $\varphi_i(x)=\sum_k\varepsilon_k\tau_kx_k$，$\varepsilon_k=\pm1$，$\tau_k\ge0$，$\sum_k\tau_k=1$。由 $\varphi_i(x^{(i)})=1$，凡 $\tau_k>0$ 处都有 $x^{(i)}_k=\varepsilon_k$。所以
 
-总数为 $4q^2+2q+1=d^2-d+1$。每种情形都有 $\operatorname{Tr}T=2$、$\operatorname{Tr}(TA)=0$，所以 $\sigma^\pm$ 是态且 $\operatorname{Tr}(\sigma^\pm A)=\pm1$。还须对不同的设置验证 $\operatorname{Tr}(T_iA_j)=0$ 与 $\operatorname{Tr}(T_iA_iA_j)=0$。前三类的 $A$ 对角元为零，与每个对角的 $T$ 正交；第四类的 $A$ 与前三类的 $T$ 正交，因为这些 $T$ 在 $X$ 与 $Y$ 上的迹相等。第四类与前三类之间，第二个式子是对角矩阵与非对角矩阵之积的迹，为零。前三类之间，$\operatorname{Tr}(T_iA_iA_j)$ 只由两者共有的位置贡献，每处贡献 $2t\operatorname{Re}(\zeta_i\bar\zeta_j)$，$t$ 是 $T_i$ 在该处的权重。位置 $(x,y)$ 只在第一类出现，相位 $1$ 与 $i$ 给出零。同一对下标的两个不同的槽相位也是 $1$ 与 $i$。第二类中 $x$ 相同而 $\zeta$ 不同的两个设置给出 $2\bigl(\frac23\cdot(-\frac12)+\frac13\bigr)=0$，第三类中只有 $\varepsilon$ 不同的两个设置给出 $2(\frac12-\frac12)=0$。证毕。$q=1$ 时 $X$、$Y$ 内没有下标对，第二类无从构造，这与 $r(3)=6$ 一致。
+$$
+A=\sum_{k=1}^qx^{(i)}_k(E_{kk}-E_{-k,-k}),\qquad T=\sum_{k=1}^q\tau_k(E_{kk}+E_{-k,-k})
+$$
+
+给出一个设置，$\sigma^\pm=T(I\pm A)/2$。对其中不同的两个，$\operatorname{Tr}(T_iA_j)=0$，$\operatorname{Tr}(T_iA_iA_j)=2\varphi_i(x^{(j)})=0$。对任何满足 $(\ast)$ 的对角矩阵 $T$，$\operatorname{Tr}(TA)=\sum_k(T_k-T_{-k})x^{(i)}_k=0$，因为 $\sum_kx^{(i)}_k=0$。
+
+**对角元为零的设置。** 取若干两两不相交的下标对 $e$，各配相位 $\zeta_e$ 与权重 $t_e>0$，$\sum_et_e=1$。令 $A=\sum_eL_e(\zeta_e)$，$T$ 在 $e$ 的两个下标处都取 $t_e$，在其余下标处为零。$A^2$ 是 $T$ 的支撑上的投影，$A$ 与 $T$ 对易，$\operatorname{Tr}T=2$，$\operatorname{Tr}(TA)=0$，所以这是一个设置。$T$ 满足 $(\ast)$ 时，它与上面的对角设置不相关：两个 $\operatorname{Tr}(T_iA_j)$ 都为零，而对角矩阵与对角元为零的矩阵之积的迹也为零。两个对角元为零的设置不相关，当且仅当对其中每一个的权重 $t_e$ 都有
+
+$$
+\sum_et_e\operatorname{Re}(\zeta_e\bar\zeta'_e)=0,
+$$
+
+求和遍及两者共有的下标对。没有共有的下标对时条件自动成立。以下构造 $d(d-1)$ 个这样的设置，两两不相关，且都满足 $(\ast)$。其中反复用到两种块。单块 $\{e\}$：$t_e=1$，相位 $1,i$，两个设置。双块 $\{e,e'\}$，$e\cap e'=\varnothing$：两个权重都是 $\frac12$，相位为 $(\zeta,\pm\zeta)$，$\zeta\in\{1,i\}$，四个设置。块内各设置两两不相关。
+
+**$q=2$。** 对 $\{1,-1\},\{2,-2\},\{1,2\},\{-1,-2\}$ 各取单块，共 $8$ 个。再取下标 $x$、下标对 $p$ 与相位 $\eta$ 的四种组合 $(1,\{-1,2\},1)$、$(-2,\{-1,2\},i)$、$(-1,\{1,-2\},1)$、$(2,\{1,-2\},i)$；对每种组合与每个三次单位根 $\zeta$，在 $\{0,x\}$ 上取权重 $\frac23$ 与相位 $\zeta$，在 $p$ 上取权重 $\frac13$ 与相位 $\eta$，共 $12$ 个。组合相同而 $\zeta$ 不同时，上式为 $\frac23\cdot(-\frac12)+\frac13=0$；组合不同而 $p$ 相同时，相位为 $1$ 与 $i$。各 $T_j-T_{-j}$ 依次为 $\frac13,-\frac13,-\frac13,\frac13$，对 $j=1,2$ 相同。总数 $20=d(d-1)$。
+
+**$q\ge3$ 为奇数。** 令 $h=\frac{q+1}2$。对 $c$ 模 $q$，在 $\{0,1,\dots,q\}$ 上把 $a\ne b$、$a+b\equiv c\pmod q$ 的 $a,b\ge1$ 配成对，并把满足 $2a\equiv c$ 的那个 $a\ge1$ 与 $0$ 配对。这给出 $q$ 个完美匹配，各含 $h$ 对，每一对下标恰属于一个匹配。
+
+- 对每个匹配 $\{e_1,\dots,e_h\}$，每对取权重 $\frac1h$，$e_l$ 取相位 $c'e^{2\pi irl/h}$，$r=0,\dots,h-1$，$c'\in\{1,i\}$。这 $2h$ 个设置中，$r$ 不同时和为零，$r$ 相同而 $c'$ 不同时相位相差因子 $\pm i$，所以两两不相关。把所有下标 $j$ 换成 $-j$，再作一遍。$T_j-T_{-j}$ 分别为 $\frac1h$ 与 $-\frac1h$。共 $2q(q+1)$ 个。
+- 对 $1\le j<k\le q$ 取双块 $\{\{-j,k\},\{j,-k\}\}$，共 $2q(q-1)$ 个；对每个 $j$ 取单块 $\{j,-j\}$，共 $2q$ 个。它们都有 $T_j=T_{-j}$。
+
+不同的各组没有共有的下标对。总数 $4q^2+2q=d(d-1)$。
+
+**$q\ge4$ 为偶数。** 令 $h=\frac q2$，$N=h+2$，$t=\frac1N$，$\omega=e^{2\pi i/N}$。先对每个 $j\in\{1,\dots,q\}$ 选一个 $k(j)\ne j$ 与其余 $q-2$ 个下标的一个完美匹配 $M_j$，使各 $M_j$ 两两没有公共的对，且 $q$ 个对 $\{j,k(j)\}$ 互不相同。选法如下，下标模 $q$ 计算，$i=0,\dots,h-1$：$j=i$ 时 $k(j)=i+h$，$M_j$ 由和为 $2i$ 的全部对组成；$j=i+h$ 时 $k(j)=i+h+1$，$M_j$ 由和为 $2i+1$ 的全部对去掉 $\{j,k(j)\}$ 组成。和为 $2i$ 的对恰好不含 $i$ 与 $i+h$，和为奇数的对恰好盖住全部下标，各个和互不相同，而 $\{j,k(j)\}$ 的差为 $h$ 或 $1$，$h\ge2$，所以要求都满足。对 $s=\pm1$ 令
+
+$$
+P_j^s=\bigl\{\{-sj,\,s\,k(j)\}\bigr\}\cup\bigl\{\{sl,sl'\}:\{l,l'\}\in M_j\bigr\}.
+$$
+
+$P_j^s$ 含 $h$ 个互不相交的对，盖住 $-sj$ 与 $l\ne j$ 的全部 $sl$；$P_j^+\cup P_j^-$ 恰好盖住每个 $\pm l$ 一次。用 $\mathbb Z_N\setminus\{1,-1\}$ 的 $h$ 个元素 $f$ 给 $P_j^+$ 与 $P_j^-$ 中的对各编一次号。
+
+- 对每个 $j$、$s$ 与 $r\in\mathbb Z_N$，在 $\{0,sj\}$ 上取权重 $2t$ 与相位 $\omega^r$，在 $P_j^s$ 的 $f$ 号对上取权重 $t$ 与相位 $\omega^{fr}$。权重之和为 $2t+ht=1$，每个 $T_l-T_{-l}$ 都等于 $st$。$r\ne r'$ 时和为 $2t\operatorname{Re}\omega^{r-r'}+t\sum_f\operatorname{Re}\omega^{f(r-r')}=t\operatorname{Re}\sum_{f\in\mathbb Z_N}\omega^{f(r-r')}=0$。每个 $j$ 有 $2N$ 个。
+- 对每个 $j$，在 $P_j^+\cup P_j^-$ 的 $2h$ 个对上都取权重 $\frac1{2h}$，于是 $T_l=T_{-l}$。$f$ 号对的相位在 $P_j^+$ 上为 $iw_f$，在 $P_j^-$ 上为 $iw'_f$，要求 $w_{-f}=\bar w_f$，$w'_{-f}=\bar w'_f$，模都为 $1$。此时 $\sum_f\omega^{fr}\bar w_f$ 与它的共轭相等，是实数，所以 $\operatorname{Re}\sum_f\omega^{fr}\overline{iw_f}=0$，$w'$ 同理，它们与上一条的设置不相关。取 $2h$ 组这样的 $(w,w')$ 如下。令 $\Gamma$ 在 $h$ 为奇数时是 $\mathbb Z_{2h}$，在 $h$ 为偶数时是 $\mathbb Z_2\times\mathbb Z_h$。两侧合计，满足 $f=-f$ 的编号在 $h$ 为奇数时有 $2$ 个，为偶数时有 $4$ 个，正好等于 $\Gamma$ 的实特征的个数；其余编号配成的 $\{f,-f\}$ 与 $\Gamma$ 的非实特征的共轭对 $\{\chi,\bar\chi\}$ 一样多。因此可以把 $\Gamma$ 的 $2h$ 个特征一一分配给两侧的 $2h$ 个编号，使 $-f$ 处的特征是 $f$ 处的共轭。对 $\gamma\in\Gamma$ 令 $w_f,w'_f$ 为所分配的特征在 $\gamma$ 处的值。$\gamma\ne\gamma'$ 时和为 $\frac1{2h}\sum_\chi\chi(\gamma-\gamma')=0$。每个 $j$ 有 $2h$ 个。
+- 前两条对每个 $j$ 用去 $\{0,\pm j\}$ 与 $P_j^\pm$ 共 $2h+2$ 个对，得到 $2N+2h=2(2h+2)$ 个设置，不同的 $j$ 所用的对不同。其余不含 $0$、也不是 $\{l,-l\}$ 的对在 $l\mapsto-l$ 下两两成组，对每组 $\{e,-e\}$ 取双块；对每个 $l$ 取单块 $\{l,-l\}$。它们都有 $T_l=T_{-l}$。
+
+每个对平均对应两个设置，总数仍为 $d(d-1)$。
+
+**总数。** 三种情形都得到 $d(d-1)+(q-1)=d^2-\frac{d+3}2$ 个两两不相关的设置。各 $T_i$ 张成满足 $(\ast)$ 的全体对角矩阵，维数为 $q+2$：单块 $\{j,-j\}$ 给出 $E_{jj}+E_{-j,-j}$，差为正与差为负的两个设置之和再给出 $E_{00}$，最后得到 $\sum_j(E_{jj}-E_{-j,-j})$。所以由第 1 条，这组设置已达到 $d^2-m$，不能再添加任何设置；要超过这个数，必须换用另外的 $T_i$。证毕。
 
 ### I.12.3 五维至多二十二个 {#sec-appendix-i-12-3}
 
