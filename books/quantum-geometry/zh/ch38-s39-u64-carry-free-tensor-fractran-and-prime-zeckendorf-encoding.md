@@ -83,7 +83,7 @@
    \{2, \dots, 16\} \;\cap\; \{n \mid \gcd(n, 6) = 1\} \;=\; \bigl\{\,\mathbf{5,\; 7,\; 11,\; 13}\,\bigr\}! \tag{38.39.3}
    $$
 
-   （事实上直到首个空洞平方 $5^2 = 25$ 出现前，`2..24` 内一切与 $6$ 互素的余数 `[5, 7, 11, 13, 17, 19, 23]` 清一色全是素数。）一般地，每当对既有素数基 $\{p_1,\dots,p_k\}$ 迈出不可整除的加法步（如欧几里得构造 $M = p_1 p_2 \cdots p_k \pm 1$ 处处余 $\pm 1 \neq 0$），其素因子无法落入旧网格，只能在乘法自由交换幺半群 $(\mathbb{N}_+, \times) \cong \bigoplus_p \mathbb{N}\cdot\mathbf{e}_p$ 中垂直立起新的正交素数轴（`MODEL`，首颗新素数 $p = 5$ 对应 [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)）。
+   （事实上直到首个空洞平方 $5^2 = 25$ 出现前，`2..24` 内一切与 $6$ 互素的余数 `[5, 7, 11, 13, 17, 19, 23]` 清一色全是素数。理由是合数 $n$ 必有不超过 $\sqrt{n}$ 的素因子：对任意素数 $q$，与一切小于 $q$ 的素数互素的合数以 $q^2$ 为最小，此处 $q = 5$，`手工推导`。）一般地，每当对既有素数基 $\{p_1,\dots,p_k\}$ 迈出不可整除的加法步（如欧几里得构造 $M = p_1 p_2 \cdots p_k \pm 1$ 处处余 $\pm 1 \neq 0$），只要 $M > 1$（此构造仅在素数基 $\{2\}$ 取负号时给出 $M = 1$），其素因子就无法落入旧网格，只能在乘法自由交换幺半群 $(\mathbb{N}_+, \times) \cong \bigoplus_p \mathbb{N}\cdot\mathbf{e}_p$ 中垂直立起新的正交素数轴（`MODEL`，首颗新素数 $p = 5$ 对应 [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)）。
 
 3. **康威六素数 `FRACTRAN` 乘法机恰好运转在 `{2, 3, 5} × {7, 11, 13}` 上（`文献结果` + `手工推导` / `NUM`）**：
    考察一张用康威的 `FRACTRAN` 语言写成的六分数通用乘法程序（本节所称“康威乘法机”指它所用的语言；康威 1987 年论文第 14–17 页由重复加法编译出的乘法器用的是另一张分数表，下面这张见于 C. Witthoft 的 R 软件包手册 *Rfractran: A 'FRACTRAN' Interpreter and Some Helper Functions*，CRAN，1.0.1 版，2023，[doi:10.32614/CRAN.package.Rfractran](https://doi.org/10.32614/CRAN.package.Rfractran)）：
