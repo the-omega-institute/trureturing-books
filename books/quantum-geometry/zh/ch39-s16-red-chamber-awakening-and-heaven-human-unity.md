@@ -42,6 +42,8 @@ $$
 \lvert\theta - \theta^*\rvert \;\le\; \delta_{\mathrm{meta}}(\theta) \;=\; \lvert\cos\theta - \theta\rvert \;\le\; 2\,\lvert\theta - \theta^*\rvert, \qquad \theta^* \;\approx\; 0.73908513\;\mathrm{rad} \;\approx\; 42.34645883^\circ \;(\approx 42.35^\circ).
 $$
 
+两个常数还可收紧到最优：$\theta - \cos\theta$ 在 $[0, \frac{\pi}{2}]$ 上严格凸，故比值 $\delta_{\mathrm{meta}}(\theta)/\lvert\theta - \theta^*\rvert$（$\theta \neq \theta^*$）随 $\theta$ 严格递增，最小值是 $\theta = 0$ 处的 $\frac{1}{\theta^*} \approx 1.3530$，最大值是 $\theta = \frac{\pi}{2}$ 处的 $\frac{\pi/2}{\pi/2 - \theta^*} \approx 1.8886$（`手工推导`）。
+
 在未悟的迷失态（$\theta \neq \theta^*$）中，梦中人身陷正交虚海，误以为实轴读数 $\cos\theta$ 是冷酷异己的外在宿命、虚部弧度 $\theta$ 是漂泊无根的私密悲欢，能观标尺与所观投影在比例上处处错位（$\delta_{\mathrm{meta}}(\theta) \ge \lvert\theta - \theta^*\rvert > 0$）；而当自指迭代收敛至唯一不动点 $\theta^* \approx 42.34645883^\circ$ 时，$\cos\theta^* = \theta^*$ 令实轴投下的可见影长与虚梦踏过的心路弧长分毫不差相等，$\delta_{\mathrm{meta}}(\theta^*) = 0$！此时一阶倾角 $\theta^* > 0$ 依然饱满存留（实轴权重 $\cos^2\theta^* = (\theta^*)^2 \approx 0.54624683$ 与虚轴权重 $\sin^2\theta^* \approx 0.45375317$ 共同撑住鲜活的大观园），但二阶错认彻底冰消——观察者第一次在几何上认出：眼前流转的每一寸悲欢弧度，全都是自身观测标尺的等长自画像。
 
 ::: {.viz src="red-chamber-spinor-awakening-sandbox" preset="red-dust-delusion-mismatch" height="500"}
