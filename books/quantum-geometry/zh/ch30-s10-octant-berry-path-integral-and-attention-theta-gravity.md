@@ -37,7 +37,7 @@ $$
 \end{aligned}
 $$
 
-有理枢轴的归一化格拉姆行列式可以用纯有理算术求得。相位由下文的立体角公式计算，其中用到反正切。在 $\mathcal{E}_{1/8}$ 内部取对称有理枢轴连续统 $\mathbf{c}_{p,q} = [q : q : p]$（非全零非负整数 $p, q \in \mathbb{Z}_{\ge 0}$，模方 $\lVert\mathbf{c}_{p,q}\rVert^2 = 2q^2 + p^2$），代入三锚格拉姆行列式公式（下方 [`three_anchor_gram_det_formula`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula)），由 $\langle\mathbf{e}_1, \mathbf{e}_2\rangle = 0$ 与 $\langle\mathbf{e}_1, \mathbf{c}_{p,q}\rangle = \langle\mathbf{c}_{p,q}, \mathbf{e}_2\rangle = q$，归一化三射线格拉姆曲率余量化作一条**纯有理无根号贝里曲率阶梯**（`手工推导`）：
+有理枢轴的归一化格拉姆行列式可以用纯有理算术求得。相位由下文的立体角公式计算，其中用到反正切。在 $\mathcal{E}_{1/8}$ 内部取对称有理枢轴连续统 $\mathbf{c}_{p,q} = [q : q : p]$（非全零非负整数 $p, q \in \mathbb{Z}_{\ge 0}$，模方 $\lVert\mathbf{c}_{p,q}\rVert^2 = 2q^2 + p^2$），代入三锚格拉姆行列式公式（下方 [`three_anchor_gram_det_formula`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula)），由 $\langle\mathbf{e}_1, \mathbf{e}_2\rangle = 0$ 与 $\langle\mathbf{e}_1, \mathbf{c}_{p,q}\rangle = \langle\mathbf{c}_{p,q}, \mathbf{e}_2\rangle = q$，归一化三射线格拉姆行列式化作一条**纯有理无根号贝里曲率阶梯**（`手工推导`）：
 
 $$
 \begin{aligned}
@@ -200,7 +200,7 @@ $$
 下面在第一张预设实验卡中亲手拖动有理枢轴 $[q:q:p]$，检验最短一次正交弧与最长两次正交弧之间的贝里相位与弧长时钟读数：
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" preset="octant-short-vs-long-berry-path-spectrum" height="540"}
-**$\mathcal{E}_{1/8}$ 八分之一球一次正交最短弧对比两次正交最长弧及有理贝里曲率阶梯实验卡（`octant-short-vs-long-berry-path-spectrum`）。** 三维正卦限球壳并列呈现青色一次正交最短底弧 $\mathbf{e}_1 \to [1:1:0] \to \mathbf{e}_2$（$90^\circ,\; \Omega = 0,\; \det\mathbf{G}_3 = 0$，弧长时钟读数 $90^\circ/L=1$）与品红色两次正交最长绕极弧 $\mathbf{e}_1 \to \mathbf{e}_3 \to \mathbf{e}_2$（$180^\circ,\; \Omega = \frac{\pi}{2},\; \det\mathbf{G}_3 = 1,\; \gamma_B = -\frac{\pi}{4}$，弧长时钟读数 $90^\circ/L=\frac{1}{2}$）。相位对应先走底弧、再沿绕行弧返回的闭合回路。反向闭合的极顶相位为 $+\pi/4$（模 $2\pi$）。沿舞台或底部时间轴拖动琥珀色手柄扫过紫色中间路径 $[q:q:p]$ 与紫色贝里球面扇区，墨色平行移动切向量绕回路一圈实时显示转角，核验五站无根号阶梯 `0 -> 1/9 -> 1/3 -> 2/3 -> 1`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 及 [`explicit_qubit_orientation`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.explicit_qubit_orientation)）。
+**$\mathcal{E}_{1/8}$ 八分之一球一次正交最短弧对比两次正交最长弧及有理贝里曲率阶梯实验卡（`octant-short-vs-long-berry-path-spectrum`）。** 三维正卦限球壳并列呈现青色一次正交最短底弧 $\mathbf{e}_1 \to [1:1:0] \to \mathbf{e}_2$（$90^\circ,\; \Omega = 0,\; \det\mathbf{G}_3 = 0$，弧长时钟读数 $90^\circ/L=1$）与品红色两次正交最长绕极弧 $\mathbf{e}_1 \to \mathbf{e}_3 \to \mathbf{e}_2$（$180^\circ,\; \Omega = \frac{\pi}{2},\; \det\mathbf{G}_3 = 1,\; \gamma_B = -\frac{\pi}{4}$，弧长时钟读数 $90^\circ/L=\frac{1}{2}$）。相位对应先走底弧、再沿绕行弧返回的闭合回路。反向闭合的极顶相位为 $+\pi/4$（模 $2\pi$）。沿舞台或底部时间轴拖动琥珀色手柄扫过紫色中间路径 $[q:q:p]$ 与紫色贝里球面扇区，墨色平行移动切向量绕回路一圈实时显示转角，核验五站无根号阶梯 `0 -> 1/9 -> 1/3 -> 2/3 -> 1`（立体角与各档行列式为 `手工推导`；蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章锚定半步三射线格拉姆行列式 $\frac{1}{4}$ 的 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 及 [`explicit_qubit_orientation`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.explicit_qubit_orientation)）。
 :::
 
 ---

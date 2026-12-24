@@ -10,12 +10,12 @@
 
 ## 38.26.1 八项零公理冻结锚点与“深思”无除数孤立余数 42 的商余欠定及非阿贝尔意义归零 {#sec-ch38-26-1}
 
-在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格横跨五个 `AURICOmega` 模块、支撑正交三射线四分之一正曲率余量、二次扩域贝尔元平方恒八、自对偶腰点二阶有理射流与步元三阶幂零截断、赫维茨十二射影核加倍模方、单纯两阶上边缘复合归零以及 FRACTRAN 单步确定性与停机后永久稳定的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格横跨五个 `AURICOmega` 模块、支撑正交三射线四分之一格拉姆余量、二次扩域贝尔元平方恒八、自对偶腰点二阶有理射流与步元三阶幂零截断、赫维茨十二射影核加倍模方、单纯两阶上边缘复合归零以及 FRACTRAN 单步确定性与停机后永久稳定的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
 ::: {.theorem #thm-ch38-dont-panic-omega-axiom-free-anchors title="零公理正交三射线四分之一余量与二次贝尔平方恒八、自对偶腰点二阶射流与三阶幂零截断、赫维茨十二核模方与单纯上边缘两阶幂零以及 FRACTRAN 单步确定性与停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，横跨五个 `AURICOmega` 模块，以下四组共八项冻结声明的官方声明级公理列表均为空（`declarations[<gid>].axioms = []`）并在各自精确绑定下严格成立：
 
-1. **正交半步三射线四分之一正曲率余量与二次扩域贝尔元平方恒等于八**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）：在 `IntRatio.Equivalent` 下，整四元数 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$；在 `QSqrt2.scalarRing.eqv` 下，二次扩域贝尔元 `QSqrt2.bell` 满足 $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 2 \times (2 \times 2) = 8$；
+1. **正交半步三射线四分之一格拉姆余量与二次扩域贝尔元平方恒等于八**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）：在 `IntRatio.Equivalent` 下，整四元数 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$；在 `QSqrt2.scalarRing.eqv` 下，二次扩域贝尔元 `QSqrt2.bell` 满足 $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 2 \times (2 \times 2) = 8$；
 
 2. **自对偶腰点二阶有理保真射流与步元三阶严格幂零截断**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在 `Jet2.Equivalent` 下，自对偶点 `IntRatio.one`（$x_0 = 1$）处保真二阶射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，且步元三次幂恒等归零 $(\varepsilon_{\mathrm{jet}} \cdot \varepsilon_{\mathrm{jet}}) \cdot \varepsilon_{\mathrm{jet}} \approx \langle 0, 0, 0\rangle$；
 

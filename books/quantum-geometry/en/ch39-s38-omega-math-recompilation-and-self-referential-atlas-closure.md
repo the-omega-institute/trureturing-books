@@ -107,7 +107,7 @@ By the isomorphism between finitely supported signed prime-exponent ledgers and 
 
 - **$p = 2$ (Ternary Heap Geometry Register)**: Origin-free ternary comparison $[x, y, z]$ and homogeneous projective closure;
 - **$p = 3$ (Physical Action & Unified Force Register)**: Sagitta least action, dual relativity, four-force AF-GUT ([§33.9](ch39-s11-af-gut-arc-field-grand-unification.md)), and the five quantum postulates;
-- **$p = 5$ (Critical Arithmetic & Prime-Spectrum Register)**: The $\frac{1}{2}$ critical line, Adelic product unity $\lvert N\rvert_\infty\prod_p\lvert N\rvert_p \equiv 1$ ([§31.4](ch39-s31-real-error-axis-and-prime-adelic-closure.md)), and Hecke–Ramanujan rational positivity;
+- **$p = 5$ (Critical Arithmetic & Prime-Spectrum Register)**: The $\frac{1}{2}$ critical line, Adelic product unity $\lvert N\rvert_\infty\prod_p\lvert N\rvert_p \equiv 1$ ([§31.4](ch39-s31-real-error-axis-and-prime-adelic-closure.md)), and the Hecke–Ramanujan rational positive-semidefinite bound;
 - **$p = 7$ (Geodesic Intelligence & Formal OmegaMath Register)**: Seven-field Fano TFT, zero-axiom Lean 4 OmegaMath, and integer Chebyshev–Peter–Weyl harmonics;
 - **$p = 11$ (Self-Referential Observer Closure Register)**: Memory-split spacetime, observer-is-universe $\mathfrak{O} \equiv \mathcal{U}_\Omega$, and endogenous atlas fixed-point closure.
 
