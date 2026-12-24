@@ -2,9 +2,9 @@
 
 > *“单条射影边上的方向余弦带着无理根号，但只要沿三点闭环走完一圈，每个顶点的模长恰好成对相乘消尽一切根号与符号；于是整部球面三角学无需半个 $\sin$、$\cos$、$\arccos$ 与 $\pi$，全部凝结为一条纯有理多项式闭合律。”*
 
-经过[第四章](ch04-heaps-and-lie-triple-curvature.md)的无原点流群与利雅三元曲率，以及[第五章](ch05-rational-cayley-rotations.md)的三维凯莱有理旋转与切比雪夫谐波，我们在第二卷的最后一章正面攻克古典几何中最顽固的超越壁垒：**球面三角学**。在传统教材中，球面三角形被写满 $\cos c = \cos a\cos b + \sin a\sin b\cos C$、$\arccos$ 反三角函数与吉拉尔角盈 $\Omega = A + B + C - \pi$；只要三个顶点取在普通的非平方模方整射线（如 `[1:0:0:0]`、`[1:1:0:0]`、`[1:0:1:0]`）上，连一条边的夹角余弦都立刻溅出无理根号 $\frac{1}{\sqrt{2}}$。
+经过[第四章](ch04-heaps-and-lie-triple-curvature.md)的无原点流群与利雅三元曲率，以及[第五章](ch05-rational-cayley-rotations.md)的三维凯莱有理旋转与切比雪夫谐波，我们在第二卷的最后一章正面攻克古典几何中最顽固的超越壁垒：**球面三角学**。在传统教材中，球面三角形被写满 $\cos c = \cos a\cos b + \sin a\sin b\cos C$、$\arccos$ 反三角函数与吉拉尔角盈 $\Omega = A + B + C - \pi$；只要三个顶点取作最简单的整射线 `[1:0:0:0]`、`[1:1:0:0]`、`[1:0:1:0]`，从第一点出发的两条边，各自的方向余弦就都溅出无理根号 $\frac{1}{\sqrt{2}}$。
 
-本章将证明，这些无理数与超越函数全都是强行拆解三点闭环留下的假象。一旦引入**尺度无关、符号无关的纯有理巴格曼三点环路不变量** $B(\mathbf{a}, \mathbf{b}, \mathbf{c}) \in \mathbb{Q}$ 与归一化的 $3 \times 3$ **巴格曼—格拉姆闭合行列式** $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$，整部球面三角学便彻底化为纯有理多项式代数：它在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中对一切非零整四元数普遍非负，在流群测地倍增三元组上精确归零并锁死整系数圆弧倍增律，直接导出普遍成立的有理球面正弦律与有理球面勾股定理，并在基准正交半步三元组 $(o, p_{\mathrm{Half}}, q_{\mathrm{Half}})$ 上给出精确零公理角盈见证 $\det\mathbf{G}_3 \equiv \frac{1}{4}$，全篇不见半个 $\sin$、$\cos$、$\arccos$ 或 $\pi$。
+本章将证明，这些无理数与超越函数全都是强行拆解三点闭环留下的假象。一旦引入**尺度无关、符号无关的纯有理巴格曼三点环路不变量** $B(\mathbf{a}, \mathbf{b}, \mathbf{c}) \in \mathbb{Q}$ 与归一化的 $3 \times 3$ **巴格曼—格拉姆闭合行列式** $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$，整部球面三角学便彻底化为纯有理多项式代数：它在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中对一切非零整四元数普遍非负，在流群测地倍增三元组上精确归零并锁死整系数圆弧倍增律，直接导出普遍成立的有理球面正弦律与有理球面勾股定理，并在基准正交半步三元组 $(o, p_{\mathrm{Half}}, q_{\mathrm{Half}})$ 上给出精确零公理非退化见证 $\det\mathbf{G}_3 \equiv \frac{1}{4} > 0$，全篇不见半个 $\sin$、$\cos$、$\arccos$ 或 $\pi$。
 
 ## 6.1 告别正弦与余弦：无根号巴格曼三点环路不变量
 
@@ -14,7 +14,7 @@ $$
 \kappa(\mathbf{a}, \mathbf{b}) := \frac{\langle\mathbf{a}, \mathbf{b}\rangle^2}{\lVert\mathbf{a}\rVert^2\,\lVert\mathbf{b}\rVert^2} \in \mathbb{Q} \cap [0, 1], \qquad s(\mathbf{a}, \mathbf{b}) := 1 - \kappa(\mathbf{a}, \mathbf{b}) \in \mathbb{Q} \cap [0, 1].
 $$
 
-若单独试图提取有号方向余弦 $\frac{\langle\mathbf{a}, \mathbf{b}\rangle}{\lVert\mathbf{a}\rVert\lVert\mathbf{b}\rVert}$，不仅当 $\lVert\mathbf{a}\rVert^2$ 或 $\lVert\mathbf{b}\rVert^2$ 非平方数时立刻落出有理数域 $\mathbb{Q}$，而且还会因 $\mathbf{a} \mapsto -\mathbf{a}$ 的射线符号翻转而失去良定性。然而，把三条边的内积沿闭合三点环路 $\mathbf{a} \to \mathbf{b} \to \mathbf{c} \to \mathbf{a}$ 首尾相乘时，奇迹发生了：**每一枚顶点都在分子中恰好出现两次（入边一次、出边一次），因而既成对抵消了全部平方根，又成对抵消了全部射线正负号！**
+若单独试图提取有号方向余弦 $\frac{\langle\mathbf{a}, \mathbf{b}\rangle}{\lVert\mathbf{a}\rVert\lVert\mathbf{b}\rVert}$，不仅当内积非零且 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ 不是有理数的平方时立刻落出有理数域 $\mathbb{Q}$，而且还会因 $\mathbf{a} \mapsto -\mathbf{a}$ 的射线符号翻转而失去良定性。然而，把三条边的内积沿闭合三点环路 $\mathbf{a} \to \mathbf{b} \to \mathbf{c} \to \mathbf{a}$ 首尾相乘时，奇迹发生了：**每一枚顶点都在分子中恰好出现两次（入边一次、出边一次），因而既成对抵消了全部平方根，又成对抵消了全部射线正负号！**
 
 ::: {.definition #def-ch06-bargmann-and-gram3 title="有理巴格曼三点环路不变量与巴格曼—格拉姆闭合行列式"}
 对任意非零有理向量 $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{Q}^d \setminus \{\mathbf{0}\}$：
@@ -53,14 +53,14 @@ $$
 
 为何对一切非零三元组恒有 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$？答案既不需要特征值存在定理，也不需要实数开方，只须动用内核冻结的**拉格朗日—格拉姆平方和恒等式**即可一击证毕。
 
-::: {.theorem #thm-ch06-lagrange-gram-identity title="拉格朗日—格拉姆二阶余子式平方和恒等式" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}
+::: {.theorem #thm-ch06-lagrange-gram-identity title="拉格朗日—格拉姆二阶余子式平方和恒等式" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity D5/S3/DivergenceSupport/ShadowOfIdentity.cauchy_schwarz_of_lagrange_gram"}
 设 $\iota$ 为有限指标集，$u, v : \iota \to \mathbb{R}$ 为实向量，则恒有纯多项式平方和恒等式：
 
 $$
 \left(\sum_{i \in \iota} u_i^2\right)\left(\sum_{j \in \iota} v_j^2\right) - \left(\sum_{i \in \iota} u_i v_i\right)^2 = \frac{1}{2}\sum_{i, j \in \iota} (u_i v_j - u_j v_i)^2.
 $$
 
-特别地，右端为非负平方和，立得柯西—施瓦茨不等式 $\langle u, v\rangle^2 \le \lVert u\rVert^2\lVert v\rVert^2$，且取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$（两向量线性相关）。
+特别地，右端为非负平方和，立得柯西—施瓦茨不等式 $\langle u, v\rangle^2 \le \lVert u\rVert^2\lVert v\rVert^2$。
 :::
 
 ::: {.proof}
@@ -70,10 +70,10 @@ $$
 \frac{1}{2}\sum_{i, j} (u_i^2 v_j^2 - 2 u_i v_j u_j v_i + u_j^2 v_i^2) = \left(\sum_i u_i^2\right)\left(\sum_j v_j^2\right) - \left(\sum_i u_i v_i\right)^2.
 $$
 
-由于实数平方非负，右端恒 $\ge 0$，且等于 $0$ 当且仅当每一项 $u_i v_j - u_j v_i = 0$。完整证明由 Lean 内核检查。
+由于实数平方非负，右端恒 $\ge 0$，柯西—施瓦茨不等式随之成立。完整证明由 Lean 内核检查。
 :::
 
-在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4 \setminus \{\mathbf{0}\}$）上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
+平方和为零当且仅当每一项为零，故上述不等式取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$，即两向量线性相关（手工推导）。有理坐标上的同一恒等式另有零公理冻结版本 [`rational_lagrange_gram`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_lagrange_gram)，右端写作无序指标对的二阶子式平方和。在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4$）的非零元上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
 
 ::: {.theorem #thm-ch06-detgram3-nonneg title="四元巴格曼—格拉姆闭合行列式的普遍非负性" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"}
 设 $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{Z}^4$ 为 `Quad4` 中任意三枚非零整四元数（$\mathbf{a} \neq \mathbf{0}$、$\mathbf{b} \neq \mathbf{0}$、$\mathbf{c} \neq \mathbf{0}$）。在零公理有号分数类型 `Omega.IntRatio` 及其序关系 `IntRatio.Le` 下，归一化 $3 \times 3$ 巴格曼—格拉姆闭合行列式普遍非负：
@@ -109,7 +109,7 @@ $$
 因为 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 均非零，其平方范数 $\lVert\mathbf{a}\rVert^2, \lVert\mathbf{b}\rVert^2, \lVert\mathbf{c}\rVert^2$ 皆严格为正，从而 $\lVert\mathbf{a}\rVert^6 > 0$ 与公有分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 > 0$ 皆严格为正，分子 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$ 遂直接给出 `IntRatio.Le 0 (detGram3 a b c)`，全程在 `OmegaInit` 与 `OmegaMath` 中零公理完成。完整证明由 Lean 内核检查。
 :::
 
-从一般维数 $d \ge 2$ 的矩阵几何侧看（手工推导），令 $A = [\mathbf{a}, \mathbf{b}, \mathbf{c}] \in \mathbb{Q}^{d \times 3}$，柯西—比内公式（Cauchy–Binet）把同一非负量改写为全部三阶子式的平方和：
+从一般维数 $d \ge 2$ 的矩阵几何侧看（手工推导），令 $A = [\mathbf{a}, \mathbf{b}, \mathbf{c}] \in \mathbb{Q}^{d \times 3}$，柯西—比内公式（Cauchy–Binet，冻结声明 [`cauchyBinet`](lean:D5/S3/Quantum/Schatten/CompoundMatrices.cauchyBinet)）把同一非负量改写为全部三阶子式的平方和：
 
 $$
 \det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) = \frac{\det(A^\top A)}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2} = \frac{\sum_{1 \le i < j < k \le d}(\det A_{ijk})^2}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2} \ge 0.
@@ -219,7 +219,7 @@ $$
 
 这个参考方向使最靠近上端点、读数仍可落入同一误差区间的那对斜率取得最大的角向割线差。当 $\delta$ 趋于零时，$h_*/2\sim(1+U^2)\delta$。参考角改动 $\epsilon$ 时，任意斜率的散度改动至多为 $|\epsilon|$，故有理参考射线可任意逼近最优值。取 $L=2,\ U=4,\ \delta=13/170$，便有 $V=19/8$、$\tan\theta=1/2$，用有理射线精确达到最坏误差 $13/16$。
 
-对 $n\ge5000$，将[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入 [Schoenfeld 的切比雪夫估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，再计入有理斜率与 $\psi(n)$ 之间不足 $2$ 的误差，得到算术斜率包络 $[L,U]$，其中 $U=n+E_n$、$L=n-E_n$，$E_n=(7/8)\sqrt n\log^2n+2$。充分大的 $n$ 使 $1\le L<U$。斜率误差尺度为 $\min\{E_n,n^2\delta\}$，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+对 $n\ge5000$，将[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入 [Schoenfeld 的切比雪夫估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，再计入有理斜率与 $\psi(n)$ 之间不足 $2$ 的误差，得到算术斜率包络 $[L,U]$，其中 $U=n+E_n$、$L=n-E_n$，$E_n=(7/8)\sqrt n\log^2n+2$。对全部 $n\ge5000$ 都有 $1\le L<U$。斜率误差与 $\min\{E_n,n^2\delta\}$ 同阶，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
 
 ### 参考射线限于有限集合时，误差界怎样变化？ {#ou-projective-spread-finite-reference-library}
 
@@ -275,7 +275,7 @@ $$
 $$
 最后的不等式用到 $\cos\varepsilon+\sin\varepsilon\tan\omega\le1+\varepsilon\tan\omega\le e^{L\varepsilon}$，其中 $\tan\omega<\tan(2t(L))=2L/(L^2-1)<L$。任何相差大于 $h_*$ 的两条斜率都无法共享含噪读数。取相容区间的中点给出上界，极限配对给出相同的下界。
 
-固定有限有理参考库能精确达到此界，当且仅当角 $\theta_*=\pi/4-m_*$ 是有理射线，即 $\tan\theta_*\in\mathbb Q$。必要性可在极限配对中取两个增益均为 $g_*$。此时 $\mathbf d$ 沿 $r_*$。如果双角参考缺少 $r_*$ 或 $-r_*$，其读数极差就严格小于全角度极差。优化两个偏置后，最大差严格小于 $2\delta$。有限参考的最大差连续，因此略微增大斜率差仍可令读数相容。反之，若 $\theta_*$ 是有理射线，则其正交线也为有理射线。第三条在允许的开角区间内可以选为有理射线。
+在上述非饱和且有噪声的情形，固定有限有理参考库能精确达到此界，当且仅当角 $\theta_*=\pi/4-m_*$ 是有理射线，即 $\tan\theta_*\in\mathbb Q$。必要性可在极限配对中取两个增益均为 $g_*$。此时 $\mathbf d$ 沿 $r_*$。如果双角参考缺少 $r_*$ 或 $-r_*$，其读数极差就严格小于全角度极差。优化两个偏置后，最大差严格小于 $2\delta$。有限参考的最大差连续，因此略微增大斜率差仍可令读数相容。反之，若 $\theta_*$ 是有理射线，则其正交线也为有理射线。第三条在允许的开角区间内可以选为有理射线。
 
 例如 $L=5$、$U=15$、$g_*=1$、$\delta=543/32770$ 时，极限斜率是 $2169/217$ 与 $15$，且 $\tan m_*=1/12$。取 $\tan\omega=1/3$，三条参考射线可由整数向量 $(13,11),(-11,13),(5,2)$ 表示。
 
@@ -283,9 +283,9 @@ $$
 
 若 $h_*\ge s_*-L$，间距大于 $h_*$ 的斜率对都跨过 $s_*$，因为上侧区间的宽度 $U-s_*<h_*$。此时两个投影异号，故两个增益都取 $g_*$ 时差值最小。对两次读数取中心后，最大差为 $g_*\sin\Delta\cos\varepsilon$。由前面的角差比较及 $e^{L\varepsilon}\cos\varepsilon\ge1$，该差严格大于 $2\delta$。后一个不等式成立，是因为其对数的导数 $L-\tan\varepsilon$ 在 $0\le\varepsilon\le2t(L)$ 上为正。第二条参考即使可自适应选择，必要性也相同。先把首次回复定为零，由此确定第二条参考，然后把两个偏置平移相同的量，使两条理想首读数的中点恰为零。这样，上述固定参考的任一相容斜率对同样能给出自适应过程中的共同读数。只用一条参考时，调节偏置可使整个斜率包络都与读数相容。
 
-## 6.4 有理球面角盈定理、正弦与勾股律及精确算例
+## 6.4 球面角盈、有理正弦与勾股律及精确算例 {#64-有理球面角盈定理正弦与勾股律及精确算例}
 
-一旦三射线 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 不共大圆（线性无关），$\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ 便严格为正，量化出三点在弯曲球面上围出的有理曲率体积平方。更重要的是，这单一的闭合行列式直接统一了球面正弦定理、余弦定理与球面勾股定理的纯有理版本。
+一旦三射线 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 不共大圆（线性无关），$\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ 便严格为正，量化出三点的有理曲率体积平方，即三枚单位方向所张平行六面体的体积平方。它见证球面三角形非退化、角盈严格为正，但数值上并不等于角盈 $\Omega$（两者的关系见 [@rem-ch06-classical-shadow]）。更重要的是，这单一的闭合行列式直接统一了球面正弦定理、余弦定理与球面勾股定理的纯有理版本。
 
 ::: {.definition #def-ch06-vertex-spread title="有理边展开度与有理顶点展开度"}
 对任意非零有理向量（特别地，对 `Quad4` 中任意非零整四元数）$\mathbf{a}, \mathbf{b}, \mathbf{c}$，记各边**有理展开度**（rational spread）为 $s(\mathbf{a}, \mathbf{b}) := 1 - \kappa(\mathbf{a}, \mathbf{b})$。当三条射线两两不重合（$s(\mathbf{a}, \mathbf{b}), s(\mathbf{b}, \mathbf{c}), s(\mathbf{c}, \mathbf{a}) \not\equiv 0$）时，定义顶点 $\mathbf{a}$ 处的**有理顶点展开度**（rational vertex spread，对应两邻边所在大圆切平面夹角的正弦平方）为
@@ -339,9 +339,9 @@ $$
 由整数内积对称性 $\langle\mathbf{a}, \mathbf{c}\rangle = \langle\mathbf{c}, \mathbf{a}\rangle$ 及 $\langle\mathbf{a}, \mathbf{a}\rangle = \lVert\mathbf{a}\rVert^2$，将直角假设 $\langle\mathbf{b}, \mathbf{c}\rangle\lVert\mathbf{a}\rVert^2 = \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{c}, \mathbf{a}\rangle$ 两边平方，立得纯整数恒等式 $\langle\mathbf{b}, \mathbf{c}\rangle^2\lVert\mathbf{a}\rVert^4 = \langle\mathbf{a}, \mathbf{b}\rangle^2\langle\mathbf{c}, \mathbf{a}\rangle^2$。再同乘正整数 $\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2$，恰好验证分数 $\kappa(\mathbf{b}, \mathbf{c}) = \frac{\langle\mathbf{b}, \mathbf{c}\rangle^2}{\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2}$ 与乘积 $\kappa(\mathbf{a}, \mathbf{b})\,\kappa(\mathbf{c}, \mathbf{a}) = \frac{\langle\mathbf{a}, \mathbf{b}\rangle^2\langle\mathbf{c}, \mathbf{a}\rangle^2}{(\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2)(\lVert\mathbf{c}\rVert^2\lVert\mathbf{a}\rVert^2)}$ 的交叉相乘相等；因 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 均非零，各分母严格为正，从而在 `Omega.IntRatio.Equivalent` 下零公理成立。完整证明由 Lean 内核检查。
 :::
 
-以 $\kappa = 1 - s$ 代入 [@thm-ch06-rational-spherical-pythagorean]（手工推导），立得与之等价的展开度勾股律 $s(\mathbf{b}, \mathbf{c}) = s(\mathbf{a}, \mathbf{b}) + s(\mathbf{c}, \mathbf{a}) - s(\mathbf{a}, \mathbf{b})\,s(\mathbf{c}, \mathbf{a})$。下面我们在三组具体整四元数三元组上逐项检验 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 与球面角盈读数。
+以 $\kappa = 1 - s$ 代入 [@thm-ch06-rational-spherical-pythagorean]（手工推导），立得与之等价的展开度勾股律 $s(\mathbf{b}, \mathbf{c}) = s(\mathbf{a}, \mathbf{b}) + s(\mathbf{c}, \mathbf{a}) - s(\mathbf{a}, \mathbf{b})\,s(\mathbf{c}, \mathbf{a})$。下面我们在三组具体整四元数三元组上逐项检验 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 与体积平方、顶点展开度读数。
 
-::: {.example #ex-ch06-spherical-excess-triads title="有理球面角盈三联算例：[1:0:0:0], [1:1:0:0], [1:0:1:0] 给出精确 det G₃ = 1/4"}
+::: {.example #ex-ch06-spherical-excess-triads title="球面三元组三联算例：[1:0:0:0], [1:1:0:0], [1:0:1:0] 给出精确 det G₃ = 1/4"}
 1. **基准直角球面三元组 $\mathbf{a} = [1:0:0:0]$、$\mathbf{b} = [1:1:0:0]$、$\mathbf{c} = [1:0:1:0]$**：
    先算整数模方 $\lVert\mathbf{a}\rVert^2 = 1$、$\lVert\mathbf{b}\rVert^2 = 2$、$\lVert\mathbf{c}\rVert^2 = 2$，以及三项两两内积 $\langle\mathbf{a}, \mathbf{b}\rangle = \langle\mathbf{b}, \mathbf{c}\rangle = \langle\mathbf{c}, \mathbf{a}\rangle = 1$。无需开方即一步读出三条边保真度与巴格曼环路不变量：
 
@@ -366,9 +366,9 @@ $$
 3. **满秩三正交卦限 $[1:0:0:0]$、$[0:1:0:0]$、$[0:0:1:0]$**：所有 $\kappa = 0$、$B = 0$，闭合行列式达到全局最大值 $\det\mathbf{G}_3 = 1$，三个顶点展开度全部等于 $1$（三直角球面三角形）。
 :::
 
-上例第 1 款的基准正交半步三元组 $(o, p_{\mathrm{Half}}, q_{\mathrm{Half}})$ 给出的严格正球面角盈 $\det\mathbf{G}_3 \equiv \frac{1}{4}$ 已作为零公理见证定理直接冻结在 `OmegaInit` 与 `OmegaMath` 内核之中：
+上例第 1 款的基准正交半步三元组 $(o, p_{\mathrm{Half}}, q_{\mathrm{Half}})$ 给出的严格正体积平方 $\det\mathbf{G}_3 \equiv \frac{1}{4}$ 已作为零公理见证定理直接冻结在 `OmegaInit` 与 `OmegaMath` 内核之中：
 
-::: {.theorem #thm-ch06-orthogonal-triad-excess-quarter title="基准正交半步三元组的精确有理球面角盈见证（零公理内核定理）" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
+::: {.theorem #thm-ch06-orthogonal-triad-excess-quarter title="基准正交半步三元组的精确有理体积平方见证（零公理内核定理）" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
 在零公理基础库 `OmegaInit` 与 `OmegaMath`（传递公理闭包为空集）中，取 `Quad4` 中的三枚基准整四元数 $o := \mathrm{Quad4.one} = (1, 0, 0, 0)$、$p_{\mathrm{Half}} := (1, 1, 0, 0)$ 与 $q_{\mathrm{Half}} := (1, 0, 1, 0)$。则在有号分数等价关系 `Omega.IntRatio.Equivalent` 下，归一化 $3 \times 3$ 巴格曼—格拉姆闭合行列式精确等于 $\frac{1}{4}$：
 
 $$
@@ -381,7 +381,7 @@ $$
 :::
 
 ::: {.remark #rem-ch06-classical-shadow title="古典超越三角作为单向实阴影与有理三角学文献"}
-在单向投射到实数连续统 $\mathbb{R}$ 时，令单位向量夹角为 $\alpha, \beta, \gamma$、顶点 $\mathbf{c}$ 处球面内角为 $C$，则 $\kappa_{bc} = \cos^2\alpha$、$\kappa_{ca} = \cos^2\beta$、$\kappa_{ab} = \cos^2\gamma$、$B = \cos\alpha\cos\beta\cos\gamma$，于是 $\det\mathbf{G}_3 = 1 + 2\cos\alpha\cos\beta\cos\gamma - \cos^2\alpha - \cos^2\beta - \cos^2\gamma = \sin^2\alpha\sin^2\beta\sin^2 C$，而有理顶点展开度 $S_c = \sin^2 C$ 精确收回古典球面正弦与余弦定律。在欧氏与球面几何中以展开度与方距取代角度与三角函数的系统纲领可参阅 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*，2005；文献结果）。而在 `OmegaMath` 内部，巴格曼—格拉姆闭合律与零公理定理 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 无需依赖这些实阴影，本身即构成完整的零超越数球面三角公理引擎。
+在单向投射到实数连续统 $\mathbb{R}$ 时，令单位向量夹角为 $\alpha, \beta, \gamma$、顶点 $\mathbf{c}$ 处球面内角为 $C$，则 $\kappa_{bc} = \cos^2\alpha$、$\kappa_{ca} = \cos^2\beta$、$\kappa_{ab} = \cos^2\gamma$、$B = \cos\alpha\cos\beta\cos\gamma$，于是 $\det\mathbf{G}_3 = 1 + 2\cos\alpha\cos\beta\cos\gamma - \cos^2\alpha - \cos^2\beta - \cos^2\gamma = \sin^2\alpha\sin^2\beta\sin^2 C$，而有理顶点展开度 $S_c = \sin^2 C$ 精确收回古典球面正弦定律，以及余弦定律的平方形式 $(\cos\gamma - \cos\alpha\cos\beta)^2 = \sin^2\alpha\sin^2\beta\,(1 - S_c)$；$\cos C$ 的符号另由 $\lVert\mathbf{c}\rVert^2\langle\mathbf{a}, \mathbf{b}\rangle - \langle\mathbf{c}, \mathbf{a}\rangle\langle\mathbf{c}, \mathbf{b}\rangle$ 读出。球面角盈则满足 $\sin^2\frac{\Omega}{2} = \frac{\det\mathbf{G}_3}{2(1 + \cos\alpha)(1 + \cos\beta)(1 + \cos\gamma)}$（手工推导）：三枚单位向量线性无关时 $0 < \Omega < 2\pi$，$\cos\frac{\Omega}{2}$ 与 $1 + \cos\alpha + \cos\beta + \cos\gamma$ 同号，$\Omega$ 由此唯一确定；基准三元组按所给代表元有 $\det\mathbf{G}_3 = \frac{1}{4}$、$\sin\Omega = \frac{1}{3}$，若只把第三个代表元反号，则 $\det\mathbf{G}_3$ 仍为 $\frac{1}{4}$，而 $\Omega$ 变为 $\frac{\pi}{2}$。在欧氏与球面几何中以展开度与方距取代角度与三角函数的系统纲领可参阅 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*，2005；文献结果）。而在 `OmegaMath` 内部，巴格曼—格拉姆闭合律与零公理定理 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 无需依赖这些实阴影，本身即构成完整的零超越数球面三角公理引擎。
 :::
 
 ## 6.5 交互工作台：巴格曼—格拉姆有理球面三角实验
@@ -389,11 +389,11 @@ $$
 读者可在下方交互工作台实验卡中以过去锚 $\mathbf{a} = \mathbf{o} = [1:0:0:0]$ 为基点，直接调节其余两枚有理射线顶点 $\mathbf{b}, \mathbf{c}$：将三点切至大圆倍弧构造核对 [@thm-ch06-geodesic-doubling-detgram3-zero] 的 $\det\mathbf{G}_3 = 0$ 与 [@thm-ch06-geodesic-doubling-kappa] 的整系数倍增律 $\kappa_2 = (2\kappa_1 - 1)^2$，再将第三点抬离大圆进入正交三元组 `[1:0:0:0], [1:1:0:0], [1:0:1:0]`（[@thm-ch06-orthogonal-triad-excess-quarter]），亲眼核对 [@thm-ch06-rational-spherical-sine-law] 与 [@thm-ch06-rational-spherical-pythagorean]，观察巴格曼环路不变量 $B \in \mathbb{Q}$ 如何保留内积乘积的符号、以及 [@thm-ch06-detgram3-nonneg] 所保证的非负曲率体积平方 $\det\mathbf{G}_3 > 0$ 如何同步跃升至精确值 $\frac{1}{4}$。
 
 ::: {.film src="closing-a-spherical-triangle"}
-**沿三点闭环走一圈，根号与符号成对消尽，整部球面三角学收束为一条有理闭合律（2 分 49 秒）。** 紫色球面上，整四元数射线 $a = 1$、$b = 1 + \mathbf{i}$、$c = 1 + \mathbf{j}$ 的单条边余弦 $1/\sqrt{2}$ 为无理数，且随 $a \mapsto -a$ 变号，而巴格曼环路数 $B = 1/4$ 不变；原始格拉姆行列式 $1$ 除以模方之积 $4$，品红三角形的闭合数 $\det\mathbf{G}_3 = 1 + 2B - (\kappa_{ab} + \kappa_{bc} + \kappa_{ca}) = 1/4$，绿色标签对应 [@thm-ch06-orthogonal-triad-excess-quarter]。等边三元组 $1 + \mathbf{i}, 1 + \mathbf{j}, 1 + \mathbf{k}$ 的四个三阶子式 $1, -1, 1, 1$ 平方和为 $4$，得 $\det\mathbf{G}_3 = 4/8 = 1/2$（屏幕计算；柯西—比内恒等式为本章手工推导），普遍非负性对应 [@thm-ch06-detgram3-nonneg]。青色大圆上 $a = 1$、$b = 2 + \mathbf{i}$、$c = b\bar{a}b = 3 + 4\mathbf{i}$ 给出 $\kappa = 4/5, 4/5, 9/25$、$B = 12/25$ 与 $\det\mathbf{G}_3 = 0$，取 $b = 1 + 2\mathbf{i}$ 时 $B = -3/25$（屏幕计算，[@ex-ch06-collinear-doubling]）；归零律与倍增律 $\kappa_2 = (2\kappa_1 - 1)^2$ 分别对应 [@thm-ch06-geodesic-doubling-detgram3-zero] 与 [@thm-ch06-geodesic-doubling-kappa]，琥珀色的当前一行依次演示 $4/5 \to 9/25$、$9/10 \to 16/25$、$1/2 \to 0$。顶点展开度 $1, 2/3, 2/3$ 与正弦律比值 $4/3$ 为屏幕计算，绿色标签对应 [@thm-ch06-rational-spherical-sine-law] 与 [@thm-ch06-rational-spherical-pythagorean]。四组三元组并列读出 $0, 1/4, 1/2, 1$；$1$ 为最大值与紫色的实数影子 $\det\mathbf{G}_3 = \sin^2\alpha\sin^2\beta\sin^2 C$ 按 [@rem-ch06-classical-shadow] 标为论证。
+**沿三点闭环走一圈，根号与符号成对消尽，整部球面三角学收束为一条有理闭合律（2 分 49 秒）。** 紫色球面上，整四元数射线 $a = 1$、$b = 1 + \mathbf{i}$、$c = 1 + \mathbf{j}$ 的单条边余弦 $1/\sqrt{2}$ 为无理数，且随 $a \mapsto -a$ 变号，而巴格曼环路数 $B = 1/4$ 不变；原始格拉姆行列式 $1$ 除以模方之积 $4$，品红三角形的闭合数 $\det\mathbf{G}_3 = 1 + 2B - (\kappa_{ab} + \kappa_{bc} + \kappa_{ca}) = 1/4$，绿色标签对应 [@thm-ch06-orthogonal-triad-excess-quarter]。等边三元组 $1 + \mathbf{i}, 1 + \mathbf{j}, 1 + \mathbf{k}$ 的四个三阶子式 $1, -1, 1, 1$ 平方和为 $4$，得 $\det\mathbf{G}_3 = 4/8 = 1/2$（屏幕计算；柯西—比内的归一化写法为本章手工推导），普遍非负性对应 [@thm-ch06-detgram3-nonneg]。青色大圆上 $a = 1$、$b = 2 + \mathbf{i}$、$c = b\bar{a}b = 3 + 4\mathbf{i}$ 给出 $\kappa = 4/5, 4/5, 9/25$、$B = 12/25$ 与 $\det\mathbf{G}_3 = 0$，取 $b = 1 + 2\mathbf{i}$ 时 $B = -3/25$（屏幕计算，[@ex-ch06-collinear-doubling]）；归零律与倍增律 $\kappa_2 = (2\kappa_1 - 1)^2$ 分别对应 [@thm-ch06-geodesic-doubling-detgram3-zero] 与 [@thm-ch06-geodesic-doubling-kappa]，琥珀色的当前一行依次演示 $4/5 \to 9/25$、$9/10 \to 16/25$、$1/2 \to 0$。顶点展开度 $1, 2/3, 2/3$ 与正弦律比值 $4/3$ 为屏幕计算，绿色标签对应 [@thm-ch06-rational-spherical-sine-law] 与 [@thm-ch06-rational-spherical-pythagorean]。四组三元组并列读出 $0, 1/4, 1/2, 1$；$1$ 为最大值与紫色的实数影子 $\det\mathbf{G}_3 = \sin^2\alpha\sin^2\beta\sin^2 C$ 按 [@rem-ch06-classical-shadow] 标为论证。
 :::
 
 至此，第二卷已用无原点流群、利雅三元曲率、有理凯莱旋转、切比雪夫谐波与巴格曼—格拉姆闭合律完成了弯曲三维球面的全套纯有理代数与三角重构。下一步的追问水到渠成：**既然代数与三角都能彻底告别实无穷与超越数，微积分中的导数、曲率与积分能否也一并摆脱 $\lim_{h \to 0}$ 极限？**让我们携带这套球面有理引擎，翻开第三卷的序幕——[第七章 二阶幂零射流环与无极限微积分](ch07-second-order-jet-calculus.md)。
 
 ::: {.viz src="omega-math-workbench" preset="bargmann-gram-triad" height="520"}
-**巴格曼—格拉姆有理球面三角实验卡（`bargmann-gram-triad`）。** 以 $\mathbf{a} = \mathbf{o} = [1:0:0:0]$ 为固定基点，在紫色球面上交互调节有理射线顶点 $\mathbf{b}, \mathbf{c}$，实时读出无根号巴格曼环路不变量 $B(\mathbf{a}, \mathbf{b}, \mathbf{c}) \in \mathbb{Q}$、三条边保真度 $\kappa_{ab}, \kappa_{bc}, \kappa_{ca}$ 与闭合行列式 $\det\mathbf{G}_3 = 1 + 2B - (\kappa_{ab} + \kappa_{bc} + \kappa_{ca}) \ge 0$，对照青色大圆共线归零轨迹（$\det\mathbf{G}_3 = 0$）与 `[1:0:0:0], [1:1:0:0], [1:0:1:0]` 的品红有理球面角盈基准 $\det\mathbf{G}_3 = 1/4$。
+**巴格曼—格拉姆有理球面三角实验卡（`bargmann-gram-triad`）。** 以 $\mathbf{a} = \mathbf{o} = [1:0:0:0]$ 为固定基点，在紫色球面上交互调节有理射线顶点 $\mathbf{b}, \mathbf{c}$，实时读出无根号巴格曼环路不变量 $B(\mathbf{a}, \mathbf{b}, \mathbf{c}) \in \mathbb{Q}$、三条边保真度 $\kappa_{ab}, \kappa_{bc}, \kappa_{ca}$ 与闭合行列式 $\det\mathbf{G}_3 = 1 + 2B - (\kappa_{ab} + \kappa_{bc} + \kappa_{ca}) \ge 0$，对照青色大圆共线归零轨迹（$\det\mathbf{G}_3 = 0$）与 `[1:0:0:0], [1:1:0:0], [1:0:1:0]` 的品红正交三元组基准 $\det\mathbf{G}_3 = 1/4$。
 :::

@@ -421,7 +421,7 @@ Developing the surface around a loop can permute the coordinates of its eight oc
 
 Independent depolarization of the five qubits changes the distribution of total spin. [Optimal reversal for noisy vertices](appendix-j-s06-depolarized-cube-antipode.md)
 
-::: {.theorem #thm-klein64-cube-antipode title="Copy cost of reversing the cube rays" lean="D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper"}
+::: {.theorem #thm-klein64-cube-antipode title="Copy cost of reversing the cube rays" lean="D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_most_three_tensor_zero D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_attains D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_least_five_exact D5/S3/Quantum/PureState/CubeAntipodeHolonomy.improper_bloch_transport"}
 Regard the four tetrahedral vertices and their antipodes as eight pure qubit states on the Bloch sphere. Given $N$ identical copies of an unknown state from this set, require a completely positive, trace-nonincreasing success branch to output its antipodal state exactly. The optimal worst-case success probability is zero for $1\le N\le3$, $2/3$ for $N=4$ and one for $N\ge5$. The same probabilities apply to any prescribed orientation-reversing octant holonomy on these eight states.
 :::
 
@@ -552,7 +552,7 @@ An order-three relabeling with $f$ fixed basis labels can fix an unordered edge 
 Mix the cell table of $(e_0+e_1)/\sqrt2$ equally with its translate by one step. Labels zero and two have zero weight between them, yet each has positive weight with label one. How closely can any density matrix on the parent alone reproduce this table? Squared Hellinger distance $H^2(p,q)=1-\sum_{ij}\sqrt{p_{ij}q_{ij}}$ gives an answer for this example and for any target on the $64$ cells.
 
 ::: {.theorem #thm-klein64-hellinger-readouts title="Nearest physical cell distribution" lean="D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/Optimum.hellinger_minimum D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/ThreeLabels.hellinger_minimum_three"}
-Given a probability table $p$ on the ordered cells, let $S_{ij}=(\sqrt{p_{ij}}+\sqrt{p_{ji}})/2$. Keep the diagonal and give each pair of off-diagonal entries conjugate unit phases, obtaining a Hermitian matrix $M$. Write $M_+$ for the result of replacing its negative eigenvalues by zero. Over all density matrices $Y$ with $q_{ij}(Y)=|Y_{ij}|^2/\operatorname{tr}(Y^2)$, the minimum squared Hellinger distance is $1-\max_M\|M_+\|_F$ and is attained. On any three parent labels the minimum is $1-\|S_+\|_F$.
+Given a probability table $p$ on the ordered cells, let $S_{ij}=(\sqrt{p_{ij}}+\sqrt{p_{ji}})/2$. Keep the diagonal and give each pair of off-diagonal entries conjugate unit phases, obtaining a Hermitian matrix $M$. Write $M_+$ for the result of replacing its negative eigenvalues by zero. Over all density matrices $Y$ with $q_{ij}(Y)=|Y_{ij}|^2/\operatorname{tr}(Y^2)$, the minimum squared Hellinger distance is $1-\max_M\|M_+\|_F$ and is attained. If the target is supported on three parent labels, the minimum is $1-\|S_+\|_F$.
 :::
 
 ::: {.proof #pf-klein64-hellinger-readouts}
