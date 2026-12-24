@@ -113,7 +113,9 @@ const paint = kit.painter(draw, [stage, $('track'), $('legend'), stage.querySele
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let stageVisible = !TRV.embed, pendingPlayback = false;
-const clock = kit.clock({ range: $('tick'), label: $('time'), play: $('play'), step: 1, rangeStep: 1,
+const clock = kit.clock({
+  speeds: $('speedChips'),
+  range: $('tick'), label: $('time'), play: $('play'), step: 1, rangeStep: 1,
   max: 3, format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
   // Manual transport (including the kit's range and key handlers) cancels a queued start.
   onChange() { pendingPlayback = false; paint(); } });
@@ -181,8 +183,10 @@ function positionHandle([x, y, depth], top, bottom) {
 }
 function layout(points) {
   const hud = stage.querySelector('.hud-tl');
-  const gutter = TRV.thumbMode ? 0 : 9;
-  const top = TRV.thumbMode ? 0 : Math.max(hud.offsetTop + hud.offsetHeight, $('reset').parentElement.offsetTop + $('reset').offsetHeight) + gutter;
+  const gutter = TRV.thumbMode ? 0 : sc.W < 400 ? 6 : 9;
+  TRV.hudFit();
+  const stops = $('stops');
+  const top = TRV.thumbMode ? 0 : Math.max(hud.offsetTop + hud.offsetHeight, stops.offsetTop + stops.offsetHeight) + gutter;
   const bottom = TRV.thumbMode ? sc.H : $('legend').offsetTop - gutter;
   stage.style.setProperty('--inset-top', top + 'px');
   stage.style.setProperty('--inset-bottom', (sc.H - bottom) + 'px');
@@ -413,6 +417,7 @@ function show(id, text) {
   if (el.textContent !== String(text)) el.textContent = text;
 }
 function display(field, value, title, sub, legend, rows, insight) {
+  show('livePill', card === FOLD ? 'h = ' + h : 't = ' + tick() + ' / ' + clock.max);
   show('field', field);
   show('selected', value);
   show('title', title);
@@ -425,7 +430,7 @@ function display(field, value, title, sub, legend, rows, insight) {
   const html = legend.map(([c, text]) => '<span><i class="sw ' + c + '"></i>' + text + '</span>').join('');
   if ($('legend').innerHTML !== html) $('legend').innerHTML = html;
   // Keep the readouts attached across camera and clock repaints.
-  const values = $('values');
+  const values = $('readouts');
   while (values.childElementCount > rows.length) values.lastElementChild.remove();
   rows.forEach(([label, data], i) => {
     let row = values.children[i];
@@ -532,7 +537,7 @@ function readouts(s) {
         ...agentLabels.map((name,i) => [name,direction(s.choices[i])])],
       s.balanced ? '42 ⊕ '+a.layers.join(' ⊕ ')+L(' 的 1 的个数决定方向。偶数向左，奇数向右。',' determines the turn. Count the ones. Even goes left, odd goes right.') :
         L('外壳有两个 1。推力打破平衡，三者都向左。','The shell has two ones. Away from the crossroads all three turn left.'));
-    $('values').querySelector('.key dd').style.color = choiceColor(decision);
+    $('readouts').querySelector('.key dd').style.color = choiceColor(decision);
     return [L('三人走哪一边？','Which way do A, B and C go?'),s.choices.map(Number)];
   }
   cases.set(s.t,true);
@@ -636,7 +641,7 @@ for (const i of seq(12).reverse()) {
 }
 // Capture also covers chips that stop propagation, even on browsers where
 // pointer activation leaves document.body focused.
-$('stops').addEventListener('click', e => {
+for (const panel of [$('stops'), $('controls')]) panel.addEventListener('click', e => {
   if (e.detail > 0 && e.target.closest('button')) stage.focus({ preventScroll: true });
 }, { capture: true });
 $('micro').oninput = $('word').oninput = e => {
@@ -686,34 +691,51 @@ stage.onkeydown = e => {
   else return;
   e.preventDefault();
 };
-const drawer = $('drawer');
-$('infoBtn').onclick = () => {
-  drawer.hidden = false;
-  drawer.showModal();
-};
-function closeDrawer() {
-  drawer.close();
-  drawer.hidden = true;
-  $('infoBtn').focus();
+TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('close') });
+// While the modal drawer is open the page behind it is inert and Tab stays inside the sheet.
+const drawerEl = $('drawer'), appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  if (!drawerEl.hidden) {
+    appEl.inert = true;
+    appEl.setAttribute('aria-hidden','true');
+    return;
+  }
+  appEl.inert = false;
+  appEl.removeAttribute('aria-hidden');
+  // The shell focuses #infoBtn while #app is still inert, so give the focus back once #app is live.
+  const active = document.activeElement;
+  if (wasInert && (!active || active === document.body || drawerEl.contains(active))) $('infoBtn').focus();
 }
-$('close').onclick = closeDrawer;
-drawer.onclick = e => { if (e.target === drawer) closeDrawer(); };
-drawer.oncancel = e => { e.preventDefault(); closeDrawer(); };
-drawer.onkeydown = e => {
-  if (e.key !== 'Tab') return;
-  const last = [...drawer.querySelectorAll('a[href]')].filter(a => a.getClientRects().length).at(-1);
-  const first = $('close');
-  if (last && e.target === (e.shiftKey ? first : last)) {
+new MutationObserver(syncDrawerModal).observe(drawerEl,{ attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', e => {
+  if (drawerEl.hidden || e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const items = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+    .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  if (!items.length) { e.preventDefault(); $('close').focus(); return; }
+  const first = items[0], last = items.at(-1), active = document.activeElement;
+  if (active === (e.shiftKey ? first : last) || !drawerEl.contains(active)) {
     e.preventDefault();
     (e.shiftKey ? last : first).focus();
   }
-};
-$('evidence').querySelectorAll('.lean').forEach(node => $('basis').append(node.cloneNode(true)));
-const bridge = document.createElement('span');
-$('basis').querySelector('.model').lastElementChild.append(bridge);
-const updateBridge = () => { bridge.textContent = ' ' + scaleNote(); };
-TRV.onLang(updateBridge);
-updateBridge();
+}, true);
+const copy = document.querySelector('.drawer-evidence');
+for (const item of $('evidence').children) {
+  if (item.matches('h2, #infoBtn')) continue;
+  const clone = item.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  copy.append(clone);
+}
+for (const box of document.querySelectorAll('.lean.model')) {
+  const bridge = document.createElement('span');
+  box.lastElementChild.append(bridge);
+  const updateBridge = () => { bridge.textContent = ' ' + scaleNote(); };
+  TRV.onLang(updateBridge);
+  updateBridge();
+}
 let opening = true;
 const cards = kit.cards($('presets'), {
   presets, noteEl: $('presetNote'), tour: $('tour'),
@@ -721,7 +743,8 @@ const cards = kit.cards($('presets'), {
   onPick(id) {
     card = id;
     const p = presets[id];
-    $('microstate').hidden = id !== FOLD;
+    $('bits').hidden = $('microstate').hidden = id !== FOLD;
+    $('memoryBits').hidden = id !== CHOICE;
     if (id === FOLD) { h = doubleThroat; selectedEdge = 0; }
     for (const spec of Object.values(presets)) $(spec.panel).hidden = spec !== p;
     if (id === FREEZE) { motions.set(0); seeds.set(0); }

@@ -407,9 +407,12 @@ function mount() {
   $('revision').textContent=source.href.match(/\/blob\/([a-f0-9]{40})\//)?.[1] || '—';
   const paint = kit.painter(() => {
     const h = stage.clientHeight, w = stage.clientWidth;
-    const top = TRV.thumbMode ? 0 : title.parentNode.offsetTop+title.parentNode.offsetHeight;
+    TRV.hudFit();
+    const chips = $('stops');
+    const top = TRV.thumbMode ? 0 : Math.max(title.parentNode.offsetTop + title.parentNode.offsetHeight, chips.offsetTop + chips.offsetHeight);
     const bottom = TRV.thumbMode ? h : legend.offsetTop;
-    const radius = Math.min(w*0.44,(bottom-top-18)/2.12);
+    const room = bottom-top;
+    const radius = Math.min(w*0.44,TRV.figure && w<=480 ? (room-8)/2.04 : (room-18)/2.12);
     options.radius = Math.max(1,radius)/Math.min(w,h);
     options.cy = (top+bottom)/(2*h);
     sc.begin();
@@ -433,6 +436,7 @@ function mount() {
   function seek(t) { clock.pause(); clock.set(t); }
   let visible=true;
   const clock=kit.clock({
+    speeds: $('speedChips'),
     range:$('lam'),play:$('play'),label:$('tau'),step:0.1,rate:0.22,
     format:t => looping(state.preset) ? 'N '+(Math.floor(t*100)/100).toFixed(2) :
       state.preset===morph ? 'λ '+t.toFixed(2) : Math.round(100*t)+'%',
@@ -524,6 +528,7 @@ function mount() {
       $('stageSub').textContent=data.sub;
       $('comparison').textContent=TRV.figure && preset===chair && state.lens==='num'
         ? 'NUM · '+data.rows[1][1]+' · '+data.rows[2][1] : data.comparison;
+      $('livePill').textContent = preset === cascade ? 'R = ' + cayley(u,v).tuple[4] : $('tau').textContent;
       $('hero').textContent=data.hero;
       $('explain').textContent=data.why;
       $('readouts').replaceChildren(...data.rows.map(([label,value]) => {
@@ -554,10 +559,12 @@ function mount() {
       text.prepend(swatch);
       return text;
     }));
+    stage.classList.toggle('cascade',preset===cascade);
     stops=comparisons(preset,L);
     $('stops').replaceChildren(...stops.map(([value,label,result]) => {
       const button=node('button',label);
       button.type='button';
+      button.className='chip';
       button.append(node('small',result));
       button.onclick=() => {
         if (preset===cascade) selectSample(value);
@@ -595,23 +602,45 @@ function mount() {
   $('rew').onclick=() => seek(0);
   $('resetView').onclick=() => sc.view(experiments[state.preset].view);
   $('puncture').onclick=() => seek(state.t>=0.5 ? 0 : 1);
-  const drawer=$('drawer'), info=$('infoBtn'), app=document.querySelector('.app');
-  TRV.drawer({drawer,open:info,close:$('closeInfo')});
-  // All three dismissal paths in the shared drawer toggle hidden.
-  new MutationObserver(() => {
-    app.inert=!drawer.hidden;
-    if (drawer.hidden) info.focus();
-    else clock.pause();
-  }).observe(drawer,{attributes:true,attributeFilter:['hidden']});
-  drawer.addEventListener('keydown',event => {
-    if (event.key!=='Tab') return;
-    const items=[...drawer.querySelectorAll('button:enabled, a[href]')].filter(el => el.getClientRects().length);
-    const first=items[0], last=items.at(-1);
-    if (event.target===(event.shiftKey ? first : last)) {
+  const copy = document.querySelector('.drawer-evidence');
+  for (const item of $('evidence').children) {
+    if (item.matches('h2, #infoBtn')) continue;
+    const clone = item.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copy.append(clone);
+  }
+  TRV.drawer({drawer:$('drawer'),open:$('infoBtn'),close:$('closeInfo')});
+  // While the modal drawer is open the page behind it is inert and Tab stays inside the sheet.
+  const drawerEl=$('drawer'), appEl=$('app');
+  function syncDrawerModal() {
+    const wasInert=appEl.inert;
+    if (!drawerEl.hidden) {
+      clock.pause();
+      appEl.inert=true;
+      appEl.setAttribute('aria-hidden','true');
+      return;
+    }
+    appEl.inert=false;
+    appEl.removeAttribute('aria-hidden');
+    // The shell focuses #infoBtn while #app is still inert, so give the focus back once #app is live.
+    const active=document.activeElement;
+    if (wasInert && (!active || active===document.body || drawerEl.contains(active))) $('infoBtn').focus();
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl,{attributes:true,attributeFilter:['hidden']});
+  syncDrawerModal();
+  const DRAWER_FOCUSABLE='a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  document.addEventListener('keydown',event => {
+    if (drawerEl.hidden || event.key!=='Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const items=[...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+      .filter(el => el.getClientRects().length>0 && getComputedStyle(el).visibility!=='hidden');
+    if (!items.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+    const first=items[0], last=items.at(-1), active=document.activeElement;
+    if (active===(event.shiftKey ? first : last) || !drawerEl.contains(active)) {
       event.preventDefault();
       (event.shiftKey ? last : first).focus();
     }
-  });
+  },true);
   const move = (yaw,pitch,zoom=1) => () => {
     sc.view([sc.cam.yaw+yaw,kit.clamp(sc.cam.pitch+pitch,-1.5,1.5),
       kit.clamp(sc.cam.zoom*zoom,0.6,2.6)],0);
