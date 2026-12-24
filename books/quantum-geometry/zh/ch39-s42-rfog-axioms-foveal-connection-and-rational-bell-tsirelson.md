@@ -97,13 +97,13 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \Phi_0\bigl(\mathcal{I}(\mathbf{u})\bigr) \;=\; -\Phi_0(\mathbf{u}), \qquad d_{\mathbb{F}}^2\bigl(\mathcal{I}(\mathbf{u}), \mathcal{I}(\mathbf{v})\bigr) \;\equiv\; d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v})!
    $$
 
-   更进一步，记径向标度 $r = \lVert\mathbf{u}\rVert$，南极喉道标量深度 $-\Phi_0(r) = \frac{r^2 - 1}{r^2 + 1} \ge \frac{7}{8}$ 当且仅当 $r^2 \ge 15$，即 $r \ge \sqrt{15} \approx 3.873$。此时距喉道的弦距平方为 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)=1/(1+r^2)\le1/16$。选定的量化器据标量绝对值读出最高标量壳 $b_w=7$。各空间分量的绝对值至多为 $\frac{2r}{1+r^2}$，沿坐标轴可达到此上界。采用选定的量化器时，在大半径分支上，要求半径为 $r$ 的实球面各方向均归入终末格 `(7, 0, 0, 0)` 的条件为 $\frac{2r}{1+r^2}<\frac{1}{8}$，即 $r>8+\sqrt{63}$。因此任意 $r\ge16$ 都归入该格。沿轴取 $\mathbf{u}=(15,0,0)$ 时，$\lfloor8\cdot\frac{15}{113}\rfloor=1$，落入 `(7, 1, 0, 0)`。
+   更进一步，记径向标度 $r = \lVert\mathbf{u}\rVert$，南极喉道标量深度 $-\Phi_0(r) = \frac{r^2 - 1}{r^2 + 1} \ge \frac{7}{8}$ 当且仅当 $r^2 \ge 15$，即 $r \ge \sqrt{15} \approx 3.873$。此时距喉道的四分之一弦距平方为 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)=1/(1+r^2)\le1/16$。选定的量化器据标量绝对值读出最高标量壳 $b_w=7$。各空间分量的绝对值至多为 $\frac{2r}{1+r^2}$，沿坐标轴可达到此上界。采用选定的量化器时，在大半径分支上，要求半径为 $r$ 的实球面各方向均归入终末格 `(7, 0, 0, 0)` 的条件为 $\frac{2r}{1+r^2}<\frac{1}{8}$，即 $r>8+\sqrt{63}$。因此任意 $r\ge16$ 都归入该格。沿轴取 $\mathbf{u}=(15,0,0)$ 时，$\lfloor8\cdot\frac{15}{113}\rfloor=1$，落入 `(7, 1, 0, 0)`。
 
 | 径向标度 $r = \lVert\mathbf{u}\rVert$ | 首坐标 $\Phi_0(r) = \frac{1-r^2}{1+r^2}$ | 距原点折叠距 $d_{\mathbb{F}}^2(\mathbf{u},\mathbf{0})$ | 距喉道折叠距 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)$ | 几何位置与选定的 $\mathbb{F}_{64}$ 读出 |
 | :---: | :---: | :---: | :---: | :--- |
 | $r = 0$（中央凹原点） | $+1$ | $0$ | $1$ | 北极焦点心 $\Phi(\mathbf{0}) = (1,0,0,0)$ |
 | $r = 1$（自对偶腰环） | $0$ | $\frac{1}{2} = \kappa^*$ | $\frac{1}{2} = \kappa^*$ | 赤道自对偶分水岭 $r = 1/r$ |
-| $r = 3$（紫外／外区阈值） | $-\frac{4}{5}$ | $\frac{9}{10}$ | $\frac{1}{10} < \frac{1}{8} = \varepsilon_{\mathrm{self}}$ | 跨入喉道邻域（弦距平方跌破 $\frac{1}{8}$） |
+| $r = 3$（紫外／外区阈值） | $-\frac{4}{5}$ | $\frac{9}{10}$ | $\frac{1}{10} < \frac{1}{8} = \varepsilon_{\mathrm{self}}$ | 跨入喉道邻域（四分之一弦距平方跌破 $\frac{1}{8}$） |
 | $r^2 \ge 15$（超视界喉壳） | $\le -\frac{7}{8}$ | $\ge \frac{15}{16}$ | $\le \frac{1}{16} < \frac{1}{8}$ | 最高标量壳 $b_w=7$。$r>8+\sqrt{63}$ 时全归终末格 `(7,0,0,0)`，包括 $r\ge16$。 |
 
 2. **免除零内禀中央凹旋子联络（Foveal Spinor Connection）：转动合成的吉布斯向量律，及其与相对论速度合成的对照**：传统球极坐标卡在赤道喉道 $w = 0$（如 `throatInf = [0 : 1 : 2 : -1]`）处因除以 $w$ 而触发除零崩溃。在 `RFOG` 中，观察者将注视焦点移至旋量 $a = [w_a : \mathbf{x}_a] \neq \mathbf{0}$ 的重定心变换直接定义为无除法的**四元数共轭左乘联络**：

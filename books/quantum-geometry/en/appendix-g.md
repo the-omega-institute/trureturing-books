@@ -12,7 +12,7 @@ Once we step **beyond the boundary of the stabilizer polytope and local hidden-s
 
 This appendix answers all five questions through explicit finite-dimensional hand calculations paired with five frozen Lean 4 kernel-verified theorems (verification boundaries in [Appendix C](appendix-c.md)). All five come from the published literature: question 1 from M. B. Hastings (*Quantum Inf. Comput.* **17**, 2017); question 2 is Conjecture 5.6 in S. Dutta and Tushar, *A Phase-Space Geometric Measure of Magic in Qubit Systems*, and question 3 tests the factorization clause of their Conjecture 5.5 in the strictly positive octant ([arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)); question 4 is the pointwise clause of Conjecture 2 in H. Zhu, C. Mao, and C. Yi, *Third moments of qudit Clifford orbits and 3-designs based on magic orbits* ([arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)); question 5 comes from A. F. Ducuara, C. E. Susa, and P. Skrzypczyk (*Phys. Rev. A* **110**, 022435, 2024). At the outset, we state an explicit epistemic boundary: the unifying mathematical thread across Sections G.1–G.5 is **where finite algebraic and polyhedral characterizations close cleanly and where naive extrapolations break down on explicit counterexamples**; this book **does not claim** that binary Hamming code weight, single- and two-qubit Wigner $\ell^1$ distances, odd-prime Clifford third moments, and the three-setting steering parameter are mutually equivalent resource measures.
 
-Sections G.7–G.11 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md), and G.11 serves [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments). They are not among the five Lean theorems above.
+Sections G.7–G.14 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md), G.11 serves [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments), G.12 serves [Section 39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md), G.13 serves [Section 39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md), and G.14 serves [Section 39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md). They are not among the five Lean theorems above.
 
 ---
 
@@ -614,3 +614,247 @@ $$
 The argument above depends on the coordinate sign symmetry. Without it, whether eleven or twelve rational directions can carry a positive-weight design has not been determined in this book.
 
 References: Reznick, B. 1992. “Sums of Even Powers of Real Linear Forms.” *Memoirs of the American Mathematical Society* 96 (463). [doi:10.1090/memo/0463](https://doi.org/10.1090/memo/0463). The identity and weights are quoted from Cheng, Z., and D. Yu. 2026. “Positive Cubature on $S^2$: Low-Degree Rigidity and Uniform Bounds.” Equations (4.1) and (4.2) and Proposition 4.3, [arXiv:2609.40210](https://arxiv.org/abs/2609.40210).
+
+## G.12 Fidelity Thresholds for Certifying Volume-Law Entanglement {#sec-appendix-g-fidelity-thresholds}
+
+This section proves the two fidelity thresholds used in [Section 39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md) (`manual derivation`). Logarithms are to base $2$. Split $N$ qubits into $A$ with $aN$ qubits and $B$ with $(1-a)N$, where $0<a<1$ and $aN$ is an integer, and put $m=\min(a,1-a)$. The pure target $\Psi$ satisfies $S(\Psi_A)\ge c_0N$ with $c_0>0$, so $c_0\le m$. The actual state $\rho$ satisfies $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge1-\varepsilon$ with $0\le\varepsilon<1$. Fix $a,c_0,\varepsilon$. An entanglement quantity is said to have a guaranteed linear lower bound if there are $\kappa>0$ and $N_0$ such that, for $N\ge N_0$, it is at least $\kappa N$ for all such $\Psi$ and $\rho$.
+
+**Result.** The coherent information $I_c(A\rangle B)=S(\rho_B)-S(\rho_{AB})$ has a guaranteed linear lower bound if and only if $\varepsilon<c_0/(a+m)$. The two-way distillable entanglement $E_D$ has one if and only if $\varepsilon<c_0/m$, and the same holds for the entanglement of formation $E_F$. Since $a+m\le1$ and $m\le1/2$, for every cut $\varepsilon<c_0$ suffices for the first and $\varepsilon<2c_0$ for the second. For $a=1/2$ these two numbers are the exact thresholds.
+
+**Grouping the Schmidt coefficients.** Write $\Psi=\sum_i\sqrt{\lambda_i}\,\lvert ii\rangle$ with at most $2^{mN}$ nonzero terms, and let $N\ge2$. Put $i$ into group $s$, $0\le s<2N^3$, if $2^{-(s+1)/N^2}<\lambda_i\le2^{-s/N^2}$. The remaining indices, with $\lambda_i\le2^{-2N}$, form the tail group. For a nonempty group let $P_s$ be the sum of its $\lambda_i$, let $\Psi_s=P_s^{-1/2}\sum_{i\in s}\sqrt{\lambda_i}\,\lvert ii\rangle$, and let $y_s=\log(P_s/\max_{i\in s}\lambda_i)$, except that $y_s=0$ for the tail group. Then $0\le y_s\le mN$. Within group $s$ the entropy of $\lambda_i/P_s$ is at most $y_s+N^{-2}$, the tail group has total weight at most $2^{-3N/2}$, and there are at most $2N^3+1$ groups. Hence
+
+$$
+\bar y:=\sum_sP_sy_s\ \ge\ S(\Psi_A)-3\log N-2 .
+$$
+
+Let $p_s=\langle\Psi_s\rvert\rho\lvert\Psi_s\rangle$, so that $\sum_sp_s\le1$. From $\lvert\langle\Psi_s\rvert\rho\lvert\Psi_t\rangle\rvert\le\sqrt{p_sp_t}$ we get
+
+$$
+\sqrt{1-\varepsilon}\ \le\ \sum_s\sqrt{P_sp_s}.\qquad(1)
+$$
+
+**Lower bound for the coherent information.** If $T>0$ and $\operatorname{Tr}_AT\le I_B$, then $I_c(A\rangle B)\ge\operatorname{Tr}\rho\log T$. By continuity we may assume $\rho_B>0$. With $K=\log(I\otimes\rho_B)+\log T$, the Gibbs variational principle gives $I_c-\operatorname{Tr}\rho\log T=-S(\rho)-\operatorname{Tr}\rho K\ge-\log\operatorname{Tr}2^K$, and the Golden–Thompson inequality gives $\operatorname{Tr}2^K\le\operatorname{Tr}(I\otimes\rho_B)T\le1$. Now take
+
+$$
+T=\tfrac12\Bigl(\sum_s2^{y_s}\lvert\Psi_s\rangle\langle\Psi_s\rvert+2^{-aN}\bigl(I-\sum_s\lvert\Psi_s\rangle\langle\Psi_s\rvert\bigr)\Bigr).
+$$
+
+The operator $2^{y_s}\operatorname{Tr}_A\lvert\Psi_s\rangle\langle\Psi_s\rvert$ is diagonal with entries at most $1$, and different groups have orthogonal supports. The partial trace of the second term is also at most $I_B$. So $\operatorname{Tr}_AT\le I_B$, and therefore
+
+$$
+I_c(A\rangle B)\ \ge\ \sum_sp_s(y_s+aN)-aN-1 .
+$$
+
+Applying the Cauchy–Schwarz inequality to (1) gives $1-\varepsilon\le h\sum_sp_s(y_s+aN)$ with $h=\sum_sP_s/(y_s+aN)$. On $[0,mN]$ the function $1/(y+aN)$ lies below its chord, so $h\le\bigl((a+m)N-\bar y\bigr)/\bigl(a(a+m)N^2\bigr)$. Inserting $\bar y\ge c_0N-O(\log N)$ yields
+
+$$
+I_c(A\rangle B)\ \ge\ \frac{a\,\bigl(c_0-(a+m)\varepsilon\bigr)}{a+m-c_0}\,N-O(\log N).
+$$
+
+**The threshold for the coherent information cannot be raised.** Put $q=c_0/m$ and $w=a+m-c_0$. Take $\Psi=\sqrt{1-q}\,\lvert00\rangle+\sqrt q\,\lvert\Phi\rangle$, where $\Phi$ is a maximally entangled state of dimension $2^{mN}-1$ orthogonal to $\lvert00\rangle$ on both sides; for $q=1$ let $\Phi$ have the full dimension $2^{mN}$. For large $N$ we have $S(\Psi_A)\ge c_0N$. Let
+
+$$
+\rho=\lvert\varphi\rangle\langle\varphi\rvert+\mu\,2^{-N}I,\quad
+\varphi=\sqrt{p_0}\,\lvert00\rangle+\sqrt{p_1}\,\lvert\Phi\rangle,\quad
+p_0=\frac{(1-q)(a+m)}w,\quad p_1=\frac{qa^2}{(a+m)w},\quad \mu=\frac{mp_1}a .
+$$
+
+A direct computation gives $p_0+p_1+\mu=1$ and $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge\bigl(\sqrt{(1-q)p_0}+\sqrt{qp_1}\bigr)^2=1-c_0/(a+m)$. The upper bound on the entropy of a mixture gives $S(\rho_B)\le2+p_1mN+\mu(1-a)N$, and concavity gives $S(\rho_{AB})\ge\mu N$, so $I_c\le2+(p_1m-\mu a)N=2$. At $\varepsilon=c_0/(a+m)$ there is no longer a linear lower bound. For larger $\varepsilon$, mix in $2^{-N}I$ with a further weight $t>0$ that keeps the fidelity at least $1-\varepsilon$. Since $I_c$ is convex in the state and equals $-aN$ on $2^{-N}I$, we get $I_c\le2-taN$, which tends to minus infinity linearly in $N$.
+
+**Lower bound for the distillable entanglement.** Both sides measure the group label and compare, discarding disagreements and the tail group. Let $w_s$ be the probability that both obtain $s$, $\sigma_s$ the remaining state, $D_s$ the size of the group, $\Phi_s$ the maximally entangled state on it, and $f_s=\langle\Phi_s\rvert\sigma_s\lvert\Phi_s\rangle$. Coefficients within a group have ratio below $2^{1/N^2}$, so $\lvert\langle\Phi_s\vert\Psi_s\rangle\rvert^2\ge2^{-1/(2N^2)}$, the two states are within trace distance $0.6/N$, and $w_sf_s\ge p_s-0.6\,w_s/N$. Moreover $\log D_s\ge y_s$.
+
+Discard the groups with $D_s<N^2$, which contribute at most $2\log N$ to $\sum_sp_sy_s$. For the others, both sides apply a shared random $U\otimes\bar U$. This turns $\sigma_s$ into $\alpha\Phi_s+(1-\alpha)D_s^{-2}I$ with the same $f_s$, and $\alpha\ge f_s-1/(D_s^2-1)$. If $\alpha<0$, then $f_s<D_s^{-2}$ and discarding the group loses only $O(1)$. If $\alpha\ge0$, divide the basis vectors into $N$ blocks of $d=\lfloor D_s/N\rfloor$ each. Both sides measure the block label and compare, discarding disagreements and leftover vectors. Each block label retains a maximally entangled state of weight $\alpha d/D_s$ and noise of weight $(1-\alpha)d^2/D_s^2$, so the weighted sum of the coherent informations of the blocks is at least
+
+$$
+\alpha\frac{Nd}{D_s}\log d-(1-\alpha)\frac{Nd^2}{D_s^2}\log d-1\ \ge\ f_s\log D_s-O(\log N).
+$$
+
+Here we used $Nd/D_s\ge1-N/D_s$, $Nd^2/D_s^2\le1/N$ and $D_s\ge N^2$. Comparing block labels reduces the weight of the noise to about $1/N$ at a cost of only $O(\log N)$. Applying the hashing inequality $E_D\ge I_c$ (Devetak and Winter 2005, `Literature result, not formalized in this book`) to the state that carries the group and block labels gives
+
+$$
+E_D(\rho)\ \ge\ \sum_sp_sy_s-O(\log N).
+$$
+
+Let $\bar q=\bar y/(mN)$ and $r=\sum_sp_sy_s/(mN)$. Split every term of (1) in the proportions $y_s/(mN)$ and $1-y_s/(mN)$ and apply the Cauchy–Schwarz inequality to each part. This gives $\sqrt{1-\varepsilon}\le\sqrt{\bar qr}+\sqrt{(1-\bar q)(1-r)}$. Hence, when $\bar q>\varepsilon$,
+
+$$
+r\ \ge\ \Bigl(\sqrt{\bar q(1-\varepsilon)}-\sqrt{(1-\bar q)\varepsilon}\Bigr)^2 .
+$$
+
+The right-hand side is positive and non-decreasing in $\bar q$. If $\varepsilon<c_0/m$, fix $q'$ with $\varepsilon<q'<c_0/m$. For large $N$ we have $\bar q\ge q'$, so $r$ has a positive lower bound independent of $N$ and $E_D$ has a linear lower bound. Since $E_F\ge E_D$, so does $E_F$.
+
+**The threshold for the distillable entanglement cannot be raised.** If $\varepsilon\ge c_0/m$, then $q<1$ because $\varepsilon<1$. For the target $\Psi$ above, the product state $\lvert00\rangle$ has fidelity $1-q\ge1-\varepsilon$, while $E_D=E_F=0$. This completes the proof.
+
+When the target is maximally entangled ($c_0=m$), the problem reduces to isotropic states. Bounds on their entanglement of formation are given in Rains 1999, Lemma 1, and the exact value in Terhal and Vollbrecht 2000, Theorem 1 (`Literature result, not formalized in this book`).
+
+References: Devetak, I., and A. Winter. 2005. “Distillation of Secret Key and Entanglement from Quantum States.” *Proceedings of the Royal Society A* 461: 207–235. [doi:10.1098/rspa.2004.1372](https://doi.org/10.1098/rspa.2004.1372); used here are Theorems 10 and 15 of [arXiv:quant-ph/0306078](https://arxiv.org/abs/quant-ph/0306078). Rains, E. M. 1999. “Rigorous Treatment of Distillable Entanglement.” *Physical Review A* 60: 173–178. [doi:10.1103/PhysRevA.60.173](https://doi.org/10.1103/PhysRevA.60.173). Terhal, B. M., and K. G. H. Vollbrecht. 2000. “Entanglement of Formation for Isotropic States.” *Physical Review Letters* 85: 2625–2628. [doi:10.1103/PhysRevLett.85.2625](https://doi.org/10.1103/PhysRevLett.85.2625).
+
+## G.13 The Center of Scale Inversion and the Circle-Mode Weights It Selects {#sec-appendix-g-scale-inversion}
+
+This section proves the statements of [Section 39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md) on the center of inversion (`manual derivation`). Let $w_n=w_{-n}\in\mathbb C$ with $\sum_n\lvert w_n\rvert e^{-\pi tn^2}<\infty$ for every $t>0$. Write $\Theta_w(t)=\sum_nw_ne^{-\pi tn^2}$, take $\lambda>0$ and $\varepsilon=\pm1$, and consider the condition
+
+$$
+\Theta_w(t)=\varepsilon(\lambda t)^{-1/2}\,\Theta_w\!\left(\frac1{\lambda^2t}\right)\qquad(t>0).
+$$
+
+Evenness cannot be dropped, because $\Theta_w$ vanishes identically for an odd sequence.
+
+**Classification.** If $\lambda$ is not an integer, then $w=0$. If $\lambda=N$ is a positive integer, the condition holds if and only if $w$ has period $N$ and
+
+$$
+w_j=\frac{\varepsilon}{\sqrt N}\sum_{k\bmod N}w_k\cos\frac{2\pi jk}N\qquad(j\in\mathbb Z).
+$$
+
+The complex dimension of the solution space is $\lfloor N/4\rfloor+1$ for $\varepsilon=1$ and $\lfloor(N+2)/4\rfloor$ for $\varepsilon=-1$.
+
+**Shifting by one period.** Put
+
+$$
+U(t,x)=\frac{\varepsilon}{\sqrt{\lambda t}}\sum_nw_ne^{-\pi(x-n/\lambda)^2/t},\qquad
+V(t,x)=\sum_nw_ne^{-\pi tn^2}\cos(2\pi nx).
+$$
+
+On any compact set with $\operatorname{Re}t>0$ and $x\in\mathbb C$, the $n$-th term of either series is at most $C\lvert w_n\rvert e^{-\pi\delta n^2}$, where $C,\delta>0$ depend only on the compact set and $\lambda$. Both functions are therefore holomorphic, may be differentiated term by term, and satisfy $\partial_x^2u=4\pi\partial_tu$. The condition says $U(t,0)=V(t,0)$. Successive $t$-derivatives make all even spatial derivatives at $x=0$ equal, the odd ones vanish because $w$ is even, and both functions are entire in $x$, so $U=V$. Since $V$ has period one in $x$, $U(t,x+1)=U(t,x)$.
+
+Multiply both sides by $\varepsilon\sqrt{\lambda t}$ and let $t\downarrow0$. For $t\le1$ each term is at most its absolute value at $t=1$, so the limit may be taken term by term. The left side keeps only the term with $n=\lambda(x+1)$, the right side only the term with $n=\lambda x$. Take $x=j/\lambda$, so that the right side is $w_j$. If $\lambda$ is not an integer, neither is $j+\lambda$, the left side is zero, and every $w_j=0$. If $\lambda=N$, the result is $w_{j+N}=w_j$.
+
+**The criterion for periodic weights.** Let $w$ be even with period $N$ and write $\widehat w_m=\sum_{k\bmod N}w_k\cos(2\pi mk/N)$. Poisson summation over each residue class modulo $N$ gives
+
+$$
+\Theta_w(t)=\frac1{N\sqrt t}\sum_m\widehat w_m\,e^{-\pi m^2/(N^2t)}.
+$$
+
+With $s=1/(N^2t)$ the condition becomes $\sum_mc_me^{-\pi m^2s}=0$ for all $s>0$, where $c_m=N^{-1/2}\widehat w_m-\varepsilon w_m$ is a bounded even sequence. If $c$ is not zero, take a nonzero $c_m$ with $\lvert m\rvert$ least, multiply by $e^{\pi m^2s}$ and let $s\to\infty$ to reach a contradiction. The condition is therefore equivalent to $c_m=0$ for all $m$, which is the equation in the classification.
+
+**Dimensions.** The even sequences of period $N$ form a space of dimension $\lfloor N/2\rfloor+1$. On it the map $F:w\mapsto N^{-1/2}\widehat w$ satisfies $F^2=1$, and its trace is $N^{-1/2}\operatorname{Re}\sum_{j\bmod N}e^{2\pi ij^2/N}$. By the values of the Gauss sum this trace is $1,1,0,0$ for $N\equiv0,1,2,3\pmod4$ respectively. The sum and the difference of the dimensions of the two eigenspaces are thus known, which gives the stated formulas.
+
+**Calibrating the zero mode.** Let $\delta_n$ be $1$ for $N\mid n$ and $0$ otherwise. Since $F\delta=N^{-1/2}\cdot1$ and $F1=N^{1/2}\delta$, the sequence $\delta+\varepsilon N^{-1/2}\cdot1$ is an eigenvector for $\varepsilon$. Except for $N=1$, $\varepsilon=-1$, it is nonzero at $0$, and after calibration $w_0=1$ every weight with $N\nmid n$ equals $\varepsilon/(\sqrt N+\varepsilon)$. The calibrated solutions form an affine space of dimension one less than the eigenspace. For $\varepsilon=1$ the solution is unique if and only if $N\le3$. For $\varepsilon=-1$ there is no solution at $N=1$, and the solution is unique if and only if $2\le N\le5$. For $\varepsilon=1$ and $N\ge4$ the particular solution above is strictly positive and stays so under small perturbations along real eigenvectors, so restricting to nonnegative weights does not restore uniqueness.
+
+**Consequences.** If $w\ge0$ and $w\ne0$, then $\lvert w_j\rvert\le N^{-1/2}\sum_{k\bmod N}w_k=\varepsilon w_0$, hence $\varepsilon=1$ and every $w_j\le w_0$. For $\lambda=1$ the solutions with $\varepsilon=1$ are exactly the constant sequences, and $\varepsilon=-1$ leaves only zero. Nonzero weights that tend to zero satisfy the condition for no $\lambda$, because solutions are periodic. Finally, if $w\ne0$ satisfies $\Theta_w(t)=\kappa t^{-1/2}\Theta_w(c/t)$ with $c>0$, applying the relation twice gives $\kappa^2=c^{1/2}$, so such an inversion always has the form above with $\lambda=c^{-1/2}$ and $\varepsilon=\pm1$.
+
+---
+
+## G.14 Ray Calibration with Errors: Failure Probabilities and Record Errors {#sec-appendix-g-ray-calibration}
+
+This section proves the three finite-precision results in [@rem-ch39-luders-ray-calibration]: how well three rays, and how well two rays, control a two-dimensional block, and how the error accumulates in record probabilities. Everything is a `manual derivation` except where a literature result is cited.
+
+**Conventions.** Suppose the effect of an outcome is exactly a projection whose range $H_P\subseteq H$ has dimension two. Let $e_1,e_2$ be an orthonormal basis of $H_P$ and $e_\pm=(e_1\pm e_2)/\sqrt2$. On $H_P$ the branch is given by an isometry $V:H_P\to H\otimes E$ through $\Phi(\rho)=\operatorname{Tr}_E V\rho V^\dagger$, and the output may leave $H_P$. The failure probability of a unit vector $v\in H_P$ is
+
+$$
+D(v)=1-\langle v|\Phi(|v\rangle\langle v|)|v\rangle=\bigl\|\bigl((I-|v\rangle\langle v|)\otimes I\bigr)Vv\bigr\|^2 .
+$$
+
+Throughout, $0\le\delta\le1$ and $s=\sqrt\delta$.
+
+**Three rays: $D(v)\le9\delta$.** If $D(e_1),D(e_2),D(e_+)\le\delta$, then $D(v)\le9\delta$ for every unit vector $v$ in the block. Write $Ve_j=e_1\otimes V_{1j}+e_2\otimes V_{2j}+l_j$ with $l_j\in H_P^\perp\otimes E$, and put $g=(V_{21}-V_{12}+V_{22}-V_{11})/2$. The component of $Ve_+$ along $e_-$ is $-g$, so the three tests give $\|V_{21}\|^2+\|l_1\|^2\le\delta$, $\|V_{12}\|^2+\|l_2\|^2\le\delta$ and $\|g\|^2\le\delta$. For $v=\alpha e_1+\beta e_2$, the component of $Vv$ along the orthogonal direction $-\bar\beta e_1+\bar\alpha e_2$ in the block is
+
+$$
+f=\alpha(\alpha-\beta)V_{21}+\beta(\alpha-\beta)V_{12}+2\alpha\beta\,g ,
+$$
+
+and the part outside the block is $\alpha l_1+\beta l_2$. The sum of the squares of their norms is $D(v)$. The triangle inequality for the plane vector $(\|f\|,\|\alpha l_1+\beta l_2\|)$ gives
+
+$$
+\sqrt{D(v)}\le s\bigl[(|\alpha|+|\beta|)\max(1,|\alpha-\beta|)+2|\alpha\beta|\bigr].
+$$
+
+If $|\alpha-\beta|\ge1$, then $|\alpha-\beta|\le|\alpha|+|\beta|$ bounds the bracket by $1+4|\alpha\beta|\le3$. Otherwise it is at most $\sqrt2+1<3$. In both cases $D(v)\le9\delta$.
+
+The constant $9$ cannot be lowered. Let $\delta=\sin^2\theta\le1/4$, let $\sigma_1,\sigma_2,\sigma_3$ be the Pauli matrices, and take
+
+$$
+K_0=\cos\theta\,|e_+\rangle\langle e_+|+\cos3\theta\,|e_-\rangle\langle e_-|,\qquad
+K_1=\sin\theta\cos2\theta\,\sigma_2+2\mathrm{i}\sin\theta\cos^2\theta\,\sigma_3 .
+$$
+
+Direct multiplication gives $K_0^\dagger K_0+K_1^\dagger K_1=I$ and $D(e_1)=D(e_2)=D(e_+)=\delta$, while $D(e_-)=\sin^23\theta=\delta(3-4\delta)^2$. Its ratio to $9\delta$ tends to $1$ as $\delta\to0$.
+
+**Pauli coordinates.** From here on write $Vv=v\otimes k+\sum_j\sigma_jv\otimes\kappa_j+Lv$ with $k,\kappa_j\in E$, where $L$ is the part outside the block. Put $T=\sum_j\|\kappa_j\|^2$ and $L^\dagger L=\ell_0I+\sum_j\ell_j\sigma_j$. Positivity gives $|\ell|\le\ell_0$. For a real unit vector $r$, let $v_r$ be the state with Bloch vector $r$, let $(m,n,r)$ be a right-handed orthonormal frame, and put $N=m+\mathrm{i}n$. For $u\in\mathbb C^3$ write $u\cdot\kappa=\sum_ju_j\kappa_j$. Expanding $Vv_r$ and $V^\dagger V=I$ gives
+
+$$
+\begin{aligned}
+D(v_r)&=\|N\cdot\kappa\|^2+\ell_0+\ell\cdot r,\\
+D(v_r)+D(v_{-r})&=2\bigl(T+\ell_0-\|r\cdot\kappa\|^2\bigr),\\
+\|k\|^2+T+\ell_0&=1,\qquad 2\operatorname{Re}\langle k,\kappa_j\rangle=-w_j-\ell_j,
+\end{aligned}
+$$
+
+where $w_1=-2\operatorname{Im}\langle\kappa_2,\kappa_3\rangle$ and $w_2,w_3$ follow by cyclic permutation of the indices. In particular, $D(e_1)=\|\kappa_1+\mathrm{i}\kappa_2\|^2+\ell_0+\ell_3$, $D(e_2)=\|\kappa_1-\mathrm{i}\kappa_2\|^2+\ell_0-\ell_3$ and $D(e_+)=\|\kappa_2+\mathrm{i}\kappa_3\|^2+\ell_0+\ell_1$.
+
+**Four rays: $D(v)\le4\delta$.** If $e_-$ is tested as well, then
+
+$$
+D(v_r)+D(v_{-r})\le2(T+\ell_0)\le D(e_1)+D(e_2)+D(e_+)+D(e_-)\le4\delta .
+$$
+
+The constant $4$ cannot be lowered either. The operators $K_0=(1-\delta)I-\delta\sigma_2$ and $K_1=\sqrt{\delta(1-\delta)}\,(\sigma_1+\mathrm{i}\sigma_3)$ have failure probability $\delta$ on all four rays and $4\delta(1-\delta)$ on $(e_1+\mathrm{i}e_2)/\sqrt2$. A related published result is Lemma 5 of van Dam et al.: if a single-qubit channel moves each state of two antipodal pairs $\pm u,\pm v$ of pure states, with $u\perp v$ as Bloch vectors, by at most $\varepsilon$ in trace norm, then its superoperator-norm distance from the identity is at most $241\varepsilon$ (`literature result, not formalized in this book`).
+
+**Two rays: an error $\delta$ grows to order $\sqrt\delta$.** Assume only $D(e_1),D(e_+)\le\delta$ and put $Y=\bigl(s+\sqrt{4s+3\delta}\bigr)/2$. Then
+
+$$
+D(e_2)\le(2Y+s)^2+(3+2\sqrt2)\delta,\qquad
+D(v)\le\bigl((1+\sqrt2)Y+2s\bigr)^2+(4+2\sqrt2)\delta .
+$$
+
+As $\delta\to0$, $Y^2=\sqrt\delta\,(1+o(1))$, so the leading terms of the two bounds are $4\sqrt\delta$ and $(1+\sqrt2)^2\sqrt\delta$. For the proof put $g_1=\kappa_1+\mathrm{i}\kappa_2$ and $g_2=\kappa_2+\mathrm{i}\kappa_3$. Both have norm at most $s$, and $\kappa_1=g_1-\mathrm{i}\kappa_2$, $\kappa_3=\mathrm{i}\kappa_2-\mathrm{i}g_2$. Adding the constraints $2\operatorname{Re}\langle k,\kappa_j\rangle=-w_j-\ell_j$ for $j=1,3$ and substituting gives
+
+$$
+2\|\kappa_2\|^2=\operatorname{Re}\langle k,g_1-\mathrm{i}g_2\rangle+\operatorname{Re}\langle\kappa_2,g_2\rangle-\operatorname{Im}\langle g_1,\kappa_2\rangle+\tfrac12(\ell_1+\ell_3).
+$$
+
+The tests give $\ell_1,\ell_3\le\delta$. Hence $\|\kappa_2\|^2\le s+s\|\kappa_2\|+\delta/2$, that is, $\|\kappa_2\|\le Y$. For every $r$,
+
+$$
+N\cdot\kappa=N_1g_1-\mathrm{i}N_3g_2+(-\mathrm{i}N_1+N_2+\mathrm{i}N_3)\kappa_2,\qquad
+|-\mathrm{i}N_1+N_2+\mathrm{i}N_3|^2=2(1-r_1)(1-r_3)\le(1+\sqrt2)^2,
+$$
+
+and $|N_1|,|N_3|\le1$, so the part inside the block has norm at most $(1+\sqrt2)Y+2s$. For $e_2$ this part is $g_1-2\mathrm{i}\kappa_2$, of norm at most $2Y+s$. For the part outside the block, $\|Le_1\|\le s$ and $\|L(e_1+e_2)\|\le\sqrt2s$ give $\|Le_2\|\le(1+\sqrt2)s$, and therefore $\|Lv\|^2\le\|Le_1\|^2+\|Le_2\|^2\le(4+2\sqrt2)\delta$.
+
+Both leading terms are attained. Let $\delta\le1/2$ and $K=\bigl(\sqrt{4+\delta}-3s\bigr)/2$, so that $K^2+3Ks+2s^2=1$. Take
+
+$$
+K_0=KI+s(\sigma_1+\sigma_3),\qquad K_1=\sqrt{Ks}\,(-\mathrm{i}\sigma_1+\sigma_2+\mathrm{i}\sigma_3).
+$$
+
+Direct multiplication gives $K_0^\dagger K_0+K_1^\dagger K_1=I$, $D(e_1)=D(e_+)=\delta$ and $D(e_2)=4K\sqrt\delta+\delta$. On $\cos\frac{3\pi}8e_1-\sin\frac{3\pi}8e_2$ one finds $D=(1+\sqrt2)^2K\sqrt\delta$, and $K\to1$.
+
+**The trace distance of one update.** Suppose the three rays $e_1,e_2,e_+$ have failure probability at most $\delta$. For a unit vector $v$ in the block, let $\tau$ be half the trace norm of $\Phi(|v\rangle\langle v|)-|v\rangle\langle v|$. Then
+
+$$
+\tau\le3\sqrt\delta,\qquad \tau\le\sqrt{3\delta}+18\delta .
+$$
+
+For the first bound, project $Vv$ onto $v\otimes E$ and normalize. The resulting pure state is at trace distance $\sqrt{D(v)}$ from $Vv$, and the partial trace over $E$ does not increase trace distance. (If $D(v)=1$ the bound is trivial.) For the second, put $M=\Phi(|v\rangle\langle v|)-|v\rangle\langle v|$. It has trace zero, $\langle v|M|v\rangle=-D$, and it is positive semidefinite on $v^\perp$, so it has at most one negative eigenvalue. With $o$ the part of $Mv$ in $v^\perp$,
+
+$$
+\tau=-\lambda_{\min}(M)\le\tfrac D2+\sqrt{\tfrac{D^2}4+\|o\|^2}\le D+\|o\| .
+$$
+
+Write $Vv=v\otimes A+R$ with $R\in v^\perp\otimes E$, $\|R\|^2=D$, $A=k+a$ and $a=r\cdot\kappa$. Then $o$ is obtained by pairing the $E$ component of $R$ with $A$. The estimate has three steps.
+
+1. $D(e_1)+D(e_2)\le2\delta$ says that $\|\kappa_1\|^2+\|\kappa_2\|^2+\ell_0\le\delta$. Since $\|\kappa_2+\mathrm{i}\kappa_3\|\le s$, we have $\|\kappa_3\|\le\|\kappa_2\|+s$, and so $T+\ell_0\le\delta+(2s)^2=5\delta$.
+2. The contribution of $a$ to $\|o\|$ is at most $\|a\|\sqrt D$. From $D\le2(T-\|a\|^2+\ell_0)\le2(5\delta-\|a\|^2)$ we get $\|a\|\sqrt D\le\sqrt{25/2}\,\delta<3.54\,\delta$.
+3. For the contribution of $k$, write $\langle k,\kappa_j\rangle=\rho_j+\mathrm{i}t_j$, let $L_k$ be the operator obtained by pairing the $E$ component of $L$ with $k$, and put $L_k^\dagger L_k=\lambda_0I+\sum_j\lambda_j\sigma_j$ with $|\lambda|\le\lambda_0$. For every unit vector $u$ the Cauchy–Schwarz inequality gives $|w\cdot u|\le T$, so $|\rho|\le(|w|+|\ell|)/2\le(T+\ell_0)/2\le5\delta/2$. Since $\|k\|\le1$, pairing with $k$ does not increase the failure amplitudes in the tests. Hence $t_1^2+t_2^2+\lambda_0\le\delta$ and $t_2^2+t_3^2+\lambda_0+\lambda_1\le\bigl(s+\tfrac52\delta\bigr)^2$. Adding these and using $|\lambda\cdot r-\lambda_1|\le2\lambda_0$ and $\lambda_0\le\delta$ gives
+
+$$
+|t|^2-(t\cdot r)^2+\lambda_0+\lambda\cdot r\le2\delta+\bigl(s+\tfrac52\delta\bigr)^2\le\bigl(\sqrt{3\delta}+\tfrac52\delta\bigr)^2 .
+$$
+
+The left side is the squared norm of the contribution of $k$ without its $\rho$ part, and the $\rho$ part is at most $5\delta/2$. So the contribution of $k$ is at most $\sqrt{3\delta}+5\delta$.
+
+Altogether $\tau\le9\delta+3.54\,\delta+\sqrt{3\delta}+5\delta<\sqrt{3\delta}+18\delta$.
+
+The coefficient $\sqrt3$ cannot be lowered. Take a unit vector $e_3\in H$ orthogonal to the block, $H_s=s\bigl(|e_+\rangle\langle e_-|+|e_-\rangle\langle e_+|\bigr)-\mathrm{i}\sqrt2\,s\bigl(|e_3\rangle\langle e_-|-|e_-\rangle\langle e_3|\bigr)$, and the unitary update $e^{\mathrm{i}H_s}$. If $\lambda,\lambda'$ are independent with the spectral distribution of $H_s$ in the state $v$, then $|\langle v|e^{\mathrm{i}H_s}|v\rangle|^2=\mathbb E\cos(\lambda-\lambda')\ge1-\operatorname{Var}_v(H_s)$. The variance of $H_s$ is $\delta$ in each of $e_1,e_2,e_+$, so all three tests pass. On the other hand $H_se_-$ is orthogonal to $e_-$ and $H_s^2e_-=3\delta e_-$, so $e_-$ moves by trace distance $\sin\sqrt{3\delta}$ when $\sqrt{3\delta}\le\pi/2$.
+
+**Records of $n$ measurements.** Let the actual and the ideal Lüders instruments use the same initial state and the same projective effects. Suppose every outcome block has dimension at most two, every two-dimensional block satisfies the three-ray condition above, and the basis state of every one-dimensional block fails with probability at most $\delta$. Then the probabilities of any event in the record of $n$ measurements differ by at most
+
+$$
+(n-1)\min\bigl(3\sqrt\delta,\ \sqrt{3\delta}+18\delta\bigr).
+$$
+
+To prove this, replace the actual updates by ideal ones one at a time. Given the earlier record, the state is first projected onto a block and is a mixture of pure states of that block. By joint convexity, replacing this one update changes the state by a trace distance of at most the one-update bound above ($\sqrt\delta$ for a one-dimensional block). The remaining steps are identical and do not increase trace distance, and the probabilities of a record event differ by at most the trace distance. The update after the last measurement never enters the record, so $n-1$ replacements suffice. For $\delta=10^{-5}$ and $n=3$ the bound equals $0.01131\ldots$.
+
+Linear growth in $n$ does occur. On one two-dimensional block take the update $U=e^{\mathrm{i}s(\sigma_1+\sigma_3)}$, whose generator has variance $\delta$ on all three rays. Start in $(e_1+\mathrm{i}e_2)/\sqrt2$, repeat the same measurement $n-1$ times, and use the projection that best distinguishes the two final states as the last measurement. The probabilities differ by exactly $\sin\bigl((n-1)\sqrt{2\delta}\bigr)$ as long as $(n-1)\sqrt{2\delta}\le\pi/2$. For $n\ge3$, the best coefficient per update, which lies between $\sqrt2$ and $\sqrt3$, is not determined here.
+
+Reference: van Dam, W., F. Magniez, M. Mosca, and M. Santha. 2007. “Self-Testing of Universal and Fault-Tolerant Sets of Quantum Gates.” *SIAM Journal on Computing* 37 (2): 611–629. [doi:10.1137/S0097539702404377](https://doi.org/10.1137/S0097539702404377). The number and constant of Lemma 5 follow the preprint [arXiv:quant-ph/9904108](https://arxiv.org/abs/quant-ph/9904108).
