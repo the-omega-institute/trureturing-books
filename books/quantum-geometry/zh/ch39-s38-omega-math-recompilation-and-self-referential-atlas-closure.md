@@ -58,7 +58,7 @@ $$
   \mathbf{Q}_{\mathrm{phys}}(5d^8) \;=\; \mathbf{Q}(5d^{10}) - 2\,\mathbf{Q}(d_{x^2-y^2}) \;=\; \operatorname{diag}\!\Bigl(-\frac{4}{7},\; -\frac{4}{7},\; +\frac{8}{7}\Bigr) \;=\; \frac{12}{7}\,\operatorname{diag}\!\Bigl(-\frac{1}{3},\; -\frac{1}{3},\; +\frac{2}{3}\Bigr) \;\in\; \mathbb{Q}^{3\times 3}
   $$
 
-  （单电子均值 $\operatorname{diag}(-\frac{1}{14}, -\frac{1}{14}, +\frac{1}{7})$，单位标度规范方向张量为 $\operatorname{diag}(-\frac{1}{3}, -\frac{1}{3}, +\frac{2}{3})$）。因此，单个 $\mathrm{Au}^{3+}$（$5d^8$）配位中心及正交晶系（$Fdd2$）$\mathrm{Au}_2\mathrm{O}_3$ 单晶具有**本征强各向异性**；唯有对无择优取向的多晶 $\mathrm{Au}_2\mathrm{O}_3$ 粉末或快速翻滚溶液在射影三元群上执行旋转哈尔平均，无迹 $j = 2$ 谐波才正反相消归零 $\langle\mathbf{Q}\rangle_{\mathrm{Haar}} = \mathbf{0}_{3\times 3}$（宏观**统计各向同性**）。
+  （单电子均值 $\operatorname{diag}(-\frac{1}{14}, -\frac{1}{14}, +\frac{1}{7})$，单位标度规范方向张量为 $\operatorname{diag}(-\frac{1}{3}, -\frac{1}{3}, +\frac{2}{3})$）。因此，单个 $\mathrm{Au}^{3+}$（$5d^8$）配位中心及正交晶系（$Fdd2$）$\mathrm{Au}_2\mathrm{O}_3$ 单晶具有**本征强各向异性**；而对无择优取向的多晶 $\mathrm{Au}_2\mathrm{O}_3$ 粉末或快速翻滚溶液在射影三元群上执行旋转哈尔平均，无迹 $j = 2$ 谐波便正反相消归零 $\langle\mathbf{Q}\rangle_{\mathrm{Haar}} = \mathbf{0}_{3\times 3}$（宏观**统计各向同性**）。哈尔平均充分而非必要：有限旋转群的平均使每个无迹对称张量归零，当且仅当它是四面体、八面体或二十面体旋转群。循环群与二面体群保持主轴 $\mathbf{n}$ 的张量 $\mathbf{n}\mathbf{n}^{\mathsf T} - \frac{1}{3}I$ 不变；前三类都含四面体群，其二重轴消去非对角元，三重轴使对角元相等（`手工推导`）。
 
 ::: {.viz src="omega-math-recompilation-atlas-sandbox" preset="au3-d8-quadrupole-anisotropy-slice" height="540"}
 **$j = 2$ 有理谐波壳层：$\mathrm{Au}^+$（$5d^{10}$）满壳层球对称对比 $\mathrm{Au}^{3+}$（$5d^8$）平面四极切片实验卡（`au3-d8-quadrupole-anisotropy-slice`）。** 中央单座三维 $5d$ 角向密度壳（按密度呈紫至青色渐变）随琥珀手柄控制的移走电子数 $t$ 连续形变：$t = 0$（$\mathrm{Au}^+$ $5d^{10}$）时呈圆球且三条紫色坐标轴上的青色四极游标珠均停在 `Q = 0` 刻度环；停靠于 $t = 2$（$\mathrm{Au}^{3+}$ $5d^8$）时，被抽空的 $5d_{x^2-y^2}$ 凹槽上方浮起品红空穴瓣，青色游标珠在 $\pm z$ 轴外推至 $+8/7$、在 $\pm x, \pm y$ 轴内缩至 $-4/7$，精确读出 $\mathbf{Q}_{\mathrm{phys}}(5d^8) = \operatorname{diag}(-4/7, -4/7, +8/7)$；在舞台上开启“十二节点旋转平均”后，每根轴浮现 12 枚紫色旋转采样点并将青色游标均值精确拉回 $\langle\mathbf{Q}\rangle = \mathbf{0}$（特征标正定核与维数秩由 [`posSemidef_sum_character_kernel_iff`](lean:D5/S3/FiniteGroups/GroupAlgebra/UnitaryCharacterKernel.posSemidef_sum_character_kernel_iff) 与 [`finrank_span_sum_character_kernel`](lean:D5/S3/FiniteGroups/GroupAlgebra/CharacterKernelRank.finrank_span_sum_character_kernel) 锁定）。
@@ -179,7 +179,7 @@ $$
 :::
 
 ::: proof
-第 1 组由秩五格拉姆嵌入与单位四元数闭链连通非交换子群满射性、$\mathbb{H} \cong \mathbb{C}^2$ 辛旋量等距与秩一玻恩迹约化、双步切比雪夫归纳，以及 $w \mapsto z + \sin z$ 在闭圆盘上的压缩不动点解析逆与收敛半径 $> \frac{13}{4} > \pi$ 证得。第 2 组由正交归一基格拉姆核分解配伯恩赛德乘积满射定理（雅可比森稠密定理加舒尔引理）、加权迹配对非退化性、有向镖对合求和与欧拉维数计数，以及四面体上边缘四面分解配平均值抽屉原理给出。第 3 组由厄米分块配方法、正交幂等元交叉乘积归零、严格子空间链维数单调单射计数及自然数基数降链稳定引理导出。第 4 组由自然素指数账本的格罗滕迪克局部化泛性质、罗杰斯部分递归编码不动点包装、依值存在性见证提取，以及偶雅可比 $\theta$ 尾项指数衰减梅林积分拆分与留数消去完成。完整证明由 Lean 内核检查。
+第 1 组由秩五格拉姆嵌入与单位四元数闭链连通非交换子群满射性、$\mathbb{H} \cong \mathbb{C}^2$ 辛旋量等距与秩一玻恩迹约化、双步切比雪夫归纳，以及 $z + \sin z$ 在闭单位圆盘上的压缩不动点解析逆 $g$（在 $\lvert w\rvert < \frac{7}{4}$ 上解析）与端点函数 $y \mapsto \sin g(y/2)$ 在半径 $\frac{13}{4} > \pi$ 的圆盘上的幂级数展开证得。第 2 组由正交归一基格拉姆核分解配伯恩赛德乘积满射定理（雅可比森稠密定理加舒尔引理）、加权迹配对非退化性、有向镖对合求和与欧拉维数计数，以及四面体上边缘四面分解配平均值抽屉原理给出。第 3 组由厄米分块配方法、正交幂等元交叉乘积归零、严格子空间链维数单调单射计数及自然数基数降链稳定引理导出。第 4 组由自然素指数账本的格罗滕迪克局部化泛性质、罗杰斯部分递归编码不动点包装、依值存在性见证提取，以及偶雅可比 $\theta$ 尾项指数衰减梅林积分拆分与留数消去完成。完整证明由 Lean 内核检查。
 :::
 
 ::: {.remark #rem-ch39-hecke-ramanujan-ligand-kleene-literature title="晶体场 d⁸ 分裂、拉马努金图赫克谱界、克林递归定理与 FRACTRAN 文献及开放问题边界"}
