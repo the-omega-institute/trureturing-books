@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
 import { cjkLeftovers, openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
+const screen = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
 const T = await session();
 const { check } = T;
 const book = 'quantum-geometry';
@@ -162,7 +163,7 @@ async function math(p) {
   await click(card(0));
   const start = await click('[data-step="2"]');
   await nestedScale(p);
-  await materials(p,{...Object.fromEntries(seq(8).map(i => ['corner'+i,'#19f0ff'])),selection:'#ffc83d'});
+  await materials(p,{...Object.fromEntries(seq(8).map(i => ['corner'+i,screen.cyan])),selection:screen.amber});
   await edgeBits(p,2730);
   await switches(p);
   // Read the binary string from the most significant end. Count unequal present bits.
@@ -225,7 +226,7 @@ async function math(p) {
   await click(card(2));
   for (const n of [8,64]) {
     const s = await click('[data-size="'+n+'"]');
-    await materials(p,{frame0:'#19f0ff',body0:'#9d8cff',activeTooth:'#ffc83d',selection:'#ffc83d'});
+    await materials(p,{frame0:screen.cyan,body0:screen.violet,activeTooth:screen.amber,selection:screen.amber});
     eq('gear pair '+n,[s.max,await p.innerText('[data-size="'+n+'"]')],[n-1,(n-1)+' : '+n+' (LCM '+n*(n-1)+')']);
     eq('first remainder '+n,(await click('#next')).remainder,1);
     await appearance(p,'en','gear '+n);
@@ -304,7 +305,7 @@ async function math(p) {
         const agent = await click('[data-agent="'+i+'"]');
         eq('flip deep bit',agent.t,i);
         check('direction follows agent',(await p.innerText('#subtitle')).includes(expected[i] ? 'Right' : 'Left'));
-        eq('action color follows agent',await p.locator('#values .key dd').evaluate(el => getComputedStyle(el).color),
+        eq('action color follows agent',await p.locator('#readouts .key dd').evaluate(el => getComputedStyle(el).color),
           expected[i] ? 'rgb(255, 47, 208)' : 'rgb(25, 240, 255)');
       }
     }
@@ -345,7 +346,7 @@ async function memoryClicks(p,name) {
     }
   }
   await click('[data-push="1"]');
-  const pushed = await click('[data-memory-bit="8"]');
+  const pushed = await apply(p,'#ctlPanel [data-memory-bit="8"]');
   eq(name+' push ignores a high bit',[pushed.layers,pushed.choices[pushed.t]],[[42,0,256],false]);
   const tie = await click('[data-push="5"]');
   eq(name+' tie uses retained bit',tie.choices[tie.t],true);
@@ -362,7 +363,7 @@ async function disclosures(p,name) {
   const click = sel => apply(p,'#stops '+sel);
   for (const reveal of [0,1]) {
     await click('[data-reveal="'+reveal+'"]');
-    await materials(p,{outcome:reveal ? '#ff2fd0' : '#19f0ff',selection:'#ffc83d'});
+    await materials(p,{outcome:reveal ? screen.magenta : screen.cyan,selection:screen.amber});
     await appearance(p,'en','disclosure '+reveal);
     for (const [i,[own,pred]] of [[false,false],[false,true],[true,false],[true,true]].entries()) {
       const s = await click('[data-case="'+i+'"]');
@@ -380,8 +381,8 @@ async function geometry(p, name) {
   const info = await p.evaluate(() => {
     const stage = document.querySelector('#stage'), box = stage.getBoundingClientRect();
     const rect = sel => stage.querySelector(sel).getBoundingClientRect();
-    const handle = rect('#stageHandle'), head = rect('.hud-tl'), reset = rect('.hud-tr'), legend = rect('#legend');
-    const top = Math.max(head.bottom,reset.bottom);
+    const handle = rect('#stageHandle'), head = rect('.hud-tl'), stops = rect('.hud-tr'), legend = rect('#legend');
+    const top = Math.max(head.bottom,stops.bottom);
     const cv = stage.querySelector('canvas.solid-gl') || stage.querySelector('#cv');
     const tmp = document.createElement('canvas');
     tmp.width = cv.clientWidth;
@@ -396,10 +397,10 @@ async function geometry(p, name) {
     }
     const mark = TRV.solids[0].marks().find(m => m.key === 'selection');
     const gap = mark ? Math.hypot(handle.x+handle.width/2-mark.x,handle.y+handle.height/2-mark.y) : null;
-    const strip = document.querySelector('main.center > #stops.strip');
+    const strip = stage.querySelector('.hud-tr#stops');
     const bounds = strip.getBoundingClientRect();
     const buttons = [...strip.querySelectorAll('button')].filter(el => el.getClientRects().length);
-    const rows = [...document.querySelectorAll('main.center > *, #rail')].filter(el => el.getClientRects().length);
+    const rows = [...document.querySelectorAll('main.center > *, footer.rail')].filter(el => el.getClientRects().length);
     function collision(elements) {
       const boxes = elements.map(el => el.getBoundingClientRect());
       return boxes.some((a,i) => boxes.slice(i+1).some(b =>
@@ -412,19 +413,19 @@ async function geometry(p, name) {
     }).map(el => el.innerText);
     return {
       stops:buttons.length, figure:TRV.figure, clipped, collision:collision(rows) || collision(buttons),
-      fits:bounds.left >= 0 && bounds.right <= innerWidth &&
+      fits:bounds.left >= box.left && bounds.right <= box.right && bounds.top >= box.top && bounds.bottom <= box.bottom &&
         (!TRV.figure || rows.every(el => el.getBoundingClientRect().bottom <= innerHeight+1)),
       type:getComputedStyle(stage).containerType,
       scroll:document.documentElement.scrollWidth-innerWidth,
       extent:Math.max(r-l,b-t)/Math.min(tmp.width,tmp.height),
-      overlap: !(head.right <= reset.left || head.top >= reset.bottom || !reset.width)
+      overlap: head.right > stops.left && head.top < stops.bottom && head.bottom > stops.top
         || top > handle.top || handle.bottom > legend.top || handle.left < box.left || handle.right > box.right,
       gap, clearance:Math.min(t+box.top-top,legend.top-box.top-b),
       area:[l,t,r,b], height:box.height
     };
   });
   eq(name+' size container',info.type,'size');
-  check(name+' controls fit', (info.figure ? info.stops === 0 : info.stops > 0) &&
+  check(name+' controls fit', info.stops > 0 &&
     !info.clipped.length && !info.collision && info.fits,JSON.stringify(info));
   check(name+' framed solid',info.extent >= .54 && info.height >= 220 && info.scroll <= 0,JSON.stringify(info));
   check(name+' HUD clearance',!info.overlap && info.clearance >= 0,JSON.stringify(info));
@@ -538,12 +539,12 @@ async function interaction(p, i) {
   await verify('prev',0);
 }
 async function appearance(p, lang, i) {
-  const tokens = await p.evaluate(() => {
+  const keys = ['cyan', 'amber', 'magenta', 'violet', 'sigma', 'ink', 'void', 'stage', 'sheet', 'ok'];
+  eq('Shared screen tokens and palette', await p.evaluate(keys => {
     const root = getComputedStyle(document.documentElement);
-    return ['cyan','magenta','violet','amber'].map(key =>
-      [TRV.palette[key],root.getPropertyValue('--'+key).trim(),root.getPropertyValue('--tr-'+key).trim()]);
-  });
-  eq('shared palette '+lang+i,tokens,['#19f0ff','#ff2fd0','#9d8cff','#ffc83d'].map(x => [x,x,x]));
+    return keys.map(key => [root.getPropertyValue('--tr-' + key).trim(),
+      root.getPropertyValue(key === 'stage' ? '--stage-bg' : '--' + key).trim(), TRV.palette[key] ?? TRV.css('--tr-' + key)]);
+  }, keys), keys.map(key => Array(3).fill(screen[key])));
   if (lang === 'en') {
     eq('no CJK in English '+i,await cjkLeftovers(p),[]);
     eq('English text, labels and tooltips '+i,await p.evaluate(() => [
@@ -551,7 +552,7 @@ async function appearance(p, lang, i) {
       ...[...document.querySelectorAll('[aria-label],[title]')].flatMap(el => [el.getAttribute('aria-label'),el.title])
     ].filter(text => text && /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u.test(text))),[]);
   }
-  const screenshot = await p.screenshot();
+  const screenshot = await p.screenshot({ type: 'png' });
   const bad = await p.evaluate(async png => {
     const ctx = document.createElement('canvas').getContext('2d',{willReadFrequently:true});
     const colors = new Map();
@@ -600,21 +601,90 @@ async function appearance(p, lang, i) {
   },screenshot.toString('base64'));
   eq('no green anywhere '+lang+i,bad,[]);
 }
+async function shellChecks(p, closeId) {
+  const mismatches = await p.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    return Object.entries(tokens).filter(([key, value]) => root.getPropertyValue('--tr-' + key).trim() !== value);
+  }, screen);
+  check('All 22 screen tokens reach the page', Object.keys(screen).length === 22 && !mismatches.length, JSON.stringify(mismatches));
+  const missing = await p.evaluate(() => [
+    '.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+    '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+  ].filter(selector => !document.querySelector(selector)));
+  check('Standalone shell is complete', !missing.length, missing.join(' | '));
+  check('The lab has exactly five direct children in order', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    const expected = ['header.top', 'aside.col.deck', 'main.center', 'aside.col.side', 'footer.rail'];
+    return document.querySelectorAll('#app.app.lab').length === 1 && app.childElementCount === 5 &&
+      [...app.children].map(el => el.tagName.toLowerCase() + '.' + [...el.classList].join('.'))
+        .every((name, i) => name === expected[i]);
+  }));
+
+  const uniqueIds = () => {
+    const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+    return document.querySelectorAll('[id="infoBtn"]').length === 1 &&
+      document.querySelectorAll('aside.col.side #evidence #infoBtn').length === 1 &&
+      ids.length === new Set(ids).size;
+  };
+  check('One sidebar info button and unique IDs before opening the drawer', await p.evaluate(uniqueIds));
+  await p.click('#infoBtn');
+  check('One sidebar info button and unique IDs while the drawer is open', await p.evaluate(uniqueIds));
+  check('Info opens a centered modal and disables the page behind it', await p.evaluate(id => {
+    const drawer = document.querySelector('#drawer'), app = document.querySelector('#app');
+    const r = drawer.querySelector('.sheet').getBoundingClientRect();
+    return drawer.hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement.id === id && Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 &&
+      r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }, closeId));
+  const lastLink = p.locator('#drawer a[href]:visible').last();
+  for (const blur of [false, true]) {
+    const mode = blur ? ' after focus loss' : '';
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Shift+Tab');
+    check('Shift+Tab reaches the last visible drawer link' + mode, await lastLink.evaluate(el => el === document.activeElement));
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Tab');
+    check('Tab returns to Close' + mode, await p.evaluate(id => document.activeElement.id === id, closeId));
+  }
+  await p.keyboard.press('Escape');
+  check('Escape restores the app and opener focus', await p.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden === true && app.inert === false && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
+
 async function desktop(p) {
+  await shellChecks(p,'close');
   const zoomed = [];
-  check('standalone laboratory exposes comparison controls',await p.locator('#stops.strip').isVisible());
+  check('standalone laboratory exposes comparison controls',await p.locator('#stage > #stops.hud-tr').isVisible());
   await handleBounds(p);
   eq('native control accents',await p.evaluate(() => [...new Set(
     [...document.querySelectorAll('button,input,select')].map(el => getComputedStyle(el).accentColor)
   )]),['rgb(255, 200, 61)']);
   eq('ordered presets',await p.locator('[data-preset]').evaluateAll(nodes => nodes.map(b => b.dataset.preset)),presets);
   eq('no Lean links',await p.locator('[data-lean-gid]').count(),0);
+  T.check('Visible sidebar evidence matches the drawer without duplicate IDs', await p.evaluate(() => {
+    const side = [...document.querySelectorAll('aside.col.side .lean')];
+    const copy = document.querySelectorAll('#drawer .drawer-evidence .lean');
+    return side.length > 0 && side.length === copy.length && !document.querySelector('.drawer-evidence [id]') &&
+      side.every((box, i) => {
+        const rect = box.getBoundingClientRect();
+        const css = getComputedStyle(box);
+        return box.closest('#evidence') && rect.width > 0 && rect.height > 0 &&
+          css.visibility === 'visible' && css.display !== 'none' && Number(css.opacity) > 0 &&
+          box.className === copy[i].className && box.textContent === copy[i].textContent;
+      });
+  }));
   eq('evidence classes',await p.locator('#drawer .lean').evaluateAll(nodes =>
     nodes.map(b => b.classList[1])),['num','model','argued','open']);
   for (const lang of ['zh','en']) {
     await apply(p,'[data-lang-set="'+lang+'"]');
     eq('index breadcrumb '+lang,await p.innerText('header .crumb[href="../"]'),
-      lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations');
+      lang === 'zh' ? '◂ 可视化索引' : '◂ VISUALIZATIONS');
     eq('ARIA '+lang,await p.locator('#stage').evaluate(el =>
       ['role','aria-label','data-aria-en','aria-keyshortcuts'].map(a => el.getAttribute(a))),
       ['region',lang === 'zh' ? '二进制齿轮三维实验' : 'Binary gears in three dimensions','Binary gears in three dimensions','Space a d w s + - r']);
@@ -627,7 +697,7 @@ async function desktop(p) {
       if (lang === 'zh' && i === 4) {
         for (const reveal of [0,1]) {
           await apply(p,'[data-reveal="'+reveal+'"]');
-          const text = await p.innerText('#values');
+          const text = await p.innerText('#readouts');
           check('Chinese disclosure '+reveal,text.includes(reveal ? '公开 0' : '保密') && !/[A-Za-z]/.test(text),text);
         }
       }
@@ -640,7 +710,7 @@ async function desktop(p) {
     check('drawer opens '+lang,await p.locator('#drawer #close:focus').isVisible());
     check('modal stays centered outside the lab '+lang,await p.locator('#drawer').evaluate(drawer => {
       const box = drawer.querySelector('.sheet').getBoundingClientRect();
-      return drawer.matches(':modal') && !drawer.closest('.app.lab') &&
+      return !drawer.hidden && drawer.querySelector('.sheet[role=dialog][aria-modal=true]') && !drawer.closest('.app.lab') &&
         Math.abs(box.left + box.width/2 - innerWidth/2) < 1 && Math.abs(box.top + box.height/2 - innerHeight/2) < 1;
     }));
     const scale = await p.innerText('#drawer .model');
@@ -741,7 +811,7 @@ async function offscreenClock(p) {
 
 async function switches(p) {
   const click = selector => apply(p,'#stops '+selector);
-  eq('switches in high-to-low order',await p.locator('#stops [data-bit]').evaluateAll(
+  eq('switches in high-to-low order',await p.locator('#ctlPanel [data-bit]').evaluateAll(
     buttons => buttons.map(b => +b.dataset.bit)),seq(12).reverse());
   for (const h of [0,42,2715,4095,2730]) {
     const s = await click('[data-h="'+h+'"]');
@@ -751,7 +821,7 @@ async function switches(p) {
   let h = 2730;
   for (const i of seq(12).reverse()) {
     const selector = '[data-bit="'+i+'"]';
-    const s = await click(selector);
+    const s = await apply(p,selector);
     h ^= 2**i;
     eq('pointer bit '+i,[s.h,s.stage,s.playing,await p.locator('#stage:focus').count(),await p.getAttribute(selector,'aria-pressed')],
       [h,2,false,1,String(Boolean(h & 2**i))]);
@@ -810,7 +880,7 @@ async function frames() {
       const frame = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+preset,{viewport:{width:334,height:500}});
       await settle(frame);
       const initial = await frame.evaluate(readClock);
-      check('cited figure hides comparison controls '+lang+i,await frame.locator('#stops.strip').isHidden());
+      check('cited figure shows comparison controls '+lang+i,await frame.locator('#stage > #stops.hud-tr button:visible').first().isVisible());
       check('visible figure starts '+lang+i,initial.playing,JSON.stringify(initial));
       await frame.evaluate(() => TRV.kit.pause());
       if (i === 1 && lang === 'en') {
@@ -819,7 +889,7 @@ async function frames() {
           const short = t % 2 ? 5 : 2;
           eq('cited ring positions at step '+t,(await frame.locator('#legend span').allTextContents()).slice(0,2),
             ['Period 6 · '+long,'Period 2 · '+short]);
-          await materials(frame,{['ring'+long]:'#d4efff',['ring'+short]:'#d4efff'});
+          await materials(frame,{['ring'+long]:screen.ink,['ring'+short]:screen.ink});
         }
       }
       for (const [width,height] of [[1440,900],[390,844],[360,500],[334,500]]) {
@@ -833,7 +903,7 @@ async function frames() {
             .filter(el => el.getClientRects().length).map(el => el.id)];
         }),[2,2,'stage','tour']);
         check('figure fits '+lang+width+i,await frame.evaluate(() =>
-          TRV.figure && document.documentElement.scrollHeight <= innerHeight && document.querySelector('#rail').getBoundingClientRect().bottom <= innerHeight+1));
+          TRV.figure && document.documentElement.scrollHeight <= innerHeight && document.querySelector('footer.rail').getBoundingClientRect().bottom <= innerHeight+1));
       }
       await appearance(frame,lang,'figure '+i);
       if (lang === 'en' && i === 0) {
@@ -960,7 +1030,7 @@ try {
     [initial.card,initial.stage,await page.evaluate(readClock),initial.h,await page.inputValue('#word')],
     [presets[0],stillTicks[0],{playing:false,t:stillTicks[0]},2730,'2730']);
   await appearance(page,'en','initial load');
-  check('visible dyadic benchmark',(await page.innerText('#values')).includes('2^116 ≈ 8.31 × 10^34'));
+  check('visible dyadic benchmark',(await page.innerText('#readouts')).includes('2^116 ≈ 8.31 × 10^34'));
   await math(page);
   await desktop(page);
   await page.context().close();

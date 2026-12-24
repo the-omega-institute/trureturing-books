@@ -1,119 +1,72 @@
-body { --muted: color-mix(in srgb, var(--dim) 60%, var(--ink)); }
-.app.lab { transform: translateZ(0); }
-.brand .crumb { text-transform: none; }
-.brand h1 { margin: 0; font: 700 23px/1.2 var(--font-display); letter-spacing: 0; }
-.brand .tagline, .status > span, .lab .note, .lab .tour .what, .ro dt { color: var(--muted); }
-.brand .tagline { margin: 0; }
-#rail h2 { font: 600 14px var(--font-display); color: var(--cyan); }
-#presets { grid-template-columns: minmax(0, 1fr); }
-#presets .preset { display: grid; grid-template-columns: 25px 1fr; padding: 12px; gap: 4px 8px; }
-#presets kbd { grid-row: span 2; color: var(--muted); font: 12px var(--font-data); }
-#presets .code { letter-spacing: 0; font: 600 14px var(--font-data); }
-#presets .cn { font-size: 14px; }
-#detail, #presetNote { font-size: 14px; line-height: 1.55; margin-bottom: 0; overflow-wrap: anywhere; }
-.lab :focus-visible, #drawer :focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
-#stage {
-  container-type: size; height: 100%; min-height: max(260px, var(--hud-min-height, 0px));
-  --muted: color-mix(in srgb, var(--ink) 76%, var(--stage-bg));
-  color: var(--ink);
+/* Composite text separately to prevent green LCD fringes in Chromium. */
+.app.lab, .drawer :is(.sheet, .row) > *, .preset, .chip { will-change: opacity; }
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2 { text-transform: none; }
+.preset .code, .preset .cn, .lean, .sheet { overflow-wrap: anywhere; }
+.lean > :not(.ok) { min-width: 0; }
+.drawer-evidence { margin-top: 14px; }
+#stage { container-type: size; }
+.hud-tl .big { color: var(--sigma); }
+.handle {
+  position: absolute; z-index: 3; width: 32px; height: 32px; padding: 0;
+  transform: translate(-50%, -50%); touch-action: none; cursor: grab;
+  border: 0; border-radius: 50%; color: var(--amber); background: transparent;
 }
+/* Back both edges of the amber ring without tinting the geometry inside it. */
+.handle::before, .handle::after { content: ""; position: absolute; border-radius: inherit; pointer-events: none; }
+.handle::before { inset: -2px; border: 6px solid var(--tr-void-deep); }
+.handle::after { inset: 0; border: 2px solid currentColor; }
+.handle:active { cursor: grabbing; }
+.handle:active::after { border-width: 3px; }
+.handle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.stage.still .handle, :root[data-shot] .handle, :root[data-thumb-mode] .handle { display: none; }
+
+.hud-tr .chip { font-family: var(--font-data); letter-spacing: 0; text-transform: none; }
+.hud-tr .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--tr-void-deep); box-shadow: none; }
+.stage.still #stops, :root[data-shot] #stops, :root[data-thumb-mode] #stops { display: none; }
+@container (max-width: 620px) {
+  .hud-tr { max-width: calc(100% - 36px); gap: 3px; }
+  .hud-tr .chip { padding: 3px 5px; font-size: 10px; }
+  .hud-tl { left: 12px; max-width: calc(100% - 24px); line-height: 1.3; }
+  .hud-bl { inset-inline: 12px; bottom: 10px; gap: 3px 10px; line-height: 1.3; }
+}
+
+#ctlPanel label { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+#ctlPanel output { font: 12px var(--font-data); color: var(--amber); }
+#ctlPanel input[type=range] { margin-block: 4px; }
+#ctlPanel select { width: 100%; border: 1px solid var(--line-hot); background: var(--panel-solid); padding: 5px; }
+#ctlPanel select + label { margin-top: 8px; }
+dl.ro .key dd { color: var(--cyan); font-size: 18px; }
+dl.ro .v dd { color: var(--violet); }
+
 #stage canvas { clip-path: inset(var(--top) 0 var(--bottom)); }
-/* Rasterize the still labels on transparent layers to avoid LCD color fringes on CJK glyphs. */
-:root[data-shot] #stage :is(.hud-tl, .hud-bl) { transform: translateZ(0); }
-#stage .hud-tl .big { font-size: 18px; color: var(--ink); letter-spacing: 0; }
-#caption { font: 14px/1.45 var(--font-body); color: var(--muted); }
-#stage .hud-bl { display: grid; gap: 6px; }
-#staircase { font: 14px/1.4 var(--font-data); }
-#drop { color: var(--cyan); font-size: 16px; }
-#spectrum {
-  width: 100%; table-layout: fixed; border-collapse: collapse;
-  border-top: 1px solid var(--line-hot); font: 14px/1.3 var(--font-data);
-}
-#spectrum :is(th, td) { padding: 0; text-align: center; }
-#spectrum th:first-child { width: 5em; text-align: left; color: var(--muted); }
-#weightRow [aria-current] { color: var(--amber); }
-#rateRow td { font-weight: 700; }
-#result { color: var(--ink); font: 600 16px/1.35 var(--font-data); }
-#legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
-#legend span { display: inline-flex; align-items: center; gap: 5px; }
-#stage .handle {
-  position: absolute; z-index: 5; transform: translate(-50%, -50%);
-  width: 40px; height: 40px; padding: 0; border-radius: 50%; touch-action: none;
-  background: transparent; border: 0;
-  cursor: ew-resize;
-}
-#stage .handle:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
-@container (max-height: 240px) {
-  #stage .handle:focus-visible { outline-offset: -6px; }
-}
-:root:is([data-shot], [data-thumb-mode]) #stageHandle { display: none; }
-.lab .strip { height: 98px; order: 1; }
-/* Comparison controls share the host strip's visibility. */
-#stops { display: flex; justify-content: center; height: auto; gap: 10px; order: 0; }
-#stops > div:not([hidden]) { display: flex; flex: 1; gap: 4px; max-width: 540px; }
-#stops .chip {
-  flex: 1; min-height: 36px; padding: 4px 2px; letter-spacing: 0;
-  text-transform: none; font: 600 12px/1.25 var(--font-body);
-}
-#stops .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); box-shadow: none; }
-#stops small { display: block; font: 11px/1.3 var(--font-data); }
-#stops #modes .chip, #stops #seeds .chip, #stops #budgets .chip { font-family: var(--font-data); }
-:root:is([data-shot], [data-thumb-mode]) #stops { display: none; }
-.lab .strip canvas { height: 66px; flex: 1; }
-.lab .strip .head h2, .lab .tour .what b { letter-spacing: 0; font-size: 12px; text-transform: none; }
-#summary { font: 12px var(--font-data); color: var(--ink); }
-#evidence { display: flex; flex-direction: column; gap: 10px; }
-#evidence > * { flex: none; }
-#evidence .chip, #drawer .chip { min-height: 36px; letter-spacing: 0; }
-#controls label { display: flex; justify-content: space-between; margin: 8px 0 4px; }
-#controls input, #controls select, #tamper { width: 100%; }
-#controls input { accent-color: var(--amber); }
-#controls output { font-family: var(--font-data); color: var(--amber); }
-#controls select { border: 1px solid var(--panel-edge); background: var(--panel); color: var(--ink); padding: 6px; font: inherit; }
-#controls .chips { margin: 10px 0; }
-#controls .chip { flex: 1; padding-inline: 5px; }
-#gateSeeds .chip { white-space: normal; }
-#controls [hidden] { display: none; }
-#bits .chip { font: 600 16px var(--font-data); }
+#stops > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+#stops small { display: block; font: inherit; }
+#controls .chips { margin-block: 8px; }
+#controls .chip { flex: 1; padding-inline: 4px; letter-spacing: 0; }
+#bits .chip { font: 600 14px var(--font-data); }
 #bits .chip:nth-child(even):not(:last-child) { margin-right: 5px; }
 #bits .chip[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); box-shadow: none; }
+#tamper { width: 100%; }
 #tamper[aria-pressed="true"] { background: var(--magenta); border-color: var(--magenta); box-shadow: none; }
-#readouts { row-gap: 12px; }
-#readouts dt { font-size: 12px; }
-#readouts .key { border-color: var(--cyan); }
-#readouts .key dd { font-size: 20px; color: var(--cyan); }
-#readouts .v dd { color: var(--violet); }
-#drawer { width: min(740px, 95vw); max-height: 94vh; padding: 0; background: var(--sheet); color: var(--ink); border: 1px solid var(--panel-edge); }
-#drawer::backdrop { background: color-mix(in srgb, var(--void-deep) 78%, transparent); }
-#drawer .sheet { padding: 0 18px 18px; overflow-wrap: anywhere; }
-#drawer header { position: sticky; top: 0; background: var(--sheet); display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
-#drawer header h2 { margin: 0; font-size: 16px; }
-#drawer .lean { display: grid; grid-template-columns: auto minmax(0, 1fr); color: var(--muted); font-size: 13px; }
-#drawer .lean.model { border-color: var(--line-hot); }
-#drawer .lean.model .ok { color: var(--ink); }
-@container (max-width: 530px) or (max-height: 420px) {
-  #stage .hud-tl { left: 10px; max-width: calc(100% - 20px); gap: 0; }
-  #stage .hud-tl .big { font-size: 14px; }
-  #stage .hud-bl { inset-inline: 10px; bottom: 7px; gap: 3px; }
-  #caption, #result, #staircase, #spectrum { font-size: 12px; }
-  #drop { font-size: 13px; }
-  #legend { font-size: 11px; gap: 3px 8px; }
-  #legend span { gap: 3px; }
-}
+#staircase, #result { font: 12px/1.35 var(--font-data); }
+#drop { color: var(--cyan); }
+.hud-bl { display: grid; gap: 4px; }
+#legend { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+#legend span { display: inline-flex; align-items: center; gap: 5px; }
+#spectrum { width: 100%; table-layout: fixed; border-collapse: collapse; border-top: 1px solid var(--line-hot); font: 11px/1.3 var(--font-data); }
+#spectrum :is(th, td) { padding: 0; text-align: center; }
+#spectrum th:first-child { width: 5em; text-align: left; color: var(--dim); }
+#weightRow [aria-current] { color: var(--amber); }
+#rateRow td { font-weight: 700; }
+
+.lab .strip { height: 112px; }
+.lab .strip canvas { height: 72px; flex: 1; }
 @media (max-width: 1080px) {
-  .app.lab > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
-  #stage { min-height: 280px; }
-  .lab .strip { height: 90px; }
-  .lab .tbtn { min-width: 34px; height: 36px; }
+  .lab .strip, :root[data-embed]:not([data-figure]) .lab .strip { height: auto; }
+  .lab .strip canvas { flex: none; }
 }
 @media (max-width: 600px) {
-  .brand h1 { font-size: 17px; }
-  .brand .tagline { font-size: 12px; }
-  .status > span { display: none; }
-  .lab .transport, .lab .clock { gap: 3px; }
-  .lab .clock .tau { font-size: 12px; min-width: 42px; }
+  .clock .tau { font-size: 14px; }
+  .transport, .clock { gap: 4px; }
 }
-:root[data-embed] .app.lab > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; }
-:root[data-embed] #stage { min-height: 250px; }
-:root[data-figure] .lab .tour .tour-note { max-height: none; }
-:root[data-embed]:not([data-figure]) .lab .strip { height: 90px; }
