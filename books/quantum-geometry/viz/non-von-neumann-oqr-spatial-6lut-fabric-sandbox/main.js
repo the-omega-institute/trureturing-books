@@ -355,7 +355,7 @@ const architectures = [
     values: [
       ['无 PC · 局部余量检查', 'PC-free local residual check'],
       ['ChairAddr64 与原位 ChairTile64', 'ChairAddr64 and in-place ChairTile64'],
-      ['正交布线、Posit[X] 保留进位与 PrimeZeck64 无进位', 'Orthogonal wiring, Posit[X] carry-save and carry-free PrimeZeck64'],
+      ['正交布线、Posit[X] 保留进位，PrimeZeck64 各素数轴之间无进位', 'Orthogonal wiring, Posit[X] carry-save, and PrimeZeck64 with no carries between prime axes'],
       ['OrthoLisp-64 · 52+12 位语法树 · Klein 位 3', 'OrthoLisp-64 · 52+12-bit AST · Klein bit 3'],
       ['OQR-0 生成同序逻辑 6-LUT INIT', 'OQR-0 yields the same-order logical 6-LUT INIT']
     ]

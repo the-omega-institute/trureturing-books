@@ -283,7 +283,7 @@ The full proof is checked by the Lean kernel.
 
 For general eventual quasipolynomial behavior in parametric integer programming, see [Shen, Theorem 1.3](https://arxiv.org/abs/1510.01343) and [Bogart, Goodrick and Woods, Corollary 1.16](https://arxiv.org/abs/1608.08520). The theorem above gives a sufficient even period and the existence of an onset. The least period and an explicit upper bound on the onset are outside its conclusion.
 
-For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a complementary pair gives $\delta=0$ and $\rho=5$. A manual derivation uses that pair to bound $P(r)\le0$. Increasing $r$ by two keeps the old probes and preserves their parity, so $-P(r)$ eventually stabilizes on both parity classes. The exact timing criterion then gives an eventual increase of $10$ ticks for a width shift of two. Widths two and four require $11$ and $22$ ticks. Their difference exceeds the eventual increment by one tick.
+For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a complementary pair gives $\delta=0$ and $\rho=5$, and a width shift of two eventually adds $10$ ticks. Widths two and four require $11$ and $22$ ticks. Their difference exceeds the eventual increment by one tick. These are manual derivations. The example after [@thm-ch38-cooperative-fill-shift-certificate] gives the exact tick for every width.
 
 A single period and stabilization width suffice for all the sign families with the same number of bilateral axes.
 
@@ -345,7 +345,7 @@ Comparing $q$ iterations of the proposed shift with $r$ iterations of the known 
 The full proof is checked by the Lean kernel.
 :::
 
-Any verified affine tail recurrence can supply $q,K,c$ to the same computation. For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a direction is feasible if its first sign is positive or the last three signs are all positive. Put $u=b-1$. The complementary feasible pair guarantees savings of at least $2u$ at every probe. If $u$ is even, the probe with every coordinate $u/2$ reaches this bound. If $u$ is odd and $u\ge3$, the probe with first coordinate $(u-3)/2$ and last three coordinates $(u-1)/2$ does so as well. At $b=2$, taking the first sign positive allows each of the last three signs to save one, and the all-zero probe bounds the savings by three. Thus the timing criterion gives $F_2=11$ and $F_b=5b+2$ at every other positive width, with $p=1$ and $B_\ast=3$.
+Any verified affine tail recurrence can supply $q,K,c$ to the same computation. For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a direction is feasible if and only if its first sign is positive or the last three signs are all positive. Put $u=b-1$. The complementary feasible pair guarantees savings of at least $2u$ at every probe. If $u$ is even, the probe with every coordinate $u/2$ reaches this bound. If $u$ is odd and $u\ge3$, the probe with first coordinate $(u-3)/2$ and last three coordinates $(u-1)/2$ does so as well. At $b=2$, taking the first sign positive allows each of the last three signs to save one, and the all-zero probe bounds the savings by three. Thus the timing criterion gives $F_2=11$ and $F_b=5b+2$ at every other positive width, with $p=1$ and $B_\ast=3$.
 
 With right margins $(3,2,2,2)$ and the same left margins and distance, the parity-family theorem gives $F_b=5b+2+\lfloor(b-1)/4\rfloor$. The least shift is $4$ with gain $21$, and the recurrence starts at width $1$.
 

@@ -349,13 +349,13 @@ const firewalls = {
   zh: [
     'I · 历史锁定。past′₃ = now₃，每拍可改写历史的自由度为 0 位。',
     'II · 当拍零瞬移。指令写入喉口，最早到下一拍才能改变公开位置。',
-    'III · 亚视界隐私。近邻只读取公开位置，读不到本地六位喉口。光锥每拍最多沿立方体传播 1 条棱。',
+    'III · 亚视界隐私。近邻当拍只读取公开位置，读不到本地六位喉口；挡不住事后推断，公开运动会露出那套门在该位置的输出。光锥每拍最多沿立方体传播 1 条棱。',
     'IV · 方向编译与运动学钟慢。初态真空、两拍零场时，最小翻转税等于目标跨轴数。翻转带宽为 12 时，跨 0 至 3 轴的固有时滴答数依次为 [12, 6, 4, 3]。',
   ],
   en: [
     'I · Historical lock. past′₃ = now₃ leaves 0 bits of freedom to rewrite history in a single tick.',
     'II · No same-tick teleportation. A command writes to the throat and can affect public positions only from the next tick onward.',
-    'III · Sub-horizon privacy. Nearest neighbors read only public positions. The local six-bit throat stays private. The light cone advances at most 1 cube edge per tick.',
+    'III · Sub-horizon privacy. Within a tick, nearest neighbors read only public positions, not the local six-bit throat. Later inference is not blocked: public motion reveals the output of the gates at that position. The light cone advances at most 1 cube edge per tick.',
     'IV · Directional compilation and kinematic time dilation. From vacuum with zero field for both ticks, the minimum flip tax equals the number of target axes. With a flip bandwidth of 12, crossing 0 to 3 axes gives [12, 6, 4, 3] proper-time beats.',
   ],
 };

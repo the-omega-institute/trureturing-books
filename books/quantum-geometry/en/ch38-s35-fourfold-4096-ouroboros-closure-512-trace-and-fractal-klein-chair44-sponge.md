@@ -90,7 +90,7 @@ Four-phase Ouroboros closure scrubber (`8 → 64 → 4096 → 8'`): scrub $\lamb
 Paired `448 ⇄ 448` throat convection and `×65` Cassini harmonic hub: verify zero net cut flux across $8 \leftrightarrow 56$ under uniform detailed balance alongside the exact scaling $(1, 21, 42) \mapsto (1, 1365, 2730)$ locking $\mathtt{0xAAA}_{16} = 2730$ (`NUM` / `MODEL`).
 :::
 
-   If the factor $\frac{4096-1}{64-1}=4^3+1$ above is replaced by the general $4^r+1$ with $r\ge1$, the only value of the form $F_nF_{n+2}$ with $n\ge1$ is $65$, at $r=3$ (`manual derivation`). By Cassini's identity, even $n$ would require $F_{n+1}^2=4^r+2$, which is impossible modulo $4$; odd $n$ requires $F_{n+1}=2^r$, and since $4\mid F_m$ forces $F_6=8\mid F_m$ while $16\mid F_m$ forces $F_{12}=144\mid F_m$, the only power of $2$ greater than $1$ at an even index is $F_6=8$.
+   If the factor $\frac{4096-1}{64-1}=4^3+1$ above is replaced by the general $4^r+1$ with $r\ge1$, the only value of the form $F_nF_{n+2}$ with $n\ge1$ is $65$, at $r=3$ (`manual derivation`). By Cassini's identity, even $n$ would require $F_{n+1}^2=4^r+2$, which is impossible modulo $4$; odd $n$ requires $F_{n+1}=2^r$, and since $4\mid F_{n+1}$ forces $F_6=8\mid F_{n+1}$ while $16\mid F_{n+1}$ forces $F_{12}=144\mid F_{n+1}$, the only power of $2$ greater than $1$ at an even index is $F_6=8$.
 
 The histogram of the frame is $[1, 21, 42]$ at depth three and $[1, 189, 3906]$ at depth six. **What is it at depth $m$, and what decides the field degree of a single face?** The answer is written in the subdivision address of the face, and it depends only on which nonzero letters the address uses.
 

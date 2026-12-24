@@ -1023,7 +1023,7 @@
         r = regimeOf(m);
       if (state.lens) return L(`对照（MODEL）：把 ${COUPLED.length} 个耦合模态与 ${GHOSTS.length} 个幽灵当作外部世界；它们的读数与本页相同。`, `Contrast (MODEL): the ${COUPLED.length} coupled modes and ${GHOSTS.length} ghosts taken as an external world; their readouts are the same.`);
       if (r === 'audit' || r === 'absorb') return L(`第一步：${COUPLED.length} 个耦合模态各是 𝒮 中节点的整数倍，读数相同，折回 𝒮；|𝒮| = ${F.carrier} 不变。`, `Step one: each of the ${COUPLED.length} coupled modes is a multiple of a node of 𝒮 with its readout; they fold back, |𝒮| = ${F.carrier} stays.`);
-      if (r === 'quotient') return L(`第二步：${GHOSTS.length} 个幽灵对 𝒮 的读数全是 0，落在同一根纤维上；商掉它，ℰ⊥ = ∅。`, `Step two: the ${GHOSTS.length} ghosts read 0 on all of 𝒮 and share one fibre; the quotient drops it, ℰ⊥ = ∅.`);
+      if (r === 'quotient') return L(`第二步：${GHOSTS.length} 个幽灵对 𝒮 的读数全是 0，并成商里的一个剩余类；按约定删去它（MODEL），ℰ⊥ = ∅。`, `Step two: the ${GHOSTS.length} ghosts read 0 on all of 𝒮 and merge into one residual class of the quotient; a convention deletes it (MODEL), ℰ⊥ = ∅.`);
       return L(
         `第三步：镜头进入 K₀，${F.shares.n} 个潜伏节点环绕四周成为星空；平均可见份额 ${both(F.shares.visible)}。`,
         `Step three: the camera enters K₀ and ${F.shares.n} latent nodes surround it as a sky; mean visible share ${both(F.shares.visible)}.`
@@ -1139,7 +1139,7 @@
       const fig = {
         audit: pair('外部审计：品红点在球外，紫星在球里。', 'Outside audit: magenta points outside, violet stars inside.'),
         absorb: pair('品红耦合模态沿虚线折回各自的紫星。', 'The magenta coupled modes fold back onto their stars.'),
-        quotient: pair('品红幽灵汇成一点后消失：ℰ⊥ = ∅。', 'The magenta ghosts meet in one point and vanish.'),
+        quotient: pair('品红幽灵汇成一个剩余类，按约定删去：ℰ⊥ = ∅。', 'The magenta ghosts merge into one residual class, deleted by convention.'),
         turning: pair('镜头进入青色核，紫星退向四周。', 'The camera enters the cyan core; the stars recede.'),
         gaze: pair('核内视角：紫色星空环绕青色核。', 'Inside the core: a violet sky surrounds the cyan core.')
       }[r];
