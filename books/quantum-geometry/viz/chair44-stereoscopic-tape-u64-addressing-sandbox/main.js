@@ -678,11 +678,10 @@ function mount() {
   const { TRV } = window;
   const { kit, L } = TRV;
   const $ = (id) => document.getElementById(id);
-  const state = { preset: tileId, t: 0, sample: 0, lens: 'num', expanded: false };
+  const state = { preset: tileId, t: 0, sample: 0, lens: 'num' };
   let transition;
   let initialized = false;
   const stage = $('stage');
-  const handle = $('stageHandle');
   const scrub = $('scrubHandle');
   const sampleSelect = $('sample');
   const camera = { canvas: $('cv'), wheel: false, onChange: () => paint() };
@@ -704,11 +703,17 @@ function mount() {
   function rows(id, data) {
     $(id).replaceChildren(...data.map(([label, value], i) => {
       const row = document.createElement('div');
-      if (id === 'readouts' && i === 0) row.className = 'key';
       const dt = document.createElement('dt');
       const dd = document.createElement('dd');
       dt.textContent = label;
-      dd.textContent = value;
+      if (i === 0 && id === 'readouts') {
+        row.className = 'key';
+        dd.appendChild(document.createElement('b')).textContent = value;
+      } else {
+        row.className = i === 1 ? 'c' : i === 2 ? 'm' : 'v';
+        if (id === 'ledger' || String(value).length > 14) row.classList.add('wide');
+        dd.textContent = value;
+      }
       row.append(dt, dd);
       return row;
     }));
@@ -874,7 +879,6 @@ function mount() {
 
   function updateContent() {
     const data = cardsData[state.preset];
-    stage.toggleAttribute('data-address', state.preset === addressId);
     $('stageTitle').textContent = L(...data.title);
     $('plotTitle').textContent = L(...data.plot);
     $('shell').hidden = state.preset !== peelId;
@@ -1018,17 +1022,6 @@ function mount() {
   sampleSelect.addEventListener('change', () => setSample(Number(sampleSelect.value)));
   $('rew').addEventListener('click', () => setTime(0));
 
-  function setExpanded(expanded) {
-    stopTransition();
-    state.expanded = expanded;
-    stage.classList.toggle('is-expanded', expanded);
-    handle.setAttribute('aria-expanded', String(expanded));
-    handle.setAttribute('aria-label', expanded ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
-    handle.firstElementChild.textContent = expanded ? '↙' : '⛶';
-    scene.refresh();
-  }
-
-  handle.addEventListener('click', () => setExpanded(!state.expanded));
   scrub.addEventListener('keydown', (e) => {
     if (e.key !== ' ' && e.code !== 'Space') return;
     e.preventDefault();
@@ -1050,31 +1043,48 @@ function mount() {
   });
   scrub.addEventListener('lostpointercapture', () => { drag = undefined; });
 
-  const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+  for (const group of $('evidence').querySelectorAll(':scope > .basis')) {
+    $('drawerEvidence').append(group.cloneNode(true));
+  }
+  for (const box of $('evidence').querySelectorAll(':scope > .lean')) {
+    $('drawerNotes').append(box.cloneNode(true));
+  }
+  TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
   function pause() {
     stopTransition();
     clock.pause();
   }
   $('infoBtn').addEventListener('click', pause);
-  $('drawer').addEventListener('keydown', (e) => {
-    if (e.key !== 'Tab') return;
-    const controls = Array.from($('drawer').querySelectorAll('button, a[href]')).filter((el) => el.getClientRects().length);
-    const edge = e.shiftKey ? controls[0] : controls.at(-1);
-    if (document.activeElement !== edge) return;
-    e.preventDefault();
-    (e.shiftKey ? controls.at(-1) : controls[0]).focus();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.expanded && !drawer.isOpen()) {
-      setExpanded(false);
-      handle.focus({ preventScroll: true });
+  const drawerEl = $('drawer'), appEl = $('app');
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // The shell tries to focus the opener before the observer clears inert.
+      if (wasInert) $('infoBtn').focus();
     }
-  });
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+
+  const drawerControls = 'a[href], button, input, select, textarea, [tabindex]';
+  document.addEventListener('keydown', (ev) => {
+    if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const items = [...drawerEl.querySelectorAll(drawerControls)].filter(el =>
+      el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+    const first = items[0], last = items.at(-1);
+    if (!items.length || !drawerEl.contains(document.activeElement) || document.activeElement === (ev.shiftKey ? first : last)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first)?.focus();
+    }
+  }, true);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   TRV.onLang(() => {
     stopTransition();
     updateContent();
-    handle.setAttribute('aria-label', state.expanded ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
   });
 
   if (TRV.still) stage.classList.add('still');

@@ -1,6 +1,68 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { session, stageFirstChecks, settle, overflowX, cjkLeftovers, labelOverlaps, playsAfter } from '../../../../tools/node/viz-testkit.mjs';
-import { readLock } from '../../../../tools/node/viz-common.mjs';
+import { readLock, TOKENS_JSON } from '../../../../tools/node/viz-common.mjs';
+
+async function shellChecks() {
+  await settle(page);
+  const { screen } = JSON.parse(readFileSync(TOKENS_JSON, 'utf8'));
+  const shell = await page.evaluate(tokens => {
+    const css = getComputedStyle(document.documentElement);
+    const required = [
+      '.app.lab > header.top', '.app.lab > aside.col.deck', '.app.lab > main.center',
+      '.app.lab > aside.col.side', '.app.lab > footer.rail',
+      '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+      '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+      '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+      '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+    ];
+    const evidence = [...document.querySelectorAll('aside.col.side #evidence .lean')];
+    return {
+      mismatches: Object.keys(tokens).filter(key => css.getPropertyValue('--tr-' + key).trim() !== tokens[key]),
+      missing: required.filter(selector => !document.querySelector(selector)),
+      standalone: !TRV.embed,
+      infoButtonCount: document.querySelectorAll('[id="infoBtn"]').length,
+      sideInfoButtonCount: document.querySelectorAll('aside.col.side #evidence #infoBtn').length,
+      forbidden: document.querySelectorAll('#stage.is-expanded, #palette, .tr-paper').length,
+      visible: evidence.length > 0 && evidence.every(el => {
+        const style = getComputedStyle(el);
+        return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+      })
+    };
+  }, screen);
+  check('All 22 screen tokens match the theme', Object.keys(screen).length === 22 && !shell.mismatches.length, shell.mismatches.join(', '));
+  check('The canonical lab shell is complete', !shell.missing.length, shell.missing.join(', '));
+  if (shell.standalone) {
+    check('The standalone lab has exactly one #infoBtn in the sidebar evidence',
+      shell.infoButtonCount === 1 && shell.sideInfoButtonCount === 1,
+      'infoBtn=' + shell.infoButtonCount + ', side=' + shell.sideInfoButtonCount);
+  }
+  check('No expanded stage, palette or paper layer', shell.forbidden === 0);
+  check('All sidebar evidence boxes are visible', shell.visible);
+
+  await page.locator('#infoBtn').click();
+  check('The drawer opens with the lab inert', await page.evaluate(() => {
+    const app = document.querySelector('#app');
+    return !document.querySelector('#drawer').hidden && app.inert && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement === document.querySelector('#closeInfo');
+  }));
+  check('The sheet is centered on both axes and at most 760 px wide plus borders', await page.locator('.drawer .sheet').evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 && r.width > 0 && r.width <= 760 + 2;
+  }));
+  await page.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps to the last visible drawer link', await page.locator('#drawer a[href]:visible').last()
+    .evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  check('Tab wraps to the close button', await page.locator('#closeInfo').evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Escape');
+  check('Escape closes the drawer and restores the lab and opener', await page.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden && !app.inert && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
 
 const book = 'quantum-geometry', id = 'discrete-nested-gr-qm-selfref-universe-sandbox';
 const cards = [
@@ -36,12 +98,22 @@ const slide = async (selector, value) => {
 const hero = () => page.locator('#readouts .key dd').innerText();
 
 await T.goto(book, id, '?lang=en');
-await settle(page);
+await shellChecks();
 const audit = await page.evaluate(() => NESTED_DEBUG.audit);
 const focused = sel => page.locator(sel).evaluate(el => el === document.activeElement);
 await page.focus('#infoBtn');
 await page.keyboard.press('Enter');
 check('keyboard opens drawer on close button', await focused('#closeInfo'));
+check('theory dialog mirrors visible evidence without duplicate IDs', await page.evaluate(() => {
+  const side = [...document.querySelectorAll('#evidence .lean')];
+  const dialog = document.querySelector('#drawer .sheet[role="dialog"]');
+  const copies = [...dialog.querySelectorAll('#drawerNotes .lean, #drawerEvidence .lean')];
+  const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+  return dialog.checkVisibility() && new Set(ids).size === ids.length &&
+    side.length === copies.length && side.every((box, i) => box.checkVisibility() &&
+      box.className === copies[i].className && box.innerText === copies[i].innerText &&
+      box.querySelector('a')?.href === copies[i].querySelector('a')?.href);
+}));
 await page.keyboard.press('Shift+Tab');
 check('reverse Tab wraps to last declaration', await focused('#drawer .basis .lean:last-child a'));
 await page.keyboard.press('Tab');
@@ -130,6 +202,17 @@ for (const b of [0, 1, 85, 255]) {
 }
 
 await pick(1);
+// Open in the same task as the change, before a queued animation frame can run.
+const vacuumNotes = await page.evaluate(() => {
+  document.querySelector('#mass0').click();
+  document.querySelector('#infoBtn').click();
+  return [...document.querySelectorAll('#drawerNotes > .lean')].map(el => el.textContent);
+});
+await settle(page);
+check('Vacuum immediately replaces the core explanation in the drawer',
+  vacuumNotes.some(text => text.includes('In vacuum')) && equal(vacuumNotes, await page.locator('#evidence > .lean').allTextContents()) &&
+  await page.locator('#drawerNotes [id]').count() === 0);
+await page.keyboard.press('Escape');
 const words = [0n, 257n, 0x50500000505n];
 const masses = [0, 2, 8];
 check('one site distinguishes octant roughness from parity loss',
@@ -284,6 +367,18 @@ for (const lang of ['zh', 'en']) for (const [view, width, height] of [['desk',14
     check(tag + ' layout', (await overflowX(p)) <= 0 && !(await labelOverlaps(p)).length &&
       (view === 'embed' ? !info.strip && info.height <= height + 1 : info.strip), JSON.stringify(info));
     if (lang === 'en') check(tag + ' translated', !(await cjkLeftovers(p)).length);
+  }
+  if (view === 'desk') {
+    await p.setViewportSize({ width: 1081, height: 500 });
+    await p.locator('[data-preset="' + cards[0] + '"]').click();
+    await settle(p);
+    check(lang + ' short desktop keeps the front label clear of the legend and handle', await p.evaluate(() => {
+      const label = document.querySelector('.tags .tag.c-cy:not([hidden])').getBoundingClientRect();
+      const legend = document.querySelector('#legend').getBoundingClientRect();
+      const handle = document.querySelector('#stage .handle').getBoundingClientRect();
+      return label.width > 0 && label.bottom < legend.top &&
+        (label.left > handle.right || label.right < handle.left || label.top > handle.bottom || label.bottom < handle.top);
+    }));
   }
   await p.context().close();
 }
