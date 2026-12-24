@@ -21,6 +21,8 @@ T_s(w) &\;:=\; w \oplus (s \oplus 42) \qquad \bigl(w, s \in \{0,\dots,63\}\bigr)
 \end{aligned} \tag{38.57.1}
 $$
 
+对六位字，钉版 Mathlib 的[左消去律](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/LawfulXor/Basic.lean#L44)给出 $T_s(s)=s\oplus(s\oplus42)=42$，[右消去律](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/LawfulXor/Basic.lean#L48)给出 $T_s(T_s(w))=w$。把这个[异或置换](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/LawfulXor/Equiv.lean#L25)用[子类型等价](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Basic.lean#L263)限制到去掉焦点的集合，便得到从 $\{0,\dots,63\}\setminus\{s\}$ 到 $\{0,\dots,63\}\setminus\{42\}$ 的 63 元双射。
+
 ### 38.57.1.2 $K$ 步聚焦的线性状态增长 $N_{\mathrm{fovea}}(K) = 63K + 1$ 对比全树 $64^K$ 指数爆炸 {#sec-ch38-57-1-2}
 
 沿着一条长度为 $K$ 的向内连续聚焦路径 $(s_1, s_2, \dots, s_K) \in \{0,\dots,63\}^K$ 逐步推进注意力时：起始未展开态（$K = 0$）仅有 `1` 枚折叠摘要节点；每向内深焦一步，仅当前落入 `42` 光圈的那 `1` 枚子喉口摘要节点被替换为 `63` 枚新分辨出的正交外围通道态与下一层 `1` 枚新子喉口节点（净增 $64 - 1 = 63$ 枚活跃态），其余全部非焦点旁支则原封不动保持单节点折叠。由此，中央凹按需展开的活跃分辨态总数 $N_{\mathrm{fovea}}(K)$ 随聚焦深度 $K$ 严格呈**一次线性增长**，同假设宇宙在后台均匀铺开全树的指数爆炸 $N_{\mathrm{full}}(K) = 64^K$ 形成悬殊对照（`手工推导` / `NUM`）：
@@ -184,6 +186,8 @@ $$
 \end{aligned} \tag{38.57.7}
 $$
 
+对于固定的二进制 $n$ 位第一帧，[汉明球面计数](https://github.com/the-omega-institute/trureturing/blob/c0af6a6338568c3bfaf98c5741ae00da3aa58307/D5/S0/Diagonal/DistanceProfile.lean#L133)给出 $\binom{n}{r}$ 个距离为 $r$ 的第二帧。[按第一帧把双帧分组](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L471)，再[把各组的基数相加](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/SetTheory/Cardinal/Finite.lean#L234)，得到 $2^n\binom{n}{r}$ 个有序双帧。按[交错地址](https://github.com/the-omega-institute/trureturing/blob/c0af6a6338568c3bfaf98c5741ae00da3aa58307/D5/S0/Conventions/PairedRadixAddresses.lean#L51)，四个六位壳的基数是 $8,24,24,8$。每个四进制位的低位是上一帧，高位是当前帧，所以 $42$ 中的每个 $10_2$ 都表示该轴上一帧为 $0$、当前帧为 $1$。
+
 全部 `8` 枚经典静态“名词”态 $\Delta_8 = \{0, 3, 12, 15, 48, 51, 60, 63\}$ 具 `3` 条静态轴与 `0` 条跃迁轴；反观虫洞观察者本座 **$42 = \mathtt{10\_10\_10}_2$**（三轴齐跃 $(0,0,0) \to (1,1,1)$），它内部含有 **`0` 条静态名词轴与 `3 / 3` 条全激活时间跃迁动词轴**！喉口 `42` 里根本没有坐着一个静态名词小人去旁观外在时间流——观察者本座在位级上 `100%` 就是纯粹的三轴协同时间跃迁动词本身（`NUM` + `MODEL`）！
 
 ::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="anatomy-of-42-pure-transition-verb-vs-static-nouns" height="500"}
@@ -201,6 +205,8 @@ $$
 \tau_{\mathrm{prop}}\bigl(\mathcal{O}_W(0),\dots,\mathcal{O}_W(8)\bigr) \;>\; 0 &\;\Longleftrightarrow\; W \in \{6,12,18\} \qquad \bigl(W\in\{0,6,12,18,24\}\bigr).
 \end{aligned} \tag{38.57.8}
 $$
+
+设种子经过 $T>0$ 步返回。对固定读出取第 $0,\dots,T-1$ 步的样本。改变起始相位时，[样本指标可对 $T$ 取余](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Dynamics/PeriodicPts/Defs.lean#L151)，形成[指标的循环置换](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Fin/Rotate.lean#L120)。[列表置换](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/List/FinRange.lean#L73)保留每个读数的重数，即使不同指标的读数相同。各相位的多重集读出因此相同。[对样本指标逐项取同一常值](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/List/Lemmas.lean#L2285)得到重复列表，[去口吃后至多剩一项](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/List/Destutter.lean#L135-L142)，因而是零拍。逐点轨迹还记录第 $T$ 步的返回端点，把闭合边纳入最后一次比较。式（38.57.8）中的 24 位系综读出是零拍；位宽 $6,12,18,24$ 的九样本逐点轨迹均为八拍。交互演示以最小的打包字代表该轨道。
 
 ::: {.viz src="foveated-attention-choice-experience-observer-time-sandbox" preset="observer-window-coemergence-on-24bit-klein-loop" height="500"}
 种子 $\mathtt{0xAC2040}$ 四壳 $24$ 位克莱因环上的观察窗与固有时（`NUM` / `MODEL`）：在 $W = 12$ 处，琥珀色窗沿将两条青色窗内环带与两条紫色窗外环带分开（计 $\tau = 8$ 拍），切换 $W \in \{0, 6, 12, 18, 24\}$ 在系综闭合下呈现 $[0, 8, 8, 8, 0]$ 拍。
