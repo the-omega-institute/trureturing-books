@@ -30,7 +30,7 @@ Coherent wave reception in wave physics and read-only pointer dereferencing in t
 
 ## 38.16.2 Constant Information Rate $\mathcal{R}_\Omega \equiv 1$ and Radical-Free Isotropic Rational Cayley Gravitational Dilation {#sec-ch38-16-2}
 
-Why does an observer's clock run more slowly near a large mass? Starting from a constant total information-processing rate and isotropic rational coordinates, the irrational square root of textbook Schwarzschild dilation resolves into an exact rational fraction:
+Why does an observer's clock run more slowly near a large mass? Starting from a constant total information-processing rate and isotropic rational coordinates, the square root of textbook Schwarzschild dilation is absorbed into the coordinate, and the clock rate becomes an exact rational fraction in the coordinate parameter:
 
 1. **Three-Way Additive Unit Bandwidth Partition $\mathcal{R}_\Omega \equiv 1$**: Anchored on the Fubini–Study sequential orthogonal record ceiling $N \le \frac{4ET}{\pi\hbar}$ (Item 3 of [@thm-ch38-constant-rate-qram-speedlimit-anchors], [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)) alongside the rational unit-circle partition $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ and rational Schur square completion (Items 1–2 of [@thm-ch38-constant-rate-omega-axiom-free-anchors]), every observer shares a constant total information-processing rate normalized to $\mathcal{R}_\Omega \equiv 1$ per master comparison beat. Dividing the exterior Schwarzschild proper-time line element by $c^2 dt^2$ yields an exact **additive three-way unit budget**:
 
@@ -65,7 +65,7 @@ Why does an observer's clock run more slowly near a large mass? Starting from a 
    \kappa_{\mathrm{self}}(\mu) \;=\; 1 - \frac{4\mu}{(1 + \mu)^2} \;=\; \frac{(1 + \mu)^2 - 4\mu}{(1 + \mu)^2} \;=\; \left(\frac{1 - \mu}{1 + \mu}\right)^2 \quad \Longrightarrow \quad \frac{\Delta\tau}{\Delta t}\bigg|_{\kappa_{\mathrm{kin}}=0} \;=\; \frac{1 - \mu}{1 + \mu} \;\in\; \mathbb{Q} \cap [0, 1]!
    $$
 
-   Two clean algebraic facts stand out immediately:
+   The root has not vanished; it has moved into $\mu$: at a rational $\frac{r}{r_s} > 1$, $\mu$ is rational if and only if the hovering clock rate is, that is, exactly when $\frac{r}{r_s} = \frac{1}{1 - X^2}$ with $X \in \mathbb{Q} \cap (0, 1)$, and $X$ is then that clock rate; at $\frac{r}{r_s} = \frac{3}{2}$, by contrast, $\mu = 2 - \sqrt{3}$ and the clock rate is $\frac{1}{\sqrt{3}}$ (`manual derivation`). Two clean algebraic facts stand out immediately:
 
    - When $\mu = p^2/q^2$ for nonzero homogeneous integers $(p, q)$, $\frac{1 - \mu}{1 + \mu} = \frac{q^2 - p^2}{p^2 + q^2} = \operatorname{cayleyX}(p, q)$ and $\sqrt{\kappa_{\mathrm{mass}}} = \frac{2\lvert pq\rvert}{p^2 + q^2} = \lvert\operatorname{cayleyY}(p, q)\rvert$, matching literally the Cayley unit-circle identity [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit) in Item 1 of [@thm-ch38-constant-rate-omega-axiom-free-anchors];
    - Better still, because $(1 - \mu)^2 + 4\mu = (1 + \mu)^2$ holds identically for **every rational $\mu \in \mathbb{Q} \cap [0, 1]$**—even non-square rationals such as $\mu = \frac{1}{3}$ or $\mu = \frac{1}{2}$ where $\kappa_{\mathrm{mass}} = \frac{3}{4}$ or $\frac{8}{9}$ is non-square—both the first-order proper-clock rate $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu}$ and (for every $\mu > 0$) the areal ratio $\frac{r}{r_s} = \frac{(1+\mu)^2}{4\mu}$ remain **100% radical-free exact rationals**:
