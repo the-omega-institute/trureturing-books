@@ -11707,6 +11707,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier": {
+      "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
+      "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
+      "kind": "theorem",
+      "statement_id": "sha256:7c58e7e4c97f458b1a95c9bed6ade17d1a56731df7aac2c5130c9ab307d9b6d1",
+      "line": 333,
+      "signature": "theorem complementary_fill_shift_classifier {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hOpp : ∃ σ : Fin d → Bool, feasible left right D σ ∧ feasible left right D (fun i => !(σ i))) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ConvexFillRate.complementary_iff_origin": {
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.complementary_iff_origin",
