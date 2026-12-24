@@ -112,7 +112,7 @@ $$
 
 1. **极小忠实记忆**：取 $M_1 = \{s_0, s_1, s_2\}$，令 $r_1(0_L) = r_1(0_R) = s_0$、$r_1(1) = s_1$、$r_1(2) = s_2$。读出与更新均因子化，且唯一商映射 $\theta_1 : \operatorname{im}(r_1) \to \operatorname{CompletedState}(F', q')$ 是双射；
 2. **带冗余区分与不可达标签的记忆**：取五元记忆集 $M_2 = \{a_0, b_0, c_1, d_2, u_{\mathrm{idle}}\}$，令 $r_2(0_L) = a_0$、$r_2(0_R) = b_0$、$r_2(1) = c_1$、$r_2(2) = d_2$，诱导更新把 $a_0, b_0 \mapsto c_1 \mapsto d_2 \mapsto d_2$ 且 $u_{\mathrm{idle}} \mapsto u_{\mathrm{idle}}$，读出因子将 $a_0, b_0, c_1 \mapsto 0$、$d_2, u_{\mathrm{idle}} \mapsto 1$。此时两条因子化前提依然严格成立！但请注意两点：(i) 标签 $u_{\mathrm{idle}} \notin \operatorname{im}(r_2)$ 从未被底层状态命中，$r_2$ 对 $\theta_2$ 在 $u_{\mathrm{idle}}$ 处的取值毫无约束，因此唯一因子映射必须定义在实际像 $\operatorname{im}(r_2) = \{a_0, b_0, c_1, d_2\}$ 上而非整个 $M_2$ 上；(ii) 在 $\operatorname{im}(r_2)$ 上，$\theta_2(a_0) = \theta_2(b_0) = [0_L]$ **不是单射**——因为 $r_2$ 保留了预测无关的冗余区分 $a_0 \neq b_0$，而 $\theta_2$ 恰恰负责把这份冗余折叠到极小预测商上；
-3. **过度粗粒化的失效记忆**：取二元集 $M_3 = \{m_{01}, m_2\}$，令 $r_3(0_L) = r_3(0_R) = r_3(1) = m_{01}$、$r_3(2) = m_2$。虽然当前读出仍可因子化（$m_{01} \mapsto 0,\, m_2 \mapsto 1$），但 $r_3(F'(0_L)) = r_3(1) = m_{01} \neq m_2 = r_3(2) = r_3(F'(1))$，两个同记忆态一步之后走向不同记忆态，违反更新因子化，因而不存在到预测完备商的分解映射。
+3. **过度粗粒化的失效记忆**：取二元集 $M_3 = \{m_{01}, m_2\}$，令 $r_3(0_L) = r_3(0_R) = r_3(1) = m_{01}$、$r_3(2) = m_2$。虽然当前读出仍可因子化（$m_{01} \mapsto 0,\, m_2 \mapsto 1$），但 $r_3(F'(0_L)) = r_3(1) = m_{01} \neq m_2 = r_3(2) = r_3(F'(1))$，两个同记忆态一步之后走向不同记忆态，违反更新因子化。到预测完备商的分解映射在此也不存在，因为 $r_3(0_L) = r_3(1)$，而两者的完整未来轨迹 $(0, 0, 1, \dots)$ 与 $(0, 1, 1, \dots)$ 不同；一般地，这样的分解映射存在当且仅当 $\ker(r) \le \ker(\operatorname{completeItinerary}(F, q))$，两条因子化合起来是它的充分条件而非必要条件。
 
 记实际像 $\operatorname{im}(r) := \{m \in M \mid \exists x \in X,\; r(x) = m\}$，以及伴随满射 $\tilde{r} : X \to \operatorname{im}(r)$（$x \mapsto r(x)$）。定理 [`predictive_memory_minimal_quotient`](lean:D5/S3/ObserverMemory/RefinementClosure/PredictiveMemoryMinimalQuotient.predictive_memory_minimal_quotient) 给出了预测完备商作为一切合法预测记忆共同极小商目标的泛性质：
 
@@ -188,7 +188,7 @@ $$
 在交换加法群 $\operatorname{UniversalSolenoid}$ 上逐点定义 $k_{\alpha\beta}(u) := s_\beta(u) - s_\alpha(u)$、$k_{\beta\gamma}(u) := s_\gamma(u) - s_\beta(u)$ 与 $k_{\alpha\gamma}(u) := s_\gamma(u) - s_\alpha(u)$。由同态保减法得各差映射的投影均为零；群消去律确立加法关系与唯一性；逐点消去中间项 $-s_\beta(u) + s_\beta(u) = 0$ 即得余循环恒等式。完整证明由 Lean 内核检查。
 :::
 
-认识论边界说明：定理中的参数类型 $U$ 完全任意，不附带开覆盖或连续截面假设；隐藏差 $k_{\alpha\beta}(u)$ 是 $\ker(\operatorname{projection})$ 中的相容线程群元（按 $\mathbb{N}_+$ 索引），不能混同于单个实数辐角差。更关键的是，[@thm-apph-hidden-fiber-cocycle] 恰恰说明仅凭同一圆周投影**无法**反推出隐藏螺线管线程，且绝不能宣称任意抽象系统的预测完备商 $\operatorname{CompletedState}(F, q)$ 都会自动同构于泛螺线管。
+认识论边界说明：定理中的参数类型 $U$ 完全任意，不附带开覆盖或连续截面假设；隐藏差 $k_{\alpha\beta}(u)$ 是 $\ker(\operatorname{projection})$ 中的相容线程群元（按 $\mathbb{N}_+$ 索引），不能混同于单个实数辐角差。更关键的是，[@thm-apph-hidden-fiber-cocycle] 只断言同投影提升的差落在 $\ker(\operatorname{projection})$ 中，仅凭圆周投影**无法**反推出隐藏螺线管线程则是因为这个核非平凡：各 $\operatorname{realFlow}(n)$（$n \in \mathbb{Z}$）投影均为 $0$ 且两两不同（差 $\operatorname{realFlow}(d)$ 为零要求每个 $m$ 都整除 $d$），所以每个线程 $x$ 都与无穷多个 $x + \operatorname{realFlow}(n)$ 同投影（手工推导）；同时绝不能宣称任意抽象系统的预测完备商 $\operatorname{CompletedState}(F, q)$ 都会自动同构于泛螺线管。
 
 ---
 
@@ -332,7 +332,7 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 | [@thm-apph-ledger-recovery-kernel]（[`public_recovery_criterion`](lean:D5/S3/Observer/Agency/PublicRecoveryCriterion.public_recovery_criterion)） | 四个加法群及三个加法群同态 $H, K, L$（不假定交换性、范数或测度） | 值域同态恢复 $\Longleftrightarrow \ker H \le \ker K \Longleftrightarrow K(\ker H) = \{0\}$，且 $K(\ker H \cap \ker L) \le K(\ker H)$ | 严禁宣称任意历史账本必能实现完全恢复（如 [@ex-apph-unified-solenoid] 中 $2k \neq 0$ 仍逃逸），或宣称纯群同态核包含已导出热力学不可逆定律 |
 :::
 
-纵览从首坐标提取（[@thm-apph-current-readout]）、有限状态视界稳定化（[@thm-apph-finite-horizon-stability]）、极小预测商泛分解（[@thm-apph-predictive-minimal-quotient]）到螺线管隐藏纤维余循环（[@thm-apph-hidden-fiber-cocycle]）与历史账本核判据（[@thm-apph-ledger-recovery-kernel]）的五级代数阶梯，“有限观察者认识世界”的精确数学骨架已清晰呈现：在可见预测一侧，商化把一切同未来轨迹的状态无损压缩到极小记忆核上；在隐藏纤维一侧，每一本新增的历史账本都通过子群核交集把盲区向内挤压，而未被账本覆盖的高阶纤维相位则以余循环差的形式诚实地标记着已知与未知的边界。
+纵览从首坐标提取（[@thm-apph-current-readout]）、有限状态视界稳定化（[@thm-apph-finite-horizon-stability]）、极小预测商泛分解（[@thm-apph-predictive-minimal-quotient]）到螺线管隐藏纤维余循环（[@thm-apph-hidden-fiber-cocycle]）与历史账本核判据（[@thm-apph-ledger-recovery-kernel]）的五级代数阶梯，“有限观察者认识世界”的精确数学骨架已清晰呈现：在可见预测一侧，商化把一切同未来轨迹的状态无损压缩到极小记忆核上；在隐藏纤维一侧，每一本新增的历史账本都把盲区子群从 $\ker H$ 换成 $\ker H \cap \ker L$，从不扩大它，并且当且仅当 $\ker H \not\le \ker L$（账本至少分开一对公开读数相同的状态）时使它严格缩小，而未被账本覆盖的高阶纤维相位则以余循环差的形式诚实地标记着已知与未知的边界。
 
 ---
 
