@@ -27,6 +27,8 @@ $$
 \end{aligned} \tag{38.58.1}
 $$
 
+用第 $y$ 行、第 $x$ 列的矩阵单位表示箭头 $y\leftarrow x$。Mathlib 的[端点匹配乘规律](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Matrix/Basis.lean#L331)给出式（38.58.1）的复合次序，[端点不匹配乘规律](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Matrix/Basis.lean#L346)给出零。[有限对角线计数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Finset/Prod.lean#L294)给出每个原胞对应一条对角箭头。[冻结的箭头编码](https://github.com/the-omega-institute/trureturing/blob/9e5d268a8555c38c0b248636368c0463a1171db7/D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.lean#L540)把共同端点的编码 $x$ 写入两个六位字段，因此对角编码为 $64x+x=65x$。
+
 ::: {.theorem #thm-ch38-affine-pair-arrow-identity lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.identities_and_inverses" title="局部端点箭头的恒等与逆"}
 对端点箭头 $f=(y\leftarrow x)$，在左侧合成 $y$ 处的恒等箭头，或在右侧合成 $x$ 处的恒等箭头，均得到 $f$。先走 $f$ 再反向返回，得到 $x$ 处的恒等箭头。先反向走再走 $f$，得到 $y$ 处的恒等箭头。
 :::
