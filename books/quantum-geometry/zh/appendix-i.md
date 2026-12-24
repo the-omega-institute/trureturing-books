@@ -502,7 +502,25 @@ $$
 
 $x=\frac12$ 时 $F$ 有二重根 $e=-\frac14$，此时 $y_1,y_2,y_3$ 是 $32y^3+8y^2-16y-1=0$ 的三个根，权重约为 $0.3817,0.4742,0.1441$，确能守到第 `4` 拍。$x=\frac35$ 时 $F$ 的单根 $e\approx-0.62871$ 给出互异的 $y_k\in(-1,1)$ 与全为正的 $q_k$。$x$ 在 $(\frac12,1)$ 内变动时这个根一直延续：$y_k$ 因 $D>0$ 保持互异的实数；若某个 $y_k$ 先到达 $1$，由相位差之和为零知另两个相等，矛盾；互异的 $y_k$ 至多有一个等于 $-1$，此时另两个满足 $\lvert y_i\rvert,\lvert y_j\rvert<1$，由 $(1-y_i^2)(1-y_k^2)=(y_j-y_iy_k)^2$ 知第三个不越过 $-1$；若某个 $q_k$ 先到达 $0$，由 $A_k$ 的关系知另有一个 $q$ 也为 $0$，于是 $m_2=m_1^2$，即 $1+x=0$，不可能。所以 $x\ge\frac12$ 时三个能级都够。证毕。
 
-更长的时段没有这样整齐的规律（`NUM`，双精度区间计算）：四个能级能守到第 `5` 拍，当且仅当 $x$ 不小于一个约为 $0.35953$ 的数；在 $x=\frac12$ 与 $x=\frac35$ 处四个能级能守到第 `6` 拍，在 $x=0.55$ 处却不能，所以衰减得更慢时所需的能级反而可能更多。一般的 $T$ 与 $x$ 所需的最少能级数，本书没有确定。
+**省下的能级数有界。** 设恰好需要 $n\le T$ 个能级，记 $k=T+1-n$ 为比 $T+1$ 省下的个数，$f(\theta)=\sum_{\lvert t\rvert\le T}a_te^{-it\theta}=1+2\operatorname{Re}\sum_{t=1}^Ta_te^{-it\theta}$（$a_{-t}=\overline{a_t}$）。那么 $f$ 在圆周上至少变号 $2k$ 次。这一步是斯图姆—胡尔维茨定理的正交性论证（定理陈述见 G. Katriel, [arXiv:math/0308159](https://arxiv.org/abs/math/0308159)，2003，定理 1，那里计的是零点数）：取 $Q(z)=\prod_{j=1}^n(z-e^{i\theta_j})$。对次数不超过 $k-1$ 的三角多项式 $g$，$\lvert Q\rvert^2g$ 的次数不超过 $T$，而 $f\frac{d\theta}{2\pi}$ 与 $\psi$ 的谱测度的矩在这些次数上相同，所以 $\int\lvert Q\rvert^2gf\,\frac{d\theta}{2\pi}=\sum_jp_j\lvert Q(e^{i\theta_j})\rvert^2g(\theta_j)=0$。圆周上的变号次数是偶数；若 $f$ 只变号 $2m\le2k-2$ 次，变号点为 $s_1,\dots,s_{2m}$，取 $g=\prod_i\sin\frac{\theta-s_i}2$（$m=0$ 时取 $g=1$），它是 $m$ 次三角多项式，且 $gf$ 不变号又不恒为零，上面的积分便不为零，矛盾。另一方面，$f$ 的零点数有与 $T$ 无关的上界。记 $s=x^{1/4}$，$L=\frac14\log\frac1x$，在带形 $\lvert\operatorname{Im}\theta\rvert\le L$ 内 $\lvert f\rvert\le\frac{1+s}{1-s}$；$f$ 的平均值为 $1$，故有实数 $\theta_0$ 使 $f(\theta_0)\ge1$。$\tanh\frac{\pi(\theta-\theta_0)}{4L}$ 把带形映为单位圆盘，$\theta_0$ 映为圆心，与 $\theta_0$ 相距不超过 $\pi$ 的实零点映到模不超过 $\tanh\frac{\pi^2}{4L}$ 处。除去这些零点对应的布拉施克因子后用最大模原理，若一周内零点有 $Z$ 个，则 $1\le\frac{1+s}{1-s}\bigl(\tanh\frac{\pi^2}{4L}\bigr)^Z$。由 $\log\coth u\ge2e^{-2u}$ 得
+
+$$
+k\le\frac Z2\le\frac14e^{2\pi^2/\log(1/x)}\log\frac{1+x^{1/4}}{1-x^{1/4}}.
+$$
+
+所以 $x$ 固定而 $T$ 增大时，所需能级数与 $T$ 之差有界，其比趋于 $1$；上面的线性下界只给出比值至少 $\frac{1-x}{1+x}$。
+
+**$x\le\frac18$ 时的精确值。** 这时对每个 $T$，$M_T$ 正定就需要 $T+1$ 个能级，否则恰需 $T$ 个。用有理数精确消元可知，$T\le10$ 时总是前一种情形，而 $x=\frac18$ 时从 $T=11$ 起是后一种。由上一段与“何时 $T$ 个能级就够”一段，只须证明 $f$ 至多变号两次，从而至多省一个。下面以 $r^t$ 为系数的各个上界都随 $r$ 增大，也随 $T$ 增大，所以只须对 $r=\frac1{2\sqrt2}$ 与全体 $t\ge1$ 估计。若 $f$ 变号四次以上，则有 $\alpha<\gamma<\beta$，$w=\beta-\alpha\le\pi$，使 $f(\alpha)<0$、$f(\gamma)>0$、$f(\beta)<0$（两个负值点取较短的弧）。若 $w\ge0.56$，记 $\delta=\frac w2$，则 $f(\alpha)+f(\beta)\ge2-4\sum_tr^t\lvert\cos t\delta\rvert$。$\delta$ 在 $0.28$ 与 $\frac\pi6$ 之间时，和式不超过 $r\cos\delta+r^2\cos2\delta+r^3\cos3\delta+\frac{r^4}{1-r}$，它递减，在 $0.28$ 处小于 $0.4994$；$\delta\ge\frac\pi6$ 时，和式不超过 $\frac{\sqrt3}2r+r^2+r^3+\frac{r^4}{1-r}<0.4996$。两种情形都得 $f(\alpha)+f(\beta)>0$，矛盾。若 $w\le0.56$，记 $a=\gamma-\alpha$，$b=\beta-\gamma$，考虑
+
+$$
+\Lambda=\frac{2\bigl(bf(\alpha)+af(\beta)\bigr)}{abw}-\left(\frac2{ab}-9\right)f(\gamma).
+$$
+
+因 $ab\le\frac{w^2}4$，括号为正，所以 $\Lambda<0$。但二阶差商等于二阶导数的加权平均，因此 $\Lambda\ge9-2\sum_tr^t\lvert9-t^2E_t\rvert$，其中 $E_t$ 是 $e^{it\xi}$ 的平均值，$\xi$ 按顶点在 $0$ 的三角形密度分布于 $[-a,b]$。这个分布满足 $\lvert\mathbb E\xi\rvert\le\mathbb E\lvert\xi\rvert\le\frac w3$、$\mathbb E\xi^2\le\frac{w^2}6$。对 $t=1,2$ 分别估计实部与虚部，得 $\lvert9-E_1\rvert\le\sqrt{(8+\frac{w^2}{12})^2+(\frac w3)^2}$ 与 $\lvert9-4E_2\rvert\le\sqrt{(5+\frac{4w^2}3)^2+(\frac{8w}3)^2}$，对 $t=3$ 用 $9\lvert1-E_3\rvert\le27\cdot\frac w3$，对 $t\ge4$ 用 $\lvert9-t^2E_t\rvert\le t^2-9+9t\cdot\frac w3$，得 $\sum_tr^t\lvert9-t^2E_t\rvert<2.839+0.703+0.223+0.488<\frac92$，于是 $\Lambda>0$，矛盾。
+
+**省下的个数没有对一切 $x$ 通用的上界。** 对每个 $k\ge1$，只要 $x$ 充分接近 $1$，$k+1$ 个能级就能守到第 $2k$ 拍，省下 $k$ 个。记 $\varepsilon=1-x$，让一个能级的相位为 $0$、权重为 $1-\varepsilon\sum_j\delta_j$，其余 $k$ 个的相位为 $\theta_j$、权重为 $\varepsilon\delta_j$。把 $\frac{1-\lvert a_t\rvert^2}\varepsilon=\frac{1-x^t}\varepsilon$ 延拓到 $\varepsilon=0$，成为 $\sum_j2\delta_j(1-\cos t\theta_j)=t$（$1\le t\le2k$），它有解 $\theta_j=\frac{(2j-1)\pi}{2k}$、$2\delta_j(1-\cos\theta_j)=\frac1k$，这由 $\frac{1-\cos t\theta}{1-\cos\theta}=t+2\sum_{s<t}(t-s)\cos s\theta$ 与 $\sum_j\cos s\theta_j=0$（$1\le s<2k$）得出。该处对 $\delta_j,\theta_j$ 的雅可比矩阵可逆：若 $b_1,\dots,b_{2k}$ 是它的左零向量，则次数不超过 $2k$ 的三角多项式 $\sum_tb_t(1-\cos t\theta)$ 在 $0$ 与 $\pm\theta_j$ 处各有二重零点，共 $4k+2$ 个，所以恒为零。由隐函数定理，$\varepsilon$ 充分小时仍有权重为正的解。
+
+更长的时段没有这样整齐的规律（`NUM`，双精度区间计算）：四个能级能守到第 `5` 拍，当且仅当 $x$ 不小于一个约为 $0.35953$ 的数；在 $x=\frac12$ 与 $x=\frac35$ 处四个能级能守到第 `6` 拍，在 $x=0.55$ 处却不能，所以衰减得更慢时所需的能级反而可能更多。守到第 `6` 拍的最少能级数，在 $x$ 小于约 $0.14537$（$\det M_6=0$ 的最小正根）时按上面的判据是 `7`；从该处到约 $0.30427$ 是 `6`；再往上是 `5`，只有在约 $0.46876$ 到 $0.53653$ 之间以及约 $0.58940$ 以上是 `4`（`NUM`，双精度随机初值搜索并沿 $x$ 延续，未作区间验证）。$x>\frac18$ 时一般的 $T$ 所需的最少能级数，本书没有确定。
 
 ## I.12 奇数维中两两不相关的可重复设置（`手工推导`） {#sec-appendix-i-12}
 
