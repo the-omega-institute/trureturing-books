@@ -1,10 +1,10 @@
-# The Rational Circle Group and the Octahedral Mod-2 Cochain Complex {#sec-om-appd-circle-and-cochains}
+# Chapter 23 The Rational Circle Group and the Octahedral Mod-2 Cochain Complex {#sec-om-appd-circle-and-cochains}
 
-Two geometric tasks are often thought to need the continuum: joining one turn to another, and deciding whether a surface has a hole. The first seems to call for $\pi$ and trigonometric series, the second for manifolds and integrals. This page takes the smallest example of each and reduces it to algebra that can be checked by hand. The first half multiplies pairs of rational numbers. The second adds modulo 2 on the six vertices, twelve edges and eight faces of an octahedron.
+Two geometric tasks are often thought to need the continuum: joining one turn to another, and deciding whether a surface has a hole. The first seems to call for $\pi$ and trigonometric series, the second for manifolds and integrals. This chapter takes the smallest example of each and reduces it to algebra that can be checked by hand. The first half multiplies pairs of rational numbers. The second adds modulo 2 on the six vertices, twelve edges and eight faces of an octahedron.
 
 Both halves are read the same way. Write down a rule for multiplying or adding, ask which data the rule treats as equal, and count what remains. In the circle group, proportional pairs count as equal. On the octahedron, edge assignments count as equal when they differ by a gradient.
 
-## Integer Pairs up to Scale Form a Group {#sec-om-appd-circle-group}
+## 23.1 Integer Pairs up to Scale Form a Group {#sec-om-appd-circle-group}
 
 [Chapter 2](ch02-homogeneous-projective-line.md#sec-ch02-circle-multiplication) views a nonzero pair $(p,q)$ as the Gaussian integer $q+ip$, with product
 
@@ -12,7 +12,7 @@ $$
 [p_1:q_1]\odot[p_2:q_2]=[\,p_1q_2+q_1p_2:\;q_1q_2-p_1p_2\,],
 $$
 
-and normalized Cayley coordinates $C(p,q)=\bigl(\frac{q^2-p^2}{p^2+q^2},\frac{2pq}{p^2+q^2}\bigr)$. Three frozen facts are already cited there. Squared norms multiply, so the product of two nonzero pairs is never the zero pair ([@thm-ch02-circle-mul-normsq]). A common nonzero factor leaves the fidelity unchanged ([@thm-ch02-int-kappa-scale]). Cayley images lie on the unit circle ([@thm-ch02-cayley-unit]). Chapter 2 used this product to compose a few arcs and stated the outcome, that it makes the whole projective line a commutative group which the Cayley map carries bijectively onto the circle, leaving the argument to this page. Why is it a group? Why does the Cayley map carry that group intact onto the circle?
+and normalized Cayley coordinates $C(p,q)=\bigl(\frac{q^2-p^2}{p^2+q^2},\frac{2pq}{p^2+q^2}\bigr)$. Three frozen facts are already cited there. Squared norms multiply, so the product of two nonzero pairs is never the zero pair ([@thm-ch02-circle-mul-normsq]). A common nonzero factor leaves the fidelity unchanged ([@thm-ch02-int-kappa-scale]). Cayley images lie on the unit circle ([@thm-ch02-cayley-unit]). Chapter 2 used this product to compose a few arcs and stated the outcome, that it makes the whole projective line a commutative group which the Cayley map carries bijectively onto the circle, leaving the argument to this chapter. Why is it a group? Why does the Cayley map carry that group intact onto the circle?
 
 The answer sits inside a quotient. Put $z=q+ip$, with conjugate $\bar z=q-ip$. Then
 
@@ -123,7 +123,7 @@ The whole procedure uses integer addition, subtraction and multiplication, and d
 
 What is given up along with $\pi$ should be stated just as plainly (manual derivation). $S^1(\mathbb{Q})$ contains only rational points, and the point $(\frac12,\frac{\sqrt3}2)$ for $60^\circ$ is not among them. Few elements ever return to the start: those of finite order are roots of unity in $\mathbb{Q}(i)$, namely $\pm1$ and $\pm i$, the four points $[0:1]$, $[1:0]$, $[1:1]$ and $[-1:1]$ of Chapter 2. Every other rational point can be multiplied by itself forever without coming back. The group handles the composition of rational arcs exactly. It does not replace the full real circle.
 
-## Potentials, Gradients and Curls on the Octahedron {#sec-om-appd-octahedral-complex}
+## 23.2 Potentials, Gradients and Curls on the Octahedron {#sec-om-appd-octahedral-complex}
 
 On the circle the question was how to compose. On a surface it is whether local agreement can be assembled into global agreement. Take the six points where the coordinate axes meet the unit sphere as vertices, and join each pair that is not antipodal by a quarter arc. This gives twelve edges, and the three great circles cut the sphere into eight octant triangles. This is the minimal circular-arc body of [§29.14](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md) in *Geometric Intuition of Quantum Computing*. Combinatorially it is a regular octahedron, with Euler characteristic $6-12+8=2$.
 
@@ -302,6 +302,10 @@ Where does an attempt to build a potential break down? With $\varphi(+X)=0$ we g
 
 The three edges of $2113$ were not picked at random. Cross edge $0$ from face 0 into face 1, cross edge $11$ into face 3, and cross edge $6$ into face 7. Each crossing flips one sign. The cochain records a shortest corridor joining the two openings. Every face along the way is entered once and left once, so its curl cancels, and a 1 survives only at each end.
 
+::: {.figure src="ch23-octahedral-cochains"}
+**A gradient cancels around every face, while $2113$ leaves a 1 on each of two faces.** Both pictures show the same octahedron laid flat, with face 0 at the center and face 7 the whole outermost ring. Thick cyan edges have value 1, and the circled number is the edge number; the remaining thin edges have value 0. The bold number beside each face label is the sum of its three edge values modulo 2, which is the curl on that face. On the left every vertex shows its potential, which is 1 only at $+X$, and the gradient $2313$ sums to 0 on all eight faces. On the right $2113$ has value 1 on edges $0,6,11$. The magenta faces 0 and 7 sum to 1 and the other six sum to 0, as listed face by face in [@ex-om-appd-curl-2113].
+:::
+
 Could the corridor be shorter? For any pair of antipodal faces the answer is no, and a corridor of three edges can always be written down.
 
 ::: {.theorem #thm-om-appd-antipodal-three-edges title="A three-edge representative and lower bound between antipodal faces" lean="D5/S3/Combinatorics/Graph/TripartiteH1Repair.sharp_three_edge_witness"}
@@ -326,7 +330,7 @@ Two more points deserve mention. First, an assignment on the annulus that is cur
 
 A different numbering changes none of this. The octahedron experiment card in [§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) of *Geometric Intuition of Quantum Computing* writes the third great circle as $ZX$ and keeps the same order of signs. The edge $\{+X,-Z\}$ then has number $9$ instead of $11$, and the same cochain is written $1+64+512=577=\mathtt{0x241}$.
 
-## Why the Cone Homotopy Stops Here {#sec-om-appd-cone-comparison}
+## 23.3 Why the Cone Homotopy Stops Here {#sec-om-appd-cone-comparison}
 
 [Chapter 9](ch09-telescoping-stokes-and-arc-manifold.md#sec-ch09-simplicial-cone-homotopy) proves an exactness result that looks stronger. Placing the two objects side by side makes the difference clear.
 
@@ -352,7 +356,7 @@ The three cases compare as follows:
 
 The counts in the last two rows follow from [@thm-om-appd-bipyramid] and [@rem-om-appd-octahedral-cohomology], and enumerating all 4096 edge assignments gives the same numbers (`NUM`). They show more than the failure of the cone formula: any homotopy put in its place must fail in some degree (manual derivation). Suppose the annulus had maps $h_1:C^1\to C^0$ and $h_2:\mathbb{F}_2^6\to C^1$, with $h_2$ sending zero to zero, such that $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$ for all $e$. Substituting $e=2113$ would give $2113=d_0(h_1\,2113)$, contradicting the fact that it is not a gradient. On the shell degree one has no obstruction; the obstruction has moved to degree two. The curls of the eight faces always sum to zero, so an assignment equal to 1 on a single face is not the curl of anything. What remains is $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$, read off by the sum. This bit records the sphere as a whole, just as $2113$ records the loop around the annulus. The Euler characteristics match accordingly: $1-0+1=2$ for the shell and $1-1+0=0$ for the annulus.
 
-## Neighbouring Results and Limits of the Evidence {#sec-om-appd-circle-cochain-boundaries}
+## 23.4 Neighbouring Results and Limits of the Evidence {#sec-om-appd-circle-cochain-boundaries}
 
 One dimension higher, a frozen result describes the same kind of phenomenon. Its object is different, and the comparison is instructive.
 
@@ -363,11 +367,11 @@ One dimension lower is the octahedron on three antipodal pairs. There $2113$ equ
 :::
 
 ::: {.remark #rem-om-appd-circle-cochain-sources title="Two uses of 4096, literature sources and evidence layers"}
-**A correspondence of encodings (`MODEL`).** $C^1$ has $2^{12}=4096$ elements, and the closed transformation monoid $\mathcal{M}_{4096}$ of [Appendix D](appendix-d.md) also has exactly 4096 words, so both can be written with the same 12-bit integers. This says only that two finite sets have the same size. Under $\oplus$, $C^1$ is a commutative group in which every element is its own inverse. Under composition $\star$, $\mathcal{M}_{4096}$ is noncommutative and contains noninvertible elements. No bijection can turn one operation into the other, and the results on this page about kernels, images and cohomology do not involve $\star$.
+**A correspondence of encodings (`MODEL`).** $C^1$ has $2^{12}=4096$ elements, and the closed transformation monoid $\mathcal{M}_{4096}$ of [Chapter 19](ch19-closed-4096-and-throat42-coinduction.md) also has exactly 4096 words, so both can be written with the same 12-bit integers. This says only that two finite sets have the same size. Under $\oplus$, $C^1$ is a commutative group in which every element is its own inverse. Under composition $\star$, $\mathcal{M}_{4096}$ is noncommutative and contains noninvertible elements. No bijection can turn one operation into the other, and the results in this chapter about kernels, images and cohomology do not involve $\star$.
 
 **Literature sources (literature results).** Orthogonal transformations given rationally by skew-symmetric matrices go back to A. Cayley ("Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)); in two dimensions they give the circle coordinates used here, missing only the point $(-1,0)$. Rational trigonometry, which replaces lengths and angles by quadratic quantities, is due to N. J. Wildberger (*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005). For homology defined through boundary relations, and Betti numbers defined from it in each dimension, see H. Poincaré ("Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895). For the duality of chains and cochains see J. W. Alexander ("On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)). A systematic treatment of exterior calculus by cochains on meshes is given by A. N. Hirani (*Discrete Exterior Calculus*, Ph.D. thesis, California Institute of Technology, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)).
 
-**Limits of this page.** Sentences with a `lean` link say what the cited declarations say. Among them the seven cited by [@thm-om-appd-rational-circle-group] and the three Chapter 9 declarations cited inline record `strict_omega.axioms: []` on the strict side. The other cited declarations have no strict-side record: the rows for the Cayley torus and for face removal on surfaces record official `axioms`, all within the three standard ones, while the rows cited by [@thm-om-appd-tripartite-exactness], by [@thm-om-appd-antipodal-three-edges] and by the inline reference `antipodal_repair_sharpness` carry no axiom record, so the three standard axioms are only a permitted upper bound. The arguments for [@rem-om-appd-octahedral-cohomology] are written out in full on this page. Those for the finite-order elements of the circle group, the great-circle test on the annulus, the comparison of the three complexes and the nonexistence of a homotopy are given in the text as well. All of these are manual derivations. The list of six representatives with the fewest edges comes from enumeration and is `NUM`. All explicit counts use coefficients in $\mathbb{F}_2$.
+**Limits of this chapter.** Sentences with a `lean` link say what the cited declarations say. Among them the seven cited by [@thm-om-appd-rational-circle-group] and the three Chapter 9 declarations cited inline record `strict_omega.axioms: []` on the strict side. The other cited declarations have no strict-side record: the rows for the Cayley torus and for face removal on surfaces record official `axioms`, all within the three standard ones, while the rows cited by [@thm-om-appd-tripartite-exactness], by [@thm-om-appd-antipodal-three-edges] and by the inline reference `antipodal_repair_sharpness` carry no axiom record, so the three standard axioms are only a permitted upper bound. The arguments for [@rem-om-appd-octahedral-cohomology] are written out in full in this chapter. Those for the finite-order elements of the circle group, the great-circle test on the annulus, the comparison of the three complexes and the nonexistence of a homotopy are given in the text as well. All of these are manual derivations. The list of six representatives with the fewest edges comes from enumeration and is `NUM`. All explicit counts use coefficients in $\mathbb{F}_2$.
 :::
 
-Taken together, the circle group loses nothing, since the Cayley map is one-to-one and onto. On the octahedron we can say exactly what is lost: anyone who only checks the curls of the six remaining faces one at a time misses the single bit that runs around the hole. The [next page](appendix-d-divided-power-jets.md) turns to local information and reads, in a nilpotent jet ring, everything a polynomial has to say to second order near a point.
+Taken together, the circle group loses nothing, since the Cayley map is one-to-one and onto. On the octahedron we can say exactly what is lost: anyone who only checks the curls of the six remaining faces one at a time misses the single bit that runs around the hole. The [next chapter](ch24-divided-power-jets.md) turns to local information and reads, in a nilpotent jet ring, everything a polynomial has to say to second order near a point.

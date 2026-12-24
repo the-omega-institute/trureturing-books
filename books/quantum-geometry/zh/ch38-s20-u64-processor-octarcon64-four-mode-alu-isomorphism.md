@@ -166,7 +166,7 @@ $$
 
 4. **免溢出齐次旋量视图 $\mathsf{Mode}_D$（`Spinor64`）**：将齐次整旋量 $[w : x : y : z]$ 紧致打包为 `4 × i16` 补码字，在 `i64` 累加器内以严格上界 $4 \times 2^{30} = 2^{32} \ll 2^{63}-1$ 零溢出、零除零地执行内积与共轭联络 $\overline{a}\cdot p$（式 38.20.5）；
 
-5. **共享拓扑头原位多视图状态帧**：四枚原生 `u64` 字 $(w_{\mathrm{mask}}, w_{\mathrm{klein}}, w_{\mathrm{prime}}, w_{\mathrm{spinor}}) \in \mathbb{W}_{64}^4$（仅占 `32` 字节，半条 `64` 字节高速缓存行）即可零浮点完整封装一粒 `Octarcon-64` 原胞的算符支集、十代穿喉地址、六素数光滑账本与齐次旋量姿态，且 $w_{\mathrm{klein}} \mathbin{\&} \mathtt{HEADER4\_MASK} = w_{\mathrm{prime}} \mathbin{\&} \mathtt{HEADER4\_MASK}$ 锁死旋量叶与卦限一致性。
+5. **共享拓扑头原位多视图状态帧**：四枚原生 `u64` 字 $(w_{\mathrm{mask}}, w_{\mathrm{klein}}, w_{\mathrm{prime}}, w_{\mathrm{spinor}}) \in \mathbb{W}_{64}^4$（仅占 `32` 字节，半条 `64` 字节高速缓存行）即可零浮点完整封装一粒 `Octarcon-64` 原胞的算符支集、十代穿喉地址、六素数光滑账本与齐次旋量姿态，且 $w_{\mathrm{klein}} \mathbin{\&} \mathtt{HEADER4\_MASK} = w_{\mathrm{prime}} \mathbin{\&} \mathtt{HEADER4\_MASK}$ 锁死旋量叶与卦限一致性。此式约束同一帧内的两字，更新时须主动维持：式（38.20.3）每次变焦翻转位 `63`，式（38.20.4）不动头位。因此两字从等头出发、各自运行时，卦限三位始终相等，旋量叶位则当且仅当变焦次数为偶数时相等；若每次变焦都把 $w_{\mathrm{prime}}$ 同时异或 `0x8000000000000000`，等式便逐拍成立（`手工推导`）。
 :::
 
 ::: {.example #ex-ch38-u64-bitboard-klein-primeswar-spinor-audit title="定量核验：Octarcon-64 四模式十六进制逐比特测试向量与 IEEE 754 f64 吞噬对照"}

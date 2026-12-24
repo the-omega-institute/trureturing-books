@@ -112,13 +112,15 @@
    \end{aligned} \tag{38.31.4}
    $$
 
-   由于最高代 $m_9 = 42 > 0$，当临时游标 $c$ 从 $1$ 滑向 $9$ 时，过去前缀满足严格递增关系 $P_{c+1}(W_*) = 64\,P_c(W_*) + m_{9-c} > P_c(W_*)$，故全部九帧切片 $\operatorname{slice}_1, \dots, \operatorname{slice}_9$ **两两严格互异**（[`split_injective_of_top_bit`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.split_injective_of_top_bit)，`LEAN ✓`；特别地 $\operatorname{slice}_1 \neq \operatorname{slice}_2 \neq \operatorname{slice}_3$）——局部视角把“临时二元游标在静态嵌套层级上的滑动”错认成了“时间在一秒一秒流逝”；而对任意满足 $w < 2^{60}$ 的字与任意深度 $c \in \{1, \dots, 9\}$，高低互不相交位段的带余除法恒等式 $\bigl(P_c(w) \ll 6(10-c)\bigr) \mathbin{|} F_c(w) = P_c(w)\cdot 2^{6(10-c)} + F_c(w) = w$（[`rejoin_split`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.rejoin_split)，`LEAN ✓`）严格保证：一旦擦除那道临时二元分界线，每一帧“时刻”都分毫不差还原为同一个无时间的静态嵌套不动点 $W_*$！
+   由于最高代 $m_9 = 42 > 0$，当临时游标 $c$ 从 $1$ 滑向 $9$ 时，过去前缀满足严格递增关系 $P_{c+1}(W_*) = 64\,P_c(W_*) + m_{9-c} > P_c(W_*)$，故全部九帧切片 $\operatorname{slice}_1, \dots, \operatorname{slice}_9$ **两两严格互异**（[`split_injective_of_top_bit`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.split_injective_of_top_bit)，`LEAN ✓`；特别地 $\operatorname{slice}_1 \neq \operatorname{slice}_2 \neq \operatorname{slice}_3$）——局部视角把“临时二元游标在静态嵌套层级上的滑动”错认成了“时间在一秒一秒流逝”；而对任意满足 $w < 2^{60}$ 的字与任意深度 $c \in \{1, \dots, 9\}$，高低互不相交位段的带余除法恒等式 $\bigl(P_c(w) \ll 6(10-c)\bigr) \mathbin{|} F_c(w) = P_c(w)\cdot 2^{6(10-c)} + F_c(w) = w$（[`rejoin_split`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.rejoin_split)，`LEAN ✓`）严格保证：一旦擦除那道临时二元分界线，每一帧“时刻”都分毫不差还原为同一个无时间的静态嵌套不动点 $W_*$！切分的重合也可以数清（`手工推导`）：把切点放宽到 $c=0,1,\dots,10$，对任意 $w<2^{60}$，十一种切分恰给出 $s+1$ 个不同的序对，其中 $s$ 为 $w$ 的六十四进制位数，不计高位的零（$w=0$ 时 $s=0$）；因为前缀为零的恰是 $c\le 10-s$ 的那些切分，它们彼此重合，此后前缀严格递增。所以十一种切分两两互异，当且仅当最高的六比特槽不为零，即第 $54$ 至 $59$ 位中至少有一位为一（最低位编号为 $0$）。
 
 ::: {.theorem #thm-ch38-nested-klein-word-operations title="六十位字的切分、重拼与左移换相" lean="D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.rejoin_split D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.zoom_ten D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.all_iterations_fixed D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.split_injective_of_top_bit"}
 对任意 64 位字和 $0\le n\le 10$，把最高的 $n$ 个六位槽划入前缀再重拼，结果是原字的低 60 位。低 60 位循环左移六位并逐位取反，执行十次也恢复原字的低 60 位。每个不动字恰由一个六位种子和它的逐位补码交替铺成十个槽，高四位为零。这样的字在任意次数的迭代下保持不变。最低有效位编号为 0，若原字的第 59 位为一，十一种切分给出的前后两段序对互不相同。
 :::
 
 十代为偶数，还定下了其余各字的归期（`手工推导`）：把奇数槽全部逐位取反，“循环左移六位并取反”就变成十个六比特字母的纯循环移位，而 $W_*$ 变成十槽皆为 $21$ 的常字。于是小于 $2^{60}$ 的字，周期只能是 $10$ 的因子 $1, 2, 5, 10$；按因子逐层扣除更短的周期，依次恰有 $64$、$64^2-64=4032$、$64^5-64=1{,}073{,}741{,}760$ 与 $64^{10}-64^5-64^2+64=1{,}152{,}921{,}503{,}533{,}101{,}120$ 个字。一般地，在 $N$ 个 $b$ 比特槽的环上每步移一槽并取反，$N$ 为偶数时周期恰为 $N$ 的各个因子 $d$；$N$ 为奇数时绕行一周只得到补字，故奇数步永不复原，而 $2r$ 步就是纯移位 $2r$ 槽，与移位 $r$ 槽的不动字相同，于是周期恰为 $2d$（$d\mid N$），没有不动字；两种情形下与 $d$ 对应的字数都是 $\sum_{c\mid d}\mu(d/c)\,2^{bc}$，其中 $\mu$ 为莫比乌斯函数。$b=1$ 时，这些字数在 $N$ 为偶数与奇数时分别与纯循环移位寄存器、补码循环移位寄存器的圈长计数相同（Petrides 2022，`文献结果，未在本书形式化`）。
+
+可逆的游标与变焦本身给不出单向的熵坡（`手工推导`）：让母字 $w$ 服从 $\{0,\dots,2^{60}-1\}$ 上的一个概率分布（这里就以它为统计系综），则对每个 $c=0,1,\dots,10$，数对 $(P_c,F_c)$ 的香农熵都等于 $w$ 的熵；反复变焦时分布每十步复原，所以由分布算出的任何实数量若一路不减，就只能是常数，连续严格上升至多九步（某个粗粒化熵可取到九步：从 $w=1$ 出发，十步内的十个字互异，把它们依次放进大小为 $1,2,\dots,10$ 的十个互不相交的格，取所在格大小的对数）。随 $c$ 单向累积的是只读前缀的熵 $H(P_c)$：它从零起，每进一层增加的是下一个六比特槽的条件熵，在 $0$ 到 $6$ 比特之间，这一范围内的任何一列增量都可由各槽独立的系综实现，而在定字 $W_*$ 上恒为零。若系综在变焦下不变，则因变焦 $c$ 次把低 $10-c$ 槽移到最高端（至多再取反），有 $H(F_c)=H(P_{10-c})$，从低位端读与从高位端读得到同一条曲线。所以坡度来自只读一端与系综的选择，不来自可逆的缝合。
 
 ::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="temporary-binary-cursor-nine-cuts" height="500"}
 **互动三维实验（`OMEGA//NESTED-KLEIN` · 九档临时二元时间游标与无损缝合，`NUM` / `MODEL`）。** 拖动切割游标 $c \in \{1,\dots,9\}$ 查看严格递增的九组 `(过去前缀, 未来后缀)` 切片（$P_1 = 42,\; P_2 = 2709,\; P_3 = 173{,}418$），并一键撤刀检验 $P(c)\cdot 2^{6(10-c)} + F(c) = W_*$ 的无损缝合。
@@ -135,12 +137,14 @@
    - **若把二元结构当成永恒全局本体（`isPermanentGlobalBinaryValid`）**：前七条边迫使 $f(0) = f(1) = \dots = f(7)$，代入喉道闭合条件 $f(7) = \neg f(0)$ 当场爆发 $f(0) = \neg f(0)$（即 `0 == 1`）的逻辑短路！穷举 $C_8$ 上全部 $2^8 = 256$ 种二元赋值掩码 `assignMask ∈ {0, …, 255}`，满足全局无矛盾连续性的永久二元赋值集合严格为空集 **`globalBinaries = []`（存活数 `= 0`）**——这恰是 [@thm-ch38-nested-klein-omega-axiom-free-anchors] 第 2 款 `sum_d0_loop` 的 $\mathbb{Z}_2$ 逆否体现：任何全局零上链势函数 $f$ 沿闭环的边差分和必为 $0 \in \mathbb{Z}_2$，绝不可能等于喉道扭转数 $1$；
    - **若将二元结构退回临时局部图卡定义（`isTemporaryLocalChartValid`）**：一旦撤去强行跨喉闭合的末边 $7 \to 0$，仅在未跨越喉道的可缩局部开图卡 $U_{\mathrm{local}} = \{0, \dots, 7\}$ 上检验连续性 $\forall i \in \{0,\dots,6\},\; f(i) = f(i+1)$，全部 $256$ 种候选中立刻精确涌现出 **`localBinaries = [0, 255]`（即全 `0` 掩码 `0x00` 与全 `1` 掩码 `0xFF`，存活数 `= 2`）** 两种自洽的临时二元定义！
 
+   两种结局出自同一条规则（`手工推导`）：设闭环有 $N\ge1$ 个节点，每条边或保持标签，或施行同一个没有不动点的对合（如逐位取反）；沿边走完一周，翻转两两抵消，起点标签能接回自身当且仅当翻转边的条数为偶数，故偶数时每个起点标签恰给出一种自洽的全局赋值，奇数时一种也没有，而撤去任意一条边后，每个起点标签总是恰给出一种自洽赋值。$C_8$ 只有一条翻转边，所以自洽的二元全局赋值为 $0$ 种，撤边后为 $2$ 种。[§38.31.2](#sec-ch38-31-2)的字则是另一个闭环：十个槽为节点，六比特字为标签，十条边全部逐位取反；十为偶数，所以自洽的全局赋值存在，它们正是 $\operatorname{kleinNestedZoom}$ 的不动字。这样的不动字恰由一个六比特种子与其补码交替铺成（[`fixed_word_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff)，`LEAN ✓`）；种子就是最低槽，不同的种子给出不同的字，故恰有 $64$ 种（`手工推导`），$W_*$ 是种子为 $21$ 的那一种。
+
 ::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="twisted-cycle-w1-obstruction" height="500"}
 **互动三维实验（`OMEGA//NESTED-KLEIN` · $8$ 节点扭转克莱因环 $w_1 \neq 0$ 阻塞，`NUM` / `MODEL`）。** 点击环上任意节点翻转二元标签并切换“闭环 / 开图卡”：在含喉道扭转边的闭环上，全部 $256$ 种赋值冲突边数恒为奇数、全球存活数严格为 $0$；拆开喉道边退回局部开图卡，即刻涌现 $\{0, 255\}$ 两种自洽临时二元定义。
 :::
 
 2. **“用时架桥，过河即拆”的局部图卡协议（`MODEL` + `文献结果`）**：
-   正因为全局二元截面为空集而局部开集截面恰有二值，任何二元划分（`0 / 1`、球内／球外、过去／未来、除数／被除数、二进制实核／四进制相干壳、主体／客体）都只能作为**带有效作用域的局部坐标图卡定义**运作：在未跨越喉道的单帧局部窗口（如 $L_{\max} = 3$ 的局部比较域，契合 [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] 第 4 款 `target_factors_iff_continuous_partition` 与 `finite_record_pinching_idempotent` 的局部划分幂等读出）内临时立下二元切刀，可高效执行带余除法与布尔推理；一旦推演抵达图卡边界、准备穿过克莱因喉道进入下一层自相似嵌套，便须如[§38.30.3](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md#sec-ch38-30-3)消隐辅助变元 `X` 及维特根斯坦《逻辑哲学论》命题 `6.54`“登梯之后弃梯”那样主动注销临时二元标签，令系统以无二元的单侧本相平滑滑入下一层级。
+   正因为在翻转边为奇数条的闭环（如 $C_8$）上全局二元截面为空集，而撤去一边后的局部截面恰有二值，任何绕行这种闭环便会翻面的二元划分（`0 / 1`、球内／球外、过去／未来、除数／被除数、二进制实核／四进制相干壳、主体／客体）都只能作为**带有效作用域的局部坐标图卡定义**运作：在未跨越喉道的单帧局部窗口（如 $L_{\max} = 3$ 的局部比较域，契合 [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] 第 4 款 `target_factors_iff_continuous_partition` 与 `finite_record_pinching_idempotent` 的局部划分幂等读出）内临时立下二元切刀，可高效执行带余除法与布尔推理；一旦推演抵达图卡边界、准备穿过克莱因喉道进入下一层自相似嵌套，便须如[§38.30.3](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md#sec-ch38-30-3)消隐辅助变元 `X` 及维特根斯坦《逻辑哲学论》命题 `6.54`“登梯之后弃梯”那样主动注销临时二元标签，令系统以无二元的单侧本相平滑滑入下一层级。
 
 | 临时立下的二元图卡定义切刀 | 局部开图卡内显影出的表观现象 | 沿单侧克莱因喉道／双覆叠绕行后的反转 | 撤除临时定义（过河拆桥）后还原的本体 |
 | :--- | :--- | :--- | :--- |
@@ -181,7 +185,7 @@
 本节建立的无球无时自相似嵌套克莱因与临时二元图卡模型 $\mathfrak{K}_\infty$（`MODEL`）诚实指向离散代数拓扑与连续时空物理交汇处的两项核心开放问题（`OPEN`，并参见 [@prob-ch34-gravity-dynamics-and-coupling] 与 [@prob-ch34-past-hypothesis-and-cosmological-constant]）：
 
 1. **从有限代 $60\text{-bit}$ 循环嵌套不动点 $W_*$ 到连续统 $3+1$ 维洛伦兹爱因斯坦流形叶状切片的动力学粗粒化极限**：尽管上述深度归纳恒等式在离散十代寄存器上严格证成了偶数代交替字 $W_*$ 对一切深度 $m \in \mathbb{N}$ 的变焦不动性，且局部切割深度游标给出了有限前缀／后缀分裂，但如何从无外部时钟的离散单侧嵌套复形在无自由参数重整化极限下严格导出具光锥因果结构与广义协变微分同胚不变性的连续四维洛伦兹度规场方程，仍待完备数学构造；
-2. **对称可逆游标缝合 `dissolveTemporaryTimeCut` 与宏观热力学第二定律单向熵增箭头的定量桥接**：在位级代数上，插入与拔除临时二元游标 $c \in \{1,\dots,9\}$ 完全对称可逆（$P_c(W_*)\cdot 2^{6(10-c)} + F_c(W_*) = W_*$），然而真实宏观物理观察者受有限记忆窗口与环境纠缠迹损耗约束，无法无代价擦除既有经典记录（参照兰道尔擦除界与过去低熵边界条件）——在无全局时间的嵌套克莱因母体内部，严格导出局部图卡游标为何在统计系综上呈现单向不可逆推进率及定量玻尔兹曼—贝肯斯坦熵斜率，严格保持开放。
+2. **对称可逆游标缝合 `dissolveTemporaryTimeCut` 与宏观热力学第二定律单向熵增箭头的定量桥接**：在位级代数上，插入与拔除临时二元游标 $c \in \{1,\dots,9\}$ 完全对称可逆（$P_c(W_*)\cdot 2^{6(10-c)} + F_c(W_*) = W_*$），然而真实宏观物理观察者受有限记忆窗口与环境纠缠迹损耗约束，无法无代价擦除既有经典记录（参照兰道尔擦除界与过去低熵边界条件）——可逆的游标与变焦本身给不出单向的熵坡（[§38.31.2](#sec-ch38-31-2)）；在无全局时间的嵌套克莱因母体内部，是什么选定了系综与只读一端的读法，又如何严格导出局部图卡游标为何在统计系综上呈现单向不可逆推进率及定量玻尔兹曼—贝肯斯坦熵斜率，严格保持开放。
 :::
 
 ::: {.remark #rem-ch38-timeless-sphereless-nested-klein-epistemic-boundary title="克莱因单侧曲面、施蒂费尔—惠特尼示性类、定向双覆叠、无时间量子引力与维特根斯坦撤梯命题文献归属及四层认识论封账"}

@@ -212,7 +212,7 @@ The table below contrasts the conventional *External Background View* against th
 | **2. Attention vs. Choice** | Passive sensory reception (attention) precedes a separate executive actuator command (choice) | Re-centering mask $\Delta_{\mathrm{attn}}(s)=s\oplus 42$ and pre-rotation steering mask $\Delta_{\mathrm{steer}}(s)=42\oplus s$ match bit-for-bit (`64 / 64`; post-rotation mount $\Delta_{\mathrm{mount}}=\Delta_{\mathrm{attn}}\circ\mathcal{R}_{\omega,42}^{-1}$) |
 | **3. Experience & Proper Time** | An external coordinate clock ticks uniformly regardless of whether any distinguishable state changes | Stuttering quotient $\operatorname{stut}$ defines $\tau_{\mathrm{prop}}$: between identical endpoints $0 \to 42$, coarse direct gets `1` tick, fine explore gets `4` ticks |
 | **4. Anatomy of Observer Seat** | Treats the observer as a static noun-like core (akin to $\Delta_8$) watching time pass outside | Focal seat $42=\mathtt{10\_10\_10}_2$ ($(0,0,0) \to (1,1,1)$) carries **`0` static noun axes and `3 / 3` active temporal transition axes** |
-| **5. Horizon Boundary Limits** | Assumes time persists unchanged at zero aperture ($W=0$) and full omniscient closure ($W=24$) | Across $W\in\{0,6,12,18,24\}$ on $\mathcal{C}_{24}$, proper time is **`[0, 8, 8, 8, 0]`**: positive at the listed interior widths $W=6,12,18$ |
+| **5. Horizon Boundary Limits** | Assumes time persists unchanged at zero aperture ($W=0$) and full omniscient closure ($W=24$) | Across $W\in\{0,6,12,18,24\}$ on $\mathcal{C}_{24}$, proper time is **`[0, 8, 8, 8, 0]`**: no observer horizon, no time; once the horizon dissolves, time falls still as well |
 
 ### 38.57.3.3 Ten-Channel Float-Free Audit Ledger, Four-Tier Epistemic Provenance, and Open Frontiers {#sec-ch38-57-3-3}
 

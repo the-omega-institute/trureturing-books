@@ -13,12 +13,12 @@
 
 ## 38.24.1 八项零公理冻结锚点、单轴四态域 𝔽₄ 平方对合不动核与 8 × 8 世界算符等变双射 {#sec-ch38-24-1}
 
-在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格支撑正交三射线四分之一正曲率余量、二次扩域贝尔平方恒八、自对偶腰点二阶有理射流与三阶幂零截断、赫维茨十二射影核加倍模方、时空维数 $D = 3, 4, 5$ 引力子横向无迹偏振计数、单纯上边缘两阶复合归零以及 FRACTRAN 停机后永久稳定的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格支撑正交三射线四分之一格拉姆余量、二次扩域贝尔平方恒八、自对偶腰点二阶有理射流与三阶幂零截断、赫维茨十二射影核加倍模方、时空维数 $D = 3, 4, 5$ 引力子横向无迹偏振计数、单纯上边缘两阶复合归零以及 FRACTRAN 停机后永久稳定的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
 ::: {.theorem #thm-ch38-2cubed-in-4cubed-omega-axiom-free-anchors title="零公理正交三射线四分之一余量与二次贝尔平方恒八、自对偶腰点二阶射流与三阶幂零截断、赫维茨十二核模方与引力子偏振计数以及单纯上边缘幂零与 FRACTRAN 停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，横跨五个 `AURICOmega` 模块与 `DeSitterGravitonModes` 模块，以下四组共八项冻结声明的官方声明级公理列表均为空（`declarations[<gid>].axioms = []`）并在各自精确绑定下严格成立：
 
-1. **正交半步三射线四分之一正曲率余量与二次扩域贝尔元平方恒等于八**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）：在 `IntRatio.Equivalent` 下，整四元数 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$；在 `QSqrt2.scalarRing.eqv` 下，二次扩域贝尔元 `QSqrt2.bell` 满足 $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 2 \times (2 \times 2) = 8$；
+1. **正交半步三射线四分之一格拉姆余量与二次扩域贝尔元平方恒等于八**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）：在 `IntRatio.Equivalent` 下，整四元数 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$；在 `QSqrt2.scalarRing.eqv` 下，二次扩域贝尔元 `QSqrt2.bell` 满足 $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 2 \times (2 \times 2) = 8$；
 
 2. **自对偶腰点二阶有理保真射流与步元三阶严格幂零截断**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在 `Jet2.Equivalent` 下，自对偶点 `IntRatio.one`（$x_0 = 1$）处保真二阶射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，且步元三次幂恒等归零 $(\varepsilon_{\mathrm{jet}} \cdot \varepsilon_{\mathrm{jet}}) \cdot \varepsilon_{\mathrm{jet}} \approx \langle 0, 0, 0\rangle$；
 
@@ -202,6 +202,8 @@ $(2 + 2)^3 = 8 + 24 + 24 + 8 = 64$ 同心四壳几何爆炸与 $\mathcal{C}_Q$ �
 | **5. `u64` `[q₃\|d₃]` 位掩码** | `(s & 0x38) == 0` 与 `Q10_COS_MASK` | `(w_core & Q10) = 0x0`（全十代实核） | `(w_ddq & Q10) = 0x8`（检出 `s₉ = 13`） | `Q10 \| D10 = 0x0FFFFFFFFFFFFFFF` 零重叠二分 $60$ 位 |
 :::
 
+**单胞四壳有哪些对称？** 把 $\mathcal{L}_4^3$ 看作带欧氏距离的 $64$ 点集，它的保距双射恰有 $48$ 个，即坐标置换与逐轴变号生成的八面体群 $O_h$，四壳恰是它的四条轨道（`手工推导`）。保距双射保持重心，所以是正交变换的限制；它又保持凸包 $[-3,3]^3$，从而置换立方体的三对对面，只能是带符号的坐标置换。同一论证对每个 $n\ge1$ 和每个关于原点对称、至少含两点的有限集 $S\subset\mathbb{R}$ 都成立，$S^n$ 的等距群总是 $2^n n!$ 阶的带符号置换群，所以改变 $1:3$ 这个比值得不到更多对称。上文的三个对合都不是这个点集的等距：经 $\gamma^{\times 3}$ 搬到格点上，$\mathcal{C}_Q$ 把 $(-1,1,1)$ 与 $(1,1,1)$ 的距离从 $2$ 变为 $6$，行列对调 $\varphi^{\times 3}$ 保持每一壳，却把 $(1,1,3)$ 与 $(1,1,1)$ 的距离从 $2$ 变为 $4$，直接定义在空间上的 $\mathcal{I}_9$ 则把中间两壳移出点集。
+
 **单胞四壳能做到多圆？** 单个晶格胞上可以严格算出的部分（`手工推导`）：给四壳 $S_0, S_1, S_2, S_3$ 的每个点依次赋权 $1971:297:27:1$（由中心核到顶角），则第 $4$、$6$ 阶矩张量 $\sum_{\mathbf{x}} w(\mathbf{x})\,\mathbf{x}^{\otimes n}$ 在一切空间旋转下不变，且满足这一点的权至多差一个公共倍数。奇数阶矩因中心对称为零，第 $2$ 阶矩由立方对称自动各向同性。旋转不变的 $2m$ 次型在球面上取常值，只能是 $\lVert\mathbf{k}\rVert^{2m}$ 的倍数。比较系数，第 $4$ 阶的条件是 $\langle x^4\rangle = 3\langle x^2y^2\rangle$，第 $6$ 阶的条件是 $\langle x^6\rangle = 5\langle x^4y^2\rangle$ 与 $\langle x^4y^2\rangle = 3\langle x^2y^2z^2\rangle$。设 $S_k$ 每点的权为 $w_k$，对 $64$ 点求和后三式依次为
 
 $$
@@ -226,7 +228,7 @@ $$
 本节建立的 $2^3 \subset 4^3$ 自相似嵌套超立方模型 $\mathfrak{C}_{2^3 \subset 4^3}$（`MODEL`）诚实指向两项尚未解决的基础物理开放挑战（`OPEN`，并参见 [@prob-ch34-past-hypothesis-and-cosmological-constant]、[@prob-ch34-gravity-dynamics-and-coupling] 与 [@prob-appendix-d-time-horizon]）：
 
 1. **离散亚视界 $\frac{56}{64} = \frac{7}{8}$ 量子泡沫与实测量子场论真空零点能及宇宙学常数 $\Lambda_{\mathrm{obs}}$ 的无微调定量重整方程**：在有限分形树 $\mathcal{T}_L$ 上，每深潜一层保留 $(\frac{7}{8})^L$ 的有理量子余量虽给出了“经典度规微胞内部永存亚视界量子活性”的清晰组合图景，但如何从离散有理重整规则无自由参数地定量导出连续量子电动力学卡西米尔力系数、兰姆位移能级劈裂以及跨越逾百个数量级抵消后的极小观测宇宙学常数能量密度，仍是悬而未决的开放难题；
-2. **中心化离散晶格 $\mathcal{L}_4^3$ 四壳运动学向连续 $3+1$ 维洛伦兹协变与局域规范不变场论的标度极限证明**：离散立方格 $\{-3, -1, +1, +3\}^3$ 仅具八面体点群对称性 $O_h$，如何严格证明在多代穿喉粗粒化重整极限下一切晶格各向异性高阶伪影自动消退、涌现出精确连续洛伦兹不变性与标准模型局域规范动力学，仍待严格数学物理突破。
+2. **中心化离散晶格 $\mathcal{L}_4^3$ 四壳运动学向连续 $3+1$ 维洛伦兹协变与局域规范不变场论的标度极限证明**：离散立方格 $\{-3, -1, +1, +3\}^3$ 仅具八面体点群对称性 $O_h$（上文已证其等距群恰为 $48$ 阶），如何严格证明在多代穿喉粗粒化重整极限下一切晶格各向异性高阶伪影自动消退、涌现出精确连续洛伦兹不变性与标准模型局域规范动力学，仍待严格数学物理突破。
 :::
 
 ::: {.remark #rem-ch38-2cubed-in-4cubed-epistemic-boundary title="四元伽罗瓦域与量子稳定子码、贝尔—GHZ 多体纠缠、量子真空泡沫与实空间重整化群经典文献脉络及四层认识论封账"}

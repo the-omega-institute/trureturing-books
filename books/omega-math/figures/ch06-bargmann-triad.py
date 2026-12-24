@@ -73,5 +73,5 @@ def draw(fig):
                      anchor="end" if vector == O else "start")
     right.text(172, 254, "o = (1,0,0,0)", size=14, anchor="middle")
     right.text(172, 276, "pHalf = (1,1,0,0)    qHalf = (1,0,1,0)", size=14, anchor="middle")
-    right.text(172, 301, right.t("非阿贝尔球面盈量 · det G₃ = 1/4 > 0", "Non-Abelian excess · det G₃ = 1/4 > 0"),
+    right.text(172, 301, right.t("归一化体积平方 · det G₃ = 1/4 > 0", "Normalized squared volume · det G₃ = 1/4 > 0"),
                size=15, anchor="middle", color="magenta")

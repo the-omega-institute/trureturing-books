@@ -8,7 +8,7 @@
 2. **量子非定域极值**：克劳泽—霍恩—西蒙尼—霍尔特（CHSH）贝尔不等式的齐雷尔森（Tsirelson）量子天花板精确等于 $2\sqrt{2}$；
 3. **五重对称与黄金切比雪夫闭合**：五角形与二十面体旋量周期对应的余弦 $\cos(\pi/5) = \varphi/2$ 满足不可约二次方程 $4x^2 - 2x - 1 = 0$。
 
-传统分析遇到这三道门槛时，会不加思索地把整个系统一脚踢进由柯西商集与选择公理构造的实数域 $\mathbb{R}$。本章展现 `OmegaMath` 的精准外科手术：**绝不为了添一枚二次根号而吞下整座不可数实无穷连续统**。只需直接把既约有理数或有限比值打包成有序对，构造零公理二次代数扩张域 `QuadPoly(b, c)`（及其整参数有理实现 `RatQuadPoly b c`），再配合有理拉格朗日—格拉姆恒等式与分块舒尔补配方法，就能在无极限、无特征值数值逼近的纯代数世界里一口气打通旋量极值与算子正定性——全套二次范数乘性、精确求逆、`QSqrt2` 与 `QPhi` 极值、五角切比雪夫闭合以及有理拉格朗日—舒尔极小值定理，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成。
+传统分析遇到这三道门槛时，会不加思索地把整个系统一脚踢进实数域 $\mathbb{R}$，也就是 Mathlib 中经由柯西商集与经典选择开发的那座连续统。本章展现 `OmegaMath` 的精准外科手术：**绝不为了添一枚二次根号而吞下整座不可数实无穷连续统**。只需直接把既约有理数或有限比值打包成有序对，构造零公理二次代数扩张域 `QuadPoly(b, c)`（及其整参数有理实现 `RatQuadPoly b c`），再配合有理拉格朗日—格拉姆恒等式与分块舒尔补配方法，就能在无极限、无特征值数值逼近的纯代数世界里一口气打通旋量极值与算子正定性——全套二次范数乘性、精确求逆、`QSqrt2` 的旋量闭合与贝尔平方值、`QPhi` 的斐波那契幂律与范数律、五角切比雪夫闭合以及有理拉格朗日—舒尔极小值定理，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成。
 
 ---
 
@@ -37,7 +37,7 @@
    N(p, q) \;:=\; p^2 + b p q - c q^2 \;\in\; \mathbb{Q}.
    $$
 
-   当 $N(p, q) \neq 0$ 时，$(p, q)$ 的精确乘法逆元由四次有理运算直接给出：
+   当 $N(p, q) \neq 0$ 时，$(p, q)$ 的精确乘法逆元在算出 $N(p, q)$ 之后再做四次有理四则运算（取负不计）即得：
 
    $$
    (p, q)^{-1} \;=\; \left(\frac{p + bq}{N(p, q)},\; \frac{-q}{N(p, q)}\right).
@@ -45,7 +45,7 @@
 
 :::
 
-上述结构的一切核心域论性质，都是展开有序对即可一眼验明的纯多项式恒等式，零极限、零公理：
+上述结构的一切核心域论性质，都是展开有序对即可验明的纯有理代数，全程不取极限（以下三条为`手工推导`；其中整参数情形的范数乘性与求逆已由 [@thm-ch12-zero-axiom-quadpoly-qsqrt2] 在严格端证成）：
 
 - **共轭乘积恒等式**：直接展开 $(p, q)\cdot\overline{(p, q)}$，一次项系数为 $-pq + q(p + bq) - bq^2 = 0$，常数项系数为 $p(p + bq) - cq^2 = N(p, q)$，故 $(p, q)\cdot\overline{(p, q)} = (N(p, q), 0)$，乘以 $N(p, q)^{-1}$ 立即验证 $(p, q)\cdot(p, q)^{-1} = (1, 0)$；
 - **伽罗瓦自同构与范数乘性**：逐项展开核对即知 $\overline{x \cdot y} = \bar{x}\cdot\bar{y}$，于是立即收获**普遍范数乘性律**
@@ -86,17 +86,19 @@
    A_0 = Z, \qquad A_1 = X, \qquad B_0 = \frac{\delta}{2}(Z + X), \qquad B_1 = \frac{\delta}{2}(Z - X).
    $$
 
-   直接由 $Z^2 = X^2 = I$、$ZX + XZ = 0$ 与 $\delta^2 = 2$ 即验明 $B_0^2 = B_1^2 = \frac{\delta^2}{4}(2I) = I$。四项双边关联精确等于 $\langle A_0 \otimes B_0\rangle = \langle A_0 \otimes B_1\rangle = \langle A_1 \otimes B_0\rangle = +\frac{\delta}{2}$ 与 $\langle A_1 \otimes B_1\rangle = -\frac{\delta}{2}$，因此贝尔组合值精确锁定为
+   直接由 $Z^2 = X^2 = I$、$ZX + XZ = 0$ 与 $\delta^2 = 2$ 即验明 $B_0^2 = B_1^2 = \frac{\delta^2}{4}(2I) = I$。四项双边关联精确等于 $\langle A_0 \otimes B_0\rangle = \langle A_0 \otimes B_1\rangle = \langle A_1 \otimes B_0\rangle = +\frac{\delta}{2}$ 与 $\langle A_1 \otimes B_1\rangle = -\frac{\delta}{2}$，因此贝尔组合值精确锁定为（`手工推导`）
 
    $$
    S_{\mathrm{CHSH}} \;=\; \langle A_0 \otimes B_0\rangle + \langle A_0 \otimes B_1\rangle + \langle A_1 \otimes B_0\rangle - \langle A_1 \otimes B_1\rangle \;=\; 2\delta, \qquad S_{\mathrm{CHSH}}^2 \;=\; 4\delta^2 \;=\; 8.
    $$
 
-   在算子阴影层上，任意自伴酉算符组对应的 CHSH 算符 $C = A_0\otimes(B_0 + B_1) + A_1\otimes(B_0 - B_1)$ 满足兰道恒等式 $C^2 = 4I - [A_0, A_1]\otimes[B_0, B_1]$，故 $\lVert C\rVert^2 \le 8$；上述 `QSqrt2` 代数构造以纯有限算术精确触顶。
+   在算子阴影层上，任意自伴酉算符组对应的 CHSH 算符 $C = A_0\otimes(B_0 + B_1) + A_1\otimes(B_0 - B_1)$ 满足兰道恒等式 $C^2 = 4I - [A_0, A_1]\otimes[B_0, B_1]$（展开即得；有限维矩阵情形已由 [`landau_identity`](lean:D5/S3/QuantumBounds/LandauIdentity.landau_identity) 证成）。两个换位子的范数都不超过 $2$，故 $\lVert C\rVert^2 \le 8$（`手工推导`）；上述 `QSqrt2` 代数构造以纯有限算术精确触顶。
 
-一般整参数有理二次代数 `RatQuadPoly b c` 的范数乘性与非零范数精确求逆，连同 `QSqrt2` 中单位 $90^\circ$ 旋量八拍闭合与 CHSH 平方极值，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成：
+   天花板本身也有冻结定理。设爱丽丝有两个设置 $x\in\{0,1\}$，鲍勃有 $d\ge 2$ 个设置 $y\in\{0,\dots,d-1\}$，$\omega=e^{2\pi i/d}$。[`bell_value_le`](lean:D5/S3/QuantumBounds/PeritoTsirelson.bell_value_le) 对任意有限维的局域酉矩阵 $A_x,B_y$ 与任意密度矩阵 $\rho$ 证明 $\operatorname{Re}\Tr\bigl(\rho\sum_{x,y}\omega^{xy}A_x\otimes B_y\bigr)\le 2/\sin(\pi/(2d))$，局域维数与 $d$ 无关。取 $d = 2$（代入为`手工推导`）就是 $\operatorname{Re}\Tr(\rho C) \le 2\sqrt{2}$。对上面这四枚固定的可观测量，[`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) 证明 $2\sqrt{2}$ 是 $\operatorname{Re}\Tr(\rho C)$ 遍取全体双比特密度矩阵的最大值，证明中取到它的正是贝尔态 $\lvert\Phi^+\rangle$。这三条声明建立在 Mathlib 的实复数上，属于经典端，不在本章的零公理结果之列。
 
-::: {.theorem #thm-ch12-zero-axiom-quadpoly-qsqrt2 title="二次扩张范数乘性、精确求逆与 QSqrt2 旋量及贝尔极值" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_norm_mul D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_mul_inv D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"}
+一般整参数有理二次代数 `RatQuadPoly b c` 的范数乘性与非零范数精确求逆，连同 `QSqrt2` 中单位 $90^\circ$ 旋量八拍闭合与等式 $(\delta + \delta)^2 = 8$（即上面手算所得贝尔组合值 $2\delta$ 的平方），均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成：
+
+::: {.theorem #thm-ch12-zero-axiom-quadpoly-qsqrt2 title="二次扩张范数乘性、精确求逆与 QSqrt2 旋量及贝尔平方值" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_norm_mul D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_mul_inv D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"}
 所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。以下四条定理严格成立：
 
 1. **普遍二次范数乘性律**（`quadratic_norm_mul`）：对任意整数参数 `b c : Omega.Int` 及任意 `z w : RatQuadPoly b c`，在 `Omega.FiniteRatio.Equivalent` 下恒有
@@ -113,7 +115,7 @@
 
 3. **单位 $90^\circ$ 旋量归一化与八拍闭合**（`sqrt_two_spinor`）：在 `QSqrt2` 中，直角旋量 `u90` 同时满足标量模方 $\operatorname{normSq}(u_{90}) \equiv 1$（`QSqrt2.scalarRing.eqv`）与旋量八次幂 $u_{90}^8 \equiv 1$（`QSqrt2.spinorRing.eqv`）。
 
-4. **CHSH 贝尔组合平方锁定**（`sqrt_two_bell`）：在 `QSqrt2` 中，贝尔组合 `QSqrt2.bell` 在 `QSqrt2.scalarRing.eqv` 下精确满足
+4. **贝尔组合值的平方**（`sqrt_two_bell`）：在 `QSqrt2` 中，定义为 $\delta + \delta$ 的元素 `QSqrt2.bell` 在 `QSqrt2.scalarRing.eqv` 下精确满足
 
    $$
    \mathrm{bell}^2 \;\equiv\; 8.
@@ -125,7 +127,7 @@
 前两款在 `module` $+$ `prelude` 隔离环境中直接对有序对乘法 `(pr + cqs, ps + qr + bqs)` 与范数 $N(p, q) = p^2 + bpq - cq^2$ 展开验证：直接展开并利用有限有理环交换律与结合律得 $N(zw) \equiv N(z)N(w)$；当范数分子非零时，`z.inv` 的分母非零，直接代入 $z \cdot \bar{z} = (N(z), 0)$ 约去 $N(z)$ 得 $z \cdot z^{-1} \equiv 1$。后两款在 `QSqrt2`（$\delta^2 = 2$）中对 `u90` 直接核验模方 $\frac{\delta^2}{4} + \frac{\delta^2}{4} \equiv 1$ 与三次连续平方 $u_{90}^2 \equiv \mathbf{i}$、$u_{90}^4 \equiv -1$、$u_{90}^8 \equiv 1$，并对 `QSqrt2.bell` 展开平方得 $4\delta^2 \equiv 8$。完整证明由 Lean 内核检查。
 :::
 
-以上计算只用到 $\delta^2 = 2$，从未问过 $\delta$ 等于多少。若确实需要一个越来越准的有理读数，同一个范数也能供给。取 $1 + \delta$，其范数为 $-1$；它的逐次幂 $(1,1), (3,2), (7,5), (17,12), \dots$ 由第 1 款的乘性，范数在 $-1$ 与 $+1$ 之间交替，于是前后两个比值 $\frac{p}{q}$ 总是分居 $\sqrt{2}$ 两侧，以它们为端点的有理区间逐级收缩。[附录 D 的佩尔区间流](appendix-d-pell-interval-streams.md#sec-om-appd-pell-streams)从手算前八项讲起，论证这种收缩并写明每一级的精确宽度，并说明这类区间流能表示哪些实数。范数为 $-1$ 的元素在下一座扩张域里还会出现，那里它就是生成元 $\varphi$ 本身。
+以上计算只用到 $\delta^2 = 2$，从未问过 $\delta$ 等于多少。若确实需要一个越来越准的有理读数，同一个范数也能供给。取 $1 + \delta$，其范数为 $-1$；它的逐次幂 $(1,1), (3,2), (7,5), (17,12), \dots$ 由第 1 款的乘性，范数在 $-1$ 与 $+1$ 之间交替，于是前后两个比值 $\frac{p}{q}$ 总是分居 $\sqrt{2}$ 两侧，以它们为端点的有理区间逐级收缩。[第二十二章的佩尔区间流](ch22-pell-interval-streams.md#sec-om-appd-pell-streams)从手算前八项讲起，论证这种收缩并写明每一级的精确宽度，并说明这类区间流能表示哪些实数。范数为 $-1$ 的元素在下一座扩张域里还会出现，那里它就是生成元 $\varphi$ 本身。
 
 ### 12.2.2 QPhi（$b = 1, c = 1$）：斐波那契幂律、卡西尼范数与五角切比雪夫闭合 {#sec-ch12-qphi-fibonacci-pentagon}
 
@@ -145,7 +147,7 @@
    N(\varphi^n) \;=\; N(\varphi)^n \;=\; (-1)^n \quad \Longrightarrow \quad F_{n-1}^2 + F_{n-1}F_n - F_n^2 \;=\; F_{n+1}F_{n-1} - F_n^2 \;=\; (-1)^n.
    $$
 
-3. **无三角函数的五角切比雪夫精确闭合**：无需调用 $\cos(\pi/5)$ 或 $\cos(2\pi/5)$，直接分解五阶第一类切比雪夫多项式 $T_5(x) = 16x^5 - 20x^3 + 5x$：
+3. **无三角函数的五角切比雪夫精确闭合**：无需调用 $\cos(\pi/5)$ 或 $\cos(2\pi/5)$，直接分解五阶第一类切比雪夫多项式 $T_5(x) = 16x^5 - 20x^3 + 5x$（`手工推导`）：
 
    $$
    T_5(x) + 1 \;=\; (x + 1)(4x^2 - 2x - 1)^2, \qquad T_5(x) - 1 \;=\; (x - 1)(4x^2 + 2x - 1)^2.
@@ -153,7 +155,7 @@
 
    在 `QPhi` 内检验 $x_1 := \frac{\varphi}{2}$：$4(\frac{\varphi}{2})^2 - 2(\frac{\varphi}{2}) - 1 = \varphi^2 - \varphi - 1 = 0$，立即得到 $T_5(\varphi/2) = -1$，再由倍角复合 $T_{10}(x) = 2 T_5(x)^2 - 1$ 立刻闭合至 $T_{10}(\varphi/2) = 2(-1)^2 - 1 = 1$！同时检验 $x_2 := \frac{\varphi - 1}{2}$：$4(\frac{\varphi - 1}{2})^2 + 2(\frac{\varphi - 1}{2}) - 1 = (\varphi^2 - 2\varphi + 1) + (\varphi - 1) - 1 = \varphi^2 - \varphi - 1 = 0$，立得 $T_5\bigl(\frac{\varphi - 1}{2}\bigr) = 1$。
 
-这三条黄金定律均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中跨 `OmegaQuadraticAndSchur` 与 `OmegaChebyshevHecke` 联合证成：
+这三条黄金定律中的幂律、幂次范数律与三处切比雪夫取值，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中跨 `OmegaQuadraticAndSchur` 与 `OmegaChebyshevHecke` 联合证成：
 
 ::: {.theorem #thm-ch12-zero-axiom-qphi-fibonacci-pentagon title="黄金扩张 QPhi 斐波那契幂律、范数律与五角切比雪夫闭合" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.phi_fibonacci D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.phi_power_norm D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.pentagonal_chebyshev"}
 在所引 D5 声明（`strict_omega.axioms: []`）使用的黄金二次扩张 `QPhi`（$b = 1, c = 1$，即 $\varphi^2 = \varphi + 1$）中，以下三条定理严格成立：
@@ -179,7 +181,7 @@
 :::
 
 ::: {.proof}
-第 1 款对 $n \in \mathbb{N}$ 归纳：基例 $n = 0$ 时 $\varphi^1 = (0, 1) = (F_0, F_1)$；归纳步把 $\varphi^{n+1} \equiv F_n + F_{n+1}\varphi$ 乘以 $\varphi$ 并代入 $\varphi^2 = \varphi + 1$ 得 $F_{n+1} + (F_n + F_{n+1})\varphi = F_{n+1} + F_{n+2}\varphi$。第 2 款由基例 $N(\varphi^0) = 1$ 与 $N(\varphi) = -1$ 结合 [@thm-ch12-zero-axiom-quadpoly-qsqrt2] 的范数乘性律对 $n$ 归纳即得 $N(\varphi^n) \equiv (-1)^n$。第 3 款在 `QPhi.scalarRing` 中按切比雪夫递推直接求值（配合 $\varphi^2 = \varphi + 1$ 与倍阶公式 $T_{10}(x) = 2 T_5(x)^2 - 1$），零三角函数即证毕三项等式。完整证明由 Lean 内核检查。
+第 1 款对 $n \in \mathbb{N}$ 归纳：基例 $n = 0$ 时 $\varphi^1 = (0, 1) = (F_0, F_1)$；归纳步把 $\varphi^{n+1} \equiv F_n + F_{n+1}\varphi$ 乘以 $\varphi$ 并代入 $\varphi^2 = \varphi + 1$ 得 $F_{n+1} + (F_n + F_{n+1})\varphi = F_{n+1} + F_{n+2}\varphi$。第 2 款由基例 $N(\varphi^0) = 1$ 与 $N(\varphi) = -1$ 结合 [@thm-ch12-zero-axiom-quadpoly-qsqrt2] 的范数乘性律对 $n$ 归纳即得 $N(\varphi^n) \equiv (-1)^n$。第 3 款在 `QPhi.scalarRing` 中按切比雪夫递推直接求值（配合 $\varphi^2 = \varphi + 1$ 逐项递推到第五项与第十项），零三角函数即证毕三项等式。完整证明由 Lean 内核检查。
 :::
 
 ::: {.example #ex-ch12-quadpoly-ledger title="二次扩张域 QSqrt2 与 QPhi 的逐项代数核验账本"}
@@ -192,7 +194,7 @@
   T_0(x_1) = 1, \quad T_1(x_1) = \frac{\varphi}{2}, \quad T_2(x_1) = \frac{\varphi - 1}{2}, \quad T_3(x_1) = \frac{1 - \varphi}{2}, \quad T_4(x_1) = -\frac{\varphi}{2}, \quad T_5(x_1) = -1,
   $$
 
-  恰好画出正十边形的半周精确有理轨道，第十拍 $T_{10}(\varphi/2) = 1$ 严丝合缝闭合！
+  恰好画出正十边形半周的精确轨道，每个值都是一对有理坐标，第十拍 $T_{10}(\varphi/2) = 1$ 严丝合缝闭合！
 :::
 
 ---
@@ -207,7 +209,7 @@ $$
 a x^2 + 2 b x y + c y^2 \;=\; \left(a - \frac{b^2}{c}\right)x^2 \;+\; c\!\left(y + \frac{b}{c}x\right)^2.
 $$
 
-这一行初等配方同时完成了两件大事：第一，它把二次型拆成了两个完全平方的加权和，从而**半正定判据完全归约为两条有理不等式 $c > 0$ 与 $S := a - b^2/c \ge 0$**，根本不需要求解特征多项式的无理根；第二，由于 $c > 0$ 且平方项非负，对固定边界变量 $x$，内部变量 $y$ 跑遍全域时的精确最小值无条件落在唯一消元点 $y^* = -\frac{b}{c}x$ 处，最小取值恰等于舒尔补二次型 $S x^2 = (a - b^2/c)x^2$！
+这一行初等配方同时完成了两件大事：第一，它把二次型拆成了两个完全平方的加权和，从而**在 $c > 0$ 的前提下，半正定当且仅当有理不等式 $S := a - b^2/c \ge 0$ 成立，正定当且仅当 $S > 0$**（`手工推导`），根本不需要求解特征多项式的无理根（$c = 0$ 时，半正定当且仅当 $b = 0$ 且 $a \ge 0$）；第二，由于 $c > 0$ 且平方项非负，对固定边界变量 $x$，内部变量 $y$ 跑遍全域时的精确最小值无条件落在唯一消元点 $y^* = -\frac{b}{c}x$ 处，最小取值恰等于舒尔补二次型 $S x^2 = (a - b^2/c)x^2$！
 
 这整套纯有理正定与极小化引擎——涵盖任意有限有理坐标对序列的拉格朗日—格拉姆恒等式与柯西—施瓦茨不等式，以及任意非零主元的标量舒尔配方与正主元全局可达极小值——均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中直接对 `Omega.FiniteRatio` 证成：
 
@@ -259,7 +261,7 @@ $$
 将右端二重求和内的 $(u_i v_j - u_j v_i)^2 = u_i^2 v_j^2 + u_j^2 v_i^2 - 2 u_i v_i u_j v_j$ 逐项展开，利用有限求和交换次序得 $\sum_{i,j} u_j^2 v_i^2 = \sum_{i,j} u_i^2 v_j^2$，从而合并为 $2\bigl(\sum_i u_i^2\bigr)\bigl(\sum_j v_j^2\bigr) - 2\bigl(\sum_i u_i v_i\bigr)^2$，两边除以 $2$ 即证。完整证明由 Lean 内核检查。
 :::
 
-而上述二元配方法的任意有限维矩阵推广，正是分块舒尔补极小值定理。它在[第十八章](ch18-zero-axiom-kernel-and-shadow-bridge.md)与观察者记忆窗切分中同样扮演核心骨架：将状态向量切分为外部可见分量 $x$ 与内部隐藏分量 $y$，当内部块 $C$ 严格正定时，对内部自由度 $y$ 取极小化严格等于边界上的舒尔补矩阵 $S = A - B C^{-1} B^{\mathsf{H}}$。
+而上述二元配方法的任意有限维矩阵推广，正是分块舒尔补极小值定理。它在[第十七章](ch17-observer-universe-and-single-gradient.md)的有理舒尔创新度与观察者记忆窗切分中同样扮演核心骨架：那里扣去正交投影后剩下的模方，正是在所投影的子空间内取极小的结果（`手工推导`）。将状态向量切分为外部可见分量 $x$ 与内部隐藏分量 $y$，当内部块 $C$ 严格正定时，对内部自由度 $y$ 取极小化严格等于边界上的舒尔补矩阵 $S = A - B C^{-1} B^{\mathsf{H}}$。
 
 ::: {.theorem #thm-ch12-schur-minimum title="分块舒尔补二次型是内部变量的精确最小值" lean="D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least"}
 设 $m, n$ 为有限指标类型，$A \in M_m(\mathbb{C})$ 为厄米矩阵，$B \in M_{m \times n}(\mathbb{C})$ 为任意复矩阵，$C \in M_n(\mathbb{C})$ 为严格正定矩阵。记舒尔补矩阵 $S := A - B C^{-1} B^{\mathsf{H}}$。则对任意边界向量 $x \in \mathbb{C}^m$，边界二次型值 $x^* S x$ 精确是内部变量 $y$ 遍取 $\mathbb{C}^n$ 时整体分块二次型值集
@@ -268,7 +270,7 @@ $$
 \left\{\, \begin{pmatrix} x \\ y \end{pmatrix}^* \begin{pmatrix} A & B \\ B^{\mathsf{H}} & C \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \;\Bigg|\; y \in \mathbb{C}^n \,\right\}
 $$
 
-的最小元（`IsLeast`：既是该值集中的可达值，又不大于其中任一元素），且在唯一最优点 $y^* = -C^{-1} B^{\mathsf{H}} x$ 处精确取到。
+的最小元（`IsLeast`：既是该值集中的可达值，又不大于其中任一元素）。
 :::
 
 ::: {.proof}
@@ -280,6 +282,8 @@ $$
 
 代入 $y^* = -C^{-1} B^{\mathsf{H}} x$ 使第二项严格为零，证明 $x^* S x$ 落入值集；对任意 $y \in \mathbb{C}^n$，由 $C$ 半正定保证第二项非负，从而该整体二次型恒不小于 $x^* S x$。完整证明由 Lean 内核检查。
 :::
+
+这个最优点还是唯一的（`手工推导`）：$C$ 严格正定，配方余项只在 $C^{-1} B^{\mathsf{H}} x + y = 0$ 时为零，所以最小值恰在 $y^* = -C^{-1} B^{\mathsf{H}} x$ 这一点取到。
 
 ::: {.example #ex-ch12-schur-worked title="纯有理分块舒尔补精确消元算例：$A = 2,\; B = 1,\; C = 3/2$"}
 取实对称有理分块矩阵 $K = \begin{pmatrix} A & B \\ B^\top & C \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 3/2 \end{pmatrix}$，内部块 $C = \frac{3}{2} > 0$。直接在有理数域内执行分块消元：
@@ -296,13 +300,13 @@ $$
    2x^2 + 2xy + \frac{3}{2}y^2 \;=\; \frac{4}{3}x^2 \;+\; \frac{3}{2}\!\left(y + \frac{2}{3}x\right)^2.
    $$
 
-3. **行列式与正定性同步核验**：$\det K = AC - B^2 = 2 \cdot \frac{3}{2} - 1^2 = 2 = \frac{3}{2} \cdot \frac{4}{3} = C \cdot S > 0$。整个正定证书与极小值归约不触碰任何特征值平方根 $\lambda_{\pm} = \frac{7 \pm \sqrt{17}}{4}$，纯以有理分式收官。
+3. **行列式与正定性同步核验**：$\det K = AC - B^2 = 2 \cdot \frac{3}{2} - 1^2 = 2 = \frac{3}{2} \cdot \frac{4}{3} = C \cdot S > 0$。整个正定证书与极小值归约不触碰无理特征值 $\lambda_{\pm} = \frac{7 \pm \sqrt{17}}{4}$，纯以有理分式收官。
 :::
 
-下图将本章两大零公理有理工具并置呈现在同一版面上：左侧描绘黄金二次扩张 `QPhi` 中的斐波那契幂次、交替卡西尼范数 $N(\varphi^n) = (-1)^n$ 与五角切比雪夫闭合 $T_5(\varphi/2) = -1$，右侧描绘有理分块二次型 $2x^2 + 2xy + \frac{3}{2}y^2$ 沿内部变量 $y$ 形成的抛物谷地及其在 $y^* = -\frac{2}{3}x$ 处精确落定的有理舒尔极小值 $S = \frac{4}{3}$。
+下图将本章两大零公理有理工具并置呈现在同一版面上：左侧在黄金二次扩张 `QPhi` 的系数格点上描出斐波那契幂次 $\varphi^1$ 到 $\varphi^7$，并标出五角切比雪夫闭合 $T_5(\varphi/2) = -1$；右侧取 $x = 1$，描绘有理分块二次型 $2x^2 + 2xy + \frac{3}{2}y^2$ 沿内部变量 $y$ 形成的抛物谷地及其在 $y^* = -\frac{2}{3}x$ 处精确落定的有理舒尔极小值 $S = \frac{4}{3}$。
 
 ::: {.figure src="ch12-quadext-schur-valley"}
-**二次扩张 `QPhi` 与有理舒尔补极小值谷地。** 左侧呈现黄金扩张域 `QPhi` 中的有序对斐波那契幂律 $\varphi^{n+1} = F_n + F_{n+1}\varphi$、卡西尼交替范数 $N(\varphi^n) = (-1)^n$ 及无三角函数五角切比雪夫闭合 $T_5(\varphi/2) = -1$（[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]、[@ex-ch12-quadpoly-ledger]）；右侧呈现分块算例 $A = 2,\; B = 1,\; C = \frac{3}{2}$ 对应的二次型沿内部变量 $y$ 的抛物截面，直观标出唯一消元点 $y^* = -\frac{2}{3}x$ 与谷底舒尔补精确值 $S = \frac{4}{3}$（[@thm-ch12-zero-axiom-lagrange-schur]、[@ex-ch12-schur-worked]）。
+**二次扩张 `QPhi` 与有理舒尔补极小值谷地。** 左侧在 `QPhi` 的系数格点 $(p, q)$ 上用青色折线连出 $\varphi^1$ 到 $\varphi^7$，下方写出斐波那契幂律 $\varphi^n = F_{n-1} + F_n\varphi$ 与无三角函数五角切比雪夫闭合 $T_5(\varphi/2) = -1$（[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]、[@ex-ch12-quadpoly-ledger]）；右侧呈现分块算例 $A = 2,\; B = 1,\; C = \frac{3}{2}$ 对应的二次型在 $x = 1$ 时沿内部变量 $y$ 的抛物截面，直观标出唯一消元点 $y^* = -\frac{2}{3}x$ 与谷底舒尔补精确值 $S = \frac{4}{3}$（[@thm-ch12-zero-axiom-lagrange-schur]、[@ex-ch12-schur-worked]）。
 :::
 
 ---
@@ -341,7 +345,7 @@ $$
 :::
 
 ::: {.remark #rem-ch12-rational-sos-vs-real-shadow title="严格后端的有理正定代数与经典希尔伯特阴影"}
-请特别留意本章七组冻结定理之间的精确层次分工：在使用 `OmegaInit` 与 `OmegaMath` 的 D5 声明中（`strict_omega.axioms: []`），[@thm-ch12-zero-axiom-quadpoly-qsqrt2]、[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon] 与 [@thm-ch12-zero-axiom-lagrange-schur] 已经直接以纯有限有序对与 `Omega.FiniteRatio` 算术证成了二次范数乘性、精确求逆、`QSqrt2` 与 `QPhi` 的旋量/贝尔/斐波那契/五角切比雪夫闭合、拉格朗日—格拉姆恒等式、柯西—施瓦茨不等式以及标量舒尔补极小值，全程不触碰实数完备化或特征值求解；而在经典实复希尔伯特阴影侧，[@thm-ch12-lagrange-gram] 与 [@thm-ch12-schur-minimum] 提供对应的实求和与任意有限维复分块矩阵版本。若有理证书确立了复希尔伯特空间上有界算子 $Q$ 的正性，[@thm-ch12-gram-realizability] 给出 $Q=O^\dagger O$。在实内积空间里，[@thm-ch12-gram-isometry-extension] 则把张成族上保持每一对格拉姆内积的指定置换唯一延拓为全局线性等距同构。
+请特别留意本章七组冻结定理之间的精确层次分工：在使用 `OmegaInit` 与 `OmegaMath` 的 D5 声明中（`strict_omega.axioms: []`），[@thm-ch12-zero-axiom-quadpoly-qsqrt2]、[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon] 与 [@thm-ch12-zero-axiom-lagrange-schur] 已经直接以纯有限有序对与 `Omega.FiniteRatio` 算术证成了二次范数乘性、精确求逆、`QSqrt2` 与 `QPhi` 的旋量/贝尔平方/斐波那契/五角切比雪夫闭合、拉格朗日—格拉姆恒等式、柯西—施瓦茨不等式以及标量舒尔补极小值，全程不触碰实数完备化或特征值求解；而在经典实复希尔伯特阴影侧，[@thm-ch12-lagrange-gram] 与 [@thm-ch12-schur-minimum] 提供对应的实求和与任意有限维复分块矩阵版本。若有理证书确立了复希尔伯特空间上有界算子 $Q$ 的正性，[@thm-ch12-gram-realizability] 给出 $Q=O^\dagger O$。在实内积空间里，[@thm-ch12-gram-isometry-extension] 则把张成族上保持每一对格拉姆内积的指定置换唯一延拓为全局线性等距同构。
 :::
 
 一个手算便可看出两个前提各管什么。在 $\mathbb{R}^2$ 中，$e_1,2e_2$ 张成全空间，格拉姆矩阵 $\operatorname{diag}(1,4)$ 正定。对换却把范数 $1$ 送到 $2$，故无法延拓成等距。若只取向量 $e_1$，恒等置换保持内积，但恒等映射与关于 $e_1$ 轴的反射都是延拓，这里便失去了唯一性。
@@ -350,10 +354,10 @@ $$
 **一条规则 $\alpha^2 = b\alpha + c$ 把根号变成有理数对，平方和把正定性变成手算证书（2 分 44 秒）。** 青色数对 $(p, q)$ 读作 $p + q\alpha$，乘法展开后只套用琥珀色的规则；共轭 $(p + bq, -q)$ 消去 $\alpha$ 部分、留下范数 $N = p^2 + bpq - cq^2$，在 `QSqrt2` 中手算 $(1, 1)^{-1} = (-1, 1)$。旋量平面上单位旋量 $u = \frac{\delta}{2}(1 + \mathbf{i})$ 每拍转 $45^\circ$，$u^2 = \mathbf{i}$、$u^4 = -1$、$u^8 = 1$，小表盘上的伴随标架转满 $720^\circ$；`QPhi` 的阶梯列出 $\varphi^n = (F_{n-1}, F_n)$ 直到 $\varphi^{12} = (89, 144)$，范数交替为 $-1$、$+1$；在 $\varphi/2$ 上运行切比雪夫递推，$T_5 = -1$、$T_{10} = 1$ 落在正十边形的顶点上（紫色 PICTURE 标签：点位只用 $\varphi \approx 1.618$ 定位）。随后以 $(1, 2), (3, 1), (2, 5)$ 核对格拉姆行列式 $420 - 225 = 195$ 等于品红有向面积 $-5, 1, 13$ 的平方和，最后以 $e_1, 2e_2$ 与单独的 $e_1$ 两个手算反例说明等距延拓的两个前提。绿色标签依次对应 [@thm-ch12-zero-axiom-quadpoly-qsqrt2] 的精确求逆与八拍闭合、[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon] 的幂次范数律与五角切比雪夫闭合、[@thm-ch12-zero-axiom-lagrange-schur] 的有理拉格朗日—格拉姆恒等式，以及经典实数阴影层的 [@thm-ch12-gram-isometry-extension]；青色 NUM 标签下的数值均为屏幕上的精确计算，不是证明。
 :::
 
-在下面的交互实验卡中，读者可以在同一座实验室里切换并联动探索本章的三组代数构造：在 `QSqrt2` 视图中逐拍步进单位 $90^\circ$ 旋量的八拍闭合 $u_{90}^8 = 1$ 并核对零浮点误差的 CHSH 齐雷尔森平方极值 $S_{\mathrm{CHSH}}^2 = 8$（[@thm-ch12-zero-axiom-quadpoly-qsqrt2]）；在 `QPhi` 视图中步进斐波那契幂次 $\varphi^{n+1} = F_n + F_{n+1}\varphi$ 与十拍切比雪夫轨道，见证无三角函数的 $T_5(\varphi/2) = -1$ 闭合（[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]）；再拖动内部变量 $y$ 与边界参数 $x$ 沿有理舒尔谷地滑动，亲手验证 $y^* = -\frac{2}{3}x$ 处的精确谷底极小值 $S = \frac{4}{3}$（[@thm-ch12-zero-axiom-lagrange-schur]、[@thm-ch12-schur-minimum]）。
+在下面的交互实验卡中，读者可以在同一座实验室里切换并联动探索本章的三组代数构造：在 `QSqrt2` 视图中逐拍步进单位 $90^\circ$ 旋量的八拍闭合 $u_{90}^8 = 1$ 并核对零浮点误差的 CHSH 贝尔组合值平方 $S_{\mathrm{CHSH}}^2 = (2\delta)^2 = 8$（[@thm-ch12-zero-axiom-quadpoly-qsqrt2]）；在 `QPhi` 视图中步进斐波那契幂次 $\varphi^{n+1} = F_n + F_{n+1}\varphi$ 与十拍切比雪夫轨道，见证无三角函数的 $T_5(\varphi/2) = -1$ 闭合（[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]）；再拖动内部变量 $y$ 与边界参数 $x$ 沿有理舒尔谷地滑动，亲手验证 $y^* = -\frac{2}{3}x$ 处的精确谷底极小值 $S = \frac{4}{3}$（[@thm-ch12-zero-axiom-lagrange-schur]、[@thm-ch12-schur-minimum]）。
 
 ::: {.viz src="dfinite-algebraic-schur-lab" preset="quadratic-ext-and-schur" height="520"}
-**二次扩张域与有理舒尔谷地实验卡（`quadratic-ext-and-schur`）。** 交互切换 `QSqrt2` 与 `QPhi` 有序对代数：检验单位 $90^\circ$ 旋量八拍闭合 $u_{90}^8 = 1$ 与 CHSH 平方极值 $S_{\mathrm{CHSH}}^2 = 8$（[@thm-ch12-zero-axiom-quadpoly-qsqrt2]），步进黄金斐波那契幂次与五角切比雪夫闭合 $T_5(\varphi/2) = -1$（[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]），并在分块二次型 $2x^2 + 2xy + \frac{3}{2}y^2$ 上沿内部变量 $y$ 拖动探针，实时锁定 $y^* = -\frac{2}{3}x$ 处的精确有理舒尔极小值 $S = \frac{4}{3}$（[@thm-ch12-zero-axiom-lagrange-schur]、[@ex-ch12-schur-worked]）。
+**二次扩张域与有理舒尔谷地实验卡（`quadratic-ext-and-schur`）。** 交互切换 `QSqrt2` 与 `QPhi` 有序对代数：检验单位 $90^\circ$ 旋量八拍闭合 $u_{90}^8 = 1$ 与 CHSH 贝尔组合值平方 $S_{\mathrm{CHSH}}^2 = (2\delta)^2 = 8$（[@thm-ch12-zero-axiom-quadpoly-qsqrt2]），步进黄金斐波那契幂次与五角切比雪夫闭合 $T_5(\varphi/2) = -1$（[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]），并在分块二次型 $2x^2 + 2xy + \frac{3}{2}y^2$ 上沿内部变量 $y$ 拖动探针，实时锁定 $y^* = -\frac{2}{3}x$ 处的精确有理舒尔极小值 $S = \frac{4}{3}$（[@thm-ch12-zero-axiom-lagrange-schur]、[@ex-ch12-schur-worked]）。
 :::
 
-至此，第四卷“三维球面有理调和分析”圆满收官。从[第十章](ch10-peter-weyl-rational-spin-shells.md)的彼得—魏尔自旋壳与偶次切比雪夫多项式 $E_n(\kappa)$，到[第十一章](ch11-pi-free-haar-integration.md)彻底消去 $\pi$ 的阶乘哈尔积分与特征核正交归一，再到本章的零公理二次扩张域 `QuadPoly(b, c)` 与有理拉格朗日—舒尔正定证书，我们已经锻造齐全整套非阿贝尔球面谱分析的纯有理武器。在接下来的第五卷（[第十三章](ch13-computable-arithmetic-horizon.md)–[第十五章](ch15-rational-hecke-ramanujan-spectrum.md)）中，我们将把这套武器直指素数算术、赫维茨整四元数自由群 $F_3$ 与无复数赫克—拉马努金有理正定谱隙。
+至此，第四卷“三维球面有理调和分析”圆满收官。从[第十章](ch10-peter-weyl-rational-spin-shells.md)的彼得—魏尔自旋壳与偶次切比雪夫多项式 $E_n(\kappa)$，到[第十一章](ch11-pi-free-haar-integration.md)彻底消去 $\pi$ 的阶乘哈尔积分与特征核正交归一，再到本章的零公理二次扩张域 `QuadPoly(b, c)` 与有理拉格朗日—舒尔正定证书，我们已经锻造齐全整套非阿贝尔球面谱分析的纯有理武器。在接下来的第五卷（[第十三章](ch13-computable-arithmetic-horizon.md)–[第十五章](ch15-rational-hecke-ramanujan-spectrum.md)）中，我们将把这套武器直指素数算术、赫维茨整四元数自由群 $F_3$ 与无复数赫克—拉马努金有理半正定判据与模方 $5$ 谱隙。

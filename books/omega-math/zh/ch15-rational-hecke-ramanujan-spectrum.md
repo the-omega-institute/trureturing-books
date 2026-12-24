@@ -1,4 +1,4 @@
-# 第十五章 无复数赫克—拉马努金有理正定判据与模方 5 谱隙
+# 第十五章 无复数赫克—拉马努金有理半正定判据与模方 5 谱隙 {#第十五章-无复数赫克拉马努金有理正定判据与模方-5-谱隙}
 
 [第十四章](ch14-adelic-closure-and-hurwitz-primes.md)为模 $4$ 余 $1$ 的奇素数 $p$ 选出一组规范的、共轭配对的模方 $p$ 素旋子。在 $p=5$ 时，从 $S_5$ 的三对共轭旋子中各取一枚，所得三个有理旋转自由生成 $F_3$，另三枚给出各自的逆旋转。自由生成保证既约词永不碰撞。要衡量取平均之后三维球面上的函数混合有多快，还得考察球面赫克算子的谱。
 
@@ -32,7 +32,7 @@ $$
 Q_3(f)=12\cdot\frac14-\frac{6^2+2^2}{3\cdot4}=-\frac13.
 $$
 
-## 15.2 单位圆托普利茨正定等价与临界谱的认识论边界
+## 15.2 单位圆托普利茨半正定等价与临界谱的认识论边界 {#152-单位圆托普利茨正定等价与临界谱的认识论边界}
 
 为什么一个形如 $4p - \widehat{\lambda}^2 \ge 0$ 的二次型半正定不等式，在现代数论中与“谱参数精确落于临界线／单位圆之上”息息相关？所钉 `trureturing` 冻结库中的**有限幂和托普利茨单位圆判据**以绝对精确的充要条件揭示了这层底层同构：
 
@@ -46,10 +46,10 @@ $$
 :::
 
 ::: {.proof}
-充分性：若一切 $|u_j| = 1$，则各幂和 $p_k = \sum_j u_j^k$ 恰好是单位圆上有限狄拉克测度 $\mu = \sum_j \delta_{u_j^{-1}}$ 的圆周矩，由此直接诱导任意阶托普利茨矩阵的半正定性（由 `circle_moment_toeplitz_posSemidef` 给出）。必要性：利用对称置换 $\sigma$ 可将二次型写成 $x^* T_N(u) x = \sum_j \overline{P(\overline{u_j})}\,P(\overline{u_{\sigma(j)}})$，其中 $P$ 是以 $x$ 为系数的次数严格小于 $N + 1$ 的多项式。若反设存在某项 $|u_i| \neq 1$，则 $a := \overline{u_i}$ 与 $b := u_i^{-1} = \overline{u_{\sigma(i)}}$ 是互异复数。因为互异共轭节点集 $s = \{\overline{u_j}\}$ 的基数不超过 $N + 1$，拉格朗日插值构造出次数 $< N + 1$ 的多项式 $P$ 在 $a$ 处取 $1$、在 $b$ 处取 $-1$、在 $s$ 的其余节点全取 $0$；代入二次型后每一项实部非正且第 $i$ 项恰为 $-1$，于是 $\operatorname{Re}(x^* T_N(u) x) \le -1 < 0$，与半正定矛盾。完整证明由 Lean 内核检查。
+充分性：若一切 $|u_j| = 1$，则各幂和 $p_k = \sum_j u_j^k$ 恰好是单位圆上有限狄拉克测度 $\mu = \sum_j \delta_{u_j^{-1}}$ 的圆周矩，由此直接诱导任意阶托普利茨矩阵的半正定性（冻结声明 [`powerSum_toeplitz_posSemidef_of_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.powerSum_toeplitz_posSemidef_of_norm_eq_one)，由 `circle_moment_toeplitz_posSemidef` 推出）。必要性：利用对称置换 $\sigma$ 可将二次型写成 $x^* T_N(u) x = \sum_j \overline{P(\overline{u_j})}\,P(\overline{u_{\sigma(j)}})$，其中 $P$ 是以 $x$ 为系数的次数严格小于 $N + 1$ 的多项式。若反设存在某项 $|u_i| \neq 1$，则 $a := \overline{u_i}$ 与 $b := u_i^{-1} = \overline{u_{\sigma(i)}}$ 是互异复数。因为互异共轭节点集 $s = \{\overline{u_j}\}$ 的基数不超过 $N + 1$，拉格朗日插值构造出次数 $< N + 1$ 的多项式 $P$ 在 $a$ 处取 $1$、在 $b$ 处取 $-1$、在 $s$ 的其余节点全取 $0$；代入二次型后每一项实部非正且第 $i$ 项恰为 $-1$，于是 $\operatorname{Re}(x^* T_N(u) x) \le -1 < 0$，与半正定矛盾。完整证明由 Lean 内核检查。
 :::
 
-把 [@thm-ch15-toeplitz-circle] 直接特化到一颗赫克本征值 $\widehat{\lambda} \in \mathbb{R}$ 的局部佐武（Satake）二次因子上，有理正定判据与单位圆定位的等价关系瞬间纤毫毕现（`手工推导`）：分解 $1 - \widehat{\lambda} X + p X^2 = (1 - \alpha X)(1 - \beta X)$，令归一化佐武参数 $u_1 := \alpha / \sqrt{p},\; u_2 := \beta / \sqrt{p}$。由于 $u_1 u_2 = 1$ 且 $u_1 + u_2 = \widehat{\lambda}/\sqrt{p} \in \mathbb{R}$，二元族 $(u_1, u_2)$ 天然在单位圆反演 $z \mapsto (\bar{z})^{-1}$ 下闭合（当 $|\widehat{\lambda}| \le 2\sqrt{p}$ 时 $u_j$ 各自落在单位圆上满足 $u_j = (\overline{u_j})^{-1}$；当 $|\widehat{\lambda}| > 2\sqrt{p}$ 时 $u_1, u_2 \in \mathbb{R}^\times$ 且由对换 $\sigma = (1\;2)$ 满足 $u_2 = u_1^{-1} = (\overline{u_1})^{-1}$）。计算其 $2 \times 2$ 幂和托普利茨矩阵（$N = 1$，$N + 1 = 2$）：
+把 [@thm-ch15-toeplitz-circle] 直接特化到一颗赫克本征值 $\widehat{\lambda} \in \mathbb{R}$ 的局部佐武（Satake）二次因子上，有理半正定判据与单位圆定位的等价关系瞬间纤毫毕现（`手工推导`）：分解 $1 - \widehat{\lambda} X + p X^2 = (1 - \alpha X)(1 - \beta X)$，令归一化佐武参数 $u_1 := \alpha / \sqrt{p},\; u_2 := \beta / \sqrt{p}$。由于 $u_1 u_2 = 1$ 且 $u_1 + u_2 = \widehat{\lambda}/\sqrt{p} \in \mathbb{R}$，二元族 $(u_1, u_2)$ 天然在单位圆反演 $z \mapsto (\bar{z})^{-1}$ 下闭合（当 $|\widehat{\lambda}| \le 2\sqrt{p}$ 时 $u_j$ 各自落在单位圆上满足 $u_j = (\overline{u_j})^{-1}$；当 $|\widehat{\lambda}| > 2\sqrt{p}$ 时 $u_1, u_2 \in \mathbb{R}^\times$ 且由对换 $\sigma = (1\;2)$ 满足 $u_2 = u_1^{-1} = (\overline{u_1})^{-1}$）。计算其 $2 \times 2$ 幂和托普利茨矩阵（$N = 1$，$N + 1 = 2$）：
 
 $$
 p_0 = 2, \qquad p_1 = p_{-1} = u_1 + u_2 = \frac{\widehat{\lambda}}{\sqrt{p}}, \qquad
@@ -63,7 +63,7 @@ $$
 
 1. **内核冻结锚点**：经典层 [@thm-ch15-toeplitz-circle] 严格证明了有限反演闭合复族的托普利茨半正定性与单位圆定位等价（抽象判据桥，而非具体 $L$ 函数零点位置的证明）；使用 `OmegaInit` 与 `OmegaMath` 的严格端 D5 结果（`strict_omega.axioms: []`）中，[@thm-ch15-hecke-t5-chi1-eigenvalue] 与 [@thm-ch15-hecke-t5-ramanujan-margin] 对**一切**非零整四元数 $\mathbf{q} \in \mathbb{Z}^4 \setminus \{0\}$ 无公理锁死了模方 $5$ 自旋 $1$ 特征标本征值 $-\frac{2}{5}$ 与严格正定裕度 $\frac{496}{25} > 0$，而 [@thm-ch15-lps-hecke-trace-formula]、[@thm-ch15-lps-hecke-traces]、[@thm-ch15-lps-ramanujan-margins] 与 [@thm-ch15-lps-degree-four-eigenbasis] 进一步无公理锁死了各整数自旋的标量特征标递推及其前六项有理值、$d = 1, 2, 3, 4$（自旋 $j = \frac{1}{2}, 1, \frac{3}{2}, 2$）四层低自旋对称幂整数矩阵与正定裕度以及四次对称幂壳层的完整五条整数本征基。
 2. **规范 LPS 构造的全谱界（文献结果，未在本书形式化）。** 对 $p\equiv1\pmod4$ 的规范集 $S_p$，Lubotzky、Phillips 与 Sarnak 证明了 $\mathrm{SO}(3)$ 的非常值谐波上的界 $|\widehat\lambda|\le2\sqrt p$（*Comm. Pure Appl. Math.* **40**, 401–420, 1987）。他们构造的有限凯莱图 $X^{p,q}$ 的非平凡邻接谱满足同一界，双分情形须去掉 $\pm(p+1)$（*Combinatorica* **8**, 261–277, 1988）。下文 $V_3,\dots,V_6$ 的逐壳计算与 $X^{5,13}$ 的有限移位核验使用精确算术。
-3. **结构内化诠释（`MODEL`）**：将 $4p\,\langle f, f\rangle_{\mathrm{Haar}} - \langle \widehat{T}_p f, \widehat{T}_p f\rangle_{\mathrm{Haar}} \ge 0$（配合 [@thm-ch15-toeplitz-circle] 的 $2 \times 2$ 佐武桥接）读作临界谱最优性在无复数、无对数有理球面 $\mathbb{T}_3(\mathbb{Q})$ 上的纯代数内化形态，属本书的统一框架建构，它**并不逻辑蕴含**经典黎曼 $\zeta(s)$ 或一般狄利克雷 $L$ 函数的零点定理。
+3. **结构内化诠释（`MODEL`）**：将 $4p\,\langle f, f\rangle_{\mathrm{Haar}} - \langle \widehat{T}_p f, \widehat{T}_p f\rangle_{\mathrm{Haar}} \ge 0$（$f$ 取零均值调和多项式，配合 [@thm-ch15-toeplitz-circle] 的 $2 \times 2$ 佐武桥接）读作临界谱最优性在三维球面有理系数谐波上无复数、无对数的纯代数内化形态（只有偶次谐波才下降到第三章的射线空间 $\mathbb{T}_3(\mathbb{Q})\cong\mathbb{QP}^3$），属本书的统一框架建构，它**并不逻辑蕴含**经典黎曼 $\zeta(s)$ 或一般狄利克雷 $L$ 函数的零点定理。
 4. **严格保持开放的前沿问题（`OPEN`）**：一般非全纯马斯（Maass）波形与高秩群 $\mathrm{GL}_n$（$n \ge 3$）自守表示的拉马努金—彼得松猜想、一般代数数域戴德金 $\zeta_K$ 函数的扩展黎曼猜想（ERH）、高阶自守 $L$ 函数的全广义黎曼猜想（Grand RH），以及在零公理 `OmegaMath` 内部不依赖经典实复分析而独立重构 $\zeta(s)$ 谱理论的纲领，在本书中全部严格标为 **`OPEN`**。
 
 **同一半径，两种有限读数（手工代数推导）。** 姊妹卷的 [Nyman–Beurling 距离与 Li 曲率比较](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch34-s31-arc-calculus-riemann-and-hermite-biehler.md) 使用 Cayley 坐标 $z(s)=1-1/s$：若有右半带非平凡零点 $\rho$，则 $r=|z(\rho)|\in(0,1)$ 给出所有有限 Nyman 距离的统一下界 $d_N^2\ge r^2(1-r^2)>0$；同一假设又迫使某个有限阶的典范 Li 曲率托普利茨矩阵不半正定。前者检验逼近余项能否趋零，后者检验矩阵的符号。
@@ -103,7 +103,7 @@ $$
 
 **其余路线的来源与身份。** Connes，*Trace formula in noncommutative geometry and the zeros of the Riemann zeta function*（1999，[arXiv:math/9811068v1](https://arxiv.org/abs/math/9811068v1)），把临界零点解释为吸收谱，可能的非临界零点解释为共振；这比「找到了一个谱」更精确。Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)）给出逼近障碍；Báez-Duarte，*A strengthening of the Nyman–Beurling criterion for the Riemann Hypothesis*（2003，[arXiv:math/0202141v2](https://arxiv.org/abs/math/0202141v2)，Theorem 1.1）给出自然数伸缩的闭包判据。这些是文献结果，不是这里新增的独立 RH 证明。de Branges 核、Weil 型零点二次型与热流的具体判据及来源见姊妹卷 [§31.3](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch34-s31-arc-calculus-riemann-and-hermite-biehler.md)；其中 Conrey–Li 对额外正性条件的分析提醒我们核对具体条件（[arXiv:math/9812166v1](https://arxiv.org/abs/math/9812166v1)），Rodgers–Tao 的下界见 *The de Bruijn–Newman constant is non-negative*（2020，§1，[10.1017/fmp.2020.6](https://doi.org/10.1017/fmp.2020.6)）。上述外部源码与文献均不由本注记获得本书的冻结验证徽章。
 
-**GRH 之后前沿的证据台账。** 本章的冻结 `LEAN ✓` 条目是钉版的经典终端声明 `riemannHypothesis` 与 `DirichletLZerosOnLine`；它们只认证已覆盖的 $\zeta$ 与狄利克雷族，并不认证表中的任何路线。上文的路线说明、有限迹恒等式、相位反例和热流比较，除非明确引用本地声明，均属于 `Literature` 或 `手工推导`。仍然 **`OPEN`** 的目标包括：非平凡 $\zeta$ 零点的单重性、关联函数与规范的 Hilbert–Pólya 算子；一般戴德金 ζ 函数的扩展 RH；一般 Hecke 与 Artin 因子的 GRH（包括读取阶数所需的全纯性）；以及相应的 $\mathrm{GL}_2$、高秩和 Grand RH 问题。与 RH 等价的判据或一个有限正定矩阵，若没有各自的全局解析与算术桥梁，不能改标为第二份证明或 GRH 之后的定理。
+**GRH 之后前沿的证据台账。** 本章就零点定位引用的冻结 `LEAN ✓` 声明是 `D5/S3/Zeros/GRH.riemannHypothesis` 与 `D5/S3/Zeros/GRH.LFunction_eq_zero_re`（后者的命题名为 `DirichletLZerosOnLine`）；它们只认证已覆盖的 $\zeta$ 与狄利克雷族，并不认证表中的任何路线。上文的路线说明、有限迹恒等式、相位反例和热流比较，除非明确引用本地声明，均属于 `Literature` 或 `手工推导`。仍然 **`OPEN`** 的目标包括：非平凡 $\zeta$ 零点的单重性、关联函数与规范的 Hilbert–Pólya 算子；一般戴德金 ζ 函数的扩展 RH；一般 Hecke 与 Artin 因子的 GRH（包括读取阶数所需的全纯性）；以及相应的 $\mathrm{GL}_2$、高秩和 Grand RH 问题。与 RH 等价的判据或一个有限正定矩阵，若没有各自的全局解析与算术桥梁，不能改标为第二份证明或 GRH 之后的定理。
 
 **位置与重数的分离可以手算。** 取单位圆上的同一个点两次，$u_1=u_2=u$，则对每个 $N\ge0$，
 
@@ -127,7 +127,7 @@ $$
 
 预解式只有一阶极点，而留数投影的秩为 $2$；其迹的留数也为 $2$。因此「预解式的极点是一阶」不能替代「特征值单重」。对正整数 $m$，局部解析分解 $f(s)=(s-\rho)^m g(s)$、$g(\rho)\ne0$ 给出 $f'/f=m/(s-\rho)+g'/g$，故 $(s-\rho)f'(s)/f(s)\to m$，这才是记录重数的标量读数。以上均为手工代数或局部解析推导，未在本注记形式化。
 
-读数还须区分完整迹与向量谱测度。[附录的 resolvent 采集比较](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)手工证明：$s$ 个预定的互异上半平面复探针精确识别至多 $s$ 原子的实测度；完整 $M$ 次出现计数源则可用 $M-1$ 个复读数及精确质量行，直接以 Pick 满秩判断单重性。若每次出现权重为一，且已知紧支撑，[计数多项式重构](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes)只需 $\lceil M/2\rceil$ 个精心设计的固定探针；每个更小的预定组都存在单重／重根歧义。最优设计不保证每个同规模组都好，系数误差界也不自动证明带噪单重性。[固定高度的精度界](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision)进一步给出匹配的最坏情形 $\Delta^M$ 阶：设计组有显式的间距充分界，而每个非空的固定有限上半平面探针组都存在达到该阶的真实单重／重根聚簇。另一个[近实轴标量证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-near-real-scalar-certificate)让高度随中心间距缩小：完整单位发生次数上界为 $M$ 时，用 $M$ 个虚部标量排除所有空窗，无需预先重构简单参考谱。常数峰高归一化误差容限须以合适中心、小位移采集及明确位置误差为代价，不是最优查询数结论。另一种[预定上峰网格](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-count-free-grid)无需源中心或计数输入，就能认证局部单重性：每个读数的上误差界均须低于 $8/5$。完整分离源在归一化误差小于 $19/80$ 时全部通过；在固定归一化误差 $1/10$ 下，宽度为 $W$ 的窗口内区分分离简单源与重根源的非自适应查询阶为 $\Theta(W/\Delta)$，允许任意正探针高度也不改变此阶。全部为手工证明；正性、单位出现及各自的几何与完整误差契约不可省略。向量谱权可能漏掉特征空间；实际 $\Xi$ 的完整计数、坐标、背景及尾项误差仍须独立取得，算术单重性仍未解决。
+读数还须区分完整迹与向量谱测度。[附录的 resolvent 采集比较](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)手工证明：$s$ 个预定的互异上半平面复探针精确识别至多 $s$ 原子的实测度；完整 $M$ 次出现计数源则可用 $M-1$ 个复读数及精确质量行，直接以 Pick 满秩判断单重性。若每次出现权重为一，已知紧支撑且 $M\ge2$，[计数多项式重构](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes)只需 $\lceil M/2\rceil$ 个精心设计的固定探针；每个更小的预定组都存在单重／重根歧义。最优设计不保证每个同规模组都好，系数误差界也不自动证明带噪单重性。[固定高度的精度界](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision)在同一条件 $M\ge2$ 下进一步给出匹配的最坏情形 $\Delta^M$ 阶：设计组有显式的间距充分界，而每个非空的固定有限上半平面探针组都存在达到该阶的真实单重／重根聚簇。另一个[近实轴标量证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-near-real-scalar-certificate)让高度随中心间距缩小：完整单位发生次数上界为 $M$ 时，用 $M$ 个虚部标量排除所有空窗，无需预先重构简单参考谱。常数峰高归一化误差容限须以合适中心、小位移采集及明确位置误差为代价，不是最优查询数结论。另一种[预定上峰网格](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-count-free-grid)无需源中心或计数输入，就能认证局部单重性：每个读数的上误差界均须低于 $8/5$。完整分离源在归一化误差小于 $19/80$ 时全部通过；在固定归一化误差 $1/10$ 下，宽度为 $W$ 的窗口内区分分离简单源与重根源的非自适应查询阶为 $\Theta(W/\Delta)$，允许任意正探针高度也不改变此阶。全部为手工证明；正性、单位出现及各自的几何与完整误差契约不可省略。向量谱权可能漏掉特征空间；实际 $\Xi$ 的完整计数、坐标、背景及尾项误差仍须独立取得，算术单重性仍未解决。
 
 [自适应二分](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-adaptive-scalar-certificate)只细分尚未通过上峰检验的窗口，无需输入出现次数或真间距。对完整有限源，它恰在测试闭区间内单重时终止；这是半判定，失败或不终止不构成有限否定。另给设计间距以规定深度预算，并承诺源全局分离或窗内有重复时，才得到有限判别。对窗口内完整两次出现，$W>\Delta$ 时查询量为 $O(1+\log(W/\Delta))$；随 $W/\Delta$ 增长，其阶低于上述相同误差下的非自适应线性下界。[无限出现谱的推广](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate)以 $\sum_j(1+\lambda_j^2)^{-1}<\infty$ 恰好保证全部正高度读数有限，保留相同的局部单重性半判定。查询界改用加宽窗口的有限出现次数及完整外部系数 $C_R$；其尾项附加代价为 $O(W\sqrt{C_R})$，有匹配的本二分策略反例。可计算的有限深度还须有效尾界及局部分离或窗内重复的明确承诺；局部有限本身不够。全部补偿变换、终止及计费论证均为附录中的手工证明。[实际 ξ 采集构造](appendix-c-actual-xi-acquisition.md#sec-om-appc-actual-xi-acquisition)进一步以冻结 RH 定理及显式 θ 积分、商误差，给出数学上可计算的完整读数 $U_h(c)=h\operatorname{Re}(\xi'/\xi)(1/2+h+ic)$。每个有理探针都终止；闭窗口二分恰在该窗口单重时终止。这是尚未实现的半判定，没有实际零点运行、一致停止界或全局单重性证明。
 
@@ -163,7 +163,7 @@ s_k+c_1s_{k-1}+\cdots+c_{k-1}s_1+kc_k=0,
 \qquad 1\le k\le d
 $$
 
-递归恢复各系数；$k=1$ 时中间的和为空。源码中的 [`power_sums_determine_split_characteristic_polynomial`](trureturing:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean)（[冻结状态片](trureturing:Golden/Frozen/state/D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean.json)） 已证明：特征零域上，两个各含 $d$ 项、按重数枚举的谱若前 $d$ 个正阶幂和相同，其首一分裂多项式便相同。此处另由自伴谱定理把迹化为这些幂和，再手工用 $\gcd(P,P')=1$ 判定单重性；这两步不属于所引声明。
+递归恢复各系数；$k=1$ 时中间的和为空。源码中的 [`power_sums_determine_split_characteristic_polynomial`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.power_sums_determine_split_characteristic_polynomial) 已证明：特征零域上，两个各含 $d$ 项、按重数枚举的谱若前 $d$ 个正阶幂和相同，其首一分裂多项式便相同；同模块的 [`matrix_charpoly_eq_of_spectral_power_sums_eq`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.matrix_charpoly_eq_of_spectral_power_sums_eq) 对特征多项式各按这样的谱分裂的两个 $d$ 阶矩阵，直接推出两个特征多项式相同。此处另由自伴谱定理把迹化为这些幂和，再手工用 $\gcd(P,P')=1$ 判定单重性；这两步不属于所引声明。
 
 对每个 $d\ge2$，少一阶则不能对所有这样的矩阵统一判定，甚至把谱限制在 $[1,3]$ 也不行。最小算例是 $C=\operatorname{diag}(2+1/\sqrt2,2-1/\sqrt2)$ 与 $D=2I_2$：二者迹都为 $4$，但只有 $C$ 单重。一般情形令 $0\le j<d$，取
 
@@ -335,7 +335,7 @@ $$
 
 | 函数族或问题 | 本书携带的证据 | 冻结狄利克雷层之后的状态 | 尚缺的义务 |
 | --- | --- | --- | --- |
-| $\zeta(s)$ 与狄利克雷 $L(s,\chi)$ | 姊妹卷引用的冻结声明 `D5/S3/Zeros/GRH.riemannHypothesis` 与 `D5/S3/Zeros/GRH.LFunction_eq_zero_re` | 在所述经典与狄利克雷范围内 **LEAN ✓** | 这些范围内的零点定位已闭合；单重性仍是另一问题 |
+| $\zeta(s)$ 与狄利克雷 $L(s,\chi)$ | 本章与姊妹卷引用的冻结声明 `D5/S3/Zeros/GRH.riemannHypothesis` 与 `D5/S3/Zeros/GRH.LFunction_eq_zero_re` | 在所述经典与狄利克雷范围内 **LEAN ✓** | 这些范围内的零点定位已闭合；单重性仍是另一问题 |
 | 有限阿贝尔扩张 $K/\mathbb Q$ | 上文引用的本原狄利克雷 $L$ 函数分解 | **WRITTEN** 归约；书中没有新增声明 | 下游若追踪重数，须保留各因子及其重数 |
 | 一般数域的戴德金 $\zeta_K$ | 此处没有引用冻结声明 | **OPEN**（ERH） | 任意数域的零点定位定理 |
 | 一般酉归一化 Hecke $L$ 函数 | 解析延拓与函数方程已经确立；冻结狄利克雷定理覆盖其中一个子族 | 一般 GRH 仍为 **OPEN** | 超出已覆盖子族的临界线定位 |
@@ -520,7 +520,7 @@ M^{(4)} = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**（二）严格有理拉马努金正定裕度。** 记缩放整本征值为 $\lambda_{\mathrm{sc}} \in \{6, -2, -18\}$（分别对应 $d = 1, 2, 3$），并在 $d = 4$ 上按 `branch = false` 取 $+54$、按 `branch = true` 取 $-74$，则球面和算子的平方本征值 $\mathrm{S5.squaredEigenvalue}(\mathrm{shell}, \mathrm{branch}) = \lambda_{\mathrm{sc}}^2 / 5^d$（依次为 $\frac{36}{5}, \frac{4}{25}, \frac{324}{125}, \frac{2916}{625}, \frac{5476}{625}$）在 `Omega.IntRatio` 严格序下恒满足
+**（二）严格有理拉马努金正定裕度。** 记缩放整本征值为 $\lambda_{\mathrm{sc}} \in \{6, -2, -18\}$（分别对应 $d = 1, 2, 3$），并在 $d = 4$ 上按 `branch = false` 取 $+54$、按 `branch = true` 取 $-74$，记 $\mathrm{S5.squaredEigenvalue}(\mathrm{shell}, \mathrm{branch}) := \lambda_{\mathrm{sc}}^2 / 5^d$（依次为 $\frac{36}{5}, \frac{4}{25}, \frac{324}{125}, \frac{2916}{625}, \frac{5476}{625}$），则在 `Omega.IntRatio` 严格序下恒满足
 
 $$
 0 \;<\; 20 - \mathrm{S5.squaredEigenvalue}(\mathrm{shell}, \mathrm{branch}).
@@ -558,7 +558,7 @@ $$
 第一项对 `S5.DegreeFourLine` 的五条整向量逐一代入 $M^{(4)}$ 运算：首尾对称和与差分别给出 $-10 + 64 = +54$ 与 $-10 - 64 = -74$，三条内部坐标轴直接读出对角元 $-74, +54, -74$，五条等式均由定义归约闭合。第二项中，中间三个分量在两种复合下都直接变为 $2v_1, 2v_2, 2v_3$，而第 $0$ 与第 $4$ 分量在整环多项式求值器下分别化为 $(v_0 + v_4) + (v_0 - v_4) = 2v_0$ 与 $(v_0 + v_4) - (v_0 - v_4) = 2v_4$，从而双向复合严格等于 $2v$。完整证明由 Lean 内核检查。
 :::
 
-在 $V_2$ 上，球面和算子的本征值是二重的 $54/25$ 与三重的 $-74/25$，相加得 $-114/25=6(-19/25)$，恰好复核了上面的迹。对 $V_3,\dots,V_6$，把六枚未缩放的矩阵在 $d=2\ell$ 次单项式基下展开并相加，得 $H_d$。对称幂内积在该基下为 $W_d=\operatorname{diag}_{r=0}^d(1/\binom dr)$，球面和算子为 $5^{-d/2}H_d$。对 $d=6,8,10,12$，有理矩阵 $20\cdot 5^d W_d-H_d^{\mathsf T}W_dH_d$ 的顺序主子式逐个严格为正（精确 `NUM` 核验）。由 Sylvester 判据得到这四壳的严格谱界。
+每枚归一化提升在 $\operatorname{Sym}^d$ 上的作用等于 $M_g$ 所诱导矩阵的 $5^{-d/2}$ 倍，因此 [@thm-ch15-lps-ramanujan-margins] 中的 $\lambda_{\mathrm{sc}}^2/5^d$ 正是球面和算子在这四层壳上的平方本征值：前三层由数量矩阵直接读出，第四层由上面的五条本征线给出（`手工推导`）。在 $V_2$ 上，球面和算子的本征值是二重的 $54/25$ 与三重的 $-74/25$，相加得 $-114/25=6(-19/25)$，恰好复核了上面的迹。对 $V_3,\dots,V_6$，把六枚未缩放的矩阵在 $d=2\ell$ 次单项式基下展开并相加，得 $H_d$。对称幂内积在该基下为 $W_d=\operatorname{diag}_{r=0}^d(1/\binom dr)$，球面和算子为 $5^{-d/2}H_d$。对 $d=6,8,10,12$，有理矩阵 $20\cdot 5^d W_d-H_d^{\mathsf T}W_dH_d$ 的顺序主子式逐个严格为正（精确 `NUM` 核验）。由 Sylvester 判据得到这四壳的严格谱界。
 
 ::: {.example #ex-ch15-hecke-window-conjugates title="谱窗内外的代数整数共轭根"}
 整数邻接矩阵的特征多项式是首一整系数多项式。若一个本征值落在以 $-2/5$ 为中心、半径为 $1/8$ 的闭谱窗内，其代数共轭根也须进入谱中，且重数相同。两个互为反射的三次因子
@@ -635,7 +635,7 @@ $B$ 的 $1091$ 个非平凡平方奇异值均满足 $\sigma_i^2<19$，对应的�
 :::
 
 ::: {.example #ex-ch15-hecke-window-order-176 title="由树矩保证的谱窗内本征值"}
-围长至少为 $178$ 的有限六正则双分图，在 $(11/40,111/250)$ 及其反射区间各有一个邻接本征值。两区间均位于半径为 $1/8$ 的赫克谱窗内，并避开 [@ex-ch15-hecke-window-conjugates] 的六个共轭根。事实上，三次式 $q(y)=y^3-5y^2+6y-1$ 在 $(12321/62500,441/1600)$、$(1,2)$ 和 $(3,4)$ 的端点分别异号。这三个区间已包含 $q$ 的全部根。
+围长至少为 $178$ 的有限六正则双分图，在 $(11/40,111/250)$ 及其反射区间各有一个邻接本征值。这一存在性已包含在 [@ex-ch15-hecke-window-one-sided] 的围长 $167$ 计数里，下面给出双分情形在平方变量上的另一份证书。两区间均位于半径为 $1/8$ 的赫克谱窗内，并避开 [@ex-ch15-hecke-window-conjugates] 的六个共轭根。事实上，三次式 $q(y)=y^3-5y^2+6y-1$ 在 $(12321/62500,441/1600)$、$(1,2)$ 和 $(3,4)$ 的端点分别异号。这三个区间已包含 $q$ 的全部根。
 
 记 $t_j$ 为六正则树根长度为 $2j$ 的返回游走数，令 $L(y^j)=t_j$。在平方变量 $y=x^2$ 上取权重 $w(y)=(1600y-121)(62500y-12321)$。矩阵 $[L(wy^{i+j})]_{0\le i,j\le43}$ 的前 $43$ 个顺序主子式为正，第 $44$ 个为负（精确整数计算，NUM）。这些符号可由首次返回分解复算，初值取 $t_0=1$，对 $k\ge1$ 依次计算
 

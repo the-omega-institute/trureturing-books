@@ -7,11 +7,11 @@
 1. **为什么配备正定不变型的李代数至少要有三维才能非交换？** 在三维，这一条件又如何锁定叉积？
 2. **如何把这颗三维本原流形零公理、零根号、免商集地建在纯整数之上**——构造规范齐次整三元数载体 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$，并精确划清它与经典实阴影完备化之间的边界？
 
-在认识论分层上，本章清晰区分两条轨道：第一节与第四节的**四条经典阴影锚点定理**位于 `Mathlib` 实/复分析侧（官方后端允许的公理上界为 `{propext, Classical.choice, Quot.sound}`，未记录这四条各自的公理闭包），为三维刚性锁定与完备化边界提供外部对照基准；第二节与第三节的**八条零公理内核定理**（汇总为三个绿色定理盒，仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集）则在纯整数与精确分数上直接锁死了欧拉—拉格朗日四平方乘性、射线流群三元公理、四维拉格朗日恒等式、保真度上界 $\kappa \le 1$、流群平移不变性与绕正交轴各转四分之一圈的锚点的射影三元非交换见证；规范代表元约分、特征秩对照与第三节的其余整锚手算则按对应层级标明（`ARGUED` / `NUM`）。
+在认识论分层上，本章清晰区分两条轨道：第一节与第四节的**四条经典阴影锚点定理**位于 `Mathlib` 实/复分析侧（官方后端允许的公理上界为 `{propext, Classical.choice, Quot.sound}`，其中同构定理的官方端记录恰为这三条，其余三条的声明行没有公理字段，只能给出这一上界），为三维刚性锁定与完备化边界提供外部对照基准；第二节与第三节的**八条零公理内核定理**（汇总为三个绿色定理盒，仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集）则在纯整数与精确分数上直接锁死了欧拉—拉格朗日四平方乘性、射线流群三元公理、四维拉格朗日恒等式、保真度上界 $\kappa \le 1$、流群平移不变性与绕正交轴各转四分之一圈的锚点的射影三元非交换见证；规范代表元约分、特征秩对照与第三节的其余整锚手算则按对应层级标明（`ARGUED` / `NUM`）。
 
 ## 3.1 低维退化与三维非阿贝尔锁定：经典阴影侧的冻结锚点 {#sec-ch03-dimension-lock}
 
-先看一个几乎令人难以置信的两行代数事实（`ARGUED`）：**在一维与二维世界里，只要度量在伴随演化下保持不变且非退化，非对易性就会被几何刚性彻底掐死。**
+先看一个几乎令人难以置信的两行代数事实（冻结声明 [`isLieAbelian_of_finrank_le_two`](lean:D5/S3/Quantum/Algebra/InvariantMetric/LowDimensionInvariantMetric.isLieAbelian_of_finrank_le_two)，经典侧）：**在一维与二维世界里，只要度量在伴随演化下保持不变且非退化，非对易性就会被几何刚性彻底掐死。**
 
 设 $L$ 是域 $K$ 上的有限维李代数，携带一个满足不变条件
 
@@ -58,8 +58,10 @@ $$
 :::
 
 ::: {.proof}
-先由 `P2 D` 在二阶复格拉姆阵上的厄米性与行列式非负性无正则性预设地推出 $D$ 反对称、比例输入归零与零行消去；再结合 `PB D` 在纯向量方向上的刚性分类锁死全局单一符号 $\varepsilon \in \{\mathrm{plus}, \mathrm{minus}\}$ 并推广到含标量分量的全体输入；最后将两种定向分别映射到 $2 \times 2$ 厄米矩阵的正序乘积与反序乘积，一次性验证全部有限格拉姆半正定与矩阵接口。本声明位于经典 `Mathlib` 阴影侧；完整证明由 Lean 内核检查。
+先由 `P2 D` 在二阶复格拉姆阵上的厄米性与行列式非负性无正则性预设地推出 $D$ 反对称、比例输入归零与零行消去；再结合 `PB D` 在纯向量方向上的刚性分类锁死全局单一符号 $\varepsilon \in \{\mathrm{plus}, \mathrm{minus}\}$ 并推广到含标量分量的全体输入；最后将 $\mathrm{plus}$、$\mathrm{minus}$ 两种定向分别实现为 $2 \times 2$ 厄米矩阵的反序乘积 $BA$ 与正序乘积 $AB$，一次性验证全部有限格拉姆半正定与矩阵接口。本声明位于经典 `Mathlib` 阴影侧；完整证明由 Lean 内核检查。
 :::
+
+逆命题同样成立（经典侧冻结声明 [`complete_classification`](lean:D5/S3/Quantum/SpinFactor/OriginalClassification.complete_classification)）：`P2 D` 与 `PB D` 同时成立，当且仅当存在定向 $\varepsilon$ 使 $D=\operatorname{crossD}(\varepsilon)$。
 
 下图并置两个层次：低维李代数的不变型约束，以及三维有理射影旋转的整四元数非交换见证。
 
@@ -78,10 +80,10 @@ $$
 1. 计算四元最大公约数 $g = \gcd(\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert) \ge 1$，将四个分量同时整除 $g$ 得到互素四元组 $(w', x', y', z')$；
 2. 选取符号因子 $s \in \{+1, -1\}$，锁定**第一个非零分量为严格正整数**。
 
-由此得到的规范子类型 `CanonProjTernion` 仅由纯整数构造，凭借 `deriving DecidableEq`（结合[第一章](ch01-axiom-omega-and-cic.md)的赫德伯格定理）天生具备零公理可判定相等性，且一切物理观测量与三维旋转都在分子分母中**自动平方消去全部根号**！
+由此得到的规范子类型 `CanonProjTernion` 仅由纯整数构造：四个整数分量的相等逐一可判定，规范谓词取值于 `Prop`、其证明彼此定义等同，故它天生具备零公理可判定相等性，且一切物理观测量与三维旋转都在分子分母中**自动平方消去全部根号**！
 
 ::: {.definition #def-ch03-canonical-ternion title="规范齐次整三元数载体、三元迁移与无根号保真度（ARGUED）"}
-定义**规范齐次整三元数流形** $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$（书中的规范非零子类型记作 `CanonProjTernion`）为满足规范谓词 $\operatorname{IsCanonical}(w, x, y, z)$ 的整数四元组集合：$(w, x, y, z) \neq (0, 0, 0, 0)$，$\gcd(\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert) = 1$，且第一个非零分量严格大于 $0$。记上述约分并锁正号的规范化算子为 $\operatorname{norm}$。对任意整四元组 $\mathbf{a} = (a_w, a_x, a_y, a_z)$ 与 $\mathbf{b} = (b_w, b_x, b_y, b_z)$，定义：
+定义**规范齐次整三元数流形** $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$（书中的规范非零子类型记作 `CanonProjTernion`）为满足规范谓词 $\operatorname{IsCanonical}(w, x, y, z)$ 的整数四元组集合：$(w, x, y, z) \neq (0, 0, 0, 0)$，$\gcd(\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert) = 1$，且第一个非零分量严格大于 $0$。记上述约分并锁正号的规范化算子为 $\operatorname{norm}$。对任意整四元组 $\mathbf{a} = (a_w, a_x, a_y, a_z)$ 与 $\mathbf{b} = (b_w, b_x, b_y, b_z)$（第 2 至第 4 款中的 $\mathbf{a}, \mathbf{b}, \mathbf{c}, \mathbf{p}$ 均要求非零），定义：
 
 1. **纯整数哈密顿乘积与共轭**：$\bar{\mathbf{b}} := (b_w, -b_x, -b_y, -b_z)$，
 
@@ -109,7 +111,7 @@ $$
 4. **无根号三维有理伴随旋转**：对任意纯虚向量 $\mathbf{v} = (0, v_x, v_y, v_z) \in \mathbb{Q}^3$，
 
    $$
-   \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathrm{SO}(3, \mathbb{Q}).
+   \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathbb{Q}^3, \qquad \operatorname{Ad}(\mathbf{p}) \;\in\; \mathrm{SO}(3, \mathbb{Q}).
    $$
 :::
 
@@ -183,7 +185,7 @@ $$
 :::
 
 ::: {.proof}
-第 1 款在八元整多项式环上直接展开两侧，四对角项 $a_i^2 b_i^2$ 彼此消去，其余十二项恰好配成六枚 $2 \times 2$ 行列式平方 $(a_i b_j - a_j b_i)^2$ 之和。第 2 款由每个整数平方非负立即推出 $\operatorname{minorSquares}(\mathbf{a}, \mathbf{b}) \ge 0$，代入第 1 款即得 $\langle\mathbf{a}, \mathbf{b}\rangle^2 \le \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$；因 $\mathbf{a}, \mathbf{b}$ 非零，分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ 严格为正，按 `IntRatio.Le` 定义直接证得 $\kappa(\mathbf{a}, \mathbf{b}) \le 1$。第 3 款令 $\mathbf{p} := \bar{\mathbf{u}}\mathbf{v}$；由 $\mathbf{u}, \mathbf{v}$ 非零知 $\mathbf{p}$ 非零且平方范数 $n := \lVert\mathbf{p}\rVert^2 > 0$。结合律给出 $\operatorname{triad}(\mathbf{a}, \mathbf{u}, \mathbf{v}) = \mathbf{a}\mathbf{p}$，而右乘 $\mathbf{p}$ 使内积满足 $\langle\mathbf{a}\mathbf{p}, \mathbf{b}\mathbf{p}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\,n$（平方放大 $n^2$ 倍），同时由 [@thm-ch03-quaternion-norm-and-heap-laws] 第 1 款使分母满足 $\lVert\mathbf{a}\mathbf{p}\rVert^2\lVert\mathbf{b}\mathbf{p}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\,n^2$；分子与分母同乘正整数因子 $n^2$ 在 `IntRatio.Equivalent` 中精确消去（若 $\mathbf{a}$ 或 $\mathbf{b}$ 为零则两端同为 `undefined` 亦等价）。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
+第 1 款在八元整多项式环上直接展开两侧，四对角项 $a_i^2 b_i^2$ 彼此消去，其余十二个平方项 $a_i^2 b_j^2$（$i \ne j$）与六个交叉项 $-2a_i a_j b_i b_j$（$i < j$）恰好配成六枚 $2 \times 2$ 行列式平方 $(a_i b_j - a_j b_i)^2$ 之和。第 2 款由每个整数平方非负立即推出 $\operatorname{minorSquares}(\mathbf{a}, \mathbf{b}) \ge 0$，代入第 1 款即得 $\langle\mathbf{a}, \mathbf{b}\rangle^2 \le \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$；因 $\mathbf{a}, \mathbf{b}$ 非零，分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ 严格为正，按 `IntRatio.Le` 定义直接证得 $\kappa(\mathbf{a}, \mathbf{b}) \le 1$。第 3 款令 $\mathbf{p} := \bar{\mathbf{u}}\mathbf{v}$；由 $\mathbf{u}, \mathbf{v}$ 非零知 $\mathbf{p}$ 非零且平方范数 $n := \lVert\mathbf{p}\rVert^2 > 0$。结合律给出 $\operatorname{triad}(\mathbf{a}, \mathbf{u}, \mathbf{v}) = \mathbf{a}\mathbf{p}$，而右乘 $\mathbf{p}$ 使内积满足 $\langle\mathbf{a}\mathbf{p}, \mathbf{b}\mathbf{p}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\,n$（平方放大 $n^2$ 倍），同时由 [@thm-ch03-quaternion-norm-and-heap-laws] 第 1 款使分母满足 $\lVert\mathbf{a}\mathbf{p}\rVert^2\lVert\mathbf{b}\mathbf{p}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\,n^2$；分子与分母同乘正整数因子 $n^2$ 在 `IntRatio.Equivalent` 中精确消去（若 $\mathbf{a}$ 或 $\mathbf{b}$ 为零则两端同为 `undefined` 亦等价）。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
 实际 Lean 载体 `Omega.Ternion.ProjTernion` 只要求代表元的平方范数为正。其三元积保留原始乘积，因此 $p_{\mathrm{Half}}\overline{p_{\mathrm{Half}}}\,p_0=2p_0=(2,0,0,0)$ 与 $p_0$ 共射线，代表元却不同。右消去 $p_0\overline{p_{\mathrm{Half}}}\,p_{\mathrm{Half}}$ 同样得到 $2p_0$。原始外结合律本身已有分量等式，见底层的 `triad_assoc_eq`。
@@ -212,9 +214,9 @@ $$
 
 总有 $C_e(0)=3$。若 $s_e$ 恒定，则 $C_e(1)=C_e(2)=3$，否则两者都为 $-1$。两组符号都恒定时，$216$ 个有序三元组中有 $162$ 个一致，恰有四个截面达到这个数目。其余六十个截面各有 $130$ 个一致。
 
-**八面体射线截面的精确枚举。** 用本节的四分之一转动 $t=1+\mathbf{i}$ 可以量化这种失配。令 $G$ 为由 $\{\pm1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$ 与 $r=-(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$ 生成的二十四元群。$t$ 的共轭作用保持 $G$，且 $t^2=2\mathbf{i}$，故 $G$ 与 $Gt$ 在正有理缩放的商中合成一个四十八元群。两部分的平方范数分别为 $1$ 与 $2$，它们在有理平方类中不同。再识别正负号就得到二十四条八面体旋转射线，各有十二条落在这两个陪集。
+**八面体射线截面的精确枚举（`NUM`）。** 用本节的四分之一转动 $t=1+\mathbf{i}$ 可以量化这种失配。令 $G$ 为由 $\{\pm1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$ 与 $r=-(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$ 生成的二十四元群。$t$ 的共轭作用保持 $G$，且 $t^2=2\mathbf{i}$，故 $G$ 与 $Gt$ 在正有理缩放的商中合成一个四十八元群。两部分的平方范数分别为 $1$ 与 $2$，它们在有理平方类中不同。再识别正负号就得到二十四条八面体旋转射线，各有十二条落在这两个陪集。
 
-对每个有序三元组，用整数哈密顿乘法求出固定提升的产物符号 $\sigma$。再乘以三个输入及输出处的截面符号，结果为 $+1$ 时截面保持该三元积。把每条计数按这四个位置中出现奇数次的指标集合归并，可用整数沃尔什变换逐一求出全部 $2^{24}$ 个截面的保持次数。每个同陪集块的上限都是 $1080/1728$。同时达到这两个上限时，混合三元组至多保持 $5616/10368$。混合块的上限为 $5888/10368$，达到它的 $2304$ 个截面在每个同陪集块中各保持 $1000$ 个。这些截面也恰好达到总上限 $7888/13824$。这里的分数是对相应有序三元组均匀抽样的精确保持概率。 [截面计数表与整数复算程序](https://github.com/the-omega-institute/trureturing-books/issues/1961#issuecomment-7254548851)
+对每个有序三元组，用整数哈密顿乘法求出固定提升的产物符号 $\sigma$。再乘以三个输入及输出处的截面符号，结果为 $+1$ 时截面保持该三元积。把每条计数按这四个位置中出现奇数次的指标集合归并，可用整数沃尔什变换逐一求出全部 $2^{24}$ 个截面的保持次数。每个同陪集块的上限都是 $1080/1728$。同时达到这两个上限时，混合三元组至多保持 $5616/10368$。混合块的上限为 $5888/10368$，达到它的 $2304$ 个截面在每个同陪集块中各保持 $1000$ 个。这些截面也恰好达到总上限 $7888/13824$。这里的分数是对相应有序三元组均匀抽样的精确保持概率。
 
 在 $24$ 条八面体旋转射线上，比较两组有号提升时可以独立对两个陪集各作一次整体翻号。这里的有号提升只模去正有理缩放。两个陪集各有 $12$ 条射线，按平方范数的有理平方类 $1$ 与 $2$ 区分。若两组提升在两类中分别有 $m_0,m_1$ 个符号不一致，最少的单独翻号次数为 $\min(m_0,12-m_0)+\min(m_1,12-m_1)$。同时对两组提升施以同一个有号左乘、右乘或取逆，会置换射线并保持或交换两个陪集，故保持这个距离。
 
@@ -224,14 +226,14 @@ $$
 
 另一种做法是保留有号单位旋量。两种载体及其读数的区别如下（手工推导）。
 
-- **射影商载体 `CanonProjTernion`（$\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$）**：锁定首非零项为正，把 $+\mathbf{a}$ 与 $-\mathbf{a}$ 粘成同一射线，伴随旋转 $\operatorname{Ad}(\mathbf{p})$ 一一对应有理三维旋转群；其射线核 $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$（其中 $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$）的特征秩为 **$10$**。
+- **射影商载体 `CanonProjTernion`（$\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$）**：锁定首非零项为正，把 $+\mathbf{a}$ 与 $-\mathbf{a}$ 粘成同一射线，伴随旋转 $\operatorname{Ad}(\mathbf{p})$ 一一对应有理三维旋转群；其射线核 $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$（其中 $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$）的特征秩为 **$10$**。在实单位四元数模正负号的载体上，同式读数 $\langle u,v\rangle^2$ 的特征秩恰为 $10$，已由经典侧冻结声明 [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten) 给出。
 - **有号单位旋量（$S^3(\mathbb{Q}) \subset \mathrm{Sp}(1)$）**：保留 $+u$ 与 $-u$ 的区别，承载有号核 $\kappa_{S^3}(u,v)=(1+\langle u,v\rangle)/2$。伴随作用以 $\{\pm1\}$ 为核，二对一覆盖能提升为有理单位旋量的旋转子群。该子群是 $\mathrm{SO}(3,\mathbb{Q})$ 的真子群，见[第五章](ch05-rational-cayley-rotations.md)。第四章用整五元组计算有号核的特征秩 $5$。
 
 用两根相互垂直的指针可以看出这个真子群。绕 $\mathbf k$ 转 $90^\circ$ 时，第一根指针从 $\mathbf i$ 指向 $\mathbf j$。有理单位旋量 $(1+\mathbf k)(1-\mathbf i)/2$ 能使第一根指针到位。若还要求第二根从 $\mathbf j$ 指向 $-\mathbf i$，两根指针就唯一确定了旋转。所有实现它的四元数都是 $1+\mathbf k$ 的标量倍数，而它的平方范数为 $2$，有理标量无法把它化为单位。再转一个直角，射线 $(1+\mathbf k)^2=2\mathbf k$ 就有了有理单位代表 $\mathbf k$。
 
-两根指针还可以量出有限精度的代价。设有理单位旋量的最简坐标为 $(A,B,C,D)/H$，用旋转矩阵之差的算子范数衡量整个标架的误差。相对于上述直角转动，误差平方乘以 $H^2$ 等于 $2(A-D)^2+4B^2+4C^2$。分母上限从 $2$ 提到 $3$ 时，最小误差由 $\sqrt2$ 降到 $2/3$，达到它的旋量 $(2,1,0,2)/3$ 略微倾斜了转轴。上限提到 $5$ 时，绕原轴的旋量 $(4,0,0,3)/5$ 把误差降至 $\sqrt2/5$。若用第一个正纵坐标的 ζ 零点的相位为这次转动计时，$\gamma_1t=\pi/2$ 给出同一标架实验的时刻。[最优分母与整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264210249)
+两根指针还可以量出有限精度的代价。设有理单位旋量的最简坐标为 $(A,B,C,D)/H$，用旋转矩阵之差的算子范数衡量整个标架的误差。相对于上述直角转动，误差平方乘以 $H^2$ 等于 $2(A-D)^2+4B^2+4C^2$。下面的最小误差由有限整数枚举得到（`NUM`）。分母上限从 $2$ 提到 $3$ 时，最小误差由 $\sqrt2$ 降到 $2/3$，达到它的旋量 $(2,1,0,2)/3$ 略微倾斜了转轴。上限提到 $5$ 时，绕原轴的旋量 $(4,0,0,3)/5$ 把误差降至 $\sqrt2/5$。若用第一个正纵坐标的 ζ 零点的相位为这次转动计时，$\gamma_1t=\pi/2$ 给出同一标架实验的时刻。
 
-若在两倍时刻再读一次，须用同一枚旋量 $U$ 比较 $U^2$ 与理想的半转 $R^2$。分母上限为 $10$ 时，轴上的 $(3,0,0,4)/5$ 与稍偏轴的 $(7,1,1,7)/10$ 给出相同的单次误差平方 $2/25$。第二次读数怎样打破平局？令 $x=1-2|AD|/H^2$，则半转误差平方为 $4x(2-x)$。前一枚的 $x=1/25$，误差平方为 $196/625$；后一枚的 $x=1/50$，误差平方降至 $99/625$，也达到了该预算下两次读数取最坏值的最优精度。 [共同标定的分母最优值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264899409)
+若在两倍时刻再读一次，须用同一枚旋量 $U$ 比较 $U^2$ 与理想的半转 $R^2$。分母上限为 $10$ 时，轴上的 $(3,0,0,4)/5$ 与稍偏轴的 $(7,1,1,7)/10$ 给出相同的单次误差平方 $2/25$。第二次读数怎样打破平局？令 $x=1-2|AD|/H^2$，则半转误差平方为 $4x(2-x)$。前一枚的 $x=1/25$，误差平方为 $196/625$；后一枚的 $x=1/50$，误差平方降至 $99/625$，也达到了该预算下两次读数取最坏值的最优精度（`NUM`，有限整数枚举）。
 
 同一射线的两次出现可以独立选号。例如 $\mathbf{i}\overline{(-\mathbf{i})}\,1=1\bar{\mathbf{i}}(-\mathbf{i})=-1$。在这两个吸收律算例中，重复输入的两枚代表元分别取了异号，输出也随之翻号。射线等价允许负比例，因此两式在射影商中都给出单位射线。
 
@@ -264,19 +266,19 @@ $$
    \end{aligned}
    $$
 
-   且两枚正交赤道半转锚点之间的互保真度为 $\kappa_{\mathrm{proj}}(p_{\mathrm{Half}}, q_{\mathrm{Half}}) = \frac{1^2}{2 \cdot 2} = \frac{1}{4}$。
+   且两枚绕正交轴各转四分之一圈的锚点之间的互保真度为 $\kappa_{\mathrm{proj}}(p_{\mathrm{Half}}, q_{\mathrm{Half}}) = \frac{1^2}{2 \cdot 2} = \frac{1}{4}$。
 
 2. **不含 $\sqrt{2}$ 的整系数 $90^\circ$ 伴随旋转**：尽管 $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ 不是平方数，直接计算 $(1 + \mathbf{i})(x\mathbf{i} + y\mathbf{j} + z\mathbf{k})(1 - \mathbf{i}) = 2x\mathbf{i} - 2z\mathbf{j} + 2y\mathbf{k}$，除以 $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ 立即得到纯整数旋转
 
    $$
-   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y) \;\in\; \mathrm{SO}(3, \mathbb{Z}),
+   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y), \qquad \operatorname{Ad}(p_{\mathrm{Half}}) \;\in\; \mathrm{SO}(3, \mathbb{Z}),
    $$
 
    正是绕 $x$ 轴的精确右手 $90^\circ$ 旋转（将 $\mathbf{j} \mapsto \mathbf{k}$、$\mathbf{k} \mapsto -\mathbf{j}$）！同时检查现在倍增：$[p_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}] = \operatorname{norm}\bigl((1 + \mathbf{i})\cdot 1 \cdot (1 + \mathbf{i})\bigr) = \operatorname{norm}(0, 2, 0, 0) = (0, 1, 0, 0) = p_{\mathrm{Inf}}$，把[第二章](ch02-homogeneous-projective-line.md)的一维对径闭环原封不动地嵌进了三维流形。
 
 3. **`g120 = (1, 1, 1, 1)` 三拍射影闭合与左消去核验**：以 $p_0$ 为基点连续复合 $g_{120}$（$\lVert g_{120}\rVert^2 = 4$）：
    - 第二拍：未约分积 $(1 + \mathbf{i} + \mathbf{j} + \mathbf{k})^2 = (-2, 2, 2, 2)$（核对模方：$4 + 4 + 4 + 4 = 16 = 4 \times 4$），除以 $\gcd = 2$ 得 $(-1, 1, 1, 1)$，首非零项为负故翻号得 $g_2 = (1, -1, -1, -1)$；
-   - 第三拍：未约分积 $(1 - \mathbf{i} - \mathbf{j} - \mathbf{k})(1 + \mathbf{i} + \mathbf{j} + \mathbf{k}) = (4, 0, 0, 0)$（核对模方：$16 = 4 \times 4$），除以 $\gcd = 4$ 精确回到 $g_3 = (1, 0, 0, 0) = p_0$！（若不锁正号以保留自旋双覆叠，第三拍未翻号积为 $(-1, 1, 1, 1)(1, 1, 1, 1) = (-4, 0, 0, 0) \to (-1, 0, 0, 0)$，须走满六拍才回到 $(+1, 0, 0, 0)$。）
+   - 第三拍：未约分积 $(1 - \mathbf{i} - \mathbf{j} - \mathbf{k})(1 + \mathbf{i} + \mathbf{j} + \mathbf{k}) = (4, 0, 0, 0)$（核对模方：$16 = 4 \times 4$），除以 $\gcd = 4$ 精确回到 $g_3 = (1, 0, 0, 0) = p_0$！（若不锁正号以保留自旋双覆叠，第三拍未翻号积为 $(-1, 1, 1, 1)(1, 1, 1, 1) = (-4, 0, 0, 0) \to (-1, 0, 0, 0)$，须走满六拍才回到 $(+1, 0, 0, 0)$，见 [@thm-ch04-g120-spin-six-beat-orbit]。）
    - 左消去核验：$[p_{\mathrm{Half}}, p_{\mathrm{Half}}, g_{120}] = \operatorname{norm}\bigl((1+\mathbf{i})(1-\mathbf{i})(1+\mathbf{i}+\mathbf{j}+\mathbf{k})\bigr) = \operatorname{norm}(2, 2, 2, 2) = (1, 1, 1, 1) = g_{120}$。
 
 4. **一步纯整数非交换见证**：分别按两种顺序在 $p_0$ 处复合 $p_{\mathrm{Half}}$ 与 $q_{\mathrm{Half}}$：
@@ -291,7 +293,7 @@ $$
    两者在第四分量上显式分裂（$+1 \neq -1$），互保真度为 $\frac{(1 + 1 + 1 - 1)^2}{4 \cdot 4} = \frac{1}{4}$。三行整数乘法便见证了规范模型的非交换性。
 :::
 
-这些锚点生成的立方体旋转群共有 $24$ 条射线，可按是否保持由交替顶点组成的一个固定正四面体分成两个陪集。在正有理数缩放下，每条射线有两个带符号的提升。每条射线选定一个提升后，统计同号的有序三元积，即实际输出与其射线的所选提升相同。依次记三个输入全在第一陪集、全在第二陪集、跨陪集的计数。将各陪集内整体翻号视为同一种选择。整四元数的精确穷举（NUM）表明，达到 $(1080,1080,5616)$ 的选择在左乘、右乘和取逆下分为 $192$、$192$ 和 $64$ 个选择的三个轨道。达到 $(1000,1000,5888)$ 的选择构成一个有 $576$ 个选择的轨道。平移保持三元积，取逆交换两个外侧输入，因此同一轨道内的同号计数只可能交换两个同陪集分量。 [整数截面枚举、归一化掩码与轨道复算](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774806)
+这些锚点生成的立方体旋转群共有 $24$ 条射线，可按是否保持由交替顶点组成的一个固定正四面体分成两个陪集。在正有理数缩放下，每条射线有两个带符号的提升。每条射线选定一个提升后，统计同号的有序三元积，即实际输出与其射线的所选提升相同。依次记三个输入全在第一陪集、全在第二陪集、跨陪集的计数。将各陪集内整体翻号视为同一种选择。整四元数的精确穷举（NUM）表明，达到 $(1080,1080,5616)$ 的选择在左乘、右乘和取逆下分为 $192$、$192$ 和 $64$ 个选择的三个轨道。达到 $(1000,1000,5888)$ 的选择构成一个有 $576$ 个选择的轨道。平移保持三元积，取逆交换两个外侧输入，因此同一轨道内的同号计数只可能交换两个同陪集分量。
 
 上述第 4 款中两枚绕正交轴各转四分之一圈的锚点的次序敏感分裂并不止于手工验算：无需约分、无需商集公理 `Quot.sound`，下面这条冻结在零公理基础库 `OmegaInit` 与 `OmegaMath` 中的见证定理直接在射影射线等价关系 `Ternion.RayEquiv` 上锁死了非交换性：
 
@@ -427,7 +429,7 @@ $$
 
 **小段凯莱圆弧上的三点格拉姆障碍。**
 
-**书面论证（ARGUMENT，未经 Lean 验证）。** 前面的锐弦距界控制点的分离。下面的局部计算依据[三弦书面论证](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7401623726)。对原来的 $k=2$ 读数，一段足够短的圆弧上任意三个不同点，已经给出负的格拉姆行列式。以下只在声明过的实圆扩张中讨论，令
+**书面论证（ARGUMENT，未经 Lean 验证）。** 前面的锐弦距界控制点的分离。对原来的 $k=2$ 读数，一段足够短的圆弧上任意三个不同点，已经给出负的格拉姆行列式。以下只在声明过的实圆扩张中讨论，令
 
 $$
 \begin{aligned}
@@ -521,20 +523,20 @@ $$
 \end{aligned}
 $$
 
-[RH 到临界线的引理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZetaCore/Statement.lean#L146)在这一输入下给出上述实部；[现有凯莱恒等式](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Analytic/LiCausalTrichotomy.lean#L393)给出上述相对点公式。这里需要不同高度，重复的重数标签不能代替。因此，任何包含这样一个三点组的目录，首次格拉姆失败的最小点数都是三。在同一组实际节点上，由二次型的连续性可取有理权重近似并保留严格负值；节点和矩阵元仍不必为有理数。
+[RH 到临界线的引理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZetaCore/Statement.lean#L146)给出上述实部，其显式参数 `RiemannHypothesis` 由前述冻结定理供应；[现有凯莱恒等式](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Analytic/LiCausalTrichotomy.lean#L393)给出上述相对点公式。这里需要不同高度，重复的重数标签不能代替。因此，任何包含这样一个三点组的目录，首次格拉姆失败的最小点数都是三。在同一组实际节点上，由二次型的连续性可取有理权重近似并保留严格负值；节点和矩阵元仍不必为有理数。
 
-现有的[高处零点窗口定理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557)给出常数 $R>0,T_0$，使每个 $T\ge T_0$ 附近距离不超过 $R$ 的窗口内都有实际零点纵坐标。取 $H=5/2$、$B=\max(T_0,H+R+1)$，再取窗口中心 $B+j(2R+1)$，其中 $j=0,1,2,\ldots$。这些互不相交的窗口给出任意多个大于 $H$ 的不同纵坐标，无需声称首个零点的数值。这一零点供应不需要 RH；上面的 RH 输入只用于将所选零点放在临界线上。行列式结论仍由这里的书面论证负责。
+现有的[高处零点窗口定理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557)给出常数 $R>0,T_0$，使每个 $T\ge T_0$ 附近距离不超过 $R$ 的窗口内都有实际零点纵坐标。取 $H=5/2$、$B=\max(T_0,H+R+1)$，再取窗口中心 $B+j(2R+1)$，其中 $j=0,1,2,\ldots$。这些互不相交的窗口给出任意多个大于 $H$ 的不同纵坐标，无需声称首个零点的数值。这一零点供应不依赖经典黎曼猜想的定理；上文只用该定理把所选零点放在临界线上。行列式结论仍由这里的书面论证负责。
 
-一般的 $2k$ 点拉格朗日插值见证属于[原构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500)。这里的局部三点判据只用上面显示的行列式恒等式。它讨论未经逐项平方的原读数，不给出物理识别。
+对每个 $k\ge2$，$F_k$ 都有一个 $2k$ 点的失败见证（手工推导）：取全部 $2k$ 次单位根 $\zeta^j$（$\zeta=e^{i\pi/k}$），配权重 $(-1)^j$，则 $0\le h<k$ 的各阶加权和 $\sum_j(-1)^j\zeta^{jh}$ 都为零，$h=k$ 时等于 $2k$，格拉姆能量恰为 $-8k^2e_k/D_k<0$。这里的局部三点判据只用上面显示的行列式恒等式。它讨论未经逐项平方的原读数，不给出物理识别。
 
-**书面论证（ARGUMENT，未经 Lean 验证）。** 在状态对角线上加入固定修正，还能在实际零点目录上得到一个正核，但几何后果有所不同。另以 RH 为输入，对不同的实际正纵坐标令 $\rho=1/2+i\gamma$、$z_\gamma=(\rho-1)/\rho$，则
+**书面论证（ARGUMENT，未经 Lean 验证）。** 在状态对角线上加入固定修正，还能在实际零点目录上得到一个正核，但几何后果有所不同。由[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个实际非平凡零点可写成 $\rho=1/2+i\gamma$。对不同的正纵坐标令 $z_\gamma=(\rho-1)/\rho$，则
 
 $$
 D=\sum_{\gamma>0}|z_\gamma-1|^2
 =\sum_{\gamma>0}\frac1{1/4+\gamma^2}<\infty.
 $$
 
-这里每个不同高度只计一次。现有的[带重数逆平方可和定理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268)供应有限性：每个重数至少为一，且 $1/(1/4+\gamma^2)\le1/\gamma^2$。前面的窗口定理保证目录无限，各求和项为正还给出 $D>0$。不要求零点像为有理数，也不假定这个和的数值。下面的[目录修正计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402177328)仍讨论 $F_k$ 的同一个实圆周延拓。
+这里每个不同高度只计一次。现有的[带重数逆平方可和定理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268)供应有限性：每个重数至少为一，且 $1/(1/4+\gamma^2)\le1/\gamma^2$。前面的窗口定理保证目录无限，各求和项为正还给出 $D>0$。不要求零点像为有理数，也不假定这个和的数值。下面的目录修正计算仍讨论 $F_k$ 的同一个实圆周延拓。
 
 对 $k\ge2$，令 $m=k-1$、$a=e_k/(2m)$、$b=1/(2m)$。对以不同目录状态为指标的有限支撑实权重，记 $s=\sum_iw_i$、$M_h=\sum_iw_iz_i^h$、$U=M_k-s$。展开有限傅里叶公式得
 
@@ -565,9 +567,9 @@ $$
 1-R_{k,\lambda}(x,y)\ge\frac{\lambda}{1+\lambda}>0.
 $$
 
-由于 $D<\infty$，任何无重复枚举都趋于一，是弦距柯西序列；而修正后读数的柯西序列恰好是最终常值的序列。改变的是柯西结构；原目录作为拓扑子空间本来就可能离散。这里得到的是指定目录上的有限支撑半正定证书，不供应 $\ell^2$ 上有界的无限格拉姆算子，也不供应有限秩的圆周或四元数完备化。修正及这些限制的组合结论仍由书面论证负责。
+由于 $D<\infty$，任何无重复枚举都趋于一，是弦距柯西序列；而修正后读数的柯西序列恰好是最终常值的序列。改变的是柯西结构；原目录作为拓扑子空间本来就是离散的，因为目录点只向不在目录中的 $1$ 聚集。这里得到的是指定目录上的有限支撑半正定证书，不供应 $\ell^2$ 上有界的无限格拉姆算子，也不供应有限秩的圆周或四元数完备化。修正及这些限制的组合结论仍由书面论证负责。
 
-**书面论证（ARGUMENT，未经 Lean 验证）。** 之前的障碍针对原读数。对其标量输出作非线性变换，可以恢复一个已有的正读数。下面的[书面计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701)独立核验这一已有读数的恢复，不引入新模型。这里改变了格拉姆矩阵的条目；先前的负行列式仍适用于未改变的原读数。对单位向量 $q,r\in\mathbb R^d$，令 $c=q\cdot r\in[-1,1]$、$y=f_2(c)$，则
+**书面论证（ARGUMENT，未经 Lean 验证）。** 之前的障碍针对原读数。对其标量输出作非线性变换，可以恢复一个已有的正读数。下面的书面计算只恢复这一已有读数，不引入新模型。这里改变了格拉姆矩阵的条目；先前的负行列式仍适用于未改变的原读数。对单位向量 $q,r\in\mathbb R^d$，令 $c=q\cdot r\in[-1,1]$、$y=f_2(c)$，则
 
 $$
 \begin{aligned}
@@ -603,9 +605,9 @@ $$
 
 所以，两两读数趋于一，当且仅当弦距趋于零。原读数与恢复后的读数在给定载体上有相同的柯西序列。这一比较并不证明稠密性，也不添加状态。
 
-在圆周上，特征缩为 $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$。圆周上任意三个不同点都不共线，故它们恢复后的格拉姆秩恰为三；包含它们的目录的核秩也恰为三。这里的精确秩指各个有限格拉姆矩阵的秩的最大值，而不只是特征映射给出的上界。整个单位四元数球面上的[现有有符号四元数模型](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L54)具有[五坐标特征实现](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166)。其中五个状态 $1,-1,i,j,k$ 给出格拉姆行列式 $1/8$，所以精确秩为五。这是经典实四元数模型。另以 RH 为输入时，实际零点像 $(\rho-1)/\rho$ 仍在一个复单位圆上：三个不同的像给出秩三。它们不供应整个球面、新作用、目录闭合性或物理识别。
+在圆周上，特征缩为 $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$。圆周上任意三个不同点都不共线，故它们恢复后的格拉姆秩恰为三；包含它们的目录的核秩也恰为三。这里的精确秩指各个有限格拉姆矩阵的秩的最大值，而不只是特征映射给出的上界。整个单位四元数球面上的[现有有符号四元数模型](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L72)具有[五坐标特征实现](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166)。其中五个状态 $1,-1,i,j,k$ 给出格拉姆行列式 $1/8$，所以精确秩为五。这是经典实四元数模型。由经典黎曼猜想的冻结定理，实际零点像 $(\rho-1)/\rho$ 仍在一个复单位圆上：三个不同的像给出秩三。它们不供应整个球面、新作用、目录闭合性或物理识别。
 
-在原生有理算术中，只对已认证的实际像解码。在这一已认证的像上，恢复值是在此分支上满足 $5y=u(6-u)$ 的唯一有理数 $u\in[0,1]$。输入必须来自实际有理载体的像；仅有有理性和区间归属并不能供应这份证书。这一关系图不提供一般的有理平方根运算；例如 $\Phi(3/5)=3-\sqrt6$ 是无理数。实际 RH 纵坐标也不必为有理数。
+在原生有理算术中，只对已认证的实际像解码。在这一已认证的像上，恢复值是在此分支上满足 $5y=u(6-u)$ 的唯一有理数 $u\in[0,1]$。输入必须来自实际有理载体的像；仅有有理性和区间归属并不能供应这份证书。这一关系图不提供一般的有理平方根运算；例如 $\Phi(3/5)=3-\sqrt6$ 是无理数。实际零点的纵坐标也不必为有理数。
 
 **书面论证（ARGUMENT，未经 Lean 验证）。** 有理像的认证还有一个整体层面：每一对读数都能由有理坐标的单位四元数实现，并不保证所有标签能共用一组这样的状态。即使整张表在实数上相容，这个障碍仍会出现。以 $e_1,e_2,e_3,e_4$ 表示标准坐标单位向量，对三个标签 $0,1,2$ 指定内积矩阵 $C$，并令 $Y_{ij}=f_2(C_{ij})$：
 

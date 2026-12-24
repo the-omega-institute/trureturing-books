@@ -104,13 +104,15 @@ $$
      64^2 \;=\; 4096 \;=\; 3 \times 1344 \;+\; 3 \times 21 \;+\; 1 \;=\; \mathbf{3 \times 1365 + 1} \qquad \bigl(1365 = \mathtt{0x555} = |\mathbb{PG}(5,\mathbb{F}_4)|\bigr), \tag{38.50.4}
      $$
 
-     而唯一连续两层皆从 `42` 穿过的双层贯通虫洞落在 $(42, 42)_{64} = 42 \times 64 + 42 = \mathbf{2730} = \mathtt{0xAAA}$（二进制交替串 `101010_101010₂`；其整数值与[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)提及的伯努利数 $B_{12}$ 之冯·施陶特—克劳森分母 $2\cdot 3\cdot 5\cdot 7\cdot 13 = 42 \times 65 = 2730$ 相等，此处明确标定为纯算术数值巧合［`numerical coincidence`］，而非推导出的因果耦合）；
+     而唯一连续两层皆从 `42` 穿过的双层贯通虫洞落在 $(42, 42)_{64} = 42 \times 64 + 42 = \mathbf{2730} = \mathtt{0xAAA}$（二进制交替串 `101010_101010₂`；其整数值与[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)提及的伯努利数 $B_{12}$ 之冯·施陶特—克劳森分母 $2\cdot 3\cdot 5\cdot 7\cdot 13 = 42 \times 65 = 2730$ 相等，即 $3\operatorname{den}(B_{12}) = 2(2^{12} - 1)$（[`bernoulli_den_dvd_twice_mersenne`](lean:D5/S3/Arith/Mersenne/BernoulliDenominator.bernoulli_den_dvd_twice_mersenne) 取 $n = 12$），此处明确标定为纯算术数值巧合［`numerical coincidence`］，而非推导出的因果耦合）；
    - **$K = 3$（三层 `18 bits`）**：$64^3 = 262{,}144 = \mathbf{3 \times 87{,}381 + 1}$（$87{,}381 = \mathtt{0x15555}$），唯一三层全 `42` 贯通虫洞为 $(42,42,42)_{64} = 2730 \times 64 + 42 = \mathbf{174{,}762 = \mathtt{0x2AAAA}}$；
    - **任意深度 $K \ge 1$ 与原生 `u64` 十层贯通虫洞脊 `0x0AAAAAAAAAAAAAAA`**：一般地，
 
      $$
      64^K \;=\; 3 \cdot \Biggl(21 \sum_{m=0}^{K-1} 64^m\Biggr) + 1, \qquad W_{42}^{(K)} \;:=\; \sum_{m=0}^{K-1} 42 \cdot 64^m \;=\; \frac{2}{3}\bigl(64^K - 1\bigr). \tag{38.50.5}
      $$
+
+     在 [`bernoulli_den_dvd_twice_mersenne`](lean:D5/S3/Arith/Mersenne/BernoulliDenominator.bernoulli_den_dvd_twice_mersenne) 中取 $n = 6K$，得：对每个 $K \ge 1$，伯努利数 $B_{6K}$ 的既约分母 $\operatorname{den}(B_{6K})$ 整除 $W_{42}^{(K)}$，且恰在 $K = 1$（$42$）与 $K = 2$（$2730$）时两者相等。
 
      在一枚原生 `u64` 寄存器中，保留高 `4 bits`（`bits 60..63`）作顶层手性／帧头，低 `60 bits`（`bits 0..59`）恰好无损打包 **$K = 10$ 层连续 `6-bit` 单孔虫洞层级**（$10 \times 6 = 60$），其唯一十层全 `42` 贯通虫洞脊（Through-Wormhole Spine）为
 

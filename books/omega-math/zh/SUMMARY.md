@@ -30,13 +30,22 @@
 
 - [第十三章 欧几里得素数逃逸、有限连分数与四分深度预算](ch13-computable-arithmetic-horizon.md)
 - [第十四章 阿代尔乘积归元、赫维茨素旋子与自由群 F₃](ch14-adelic-closure-and-hurwitz-primes.md)
-- [第十五章 无复数赫克—拉马努金有理正定判据与模方 5 谱隙](ch15-rational-hecke-ramanujan-spectrum.md)
+- [第十五章 无复数赫克—拉马努金有理半正定判据与模方 5 谱隙](ch15-rational-hecke-ramanujan-spectrum.md)
 
 # 第六卷 Ω-FRACTRAN 计算论、观察者宇宙与零公理内核
 
 - [第十六章 Ω-FRACTRAN 非阿贝尔旋子机与二维矩阵环](ch16-omega-fractran-and-nonabelian-stack.md)
 - [第十七章 观察者即宇宙、结构时间与静止画布记忆切分](ch17-observer-universe-and-single-gradient.md)
 - [第十八章 空内核审计、单向阴影函子与六卷全息工作台](ch18-zero-axiom-kernel-and-shadow-bridge.md)
+
+# 续编 闭合 4096 上的传统数学重构
+
+- [第十九章 闭合 4096 与 42 喉口余归纳：传统数学五大支柱的有限见证](ch19-closed-4096-and-throat42-coinduction.md)
+- [第二十章 幂等投影、布尔八元核与逻辑支柱](ch20-idempotent-projections-and-boolean-kernel.md)
+- [第二十一章 模 2730 五素数中国剩余环与肢节流](ch21-crt-2730-and-limb-streams.md)
+- [第二十二章 佩尔嵌套区间流与可计算实数](ch22-pell-interval-streams.md)
+- [第二十三章 有理圆群与八面体模 2 上链复形](ch23-rational-circle-and-octahedral-cochains.md)
+- [第二十四章 幂零射流环上的除幂导数](ch24-divided-power-jets.md)
 
 # 终章与附录
 
@@ -47,9 +56,3 @@
   - [子域阶数与 Artin 因子的有理轨道](appendix-c-artin-subfield-orders.md)
   - [稀疏 Cauchy 采集与单重性三次精度](appendix-c-sparse-cauchy-acquisition.md)
   - [实际 ξ 标量采集与有限窗口单重性半判定](appendix-c-actual-xi-acquisition.md)
-- [附录 D 闭合 4096 与 42 喉口余归纳：传统数学五大支柱的有限见证](appendix-d.md)
-  - [幂等投影、布尔八元核与逻辑支柱](appendix-d-idempotent-projections-and-boolean-kernel.md)
-  - [模 2730 五素数中国剩余环与肢节流](appendix-d-crt-2730-and-limb-streams.md)
-  - [佩尔嵌套区间流与可计算实数](appendix-d-pell-interval-streams.md)
-  - [有理圆群与八面体模 2 上链复形](appendix-d-rational-circle-and-octahedral-cochains.md)
-  - [幂零射流环上的除幂导数](appendix-d-divided-power-jets.md)

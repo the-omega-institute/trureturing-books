@@ -104,13 +104,15 @@ The epigraph immediately asks: *"That is the largest level, and inside it keeps 
      64^2 \;=\; 4096 \;=\; 3 \times 1344 \;+\; 3 \times 21 \;+\; 1 \;=\; \mathbf{3 \times 1365 + 1} \qquad \bigl(1365 = \mathtt{0x555} = |\mathbb{PG}(5,\mathbb{F}_4)|\bigr), \tag{38.50.4}
      $$
 
-     whose unique two-level through-wormhole $(42, 42)_{64} = 42 \times 64 + 42 = \mathbf{2730} = \mathtt{0xAAA}$ (`101010_101010₂`) matches in integer value the von Staudt–Clausen twelfth Bernoulli denominator $2\cdot 3\cdot 5\cdot 7\cdot 13 = 42 \times 65 = 2730$ noted in [§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) (recorded strictly as an arithmetic numerical coincidence, not a derived causal coupling);
+     whose unique two-level through-wormhole $(42, 42)_{64} = 42 \times 64 + 42 = \mathbf{2730} = \mathtt{0xAAA}$ (`101010_101010₂`) matches in integer value the von Staudt–Clausen twelfth Bernoulli denominator $2\cdot 3\cdot 5\cdot 7\cdot 13 = 42 \times 65 = 2730$ noted in [§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md), that is, $3\operatorname{den}(B_{12}) = 2(2^{12} - 1)$ ([`bernoulli_den_dvd_twice_mersenne`](lean:D5/S3/Arith/Mersenne/BernoulliDenominator.bernoulli_den_dvd_twice_mersenne) at $n = 12$; recorded strictly as an arithmetic numerical coincidence, not a derived causal coupling);
    - **$K = 3$ (`18 bits`)**: $64^3 = 262{,}144 = \mathbf{3 \times 87{,}381 + 1}$ ($87{,}381 = \mathtt{0x15555}$), with unique three-level through-wormhole $(42,42,42)_{64} = 2730 \times 64 + 42 = \mathbf{174{,}762 = \mathtt{0x2AAAA}}$;
    - **General Depth $K \ge 1$ and the Native `u64` Ten-Level Spine `0x0AAAAAAAAAAAAAAA`**: For every $K \ge 1$,
 
      $$
      64^K \;=\; 3 \cdot \Biggl(21 \sum_{m=0}^{K-1} 64^m\Biggr) + 1, \qquad W_{42}^{(K)} \;:=\; \sum_{m=0}^{K-1} 42 \cdot 64^m \;=\; \frac{2}{3}\bigl(64^K - 1\bigr). \tag{38.50.5}
      $$
+
+     Taking $n = 6K$ in [`bernoulli_den_dvd_twice_mersenne`](lean:D5/S3/Arith/Mersenne/BernoulliDenominator.bernoulli_den_dvd_twice_mersenne) gives: for every $K \ge 1$, the reduced denominator $\operatorname{den}(B_{6K})$ of the Bernoulli number $B_{6K}$ divides $W_{42}^{(K)}$, with equality exactly for $K = 1$ ($42$) and $K = 2$ ($2730$).
 
      In a single native `u64` word, reserving the upper `4 bits` (`bits 60..63`) as the top chirality/frame header leaves the lower `60 bits` (`bits 0..59`) to pack **$K = 10$ consecutive `6-bit` pinhole wormhole levels** ($10 \times 6 = 60$), whose unique all-`42` through-wormhole spine is
 

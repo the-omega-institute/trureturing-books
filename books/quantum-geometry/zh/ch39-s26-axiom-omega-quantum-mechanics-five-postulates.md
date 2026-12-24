@@ -78,6 +78,19 @@ $$
 
 为什么一个固定量子信道无法让每组未知输入都确定性成功？取 $\lvert01\rangle$ 和 $\lvert+\rangle\otimes\lvert-\rangle$，其中 $\lvert\pm\rangle=(\lvert0\rangle\pm\lvert1\rangle)/\sqrt2$。这两组输入的内积绝对值为 $1/2$，而目标态分别为 $(\lvert01\rangle+\lvert10\rangle)/\sqrt2$ 和 $(\lvert00\rangle-\lvert11\rangle)/\sqrt2$，彼此正交。若这样的信道存在，测量输出就能完美区分这两个非正交输入。对所有输入都要求成功时精确输出目标的仪器，上式也给出每组输入可达到的最大成功率。
 
+**三路与四路输入。** 同一测量可用于 $n$ 路输入。设 $u_1,\ldots,u_n\in\mathbb C^2$ 为单位向量，$P_n$ 是交换各路的全部 $n!$ 个置换算符的平均，即对称投影，$G_{ij}=\langle u_i,u_j\rangle$ 是格拉姆矩阵。展开 $P_n$ 得成功概率 $p_n=\|P_n(u_1\otimes\cdots\otimes u_n)\|^2=\operatorname{perm}(G)/n!$，其中 $\operatorname{perm}$ 是积和式（手工推导；同一公式见 A. Chefles、E. Andersson 与 I. Jex，“Unambiguous comparison of the states of multiple quantum systems”，*J. Phys. A* **37**, 7315, 2004，式 (4.10)，[arXiv:quant-ph/0402125v4](https://arxiv.org/abs/quant-ph/0402125v4)）。记 $\mathbf{r}_i$ 为 $u_i$ 的布洛赫向量，三路与四路时（[`permanent_gram_three`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_three)、[`permanent_gram_four`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_four)）
+
+$$
+\begin{aligned}
+p_3 &= \frac{\operatorname{perm}(G)}{3!} = \frac14 + \frac{\lvert\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3\rvert^2}{12}, \qquad
+p_4 = \frac{\operatorname{perm}(G)}{4!} = \frac{5}{16}\Bigl(1+\frac{S}{3}+\frac{T}{15}\Bigr), \\
+S &= \sum_{i<j}\mathbf{r}_i\cdot\mathbf{r}_j, \qquad
+T = (\mathbf{r}_1\cdot\mathbf{r}_2)(\mathbf{r}_3\cdot\mathbf{r}_4)+(\mathbf{r}_1\cdot\mathbf{r}_3)(\mathbf{r}_2\cdot\mathbf{r}_4)+(\mathbf{r}_1\cdot\mathbf{r}_4)(\mathbf{r}_2\cdot\mathbf{r}_3)
+\end{aligned}
+$$
+
+四路的成功概率总满足 $p_4\ge\frac19$，即 $\operatorname{perm}(G)\ge\frac83$，等号当且仅当 $\lvert\langle u_i,u_j\rangle\rvert^2=\frac13$ 对一切 $i\ne j$ 成立；记 $s=\lvert\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3+\mathbf{r}_4\rvert^2$，还有更强的 $p_4\ge\frac19+\frac{s}{36}+\frac{s^2}{576}$（[`permanent_gram_four_ge`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_four_ge)）。最小值 $\frac19$ 能取到（[`isLeast_permanent_gram_four`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.isLeast_permanent_gram_four)）。由 $\lvert\langle u_i,u_j\rangle\rvert^2=(1+\mathbf{r}_i\cdot\mathbf{r}_j)/2$，等号条件就是 $\mathbf{r}_i\cdot\mathbf{r}_j=-\frac13$，四个布洛赫方向构成正四面体（手工推导）。由 $p_3$ 的公式，三路的最小值是 $\frac14$，恰在 $\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3=0$ 时取到，即三个布洛赫方向在一个大圆上两两相隔 $120^\circ$（手工推导）。H. Hedenmalm 与 S.-Y. Xie（“Exponential Green energies, quantization, and minimizers on compact Riemann surfaces”，[arXiv:2610.15004v2](https://arxiv.org/abs/2610.15004v2)，2026）的定理 6.3.2 以能量的形式给出同一结果：该能量等于 $\frac{e^3}{4}p_3$，最小值为 $\frac{e^3}{16}$；该文注 6.4.3 把 $\frac19$ 列为四路的候选值，问题 6.3.6 提出它是否为全局最小（文献结果）。
+
 **把子结构称作系统（模型设定）。** 把这样的子结构当作一个系统（只在其中制备构型，完备检验是其中的极大正交族，操作是宿主中保持该子空间的操作），是另加的输入 [Sub]。重构文献中有对应的子空间公理：L. Hardy 的公理 3（[arXiv:quant-ph/0101012](https://arxiv.org/abs/quant-ph/0101012), 2001）、Ll. Masanes & M. P. Müller 的要求 3（*New J. Phys.* **13**, 063001, 2011）、B. Dakić & Č. Brukner 的公理 1（in *Deep Beauty*, ed. H. Halvorson, Cambridge Univ. Press, 2011, pp. 365–392；文献结果）。那些公理断言一个限制与另一个独立给定的系统等价；[Sub] 没有可比较的独立系统，直接把限制宣布为系统。母公理自身的模型仍然只有 $S^1$ 与 $S^3$。
 :::
 
@@ -149,7 +162,13 @@ $$
 
 对于第 39.2 节的五个四能级 Clifford 设置，各结果块的秩都是二。比较实际仪器与理想仪器时使用同一初态和同一组精确标定的 Clifford 投影效应。若每个块内两个基态和等权叠加的真实存活概率都至少为 $1-10^{-5}$，则任何三次测量的完整记录事件与理想吕德斯模型的概率差小于 $0.0114$。一般地，若这些存活概率都至少为 $1-\delta$，每次更新使块内纯态偏离的迹距离既不超过 $3\sqrt\delta$，也不超过 $\sqrt{3\delta}+18\delta$。最后一次测量之后的更新不进入记录，所以 $n$ 次测量的记录概率差至多为 $(n-1)(\sqrt{3\delta}+18\delta)$（手工推导，见[附录 G.14](appendix-g.md#sec-appendix-g-ray-calibration)）。实验应用还须估计校准概率的不确定度。
 
-以第 39.2 节的五个实际算术节点为例，分别保留四种符号组合的转移概率 $p(b\mid i,a;j)=(1+abH_{ij})/2$，首测无偏，允许立即重复测量。若所有持续记忆均由被测系统承载，仪器固定、测量设置可自由选择，准确再现这些读数所需的最小复维数随效应的假设而变。效应若均为投影，立即重复确定就要求复维数至少为四。取四维最大混态、Clifford 投影和吕德斯更新，可精确实现这些读数。在各结果块内另外去相干仍产生相同的五设置逐符号记录。若允许一般正算子值效应，复维数为三的可重复测量—制备仪器已能再现任意长度的完整记录。二维中，两种结果均出现且能确定重复，迫使每个二值效应同时有零和一这两个特征值，从而成为投影；上述锐效应下界排除了二维。因此三为一般效应下的最小复维数。块内的射线校准可进一步检验实际采用的更新。这一维数比较使用逐符号读数。
+以第 39.2 节的五个实际算术节点为例，分别保留四种符号组合的转移概率 $p(b\mid i,a;j)=(1+abH_{ij})/2$，首测无偏，允许立即重复测量。若所有持续记忆均由被测系统承载，仪器固定、测量设置可自由选择，准确再现这些读数所需的最小复维数随效应的假设而变。效应若均为投影，立即重复确定就要求复维数至少为四。理由在于矩阵 $H=(H_{ij})$ 的秩。按第 39.2 节的有理函数论证，五个互异节点的归一化零点特征向量线性无关，这一论证同样适用于临界线上的节点，所以这里 $H$ 的秩为五，而复维数不超过三时，可重复的投影效应只能给出秩至多为三的 $H$。二维的情形由下文的秩界给出。三维中，每个设置 $j$ 恰有一个结果对应单独一条射线，取其单位向量 $w_j$。另一个结果之后的态 $\sigma_j$ 支撑在 $w_j^\perp$ 上，读数给出 $\langle w_i,\sigma_jw_i\rangle=1-\lvert\langle w_i,w_j\rangle\rvert^2$，已是这种态所能达到的最大值。因此只要某个 $w_i$ 与 $w_j$ 不共线，$\sigma_j$ 就是纯态，所有射线都落在它与 $w_j$ 张成的复平面内。此时 $H_{ij}$ 是带符号布洛赫向量的内积，秩至多为三；全部射线共线时秩为一（手工推导）。
+
+取四维最大混态、Clifford 投影和吕德斯更新，可精确实现这些读数。在各结果块内另外去相干仍产生相同的五设置逐符号记录。若允许一般正算子值效应，复维数为三的可重复测量—制备仪器已能再现任意长度的完整记录。
+
+具体地，取标准正交基 $e_1,e_2,e_3$ 与 $0\le\alpha\le1$，令 $\beta=\sqrt{1-\alpha^2}$、$w=\beta e_1+\alpha e_3$。前三个设置取 $A=S_a+a_ze_3e_3^\dagger$，其中 $S_a$ 是平面 $(e_1,e_2)$ 上的泡利组合 $a_xX+a_yY+a_zZ$，$a\in\mathbb R^3$ 是单位向量；后两个设置取 $B=S_b'+b_zww^\dagger$，其中 $S_b'$ 是平面 $(\alpha e_1-\beta e_3,e_2)$ 上对单位向量 $b$ 的同样组合。效应为 $(I\pm A)/2$ 与 $(I\pm B)/2$，得到 $\pm$ 后制备相应泡利组合在其平面内的 $\pm1$ 本征态。初态取平面 $(e_1,e_2)$ 上投影的一半，每个设置的首测都无偏。同组两个设置的读数是单位向量的内积，跨组的读数是 $\alpha(a_xb_x+a_yb_y)+a_zb_z$，第三个特征值 $a_z,b_z$ 恰好抵消两平面之间的偏置。这样可以实现任何一个对角元为一的五阶实半正定矩阵 $H$。把 $H$ 按三加二分块，对角块为 $G_1,G_2$，右上块为 $C$。$H$ 正定时，令 $\alpha^2$ 为 $\det(C^{\mathsf T}G_1^{-1}C-xG_2)$ 的最小根，由 $G_2-C^{\mathsf T}G_1^{-1}C$ 正定得 $0\le\alpha<1$，且 $C^{\mathsf T}G_1^{-1}C-\alpha^2G_2=(1-\alpha^2)zz^{\mathsf T}$，其中 $z\in\mathbb R^2$。取 $z$ 的两个分量作后两个单位向量的 $b_z$，再分解正定矩阵 $G_2-zz^{\mathsf T}$ 得到它们的 $(b_x,b_y)$。此时向量 $(\alpha b_x,\alpha b_y,b_z)$ 的格拉姆矩阵恰为 $C^{\mathsf T}G_1^{-1}C$，所以可选取分解 $G_1=V^{\mathsf T}V$，使 $V$ 的三列 $a$ 与它们的内积给出 $C$。奇异的 $H$ 由正定情形取极限，两平面可能重合（手工推导）。
+
+二维中，两种结果均出现且能确定重复，迫使每个二值效应同时有零和一这两个特征值，从而成为投影；上述锐效应下界排除了二维。因此三为一般效应下的最小复维数。二维也可由秩界直接排除。把设置 $j$ 的效应写成 $(I\pm A_j)/2$，设置 $i$ 给出 $\pm$ 后的态记为 $\sigma_i^\pm$，则 $H_{ij}=\operatorname{Tr}[A_j(\sigma_i^+-\sigma_i^-)]/2$。$\sigma_i^+-\sigma_i^-$ 是无迹厄米矩阵，而 $d$ 阶无迹厄米矩阵构成 $d^2-1$ 维实空间，故 $d$ 维系统只能给出 $\operatorname{rank}H\le d^2-1$，二维时至多为三（手工推导）。制备—测量场景中的行列式维数见证用的是同一个计数（J. Bowles, M. T. Quintino & N. Brunner, *Phys. Rev. Lett.* **112**, 140407, 2014, DOI [10.1103/PhysRevLett.112.140407](https://doi.org/10.1103/PhysRevLett.112.140407)，文献结果）。块内的射线校准可进一步检验实际采用的更新。这一维数比较使用逐符号读数。
 :::
 
 ::: {.theorem #thm-ch39-full-support-ray-calibration title="全支撑输入如何确定线性映射" lean="D5/S3/Quantum/Instruments/FullSupportRayCalibration.support_calibration"}

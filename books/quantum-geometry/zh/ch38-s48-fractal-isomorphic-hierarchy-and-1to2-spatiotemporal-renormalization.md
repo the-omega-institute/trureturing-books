@@ -550,7 +550,47 @@ $$
 
 例如，取 $L=(1,3,0)$、$R=(3,1,4)$ 和 $D=9$。前两条轴为双侧轴，余量差均为二。第三条轴只在一侧提供容量四。可行方向必须在两条双侧轴上都选择较大余量，因为任取一处较小余量，总容量至多为八。半径为一时，得分坐标 $(1,1)$ 给出 $M=2$。宽度为二时，精确判据为 $38\le 2n+2$，因此首次满铺时刻为 18 tick。
 
-精确奇偶公式展示了一个参数族中的边长效应。对任意固定的无墙粗粒矩形、目标块及可达的最近距离 $D\ge k$，整块源模型的有界边长修正都有最终周期。沿用凸包速率 $\rho=D-k/2+\delta/2$ 和最优首次满铺时刻 $F_b$。
+若所有双侧轴的绝对余量差相同，网格得分只取决于可行方向至少需要多少个正符号。记 $q$ 为一个可行对齐方向中正符号个数的最小值。正符号仍选余量较大的一侧，余量相同时沿用前面的约定。记共同余量差为 $g$，两倍最近距离减去基准容量为 $H$。基准容量在双侧轴上计入两侧余量之和，在单侧轴上计入可用余量的两倍。$q$ 就是从零到 $k$ 中满足 $g(2j-k)\ge H$ 的最小整数 $j$。
+
+::: {.theorem #thm-ch38-cooperative-fill-uniform-margin lean="D5/S3/Combinatorics/Polycubes/UniformMarginFill.uniform_margin_profile" title="统一余量差下的精确铺满时间"}
+沿用上述矩形整块模型。设 $D\ge k$，可行方向存在，且 $k$ 条双侧轴有相同的绝对余量差。令 $r=b-1$、$p=r\bmod 2$ 和 $c=2q-k$。当 $c\ge0$ 时，精确网格得分为 $P(r)=cr$，宽度 $b$ 的首拍为 $bD-(k-q)r$。当 $c<0$ 时，得分为 $P(r)=cp$，首拍为 $bD-k\lfloor r/2\rfloor-(k-q)p$。对任意起始宽度 $B\ge1$，自然数平移量 $s$ 对每个 $b\ge B$ 给出恒定的时间增量，当且仅当 $c\ge0$ 且增量是 $(D-k+q)s$，或 $c<0$、$s$ 为偶数且增量是 $(2D-k)s/2$。特别地，平移量为零时增量为零。
+:::
+
+::: {.proof}
+对齐方向是否可行只取决于正符号个数是否达到阈值。在非负非降的最优探点上，取恰在前 $q$ 个坐标为正的可行方向。以后缀第一项为分隔值，后缀为空时取 $r$。这个值在 $p$ 与 $r$ 之间，该方向的得分至多为分隔值乘 $c$。$c\ge0$ 时把各坐标都取为 $r$，$c<0$ 时都取为 $p$，就达到相应的上界。对齐细下标在右侧定向轴上为 $r-t_i$，在左侧定向轴上为 $t_i$。对应的下标分别为 $r$ 和 $\lfloor(r+1)/2\rfloor$。代入精确计时不等式得到首拍。$c<0$ 时，相邻宽度的时间增量在 $D-k+q$ 与 $D-q$ 之间交替，故奇数平移在两个奇偶类给出不同增量。
+
+完整证明由 Lean 内核检查。
+:::
+
+没有双侧轴时，网格只含空探点，$q=0$ 且 $F_b=bD$。有双侧轴而共同余量差为零时，可达性意味着所有对齐方向都可行，也是 $q=0$。常值探点结论依赖余量差只有一种。多种余量差并存时，前面的四轴反例表明，哪怕只强求各组内部坐标相等，也会降低最优值。
+
+当余量差有多种时，仍可把最坏方向的计算压缩到每组的正符号数。按绝对余量差递增给双侧轴分组，第 $j$ 组的间隙、轴数、最低对齐坐标和低位轴数分别为 $g_j,m_j,a_j,l_j$。平衡探点在该组的前 $l_j$ 条轴上取 $a_j$，其余取 $a_j+2$。要求 $1\le l_j\le m_j$，实际使用的坐标都属于 $\{r\bmod 2,r\bmod 2+2,\ldots,r\}$，前一组的最高坐标至多为后一组的最低坐标。
+
+::: {.theorem #thm-ch38-cooperative-fill-gap-count lean="D5/S3/Combinatorics/Polycubes/MultiGapFill.multi_gap_fill" title="多组余量差下的精确计数递推"}
+沿用可达的矩形整块模型和 $D\ge k$。记 $H$ 为两倍最近距离减去上文的基准容量，令 $T=\max\{0,\lceil(H+\sum_j g_jm_j)/2\rceil\}$。固定一组合法探点坐标后，若第 $j$ 组取 $p$ 个正符号，其最小贡献为
+
+$$
+c_j(p)=(2p-m_j)a_j+4\max\{0,p-l_j\}-2(m_j-l_j).
+$$
+
+从 $t=T$ 开始，逐组在 $0\le p\le m_j$ 上取最小值。每个候选值是 $c_j(p)$ 加上后续各组在需求 $\max\{0,t-g_jp\}$ 下的最小值。空尾在需求为零时返回零，其余状态不可达。遍历所有合法探点配置所得递推值的最大值正是 $P(r)$。宽度 $r+1$ 在第 $n$ 拍可铺满，当且仅当每个配置的递推值 $v$ 都满足 $2(r+1)D+v\le 2n+kr$。施加阈值之前，计数组合数为 $\prod_j(m_j+1)\le 2^k$，只要有一组包含至少两条轴就是严格不等式。
+:::
+
+同一组里交换正负符号不改容量。把正符号放在最小的坐标上达到组内最小贡献，因此满足总容量阈值的每个计数组合都由真实方向实现。平衡定理给出达到原最大值的合法配置，每个配置也能还原为原网格上的探点。没有双侧轴时，空计数的得分为零。递推仍适用于零间隙组。需求取值至多为 $T$，固定配置可按剩余需求共享计算，外层仍需最大化探点得分。[Staudacher、Wagner 与 Filipp 的 Algorithm 1](https://www.econstor.eu/bitstream/10419/257583/1/games-13-00006-v2.pdf#page=7) 采用逐个选入的容量更新来统计联盟数。[^weighted-voting-capacity-update]
+
+[^weighted-voting-capacity-update]: Jochen Staudacher, Felix Wagner, and Jan Filipp. 2022. “Dynamic Programming for Computing Power Indices for Weighted Voting Games with Precoalitions.” *Games* 13 (1), article 6. [10.3390/g13010006](https://doi.org/10.3390/g13010006).
+
+固定探点配置后，递推可以复用相邻的容量状态。每组的成本在低位轴数的两侧分别为仿射式。间隙为正时，按需求值除以该间隙的余数分行。扣除仿射项后，尚未填满需求的各项化为同一行上的滑动最小值。已经填满需求的各项共用需求为零时的尾部成本，取最小允许计数即可。
+
+::: {.theorem #thm-ch38-cooperative-fill-cost-table lean="D5/S3/Combinatorics/Polycubes/RemainderFillCost.fastCosts_spec" title="滑动最小值给出的固定探点成本表"}
+设有 $n$ 组，最低坐标非负，低位轴数不超过该组的轴数。成本表有 $T+1$ 项，对 $0\le t\le T$ 的每个需求保存与逐组递推相同的最小成本或不可达结果。间隙为正时，每个非空仿射区间在每条余数行上各做一次前向与后向分块扫描。固定一个探点配置，计数模型给出初始化、各趟扫描与合并访问需求位置的次数至多为 $(9n+1)(T+1)$。
+:::
+
+裁剪后的窗口需要末块的前缀最小值。窗口跨过分块边界时，再取前一块的后缀最小值。扫描与合并在每个位置只做有限个固定的算术操作。零间隙时需求不变，取零个正符号即可。此计数排除余数行索引，每组的索引至多有 $T+1$ 项。寻找最优探点配置、整数位复杂度和实测运行时间也在该上界之外。[Lemire，第 2 节](https://arxiv.org/pdf/cs/0610046v5#page=3) 介绍了 van Herk 与 Gil–Werman 的普通窗口分块扫描。[^running-minimum-literature]
+
+[^running-minimum-literature]: Daniel Lemire. 2006. “Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element.” [arXiv:cs/0610046v5](https://arxiv.org/abs/cs/0610046v5)。
+
+对任意固定的无墙粗粒矩形、目标块及可达的最近距离 $D\ge k$，整块源模型的有界边长修正都有最终周期。沿用凸包速率 $\rho=D-k/2+\delta/2$ 和最优首次满铺时刻 $F_b$。
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="边长修正的最终周期性"}
 存在正偶数 $q$，使每个正整数边长 $b$ 都满足 $F_{b+q}\ge F_b+q\rho$。还存在整数阈值 $K$，使

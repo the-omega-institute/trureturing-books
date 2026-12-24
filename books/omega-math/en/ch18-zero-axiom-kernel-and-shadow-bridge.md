@@ -4,14 +4,14 @@
 
 From homogeneous projective closure to non-Abelian spinor machines and the self-contained observer, the six volumes lead to two questions we can put to Lean 4. Which strict library import closures can replay in an empty kernel? Which axioms do the theorems cited in the book use on each backend?
 
-Section 18.1 starts with six projective-circle theorems and reaches the classical real layer through the quarter-depth budget and `OmegaShadowBridge`. Section 18.2 compares the teaching prototype built on `Init.Rat` with the strict libraries and explains the evidence for library replay and for D5 on both backends. Section 18.3 returns to the four-mode `OMEGA//LAB` workbench.
+Section 18.1 starts with six projective-circle theorems and reaches the classical real layer through `OmegaShadowBridge`. The quarter-depth budget then supplies a parallel example of integer-to-real transport inside `Mathlib`. Section 18.2 compares the teaching prototype built on `Init.Rat` with the strict libraries and explains the evidence for library replay and for D5 on both backends. Section 18.3 returns to the four-mode `OMEGA//LAB` workbench.
 
 ## 18.1 Three-Layer Architecture, Strict Core Theorems, and the Shadow Functor {#sec-om-ch18-three-layer-architecture}
 
 Formalizing infinity-free, transcendental-free mathematics in Lean 4 neither alters the underlying Calculus of Inductive Constructions (CIC) kernel nor permits custom `axiom` declarations (which block kernel $\iota$-reduction, risk silent collapse to `False` if a zero-tuple guard is omitted, and fail independent kernel audits). Instead, the architecture separates cleanly into three layers (`MODEL` architectural division anchored by frozen **`LEAN ✓`** declarations):
 
 1. **Layer 0: Quotient-Free Canonical Integer Carriers (Eliminating `Quot.sound`)**:
-   - In the strict backend’s `OmegaInit` + `OmegaMath`, every file opens with `module` and `prelude`, closing off implicit official `Init` imports entirely. `Omega.Nat`, `Omega.Int`, `Omega.Ratio`, and `Omega.IntRatio` store finite fractions with positive predecessor denominators, define equivalence by cross-multiplication (`IntRatio.Equivalent`), and propagate `undefined` cleanly without touching `Quot.sound`;
+   - In the strict backend, every source file in the import closure of the `OmegaInit` and `OmegaMath` library roots opens with `module` and `prelude`, closing off implicit official `Init` imports entirely, and the audit rejects any import of the official `Init` inside that closure. `Omega.Nat`, `Omega.Int`, `Omega.Ratio`, and `Omega.IntRatio` store finite fractions with positive predecessor denominators, define equivalence by cross-multiplication (`IntRatio.Equivalent`), and propagate `undefined` cleanly without touching `Quot.sound`;
    - The `Init` reflection examples reduce `QRat` integer pairs by their GCD. The `ProjTernion` structure below stores four raw integers, including the zero tuple and scalar multiples. On nonzero rays, Chapter 3 obtains `CanonProjTernion` by dividing by the common GCD and choosing the first nonzero coordinate positive.
 2. **Layer 1. Model laws as typeclass fields**
    Chapter 1’s schematic `OmegaSpace` packages ternary cancellation and associativity with reflexivity, symmetry and two-sided invariance of the reading. A full model of AXIOM-Ω also needs reading separation, nonnegativity, Gram positivity, zero-reaching, a noncommutative witness and a specified comparison class for minimality. Chapter 3 gives a hand argument on normalized representatives. The companion `QRat` prototype checks a finite conjunction of examples. Constructing an `OmegaSpace` instance would require proofs of its universally quantified fields.
@@ -23,7 +23,7 @@ At the pinned commit [{commit}](trureturing:), the `strict_omega` records for th
 ::: {.theorem #thm-om-ch18-wave1-zero-axiom-circle title="Projective-Circle Theorems: Projective Scaling, Complement Closure, Cayley Unit Circle, Antipodal Pole, and Norm Multiplicativity" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq"}
 The six D5 theorems below use the `OmegaInit` and `OmegaMath` interfaces.
 
-1. **Positive natural scaling invariance** (`ProjectiveOverlapScaling.kappa_scale`): for all `p q k : Omega.Nat`, `Omega.Projective.kappa (p.mul k.succ) (q.mul k.succ)` is equivalent to `Omega.Projective.kappa p q` under `Omega.Ratio.Equivalent`, including the case $p = q = 0$ where both readings are undefined;
+1. **Positive natural scaling invariance** (`ProjectiveOverlapScaling.kappa_scale`): for all `p q k : Omega.Nat`, the reading `Omega.Projective.kappa (p.mul k.succ) (q.mul k.succ)`, with both coordinates multiplied by `k.succ` (that is, $k + 1$), is equivalent to `Omega.Projective.kappa p q` under `Omega.Ratio.Equivalent`, including the case $p = q = 0$ where both readings are undefined;
 2. **Nonzero signed integer scaling invariance** (`OmegaCircleClosure.kappa_scale`): for all `p q k : Omega.Int` with `hk : Not (Eq k Int.zero)`, `IntRatio.Equivalent (kappa (k.mul p) (k.mul q)) (kappa p q)`;
 3. **Overlap-plus-spread unit sum** (`OmegaCircleClosure.kappa_add_spread_eq_one`): for all `p q : Omega.Int` satisfying `Nonzero p q`, `IntRatio.Equivalent ((kappa p q).add (spread p q)) (IntRatio.ofInt Int.one)`;
 4. **Cayley unit-circle closure** (`OmegaCircleClosure.cayley_circle_unit`): for every `Nonzero p q`, the squared coordinates of `(cayleyX p q, cayleyY p q)` sum to `IntRatio.ofInt Int.one` under `IntRatio.Equivalent`;
@@ -32,16 +32,16 @@ The six D5 theorems below use the `OmegaInit` and `OmegaMath` interfaces.
 :::
 
 ::: {.proof}
-All six theorems are proved directly inside `module` + `prelude` files from inductive arithmetic lemmas in `Omega.Nat`, `Omega.Int`, and `Omega.IntRatio`: scaling follows by cancelling the nonzero squared factor (and matching undefined cases at zero), complement sum and Cayley unit length follow from the pure integer ring identity $(q^2 - p^2)^2 + (2pq)^2 = (p^2 + q^2)^2$, antipodal closure evaluates directly at $q = 0$ cancelling $p^2 \neq 0$, and norm multiplicativity is the Brahmagupta–Fibonacci two-square identity. The full proof is checked by the Lean kernel.
+All six theorems are proved directly inside `module` + `prelude` files from inductive arithmetic lemmas in `Omega.Nat`, `Omega.Int`, and `Omega.IntRatio`: scaling follows by cancelling the nonzero squared factor (and matching undefined cases at zero), the complement sum holds because the numerators add up to the common denominator $q^2 + p^2$, Cayley unit length follows from the pure integer ring identity $(q^2 - p^2)^2 + (2pq)^2 = (p^2 + q^2)^2$, antipodal closure evaluates directly at $q = 0$ cancelling $p^2 \neq 0$, and norm multiplicativity is the Brahmagupta–Fibonacci two-square identity. The full proof is checked by the Lean kernel.
 :::
 
-Layer 2's one-way shadow bridge $\Pi_{\mathbb{R}}$ is exemplified by the frozen quarter-depth soundness pair below.
+The same one-way pattern has a parallel example inside Layer 2. Both quarter-depth theorems below are `Mathlib` declarations. They prove the integer inequality independently over the standard naturals and then cast it into the reals, without passing through $\Pi_{\mathbb{R}}$. The core-layer integer inequality is a separate frozen declaration, [@thm-ch13-omega-quarter-depth-integer], whose strict axiom list is `[]`; the manual derivation in [Chapter 13](ch13-computable-arithmetic-horizon.md) relates it to the integer version here. The frozen rows of the two declarations below carry no axiom field, so the three standard axioms serve as the permitted upper bound on the official backend.
 
 ::: {.theorem #thm-om-ch18-shadow-bridge title="Exact Integer Soundness and Limit-Free Real Transport of the Quarter-Depth Budget" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_real_sound"}
 Define `rationalQuarterDepth c d p q := Nat.log 4 ((c * q) / (d * p))`. For natural numbers $c, d, p, q, N \in \mathbb{N}$ with $0 < d$, $0 < p$, and `rationalQuarterDepth c d p q ≤ N`:
 
-1. **Core exact integer certificate** (`rationalQuarterDepth_integer_sound`): $c \cdot q < (d \cdot p) \cdot 4^{N + 1}$;
-2. **Outer limit-free real transport** (`rationalQuarterDepth_real_sound`): if additionally $0 < q$ and a real majorant $C \in \mathbb{R}$ satisfies $C \le \frac{c}{d}$, then without any limiting argument $(\frac{1}{4})^{N+1} C < \frac{p}{q}$.
+1. **Layer-2 exact integer certificate** (`rationalQuarterDepth_integer_sound`): $c \cdot q < (d \cdot p) \cdot 4^{N + 1}$;
+2. **Layer-2 one-way limit-free real transport** (`rationalQuarterDepth_real_sound`): if additionally $0 < q$ and a real majorant $C \in \mathbb{R}$ satisfies $C \le \frac{c}{d}$, then without any limiting argument $(\frac{1}{4})^{N+1} C < \frac{p}{q}$.
 :::
 
 ::: {.proof}
@@ -83,105 +83,60 @@ The diagram places empty-kernel replay of the strict library alongside the paire
 
 ## 18.2 Six-Volume Core Prototype and Honest Compiler Axiom Audit {#sec-om-ch18-six-volume-prototype-and-honest-audit}
 
-To display the algebraic skeleton spanning all six volumes on a single page, we present a compact, human-readable `OmegaMath.Core` prototype uniting `QProj1` (Vol I), `ProjTernion` and `detGram3` (Vols I–II), `Jet2` (Vol III), `SphericalFourier` (Vol IV), `heckeT5Chi1` (Vol V), and `omegaFractranStep?` (Vol VI) in one unified check `omega_math_grand_kernel_verified`:
+To display the algebraic skeleton spanning all six volumes on a single page, we present a compact, human-readable `OmegaMath.Core` prototype uniting `QProj1` (Vol I), `ProjTernion` and `detGram3` (Vols I–II), `Jet2` (Vol III), `SphericalFourier` (Vol IV), the normalized Hecke trace `heckeT5Chi1` (Vol V), and `omegaFractranStep?` (Vol VI) in one unified check `omega_math_grand_kernel_verified`.
 
-```lean
--- Human-readable prototype using standard Init.Rat to expose the six-volume skeleton;
--- see the Honest Compiler Audit remark below separating Init.Rat from true zero-axiom stacks!
-namespace OmegaMath.Core
+This is a readable teaching sketch. It uses the standard `Init.Rat` to expose the six-volume skeleton and is not itself a frozen declaration. The Honest Compiler Axiom Audit remark below separates the `Init.Rat` prototype from the true zero-axiom stacks. In the table, $\mathbb Q$ means `Rat`. All three data structures derive `Repr`, and `ProjTernion` also derives `DecidableEq`.
 
-/-- Vol I: Homogeneous projective line ℚP¹ (including the antipodal pole [1 : 0]) -/
-structure QProj1 where
-  p : Int
-  q : Int
-  deriving Repr
+| Volume | Object | Definition |
+| :--- | :--- | :--- |
+| Vol I: homogeneous projective line $\mathbb{QP}^1$ (including the antipodal pole $[1:0]$) | `QProj1`: integer pairs $(p,q)$ | Put $d=p^2+q^2$. If $d\ne0$, then $\kappa=q^2/d$ and $\mathrm{spread}=p^2/d$. If $d=0$, both are $0$ |
+| Vols I–II: raw integer quadruples and quaternion multiplication | `ProjTernion`: $(w,x,y,z)\in\mathbb Z^4$ | The product `qmul` follows the table, and `normSq` is $w^2+x^2+y^2+z^2$ |
+| Vol II: Bargmann–Gram $3\times3$ spherical triangle determinant | `detGram3`: $\mathbb Q^3\to\mathbb Q$ | $1+2c_{12}c_{23}c_{31}-c_{12}^2-c_{23}^2-c_{31}^2$ |
+| Vol III: second-order nilpotent jet ring $\mathbb Q[\eta]/(\eta^3)$ with exact two-term inverse | `Jet2`: $(j_0,j_1,j_2)\in\mathbb Q^3$ | $ab=(a_0b_0,\ a_0b_1+a_1b_0,\ a_0b_2+a_1b_1+a_2b_0)$. With $i_0=a_0^{-1}$, $u_1=a_1i_0$ and $u_2=a_2i_0$, $a^{-1}=(i_0,\ -i_0u_1,\ i_0(u_1^2-u_2))$. It is the inverse of $a$ when $a_0\ne0$; when $a_0=0$, the convention $0^{-1}=0$ gives the zero jet |
+| Vol IV: $\pi$-free spherical Chebyshev spin-shell characters and Catalan Haar moments | `chi1`, `chi2` and `haarMoment` in `SphericalFourier` | $\chi_1(\kappa)=4\kappa-1$, $\chi_2(\kappa)=16\kappa^2-12\kappa+1$, $m_0=1$, $m_{n+1}=m_n\cdot\frac{2n+1}{2(n+2)}$ |
+| Vol V: trace of the normalized Hecke operator $\widehat T_5/6$ on the $j=1$ shell | `heckeT5Chi1` | $\chi_1(\kappa=\frac15)=-\frac15$. The function of the same name in Chapter 15 is the six-term sum $\widehat T_5\chi_1$, with eigenvalue $-\frac25$ |
+| Vol VI: non-abelian $\Omega$-FRACTRAN exact divisibility gate | `omegaFractranStep?` (written $\mathrm{step}$ below) | Multiply the state $\psi$ on the right by the gate $g$, then test divisibility as shown after the table |
 
-def QProj1.kappa (x : QProj1) : Rat :=
-  let d : Int := x.p * x.p + x.q * x.q
-  if d = 0 then 0 else (x.q * x.q : Rat) / (d : Rat)
+The quaternion product and the divisibility gate are
 
-def QProj1.spread (x : QProj1) : Rat :=
-  let d : Int := x.p * x.p + x.q * x.q
-  if d = 0 then 0 else (x.p * x.p : Rat) / (d : Rat)
+$$
+\begin{aligned}
+(w,x,y,z)\cdot(w',x',y',z')=\bigl(&ww'-xx'-yy'-zz',\\
+&wx'+xw'+yz'-zy',\\
+&wy'-xz'+yw'+zx',\\
+&wz'+xy'-yx'+zw'\bigr).
+\end{aligned}
+$$
 
-/-- Vols I–II: Raw integer quadruples and quaternion multiplication -/
-structure ProjTernion where
-  w : Int
-  x : Int
-  y : Int
-  z : Int
-  deriving Repr, DecidableEq
+$$
+\mathrm{step}(\psi,g,d)=
+\begin{cases}
+\operatorname{some}(P/d), & d\ne0\ \text{and}\ d\ \text{divides every component of}\ P=\psi\cdot g,\\
+\operatorname{none}, & \text{otherwise}.
+\end{cases}
+$$
 
-def ProjTernion.qmul (a b : ProjTernion) : ProjTernion :=
-  ⟨a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z,
-   a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
-   a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
-   a.w*b.z + a.x*b.y - a.y*b.x + a.z*b.w⟩
+The proposition `omega_math_grand_kernel_verified` is the conjunction of the eight clauses below, where $\psi_{XY}=(1,2,2,4)$, $\psi_{YX}=(1,2,2,-4)$ and $g_Y=(1,0,-2,0)$. The subscript $2$ selects the $j_2$ component of the jet, and the audit table below gives the axiom closure.
 
-def ProjTernion.normSq (a : ProjTernion) : Int :=
-  a.w*a.w + a.x*a.x + a.y*a.y + a.z*a.z
+$$
+\begin{aligned}
+&\kappa(1,0)=0,\qquad \mathrm{spread}(1,0)=1,\qquad
+\mathrm{detGram3}\bigl(\tfrac12,\tfrac12,\tfrac12\bigr)=\tfrac12,\qquad
+\bigl((2,2,1)^{-1}\bigr)_2=\tfrac14,\\
+&\chi_1\bigl(\tfrac14\bigr)=0,\qquad \mathrm{heckeT5Chi1}=-\tfrac15,\\
+&\mathrm{step}(\psi_{XY},g_Y,5)=\operatorname{some}(1,2,0,0),\qquad
+\mathrm{step}(\psi_{YX},g_Y,5)=\operatorname{none}.
+\end{aligned}
+$$
 
-/-- Vol II: Bargmann–Gram 3×3 spherical triangle determinant -/
-def detGram3 (c12 c23 c31 : Rat) : Rat :=
-  1 + 2 * c12 * c23 * c31 - c12 * c12 - c23 * c23 - c31 * c31
-
-/-- Vol III: Second-order nilpotent jet ring ℚ[η]/(η³) with exact two-term inverse -/
-structure Jet2 where
-  j0 : Rat
-  j1 : Rat
-  j2 : Rat
-  deriving Repr
-
-def Jet2.mul (a b : Jet2) : Jet2 :=
-  ⟨a.j0*b.j0, a.j0*b.j1 + a.j1*b.j0, a.j0*b.j2 + a.j1*b.j1 + a.j2*b.j0⟩
-
-def Jet2.inv (a : Jet2) : Jet2 :=
-  let i0 := a.j0⁻¹
-  let u1 := a.j1 * i0
-  let u2 := a.j2 * i0
-  ⟨i0, -(i0 * u1), i0 * (u1 * u1 - u2)⟩
-
-/- Vol IV: Pi-free spherical Chebyshev spin-shell characters and Catalan Haar moments -/
-namespace SphericalFourier
-def chi1 (k : Rat) : Rat := 4 * k - 1
-def chi2 (k : Rat) : Rat := 16 * k * k - 12 * k + 1
-def haarMoment : Nat → Rat
-  | 0 => 1 | 1 => 1 / 4 | 2 => 1 / 8 | 3 => 5 / 64 | _ => 0
-end SphericalFourier
-
-/-- Vol V: Norm-5 Hurwitz Hecke spin-1 rational trace (at κ = 1/5) -/
-def heckeT5Chi1 : Rat := SphericalFourier.chi1 (1 / 5)
-
-/-- Vol VI: Non-Abelian Ω-FRACTRAN exact divisibility gate -/
-def omegaFractranStep? (psi gate : ProjTernion) (d : Int) : Option ProjTernion :=
-  let prod := ProjTernion.qmul psi gate
-  if d ≠ 0 ∧ prod.w % d = 0 ∧ prod.x % d = 0 ∧ prod.y % d = 0 ∧ prod.z % d = 0 then
-    some ⟨prod.w / d, prod.x / d, prod.y / d, prod.z / d⟩
-  else none
-
-/-- Unified six-volume rational invariant check (readable prototype; see audit table below) -/
-def omega_math_grand_kernel_verified : Prop :=
-  let pole : QProj1 := ⟨1, 0⟩
-  let psiXY : ProjTernion := ⟨1, 2, 2, 4⟩
-  let psiYX : ProjTernion := ⟨1, 2, 2, -4⟩
-  let gateUnwindY : ProjTernion := ⟨1, 0, -2, 0⟩
-  pole.kappa = 0 ∧ pole.spread = 1 ∧
-  detGram3 (1 / 2) (1 / 2) (1 / 2) = 1 / 2 ∧
-  (Jet2.inv ⟨2, 2, 1⟩).j2 = 1 / 4 ∧
-  SphericalFourier.chi1 (1 / 4) = 0 ∧
-  heckeT5Chi1 = -(1 / 5) ∧
-  omegaFractranStep? psiXY gateUnwindY 5 = some ⟨1, 2, 0, 0⟩ ∧
-  omegaFractranStep? psiYX gateUnwindY 5 = none
-
-end OmegaMath.Core
-```
+Frozen theorems corresponding to several of these rows are stated separately on the strict backend, over `Omega.IntRatio` and integer quadruples: [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) for the two readings at the antipodal pole, [`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv) for jet inversion, [`haarKappaMoment_succ`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.haarKappaMoment_succ) for the Haar moment recurrence, [`heckeT5_chi1_eigenvalue`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_chi1_eigenvalue) for the six-term Hecke sum, and [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) for the gate that opens and the gate that blocks.
 
 ::: {.remark #rem-om-ch18-honest-compiler-audit title="Honest Compiler Axiom Audit: Init.Rat Prototype vs. True Zero-Axiom QRat and OmegaInit Stacks"}
 The `Init.Rat` teaching prototype, the executable `QRat` prototype, the strict libraries, the paired D5 consumers, and the real bridge each have their own verification evidence.
 
-1. **The `Init.Rat` teaching prototype.** In Lean `v4.35.0`, `Rat.add`, `Rat.mul`, and `Rat.div` depend on `propext`, `Classical.choice`, and `Quot.sound`. `Rat.inv` depends on `propext` and `Quot.sound`. The standalone function `fun (a b : Rat) => a == b` has an empty axiom closure. For `(1 : Rat) + 1 = 2`, `by decide` gets stuck reducing `Rat.add`.
-2. **The `QRat` prototype using `Init`.** Section 32.8 of the companion book uses `Nat.gcd` to normalize integer pairs. Lean checks the finite example `omega_zero_axiom_master_check` by `decide`, and `#print axioms` reports an empty dependency list.
-3. **Strict library replay and paired D5 checks.** The strict libraries use `prelude` to disable implicit official `Init` imports. `OmegaChecks.Audit` inspects the axioms and declaration kinds in the transitive import closure of selected library roots, then replays that closure in `mkEmptyEnvironment`. D5 consumers are compiled separately and their exports compared. On each measured declaration row, `strict_omega.axioms` gives the strict dependencies and `axioms` gives the official ones. For the commands, see [Appendix A §A.6](appendix-a.md#sec-om-appa-audit-checklist).
+1. **The `Init.Rat` teaching prototype.** In Lean `v4.35.0`, `Rat.add`, `Rat.mul`, and `Rat.div` depend on `propext`, `Classical.choice`, and `Quot.sound`. `Rat.inv` depends on `propext` and `Quot.sound`. The standalone function `fun (a b : Rat) => a == b` has an empty axiom closure. For `(1 : Rat) + 1 = 2`, `by decide` gets stuck reducing `Rat.add`. After unfolding its definition, `decide +kernel` proves the eight-clause proposition `omega_math_grand_kernel_verified` above, and that proof depends on the same three axioms (`NUM`).
+2. **The `QRat` prototype using `Init`.** Section 32.8 of the companion book uses `Nat.gcd` to normalize integer pairs. Lean checks the finite example [`omega_zero_axiom_master_check`](https://github.com/the-omega-institute/trureturing-books/blob/86897995c4811c633ef1e17387af649f44cc3ed5/books/quantum-geometry/en/ch39-s36-lean4-zero-axiom-omega-math-architecture.md#L122-L255) by `decide`, and `#print axioms` reports an empty dependency list.
+3. **Strict library replay and paired D5 checks.** The strict libraries use `prelude` to disable implicit official `Init` imports. `OmegaChecks.Audit` inspects the axioms and declaration kinds in the transitive import closure of selected library roots, then replays that closure in `mkEmptyEnvironment`. D5 consumers are compiled separately and their exports compared. On each measured declaration row, `strict_omega.axioms` gives the strict dependencies and `axioms` gives the official ones. The auditor lives in the `omegamath` repository at the version recorded in `lake-manifest.json` at the root of the pinned trureturing commit [{commit}](trureturing:); check out that version and run `lake test -- <library root>` to replay a closure. [Appendix A §A.6](appendix-a.md#sec-om-appa-audit-checklist) describes both the strict library audit and the paired D5 checks.
 
 | Implementation Tier | Import Closure | Axiom Evidence | Verification | Engineering Role |
 | :--- | :--- | :--- | :---: | :--- |
@@ -202,10 +157,10 @@ The film below walks through the chapter's audit from start to finish: the two r
 
 To render every invariant across all six volumes tangible and directly inspectable, the monograph pairs with **four 3D interactive laboratories (`OMEGA//SPIN`, `OMEGA//LAB`, `OMEGA//JET`, and `OMEGA//ARC`, totaling 16 experimental cards)**, **19 bespoke bilingual static figures**, and the bilingual **`overview`** slide deck (full index in [Appendix B §B.3](appendix-b.md#sec-om-appb-media-map)); here at the close of Volume VI, the culminating **Four-Mode Six-Volume 3D Holographic Interactive Workbench `OMEGA//LAB`** unites Bargmann–Gram triads, second-order jets, $\pi$-free Haar integrals, and the $p = 5$ Hecke spectrum on one stage. Readers are invited to tour its four modes in sequence:
 
-1. **Mode 1 — Bargmann–Gram Triads and Homogeneous Projective Geometry (Volumes I–II)**: manipulate integer rays and spherical triads across $\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$ and $\mathbb{QP}^1$ to verify finite antipodal closure at $[1 : 0]$, origin-free heap transport $[a, b, c]$ with constant unit Lie triple curvature $K \equiv +1$, and the Bargmann–Gram $3\times 3$ determinant $\det G_3 = 1 + 2c_{12}c_{23}c_{31} - c_{12}^2 - c_{23}^2 - c_{31}^2 \ge 0$ alongside rational spherical sine and Pythagorean laws without trigonometric tables.
+1. **Mode 1 — Bargmann–Gram Triads and Homogeneous Projective Geometry (Volumes I–II)**: manipulate integer rays and spherical triads across $\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$ and $\mathbb{QP}^1$ to verify finite antipodal closure at $[1 : 0]$, origin-free heap transport $[a, b, c]$ with constant unit Lie triple curvature $K \equiv +1$, and the Bargmann–Gram $3\times 3$ determinant $\det G_3 = 1 + 2c_{12}c_{23}c_{31} - c_{12}^2 - c_{23}^2 - c_{31}^2 \ge 0$ ([@thm-ch06-detgram3-nonneg]) alongside rational spherical sine and Pythagorean laws without trigonometric tables.
 2. **Mode 2 — Limit-Free Second-Order Jet Calculus (Volume III)**: sweep $x_0 \in \mathbb{Q}$ in $\mathbb{Q}[\eta]/(\eta^3)$ to observe exact two-term algebraic inversion (evaluating at $x_0 = 1$ to $(\frac{1}{2}, -\frac{1}{2}, \frac{1}{4})$ with zero $\lim_{h \to 0}$) contrasted against flat secant approximations, alongside symmetric midpoint Cayley conservation, all-order Cayley–trigonometric composition, and telescoping heap arcs.
-3. **Mode 3 — $\pi$-Free Haar Integrals and Peter–Weyl Spin Shells (Volume IV)**: inspect integer even Chebyshev spin-shell characters $E_n(\kappa) = U_{2n}(\sqrt{\kappa})$ on $S^3$ together with Catalan-factorial Haar moments $\int_{S^3}\kappa^n\,d\mu_{\mathrm{Haar}} = \frac{(2n)!}{4^n n!(n+1)!}$, verifying all-degree shell orthonormality $\langle E_m, E_n\rangle_{\mathrm{Haar}} \equiv \delta_{m,n}$ without $\pi$ or continuum Lebesgue measure.
-4. **Mode 4 — The $p = 5$ Hecke spectrum and non-Abelian spinors (Volumes V–VI).** Add the norm-$5$ Hurwitz spinors one at a time to see how the six jumps multiply the $\chi_1$ reading by $-\frac{2}{5}$, with a spectral margin of $\frac{496}{25}$. For the axiom records of the corresponding frozen declarations on both backends, see [Appendix A §A.3](appendix-a.md#sec-om-appa-frozen-registry).
+3. **Mode 3 — $\pi$-Free Haar Integrals and Peter–Weyl Spin Shells (Volume IV)**: inspect integer even Chebyshev spin-shell characters $E_n(\kappa) = U_{2n}(\sqrt{\kappa})$ on $S^3$ together with Catalan-factorial Haar moments $\int_{S^3}\kappa^n\,d\mu_{\mathrm{Haar}} = \frac{(2n)!}{4^n n!(n+1)!}$, verifying all-degree shell orthonormality $\langle E_m, E_n\rangle_{\mathrm{Haar}} \equiv \delta_{m,n}$ ([@thm-ch11-all-degree-peter-weyl-orthonormal]) without $\pi$ or continuum Lebesgue measure.
+4. **Mode 4 — The $p = 5$ Hecke spectrum and non-Abelian spinors (Volumes V–VI).** Add the norm-$5$ Hurwitz spinors one at a time to see how the six jumps multiply the $\chi_1$ reading by $-\frac{2}{5}$, with a spectral margin of $\frac{496}{25}$ ([@thm-ch15-hecke-t5-chi1-eigenvalue], [@thm-ch15-hecke-t5-ramanujan-margin]). For the axiom records of the corresponding frozen declarations on both backends, see [Appendix A §A.3](appendix-a.md#sec-om-appa-frozen-registry).
 
 Switch among the four modes below to explore the constructions and their exact arithmetic readouts.
 

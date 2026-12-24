@@ -139,7 +139,7 @@ Fix rational $A<B$ and run the existing upper-peak bisection on $I=[A,B]$. For e
 
 Every occurrence in the cell lies within $h/2$ of its center and contributes at least $4/5$ to $U$. Two occurrences, including a double zero or two occurrences at an endpoint, force $U\ge8/5$ and cannot be accepted. A finite accepted cover therefore proves all nontrivial zeros in the window simple, with no zero-list or count input.
 
-Conversely, suppose all zeros in $I$ are simple, and choose any $R>0$. Reciprocal-square summability gives finitely many occurrences in $[A-R,B+R]$, say $N_R$. Its repeated exterior values stay a positive distance from $I$, and its distinct values have positive minimum separation. Hence some $r_0>0$ makes every radius-$r_0$ neighborhood centered in $I$ contain at most one local occurrence. All other local terms total at most $h^2N_R/r_0^2$, and the complete exterior coefficient $C_R$, already proved finite in the preceding study, bounds every exterior term. Thus
+Conversely, suppose all zeros in $I$ are simple, and choose any $R>0$. Reciprocal-square summability gives finitely many occurrences in $[A-R,B+R]$, say $N_R$. Its repeated exterior values stay a positive distance from $I$, and its distinct values have positive minimum separation. Hence some $r_0>0$ makes every radius-$r_0$ neighborhood centered in $I$ contain at most one local occurrence. All other local terms total at most $h^2N_R/r_0^2$, and the complete exterior coefficient $C_R$, already proved finite in the [upper-peak certificate for infinite occurrence spectra](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate), bounds every exterior term. Thus
 
 $$
 U_h(c)\le1+h^2(N_R/r_0^2+C_R).
@@ -207,7 +207,7 @@ $$
 2\pi|N-k|\le E+D_k<p_-\le\pi,
 $$
 
-forcing $N=k$. The library already provides the [weighted rectangle argument principle](trureturing:D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.lean) with these analytic multiplicities; weight one supplies this analytic interface. The finite enclosures, integer test and simplicity assembly below remain unverified in Lean.
+forcing $N=k$. The library already provides the [weighted rectangle argument principle](lean:D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.rectangleIntegral'_mul_logDeriv) with these analytic multiplicities; weight one supplies this analytic interface. The finite enclosures, integer test and simplicity assembly below remain unverified in Lean.
 
 **The local certificate for each disk.** For a rational center $q$ and radius $r>0$, obtain rational bounds $u\ge|f(q)|$, $0<v\le|f'(q)|$ from point enclosures: add the value error to a norm upper bound and subtract the derivative error from a norm lower bound. Require
 
@@ -283,7 +283,7 @@ $$
 K=[A,B]+i[-1/2,1/2].
 $$
 
-The map $s=1/2+iz$ satisfies $\operatorname{Re}z=\operatorname{Im}s$, $\operatorname{Im}z=1/2-\operatorname{Re}s$. The [existing correspondence](trureturing:D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.lean) between xi zeros and nontrivial zeta zeros uses no RH, so $K$ contains all nontrivial zeros in the closed ordinate band $[A,B]$. In the open critical strip the analytic factor relating xi and zeta is nonvanishing, and the affine coordinate derivative is $i\ne0$, preserving analytic multiplicity. A certificate therefore exists exactly when every nontrivial zeta zero in that closed band is simple; strict outer containment retains the boundary ordinates.
+The map $s=1/2+iz$ satisfies $\operatorname{Re}z=\operatorname{Im}s$, $\operatorname{Im}z=1/2-\operatorname{Re}s$. The [existing correspondence](lean:D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial) between xi zeros and nontrivial zeta zeros uses no RH, so $K$ contains all nontrivial zeros in the closed ordinate band $[A,B]$. In the open critical strip the analytic factor relating xi and zeta is nonvanishing, and the affine coordinate derivative is $i\ne0$, preserving analytic multiplicity. A certificate therefore exists exactly when every nontrivial zeta zero in that closed band is simple; strict outer containment retains the boundary ordinates.
 
 The construction needs no zero list, occurrence-count or gap oracle, and uses no RH. It replaces the positive real-zero measure by complex function enclosures, boundary nonvanishing, a total count and local isolation. It certifies simplicity alone, without proving critical-line location, so it is not an independent RH proof. The finite mathematical certificate construction remains unimplemented and unchecked in Lean; no actual band has been certified, no smaller or faster certificate is claimed, and no all-height simplicity decision follows.
 

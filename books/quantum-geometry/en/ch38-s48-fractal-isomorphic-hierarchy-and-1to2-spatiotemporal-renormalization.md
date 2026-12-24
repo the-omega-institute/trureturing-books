@@ -550,7 +550,47 @@ A manual derivation of the first tick uses width three. Substituting the unrestr
 
 For example, take $L=(1,3,0)$, $R=(3,1,4)$ and $D=9$. The first two axes are bilateral and each has gap two. The third has one-sided capacity four. The feasible bilateral direction must choose the larger margin on both axes, since choosing a smaller one lowers total capacity to at most eight. At radius one the aligned score probe $(1,1)$ gives $M=2$. The exact inequality at width two is $38\le 2n+2$, so the first full-coverage tick is 18.
 
-The exact parity formula illustrates the width dependence in one family. For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
+When every bilateral axis has the same absolute margin gap, the grid score only depends on the least number of axes that must point toward their larger margins in a feasible direction. Here $q$ denotes the minimum number of positive signs in one feasible aligned direction. A positive sign still chooses the larger margin, with ties oriented as before. Let $g$ be the common gap and $H$ twice the nearest distance minus the baseline capacity. The baseline sums both margins on bilateral axes and twice the available margin on one-sided axes. Then $q$ is the least $j$ from zero to $k$ with $g(2j-k)\ge H$.
+
+::: {.theorem #thm-ch38-cooperative-fill-uniform-margin lean="D5/S3/Combinatorics/Polycubes/UniformMarginFill.uniform_margin_profile" title="Exact fill times at a uniform margin gap"}
+In the same rectangular whole-block model, suppose $D\ge k$, a feasible direction exists, and the $k$ bilateral axes have a common absolute margin gap. Put $r=b-1$, $p=r\bmod 2$ and $c=2q-k$. The exact grid score is $P(r)=cr$ if $c\ge0$ and $P(r)=cp$ if $c<0$. The first tick at width $b$ is $bD-(k-q)r$ in the first case and $bD-k\lfloor r/2\rfloor-(k-q)p$ in the second. At any starting width $B\ge1$, a natural-number shift $s$ gives the same tick gain at every width $b\ge B$ exactly when the gain is $(D-k+q)s$ for $c\ge0$, or $s$ is even and the gain is $(2D-k)s/2$ for $c<0$. In particular, shift zero gives gain zero.
+:::
+
+::: {.proof}
+An aligned direction is feasible by a threshold on its number of positive signs. At a nonnegative ordered optimal probe, take the feasible direction positive on just the first $q$ coordinates. Use the first suffix coordinate as a separating value, or use $r$ when the suffix is empty. At that value, its score is at most $c$ times that value, which lies between $p$ and $r$. The upper bound is attained by taking every aligned score coordinate equal to $r$ for $c\ge0$ or $p$ for $c<0$. An aligned fine index is $r-t_i$ on a right-oriented axis and $t_i$ on a left-oriented axis. The corresponding indices are $r$ and $\lfloor(r+1)/2\rfloor$. The exact timing inequality then gives the first tick. For $c<0$ the two successive increments alternate between $D-k+q$ and $D-q$, so odd shifts give different gains at the two parities.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For an empty bilateral set the grid has only the empty probe, $q=0$ and $F_b=bD$. For zero gap on a nonempty bilateral set, reachability implies that all aligned directions are feasible and $q=0$. The constant-probe conclusion uses the single-gap hypothesis. With several gap classes, the four-axis example above shows that imposing equality even within each class can lose the maximum.
+
+With several margin gaps, the worst-direction calculation can still use just the positive-sign count in each group. Group the bilateral axes by increasing absolute gap. In group $j$ write $g_j,m_j,a_j,l_j$ for its gap, size, lowest aligned coordinate, and number of low coordinates. A balanced probe has $a_j$ on the first $l_j$ axes and $a_j+2$ on the rest. Require $1\le l_j\le m_j$. Each level used must lie in $\{r\bmod 2,r\bmod 2+2,\ldots,r\}$, and the largest coordinate in one group must be at most the smallest in the next.
+
+::: {.theorem #thm-ch38-cooperative-fill-gap-count lean="D5/S3/Combinatorics/Polycubes/MultiGapFill.multi_gap_fill" title="Exact count recurrence for several margin gaps"}
+Keep the reachable rectangular whole-block model and assume $D\ge k$. Let $H$ be twice the nearest distance minus the baseline capacity defined above, and set $T=\max\{0,\lceil(H+\sum_j g_jm_j)/2\rceil\}$. For a fixed admissible probe profile, choosing $p$ positive signs in group $j$ has minimum contribution
+
+$$
+c_j(p)=(2p-m_j)a_j+4\max\{0,p-l_j\}-2(m_j-l_j).
+$$
+
+Start at $t=T$. In each group take the minimum over counts $0\le p\le m_j$. Each candidate adds $c_j(p)$ to the minimum for the later groups at demand $\max\{0,t-g_jp\}$. An empty tail returns zero at zero demand and is unreachable otherwise. The largest recurrence value over all admissible profiles is exactly $P(r)$. Width $r+1$ can fill by tick $n$ exactly when every profile value $v$ satisfies $2(r+1)D+v\le 2n+kr$. Before imposing the threshold, there are $\prod_j(m_j+1)\le 2^k$ count choices, with strict inequality whenever some group contains at least two axes.
+:::
+
+Swapping signs within a group preserves capacity. Assigning positive signs to the smallest coordinates attains each group minimum, so an actual direction attains the cost of every count tuple that meets the capacity threshold. The balance theorem supplies a profile attaining the original maximum, and every profile expands to a probe on the original grid. With no bilateral axes the empty choice scores zero. The recurrence also allows zero-gap groups. At a fixed profile the demand stays at most $T$, so equal remaining demands can share computation. Maximizing over the probe profiles remains a separate step. [Algorithm 1 of Staudacher, Wagner and Filipp](https://www.econstor.eu/bitstream/10419/257583/1/games-13-00006-v2.pdf#page=7) uses a related take-or-skip capacity update to count coalitions.[^weighted-voting-capacity-update]
+
+[^weighted-voting-capacity-update]: Jochen Staudacher, Felix Wagner, and Jan Filipp. 2022. “Dynamic Programming for Computing Power Indices for Weighted Voting Games with Precoalitions.” *Games* 13 (1), article 6. [10.3390/g13010006](https://doi.org/10.3390/g13010006).
+
+The recurrence for a fixed probe can reuse neighboring capacity states. Its group cost has two affine ranges, separated by the lower-level count. For a positive gap, group the remaining demands by their residues modulo that gap. After subtracting an affine term, the nonsaturated counts ask for the minimum over a moving window of the tail row. The saturated counts share the tail at zero demand, so their least permitted count suffices.
+
+::: {.theorem #thm-ch38-cooperative-fill-cost-table lean="D5/S3/Combinatorics/Polycubes/RemainderFillCost.fastCosts_spec" title="Exact fixed-probe cost table by sliding minima"}
+For $n$ classes with nonnegative lower coordinates and lower counts at most their class sizes, the cost table has $T+1$ slots. At every demand $0\le t\le T$, the slot stores the same minimum cost or unreachable result as the class recurrence. With a positive gap, each nonempty affine interval uses a forward and a backward block scan in each residue row. For one fixed probe profile, the table-pass and initialization model counts at most $(9n+1)(T+1)$ visits to demand positions.
+:::
+
+A clipped window takes a prefix minimum from its last block and, when the window crosses a block boundary, a suffix minimum from the preceding block. The two scans and combination passes use a bounded number of arithmetic operations per position visit. Zero gap keeps the same demand and chooses count zero. The count excludes the residue directory, which has at most $T+1$ entries per class. It also excludes the search over probe profiles, integer bit complexity and measured running time. [Lemire, §2](https://arxiv.org/pdf/cs/0610046v5#page=3) describes the ordinary-window block scans due to van Herk and Gil–Werman.[^running-minimum-literature]
+
+[^running-minimum-literature]: Daniel Lemire. 2006. “Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element.” [arXiv:cs/0610046v5](https://arxiv.org/abs/cs/0610046v5).
+
+For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
 There is a positive even integer $q$ such that $F_{b+q}\ge F_b+q\rho$ for every positive integer width $b$. There is also an integer threshold $K$ such that
