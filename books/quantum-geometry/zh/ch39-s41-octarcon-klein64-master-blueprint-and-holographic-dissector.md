@@ -164,9 +164,7 @@ $$
 
 沿几乎每个实测方向，固定一个标号，从首帧读到第 $T$ 帧时，分数峰的个数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。在这些峰中，实际门串随后读出的连续零子位至少与到达峰时已有的末零数一样多的比例趋于 $1/4$。[附录 J.2 的分数峰计数](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)
 
-<a id="robin-layer-candidates"></a>
-
-对一个完整地址层，可以先生成所有需要检查的父地址。固定 $t\ge3$，取 $X=64^t$ 以及不超过 $X$ 的最大素数连乘积 $P=\prod_{p\le x}p$，其中 $x$ 为最大的入选素数。若 $X\le q<2X$ 的补零射线含非正端点，则 $m=2q$ 必满足 $m/\varphi(m)\ge e^\gamma\ln\ln X$。把 $m$ 唯一写成 $(P/v)u$，其中 $v=P/\gcd(P,m)$、$\gcd(u,v)=1$。$v$ 是从 $P$ 中缺失的素数之积。取误差至多 $t^{-3}$ 的有理下界 $0<L_t\le e^\gamma\ln\ln X$，令 $\epsilon=-\ln(1-1/x)/\ln x$、$B=\ln(P/(\varphi(P)L_t))+\epsilon\ln(4X/P)$。对每个整数 $2\le z<x$，缺失素数的总量满足 $\ln v\le H_z=\max(0,B)z/[\epsilon(x-z)]+\sum_{z<p\le x}\ln p$，和式遍历素数。把 $\exp(\min_z H_z)$ 向上包围成整数 $V$，则 $v\le V$、$u<8xV$。枚举这些 $v\mid P$ 和 $u$，保留 $2X\le(P/v)u<4X$ 内的偶数，再筛选 $m/\varphi(m)\ge L_t$。对每个固定 $A>0$，产生这份带分解清单需 $\exp(O_A(t/(\ln t)^A))$ 次位运算。
+对一个完整地址层<a id="robin-layer-candidates"></a>，可以先生成所有需要检查的父地址。固定 $t\ge3$，取 $X=64^t$ 以及不超过 $X$ 的最大素数连乘积 $P=\prod_{p\le x}p$，其中 $x$ 为最大的入选素数。若 $X\le q<2X$ 的补零射线含非正端点，则 $m=2q$ 必满足 $m/\varphi(m)\ge e^\gamma\ln\ln X$。把 $m$ 唯一写成 $(P/v)u$，其中 $v=P/\gcd(P,m)$、$\gcd(u,v)=1$。$v$ 是从 $P$ 中缺失的素数之积。取误差至多 $t^{-3}$ 的有理下界 $0<L_t\le e^\gamma\ln\ln X$，令 $\epsilon=-\ln(1-1/x)/\ln x$、$B=\ln(P/(\varphi(P)L_t))+\epsilon\ln(4X/P)$。对每个整数 $2\le z<x$，缺失素数的总量满足 $\ln v\le H_z=\max(0,B)z/[\epsilon(x-z)]+\sum_{z<p\le x}\ln p$，和式遍历素数。把 $\exp(\min_z H_z)$ 向上包围成整数 $V$，则 $v\le V$、$u<8xV$。枚举这些 $v\mid P$ 和 $u$，保留 $2X\le(P/v)u<4X$ 内的偶数，再筛选 $m/\varphi(m)\ge L_t$。对每个固定 $A>0$，产生这份带分解清单需 $\exp(O_A(t/(\ln t)^A))$ 次位运算。
 
 给定精度 $p\ge0$，将清单中每条射线的最低余量包在宽度至多 $2^{-(p+1)}$ 的区间内。第 $3$ 层有 $262144$ 个父址，取有理下界 $4495175/10^6$ 后，欧拉乘积筛留下 $1024$ 个，与逐址穷举一致。核验结果是这整层射线的余量均严格为正。若父址的门名已丢失，可在候选表内按父址排序，计算三个补零端点余量消元所得的单调参考值 $F(q)$。在只有一个候选时可直接采用它，否则取每读误差小于最小相邻参考差的四分之一，便能恢复表内的真实父址。第 $3$ 层用上述 $1024$ 项表需要的充分精度是 $21$ 位二进小数。再要求 $2D(\mathrm{odd}(q))\ge4495175/10^6$，只余 $54$ 项，$17$ 位已足，最近的一对是 $470925,471240$。若可在读每一帧时按门名写入可逆寄存器，且已知父址属于指定表，三帧共用同一组 $64$ 个置换，末端测量一次即可精确读回父址。两张表各自所需的最小维数恰为 $1024$ 与 $54$。若对全部门词还须拒绝表外父址，两张表的最小维数分别升至 $2078$ 与 $150$。 [§30.12 的三次余量读数消元](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-three-margin-readings) · [第三层候选表、精度与可逆寄存器复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8e2d6b19d20e75f27d520b28017335cd6b963721/experiments/quantum-geometry/replay/robin-ray-dictionaries.py) [最小维数的证明](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-reversible-register-dimension)
 
@@ -349,9 +347,7 @@ $$
 
    双侧门 $T_{u,v}(q)=uq\bar v$ 的两个因子独立取自 $S=\{(1\pm i\pm j\pm k)/2\}$，即 $24$ 元 Hurwitz 单位群 $H$ 中实部为 $1/2$ 的八个单位（`MODEL` / 手工推导）。这 $64$ 个单步门在选定的克莱因粘合中作用于四元数载荷。回到 §39.1 母模型，单位因子满足 $T[x,y,z]=[Tx,Ty,Tz]$（消去中间逆元），左右单位乘法保实内积，故保持母读数 $\kappa_A$ 及其平方变换 $\kappa_P=(2\kappa_A-1)^2$。取母模型为源、恒等映射为参照，[`preserves_iff_exists_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.preserves_iff_exists_mul_mul) 刻画所有保迁移、保母读数的实单位四元数映射为 $q\mapsto pqr$（$p,r$ 为实单位四元数）。有理因子给出有理射线上的自同构。取整数坐标四元数 $a,b,u,v:\mathrm{Quaternion}$，其中 $u,v\ne0$。冻结的 `kappa_heap_invariant` 给出原始读数 $\kappa(\operatorname{triad}(a,u,v),\operatorname{triad}(b,u,v))$ 与 $\kappa(a,b)$ 之间的 `IntRatio.Equivalent`。专门化到射影射线时还须 $a,b\ne0$。由模方可乘性，$a\bar u v$ 与 $b\bar u v$ 的模方均非零，故该等价关系给出射影读数相等。清分母后得到有理射线上的恒等式，共轭将右乘转为左乘。见 [`kappa_heap_invariant`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant)。由附录的两步乘积 $S^2=H\setminus\{-1\}$，任取 $h\in H$，总能选 $s\in S$ 使 $hs^{-1}\ne-1$，故 $S^3=H$。同一带符号算子的因子对恰相差一个共同符号。恰好一、二、三步的门字给出 $64,287,288$ 个带符号算子，其中两步只缺 $-I$。射影下另认同整体正负号，$-I$ 与 $I$ 同类，三种步长的计数依次为 $64,144,144$。[附录 G 的两步计数](https://github.com/the-omega-institute/trureturing-books/blob/b825fe4c08e4886fe30ec9c33fed9b61bc64ed2f/books/omega-unification/zh/appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words) 按 $(+,-)$ 字典序排列八个单位 $s_0,\ldots,s_7$，$k$ 的符号变得最快。用 $8a+b$ 编号门 $(s_a,s_b)$，每个新门从左复合。三帧的 $262144$ 个有序词中，Robin 的 $1024$ 项候选表占 $269$ 个带符号算子类，$54$ 项紧表占 $42$ 类。每个命中的类还包含表外地址。仅恒等算子便对应 $640$ 个词，其中两张表都只收录 $478170$，它由哨兵 $1$ 后接三个门 $52,47,26$ 生成。它补一帧零时余量最低，为 $0.4632097019\ldots$。同一算子的 $262144$ 由三个零门生成，在原址达到最低值 $2.4951791767\ldots$。两词从同一整数载荷 $64(1,0,0,0)$ 出发，每一步都可整除。[三门乘积的穷举](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433784239) 从已知父址 $478170$ 再补若干零门，原生算子使四元数虚轴按 $i,j,k$ 三拍循环，而 $1/478170$ 的六十四进制循环节长为 $330$。从完整 $330$ 帧中均匀抽取停下的时刻，读出完整带符号算子或三个轴可区分的载荷后，还剩 $110$ 个等可能的算术相位。若再接一个独立的 $D$ 维寄存器，每个零门施同一幺正，末次读准算术相位的最佳概率为 $\min(1,D/110)$，$D=8$ 时为 $4/55$。若原生读者只得到沿三个 Bloch 正轴之一制备的一枚量子比特，其单独成功率为 $(1+\sqrt{2/3})/330$。三个比特态两两内积非零，这种读者须配 $330$ 个独立辅助维度才能次次读准。这里所读的是停止时刻模算术循环节的余数。 [@rem-klein64-robin-terminal-phase] 令 $t=2\ell-1$、$X=64^\ell$，在该层 $X-1$ 或 $X+1$ 的倍数中均匀取一个父址。计入哨兵后，前一族的六十四进字两半逐位互补，后一族两半相同。每个 $\ell\ge3$ 时，两族分别恰占 $32$ 和 $98$ 个带符号算子。前一族在这 $32$ 个算子上的条件分布趋于均匀。后一族的门词形如 $w,1,w$，若 $w$ 的积为 $A$，则终端为 $(A g_1)^2g_1^{-1}$，这 $98$ 个算子的极限概率从 $1/144$ 至 $5/72$ 不等。 [带符号终端律的精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/replay/robin-mirrored-hurwitz.py#L33-L83)分别在各族的所有父址与所有补零端点上取最低 Robin 余量，两者都无条件趋于 $e^\gamma\ln2>0$。 [@rem-klein64-robin-mirrored-minimum]当 $\ell=3$ 时，两族的最低值分别为 $0.5258209513\ldots$ 与 $0.8013297225\ldots$，由父址 $1874322450$ 和 $1816664850$ 各补一帧零取得。 [五帧区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/replay/robin-mirrored-hurwitz.py#L86-L158)
 
-   <a id="robin-native-query-minimum"></a>
-
-   **从原生门能读出 Robin 射线在哪一帧最低吗？（手工推导与有限区间核验）** 取三帧常词 $(d,d,d)$。例如 $d=0,1$ 给出父址 $262144,266305$，前者在原址最低，后者补一帧零才最低。把同一门连续作用在一个载荷上，三次后都回到恒等算子。若三个实际门各作用在一个预备好的四维槽，保留一次联合测量，就能对全部 $64$ 个输入都读对极小位置。所需平行查询次数恰为三，三次时还需一个至少四维的参考。额外重放第四次时，四个查询槽自身就已足够。
+   **<a id="robin-native-query-minimum"></a>从原生门能读出 Robin 射线在哪一帧最低吗？（手工推导与有限区间核验）** 取三帧常词 $(d,d,d)$。例如 $d=0,1$ 给出父址 $262144,266305$，前者在原址最低，后者补一帧零才最低。把同一门连续作用在一个载荷上，三次后都回到恒等算子。若三个实际门各作用在一个预备好的四维槽，保留一次联合测量，就能对全部 $64$ 个输入都读对极小位置。所需平行查询次数恰为三，三次时还需一个至少四维的参考。额外重放第四次时，四个查询槽自身就已足够。
 
    怎样用三个槽？取 $D(q)=iq\bar i$，将 $I$ 和 $D$ 各自的四阶实矩阵按列排列、除以 $2$，得到两个单位向量。第一查询槽与参考共享 $I$ 对应的向量，第二、第三查询槽共享 $D$ 对应的向量。两块的张积只有 $16$ 个非零振幅，都是 $\pm1/4$。比较两个门时，若任一侧的相对 Hurwitz 单位为纯虚轴，第一块的重叠为零；若为半单位，它把 $i$ 送往另一坐标轴，第二块的重叠为零。因此所有不同门的输出都正交。对每个父址 $q_d=64^3+4161d$ 单独核算，$20$ 条射线在原址取得唯一最低点，另外 $44$ 条在 $64q_d$ 取得。两类间的 $1760$ 个有序对遍及全部 $143$ 个非恒等射影相对门，因此只问极小位置也要求相同的正交条件。全部射线的最低余量均为正。[@rem-klein64-robin-constant-query-proof] · [群查询的表示论方法](https://doi.org/10.22331/q-2021-03-07-403)
 
@@ -361,15 +357,9 @@ $$
 
    **哪些水平回路与一次穿喉相容？**（门群结构由模型内手工推导。）共轭 $C$ 的平方为恒等，且它交换左右因子。因此带符号门群是 $((H\times H)/\{(1,1),(-1,-1)\})\rtimes C_2$，其中 $C_2$ 由 $C$ 生成。射影化后可独立改变两因子的符号。因 $H/\{\pm1\}$ 是正四面体旋转群 $A_4$，射影门群为 $(A_4\times A_4)\rtimes C_2$。用反定向门 $A=T_{x,y}C$ 表示竖直回路 $a$，用 $B=T_{u,v}$ 表示水平回路 $b$，其中 $x,y,u,v\in H$。曲面的关系 $aba^{-1}=b^{-1}$ 要求这两个门满足同一关系。这一步选取的是基本群在载荷上的一个有限像，曲面上的水平绕数仍可取任意整数。
 
-   记 $h=xy$。比较 $ABA^{-1}=T_{xvx^{-1},yuy^{-1}}$ 与 $B^{-1}=T_{u^{-1},v^{-1}}$ 可见需要检查两个因子。对任意实单位四元数因子 $x,y,u,v$ 和 $\varepsilon\in\{1,-1\}$，回路词 $ABA^{-1}B$ 将每个单位输入 $q$ 送到 $\varepsilon q$，当且仅当 $xvx^{-1}=\pm u^{-1}$ 且 $huh^{-1}u^{-1}=\varepsilon$。正号给出 $ABA^{-1}=B^{-1}$，负号给出 $ABA^{-1}=-B^{-1}$，两者在射影群中都满足回路关系。[`loop_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff)
+   记 $h=xy$。比较 $ABA^{-1}=T_{xvx^{-1},yuy^{-1}}$ 与 $B^{-1}=T_{u^{-1},v^{-1}}$ 可见需要检查两个因子。对任意实单位四元数因子 $x,y,u,v$ 和 $\varepsilon\in\{1,-1\}$，回路词 $ABA^{-1}B$ 将每个单位输入 $q$ 送到 $\varepsilon q$，当且仅当 $xvx^{-1}=\pm u^{-1}$ 且 $huh^{-1}u^{-1}=\varepsilon$（[`loop_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff)）。正号给出 $ABA^{-1}=B^{-1}$，负号给出 $ABA^{-1}=-B^{-1}$，两者在射影群中都满足回路关系。将 $x$ 或 $u$ 变号，分别改变 $A$ 或 $B$ 的整体符号，却逐点保持整个回路词（[`loop_sign_invariant`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant)）。所以负号的射影解无法靠改选带符号代表提升。
 
-   独立改变 $A$ 或 $B$ 的整体符号，可分别通过将 $x$ 或 $u$ 变号实现。两种改变都逐点保持整个回路词，因此负号的射影解无法靠改选带符号代表提升。[`loop_sign_invariant`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant)
-
-   回到 $H$，固定 $A$，依次统计带符号的 $B$、射影的 $B$、其中能提升为带符号解的射影 $B$。当 $h$ 为中心元 $\pm1$、纯虚坐标单位 $\pm i,\pm j,\pm k$、半整数单位时，这三个数分别为 $(24,12,12)$、$(4,4,2)$、$(6,3,3)$。带符号解数等于 $H$ 中与 $h$ 交换的单位数。对非中心元，交换条件要求两者的虚部共线。射影解数等于 $A_4$ 中对应的中心化子阶。后者对恒等元、两对换之积、三循环依次为 $12,4,3$。一对相反的带符号解给出一个可提升的射影解。[`fixed_throat_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_throat_counts)
-
-   固定标架并保留竖直、水平生成元的标记，一共有 $576$ 对射影解，其中 $504$ 对可提升，$72$ 对提升受阻。[`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts)
-
-   以原生门同时换标架的共轭类总数见 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits]，提升细分见 [@thm-ch39-klein64-marked-conjugacy]。允许保留门群的环境正交换标架时，计数见 [@prop-ch39-klein64-ambient-frames]。
+   回到 $H$，固定标架与 $A$，依次统计带符号的 $B$、射影的 $B$、其中能提升为带符号解的射影 $B$。当 $h$ 为中心元 $\pm1$、纯虚坐标单位 $\pm i,\pm j,\pm k$、半整数单位时，这三个数分别为 $(24,12,12)$、$(4,4,2)$、$(6,3,3)$（[`fixed_throat_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_throat_counts)）。带符号解数是 $H$ 中与 $h$ 交换的单位数，射影解数是 $h$ 在 $A_4$ 中的像的中心化子阶，一对相反的带符号解给出一个可提升的射影解。对 $A$ 的全部 $144$ 个射影选择求和，共有 $576$ 对射影解，其中 $504$ 对可提升，$72$ 对受阻（[`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts)）。允许原生门换标架时，共轭类总数见 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits]，提升细分见 [@thm-ch39-klein64-marked-conjugacy]。允许保留门群的环境正交换标架时，见 [@prop-ch39-klein64-ambient-frames]。这些数从何而来，换一个群又会怎样，见 [@rem-ch39-klein-bottle-gate-pairs]。
 
    现在把水平门 $B$ 限于单步原生门，即 $u,v\in S\subset H$，其中 $S$ 由实部为 $1/2$ 的八个单位组成。取 $A=C$ 时，$v=\pm u^{-1}$ 中只有 $v=u^{-1}$ 属于 $S$，故恰有八个水平门 $B=T_{u,u^{-1}}$。由 $u^3=-1$ 得 $B^3=T_{-1,-1}=I$，而 $B(1)=u^2\ne1$。因此每个门的阶都是三，反向绕行给出不同的门 $B^{-1}$。取 $A=J$ 时，$xy=-i$ 的共轭翻转 $u\in S$ 的 $j,k$ 分量，同时保留其实部，故没有原生单门满足射影关系。在闭包中则可取 $B=T_{j,j}$，此时 $JBJ^{-1}=-B^{-1}$。它的射影类满足回路关系，两种带符号提升都保留这个负号。
 
@@ -380,8 +370,7 @@ $$
 ::: {.proof #pf-klein64-octant-holonomy}
 先给初始面片的三个顶点贴上 $+e_1,+e_2,+e_3$。跨过其中一条边时，两个公共顶点不动，对面的顶点换到原轴的另一端。每条边都把方格对角线下方的三角形接到上方的三角形，两条接缝也如此。因此闭合面路跨过偶数条边，标架的三个符号之积为 $+1$。
 
-再把方形坐标放大两倍，让格点坐标 $x,y$ 取整数，按 $c=x+y\bmod 3$ 给顶点着色。每面三色俱全。在切开的方形内，相邻两面的对顶点同色，因而颜色标记的是同一条无向轴。左右粘合使 $c\mapsto c+2$，从上边穿到下边使 $c\mapsto 1-c$。两条缝都可以单独跨一次，再沿方形内部避开顶点回到起点。这两个置换生成 $S_3$。绕一个锥点一周经过六个直角，展开后的标架绕该顶点所在轴转过 $3\pi\equiv\pi\pmod{2\pi}$，另两轴同时变号。用颜色三循环共轭便得到三个双变号。因此闭路给出所有偶数次变号的带符号置换，共 $4\cdot6=24$ 个。它们忠实置换四个正四面体顶点 $(\pm1,\pm1,\pm1)/\sqrt3$（取符号积为 $+1$），故群同构于 $S_4$。
-[闭路标架的分类](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.closed_frames_iff_even) · [四面体顶点置换的复合](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.tetrahedralEquiv_compose) · [回返标架数](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.card_evenFrame) · [绕角点一周所得变换的阶](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.base_link_order_two)
+再把方形坐标放大两倍，让格点坐标 $x,y$ 取整数，按 $c=x+y\bmod 3$ 给顶点着色。每面三色俱全。在切开的方形内，相邻两面的对顶点同色，因而颜色标记的是同一条无向轴。左右粘合使 $c\mapsto c+2$，从上边穿到下边使 $c\mapsto 1-c$。两条缝都可以单独跨一次，再沿方形内部避开顶点回到起点。这两个置换生成 $S_3$。绕一个锥点一周经过六个直角，展开后的标架绕该顶点所在轴转过 $3\pi\equiv\pi\pmod{2\pi}$，另两轴同时变号。用颜色三循环共轭便得到三个双变号。因此闭路给出所有偶数次变号的带符号置换，共 $4\cdot6=24$ 个。它们忠实置换四个正四面体顶点 $(\pm1,\pm1,\pm1)/\sqrt3$（取符号积为 $+1$），故群同构于 $S_4$。[闭路标架的分类](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.closed_frames_iff_even) · [四面体顶点置换的复合](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.tetrahedralEquiv_compose) · [回返标架数](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.card_evenFrame) · [绕角点一周所得变换的阶](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.base_link_order_two)
 
 [单值展开的层数下界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDevelopingSheetCount.necessary_single_valued_cover_degree)。如果闭合面路的提升终点决定展开后的四个四面体顶点读数，那么 24 种读数组合必须对应至少 24 个不同终点。闭路作用的核给出 $24$ 层覆盖。[闭路作用的核](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalCoverHolonomyKernel.regular_frame_cover_realizes_holonomy_kernel)任何允许单值展开的连通覆盖，其闭路都属于这个核，故必经由该覆盖分解。[最小连通覆盖](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalMinimumConnectedCover.single_valued_spherical_cover_minimal)每个锥点附近的小圈的作用阶为 $2$，所以补点时原来每点上方有 $12$ 点，到克莱因瓶的局部次数为 $2$，新锥角为 $6\pi$。补齐的曲面有 $48$ 个顶点、$288$ 条边、$192$ 个面，球面展开诱导的定向延伸过补点。由 $2-2g=48-288+192=-48$ 得 $g=25$。到球面的映射在补点处局部绕三周，在其余处是局部等距。用总面积 $192(\pi/2)$ 除以 $4\pi$ 得到次数 $24$。六个有符号的轴端点构成群的同一轨道，各有八个局部次数为三的原像。 [相容定向与亏格](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalCompletionGenus.spherical_development_oriented_euler_genus) · [瓶侧的正则覆盖](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalBottleRegularCover.spherical_development_bottle_regular_cover) · [瓶侧的分歧纤维与局部圆盘](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalBottleBranchValues.spherical_development_bottle_branch_fibers) · [去点球面的覆盖](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover.spherical_development_cover_on_regular_values) · [球面侧的分歧纤维与局部圆盘](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover.spherical_development_axis_branch_fibers)
 :::
@@ -391,27 +380,34 @@ $$
 :::
 
 ::: {.proof #pf-klein64-spherical-factorization}
-以正卦限的面心为基点。其上方 $24$ 张来自四个小正方形的下三角形，各有六种正轴排列。记方格左下角 $(x,y)\in\{0,1\}^2$，下三角形的西南、东南、东北顶点对应轴号 $(s,t,c)$。取 $j=3-c\bmod3$、$h=[s>t]$、$u=y+2h\bmod4$、$v=x+h(1-y)+y[j=1]\bmod2$。从 $j,u$ 可恢复 $c,y,h$，再由 $v$ 恢复 $x$，故 $(j,u,v)$ 是纤维坐标。
+把方格坐标放大两倍，令 $\omega=e^{2\pi i/3}$，用复数 $x+y\omega$ 记点 $(x,y)$。下三角形成为朝上的单位正三角形，上三角形成为朝下的，合起来铺满以 $\mathbb Z[\omega]$ 为顶点集的平面。左右粘合成为 $z\mapsto z+2$，上下粘合成为 $z\mapsto-\bar z+2+2\omega$，后者的平方是平移 $2\sqrt{-3}=2+4\omega$。所以瓶是 $\mathbb C/\Lambda$，$\Lambda$ 由这两个映射生成，其中的平移组成格 $L=\langle2,2\sqrt{-3}\rangle$。顶点 $a+b\omega$ 的颜色仍取 $a+b\bmod3$，零色顶点组成格 $J=\sqrt{-3}\,\mathbb Z[\omega]$。相邻两块的对顶点同色，故展开时颜色就是无向轴。每跨一边只改一个符号，故可令三个符号之积在朝上的三角形上为 $+1$，朝下的为 $-1$。每块三角形恰有四种这样的摆法，绕它的一个顶点走一周便使另外两轴变号，因此所有“三角形连同摆法”沿边拼成一张连通曲面 $P$。$P$ 的两块在瓶上给出同一面的同一标架，当且仅当它们相差 $\Lambda$ 中一个保持颜色的元素。平移以外的元素在颜色上都是对换，所以只剩格 $I=L\cap J=\langle6,2\sqrt{-3}\rangle$，$X=P/I$。
 
-记字母 $a$ 为跨过垂直于第 $a$ 轴的大圆。对 $(1,2,3)$ 的循环排列 $(a,b,c)$，绕 $+e_c$ 的正向小圈读作 $abab$，绕 $-e_c$ 的读作 $cbabac$。后者先跨第 $c$ 面，反端的切平面定向使中间四步逆序，最后循原侧返回。由面心到六个端点的最短弧仅在基点相交，以这些弧引回的小圈生成六穿孔球面的基本群。它们都使 $j\mapsto j-1$，同时按下表给原第 $j$ 栏的 $(u,v)$ 加一个平移量，两个坐标分别模 $4,2$。
+映射 $z\mapsto\omega^kz+b$（$b\in J$）组成群 $\Gamma_1$。它们保持颜色，也不对调朝上与朝下的三角形，可以搬动 $P$ 的块而不改摆法，展开因此不变。若某个元素把一块三角形搬到自身，就固定三个异色顶点，只能是恒等。朝上的三角形模 $J$ 有三块，再模 $\omega$ 的旋转只剩一块，朝下的也一样。于是 $P/\Gamma_1$ 有 $2\cdot4=8$ 块，摆法各异，正是单位球面 $S^2$ 的八块。令 $Y=P/J$，展开便分解为 $X\to Y\to S^2$。$P$ 的顶点都在 $\mathbb Z[\omega]$ 的点上方，$J$ 中不属于 $I$ 的平移不固定 $X$ 的任何顶点，故 $J/I$ 在 $X$ 上自由作用，$X\to Y$ 处处无分歧。两个格同除以 $\sqrt{-3}$，得 $J/I\cong\mathbb Z[\omega]/\langle2,4\omega\rangle\cong C_2\times C_4$。去掉六个轴端点后，$P$ 到球面是以 $\Gamma_1$ 为群的正则覆盖，所以 $X$ 的展开的全部覆盖变换组成 $N/I$，$N$ 是 $I$ 在 $\Gamma_1$ 中的正规化子。$I$ 的最短非零向量只有 $\pm2\sqrt{-3}$，乘以 $\omega$ 就离开 $I$，故 $N=J$，覆盖变换恰为 $J/I$，其轨道正是第一步的纤维。由 $\chi(Y)=-48/8=-6$ 得亏格四。
 
-| 正向绕行 | $j=0$ | $j=1$ | $j=2$ |
-|---|---|---|---|
-| $+e_1$ | $(3,1)$ | $(2,0)$ | $(3,1)$ |
-| $-e_1$ | $(2,0)$ | $(2,1)$ | $(0,1)$ |
-| $+e_2$ | $(0,1)$ | $(3,1)$ | $(1,0)$ |
-| $-e_2$ | $(0,0)$ | $(0,1)$ | $(0,1)$ |
-| $+e_3$ | $(1,0)$ | $(1,0)$ | $(2,0)$ |
-| $-e_3$ | $(2,0)$ | $(0,1)$ | $(2,1)$ |
-
-每步循共享边匹配其两端的带号轴，对顶轴换号。为了手算，逐行从下往上、每行从左往右给方格编号，格内先下三角再上三角，八个面的编号从零起。上三角顶点按西南、东北、西北排列。例如从面 $0$ 的 $(1,2,3)$ 出发，沿 $1212$ 绕 $+e_3$，依次到面 $3,6,7,4$，轴序依次为 $(2,-1,3),(3,-1,-2),(3,-2,1),(2,3,1)$。于是 $(j,u,v)$ 从 $(0,0,0)$ 到 $(2,1,0)$。要重算全表，先把方格坐标加倍。跨竖直边界时将保留的两个端点送到 $(2-x,y)$，跨水平边界时送到 $(2-x,2-y)$，跨内部边时保留其坐标。找到包含所得两端点的另一三角形，保留两端的带号轴，把被省去的轴换号后放到第三个顶点。四个下三角各取六种正轴排列，逐一应用每个小圈的读法。按起点所在的第 $j$ 栏，用终点的 $(u,v)$ 减去起点的 $(u,v)$，分别取模 $4$ 和 $2$，得到表中该栏的偏移。
-
-八个统一平移 $(u,v)\mapsto(u+d,v+e)$ 都与表中六个置换交换，所以给出覆盖变换。先绕 $-e_1$，再逆绕 $-e_3$，两行同栏相减，所得闭路只在第 $0$ 栏固定各点，在其余两栏均平移 $(2,0)$。因此任何覆盖变换都把所选第 $0$ 栏点送到同栏八点之一。连通覆盖上的变换由一个正常纤维点的像确定，故全部变换恰为这八个。它们延拓至紧化。在局部次数为三的分歧点，稳定子忠实作用于局部坐标的三次单位根旋转，阶数又整除八，因而平凡。商映射处处无分歧，$\chi(Y)=-48/8=-6$，得到亏格四。
-
-商上的全部六个正向小圈都作同一个三循环 $j\mapsto j-1$。函数 $z(z^4-1)$ 有五个单零点，在无穷远的阶为 $-5\equiv1\bmod3$，开三次根在六处的正向单值化置换因此也都相同。选择循环群生成元后，两者的穿孔球面覆盖有相同单值化表示，故同构，此同构在六个三重分歧点延拓。于是得到所写曲线及其球面映射。
+第二步的群是 $\Gamma_1/J\cong C_3$，由乘以 $\omega$ 生成。展开保持定向：朝上的三角形逆时针读颜色为 $0,1,2$，符号积为 $+1$，朝下的次序与符号同时相反。绕任一轴端点正向走一小圈，在平面上依次经过同一顶点处的四块三角形，转过 $240^\circ$，相应的元素线性部分总是 $\omega^2$。因此六个小圈都作同一个三循环。函数 $z(z^4-1)$ 有五个单零点，在无穷远的阶为 $-5\equiv1\bmod3$，开三次根在六处的正向单值化置换也都相同。选定循环群的生成元后，两个去点球面的覆盖有相同的单值化表示，故同构，此同构在六个三重分歧点延拓。于是得到所写曲线及其球面映射。
 :::
 
-同一张表还能读出球面闭路作用在 $24$ 张片上的单值群。把表的一行记为偏移 $(a_j,b_j)$。各行的 $\sum_j a_j=0\bmod4$，而 $(b_j-a_{j-1})_j=(0,1,1)\bmod2$。乘法使偏移相加并循环移栏。每个小圈阶为三，上述差向量的三个循环移位之和为零，故固定栏号的任何字均满足 $b_j=a_{j-1}\bmod2$。这样的字诱导的置换至多有 $16$ 个。先走 $+e_1$ 再逆走 $-e_1$ 得首坐标位移 $(1,0,-1)$，与其循环移位生成所有和为零的三元组。因此球面单值群是 $C_4^2\rtimes C_3$，阶为 $48$。正则闭包在六个分歧值处的局部次数仍为三，故它到 $X$ 的二重覆盖无分歧，亏格为 $1+2(25-1)=49$。瓶侧的 $24$ 个标架变换、球面上的 $8$ 个覆盖变换以及球面闭路诱导的 $48$ 个置换由此各有具体的作用对象。[小圈的计算](#pf-klein64-spherical-factorization)
+同一组格还能读出球面闭路作用在 $24$ 张片上的单值群。$\Gamma_1$ 中的共轭只把平移量乘以 $\omega$ 的幂，所以这个群是 $\Gamma_1$ 模去 $I$ 中对乘以 $\omega$ 封闭的最大子格。除以 $\sqrt{-3}$ 后，$I$ 成为全部 $a+b\omega$，其中 $a$ 为偶数、$b$ 被 $4$ 整除。$\omega(a+b\omega)=-b+(a-b)\omega$ 仍满足这两条，当且仅当 $a$ 也被 $4$ 整除，故最大子格是 $4J$。球面单值群因此是 $\Gamma_1/4J\cong C_4^2\rtimes C_3$，阶为 $48$。由 $[I:4J]=2$，正则闭包 $P/4J$ 到 $X$ 是二重覆盖。平移不固定顶点，覆盖无分歧，亏格为 $1+2(25-1)=49$。瓶侧的 $24$ 个标架变换、球面上的 $8$ 个覆盖变换以及球面闭路诱导的 $48$ 个置换由此各有具体的作用对象。[格的计算](#pf-klein64-spherical-factorization)
+
+和乐群 $S_4$、亏格 $25$、亏格四的中间曲线，哪些来自反向粘合，哪些来自 $2\times2$ 这个尺寸？把同一张三角形密铺按各种方式卷成闭曲面，答案就能分开。
+
+::: {.remark #rem-ch39-octant-tiled-holonomy title="每个顶点接六块八分片的闭曲面：和乐群与共同的亏格四曲线（手工推导）"}
+**手工推导。** 有限多块八分片沿整边两两粘合，端点对端点，同一块的两条边也可互粘。设所得闭曲面 $S$ 连通，每个顶点恰接六个角。把每块换成边长为 $1$ 的正三角形，$S$ 就成为商 $\mathbb C/\Lambda$，其中 $\Lambda$ 由三角形密铺的对称变换组成，在平面上自由作用，商紧。反过来，每个这样的 $\Lambda$ 都给出一张这样的曲面。密铺的顶点集取为 $\mathbb Z[\omega]$，$\omega=e^{2\pi i/3}$。记 $L$ 为 $\Lambda$ 中的平移组成的格，$J=\sqrt{-3}\,\mathbb Z[\omega]$，$I=L\cap J$。从一块面出发跨边展开，沿闭路回来的标架变换组成和乐群 $\mathrm{Hol}(S)$，换初始标架只把它共轭。它的阶是 $4\,[\Lambda:L]\,[L:I]$，同构型见下表，其中 $V_4$ 是行列式为 $1$ 的对角 $\pm1$ 矩阵群。
+
+| 曲面 $S$ | $L\subset J$ | $L\not\subset J$ |
+| --- | :---: | :---: |
+| 环面 | $V_4$ | $A_4$ |
+| 克莱因瓶，滑移反射的轴垂直于一族边 | $8$ 阶二面体群 | $S_4$ |
+| 克莱因瓶，滑移反射的轴平行于一族边 | $\{\pm1\}^3$ | $A_4\times C_2$ |
+
+去掉顶点，取使展开单值的最小连通覆盖，再补回顶点，所得闭曲面记作 $\hat S$。在同构意义下，$\hat S$ 连同它的球面展开只由 $I$ 决定。展开次数为 $[\mathbb Z[\omega]:I]$，$\hat S$ 的亏格比次数多一。展开分解为 $\hat S\to Y\to S^2$，$S^2$ 为单位球面。第一步是以 $J/I$ 为群的无分歧正则覆盖，第二步对所有 $S$ 都相同，就是 [@prop-klein64-spherical-factorization] 中的曲线 $w^3=z(z^4-1)$ 及其坐标 $z$。
+:::
+
+证明仍靠三种颜色。绕任何顶点一周都转过 $3\pi$，相当于绕该顶点所在的轴转半圈。展开后，一块面的三个顶点各在一条轴上，这三个半圈合起来已经给出整个 $V_4$。剩下只需看 $\Lambda$ 怎样置换颜色、是否对调朝上与朝下的三角形，这两件事都写在它的平移和滑移反射里。
+
+回到本页的瓶。宽 $p$ 格、高 $q$ 格的网格照上文方式反向粘合，得到 $L=\langle p,q\sqrt{-3}\rangle$，轴垂直于一族边，$L\subset J$ 当且仅当 $3\mid p$。$p=q=2$ 时群为 $S_4$，$I=\langle6,2\sqrt{-3}\rangle$ 的指数是 $24$，亏格是 $25$。若把 $2\times2$ 网格的上下边改为平移粘合，群缩为 $A_4$，展开次数为 $12$。若保留反向粘合而把宽度改为 $3$，群只剩 $8$ 阶。所以和乐群的阶 $24=4\cdot2\cdot3$ 中，每个因子各有来源：锥点给出 $4$，反向粘合给出 $2$，宽度不被 $3$ 整除给出 $3$，高度不影响和乐群。亏格四的曲线则与尺寸和扭转都无关。
+
+六个角的条件不能省。若不限制顶点处的块数，$48$ 个带符号置换矩阵所成群的每个子群都是某张八分片曲面的和乐群。颜色给出的轴置换见 S. Fisk，“Geometric Coloring Theory”（*Adv. Math.* **24**, 298–340, 1977，DOI [10.1016/0001-8708(77)90061-5](https://doi.org/10.1016/0001-8708%2877%2990061-5)）；带符号的和乐见 I. Izmestiev，“Color or Cover”（2015，[arXiv:1503.00605](https://arxiv.org/abs/1503.00605)，定义 2.2）；克莱因瓶上的六正则图由 S. Negami 与 C. Thomassen 分别分类，两种分类的对照见 M. Kasai 等，“Note on 6-Regular Graphs on the Klein Bottle”（*Theory Appl. Graphs* **4**(1), 第 5 篇, 2017，DOI [10.20429/tag.2017.040105](https://doi.org/10.20429/tag.2017.040105)）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/octant-tiled-surface-holonomy.md)
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="taiji-klein-waist-parity-and-throat-reflux" height="540"}
 **太极克莱因单侧流形 $\mathcal{K}_\Omega$、$\frac{1}{2}$ 腰环奇偶自旋门与 `64 → 64` 穿喉回流实验卡（`taiji-klein-waist-parity-and-throat-reflux`）。** 三维舞台开启第二图层「`太极克莱因流形与喉道`」并叠合八分球线框：阴阳双莫比乌斯带沿青色 $\kappa^* = 1/2$ 赤道 S 腰环无折痕缝合（$\chi = 0$），喉道流线展示 `[1:k] ↔ [k:1]` 与 `64 → 64` 翻面回流；拖动舞台琥珀色手柄遍历穿喉世代 $p_{\mathrm{throat}} \in \{1, 2, 3, 4\}$，奇数次（$360^\circ$，相位 $-1$）显现紫色费米泡利相消与 $30{,}030$ 无平方因子物质晶格，偶数次（$720^\circ$，相位 $+1$）显现青色玻色同相倍增 $2^6 = 64$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
@@ -662,12 +658,24 @@ $$
 :::
 
 ::: {.proof #pf-ch39-klein64-marked-conjugacy}
-记 $K=H/\{\pm1\}\cong A_4$，并用 $[w]$ 表示 $w\in H$ 在 $K$ 中的像。固定标架中的计数可逐个 $A$ 相加。在 $K$ 中，$xy$ 取恒等元、对合、三循环的方式分别有 $1,3,8$ 种，每个 $xy$ 对应 $12$ 个射影 $A$。由前面的固定 $A$ 计数，共有 $12(12+3\cdot4+8\cdot3)=576$ 对射影解，其中 $12(12+3\cdot2+8\cdot3)=504$ 对可提升。分别改变 $A,B$ 的整体符号仍满足关系，故每对可提升的射影解恰有四对带符号提升，共 $2016$ 对。
-
-在射影群中，以 $T_{1,x}$ 共轭可把 $A=T_{x,y}C$ 化为 $T_{1,h}C$，其中 $h=xy$。关系随即给出 $B=T_{u,u^{-1}}$ 与 $hu=uh$。保定向换标架要让竖直门的首因子仍为 $1$，就须用相同的左右因子。因此先在 $K$ 的共轭类中选定 $h$，再按中心化子 $C_K(h)$ 中的共轭类选取 $u$。$h$ 取恒等元、一个对合、两类三循环的代表时，分别贡献 $4,4,3,3$ 类，共 $14$ 类。后三个中心化子是 Klein 四元群 $V_4$ 和两个三阶循环群。由固定 $A$ 的提升条件，受阻恰在 $h$ 为对合、$u$ 为 $V_4$ 中另外两个对合时发生。取 $h=[i]$，则 $u=[j]$ 或 $[k]$，这些轴的四元数提升无论取何符号都反交换。 全门群还允许以 $C$ 共轭。交换因子后再以 $T_{1,h}$ 恢复正规形，作用为 $(h,u)\mapsto(h,u^{-1})$。当 $h=1$ 时，$u$ 的两类三循环合并。在每个三阶中心化子内，两个非恒等元也合并。于是类数为 $3+4+2+2=11$，两个受阻类各自保留。
-
-对可提升的射影类，固定正规形后，可能的带符号类来自穿喉参数 $h,-h$ 与独立的水平符号 $s$。共轭保持 $h$ 的实部，故只在纯虚坐标轴上才可能认同 $h$ 与 $-h$。取 $h=i$，可提升的水平标签只有 $[1]$ 和 $[i]$，而 $j$ 的共轭固定这两个标签并交换 $i,-i$。因此这两类各有两个带符号类，其余可提升类各有四个。加入反定向换标架只额外允许水平标签取逆，仍保持穿喉共轭类和 $s$，所以这两类仍各有两个带符号类。受阻类的纤维为空。 这段纤维计数的推导出自 loning。定理 [`marked_lift_fibers`](lean:D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers) 给出遗忘符号的商映射在两种原生换标架下的纤维大小分布。
+记 $K=H/\{\pm1\}\cong A_4$，用 $[w]$ 表示 $w\in H$ 在 $K$ 中的像。在射影群中以 $T_{1,x}$ 共轭，可把 $A=T_{x,y}C$ 化为 $T_{1,h}C$，$h=xy$，关系随即给出 $B=T_{u,u^{-1}}$ 与 $hu=uh$。保定向换标架要让首因子仍为 $1$，只能对 $h,u$ 同时共轭。因此先在 $K$ 的共轭类中选定 $h$，再按中心化子 $C_K(h)$ 的共轭类选取 $u$。$h$ 取恒等元、一个对合、两类三循环的代表时，分别贡献 $4,4,3,3$ 类，共 $14$ 类。受阻恰在 $h$ 为对合、$u$ 为其中心化子 $V_4$ 中另外两个对合时发生，例如 $h=[i]$ 而 $u=[j]$ 或 $[k]$，它们的四元数提升无论取何符号都反交换。全门群还允许 $(h,u)\mapsto(h,u^{-1})$，类数成为 $3+4+2+2=11$，两个受阻类各自保留。可提升类上方的带符号类来自穿喉参数 $h,-h$ 与独立的水平符号 $s$。共轭保持 $h$ 的实部，故只在纯虚坐标轴上才可能认同 $h$ 与 $-h$。取 $h=i$，可提升的水平标签只有 $[1]$ 和 $[i]$，$j$ 的共轭固定这两个标签并交换 $i,-i$，因此这两类各有两个带符号类，其余可提升类各有四个。反定向换标架只让水平标签取逆，仍保持穿喉共轭类和 $s$，这两类仍各有两个带符号类。这段纤维计数的推导出自 loning。定理 [`marked_lift_fibers`](lean:D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers) 给出遗忘符号的商映射在两种原生换标架下的纤维大小分布。
 :::
+
+$576$、$504$、$14$、$44$ 是 Hurwitz 单位群独有的数吗？上文的带符号门群恰好也有 $576$ 个元素，这是不是巧合？把 $H$ 换成任意有限群，同样的计数都能做完。
+
+::: {.remark #rem-ch39-klein-bottle-gate-pairs title="任意有限群上的反向回路门对：一个自由因子加一对交换元（手工推导）"}
+**手工推导。** 设 $H$ 为有限群，$Z$ 为它的中心子群，$K=H/Z$。带符号门群取 $G=((H\times H)/\{(t,t):t\in Z\})\rtimes C_2$，射影门群取 $(K\times K)\rtimes C_2$，$C_2$ 的生成元 $\sigma$ 对调两个因子。上文就是 $H$ 为 Hurwitz 单位群、$Z=\{\pm1\}$、$\sigma=C$ 的情形。门对指 $A=(x,y)\sigma$ 与 $B=(u,v)$，满足 $ABA^{-1}=B^{-1}$。记 $k(\cdot)$ 为群的共轭类数。
+
+1. **计数。** 射影门对由任意的 $x\in K$ 与 $K$ 中一对交换元 $P=xy$、$Q=u$ 唯一确定，这时 $v=x^{-1}u^{-1}x$，所以共有 $|K|^2k(K)$ 对。只用不含 $\sigma$ 的门换标架时，门对的共轭类就是 $(P,Q)$ 在 $K$ 中的同时共轭类，共 $R=\sum_P k(C_K(P))$ 个，$P$ 遍历 $K$ 的共轭类代表，$C_K(P)$ 为 $P$ 在 $K$ 中的中心化子。再允许含 $\sigma$ 的门，只多出 $(P,Q)\sim(P,Q^{-1})$。
+2. **提升。** 取 $P,Q$ 在 $H$ 中的原像 $h,w$。换位子 $hwh^{-1}w^{-1}$ 属于 $Z$，与原像的选法无关。射影门对能提升为带符号门对，当且仅当它等于 $1$，这时全部 $|Z|^2$ 个提升都满足关系。可提升的射影门对有 $|K|^2k(H)/|Z|$ 个，带符号门对有 $|H|^2k(H)/|Z|$ 个。
+3. **纤维。** 设 $|Z|=2$，换标架只用不含 $\sigma$ 的门。每个射影类上方有 $0$、$2$ 或 $4$ 个带符号类，有 $0$ 个的射影类与有 $2$ 个的一样多。记这个共同的个数为 $\beta$，带符号类共有 $4R-6\beta$ 个。
+:::
+
+为什么只剩一对交换元？在克莱因瓶上，$a^2$ 与 $b$ 生成定向二重覆盖环面的基本群 $\mathbb Z^2$，而 $A^2$ 与 $B$ 的第一因子正是 $P$ 与 $Q$。反向接缝只额外留下一个任选的 $x$。于是本节的数可以心算。$A_4$ 有 $4$ 个共轭类，Hurwitz 单位群有 $7$ 个，所以 $12^2\cdot4=576$，$12^2\cdot7/2=504$，带符号门对有 $24^2\cdot7/2=2016$ 个。又 $R=4+4+3+3=14$，$\beta=2$，带符号类有 $4\cdot14-6\cdot2=44$ 个。换成 $H=\{\pm1,\pm i,\pm j,\pm k\}$ 更小：$K=V_4$ 有 $4$ 个共轭类，$H$ 有 $5$ 个，射影门对有 $4^2\cdot4=64$ 个，可提升的有 $4^2\cdot5/2=40$ 个。受阻的 $24$ 个来自 $V_4$ 中两个不同的非恒等元，共 $6$ 种有序选法，各配 $4$ 个 $x$。
+
+再看那个巧合。射影门对数等于 $G$ 的阶，当且仅当 $k(K)=2|Z|$。$|Z|=2$ 时，$K$ 须恰有四个共轭类，只能是 $C_4$、$V_4$、十阶二面体群或 $A_4$。取 $H$ 为 $48$ 元二元八面体群，射影门对有 $2880$ 个，$G$ 却只有 $2304$ 个元素。提升障碍也有确定的来源。$H$ 为含 $-1$ 的有限单位四元数群、$Z=\{\pm1\}$ 时，全部门对都可提升，当且仅当 $H$ 没有同构于 $\{\pm1,\pm i,\pm j,\pm k\}$ 的子群。三循环从不造成障碍，三条正交轴才会。
+
+第 3 款的配平依赖换标架的范围。允许含 $\sigma$ 的门后，配平可以失效。取 $H$ 为 $16$ 元广义四元数群、$Z=\{\pm1\}$，逐类枚举（`NUM`）得到 $21$ 个射影类，其中 $6$ 个上方没有带符号类，$7$ 个上方恰有 $2$ 个。换成 [@prop-ch39-klein64-ambient-frames] 的环境标架，配平在 Hurwitz 单位群上也不成立。第 1 款与已知结果相近，见 J. Stix，“Trading Degree for Dimension in the Section Conjecture: The Non-Abelian Shapiro Lemma”（*Math. J. Okayama Univ.* **52**, 29–43, 2010，[arXiv:0902.1653](https://arxiv.org/abs/0902.1653)，命题 8）与 H. Tamanoi，“Generalized Orbifold Euler Characteristics of Symmetric Orbifolds and Covering Spaces”（*Algebr. Geom. Topol.* **3**, 791–856, 2003，DOI [10.2140/agt.2003.3.791](https://doi.org/10.2140/agt.2003.3.791)，定理 5-11）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/klein-bottle-gate-pairs.md)
 
 **折半以后，地址的等概率还能代表弧长吗？** 把母胞中的射线写成 $x+y+z=1$ 的非负三元组。在镜面 $x=y$ 上用 $t=z\in[0,1]$ 定位。采用逐位成对的行列地址，一个对角帧 $(i,i)$ 依次给出三个二位字，每个字为中心 $00$ 或第三角 $11$。中心把 $(x,y,z)$ 送到 $(y+z,x+z,x+y)$，第三角把它送到 $(x,y,x+y+z)$。除以坐标和，镜面上的两个映射便是 $f_0(t)=(1-t)/2$ 和 $f_1(t)=1/(2-t)$。帧尾交换 $x,y$ 固定这条镜面上的每一点。按矩阵右乘，新字作用在复合的最内侧。首层两格各占区间的一半；若先走右格，下一层的分点在 $f_1(1/2)=2/3$，把 $[1/2,1]$ 分成 $1:2$。[逐胞列标与采样约定](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410661532)
 
@@ -728,9 +736,7 @@ $$
 
 **从反射恢复顶点。** 取单位法向量 $n$，垂直于 $n$ 的超平面反射是 $q\mapsto -n\bar q n=T_{-n,\bar n}C(q)$。在坐标 $q=np$ 中，它把 $p$ 送到 $-\bar p$，即翻转实轴。两对单位四元数因子给出同一个双侧门，当且仅当它们相差同时变号。因此这个反射属于 $G$ 当且仅当 $n\in H$。正交正规化子必须置换 $G$ 中反射的法线，因而置换这些法线上的单位向量，也就是 $H$。反过来，$G$ 是 $O(H)$ 的特征核，故 $O(H)$ 中每个元素都正规化 $G$。
 
-**数有标记的轨道。** 沿用原生门的正规形 $A=T_{1,h}C$、$B=T_{u,su^{-1}}$，其中 $[u]$ 表示 $u$ 在 $H/\{\pm1\}\cong A_4$ 中的像，$s=\pm1$。带符号相容条件为 $hu=uh$。射影情形只要求 $[h]$ 与 $[u]$ 交换。保定向的环境换标架由保定向原生门和 $RC$ 生成。正规化 $A$ 后，原生门中剩下的作用是四面体旋转。$RC(w,x,y,z)=(w,-y,-x,-z)$ 是四元数自同构，并把两条无向坐标轴互换。它与四面体旋转生成正方体旋转群 $\Gamma\cong S_4$，同时作用于 $h$ 与 $[u]$，并保持 $s$。允许反定向换标架时，再加入 $C$ 的作用。把 $A$ 恢复为正规形后，$h$ 与 $s$ 保持原值，$[u]$ 变为 $[u]^{-1}$。
-
-表中最后两列按穿喉轨道分别统计 $[u]$ 的类数。
+**数有标记的轨道。** 沿用原生门的正规形 $A=T_{1,h}C$、$B=T_{u,su^{-1}}$，其中 $[u]$ 表示 $u$ 在 $H/\{\pm1\}\cong A_4$ 中的像，$s=\pm1$。带符号相容条件为 $hu=uh$。射影情形只要求 $[h]$ 与 $[u]$ 交换。保定向的环境换标架由保定向原生门和 $RC$ 生成。正规化 $A$ 后，原生门中剩下的作用是四面体旋转。$RC(w,x,y,z)=(w,-y,-x,-z)$ 是四元数自同构，并把两条无向坐标轴互换。它与四面体旋转生成正方体旋转群 $\Gamma\cong S_4$，同时作用于 $h$ 与 $[u]$，并保持 $s$。允许反定向换标架时，再加入 $C$ 的作用。把 $A$ 恢复为正规形后，$h$ 与 $s$ 保持原值，$[u]$ 变为 $[u]^{-1}$。下表最后两列按穿喉轨道分别统计 $[u]$ 的类数。
 
 | 带符号穿喉参数 $h$ | $h$ 的轨道数 | 保定向 | 全部换标架 |
 | --- | ---: | ---: | ---: |
@@ -967,11 +973,7 @@ $$
 \det\mathbf{G}_3 \in \mathbb{Q} \cap (0, 1], \quad M_6 = 30{,}030, \quad \mathbf{64} = \mathbf{56} + \mathbf{8}, \quad \operatorname{Tr}\mathbf{M} = 8,\; \det\mathbf{M} = 1, \quad \mathcal{P}_{\min} = \frac{1}{8} = \varepsilon_{\mathrm{self}}, \quad \kappa^* = \frac{1}{2}.
 $$
 
-- **第一至二层 $\to$ 第三层（外凸八分片与有限六素数网格）**：在对径射影空间 $\mathbb{QP}^3$ 上，外凸原胞 $\mathcal{E}_{1/8}$ 在选定深度 $L_{\max}=3$ 有 $64$ 个不同的凸胞，给出无缺口素数前缀 `{2,3,5,7,11,13}`；
-- **第 3 层 $\to$ 第 4–5 层（满秩凸胞接通克莱因穿喉与自旋统计）**：$64$ 胞整顶点矩阵满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），穿过 $\mathcal{K}_\Omega$ 的 $\frac{1}{2}$ 腰环执行 `64 → 64` 翻面重整，模型再把奇偶定向符号读作波包的相对相位；
-- **第 5 层 $\to$ 第 6–7 层（拓扑奇偶嵌入 `Chair44` 密度算符与生时核）**：同一 $8 \times 8 = 64$ 算符按 `Chair44` 的 `7 + 1 = 8` 拆为 $56$ 相干壳与 $8$ 事件槽，由幺模矩阵 $\mathbf{M}$ 驱动永不重播的非周期结构时间；
-- **第 7 层 $\to$ 第 8 层（非周期去相干写入纯度—曲率引力账）**：注意力捏合 $\eta$ 将相干权重沉淀为曲率熵 $S_\Omega(\eta)$ 压慢局域固有时钟，并在视界硬底线 $\mathcal{P}_{\min} = \frac{1}{8}$ 处阻断奇点；
-- **第 8 层 $\to$ 第 9 层 $\to$ 第 1 层（本源 $\theta^*$ 牵引穿喉重生）**：模型在本源分别采用余弦不动点 $\theta^*$ 与补值不动点 $\kappa^* = \frac{1}{2}$，并统筹跨层能量凭证与正穿喉税，牵引饱和视界经克莱因喉道回流为下一拍新生八分弧元 $\mathcal{Q}_\Omega$！密度态这一层何时逐拍闭合，见上文第 2 式后的闭合帧。
+五道锁扣可以连着读，每一道后面注明它从上表的哪一层接到哪一层。外凸原胞 $\mathcal{E}_{1/8}$ 在选定深度 $L_{\max}=3$ 有 $64$ 个不同的凸胞，给出无缺口素数前缀 `{2,3,5,7,11,13}`（第 1、2 层到第 3 层）。凸胞的整顶点矩阵满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），穿过 $\mathcal{K}_\Omega$ 的 $\frac{1}{2}$ 腰环执行 `64 → 64` 翻面重整，模型再把奇偶定向符号读作波包的相对相位（第 3 层到第 4、5 层）。同一个 $8 \times 8 = 64$ 算符按 `Chair44` 的 `7 + 1 = 8` 拆为 $56$ 相干壳与 $8$ 事件槽，由幺模矩阵 $\mathbf{M}$ 驱动永不重播的非周期结构时间（第 5 层到第 6、7 层）。注意力捏合 $\eta$ 将相干权重沉淀为曲率熵 $S_\Omega(\eta)$，压慢局域固有时钟，并在视界硬底线 $\mathcal{P}_{\min} = \frac{1}{8}$ 处阻断奇点（第 7 层到第 8 层）。最后，模型在本源分别采用余弦不动点 $\theta^*$ 与补值不动点 $\kappa^* = \frac{1}{2}$，统筹跨层能量凭证与正穿喉税，牵引饱和视界经克莱因喉道回流为下一拍新生八分弧元 $\mathcal{Q}_\Omega$（第 8 层经第 9 层回到第 1 层）！密度态这一层何时逐拍闭合，见上文第 2 式后的闭合帧。
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="nine-tier-octarcon-klein64-master-blueprint" height="540"}
 **八分弧元（`Octarcon` / `Klein64`）九层全规格蓝图与四维定名合龙实验卡（`nine-tier-octarcon-klein64-master-blueprint`）。** 三维舞台同步点亮全部三大全息解剖图层——外凸 `64` 胞球面网、太极克莱因单侧腰环与喉道、`Superchair44`（`56 + 8`）骨架与 $8\times 8$ 密度场——环绕排布九大规格站位 `1..9`（`底层流形 QP³` 至 `本源引擎 θ*`）及四维定名读数（`Octarcon Q_Ω`、`Klein64 K_64`、`Kleinoplex Δ_Ω`、`Taiji Prototile T_Ω`）；拨动舞台琥珀色手柄逐站巡检九层精确不变量并停驻于第 `9` 站，分别读取余弦不动点 $\theta^*$ 和射影读数的补值不动点 $\kappa^* = 1/2$（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十六项冻结声明）。
@@ -980,10 +982,7 @@ $$
 ::: {.remark #rem-ch39-octarcon-epistemic-boundary title="四层认识论边界审计：十项无公理锚点、十六项通用冻结定理、经典文献与有限算账及三大开放前沿（文献结果 / OPEN）"}
 1. **第一层——蓝色零公理内核锚点（`10` 项 `LEAN ✓ · 无公理`，`axioms = []`）**：在本版锁文件解析出的提交下，[@thm-ch39-octarcon-omega-axiom-free-anchors] 的十条声明传递公理闭包严格为空集，无近似锁定正交半步三射线余量 $\frac{1}{4}$、$p = 5$ 六素旋子模方 $5$ 与 $\kappa = \frac{1}{5}$、`Jet2` 中点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与三阶幂零 $\eta^3 \equiv 0$、闭合顶点链归零、上边缘两阶幂零 $d_2 \circ d_1 \equiv 0$、无选择公理二上链正合、赫维茨十二核加倍模方 $4$ 及 FRACTRAN 步进等价与停机延步幂等稳定；
 
-2. **第二层——绿色通用冻结内核锚点（`16` 项 `LEAN ✓`，公理上界 $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$）**：[@thm-ch39-octarcon-klein64-general-anchors] 锁定齐次缩放不变 $\kappa(kp,kq) \approx \kappa(p,q)$（$k \neq 0$）、体对角六拍旋量轨道、格拉姆非负、射影圆保真—展度归一、经典黎曼猜想 `riemannHypothesis`、圆周双覆叠 $360^\circ$ 翻叶提升、约当—维格纳同格点反交换 `fullC_CAR`、二阶 `QubitMatrix` 捏合勾股守恒与舍弃相干质量及阿达马阻尼不动点（$c \neq 1$）、任意有限维 `Fintype n` 记录捏合幂等、有限指标沃尔什相符矩分解、跨语境客观主张公因子存在性、史瓦西喉道对合反演等距 $R_{\mathrm{areal}} \ge 2M$、劳维尔对角不动点及 Dottie 余弦全局收敛； 另有两组独立于细分截止与物理读法的 Klein64 结果。
-
-   - **带标记的克莱因环路与提升。** [`loop_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff) 给出中心符号的判据，[`loop_sign_invariant`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant) 给出改选代表时的不变性。固定标架的计数见 [`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts)。$576$ 对射影解中，$504$ 对可提升，$72$ 对受阻。带标记共轭类与提升纤维另见 [@thm-ch39-klein64-signed-marked-orbits] 和 [@thm-ch39-klein64-projective-marked-orbits]。
-   - **双叶信道。** 丢弃两叶共用的均匀门标签后，每个有理分块被送到其迹乘 $I_4/4$。正整数深度处的平方迹、完整有理输出椭圆及零保留率的线段见 [`two_sheet_purity`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity) 和 [`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability)。输出平面正规化子的分裂见 [@prop-ch39-klein64-output-plane-symmetries]。
+2. **第二层——绿色通用冻结内核锚点（`16` 项 `LEAN ✓`，公理上界 $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$）**：[@thm-ch39-octarcon-klein64-general-anchors] 锁定齐次缩放不变 $\kappa(kp,kq) \approx \kappa(p,q)$（$k \neq 0$）、体对角六拍旋量轨道、格拉姆非负、射影圆保真—展度归一、经典黎曼猜想 `riemannHypothesis`、圆周双覆叠 $360^\circ$ 翻叶提升、约当—维格纳同格点反交换 `fullC_CAR`、二阶 `QubitMatrix` 捏合勾股守恒与舍弃相干质量及阿达马阻尼不动点（$c \neq 1$）、任意有限维 `Fintype n` 记录捏合幂等、有限指标沃尔什相符矩分解、跨语境客观主张公因子存在性、史瓦西喉道对合反演等距 $R_{\mathrm{areal}} \ge 2M$、劳维尔对角不动点及 Dottie 余弦全局收敛；另有两组独立于细分截止与物理读法的 Klein64 结果。其一是带标记的克莱因环路：[`loop_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff) 给出中心符号的判据，[`loop_sign_invariant`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant) 给出改选代表时的不变性，[`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts) 给出固定标架的计数，共轭类与提升纤维见 [@thm-ch39-klein64-signed-marked-orbits] 和 [@thm-ch39-klein64-projective-marked-orbits]。其二是双叶信道：丢弃两叶共用的均匀门标签后，每个有理分块被送到其迹乘 $I_4/4$。正整数深度处的平方迹、完整有理输出椭圆及零保留率的线段见 [`two_sheet_purity`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity) 和 [`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability)，输出平面正规化子的分裂见 [@prop-ch39-klein64-output-plane-symmetries]。
 
 3. **第三层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：球面角盈与正曲率刚性（Girard 1629、Gauss–Bonnet 1827/1848、Hadamard 1897—Liebmann 1899）、克莱因单侧缝合与霍普夫双覆叠（Klein 1882、Clifford 1873、Hopf 1931）、二维 `Spectre`（D. Smith, J. S. Myers, C. S. Kaplan & C. Goodman-Strauss 2023）与三维 `Chair44`（I. Tsiokos 2026，`arXiv:2609.19214v1`）、旋量／扭量术语谱系与自旋统计（Cartan 1913、Dirac 1928、Jordan & Wigner 1928、Pauli 1940、Penrose 1967）、贝肯斯坦—霍金—雅各布森视界热力学、维格纳（1961）朋友思想实验及 L. Alpöge（2026.11）与 `lsernau/grh-lean` 形式化证明溯源属 **`文献结果`**；而同格点泡利幂零 $c_i^2 = 0$、捏合勾股律与沃尔什共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$ 向 $8 \times 8$ 矩阵的有限维线性代数推广、$L = 3$ 的 $64$ 重心、$15$ 种格拉姆行列式值（$22$ 类 $\mathrm{SO}(3)$ 有向全等型）与 $108$ 边上 $19$ 种边重叠度计数及 [@ex-ch39-octarcon-klein64-numerical-audit] 全部有理对账属 **`手工推导` / `NUM`**；
 

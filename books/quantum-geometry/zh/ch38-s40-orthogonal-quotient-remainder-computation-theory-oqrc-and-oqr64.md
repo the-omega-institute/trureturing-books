@@ -80,8 +80,39 @@
 2. **时空对易分解与免进位可计算性（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    定义规则 $r = (\mathbf{a}, \mathbf{d})$ 的**素数支撑集** $\operatorname{supp}(r) := \{p_i \mid a_i > 0 \lor d_i > 0\}$。以下比较中的 $T_r$ 在规则 $r$ 就绪时执行跃迁，否则返回原状态。
    - **空间 CRT 并行律（互素支撑规则严格可交换）**：只要 $\operatorname{supp}(r_1) \cap \operatorname{supp}(r_2) = \emptyset$，两转移算子对任意状态严格对易 $T_{r_2}(T_{r_1}(s)) = T_{r_1}(T_{r_2}(s))$！在 $\mathrm{reg}_0 = [2, 2, 0, 1]$（素数序 $[2,3,5,7]$）上取互素规则 $T_A = 5/2$（`[-1, 0, +1, 0]`）与 $T_B = 7/3$（`[0, -1, 0, +1]`），两种执行顺序恒落同一终态 **`[1, 1, 1, 2]`**（`NUM`）；
-   - **时间因果序（共享素数支撑可能破坏对易性）**：规则的支撑集有交集时，一条规则可能改变另一条规则的就绪条件。在同一 $\mathrm{reg}_0 = [2, 2, 0, 1]$ 上取共享素数 $5$ 的 $T_A = 5/2$ 与 $T_C = 3/5$（`[0, +1, -1, 0]`）：先 $T_A$ 后 $T_C$ 得 $T_C([1, 2, 1, 1]) = \mathbf{[1, 3, 0, 1]}$；反之 $T_C$ 在 $\mathrm{reg}_0$ 上因 $p_5$ 指数为 $0$ 不可触发（保持原态），随后执行 $T_A$ 得 $\mathbf{[1, 2, 1, 1]} \neq [1, 3, 0, 1]$（`NUM`，对照 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 的非阿贝尔顺序分离）。精确判据（`手工推导`）：两条不同的既约规则在每个状态上都可交换，当且仅当任一规则的分母素数都不落入另一规则的支撑；只共享分子素数并不妨碍交换（如 `5/2` 与 `5/3`），因为两条规则的触发判定互不影响，指数更新又都是加法，而一旦有分母素数落入对方支撑，就能让该素数的指数取临界值、其余指数充分大，使两种次序触发不同的规则；
+   - **时间因果序（共享素数支撑可能破坏对易性）**：规则的支撑集有交集时，一条规则可能改变另一条规则的就绪条件。在同一 $\mathrm{reg}_0 = [2, 2, 0, 1]$ 上取共享素数 $5$ 的 $T_A = 5/2$ 与 $T_C = 3/5$（`[0, +1, -1, 0]`）：先 $T_A$ 后 $T_C$ 得 $T_C([1, 2, 1, 1]) = \mathbf{[1, 3, 0, 1]}$；反之 $T_C$ 在 $\mathrm{reg}_0$ 上因 $p_5$ 指数为 $0$ 不可触发（保持原态），随后执行 $T_A$ 得 $\mathbf{[1, 2, 1, 1]} \neq [1, 3, 0, 1]$（`NUM`，对照 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 的非阿贝尔顺序分离）。共享素数并不总是破坏交换：只出现在两个分子里的素数没有妨碍，`5/2` 与 `5/3` 就可交换。精确判据见 [@rem-ch38-commuting-guarded-rules]；
    - **图灵通用性与显式免进位加法见证**：在指数无界的模型中，$\mathcal{M}_{\mathrm{QR}}$ 可模拟任意明斯基双计数器机，因而具有图灵完备性（Conway 1987，`文献结果`）。对给定的有限步数上限 $H$，至多模拟 $H$ 步即可判定机器是否在该步数内停机。具体地，双规则程序 $\Pi_{\mathrm{add}} = [5/2,\, 5/3]$ 从初态 $\mathrm{addInit} = [4, 5, 0]$（$2^4 \cdot 3^5$）出发，经 **`9` 步确定性跃迁**（$4$ 次 `5/2` 接 $5$ 次 `5/3`）停机于 **`[0, 0, 9]`**（$5^9$），纯靠指数搬运完成 $4 + 5 = 9$ 而全程无进位（`NUM`）！
+
+加法程序的两条规则共用素数 $5$，却可以交换。这引出一个一般问题：**如果一张规则表里任意两条都可交换，它会怎样运行，又能算出什么？** 答案是，步数与终态都能从初态直接读出，能算出的函数也因此可以全部列出。
+
+::: {.remark #rem-ch38-commuting-guarded-rules title="两两可交换的规则表：交换判据、停机步数、终态、逆命题与可算函数（手工推导）"}
+**手工推导。** 设有限程序的规则 $r_j = \mathcal{A}_j/\mathcal{D}_j$ 都是既约分数，每个 $\mathcal{D}_j > 1$。规则未就绪时，$T_r$ 不改变状态。记 $s_p$ 与 $d_{j,p}$ 为素数 $p$ 在状态 $s$ 与分母 $\mathcal{D}_j$ 中的指数。令
+
+$$
+\begin{aligned}
+k_j(s)&=\min_{p\mid\mathcal{D}_j}\left\lfloor\frac{s_p}{d_{j,p}}\right\rfloor,\qquad K(s)=\sum_j k_j(s),\\
+F(s)&=s+\sum_j k_j(s)\,(\mathbf{a}_j-\mathbf{d}_j).
+\end{aligned}
+$$
+
+$k_j(s)$ 就是从 $s$ 出发只用 $r_j$ 时它能触发的次数。
+
+1. **两条规则。** 设 $r_1 \ne r_2$，这里分母可以是 $1$。$T_{r_1}$ 与 $T_{r_2}$ 在每个状态上都可交换，当且仅当 $\gcd(\mathcal{D}_1,\mathcal{D}_2) = \gcd(\mathcal{A}_1,\mathcal{D}_2) = \gcd(\mathcal{A}_2,\mathcal{D}_1) = 1$。若素数 $p$ 整除这三个数之一，两种次序在 $N = \mathcal{D}_1\mathcal{D}_2/p$ 处结果不同。
+2. **整张表。** 设规则两两不同且两两可交换。无论每一步选哪条就绪规则，机器都恰好在 $K(s) \le \sum_p s_p$ 步后停机于 $F(s)$，其中 $r_j$ 触发 $k_j(s)$ 次。这些触发的每一种排列都是一条运行，共 $K(s)!/\prod_j k_j(s)!$ 条。若每轮让所有就绪规则同时各触发一次，恰需 $\max_j k_j(s)$ 轮。只要每条规则每轮至多触发一次，就不能更少。
+3. **逆命题。** 若对每个状态 $s$，$F(s)$ 的各分量都非负，且 $F(s)$ 处没有规则就绪，则规则两两不同且两两可交换。
+4. **能算出的函数。** 在第 2 款的程序中，把输入 $x_1,\dots,x_n \in \mathbb{N}$ 放在 $n$ 个不同的固定素数的指数上，其余指数取固定值，停机后从一个固定素数的指数读出 $f(x)$。用 $\mu$ 或 $\mu_j$ 表示形如 $\min\bigl(C,\,\min_{i\in I}\lfloor x_i/m_i\rfloor\bigr)$ 的项，其中 $I \subseteq \{1,\dots,n\}$，各 $m_i$ 是正整数，$C$ 是自然数或 $\infty$，空集上的最小值算作 $\infty$，每一项的 $C$、$I$ 与 $m_i$ 各自选定。再设 $c$ 是自然数，$m$ 与各 $b_j$ 是正整数，$o$ 是某个输入的下标。这样算出的函数，恰好就是以下三种形式的全部函数：
+   - $c+\sum_j b_j\,\mu_j(x)$ 或 $x_o+c+\sum_j b_j\,\mu_j(x)$，其中只有有限多项，也可以一项都没有；各项的 $I$ 非空、两两不相交，且都不含 $o$；
+   - $x_o-m\min\bigl(\lfloor x_o/m\rfloor,\,\mu(x)\bigr)$，其中 $I$ 不含 $o$，可以为空；
+   - $c-m\,\mu(x)$，其中 $C$ 有限且 $mC \le c$，$I$ 可以为空。
+
+   所以 $f$ 至多线性增长：有常数 $c_0, B$ 使 $f(x) \le c_0 + B(x_1+\dots+x_n)$ 恒成立。
+:::
+
+证明的关键是计数互不干扰。规则可交换时，触发 $r_j$ 既不会让别的规则就绪，也不会让别的规则失效，所以 $k_j$ 减 $1$，其余计数不变，全部归零时停机。加法程序从 $[4, 5, 0]$ 出发，计数是 $4$ 与 $5$，于是 $9!/(4!\,5!) = 126$ 种次序都在第 $9$ 步落到 $[0, 0, 9]$，两条规则同时触发则只需 $5$ 轮。换成不可交换的 `5/2` 与 `3/5`，从 $[2, 2, 0, 1]$ 出发的计数是 $2$ 与 $0$，公式给出 $F = [0, 2, 2, 1]$。可是 `5/2` 写入的两个 $5$ 已使 `3/5` 在那里就绪，它还要触发两次，机器才停在 $[0, 4, 0, 1]$。
+
+第 4 款的三种形式，各用一条规则就能看到。`5/6` 从 $2^x3^y$ 出发，在 $5$ 的指数上写出 $\min(x,y)$，这是第一种。`1/4` 从 $2^x$ 出发，每次拿走两个 $2$，最后留下 $x \bmod 2$ 个，这是第二种。`1/10` 从 $2^x5^3$ 出发，$5$ 的指数最后是 $3-\min(3,x)$，这是第三种。加法程序有两条规则，算出 $x_1+x_2$，也属于第一种。
+
+$\mathcal{M}_{\mathrm{QR}}$ 的通用性离不开不可交换的规则，这由第 2 款看出。两两可交换的有限程序，若含分母为 $1$ 的规则便永不停机，否则从每个状态出发都会停机，因此停机问题不可判定的程序必含一对不可交换的规则。由第 4 款，计算乘法的程序也是如此：[§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 的康威乘法器里，`11/13` 写入的 $11$ 正是 `1/11` 的分母。反过来，结果与次序无关并不等于可交换。`15/2`、`7/3`、`7/25` 从 $2^x$ 出发，按任何次序都停机于 $5^{x \bmod 2}\cdot 7^{x+\lfloor x/2\rfloor}$，而 `15/2` 写入了 `7/3` 的分母素数 $3$。$7$ 的指数 $x+\lfloor x/2\rfloor$ 在 $x = 0, 1, 2$ 处取值 $0, 1, 3$，第 4 款的三种形式都取不到这组值，所以两两可交换的程序算不出这个函数。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/commuting-guarded-rules.md)
 
 3. **规范 `PrimeZeck64` 存储律（`[2, 2, 0, 1]` 精确占 `13 bits`，`手工推导` / `NUM`）**：
    沿用[§38.39.3](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md#sec-ch38-39-3)确立的 LSB-first `11` 自定界规范极简前缀斐波那契普适编码（素数序 `[2, 3, 5, 7, ...]`，每轴附 `1` 比特封口位，省略尾部零指数），`encodePZ64` 将状态 $s = [e_1, \dots, e_k]$ 经平移 $m_i = e_i + 1$ 编码的总位宽为 $L(s) = \sum_{i=1}^k (\lvert\operatorname{Zeck}(e_i+1)\rvert + 1)$。当且仅当 $L(s) \le 64$，编码能存入单字。`decodePZ64` 逐字段读至首个 `11`，去掉封口位，再将所得斐波那契数值减 $1$。对 $\mathrm{reg}_0 = [2, 2, 0, 1]$，平移向量 $[3, 3, 1, 2]$ 逐轴编为 `0011`（`4 bits`，$3 = F_4$）$+$ `0011`（`4 bits`）$+$ `11`（`2 bits`，$1 = F_2$）$+$ `011`（`3 bits`，$2 = F_3$）$= \mathtt{0011001111011}$——精确占用 **`13 bits`**（`9` 载荷 $+$ `4` 封口位，在 `64` 位上限以内）并逐位无损解码还原为 `[2, 2, 0, 1]`！
@@ -171,8 +202,8 @@ $\mathbf{OQRC}$ 诚实标明三项开放计算机科学与系统工程前沿（`
 本节严格恪守全书四层认识论契约（对应原始命题总账 **[A192](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-201`］；第 3 款归属外部理论计算机与数理逻辑经典文献，第 4 款与 [@prob-ch38-oqrc-silicon-isa-benchmarks-and-pnp-separation] 的真实芯片基准及复杂性分离问题未在本书 Lean 仓库形式化）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-oqrc-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方公理列表全为 `[]`）与 [@thm-ch38-oqrc-quotient-machine-complexity-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论；
-2. **零浮点精确有限算术与位运算账本（`手工推导` / `NUM`）**：$\mathcal{K}_{2,3}$ 布尔叉积与 $\pi_{\mathrm{macro}}$ 秩 $3$／零度 $9$（$512$ 纤维）分解、$\mathcal{M}_{\mathrm{QR}}$ 互素对易（`[1,1,1,2]`）、共享素数非对易（`[1,3,0,1] != [1,2,1,1]`）与 `9` 步免进位加法（`[0,0,9]`）、`[2,2,0,1]` 的规范 `PrimeZeck64` 精确 **`13` 位**编码（`0011001111011`）、$n=6$ 的 `64/64` 偶校验等价与 $n=12$ 的 `2048 : 42` CNF 压缩、$2\times 2$ 行列式对比积和式行求余检验及 `32` 子句植入 `3-CNF` 护城河（`42` 对比 `21`，[@ex-ch38-oqrc-oqr64-formal-audit]）均由正文精确有限算术证出；
-3. **外部理论计算机科学与数理逻辑文献归属（文献结果，未在本书形式化）**：笛卡尔闭范畴积分配同构见 S. Mac Lane（*Categories for the Working Mathematician*, 1971）；双计数器通用性与 `FRACTRAN` 图灵完备性见 M. L. Minsky（1961）与 J. H. Conway（1987）；斐波那契普适编码见 A. S. Fraenkel & S. T. Klein（1996）；消切定理与扩域变量见 G. Gentzen（1935）、G. S. Tseitin（1968）、S. A. Cook & R. A. Reckhow（1979）与 J. Krajíček & P. Pudlák（1998）；`3-SAT` NP-完全性与整数积和式 `#P`-完全性见 S. A. Cook（1971）、L. A. Levin（1973）与 L. G. Valiant（1979）；携带证明代码（PCC）源于 G. C. Necula（*POPL*, 1997）；
+2. **零浮点精确有限算术与位运算账本（`手工推导` / `NUM`）**：$\mathcal{K}_{2,3}$ 布尔叉积与 $\pi_{\mathrm{macro}}$ 秩 $3$／零度 $9$（$512$ 纤维）分解、$\mathcal{M}_{\mathrm{QR}}$ 互素对易（`[1,1,1,2]`）、共享素数非对易（`[1,3,0,1] != [1,2,1,1]`）与 `9` 步免进位加法（`[0,0,9]`）、`[2,2,0,1]` 的规范 `PrimeZeck64` 精确 **`13` 位**编码（`0011001111011`）、$n=6$ 的 `64/64` 偶校验等价与 $n=12$ 的 `2048 : 42` CNF 压缩、$2\times 2$ 行列式对比积和式行求余检验及 `32` 子句植入 `3-CNF` 护城河（`42` 对比 `21`，[@ex-ch38-oqrc-oqr64-formal-audit]）均由正文精确有限算术证出；两两可交换规则表的一般结论（[@rem-ch38-commuting-guarded-rules]）由手工推导证出，不依赖有限核验；
+3. **外部理论计算机科学与数理逻辑文献归属（文献结果，未在本书形式化）**：笛卡尔闭范畴积分配同构见 S. Mac Lane（*Categories for the Working Mathematician*, 1971）；双计数器通用性与 `FRACTRAN` 图灵完备性见 M. L. Minsky（1961）与 J. H. Conway（1987）；分数规则也是 Petri 网的变迁，变迁互不使对方失效的网见 L. H. Landweber & E. L. Robertson（*Properties of Conflict-Free and Persistent Petri Nets*, 1978, [doi:10.1145/322077.322079](https://doi.org/10.1145/322077.322079)）；结果与次序无关的反应程序恰好计算半线性函数，见 H.-L. Chen, D. Doty & D. Soloveichik（*Deterministic Function Computation with Chemical Reaction Networks*, 2014, [doi:10.1007/s11047-013-9393-6](https://doi.org/10.1007/s11047-013-9393-6)）；斐波那契普适编码见 A. S. Fraenkel & S. T. Klein（1996）；消切定理与扩域变量见 G. Gentzen（1935）、G. S. Tseitin（1968）、S. A. Cook & R. A. Reckhow（1979）与 J. Krajíček & P. Pudlák（1998）；`3-SAT` NP-完全性与整数积和式 `#P`-完全性见 S. A. Cook（1971）、L. A. Levin（1973）与 L. G. Valiant（1979）；携带证明代码（PCC）源于 G. C. Necula（*POPL*, 1997）；
 4. **正式计算架构模型与开放前沿（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{C}_{\mathrm{OQRC}}$ 与四视图 `OQR-64` 寄存器架构（[@def-ch38-oqrc-formal-computation-and-oqr64-model]）严格属 **`MODEL`**；真实硅片微架构实测基准、`Posit[X]` 见证自动综合与无相对化 $\mathrm{P}$ vs. $\mathrm{NP}$ 分离保持红色 **`OPEN`**（[@prob-ch38-oqrc-silicon-isa-benchmarks-and-pnp-separation]）。
 :::
 

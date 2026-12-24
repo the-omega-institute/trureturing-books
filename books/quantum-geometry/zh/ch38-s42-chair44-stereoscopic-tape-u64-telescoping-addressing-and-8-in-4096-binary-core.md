@@ -72,7 +72,7 @@
      \end{aligned} \tag{38.42.5}
      $$
 
-     八枚 `7-bit` 子椅掩码加一枚 `8-bit` 二进制读写窗掩码两两按位与恒为 `0`，按位或精确拼满整枚 `u64`（$7 + 7\times 7 + 8 = 56 + 8 = 64$）。
+     八枚 `7-bit` 子椅掩码加一枚 `8-bit` 二进制读写窗掩码两两按位与恒为 `0`，按位或精确拼满整枚 `u64`（$7 + 7\times 7 + 8 = 56 + 8 = 64$）。把 $56$ 格椅体切成八座子椅，只有这一种切法，理由见 [@rem-ch38-chair-dissection-uniqueness]。
 
 ::: {.viz src="chair44-stereoscopic-tape-u64-addressing-sandbox" preset="luban-keystone-7arms-inward-flip" height="500"}
 鲁班中心拱心石与七外臂向心翻转咬合（`OMEGA//CHAIR-TAPE64` · `luban-keystone-7arms-inward-flip`）：将 `56-bit` 椅身不交拆分为 `1` 座中心鲁班拱心石子椅 $M_{\mathrm{center7}} = \mathtt{0x0000026006600000}$（横跨内极 `bit 21` 至缺口插槽 `bit 42`）加 `7` 座缺口向心翻转 $m \mapsto 7 \oplus m$ 的外臂子椅（各 `7 bits`，$8 \times 7 = 56$），消除常规八叉树中心断层（`NUM` / `MODEL`）。
@@ -138,6 +138,22 @@
 剥壳规则将立方体分成逐层的裸椅壳和最后八格角核。子椅剖分给每个壳内体素唯一的地址，末级有效槽位给角核体素唯一的地址。将二十枚槽位装入低 60 位并拼接固定帧头，即得唯一地址字。反向解码时，每个字都落在立方体内。完整证明由 Lean 内核检查。
 :::
 
+这条定理先取定了子椅剖分，再说地址唯一。[@thm-ch38-bare-chair-subdivision] 也是如此：它说给定的八座子椅逐格不重不漏，并没有排除别的切法。剖分本身能不能换一种？$56$ 格的椅能否切成另外八座子椅？更大的椅能否绕开中间各级尺度，直接由互相错开的单位椅拼成？答案与维数有关，所以放到任意 $d$ 维里来说。
+
+::: {.remark #rem-ch38-chair-dissection-uniqueness title="椅形剖分的唯一性（手工推导）"}
+设 $d \ge 2$。把立方体 $[0,2]^d$ 分成 $2^d$ 个单位格，$e \in \{0,1\}^d$ 号格是 $e + [0,1]^d$。去掉 $o$ 号格后余下的图形叫单位椅 $K_o$，$o$ 是它的缺口。$\neg e$ 表示把 $e$ 的每一位取反。区域的一个**剖分**，是把它写成若干单位椅全等拷贝的并，各块内部互不相交。拷贝可以旋转、反射，也可以平移任意实数距离。
+
+1. **一级。** 放大 $2$ 倍的椅 $2K_o$ 恰有一个剖分：正中一块是 $(1,\dots,1) + K_o$，缺口仍为 $o$；对每个 $e \neq o$，角块 $2e + [0,2]^d$ 里有一块，缺口为 $\neg e$。$d = 3$ 时这就是式 (38.42.4)–(38.42.6)。
+2. **任意级，不预设层级。** 设 $d \ge 3$、$k \ge 1$。下列区域各恰有一个剖分：放大 $2^k$ 倍的椅 $2^kK_o$；边长 $2^k$ 的立方体去掉任意一个单位格；无穷的正卦限 $[0,\infty)^d$。其中 $2^kK_o$ 的剖分就是把第 1 条逐级用 $k$ 次的结果。
+3. **平面是例外。** $d = 2$ 时第 2 条不成立：L 形三格骨牌（$d = 2$ 的单位椅）放大 $4$ 倍后已有不止一个剖分。
+:::
+
+第 1 条可以手算。角块 $2e + [0,2]^d$（$e \neq o$）最外角的那一格，只能由完全落在该角块里的椅盖住，这块椅给角块留下一格。留下的 $2^d - 1$ 格归最后一块椅，它碰到所有这些角块，只能居中，所以每个角块留下的都是内角格。第 2 条把区域分成 $2z + [0,2]^d$（$z$ 为整点）这样的方块，从一个角往里推。$d \ge 3$ 时每个方块里都必有一整块椅，否则跨界的椅会在旁边已近填满的方块里多占一格。各方块余下的一格又拼成尺度减半的同一个问题，于是逐级归纳。斜放和错开非整数距离的椅，另用一个沿直线投影的论证排除。
+
+取 $[0,16)^3$ 去掉顶角格 $(15,15,15)$。余下 $4095 = 7 \times 585$ 格，剖分只有一个，共 $585 = 512 + 64 + 8 + 1$ 座单位椅。前三项填满下一小节式 (38.42.9) 的三层壳，最后一座是 $[14,16)^3$ 去掉顶角格。三层壳单独拿出来也只有一个剖分，因为补上最后这座椅，就回到去掉顶角格的大立方体。平面里不是这样：$2 \times 3$ 长方形切成两块 L 形骨牌就有两种切法，$48$ 格的四倍 L 形共有 $409$ 个剖分（计算机穷举，`NUM`）。
+
+可见式 (38.42.6) 不是随手选的规则。对上述每个三维区域，单位椅、各级的大椅和每个缺口的朝向都由区域本身定死，留给约定的只有八座子椅的编号，本节把空出的 $o$ 给了中心那座。区域有边界是关键：铺满整个 $\mathbb{R}^3$ 时，无修饰的椅可以全部同向、按指标 $7$ 的子格平移排列，层级便不再必然出现。剖分的存在是经典的［Golomb 1954, 1964; Kamenetsky 2026］，上面说的是唯一性。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/chair-dissection-uniqueness.md)
+
 **手性链的前缀积形式（`手工推导` / `NUM`）。** 上面的解码把手性链 $c_k = \operatorname{stepOrient}(c_{k+1}, d_k)$ 自顶层 $c_L$ 逐级算下来（$k = L-1, \dots, 0$；本节 $L = 20$、$c_{20} = 7$），看上去要串行走完 $L$ 步。其实每一级只需向下传一位。记 $p_k := [d_k = c_{k+1}]$，即第 $k$ 级选中中心鲁班拱心石子椅。由式（38.42.6），$p_k = 1$ 时 $c_k = d_k$，$p_k = 0$ 时 $c_k = 7 \oplus d_k$；代入下一级即得
 
 $$
@@ -161,7 +177,7 @@ $$
    \mathbf{4096} \;=\; \underbrace{\mathbf{3584}}_{\substack{\text{Shell 3 }(t=0)\\[1pt] [0,16)^3\setminus[8,16)^3\\[1pt] = 64 \times 56}} \;+\; \underbrace{\mathbf{448}}_{\substack{\text{Shell 2 }(t=1)\\[1pt] [8,16)^3\setminus[12,16)^3\\[1pt] = 8 \times 56}} \;+\; \underbrace{\mathbf{56}}_{\substack{\text{Shell 1 }(t=2)\\[1pt] [12,16)^3\setminus[14,16)^3\\[1pt] = 1 \times 56}} \;+\; \underbrace{\mathbf{8}}_{\substack{\text{Shell 0 }(t=3)\\[1pt] [14,16)^3\\[1pt] \textbf{传统二进制核 }2^3}}. \tag{38.42.9}
    $$
 
-   - **非二元椅形立体场总容量 `4088 = 73 × 56 = 584 × 7`**：前三层椅形壳合计 $3584 + 448 + 56 = \mathbf{4088}$ 格，恰好由 $64 + 8 + 1 = \mathbf{73}$ 块标准 `56` 格 `ChairTile64`（即 $73 \times 8 = \mathbf{584}$ 座 $7$-格基础子椅）严丝合缝立体铺满——而因子 $73 = 8^2 + 8 + 1 = \frac{8^3 - 1}{8 - 1} = \lvert\mathrm{PG}(2, \mathbb{F}_8)\rvert$ 正是八元域射影平面的总点数！
+   - **非二元椅形立体场总容量 `4088 = 73 × 56 = 584 × 7`**：前三层椅形壳合计 $3584 + 448 + 56 = \mathbf{4088}$ 格，恰好由 $64 + 8 + 1 = \mathbf{73}$ 块标准 `56` 格 `ChairTile64`（即 $73 \times 8 = \mathbf{584}$ 座 $7$-格基础子椅）严丝合缝立体铺满，而且这 $584$ 座子椅只有这一种摆法（[@rem-ch38-chair-dissection-uniqueness]）——而因子 $73 = 8^2 + 8 + 1 = \frac{8^3 - 1}{8 - 1} = \lvert\mathrm{PG}(2, \mathbb{F}_8)\rvert$ 正是八元域射影平面的总点数！
    - **唯一穿透三层喉道抵达 `8` 格二进制核的逃逸码**：在全部 `4096` 个 `12-bit` 地址字中，唯有满足 $t = 3$（即 $d_2 = d_1 = d_0 = c_3 := \operatorname{stepOrient}(7, d_3)$）的 **`8` 枚三重穿喉逃逸码** $(d_3, c_3, c_3, c_3)_8$ 落入 Shell 0 二进制核 $[14, 16)^3$：
 
      $$
@@ -186,7 +202,24 @@ $$
      \bigl\lvert\bigl\{(x, y, z) \in \mathbb{F}_{16}^3 \;\big|\; x^2 = x \;\land\; y^2 = y \;\land\; z^2 = z\bigr\}\bigr\rvert \;=\; \lvert\mathbb{F}_2\rvert^3 \;=\; 2^3 \;=\; \mathbf{8}! \tag{38.42.11}
      $$
 
-     在单项式多项式基编码 $\iota_{16}$ 下，这 `8` 态即半字节三元组 $\{0, 1\}^3$（`0x000, 0x001, 0x010, 0x011, 0x100, 0x101, 0x110, 0x111`）；在四通道广播布尔代数嵌入 $\mathbb{B} \hookrightarrow \mathbb{B}^4$（`0 ↦ 0x0`、`1 ↦ 0xF`）下则对应 `{0x0, 0xF}³`。余下 $4096 - 8 = \mathbf{4088} = 73 \times 56$ 态中，至少有一根空间轴携带 $z^2 \neq z$ 的非布尔相位（其中 $\mathbb{F}_4^3 \setminus \mathbb{F}_2^3$ 占 $64 - 8 = 56 = 1 \times 56$ 态，$\mathbb{F}_{16}^3 \setminus \mathbb{F}_4^3$ 占 $4096 - 64 = 4032 = 72 \times 56$ 态，合为 $(1 + 72)\times 56 = \mathbf{73 \times 56}$ 态，与几何剥壳的 `73` 块 `ChairTile64` 再度精确合龙！）。两条路径数到同一个数并非巧合：令 $N(x) = x^2 + x$，它是 $\mathbb{F}_{16}$ 上的 $\mathbb{F}_2$ 线性映射，$\ker N = \mathbb{F}_2$、$\ker N^2 = \mathbb{F}_4$、$\ker N^3 = \ker \operatorname{Tr}_{16/2}$、$\ker N^4 = \mathbb{F}_{16}$；把 $15 - x$ 由低到高的四个二进制位线性送到基 $(1,\ \zeta^2 + \zeta + 1,\ \zeta^2,\ \zeta^3)$，每轴区间 $[16 - 2^k, 16)$ 便恰好成为 $\ker N^k$，所以路径一的三层椅形壳 `3584`、`448`、`56` 正是立方链 $(\ker N^k)^3$（$8 \subset 64 \subset 512 \subset 4096$）相邻两层之差，余下的 `8` 格则是最内一层 $(\ker N)^3 = \mathbb{F}_2^3$，而链中 `512` 态一层就是[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)域迹映射 $\operatorname{Tr}_{16/2}^{\times 3}$ 在 $0$ 上的纤维（`手工推导` / `NUM`）。
+     在单项式多项式基编码 $\iota_{16}$ 下，这 `8` 态即半字节三元组 $\{0, 1\}^3$（`0x000, 0x001, 0x010, 0x011, 0x100, 0x101, 0x110, 0x111`）；在四通道广播布尔代数嵌入 $\mathbb{B} \hookrightarrow \mathbb{B}^4$（`0 ↦ 0x0`、`1 ↦ 0xF`）下则对应 `{0x0, 0xF}³`。余下 $4096 - 8 = \mathbf{4088} = 73 \times 56$ 态中，至少有一根空间轴携带 $z^2 \neq z$ 的非布尔相位（其中 $\mathbb{F}_4^3 \setminus \mathbb{F}_2^3$ 占 $64 - 8 = 56 = 1 \times 56$ 态，$\mathbb{F}_{16}^3 \setminus \mathbb{F}_4^3$ 占 $4096 - 64 = 4032 = 72 \times 56$ 态，合为 $(1 + 72)\times 56 = \mathbf{73 \times 56}$ 态，与几何剥壳的 `73` 块 `ChairTile64` 再度精确合龙！）。两条路径数到同一个数并非巧合，来由见 [@rem-ch38-corner-cubes-frobenius-gray]。
+
+路径一数的是格子，路径二解的是方程，它们凭什么都得到 $8$？把 $16$ 换成任意的 $2^L$，这种重合还在吗？数字 $8$ 总在：最里面的角区立方总是 $2^3$ 格，而 $z^2 = z$ 在任何 $\mathbb{F}_{2^L}$ 里都恰有 $0$ 和 $1$ 两个解，三根轴合起来也是 $2^3$ 个。整条壳链都对得上，当且仅当 $L$ 是 $2$ 的幂。
+
+::: {.remark #rem-ch38-corner-cubes-frobenius-gray title="角区立方链与平方映射的不变子空间链（手工推导）"}
+设 $L \ge 1$。在 $2^L$ 元域 $\mathbb{F}_{2^L}$ 上令 $N(z) = z^2 + z$，$\ker N^k$ 是被 $N$ 连续作用 $k$ 次后变成 $0$ 的元素之集，$\operatorname{Tr}(z) = z + z^2 + z^4 + \dots + z^{2^{L-1}}$ 是到 $\mathbb{F}_2$ 的迹。把 $L$ 位整数 $w$ 看作 $\mathbb{F}_2$ 上的位向量，加法是 $\oplus$，令 $G(w) = w \oplus (w \gg 1)$，即反射格雷码。再记 $\tilde{x} = 2^L - 1 - x$。
+
+1. $\mathbb{F}_{2^L}$ 中在 $z \mapsto z^2$ 下不变的 $\mathbb{F}_2$ 线性子空间两两可比，也就是排成一条链，当且仅当 $L$ 是 $2$ 的幂。此时它们恰为 $\ker N^k$（$0 \le k \le L$），各有 $2^k$ 个元素。
+2. 存在双射 $\varphi : \{0, \dots, 2^L - 1\} \to \mathbb{F}_{2^L}$ 使 $\varphi(G(w)) = \varphi(w)^2$ 对一切 $w$ 成立，当且仅当 $L$ 是 $2$ 的幂。此时其中线性的恰有 $2^{L-1}$ 个：每个满足 $\operatorname{Tr}(\theta) = 1$ 的 $\theta$ 给出一个，$\varphi(2^i) = N^{L-1-i}(\theta)$。
+3. 设 $L$ 是 $2$ 的幂，$\varphi$ 是第 2 条中的线性双射。映射 $(x, y, z) \mapsto (\varphi(\tilde{x}), \varphi(\tilde{y}), \varphi(\tilde{z}))$ 把 $[0, 2^L)^3$ 一一映到 $\mathbb{F}_{2^L}^3$，并把每个角区立方 $[2^L - 2^k, 2^L)^3$ 映成 $(\ker N^k)^3$（$0 \le k \le L$）。
+4. 对一般的 $L$，设 $\nu$ 是整除 $L$ 的最大的 $2$ 的幂，$0 \le k \le L$。把低 $k$ 位上的 $G$ 变成平方的单射 $\{0, \dots, 2^k - 1\} \to \mathbb{F}_{2^L}$ 存在，当且仅当 $k \le \nu$。
+:::
+
+证明只靠一个对照：$G$ 是恒等加右移一位，平方是恒等加 $N$。$L$ 是 $2$ 的幂时 $N^L = 0$、$N^{L-1} = \operatorname{Tr}$，从迹为 $1$ 的 $\theta$ 起反复作用 $N$ 便得到一组基，$N$ 在这组基上正是右移一位。反过来，$2^{k-1}$ 在 $G$ 下的轨道长是不小于 $k$ 的最小的 $2$ 的幂，而平方的轨道长必须整除 $L$，于是 $k \le \nu$。第 1 条是经典事实［Lidl & Niederreiter 1997, §3.4］，第 2 条的基见［Cantor 1989; Gao & Mateer 2010, §IV］。
+
+取 $L = 4$、$\theta = \zeta^3$。逐次作用 $N$ 得 $\zeta^3 \to \zeta^2 \to \zeta^2 + \zeta + 1 \to 1 \to 0$，所以 $\varphi$ 把 $1, 2, 4, 8$ 送到 $1,\ \zeta^2 + \zeta + 1,\ \zeta^2,\ \zeta^3$。区间 $[12, 16)$ 的四个点对应 $\tilde{x} = 3, 2, 1, 0$，像是 $\zeta^2 + \zeta,\ \zeta^2 + \zeta + 1,\ 1,\ 0$，正是 $\mathbb{F}_4$。于是 $8, 64, 512, 4096$ 格的四个角区立方依次是 $\mathbb{F}_2^3$、$\mathbb{F}_4^3$、$(\ker \operatorname{Tr})^3$、$\mathbb{F}_{16}^3$，相邻两层之差就是路径一的 `56`、`448`、`3584`。$512$ 态的一层也是[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)域迹映射 $\operatorname{Tr}_{16/2}^{\times 3}$ 在 $0$ 上的纤维。只看子域只能得到 $8 + 56 + 4032$，把 $4032$ 再分成 $448 + 3584$ 的是 $\ker \operatorname{Tr}$，它是 $\mathbb{F}_{16}$ 里除 $\{0\}$ 外唯一不成域的不变子空间。
+
+方程 $z^2 = z$ 就是 $N(z) = 0$，它挑出链中 $k = 1$ 的一层，也就是最里面的 $8$ 格。路径一的壳与路径二的方程因此是同一条链的两种写法。链由第 1 条定死，可以选的只是 $8$ 个线性坐标 $\varphi$ 中的一个。这个对应也有尽头：[§38.42.2](#sec-ch38-42-2) 的地址深度是 $L = 20$，$\nu = 4$，它只覆盖 $\tilde{x}, \tilde{y}, \tilde{z}$ 的低四位，也就是最里面的 $4096$ 格。到第五位，$G$ 出现长为 $8$ 的轨道 $16 \to 24 \to 20 \to 30 \to 17 \to 25 \to 21 \to 31 \to 16$，而 $8$ 不整除 $20$。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/frobenius-filtration-gray-code.md)
 
 3. **路径三 · 与[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)超算符 $64 \times 64 = 4096$ 剖分的精确对表（`8` 静态二进制不动槽 vs. `64` 经典跃迁块）**：
    这一结论与[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)和[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)中的 $64_{(8\to 8)} + 896 + 3136 = 4096$ 不仅毫无冲突，反而互为精细印证：在 $64 \times 64 = 4096$ 变易超算符空间中，$8 \times 8 = 64$ 是从经典对角态 $\Delta_8$ 到经典对角态 $\Delta_8$ 的**二元关系／跃迁块**（含 $56$ 个发生状态翻转 $w_{\mathrm{in}} \neq w_{\mathrm{out}}$ 的经典比特翻转跃迁）；若取[§38.37](ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.md)定义的 **$64$ 态静态空间核**（$w_{\mathrm{in}} = w_{\mathrm{out}}$）与该 **$64$ 态经典二元块**（$w_{\mathrm{in}}, w_{\mathrm{out}} \in \Delta_8$）的交集，不发生跃迁的**静态传统二进制本体态** $\{(w, w) \mid w \in \Delta_8\}$ 同样不多不少恰好 **`8` 个**！
@@ -251,8 +284,8 @@ $$
 本节严格执行全书四层认识论边界契约（对应原始命题总账 **[A195](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-204`］；外部计算机体系结构、准晶几何与有限域经典文献单列于第 3 款，微架构缓存基准与物理三维存储器落地保持第 4 款及 [@prob-ch38-chair-tape64-cache-hierarchy-and-isa-benchmarks] 的 `OPEN` 状态）：
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-chair-tape64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-chair-tape64-page-pinching-zeckendorf-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）覆盖各自陈述的定理结论。固定帧头的二十级双射见 [@thm-ch38-chairaddr64-unique-address]。
-2. **零浮点精确位板与有限双射账本（`手工推导` / `NUM`）**：`ChairTile64` 的 `0xCC00CC0000000000`（`8 bits`）$+$ `0x33FF33FFFFFFFFFF`（`56 bits`）二分、中心鲁班拱心石 `0x0000026006600000`（`bit 21..41` 咬合七方并敞开 `bit 42` 插槽）加 `7` 座向心翻转外臂子椅的 $8 \times 7 = 56$ 不交剖分、`ChairAddr64` 二十级望远镜双射 $2^{60} = \sum_{t=0}^{18} 7\cdot 8^{19-t} + 8$ 与深点 $(524{,}289, 262{,}145, 131{,}073)$ 精确往返、手性链 $c_k$ 作为四元幺半群 $\{\mathrm{id}, \neg, \mathrm{const}_0, \mathrm{const}_1\}$ 上前缀积的表示（`手工推导` / `NUM`：$L \le 7$ 穷举与 $L = 20$ 随机核验，见 [§38.42.2](#sec-ch38-42-2) 末尾的前缀积论述）、`12-bit` `4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 全双射与 `8` 枚逃逸码 `{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}`（前七项的相邻差为素数 `439`），以及 $\mathbb{F}_{16}^3$ 中布尔幂等方程 $z^2 = z$ 精确筛出 `8` 态（`1/512 = 0.1953125%`，[@ex-ch38-chair44-stereoscopic-tape-u64-audit]）均由正文精确有限算术证出；
-3. **外部理论计算机科学、空间索引、替换拼砖与有限域文献归属（文献结果，未在本书形式化）**：一维无限纸带图灵机与线性地址冯·诺依曼存储架构分别归属 A. M. Turing（*Proc. LMS*, 1936）与 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；位交织莫顿码与八叉树空间建模归属 G. M. Morton（1966）与 D. Meagher（1982），并行前缀计算网络归属 R. E. Ladner & M. J. Fischer（*Parallel Prefix Computation*, *J. ACM* 27(4), 1980, 831–838, DOI: [10.1145/322217.322232](https://doi.org/10.1145/322217.322232)）；无修饰自相似重铺砖（rep-tiles）与三维 $7$-格椅形块替换拼砖归属 S. W. Golomb（1964）、R. M. Robinson（1971）与 M. Baake & U. Grimm（*Aperiodic Order*, Vol. 1, 2013，需注意无修饰 $7$-格椅骨架本身亦容许指标 $7$ 子格周期平移铺砌），而利用 $A_{44}$ 手性表面浮雕强制实现三维严格手性非周期单砖铺砌的 `Chair44` 归属 T. Tsiokos（2026）；布尔幂等代数与有限域 $\mathbb{F}_{16}$ 子域格归属 G. Boole（1854）与 R. Lidl & H. Niederreiter（*Finite Fields*, 1997）；
+2. **零浮点精确位板与有限双射账本（`手工推导` / `NUM`）**：`ChairTile64` 的 `0xCC00CC0000000000`（`8 bits`）$+$ `0x33FF33FFFFFFFFFF`（`56 bits`）二分、中心鲁班拱心石 `0x0000026006600000`（`bit 21..41` 咬合七方并敞开 `bit 42` 插槽）加 `7` 座向心翻转外臂子椅的 $8 \times 7 = 56$ 不交剖分、`ChairAddr64` 二十级望远镜双射 $2^{60} = \sum_{t=0}^{18} 7\cdot 8^{19-t} + 8$ 与深点 $(524{,}289, 262{,}145, 131{,}073)$ 精确往返、手性链 $c_k$ 作为四元幺半群 $\{\mathrm{id}, \neg, \mathrm{const}_0, \mathrm{const}_1\}$ 上前缀积的表示（`手工推导` / `NUM`：$L \le 7$ 穷举与 $L = 20$ 随机核验，见 [§38.42.2](#sec-ch38-42-2) 末尾的前缀积论述）、`12-bit` `4096 = 3584 + 448 + 56 + 8 = 73 × 56 + 8` 全双射与 `8` 枚逃逸码 `{511, 950, 1389, 1828, 2267, 2706, 3145, 4095}`（前七项的相邻差为素数 `439`），以及 $\mathbb{F}_{16}^3$ 中布尔幂等方程 $z^2 = z$ 精确筛出 `8` 态（`1/512 = 0.1953125%`，[@ex-ch38-chair44-stereoscopic-tape-u64-audit]）均由正文精确有限算术证出；对一般维数与一般深度成立的两条结论见 [@rem-ch38-chair-dissection-uniqueness] 与 [@rem-ch38-corner-cubes-frobenius-gray]（`手工推导`）；
+3. **外部理论计算机科学、空间索引、替换拼砖与有限域文献归属（文献结果，未在本书形式化）**：一维无限纸带图灵机与线性地址冯·诺依曼存储架构分别归属 A. M. Turing（*Proc. LMS*, 1936）与 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945）；位交织莫顿码与八叉树空间建模归属 G. M. Morton（1966）与 D. Meagher（1982），并行前缀计算网络归属 R. E. Ladner & M. J. Fischer（*Parallel Prefix Computation*, *J. ACM* 27(4), 1980, 831–838, DOI: [10.1145/322217.322232](https://doi.org/10.1145/322217.322232)）；边长 $2^k$ 的正方形去掉一格后用 L 形三格骨牌铺满的方法归属 S. W. Golomb（*Checker Boards and Polyominoes*, *Amer. Math. Monthly* 61(10), 1954, 675–682, DOI: [10.1080/00029890.1954.11988548](https://doi.org/10.1080/00029890.1954.11988548)），$d$ 维椅形倍尺度剖分的显式坐标见 D. Kamenetsky（*Towards Strongly Aperiodic Monotiles in Higher Dimensions*, 2026, [arXiv:2610.00916](https://arxiv.org/abs/2610.00916)，定理 5.1）；无修饰自相似重铺砖（rep-tiles）与三维 $7$-格椅形块替换拼砖归属 S. W. Golomb（*Replicating Figures in the Plane*, *Math. Gazette* 48(366), 1964, 403–412, DOI: [10.2307/3611700](https://doi.org/10.2307/3611700)）、R. M. Robinson（1971）与 M. Baake & U. Grimm（*Aperiodic Order*, Vol. 1, 2013，需注意无修饰 $7$-格椅骨架本身亦容许指标 $7$ 子格周期平移铺砌），而利用 $A_{44}$ 手性表面浮雕强制实现三维严格手性非周期单砖铺砌的 `Chair44` 归属 I. Tsiokos（2026）；布尔幂等代数与有限域 $\mathbb{F}_{16}$ 子域格归属 G. Boole（1854）与 R. Lidl & H. Niederreiter（*Finite Fields*, 1997），$\beta_i^2 + \beta_i = \beta_{i-1}$ 型的域基归属 D. G. Cantor（*On Arithmetical Algorithms over Finite Fields*, *J. Combin. Theory Ser. A* 50(2), 1989, 285–300, DOI: [10.1016/0097-3165(89)90020-4](https://doi.org/10.1016/0097-3165%2889%2990020-4)），由迹为 $1$ 的元素构造见 S. Gao & T. Mateer（*Additive Fast Fourier Transforms over Finite Fields*, *IEEE Trans. Inf. Theory* 56(12), 2010, 6265–6272, DOI: [10.1109/TIT.2010.2079016](https://doi.org/10.1109/TIT.2010.2079016)）；
 4. **立体寻址体系结构诠释与开放工程前沿（`MODEL` / `OPEN`）**：五元组模型 $\mathfrak{T}_{\mathrm{Chair64}}$（[@def-ch38-chair44-stereoscopic-tape-model]）将图灵一维纸带升级为原生 `u64` 嵌套的 `Chair44` 立体寻址场属 **`MODEL`**；商用芯片缓存层次实测吞吐、单周期硬件邻接步进指令（手性链的逻辑层前缀形式已定，见 [§38.42.2](#sec-ch38-42-2) 末尾的前缀积论述）与物理三维立体存储器实现严格保持红色 **`OPEN`**（[@prob-ch38-chair-tape64-cache-hierarchy-and-isa-benchmarks]）。
 :::
 

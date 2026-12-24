@@ -51,7 +51,25 @@
 
 移位后的奇位 $g_i$ 与原字的偶位 $p_i$ 在同一位置异或。掩码 $21=1+4+16$ 提取三个偶位，所以 $(w\oplus(w\gg1))\mathbin{\&}21=\sum_i(g_i\oplus p_i)4^i$，其值为零当且仅当 $G=P$。任取八种轴子集之一，只在选中的 $k$ 根轴上要求迹零。每根选中轴有两种对角取值，其余轴各有四种取值，共保留 $4^{3-k}2^k$ 个基方向。筛选条件是 $t_i<2$，即 $m_i\in\{0,3\}$。直接用 $m_i<2$ 会误留地址 $1$，也会误删地址 $3$。
 
-**同一筛选在算符空间中的含义。** 在单比特标准 $Z$ 基中，矩阵单位满足 $ZE_{gp}Z=(-1)^{g+p}E_{gp}$，所以完全去相位 $\mathcal D_Z(A)=(A+ZAZ)/2$ 保留对角单位，并把非对角单位送到零。具体地，$2E_{00}=I+Z$、$2E_{11}=I-Z$、$2E_{01}=X+iY$、$2E_{10}=X-iY$。在泡利基中，$I,Z$ 与 $Z$ 对易，$X,Y$ 与 $Z$ 反对易。按 $I,Z,X,Y$ 编号时，标签小于 2 同样选出保留的基方向。张量积中仅对选中轴施加这个投影，便得到上述维数。标签取余可以编码两个已保留的符号。若先给 $X$ 的标签 2 取余，则得到 $I$ 的标签 0，而 $\mathcal D_Z(X)=0$。 [固定版本的逐项复算](https://github.com/the-omega-institute/omega64mmX/blob/43c9d12b2af7cff258fe6f255b4e5e7f678b370e/crates/omega64mmx-core/tests/cases.rs)
+**换一种布局，地址还剩下什么？** 同一个数在三种布局里可以指三个不同的格子。地址 $42$ 按行优先读是 $(G,P)=(5,2)$，按 Morton 布局读是 $(7,0)$，按 $8(G\oplus P)+G$ 读是 $(2,7)$。把每侧的三位换成任意 $n$ 位，再反复更换布局，地址之间有哪些关系始终不变？
+
+::: {.remark #rem-ch38-address-layout-group title="三种地址布局的换算群与不变量（手工推导，第 4 款为计算机辅助）"}
+**手工推导；第 4 款的证明为计算机辅助。** 设行号 $G$ 与列号 $P$ 各有 $n\ge1$ 位，三种布局为 $R(G,P)=2^nG+P$、$M(G,P)=\sum_{i<n}(2g_i+p_i)4^i$、$K(G,P)=2^n(G\oplus P)+G$。把地址的 $2n$ 个二进制位看作 $\mathbb F_2^{2n}$ 中的向量 $w=(w_0,\dots,w_{2n-1})$，$w_j$ 是权为 $2^j$ 的那一位。从布局 $X$ 到布局 $Y$ 的换算，把每个格子的 $X$ 地址送到同一格子的 $Y$ 地址，它是线性变换。全部这样的换算生成的群记为 $\Gamma_n$。令 $\langle w,w'\rangle=\sum_{j<2n}w_jw'_{2n-1-j}$，$Q(w)=\sum_{j<n}w_jw_{2n-1-j}$，两者都在 $\mathbb F_2$ 中取值。
+
+1. $\Gamma_n$ 对每个 $n$ 都保持 $\langle\cdot,\cdot\rangle$。它保持 $Q$ 当且仅当 $n$ 为偶数。
+2. $\Gamma_3$ 由保持 $\langle\cdot,\cdot\rangle$ 的全部线性变换组成，即 $1451520$ 阶的辛群 $Sp(6,2)$。它能把任一非零地址变到任一非零地址。由两个不同非零地址组成的有序对 $(u,v)$ 恰有两条轨道，由 $\langle u,v\rangle$ 区分，取 $0$ 的有 $1890$ 对，取 $1$ 的有 $2016$ 对。
+3. $2n=2^r$ 且 $r\ge1$ 时，$\Gamma_n\cong C_3^r\rtimes C_r$，其中 $C_r$ 循环置换 $r$ 个因子。它的阶是 $3^rr$。
+4. （计算机辅助）设 $3\le n\le256$，$n$ 不是 $2$ 的幂，且 $n\not\equiv2\pmod3$。$n$ 为奇数时，非零地址构成 $\Gamma_n$ 的一条轨道。$n$ 为偶数时恰有两条，由 $Q$ 的值区分。
+5. 令 $\tau(G,P)=(P,G)$。在格子空间 $\mathbb F_2^n\oplus\mathbb F_2^n$ 上，满足 $\tau(\lambda v)=\lambda^2\tau(v)$（$\lambda\in\mathbb F_4$）的 $\mathbb F_4$-向量空间结构恰有 $2^{n^2}$ 个。其中恰有两个使所有变换 $(G,P)\mapsto(hG,hP)$（$h\in GL_n(\mathbb F_2)$）都是 $\mathbb F_4$-线性的。一个由式（38.24.1）的 $\beta_i=g_i+(g_i\oplus p_i)\omega$ 给出，另一个由同一式子把 $\omega$ 换成 $\omega^2$ 给出。
+:::
+
+因此在 $8\times8$ 表中，单个非零地址没有任何不依赖布局的性质，两个不同的非零地址之间也只剩 $\langle u,v\rangle$ 这一位。例如 $42$ 换算四次就变成 $1$：按 $K$ 读 $42$ 得 $(2,7)$，$R$ 地址是 $23$；按 $M$ 读 $23$ 得 $(1,7)$，$R$ 地址是 $15$；按 $M$ 读 $15$ 得 $(3,3)$，$K$ 地址是 $3$；按 $M$ 读 $3$ 得 $(1,1)$，$K$ 地址是 $1$。所以上文的掩码条件和“对角”这个说法都要连同布局一起给出。地址 $3$ 在 $M$ 与 $K$ 中是对角格，在 $R$ 中却是 $(0,3)$。域结构也要说清条件。只要求转置等变，$8\times8$ 表有 $2^9=512$ 种选法。再要求行号与列号作同样的线性换元时结构不变，式（38.24.1）的选择才在 $\omega$ 与 $\omega^2$ 互换之外唯一。
+
+第 2 款的关键是一串换算，它的五次幂是 $x\mapsto x+\langle x,v\rangle v$，其中 $v$ 是地址 $3$。用群元搬动 $v$，得到全部 $63$ 个这样的变换，它们生成整个辛群。每侧四位时情况相反。位的编号此时是三位二进制数，从 $R$ 换到 $M$ 只循环移动这三位，从 $R$ 换到 $K$ 只牵涉其中最高的一位。$16\times16$ 表的 $\Gamma_4$ 因此只有 $81$ 个元素，不可能把 $255$ 个非零地址连成一条轨道。
+
+第 4 款对每个 $n$ 各用一份证书，由程序逐份核验。$n\equiv2\pmod3$ 时还有一个不变平面。$n>256$ 且不是 $2$ 的幂时，只证明了 $\Gamma_n$ 含于一个明确写出的群，两者是否相等仍属 `OPEN`。用 $\mathbb F_2$ 上的矩阵描述布局换算见 A. Edelman, S. Heller & S. L. Johnsson（1994, *IEEE Trans. Parallel Distrib. Syst.* **5**, 1302–1309, *Index transformation algorithms in a linear algebra framework*, [doi:10.1109/71.334903](https://doi.org/10.1109/71.334903)）。从 $R$ 到 $M$ 的换算对 $2n$ 个位作一次完美洗牌，完美洗牌群同样在牌数为 $2$ 的幂时变小，见 P. Diaconis, R. L. Graham & W. M. Kantor（1983, *Adv. Appl. Math.* **4**, 175–196, *The mathematics of perfect shuffles*, [doi:10.1016/0196-8858(83)90009-X](https://doi.org/10.1016/0196-8858%2883%2990009-X)）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch38-structure-theorems/address-layout-group.md)
+
+**迹零筛选在算符空间中的含义。** 在单比特标准 $Z$ 基中，矩阵单位满足 $ZE_{gp}Z=(-1)^{g+p}E_{gp}$，所以完全去相位 $\mathcal D_Z(A)=(A+ZAZ)/2$ 保留对角单位，并把非对角单位送到零。具体地，$2E_{00}=I+Z$、$2E_{11}=I-Z$、$2E_{01}=X+iY$、$2E_{10}=X-iY$。在泡利基中，$I,Z$ 与 $Z$ 对易，$X,Y$ 与 $Z$ 反对易。按 $I,Z,X,Y$ 编号时，标签小于 2 同样选出保留的基方向。张量积中仅对选中轴施加这个投影，便得到上述维数。标签取余可以编码两个已保留的符号。若先给 $X$ 的标签 2 取余，则得到 $I$ 的标签 0，而 $\mathcal D_Z(X)=0$。 [固定版本的逐项复算](https://github.com/the-omega-institute/omega64mmX/blob/43c9d12b2af7cff258fe6f255b4e5e7f678b370e/crates/omega64mmx-core/tests/cases.rs)
 
 同一个 $2\times2$ 载体也可以用来比较两种矩阵函数。对 $A=((1,2),(3,4))$ 和 $B=((2,1),(1,3))$，行列式与积和式分别取两个对角乘积的差与和。操作 $R_2\leftarrow R_2-3R_1$ 后，$A$ 的第二行变为 $(0,-2)$，$B$ 的第二行变为 $(-5,0)$。于是 $A$ 的 $(\det,\operatorname{perm})$ 从 $(-2,10)$ 变为 $(-2,-2)$，$B$ 的值从 $(5,7)$ 变为 $(5,-5)$。积 $AB=((4,7),(10,15))$ 的两值为 $(-10,130)$。
 

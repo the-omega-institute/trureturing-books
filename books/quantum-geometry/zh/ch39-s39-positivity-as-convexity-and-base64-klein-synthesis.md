@@ -4,7 +4,7 @@
 
 纵览十部三十九章，从[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)将比较公理、极小圆弧、三元数与连续场熔铸为母公理 $\mathrm{AXIOM}\text{-}\Omega$，到[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)确立 `0 · 1/2 · 1` 有理因果射流母矩阵、[§39.7](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)揭示三维球面有理傅里叶变换 $\mathcal{F}_\Omega$，直至[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)完成六大支柱去近似重编译与十二晶核自指闭环，一个贯穿量子测量、空间曲率、黎曼谱与观察者记忆的词始终位居枢纽——**“正性（Positivity）”**。在代数表象上，它先后化身为格拉姆矩阵半正定 $\mathbf{G}_k \succeq 0$、分块舒尔补非负、费耶尔—托普利茨圆周正定、韦伊／李正性以及赫克—拉马努金有理正裕度 $4p - \widehat{\lambda}^2 > 0$；而在进入本章后半段大统一综合之际，我们必须直抵它最朴素的几何字面本相：**在三元射影流形 $\mathbb{T}_3(\mathbb{Q})$ 上，“正性”究竟长什么样？为什么恰恰是这种处处向外鼓起的严格外凸性，赋予了 `64 → 64 → 64` 穿喉重整永不奇异退化的满秩通行证，并使整座宇宙彻底摆脱“无限缩微俄罗斯套娃”与外置大球容器？**
 
-本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀与两代 `64 → 64 → 64` 穿喉算账属手工推导与精确数值核算；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
+本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀、两代 `64 → 64 → 64` 穿喉算账与标架群定理 [@rem-ch39-edge-sum-refinement-groups] 属手工推导与精确数值核算；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
 
 ---
 
@@ -132,7 +132,7 @@
    \det\mathbf{G}_3(\Delta_k)>0 \;\Longleftrightarrow\; \det\mathbf{U}_k\ne0 \;\Longleftrightarrow\; \mathbf{U}_k\in\mathrm{GL}_3(\mathbb{Q}).
    $$
 
-   在这 $64$ 个子胞中，若地址里有 $c_k$ 次中央步，则 $\lvert\det\mathbf U_k\rvert=2^{c_k}\in\{1,2,4,8\}$。在此满秩条件下，两道拓扑机制联手将 `64 → 64` 从无限缩微套娃树闭合成有限无内外的克莱因流形：
+   在这 $64$ 个子胞中，若地址里有 $c_k$ 次中央步，则 $\lvert\det\mathbf U_k\rvert=2^{c_k}\in\{1,2,4,8\}$。所以逆标架 $\mathbf U_k^{-1}$ 的分母只含 $2$，$\mathbf U_k$ 其实落在比 $\mathrm{GL}_3(\mathbb{Q})$ 小得多的 $\mathrm{GL}_3(\mathbb{Z}[\frac{1}{2}])$ 里；继续重整也走不出这个群，见 [@rem-ch39-edge-sum-refinement-groups]。在此满秩条件下，两道拓扑机制联手将 `64 → 64` 从无限缩微套娃树闭合成有限无内外的克莱因流形：
 
 ::: {.definition #def-ch39-base64-convex-klein-renormalization-engine title="Base-64 严格外凸克莱因穿喉翻面重整引擎与尺度首尾认同环"}
 在齐次有理射影空间 $\mathbb{T}_3(\mathbb{Q})$ 的正卦限原胞 $\mathcal{E}_{1/8}$ 及其 $L_{\max} = 3$ 的 $64$ 块本原凸面片族 $\{\Delta_k\}_{k=0}^{63}$ 上，定义如下模型层面的 **Base-64 外凸克莱因重整引擎** $\mathfrak{K}_{64}$，由两项耦合机制构成：
@@ -186,6 +186,35 @@
 **两代 `64 → 64 → 64` 莫比乌斯穿喉翻面重整与尺度首尾认同实验卡（`klein-sixty-four-two-generation-flip-drilling`）。** 舞台从第 $0$ 代青色阳叶 $64$ 凸面网格 `gen0_64`（$\det_3 \in \{+1, +2, +4, +8\}$）锁定琥珀色手性目标叶 `targetLeaf0 = ((3,2,1),(4,2,1),(3,2,0))`（$\det_3 = +2,\; \det\mathbf{G}_3 = 2/1911$），经紫色克莱因喉道 $\mathbf{U}_{\mathrm{Klein}}^{(0)}$（$\det = -2$）翻入第 $1$ 代紫色阴叶 $64$ 凸面网格 `gen1_64`（`64/64` 满足 $\det_3 < 0$ 与 $\det\mathbf{G}_3 > 0$，首叶 `((26,16,5),(27,16,5),(27,16,6))`），再经第二次穿喉 $\mathbf{U}_{\mathrm{Klein}}^{(1)}$（$\det = +16$）复归第 $2$ 代青色阳叶 `gen2_64`（$\det_3 \in \{+16, +32, +64, +128\}$）并沿首尾认同环复位 `Output(L=3) ≡ Input(L'=0)`（锚定 [`three_anchor_gram_det_pos_iff`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
 
+两代账本里，标架的行列式依次是 $1, -2, +16$，绝对值都是 $2$ 的幂。照样一代接一代地细分、换列，也允许退回上一步，标架能走到哪些矩阵，又有哪些永远走不到？
+
+::: {.remark #rem-ch39-edge-sum-refinement-groups title="细分与换列生成哪些标架：只走角步受模 4 的约束，加上中央步与换列，就生成分母与行列式绝对值都是 2 的幂的全部矩阵（手工推导）"}
+**手工推导。** 把胞写成以三个顶点为列的矩阵 $\mathbf{U}$。走进子胞或换列，都是给 $\mathbf{U}$ 右乘一个固定矩阵。进第 $k$ 个角子胞乘 $C_k$，它保留第 $k$ 列，并把这一列加到另外两列上。进中央子胞乘 $M_0$，每一列换成另外两列之和。交换前两列乘 $\tau$：
+
+$$
+C_1 = \begin{pmatrix}1&1&1\\0&1&0\\0&0&1\end{pmatrix},\quad C_2 = \begin{pmatrix}1&0&0\\1&1&1\\0&0&1\end{pmatrix},\quad C_3 = \begin{pmatrix}1&0&0\\0&1&0\\1&1&1\end{pmatrix},\quad M_0 = \begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},\quad \tau = \begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}.
+$$
+
+例如账本中的 $\mathbf{U}_{\mathrm{Klein}}^{(0)} = C_1C_2M_0\tau$，$\mathbf{U}_{\mathrm{Klein}}^{(1)} = \mathbf{U}_{\mathrm{Klein}}^{(0)}M_0^3\,\tau$。下文说“生成”时允许使用逆矩阵，也就是允许退回上一步。
+
+1. **只走角步。** 行列式为 $1$ 的整数矩阵 $g$ 属于 $C_1, C_2, C_3$ 生成的群，当且仅当 $g$ 在模 $4$ 下把 $(1,1,1), (-1,1,1), (1,-1,1), (1,1,-1)$ 这四个向量互相置换。这个群在 $\mathrm{SL}_3(\mathbb{Z})$ 中的指数是 $56$。
+2. **模 $q$ 的像。** 角步的乘积即使不用逆矩阵，对每个奇数 $q$ 也取遍 $\mathrm{SL}_3(\mathbb{Z}/q\mathbb{Z})$；对任何偶数 $q$ 都取不遍。
+3. **加上中央步与换列。** $C_1, C_2, C_3, M_0, \tau$ 生成整个 $\mathrm{GL}_3(\mathbb{Z}[\frac{1}{2}])$，即元素的分母为 $2$ 的幂、行列式为 $\pm 2^m$（$m \in \mathbb{Z}$）的全部矩阵。不用 $\tau$ 时，恰好得到其中行列式为正的那些。
+4. **换成 $n$ 个顶点。** 设 $n \ge 2$，角步把第 $k$ 列加到其余各列，中央步把每一列换成其余各列之和，换列交换某两列。角步生成的群由 $\mathrm{SL}_n(\mathbb{Z})$ 中那些在模 $2(n-1)$ 下置换 $n+1$ 个向量 $\mathbf{1}$ 与 $\mathbf{1} + (n-1)\mathbf{e}_k$（$1 \le k \le n$）的矩阵组成，这里 $\mathbf{1}$ 的坐标全是 $1$；$(n+1)!$ 种置换全部出现。三种步骤合起来生成整个 $\mathrm{GL}_n(\mathbb{Z}[\frac{1}{n-1}])$，只有 $n = 2$ 与 $n = 3$ 两种情形。
+
+$C_k$ 是 P. Arnoux 与 G. Rauzy 的连分数算法所用的矩阵（*Représentation géométrique de suites de complexité $2n+1$*, *Bull. Soc. Math. France* **119**, 199–215, 1991, [DOI](https://doi.org/10.24033/bsmf.2164)）。指数 $56$ 可能已含于 S. P. Humphries 对三个错切所生成的子群的研究（*Some subgroups of $SL(3,\mathbb{Z})$ generated by transvections*, *Comm. Algebra* **20**, 1675–1703, 1992, [DOI](https://doi.org/10.1080/00927879208824424)）；这里的证明不依赖该文。
+:::
+
+模 $4$ 的约束从哪里来？角步作用在列向量上是 $C_kx = x + (\text{另两个坐标之和})\,\mathbf{e}_k$。$C_1$ 把 $(1,1,1)$ 变成 $(3,1,1) \equiv (-1,1,1) \pmod 4$，把 $(-1,1,1)$ 变回 $(1,1,1)$，另外两个向量不动，所以四个向量只会互换。难的是反方向：对坐标之差做商为偶数的辗转相除，可以把守住这四个向量的任何矩阵一步步化回单位矩阵。中央步解除约束，靠的是 $M_0C_kM_0^{-1} = C_k^{\top}$。转置一到手，$\mathrm{SL}_3(\mathbb{Z})$ 的矩阵就全有了；再反复用 $M_0$ 共轭，分母里便出现 $2$ 的各次幂。
+
+有一个例子可以逐步乘出来。保持 $\mathbf{u}_1, \mathbf{u}_3$ 不动，把 $\mathbf{u}_2$ 换成 $\mathbf{u}_2 + m\mathbf{u}_1$，就是右乘 $E(m) = \mathbf{I}_3 + m\,\mathbf{e}_1\mathbf{e}_2^{\top}$。$m = 1, 3$ 时它把 $(1,1,1)$ 送出那四个向量，$m = 2$ 时把 $(1,1,-1)$ 送出，所以只走角步，连退回也算上，都做不到。$m = 4$ 就行，而有了中央步，一份也能减掉：
+
+$$
+C_3C_2C_3^{-1}\,C_1\,C_3C_2^{-1}C_3^{-1}\,C_1 \;=\; E(4), \qquad C_1^{-1}\,C_2^{\top}\,C_1\,(C_2^{\top})^{-1} \;=\; E(-1).
+$$
+
+前面那张满秩通行证由此有了精确的内容。各代各深度的标架都落在 $\mathrm{GL}_3(\mathbb{Z}[\frac{1}{2}])$ 里，逆标架只需要除以 $2$ 的幂，而更小的群装不下全部标架。账本里的互素结论也不止于两代：行列式没有 $2$ 以外的素因子，顶点坐标的公因子就只可能是 $2$ 的幂；而这五个矩阵在模 $2$ 下都把 $(0,0,0)$ 与 $(1,1,1)$ 以外的六个向量送回这六个之中，坐标不会同时为偶数。所以任意多代、任意选定的子胞，顶点坐标都互素。第 2 款还说明，[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md) 用到的事实，即角步的乘积在模 $\ell^2$ 下取遍 $\mathrm{SL}_3$，对每个奇素数 $\ell$ 都成立，只有 $\ell = 2$ 例外。定理说的是群。不退回的细分只给出元素非负的矩阵，哪些矩阵能这样走到、要走多少步，它没有回答。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/edge-sum-refinement-groups.md)
+
 ---
 
 ## 39.9.3 七环单轴总串联：从母公理、幂零射流、黎曼正性到六十四门、准晶、引力与本源观察者 {#sec-ch39-39-3}
@@ -235,7 +264,7 @@ $$
 
 2. **第二层——经典微分几何与拓扑文献边界（未在本书形式化）**：$\mathbb{R}^3$ 中紧致严格正高斯曲率 $C^2$ 闭曲面的卵形面嵌入与刚性定理由 J. Hadamard（*J. Math. Pures Appl.* (5) **3**, 331–387, 1897）、H. Liebmann（*Nachr. Ges. Wiss. Göttingen*, 44–55, 1899；*Math. Ann.* **53**, 81–112, 1900；*Math. Ann.* **54**, 505–517, 1901）与 S. Cohn-Vossen（1927）确立，高维紧致浸入全曲率凸性判据见 S.-S. Chern & R. K. Lashof（*Amer. J. Math.* **79**, 306–318, 1957）与 R. Sacksteder（1960）；完备常负曲率光滑曲面不可等距浸入 $\mathbb{R}^3$ 见 D. Hilbert（1901）；曲面曲率—角盈积分见 C. F. Gauss（1827）与 O. Bonnet（1848）；单连通 $\mathbb{R}^3 / S^3$ 中闭不可定向超曲面不可嵌入禁律见 C. Jordan（1887）、L. E. J. Brouwer（1911）、J. W. Alexander（1924）与 H. Samelson（1969）；$S^3$ 内浸入极小克莱因瓶 $\tau_{2,1}$ 见 H. B. Lawson（*Ann. of Math.* **92**, 335–374, 1970）；
 
-3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；
+3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；[@rem-ch39-edge-sum-refinement-groups] 对任意多代标架的分类是手工推导；
 
 4. **第四层——统一模型综合与三大未闭合开放前沿**：Base-64 外凸克莱因重整引擎 $\mathfrak{K}_{64}$（[@def-ch39-base64-convex-klein-renormalization-engine]）及七环同轴总串联属本书统一模型建构，而以下三道定量物理与高阶谱前沿严格保持为开放问题：
    - **连续统四维引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）**：从离散有理比较复形严格导出连续统 $3+1$ 维自旋-$2$ 爱因斯坦场方程与牛顿引力常数 $G_N$；
