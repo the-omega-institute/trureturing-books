@@ -41491,6 +41491,19 @@
       "line": 244,
       "signature": "theorem actual_matrix_spectral_ceiling_strong_klein {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) (M : ℝ) (hM : 0 < M) (ceilingA : A ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (ceilingB : B ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (support : ∀ v, B *ᵥ v = 0 → A *ᵥ v = 0) : ((A - B)ᴴ * (A - B)).trace.re / (2 * M) ≤ (A * (cfc Real.log A - cfc Real.log B)).trace.re - A.trace.re + B.trace.re"
     },
+    "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion.purity_modular_response_criterion": {
+      "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion",
+      "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseCriterion.purity_modular_response_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:30bca335d8dce0d60a824edf250cb7d083ea3a2bf1d8b891df7030e95e04068b",
+      "line": 133,
+      "signature": "theorem purity_modular_response_criterion (m K : ι → ℝ) (hm : m ≠ 0) (hK : ∀ i, m i ≠ 0 → K i = -Real.log (population m i)) : ((∃ c : ℝ, ∀ v : ι → ℝ, modularResponse m K v = c * purityResponse m v) ↔ (occupiedValues m).encard ≤ 2) ∧ ((∀ v : ι → ℝ, purityResponse m v = 0 → modularResponse m K v = 0) ↔ (occupiedValues m).encard ≤ 2) ∧ (∀ x y : ℝ, x ≠ y → occupiedValues m = {x, y} → 0 < (Real.log x - Real.log y) / (2 * (x - y)) ∧ ∀ c : ℝ, (∀ v : ι → ℝ, modularResponse m K v = c * purityResponse m v) ↔ c = (Real.log x - Real.log y) / (2 * (x - y))) ∧ ((∀ v : ι → ℝ, purityResponse m v = 0) ↔ (occup",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result": {
       "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation",
       "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseRefutation.result",

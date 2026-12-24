@@ -567,7 +567,7 @@ $$
 取 $v=(2,-5/4,1/8,0,0,0,0,0)$。振幅平方和起初为 $26$，其导数为零，故 $26p'(0)=(4,-5,1,0,0,0,0,0)$。与参考概率作内积时，前三项给出 $4-20+16=0$，所以纯度亏损的一阶变化为零。与固定的模能级 $-\log p_i(0)$ 作内积时，共同的 $\log 26$ 抵消，所得导数为 $(5\log4-\log16)/26=3\log4/26>0$。完整证明由 Lean 内核检查。
 :::
 
-这个模能量有直接的读法：在计算基测量每个独立制备的样本，给结果 $i$ 记分 $-\log p_i(0)$，再以样本均值估计模能量。将这个均值解释为视界热流还需要给定物理视界、温度和能量通量。[有理扰动的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/390b256e070216f3f001c700eed98890e800a6d4/experiments/quantum-geometry/replay/world-operator-signed-cut.py)
+纯度亏损何时足以给出模能量，取决于布居有几个不同的值。取有限个能级上的任意非零实振幅 $m$，在占据能级（$m_i\ne0$）上令 $K_i=-\log p_i(0)$，空能级上的 $K_i$ 可任取。存在同一个常数 $c$，使模能量的一阶变化在每个实方向 $v$ 上都等于纯度亏损一阶变化的 $c$ 倍，当且仅当占据能级的布居 $p_i(0)$ 至多取两个不同的值。这也恰好是另一性质成立的条件：凡使纯度亏损一阶变化为零的方向，也使模能量一阶变化为零。若恰有两个值 $x\ne y$，则 $c$ 唯一，等于 $(\log x-\log y)/(2(x-y))$，且为正。两种一阶变化中的任一种在所有方向上恒为零，当且仅当占据能级的布居全都相等（[`purity_modular_response_criterion`](lean:D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion.purity_modular_response_criterion)）。上例的八个能级全被占据，布居有 $1/26$、$4/26$、$16/26$ 三个不同的值，恰好越过这条界线。这个模能量有直接的读法：在计算基测量每个独立制备的样本，给结果 $i$ 记分 $-\log p_i(0)$，再以样本均值估计模能量。将这个均值解释为视界热流还需要给定物理视界、温度和能量通量。[有理扰动的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/390b256e070216f3f001c700eed98890e800a6d4/experiments/quantum-geometry/replay/world-operator-signed-cut.py)
 
 同一枚世界算符可以组织五类问题的有限算例。每类算例需要给定的输入与观测规则，下面逐项考察这些读数能回答什么。
 
