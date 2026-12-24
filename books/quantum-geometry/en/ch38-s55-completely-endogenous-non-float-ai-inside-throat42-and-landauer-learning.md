@@ -34,6 +34,8 @@ L &\in \{0,\dots,2^{64}-1\}, \qquad \Lambda_{64}(L, c) := (L \gg c) \mathbin{\&}
 \end{aligned} \tag{38.55.1}
 $$
 
+These `768` bits are a storage size, and `6` of them are redundant (`manual derivation`): let the six first-layer tables read disjoint groups of `6` bits (with `36` input slots in all, this is the only way to read the whole `36`-bit window) and let every second-layer table read all `6` hidden bits; then complementing one first-layer table together with the matching input of every second-layer table leaves the computed map unchanged, so entry `0` of each first-layer table can be fixed to `0`, and the remaining `762` bits still give every map. No fewer bits suffice: the hidden bits that are not constant take the values `0` and `1` independently of one another, so the map itself determines which input groups it depends on and determines the first-layer tables reading those groups up to complement, and the number of distinct maps is therefore exactly $\sum_{j=0}^{6}\binom{6}{j}(2^{63}-1)^j D_j$, where $D_j=\sum_{i=0}^{j}(-1)^{j-i}\binom{j}{i}2^{6\cdot 2^i}$ counts the maps $\{0,1\}^j\to\{0,1\}^6$ that depend on all $j$ input bits; this total is greater than $2^{762}(1-2^{-60})$ and less than $2^{762}$, and in whole bytes `96` are still needed.
+
 Third is the **punctured binary-pair isomorphism for ternary polarity weights**: puncturing the doubly-active throat boundary state `(1, 1)` out of $(b_+, b_-) \in \mathbb{B}^2$ (paralleling the `64 - 1 = 63` wormhole puncture of [§38.50](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md)) leaves `(2 × 2) - 1 = 3` binary states bijectively encoding the **balanced ternary polarity weights $\{-1, 0, +1\}$** of quantized discrete sequence architectures:
 
 $$
