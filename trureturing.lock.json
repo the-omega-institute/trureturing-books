@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "89f4dfe5c5103f173d33075f8c95db2f96fb7a3f",
-  "pinned_at": "2026-12-24T07:37:01Z",
+  "commit": "0e554de6daf5ce8485d3043aa334f4606cbb1b4e",
+  "pinned_at": "2026-12-24T08:46:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12113,6 +12113,19 @@
       "statement_id": "sha256:2a9593de6e903391a60260ee3d4e720de0c0ce571adab0f707fb40511ed5cc31",
       "line": 381,
       "signature": "theorem ordered_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ≤ 2*n+(bilateralAxes left right).card*(r : ℤ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/RemainderFillCost.fastCosts_spec": {
+      "module": "D5/S3/Combinatorics/Polycubes/RemainderFillCost",
+      "name": "D5.S3.Combinatorics.Polycubes.RemainderFillCost.fastCosts_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:deb044a68755aebf7b7d699352575023c2b31903c0ebeb2808facef2e492b1de",
+      "line": 792,
+      "signature": "theorem fastCosts_spec {n : ℕ} (cs : Fin n → GapClass) (hc : ∀ j, (cs j).lowCount ≤ (cs j).size ∧ 0 ≤ (cs j).lower) (T : ℕ) : (∀ t ≤ T, (fastCosts cs T)[t]? = some (minCost cs t)) ∧ costVisits cs T ≤ (9*n+1)*(T+1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
