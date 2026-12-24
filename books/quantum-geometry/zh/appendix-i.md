@@ -374,3 +374,21 @@ $$
 | **I.3** [@thm-appi-subentropy-guessing] | 有限指标集 $X, B$ 上的有限维密度态（归一条件保证 $X, B$ 非空） | $p \ge 0$，$\sum_x p(x) = 1$，$\rho_x \in \mathcal{D}(B)$；子熵由 $(0,\infty)$ 行列式积分定义以兼容重根；$0 < p_{\mathrm{guess}} \le 1$ 保证自然对数域合法 | $Q(X \mid B)_{\mathrm{sub}} \le 1 - p_{\mathrm{guess}} \le -\ln p_{\mathrm{guess}}$ | 不可把条件子熵偷换为冯·诺依曼条件熵，也不可宣称子熵满足一般三体强次可加性 |
 | **I.4** [@thm-appi-kraus-channel-completion] | 有限指标集 $a, b, s$ 上的复矩阵空间 $M_a(\mathbb{C}) \to M_b(\mathbb{C})$ | $P^\dagger = P$，$P^2 = P$，$\sum_{i \in s} K_i^\dagger K_i = P$，显式给定重置指标 $v \in b$；$\operatorname{Tr}((I-P)X)$ 对一般矩阵为复数、对密度态方为概率质量 | 将 $(I-P)$ 上的剩余复迹重置到 $E_{v,v}$ 可构造全空间严格保迹完全正量子通道 | 重置补全仅恢复 CPTP 合法性，绝不逆转 $(I-P)$ 上的噪声，也不保留正交补子空间内的输入信息 |
 | **I.5** [@thm-appi-separable-residual-witness] | 有限复合复矩阵 $M_{m,n}(\mathbb{C})$，$m, n \in \mathbb{N}$（允许零维） | $R \succeq 0$；距离为实 Hilbert–Schmidt 坐标范数，配对为 $\operatorname{Re}\operatorname{Tr}(S^\dagger W)$；可分锥 $\mathcal{S}_{m,n}$ 允许 $k = 0$ 且**不要求迹为 $1$** | 最近可分锥点 $P$ 给出厄米块正反残差 $W = P - R$，对一切可分 $S$ 配对非负，且 $\langle R, W\rangle_{\mathrm{HS}} = -\|R - P\|_{\mathrm{HS}}^2$（非可分时严格 $< 0$） | $P$ 是未归一化可分锥最近点而非归一可分态最近点；最近点投影非数值算法；不构成任意量子通道的近似恢复定理或 I.4 的严格优化对偶 |
+
+## I.7 两处构造的证明：给定熵曲线的纯初态与趋圆的扩张次序 {#sec-appendix-i-7}
+
+本节补全第 39 章两处手工推导所用的构造，它们没有冻结的 Lean 声明，不属于 I.6 审计的五项结果。
+
+### I.7.1 给定熵曲线的纯初态（`手工推导`） {#sec-appendix-i-7-1}
+
+在[§39.18.3](ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.md#sec-ch39-48-3)模态 B 的逐位提升中，第 `42` 位空置，其余 `63` 枚量子比特取整体纯态，每轮射出三枚，$S_k$ 是第 $k$ 轮后外部的冯·诺依曼熵（以比特计）。凡满足 $S_0=S_{21}=0$、$S_k\ge 0$ 且 $\lvert S_k-S_{k-1}\rvert\le 3$ 的实数序列，都由某个纯初态实现。证明如下。
+
+在每一轮内部线性插值，只需处理逐枚射出、相邻两值至多相差 $1$ 的序列 $s_0=0,s_1,\dots,s_{63}=0$。记 $\sigma_\lambda=\operatorname{diag}(1-\tfrac{\lambda}{2},\tfrac{\lambda}{2})$，其熵随 $\lambda\in[0,1]$ 由 $0$ 严格增至 $1$；对 $s=n+f$（$n$ 为整数，$0\le f<1$），令 $p(s)$ 为 $n$ 份均匀两点分布与熵为 $f$ 的 $\sigma_\lambda$ 之积。先证：$\lvert s-t\rvert\le 1$ 时，存在三体纯态 $E'BR'$，$B$ 为一枚量子比特，$E'$、$R'$ 的非零谱分别为 $p(s)$、$p(t)$。由对称性设 $s\le t$，并让 $E'$、$R'$ 另共享 $n$ 对贝尔对，便化为 $0\le s<1$；记 $\sigma_\lambda$ 的熵为 $s$。若 $t\le 1$，取熵为 $t$ 的 $\sigma_{\lambda'}$，$1-\lambda'=(1-\mu)(1-\lambda)$，在 $B$ 上置 $\sqrt{1-\mu/2}\,\lvert0\rangle+\sqrt{\mu/2}\,\lvert1\rangle$，在 $R'$ 上置 $\sigma_\lambda$，以 $B$ 为控制位对 $R'$ 作受控非门，再以 $E'$ 纯化：$BR'$ 的谱不变，$R'$ 的约化态为 $(1-\tfrac{\mu}{2})\sigma_\lambda+\tfrac{\mu}{2}X\sigma_\lambda X=\sigma_{\lambda'}$。若 $t=1+g$，则 $0\le g\le s$，取熵为 $g$ 的 $\sigma_{\lambda'}$，对 $E'B$ 的态 $\sigma_{\lambda'}\otimes\tfrac12 I$ 作 $\cos\theta+i\sin\theta\,\mathrm{SWAP}$，再以 $R'$ 纯化：$R'$ 的谱为 $p(t)$，$E'$ 的约化态为 $\cos^2\theta\,\sigma_{\lambda'}+\sin^2\theta\,\tfrac12 I$，选适当的 $\theta$ 即为 $\sigma_\lambda$。最后逐枚拼接：已有纯态在前 $j$ 枚与辅助空间之间的施密特谱为 $p(s_j)$，用等距映射把辅助空间的各施密特向量送到上述三体态中 $BR'$ 一侧的对应向量，前面各切口不变，新切口的谱为 $p(s_{j+1})$；因 $s_{63}=0$，末尾的辅助空间处于纯态，可以略去。
+
+若先对这 `63` 枚量子比特的纯态施加哈尔随机幺正变换，记 $a=2^{\min(3k,63-3k)}$、$b=2^{63}/a$，外部约化态纯度的均值为 $(a+b)/(ab+1)<(1+a/b)/a$，于是由熵不小于纯度的负对数及 $-\log_2$ 的凸性，平均熵与上界 $\min(3k,63-3k)$ 之差小于 $\log_2(1+a/b)\le\log_2\tfrac98<0.17$ 比特（`手工推导`）。平均熵的精确公式由 D. N. Page（*Phys. Rev. Lett.* 71, 1291, 1993）猜想，S. K. Foong 与 S. Kanno（*Phys. Rev. Lett.* 72, 1148, 1994）证明；逐枚交换黑洞与辐射量子比特、并假定初态充分打乱的蒸发模型见 K. Osuga 与 D. N. Page（*Phys. Rev. D* 97, 066023, 2018）（`文献结果，未在本书形式化`）。
+
+### I.7.2 趋于球的扩张次序（`手工推导`） {#sec-appendix-i-7-2}
+
+在 $\mathbb{Z}^3$ 上从一格出发，对有理旋转 $R$ 取公分母 $q$（使 $qR$ 为整数矩阵），一步是占据集加上 $\{0,\pm qRe_1,\pm qRe_2,\pm qRe_3\}$，历时 $q$ 拍。存在一个这样的步的次序，使占据集的凸包除以总拍数后趋于半径 $\rho=3\sqrt2\arccos(1/3)/(2\pi)$ 的球；[§39.16.4](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md#sec-ch39-46-4)用到这一点。证明如下。
+
+记 $O=\operatorname{conv}\{\pm e_i\}$，$h_{RO}(v)=\max_i\lvert(R^{-1}v)_i\rvert$，它在 $R\in\mathrm{SO}(3)$ 上的平均是 $\rho\lvert v\rvert$，$\rho=3\sqrt2\arccos(1/3)/(2\pi)$（立方体每个面对应的球面区域给出 $\int u_3\,d\Omega=\sqrt2\arccos(1/3)$，六面相加再除以 $4\pi$）。$\mathrm{SO}(3,\mathbb{Q})$ 稠密，故对每个 $\sigma\ge1$ 有有限集 $F_\sigma\subset\mathrm{SO}(3,\mathbb{Q})$，使 $h_{RO}$ 在 $F_\sigma$ 上的平均与 $\rho$ 在单位球面上处处相差不到 $1/\sigma$。取 $Q_\sigma$ 为 $F_\sigma$ 中各分母的公倍数，一轮让每个 $R\in F_\sigma$ 各走 $Q_\sigma$ 拍，共 $c_\sigma=\lvert F_\sigma\rvert Q_\sigma$ 拍；第 $\sigma$ 阶段重复这一轮，直到总拍数不少于 $(\sigma+1)c_{\sigma+1}$。任一时刻未走完的一轮所占比例趋于 $0$，走完的各轮误差的加权平均也趋于 $0$，所以凸包的支撑函数除以拍数一致趋于 $\rho$。
