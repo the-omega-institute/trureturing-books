@@ -208,3 +208,17 @@ This cheat sheet mixes two levels of evidence. Every identity marked kernel-veri
 | B.11 | $\mathcal{Cl}_{3,0}$ / $\mathcal{Cl}_{1,3}$ | 8D blade Cayley table, Hodge duality & Lorentz Lie brackets | $E_a E_b = (-1)^{\operatorname{inv}(a,b)}E_{a\oplus b},\; [K_i, K_j] = -\varepsilon_{ijk}J_k$ | Definition / literature result (standard Clifford algebra textbook identities) |
 
 :::
+
+---
+
+## B.7 The Jacobi Criterion for Axis-Closed Products over the Binary Field {#sec-appendix-b-7}
+
+This section proves the criterion that fixes the dimension in [§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md): an axis-closed bilinear product on $\mathbb F_2^d$ satisfies the Jacobi identity if and only if $d=3$.
+
+Let $d\ge2$ and let $\mathbf e_1,\dots,\mathbf e_d$ be the standard basis axes of $\mathbb F_2^d$. The products $\times$ considered here are bilinear, satisfy $\mathbf u\times\mathbf u=\mathbf 0$ (and are therefore symmetric), and send any two distinct basis axes to a basis axis different from both. The Jacobi identity is $\mathbf u\times(\mathbf v\times\mathbf w)+\mathbf v\times(\mathbf w\times\mathbf u)+\mathbf w\times(\mathbf u\times\mathbf v)=\mathbf 0$ for all $\mathbf u,\mathbf v,\mathbf w$; by trilinearity it is enough to check it on basis axes.
+
+**Proof (`manual derivation`).** Write $\mathbf e_i\times\mathbf e_j=\mathbf e_{i*j}$ with $i*j\notin\{i,j\}$, so $d\ge3$. The Jacobi sum vanishes automatically when two arguments agree, so only distinct $i,j,k$ matter. Each of its three terms is then a basis axis, or zero when the product of two of the axes is the third. Over $\mathbb F_2$ the sum vanishes only if no nonzero term occurs or exactly two occur and lie on the same axis. Hence in every triple the number of pairs whose product is the third axis is $3$ or $1$. Each pair counts for only one triple, so $\binom d3\le\binom d2$ and $d\le5$. For $d=3$ all three terms vanish and the product is unique.
+
+For $d=4$, six pairs are shared among four triples, which forces $3+1+1+1$. Let $\{1,2,3\}$ be the first of these. By $\{1,2,4\}$ and the symmetry between $1$ and $2$ we may take $1*4=2$, so $2*4=3$, and $\{1,3,4\}$ then gives $3*4=1$. The two nonzero terms for $\{1,2,4\}$ now lie on the axes $1*(2*4)=2$ and $4*(1*2)=1$, a contradiction.
+
+For $d=5$, ten pairs are shared among ten triples, exactly one each. Let $i*j=k$ and let $l,m$ be the other two axes. Then $p=j*k$ and $q=i*k$ both lie in $\{l,m\}$, and $i*p=j*q$. If $p=q=l$, then $i*l=j*l$ is neither $i$ nor $j$, so the triple $\{i,j,l\}$ gets no pair, a contradiction. If $p\ne q$, take $p=l$ and $q=m$; then $i*l=j*m$ can only be $k$. Repeating the argument from $i*l=k$ gives $l*k\ne i*k=m$, so $l*k=j$. Together with $j*k=l$ this gives $\{j,k,l\}$ two pairs, a contradiction.
