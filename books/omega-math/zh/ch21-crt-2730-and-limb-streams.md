@@ -35,7 +35,7 @@ $$
 n^{13}\equiv n \pmod{2730}\qquad(n\in\mathbb Z).
 $$
 
-而且具有这个性质的正整数模数恰是 $2730$ 的全部正因数，$2730$ 是其中最大的。因数显然都行；反过来，设 $g$ 整除所有 $n^{13}-n$。若素数 $p\mid g$，取 $n$ 为模 $p$ 的原根，得 $n^{12}\equiv1$，故 $(p-1)\mid12$；又 $p^{13}-p$ 不被 $p^2$ 整除，所以 $g$ 无平方因子。因此 $g\mid2730$。把 $12$ 换成任意 $k\ge1$，论证一字不改：$n^{k+1}\equiv n\pmod g$ 对一切整数 $n$ 成立，当且仅当 $g$ 无平方因子且它的每个素因子 $p$ 都满足 $(p-1)\mid k$。
+而且具有这个性质的正整数模数恰是 $2730$ 的全部正因数，$2730$ 是其中最大的。因数显然都行；反过来，设 $g$ 整除所有 $n^{13}-n$。若素数 $p\mid g$，取 $n$ 为模 $p$ 的原根，得 $n^{12}\equiv1$，故 $(p-1)\mid12$；又 $p^{13}-p$ 不被 $p^2$ 整除，所以 $g$ 无平方因子。因此 $g\mid2730$。把 $12$ 换成任意 $k\ge1$，论证一字不改：对每个自然数 $g$，$n^{k+1}\equiv n\pmod g$ 对一切整数 $n$ 成立，当且仅当 $g$ 无平方因子且它的每个素因子 $p$ 都满足 $(p-1)\mid k$。$g=0$ 时同余就是相等，而 $0$ 被每个平方数整除，所以两边都不成立，不必另设 $g\ge1$。$k\ge1$ 却不可去：$k=0$ 时同余恒成立，$g=4$ 却有平方因子。论证的两处关键在固定版本的 Mathlib 中各有证明，不计入本书的 Lean 验证：由 $(p-1)\mid k$ 推出模 $p$ 的同余是 [`Int.ModEq.pow_eq_pow`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L660)；模 $p$ 的非零元全都满足 $x^k=1$ 当且仅当 $(p-1)\mid k$，是 [`FiniteField.forall_pow_eq_one_iff`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L278) 的素数域情形。
 
 指数为偶数时，这样得到的最大模数还有另一个身份：它是伯努利数的分母。
 
