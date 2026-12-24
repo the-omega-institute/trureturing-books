@@ -28425,6 +28425,14 @@
         "propext"
       ]
     },
+    "D5/S3/ObserverMemory/Prediction/FiniteOrbitPeriodBound.finite_orbit_and_readout_eventually_periodic": {
+      "module": "D5/S3/ObserverMemory/Prediction/FiniteOrbitPeriodBound",
+      "name": "D5.S3.ObserverMemory.Prediction.FiniteOrbitPeriodBound.finite_orbit_and_readout_eventually_periodic",
+      "kind": "theorem",
+      "statement_id": "sha256:259d232d95c1ca485bdaeb0bf7eb8d9a839164d9e3964dab0743ddec9dc41953",
+      "line": 30,
+      "signature": "theorem finite_orbit_and_readout_eventually_periodic {Y O : Type*} [Fintype Y] (F : Y -> Y) (q : Y -> O) (initial : Y) : exists mu period : Nat, 0 < period /\\ mu + period <= Fintype.card Y /\\ forall t : Nat, mu <= t -> (F^[t + period]) initial = (F^[t]) initial /\\ q ((F^[t + period]) initial) = q ((F^[t]) initial)"
+    },
     "D5/S3/ObserverMemory/RefinementClosure/FiniteHorizonKernelRecurrence.finite_horizon_stabilizes_at_completionDepth": {
       "module": "D5/S3/ObserverMemory/RefinementClosure/FiniteHorizonKernelRecurrence",
       "name": "D5.S3.ObserverMemory.RefinementClosure.FiniteHorizonKernelRecurrence.finite_horizon_stabilizes_at_completionDepth",
