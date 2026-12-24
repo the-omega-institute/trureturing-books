@@ -42,6 +42,10 @@ $$
 
 五个幂等映射恰好对应轴上的两类断言：不作限制（保留整根轴），或者把坐标钉死为某个 $b$。平移 $x\mapsto x\oplus1$ 值得多看一眼：它的平方是恒等，做两遍不是没做，而是撤销了第一遍。
 
+::: {.figure src="ch20-axis-idempotents"}
+**做两遍等于做一遍的，十六个里只有五个。** 每格画出 $x\mapsto(a\odot_4 x)\oplus b$ 怎样移动 $0,1,2,3$ 四个点，行是乘子 $a$，列是平移 $b$。青色的五格里，每个箭头一步就落到带自环的点上，第二遍便不再移动；它们是 $a=0$ 的一整行，加上 $a=1,b=0$ 的恒等。灰色的十一格里，总有点在两两互换或三点轮转。判据见 [@thm-om-appd-idempotent-classification]，计数见 [@thm-om-appd-idempotent-count]。
+:::
+
 表中的论证只用到一件事：$a\odot_4 a=a$ 迫使 $a=0$ 或 $a=1$。任何整环都有这条性质，因为 $a(a-1)=0$ 没有别的解。分类因此与三根轴、十二位都无关，也不限于四元域；这条性质恰好就是它成立的条件。
 
 先把舞台放宽。设 $K$ 为任意含幺环，乘法不必交换；$\mathcal I$ 为指标集，每个指标是一根轴。对 $a,b\in K^{\mathcal I}$，操作 $P=(a,b)$ 逐轴作用为 $T_P(x)=ax+b$，复合为 $(a,b)\star(c,d)=(ac,\;ad+b)$，仍有 $T_{P\star Q}=T_P\circ T_Q$（[`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)）。$P\star P=P$ 时称 $P$ 为幂等操作，$K$ 中满足 $e^2=e$ 的元素称为**幂等标量**。本章的十二位字是 $K=\mathbb F_4$、三根轴的情形。

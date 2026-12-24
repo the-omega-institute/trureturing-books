@@ -35,7 +35,7 @@ $$
 n^{13}\equiv n \pmod{2730}\qquad(n\in\mathbb Z).
 $$
 
-Moreover, the positive moduli with this property are exactly the positive divisors of $2730$, so $2730$ is the largest. Every divisor clearly works. Conversely, let $g$ divide every $n^{13}-n$. If a prime $p$ divides $g$, take $n$ to be a primitive root modulo $p$; then $n^{12}\equiv1$, so $(p-1)\mid12$. Also $p^{13}-p$ is not divisible by $p^2$, so $g$ is squarefree. Hence $g\mid2730$. The same argument works word for word with any $k\ge1$ in place of $12$: the congruence $n^{k+1}\equiv n\pmod g$ holds for every integer $n$ if and only if $g$ is squarefree and each of its prime factors $p$ satisfies $(p-1)\mid k$.
+Moreover, the positive moduli with this property are exactly the positive divisors of $2730$, so $2730$ is the largest. Every divisor clearly works. Conversely, let $g$ divide every $n^{13}-n$. If a prime $p$ divides $g$, take $n$ to be a primitive root modulo $p$; then $n^{12}\equiv1$, so $(p-1)\mid12$. Also $p^{13}-p$ is not divisible by $p^2$, so $g$ is squarefree. Hence $g\mid2730$. The same argument works word for word with any $k\ge1$ in place of $12$: for every natural number $g$, the congruence $n^{k+1}\equiv n\pmod g$ holds for every integer $n$ if and only if $g$ is squarefree and each of its prime factors $p$ satisfies $(p-1)\mid k$. When $g=0$, congruence means equality, and $0$ is divisible by every square, so both sides fail and there is no need to assume $g\ge1$. The condition $k\ge1$, by contrast, cannot be dropped: for $k=0$ the congruence always holds, yet $g=4$ has a square factor. Two key steps of the argument have formal proofs in a fixed revision of Mathlib, which this book does not count as Lean verification. That $(p-1)\mid k$ implies the congruence modulo $p$ is [`Int.ModEq.pow_eq_pow`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L660). That all nonzero elements modulo $p$ satisfy $x^k=1$ exactly when $(p-1)\mid k$ is the prime-field case of [`FiniteField.forall_pow_eq_one_iff`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L278).
 
 When the exponent is even, the largest modulus obtained this way has a second identity: it is the denominator of a Bernoulli number.
 
@@ -169,6 +169,10 @@ $$
 $$
 
 Subtraction works the same way. For example, the channelwise difference for $42-65$ is $(1,1,2,5,3)$, which reassembles to $13627\equiv2707=2730-23$.
+:::
+
+::: {.figure src="ch21-crt-five-channels"}
+**Five channels compute separately, and the same number comes back.** This is the addition in the third row of [@ex-om-appd-crt-three-pairs]. The map of [@def-om-appd-crt-channels] splits $777$ and $2026$ into five channels. The dots around each ring are the residues, with $0$ at the top. Start at the open dot (the residue of $777$), follow the cyan arrow clockwise for as many steps as the residue of $2026$, and land on the cyan dot. In the mod $2$ channel there are zero steps and the two dots coincide. Multiplying the five landing points by their switches and adding ([@ex-om-appd-crt-ring-iso]) gives $19183\equiv73\pmod{2730}$, the same as adding directly and then reducing.
 :::
 
 The second product can be read off without computing. Since $1365=e_2$ is the switch for channel $2$, multiplying by $1999$ reads only the parity of $1999$, so the product must be $1365$ or $0$; since $1999$ is odd, it is $1365$.

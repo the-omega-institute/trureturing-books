@@ -83,100 +83,53 @@
 
 ## 18.2 六卷集成原型与诚实编译器公理审计 {#sec-om-ch18-six-volume-prototype-and-honest-audit}
 
-为使读者在一页代码内俯瞰六卷的统一代数骨架，下面展示一份紧凑可读的六卷集成 `OmegaMath.Core` 原型蓝图，依次涵盖齐次射影线 `QProj1`（卷 I）、原始整数四元组 `ProjTernion` 与球面格拉姆行列式 `detGram3`（卷 I–II）、二阶幂零射流 `Jet2`（卷 III）、无 $\pi$ 球面切比雪夫谐波 `SphericalFourier`（卷 IV）、模方 $5$ 归一化赫克迹 `heckeT5Chi1`（卷 V）与非阿贝尔旋子整除闸门 `omegaFractranStep?`（卷 VI），并以统一合取核验 `omega_math_grand_kernel_verified` 串起六卷算例：
+为使读者在一页内俯瞰六卷的统一代数骨架，下面展示一份紧凑可读的六卷集成 `OmegaMath.Core` 原型蓝图，依次涵盖齐次射影线 `QProj1`（卷 I）、原始整数四元组 `ProjTernion` 与球面格拉姆行列式 `detGram3`（卷 I–II）、二阶幂零射流 `Jet2`（卷 III）、无 $\pi$ 球面切比雪夫谐波 `SphericalFourier`（卷 IV）、模方 $5$ 归一化赫克迹 `heckeT5Chi1`（卷 V）与非阿贝尔旋子整除闸门 `omegaFractranStep?`（卷 VI），并以统一合取核验 `omega_math_grand_kernel_verified` 串起六卷算例。
 
-```lean
--- 可读教学原型（使用标准库 Init.Rat 以便直览六卷代数骨架；
--- 请务必阅读下文“诚实编译器公理审计”注记，严格区分 Init.Rat 原型与真零公理栈！）
-namespace OmegaMath.Core
+这是可读的教学示意，使用标准库 `Init.Rat` 以便直览六卷代数骨架，本身不是冻结声明。`Init.Rat` 原型与真零公理栈须严格区分，见下文“诚实编译器公理审计”注记。表中 $\mathbb Q$ 指 `Rat`，三个数据结构都派生 `Repr`，`ProjTernion` 另派生 `DecidableEq`。
 
-/-- 卷 I：齐次射影闭环 ℚP¹（含对径极点 [1 : 0]） -/
-structure QProj1 where
-  p : Int
-  q : Int
-  deriving Repr
+| 卷 | 对象 | 定义 |
+| :--- | :--- | :--- |
+| 卷 I：齐次射影闭环 $\mathbb{QP}^1$（含对径极点 $[1:0]$） | `QProj1`：整数对 $(p,q)$ | 记 $d=p^2+q^2$。$d\ne0$ 时 $\kappa=q^2/d$、$\mathrm{spread}=p^2/d$，$d=0$ 时两者均取 $0$ |
+| 卷 I–II：原始整数四元组与四元数乘法 | `ProjTernion`：$(w,x,y,z)\in\mathbb Z^4$ | 乘法 `qmul` 见表后，`normSq` 为 $w^2+x^2+y^2+z^2$ |
+| 卷 II：巴格曼—格拉姆 $3\times3$ 球面三角行列式 | `detGram3`：$\mathbb Q^3\to\mathbb Q$ | $1+2c_{12}c_{23}c_{31}-c_{12}^2-c_{23}^2-c_{31}^2$ |
+| 卷 III：二阶幂零有理射流环 $\mathbb Q[\eta]/(\eta^3)$ 与两项精确求逆 | `Jet2`：$(j_0,j_1,j_2)\in\mathbb Q^3$ | $ab=(a_0b_0,\ a_0b_1+a_1b_0,\ a_0b_2+a_1b_1+a_2b_0)$。取 $i_0=a_0^{-1}$、$u_1=a_1i_0$、$u_2=a_2i_0$，则 $a^{-1}=(i_0,\ -i_0u_1,\ i_0(u_1^2-u_2))$。$a_0\ne0$ 时它是 $a$ 的逆，$a_0=0$ 时按 $0^{-1}=0$ 得零射流 |
+| 卷 IV：无 $\pi$ 球面切比雪夫自旋壳特征标与卡塔兰哈尔矩 | `SphericalFourier` 的 `chi1`、`chi2`、`haarMoment` | $\chi_1(\kappa)=4\kappa-1$，$\chi_2(\kappa)=16\kappa^2-12\kappa+1$，$m_0=1$，$m_{n+1}=m_n\cdot\frac{2n+1}{2(n+2)}$ |
+| 卷 V：归一化赫克算子 $\widehat T_5/6$ 在 $j=1$ 壳上的迹 | `heckeT5Chi1` | $\chi_1(\kappa=\frac15)=-\frac15$。第 15 章的同名函数是六项和 $\widehat T_5\chi_1$，本征值为 $-\frac25$ |
+| 卷 VI：非阿贝尔 $\Omega$-FRACTRAN 精确整除闸门 | `omegaFractranStep?`（下文记作 $\mathrm{step}$） | 状态 $\psi$ 右乘闸门 $g$，再判整除，见表后 |
 
-def QProj1.kappa (x : QProj1) : Rat :=
-  let d : Int := x.p * x.p + x.q * x.q
-  if d = 0 then 0 else (x.q * x.q : Rat) / (d : Rat)
+四元数乘法与整除闸门分别为
 
-def QProj1.spread (x : QProj1) : Rat :=
-  let d : Int := x.p * x.p + x.q * x.q
-  if d = 0 then 0 else (x.p * x.p : Rat) / (d : Rat)
+$$
+\begin{aligned}
+(w,x,y,z)\cdot(w',x',y',z')=\bigl(&ww'-xx'-yy'-zz',\\
+&wx'+xw'+yz'-zy',\\
+&wy'-xz'+yw'+zx',\\
+&wz'+xy'-yx'+zw'\bigr).
+\end{aligned}
+$$
 
-/-- 卷 I–II：原始整数四元组与四元数乘法 -/
-structure ProjTernion where
-  w : Int
-  x : Int
-  y : Int
-  z : Int
-  deriving Repr, DecidableEq
+$$
+\mathrm{step}(\psi,g,d)=
+\begin{cases}
+\operatorname{some}(P/d), & d\ne0\ \text{且}\ d\ \text{整除}\ P=\psi\cdot g\ \text{的四个分量},\\
+\operatorname{none}, & \text{否则}.
+\end{cases}
+$$
 
-def ProjTernion.qmul (a b : ProjTernion) : ProjTernion :=
-  ⟨a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z,
-   a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
-   a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
-   a.w*b.z + a.x*b.y - a.y*b.x + a.z*b.w⟩
+命题 `omega_math_grand_kernel_verified` 是以下八项的合取，其中 $\psi_{XY}=(1,2,2,4)$、$\psi_{YX}=(1,2,2,-4)$、$g_Y=(1,0,-2,0)$，下标 $2$ 取射流的 $j_2$ 分量，公理闭包见下方审计表：
 
-def ProjTernion.normSq (a : ProjTernion) : Int :=
-  a.w*a.w + a.x*a.x + a.y*a.y + a.z*a.z
+$$
+\begin{aligned}
+&\kappa(1,0)=0,\qquad \mathrm{spread}(1,0)=1,\qquad
+\mathrm{detGram3}\bigl(\tfrac12,\tfrac12,\tfrac12\bigr)=\tfrac12,\qquad
+\bigl((2,2,1)^{-1}\bigr)_2=\tfrac14,\\
+&\chi_1\bigl(\tfrac14\bigr)=0,\qquad \mathrm{heckeT5Chi1}=-\tfrac15,\\
+&\mathrm{step}(\psi_{XY},g_Y,5)=\operatorname{some}(1,2,0,0),\qquad
+\mathrm{step}(\psi_{YX},g_Y,5)=\operatorname{none}.
+\end{aligned}
+$$
 
-/-- 卷 II：巴格曼—格拉姆 3×3 球面三角行列式 -/
-def detGram3 (c12 c23 c31 : Rat) : Rat :=
-  1 + 2 * c12 * c23 * c31 - c12 * c12 - c23 * c23 - c31 * c31
-
-/-- 卷 III：二阶幂零有理射流环 ℚ[η]/(η³) 与两项精确求逆 -/
-structure Jet2 where
-  j0 : Rat
-  j1 : Rat
-  j2 : Rat
-  deriving Repr
-
-def Jet2.mul (a b : Jet2) : Jet2 :=
-  ⟨a.j0*b.j0, a.j0*b.j1 + a.j1*b.j0, a.j0*b.j2 + a.j1*b.j1 + a.j2*b.j0⟩
-
-def Jet2.inv (a : Jet2) : Jet2 :=
-  let i0 := a.j0⁻¹
-  let u1 := a.j1 * i0
-  let u2 := a.j2 * i0
-  ⟨i0, -(i0 * u1), i0 * (u1 * u1 - u2)⟩
-
-/- 卷 IV：无 π 球面切比雪夫自旋壳特征标与卡塔兰哈尔矩 -/
-namespace SphericalFourier
-def chi1 (k : Rat) : Rat := 4 * k - 1
-def chi2 (k : Rat) : Rat := 16 * k * k - 12 * k + 1
-def haarMoment : Nat → Rat
-  | 0 => 1
-  | n + 1 => haarMoment n * (2 * n + 1) / (2 * (n + 2))
-end SphericalFourier
-
-/-- 卷 V：归一化赫克算子 T̂₅/6 在 j = 1 壳上的迹 χ₁(κ = 1/5) = -1/5；
-    第 15 章的同名函数是六项和 T̂₅χ₁，本征值为 -2/5 -/
-def heckeT5Chi1 : Rat := SphericalFourier.chi1 (1 / 5)
-
-/-- 卷 VI：非阿贝尔 Ω-FRACTRAN 精确整除闸门 -/
-def omegaFractranStep? (psi gate : ProjTernion) (d : Int) : Option ProjTernion :=
-  let prod := ProjTernion.qmul psi gate
-  if d ≠ 0 ∧ prod.w % d = 0 ∧ prod.x % d = 0 ∧ prod.y % d = 0 ∧ prod.z % d = 0 then
-    some ⟨prod.w / d, prod.x / d, prod.y / d, prod.z / d⟩
-  else none
-
-/-- 六卷核心有理不变量统一校验（可读原型命题；公理闭包详见下方审计表） -/
-def omega_math_grand_kernel_verified : Prop :=
-  let pole : QProj1 := ⟨1, 0⟩
-  let psiXY : ProjTernion := ⟨1, 2, 2, 4⟩
-  let psiYX : ProjTernion := ⟨1, 2, 2, -4⟩
-  let gateUnwindY : ProjTernion := ⟨1, 0, -2, 0⟩
-  pole.kappa = 0 ∧ pole.spread = 1 ∧
-  detGram3 (1 / 2) (1 / 2) (1 / 2) = 1 / 2 ∧
-  (Jet2.inv ⟨2, 2, 1⟩).j2 = 1 / 4 ∧
-  SphericalFourier.chi1 (1 / 4) = 0 ∧
-  heckeT5Chi1 = -(1 / 5) ∧
-  omegaFractranStep? psiXY gateUnwindY 5 = some ⟨1, 2, 0, 0⟩ ∧
-  omegaFractranStep? psiYX gateUnwindY 5 = none
-
-end OmegaMath.Core
-```
+与其中几行相应的冻结定理用严格端的 `Omega.IntRatio` 与整四元组另行陈述：对径极点的两项读数见 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)，射流求逆见 [`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)，哈尔矩递推见 [`haarKappaMoment_succ`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.haarKappaMoment_succ)，六项赫克和见 [`heckeT5_chi1_eigenvalue`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_chi1_eigenvalue)，闸门的放行与阻塞见 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)。
 
 ::: {.remark #rem-om-ch18-honest-compiler-audit title="诚实编译器公理审计：Init.Rat 原型与真零公理 QRat / OmegaInit 栈的硬边界"}
 上面的 `Init.Rat` 教学原型、`QRat` 可执行原型、严格库、双端 D5 消费模块与实数桥接各有相应的核验证据。
