@@ -590,6 +590,24 @@ A clipped window takes a prefix minimum from its last block and, when the window
 
 [^running-minimum-literature]: Daniel Lemire. 2006. “Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element.” [arXiv:cs/0610046v5](https://arxiv.org/abs/cs/0610046v5).
 
+The outer maximum can be evaluated directly when one feasible count vector minimizes the number of positive signs in every suffix of the gap classes. Keep the class sizes $m_j$, gaps $g_j$, and demand $T$ from above. Number the $n$ classes from zero. A feasible vector $p$ satisfies $0\le p_j\le m_j$ and $\sum_j g_jp_j\ge T$.
+
+::: {.theorem #thm-ch38-cooperative-fill-common-suffix lean="D5/S3/Combinatorics/Polycubes/CommonSuffixFill.common_suffix_fill" title="Exact probe from common suffix minima"}
+Assume the rectangular whole-block model is reachable and the nearest distance satisfies $D\ge k$. For each boundary $j=0,\ldots,n$, let $u_j$ be the least number of positive signs from class $j$ onward among feasible vectors, including $u_n=0$. To test $u_j\le c$, take all axes before the boundary and the $c$ heaviest suffix axes, or the entire suffix if it has fewer than $c$ axes, then check whether their total gap reaches $T$. The differences $p_j^*=u_j-u_{j+1}$ satisfy $0\le p_j^*\le m_j$. A feasible vector attains every $u_j$ exactly when $p^*$ is feasible.
+
+If $p^*$ is feasible, set $S_j=2u_j-\sum_{i\ge j}m_i$ and take a class boundary $a$ maximizing $S_j$. At each radius $r$, write $\varepsilon=r\bmod 2$ for the parity remainder. The exact score of the original grid is
+$$
+P(r)=\varepsilon S_0+(r-\varepsilon)S_a.
+$$
+An actual fine-grid probe attains this score with aligned coordinates $\varepsilon$ before boundary $a$ and $r$ from there on. Width $r+1$ fills by tick $t$ exactly when $2(r+1)D+P(r)\le 2t+kr$.
+:::
+
+Place the $p_j^*$ positive signs of each class at its smallest coordinates. The resulting feasible direction minimizes the suffix count at every individual axis boundary as well. Summation by parts expresses a nonnegative ordered probe's score using the suffix sign sums with nonnegative coordinate increments as coefficients. Positive signs come before negative signs within a class, so some class boundary maximizes the suffix sign sum. Concentrating the coordinate increase at that boundary attains the formula.
+
+The common-witness test identifies when this derivation applies. For sizes $2,1$, gaps $1,2$, and demand $2$, the single heavy axis attains $u_0=1$, and the two lighter axes attain $u_1=0$. The resulting differences $(1,0)$ fail to meet the demand. The common-witness formula does not determine the maximum in this case. Reversing the order of the classes gives the prefix-count order used for complete simple games.[^complete-games-prefix-count]
+
+[^complete-games-prefix-count]: Sascha Kurz and Nikolas Tautenhahn, “On Dedekind's Problem for Complete Simple Games,” §2. [arXiv:1001.3045](https://arxiv.org/html/1001.3045#S2).
+
 The outer maximization can require several two-level classes at once. Consider radius ten with ten bilateral axes, left margins all one, right margins $(3,3,11,11,11,11,12,12,43,43)$ and nearest distance 108. The demand is 98 in the positive-gap sum. Number the axes from zero.
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="One split class can miss the optimum"}

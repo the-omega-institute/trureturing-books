@@ -91,7 +91,7 @@ $$
 
 四路的成功概率总满足 $p_4\ge\frac19$，即 $\operatorname{perm}(G)\ge\frac83$，等号当且仅当 $\lvert\langle u_i,u_j\rangle\rvert^2=\frac13$ 对一切 $i\ne j$ 成立；记 $s=\lvert\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3+\mathbf{r}_4\rvert^2$，还有更强的 $p_4\ge\frac19+\frac{s}{36}+\frac{s^2}{576}$（[`permanent_gram_four_ge`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_four_ge)）。最小值 $\frac19$ 能取到（[`isLeast_permanent_gram_four`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.isLeast_permanent_gram_four)）。由 $\lvert\langle u_i,u_j\rangle\rvert^2=(1+\mathbf{r}_i\cdot\mathbf{r}_j)/2$，等号条件就是 $\mathbf{r}_i\cdot\mathbf{r}_j=-\frac13$，四个布洛赫方向构成正四面体（手工推导）。由 $p_3$ 的公式，三路的最小值是 $\frac14$，恰在 $\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3=0$ 时取到，即三个布洛赫方向在一个大圆上两两相隔 $120^\circ$（手工推导）。H. Hedenmalm 与 S.-Y. Xie（“Exponential Green energies, quantization, and minimizers on compact Riemann surfaces”，[arXiv:2610.15004v2](https://arxiv.org/abs/2610.15004v2)，2026）的定理 6.3.2 以能量的形式给出同一结果：该能量等于 $\frac{e^3}{4}p_3$，最小值为 $\frac{e^3}{16}$；该文注 6.4.3 把 $\frac19$ 列为四路的候选值，问题 6.3.6 提出它是否为全局最小（文献结果）。
 
-**把子结构称作系统（模型设定）。** 把这样的子结构当作一个系统（只在其中制备构型，完备检验是其中的极大正交族，操作是宿主中保持该子空间的操作），是另加的输入 [Sub]。重构文献中有对应的子空间公理：L. Hardy 的公理 3（[arXiv:quant-ph/0101012](https://arxiv.org/abs/quant-ph/0101012), 2001）、Ll. Masanes & M. P. Müller 的要求 3（*New J. Phys.* **13**, 063001, 2011）、B. Dakić & Č. Brukner 的公理 1（in *Deep Beauty*, ed. H. Halvorson, Cambridge Univ. Press, 2011, pp. 365–392；文献结果）。那些公理断言一个限制与另一个独立给定的系统等价；[Sub] 没有可比较的独立系统，直接把限制宣布为系统。母公理自身的模型仍然只有 $S^1$ 与 $S^3$。
+**把子结构称作系统（模型设定）。** 把这样的子结构当作一个系统（只在其中制备构型，完备检验是其中的极大正交族，操作是宿主中保持该子空间的操作），是另加的输入 [Sub]。重构文献中有对应的子空间公理：L. Hardy 的公理 3（[arXiv:quant-ph/0101012](https://arxiv.org/abs/quant-ph/0101012), 2001）、Ll. Masanes & M. P. Müller 的要求 3（*New J. Phys.* **13**, 063001, 2011）、B. Dakić & Č. Brukner 的公理 1（in *Deep Beauty*, ed. H. Halvorson, Cambridge Univ. Press, 2011, pp. 365–392；文献结果）。那些公理断言一个限制与另一个独立给定的系统等价；[Sub] 没有可比较的独立系统，直接把限制宣布为系统。母公理自身的模型在同构意义下仍然只有 $S^3$（[@thm-ch39-axiom-omega-complete-rank-five-isomorphism] 第 2 款）；$S^1$ 的迁移可交换，不满足法则 (III)；改以往返律与唯一触零点代替法则 (III) 时，连通流形上的连续解恰为 $S^1$ 与 $S^3$（[@rem-ch39-axiom-omega-round-trip-closing-law]）。
 :::
 
 2. **公理二（可观测量公设）：切空间反自伴生成元 $90^\circ$ 翻转导出厄米算符与罗伯逊—薛定谔不确定性**：
@@ -680,9 +680,9 @@ $$
 秩至多为 $r$ 的列需求扣除低于 $r$ 的行与 $T$ 行供给后须由秩 $r$ 对角边补齐（得 $L_r$），秩至少为 $r$ 的普通行供给扣除高于 $r$ 的列与 $T$ 列容量后亦然（得 $H_r$）；不同奇秩的对角边互不相交，求和即得下界。完整证明由 Lean 内核检查。
 :::
 
-**八维算例。** 取倍率三，只允许坐标零使用固定种子。完整包含图有预算为 $36$ 的因子。若把普通边限制为自配边和只增加一个元素的边，每个满足原度数条件的因子至少需要 $40$ 颗固定种子。全子集行的许可边和两个标记端点的度数条件沿用原判据。
+**八维算例。** 取倍率三，只允许坐标零使用固定种子。完整包含图的最小预算恰为 $36$。若把普通边限制为自配边和只增加一个元素的边，每个满足原度数条件的因子至少需要 $40$ 颗固定种子。全子集行的许可边和两个标记端点的度数条件沿用原判据。
 
-把七个自由坐标编码为七位二进制掩码，显式边表逐行列出所连的列。普通行和列的度数各为一或三，全子集行和列的度数各为二。普通边里有八条连接两个奇秩子集，加上标记的一个单位，得到 $4(1+8)=36$。 [完整包含图的显式边表](https://github.com/the-omega-institute/trureturing/blob/99910d8778ff3e4afabaa62f42288fd0e7d78d35/D5/S3/ConceptDynamics/Attribution/ParitySeedAdjacentRanks.lean#L320-L335)
+把七个自由坐标编码为七位二进制掩码，显式边表逐行列出所连的列。普通行和列的度数各为一或三，全子集行和列的度数各为二。普通边里有八条连接两个奇秩子集，加上标记的一个单位，得到 $4(1+8)=36$。这也是下界（手工推导）：两份全子集的度数各至多为二，[@thm-omega-rank-capacity] 的缺口满足 $L_1\ge8-3-2=3$、$H_5\ge28-21-2=5$，所以付费的普通边至少有八条。 [完整包含图的显式边表](https://github.com/the-omega-institute/trureturing/blob/99910d8778ff3e4afabaa62f42288fd0e7d78d35/D5/S3/ConceptDynamics/Attribution/ParitySeedAdjacentRanks.lean#L320-L335)
 
 对受限图，普通付费边都在同一奇数秩的两个相同子集之间。记秩 $r$ 的付费边数为 $d_r$。秩零、一共八个列顶点，每个需要至少一条边。空集行至多给三条，全子集行至多给两条，因此 $d_1\ge3$。秩六有七行，其中给秩七列的边至多两条，因此秩六至少有五条自配边。秩六的七列合计容量至多二十一，留给秩五行的边至多十六。秩五有二十一行，因此 $d_5\ge5$。
 

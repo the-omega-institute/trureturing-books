@@ -27,6 +27,8 @@ $$
 \end{aligned} \tag{38.58.1}
 $$
 
+Represent the arrow $y\leftarrow x$ by the matrix unit in row $y$, column $x$. Mathlib's [matching-endpoint product](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Matrix/Basis.lean#L331) follows the order in (38.58.1), and its [mismatched-endpoint product](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Matrix/Basis.lean#L346) gives zero. The [finite diagonal count](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Finset/Prod.lean#L294) gives one diagonal arrow per cell. The [frozen arrow encoding](https://github.com/the-omega-institute/trureturing/blob/9e5d268a8555c38c0b248636368c0463a1171db7/D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.lean#L540) places their common endpoint code $x$ in both six-bit fields, so the diagonal code is $64x+x=65x$.
+
 ::: {.theorem #thm-ch38-affine-pair-arrow-identity lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.identities_and_inverses" title="Identities and inverses of local pair arrows"}
 For a pair arrow $f=(y\leftarrow x)$, the identity at $y$ composes on its left and the identity at $x$ composes on its right, returning $f$ in each case. Composing the reversed arrow after $f$ returns the identity at $x$. Composing $f$ after its reverse returns the identity at $y$.
 :::

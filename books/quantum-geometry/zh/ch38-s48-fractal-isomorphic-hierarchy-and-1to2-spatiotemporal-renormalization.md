@@ -590,6 +590,24 @@ $$
 
 [^running-minimum-literature]: Daniel Lemire. 2006. “Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element.” [arXiv:cs/0610046v5](https://arxiv.org/abs/cs/0610046v5)。
 
+若同一组可行计数能在每个类边界同时取得最小的后缀正号数，就可以直接求外层最大值。仍设第 $j$ 类有 $m_j$ 条轴、余量差为 $g_j$，并使用上面的需求 $T$。设共有 $n$ 类，从零编号。可行计数 $p$ 满足 $0\le p_j\le m_j$ 以及 $\sum_j g_jp_j\ge T$。
+
+::: {.theorem #thm-ch38-cooperative-fill-common-suffix lean="D5/S3/Combinatorics/Polycubes/CommonSuffixFill.common_suffix_fill" title="共同达到后缀最小值时的精确探点"}
+设矩形整块模型可达，且最近距离 $D\ge k$。对每个类边界 $j=0,\ldots,n$，令 $u_j$ 为可行计数中第 $j$ 类起的最小正号总数，包括 $u_n=0$。要判断 $u_j\le c$，只需选满边界前的轴，并在后缀中选余量差最大的 $c$ 条轴。若后缀不足 $c$ 条轴，就选满后缀。然后检验加权总和是否达到 $T$。差分 $p_j^*=u_j-u_{j+1}$ 满足 $0\le p_j^*\le m_j$。存在同时达到所有 $u_j$ 的可行计数，当且仅当 $p^*$ 可行。
+
+若 $p^*$ 可行，令 $S_j=2u_j-\sum_{i\ge j}m_i$，取使 $S_j$ 最大的类边界 $a$。每个半径 $r$ 的奇偶余数记为 $\varepsilon=r\bmod 2$，则原网格的精确得分为
+$$
+P(r)=\varepsilon S_0+(r-\varepsilon)S_a.
+$$
+在边界 $a$ 前取对齐坐标 $\varepsilon$，其余取 $r$，得到达到此得分的实际细网格探点。宽度 $r+1$ 能在第 $t$ 刻前或当刻填满，当且仅当 $2(r+1)D+P(r)\le 2t+kr$。
+:::
+
+在每类中把 $p_j^*$ 个正号放在最小坐标处，所得可行方向也同时最小化每个轴边界起的后缀正号数。对非负有序探点分部求和，各后缀符号和的系数就是相邻坐标的非负增量。类内的正号排在负号前，因此最大的后缀符号和可在类边界取得。把坐标增量集中在这样的边界即可达到上式。
+
+共同见证检验给出了这段推导的适用条件。例如两类的大小为 $2,1$，余量差为 $1,2$，需求为 $2$。单选重轴使 $u_0=1$，选两条轻轴使 $u_1=0$，但它们给出的差分 $(1,0)$ 达不到需求。共同见证公式在这一例中无法确定外层最大值。将类序反过来，就得到完全简单博弈文献中的前缀计数序。[^complete-games-prefix-count]
+
+[^complete-games-prefix-count]: Sascha Kurz 与 Nikolas Tautenhahn，《On Dedekind's Problem for Complete Simple Games》，§2。[arXiv:1001.3045](https://arxiv.org/html/1001.3045#S2)。
+
 外层最大化有时要求多个组同时采用两种坐标。取半径十、十根双侧轴，左边距全为一，右边距为 $(3,3,11,11,11,11,12,12,43,43)$，最近粗距离为 108。正符号所选的间隙之和至少为 98 才可行。轴从零编号。
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="只允许一个组分裂可能错过最优值"}
