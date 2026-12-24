@@ -479,6 +479,14 @@
       "line": 53,
       "signature": "theorem power_trace_unique_of_crt_image {d : Type*} [Fintype d] [DecidableEq d] (M B : ℕ) (hM : 2 * B < M) (A C : Matrix d d ℤ) (j : ℕ) (hA : |powerTrace A j| < B) (hC : |powerTrace C j| < B) (himage : crtImage M (powerTrace A j) = crtImage M (powerTrace C j)) : powerTrace A j = powerTrace C j"
     },
+    "D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.matrix_charpoly_eq_of_spectral_power_sums_eq": {
+      "module": "D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial",
+      "name": "D5.S0.Observation.NewtonPowerSumCharacteristicPolynomial.matrix_charpoly_eq_of_spectral_power_sums_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:2b5444983a4e59a4afce1dee4c5d93a92168610159dde3f97dff398a4ed5a8a1",
+      "line": 110,
+      "signature": "theorem matrix_charpoly_eq_of_spectral_power_sums_eq {K : Type*} [Field K] [CharZero K] {n : ℕ} (A B : Matrix (Fin n) (Fin n) K) (spectrumA spectrumB : Fin n → K) (hA : A.charpoly = ∏ i, (X - C (spectrumA i))) (hB : B.charpoly = ∏ i, (X - C (spectrumB i))) (hPower : ∀ k < n, ∑ i, spectrumA i ^ (k + 1) = ∑ i, spectrumB i ^ (k + 1)) : A.charpoly = B.charpoly"
+    },
     "D5/S0/Tower/Champions/GoldenPermanentSurvivors.golden_known_closed_preperiodic_carrier_subset": {
       "module": "D5/S0/Tower/Champions/GoldenPermanentSurvivors",
       "name": "D5.S0.Tower.Champions.GoldenPermanentSurvivors.golden_known_closed_preperiodic_carrier_subset",
@@ -736,6 +744,22 @@
       "statement_id": "sha256:ce16b213cb0ab31b14738e2293eecac0b364fb7103a35dfc1d73dd14ea2261cf",
       "line": 93,
       "signature": "theorem multiplicity_eq_orbit_card (f : X → X) [Fintype X] {n : ℕ} (hn : 0 < n) : cycleLengthMultiplicity f n = Fintype.card (Orbits f n)"
+    },
+    "D5/S1/Dynamics/UniversalSolenoid.instConnectedSpace": {
+      "module": "D5/S1/Dynamics/UniversalSolenoid",
+      "name": "D5.S1.Dynamics.UniversalSolenoid.instConnectedSpace",
+      "kind": "theorem",
+      "statement_id": "sha256:f214f63543574e5a1f1fef3c7f3c03e25905d17c7fdaf307a15d6e92a839d34a",
+      "line": 0,
+      "signature": ""
+    },
+    "D5/S1/Dynamics/UniversalSolenoidCompact.instCompactSpace": {
+      "module": "D5/S1/Dynamics/UniversalSolenoidCompact",
+      "name": "D5.S1.Dynamics.UniversalSolenoid.instCompactSpace",
+      "kind": "theorem",
+      "statement_id": "sha256:b7a5dcd879594c73b525be1bb770d2780ec7482c8ea07a57a2b32254cf8c8efe",
+      "line": 0,
+      "signature": ""
     },
     "D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.goldenReciprocalMap": {
       "module": "D5/S1/FixedPoints/Algebraic/GoldenFixedPoint",
@@ -1152,6 +1176,14 @@
       "statement_id": "sha256:6c65730e898dfecaf1713b801e9071c7d8bb4550c73083a266c87b4e84c5ccbd",
       "line": 205,
       "signature": "theorem logarithmicCharge_eq_zero_iff (z : ComplexPowerThread) : logarithmicCharge z = 0 ↔ ∀ m, ‖z.coord m‖ = 1"
+    },
+    "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_surjective": {
+      "module": "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition",
+      "name": "D5.S1.Solenoid.ComplexPowerSolenoidDecomposition.logarithmicCharge_surjective",
+      "kind": "theorem",
+      "statement_id": "sha256:6c65730e898dfecaf1713b801e9071c7d8bb4550c73083a266c87b4e84c5ccbd",
+      "line": 199,
+      "signature": "theorem logarithmicCharge_surjective : Function.Surjective logarithmicCharge"
     },
     "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmic_charge_conservation": {
       "module": "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition",
@@ -2140,6 +2172,14 @@
       "statement_id": "sha256:8fb4e95e6a027f607ba021fdea646c1e4280c596784e626220564174874da95f",
       "line": 124,
       "signature": "theorem eq_cos_of_quadratic_germ {f : ℝ → ℝ} {k : ℝ} (hbound : ∀ t, |f t| ≤ 1) (hdup : ∀ t, f (2 * t) = 2 * (f t) ^ 2 - 1) (hgerm : (fun t => f t - (1 - (k ^ 2 / 2) * t ^ 2)) =o[𝓝 0] (fun t => t ^ 2)) (t : ℝ) : f t = Real.cos (k * t)"
+    },
+    "D5/S3/Analytic/ExponentialGramWeightedEvaluation.weightedEnergy_eq_gram": {
+      "module": "D5/S3/Analytic/ExponentialGramWeightedEvaluation",
+      "name": "ExponentialGramWeightedEvaluation.weightedEnergy_eq_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:6edd0830391b0309ff72e37d47bae052354c659b5e60df33cdef40f87aa1dcdb",
+      "line": 219,
+      "signature": "theorem weightedEnergy_eq_gram (h : ℝ) (ω : ι → ℝ) (hh : 0 < h) (a : ι → ℂ) : IntegrableOn (weightedDensity h ω a) (Ioi 0) ∧ (weightedEnergy h ω a : ℂ) = star a ⬝ᵥ (gram h ω *ᵥ a)"
     },
     "D5/S3/Analytic/ExponentialSum/DescartesRule.exact_sign": {
       "module": "D5/S3/Analytic/ExponentialSum/DescartesRule",
@@ -13555,6 +13595,14 @@
       "line": 73,
       "signature": "theorem landauer_strict_iff (beta heat entropyChange mutualInfo divergence : Real) (hbalance : beta * heat = -entropyChange + mutualInfo + divergence) (hmutualInfo : 0 <= mutualInfo) (hdivergence : 0 <= divergence) : -entropyChange < beta * heat ↔ 0 < mutualInfo + divergence"
     },
+    "D5/S3/DivergenceSupport/ShadowOfIdentity.cauchy_schwarz_of_lagrange_gram": {
+      "module": "D5/S3/DivergenceSupport/ShadowOfIdentity",
+      "name": "D5.S3.DivergenceSupport.ShadowOfIdentity.cauchy_schwarz_of_lagrange_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:c7e3739799bafffdc381a8997da3544ba879feb782cfcc128dc0606a6b8cf2b3",
+      "line": 67,
+      "signature": "theorem cauchy_schwarz_of_lagrange_gram {ι : Type*} (s : Finset ι) (u v : ι → ℝ) : (∑ i ∈ s, u i * v i) ^ 2 ≤ (∑ i ∈ s, u i ^ 2) * (∑ i ∈ s, v i ^ 2)"
+    },
     "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork.three_bin_bound": {
       "module": "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork",
       "name": "D5.S3.Entropy.Thermodynamics.ThreeBinUnitaryWork.three_bin_bound",
@@ -13698,6 +13746,19 @@
       "statement_id": "sha256:0d681e117e883442f9d9f9a6af13f10fac1b0f5d75db2608e36f0dd27d92b805",
       "line": 16,
       "signature": "theorem prime_ledger_direction_and_groupification (z : SignedPrimeLedger) : ((∃ forward : NaturalPrimeLedger, naturalLedgerCast forward = z) ↔ ∀ p, 0 ≤ z p) ∧ ∃ forward inverse : NaturalPrimeLedger, z = naturalLedgerCast forward - naturalLedgerCast inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_norm_hasFiniteMulSupport": {
+      "module": "D5/S3/Factorization/Embeddings/RationalPadicProductFormula",
+      "name": "D5.S3.Factorization.Embeddings.RationalPadicProductFormula.rational_padic_norm_hasFiniteMulSupport",
+      "kind": "theorem",
+      "statement_id": "sha256:04bb4a031fe1f12337b2513c73816c3fb9d8e3bd83255cdda6ed28c96c11e253",
+      "line": 42,
+      "signature": "theorem rational_padic_norm_hasFiniteMulSupport (x : ℚ) (hx : x ≠ 0) : Function.HasFiniteMulSupport (fun p : Nat.Primes => padicNorm p.1 x)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -24216,6 +24277,14 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/SimplicialPersistence/OrderedChains.orderedBoundary_squared": {
+      "module": "D5/S3/Geometry/SimplicialPersistence/OrderedChains",
+      "name": "D5.S3.Geometry.FiniteSimplicialSingularHomology.orderedBoundary_squared",
+      "kind": "theorem",
+      "statement_id": "sha256:49fbeb2b1811a5f10283dd9b8e38a5b895585ebe2accb52a059abecca9df3200",
+      "line": 57,
+      "signature": "theorem orderedBoundary_squared (p : ℕ) : orderedBoundary K (p + 1) ≫ orderedBoundary K p = 0"
+    },
     "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow.projective_flow_lyapunov": {
       "module": "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow",
       "name": "D5.S3.Geometry.Symplectic.ProjectiveQuarticFlow.projective_flow_lyapunov",
@@ -33997,6 +34066,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Quantum/AURICOmega/TernaryComparisonProduct.kappa_le_one": {
+      "module": "D5/S3/Quantum/AURICOmega/TernaryComparisonProduct",
+      "name": "D5.S3.Quantum.AURICOmega.TernaryComparisonProduct.kappa_le_one",
+      "kind": "theorem",
+      "statement_id": "sha256:44174e329d5e2869cc25663ffe5a50a2626c563306cf6c8ae0b6e08bdd7209f9",
+      "line": 47,
+      "signature": "theorem kappa_le_one (C : TernaryComparison M) (x y : M) : C.kappa x y ≤ 1"
     },
     "D5/S3/Quantum/AURICOmega/TernaryComparisonProduct.prod_hasFeatureRank": {
       "module": "D5/S3/Quantum/AURICOmega/TernaryComparisonProduct",
@@ -46560,6 +46637,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized": {
+      "module": "D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D",
+      "name": "D5.S3.Quantum.Gauge.GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized",
+      "kind": "theorem",
+      "statement_id": "sha256:6d05e11ef9822a887dd004b0a9d211fdcdd2e7fa72d85fba86890097df1a11b4",
+      "line": 335,
+      "signature": "theorem weyl_traces_quantized (Nc : ℕ) (hNc : 1 ≤ Nc) : let y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_action_gauge_invariant": {
       "module": "D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D",
       "name": "D5.S3.Quantum.Gauge.LatticeReflectionPositivity4D.wilson_action_gauge_invariant",
@@ -51187,6 +51277,14 @@
       "line": 215,
       "signature": "theorem fullC_mixed_anticomm_of_lt {N : ℕ} (i j : Fin N) (hij : i < j) : fullC i * (fullC j)ᴴ + (fullC j)ᴴ * fullC i = 0"
     },
+    "D5/S3/Quantum/SpinFactor/OriginalClassification.complete_classification": {
+      "module": "D5/S3/Quantum/SpinFactor/OriginalClassification",
+      "name": "D5.S3.Quantum.SpinFactor.OriginalClassification.complete_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:e0e691141d161e5e7575e0f5b7aadb7ef0bdeb68d4a3fb861adf3096fe71e524",
+      "line": 761,
+      "signature": "theorem complete_classification (D : Relation) : P2 D ∧ PB D ↔ ∃ ε : Orientation, ∀ a b : E, D a b = crossD ε a b"
+    },
     "D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences": {
       "module": "D5/S3/Quantum/SpinFactor/OriginalClassification",
       "name": "D5.S3.Quantum.SpinFactor.OriginalClassification.complete_consequences",
@@ -53037,6 +53135,19 @@
       "statement_id": "sha256:fad24a9e18eeca4a661f7138d38739c972792bcdc79899d8dc9dc19e62079744",
       "line": 21,
       "signature": "theorem exists_exact_moment_repair (moment : ℝ → Fin 5 → ℝ) (hContinuous : ContinuousWithinAt moment (Ioc 0 1) 0) (basisNode : Fin 5 → Ioc (0 : ℝ) 1) (basis : Module.Basis (Fin 5) ℝ (Fin 5 → ℝ)) (hBasis : ∀ j, basis j = moment (basisNode j)) (weight : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ (x : Ioc (0 : ℝ) 1) (correction : Fin 5 → ℝ), weight • moment x + (∑ j, correction j • moment (basisNode j)) = weight • moment 0 ∧ (∑ j, |correction j|) < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/NormalizedGaussianFourthMoment.fourth_orthonormal": {
+      "module": "D5/S3/Topology/Measures/NormalizedGaussianFourthMoment",
+      "name": "D5.S3.Topology.Measures.NormalizedGaussianFourthMoment.fourth_orthonormal",
+      "kind": "theorem",
+      "statement_id": "sha256:548488336cf82ae895a55f942646fd2b6679981fbc412cb9e86be485f99c9459",
+      "line": 264,
+      "signature": "theorem fourth_orthonormal (b : OrthonormalBasis ι ℝ E) [DecidableEq ι] (i j k l : ι) : fourth (b i) (b j) (b k) (b l) = ((if i = j ∧ k = l then 1 else 0) + (if i = k ∧ j = l then 1 else 0) + (if i = l ∧ j = k then 1 else 0)) / ((Fintype.card ι : ℝ) * (Fintype.card ι + 2))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -55014,6 +55125,14 @@
       "line": 24,
       "signature": "theorem chebyshev_error_kernel_integrable : IntegrableOn (fun u : ℝ => (Chebyshev.psi u - u) / u ^ 2) (Ioi 1)"
     },
+    "D5/S3/Weil/PrimeAddress/PrimeLogIndependence.log_two_log_three_relation_eq_zero": {
+      "module": "D5/S3/Weil/PrimeAddress/PrimeLogIndependence",
+      "name": "D5.S3.Weil.PrimeAddress.PrimeLogIndependence.log_two_log_three_relation_eq_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:055723a8b281d50ffd245e26aa4983c0fd08308fe4b701498ce4ea0184fa09ea",
+      "line": 55,
+      "signature": "theorem log_two_log_three_relation_eq_zero (a b : ℚ) (h : a • Real.log 2 + b • Real.log 3 = 0) : a = 0 ∧ b = 0"
+    },
     "D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_integer_independence": {
       "module": "D5/S3/Weil/PrimeAddress/PrimeLogIndependence",
       "name": "D5.S3.Weil.PrimeAddress.PrimeLogIndependence.prime_log_integer_independence",
@@ -55310,6 +55429,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.zeta_cumulative_count_coarse": {
+      "module": "D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness",
+      "name": "D5.S3.Weil.ZeroData.ZetaOrdinatePhaseStiffness.zeta_cumulative_count_coarse",
+      "kind": "theorem",
+      "statement_id": "sha256:db98ff88be6429dab56834efa0a55e511b131f3367a976b968c394bd393f4c2b",
+      "line": 128,
+      "signature": "lemma zeta_cumulative_count_coarse : ∃ U D : ℝ, 1 < U ∧ 0 ≤ D ∧ ∀ Y, U ≤ Y → |(Zeta23.Ncount 0 Y : ℝ) - (1/(2*Real.pi))*Y*Real.log Y| ≤ D*Y"
     },
     "D5/S3/Weil/ZeroData/ZetaOrdinateReflectionTransfer.actual_reflection_bound": {
       "module": "D5/S3/Weil/ZeroData/ZetaOrdinateReflectionTransfer",
