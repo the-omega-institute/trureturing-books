@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "826561a5fdcfbe689556bb1fef8c15c1dd3418da",
-  "pinned_at": "2026-12-24T10:53:36Z",
+  "pinned_at": "2026-12-24T11:30:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -754,6 +754,32 @@
       "statement_id": "sha256:cf0763f662c3655d58498aab971b6b3dffda7be473d5796c52d3433acb494308",
       "line": 46,
       "signature": "theorem golden_hurwitz_bound (q : ℚ) : 1 / (Real.sqrt 5 * (q.den : ℝ) ^ 2 + q.den) < |Real.goldenRatio - q|"
+    },
+    "D5/S1/Digit/ConstantAdditionAffinity.add_const_affine_iff": {
+      "module": "D5/S1/Digit/ConstantAdditionAffinity",
+      "name": "D5.S1.Digit.ConstantAdditionAffinity.add_const_affine_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8cd719c09d0055e5cc61fd08e0d70ec7a178cc7212a5a0f0be196c9d18c57836",
+      "line": 89,
+      "signature": "theorem add_const_affine_iff (n : ℕ) (c : BitVec n) : (∀ x u v : BitVec n, (x + c) ^^^ ((x ^^^ u) + c) ^^^ ((x ^^^ v) + c) ^^^ ((x ^^^ u ^^^ v) + c) = 0) ↔ 2 ^ (n - 2) ∣ c.toNat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Digit/ConstantAdditionAffinity.add_const_eq_xor_iff": {
+      "module": "D5/S1/Digit/ConstantAdditionAffinity",
+      "name": "D5.S1.Digit.ConstantAdditionAffinity.add_const_eq_xor_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8cd719c09d0055e5cc61fd08e0d70ec7a178cc7212a5a0f0be196c9d18c57836",
+      "line": 164,
+      "signature": "theorem add_const_eq_xor_iff (n : ℕ) (c : BitVec n) : (∃ e : BitVec n, ∀ x : BitVec n, x + c = x ^^^ e) ↔ 2 ^ (n - 1) ∣ c.toNat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Digit/WordCutCount.cut_coincidences_and_count": {
       "module": "D5/S1/Digit/WordCutCount",
@@ -2208,6 +2234,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/NormPreservingRationalStep.norm_eq_on_imaginary_axis_tfae": {
+      "module": "D5/S3/Analysis/NormPreservingRationalStep",
+      "name": "D5.S3.Analysis.NormPreservingRationalStep.norm_eq_on_imaginary_axis_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:2b6db6b4379cf57aa1fd1a5315a0363383b9901f918c7f07a5c2f1386abffdc4",
+      "line": 141,
+      "signature": "theorem norm_eq_on_imaginary_axis_tfae (P Q : ℝ[X]) : List.TFAE [∃ s : Finset ℝ, max P.natDegree Q.natDegree < s.card ∧ ∀ y ∈ s, 0 ≤ y ∧ ‖aeval (Complex.I * y) P‖ = ‖aeval (Complex.I * y) Q‖, P * P.comp (-X) = Q * Q.comp (-X), ∃ G S : ℝ[X], P = G * S ∧ (Q = G * S.comp (-X) ∨ Q = -(G * S.comp (-X))), ∀ y : ℝ, ‖aeval (Complex.I * y) P‖ = ‖aeval (Complex.I * y) Q‖]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/NormPreservingRationalStep.norm_eq_on_imaginary_axis_tfae_of_isCoprime": {
+      "module": "D5/S3/Analysis/NormPreservingRationalStep",
+      "name": "D5.S3.Analysis.NormPreservingRationalStep.norm_eq_on_imaginary_axis_tfae_of_isCoprime",
+      "kind": "theorem",
+      "statement_id": "sha256:2b6db6b4379cf57aa1fd1a5315a0363383b9901f918c7f07a5c2f1386abffdc4",
+      "line": 122,
+      "signature": "theorem norm_eq_on_imaginary_axis_tfae_of_isCoprime (P Q : ℝ[X]) (hPQ : IsCoprime P Q) : List.TFAE [{y : ℝ | ‖aeval (Complex.I * y) P‖ = ‖aeval (Complex.I * y) Q‖}.Infinite, P * P.comp (-X) = Q * Q.comp (-X), P = Q.comp (-X) ∨ P = -Q.comp (-X), ∀ y : ℝ, ‖aeval (Complex.I * y) P‖ = ‖aeval (Complex.I * y) Q‖]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analysis/PeriodicRiccatiBarrier.positive_range": {
       "module": "D5/S3/Analysis/PeriodicRiccatiBarrier",
       "name": "D5.S3.Analysis.PeriodicRiccatiBarrier.positive_range",
@@ -2411,6 +2463,45 @@
       "statement_id": "sha256:6f6101e7470801560c512e83fdf8d975662b22179ec8f6fe0828de26c337faa5",
       "line": 67,
       "signature": "theorem forall_pos_eval_T_iff_one_le (s : ℝ) : (∀ n : ℕ, 1 ≤ n → 0 < (Chebyshev.T ℝ (n : ℤ)).eval s) ↔ 1 ≤ s"
+    },
+    "D5/S3/Analytic/Chebyshev/ShiftedBernsteinCoefficients.bernstein_modulus_ratio_and_max": {
+      "module": "D5/S3/Analytic/Chebyshev/ShiftedBernsteinCoefficients",
+      "name": "D5.S3.Analytic.Chebyshev.ShiftedBernsteinCoefficients.bernstein_modulus_ratio_and_max",
+      "kind": "theorem",
+      "statement_id": "sha256:de6722767cff76cf6f410ff38a8e080e7a0e2d997cdb60d329e639e460a4ee13",
+      "line": 160,
+      "signature": "theorem bernstein_modulus_ratio_and_max (n : ℕ) : (∀ k < n, ((2 * n).choose (2 * (k + 1)) / n.choose (k + 1) : ℚ) / ((2 * n).choose (2 * k) / n.choose k) = (2 * n - 2 * k - 1) / (2 * k + 1)) ∧ ∀ k ≤ n, ((2 * n).choose (2 * k) / n.choose k : ℚ) ≤ (2 * n).choose (2 * (n / 2)) / n.choose (n / 2) ∧ (((2 * n).choose (2 * k) / n.choose k : ℚ) = (2 * n).choose (2 * (n / 2)) / n.choose (n / 2) ↔ k = n / 2 ∨ k = (n + 1) / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ShiftedBernsteinCoefficients.chebyshev_eq_sum_bernstein_iff": {
+      "module": "D5/S3/Analytic/Chebyshev/ShiftedBernsteinCoefficients",
+      "name": "D5.S3.Analytic.Chebyshev.ShiftedBernsteinCoefficients.chebyshev_eq_sum_bernstein_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:de6722767cff76cf6f410ff38a8e080e7a0e2d997cdb60d329e639e460a4ee13",
+      "line": 75,
+      "signature": "theorem chebyshev_eq_sum_bernstein_iff (n : ℕ) (a : Fin (n + 1) → ℝ) : (Chebyshev.T ℝ n).comp (2 * X - 1) = ∑ k : Fin (n + 1), C (a k) * bernsteinPolynomial ℝ n k ↔ ∀ k : Fin (n + 1), a k = (-1) ^ (n - k : ℕ) * ((2 * n).choose (2 * k) / n.choose k : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ShiftedBernsteinCoefficients.exists_mean_of_bits_iff": {
+      "module": "D5/S3/Analytic/Chebyshev/ShiftedBernsteinCoefficients",
+      "name": "D5.S3.Analytic.Chebyshev.ShiftedBernsteinCoefficients.exists_mean_of_bits_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:de6722767cff76cf6f410ff38a8e080e7a0e2d997cdb60d329e639e460a4ee13",
+      "line": 236,
+      "signature": "theorem exists_mean_of_bits_iff (N : ℕ) (α β : ℝ) (P : ℝ[X]) {S : Set ℝ} (hS : S.Infinite) : (∃ s : (Fin N → Bool) → ℝ, (∀ w, s w ∈ Set.Icc α β) ∧ ∀ p ∈ S, P.eval p = ∑ w, (∏ i, if w i then p else 1 - p) * s w) ↔ ∃ a : Fin (N + 1) → ℝ, (∀ k, a k ∈ Set.Icc α β) ∧ P = ∑ k : Fin (N + 1), C (a k) * bernsteinPolynomial ℝ N k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction": {
       "module": "D5/S3/Analytic/CompletedZetaMellinReconstruction",
@@ -10584,6 +10675,32 @@
       "statement_id": "sha256:9f2c9a26619c97c622d06cc391abcfd9916ff3cc06a60a7c53089a98d1c73072",
       "line": 721,
       "signature": "theorem cliqueTree_occurrenceCenter_banach_potential {V : Type*} [Fintype V] {I : Type*} [Finite I] {T : SimpleGraph I} {G : SimpleGraph V} {K : I → Set V} (hK : IsCliqueTree T G K) (hsep : ∀ a b, T.Adj a b → (K a ∩ K b).Nonempty) (π : I → V → ℝ) (hπ : ∀ a x, 0 ≤ π a x) (hsupp : ∀ a x, x ∉ K a → π a x = 0) (htotal : ∀ a, ∑ x, π a x = 1) (α d : ℝ) (hd₀ : 0 ≤ d) (hα : ∀ a u v, u ∈ K a → v ∈ K a → G.Adj u v → 1 - π a u - π a v ≤ α) (hd : ∀ a b, T.Adj a b → (1 - 1 / ((K a ∩ K b).ncard : ℝ)) * (1 - ∑ x ∈ (K a ∩ K b).toFinite.toFinset, min (π a x) (π b x)) ≤ d) (D : ℕ) (hD : ∀ x a b, x ∈ K a → x ∈ K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Coloring/PermutationRingBrokenEdges.card_labellings_broken_exactly": {
+      "module": "D5/S3/Combinatorics/Graph/Coloring/PermutationRingBrokenEdges",
+      "name": "D5.S3.Combinatorics.Graph.Coloring.PermutationRingBrokenEdges.card_labellings_broken_exactly",
+      "kind": "theorem",
+      "statement_id": "sha256:58fa00c7617647c0954dfa5f34754bec5c2a9b6db480f170027a9598e4dd492c",
+      "line": 100,
+      "signature": "theorem card_labellings_broken_exactly {n : ℕ} [NeZero n] (σ : Fin n → F → F) (B : Finset (Fin n)) : (#{f : Fin n → F | ∀ i, f (i + 1) ≠ σ i (f i) ↔ i ∈ B} : ℤ) = ((Fintype.card F : ℤ) - 1) ^ #B + (-1) ^ #B * ((#{x : F | Fin.foldl n (fun x i => σ i x) x = x} : ℤ) - 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Coloring/PermutationRingBrokenEdges.card_labellings_broken_exactly_of_initial": {
+      "module": "D5/S3/Combinatorics/Graph/Coloring/PermutationRingBrokenEdges",
+      "name": "D5.S3.Combinatorics.Graph.Coloring.PermutationRingBrokenEdges.card_labellings_broken_exactly_of_initial",
+      "kind": "theorem",
+      "statement_id": "sha256:58fa00c7617647c0954dfa5f34754bec5c2a9b6db480f170027a9598e4dd492c",
+      "line": 154,
+      "signature": "theorem card_labellings_broken_exactly_of_initial {n : ℕ} [NeZero n] (σ : Fin n → Equiv.Perm F) (B : Finset (Fin n)) (a : F) : (Fintype.card F : ℤ) * #{f : Fin n → F | f 0 = a ∧ ∀ i, f (i + 1) ≠ σ i (f i) ↔ i ∈ B} = ((Fintype.card F : ℤ) - 1) ^ #B + (-1) ^ #B * (if Fin.foldl n (fun x i => σ i x) a = a then (Fintype.card F : ℤ) - 1 else -1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42364,6 +42481,19 @@
       "statement_id": "sha256:5c5eb2eccd84b985c557cacaeecb9fd8f28c87060c42be852dcd73bfe4b2f07b",
       "line": 251,
       "signature": "lemma von_neumann_entropy_basisPinchingState (rho : DensityState n) : vonNeumannEntropy (basisPinchingState rho) = -(∑ i, (densityMatrix rho i i).re * Real.log (densityMatrix rho i i).re)"
+    },
+    "D5/S3/Quantum/Dynamics/GroverBand/GroverAmplitudeDenominators.grover_amplitude_denominators": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverAmplitudeDenominators",
+      "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverAmplitudeDenominators.grover_amplitude_denominators",
+      "kind": "theorem",
+      "statement_id": "sha256:86285380ccc3cc19f2dd654c3e3e13e31438a208a3ab5b3b87224b96e4a49aba",
+      "line": 175,
+      "signature": "theorem grover_amplitude_denominators (lam : ℚ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) : let P : ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff.clipping_threshold": {
       "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff",
