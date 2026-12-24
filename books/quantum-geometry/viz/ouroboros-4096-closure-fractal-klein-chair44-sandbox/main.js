@@ -428,7 +428,7 @@ function mount() {
   const state = {
     preset: phaseID, lens: 'exact', phase: 0, lambda: 0, layers: { core: true, shell: true, throat: true },
     parent: 0, scale: 'current', depth: 0, rings: [...defaultRings], header: 10,
-    incoming: harmonic[2], focus: 0, lastStep: null, expanded: false
+    incoming: harmonic[2], focus: 0, lastStep: null
   };
   const stage = $('stage');
   const camera = [-2.16, 0.44];
@@ -486,12 +486,24 @@ function mount() {
     }));
   };
   const readouts = (rows) => {
-    $('readouts').replaceChildren(...rows.map(([label, value]) => {
+    $('readouts').replaceChildren(...rows.map(([label, value], i) => {
       const row = document.createElement('div');
       const dt = document.createElement('dt');
       const dd = document.createElement('dd');
       dt.textContent = label;
-      dd.textContent = value;
+      if (state.preset === phaseID && i === rows.length - 1) {
+        dd.className = 'orbits';
+        dd.tabIndex = 0;
+        dd.setAttribute('aria-label', label);
+      }
+      row.className = ['key', 'c wide', 'm wide', 'v wide'][i] || 'wide';
+      if (i === 0) {
+        const lead = document.createElement('b');
+        lead.textContent = value;
+        dd.append(lead);
+      } else {
+        dd.textContent = value;
+      }
       row.append(dt, dd);
       return row;
     }));
@@ -734,6 +746,7 @@ function mount() {
   function setLens(lens) {
     if (lens !== 'exact' && lens !== 'model') return;
     state.lens = lens;
+    $('lensPill').textContent = lens === 'model' ? 'MODEL' : 'NUM';
     refresh();
   }
   function stepRegister(incoming = state.incoming) {
@@ -793,22 +806,6 @@ function mount() {
     clock.set(0);
   });
 
-  function expand(yes) {
-    state.expanded = yes;
-    stage.classList.toggle('is-expanded', yes);
-    const handle = $('stageHandle');
-    handle.setAttribute('aria-expanded', String(yes));
-    handle.setAttribute('aria-label', yes ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
-    handle.querySelector('span').textContent = yes ? '↙' : '⛶';
-    visual.refresh();
-  }
-  $('stageHandle').addEventListener('click', (ev) => {
-    expand(!state.expanded);
-    if (ev.detail > 0) stage.focus({ preventScroll: true });
-  });
-  document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && state.expanded) expand(false);
-  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clock.pause();
   });
@@ -817,11 +814,50 @@ function mount() {
       if (!entry.isIntersecting) clock.pause();
     }).observe(stage);
   }
-  TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
-  TRV.onLang(() => {
-    refresh();
-    expand(state.expanded);
-  });
+
+  // Both languages live in each box. Copy the resolved links before the drawer can open.
+  const drawerEl = $('drawer'), appEl = $('app'), infoBtn = $('infoBtn');
+  function syncEvidence() {
+    const boxes = [...$('evidence').querySelectorAll('.lean')].map((box) => {
+      const copy = box.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      return copy;
+    });
+    $('drawerEvidence').replaceChildren(...boxes);
+  }
+  syncEvidence();
+  new MutationObserver(() => {
+    if (!drawerEl.hidden) syncEvidence();
+  }).observe($('evidence'), { childList: true, subtree: true, characterData: true, attributes: true });
+  infoBtn.addEventListener('click', syncEvidence);
+  TRV.drawer({ drawer: drawerEl, open: infoBtn, close: $('closeInfo') });
+
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // TRV.drawer tries to restore focus while the opener is still inert.
+      if (wasInert) infoBtn.focus();
+    }
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  document.addEventListener('keydown', (event) => {
+    if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1);
+    if (!targets.includes(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
+
+  TRV.onLang(refresh);
   TRV.hudFit();
   if (TRV.still) stage.classList.add('still');
 

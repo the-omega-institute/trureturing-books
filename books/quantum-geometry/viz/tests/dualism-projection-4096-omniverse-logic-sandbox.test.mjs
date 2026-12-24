@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { readLock } from '../../../../tools/node/viz-common.mjs';
+import { readLock, readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
 import {
   cjkLeftovers, overflowX, playsAfter, session, settle, solidPixels, stageFirstChecks,
 } from '../../../../tools/node/viz-testkit.mjs';
@@ -13,6 +14,8 @@ const CARDS = [
   { id: 'four-tier-logic', start: 42 / 63, still: 42 / 63, value: '42 = ¬42' },
   { id: 'formal-audit', start: 2709 / 4095, still: 2709 / 4095, value: '0x999 ↔ 0xA95' },
 ];
+const entry = readRegistry(resolveBook(BOOK)).visualizations.find(v => v.id === ID);
+const { screen, font } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const T = await session();
 const { check, page } = T;
 const equal = (label, actual, expected) => check(label, isDeepStrictEqual(actual, expected),
@@ -22,7 +25,8 @@ const state = () => page.evaluate(() => window.__VIZ_API__.state);
 const text = (id) => page.locator('#' + id).textContent();
 const externalRequests = new Set();
 T.context.on('request', (request) => {
-  if (new URL(request.url()).origin !== T.origin) externalRequests.add(request.url());
+  // session() serves the shared Google Fonts stylesheet locally.
+  if (new URL(request.url()).origin !== T.origin && request.url() !== font['google-fonts-css']) externalRequests.add(request.url());
 });
 
 // Enumerate the independent nibble encoding using base-four strings and
@@ -328,11 +332,95 @@ async function embedChecks(lang, card) {
   if (lang === 'en') equal(label + ' no visible Chinese', await cjkLeftovers(page), []);
 }
 
+async function shellChecks(lang) {
+  const prefix = lang + ' standalone';
+  const shell = await page.evaluate(keys => {
+    const root = getComputedStyle(document.documentElement);
+    const required = [
+      '.app.lab#app > header.top', '.app.lab#app > aside.col.deck#rail', '.app.lab#app > main.center',
+      '.app.lab#app > aside.col.side', '.app.lab#app > footer.rail',
+      '.brand .crumb', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+      '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets.presets.cards', '#presetNote',
+      '#stage canvas.fill#cv', '#stage .scan', '#stage .vig', '#stage .bracket.tl', '#stage .bracket.tr',
+      '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tl .big', '#stage .hud-tl .sub',
+      '#stage .hud-tr', '#stage .hud-bl', '#tour.tour [data-tour="prev"]', '#tour .what', '#tour [data-tour="next"]',
+      'aside.col.side dl.ro#readouts', 'aside.col.side section.panel.sec#evidence',
+      'footer.rail .transport', 'footer.rail .clock', 'footer.rail .keys'
+    ];
+    const all = selector => [...document.querySelectorAll(selector)];
+    const boxes = all('aside.col.side #evidence .lean');
+    const badges = { lean: 'LEAN ✓', frozen: 'FROZEN', num: 'NUM', model: 'MODEL', argued: 'ARGUED', open: 'OPEN' };
+    return {
+      tokens: Object.fromEntries(keys.map(key => [key, root.getPropertyValue('--tr-' + key).trim()])),
+      missing: required.filter(selector => !document.querySelector(selector)),
+      appChildCount: document.getElementById('app').childElementCount,
+      center: all('main.center > *').map(el => el.id || el.className),
+      cards: Object.fromEntries(all('#presets [data-preset]').map(el => [el.dataset.preset, {
+        zh: el.querySelector('.cn.zh').textContent, en: el.querySelector('.cn.en').textContent
+      }])),
+      visible: boxes.some(box => {
+        const r = box.getBoundingClientRect();
+        return box.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && r.width > 0 && r.height > 0 &&
+          box.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      }),
+      tiers: boxes.every(box => {
+        const tier = box.classList[1] || 'lean';
+        return box.classList.length <= 2 && Object.hasOwn(badges, tier) &&
+          box.querySelector('.ok')?.textContent.trim() === badges[tier];
+      }),
+      gids: all('#evidence [data-lean-gid]').map(a => a.dataset.leanGid).sort(),
+      opener: [!TRV.embed, all('[id="infoBtn"]').length, all('aside.col.side #evidence #infoBtn').length],
+      forbidden: all('#palette, .tr-paper, #stage.is-expanded, #stageHandle[aria-expanded]').length
+    };
+  }, Object.keys(screen));
+  equal(prefix + ' uses all 22 screen tokens', [Object.keys(shell.tokens).length, shell.tokens], [22, screen]);
+  equal(prefix + ' has all shell components', shell.missing, []);
+  equal(prefix + ' has exactly five direct children in #app', shell.appChildCount, 5);
+  equal(prefix + ' stage and tour order', shell.center, ['stage', 'tour']);
+  equal(prefix + ' bilingual preset titles match the registry', shell.cards, entry.preset_titles);
+  equal(prefix + ' visible evidence with single-tier badges', [shell.visible, shell.tiers], [true, true]);
+  equal(prefix + ' has 22 Lean links in evidence', shell.gids.length, 22);
+  equal(prefix + ' lists the registered Lean links once', shell.gids, entry.lean.map(link => link.gid).sort());
+  equal(prefix + ' has one theory button in Evidence', shell.opener, [true, 1, 1]);
+  equal(prefix + ' has no palette or fullscreen override', shell.forbidden, 0);
+
+  const drawer = page.locator('#drawer');
+  const modalState = () => page.locator('#app').evaluate(app => [app.inert, app.getAttribute('aria-hidden'), document.activeElement.id]);
+  check(prefix + ' starts with a hidden drawer', await drawer.evaluate(el => el.hidden));
+  await page.locator('#infoBtn').click();
+  const sheet = drawer.locator('.sheet[role="dialog"][aria-modal="true"][aria-labelledby="drawerTitle"]');
+  check(prefix + ' shows the disclaimer', await sheet.isVisible() &&
+    (await sheet.innerText()).includes(lang === 'zh' ? '不是证明' : 'not a proof'));
+  check(prefix + ' centers the theory dialog on both axes', await sheet.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 && r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }));
+  equal(prefix + ' opens on Close with an inert background', await modalState(), [true, 'true', 'drawerClose']);
+  equal(prefix + ' mirrors the evidence and links', await drawer.locator('.lean').allTextContents(),
+    await page.locator('#evidence .lean').allTextContents());
+  equal(prefix + ' has 22 Lean links in the drawer', await drawer.locator('[data-lean-gid]').count(), 22);
+  equal(prefix + ' mirrors all Lean IDs', await drawer.locator('[data-lean-gid]').evaluateAll(links =>
+    links.map(link => link.dataset.leanGid).sort()), shell.gids);
+  equal(prefix + ' strips cloned IDs', await drawer.locator('#drawerEvidence [id]').count(), 0);
+  equal(prefix + ' has no duplicate IDs', await page.locator('[id]').evaluateAll(nodes =>
+    nodes.length - new Set(nodes.map(el => el.id)).size), 0);
+  const last = sheet.locator(':is(a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex]):not([tabindex="-1"]):visible').last();
+  await page.keyboard.press('Shift+Tab');
+  check(prefix + ' Shift+Tab wraps to the last visible control', await last.evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  equal(prefix + ' Tab wraps to Close', await modalState(), [true, 'true', 'drawerClose']);
+  await page.keyboard.press('Escape');
+  equal(prefix + ' Escape closes the dialog and restores focus', [await drawer.evaluate(el => el.hidden), ...await modalState()],
+    [true, false, null, 'infoBtn']);
+}
+
 try {
   for (const lang of ['zh', 'en']) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await T.goto(BOOK, ID, '?lang=' + lang);
     await settle(page);
+    await shellChecks(lang);
     if (lang === 'zh') {
       await arithmeticChecks();
       if (T.results.some(({ ok }) => !ok)) break;
@@ -353,6 +441,6 @@ try {
   check('browser suite completes', false, error.stack || String(error));
 } finally {
   equal('no console errors, page errors, HTTP errors or failed requests', T.errors, []);
-  equal('no external requests from either language', [...externalRequests], []);
+  equal('no unexpected external requests from either language', [...externalRequests], []);
   await T.finish();
 }

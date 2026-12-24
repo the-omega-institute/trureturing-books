@@ -518,7 +518,11 @@ if (typeof window !== 'undefined') {
     if (changeView) sc.view(logicViews[tier], 0);
     seek({ boolean: 8 / 15, orthomodular: 0, klein: 42 / 63, sedenion: 0 }[tier]);
   }
-  const lensChips = kit.chips($('lensToggle'), 'lens', (lens) => { S.lens = lens; paint(); });
+  const lensChips = kit.chips($('lensToggle'), 'lens', (lens) => {
+    S.lens = lens;
+    $('lensPill').textContent = lens.toUpperCase();
+    paint();
+  });
   const logicChips = kit.chips($('logicToggle'), 'logic', setLogic);
   const bracketChips = kit.chips($('brackets'), 'bracket', (bracket) => seek(bracket === 'left' ? 0 : 1));
   $('spineBtn').addEventListener('click', (event) => pickSpacetimeExample(event, 42));
@@ -636,12 +640,53 @@ if (typeof window !== 'undefined') {
     sc.refresh();
   }
   const cards = kit.cards($('presets'), { presets, notes, noteEl: $('presetNote'), tour: $('tour'), onPick: applyPreset });
-  TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('drawerClose') });
+
+  // Both languages live in each box. Copy the resolved links before the drawer can open.
+  const drawerEl = $('drawer'), appEl = $('app'), infoBtn = $('infoBtn');
+  function syncEvidence() {
+    const boxes = [...$('evidence').querySelectorAll('.lean')].map((box) => {
+      const copy = box.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      return copy;
+    });
+    $('drawerEvidence').replaceChildren(...boxes);
+  }
+  syncEvidence();
+  new MutationObserver(() => {
+    if (!drawerEl.hidden) syncEvidence();
+  }).observe($('evidence'), { childList: true, subtree: true, characterData: true, attributes: true });
+  infoBtn.addEventListener('click', syncEvidence);
+  TRV.drawer({ drawer: drawerEl, open: infoBtn, close: $('drawerClose') });
+
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // TRV.drawer tries to restore focus while the opener is still inert.
+      if (wasInert) infoBtn.focus();
+    }
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  document.addEventListener('keydown', (event) => {
+    if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1);
+    if (!targets.includes(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
 
   window.__VIZ_API__ = Object.freeze({
     math, audit: math.audit,
     presets: Object.freeze(Object.keys(presets)),
-    leanGids: Object.freeze([...document.querySelectorAll('[data-lean-gid]')].map((a) => a.dataset.leanGid)),
+    leanGids: Object.freeze([...$('evidence').querySelectorAll('[data-lean-gid]')].map((a) => a.dataset.leanGid)),
     get state() {
       return { preset: S.preset, lens: S.lens, logic: S.logic, bracket: isLogic('sedenion') ? currentBracket() : null,
         progress: clock.t, playing: clock.playing, logicIndex: logicIndex(),
