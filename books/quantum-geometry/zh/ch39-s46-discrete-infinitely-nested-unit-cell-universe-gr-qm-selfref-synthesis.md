@@ -285,6 +285,12 @@ $$
 4. **标准模型手征物质质量谱与定量宇宙学密度参数（$\Omega_b, \Omega_c, \Omega_\Lambda$）**：从三阶零空间与 `ChairTile64`—$\mathcal{K}_{16}$ 跨尺度重整群无自由参数定量算出三代夸克／轻子质量比、规范耦合常数跑动及普朗克卫星实测宇宙学组分，严格保持开放。
 :::
 
+上面第 1 项问的是无穷嵌套极限。对固定晶格上的线性规则，精确各向同性的问题已有答案（`手工推导`）。设维数 $d \ge 2$，规则线性、平移不变（或以有限超胞为周期）、作用范围有限，每个原胞只有有限个分量，且特征多项式不恒为零。那么除频率为常数的平带外，没有一条连续色散分支在一切方向上只依赖 $\lvert\mathbf{k}\rvert$，尤其没有在一切方向上精确成立的 $\omega = c\lvert\mathbf{k}\rvert$（$c \ne 0$）。
+
+证明如下。令 $\lambda = e^{-i\omega}$，特征方程是有限和 $\sum_{\mathbf{m}} p_{\mathbf{m}}(\lambda)e^{i\mathbf{m}\cdot\mathbf{k}} = 0$。若分支各向同性，则在球面 $\lvert\mathbf{k}\rvert = r$ 上 $\lambda$ 取同一个值，等式对整个球面成立。取正交单位向量 $\mathbf{u},\mathbf{v}$，使各个 $\mathbf{v}\cdot\mathbf{m}$ 互不相同。由解析延拓，等式对 $\mathbf{k} = r(\cosh\sigma\,\mathbf{u} + i\sinh\sigma\,\mathbf{v})$ 也成立。当 $\sigma \to +\infty$ 时，$\mathbf{v}\cdot\mathbf{m}$ 最小的一项压倒其余各项，所以它的系数为零。逐项去掉，便得全部 $p_{\mathbf{m}}(\lambda) = 0$。满足这一条件的 $\lambda$ 只有有限多个，而分支随 $r$ 连续，故 $\lambda$ 为常数。
+
+因此在这类规则中，固定晶格距下的非平凡各向同性至多是近似的。布尔扩张 $\mathsf{stepChair64}$ 不是线性规则，无穷嵌套极限也没有有限超胞，两者都不在上述结论的范围内。第 1 项仍为 `OPEN`。
+
 ::: {.remark #rem-ch39-nested-universe-epistemic-boundary title="计算空间与元胞自动机物理、雷杰离散曲率、重整化群、关系量子力学及无时间佩奇—伍特斯机制经典文献归属与四层认识论封账"}
 本节作为第三十九章多尺度原胞宇宙综合节（紧邻 §39.17 候选可检验签名与 §39.18 静止枢纽 `42` 牛角环面外翻动力学之前），严格执行全书四层认识论边界契约（对应原始命题总账 **[A203](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-212`］；外部物理学、数学与自动机文献归属第 3 款，连续洛伦兹对称性、动力学源耦合与爱因斯坦场方程、玻恩测度与标准模型／宇宙学参数导出于第 4 款与 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born] 严格标为 `OPEN`）：
 
