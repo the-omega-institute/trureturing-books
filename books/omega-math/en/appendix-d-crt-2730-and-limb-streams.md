@@ -53,7 +53,7 @@ The key fact is that $B_{2k}$ plus the sum of $1/p$ over the primes $p$ with $(p
 
 For $2k=12$ the right-hand side is the product of the five primes above, so $\operatorname{den}(B_{12})=2730$, in agreement with $B_{12}=-691/2730$.
 
-The integrality statement of the von Staudt–Clausen theorem says one thing more than the denominator formula. This book cites it as a `literature result`; it has no corresponding frozen declaration. For every $k\ge1$,
+The integrality statement of the von Staudt–Clausen theorem says one thing more than the denominator formula. This book cites it as a `literature result`; it has no corresponding frozen declaration. A fixed revision of Mathlib contains a formal proof, [`vonStaudt_clausen`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Bernoulli.lean#L663), which this book does not count as Lean verification. For every $k\ge1$,
 
 $$
 B_{2k}+\sum_{\substack{p\text{ prime}\\(p-1)\mid 2k}}\frac1p\in\mathbb Z .

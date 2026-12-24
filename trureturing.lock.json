@@ -2173,6 +2173,14 @@
       "line": 124,
       "signature": "theorem eq_cos_of_quadratic_germ {f : ℝ → ℝ} {k : ℝ} (hbound : ∀ t, |f t| ≤ 1) (hdup : ∀ t, f (2 * t) = 2 * (f t) ^ 2 - 1) (hgerm : (fun t => f t - (1 - (k ^ 2 / 2) * t ^ 2)) =o[𝓝 0] (fun t => t ^ 2)) (t : ℝ) : f t = Real.cos (k * t)"
     },
+    "D5/S3/Analytic/ExponentialGramWeightedEvaluation.weightedEnergy_eq_gram": {
+      "module": "D5/S3/Analytic/ExponentialGramWeightedEvaluation",
+      "name": "ExponentialGramWeightedEvaluation.weightedEnergy_eq_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:6edd0830391b0309ff72e37d47bae052354c659b5e60df33cdef40f87aa1dcdb",
+      "line": 219,
+      "signature": "theorem weightedEnergy_eq_gram (h : ℝ) (ω : ι → ℝ) (hh : 0 < h) (a : ι → ℂ) : IntegrableOn (weightedDensity h ω a) (Ioi 0) ∧ (weightedEnergy h ω a : ℂ) = star a ⬝ᵥ (gram h ω *ᵥ a)"
+    },
     "D5/S3/Analytic/ExponentialSum/DescartesRule.exact_sign": {
       "module": "D5/S3/Analytic/ExponentialSum/DescartesRule",
       "name": "D5.S3.Analytic.ExponentialSum.DescartesRule.exact_sign",
@@ -55421,6 +55429,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.zeta_cumulative_count_coarse": {
+      "module": "D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness",
+      "name": "D5.S3.Weil.ZeroData.ZetaOrdinatePhaseStiffness.zeta_cumulative_count_coarse",
+      "kind": "theorem",
+      "statement_id": "sha256:db98ff88be6429dab56834efa0a55e511b131f3367a976b968c394bd393f4c2b",
+      "line": 128,
+      "signature": "lemma zeta_cumulative_count_coarse : ∃ U D : ℝ, 1 < U ∧ 0 ≤ D ∧ ∀ Y, U ≤ Y → |(Zeta23.Ncount 0 Y : ℝ) - (1/(2*Real.pi))*Y*Real.log Y| ≤ D*Y"
     },
     "D5/S3/Weil/ZeroData/ZetaOrdinateReflectionTransfer.actual_reflection_bound": {
       "module": "D5/S3/Weil/ZeroData/ZetaOrdinateReflectionTransfer",
