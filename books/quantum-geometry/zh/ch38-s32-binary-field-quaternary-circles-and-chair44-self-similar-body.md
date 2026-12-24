@@ -204,7 +204,7 @@ $$
 
 $L^jTL^{-j}$ 平移 $L^j(1)$，所以能作全部八种异或平移。每个不同端点的有序对 $(G,P)$ 恰由一种 $x\mapsto G\oplus L^j x$（$0\le j<7$）从 $(0,1)$ 送达，取 $L^j(1)=G\oplus P$ 即可。于是 $8\times7$ 个变换逐一对应 $56$ 格，$T$ 与 $L$ 生成的置换群在八个编号上 $2$-传递。置换群 $2$-传递时，协变性迫使这些格的系数相等，信道只能是某个 $\Phi_c$（[`covariantDephasing_eq_uniform_iff`](lean:D5/S3/Quantum/Measurement/Dephasing/TwoTransitiveDephasing.covariantDephasing_eq_uniform_iff)）。
 
-单个置换办不到。它生成的循环群若传递，便恰有八个元素，少于 $56$ 格，所以不是 $2$-传递的（手工推导），总有不是 $\Phi_c$ 的协变信道（[`covariantDephasing_eq_uniform_iff`](lean:D5/S3/Quantum/Measurement/Dephasing/TwoTransitiveDephasing.covariantDephasing_eq_uniform_iff)）。具体的例子也写得出来。若有多个轨道，将一个轨道和它的补集分成两块再捏合就与它交换。若是一个八循环，沿环均匀随机选用相邻配对的两种交错分法，按所选对捏合。相邻相干保留一半，非邻相干全消失，平均信道仍与八循环交换。
+单个置换办不到。它生成的循环群总不是 $2$-传递的：即使传递，也恰有八个元素，少于 $56$ 格（手工推导）。所以总有不是 $\Phi_c$ 的协变信道（[`covariantDephasing_eq_uniform_iff`](lean:D5/S3/Quantum/Measurement/Dephasing/TwoTransitiveDephasing.covariantDephasing_eq_uniform_iff)）。具体的例子也写得出来。若有多个轨道，将一个轨道和它的补集分成两块再捏合就与它交换。若是一个八循环，沿环均匀随机选用相邻配对的两种交错分法，按所选对捏合。相邻相干保留一半，非邻相干全消失，平均信道仍与八循环交换。
 
 **三轴从哪里来？** 换码可在任意 $d\ge1$ 位上施行，给出 $4^d-2^d$ 个非对角格。沿用 [§32.9.1](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md#sec-ch32-09-1) 的条件，要求整个二向量空间和向量空间线性同构，$\binom d2=d$ 才选出 $d=3$ 和 $4^3=64$。下面固定三轴，改变格块的尺度。
 
