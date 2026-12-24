@@ -3,7 +3,7 @@
 
    What each scene shows and where it rests
    (all in chapter 1 of the book, section numbers of the chapter):
-     kernel   1.1: the bare CIC kernel, its three primitives and four reductions βδιζ, Nat = zero | succ; the
+     kernel   1.1: the bare CIC kernel, its three core primitives and four main reductions βδιζ, Nat = zero | succ; the
               metatheory is the literature result of rem-ch01-cic-hedberg-literature (argued).
      fees     1.1: the three classical axioms Classical.choice, Quot.sound, propext and how they enter (argued);
               decidable equality of exact fractions by cross-multiplication (the Omega.Ratio.Equivalent rule of
@@ -173,9 +173,9 @@ SCENES.kernel = S => {
   const a = clamp((S.u - lineAt(S, 0).s + 0.3) / 0.7) * clamp((S.d - S.u) / 0.5);
   if (a <= 0) return;
   badgeQ(S, [[0, null, 'argued']]);
-  /* left: the three primitives */
+  /* left: the three core primitives */
   const pa = a * at(S, 0, 0.6);
-  panel(140, 190, 940, 380, pa, C.cyan, 'BARE CIC · 裸内核 · 3 PRIMITIVES');
+  panel(140, 190, 940, 380, pa, C.cyan, 'BARE CIC · 裸内核 · 3 CORE PRIMITIVES');
   PRIMS.forEach(([g, sig, cap, ph], i) => {
     const ra = a * Q(S, 1, ph, 0.5), y = 290 + i * 96;
     if (ra <= 0.003) return;
@@ -183,9 +183,9 @@ SCENES.kernel = S => {
     txt(sig, 280, y - 4, { size: 30, fam: F.math, w: 700, c: C.white, a: ra });
     txt(cap, 280, y + 30, { size: 20, fam: F.zh, w: 700, c: C.dim, a: ra });
   });
-  /* left bottom: the four reductions */
-  const rp = a * Q(S, 1, 'Four rules', 0.5);
-  txt('4 REDUCTIONS · 四条归约', 140, 618, { size: 18, fam: F.mono, w: 700, c: C.cyan, a: rp, ls: 2 });
+  /* left bottom: the four main reductions */
+  const rp = a * Q(S, 1, 'Four main rules', 0.5);
+  txt('4 MAIN REDUCTIONS · 四条主要归约', 140, 618, { size: 18, fam: F.mono, w: 700, c: C.cyan, a: rp, ls: 2 });
   RULES.forEach(([g, cap, ph], i) => {
     const ra = a * Q(S, 1, ph, 0.4), x = 140 + i * 240;
     if (ra <= 0.003) return;

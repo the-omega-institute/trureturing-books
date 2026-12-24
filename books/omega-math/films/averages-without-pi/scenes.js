@@ -321,7 +321,7 @@ SCENES.dims = S => {
   badgeQ(S, [[0, null, 'argued']]);
   const cols = [
     { x: 120, t: 'S¹ · circle · 圆周', rows: [['Γ(½)² = π', C.white], ['σ(S¹) = 2π', C.white], ['π cancels', C.cyan], ['abelian · 交换群', C.mag]], r: at(S, 0, 0.5) },
-    { x: 690, t: 'S² · two-sphere · 二维球面', rows: [['Γ(½)³ = π√π', C.white], ['σ(S²) = 4π', C.white], ['√π left over', C.mag], ['not a group · 不是群', C.mag]], r: Q(S, 0, 'the two-sphere', 0.5) },
+    { x: 690, t: 'S² · two-sphere · 二维球面', rows: [['Γ(½)³ = π√π', C.white], ['σ(S²) = 4π', C.white], ['√π cancels · (2m + 1)!!', C.cyan], ['not a group · 不是群', C.mag]], r: Q(S, 0, 'the two-sphere', 0.5) },
     { x: 1260, t: 'S³ · three-sphere · 三维球面', rows: [['Γ(½)⁴ = π²', C.white], ['σ(S³) = 2π²', C.white], ['(m + 1)! · whole', C.cyan], ['SU(2) · non-abelian', C.now]], r: at(S, 1, 0.5) }
   ];
   cols.forEach((c, i) => {
