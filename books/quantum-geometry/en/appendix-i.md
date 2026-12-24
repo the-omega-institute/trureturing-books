@@ -553,7 +553,7 @@ $$
 
 give a setting with $\sigma^\pm=T(I\pm A)/2$. For two different ones $\operatorname{Tr}(T_iA_j)=0$ and $\operatorname{Tr}(T_iA_iA_j)=2\varphi_i(x^{(j)})=0$. For every diagonal $T$ with $(\ast)$ we have $\operatorname{Tr}(TA)=\sum_k(T_k-T_{-k})x^{(i)}_k=0$, because $\sum_kx^{(i)}_k=0$.
 
-**Settings with zero diagonal.** Take pairwise disjoint index pairs $e$, each with a phase $\zeta_e$ and a weight $t_e>0$, such that $\sum_et_e=1$. Let $A=\sum_eL_e(\zeta_e)$, and let $T$ have the entry $t_e$ at both indices of $e$ and zero at all other indices. Then $A^2$ is the projection onto the support of $T$, $A$ commutes with $T$, $\operatorname{Tr}T=2$ and $\operatorname{Tr}(TA)=0$, so this is a setting. If $T$ satisfies $(\ast)$, it is uncorrelated with the diagonal settings above: both traces $\operatorname{Tr}(T_iA_j)$ vanish, and so does the trace of a diagonal matrix times a matrix with zero diagonal. Two settings with zero diagonal are uncorrelated if and only if, for the weights $t_e$ of each of them,
+**Settings with zero diagonal.** Take pairwise disjoint index pairs $e$, each with a phase $\zeta_e$ and a weight $t_e>0$, such that $\sum_et_e=1$. Let $A=\sum_eL_e(\zeta_e)$, and let $T$ have the entry $t_e$ at both indices of $e$ and zero at all other indices. Then $A^2$ is the projection onto the support of $T$, $A$ commutes with $T$, $\operatorname{Tr}T=2$ and $\operatorname{Tr}(TA)=0$, so $\sigma^\pm=T(I\pm A)/2$ gives a setting. If $T$ satisfies $(\ast)$, it is uncorrelated with the diagonal settings above: both traces $\operatorname{Tr}(T_iA_j)$ vanish, and so does the trace of a diagonal matrix times a matrix with zero diagonal. Two settings with zero diagonal are uncorrelated if and only if, for the weights $t_e$ of each of them,
 
 $$
 \sum_et_e\operatorname{Re}(\zeta_e\bar\zeta'_e)=0,
@@ -584,7 +584,7 @@ The set $P_j^s$ has $h$ disjoint pairs. They cover $-sj$ and all $sl$ with $l\ne
 
 There are on average two settings for each pair, so the total is again $d(d-1)$.
 
-**The total.** In all three cases we obtain $d(d-1)+(q-1)=d^2-\frac{d+3}2$ pairwise uncorrelated settings. The $T_i$ span the space of all diagonal matrices with $(\ast)$, of dimension $q+2$: the single blocks $\{j,-j\}$ give $E_{jj}+E_{-j,-j}$, the sum of a setting with positive difference and one with negative difference then gives $E_{00}$, and finally we obtain $\sum_j(E_{jj}-E_{-j,-j})$. By item 1 the family therefore attains $d^2-m$ and no setting can be added to it. A larger number requires other matrices $T_i$. This completes the proof.
+**The total.** In all three cases we obtain $d(d-1)+(q-1)=d^2-\frac{d+3}2$ pairwise uncorrelated settings. The $T_i$ span the space of all diagonal matrices with $(\ast)$, of dimension $q+2$: the single blocks $\{j,-j\}$ give $E_{jj}+E_{-j,-j}$, the sum of a setting with positive difference and one with negative difference then gives $E_{00}$, and finally we obtain $\sum_j(E_{jj}-E_{-j,-j})$. By item 1 the family therefore attains $d^2-m$ and no setting can be added to it. A family with more settings must have $m<q+2$. This completes the proof.
 
 ### I.12.3 At Most Twenty-Two Settings in Dimension Five {#sec-appendix-i-12-3}
 
