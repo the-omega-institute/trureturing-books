@@ -379,6 +379,30 @@ For left margins $(1,1,1,1)$ and right margins $(4,2,2,2)$ at $D=7$, every feasi
 
 The criterion uses the complementary pair. For the preceding $(3,2,2,2)$ right margins with all left margins one at $D=7$, opposite capacities sum to $13$, so no pair can have both capacities at least $7$. The finite shift certificate above still applies and gives step four.
 
+A complementary pair can coexist with an arbitrarily late first width as the dimension grows. In the wall-free Manhattan model with whole source blocks, take a positive integer $m$, put left margin one on each of the $m+1$ axes, and take right margins $(m+1,2,\ldots,2)$ with $D=2m+1$.
+
+::: {.theorem #thm-ch38-cooperative-fill-complementary-family lean="D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset.explicit_family_profile" title="Exact first widths in a complementary margin family"}
+Put $\varepsilon=0$ for odd $m$ and $\varepsilon=1$ for even $m$. For a natural radius $r$, the centered score is $P(r)=0$ at even radii and $P(r)=-\max(m-r,\varepsilon)$ at odd radii. With $k=m+1$, the least attainable full tick is given by
+
+$$
+2F_{r+1}=2(r+1)D-kr+P(r).
+$$
+
+The least step is $p=1$ for odd $m$ and $p=2$ for even $m$. For positive integer step $s$, positive integer starting width $B$, and nonnegative integer gain $a$, the recurrence $F_{b+s}=F_b+a$ holds for every $b\ge B$ exactly when
+
+$$
+p\mid s\ \land\ m-\varepsilon\le B\ \land\ 2a=(3m+1)s .
+$$
+:::
+
+::: {.proof}
+A direction is feasible if its first sign is positive or all its last $m$ signs are positive. The two cases give the smaller of $y_0-\sum_{j>0}|y_j|$ and $-y_0+\sum_{j>0}y_j$ as the adverse score. At odd radius the first term is at most $r-m$. The sum of the two terms is nonpositive. For even $m$ the second term is odd, so whenever the first term is nonnegative, the second is at most $-1$. Taking all tail coordinates one and $y_0=\min(r,m-\varepsilon)$ attains the bound. The complementary classifier transfers the score and first maximizing odd radius to the tick and shift formulas.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The first width is $m$ along the odd values of $m$, even within the period-one case. This varies the dimension and the rectangle. Each fixed dimension still satisfies the explicit stabilization bound above.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
