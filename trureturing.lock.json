@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "af912644e6e8a4fab744c88699ad78ad3b30a2e9",
-  "pinned_at": "2026-12-24T09:43:46Z",
+  "commit": "69e7cfab792acccf30155e8e621d4787df09fc0c",
+  "pinned_at": "2026-12-24T10:15:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -347,6 +347,32 @@
       "line": 48,
       "signature": "theorem self_application_fragment_package (f : Y → Y) (g : A → A → Y) : (∀ a : A, diagonal f g a = f (g a a)) ∧ (IsEscaped f g ↔ diagonal f g ∉ Set.range g) ∧ ((∀ y, f y ≠ y) → ∀ h : A → A → Y, IsEscaped f h) ∧ (∃ (f₀ : Bool → Bool) (g₀ : Unit → Unit → Bool), ¬ IsEscaped f₀ g₀)",
       "axioms": []
+    },
+    "D5/S0/Diagonal/Lawvere/UniversalDiagonalTable.exists_universal_table_iff_card_le": {
+      "module": "D5/S0/Diagonal/Lawvere/UniversalDiagonalTable",
+      "name": "D5.S0.Diagonal.Lawvere.UniversalDiagonalTable.exists_universal_table_iff_card_le",
+      "kind": "theorem",
+      "statement_id": "sha256:7ae557700005762ad001403067d9f36ed0e8c18c964837f53147fb98365b1985",
+      "line": 72,
+      "signature": "theorem exists_universal_table_iff_card_le {A : Type u} {B : Type v} [Finite B] [Nonempty B] : (∃ T : A → A → B, ∀ σ : B → B, (∃ y, σ y = y) → ∃ p, ∀ a, T p a = σ (T a a)) ↔ ((Nat.card B ^ Nat.card B - (Nat.card B - 1) ^ Nat.card B : ℕ) : ℕ∞) ≤ ENat.card A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Diagonal/Lawvere/UniversalDiagonalTable.exists_universal_table_iff_surjection": {
+      "module": "D5/S0/Diagonal/Lawvere/UniversalDiagonalTable",
+      "name": "D5.S0.Diagonal.Lawvere.UniversalDiagonalTable.exists_universal_table_iff_surjection",
+      "kind": "theorem",
+      "statement_id": "sha256:7ae557700005762ad001403067d9f36ed0e8c18c964837f53147fb98365b1985",
+      "line": 23,
+      "signature": "theorem exists_universal_table_iff_surjection {A : Type u} {B : Type v} : (∃ T : A → A → B, ∀ σ : B → B, (∃ y, σ y = y) → ∃ p, ∀ a, T p a = σ (T a a)) ↔ ∃ f : A → {σ : B → B // ∃ y, σ y = y}, Function.Surjective f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk": {
       "module": "D5/S0/Diagonal/RecursivePageTable",
@@ -728,6 +754,19 @@
       "statement_id": "sha256:cf0763f662c3655d58498aab971b6b3dffda7be473d5796c52d3433acb494308",
       "line": 46,
       "signature": "theorem golden_hurwitz_bound (q : ℚ) : 1 / (Real.sqrt 5 * (q.den : ℝ) ^ 2 + q.den) < |Real.goldenRatio - q|"
+    },
+    "D5/S1/Digit/WordCutCount.cut_coincidences_and_count": {
+      "module": "D5/S1/Digit/WordCutCount",
+      "name": "D5.S1.Digit.WordCutCount.cut_coincidences_and_count",
+      "kind": "theorem",
+      "statement_id": "sha256:7ad35257579ea252349346a441d25bcc433d17fca20a5305cf34447bc7e82900",
+      "line": 81,
+      "signature": "theorem cut_coincidences_and_count (B N w : ℕ) (hw : w < B ^ N) : (∀ c d : ℕ, c < d → d ≤ N → (cut B N w c = cut B N w d ↔ d ≤ N - (Nat.digits B w).length)) ∧ ((Finset.range (N + 1)).image (cut B N w)).card = (Nat.digits B w).length + 1 ∧ (1 ≤ N → (Set.InjOn (cut B N w) (Finset.range (N + 1)) ↔ B ^ (N - 1) ≤ w))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Digit/ZeckendorfAvoidanceCount.uniform_avoidance_count": {
       "module": "D5/S1/Digit/ZeckendorfAvoidanceCount",
@@ -11530,6 +11569,32 @@
       "statement_id": "sha256:c5e0287e0868315896bbdd43d9d8673d9ce125b8006ad34a64f8b631158e87c6",
       "line": 43,
       "signature": "theorem nonnegative_at_nearest_residue {J : Type*} (p u : J → ℤ) (nonnegative : ∀ j, 0 ≤ p j) {b t : ℤ} (hb : 0 < b) (ht : 0 ≤ t) : let q"
+    },
+    "D5/S3/Combinatorics/OrderedTrees/BracketingSeparation.exists_positions_separating": {
+      "module": "D5/S3/Combinatorics/OrderedTrees/BracketingSeparation",
+      "name": "D5.S3.Combinatorics.OrderedTrees.BracketingSeparation.exists_positions_separating",
+      "kind": "theorem",
+      "statement_id": "sha256:66ec3026b4ff20499fc519e153031a2944925ce947a8f4837429557c656520af",
+      "line": 195,
+      "signature": "theorem exists_positions_separating {m : ℕ} {S T : BinaryTree Unit} (hS : S.numLeaves = m) (hT : T.numLeaves = m) (hST : S ≠ T) : ∃ i j k : Fin m, i < j ∧ j < k ∧ ((∀ (G : Type u) [MulOneClass G] (u v w : G), bracketedProduct S (tripleInput i j k u v w) = u * v * w ∧ bracketedProduct T (tripleInput i j k u v w) = u * (v * w)) ∨ (∀ (G : Type u) [MulOneClass G] (u v w : G), bracketedProduct S (tripleInput i j k u v w) = u * (v * w) ∧ bracketedProduct T (tripleInput i j k u v w) = u * v * w))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/OrderedTrees/BracketingSeparation.ncard_bracketedProduct": {
+      "module": "D5/S3/Combinatorics/OrderedTrees/BracketingSeparation",
+      "name": "D5.S3.Combinatorics.OrderedTrees.BracketingSeparation.ncard_bracketedProduct",
+      "kind": "theorem",
+      "statement_id": "sha256:66ec3026b4ff20499fc519e153031a2944925ce947a8f4837429557c656520af",
+      "line": 239,
+      "signature": "theorem ncard_bracketedProduct (G : Type u) [MulOneClass G] {m : ℕ} (hm : 1 ≤ m) : ((∀ u v w : G, u * v * w = u * (v * w)) → {f : (Fin m → G) → G | ∃ T : BinaryTree Unit, T.numLeaves = m ∧ bracketedProduct T = f}.ncard = 1) ∧ ((∃ u v w : G, u * v * w ≠ u * (v * w)) → {f : (Fin m → G) → G | ∃ T : BinaryTree Unit, T.numLeaves = m ∧ bracketedProduct T = f}.ncard = catalan (m - 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Partitions/ColouredEulerLedger.coloured_coefficient": {
       "module": "D5/S3/Combinatorics/Partitions/ColouredEulerLedger",
@@ -27832,6 +27897,53 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Observer/GoldenCoding/BaseReadingSequences.eventually_reading_eq_left": {
+      "module": "D5/S3/Observer/GoldenCoding/BaseReadingSequences",
+      "name": "D5.S3.Observer.GoldenCoding.BaseReadingSequences.eventually_reading_eq_left",
+      "kind": "theorem",
+      "statement_id": "sha256:570422ca04deda01be6a61cbb339217ce22d3f5bb7f461fda7f22affb5048da7",
+      "line": 104,
+      "signature": "theorem eventually_reading_eq_left (β x : ℝ≥0) (k : ℕ) : ∀ᶠ y in 𝓝[<] x, readingSequence β y k = leftReadingSequence β x k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/GoldenCoding/BaseReadingSequences.pairwiseConsistent_classification": {
+      "module": "D5/S3/Observer/GoldenCoding/BaseReadingSequences",
+      "name": "D5.S3.Observer.GoldenCoding.BaseReadingSequences.pairwiseConsistent_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:570422ca04deda01be6a61cbb339217ce22d3f5bb7f461fda7f22affb5048da7",
+      "line": 158,
+      "signature": "theorem pairwiseConsistent_classification (hβ : 1 < β) : (∀ x : ℝ≥0, PairwiseConsistent β (readingSequence β x)) ∧ (∀ x : ℝ≥0, 0 < x → PairwiseConsistent β (leftReadingSequence β x)) ∧ (∀ x : ℝ≥0, 0 < x → (∃ l m : ℕ, β ^ l * x = m) → ∀ y : ℝ≥0, readingSequence β y ≠ leftReadingSequence β x) ∧ ∀ n : ℕ → ℕ, PairwiseConsistent β n → ((∃! x : ℝ≥0, readingSequence β x = n) ∧ ¬ ∃ x : ℝ≥0, 0 < x ∧ (∃ l m : ℕ, β ^ l * x = m) ∧ leftReadingSequence β x = n) ∨ ((∃! x : ℝ≥0, 0 < x ∧ (∃ l m : ℕ, β ^ l * x = m) ∧ leftReadingSequence β x = n) ∧ ¬ ∃ x : ℝ≥0, readingSequence β x = n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/GoldenCoding/BaseReadingSequences.pairwiseConsistent_classification_of_irrational_pow": {
+      "module": "D5/S3/Observer/GoldenCoding/BaseReadingSequences",
+      "name": "D5.S3.Observer.GoldenCoding.BaseReadingSequences.pairwiseConsistent_classification_of_irrational_pow",
+      "kind": "theorem",
+      "statement_id": "sha256:570422ca04deda01be6a61cbb339217ce22d3f5bb7f461fda7f22affb5048da7",
+      "line": 216,
+      "signature": "theorem pairwiseConsistent_classification_of_irrational_pow (hβ : 1 < β) (hirr : ∀ k : ℕ, 1 ≤ k → Irrational ((β : ℝ) ^ k)) : (∀ x : ℝ≥0, PairwiseConsistent β (readingSequence β x)) ∧ (∀ l m : ℕ, 1 ≤ m → PairwiseConsistent β (loweredReadingSequence β l m) ∧ ∀ x : ℝ≥0, readingSequence β x ≠ loweredReadingSequence β l m) ∧ ∀ n : ℕ → ℕ, PairwiseConsistent β n → ((∃! x : ℝ≥0, readingSequence β x = n) ∧ ¬ ∃ p : ℕ × ℕ, 1 ≤ p.2 ∧ loweredReadingSequence β p.1 p.2 = n) ∨ ((∃! p : ℕ × ℕ, 1 ≤ p.2 ∧ loweredReadingSequence β p.1 p.2 = n) ∧ ¬ ∃ x : ℝ≥0, readingSequence β x = n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/GoldenCoding/GoldenRationalShellRigidity.golden_ratio_positive_power_irrational": {
+      "module": "D5/S3/Observer/GoldenCoding/GoldenRationalShellRigidity",
+      "name": "D5.S3.Observer.GoldenCoding.GoldenRationalShellRigidity.golden_ratio_positive_power_irrational",
+      "kind": "theorem",
+      "statement_id": "sha256:bc4f6b593454dc37f449da0d6bf138e232b9759b028a4d123ef1b0f244e0edab",
+      "line": 31,
+      "signature": "theorem golden_ratio_positive_power_irrational (n : ℕ) : Irrational (Real.goldenRatio ^ (n + 1))"
     },
     "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective": {
       "module": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread",
