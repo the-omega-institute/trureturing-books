@@ -154,7 +154,7 @@ $$
 :::
 
 3. **可逆幺正相位时间与不可逆热力学熵箭头的严格分界（`手工推导` + `MODEL`）**。
-   此处还须守住一条热力学底线：纯幺正校准流 $\exp(-itH/\hbar)$（或平面旋子流 $\exp(-\omega t J)$）本身是双射保内积演化，其全局冯·诺依曼熵恒保持不变（$\Delta S_{\mathrm{vN}} = 0$），只能给出**可逆的几何相位钟拍序**，本身并不产生单向熵增。物理学中不可逆的**热力学时间箭头与熵流**（$\Delta S_{\mathrm{window}} \ge 0$），唯有在内部观察者受限于有限格拉姆记忆窗口 $W$（[§34.6](ch34-s17-entanglement-horizon-and-thermodynamics.md#sec-ch34-entanglement-horizon-and-thermodynamics)–[§34.7](ch34-s18-gram-window-and-consensus.md#sec-ch34-gram-window-and-consensus)），不得不对溢出窗口外的历史正交残差通道 $\bar{W}$ 执行偏迹粗粒化 $\rho_W = \operatorname{Tr}_{\bar{W}}(\rho_{\mathrm{tot}})$ 时，才由被抹除的跨拍相位关联严格涌现。
+   此处还须守住一条热力学底线：纯幺正校准流 $\exp(-itH/\hbar)$（或平面旋子流 $\exp(-\omega t J)$）本身是双射保内积演化，其全局冯·诺依曼熵恒保持不变（$\Delta S_{\mathrm{vN}} = 0$），只能给出**可逆的几何相位钟拍序**，本身并不产生单向熵增。物理学中不可逆的**热力学时间箭头与熵流**（$\Delta S_{\mathrm{window}} \ge 0$），唯有在内部观察者受限于有限格拉姆记忆窗口 $W$（[§34.6](ch34-s17-entanglement-horizon-and-thermodynamics.md#sec-ch34-entanglement-horizon-and-thermodynamics)–[§34.7](ch34-s18-gram-window-and-consensus.md#sec-ch34-gram-window-and-consensus)），不得不对溢出窗口外的历史正交残差通道 $\bar{W}$ 执行偏迹粗粒化 $\rho_W = \operatorname{Tr}_{\bar{W}}(\rho_{\mathrm{tot}})$ 时，才由被抹除的跨拍相位关联涌现。偏迹本身不定方向（`手工推导`）：记 $S_W = S(\rho_W)$，窗口从纯态起步时恒有 $S_W(t) \ge S_W(0) = 0$，此后却可以回落，一对最大纠缠的量子比特经一次全局幺正便使 $S_W$ 从 $\ln 2$ 退回 $0$（[§34.11.1](ch34-s23-cosmological-arrow-and-horizon-floor.md#sec-ch34-23-1) 行 (ii)）；整体为有限维且每拍施加同一幺正 $U$ 时，$U$ 的幂会反复任意接近恒等，故 $S_W$ 若单调便只能是常数。若窗口每拍先经自身幺正变为 $\rho_U$，再把指针记录抄进一枚全新的窗外寄存器并取偏迹，就得到 [§34.6](ch34-s17-entanglement-horizon-and-thermodynamics.md#sec-ch34-entanglement-horizon-and-thermodynamics) 的记录捏合 $\Pi$，每拍熵增恒为 $D(\rho_U \,\Vert\, \Pi(\rho_U)) \ge 0$。
 
 ## 38.6.3 丈量即幻象（Māyā）：系统性几何像差总表、形式化定理与三联手算审计 {#sec-ch39-14-3}
 
