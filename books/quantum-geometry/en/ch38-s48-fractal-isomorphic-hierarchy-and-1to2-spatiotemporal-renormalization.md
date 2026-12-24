@@ -482,6 +482,30 @@ The full proof is checked by the Lean kernel.
 
 Take left margins all one, right margins $(2,2,3,3)$, $D=8$, and $r=3$. The demand is four. With axes numbered from zero, the minimal sets are $\{0,1,2\}$, $\{0,1,3\}$ and $\{2,3\}$. Let $s$ be the sum of the first two coordinates and $y,z$ the last two. The three scores are $s+y-z$, $s+z-y$ and $y+z-s$. The smaller of the first two is at most $s$, and the third is at most $6-s$. The real vector $(3,3,3)$ attains the maximum of three. On the integer grid $s$ is even, so the optimum is at most two. The vector $(2,3,3)$ attains two, realizing the unit loss for three rows.
 
+For four covering sets, the general rounding allowance can be reduced to two. The same bound includes the sharper allowances for smaller covers.
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-rounding lean="D5/S3/Combinatorics/Polycubes/FourRowParityFill.four_group_rounding" title="Rounding bounds for up to four covering sets"}
+In the wall-free rectangular whole-block model, let $D$ be the prescribed natural-number distance. Suppose $\mathcal M$ is a nonempty family of at most four feasible positive sets and every feasible positive set contains a member of $\mathcal M$. Then the rectangle is reachable. Let $\beta$ be the number of occupied mixed patterns. For every natural radius $r$, the real optimum $U(r)$ is attained at a vertex of the polyhedron formed by adjoining a score variable bounded above by each row. The original full-grid optimum $P(r)$ satisfies
+
+$$
+0\le U(r)-P(r)\le
+\begin{cases}
+0,& \text{if any condition below holds},\\
+\min(\beta,c_m),&\text{otherwise},
+\end{cases}
+$$
+
+The bound is zero if $r\le1$, if a row is negative on every mixed group, or if $r$ is even and two cover members are never both positive on a mixed group. For $m=|\mathcal M|$, the bounds $(c_1,c_2,c_3,c_4)$ are $(0,1,1,2)$. Replace $c_4$ by one if two distinct members are comparable by inclusion.
+:::
+
+::: {.proof}
+For four rows, at an extreme optimum at most three coordinates lie strictly inside their intervals. Nearest rounding suffices if the sum of the errors is at most two. Otherwise each of the three coordinates has two legal parity neighbors. Among the nearest corner and its three single-coordinate flips, each corner has only one sign triple that can lose more than two. If the corresponding triple is absent from the four rows, that corner works. If all four triples occur, flipping two coordinates keeps the loss at most two on all four rows. For smaller covers use the existing row bounds. Degenerate intervals require no rounding. If a row is negative on every mixed group, its common lower endpoints attain the optimum. Such a row exists whenever there is at most one mixed group. If two rows are never both positive on a mixed group, their mean is at most the common offset. At even radius the all-zero mixed vector attains that offset on every row. This includes all covers of two sets. If $D<k$, every orientation is feasible at both $D$ and $k$, so the original-grid score and the real box agree at the two distances. If one row contains another, the smaller row bounds the larger throughout the box. Removing only the redundant inequality preserves the original group intervals and the extreme optimum. The remaining rows allow the one-unit bound. Exact membership compression lifts the common choice to the original grid.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The bound is attained with left margins all one, right margins $(2,3,4,4,6)$, $D=13$ and $r=3$. The gaps $(1,2,3,3,5)$ give demand eight and minimal positive sets $\{1,2,3\}$, $\{0,1,4\}$, $\{2,4\}$ and $\{3,4\}$, using zero-based indices. Each axis has a distinct mixed pattern. For aligned coordinates $(a,b,c,d,e)$, the mean of the four scores is $(e-a)/2\le 1$. The real vector $(1,1,2,2,3)$ gives score one on all four rows. If the minimum score is one, the mean is also one, forcing $a=1$ and $e=3$. Each score is at least one, so all four equal one. The row equations then give $b=1$ and $c=d=2$. The nonnegative aligned grid at radius three has only the values one and three, and its row scores are odd. The maximum of the minimum row score is therefore minus one, attained with all coordinates one. The gap is two on this rectangle.
+
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
