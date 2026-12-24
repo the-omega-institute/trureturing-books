@@ -116,7 +116,7 @@
 **两种闭曲面的高斯曲率。** 左侧沿玻璃瓶的指定路径采样 $K$。品红标出负曲率区，整瓶积分用网格作数值近似。右侧把单位球面的青色与紫色半球按对径点认同，画出常曲率 $+1$ 的射影平面。比较两侧的欧拉示性数 $0$ 与 $1$，即可解释为何曲率积分相差 $2\pi$。两幅画对应的高斯–博内读数均取经典曲面几何为依据。
 :::
 
-2. **为何严格外凸恰是 `64 → 64` 接力的满秩通行证，而莫比乌斯换列与首尾认同彻底终结无限套娃**：在八分球原胞 $\mathcal{E}_{1/8}$ 上执行无约分整数中点加和四叉细分（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)），单帧分辨率在 **$L_{\max} = 3$** 取模型选定的算术封顶（见[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)）：
+2. **为何严格外凸恰是 `64 → 64` 接力的满秩通行证，而莫比乌斯换列与首尾认同彻底终结无限套娃**：在八分球原胞 $\mathcal{E}_{1/8}$ 上执行无约分整数中点加和四叉细分（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)），单帧分辨率在 **$L_{\max} = 3$** 取模型选定的算术封顶（见[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)、[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)）：
 
 | 单帧细分深度 $L$ | 独一凸圆弧面片数 $4^L$ | 本原整顶点数 $\frac{(2^L+1)(2^L+2)}{2}$ | 顶点模方激活的素因子集合 | 素数连续性与单帧封顶判据 |
 | :--- | :--- | :--- | :--- | :--- |
