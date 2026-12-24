@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "41e3d7dd47bca71260f4dde47c8a71819a764182",
-  "pinned_at": "2026-12-24T12:12:28Z",
+  "pinned_at": "2026-12-24T12:55:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12251,6 +12251,19 @@
       "statement_id": "sha256:75abc9a6c2f60b626ffc5ddbf3d19ef46893a21a9e0d36972d2d30bae00af356",
       "line": 66,
       "signature": "theorem pext_pdep (byte : BitVec 8) : pext (pdep byte) = byte",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/CommonSuffixFill.common_suffix_fill": {
+      "module": "D5/S3/Combinatorics/Polycubes/CommonSuffixFill",
+      "name": "D5.S3.Combinatorics.Polycubes.CommonSuffixFill.common_suffix_fill",
+      "kind": "theorem",
+      "statement_id": "sha256:26489b5bcef6eea06702dad6ee81094d506dc6f744bdc4d9a86c0553d4ab37d7",
+      "line": 873,
+      "signature": "theorem common_suffix_fill {d k : ℕ} {L R : Fin d → ℕ} (e : Fin k ≃ Axis L R) (he : Monotone (marginGap L R ∘ e)) (D : ℕ) (hA : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) : ∃ (n : ℕ) (m g : Fin n → ℕ) (b : (Σ j : Fin n, Fin (m j)) ≃ Fin k) (u : ℕ → ℕ), StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j i, marginGap L R (e (b ⟨j,i⟩)) = g j) ∧ let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
