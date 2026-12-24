@@ -43,6 +43,31 @@ $$
 **`0 · 1/2 · 1 · 2` 自旋谐波基壳与切比雪夫整系数多项式核实验卡（`spin-harmonic-shells-and-chebyshev-kernels`）。** 在紫色三元球面 $\mathbb{T}_3 \cong S^3(1)$ 上逐级点亮青色正交傅里叶基壳——$j = 0$ 恒等单极壳（$\dim = 1$）、$j = \frac{1}{2}$ 莫比乌斯旋量壳（$\dim = 2$，$\chi_{1/2}^2 = 4\kappa$）、$j = 1$ 三正交伴随曲率瓣（$\dim = 3$，琥珀探针停在 $\kappa = \frac{1}{4}$ 处精确读出 $\chi_1(\frac{1}{4}) = 0.0000$）与 $j = 2$ 五重四极壳（$\dim = 5$，$\chi_2 = 16\kappa^2 - 12\kappa + 1$），并同屏对照平直 $\mathbb{R}$ 连续发散频谱与 $S^2$ 极轴奇点。
 :::
 
+上面的矩阵元在单项式基下要用到 $\mathbb{Q}(\hat{\mathbf{i}})$。换一组基，能不能把 $\hat{\mathbf{i}}$ 也去掉，让每一层都只用有理数？整数自旋可以。半整数自旋不行，它的元素得换成有理四元数。
+
+::: {.remark #rem-ch39-rational-peter-weyl title="有理数上的彼得—魏尔分解：整数自旋是有理矩阵块，半整数自旋是有理四元数矩阵块（手工推导）"}
+**手工推导；第 1、3 款是已知理论的特例，出处见盒末。** 记 $\mathbb{H}(\mathbb{Q})$ 为坐标全是有理数的四元数，$S^3(\mathbb{Q})$ 为其中模长为 $1$ 的元素组成的群，$M_n(R)$ 为元素取自 $R$ 的全部 $n \times n$ 矩阵。第 $j$ 层的**有理块** $A_j$ 由一切有限和 $\sum_m c_m D^j(q_m)$ 组成，其中 $c_m \in \mathbb{Q}$，$q_m \in S^3(\mathbb{Q})$。
+
+1. **块的形状。** $\dim_{\mathbb{Q}} A_j = (2j+1)^2$。作为 $\mathbb{Q}$ 上的代数，$j$ 为整数时 $A_j \cong M_{2j+1}(\mathbb{Q})$，$j$ 为半整数时 $A_j \cong M_{j+1/2}\bigl(\mathbb{H}(\mathbb{Q})\bigr)$。有限多层的块还能同时任意指定：任给 $a_0 \in A_0,\, a_{1/2} \in A_{1/2},\, \dots,\, a_J \in A_J$，有同一组 $c_m, q_m$ 使 $\sum_m c_m D^j(q_m) = a_j$ 对所有 $j \le J$ 成立。把 $\mathbb{Q}$ 换成任一特征为 $0$ 的域 $F$，本款照样成立。这时 $\mathbb{H}(\mathbb{Q})$ 换成 $F$ 上由 $\mathbf{i}^2 = a$、$\mathbf{j}^2 = b$、$\mathbf{i}\mathbf{j} = -\mathbf{j}\mathbf{i}$（$a, b \in F$ 非零）给出的四元数代数，$S^3(\mathbb{Q})$ 换成其中满足 $w^2 - ax^2 - by^2 + abz^2 = 1$ 的元素 $w + x\mathbf{i} + y\mathbf{j} + z\mathbf{i}\mathbf{j}$ 组成的群，$D^j$ 仍是二维表示的 $2j$ 次对称幂，取在 $F$ 的代数闭包上。
+2. **函数的分解。** $S^3(\mathbb{Q})$ 上由有理系数多项式给出的函数，可以唯一地写成各层之和。第 $j$ 层是函数 $q \mapsto \lambda(D^j(q))$ 的全体，$\lambda$ 取遍 $A_j$ 上的有理线性函数；它是 $(2j+1)^2$ 维的，恰由满足 $(\partial_w^2 + \partial_x^2 + \partial_y^2 + \partial_z^2)f = 0$ 的 $2j$ 次有理系数齐次多项式 $f$ 限制到 $S^3(\mathbb{Q})$ 上得到。
+3. **半整数自旋要添什么数。** 设 $K$ 是 $\mathbb{C}$ 的子域，$D^j$ 只作用在 $S^3(\mathbb{Q})$ 上。整数自旋时，总能换一组基，使所有 $D^j(q)$（$q \in S^3(\mathbb{Q})$）的矩阵元都落在 $K$ 中。半整数自旋时有这样一组基，当且仅当 $-1$ 是 $K$ 中两个数的平方和。所以只用实数的域都不够用；对没有平方因子的正整数 $d$，$\mathbb{Q}(\sqrt{-d})$ 够用当且仅当 $d$ 除以 $8$ 不余 $7$。够用的域里没有最小的一个。
+4. **哪些子群不丢信息。** 对 $S^3(\mathbb{Q})$ 的子群 $\Gamma$，下面三件事等价：对每个 $j$，$D^j(\Gamma)$ 在 $\mathbb{Q}$ 上张成整个 $A_j$；$D^{3/2}(\Gamma)$ 在 $\mathbb{Q}$ 上张成 $16$ 维空间；$\Gamma$ 是无限群，在 $\mathbb{Q}$ 上张成 $\mathbb{H}(\mathbb{Q})$，并且没有指数为 $2$ 的交换子群。
+
+第 1 款属于 J. Tits 的一般理论（*Représentations linéaires irréductibles d'un groupe réductif sur un corps quelconque*, *J. reine angew. Math.* **247**, 196–220, 1971, [DOI](https://doi.org/10.1515/crll.1971.247.196)），第 2 款是彼得—魏尔定理的代数形式，第 3 款对四元数代数的判据见 J. Voight（*Quaternion Algebras*, Springer, 2021, [DOI](https://doi.org/10.1007/978-3-030-56694-4)，主定理 5.4.4）。与第 4 款相应的对称幂判据见 L. Lomelí 与 J. Navarro（*Cuspidality criterion for symmetric powers of automorphic representations of GL(2) over function fields*, 2023, [arXiv:2310.02458](https://arxiv.org/abs/2310.02458)，定理 4.9）。
+:::
+
+证明的关键是一次只用有理系数的对调。元素 $\frac{1}{2}(\mathbf{1}\otimes\mathbf{1} - \mathbf{i}\otimes\mathbf{i} - \mathbf{j}\otimes\mathbf{j} - \mathbf{k}\otimes\mathbf{k})$ 作用在两份自旋 $\frac{1}{2}$ 上，恰好把两个因子对调。自旋 $j$ 是 $2j$ 份自旋 $\frac{1}{2}$ 的对称部分，所以取出它的投影已经落在 $2j$ 个 $\mathbb{H}(\mathbb{Q})$ 的张量积里。这些因子两两配对，一个从左边乘，一个从右边乘，合起来给出四维有理空间 $\mathbb{H}(\mathbb{Q})$ 上的全部线性映射，即 $M_4(\mathbb{Q})$。$2j$ 是偶数就正好配完，是奇数就剩下一个 $\mathbb{H}(\mathbb{Q})$，两种块由此而来。
+
+拿 $q = \frac{3+4\mathbf{i}}{5}$ 手算。自旋 $1$ 是转动 $v \mapsto qvq^{-1}$，绕 $\mathbf{i}$ 轴，余弦为 $-\frac{7}{25}$，正弦为 $\frac{24}{25}$，写出来就是有理矩阵。自旋 $\frac{1}{2}$ 必须添数，却不必添 $\hat{\mathbf{i}}$。因为 $\bigl(\frac{\sqrt{-2}}{2}\bigr)^2 + \bigl(\frac{\sqrt{-2}}{2}\bigr)^2 = -1$，按第 3 款，添 $\sqrt{-2}$ 也行：
+
+$$
+\mathbf{i} \mapsto \frac{\sqrt{-2}}{2}\begin{pmatrix}1 & 1\\ 1 & -1\end{pmatrix}, \qquad \mathbf{j} \mapsto \begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}, \qquad q \mapsto \frac{1}{5}\begin{pmatrix}3 + 2\sqrt{-2} & 2\sqrt{-2}\\ 2\sqrt{-2} & 3 - 2\sqrt{-2}\end{pmatrix}.
+$$
+
+前两个矩阵的平方都是 $-1$，交换相乘次序就变号；第三个的行列式是 $\frac{17+8}{25} = 1$，迹是 $\frac{6}{5}$，正是 $q$ 的实部的两倍。三个矩阵都是酉的，$S^3(\mathbb{Q})$ 的其余元素照此写出来也都是。改添 $\sqrt{-7}$，哪怕不要求酉也办不到。
+
+这样，$\mathcal{F}_\Omega$ 的“有理”就有了确切的意思。一个取有理值、只在有限多个有理点上非零的信号，变换到整数自旋层得到有理矩阵，变换到半整数自旋层得到 $j + \frac{1}{2}$ 阶的有理四元数矩阵，都不需要舍入。有限群能替代整个球面到哪一层，也由此看清：$24$ 元群 $2T$ 在 $j = 0, \frac{1}{2}, 1$ 三层张满 $1, 4, 9$ 维，到 $j = \frac{3}{2}$ 只有 $16$ 维中的 $8$ 维；给它添上一个 $\frac{3+4\mathbf{i}}{5}$，生成的群就张满每一层。这里谈的是多项式与有限和，$L^2$ 空间上的完备性仍以前引文献为据。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/rational-peter-weyl-three-sphere.md)
+
 ---
 
 ## 39.7.2 全景复盘：整部专著推导的一切，全是这座球面傅里叶机的零件 {#sec-ch39-37-2}
@@ -159,7 +184,7 @@ $$
    - 半整数自旋平方核（纯有理多项式）：$\chi_{1/2}^2(\kappa) = 4\kappa$ 依次取 **`4, 3, 2, 4/3, 1, 0`**；$\chi_{3/2}^2(\kappa) = 16\kappa(2\kappa - 1)^2$ 依次取 **`16, 3, 0, 16/27, 1, 0`**（在赤道 $\kappa = \frac{1}{2}$ 处精确归零！）；$\chi_{5/2}^2(\kappa) = 4\kappa(4\kappa - 1)^2(4\kappa - 3)^2$ 依次取 **`36, 0, 2, 100/243, 0, 0`**（同时在 $\kappa = \frac{3}{4}, \frac{1}{4}, 0$ 处精确归零！）；
 2. **8 元四元数群 $Q_8$ 与 24 元赫维茨二元四面体群 $2T$ 上的精确彼得—魏尔与流群卷积对账**：
    - 在 $Q_8$（不可约维数 `1, 1, 1, 1, 2`，满足 $4\times 1^2 + 2^2 = \mathbf{8}$）与 $2T = \{\pm 1, \pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}, \frac{\pm 1\pm\mathbf{i}\pm\mathbf{j}\pm\mathbf{k}}{2}\}$（不可约维数 `1, 1, 1, 2, 2, 2, 3`，满足 $3\times 1^2 + 3\times 2^2 + 3^2 = 3 + 12 + 9 = \mathbf{24}$）上，特征标格拉姆矩阵精确等于单位阵 $I_5$ 与 $I_7$；
-   - 在全部 `512` 组（$Q_8$）与 `13,824` 组（$2T$）基态三元组以及全部 `24` 个候选基点选定下，无原点三元卷积频域恒等式 $\widehat{(f \circledast \bar{g} \circledast h)}_j = \widehat{f}_j \widehat{g}_j^\dagger \widehat{h}_j$ 残差恒为 **`0`**，示例整信号帕塞瓦尔总能量精确满足 **`15 = 15`**（$Q_8$）与 **`46 = 46`**（$2T$）。逐步运算没有舍入，但矩阵元素不全是有理数：$Q_8$ 的二维块没有实矩阵形式，这里写成含虚数单位 $\mathrm{i}$ 的酉矩阵；$2T$ 的两枚非平凡一维特征标取三次单位根。七块酉矩阵因而写在分圆域 $\mathbb{Q}(\zeta_{12}) = \mathbb{Q}(\mathrm{i}, \sqrt{3})$ 上。只许有理数时，群代数分解为 $\mathbb{Q}[2T] \cong \mathbb{Q} \oplus \mathbb{Q}(\sqrt{-3}) \oplus \mathbb{H}(\mathbb{Q}) \oplus M_2\bigl(\mathbb{Q}(\sqrt{-3})\bigr) \oplus M_3(\mathbb{Q})$，其中 $j = 0, \frac{1}{2}, 1$ 三层依次落在 $\mathbb{Q}$、$\mathbb{H}(\mathbb{Q})$ 与 $M_3(\mathbb{Q})$（`手工推导`）；
+   - 在全部 `512` 组（$Q_8$）与 `13,824` 组（$2T$）基态三元组以及全部 `24` 个候选基点选定下，无原点三元卷积频域恒等式 $\widehat{(f \circledast \bar{g} \circledast h)}_j = \widehat{f}_j \widehat{g}_j^\dagger \widehat{h}_j$ 残差恒为 **`0`**，示例整信号帕塞瓦尔总能量精确满足 **`15 = 15`**（$Q_8$）与 **`46 = 46`**（$2T$）。逐步运算没有舍入，但矩阵元素不全是有理数：$Q_8$ 的二维块没有实矩阵形式，这里写成含虚数单位 $\mathrm{i}$ 的酉矩阵；$2T$ 的两枚非平凡一维特征标取三次单位根。七块酉矩阵因而写在分圆域 $\mathbb{Q}(\zeta_{12}) = \mathbb{Q}(\mathrm{i}, \sqrt{3})$ 上；若不要求酉，$\mathbb{Q}(\sqrt{-3})$ 就够写出全部七块。只许有理数时，群代数分解为 $\mathbb{Q}[2T] \cong \mathbb{Q} \oplus \mathbb{Q}(\sqrt{-3}) \oplus \mathbb{H}(\mathbb{Q}) \oplus M_2\bigl(\mathbb{Q}(\sqrt{-3})\bigr) \oplus M_3(\mathbb{Q})$，其中 $j = 0, \frac{1}{2}, 1$ 三层依次落在 $\mathbb{Q}$、$\mathbb{H}(\mathbb{Q})$ 与 $M_3(\mathbb{Q})$，正是 [@rem-ch39-rational-peter-weyl] 给出的整块。从 $j = \frac{3}{2}$ 起 $2T$ 不再张满，那一层只得到 $8$ 维的 $M_2\bigl(\mathbb{Q}(\sqrt{-3})\bigr)$（`手工推导`）；
 3. **吉布斯硬截断过冲对比费耶尔/杰克逊保正核**：阶跃函数在平直狄利克雷硬截断下的极限过冲为 $100\bigl(\frac{\operatorname{Si}(\pi)}{\pi} - \frac{1}{2}\bigr)\% \approx \mathbf{8.9490\%} > 0$，而归一化非负费耶尔核与杰克逊核作为凸组合加权平均，过冲严格等于 **`0.0000%`**。
 :::
 

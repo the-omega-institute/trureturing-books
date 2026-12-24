@@ -171,11 +171,28 @@
 完整三维交互实验台（`OMEGA//KLEIN16-QG`，`MODEL` / `NUM`）：自由切换 §38.34 全部五组视图（$2 \to 4 \to 16$ 消界三部曲、$65{,}536$ 种符号指派克莱因瓶定向障碍、$360^\circ/720^\circ$ 穿喉单值、$10+6$ 四足标架／$\mathrm{Cl}(1,3)$／$\mathrm{Spin}(10)$ 三联板与 $4096$ 态三重克莱因 $448 \leftrightarrow 448$ 双向对流），并配有 22 项 Lean 依据抽屉与代数／几何透镜切换。
 :::
 
+单侧的克莱因瓶能让格点费米子少掉一份加倍吗？先看最简单的格点费米子：粒子在相邻顶点间跳跃，每条边带符号 $\pm1$，绕每块方格一周的符号之积为 $-1$。在任意大小的扭转方格上，它的谱都能完全写出。
+
+::: {.remark #rem-ch38-klein-grid-flux-spectrum title="任意 n × m 克莱因瓶方格上的 −1 通量跳跃算符：谱、零模与加倍（手工推导）"}
+设 $n,m\ge 2$。把 $\mathbb{Z}^2$ 按 $(u+n,v)\sim(u,v)$ 与 $(u,v+m)\sim(-u,v)$ 粘合成克莱因瓶方格 $\mathcal{K}_{n,m}$，重边各算一条，于是 $\mathcal{K}_{4,4}=\mathcal{K}_{16}$。给每条边一个符号 $s=\pm1$，使每块方格四条边的符号之积为 $-1$，并令 $(D\psi)(p)=\sum_q s(p,q)\,\psi(q)$，求和遍及 $p$ 处的四条边。记 $h$ 为沿 $v=0$ 行走一圈的符号之积，$\kappa$ 为沿 $u=0$ 列从 $(0,0)$ 走到 $(0,m)\sim(0,0)$ 的符号之积。
+
+1. **谱**：$nm$ 为奇数时没有这样的符号。$nm$ 为偶数时，若不计逐顶点变号 $\psi(p)\mapsto\pm\psi(p)$，恰有四类，由 $h,\kappa\in\{1,-1\}$ 标记。令 $\kappa=e^{i\alpha}$（$\alpha\in\{0,\pi\}$），$\varphi_k=(\alpha+\pi k)/m$。$D^2$ 的全部特征值（计重数）为 $4\cos^2\theta+4\cos^2\varphi_k$，其中 $k=0,1,\dots,2m-1$，$\theta$ 取遍 $e^{in\theta}=h$ 的解，$k$ 为偶数时限于 $[0,\pi]$，$k$ 为奇数时限于 $(0,\pi)$。
+2. **零模**：$D$ 有零模，当且仅当 $n,m$ 都为偶数且 $h=(-1)^{n/2}$。此时零空间恰为二维，由两个函数张成，一个只在 $u+v$ 为偶数的顶点上非零，另一个只在 $u+v$ 为奇数的顶点上非零。
+3. **无保护**：设 $n,m$ 都为偶数，按 $u+v$ 的奇偶把顶点染成两色。任何只沿边跳跃的厄米算符，两色上的零模一样多。在第 2 款的情形，把第 $v$ 行与第 $v+1$ 行之间的边乘以 $1+d(-1)^v$（$0<\lvert d\rvert<1$），全部符号与二染色都不变，特征值绝对值的最小值却恰好变为 $2\lvert d\rvert$。
+4. **朴素狄拉克算符**：设 $n$ 为偶数，$\gamma_1,\gamma_2$ 为平方等于 $1$ 且互相反对易的 $2\times 2$ 厄米矩阵，格点旋量满足 $\Psi(u+n,v)=\varepsilon\Psi(u,v)$ 与 $\Psi(-u,v+m)=c\gamma_2\Psi(u,v)$，$\varepsilon=\pm1$，$c\in\{\pm1,\pm i\}$。算符 $-i\sum_{\mu=1,2}\gamma_\mu\bigl[\Psi(p+e_\mu)-\Psi(p-e_\mu)\bigr]$（$e_\mu$ 为两个方向的单位步）有零模，当且仅当 $\varepsilon=1$ 且 $c=\pm1$。此时它的零空间为四维，而同一边界条件下连续狄拉克算符的零空间为一维。
+:::
+
+关键在于横向跳跃与纵向跳跃互相反对易，所以 $D^2$ 等于两个方向的跳跃各自平方之和，问题化为逐行的傅里叶计算。穿喉翻转只规定每个纵向波在 $u\mapsto-u$ 下是偶函数还是奇函数，$k$ 的奇偶就是它留下的痕迹。
+
+在 $\mathcal{K}_{16}$ 上可以亲手核对。取横边符号为 $1$，第 $u$ 列纵边符号为 $(-1)^u$，则 $h=\kappa=1$。函数 $\cos\frac{\pi u}{2}\cos\frac{\pi v}{2}$ 只在 $u,v$ 都为偶数的四个顶点上非零，取值 $\pm1$。在 $(1,0)$ 处，左右邻点给出 $1-1=0$。在接缝旁的 $(0,3)$ 处，邻点 $(0,2)$ 与穿喉后的 $(0,4)\sim(0,0)$ 给出 $-1+1=0$。换成 $h=-1$ 的两类，特征值绝对值的最小值为 $2\sin\frac{\pi}{4}=\sqrt2$。同样大小的圆环 $\mathcal{T}_{16}$ 只有一类有零模，共四个。扭转使四个变为两个，却仍给每色留下一个。
+
+这里的二染色也不是上文的 $8+8$ 分化：瓶脊 $u\in\{0,2\}$ 与瓶壁 $u\in\{1,3\}$ 上，两色顶点都各有四个。自旋手征 $i\gamma_1\gamma_2$ 与 $\gamma_2$ 反对易，穿喉一圈便反号，在第 4 款的旋量空间上不成其为算符，也就没有这种手征可供投影。零模数目 $4$ 与 $2$ 已见 N. Seiberg & W. Zhang, *"Tori, Klein Bottles, and Modulo 8 Parity/Time-Reversal Anomalies of 2+1d Staggered Fermions"*, *Journal of High Energy Physics* 05, 264（2026，[doi:10.1007/JHEP05(2026)264](https://doi.org/10.1007/JHEP05%282026%29264)，`文献结果`）；第 4 款所用的旋量对角化见 N. Kawamoto & J. Smit, *"Effective Lagrangian and Dynamical Symmetry Breaking in Strongly Coupled Lattice QCD"*, *Nuclear Physics B* 192, 100–124（1981，[doi:10.1016/0550-3213(81)90196-6](https://doi.org/10.1016/0550-3213%2881%2990196-6)）。第 1、2 款只管 $-1$ 通量的跳跃算符，第 4 款只管朴素狄拉克算符。第 3 款说的两色零模相等，在 $n,m$ 都为偶数时对一切只沿边跳跃的厄米算符成立。带有顶点到自身的权重或跳得更远的算符，例如修改了手征关系的算符，都不在定理范围内，$\mathcal{K}^3_{4096}$ 也不在。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/klein-bottle-pi-flux-spectrum.md)
+
 ::: {.problem #prob-ch38-klein16-einstein-cartan-holst-action-and-chiral-fermion-doubling title="从 16 格单侧克莱因瓶与三重克莱因超流形 K³_{4096} 严格导出连续四维爱因斯坦—嘉当—霍尔斯特引力作用量及免除尼尔森—二宫费米子加倍定理的手征耦合极限（OPEN）"}
 本节建立的十六进制单侧克莱因瓶与量子引力自指旋量变易时空模型 $\mathfrak{K}_{16/\mathrm{QG}}$（`MODEL`）诚实指向离散不可定向拓扑与连续统四维量子引力交汇处的两项核心未决开放问题（`OPEN`，并参见 [@prob-ch38-chair44-gauge-field-continuum-and-klein-unfolding]、[@prob-ch38-lindblad-4096-cp-semigroup-and-bernoulli-modular-coupling]、[@prob-ch34-gravity-dynamics-and-coupling] 与 [@prob-ch34-sm-generations-and-couplings]）：
 
 1. **从 $\mathcal{K}_{16}$／$\mathcal{K}^3_{4096}$ 离散穿喉上链无自由参数导出连续四维爱因斯坦—嘉当—霍尔斯特（Einstein–Cartan–Holst）一阶四足标架作用量与巴贝罗—伊米尔齐参数**：虽然式（38.34.2）与冻结锚点精确对齐了四足标架的 $10 + 6 = 16$ 实分量维数与 $\dim_{\mathbb{R}}\mathfrak{so}(1,3) = 6$，但在一阶规范引力中独立自旋联络 $\omega_\mu^{\;ab}$ 还携带 $4 \times 6 = 24$ 个联络分量；如何从 $\mathcal{K}^3_{4096}$ 的离散圆弧曲率上链在连续重整化极限下严格导出帕拉蒂尼—霍尔斯特作用量 $\int \varepsilon_{abcd} e^a \wedge e^b \wedge R^{cd} + \frac{1}{\gamma} e_a \wedge e_b \wedge R^{ab}$ 并内禀锁死伊米尔齐参数 $\gamma$ 与牛顿常数，仍待完备构造；
-2. **在单侧 $\mathcal{K}_{16}$ 格点上绕开尼尔森—二宫（Nielsen–Ninomiya）格点手征费米子加倍定理并导出三代 $\mathrm{Spin}(10)$ 物质谱**：在常规可定向周期环面格点 $\mathcal{T}$ 上，局域厄米平移不变格点狄拉克算符受动量空间布里渊区环面的欧拉数与庞加莱—霍普夫指标约束必然出现左右手费米子成对加倍；单侧不可定向克莱因格点 $\mathcal{K}_{16}$（定向数 $= 0$，$1_4 \leftrightarrow 3_4$ 穿喉手性翻转）能否在不破坏规范反常相消的前提下提供自洽的格点手征投射机制，并由三维三轴 $\mathcal{K}^3_{4096}$ 严格导出恰好**三代** $16$ 维物质费米子及其汤川质量层级，严格保持开放。
+2. **在单侧 $\mathcal{K}_{16}$ 格点上绕开尼尔森—二宫（Nielsen–Ninomiya）格点手征费米子加倍定理并导出三代 $\mathrm{Spin}(10)$ 物质谱**：在常规可定向周期环面格点 $\mathcal{T}$ 上，局域、厄米、平移不变且具有精确手征对称性的格点狄拉克算符受动量空间布里渊区环面的欧拉数与庞加莱—霍普夫指标约束必然出现左右手费米子成对加倍。在单侧不可定向克莱因格点 $\mathcal{K}_{16}$（定向数 $= 0$，$1_4 \leftrightarrow 3_4$ 穿喉手性翻转）上，[@rem-ch38-klein-grid-flux-spectrum] 已否定两种最简单的候选：每格 $-1$ 通量的最近邻跳跃或者没有零模，或者两色各有一个且不受保护；朴素狄拉克算符仍是四重加倍。凡只沿边跳跃的厄米算符，不论权重如何，两色零模也总是一样多。其他局域算符能否在不破坏规范反常相消的前提下提供自洽的格点手征投射机制，并由三维三轴 $\mathcal{K}^3_{4096}$ 严格导出恰好**三代** $16$ 维物质费米子及其汤川质量层级，严格保持开放。
 :::
 
 ::: {.remark #rem-ch38-base16-klein-qg-epistemic-boundary title="克莱因瓶不可定向拓扑、海森堡切口、爱因斯坦—嘉当四足标架、狄拉克克利福德代数与帕蒂—萨拉姆／Spin(10) 大统一文献归属及四层认识论封账"}

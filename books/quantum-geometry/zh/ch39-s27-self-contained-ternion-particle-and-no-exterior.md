@@ -120,7 +120,7 @@
 
 4. **第四重（观测商核定理与关系闭合模型）：内部比较截面吸收可区分候选态，无探针起伏的常值标签类由极小本体公设剔除**。
    在范畴论中，米田引理通过全范畴可表函子 $Y \mapsto \mathrm{Hom}_{\mathcal{C}}(-, Y)$（其中每个对象恒带恒等态射 $\mathrm{id}_Y \in \mathrm{Hom}_{\mathcal{C}}(Y, Y)$，Yoneda 1954）在同构意义下刻画对象；而在本书的比较本体模型中，我们将抽象商核定理与比较闭合公设严格分层：在扩展候选集 $\widetilde{\mathcal{M}} := \mathcal{M}_{\mathrm{ont}} \sqcup \{X\}$ 上考察限制在内部探针上的比较读出截面映射 $r_{\mathrm{int}}(z) := \bigl(\kappa(x, z)\bigr)_{x \in \mathcal{M}_{\mathrm{ont}}}$。由观测划分拓扑不可分核定理（[`partition_inseparable_iff_kernel`](lean:D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel)），$\widetilde{\mathcal{M}}$ 中任意两元素在由 $r_{\mathrm{int}}$ 诱导的划分拓扑中拓扑不可分，当且仅当整条读出截面严格相等 $r_{\mathrm{int}}(z_1) = r_{\mathrm{int}}(z_2)$（注意该定理给出的是**按读出截面取值的纤维等价类**，而非集合论空集）：
-   - **若 $X$ 对 $\mathcal{M}_{\mathrm{ont}}$ 展现非常值合法半正定比较截面**：倘若 $r_{\mathrm{int}}(X) = r_{\mathrm{int}}(x_0)$ 与某内部态 $x_0 \in \mathcal{M}_{\mathrm{ont}}$ 读出全同，则划分核定理直接将二者归入同一观测等价类，按[附录 E](appendix-e.md) `H1` 外延商认同 $[X] = [x_0] \in \mathcal{M}_{\mathrm{ont}}$；倘若 $r_{\mathrm{int}}(X)$ 给出新的合法非常值半正定比较截面，则按完备比较本体 $\mathcal{M}_{\mathrm{ont}}$ 囊括一切合法可比较态的**极大闭合模型公设**，该态本就属于多概念场本体内部。当 $\widetilde{\mathcal{M}}$ 本身是特征秩至多八的三元比较结构、$\mathcal{M}_{\mathrm{ont}}$ 是其中单位四元数模型的保迁移保读数副本时，这一步不靠公设：副本就是整个结构，$X$ 本身是某个内部态（[@thm-ch39-axiom-omega-quaternion-model-maximality] 第 1 款；特征秩至多五时只需保读数，见第 3 款）；阈值八精确，特征秩至多九时已有不是双射的这种副本（第 2 款），它保读数因而单射，像是真子集；
+   - **若 $X$ 对 $\mathcal{M}_{\mathrm{ont}}$ 展现非常值合法半正定比较截面**：倘若 $r_{\mathrm{int}}(X) = r_{\mathrm{int}}(x_0)$ 与某内部态 $x_0 \in \mathcal{M}_{\mathrm{ont}}$ 读出全同，则划分核定理直接将二者归入同一观测等价类，按[附录 E](appendix-e.md) `H1` 外延商认同 $[X] = [x_0] \in \mathcal{M}_{\mathrm{ont}}$；倘若 $r_{\mathrm{int}}(X)$ 给出新的合法非常值半正定比较截面，则按完备比较本体 $\mathcal{M}_{\mathrm{ont}}$ 囊括一切合法可比较态的**极大闭合模型公设**，该态本就属于多概念场本体内部。当 $\widetilde{\mathcal{M}}$ 本身是特征秩至多八的三元比较结构、$\mathcal{M}_{\mathrm{ont}}$ 是其中单位四元数模型的保读数副本时，这一步不靠公设：副本就是整个结构，$X$ 本身是某个内部态（副本也保迁移时见 [@thm-ch39-axiom-omega-quaternion-model-maximality] 第 1 款；只保读数时见 [@rem-ch39-comparison-rank-spectrum-and-round-spheres]，手工推导）；阈值八精确，特征秩至多九时已有既保迁移又保读数、却不是双射的副本（该定理第 2 款），它保读数因而单射，像是真子集；
    - **若 $X$ 对全体内部探针 $x \in \mathcal{M}_{\mathrm{ont}}$ 仅具常值无起伏读出（$\exists c_X \in [0, 1],\; \forall x \in \mathcal{M}_{\mathrm{ont}},\; \kappa(x, X) = c_X$）**：在 $r_{\mathrm{int}}$ 诱导的划分拓扑下，不同常数值 $c_1 \neq c_2$ 分属不同的常值读出纤维等价类 $r_{\mathrm{int}}^{-1}(\mathrm{const}_{c_0})$——每个常数值各成一类（特别地，对全体内部探针恒零耦合 $c_X = 0$ 的标签归并入唯一的零读出商类 $r_{\mathrm{int}}^{-1}(0)$）；若 $\mathcal{M}_{\mathrm{ont}}$ 是单位四元数模型、$X$ 的加入保持读数可在 $\mathbb{R}^5$ 中实现，则常值读数只能是 $c_X = \frac{1}{\sqrt{2}}$：由 [@thm-ch39-axiom-omega-quaternion-model-maximality] 第 4 款，读数为 $\frac{a + \langle b, x\rangle}{\sqrt{2}}$ 且 $a^2 + \lVert b\rVert^2 = 1$，对一切单位 $x$ 为常数迫使 $b = 0$，读数非负再给出 $a = 1$；由于任意常值截面 $r_{\mathrm{int}}(X) \equiv c_0$ 在全体内部探针之间均无任何状态分辨起伏（$\forall x_1, x_2 \in \mathcal{M}_{\mathrm{ont}},\;\kappa(x_1, X) = \kappa(x_2, X)$），本书的**极小比较本体模型公设**将一切此类无内部探针起伏的常值外挂类作为非动力学冗余标签剔除，绝不构成物理“外部空间”。
 
 ## 39.4.5 形式化锚点、双层“球内/球外”辨析与向两阶关系场论的过渡 {#sec-ch39-27-5}
@@ -131,7 +131,7 @@
 在无源母公理 $\mathrm{AXIOM}\text{-}\Omega$（[@def-ch39-axiom-omega-ternary-comparison-closure]）唯一锁定的单连通三维三元数流形 $\mathbb{T}_3 \cong S^3(R)$（单位曲率归一 $R = 1$）上，定义**自包含三元数本体三合一与无外闭合模型**：
 
 1. **自包含拓扑粒子与三阶读数同体**：同一枚紧致无边流形 $\mathbb{T}_3$（$\partial\mathbb{T}_3 = \emptyset,\;\operatorname{Vol} = 2\pi^2 R^3$）在全局平行化无散切标架与闭合体积三形式（$T\mathbb{T}_3 \cong \mathbb{T}_3 \times \mathbb{R}^3,\;d\eta_1 \equiv 0$）读数下显影为**无奇点原生连续场**，在霍普夫圆纤维相移、圆周双覆盖路径提升与球面 $k = 1$ 第一非平凡空间拉普拉斯本征模（$\Delta_{S^3(R)}\psi_\mu = -\frac{3}{R^2}\psi_\mu$，配时间演化）读数下显影为**无反射相干波**，在闭流形三阶同伦整绕数（$Q_{\mathrm{top}} = \frac{1}{2\pi^2 R^3}\int_{S^3(R)}\operatorname{vol}_{S^3(R)} = \frac{1}{2\pi^2}\int_{S^3(1)}\eta_1 = 1 \in \pi_3(\mathbb{T}_3) \cong \mathbb{Z}$）与跨尺度重整 $\Lambda^3_\ell \equiv \Lambda^0_{\ell+1}$ 读数下显影为**不可分自包含粒子**；
-2. **无特权参照点与模型闭合**。三元迁移 $[B,A,B]$ 留在单位球面上，且圆球的两点齐性使所有参照点地位相同。特征秩至多八时，保迁移、保读数的单位四元数副本就是整个比较结构（[@thm-ch39-axiom-omega-quaternion-model-maximality]）。在物理读法中，态空间与探针的“没有之外”还采用本节的闭合公设。
+2. **无特权参照点与模型闭合**。三元迁移 $[B,A,B]$ 留在单位球面上，且圆球的两点齐性使所有参照点地位相同。特征秩至多八时，保读数的单位四元数副本就是整个比较结构（也保迁移时见 [@thm-ch39-axiom-omega-quaternion-model-maximality]，只保读数时见 [@rem-ch39-comparison-rank-spectrum-and-round-spheres]，手工推导）。在物理读法中，态空间与探针的“没有之外”还采用本节的闭合公设。
 :::
 
 ::: {.theorem #thm-ch39-self-contained-ternion-and-no-exterior-anchors title="有限球面闭链与单纯二上链无边正合、自旋因子三维叉乘分类、圆周双覆盖无截面与定初值唯一提升及整圈换叶、布洛赫纯态单位球满射、实内积平行四边形范数律、射影富比尼—施图迪角三角不等式、单位格拉姆全同、观测划分商核与客观不变公因子定理" lean="D5/S3/Combinatorics/Graph/PlanarMatching/RotationBoundary.face_cycle_exact,D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness,D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Quantum/Matrix/NumericalRange.blochPure_norm,D5/S3/Quantum/Matrix/NumericalRange.blochPure_surjective,D5/S3/QuantumContext/ParallelogramNormLaw.inner_product_norm_parallelogram_law,D5/S3/QuantumBounds/FubiniStudyRecordTime.fs_angle_triangle,D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization,D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel,D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor"}
@@ -182,6 +182,26 @@
 第 4 款利用旧点格拉姆型的平方分解，结合五点 $1, -1, \mathbf{i}, \mathbf{j}, \mathbf{k}$ 零组合迫使 $f$ 仿射，并在 $\mathbb{R}^5$ 实现下由柯西—施瓦茨不等式锁定 $a^2 + \lVert b\rVert^2 = 1$；第 5 款为其等号情形。第 1 款先由保读数得单射，若某点 $m \in M$ 的单点扩张满足 $\lVert b\rVert^2 < \frac{1}{2}$，则副本特征向量与其经 $m$ 的右平移分量差可构造九个两两正交的非零向量，与 $r \le 8$ 矛盾，由此迫使 $m$ 落在像中；第 2 款的反向则由模 $2$ 双层单位四元数构成特征秩至多 $9$ 的真子集反例给出。第 3 款借助平移副本的秩五单点扩张上界锁定 $a = \frac{1}{\sqrt{2}}$ 与 $\lVert b\rVert^2 = \frac{1}{2}$，从而同样证得满射。完整证明由 Lean 内核检查。
 :::
 
+除了保读数，定理第 1 款对副本还有两个要求：保持迁移，而且是整张 $S^3$ 的副本。只看读数的第 3 款又止于特征秩五。这些要求省得掉吗？特征秩五以上又有哪些比较结构？
+
+::: {.remark #rem-ch39-comparison-rank-spectrum-and-round-spheres title="特征秩的谱，以及由一张圆球面认出整个模型"}
+**手工推导。** 特征秩取精确值，也就是使读数可在 $\mathbb{R}^r$ 中实现的最小 $r$；$S^d$ 是 $\mathbb{R}^{d+1}$ 中的单位球面。
+
+1. **秩谱。** 设 $M$ 是非空、链连通的三元比较结构（[@def-ch39-ternary-comparison-structure]），特征秩 $n$ 有限。若 $[x, y, z] = [z, y, x]$ 对一切 $x, y, z$ 成立，则 $n$ 为奇数；若结构非交换，则 $n \in \{5, 7\}$ 或 $n \ge 9$。两类各自允许的值全都取得到，而且能由读数完备的同类结构取到。
+2. **圆球面的副本。** 设 $M$ 是特征秩至多八的任意三元比较结构，$d \ge 2$，映射 $j : S^d \to M$ 对一切 $x, y$ 满足 $\kappa(j(x), j(y)) = \frac{1 + \langle x, y\rangle}{2}$。则存在从单位四元数模型到 $M$、保持迁移与读数的双射；特别地，$M$ 的特征秩为五，且 $d \in \{2, 3\}$。若 $d = 3$，把 $S^3$ 认作 $\mathrm{Sp}(1)$，则 $j$ 本身是双射，并且恰有一种情形成立：$j([x, y, z]) = [j(x), j(y), j(z)]$ 对一切 $x, y, z$ 成立，或 $j([x, y, z]) = [j(z), j(y), j(x)]$ 对一切 $x, y, z$ 成立。
+3. **条件精确。** “每个保读数的映射 $\mathrm{Sp}(1) \to M$ 都是满射”对一切特征秩至多 $r$ 的 $M$ 成立，当且仅当 $r \le 8$。第 2 款中 $d \ge 2$ 不能去掉，特征秩为三的圆周就是反例；公理 $\kappa \ge 0$ 也不能去掉。
+
+第 2 款不要求 $j$ 连续或保持迁移，也不要求 $M$ 链连通、读数完备或非交换。
+:::
+
+秩谱是一笔小账。链连通、特征秩有限的结构补上读数的极限点，就成为紧连通群；读数是不可约特征标的正权和，$d$ 维表示占 $d^2$ 个维数（§39.1.3）。读数非负使平凡表示必在其中，占 $1$；其余一维表示成共轭对出现，每对占 $2$；二维表示自共轭时占 $4$，否则成对占 $8$；更高维的至少占 $9$。非交换要求有一个维数至少为二的表示，于是有 $1 + 4 = 5$、$1 + 4 + 2 = 7$、$1 + 4 + 4 = 9$、$1 + 9 = 10$，再逐对添一维表示就得到以后的每个数。六与八要在 $1 + 4$ 之外再补 $1$ 或 $3$，成对的表示补不出奇数。紧群的这些事实见 T. Bröcker 与 T. tom Dieck（*Representations of Compact Lie Groups*, Springer, 1985，DOI [10.1007/978-3-662-12918-0](https://doi.org/10.1007/978-3-662-12918-0)）。
+
+第 2 款只用线性代数。副本在特征空间里是一张圆球面；用它的点作左平移，得到随点仿射变化的正交变换，其中真正被转动的子空间带有四元数作用，维数是四的倍数。读数非负又给出一个被一切平移固定的非零向量，所以总维数至多八时，被转动的部分恰为四维，球面上的点就生成一份完整的单位四元数模型。这份模型之外若还有一点，特征空间就得有 $1 + 4 + 4 = 9$ 个独立方向。正交变换的线性族如何带来这种四的倍数，见 A. Hurwitz（*Über die Komposition der quadratischen Formen von beliebig vielen Variablen*, *Nachr. Ges. Wiss. Göttingen*, 309–316, 1898；重印于 *Mathematische Werke*, 565–571, 1963，DOI [10.1007/978-3-0348-4160-3_39](https://doi.org/10.1007/978-3-0348-4160-3_39)）与 J. Radon（*Lineare Scharen orthogonaler Matrizen*, *Abh. Math. Sem. Univ. Hamburg* **1**, 1–14, 1922，DOI [10.1007/BF02940576](https://doi.org/10.1007/BF02940576)）。
+
+特征秩九的反例可以手算。在 $\mathrm{Sp}(1)^2$ 上取逐分量迁移与读数 $\frac{1}{2} + \frac{1}{4}\langle x_1, y_1\rangle + \frac{1}{4}\langle x_2, y_2\rangle$，映射 $j(x) = (x, \bar{x})$ 保读数。可是 $j([\mathbf{i}, 1, \mathbf{j}]) = j(\mathbf{k}) = (\mathbf{k}, -\mathbf{k})$，而 $[j(\mathbf{i}), j(1), j(\mathbf{j})] = (\mathbf{k}, \mathbf{k})$，$[j(\mathbf{j}), j(1), j(\mathbf{i})] = (-\mathbf{k}, -\mathbf{k})$。它既不保持迁移，也不把迁移反过来，像里还缺 $(1, -1)$。
+
+第四重论证里的检验因此变轻：在特征秩至多八的比较结构中，只要有一族态的读数排成一张圆的二维球面，整个结构就是单位四元数模型，不必再核对迁移。结论到特征秩八为止：上面特征秩九的例子里，副本就不是整个结构。秩谱只管链连通的结构，对称群 $S_3$ 上就有特征秩为六的有限非交换结构；特征秩无穷的结构也不在其内。物理意义上的“没有之外”仍由本节的闭合公设承担（`MODEL`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/ternary-comparison-rank-spectrum.md)
+
 ::: {.remark #rem-ch39-no-exterior-topology-literature-and-coda-harmony title="平行化球面、斯格明子拓扑孤子、希高德分解、惠施“大一/小一”文献及与终章《在所有的球之外》的双层和谐说明"}
 **文献归属与“本体无外 vs. 有限分辨率多面体近似与条件对角逃逸”层级辨析。**
 
@@ -222,7 +242,7 @@ $$
 
 **至大无外，至小无内——在本书的本体读法里，无源三元数极小圆弧体即是那颗自包含、无外部、观察自身的唯一宇宙；而从它的静态成场迈向动态未来，紧接着便要追问：“二元与关系如何织成场、两阶关系如何推演未来？”**
 
-站在第三十九章前四节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–§39.4）的高处回望：母公理连同载体条件给出单位四元数模型，量子力学五条公设在桥接条件下成为它的投影模型（[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)）。本节又看到，这张球面没有边界，也没有特权原点；比较步 $[B, A, B]$ 全程用不着外置 $C$ 点；一路向外的测地线在对跖内点重聚；同一载体在模型诠释下兼作场、波与粒子。在特征秩至多八的三元比较结构内，保迁移、保读数的单位四元数副本就是整个结构（[@thm-ch39-axiom-omega-quaternion-model-maximality]，`LEAN ✓`）；更大范围的“无外”仍是极大闭合模型公设（`MODEL`）。
+站在第三十九章前四节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–§39.4）的高处回望：母公理连同载体条件给出单位四元数模型，量子力学五条公设在桥接条件下成为它的投影模型（[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)）。本节又看到，这张球面没有边界，也没有特权原点；比较步 $[B, A, B]$ 全程用不着外置 $C$ 点；一路向外的测地线在对跖内点重聚；同一载体在模型诠释下兼作场、波与粒子。在特征秩至多八的三元比较结构内，保迁移、保读数的单位四元数副本就是整个结构（[@thm-ch39-axiom-omega-quaternion-model-maximality]，`LEAN ✓`）；不看迁移，只要有一族态的读数排成一张圆的二维球面，整个结构就已经是单位四元数模型（[@rem-ch39-comparison-rank-spectrum-and-round-spheres]，`手工推导`）；更大范围的“无外”仍是极大闭合模型公设（`MODEL`）。
 
 接下来，让我们在紧接其后的 [§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md#sec-ch39-dyad-relation-future-and-second-order-field) 揭开这枚无外三元数场的静态生成与动态因果机枢——并进而于 [§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 将时间因果与微分阶次收束进 `0 · 1/2 · 1` 纯有理因果射流母矩阵：**为什么两个不共线状态方向配上一阶正交关系直接闭合成三维三元数场（$2 + 1 = 3$），以及“过去态经一阶关系生现在、关系之关系推未来”如何在比安基反对称闭合与奥斯特罗格拉茨基非退化边界的映照下构成本书自足的二阶场动力学模型。**
 

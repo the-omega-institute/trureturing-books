@@ -52,6 +52,27 @@ In the $8 \times 8$ sedenion cross-shell grid, toggle the sign $\sigma = \pm 1$ 
 Step through the three-axis tensor ranks from the full-rank case $16^3 = 4096$ to $12^3 = 1728$ for the single-mode $L_a^{\otimes 3}$, then to $8^3 = 512$ for the non-associative composition $(L_a \circ L_b)^{\otimes 3}$. Use **Open full screen** to see the nullity $2368$ at rank $1728$ and the count of $336$ ordered zero-product pairs, all with single-axis composition rank $8$ (`NUM` / `MODEL`).
 :::
 
+The split $22+42$ above concerns dimension $16$ only. Which property of the indices decides the rank? If we double again, to dimensions $32$ and $64$, do the zero divisors disappear, and does the nullity stay $4$? The answer depends only on the binary digits of the two indices.
+
+::: {.remark #rem-ch38-cayley-dickson-two-term-nullity title="Nullity of Two-Term Basis Sums at Every Level of the Cayley–Dickson Tower (Derived by Hand)"}
+Start from $\mathbb{R}$ and apply this section's doubling rule $n$ times. The result is the real algebra $A_n$ of dimension $2^n$ with basis $e_0=1,e_1,\dots,e_{2^n-1}$, so $A_3=\mathbb{O}_8$ and $A_4=\mathbb{S}_{16}$. Write indices in binary and let $\oplus$ be bitwise XOR. Call two indices **independent** if both are nonzero and they are distinct. Let $a\neq b$, let $k=a\oplus b$, and let $k_t\in\{0,1\}$ be the digit of $k$ at position $2^t$. If $a=0$ or $b=0$, put $\nu_n(a,b)=0$. Otherwise let $r$ be the least integer for which $a\bmod 2^r$ and $b\bmod 2^r$ are independent, and put
+
+$$
+\nu_n(a,b)=4\sum_{s=3}^{n-1}2^{\,n-1-s}E_s,\qquad E_s=\bigoplus_{t=\max(s,r)}^{n-1}k_t\in\{0,1\},
+$$
+
+where an empty XOR is $0$.
+
+1. **Nullity**: For nonzero real $\alpha,\beta$, left multiplication by $\alpha e_a+\beta e_b$ has nullity $\nu_n(a,b)$ if $\lvert\alpha\rvert=\lvert\beta\rvert$, and nullity $0$ otherwise. Right multiplication has the same nullity.
+2. **Cross-shell criterion**: Let $m\ge 3$, $0\le i,j<2^m$ and $\sigma=\pm1$. In $A_{m+1}$, left multiplication by $e_i+\sigma e_{2^m+j}$ is singular if and only if $i,j$ are independent. For each sign exactly $(2^m-1)(2^m-2)$ pairs are singular and $3\cdot 2^m-2$ have full rank. The nullities of the singular pairs are exactly $4,12,20,\dots,2^m-4$, in steps of $8$, so they all agree only for $m=3$.
+:::
+
+The proof starts from the $2\times 2$ blocks above. Left multiplication sends each plane $\operatorname{span}\{e_p,e_{p\oplus k}\}$ into another plane, and each degenerate block among the $2^{n-1}$ adds one to the nullity. The doubling rule hands this count down one level. Split the indices into the half below $2^{n-1}$ and the half from $2^{n-1}$ on. If $a,b$ lie in the same half, the nullity is twice that of their remainders modulo $2^{n-1}$ one level lower. If they lie in opposite halves and the remainders are independent, it is $2^{n-1}-4$ minus this doubled value. If they lie in opposite halves and the remainders are not independent, it is $0$. Descending level by level gives the closed form.
+
+First check $e_1+e_{10}$. Here $1=0001_2$ and $10=1010_2$, and the last two digits $01$ and $10$ are already independent, so $r=2$. Since $k=1011_2$, we get $E_3=k_3=1$ and nullity $4$, matching the four-dimensional kernel above. Now go one level up, to dimension $32$. The remainders of $e_1\pm e_{18}$ are $(1,2)$, with nullity $0$ in $\mathbb{S}_{16}$, so its nullity is $16-4-0=12$ and its rank is $20$. The remainders of $e_1\pm e_{26}$ are $(1,10)$, with nullity $4$, so its nullity is $16-4-8=4$ and its rank is $28$. For each sign, $210$ of the $256$ cross-shell pairs $e_i\pm e_{16+j}$ with $0\le i,j<16$ are singular: $126$ with nullity $12$ and $84$ with nullity $4$.
+
+The singular share grows from $42/64$ to $210/256$, then to $930/1024$ in dimension $64$, and tends to $1$. Dimension $16$ is special because zero divisors first appear there and because its singular modes all have the same rank $12$. Every later level has zero divisors too. So the theorem does not single out a level at which the tower should stop, and reading Tier 3 as its closure remains `MODEL`. For real algebras and $i\neq 0$ the singularity criterion is contained in S. Zhilina, *"Orthogonality Graphs of Real Cayley–Dickson Algebras. Part II: The Subgraph on Pairs of Basis Elements"*, *International Journal of Algebra and Computation* 31, 691–725 (2021, Corollary 3.21, [doi:10.1142/S0218196721500338](https://doi.org/10.1142/S0218196721500338), `literature result`). Her level-by-level description of the zero-product partners (Lemma 3.19 and Theorem 3.20) implicitly determines the nullities in this case as well. [Full proof and recomputation](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/cayley-dickson-two-term-nullity.md)
+
 ---
 
 ## 38.36.2 Fourteen General Frozen Anchors and Three Synchronous Rank-Collapse Staircases at 4096: Field Trace [12, 6, 3], Liouville Transfer Rank [64, 8, 1], and Nilpotent Jet Rank [3, 2, 1, 0] {#sec-ch38-36-2}

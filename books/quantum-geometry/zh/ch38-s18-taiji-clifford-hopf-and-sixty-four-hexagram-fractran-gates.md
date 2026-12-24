@@ -389,6 +389,27 @@ $$
 
    这给出能承载三元消去律的二元商，却抹掉了所有范数为 $1$ 的有理旋子之间的差别；商是阿贝尔群，因而不满足 AXIOM-Ω 法则 III 的非交换要求。一般改变范数的 FRACTRAN 指令不在上述不变性范围内。几何精度也有边界：$q_m=(9m+1)+i+j$ 在每个整数 $m\ge1$ 都有 $v_3(N(q_m))=1$，而其对 $1$ 的射影保真度 $(9m+1)^2/[(9m+1)^2+2]$ 趋于 $1$。因此两种算术读数之间没有正的统一弦距间隔。[临界线有理代理](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-unification/zh/ch03-s04-poisson-preparations-and-clock-readouts.md?plain=1#L637)的未归一化四元数可写成 $q=(s+hi)+(s+hi)j$，其中 $s,h\in\mathbb Q$ 不同时为零。其范数为 $2(s^2+h^2)$，两个因子的 $3$-赋值均为偶数，故落在 $\chi_3=0$ 中。这不把复相位调整与有理标量缩放等同，也不把 $\chi_3=0$ 当作完整的归一化判据。此处及下述模 $3^n$ 推导均独立于 RH。RH 可为先前的谱选门提供输入，但从谱读数到物理制备及其误差的标定仍须另行建立。
 
+   **合并轴纤维、尊重每道门，最多还能分辨什么？** $\chi_3$ 只给出一位读数，全部读数又有多少？把 $i$ 轴读数相同的点归为一类，再要求每道门把同类送到同类，问题就变成：矩阵元全为有理数的转动中，哪些是绕坐标轴的有理转动之积？在实数域上每个转动都能这样分解。在有理数域上，$1+i+j$ 对应的转动就不能。
+
+::: {.remark #rem-ch38-coordinate-axis-rotation-classes title="轴纤维与原生门之下的全部算术读数（手工推导）"}
+**手工推导。** 沿用上文的 $P$ 与 $N$，并以 $v_p$ 记素数 $p$ 的指数。$P$ 的每个元素取本原代表 $q$，即四个坐标都是整数且最大公约数为 $1$，它除正负号外唯一。对 $e\in\{i,j,k\}$，令 $U_e$ 由全体 $[a+be]$ 组成，其中 $a,b\in\mathbb Q$ 不全为零。它们就是绕 $e$ 轴的全部有理转动。再令 $\widetilde P=\langle U_i,U_j,U_k\rangle$。
+
+1. $[q]\in\widetilde P$ 当且仅当 $N(q)$ 没有模 $4$ 余 $3$ 的素因子。$U_i,U_j,U_k$ 中任取两个已生成 $\widetilde P$。
+2. 转动 $x\mapsto qxq^{-1}$ 的各矩阵元的最小公分母等于 $N(q)$ 的最大奇因子。所以，矩阵元全为有理数的转动是绕坐标轴的有理转动的有限乘积，当且仅当这个分母的素因子都模 $4$ 余 $1$。
+3. 在把每条纤维 $[q]U_i$ 归为一类、又被 $64$ 道门全部保持的等价关系中，存在最细的一个，它的类恰为陪集 $x\widetilde P$。门 $(\boldsymbol\alpha,\boldsymbol\beta)$ 把 $x\widetilde P$ 送到 $[u_{\boldsymbol\alpha}]x\widetilde P$。
+4. 对每个素数 $p\equiv3\pmod4$，$\mathbb H\otimes\mathbb Q_p$ 同构于 $\mathbb Q_p$ 上的二阶矩阵代数，$P$ 因而作用在 $PGL_2(\mathbb Q_p)$ 的树 $T_p$ 上，树的每个顶点有 $p+1$ 个邻点。坐标为 $p$-进整数、范数为 $p$-进单位的四元数共同固定唯一一个顶点，记作 $o_p$。对本原的 $q$，$o_p$ 与 $[q]o_p$ 的距离等于 $v_p(N(q))$。映射 $x\widetilde P\mapsto(xo_p)_p$ 是从 $P/\widetilde P$ 到顶点族 $(w_p)_p$ 的双射，其中 $p$ 遍历模 $4$ 余 $3$ 的素数，$w_p\in T_p$，且除有限个 $p$ 外 $w_p=o_p$。
+:::
+
+   所以 $\chi_3$ 只是 $T_3$ 上那段距离的奇偶。门的因子固定每个 $o_p$，任意门字因此保留全部整数 $v_p(N(q))$，其中 $p\equiv3\pmod4$，$q$ 取本原代表。例如 $1+2i+2j$ 的范数是 $9$，$\chi_3$ 把它与 $1$ 归在一起，$v_3=2$ 却把两者分开。除以 $3$ 后它是单位旋子，可见单位旋子之间也还有差别留下。反过来，$1+2i+2j+2k$ 的范数是 $13$，它的转动确实是三次轴转动之积，逐项相乘即可核对：
+
+   $$
+   (1-2i)(3+2j)(1-2k)=-5(1+2i+2j+2k).
+   $$
+
+   必要性推广上面模 $3$ 的计算：素数 $p\equiv3\pmod4$ 时，$-1$ 不是模 $p$ 的平方，所以整数 $a,b$ 互素时 $p$ 不整除 $a^2+b^2$。几个这样的因子相乘，再约成本原代表，范数只会除去一个平方数，不会出现新的素因子。充分性对 $N(q)$ 的最大素因子 $p\equiv1\pmod4$ 归纳：在赫维茨整数中从 $q$ 的左侧剥下一个范数为 $p$ 的因子，再用满足 $a^2+b^2<p$ 的 $a+bi$ 与 $a+bj$ 把它移到坐标轴上，余下的只涉及更小的素数。第 3 款用到 $u=(1+i+j+k)/2$ 的共轭，它循环三根轴，由 $U_i$ 逼出 $U_j$ 与 $U_k$。第 2 款的分母公式是已知结果，见 M. Baake（*Solution of the Coincidence Problem in Dimensions $d\le4$*, in R. V. Moody (ed.), *The Mathematics of Long-Range Aperiodic Order*, Kluwer, 1997, pp. 9–44, Proposition 3.2, [doi:10.1007/978-94-015-8784-6_2](https://doi.org/10.1007/978-94-015-8784-6_2), [arXiv:math/0605222](https://arxiv.org/abs/math/0605222)）；这类转动的早期研究见 H. Grimmer（*Coincidence rotations for cubic lattices*, *Scripta Metallurgica* **7**, 1295–1300, 1973, [doi:10.1016/0036-9748(73)90079-3](https://doi.org/10.1016/0036-9748%2873%2990079-3)）。
+
+   这一分类属于射影载体 $P$。换成下文带符号的范数一载体，同样的判据只是必要条件：$w=(1+2i+2j+4k)/5$ 的本原代表范数为 $25$，故 $[w]\in\widetilde P$，而 $w$ 不是范数一的轴旋子之积。每个陪集在实转动中都稠密，所以这些读数只区分精确的有理输入，没有几何抗噪间隔。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch38-structure-theorems/coordinate-axis-rotations.md)
+
    <a id="ch38-native-three-adic-quotient"></a>
 
    **在有理单位旋子上，任意模 $3^n$ 精度恰好留下三类。** `ARGUED` 现在改用带符号载体 $G=\{q\in\mathbb H(\mathbb Q):N(q)=1\}$。令 $T_e=\{a+be:a,b\in\mathbb Q,\ a^2+b^2=1\}$，$e=i,j,k$，并令 $K=\langle T_i,T_j,T_k\rangle$。包含单轴 Hopf 纤维、又被每个原生门保持的最细等价关系，其类恰为 $qK$。确实，原纤维为 $qT_i$；取 $u=(1+i+j+k)/2$，门 $q\mapsto uqu^{-1}$ 依次把三根轴循环，等价关系的传递性便强制包含 $qK$。反过来，每枚右卦把坐标轴作带符号循环，故在共轭下保持 $K$，从而 $L(qK)R^{-1}=(LqR^{-1})K$。[原生纤维闭包的比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288470666)
