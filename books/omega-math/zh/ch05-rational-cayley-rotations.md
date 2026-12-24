@@ -4,7 +4,7 @@
 
 在[第四章](ch04-heaps-and-lie-triple-curvature.md)确立了无原点流群、利雅三元曲率与有号旋量双覆叠之后，我们将目光转向动力学与空间变换的核心操作：**如何把三维切空间里的反对称旋转生成元 $X \in \mathfrak{so}(3, \mathbb{Q})$ 送入三维正交旋转群 $\mathrm{SO}(3, \mathbb{Q})$，再无损反解回来，并让离散旋转与简谐振荡在纯有理数域内永远精准闭合？**
 
-传统教科书在此毫不动摇地祭出矩阵指数 $\exp(X) = \sum_{k=0}^\infty \frac{1}{k!} X^k$、矩阵对数 $\ln\mathbf{R}$ 以及三角函数 $\cos\theta, \sin\theta$。然而任何有限步长的泰勒截断多项式都会当场破坏正交性，迫使数值计算不断注入投影修补与舍入漂移。本章用四套零超越函数的纯有理算子彻底替代这套超越脚手架，并在认识论上清晰对照严格零公理层与经典实阴影层：三维**有理凯莱正逆桥**的闭合方程、恒等正交性、单位行列式与任意有限步迭代保范律，**无奇点双卡 MRP 图册**的归一化分母和为一、构造性 $\frac{1}{2}$ 下界、展开 MRP 等同与闭单位球锁定，**无根号伴随旋转** $\operatorname{Ad}(p)$ 的保内积、缩放不变与乘法同态律，以及有号毕达哥拉斯旋量 `PythSpinor` 的**流群递推单位模方守恒律**，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成；并与经典实阴影侧的**流群切比雪夫谐波闭式**、**连续射线分类定理**及**有理六轴球面覆盖**并置，把离散谐波与超越常数 $\pi$ 的真实出处一次讲透。
+传统教科书在此毫不动摇地祭出矩阵指数 $\exp(X) = \sum_{k=0}^\infty \frac{1}{k!} X^k$、矩阵对数 $\ln\mathbf{R}$ 以及三角函数 $\cos\theta, \sin\theta$。然而固定任一截断阶数 $k \ge 1$ 后，泰勒截断多项式对非零生成元都会当场破坏正交性，例外只剩生成元平方长度的至多 $\lceil k/2\rceil - 1$ 个取值（见 5.1 节），迫使数值计算不断注入投影修补与舍入漂移。本章用四套零超越函数的纯有理算子彻底替代这套超越脚手架，并在认识论上清晰对照严格零公理层与经典实阴影层：三维**有理凯莱正逆桥**的闭合方程、恒等正交性、单位行列式与任意有限步迭代保范律，**无奇点双卡 MRP 图册**的归一化分母和为一、构造性 $\frac{1}{2}$ 下界、展开 MRP 等同与闭单位球锁定，**无根号伴随旋转** $\operatorname{Ad}(p)$ 的保内积、缩放不变与乘法同态律，以及有号毕达哥拉斯旋量 `PythSpinor` 的**流群递推单位模方守恒律**，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成；并与经典实阴影侧的**流群切比雪夫谐波闭式**、**连续射线分类定理**及**有理六轴球面覆盖**并置，把离散谐波与超越常数 $\pi$ 的真实出处一次讲透。
 
 ## 5.1 废除超越指数：三维有理凯莱正逆变换
 
@@ -89,7 +89,7 @@ $$
 
    即便遭遇逆变换奇点处的 $180^\circ$ 半周旋转 $\mathbf{R}_\pi(\mathbf{n}) = \frac{2\mathbf{n}\mathbf{n}^\top}{\lVert\mathbf{n}\rVert^2} - \mathbf{I}$（$\mathbf{n} \in \mathbb{Z}^3 \setminus \{\mathbf{0}\}$），它也精确分解为两步正则有理凯莱旋转之积：$\mathbf{R}(\mathbf{n})\,\mathbf{R}(\mathbf{n}/\lVert\mathbf{n}\rVert^2) = \mathbf{R}_\pi(\mathbf{n})$。
 
-反观传统的指数泰勒截断 $T_k(X) = \sum_{j=0}^k \frac{1}{j!} X^j$（$k \ge 1$，手工推导）：在垂直于 $\boldsymbol{\sigma}$ 的二维旋转平面上，$X^2 = -u\mathbf{I}$（$u := \lVert\boldsymbol{\sigma}\rVert^2$），故 $T_k(X)^\top T_k(X)$ 把该平面内向量的模方乘以非恒常多项式 $M_k(u) = \bigl\lvert\sum_{j=0}^k \frac{(i\sqrt{u})^j}{j!}\bigr\rvert^2$。其中 $M_k(u) - 1$ 次数为 $k$ 且首项系数 $\frac{1}{(k!)^2} > 0$，因此**任意有限阶泰勒截断都不可能在非零生成元邻域上保持正交性**。
+反观传统的指数泰勒截断 $T_k(X) = \sum_{j=0}^k \frac{1}{j!} X^j$（$k \ge 1$，手工推导）：在垂直于 $\boldsymbol{\sigma}$ 的二维旋转平面上，$X^2 = -u\mathbf{I}$（$u := \lVert\boldsymbol{\sigma}\rVert^2$），故 $T_k(X)^\top T_k(X)$ 把该平面内向量的模方乘以非恒常多项式 $M_k(u) = \bigl\lvert\sum_{j=0}^k \frac{(i\sqrt{u})^j}{j!}\bigr\rvert^2$。而 $T_k(X)$ 在 $\boldsymbol{\sigma}$ 方向恒等，故 $T_k(X)$ 正交当且仅当 $M_k(u) = 1$。其中 $M_k(u) - 1$ 次数为 $k$ 且首项系数 $\frac{1}{(k!)^2} > 0$；又因截断余项为 $O(u^{(k+1)/2})$，它的最低次项至少为 $\lfloor k/2\rfloor + 1$ 次，所以非零根至多 $\lceil k/2\rceil - 1$ 个，一、二阶截断则对每个非零生成元都失去正交性。因此**任意有限阶泰勒截断都不可能在非零生成元邻域上保持正交性**。孤立的例外确实存在：$M_3(u) = 1 - \frac{u^2}{12} + \frac{u^3}{36}$ 在 $u = 3$ 处等于 $1$，$\boldsymbol{\sigma} = (1, 1, 1)$ 的三阶截断恰好是坐标循环置换 $(x, y, z) \mapsto (z, x, y)$。
 
 ::: {.example #ex-ch05-cayley-vs-taylor title="十二步有理凯莱精确锁球对比二阶泰勒膨胀脱轨"}
 取有理生成元 $\boldsymbol{\sigma} = \bigl(\frac{1}{2}, \frac{1}{2}, 0\bigr)^\top \in \mathbb{Q}^3$，则 $u = \lVert\boldsymbol{\sigma}\rVert^2 = \frac{1}{2}$、$1 + u = \frac{3}{2}$。代入正向凯莱闭式一步算出纯分数正交阵：
@@ -128,7 +128,7 @@ $$
 
 反过来，给定有理单位旋量 $(w,\mathbf{v})$，选符号使 $w\ge0$，再取 $\boldsymbol{\sigma}=\mathbf{v}/(1+w)$。代回 $Q$ 即还原该旋量，且 $\lVert\boldsymbol{\sigma}\rVert^2=(1-w)/(1+w)\le1$。于是有理闭单位球内的 MRP 参数恰好覆盖该旋量子群的伴随像。下一节的整数 $90^\circ$ 旋转会给出像外的例子。
 
-所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。整套双卡图册无需任何实数或经典选择公理即可直接用 `PythSpinor` 与 `RatVec3` 锁定。对两枚有理三维向量 `u, v : RatVec3`（分别记作 $\mathbf{u} = \mathbf{x}/d$ 与 $\mathbf{v} = \mathbf{y}/e$，整分子 $\mathbf{x}, \mathbf{y} \in \mathbb{Z}^3$，严格正分母 $d, e \ge 1$），先借球极提升 `lift u` $:= ((d^2 - \lVert\mathbf{x}\rVert^2,\, 2d\mathbf{x});\; d^2 + \lVert\mathbf{x}\rVert^2) : \mathrm{PythSpinor}$ 形成旋量乘积 $p := \operatorname{product}(\mathbf{u}, \mathbf{v}) := (\operatorname{lift}\mathbf{u})\cdot(\operatorname{lift}\mathbf{v})$，其标量部记为 $w_p := p.\mathrm{num}.w$、虚部记为 $\mathbf{v}_p := \operatorname{Vec3.imaginary}(p.\mathrm{num})$、严格正半径记为 $r_p := p.\mathrm{radius} = (d^2 + \lVert\mathbf{x}\rVert^2)(e^2 + \lVert\mathbf{y}\rVert^2) > 0$。定义一对**归一化双卡分母**
+所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。整套双卡图册无需任何实数或经典选择公理即可直接用 `PythSpinor` 与 `RatVec3` 锁定。对两枚有理三维向量 `u, v : RatVec3`（分别记作 $\mathbf{u} = \mathbf{x}/d$ 与 $\mathbf{v} = \mathbf{y}/e$，整分子 $\mathbf{x}, \mathbf{y} \in \mathbb{Z}^3$，严格正分母 $d, e \ge 1$），先借球极提升（代表元按形式化定义不约去公因子，除以五元最大公约数即得 [@def-ch04-pyth-spinor-and-bridge] 的本原代表元）`lift u` $:= ((d^2 - \lVert\mathbf{x}\rVert^2,\, 2d\mathbf{x});\; d^2 + \lVert\mathbf{x}\rVert^2) : \mathrm{PythSpinor}$ 形成旋量乘积 $p := \operatorname{product}(\mathbf{u}, \mathbf{v}) := (\operatorname{lift}\mathbf{u})\cdot(\operatorname{lift}\mathbf{v})$，其标量部记为 $w_p := p.\mathrm{num}.w$、虚部记为 $\mathbf{v}_p := \operatorname{Vec3.imaginary}(p.\mathrm{num})$、严格正半径记为 $r_p := p.\mathrm{radius} = (d^2 + \lVert\mathbf{x}\rVert^2)(e^2 + \lVert\mathbf{y}\rVert^2) > 0$。定义一对**归一化双卡分母**
 
 $$
 \operatorname{denomPlus}(\mathbf{u}, \mathbf{v}) := \frac{r_p + w_p}{2 r_p}, \qquad \operatorname{denomMinus}(\mathbf{u}, \mathbf{v}) := \frac{r_p - w_p}{2 r_p} \;\in\; \mathrm{IntRatio},
@@ -310,7 +310,7 @@ $$
 检验倍增关系：$\kappa_2 = (2\cdot\frac{4}{5} - 1)^2 = \frac{9}{25}$，$\kappa_4 = (2\cdot\frac{9}{25} - 1)^2 = \frac{49}{625}$，全程不见半个 $\sin$、$\cos$ 或浮点数舍入，而每一步均严丝合缝地留在 $S^3(\mathbb{Q})$ 之上。
 :::
 
-若同一读出混合几条有理轨道，前两拍平均谐波能辨认哪些量？在 $S^3(\mathbb Q)$ 的同一坐标平面取四个种子，首坐标依次为 $c=-4/5,0,3/5,4/5$，第二坐标取 $3/5,1,4/5,3/5$。按此顺序用权重 $(0,2/5,0,3/5)$ 或 $(3/35,0,32/35,0)$ 读数，都有 $E[T_1(c)]=12/25$、$E[T_2(c)]=-29/125$。若再读共享算术钟的预解式 $f_3(c)=(1+c)/(10-8c)$，两组权重却分别给出 $17/50$ 与 $301/1066$。两个多项式谐波留下的权重自由度，已经能被一次有理预解式读数分开。将这一算例用于零点谱时，须指定共同尺度 $A$，用 $c=(\gamma^2-A^2)/(\gamma^2+A^2)$ 代入所选纵坐标，并在两次测量中使用同一探针。[有理种子与有限零点窗复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262538649)
+若同一读出混合几条有理轨道，前两拍平均谐波能辨认哪些量（手工推导）？在 $S^3(\mathbb Q)$ 的同一坐标平面取四个种子，首坐标依次为 $c=-4/5,0,3/5,4/5$，第二坐标取 $3/5,1,4/5,3/5$。按此顺序用权重 $(0,2/5,0,3/5)$ 或 $(3/35,0,32/35,0)$ 读数，都有 $E[T_1(c)]=12/25$、$E[T_2(c)]=-29/125$。若再读共享算术钟第三拍的预解式 $f_3(c)=(1+c)/(10-8c)$，两组权重却分别给出 $17/50$ 与 $301/1066$。更一般地，在这四个种子上，函数 $1, T_1, T_2, f_3$ 的取值矩阵行列式为 $\frac{43008}{333125} \ne 0$，所以总权归一后，两个多项式谐波留下的一维权重自由度由这一次有理预解式读数完全消除，四个权重全部唯一确定。将这一算例用于零点谱时，须指定共同尺度 $A$，用 $c=(\gamma^2-A^2)/(\gamma^2+A^2)$ 代入所选纵坐标（此时 $f_3(c)=\gamma^2/(\gamma^2+9A^2)$），并在两次测量中使用同一探针。
 
 至此，两道深层问题自然收束到一起：既然流群倍增律 $\varphi(g^2) = (2\varphi(g) - 1)^2$ 与切比雪夫递推完全不需要圆周率 $\pi$，那么经典物理中的 $\pi$ 与 $\cos^2$ 究竟是在哪一步闯进来的？另一方面，在三维旋转的基底单位球面 $S^2$ 上，能否完全不用无理数与三角函数就构筑出无正交对的有限开覆盖？下面这条经典实阴影侧的冻结定理同时回答了这两个问题。
 
@@ -349,5 +349,5 @@ $$
 :::
 
 ::: {.remark #rem-ch05-where-pi-enters title="圆周率从何闯入，以及迈向球面有理三角学"}
-[@thm-ch05-continuous-ray-and-six-axis] 第 1 款给“无超越数数学”提供了最犀利的反向诊断：纯离散的倍角律 $\varphi(g^2) = (2\varphi(g) - 1)^2$、有理凯莱与无奇点双卡乘法（[@thm-ch05-rational-cayley-core]、[@thm-ch05-dual-chart-singularity-free]）、无根号伴随旋转（[@thm-ch05-rational-adjoint-action]）以及有号旋量流群递推（[@thm-ch05-spinor-heap-norm-preserved]）里根本没有 $\pi$；圆周率 $\pi$ 仅仅在我们离开流群本体、强行用平直实数轴参数 $t \mapsto \exp(tX)$ 线性拉伸弯曲大圆时，才通过周期标度 $h(X, X) = 2\pi^2/T^2$ 渗入公式。而第 2 款中那六根模方为 $5$ 的整坐标轴则昭示：即使在二维球面的全局覆盖问题上，我们只需纯整数平方不等式 $2\langle x, \mathrm{axis}_i\rangle^2 > 5$，完全无需正弦、余弦与开方。顺着这条彻底消去三角函数的轨道前进，[第六章](ch06-bargmann-gram-spherical-trigonometry.md)将立起整个第二卷的收官支柱——**球面有理三角基本定理（巴格曼—格拉姆闭合律）**。
+[@thm-ch05-continuous-ray-and-six-axis] 第 1 款给“无超越数数学”提供了最犀利的反向诊断：纯离散的倍角律 $\varphi(g^2) = (2\varphi(g) - 1)^2$、有理凯莱与无奇点双卡乘法（[@thm-ch05-rational-cayley-core]、[@thm-ch05-dual-chart-singularity-free]）、无根号伴随旋转（[@thm-ch05-rational-adjoint-action]）以及有号旋量流群递推（[@thm-ch05-spinor-heap-norm-preserved]）里根本没有 $\pi$；圆周率 $\pi$ 仅仅在我们离开流群本体、强行用平直实数轴参数 $t \mapsto \exp(tX)$ 线性拉伸弯曲大圆时，才通过周期标度 $h(X, X) = 2\pi^2/T^2$ 渗入公式（“仅仅”与“强行”之说是对该定理的解读，`MODEL`）。而第 2 款中那六根模方为 $5$ 的整坐标轴则昭示：即使在二维球面的全局覆盖问题上，我们只需纯整数平方不等式 $2\langle x, \mathrm{axis}_i\rangle^2 > 5$，完全无需正弦、余弦与开方。顺着这条彻底消去三角函数的轨道前进，[第六章](ch06-bargmann-gram-spherical-trigonometry.md)将立起整个第二卷的收官支柱——**球面有理三角基本定理（巴格曼—格拉姆闭合律）**。
 :::

@@ -30,7 +30,7 @@
 
 - [第十三章 欧几里得素数逃逸、有限连分数与四分深度预算](ch13-computable-arithmetic-horizon.md)
 - [第十四章 阿代尔乘积归元、赫维茨素旋子与自由群 F₃](ch14-adelic-closure-and-hurwitz-primes.md)
-- [第十五章 无复数赫克—拉马努金有理正定判据与模方 5 谱隙](ch15-rational-hecke-ramanujan-spectrum.md)
+- [第十五章 无复数赫克—拉马努金有理半正定判据与模方 5 谱隙](ch15-rational-hecke-ramanujan-spectrum.md)
 
 # 第六卷 Ω-FRACTRAN 计算论、观察者宇宙与零公理内核
 

@@ -2,9 +2,9 @@
 
 经过第四卷对三维球面有理调和分析的系统构建——从[第十章](ch10-peter-weyl-rational-spin-shells.md)的整系数切比雪夫特征标核、[第十一章](ch11-pi-free-haar-integration.md)的无 $\pi$ 阶乘哈尔积分，到[第十二章](ch12-algebraic-extensions-and-schur-positivity.md)的零公理二次扩张与有理舒尔正定性——全书正式迈入第五卷：**阿代尔算术与纯有理赫克—黎曼谱论**。
 
-古典数论往往从“全体自然数 $\mathbb{N}$ 构成一个已完成无穷集合，全体素数 $\mathbb{P}$ 早已静止排列在数轴尽头”这一柏拉图式前提起步；分析数论则紧接着引入实数完备化 $\mathbb{R}$、无穷级数极限与超越对数 $\ln x$。然而在无无穷、无超越数的零公理有理数学（`OmegaMath`）中，我们必须首先回答一道根基性问题：**倘若不承认已完成实无穷，也不借用任何极限过程与超越函数，整数算术的三大支柱——素数的永不枯竭、有理数的最佳逼近与分析误差的几何衰减预算——能否彻底重写为有限、可终止、可执行的纯整数构造？**
+古典数论往往从“全体自然数 $\mathbb{N}$ 构成一个已完成无穷集合，全体素数 $\mathbb{P}$ 早已静止排列在数轴尽头”这一柏拉图式前提起步；分析数论则紧接着引入实数完备化 $\mathbb{R}$、无穷级数极限与超越对数 $\ln x$。然而在无无穷、无超越数的零公理有理数学（`OmegaMath`）中，我们必须首先回答一道根基性问题：**倘若不承认已完成实无穷，也不借用任何极限过程与超越函数，整数算术的三大支柱——素数的永不枯竭、有理数的有限连分数逼近与分析误差的几何衰减预算——能否彻底重写为有限、可终止、可执行的纯整数构造？**
 
-本章给出三记正面回答，并将三大支柱的核心整数定理全部锚定于 D5 冻结声明，其严格端记录为 `strict_omega.axioms: []`。第一，以欧几里得带余除法、零公理裴蜀恒等式与有界最小素因子搜索锁定**素数逃逸机制**，把“素数有无穷多个”还原为“任何乘积为正的有限自然数列表都自带显式盲区见证 $N_S = 1 + \prod S$，迫使新素数按需诞生”；第二，以零公理有限连分数与**欧拉—沃利斯渐近行列式**确立渐近分数的自动互素性，结合既约分母公式、对数长度上界与可判定幺半群素因子剥离完善有限有理逼近；第三，将分析中的几何级数衰减压缩为一条零公理、零极限、零实对数的**四分深度整数预算不等式**，再展示其如何经由第二层单向阴影桥传递到经典实数主界之上。
+本章给出三记正面回答，并将三大支柱的核心整数定理全部锚定于 D5 冻结声明，其严格端记录为 `strict_omega.axioms: []`。第一，以欧几里得带余除法、零公理裴蜀恒等式与有界最小素因子搜索锁定**素数逃逸机制**，把“素数有无穷多个”还原为“任何乘积为正的有限自然数列表都自带显式盲区见证 $N_S = 1 + \prod S$，迫使新素数按需诞生”；第二，以零公理有限连分数与**欧拉—沃利斯渐近行列式**确立渐近分数的自动互素性，结合既约分母公式、对数长度上界与可判定幺半群素因子剥离完善有限有理逼近；第三，将分析中的几何级数衰减压缩为一条零公理、零极限、零实对数的**四分深度整数预算不等式**，再对照第二层 `Mathlib` 中平行的经典整数定理，并由后者不经极限推出实数主界上的误差界。
 
 ## 13.1 从已完成无穷集合到可计算算术地平线
 
@@ -69,7 +69,7 @@ $$
 由假设 $0 < s.\mathrm{prod}$ 得 $s.\mathrm{prod} \ge 1$，从而见证数 $N_s := s.\mathrm{prod} + 1 \ge 2$。在有限区间 $\{2, \dots, N_s\}$ 中，至少 $N_s$ 自身整除 $N_s$，故有界最小因子搜索必产出满足 $2 \le p \le N_s$ 且 $p \mid N_s$ 的最小自然数 $p$；若存在 $1 < a < p$ 使 $a \mid p$，则由整除传递性得 $a \mid N_s$，与最小性矛盾，因此 $\operatorname{IsPrime}(p)$ 成立。再证逃逸性：若反设 $p \in s$，则 $p$ 必整除列表乘积 $s.\mathrm{prod}$；结合 $p \mid (s.\mathrm{prod} + 1)$ 立得 $p \mid 1$（其显式算术依据亦体现为余数 $1$ 与裴蜀证书 $1 \cdot N_s - M_p \cdot p = 1$），这与素数满足 $p \ge 2$ 矛盾。因此必有 $p \notin s$。完整证明由 Lean 内核检查。
 :::
 
-需要格外警醒一条常见误解：**见证数 $N_S$ 本身不必是素数**；[@thm-ch13-euclid-prime-escape] 保证的是 $N_S$ 必有不在 $S$ 中的素因子（例如有界最小因子 $q = \operatorname{minPrimeDiv}(N_S)$），而非 $N_S$ 自身不可分解。下面的手算账本清晰呈现了这一临界转折。
+需要格外警醒一条常见误解：**见证数 $N_S$ 本身不必是素数**；[@thm-ch13-euclid-prime-escape] 保证的是 $N_S$ 必有不在 $S$ 中的素因子（例如有界最小因子 $q = \operatorname{minPrimeDiv}(N_S)$），而非 $N_S$ 自身不可分解。正乘积条件也不可去：表中若含 $0$，见证便是 $1$，没有任何素因子；所以这样的表外素因子存在，当且仅当 $\prod S > 0$（`手工推导`）。下面的手算账本清晰呈现了这一临界转折。
 
 ::: {.example #ex-ch13-euclid-escape-chain title="构造性素数逃逸手算：从空列表到 30031 = 59 × 509"}
 从空列表出发，依次考察前缀素数列表 $S$ 对应的乘积加一见证 $N_S$、相对所有 $p \in S$ 的余数及有界最小素因子 $q = \operatorname{minPrimeDiv}(N_S)$（核验 [@thm-ch13-euclid-prime-escape] 与 [@thm-ch13-bezout-identity]）：
@@ -84,7 +84,7 @@ $$
 | $[2, 3, 5, 7, 11]$ | $2310$ | $2311$ | 全为 $1$ | $2311$ | $2311$（素数） |
 | $[2, 3, 5, 7, 11, 13]$ | $30030$ | $30031$ | 全为 $1$ | $59$ | $59 \times 509$（合数） |
 
-在前六行中，$N_S$ 恰好自身为素数；抵达第七行 $S = [2, 3, 5, 7, 11, 13]$ 时，$N_S = 30031$ 首次分裂为合数 $59 \times 509$。无论如何，$30031$ 除以 $2, 3, 5, 7, 11, 13$ 的余数恒为 $1$，有界搜索在检验至 $d = 59$ 时立刻捕获新素数 $q = 59 \notin S$，同时裴蜀证书 $1 \cdot 30031 - 2310 \cdot 13 = 1$（及对其余五颗素数的同类等式）以纯整数算术封死了任何旧素数整除 $N_S$ 的可能。
+在前六行中，$N_S$ 恰好自身为素数；抵达第七行 $S = [2, 3, 5, 7, 11, 13]$ 时，$N_S = 30031$ 首次分裂为合数 $59 \times 509$。无论如何，$30031$ 除以 $2, 3, 5, 7, 11, 13$ 的余数恒为 $1$（经典层冻结声明 [`prime_axis_escape`](lean:D5/S3/Axis/PrimeAxisEscape.prime_axis_escape) 对任意有限素数集证明了这一同余），有界搜索在检验至 $d = 59$ 时立刻捕获新素数 $q = 59 \notin S$，同时裴蜀证书 $1 \cdot 30031 - 2310 \cdot 13 = 1$（及对其余五颗素数的同类等式）以纯整数算术封死了任何旧素数整除 $N_S$ 的可能。
 :::
 
 ## 13.3 有限连分数、欧拉—沃利斯行列式与对数收敛长界
@@ -104,7 +104,7 @@ $$
 p_n = a_n p_{n-1} + p_{n-2}, \qquad q_n = a_n q_{n-1} + q_{n-2} \qquad (0 \le n \le m).
 $$
 
-记矩阵 $M_k := \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})$，则对一切 $0 \le n \le m$ 恒有矩阵乘积恒等式
+记矩阵 $M_k := \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})$，则对一切 $0 \le n \le m$ 恒有矩阵乘积恒等式（对 $n$ 归纳一步即得，`手工推导`）
 
 $$
 \begin{pmatrix} p_n & p_{n-1} \\ q_n & q_{n-1} \end{pmatrix}
@@ -174,6 +174,8 @@ $$
 对 $x$ 的规范分母 $d = \operatorname{den}(x)$ 作强归纳。当 $\operatorname{fract}(x) = 0$ 时列表长为 $1 \le 2\lfloor\log_2 d\rfloor + 1$。若小数部分非零，令 $t = \operatorname{fract}(x)^{-1}$，则 $t$ 的分母严格小于 $d$；若 $\operatorname{fract}(t) = 0$，则 $d \ge 2$ 故 $\lfloor\log_2 d\rfloor \ge 1$，列表长为 $2 \le 3 \le 2\lfloor\log_2 d\rfloor + 1$。若 $\operatorname{fract}(t)$ 亦非零，令 $u = \operatorname{fract}(t)^{-1}$，由于 $\lfloor t \rfloor \ge 1$，核心引理 `second_den_sum_le` 证出两步后的分母满足 $\operatorname{den}(u) + \operatorname{den}(t) \le d$；再结合 $\operatorname{den}(u) < \operatorname{den}(t)$ 立得 $2\operatorname{den}(u) \le d$，即每跨过两阶欧几里得完全商，分母至少减半一次（$\lfloor\log_2\operatorname{den}(u)\rfloor + 1 \le \lfloor\log_2 d\rfloor$）。对 $u$ 施用归纳假设即收束证毕（此处计入的是完全商阶数，不涉及位运算复杂度）。完整证明由 Lean 内核检查。
 :::
 
+这张表不多不少：有理数 $z$ 出现在 $\operatorname{convergents}(x)$ 中，当且仅当 $z$ 是 $x$ 的某一阶经典渐近分数（冻结声明 [`mem_convergents_iff`](lean:D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.mem_convergents_iff)）。
+
 ::: {.example #ex-ch13-fibonacci-convergents title="手算核验：斐波那契分数 34/21 的欧拉—沃利斯行列式与对数长度界"}
 取连续斐波那契数之比 $x = \frac{34}{21}$（连分数长度的最坏增长代表）。先由 [@thm-ch13-reduced-den] 对可约分数 $\frac{12}{30}$ 核验：$\gcd(12, 30) = 6$，故 $\operatorname{den}(\operatorname{reduced}(12, 30)) = 30 / 6 = 5$；而 $\gcd(34, 21) = 1$，故 $\operatorname{den}(34/21) = 21$。展开 $\frac{34}{21} = [1; 1, 1, 1, 1, 1, 2]$，得到全部 $7$ 阶渐近分数与欧拉—沃利斯行列式（核验 [@thm-ch13-cf-convergent-determinant] 与 [@thm-ch13-cf-convergent-coprime]，其中第 $n$ 行对应系数个数 $k = n + 2$ 的前缀）：
 
@@ -190,10 +192,10 @@ $$
 每一项渐近分数都由 [@thm-ch13-cf-convergent-coprime] 自动保证互素。再核对 [@thm-ch13-convergents-length-log] 的对数长度界：因 $2^4 = 16 \le 21 < 32 = 2^5$，有 $\lfloor\log_2 21\rfloor = 4$，上界为 $2 \times 4 + 1 = 9$，确满足 $7 \le 9$；同时每两步的分母和清晰印证了折半机制：$8 + 13 = 21 \le 21$、$3 + 5 = 8 \le 8$。
 :::
 
-下面的静态图把本章的三根零公理算术支柱并置在同一幅视野之中：左侧展示从空表一路推进至 $30031 = 59 \times 509$ 的欧几里得素数逃逸链（[@thm-ch13-euclid-prime-escape]、[@ex-ch13-euclid-escape-chain]），中栏刻画斐波那契分数 $34/21$ 的欧拉—沃利斯交替行列式与既约夹逼（[@thm-ch13-cf-convergent-determinant]、[@thm-ch13-cf-convergent-coprime]、[@ex-ch13-fibonacci-convergents]），右侧则预告第 13.5 节的四分深度整数预算 $70 < 128$（[@thm-ch13-omega-quarter-depth-integer]、[@ex-ch13-quarter-depth-worked]）。
+下面的静态图把本章的三根零公理算术支柱并置在同一幅视野之中：左图上半展示从空表一路推进至 $30031 = 59 \times 509$ 的欧几里得素数逃逸链（[@thm-ch13-euclid-prime-escape]、[@ex-ch13-euclid-escape-chain]），左图下半列出斐波那契分数 $34/21$ 的七个渐近分数与欧拉—沃利斯交替行列式（[@thm-ch13-cf-convergent-determinant]、[@thm-ch13-cf-convergent-coprime]、[@ex-ch13-fibonacci-convergents]），右图则预告第 13.5 节的四分深度整数预算 $70 < 128$（[@thm-ch13-omega-quarter-depth-integer]、[@ex-ch13-quarter-depth-worked]）。
 
 ::: {.figure src="ch13-euclid-cf-depth"}
-**素数逃逸、有限连分数与四分深度预算。** 图中依次呈现有限素数表的欧几里得逃逸见证 $N_S = 1 + \prod S$ 及其在 $30031 = 59 \times 509$ 处的首次合数分裂（[@thm-ch13-euclid-prime-escape]）、有理数 $34/21$ 沿欧拉—沃利斯递推保持单位交替行列式 $p_{n+1}q_n - p_n q_{n+1} = (-1)^n$ 与自动互素性的七阶渐近链（[@thm-ch13-cf-convergent-determinant]、[@thm-ch13-cf-convergent-coprime]），以及主界 $7/2$ 与容差 $1/10$ 在深度 $N = 2$ 下锁死精确整数不等式 $70 < 2 \cdot 4^3 = 128$ 的无极限衰减门槛（[@thm-ch13-omega-quarter-depth-integer]）。
+**素数逃逸、有限连分数与四分深度预算。** 图中依次呈现有限素数表的欧几里得逃逸见证 $N_S = 1 + \prod S$ 及其在 $30031 = 59 \times 509$ 处的首次合数分裂（[@thm-ch13-euclid-prime-escape]）、有理数 $34/21$ 沿欧拉—沃利斯递推保持单位交替行列式 $p_{n+1}q_n - p_n q_{n+1} = (-1)^n$ 与自动互素性的七阶渐近链（[@thm-ch13-cf-convergent-determinant]、[@thm-ch13-cf-convergent-coprime]），以及阶梯 $2 \cdot 4^{N+1}$ 在深度 $N = 2$ 处首次越过 $c q = 70$、锁死精确整数不等式 $70 < 2 \cdot 4^3 = 128$ 的无极限衰减门槛（[@thm-ch13-omega-quarter-depth-integer]）。
 :::
 
 ## 13.4 可判定幺半群中的可执行素因子剥离
@@ -222,8 +224,10 @@ $$
 然而只要把主界上压为一个有理分数 $C \le c/d$，把目标容差写为有理分数 $\varepsilon = p/q$，整个几何衰减预算立刻坍缩为一行纯自然数算术函数：
 
 $$
-\operatorname{quarterDepth}(c, d, p, q) := \left\lfloor \log_4 \left\lfloor \frac{c q}{d p} \right\rfloor \right\rfloor.
+\operatorname{quarterDepth}(c, d, p, q) := \left\lfloor \log_4 \left\lfloor \frac{c q}{d p} \right\rfloor \right\rfloor \qquad (d, p > 0),
 $$
+
+其中内层商为 $0$ 时约定函数值为 $0$。
 
 这条预算在所钉 `trureturing` 冻结库中呈现出全书最清晰的**零公理核心 vs. 第二层实数影子**架构分层。首先，核心整数严格不等式已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 严格构建中以**字面零公理（`strict_omega.axioms: []`）**独立证毕，全程不导入官方 `Init` 或 `Mathlib`：
 
@@ -286,6 +290,16 @@ $$
 先由 [@thm-ch13-quarter-depth-integer] 得到整数不等式 $c q < (d p) \cdot 4^{N + 1}$，嵌入 $\mathbb{R}$ 后两边同除以严格正实数 $d q \cdot 4^{N + 1}$，得 $\frac{c / d}{4^{N + 1}} < \frac{p}{q}$。再将前提 $C \le \frac{c}{d}$ 同除以 $4^{N + 1} > 0$，串联不等式即得 $(1/4)^{N + 1} C \le \frac{c/d}{4^{N+1}} < \frac{p}{q}$。完整证明由 Lean 内核检查。
 :::
 
+实数定理直接依据的是平行的 `Mathlib` 整数定理，所钉冻结库中没有把它与零公理版本相连的传递声明。两者的对应可以手算补齐。读出映射 `toStdNat` 把零读成 $0$、把后继读成后继，又保加、保乘（[@thm-ch18-omega-shadow-bridge]），因而是到 $\mathbb{N}$ 的双射，并保持且反映严格序，把零公理结论逐项读成 $\mathbb{N}$ 中的同一个不等式。
+
+零公理的 `quarterDepth` 不做除法：它从阈值 $4dp$ 起逐次乘 $4$，直到阈值超过 $c q$，返回所乘的次数，至多乘 $c q$ 次。当 $d, p > 0$ 时，由 $c q < 4^{c q} \le 4dp \cdot 4^{c q}$，这个次数上限不会截断搜索；阈值又逐次严格增大，所以返回值正是使 $c q < (d p) \cdot 4^{N + 1}$ 成立的最小 $N$。`Mathlib` 版本先取商 $m = \lfloor c q / (d p) \rfloor$ 再取对数：$\operatorname{Nat.log}\; 4\; m \le N$ 当且仅当 $m < 4^{N+1}$，而对任意正整数 $K$，$m < K$ 当且仅当 $c q < (d p) K$，取 $K = 4^{N+1}$ 便得到同一个条件。于是当 $d, p > 0$ 时，对一切 $N$ 都有
+
+$$
+\operatorname{quarterDepth}(c, d, p, q) \le N \iff c q < (d p) \cdot 4^{N + 1},
+$$
+
+且把左端换成 $\operatorname{rationalQuarterDepth}(c, d, p, q) \le N$ 时同样成立。两个深度函数因此取值相同，恰好给出使该整数不等式成立的最小深度（`手工推导`）。
+
 ::: {.example #ex-ch13-quarter-depth-worked title="定量算例：主界 7/2 与误差预算 1/10 下的锐利深度 N = 2"}
 取有理主界 $\frac{c}{d} = \frac{7}{2}$（$c = 7, d = 2$）与目标误差容差 $\frac{p}{q} = \frac{1}{10}$（$p = 1, q = 10$），对照 [@thm-ch13-omega-quarter-depth-integer] 与 [@thm-ch13-quarter-depth-real] 逐步手算（`手工推导`）。先计算交叉乘积 $c q = 7 \times 10 = 70$ 与 $d p = 2 \times 1 = 2$，取自然数整除商 $\lfloor 70 / 2 \rfloor = 35$。因为 $4^2 = 16 \le 35 < 64 = 4^3$，可执行深度精确等于
 
@@ -305,13 +319,13 @@ $$
 :::
 
 ::: {.remark #rem-ch13-zero-axiom-horizon title="严格后端的整数核心与经典实数影子"}
-回头纵览本章全部十条冻结定理，一条极其清晰的公理边界跃然纸上：裴蜀恒等式（[@thm-ch13-bezout-identity]）、欧几里得素数逃逸（[@thm-ch13-euclid-prime-escape]）、欧拉—沃利斯渐近行列式（[@thm-ch13-cf-convergent-determinant]）、连分数渐近互素性（[@thm-ch13-cf-convergent-coprime]）以及四分深度预算的整数半部（[@thm-ch13-omega-quarter-depth-integer]），均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 严格构建中以**字面零公理（`strict_omega.axioms: []`）**完成形式化冻结，全程不触碰经典选择公理、商类型公理或实数完备化。与此同时，[@thm-ch13-reduced-den]、[@thm-ch13-convergents-length-log]、[@thm-ch13-strip-factors-correct] 以及经典层的四分深度对偶（[@thm-ch13-quarter-depth-integer] 与 [@thm-ch13-quarter-depth-real]）构成了面向 `Mathlib` 与经典韦伊—布尔诺尔（Weil–Burnol）实分析的第二层单向阴影接口——这一“零公理有理内核驱动、经典连续统作单向影子”的分层模式，将在[第十八章](ch18-zero-axiom-kernel-and-shadow-bridge.md)升华为全书的终极审计架构。
+回头纵览本章十个定理盒，一条极其清晰的公理边界跃然纸上：裴蜀恒等式（[@thm-ch13-bezout-identity]）、欧几里得素数逃逸（[@thm-ch13-euclid-prime-escape]）、欧拉—沃利斯渐近行列式（[@thm-ch13-cf-convergent-determinant]）、连分数渐近互素性（[@thm-ch13-cf-convergent-coprime]）以及四分深度预算的整数半部（[@thm-ch13-omega-quarter-depth-integer]），均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 严格构建中以**字面零公理（`strict_omega.axioms: []`）**完成形式化冻结，全程不触碰经典选择公理、商类型公理或实数完备化。与此同时，[@thm-ch13-reduced-den]、[@thm-ch13-convergents-length-log]、[@thm-ch13-strip-factors-correct] 是第二层 `Mathlib` 中关于有理数与幺半群的一般定理，经典层的四分深度对偶（[@thm-ch13-quarter-depth-integer] 与 [@thm-ch13-quarter-depth-real]）则与零公理整数定理平行陈述，并面向经典韦伊—布尔诺尔（Weil–Burnol）实分析——这一“零公理有理内核居中、经典连续统作单向影子”的分层模式，将在[第十八章](ch18-zero-axiom-kernel-and-shadow-bridge.md)升华为全书的终极审计架构。
 :::
 
 下面的讲解视频沿本章的手算算例，把带余除法、素数逃逸、有限连分数与四分深度预算依次串成一条线。
 
 ::: {.film src="euclids-escape"}
-**一个只会停下的除法，就足以让素数源源逃逸、让分数自行收束、让误差预算落成整数（2 分 45 秒）。** 青色长条把 $30031$ 切成 $2310$ 段 $13$ 与品红色余数 $1$，琥珀色证书 $1 \cdot 30031 - 2310 \cdot 13 = 1$ 引出绿色的裴蜀恒等式（[@thm-ch13-bezout-identity]）；逃逸账本中前六个见证数 $2, 3, 7, 31, 211, 2311$ 都是素数，到 $30031$ 时有界试除在琥珀色的 $59$ 处停下，$30031 = 59 \times 509$，绿色标签指向 [@thm-ch13-euclid-prime-escape]。辗转相除把 $34/21$ 展开为 $[1; 1, 1, 1, 1, 1, 2]$，欧拉—沃利斯渐近分数 $1/1$ 至 $34/21$ 满足长度界 $7 \le 2 \cdot 4 + 1 = 9$（[@thm-ch13-convergents-length-log]）；单步矩阵行列式 $-1$、$M(1)^6 M(2)$ 的行列式 $(-1)^7$ 与相邻交叉积 $\pm 1$ 对应 [@thm-ch13-cf-convergent-determinant] 与 [@thm-ch13-cf-convergent-coprime]，数轴上从两侧交替逼近的间距 $1/(q_n q_{n+1})$ 为紫色的手工推导。最后主界 $7/2$、容差 $1/10$ 给出 $\lfloor 70/2 \rfloor = 35$ 与深度 $2$，绿色的整数不等式 $70 < 128$（[@thm-ch13-omega-quarter-depth-integer]）与经典阴影 $7/128 < 1/10$（[@thm-ch13-quarter-depth-real]）并列，深度 $1$ 不够。片中算例均为屏幕计算；“严格后端零公理”只标在本章如此记录的五条定理上。
+**一个只会停下的除法，就足以让素数源源逃逸、让分数自行收束、让误差预算落成整数（2 分 45 秒）。** 青色长条把 $30031$ 切成 $2310$ 段 $13$ 与品红色余数 $1$，琥珀色证书 $1 \cdot 30031 - 2310 \cdot 13 = 1$ 引出绿色的裴蜀恒等式（[@thm-ch13-bezout-identity]）；逃逸账本中前六个见证数 $2, 3, 7, 31, 211, 2311$ 都是素数，到 $30031$ 时有界试除在琥珀色的 $59$ 处停下，$30031 = 59 \times 509$，绿色标签指向 [@thm-ch13-euclid-prime-escape]。辗转相除把 $34/21$ 展开为 $[1; 1, 1, 1, 1, 1, 2]$，欧拉—沃利斯渐近分数 $1/1$ 至 $34/21$ 满足长度界 $7 \le 2 \cdot 4 + 1 = 9$（[@thm-ch13-convergents-length-log]）；单步矩阵行列式 $-1$、$M(1)^6 M(2)$ 的行列式 $(-1)^7$ 与相邻交叉积 $\pm 1$ 对应 [@thm-ch13-cf-convergent-determinant] 与 [@thm-ch13-cf-convergent-coprime]，数轴上从两侧交替逼近的间距 $1/(q_n q_{n+1})$ 为紫色的手工推导。最后主界 $7/2$、容差 $1/10$ 给出 $\lfloor 70/2 \rfloor = 35$ 与深度 $2$，绿色的整数不等式 $70 < 128$（[@thm-ch13-omega-quarter-depth-integer]）与经典阴影 $7/128 < 1/10$（[@thm-ch13-quarter-depth-real]）并列，深度 $1$ 不够。片中算例均为屏幕计算；“严格后端零公理”只标在本章如此记录的五个定理盒上。
 :::
 
 在迈入阿代尔乘积闭环之前，读者可直接在下方的交互实验卡中逐拍检验这三套有限整数构造：从任意前缀素数表触发 $30031 = 59 \times 509$ 的逃逸搜索，逐步展开 $34/21$ 的欧拉—沃利斯交替行列式，并即时调节有理主界与容差核验 $70 < 128$ 的四分深度门槛。
