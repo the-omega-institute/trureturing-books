@@ -102,7 +102,7 @@ $$
 
 式（38.51.1）之所以能够把两份 `16` 元块分化为 $2^3 \times 2$ 与 $2^{2^2}$，根源在于一般自然数空间维数 $d \in \mathbb{N}$ 下前两项容量相等条件所锁定的三项精确结构事实：
 
-1. **全体自然数空间维数 $d \in \mathbb{N}$ 上 $2^d \times 2 = 2^{2^2}$ 的全局 $d = 3$ 唯一性（`手工推导` / `NUM`）**：
+1. **全体自然数空间维数 $d \in \mathbb{N}$ 上 $2^d \times 2 = 2^{2^2}$ 的全局 $d = 3$ 唯一性（[`gate_round_trips`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.gate_round_trips)，`LEAN ✓`）**：
    在 $d$ 维二元空间盒 $\mathbb{B}^d$ 配一枚二元穿喉／手性比特 $\mathbb{B}$ 所构成的微胞中，状态总容量为 $|\mathbb{B}^d \times \mathbb{B}| = 2^d \times 2 = 2^{d+1}$；与此同时，双输入二元布尔真值算子全集 $(\mathbb{B}\times\mathbb{B}) \to \mathbb{B}$ 的基数恒为与空间维数无关的 $2^{2\times 2} = 2^{2^2} = 16$。由于 $d \mapsto 2^{d+1}$ 在 $\mathbb{N}$ 上严格单调递增，令两者相等在全体 $d \in \mathbb{N}$ 上仅存唯一解：
 
    $$
@@ -163,7 +163,7 @@ $$
 
 ## 38.51.3 `ChairTile64` 内的四层前置位掩码阶梯（`bits 0..41` $\to$ `0x000003FFFFFFFFFF + 1 = 1 << 42`） {#sec-ch38-51-3}
 
-在物理 `u64` $4\times 4\times 4$ 体素位棋盘 `ChairTile64`（$\operatorname{voxelBit}(x,y,z) = x + 4y + 16z \in \{0,\dots,63\}$，$x,y,z \in \{0,1,2,3\}$；见[§38.42.1](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md#sec-ch38-42-1)）上，$42 = 2^3\times 2 + 2^{2^2} + 2^3 + 2$ 的四项加数 `[16, 16, 8, 2]` 具象化为覆盖 `bits 0..41` 的四块连续且两两不交的前置位掩码板（与 $\mathsf{encodeOntology}_{42}$ 的编码顺序仅差 `0..31` 上的 `bit 4` 层交换 $i \mapsto i \oplus 16$，从而令 $z = 0$ 的 $4\times 4$ 底板承载 `LogicGate16`，并令包含 `(1,1,1)` 的 $z = 1$ 层板承载 `KleinCell16`，属 `手工推导` / `NUM`）：
+在物理 `u64` $4\times 4\times 4$ 体素位棋盘 `ChairTile64`（$\operatorname{voxelBit}(x,y,z) = x + 4y + 16z \in \{0,\dots,63\}$，$x,y,z \in \{0,1,2,3\}$；见[§38.42.1](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md#sec-ch38-42-1)）上，$42 = 2^3\times 2 + 2^{2^2} + 2^3 + 2$ 的四项加数 `[16, 16, 8, 2]` 具象化为覆盖 `bits 0..41` 的四块连续且两两不交的前置位掩码板（与 $\mathsf{encodeOntology}_{42}$ 的编码顺序仅差 `0..31` 上的 `bit 4` 层交换 $i \mapsto i \oplus 16$，从而令 $z = 0$ 的 $4\times 4$ 底板承载 `LogicGate16`，并令包含 `(1,1,1)` 的 $z = 1$ 层板承载 `KleinCell16`；[`prefix_staircase`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase)，`LEAN ✓`）：
 
 - **$M_{0,\mathrm{logic16}} = \mathtt{0x000000000000FFFF}$（`bits 0..15`，$z = 0$ 的 $4\times 4$ 底板层）**：覆盖 $z = 0$、$x,y \in \{0,1,2,3\}$ 的全部 `16` 颗体素，置位数 $\operatorname{popcount}(M_{0,\mathrm{logic16}}) = \mathbf{16} = 2^{2^2}$；
 - **$M_{1,\mathrm{klein16}} = \mathtt{0x00000000FFFF0000}$（`bits 16..31`，含内拱心石针孔 `bit 21 = (1,1,1)` 的 $z = 1$ 层板）**：覆盖 $z = 1$ 全部 `16` 颗体素，内含拱心石对径基准角 **`bit 21 = (1,1,1)`**（$((M_{1,\mathrm{klein16}} \gg 21) \mathbin{\&} 1) = 1$），$\operatorname{popcount}(M_{1,\mathrm{klein16}}) = \mathbf{16} = 2^3 \times 2$；

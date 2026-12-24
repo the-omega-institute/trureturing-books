@@ -393,12 +393,11 @@ function mount() {
   const { kit, L } = TRV;
   const $ = (id) => document.getElementById(id);
   const stage = $('stage');
-  const handle = $('stageHandle');
   const scrub = $('scrubHandle');
   const captions = [$('leftCaption'), $('rightCaption')];
   const camera = { yaw: -0.49, pitch: 0.59, zoom: 1 };
   const scene = kit.solid(stage, { canvas: $('cv'), ...camera, wheel: false, onChange: () => paint() });
-  const state = { preset: FREE, pinhole: true, lens: 'num', expanded: false };
+  const state = { preset: FREE, pinhole: true, lens: 'num' };
   const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
   const P = TRV.palette;
   const overlay = scene.overlay();
@@ -655,7 +654,8 @@ function mount() {
     view.rows.forEach(([name, value], i) => {
       const row = $('readouts').children[i];
       setText(row.firstChild, name);
-      setText(row.lastChild, value);
+      const dd = row.lastChild;
+      setText(dd.firstElementChild || dd, value);
     });
     scene.refresh();
   }
@@ -693,10 +693,17 @@ function mount() {
       return span;
     }));
     const { rows } = makeView(state.preset, clock.t, state.pinhole, L);
-    $('readouts').replaceChildren(...rows.map((_, i) => {
+    $('readouts').replaceChildren(...rows.map(([, value], i) => {
       const row = document.createElement('div');
-      if (i === (state.preset === THROAT ? 5 : 0)) row.className = 'key';
-      row.append(document.createElement('dt'), document.createElement('dd'));
+      const dd = document.createElement('dd');
+      if (i === (state.preset === THROAT ? 5 : 0)) {
+        row.className = 'key';
+        dd.append(document.createElement('b'));
+      } else {
+        row.className = i === 1 ? 'c' : i === 2 ? 'm' : 'v';
+        if (String(value).length > 14) row.classList.add('wide');
+      }
+      row.append(document.createElement('dt'), dd);
       return row;
     }));
     updateView(clock.t);
@@ -747,22 +754,11 @@ function mount() {
   $('step').addEventListener('click', () => clock.stepBy(1));
   $('rew').addEventListener('click', () => seek(0));
 
-  function expand(value) {
-    state.expanded = value;
-    stage.classList.toggle('is-expanded', value);
-    handle.setAttribute('aria-expanded', String(value));
-    handle.setAttribute('aria-label', value ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
-    handle.firstElementChild.textContent = value ? '↙' : '⛶';
-    scene.refresh();
-  }
-  handle.addEventListener('click', () => expand(!state.expanded));
-  for (const control of [handle, scrub]) {
-    control.addEventListener('keydown', (e) => {
-      if (e.code !== 'Space' && e.key !== ' ') return;
-      e.preventDefault();
-      if (!e.repeat) clock.toggle();
-    });
-  }
+  scrub.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' && e.key !== ' ') return;
+    e.preventDefault();
+    if (!e.repeat) clock.toggle();
+  });
   let drag;
   scrub.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
@@ -776,29 +772,42 @@ function mount() {
     if (drag && scrub.hasPointerCapture(e.pointerId)) seek(drag.t + (e.clientX - drag.x) / (scene.W * 0.65));
   });
   scrub.addEventListener('lostpointercapture', () => { drag = null; });
-  const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+  for (const group of $('evidence').querySelectorAll(':scope > .basis')) {
+    $('drawerEvidence').append(group.cloneNode(true));
+  }
+  for (const box of $('evidence').querySelectorAll(':scope > .lean')) {
+    $('drawerNotes').append(box.cloneNode(true));
+  }
+  TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
   $('infoBtn').addEventListener('click', () => clock.pause());
-  $('drawer').addEventListener('keydown', (e) => {
-    if (e.key !== 'Tab' || !drawer.isOpen()) return;
-    const controls = [...$('drawer').querySelectorAll('button, a[href]')].filter((el) => el.getClientRects().length);
-    const first = controls[0];
-    const last = controls.at(-1);
-    if ((e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
-      e.preventDefault();
-      (e.shiftKey ? last : first).focus();
+  const drawerEl = $('drawer'), appEl = $('app');
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // The shell tries to focus the opener before the observer clears inert.
+      if (wasInert) $('infoBtn').focus();
     }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.expanded && !drawer.isOpen()) {
-      expand(false);
-      handle.focus({ preventScroll: true });
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+
+  const drawerControls = 'a[href], button, input, select, textarea, [tabindex]';
+  document.addEventListener('keydown', (ev) => {
+    if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const items = [...drawerEl.querySelectorAll(drawerControls)].filter(el =>
+      el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+    const first = items[0], last = items.at(-1);
+    if (!items.length || !drawerEl.contains(document.activeElement) || document.activeElement === (ev.shiftKey ? first : last)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first)?.focus();
     }
-  });
+  }, true);
   document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
-  TRV.onLang(() => {
-    expand(state.expanded);
-    renderContent();
-  });
+  TRV.onLang(renderContent);
   if (TRV.still) stage.classList.add('still');
   setPreset(cards.initial(FREE));
   TRV.hudFit();

@@ -75,7 +75,7 @@ $$
 ### 39.6.1.3 第三列：未来 ≡ 二阶导数（曲率场强 J²）≡ 1（满秩闭合的曲率果报） {#sec-ch39-30-1-3}
 
 1. **为什么未来唯独由“二阶导数”锁定**：
-   如 [§39.5.2](ch39-s28-dyad-relation-future-and-second-order-field.md#sec-ch39-28-2) 所证，零阶单点静止不动，而开生成树上的一阶规范联络 $A_\mu$ 可被局域顶点规范变换彻底抹平为恒等相位（[`selected_tree_transport`](lean:D5/S3/Observer/AgencyHolonomy/NamedTreePhaseTransport.selected_tree_transport)）；唯有进入**二阶导数射流 $J^2$**——即“关系的关系”：非对易场强曲率 $F_{\mu\nu} = [D_\mu, D_\nu]$、二阶拉普拉斯算符 $\Delta^{\mathbf{1}}$、测地加速度与李三元曲率折射 $\{\boldsymbol{\omega}_1, \boldsymbol{\omega}_{\mathrm{ctx}}, \boldsymbol{\omega}_1\}$——才构成无法被局域共动系消去的真实几何力，唯一决定未来态 $x_1$ 的落点。
+   如 [§39.5.2](ch39-s28-dyad-relation-future-and-second-order-field.md#sec-ch39-28-2) 所证，零阶单点静止不动，而开生成树上的一阶规范联络 $A_\mu$ 可被局域顶点规范变换彻底抹平为单位元（记边 $e : s_e \to t_e$ 上的平行输运为 $u_e$；在树根取 $h = 1$，沿树逐边由 $h(t_e) = u_e\,h(s_e)$ 定出 $h$；树中无圈，这总能做到；以 $g = h^{-1}$ 作规范变换，每条树边化为 $g(t_e)\,u_e\,g(s_e)^{-1} = 1$，对任意规范群成立，`手工推导`；圆周群相位的情形见 [`selected_tree_transport`](lean:D5/S3/Observer/AgencyHolonomy/NamedTreePhaseTransport.selected_tree_transport)）；唯有进入**二阶导数射流 $J^2$**——即“关系的关系”：非对易场强曲率 $F_{\mu\nu} = [D_\mu, D_\nu]$、二阶拉普拉斯算符 $\Delta^{\mathbf{1}}$、测地加速度与李三元曲率折射 $\{\boldsymbol{\omega}_1, \boldsymbol{\omega}_{\mathrm{ctx}}, \boldsymbol{\omega}_1\}$——才构成无法被局域共动系消去的真实几何力，唯一决定未来态 $x_1$ 的落点。
 2. **为什么精准对应有理数 `1`（$\frac{1}{2} + \frac{1}{2} = \mathbf{1}$）**：
    无论从微分阶数、量子测量还是球面流群推进看，`1` 都是两份 `1/2` 复合归整的精确终点：
    - **算符与玻恩半密度平方归整**：两记一阶算符主象征相乘 $\frac{1}{2} + \frac{1}{2} = \mathbf{1}$ 升为二阶算符 $\Delta^{\mathbf{1}}$；两枚自旋 $\frac{1}{2}$ 旋量半密度波幅 $\psi(x), \psi(y)$ 配对求模平方，刚巧合拢为无盲区相位的秩一玻恩完备概率读数 $\kappa_{\mathrm{ray}}(x, y) = \lvert\langle\psi(x), \psi(y)\rangle\rvert^2$（[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)、[`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight)）；
@@ -157,7 +157,7 @@ $$
 
 1. **狄拉克一阶旋量算符、凯勒—狄拉克平方与李希内罗维茨曲率公式**：相对论电子一阶矩阵微分算符由 P. A. M. Dirac（*Proc. R. Soc. Lond. A* **117**, 610–624, 1928）提出；外形式丛上 $(d + d^*)^2 = \Delta_{\mathrm{Hodge}}$ 见 E. Kähler（1962）；弯曲自旋流形上的恒等式 $\not{D}^2 = \nabla^*\nabla + \frac{1}{4}R$ 见 E. Schrödinger（1932）与 A. Lichnerowicz（*C. R. Acad. Sci. Paris* **257**, 7–9, 1963）——在半径 $1$ 的 $S^3(1)$ 上数量曲率 $R_{S^3} = 6$，故零阶曲率项精确为有理数 $\frac{3}{2}$；
 2. **伊藤左端点积分对比斯特拉托诺维奇中点流形链式法则**：左端点随机积分及二阶伊藤修正项见 K. Itô（*Proc. Imp. Acad. Tokyo* **20**, 519–524, 1944），保持普通微分流形链式法则与李群流形切性的对称中点随机积分见 R. L. Stratonovich（*SIAM J. Control* **4**, 362–371, 1966），量子力学算符排序中对应的中点路径积分规则见 H. Weyl（1927）与 L. Schulman（1981）；
-3. **霍奇星对偶、微分比安基恒等式与奥斯特罗格拉茨基非退化边界**：$n$ 维定向黎曼流形上 $\star : \Lambda^k \xrightarrow{\sim} \Lambda^{n-k}$ 见 W. V. D. Hodge（1941）；连续主丛曲率 $D_A F \equiv 0$ 见 L. Bianchi（1902）；非退化高阶时间导数拉格朗日量的哈密顿无下界定理及退化二阶曲率例外见 M. Ostrogradsky（1850）与 R. P. Woodard（*Scholarpedia* **10**(8):32243, 2015）。
+3. **霍奇星对偶、微分比安基恒等式与奥斯特罗格拉茨基非退化边界**：$n$ 维定向黎曼流形上 $\star : \Lambda^k \xrightarrow{\sim} \Lambda^{n-k}$ 见 W. V. D. Hodge（1941）；黎曼曲率张量的微分比安基恒等式见 L. Bianchi（1902），主丛联络曲率的 $D_A F \equiv 0$ 由 $F = dA + A \wedge A$ 与 $d^2 = 0$ 直接得到（$dF = dA \wedge A - A \wedge dA = F \wedge A - A \wedge F$，`手工推导`）；非退化高阶时间导数拉格朗日量的哈密顿无下界定理及退化二阶曲率例外见 M. Ostrogradsky（1850）与 R. P. Woodard（*Scholarpedia* **10**(8):32243, 2015）。
 :::
 
 ::: {.example #ex-ch39-rational-jet-triad-quantitative-audit title="定量核验：球面 α-采样范数漂移唯在 α = 1/2 归零、两段 1/2 有理复合归 1 及 1 ↦ 0 多拍零累积误差对账"}

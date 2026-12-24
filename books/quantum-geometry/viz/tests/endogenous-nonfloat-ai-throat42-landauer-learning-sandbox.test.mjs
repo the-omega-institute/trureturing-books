@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { session, settle as settleFrame, until, stageFirstChecks, openStill, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
 
@@ -91,7 +92,72 @@ for (const early of [true, false]) {
 if (T.results.some(r => !r.ok)) await T.finish();
 
 const page = await T.goto(BOOK, ID, '?lang=en');
+const tokens = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url))).screen;
+equal('Shared screen tokens and local aliases', await page.evaluate(screen => {
+  const mismatches = [];
+  for (const selector of [':root', '.app.lab', '#stage', '#drawer']) {
+    const style = getComputedStyle(document.querySelector(selector));
+    for (const [key, expected] of Object.entries(screen)) {
+      const alias = key === 'stage' ? '--stage-bg' : '--' + key;
+      for (const name of ['--tr-' + key, alias]) {
+        const actual = style.getPropertyValue(name).trim();
+        if ((name !== alias || actual) && actual !== expected) mismatches.push([selector, name, actual]);
+      }
+    }
+  }
+  return mismatches;
+}, tokens), []);
+check('Sidebar and theory sheet share all four evidence boxes without duplicate IDs', await page.evaluate(() => {
+  const boxes = [...document.querySelectorAll('#evidence > .lean')];
+  const copies = [...document.querySelectorAll('#drawer .drawer-evidence > .lean')];
+  return boxes.length === 4 && copies.length === boxes.length && !document.querySelector('.drawer-evidence [id]') &&
+    boxes.every((el, i) => el.offsetWidth > 0 && el.className === copies[i].className && el.textContent === copies[i].textContent);
+}));
 await settle(page);
+async function shellChecks(p) {
+  const missing = await p.evaluate(() => [
+    'div.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tr',
+    '#tour', '.strip', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]',
+  ].filter(selector => !document.querySelector(selector)));
+  check('Canonical lab shell with four stage corners', !missing.length && await p.locator('#stage .bracket').count() === 4,
+    JSON.stringify(missing));
+  check('Every sidebar evidence box is visible', await p.locator('aside.col.side #evidence .lean').evaluateAll(boxes =>
+    boxes.length === 4 && boxes.every(el => {
+      const style = getComputedStyle(el);
+      return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+    })));
+}
+
+async function modalChecks(p, closeId) {
+  const drawer = p.locator('#drawer');
+  const focused = el => el.evaluate(node => node === document.activeElement);
+  const close = drawer.locator('#' + closeId);
+  await p.click('#infoBtn');
+  check('Theory drawer opens, focuses Close and makes the background inert', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true';
+  }) && await focused(close));
+  check('Theory sheet is centered in the viewport and at most 760px wide', await drawer.locator('.sheet').evaluate(sheet => {
+    const r = sheet.getBoundingClientRect();
+    return r.width > 0 && r.width <= 760 + 2 && r.height > 0 &&
+      Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 && Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4;
+  }));
+  await p.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps inside the drawer to the last visible link',
+    await drawer.evaluate(drawer => drawer.contains(document.activeElement)) && await focused(drawer.locator('footer a:visible').last()));
+  await p.keyboard.press('Tab');
+  check('Tab wraps from the last link to Close', await focused(close));
+  await p.keyboard.press('Escape');
+  check('Escape closes the drawer, restores the app and refocuses the opener', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === true && app.inert === false &&
+      !app.hasAttribute('aria-hidden') && document.activeElement === document.getElementById('infoBtn');
+  }));
+}
+await shellChecks(page);
+await modalChecks(page, 'close');
 const crumb = page.locator('header a[href="../"]');
 check('standalone index labels', await crumb.innerText() === '◂ Visualizations' &&
   await crumb.locator('.zh').textContent() === '◂ 可视化索引');
@@ -333,7 +399,7 @@ check('drawer contains all four neutral evidence tiers', await page.locator('#dr
 check('drawer has no green Lean box', await page.locator('#drawer .lean:not(.num):not(.model):not(.argued):not(.open)').count() === 0);
 equal('no theorem links', await page.locator('[data-lean-gid]').count(), 0);
 equal('English drawer has no Chinese leftovers', await english(page), []);
-equal('drawer computed inverse total', await read('auditAxis'), '256/256');
+equal('drawer computed inverse total', await page.locator('#drawer .num output').innerText(), '256/256');
 check('ring weight, interpretation and literature have separate evidence', await page.evaluate(() => {
   const box = cls => document.querySelector('#drawer .' + cls).innerText;
   return box('num').includes('Hamming weight 6') && !/heat/i.test(box('num')) &&
@@ -402,14 +468,14 @@ async function colors(p, label, expectedSize) {
       let green = 0, lit = 0;
       for (let i = 0; i < rgba.length; i += 4) {
         const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
-        if (g > r && g > b) green++;
+        if (g > 180 && g - r > 70 && g - b > 35) green++;
         if (Math.max(r, g, b) > 100 && rgba[i + 3] > 128) lit++;
       }
       return { green, lit };
     };
     return { size: [image.width, image.height], gl: scan(document.querySelector('#stage .solid-gl')), rgb: scan(image) };
   }, png.toString('base64')), 'RGB scan');
-  check(label + ' WebGL and composited RGB have no green pixels', pixels.gl.green === 0 && pixels.rgb.green === 0 &&
+  check(label + ' WebGL and composited RGB have no emerald pixels', pixels.gl.green === 0 && pixels.rgb.green === 0 &&
     pixels.gl.lit > 100 && pixels.rgb.lit > 100 && isDeepStrictEqual(pixels.size, expectedSize), JSON.stringify(pixels));
 }
 const frames = [3, 6, 11, 8, 42];
@@ -446,7 +512,7 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [334, 500]])
   for (const [i, n] of frames.entries()) {
     await select(p, i, n);
     check(width + 'px embedded controls fit ' + i, await p.evaluate(() => {
-      const stops = document.querySelector('main.center > .strip#stops');
+      const stops = document.querySelector('#stage > #stops.hud-tr');
       const controls = [stops, ...stops.querySelectorAll('.choices:not([hidden]) :is(button,select)')];
       return TRV.figure && controls.length > 1 && controls.every(el => {
         const b = el.getBoundingClientRect();

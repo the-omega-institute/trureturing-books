@@ -116,7 +116,7 @@
 **两种闭曲面的高斯曲率。** 左侧沿玻璃瓶的指定路径采样 $K$。品红标出负曲率区，整瓶积分用网格作数值近似。右侧把单位球面的青色与紫色半球按对径点认同，画出常曲率 $+1$ 的射影平面。比较两侧的欧拉示性数 $0$ 与 $1$，即可解释为何曲率积分相差 $2\pi$。两幅画对应的高斯–博内读数均取经典曲面几何为依据。
 :::
 
-2. **为何严格外凸恰是 `64 → 64` 接力的满秩通行证，而莫比乌斯换列与首尾认同彻底终结无限套娃**：在八分球原胞 $\mathcal{E}_{1/8}$ 上执行无约分整数中点加和四叉细分（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)），单帧分辨率在 **$L_{\max} = 3$** 取模型选定的算术封顶（见[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)）：
+2. **为何严格外凸恰是 `64 → 64` 接力的满秩通行证，而莫比乌斯换列与首尾认同彻底终结无限套娃**：在八分球原胞 $\mathcal{E}_{1/8}$ 上执行无约分整数中点加和四叉细分（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)），单帧分辨率在 **$L_{\max} = 3$** 取模型选定的算术封顶（见[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)、[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)）：
 
 | 单帧细分深度 $L$ | 独一凸圆弧面片数 $4^L$ | 本原整顶点数 $\frac{(2^L+1)(2^L+2)}{2}$ | 顶点模方激活的素因子集合 | 素数连续性与单帧封顶判据 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -233,7 +233,7 @@ $$
 
 1. **第一层——Lean 4 内核验证锚点（$10$ 项无公理声明 $+$ $17$ 项通用冻结声明）**：在本版锁文件解析出的提交下，[@thm-ch39-convex-klein64-omega-axiom-free-anchors] 的十条 OmegaMath 声明在锁文件中传递公理闭包严格为空集，无近似锁定正交三射线余量 $\frac{1}{4}$、二次贝尔平方 $8$、二阶中点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\eta^3 \equiv 0$、$p=5$ 模方与六阶迹表、赫维茨十二核模方 $4$、FRACTRAN 停机幂等稳定及无选择公理单纯二上链正合；[@thm-ch39-convex-klein64-seven-ring-synthesis-anchors] 的十七条通用冻结声明锁定四元数同构、格拉姆非负与三锚满秩充要判据、$p=5$ 五壳赫克正裕度、经典 RH 与狄利克雷 GRH、阿拉克洛夫高度非负性、双侧旋子核与双覆叠换叶、二阶凯莱—哈密顿律、史瓦西喉道反演等距、圆周互补、$5d^8$ 有理四极及 Dottie 迭代全局收敛；
 
-2. **第二层——经典微分几何与拓扑文献边界（未在本书形式化）**：$\mathbb{R}^3$ 中紧致严格正高斯曲率 $C^2$ 闭曲面的卵形面嵌入与刚性定理由 J. Hadamard（*J. Math. Pures Appl.* (5) **3**, 331–387, 1897）、H. Liebmann（*Nachr. Ges. Wiss. Göttingen*, 44–55, 1899；*Math. Ann.* **53**, 81–112, 1900；*Math. Ann.* **54**, 505–517, 1901）与 S. Cohn-Vossen（1927）确立，高维紧致浸入全曲率凸性判据见 S.-S. Chern & R. K. Lashof（*Amer. J. Math.* **79**, 306–318, 1957）与 R. Sacksteder（1960）；完备常负曲率光滑曲面不可等距浸入 $\mathbb{R}^3$ 见 D. Hilbert（1901）；曲面曲率—角盈积分见 C. F. Gauss（1827）与 O. Bonnet（1848）；单连通 $\mathbb{R}^3 / S^3$ 中闭不可定向超曲面不可嵌入禁律见 C. Jordan（1887）、L. E. J. Brouwer（1911）、J. W. Alexander（1924）与 H. Samelson（1969）；$S^3$ 内浸入极小克莱因瓶 $\tau_{2,1}$ 见 H. B. Lawson（*Ann. of Math.* **92**, 335–374, 1970）；
+2. **第二层——经典微分几何与拓扑文献边界（未在本书形式化）**：$\mathbb{R}^3$ 中紧致严格正高斯曲率 $C^2$ 闭曲面的卵形面嵌入与刚性定理由 J. Hadamard（*J. Math. Pures Appl.* (5) **3**, 331–387, 1897）、H. Liebmann（*Nachr. Ges. Wiss. Göttingen*, 44–55, 1899；*Math. Ann.* **53**, 81–112, 1900；*Math. Ann.* **54**, 505–517, 1901）、S. Cohn-Vossen（1927，解析情形）与 A. Wintner（*Amer. J. Math.* **74**, 198–214, 1952，$C^2$ 刚性；沿革见 M. Ghomi & J. Spruck, [arXiv:1805.02580](https://arxiv.org/abs/1805.02580) 附录 A）相继确立，高维紧致浸入全曲率凸性判据见 S.-S. Chern & R. K. Lashof（*Amer. J. Math.* **79**, 306–318, 1957）与 R. Sacksteder（1960）；完备常负曲率光滑曲面不可等距浸入 $\mathbb{R}^3$ 见 D. Hilbert（1901）；曲面曲率—角盈积分见 C. F. Gauss（1827）与 O. Bonnet（1848）；单连通 $\mathbb{R}^3 / S^3$ 中闭不可定向超曲面不可嵌入禁律见 C. Jordan（1887）、L. E. J. Brouwer（1911）、J. W. Alexander（1924）与 H. Samelson（1969）；$S^3$ 内浸入极小克莱因瓶 $\tau_{2,1}$ 见 H. B. Lawson（*Ann. of Math.* **92**, 335–374, 1970）；
 
 3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；
 

@@ -239,4 +239,4 @@ This proves that the $n^{-3}$ exponent in [@thm-central-defect-spectral-gap] is 
 | $50$ | $58.59732412$ |
 | $200$ | $56.63877589$ |
 
-See Paper I's *Minimum gap of the central-defect path*.
+The tabulated values only illustrate the limit above, and the derivation does not depend on them.

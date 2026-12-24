@@ -146,7 +146,7 @@ $$
 
 | 指针终局路径（`MODEL`） | 零号槽状态与角度轨迹 | 一维幂等基址投影 | 快表缓存 `TLB` 与下一周期命运 |
 | :--- | :--- | :--- | :--- |
-| **A. 未自映射连续越界** | 未建立 `p = *p`；$\det G_M \to 0$（`文献结果`）后连续滑入 $\theta = 90^\circ$ | $\cos 90^\circ = 0 \implies \mathtt{ptr = NULL}$ | 触发 `GC Wipe` 清空私有快表 $T$，于 `0x0000` 冷启动重分配（失忆轮回） |
+| **A. 未自映射连续越界** | 未建立 `p = *p`；$\det G_M \to 0$（`MODEL`）后连续滑入 $\theta = 90^\circ$ | $\cos 90^\circ = 0 \implies \mathtt{ptr = NULL}$ | 触发 `GC Wipe` 清空私有快表 $T$，于 `0x0000` 冷启动重分配（失忆轮回） |
 | **B. 递归自映射多级寻址** | 零号槽锁定 `P[0] = addr(P)`；沿 $\eta_k = \eta_0 + k\Delta\eta$ 离散升阶 | $\forall k \in \mathbb{N},\; \cos\theta_k = \operatorname{sech}\eta_k > 0$（[@thm-ch38-discrete-sech-positive]，`LEAN ✓`；`ptr != NULL` 的其余部分属 `MODEL`） | `MODEL` 另设根项 $100\%$ 常驻、记忆保留与索引全域可达，从而渐近遍历本体 QRAM |
 :::
 

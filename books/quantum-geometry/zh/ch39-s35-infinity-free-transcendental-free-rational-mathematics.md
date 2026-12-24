@@ -27,7 +27,7 @@
 :::
 
 2. **以观察者精度视界 $\varepsilon_{\mathrm{self}} = \frac{1}{M}$ 与按需生成流取代康托尔实无穷 $\aleph_0, \aleph_1$（`LEAN ✓` + `文献结果` + `MODEL`）**：
-   传统集合论假定可以把无穷多元素一次性装进静态“已完成无穷集合”，配合非构造性选择公理滋生出巴拿赫—塔斯基分球悖论（将三维实心单位球切成最少 $5$ 块不可测碎片，仅经刚体旋转平移即重拼成两颗等大实心单位球，Banach & Tarski 1924；Robinson 1947，`文献结果`）。$\mathbf{Math}_\Omega$ 严格区分非法的“已完成实无穷口袋”与合法的**按需有限构造律**：
+   传统集合论假定可以把无穷多元素一次性装进静态“已完成无穷集合”，配合非构造性选择公理滋生出巴拿赫—塔斯基分球悖论（将三维实心单位球切成最少 $5$ 块，其中至少四块不可测（见 [@rem-ch39-math-omega-literature-and-decidability]），仅经刚体旋转平移即重拼成两颗等大实心单位球，Banach & Tarski 1924；Robinson 1947，`文献结果`）。$\mathbf{Math}_\Omega$ 严格区分非法的“已完成实无穷口袋”与合法的**按需有限构造律**：
    - 在任意给定观察者有理分辨率 $\varepsilon_{\mathrm{self}} = \frac{1}{M}$（$M \in \mathbb{N}_+$；物理宇宙受视界总节拍 $M_\Omega$ 封顶属 `MODEL`）下，状态驻留于有限既约有理格网 $\mathbb{QP}^1_{\le M} := \{[P : Q] \in \mathbb{QP}^1 : \max(\lvert P\rvert, \lvert Q\rvert) \le M\}$（当复合运算产生更高分子分母时，按惰性求值提升高度界 $M \mapsto M'$），且任一有理数 $x \in \mathbb{Q}$ 的连分数展开在至多 $2\lfloor\log_2(\operatorname{den} x)\rfloor + 1$ 步欧几里得整除内严格有限终止（[`reduced_den`](lean:D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.reduced_den)、[`convergents_length_log`](lean:D5/S1/Depth/ContinuedFractions/FiniteRationalConvergentsLength.convergents_length_log)，`LEAN ✓`）；
    - 素数亦无需预设静态无穷集合 $\mathbb{P}$：内核冻结的**素数轴逃逸定理** [`prime_axis_escape`](lean:D5/S3/Axis/PrimeAxisEscape.prime_axis_escape)（`LEAN ✓`）证明，对任意有限素数集 $S$，整数 $N_S := \prod_{p \in S} p + 1$ 对一切 $p \in S$ 恒余 $1$，并确定性地给出整除 $N_S$ 的新素数 $q \notin S$（如 $S = \{2, 3, 5\}$ 一步构造 $N_S = 31$ 得新素数 $q = 31$；$S = \{2, 3, 5, 7, 11, 13\}$ 构造 $N_S = 30031 = 59 \times 509$ 得新素数 $q = 59$）！
 
@@ -144,7 +144,7 @@ $$
 ::: {.remark #rem-ch39-math-omega-literature-and-decidability title="可计算性分析、分球悖论、合成微分几何与逻辑可判定性精确边界（文献结果）"}
 **文献结果，未在本书形式化。** 为严守 `PROJECT.md` §13 的最强准确标准，须指明以下四条经典文献与逻辑边界：
 
-1. **可计算实数零测度与巴拿赫—塔斯基五块分球悖论**：可计算实数集可数从而在 $\mathbb{R}$ 上勒贝格测度为 $0$ 源于 A. M. Turing（*Proc. London Math. Soc.* **42**, 230–265, 1936）；三维实心球依赖选择公理的奇异分解由 S. Banach 与 A. Tarski（*Fund. Math.* **6**, 244–277, 1924）提出，最少块数 $5$ 由 R. M. Robinson（*Ann. of Math.* **48**, 281–295, 1947）证得；
+1. **可计算实数零测度与巴拿赫—塔斯基五块分球悖论**：可计算实数集可数从而在 $\mathbb{R}$ 上勒贝格测度为 $0$ 源于 A. M. Turing（*Proc. London Math. Soc.* **42**, 230–265, 1936）；三维实心球依赖选择公理的奇异分解由 S. Banach 与 A. Tarski（*Fund. Math.* **6**, 244–277, 1924）提出，最少块数 $5$ 由 R. M. Robinson（*Fund. Math.* **34**, 246–260, 1947）证得，其中第五块可取单点；五块分法中至少四块不可测（`手工推导`：若拼成某颗新球的各块全可测，其体积已占满原球，其余各块便都是零测集，拼不出另一颗球；若其中恰有一块不可测，它又是可测集在新球中的补集，矛盾。故两颗新球各用到至少两块不可测碎片）；
 2. **有理三角学、凯莱变换与幂零代数微积分**：有理方距与展开度几何见 N. J. Wildberger（2005）；正交矩阵有理参数化 $\mathbf{R} = (\mathbf{I}-X)^{-1}(\mathbf{I}+X)$ 见 A. Cayley（1846），注意单张图卡覆盖 $\det(\mathbf{R}+\mathbf{I}) \neq 0$，半周旋转 $\theta = \pi$ 可用两个有理凯莱旋转的乘积分解；以幂零步元取代极限的合成微分几何见 A. Kock（*Synthetic Differential Geometry*, LMS Lecture Notes **51**, 1981）与 F. W. Lawvere，而交换环 $\mathbb{Q}[\eta]/(\eta^3)$ 上的两项求逆直接覆盖一切在展开点分母非零的有理函数；
 3. **可计算性与可判定性的精确哥德尔—马季亚谢维奇边界**：在 Lean 4（Mathlib）中，柯西实数 `ℝ` 因相等性不可判定而将除法与超越函数标为 `noncomputable`；在 $\mathbf{Math}_\Omega$ 中，$\mathbb{Q}$、$\mathbb{QP}^1$、$S^3(\mathbb{Q})$ 与 $\mathbb{Q}[\eta]/(\eta^3)$ 的全部四则算子、矩阵求逆与有界视界 $\mathbb{Q}_{\le M}$ 上的量化命题均完全可计算且可判定（实闭域一阶理论亦由 A. Tarski 1948 量词消去定理保证可判定），而无界整数域 $(\mathbb{Z}, +, \times)$ 上的任意存在量词丢番图方程因希尔伯特第十问题否定解（Yu. Matiyasevich 1970）不可判定——这正从数理逻辑底层印证了为何物理与计算系统必须引入有限视界分辨率 $\varepsilon_{\mathrm{self}} = \frac{1}{M}$！
 :::
