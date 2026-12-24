@@ -179,7 +179,7 @@ $$
 :::
 
 ::: {.example #ex-ch39-oksg-cosmic-spacetime-geometry-audit title="OKSG 十大核心时空几何不变量的零浮点精确有理、拓扑与位运算总账本（手工推导 / NUM）"}
-无需任何浮点近似或外部连续统假设，$\mathbf{OKSG}$ 的十大核心数学见证均由精确整数、有理交叉相乘与有限位算术一步核实（`手工推导` / `NUM`）：
+无需任何浮点近似或外部连续统假设，$\mathbf{OKSG}$ 的十大核心数学见证均由精确整数、有理交叉相乘与有限位算术一步核实（`手工推导` / `NUM`；其中第 6 通道的八分裂是 [`subdivision`](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.subdivision) 取 $s=1$ 的情形，第 7 通道的不动点是 [`fixed_word_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff) 取种子 $21$ 的情形，第 8 通道的左乘秩与 $22+42$ 计数即 [`sedenion_rank`](lean:D5/S3/Algebra/CayleyDicksonLeftRank.CayleyDicksonRank.sedenion_rank) 与 [`sedenion_statistics`](lean:D5/S3/Algebra/CayleyDicksonLeftRank.CayleyDicksonRank.sedenion_statistics)，`LEAN ✓`）：
 
 | 核验通道 | 显式有限输入与代数定义 | 零浮点精确结果 |
 | :--- | :--- | :--- |

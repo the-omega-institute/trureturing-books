@@ -179,7 +179,7 @@ whose five components (interpreting discrete algebraic and topological invariant
 :::
 
 ::: {.example #ex-ch39-oksg-cosmic-spacetime-geometry-audit title="Float-Free Ten-Channel Quantitative Audit of Core OKSG Spacetime Geometry Invariants (Manual Derivation / NUM)"}
-Without floating-point approximations or external continuum assumptions, all ten foundational mathematical witnesses of $\mathbf{OKSG}$ are verified directly by exact integer, cross-multiplied rational, and finite bitwise arithmetic (`manual derivation` / `NUM`):
+Without floating-point approximations or external continuum assumptions, all ten foundational mathematical witnesses of $\mathbf{OKSG}$ are verified directly by exact integer, cross-multiplied rational, and finite bitwise arithmetic (`manual derivation` / `NUM`; among them, the octuple split of channel 6 is the case $s=1$ of [`subdivision`](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.subdivision), the fixed point of channel 7 is the case of seed $21$ of [`fixed_word_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff), and the left-multiplication ranks and the $22+42$ count of channel 8 are [`sedenion_rank`](lean:D5/S3/Algebra/CayleyDicksonLeftRank.CayleyDicksonRank.sedenion_rank) and [`sedenion_statistics`](lean:D5/S3/Algebra/CayleyDicksonLeftRank.CayleyDicksonRank.sedenion_statistics), `LEAN ✓`):
 
 | Audit Channel | Explicit Finite Input & Algebraic Definition | Float-Free Exact Result |
 | :--- | :--- | :--- |
