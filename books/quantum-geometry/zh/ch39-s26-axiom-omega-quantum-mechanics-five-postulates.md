@@ -78,6 +78,19 @@ $$
 
 为什么一个固定量子信道无法让每组未知输入都确定性成功？取 $\lvert01\rangle$ 和 $\lvert+\rangle\otimes\lvert-\rangle$，其中 $\lvert\pm\rangle=(\lvert0\rangle\pm\lvert1\rangle)/\sqrt2$。这两组输入的内积绝对值为 $1/2$，而目标态分别为 $(\lvert01\rangle+\lvert10\rangle)/\sqrt2$ 和 $(\lvert00\rangle-\lvert11\rangle)/\sqrt2$，彼此正交。若这样的信道存在，测量输出就能完美区分这两个非正交输入。对所有输入都要求成功时精确输出目标的仪器，上式也给出每组输入可达到的最大成功率。
 
+**三路与四路输入。** 同一测量可用于 $n$ 路输入。设 $u_1,\ldots,u_n\in\mathbb C^2$ 为单位向量，$P_n$ 是交换各路的全部 $n!$ 个置换算符的平均，即对称投影，$G_{ij}=\langle u_i,u_j\rangle$ 是格拉姆矩阵。展开 $P_n$ 得成功概率 $p_n=\|P_n(u_1\otimes\cdots\otimes u_n)\|^2=\operatorname{perm}(G)/n!$，其中 $\operatorname{perm}$ 是积和式（手工推导；这一概率读法见 [A. Chefles、E. Andersson 与 I. Jex，*J. Phys. A* **37**, 2004](https://arxiv.org/abs/quant-ph/0402125)）。记 $\mathbf{r}_i$ 为 $u_i$ 的布洛赫向量，三路与四路时（[`permanent_gram_three`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_three)、[`permanent_gram_four`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_four)）
+
+$$
+\begin{aligned}
+p_3 &= \frac{\operatorname{perm}(G)}{3!} = \frac14 + \frac{\lvert\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3\rvert^2}{12}, \qquad
+p_4 = \frac{\operatorname{perm}(G)}{4!} = \frac{5}{16}\Bigl(1+\frac{S}{3}+\frac{T}{15}\Bigr), \\
+S &= \sum_{i<j}\mathbf{r}_i\cdot\mathbf{r}_j, \qquad
+T = (\mathbf{r}_1\cdot\mathbf{r}_2)(\mathbf{r}_3\cdot\mathbf{r}_4)+(\mathbf{r}_1\cdot\mathbf{r}_3)(\mathbf{r}_2\cdot\mathbf{r}_4)+(\mathbf{r}_1\cdot\mathbf{r}_4)(\mathbf{r}_2\cdot\mathbf{r}_3)
+\end{aligned}
+$$
+
+四路的成功概率总满足 $p_4\ge\frac19$，即 $\operatorname{perm}(G)\ge\frac83$，等号当且仅当 $\lvert\langle u_i,u_j\rangle\rvert^2=\frac13$ 对一切 $i\ne j$ 成立；记 $s=\lvert\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3+\mathbf{r}_4\rvert^2$，还有更强的 $p_4\ge\frac19+\frac{s}{36}+\frac{s^2}{576}$（[`permanent_gram_four_ge`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_four_ge)）。最小值 $\frac19$ 能取到（[`isLeast_permanent_gram_four`](lean:D5/S3/Quantum/PureState/RankTwoGramPermanentFour.isLeast_permanent_gram_four)）。由 $\lvert\langle u_i,u_j\rangle\rvert^2=(1+\mathbf{r}_i\cdot\mathbf{r}_j)/2$，等号条件就是 $\mathbf{r}_i\cdot\mathbf{r}_j=-\frac13$，四个布洛赫方向构成正四面体（手工推导）。三路的最小值 $\frac14$ 见 H. Hedenmalm 与 S.-Y. Xie（[arXiv:2610.15004v2](https://arxiv.org/abs/2610.15004v2)，2026）定理 6.3.2；该文注 6.4.3 把 $\frac19$ 列为四路的候选值，问题 6.3.6 提出它是否为全局最小（文献结果）。
+
 **把子结构称作系统（模型设定）。** 把这样的子结构当作一个系统（只在其中制备构型，完备检验是其中的极大正交族，操作是宿主中保持该子空间的操作），是另加的输入 [Sub]。重构文献中有对应的子空间公理：L. Hardy 的公理 3（[arXiv:quant-ph/0101012](https://arxiv.org/abs/quant-ph/0101012), 2001）、Ll. Masanes & M. P. Müller 的要求 3（*New J. Phys.* **13**, 063001, 2011）、B. Dakić & Č. Brukner 的公理 1（in *Deep Beauty*, ed. H. Halvorson, Cambridge Univ. Press, 2011, pp. 365–392；文献结果）。那些公理断言一个限制与另一个独立给定的系统等价；[Sub] 没有可比较的独立系统，直接把限制宣布为系统。母公理自身的模型仍然只有 $S^1$ 与 $S^3$。
 :::
 
