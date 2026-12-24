@@ -1,10 +1,10 @@
-# 有理圆群与八面体模 2 上链复形 {#sec-om-appd-circle-and-cochains}
+# 第二十三章 有理圆群与八面体模 2 上链复形 {#sec-om-appd-circle-and-cochains}
 
-几何里有两件事常被认为离不开连续统：把两段转角接起来，以及判断一个曲面上有没有洞。前者似乎需要 $\pi$ 与三角级数，后者似乎需要流形与积分。本页各取一个最小的例子，把它们还原成可以逐项手算的代数：第一半在有理数对上做乘法，第二半在八面体的六个顶点、十二条棱、八个面上做模 2 加法。
+几何里有两件事常被认为离不开连续统：把两段转角接起来，以及判断一个曲面上有没有洞。前者似乎需要 $\pi$ 与三角级数，后者似乎需要流形与积分。本章各取一个最小的例子，把它们还原成可以逐项手算的代数：第一半在有理数对上做乘法，第二半在八面体的六个顶点、十二条棱、八个面上做模 2 加法。
 
 两半共用一种读法。先写下一条乘法或加法规则，再问哪些数据在规则下被看作相同，最后数一数剩下多少。圆群里被看作相同的是成比例的数对，八面体上被看作相同的是相差一个梯度的棱赋值。
 
-## 整数对按比例等同后构成一个群 {#sec-om-appd-circle-group}
+## 23.1 整数对按比例等同后构成一个群 {#sec-om-appd-circle-group}
 
 [第二章](ch02-homogeneous-projective-line.md#sec-ch02-circle-multiplication)把非零对 $(p,q)$ 看作高斯整数 $q+ip$，乘法是
 
@@ -123,7 +123,7 @@ $$
 
 省去 $\pi$ 的代价也应说清楚（`手工推导`）。$S^1(\mathbb{Q})$ 只收有理点，$60^\circ$ 对应的 $(\frac12,\frac{\sqrt3}2)$ 不在其中。群里能转回原处的点也很少：有限阶元素是 $\mathbb{Q}(i)$ 中的单位根，只有 $\pm1$ 与 $\pm i$，即第二章的四个点 $[0:1]$、$[1:0]$、$[1:1]$、$[-1:1]$。其余每个有理点反复自乘都不会回到起点。因此这个群精确地处理有理圆弧的合成，而不能替代整个实圆。
 
-## 八面体上的势、梯度与旋度 {#sec-om-appd-octahedral-complex}
+## 23.2 八面体上的势、梯度与旋度 {#sec-om-appd-octahedral-complex}
 
 圆上的问题是怎样合成，曲面上的问题是局部一致能否拼成整体一致。取三条坐标轴与单位球面的六个交点作顶点，不对径的两点连一条四分圆弧，得到十二条棱；三个大圆把球面切成八块卦限三角形。这就是《量子计算的几何直觉》[§29.14](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md) 的极小圆弧体，组合上是一个正八面体，欧拉示性数为 $6-12+8=2$。
 
@@ -302,6 +302,10 @@ $2113=1+64+2048=\mathtt{0x841}$，取值为 1 的棱是 $0$（$+X,+Y$）、$6$�
 
 $2113$ 的三条棱并非随手挑出。从面 0 跨过棱 $0$ 到面 1，跨过棱 $11$ 到面 3，再跨过棱 $6$ 到面 7，三次各翻转一个符号。它记录了连接两个洞口的一条最短过道，途经的每个面进一次、出一次，旋度抵消，只在两端各剩一个 1。
 
+::: {.figure src="ch23-octahedral-cochains"}
+**梯度绕每个面一圈都抵消，$2113$ 却在两个面上各剩一个 1。** 两幅图是同一个八面体摊平后的样子，面 0 在正中，面 7 是最外面的整圈。青色粗棱取 1，圈中的数字是棱号；其余细棱取 0。面号旁的粗体数字是三条棱值模 2 的和，也就是这个面上的旋度。左图各顶点标出势，只有 $+X$ 处为 1，它的梯度 $2313$ 在八个面上的和都是 0。右图的 $2113$ 在棱 $0,6,11$ 上取 1，品红的面 0 与面 7 和为 1，其余六个面和为 0，逐面数值见 [@ex-om-appd-curl-2113]。
+:::
+
 这条过道能不能再短？对任何一对对径面，答案都是否定的，而且三条棱的过道总可以写出来。
 
 ::: {.theorem #thm-om-appd-antipodal-three-edges title="对径面之间的三棱代表与下界" lean="D5/S3/Combinatorics/Graph/TripartiteH1Repair.sharp_three_edge_witness"}
@@ -326,7 +330,7 @@ $$
 
 换一种编号不改变这些事实。《量子计算的几何直觉》[§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) 的八面体实验卡把第三个大圆写成 $ZX$，仍按同样的符号次序排列，于是棱 $\{+X,-Z\}$ 的编号由 $11$ 变为 $9$，同一条上链记作 $1+64+512=577=\mathtt{0x241}$。
 
-## 锥同伦为什么在这里停下 {#sec-om-appd-cone-comparison}
+## 23.3 锥同伦为什么在这里停下 {#sec-om-appd-cone-comparison}
 
 [第九章](ch09-telescoping-stokes-and-arc-manifold.md#sec-ch09-simplicial-cone-homotopy)证明过一个看起来更强的正合性。把两处的对象并排，差别便清楚了。
 
@@ -352,7 +356,7 @@ $$
 
 后两行的计数由 [@thm-om-appd-bipyramid] 与 [@rem-om-appd-octahedral-cohomology] 推出，对 4096 个棱赋值逐一枚举得到同样的数（`NUM`）。它们还说明，不仅锥公式写不出来，任何替代它的同伦也会在某一阶失败（`手工推导`）。假如环筒上有映射 $h_1:C^1\to C^0$ 和保零的 $h_2:\mathbb{F}_2^6\to C^1$，对一切 $e$ 满足 $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$，代入 $e=2113$ 便得 $2113=d_0(h_1\,2113)$，与它不是梯度矛盾。球壳上一阶没有障碍，障碍移到了二阶：八个面旋度之和恒为零，所以只在一个面上取 1 的赋值不是任何棱赋值的旋度。留下的 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$ 由总和读出，这个比特记录的是整张球面，正如 $2113$ 记录的是那条环道。欧拉示性数也随之对上，球壳为 $1-0+1=2$，环筒为 $1-1+0=0$。
 
-## 相邻结果与证据边界 {#sec-om-appd-circle-cochain-boundaries}
+## 23.4 相邻结果与证据边界 {#sec-om-appd-circle-cochain-boundaries}
 
 高一维的同类现象已有冻结结果，处理的对象不同，值得对照。
 
@@ -363,11 +367,11 @@ $$
 :::
 
 ::: {.remark #rem-om-appd-circle-cochain-sources title="4096 的两种用法、文献来源与证据分层"}
-**编码对应（`MODEL`）。** $C^1$ 有 $2^{12}=4096$ 个元素，[附录 D](appendix-d.md) 的闭合变换幺半群 $\mathcal{M}_{4096}$ 也恰有 4096 个字，两者可以用同一组 12 位整数书写。这只是两个有限集合大小相同。$C^1$ 在 $\oplus$ 下是交换群，每个元素都是自己的逆元；$\mathcal{M}_{4096}$ 在复合 $\star$ 下不交换，还含有不可逆元。因此任何双射都不能把一种运算变成另一种，本页关于核、像与上同调的结论也不涉及 $\star$。
+**编码对应（`MODEL`）。** $C^1$ 有 $2^{12}=4096$ 个元素，[第十九章](ch19-closed-4096-and-throat42-coinduction.md) 的闭合变换幺半群 $\mathcal{M}_{4096}$ 也恰有 4096 个字，两者可以用同一组 12 位整数书写。这只是两个有限集合大小相同。$C^1$ 在 $\oplus$ 下是交换群，每个元素都是自己的逆元；$\mathcal{M}_{4096}$ 在复合 $\star$ 下不交换，还含有不可逆元。因此任何双射都不能把一种运算变成另一种，本章关于核、像与上同调的结论也不涉及 $\star$。
 
-**文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本页的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。
+**文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本章的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。
 
-**本页的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条与正文行内所引的第九章三条在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面与曲面删面两组的声明行记有官方 `axioms`，都在标准三公理之内；[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本页写全，圆群的有限阶元素、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。具体计数全部以 $\mathbb{F}_2$ 为系数。
+**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条与正文行内所引的第九章三条在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面与曲面删面两组的声明行记有官方 `axioms`，都在标准三公理之内；[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，圆群的有限阶元素、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。具体计数全部以 $\mathbb{F}_2$ 为系数。
 :::
 
-两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一页](appendix-d-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。
+两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一章](ch24-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。

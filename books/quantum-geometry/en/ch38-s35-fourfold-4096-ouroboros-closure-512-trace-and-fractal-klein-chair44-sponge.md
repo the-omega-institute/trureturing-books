@@ -21,7 +21,7 @@ At the commit resolved by this edition's lockfile under the official declaration
 
 3. **Basepoint Cone-Homotopy Decomposition and $2$-Cochain Cocycle-Exactness Equivalence** ([`d0_H1_add_H2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1), [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)): Over $(A, +)$ satisfying the abelian group laws with a chosen vertex $\mathrm{base} \in V$, every $1$-cochain $e \in C^1(V, A)$ obeys $(d_0(H_1(\mathrm{base}, e)))(x, y) + (H_2(\mathrm{base}, d_1 e))(x, y) = e(x, y)$; and a $2$-cochain $F \in C^2(V, A)$ satisfies $\forall x, y, z, w \in V,\; (d_2 F)(x, y, z, w) = 0_A$ if and only if there exists $e \in C^1(V, A)$ such that $\forall x, y, z \in V,\; (d_1 e)(x, y, z) = F(x, y, z)$;
 
-4. **Orthogonal Half-Step Three-Ray Quarter Bargmann–Gram Curvature Excess** ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)): Under rational-ratio equivalence, the fixed integer quaternion triad $\mathbf{1} = (1,0,0,0)$, $p_{1/2} = (1,1,0,0)$, $q_{1/2} = (1,0,1,0)$ satisfies $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$.
+4. **Orthogonal Half-Step Three-Ray Quarter Bargmann–Gram Excess** ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)): Under rational-ratio equivalence, the fixed integer quaternion triad $\mathbf{1} = (1,0,0,0)$, $p_{1/2} = (1,1,0,0)$, $q_{1/2} = (1,0,1,0)$ satisfies $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$.
 :::
 
 ::: proof

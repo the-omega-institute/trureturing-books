@@ -165,7 +165,7 @@ So for two inputs, choose a row $a$ and identify the three box bits in a fixed o
    \end{aligned} \tag{38.51.6}
    $$
 
-   Here $21 = 9 + 12$ reproduces the exact per-channel split of [§38.50.1](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md#sec-ch38-50-1) (`9 = 3²` mod-`3` bulk states plus `12 = 3 + 9 = 3·2²` $S_3$-equivariant longitudinal-and-transverse states per orthogonal channel, satisfying $21 + 42 = 63 = 3 \times 21$).
+   For $18 = 2\cdot 3^2$, $24 = 3\cdot 2^3$, $42 = 18 + 24$, $21 = 9 + 12$, and the six-bit complement of `42` being `21`, see [`prefix_staircase`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase) (`LEAN ✓`). Here $21 = 9 + 12$ reproduces the exact per-channel split of [§38.50.1](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md#sec-ch38-50-1) (`9 = 3²` mod-`3` bulk states plus `12 = 3 + 9 = 3·2²` $S_3$-equivariant longitudinal-and-transverse states per orthogonal channel, satisfying $21 + 42 = 63 = 3 \times 21$).
 
 ::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="catalan-18-plus-24-antipodal-21-split" height="500"}
 Antipodal halving of `42 = 2·3² + 3·2³ = 18 + 24` into `21 = 9 + 12` across `2³ + 1 = 3²` (`NUM`): switch between the 3D ring and 2D antipodal pairs (`+21` chords) to trace how cyan/neutral `18` and violet/magenta `24` split evenly into `9 + 12 = 21` on each half, with amber marking the active pair.

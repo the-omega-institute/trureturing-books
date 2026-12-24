@@ -13,12 +13,12 @@
 1. **切空间鳞片化（局部平直近似模型与联络补丁）**：
    黎曼流形的“光滑”在几何上建立在**一阶渐近线性近似**之上——它把局部邻域通过坐标卡拍平并把无穷小切向放进互不相交的平直向量空间 $T_p M$（$p \neq q \implies T_p M \cap T_q M = \emptyset$），在有限步平直切板近似下每步抹去二阶弦弧矢高 $1 - \cos\Delta\theta = \frac{1}{2}(\Delta\theta)^2 + O(\Delta\theta^4) > 0$ 而显出接缝折角（注意区分：连续统光滑流形与列维-奇维塔联络在无穷小极限下本身 $C^\infty$ 无折痕；将其对比为铺设平直切板鳞片并用依赖坐标卡的**克里斯托费尔符号 $\Gamma^k_{ij}$** 事后缝合，属本节的认识论与构造对比模型）。
 2. **$C^\infty$ 隆起函数切断“一弧定全圆”的全息刚性**：
-   传统光滑流形选用 $C^\infty$（无穷可微但非实解析）范畴，以便构造紧支集**隆起函数**与单位分解（例如经典柯西平坦函数 $\beta(u) = e^{-1/u^2}\mathbf{1}_{u \neq 0}$，在 $u = 0$ 处各阶导数 $\beta^{(k)}(0) = 0$ 全为零，却可在邻近区间任意隆起）。这意味着在 $C^\infty$ 流形上，局部区域可以被随意捏出一个鼓包而对远处毫无影响——它彻底丧失了实解析（$C^\omega$）与圆弧流群“任取弧上三点即由 $[y, x, y]$ 唯一锁死整条闭合大圆”（[`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)）的全息解析刚性。
+   传统光滑流形选用 $C^\infty$（无穷可微但非实解析）范畴，以便构造紧支集**隆起函数**与单位分解（原料是经典柯西平坦函数 $\beta(u) = e^{-1/u^2}\mathbf{1}_{u \neq 0}$：它光滑，在 $u = 0$ 处各阶导数 $\beta^{(k)}(0) = 0$ 全为零，在 $u \neq 0$ 处却恒为正，因而不是实解析的；它自身没有紧支集，取单侧截断 $\beta_+(u) = e^{-1/u^2}\mathbf{1}_{u > 0}$，乘积 $\beta_+(u)\beta_+(1-u)$ 才是支集为 $[0,1]$ 的隆起函数）。这意味着在 $C^\infty$ 流形上，局部区域可以被随意捏出一个鼓包而对远处毫无影响——它彻底丧失了实解析（$C^\omega$）与圆弧流群“任取弧上三点即由 $[y, x, y]$ 唯一锁死整条闭合大圆”（[`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)）的全息解析刚性。
 3. **算术四原语在传统实流形上被撕裂与放逐**：
    在平直实数流形 $\mathbb{R}$ 与正半轴 $\mathbb{R}_{>0}$ 上，加法平移依赖欧氏平直度规 $dx^2$，乘法缩放依赖双曲对数度规 $\frac{dx^2}{x^2}$ 并在 $x = 0$ 处炸出度规奇点；自然对数 $\ln x$ 在 $x \to 0^+$ 与 $x \to +\infty$ 两端双双断裂发散；而素数 $\mathbb{P}$ 要么在实轴上硬化为处处不可微的分段常值切比雪夫锯齿阶梯 $\psi(x) = \sum_{p^m \le x}\ln p$，要么在非阿基米德位上碎裂为完全不连通（连一条非常值连续实曲线都不存在）的 $p$-进康托尔尘埃 $\mathbb{Q}_p$（同余闭球纤维分解见 [`congruenceFiber_eq_closedBall_inter_range`](lean:D5/S3/Arith/Congruence/PadicBallFiberCorrespondence.congruenceFiber_eq_closedBall_inter_range)）。
 
 ::: {.viz src="holographic-arc-manifold-sandbox" preset="tangent-scales-vs-chartfree-arc" height="500"}
-切板鳞片对比无切板圆弧闭合卡（`tangent-scales-vs-chartfree-arc`）：默认停在 `N = 18`，紫色三元球左半球贴着互不相连的品红平直切板（标 `折痕 360°/18 = 20.00°`，合计 `360.00°`）且右下弧外隆起品红非解析鼓包 `C^∞ · e^{-1/u²}`；右侧银白 `x₀` 与琥珀手柄 `x₁ · κ ≈ 0.9698` 仅用乘法定出青色 `x₂ = [x₁, x₀, x₁]` 并续接 `18` 步零折痕闭合回 `x₀`（浮点偏差 `< 10⁻¹⁴`）。
+切板鳞片对比无切板圆弧闭合卡（`tangent-scales-vs-chartfree-arc`）：默认停在 `N = 18`，紫色三元球左半球贴着互不相连的品红平直切板（标 `折痕 360°/18 = 20.00°`，合计 `360.00°`）且右下弧外隆起由平坦函数 `e^{-1/u²}` 拼成的品红非解析鼓包（标 `C^∞ · e^{-1/u²}`）；右侧银白 `x₀` 与琥珀手柄 `x₁ · κ ≈ 0.9698` 仅用乘法定出青色 `x₂ = [x₁, x₀, x₁]` 并续接 `18` 步零折痕闭合回 `x₀`（浮点偏差 `< 10⁻¹⁴`）。
 :::
 
 ## 31.5.2 构建更光滑的“全息圆弧流形”（$\mathcal{M}_\Omega$）：无切板流群闭合、$0 \cdot 1 \cdot \infty$ 紧致缝合与阿代尔螺线管编织 {#sec-ch39-32-2}
@@ -136,7 +136,7 @@ $$
 
 | 核心考察维度 | 传统黎曼流形 $(M, g)$ | 全息圆弧流形 $\mathcal{M}_\Omega$（$\mathrm{AXIOM}\text{-}\Omega$ 模型） | 根除的平直近似病灶 |
 | :--- | :--- | :--- | :--- |
-| **光滑性定义基底** | 局部拍平至欧氏图册 $\mathbb{R}^n$ 与切板 $T_p M$（$C^\infty$ 渐近线性） | 无坐标卡三元圆弧闭合 $[x, y, z]$ 与叶向 $C^\omega$ 实解析刚性 | 消除切空间鳞片折角错位、$\Gamma^k_{ij}$ 补丁与 $e^{-1/u^2}$ 平死区鼓包 |
+| **光滑性定义基底** | 局部拍平至欧氏图册 $\mathbb{R}^n$ 与切板 $T_p M$（$C^\infty$ 渐近线性） | 无坐标卡三元圆弧闭合 $[x, y, z]$ 与叶向 $C^\omega$ 实解析刚性 | 消除切空间鳞片折角错位、$\Gamma^k_{ij}$ 补丁与由 $e^{-1/u^2}$ 拼成的非解析鼓包 |
 | **$0 \cdot 1 \cdot \infty$ 拓扑地位** | $0$ 为乘法度规奇点，$\infty$ 越界缺失 | 同一无边闭圆 $S^1$ 上的平权点 $\kappa \in \{1, \frac{1}{2}, 0\}$（$\phi = 0, \frac{\pi}{2}, \pi$） | 消灭除零奇点与无穷远边界撕裂 |
 | **加法与乘法关系** | 异质运算，度规 $dx^2$ 与 $\frac{dx^2}{x^2}$ 互斥冲突 | 全域 $C^\omega$ 流场 $V_+, V_\div, V_\times$，满足 $\frac{1}{2}(V_+ + V_\div) = \partial_\phi$ 与 $[V_+, V_\div] = 2V_\times$ | 揭示正反加法合拢即匀速圆弧旋转、换位括号直生乘法 |
 | **自然对数 $\ln x$ 形态** | 在 $0^+$ 与 $+\infty$ 两端断裂发散的超越函数 | 乘法流 $V_\times = \sin\phi\,\partial_\phi$ 的内禀计时弧长与两极平滑减速驻点 | 证成 $1$ 至 $0$/$\infty$ 在流形上仅距有限四分之一圆弧 $\Delta\phi = \frac{\pi}{2}$ |

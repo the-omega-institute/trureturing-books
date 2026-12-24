@@ -1,10 +1,10 @@
-# 模 2730 五素数中国剩余环与肢节流 {#sec-om-appd-crt-2730}
+# 第二十一章 模 2730 五素数中国剩余环与肢节流 {#sec-om-appd-crt-2730}
 
-[第十三章](ch13-computable-arithmetic-horizon.md)用带余除法与裴蜀恒等式把整数算术写成有限、可终止的构造。本节在一个 12-bit 字的尺度上把这两件工具各用一次：带余除法把整数拆成**肢节**，裴蜀恒等式把一个肢节再拆成五条互不通信的**余数通道**。要回答的问题是：加、减、乘能不能不跨位传递进位？能的话，省下的代价转移到了哪里？数超出一个字时又怎么办？
+[第十三章](ch13-computable-arithmetic-horizon.md)用带余除法与裴蜀恒等式把整数算术写成有限、可终止的构造。本章在一个 12-bit 字的尺度上把这两件工具各用一次：带余除法把整数拆成**肢节**，裴蜀恒等式把一个肢节再拆成五条互不通信的**余数通道**。要回答的问题是：加、减、乘能不能不跨位传递进位？能的话，省下的代价转移到了哪里？数超出一个字时又怎么办？
 
-题材来自姊妹卷[§38.59](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)的算术支柱。12-bit 载体有 $4096$ 个码位，这里只用前 $2730$ 个，即 $\{0,1,\dots,2729\}$，并在上面做模 $2730$ 的加法与乘法。这与[附录 D 总览](appendix-d.md)中仿射映射的复合 $\star$ 只共用编码，不是同一种运算；前 $2730$ 个码位对 $\star$ 甚至不封闭，例如 $2688\star2688=4032$。
+题材来自姊妹卷[§38.59](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)的算术支柱。12-bit 载体有 $4096$ 个码位，这里只用前 $2730$ 个，即 $\{0,1,\dots,2729\}$，并在上面做模 $2730$ 的加法与乘法。这与[第十九章](ch19-closed-4096-and-throat42-coinduction.md)中仿射映射的复合 $\star$ 只共用编码，不是同一种运算；前 $2730$ 个码位对 $\star$ 甚至不封闭，例如 $2688\star2688=4032$。
 
-## 进位为什么要跨数位 {#sec-om-appd-carry-chain}
+## 21.1 进位为什么要跨数位 {#sec-om-appd-carry-chain}
 
 在通常的二进制里比较两次加法：
 
@@ -19,7 +19,7 @@ $$
 
 中国剩余的办法是换掉坐标。不记“个位、十位、百位”，改记同一个数除以几个互素模数所得的余数。余数之间没有高低之分，也就没有谁要等谁。
 
-## 为什么是这五个素数 {#sec-om-appd-five-primes}
+## 21.2 为什么是这五个素数 {#sec-om-appd-five-primes}
 
 模数取自一个指数。固定指数 $12$，问哪些素数 $p$ 满足 $(p-1)\mid 12$。$12$ 的正因数是 $1,2,3,4,6,12$，各加 $1$ 得 $2,3,4,5,7,13$，其中只有 $4$ 不是素数。所以答案恰是 $2,3,5,7,13$（`手工推导`），它们的乘积是
 
@@ -61,7 +61,7 @@ $$
 
 $2k=12$ 时可以手算核对：五个倒数通分后分子为 $1365+910+546+390+210=3421$，而 $3421-691=2730$，所以上式左端恰为 $1$。
 
-## 五条余数通道与五个幂等基元 {#sec-om-appd-idempotent-basis}
+## 21.3 五条余数通道与五个幂等基元 {#sec-om-appd-idempotent-basis}
 
 ::: {.definition #def-om-appd-crt-channels title="余数通道映射"}
 令 $M=2730$，$\mathcal P=\{2,3,5,7,13\}$，以 $\mathbb Z_p$ 记 $\mathbb Z/p\mathbb Z$。定义
@@ -90,7 +90,7 @@ $$
 互素时，模 $\prod_im_i$ 的剩余环经取余数同构于各 $\mathbb Z/m_i\mathbb Z$ 之积，余数组的原像就是所求的唯一剩余类。一般情形先处理两个模数：余数在最大公约数上一致时，两条同余式粘成模最小公倍数的一条；再逐个并入其余模数，相容条件由 $\gcd$ 对 $\operatorname{lcm}$ 的分配律保持。最后，给 $x$ 加上全体模数之积，余数不变而整数已经不同。完整证明由 Lean 内核检查。
 :::
 
-第 1 款用在本节的五个素数上，说明 $\Phi$ 既单又满。模数非零时，这个剩余类在 $0\le n<\prod_im_i$ 中有唯一代表，所以每组余数恰对应一个有界的自然数。第 2 款说明互素并非必需：$x\equiv1\pmod4$ 与 $x\equiv3\pmod6$ 在 $\gcd(4,6)=2$ 上一致，解恰为 $x\equiv9\pmod{12}$。第 3 款提醒读者，余数只认剩余类，不认具体是哪一个整数；[后文](#sec-om-appd-crt-cost)察觉不到溢出，根源就在这里。
+第 1 款用在本章的五个素数上，说明 $\Phi$ 既单又满。模数非零时，这个剩余类在 $0\le n<\prod_im_i$ 中有唯一代表，所以每组余数恰对应一个有界的自然数。第 2 款说明互素并非必需：$x\equiv1\pmod4$ 与 $x\equiv3\pmod6$ 在 $\gcd(4,6)=2$ 上一致，解恰为 $x\equiv9\pmod{12}$。第 3 款提醒读者，余数只认剩余类，不认具体是哪一个整数；[后文](#sec-om-appd-crt-cost)察觉不到溢出，根源就在这里。
 
 知道恰有一个 $n$ 之后，还要把它算出来。办法是先造五个“开关” $e_p$，使 $e_p$ 在通道 $p$ 上读作 $1$，在其余四条通道上读作 $0$。有了开关，任何余数组都由 $\sum_p r_pe_p$ 给出。
 
@@ -135,7 +135,7 @@ $$
 
 模 $2730$ 只是把三个开关换成五个。
 
-## 三组算例：各算各的，再拼回来 {#sec-om-appd-crt-worked}
+## 21.4 三组算例：各算各的，再拼回来 {#sec-om-appd-crt-worked}
 
 ::: {.example #ex-om-appd-crt-three-pairs title="三对整数的模 2730 加法与乘法（手工推导）"}
 余数组一律按 $(2,3,5,7,13)$ 的次序书写。加、乘都在每条通道内单独完成，最后一步才用 [@ex-om-appd-crt-ring-iso] 重构。
@@ -171,11 +171,15 @@ $$
 减法同理。例如 $42-65$ 的通道差是 $(1,1,2,5,3)$，重构得 $13627\equiv2707=2730-23$。
 :::
 
+::: {.figure src="ch21-crt-five-channels"}
+**五条通道各算各的，再拼回同一个数。** 图中是 [@ex-om-appd-crt-three-pairs] 第三行的加法。$777$ 与 $2026$ 经 [@def-om-appd-crt-channels] 拆进五条通道；每条通道的一圈点是余数，$0$ 在最上方，从空心点（$777$ 的余数）出发，沿青色箭头顺时针走 $2026$ 的余数那么多步，落在青色点上。模 $2$ 通道走零步，两点重合。五个落点乘以各自的开关再相加（[@ex-om-appd-crt-ring-iso]），得 $19183\equiv73\pmod{2730}$，与直接相加后取余相同。
+:::
+
 第二行可以不算就看出答案。$1365=e_2$ 是通道 $2$ 的开关，乘以 $1999$ 只读出 $1999$ 的奇偶性，所以积必是 $1365$ 或 $0$；$1999$ 是奇数，积就是 $1365$。
 
 对全部 $2730^2=7{,}452{,}900$ 个有序对逐一比较“先算后取通道”与“先取通道后算”，加、减、乘三种运算无一不符（`NUM`）。这个穷举只是对 [@ex-om-appd-crt-ring-iso] 的独立复核；定理本身不依赖它。
 
-## 省下的代价去了哪里 {#sec-om-appd-crt-cost}
+## 21.5 省下的代价去了哪里 {#sec-om-appd-crt-cost}
 
 在余数坐标里，每条通道最宽 $4$ 位，输出的任何一位最多读两个输入的 $8$ 位；这里不存在横跨整个字的进位链。通道内部仍有小范围的进位与约化，“零进位”只指**通道之间**没有进位。
 
@@ -196,9 +200,9 @@ $$
 4. 存在 $0\le x<y<M$，使 $w(x)$ 与 $w(y)$ 恰在一个坐标上不同。
 :::
 
-用本节的五个素数看：删去通道 $13$，剩下四条通道的积只有 $210$，于是 $0$ 与 $210$ 不可区分；而 $0$ 与 $1365$ 的余数词只在通道 $2$ 上不同，这条通道翻转一位，$0$ 就变成 $1365$，没有任何迹象。要检错，必须缩小所用的数值范围或另加通道。
+用本章的五个素数看：删去通道 $13$，剩下四条通道的积只有 $210$，于是 $0$ 与 $210$ 不可区分；而 $0$ 与 $1365$ 的余数词只在通道 $2$ 上不同，这条通道翻转一位，$0$ 就变成 $1365$，没有任何迹象。要检错，必须缩小所用的数值范围或另加通道。
 
-## 哪些数可以做除法 {#sec-om-appd-crt-units}
+## 21.6 哪些数可以做除法 {#sec-om-appd-crt-units}
 
 除法也逐通道进行，但要求除数在每条通道上都不为零。
 
@@ -220,7 +224,7 @@ $$
 
 反过来，$42=2\cdot3\cdot7$ 与 $65=5\cdot13$ 各有零通道，而且零通道正好互补，所以 $42\cdot65\equiv0$。$\mathbb Z/2730\mathbb Z$ 是五个域的乘积，本身不是域。
 
-## 装不下时再取一节 {#sec-om-appd-limb-expansion}
+## 21.7 装不下时再取一节 {#sec-om-appd-limb-expansion}
 
 $2730$ 以内的事到此为止。更大的数回到带余除法：以 $B=2730$ 为底，余数留作一个**肢节**，商交给下一节。
 
@@ -264,7 +268,7 @@ $$
 余数通道与肢节可以叠用，但跨肢节时进位又回来了。计算 $1365+1999$ 时，最低肢节是 $634$，还要向下一节送出进位 $1$；[上文](#sec-om-appd-crt-cost)已经说明，这个 $1$ 不能从五条结果通道直接读出，必须比较大小或另存信息。准确的说法是：**肢节之内加、减、乘没有跨通道进位；肢节之间仍有进位。**
 
 ::: {.remark #rem-om-appd-limb-coalgebra title="肢节余代数与潜无穷读法（MODEL）"}
-把“输出一节，然后停止或继续”写成一个映射。取输出集 $O=\{0,\dots,2729\}$ 与附录 D 总览中的自函子 $F_O(X)=O\times(\mathbf1\sqcup X_{42})$，定义
+把“输出一节，然后停止或继续”写成一个映射。取输出集 $O=\{0,\dots,2729\}$ 与第十九章中的自函子 $F_O(X)=O\times(\mathbf1\sqcup X_{42})$，定义
 
 $$
 \gamma(N)=
@@ -279,7 +283,7 @@ $$
 由此得到的是一种**潜无穷**读法：每个具体的数只动用有限节，节数没有预先规定的上限，需要时总能再取一节；任何时刻都没有一张写满全部自然数的表。这一读法有清楚的边界。$\gamma$ 的状态仍取自自然数类型，[@rem-om-appd-limb-expansion] 也是对每个 $N$ 陈述的全称命题；它由归纳法证明，不需要先承认已完成的无穷集合，但同样是 ZFC 中的定理。肢节展开因此示范了怎样只用有限步骤处理任意大的数，并没有否证实无穷，也没有消去自然数这个概念。
 :::
 
-## 阿代尔乘积的一个有限窗口 {#sec-om-appd-adelic-window}
+## 21.8 阿代尔乘积的一个有限窗口 {#sec-om-appd-adelic-window}
 
 [第十四章](ch14-adelic-closure-and-hurwitz-primes.md)同时用全部素数的尺子量一个有理数。模 $2730$ 只装了其中五把尺，而且每把只刻了第一格。
 
@@ -296,9 +300,9 @@ $$
 :::
 
 ::: {.remark #rem-om-appd-crt-literature title="文献归属与证据分层（文献结果）"}
-两两互素模数的同余组见《孙子算经》卷下第 26 题“物不知数”；一般解法及本节所用的重构系数见 C. F. Gauss，*Disquisitiones Arithmeticae*，Fleischer，1801，第 36 条，[10.5479/sil.324926.39088000932822](https://doi.org/10.5479/sil.324926.39088000932822)。伯努利数分母的定理见 K. G. C. von Staudt，“Beweis eines Lehrsatzes, die Bernoullischen Zahlen betreffend”，*J. Reine Angew. Math.* **21**，372–374，1840，[10.1515/crll.1840.21.372](https://doi.org/10.1515/crll.1840.21.372)，以及 T. Clausen，“Theorem”，*Astron. Nachr.* **17**，351–352，1840，[10.1002/asna.18400172204](https://doi.org/10.1002/asna.18400172204)。用余数坐标做机器算术见 H. L. Garner，“The Residue Number System”，*IRE Trans. Electron. Comput.* **EC-8**(2)，140–147，1959，[10.1109/TEC.1959.5219515](https://doi.org/10.1109/TEC.1959.5219515)；进位传播受限的冗余记数法见 A. Avizienis，“Signed-Digit Number Representations for Fast Parallel Arithmetic”，*IRE Trans. Electron. Comput.* **EC-10**(3)，389–400，1961，[10.1109/TEC.1961.5219227](https://doi.org/10.1109/TEC.1961.5219227)。
+两两互素模数的同余组见《孙子算经》卷下第 26 题“物不知数”；一般解法及本章所用的重构系数见 C. F. Gauss，*Disquisitiones Arithmeticae*，Fleischer，1801，第 36 条，[10.5479/sil.324926.39088000932822](https://doi.org/10.5479/sil.324926.39088000932822)。伯努利数分母的定理见 K. G. C. von Staudt，“Beweis eines Lehrsatzes, die Bernoullischen Zahlen betreffend”，*J. Reine Angew. Math.* **21**，372–374，1840，[10.1515/crll.1840.21.372](https://doi.org/10.1515/crll.1840.21.372)，以及 T. Clausen，“Theorem”，*Astron. Nachr.* **17**，351–352，1840，[10.1002/asna.18400172204](https://doi.org/10.1002/asna.18400172204)。用余数坐标做机器算术见 H. L. Garner，“The Residue Number System”，*IRE Trans. Electron. Comput.* **EC-8**(2)，140–147，1959，[10.1109/TEC.1959.5219515](https://doi.org/10.1109/TEC.1959.5219515)；进位传播受限的冗余记数法见 A. Avizienis，“Signed-Digit Number Representations for Fast Parallel Arithmetic”，*IRE Trans. Electron. Comput.* **EC-10**(3)，389–400，1961，[10.1109/TEC.1961.5219227](https://doi.org/10.1109/TEC.1961.5219227)。
 
-潜无穷与实无穷的区分可追溯到亚里士多德《物理学》第三卷；反对把无穷大量当作已完成之物来用，见 Gauss 1831 年 7 月 12 日致 H. C. Schumacher 的信（*Briefwechsel zwischen C. F. Gauss und H. C. Schumacher*，C. A. F. Peters 编，第 2 卷，第 396 号，268–271，Altona，1860）。那封信反驳的是一个借助无穷大三角形的平行线论证，谈的不是集合论。本节对潜无穷的使用是 `MODEL` 读法，不把它归给上述算术文献。
+潜无穷与实无穷的区分可追溯到亚里士多德《物理学》第三卷；反对把无穷大量当作已完成之物来用，见 Gauss 1831 年 7 月 12 日致 H. C. Schumacher 的信（*Briefwechsel zwischen C. F. Gauss und H. C. Schumacher*，C. A. F. Peters 编，第 2 卷，第 396 号，268–271，Altona，1860）。那封信反驳的是一个借助无穷大三角形的平行线论证，谈的不是集合论。本章对潜无穷的使用是 `MODEL` 读法，不把它归给上述算术文献。
 :::
 
-本节处理的都是整数，每次展开都会停止。下一节 [佩尔嵌套区间流与可计算实数](appendix-d-pell-interval-streams.md#sec-om-appd-pell-streams)转向不会停止的展开：每一步仍是有限的有理算术，输出的区间却一层套一层地收缩。
+本章处理的都是整数，每次展开都会停止。下一章[佩尔嵌套区间流与可计算实数](ch22-pell-interval-streams.md#sec-om-appd-pell-streams)转向不会停止的展开：每一步仍是有限的有理算术，输出的区间却一层套一层地收缩。

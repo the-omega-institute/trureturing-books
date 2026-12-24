@@ -12,7 +12,7 @@
 
 我们首先定格横跨三个 `AURICOmega` 核心模块的八条零公理冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
-::: {.theorem #thm-ch38-ouroboros-4096-closure-omega-axiom-free-anchors title="零公理二阶射流步元三次幂归零与腰点三槽有理展开、单纯上边缘一阶与二阶复合幂零及闭合回路零和、收缩同伦分解与二上链恰当判据及正交三射线四分之一曲率余量定理组" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
+::: {.theorem #thm-ch38-ouroboros-4096-closure-omega-axiom-free-anchors title="零公理二阶射流步元三次幂归零与腰点三槽有理展开、单纯上边缘一阶与二阶复合幂零及闭合回路零和、收缩同伦分解与二上链恰当判据及正交三射线四分之一格拉姆余量定理组" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，横跨三个 `AURICOmega` 模块，按四项主题分列的以下八条冻结声明的官方声明级公理列表均严格为空并在各自精确前提下严格成立：
 
 1. **三槽二阶有理射流步元三次幂严格归零与自对偶腰点射流展开**（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）：在表示商环 $\mathbb{Q}[\eta]/(\eta^3)$ 的三槽二阶有理射流类型 `Jet2` 等价关系下，一阶步元 $\varepsilon_{\mathrm{jet}}$ 的三次乘积恒等等价于零射流 $(\varepsilon_{\mathrm{jet}} \cdot \varepsilon_{\mathrm{jet}}) \cdot \varepsilon_{\mathrm{jet}} \approx \langle 0, 0, 0\rangle$，且自对偶腰点 $x_0 = 1$ 处的保真度二阶射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$；
@@ -21,7 +21,7 @@
 
 3. **基点锥收缩同伦分解与二上链上闭恰当充要判据**（[`d0_H1_add_H2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：在满足交换群定律的 $(A, +)$ 上选定基顶点 $\mathrm{base} \in V$，任意一上链 $e \in C^1(V, A)$ 恒满足分解 $(d_0(H_1(\mathrm{base}, e)))(x, y) + (H_2(\mathrm{base}, d_1 e))(x, y) = e(x, y)$；且二上链 $F \in C^2(V, A)$ 满足 $\forall x, y, z, w \in V,\; (d_2 F)(x, y, z, w) = 0_A$ 当且仅当存在 $e \in C^1(V, A)$ 使 $\forall x, y, z \in V,\; (d_1 e)(x, y, z) = F(x, y, z)$；
 
-4. **正交半步三射线四分之一正曲率格拉姆余量**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：在有理比等价关系下，固定整四元数三元组 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 的三阶巴格曼—格拉姆行列式满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$。
+4. **正交半步三射线四分之一格拉姆余量**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：在有理比等价关系下，固定整四元数三元组 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 的三阶巴格曼—格拉姆行列式满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$。
 :::
 
 ::: proof

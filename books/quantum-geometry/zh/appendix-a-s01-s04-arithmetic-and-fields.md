@@ -436,7 +436,7 @@ $\tfrac{1}{2}(V_++V_\div)\equiv\partial_\phi,\quad [V_+,V_\div]=2V_\times,\quad 
 **认识论状态 (Status)：**
 `LEAN ✓` / `文献结果` / `手工推导` / `NUM` / `MODEL` ([§31.5](ch39-s32-holographic-arc-manifold-and-solenoid-unity.md#sec-ch39-holographic-arc-manifold-and-solenoid-unity))
 
-**黎曼 1854 + 1859 双璧合龙与临界线谱磨光流形：二阶吻合球换底与托普利茨正定谱胶**（Riemann's 1854 + 1859 Synthesis & Critical-Line Spectral Manifold Polishing: Osculating-Sphere Base Swap & Toeplitz Spectral Glue）
+**黎曼 1854 + 1859 双璧合龙与临界线谱磨光流形：二阶吻合球换底与托普利茨半正定谱胶**（Riemann's 1854 + 1859 Synthesis & Critical-Line Spectral Manifold Polishing: Osculating-Sphere Base Swap & Toeplitz Spectral Glue）
 
 **本书几何直觉语言 (Geometric Intuition Term)：**
 黎曼 1854 流形几何与 1859 临界线谱论合龙：以二阶吻合球冠换底消去平直多面体接缝跳变，并借幂和托普利茨半正定胶合临界线各向同性退火流形（冻结 RH 与狄利克雷 GRH 定理见 [@conj-riemann-hypothesis]）。
@@ -534,7 +534,7 @@ $1+(T+2)T=(T+1)^2,\quad p_{k+1}=\min\{n>1\mid\gcd(n,P_k\#)=1\},\quad \lvert r\rv
 **认识论状态 (Status)：**
 `LEAN ✓ · 无公理` / `LEAN ✓` / `文献结果` / `手工推导` / `NUM` / `MODEL` ([§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md#sec-ch31-primorial-cascade-vernier-resolution-and-finite-register-cap))
 
-**OmegaMath 有理读数、有限射流与全书自指模型：六组有理构造、5d⁸ 四极切片、赫克—拉马努金正定界与十二晶核图谱的不动点**（OmegaMath Rational Readings, Finite Jets, and a Model of the Book Atlas: Six Groups of Rational Constructions, 5d⁸ Quadrupole Slicing, Hecke–Ramanujan Positivity & the Fixed Point of the Twelve-Node Atlas）
+**OmegaMath 有理读数、有限射流与全书自指模型：六组有理构造、5d⁸ 四极切片、赫克—拉马努金半正定界与十二晶核图谱的不动点**（OmegaMath Rational Readings, Finite Jets, and a Model of the Book Atlas: Six Groups of Rational Constructions, 5d⁸ Quadrupole Slicing, Hecke–Ramanujan Positive Semidefiniteness & the Fixed Point of the Twelve-Node Atlas）
 
 **本书几何直觉语言 (Geometric Intuition Term)：**
 `OmegaMath` 的六组有理构造，各自指明所用的域、精确恒等式与模型选择（含模型中另设的自对偶中点 $\kappa^*=\frac{1}{2}$、$5d^8$ 有理四极切片与 $p=5$ 赫克有理半正定界），并把全书图谱写成有理模型 $\mathfrak{O}_\Omega$，由十二枚射影赫维茨晶核经有限步走到自指不动点（`MODEL`；高阶拉马努金—彼得松与 `Grand RH` 标 `OPEN`）。

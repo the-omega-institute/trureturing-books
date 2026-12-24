@@ -165,7 +165,7 @@ $$
    \end{aligned} \tag{38.51.6}
    $$
 
-   此处 $21 = 9 + 12$ 恰好重现了[§38.50.1](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md#sec-ch38-50-1)每条正交信道的精确容量剖分（每道 `9 = 3²` 个模 `3` 体陪集态加 `12 = 3 + 9 = 3·2²` 个 $S_3$ 等变纵轴与正交法平面态，且 $21 + 42 = 63 = 3 \times 21$）。
+   $18 = 2\cdot 3^2$、$24 = 3\cdot 2^3$、$42 = 18 + 24$、$21 = 9 + 12$ 与六位字 `42` 按位取反得 `21`，见 [`prefix_staircase`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase)（`LEAN ✓`）。此处 $21 = 9 + 12$ 恰好重现了[§38.50.1](ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md#sec-ch38-50-1)每条正交信道的精确容量剖分（每道 `9 = 3²` 个模 `3` 体陪集态加 `12 = 3 + 9 = 3·2²` 个 $S_3$ 等变纵轴与正交法平面态，且 $21 + 42 = 63 = 3 \times 21$）。
 
 ::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="catalan-18-plus-24-antipodal-21-split" height="500"}
 跨恒等式 `2³ + 1 = 3²` 的 `42 = 2·3² + 3·2³ = 18 + 24` 对径平分 `21 = 9 + 12`（`NUM`）：切换三维环与二维对径展开（相隔 `21` 格弦），看青／墨色 `18` 与紫／品红 `24` 如何对半平分为每侧 `9 + 12 = 21`，琥珀色标定当前对径对。

@@ -534,7 +534,7 @@ $1+(T+2)T=(T+1)^2,\quad p_{k+1}=\min\{n>1\mid\gcd(n,P_k\#)=1\},\quad \lvert r\rv
 **Epistemic Status:**
 `LEAN ✓ · Axiom-free` / `LEAN ✓` / `Literature` / `manual derivation` / `NUM` / `MODEL` ([§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md#sec-ch31-primorial-cascade-vernier-resolution-and-finite-register-cap))
 
-**OmegaMath Rational Readings, Finite Jets, and a Model of the Book Atlas: Six Groups of Rational Constructions, 5d⁸ Quadrupole Slicing, Hecke–Ramanujan Positivity & the Fixed Point of the Twelve-Node Atlas**
+**OmegaMath Rational Readings, Finite Jets, and a Model of the Book Atlas: Six Groups of Rational Constructions, 5d⁸ Quadrupole Slicing, Hecke–Ramanujan Positive Semidefiniteness & the Fixed Point of the Twelve-Node Atlas**
 
 **Geometric Intuition Term:**
 Six groups of rational `OmegaMath` constructions, each with its own domain, exact identities, and model choices (including the self-dual midpoint $\kappa^*=\frac{1}{2}$ posited in the model, rational $5d^8$ quadrupole slicing, and $p=5$ Hecke PSD bounds), together with a rational model $\mathfrak{O}_\Omega$ of the book atlas whose twelve projective Hurwitz nuclei reach a self-referential fixed point in finitely many steps (`MODEL`; higher-rank Ramanujan–Petersson and `Grand RH` remain `OPEN`).

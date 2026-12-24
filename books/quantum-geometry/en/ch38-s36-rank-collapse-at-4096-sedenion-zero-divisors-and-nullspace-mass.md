@@ -21,7 +21,7 @@ At the commit resolved by this edition's lockfile under the official declaration
 
 3. **First- and Second-Step Simplicial Coboundary Nilpotency and Exact Closed-Loop Zero Sum** ([`d1_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0), [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1), [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)): Over any vertex sort $V$ and $(A, +)$ satisfying the abelian group laws, $(d_1(d_0 f))(x, y, z) = 0_A$, $(d_2(d_1 e))(x, y, z, w) = 0_A$, and $d_0 f$ sums to $0_A$ along every closed vertex chain sharing start and end vertex $\mathrm{base} \in V$;
 
-4. **Orthogonal Half-Step Three-Ray Quarter Bargmann–Gram Curvature Excess** ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)): Under rational-ratio equivalence, the integer quaternion triad $\mathbf{1} = (1,0,0,0)$, $p_{1/2} = (1,1,0,0)$, $q_{1/2} = (1,0,1,0)$ satisfies $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$.
+4. **Orthogonal Half-Step Three-Ray Quarter Bargmann–Gram Excess** ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)): Under rational-ratio equivalence, the integer quaternion triad $\mathbf{1} = (1,0,0,0)$, $p_{1/2} = (1,1,0,0)$, $q_{1/2} = (1,0,1,0)$ satisfies $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$.
 :::
 
 ::: proof

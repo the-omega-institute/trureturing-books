@@ -328,10 +328,10 @@ $$
 
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
 
-如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨正定、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：
+如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨半正定判据、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：
 
 ::: {.theorem #thm-ch31-arc-rh-critical-adelic-explicit-anchors title="完备 ξ 读数反射与端点值、凯莱单位圆中线与幂和托普利茨圆周判据、无条件积分显式公式与 RH 平方根幂次门槛、有理阿代尔乘积公式及黎曼猜想与狄利克雷 GRH 定理组" lean="D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta D5/S3/Zeros/CompletedZeta.xi_reading_reflection D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
-在完备黎曼 $\xi$ 函数、凯莱中线几何、积分显式公式、有理数阿代尔嵌入、托普利茨矩阵正定与狄利克雷 $L$ 函数零点框架下，以下五组十项冻结命题严格成立：
+在完备黎曼 $\xi$ 函数、凯莱中线几何、积分显式公式、有理数阿代尔嵌入、托普利茨矩阵半正定与狄利克雷 $L$ 函数零点框架下，以下五组十项冻结命题严格成立：
 
 1. **完备 $\xi$ 读数展开、全平面反射对称与两极有理端点值**（[`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta)、[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)、[`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）：对一切满足 $s \neq 0$ 且 $s \neq 1$ 的 $s \in \mathbb{C}$，$\operatorname{xiReading}(s) = \frac{1}{2}s(s - 1)\operatorname{completedZetaReading}(s)$；对一切 $s \in \mathbb{C}$ 恒有 $\operatorname{xiReading}(1 - s) = \operatorname{xiReading}(s)$；且两端点精确取有理值 $\operatorname{xiReading}(0) = \frac{1}{2}$ 与 $\operatorname{xiReading}(1) = \frac{1}{2}$；
 
