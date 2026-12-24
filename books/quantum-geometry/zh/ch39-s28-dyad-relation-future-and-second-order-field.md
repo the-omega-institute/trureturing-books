@@ -24,7 +24,7 @@
 
    等价地，在 $g_{R=2}$ 标准正交基 $\{\mathbf{E}_1, \mathbf{E}_2, \mathbf{E}_3\}$ 下普通李换位子满足 $\lVert[\mathbf{X},\mathbf{Y}]_{\mathrm{Lie}}\rVert_{g_{R=2}}^2 = \lVert\mathbf{X}\rVert_{g_{R=2}}^2\lVert\mathbf{Y}\rVert_{g_{R=2}}^2 - \langle\mathbf{X},\mathbf{Y}\rangle_{g_{R=2}}^2$。不共线的二元状态方向（$2$）加上它们之间不可压扁的正交比较关系（$+1$），当场突破二维平坦死面，唯一张成三维切空间（$=3$）。
 
-2. **态与关系的循环互生与零第四维泄漏**：一旦第三维“关系轴” $\mathbf{E}_3 = [\mathbf{E}_1, \mathbf{E}_2]_{\mathrm{Lie}}$（等价地单位球基下 $\mathbf{e}_3 = [\mathbf{e}_1, \mathbf{e}_2]_\times$）确立，系统绝不会像无限阶梯那样继续向第四维逃逸——因为将第二个状态与关系轴再作同一种换位比较，恰好严丝合缝折回第一个状态，而将关系轴与第一个状态作比较又生出第二个状态：
+2. **态与关系的循环互生与零第四维泄漏**：一旦第三维“关系轴” $\mathbf{E}_3 = [\mathbf{E}_1, \mathbf{E}_2]_{\mathrm{Lie}}$（等价地单位球基下 $\mathbf{e}_3 = [\mathbf{e}_1, \mathbf{e}_2]_\times$）确立，三维切代数 $\mathfrak{su}(2)$ 便不会像无限阶梯那样继续向第四维逃逸（这是 $\mathfrak{su}(2)$ 的性质，并非李代数的通则：$\mathfrak{so}(4)$ 中一般的两个元素经反复换位会张成全部六维）——因为将第二个状态与关系轴再作同一种换位比较，恰好严丝合缝折回第一个状态，而将关系轴与第一个状态作比较又生出第二个状态：
 
    $$
    [\mathbf{E}_1,\, \mathbf{E}_2]_{\mathrm{Lie}} \;=\; \mathbf{E}_3, \qquad [\mathbf{E}_2,\, \mathbf{E}_3]_{\mathrm{Lie}} \;=\; \mathbf{E}_1, \qquad [\mathbf{E}_3,\, \mathbf{E}_1]_{\mathrm{Lie}} \;=\; \mathbf{E}_2 \qquad \Bigl(\text{单位球基下 } [\mathbf{e}_i,\, \mathbf{e}_j]_\times = \varepsilon_{ijk}\mathbf{e}_k,\;\; [\mathbf{e}_i,\, \mathbf{e}_j]_{\mathrm{Lie}} = 2\varepsilon_{ijk}\mathbf{e}_k\Bigr).

@@ -48,7 +48,7 @@ Condensing all four tiers of $\mathfrak{U}_{64}$ into a single boundaryless orga
 | **$90^\circ$-kinked flat causal diamond $\diamondsuit$** | Equatorial crease $\Delta w' = -2$ & tangent-ear bloat | Smooth outward-convex dual-arc spacetime spindle $\mathcal{B}_\Omega$ |
 | **Infinitely nested Russian-doll spheres** | Infinite shrinking regress or extrinsic embedding | Projective throat inversion `[1:k] <-> [k:1]` (`Output(L=3) ≡ Input(L'=0)`) |
 
-   Through radical-free Hilbert-90 stereographic folding $\Phi(\mathbf{u})$ ([§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)) and the division-free foveal spinor connection $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ ([§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)), the $r^{-4}$ far-field damping and exact reciprocal isometry concern the folded representatives. With the selected $\frac18$ quantizer, the scalar coordinate lies in shell $b_w=7$ for $r\ge15$, and all directions enter `(7,0,0,0)` for $r\ge16$.
+   Through radical-free Hilbert-90 stereographic folding $\Phi(\mathbf{u})$ ([§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)) and the division-free foveal spinor connection $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ ([§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)), the $r^{-4}$ far-field damping and exact reciprocal isometry concern the folded representatives. With the selected $\frac18$ quantizer, the scalar coordinate lies in shell $b_w=7$ for $r^2\ge15$, and all directions enter `(7,0,0,0)` for $r\ge16$.
 
    $$
    \begin{aligned}

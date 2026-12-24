@@ -54,7 +54,7 @@
 
 互补一侧，设 $q=w\div8$、$d=w\bmod8$，其中 $\div$ 表示整除的商。约束 $q+d=7$ 使低位块成为高位块的三位逐位取反。对任意正块长 $n$，无相邻 $11$ 要求高位块内部相邻位不同。内部的 $11$ 会在高位块失败，内部的 $00$ 则会在低位块变成 $11$。余下的一对跨越交界，由高位块末位与其首位的取反组成。交替时，奇数块长的首尾相同，两种相位都通过。偶数块长的首尾相反，只有末位为 $0$ 的高位块通过。例如，$10\mid01$ 通过，$01\mid10$ 在交界处含 $11$。
 
-取 $n=3$，高位块只能是 $010$ 或 $101$，拼接后分别得到 $21$ 和 $42$。两者分别有 $(q,d)=(2,5),(5,2)$，所以 $q>d$ 恰好筛出 $42$。反向代入 $w=42$ 同时满足互补、No-11 和方向条件。省去方向时，$21$ 仍满足前两条。任意正块长的充要条件可核对固定版本的 Lean 源码，两条声明的公理闭包均为 $\{\,\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\,\}$。 [互补块与交界的 Lean 源码](https://github.com/the-omega-institute/trureturing/blob/a5fc22ff90c8941d615252be996839e9e61fcd14/D5/S0/Automata/ComplementaryBitBlocks.lean#L32)
+取 $n=3$，高位块只能是 $010$ 或 $101$，拼接后分别得到 $21$ 和 $42$。两者分别有 $(q,d)=(2,5),(5,2)$，所以 $q>d$ 恰好筛出 $42$。反向代入 $w=42$ 同时满足互补、No-11 和方向条件。省去方向时，$21$ 仍满足前两条。任意正块长的两条充要条件写在固定版本的 Lean 源码中。该模块尚未冻结，没有官方的公理测量，不计入本书的 Lean 验证条目。 [互补块与交界的 Lean 源码](https://github.com/the-omega-institute/trureturing/blob/a5fc22ff90c8941d615252be996839e9e61fcd14/D5/S0/Automata/ComplementaryBitBlocks.lean#L32)
 
 两路读数相同，所指的格子却不同（`手工推导` / `NUM`）。四进制一路按[§38.24.1](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md#sec-ch38-24-1)的莫顿布局 $w=\sum_i(2g_i+p_i)4^i$ 取行号 $G$ 与列号 $P$，$42$ 是 $(G,P)=(7,0)$，即 $\lvert 7\rangle\langle 0\rvert$，三轴全在跃迁，属于[§38.24.2](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md#sec-ch38-24-2)的角壳（行列号有 $w_Q=3$ 位不同）。互补一路按 $w=8(G\oplus P)+G$ 取，$d=2$、$q=5$ 是 $(G,P)=(2,7)$，即 $\lvert 2\rangle\langle 7\rvert$，属于棱壳（$w_Q=2$）。换一套地址，同一格的数字也跟着变，$\lvert 7\rangle\langle 0\rvert$ 的三位块地址是 $63$，$\lvert 2\rangle\langle 7\rvert$ 的莫顿地址是 $29$。行号在两路里还换了角色，前者以行号 $g$ 记目标，后者把行号 $d$ 读作过去。
 

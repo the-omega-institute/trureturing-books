@@ -56,7 +56,7 @@ $$
    \lVert x_1\rVert^2 - \lVert x_0\rVert^2 \;=\; \bigl\langle x_1 - x_0,\, x_0 + x_1\bigr\rangle_{\mathbb{R}} \;=\; (1 - 2\alpha)\,\lVert x_1 - x_0\rVert^2!
    $$
 
-   以单位初态 $\lVert x_0\rVert = 1$ 出发，非静止步（$x_1 \ne x_0$）的范数变化由 $1-2\alpha$ 的符号完全决定；静止步在每个 $\alpha$ 下都保模。
+   以单位初态 $\lVert x_0\rVert = 1$ 出发，非静止步（$x_1 \ne x_0$）的范数变化由 $1-2\alpha$ 的符号完全决定；静止步在每个 $\alpha$ 下都保模。当 $A$ 是纯有理四元数的左乘、$\alpha$ 与单位初态 $x_0$ 都取有理值时，这条漂移式见 [`alpha_sampling_norm_drift`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift)，中点步保模见 [`midpoint_unit_norm`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.midpoint_unit_norm)（均为 `LEAN ✓`）；一般反对称 $A$ 为手工推导。
 
    - 取左端点 **$\alpha = 0$（伊藤 Itô / 前向欧拉切线采样）**：$1 - 2\alpha = +1 > 0$，一阶切步 $\lVert x_1\rVert^2 = 1 + \lVert\Delta x\rVert^2 > 1$ **步步刺出球壳之外**（在随机微积分 $dx \sim dt^{\mathbf{1/2}}$ 中，当 $T>0$ 且 $\sigma\ne 0$ 时，累计二阶矢高在正粗糙度指数中恰在临界值 $\alpha_{\mathrm{rough}} = \mathbf{\frac{1}{2}}$ 处收敛为非零有限漂移 $\frac{1}{2}\sigma^2 T > 0$，[`accumulated_sagitta_phases`](lean:D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases.accumulated_sagitta_phases)，致使伊藤积分破坏经典流形链式法则）；
    - 取右端点 **$\alpha = 1$（后验隐式欧拉采样）**：$1 - 2\alpha = -1 < 0$，$\lVert x_1\rVert^2 = 1 - \lVert\Delta x\rVert^2 < 1$ **向球肚内侧坍缩耗散**；

@@ -68,7 +68,7 @@ Built upon the zero-background Axiom of Comparison $\mathcal{A}_0$ ([@def-ch32-a
    T_{\mathrm{phantom}}(\theta, \eta_{\mathrm{rep}}, M) \;:=\; \eta_{\mathrm{rep}}\,\sin\theta \cdot \frac{M}{D_{\mathrm{eff}}} \cdot \lvert\cos\theta - \theta\rvert \;\ge\; 0,
    $$
 
-   quantifying cross-horizon frustration when partial-trace severance ($\eta_{\mathrm{rep}}\sin\theta$) combines with overloaded private attachment ($M/D_{\mathrm{eff}}$) and meta-misidentification ($\lvert\cos\theta - \theta\rvert$), vanishing identically at $\theta = 0^\circ$, $M = 0$, and $\theta = \theta^*$;
+   quantifying cross-horizon frustration when partial-trace severance ($\eta_{\mathrm{rep}}\sin\theta$) combines with overloaded private attachment ($M/D_{\mathrm{eff}}$) and meta-misidentification ($\lvert\cos\theta - \theta\rvert$), vanishing exactly when $\eta_{\mathrm{rep}} = 0$, $\theta = 0^\circ$, $M = 0$, or $\theta = \theta^*$;
 4. **Clinical Psychiatry & Neurology Ethical Fence**: Terms such as "claustrophobia," "projection," "repression," "dissociative alters," and "phantom-limb pain" are used strictly as structural/algebraic `MODEL` analogies for subspace orthogonality ($\langle\mathbf{I}, \hat{\mathbf{i}}\rangle = 0$), partial trace $\operatorname{Tr}_{\bar{A}}$, and Gram-window over-constraint; clinical Dissociative Identity Disorder (DID), Obsessive-Compulsive Disorder (OCD), claustrophobia, and neuropathic phantom-limb pain in human medicine (`DSM-5-TR` / `ICD-11`) are real medical conditions rooted in concrete neurobiological, traumatic, or peripheral-central nerve-injury etiologies requiring evidence-based care, never reducible to a single Hilbert angle or romanticized away.
 
 :::

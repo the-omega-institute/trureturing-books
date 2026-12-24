@@ -4,7 +4,7 @@
 
 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) 给出八分弧元（`Octarcon` / `Klein64`）的结构蓝图。从有理射线可以导出哪些几何性质？要用它们构造有限动力学模型，还须指定哪些条件？
 
-**有理折叠弧元几何动力学（`RFOG`）**分三步展开。首先，[§39.12.1](#sec-ch39-42-1) 从母模型导出有理载体、平方折叠与格拉姆非负性（I–III）。折叠中的 $\mathbb{F}_{64}$ 有限读出与克莱因奇偶约定，以及射流与深度条件（IV）、观察协议（V），均由模型选定。在完整有理代表元上，倒数反演保持折叠弦距平方，免除零的中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 在 $w=0$ 处仍非奇异；它在仿射卡上是转动合成的吉布斯向量律，相对论的速度合成与托马斯—维格纳转动则来自滤波的有序复合。选定的八分格量化器在 $r\ge15$ 时读到最高标量壳，$r\ge16$ 时统一读到同一终末格。第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，随后由[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)把同一枚寄存器的密度矩阵写成世界算符（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；有限读出、奇偶约定、条件 IV–V、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
+**有理折叠弧元几何动力学（`RFOG`）**分三步展开。首先，[§39.12.1](#sec-ch39-42-1) 从母模型导出有理载体、平方折叠与格拉姆非负性（I–III）。折叠中的 $\mathbb{F}_{64}$ 有限读出与克莱因奇偶约定，以及射流与深度条件（IV）、观察协议（V），均由模型选定。在完整有理代表元上，倒数反演保持折叠弦距平方，免除零的中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 在 $w=0$ 处仍非奇异；它在仿射卡上是转动合成的吉布斯向量律，相对论的速度合成与托马斯—维格纳转动则来自滤波的有序复合。选定的八分格量化器在 $r^2\ge15$ 时读到最高标量壳，$r\ge16$ 时统一读到同一终末格。第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，随后由[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)把同一枚寄存器的密度矩阵写成世界算符（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；有限读出、奇偶约定、条件 IV–V、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
 
 ---
 
@@ -85,7 +85,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
 
 下文的弦距平方与倒数反演作用于 $S^3(\mathbb{Q})$ 中完整的有理提升 $\Phi(\mathbf{u}),\Phi(\mathbf{v})$，中央凹输运和双侧旋转则用射影射线的非零有理代表元。选定的 `quantizeOctant_8` 在第 1 项喉道读出时才进入计算，对 $\Phi$ 各坐标取绝对值后分格，腰环极性单独记录。第 3 项的缩放采用模型的喉道帧。见 [§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)。
 
-1. **雅可比阻尼闭式度规、宇观—微观倒数反演等距对偶与喉道读出（$r\ge15$ 标量壳，$r\ge16$ 终末格）。** 将折叠映射 $\Phi(\mathbf{u}), \Phi(\mathbf{v}) \in S^3(\mathbb{Q})$ 代入四分之一弦距平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{1 - \langle\Phi(\mathbf{u}), \Phi(\mathbf{v})\rangle}{2}$，分子展开 $(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2) - (1-\lVert\mathbf{u}\rVert^2)(1-\lVert\mathbf{v}\rVert^2) - 4\mathbf{u}\cdot\mathbf{v} = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立即化简为无根号有理闭式：
+1. **雅可比阻尼闭式度规、宇观—微观倒数反演等距对偶与喉道读出（$r^2\ge15$ 标量壳，$r\ge16$ 终末格）。** 将折叠映射 $\Phi(\mathbf{u}), \Phi(\mathbf{v}) \in S^3(\mathbb{Q})$ 代入四分之一弦距平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{1 - \langle\Phi(\mathbf{u}), \Phi(\mathbf{v})\rangle}{2}$，分子展开 $(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2) - (1-\lVert\mathbf{u}\rVert^2)(1-\lVert\mathbf{v}\rVert^2) - 4\mathbf{u}\cdot\mathbf{v} = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立即化简为无根号有理闭式：
 
    $$
    d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) \;=\; \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{\bigl(1 + \lVert\mathbf{u}\rVert^2\bigr)\bigl(1 + \lVert\mathbf{v}\rVert^2\bigr)} \;\in\; \mathbb{Q} \cap [0, 1].
@@ -97,14 +97,14 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \Phi_0\bigl(\mathcal{I}(\mathbf{u})\bigr) \;=\; -\Phi_0(\mathbf{u}), \qquad d_{\mathbb{F}}^2\bigl(\mathcal{I}(\mathbf{u}), \mathcal{I}(\mathbf{v})\bigr) \;\equiv\; d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v})!
    $$
 
-   更进一步，当径向标度 $r = \lVert\mathbf{u}\rVert \ge 15$ 时，南极喉道标量深度满足 $-\Phi_0(r) = \frac{r^2 - 1}{r^2 + 1} \ge \frac{224}{226} = \frac{112}{113} > \frac{7}{8}$。距喉道的弦距平方为 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)=1/(1+r^2)\le1/226$。选定的量化器据标量绝对值读出最高标量壳 $b_w=7$。各空间分量的绝对值至多为 $\frac{2r}{1+r^2}$，沿坐标轴可达到此上界。采用选定的量化器时，在大半径分支上，要求半径为 $r$ 的实球面各方向均归入终末格 `(7, 0, 0, 0)` 的条件为 $\frac{2r}{1+r^2}<\frac{1}{8}$，即 $r>8+\sqrt{63}$。因此任意 $r\ge16$ 都归入该格。沿轴取 $\mathbf{u}=(15,0,0)$ 时，$\lfloor8\cdot\frac{15}{113}\rfloor=1$，落入 `(7, 1, 0, 0)`。
+   更进一步，记径向标度 $r = \lVert\mathbf{u}\rVert$，南极喉道标量深度 $-\Phi_0(r) = \frac{r^2 - 1}{r^2 + 1} \ge \frac{7}{8}$ 当且仅当 $r^2 \ge 15$，即 $r \ge \sqrt{15} \approx 3.873$。此时距喉道的弦距平方为 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)=1/(1+r^2)\le1/16$。选定的量化器据标量绝对值读出最高标量壳 $b_w=7$。各空间分量的绝对值至多为 $\frac{2r}{1+r^2}$，沿坐标轴可达到此上界。采用选定的量化器时，在大半径分支上，要求半径为 $r$ 的实球面各方向均归入终末格 `(7, 0, 0, 0)` 的条件为 $\frac{2r}{1+r^2}<\frac{1}{8}$，即 $r>8+\sqrt{63}$。因此任意 $r\ge16$ 都归入该格。沿轴取 $\mathbf{u}=(15,0,0)$ 时，$\lfloor8\cdot\frac{15}{113}\rfloor=1$，落入 `(7, 1, 0, 0)`。
 
 | 径向标度 $r = \lVert\mathbf{u}\rVert$ | 首坐标 $\Phi_0(r) = \frac{1-r^2}{1+r^2}$ | 距原点折叠距 $d_{\mathbb{F}}^2(\mathbf{u},\mathbf{0})$ | 距喉道折叠距 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)$ | 几何位置与选定的 $\mathbb{F}_{64}$ 读出 |
 | :---: | :---: | :---: | :---: | :--- |
 | $r = 0$（中央凹原点） | $+1$ | $0$ | $1$ | 北极焦点心 $\Phi(\mathbf{0}) = (1,0,0,0)$ |
 | $r = 1$（自对偶腰环） | $0$ | $\frac{1}{2} = \kappa^*$ | $\frac{1}{2} = \kappa^*$ | 赤道自对偶分水岭 $r = 1/r$ |
 | $r = 3$（紫外／外区阈值） | $-\frac{4}{5}$ | $\frac{9}{10}$ | $\frac{1}{10} < \frac{1}{8} = \varepsilon_{\mathrm{self}}$ | 跨入喉道邻域（弦距平方跌破 $\frac{1}{8}$） |
-| $r \ge 15$（超视界喉壳） | $\le -\frac{112}{113} < -\frac{7}{8}$ | $\ge \frac{225}{226}$ | $\le \frac{1}{226} \ll \frac{1}{8}$ | 最高标量壳 $b_w=7$。$r>8+\sqrt{63}$ 时全归终末格 `(7,0,0,0)`，包括 $r\ge16$。 |
+| $r^2 \ge 15$（超视界喉壳） | $\le -\frac{7}{8}$ | $\ge \frac{15}{16}$ | $\le \frac{1}{16} < \frac{1}{8}$ | 最高标量壳 $b_w=7$。$r>8+\sqrt{63}$ 时全归终末格 `(7,0,0,0)`，包括 $r\ge16$。 |
 
 2. **免除零内禀中央凹旋子联络（Foveal Spinor Connection）：转动合成的吉布斯向量律，及其与相对论速度合成的对照**：传统球极坐标卡在赤道喉道 $w = 0$（如 `throatInf = [0 : 1 : 2 : -1]`）处因除以 $w$ 而触发除零崩溃。在 `RFOG` 中，观察者将注视焦点移至旋量 $a = [w_a : \mathbf{x}_a] \neq \mathbf{0}$ 的重定心变换直接定义为无除法的**四元数共轭左乘联络**：
 
@@ -113,7 +113,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    $$
 
    这一纯整多项式双线性映射同时具备四重精确几何刚性：
-   - **全局零奇点（免除零过喉）**：即便事件点落在 $w_p = 0$ 的赤道喉道上，只要 $a, p \neq \mathbf{0}$，由四元数模方可乘性 $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$，输出齐次整四元组永不归零、全程零除法；
+   - **全局零奇点（免除零过喉）**：即便事件点落在 $w_p = 0$ 的赤道喉道上，只要 $a, p \neq \mathbf{0}$，由四元数模方可乘性 $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$（[`normSq_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)，`LEAN ✓`），输出齐次整四元组永不归零、全程零除法；
    - **精确自归中（一步回原点）**：$a \ominus_{\mathcal{Q}} a = \overline{a}\cdot a = [\lVert a\rVert^2 : \mathbf{0}] \equiv [1 : 0 : 0 : 0]$，一步把观察者自身焦点精确拉回中央凹原点；
    - **全局 $\kappa$ 等距不变**：因四元数实内积满足 $\langle\overline{a}p, \overline{a}q\rangle = \lVert a\rVert^2\langle p, q\rangle$，恒有 $\kappa(p \ominus_{\mathcal{Q}} a, q \ominus_{\mathcal{Q}} a) = \frac{\lVert a\rVert^4\langle p,q\rangle^2}{(\lVert a\rVert^2\lVert p\rVert^2)(\lVert a\rVert^2\lVert q\rVert^2)} \equiv \kappa(p, q)$；
    - **局部仿射投影显影**：在局部仿射卡 $w_a = w_p = 1$（$\mathbf{u}_a = \mathbf{x}_a,\; \mathbf{u}_p = \mathbf{x}_p$，$1 + \mathbf{u}_a\cdot\mathbf{u}_p \neq 0$）下投影归一化，联络立即化为
@@ -140,7 +140,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \mathrm{PGSO}(4, \mathbb{Q}) \cong \bigl(\mathbb{H}(\mathbb{Q})^\times/\mathbb{Q}^\times\bigr)^2:\;\; p \longmapsto \ell\,p\,\overline{r}\;\;(\text{保 }\kappa\text{ 等距}) \qquad\text{对比}\qquad \mathbf{U}_{\mathrm{Klein}}^{-1}\;\;(\text{64}\to\text{64 射影穿喉变焦},\; \det\mathbf{G}_3 > 0),
    $$
 
-   前者（$\ell, r \in \mathbb{H}(\mathbb{Q})^\times$）把 $\mathbb{Q}^4$ 的长度统一乘以 $\lVert\ell\rVert\,\lVert r\rVert$，因而在射线上严格保持重叠核 $\kappa(p, q)$ 与球面体积元。长度平方的倍率 $\lVert\ell\rVert^2\lVert r\rVert^2$ 不必是有理数的平方，例如 $\ell = 1 + \mathbf{i}$、$r = 1$ 时等于 $2$，再用有理数归一也成不了 $\mathrm{SO}(4, \mathbb{Q})$ 中的矩阵，所以这个群严格大于 $\mathrm{SO}(4, \mathbb{Q})/\{\pm 1\}$（`手工推导`）。后者在 $L_{\max} = 3$ 视界喉道处执行莫比乌斯换列逆标架变换 $\mathbf{U}_{\mathrm{Klein}}^{-1}$（$\det\mathbf{U}_{\mathrm{Klein}} < 0$）。它把大圆弧送到大圆弧，保持三射线的线性无关，因而保持严格外凸符号 $\det\mathbf{G}_3 > 0$，定向则随负行列式翻转。它不保弧长与夹角：以 $(4,2,1)$、$(3,2,1)$、$(3,2,0)$ 为顶点的叶胞，三个内角约为 $83.8^\circ$、$68.2^\circ$、$29.0^\circ$，送回母格后全是 $90^\circ$（`NUM`）。正是靠这种拉伸，局部叶焦点才无损放大为新一代全视场父格。
+   前者（$\ell, r \in \mathbb{H}(\mathbb{Q})^\times$）把 $\mathbb{Q}^4$ 的长度统一乘以 $\lVert\ell\rVert\,\lVert r\rVert$，因而在射线上严格保持重叠核 $\kappa(p, q)$ 与球面体积元（在单位代表元上 $\kappa=(2\kappa_A-1)^2$，而 $\kappa_A$ 的双侧不变性见 [`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)，`LEAN ✓`；归一到单位代表元这一步为 `手工推导`）。长度平方的倍率 $\lVert\ell\rVert^2\lVert r\rVert^2$ 不必是有理数的平方，例如 $\ell = 1 + \mathbf{i}$、$r = 1$ 时等于 $2$，再用有理数归一也成不了 $\mathrm{SO}(4, \mathbb{Q})$ 中的矩阵，所以这个群严格大于 $\mathrm{SO}(4, \mathbb{Q})/\{\pm 1\}$（`手工推导`）。后者在 $L_{\max} = 3$ 视界喉道处执行莫比乌斯换列逆标架变换 $\mathbf{U}_{\mathrm{Klein}}^{-1}$（$\det\mathbf{U}_{\mathrm{Klein}} < 0$）。它把大圆弧送到大圆弧，保持三射线的线性无关，因而保持严格外凸符号 $\det\mathbf{G}_3 > 0$，定向则随负行列式翻转。它不保弧长与夹角：以 $(4,2,1)$、$(3,2,1)$、$(3,2,0)$ 为顶点的叶胞，三个内角约为 $83.8^\circ$、$68.2^\circ$、$29.0^\circ$，送回母格后全是 $90^\circ$（`NUM`）。正是靠这种拉伸，局部叶焦点才无损放大为新一代全视场父格。
 
 ---
 
@@ -192,10 +192,10 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \langle\mathcal{C}\rangle_\eta \;=\; \operatorname{Tr}\bigl(\boldsymbol{\rho}_{\mathrm{Bell}}(\eta)\,\mathcal{C}(a,b,c)\bigr) \;=\; \frac{a + b}{c}\,(2 - \eta) \;\in\; \mathbb{Q}, \qquad \langle\mathcal{C}\rangle_0^2 \;=\; \frac{4(a + b)^2}{c^2} \;\equiv\; \mathbf{8} - \frac{4(a - b)^2}{c^2}!
    $$
 
-2. **佩尔近等腰旋子阶梯与平方上确界 $\mathbf{8}$**：在全部勾股数组中，令两直角边之差锁定最小正整数 $\lvert a - b\rvert = 1$（由 [`pell_companion_coprime`](lean:D5/S1/Recurrence/PellCompanionGcd.pell_companion_coprime) 与 [`pell_chebyshev`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.pell_chebyshev) 生成无穷近等腰佩尔勾股阶梯，斜边满足 $c_{k+1} = 6c_k - c_{k-1}$）：
+2. **佩尔近等腰旋子阶梯与平方上确界 $\mathbf{8}$**：在全部勾股数组中，令两直角边之差锁定最小正整数 $\lvert a - b\rvert = 1$（欧几里得参数从 $(m,n)=(2,1)$ 起按 $(m,n)\mapsto(2m+n,m)$ 生成无穷近等腰佩尔勾股阶梯，递推见 [@thm-ch39-rational-chsh-cutoff]；斜边 $c=m^2+n^2$ 满足 $c_{k+1} = 6c_k - c_{k-1}$，`手工推导`）：
    - **首阶埃及勾股旋子 $(3, 4, 5)$**：$\langle\mathcal{C}\rangle_0 = \frac{14}{5} = \mathbf{2.8} > 2$，平方值 $\langle\mathcal{C}\rangle_0^2 = \frac{196}{25} = \mathbf{7.84} = 8 - \frac{4}{25} > 4$，仅凭最简整数比 $(3,4,5)$ 即大幅击穿经典纤维上限 $2$（平方界 $4$，[`classical_chsh_abs_le_two`](lean:D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_abs_le_two)）；
    - **高阶佩尔旋子加密**：攀升至第二阶 $(20, 21, 29)$ 得 $\langle\mathcal{C}\rangle_0 = \frac{82}{29} \approx 2.827586$、$\langle\mathcal{C}\rangle_0^2 = \frac{6724}{841} = \mathbf{8 - \frac{4}{841}}$；攀升至第三阶 $(119, 120, 169)$ 得 $\langle\mathcal{C}\rangle_0 = \frac{478}{169}$、$\langle\mathcal{C}\rangle_0^2 = \frac{228{,}484}{28{,}561} = \mathbf{8 - \frac{4}{28{,}561}}$；
-   - **有理单调收敛至整数顶棚 $\mathbf{8}$**：随着 $c_k \to \infty$，有理亏格 $\Delta_{\mathrm{CHSH}}(c_k) := \frac{4}{c_k^2} \searrow 0$，$\langle\mathcal{C}\rangle_0^2$ 从下方单调有理收敛于整数上确界 **$\mathbf{8}$**——它正是二次扩域零公理锚点 [`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell) 的 $(2\sqrt{2})^2 = 8$，也是紧极大值 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) 的平方！另有两个 $8$ 要分开看：三元比较的特征秩八封顶 [`forall_bijective_iff_le_eight`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelMaximality.forall_bijective_iff_le_eight)，以及寄存器维数 $\dim\mathcal{H}_{\mathrm{Oct}} = 2^3$。它们与 CHSH 顶棚数值相同，来源各自独立：两比特的四维空间已经给出平方上确界 $8$，再张量上任何旁观因子也不会改变它。
+   - **有理单调收敛至整数顶棚 $\mathbf{8}$**：随着 $c_k \to \infty$，有理亏格 $\Delta_{\mathrm{CHSH}}(c_k) := \frac{4}{c_k^2} \searrow 0$，$\langle\mathcal{C}\rangle_0^2$ 从下方单调有理收敛于整数上确界 **$\mathbf{8}$**——它正是二次扩域零公理锚点 [`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell) 的 $(2\sqrt{2})^2 = 8$，也是紧极大值 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) 的平方！另有两个 $8$ 要分开看：三元比较的特征秩八封顶 [`forall_bijective_iff_le_eight`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelMaximality.forall_bijective_iff_le_eight)，以及寄存器维数 $\dim\mathcal{H}_{\mathrm{Oct}} = 2^3$。它们与 CHSH 顶棚只是数值相同，来源各自独立：两比特的四维空间已经给出平方上确界 $8$，寄存器维数再增加也不会改变它。
 
 下表展示前四阶佩尔近等腰勾股旋子阶梯向整数顶棚 $\mathbf{8}$ 的精确有理逼近轨迹：
 

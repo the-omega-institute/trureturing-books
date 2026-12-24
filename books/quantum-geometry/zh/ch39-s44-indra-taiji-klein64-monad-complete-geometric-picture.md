@@ -48,7 +48,7 @@
 | **$90^\circ$ 折角平直光锥小菱形 $\diamondsuit$** | 赤道折痕 $\Delta w' = -2$ 与切线耳朵体积虚胖 | 由短弧与长弧双路围成、赤道处处光滑外凸的原初极小圆弧时空体 $\mathcal{B}_\Omega$ |
 | **无限俄罗斯套娃同心球壳** | 无穷微缩回归或高维外嵌入依赖 | 穿喉尺度首尾倒数认同 `[1:k] <-> [k:1]`（`Output(L=3) ≡ Input(L'=0)`） |
 
-   借助希尔伯特 90 无根号折叠 $\Phi(\mathbf{u})$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）与免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)），可在完整折叠代表元上得到远场 $r^{-4}$ 阻尼与精确倒数等距。按选定的 $\frac18$ 量化器，$r\ge15$ 时标量进入最高壳 $b_w=7$，$r\ge16$ 时各方向均归入 `(7,0,0,0)`。
+   借助希尔伯特 90 无根号折叠 $\Phi(\mathbf{u})$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）与免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)），可在完整折叠代表元上得到远场 $r^{-4}$ 阻尼与精确倒数等距。按选定的 $\frac18$ 量化器，$r^2\ge15$ 时标量进入最高壳 $b_w=7$，$r\ge16$ 时各方向均归入 `(7,0,0,0)`。
 
    $$
    \begin{aligned}

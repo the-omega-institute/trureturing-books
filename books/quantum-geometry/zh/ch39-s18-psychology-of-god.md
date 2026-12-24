@@ -68,7 +68,7 @@ $$
    T_{\mathrm{phantom}}(\theta, \eta_{\mathrm{rep}}, M) \;:=\; \eta_{\mathrm{rep}}\,\sin\theta \cdot \frac{M}{D_{\mathrm{eff}}} \cdot \lvert\cos\theta - \theta\rvert \;\ge\; 0,
    $$
 
-   刻画跨视界纠缠圆弧被局部视界截断且同时陷入过载执念与认妄错位时的无量纲阻挫强度；它在 $\theta = 0^\circ$（未破缺）、$M = 0$（无记忆锚点）及 $\theta = \theta^*$（清明整合点 $\cos\theta^* = \theta^*$）处精确归零；
+   刻画跨视界纠缠圆弧被局部视界截断且同时陷入过载执念与认妄错位时的无量纲阻挫强度；它恰在 $\eta_{\mathrm{rep}} = 0$（无偏迹压抑）、$\theta = 0^\circ$（未破缺）、$M = 0$（无记忆锚点）或 $\theta = \theta^*$（清明整合点 $\cos\theta^* = \theta^*$）处归零；
 4. **临床伦理与认识论护栏**：本定义中的“幽闭”“投射”“压抑”“解离分身（Alters）”与“幻肢痛”严格限于代数子空间正交化（$\langle\mathbf{I}, \hat{\mathbf{i}}\rangle = 0$）、量子偏迹 $\operatorname{Tr}_{\bar{A}}$ 与格拉姆窗口约束的跨学科结构类比（`MODEL`）；人类医学（`DSM-5-TR` / `ICD-11`）中的解离性身份障碍（DID）、强迫障碍（OCD）、幽闭恐惧症与外周—中枢神经病理性幻肢痛均是由具体神经生物学机制、创伤史或躯体神经损伤导致的真实临床疾病，绝不简化为单一希尔伯特倾角参数，亦绝不对临床病痛作浪漫化消解。
 
 :::
