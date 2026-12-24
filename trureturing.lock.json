@@ -54372,6 +54372,14 @@
         "propext"
       ]
     },
+    "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.nonempty_zeroData": {
+      "module": "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData",
+      "name": "D5.S3.Weil.ZeroData.UnconditionalCanonicalZeroData.nonempty_zeroData",
+      "kind": "theorem",
+      "statement_id": "sha256:a71a76215cfec9f535c767e38d463bf0078d1f38958dd72b84626f05ee376176",
+      "line": 59,
+      "signature": "theorem nonempty_zeroData : Nonempty ZeroData"
+    },
     "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.zetaZeroData_representation_iff": {
       "module": "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData",
       "name": "D5.S3.Weil.ZeroData.UnconditionalCanonicalZeroData.zetaZeroData_representation_iff",
