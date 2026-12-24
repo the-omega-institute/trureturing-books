@@ -513,3 +513,4 @@
 - [附录 S OQR-0 的证明强度与证书构造：乘法器、时序电路与元胞自动机](appendix-s.md)
   - [S.10 三焦点只写时最少轮数规则的完整证明](appendix-s-s10-three-foci-round-rule.md)
   - [S.11 规则 134 族最长暂态上界的证明](appendix-s-s11-rule-134-transient-upper-bound.md)
+  - [S.12 宽度 3 的窗口传播的完备性](appendix-s-s12-width-three-propagation.md)

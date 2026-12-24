@@ -513,3 +513,4 @@
 - [Appendix S Proof Strength of OQR-0 and Certificate Constructions: Multipliers, Sequential Circuits and Cellular Automata](appendix-s.md)
   - [S.10 Complete Proof of the Minimum-Round Rule for Three Write-Only Foci](appendix-s-s10-three-foci-round-rule.md)
   - [S.11 Proof of the Upper Bound for the Longest Transient of the Rule 134 Family](appendix-s-s11-rule-134-transient-upper-bound.md)
+  - [S.12 Completeness of Window Propagation of Width 3](appendix-s-s12-width-three-propagation.md)
