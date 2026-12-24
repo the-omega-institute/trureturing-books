@@ -571,7 +571,7 @@ $$
 
 同一枚世界算符可以组织五类问题的有限算例。每类算例需要给定的输入与观测规则，下面逐项考察这些读数能回答什么。
 
-1. **紫外问题与动量折叠。** 戈罗夫与萨尼奥蒂给出纯引力微扰论的两圈反项。在 $\mathbb F_{64}$ 模型中，有理动量 $\mathbf{k}\in\mathbb Q^3$ 经希尔伯特 90 映射到去掉紫外喉道 $\mathfrak t_\infty=(-1,0,0,0)$ 的有理三球面。距红外原点与喉道的平方弦距之和为 $1$。若 $\mathbf k\ne0$，还有倒数关系。
+1. **紫外问题与动量折叠。** 戈罗夫与萨尼奥蒂给出纯引力微扰论的两圈反项。在 $\mathbb F_{64}$ 模型中，有理动量 $\mathbf{k}\in\mathbb Q^3$ 经希尔伯特 90 映射到去掉紫外喉道 $\mathfrak t_\infty=(-1,0,0,0)$ 的有理三球面。距红外原点与喉道的四分之一弦距平方 $d_{\mathbb F}^2$ 之和为 $1$。若 $\mathbf k\ne0$，还有倒数关系。
 
    $$
    d_{\mathbb{F}}^2(\mathbf{k}, \mathbf{0}) + d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;=\; \frac{\lVert\mathbf{k}\rVert^2}{1 + \lVert\mathbf{k}\rVert^2} + \frac{1}{1 + \lVert\mathbf{k}\rVert^2} \;\equiv\; 1, \qquad d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;\equiv\; d_{\mathbb{F}}^2\!\left(\frac{\mathbf{k}}{\lVert\mathbf{k}\rVert^2},\; \mathbf{0}\right)!

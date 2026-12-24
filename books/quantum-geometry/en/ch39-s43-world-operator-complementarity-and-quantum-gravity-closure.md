@@ -570,7 +570,7 @@ The modular energy has a direct readout. Measure each independently prepared cop
 
 The same world operator organizes finite examples for five problems. Each example comes with its own inputs and measurement rules, which determine what the resulting readings can establish.
 
-1. **Ultraviolet behavior and momentum folding.** Goroff and Sagnotti computed a two-loop counterterm for pure perturbative gravity. In the $\mathbb F_{64}$ model, the Hilbert 90 map sends rational momenta $\mathbf k\in\mathbb Q^3$ to the rational three-sphere with the ultraviolet throat $\mathfrak t_\infty=(-1,0,0,0)$ removed. The squared chord distances to the origin and the throat sum to $1$. For $\mathbf k\ne0$, momentum inversion also exchanges them.
+1. **Ultraviolet behavior and momentum folding.** Goroff and Sagnotti computed a two-loop counterterm for pure perturbative gravity. In the $\mathbb F_{64}$ model, the Hilbert 90 map sends rational momenta $\mathbf k\in\mathbb Q^3$ to the rational three-sphere with the ultraviolet throat $\mathfrak t_\infty=(-1,0,0,0)$ removed. With $d_{\mathbb F}^2$ one quarter of the squared chord distance, its values to the origin and to the throat sum to $1$. For $\mathbf k\ne0$, momentum inversion also exchanges them.
 
    $$
    d_{\mathbb{F}}^2(\mathbf{k}, \mathbf{0}) + d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;=\; \frac{\lVert\mathbf{k}\rVert^2}{1 + \lVert\mathbf{k}\rVert^2} + \frac{1}{1 + \lVert\mathbf{k}\rVert^2} \;\equiv\; 1, \qquad d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;\equiv\; d_{\mathbb{F}}^2\!\left(\frac{\mathbf{k}}{\lVert\mathbf{k}\rVert^2},\; \mathbf{0}\right)!
