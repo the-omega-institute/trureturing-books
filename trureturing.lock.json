@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1457a6389f7ac67fd95bc0650ab251ff3f7fbcec",
-  "pinned_at": "2026-12-24T01:40:20Z",
+  "commit": "980807b1ae21ca42f52f81191326f85027ca49d5",
+  "pinned_at": "2026-12-24T02:39:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11711,9 +11711,22 @@
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
       "kind": "theorem",
-      "statement_id": "sha256:7c58e7e4c97f458b1a95c9bed6ade17d1a56731df7aac2c5130c9ab307d9b6d1",
+      "statement_id": "sha256:535115d2c24f52cf837c7c8f6a1029b4d55febc875dbac036933631d83ba7677",
       "line": 333,
       "signature": "theorem complementary_fill_shift_classifier {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hOpp : ∃ σ : Fin d → Bool, feasible left right D σ ∧ feasible left right D (fun i => !(σ i))) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset.explicit_family_profile": {
+      "module": "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.ComplementaryMarginOnset.explicit_family_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:be4fc166c47c3b5727f8e6c5893617f935e5b84f196189cda0988761e1233508",
+      "line": 245,
+      "signature": "theorem explicit_family_profile {m : ℕ} (hm : 0 < m) : let L",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
