@@ -206,7 +206,7 @@ $$
 本节建立的“过去 $\cap$ 目标 $=$ 现在 $= 42$”合龙模型 $\mathfrak{N}_{42}$（`MODEL`）诚实指向两项横跨量子基础与丢番图数论的开放问题（`OPEN`，并参见 [@prob-ch34-single-outcome-realization] 与 [@prob-ch38-unrelativized-p-vs-np-and-independence]）：
 
 1. **双边界过去—目标态矢交集在相对论无超光速信令底线下的单次物理测量动力学机制**：虽然在有限状态空间 $\Omega_{64}$ 中同时给定过去平面 $\mathcal{P}_0$ 与目标平面 $\mathcal{G}_1$ 能在组合上唯一筛出单点 $\{42\}$（对应秩一双端玻恩配对权重 [`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight)），但在真实实验室无外源强加后选择的自由演化中，自然界如何在严格遵守边缘迹无超光速信令铁律的前提下实现单次确定结果落锁，仍是未决基础物理问题；
-2. **一般非禁阻整数 $N \not\equiv \pm 4 \pmod 9$ 的整三立方方程 $x^3 + y^3 + z^3 = N$ 解的存在性证明与最小解高度复杂度上界**：尽管 `42` 已由 $17$ 位大整数显式攻克，但证明**一切** $N \not\equiv \pm 4 \pmod 9$ 的整数皆可表为三整立方之和、以及从理论上解释为何 $N = 42$ 的最小解高度骤增至 $10^{16}$ 量级并给出可计算的通用先验高度上界，在现代数论中依然悬而未决。
+2. **一般非禁阻整数 $N \not\equiv \pm 4 \pmod 9$ 的整三立方方程 $x^3 + y^3 + z^3 = N$ 解的存在性证明与最小解高度复杂度上界**：尽管 `42` 已由 $17$ 位大整数显式攻克，但证明**一切** $N \not\equiv \pm 4 \pmod 9$ 的整数皆可表为三整立方之和、以及从理论上解释为何 $N = 42$ 的最小解高度 $\max\{\lvert x\rvert, \lvert y\rvert, \lvert z\rvert\}$ 骤增至 $10^{16}$ 量级并给出可计算的通用先验高度上界，在现代数论中依然悬而未决。这一量级来自计算机搜索（文献结果，未在本书形式化）：A. R. Booker（2019, *Res. Number Theory* **5**, 26, DOI [10.1007/s40993-019-0162-1](https://doi.org/10.1007/s40993-019-0162-1)）在 $\min\{\lvert x\rvert, \lvert y\rvert, \lvert z\rvert\} \le 10^{16}$ 内没有找到 $42$ 的解，而上述 $17$ 位解的高度约为 $8.05 \times 10^{16}$。Booker 与 Sutherland（2021，§5.2）把搜索扩到 $\min\{\lvert x\rvert, \lvert y\rvert, \lvert z\rvert\} \le 10^{17}$，对 $42$ 只报告了这一组解，但因无法排除未被发现的软硬件错误，不对没有找到的解作无条件断言（注 5.1）。因此说它高度最小，以搜索无误为前提。
 :::
 
 ::: {.remark #rem-ch38-now-42-epistemic-boundary title="双态矢量量子力学、齐肯多夫表示、赫维茨 84(g−1) 定理、卡特兰括号数、彩虹焦散与三立方和 42 经典文献脉络及四层认识论封账"}
