@@ -355,7 +355,29 @@ $d=6$ 时取七条链，$r=(3,4,5,4,4,4,3)$，每个周期二十七步，初值 
 
     python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
 
-半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_5$ 与 $\kappa_6$ 的上界仍是 $15/8$，$\kappa_5<15/8$ 是否成立仍未判定。
+半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_5$ 与 $\kappa_6$ 的上界仍是 $15/8$。
+
+**手工推导。** $d=5$ 时，这个上界在任何一张有限弦图上都取不到：对每张有限弦图 $G$，存在 $C_G<15/8$，使 $G$ 上每个取值于 $\ell_1^5$ 的容许增益都有每条有向边残差至多为 $C_G$ 的势。因此若 $\kappa_5=15/8$，逼近它的弦图顶点数必定无界。
+
+固定 $G$，对容许增益 $g$ 记 $\kappa(g)=\min_u\max\|R_u(x,y)\|_1$，最大值取遍有向边。把 $g$ 换成它在最优势下的残差，$\kappa$ 与三角缺陷都不变，而各边的范数至多为 $15/8$。这样的增益组成有界闭集，$\kappa$ 连续，所以有容许增益 $g^*$ 使 $\kappa$ 最大，只需证 $\kappa(g^*)<15/8$。$\kappa(g^*)$ 是 $g^*$ 到势的差分所成子空间的距离，范数取各边 $\ell_1$ 范数的最大值。由有限维的 Hahn–Banach 定理，有一组 $\varphi(x,y)\in\mathbb R^5$，满足 $\varphi(y,x)=-\varphi(x,y)$，在每个顶点 $x$ 处 $\sum_y\varphi(x,y)=0$，$\sum\|\varphi(x,y)\|_\infty=1$，并且 $\sum\langle\varphi(x,y),g^*(x,y)\rangle=\kappa(g^*)$；两个和都对每条边取一个方向。顶点处的条件使后一个和在 $g^*$ 换成任何势的残差 $R_u$ 时不变。取上界论证中的 $u=T\circ u_\infty$，记 $r_\varepsilon(x,y)$ 为 $i_5g^*(x,y)+u_\infty(x)-u_\infty(y)$ 在 $\varepsilon$ 处的值，它落在 $[-1,1]$ 中。于是
+
+$$
+\langle\varphi(x,y),R_u(x,y)\rangle=\mathbb E\bigl[Z_{\varphi(x,y)}(\varepsilon)\,r_\varepsilon(x,y)\bigr]\le M_5(\varphi(x,y))\le\tfrac{15}{8}\|\varphi(x,y)\|_\infty .
+$$
+
+设 $\kappa(g^*)=15/8$，则每条 $\varphi(x,y)\ne0$ 的边上两处都取等号。$M_5$ 对每个坐标是凸的偶函数，因而随各坐标的绝对值不减；四个坐标为 $\pm1$、一个为 $t$ 时它等于 $(24+6|t|)/16$。所以第二处等号迫使 $\varphi(x,y)=m\,s$，其中 $m>0$、$s\in\Sigma_5$。这时 $Z_s$ 只取奇数值，第一处等号迫使 $r_\varepsilon(x,y)=\operatorname{sgn}Z_s(\varepsilon)$ 对每个 $\varepsilon$ 成立。
+
+取一个完美消去序，其中每个顶点的后继邻点两两相邻，设 $v$ 是其中第一个带有非零 $\varphi$ 的顶点。这些边的另一端也带有非零的 $\varphi$，所以都在 $v$ 之后，记为 $x_1,\dots,x_k$，它们两两相邻。记 $\varphi(x_j,v)=m_js_j$，则 $\sum_jm_js_j=0$。对 $j\ne l$，设 $D$ 为 $g^*$ 沿三角形 $(x_j,x_l,v)$ 的循环和，$\|D\|_1\le1$。三条边上的 $r_\varepsilon$ 之和等于 $Z_D(\varepsilon)$，所以
+
+$$
+r_\varepsilon(x_j,x_l)=Z_D(\varepsilon)+\operatorname{sgn}Z_{s_j}(\varepsilon)-\operatorname{sgn}Z_{s_l}(\varepsilon)\in[-1,1].
+$$
+
+在 $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ 的那些 $\varepsilon$ 上，这迫使 $Z_D(\varepsilon)=-1$，于是 $D\ne0$，且这些 $\varepsilon$ 在 $D$ 的每个非零坐标上都相同。但若 $s_j$ 与 $s_l$ 在 $h\ge3$ 个坐标上不同，这些 $\varepsilon$ 没有一个公共的坐标。不妨设 $s_j=\mathbf 1$，条件就是相异坐标上的符号和大于其余坐标上符号和的绝对值。相异坐标全取 $1$ 时，其余坐标可以任取；把一个相异坐标改为 $-1$ 后和为 $h-2$，其余坐标取成和为 $0$（$h=3$）或任取（$h=4$），条件仍然成立；$h=5$ 时没有其余坐标。所以 $s_j$ 与 $s_l$ 至多在两个坐标上不同，$\langle s_j,s_l\rangle\ge1$，从而 $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$，矛盾。
+
+这个论证不给出与图无关的间隙，也不给出 $C_G$ 的显式值，所以 $\kappa_5<15/8$ 是否成立仍未判定；$d=6$ 没有做这样的论证。[证明全文](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md)还给出同一三角形中进入同一顶点的两条边在方向相差 $h$ 个坐标时亏量之和的最优下界 $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py)用有理数核对全部 $32\times32$ 对符号向量，在实验仓库根目录运行：
+
+    python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
 :::
 
 ::: {.remark #rem-appe-lp-sign-average-projection-gap title="符号平均的最优常数：$p$ 靠近 $1$ 时的投影常数与间隙"}

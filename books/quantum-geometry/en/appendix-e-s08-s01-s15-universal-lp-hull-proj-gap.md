@@ -355,7 +355,29 @@ For $d=6$ take seven strands with $r=(3,4,5,4,4,4,3)$, twenty-seven steps per pe
 
     python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
 
-With equal radii and equal speeds the construction reduces to the path powers above. The upper bound for $\kappa_5$ and $\kappa_6$ is still $15/8$, and whether $\kappa_5<15/8$ remains undecided.
+With equal radii and equal speeds the construction reduces to the path powers above. The upper bound for $\kappa_5$ and $\kappa_6$ is still $15/8$.
+
+**Hand derivation.** For $d=5$ this upper bound is not attained on any single finite chordal graph: for every finite chordal graph $G$ there is a $C_G<15/8$ such that every admissible gain on $G$ with values in $\ell_1^5$ has a potential whose residual on every directed edge is at most $C_G$. Hence, if $\kappa_5=15/8$, the chordal graphs that approach it have unboundedly many vertices.
+
+Fix $G$, and for an admissible gain $g$ write $\kappa(g)=\min_u\max\|R_u(x,y)\|_1$, the maximum over the directed edges. Replacing $g$ by its residual under an optimal potential changes neither $\kappa$ nor the triangle defects, and makes every edge norm at most $15/8$. Such gains form a closed bounded set and $\kappa$ is continuous, so some admissible gain $g^*$ maximizes $\kappa$, and it suffices to prove $\kappa(g^*)<15/8$. The number $\kappa(g^*)$ is the distance from $g^*$ to the subspace of differences of potentials, in the norm that takes the largest $\ell_1$ norm over the edges. By the finite-dimensional Hahn–Banach theorem there are vectors $\varphi(x,y)\in\mathbb R^5$ with $\varphi(y,x)=-\varphi(x,y)$, with $\sum_y\varphi(x,y)=0$ at every vertex $x$, with $\sum\|\varphi(x,y)\|_\infty=1$, and with $\sum\langle\varphi(x,y),g^*(x,y)\rangle=\kappa(g^*)$; both sums take each edge in one direction. By the condition at the vertices, the last sum does not change when $g^*$ is replaced by the residual $R_u$ of any potential. Take $u=T\circ u_\infty$ from the upper bound, and let $r_\varepsilon(x,y)$ be the value of $i_5g^*(x,y)+u_\infty(x)-u_\infty(y)$ at $\varepsilon$, which lies in $[-1,1]$. Then
+
+$$
+\langle\varphi(x,y),R_u(x,y)\rangle=\mathbb E\bigl[Z_{\varphi(x,y)}(\varepsilon)\,r_\varepsilon(x,y)\bigr]\le M_5(\varphi(x,y))\le\tfrac{15}{8}\|\varphi(x,y)\|_\infty .
+$$
+
+Suppose $\kappa(g^*)=15/8$. Then both inequalities are equalities on every edge with $\varphi(x,y)\ne0$. The function $M_5$ is convex and even in each coordinate, hence nondecreasing in the absolute value of each coordinate, and with four coordinates $\pm1$ and one equal to $t$ it is $(24+6|t|)/16$. So the second equality forces $\varphi(x,y)=m\,s$ with $m>0$ and $s\in\Sigma_5$. Then $Z_s$ takes odd values only, and the first equality forces $r_\varepsilon(x,y)=\operatorname{sgn}Z_s(\varepsilon)$ for every $\varepsilon$.
+
+Take a perfect elimination order, in which the later neighbors of every vertex are pairwise adjacent, and let $v$ be its first vertex that carries a nonzero $\varphi$. The other ends of these edges also carry a nonzero $\varphi$, so they come after $v$; call them $x_1,\dots,x_k$, and note that they are pairwise adjacent. Write $\varphi(x_j,v)=m_js_j$, so that $\sum_jm_js_j=0$. For $j\ne l$ let $D$ be the cyclic sum of $g^*$ around the triangle $(x_j,x_l,v)$, so $\|D\|_1\le1$. The values of $r_\varepsilon$ on the three edges add up to $Z_D(\varepsilon)$, hence
+
+$$
+r_\varepsilon(x_j,x_l)=Z_D(\varepsilon)+\operatorname{sgn}Z_{s_j}(\varepsilon)-\operatorname{sgn}Z_{s_l}(\varepsilon)\in[-1,1].
+$$
+
+On the $\varepsilon$ with $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ this forces $Z_D(\varepsilon)=-1$, so $D\ne0$ and all these $\varepsilon$ agree on every nonzero coordinate of $D$. But if $s_j$ and $s_l$ differ in $h\ge3$ coordinates, these $\varepsilon$ have no coordinate in common. Assume $s_j=\mathbf 1$; the condition says that the sum of the signs on the differing coordinates exceeds the absolute value of the sum on the others. With all differing coordinates equal to $1$ the others are free. After one differing coordinate is changed to $-1$ the sum is $h-2$, and the condition still holds when the others have sum $0$ for $h=3$, or are arbitrary for $h=4$; for $h=5$ there are no others. So $s_j$ and $s_l$ differ in at most two coordinates, $\langle s_j,s_l\rangle\ge1$, and therefore $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$, a contradiction.
+
+The argument gives no gap that is uniform in the graph and no explicit value of $C_G$, so whether $\kappa_5<15/8$ remains undecided; no such argument has been made for $d=6$. The [full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md) also gives the optimal lower bound $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$ for the combined deficit of two edges of one triangle that enter the same vertex with directions differing in $h$ coordinates; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py) checks all $32\times32$ pairs of sign vectors in rational arithmetic. Run it from the root of the experiments repository:
+
+    python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
 :::
 
 ::: {.remark #rem-appe-lp-sign-average-projection-gap title="The optimal sign-average constant: projection constants and gaps near $p=1$"}
