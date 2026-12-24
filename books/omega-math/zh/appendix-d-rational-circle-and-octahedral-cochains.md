@@ -12,7 +12,7 @@ $$
 [p_1:q_1]\odot[p_2:q_2]=[\,p_1q_2+q_1p_2:\;q_1q_2-p_1p_2\,],
 $$
 
-归一化凯莱坐标是 $C(p,q)=\bigl(\frac{q^2-p^2}{p^2+q^2},\frac{2pq}{p^2+q^2}\bigr)$。那里已经引用了三件冻结的事实：平方范数相乘，所以两个非零对的积不会是零对（[@thm-ch02-circle-mul-normsq]）；公共非零因子不改变保真度（[@thm-ch02-int-kappa-scale]）；凯莱像落在单位圆上（[@thm-ch02-cayley-unit]）。第二章用这条乘法合成了几段圆弧，还没有把它当作一个整体来问：它是不是群？凯莱映射是否把这个群原封不动地搬到圆上？
+归一化凯莱坐标是 $C(p,q)=\bigl(\frac{q^2-p^2}{p^2+q^2},\frac{2pq}{p^2+q^2}\bigr)$。那里已经引用了三件冻结的事实：平方范数相乘，所以两个非零对的积不会是零对（[@thm-ch02-circle-mul-normsq]）；公共非零因子不改变保真度（[@thm-ch02-int-kappa-scale]）；凯莱像落在单位圆上（[@thm-ch02-cayley-unit]）。第二章用这条乘法合成了几段圆弧，并已说明它使整条射影线成为交换群、凯莱映射把这个群一一对应地搬到圆上，论证则留到了这里：它为什么是群？凯莱映射为什么把这个群原封不动地搬到圆上？
 
 答案藏在一个商里。令 $z=q+ip$，共轭为 $\bar z=q-ip$，则
 
@@ -367,7 +367,7 @@ $$
 
 **文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本页的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。
 
-**本页的界线。** 带 `lean` 链接的句子以所引声明为准。其中只有 [@thm-om-appd-rational-circle-group] 所引的七条在严格端记录为 `strict_omega.axioms: []`；其余定理盒所引的声明没有严格端记录，官方端的公理都在标准三公理之内。[@rem-om-appd-octahedral-cohomology] 的论证在本页写全，圆群的有限阶元素、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。具体计数全部以 $\mathbb{F}_2$ 为系数。
+**本页的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条与正文行内所引的第九章三条在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面与曲面删面两组的声明行记有官方 `axioms`，都在标准三公理之内；[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本页写全，圆群的有限阶元素、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。具体计数全部以 $\mathbb{F}_2$ 为系数。
 :::
 
 两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一页](appendix-d-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。
