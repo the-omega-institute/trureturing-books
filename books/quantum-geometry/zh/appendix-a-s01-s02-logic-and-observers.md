@@ -462,7 +462,7 @@ $\lVert\nabla_\parallel\kappa\rVert^2+\lVert\nabla_\perp\kappa\rVert^2=\lVert\na
 $\kappa_{\mathrm{self}} + \kappa_{\mathrm{mass}} + \kappa_{\mathrm{kin}} \equiv 1,\quad \frac{\Delta\tau}{\Delta t}\big|_{\kappa_{\mathrm{kin}}=0} = \frac{1-\mu}{1+\mu} \in \mathbb{Q},\quad v_{\mathrm{traverse}}(\mu) = \frac{1-\mu}{(1+\mu)^3} \in \mathbb{Q}$
 
 **认识论状态 (Status)：**
-`LEAN ✓ · 无公理` / `LEAN ✓` / `文献结果` / `手工推导` / `NUM` / `MODEL` / `OPEN`（[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md#sec-ch38-constant-info-rate-observer-and-rational-cayley-gravity)）
+`LEAN ✓` / `文献结果` / `手工推导` / `NUM` / `MODEL` / `OPEN`（[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md#sec-ch38-constant-info-rate-observer-and-rational-cayley-gravity)）
 
 **AURIC 破晓词源、三价金相对论平面破缺与 `0 · 1/2 · 1` 观察者焦点签名**（AURIC Dawn Etymology, Trivalent Gold Relativistic Square-Planar Breaking & `0 · 1/2 · 1` Observer-Focus Signature）
 

@@ -417,7 +417,7 @@ $$
 
 若五个比特各自发生独立退极化，误差取决于总自旋的分布。[含噪顶点的最优翻面](appendix-j-s06-depolarized-cube-antipode.md)
 
-::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" lean="D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper"}
+::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" lean="D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_most_three_tensor_zero D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_attains D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_least_five_exact D5/S3/Quantum/PureState/CubeAntipodeHolonomy.improper_bloch_transport"}
 把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现沿闭路展开八分体所得的任一反向球面等距，成功率相同。
 :::
 

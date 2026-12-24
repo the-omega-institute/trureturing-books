@@ -145,7 +145,7 @@ Examining strong-field horizons and gravitational bending through a constant-rat
 
 ---
 
-## 38.16.4 Formal Model Definition, Zero-Axiom & General Frozen Theorem Suites, Literature Boundaries, and Quantitative Audit {#sec-ch38-16-4}
+## 38.16.4 Formal Model Definition, Strict-Backend Zero-Axiom & General Frozen Theorem Suites, Literature Boundaries, and Quantitative Audit {#sec-ch38-16-4}
 
 We formally consolidate the constant-rate static-groove and rational Cayley gravity system, eight pure-rational theorems that are axiom-free on the strict backend alongside eight general frozen theorems, optical-metric literature boundaries, and exact rational benchmarks:
 
