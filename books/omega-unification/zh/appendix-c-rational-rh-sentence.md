@@ -1,6 +1,6 @@
 # C.13 第一条红线的规范句子与纯有理证书 {#sec-ou-appc-red-line-one-rational}
 
-[@prob-ou-ch15-three-unclosed-red-lines] 的第一条红线要求在 `axioms = []` 的库里陈述并证明一条与经典黎曼猜想同强度的纯算术句子。[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)给出了对任意素数秩成立的有理除数和界，[附录 C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) 给出了 Robin 判官的预定成功索引。本节补上四件事：一条只含自然数的规范句子，它在经典栈里与黎曼猜想互推，并有一个用素数乘积 $\prod_pp/(p-1)$ 写出的等价形式；它对全部狄利克雷 $L$ 函数的推广，连同推广所需的、对一切模一致的等差数列显式界；任意素数秩界的更小常数与一把不含常数的素数阶乘尺；有界素数秩时不含实数的 Robin 型句子及其有限证书。四者都是手工推导（`ARGUED`）加精确复算或区间复算（`CERT`），都还没有进入零公理库。
+[@prob-ou-ch15-three-unclosed-red-lines] 的第一条红线要求在 `axioms = []` 的库里陈述并证明一条与经典黎曼猜想同强度的纯算术句子。[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)给出了对任意素数秩成立的有理除数和界，[附录 C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) 给出了 Robin 判官的预定成功索引。本节补上四件事：一条只含自然数的规范句子，它在经典栈里与黎曼猜想互推，并有一个用素数乘积 $\prod_pp/(p-1)$ 写出的等价形式；它对全部狄利克雷 $L$ 函数的推广，连同推广所需的、对一切模一致的等差数列显式界；任意素数秩界的更小常数与一把不含常数的素数阶乘尺；有界素数秩时不含实数的 Robin 型句子及其有限证书。四者都是手工推导（`ARGUED`）加精确复算或区间复算（`CERT`），都还没有进入零公理库。末尾的 [C.13.7](#ou-red-line-one-conditional-metatheorem) 另记一条条件元定理：规范句子若在一个固定的经典一阶理论中可证，零公理 Lean 中就有它的闭项。
 
 ## C.13.1 只含自然数的规范句子 {#ou-red-line-one-canonical-sentence}
 
@@ -949,3 +949,15 @@ $$
 句子在 $n_0$ 处失败，不是因为这个不等式吃紧：$\sigma_1(n_0)/(n_0\log\log n_0)\approx1.7493<g$。损失来自 $K$ 有限。在 $n_0$ 处 $y\approx4.4513$，$e^{y}\approx85.73$，而 $u=U_K(y)\approx86.57$；外层 $\log U_K(u)=u+u^2/(2K)+\cdots$ 又比 $u$ 多出约 $3.88$。合起来 $\log U_K(U_K(y))\approx90.45$，越过了 $\log n_0\approx90.38$。同一程序在 $K=512$ 与 $K=2048$ 时给出的最大成立秩分别是 $14$ 与 $29$。对任何固定的 $K$，句子都不可能对所有 $k$ 成立：三条合起来要求 $e^y\le U_K(y)<K$，而 $\sigma_1(n)/n$ 无界。固定 $g<e^\gamma$ 时，不论怎样随 $k$ 增大 $K$，句子也不可能对所有 $k$ 成立，否则与上面引用的 Gronwall 下包络矛盾。所以要让 $k$ 无界增长，必须同时增大 $K$ 并让 $g$ 趋近 $e^\gamma$。
 
 这几项结果把第一条红线的义务分成两层。$T_{22}$ 的证明是有限的：压缩引理之外只有 $196573$ 次整数比较，每次比较至多做四十次平方和四次除法。把它写进零公理库，还缺除数和的定义与积性、素因子分解、压缩引理、“向上取整的平方仍是上界”这一条，以及两步搜索不漏整数的证明；这些都还没有写。规范句子则与黎曼猜想同强度：在 `axioms = []` 下证明它，等于给出一个不经过选择公理与实数连续统的证明，这仍是 [@prob-ou-ch15-three-unclosed-red-lines] 中的 `OPEN` 项。
+
+## C.13.7 经典类型塔中的证明给出零公理闭项 {#ou-red-line-one-conditional-metatheorem}
+
+规范句子在零公理下有没有证明，现在不知道。可以先问一个较弱的问题：假如它在某个经典系统里有证明，这个证明能不能机械地搬进零公理的 Lean？对下面这个具体的系统，答案是能（`ARGUED`，手工推导；所附 Lean 草图未经编译）。
+
+取单类一阶语言，符号是 $\in$、两个分层谓词、$0$、$S$、$+$、$\cdot$ 与标签函数 $\iota$。理论 $\mathcal T$ 描述两座塔。第一座从自然数出发，每升一层取上一层对象的全体集合；第一座塔各层的对象经 $\iota$ 贴上层号，合成第二座塔的底层，再同样逐层上升。公理是：每个对象恰在一层；自然数上的后继公理与加法、乘法的递归式；每层对任意公式的概括，公式里可以有对全部对象的量词；后继层的外延；对任意公式的自然数归纳。逻辑是带等词的经典一阶逻辑。$\mathcal T$ 不含选择公理。把 [C.13.1](#ou-red-line-one-canonical-sentence) 的规范句子写成 $\mathcal T$ 的句子有两种写法。句子 $\Phi$ 把幂、阶乘、右端的和、整数平方根与二进制位数这五个函数的图像，各写成“含初值、且对递推一步封闭的最小集合”，量词跑遍自然数的集合。句子 $\Phi_{\mathrm{ar}}$ 只用 $0$、$S$、$+$、$\cdot$ 与自然数上的量词，五个图像改用哥德尔 $\beta$ 函数编码的有限序列写出。两种写法里 $\operatorname{lcm}(1,\dots,m)$ 都换成“存在一个正的公倍数使不等式成立”，这与原式在初等算术中等价。
+
+**条件元定理。** 若 $\mathcal T\vdash\Phi$ 或 $\mathcal T\vdash\Phi_{\mathrm{ar}}$，则不加任何公理的 Lean 4 中有类型为 `∀ m, Rψ m = true` 的闭项。这里 `Rψ : Nat → Bool` 是照 $R_\psi$ 逐项写出的判定函数，只用结构递归；由 $\mathcal T$ 中的推导得到这个项的变换是原始递归的。
+
+证明分四步。第一步是解释：$\mathcal T$ 的对象解释成带指标的对 `⟨p, v⟩`，指标 `p : Bool × Nat` 记录塔与层；各层的类型由 `Nat.rec` 到 `Type` 的大消去给出，第 $k+1$ 层是第 $k$ 层到 `Prop` 的函数类型；等词解释成遗传外延相等，量词限制在遗传地尊重这种相等的对象上。第二步，公式作哥德尔—根岑否定翻译，每条译式都稳定（双重否定可消），并且尊重上面的相等。第三步逐条验证公理与规则：经典逻辑公理的译式在直觉主义逻辑中可证；概括的见证由 `Prop` 的非直谓性直接写出；归纳化为 `Nat.rec`。全程用到的排中律只针对 `Nat`、`Bool` 与指标的等式，都由结构递归证出，不引用公理。第四步回到布尔值：五个图像在解释下恰是相应的 Lean 递归函数，句子的译式于是推出 `¬¬ (Rψ m = true)`，布尔等式可判定，双重否定可以去掉；对 $\Phi_{\mathrm{ar}}$，这一步只用带余除法与沿序列编码的归纳。[证明全文](https://github.com/the-omega-institute/trureturing-experiments/blob/61fbb9b2f549714bd9ab11e64cc19a0a61569f51/experiments/ch39-omega-research/replay/rh-sentence-zero-axiom-interpretation.md)写出了理论、解释、每条公理的译式与所用的自然数引理。[独立复核](https://github.com/the-omega-institute/trureturing-experiments/blob/61fbb9b2f549714bd9ab11e64cc19a0a61569f51/experiments/ch39-omega-research/replay/rh-sentence-zero-axiom-interpretation-review.md)逐条重读了其中的定义等式与消去步骤，补写了五处细节，记录了十四条没有成功的反例尝试，并把解释、各条引理、各条公理的译式与两种写法的末步写成证明项，交给一个专为此写的[小类型检查器](https://github.com/the-omega-institute/trureturing-experiments/blob/61fbb9b2f549714bd9ab11e64cc19a0a61569f51/experiments/ch39-omega-research/replay/rh-sentence-zero-axiom-interpretation-check/run_all.sh)。这个检查器的定义等式只有 $\beta$、$\delta$、$\iota$ 三种归约，没有公理入口；上述证明项全部通过，故意写错的陈述与改坏的定义全部被拒。它不是 Lean 内核，对一切推导的归纳也没有机械化。
+
+这条定理挪动了证明义务，没有履行它。现在没有人给出 $\mathcal T\vdash\Phi$ 或 $\mathcal T\vdash\Phi_{\mathrm{ar}}$ 的推导：经典栈里黎曼猜想的证明写在带全域层级与选择公理的类型论中，把它改写进 $\mathcal T$ 是另一件没有做的事。要在前提里允许选择公理，还需要一条选择消去引理，本节没有证明它。所附 Lean 代码没有编译，也没有运行 `#print axioms`。所以 [@prob-ou-ch15-three-unclosed-red-lines] 第 1 款仍是 `OPEN`；元定理说明的只是，它可以由一个固定的一阶理论中的可证性推出。
