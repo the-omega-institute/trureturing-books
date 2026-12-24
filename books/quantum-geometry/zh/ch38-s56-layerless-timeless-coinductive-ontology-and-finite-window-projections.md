@@ -43,6 +43,10 @@ M = 4\;\;(\mathcal{C}_{24}) &: \quad W \in \{6, 12, 18, 24\} \;\longmapsto\; \bi
 \end{aligned} \tag{38.56.2}
 $$
 
+设字母表有 $q$ 个符号。先把长度为 $k+r$ 的词的[位置拆分](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Fin/Basic.lean#L224)为前 $k$ 位和后 $r$ 位，词便[等价于一对短词](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L371)。给定前缀时，[第一投影的原像](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L465)就是[该前缀的单元素集合](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Set.lean#L267)与全体后缀的乘积。[有限函数空间的基数公式](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/SetTheory/Cardinal/Finite.lean#L242)给出 $q^r$ 个补全。$k=0$ 时前缀不施加限制；$r=0$ 时每个有效前缀恰有一个补全。空字母表的空前缀在 $r=0$ 时恰有一个空词补全，$r>0$ 时无补全。空字母表没有正长度的前缀。
+
+在各壳可独立取值的全体壳词中，只保留前 $K_{\mathrm{shell}}$ 个完整六位壳时，每个读出的原像有 $64^{M-K_{\mathrm{shell}}}$ 个词。若保留全部 $W$ 个原始前缀位且 $0\le W\le 6M$，每个读出的原像有 $2^{6M-W}$ 个词。在[四壳算例](#ex-ch38-layerless-timeless-24bit-window-audit)中，$W=7$ 恰能辨出一个完整壳。只保留该壳时有 $2^{18}$ 种补全，保留全部七位时有 $2^{17}$ 种。
+
 在四壳见证环 $\mathcal{C}_{24}$ 上，位宽 $W = 6, 12, 18$ 的观察者分别数出 $K_{\mathrm{shell}} = 1, 2, 3$ 层，同时将尺子量程之外尚未分辨的 $R_{\mathrm{rem}} = 18, 12, 6$ 个底层比特（对应每格 $2^{18} = 262{,}144$、$2^{12} = 4{,}096$ 与 $2^6 = 64$ 种不可分辨微态，`NUM`）整团糊在截断底板上，在宏观动力学中显影为有效静质量负载（[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)、[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)）、背景热熵或未解涨落噪声（`MODEL`）；而一旦换用位宽更宽的观测仪器 $W' > W$ 继续深探（在 $\mathcal{C}_{24}$ 上直至 $W' = 24$ 达成 $(4, 0)$ 零余项闭合），原本看似随机模糊的底板噪声便重新展开为确定性的内层 `6-bit` 几何壳层！
 
 ::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="finite-bitwidth-caliper-and-residual-floor" height="500"}
