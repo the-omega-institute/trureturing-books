@@ -511,3 +511,4 @@
 - [Appendix Q Marked ADM Radiation Constraints and Critical Quantum Dynamics](appendix-q.md)
 - [Appendix R. Orbit distance and retained moments of product-flat Gram matrices](appendix-r.md)
 - [Appendix S Proof Strength of OQR-0 and Certificate Constructions: Multipliers, Sequential Circuits and Cellular Automata](appendix-s.md)
+  - [S.10 Complete Proof of the Minimum-Round Rule for Three Write-Only Foci](appendix-s-s10-three-foci-round-rule.md)

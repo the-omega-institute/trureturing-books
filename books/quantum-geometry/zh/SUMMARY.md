@@ -511,3 +511,4 @@
 - [附录 Q 标记 ADM 辐射约束与临界量子动力学](appendix-q.md)
 - [附录 R 乘积平坦 Gram 矩阵的轨道距离与保留矩](appendix-r.md)
 - [附录 S OQR-0 的证明强度与证书构造：乘法器、时序电路与元胞自动机](appendix-s.md)
+  - [S.10 三焦点只写时最少轮数规则的完整证明](appendix-s-s10-three-foci-round-rule.md)
