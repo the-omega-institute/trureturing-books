@@ -53,7 +53,7 @@ $$
 
 取 $2k=12$，右端就是上面的五个素数之积，所以 $\operatorname{den}(B_{12})=2730$，与 $B_{12}=-691/2730$ 相符。
 
-冯·施陶特—克劳森定理的整数性陈述比分母公式多说一层，本书按 `文献结果` 引用，没有对应的冻结声明：对每个 $k\ge1$，
+冯·施陶特—克劳森定理的整数性陈述比分母公式多说一层，本书按 `文献结果` 引用，没有对应的冻结声明；固定版本的 Mathlib 另有它的形式化证明 [`vonStaudt_clausen`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Bernoulli.lean#L663)，不计入本书的 Lean 验证。对每个 $k\ge1$，
 
 $$
 B_{2k}+\sum_{\substack{p\text{ 为素数}\\(p-1)\mid 2k}}\frac1p\in\mathbb Z .

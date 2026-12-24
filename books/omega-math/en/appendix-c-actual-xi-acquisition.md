@@ -139,7 +139,7 @@ Fix rational $A<B$ and run the existing upper-peak bisection on $I=[A,B]$. For e
 
 Every occurrence in the cell lies within $h/2$ of its center and contributes at least $4/5$ to $U$. Two occurrences, including a double zero or two occurrences at an endpoint, force $U\ge8/5$ and cannot be accepted. A finite accepted cover therefore proves all nontrivial zeros in the window simple, with no zero-list or count input.
 
-Conversely, suppose all zeros in $I$ are simple, and choose any $R>0$. Reciprocal-square summability gives finitely many occurrences in $[A-R,B+R]$, say $N_R$. Its repeated exterior values stay a positive distance from $I$, and its distinct values have positive minimum separation. Hence some $r_0>0$ makes every radius-$r_0$ neighborhood centered in $I$ contain at most one local occurrence. All other local terms total at most $h^2N_R/r_0^2$, and the complete exterior coefficient $C_R$, already proved finite in the preceding study, bounds every exterior term. Thus
+Conversely, suppose all zeros in $I$ are simple, and choose any $R>0$. Reciprocal-square summability gives finitely many occurrences in $[A-R,B+R]$, say $N_R$. Its repeated exterior values stay a positive distance from $I$, and its distinct values have positive minimum separation. Hence some $r_0>0$ makes every radius-$r_0$ neighborhood centered in $I$ contain at most one local occurrence. All other local terms total at most $h^2N_R/r_0^2$, and the complete exterior coefficient $C_R$, already proved finite in the [upper-peak certificate for infinite occurrence spectra](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate), bounds every exterior term. Thus
 
 $$
 U_h(c)\le1+h^2(N_R/r_0^2+C_R).
