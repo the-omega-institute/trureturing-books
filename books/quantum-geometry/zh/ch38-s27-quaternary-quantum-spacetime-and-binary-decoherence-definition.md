@@ -42,7 +42,7 @@
    W_4(G, P) = \sum_{k=0}^2 (2g_k + p_k)4^k, \qquad S_{\mathrm{Morton}}(w) := \bigl(w \oplus (w \gg 1)\bigr) \mathbin{\&} \mathbf{21}, \qquad S_{\mathrm{Morton}}(w) = 0 \iff G = P \iff \forall k \in \{0,1,2\},\; \tilde{q}_k \in \{0, 1\}. \tag{38.27.1}
    $$
 
-   在 `64` 位无符号整数运算中，掩码 `21 = 010101₂ = 0x15` 一次性提取三轴异或位 $s_k = g_k \oplus p_k$ 形成整数综合征 $S_{\mathrm{Morton}}(w) \in \{0,\dots,21\}$：由四步固定字级原语（一次右移 `w >> 1`、一次按位异或 `^`、一次掩码按位与 `& 21` 及一次与零判等 `== 0`）构成的无数据分支零测试 `((w ^ (w >> 1)) & 21) == 0`（即 $S_{\mathrm{Morton}}(w) = 0$）精确判定任意原始莫顿矩阵元标号 $w = W_4(G, P)$ 是否落入 `8` 态主对角经典索引集 $G = P$（注：该零测试分类的是单个矩阵元槽位标号 $w$ 本身，例如 $w = 0$ 在相干态 $\frac{1}{8}\mathbf{J}_8$ 与混态 $\frac{1}{8}\mathbf{I}_8$ 中同属对角槽，而整张密度矩阵 $\boldsymbol{\rho}$ 完全对角去相干则要求全部 `56` 个满足 $S_{\mathrm{Morton}}(w) \neq 0$ 的副对角矩阵元皆为零；纯跃迁极点 `42` 与 `21` 则给出满幅整数综合征 $S_{\mathrm{Morton}}(42) = S_{\mathrm{Morton}}(21) = 21$）。同时，在 `CNOT` 跃迁商编码 $\tilde{q}_k$ 下，`8` 个经典对角标号（$s_k = 0$）字面上就是三轴全取 **`{0, 1}`**（$\forall k \in \{0,1,2\},\; \tilde{q}_k \div 2 = 0$），与[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)的转置等变映射 $\mathcal{B}_3(\mathbf{p}, \mathbf{g}) = \mathbf{p} + \omega(\mathbf{p} \oplus \mathbf{g}) \in \mathbb{F}_4^3$ 严丝合缝合一！
+   在 `64` 位无符号整数运算中，掩码 `21 = 010101₂ = 0x15` 一次性提取三轴异或位 $s_k = g_k \oplus p_k$ 形成整数综合征 $S_{\mathrm{Morton}}(w) \in \{0,\dots,21\}$：由四步固定字级原语（一次右移 `w >> 1`、一次按位异或 `^`、一次掩码按位与 `& 21` 及一次与零判等 `== 0`）构成的无数据分支零测试 `((w ^ (w >> 1)) & 21) == 0`（即 $S_{\mathrm{Morton}}(w) = 0$）精确判定任意原始莫顿矩阵元标号 $w = W_4(G, P)$ 是否落入 `8` 态主对角经典索引集 $G = P$（注：该零测试分类的是单个矩阵元槽位标号 $w$ 本身，例如 $w = 0$ 在相干态 $\frac{1}{8}\mathbf{J}_8$ 与混态 $\frac{1}{8}\mathbf{I}_8$ 中同属对角槽，而整张密度矩阵 $\boldsymbol{\rho}$ 完全对角去相干则要求全部 `56` 个满足 $S_{\mathrm{Morton}}(w) \neq 0$ 的副对角矩阵元皆为零；纯跃迁极点 `42` 与 `21` 则给出满幅整数综合征 $S_{\mathrm{Morton}}(42) = S_{\mathrm{Morton}}(21) = 21$）。这一综合征还按距离给全部标号分级（`手工推导`）：$w \oplus (w \gg 1)$ 的第 $2k$ 位是 $p_k \oplus g_k$，掩码只留偶数位，故 $S_{\mathrm{Morton}}(W_4(G,P)) = \sum_k (g_k \oplus p_k)4^k$，其中 $1$ 的个数就是 $G$ 与 $P$ 的汉明距离；`64` 个标号按距离 $0,1,2,3$ 分为 $8, 24, 24, 8$ 个。轴数换成任意 $n$、掩码换成 $\sum_{k<n}4^k$ 时同样成立，距离为 $j$ 的标号有 $2^n\binom{n}{j}$ 个。同时，在 `CNOT` 跃迁商编码 $\tilde{q}_k$ 下，`8` 个经典对角标号（$s_k = 0$）字面上就是三轴全取 **`{0, 1}`**（$\forall k \in \{0,1,2\},\; \tilde{q}_k \div 2 = 0$），与[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)的转置等变映射 $\mathcal{B}_3(\mathbf{p}, \mathbf{g}) = \mathbf{p} + \omega(\mathbf{p} \oplus \mathbf{g}) \in \mathbb{F}_4^3$ 严丝合缝合一！
 
 ::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="morton-base4-alphabet" height="500"}
 拖动琥珀圆环，沿莫顿曲线扫描 $4^3 = 64$ 格（§38.27.1 `NUM` / `MODEL`）。满足无分支判据 `((w ^ (w >> 1)) & 21) == 0` 的 8 个紫色角是二进制对角格，其余 56 个青色格是副对角相干桥。可用图下的“全屏打开”切换到折叠视图。
@@ -109,6 +109,14 @@
    $$
 
    其中三步增量熵产 $\Delta S_1 + \Delta S_2 + \Delta S_3 = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \mathbf{\frac{7}{8}}$ 逐轴累加满 `56 / 64` 副对角相干质量（且当空间轴施加 `3` 周期循环置换 $\sigma^3 = \mathrm{id}$ 时，满足 [`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 前提的诱导矩阵元置换 $\pi(G, P) = (\sigma G, \sigma P)$ 恰固定 `2` 个各向同性二进制极点 $\{0, 7\}$ 的平方 $2^2 = \mathbf{4}$ 枚四进制格 $\{\mathtt{000}_4, \mathtt{111}_4 = 21, \mathtt{222}_4 = 42, \mathtt{333}_4 = 63\}$）。
+
+   这条几何级数是一条一般规律的特例（`手工推导`）。设 $\boldsymbol{\rho}$ 是有限个有限维寄存器上的任意密度矩阵，总维数为 $D$；对轴集 $A$ 作计算基捏合 $\Phi_A$，$N_A$ 为这些轴的维数之积，$\Pi_a$ 为 $A$ 上读数 $a$ 的投影，$\boldsymbol{\rho}_a = \Pi_a\boldsymbol{\rho}\Pi_a$，$p_A(a) = \operatorname{Tr}\boldsymbol{\rho}_a$。则
+
+   $$
+   \frac{N_A}{D}\sum_a p_A(a)^2 \;\le\; \operatorname{Tr}\Phi_A(\boldsymbol{\rho})^2 \;=\; \sum_a \operatorname{Tr}\boldsymbol{\rho}_a^2 \;\le\; \sum_a p_A(a)^2 .
+   $$
+
+   等式来自各块两两正交；每块是至多 $D/N_A$ 个非负特征值，和为 $p_A(a)$，两个不等式就是这些特征值平方和的柯西—施瓦茨下界与平凡上界，故右端取等当且仅当每个 $\boldsymbol{\rho}_a$ 的秩至多为 $1$。纯态总满足这一条件，所以纯态捏合后的纯度恰为两次独立的计算基读出在 $A$ 上结果相同的概率，它不小于 $1/N_A$，等号当且仅当 $p_A$ 均匀：均匀态给出 $2^{-m}$，而 GHZ 态任一非空轴集的读数只有两种等概结果，故恒为 $\frac{1}{2}$。又当 $A \subseteq B$ 时，$\Phi_B(\boldsymbol{\rho})$ 是 $\Phi_A(\boldsymbol{\rho})$ 的希尔伯特—施密特正交投影，所以对任意态，多捏合一轴都不会使纯度上升。
 
 ::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="now42-antipode21-poles" height="500"}
 双极 `Now = 42 (222₄)` 与对径 `21 (111₄)` 满足 $42 \oplus 21 = 63$，也是 GHZ 态仅有的两座非零相干桥（§38.27.3 `NUM` / `MODEL`）。拖动琥珀圆环增大去相干强度 $\lambda$，两桥缩为原来的 $1-\lambda$ 倍，$\lambda = 1/2$ 时纯度为 $5/8$。用图下的“全屏打开”可比较逐轴捏合的两种结果。GHZ 态的两桥在第一轴捏合完成时就归零，纯度依次为 $1\to 1/2\to 1/2\to 1/2$。均匀相干态 $J_8/8$ 的非零格依次为 $64\to 32\to 16\to 8$，纯度为 $1\to 1/2\to 1/4\to 1/8$。

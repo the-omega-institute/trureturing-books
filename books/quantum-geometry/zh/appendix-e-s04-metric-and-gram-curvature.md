@@ -29,3 +29,17 @@ $$
 
    平直欧氏几何 $\Omega = 0$ 仅在一阶切空间无穷小极限 $\epsilon \to 0^+$ 或放弃单位球面约束的仿射向量空间中成立；零曲率欧氏平面、正曲率球面与负曲率双曲空间构成标准的 `T3` 常曲率几何分岔。
 :::
+
+::: {.remark #rem-appe-interference-gram title="干涉律迫使格拉姆半正定，两条消去恒等式随之成立（手工推导）"}
+**设定。** 上文第 2 项把格拉姆半正定当作须另外检验的条件。若对象之间还有三元迁移，且读数满足干涉律，半正定就是推论。设非空集 $M$ 带三元运算 $[x, y, z]$ 与实值读数 $\kappa$，记 $c := 2\kappa - 1$。始终假设 $\kappa$ 对称、$\kappa(x, x) = 1$、$\kappa \le 1$，且干涉律成立：
+
+$$
+c\bigl(y,\, [x, w, x]\bigr) \;=\; 2\,c(w, x)\,c(y, x) \;-\; c(y, w) \qquad (\forall\, w, x, y \in M).
+$$
+
+**干涉律与格拉姆半正定（手工推导）。** 上界 $\kappa \le 1$ 在这里是假设，不由半正定推出。对任意三元运算，单凭干涉律就迫使 $c = 2\kappa - 1$ 的一切格拉姆矩阵半正定，$\kappa = \frac{1 + c}{2}$ 亦然。证明：先有 $\lvert c\rvert \le 1$。若 $\lvert c(w, x)\rvert > 1$，令 $w_0 = x$、$w_1 = [x, w, x]$、$w_{j+1} = [w_j, w, w_j]$，干涉律取 $y = w$ 得 $c(w, w_{j+1}) = 2c(w, w_j)^2 - 1$，这列数趋于无穷，与上界矛盾。再把 $c$ 双线性延拓到 $M$ 上的有限形式线性组合并模去根，得到非退化对称型 $B$ 与映射 $\varphi$，使 $B(\varphi(x), \varphi(y)) = c(x, y)$；干涉律化为 $\varphi([x, w, x]) = \sigma_x\varphi(w)$，其中 $\sigma_x v = 2B(v, \varphi(x))\varphi(x) - v$ 是保 $B$ 的对合。任取有限个点，取它们的像张成的空间 $U_0$，模去 $B|_{U_0}$ 的根得 $U$，令 $\Phi \subset U$ 为 $\varphi(M) \cap U_0$ 的像。$\Phi$ 张成 $U$，在每个 $\sigma_p$（$p \in \Phi$）下不变，且其中 $\lvert B(p, q)\rvert \le 1$，所以 $\Phi$ 有界，这些 $\sigma_p$ 生成的群也有界，闭包是紧群。对该紧群平均得到不变正定内积 $P$，写 $B(u, v) = P(Tu, v)$，则自伴算子 $T$ 与每个 $\sigma_p$ 交换。$\sigma_p$ 的 $+1$ 特征空间是直线 $\mathbb{R}p$，故 $Tp = \lambda_p p$，而 $1 = B(p, p) = \lambda_p P(p, p)$ 给出 $\lambda_p > 0$。$\Phi$ 张成 $U$，所以 $T$ 正定，$B$ 在 $U$ 上正定。所取的点任意，结论成立。
+
+若再要求 $\kappa(x, y) = 1$ 仅当 $x = y$，且结构链连通、读数完备、特征秩有限（定义见[§39.1.2](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-24-2)），则它是单点或圆球面 $S^n$（$n \ge 1$），$c$ 即内积；每个 $n \ge 1$ 都出现。这时 $\varphi$ 把载体等同于有限维单位球面中的紧子集，链连通的紧集连通，它又对点反射封闭，所以是大子球面（[@rem-ch39-axiom-omega-systems-of-other-dimensions]）。再加上法则 (I)（准结合律与两条消去恒等式）与单侧迁移不变，除单点外只剩 $S^1$ 与 $S^3$：由 [@rem-ch39-axiom-omega-round-trip-closing-law]，这时的载体是 $\mathrm{Sp}(1)$ 的连通闭子群（文献结果加手工归约）。
+
+**两条消去恒等式是推论（手工推导）。** 在 [@rem-ch39-axiom-omega-round-trip-closing-law] 的四条中，把法则 (I) 换成只要求准结合律 $[[x, y, z], u, v] = [x, y, [z, u, v]]$，并要求 $\kappa$ 对称；也就是在上面的设定之外，再假设准结合律、$\kappa(x, y) = 1$ 仅当 $x = y$，以及左不变 $\kappa([u, v, x], [u, v, y]) = \kappa(x, y)$。则 $[x, x, z] = z$ 与 $[x, z, z] = x$ 自动成立。记 $T_{x,y} := [x, y, \cdot\,]$，准结合律即 $T_{x,y}T_{z,w} = T_{[x,y,z],\,w}$；左不变与外延分离使每个 $T_{x,y}$ 保 $c$ 且为单射。干涉律取三点相同，得 $c(x, [x, x, x]) = 1$，故 $[x, x, x] = x$，$T_{x,x}^2 = T_{x,x}$，由单射性 $T_{x,x} = \mathrm{id}$。对第二条，取前面证明半正定时的 $\varphi$，记 $p = \varphi(x)$、$q = \varphi(w)$、$t = \langle p, q\rangle$，$T = T_{x,w}$ 诱导线性等距 $L$，且 $Lp = 2tp - q$。令 $X_n = T^{n-1}x$，则 $T_{X_n,w} = T^n$，对 $(X_n, w)$ 用干涉律得 $L^{2n-1}p = 2\langle q, L^{n-1}p\rangle L^{n-1}p - q$。取 $n = 2$ 并令 $r = L^2p - 2tLp + p$，算得 $Lr = -2tr$，故 $\lvert t\rvert \ne \frac{1}{2}$ 时 $r = 0$；$t = \pm\frac{1}{2}$ 时 $L^3p = \mp p$，再取 $n = 3$ 得 $L^2p = \mp q$，仍有 $r = 0$。而 $r = p - Lq$，所以 $\varphi([x, w, w]) = \varphi(x)$，即 $[x, w, w] = x$。
+:::

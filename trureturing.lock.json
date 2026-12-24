@@ -15634,6 +15634,14 @@
       "line": 443,
       "signature": "theorem bloch_ball_hyperbolic : (∃ Φ : {r : EuclideanSpace ℝ (Fin 3) // ‖r‖ < 1} ≃ HyperbolicThreeSpace, ∀ r s, Real.cosh (dist (Φ r) (Φ s)) = kleinCosh r s) ∧ (∀ r : EuclideanSpace ℝ (Fin 3), blochFilter 1 r = r) ∧ (∀ (g h : Matrix (Fin 2) (Fin 2) ℂ) (r : EuclideanSpace ℝ (Fin 3)), (Matrix.trace (g * blochMatrix 1 r * gᴴ)).re ≠ 0 → blochFilter h (blochFilter g r) = blochFilter (h * g) r) ∧ (∀ (g : Matrix (Fin 2) (Fin 2) ℂ) (r s : EuclideanSpace ℝ (Fin 3)), (Matrix.trace (g * blochMatrix 1 r * gᴴ)).re ≠ 0 → (Matrix.trace (g * blochMatrix 1 s * gᴴ)).re ≠ 0 → 1 - ⟪blochFilter g r, blochFilter g "
     },
+    "D5/S3/Geometry/IsometricOrbitMetric.orbitMetricSpace": {
+      "module": "D5/S3/Geometry/IsometricOrbitMetric",
+      "name": "D5.S3.Geometry.IsometricOrbitMetric.orbitMetricSpace",
+      "kind": "def",
+      "statement_id": "sha256:ba424fede860739ad0b5cfc2e6d9332cca2240c54805f67a9fa52f16c6c4db3a",
+      "line": 46,
+      "signature": "@[instance_reducible] noncomputable def orbitMetricSpace (ρ : G →* (X ≃ᵢ X)) (hproper : ProperlyDiscontinuousRepresentation ρ) : MetricSpace (OrbitQuotient ρ)"
+    },
     "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization": {
       "module": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D",
       "name": "D5.S3.Geometry.Lorentz.ADMHamiltonianGravity4D.admMetric_congruence_factorization",
@@ -27463,6 +27471,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion": {
+      "module": "D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion",
+      "name": "D5.S3.ObserverMemory.CoherentReversal.PhaseRecordRecoveryCriterion.phase_record_recovery_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72783a6f1f2f76388fac8a5cd0e81edc58e3fec3863674e7a2bb1e4f018397",
+      "line": 32,
+      "signature": "theorem phase_record_recovery_criterion {Copy : Type*} [Fintype Copy] [DecidableEq Copy] (records : Copy -> EnvironmentRecord) (rho : QubitMatrix) (i j : Fin 2) : ((forall k, ‖recordOverlap (records k) i j‖ = 1) -> multiRecordChannel (reverseOn Finset.univ records) (multiRecordChannel records rho) i j = rho i j) ∧ ((exists k, ‖recordOverlap (records k) i j‖ < 1) -> exists k, ‖recordOverlap (records k) i j‖ < 1 ∧ ‖recordOverlap (records k) i j‖ ^ 2 < 1 ∧ recordChannel (reverseRecord (records k)) (recordChannel (records k) rho) i j = (‖recordOverlap (records k) i j‖ : ℂ) ^ 2 * rho i j ∧ (rho i j"
     },
     "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound": {
       "module": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound",
