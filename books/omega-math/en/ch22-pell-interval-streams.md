@@ -2,7 +2,7 @@
 
 [Chapter 12](ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-qsqrt2-chsh) turned $\sqrt2$ into an algebraic rule, $\delta^2=2$, on ordered pairs $(p,q)$. Inversion, spinor closure and the Bell extremum were all settled by that rule, and nobody ever asked what $\delta$ is "equal to". This chapter answers the other half of the question. If someone insists on rational readings that keep getting sharper, what do we hand over?
 
-The answer is a very small machine. Its memory holds two positive integers. Each step performs two integer additions (first $q'=p+q$, then $p'=q'+q$) and outputs a closed interval with rational endpoints that traps $\sqrt2$. The intervals shrink one inside another, and everything that guarantees this is an integer identity. We first run the machine for eight steps, then prove that it never goes wrong, and finally ask which real numbers machines of this kind can hold and which they cannot.
+The answer is a very small machine. Its memory holds two positive integers. Each step performs two integer additions (first $q'=p+q$, then $p'=q'+q$) and outputs a closed interval with rational endpoints that traps $\sqrt2$. The intervals shrink one inside another, and everything that guarantees this is an integer identity. We first run the machine for eight steps, then prove that it never goes wrong. After that we let machines of this kind add, multiply and invert, and finally ask which real numbers they can hold and which they cannot.
 
 ## 22.1 Eight Steps by Hand: A Number That Only Flips Between Plus and Minus One {#sec-om-appd-pell-eight-steps}
 
@@ -295,13 +295,123 @@ $$
 Level $0$ is $[1,\,9/4]$, whose width $5/4$ exceeds the $1$ allowed by the definition. Shifting the index by one repairs this. Let $S_k=[a_{k+1}^2,\,b_{k+1}^2]$; its width is at most $\dfrac{3}{10\cdot5^k}\le2^{-k}$, so $S$ is a valid interval stream. By [@thm-om-appd-pell-nesting], the left endpoint of every $I_k$ has square below $2$ and the right endpoint has square above $2$. Hence $2$ belongs to every $S_k$, and $S$ meets the constant stream $[2,2],[2,2],\dots$ at every level. For example, $S_0=[49/25,\,9/4]$ and $S_1=[49/25,\,289/144]$ both contain $2$.
 :::
 
-Chapter 12 laid down $\delta^2=2$ as a rule; here a chain of intervals computes the $2$. The index shift also previews the general case. Adding intervals adds their errors, and multiplying intervals scales the errors by the size of the endpoints, so every operation must first unfold its inputs a few levels deeper before it can deliver a valid output. Taking a reciprocal requires, in addition, evidence that some interval of the denominator stream excludes zero.
+Chapter 12 laid down $\delta^2=2$ as a rule; here a chain of intervals computes the $2$. The index shift also previews the general case. Adding intervals adds their errors, and multiplying intervals scales the errors by the size of the endpoints, so in general an operation must first unfold its inputs a few levels deeper before it can deliver a valid output. Taking a reciprocal requires, in addition, evidence that some interval of the denominator stream excludes zero. How many levels to unfold, and what evidence is enough, is answered for arbitrary streams in the next section.
 
-## 22.5 What the Model Can and Cannot Hold {#sec-om-appd-stream-boundary}
+## 22.5 Addition, Multiplication and Inversion in General {#sec-om-appd-stream-arithmetic}
 
-The boundary can now be drawn. At every step a pointed transition system outputs an interval and moves to its next state. With $O$ taken to be the closed rational intervals, this is precisely a coalgebra for the payload-carrying throat endofunctor $F_O(X)=O\times(\mathbf{1}\sqcup X_{42})$ of [Chapter 19](ch19-closed-4096-and-throat42-coinduction.md): the state $s'$ in $\gamma(s)=(I,s')$ enters the throat branch, and the terminating branch is never taken. The program of the Pell machine has fixed length, and at step $k$ it needs only $O(k)$ bits to store $p_k$ and $q_k$, because $q_k<(1+\sqrt2)^{k+1}$.
+When the Pell stream is multiplied by itself, left endpoint meets left endpoint and right meets right, because both are positive. A general interval may straddle zero, and negative numbers exchange left and right. So the operations must first be written in a form that makes sense for any endpoints. Three questions then follow. Are they compatible with meeting at every level? Which laws of arithmetic survive? How do errors propagate?
 
-So far no real numbers have been used. If we are willing to use the classical reals in an outer layer, meeting at every level has a direct reading: the streams have all trapped the same number.
+::: {.definition #def-om-appd-stream-operations title="Operations on Interval Streams, Magnitude, Width and Moduli"}
+Let $X$ be a linearly ordered commutative ring: $\le$ is a total order, addition preserves it, products of nonnegative elements are nonnegative, and $0\le1$. Let the streams $I$ and $J$ have intervals $[a_k,b_k]$ and $[c_k,d_k]$ at level $k$, with endpoints in $X$ that need not be in order. The operations are given level by level:
+
+$$
+\begin{aligned}
+(I+J)_k&=[a_k+c_k,\;b_k+d_k],\\
+(-I)_k&=[-b_k,\;-a_k],\\
+(I\cdot J)_k&=[\min E_k,\;\max E_k],\qquad E_k=\{a_kc_k,\,a_kd_k,\,b_kc_k,\,b_kd_k\}.
+\end{aligned}
+$$
+
+When $X$ is an ordered field, put $(I^{-1})_k=[1/b_k,\;1/a_k]$ as well, with the convention that division by zero gives zero. The constant stream whose every level is $[c,c]$ is again written $c$.
+
+- The **width** at level $k$ is $w_k(I)=b_k-a_k$, which is negative when the endpoints are reversed. The **magnitude** is $m_k(I)=\max(\lvert a_k\rvert,\lvert b_k\rvert)$.
+- A function $\mu:X\to\mathbb N$ is a **modulus** of $I$ if $\lvert w_k(I)\rvert\le\varepsilon$ for every $\varepsilon>0$ and every $k\ge\mu(\varepsilon)$.
+- $I$ **avoids zero at every level** if, at each level, its two endpoints are both positive or both negative.
+:::
+
+Meeting at every level, ordered endpoints, nesting and keeping bounds have the meanings given in [@def-om-appd-overlap-streams]; in particular, meeting always refers to the two inequalities. The theorems newly cited in this section and the next are built on Mathlib. Their frozen records list the axioms `propext`, `Classical.choice` and `Quot.sound`, so they are not among the strict-library results of Section 22.3.
+
+The first question matters most. Different streams can represent the same number, and the operations must not care which one is used.
+
+::: {.theorem #thm-om-appd-stream-congruence title="Addition, Multiplication and Negation Respect Meeting at Every Level" lean="D5/S3/Analysis/IntervalStreams/Arithmetic.overlap_congruence"}
+Let the endpoints of all streams lie in a linearly ordered commutative ring; they need not be in order. Then:
+
+1. $-I\sim-J$ if and only if $I\sim J$;
+2. if $I\sim I'$ and $J\sim J'$, then $I+J\sim I'+J'$ and $I\cdot J\sim I'\cdot J'$.
+:::
+
+::: {.proof}
+When two streams meet at some level, there is always a point lying between both pairs of endpoints, even if endpoints are reversed. Take such a point $x$ for $I,I'$ and a point $y$ for $J,J'$. The product $xy$ lies in both product intervals, so these meet. For sums and negatives, just add the inequalities or change their signs. The full proof is checked by the Lean kernel.
+:::
+
+The Pell stream may therefore be replaced by any stream that meets it at every level, and the new square will still meet the old one.
+
+The second question concerns the laws of arithmetic. Some do better than expected: they are equalities of streams, meaning that both endpoints agree at every level. Some hold only in the sense of meeting. And two of them turn around and test the order of the endpoints.
+
+::: {.theorem #thm-om-appd-stream-ring-laws title="Laws of Arithmetic That Hold Without a Quotient" lean="D5/S3/Analysis/IntervalStreams/Arithmetic.ring_laws"}
+Let the endpoints of all streams lie in a linearly ordered commutative ring; they need not be in order. Then for all $I,J,K$:
+
+1. $I+J=J+I$, $I\cdot J=J\cdot I$ and $(-I)\cdot J=-(I\cdot J)$;
+2. $(I+J)+K=I+(J+K)$ and $(I\cdot J)\cdot K=I\cdot(J\cdot K)$;
+3. $0+I=I$ and $0\cdot I=0$;
+4. $1\cdot I=I$ if and only if $I$ has ordered endpoints;
+5. $I+(-I)\sim0$ if and only if $I$ has ordered endpoints.
+:::
+
+::: {.proof}
+The laws for addition hold endpoint by endpoint. Multiplication is associative because either way of placing the parentheses yields the least and the greatest of the eight triple products of endpoints. Multiplying by $1$ sorts the two endpoints, so it leaves exactly the streams with ordered endpoints unchanged. Level $k$ of $I+(-I)$ is $[a_k-b_k,\;b_k-a_k]$, which contains zero precisely when $a_k\le b_k$. The full proof is checked by the Lean kernel.
+:::
+
+Item 5 cannot be sharpened to an equality. Take level $0$ of the Pell stream, $[1,3/2]$, and subtract it from itself: the result is $[-1/2,1/2]$. Interval arithmetic does not remember that both terms came from the same place. For the same reason only half of distributivity survives. The frozen theorem [`distributivity`](lean:D5/S3/Analysis/IntervalStreams/Arithmetic.distributivity) says that each level of $I\cdot(J+K)$ lies inside the same level of $I\cdot J+I\cdot K$, so the two meet at every level. Equality holds for all $J,K$ with ordered endpoints if and only if every level of $I$ is a single point. With $[1,3/2]$ again, $J=1$ and $K=-1$, the left side is $[0,0]$ while the right side is $[-1/2,1/2]$.
+
+Nor is the product interval inflated for nothing. Over an ordered field, [`product_range`](lean:D5/S3/Analysis/IntervalStreams/Arithmetic.product_range) shows that the product interval at level $k$ consists exactly of the products of a point between $a_k$ and $b_k$ with a point between $c_k$ and $d_k$. Neither completeness nor ordered endpoints are needed. Over the integers this fails: $[2,2]\cdot[0,1]=[0,2]$ contains $1$, whereas products of integer points give only $0$ and $2$ (`ARGUED`).
+
+Does an operation return a well-behaved stream? [`structure_preserved`](lean:D5/S3/Analysis/IntervalStreams/Arithmetic.structure_preserved) answers item by item. Negation preserves and reflects ordered endpoints, nesting and kept bounds, and addition preserves all three. A product always has ordered endpoints, and it is nested when both factors are nested with ordered endpoints. For a nested stream with ordered endpoints, the magnitudes never increase from one level to the next. Over an ordered field, [`product_keeps_bounds`](lean:D5/S3/Analysis/IntervalStreams/Arithmetic.product_keeps_bounds) adds that the product of two streams with ordered endpoints that keep their bounds also keeps its bounds. For multiplication the condition on the order cannot be dropped. By [`order_not_removable`](lean:D5/S3/Analysis/IntervalStreams/Arithmetic.order_not_removable), for any $x<y$ there is a stream that starts with the reversed interval $[y,x]$, is nested and keeps its bounds, yet after multiplication by $1$ is neither nested nor keeps its bounds. For example, the stream that is $[1,0]$ and then constantly $[2,-1]$ becomes, after multiplication by $1$, first $[0,1]$ and then $[-1,2]$: it swells instead of shrinking (`ARGUED`).
+
+The third question is about errors, and here there is an exact formula. Abbreviate $\lvert w_k(I)\rvert$ to $u$ and $\lvert w_k(J)\rvert$ to $v$. For any two streams over a linearly ordered commutative ring, [`magnitude_width_mul`](lean:D5/S3/Analysis/IntervalStreams/Arithmetic.magnitude_width_mul) gives
+
+$$
+\begin{aligned}
+m_k(I\cdot J)&=m_k(I)\,m_k(J),\\
+w_k(I\cdot J)&=\max\bigl(m_k(I)\,v,\;\;m_k(J)\,u,\;\;m_k(I)\,v+m_k(J)\,u-uv\bigr).
+\end{aligned}
+$$
+
+Use it to recompute [@ex-om-appd-stream-square]. Both factors are the Pell interval, with magnitude $b_k$ and width $b_k-a_k$. Since $a_k>0$, the third of the three terms is the largest, and it equals $2b_k(b_k-a_k)-(b_k-a_k)^2=(b_k+a_k)(b_k-a_k)$, the same as squaring the endpoints (the substitution is `ARGUED`). The width in the formula never exceeds $m_k(I)\,v+m_k(J)\,u$. Allot half of the permitted error to each term, and a modulus appears.
+
+::: {.theorem #thm-om-appd-stream-moduli title="Explicit Moduli for Sums and Products" lean="D5/S3/Analysis/IntervalStreams/Arithmetic.explicit_moduli"}
+Let the endpoints of $I$ and $J$ lie in an ordered field, and let $\mu$ and $\nu$ be moduli of $I$ and $J$ respectively. Then:
+
+1. $\varepsilon\mapsto\max\bigl(\mu(\varepsilon/2),\,\nu(\varepsilon/2)\bigr)$ is a modulus of $I+J$;
+2. if $A$ and $B$ satisfy $m_k(I)\le A$ and $m_k(J)\le B$ for every $k$, then
+
+   $$
+   \varepsilon\mapsto\max\Bigl(\mu\Bigl(\frac{\varepsilon}{2B}\Bigr),\;\nu\Bigl(\frac{\varepsilon}{2A}\Bigr)\Bigr)
+   $$
+
+   is a modulus of $I\cdot J$, where division by zero is taken to give zero.
+:::
+
+::: {.proof}
+The width of a sum is the sum of the widths, and each takes half of the error. The width of a product is at most $m_k(I)\,v+m_k(J)\,u$. After the magnitudes are replaced by $A$ and $B$, each term again takes half, and when one of the bounds is zero, the corresponding term is already zero. The full proof is checked by the Lean kernel.
+:::
+
+For nested streams with ordered endpoints the magnitudes never increase, so the magnitudes at level $0$ serve as $A$ and $B$. Returning to the rate $2^{-k}$ required by [@def-om-appd-interval-stream] also takes a renumbering: level $k$ of a sum is taken from level $k+1$ of the two inputs, and if $A,B\le2^s$ for a natural number $s$, level $k$ of a product is taken from level $k+s+1$ (`ARGUED`). The magnitudes of the Pell stream are at most $3/2$, so this general rule calls for a shift by two. The stream itself shrinks faster than $2^{-k}$, which is why the previous section got by with a shift by one.
+
+Inversion remains. Taking reciprocals exchanges the endpoints, and an interval that contains zero, unless it is $[0,0]$, always has a reversed inverse: the inverse of $[-1,1]$ is $[1,-1]$, and that of $[0,2]$ is $[1/2,0]$. Avoiding zero at every level rules out exactly such cases.
+
+::: {.theorem #thm-om-appd-stream-inverse title="Away from Zero, Inversion Preserves and Reflects the Structure of Streams" lean="D5/S3/Analysis/IntervalStreams/Inverse.inverse_laws"}
+Let the endpoints of all streams lie in an ordered field. Then:
+
+1. let $I$ have ordered endpoints; $I^{-1}$ has ordered endpoints if and only if, at each level, the two endpoints of $I$ are both positive, both negative or both zero;
+2. for any $I$, $I\cdot I^{-1}\sim1$ if and only if no level of $I$ is $[0,0]$;
+3. if $I$ and $J$ avoid zero at every level, then $I^{-1}\sim J^{-1}$ if and only if $I\sim J$;
+4. if $I$ avoids zero at every level, then $I^{-1}$ has ordered endpoints, is nested or keeps its bounds if and only if $I$ has ordered endpoints, is nested or keeps its bounds, respectively.
+:::
+
+::: {.proof}
+Among numbers of one sign, taking reciprocals exactly reverses the order, and the endpoints are exchanged along with it, so each property is preserved. Inverting once more returns the original stream, which gives the converse. As for item 2, as soon as one endpoint is nonzero, its product with its own reciprocal is $1$, and this is one of the four endpoint products. The full proof is checked by the Lean kernel.
+:::
+
+Item 2 is a little surprising. Multiplying $[-1,1]$ by its reversed "inverse" gives $[-1,1]$, which contains $1$ all the same. Hitting $1$ in the product is thus no proof that the inversion made sense; avoiding zero is the evidence that counts. How strong this evidence is also sets the price. By [`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/Inverse.inverse_modulus), if $\mu$ is a modulus of $I$, $\delta>0$, and from level $N$ on both endpoints have absolute value at least $\delta$, then $\varepsilon\mapsto\max\bigl(N,\,\mu(\delta^2\varepsilon)\bigr)$ is a modulus of $I^{-1}$. The closer to zero, the more levels must be unfolded.
+
+The Pell stream is the easiest case. Its endpoints are at least $1$, so with $N=0$ and $\delta=1$ the modulus stays as it was, and no shift is needed. The inverse at level $0$ is $[2/3,1]$, of width $1/3$, and its product with $[1,3/2]$ is $[2/3,3/2]$, which contains $1$ (`ARGUED`).
+
+## 22.6 What the Model Can and Cannot Hold {#sec-om-appd-stream-boundary}
+
+With the operations in place, the boundary can now be drawn. At every step a pointed transition system outputs an interval and moves to its next state. With $O$ taken to be the closed rational intervals, this is precisely a coalgebra for the payload-carrying throat endofunctor $F_O(X)=O\times(\mathbf{1}\sqcup X_{42})$ of [Chapter 19](ch19-closed-4096-and-throat42-coinduction.md): the state $s'$ in $\gamma(s)=(I,s')$ enters the throat branch, and the terminating branch is never taken. The program of the Pell machine has fixed length, and at step $k$ it needs only $O(k)$ bits to store $p_k$ and $q_k$, because $q_k<(1+\sqrt2)^{k+1}$.
+
+So far no theorem has needed the real numbers in its statement. If we are willing to use the classical reals in an outer layer, meeting at every level has a direct reading: the streams have all trapped the same number.
 
 ::: {.theorem #thm-om-appd-stream-common-real title="Meeting at Every Level and Common Real Numbers" lean="D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real D5/S3/Analysis/IntervalStreams/CommonReal.shrinking_tfae"}
 1. Let $(I_i)_{i\in T}$ be any family of rational interval streams that keep their bounds, with an index set $T$ of any size. Then $I_i\sim I_j$ for all $i,j\in T$ (including $i=j$) if and only if some real number belongs to every interval of every $I_i$.
@@ -315,7 +425,32 @@ So far no real numbers have been used. If we are willing to use the classical re
 Item 1: pairwise meeting together with the kept bounds puts every lower endpoint below or at every upper endpoint, and the supremum of all lower endpoints is a common real number; the converse just compares endpoints. Item 2: when widths become arbitrarily small, $J$ traps no gap, and transitivity follows. Under transitivity, two different common reals would have a trapped rational gap between them, so the common real is unique. If the widths were always at least some $\varepsilon>0$, the supremum of the lower endpoints and that supremum plus $\varepsilon$ would be two common reals. The full proof is checked by the Lean kernel.
 :::
 
-This theorem uses the classical reals. It belongs to the outer layer resting on the three standard axioms and is counted separately from the strict-library results of the earlier section. It says two things: a rational stream that keeps its bounds, has ordered endpoints and has arbitrarily small widths specifies exactly one real number, and two such streams meet at every level exactly when they specify the same one.
+This theorem uses the classical reals. It belongs to the outer layer resting on the three standard axioms and is counted separately from the strict-library results of Section 22.3. It says two things: a rational stream that keeps its bounds, has ordered endpoints and has arbitrarily small widths specifies exactly one real number, and two such streams meet at every level exactly when they specify the same one.
+
+Do the operations of the previous section compute the sums, products and reciprocals of these real numbers? They do, and conversely every real number has such a stream.
+
+::: {.theorem #thm-om-appd-stream-regular-reals title="Regular Rational Streams and the Arithmetic of the Reals" lean="D5/S3/Analysis/IntervalStreams/RealArithmetic.regular_streams_are_reals"}
+Call a rational interval stream $I$ **regular** if it keeps its bounds, has ordered endpoints and, for every rational $\varepsilon>0$, has some level of width less than $\varepsilon$. Say that a real number $x$ is in $I$ if $x$ belongs to every interval of $I$. Then:
+
+1. every real number is in some regular stream, and this stream can be chosen nested with width exactly $2^{-k}$ at level $k$;
+2. exactly one real number is in each regular stream;
+3. let $I$ be regular and let the real number $x$ be in $I$. Then:
+   - $-I$ is regular and $-x$ is in $-I$;
+   - $x\ne0$ if and only if, from some level on, the two endpoints of $I$ at each level are both positive or both negative;
+   - if $I$ avoids zero at every level, then $I^{-1}$ is regular and $x^{-1}$ is in $I^{-1}$;
+4. let $I$ and $J$ be regular, and let the real numbers $x$ and $y$ be in $I$ and $J$ respectively. Then:
+   - $I\sim J$ if and only if $x=y$;
+   - $I+J$ is regular and $x+y$ is in $I+J$;
+   - $I\cdot J$ is regular and $xy$ is in $I\cdot J$.
+:::
+
+::: {.proof}
+For item 1 take the intervals $[\lfloor2^kx\rfloor/2^k,\;(\lfloor2^kx\rfloor+1)/2^k]$, which lie one inside another. Item 2 and the criterion for $I\sim J$ come from [@thm-om-appd-stream-common-real]. For the operations, pass to the limits of the endpoints: the only real number in the resulting stream is the corresponding sum, product, negative or reciprocal. By the previous section the resulting stream keeps its bounds and has ordered endpoints; since the real number in it exists and is unique, the stream is regular. If $x\ne0$, some interval has width less than $\lvert x\rvert$ and already lies on one side of zero, and the kept bounds hold all sufficiently late levels on that side. The full proof is checked by the Lean kernel.
+:::
+
+Taken together, regular rational streams modulo $\sim$ correspond one to one to the real numbers. Addition, subtraction and multiplication of streams compute those of the reals, and to divide by a nonzero number one first makes the divisor avoid zero at every level and then inverts it (combining these statements is `ARGUED`). On the side of the streams no quotient set ever has to be built; the real numbers they are compared with are the classical reals of the outer layer. The square of the Pell stream can now be read again. Let $r$ be the real number in the Pell stream. Then $r\cdot r$ is in the squared stream, and the squared stream meets the constant stream $2$ at every level, so $r^2=2$; since $r\ge1$, this $r$ is $\sqrt2$ (`ARGUED`). Inversion requires that zero be avoided from level $0$ on. When $x\ne0$, dropping finitely many initial levels achieves this (`ARGUED`), but the theorem supplies no program for finding how many to drop. It says nothing about computability either.
+
+The operations remain exact even when the widths do not tend to zero. By [`lies_in_operations`](lean:D5/S3/Analysis/IntervalStreams/RealArithmetic.lies_in_operations), for two rational streams with ordered endpoints that keep their bounds, the real numbers in the product (or sum) are exactly the products (or sums) of a real number in one and a real number in the other. The same correspondence holds for negatives of arbitrary rational streams, and for reciprocals of arbitrary rational streams that avoid zero at every level.
 
 ::: {.remark #rem-om-appd-computable-reals title="Computable Reals, Testing Equality, and Two Excluded Cases (Argued, Literature Results and MODEL)"}
 **What fits is exactly the computable reals (argued).** Call a real $x$ computable if a program computes from $j$ a rational $r_j$ with $\lvert x-r_j\rvert\le2^{-j-1}$. Then let $I_k$ be the intersection of $[r_j-2^{-j-1},\,r_j+2^{-j-1}]$ over $j\le k$. It contains $x$ and is therefore nonempty; the intervals are nested, have width at most $2^{-k}$, and can be computed from $k$. Conversely, by item 2 of [@thm-om-appd-stream-common-real], a computable stream traps a unique point of the classical reals, and $r_j=a_{j+1}$ shows that this point is computable. By item 1 of the same theorem, two streams meet at every level exactly when they trap the same point. Computable streams modulo $\sim$ thus correspond one-to-one with computable reals. The word "exactly" rests on the widths tending to zero: if only computability and nesting were required, $[\Omega_s,1]$ below would slip in as well. There are only countably many programs, so the overwhelming majority of real numbers in the classical continuum are absent.
@@ -331,6 +466,6 @@ This theorem uses the classical reals. It belongs to the outer layer resting on 
 
 The sources are as follows. For computable reals, and for the origin of undecidability results such as that of the halting problem, see A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem* (1936, *Proc. London Math. Soc.* (2) 42, 230–265, [10.1112/plms/s2-42.1.230](https://doi.org/10.1112/plms/s2-42.1.230)), and the subsequent *A Correction* (1938, same journal 43, 544–546, [10.1112/plms/s2-43.6.544](https://doi.org/10.1112/plms/s2-43.6.544)). For the halting probability $\Omega$ and its randomness, see G. J. Chaitin, *A Theory of Program Size Formally Identical to Information Theory* (1975, *J. ACM* 22(3), 329–340, [10.1145/321892.321894](https://doi.org/10.1145/321892.321894)). For bounded monotone sequences without computable limits, see E. Specker, *Nicht konstruktiv beweisbare Sätze der Analysis* (1949, *J. Symb. Logic* 14(3), 145–158, [10.2307/2267043](https://doi.org/10.2307/2267043)). For a systematic development of real analysis from rational approximations with moduli, see E. Bishop, *Foundations of Constructive Analysis* (McGraw-Hill, 1967).
 
-One task remains unfinished. Addition and multiplication of interval streams, and inversion given evidence of being bounded away from zero, are well understood mathematically; Bishop's book builds the arithmetic of the reals on sequences of rational approximations. What is missing is to write them as programs on interval streams inside `OmegaInit` and `OmegaMath`, and to prove that they respect $\sim$ and satisfy the field laws without any quotient axiom. This book marks that formalization `OPEN` and lists it as item 2 of [@prob-om-appd-open-frontiers] in Chapter 19; [@ex-om-appd-stream-square] is its smallest hand-worked sample.
+One task remains unfinished. Addition and multiplication of interval streams, and inversion given evidence of being bounded away from zero, are well understood mathematically; Bishop's book builds the arithmetic of the reals on sequences of rational approximations. [Section 22.5](#sec-om-appd-stream-arithmetic) and [@thm-om-appd-stream-regular-reals] now add a formalization built on Mathlib, but it uses the three standard axioms. What is missing is the strict-library version: to write these operations as programs on interval streams inside `OmegaInit` and `OmegaMath`, and to prove that they respect $\sim$ and satisfy the field laws without any quotient axiom. This book marks that formalization `OPEN` and lists it as item 2 of [@prob-om-appd-open-frontiers] in Chapter 19; [@ex-om-appd-stream-square] is its smallest hand-worked sample.
 
 In retrospect, the two versions of $\sqrt2$ divide the work. When exact equality, inversion or an extremum is needed, use the ordered pairs of Chapter 12 and finish in one step. When the number must be compared with others, or an instrument needs a reading, start the Pell machine and unfold as many levels as the task requires. What joins them is a single norm equal to $-1$.
