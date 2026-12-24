@@ -381,6 +381,7 @@
         - [E.8.1.18.8 固定端点附近的三分之十一阶](appendix-e-s08-s01-s18-s08-local-eight-exponent.md)
       - [E.8.1.19 实 $\ell_1$ 的精确 Jung 常数与弦图三次间隙](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md)
       - [E.8.1.20 实空间的最优 Jung 界与 Schatten 分离](appendix-e-s08-s01-s20-lp-jung-and-schatten-separation.md)
+        - [E.8.1.20.6 三点在指数三到四之间的常数与三角形内的中心](appendix-e-s08-s01-s20-s01-three-sites-and-in-triangle-centres.md)
       - [E.8.1.21 整数幺三角群中的最小三行障碍](appendix-e-s08-s01-s21-integral-u5-three-row-obstruction.md)
     - [E.8.2 玻恩权重、动力学与系综](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 轨道、观察者与复结构](appendix-e-s08-s03-orbits-and-structure.md)

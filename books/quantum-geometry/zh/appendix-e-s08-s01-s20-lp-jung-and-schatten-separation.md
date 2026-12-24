@@ -1,6 +1,6 @@
 # E.8.1.20 实空间的最优 Jung 界与 Schatten 分离 {#sec-appe-lp-jung-schatten}
 
-给定有限点云的直径，包住它的球需要多大？前一节用最远点处的符号来约束实 $\ell_1$ 空间中的包围半径。在光滑的坐标范数中，相应的导数平衡给出任意列表长度的最优三次界，以及四点与五点的最优四次界。一段手工推导把精确常数推广到一切不小于二的实指数与任意列表长度。到了矩阵空间，答案发生变化。四个复矩阵在指数四和六时所需的相对半径都可以严格更大。按手工推导，对二到三之间的每个指数与任意列表长度，矩阵空间的值都与实空间相同；列表长度至少为四时，它在每个大于三的指数下都严格更大，所以这时两者相等当且仅当指数不超过三；三点时，它在每个大于四的指数下都严格更大；在三到四之间的指数下，借助一条文献结果，它与实空间的值相同，所以三点时两者相等当且仅当指数不超过四。对每个不小于二的指数，矩阵空间的值有一个上界，它随列表变长趋于实空间的值的极限，所以列表长度不加限制时两个空间的常数相同。指数四时，它对任意列表长度有一个显式上界，三点时与实空间的值相同，四点时四次幂恰为 $9/56$。[实 $\ell_1$ 的 Jung 常数](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
+给定有限点云的直径，包住它的球需要多大？前一节用最远点处的符号来约束实 $\ell_1$ 空间中的包围半径。在光滑的坐标范数中，相应的导数平衡给出任意列表长度的最优三次界，以及四点与五点的最优四次界。一段手工推导把精确常数推广到一切不小于二的实指数与任意列表长度。到了矩阵空间，答案发生变化。四个复矩阵在指数四和六时所需的相对半径都可以严格更大。按手工推导，对二到三之间的每个指数与任意列表长度，矩阵空间的值都与实空间相同；列表长度至少为四时，它在每个大于三的指数下都严格更大，所以这时两者相等当且仅当指数不超过三；三点时，它在每个大于四的指数下都严格更大；在三到四之间的指数下，借助一条文献结果，它与实空间的值相同，所以三点时两者相等当且仅当指数不超过四。若要求中心落在三点的三角形内，对每个不小于二的指数都求出最优常数，它也给出指数大于四时三点矩阵常数的一个上界。对每个不小于二的指数，矩阵空间的值有一个上界，它随列表变长趋于实空间的值的极限，所以列表长度不加限制时两个空间的常数相同。指数四时，它对任意列表长度有一个显式上界，三点时与实空间的值相同，四点时四次幂恰为 $9/56$。[实 $\ell_1$ 的 Jung 常数](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap)
 
 对赋范空间 $E$ 中的非空列表 $X=(X_1,\ldots,X_k)$，记 $\Delta_p(X)=\max_{i,j}\|X_i-X_j\|^p$，以及 $R_p(X;z)=\max_i\|X_i-z\|^p$。如果每个这类列表都有环境空间中的中心 $z\in E$ 满足 $R_p(X;z)\le c\Delta_p(X)$，就称系数 $c$ 可用。记 $J_k(E)$ 为所有正直径列表的最小半径与直径之比的上确界。较短的非空列表可通过重复点补齐，直径为零时取公共点为中心。在有限维空间中，最大点距离的幂连续，并随中心的范数趋于无穷而趋于无穷，因此最小值总能达到。只要存在正直径列表，$J_k(E)^p$ 就是最小的可用系数。
 
@@ -632,137 +632,7 @@ $$
 F\le\Psi(Z_\nu)=\frac{\sum_{i<j}\pi_{ij}\|X_i-X_j\|_4^4}{\sum_im_i}\le\frac{\sum_{i<j}\pi_{ij}}{\sum_im_i}\,\Delta_4(X)\le\frac19\,\Delta_4(X).
 $$
 
-**指数三到四之间的三点情形（`手工推导`，矩阵一侧另用一条文献结果）。** 设实数 $p$ 满足 $3\le p\le4$，$x_1,x_2,x_3$ 是正测度 $m$ 上实空间 $L_p(m)$ 中的三个函数，$\Delta_p=\max_{i,j}\|x_i-x_j\|_p^p$。则以 $x_1,x_2,x_3$ 为顶点的三角形内有一点 $z$，使
-
-$$
-\max_i\|x_i-z\|_p^p\le\frac{\Delta_p}{1+2^{p-1}} .
-$$
-
-结合本段末尾引用的嵌入定理，$3<p<4$ 时 $J_3(S_p)=J_3(L_p)$。于是三点时，两个常数在 $2\le p\le4$ 时相等，在 $p>4$ 时矩阵常数严格更大。这段推导未形式化，不计入 Lean 验证。
-
-本段的记号只在本段使用。记 $q=p-1\in[2,3]$ 与 $h=2^q-2$，于是 $2^q=h+2$、$1+2^{p-1}=h+3$；再记 $D=\Delta_p^{1/p}$ 与 $\rho=(h+3)^{-1/p}$。要证的是三角形内有 $z$ 使 $\max_i\|x_i-z\|_p\le\rho D$。先注意 $\rho\ge3^{-1/2}$：它等价于 $3^{-q}+2(2/3)^q+(4/3)^q\le3$，左边是 $q$ 的凸函数，在 $q=2$ 处为 $25/9$，在 $q=3$ 处为 $3$。
-
-第一步化为加权和。记三角形为 $\mathcal T$。只需证明：对任意满足 $\mu_i\ge0$、$\sum_i\mu_i=1$ 的权重，存在 $z\in\mathcal T$ 使 $\sum_i\mu_i\|x_i-z\|_p\le\rho D$。事实上，令 $\mathcal C$ 为这样的三元组 $(v_1,v_2,v_3)$ 的集合：存在 $z\in\mathcal T$，使 $\|x_i-z\|_p\le v_i$ 对每个 $i$ 成立。范数是凸函数，$\mathcal T$ 是紧集，所以 $\mathcal C$ 是闭凸集，并且把其中一点的任一坐标增大后仍在 $\mathcal C$ 内。设 $R_*$ 为 $\max_i\|x_i-z\|_p$ 在 $\mathcal T$ 上的最小值。若 $R_*>\rho D$，取 $R'$ 满足 $\rho D<R'<R_*$，则 $\mathcal C$ 与凸集 $\{v:v_i\le R'\text{ 对每个 }i\}$ 不相交。分离这两个凸集的线性泛函可写成 $\sum_i\mu_iv_i$，其中 $\mu_i\ge0$（因为 $\mathcal C$ 中的坐标可以任意增大），并可规范为 $\sum_i\mu_i=1$。它在第二个凸集上的上确界是 $R'$，所以对每个 $z\in\mathcal T$ 有 $\sum_i\mu_i\|x_i-z\|_p\ge R'>\rho D$，与所设矛盾。
-
-第二步是一个逐点不等式。记 $\theta=q-1\in[1,2]$。对 $x>0$ 记 $\varphi(x)=(1+x)^q+(1-x)^q-2$（$x\le1$ 时）与 $\varphi(x)=(1+x)^q-(x-1)^q-2$（$x\ge1$ 时）。由 $t\mapsto t^q$ 的严格凸性，$\varphi$ 在 $(0,1]$ 上为正；它的导数是 $q\lambda$，其中 $\lambda(x)=(1+x)^\theta-|1-x|^\theta>0$，所以 $\varphi$ 递增。我们证明 $x\varphi'(x)/\varphi(x)$ 关于 $x$ 不增。对 $j\ge1$，二项式系数 $\binom{\theta}{2j+1}$ 的分子 $\theta(\theta-1)(\theta-2)\cdots(\theta-2j)$ 中，前两个因子非负，其余 $2j-1$ 个因子非正，所以 $\gamma_j=-\binom{\theta}{2j+1}\ge0$。于是 $0<x<1$ 时 $\lambda(x)=2x\bigl[\theta-\sum_j\gamma_jx^{2j}\bigr]$，$x>1$ 时 $\lambda(x)=2x^{\theta-1}\bigl[\theta-\sum_j\gamma_jx^{-2j}\bigr]$，两个方括号都为正。记 $\upsilon(x)=x\lambda'(x)/\lambda(x)$，则
-
-$$
-\upsilon(x)=1-\frac{2\sum_jj\,\gamma_jx^{2j}}{\theta-\sum_j\gamma_jx^{2j}}\quad(0<x<1),\qquad
-\upsilon(x)=\theta-1+\frac{2\sum_jj\,\gamma_jx^{-2j}}{\theta-\sum_j\gamma_jx^{-2j}}\quad(x>1).
-$$
-
-两段各自不增。$\theta>1$ 时 $\lambda$ 连续可微，$\theta=1$ 时 $\upsilon$ 在 $x=1$ 处从 $1$ 降到 $0$，所以 $\upsilon$ 在 $(0,\infty)$ 上不增。因为 $x\to0$ 时 $\varphi(x)\to0$，有 $x\lambda(x)=\int_0^x(1+\upsilon(w))\lambda(w)\,dw\ge(1+\upsilon(x))\varphi(x)/q$，即 $x\varphi'/\varphi\ge1+\upsilon$；而 $x\varphi'/\varphi$ 的导数等于 $(q\lambda/\varphi)\bigl[1+\upsilon-x\varphi'/\varphi\bigr]\le0$。
-
-固定 $0<\beta<1$，令 $Y=\varphi(1)/\varphi(1/\beta)$，于是 $0<Y<1$。对实数 $t$ 记
-
-$$
-G(t)=Y\bigl(|1+t|^p+|1-t|^p\bigr)+2(1-Y)|t|^p-|\beta+t|^p-|\beta-t|^p .
-$$
-
-则 $G(t)\ge G(\beta)$ 对每个实数 $t$ 成立。$G$ 是偶函数。记 $f(x)=x|x|^{q-1}$，则对 $t>0$ 与 $\sigma>0$ 有 $f(t+\sigma)+f(t-\sigma)-2f(t)=t^q\varphi(\sigma/t)$，所以 $t>0$ 时
-
-$$
-G'(t)=p\,t^q\,\varphi(1/t)\Bigl[Y-\frac{\varphi(\beta/t)}{\varphi(1/t)}\Bigr].
-$$
-
-刚才证明的单调性说明 $\log\varphi(e^y)$ 是 $y$ 的凹函数，所以比值 $\varphi(\beta/t)/\varphi(1/t)$ 关于 $t$ 不增，而它在 $t=\beta$ 处等于 $Y$。因此 $G$ 在 $(0,\beta]$ 上不增，在 $[\beta,\infty)$ 上不减。
-
-现在设 $i,j,k$ 是三个指标，对实数 $x_1,x_2,x_3$ 取 $z=\frac{1-\beta}2(x_i+x_j)+\beta x_k$，并记 $b=G(\beta)/(1-\beta)^p$。令 $\sigma=\frac12(x_i+x_j)-x_k$ 与 $t'=\frac12(x_i-x_j)$，则 $x_i-x_k=\sigma+t'$、$x_j-x_k=\sigma-t'$、$x_i-x_j=2t'$、$x_i-z=\beta\sigma+t'$、$x_j-z=\beta\sigma-t'$、$x_k-z=-(1-\beta)\sigma$。$\sigma\ne0$ 时对 $t=t'/\sigma$ 用 $G(t)\ge G(\beta)$ 并乘以 $|\sigma|^p$；$\sigma=0$ 时下式两边都等于 $2|t'|^p$。于是
-
-$$
-Y\bigl(|x_i-x_k|^p+|x_j-x_k|^p\bigr)+(1-Y)\,2^{1-p}|x_i-x_j|^p\ge|x_i-z|^p+|x_j-z|^p+b\,|x_k-z|^p .
-$$
-
-对函数逐点使用并积分，得 $\|x_i-z\|_p^p+\|x_j-z\|_p^p+b\,\|x_k-z\|_p^p\le\bigl[2Y+(1-Y)2^{1-p}\bigr]D^p$。
-
-第三步写出闭式。取 $\beta=r/(2+r)$，$r>0$，并记 $\psi(u)=(1+u)^q-u^q$ 与
-
-$$
-E(r)=(h+2)\,\psi(1/r)-2,\qquad B(r)=(h-r)(1+r)^q+r^{q+1}+(h+1)r+h .
-$$
-
-则 $\varphi(1)=h$，$\varphi(1/\beta)=\varphi(1+2/r)=E(r)$，所以 $Y=h/E$。再把它代入 $(2+r)^pG(\beta)=Y\bigl[2^p(1+r)^p+2^p-2r^p\bigr]-(2^p-2)r^p$ 并整理，得 $b=B/E$。记 $a=(2h+3)/(h+2)$ 与
-
-$$
-M=2+\frac BE,\qquad U=3+a\Bigl(\frac{h(h+3)}E-1\Bigr),
-$$
-
-则 $(h+3)\bigl[2Y+(1-Y)2^{1-p}\bigr]=U$，第二步的结论成为 $\|x_i-z\|_p^p+\|x_j-z\|_p^p+b\,\|x_k-z\|_p^p\le U D^p/(h+3)$。
-
-第四步用 Hölder 不等式。设权重为 $\mu_k=b/M$、$\mu_i=(1+d)/M$、$\mu_j=(1-d)/M$，其中 $0\le d<1$。记 $p'=1+1/q$ 与 $\varkappa(d)=\frac12\bigl[(1+d)^{p'}+(1-d)^{p'}\bigr]$。把 $\mu_l\|x_l-z\|_p$ 写成 $\mu_lc_l^{-1/p}\cdot c_l^{1/p}\|x_l-z\|_p$，其中 $c_i=c_j=1$、$c_k=b$（第六步开头证明 $B>0$ 与 $E>0$，所以 $b=B/E>0$），由 Hölder 不等式，
-
-$$
-\Bigl(\sum_l\mu_l\|x_l-z\|_p\Bigr)^p\le\Bigl(\mu_i^{p'}+\mu_j^{p'}+\mu_k^{p'}b^{-1/q}\Bigr)^q\,\frac{U D^p}{h+3}=\Bigl[1+\frac2M\bigl(\varkappa(d)-1\bigr)\Bigr]^q\,\frac UM\cdot\frac{D^p}{h+3}.
-$$
-
-所以只要方括号的 $q$ 次幂不超过 $M/U$，就有 $\sum_l\mu_l\|x_l-z\|_p\le\rho D$。
-
-第五步选取中心。给定权重 $\mu$。若某个 $\mu_k\ge1-\rho$，取 $z=x_k$，则 $\sum_l\mu_l\|x_l-x_k\|_p\le(1-\mu_k)D\le\rho D$。否则每个 $\mu_l$ 都在 $(2\rho-1,1-\rho)$ 内。取 $k$ 使 $|\mu_k-\frac13|$ 最大，并记 $d=|\mu_i-\mu_j|/(\mu_i+\mu_j)$。另外两个偏差 $\mu_i-\frac13$ 与 $\mu_j-\frac13$ 之和为 $-(\mu_k-\frac13)$，绝对值都不超过 $|\mu_k-\frac13|$，所以两者不异号，差的绝对值不超过 $|\mu_k-\frac13|$。第六步开头会看到 $M(r)$ 关于 $r$ 连续递增，$r\to0$ 时趋于 $2$，且 $M(1)=3$、$M(4/3)\ge\frac72$。由 $\rho\ge3^{-1/2}$，数 $2/(1-\mu_k)$ 落在 $\bigl(\frac1{1-\rho},\frac2\rho\bigr)\subset\bigl[\frac{3+\sqrt3}2,2\sqrt3\bigr]$ 内，所以有 $r\in(0,\frac43)$ 使 $M(r)=2/(1-\mu_k)$。这时 $\mu_k=b/M$、$\mu_i+\mu_j=2/M$，权重正是第四步的形式，并且 $d\le\frac M2\cdot\frac{2|M-3|}{3M}=|M-3|/3$。因为 $\varkappa$ 在 $[0,1)$ 上递增，全部归结为：对 $q\in[2,3]$ 与满足 $\frac{3+\sqrt3}2\le M(r)\le2\sqrt3$ 的 $r>0$，
-
-$$
-\Bigl[1+\frac2M\Bigl(\varkappa\bigl(\tfrac{|M-3|}3\bigr)-1\Bigr)\Bigr]^q\le\frac MU .
-$$
-
-第六步证明这个不等式。记 $g=qh/2$、$\alpha=(h+1)/(h+2)=1-2^{-q}\in[\frac34,\frac78]$（于是 $a=1+\alpha$）、$\epsilon=q-2\in[0,1]$、$\tau=1.05\,(q+1)/(9q)\le0.175$，以及 $S=B-h(h+3)$、$V=h(h+3)-E$。那么
-
-$$
-M-3=\frac{S+V}E,\qquad M-U=\frac{S-\alpha V}E .
-$$
-
-先列出所需的事实。其一，$h\ge q$：$2^q-2-q$ 在 $q=2$ 处为零且导数为正。其二，直接计算得 $B(1)=E(1)=h(h+3)$、$B'(1)=g(h+1)$、$B'(0)=(q+1)h$，以及 $B''(r)=q(1+r)^{q-2}\bigl[h(q-1)-2-(q+1)r\bigr]+q(q+1)r^{q-1}$。由中值定理 $(1+r)^\epsilon-r^\epsilon\le\epsilon r^{\epsilon-1}$，所以 $r^{q-1}\ge(r-\epsilon)(1+r)^\epsilon$，从而 $B''(r)\ge q(q-1)(h-q)(1+r)^{q-2}\ge0$。又 $B(0)=2h>0$，因此 $B$ 是凸的、递增的正函数。其三，$\psi'>0$、$\psi''=q(q-1)\bigl[(1+u)^{q-2}-u^{q-2}\bigr]\ge0$、$\psi'''=q(q-1)(q-2)\bigl[(1+u)^{q-3}-u^{q-3}\bigr]\le0$，且 $\psi(0)=1$、$\psi(1)=h+1$、$\psi'(1)=g$、$\psi''(1)=q(q-1)(h-2)/4$。因此 $E$ 关于 $r$ 递减且 $E>h$，$M$ 关于 $r$ 连续递增，$r\to0$ 时 $B\to2h$、$E\to\infty$、$M\to2$，而 $M(1)=3$。其四，$M(4/3)\ge\frac72$：由切线，$B(4/3)\ge h(h+3)+g(h+1)/3\ge h(4h+10)/3$；由 $\psi$ 的凸性，$\psi(3/4)\le\frac14\psi(0)+\frac34\psi(1)=(3h+4)/4$，所以 $E(4/3)\le h(3h+10)/4$；于是 $B/E\ge\frac43(4h+10)/(3h+10)$，右边关于 $h$ 递增，在 $h=2$ 处等于 $\frac32$。特别地，$M(r)\le2\sqrt3$ 时 $r<\frac43$。其五，$\psi''(1)/(2\psi'(1))=(q-1)(h-2)/(4h)\ge\epsilon/3$：交叉相乘后它是 $2^q(5-q)\ge4(q+1)$；函数 $q\ln2+\ln(5-q)-\ln(q+1)-\ln4$ 在 $q=2$ 与 $q=3$ 处为零，二阶导数 $(q+1)^{-2}-(5-q)^{-2}\le0$，所以它在 $[2,3]$ 上非负。
-
-记 $t=r-1$ 与 $\delta=t/r=1-1/r$；$r\le1$ 时令 $K=0$，$r\ge1$ 时令 $K=\epsilon/3$。由 $B$ 的凸性，$S\ge S_0=g(h+1)\,t$。又 $V=(h+2)\bigl[\psi(1)-\psi(1/r)\bigr]$：$r\le1$ 时由 $\psi$ 的凸性，$r\ge1$ 时由 $\psi'''\le0$（在 $[1/r,1]$ 上 $\psi''\ge\psi''(1)$）与事实五，都有 $V\le V_0=g(h+2)(\delta-K\delta^2)$。由 $\alpha(h+2)=h+1$ 与 $t-\delta=t^2/r$，
-
-$$
-\begin{aligned}
-S_0-\alpha V_0&=g(h+1)\frac{t^2}r\Bigl(1+\frac Kr\Bigr)\ge0,\\
-S_0+V_0&=g\,t\Bigl[(h+1)+\frac{h+2}r(1-K\delta)\Bigr],\\
-h(h+3)-V_0&=g\Bigl[\frac{2(h+3)}q-(h+2)(\delta-K\delta^2)\Bigr].
-\end{aligned}
-$$
-
-令 $\Gamma(\varsigma,v)=\bigl(h(h+3)-v\bigr)(\varsigma-\alpha v)-\tau(\varsigma+v)^2$，则 $\Gamma(S,V)=E^2\bigl[(M-U)-\tau(M-3)^2\bigr]$。我们证明：在 $M(r)\le2\sqrt3$ 的条件下 $\Gamma(S,V)\ge\Gamma(S_0,V)\ge\Gamma(S_0,V_0)\ge0$。对 $\varsigma\in[S_0,S]$，$\partial\Gamma/\partial\varsigma$ 在 $(\varsigma,V)$ 处等于 $E-2\tau(\varsigma+V)\ge E\bigl(1-2\tau\max(M-3,0)\bigr)>0$，因为 $2\tau(M-3)\le0.35\cdot0.47$。这给出第一个不等号。对 $v\in[V,V_0]$，$-\partial\Gamma/\partial v$ 在 $(S_0,v)$ 处等于 $(S_0-\alpha v)+\alpha\bigl(h(h+3)-v\bigr)+2\tau(S_0+v)$，其中第一项不小于 $S_0-\alpha V_0\ge0$。$r\ge1$ 时 $S_0\ge0$、$v\ge V\ge0$，并且 $v\le V_0<g(h+2)/4<h(h+3)$（因为 $\delta<\frac14$ 而 $h(h+3)=2g(h+3)/q\ge\frac23g(h+3)$），三项都非负。$r\le1$ 时 $v\le V_0\le0$ 且 $|S_0|=\alpha r|V_0|\le\alpha|v|$，所以后两项之和不小于 $\alpha h(h+3)+|v|\bigl[\alpha-2\tau(1+\alpha)\bigr]\ge0$，因为 $\alpha(1-2\tau)\ge0.75\cdot0.65>0.35\ge2\tau$。这给出第二个不等号。
-
-剩下证明 $\Gamma(S_0,V_0)\ge0$。$t=0$ 时它为零；$t\ne0$ 时除以 $g^2t^2$。先看 $r\le1$，这时 $K=0$。乘以 $r^2$ 后，要证的是 $(h+1)\bigl[\frac{2(h+3)}q\,r+(h+2)(1-r)\bigr]-\tau\bigl[(h+1)r+(h+2)\bigr]^2\ge0$。左边是 $r$ 的凹函数，所以只需看 $r=0$ 与 $r=1$。在 $r=0$ 处它等于 $(h+2)^2(\alpha-\tau)>0$。在 $r=1$ 处，除以 $(h+2)^2$ 并乘以 $9q$ 后它是 $18\alpha(2-\alpha)-1.05\,(q+1)(1+\alpha)^2$；这里 $\alpha(2-\alpha)=1-4^{-q}\ge\frac{15}{16}$，所以它不小于 $16.875-1.05\cdot4\cdot(15/8)^2>2$。
-
-再看 $1\le r<\frac43$。记 $u=1/r\in(\frac34,1]$，于是 $\delta=1-u$、$K=\epsilon/3\le\frac13$。除以 $(h+2)^2$ 后，要证的是 $\mathcal N(u)\ge\tau\,\mathcal D(u)^2$，其中
-
-$$
-\mathcal N(u)=\alpha\,u(1+Ku)\Bigl[\frac{2(2-\alpha)}q-\delta+K\delta^2\Bigr],\qquad
-\mathcal D(u)=\alpha+u(1-K\delta).
-$$
-
-在 $[\frac34,1]$ 上 $\mathcal N/\mathcal D^2$ 关于 $u$ 递增。方括号不超过 $2(2-\alpha)/q\le\frac54$，不小于 $\frac23-\frac14$，对 $u$ 的导数是 $1-2K\delta\ge1-K/2$，所以 $\mathcal N'/\mathcal N\ge1+\frac K{1+K}+\frac45\bigl(1-\frac K2\bigr)\ge\frac95+\frac7{20}K$。另一方面 $0<\mathcal D'=1-K+2Ku\le1+K$，且 $\mathcal D\ge\mathcal D(\frac34)\ge\frac34+\frac34\cdot\frac{11}{12}=\frac{23}{16}$，所以 $2\mathcal D'/\mathcal D\le\frac{32}{23}(1+K)$。两者之差不小于 $\frac{47}{115}-\frac{479}{460}K$，在 $K\le\frac13$ 时为正。因此只需看 $u=\frac34$，这时
-
-$$
-\frac{\mathcal N}{\mathcal D^2}=\frac{\alpha}{\bigl(\alpha+\frac34(1-\frac\epsilon{12})\bigr)^2}\cdot\frac34\Bigl(1+\frac\epsilon4\Bigr)\Bigl[\frac{2(2-\alpha)}q-\frac14+\frac\epsilon{48}\Bigr].
-$$
-
-由 $2^q$ 的凸性，$2^q\le4(1+\epsilon)$，即 $\alpha\le\alpha_1=(3+4\epsilon)/(4(1+\epsilon))$。第一个因子在 $\alpha\ge\frac34(1-\frac\epsilon{12})$ 时关于 $\alpha$ 递减，方括号也关于 $\alpha$ 递减，所以把 $\alpha$ 换成 $\alpha_1$ 只会使右边变小。代入 $\alpha_1$ 与 $q=2+\epsilon$，有 $\mathcal D=(24+27\epsilon-\epsilon^2)/(16(1+\epsilon))$，方括号为 $(96+62\epsilon-9\epsilon^2+\epsilon^3)/(48(1+\epsilon)(2+\epsilon))$，$\tau=1.05\,(3+\epsilon)/(9(2+\epsilon))$。乘以 $9216(1+\epsilon)^2(2+\epsilon)$ 后，$\mathcal N\ge\tau\mathcal D^2$ 成为
-
-$$
-9(3+4\epsilon)(4+\epsilon)(96+62\epsilon-9\epsilon^2+\epsilon^3)\ge4.2\,(3+\epsilon)(24+27\epsilon-\epsilon^2)^2 ,
-$$
-
-左边减右边等于 $3110.4+4363.2\,\epsilon-937.8\,\epsilon^2-1378.8\,\epsilon^3+61.2\,\epsilon^4+31.8\,\epsilon^5$，在 $0\le\epsilon\le1$ 时不小于 $3110.4+(4363.2-2316.6)\epsilon>0$。
-
-这样，在 $\frac{3+\sqrt3}2\le M\le2\sqrt3$ 时有 $M-U\ge\tau(M-3)^2$，特别地 $U\le M$。最后由它推出第五步的不等式。记 $d_*=|M-3|/3\le0.2114$，第五步已把问题化到 $d=d_*$ 的情形。二项式级数给出 $\varkappa(d_*)-1=\sum_{j\ge1}\binom{p'}{2j}d_*^{2j}$，其中 $\binom{p'}2=(q+1)/(2q^2)$，相邻系数之比 $(2j-p')(2j+1-p')/((2j+1)(2j+2))$ 在 $0$ 与 $1$ 之间，$j=1$ 时不超过 $\frac5{54}$（因为 $p'\ge\frac43$）。所以 $\varkappa(d_*)-1\le\frac{q+1}{2q^2}d_*^2\bigl[1+\frac5{54}\frac{d_*^2}{1-d_*^2}\bigr]\le1.005\,\frac{q+1}{2q^2}d_*^2$。令 $\xi=\frac2M(\varkappa(d_*)-1)$，则 $\xi\le1.005\,\frac{q+1}{9q^2}\cdot\frac{(M-3)^2}M$。这里 $(q+1)/q^2\le\frac34$，而 $(M-3)^2/M$ 在 $M\le3$ 时递减、$M\ge3$ 时递增，在区间两端分别小于 $0.17$ 与 $0.07$，所以 $\xi\le0.0143$。由中值定理，$(1+\xi)^q-1\le q\xi(1+\xi)^{q-1}\le1.0143^2\,q\xi$。于是
-
-$$
-U\bigl[(1+\xi)^q-1\bigr]\le M\cdot1.0143^2\,q\xi\le1.005\cdot1.0143^2\cdot\frac{q+1}{9q}(M-3)^2\le\tau(M-3)^2\le M-U ,
-$$
-
-即 $(1+\xi)^q\le M/U$（注意 $U>3-a>1$）。实空间一侧证毕。同前面一样由 Helly 定理可知，$3\le p\le4$ 时，落在 $L_p(m)$ 的同一个二维实仿射子空间内的有限多个点，在这个平面内有中心满足同一个界，无论点数多少。
-
-条件 $p\le4$ 不能去掉。取三个支集互不相交、范数为一的函数 $x_1,x_2,x_3$，则 $\Delta_p=2$。对它们的仿射平面内任一点 $z=\sum_i\nu_ix_i$（$\sum_i\nu_i=1$）有 $\|x_i-z\|_p^p=|1-\nu_i|^p+\sum_{j\ne i}|\nu_j|^p$，三者的平均是 $\frac13\sum_i\bigl(|1-\nu_i|^p+2|\nu_i|^p\bigr)$。函数 $\nu\mapsto|1-\nu|^p+2|\nu|^p$ 是凸的，所以这个平均不小于它在 $\nu=\frac13$ 处的值 $(2^p+2)/3^p$。因此 $\max_i\|x_i-z\|_p^p\ge\frac{1+2^{p-1}}{3^p}\Delta_p$。$p>4$ 时 $3^{p/2}<1+2^{p-1}$，所以右边严格大于 $\Delta_p/(1+2^{p-1})$，而环境空间中仍有中心满足后一个界。于是对 $p\ge3$，任意三点都有三角形内的中心满足界 $\Delta_p/(1+2^{p-1})$，当且仅当 $p\le4$。$2<p<3$ 时三角形内的中心是否满足这个界，这里没有讨论；那里的矩阵结论用的是环境空间中的极小中心。
-
-最后是矩阵一侧。这里用到一条文献结果，未在本书形式化：对同阶 Hermitian 矩阵 $H_1,H_2$，平面 $\mathbb R^2$ 上有一个正测度 $\mu_{H_1,H_2}$，使得对每个 $p>0$ 与一切实数 $y_1,y_2$ 有
-
-$$
-\operatorname{Tr}|y_1H_1+y_2H_2|^p=p(p+1)\int_{\mathbb R^2}|y_1u_1+y_2u_2|^p\,d\mu_{H_1,H_2}(u_1,u_2);
-$$
-
-由此，$S_p$ 中任意两个元素的张成等距于某个 $L_p(\mu)$ 的子空间（O. Heinävaara, *Tracial joint spectral measures*, [arXiv:2310.03227v1, Theorem 1.4 与 Corollary 1.5](https://arxiv.org/abs/2310.03227v1)）。设 $X_1,X_2,X_3$ 是同阶 Hermitian 矩阵，取 $H_1=X_1-X_3$、$H_2=X_2-X_3$。在实空间 $L_p(\mu_{H_1,H_2})$ 中取函数 $x_1=(p(p+1))^{1/p}u_1$、$x_2=(p(p+1))^{1/p}u_2$ 与 $x_3=0$。上式说明，各差 $x_i-x_j$ 的每个实线性组合的范数，都等于各差 $X_i-X_j$ 的同一组合的 Schatten 范数。对这三个函数用上面的结论，得到 $z=\sum_i\nu_ix_i$（$\nu_i\ge0$，$\sum_i\nu_i=1$）；再令 $Z=\sum_i\nu_iX_i$，则 $X_i-Z=\sum_j\nu_j(X_i-X_j)$ 的范数等于 $\|x_i-z\|_p$，所以 $\max_i\|X_i-Z\|_p^p\le\Delta_p(X)/(1+2^{p-1})$。一般的复矩阵换成 Hermitian 矩阵 $\begin{pmatrix}0&X\\X^*&0\end{pmatrix}$，这时 $Z$ 仍是同一形状，它的右上块是原列表的中心；过渡到 $S_p$ 的论证同前。所以 $3\le p\le4$ 时 $J_3(S_p)^p\le1/(1+2^{p-1})$，而下界 $J_3(S_p)\ge J_3(L_p)$ 已在指数二到三的推导末尾对每个 $p>1$ 得到。$p=3$ 与 $p=4$ 时这个等式前面已不依赖文献证出；$3<p<4$ 时的等式依赖上述文献结果。
+三点在指数三到四之间的常数、三角形内的中心与 $p \ge 4$ 的双侧界见子页[E.8.1.20.6](appendix-e-s08-s01-s20-s01-three-sites-and-in-triangle-centres.md)。
 
 **四点的四次情形：精确值（`手工推导`）。** $J_4(S_4)^4=9/56$。下界是 [@thm-appe-lp-jung-s4-four-lower]；上界是对每个四点列表都有 $F\le\frac9{56}\Delta_4(X)$。这段推导未形式化，不计入 Lean 验证。
 
@@ -839,5 +709,5 @@ $$
 对上面 $k=4$ 时见证中的四个矩阵 $u_i$，每一步都取等号：此时 $\mu_i=\frac14$、$F=2$、对 $i\ne j$ 有 $(u_i+u_j)^2=\frac23I$、$\bar A=0$、$\Theta=\frac14I$ 且 $W=\frac73F$。
 
 ::: {.problem #prob-appe-lp-jung-schatten title="精确 Schatten 半径与一般指数下的分离"}
-冻结界及其在环境空间中的推论给出 $k\ge2$ 时 $J_k(L_3)^3=(k-1)/(2(k+2))$，以及 $J_4(L_4)^4=3/20$、$J_5(L_4)^4=2/11$ 和 $J_4(L_6)^6\le3/64$。E.8.1.20.3 末尾的手工推导对每个实数 $p\ge2$ 与每个 $k\ge2$ 给出 $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$。矩阵空间一侧，冻结界给出 $J_4(S_4)^4\ge9/56>85153/532832>3/20$ 与 $J_4(S_6)^6\ge27/416>3/64$。E.8.1.20.5 末尾的手工推导给出八条结论，其中最后一条另用一条未在本书形式化的文献结果。对每个 $k\ge2$ 与每个满足 $2\le p\le3$ 的实数 $p$，$J_k(S_p)=J_k(L_p)$。对每个实数 $p\ge2$ 与每个 $k\ge2$，$J_k(S_p)^p\le(k-1)/(2(k+p-2))$，所以 $\sup_kJ_k(S_p)=\sup_kJ_k(L_p)=2^{-1/p}$。对每个 $k\ge4$，$J_k(S_p)>J_k(L_p)$ 在每个实数 $p>3$ 处成立，所以 $k\ge4$ 时两个常数相等当且仅当 $p\le3$。三点时 $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ 在每个实数 $p>4$ 处成立。$k\ge2$ 时 $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$。三点时 $J_3(S_4)=J_3(L_4)$。四点时 $J_4(S_4)^4=9/56$。因此在指数四下，矩阵常数大于实空间常数当且仅当 $k\ge4$。三点时 $J_3(S_p)=J_3(L_p)$ 对 $3<p<4$ 也成立，所以三点时两个常数相等当且仅当 $p\le4$。求 $J_4(S_6)$ 的精确值、$J_k(S_4)$ 在 $k\ge5$ 时的精确值，以及 $J_3(S_p)$ 在 $p>4$ 时的精确值。
+冻结界及其在环境空间中的推论给出 $k\ge2$ 时 $J_k(L_3)^3=(k-1)/(2(k+2))$，以及 $J_4(L_4)^4=3/20$、$J_5(L_4)^4=2/11$ 和 $J_4(L_6)^6\le3/64$。E.8.1.20.3 末尾的手工推导对每个实数 $p\ge2$ 与每个 $k\ge2$ 给出 $J_k(L_p)^p=(k-1)/(2(k-2+2^{p-1}))$。矩阵空间一侧，冻结界给出 $J_4(S_4)^4\ge9/56>85153/532832>3/20$ 与 $J_4(S_6)^6\ge27/416>3/64$。E.8.1.20.5 末尾与子页 [E.8.1.20.6](appendix-e-s08-s01-s20-s01-three-sites-and-in-triangle-centres.md) 的手工推导共给出九条结论，其中最后两条在子页上，另用一条未在本书形式化的文献结果。对每个 $k\ge2$ 与每个满足 $2\le p\le3$ 的实数 $p$，$J_k(S_p)=J_k(L_p)$。对每个实数 $p\ge2$ 与每个 $k\ge2$，$J_k(S_p)^p\le(k-1)/(2(k+p-2))$，所以 $\sup_kJ_k(S_p)=\sup_kJ_k(L_p)=2^{-1/p}$。对每个 $k\ge4$，$J_k(S_p)>J_k(L_p)$ 在每个实数 $p>3$ 处成立，所以 $k\ge4$ 时两个常数相等当且仅当 $p\le3$。三点时 $J_3(S_p)\ge3^{-1/2}>J_3(L_p)$ 在每个实数 $p>4$ 处成立。$k\ge2$ 时 $J_k(S_4)^4\le k(k-1)/(2(k+2)^2)$。三点时 $J_3(S_4)=J_3(L_4)$。四点时 $J_4(S_4)^4=9/56$。因此在指数四下，矩阵常数大于实空间常数当且仅当 $k\ge4$。三点时 $J_3(S_p)=J_3(L_p)$ 对 $3<p<4$ 也成立，所以三点时两个常数相等当且仅当 $p\le4$。对每个实数 $p\ge4$，$3^{-p/2}\le J_3(S_p)^p\le(1+2^{p-1})/3^p$，其中只有上界用到文献结果，两端只在 $p=4$ 时相等。求 $J_4(S_6)$ 的精确值、$J_k(S_4)$ 在 $k\ge5$ 时的精确值，以及 $J_3(S_p)$ 在 $p>4$ 时的精确值。
 :::
