@@ -6,7 +6,7 @@
 
 遵循与[附录 E](appendix-e.md) 一致的三层认识论诚实契约（验证边界见[附录 C](appendix-c.md)）：以下五条核心定理全部对应所钉提交中经 Lean 4 内核检查的定理声明；各节配套的有限状态手算例与 H.6 节在同一泛螺线管上串联五条定理的综合算例均明确标定为**手工推导**，绝不将跨模块的实例化联系冒充为单条自动导出的总定理，亦不将代数核包含关系夸大为热力学时间箭头或有效重构算法。
 
-H.7 至 H.9 另收三节手工推导的技术证明，分别服务于[第 38.5 节](ch39-s13-single-cosmic-field-and-indra-net.md)、[第 38.13 节](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)与[第 39.20 节](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)；它们不在上述五条 Lean 定理之列。
+H.7 至 H.11 另收五节手工推导的技术证明，依次服务于[第 38.5 节](ch39-s13-single-cosmic-field-and-indra-net.md)、[第 38.13 节](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)、[第 39.20 节](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)、[第 38.2 节](ch39-s02-relations-as-entities.md)与[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -390,3 +390,73 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 长为 $L$ 的偶重字上，旋转的最小多项式与特征多项式都是 $b_L=(x^L+1)/(x+1)$。在 $\mathbb F_2$ 上，$(x+1)^2g_N=(x^2+1)^{N+1}+x^{N+2}+x^N$ 等于 $(x^N+1)(x^{N+2}+1)$，当且仅当 $(x^2+1)^{N+1}=x^{2N+2}+1$，即 $N+1$ 是 $2$ 的幂。所以拆分要求 $N=2^m-1$。
 
 反过来，此时 $N$ 为奇数，$b_N$ 与 $b_{N+2}$ 互素，两条带的直和也由一个向量生成，最小多项式同为 $g_N$，故与 $T$ 共轭；它的阶是互素的 $N$ 与 $N+2$ 之积。
+
+---
+
+## H.10 黄金读数在第几级分开两数 {#sec-appendix-h-golden-readout-levels}
+
+第 $l$ 级读数 $\lfloor\varphi^l x\rfloor$ 只看得见 $x$ 落在哪一格 $[m/\varphi^l,(m+1)/\varphi^l)$。只有有限级读数的观察者，读到第几级才保证能把两数分开？本节证明[§38.2](ch39-s02-relations-as-entities.md)中黄金读数图之后的几句话（`手工推导`）。其中 $\varphi=(1+\sqrt5)/2$，$L_n$ 是卢卡斯数：$L_0=2$，$L_1=1$，$L_{n+1}=L_n+L_{n-1}$。要证的是：
+
+- 设 $0\le a<b$。若 $\varphi^l(b-a)\ge1$，第 $l$ 级分开两数；对任何 $l$，常数 $1$ 都不能再小，即使把前面各级一并用上；
+- 若还有 $b<1$、$b\ge\varphi^{-l}$，则 $\varphi^l(b-a)\ge\varphi^2/3$ 就保证第 $l$ 级或更早的某一级分开两数；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的；
+- $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种。
+
+把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便成为 $m\varphi^j$（$0\le j\le l$，$m\ge 1$），$[0,1)$ 成为 $[0,\varphi^l)$。小于 $\varphi^l$ 的 $m\varphi^j$ 必有 $j<l$，所以在这一段里可以允许一切 $j\ge 0$。不同 $j$ 的格界互不重合，因为 $\varphi$ 的非零整数次幂是无理数。若两数在第 $l$ 级及以前都不分开，它们就同在相邻两条格界之间的一个半开区间里。由取整即知，差至少为一格时第 $l$ 级必分开；取 $a=0$ 并让 $b$ 从下方趋于 $\varphi^{-l}$，可见常数 $1$ 不能再小。
+
+*上界。* 取 $n\ge 1$。Rayleigh（1894，§92a）指出：$0<x<1$ 为无理数时，任意两个相邻正整数之间恰有一个形如 $m/x$ 或 $m/(1-x)$ 的数。取 $x=1/\varphi$，则 $1-x=1/\varphi^2$，于是 $(n,n+1)$ 内恰有一个 $c=m\varphi^i$，$i\in\{1,2\}$。设 $c$ 到较近端点 $p\in\{n,n+1\}$ 的距离为 $t$，并记 $\beta=1/(3\varphi^2)$，则 $1-\beta=\varphi^2/3$。若 $t\ge\beta$，每一段至多长 $1-\beta$。若 $t<\beta$，记斐波那契数 $F_1=F_2=1$。对与 $i$ 同奇偶的 $j\ge i$，由 $\varphi^{-j}=(-1)^{j+1}(F_j\varphi-F_{j+1})$ 得 $\varphi^{-j}-F_j\varphi^{-i}\in\mathbb{Z}$，因此 $p+F_j\varphi^{j-i}(c-p)$ 是 $\varphi^j$ 的整数倍。这些点与 $c$ 在 $p$ 的同一侧，到 $p$ 的距离为 $r_jt$，$r_j=F_j\varphi^{j-i}$，相邻两个之比 $r_{j+2}/r_j=\varphi^2F_{j+2}/F_j$ 大于 $1$ 且不超过 $3\varphi^2$。取满足 $r_Jt<1$ 的最大 $J$，则 $r_Jt\ge\beta$。于是 $p$ 到 $c$ 的一段短于 $\beta$，相邻两点之间的一段短于 $1-\beta$，最后一段至多长 $1-\beta$。各段长都属于 $\mathbb{Z}[\varphi]$，而 $\varphi^2/3=(1+\varphi)/3$ 不属于它，所以每一段都严格短于 $\varphi^2/3$。条件 $b\ge\varphi^{-l}$ 排除了紧靠 $0$ 的第一格，结论得证。
+
+*常数最小。* 设 $M\equiv 6\pmod 8$。卢卡斯数模 $3$ 以 $8$ 为周期，依次为 $2,1,0,1,1,2,0,2$，故 $3\mid L_M$。取 $n+1=L_M/3$ 与 $l=M-2$，此时 $n+1<\varphi^l$。对 $0\le j<M$ 有 $L_M\varphi^{-j}=L_{M-j}-(-1)^j\varphi^{j-M}+\varphi^{-M-j}$。若 $j\ge 1$ 且某个 $m\varphi^j$ 落在 $(n,n+1)$ 内，则 $j\le M-3$，它到 $n+1$ 的距离 $s$ 等于 $\varphi^j$ 乘 $L_M\varphi^{-j}/3$ 的小数部分。当 $3\nmid L_{M-j}$ 时，小数部分至少为 $(1-\varphi^{-3})/3>0.254$，由 $s<1$ 得 $j\le 2$。当 $3\mid L_{M-j}$ 时，$j$ 是 $4$ 的倍数且 $M-j\ge 6$，小数部分大于 $0.98$，$s>1$，矛盾。取 $j=2$，由 $L_{M-2}\equiv 1\pmod 3$ 得 $s=\frac{\varphi^2}{3}(1-\sqrt5\,\varphi^{-M})$；由 $(n,n+1)$ 内只有一条 $j\in\{1,2\}$ 的格界，这就是其中唯一的格界。因此 $n+1$ 左侧有一段长为 $s$ 的空当，令 $M\to\infty$ 即知 $\varphi^2/3$ 不能再小。
+
+*读数串的个数。* 各级读数都随 $x$ 不减，不同的格给出不同的读数串。$[0,1)$ 内部没有第 $0$ 级的格界，第 $l\ge 1$ 级有 $\lfloor\varphi^l\rfloor$ 条，且彼此不重合，所以第 $0$ 至 $N$ 级共有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor$ 种读数串。由 $L_l=\varphi^l+(-1/\varphi)^l$，$l$ 为奇数时 $\lfloor\varphi^l\rfloor=L_l$，$l\ge 2$ 为偶数时 $\lfloor\varphi^l\rfloor=L_l-1$；再用 $\sum_{l=1}^{N}L_l=L_{N+2}-3$ 即得 $L_{N+2}-2-\lfloor N/2\rfloor$。这个数列收录于 OEIS A020956（下标为 $N+1$）。
+
+文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956).
+
+## H.11 旋转不变扩散的自主投影与平衡律分类 {#sec-appendix-h-autonomous-projection}
+
+本节证明[§39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-projected-diffusion-memory)中的分类：只看旋转不变扩散的一部分坐标，这些坐标何时能自行预测未来（手工推导）。
+
+**设定。** 取整数 $1\le k<d$，$Px=(x_1,\dots,x_k)$，$r=|x|$，扩散的生成元为
+
+$$
+Lf=c(r)\,x\cdot\nabla f+\tfrac12\sum_{i,j}\bigl[a(r)\delta_{ij}+b(r)x_ix_j\bigr]\partial_i\partial_jf .
+$$
+
+漂移 $c(r)x$ 与协方差 $\Sigma=a(r)I+b(r)xx^{\mathsf T}$ 在 $\mathbb R^d$ 上连续，$\Sigma$ 处处正定。设 $X$ 是以 $\pi$ 为平衡律的时齐平稳马尔可夫过程，路径连续，且对每个 $\varphi\in C_c^\infty(\mathbb R^d)$，$\varphi(X_t)-\varphi(X_0)-\int_0^tL\varphi(X_s)\,ds$ 是鞅。设 $\pi$ 旋转不变，或有几乎处处为正的密度。记 $T_tg(x)=\mathbb E[g(X_t)\mid X_0=x]$。要证下面两条等价：
+
+1. 对一切 $t>0$ 与有界可测的 $g$，$T_t(g\circ P)$ 几乎处处只依赖 $Px$；
+2. $a,b,c$ 都是常数，$a>0$，$b\ge0$，$2c<b$，且 $\pi$ 在 $b=0$ 时是高斯律 $N(0,\sigma^2I)$，$\sigma^2=a/(-2c)$，在 $b>0$ 时是密度正比于 $(a+br^2)^{-(n+d)/2}$ 的 Student 律，自由度 $n=1-2c/b$。
+
+满足 2 中不等式的每组常数都出现，条件 2 又不含 $k$，所以一个投影自主演化，每个秩的正交投影便都自主演化。$X$ 可逆时，第 1 条还等价于 $PX$ 在自身历史下是马尔可夫过程，这由 [@rem-ch39-projected-diffusion-memory] 的三时刻恒等式得到。
+
+**径向律。** 先设 $\pi$ 旋转不变，记 $m$ 为 $|x|$ 在 $(0,\infty)$ 上的分布，$A=a+br^2$，$\beta=cr+(d-1)a/(2r)$。对径向的 $\varphi$ 有 $L\varphi=\tfrac12A\varphi''+\beta\varphi'$。平稳性 $\int L\varphi\,d\pi=0$ 在分布意义下给出 $\tfrac12(Am)'-\beta m=C_0$，$C_0$ 为常数。于是 $Am$ 局部有界变差，$m$ 有局部有界的密度，$v=Am$ 局部利普希茨。取在原点附近恒为一的径向 $\varphi\in C_c^\infty(\mathbb R^d)$，得 $C_0=0$。所以 $v'=(2\beta/A)v$，$v$ 或恒为零，或处处为正。恒为零时 $\pi$ 集中于原点，而 $\int L\varphi\,d\pi=\tfrac12\Sigma(0):\nabla^2\varphi(0)$ 不恒为零，矛盾。故 $\pi$ 在原点以外有处处为正的密度 $p$，$v$ 正比于 $Ar^{d-1}p$。在 $\pi$ 的两种假设下，$\pi$ 零测集都是勒贝格零测集。
+
+**由第 1 条到常系数。** 对 $\pi$ 几乎每个起点 $x$，条件律 $\mathbb P_x$ 下上述过程对所有 $\varphi$ 同时是鞅，因为可取一族可数稠密的 $\varphi$。令 $\tau$ 为首次离 $x$ 达单位距离的时刻。取在该单位球上等于 $|w-x|^2$ 与 $|w-x|^4$ 的测试函数，球上有 $L|w-x|^2\le C$、$L|w-x|^4\le C|w-x|^2$，所以
+
+$$
+\mathbb E_x|X_{t\wedge\tau}-x|^2\le Ct,\qquad
+\mathbb P_x(\tau\le t)\le\mathbb E_x|X_{t\wedge\tau}-x|^4\le\tfrac12C^2t^2 .
+$$
+
+设 $f\in C_c^\infty(\mathbb R^k)$，$F=f\circ P$，$\widetilde F\in C_c^\infty(\mathbb R^d)$ 在该球上等于 $F$。两者沿路径只在 $\tau\le t$ 时可能不同，故 $T_tF(x)-F(x)-\mathbb E_x\int_0^tL\widetilde F(X_s)\,ds=O(t^2)$，除以 $t$ 并令 $t\to0$ 得极限 $LF(x)$。沿 $t=1/j$ 取极限，第 1 条使 $LF$ 几乎处处只依赖 $y=Px$。
+
+令 $f$ 在 $|y|<1$ 上依次等于 $y_1$ 与 $y_1^2$。前者给出 $c(r)y_1$，后者减去 $2c(r)y_1^2$ 后给出 $a(r)+b(r)y_1^2$，两者在 $|y|<1$ 时几乎处处只依赖 $y$。由富比尼定理，对几乎每个 $y$，隐藏坐标改变时 $r$ 取遍 $(|y|,\infty)$ 的几乎所有值，这里用到 $k<d$。取 $y_1\ne0$ 且 $y\to0$，知 $c$ 为常数。取 $y_1^2$ 不同的两个 $y$ 相减，知 $b$ 在 $r$ 大于两者长度时为常数，$a$ 随之为常数，再令两点都趋于零。正定性给出 $a>0$、$b\ge0$。这一步对 $k=1$ 同样有效。
+
+**解出平衡律。** 仍设 $\pi$ 旋转不变。系数为常数时，$v'=(2\beta/A)v$ 化为 $(a+br^2)p'=(2c-(d+1)b)\,r\,p$，解正比于 $e^{cr^2/a}$（$b=0$）或 $(a+br^2)^{-(n+d)/2}$（$b>0$，$n=1-2c/b$）。前者可积当且仅当 $c<0$，后者可积当且仅当 $n>0$，合起来就是 $2c<b$。同一方程说明概率流 $cxp-\tfrac12\operatorname{div}(\Sigma p)$ 处处为零，分部积分得 $\int L\varphi\,p\,dx=0$。若 $\pi$ 在原点另有质量 $m_0$，则 $\tfrac12m_0\,\Sigma(0):\nabla^2\varphi(0)=0$ 对一切 $\varphi$ 成立，故 $m_0=0$。
+
+**线性方程。** 设 $a>0$、$b\ge0$、$2c<b$ 为常数，取 Itô 方程 $dX=cX\,dt+\sqrt a\,dW+\sqrt b\,X\,dB$，$B$ 是独立于 $W$ 的一维布朗运动。它的生成元是 $L$，解为
+
+$$
+X_t=E_tx+M_t,\qquad E_t=e^{(c-b/2)t+\sqrt b\,B_t},\qquad M_t=\sqrt a\int_0^t\frac{E_t}{E_s}\,dW_s .
+$$
+
+给定 $B$ 时，$M_t$ 是协方差为 $a\int_0^t(E_t/E_s)^2ds\,I$ 的高斯向量，其中的积分与 $V_t=\int_0^tE_u^2du$ 同分布。因 $t^{-1}\log E_t\to c-b/2<0$，有 $E_t\to0$、$V_\infty<\infty$，所以从任意起点出发，$X_t$ 依分布收敛到 $\sqrt{aV_\infty}\,G$ 的律 $\nu$，$G$ 是独立的标准高斯向量。$\nu$ 旋转不变，且对该方程的半群 $S_t\varphi(x)=\mathbb E\,\varphi(E_tx+M_t)$ 不变，而 Itô 公式给出 $S_t\varphi-\varphi=\int_0^tS_sL\varphi\,ds$（$\varphi\in C_c^\infty$），对 $\nu$ 积分得 $\int L\varphi\,d\nu=0$，所以由上一段它就是第 2 条中的律。投影 $PX$ 满足同形的 $k$ 维方程，$S_t(g\circ P)(x)=\mathbb E\,g(E_tPx+PM_t)$ 只依赖 $Px$。
+
+**常系数时过程唯一。** 设 $\varphi\in C_c^\infty(\mathbb R^d)$ 的支撑在 $|x|\le K$ 内，$u_t=S_t\varphi$。在期望内求导，$\nabla u_t=\mathbb E[E_t\nabla\varphi(X_t)]$，二阶导数类似。$E_t$ 的各阶矩有限，而在 $\varphi(X_t)\ne0$ 处 $|E_tx|\le K+|M_t|$，所以 $u_t$、$\nabla u_t$、$\nabla^2u_t$、$x\cdot\nabla u_t$ 与 $\sum x_ix_j\partial_i\partial_ju_t$ 对 $x$ 有界，对有限时段内的 $t$ 一致；对 $u_t$ 用 Itô 公式，并注意 $S_hu_t=u_{t+h}$，得 $\partial_tu_t=Lu_t$。取截断 $\chi_R(x)=\chi(|x|/R)$，$\chi$ 光滑，在 $[0,1]$ 上为一、在 $2$ 以外为零，则 $L(u_t\chi_R)-\chi_RLu_t$ 对 $R$ 一致有界，且在 $|x|<R$ 上为零。
+
+由此得两个结论。其一，对以 $L$ 为生成元的鞅问题的任一从 $x$ 出发的解，$\mathbb E_x[u_{t-s}(X_s)]$ 对 $s\in[0,t]$ 的导数是 $\mathbb E_x[(\partial_su_{t-s}+Lu_{t-s})(X_s)]=0$，所以 $\mathbb E_x\varphi(X_t)=S_t\varphi(x)$，即 $T_t=S_t$。第 2 条因而推出第 1 条。其二，对任一平稳概率 $\pi$，令 $R\to\infty$ 得 $\int Lu_t\,d\pi=0$，故 $\int S_t\varphi\,d\pi$ 与 $t$ 无关，再令 $t\to\infty$ 得 $\int\varphi\,d\pi=\int\varphi\,d\nu$，平稳律唯一。
+
+以 $\nu$ 为平衡律的这个过程还是可逆的，所以满足 §39.2 的全部条件。概率流为零，故光滑的 $g,h$ 中只要有一个具紧支撑，就有 $\int g\,Lh\,d\nu=-\tfrac12\int\nabla g\cdot\Sigma\nabla h\,d\nu$。取 $\varphi,\psi\in C_c^\infty(\mathbb R^d)$，$0\le s\le t$，记 $u=S_s\varphi$、$w=S_{t-s}\psi$，则 $\int(w\,Lu-u\,Lw)\chi_R\,d\nu=-\tfrac12\int(w\,\Sigma\nabla u-u\,\Sigma\nabla w)\cdot\nabla\chi_R\,d\nu$。由上面的有界性，右端不超过 $\nu(|x|>R)$ 的常数倍，随 $R\to\infty$ 趋于零。于是 $\int S_s\varphi\,S_{t-s}\psi\,d\nu$ 不依赖 $s$，比较 $s=0$ 与 $s=t$ 得 $\int\varphi\,S_t\psi\,d\nu=\int\psi\,S_t\varphi\,d\nu$。
+
+最后处理 $\pi$ 只有几乎处处为正的密度、未假设旋转不变的情形。常系数已由上文得到，$L$ 与旋转对易，$\pi$ 对正交群的平均仍平稳且旋转不变，由此得 $2c<b$，再由平稳律唯一得 $\pi=\nu$。证毕。
+
+**矩。** Student 律的单个坐标在无穷远处的密度与 $|y|^{-n-1}$ 同阶，$q$ 阶绝对矩有限当且仅当 $q<n$。所以一个坐标的各阶矩都有限时，$b=0$，平衡律是高斯律。$n>4$ 时，$\mu_4/\mu_2^2=3(n-2)/(n-4)>3$。

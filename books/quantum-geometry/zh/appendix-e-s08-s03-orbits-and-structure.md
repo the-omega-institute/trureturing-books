@@ -404,6 +404,18 @@ E.8.2.2 中生成一族公平元的是求异部分（弦率 $-iH$），读出的
 
 三种选择复结构的论证使用不同输入。[@rem-appe-tomography-count] 用复合系统的局域层析计数。[@rem-ch39-axiom-omega-readings-classification] 在三维球面的读法中用二元性选出单胞时钟，[@rem-ch39-axiom-omega-one-clock-for-composites] 再用逐项列出的复合条件获得共同的时钟。这里使用有限维单块、母模型点的对易代数闭合和共同门的逐因子作用。
 
+**每个类恰有一个正交类时，隐藏群是全体单位标量（手工推导）。** 设 $V \neq 0$ 是有限维实内积空间，$K$ 是 $\mathrm{O}(V)$ 的任意子群，$s_K(x, y) = \sup_{k \in K}\langle kx, y\rangle$，$s_K = 0$ 的两个 $K$-轨道称为正交。假设每个单位向量的轨道恰有一个正交轨道。
+
+若单位向量 $f$ 被 $K$ 固定，取 $y$ 与它正交，则 $\langle f, y\rangle = 0$，$f$ 与 $-f$ 的两个不同的类都与 $y$ 的类正交，矛盾。所以 $K$ 没有非零固定向量。于是对 $K$ 的闭包作哈尔平均，$\int kx\,dk = 0$；若 $s_K(x, y) = 0$，连续函数 $\langle kx, y\rangle \le 0$ 的平均为零，故恒为零。记 $W_x = \operatorname{span} Kx$，与 $x$ 正交的单位向量恰是 $W_x^\perp$ 的单位球面，由假设它非空，且恰是一条 $K$-轨道。取其中的 $z$，则 $W_z = W_x^\perp$，再对 $z$ 用同一结论，$K$ 在 $W_x$ 的单位球面上也可迁。
+
+固定一个 $x$，记 $V_1 = W_x$、$V_2 = W_x^\perp$。任取非零的 $v_1 \in V_1$、$v_2 \in V_2$，令 $W = W_{v_1 + v_2}$。$K$ 在 $W$ 的单位球面上可迁，到 $V_i$ 的正交投影与 $K$ 对易，所以它在 $W$ 上是非零常数乘等距映射，像是 $V_i$ 的非零不变子空间，即 $V_i$。两个投影合成一个与 $K$ 对易的相似映射 $V_1 \to V_2$，它把 $v_1$ 送到 $v_2$。用其中一个等距映射把 $V_2$ 等同于 $V_1$，则 $V = V_1 \oplus V_1$，$K$ 对角作用；记 $D$ 为 $V_1$ 上与 $K$ 对易的线性算子全体，则对任意非零的 $v, w \in V_1$ 有 $d \in D$ 使 $dv = w$。
+
+$D$ 中的自伴算子 $S$ 使 $\langle Sv, v\rangle$ 在单位球面上为常数，所以是标量。因此对 $d \in D$，$d + d^*$ 与 $d^*d$ 都是实标量，非零的 $d$ 是等距映射的倍数，$D$ 是可除代数。反自伴的单位元素平方为 $-1$，彼此正交的反自伴元素反对易；若有两个彼此正交的反自伴单位元素 $i, j$，则 $1, i, j, ij$ 张成 $\mathbb{H}$，而与 $i, j, ij$ 都正交的单位元素 $l$ 既与 $ij$ 对易又与它反对易，不可能存在。所以 $D$ 是 $\mathbb{R}$、$\mathbb{C}$ 或 $\mathbb{H}$，这就是弗罗贝尼乌斯定理的论证。取单位向量 $e \in V_1$，$d \mapsto de$ 是 $D$ 到 $V_1$ 的等距同构。写 $ke = \rho(k)e$，则 $k(de) = d\rho(k)e$，即 $K$ 按右乘单位标量作用；由可迁性，全体单位标量都出现。
+
+反过来，设 $K$ 是 $D^2$ 上全体单位标量的右乘，$h = \bar{x}_1 y_1 + \bar{x}_2 y_2$。则 $\langle xq, y\rangle = \operatorname{Re}(\bar{q}h)$，$s_K(x, y) = \lvert h\rvert$。方程 $h = 0$ 的解 $y$ 构成一条右 $D$-直线，其单位向量恰是一条轨道。映射 $H(x) = (2x_1\bar{x}_2, \lvert x_1\rvert^2 - \lvert x_2\rvert^2)$ 把单位球面映满 $D \oplus \mathbb{R}$ 的单位球面，纤维是 $K$-轨道，且 $\langle H(x), H(y)\rangle = 2\lvert h\rvert^2 - 1$，所以以 $\arccos s_K$ 为距离时类空间是半径 $\frac{1}{2}$ 的球面，正交的类是对径点。
+
+$V = \mathbb{R}^4$ 时 $D = \mathbb{C}$，$K = \{\cos\chi + J\sin\chi\}$，$J^2 = -1$，$J^{\mathsf T} = -J$。以 $L_a$、$R_b$ 记左乘与右乘，反对称矩阵唯一地写成 $J = L_a + R_b$，$a, b$ 为纯虚四元数，$J^2 = -\lvert a\rvert^2 - \lvert b\rvert^2 + 2L_aR_b$。$L_aR_b$ 的迹为零，所以 $a = 0$ 或 $b = 0$，$K$ 是右迁移或左迁移中的一个圆周。左迁移中的圆周不被全体左迁移正规化，右迁移与左迁移对易，所以 [@rem-ch39-axiom-omega-readings-classification] 的条件 [L]（$K$ 在左迁移下正规）只留下右迁移中的圆周。
+
 **有限门下的平衡对易代数。** 在 $A\otimes B=\mathbb C^2\otimes\mathbb C^4$ 上取逐因子幺正门对，两边按同一顺序复合。设联合射影像 $K\leq\mathrm{PU}(2)\times\mathrm{PU}(4)$ 有限，$p:K\to G$ 为二能级因子的投影。用 $K$ 在 $\mathrm{SU}(2)\times\mathrm{SU}(4)$ 中的有限原像 $\widehat K$ 计算张量表示。标量相位对共轭作用无影响。若全复对易代数为 $\mathbb C\oplus M_2(\mathbb C)$，且两个极小中心投影的支撑秩均为 4，就称它为平衡的。此时归一化迹为 $\tau(z,M)=z/2+\operatorname{Tr}(M)/4$。
 
 若四维胞 $B$ 含有不变直线，就将其作用除以该直线的特征标，使 $B$ 的作用降到 $K$。对二重态 $L$，记 $T_L=\operatorname{End}_0(L)$，取无迹共轭作用。因 $\mathrm{PU}(2)\cong\mathrm{SO}(3)$，有限旋转群分类穷尽了 $G$ 的可能。旋转二面体群 $D_n$ 的阶为 $2n$，轴向符号在绕主轴的旋转子群上为 $+1$，在另一陪集上为 $-1$。平衡恰在下列情形成立。
