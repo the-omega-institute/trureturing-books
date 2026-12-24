@@ -585,7 +585,7 @@ $$
 
 ## 38.18.4 64 卦有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 极简双层门编码 {#sec-ch38-18-4}
 
-在严格重合处，两串门作用于旋量后给出同一终点，对切空间的作用却可以不同。要复现给定次序的作用，每道门该怎样编码？ 下文的编码在标量阿贝尔寄存器层与三维非阿贝尔旋子层同时达到各自信息论与群论的严格极小下界（`手工推导` / `NUM`，双层架构标 `MODEL`）：
+在严格重合处，两串门作用于旋量后给出同一终点，对切空间的作用却可以不同。要复现给定次序的作用，每道门该怎样编码？ 下文的编码在标量阿贝尔寄存器层与三维非阿贝尔旋子层在各自写明的编码与指令约定下，同时达到信息论与群论的严格极小下界（`手工推导` / `NUM`，双层架构标 `MODEL`）：
 
 1. **第一层（阿贝尔标量素数寄存器层——六素数阶乘视界 $M_6 = 30{,}030$ 与 `6` 组动爻翻转门）**：依据 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)，将内卦三爻 $(\alpha_1, \alpha_2, \alpha_3)$ 分配给前三颗素数 $\{2, 3, 5\}$（内素数阶乘 $M_3 = 30$），外卦三爻 $(\beta_1, \beta_2, \beta_3)$ 分配给紧随其后的三颗素数 $\{7, 11, 13\}$（外乘积 $7 \cdot 11 \cdot 13 = 1{,}001$），二者相乘恰为 [§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md) 的**六阶素数阶乘视界 $M_6 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = \mathbf{30{,}030}$**！令二元指数位 $a_k = \frac{1+\alpha_k}{2},\, b_k = \frac{1+\beta_k}{2} \in \{0, 1\}$，全体 $64$ 卦与 $30{,}030$ 的 $2^6 = 64$ 个无平方因子正约数建立零碰撞典范双射：
 
@@ -607,7 +607,7 @@ $$
    \widehat{\mathcal{G}}_{p_k} \;:=\; \left(\frac{1}{17 p_k},\; \frac{p_k}{17}\right), \qquad 17 N \;\longmapsto\; N' \;\mid\; 30{,}030\quad (17 \nmid N'),
    $$
 
-   从带令牌初态 $17 N$（$N \mid 30{,}030$）出发，阳爻（$p_k \mid N$）一步整除产出 $N/p_k$，阴爻（$p_k \nmid N$）跳过首条产出无平方因子态 $p_k N$，随后因 $17 \nmid N'$ 在第 `1` 拍末确定性停机并永久稳定（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）！因 $\dim_{\mathbb{F}_2}(\mathbb{Z}/2\mathbb{Z})^6 = 6$，少于 $6$ 个素数通道的无平方因子编码至多区分 $2^5 = 32 < 64$ 态，故**`6` 个素数通道（`12` 枚守卫分数）是阿贝尔标量层的信息论严格极小值**，至多 `6` 次动爻翻转（或经单条编译宏门 $\frac{N_2}{17 N_1}$ 一拍直达）遍历全部 $64$ 卦。
+   从带令牌初态 $17 N$（$N \mid 30{,}030$）出发，阳爻（$p_k \mid N$）一步整除产出 $N/p_k$，阴爻（$p_k \nmid N$）跳过首条产出无平方因子态 $p_k N$，随后因 $17 \nmid N'$ 在第 `1` 拍末确定性停机并永久稳定（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）！因 $\dim_{\mathbb{F}_2}(\mathbb{Z}/2\mathbb{Z})^6 = 6$，少于 $6$ 个素数通道的无平方因子编码至多区分 $2^5 = 32 < 64$ 态，故**`6` 个素数通道是无平方因子编码的信息论严格极小值**。要在此寄存器上一拍独立翻转任意一爻，须把 $17N$ 乘以 $\frac{1}{17p_k}$ 或 $\frac{p_k}{17}$，这十二个比值两两不同，而一枚分数只给出一个比值，故**`12` 枚守卫分数对逐爻独立翻转严格极小**。若每拍前重发令牌 $17$，且只求此寄存器上任意两卦可以互达，`7` 枚已够且不能再少（`手工推导`）：$d$ 维仿射子空间至多含 $2^d$ 个 $0/1$ 向量，故 $64$ 个指数向量的仿射维数至少为六，步进向量须张成这六维，而往返一圈又给它们一个非平凡的非负线性关系，故至少 $6+1$ 枚；优先表 $\left(\frac{1}{510510},\frac{13}{39270},\frac{11}{3570},\frac{7}{510},\frac{5}{102},\frac{3}{34},\frac{2}{17}\right)$ 把素因子依次读作二进制位，每拍恰作模 $64$ 加一。十二枚分数的寄存器则至多 `6` 次动爻翻转（或经单条编译宏门 $\frac{N_2}{17 N_1}$ 一拍直达）遍历全部 $64$ 卦。
 
    已知一次霍普夫读数，还须读几位寄存器才能辨认是哪一道门？取有理射影代表元 $q=2+i$，令 $x=H_{\alpha,\beta}(q)$。双侧门保持范数，故 $\lVert x\rVert^2=5$，归一化霍普夫读数为 $xix^*/5$。把 $q$ 归一化为 $\exp(i\phi/2)$，得到 $(\cos\phi,\sin\phi)=(3/5,4/5)$。记 $A,B$ 为两个体对角旋子的共轭旋转，$n=Ai$、$w=AB^{-1}i$。读数的五倍为 $3w+4(n\times w)$。从绝对值为 $3$ 和 $4$ 的带符号坐标可分别读出 $w$ 和 $n\times w$，进而恢复 $n$。$64$ 个地址分成 $16$ 组，每组四个，至少还须问两个是非问题。以 $N=30$ 为例，同组地址恰为 $30,455,715,2310$。读取“$2\mid N$”与“$7\mid N$”便能将四者逐一分开。对全部地址逐一代入上式，在原有六个素数中，能与这次光学读数一起辨认全部 $64$ 门的固定素数对恰为 $(2,7),(7,11),(7,13),(11,13)$。[霍普夫解码的推导与穷举核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264727901)
 
