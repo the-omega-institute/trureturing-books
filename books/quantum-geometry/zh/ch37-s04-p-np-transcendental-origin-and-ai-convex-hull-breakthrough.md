@@ -10,7 +10,7 @@
 
 ## 37.4.1 “一张无梯度的可查表”对比“本源明确知道要哪个答案”：单端盲搜屏障与双端测地锁线 {#sec-ch37-04-1}
 
-在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格支撑八分原胞正交三射线严格正格拉姆余量 $\frac{1}{4}$、自对偶腰点二阶有理射流与三阶幂零律、赫维茨十二射影核与模方 $5$ 素旋子、有理分数自动机单步唯一确定性与停机延步幂等稳定以及单纯两阶上边缘精确归零的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的 `OmegaMath` 冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格支撑八分原胞正交半步三射线严格正格拉姆余量 $\frac{1}{4}$、自对偶腰点二阶有理射流与三阶幂零律、赫维茨十二射影核与模方 $5$ 素旋子、有理分数自动机单步唯一确定性与停机延步幂等稳定以及单纯两阶上边缘精确归零的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的 `OmegaMath` 冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
 ::: {.theorem #thm-ch37-pnp-transcendence-creation-omega-axiom-free-anchors title="零公理正交三射线四分之一格拉姆余量、自对偶腰点射流与三阶幂零、赫维茨核与模方五素旋子、FRACTRAN 单步确定性与停机幂等稳定及两阶上边缘归零定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，横跨五个 `AURICOmega`（`OmegaMath`）模块，以下四组共八项冻结声明的官方声明级公理列表均为空（`declarations[<gid>].axioms = []`）并在各自精确绑定下严格成立：
