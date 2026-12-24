@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1590d03294793a9d482e37f543c1dd3b0af0b4e4",
-  "pinned_at": "2026-12-24T05:06:21Z",
+  "commit": "f33e71dffcaeb5307babb4bf5f97bf0819b9cba3",
+  "pinned_at": "2026-12-24T06:09:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11578,7 +11578,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/BalancedFillProbe",
       "name": "D5.S3.Combinatorics.Polycubes.BalancedFillProbe.balanced_fill_probe",
       "kind": "theorem",
-      "statement_id": "sha256:5010553a6f273aac4e0ed574c69f1b0a7dcc8fc0a02156fa9fd41bca573cfb3f",
+      "statement_id": "sha256:b489d31c8db482b02f744f06f3b87eab9f30a5e34227c0b0ce9250ef0644779d",
       "line": 242,
       "signature": "theorem balanced_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ (∀ i j, marginGap left right i = marginGap left right j → alignedCoordinate t j ≤ alignedCoordinate t i + 2) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ",
       "axioms": [
@@ -11591,7 +11591,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/BalancedFillProbe",
       "name": "D5.S3.Combinatorics.Polycubes.BalancedFillProbe.result",
       "kind": "theorem",
-      "statement_id": "sha256:5010553a6f273aac4e0ed574c69f1b0a7dcc8fc0a02156fa9fd41bca573cfb3f",
+      "statement_id": "sha256:b489d31c8db482b02f744f06f3b87eab9f30a5e34227c0b0ce9250ef0644779d",
       "line": 441,
       "signature": "theorem result : Not claim",
       "axioms": [
@@ -12021,6 +12021,19 @@
       "statement_id": "sha256:2a9593de6e903391a60260ee3d4e720de0c0ce571adab0f707fb40511ed5cc31",
       "line": 381,
       "signature": "theorem ordered_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ≤ 2*n+(bilateralAxes left right).card*(r : ℤ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/UniformMarginFill.uniform_margin_profile": {
+      "module": "D5/S3/Combinatorics/Polycubes/UniformMarginFill",
+      "name": "D5.S3.Combinatorics.Polycubes.UniformMarginFill.uniform_margin_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:eb6645bf38b4be2cf162fa05d65726960436bcca5d3f1cb90dd5e0dc8d97256f",
+      "line": 285,
+      "signature": "theorem uniform_margin_profile {d k : ℕ} {left right : Fin d → ℕ} (e : Fin k ≃ Axis left right) (D : ℕ) (g : ℤ) (hg : ∀ i, marginGap left right (e i) = g) (hA : (signFamily left right D).Nonempty) (hkD : (bilateralAxes left right).card ≤ D) : let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
