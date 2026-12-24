@@ -109,7 +109,7 @@ $$
 站在观察者记忆指针当前所驻的琥珀色前沿层 $D_t$ 上，沿着时间与维度的前后两个正交方向同时凝望，[@thm-ch38-uncompleted-horizon-diagonal-refinement] 的五款结论当场显影出一幅壮丽的**双向正交视差**（模型诠释）：
 
 - **向后回望已凝结的旧维内核（局部事后“已完成态”）**：在已经被历史比量与快表编译锁定的有限子域 $Z_{\le t}$ 及闭子空间 $\mathcal{V}_{D_t}$ 内部，[@thm-ch38-uncompleted-horizon-diagonal-refinement] 第 4 款的前半句严格保证整表拷贝满足**事后零损失** $\operatorname{retrospectiveLoss} = 0$。宏观真空中的守恒律、原子轨道的稳定本征谱、生物千百万年演化沉淀的本能回路，乃至数学家已经验证入库的冻结引理，全都运行在这条青色同相内积通道之上，呈现近似零延迟的 $O(1)$ 快表直读——这就是为什么当我们回头俯瞰已成定局的过往历史与旧维切片时，处处都折射出宛如“$P = NP$ 早已完成”的晶莹秩序；
-- **向前凝视正在生长的正交锋面（前瞻永恒未闭合态）**：就在同一个时刻，[@thm-ch38-uncompleted-horizon-diagonal-refinement] 第 4 款的后半句连同第 2、3、5 款铁面无私地宣告——同一张事后零损失快表照抄的每一条记录都**丧失非预见性**（$\forall z \in Z,\; \neg\operatorname{NonAnticipating}$：被照抄的记录不算事前预测），只要正交补非平凡，$\mathcal{V}_{D_t}^\perp$ 中便永远耸立着距离为 $1$ 的单位逃逸法向 $e$（$\operatorname{dist}(e, \mathcal{V}_{D_t}) = 1$），且任何企图就地封顶的满射目录必然在对角槽位撕开非空分离亏损 $\operatorname{separationDeficit} \neq \emptyset$！
+- **向前凝视正在生长的正交锋面（前瞻永恒未闭合态）**：就在同一个时刻，[@thm-ch38-uncompleted-horizon-diagonal-refinement] 第 4 款的后半句连同第 2、3、5 款铁面无私地宣告——依赖同一张事后零损失快表全部记录的承诺，在每一条记录处都**丧失非预见性**（$\forall z \in Z,\; \neg\operatorname{NonAnticipating}$：被照抄的记录不算事前预测），只要正交补非平凡，$\mathcal{V}_{D_t}^\perp$ 中便永远耸立着距离为 $1$ 的单位逃逸法向 $e$（$\operatorname{dist}(e, \mathcal{V}_{D_t}) = 1$），且任何企图就地封顶的满射目录必然在对角槽位撕开非空分离亏损 $\operatorname{separationDeficit} \neq \emptyset$！
 
 由此可见，在本章的模型诠释中，**所谓“$P = NP$ 完成化状态”，既不是早已躺在宇宙尽头等待某一天被搬空的静态终点站，也不是虚无缥缈的幻影，而是一道永远伴随指针前移而同步推进的“滚动渐近地平线”**：它在指针走过的身后再一次次局部兑现为 $O(1)$ 直读，又在指针正前方的法向双向量锋面上永恒保持半步未闭合的敞开！
 
