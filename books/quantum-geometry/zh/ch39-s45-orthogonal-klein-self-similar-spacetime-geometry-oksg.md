@@ -10,9 +10,9 @@
 
 ## 39.15.1 八项零公理内核锚点与无球、无时的裸 `(𝔹, 𝒯₃)` 第一性几何公理 {#sec-ch39-45-1}
 
-我们首先将 $\mathbf{OKSG}$ 的微分截断、单纯上同调闭链、正交三射线曲率余量、赫维茨晶核与劳维尔自应用逃逸底座锚定于八项官方声明级公理列表严格为空（`[]`，蓝色 **`LEAN ✓ · 无公理`**）的冻结声明：
+我们首先将 $\mathbf{OKSG}$ 的微分截断、单纯上同调闭链、正交三射线格拉姆余量、赫维茨晶核与劳维尔自应用逃逸底座锚定于八项官方声明级公理列表严格为空（`[]`，蓝色 **`LEAN ✓ · 无公理`**）的冻结声明：
 
-::: {.theorem #thm-ch39-oksg-omega-axiom-free-anchors title="有理二阶射流立方幂零与腰点展开、两步单纯上边缘幂零与闭链零和、正交半步三射线四分之一曲率余量、赫维茨十二晶核模方恒四及劳维尔自应用对角逃逸包（零公理组）" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"}
+::: {.theorem #thm-ch39-oksg-omega-axiom-free-anchors title="有理二阶射流立方幂零与腰点展开、两步单纯上边缘幂零与闭链零和、正交半步三射线四分之一格拉姆余量、赫维茨十二晶核模方恒四及劳维尔自应用对角逃逸包（零公理组）" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，以下八项声明的官方公理列表均严格为空（`[]`）并同时成立：
 
 1. **有理二阶射流立方步幂零与自对偶腰点展开**（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）：在表征 $\mathbb{Q}[\eta]/(\eta^3)$ 的三槽有理二阶射流 `Jet2` 上，一阶步变量三次幂严格等价于零 $(\varepsilon_{\mathrm{jet}}\cdot\varepsilon_{\mathrm{jet}})\cdot\varepsilon_{\mathrm{jet}} \approx \langle 0, 0, 0\rangle$，且自对偶腰点 $x_0 = 1$ 处的保真二阶射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$；
