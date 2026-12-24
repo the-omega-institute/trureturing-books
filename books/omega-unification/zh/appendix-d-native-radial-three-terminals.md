@@ -126,7 +126,7 @@ $$
 214990848\,r x^4 z^4(xz+3z^2+3z-4)>0.
 $$
 
-这里用到 $3(4/5)^2+3(4/5)-4=8/25$。读数因此从 $r=1$ 处的三角形值严格上升，恰在至少一条臂为常数时取等。若臂还区分异陪集与同陪集异射线，三条臂相同时方向由本节末尾“相同的三条臂”判定，三条臂不同时任意有限强度的方向仍开放。[消元与固定边际后的导数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356321136)
+这里用到 $3(4/5)^2+3(4/5)-4=8/25$。读数因此从 $r=1$ 处的三角形值严格上升，恰在至少一条臂为常数时取等。若臂还区分异陪集与同陪集异射线，三条臂相同时方向由本节末尾“相同的三条臂”判定；三条臂不同时，只要六条边都在锥内，方向由下一节乘积界之后的一段判定。[消元与固定边际后的导数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356321136)
 
 同射线奖励也能沿一条三隐藏点链传播。设九条端臂与两条链边均为 $1+u_e\mathbf1_{=}$，$u_e\ge0$。展开各边后，按三端全分、仅指定一对相连及三端全连，将隐藏图的项分别记为 $D,B_{12},B_{13},B_{23},F$，其中每个无端分量可取十二种标签。设 $B=\sum B_{ij}$。在三条端边精确拟合原边际的条件下，裸图的全同概率至多 $9/200$，给出 $191F\le1096D-92B$。上面的全同倍率变为 $r=(D+B+F)D^2/\prod_{i<j}(D+B_{ij})$。将其分子减去分母，可展开成 $H+(6D-F)M$，其中 $H,M$ 是非负整系数多项式。因 $F<6D$，原有单调性给出 $q\ge q_\triangle$。删去三端后，沿正链边连通的每个隐藏分量都未以正端臂邻接全部三端，恰是取等条件。[正系数分解与取等支撑的复算规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362649919)
 
@@ -163,7 +163,7 @@ $$
 
 `ARGUED` 设 $(x,z)\ne(1,1)$ 在锥内且 $x\le4$，记 $L=(\log A,\log B,\log C)$。沿线段 $tL$（$0\le t\le1$）求导，$\frac d{dt}Q(tL)=\rho_0\log A+\rho_1\log B+\rho_3\log C$，偏导数取在 $tL$ 处。若 $\log A\le0$，由上面三个偏导数的比较与 $\log B\le0\le\log C$，右端不小于 $\frac13\lvert\rho_1\rvert\,(\log A-3\log B+2\log C)>0$。若 $\log A>0$，乘子 $(A^t,B^t,C^t)$ 留在上面的盒子里，$\rho_0>0$，右端三项都不小于零且第一项为正。两种情形导数都为正，积分得 $q=Q(L)>Q(0,0,0)=q_\triangle$。
 
-再看 $x\ge4$。有锥内拟合时 $X\ge1\ge Z$，各类的 $X^iZ^j$ 都不超过 $X^3$，而 $\sum_kn_ks_k=12(x+3z+8)^3$，所以全同类的概率 $p_0\ge s_0/(x+3z+8)^3$；同射线对的边际 $3p_0+p_1+p_2=\frac{69}{200}$ 又给出 $p_0<\frac{23}{200}$。$x\ge11$ 时 $200s_0-23(x+3z+8)^3\ge200x^3-23(x+11)^3>0$，两者矛盾。`CERT` $4\le x\le11$、$0\le z\le1$ 时，把这个矩形分成 $814$ 个盒，每个盒上拟合出的端边都满足 $Z>1$ 或 $X+Z<2$，不在锥内。这里的恒等式、$N_k$ 的展开、$P_a$ 与 $P_b$ 的非负性（Bernstein 系数，有理数运算）、乘子盒（有理数分盒）以及两处对拟合根的包围（带外向舍入的球算术与 Krawczyk 判别）由同一个程序复算。三条臂互不相同且区分三类关系时，方向仍未判定。[对称臂的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/native-symmetric-arm-certificate.py)
+再看 $x\ge4$。有锥内拟合时 $X\ge1\ge Z$，各类的 $X^iZ^j$ 都不超过 $X^3$，而 $\sum_kn_ks_k=12(x+3z+8)^3$，所以全同类的概率 $p_0\ge s_0/(x+3z+8)^3$；同射线对的边际 $3p_0+p_1+p_2=\frac{69}{200}$ 又给出 $p_0<\frac{23}{200}$。$x\ge11$ 时 $200s_0-23(x+3z+8)^3\ge200x^3-23(x+11)^3>0$，两者矛盾。`CERT` $4\le x\le11$、$0\le z\le1$ 时，把这个矩形分成 $814$ 个盒，每个盒上拟合出的端边都满足 $Z>1$ 或 $X+Z<2$，不在锥内。这里的恒等式、$N_k$ 的展开、$P_a$ 与 $P_b$ 的非负性（Bernstein 系数，有理数运算）、乘子盒（有理数分盒）以及两处对拟合根的包围（带外向舍入的球算术与 Krawczyk 判别）由同一个程序复算。三条臂互不相同时的方向见下一节乘积界之后的一段。[对称臂的复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/native-symmetric-arm-certificate.py)
 
 ## 任意有限图的严格界 {#ou-native-radial-three-terminal-bound}
 
@@ -277,6 +277,22 @@ $$
 
 上确界也确实高于两棵星。`CERT` 取端点 $A,B,C$ 与隐藏点 $h_1,\ldots,h_4$，端点之间不连边。三条硬臂 $Ah_1$、$Bh_2$、$Ch_3$ 都取 $(2,1,0)$。其余边都写成 $(x,1,z)$：$h_1h_3$ 取 $z=0$，$h_1h_2$、$h_2h_3$、$h_1h_4$、$h_3h_4$、$Ch_1$、$Ah_2$、$h_2h_4$、$Bh_4$ 取 $z=1$，其余点对不连边。后三条边的 $x$ 依次固定为 $1.19493254$、$1.90080605$、$1.48019918$，前六条边的 $x$ 留作未知数。每类三元组的权是这些未知数的多线性多项式，系数非负，所以在正的盒上，它和它的偏导数都夹在最低角与最高角的取值之间。在中心约为 $(4.4323893,6.1644189,5.4760655,3.8116584,5.3470946,1.2491813)$、半宽 $10^{-9}$ 的有理盒上，用有理数运算做 Krawczyk 判别，盒中恰有一组未知数使三张表精确成立。整个盒子都在径向锥内，并且 $0.0388555174<q<0.0388555177$，大于 $457/12000$。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/52be39425f306ec787ec7c10d9d12cc0e1f3b48c/experiments/ch39-omega-research/replay/radial-cone-three-terminal-bounds-certificate.py)
 
+上确界至少是 $129/3200$，而且这个值是有限图读数的极限。`ARGUED` 取 $n$ 个团顶点，两两连边 $(e^{\beta/n},1,1)$；三个隐藏点 $h_A,h_B,h_C$ 各与每个团顶点连边 $(e^{\gamma/n},1,1)$；每个端点只经一条臂连到自己的隐藏点。端点是叶子，所以三个隐藏点的联合律与臂无关；记 $\Lambda_h=(12\Pr(h_A=h_B)-1)/11$。把边 $(x,y,z)$ 看成十二条射线上的核，除以行和 $x+8y+3z$：它在每个陪集内均值为零的函数上的本征值是 $\lambda=(x-z)/(x+8y+3z)$，在各陪集上取常数而总均值为零的函数上的本征值是 $\mu=(x+3z-4y)/(x+8y+3z)$。若 $\Lambda_h\ge16/25$，令 $u=\Lambda_h^{-1/2}$，臂取 $(1+8u/5,\,1+u/10,\,1-4u/5)$。这条臂在锥内，$\lambda=u/5$、$\mu=-u/10$；每对端点的联合表相应的两个本征值是 $\Lambda_h\lambda^2=1/25$ 与 $\Lambda_h\mu^2=1/100$，正是目标表的值，所以三张表精确成立。团上是十二态平均场 Potts 模型，在 $\beta_c=\tfrac{11}5\ln11$ 处发生一级相变：无序相里三个隐藏点近似独立均匀，有序相里它们一同偏向团的优势射线，端点看到的是一棵星。在 $\beta_c$ 附近调 $\beta$ 使 $\Lambda_h=16/25$，这时臂恰为 $(3,9/8,0)\propto(8/3,1,0)$。当 $\gamma>\tfrac{11}{10}\ln49$ 时，$n\to\infty$ 的读数为
+
+$$
+q_\infty(\gamma)=\frac{2520+963\,\nu}{86400},\qquad \nu=\frac{e^{10\gamma/11}-1}{e^{10\gamma/11}+11}.
+$$
+
+令 $\gamma\to\infty$，$q_\infty(\gamma)$ 增到 $129/3200$，正是星形与均匀律的混合值。证明用到：记 $x$ 为团顶点落在十二条射线上的比例，在 $\beta_c$ 处函数 $-\sum_rx_r\ln x_r+\tfrac{\beta_c}2\sum_rx_r^2$ 在概率单纯形上恰有十三个最大点，即均匀点与十二个某一坐标为 $11/12$ 的点。`CERT` 这一步用外向舍入的区间运算核验。取有理参数的四个成员有 $18$、$30$、$54$、$102$ 个顶点，它们在 $\mathbb Q(\sqrt{\Lambda_h})$ 中精确复现三张表，读数依次约为 $0.0393064$、$0.0396351$、$0.0399859$、$0.0401780$，都高于七点图。沿这列图 $b\to0$，所以从 $q\le91/2000-17b/60$ 出发，单靠 $b$ 的一致下界压不低上端。[开关族的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/055b4c788f324ded6e7bede858ff9b611fcf7341/experiments/ch39-omega-research/replay/radial-cone-switch-family.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/055b4c788f324ded6e7bede858ff9b611fcf7341/experiments/ch39-omega-research/replay/radial-cone-switch-certificate.py)
+
+有限图律的混合还能更高。`CERT` 记 $P_{\mathrm u}$ 为三端独立均匀律，$P_{\mathrm s}$ 为三臂都取 $(2,1,0)$ 的星的端点律，$P_{\mathrm t}$ 为三边都取 $(2,1,0)$ 的端点三角形的律。混合 $\tfrac{12}{25}P_{\mathrm u}+\tfrac7{16}P_{\mathrm s}+\tfrac{33}{400}P_{\mathrm t}$ 精确复现三张表，$q=41/1000$。它能否由单个有限图逼近仍未定：上面的开关在有序相把与团强连的顶点并成一点，并在一起的两个端点恒同射线，所以这种开关只切得出星，切不出端点彼此分开的三角形成分。`ARGUED` 每条锥边可写成 $(x,y,z)=(x+z-2y)(1,0,0)+z(1,1,1)+(y-z)(2,1,0)$，系数非负。按每条边取哪一项展开配分和，删去常数边，收缩 $(1,0,0)$ 边。于是任一有限图的未归一化端点律都是若干 $(2,1,0)$ 多重图端点律的非负组合，其中端点可能被收缩到一起；对律为线性的不等式只需在这类图上检查。考察不等式
+
+$$
+24p_1+32p_2+2p_3+6p_5\ \ge\ 84q+9p_6 .
+$$
+
+`CERT` 它在 $P_{\mathrm u}$、$P_{\mathrm s}$、$P_{\mathrm t}$ 上取等号。`NUM` 它在全部 $32768$ 个六点简单图上成立，也在全部 $1048576$ 个五点、边重数至多为三的 $(2,1,0)$ 多重图上成立，随机与退火搜索都没有找到反例。若它对所有有限图成立，三张表下 $q\le41/1000$，上面的混合又说明混合律的上确界恰为 $41/1000$。它不是两端闭合性的分组形式、$T$ 展开各事件的非负性与上文三端约束的推论：`CERT` 有一个满足这些线性约束的伪律，使左边减右边等于 $-72/25$。[伪律的精确检查](https://github.com/the-omega-institute/trureturing-experiments/blob/055b4c788f324ded6e7bede858ff9b611fcf7341/experiments/ch39-omega-research/replay/radial-cone-switch-pseudo-law-check.py)
+
 同一展开也改进下端。`ARGUED` 对 $F_{AB}$ 取“三端两两不同”减“仅 $A,C$ 相等”，第四种函数得 $1$，第六种得 $2$，其余得 $0$。同样的读法给出 $w_O-w_{F_{AC}}+w_{G_{AC}}-w_{H_{AC}}\ge0$，其中 $O$ 为三端同陪集且两两异射线。对称化并代入三张表得 $a+b\le1/25$，即 $c\ge2b$。把 $4(1-25a-25b)\ge0$ 加到上文的左下式 $-12+75a+100b+300q\ge0$ 上，得 $q\ge2/75+a/12$；上文已有 $a>0$，所以 $q>2/75$。上文关于端边与顶点数的两条下端估计用的就是这条界。
 
 `ARGUED` 含一个隐藏点与三条直接端边的四点图里，这一连通率还给出每两条臂的必要条件。设六条边归一化为 $(x,1,z)$ 且 $x\ge1\ge z\ge0$，对隐藏臂 $a$ 记 $d_a=x_a+3z_a+8$、$\lambda_a=(x_a-z_a)/d_a$。对任意两个端点 $a\ne b$，
@@ -287,8 +303,31 @@ $$
 
 所以能补成目标表的臂满足 $\lambda_a\lambda_b\le1/25$，至多一条臂有 $\lambda>1/5$，即 $x>2z+2$。证明只数两条臂同时入选 $T$ 的事件。它要求两端都与隐藏点同射线，此时两臂各以 $1-z/x$ 的概率独立入选。再估计两端都与隐藏点同射线的概率 $P$。只留这两条臂时它等于 $x_ax_b/(d_ad_b)$；全图的联合律是这个两臂律乘以倾斜因子再归一化，倾斜因子等于这两端之间端边的权乘以第三端为中心、以隐藏点和这两端为叶的星和。三条边都满足 $x\ge1\ge z\ge0$ 的星和在三片叶子同射线时最大，端边的权也在同射线时最大，所以倾斜因子在该事件上取最大值，$P\ge x_ax_b/(d_ad_b)$。合起来，连通率不小于 $(1-z_a/x_a)(1-z_b/x_b)\,x_ax_b/(d_ad_b)=\lambda_a\lambda_b$。`CERT` 星和的这条最大性对十二个三端关系类逐一成立：把 $x=1+a$、$z=1-b$ 代入，差的每个系数在 $b\in[0,1]^3$ 上的伯恩斯坦系数都非负；例如两片叶子重合、第三片在另一陪集时，差是 $(x_3-1)(x_1x_2-1)+3(1-z_3)(1-z_1z_2)$。界能取到：三条臂同为 $(10/3,1,2/3)$ 或同为 $(26/11,1,2/11)$ 的裸星恰好给出三张目标表，每条臂都有 $\lambda=1/5$。上一段的 $(6,1,1)$ 臂有 $\lambda=5/17$，也被这条界排除。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/f6b8d026c9028fdef51ba3767c8b29651c5fe0da/experiments/ch39-omega-research/replay/native-arm-product-bound-certificate.py)
 
+`ARGUED` 有了乘积界，三条臂互不相同时，四点图同样不能低于三角值。设三条臂在锥内，两两满足 $\lambda_a\lambda_b\le1/25$。再记 $\mu_a=(x_a+3z_a-4)/d_a$，锥条件即 $\lvert\mu_a\rvert\le\lambda_a$ 且 $3\lambda_a\le1+2\mu_a$。对正权拟合的读数，三条臂都有 $\lambda_a\le1/5$ 时 $q-q_\triangle\ge\lambda_A\lambda_B\lambda_C/100$；若 $\lambda_A\ge1/5$，则 $q-q_\triangle\ge(1-\lambda_A)\lambda_B\lambda_C/400$。因此六条边都在锥内的精确拟合都有 $q\ge q_\triangle$，恰在某条臂为常数时取等；三条臂都非恒定时 $q>q_\triangle$。
+
+沿用上文的类名，把三端分属三个陪集的类记为 $J$，$s_X$ 为消去隐藏点后类 $X$ 的星和。读数只经由五个对数交比依赖于臂：
+
+$$
+\begin{aligned}
+L_E&=\log\frac{s_Es_J^2}{s_{G_{AB}}s_{G_{AC}}s_{G_{BC}}},\\
+L_{AB}&=\log\frac{s_{F_{AB}}s_J^2}{s_{G_{AB}}s_{H_{AC}}s_{H_{BC}}},\\
+L_O&=\log\frac{s_Os_J^2}{s_{H_{AB}}s_{H_{AC}}s_{H_{BC}}},
+\end{aligned}
+$$
+
+以及 $L_{AB}$ 的两个轮换。只依赖单个端对的因子在这五个比中消去，所以它们也等于拟合律 $p$ 的同名比（各类先除以重数），而三角律 $p_0$ 的五个比都是零。保持总质量与六个端对均值的方向张成五维空间，恰由这五个比的指数向量给出。以它们为列组成整数矩阵 $M$，则 $p-p_0=M\Delta$；只有最后一列移动 $O$，故 $q-q_\triangle=\Delta_O$。记 $\delta=p/p_0-1$、$\varphi(s)=s-\log(1+s)\ge0$、$\Gamma=M^{\mathsf T}\operatorname{diag}(1/p_0)M$。由 $L=M^{\mathsf T}\log(1+\delta)$ 解出 $\Delta$，得精确恒等式
+
+$$
+\begin{aligned}
+q-q_\triangle&=\eta\cdot L+\sum_k\omega_k\,\varphi(\delta_k),\\
+\delta&=\operatorname{diag}(1/p_0)\,M\Gamma^{-1}\bigl(L+M^{\mathsf T}\varphi(\delta)\bigr),
+\end{aligned}
+$$
+
+其中 $\eta$ 是 $\Gamma^{-1}$ 的最后一列，$\omega=M\eta$。$\omega_k$ 恰在六个 $F,H$ 类上为负，所以需要 $\delta$ 的上界。把每个星和 $s_X$ 换成 $s_X^\theta$（$0\le\theta\le1$），拟合律从三角律连续地走到 $p$，第二式对 $\theta L$ 成立；若一个含零的盒在右端的映射下对所有 $\theta$ 都落进自己的内部，$\delta$ 就始终留在盒中。再把星和写成谱形式，对三条弱臂与一条强臂两种情形，把 $L$ 精确分解为 $\lambda_A\lambda_B\lambda_C$ 或 $(1-\lambda_A)\lambda_B\lambda_C$ 乘以一个没有相消的表达式。`CERT` 在臂参数的六维盒上，用外向舍入的区间运算（对数用球运算）做分支定界：弱臂区域用 $33276$ 个盒，强臂区域用 $674267$ 个盒，每片叶子都验证不变盒并给出上面的下界；三角律的常数用 Krawczyk 判别包围。某条臂为常数时，上文的二邻点消元给出等号。[四点图下界的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/055b4c788f324ded6e7bede858ff9b611fcf7341/experiments/ch39-omega-research/replay/radial-cone-four-point-bound.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/055b4c788f324ded6e7bede858ff9b611fcf7341/experiments/ch39-omega-research/replay/radial-cone-four-point-certificate.py)
+
 ::: {.problem #prob-ou-native-radial-three-terminal-extrema title="固定三张端点表时的全图锐界"}
-在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？已知下确界落在 $[2/75,\,q_\triangle]$ 中，上确界落在 $[0.0388555,\,91/2000]$ 中：后者的下端由上文的七点图给出，$2/75$ 与 $91/2000$ 都来自三端约束，没有有限图取到它们。三臂均为 $(8/3,1,0)$ 的星形以 $0.64$ 的权重与三端独立均匀律混合，给出 $129/3200$；它是否为有限图读数的极限尚未证明。特别地，三角值能否被含三个非恒定隐藏臂且另有三条端点边的四点图进一步降低？三条臂相同时不能，见[同边缘的三角形](#ou-native-radial-three-terminal-triangle)一节；三条臂不同时未定；这时每两条臂须满足上文的乘积界 $\lambda_a\lambda_b\le1/25$。
+在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？已知下确界落在 $[2/75,\,q_\triangle]$ 中，上确界落在 $[129/3200,\,91/2000]$ 中：$129/3200$ 是上文开关族读数的极限，$2/75$ 与 $91/2000$ 来自三端约束，没有有限图取到它们。上确界是否大于 $129/3200$？上文的不等式若对所有有限图成立，会把上端压到 $41/1000$；有限图读数能否逼近混合值 $41/1000$ 也未定。含一个隐藏点与三条端点边的四点图不能把读数降到三角值以下，见上文乘积界之后的一段；隐藏点更多的图能否做到未定。
 :::
 
 ## 把正交事件接到平滑素数读数 {#ou-native-radial-three-terminal-prime-switch}
