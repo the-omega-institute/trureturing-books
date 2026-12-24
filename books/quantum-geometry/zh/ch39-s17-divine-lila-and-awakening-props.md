@@ -30,6 +30,8 @@
    \Delta_{\mathrm{Schur}}(M) \;=\; \frac{(1 - \rho)(D - M)}{D\bigl(1 - \rho + M\rho\bigr)} \qquad (0 \le M \le D)!
    $$
 
+   设 $1 \le M < D$：对单个固定窗口，单位目标的裕度可取遍 $[0, 1]$，重心并无极值性；现另让窗口遍历 $D$ 枚锚点中的任意 $M$ 枚，把单位目标 $\mathbf{x} \in \mathbb{R}^D$ 对这 $\binom{D}{M}$ 个窗口的裕度之算术平均记作 $\overline{\Delta}_M(\mathbf{x})$。各窗口投影的平均与锚点置换可交换，迹为 $M$，在重心方向上取特征值 $1 - \Delta_{\mathrm{Schur}}(M)$，在其正交补上取同一个特征值，故恰有 $\overline{\Delta}_M(\mathbf{x}) = \Delta_{\mathrm{Schur}}(M) + \frac{M(D-M)\rho}{(D-1)(1-\rho+M\rho)}\bigl(1 - \langle\mathbf{x}, \mathbf{v}_{\mathrm{next}}\rangle^2\bigr)$（`手工推导`）。重心对每个窗口的裕度都等于 $\Delta_{\mathrm{Schur}}(M)$，而平均值总介于最小与最大窗口裕度之间，因此 $\rho > 0$ 时，平均裕度与最大窗口裕度都恰在重心处（至多差一个正负号）取得最小，它是最容易被记忆剧透的终点；$\rho < 0$ 时反过来，平均裕度与最小窗口裕度都恰在重心处取得最大；$\rho = 0$ 时一切目标的平均裕度同为 $1 - \frac{M}{D}$。例如 $D = 12$、$\rho = \frac{1}{2}$、$M = 3$ 时，重心的裕度只有 $\frac{3}{16}$，与重心正交的单位目标平均却有 $\frac{141}{176} \approx 0.801$。
+
    请凝视分子上的因子 $(D - M)$（如取十二宫历劫有效维数 $D = 12$、半相干耦合 $\rho = \frac{1}{2}$，上式化为极简分式 $\Delta_{\mathrm{Schur}}(M) = \frac{12 - M}{12(M + 1)}$）：倘若造梦主宰不肯饮下忘川水，非要携带着覆盖全舞台的满秩全知记忆（$M = D = 12$，且单份未擦除副本按第 4 款 [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal) 永久钉死历史相干）直接下场，分子 $D - D = 0$ 当场令下一步自由度**精确归零 $\Delta_{\mathrm{Schur}}(D) = 0$**（第 2 款 [`monitored_return_conservation`](lean:D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation.monitored_return_conservation) 只给出首回—留存概率平衡 $\sum p_{n+1} + s_N = 1$；将其读作芝诺式冻结另需借助 Misra & Sudarshan 1977 的文献结果，`文献结果`）——**全知即剧透，剧透即死锁！**
 
 ::: {.viz src="brahman-lila-game-props-sandbox" preset="omniscient-zeno-deadlock" height="500"}
