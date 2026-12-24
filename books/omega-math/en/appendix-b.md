@@ -1,6 +1,6 @@
 # Appendix B Classical-to-OmegaMath Dictionary and Evidence Ledger
 
-This appendix provides four rapid-reference ledgers across all six volumes: a symbol-and-concept dictionary translating classical ZFC + real analysis into the zero-axiom rational framework $\mathbf{Math}_\Omega$, a six-tier epistemic evidence stratification ledger, a map of the 3D interactive laboratories together with all static figures and the overview presentation deck, and the live monograph verification statistics compiled automatically from the pinned `trureturing@dev` commit [{commit}](trureturing:). For the complete module-by-module inventory, frozen declaration links, and empty-kernel replay checklist, see [Appendix A](appendix-a.md).
+This appendix provides four rapid-reference ledgers for the six volumes and the Continuation: a symbol-and-concept dictionary translating classical ZFC + real analysis into the zero-axiom rational framework $\mathbf{Math}_\Omega$, a six-tier epistemic evidence stratification ledger, a map of the 3D interactive laboratories together with all static figures and the overview presentation deck, and the live monograph verification statistics compiled automatically from the pinned `trureturing@dev` commit [{commit}](trureturing:). For the strict-library modules behind the six volumes, the paired axiom records of their core D5 theorems, and the empty-kernel replay checklist, see [Appendix A](appendix-a.md). The frozen declarations cited in the Continuation are linked where they are used.
 
 ## B.1 Classical-to-OmegaMath Symbol and Concept Translation Dictionary {#sec-om-appb-dictionary}
 
@@ -25,8 +25,8 @@ The lookup table below maps core concepts and symbols of classical ZFC + real/co
 | Turing tape, mutable byte arrays, and irreversible logic gates | Non-Abelian $\Omega$-FRACTRAN quaternion spinor divisibility gates (paired with zero-axiom `Mat2` Cayley–Hamilton and mod-$5$ rank-one splitting) | [Ch 16](ch16-omega-fractran-and-nonabelian-stack.md) |
 | External real clock $t \in \mathbb{R}$ and fixed background spacetime | Observer-internal rational structural time $\tau = \sum(\Delta\mathcal{I}_{\mathrm{Schur}} + \Delta b_1)$ and static-canvas memory split $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$ (`MODEL`) | [Ch 17](ch17-observer-universe-and-single-gradient.md) |
 | `noncomputable` `Mathlib.Real` carrying three classical axioms | The import closure of the selected strict library roots (`OmegaInit`, `OmegaMath`) replays in an empty kernel with no transitive axiom dependencies. This core is separated from classical analysis by the one-way shadow functor $\Pi_{\mathbb{R}}$ (`OmegaShadowBridge`) | [Ch 1](ch01-axiom-omega-and-cic.md), [Ch 18](ch18-zero-axiom-kernel-and-shadow-bridge.md) |
-| Finite instances of propositional logic, modular arithmetic, and mod-2 cohomology | Idempotent words, the five-prime ring modulo $2730$, and octahedral cochains on the finite code words $\{0,\dots,4095\}$ (one encoding, three different operations) | [Appendix D](appendix-d.md) |
-| An individual real number obtained from a Dedekind cut or Cauchy quotient | Computable streams of nested rational intervals with modulus $2^{-k}$, as in the Pell stream around $\sqrt2$; these give exactly the computable reals | [Appendix D](appendix-d.md#sec-om-appd-demarcation) |
+| Finite instances of propositional logic, modular arithmetic, and mod-2 cohomology | Idempotent words, the five-prime ring modulo $2730$, and octahedral cochains on the finite code words $\{0,\dots,4095\}$ (one encoding, three different operations) | [Ch 20](ch20-idempotent-projections-and-boolean-kernel.md), [Ch 21](ch21-crt-2730-and-limb-streams.md), [Ch 23](ch23-rational-circle-and-octahedral-cochains.md) |
+| An individual real number obtained from a Dedekind cut or Cauchy quotient | Computable streams of nested rational intervals with modulus $2^{-k}$, as in the Pell stream around $\sqrt2$; these give exactly the computable reals | [Ch 19](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-demarcation), [Ch 22](ch22-pell-interval-streams.md) |
 
 ## B.2 Six-Tier Epistemic Evidence Stratification Ledger {#sec-om-appb-epistemic-ledger}
 
@@ -941,7 +941,7 @@ Thus linear multiplicity in a trace residue and squared multiplicity in an appro
 
 ## B.3 Interactive 3D Laboratories and Media Coverage Map {#sec-om-appb-media-map}
 
-The six volumes are paired with **3D interactive laboratories**, **bespoke static figures (one for the Prelude and one for each numbered chapter)**, and the **bilingual `overview` presentation deck**. The table below summarizes the laboratories and the overview deck:
+The six volumes are paired with **3D interactive laboratories**, **bespoke static figures (one for the Prelude and one for each of Chapters 1–18)**, and the **bilingual `overview` presentation deck**. The Continuation proceeds through text, worked examples and tables. The table below summarizes the laboratories and the overview deck:
 
 | Media Code and Directory ID | Format | Core Themes and Experimental Cards | Primary Chapters |
 | :--- | :--- | :--- | :--- |
@@ -951,7 +951,7 @@ The six volumes are paired with **3D interactive laboratories**, **bespoke stati
 | **`OMEGA//ARC`** (`adelic-arithmetic-observer-lab`) | 3D interactive lab | Euclid prime escape and finite continued fractions, Adelic product closure and Hurwitz free group $F_3$, the halting scalar FRACTRAN trace and `Mat2` Cayley–Hamilton, observer static-canvas memory splits | [Ch 13](ch13-computable-arithmetic-horizon.md), [Ch 14](ch14-adelic-closure-and-hurwitz-primes.md), [Ch 16](ch16-omega-fractran-and-nonabelian-stack.md), [Ch 17](ch17-observer-universe-and-single-gradient.md) |
 | **`overview`** (`slides/overview`) | Bilingual slide deck (`zh` / `en`) | Executive panoramic briefing: three hidden bills, six-volume rational spine, empty-kernel audit and one-way shadow bridge, epistemic tiers, and reading paths | [Coda](coda.md) |
 
-The table below maps all **bespoke static figures** (one for the Prelude and one for each numbered chapter) alongside their paired interactive laboratories:
+The table below maps all **bespoke static figures** (one for the Prelude and one for each of Chapters 1–18) alongside their paired interactive laboratories:
 
 | Prelude / Chapter | Bespoke Static Figure Focus (One per Chapter) | Paired Lab / Deck |
 | :--- | :--- | :--- |
