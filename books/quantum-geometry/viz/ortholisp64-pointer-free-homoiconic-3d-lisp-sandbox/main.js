@@ -221,10 +221,14 @@ function mount() {
   const branchColors = [P.cyan, P.magenta, P.violet];
   const $ = (id) => document.getElementById(id);
   const stage = $('stage');
-  const handle = $('stageHandle');
   const title = $('stageTitle');
   const equation = $('equation');
-  const controls = $('stageControls');
+  const legend = $('legend');
+  if (TRV.figure || TRV.shot) legend.prepend(equation);
+  if (TRV.figure) {
+    stage.querySelector('.hud-tr').prepend($('stageControls'));
+    document.querySelector('.transport').append($('infoBtn'));
+  }
   const defaultCamera = { yaw: 0.22, pitch: 0.36, zoom: 1 };
   const scene = kit.solid(stage, { canvas: $('cv'), ...defaultCamera, wheel: false, onChange: () => paint() });
   let preset = CONS;
@@ -261,9 +265,8 @@ function mount() {
   // Set the lane centers in the camera plane, then keep each model's geometry in world space.
   function slots(pair) {
     const { W, H, cam, unit, cx, cy } = scene;
-    const top = TRV.thumbMode ? 0 : Math.max(title.parentElement.offsetTop + title.parentElement.offsetHeight,
-      controls.offsetTop + controls.offsetHeight) + 6;
-    const bottom = TRV.still ? 0 : (W < 430 ? 40 : 8);
+    const top = TRV.thumbMode ? 0 : title.parentElement.offsetTop + title.parentElement.offsetHeight + 8;
+    const bottom = TRV.thumbMode ? 0 : legend.offsetHeight + 20;
     const stacked = pair && W < H - top;
     const columns = pair && !stacked ? 2 : 1;
     const rows = stacked ? 2 : 1;
@@ -703,21 +706,36 @@ function mount() {
       renderRibbon();
       scene.refresh();
     });
-    const bits = Array.from({ length: 4 }, (_, j) => {
-      const bit = document.createElement('i');
-      bit.dataset.bit = shift + j;
-      return bit;
-    });
     const digit = document.createElement('b');
-    el.append(...bits, digit);
+    el.append(digit);
     $('ribbon').append(el);
-    return { el, bits, digit, shift, name };
+    return { el, digit, shift, name, color: branchColors[lane] || P.sigma };
   });
+
+  // The bit plane and its keyboard targets use the same sixteen equal-width fields.
+  const bitPlane = $('wordBits');
+  let packedWord;
+  function paintWord() {
+    if (!bitPlane.clientWidth || packedWord == null) return;
+    const dpr = TRV.fitCanvas(bitPlane);
+    const ctx = bitPlane.getContext('2d');
+    const pitch = bitPlane.width / 64;
+    ctx.clearRect(0, 0, bitPlane.width, bitPlane.height);
+    for (const { shift, color } of ribbonFields) {
+      for (let bit = shift; bit < shift + 4; bit++) {
+        ctx.fillStyle = (packedWord >> BigInt(bit)) & 1n ? color : TRV.alpha(color, 0.22);
+        ctx.fillRect(bit * pitch, 0, pitch - (bit % 4 === 3 ? 2 : 1) * dpr, bitPlane.height);
+      }
+    }
+  }
+  new ResizeObserver(paintWord).observe(bitPlane);
 
   function renderRibbon() {
     const word = preset === CONS ? SAMPLE_WORD : preset === LET ? letRun.words[tick] :
       preset === CROSS ? chiralityWords(...basis)[1] : preset === META ? metaWord(choice) : tiles[tick];
-    ribbonFields.forEach(({ el, bits, digit, shift, name }, i) => {
+    packedWord = word;
+    paintWord();
+    ribbonFields.forEach(({ el, digit, shift, name }, i) => {
       const value = nibble(word, BigInt(shift));
       el.disabled = preset !== CONS;
       if (el.disabled) el.removeAttribute('aria-pressed');
@@ -725,7 +743,6 @@ function mount() {
       el.classList.toggle('write', preset === LET && i >= 13 && (tick === 3 || tick === i - 12));
       el.title = name + ' · bits ' + shift + '–' + (shift + 3) + ' · ' + hex(value);
       el.setAttribute('aria-label', el.title);
-      bits.forEach((bit, j) => { bit.dataset.value = String((value >> BigInt(j)) & 1n); });
       digit.textContent = value.toString(16).toUpperCase();
     });
     $('wordName').textContent = preset === CROSS ? L('右括号', 'Right') : 'u64';
@@ -733,7 +750,7 @@ function mount() {
 
   function renderContent() {
     current = makeReadout();
-    $('infoBtn').title = L('依据', 'Evidence');
+    legend.classList.toggle('meta', preset === META);
     title.textContent = L(...presets[preset].title);
     $('metaControls').hidden = preset !== META;
     $('basisControls').hidden = preset !== CROSS;
@@ -760,6 +777,7 @@ function mount() {
     $('readouts').replaceChildren(...current.rows.map(([name, value], i) => {
       const row = document.createElement('div');
       if (i === 0) row.className = 'key';
+      else if (String(value).length > 12) row.className = 'wide';
       const label = document.createElement('dt');
       const content = document.createElement('dd');
       label.textContent = name;
@@ -767,6 +785,7 @@ function mount() {
       row.append(label, content);
       return row;
     }));
+    TRV.hudFit();
     scene.refresh();
   }
 
@@ -786,7 +805,7 @@ function mount() {
   });
   let opening = true;
   const cards = kit.cards($('presets'), {
-    presets, tour: $('tour'), noteEl: $('cardNote'),
+    presets, tour: $('tour'), noteEl: $('presetNote'),
     notes: Object.fromEntries(Object.entries(presets).map(([id, data]) => [id, data.note])),
     onPick(id) {
       clock.pause();
@@ -819,20 +838,16 @@ function mount() {
     clock.stepBy(1);
     scene.refresh();
   }
-  function setExpanded(value) {
-    stage.classList.toggle('is-expanded', value);
-    handle.setAttribute('aria-expanded', String(value));
-    handle.setAttribute('aria-label', value ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
-    handle.textContent = value ? '↙' : '⛶';
-    scene.refresh();
-  }
+  $('resetView').addEventListener('click', () => {
+    scene.view([defaultCamera.yaw, defaultCamera.pitch, defaultCamera.zoom], 250);
+  });
   function togglePlayback() {
     if (TRV.still) return;
     clock.toggle();
     scene.refresh();
   }
 
-  handle.addEventListener('click', () => setExpanded(!stage.classList.contains('is-expanded')));
+
   $('reset').addEventListener('click', () => seek(0));
   $('step').addEventListener('click', step);
   $('synthesis').addEventListener('change', (e) => {
@@ -860,51 +875,62 @@ function mount() {
       renderContent();
     });
   });
-  const drawerNode = $('drawer');
-  const declarationHref = drawerNode.querySelector('[data-axiom-free] a').href;
+  const drawer = $('drawer');
+  const declarationHref = drawer.querySelector('[data-axiom-free] a').href;
   const pinnedCommit = /\/blob\/([0-9a-f]{40})\//.exec(declarationHref)?.[1];
   if (pinnedCommit) $('lockCommit').textContent = pinnedCommit;
-  let returnFocus;
-  function openEvidence() {
-    clock.pause();
-    returnFocus = document.activeElement;
-    $('app').inert = true;
-    drawerNode.hidden = false;
-    $('closeInfo').focus({ preventScroll: true });
+  // Copy only the evidence boxes, preserving the publisher's pinned links.
+  function copyBox(box) {
+    const copy = box.cloneNode(true);
+    copy.removeAttribute('id');
+    for (const child of copy.querySelectorAll('[id]')) child.removeAttribute('id');
+    return copy;
   }
-  function closeEvidence() {
-    drawerNode.hidden = true;
-    $('app').inert = false;
-    returnFocus?.focus({ preventScroll: true });
-  }
-  $('infoBtn').addEventListener('click', openEvidence);
-  $('closeInfo').addEventListener('click', closeEvidence);
-  drawerNode.addEventListener('click', (e) => { if (e.target === drawerNode) closeEvidence(); });
-  drawerNode.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeEvidence();
-      return;
+  for (const box of $('evidence').querySelectorAll('.lean')) $('drawerBasis').append(copyBox(box));
+  for (const box of drawer.querySelectorAll('[data-featured]')) $('evidence').append(copyBox(box));
+
+  const theory = TRV.drawer({ drawer, open: $('infoBtn'), close: $('closeInfo') });
+  const appEl = $('app');
+  function syncDrawerModal() {
+    if (!drawer.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden', 'true');
+      clock.pause();
+    } else {
+      // TRV.drawer first tries to focus the opener while its parent is still inert.
+      const wasInert = appEl.inert;
+      appEl.inert = false;
+      appEl.removeAttribute('aria-hidden');
+      if (wasInert) $('infoBtn').focus({ preventScroll: true });
     }
-    if (e.key !== 'Tab') return;
-    const first = $('closeInfo');
-    const last = drawerNode.querySelector('#leanAnchors .lean:last-child a');
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  drawer.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key.toLowerCase() === 'e') theory.close();
   });
+  document.addEventListener('keydown', event => {
+    if (drawer.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1), active = document.activeElement;
+    if (!targets.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+    if (!drawer.contains(active) || active === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
   kit.keys({
     ...Object.fromEntries(Object.keys(presets).map((id, i) => [String(i + 1), () => cards.pick(id)])),
     ' ': (e) => { if (!e.repeat) togglePlayback(); },
     s: step, r: () => seek(0),
     ArrowLeft: () => clock.stepBy(-1), ArrowRight: step,
-    e: openEvidence,
-    Escape: () => { if (stage.classList.contains('is-expanded')) setExpanded(false); }
+    e: () => theory.open()
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
-  TRV.onLang(() => {
-    setExpanded(stage.classList.contains('is-expanded'));
-    renderContent();
-  });
+  TRV.onLang(renderContent);
 
   if (TRV.still) stage.classList.add('still');
   cards.pick(cards.initial(CONS));
