@@ -121,7 +121,27 @@ $$
 
 整个过程只用整数的加、减、乘，到归一化时才除以平方范数。经典写法把 $p/q$ 读成半角的正切，再借反正切把合成变成角度相加，$\pi$ 是在这一步为了给角度定标才进来的。群运算本身从未用到那把尺子，所以也不需要任何三角级数。
 
-省去 $\pi$ 的代价也应说清楚（`手工推导`）。$S^1(\mathbb{Q})$ 只收有理点，$60^\circ$ 对应的 $(\frac12,\frac{\sqrt3}2)$ 不在其中。群里能转回原处的点也很少：有限阶元素是 $\mathbb{Q}(i)$ 中的单位根，只有 $\pm1$ 与 $\pm i$，即第二章的四个点 $[0:1]$、$[1:0]$、$[1:1]$、$[-1:1]$。其余每个有理点反复自乘都不会回到起点。因此这个群精确地处理有理圆弧的合成，而不能替代整个实圆。
+省去 $\pi$ 的代价也应说清楚（`手工推导`）。$S^1(\mathbb{Q})$ 只收有理点，$60^\circ$ 对应的 $(\frac12,\frac{\sqrt3}2)$ 不在其中。群里能转回原处的点也很少。这件事同样不限于高斯整数：系数域只要特征为零、又不含整数以外的代数整数，二次代数的有限阶元素就能逐个列出。
+
+::: {.theorem #thm-om-appd-quadratic-finite-order title="判别式的相反数为平方时的全部有限阶元素" lean="D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_discr"}
+设 $K$ 是域，$\mathbb{Z}$ 在 $K$ 中整闭，即不同的整数在 $K$ 中仍不相同，且 $K$ 中每个首一整系数多项式的根都是整数。设 $a,b\in K$，沿用 [@thm-om-appd-quadratic-cayley-torus] 的记号 $L=K[\omega]$、$\omega^2=a+b\omega$、$\Delta=b^2+4a$。若 $s\in K$ 满足 $s\ne0$ 且 $s^2=-\Delta$，则对每个 $z\in L$，
+
+$$
+z\ \text{是有限阶元素}\iff z\in\{1,\,-1,\,J,\,-J\},\qquad J=\frac{2\omega-b}{s}.
+$$
+
+这里“有限阶”指 $z$ 的某个正整数次幂等于 $1$。
+:::
+
+::: {.proof}
+记迹 $T(z)=z+\bar z$。$z$ 为有限阶时 $\bar z$ 也是，所以 $T(z)$ 与 $N(z)$ 都是代数整数，由整闭性都是整数。幂次的增长再限制它们的大小：除 $\pm1$ 外，$(N,T)$ 只能是 $(-1,0)$、$(1,-1)$、$(1,0)$、$(1,1)$。对 $z=x+y\omega$ 有 $(sy)^2=4N-T^2$，四种情形的右边依次为 $-4,3,4,3$。$sy$ 的平方是整数，由整闭性 $sy$ 自己也是整数，而这四个数里只有 $4$ 是整数的平方，于是 $y=\pm2/s$，$z=\pm J$。完整证明由 Lean 内核检查。
+:::
+
+回到本章的圆（`手工推导`）。既约分数若是首一整系数多项式的根，分母只能是 $\pm1$，所以 $\mathbb{Z}$ 在 $\mathbb{Q}$ 中整闭。取 $K=\mathbb{Q}$、$a=-1$、$b=0$、$s=2$，则 $-\Delta=4=s^2$，$J=\omega=i$。定理列出的是整个 $\mathbb{Q}(i)$ 的有限阶元素，只有 $\pm1$ 与 $\pm i$；它们的范数都是 1，全在子群 $S^1(\mathbb{Q})$ 里，所以也就是圆群的全部有限阶元素。$1,-1,i,-i$ 依次来自第二章的四个点 $[0:1]$、$[1:0]$、$[1:1]$、$[-1:1]$。其余每个有理点反复自乘都不会回到起点。
+
+换一条二次曲线，能转回原处的点会变，可选的阶却很有限。在上述系数域上，$L$ 中有限阶元素的阶只能是 $1,2,3,4,6$，而且范数为 1、迹为 $-1,0,1$ 的元素恰好分别是全部 3 阶、4 阶、6 阶元素（[`orderOf_classification`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.orderOf_classification)）。哪些阶真的出现由判别式决定：有 4 阶元素当且仅当 $-\Delta$ 是 $K$ 中非零元的平方，有 3 阶元素、有 6 阶元素都当且仅当 $-3\Delta$ 是非零元的平方，有 $-1$ 以外的 2 阶元素当且仅当 $\Delta$ 是非零元的平方（[`exists_orderOf_iff`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.exists_orderOf_iff)）。
+
+$60^\circ$ 的点转六次回到原处。在 $\mathbb{Q}(i)$ 中 $-3\Delta=12$ 不是有理数的平方，所以没有 6 阶元素。改取 $a=-1$、$b=1$，则 $\omega^2=\omega-1$，$\omega=\frac{1+\sqrt{-3}}2$ 正是 $60^\circ$ 的点，$\Delta=-3$，$-3\Delta=9=3^2$。由 [`isOfFinOrder_iff_of_sq_eq_neg_three_mul_discr`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_three_mul_discr)，此时有限阶元素恰有六个：$\pm1$、$\pm\omega$、$\pm(\omega-1)$，它们都在范数一曲线 $x^2+xy+y^2=1$ 上，坐标 $(x,y)$ 为 $\pm(1,0)$、$\pm(0,1)$、$\pm(-1,1)$（代入为 `手工推导`）。可见 $60^\circ$ 属于另一条有理曲线的群。因此 $S^1(\mathbb{Q})$ 精确地处理有理圆弧的合成，而不能替代整个实圆。
 
 ## 23.2 八面体上的势、梯度与旋度 {#sec-om-appd-octahedral-complex}
 
@@ -269,16 +289,73 @@ $$
 
 双棱锥定理与 [@thm-om-appd-tripartite-exactness] 是两种不同方向的推广。前者允许任意系数和删面，但顶点必须排成两极加一圈；后者允许三组顶点任意多，那时一条棱可以夹在三个以上的面之间，已经不是曲面，系数则固定为 $\mathbb{F}_2$。八面体是两者的公共特例。
 
-::: {.remark #rem-om-appd-octahedral-cohomology title="六面环筒的分解与一般闭曲面的计数（手工推导）"}
-**保留面上的旋度可以任意指定。** 删去 $k\ge1$ 个面后，任给其余 $8-k$ 个面上的值，总可在一个被删的面上补一个值使总和为零，由 [@thm-om-appd-bipyramid] 第 3 款得到相应的棱赋值。所以 $d_1$ 限制到保留面上是满射；特别地，$d_1^{\mathrm{wh}}$ 映满 $\mathbb{F}_2^6$。
+以上旋度让每条棱对左面贡献 $+c(e)$、对右面贡献 $-c(e)$，要求相邻两面沿公共棱走向相反。不可定向的曲面做不到处处如此。把一个圆盘的边界沿同一条棱走两遍，得到只有一个顶点、一条棱、一个面的射影平面。这条棱的两侧是同一个面，走向又相同，旋度应为 $c+c=2c$，而不是 $c-c=0$。给每条棱添一个符号，就能同时处理两种曲面。
 
-**六面环筒。** 删去面 0 与面 7，核有 64 个元素，$H^1\cong\mathbb{F}_2$。下例算出 $d_1(2113)$ 恰在面 0 与面 7 上为 1，所以 $2113$ 代表唯一的非零类：
+::: {.definition #def-om-appd-signed-surface title="带符号旋度、可定向的相连类与棱图"}
+在 [@def-om-appd-linked-faces] 的数据上，再给每条棱 $e$ 指定一个符号 $\sigma(e)\in\{1,-1\}$。面的相连与 $\sigma$ 无关。
+
+1. 棱赋值 $c:E\to A$ 的**带符号旋度**是 $(\operatorname{curl}_\sigma c)(f)=\sum_{l(e)=f}c(e)-\sum_{r(e)=f}\sigma(e)\,c(e)$。$\sigma$ 恒为 $1$ 时它就是 $\operatorname{curl}c$。对 $S\subseteq F$，令 $Z_S^\sigma$ 为带符号旋度在 $S$ 以外处处为零的棱赋值构成的群。
+2. 相连类 $q$ 的一个**定向**是一组面上的符号 $\varepsilon:F\to\{1,-1\}$，使左面属于 $q$ 的每条棱 $e$ 满足 $\varepsilon(l(e))=\sigma(e)\,\varepsilon(r(e))$。有定向的相连类称为可定向，否则称为不可定向。不含 $S$ 中任何面的可定向相连类组成集合 $\mathcal{P}_S$，不含 $S$ 中任何面的不可定向相连类组成集合 $\mathcal{N}_S$。
+3. 若另有顶点集 $V$，每条棱 $e$ 有起点 $t(e)$ 与终点 $h(e)$，则顶点势 $\varphi:V\to A$ 的**梯度**是 $(\operatorname{grad}\varphi)(e)=\varphi(h(e))-\varphi(t(e))$。以 $V$ 为顶点、$E$ 为棱的图称为**棱图**。
+:::
+
+::: {.theorem #thm-om-appd-signed-second-cohomology title="带符号曲面删面后的二阶上同调" lean="D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology"}
+在 [@def-om-appd-signed-surface] 中设 $F$ 有限，$A$ 是任意加法交换群，$S\subseteq F$ 是任意一组面。为每个 $q\in\mathcal{P}_S$ 取定一个定向 $\varepsilon_q$。记 $B_S\subseteq A^{F\setminus S}$ 为全部带符号旋度限制到 $F\setminus S$ 所成的子群，$2A=\{2x:x\in A\}$。则存在群同构
+
+$$
+A^{F\setminus S}/B_S\;\cong\;A^{\mathcal{P}_S}\times(A/2A)^{\mathcal{N}_S},
+$$
+
+它对每个面赋值 $v:F\to A$，把 $v$ 在 $F\setminus S$ 上的限制所在的类送到
+
+$$
+\Bigl(\,\sum_{f\in q}\varepsilon_q(f)\,v(f)\Bigr)_{q\in\mathcal{P}_S},\qquad\Bigl(\,\sum_{f\in q}v(f)+2A\Bigr)_{q\in\mathcal{N}_S}.
+$$
+:::
+
+::: {.proof}
+让带符号的面 $(l(e),s)$ 与 $(r(e),\sigma(e)s)$ 经棱 $e$ 相连，沿一串这样的面传递，可以造出只在首尾两面取 $sx$ 与 $-tx$ 的旋度，$s,t$ 是首尾的符号。于是一类中各面的值都能搬到同一个面上：类中有被删的面，就由它吸收；类有定向，剩下的恰是定向和，至多差一个符号；类没有定向，某一串面从 $(f,1)$ 回到 $(f,-1)$，在 $f$ 上造出 $2x$，只剩总和模 $2A$。反过来，在不含被删面的类上，每条棱对定向和的两份贡献抵消，对总和的贡献是 $0$ 或 $2c(e)$，所以这些量在商群上确有定义。完整证明由 Lean 内核检查。
+:::
+
+含有被删面的相连类在右边不出现，对二阶上同调没有贡献。一阶的大小随之由计数得出。
+
+::: {.theorem #thm-om-appd-signed-first-cohomology-count title="带符号曲面删面后一阶上同调的计数" lean="D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.card_first_cohomology"}
+在 [@def-om-appd-signed-surface] 中设 $F$、$V$、$A$ 都有限，$S\subseteq F$ 是任意一组面。记 $\kappa$ 为棱图的连通分支数，$A[2]=\{x\in A:2x=0\}$。则每个顶点势的梯度都属于 $Z_S^\sigma$，当且仅当
+
+$$
+\bigl\lvert Z_S^\sigma/(Z_S^\sigma\cap\operatorname{im}\operatorname{grad})\bigr\rvert\cdot\lvert A\rvert^{\lvert V\rvert+\lvert F\setminus S\rvert}=\lvert A\rvert^{\lvert E\rvert+\kappa+\lvert\mathcal{P}_S\rvert}\cdot\lvert A[2]\rvert^{\lvert\mathcal{N}_S\rvert}.
+$$
+:::
+
+::: {.proof}
+梯度为零的势恰在棱图的每个连通分支上取常值，所以 $\lvert\operatorname{im}\operatorname{grad}\rvert=\lvert A\rvert^{\lvert V\rvert-\kappa}$。[@thm-om-appd-signed-second-cohomology] 给出 $B_S$ 的大小，从而给出 $\lvert Z_S^\sigma\rvert$；有限群中 $\lvert A/2A\rvert=\lvert A[2]\rvert$。约去公共因子，等式化为 $\lvert\operatorname{im}\operatorname{grad}\rvert=\lvert Z_S^\sigma\cap\operatorname{im}\operatorname{grad}\rvert$，也就是梯度全部落在 $Z_S^\sigma$ 中。完整证明由 Lean 内核检查。
+:::
+
+条件成立时，等式左边的商群就是删去 $S$ 后的一阶上同调 $H^1=Z_S^\sigma/\operatorname{im}\operatorname{grad}$。
+
+::: {.remark #rem-om-appd-octahedral-cohomology title="六面环筒的分解与一般闭曲面的计数（手工推导）"}
+**保留面上的旋度可以任意指定。** 删去 $k\ge1$ 个面后，任给其余 $8-k$ 个面上的值，总可在一个被删的面上补一个值使总和为零，由 [@thm-om-appd-bipyramid] 第 3 款得到相应的棱赋值。所以 $d_1$ 限制到保留面上是满射，这也是 [@thm-om-appd-signed-second-cohomology] 的特例：唯一的相连类含有被删的面，商群为零。特别地，$d_1^{\mathrm{wh}}$ 映满 $\mathbb{F}_2^6$。
+
+**六面环筒。** 删去面 0 与面 7，核有 64 个元素，$H^1\cong\mathbb{F}_2$。把 $\lvert V\rvert=6$、$\lvert E\rvert=12$、六个保留面、$\kappa=1$ 以及 $\mathcal{P}_S=\mathcal{N}_S=\varnothing$ 代入 [@thm-om-appd-signed-first-cohomology-count]，得 $\lvert H^1\rvert\cdot2^{12}=2^{13}$，阶同样是 2，其中梯度无旋由 [@thm-om-appd-bipyramid] 第 2 款给出。下例算出 $d_1(2113)$ 恰在面 0 与面 7 上为 1，所以 $2113$ 代表唯一的非零类：
 
 $$
 \ker d_1^{\mathrm{wh}}=\operatorname{im}d_0\;\sqcup\;(2113\oplus\operatorname{im}d_0).
 $$
 
-**一般闭曲面。** 设连通闭曲面有一个有限三角剖分，顶点、棱、面的个数为 $v,e,f$，欧拉示性数 $\chi=v-e+f$，系数取 $\mathbb{F}_2$。棱图连通，故 $\dim\operatorname{im}d_0=v-1$。所有的面相连，由 [@thm-om-appd-curl-range-relations] 第 1 款，$\dim\operatorname{im}d_1=f-1$，于是 $\dim\ker d_1=e-f+1$，$\dim H^1=(e-f+1)-(v-1)=2-\chi$。删去 $k\ge1$ 个面并保留全部顶点与棱，由 [@thm-om-appd-connected-face-removal]，核的维数增加 $k-1$，故 $\dim H^1=1-\chi+k$。球面 $\chi=2$，正好回到上面的 $0$ 与 $k-1$。
+**一般闭曲面。** 把连通闭曲面剖分成有限多个顶点、棱与圆盘面，欧拉示性数为 $\chi=\lvert V\rvert-\lvert E\rvert+\lvert F\rvert$。给每个面取定边界的走向，给每条棱取一个方向，使左面正向走过它；右面反向走过它时取 $\sigma(e)=1$，正向走过时取 $-1$。代入定理要用三个前提，它们来自曲面的几何，不在所引声明的陈述里。面的边界是闭合棱路，梯度沿它相加为零，所以梯度处处无旋。连通曲面去掉有限个顶点仍连通，所以所有的面相连。每个面的边界连通，相邻的面有公共棱，每个顶点又都在某个面的边界上，所以棱图连通，$\kappa=1$。此时唯一的相连类可定向，当且仅当曲面可定向；这也是几何事实，因为 $\varepsilon$ 正是在说把哪些面的走向反过来，才能使相邻两面沿公共棱处处反向。
+
+删去 $k\ge0$ 个面并保留全部顶点与棱。对任意有限加法交换群 $A$，[@thm-om-appd-signed-first-cohomology-count] 给出
+
+$$
+\lvert H^1\rvert=
+\begin{cases}
+\lvert A\rvert^{2-\chi}, & k=0\text{，曲面可定向},\\
+\lvert A\rvert^{1-\chi}\,\lvert A[2]\rvert, & k=0\text{，曲面不可定向},\\
+\lvert A\rvert^{1-\chi+k}, & k\ge1.
+\end{cases}
+$$
+
+对任意加法交换群 $A$，[@thm-om-appd-signed-second-cohomology] 相应给出 $H^2\cong A$、$A/2A$ 与 $0$。前两种情形的 $\lvert H^1\rvert$ 相等，当且仅当 $A$ 的每个元素都满足 $2x=0$。射影平面 $\chi=1$，取 $A=\mathbb{Z}/3$ 时 $A[2]=0$，得 $\lvert H^1\rvert=1$，若套用可定向的公式便会误得 $3$。系数取 $\mathbb{F}_2$ 时 $\lvert A[2]\rvert=2$，定向与否没有区别，不删面时 $\dim H^1=2-\chi$，删去 $k\ge1$ 个面时 $\dim H^1=1-\chi+k$。球面 $\chi=2$，正好回到上面的 $0$ 与 $k-1$。
 :::
 
 ::: {.example #ex-om-appd-curl-2113 title="上链 2113 的逐面旋度（NUM）"}
@@ -354,7 +431,7 @@ $$
 | 八面体球壳 $\mathcal{O}$ | 是，$32=32$ | 否，$256$ 个中只有 $4096/32=128$ 个 |
 | 六面环筒 $\mathcal{O}_{\mathrm{wh}}$ | 否，$64$ 对 $32$ | 是，$4096/64=64$ |
 
-后两行的计数由 [@thm-om-appd-bipyramid] 与 [@rem-om-appd-octahedral-cohomology] 推出，对 4096 个棱赋值逐一枚举得到同样的数（`NUM`）。它们还说明，不仅锥公式写不出来，任何替代它的同伦也会在某一阶失败（`手工推导`）。假如环筒上有映射 $h_1:C^1\to C^0$ 和保零的 $h_2:\mathbb{F}_2^6\to C^1$，对一切 $e$ 满足 $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$，代入 $e=2113$ 便得 $2113=d_0(h_1\,2113)$，与它不是梯度矛盾。球壳上一阶没有障碍，障碍移到了二阶：八个面旋度之和恒为零，所以只在一个面上取 1 的赋值不是任何棱赋值的旋度。留下的 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$ 由总和读出，这个比特记录的是整张球面，正如 $2113$ 记录的是那条环道。欧拉示性数也随之对上，球壳为 $1-0+1=2$，环筒为 $1-1+0=0$。
+后两行的计数由 [@thm-om-appd-bipyramid] 与 [@rem-om-appd-octahedral-cohomology] 推出，对 4096 个棱赋值逐一枚举得到同样的数（`NUM`）。它们还说明，不仅锥公式写不出来，任何替代它的同伦也会在某一阶失败（`手工推导`）。假如环筒上有映射 $h_1:C^1\to C^0$ 和保零的 $h_2:\mathbb{F}_2^6\to C^1$，对一切 $e$ 满足 $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$，代入 $e=2113$ 便得 $2113=d_0(h_1\,2113)$，与它不是梯度矛盾。球壳上一阶没有障碍，障碍移到了二阶：八个面旋度之和恒为零，所以只在一个面上取 1 的赋值不是任何棱赋值的旋度。留下的 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$ 由总和读出（[@thm-om-appd-signed-second-cohomology]），这个比特记录的是整张球面，正如 $2113$ 记录的是那条环道。欧拉示性数也随之对上，球壳为 $1-0+1=2$，环筒为 $1-1+0=0$。
 
 ## 23.4 相邻结果与证据边界 {#sec-om-appd-circle-cochain-boundaries}
 
@@ -369,9 +446,9 @@ $$
 ::: {.remark #rem-om-appd-circle-cochain-sources title="4096 的两种用法、文献来源与证据分层"}
 **编码对应（`MODEL`）。** $C^1$ 有 $2^{12}=4096$ 个元素，[第十九章](ch19-closed-4096-and-throat42-coinduction.md) 的闭合变换幺半群 $\mathcal{M}_{4096}$ 也恰有 4096 个字，两者可以用同一组 12 位整数书写。这只是两个有限集合大小相同。$C^1$ 在 $\oplus$ 下是交换群，每个元素都是自己的逆元；$\mathcal{M}_{4096}$ 在复合 $\star$ 下不交换，还含有不可逆元。因此任何双射都不能把一种运算变成另一种，本章关于核、像与上同调的结论也不涉及 $\star$。
 
-**文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本章的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。
+**文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本章的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。可定向与不可定向的闭连通流形，顶阶同调之别是经典结果，见 A. Hatcher（*Algebraic Topology*, Cambridge University Press, 2002, [第 3 章](https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf)，定理 3.26，第 236 页）；不可定向连通闭曲面二阶上同调的 $A/2A$ 由同章推论 3.28（第 238 页）与万有系数定理 3.2（第 195 页）合并得到。[@thm-om-appd-signed-second-cohomology] 是它们在有限组合数据上的对应形式，并允许多个相连类与任意删面。
 
-**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条与正文行内所引的第九章三条在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面与曲面删面两组的声明行记有官方 `axioms`，都在标准三公理之内；[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，圆群的有限阶元素、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。具体计数全部以 $\mathbb{F}_2$ 为系数。
+**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条与正文行内所引的第九章三条在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面、二次代数的有限阶元素、曲面删面与带符号曲面的上同调四组的声明行记有官方 `axioms`，都在标准三公理之内；[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，把有限阶元素的分类代入圆群与曲线 $x^2+xy+y^2=1$ 的步骤、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。八面体与环筒上的具体计数全部以 $\mathbb{F}_2$ 为系数，一般闭曲面的计数公式对任意有限加法交换群成立。
 :::
 
 两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一章](ch24-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。

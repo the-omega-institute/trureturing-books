@@ -181,19 +181,52 @@ $$
 分界表右侧的几格并非都同样遥远。有些已有现成答案，只是尚未接进这枚 12 位字；有些被一处已知的障碍挡住；余下的才是问题。下面每一项都先把已知的部分划出去。
 
 ::: {.problem #prob-om-appd-open-frontiers title="斜子空间与后承语义、区间流的内生分析、射流网格的收敛界（OPEN）"}
-1. **斜子空间、后承语义与幂对象。** 允许轴与轴混合，把乘子换成 $3\times3$ 的 $\mathbb F_4$ 矩阵，一枚变换便占 $18+6=24$ 位，此时每个非空仿射子空间都是某个幂等仿射映射的像。代价是投影不再唯一，而且即使两个像相交，乘积也未必给出交集：$Q(x)=(x_1+x_2,\,0,\,0)$ 与 $R(x)=(0,\,x_1+x_2,\,0)$ 都幂等，两个像只交于原点，$Q\circ R$ 的像却是整条第一轴（手工推导）。逐轴的情形则不同，像相交时乘积恰给出交集（见[第二十章](ch20-idempotent-projections-and-boolean-kernel.md#sec-om-appd-idempotent-logic)）。$\mathbb F_4^3$ 的线性子空间格不存在正交补（手工推导，见本题之后），因而不能照搬量子逻辑的正交模结构。单轴四态上的后承关系可取贝尔纳普的定义，它在 `00`、`11` 上还原为经典后承。待解决的是：能否在 $\mathcal M_{4096}$ 或其耦合扩张中，用字的复合连同一个统一的否定实现斜子空间的交与和（乘积的像总含于最左因子的像，所以除非一个像包含另一个，单凭复合两枚给定的投影得不到它们的和，而包含时和就是较大的那个像，用不着复合；$\mathcal B_8$ 的并也是借否定得到的），并使 $\mathcal B_8$ 的否定、$\kappa_6$ 的否定与复合 $\star$ 服从同一个后承关系；以及由有效喉口余代数组装的范畴带有何种幂对象，能否不借用外部幂集而得到。有效拓扑斯的经典构造（J. M. E. Hyland，“The effective topos”，载 *The L. E. J. Brouwer Centenary Symposium*, 165–216, 1982, [10.1016/S0049-237X(09)70129-6](https://doi.org/10.1016/S0049-237X%2809%2970129-6)）是对照的基准，不是答案。
-2. **区间流上的内生分析。** 可计算实数的四则运算与远离零的求逆在可计算分析中早有标准做法。待完成的是：在 $\mathcal S^{\mathrm{real}}_{42}$ 上只用流与逐级相交关系、不取外部商集，把这些运算连同积分与谱理论内生地建立起来，并给出形式化证明。收敛定理必须带显式的模；施佩克尔的例子表明，单调有界本身不足以给出可计算的极限。拓扑一侧，固定环筒的整系数一阶上同调就是 $\mathbb Z$，它模 $2$ 取余便给出 $\mathbb F_2$，细分不改变结果；待定的是每一层都开出新孔、空间随层数变化时的极限。
+1. **斜子空间、后承语义与幂对象。** 允许轴与轴混合，把乘子换成 $3\times3$ 的 $\mathbb F_4$ 矩阵，一枚变换便占 $18+6=24$ 位，此时每个非空仿射子空间都是某个幂等仿射映射的像。代价是投影不再唯一，而且即使两个像相交，乘积也未必给出交集：$Q(x)=(x_1+x_2,\,0,\,0)$ 与 $R(x)=(0,\,x_1+x_2,\,0)$ 都幂等，两个像只交于原点，$Q\circ R$ 的像却是整条第一轴（手工推导）。逐轴的情形则不同，像相交时乘积恰给出交集（见[第二十章](ch20-idempotent-projections-and-boolean-kernel.md#sec-om-appd-idempotent-logic)）。$\mathbb F_4^3$ 的线性子空间格不存在正交补（由 [@thm-om-appd-orthocomplement-classification] 代入维数 $3$，见本题之后），因而不能照搬量子逻辑的正交模结构。单轴四态上的后承关系可取贝尔纳普的定义，它在 `00`、`11` 上还原为经典后承。待解决的是：能否在 $\mathcal M_{4096}$ 或其耦合扩张中，用字的复合连同一个统一的否定实现斜子空间的交与和（乘积的像总含于最左因子的像，所以除非一个像包含另一个，单凭复合两枚给定的投影得不到它们的和，而包含时和就是较大的那个像，用不着复合；$\mathcal B_8$ 的并也是借否定得到的），并使 $\mathcal B_8$ 的否定、$\kappa_6$ 的否定与复合 $\star$ 服从同一个后承关系；以及由有效喉口余代数组装的范畴带有何种幂对象，能否不借用外部幂集而得到。有效拓扑斯的经典构造（J. M. E. Hyland，“The effective topos”，载 *The L. E. J. Brouwer Centenary Symposium*, 165–216, 1982, [10.1016/S0049-237X(09)70129-6](https://doi.org/10.1016/S0049-237X%2809%2970129-6)）是对照的基准，不是答案。
+2. **区间流上的内生分析。** 可计算实数的四则运算与远离零的求逆在可计算分析中早有标准做法，有理区间流的加、乘与避零求逆也已有建立在 Mathlib 上的冻结定理（见[第二十二章](ch22-pell-interval-streams.md#sec-om-appd-stream-arithmetic)）。待完成的是：在 `OmegaInit` 与 `OmegaMath` 之内，在 $\mathcal S^{\mathrm{real}}_{42}$ 上只用流与逐级相交关系、不取外部商集，把这些运算连同积分与谱理论内生地建立起来，并给出形式化证明。收敛定理必须带显式的模；施佩克尔的例子表明，单调有界本身不足以给出可计算的极限。拓扑一侧，固定环筒的整系数一阶上同调就是 $\mathbb Z$，它模 $2$ 取余便给出 $\mathbb F_2$，细分不改变结果；待定的是每一层都开出新孔、空间随层数变化时的极限。
 3. **射流网格与连续方程。** [第八章](ch08-dfinite-jets-and-cayley-unification.md)已给出任意阶射流环中的指数、三角与凯莱射流及其形式复合。待完成的是把形式射流与带有效误差界的区间流耦合起来，得到对可计算初等函数与特殊函数封闭的求导演算。对偏微分方程，线性差分格式的稳定性与收敛已有经典理论（P. D. Lax 与 R. D. Richtmyer，“Survey of the stability of linear finite difference equations”，*Comm. Pure Appl. Math.* **9**, 267–293, 1956, [10.1002/cpa.3160090206](https://doi.org/10.1002/cpa.3160090206)）；由 $R[\eta]/(\eta^3)$ 网格构造的具体格式能否对波动方程，特别是对非线性曲率流，给出显式误差界，仍待证明。
 :::
 
-第 1 项说 $\mathbb F_4^3$ 的线性子空间格没有正交补，理由只需数一次迹（手工推导）。所谓正交补，是一个颠倒包含关系的对合 $U\mapsto U^\perp$，满足 $U\cap U^\perp=0$ 与 $U+U^\perp=\mathbb F_4^3$。它必把一维子空间与二维子空间互换。一维子空间共 $21$ 个，记作 $P_1,\dots,P_{21}$；二维子空间也是 $21$ 个，恰为 $P_1^\perp,\dots,P_{21}^\perp$。令 $A_{ij}=1$ 当 $P_i\subseteq P_j^\perp$，否则 $A_{ij}=0$。颠倒包含关系的对合使 $P_i\subseteq P_j^\perp$ 等价于 $P_j\subseteq P_i^\perp$，所以 $A$ 对称。每个一维子空间含于 $5$ 个二维子空间，两个不同的一维子空间恰共同含于一个，因此
+第 1 项说 $\mathbb F_4^3$ 的线性子空间格没有正交补。所谓正交补，是一个颠倒包含关系的对合 $U\mapsto U^\perp$，满足 $U\cap U^\perp=0$ 与 $U+U^\perp=V$，这里 $V$ 是整个空间。标量只有有限多个时，哪些空间有正交补，答案是完整的。
 
-$$
-A^2=AA^{\mathsf T}=4I+J,
-$$
+::: {.theorem #thm-om-appd-orthocomplement-classification title="有限除环上正交补的存在" lean="D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_orthocomplement_iff"}
+设 $K$ 是有限除环，$V$ 是 $K$ 上的向量空间，不要求维数有限。$V$ 的子空间格上存在映射 $U\mapsto U^\perp$，使得
 
-其中 $J$ 是全一矩阵。全一向量是 $A$ 的特征向量，特征值为 $5$；在它的正交补上 $A^2=4I$，特征值只能是 $\pm2$。设两者的重数为 $a,b$，则 $\operatorname{tr}A=5+2(a-b)$ 是奇数，不会为零。于是有某个 $P_i\subseteq P_i^\perp$，与 $P_i\cap P_i^\perp=0$ 矛盾。
+1. $U\subseteq W$ 蕴含 $W^\perp\subseteq U^\perp$；
+2. $(U^\perp)^\perp=U$；
+3. $U\cap U^\perp=0$ 且 $U+U^\perp=V$，
 
-同样的计数适用于任意 $n$ 阶有限射影平面的配极：绝对点，即落在自己的像上的点，共有 $n+1+(a-b)\sqrt n$ 个。它若为零，$n$ 必是平方数 $m^2$，且 $m$ 整除 $m^2+1$，迫使 $m=1$，而射影平面的阶至少为 $2$。每个配极都有绝对点，这一般情形归属 R. Baer（`文献结果`，“Polarities in finite projective planes”，*Bull. Amer. Math. Soc.* **52**, 77–93, 1946, [10.1090/S0002-9904-1946-08506-7](https://doi.org/10.1090/S0002-9904-1946-08506-7)）。
+当且仅当 $\dim V\le1$，或者 $\dim V=2$ 且 $\lvert K\rvert$ 为奇数。
+:::
+
+::: {.proof}
+维数大于 $2$ 时，总有一维子空间 $U\subseteq U^\perp$，与第 3 条矛盾。维数为 $2$ 时，$U\mapsto U^\perp$ 把 $\lvert K\rvert+1$ 个一维子空间两两配对，没有一个留在原处，所以 $\lvert K\rvert+1$ 是偶数；反过来，个数为偶数时任意配对，再互换 $0$ 与 $V$，便得到所求的映射。维数不超过 $1$ 时，互换 $0$ 与 $V$ 即可。完整证明由 Lean 内核检查。
+:::
+
+代入 $K=\mathbb F_4$（手工推导）：$\mathbb F_4^3$ 的维数是 $3$，没有正交补；$\mathbb F_4^2$ 也没有，因为 $4$ 是偶数。
+
+维数大于 $2$ 时，障碍不只针对正交补。只要 $K$ 有限、$\dim V>2$，子空间格的每个反自同构，即自身与逆都颠倒包含关系的可逆映射 $U\mapsto U^\perp$，都有一维子空间 $U\subseteq U^\perp$，既不必假设它是对合，也不必假设它取补（[`exists_self_orthogonal`](lean:D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_self_orthogonal)）。
+
+三维时，若 $U\mapsto U^\perp$ 还是对合，这样的子空间可以数出来。$n$ 阶有限射影平面的每条直线上有 $n+1$ 个点，阶至少为 $2$；$\mathbb F_4^3$ 的 $21$ 个一维子空间与 $21$ 个二维子空间就是一个四阶射影平面的点与直线。平面的**配极**把点送到直线，并且 $p$ 落在 $q$ 的像上时，$q$ 也落在 $p$ 的像上；落在自己的像上的点称为**绝对点**。
+
+::: {.theorem #thm-om-appd-polarity-absolute-points title="配极的绝对点个数" lean="D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.absolute_point_count"}
+设 $n$ 是一个有限射影平面的阶，$\varphi$ 把每个点送到一条直线，且对任意两点 $p,q$，由 $p\in\varphi(q)$ 可推出 $q\in\varphi(p)$。记 $N$ 为满足 $p\in\varphi(p)$ 的点 $p$ 的个数。
+
+1. 若 $n$ 不是平方数，则 $N=n+1$。
+2. 若 $n=s^2$，$s$ 为自然数，则有自然数 $k$ 使 $N=s^2+1+2ks$，且 $2k+s\le s^2$。
+:::
+
+::: {.proof}
+数一次迹。对称性迫使 $\varphi$ 为双射。令 $A_{pq}=1$ 当 $p\in\varphi(q)$，否则为 $0$，则 $A$ 对称，且 $A^2=nI+J$，$J$ 是全一矩阵。$A$ 在全一向量上的特征值是 $n+1$，在与它正交的向量上只能是 $\pm\sqrt n$，两者的重数之和 $n^2+n$ 是偶数，重数之差也就是偶数 $2k$，所以 $N=\operatorname{tr}A=n+1+2k\sqrt n$，$k$ 是整数。$\sqrt n$ 为无理数时，$k$ 只能是 $0$；$n=s^2$ 时，逐条直线清点绝对点，便得到 $k$ 的上下界。完整证明由 Lean 内核检查。
+:::
+
+所以每个配极至少有 $n+1$ 个绝对点。在 $\mathbb F_4^3$ 的平面上，$n=4$、$s=2$，条件 $2k+2\le4$ 只留下 $k=0,1$，绝对点必是 $5$ 个或 $9$ 个（手工推导）。两种都会出现（手工推导，并经 `NUM` 枚举全部 $21$ 个点）：由 $x_1y_1+x_2y_2+x_3y_3=0$ 给出的配极，绝对点满足 $x_1^2+x_2^2+x_3^2=(x_1+x_2+x_3)^2=0$，恰是一条直线上的 $5$ 个点；由 $x_1y_1^2+x_2y_2^2+x_3y_3^2=0$ 给出的配极，绝对点满足 $x_1^3+x_2^3+x_3^3=0$，而非零元的立方都是 $1$，所以恰有两个坐标非零，共 $3\cdot3=9$ 个点。
+
+去掉对称性，仍留下一条同余式。设 $\varphi,\psi$ 都把点送到直线，且 $p\in\varphi(q)$ 蕴含 $q\in\psi(p)$，这样的 $\varphi$ 称为**对射**。它的绝对点个数 $a$ 满足 $n\mid(a-1)^2$（[`correlation_absolute_point_count`](lean:D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.correlation_absolute_point_count)）。因为 $n\ge2$ 不整除 $1$，$a$ 不会是 $0$；当 $n=4$ 时，这条同余式只说明 $a$ 是奇数（手工推导）。
+
+本节所引的四条声明都建立在 Mathlib 上，冻结记录的公理为 `propext`、`Classical.choice` 与 `Quot.sound`，不计入零公理。它们形式化的是经典结果（`文献结果`）。关于绝对点，P. Dembowski 的 [*Finite Geometries*](https://link.springer.com/book/10.1007/978-3-642-85820-6)（Springer, 1968，第 3.3 节，151–153 页）把上面的同余式和配极的一般计数式 $n+1+2r\sqrt n$（整数 $r\ge0$）归于 R. W. Ball（“Dualities of finite projective planes”，*Duke Math. J.* **15**, 929–940, 1948）与 Hoffman、Newman、Straus、Taussky（1956）；据同一节，配极至少有 $n+1$ 个绝对点、$n$ 不是平方数时恰有 $n+1$ 个，首先由 R. Baer 证明（“Polarities in finite projective planes”，*Bull. Amer. Math. Soc.* **52**, 77–93, 1946, [10.1090/S0002-9904-1946-08506-7](https://doi.org/10.1090/S0002-9904-1946-08506-7)）。平方阶的上界 $n\sqrt n+1$ 归于 M. Seib（“Unitäre Polaritäten endlicher projektiver Ebenen”，*Arch. Math.* **21**, 103–112, 1970, [10.1007/BF01220887](https://doi.org/10.1007/BF01220887)），据 A. Bishnoi、S. Mattheus 与 J. Schillewaert，“Minimal multiple blocking sets”（[arXiv:1703.07843v3](https://arxiv.org/abs/1703.07843v3)）。
+
+关于子空间格，C. Herrmann 与 M. S. Roddy 的定理 2.10（“Proatomic modular ortholattices: Representation and equational theory”，[arXiv:1501.02477v1](https://arxiv.org/abs/1501.02477v1)）描述了全部有限模正交格，有限维空间何时有正交补可由它推出；该文把这一描述归于 Baer 以及 G. Birkhoff 与 J. von Neumann。
+
+至于反自同构总有一维子空间 $U\subseteq U^\perp$，三维情形即有限射影平面的对射必有绝对点（据 Dembowski 第 3.3 节结果 1）；更高的有限维情形是 A. Devillers、J. Parkinson 与 H. Van Maldeghem 关于球面建筑的一条定理的特例（“Automorphisms and opposition in twin buildings”，[arXiv:1203.6172v1](https://arxiv.org/abs/1203.6172v1)，定理 1.2 与摘要）；所引声明的证明直接归约到一个三维子空间。
 
 这三个方向都从同一处边界出发：有限数据可以完整核对，生成规则可以逐步执行，而从规则通向极限的那一段必须另交证明。随后五章要做的，就是先把前两件事做扎实。第二十章从最简单的方程 $P\star P=P$ 开始。

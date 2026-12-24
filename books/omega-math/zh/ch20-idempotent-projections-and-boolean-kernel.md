@@ -367,7 +367,7 @@ $$
 D\cap(X+Y)=D,\qquad (D\cap X)+(D\cap Y)=\{0\}.
 $$
 
-一旦接纳斜线，交与和便不再满足分配律，布尔演算随之失效。线性子空间仍构成模格，但其中没有正交补，量子逻辑的正交模结构也不能照搬，理由见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)（`手工推导`）。八元核能服从经典逻辑，靠的正是只用彼此独立的坐标开关。
+一旦接纳斜线，交与和便不再满足分配律，布尔演算随之失效。线性子空间仍构成模格，但其中没有正交补：由 [@thm-om-appd-orthocomplement-classification]，有限域上维数大于 $2$ 的空间都没有正交补，这里的维数是 $3$（模律与这一步代入为 `手工推导`）。量子逻辑的正交模结构因此也不能照搬，详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。八元核能服从经典逻辑，靠的正是只用彼此独立的坐标开关。
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="文献归属与证据分层"}
