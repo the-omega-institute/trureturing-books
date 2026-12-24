@@ -661,7 +661,7 @@ $$
 C=\min\bigl\{\max_j\lvert w_j\rvert:\ w\in W_0,\ E^*X_{BC}E-T_1w\in\mathcal L+\mathcal D\bigr\}.
 $$
 
-则 $C>0$。若某个最优的 $w$ 给出互异的极限谱值，则 $t\to0$ 时 $V(t)=C/t^2+O(1)$，在 $\pm t$ 等权即达到这一精度。
+则 $C>0$。对可行的 $w$，把 $E^*X_{BC}E-T_1w$ 写成 $\mathcal L$ 与 $\mathcal D$ 中各一个元素之和，前者在四个 $\Pi_k$ 上的系数除公共平移外由 $w$ 唯一确定，称为极限谱值。若某个最优的 $w$ 给出互异的极限谱值，则 $t\to0$ 时 $V(t)=C/t^2+O(1)$，在 $\pm t$ 等权即达到这一精度。
 
 **下界。** 由 $\lvert\cos s-1+s^2/2\rvert\le s^4/24$ 与 $\int u^4\,d\mu\le t^2m_2$，
 

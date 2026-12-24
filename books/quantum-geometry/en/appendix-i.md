@@ -661,7 +661,7 @@ $$
 C=\min\bigl\{\max_j\lvert w_j\rvert:\ w\in W_0,\ E^*X_{BC}E-T_1w\in\mathcal L+\mathcal D\bigr\}.
 $$
 
-Then $C>0$. If some optimal $w$ gives distinct limiting spectral values, then $V(t)=C/t^2+O(1)$ as $t\to0$, and equal weights at $\pm t$ already achieve this accuracy.
+Then $C>0$. For a feasible $w$, write $E^*X_{BC}E-T_1w$ as an element of $\mathcal L$ plus an element of $\mathcal D$. The coefficients of the first on the four $\Pi_k$ are determined by $w$ up to a common shift, and we call them the limiting spectral values. If some optimal $w$ gives distinct limiting spectral values, then $V(t)=C/t^2+O(1)$ as $t\to0$, and equal weights at $\pm t$ already achieve this accuracy.
 
 **Lower bound.** From $\lvert\cos s-1+s^2/2\rvert\le s^4/24$ and $\int u^4\,d\mu\le t^2m_2$,
 
