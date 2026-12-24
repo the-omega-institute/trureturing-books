@@ -37,7 +37,7 @@ def draw(fig):
         horner = (r[0] + coefficients.get(k, 0), r[1], r[2])
     assert horner == jet
 
-    fig.text(250, 28, "*P* = *X*⁴ − 3*X*² + 5*X* + 7", size=17, anchor="middle", weight=600)
+    fig.text(250, 28, "*P* = *X*^{4} − 3*X*^{2} + 5*X* + 7", size=17, anchor="middle", weight=600)
     fig.text(250, 56, "*P*(2+*η*) = **21** + **25** *η* + **21** *η*²", size=17, anchor="middle", color="violet")
 
     slots = [
