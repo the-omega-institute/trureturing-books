@@ -6,6 +6,9 @@
 <title>TRUSS//RIGIDITY · 极小圆弧体三维刚性桁架与 K_N 新旧概念全连通剖分沙盘</title>
 <meta name="description" content="单位比较球面上的 N 个概念与它们之间的比较弧：全员两两比较 K_N 把关系剖分成共边的极小弧面体 ΔT_ε，格拉姆表锁死，桁架只剩整体转动；砍掉对角比较，只剩一圈 C_N，扰动一推它就保持边长剪切。计数 E(K_N) − (3N − 6) = (N − 3)(N − 4)/2 在 N = 3、4 为零，之后多出的比较落成棱上的角亏。Concepts on the unit comparison sphere and their comparison arcs: all-pairs comparison K_N triangulates the relations into edge-sharing minimal arc-bodies ΔT_ε, the Gram table locks and the truss can only turn as a whole; cut the diagonals and the bare cycle C_N shears under a push while every side keeps its length. The count E(K_N) − (3N − 6) = (N − 3)(N − 4)/2 vanishes at N = 3, 4; beyond that the extra comparisons land as hinge deficits.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
@@ -26,7 +29,7 @@
     </div>
   </header>
 
-  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">§29.11</span></h2>
       <div class="presets cards" id="presets">
@@ -107,6 +110,7 @@
 
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" type="button" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">格拉姆刚性：复矩阵 A、B 若 BᴴB = AᴴA，则有幺正矩阵 U 使 B = UA。页面把 N 个概念的布洛赫向量排成 3 × N 的列；全员两两比较给出整张格拉姆表 AᵀA，表不变，布局就只能整体转动，所以全员模式下扰动前后格拉姆表的最大差 max|ΔG| = 0。定理只保证 U 存在，不构造它：</span><span class="en">Gram rigidity: for complex matrices A, B with BᴴB = AᴴA there is a unitary U with B = UA. The page lines up the Bloch vectors of the N concepts as the columns of a 3 × N matrix; comparing all pairs gives the whole Gram table AᵀA, and with the table fixed the layout can only turn as a whole, so in all-pairs mode the largest Gram change under a push is max|ΔG| = 0. The theorem says U exists; it does not construct it: </span><a class="leanref" data-lean-gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" href="#" target="_blank" rel="noopener"><code>exists_unitary_mul_eq_of_conjTranspose_mul_eq</code></a></span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">纯态在单位球面上：2 × 2 厄米矩阵 M 由它的迹与布洛赫向量重建；若 tr M = 1 且 M² = M，则 ‖bloch M‖ = 1。页面给每个概念造 ρ = (I + r·σ)/2，核对 tr ρ = 1、ρ² = ρ，读回 |r| = 1：</span><span class="en">Pure states sit on the unit sphere: a 2 × 2 Hermitian M is rebuilt from its trace and its Bloch vector, and tr M = 1 with M² = M gives ‖bloch M‖ = 1. The page builds ρ = (I + r·σ)/2 for each concept, checks tr ρ = 1 and ρ² = ρ, and reads back |r| = 1: </span><a class="leanref" data-lean-gid="D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_geometry_of_isHermitian" href="#" target="_blank" rel="noopener"><code>bloch_geometry_of_isHermitian</code></a></span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">三锚格拉姆行列式：det G(u, v, w) = ‖u‖²‖v‖²‖w‖² + 2⟨u,v⟩⟨u,w⟩⟨v,w⟩ − ‖u‖²⟨v,w⟩² − ‖v‖²⟨u,w⟩² − ‖w‖²⟨u,v⟩²。页面取 C₁、C₂、C₃，两两内积 c = cos ε，得 det G₃ = 1 + 2c³ − 3c²；ε = 60° 时为 0.5：</span><span class="en">The three-anchor Gram determinant: det G(u, v, w) = ‖u‖²‖v‖²‖w‖² + 2⟨u,v⟩⟨u,w⟩⟨v,w⟩ − ‖u‖²⟨v,w⟩² − ‖v‖²⟨u,w⟩² − ‖w‖²⟨u,v⟩². The page takes C₁, C₂, C₃ with pairwise inner product c = cos ε, so det G₃ = 1 + 2c³ − 3c², which is 0.5 at ε = 60°: </span><a class="leanref" data-lean-gid="D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula" href="#" target="_blank" rel="noopener"><code>three_anchor_gram_det_formula</code></a></span></div>
@@ -118,11 +122,10 @@
       <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">文献结果，未在本书形式化：麦克斯韦计数（三维 N 个自由节点的桁架要 3N − 6 根杆才可能刚性，少一根至少留一个软模）；亨内贝格加点（新节点用 3 根杆接上刚性桁架，桁架仍刚性）；吉拉尔定理 Ω = α + β + γ − π 与等边球面三角形 cos A = c/(1 + c)；雷杰离散引力把曲率放在棱上，角亏 δ = 2π − Σθ<sub>k</sub>；正四面体二面角 arccos(1/3)，五个绕一条棱留下 2π − 5 arccos(1/3) ≈ 7.356° 的缝。</span><span class="en">Literature results, not formalized in this book: Maxwell counting (a truss of N free nodes in three dimensions needs 3N − 6 bars to be rigid; each bar fewer leaves at least one floppy mode); Henneberg vertex addition (a new node tied to a rigid truss by 3 bars keeps it rigid); Girard's theorem Ω = α + β + γ − π and cos A = c/(1 + c) for an equilateral spherical triangle; Regge calculus puts curvature on hinges with deficit δ = 2π − Σθ<sub>k</sub>; the regular tetrahedron has dihedral angle arccos(1/3), and five round one edge leave a gap 2π − 5 arccos(1/3) ≈ 7.356°.</span></span></div>
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的每个数都由页面当场算出：节点位置、格拉姆表与行列式、球面角与角超、沿链精确保持边长的剪切（边长偏差 &lt; 10⁻¹²）、对角余弦、边数与面数、立体角上链的缺陷、ZMod 2 标号的枚举。这是数值演示，不是证明。</span><span class="en">Every number on the page is computed on the spot: node positions, Gram tables and determinants, spherical angles and excess, the shear that keeps every side length exactly along the chain (side drift &lt; 10⁻¹²), diagonal cosines, edge and face counts, the defects of the solid-angle cochain, and the enumeration of ZMod 2 labellings. This is a numerical illustration, not a proof.</span></span></div>
       <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">“概念是比较球面上的节点、比较是节点间的弧（杆）”是作者的诠释。三维麦克斯韦计数把节点当成三维里的自由点（贴在球面上时计数是 2N − 3）；扰动 τ cos 2πt、对角撑杆上的琥珀应力（软模本要把它拉长或压短的量）与雷杰辉光 ΔE·(2π − 5 arccos(1/3)) 都是示意模型。</span><span class="en">“Concepts are nodes on the comparison sphere and comparisons are arcs (bars) between them” is the author's interpretation. The three-dimensional Maxwell count treats nodes as free points of space (pinned to the sphere the count is 2N − 3); the push τ cos 2πt, the amber stress on the diagonal struts (how far the floppy mode would stretch or squeeze them) and the Regge glow ΔE·(2π − 5 arccos(1/3)) are schematic models.</span></span></div>
-      <button class="chip" id="infoBtn"><span class="zh">理论接口 DATA SHARD</span><span class="en">DATA SHARD · theory</span></button>
     </section>
   </aside>
 
-  <footer class="rail" id="rail">
+  <footer class="rail">
     <div class="transport">
       <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
       <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
