@@ -171,6 +171,10 @@ $$
 Subtraction works the same way. For example, the channelwise difference for $42-65$ is $(1,1,2,5,3)$, which reassembles to $13627\equiv2707=2730-23$.
 :::
 
+::: {.figure src="ch21-crt-five-channels"}
+**Five channels compute separately, and the same number comes back.** This is the addition in the third row of [@ex-om-appd-crt-three-pairs]. The map of [@def-om-appd-crt-channels] splits $777$ and $2026$ into five channels. The dots around each ring are the residues, with $0$ at the top. Start at the open dot (the residue of $777$), follow the cyan arrow clockwise for as many steps as the residue of $2026$, and land on the cyan dot. In the mod $2$ channel there are zero steps and the two dots coincide. Multiplying the five landing points by their switches and adding ([@ex-om-appd-crt-ring-iso]) gives $19183\equiv73\pmod{2730}$, the same as adding directly and then reducing.
+:::
+
 The second product can be read off without computing. Since $1365=e_2$ is the switch for channel $2$, multiplying by $1999$ reads only the parity of $1999$, so the product must be $1365$ or $0$; since $1999$ is odd, it is $1365$.
 
 For all $2730^2=7{,}452{,}900$ ordered pairs, computing first and then taking channels was compared with taking channels first and then computing. Addition, subtraction and multiplication agree without exception (`NUM`). This exhaustive run is an independent check of [@ex-om-appd-crt-ring-iso]; the theorem does not depend on it.

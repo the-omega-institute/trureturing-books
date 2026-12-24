@@ -42,6 +42,10 @@ The three axes do not interact, so begin with one. There are $4\times4=16$ singl
 
 The five idempotent maps match the two kinds of assertion one can make about an axis: impose no restriction and keep the whole axis, or pin the coordinate to some value $b$. The shift $x\mapsto x\oplus1$ deserves a second look. Its square is the identity; doing it again undoes the first application instead of leaving it alone.
 
+::: {.figure src="ch20-axis-idempotents"}
+**Only five of the sixteen do nothing new the second time.** Each cell shows how $x\mapsto(a\odot_4 x)\oplus b$ moves the four points $0,1,2,3$, with rows for the multiplier $a$ and columns for the shift $b$. In the five cyan cells every arrow lands in one step on a point with a loop, so a second application moves nothing. They are the whole row $a=0$ together with the identity at $a=1$, $b=0$. In each of the eleven gray cells some points keep swapping in pairs or circling in threes. See [@thm-om-appd-idempotent-classification] for the criterion and [@thm-om-appd-idempotent-count] for the count.
+:::
+
 The table uses only one fact: $a\odot_4 a=a$ forces $a=0$ or $a=1$. Every integral domain has this property, since $a(a-1)=0$ has no other solutions. The classification therefore owes nothing to the three axes or the twelve bits, and it is not confined to the four-element field. This one property is exactly the condition under which it holds.
 
 First widen the stage. Let $K$ be any ring with $1$, not necessarily commutative, and let $\mathcal I$ be an index set with one axis for each index. For $a,b\in K^{\mathcal I}$ the operation $P=(a,b)$ acts axis by axis as $T_P(x)=ax+b$, and composition is $(a,b)\star(c,d)=(ac,\;ad+b)$, so that again $T_{P\star Q}=T_P\circ T_Q$ ([`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)). Call $P$ an idempotent operation if $P\star P=P$, and call the elements of $K$ with $e^2=e$ **idempotent scalars**. The twelve-bit words of this chapter are the case $K=\mathbb F_4$ with three axes.

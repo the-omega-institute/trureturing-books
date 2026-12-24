@@ -133,6 +133,10 @@ P^{[2]}:=\sum_{k\ge2}\binom k2c_kX^{k-2}\in R[X].
 $$
 :::
 
+::: {.figure src="ch24-quartic-jet-readout"}
+**The third slot reads $21$, exactly half of the second derivative $42$.** Substitute $2+\eta$ into $P=X^4-3X^2+5X+7$. The three groups of bars add up the terms in front of $1$, $\eta$ and $\eta^2$, with cyan added and magenta subtracted. The three violet bars are the sums $21,25,21$: the value, the first derivative and the second divided-power derivative ([@ex-om-appd-quartic-jet], [@def-om-appd-second-divided-derivative]). The separate bar on the right is the second derivative $P''(2)=42$, stacked from two blocks of $21$. The dashed line shows that the third slot is as tall as one block.
+:::
+
 Replace "choose two of the $m$ factors" by "choose $k$ of them" and the same bookkeeping still works. For a natural number $k$, let the **divided-power derivative of order $k$**, $P\mapsto P^{[k]}$, be the additive map that sends $cX^m$ to $\binom mk c\,X^{m-k}$, and to zero when $m<k$. Thus $P^{[0]}=P$ and $P^{[1]}=P'$, and $k=2$ is [@def-om-appd-second-divided-derivative]. Jets keep correspondingly more slots. Not even subtraction is needed here, so the coefficients may come from a commutative semiring $R$, which is like a commutative ring with identity except that negatives need not exist; the natural numbers $\mathbb{N}$ are an example. A **jet of order $n$** over $R$ is $a=(a_0,\dots,a_n)$. Addition is componentwise, and multiplication is the Cauchy product truncated at degree $n$:
 
 $$

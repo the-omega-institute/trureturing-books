@@ -97,6 +97,10 @@ $$
 
 The right-hand side is the weighted average of $p_k/q_k$ and $p_{k+1}/q_{k+1}$ with positive weights $q_k$ and $2q_{k+1}$, so it lies strictly between them. The new interval $I_{k+1}$ keeps the endpoint $p_{k+1}/q_{k+1}$ and replaces the other endpoint by this interior point. It is therefore strictly smaller.
 
+::: {.figure src="ch22-pell-nested-intervals"}
+**Consecutive steps trap intervals that sit one inside another.** The four rows are $I_0$ to $I_3$ from [@ex-om-appd-pell-first-eight], with their exact widths on the right. The thick blue segment in each row is the next interval, and slanted lines magnify it to fill the row below. Proportions within each row are true, and the total magnifications are $1,5,30,174$. Cyan fractions have square below $2$ and magenta fractions have square above $2$; the color changes each time $k$ grows by one. The dashed line marks the position of $\sqrt2$, and in every row it crosses the blue segment.
+:::
+
 ::: {.theorem #thm-om-appd-pell-nesting title="Any Single Stage Decides Whether the Whole Chain of Intervals Is Strictly Nested" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff"}
 Let $D,a,b$ be arbitrary natural numbers, let $p_k,q_k$ be given by the initial values and recurrence of [@thm-om-appd-pell-norm], and write $x_k=p_k/q_k$. Fractions are always compared by cross multiplication: $x_i<x_j$ means $p_iq_j<p_jq_i$. Then for each natural number $n$ the following three conditions are equivalent:
 

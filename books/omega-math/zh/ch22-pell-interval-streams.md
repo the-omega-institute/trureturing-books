@@ -97,6 +97,10 @@ $$
 
 右边是 $p_k/q_k$ 与 $p_{k+1}/q_{k+1}$ 以正权重 $q_k$、$2q_{k+1}$ 取的加权平均，所以严格落在两者之间。新区间 $I_{k+1}$ 保留端点 $p_{k+1}/q_{k+1}$，把另一个端点换成这个内部点，因此必定严格变小。
 
+::: {.figure src="ch22-pell-nested-intervals"}
+**相邻两拍夹出的区间，一个套着一个。** 四行依次是 [@ex-om-appd-pell-first-eight] 中的 $I_0$ 到 $I_3$，右侧写出精确宽度。每行的蓝色粗线段是下一个区间，经斜线放大后占满下一行；各行内部的比例都是真实的，累计放大 $1,5,30,174$ 倍。青色分数的平方小于 $2$，品红分数的平方大于 $2$，$k$ 每加一就换一种颜色。虚线标出 $\sqrt2$ 的位置，它在每一行都穿过蓝色线段。
+:::
+
 ::: {.theorem #thm-om-appd-pell-nesting title="任何一层都判定整条区间链是否严格嵌套" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff"}
 设 $D,a,b$ 是任意自然数，数列 $p_k,q_k$ 由 [@thm-om-appd-pell-norm] 中的初值与递推给出，记 $x_k=p_k/q_k$。分数的大小一律用交叉相乘比较：$x_i<x_j$ 指 $p_iq_j<p_jq_i$。则对每个自然数 $n$，下列三条等价：
 
