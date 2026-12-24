@@ -30,6 +30,8 @@
    \Delta_{\mathrm{Schur}}(M) \;=\; \frac{(1 - \rho)(D - M)}{D\bigl(1 - \rho + M\rho\bigr)} \qquad (0 \le M \le D)!
    $$
 
+   设 $1 \le M < D$：对单个固定窗口，单位目标的裕度可取遍 $[0, 1]$，重心并无极值性；现另让窗口遍历 $D$ 枚锚点中的任意 $M$ 枚，把单位目标 $\mathbf{x} \in \mathbb{R}^D$ 对这 $\binom{D}{M}$ 个窗口的裕度之算术平均记作 $\overline{\Delta}_M(\mathbf{x})$。各窗口投影的平均与锚点置换可交换，迹为 $M$，在重心方向上取特征值 $1 - \Delta_{\mathrm{Schur}}(M)$，在其正交补上取同一个特征值，故恰有 $\overline{\Delta}_M(\mathbf{x}) = \Delta_{\mathrm{Schur}}(M) + \frac{M(D-M)\rho}{(D-1)(1-\rho+M\rho)}\bigl(1 - \langle\mathbf{x}, \mathbf{v}_{\mathrm{next}}\rangle^2\bigr)$（`手工推导`）。重心对每个窗口的裕度都等于 $\Delta_{\mathrm{Schur}}(M)$，而平均值总介于最小与最大窗口裕度之间，因此 $\rho > 0$ 时，平均裕度与最大窗口裕度都恰在重心处（至多差一个正负号）取得最小，它是最容易被记忆剧透的终点；$\rho < 0$ 时反过来，平均裕度与最小窗口裕度都恰在重心处取得最大；$\rho = 0$ 时一切目标的平均裕度同为 $1 - \frac{M}{D}$。例如 $D = 12$、$\rho = \frac{1}{2}$、$M = 3$ 时，重心的裕度只有 $\frac{3}{16}$，与重心正交的单位目标平均却有 $\frac{141}{176} \approx 0.801$。
+
    请凝视分子上的因子 $(D - M)$（如取十二宫历劫有效维数 $D = 12$、半相干耦合 $\rho = \frac{1}{2}$，上式化为极简分式 $\Delta_{\mathrm{Schur}}(M) = \frac{12 - M}{12(M + 1)}$）：倘若造梦主宰不肯饮下忘川水，非要携带着覆盖全舞台的满秩全知记忆（$M = D = 12$，且其余单位模副本全部逆转之后，只要还剩一份重叠不等于 $1$ 的副本，按第 4 款 [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal) 历史相干就仍不复原）直接下场，分子 $D - D = 0$ 当场令下一步自由度**精确归零 $\Delta_{\mathrm{Schur}}(D) = 0$**（第 2 款 [`monitored_return_conservation`](lean:D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation.monitored_return_conservation) 只给出首回—留存概率平衡 $\sum p_{n+1} + s_N = 1$；将其读作芝诺式冻结另需借助 Misra & Sudarshan 1977 的文献结果，`文献结果`）——**全知即剧透，剧透即死锁！**
 
 ::: {.viz src="brahman-lila-game-props-sandbox" preset="omniscient-zeno-deadlock" height="500"}
@@ -83,6 +85,8 @@
      $$
      P_{\mathrm{awake}}^{(K)}(\alpha_{\mathrm{obs}}) \;=\; \bigl\langle\alpha_{\mathrm{obs}}\big|^{\otimes K}\,\Pi_{\theta^*}^{(K)}\,\big|\alpha_{\mathrm{obs}}\bigr\rangle^{\otimes K} \;=\; \cos^{2K}(\alpha_{\mathrm{obs}} - \theta^*)!
      $$
+
+     只要道蒂读者必须次次放行，这把锁便已严到极限：对这 $K$ 份态的任何判读，哪怕动用跨份纠缠测量、辅助系统或逐份自适应，都归结为一个算子 $0 \le E \le I$，而以概率 $1$ 接受 $\lvert\theta^*\rangle^{\otimes K}$ 迫使 $E \ge \Pi_{\theta^*}^{(K)}$，于是它在 $\alpha_{\mathrm{obs}}$ 处的误放率绝不低于 $\cos^{2K}(\alpha_{\mathrm{obs}} - \theta^*)$（`文献结果，未在本书形式化`：S. Pallister, N. Linden & A. Montanaro, *Phys. Rev. Lett.* **120**, 170502, 2018, DOI [10.1103/PhysRevLett.120.170502](https://doi.org/10.1103/PhysRevLett.120.170502)；论证见 [arXiv:1709.03353](https://arxiv.org/abs/1709.03353) 附录 A）。要漏得更少而仍不错拒道蒂读者，唯有增加份数：在 $\alpha_{\mathrm{obs}} = 0^\circ$ 处把误放率压到千分之一以下，至少需要 $12$ 份，因为 $11$ 份最少也要漏过 $\cos^{22}\theta^* \approx 0.00129$（`手工推导`）。若只有一份态，任你翻来覆去地审，份数仍只算 $1$：凡从不错拒道蒂读者的审法，误放率都不低于单通的 $\cos^2(\alpha_{\mathrm{obs}} - \theta^*)$（`手工推导`）。
 
      取契合全书十二宫/十二钗章法闭合的 **$K = 12$ 通精读**（指数 $2K = 24$）：在世俗功利极 $\alpha_{\mathrm{obs}} = 0^\circ$ 处，解锁率从单通的 $54.62\%$ 暴跌近八百倍至 $\cos^{24}\theta^* \approx \mathbf{0.00070578}$（仅 **$0.071\%$**！）；在纯盲流极 $\alpha_{\mathrm{obs}} = 90^\circ$ 处更是压低至 $\sin^{24}\theta^* \approx \mathbf{0.00007618}$（仅 **$0.0076\%$**！），逾 $99.92\%$ 的权重只看见表层叙事 $\hat{M}_{\mathrm{surface}}$，滴水不漏地守住防剧透铁律；唯独当读者历经人世磨砺、自身测量倾角自发逼近道蒂不动点 $\alpha_{\mathrm{obs}} \to \theta^* = 42.34645883^\circ$ 时，$\cos^{24}(0) = \mathbf{1.00000000}$（**$100\%$ 满额导通**），书页深处的 $J$ 算子瞬间接通！
    - **机制 B（法布里—珀罗谐振腔参数化正交旋子锁 $\widehat{R}_{\mathcal{F}}(\alpha_{\mathrm{obs}})$，`手工推导` + `MODEL`）**：对照 [§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md#sec-ch34-26-4) 的多级共振隧穿腔，若将首尾回环互注的经典篇章建模为精细度系数 $\mathcal{F} > 0$ 的**法布里—珀罗（Fabry–Pérot）相位谐振腔**，其洛伦兹共振增益因子与受调制的正交旋转门分别为

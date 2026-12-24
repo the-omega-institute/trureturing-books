@@ -12,7 +12,7 @@ Once we step **beyond the boundary of the stabilizer polytope and local hidden-s
 
 This appendix answers all five questions through explicit finite-dimensional hand calculations paired with five frozen Lean 4 kernel-verified theorems (verification boundaries in [Appendix C](appendix-c.md)). All five come from the published literature: question 1 from M. B. Hastings (*Quantum Inf. Comput.* **17**, 2017); question 2 is Conjecture 5.6 in S. Dutta and Tushar, *A Phase-Space Geometric Measure of Magic in Qubit Systems*, and question 3 tests the factorization clause of their Conjecture 5.5 in the strictly positive octant ([arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)); question 4 is the pointwise clause of Conjecture 2 in H. Zhu, C. Mao, and C. Yi, *Third moments of qudit Clifford orbits and 3-designs based on magic orbits* ([arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)); question 5 comes from A. F. Ducuara, C. E. Susa, and P. Skrzypczyk (*Phys. Rev. A* **110**, 022435, 2024). At the outset, we state an explicit epistemic boundary: the unifying mathematical thread across Sections G.1–G.5 is **where finite algebraic and polyhedral characterizations close cleanly and where naive extrapolations break down on explicit counterexamples**; this book **does not claim** that binary Hamming code weight, single- and two-qubit Wigner $\ell^1$ distances, odd-prime Clifford third moments, and the three-setting steering parameter are mutually equivalent resource measures.
 
-Sections G.7–G.10 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), and G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md). They are not among the five Lean theorems above.
+Sections G.7–G.11 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md), and G.11 serves [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments). They are not among the five Lean theorems above.
 
 ---
 
@@ -355,7 +355,7 @@ The table below audits the exact hypotheses, verified conclusions, and non-negot
 
 ## G.7 Chained Minima on Finite Direction Sets and Rays Reachable by Height-Bounded Steps {#sec-appendix-g-7}
 
-This section proves two results of [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md): the exact minimum of the chained quantity $I_n^{(1)}$ for a fixed number of settings on each side, and the reachable rays with their height bound when only the height of each single step is limited.
+This section proves three results of [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md): the exact minimum of the chained quantity $I_n^{(1)}$ for a fixed number of settings on each side, the reachable rays in the plane with their height bound when only the height of each single step is limited, and the reachable rays on $\mathbb{QP}^3$ with their step law.
 
 **The chained minimum (`manual derivation`).** Let the available polarization directions in one plane form a finite set $D$ closed under passing to the orthogonal direction. Identify directions that differ by $90^\circ$, which leaves $N$ points on a circle of length $\pi/2$. Choose $k$ of them, write $g_1,\dots,g_k$ for the gaps between neighbors, so $\sum_jg_j=\pi/2$, and let $V(k)$ be the least value of $\sum_j\sin^2g_j$ over all choices. A chain with $n$ settings on each side is a list of $2n$ directions $x_0,\dots,x_{2n-1}$ in $D$, repetitions allowed, with $I_n^{(1)}=\sum_{i=1}^{2n-1}\sin^2(x_i-x_{i-1})+\cos^2(x_{2n-1}-x_0)$; the last term is the passed fraction of the closing pair. The claim is that the minimum of $I_n^{(1)}$ is exactly $V(\min(2n,N))$, that $V(1)=1$, that $V(2)=1$ when $N\ge2$, and that $V(2)>V(3)>\cdots>V(N)$ from there on.
 
@@ -372,6 +372,24 @@ Let $s,t$ be coprime with absolute values at most $M$, and let an odd prime $p$ 
 Conversely, $P+Qi$ with $P,Q$ coprime factors into a unit, at most one $1+i$ and factors $a\pm bi$, each of which is a step. Because $(a+bi)(a-bi)=p$, conjugate factors are inverse to each other, and $(1+i)^4=-4$. By unique factorization the reachable rays therefore form the group $\mathbb Z/4\times\mathbb Z^r$: $[1:1]$ generates $\mathbb Z/4$, and each $p\in\mathcal P(M)$ contributes one generator of infinite order.
 
 The height bound is proved as follows. A reduced step $[s:t]$ has $s^2+t^2=2$ if $\lvert s\rvert=\lvert t\rvert$ and $s^2+t^2\le c_M$ otherwise. The number $M+(M-1)i$ is reduced with odd norm $c_M$. Odd rational primes are squarefree in the Gaussian integers, so a rational prime that divides its $n$th power divides the number itself. The $n$th power is therefore still reduced, and equality holds.
+
+**Height-bounded composition on $\mathbb{QP}^3$ (`manual derivation`; two steps cite a `literature result`).** A ray $[w:x:y:z]$ is represented, up to sign, by the integer quaternion $q=w+xi+yj+zk$ with coprime coordinates. Write $N(q)=w^2+x^2+y^2+z^2$; the height is the largest absolute value of a coordinate. Composition is quaternion multiplication followed by removal of the greatest common divisor of the coordinates. This is the multiplication of the group of rational quaternions modulo nonzero rationals, so composition is associative, a finite composite does not depend on the bracketing, and $[\bar q]$ is the inverse of $[q]$. Let $M\ge1$. A step is a ray of height at most $M$, $G_M$ is the set of finite composites of steps, and $\mathcal S_M$ is the set of prime factors of the norms of steps. We prove that a ray $[q]$ lies in $G_M$ if and only if every prime factor of $N(q)$ lies in $\mathcal S_M$. We also prove that $\mathcal S_M$ consists of the primes up to $M^2$ together with the primes $p$ with $M^2<p\le4M^2$ for which $p$, $2p$ or $3p$ is a sum of four squares of integers of absolute value at most $M$.
+
+If $q_1\cdots q_n=c\,q$ with $q$ having coprime coordinates and $c$ an integer, then $c^2N(q)=\prod_kN(q_k)$, which gives necessity. The conjugate of a step is a step, so $G_M$ is a group. By Lagrange's four-square theorem (J. Voight, *Quaternion Algebras*, Springer GTM **288**, 2021, Theorem 11.4.3, [10.1007/978-3-030-56694-4](https://doi.org/10.1007/978-3-030-56694-4), `literature result`), a prime $p\le M^2$ is a sum of four squares. Each square is at most $M^2$, and the square of a common factor of the coordinates divides $p$, so that factor is $1$. This is a step of norm $p$. If $p>M^2$ divides the norm $n$ of a step, then $n\le4M^2<4p$, so $n\in\{p,2p,3p\}$. Conversely, let $p\ge5$ and let $p$, $2p$ or $3p$ be a sum of four squares of integers of absolute value at most $M$. This number has no square factor greater than $1$, so the four integers are coprime and give a step, and $p\in\mathcal S_M$. The primes $2=1^2+1^2$ and $3=1^2+1^2+1^2$ always lie in $\mathcal S_M$. Hence every $p\in\mathcal S_M$ with $p\ge5$ has a step whose norm is exactly $p$, $2p$ or $3p$.
+
+Let $p$ be an odd prime. Modulo $p$, $a^2$ and $-1-b^2$ each take $(p+1)/2$ values, so there are integers $a,b$ with $a^2+b^2\equiv-1\pmod p$. Put $\varphi(i)=\begin{pmatrix}a&b\\b&-a\end{pmatrix}$, $\varphi(j)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and $\varphi(k)=\varphi(i)\varphi(j)$. These satisfy $\varphi(i)^2=\varphi(j)^2=-1$ and $\varphi(i)\varphi(j)=-\varphi(j)\varphi(i)$, and together with the identity matrix they are linearly independent. So $\varphi$ is a ring isomorphism from integer quaternions modulo $p$ to $2\times2$ matrices over $\mathbb F_p$, with $\det\varphi(q)\equiv N(q)$, and $\varphi(\bar q)$ is the adjugate of $\varphi(q)$. When $q$ has coprime coordinates and $p\mid N(q)$, the matrix $\varphi(q)$ is nonzero with determinant zero, so it has rank one; write $\ell(q)\in\mathbb P^1(\mathbb F_p)$ for its image. For a rank-one matrix $X$ the adjugate is nonzero and $\operatorname{adj}(X)X=0$, so its kernel is exactly the image of $X$. Hence if $s$ also has coprime coordinates, $p\mid N(s)$ and $\ell(s)=\ell(q)$, then every coordinate of $\bar sq$ is divisible by $p$. Let $q'$ be $\bar sq$ with its common factor removed. Then $[q]=[s][q']$ and $N(q')=N(s)N(q)/c^2$ with $p\mid c$. When $N(s)$ contains exactly one factor $p$, the exponent of $p$ in $N(q')$ is smaller than in $N(q)$, and the exponents of the primes not dividing $N(s)$ do not increase.
+
+Squares modulo $8$ take only the values $0$, $1$ and $4$, and a sum of four squares divisible by $8$ has all four numbers even. So $N(q)$ is not divisible by $8$ when the coordinates are coprime. The rays whose norm is a power of $2$ are therefore the twenty-four rays of norm $1$, $2$ or $4$, all of height one.
+
+The sixteen rays of height one and norm $3$ cover all four points of $\mathbb P^1(\mathbb F_3)$; for example $1+i+j$, $1-i+j$, $1+i-j$ and $1+i+k$ give one point each. Let $N(q)=2^a3^b$ with $b\ge1$, and take one of them, $s$, with $\ell(s)=\ell(q)$. Then $[q]=[s][q']$, where $N(q')$ has no prime factors other than $2$ and $3$ and a smaller exponent of $3$. After at most $b$ such steps a ray whose norm is a power of $2$ remains. So every ray whose $N(q)$ has no prime factors other than $2$ and $3$ lies in $G_1$.
+
+Let $R=\mathbb Z[1/3]$ and $O=R+Ri+Rj+Rk$. The Hamilton quaternion algebra is ramified only at $2$ and $\infty$ (Voight, proof of Theorem 14.3.8, `literature result`). It is unramified at $3$, so strong approximation applies: for every prime $p\ge5$, the elements of $O$ of norm one reduce modulo $p$ onto all of $\mathrm{SL}_2(\mathbb F_p)$ (Voight, Corollary 28.5.14, `literature result`). Such an element is $3^{-e}q$ with $q$ having coprime coordinates and $N(q)=3^{2e}$, so $[q]\in G_1$, and $\varphi(q)$ differs from the matrix of the element by a nonzero constant. The group $\mathrm{SL}_2(\mathbb F_p)$ acts transitively on $\mathbb P^1(\mathbb F_p)$. So for any two points of $\mathbb P^1(\mathbb F_p)$ there is $[k]\in G_1$ such that $\varphi(k)$ sends the first point to the second.
+
+Suppose every prime factor of $N(q)$ lies in $\mathcal S_M$ and some prime $p\ge5$ divides $N(q)$. Take a step $s$ of norm $pm$ with $m\in\{1,2,3\}$, take $[k]\in G_1$ with $\varphi(k)\ell(s)=\ell(q)$, and let $t$ be $ks$ with its common factor removed. Since $\varphi(k)$ is invertible and $\varphi(s)\ne0$, the removed factor is prime to $p$. So $N(t)$ contains exactly one factor $p$, its other prime factors are only $2$ and $3$, and $\ell(t)=\ell(q)$. Then $[q]=[k][s][q']$, the prime factors of $N(q')$ still lie in $\mathcal S_M$, and the sum of the exponents of its prime factors of size at least $5$ is smaller than for $N(q)$. Repeating, the ray that finally remains has a norm whose only prime factors are $2$ and $3$, and it lies in $G_1\subseteq G_M$. Hence $[q]\in G_M$.
+
+**The step law on $\mathbb{QP}^3$ (`manual derivation`; one step cites a `literature result`).** For $q=w+xi+yj+zk$ put $\kappa(q)=(x^2+y^2+z^2)/N(q)$. We prove that a nonzero $\kappa$ of a composite of $n$ steps is at least $(4M^2)^{-n}$, and that for every even $n\ge2$ there are $n$ steps of height one whose composite satisfies $0<\kappa<2\cdot3^{-n/2}$. The first claim follows from $\kappa(q)\ge1/N(q)$ and $N(q)\le\prod_kN(q_k)\le(4M^2)^n$.
+
+Now the second claim. Let $n=2m$ and $w=3^m-1$, so $3^n-w^2=2\cdot3^m-1$. Modulo $8$, $3^m$ is $1$ or $3$, so $2\cdot3^m-1$ is $1$ or $5$, and by the three-square theorem (Voight, Theorem 14.3.8, `literature result`) it equals some $x^2+y^2+z^2$. Put $q=w+xi+yj+zk$, so $N(q)=3^n$. The square of a common factor of the coordinates divides $3^n$, and $w$ is not divisible by $3$, so the coordinates are coprime, and $\kappa(q)=(2\cdot3^m-1)/3^{2m}<2\cdot3^{-m}$. By the argument above for norms $2^a3^b$, $[q]$ is a composite of at most $n$ steps of height one and norm $3$ and one ray of norm $1$. That ray can be merged into the last step, whose height stays one. If fewer than $n$ steps are used, add copies of $[1:0:0:0]$.
 
 ---
 
@@ -516,3 +534,83 @@ because on $[\frac25,\frac12]$ the left fraction increases with $r$ and the righ
 For $M=2$ we have $\theta_i\in\{0,\alpha,\frac\pi2,\pi-\alpha,\pi\}$ with $\cos\alpha=\frac35$ and $\frac\pi4<\alpha<\frac\pi3$. If no $\theta_i$ is $0$, then $S\le\frac{12}5$, with equality only if all four equal $\alpha$. If exactly one is $0$, then $3\alpha<\pi$ forces another to be at least $\frac\pi2$, so $S\le1+0+\frac65=\frac{11}5$. If exactly two are $0$, the other two add up to at least $\pi$, their cosines add up to at most $0$, and $S\le2$. If three are $0$, the fourth is $\pi$ and $S=2$. The vectors $a_0=(1,0,0)$, $a_1=(0,1,0)$, $b_0=\frac15(3,3,\sqrt7)$ and $b_1=\frac15(3,-3,\sqrt7)$ attain $\frac{12}5$.
 
 In the plane, going once around $a_0,b_0,a_1,b_1,a_0$ shows that $\pm\theta_{00}\pm\theta_{10}\pm\theta_{11}\pm\theta_{01}$ is a multiple of $2\pi$ for some choice of signs. By the previous paragraph $S>2$ leaves, up to order, only $(\theta_i)=(\alpha,\alpha,\alpha,\alpha)$ and $(0,\frac\pi2,\alpha,\alpha)$. As $\theta_{11}=\pi-\theta_4$, the signed sum is $j\alpha$ plus an odd multiple of $\pi$ in the first case and $j\alpha$ plus an odd multiple of $\frac\pi2$ in the second, with an integer $j$. For $j=0$ this is not a multiple of $2\pi$. For $j\ne0$, $j\alpha$ would be a multiple of $\frac\pi2$, so $(3+4i)^{4\lvert j\rvert}=5^{4\lvert j\rvert}$. But $(3+4i)^2=-7+24i\equiv3+4i\pmod{5}$, so every positive power of $3+4i$ is congruent to $3+4i$ and is not divisible by $5$, a contradiction. So the planar maximum is $2$. The example of equal vectors attains it.
+
+---
+
+## G.11 Rational Projective Six-Designs: At Least Thirteen Lines under Coordinate Sign Symmetry {#sec-appendix-g-rational-six-designs}
+
+This section proves two results of [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments) (`manual derivation`). A design consists of unit directions $x_i\in\mathbb R^3$ and weights $w_i>0$ with $\sum_iw_if(x_i)=\mathbb E f(x)$ for every homogeneous sextic polynomial $f$, where $x$ on the right is uniform on $S^2$.
+
+**A criterion for eleven lines.** Let $K(z)=5z(7z^2-3)/2$. Unit directions $x_1,\dots,x_{11}$ carry a positive-weight design if and only if there are real numbers $\beta_i$ with $K(x_i\cdot x_j)=-\beta_i\beta_j$ for all $i\ne j$. The weights are then unique, $w_i=1/(10+\beta_i^2)$.
+
+The proof uses the ten-dimensional space spanned on $S^2$ by the homogeneous cubic polynomials. Its reproducing kernel is $K(x\cdot y)$, with $K(1)=10$. Take an orthonormal basis $Y_1,\dots,Y_{10}$ and put $B=(\sqrt{w_i}\,Y_k(x_i))$, $G=B^{\mathsf T}B$, so that $G_{ij}=\sqrt{w_iw_j}\,K(x_i\cdot x_j)$. Products of two cubic forms span all sextic forms, so the design condition is exactly $BB^{\mathsf T}=I_{10}$.
+
+If it holds, $G$ is an orthogonal projection of rank ten on an eleven-dimensional space, so $G=I_{11}-vv^{\mathsf T}$ with $\lvert v\rvert=1$. Put $\beta_i=v_i/\sqrt{w_i}$ and compare diagonal and off-diagonal entries. Conversely, define $w_i=1/(10+\beta_i^2)$ and $v_i=\beta_i\sqrt{w_i}$ from the $\beta_i$. Then $G=I_{11}-vv^{\mathsf T}$. The rank of $G$ is at most ten, so $\lvert v\rvert=1$, $G$ is a projection of rank ten, and $BB^{\mathsf T}=I_{10}$. If the same lines had two weight vectors, moving along the line through them until a weight first vanishes would give a design with at most ten lines, contradicting the lower bound in Section 38.18. For the same reason eleven lines that satisfy the criterion are pairwise distinct.
+
+**Rational supports with coordinate sign symmetry.** Suppose the support of a positive-weight design is invariant under sign changes of the individual coordinates and every line has a rational direction vector. Then it contains at least thirteen lines. The thirteen-line design of Section 38.18 attains the bound. The group $T$ contains the half-turns about the coordinate axes, which act on lines as coordinate sign changes, so a $T$-invariant support has the symmetry required here.
+
+**Reduction to cubature on a triangle.** Averaging the weights over the sign group changes neither the support nor the target moments. Record the line $\pm x$ by the point $p=(x_1^2,x_2^2,x_3^2)$ of the triangle $p_i\ge0$, $p_1+p_2+p_3=1$. The orbit of an interior point, a point inside an edge, or a vertex contains $4$, $2$ or $1$ lines. Write $I,E,V$ for the numbers of such points, so the number of lines is $4I+2E+V$. Sextic monomials with an odd exponent vanish on both sides, and the others are exactly the cubic monomials in $p$. The design condition is therefore that a positive cubature be exact on cubic forms in $p$, with target moments
+
+$$
+\mathbb E\,p_i^3=\frac17,\qquad \mathbb E\,p_i^2p_j=\frac1{35},\qquad \mathbb E\,p_1p_2p_3=\frac1{105}.
+$$
+
+For a rational direction, $p$ is proportional to some $(a^2,b^2,c^2)$ with $a,b,c$ rational, so the ratio of two nonzero coordinates of $p$ is always a rational square. Assume from now on that there are at most twelve lines. The form $p_1p_2p_3$ vanishes on the boundary while its moment is positive, so $1\le I\le3$.
+
+**$I=1$.** Let $p$ be the interior point. Its weight must be $1/(105p_1p_2p_3)$. Write $\{i,j,k\}=\{1,2,3\}$. After the interior point is subtracted, only points on the edge $p_k=0$ can supply the moment of $p_i^2p_j$, which must equal
+
+$$
+A_{ij}=\frac{3p_k-p_i}{105\,p_k}.
+$$
+
+If there is no point inside this edge, then $A_{ij}=A_{ji}=0$ and $p_i=p_j=3p_k$, but the ratio $3$ is not a rational square. So every edge has a point inside it. Since $2E+V\le8$, either each edge has one point and $V\le2$, or the edges have $2,1,1$ points and $V=0$. In both cases some vertex is absent from the support while each of its two edges contains exactly one point. Let it be the vertex $p_1=1$. The only point inside the edge $p_k=0$ contributes $A_{1j}^2/A_{j1}$ to the moment of $p_1^3$, so
+
+$$
+0=\frac17-\frac{p_1^2}{105\,p_2p_3}-\frac{A_{12}^2}{A_{21}}-\frac{A_{13}^2}{A_{31}}
+=\frac{4\,\bigl(2p_1^2-3p_1(p_2+p_3)+9p_2^2-24p_2p_3+9p_3^2\bigr)}{105\,(p_2-3p_3)(3p_2-p_3)}.
+$$
+
+Substituting $p\propto(a^2,b^2,c^2)$, with $a,b,c$ positive integers without a common factor, gives
+
+$$
+2a^4-3a^2(b^2+c^2)+9b^4-24b^2c^2+9c^4=0.
+$$
+
+Modulo $3$ this gives $3\mid a$. Modulo $9$ it then gives $3\mid b^2c^2$, and by symmetry we may take $3\mid b$. Modulo $27$ it then gives $9c^4\equiv0$, so $3\mid c$, contradicting the absence of a common factor.
+
+**A linear functional.** For $I\ge2$ take a nonzero linear form $\ell=xp_1+yp_2+zp_3$ that vanishes at two interior points, and put $F(C)=105\,\mathbb E[\ell C]$ for quadratic forms $C$. If $C$ vanishes at all the other nodes, then $\ell C$ vanishes at every node and $F(C)=0$. Hence $F$ is a linear combination of evaluations at the other nodes. Its values are
+
+$$
+\begin{aligned}
+F(p_1^2)&=15x+3y+3z, & F(p_2^2)&=3x+15y+3z, & F(p_3^2)&=3x+3y+15z,\\
+F(p_1p_2)&=3x+3y+z, & F(p_1p_3)&=3x+y+3z, & F(p_2p_3)&=x+3y+3z.
+\end{aligned}
+$$
+
+The coefficient determinant of the last three is $-28$, so they cannot all vanish.
+
+**$I=2$.** Now $2E+V\le4$ and the other nodes lie on the boundary. Every product $p_ip_j$ with $i\ne j$ vanishes at the vertices, so $E\ge1$.
+
+- All points inside edges lie on one edge, say $p_3=0$. From $F(p_1p_3)=F(p_2p_3)=0$ we get $y=x$ and $z=-4x/3$, with $x\ne0$. Take $x=1$. Then $F(p_1^2)=F(p_2^2)=14$, $F(p_1p_2)=14/3$ and $F(p_3^2)=-14$. The last value is nonzero, so the vertex $p_3=1$ is in the support. Hence $E=1$, and at least one of the vertices $p_1=1$ and $p_2=1$ is absent. Let the edge point be $(r,1-r,0)$ with coefficient $\alpha$. If $p_1=1$ is absent, then $\alpha r^2=14$ and $\alpha r(1-r)=14/3$, so $r/(1-r)=3$. If $p_2=1$ is absent, then $(1-r)/r=3$ in the same way. But $3$ is not a rational square.
+- $E=2$ with the two points on different edges, and $V=0$. Let the points be $(0,q_2,q_3)$ and $(r_1,0,r_3)$ with coefficients $\alpha,\beta$. Put $d=x-y$ and $e=x+y$. From $F(p_1p_2)=0$ we get $z=-3e$, and the remaining equations are $\beta r_1^2=6d$, $\alpha q_2^2=-6d$, $\beta r_1r_3=d-7e$, $\alpha q_2q_3=-d-7e$ and $\alpha q_3^2+\beta r_3^2=-42e$. If $d=0$, then $\alpha=\beta=0$, so $e=0$ and $\ell=0$, a contradiction. If $d\ne0$, the first four equations give $\alpha q_3^2+\beta r_3^2=-14e/3$. Comparison with the last gives $e=0$, and then $r_1/r_3=q_2/q_3=6$. But $6$ is not a rational square.
+
+**$I=3$.** Now $E=V=0$. Let $(u,v,w)$ be the third interior point, so $F$ is $\kappa$ times evaluation there. The nonzero determinant gives $\kappa\ne0$, and we rescale $\ell$ so that $\kappa=1$. Put $\sigma=3(x+y+z)$. Then $u^2=\sigma+12x$ and $vw=\sigma-2x$, and similarly for the other coordinates. Hence
+
+$$
+u^2+6vw=v^2+6uw=w^2+6uv=7\sigma=3(uv+vw+wu).
+$$
+
+The last equality comes from $uv+vw+wu=3\sigma-2(x+y+z)=7\sigma/3$. Subtracting in pairs gives $(u-v)(u+v-6w)=0$ and its cyclic versions. If all three numbers are equal, then $7u^2=9u^2$. If exactly two are equal, say $u=v\ne w$, then $w=5u$ and $31u^2=33u^2$. If all three are distinct, then $v+w=6u$ and $u+w=6v$, and subtraction gives $u=v$. Each case contradicts $u,v,w>0$. This completes the proof.
+
+**Rationality cannot be dropped.** Give the lines $e_1$ and $e_2$ weight $1/10$ each, $e_3$ weight $2/27$, and each of the eight lines $(\sqrt3,0,\pm2)$, $(0,\sqrt3,\pm2)$ and $(\sqrt3,\pm\sqrt3,\pm1)$ weight $49/540$. This is a real eleven-line design invariant under coordinate sign changes. It comes from Reznick's identity (`literature result, not formalized in this book`)
+
+$$
+\begin{aligned}
+540(X^2+Y^2+Z^2)^3={}&378X^6+378Y^6+280Z^6+\sum_{\pm}(\sqrt3X\pm2Z)^6\\
+&+\sum_{\pm}(\sqrt3Y\pm2Z)^6+\sum_{\pm,\pm}(\sqrt3X\pm\sqrt3Y\pm Z)^6.
+\end{aligned}
+$$
+
+The argument above depends on the coordinate sign symmetry. Without it, whether eleven or twelve rational directions can carry a positive-weight design has not been determined in this book.
+
+References: Reznick, B. 1992. “Sums of Even Powers of Real Linear Forms.” *Memoirs of the American Mathematical Society* 96 (463). [doi:10.1090/memo/0463](https://doi.org/10.1090/memo/0463). The identity and weights are quoted from Cheng, Z., and D. Yu. 2026. “Positive Cubature on $S^2$: Low-Degree Rigidity and Uniform Bounds.” Equations (4.1) and (4.2) and Proposition 4.3, [arXiv:2609.40210](https://arxiv.org/abs/2609.40210).
