@@ -9,7 +9,11 @@
 .pill.hot, #selected, #track, .lean.model .ok, .tour .what b { background: var(--tr-void-deep); }
 .preset[aria-pressed="true"] { background: var(--tr-void-deep); box-shadow: inset 0 0 0 1px var(--amber); }
 .preset[aria-pressed="true"] > span { will-change: opacity; }
-#time { text-shadow: none; }
+#time { position: relative; will-change: opacity; text-shadow: none; }
+#time::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--tr-void-deep); will-change: opacity;
+}
 #tick::-webkit-slider-thumb { box-shadow: none; }
 #tick::-moz-range-thumb { box-shadow: none; }
 .drawer .sheet { box-shadow: 0 0 40px var(--tr-void-deep); }
