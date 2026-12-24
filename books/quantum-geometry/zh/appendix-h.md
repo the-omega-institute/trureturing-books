@@ -188,7 +188,7 @@ $$
 在交换加法群 $\operatorname{UniversalSolenoid}$ 上逐点定义 $k_{\alpha\beta}(u) := s_\beta(u) - s_\alpha(u)$、$k_{\beta\gamma}(u) := s_\gamma(u) - s_\beta(u)$ 与 $k_{\alpha\gamma}(u) := s_\gamma(u) - s_\alpha(u)$。由同态保减法得各差映射的投影均为零；群消去律确立加法关系与唯一性；逐点消去中间项 $-s_\beta(u) + s_\beta(u) = 0$ 即得余循环恒等式。完整证明由 Lean 内核检查。
 :::
 
-认识论边界说明：定理中的参数类型 $U$ 完全任意，不附带开覆盖或连续截面假设；隐藏差 $k_{\alpha\beta}(u)$ 是 $\ker(\operatorname{projection})$ 中的相容线程群元（按 $\mathbb{N}_+$ 索引），不能混同于单个实数辐角差。更关键的是，[@thm-apph-hidden-fiber-cocycle] 只断言同投影提升的差落在 $\ker(\operatorname{projection})$ 中，仅凭圆周投影**无法**反推出隐藏螺线管线程则是因为这个核非平凡：各 $\operatorname{realFlow}(n)$（$n \in \mathbb{Z}$）投影均为 $0$ 且两两不同（差 $\operatorname{realFlow}(d)$ 为零要求每个 $m$ 都整除 $d$），所以每个线程 $x$ 都与无穷多个 $x + \operatorname{realFlow}(n)$ 同投影（手工推导）；同时绝不能宣称任意抽象系统的预测完备商 $\operatorname{CompletedState}(F, q)$ 都会自动同构于泛螺线管。
+认识论边界说明：定理中的参数类型 $U$ 完全任意，不附带开覆盖或连续截面假设；隐藏差 $k_{\alpha\beta}(u)$ 是 $\ker(\operatorname{projection})$ 中的相容线程群元（按 $\mathbb{N}_+$ 索引），不能混同于单个实数辐角差。更关键的是，[@thm-apph-hidden-fiber-cocycle] 只断言同投影提升的差落在 $\ker(\operatorname{projection})$ 中并满足余循环恒等式，仅凭圆周投影**无法**反推出隐藏螺线管线程则是因为这个核非平凡：各 $\operatorname{realFlow}(n)$（$n \in \mathbb{Z}$）投影均为 $0$ 且两两不同（差 $\operatorname{realFlow}(d)$ 为零要求每个 $m$ 都整除 $d$），所以每个线程 $x$ 都与无穷多个 $x + \operatorname{realFlow}(n)$ 同投影（手工推导）；同时绝不能宣称任意抽象系统的预测完备商 $\operatorname{CompletedState}(F, q)$ 都会自动同构于泛螺线管。
 
 ---
 
