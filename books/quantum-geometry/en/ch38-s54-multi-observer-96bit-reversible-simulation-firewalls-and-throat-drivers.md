@@ -122,7 +122,7 @@ Four physical firewalls and signal-contact test: step along the timeline to insp
    \end{aligned} \tag{38.54.5}
    $$
 
-   At Tick `2`, Observer A's trajectory is completely blind to whether Observer B acted; at light-cone contact on Tick `3`, B's wave enters through $\sigma_{XY}(1) = 2$ as an unprogrammable deflection on Node `0` -- witnessing the **irreducible physical presence of the "Other"** inside a shared reversible world (`NUM` + `MODEL`)!
+   At Tick `2`, Observer A's trajectory is completely blind to whether Observer B acted; at light-cone contact on Tick `3`, B's wave enters through $\sigma_{XY}(1) = 2$ and, with all later inputs zero, deflects Node `0` by the XOR difference $2$. With its Tick-`1` command fixed, A's private control can still cancel this deflection, but only through a command injected on Tick `2` (for example $\Delta = 8$; `12` commands work), when the public frame of Tick `1` that A sees is identical with and without B; a command issued after the deflection appears can change A's position no earlier than Tick `5` -- witnessing the **irreducible physical presence of the "Other"** inside a shared reversible world (`NUM` + `MODEL`)!
 
    **The signal cone on the $N^3$ lattice (`MODEL` / `manual derivation` / `NUM`).** To extend Eq. (38.54.1) to $N^3$ cells, let every cell read its neighbours on both sides along each axis, with a missing neighbour counted as $0$ (`MODEL`); for $N = 2$ this is Eq. (38.54.1):
 

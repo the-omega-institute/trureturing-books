@@ -91,11 +91,11 @@
    \underbrace{\left(\frac{c}{a + b}\,\langle\mathcal{C}\rangle_\eta - 1\right)^2}_{\mathcal{E}_{\mathrm{QM}}(\eta)^2 \;=\; (1 - \eta)^2} \;+\; \underbrace{2\,S_{\mathrm{Bell}}(\eta)}_{\mathcal{K}_{\mathrm{GR}}(\eta) \;=\; \eta(2 - \eta)} \;\equiv\; \mathbf{1}!
    $$
 
-   对任意有限维密度矩阵 $\rho$，固定基捏合 $D_\eta(\rho)=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 的纯度是 $\sum_i\rho_{ii}^2+(1-\eta)^2\sum_{i\ne j}|\rho_{ij}|^2$。纯态的线性熵因此满足 $S(\eta)=\eta(2-\eta)S(1)$。当 $S(1)>0$ 时，可写成 $(1-\eta)^2+S(\eta)/S(1)=1$，贝尔种子取 $S(1)=1/2$。模型把这一线性熵读成曲率预算。取三个捏合率可直接复算。
+   对任意有限维密度矩阵 $\rho$，固定基捏合 $D_\eta(\rho)=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 的纯度是 $\sum_i\rho_{ii}^2+(1-\eta)^2\sum_{i\ne j}|\rho_{ij}|^2$，这是捏合正交分解的勾股式（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)，`LEAN ✓`）用于 $D_\eta(\rho)$ 的结果（代入为手工推导）。纯态的线性熵因此满足 $S(\eta)=\eta(2-\eta)S(1)$。当 $S(1)>0$ 时，可写成 $(1-\eta)^2+S(\eta)/S(1)=1$，贝尔种子取 $S(1)=1/2$。贝尔族是一条一般不等式的等号情形：任意两量子比特态与任意一组 CHSH 自旋测量方向都满足 $\langle\mathcal{C}\rangle^2\le8\operatorname{Tr}\rho^2$（E. Santos, [arXiv:quant-ph/0301171v5](https://arxiv.org/abs/quant-ph/0301171v5), 2004，定理 1、式 (11)，`文献结果`；期刊版 *Phys. Rev. A* **69**, 022305（[DOI](https://doi.org/10.1103/PhysRevA.69.022305)）的定理 1 给出的是另一条充分条件，其阈值有误，更正见 *Phys. Rev. A* **70**, 059901(E)，[DOI](https://doi.org/10.1103/PhysRevA.70.059901)），而这一族在最优设置下恰有 $\langle\mathcal{C}\rangle_{\max}^2=8\,(1-S_{\mathrm{Bell}}(\eta))$（`手工推导`）。模型把这一线性熵读成曲率预算。在测量 $(3,4,5)$ 的交叉点 $\eta_c=4/7$，两项分别为 $9/49$ 与 $40/49$。
 
-   - **无捏合（$\eta=0$）**。$\mathcal E_{\mathrm{QM}}(0)^2=1$，$S_{\mathrm{Bell}}(0)=0$。
-   - **固定测量的 CHSH 交叉点（$(3,4,5)$ 下 $\eta_c = \frac{4}{7}$）**：$\langle\mathcal{C}\rangle_{4/7} = 2$、$\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$、$S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$，精确满足 $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$；
-   - **完全捏合（$\eta=1$）**。$\mathcal E_{\mathrm{QM}}(1)^2=0$，$2S_{\mathrm{Bell}}(1)=1$。
+   同一等式也可用纠缠负度写出。取一个双体切分，在切分两侧的乘积基 $e_i\otimes f_j$ 下捏合纯态种子 $\psi=\sum c_{ij}\,e_i\otimes f_j$。令 $\mathcal N(\eta)$ 为部分转置（只转置切分一侧的指标）后全部负本征值的绝对值之和，则 $\mathcal N(\eta)\le(1-\eta)\mathcal N(0)$。当 $\mathcal N(0)>0$ 且 $0<\eta<1$ 时，$(\mathcal N(\eta)/\mathcal N(0))^2+S(\eta)/S(1)=1$ 成立，当且仅当振幅矩阵 $(c_{ij})$ 的任意两行或者成比例，或者支撑不相交（手工推导）。贝尔种子在第一比特与其余两比特的切分上满足这一条件。
+
+   证明用到 $\mathcal N=\max\{-\operatorname{tr}(PX):0\preceq P\preceq I\}$，其中 $X$ 是部分转置后的矩阵。乘积基下的对角部分 $D$ 在部分转置后不变且半正定，故得不等式。等号成立当且仅当 $\psi\psi^*$ 部分转置的负本征投影 $P_-$ 满足 $P_-D=0$，即 $c_{ij}\ne0$ 时 $P_-(e_i\otimes f_j)=0$。写施密特分解 $c_{ij}=\sum_as_au_a(i)w_a(j)$，$s_a>0$。负本征空间由 $\bar u_b\otimes w_a-\bar u_a\otimes w_b$（$a<b$）张成，所以条件是向量 $x^i=(u_a(i))_a$ 与 $y^j=(\overline{w_a(j)})_a$ 线性相关。两行若在同一列 $j$ 都不为零，$x^i$ 与 $x^{i'}$ 便都是 $y^j$ 的倍数，两行成比例。反过来，所述条件把非零行列分成互不相交的秩一块，块内没有零元；每块恰给出一个施密特项，块内的 $x^i$ 与 $y^j$ 都沿同一坐标轴。
 
 现在换一种制备，只翻转八个等模振幅中最后两个的符号。每个槽位的占用概率都保持 $1/8$。把第一比特看成一个子系统，后两比特看成另一个，这次翻转却能改变两个子系统之间的纠缠。检验时对矩阵做**第一比特的部分转置**：交换行、列索引中的第一比特，保留各自的后两比特。
 
@@ -109,7 +109,7 @@
 完整证明由 Lean 内核检查。
 :::
 
-同一对制备还能用一次控制区分。将上一节的有理门 $(3Z_2+4X_2)/5$ 作用于第二比特，再按计算基测量它。对 $s_+$ 读到零的概率为 $37/50$，对 $s_-$ 为 $1/2$。初始曲率预算相同，门后的概率相差 $6/25$。若把这些占用概率解释为时钟读数，还需要独立标定它们与固有时的关系。[精确矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f99b85d123bb097e9669b88cf5c2433382cb528e/experiments/quantum-geometry/README.md#entanglement-at-a-fixed-3913-world-operator-budget)
+同一对制备还能用一次控制区分。将上一节的有理门 $(3Z_2+4X_2)/5$ 作用于第二比特，再按计算基测量它。对 $s_+$ 读到零的概率为 $37/50$，对 $s_-$ 为 $1/2$。初始曲率预算相同，门后的概率相差 $6/25$。若把这些占用概率解释为时钟读数，还需要独立标定它们与固有时的关系。这种差别在半捏合之外也成立。八个振幅等模且只取正负号时，设第一比特取 $0,1$ 的两行符号的内积为 $g$。沿第一比特与后两比特的切分，$|g|=4$ 时对所有 $\eta$ 可分，$|g|=2$ 时恰在 $\eta\ge(12-2\sqrt3)/11$ 时可分，$g=0$ 时恰在 $\eta\ge4/5$ 时可分。这是把 G. Vidal 与 R. Tarrach 的公式（*Phys. Rev. A* **59**，141–155，1999，[arXiv:quant-ph/9806094v1](https://arxiv.org/abs/quant-ph/9806094v1)，式 (41)；文献结果，未在本书形式化）用于这些种子：阈值为 $R/(1+R)$，$R=\sqrt{16-g^2}$。一般纯态种子的振幅若在某个用到的行 $i$ 与用到的列 $j$ 的交点处为零，则对每个 $\eta<1$，它沿相应切分的部分转置都不是半正定的，因而保持纠缠：取 $c_{ij^{\prime}}\ne0$、$c_{i^{\prime}j}\ne0$，部分转置在 $(i,j)$、$(i^{\prime},j^{\prime})$ 上的二阶主子式等于 $-(1-\eta)^2|c_{i^{\prime}j}c_{ij^{\prime}}|^2<0$（手工推导）。若这样的交点都不为零，以 $s_1\ge s_2$ 记振幅矩阵最大的两个奇异值，以 $\delta$ 记非零的 $|c_{ij}|^2$ 的最小值，则把同一文献公式用于支撑矩形并利用 $|c_{ij}|^2\ge\delta$（手工推导），$\eta\ge s_1s_2/(\delta+s_1s_2)$ 时该态已可分。[精确矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f99b85d123bb097e9669b88cf5c2433382cb528e/experiments/quantum-geometry/README.md#entanglement-at-a-fixed-3913-world-operator-budget)
 
 在[§39.11 的逐拍模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2)中，先对实密度矩阵 $\rho$ 做固定计算基捏合 $F_c(\rho)=c\rho+(1-c)\operatorname{diag}\rho$，再取 $T_c(\rho)=F_c(\rho)^2/\operatorname{Tr}(F_c(\rho)^2)$。这里 $c=1-\eta$ 是模型给定的保留率。取三个实二能级因子，局部乘积统计指所有实对称一胞矩阵的三重张量积期望。
 

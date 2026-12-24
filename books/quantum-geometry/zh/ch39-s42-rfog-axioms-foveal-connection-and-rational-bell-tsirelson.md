@@ -4,7 +4,7 @@
 
 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) 给出八分弧元（`Octarcon` / `Klein64`）的结构蓝图。从有理射线可以导出哪些几何性质？要用它们构造有限动力学模型，还须指定哪些条件？
 
-**有理折叠弧元几何动力学（`RFOG`）**分三步展开。首先，[§39.12.1](#sec-ch39-42-1) 从母模型导出有理载体、平方折叠与格拉姆非负性（I–III）。折叠中的 $\mathbb{F}_{64}$ 有限读出与克莱因奇偶约定，以及射流与深度条件（IV）、观察协议（V），均由模型选定。在完整有理代表元上，倒数反演保持折叠弦距平方，免除零的中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 在 $w=0$ 处仍非奇异；它在仿射卡上是转动合成的吉布斯向量律，相对论的速度合成与托马斯—维格纳转动则来自滤波的有序复合。选定的八分格量化器在 $r\ge15$ 时读到最高标量壳，$r\ge16$ 时统一读到同一终末格。第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；有限读出、奇偶约定、条件 IV–V、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
+**有理折叠弧元几何动力学（`RFOG`）**分三步展开。首先，[§39.12.1](#sec-ch39-42-1) 从母模型导出有理载体、平方折叠与格拉姆非负性（I–III）。折叠中的 $\mathbb{F}_{64}$ 有限读出与克莱因奇偶约定，以及射流与深度条件（IV）、观察协议（V），均由模型选定。在完整有理代表元上，倒数反演保持折叠弦距平方，免除零的中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 在 $w=0$ 处仍非奇异；它在仿射卡上是转动合成的吉布斯向量律，相对论的速度合成与托马斯—维格纳转动则来自滤波的有序复合。选定的八分格量化器在 $r^2\ge15$ 时读到最高标量壳，$r\ge16$ 时统一读到同一终末格。第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；有限读出、奇偶约定、条件 IV–V、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
 
 ---
 
@@ -85,7 +85,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
 
 下文的弦距平方与倒数反演作用于 $S^3(\mathbb{Q})$ 中完整的有理提升 $\Phi(\mathbf{u}),\Phi(\mathbf{v})$，中央凹输运和双侧旋转则用射影射线的非零有理代表元。选定的 `quantizeOctant_8` 在第 1 项喉道读出时才进入计算，对 $\Phi$ 各坐标取绝对值后分格，腰环极性单独记录。第 3 项的缩放采用模型的喉道帧。见 [§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)。
 
-1. **雅可比阻尼闭式度规、宇观—微观倒数反演等距对偶与喉道读出（$r\ge15$ 标量壳，$r\ge16$ 终末格）。** 将折叠映射 $\Phi(\mathbf{u}), \Phi(\mathbf{v}) \in S^3(\mathbb{Q})$ 代入四分之一弦距平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{1 - \langle\Phi(\mathbf{u}), \Phi(\mathbf{v})\rangle}{2}$，分子展开 $(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2) - (1-\lVert\mathbf{u}\rVert^2)(1-\lVert\mathbf{v}\rVert^2) - 4\mathbf{u}\cdot\mathbf{v} = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立即化简为无根号有理闭式：
+1. **雅可比阻尼闭式度规、宇观—微观倒数反演等距对偶与喉道读出（$r^2\ge15$ 标量壳，$r\ge16$ 终末格）。** 将折叠映射 $\Phi(\mathbf{u}), \Phi(\mathbf{v}) \in S^3(\mathbb{Q})$ 代入四分之一弦距平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{1 - \langle\Phi(\mathbf{u}), \Phi(\mathbf{v})\rangle}{2}$，分子展开 $(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2) - (1-\lVert\mathbf{u}\rVert^2)(1-\lVert\mathbf{v}\rVert^2) - 4\mathbf{u}\cdot\mathbf{v} = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立即化简为无根号有理闭式：
 
    $$
    d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) \;=\; \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{\bigl(1 + \lVert\mathbf{u}\rVert^2\bigr)\bigl(1 + \lVert\mathbf{v}\rVert^2\bigr)} \;\in\; \mathbb{Q} \cap [0, 1].
@@ -97,14 +97,14 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \Phi_0\bigl(\mathcal{I}(\mathbf{u})\bigr) \;=\; -\Phi_0(\mathbf{u}), \qquad d_{\mathbb{F}}^2\bigl(\mathcal{I}(\mathbf{u}), \mathcal{I}(\mathbf{v})\bigr) \;\equiv\; d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v})!
    $$
 
-   更进一步，当径向标度 $r = \lVert\mathbf{u}\rVert \ge 15$ 时，南极喉道标量深度满足 $-\Phi_0(r) = \frac{r^2 - 1}{r^2 + 1} \ge \frac{224}{226} = \frac{112}{113} > \frac{7}{8}$。距喉道的弦距平方为 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)=1/(1+r^2)\le1/226$。选定的量化器据标量绝对值读出最高标量壳 $b_w=7$。各空间分量的绝对值至多为 $\frac{2r}{1+r^2}$，沿坐标轴可达到此上界。采用选定的量化器时，在大半径分支上，要求半径为 $r$ 的实球面各方向均归入终末格 `(7, 0, 0, 0)` 的条件为 $\frac{2r}{1+r^2}<\frac{1}{8}$，即 $r>8+\sqrt{63}$。因此任意 $r\ge16$ 都归入该格。沿轴取 $\mathbf{u}=(15,0,0)$ 时，$\lfloor8\cdot\frac{15}{113}\rfloor=1$，落入 `(7, 1, 0, 0)`。
+   更进一步，记径向标度 $r = \lVert\mathbf{u}\rVert$，南极喉道标量深度 $-\Phi_0(r) = \frac{r^2 - 1}{r^2 + 1} \ge \frac{7}{8}$ 当且仅当 $r^2 \ge 15$，即 $r \ge \sqrt{15} \approx 3.873$。此时距喉道的弦距平方为 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)=1/(1+r^2)\le1/16$。选定的量化器据标量绝对值读出最高标量壳 $b_w=7$。各空间分量的绝对值至多为 $\frac{2r}{1+r^2}$，沿坐标轴可达到此上界。采用选定的量化器时，在大半径分支上，要求半径为 $r$ 的实球面各方向均归入终末格 `(7, 0, 0, 0)` 的条件为 $\frac{2r}{1+r^2}<\frac{1}{8}$，即 $r>8+\sqrt{63}$。因此任意 $r\ge16$ 都归入该格。沿轴取 $\mathbf{u}=(15,0,0)$ 时，$\lfloor8\cdot\frac{15}{113}\rfloor=1$，落入 `(7, 1, 0, 0)`。
 
 | 径向标度 $r = \lVert\mathbf{u}\rVert$ | 首坐标 $\Phi_0(r) = \frac{1-r^2}{1+r^2}$ | 距原点折叠距 $d_{\mathbb{F}}^2(\mathbf{u},\mathbf{0})$ | 距喉道折叠距 $d_{\mathbb{F}}^2(\mathbf{u},\mathfrak{t}_\infty)$ | 几何位置与选定的 $\mathbb{F}_{64}$ 读出 |
 | :---: | :---: | :---: | :---: | :--- |
 | $r = 0$（中央凹原点） | $+1$ | $0$ | $1$ | 北极焦点心 $\Phi(\mathbf{0}) = (1,0,0,0)$ |
 | $r = 1$（自对偶腰环） | $0$ | $\frac{1}{2} = \kappa^*$ | $\frac{1}{2} = \kappa^*$ | 赤道自对偶分水岭 $r = 1/r$ |
 | $r = 3$（紫外／外区阈值） | $-\frac{4}{5}$ | $\frac{9}{10}$ | $\frac{1}{10} < \frac{1}{8} = \varepsilon_{\mathrm{self}}$ | 跨入喉道邻域（弦距平方跌破 $\frac{1}{8}$） |
-| $r \ge 15$（超视界喉壳） | $\le -\frac{112}{113} < -\frac{7}{8}$ | $\ge \frac{225}{226}$ | $\le \frac{1}{226} \ll \frac{1}{8}$ | 最高标量壳 $b_w=7$。$r>8+\sqrt{63}$ 时全归终末格 `(7,0,0,0)`，包括 $r\ge16$。 |
+| $r^2 \ge 15$（超视界喉壳） | $\le -\frac{7}{8}$ | $\ge \frac{15}{16}$ | $\le \frac{1}{16} < \frac{1}{8}$ | 最高标量壳 $b_w=7$。$r>8+\sqrt{63}$ 时全归终末格 `(7,0,0,0)`，包括 $r\ge16$。 |
 
 2. **免除零内禀中央凹旋子联络（Foveal Spinor Connection）：转动合成的吉布斯向量律，及其与相对论速度合成的对照**：传统球极坐标卡在赤道喉道 $w = 0$（如 `throatInf = [0 : 1 : 2 : -1]`）处因除以 $w$ 而触发除零崩溃。在 `RFOG` 中，观察者将注视焦点移至旋量 $a = [w_a : \mathbf{x}_a] \neq \mathbf{0}$ 的重定心变换直接定义为无除法的**四元数共轭左乘联络**：
 
@@ -113,7 +113,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    $$
 
    这一纯整多项式双线性映射同时具备四重精确几何刚性：
-   - **全局零奇点（免除零过喉）**：即便事件点落在 $w_p = 0$ 的赤道喉道上，只要 $a, p \neq \mathbf{0}$，由四元数模方可乘性 $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$，输出齐次整四元组永不归零、全程零除法；
+   - **全局零奇点（免除零过喉）**：即便事件点落在 $w_p = 0$ 的赤道喉道上，只要 $a, p \neq \mathbf{0}$，由四元数模方可乘性 $\lVert\overline{a}\cdot p\rVert^2 = \lVert a\rVert^2\lVert p\rVert^2 > 0$（[`normSq_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)，`LEAN ✓`），输出齐次整四元组永不归零、全程零除法；
    - **精确自归中（一步回原点）**：$a \ominus_{\mathcal{Q}} a = \overline{a}\cdot a = [\lVert a\rVert^2 : \mathbf{0}] \equiv [1 : 0 : 0 : 0]$，一步把观察者自身焦点精确拉回中央凹原点；
    - **全局 $\kappa$ 等距不变**：因四元数实内积满足 $\langle\overline{a}p, \overline{a}q\rangle = \lVert a\rVert^2\langle p, q\rangle$，恒有 $\kappa(p \ominus_{\mathcal{Q}} a, q \ominus_{\mathcal{Q}} a) = \frac{\lVert a\rVert^4\langle p,q\rangle^2}{(\lVert a\rVert^2\lVert p\rVert^2)(\lVert a\rVert^2\lVert q\rVert^2)} \equiv \kappa(p, q)$；
    - **局部仿射投影显影**：在局部仿射卡 $w_a = w_p = 1$（$\mathbf{u}_a = \mathbf{x}_a,\; \mathbf{u}_p = \mathbf{x}_p$，$1 + \mathbf{u}_a\cdot\mathbf{u}_p \neq 0$）下投影归一化，联络立即化为
@@ -140,7 +140,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \mathrm{PSO}(4, \mathbb{Q}):\;\; p \longmapsto \ell\,p\,\overline{r}\;\;(\text{保 }\kappa\text{ 等距}) \qquad\text{对比}\qquad \mathrm{Conf}(\mathbb{F}_{64}):\;\; \mathbf{U}_{\mathrm{Klein}}^{-1}\;\;(\text{64}\to\text{64 共形穿喉变焦},\; \det\mathbf{G}_3 > 0),
    $$
 
-   前者（$\ell, r \in \mathbb{H}(\mathbb{Q})^\times$）严格保持重叠核 $\kappa(p, q)$ 与球面体积元；后者在 $L_{\max} = 3$ 视界喉道处执行莫比乌斯换列逆标架变换 $\mathbf{U}_{\mathrm{Klein}}^{-1}$（$\det\mathbf{U}_{\mathrm{Klein}} < 0$），保持圆弧正交角与严格外凸符号 $\det\mathbf{G}_3 > 0$，同时把局部叶焦点无损放大为新一代全视场父格。
+   前者（$\ell, r \in \mathbb{H}(\mathbb{Q})^\times$）严格保持重叠核 $\kappa(p, q)$ 与球面体积元（对归一代表元，$\kappa=(2\kappa_{\mathcal{A}}-1)^2$，其中 $\kappa_{\mathcal{A}}(x,y)=\lVert(x+y)/2\rVert^2$ 的双侧不变性见 [`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)，`LEAN ✓`；归一这一步为手工推导）；后者在 $L_{\max} = 3$ 视界喉道处执行莫比乌斯换列逆标架变换 $\mathbf{U}_{\mathrm{Klein}}^{-1}$（$\det\mathbf{U}_{\mathrm{Klein}} < 0$），保持圆弧正交角与严格外凸符号 $\det\mathbf{G}_3 > 0$，同时把局部叶焦点无损放大为新一代全视场父格。
 
 ---
 
@@ -192,10 +192,10 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \langle\mathcal{C}\rangle_\eta \;=\; \operatorname{Tr}\bigl(\boldsymbol{\rho}_{\mathrm{Bell}}(\eta)\,\mathcal{C}(a,b,c)\bigr) \;=\; \frac{a + b}{c}\,(2 - \eta) \;\in\; \mathbb{Q}, \qquad \langle\mathcal{C}\rangle_0^2 \;=\; \frac{4(a + b)^2}{c^2} \;\equiv\; \mathbf{8} - \frac{4(a - b)^2}{c^2}!
    $$
 
-2. **佩尔近等腰旋子阶梯与平方上确界 $\mathbf{8}$ 的维数同源**：在全部勾股数组中，令两直角边之差锁定最小正整数 $\lvert a - b\rvert = 1$（由 [`pell_companion_coprime`](lean:D5/S1/Recurrence/PellCompanionGcd.pell_companion_coprime) 与 [`pell_chebyshev`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.pell_chebyshev) 生成无穷近等腰佩尔勾股阶梯，斜边满足 $c_{k+1} = 6c_k - c_{k-1}$）：
+2. **佩尔近等腰旋子阶梯与平方上确界 $\mathbf{8}$**：在全部勾股数组中，令两直角边之差锁定最小正整数 $\lvert a - b\rvert = 1$（欧几里得参数从 $(m,n)=(2,1)$ 起按 $(m,n)\mapsto(2m+n,m)$ 生成无穷近等腰佩尔勾股阶梯，递推见 [@thm-ch39-rational-chsh-cutoff]；斜边 $c=m^2+n^2$ 满足 $c_{k+1} = 6c_k - c_{k-1}$，`手工推导`）：
    - **首阶埃及勾股旋子 $(3, 4, 5)$**：$\langle\mathcal{C}\rangle_0 = \frac{14}{5} = \mathbf{2.8} > 2$，平方值 $\langle\mathcal{C}\rangle_0^2 = \frac{196}{25} = \mathbf{7.84} = 8 - \frac{4}{25} > 4$，仅凭最简整数比 $(3,4,5)$ 即大幅击穿经典纤维上限 $2$（平方界 $4$，[`classical_chsh_abs_le_two`](lean:D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_abs_le_two)）；
    - **高阶佩尔旋子加密**：攀升至第二阶 $(20, 21, 29)$ 得 $\langle\mathcal{C}\rangle_0 = \frac{82}{29} \approx 2.827586$、$\langle\mathcal{C}\rangle_0^2 = \frac{6724}{841} = \mathbf{8 - \frac{4}{841}}$；攀升至第三阶 $(119, 120, 169)$ 得 $\langle\mathcal{C}\rangle_0 = \frac{478}{169}$、$\langle\mathcal{C}\rangle_0^2 = \frac{228{,}484}{28{,}561} = \mathbf{8 - \frac{4}{28{,}561}}$；
-   - **有理单调收敛至八维顶棚 $\mathbf{8}$**：随着 $c_k \to \infty$，有理亏格 $\Delta_{\mathrm{CHSH}}(c_k) := \frac{4}{c_k^2} \searrow 0$，$\langle\mathcal{C}\rangle_0^2$ 从下方单调有理收敛于整数上确界 **$\mathbf{8}$**——与二次扩域零公理锚点 [`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell) 的 $(2\sqrt{2})^2 = 8$、实希尔伯特紧极大值 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) 以及三元比较特征秩八封顶 [`forall_bijective_iff_le_eight`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelMaximality.forall_bijective_iff_le_eight)（$\dim\mathcal{H}_{\mathrm{Oct}} = \mathbf{8}$）同源合流！
+   - **有理单调收敛至整数上确界 $\mathbf{8}$**：随着 $c_k \to \infty$，有理亏格 $\Delta_{\mathrm{CHSH}}(c_k) := \frac{4}{c_k^2} \searrow 0$，$\langle\mathcal{C}\rangle_0^2$ 从下方单调有理收敛于整数上确界 **$\mathbf{8}$**，即二次扩域零公理锚点 [`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell) 的 $(2\sqrt{2})^2 = 8$，也是实希尔伯特紧极大值 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) 的平方。三元比较的特征秩上限 [`forall_bijective_iff_le_eight`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelMaximality.forall_bijective_iff_le_eight) 与寄存器维数 $\dim\mathcal{H}_{\mathrm{Oct}} = 8$ 只是数值相同：CHSH 的平方上确界在两个量子比特（四维）上已经是 $8$，不随寄存器维数改变。
 
 下表展示前四阶佩尔近等腰勾股旋子阶梯向整数顶棚 $\mathbf{8}$ 的精确有理逼近轨迹：
 
@@ -205,7 +205,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
 | $k = 2$ | $(20, 21, 29)$ | $\frac{82}{29} \approx 2.827586$ | $\frac{6724}{841} \approx 7.995244$ | $\frac{4}{841} \approx 4.76\times 10^{-3}$ | $\frac{24}{41} \approx 0.585366$ |
 | $k = 3$ | $(119, 120, 169)$ | $\frac{478}{169} \approx 2.828402$ | $\frac{228{,}484}{28{,}561} \approx 7.999860$ | $\frac{4}{28{,}561} \approx 1.40\times 10^{-4}$ | $\frac{140}{239} \approx 0.585774$ |
 | $k = 4$ | $(696, 697, 985)$ | $\frac{2786}{985} \approx 2.828426$ | $\frac{7{,}761{,}796}{970{,}225} \approx 7.999996$ | $\frac{4}{970{,}225} \approx 4.12\times 10^{-6}$ | $\frac{816}{1393} \approx 0.585786$ |
-| $k \to \infty$ | $c_{k+1} = 6c_k - c_{k-1}$ | $\nearrow\; 2\sqrt{2}$（代数元 `QSqrt2.bell`） | **$\nearrow\; \mathbf{8} \equiv \dim\mathcal{H}_{\mathrm{Oct}}$** | $\searrow\; 0$ | $\nearrow\; 2 - \sqrt{2}$ |
+| $k \to \infty$ | $c_{k+1} = 6c_k - c_{k-1}$ | $\nearrow\; 2\sqrt{2}$（代数元 `QSqrt2.bell`） | **$\nearrow\; \mathbf{8}$** | $\searrow\; 0$ | $\nearrow\; 2 - \sqrt{2}$ |
 
 ::: {.theorem #thm-ch39-rational-chsh-cutoff title="给定斜边上限时平面有理 CHSH 的最大平方值" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/RationalCHSHCutoff.sharp_rational_chsh_cutoff"}
 给定整数斜边上限 $C\ge5$，允许本节这族测量中所有满足 $c\le C$ 的正本原勾股三元组。令 $(m_1,n_1)=(2,1)$，按 $(m_{k+1},n_{k+1})=(2m_k+n_k,m_k)$ 递推。取 $c_k=m_k^2+n_k^2$ 为不超过 $C$ 的最后一档，则纯态最大平方读数为 $8-4/c_k^2$，在该档旋子上取等。比如 $C=13$ 时，最优斜边仍是 5，平方亏格为 $4/25$。
@@ -297,7 +297,7 @@ $$
 ::: {.remark #rem-ch39-cutoff-readings-and-bell-data title="上限加在哪个量上：四种读法与已发表的贝尔数据（手工推导 / NUM / 文献结果 / MODEL）"}
 [@thm-ch39-rational-chsh-cutoff] 的上限 $C$ 加在一族测量的勾股三元组上：一侧的两个方向取在坐标轴上，另一侧的方向由斜边不超过 $C$ 的三元组给出。上表第 2 行要求独立定出这个上限，并验证它确实限制可实现的测角。下面列出把“有限”读作对实验的限制的四种方式、各自给出的数，以及两组已发表数据对它们的约束。读法本身是 `MODEL`。每种读法下，标准量子力学在同一限制内给出相同的数。
 
-**量。** 单态上每侧取 $n$ 个设置，链式贝尔量按概率归一记作 $I_n$。定域模型满足 $I_n\ge1$，量子力学的最小值是 $n\,(1-\cos\frac{\pi}{2n})$。链上 $2n-1$ 对方向的夹角记作 $\theta_i$，收尾一对的夹角记作 $\theta_L$：
+**量。** 单态上每侧取 $n$ 个设置，链式贝尔量按概率归一记作 $I_n$。定域模型满足 $I_n\ge1$，量子力学的最小值是 $n\,(1-\cos\frac{\pi}{2n})$。链式不等式见 Pearle（*Phys. Rev. D* **2**，1418，1970，[10.1103/PhysRevD.2.1418](https://doi.org/10.1103/PhysRevD.2.1418) ）与 Braunstein、Caves（*Ann. Phys.* **202**，22–56，1990，[10.1016/0003-4916(90)90339-P](https://doi.org/10.1016/0003-4916%2890%2990339-P) ）（归属据 Jogenfors 与 Larsson，[arXiv:1706.06596](https://arxiv.org/abs/1706.06596)），不限制方向时的量子最小值见 Wehner（*Phys. Rev. A* **73**，022110，2006，[10.1103/PhysRevA.73.022110](https://doi.org/10.1103/PhysRevA.73.022110) ）；这些是文献结果，未在本书形式化。链上 $2n-1$ 对方向的夹角记作 $\theta_i$，收尾一对的夹角记作 $\theta_L$：
 
 $$
 I_n=1-\tfrac12\Bigl[(1-\cos\theta_L)-\sum_i(1-\cos\theta_i)\Bigr],\qquad \theta_L\le\sum_i\theta_i .
@@ -359,7 +359,15 @@ $$
 
 能约束混合版本的仍是链式量，而且可以只用一束光。把链上的 $2n$ 个方向交替取作起偏器与检偏器的方向，每一对单独测量。记 $I_n^{(1)}$ 为链上 $2n-1$ 对被挡住的比例之和，加上收尾一对通过的比例。在同样的假设下，$I_n^{(1)}$ 满足与 $I_n$ 相同的下界，量子力学的值也是 $n\,(1-\cos\frac{\pi}{2n})$。相邻的偏振方向相差 $1^\circ$（$n=45$）时这个值约为 $0.0274$，相差 $0.5^\circ$（$n=90$）时约为 $0.0137$。读法三在链长不限时的最小值有闭式（手工推导）：$S(M)=2\sum 1/\bigl(1+(ac+bd)^2\bigr)$，求和取遍法里数列 $F_M$ 中从 $0/1$ 到 $1/1$ 的相邻分数 $a/b<c/d$。对每个 $n$ 都有 $I_n^{(1)}\ge S(M)$，等号恰在 $n\ge\lvert F_M\rvert-1$ 时能取到。理由有四步：相邻两个方向夹角的 $\sin^2$ 等于 $1/(1+(ac+bd)^2)$；格网在转 $90^\circ$ 下不变；收尾一项等于再走一步到起点的正交方向；$x+y\le90^\circ$ 时 $\sin^2(x+y)\ge\sin^2x+\sin^2y$，所以一步跨过几个间隔不如逐个走。后三步只用到方向集合对取正交方向封闭，所以读法一限制在同一平面时也是这样：链长不限时的最小值等于方向转过半圈的一段里相邻方向夹角 $\theta$ 的 $\sin^2(\theta/2)$ 之和，$C=41$ 时是 $150229829/1409755685\approx0.1066$。$M=13,14,15$ 时 $S(M)\approx0.0353$、$0.0319$、$0.0285$，取到它至少要每侧 $58$、$64$、$72$ 个方向；每侧 $45$ 个方向时最小值不小于 $0.0381$、$0.0361$、$0.0343$。这些数有保证：把权重向下取整成整数后求最短路得到下界，不限链长时取到它的路径的代价是精确的有理数，两者相差不到 $10^{-15}$。读法二在 $M\le16$ 时不小于 $0.0989$。单束光的消光比远好于双光子的可见度，所以步长 $0.5^\circ$ 的一次这样的测量就能判定读法三。这里没有找到这种形式的已发表数据。它比两个粒子的情形多一处弱点：两个装置在同一间实验室里，“权重不依赖这一次选了哪一对”没有类空间隔作依据。
 
-[§32.7.1](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md#sec-ch39-35-1) 的同一句话里有两种说法：状态驻留在高度不超过 $M$ 的格网上；复合运算产生更高的分子分母时，高度界随之提高。前一种限制状态，上面四种读法都按它来读。后一种只限制一步运算。本注记不替正文在两者之间作选择（`MODEL`，未定）。若只限制一步，每一步的高度不超过 $M$ 时，$n$ 步复合所得射线 $[P:Q]$ 满足 $P^2+Q^2\le(2M^2)^n$，非零的 $\kappa=Q^2/(P^2+Q^2)$ 不小于 $(2M^2)^{-n}$；要做出 $0<\kappa\le\varepsilon$ 的状态，至少要 $\ln(1/\varepsilon)/\ln(2M^2)$ 步。步数不限时，能到达的既约射线 $[P:Q]$ 正是 $P^2+Q^2$ 的每个奇素因子都能写成两个不超过 $M$ 的整数的平方和的那些（手工推导）：$M=13$ 时 $[14:1]$ 到不了，因为 $197=14^2+1^2$ 是素数。$M\ge2$ 时这些射线在圆上稠密，因为 $[2:1]$ 转过的角 $\arctan\frac43$ 不是 $\pi$ 的有理倍数。所以在任何有限的测角精度下，这种读法对角度都没有限制，能检验的只有步数律，而它还缺“一步”的物理定义。
+**每侧设置数固定时的精确最小值（手工推导）。** 上面的后三步对每个 $n$ 都给出精确值。设同一平面内可用的偏振方向组成有限集 $D$，对取正交方向封闭。把相差 $90^\circ$ 的方向视为同一个，得到长 $\pi/2$ 的圆周上的 $N$ 个点。从中取 $k$ 个点，相邻间隔记作 $g_1,\dots,g_k$，$\sum_jg_j=\pi/2$，再记 $V(k)$ 为 $\sum_j\sin^2g_j$ 在所有取法下的最小值。于是每侧 $n$ 个设置（允许重复）的链上，$I_n^{(1)}$ 的最小值恰为 $V(\min(2n,N))$，并且 $V(1)=1$，$N\ge2$ 时 $V(2)=1$，此后 $V(2)>V(3)>\cdots>V(N)$。所以所有间隔的 $\sin^2$ 之和 $V(N)$ 能取到，当且仅当 $2n\ge N$。读法三有 $N=2(\lvert F_M\rvert-1)$ 与 $V(N)=S(M)$；$M=13,14,15$ 时 $N=116,128,144$，它在 $n=18$ 与 $n=45$ 时的最小值就是 $V(36)$ 与 $V(90)$。
+
+证明把收尾项换成走到 $x_0+\pi/2$ 的一步，再用 $\sin^2$ 在 $[0,\pi/2]$ 上的超可加性：一步盖住几个间隔，代价不小于各间隔之和，往回走只增加代价（完整证明见[附录 G.7](appendix-g.md#sec-appendix-g-7)）。对取正交方向封闭这一条不能去掉：只有 $(1,0)$、$(1,\pm2)$ 三个方向时，非零步的代价是 $4/5$ 或 $16/25$，最小值对每个 $n$ 都是 $1$，而补上正交方向后的间隔和是 $19/25$。
+
+[§32.7.1](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md#sec-ch39-35-1) 的同一句话里有两种说法：状态驻留在高度不超过 $M$ 的格网上；复合运算产生更高的分子分母时，高度界随之提高。前一种限制状态，上面四种读法都按它来读。后一种只限制一步运算。本注记不替正文在两者之间作选择（`MODEL`，未定）。若只限制一步，每一步的高度不超过 $M$（$M\ge2$）时，记 $c_M=M^2+(M-1)^2$，$n$ 步复合所得既约射线 $[P:Q]$ 满足 $P^2+Q^2\le c_M^n$，对每个 $n$ 都由 $[M:M-1]$ 自身复合 $n$ 次取到等号。非零的 $\kappa=Q^2/(P^2+Q^2)$ 因此不小于 $c_M^{-n}$；要做出 $0<\kappa\le\varepsilon$ 的状态，至少要 $\ln(1/\varepsilon)/\ln c_M$ 步。步数不限时，能到达的既约射线 $[P:Q]$ 正是 $P^2+Q^2$ 的每个奇素因子都能写成两个不超过 $M$ 的整数的平方和的那些（手工推导）：$M=13$ 时 $[14:1]$ 到不了，因为 $197=14^2+1^2$ 是素数。$M\ge2$ 时这些射线在圆上稠密，因为 $[2:1]$ 转过的角 $\arctan\frac43$ 不是 $\pi$ 的有理倍数。所以在任何有限的测角精度下，这种读法对角度都没有限制，能检验的只有步数律，而它还缺“一步”的物理定义。
+
+**只限制一步时的步数律（手工推导；其中的幂律下界依赖一条文献结果）。** 把射线 $[P:Q]$ 写成高斯整数 $P+Qi$，复合就是相乘后约去公因子。记 $\mathcal P(M)$ 为能写成 $a^2+b^2$（$1\le b<a\le M$）的奇素数的集合，$r$ 为它的元素个数；$M=2$ 时 $r=1$，$M=13$ 时 $r=23$。由高斯整数的唯一分解，能到达的射线构成群 $\mathbb Z/4\times\mathbb Z^r$，到达判据与高度界都由此得出（证明见[附录 G.7](appendix-g.md#sec-appendix-g-7)）。
+
+上面的对数下界不是步数的实际量级：由本段后半的文献下界，所需步数至少按 $1/\varepsilon$ 的某个正幂增长。圆上的转动可交换，换序不产生新射线，所以射线只随步数按多项式增多。先看上界。为 $\mathcal P(M)$ 的每个素数取一个生成元，指数取遍 $0,\dots,m$，得到周长为 $\pi$ 的圆上 $(m+1)^r$ 个不同的点，其中必有相邻两点相距不超过 $\pi/(m+1)^r$。它们的商至多用 $rm$ 步，并满足 $0<\kappa\le\pi^2(m+1)^{-2r}$。所以对 $0<\varepsilon\le1$，至多 $r\lceil(\pi^2/\varepsilon)^{1/(2r)}\rceil$ 步就能做出 $0<\kappa\le\varepsilon$。另一方向用 Baker 与 Wüstholz 的对数线性型下界（*J. reine angew. Math.* **442**，19–62，1993，[10.1515/crll.1993.442.19](https://doi.org/10.1515/crll.1993.442.19) ；文献结果，未在本书形式化）。$n$ 步复合离 $[1:0]$ 的转角的 $2i$ 倍等于 $\log i$ 与各 $\log\frac{a+bi}{a-bi}$ 的整系数组合，系数的量级不超过 $n$ 的常数倍；$\kappa\ne0$ 时它不为零，该定理便给出 $\kappa\ge A\,n^{-B}$（$n\ge2$），$A,B>0$ 只依赖 $M$。所需步数因此也不少于 $1/\varepsilon$ 的某个正幂乘以一个只依赖 $M$ 的常数。所以平面里所需的步数夹在 $1/\varepsilon$ 的两个正幂之间（各乘只依赖 $M$ 的常数）；两个指数是否相同，这里没有判定。这两条论证都用到转动可交换；在 $\mathbb{QP}^3$ 上，高度受限的步能到达哪些射线、$\kappa$ 随步数怎样变小，都仍未解决。
 
 **复算。** [精确复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2940666bcba45d74b38334fc187dcce740408cf2/experiments/ch39-omega-research/replay/ch39-background-free-records) 中，`chain_vectors.py` 对应读法一的链式值与平面情形这个求和的核对，`chain_rays.py` 对应读法二的链式值，`chain_circle.py` 对应读法三，`chsh_window.py` 对应读法二的 CHSH 阶梯，`chsh_directions.py` 对应读法一在三维里的 CHSH 最大值，`chain_split4.py` 对应读法四，`chain_visibility.py` 对应计入可见度的比较，`chain_single_beam.py` 对应读法三的有保证下界与闭式的核对，包括两个粒子的 $n=18$ 与单个粒子的版本。
 :::

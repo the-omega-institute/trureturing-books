@@ -27,6 +27,10 @@ $$
 \end{aligned} \tag{38.58.1}
 $$
 
+::: {.theorem #thm-ch38-affine-pair-arrow-identity lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.identities_and_inverses" title="局部端点箭头的恒等与逆"}
+对端点箭头 $f=(y\leftarrow x)$，在左侧合成 $y$ 处的恒等箭头，或在右侧合成 $x$ 处的恒等箭头，均得到 $f$。先走 $f$ 再反向返回，得到 $x$ 处的恒等箭头。先反向走再走 $f$，得到 $y$ 处的恒等箭头。
+:::
+
 在式（38.58.1）中，`64` 枚主对角自环 $(x \leftarrow x) = 64x + x = 65x$（恰取[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)的 `×65` 卡西尼步幅）在成对群胚中彼此代数对称地充当各态局部幂等恒等元（其中 `MODEL` 层择定虫洞喉口自投影箭头 **`2730 = 64 × 42 + 42 = (42 ← 42) = 0xAAA`** 为锚，满足 $2730 \circ 2730 = 2730$）；而两支首尾相接的跨态箭头 $(63 \leftarrow 42) = 4074$ 与 $(42 \leftarrow 21) = 2709$ 沿喉口 `42` 精确合成为 $4074 \circ 2709 = 4053 = (63 \leftarrow 21)$，反序 $2709 \circ 4074$ 则因目标 `63` 与源点 `21` 失配而阻断。局部群胚 $\mathcal{G}_{4096}$ 解释了单支路径相干拼接，但它只是部分运算。若转向全定义复合：一维模 `64` 标量仿射族 $x \mapsto ax + b \bmod 64$ 虽亦有 `4096` 元闭合却引入跨轴进位串扰，而仅要求三轴各自独立亦仍允许 $(4^4)^3 = 2^{24}$ 种可分映射；因此，在**三轴无进位正交独立**之上进一步施加**逐轴四元域 $\mathbb{F}_4$-仿射线性**（`MODEL` 几何选择定则），方唯一筛选出与 `{0,…,4095}` 等基数闭合的三维仿射变换族。
 
 ### 38.58.1.2 全局全态变换视角：三维 $\mathbb{F}_4$ 仿射变换幺半群 $\mathcal{M}_{4096} \cong (\mathbb{F}_4 \rtimes_{\odot_4} \mathbb{F}_4)^3$ 与全闭合复合律 `⋆` {#sec-ch38-58-1-2}
@@ -62,6 +66,12 @@ T_{(a,b)}(0) \;=\; b, \qquad T_{(a,b)}(21) \oplus T_{(a,b)}(0) &\;=\; (a \oplus 
 \end{aligned} \tag{38.58.3}
 $$
 
+::: {.theorem #thm-ch38-affine-two-probes lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.two_probe_reconstruct" title="用两个探针恢复仿射参数"}
+对任意三轴仿射映射 $T_{a,b}$，零元胞的输出给出 $b$。把它与全一元胞的输出相加，得到 $a$。两个探针的编码分别为 $0$ 和 $21$。
+:::
+
+[仿射合成的作用等于依次求值](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eval_comp)，且[两个探针的输出足以判断映射是否相等](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eq_iff_two_probes)。
+
 式（38.58.3）确立了 $H \mapsto T_H$ 是从 $(\{0,\dots,4095\}, \star, 1344)$ 到 `{0,…,63}` 自映射全变换幺半群的单射同态：两枚 `12-bit` 字相等，当且仅当它们在 `{0,…,63}` 上诱导的状态变换逐点全同，甚至当且仅当它们在 `(0, 21)` 两点上的响应相等（`NUM`）。
 
 ::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" preset="two-probe-0-and-21-zero-ghost-faithfulness" height="500"}
@@ -82,6 +92,12 @@ $$
 H \star x &\;=\; (a, b) \star (0, x) \;=\; \bigl(a \odot_4 0,\; (a \odot_4 x) \oplus b\bigr) \;=\; \bigl(0,\; T_H(x)\bigr) \;=\; T_H(x) \;\in\; \{0,\dots,63\} \qquad \bigl(\forall (H,x) \in \mathcal{M}_{4096}\times\mathcal{I}_0,\;\; \mathbf{262{,}144 / 262{,}144}\text{ 全成立}\bigr).
 \end{aligned} \tag{38.58.4}
 $$
+
+::: {.theorem #thm-ch38-affine-evaluation-as-composition lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.comp_constant" title="与常值映射合成即求值"}
+对任意仿射映射 $f$ 和任意元胞 $x$，先施行值为 $x$ 的常值映射，再施行 $f$，得到值为 $f(x)$ 的常值映射。
+:::
+
+常值映射恰是全部[左零元](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.left_zero_iff)，并构成[最小非空双边理想](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.constant_ideal)。
 
 对比传统冯·诺依曼存储程序架构（[§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)，虽在同一存储器中以无差别位字共载指令与数据，执行时仍须经取指—译码—算术逻辑单元外部控制通路，而非对任意两字直接施以单一闭合代数乘法），乃至对比麦卡锡递归符号表求值器模型（[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)，虽以同构成对链表统一表达程序形式与数据，求值仍由外部递归求值规范分派），式（38.58.4）在全部 $4096 \times 64 = 262{,}144$ 组配对上证明：**在 $\mathcal{M}_{4096}$ 中，“拿操作 $H$ 对数据 $x$ 求值”与“把两枚变换 $H$ 和 $x$ 做代数复合”，字面上就是同一个闭合二元运算 $\star$**（`NUM` + `MODEL`）！
 
@@ -143,6 +159,20 @@ r(H) &\;:=\; \sum_{i\in\{x,y,z\}} \bigl[a_i \neq 0\bigr] \in \{0,1,2,3\}, \qquad
 (3 + 1)^3 \times 64 &\;=\; \underbrace{27 \times 64}_{\mathbf{1728}\;(r=3)} \;+\; \underbrace{27 \times 64}_{\mathbf{1728}\;(r=2)} \;+\; \underbrace{9 \times 64}_{\mathbf{576}\;(r=1)} \;+\; \underbrace{1 \times 64}_{\mathbf{64}\;(r=0)} \;=\; \mathbf{4096} \;=\; 4032_{\text{非常值操作}} + 64_{\text{常值数据原子}}.
 \end{aligned} \tag{38.58.7}
 $$
+
+::: {.theorem #thm-ch38-affine-rank-strata lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_stratum_card" title="按秩计数仿射映射"}
+对任意自然数 $r$，秩为 $r$ 的三轴仿射映射共有 $64\binom{3}{r}3^r$ 个。选取活跃的轴，在每个活跃轴上选取非零乘数，再选取任意平移量。秩 $0,1,2,3$ 的计数依次为 $64,576,1728,1728$。
+:::
+
+::: {.theorem #thm-ch38-affine-fiber-cardinality lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.fiber_card" title="像内仿射纤维的大小"}
+若 $y$ 属于秩为 $r$ 的三轴仿射映射的像，则恰有 $4^{3-r}$ 个元胞映到 $y$。
+:::
+
+::: {.theorem #thm-ch38-affine-idempotents-by-rank lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_by_rank" title="按秩计数仿射幂等元"}
+对 $r\in\{0,1,2,3\}$，秩为 $r$ 的仿射幂等元共有 $\binom{3}{r}4^{3-r}$ 个。活跃轴保持原值，每个非活跃轴可重置为四个数字中的任意一个。
+:::
+
+合成时，[活跃轴的集合取交集](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.support_comp)，故[合成的秩不超过任一原映射的秩](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_comp_le)。[像有 $4^r$ 个点](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.image_card)，[可逆元恰是秩为三的映射](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.isUnit_iff_rank_three)。[逐轴幂等判据](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotent_iff)给出[共 125 个幂等元](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_card)。
 
 下表展示四级秩谱（其中单轴幂等元恰为 `(1,0)` 与 `4` 枚 `(0,b_i)`，故三维共 $(1+4)^3 = 125$ 枚幂等投影，按秩 $r \in \{3,2,1,0\}$ 分布为 $\bigl[\binom{3}{r}4^{3-r}\bigr]_{r=3,2,1,0} = [1, 12, 48, 64]$）如何在单一闭合代数 $\mathcal{M}_{4096}$ 内统合可逆双射（秩 `3`）与逐轴降秩仿射映射及幂等投影（秩 `2, 1, 0`，`NUM` / `MODEL`）：
 

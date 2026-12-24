@@ -43,6 +43,15 @@ $$
 **零外部端口观察者五元组与 $1 \mapsto 0'$ 内禀结晶实验卡（`port-free-pentad-crystallization`）。** 外层无边界紫晶球即观察者的内禀可接收全集 $\mathcal{S}$（$\partial\mathcal{S} = \emptyset$），球内悬浮的紫色星点是观察者自身的未结晶潜能视界 $\mathcal{H}_{1/2}$，中心青色有向图则是 $0$ 阶结构核 $\mathcal{K}_0$（有向无环图谱）：推进 $1 \mapsto 0'$ 内禀结晶可见内部盲区节点被三元曲率弧捕获焊入 $\mathcal{K}_0$ 并驱动结构时间 $\tau$ 跳升；切换品红同义反复空转（$[x,x,x]=x$）可见相位原地旋转而 $\Delta\tau \equiv 0$ 严格静止。
 :::
 
+**有限的全集能有多大（`手工推导`）。** 上面第 1 款允许 $\mathcal{S}$ 是有限的射影态集合，第 2 款又要求它对三元比较封闭，两条合起来已把尺寸钉死。对非零有理四元数的射线 $x, y, z \in \mathbb{QP}^3$，取 $[x, y, z] = x y^{-1} z$ 与射线读数 $\kappa_{\mathrm{ray}}(x, y) = \dfrac{\langle x, y\rangle^2}{\lVert x\rVert^2\lVert y\rVert^2}$；对单位代表，它等于第 2 款弦距读数 $\kappa = \tfrac12(1 + \langle x, y\rangle)$ 的 $(2\kappa - 1)^2$。则：
+
+- 非空有限集 $\mathcal{S} \subset (\mathbb{QP}^3)^K$ 若封闭，元素个数必整除 $24^K$，各坐标读数只能取 $0, \tfrac14, \tfrac12, \tfrac34, 1$；$24^K$ 的每个正因子都会出现；
+- 任给非空 $F \subset (\mathbb{QP}^3)^K$，由它生成的封闭集有限，**当且仅当** $F$ 中任意两态的各坐标读数都属于这五个值。
+
+想法是：以一点为原点，封闭集化为有理旋转的有限群，迹 $4\kappa_{\mathrm{ray}} - 1$ 是整数，读数于是只剩五值，阶整除 $24$；反过来，五值条件使各射线的反射保持一个格，生成的群便有限（证明见[附录 H.8](appendix-h.md#sec-appendix-h-8)）。必须检验**所有**的对：$\{1,\ 3{+}i{+}j{+}k,\ i\}$ 对 $1$ 的读数是 $\tfrac34$ 与 $0$，后两者之间却为 $\tfrac1{12}$，封闭集便是无限的。有理性也不可去掉：实射线可以两两读数同为 $\tfrac12$ 而生成无限集。
+
+由此 $\mathcal{S}$ 只有两种可能：或者每个坐标至多 $24$ 态，或者无限，此时任何有限清单都只是已访问的部分。[§38.13.5](#sec-ch38-13-5) 算例中的 $o = 1$、$h_1 = 1 + i$、$h_2 = 1 + j$ 两两读数为 $\tfrac12, \tfrac12, \tfrac14$，视界清单本身尚未封闭（第三拍已合成 $1 + i + j + k$），它生成的封闭集恰有 $24$ 态。$K = 1$ 时元素个数整除 $24$ 是已知的界：$\mathbb{Q}$ 上 $A_1$ 型代数群的有限子群，阶都整除 $2^3\cdot3$，射影四元数群即属此型（J.-P. Serre, *Bounds for the orders of the finite subgroups of $G(k)$*, 载 *Group Representation Theory*, EPFL Press, 405–450, 2007, [arXiv:1011.0346](https://arxiv.org/abs/1011.0346)，§6.3.1，`文献结果，未在本书形式化`）；把 $\mathcal{S}$ 读作观察者的全集仍是本节模型。
+
 ---
 
 ## 38.13.2 时间的严格有理定义：观察者内部结构信息的单调增长 {#sec-ch38-13-2}
@@ -74,7 +83,7 @@ $$
    \Delta b_1(\mathcal{K}_0 \to \mathcal{K}_0') \;=\; \bigl(\lvert E'\rvert - \lvert V'\rvert + c'\bigr) - \bigl(\lvert E\rvert - \lvert V\rvert + c\bigr) \;\in\; \mathbb{N}
    $$
 
-   （注意组合精度区分：向外萌发一条同时引入新顶点的树枝边满足 $\Delta\lvert E\rvert = 1, \Delta\lvert V\rvert = 1, \Delta c = 0 \implies \Delta b_1 = 0$，其增量由几何项 $\Delta\mathcal{I}_{\mathrm{Schur}} > 0$ 计入；而在同一连通分支既有顶点间合拢一条弦边满足 $\Delta\lvert E\rvert = 1, \Delta\lvert V\rvert = 0, \Delta c = 0 \implies \Delta b_1 = +1$；在下文 [§38.13.4](#sec-ch38-13-4) 的极小可执行内核中，亦可用正有理边结晶权重 $\alpha_{\mathrm{edge}}\Delta\lvert E_{\mathrm{new}}\rvert$ 统一计入每条非退化新图谱边）。
+   （注意组合精度区分：向外萌发一条同时引入新顶点的树枝边满足 $\Delta\lvert E\rvert = 1, \Delta\lvert V\rvert = 1, \Delta c = 0 \implies \Delta b_1 = 0$，其增量由几何项 $\Delta\mathcal{I}_{\mathrm{Schur}}$ 计入，且仅当新顶点落在既有张成之外时为正，例如在 $\operatorname{span}(e_0, e_1)$ 上新增 $(1,2,0,0)$ 时两项增量皆为零，标准贝蒂标度下这一拍不走时；而在同一连通分支既有顶点间合拢一条弦边满足 $\Delta\lvert E\rvert = 1, \Delta\lvert V\rvert = 0, \Delta c = 0 \implies \Delta b_1 = +1$；在下文 [§38.13.4](#sec-ch38-13-4) 的极小可执行内核中，亦可用正有理边结晶权重 $\alpha_{\mathrm{edge}}\Delta\lvert E_{\mathrm{new}}\rvert$ 统一计入每条非退化新图谱边）。
 
 由此，在本节观察者模型中，观察者的**内禀结构固有时 $\tau(\mathfrak{O})$** 直接定义为单调非减的有理累积泛函：
 
@@ -133,7 +142,7 @@ $$
 承接 [§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md) 的零公理 OmegaMath 基座，观察者宇宙五元组可在**零外部导入**的构造性类型内核中直接实例化为纯有理、无外部参数的可执行状态机 `ObserverUniverse`：
 
 1. **纯构造性载体与六元状态记录**：状态由六元组 $(\mathcal{H}_{\mathrm{int}}, V_0, B_\perp, E_{\mathrm{DAG}}, \tau, k)$ 构成——依次为内禀可接收视界序列 $\mathcal{H}_{\mathrm{int}} \subset \mathbb{QP}^3$、已结晶核顶点序列 $V_0$、维护两两正交不变量的四维有理基 $B_\perp \subset \mathbb{Q}^4$、已验证的三元闭合边列表 $E_{\mathrm{DAG}}$（每条边记为 $[a, b, c] = d$）、非负有理结构固有时 $\tau \in \mathbb{Q}_{\ge 0}$ 及内部扫描游标 $k \in \mathbb{N}$。全部算术建立在正分母互素既约整数对与首非零项为正的本原四元整代表元之上，不借助任何商类型、实数轴或选择公理；
-2. **零外部参数的内禀结晶单拍算子**：创生初态以单一基点 $o$ 与内部视界 $\mathcal{H}_{\mathrm{int}}$ 初始化（$V_0 = [o]$，$B_\perp = [o]$，$E_{\mathrm{DAG}} = \emptyset$，$\tau = 0$，$k = 0$）。演化算子 $\Phi : \mathfrak{O} \to \mathfrak{O}$ 不接受任何外来输入参数：第 $k$ 拍仅按游标模长从自身 $\mathcal{H}_{\mathrm{int}}$ 读取候选态 $x$，以核锚 $o$ 与最新顶点 $v_{\mathrm{last}}$ 构造闭合边 $e = (v_{\mathrm{last}}, o, x \mapsto [v_{\mathrm{last}}, o, x])$，计算精确有理格拉姆—舒尔创新度 $\Delta_{\mathrm{geom}} = \langle x_\perp, x_\perp\rangle / \langle x, x\rangle$ 及非退化新边拓扑权重 $\Delta_{\mathrm{topo}} = \frac{1}{4}$（当 $e \notin E_{\mathrm{DAG}}$ 且 $x \neq o$ 时取 $\frac{1}{4}$，否则取 $0$），令 $\Delta\tau = \Delta_{\mathrm{geom}} + \Delta_{\mathrm{topo}}$；若 $\Delta_{\mathrm{geom}} > 0$ 则把正交残差 $x_\perp$ 追加进 $B_\perp$，若为新顶点或有效新边则并入 $V_0$ 与 $E_{\mathrm{DAG}}$，并更新 $\tau \leftarrow \tau + \Delta\tau$、$k \leftarrow k + 1$；
+2. **零外部参数的内禀结晶单拍算子**：创生初态以单一基点 $o$ 与内部视界 $\mathcal{H}_{\mathrm{int}}$ 初始化（$V_0 = [o]$，$B_\perp = [o]$，$E_{\mathrm{DAG}} = \emptyset$，$\tau = 0$，$k = 0$）。演化算子 $\Phi : \mathfrak{O} \to \mathfrak{O}$ 不接受任何外来输入参数：第 $k$ 拍仅按游标模长从自身 $\mathcal{H}_{\mathrm{int}}$ 读取候选态 $x$，以核锚 $o$ 与最新顶点 $v_{\mathrm{last}}$ 构造闭合边 $e = (v_{\mathrm{last}}, o, x \mapsto [v_{\mathrm{last}}, o, x])$，计算精确有理格拉姆—舒尔创新度 $\Delta_{\mathrm{geom}} = \langle x_\perp, x_\perp\rangle / \langle x, x\rangle$ 及非退化新边拓扑权重 $\Delta_{\mathrm{topo}} = \frac{1}{4}$（当 $e \notin E_{\mathrm{DAG}}$ 且 $x \neq o$ 时取 $\frac{1}{4}$，否则取 $0$），令 $\Delta\tau = \Delta_{\mathrm{geom}} + \Delta_{\mathrm{topo}}$；若 $\Delta_{\mathrm{geom}} > 0$ 则把正交残差 $x_\perp$ 追加进 $B_\perp$，若候选态 $x$（而非闭合产物 $[v_{\mathrm{last}}, o, x]$）为新顶点则并入 $V_0$，若 $e$ 为有效新边则并入 $E_{\mathrm{DAG}}$，并更新 $\tau \leftarrow \tau + \Delta\tau$、$k \leftarrow k + 1$；
 3. **无公理归约的编译器边界与四步轨迹证成**：在构造性内核工程验证中，若直接调用标准库有理数与布尔索引辅助函数，一步可判定归约会阻塞在未展开的标准库定义上并引入经典选择与商类型公理依赖；改用既约整数对、构造性列表索引与命题可判定成员证法后，从种子 $o = (1,0,0,0)$ 与内视界 $[h_1 = (1,1,0,0),\; h_2 = (1,0,1,0)]$ 出发的四步轨迹 $u_0 \to u_1 \to u_2 \to u_3$ 可在**零附加公理**下由内核一步归约完毕，精确锁定 $\tau(u_0) = 0$、$\tau(u_1) = 0$（同义反复零时间）、$\tau(u_2) = \frac{3}{4}$、$\tau(u_3) = \frac{3}{2}$（并在第 3 拍内禀合成非对易旋子 $(1,1,1,1)$），同时满足 $\lvert E_{\mathrm{DAG}}(u_3)\rvert = 2$ 与 $\lvert B_\perp(u_3)\rvert = 3$（完整逐拍手算核验见 [§38.13.5](#ex-ch38-observer-universe-decide-hand-audit)）。
 
 ::: {.viz src="observer-is-universe-crystallization-sandbox" preset="lean4-observer-universe-decide-trace" height="540"}
@@ -179,7 +188,7 @@ $$
    - 第 2 拍 $u_2 = \Phi(u_1)$（游标 $k = 1$，扫描 $1/2$ 视界态 $h_1 = (1,1,0,0)$，$\langle v, v\rangle = 2$）：扣除 $e_0$ 得 $v_\perp = (0,1,0,0) =: e_1$（$\langle e_1, e_1\rangle = 1$），$\Delta_{\mathrm{geom}} = \frac{1}{2}$；三元闭合边 $((1,0,0,0), (1,0,0,0), (1,1,0,0) \mapsto (1,1,0,0))$ 首次并入图谱贡献原型边权重 $\Delta_{\mathrm{topo}} = \frac{1}{4} \implies \Delta\tau = \frac{1}{2} + \frac{1}{4} = \mathbf{\frac{3}{4}}$，**$\tau(u_2) = 3/4 = 0.7500$**；
    - 第 3 拍 $u_3 = \Phi(u_2)$（游标 $k = 2$，扫描第二正交视界态 $h_2 = (1,0,1,0)$，$\langle v, v\rangle = 2$）：内部三元算子一步非对易合成 $[(1,1,0,0), (1,0,0,0), (1,0,1,0)] = (1,1,1,1) = g_{120}$！扣除 $\{e_0, e_1\}$ 得 $v_\perp = (0,0,1,0) =: e_2$（两两正交 $\langle e_i, e_j\rangle = \delta_{ij}$），$\Delta_{\mathrm{geom}} = \frac{1}{2}$，新边贡献 $\Delta_{\mathrm{topo}} = \frac{1}{4} \implies$ **$\tau(u_3) = 3/4 + 3/4 = 3/2 = 1.5000$**，$\lvert E_{\mathrm{DAG}}(u_3)\rvert = 2$，$\lvert B_\perp(u_3)\rvert = 3$；
 2. **纯拓扑成环步骤（$\Delta\mathcal{I}_{\mathrm{Schur}} = 0$ 而 $\Delta b_1 = +1$）显式核验**：
-   一旦三元核心顶点集 $V = \{o, h_1, h_2, g_{120}\}$ 已张满三维/四维子空间（例如对 $g_{120} = (1,1,1,1)$ 继续吸收第四正交基 $e_3 = (0,0,0,1)$ 后 $\operatorname{span}(e_0,e_1,e_2,e_3) = \mathbb{Q}^4$，此后任意候选态均有 $\Delta\mathcal{I}_{\mathrm{Schur}} = 0$），在 $4$ 个已连通顶点、$3$ 条生成树边（$b_1 = 3 - 4 + 1 = \mathbf{0}$）之间每新证出一条跨节点闭合弦边（如三拍归位边 $Q(g_{120})^3 = o$），边数升至 $\lvert E'\rvert = 4$ 而 $\lvert V'\rvert = 4, c' = 1$，第一贝蒂数精确跃升 $\Delta b_1 = (4 - 4 + 1) - 0 = \mathbf{+1} > 0$——即使线性维数已封顶，拓扑定理成环依然持续驱动内禀结构时间增长！
+   一旦三元核心顶点集 $V = \{o, h_1, h_2, g_{120}\}$ 已张满三维/四维子空间（例如对 $g_{120} = (1,1,1,1)$ 继续吸收第四正交基 $e_3 = (0,0,0,1)$ 后 $\operatorname{span}(e_0,e_1,e_2,e_3) = \mathbb{Q}^4$，此后任意候选态均有 $\Delta\mathcal{I}_{\mathrm{Schur}} = 0$），在 $4$ 个已连通顶点、$3$ 条生成树边（$b_1 = 3 - 4 + 1 = \mathbf{0}$）之间每新证出一条跨节点闭合弦边（如三拍归位边 $Q(g_{120})^3 = o$），边数升至 $\lvert E'\rvert = 4$ 而 $\lvert V'\rvert = 4, c' = 1$，第一贝蒂数精确跃升 $\Delta b_1 = (4 - 4 + 1) - 0 = \mathbf{+1} > 0$——即使线性维数已封顶，每条新弦边仍使标准贝蒂标度下的内禀结构时间前进一格。但有限顶点集 $V$ 上至多有 $\lvert V\rvert^3$ 条三元边，成环增长因此有上限：上述四步内核续跑到第 $6$ 拍达到 $\tau = 2$，此后永远停住（`手工推导`）。要让时间无限增长，必须不断有新顶点入核！
 :::
 
 ---

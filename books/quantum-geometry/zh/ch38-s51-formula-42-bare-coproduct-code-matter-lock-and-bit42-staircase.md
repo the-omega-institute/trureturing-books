@@ -65,7 +65,7 @@ $$
 - **切片 `[32..39]`（`SpaceBrick8`，$2^3 = 8$ 个居留元）**：$i \in \{32,\dots,39\} \mapsto \mathsf{spaceBrick}\bigl(\operatorname{brickIdx}^{-1}(i - 32)\bigr)$；
 - **切片 `[40..41]`（`Polarity2`，$2$ 个居留元）**：$i \in \{40,41\} \mapsto \mathsf{polarity}(i - 40)$。
 
-有限全集逐元核验表明，对全部 `42 / 42` 个索引 $i \in \{0,\dots,41\}$ 恒有 $\mathsf{encodeOntology}_{42}(\mathsf{decodeOntology}_{42}(i)) = i$，且对全部 `42 / 42` 个居留元 $x \in \mathsf{Ontology}_{42}$ 恒有 $\mathsf{decodeOntology}_{42}(\mathsf{encodeOntology}_{42}(x)) = x$（`手工推导` / `NUM`）。
+对全部 `42 / 42` 个索引 $i \in \{0,\dots,41\}$ 恒有 $\mathsf{encodeOntology}_{42}(\mathsf{decodeOntology}_{42}(i)) = i$，且对全部 `42 / 42` 个居留元 $x \in \mathsf{Ontology}_{42}$ 恒有 $\mathsf{decodeOntology}_{42}(\mathsf{encodeOntology}_{42}(x)) = x$（[`address_round_trips`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips)，`LEAN ✓`）。
 
 ::: {.theorem #thm-ch38-formula42-address-round-trips title="42 个类型化地址的双向互逆" lean="D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips"}
 式（38.51.3）的编码取值于四个互不相交的分段。各段长度为 $16$、$16$、$8$ 和 $2$，起始地址分别为 $0$、$16$、$32$ 和 $40$。空间第一坐标放在最低位，门输入按 $00,01,10,11$ 排列。对每个带标签的值和每个从 $0$ 到 $41$ 的地址，编码和解码均互逆。
@@ -111,8 +111,10 @@ $$
 
    逐维核查立见其排他性：低维空间出现算子容量赤字（$d = 0 \implies 2 < 16$；$d = 1 \implies 4 < 16$；$d = 2 \implies 8 < 16$），**唯独三维空间 $d = 3$ 达成精确容量锁合 $2^3 \times 2 = 16 = 2^{2^2}$**，而一切更高维数 $d \ge 4$ 皆严格溢出（$2^{d+1} \ge 32 > 16$）。
 
+   同样的计算给出一般情形（`手工推导`）：对整数 $q \ge 2$ 与 $n, d \ge 0$，$q^d \cdot q = q^{(q^n)}$ 当且仅当 $d = q^n - 1$，因为 $k \mapsto q^k$ 是单射。取 $q = 2$，$n$ 个二元输入锁定的维数是 $2^n - 1$，即 $0, 1, 3, 7, 15, \dots$；所以 $d = 3$ 是由“恰有两个二元输入”推出的，三个输入锁定的是 $d = 7$。
+
 2. **显式 `16 / 16` 规范索引双射（`NUM`）对比“代码即物质”同像锁合诠释（`MODEL`）**：
-   在唯一维数 $d = 3$ 处，借共享的四比特半字节（nibble）索引 $n = \operatorname{brickIdx}(b) + 8\tau \in \{0,\dots,15\}$ 将 $(b, \tau) \in \mathcal{T}_3(\mathbb{B})\times\mathbb{B}$ 与 $g : \mathbb{B}\times\mathbb{B} \to \mathbb{B}$ 配对，即给出显式确定性互逆双射（`手工推导` / `NUM`）：
+   在唯一维数 $d = 3$ 处，借共享的四比特半字节（nibble）索引 $n = \operatorname{brickIdx}(b) + 8\tau \in \{0,\dots,15\}$ 将 $(b, \tau) \in \mathcal{T}_3(\mathbb{B})\times\mathbb{B}$ 与 $g : \mathbb{B}\times\mathbb{B} \to \mathbb{B}$ 配对，即给出显式确定性互逆双射（[`gate_round_trips`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.gate_round_trips)，`LEAN ✓`）：
 
    $$
    \begin{aligned}
@@ -133,6 +135,13 @@ $$
 ::: {.viz src="formula42-bare-coproduct-and-staircase-sandbox" preset="code-equals-matter-d3-uniqueness-lock" height="500"}
 容量方程 `2^d × 2 = 2^(2²) = 16` 的唯一空间维数 `d = 3` 锁合（`NUM` / `MODEL`）：切换 `d ∈ {1, 2, 3, 4}` 对照青色微胞容量 `2^{d+1}` 与恒定紫色 `16` 门布尔真值表（`NAND = 0x7`、`XOR = 0x6`），唯独在 `d = 3` 处达成 `16 = 16` 配对，琥珀色标出所选半字节。
 :::
+
+这样的配对能保留多少输入端对称，也有确切的答案（`手工推导`）。令 $V = \mathbb{F}_2^n$（$n \ge 1$），门是函数 $g : V \to \mathbb{F}_2$，盒状态是 $\mathbb{F}_2^{2^n - 1}$ 的元素；子群 $T \le V$ 按 $(t\cdot g)(x) = g(x + t)$ 作用于门，即对一组输入端取反。问是否有从全体（盒状态，$\tau$）到全体门的双射 $e$，使每个 $t \in T$ 在微胞一侧只置换盒状态而不动 $\tau$，并且在 $\tau = 0$ 与 $\tau = 1$ 两层上是同一个置换，这个置换可以任意。
+
+- **只要求 $e$ 是集合双射时，这样的 $e$ 存在当且仅当 $T \ne V$。** 两层是同构的 $T$-集，故 $e$ 存在时，对每个 $S \le T$，以 $S$ 为稳定子的门轨道数 $N_S$ 是偶数；反之，若 $N_S$ 全为偶数，每类轨道各取一半作一层即可。$T = V$ 时取指数为 $2$ 的子群 $W$：在 $W$ 下不变的门有 $4$ 个，去掉两个常值门，余下两个恰成一条轨道，故 $N_W = 1$，不存在。$T \ne V$ 时，记 $[T:S] = 2^j$、$m = [V:T] \ge 2$，由子群格上的默比乌斯反演，稳定子恰为 $S$ 的门有 $\sum_{i=0}^{j}(-1)^i\,2^{i(i-1)/2}\binom{j}{i}_2\,2^{m2^{j-i}}$ 个；由 $i(i-1)/2 \ge i - 1$ 与 $m2^{j-i} \ge j - i + 2$，每项都被 $2^{j+1}$ 整除，故 $N_S$ 为偶数。
+- **若还要求 $e$ 在 $\mathbb{F}_2$ 上仿射（保持逐位运算的双射都如此），则只有 $T = 0$。** 此时 $w = e(b,1) + e(b,0)$ 与 $b$ 无关，$T$ 在门上的作用是线性的，故 $t\cdot w = e(t\cdot b,1) + e(t\cdot b,0) = w$；$\tau$ 作为门的函数是某个 $T$-不变的线性函数 $\lambda(g) = \sum_{x \in A} g(x)$ 加常数，且 $\lambda(w) = 1$。于是 $A$ 与 $w$ 的支集都是 $T$ 的陪集之并，$\lambda(w)$ 等于它们交集元素个数的奇偶；$T \ne 0$ 时这个数被 $\lvert T\rvert$ 整除，为偶数，矛盾。
+
+对两个输入（$n = 2$）说：两个输入端的取反不能同时译成 $8$ 个盒状态上与 $\tau$ 无关的置换；只译其中一个可以，但所用的双射必定不保持异或，相差一个常数也不行，式（38.51.5）因而做不到。若允许盒状态的置换随 $\tau$ 而变，两个取反可以同时译出：门在两个取反下的轨道大小为 $1,1,2,2,2,4,4$，取大小合计为 $8$ 的若干条作 $\tau = 0$ 一层即可。
 
 3. **跨初等恒等式 $2^3 + 1 = 3^2$ 的 `42 = 18 + 24` 重组与对径半值 `21 = 9 + 12` 桥（`手工推导` / `NUM`）**：
    将式（38.51.1）首尾两项与中间两项成对组合，并代入初等恒等式 $2^3 + 1 = 3^2$（`NUM`；其中 Catalan 1844—Mihăilescu 2004 连续完全幂差唯一性定理仅作不参与有限算术推导的经典文献背景），立刻把 `42 = 101010₂` 与其按位取反对径伴侣 `21 = 010101₂ = 63 - 42` 连通：
@@ -161,7 +170,7 @@ $$
 - **$M_{2,\mathrm{brick8}} = \mathtt{0x000000FF00000000}$（`bits 32..39`，$z = 2, y \in \{0,1\}$ 后半层八元砖）**：覆盖 $z = 2$、$y \in \{0,1\}$、$x \in \{0,1,2,3\}$ 的 `8` 颗体素，$\operatorname{popcount}(M_{2,\mathrm{brick8}}) = \mathbf{8} = 2^3$；
 - **$M_{3,\mathrm{lead2}} = \mathtt{0x0000030000000000}$（`bits 40..41`，$z = 2, y = 2, x \in \{0,1\}$ 喉前双元阶）**：覆盖紧挨 `(2,2,2)` 前方的 `(0,2,2)` 与 `(1,2,2)`，$\operatorname{popcount}(M_{3,\mathrm{lead2}}) = \mathbf{2}$。
 
-上述四块掩码的全部六对两两按位与均满足 $M_a \mathbin{\&} M_b = 0$（$0 \le a < b \le 3$），其按位并恰好填满 `bits 0..41`（`M_pre42 = 0x000003FFFFFFFFFF`，$\operatorname{popcount} = 42$）；而在位置 `u64` 整数加一 `+ 1` 下，一道 42 位进位涟漪将 `bits 0..41` 全部清零，一步直抵虫洞针孔 **`bit 42 = (2,2,2)`**（`手工推导` / `NUM`）：
+上述四块掩码的全部六对两两按位与均满足 $M_a \mathbin{\&} M_b = 0$（$0 \le a < b \le 3$），其按位并恰好填满 `bits 0..41`（`M_pre42 = 0x000003FFFFFFFFFF`，$\operatorname{popcount} = 42$）；而在位置 `u64` 整数加一 `+ 1` 下，一道 42 位进位涟漪将 `bits 0..41` 全部清零，一步直抵虫洞针孔 **`bit 42 = (2,2,2)`**（[`prefix_staircase`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase)，`LEAN ✓`）：
 
 $$
 \begin{aligned}
@@ -240,7 +249,7 @@ $$
 本节严格履行全书四层认识论边界契约（对应原始命题总账 **[A207](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-216`］；外部数理逻辑、开关代数、幂塔记号与数论文献归属第 3 款，硅片余积标签译码与多字 `(2, ·³)` 展开的选择准则保持第 4 款及 [@prob-ch38-formula42-natural-isomorphism-and-isa] 的 `OPEN` 状态）：
 
 1. **机器验证结构基线参照（本版锁文件解析出的提交）**：并列引作全书结构基线参照的 [@thm-ch38-formula42-axiom-free-anchors] 之 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-formula42-general-anchors] 之 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学定理； 地址、门与位前缀的形式化结论见 [@thm-ch38-formula42-address-round-trips]、[@thm-ch38-formula42-gate-round-trips] 与 [@thm-ch38-formula42-prefix-staircase]。
-2. **零浮点精确求值、余积双射、全局 $d = 3$ 唯一性与前置阶梯掩码（`手工推导` / `NUM`）**：右结合求值 $2^3\times 2 + 2^{(2^2)} + 2^3 + 2 = 16 + 16 + 8 + 2 = 42$、`42 / 42` 互逆双射 $(\mathsf{encodeOntology}_{42}, \mathsf{decodeOntology}_{42})$、全体 $d \in \mathbb{N}$ 上 $2^d \times 2 = 2^{2^2}$ 的唯一解 $d = 3$、`16 / 16` 双射 $(\mathsf{kleinCellToLogicGate}, \mathsf{logicGateToKleinCell})$、借初等恒等式 $2^3 + 1 = 3^2$ 导出的 $42 = 18 + 24$ 与 $21 = 9 + 12$、以及 `ChairTile64` 四块不交前置层板并集 `0x000003FFFFFFFFFF` 满足 `0x000003FFFFFFFFFF + 1 = (1 << 42)` 与补集三分 `42 + (1 + 7 + 14) = 64`（[@ex-ch38-formula42-ten-channel-audit]）均由精确有限算术直接核实；
+2. **零浮点精确求值、余积双射、全局 $d = 3$ 唯一性与前置阶梯掩码（`LEAN ✓` / `NUM`）**：右结合求值 $2^3\times 2 + 2^{(2^2)} + 2^3 + 2 = 16 + 16 + 8 + 2 = 42$、`42 / 42` 互逆双射 $(\mathsf{encodeOntology}_{42}, \mathsf{decodeOntology}_{42})$、全体 $d \in \mathbb{N}$ 上 $2^d \times 2 = 2^{2^2}$ 的唯一解 $d = 3$、`16 / 16` 双射 $(\mathsf{kleinCellToLogicGate}, \mathsf{logicGateToKleinCell})$、借初等恒等式 $2^3 + 1 = 3^2$ 导出的 $42 = 18 + 24$ 与 $21 = 9 + 12$、以及 `ChairTile64` 四块不交前置层板并集 `0x000003FFFFFFFFFF` 满足 `0x000003FFFFFFFFFF + 1 = (1 << 42)` 与补集三分 `42 + (1 + 7 + 14) = 64`（[@ex-ch38-formula42-ten-channel-audit]）均由精确有限算术直接核实，其中双射、$d=3$ 的唯一性与掩码几何见 [`address_round_trips`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips)、[`gate_round_trips`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.gate_round_trips) 与 [`prefix_staircase`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase)；
 3. **外部遗传基-2、布尔功能完备性、迭代幂塔记号与连续完全幂文献归属（文献结果，未在本书形式化）**：纯遗传基-$b$ 范式展开归属 R. L. Goodstein（"On the restricted ordinal theorem", *J. Symbolic Logic* **9**(2), 33–41, 1944）；16 种双输入二元布尔真值算子中单一竖线联结词的功能完备性归属 H. M. Sheffer（"A set of five independent postulates for Boolean algebras, with application to logical constants", *Trans. Amer. Math. Soc.* **14**(4), 481–488, 1913，或非／谢弗竖线完备性；单一与非 `NAND` 公理化归约见 J. Nicod, *Proc. Cambridge Philos. Soc.* **19**, 32–41, 1917），16 种二元布尔算子的继电开关电路综合归属 C. E. Shannon（"A symbolic analysis of relay and switching circuits", *Trans. AIEE* **57**(12), 713–723, 1938），二值真值函数克隆格完整分类归属 E. L. Post（*The Two-Valued Iterative Systems of Mathematical Logic*, Princeton Univ. Press, 1941）；迭代幂右结合 $a^{b^c} = a^{(b^c)}$ 属标准数学约定，显式上箭号超幂塔记号 $a \uparrow (b \uparrow c)$ 由 D. E. Knuth（"Mathematics and computer science: Coping with finiteness", *Science* **194**(4271), 1235–1242, 1976）系统化；仅作不参与初等有限恒等式 $2^3 + 1 = 3^2$ 求值的经典唯一性背景，连续完全幂差唯一性 $x^a - y^b = 1$（$3^2 - 2^3 = 1$）归属 E. C. Catalan（*J. Reine Angew. Math.* **27**, 192, 1844）与 P. Mihăilescu（*J. Reine Angew. Math.* **572**, 167–195, 2004），手性三维非周期单砖 `Chair44` 归属 Tsiokos（2026，`arXiv:2609.19214v1`）；
 4. **裸 `(2, ·³)` 同像 `代码 == 物质` 综合诠释、前置阶梯读法与开放前沿（`MODEL` / `OPEN`）**：四元组模型 $\mathfrak{D}_{42}$（[@def-ch38-formula42-bare-coproduct-model]）、在 $d = 3$ 处将 $2^3 \times 2 = 2^{2^2}$ 诠释为 `Code == Matter` 同像容量锁合、以及将 `0x000003FFFFFFFFFF` 上的位置 `+ 1` 进位诠释为踏上 `(1 << 42)` 的结构前置阶梯均属 **`MODEL`**；`24` 个保运算双射的分类（含计入门的复合之后的分类）及对 $\mathbb{B}$ 自然的双射不存在见 [§38.51.2](#sec-ch38-51-2)，属 `手工推导` / `NUM`；单周期硅片余积标签译码与多字 `(2, ·³)` 展开的选择准则（同含 $2^{2^2}$ 与 $2^3\times 2$ 的展开式不是范式，见 [§38.51.1](#sec-ch38-51-1)）严格保持红色 **`OPEN`**（[@prob-ch38-formula42-natural-isomorphism-and-isa]）。
 :::

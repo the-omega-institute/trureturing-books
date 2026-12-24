@@ -106,7 +106,7 @@ Deposit places each byte bit at a distinct position, and extraction reads the po
      \end{cases} \tag{38.48.3}
      $$
 
-   - **Three-bit octal telescopic address shift**: Paired with `ChairAddr64` ([§38.42.2](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md#sec-ch38-42-2)), descending into child slot $s_3 \in \{0,\dots,7\}$ and ascending back to the parent reduce to three-bit octal telescopic shifts $\operatorname{levelDown}(A, s_3) := (A \ll 3) \mathbin{|} (s_3 \mathbin{\&} 7)$ and $\operatorname{levelUp}(A') := A' \gg 3$, which round-trip losslessly on `u64` ($\operatorname{levelUp}(\operatorname{levelDown}(A, s_3)) = A$) whenever **$A < 2^{61}$ (prefix occupying at most `61` bits, accommodating `20` full three-bit octal levels)**. For example, $\mathtt{0o7521} = \mathtt{0xF51} \xrightarrow{\operatorname{levelDown}(\cdot, 5)} \mathtt{0o75215} = \mathtt{0x7A8D} \xrightarrow{\operatorname{levelUp}} \mathtt{0o7521}$, while a `12-bit` 4-digit octal prefix partitions $16^3 = 4096$ (`64` `u64` words) across the three-shell `Chair44` address partition $4096 = 3584_{L_3} + 448_{L_2} + 56_{L_1} + 8_{L_1,\mathrm{win}}$ prior to final `8 → 64` inflation into the $L_0$ tile ($32^3 = 32{,}768$ micro-voxels = `512` `u64` words at uniform $L_0$ resolution).
+   - **Three-bit octal telescopic address shift**: Paired with `ChairAddr64` ([§38.42.2](ch38-s42-chair44-stereoscopic-tape-u64-telescoping-addressing-and-8-in-4096-binary-core.md#sec-ch38-42-2)), descending into child slot $s_3 \in \{0,\dots,7\}$ and ascending back to the parent reduce to three-bit octal telescopic shifts $\operatorname{levelDown}(A, s_3) := (A \ll 3) \mathbin{|} (s_3 \mathbin{\&} 7)$ and $\operatorname{levelUp}(A') := A' \gg 3$, which round-trip losslessly on `u64` ($\operatorname{levelUp}(\operatorname{levelDown}(A, s_3)) = A$) whenever **$A < 2^{61}$ (prefix occupying at most `61` bits, accommodating `20` full three-bit octal levels)**. What is recovered is the address prefix, not always the spatial parent of the voxel: the two-level word $\mathtt{0o07}$ decodes to $(2,2,2)$, whose parent cell is $(1,1,1)$, while the shifted one-level word $\mathtt{0o0}$ decodes to $(0,0,0)$; the spatial parent is obtained by decoding, halving the coordinates and encoding again. For example, $\mathtt{0o7521} = \mathtt{0xF51} \xrightarrow{\operatorname{levelDown}(\cdot, 5)} \mathtt{0o75215} = \mathtt{0x7A8D} \xrightarrow{\operatorname{levelUp}} \mathtt{0o7521}$, while a `12-bit` 4-digit octal prefix partitions $16^3 = 4096$ (`64` `u64` words) across the three-shell `Chair44` address partition $4096 = 3584_{L_3} + 448_{L_2} + 56_{L_1} + 8_{L_1,\mathrm{win}}$ prior to final `8 → 64` inflation into the $L_0$ tile ($32^3 = 32{,}768$ micro-voxels = `512` `u64` words at uniform $L_0$ resolution).
 
 2. **Exact `1 : 2` Spatiotemporal Renormalization Commutation Across All `256 / 256` Macro States and Its Geometric Proof (`manual derivation` / `NUM`)**:
    Write $\mathcal{F}_0 := \operatorname{stepChair64}(0, \cdot)$ for unobstructed (`wall = 0`) propagation. Under the **clean-window parent precondition** $w_{\mathrm{parent}} = \mathsf{PDEP}_{42}(W_8)$ satisfying $(w_{\mathrm{parent}} \mathbin{\&} \neg\mathrm{window42\_8}) = 0$ (no pre-existing non-window body bits bleeding into `bits 42..63`) paired with inflated child seed $w_{\mathrm{child}} = \mathsf{Inflate}(W_8)$, across **all $2^8 = 256$ macroscopic window bytes (`256 / 256`)** $W_8 \in \{0, \dots, 255\}$, **one** macro tick extracted from `bits 42..63` equals universal coarsening after **two** inflated child ticks:
@@ -533,6 +533,70 @@ The full proof is checked by the Lean kernel.
 For general eventual quasipolynomial behavior in parametric integer programming, see [Shen, Theorem 1.3](https://arxiv.org/abs/1510.01343) and [Bogart, Goodrick and Woods, Corollary 1.16](https://arxiv.org/abs/1608.08520). The theorem above gives a sufficient even period and the existence of an onset. The least period and an explicit upper bound on the onset are outside its conclusion.
 
 For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a complementary pair gives $\delta=0$ and $\rho=5$. A manual derivation uses that pair to bound $P(r)\le0$. Increasing $r$ by two keeps the old probes and preserves their parity, so $-P(r)$ eventually stabilizes on both parity classes. The exact timing criterion then gives an eventual increase of $10$ ticks for a width shift of two. Widths two and four require $11$ and $22$ ticks. Their difference exceeds the eventual increment by one tick.
+
+A single period and stabilization width suffice for all the sign families with the same number of bilateral axes.
+
+::: {.theorem #thm-ch38-cooperative-fill-effective-period lean="D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.effective_optimal_fill_period" title="An explicit stabilization width for cooperative fill"}
+Keep the fixed margins, the reachable distance $D\ge k$ and the rate $\rho$ above. Set
+
+$$
+M=\operatorname{lcm}(1,\ldots,(k+1)!),\qquad q=2M,\qquad K=1+3kM.
+$$
+
+Then $F_{b+q}\ge F_b+q\rho$ for every positive integer width $b$, with equality for every $b\ge K$.
+:::
+
+::: {.proof}
+Introduce a score coordinate $z$ on the unit cube with bounds $|z|\le k$ and $z\le\sigma\cdot y$ for every feasible direction $\sigma$. At each vertex, a square system of $k+1$ independent active rows has integer coefficients of magnitude at most one. Its nonzero determinant has magnitude at most $(k+1)!$, so multiplying the vertex by $M$ clears all denominators. The gap from any nonmaximizing vertex to the optimal score is at least $1/M$.
+
+At radius $b-1+q$, rounding each probe coordinate within one unit bounds the optimal lattice score deficit by $k$. Write an optimal lattice probe together with its score as a scaled convex combination of at most $k+2$ vertices. The total weight is $b-1+q$, with at most $kM$ on nonmaximizing vertices. The maximizing vertices of this affinely independent family lie in a $k$-dimensional score hyperplane, so there are at most $k+1$ of them. When $b\ge K$, their total weight is at least $(k+1)q$, and one has weight at least $q$. Subtracting $q$ times that vertex leaves a feasible probe and score at radius $b-1$. The subtracted coordinates are even integers, which preserves the required parity. This reverse step and forward translation give equality in the score recurrence. The exact timing criterion transfers it to $F_b$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The bounds depend only on $k$ and apply within the fixed wall-free whole-block model and the range $D\ge k$. They give sufficient values for the period and onset. For example, with one bilateral axis the theorem gives $q=4$ and $K=7$.
+
+::: {.theorem #thm-ch38-cooperative-fill-certified-period lean="D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe" title="A common onset for certified even width shifts"}
+Under the same hypotheses, take a maximizer $(y,z)$ of the continuous score polytope described above. If $p$ is a positive even integer and every coordinate of $py$ is an even integer, then $F_{b+p}\ge F_b+p\rho$ for every positive integer $b$, with equality for every $b\ge K=1+3kM$.
+:::
+
+::: {.proof}
+At a continuous optimum the score $z$ equals the minimum sign dot product. Thus $py$ supplies an admissible parity-grid probe with even integer score $pz$. Translation shows that $P(r)-rz$ is nondecreasing along steps of $p$. From $r\ge K-1$ this correction has period $q$. After $q$ steps of $p$ it returns to its original value, so each intervening step preserves it. The finite timing criterion gives the stated equality.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Lean reverses both the sign vector and the probe coordinate, preserving each dot product and the even-integer condition. With left margin $2$, right margin $1$ and $D=2$ on one axis, the sole feasible direction is $-1$ and a maximizing probe is $y=-1$. The step $p=2$ is certified and the same $K=7$ applies.
+
+The explicit values of $q$ and $K$ give a finite range in which to determine the least shift and the first width at which it applies.
+
+::: {.theorem #thm-ch38-cooperative-fill-shift-certificate lean="D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.optimal_fill_shift_certificate" title="Finite certificate for every eventual fill-time shift"}
+Under the preceding hypotheses set $c=F_{K+q}-F_K$ and $H_b=qF_b-cb$. Extend the word $H_K,\ldots,H_{K+q-1}$ periodically to all positive widths, aligned at $K$, and call the extension $T_b$. Let $p$ be the least positive rotation preserving the word and set
+
+$$
+B_\ast=1+\max\bigl(\{b:1\le b<K,\ H_b\ne T_b\}\cup\{0\}\bigr).
+$$
+
+Then $p$ divides $q$. For positive integers $r,B$ and a nonnegative integer $a$,
+
+$$
+(\forall b\ge B,\ F_{b+r}=F_b+a)
+\quad\Longleftrightarrow\quad
+p\mid r\ \land\ B\ge B_\ast\ \land\ qa=cr .
+$$
+
+Every positive multiple $r$ of $p$ admits the integer gain $cr/q$. All such shifts share the earliest width $B_\ast$. The certificate uses ticks only through width $K+q$.
+:::
+
+::: {.proof}
+Comparing $q$ iterations of the proposed shift with $r$ iterations of the known recurrence gives $qa=cr$. With the linear term removed, the known recurrence makes $H_b=T_b$ for $b\ge K$. A proposed period starting at $B$ preserves the cyclic word, since every residue occurs at widths beyond both $K$ and $B$. Repeated shifts by $r$ then carry every $b\ge B$ into the tail and show that $H_b=T_b$ already at that width. Conversely, agreement with the tail and preservation of the cyclic word give the proposed recurrence. The shifts preserving the word are the multiples of $p$, and $q$ is one of them. At width $K$, equality of the corrected scores at distance $r$ gives $cr=q(F_{K+r}-F_K)$, so the gain is integral.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Any verified affine tail recurrence can supply $q,K,c$ to the same computation. For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a direction is feasible if its first sign is positive or the last three signs are all positive. Put $u=b-1$. The complementary feasible pair guarantees savings of at least $2u$ at every probe. If $u$ is even, the probe with every coordinate $u/2$ reaches this bound. If $u$ is odd and $u\ge3$, the probe with first coordinate $(u-3)/2$ and last three coordinates $(u-1)/2$ does so as well. At $b=2$, taking the first sign positive allows each of the last three signs to save one, and the all-zero probe bounds the savings by three. Thus the timing criterion gives $F_2=11$ and $F_b=5b+2$ at every other positive width, with $p=1$ and $B_\ast=3$.
+
+With right margins $(3,2,2,2)$ and the same left margins and distance, the parity-family theorem gives $F_b=5b+2+\lfloor(b-1)/4\rfloor$. The least shift is $4$ with gain $21$, and the recurrence starts at width $1$.
 
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 

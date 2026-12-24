@@ -231,7 +231,7 @@ p(x)=\frac{|x^*Ax|^2}{\|x\|^2\|Ax\|^2}
     =\frac{1}{(v^*Gv)(v^*G^{-1}v)}.
 $$
 
-若 $m,M$ 为 $G$ 的最小和最大本征值，则谱上的 $(M-\eta)(\eta-m)\ge0$ 给出 $G+MmG^{-1}\le(M+m)I$。算术–几何平均不等式随即给出 $p(x)\ge 4k/(1+k)^2$，其中 $k=M/m$。等权混合两个极端本征向量可达到下界（`手工推导`）。
+若 $m,M$ 为 $G$ 的最小和最大本征值，则谱上的 $(M-\eta)(\eta-m)\ge0$ 给出 $G+MmG^{-1}\le(M+m)I$。算术–几何平均不等式随即给出 $p(x)\ge 4k/(1+k)^2$，其中 $k=M/m$。等权混合两个极端本征向量可达到下界（`手工推导`）。这就是康托罗维奇不等式（R. A. Horn & C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press, 2012, §7.4，[DOI](https://doi.org/10.1017/CBO9781139020411)，`文献结果`）。
 
 向外舍入的区间证书覆盖整个能窗内的所有三点组，给出 $k<110$。任意列相位只对 $G$ 作对角酉共轭，故几何要求 $p(x)>440/111^2$。表 2 在 $1,3,10,100\,\mathrm{TeV}$ 的四个矩形盒各含十项味输入，每项可独立偏离中心至四倍边际半宽。四盒内所有广义本征线均有 $p(x)<0.035$。以 $1\,\mathrm{TeV}$ 中心为例，取 $p_*=\max_x p(x)$，由下界反解，公共本征线要求 $k\ge(1+\sqrt{1-p_*})^2/p_*\approx44{,}910.82$，远高于球壳的条件数上界 $110$（`NUM`）。复三维中，自伴系数矩阵的共同不变平面会给出公共本征线，故两扇区系数作用不可约。在这种采用标准源权重的三投影源读出中，同一个三维自伴算子的两个实函数会共享本征基，因此不能生成这两套系数。[夹角判据与全窗区间证书](https://github.com/the-omega-institute/trureturing-books/issues/860#issuecomment-7071603276)
 
@@ -392,7 +392,7 @@ U(t,x)=\frac{1}{\sqrt t}\sum_n w_n e^{-\pi(x-n)^2/t},\qquad
 V(t,x)=\sum_n w_n e^{-\pi t n^2}\cos(2\pi n x).
 $$
 
-两式都满足热方程 $\partial_x^2 u=4\pi\partial_t u$。在原点，尺度倒置给出 $U(t,0)=V(t,0)$。对 $t$ 求各阶导数便得到全部偶数阶空间导数相等，奇数阶空间导数由偶性为零。两式在固定 $t>0$ 时都是 $x$ 的整函数，因任一紧集上各项及所需导数可用稍慢衰减的高斯级数控制。因此处处有 $U=V$。整数频率使 $V$ 的周期为一，所以 $U(t,k)=U(t,0)$ 对每个整数 $k$ 成立。两边乘 $\sqrt t$ 再令 $t\downarrow0$，中心在 $k$ 的高斯和逐项留下 $w_k$，右边留下 $w_0$。反向把单位权代入，泊松求和即给出尺度倒置。[雅可比变换公式](https://dlmf.nist.gov/20.7.E32)
+两式都满足热方程 $\partial_x^2 u=4\pi\partial_t u$。在原点，尺度倒置给出 $U(t,0)=V(t,0)$。对 $t$ 求各阶导数便得到全部偶数阶空间导数相等，奇数阶空间导数由偶性为零。两式在固定 $t>0$ 时都是 $x$ 的整函数，因任一紧集上各项及所需导数可用稍慢衰减的高斯级数控制。因此处处有 $U=V$。整数频率使 $V$ 的周期为一，所以 $U(t,k)=U(t,0)$ 对每个整数 $k$ 成立。两边乘 $\sqrt t$ 再令 $t\downarrow0$，中心在 $k$ 的高斯和逐项留下 $w_k$，右边留下 $w_0$。反向把单位权代入，泊松求和即给出尺度倒置。[雅可比变换公式](https://dlmf.nist.gov/20.7.E32) 与此对应，在 $\zeta$ 函数一侧，汉布格尔定理说明，满足适当解析条件与同一函数方程的狄利克雷级数只能是 $\zeta$ 的常数倍（H. Hamburger, “Über die Riemannsche Funktionalgleichung der $\zeta$-Funktion”, *Math. Z.* **10**, 240–254, 1921，[DOI](https://doi.org/10.1007/BF01211612)，`文献结果`）；这里用热方程直接论证 $\theta$ 一侧的情形。
 
 若只在 $m$ 个尺度测量这项条件，可同时扰动 $m+1$ 对非零模的权重。保持这 $m$ 个等式只给扰动量施加 $m$ 个齐次线性条件，总有非零解，缩小扰动即可保持全部权重为正。互易等式两侧在 $\operatorname{Re}t>0$ 全纯，因此若精确测试尺度在正实轴上有聚点，恒等定理就足以确定全部模权。对所得单位权，对 $\operatorname{Re}s>1$ 逐项积分得
 
@@ -478,9 +478,11 @@ $$
 
 两个位置就能检验单一频率的倍角律。令 $A(y)=F(y^2)$。由 $\cos(2x)=2\cos^2 x-1$ 得 $A(2y)-2A(y)^2+1=2\operatorname{Var}(\cos(Wy))$。单一频率使右端为零。上面的混合密度在 $w>0$ 处为正，因此 $y\ne0$ 时右端严格为正。取 $y=4$，实轴上的区间计算给出 $F(16)=0.975746642870670$、$F(64)=0.916843302283509$，各自误差至多 $10^{-15}$。代入得 $0.01268<F(64)-2F(16)^2+1<0.01269$。[读数的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/786#issuecomment-7068457253)
 
-若只用有限个角频率 $w_j\ge0$ 与概率权 $\alpha_j$，全半轴上一致误差至少为 $1$。事实上，紧环面中的相位向量 $(e^{i2^n w_j})_j$ 有收敛子列。其相邻子列时刻之差 $y_\ell$ 趋于无穷，所有 $e^{iy_\ell w_j}$ 却同时趋于 $1$，故 $\sum_j\alpha_j\cos(w_jy_\ell)\to1$。同时，由支配收敛，$F(y_\ell^2)\to0$。
+若只用有限个角频率 $w_j\ge0$ 与概率权 $\alpha_j$，全半轴上一致误差至少为 $1$。事实上，紧环面中的相位向量 $(e^{i2^n w_j})_j$ 有收敛子列。其相邻子列时刻之差 $y_\ell$ 趋于无穷，所有 $e^{iy_\ell w_j}$ 却同时趋于 $1$，故 $\sum_j\alpha_j\cos(w_jy_\ell)\to1$。同时，由支配收敛，$F(y_\ell^2)\to0$。因 $0<F\le1$，恒取 $1$ 的单一零频率恰好达到误差 $1$，所以这个界不能改进。
 
 对全部两节点读数 $h(s,t)$ 也有一个有限维障碍。对每个固定 $s>1/2$，前面已得 $h(s,t)\to0$；逐次选取 $s_j>s_{j-1}$，使每个 $i<j$ 都满足 $0<h(s_i,s_j)<1/j$。把节点任意映到固定有限维的实单位球面，像序列必有收敛子列。该子列相邻两像的内积趋于 $1$，相应的 $h$ 却趋于 $0$，故全体节点对上的一致绝对误差至少为 $1$。由 [@thm-ch39-quaternion-product-feature-rank]，任意固定 $N$ 个旋子的乘积读数都有这样的单位特征表示，这一下界也适用于任意非线性的节点到旋子赋值。 [两节点的共用随机旋子构造与有限样本误差](https://github.com/the-omega-institute/trureturing-books/issues/786#issuecomment-7068672243)
+
+这个下界也能达到（手工推导）。给所有节点配同一组旋子，乘积读数恒为 $1$，由 $0<h\le1$ 知误差不超过 $1$。故对任意固定个数的旋子，全体节点对 $s,t>1/2$ 上的最佳一致误差恰为 $1$。
 
 **四个观测点用几个平面旋子模式（手工推导）？** 取含中心的四个偏移 $x=0,4,8,12$。允许每个模式选取一个正的有效高度，所有观测点共用其高度和权重。只需两个模式就能精确给出这四点之间的全部重合读数。求得的高度约为 $14.930912$、$53.051497$，概率权重依次约为 $0.303376$、$0.696624$。这些高度由所选观测点决定，可以落在算术零点之间。
 
@@ -650,6 +652,16 @@ $$
 在给定动量范围内还可以控制整条近似曲线。记 $F_n(u)=[(I+uJ_n)^{-1}]_{00}$、$T=\gamma_1^{-2}$，取 $0\le u\le U$。令 $H_n(t)=\det(tI-J_n)$。当 $u>0$，多项式 $[H_n(-1/u)^2-H_n(t)^2]/(1+ut)$ 的次数至多为 $2n-1$，且 $H_n$ 在截断谱上为零。对两条测度积分并利用矩相等，得到 $F-F_n=H_n(-1/u)^{-2}\int H_n(t)^2/(1+ut)\,d\mu>0$。再将 $(1+ut)^{-1}$ 以 $t=T/2$ 为中心作 $2n-1$ 次几何级数逼近，余项绝对值至多为 $[UT/(2+UT)]^{2n}$。两条概率测度各贡献不超过这个余项的积分误差，故 $0\le F(u)-F_n(u)\le 2[UT/(2+UT)]^{2n}$。在 $u=0$ 两条曲线均为一。[有限动量区间误差的推导](https://github.com/the-omega-institute/trureturing-books/issues/884#issuecomment-7071301055)
 :::
 
+**截断误差的精确上界（手工推导）。** [@rem-ch39-jacobi-field-chain] 末尾的几何级数界可以收紧到不能再改进的常数。设 $\mu$ 为 $[0,T]$ 上的概率测度，$n\ge1$，$u>0$，$F(u)=\int(1+ut)^{-1}\,d\mu(t)$。截断响应 $F_n(u)=[(I+uJ_n)^{-1}]_{00}$ 就是这个积分的 $n$ 点高斯求积；$\mu$ 的支撑至多有 $n$ 点时约定 $F_n=F$。令 $\beta=(\sqrt{1+uT}-1)/(\sqrt{1+uT}+1)$，则
+
+$$
+0\le F(u)-F_n(u)\le\frac{4\beta^{2n}}{(1+\beta)^2},
+$$
+
+左边取等当且仅当 $\mu$ 的支撑至多有 $n$ 点，右边恰由一个 $\mu$ 取等。先看上界。设 $\mu$ 的支撑多于 $n$ 点。前面的误差公式说明，$F-F_n$ 等于 $\int p(t)^2/(1+ut)\,d\mu(t)$ 在满足 $p(-1/u)=1$、次数至多 $n$ 的实多项式中的最小值：这样的 $p$ 与 $H_n/H_n(-1/u)$ 相差 $(1+ut)r$，$r$ 的次数低于 $n$，由正交性交叉项为零。令 $x=2t/T-1$，以 $\tau_k(\cos\phi)=\cos k\phi$ 记切比雪夫多项式，取 $q=[\tau_n(x)+\beta\tau_{n-1}(x)]/(1-\beta)$。因 $uT=4\beta/(1-\beta)^2$，当 $x=\cos\phi$ 时 $1+ut=|1+\beta e^{i\phi}|^2/(1-\beta)^2$，而 $q=\operatorname{Re}[e^{in\phi}(1+\beta e^{-i\phi})]/(1-\beta)$，故在 $[0,T]$ 上 $q^2\le1+ut$。在 $t=-1/u$ 处 $x=-(1+\beta^2)/(2\beta)$，$|q(-1/u)|=(1+\beta)/(2\beta^n)$。取 $p=q/q(-1/u)$ 即得上界。
+
+再看取等。$q/\sqrt{1+ut}=\cos\psi$，其中 $\psi=n\phi-\arg(1+\beta e^{i\phi})$ 从 $0$ 严格增到 $n\pi$，所以 $q^2=1+ut$ 恰在 $n+1$ 个点 $t_0,\ldots,t_n$ 上成立，其中含 $0$ 与 $T$，$q$ 在相邻两点反号。给 $t_j$ 以正比于 $1/|q(t_j)\prod_{i\ne j}(t_j-t_i)|$ 的权重，由 $n$ 阶差商对低于 $n$ 次的多项式为零，$q$ 与这些多项式正交，因而正比于 $H_n$，等号成立。反过来，取等迫使 $\int q^2/(1+ut)\,d\mu=1$，$\mu$ 只能支撑在这 $n+1$ 点上，且每点都出现，否则误差为零；极小多项式唯一，所以 $q$ 正比于 $H_n$，正交条件定出权重。右端随 $u$ 递增，因此对每个 $U>0$，它在 $u=U$ 处的值是 $0\le u\le U$ 上对全体这样的测度都成立的最小常数。零点谱有无穷多个原子，对它两个不等号都是严格的。链上每多保留一个站点，前面的界乘以因子 $[UT/(2+UT)]^2=[2\beta/(1+\beta^2)]^2$，这里的界乘以更小的 $\beta^2$（$\beta$ 取 $u=U$ 处的值）。取 $T=\gamma_1^{-2}$、$U=256$、$n=5$，上界由约 $1.65\times10^{-4}$ 降到约 $3.33\times10^{-7}$。
+
 ::: {.remark #rem-ch39-fifteen-arithmetic-probes title="十五个比较设置怎样检验三维场的组合"}
 在 [@rem-ch39-jacobi-field-chain] 的同一算术链上，只激发前五个位置，每个位置使用一个实源系数。零欧氏动量处的无量纲传播子为 $I$，所以实源 $x,y$ 的交叉响应是 $x\cdot y$。取五个单位基向量 $e_i$，再取十个等强同相的双站源 $v_{ij}=(e_i+e_j)/\sqrt2$（$1\le i<j\le5$）。双站源的归一化交叉响应为 $e_i\cdot v_{ij}=1/\sqrt2$。若探测器将两个单位源的响应读为相同结果概率 $\kappa(x,y)=(1+x\cdot y)/2$，则两个正交单站源给 $1/2$，而 $e_i$ 与 $v_{ij}$ 给 $(1+1/\sqrt2)/2$。相干相加、归一化及上述概率读出均是探测器的操作假设。五维记录的是独立源方向，所有位置共用三维空间。
 
@@ -671,7 +683,9 @@ $$
 
 现在额外制备十个同相和源 $z_{ij}=(u_i+u_j)/\sqrt{2+2H_{ij}}$，仍以 $\sqrt2$ 为比较系数。每对贡献 $\|u_i+u_j-\sqrt2\,z_{ij}\|^2=(\sqrt{2+2H_{ij}}-\sqrt2)^2$。十项总和为 $D_\xi=0.031033094894010\ldots$，低于单旋子混合下界 $B=5/[4(1+\sqrt2)^2]$。由上述三十对概率的误差界，$\delta\ge(B-D_\xi)/[20(2+4\sqrt2)]>0.00119783525450$。这个差值下界针对单旋子混合对目标表的拟合。把两种预言用于实验，要求装置能制备并校准十个相干和源，且按半角规则读数。[实际节点的区间计算与复现代码](https://github.com/the-omega-institute/trureturing-books/issues/897#issuecomment-7072394125)
 
-在这类两两实点积比较中，十五也是可以排除固定权重单旋子混合的最少设置数。至多十四个单位向量的任意格拉姆表都可写成秩至多四的单位对角格拉姆表的凸组合。[降秩分解与设置数下界](https://github.com/the-omega-institute/trureturing-books/issues/897#issuecomment-7072463348)
+在这类两两实点积比较中，十五也是可以排除固定权重单旋子混合的最少设置数。至多十四个单位向量的任意格拉姆表都可写成秩至多四的单位对角格拉姆表的凸组合。理由是 $n\times n$ 单位对角实半正定矩阵集合的极点，其秩 $r$ 满足 $r(r+1)/2\le n$，$n\le14$ 时 $r\le4$（R. Grone, S. Pierce & W. Watkins, “Extremal correlation matrices”, *Linear Algebra Appl.* **134**, 63–70, 1990，[DOI](https://doi.org/10.1016/0024-3795(90)90006-X)，此处据 J. Kiukas 与 J.-P. Pellonpää 的转述，[arXiv:math/0612537](https://arxiv.org/abs/math/0612537)，`文献结果`）。
+
+上文整条实轴上的随机相位不能换成随机符号（手工推导）。若 $k(x,y)=\mathbb E[\epsilon(x)\epsilon(y)]$ 且 $\epsilon=\pm1$，则 $1-k(x,y)=2\,\mathbb P(\epsilon(x)\ne\epsilon(y))$ 满足三角不等式。归一化特征向量 $v=f/\|f\|$ 满足 $1-h_{\gamma,m}(x,y)=\|v(x)-v(y)\|^2/2$，在每个 $x\ne0$ 处可微；它的每个分量的辐角导数都不为零，故 $v'(x)\ne0$。于是步长 $\eta\to0^+$ 时，$1-h_{\gamma,m}(x,x+2\eta)$ 约为 $1-h_{\gamma,m}(x,x+\eta)$ 与 $1-h_{\gamma,m}(x+\eta,x+2\eta)$ 之和的两倍，三个足够近的等距节点就已违反三角不等式。所以在任何正长度的区间上，$h_{\gamma,m}$ 都不是随机符号函数的两点相关。上面五个相距很远的节点有符号混合，与此不冲突。
 
 **两个量子比特怎样复现全部读数？** 算术节点及其十个和源都在五个向量的实张成空间中。取一组正交归一基，便可对两组十五设置使用同一读出。 取 Pauli 矩阵 $X,Y,Z$ 及单位阵 $I$，在 $\mathbb C^2\otimes\mathbb C^2$ 上令 $\Gamma=(X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y,Z\otimes Z)$。这五个无迹厄米矩阵两两反对易且平方为单位阵。设置 $x$ 对应二值可观测量 $A_x=\sum_i x_i\Gamma_i$，其结果 $a=\pm1$ 的投影为 $\Pi_a^x=(I_4+aA_x)/2$。从 $I_4/4$ 出发，用 Lüders 规则先测 $A_x$ 再测 $A_y$。利用 $\operatorname{Tr}(A_xA_y)=4x\cdot y$，联合概率为 $\operatorname{Tr}(\Pi_b^y\Pi_a^x)/4=(1+ab\,x\cdot y)/4$。相同结果的概率恰为 $\kappa(x,y)$。这给出了使用联合可观测量、顺序读出和张量积的物理实现条件。 独立的四维误差界见 [@thm-ch39-fifteen-setting-gap]。
 
@@ -754,7 +768,7 @@ V_H=\frac{D_0M}{2S}\sum_{0<\gamma\le H}\frac{m_\gamma}{\gamma}
 =\frac{D_0M}{8\pi S}\log^2(H/(2\pi))+O(1)\qquad(H\to\infty).
 $$
 
-这里 $N(H)$ 按重数计正纵坐标。对 $\int_{0^+}^H t^{-1}dN(t)$ 分部积分，代入黎曼–冯·曼戈尔特计数律 $N(t)=t\log(t/(2\pi e))/(2\pi)+O(\log t)$，即得所示系数。计数律本身无条件。黎曼猜想在本节中用于将算术响应识别为正极点和。单个正质量振子的正频半轴积分见 [`oscillator_integral`](lean:D5/S3/Quantum/StaticExchange/OscillatorInverseMass.oscillator_integral)。任意可数振子塔，若质量 $E_n>0$、留数 $a_n\ge0$，其正频半轴积分有限当且仅当 $\sum_n a_n/E_n$ 收敛，见 [`tower_integral_criterion`](lean:D5/S3/Quantum/StaticExchange/OscillatorInverseMass.tower_integral_criterion)。各项非负，故单调收敛给出全塔的无穷方差。在逆温 $\beta>0$ 下，取玻色 Matsubara 频率 $\omega_n=2\pi n/\beta$。等时值 $\beta^{-1}\sum_{n\in\mathbb Z}D(\omega_n^2)$ 中每一谱项的零温贡献都乘以 $\coth(\beta M\gamma/2)\ge1$。因此有限等时方差的同一探针也无法在某个固定正温下重现全部离散频率。
+这里 $N(H)$ 按重数计正纵坐标。对 $\int_{0^+}^H t^{-1}dN(t)$ 分部积分，代入黎曼–冯·曼戈尔特计数律 $N(t)=t\log(t/(2\pi e))/(2\pi)+O(\log t)$，即得所示系数。计数律本身无条件。黎曼猜想在本节中用于将算术响应识别为正极点和。单个正质量振子的正频半轴积分见 [`oscillator_integral`](lean:D5/S3/Quantum/StaticExchange/OscillatorInverseMass.oscillator_integral)。任意可数振子塔，若质量 $E_n>0$、留数 $a_n\ge0$，其正频半轴积分有限当且仅当 $\sum_n a_n/E_n$ 收敛，见 [`tower_integral_criterion`](lean:D5/S3/Quantum/StaticExchange/OscillatorInverseMass.tower_integral_criterion)。各项非负，故单调收敛给出全塔的无穷方差。纵坐标倒数和的发散也可由 [`referenceLaw_logMomentTail`](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail)（`LEAN ✓`）得到：以 $1/(\gamma^2+1/4)$ 加权的零点测度的一阶矩为无穷，而 $\gamma/(\gamma^2+1/4)\le1/\gamma$（后一步比较为手工推导）。在逆温 $\beta>0$ 下，取玻色 Matsubara 频率 $\omega_n=2\pi n/\beta$。等时值 $\beta^{-1}\sum_{n\in\mathbb Z}D(\omega_n^2)$ 中每一谱项的零温贡献都乘以 $\coth(\beta M\gamma/2)\ge1$。因此有限等时方差的同一探针也无法在某个固定正温下重现全部离散频率。
 
 有限频率也可给出必要条件。零温基态中，设探针的正能量跃迁测度为 $\mu$，总质量不超过测得的等时方差 $V$。用谱表示 $D(\omega^2)=\int 2E/(\omega^2+E^2)\,d\mu(E)$ 和 $2|\omega|E\le\omega^2+E^2$，得 $|\omega|D(\omega^2)\le V$。例如在 $|\omega|/M=16$，匹配目标要求 $V/(D_0M)\ge16F(256)\approx12.4852241$。实验须在同一态上独立标定方差与响应。有限带宽只检验其覆盖的频率。上一段的零背景分量方差为 $2S$，因而也受同一限制。[等时求和、有限频率界与区间数值](https://github.com/the-omega-institute/trureturing-books/issues/967#issuecomment-7078068828)
 
@@ -828,6 +842,12 @@ $$
 
 次数上界需要独立给定。若允许任意高阶源，即便任意有限组精确读数恰好等于 $P=1$ 的基线，也有在整个非负轴严格为正的高阶源通过相同检验。[无次数上界时的构造](https://github.com/the-omega-institute/trureturing-books/issues/914#issuecomment-7074583205)
 :::
+
+**计入的是未知耦合的个数（手工推导）。** 沿用 [@rem-ch39-dipole-source-identification] 的读出模型。那里的 $2d$、$2d-1$ 与 $d$ 其实只取决于可能出现的非常数项有几个。设 $E$ 是由 $e\ge1$ 个已知正整数组成的集合，$P(t)=1+\sum_{r\in E}a_rt^r$，$a_r$ 为实数。则任意 $2e$ 个不同正距离的精确带符号读数都确定 $P$；任给 $2e-1$ 个不同正距离，总有两个不同的这类源在各处读数相同；若已知在各谱点 $P(\gamma^2)\ge0$，则任意 $e$ 个不同正距离足够，任给 $e-1$ 个都不够。取 $E=\{1,\ldots,d\}$ 即得上文的数目；若只可能出现 $t^3$ 与 $t^{10}$，则 $4$ 个距离就够，不必用 $20$ 个。
+
+充分性来自一条零点规则：实系数 $c_\gamma$ 不全为零、只变号 $V$ 次，且 $\sum|c_\gamma|e^{-x\gamma}$ 对一切 $x>0$ 收敛，则 $G(x)=\sum c_\gamma q(x\gamma)$ 计重数至多有 $V$ 个正零点。事实上 $\big(\frac1x\frac{d}{dx}\big)^2q(\gamma x)=\frac{\gamma^4}{3}e^{-\gamma x}$，而 $G$ 与 $G'/x$ 在无穷远处趋于零，两次用罗尔定理都不减少零点个数，于是归结为指数和 $\sum c_\gamma\gamma^4e^{-\gamma x}$ 的拉盖尔符号法则：在一处变号的两个尺度之间取 $g$，乘以 $e^{gx}$ 再求导，变号恰少一次，零点至多少一个（G. J. O. Jameson, *Math. Gazette* **90**, 223–234, 2006）。同一论证说明，$N$ 个不同实指数的单项式的非零组合计重数至多有 $N-1$ 个正根。现设 $P\ne Q$ 在 $2e$ 处读数相同。$P-Q$ 至多有 $e-1$ 个正根，$P+Q$ 的常数项为 $2$，至多有 $e$ 个正根，故 $p_\gamma(P^2-Q^2)(\gamma^2)$ 至多变号 $2e-1$ 次，又因谱无穷而不全为零，与 $2e$ 个零点矛盾。若两源在谱上都非负，$P^2-Q^2$ 与 $P-Q$ 同号，至多变号 $e-1$ 次，$e$ 个距离便足够；反之，对 $e-1$ 个距离固定 $C=2(1+\sum_{r\in E}t^r)$，在 $e$ 维空间 $\operatorname{span}\{t^r:r\in E\}$ 中取非零 $B$ 使 $CB$ 的加权读数全为零，缩小 $B$ 后 $(C\pm B)/2$ 即为一对。若 $E$ 未知，只知非常数项至多 $e$ 项，则 $P-Q$ 与 $P+Q$ 分别至多有 $2e-1$ 与 $2e$ 个正根，任意 $4e$ 个距离足够。
+
+再证 $2e-1$ 个距离总不够。令 $m=2e-1$，$L(f)_i=\sum_\gamma p_\gamma f(\gamma^2)q(x_i\gamma)$。若非零的 $A\in\operatorname{span}\{t^r:r\in E\}$ 与 $B\in\operatorname{span}\{1,t^r:r\in E\}$ 满足 $L(AB)=0$，零点规则迫使 $A$、$B$ 恰有 $e-1$ 个与 $e$ 个正根，全部单重且互异，各项系数也都不为零，否则根数不够。对 $0<y_1<\cdots<y_m$，指定其中 $e-1$ 个为 $A$ 的根，其余为 $B$ 的根，首项系数取一，则 $A_y,B_y$ 唯一，且连续依赖于 $y$ 与各指数。令 $\Phi_E(y)=L(A_yB_y)\in\mathbb R^m$。当 $E_0=\{1,\ldots,e\}$ 时，$A_yB_y=t\prod_i(t-y_i)$；$L$ 在 $\operatorname{span}\{t,\ldots,t^m\}$ 上为单射，在 $\operatorname{span}\{t,\ldots,t^{m+1}\}$ 上的核是一条直线，所以 $\Phi_{E_0}$ 恰有一个零点。首一多项式的系数是互异单根的局部坐标，故该零点非退化，指数为 $\pm1$。把指数从 $E_0$ 线性移到 $E$，中间的实指数只用于函数 $L$，不涉及源算子。沿途零点的集合是紧的：把 $A,B$ 的系数归一后取极限，读数的求和由 $|AB(t)|\le C'(1+t)^{2R}$ 控制（$R$ 为所用指数的上界，$C'$ 为常数），极限仍满足 $L(AB)=0$，因而仍有 $e-1$ 个与 $e$ 个互异单根，每个单根吸引一个邻近的根，没有根跑向零、无穷远或相撞。于是布劳威尔度保持 $\pm1$，$\Phi_E$ 有零点。把 $B$ 归一为 $B(0)=2$，$(B+A)/2$ 与 $(B-A)/2$ 就是读数相同的两个不同源。
 
 ::: {.theorem #thm-ch39-dipole-two-distance title="偶极核的二阶行列式与有限谱的两个距离" lean="D5/S3/Quantum/StaticExchange/DipoleTwoDistance.profile_minor,D5/S3/Quantum/StaticExchange/DipoleTwoDistance.finite_spectral_separation"}
 取 $q(s)=(1+s+s^2/3)e^{-s}$。若 $0<x<y$、$0<a<b$，则 $q(xa)q(yb)<q(xb)q(ya)$。设有限个尺度 $g_i>0$ 带非负权重 $p_i$，且至少两个不同尺度有正权重。记 $U(t)=\sum_i p_i g_i^2 q(tg_i)$、$V(t)=\sum_i p_i g_i^4 q(tg_i)$。对 $0<x<y$，有 $U(x)V(y)<V(x)U(y)$，且映射

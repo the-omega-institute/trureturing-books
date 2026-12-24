@@ -153,7 +153,7 @@ $$
 R_{48}^{(0)} = \mathtt{0xFFFFFFFFFFFF} = 2^{48} - 1 \;\implies\; G_{12,\mathrm{hot}}^{(4)} = G_{12,\mathrm{hot}}^{(8)} = \dots = G_{12,\mathrm{hot}}^{(16)} \;=\; \neg W_{12} \;=\; \mathtt{0xFFF} \oplus \mathtt{0xE76} \;=\; \mathbf{\mathtt{0x189}} \qquad (\mathbf{0 / 12}\text{ 匹配位}). \tag{38.55.8}
 $$
 
-没有未饱和的低熵辐射汇承接被置换出的错误先验比特，任何完全内生智能体都无法维持稳态学习（`MODEL`）！
+没有未饱和的低熵辐射汇承接被置换出的错误先验比特，任何完全内生智能体都无法维持稳态学习（`MODEL`）！允许的起始环境有一个与学习规则无关的数量上限（`手工推导`）：把世界的状态写成（门表，其余部分），$\mathcal{G}$、$\mathcal{M}$ 为两者各自的有限状态集，$\mathcal{C} \subseteq \mathcal{M}$ 为允许的起始环境，若某个可逆演化在所有起始态共用的同一拍，把 $\mathcal{G}\times\mathcal{C}$ 中每个起始态的门表都变成同一张给定的表，则 $\lvert\mathcal{G}\rvert\,\lvert\mathcal{C}\rvert \le \lvert\mathcal{M}\rvert$，因为这些末态互异而门表相同，只能靠其余部分区分；在上述 `69-bit` 世界中 $\lvert\mathcal{G}\rvert = 2^{12}$、$\lvert\mathcal{M}\rvert = 2^{57}$，故在任一给定的共同时刻，能使任意先验都已学成的起始环境至多 $2^{45}$ 种，只占全部环境的 $2^{-12}$。
 
 封闭宇宙（式（38.55.6））的长时行为可以完全算清（`手工推导`）。对每拍被查询的行，式（38.55.5）就是 $\varepsilon' = r_{\mathrm{in}}$、$r_{\mathrm{out}} = r_{\mathrm{in}} \oplus \varepsilon$，其中 $\varepsilon'$ 是该行更新后的误差；代换 $G_{12} \mapsto G_{12} \oplus W_{12}$ 使自然律从方程中消去。每行每 $8$ 拍恰被查询两次，而一行写出的环位 $16$ 拍后又由同一行读回，故给定 $e_3$ 时，共 $60$ 比特的 $(G_{12}, R_{48})$ 分成 $12$ 个互不影响的 $5$ 比特块：一行的误差位，加上只有该行读取的 $4$ 枚环位。记 $x_{-1}$ 为该行的初始误差，$x_k$（$k \ge 0$）为它第 $k+1$ 次被查询时读到的环位，$N_\ell$ 为 $\Upsilon$ 的圈长等于 $\ell$ 的状态数，则
 
