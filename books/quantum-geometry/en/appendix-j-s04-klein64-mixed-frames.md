@@ -183,8 +183,66 @@ This has two consequences.
 
 Numerical check of these results (`NUM`): on four slots, with the two classes $\{0,1\},\{2,3\}$ and inter-class retention $\tfrac12$, $300$ random mixed frames ($100$ each of rank one, rank two to four, and rank sixteen) all converged to some $\rho\otimes\rho$ with $\rho$ supported in one class; rank-one frames give pure states, and full-rank frames give $\rho$ with purity between $0.500$ and $0.594$. With the classes $\{0,1,2\},\{3\}$ and inter-class retention $0.7$ they all converged as well; in this sample the $100$ full-rank frames all landed in the three-slot class, with purity of $\rho$ between $0.336$ and $0.411$, and $9$ of the frames of rank two to four landed in the single-slot class, where $\rho$ is necessarily pure. Over $300$ randomly chosen dephasing matrices on three and four slots (some with zero entries, some with a class of size two), each paired with a random mixed frame, $294$ converged within sixty thousand beats to some $\rho\otimes\rho$ with $\rho$ supported in one class; the other $6$ converge slowly, their distance from $\rho\otimes\rho$ after sixty thousand beats lies between $10^{-11}$ and $2\times10^{-6}$ and is smaller than after four thousand beats, and there is no counterexample.
 
+## When retention rates can be negative: comparing states two beats apart {#sec-appendix-j-two-beat-comparison}
+
+The filter may also multiply a pair of labels by a negative factor. The example in [the section of J.3 on general dephasing](appendix-j-s03-klein64-closed-frames.md#sec-klein64-closed-frames) shows that an orbit can then alternate between two states without converging. Can there be longer periods, or orbits that never settle? No: if states two beats apart are compared, instead of consecutive ones, there is still a rational quantity that never goes down.
+
+**Setting.** In this section $C$ is an $m\times m$ real symmetric positive semidefinite matrix with unit diagonal whose entries may have either sign; positive semidefiniteness gives $\lvert C_{ij}\rvert\le1$. A state $\rho$ is real symmetric, positive semidefinite, of trace one; $\sigma=C\circ\rho$, and one beat is $T\rho=\sigma^2/\operatorname{Tr}\sigma^2$. Since $\operatorname{Tr}\sigma=1$ and the Schur product theorem makes $\sigma$ positive semidefinite, no denominator below vanishes and every beat is defined. Pure tables have $m=8$; mixed frames, from the first beat on, have $m=64$ with $C\otimes C$ in place of $C$. Put
+
+$$
+\ell(\rho)=\frac{\operatorname{Tr}\bigl((C\circ\sigma^2)^3\bigr)}{(\operatorname{Tr}\sigma^3)^2}.
+$$
+
+**Result (manual derivation; item 2 uses the Łojasiewicz gradient inequality cited in the section of J.3 on convergence).**
+
+1. $\ell(\rho)\le\ell(T\rho)\le1$. The first inequality is an equality if and only if $C\circ T^2\rho=C\circ\rho$, and then $T^3\rho=T\rho$.
+2. The states at even beats and the states at odd beats each converge, and one beat exchanges the two limits. So every orbit converges to a closed frame or to a cycle of two states that alternate from beat to beat; the only possible periods are one and two.
+3. If all entries of $C$ are nonnegative, then $\Lambda(\rho)\le\ell(\rho)\le\Lambda(T\rho)$, where $\Lambda$ is the monotone quantity of J.3, and the two limits coincide. A single entry $C_{ij}=-a<0$ is enough to spoil $\Lambda$: for $\rho=\tfrac12(e_i+e_j)(e_i+e_j)^{\!\top}$, $\Lambda$ drops strictly at this beat when $a<1$, and its denominator $\operatorname{Tr}\rho\sigma$ is zero when $a=1$.
+
+That the period is one or two is also a special case of Theorem 1.1 (p. 600) of S. Poljak and D. Turzík, *On systems, periods and semipositive mappings* (1984), [dml.cz/dmlcz/106328](http://dml.cz/dmlcz/106328); convergence is not discussed there.
+
+Proof. Write $\lVert A\rVert$ for the square root of the sum of squared entries, and $\lVert A\rVert_3=(\operatorname{Tr}A^3)^{1/3}$ for positive semidefinite $A$.
+
+We first need one inequality. Let $X,Y$ be positive semidefinite with $\lVert X\rVert_3=\lVert Y\rVert_3=1$. The identity in the section of J.3 on the monotone quantity gives $3\bigl(1-\operatorname{Tr}X^2Y\bigr)=\operatorname{Tr}\bigl[(Y-X)(Y+2X)(Y-X)\bigr]$. Moreover $Y^2-X^2$ is the symmetric part of $(Y-X)(X+Y)$, the eigenvalues of $X+Y$ are at most $2$, and $X+Y\preceq Y+2X$, so
+
+$$
+1-\operatorname{Tr}X^2Y\ \ge\ \tfrac16\lVert Y^2-X^2\rVert^2 .
+$$
+
+Item 1. Let $\rho_n$ be the state at beat $n$, $\sigma_n=C\circ\rho_n$, $X_n=\sigma_n/\lVert\sigma_n\rVert_3$, $G_n=X_n^2$ and $\mu_n=\lVert C\circ G_n\rVert_3$. Then $C\circ G_n=\mu_nX_{n+1}$, $\rho_{n+1}=G_n/\operatorname{Tr}G_n$ and $\ell(\rho_n)=\mu_n^3$. Entrywise multiplication by a real symmetric $C$ is self-adjoint, so
+
+$$
+\mu_{n-1}=\operatorname{Tr}\bigl((C\circ G_{n-1})\,G_n\bigr)=\operatorname{Tr}\bigl(G_{n-1}\,(C\circ G_n)\bigr)=\mu_n\operatorname{Tr}\bigl(X_{n-1}^2X_{n+1}\bigr),
+$$
+
+$$
+\mu_n-\mu_{n-1}=\mu_n\bigl(1-\operatorname{Tr}X_{n-1}^2X_{n+1}\bigr)\ \ge\ \tfrac{\mu_n}6\,d_n^2,\qquad d_n=\lVert G_{n+1}-G_{n-1}\rVert .
+$$
+
+There is no rise if and only if $X_{n+1}=X_{n-1}$; since $\sigma_{n+1}$ and $\sigma_{n-1}$ both have trace one, this means $\sigma_{n+1}=\sigma_{n-1}$, and then $\rho_{n+2}=\rho_n$. For the upper bound, $\lvert C_{ij}\rvert\le1$ gives $\mu_n\le\lVert C\circ G_n\rVert\le\lVert G_n\rVert=(\operatorname{Tr}X_n^4)^{1/2}\le1$.
+
+Item 2. If some $d_n=0$, the orbit has period two from there on. Otherwise $\mu_n$ rises strictly to some $\mu^*$ and $d_n\to0$. On pairs of symmetric matrices with $\operatorname{Tr}X^3,\operatorname{Tr}Y^3>0$ take the real analytic function
+
+$$
+F(X,Y)=\frac{\operatorname{Tr}\bigl(X^2\,(C\circ Y^2)\bigr)}{(\operatorname{Tr}X^3)^{2/3}(\operatorname{Tr}Y^3)^{2/3}},\qquad F(X,Y)=F(Y,X),\qquad F(X_{n+1},X_n)=\mu_n .
+$$
+
+At $(X_{n+1},X_n)$ the gradient in $X$ is $2\mu_nX_{n+1}^2-2\mu_nX_{n+1}^2=0$, and the gradient in $Y$ is $X_nE+EX_n$ with $E=C\circ G_{n+1}-\mu_nX_n=C\circ(G_{n+1}-G_{n-1})-(\mu_n-\mu_{n-1})X_n$. Since $\mu_n-\mu_{n-1}=\operatorname{Tr}\bigl((G_{n+1}-G_{n-1})(C\circ G_n)\bigr)\le d_n$, the gradient has norm at most $Kd_n$ with $K=2(1+\sqrt m)$.
+
+Let $z_n$ be the pair formed by $X_{n+1}$ and $X_n$, with the even index first, and $y_n$ the corresponding pair of $G$'s. Passing from $y_{n-1}$ to $y_n$ replaces one component only, so $\lVert y_n-y_{n-1}\rVert=d_n$. The $z_n$ lie in a compact set; take an accumulation point $z^*$ and the corresponding $y^*$, so that $F(z^*)=\mu^*$. The Łojasiewicz gradient inequality gives a neighborhood of $z^*$ and constants $L>0$, $\vartheta\in(0,1)$ with $\lvert F-\mu^*\rvert^{1-\vartheta}\le L\lVert\nabla F\rVert$ there. Put $r_n=\mu^*-\mu_n>0$, $\kappa=\mu_0/6$ and $b=LK/(\vartheta\kappa)$. While $z_n$ is in the neighborhood, concavity of $t\mapsto t^\vartheta$ gives
+
+$$
+r_n^\vartheta-r_{n+1}^\vartheta\ \ge\ \vartheta r_n^{\vartheta-1}\,\kappa d_{n+1}^2\ \ge\ \frac{d_{n+1}^2}{b\,d_n},\qquad\text{so}\qquad d_{n+1}\le\tfrac12d_n+\tfrac b2\bigl(r_n^\vartheta-r_{n+1}^\vartheta\bigr).
+$$
+
+Summing from $n=N$ gives $\sum_{n>N}d_n\le d_N+b\,r_N^\vartheta$. The positive semidefinite square root is continuous, so $z_n$ is in the neighborhood as soon as $y_n$ is close enough to $y^*$; choose $N$ with $\lVert y_N-y^*\rVert+d_N+b\,r_N^\vartheta$ small enough. By induction the orbit never leaves the neighborhood and the summation covers all later beats. Hence $\sum d_n<\infty$, $G_{2k}$ and $G_{2k+1}$ each converge, the limits are nonzero because $\operatorname{Tr}G_n\ge\operatorname{Tr}X_n^3=1$, and $\rho_{n+1}=G_n/\operatorname{Tr}G_n$ converges along each parity. One beat is continuous, so it exchanges the two limits.
+
+Item 3. If all entries of $C$ are nonnegative, $\langle A,B\rangle=\operatorname{Tr}\bigl(A\,(C\circ B)\bigr)$ is a positive semidefinite bilinear form. Put $q=\operatorname{Tr}\rho\sigma$, $q'=\operatorname{Tr}\bigl(\sigma^2(C\circ\sigma^2)\bigr)$, $t=\operatorname{Tr}\sigma^3$ and $t'=\operatorname{Tr}\bigl((C\circ\sigma^2)^3\bigr)$. The Cauchy–Schwarz inequality gives $t^2\le q\,q'$, and the inequality prepared above gives $q'^3\le t^2t'$. So $\Lambda(\rho)=t^2/q^3\le q'^3/t^4\le t'/t^2=\ell(\rho)$ and $\Lambda(T\rho)=t'^2/q'^3\ge t'/t^2$. The two limits have period two, so $\Lambda$ is constant on them, and by J.3 they are one closed frame. If $C_{ij}=-a$, the state on slots $i$ and $j$ with diagonal entries $\tfrac12$ and off-diagonal entry $\tfrac x2$ has $\Lambda=\tfrac12(1+3a^2x^2)^2/(1-ax^2)^3$, and one beat replaces $x$ by $-2ax/(1+a^2x^2)$; starting from $x=1$ with $a<1$, $\lvert x\rvert$ shrinks, and $\Lambda$ increases with $x^2$, so it drops.
+
+**When two-beat cycles occur (manual derivation).** As soon as some $C_{ij}=-a<-\tfrac12$, the state above with $x^2=(2a-1)/a^2$ alternates with the state for $-x$. With only two slots this condition is also necessary. With more slots it is not: for eight slots, $s=(-1,1,\dots,1)$ and $C_{ij}=\tfrac25s_is_j$ ($i\ne j$), the state with diagonal entries $\tfrac18$ and off-diagonal entries $\tfrac1{16}$ alternates with its sign-changed copy under $s$. Nor can $C$ be allowed to be complex: for the Hermitian matrix $C=uu^*$ with $\lvert u_i\rvert=1$ the phases of a pure state turn at every beat, every period occurs, and for $u_2/u_1=\tfrac{3+4i}5$ there is no convergence.
+
 ## What is not yet proved
 
-- Whether, under uniform dephasing, almost every product frame $\rho\otimes\rho$ settles in the frame of a diagonal slot rests only on the floating-point check of the previous section.
+- Whether, under uniform dephasing, almost every product frame $\rho\otimes\rho$ settles in the frame of a diagonal slot rests only on the floating-point check in the section on general dephasing matrices.
 - Which slot (or which $\rho$) a frame lands on is known only through the more-than-half test of the third section and the complete rule at $\eta=1$; there is no general rule.
 - Outside the three-parameter family of the fourth section, the end points of symmetric mixed frames (for example frames invariant under translations applied separately on the row and mirror sides) have not been classified.

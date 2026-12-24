@@ -40,7 +40,7 @@ $$
 **正交素数绕数寄存器与 $0 \cdot 1/2 \cdot 1$ 有理分数门实验卡（`prime-orthogonal-register-adder`）。** 三维舞台将正整数 $N = 2^3 \cdot 3^2 = 72$ 展开为青色正交素数绕数晶柱，琥珀色注意力扫描光束锁定单分数加法器 $\mathcal{P}_{\mathrm{add}} = (\frac{3}{2})$，经 $72 \to 108 \to 162 \to 243 = 3^5$ 三拍零余数整除闭合后因 $2 \nmid 243$（品红分数裂口 $\frac{729}{2} \notin \mathbb{Z}$）原地幂等停机。
 :::
 
-考察康威仅用 **6 枚正有理数**写成的经典乘法器程序：
+考察用康威的 FRACTRAN 语言、仅以 **6 枚正有理数**写成的一个经典乘法器程序（分数表的出处见 [§38.39.2](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md#sec-ch38-39-2)）：
 
 $$
 \mathcal{P}_{\mathrm{mul}} \;=\; \left(\frac{455}{33},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right) \;=\; \left(\frac{5\cdot 7\cdot 13}{3\cdot 11},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right).
@@ -62,7 +62,7 @@ $$
 
 从最简单的单一种子 $N_0 = 2^1 = 2$ 出发、零外部输入地反复自乘，$\mathcal{P}_{\mathrm{prime}}$ 依次在第 **19 拍**结晶出 $2^2 = 4$、第 **69 拍**结晶出 $2^3 = 8$、第 **281 拍**结晶出 $2^5 = 32$、第 **710 拍**结晶出 $2^7 = 128$、第 **2,375 拍**结晶出 $2^{11} = 2048$……所有跳出的纯二次幂指数恰好毫无遗漏地枚举出全体素数谱 $\mathbb{P} = \{2, 3, 5, 7, 11, \dots\}$！
 
-同时，因为“状态 $N$”与“程序指令 $\frac{a_i}{b_i}$”同属有理数域（同像代码即数据，锚定于内核验证的克林递归自指不动点定理 [`code_fixed_point`](lean:D5/S0/Computability/CodeFixedPoint.code_fixed_point)），当观察者在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 的定理有向无环图 $\mathcal{K}_0$ 中证出一条跨越 $m$ 步确定性分支的**宏引理**时，只要这 $m$ 步前缀乘积沿途的累计最小无裂口前件为 $B_{\mathrm{guard}} = \operatorname{lcm}_{1 \le r \le m}\,\operatorname{den}\!\bigl(\prod_{s=1}^r \frac{a_{i_s}}{b_{i_s}}\bigr)$ 且各中间态 $N_{r-1}$ 不触发更高优先级规则（$\forall r,\,\forall j < i_r,\, b_j \nmid N_{r-1}$），观察者便可将连乘积约分编译为一条带前置守卫的**宏引理捷径规则**（手算可见：若单靠裸乘积约分 $\prod_{r=1}^m \frac{a_{i_r}}{b_{i_r}} = \frac{A_{\mathrm{net}}}{B_{\mathrm{net}}}$，中间被**先除后乘**抵消的催化素数——如 $\frac{17}{91}\cdot\frac{78}{85} = \frac{6}{35}$ 中的素数 $13$——仍须保留在触发守卫 $B_{\mathrm{guard}} = 455 = 35\cdot 13$ 中以防中途分数撕裂；在观察者计算模型中，引理编译由此将原本需要数十乃至数百拍迂回搜索的多步证明链坍缩为一步测地直达！）。
+同时，因为“状态 $N$”与“程序指令 $\frac{a_i}{b_i}$”同属有理数域（同像代码即数据，锚定于内核验证的克林递归自指不动点定理 [`code_fixed_point`](lean:D5/S0/Computability/CodeFixedPoint.code_fixed_point)），当观察者在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 的结构核 $\mathcal{K}_0$ 中证出一条跨越 $m$ 步确定性分支的**宏引理**时，只要这 $m$ 步前缀乘积沿途的累计最小无裂口前件为 $B_{\mathrm{guard}} = \operatorname{lcm}_{1 \le r \le m}\,\operatorname{den}\!\bigl(\prod_{s=1}^r \frac{a_{i_s}}{b_{i_s}}\bigr)$ 且各中间态 $N_{r-1}$ 不触发更高优先级规则（$\forall r,\,\forall j < i_r,\, b_j \nmid N_{r-1}$），观察者便可将连乘积约分编译为一条带前置守卫的**宏引理捷径规则**（手算可见：若单靠裸乘积约分 $\prod_{r=1}^m \frac{a_{i_r}}{b_{i_r}} = \frac{A_{\mathrm{net}}}{B_{\mathrm{net}}}$，中间被**先除后乘**抵消的催化素数——如 $\frac{17}{91}\cdot\frac{78}{85} = \frac{6}{35}$ 中的素数 $13$——仍须保留在触发守卫 $B_{\mathrm{guard}} = 455 = 35\cdot 13$ 中以防中途分数撕裂；在观察者计算模型中，引理编译由此将原本需要数十乃至数百拍迂回搜索的多步证明链坍缩为一步测地直达！）。
 
 ::: {.viz src="omega-fractran-observer-isa-sandbox" preset="primegame-self-crystallization-and-lemma-shortcut" height="500"}
 **康威 14 分数 PRIMEGAME 内禀素数结晶与宏引理测地压缩实验卡（`primegame-self-crystallization-and-lemma-shortcut`）。** 从单一种子 $N_0 = 2$ 出发追踪第 19、69、281、710 拍依次涌现的纯二次幂素数阶梯 $2^2, 2^3, 2^5, 2^7$，并对照逐拍原始步进与带精确前件守卫的宏引理捷径一步跃迁。

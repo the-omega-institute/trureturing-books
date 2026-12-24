@@ -86,7 +86,7 @@ $$
 
 1. **必须保留 $p = 1$ 的独立分支**：当初始状态已经百分之百落在目标子空间内（$p = 1$）时，失败分母 $\sqrt{1 - p} = 0$，此时无须定义失败基向量 $B$，定理直接给出 $U = W$；而当 $0 < p < 1$ 时，$n = 0$ 自动还原初始正交分解 $U = \sin\theta\,W + \cos\theta\,B$。
 2. **多源列时的块平面几何**：当源空间只有一列（$|s| = 1$，标准单初态 Grover 搜索）时，$W$ 与 $B$ 是两根正交单位列向量，张成一个二维平面；当 $|s| > 1$ 时，$W, B \in M_{l \times s}(\mathbb{C})$ 各自包含 $|s|$ 根正交列向量，第 $j$ 列的成功分量 $W_{\cdot, j}$ 与失败分量 $B_{\cdot, j}$ 张成属于该列的二维不变平面，全部 $|s|$ 个二维平面在 $\mathrm{iterate}(U, P)$ 下以完全相同的角速度 $2\theta$ 同步旋转（绝非把整个多列算子压进单一的二维希尔伯特空间）。
-3. **整数步数 $n \in \mathbb{N}$ 的离散过冲（overshoot）**：因为步数 $n$ 只能取自然数，转角 $(2n + 1)\theta$ 是离散跳变的。当 $p = 1/N \ll 1$ 时，$\theta = \arcsin(1/\sqrt{N}) \approx 1/\sqrt{N}$，令 $(2n + 1)\theta \approx \pi/2$ 给出著名的 $n \approx \frac{\pi}{4}\sqrt{N}$ 步复杂度；但除 $N = 4$（$p = 1/4, \theta = \pi/6, n = 1$）等极少数特殊有理角外，整数步 $n$ 只能逼近 $\pi/2$ 而无法对任意 $N$ 精确命中 $\sin((2n+1)\theta) = 1$。
+3. **整数步数 $n \in \mathbb{N}$ 的离散过冲（overshoot）**：因为步数 $n$ 只能取自然数，转角 $(2n + 1)\theta$ 是离散跳变的。当 $p = 1/N \ll 1$ 时，$\theta = \arcsin(1/\sqrt{N}) \approx 1/\sqrt{N}$，令 $(2n + 1)\theta \approx \pi/2$ 给出著名的 $n \approx \frac{\pi}{4}\sqrt{N}$ 步复杂度；但当 $p = 1/N$ 且整数 $N \ge 2$ 时，只有 $N = 4$（$\theta = \pi/6, n = 1$）能精确命中 $\sin((2n+1)\theta) = 1$；若 $N$ 项中有 $M < N$ 项被标记，条件相应是 $M/N = 1/4$（Z. Diao, *Phys. Rev. A* **82**, 044301, 2010, [10.1103/PhysRevA.82.044301](https://doi.org/10.1103/PhysRevA.82.044301)，主定理 1，`文献结果，未在本书形式化`）。对 $N \ge 3$，首峰在第 $\lfloor\pi/(4\theta)\rfloor$ 步，$N \ne 4$ 时它离必中总差一点。由 $\sin\theta < \theta < \tan\theta$ 得 $\frac{\pi}{4}\sqrt{N-1} < \frac{\pi}{4\theta} < \frac{\pi}{4}\sqrt{N}$，两端相差不到 $1$，所以常用的 $\lfloor\frac{\pi}{4}\sqrt{N}\rfloor$ 或与它相等，或恰好多走一步；多走一步的最小例子是 $N = 26$，首峰在第 $3$ 步，估算却给出 $4$（`手工推导`）。
 
 ::: {.viz src="grover-reflections" preset="sqrt" height="500"}
 **$\frac{\pi}{4}\sqrt{N}$ 步爬到顶。** $N = 256$ 时每一步只转 $2\theta \approx 7.17^\circ$，十二段紫色的小弧把琥珀色的箭头从 $3.6^\circ$ 送到 $89.6^\circ$，成功概率 $0.99995$；十二正是 $\frac{\pi}{4}\sqrt{256} \approx 12.57$ 附近第一个峰的步数。
@@ -119,6 +119,10 @@ $$
 $$
 
 成功概率是 $p_j=a_j^2/N$。用这个递推作精确比较，$N=64$ 时，第 $0$ 至 $6$ 步均满足 $a_j^2+63b_j^2=64$。第 $6$ 步有 $p_6>996/1000$，且 $p_5,p_7,p_{18}<p_6<p_{31}$。$N=4096$ 时，$p_{12}<15/100$。
+
+先升后降对每个 $N\ge3$ 都成立。记 $\theta=\arcsin(1/\sqrt N)$、$j^*=\lfloor\pi/(4\theta)\rfloor$，则 $p_0<p_1<\cdots<p_{j^*}$，$p_{j^*+1}<p_{j^*}$，且 $p_{j^*}>1-\frac1N$（`手工推导`）。不严格的界 $p_{j^*}\ge1-\frac1N$ 见 M. Boyer, G. Brassard, P. Høyer, and A. Tapp, *Fortschr. Phys.* **46**, 493–505, 1998, [arXiv:quant-ph/9605034](https://arxiv.org/abs/quant-ph/9605034)，式（3）之后（`文献结果，未在本书形式化`）。$N=64$ 与 $N=4096$ 的首峰分别在第 $6$ 步和第 $50$ 步。
+
+理由如下。由 $p_j=\sin^2((2j+1)\theta)$ 得 $p_{j+1}-p_j=\sin(2\theta)\sin(4(j+1)\theta)$。它在 $4(j+1)\theta<\pi$ 时为正，在 $\pi<4(j+1)\theta<2\pi$ 时为负，而 $4(j^*+1)\theta$ 落在后一段。只剩 $4(j+1)\theta=\pi$ 这一种并列要排除。记 $D=N/\gcd(N,4)$、$r=4/\gcd(N,4)$，则 $q_j=D^ja_j$ 满足 $q_0=1$、$q_1=3D-r$、$q_{j+1}=(2D-r)q_j-D^2q_{j-1}$，都是整数。对 $D$ 的每个素因子取模，$q_j\equiv(-r)^j\not\equiv0$，所以 $a_j$ 的既约分母恰为 $D^j$。$N\ge3$ 且 $N\ne4$ 时 $D>1$，任意两步的 $\lvert a_j\rvert$ 都不同，成功概率也就两两不等，没有并列。$N=4$ 时 $4(j+1)\theta=\frac{2\pi}{3}(j+1)$，也不等于 $\pi$。最后，没有并列说明 $\pi/(4\theta)$ 不是整数，于是 $(2j^*+1)\theta$ 与 $\pi/2$ 相差小于 $\theta$，失败概率小于 $\sin^2\theta=\frac1N$。
 
 ## 角度不确定时，如何固定 Grover 迭代次数 {#sec-grover-angle-band}
 

@@ -126,7 +126,7 @@
 :::
 
 3. **核验三 · 原生三维非结合括号手性显影（左倾树 `= 0` vs. 右倾树 `= 2`）**：
-   三维叉积天生满足非结合性（雅可比恒等式取代结合律）。在 `OrthoLisp-64` 中，括号的左结合与右结合直接体现为三叉树的空间几何左右倾角而无需 `nil` 链表转义：
+   三维叉积天生满足非结合性（雅可比恒等式取代结合律）。两种括号之差为 $(\mathbf{a}\times\mathbf{b})\times\mathbf{c}-\mathbf{a}\times(\mathbf{b}\times\mathbf{c})=(\mathbf{a}\cdot\mathbf{b})\,\mathbf{c}-(\mathbf{b}\cdot\mathbf{c})\,\mathbf{a}$，所以在任意域上，两种括号的结果相等当且仅当 $\mathbf{a},\mathbf{c}$ 线性相关，或 $\mathbf{b}$ 与 $\mathbf{a},\mathbf{c}$ 的点积都为零。在 $\mathbb{F}_2^3$ 中，`22` 对线性相关的 $(\mathbf{a},\mathbf{c})$ 各容许全部 `8` 个 $\mathbf{b}$，其余 `42` 对各容许 `2` 个，故 `512` 个有序三元组中恰有 $22\cdot 8+42\cdot 2=260$ 个使两种括号的结果相等（`手工推导`）。在 `OrthoLisp-64` 中，括号的左结合与右结合直接体现为三叉树的空间几何左右倾角而无需 `nil` 链表转义：
    - **左结合树 `(cross (cross 1 1) 2)`**（即 $(\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_x) \times_{\mathbb{B}} \mathbf{e}_y$，整字 $w_{\mathrm{left}} = \mathtt{0x00000020000101BB}$）：左子树 `subX = 0x101B` 因幂零自湮灭 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_x = \mathbf{0}$ 归零，整树输出 **`0`**；
    - **右结合树 `(cross 1 (cross 1 2))`**（即 $\mathbf{e}_x \times_{\mathbb{B}} (\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y)$，整字 $w_{\mathrm{right}} = \mathtt{0x000201B00000001B}$）：右子树 `subZ = 0x201B` 先算出 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_y = \mathbf{e}_z = 4$，根部再在 $\mathbb{F}_2$ 上的三维向量空间 $\mathbb{F}_2^3$（$-1 \equiv +1 \pmod 2$）上算出 $\mathbf{e}_x \times_{\mathbb{B}} \mathbf{e}_z = \mathbf{e}_y = \mathbf{2} \neq 0$！
 
