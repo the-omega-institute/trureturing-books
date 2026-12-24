@@ -12,7 +12,7 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
-G.7 至 G.10 另收四节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)；它们不在上述五条 Lean 定理之列。
+G.7 至 G.13 另收七节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)，G.12 服务于[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)，G.13 服务于[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -355,7 +355,7 @@ $$
 
 ## G.7 有限方向集上的链式最小值与限高复合的可达射线 {#sec-appendix-g-7}
 
-本节证明[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)的两条结论：每侧设置数固定时链式量 $I_n^{(1)}$ 的精确最小值，以及只限制每一步的高度时能到达的射线与它们的高度界。
+本节证明[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)的三条结论：每侧设置数固定时链式量 $I_n^{(1)}$ 的精确最小值，只限制每一步的高度时平面上能到达的射线与它们的高度界，以及 $\mathbb{QP}^3$ 上能到达的射线与步数律。
 
 **链式最小值（`手工推导`）。** 设同一平面内可用的偏振方向组成有限集 $D$，对取正交方向封闭；把相差 $90^\circ$ 的方向视为同一个，得到长 $\pi/2$ 的圆周上的 $N$ 个点。从中取 $k$ 个点，相邻间隔为 $g_1,\dots,g_k$，$\sum_jg_j=\pi/2$，以 $V(k)$ 记 $\sum_j\sin^2g_j$ 在所有取法下的最小值。每侧 $n$ 个设置的链是 $D$ 中允许重复的 $2n$ 个方向 $x_0,\dots,x_{2n-1}$，$I_n^{(1)}=\sum_{i=1}^{2n-1}\sin^2(x_i-x_{i-1})+\cos^2(x_{2n-1}-x_0)$，末项是收尾一对通过的比例。要证的是：$I_n^{(1)}$ 的最小值恰为 $V(\min(2n,N))$；并且 $V(1)=1$，$N\ge2$ 时 $V(2)=1$，此后 $V(2)>V(3)>\cdots>V(N)$。
 
@@ -372,6 +372,24 @@ $$
 反过来，互素的 $P+Qi$ 分解为单位、至多一个 $1+i$ 和若干 $a\pm bi$，每个因子都是一步。$(a+bi)(a-bi)=p$ 使两个共轭因子互为逆元，而 $(1+i)^4=-4$，所以由分解唯一，全部能到达的射线构成群 $\mathbb Z/4\times\mathbb Z^r$：$[1:1]$ 生成 $\mathbb Z/4$，每个 $p\in\mathcal P(M)$ 贡献一个无限阶生成元。
 
 高度的论证如下。既约的一步 $[s:t]$ 若 $\lvert s\rvert=\lvert t\rvert$ 则 $s^2+t^2=2$，否则 $s^2+t^2\le c_M$。$M+(M-1)i$ 既约，模方 $c_M$ 为奇数；奇素数在高斯整数中没有平方因子，所以整除它的 $n$ 次幂的有理素数必整除它自身。它的 $n$ 次幂因此仍既约，等号成立。
+
+**$\mathbb{QP}^3$ 上的限高复合（`手工推导`；其中两处引用 `文献结果`）。** 射线 $[w:x:y:z]$ 由坐标互素的整四元数 $q=w+xi+yj+zk$ 表示，差一个符号；记 $N(q)=w^2+x^2+y^2+z^2$，高度为坐标绝对值的最大值。复合是四元数相乘后约去坐标的最大公因子。这正是有理四元数乘法群模去非零有理数后的乘法，所以复合满足结合律，有限次复合与加括号的方式无关，$[\bar q]$ 是 $[q]$ 的逆。设 $M\ge1$，每一步是高度不超过 $M$ 的射线，$G_M$ 是有限个步的复合的集合，$\mathcal S_M$ 是步的范数的素因子的集合。要证的是：射线 $[q]$ 属于 $G_M$，当且仅当 $N(q)$ 的素因子都在 $\mathcal S_M$ 中；并且 $\mathcal S_M$ 由不超过 $M^2$ 的素数，以及满足 $M^2<p\le4M^2$、且 $p$、$2p$ 或 $3p$ 是四个绝对值不超过 $M$ 的整数的平方和的素数 $p$ 组成。
+
+若 $q_1\cdots q_n=c\,q$，$q$ 的坐标互素、$c$ 为整数，则 $c^2N(q)=\prod_kN(q_k)$，必要性由此得出。步的共轭仍是步，所以 $G_M$ 是群。由拉格朗日四平方定理（J. Voight，*Quaternion Algebras*，Springer GTM **288**，2021，定理 11.4.3，[10.1007/978-3-030-56694-4](https://doi.org/10.1007/978-3-030-56694-4)，`文献结果`），素数 $p\le M^2$ 是四个平方之和，每个平方不超过 $M^2$，坐标公因子的平方整除 $p$ 故为 $1$，这就是范数为 $p$ 的一步。若 $p>M^2$ 整除某一步的范数 $n$，则 $n\le4M^2<4p$，故 $n\in\{p,2p,3p\}$。反过来，$p\ge5$ 且 $p$、$2p$ 或 $3p$ 是四个绝对值不超过 $M$ 的整数的平方和时，这个数没有大于 $1$ 的平方因子，所以四个整数互素，给出一步，$p\in\mathcal S_M$。$2=1^2+1^2$ 与 $3=1^2+1^2+1^2$ 总在 $\mathcal S_M$ 中。于是每个 $p\in\mathcal S_M$、$p\ge5$ 都有一步，其范数恰为 $p$、$2p$ 或 $3p$。
+
+设 $p$ 为奇素数。$a^2$ 与 $-1-b^2$ 模 $p$ 各取 $(p+1)/2$ 个值，故有整数 $a,b$ 使 $a^2+b^2\equiv-1\pmod p$。令 $\varphi(i)=\begin{pmatrix}a&b\\b&-a\end{pmatrix}$、$\varphi(j)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$、$\varphi(k)=\varphi(i)\varphi(j)$。它们满足 $\varphi(i)^2=\varphi(j)^2=-1$、$\varphi(i)\varphi(j)=-\varphi(j)\varphi(i)$，与单位矩阵线性无关，所以 $\varphi$ 是从模 $p$ 的整四元数到 $\mathbb F_p$ 上二阶矩阵的环同构，$\det\varphi(q)\equiv N(q)$，而 $\varphi(\bar q)$ 是 $\varphi(q)$ 的伴随矩阵。$q$ 坐标互素且 $p\mid N(q)$ 时，$\varphi(q)$ 非零而行列式为零，秩为一；记它的像为 $\ell(q)\in\mathbb P^1(\mathbb F_p)$。秩一矩阵 $X$ 的伴随矩阵非零且 $\operatorname{adj}(X)X=0$，所以它的核恰是 $X$ 的像。因此若 $s$ 也坐标互素、$p\mid N(s)$ 且 $\ell(s)=\ell(q)$，则 $\bar sq$ 的坐标都被 $p$ 整除。记 $q'$ 为 $\bar sq$ 约去公因子所得，则 $[q]=[s][q']$，$N(q')=N(s)N(q)/c^2$ 且 $p\mid c$。$N(s)$ 恰含一个因子 $p$ 时，$N(q')$ 中 $p$ 的次数比 $N(q)$ 中少，不整除 $N(s)$ 的素数的次数不增。
+
+平方数模 $8$ 只取 $0$、$1$、$4$，四个平方之和被 $8$ 整除时四个数都是偶数，所以坐标互素时 $N(q)$ 不被 $8$ 整除。范数为 $2$ 的幂的射线因此只有范数为 $1$、$2$、$4$ 的二十四条，它们的高度都是一。
+
+十六条高度为一、范数为 $3$ 的射线取遍 $\mathbb P^1(\mathbb F_3)$ 的四个点，例如 $1+i+j$、$1-i+j$、$1+i-j$、$1+i+k$ 各对应一个点。设 $N(q)=2^a3^b$，$b\ge1$，取其中 $\ell(s)=\ell(q)$ 的一条 $s$，则 $[q]=[s][q']$，$N(q')$ 只含素因子 $2$、$3$，且 $3$ 的次数更小。至多 $b$ 次后余下范数为 $2$ 的幂的射线。所以 $N(q)$ 只含素因子 $2$、$3$ 的射线都属于 $G_1$。
+
+取 $R=\mathbb Z[1/3]$、$O=R+Ri+Rj+Rk$。哈密顿四元数代数只在 $2$ 与 $\infty$ 分歧（Voight，定理 14.3.8 的证明，`文献结果`），在 $3$ 不分歧，所以强逼近定理适用：对素数 $p\ge5$，$O$ 中范数为一的元素模 $p$ 取遍 $\mathrm{SL}_2(\mathbb F_p)$（Voight，推论 28.5.14，`文献结果`）。这样的元素是 $3^{-e}q$，$q$ 坐标互素且 $N(q)=3^{2e}$，所以 $[q]\in G_1$，而 $\varphi(q)$ 与该元素的矩阵只差一个非零常数。$\mathrm{SL}_2(\mathbb F_p)$ 在 $\mathbb P^1(\mathbb F_p)$ 上可迁，所以对 $\mathbb P^1(\mathbb F_p)$ 的任意两点，有 $[k]\in G_1$ 使 $\varphi(k)$ 把前一点送到后一点。
+
+设 $N(q)$ 的素因子都在 $\mathcal S_M$ 中，且某个素数 $p\ge5$ 整除 $N(q)$。取范数为 $pm$（$m\in\{1,2,3\}$）的一步 $s$，再取 $[k]\in G_1$ 使 $\varphi(k)\ell(s)=\ell(q)$，令 $t$ 为 $ks$ 约去公因子所得。$\varphi(k)$ 可逆、$\varphi(s)\ne0$，所以约去的公因子不含 $p$，$N(t)$ 恰含一个因子 $p$，其余素因子只有 $2$、$3$，并且 $\ell(t)=\ell(q)$。于是 $[q]=[k][s][q']$，$N(q')$ 的素因子仍在 $\mathcal S_M$ 中，而它的不小于 $5$ 的素因子的次数之和比 $N(q)$ 的小。重复下去，最后余下的射线的范数只含素因子 $2$、$3$，属于 $G_1\subseteq G_M$。所以 $[q]\in G_M$。
+
+**$\mathbb{QP}^3$ 上的步数律（`手工推导`；其中一处引用 `文献结果`）。** 对 $q=w+xi+yj+zk$ 记 $\kappa(q)=(x^2+y^2+z^2)/N(q)$。要证的是：$n$ 步复合的非零 $\kappa$ 不小于 $(4M^2)^{-n}$；对每个偶数 $n\ge2$，有 $n$ 个高度为一的步，其复合满足 $0<\kappa<2\cdot3^{-n/2}$。前一条由 $\kappa(q)\ge1/N(q)$ 和 $N(q)\le\prod_kN(q_k)\le(4M^2)^n$ 得出。
+
+再看后一条。设 $n=2m$，$w=3^m-1$，则 $3^n-w^2=2\cdot3^m-1$。$3^m$ 模 $8$ 余 $1$ 或 $3$，所以 $2\cdot3^m-1$ 模 $8$ 余 $1$ 或 $5$，由三平方和定理（Voight，定理 14.3.8，`文献结果`）它等于某个 $x^2+y^2+z^2$。令 $q=w+xi+yj+zk$，则 $N(q)=3^n$。坐标的公因子的平方整除 $3^n$，而 $w$ 不被 $3$ 整除，所以坐标互素，并且 $\kappa(q)=(2\cdot3^m-1)/3^{2m}<2\cdot3^{-m}$。按上文对范数 $2^a3^b$ 的论证，$[q]$ 是至多 $n$ 个范数为 $3$ 的高度为一的步与一条范数为 $1$ 的射线的复合；这条范数为 $1$ 的射线并入最后一步，高度仍是一。步数不足 $n$ 时用 $[1:0:0:0]$ 补足。
 
 ---
 
@@ -516,3 +534,200 @@ $$
 $M=2$ 时 $\theta_i\in\{0,\alpha,\frac\pi2,\pi-\alpha,\pi\}$，其中 $\cos\alpha=\frac35$，$\frac\pi4<\alpha<\frac\pi3$。若没有 $\theta_i$ 为 $0$，则 $S\le\frac{12}5$，等号只在四个角都是 $\alpha$ 时成立。若恰有一个为 $0$，由 $3\alpha<\pi$，另三个中至少有一个不小于 $\frac\pi2$，所以 $S\le1+0+\frac65=\frac{11}5$。若恰有两个为 $0$，另两个之和至少是 $\pi$，余弦之和不超过 $0$，$S\le2$。若三个为 $0$，第四个是 $\pi$，$S=2$。取 $a_0=(1,0,0)$、$a_1=(0,1,0)$、$b_0=\frac15(3,3,\sqrt7)$、$b_1=\frac15(3,-3,\sqrt7)$，得到 $\frac{12}5$。
 
 在平面内，沿 $a_0,b_0,a_1,b_1,a_0$ 绕一圈，可知对某组正负号，$\pm\theta_{00}\pm\theta_{10}\pm\theta_{11}\pm\theta_{01}$ 是 $2\pi$ 的整数倍。由上一段，$S>2$ 时不计次序只剩 $(\theta_i)=(\alpha,\alpha,\alpha,\alpha)$ 与 $(0,\frac\pi2,\alpha,\alpha)$。因为 $\theta_{11}=\pi-\theta_4$，这个带符号的和在前一情形是 $j\alpha$ 加 $\pi$ 的奇数倍，在后一情形是 $j\alpha$ 加 $\frac\pi2$ 的奇数倍，$j$ 为整数。$j=0$ 时它不是 $2\pi$ 的整数倍。$j\ne0$ 时，$j\alpha$ 须是 $\frac\pi2$ 的整数倍，于是 $(3+4i)^{4\lvert j\rvert}=5^{4\lvert j\rvert}$。但 $(3+4i)^2=-7+24i\equiv3+4i\pmod{5}$，所以 $3+4i$ 的每个正整数次幂都与 $3+4i$ 同余，不被 $5$ 整除，矛盾。所以平面内的最大值是 $2$，四个向量相同时取到。
+
+---
+
+## G.11 有理六阶射影设计：坐标变号对称下至少十三条线 {#sec-appendix-g-rational-six-designs}
+
+本节证明[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)的两条结论（`手工推导`）。设计指单位方向 $x_i\in\mathbb R^3$ 与权重 $w_i>0$，使 $\sum_iw_if(x_i)=\mathbb E f(x)$ 对每个六次齐次多项式 $f$ 成立，右端的 $x$ 在 $S^2$ 上均匀分布。
+
+**十一条线的判据。** 令 $K(z)=5z(7z^2-3)/2$。单位方向 $x_1,\dots,x_{11}$ 承载正权设计，当且仅当存在实数 $\beta_i$，使 $K(x_i\cdot x_j)=-\beta_i\beta_j$ 对所有 $i\ne j$ 成立。此时权重唯一，$w_i=1/(10+\beta_i^2)$。
+
+证明用三次齐次多项式在 $S^2$ 上张成的十维空间，其重生核为 $K(x\cdot y)$，$K(1)=10$。取它的标准正交基 $Y_1,\dots,Y_{10}$，令 $B=(\sqrt{w_i}\,Y_k(x_i))$，$G=B^{\mathsf T}B$，则 $G_{ij}=\sqrt{w_iw_j}\,K(x_i\cdot x_j)$。三次式两两相乘张成全部六次式，所以设计条件就是 $BB^{\mathsf T}=I_{10}$。
+
+若条件成立，$G$ 是十一维空间上秩为十的正交投影，$G=I_{11}-vv^{\mathsf T}$，$\lvert v\rvert=1$。取 $\beta_i=v_i/\sqrt{w_i}$，比较对角元与非对角元即得所求。反过来，由 $\beta_i$ 定义 $w_i=1/(10+\beta_i^2)$ 与 $v_i=\beta_i\sqrt{w_i}$，则 $G=I_{11}-vv^{\mathsf T}$。$G$ 的秩至多为十，故 $\lvert v\rvert=1$，$G$ 是秩为十的投影，$BB^{\mathsf T}=I_{10}$。若同一组线有两组权重，沿过它们的直线移动到第一次有权重变为零，便得到至多十条线的设计，与第 38.18 节的下界矛盾。同理，满足判据的十一条线必两两不同。
+
+**坐标变号对称的有理支持集。** 设正权设计的支持集在三个坐标各自变号下不变，且每条线都有有理方向向量，则它至少含十三条线。第 38.18 节的十三线设计达到此界。$T$ 含绕三根坐标轴的半周转动，它们在线上的作用就是坐标变号，所以 $T$ 不变的支持集满足这里的对称条件。
+
+**化为三角形上的求积。** 对变号群平均权重，支持集与目标矩都不变。把线 $\pm x$ 记为点 $p=(x_1^2,x_2^2,x_3^2)$，它落在三角形 $p_i\ge0$、$p_1+p_2+p_3=1$ 上。内部点、边内点、顶点的轨道分别含 $4$、$2$、$1$ 条线，个数依次记为 $I,E,V$，总线数为 $4I+2E+V$。含奇次幂的六次单项式在两端都为零，其余恰是 $p$ 的三次单项式。所以设计条件等价于正权求积对 $p$ 的三次式精确，目标矩为
+
+$$
+\mathbb E\,p_i^3=\frac17,\qquad \mathbb E\,p_i^2p_j=\frac1{35},\qquad \mathbb E\,p_1p_2p_3=\frac1{105}.
+$$
+
+方向有理时，$p$ 与某个 $(a^2,b^2,c^2)$ 成比例，$a,b,c$ 为有理数，因此 $p$ 的两个非零坐标之比总是有理平方。以下设线数至多为十二。$p_1p_2p_3$ 在边界上为零而矩为正，故 $1\le I\le3$。
+
+**$I=1$。** 设内部点为 $p$，其权重必为 $1/(105p_1p_2p_3)$。记 $\{i,j,k\}=\{1,2,3\}$。扣除内部点后，$p_i^2p_j$ 的矩只能由边 $p_k=0$ 上的点提供，须等于
+
+$$
+A_{ij}=\frac{3p_k-p_i}{105\,p_k}.
+$$
+
+若这条边内没有点，则 $A_{ij}=A_{ji}=0$，$p_i=p_j=3p_k$，比值 $3$ 不是有理平方。所以每条边内都有点。由 $2E+V\le8$，或者三边各一点且 $V\le2$，或者三边点数为 $2,1,1$ 且 $V=0$。两种情形都有一个不在支持集中的顶点，它的两条邻边各含一点。设它是 $p_1=1$ 的顶点。边 $p_k=0$ 上唯一的点对 $p_1^3$ 的矩贡献 $A_{1j}^2/A_{j1}$，所以
+
+$$
+0=\frac17-\frac{p_1^2}{105\,p_2p_3}-\frac{A_{12}^2}{A_{21}}-\frac{A_{13}^2}{A_{31}}
+=\frac{4\,\bigl(2p_1^2-3p_1(p_2+p_3)+9p_2^2-24p_2p_3+9p_3^2\bigr)}{105\,(p_2-3p_3)(3p_2-p_3)}.
+$$
+
+代入 $p\propto(a^2,b^2,c^2)$，$a,b,c$ 取为没有公因子的正整数，得到
+
+$$
+2a^4-3a^2(b^2+c^2)+9b^4-24b^2c^2+9c^4=0.
+$$
+
+模 $3$ 得 $3\mid a$。再模 $9$ 得 $3\mid b^2c^2$，由对称性设 $3\mid b$。再模 $27$ 得 $9c^4\equiv0$，故 $3\mid c$，与没有公因子矛盾。
+
+**一个线性泛函。** $I\ge2$ 时，取在两个内部点上为零的非零线性式 $\ell=xp_1+yp_2+zp_3$，对二次齐次式 $C$ 令 $F(C)=105\,\mathbb E[\ell C]$。若 $C$ 在其余节点上都为零，则 $\ell C$ 在全部节点上为零，$F(C)=0$。因此 $F$ 是其余节点处取值的线性组合。它的值为
+
+$$
+\begin{aligned}
+F(p_1^2)&=15x+3y+3z, & F(p_2^2)&=3x+15y+3z, & F(p_3^2)&=3x+3y+15z,\\
+F(p_1p_2)&=3x+3y+z, & F(p_1p_3)&=3x+y+3z, & F(p_2p_3)&=x+3y+3z.
+\end{aligned}
+$$
+
+后三个式子的系数行列式为 $-28$，所以它们不能同时为零。
+
+**$I=2$。** 此时 $2E+V\le4$，其余节点都在边界上。顶点处 $p_ip_j$（$i\ne j$）全为零，故 $E\ge1$。
+
+- 边内点都在同一条边上，设为 $p_3=0$。由 $F(p_1p_3)=F(p_2p_3)=0$ 得 $y=x$，$z=-4x/3$，且 $x\ne0$。取 $x=1$，则 $F(p_1^2)=F(p_2^2)=14$，$F(p_1p_2)=14/3$，$F(p_3^2)=-14$。最后一个值不为零，所以顶点 $p_3=1$ 在支持集中，从而 $E=1$，且顶点 $p_1=1$ 与 $p_2=1$ 至少缺一个。设边内点为 $(r,1-r,0)$，系数为 $\alpha$。若缺 $p_1=1$，则 $\alpha r^2=14$，$\alpha r(1-r)=14/3$，$r/(1-r)=3$。若缺 $p_2=1$，同理 $(1-r)/r=3$。$3$ 不是有理平方。
+- $E=2$，两点在不同的边上，$V=0$。设两点为 $(0,q_2,q_3)$ 与 $(r_1,0,r_3)$，系数为 $\alpha,\beta$。令 $d=x-y$，$e=x+y$。由 $F(p_1p_2)=0$ 得 $z=-3e$，其余各式为 $\beta r_1^2=6d$，$\alpha q_2^2=-6d$，$\beta r_1r_3=d-7e$，$\alpha q_2q_3=-d-7e$，$\alpha q_3^2+\beta r_3^2=-42e$。若 $d=0$，则 $\alpha=\beta=0$，$e=0$，$\ell=0$，矛盾。若 $d\ne0$，前四式给出 $\alpha q_3^2+\beta r_3^2=-14e/3$，与末式比较得 $e=0$，于是 $r_1/r_3=q_2/q_3=6$。$6$ 不是有理平方。
+
+**$I=3$。** 此时 $E=V=0$，设第三个内部点为 $(u,v,w)$，$F$ 是它处取值的 $\kappa$ 倍。由行列式不为零知 $\kappa\ne0$，缩放 $\ell$ 使 $\kappa=1$。记 $\sigma=3(x+y+z)$，则 $u^2=\sigma+12x$，$vw=\sigma-2x$，其余类推。于是
+
+$$
+u^2+6vw=v^2+6uw=w^2+6uv=7\sigma=3(uv+vw+wu).
+$$
+
+最后一个等号来自 $uv+vw+wu=3\sigma-2(x+y+z)=7\sigma/3$。两两相减得 $(u-v)(u+v-6w)=0$ 及其轮换。若三数相等，则 $7u^2=9u^2$。若恰有两数相等，设 $u=v\ne w$，则 $w=5u$，$31u^2=33u^2$。若三数互不相同，则 $v+w=6u$，$u+w=6v$，相减得 $u=v$。三种情形都与 $u,v,w>0$ 矛盾。证毕。
+
+**有理性不可去掉。** 每线权重取 $e_1,e_2$ 各 $1/10$，$e_3$ 为 $2/27$，$(\sqrt3,0,\pm2)$、$(0,\sqrt3,\pm2)$、$(\sqrt3,\pm\sqrt3,\pm1)$ 这八条线各 $49/540$，就得到坐标变号不变的十一线实设计。它来自 Reznick 的恒等式（`文献结果，未在本书形式化`）
+
+$$
+\begin{aligned}
+540(X^2+Y^2+Z^2)^3={}&378X^6+378Y^6+280Z^6+\sum_{\pm}(\sqrt3X\pm2Z)^6\\
+&+\sum_{\pm}(\sqrt3Y\pm2Z)^6+\sum_{\pm,\pm}(\sqrt3X\pm\sqrt3Y\pm Z)^6.
+\end{aligned}
+$$
+
+上面的论证依赖坐标变号对称。没有这种对称时，十一条或十二条有理方向能否承载正权设计，本书尚未判定。
+
+文献：Reznick, B. 1992. “Sums of Even Powers of Real Linear Forms.” *Memoirs of the American Mathematical Society* 96 (463). [doi:10.1090/memo/0463](https://doi.org/10.1090/memo/0463)。恒等式与权重转引自 Cheng, Z., and D. Yu. 2026. “Positive Cubature on $S^2$: Low-Degree Rigidity and Uniform Bounds.” 式 (4.1)、(4.2) 与命题 4.3，[arXiv:2609.40210](https://arxiv.org/abs/2609.40210)。
+
+## G.12 保真度认证体积律纠缠的门槛 {#sec-appendix-g-fidelity-thresholds}
+
+本节证明[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)所用的两个保真度门槛（`手工推导`）。对数以 $2$ 为底。$N$ 个量子比特分成两侧，$A$ 有 $aN$ 个，$B$ 有 $(1-a)N$ 个，$0<a<1$，$aN$ 为整数，$m=\min(a,1-a)$。目标纯态 $\Psi$ 满足 $S(\Psi_A)\ge c_0N$，其中 $c_0>0$，所以 $c_0\le m$。实际态 $\rho$ 满足 $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge1-\varepsilon$，$0\le\varepsilon<1$。固定 $a,c_0,\varepsilon$。说某个纠缠量必有线性下界，指存在 $\kappa>0$ 与 $N_0$，使它在 $N\ge N_0$ 时对所有这样的 $\Psi,\rho$ 都至少为 $\kappa N$。
+
+**结论。** 相干信息 $I_c(A\rangle B)=S(\rho_B)-S(\rho_{AB})$ 必有线性下界，当且仅当 $\varepsilon<c_0/(a+m)$。双向可蒸馏纠缠 $E_D$ 必有线性下界，当且仅当 $\varepsilon<c_0/m$，生成纠缠 $E_F$ 也是如此。由 $a+m\le1$ 与 $m\le1/2$，对任何切分，$\varepsilon<c_0$ 足以保证前者，$\varepsilon<2c_0$ 足以保证后者。$a=1/2$ 时这两个数就是精确门槛。
+
+**按施密特系数分组。** 写 $\Psi=\sum_i\sqrt{\lambda_i}\,\lvert ii\rangle$，至多 $2^{mN}$ 项非零。设 $N\ge2$。把满足 $2^{-(s+1)/N^2}<\lambda_i\le2^{-s/N^2}$ 的 $i$ 归入第 $s$ 组，$0\le s<2N^3$。其余 $\lambda_i\le2^{-2N}$ 归入尾组。对非空的组，记 $P_s$ 为组内 $\lambda_i$ 之和，$\Psi_s=P_s^{-1/2}\sum_{i\in s}\sqrt{\lambda_i}\,\lvert ii\rangle$，$y_s=\log(P_s/\max_{i\in s}\lambda_i)$，尾组改取 $y_s=0$。于是 $0\le y_s\le mN$。第 $s$ 组内 $\lambda_i/P_s$ 的熵至多为 $y_s+N^{-2}$，尾组总重至多为 $2^{-3N/2}$，组数至多为 $2N^3+1$，所以
+
+$$
+\bar y:=\sum_sP_sy_s\ \ge\ S(\Psi_A)-3\log N-2 .
+$$
+
+令 $p_s=\langle\Psi_s\rvert\rho\lvert\Psi_s\rangle$，则 $\sum_sp_s\le1$。由 $\lvert\langle\Psi_s\rvert\rho\lvert\Psi_t\rangle\rvert\le\sqrt{p_sp_t}$ 得
+
+$$
+\sqrt{1-\varepsilon}\ \le\ \sum_s\sqrt{P_sp_s}.\qquad(1)
+$$
+
+**相干信息的下界。** 若 $T>0$ 且 $\operatorname{Tr}_AT\le I_B$，则 $I_c(A\rangle B)\ge\operatorname{Tr}\rho\log T$。由连续性可设 $\rho_B>0$。取 $K=\log(I\otimes\rho_B)+\log T$，吉布斯变分原理给出 $I_c-\operatorname{Tr}\rho\log T=-S(\rho)-\operatorname{Tr}\rho K\ge-\log\operatorname{Tr}2^K$，戈尔登—汤普森不等式给出 $\operatorname{Tr}2^K\le\operatorname{Tr}(I\otimes\rho_B)T\le1$。现在取
+
+$$
+T=\tfrac12\Bigl(\sum_s2^{y_s}\lvert\Psi_s\rangle\langle\Psi_s\rvert+2^{-aN}\bigl(I-\sum_s\lvert\Psi_s\rangle\langle\Psi_s\rvert\bigr)\Bigr).
+$$
+
+$2^{y_s}\operatorname{Tr}_A\lvert\Psi_s\rangle\langle\Psi_s\rvert$ 是对角阵，元素不超过 $1$，不同组的支集正交；第二项的部分迹也不超过 $I_B$。所以 $\operatorname{Tr}_AT\le I_B$，从而
+
+$$
+I_c(A\rangle B)\ \ge\ \sum_sp_s(y_s+aN)-aN-1 .
+$$
+
+对 (1) 用柯西—施瓦茨不等式，$1-\varepsilon\le h\sum_sp_s(y_s+aN)$，其中 $h=\sum_sP_s/(y_s+aN)$。函数 $1/(y+aN)$ 在 $[0,mN]$ 上位于弦的下方，故 $h\le\bigl((a+m)N-\bar y\bigr)/\bigl(a(a+m)N^2\bigr)$。代入 $\bar y\ge c_0N-O(\log N)$ 得
+
+$$
+I_c(A\rangle B)\ \ge\ \frac{a\,\bigl(c_0-(a+m)\varepsilon\bigr)}{a+m-c_0}\,N-O(\log N).
+$$
+
+**相干信息的门槛不能放宽。** 记 $q=c_0/m$，$w=a+m-c_0$。取 $\Psi=\sqrt{1-q}\,\lvert00\rangle+\sqrt q\,\lvert\Phi\rangle$，其中 $\Phi$ 是与 $\lvert00\rangle$ 两侧都正交的 $2^{mN}-1$ 维最大纠缠态；$q=1$ 时 $\Phi$ 改取满 $2^{mN}$ 维。$N$ 充分大时 $S(\Psi_A)\ge c_0N$。令
+
+$$
+\rho=\lvert\varphi\rangle\langle\varphi\rvert+\mu\,2^{-N}I,\quad
+\varphi=\sqrt{p_0}\,\lvert00\rangle+\sqrt{p_1}\,\lvert\Phi\rangle,\quad
+p_0=\frac{(1-q)(a+m)}w,\quad p_1=\frac{qa^2}{(a+m)w},\quad \mu=\frac{mp_1}a .
+$$
+
+直接计算得 $p_0+p_1+\mu=1$，且 $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge\bigl(\sqrt{(1-q)p_0}+\sqrt{qp_1}\bigr)^2=1-c_0/(a+m)$。熵的上界给出 $S(\rho_B)\le2+p_1mN+\mu(1-a)N$，凹性给出 $S(\rho_{AB})\ge\mu N$，所以 $I_c\le2+(p_1m-\mu a)N=2$。在 $\varepsilon=c_0/(a+m)$ 处已没有线性下界。$\varepsilon$ 更大时，再按比例 $t>0$ 混入 $2^{-N}I$，使保真度仍至少为 $1-\varepsilon$。$I_c$ 是态的凸函数，$2^{-N}I$ 的相干信息是 $-aN$，故 $I_c\le2-taN$，它随 $N$ 线性趋于负无穷。
+
+**可蒸馏纠缠的下界。** 双方各自测量组号并比对，丢弃不一致的结果与尾组。设同得 $s$ 的概率为 $w_s$，余下的态为 $\sigma_s$，组的大小为 $D_s$，$\Phi_s$ 是该组上的最大纠缠态，$f_s=\langle\Phi_s\rvert\sigma_s\lvert\Phi_s\rangle$。组内系数之比小于 $2^{1/N^2}$，所以 $\lvert\langle\Phi_s\vert\Psi_s\rangle\rvert^2\ge2^{-1/(2N^2)}$，两态的迹距离小于 $0.6/N$，$w_sf_s\ge p_s-0.6\,w_s/N$。又 $\log D_s\ge y_s$。
+
+丢弃 $D_s<N^2$ 的组，它们对 $\sum_sp_sy_s$ 的贡献不超过 $2\log N$。对其余的组，双方施加共同的随机 $U\otimes\bar U$，$\sigma_s$ 化为 $\alpha\Phi_s+(1-\alpha)D_s^{-2}I$，$f_s$ 不变，$\alpha\ge f_s-1/(D_s^2-1)$。若 $\alpha<0$，则 $f_s<D_s^{-2}$，丢弃该组只损失 $O(1)$。若 $\alpha\ge0$，把基矢分成 $N$ 块，每块 $d=\lfloor D_s/N\rfloor$ 个，双方测量块号并比对，丢弃不一致的结果与剩余基矢。每个块号留下最大纠缠态的权重 $\alpha d/D_s$ 与噪声的权重 $(1-\alpha)d^2/D_s^2$，所以各块相干信息的加权和至少为
+
+$$
+\alpha\frac{Nd}{D_s}\log d-(1-\alpha)\frac{Nd^2}{D_s^2}\log d-1\ \ge\ f_s\log D_s-O(\log N).
+$$
+
+这里用到 $Nd/D_s\ge1-N/D_s$、$Nd^2/D_s^2\le1/N$ 与 $D_s\ge N^2$。比对块号把噪声的权重压低到约 $1/N$，代价只有 $O(\log N)$。对带有组号与块号的态使用哈希不等式 $E_D\ge I_c$（Devetak 与 Winter 2005，`文献结果，未在本书形式化`），得到
+
+$$
+E_D(\rho)\ \ge\ \sum_sp_sy_s-O(\log N).
+$$
+
+令 $\bar q=\bar y/(mN)$，$r=\sum_sp_sy_s/(mN)$。把 (1) 的每一项按 $y_s/(mN)$ 与 $1-y_s/(mN)$ 拆开，分别用柯西—施瓦茨不等式，得 $\sqrt{1-\varepsilon}\le\sqrt{\bar qr}+\sqrt{(1-\bar q)(1-r)}$。所以当 $\bar q>\varepsilon$ 时
+
+$$
+r\ \ge\ \Bigl(\sqrt{\bar q(1-\varepsilon)}-\sqrt{(1-\bar q)\varepsilon}\Bigr)^2 ,
+$$
+
+右端为正，且随 $\bar q$ 不减。若 $\varepsilon<c_0/m$，取定 $q'$ 使 $\varepsilon<q'<c_0/m$，则 $N$ 充分大时 $\bar q\ge q'$，$r$ 有与 $N$ 无关的正下界，$E_D$ 便有线性下界。$E_F\ge E_D$，所以 $E_F$ 也有。
+
+**可蒸馏纠缠的门槛不能放宽。** 若 $\varepsilon\ge c_0/m$，由 $\varepsilon<1$ 知 $q<1$。取上面的 $\Psi$，乘积态 $\lvert00\rangle$ 对它的保真度为 $1-q\ge1-\varepsilon$，而 $E_D=E_F=0$。证毕。
+
+目标态为最大纠缠态（$c_0=m$）时，问题归结到各向同性态。它的生成纠缠的上下界见 Rains 1999 引理 1，精确值见 Terhal 与 Vollbrecht 2000 定理 1（`文献结果，未在本书形式化`）。
+
+文献：Devetak, I., and A. Winter. 2005. “Distillation of Secret Key and Entanglement from Quantum States.” *Proceedings of the Royal Society A* 461: 207–235. [doi:10.1098/rspa.2004.1372](https://doi.org/10.1098/rspa.2004.1372)，所用为 [arXiv:quant-ph/0306078](https://arxiv.org/abs/quant-ph/0306078) 的定理 10 与定理 15。Rains, E. M. 1999. “Rigorous Treatment of Distillable Entanglement.” *Physical Review A* 60: 173–178. [doi:10.1103/PhysRevA.60.173](https://doi.org/10.1103/PhysRevA.60.173)。Terhal, B. M., and K. G. H. Vollbrecht. 2000. “Entanglement of Formation for Isotropic States.” *Physical Review Letters* 85: 2625–2628. [doi:10.1103/PhysRevLett.85.2625](https://doi.org/10.1103/PhysRevLett.85.2625)。
+
+## G.13 尺度倒置的中心与它选出的圆周模权 {#sec-appendix-g-scale-inversion}
+
+本节证明[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)关于倒置中心的结论（`手工推导`）。设 $w_n=w_{-n}\in\mathbb C$，且 $\sum_n\lvert w_n\rvert e^{-\pi tn^2}<\infty$ 对每个 $t>0$ 成立。记 $\Theta_w(t)=\sum_nw_ne^{-\pi tn^2}$，取 $\lambda>0$ 与 $\varepsilon=\pm1$，考虑条件
+
+$$
+\Theta_w(t)=\varepsilon(\lambda t)^{-1/2}\,\Theta_w\!\left(\frac1{\lambda^2t}\right)\qquad(t>0).
+$$
+
+偶性不可省去，因为奇序列的 $\Theta_w$ 恒为零。
+
+**分类。** 若 $\lambda$ 不是整数，则 $w=0$。若 $\lambda=N$ 是正整数，则条件成立当且仅当 $w$ 以 $N$ 为周期且
+
+$$
+w_j=\frac{\varepsilon}{\sqrt N}\sum_{k\bmod N}w_k\cos\frac{2\pi jk}N\qquad(j\in\mathbb Z).
+$$
+
+解空间的复维数在 $\varepsilon=1$ 时为 $\lfloor N/4\rfloor+1$，在 $\varepsilon=-1$ 时为 $\lfloor(N+2)/4\rfloor$。
+
+**平移一个周期。** 令
+
+$$
+U(t,x)=\frac{\varepsilon}{\sqrt{\lambda t}}\sum_nw_ne^{-\pi(x-n/\lambda)^2/t},\qquad
+V(t,x)=\sum_nw_ne^{-\pi tn^2}\cos(2\pi nx).
+$$
+
+在 $\operatorname{Re}t>0$、$x\in\mathbb C$ 的任一紧集上，两个级数的第 $n$ 项都不超过 $C\lvert w_n\rvert e^{-\pi\delta n^2}$，其中 $C,\delta>0$ 只依赖该紧集与 $\lambda$。因此两式全纯，可以逐项求导，并满足 $\partial_x^2u=4\pi\partial_tu$。条件就是 $U(t,0)=V(t,0)$。对 $t$ 逐次求导得到 $x=0$ 处全部偶数阶空间导数相等，奇数阶导数因 $w$ 为偶而为零，两式又都是 $x$ 的整函数，故 $U=V$。$V$ 对 $x$ 的周期为一，所以 $U(t,x+1)=U(t,x)$。
+
+两边乘 $\varepsilon\sqrt{\lambda t}$，再令 $t\downarrow0$。当 $t\le1$ 时各项不超过它在 $t=1$ 的绝对值，故可逐项取极限。左边只留下满足 $n=\lambda(x+1)$ 的项，右边只留下满足 $n=\lambda x$ 的项。取 $x=j/\lambda$，右边是 $w_j$。若 $\lambda$ 不是整数，则 $j+\lambda$ 不是整数，左边为零，故每个 $w_j=0$。若 $\lambda=N$，则得 $w_{j+N}=w_j$。
+
+**周期权重的判据。** 设 $w$ 为偶且以 $N$ 为周期，记 $\widehat w_m=\sum_{k\bmod N}w_k\cos(2\pi mk/N)$。对模 $N$ 的每个剩余类作泊松求和，得到
+
+$$
+\Theta_w(t)=\frac1{N\sqrt t}\sum_m\widehat w_m\,e^{-\pi m^2/(N^2t)}.
+$$
+
+令 $s=1/(N^2t)$，条件化为 $\sum_mc_me^{-\pi m^2s}=0$ 对所有 $s>0$ 成立，其中 $c_m=N^{-1/2}\widehat w_m-\varepsilon w_m$ 是有界偶序列。若 $c$ 不为零，取 $\lvert m\rvert$ 最小的非零 $c_m$，乘以 $e^{\pi m^2s}$ 并令 $s\to\infty$，即得矛盾。所以条件等价于全部 $c_m=0$，这就是分类中的等式。
+
+**维数。** 以 $N$ 为周期的偶序列构成 $\lfloor N/2\rfloor+1$ 维空间。映射 $F:w\mapsto N^{-1/2}\widehat w$ 在其上满足 $F^2=1$，它的迹是 $N^{-1/2}\operatorname{Re}\sum_{j\bmod N}e^{2\pi ij^2/N}$。由高斯和的取值，$N\equiv0,1,2,3\pmod4$ 时迹依次为 $1,1,0,0$。两个特征空间的维数之和与差由此确定，即得所述公式。
+
+**零模标定。** 令 $\delta_n$ 在 $N\mid n$ 时为 $1$，其余为 $0$。由 $F\delta=N^{-1/2}\cdot1$ 与 $F1=N^{1/2}\delta$，序列 $\delta+\varepsilon N^{-1/2}\cdot1$ 是 $\varepsilon$ 特征向量。除 $N=1$、$\varepsilon=-1$ 外，它在 $0$ 处非零，标定 $w_0=1$ 后，$N\nmid n$ 的权都是 $\varepsilon/(\sqrt N+\varepsilon)$。标定后的解构成仿射空间，维数比特征空间少一。$\varepsilon=1$ 时，解唯一当且仅当 $N\le3$。$\varepsilon=-1$ 时，$N=1$ 无解，解唯一当且仅当 $2\le N\le5$。$\varepsilon=1$ 且 $N\ge4$ 时，上述特解全部为正，沿实特征向量作小扰动仍保持为正，因此只考虑非负权重也不能恢复唯一性。
+
+**推论。** 若 $w\ge0$ 且 $w\ne0$，则 $\lvert w_j\rvert\le N^{-1/2}\sum_{k\bmod N}w_k=\varepsilon w_0$，故 $\varepsilon=1$，且每个 $w_j\le w_0$。$\lambda=1$ 时，$\varepsilon=1$ 的解恰为常数序列，$\varepsilon=-1$ 只有零解。趋于零的非零权重对任何 $\lambda$ 都不满足条件，因为解必有周期。最后，若 $w\ne0$ 满足 $\Theta_w(t)=\kappa t^{-1/2}\Theta_w(c/t)$，$c>0$，连用两次得 $\kappa^2=c^{1/2}$，所以这种倒置总可写成 $\lambda=c^{-1/2}$、$\varepsilon=\pm1$ 的上述形式。

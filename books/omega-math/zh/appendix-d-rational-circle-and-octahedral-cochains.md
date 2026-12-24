@@ -30,40 +30,71 @@ $$
 
 所以 $w$ 来自 $[y:1+x]$。唯一的例外 $w=-1$ 来自 $[1:0]$，也就是第二章的对径极点。
 
-::: {.remark #rem-om-appd-rational-circle-group title="射影圆群与归一化凯莱同构（手工推导）"}
-设 $K$ 是域，$-1$ 在 $K$ 中不是平方元，有理数域 $\mathbb{Q}$ 就是如此。把非零对 $(p,q)\in K^2$ 按公共非零因子等同，所得集合记为 $K\mathbb{P}^1$；$K=\mathbb{Q}$ 时每类含有互素整数代表，与第二章的 $\mathbb{QP}^1$ 一致。令 $S^1(K)=\{(x,y)\in K^2:\ x^2+y^2=1\}$，圆上的乘法为 $(x_1,y_1)(x_2,y_2)=(x_1x_2-y_1y_2,\;x_1y_2+y_1x_2)$。记 $X=q^2-p^2$、$Y=2pq$、$R=p^2+q^2$，以下标 $\odot$ 标记乘积的对应量。
+先在整数对上把这些观察落到实处。下面的 $\odot$ 直接作用于整数对，还没有按比例等同，所以交换律与结合律是整数对本身的等式。
 
-1. **群结构**：$\odot$ 在 $K\mathbb{P}^1$ 上良定，并使它成为交换群，单位元为 $[0:1]$，$[p:q]$ 的逆元为 $[-p:q]$。
-2. **齐次恒等式**：
+::: {.theorem #thm-om-appd-rational-circle-group title="整数对的乘法、凯莱映射的纤维与值域" lean="D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_nonzero D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_comm D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_assoc D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_square D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_compose D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_equivalent_iff D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_surjective"}
+对整数对 $a=(p_1,q_1)$、$b=(p_2,q_2)$，令 $a\odot b=(p_1q_2+q_1p_2,\;q_1q_2-p_1p_2)$。记 $X=q^2-p^2$、$Y=2pq$、$R=p^2+q^2$，以下标 $\odot$ 标记乘积的对应量，非零对的凯莱像为 $C(p,q)=(X/R,\,Y/R)$。
 
-   $$
-   X_\odot=X_1X_2-Y_1Y_2,\qquad Y_\odot=X_1Y_2+Y_1X_2,\qquad R_\odot=R_1R_2.
-   $$
-
-3. **同构与显式逆**：$C([p:q])=(X/R,\,Y/R)$ 是 $(K\mathbb{P}^1,\odot)$ 到 $S^1(K)$ 的群同构，其逆为
+1. **封闭**：两个非零对的积仍是非零对。
+2. **交换与结合**：$a\odot b=b\odot a$，$(a\odot b)\odot c=a\odot(b\odot c)$。
+3. **平方恒等式**：$(a\odot b)\odot(a\odot b)=(a\odot a)\odot(b\odot b)$。由于 $(p,q)\odot(p,q)=(Y,X)$，它的两个分量就是
 
    $$
-   (x,y)\longmapsto\begin{cases}[\,y:1+x\,],&(x,y)\ne(-1,0),\\ [\,1:0\,],&(x,y)=(-1,0).\end{cases}
+   X_\odot=X_1X_2-Y_1Y_2,\qquad Y_\odot=X_1Y_2+Y_1X_2.
    $$
 
-理由如下。由于 $-1$ 不是平方元，添加满足 $i^2=-1$ 的 $i$ 得到域 $L=K(i)$，对 $(p,q)$ 记 $z=q+ip$，共轭 $\bar z=q-ip$ 保持加法与乘法。
-
-**齐次恒等式。** $\odot$ 正是 $L$ 中的乘法 $z_1z_2$。又 $z^2=X+iY$，$z\bar z=R$，对 $(z_1z_2)^2=z_1^2z_2^2$ 取两个分量，并展开 $(z_1z_2)\overline{(z_1z_2)}=(z_1\bar z_1)(z_2\bar z_2)$，便得三式。
-
-**封闭与良定。** 非零对满足 $R\ne0$：若 $R=0$ 而 $q\ne0$，则 $(p/q)^2=-1$，与假设矛盾；若 $q=0$，则 $p^2=0$，这一对为零。于是 $R_\odot=R_1R_2\ne0$，积仍是非零对。两个代表分别乘以 $\lambda,\mu\ne0$，积只乘以 $\lambda\mu\ne0$，所在的类不变。
-
-**群律。** 结合律与交换律来自 $L$ 的乘法，$(0,1)$ 对应 $z=1$，而 $(p,q)\odot(-p,q)=(0,R)$ 与 $(0,1)$ 同类。
-
-**同态。** 代表乘以 $\lambda$ 时 $X,Y,R$ 同乘 $\lambda^2$，所以 $C$ 良定。它把 $[p:q]$ 送到 $(X+iY)/R=z^2/(z\bar z)=z/\bar z$，这个数乘以自己的共轭得 1，故像在圆上；乘积的商等于商的乘积，故 $C$ 是同态。
-
-**单射。** 若 $z_1/\bar z_1=z_2/\bar z_2$，令 $u=z_1/z_2$，则 $u=\bar u$。写 $u=c+id$，得 $2d=0$；特征 2 时 $-1=1$ 是平方元，已被排除，所以 $d=0$，$u\in K$，两对成比例。
-
-**满射。** 设 $w=x+iy$ 满足 $w\bar w=1$。$w\ne-1$ 时取 $z=1+w\ne0$，有 $z/\bar z=(1+w)/(1+w^{-1})=w$，对应 $[y:1+x]$；$w=-1$ 时取 $z=i$，有 $i/(-i)=-1$，对应 $[1:0]$。
-
-关于 $-1$ 的假设不能去掉。若 $K$ 中有 $i^2=-1$，则 $(i,1)\odot(-i,1)=(0,\,1+i^2)=(0,0)$，两个非零对的积成了零对。
-
-$K=\mathbb{Q}$ 时可取整数代表，这时范数恒等式 $R_\odot=R_1R_2$ 与“像在圆上”两步就是上文所引的冻结定理 [@thm-ch02-circle-mul-normsq] 与 [@thm-ch02-cayley-unit]。
+4. **合成**：记 $C(a)=(x_1,y_1)$、$C(b)=(x_2,y_2)$，则对非零对有 $C(a\odot b)=(x_1x_2-y_1y_2,\;x_1y_2+y_1x_2)$。
+5. **纤维**：对非零对，$C(p,q)=C(r,s)$ 当且仅当 $ps=rq$。
+6. **值域**：满足 $x^2+y^2=1$ 的每一对有理数 $(x,y)$ 都是某个非零整数对的凯莱像。
 :::
+
+::: {.proof}
+$\odot$ 是 $q+ip$ 的乘法，前三款由此展开。第 4 款是第 3 款除以 $R_\odot=R_1R_2$。第 5 款中，两个商 $z/\bar z$ 相等说明 $z_1\bar z_2$ 是实数，这正是 $ps=rq$。第 6 款对 $(x,y)\ne(-1,0)$ 取 $(y,1+x)$ 并通分，对 $(-1,0)$ 取 $(1,0)$。完整证明由 Lean 内核检查。
+:::
+
+所引七条 D5 声明在严格端只依赖 `OmegaInit` 与 `OmegaMath`，记录为 `strict_omega.axioms: []`。
+
+第 5 款说 $C$ 恰好把成比例的整数对看作相同，第 6 款说像铺满 $S^1(\mathbb{Q})=\{(x,y)\in\mathbb{Q}^2:\ x^2+y^2=1\}$，第 4 款说 $\odot$ 变成圆上的乘法。于是商掉比例之后，$\mathbb{QP}^1$ 与 $S^1(\mathbb{Q})$ 逐点对应，运算也对应。单位元是 $[0:1]$，$[p:q]$ 的逆元是 $[-p:q]$，因为 $(p,q)\odot(-p,q)=(0,R)$。
+
+高斯整数在这里只是一个例子。把 $i^2=-1$ 换成任意二次关系，把 $\mathbb{Q}$ 换成任意域，$z/\bar z$ 仍有意义，同构也仍然成立，只要判别式不为零。
+
+::: {.theorem #thm-om-appd-quadratic-cayley-torus title="二次代数上的凯莱同构与显式逆" lean="D5/S3/Algebra/QuadraticCayleyTorus.cayley_quotient_equiv"}
+设 $K$ 是任意域，$a,b\in K$。令 $L=K[\omega]$，其中 $\omega^2=a+b\omega$；共轭为 $\overline{x+y\omega}=x+by-y\omega$，范数 $N(z)=z\bar z=x^2+bxy-ay^2\in K$。记范数一的元素构成的群为 $U=\{w\in L:\ w\bar w=1\}$。若判别式 $\Delta=b^2+4a\ne0$，则存在群同构
+
+$$
+e:\ L^\times/K^\times\ \xrightarrow{\ \sim\ }\ U,\qquad e([z])=\frac{z}{\bar z}=\frac{z^2}{N(z)}.
+$$
+
+对 $w\in U$，若 $w\ne-1$，则 $1+w$ 可逆，且 $e^{-1}(w)=[1+w]$；余下的一点由 $e^{-1}(-1)=[\omega-\bar\omega]$ 给出，其中 $\omega-\bar\omega$ 可逆。
+:::
+
+::: {.proof}
+$z=\bar z$ 迫使 $z$ 是标量，所以核恰为 $K^\times$。$w\bar w=1$ 时 $w\overline{(1+w)}=w+1$，故 $1+w$ 一旦可逆，它的像就是 $w$；判别式非零时，除 $-1$ 以外的范数一元素都使 $1+w$ 可逆。最后 $\omega-\bar\omega$ 的平方是 $\Delta$，所以可逆，而它的共轭是自己的相反数，像为 $-1$。完整证明由 Lean 内核检查。
+:::
+
+取 $K=\mathbb{Q}$、$a=-1$、$b=0$，$\omega$ 就是 $i$，$\Delta=-4$。这时 $N(q+ip)=p^2+q^2$ 只在零对处为零，所以 $L^\times/\mathbb{Q}^\times$ 就是整条 $\mathbb{QP}^1$，$U$ 就是 $S^1(\mathbb{Q})$，逆映射读作
+
+$$
+(x,y)\longmapsto\begin{cases}[\,y:1+x\,],&(x,y)\ne(-1,0),\\ [\,1:0\,],&(x,y)=(-1,0),\end{cases}
+$$
+
+因为 $\omega-\bar\omega=2i$ 对应 $[2:0]=[1:0]$。换一个域时要多留一分心：$L^\times/K^\times$ 只收范数非零的射影点。取 $K=\mathbb{Q}$、$a=1$、$b=0$，则 $\omega^2=1$，同构仍然成立，但 $[1:1]$ 与 $[-1:1]$ 的范数为零，不在群里。沿用 $a=-1$、$b=0$，若 $K$ 中有 $i^2=-1$，则 $(i,1)\odot(-i,1)=(0,\,1+i^2)=(0,0)$，两个非零对的积成了零对。
+
+判别式为零时会失去什么？核与值域在任何域上都有完整的判据。
+
+::: {.theorem #thm-om-appd-cayley-kernel-range title="任意域上凯莱映射的核与值域" lean="D5/S3/Algebra/QuadraticCayleyTorus.mem_ker_cayley_iff D5/S3/Algebra/QuadraticCayleyTorus.cayley_ker_eq_scalars_iff D5/S3/Algebra/QuadraticCayleyTorus.mem_range_cayley_iff D5/S3/Algebra/QuadraticCayleyTorus.cayley_surjective_iff"}
+沿用 [@thm-om-appd-quadratic-cayley-torus] 的记号，但不再假设 $\Delta\ne0$。令 $\kappa:L^\times\to U$，$\kappa(z)=z/\bar z$。
+
+1. **核**：$z\in\ker\kappa$ 当且仅当 $z\in K^\times$，或者 $K$ 中 $2=0$ 且 $b=0$。因此 $\ker\kappa=K^\times$ 当且仅当“$2=0$ 且 $b=0$”不成立。
+2. **值域**：$w\in U$ 在 $\kappa$ 的值域中，当且仅当 $1+w$ 可逆，或者 $w=-1$ 且（$\Delta\ne0$ 或 $2=0$）。
+3. **满射**：$\kappa$ 是满射，当且仅当 $\Delta\ne0$，或者 $2=0$ 且 $a$ 在 $K$ 中不是平方元。
+:::
+
+::: {.proof}
+写 $z=x+y\omega$，$z=\bar z$ 等价于 $by=0$ 且 $2y=0$，第 1 款由此读出。第 2 款中，$1+w$ 可逆时它自己就是原像；$\Delta\ne0$ 时 $-1$ 来自 $\omega-\bar\omega$，$2=0$ 时 $-1=1$ 是单位元的像；其余情形逐一排除。第 3 款再看哪些范数一的元素落在这个值域之外。完整证明由 Lean 内核检查。
+:::
+
+两种例外都能手算（`手工推导`）。取 $K=\mathbb{Q}$、$a=b=0$，则 $\omega^2=0$，$\Delta=0$。范数一的元素是 $\pm1+t\omega$，而 $\kappa(x+y\omega)=1+\frac{2y}{x}\omega$，于是 $-1+t\omega$ 这一整支都够不到。取特征 2 且 $b=0$，共轭就是恒等映射，所有可逆元都被送到 1；这时 $\kappa$ 是满射，只能是因为 $U$ 里除 1 之外没有别的元素，这恰好发生在 $a$ 不是平方元的时候。
 
 ::: {.example #ex-om-appd-circle-composition title="两段圆弧的合成、还原与倍增（手工推导 / NUM）"}
 **合成。** 取 $[1:2]$ 与 $[2:3]$，
@@ -165,35 +196,89 @@ $$
 
 取 $A=\{\pm X\}$、$B=\{\pm Y\}$、$C=\{\pm Z\}$，就得到闭合球壳上的 $\ker d_1=\operatorname{im}d_0$。那么删去一些面又会怎样？关键是八个约束之间只有总和为零这一个关系。
 
-::: {.remark #rem-om-appd-octahedral-cohomology title="八面体球壳及其删面复形的模 2 上同调（手工推导）"}
-沿用 [@def-om-appd-octahedral-cochains]。对面集 $D$，把 $d_1$ 只在 $D$ 以外的面上取值，记作 $d_1^{D}:C^1\to\mathbb{F}_2^{8-\lvert D\rvert}$，并令 $H^1_D=\ker d_1^{D}/\operatorname{im}d_0$；$d_1^{\mathrm{wh}}$ 就是 $D=\{0,7\}$ 的情形。
+约束与删面只牵涉棱和面，用不到顶点。所以可以把曲面放到一边，只记录每条棱夹在哪两个面之间，系数也可以取自任意加法交换群。
 
-1. **梯度**：$d_1d_0=0$，$\ker d_0$ 只含两个常值势，$\lvert\operatorname{im}d_0\rvert=2^5=32$。
-2. **面约束的唯一关系**：若一组面的旋度之和对每个 $e\in C^1$ 都为零，则这组面为空或为全部八个面。因此八个面约束中的任何真子集都线性无关。
-3. **闭合球壳**：$\ker d_1=\operatorname{im}d_0$，即 $H^1(\mathcal{O};\mathbb{F}_2)=0$；$\operatorname{im}d_1$ 恰为总和为零的面赋值，共 $2^7=128$ 个，故 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$，由总和读出。
-4. **删面**：删去 $k\ge1$ 个面后，$d_1^{D}$ 是满射，$\lvert\ker d_1^{D}\rvert=2^{4+k}$。把 $e$ 送到它在 $D$ 上的旋度，诱导同构
+::: {.definition #def-om-appd-linked-faces title="棱的左右两面、旋度与相连的面"}
+给定有限棱集 $E$ 与面集 $F$，每条棱 $e$ 指定一个左面 $l(e)$ 与一个右面 $r(e)$。设 $A$ 是加法交换群。
+
+1. 棱赋值 $c:E\to A$ 的**旋度**是面赋值 $(\operatorname{curl}c)(f)=\sum_{l(e)=f}c(e)-\sum_{r(e)=f}c(e)$。
+2. 两个面**相连**，指可以经过有限次跨越公共棱从一个走到另一个。这是等价关系。
+3. 对 $S\subseteq F$，令 $Z_S$ 为旋度在 $S$ 以外处处为零的棱赋值构成的群，也就是删去 $S$ 中各面后的无旋赋值。
+:::
+
+::: {.theorem #thm-om-appd-curl-range-relations title="旋度的值域、面约束的全部关系与删面分类" lean="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.mem_range_curl_iff D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl_relation_iff D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_classification"}
+在 [@def-om-appd-linked-faces] 中设 $F$ 有限。
+
+1. **值域**：面赋值 $v:F\to A$ 是某个棱赋值的旋度，当且仅当 $v$ 在每个相连类上的总和为零。
+2. **关系**：设 $B$ 是任意加法交换群，每个面 $f$ 配一个群同态 $\alpha_f:A\to B$。等式 $\sum_f\alpha_f\bigl((\operatorname{curl}c)(f)\bigr)=0$ 对一切棱赋值 $c$ 成立，当且仅当 $\alpha_f=\alpha_g$ 对任何相连的 $f,g$ 成立。
+3. **删面**：对任意 $S\subseteq F$，$c\mapsto\operatorname{curl}c$ 诱导群同构
 
    $$
-   H^1_D\;\cong\;\Bigl\{s\in\mathbb{F}_2^{D}:\ \sum_{f\in D}s_f=0\Bigr\}\;\cong\;\mathbb{F}_2^{\,k-1}.
+   Z_S/\ker\operatorname{curl}\;\cong\;\bigl\{v:F\to A\ :\ v\text{ 在 }S\text{ 外为零，且在每个相连类上的总和为零}\bigr\}.
    $$
+:::
 
-理由如下。
+::: {.proof}
+一条棱对左面贡献 $+c(e)$，对右面贡献 $-c(e)$，两个面同属一类，所以每一类上的总和为零。反过来，沿一串相邻的面逐棱传递，可以造出只在首尾两面取 $x$ 与 $-x$ 的旋度；把一类中各面的值都搬到同一个代表面上，总和为零就恰好抵消。对这样的首尾旋度代入第 2 款的等式，得 $\alpha_f(x)=\alpha_g(x)$。第 3 款是第 1 款限制到 $Z_S$。完整证明由 Lean 内核检查。
+:::
 
-**第 1 款。** 每个面上，三个顶点的势各被数了两遍，模 2 得零。梯度为零意味着每条棱两端的势相等；八面体的棱图连通，所以势是常值。于是 $\lvert\operatorname{im}d_0\rvert=2^6/2$。
+曲面连通时只有一个相连类，删面的结果可以写得更直接。
 
-**第 2 款。** 设一组面 $S$ 的旋度之和恒为零。代入只在棱 $j$ 上取 1 的赋值，得知 $S$ 中含 $j$ 的面有偶数个。棱 $j$ 恰好夹在两个面之间，所以这两个面同在 $S$ 中或同在 $S$ 外。每次翻转一个符号，就能从任何一个面跨过公共棱走到任何另一个面，所以 $S$ 为空或为全部。反过来，八个面的旋度之和确实为零，因为每条棱被数了两遍。
+::: {.theorem #thm-om-appd-connected-face-removal title="连通曲面上删面的自由坐标" lean="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_equiv"}
+在 [@def-om-appd-linked-faces] 中设任意两个面都相连。取 $S\subseteq F$ 与其中一个面 $f_0\in S$。则把 $c$ 的旋度限制到 $S\setminus\{f_0\}$，诱导群同构
 
-**第 3 款。** $\ker d_1=\operatorname{im}d_0$ 是 [@thm-om-appd-tripartite-exactness] 的特例，这里再用计数得到一次，顺带读出 $\operatorname{im}d_1$。由第 2 款，八个约束的秩为 7，所以 $\lvert\ker d_1\rvert=2^{12-7}=32$。由第 1 款，$\operatorname{im}d_0$ 含于其中且恰有 32 个元素，两者相等。$\operatorname{im}d_1$ 有 $2^7$ 个元素，全都总和为零；总和为零的面赋值也恰有 $2^7$ 个，两者又相等。
+$$
+Z_S/\ker\operatorname{curl}\;\cong\;A^{S\setminus\{f_0\}}.
+$$
+:::
 
-**第 4 款。** 剩下的 $8-k$ 个约束由第 2 款线性无关，所以 $d_1^{D}$ 满射，核的大小为 $2^{12-(8-k)}=2^{4+k}$。$e$ 属于这个核，当且仅当 $d_1e$ 只在 $D$ 上可能非零；由第 3 款，这样的 $d_1e$ 恰好取遍支在 $D$ 上且总和为零的赋值，而 $d_1e=0$ 当且仅当 $e$ 是梯度。这就是所求的同构。
+::: {.proof}
+其余被删面上的旋度可以任意指定，$f_0$ 上的值由总和为零定出。若它们全为零，$f_0$ 上也为零，$c$ 就处处无旋。完整证明由 Lean 内核检查。
+:::
 
-论证用到的只有三件事：每条棱恰在两个面上，跨棱能走遍所有面，棱图连通。所以它对任何连通闭曲面的有限三角剖分都成立。记欧拉示性数为 $\chi$，保留全部顶点与棱，则 $\dim H^1=2-\chi$，删去 $k\ge1$ 个面后为 $1-\chi+k$。球面 $\chi=2$，正好回到上面的 $0$ 与 $k-1$。
+还差一步：无旋赋值是否都是梯度。这取决于顶点怎样安放。八面体可以看作两个极点加一圈赤道，赤道上放四个顶点；圈上的顶点数换成任意 $n$，结论不变。
 
-**六面环筒。** 取 $D=\{0,7\}$，核有 $2^6=64$ 个元素，$H^1\cong\mathbb{F}_2$。下例算出 $d_1(2113)$ 恰在面 0 与面 7 上为 1，所以 $2113$ 代表唯一的非零类：
+::: {.theorem #thm-om-appd-bipyramid title="双棱锥的正合性与删面上同调" lean="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces"}
+设 $n\ge1$，$A$ 是任意加法交换群。双棱锥有两个极点 $N,N'$ 与赤道顶点 $u_i$（$i\in\mathbb{Z}/n$），有向棱为 $u_i\to u_{i+1}$、$N\to u_i$、$N'\to u_i$，面为 $(N,i)$ 与 $(N',i)$，分别由极点与棱 $u_iu_{i+1}$ 张成，共 $3n$ 条棱、$2n$ 个面。梯度是终点值减起点值，旋度为
+
+$$
+\begin{aligned}
+(\operatorname{curl}c)(N,i)&=c(u_iu_{i+1})+c(Nu_i)-c(Nu_{i+1}),\\
+(\operatorname{curl}c)(N',i)&=c(N'u_{i+1})-c(u_iu_{i+1})-c(N'u_i).
+\end{aligned}
+$$
+
+1. 顶点势的梯度为零，当且仅当它是常值。
+2. $\ker\operatorname{curl}=\operatorname{im}\operatorname{grad}$。
+3. 面赋值是旋度，当且仅当它的总和为零。
+4. 对任意面集 $S$ 与 $f_0\in S$，把旋度限制到 $S\setminus\{f_0\}$，诱导群同构 $Z_S/\operatorname{im}\operatorname{grad}\cong A^{S\setminus\{f_0\}}$。
+:::
+
+::: {.proof}
+每个极点与每个赤道顶点都有棱相连，所以梯度为零的势是常值。给定无旋的 $c$，令 $\varphi(N)=0$、$\varphi(u_i)=c(Nu_i)$；绕赤道一圈，各面旋度为零保证从任何 $u_i$ 读出的 $\varphi(N')=c(Nu_i)-c(N'u_i)$ 都相同，这就造出了势。所有的面彼此相连，第 3、4 款随即来自 [@thm-om-appd-curl-range-relations] 与 [@thm-om-appd-connected-face-removal]。完整证明由 Lean 内核检查。
+:::
+
+取 $n=4$、$A=\mathbb{F}_2$，令 $u_0,u_1,u_2,u_3$ 为 $+X,+Y,-X,-Y$，$N=+Z$，$N'=-Z$，正负号消失，就是 [@def-om-appd-octahedral-cochains] 的八面体。于是立刻读出：
+
+- $\ker d_0$ 只含两个常值势，$\lvert\operatorname{im}d_0\rvert=2^6/2=32$，闭合球壳上的无旋赋值恰有这 32 条。
+- $\operatorname{im}d_1$ 恰为总和为零的 $2^7=128$ 个面赋值，故 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$，由总和读出。
+- 八个面约束之间只有总和为零这一个关系，任何真子集都线性无关。
+- 删去 $k\ge1$ 个面后，无旋赋值模去梯度得到 $\mathbb{F}_2^{k-1}$，所以无旋赋值共有 $32\cdot2^{k-1}=2^{4+k}$ 条：删一个面仍是 32，删任意两个面都是 64。
+
+系数换成 $A=\mathbb{Z}$，取 $S$ 为面 0 与面 7，就得到环筒的整系数一阶上同调 $\mathbb{Z}$。
+
+双棱锥定理与 [@thm-om-appd-tripartite-exactness] 是两种不同方向的推广。前者允许任意系数和删面，但顶点必须排成两极加一圈；后者允许三组顶点任意多，那时一条棱可以夹在三个以上的面之间，已经不是曲面，系数则固定为 $\mathbb{F}_2$。八面体是两者的公共特例。
+
+::: {.remark #rem-om-appd-octahedral-cohomology title="六面环筒的分解与一般闭曲面的计数（手工推导）"}
+**保留面上的旋度可以任意指定。** 删去 $k\ge1$ 个面后，任给其余 $8-k$ 个面上的值，总可在一个被删的面上补一个值使总和为零，由 [@thm-om-appd-bipyramid] 第 3 款得到相应的棱赋值。所以 $d_1$ 限制到保留面上是满射；特别地，$d_1^{\mathrm{wh}}$ 映满 $\mathbb{F}_2^6$。
+
+**六面环筒。** 删去面 0 与面 7，核有 64 个元素，$H^1\cong\mathbb{F}_2$。下例算出 $d_1(2113)$ 恰在面 0 与面 7 上为 1，所以 $2113$ 代表唯一的非零类：
 
 $$
 \ker d_1^{\mathrm{wh}}=\operatorname{im}d_0\;\sqcup\;(2113\oplus\operatorname{im}d_0).
 $$
+
+**一般闭曲面。** 设连通闭曲面有一个有限三角剖分，顶点、棱、面的个数为 $v,e,f$，欧拉示性数 $\chi=v-e+f$，系数取 $\mathbb{F}_2$。棱图连通，故 $\dim\operatorname{im}d_0=v-1$。所有的面相连，由 [@thm-om-appd-curl-range-relations] 第 1 款，$\dim\operatorname{im}d_1=f-1$，于是 $\dim\ker d_1=e-f+1$，$\dim H^1=(e-f+1)-(v-1)=2-\chi$。删去 $k\ge1$ 个面并保留全部顶点与棱，由 [@thm-om-appd-connected-face-removal]，核的维数增加 $k-1$，故 $\dim H^1=1-\chi+k$。球面 $\chi=2$，正好回到上面的 $0$ 与 $k-1$。
 :::
 
 ::: {.example #ex-om-appd-curl-2113 title="上链 2113 的逐面旋度（NUM）"}
@@ -237,7 +322,7 @@ $$
 
 由此还能读出判定环筒上无旋赋值 $e$ 是否为梯度的办法（`手工推导`）：沿 $XY$ 大圆把 $e_0,e_1,e_2,e_3$ 相加。上半球的四个面是 $0,2,4,6$，把它们的旋度相加时，$XY$ 大圆以外的棱各出现两次而抵消，剩下的正是这个和；其中面 2、4、6 的旋度为零，所以和等于面 0 上的环量。和为 0 时 $e$ 在面 0 上也无旋，面 7 随之无旋，于是 $e$ 是梯度；和为 1 时 $e$ 属于 $2113$ 的类。这个类因此就是绕环筒一圈的环量。逐个检查保留面的旋度察觉不到它，要沿整圈相加才读得出来。
 
-还有两点值得说明。第一，环筒上无旋而不是梯度的赋值，旋度恰在面 0 与面 7 上非零，所以由 [@thm-om-appd-antipodal-three-edges]，该类的每个代表至少取到三条棱。达到三条的代表恰有六个，对应翻转三个符号的六种次序（`NUM`），$2113$ 与 $532$ 是其中两个。第二，由 [@rem-om-appd-octahedral-cohomology] 第 4 款，多出来的类与两个洞是否对径无关。只删一个面时核仍为 32，删去任意两个面时都是 64。第一个洞口不产生新类，从第二个起，每多一个洞口多一个比特。
+还有两点值得说明。第一，环筒上无旋而不是梯度的赋值，旋度恰在面 0 与面 7 上非零，所以由 [@thm-om-appd-antipodal-three-edges]，该类的每个代表至少取到三条棱。达到三条的代表恰有六个，对应翻转三个符号的六种次序（`NUM`），$2113$ 与 $532$ 是其中两个。第二，由 [@thm-om-appd-bipyramid] 第 4 款，多出来的类与两个洞是否对径无关。只删一个面时核仍为 32，删去任意两个面时都是 64。第一个洞口不产生新类，从第二个起，每多一个洞口多一个比特。
 
 换一种编号不改变这些事实。《量子计算的几何直觉》[§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) 的八面体实验卡把第三个大圆写成 $ZX$，仍按同样的符号次序排列，于是棱 $\{+X,-Z\}$ 的编号由 $11$ 变为 $9$，同一条上链记作 $1+64+512=577=\mathtt{0x241}$。
 
@@ -265,7 +350,7 @@ $$
 | 八面体球壳 $\mathcal{O}$ | 是，$32=32$ | 否，$256$ 个中只有 $4096/32=128$ 个 |
 | 六面环筒 $\mathcal{O}_{\mathrm{wh}}$ | 否，$64$ 对 $32$ | 是，$4096/64=64$ |
 
-后两行的计数由 [@rem-om-appd-octahedral-cohomology] 推出，对 4096 个棱赋值逐一枚举得到同样的数（`NUM`）。它们还说明，不仅锥公式写不出来，任何替代它的同伦也会在某一阶失败（`手工推导`）。假如环筒上有映射 $h_1:C^1\to C^0$ 和保零的 $h_2:\mathbb{F}_2^6\to C^1$，对一切 $e$ 满足 $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$，代入 $e=2113$ 便得 $2113=d_0(h_1\,2113)$，与它不是梯度矛盾。球壳上一阶没有障碍，障碍移到了二阶：八个面旋度之和恒为零，所以只在一个面上取 1 的赋值不是任何棱赋值的旋度。留下的 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$ 由总和读出，这个比特记录的是整张球面，正如 $2113$ 记录的是那条环道。欧拉示性数也随之对上，球壳为 $1-0+1=2$，环筒为 $1-1+0=0$。
+后两行的计数由 [@thm-om-appd-bipyramid] 与 [@rem-om-appd-octahedral-cohomology] 推出，对 4096 个棱赋值逐一枚举得到同样的数（`NUM`）。它们还说明，不仅锥公式写不出来，任何替代它的同伦也会在某一阶失败（`手工推导`）。假如环筒上有映射 $h_1:C^1\to C^0$ 和保零的 $h_2:\mathbb{F}_2^6\to C^1$，对一切 $e$ 满足 $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$，代入 $e=2113$ 便得 $2113=d_0(h_1\,2113)$，与它不是梯度矛盾。球壳上一阶没有障碍，障碍移到了二阶：八个面旋度之和恒为零，所以只在一个面上取 1 的赋值不是任何棱赋值的旋度。留下的 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$ 由总和读出，这个比特记录的是整张球面，正如 $2113$ 记录的是那条环道。欧拉示性数也随之对上，球壳为 $1-0+1=2$，环筒为 $1-1+0=0$。
 
 ## 相邻结果与证据边界 {#sec-om-appd-circle-cochain-boundaries}
 
@@ -282,7 +367,7 @@ $$
 
 **文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本页的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。
 
-**本页的界线。** 带 `lean` 链接的句子以所引声明为准。[@rem-om-appd-rational-circle-group] 与 [@rem-om-appd-octahedral-cohomology] 的论证在本页写全，三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。计数全部以 $\mathbb{F}_2$ 为系数。换成整系数，环筒同伦于圆周，一阶上同调是 $\mathbb{Z}$，模 2 约化就得到这里的 $\mathbb{F}_2$（`手工推导`）。
+**本页的界线。** 带 `lean` 链接的句子以所引声明为准。其中只有 [@thm-om-appd-rational-circle-group] 所引的七条在严格端记录为 `strict_omega.axioms: []`；其余定理盒所引的声明没有严格端记录，官方端的公理都在标准三公理之内。[@rem-om-appd-octahedral-cohomology] 的论证在本页写全，圆群的有限阶元素、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。具体计数全部以 $\mathbb{F}_2$ 为系数。
 :::
 
 两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一页](appendix-d-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。

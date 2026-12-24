@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "270c378be5959e713702418b7afbf7fc597c5ee0",
-  "pinned_at": "2026-12-24T01:19:21Z",
+  "commit": "23e44b2dbafdd53518a5f69173b776b1ce0486c8",
+  "pinned_at": "2026-12-24T01:09:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1659,6 +1659,71 @@
       "statement_id": "sha256:7503f5a1e5efe222f0d008eaf7c032b0cc59fafe934a2c0b7e7c332bd12cdade",
       "line": 160,
       "signature": "theorem exists_fixed_iff {κ : Set X → Set X} (ha : Antitone κ) (hi : Function.Involutive κ) : (∃ S, κ S = S) ↔ ∀ x, κ {x} ≠ {x}ᶜ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.cayley_ker_eq_scalars_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.cayley_ker_eq_scalars_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 160,
+      "signature": "theorem cayley_ker_eq_scalars_iff (a b : K) : (cayley a b).ker = scalars a b ↔ ¬ ((2 : K) = 0 ∧ b = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.cayley_quotient_equiv": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.cayley_quotient_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 296,
+      "signature": "theorem cayley_quotient_equiv (hd : discr a b ≠ 0) : ∃ e : (QuadraticAlgebra K a b)ˣ ⧸ scalars a b ≃* unitary (QuadraticAlgebra K a b), (∀ z : (QuadraticAlgebra K a b)ˣ, e (QuotientGroup.mk z) = cayley a b z ∧ (e (QuotientGroup.mk z) : QuadraticAlgebra K a b) = (z : QuadraticAlgebra K a b).norm⁻¹ • ((z : QuadraticAlgebra K a b) * z)) ∧ (∀ w : unitary (QuadraticAlgebra K a b), (w : QuadraticAlgebra K a b) ≠ -1 → ∃ u : (QuadraticAlgebra K a b)ˣ, (u : QuadraticAlgebra K a b) = 1 + w ∧ e.symm w = QuotientGroup.mk u) ∧ ∃ u : (QuadraticAlgebra K a b)ˣ, (u : QuadraticAlgebra K a b) = ω - star ω ∧ e.s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.cayley_surjective_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.cayley_surjective_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 181,
+      "signature": "theorem cayley_surjective_iff (a b : K) : Function.Surjective (cayley a b) ↔ discr a b ≠ 0 ∨ ((2 : K) = 0 ∧ ¬ IsSquare a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.mem_ker_cayley_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.mem_ker_cayley_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 152,
+      "signature": "theorem mem_ker_cayley_iff (z : (QuadraticAlgebra K a b)ˣ) : z ∈ (cayley a b).ker ↔ z ∈ scalars a b ∨ ((2 : K) = 0 ∧ b = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.mem_range_cayley_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.mem_range_cayley_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 247,
+      "signature": "theorem mem_range_cayley_iff (a b : K) (w : unitary (QuadraticAlgebra K a b)) : w ∈ (cayley a b).range ↔ IsUnit (1 + (w : QuadraticAlgebra K a b)) ∨ (w = -1 ∧ (discr a b ≠ 0 ∨ (2 : K) = 0))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -26970,6 +27035,84 @@
       "line": 315,
       "signature": "theorem result : ¬ claim"
     },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.bipyramid_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 396,
+      "signature": "theorem bipyramid_exact : (∀ g : Vertex n → A, gradient n A g = 0 ↔ ∃ a, g = fun _ => a) ∧ (curl (leftFace n) (rightFace n) : (Edge n → A) →+ (Face n → A)).ker = (gradient n A).range ∧ ∀ v : Face n → A, v ∈ (curl (leftFace n) (rightFace n) : (Edge n → A) →+ (Face n → A)).range ↔ ∑ f, v f = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.bipyramid_removed_faces",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 416,
+      "signature": "theorem bipyramid_removed_faces (S : Set (Face n)) (f₀ : Face n) (hf₀ : f₀ ∈ S) : ∃ φ : (closedOff (leftFace n) (rightFace n) S : AddSubgroup (Edge n → A)) ⧸ (gradient n A).range.addSubgroupOf (closedOff (leftFace n) (rightFace n) S) ≃+ ({f // f ∈ S ∧ f ≠ f₀} → A), ∀ (c : (closedOff (leftFace n) (rightFace n) S : AddSubgroup (Edge n → A))) f, φ (QuotientAddGroup.mk c) f = curl (leftFace n) (rightFace n) (c : Edge n → A) f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl_relation_iff": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.curl_relation_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 135,
+      "signature": "theorem curl_relation_iff {B : Type*} [AddCommGroup B] [Fintype F] (left right : E → F) (a : F → A →+ B) : (∀ c : E → A, ∑ f, a f (curl left right c f) = 0) ↔ ∀ f g, linked left right f g → a f = a g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.mem_range_curl_iff": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.mem_range_curl_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 88,
+      "signature": "theorem mem_range_curl_iff [Fintype F] (left right : E → F) (v : F → A) : v ∈ (curl left right : (E → A) →+ (F → A)).range ↔ ∀ f, ∑ g with linked left right f g, v g = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_classification": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.removed_faces_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 176,
+      "signature": "theorem removed_faces_classification [Fintype F] (left right : E → F) (S : Set F) : ∃ φ : (closedOff left right S : AddSubgroup (E → A)) ⧸ (curl left right : (E → A) →+ (F → A)).ker.addSubgroupOf (closedOff left right S) ≃+ (balanced left right S : AddSubgroup (F → A)), ∀ c : (closedOff left right S : AddSubgroup (E → A)), (φ (QuotientAddGroup.mk c) : F → A) = curl left right (c : E → A)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_equiv": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.removed_faces_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 230,
+      "signature": "theorem removed_faces_equiv (left right : E → F) (conn : ∀ f g, linked left right f g) (S : Set F) (f₀ : F) (hf₀ : f₀ ∈ S) : ∃ φ : (closedOff left right S : AddSubgroup (E → A)) ⧸ (curl left right : (E → A) →+ (F → A)).ker.addSubgroupOf (closedOff left right S) ≃+ ({f // f ∈ S ∧ f ≠ f₀} → A), ∀ (c : (closedOff left right S : AddSubgroup (E → A))) f, φ (QuotientAddGroup.mk c) f = curl left right (c : E → A) f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.defect_bound": {
       "module": "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect",
       "name": "D5.S3.LinearAlgebra.Matrix.PhaseDualDefect.defect_bound",
@@ -31857,6 +32000,83 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_compose": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.cayley_compose",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 40,
+      "signature": "public theorem cayley_compose (p₁ q₁ p₂ q₂ : Omega.Int) : let a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_equivalent_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.cayley_equivalent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 51,
+      "signature": "public theorem cayley_equivalent_iff (p q r s : Omega.Int) (h₁ : Nonzero p q) (h₂ : Nonzero r s) : Omega.Iff (Omega.And (IntRatio.Equivalent (cayleyX p q) (cayleyX r s)) (IntRatio.Equivalent (cayleyY p q) (cayleyY r s))) (ProjectivelyEquivalent p q r s)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_surjective": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.cayley_surjective",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 57,
+      "signature": "public theorem cayley_surjective (x y : IntRatio) (unit : IntRatio.Equivalent ((x.mul x).add (y.mul y)) (IntRatio.ofInt Omega.Int.one)) : Omega.Exists fun (p : Omega.Int) => Omega.Exists fun (q : Omega.Int) => Omega.And (Nonzero p q) (Omega.And (IntRatio.Equivalent (cayleyX p q) x) (IntRatio.Equivalent (cayleyY p q) y))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_assoc": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_assoc",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 29,
+      "signature": "public theorem projective_mul_assoc (a b c : Coordinates) : Omega.Eq ((a.mul b).mul c) (a.mul (b.mul c))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_comm": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_comm",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 25,
+      "signature": "public theorem projective_mul_comm (a b : Coordinates) : Omega.Eq (a.mul b) (b.mul a)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_nonzero": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_nonzero",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 19,
+      "signature": "public theorem projective_mul_nonzero (p₁ q₁ p₂ q₂ : Omega.Int) (h₁ : Nonzero p₁ q₁) (h₂ : Nonzero p₂ q₂) : Nonzero (projectiveMul p₁ q₁ p₂ q₂).p (projectiveMul p₁ q₁ p₂ q₂).q",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_square": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_square",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 35,
+      "signature": "public theorem projective_mul_square (a b : Coordinates) : Omega.Eq ((a.mul b).mul (a.mul b)) ((a.mul a).mul (b.mul b))",
+      "axioms": [
         "propext"
       ]
     },
