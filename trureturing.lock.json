@@ -1107,6 +1107,19 @@
       "line": 38,
       "signature": "theorem pell_companion_step (n : Nat) : P (n + 1) = P n + Q n ∧ Q (n + 1) = 2 * P n + Q n"
     },
+    "D5/S1/Recurrence/Periodic/SecondOrderCharTwoPeriod.transition_pow_eq_one_of_isUnit": {
+      "module": "D5/S1/Recurrence/Periodic/SecondOrderCharTwoPeriod",
+      "name": "D5.S1.Recurrence.Periodic.SecondOrderCharTwoPeriod.transition_pow_eq_one_of_isUnit",
+      "kind": "theorem",
+      "statement_id": "sha256:81a52cb30722f0832299bddcc46c41c1bf672ec6f1c68399bf844ae608c68811",
+      "line": 135,
+      "signature": "theorem transition_pow_eq_one_of_isUnit (A : R) (hA : IsUnit A) (s k : ℕ) (h : A ^ 2 ^ (s + k) = A ^ 2 ^ s) : (!![0, 1; 1, A] : Matrix (Fin 2) (Fin 2) R) ^ (2 ^ s * (4 ^ k - 1)) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm": {
       "module": "D5/S1/Scale/Fibonacci",
       "name": "D5.S1.Scale.fib_cassini_from_golden_norm",
@@ -1272,6 +1285,14 @@
       "statement_id": "sha256:5f86eb22102404e38bdfe57553697febce5a56282498efc3673d6adf9a3784fb",
       "line": 13,
       "signature": "theorem lower_mechanical_window_true_discrepancy {alpha rho : Real} (halpha0 : 0 ≤ alpha) (halpha1 : alpha < 1) (i n : Nat) : |(lowerMechanicalWindowTrueCount alpha rho i n : Real) - (n : Real) * alpha| < 1"
+    },
+    "D5/S1/Words/Mechanical/MechanicalFactorComplexity.lower_mechanical_factor_complexity": {
+      "module": "D5/S1/Words/Mechanical/MechanicalFactorComplexity",
+      "name": "D5.S1.Words.Mechanical.lower_mechanical_factor_complexity",
+      "kind": "theorem",
+      "statement_id": "sha256:772844ba27c791b862c088abc4d4973b6cb3b71fc0a99a46ed5a6e5a07ecb134",
+      "line": 324,
+      "signature": "theorem lower_mechanical_factor_complexity {alpha rho : Real} (halpha0 : 0 ≤ alpha) (halpha1 : alpha < 1) (halpha_irr : Irrational alpha) (n : Nat) : (lowerMechanicalFactorSet alpha rho n).card = n + 1"
     },
     "D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.silverPell_determinant": {
       "module": "D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic",
@@ -7558,6 +7579,19 @@
         "propext"
       ]
     },
+    "D5/S3/Arith/Mersenne/BernoulliDenominator.bernoulli_den_dvd_twice_mersenne": {
+      "module": "D5/S3/Arith/Mersenne/BernoulliDenominator",
+      "name": "D5.S3.Arith.Mersenne.BernoulliDenominator.bernoulli_den_dvd_twice_mersenne",
+      "kind": "theorem",
+      "statement_id": "sha256:8286232103b240594ac403efa87190e668d0e405756d43ae9f1a2227954bb1f3",
+      "line": 175,
+      "signature": "theorem bernoulli_den_dvd_twice_mersenne (n : ℕ) : (bernoulli n).den ∣ 2 * (2 ^ n - 1) ∧ (3 * (bernoulli n).den ∣ 2 * (2 ^ n - 1) ↔ 6 ∣ n) ∧ (3 * (bernoulli n).den = 2 * (2 ^ n - 1) ↔ n = 6 ∨ n = 12) ∧ (2 * (2 ^ n - 1) < 3 * (bernoulli n).den ↔ n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_invariant",
@@ -11552,6 +11586,32 @@
       "statement_id": "sha256:5b848bb8446166bfc5fa762209b5fe0e718b2a43dd83a1365ad59f7362d535ac",
       "line": 539,
       "signature": "theorem rooted_reconstruction (q : {q : Perm X // (∀ x, q x ≠ x) ∧ ∀ c ∈ q.cycleFactorsFinset, Even c.support.card}) : forward (recover q) = q ∧ ∀ x, (recover q).1.val x = (if cyclePhase q.val x then q.val x else q.val⁻¹ x) ∧ (recover q).2.val x = (if cyclePhase q.val x then q.val⁻¹ x else q.val x)"
+    },
+    "D5/S3/Combinatorics/Permanental/WeightedPermutationSums.permanent_rowAdd_mul_tfae": {
+      "module": "D5/S3/Combinatorics/Permanental/WeightedPermutationSums",
+      "name": "D5.S3.Combinatorics.Permanental.WeightedPermutationSums.permanent_rowAdd_mul_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:302557bdc922dd0749beda01fbabdf07f149a9d8fad7dd2cdac2adff4ccca782",
+      "line": 230,
+      "signature": "theorem permanent_rowAdd_mul_tfae (hn : 2 ≤ n) : List.TFAE [ ∃ i j : Fin n, i ≠ j ∧ ∀ A : Matrix (Fin n) (Fin n) R, (A.updateRow i (A i + A j)).permanent = A.permanent, ∀ i j : Fin n, i ≠ j → ∀ A : Matrix (Fin n) (Fin n) R, (A.updateRow i (A i + A j)).permanent = A.permanent, ∀ A B : Matrix (Fin n) (Fin n) R, (A * B).permanent = A.permanent * B.permanent, (2 : R) = 0]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Permanental/WeightedPermutationSums.weightedPermSum_rowAdd_invariant_iff": {
+      "module": "D5/S3/Combinatorics/Permanental/WeightedPermutationSums",
+      "name": "D5.S3.Combinatorics.Permanental.WeightedPermutationSums.weightedPermSum_rowAdd_invariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:302557bdc922dd0749beda01fbabdf07f149a9d8fad7dd2cdac2adff4ccca782",
+      "line": 116,
+      "signature": "theorem weightedPermSum_rowAdd_invariant_iff (f : Perm (Fin n) → R) {i j : Fin n} (hij : i ≠ j) (t : R) : (∀ A : Matrix (Fin n) (Fin n) R, weightedPermSum f (A.updateRow i (A i + t • A j)) = weightedPermSum f A) ↔ ∀ σ : Perm (Fin n), t * (f σ + f (σ * swap i j)) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Polycubes/BalancedFillProbe.balanced_fill_probe": {
       "module": "D5/S3/Combinatorics/Polycubes/BalancedFillProbe",
@@ -42689,6 +42749,19 @@
       "line": 133,
       "signature": "theorem hermitian_space_finrank (d : Nat) : Module.finrank ℝ (HermitianSpace d) = d ^ 2"
     },
+    "D5/S3/Quantum/Entanglement/Dephasing/MissingCornerPartialTranspose.missing_corner_not_ppt": {
+      "module": "D5/S3/Quantum/Entanglement/Dephasing/MissingCornerPartialTranspose",
+      "name": "D5.S3.Quantum.Entanglement.Dephasing.MissingCornerPartialTranspose.missing_corner_not_ppt",
+      "kind": "theorem",
+      "statement_id": "sha256:b5748e91ff1a8c54d21f9ea07553fdd9b8af1dc176d5826236a73307d5055f32",
+      "line": 48,
+      "signature": "theorem missing_corner_not_ppt (c : A → B → ℂ) {η : ℝ} (hη : η < 1) {i i' : A} {j j' : B} (h0 : c i j = 0) (h1 : c i j' ≠ 0) (h2 : c i' j ≠ 0) : ¬ (partialTranspose (dephasedPure c η)).PosSemidef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Entanglement/FiniteSectorPhysicalConstruction.channel_kraus_stinespring": {
       "module": "D5/S3/Quantum/Entanglement/FiniteSectorPhysicalConstruction",
       "name": "D5.S3.Quantum.Entanglement.FiniteSectorChannelOptimality.channel_kraus_stinespring",
@@ -49008,6 +49081,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Measurement/Dephasing/TwoTransitiveDephasing.covariantDephasing_eq_uniform_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/TwoTransitiveDephasing",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.TwoTransitiveDephasing.covariantDephasing_eq_uniform_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f146ced28d3d275ce699cc351661c2ab65dc42f112556aaa96e4ebbc46fcdb8c",
+      "line": 381,
+      "signature": "theorem covariantDephasing_eq_uniform_iff : (covariantDephasing G ⊆ Set.range uniformDephasing ↔ MulAction.IsMultiplyPretransitive G (Fin N) 2) ∧ (covariantDephasing G = {Φ | ∃ c : ℝ, (-1 / ((N : ℝ) - 1) ≤ c ∧ c ≤ 1) ∧ Φ = uniformDephasing c} ↔ MulAction.IsMultiplyPretransitive G (Fin N) 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.every_realizing_port": {
       "module": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition",
       "name": "D5.S3.Quantum.Measurement.Dephasing.UnreadProjectiveComposition.every_realizing_port",
@@ -49590,6 +49676,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/PureState/LatitudePolygonPhase.polygonPhase_defect": {
+      "module": "D5/S3/Quantum/PureState/LatitudePolygonPhase",
+      "name": "D5.S3.Quantum.PureState.LatitudePolygonPhase.polygonPhase_defect",
+      "kind": "theorem",
+      "statement_id": "sha256:9712261d6dd97d5c2ffece675693370fa023474f8380e92066ce4818c5f21f81",
+      "line": 174,
+      "signature": "theorem polygonPhase_defect {t N : ℝ} (hN : 2 ≤ N) (h : ¬ (t = 1 / 2 ∧ N = 2)) : 2 * Real.pi * t - polygonPhase t N = N * (t * (1 - t) * (1 - 2 * t)) * ∫ u in (0 : ℝ)..(2 * Real.pi / N), (1 - Real.cos u) / (1 - 2 * t * (1 - t) * (1 - Real.cos u))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/LatitudePolygonPhase.polygonPhase_trichotomy": {
+      "module": "D5/S3/Quantum/PureState/LatitudePolygonPhase",
+      "name": "D5.S3.Quantum.PureState.LatitudePolygonPhase.polygonPhase_trichotomy",
+      "kind": "theorem",
+      "statement_id": "sha256:9712261d6dd97d5c2ffece675693370fa023474f8380e92066ce4818c5f21f81",
+      "line": 230,
+      "signature": "theorem polygonPhase_trichotomy {t : ℝ} (h0 : 0 < t) (h1 : t < 1) : (t < 1 / 2 → StrictMonoOn (polygonPhase t) (Set.Ici 2)) ∧ (t = 1 / 2 → ∀ N : ℝ, 2 < N → polygonPhase t N = Real.pi) ∧ (1 / 2 < t → StrictAntiOn (polygonPhase t) (Set.Ici 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion": {
       "module": "D5/S3/Quantum/PureState/NoCloningInnerProductCriterion",
       "name": "D5.S3.Quantum.PureState.NoCloningInnerProductCriterion.no_cloning_inner_product_criterion",
@@ -49629,6 +49741,58 @@
       "statement_id": "sha256:d0b30bfdc4f51dc80a7b7acc6ecc28c8aca99f8eaa4a9d48683e3e57908a6639",
       "line": 18,
       "signature": "noncomputable def rankOneDensity (v : n → ℂ) : Matrix n n ℂ"
+    },
+    "D5/S3/Quantum/PureState/RankTwoGramPermanentFour.isLeast_permanent_gram_four": {
+      "module": "D5/S3/Quantum/PureState/RankTwoGramPermanentFour",
+      "name": "D5.S3.Quantum.PureState.RankTwoGramPermanentFour.isLeast_permanent_gram_four",
+      "kind": "theorem",
+      "statement_id": "sha256:e12cd688c4338b1f37e30c208431a637472712fae760b6bf4b3c7576296d6c85",
+      "line": 398,
+      "signature": "theorem isLeast_permanent_gram_four : IsLeast {r : ℝ | ∃ u : Fin 4 → EuclideanSpace ℂ (Fin 2), (∀ i, ‖u i‖ = 1) ∧ (gram ℂ u).permanent = (r : ℂ)} (8 / 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_four": {
+      "module": "D5/S3/Quantum/PureState/RankTwoGramPermanentFour",
+      "name": "D5.S3.Quantum.PureState.RankTwoGramPermanentFour.permanent_gram_four",
+      "kind": "theorem",
+      "statement_id": "sha256:e12cd688c4338b1f37e30c208431a637472712fae760b6bf4b3c7576296d6c85",
+      "line": 233,
+      "signature": "theorem permanent_gram_four (u : Fin 4 → EuclideanSpace ℂ (Fin 2)) (hu : ∀ i, ‖u i‖ = 1) : (gram ℂ u).permanent / 24 = ((5 / 16 * (1 + (inner ℝ (bloch (u 0)) (bloch (u 1)) + inner ℝ (bloch (u 0)) (bloch (u 2)) + inner ℝ (bloch (u 0)) (bloch (u 3)) + inner ℝ (bloch (u 1)) (bloch (u 2)) + inner ℝ (bloch (u 1)) (bloch (u 3)) + inner ℝ (bloch (u 2)) (bloch (u 3))) / 3 + (inner ℝ (bloch (u 0)) (bloch (u 1)) * inner ℝ (bloch (u 2)) (bloch (u 3)) + inner ℝ (bloch (u 0)) (bloch (u 2)) * inner ℝ (bloch (u 1)) (bloch (u 3)) + inner ℝ (bloch (u 0)) (bloch (u 3)) * inner ℝ (bloch (u 1)) (bloch (u 2))) / 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_four_ge": {
+      "module": "D5/S3/Quantum/PureState/RankTwoGramPermanentFour",
+      "name": "D5.S3.Quantum.PureState.RankTwoGramPermanentFour.permanent_gram_four_ge",
+      "kind": "theorem",
+      "statement_id": "sha256:e12cd688c4338b1f37e30c208431a637472712fae760b6bf4b3c7576296d6c85",
+      "line": 354,
+      "signature": "theorem permanent_gram_four_ge (u : Fin 4 → EuclideanSpace ℂ (Fin 2)) (hu : ∀ i, ‖u i‖ = 1) : (gram ℂ u).permanent.im = 0 ∧ 8 / 3 ≤ (gram ℂ u).permanent.re ∧ 1 / 9 + ‖∑ i, bloch (u i)‖ ^ 2 / 36 + (‖∑ i, bloch (u i)‖ ^ 2) ^ 2 / 576 ≤ (gram ℂ u).permanent.re / 24 ∧ ((gram ℂ u).permanent.re = 8 / 3 ↔ ∀ i j, i ≠ j → ‖inner ℂ (u i) (u j)‖ ^ 2 = 1 / 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/RankTwoGramPermanentFour.permanent_gram_three": {
+      "module": "D5/S3/Quantum/PureState/RankTwoGramPermanentFour",
+      "name": "D5.S3.Quantum.PureState.RankTwoGramPermanentFour.permanent_gram_three",
+      "kind": "theorem",
+      "statement_id": "sha256:e12cd688c4338b1f37e30c208431a637472712fae760b6bf4b3c7576296d6c85",
+      "line": 214,
+      "signature": "theorem permanent_gram_three (u : Fin 3 → EuclideanSpace ℂ (Fin 2)) (hu : ∀ i, ‖u i‖ = 1) : (gram ℂ u).permanent / 6 = ((1 / 4 + ‖∑ i, bloch (u i)‖ ^ 2 / 12 : ℝ) : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity": {
       "module": "D5/S3/Quantum/PureState/RecordCoherenceComplementarity",
@@ -49866,6 +50030,58 @@
       "statement_id": "sha256:cd6d23fd8374c782dfda74f284706b8a0ebc4c70213402aacd0df01697328330",
       "line": 326,
       "signature": "theorem one_dimensional_mean_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (z : Fin 3 → ℂ) : ((gramResidual (twoCopyGram ω) (threeCopyGram ω) (outerGram z) 1).PosSemidef ∧ (outerGram z).trace.re / 3 = 274 / 363) ↔ ∃ i : Fin 3, ∃ u : ℂ, Complex.normSq u = 1 ∧ ∀ j, (Real.sqrt (3 / 2) : ℂ) * (ω ^ j.val * z j) = (if j = i then (-13 / 11 : ℂ) else 1) * u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum.deviation_le_of_near_edge": {
+      "module": "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum",
+      "name": "D5.S3.Quantum.PureState.UnitDiagonalHalfOptimum.deviation_le_of_near_edge",
+      "kind": "theorem",
+      "statement_id": "sha256:9322ebe64035bcb405440858cad9ec10b73395b8d9a1cc6c7af7eeced8d73bfd",
+      "line": 257,
+      "signature": "theorem deviation_le_of_near_edge [Nontrivial ι] {C : Matrix ι ι ℂ} {p : ι → ℝ} (h1 : ∀ i, C i i = 1) (hp : (C - diagonal fun i => (p i : ℂ)).PosSemidef) {s ε : ℝ} (hs : s ≤ 1) (hpε : s - ε ≤ 𝔼 i, p i) (hvε : 1 - s - ε ≤ offDiagonalMean C) : 𝔼 x ∈ univ.offDiag, ‖C x.1 x.2 - ((1 - s : ℝ) : ℂ)‖ ^ 2 + (∑ i, (p i - 𝔼 j, p j) ^ 2) / (Fintype.card ι * (Fintype.card ι - 1)) ≤ 4 * (1 - s) * ε + ε ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum.half_optimum": {
+      "module": "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum",
+      "name": "D5.S3.Quantum.PureState.UnitDiagonalHalfOptimum.half_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:9322ebe64035bcb405440858cad9ec10b73395b8d9a1cc6c7af7eeced8d73bfd",
+      "line": 207,
+      "signature": "theorem half_optimum [Nontrivial ι] : (∀ (C : Matrix ι ι ℂ) (p : ι → ℝ), (∀ i, C i i = 1) → (C - diagonal fun i => (p i : ℂ)).PosSemidef → min (𝔼 i, p i) (offDiagonalMean C) ≤ 1 / 2 ∧ (min (𝔼 i, p i) (offDiagonalMean C) = 1 / 2 ↔ C = (1 / 2 : ℂ) • (1 + Matrix.of (fun _ _ => 1)) ∧ ∀ i, p i = 1 / 2)) ∧ ((1 / 2 : ℂ) • (1 + Matrix.of (fun _ _ => 1)) : Matrix ι ι ℂ).PosSemidef ∧ (∀ i, ((1 / 2 : ℂ) • (1 + Matrix.of (fun _ _ => 1)) : Matrix ι ι ℂ) i i = 1) ∧ (((1 / 2 : ℂ) • (1 + Matrix.of (fun _ _ => 1)) : Matrix ι ι ℂ) - diagonal fun _ => ((1 / 2 : ℝ) : ℂ)).PosSemidef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum.offDiagonalMean_eq_iff": {
+      "module": "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum",
+      "name": "D5.S3.Quantum.PureState.UnitDiagonalHalfOptimum.offDiagonalMean_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:9322ebe64035bcb405440858cad9ec10b73395b8d9a1cc6c7af7eeced8d73bfd",
+      "line": 168,
+      "signature": "theorem offDiagonalMean_eq_iff [Nontrivial ι] {C : Matrix ι ι ℂ} {p : ι → ℝ} (h1 : ∀ i, C i i = 1) (hp : (C - diagonal fun i => (p i : ℂ)).PosSemidef) : offDiagonalMean C = 1 - 𝔼 i, p i ↔ C = ((𝔼 i, p i : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) + ((1 - 𝔼 i, p i : ℝ) : ℂ) • Matrix.of (fun _ _ => 1) ∧ ∀ i, p i = 𝔼 j, p j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum.offDiagonalMean_range": {
+      "module": "D5/S3/Quantum/PureState/UnitDiagonalHalfOptimum",
+      "name": "D5.S3.Quantum.PureState.UnitDiagonalHalfOptimum.offDiagonalMean_range",
+      "kind": "theorem",
+      "statement_id": "sha256:9322ebe64035bcb405440858cad9ec10b73395b8d9a1cc6c7af7eeced8d73bfd",
+      "line": 122,
+      "signature": "theorem offDiagonalMean_range [Nontrivial ι] {C : Matrix ι ι ℂ} {p : ι → ℝ} (h1 : ∀ i, C i i = 1) (hp : (C - diagonal fun i => (p i : ℂ)).PosSemidef) : 𝔼 x ∈ (univ : Finset ι).offDiag, C x.1 x.2 = (offDiagonalMean C : ℂ) ∧ -(1 - 𝔼 i, p i) / (Fintype.card ι - 1) ≤ offDiagonalMean C ∧ offDiagonalMean C ≤ 1 - 𝔼 i, p i",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
