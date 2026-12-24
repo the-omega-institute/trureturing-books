@@ -617,7 +617,7 @@ $$
 
 ## G.12 保真度认证体积律纠缠的门槛 {#sec-appendix-g-fidelity-thresholds}
 
-本节证明[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)所用的两个保真度门槛（`手工推导`）。对数以 $2$ 为底。$N$ 个量子比特分成两侧，$A$ 有 $aN$ 个，$B$ 有 $(1-a)N$ 个，$0<a<1$，$m=\min(a,1-a)$。目标纯态 $\Psi$ 满足 $S(\Psi_A)\ge c_0N$，所以 $0<c_0\le m$。实际态 $\rho$ 满足 $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge1-\varepsilon$，$0\le\varepsilon<1$。固定 $a,c_0,\varepsilon$。说某个纠缠量必有线性下界，指存在 $\kappa>0$ 与 $N_0$，使它在 $N\ge N_0$ 时对所有这样的 $\Psi,\rho$ 都至少为 $\kappa N$。
+本节证明[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)所用的两个保真度门槛（`手工推导`）。对数以 $2$ 为底。$N$ 个量子比特分成两侧，$A$ 有 $aN$ 个，$B$ 有 $(1-a)N$ 个，$0<a<1$，$aN$ 为整数，$m=\min(a,1-a)$。目标纯态 $\Psi$ 满足 $S(\Psi_A)\ge c_0N$，其中 $c_0>0$，所以 $c_0\le m$。实际态 $\rho$ 满足 $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge1-\varepsilon$，$0\le\varepsilon<1$。固定 $a,c_0,\varepsilon$。说某个纠缠量必有线性下界，指存在 $\kappa>0$ 与 $N_0$，使它在 $N\ge N_0$ 时对所有这样的 $\Psi,\rho$ 都至少为 $\kappa N$。
 
 **结论。** 相干信息 $I_c(A\rangle B)=S(\rho_B)-S(\rho_{AB})$ 必有线性下界，当且仅当 $\varepsilon<c_0/(a+m)$。双向可蒸馏纠缠 $E_D$ 必有线性下界，当且仅当 $\varepsilon<c_0/m$，生成纠缠 $E_F$ 也是如此。由 $a+m\le1$ 与 $m\le1/2$，对任何切分，$\varepsilon<c_0$ 足以保证前者，$\varepsilon<2c_0$ 足以保证后者。$a=1/2$ 时这两个数就是精确门槛。
 
