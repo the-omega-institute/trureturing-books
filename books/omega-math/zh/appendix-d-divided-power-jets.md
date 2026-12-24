@@ -133,43 +133,51 @@ P^{[2]}:=\sum_{k\ge2}\binom k2c_kX^{k-2}\in R[X].
 $$
 :::
 
-::: {.remark #rem-om-appd-jet-taylor title="射流代入与不含 2 的二阶链式法则（手工推导）"}
-设 $R$ 为含幺交换环，$P\in R[X]$，$v=(v_0,v_1,v_2)\in\mathcal{J}_2(R)$ 为任意射流。则
+“从 $m$ 个因子里挑两个”换成“挑 $k$ 个”，同一笔账照样能记。对自然数 $k$，令 **$k$ 阶除幂导数** $P\mapsto P^{[k]}$ 为可加映射，它把 $cX^m$ 送到 $\binom mk c\,X^{m-k}$，$m<k$ 时送到零；于是 $P^{[0]}=P$、$P^{[1]}=P'$，$k=2$ 就是 [@def-om-appd-second-divided-derivative]。射流也相应多留几格。这里连减法都用不到，所以系数可以取自交换半环 $R$：它像含幺交换环，只是不要求有相反数，自然数 $\mathbb{N}$ 便是一例。$R$ 上的 **$n$ 阶射流** 是 $a=(a_0,\dots,a_n)$，加法逐分量进行，乘法是截断到 $n$ 次的柯西乘积
+
+$$
+(ab)_k=\sum_{i=0}^{k}a_i\,b_{k-i}\qquad(0\le k\le n).
+$$
+
+射流的下标总表示取那一次的系数。全体 $n$ 阶射流记作 $\mathcal{J}_n(R)$，$r\in R$ 视为常数项为 $r$、其余为零的射流，$\eta$ 是一次项为 $1$、其余为零的射流（$n=0$ 时没有一次项，$\eta=0$）。$R$ 是环且 $n=2$ 时，这就是 [@def-om-appd-second-order-jets]。
+
+::: {.theorem #thm-om-appd-jet-taylor title="任意阶射流代入读出除幂导数" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_increment D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_jet D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"}
+设 $R$ 为交换半环，$n\in\mathbb{N}$，$P\in R[X]$。以下各式在 $\mathcal{J}_n(R)$ 中求值，$k$ 取遍 $0\le k\le n$。
+
+1. **在增量处**，读出 $P$ 的 $k$ 次系数：
+
+   $$
+   P(\eta)_k=\operatorname{coeff}_k(P).
+   $$
+
+2. **在任意射流处**：设 $r\in R$，$d\in\mathcal{J}_n(R)$ 且 $d_0=0$，则
+
+   $$
+   P(r+d)_k=\sum_{j=0}^{k}P^{[j]}(r)\,(d^{\,j})_k .
+   $$
+
+3. **泰勒读出**：对任意 $x\in R$，
+
+   $$
+   P(x+\eta)_k=P^{[k]}(x).
+   $$
+:::
+
+::: {.proof}
+只留前 $n+1$ 个系数的映射 $R[X]\to\mathcal{J}_n(R)$ 保持加法、乘法与常数，并把 $X$ 送到 $\eta$，所以它就是“在 $\eta$ 处求值”，这是第一款。把 $P$ 平移为 $P(X+r)$，由二项式展开，它的 $j$ 次系数恰是 $P^{[j]}(r)$。在 $d$ 处求值时，$d$ 没有常数项，$d^{\,j}$ 从 $j$ 次才开始，所以 $k$ 次系数只收到 $j\le k$ 的贡献，这是第二款。对平移后的多项式用第一款，便得第三款。完整证明由 Lean 内核检查。
+:::
+
+第二款其实覆盖了每一个射流：任给 $v$，取 $r=v_0$，把 $v$ 的常数项换成零作为 $d$，就有 $v=r+d$。条件 $d_0=0$ 不能省：取 $P=X$、$k=0$，左边是 $r+d_0$，右边是 $r$。
+
+取 $n=2$，回到三格的情形。对 $v=(v_0,v_1,v_2)$，有 $d=(0,v_1,v_2)$、$d^2=(0,0,v_1^2)$，于是
 
 $$
 P(v)=\bigl(P(v_0),\;P'(v_0)\,v_1,\;P'(v_0)\,v_2+P^{[2]}(v_0)\,v_1^2\bigr),
+\qquad
+P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr).
 $$
 
-并且在 $R[X]$ 中 $2P^{[2]}=P''$。特别地，对 $x\in R$ 取 $v=x+\eta=(x,1,0)$，
-
-$$
-P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr);
-$$
-
-对 $P,Q\in R[X]$，在 $R[X]$ 中
-
-$$
-(P\circ Q)^{[2]}=P^{[2]}(Q)\,(Q')^2+P'(Q)\,Q^{[2]} .
-$$
-
-理由如下。写 $v=v_0+\delta$，其中 $\delta=v_1\eta+v_2\eta^2$，则 $\delta^2=v_1^2\eta^2$、$\delta^3=0$。$\mathcal{J}_2(R)$ 是交换环，二项式定理成立，含 $\delta^3$ 及更高次幂的项全部消失，于是对每个 $k\ge0$
-
-$$
-(v_0+\delta)^k=v_0^k+k\,v_0^{k-1}\delta+\binom k2v_0^{k-2}\delta^2,
-$$
-
-其中系数 $k$ 或 $\binom k2$ 为零的项理解为零。设 $P=\sum_kc_kX^k$，乘以 $c_k$ 再求和，得
-
-$$
-P(v)=P(v_0)+P'(v_0)\,\delta+P^{[2]}(v_0)\,\delta^2 .
-$$
-
-代入 $\delta$ 与 $\delta^2$，按 $1,\eta,\eta^2$ 收集系数，就是第一个公式。等式 $2P^{[2]}=P''$ 逐项来自整数恒等式 $2\binom k2=k(k-1)$。
-
-对复合，把第一个公式用在系数环 $R[X]$ 上，并以变元 $X$ 为基点。$Q(X+\eta)=(Q,Q',Q^{[2]})$；再把这个射流代入 $P$，左边是 $(P\circ Q)(X+\eta)$，第三格为 $(P\circ Q)^{[2]}$，右边的第三格就是 $P'(Q)\,Q^{[2]}+P^{[2]}(Q)\,(Q')^2$。
-:::
-
-等式 $2P^{[2]}=P''$ 在每个交换环上都成立，但它能告诉我们多少，要看 $2$ 在 $R$ 里的处境（手工推导）。
+等式 $2P^{[2]}=P''$ 在每个交换环上都成立，逐项来自整数恒等式 $2\binom k2=k(k-1)$；但它能告诉我们多少，要看 $2$ 在 $R$ 里的处境（手工推导）。
 
 - $2$ 可逆，例如 $R=\mathbb{Q}$：$P^{[2]}=\frac12P''$，这正是第七章的读法。
 - $2$ 不可逆但不是零因子，例如 $R=\mathbb{Z}$：$P''$ 唯一决定 $P^{[2]}$，只是不能在 $R$ 里写成除法。
@@ -177,7 +185,32 @@ $$
 
 所以射流的第三分量始终是 $P^{[2]}$；“二阶导数的一半”是它在 $2$ 可逆时的另一个名字。
 
-链式法则因此也有不含 $2$ 的写法，就是 [@rem-om-appd-jet-taylor] 的最后一式。两边乘以 $2$，得到 $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$，这是熟悉的二阶链式法则。[@thm-ch07-jet2-algebra-and-chain] 的第三款（[`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)）在有理系数上、内层射流的常数项为零且所用系数有限时，给出了同形的等式。
+复合函数也可以这样读。先把 $X+\eta$ 代入 $Q$，再把所得射流代入 $P$；内层射流的高次部分是 $Q$ 的各阶除幂导数，外层按它的幂次收集系数。
+
+::: {.theorem #thm-om-appd-hasse-chain-rule title="任意阶除幂导数的链式法则" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.hasseDeriv_comp_eq_sum"}
+设 $R$ 为交换半环，$P,Q\in R[X]$，$k\in\mathbb{N}$。在 $R[X]$ 中
+
+$$
+(P\circ Q)^{[k]}=\sum_{j=0}^{k}\bigl(P^{[j]}\circ Q\bigr)\cdot\operatorname{coeff}_k\Bigl(\Bigl(\sum_{i=1}^{k}Q^{[i]}\,T^i\Bigr)^{j}\Bigr).
+$$
+
+其中 $T$ 是系数环 $R[X]$ 上的新变元，$\operatorname{coeff}_k$ 取 $T^k$ 的系数。
+:::
+
+::: {.proof}
+以 $R[X]$ 为系数，在 $k$ 阶射流中把 $P\circ Q$ 代到 $X+\eta$ 处。直接代入，由 [@thm-om-appd-jet-taylor] 第三款，$k$ 次系数是 $(P\circ Q)^{[k]}$。先代 $Q$，则得到常数项为 $Q$、高次部分为 $\sum_{i=1}^kQ^{[i]}\eta^i$ 的射流；再代入 $P$，由第二款读出右边。两种次序给出同一个射流。完整证明由 Lean 内核检查。
+:::
+
+公式里没有阶乘作分母，所以特征 $2$ 也不例外。取 $k=2$ 与 $k=3$，
+
+$$
+\begin{aligned}
+(P\circ Q)^{[2]}&=P'(Q)\,Q^{[2]}+P^{[2]}(Q)\,(Q')^2,\\
+(P\circ Q)^{[3]}&=P'(Q)\,Q^{[3]}+2\,P^{[2]}(Q)\,Q'\,Q^{[2]}+P^{[3]}(Q)\,(Q')^3 .
+\end{aligned}
+$$
+
+在交换环上把第一式两边乘以 $2$，得到 $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$，这是熟悉的二阶链式法则（手工推导）。[@thm-ch07-jet2-algebra-and-chain] 的第三款（[`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)）在有理系数上、内层射流的常数项为零且所用系数有限时，给出了同形的等式。
 
 ## 特征 $2$：$P''$ 熄灭，$P^{[2]}$ 仍在 {#sec-om-appd-jets-char-two}
 
@@ -214,7 +247,7 @@ $$
 这里没有一步用到“除以 $2$”，也没有可用的极限：$\mathbb{F}_4$ 只有四个点，谈不上步长趋于零。
 :::
 
-有限域还提醒我们两件容易说过头的事（手工推导）。其一，射流读的是**多项式**，不是它在 $R$ 上的取值表。在 $\mathbb{F}_4$ 的四个点上 $X^4$ 与 $X$ 处处相等，射流却是 $(x,0,0)$ 与 $(x,1,0)$。其二，二阶截断也有看不见的东西：在特征 $2$ 中 $4=\binom42=0$，所以 $X^4$ 的射流是 $(x^4,0,0)$，与常数无异；要看见它，须把截断提高到 $\eta^4\neq0$。
+有限域还提醒我们两件容易说过头的事（手工推导）。其一，射流读的是**多项式**，不是它在 $R$ 上的取值表。在 $\mathbb{F}_4$ 的四个点上 $X^4$ 与 $X$ 处处相等，射流却是 $(x,0,0)$ 与 $(x,1,0)$。其二，二阶截断也有看不见的东西：在特征 $2$ 中 $4=\binom42=0$，所以 $X^4$ 的射流是 $(x^4,0,0)$，与常数无异；要看见它，须把截断提高到 $\eta^4\neq0$：取 $n=4$，由 [@thm-om-appd-jet-taylor]，$\eta^4$ 的系数读出 $P^{[4]}=1$。
 
 ## 分母：只求一次逆 {#sec-om-appd-jets-inverse}
 
@@ -293,13 +326,13 @@ $$
 ## 这套代数到哪里为止 {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="适用范围、可计算性与文献归属"}
-**已经得到的。** 对多项式，以及在采样点处分母可逆的有理式，二阶以内的导数是有限次环运算的精确输出，有理式另加一次标量求逆；全程既不取极限，也不除以 $2$。这是微积分中代数的那一部分，不是整个微积分。
+**已经得到的。** 对多项式，任意阶的除幂导数都是有限次加法与乘法的精确输出；对在采样点处分母可逆的有理式，本页给出二阶以内的读数，另加一次标量求逆。全程既不取极限，也不除以阶乘。多项式的代入读出与链式法则由 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 所引的 Lean 声明给出，它们建立在 Mathlib 之上，依赖标准三公理；二阶射流环与截断多项式环的同构、可逆判据、计数公式和有理式的读数是本页的手工推导。这是微积分中代数的那一部分，不是整个微积分。
 
 **没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本页推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把形式射流与带误差界的区间流接成封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[附录 D 总览](appendix-d.md#sec-om-appd-open)。
 
-**可计算性。** 环结构、代入读出与可逆判据对任意含幺交换环成立，计数公式只另外要求 $R$ 有限；它们都不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
+**可计算性。** 代入读出与链式法则对任意交换半环成立，环结构与可逆判据对任意含幺交换环成立，计数公式只另外要求 $R$ 有限；它们都不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
 
-**文献结果。** 不经除法定义的高阶导数，见 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)）。同样的构造对每个 $k$ 给出 $P^{[k]}$，满足 $k!\,P^{[k]}=P^{(k)}$，并在 $R[\eta]/(\eta^{N+1})$ 中一次读到 $N$ 阶。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953），其在合成微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)）。
+**文献结果。** 不经除法定义的高阶导数，见 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)）。各阶除幂导数与普通导数的关系是 $k!\,P^{[k]}=P^{(k)}$。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953），其在合成微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)）。
 :::
 
 回到开头的问题。换掉系数环以后，环的结构、代入读出和求逆都留了下来，只有两处措辞必须收紧：“非零”改为“可逆”，“二阶导数的一半”改为“二阶除幂导数”。第七章在 $\mathbb{Q}$ 上看到的，是这两对说法恰好重合的情形。
