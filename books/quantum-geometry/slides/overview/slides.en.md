@@ -732,14 +732,14 @@ section: "Parts IX–X · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 36.15 · Theorem 38.8</p>
+  <p class="kicker">Theorem 36.15 · Theorem 38.10</p>
   <h2 class="t">Non-orthogonal states <em>cannot be deep-copied</em>; the double cover <em>has no section</em></h2>
 <TheoremCard class="compact mt-s" label="Theorem 36.15" title="No universal deep copy: the inner-product criterion (item 2)" gid="D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion" cite="thm-ch38-pointer-width-and-no-deep-copy">
 
 Let $U$ be a complex linear isometric equivalence of $H \otimes H$. If unit vectors $\psi, \phi$ and one unit blank state satisfy $U(\psi \otimes \mathrm{blank}) = \psi \otimes \psi$ and $U(\phi \otimes \mathrm{blank}) = \phi \otimes \phi$, then $\langle\phi, \psi\rangle = \langle\phi, \psi\rangle^2$, and $\phi = \psi$ or $\langle\phi, \psi\rangle = 0$.
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="Theorem 38.8" title="No continuous global section of the squaring cover (item 1)" gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" cite="thm-ch39-double-cover-no-section-and-720-lift">
+<TheoremCard class="compact mt-s" label="Theorem 38.10" title="No continuous global section of the squaring cover (item 1)" gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" cite="thm-ch39-double-cover-no-section-and-720-lift">
 
 There is no continuous map $s$ from the unit circle to itself with $s(z)^2 = z$ for every $z$ on it.
 
