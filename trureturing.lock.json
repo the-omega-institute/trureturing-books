@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0bf6a07cc067bdfdd71eb426d8c5c92fc9d77737",
-  "pinned_at": "2026-12-24T14:47:31Z",
+  "commit": "ab4b782481a0bf874f2dfba268b6824c082f3602",
+  "pinned_at": "2026-12-24T17:09:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12329,7 +12329,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
       "kind": "theorem",
-      "statement_id": "sha256:535115d2c24f52cf837c7c8f6a1029b4d55febc875dbac036933631d83ba7677",
+      "statement_id": "sha256:90de101714fc9e8b6cdd4cf152e4ae2d27ec25719b2578162a090aad5c47be7e",
       "line": 333,
       "signature": "theorem complementary_fill_shift_classifier {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hOpp : ∃ σ : Fin d → Bool, feasible left right D σ ∧ feasible left right D (fun i => !(σ i))) : let A",
       "axioms": [
@@ -12442,6 +12442,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill.class_boundary_even_criterion": {
+      "module": "D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill",
+      "name": "D5.S3.Combinatorics.Polycubes.EvenClassBoundaryFill.class_boundary_even_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:bcf6c0cf236edb8de6f4af701e33c68beb0ad107bc36eed0f968b3df799481f5",
+      "line": 261,
+      "signature": "theorem class_boundary_even_criterion (e : Fin k ≃ Axis L R) (D : ℕ) (hk : (bilateralAxes L R).card ≤ D) (hne : (feasibleVectors L R D).Nonempty) : let hA",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FamilyFillParity.family_exact_tick": {
       "module": "D5/S3/Combinatorics/Polycubes/FamilyFillParity",
       "name": "D5.S3.Combinatorics.Polycubes.FamilyFillParity.family_exact_tick",
@@ -12501,6 +12514,32 @@
       "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
       "line": 251,
       "signature": "theorem prefix_staircase : let place",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores": {
+      "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
+      "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.compressed_rectangle_scores",
+      "kind": "theorem",
+      "statement_id": "sha256:12583c3066101ec288621edd9d9d5e2d1a80d5f62cd0845460a5b2032b913149",
+      "line": 276,
+      "signature": "theorem compressed_rectangle_scores {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (v : ℤ) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/MembershipParityFill.rectangle_signed_group_rounding": {
+      "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
+      "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.rectangle_signed_group_rounding",
+      "kind": "theorem",
+      "statement_id": "sha256:12583c3066101ec288621edd9d9d5e2d1a80d5f62cd0845460a5b2032b913149",
+      "line": 434,
+      "signature": "theorem rectangle_signed_group_rounding {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) : let T",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -12579,6 +12618,19 @@
       "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
       "line": 233,
       "signature": "theorem timing_criterion {w : ℕ} (hw : 0 < w) (left right : Fin d → ℕ) (D n : ℕ) (hD : (bilateralAxes left right).card ≤ D) : (∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ FullAfter left right w S n) ↔ ∀ t : Point d w, ∃ σ, feasible left right D σ ∧ w*D ≤ n + ∑ i ∈ bilateralAxes left right, probeValue σ t i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill.odd_rectangle_cutoffs": {
+      "module": "D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill",
+      "name": "D5.S3.Combinatorics.Polycubes.OddClassBoundaryFill.odd_rectangle_cutoffs",
+      "kind": "theorem",
+      "statement_id": "sha256:3e3079180044b127eea073191f0ef6ad19037ba85b14c68bded6a282a870ed5f",
+      "line": 790,
+      "signature": "theorem odd_rectangle_cutoffs {d k : ℕ} (L R : Fin d → ℕ) (D h : ℕ) (e : Fin k ≃ Axis L R) (A B : Finset (Fin k)) (hAB : ¬ A ⊆ B) (hcard : (A \\ B).card ≤ (B \\ A).card) (hF : ∀ S, 2 * (D : ℤ) - baseCapacity L R ≤ 2 * (∑ i ∈ S, marginGap L R (e i)) - ∑ i, marginGap L R (e i) ↔ A ⊆ S ∨ B ⊆ S) : let r : ℤ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

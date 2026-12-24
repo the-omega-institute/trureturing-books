@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import {
   cjkLeftovers, overflowX, session, settle, solidPixels, stageFirstChecks, stageView, until, viewportShare,
@@ -47,6 +48,7 @@ const MODES = {
   ] },
 };
 
+const { font } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const T = await session();
 const { check } = T;
 const equal = (label, actual, expected) => check(label, isDeepStrictEqual(actual, expected),
@@ -55,7 +57,10 @@ const fields = (object, keys) => keys.map((key) => object[key]);
 const state = (page) => page.evaluate(() => window.__VIZ_API__.state);
 const externalRequests = new Set();
 T.context.on('request', (request) => {
-  if (new URL(request.url()).origin !== T.origin) externalRequests.add(request.url());
+  const url = request.url();
+  // routeLocalFonts fulfills these requests offline.
+  if (url === font['google-fonts-css'] || url.startsWith('https://fonts.gstatic.com/')) return;
+  if (new URL(url).origin !== T.origin) externalRequests.add(url);
 });
 
 async function arithmeticChecks(page) {

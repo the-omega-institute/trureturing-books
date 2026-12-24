@@ -628,6 +628,20 @@ The argument includes zero gaps. If there are no bilateral axes, the class sum i
 
 [^cooperative-fill-symmetry]: Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, Exercise 4.4. [Author-hosted edition](https://web.stanford.edu/~boyd/cvxbook/).
 
+A common witness is a sufficient condition for the all-radius formula. At even radii there is a weaker criterion for an optimal single class boundary. Write $\delta=\min_{q\in C}\sum_j|2q_j-m_j|$ and $M=\max_{0\le a\le n}S_a$, using the independent suffix minima $u_a$ even when their differences are infeasible.
+
+::: {.theorem #thm-ch38-cooperative-fill-best-even-boundary lean="D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill.class_boundary_even_criterion" title="When one class boundary is optimal at every even radius"}
+In the reachable wall-free rectangular whole-block model with $D\ge k$, the step at boundary $a$ has worst score $rS_a$ for every even radius $r$. Its aligned coordinates are $0$ before the boundary and $r$ from there on. This fixed boundary attains the full-grid maximum at every even radius exactly when $S_a=\delta$. In particular, the best boundary works at every even radius exactly when $M=\delta$. For every natural radius $r$ with $r(\delta-S_a)>k$, the full-grid score strictly exceeds the value $rS_a$.
+:::
+
+::: {.proof}
+The probe's dot product depends only on the suffix total. The minimum of that linear functional is the same on the feasible signs and their convex hull. The class-count projection transports it, and lifting an integer count vector attaining $u_a$ gives the score $rS_a$. The convex hull of directions bounds the full-grid score above by $r\delta$. The exact tick identity and the uniform timing bound give $P(r)\ge r\delta-k$. Equality of $S_a$ and $\delta$ makes the realized step reach the upper bound. If $S_a<\delta$, the lower bound eventually exceeds $rS_a$ along the even radii.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For example, take margins $(1,1,1,1)$ and $(2,3,4,4)$ with $D=10$. The gaps are $(1,2,3)$ with class sizes $(1,1,2)$ and demand $6$. Their independent suffix minima are $(2,2,1,0)$, whose differences have capacity $5$. The feasible vectors $(0,0,2)$ and $(1,1,1)$ mix to $(1/2,1/2,3/2)$, with cost $1$. An attaining boundary step has score $r$ at even radius, proving the matching continuous lower bound. Thus $M=\delta=1$ without a common witness. The criterion applies to even radii.
+
 The outer maximization can require several two-level classes at once. Consider radius ten with ten bilateral axes, left margins all one, right margins $(3,3,11,11,11,11,12,12,43,43)$ and nearest distance 108. The demand is 98 in the positive-gap sum. Number the axes from zero.
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="One split class can miss the optimum"}
@@ -641,6 +655,83 @@ The first two scores sum to $2(x_2+x_8)$, and the first alone is at most $10-2x_
 Put $a=x_0+x_1$. The first score gives $x_3+x_4+x_5+x_6+x_7=a+5$. The third requires $x_3\ge a$ and the fourth requires $x_5\le a$, so $x_3=x_4=x_5=a$. Then $x_6+x_7=5-2a$, and each is at least $a\ge1$. It follows that $a=1$, $(x_0,x_1)=(0,1)$ and $(x_6,x_7)=(1,2)$. Every score above ten therefore requires the two splits and is at most twelve.
 
 The probe $y=(0,2,2,2,2,2,2,4,10,10)$ scores at least twelve on every feasible sign. The single-split probe $(0,0,0,0,0,0,4,6,10,10)$ scores at least ten. Both lower bounds follow by grouping the four gap-ten signs and the two gap-forty-two signs. The other axes have total gap weight 66, so every feasible set takes a gap-forty-two axis. With both heavy axes selected, the other positive axes must supply at least fourteen units of gap weight. In the first probe, selecting at most two units of probe coordinate from the other axes gives at most thirteen units of gap weight. With just one heavy axis selected, at most ten units of the other gap weights may be omitted, costing at most two of the other axes’ sixteen units of probe coordinate. In the second probe, a set with one heavy sign must take both gap-eleven signs, and both heavy signs alone supply enough score even with the other signs negative. Applying the exact timing inequality gives first tick 1144 at width eleven. Using only the restricted optimum would yield 1143.
+
+At a single gap-class boundary, axes with gaps below the cutoff take the lower aligned coordinate, and the others take the radius. At odd radii the lowest nonnegative level is one. When the feasible positive sets have exactly two inclusion-minimal members, the loss from this restriction can be computed exactly. Removing any axis from an inclusion-minimal feasible set makes it infeasible.[^cooperative-fill-minimal-winning]
+
+::: {.theorem #thm-ch38-cooperative-fill-odd-boundary lean="D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill.odd_rectangle_cutoffs" title="The odd-radius boundary criterion for two minimal feasible sets"}
+In the wall-free rectangular whole-block source model, suppose a positive set is feasible exactly when it contains $A$ or $B$, where $A$ and $B$ are incomparable by inclusion. Label them so that $|A\setminus B|\le |B\setminus A|$, and write $c=|A\cap B|$, $q=|B\setminus A|$ and $z=k-|A\cup B|$. This threshold family is reachable, $D>k$, and $|A\setminus B|=1$.
+
+At every positive odd radius $r$, the full-grid optimum $P(r)$ and the single-boundary optimum $V(r)$ are
+
+$$
+\begin{aligned}
+P(r)&=cr-z-\max\{q-r,(q-1)\bmod 2\},\\
+V(r)&=cr-z-\min\{q-1,|q-r|\}.
+\end{aligned}
+$$
+
+A single-boundary probe takes aligned coordinate $r$ on the axes whose gaps meet or exceed an integer cutoff, and one elsewhere, so equal gaps stay on the same side. Actual probes attain both optima, and $V(r)=P(r)$ exactly when $q\le 2$ or $r\le q+((q-1)\bmod 2)$.
+:::
+
+::: {.proof}
+If both exclusive parts had at least two axes, swapping one exclusive axis from each set would make both sets infeasible. This would require each swapped axis to have a strictly larger gap than the other, so the smaller part is a singleton. On a nonnegative aligned probe, the worst score is the common coordinate sum minus the sum outside both sets and minus the absolute difference of the two exclusive sums. The ranges and parity of those sums give the least full-grid penalty. An attaining probe sets the common axes to $r$, the exclusive singleton to the largest odd level at most both $r$ and $q$, and the other axes to one. A cutoff can set the common axes to $r$ and leave all others at one. When $q\ge 2$, the singleton has a strictly larger gap than each axis in the other exclusive part, so another cutoff raises it to $r$ as well. The remaining cutoffs cannot lower the penalty.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For example, take left and right margins $(1,1,1,1,1)$ and $(2,2,2,4,5)$ with $D=12$. The gaps are $(1,1,1,3,4)$ and the demand is $7$. A feasible set needs the gap-four axis, together with either the gap-three axis or all three gap-one axes. Thus $c=1,q=3,z=0$. Substitution gives both scores equal to three at radius three. At every odd radius from five onward, $P(r)=r$ and $V(r)=r-2$. At every odd radius from three onward, the probe $(1,1,1,3,r)$ attains the full-grid optimum.
+
+The two minimal sets give aligned sign vectors whose midpoint is one on the last axis and zero elsewhere. Since every feasible set contains that axis, the direction hull has minimum $L^1$ norm one. The suffix containing just that axis also has worst signed sum one. The example therefore has an optimal single boundary at every even radius, while the best single boundary loses two points at every odd radius of at least five.
+
+[^cooperative-fill-minimal-winning]: Josep Freixas, Xavier Molinero, Martin Olsen and Maria Serna, “The Complexity of Testing Properties of Simple Games,” §2, inclusion-minimal winning coalitions. [arXiv:0803.0404](https://arxiv.org/abs/0803.0404)
+
+With more minimal feasible sets, which probe coordinates still need separate choices? If two axes belong to exactly the same minimal sets, every minimal-set score depends on them through their sum. The same grouping works for a more general covering family.
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-compression lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores" title="Exact compression by membership in feasible sets"}
+Take a reachable wall-free rectangular whole-block model with $D\ge k$ and any numbering of its bilateral axes. Let $\mathcal M$ be a finite subfamily of feasible positive sets such that each feasible positive set contains a member of $\mathcal M$. Group axes with the same memberships. Label a group by the subfamily $W\subseteq\mathcal M$ of sets containing its axes, and keep the occupied groups. Write $n_W$ for the group size and $\varepsilon=r\bmod 2$ for any natural radius $r$.
+
+For any integer $v$, the full-grid optimum $P(r)$ is at least $v$ if and only if one set of integer sums $s_W$ satisfies
+
+$$
+n_W\varepsilon\le s_W\le n_Wr,\qquad s_W\equiv n_W\varepsilon\pmod 2,
+$$
+
+and satisfies the following inequality for every $S\in\mathcal M$.
+
+$$
+\sum_{W\,\ni\, S}s_W-\sum_{W\,\not\ni\, S}s_W\ge v.
+$$
+:::
+
+::: {.proof}
+An ordered maximizing probe has nonnegative aligned coordinates. Enlarging a positive set can only increase its score. Sum within each group to obtain the aggregate inequalities. To lift the sums back, put $\varepsilon$ on each axis and distribute $(s_W-n_W\varepsilon)/2$ increments, with room for $\lfloor r/2\rfloor$ increments per axis. Each increment raises a coordinate by two. The groups are independent, and reflecting the coordinates as needed gives actual original-grid indices.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Set each group positive in all rows at its upper endpoint and each group negative in all rows at its lower endpoint. Let $\beta$ be the number of remaining occupied groups and $m=|\mathcal M|$. Keep those endpoints fixed, allow the remaining sums to vary over the same real intervals, and maximize the smallest row score.
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-rounding lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.rectangle_signed_group_rounding" title="Finite-radius loss of the real relaxation"}
+Under the stated hypotheses, the real optimum $U(r)$ is attained and
+
+$$
+0\le U(r)-P(r)\le
+\begin{cases}
+\min(\beta,1),&m=3,\\
+\min(\beta,m-1),&m\ne3.
+\end{cases}
+$$
+:::
+
+::: {.proof}
+Use the lowest score as an additional variable and take an optimal vertex. If the number of strictly interior coordinates plus one exceeded the row count, a nonzero perturbation would keep all differences between the row scores and the lowest score fixed. Small steps in both directions would contradict extremality. Nearest parity rounding moves each interior coordinate by at most one. With three rows there are at most two interior coordinates. If their nearest errors add to more than one, both coordinates have two legal neighbors. The rows miss at least one of the four sign pairs. Choose the corner that assigns the largest loss to the missing pair. Each actual row then loses at most one.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Take left margins all one, right margins $(2,2,3,3)$, $D=8$, and $r=3$. The demand is four. With axes numbered from zero, the minimal sets are $\{0,1,2\}$, $\{0,1,3\}$ and $\{2,3\}$. Let $s$ be the sum of the first two coordinates and $y,z$ the last two. The three scores are $s+y-z$, $s+z-y$ and $y+z-s$. The smaller of the first two is at most $s$, and the third is at most $6-s$. The real vector $(3,3,3)$ attains the maximum of three. On the integer grid $s$ is even, so the optimum is at most two. The vector $(2,3,3)$ attains two, realizing the unit loss for three rows.
+
+For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 

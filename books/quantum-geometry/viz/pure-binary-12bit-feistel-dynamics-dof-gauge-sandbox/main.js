@@ -191,7 +191,9 @@ const camera = { yaw: -.54, pitch: .39, zoom: 1 };
 // Translate the world origin to the center of the space between the two HUD blocks.
 function viewport() {
   const title = stage.querySelector('.hud-tl'), foot = stage.querySelector('.hud-bl');
-  const top = TRV.thumbMode ? 4 : title.offsetTop + title.offsetHeight + 6;
+  TRV.hudFit();
+  const stops = $('stops');
+  const top = TRV.thumbMode ? 4 : Math.max(title.offsetTop + title.offsetHeight, stops.offsetTop + stops.offsetHeight) + 6;
   const bottom = TRV.thumbMode ? sc.H - 4 : foot.offsetTop - 6;
   stage.style.setProperty('--top', top + 'px');
   stage.style.setProperty('--bottom', (sc.H - bottom) + 'px');
@@ -414,6 +416,7 @@ function trend() {
 }
 
 function present(caption, result, summary, rows, detail, audit) {
+  text('livePill', 'Δ ' + state.delta + ' · ' + binary(state.delta));
   text('caption', caption);
   text('result', result);
   text('summary', summary);
@@ -526,6 +529,7 @@ const embeddedLab = TRV.embed && !TRV.figure;
 let inView = !embeddedLab || !window.IntersectionObserver;
 let resume = false;
 const clock = kit.clock({
+  speeds: $('speedChips'),
   range: $('lam'), rangeStep: 1, label: $('tau'), play: $('play'), max: 63, rate: 6,
   format: t => 'Δ ' + Math.round(t),
   onChange(t) {
@@ -672,24 +676,45 @@ stage.addEventListener('keydown', e => {
   e.preventDefault();
 });
 
-const drawer = $('drawer');
-$('infoBtn').addEventListener('click', () => {
-  clock.pause();
-  drawer.hidden = false;
-  drawer.showModal();
-});
-function closeDrawer() {
-  drawer.close();
-  drawer.hidden = true;
-  $('infoBtn').focus({ preventScroll: true });
+const copy = document.querySelector('.drawer-evidence');
+for (const item of $('evidence').children) {
+  if (item.matches('h2, #infoBtn')) continue;
+  const clone = item.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  copy.append(clone);
 }
-$('closeInfo').addEventListener('click', closeDrawer);
-drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
-drawer.addEventListener('cancel', e => {
-  e.preventDefault();
-  closeDrawer();
-});
-drawer.addEventListener('keydown', e => e.stopPropagation());
+$('infoBtn').addEventListener('click', () => clock.pause());
+TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+// While the modal drawer is open the page behind it is inert and Tab stays inside the sheet.
+const drawerEl = $('drawer'), appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  if (!drawerEl.hidden) {
+    appEl.inert = true;
+    appEl.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  appEl.inert = false;
+  appEl.removeAttribute('aria-hidden');
+  // The shell focuses #infoBtn while #app is still inert, so give the focus back once #app is live.
+  const active = document.activeElement;
+  if (wasInert && (!active || active === document.body || drawerEl.contains(active))) $('infoBtn').focus();
+}
+new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', event => {
+  if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+  const items = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+    .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  if (!items.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+  const first = items[0], last = items.at(-1), active = document.activeElement;
+  if (active === (event.shiftKey ? first : last) || !drawerEl.contains(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}, true);
 
 function playLabel() {
   const play = $('play');

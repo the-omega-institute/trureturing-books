@@ -61,8 +61,9 @@ $$
 \begin{aligned}
 w_{24}(s_0, s_1, s_2, s_3) &\;:=\; \sum_{r=0}^{3} s_r\,2^{6r}, \qquad \kappa_6(g_i, p_i) \;:=\; (1 - p_i, 1 - g_i), \qquad \operatorname{Fix}(\kappa_6) \;=\; \{21, 22, 25, 26, 37, 38, 41, \mathbf{42}\}, \\
 \mathcal{S}_{24}(s_0, s_1, s_2, s_3) &\;:=\; \bigl(s_1,\, s_2,\, s_3,\, \kappa_6(s_0)\bigr), \qquad \mathcal{S}_{24}^8 \;=\; \mathrm{id}_{2^{24}}, \qquad \mathcal{S}_{24}(42,42,42,42) \;=\; (42,42,42,42) \;=\; \mathtt{0xAAAAAA}, \\
-\Omega_{\mathrm{timeless}} &\;:=\; \bigl\{\mathcal{S}_{24}^m(0, 1, 2, 43) \colon 0 \le m < 8\bigr\} \;=\; \bigl\{(0,1,2,43),\; (1,2,43,63),\; (2,43,63,61),\; (43,63,61,62), \\
-&\phantom{\;:=\;\bigl\{\mathcal{S}_{24}^m(0, 1, 2, 43) \colon 0 \le m < 8\bigr\} \;=\;\bigl\{} (63,61,62,40),\; (61,62,40,0),\; (62,40,0,1),\; (40,0,1,2)\bigr\}.
+\Omega_{\mathrm{timeless}} &\;:=\; \bigl\{\mathcal{S}_{24}^m(0, 1, 2, 43) \colon 0 \le m < 8\bigr\} \\
+&\;=\; \bigl\{(0,1,2,43),\; (1,2,43,63),\; (2,43,63,61),\; (43,63,61,62)\bigr\} \\
+&\quad\cup\bigl\{ (63,61,62,40),\; (61,62,40,0),\; (62,40,0,1),\; (40,0,1,2)\bigr\}.
 \end{aligned} \tag{38.56.3}
 $$
 

@@ -6,6 +6,9 @@
 <title>OMEGA//OQRC-64 · 正交商余计算</title>
 <meta name="description" content="§38.40 / A192 · 从正交纤维、商余跃迁与奇偶见证到四视图 64 位字。">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
@@ -16,20 +19,21 @@
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
-      <h1 class="logo">OMEGA<span>//</span>OQRC-64</h1>
-      <p class="tagline"><span class="zh">位可以重新排队，同一个字里的 0 和 1 始终不变。</span><span class="en">Regroup the bits and every zero and one stays intact.</span></p>
+      <h1 class="logo" data-text="OMEGA//OQRC-64">OMEGA<b>//</b>OQRC-64</h1>
+      <div class="tagline"><span class="zh">正交商余计算 · <em>位可以重新分组，字中的每一位都保持原值。</em></span><span class="en">Orthogonal computation · <em>Regrouping preserves every bit in the word.</em></span></div>
     </div>
     <div class="status">
+      <span class="pill hot" id="lensReadout">NUM</span>
       <span class="pill">§38.40 · A192</span>
-      <div class="langs" role="group" data-aria-zh="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" data-aria-zh="简体中文" data-aria-en="Chinese">ZH</button>
-        <button type="button" data-lang-set="en" data-aria-zh="英语" data-aria-en="English">EN</button>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-  <aside class="col deck" id="rail" data-aria-zh="实验" data-aria-en="Experiments">
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
-      <h2><span class="zh">实验</span><span class="en">Experiments</span></h2>
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
       <div class="presets cards" id="presets">
         <button class="preset" type="button" data-preset="tensor-fibers" aria-pressed="false">
           <span class="code">K₂,₃ · 8 × 512</span><span class="cn zh">正交张量与纤维</span><span class="cn en">Orthogonal tensor fibers</span>
@@ -44,14 +48,14 @@
           <span class="code">Posit[X] · 2048 → 42</span><span class="cn zh">保守扩域</span><span class="cn en">Conservative extension</span>
         </button>
         <button class="preset" type="button" data-preset="oqr64-register" aria-pressed="false">
-          <span class="code">u64 · 64</span><span class="cn zh">同一个字，四种读法</span><span class="cn en">One word, four readings</span>
+          <span class="code">u64 · 64</span><span class="cn zh">四视图寄存器</span><span class="cn en">Four register views</span>
         </button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
     <section class="panel sec">
       <h2><span class="zh">透镜</span><span class="en">Lens</span></h2>
-      <div class="chips lens-toggle" id="lenses" role="group" data-aria-zh="读数透镜" data-aria-en="Readout lens">
+      <div class="chips lens-toggle" id="lenses" role="group" aria-label="读数透镜" data-aria-en="Readout lens">
         <button class="chip" type="button" data-lens="num" aria-pressed="true">NUM</button>
         <button class="chip" type="button" data-lens="model" aria-pressed="false">MODEL</button>
       </div>
@@ -59,20 +63,22 @@
   </aside>
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="-1">
-      <canvas class="fill" id="cv" data-aria-zh="纤维、素数操作、见证与寄存器" data-aria-en="Fibers, prime operations, witnesses and register"></canvas>
+      <canvas class="fill" id="cv" aria-label="纤维、素数操作、见证与寄存器" data-aria-en="Fibers, prime operations, witnesses and register"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span><output id="probe" aria-live="off"></output></div>
       <div class="hud-tr">
-        <div id="machineModes" class="chips modes" role="group" data-aria-zh="规则实验" data-aria-en="Rule experiments" hidden>
+        <div id="machineModes" class="chips modes" role="group" aria-label="规则实验" data-aria-en="Rule experiments" hidden>
           <button class="chip" type="button" data-mode="coprime" aria-pressed="true"><span class="zh">互素</span><span class="en">Coprime</span></button>
           <button class="chip" type="button" data-mode="shared" aria-pressed="false"><span class="zh">共享 5</span><span class="en">Shared 5</span></button>
           <button class="chip" type="button" data-mode="add" aria-pressed="false"><span class="zh">加法</span><span class="en">Add</span></button>
         </div>
-        <div id="proofModes" class="chips modes" role="group" data-aria-zh="证明实验" data-aria-en="Proof experiments" hidden>
+        <div id="proofModes" class="chips modes" role="group" aria-label="证明实验" data-aria-en="Proof experiments" hidden>
           <button class="chip" type="button" data-mode="parity" aria-pressed="true"><span class="zh">奇偶</span><span class="en">Parity</span></button>
           <button class="chip" type="button" data-mode="row" aria-pressed="false">det / perm</button>
           <button class="chip" type="button" data-mode="moat" aria-pressed="false"><span class="zh">陷阱</span><span class="en">Moat</span></button>
         </div>
-        <div id="registerModes" class="chips modes" role="group" data-aria-zh="寄存器视图" data-aria-en="Register views" hidden>
+        <div id="registerModes" class="chips modes" role="group" aria-label="寄存器视图" data-aria-en="Register views" hidden>
           <button class="chip" type="button" data-mode="0" aria-pressed="true" aria-label="TENSOR_2C2C"><span class="zh">张量</span><span class="en">Tensor</span></button>
           <button class="chip" type="button" data-mode="2" aria-pressed="false" aria-label="PRIME_ZECK64">Zeck</button>
           <button class="chip" type="button" data-mode="4" aria-pressed="false" aria-label="POSIT_CUT6"><span class="zh">真值立方</span><span class="en">Truth cube</span></button>
@@ -83,7 +89,12 @@
       </div>
       <div class="hud-bl" id="legend"></div>
       <button id="stageHandle" class="handle thumb-hide" type="button" role="slider" aria-valuemin="0"
-        data-aria-zh="拖动手柄逐步查看" data-aria-en="Drag to scrub the current experiment"></button>
+        aria-label="拖动手柄逐步查看" data-aria-en="Drag to scrub the current experiment"></button>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
     </div>
     <div class="strip">
       <section class="panel">
@@ -91,49 +102,21 @@
         <canvas id="trace" aria-labelledby="question answer"></canvas>
       </section>
     </div>
-    <div class="tour" id="tour">
-      <button class="tbtn" type="button" data-tour="prev" data-aria-zh="上一个实验" data-aria-en="Previous experiment">◀</button>
-      <div class="what"></div>
-      <button class="tbtn" type="button" data-tour="next" data-aria-zh="下一个实验" data-aria-en="Next experiment">▶</button>
-    </div>
   </main>
-  <aside class="col side" id="evidence" data-aria-zh="读数和依据" data-aria-en="Readouts and evidence">
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec">
-      <h2><span class="zh">实时读数</span><span class="en">Live readouts</span><span id="lensReadout" class="aside">NUM</span></h2>
-      <dl class="ro readouts" id="readouts"></dl>
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
     </section>
-    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
-  </aside>
-  <footer class="rail">
-    <div class="transport">
-      <button id="rew" class="tbtn" type="button" data-aria-zh="回到起点" data-aria-en="Go to the first step">⏮</button>
-      <button id="play" class="tbtn" type="button" aria-pressed="false" data-aria-zh="播放或暂停" data-aria-en="Play or pause">▶</button>
-    </div>
-    <div class="clock">
-      <span class="tau" id="tau"></span>
-      <input id="time" type="range" min="0" max="7" step="1" value="0" data-aria-zh="当前步骤" data-aria-en="Current step">
-    </div>
-    <div class="keys"><span class="zh">点选 · 拖动圆环步进</span><span class="en">Tap to select · drag the ring to scrub</span></div>
-  </footer>
-</div>
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-  <div class="sheet">
-    <button id="closeInfo" class="chip close" type="button" data-aria-zh="关闭依据" data-aria-en="Close evidence">✕</button>
-    <h2 id="drawerTitle"><span class="zh">§38.40 · 模型与依据</span><span class="en">§38.40 · Model and evidence</span></h2>
-    <p><span class="zh">页面展示有限例子，不是证明。下列 Lean 声明各自覆盖正文所列的结论。</span><span class="en">The page demonstrates finite examples. It is not a proof. Each Lean declaration establishes its stated result in the chapter.</span></p>
-    <p class="source-links">
-      <a class="zh" href="../../zh/ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.html" target="_top">§38.40 正文</a>
-      <a class="en" href="../../en/ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.html" target="_top">Read §38.40</a>
-      <a class="zh" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A192 原命题</a>
-      <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A192 original proposition</a>
-    </p>
-    <div class="basis">
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面用整数和位运算枚举纤维、规则轨迹、编码与有限见证。</span><span class="en">The page computes the fibers, rule traces, encoding and finite witnesses with integer and bit operations.</span></span></div>
+      <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
       <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">正文四视图为张量、双局域、Zeck 和超算符。另用六线真值立方和 13 节点树演示分组。00 隔栏只在图上，编码以 11 结束。波次表示规则依赖。</span><span class="en">The four chapter views are Tensor, Bilocal, Zeck and Superop. The six-wire truth cube and 13-node tree illustrate two additional groupings. The 00 fences are drawn outside the encoded fields, which end in 11. Waves depict rule dependencies.</span></span></div>
-      <div class="lean argued"><span class="ok"><span class="zh">文献</span><span class="en">Literature</span></span><span><span class="zh">FRACTRAN 的通用性见 Conway。扩展变量的子句编码见 Tseitin。</span><span class="en">See Conway for FRACTRAN universality and Tseitin for clause encodings with extension variables.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">FRACTRAN 的通用性见 Conway。扩展变量的子句编码见 Tseitin。</span><span class="en">See Conway for FRACTRAN universality and Tseitin for clause encodings with extension variables.</span></span></div>
       <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">实际硬件的周期与吞吐量有待测量。P 与 NP 的关系仍是开放问题。</span><span class="en">Hardware cycle counts and throughput await measurement. The relation between P and NP remains open.</span></span></div>
       <div class="lean" data-axiom-free>
-        <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
+        <span class="ok">LEAN ✓</span>
         <div><span class="zh">八项内核锚点</span><span class="en">Eight kernel anchors</span><ul class="lean-links">
           <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a></li>
           <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a></li>
@@ -146,7 +129,7 @@
         </ul></div>
       </div>
       <div class="lean">
-        <span class="ok">LEAN ✓ · <span class="zh">通用锚点</span><span class="en">General anchors</span></span>
+        <span class="ok">LEAN ✓</span>
         <div><span class="zh">十四项商余机与复杂性锚点</span><span class="en">Fourteen machine and complexity anchors</span><ul class="lean-links">
           <li><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a></li>
           <li><a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a></li>
@@ -164,7 +147,34 @@
           <li><a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></li>
         </ul></div>
       </div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button id="rew" class="tbtn" type="button" aria-label="回到起点" data-aria-en="Go to the first step">⏮</button>
+      <button id="play" class="tbtn" type="button" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
     </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input id="time" type="range" min="0" max="7" step="1" value="0" aria-label="当前步骤" data-aria-en="Current step">
+    </div>
+    <div class="keys"><span class="zh">点选 · 拖动圆环步进</span><span class="en">Tap to select · drag the ring to scrub</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">§38.40 · 模型与依据</span><span class="en">§38.40 · Model and evidence</span></h2>
+      <button class="chip" id="closeInfo" type="button"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
+    </div>
+    <p class="lede"><span class="zh">页面展示有限例子，不是证明。下列 Lean 声明各自覆盖正文所列的结论。</span><span class="en">The page demonstrates finite examples. It is not a proof. Each Lean declaration establishes its stated result in the chapter.</span></p>
+    <p class="source-links">
+      <a class="zh" href="../../zh/ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.html" target="_top">§38.40 正文</a>
+      <a class="en" href="../../en/ch38-s40-orthogonal-quotient-remainder-computation-theory-oqrc-and-oqr64.html" target="_top">Read §38.40</a>
+      <a class="zh" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A192 原命题</a>
+      <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A192 original proposition</a>
+    </p>
+    <div id="drawerEvidence"></div>
   </div>
 </div>
 <script type="module" src="main.js"></script>
