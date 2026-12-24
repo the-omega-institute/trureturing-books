@@ -60,7 +60,7 @@ $$
    \mathbf{J}^2 \;=\; -\mathbf{S}^2 \;=\; \rho^2.
    $$
 
-4. **$360^\circ$ 旋量反号与 $720^\circ$ 完整复原**：令物理倾角走满一整圈 $\vartheta = 2\pi$（$360^\circ$），双线性欧氏读出已回到初始方向 $\mathbf{J}(2\pi) = \rho\mathbf{e}_3,\; \mathbf{S}(2\pi) = \rho\mathbf{e}_1\mathbf{e}_2$，但底层旋量自身却翻到了对跖负叶 $\psi(2\pi) = \sqrt{\rho}\cos\pi = -\psi(0)$！唯有再走第二圈至 $\vartheta = 4\pi$（$720^\circ$），才有 $\psi(4\pi) = \sqrt{\rho}\cos 2\pi = +\psi(0)$。
+4. **$360^\circ$ 旋量反号与 $720^\circ$ 完整复原**：令物理倾角走满一整圈 $\vartheta = 2\pi$（$360^\circ$），双线性欧氏读出已回到初始方向 $\mathbf{J}(2\pi) = \rho\mathbf{e}_3,\; \mathbf{S}(2\pi) = \rho\mathbf{e}_1\mathbf{e}_2$，但底层旋量自身却翻到了对跖负叶 $\psi(2\pi) = \sqrt{\rho}\cos\pi = -\psi(0)$！唯有再走第二圈至 $\vartheta = 4\pi$（$720^\circ$），才有 $\psi(4\pi) = \sqrt{\rho}\cos 2\pi = +\psi(0)$。这里的正负两叶对应完整标架 $\psi\mathbf{e}_k\tilde{\psi}$（$k=1,2,3$）：当 $\rho>0$ 时，标架把旋量定到只差一个正负号（`手工推导`）。单看 $\mathbf{J}$ 与 $\mathbf{S}$ 则余地更大：$\mathbf{S}=\mathbf{e}_1\mathbf{e}_2\mathbf{e}_3\,\mathbf{J}$ 已由 $\mathbf{J}$ 决定，而当 $\rho>0$ 时，与 $\psi$ 给出同一 $\mathbf{J}$ 的旋量恰好是一整圈 $\psi(\cos\alpha+\sin\alpha\,\mathbf{e}_1\mathbf{e}_2)$，$-\psi$ 只是其中 $\alpha=\pi$ 的那一点（`手工推导`）。
 :::
 
 ::: {.viz src="self-sustaining-spinor-flow" preset="turn360" height="500"}

@@ -60,7 +60,7 @@ $$
    \mathbf{J}^2 \;=\; -\mathbf{S}^2 \;=\; \rho^2.
    $$
 
-4. **$360^\circ$ Spinor Sign Inversion vs. $720^\circ$ Return**: After one full $360^\circ$ physical turn ($\vartheta = 2\pi$), the bilinear observables already return to $\mathbf{J}(2\pi) = \rho\mathbf{e}_3$ and $\mathbf{S}(2\pi) = \rho\mathbf{e}_1\mathbf{e}_2$, whereas the spinor itself has crossed onto the opposite sheet $\psi(2\pi) = \sqrt{\rho}\cos\pi = -\psi(0)$! Only after a second full turn to $\vartheta = 4\pi$ ($720^\circ$) does $\psi(4\pi) = \sqrt{\rho}\cos 2\pi = +\psi(0)$ return home.
+4. **$360^\circ$ Spinor Sign Inversion vs. $720^\circ$ Return**: After one full $360^\circ$ physical turn ($\vartheta = 2\pi$), the bilinear observables already return to $\mathbf{J}(2\pi) = \rho\mathbf{e}_3$ and $\mathbf{S}(2\pi) = \rho\mathbf{e}_1\mathbf{e}_2$, whereas the spinor itself has crossed onto the opposite sheet $\psi(2\pi) = \sqrt{\rho}\cos\pi = -\psi(0)$! Only after a second full turn to $\vartheta = 4\pi$ ($720^\circ$) does $\psi(4\pi) = \sqrt{\rho}\cos 2\pi = +\psi(0)$ return home. The two sheets belong to the full frame $\psi\mathbf{e}_k\tilde{\psi}$ ($k=1,2,3$), which for $\rho>0$ fixes the spinor up to sign (`manual derivation`). The pair $\mathbf{J}$, $\mathbf{S}$ leaves more freedom: $\mathbf{S}=\mathbf{e}_1\mathbf{e}_2\mathbf{e}_3\,\mathbf{J}$ is already determined by $\mathbf{J}$, and for $\rho>0$ the spinors with the same $\mathbf{J}$ as $\psi$ form exactly one full circle $\psi(\cos\alpha+\sin\alpha\,\mathbf{e}_1\mathbf{e}_2)$, on which $-\psi$ is the single point $\alpha=\pi$ (`manual derivation`).
 :::
 
 ::: {.viz src="self-sustaining-spinor-flow" preset="turn360" height="500"}
