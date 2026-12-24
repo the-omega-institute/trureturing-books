@@ -227,7 +227,7 @@ $$
 | **`KleinAddr64` 第 2 拍归家** | `kWord1 = 0xB615555555555555` | `kWord2 = 0x3555555555555555` | `kWord2 >> 63 = 0`（$720^\circ$ 双穿喉旋量复原） |
 | **`PrimeSWAR64` 两拍整除** | `pState0 = 0x5000000000000402`，$Q = \frac{65}{6}$ | 第 1 拍 `0x5004000000100001`；第 2 拍停机 | $12 \to 130 = 2\cdot 5\cdot 13$；次拍位 `19` 清零阻断 $3 \nmid 130$ |
 | **`Spinor64` 喉道联络** | `sA = 0x00020001FFFE0003`，`sP = 0x000000010002FFFF` | `(-6, +6, 0, -6)`（`0xFFFA00060000FFFA`） | $\lVert\overline{a}\cdot p\rVert^2 = 108 = 18\times 6$，$\kappa = \frac{1}{3}$，零除零、零溢出 |
-| **`IEEE 754 f64` 远场对照** | `(2^k + 1.0) - 2^k`（$k = 36$ 对比 $k \ge 53$） | $k = 36 \mapsto \mathbf{1.0}$；一切 $k \ge 53 \mapsto \mathbf{0.0}$ | $k=36$ 仅剩 `16` 位小数精度，$r \ge 2^{53}$ 彻底吞噬单位增量 |
+| **`IEEE 754 f64` 远场对照** | `(2^k + 1.0) - 2^k`（$k = 36$ 对比 $k \ge 53$） | $k = 36 \mapsto \mathbf{1.0}$；一切 $k \ge 53 \mapsto \mathbf{0.0}$ | $k=36$ 仅剩 `16` 位小数精度，$r = 2^k$（$k \ge 53$）彻底吞噬单位增量 |
 :::
 
 ::: {.remark #rem-ch38-u64-octarcon-epistemic-boundary title="四层认识论审计：二十一条验证声明、SWAR 与位算法经典文献及三大开放边界（文献结果 / OPEN）"}

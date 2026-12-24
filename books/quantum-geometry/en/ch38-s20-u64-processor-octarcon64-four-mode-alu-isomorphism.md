@@ -227,7 +227,7 @@ with four-term magnitude sum $\le 10 \ll 2^{32} \ll 2^{63}-1$. All audited vecto
 | **`KleinAddr64` Beat 2** | `kWord1 = 0xB615555555555555` | `kWord2 = 0x3555555555555555` | `kWord2 >> 63 = 0` ($720^\circ$ double-throat spinor return) |
 | **`PrimeSWAR64` 2-beat** | `pState0 = 0x5000000000000402`, $Q = \frac{65}{6}$ | Beat 1 `0x5004000000100001`; Beat 2 halt | $12 \to 130 = 2\cdot 5\cdot 13$; guard bit `19` blocks $3 \nmid 130$ |
 | **`Spinor64` transport** | `sA = 0x00020001FFFE0003`, `sP = 0x000000010002FFFF` | `(-6, +6, 0, -6)` (`0xFFFA00060000FFFA`) | $\lVert\overline{a}\cdot p\rVert^2 = 108 = 18\times 6$, $\kappa = \frac{1}{3}$, zero divide, zero overflow |
-| **`IEEE 754 f64` contrast** | `(2^k + 1.0) - 2^k` ($k = 36$ vs. $k \ge 53$) | $k = 36 \mapsto \mathbf{1.0}$; all $k \ge 53 \mapsto \mathbf{0.0}$ | `16` fraction bits left at $k=36$; `+1` swallowed for $r \ge 2^{53}$ |
+| **`IEEE 754 f64` contrast** | `(2^k + 1.0) - 2^k` ($k = 36$ vs. $k \ge 53$) | $k = 36 \mapsto \mathbf{1.0}$; all $k \ge 53 \mapsto \mathbf{0.0}$ | `16` fraction bits left at $k=36$; `+1` swallowed at $r = 2^k$ for $k \ge 53$ |
 :::
 
 ::: {.remark #rem-ch38-u64-octarcon-epistemic-boundary title="Four-Tier Epistemic Audit: Twenty-One Verified Declarations, SWAR & Bit-Algorithm Literature, and Three Open Boundaries (Literature / OPEN)"}
