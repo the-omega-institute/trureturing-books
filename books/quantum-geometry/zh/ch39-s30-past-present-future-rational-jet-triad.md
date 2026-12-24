@@ -157,7 +157,7 @@ $$
 
 1. **狄拉克一阶旋量算符、凯勒—狄拉克平方与李希内罗维茨曲率公式**：相对论电子一阶矩阵微分算符由 P. A. M. Dirac（*Proc. R. Soc. Lond. A* **117**, 610–624, 1928）提出；外形式丛上 $(d + d^*)^2 = \Delta_{\mathrm{Hodge}}$ 见 E. Kähler（1962）；弯曲自旋流形上的恒等式 $\not{D}^2 = \nabla^*\nabla + \frac{1}{4}R$ 见 E. Schrödinger（1932）与 A. Lichnerowicz（*C. R. Acad. Sci. Paris* **257**, 7–9, 1963）——在半径 $1$ 的 $S^3(1)$ 上数量曲率 $R_{S^3} = 6$，故零阶曲率项精确为有理数 $\frac{3}{2}$；
 2. **伊藤左端点积分对比斯特拉托诺维奇中点流形链式法则**：左端点随机积分及二阶伊藤修正项见 K. Itô（*Proc. Imp. Acad. Tokyo* **20**, 519–524, 1944），保持普通微分流形链式法则与李群流形切性的对称中点随机积分见 R. L. Stratonovich（*SIAM J. Control* **4**, 362–371, 1966），量子力学算符排序中对应的中点路径积分规则见 H. Weyl（1927）与 L. Schulman（1981）；
-3. **霍奇星对偶、微分比安基恒等式与奥斯特罗格拉茨基非退化边界**：$n$ 维定向黎曼流形上 $\star : \Lambda^k \xrightarrow{\sim} \Lambda^{n-k}$ 见 W. V. D. Hodge（1941）；连续主丛曲率 $D_A F \equiv 0$ 见 L. Bianchi（1902）；非退化高阶时间导数拉格朗日量的哈密顿无下界定理及退化二阶曲率例外见 M. Ostrogradsky（1850）与 R. P. Woodard（*Scholarpedia* **10**(8):32243, 2015）。
+3. **霍奇星对偶、微分比安基恒等式与奥斯特罗格拉茨基非退化边界**：$n$ 维定向黎曼流形上 $\star : \Lambda^k \xrightarrow{\sim} \Lambda^{n-k}$ 见 W. V. D. Hodge（1941）；黎曼曲率张量的微分比安基恒等式见 L. Bianchi（1902），主丛联络曲率的 $D_A F \equiv 0$ 由 $F = dA + A \wedge A$ 与 $d^2 = 0$ 直接得到（$dF = dA \wedge A - A \wedge dA = F \wedge A - A \wedge F$，`手工推导`）；非退化高阶时间导数拉格朗日量的哈密顿无下界定理及退化二阶曲率例外见 M. Ostrogradsky（1850）与 R. P. Woodard（*Scholarpedia* **10**(8):32243, 2015）。
 :::
 
 ::: {.example #ex-ch39-rational-jet-triad-quantitative-audit title="定量核验：球面 α-采样范数漂移唯在 α = 1/2 归零、两段 1/2 有理复合归 1 及 1 ↦ 0 多拍零累积误差对账"}
