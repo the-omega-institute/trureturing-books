@@ -4,13 +4,13 @@
 
 满足法则 I、II 的非交换比较结构，最少需要多少个独立读数方向、多少个状态？在**全部有限非空、运算完全内闭合的有理模型**中，本章给出精确答案：全点格拉姆矩阵的有理秩至少为 $5$，点数至少为 $6$，三字母置换群 $S_3$ 上的同像读数同时达到两界；八点正方形对称群也达到秩 $5$，所以最小秩不唯一选定载体。这个比较把“极小”化成一个有明确量词、可证明取等与分类的数学问题；完整论证见[有限闭合比较](#sec-ch04-finite-closed-comparison)。这里的 $S_3$ 是六元群，与后文的三维球面 $S^3$ 不同。
 
-在第一卷（[第一章](ch01-axiom-omega-and-cic.md)至[第三章](ch03-canonical-ternion-manifold.md)）中，我们已经从纯归纳构造演算出发，用齐次射影对与规范整四元组搭起了零公理、无无穷、无超越数的数系与三维本原载体。然而，一旦试图在这座弯曲的三维载体上做代数运算，传统线性代数留下的两处旧习惯立刻显得格格不入：其一，向量加法 $\mathbf{a} + \mathbf{b}$ 暗中预设了唯一的特权原点 $\mathbf{0}$ 与平直切空间叠加，对单位球面上的任意两点相加，一步就会刺破球壳；其二，整四元数的射影读数把 $p$ 与 $-p$ 认成同一条射线，因而读不出有号旋量的 $720^\circ$ 周期。
+在第一卷（[第一章](ch01-axiom-omega-and-cic.md)至[第三章](ch03-canonical-ternion-manifold.md)）中，我们已经从纯归纳构造演算出发，用齐次射影对与规范整四元组搭起了零公理、无无穷、无超越数的数系与三维本原载体。然而，一旦试图在这座弯曲的三维载体上做代数运算，传统线性代数留下的两处旧习惯立刻显得格格不入：其一，向量加法 $\mathbf{a} + \mathbf{b}$ 暗中预设了唯一的特权原点 $\mathbf{0}$ 与平直切空间叠加，对单位球面上的两点相加，除非夹角恰为 $120^\circ$，一步就会刺破球壳；其二，整四元数的射影读数把 $p$ 与 $-p$ 认成同一条射线，因而读不出有号旋量的 $720^\circ$ 周期。
 
 本章正是在这两道分水岭上展开第二卷的非线性有理代数地基。我们将首先废除依赖原点的平直加法，建立无原点三元流群与定基群分解；接着从一阶换位子跨入二阶“关系之关系”——利雅三元系（亦称李三元系）括号，以仅依赖 `OmegaInit` 与 `OmegaMath` 的零公理内核定理锁死其反对称、雅可比—比安基、三元导子三条代数公理与恒常单位截面曲率 $K \equiv +1$，不经克里斯托费尔符号与局部坐标卡直接读出球面黎曼曲率；随后精确解剖射影射线特征秩 $10$ 与本原毕达哥拉斯旋量 `PythSpinor` 特征秩 $5$ 的代数分野，并用零公理内核定理锁死球极凯莱提升的毕达哥拉斯闭合、通用二次核桥与体对角旋子 `g120_spin` 的六拍 $720^\circ$ 双覆叠轨道见证，将双覆叠几何算到最后一颗整数；最后在霍普夫投影与双侧两点齐性的经典阴影内核定理上收束全章。
 
 ## 4.1 废除平直加法：无原点流群与定基群分解
 
-在欧氏空间 $\mathbb{R}^n$ 里，人们习以为常地把 $\mathbf{a} + \mathbf{b}$ 视为最基本的运算。但仔细追问：若不先在空白空间里钉下一根绝对原点 $\mathbf{0}$，所谓“$\mathbf{a}$ 加 $\mathbf{b}$”根本没有几何意义——改变原点 $\mathbf{0} \mapsto \mathbf{0} + \mathbf{t}$，和向量 $\mathbf{a} + \mathbf{b}$ 便会漂移 $2\mathbf{t}$ 而不再落在原来的位置上。唯有形如 $\mathbf{a} - \mathbf{b} + \mathbf{c}$ 的三元仿射组合才在任意平移下保持不变：它先把从 $\mathbf{b}$ 指向 $\mathbf{a}$ 的相对位移取出来，再原封不动地搬运到 $\mathbf{c}$ 上。
+在欧氏空间 $\mathbb{R}^n$ 里，人们习以为常地把 $\mathbf{a} + \mathbf{b}$ 视为最基本的运算。但仔细追问：若不先在空白空间里钉下一根绝对原点 $\mathbf{0}$，所谓“$\mathbf{a}$ 加 $\mathbf{b}$”根本没有几何意义——改变原点 $\mathbf{0} \mapsto \mathbf{0} + \mathbf{t}$，同样两点的和点 $\mathbf{a} + \mathbf{b}$ 便会漂移 $-\mathbf{t}$ 而不再落在原来的位置上。唯有系数和为 $1$ 的组合才不随原点的选取而变；若系数只许取 $\pm1$，两点凑不出 $1$，最少要三点；恰用三点时，除点的换名外只有 $\mathbf{a} - \mathbf{b} + \mathbf{c}$ 这一种：它先把从 $\mathbf{b}$ 指向 $\mathbf{a}$ 的相对位移取出来，再原封不动地搬运到 $\mathbf{c}$ 上。
 
 进入弯曲的非交换三维球面后，平直减法与加法退场，取而代之的正是普吕弗（H. Prüfer，1924）、贝尔（R. Baer，1929）与瑟坦（J. Certaine，1943）确立的**无原点三元流群**（heap / torsor，亦称“堆”）。在无外部参照原点的载体上，最原生的代数操作不是二元乘法，而是三元比较迁移 $[\mathbf{a}, \mathbf{b}, \mathbf{c}]$：以局部中继态 $\mathbf{b}$ 为桥，将 $\mathbf{a}$ 相对于 $\mathbf{b}$ 的弯曲比较关系无损施加于 $\mathbf{c}$。
 
@@ -313,11 +313,11 @@ $$
 由 [@thm-ch04-weighted-digit-heap-agreement]，对 $S$ 中每个三元组，两次检验的结果都相同。筛选所留下的子集相同，因而基数也相同。完整证明由 Lean 内核检查。
 :::
 
-审视 [@thm-ch04-anchored-heap-and-reflection] 第 2 款：递推式 $x_{n+1}=[x_n,x_{n-1},x_n]$ 不用坐标、角度、求导或外部原点，就把单步关系延拓成精确幂轨道 $b^0,b^1,b^2,\dots$。在单位四元数的球面模型中，它还给出沿同一大圆的等步长离散测地轨道。此处须区分三个层次：有号有理单位四元数以 $[a,b,c]=a\bar bc$ 严格满足流群等式；`ProjTernion` 以同一公式的射影类计算，消去按射线等价理解；未归一化的非零整数代表元则只保证乘积仍非零，其整数计算满足 $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$，不能据此把代表元层面的等价写成相等。
+审视 [@thm-ch04-anchored-heap-and-reflection] 第 2 款：递推式 $x_{n+1}=[x_n,x_{n-1},x_n]$ 不用坐标、角度、求导或外部原点，就把单步关系延拓成精确幂轨道 $b^0,b^1,b^2,\dots$。在单位四元数的球面模型中，它还给出沿同一大圆的等步长离散测地轨道。此处须区分三个层次：有号有理单位四元数以 $[a,b,c]=a\bar bc$ 严格满足流群等式；`ProjTernion` 以同一公式的射影类计算，消去与外结合按射线等价理解（见 [@thm-ch03-quaternion-norm-and-heap-laws]）；未归一化的非零整数代表元则只保证乘积仍非零，其整数计算满足 $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$，不能据此把代表元层面的等价写成相等。
 
-在有号单位层，$\mathbf i=(0,1,0,0)$、$\mathbf j=(0,0,1,0)$、$\mathbf1=(1,0,0,0)$ 给出 $[\mathbf i,\mathbf1,\mathbf j]=+\mathbf k\ne-\mathbf k=[\mathbf j,\mathbf1,\mathbf i]$。射影层却把这两个输出认作同一射线，因此这组三元组不是射影非交换性的见证。射影层可改取 $a=1+\mathbf i,c=1+\mathbf j$：两个次序的整数输出为 $(1,1,1,1)$ 与 $(1,1,1,-1)$，不成非零比例，才给出不同的射影类。无原点与非交换性在两层均有精确意义，但所比较的相等关系不同。
+在有号单位层，$\mathbf i=(0,1,0,0)$、$\mathbf j=(0,0,1,0)$、$\mathbf1=(1,0,0,0)$ 给出 $[\mathbf i,\mathbf1,\mathbf j]=+\mathbf k\ne-\mathbf k=[\mathbf j,\mathbf1,\mathbf i]$。射影层却把这两个输出认作同一射线，因此这组三元组不是射影非交换性的见证。射影层可改取 $a=1+\mathbf i,c=1+\mathbf j$：两个次序的整数输出为 $(1,1,1,1)$ 与 $(1,1,1,-1)$，不成非零比例，才给出不同的射影类（见 [@thm-ch03-phalf-qhalf-noncommutative]）。无原点与非交换性在两层均有精确意义，但所比较的相等关系不同。
 
-这条幂次律也能检验姿态测量中的误差会不会逐步放大。设最初两次读数为 $A,B\in\mathrm{SO}(3)$，之后的反射运算均精确。第 $n\ge1$ 个姿态可以写成 $(BA^{-1})^{n-1}B$。若同一标架偏转 $H$ 把两个初值都左乘 $H$，第 $n$ 个输出也只左乘一次 $H$，转角误差与 $n$ 无关。换一个制备：令 $A=I$、$B$ 绕同一条轴转过 $E$，并令两次读数沿该轴各偏转 $-\delta$ 和 $+\delta$。输出的有向角偏差便是 $(2n-1)\delta$。以最短转角计，在 $(2n-1)\delta\le\pi$ 时恰好达到这个值。乘法和取逆都保持这套旋转距离，因而两个初值各有至多 $\delta$ 的任意误差时，$n$ 份 $B$ 和 $n-1$ 份 $A^{-1}$ 也给出相同的上界。共同标架与相反的轴向偏差经历同一套反射运算，保留下来的误差关系取决于两次初值怎样偏离。 [三维旋转的轴向、横向与共同标架误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7273335275)
+这条幂次律也能检验姿态测量中的误差会不会逐步放大（手工推导）。设最初两次读数为 $A,B\in\mathrm{SO}(3)$，之后的反射运算均精确。第 $n\ge1$ 个姿态可以写成 $(BA^{-1})^{n-1}B$。若同一标架偏转 $H$ 把两个初值都左乘 $H$，第 $n$ 个输出也只左乘一次 $H$，转角误差与 $n$ 无关。换一个制备：令 $A=I$、$B$ 绕同一条轴转过 $E$，并令两次读数沿该轴各偏转 $-\delta$ 和 $+\delta$。输出的有向角偏差便是 $(2n-1)\delta$。以最短转角计，在 $(2n-1)\delta\le\pi$ 时恰好达到这个值。乘法和取逆都保持这套旋转距离，因而两个初值各有至多 $\delta$ 的任意误差时，$n$ 份 $B$ 和 $n-1$ 份 $A^{-1}$ 也给出相同的上界。共同标架与相反的轴向偏差经历同一套反射运算，保留下来的误差关系取决于两次初值怎样偏离。
 
 ## 4.2 从一阶换位子到利雅三元系曲率括号
 
@@ -461,7 +461,7 @@ $$
 
 这里的 $G^{\mathrm{proj}}_{10}$ 仍是有理矩阵。任意有理矩阵在 $\mathbb Q$ 与 $\mathbb R$ 上的秩相同，因为秩等于最大非零子式的阶数，而有理行列式嵌入实数后是否为零不变。因此上述实正交基计算确实给出有理秩十；也可直接在有理基 $E_{ii},E_{ij}+E_{ji}$ 中检查独立性。
 
-一旦再追加第十一条体对角射线 $p_{11} = (1, 1, 1, 1)$，因 $P(p_{11}) = \frac{1}{2}\sum_{1 \le i < j \le 4} P(e_i + e_j) - \frac{1}{2}\sum_{i=1}^4 P(e_i)$ 严格落入前十枚投影阵的线性张成之内，十一阶射影格拉姆行列式必然归零：$\det G^{\mathrm{proj}}_{11} = 0$。这就严格确立了 `ProjTernion` 的射影核特征秩恰为 $10$。
+一旦再追加第十一条体对角射线 $p_{11} = (1, 1, 1, 1)$，因 $P(p_{11}) = \frac{1}{2}\sum_{1 \le i < j \le 4} P(e_i + e_j) - \frac{1}{2}\sum_{i=1}^4 P(e_i)$ 严格落入前十枚投影阵的线性张成之内，十一阶射影格拉姆行列式必然归零：$\det G^{\mathrm{proj}}_{11} = 0$。这就严格确立了 `ProjTernion` 的射影核特征秩恰为 $10$（手工推导）。实载体上的对应结论已由 Lean 验证：在实单位四元数模 $\pm1$ 上取读数 $\langle x,y\rangle^2$，它能写成 $r$ 维欧氏特征内积，当且仅当 $r\ge10$（[`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)）。
 
 ### 4.3.2 本原毕达哥拉斯旋量 PythSpinor、球极凯莱提升与秩 5 锁死
 
@@ -489,7 +489,7 @@ $$
    $$
 :::
 
-恒等式 $(a^2 - s)^2 + 4a^2(b^2 + c^2 + d^2) = (a^2 - s)^2 + 4a^2 s = (a^2 + s)^2$ 保证了 $\Phi(a, b, c, d)$ 的像点无一例外地落在 `PythSpinor` 中。反之，对任意不等于南极 $(-1, 0, 0, 0;\, 1)$ 的旋量 $(w, x, y, z;\, r)$（故 $r + w > 0$），取 $(a, b, c, d) = (r + w, x, y, z)$ 立得 $s = r^2 - w^2 = (r - w)(r + w)$，从而 $a^2 - s = 2w(r + w)$、$a^2 + s = 2r(r + w)$，约分后精确还原 $(w, x, y, z;\, r)$；而任意满足 $a = 0$ 的非零输入均映至南极 $(-1, 0, 0, 0;\, 1)$，因此 $\Phi$ 满射覆盖整座有理单位球面 $S^3(\mathbb{Q})$。
+恒等式 $(a^2 - s)^2 + 4a^2(b^2 + c^2 + d^2) = (a^2 - s)^2 + 4a^2 s = (a^2 + s)^2$ 保证了 $\Phi(a, b, c, d)$ 的像点无一例外地落在 `PythSpinor` 中。反之，对任意不等于南极 $(-1, 0, 0, 0;\, 1)$ 的旋量 $(w, x, y, z;\, r)$（故 $r + w > 0$），取 $(a, b, c, d) = (r + w, x, y, z)$ 立得 $s = r^2 - w^2 = (r - w)(r + w)$，从而 $a^2 - s = 2w(r + w)$、$a^2 + s = 2r(r + w)$，约分后精确还原 $(w, x, y, z;\, r)$；而任意满足 $a = 0$ 的非零输入均映至南极 $(-1, 0, 0, 0;\, 1)$，因此 $\Phi$ 满射覆盖整座有理单位球面 $S^3(\mathbb{Q})$（手工推导）。
 
 令 $v_i = p_i / r_i \in S^3(\mathbb{Q})$，有号旋量核立即可写成五维有理空间 $\mathbb{Q}^5$ 中的线性内积：
 
@@ -497,7 +497,7 @@ $$
 \kappa_{\mathrm{spin}}(u_1, u_2) = \frac{1}{2}\bigl\langle (1, v_1),\, (1, v_2)\bigr\rangle_{\mathbb{Q}^5}.
 $$
 
-这一线性嵌入将一切有限 `PythSpinor` 格拉姆矩阵的秩普遍封顶于 **$5$**。更妙的是，因为 $p_i \cdot p_i = r_i^2$，线性变换 $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ 的平方无需任何开方即精确连结射影层与旋量层，形成**通用二次核桥**：
+这一线性嵌入将一切有限 `PythSpinor` 格拉姆矩阵的秩普遍封顶于 **$5$**（手工推导；同一读数在全体实单位四元数上的五维特征表示见 [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)）。更妙的是，因为 $p_i \cdot p_i = r_i^2$，线性变换 $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ 的平方无需任何开方即精确连结射影层与旋量层，形成**通用二次核桥**：
 
 $$
 \kappa_{\mathrm{proj}}(p_1, p_2) = \frac{\langle p_1, p_2\rangle^2}{r_1^2 r_2^2} = \bigl(2\kappa_{\mathrm{spin}}(u_1, u_2) - 1\bigr)^2.
@@ -626,6 +626,8 @@ $$
 ::: {.proof}
 第 1、2 款的核心恒等式均为逐分量四次多项式展开：由 $2\kappa(x, y) - 1 = \langle x, y\rangle$ 知 $R(x, y) = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2$；展开四元数坐标验证 $s(q\mathbf{i}) = \hat{\mathbf{i}}\,s(q)$ 以及 $\lvert\langle s(x), s(y)\rangle_{\mathbb{C}}\rvert^2 = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \operatorname{Tr}(P_{s(y)} P_{s(x)})$，同时验证齐次四元数恒等式 $\langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \frac{1}{2}(\lVert x\rVert^2\lVert y\rVert^2 + \langle x\mathbf{i}\bar{x}, y\mathbf{i}\bar{y}\rangle)$，代入单位范数即得霍普夫形式。第 3 款记 $u := \bar{x}y$ 与 $u' := \bar{x}'y'$。由 $\kappa(x, y) = \kappa(x', y')$ 知 $\operatorname{Re}(u) = \langle x, y\rangle = \langle x', y'\rangle = \operatorname{Re}(u')$，故纯虚部满足 $\lVert\operatorname{Im}(u)\rVert = \lVert\operatorname{Im}(u')\rVert$。三维球面上的伴随旋转传递作用给出单位四元数 $c \in \mathrm{Sp}(1)$ 使 $c u \bar{c} = u'$；取 $p := x' c \bar{x}$ 与 $q := \bar{c}$，直接乘开即得 $p x q = x' c \bar{c} = x'$ 与 $p y q = x' c u \bar{c} = x' u' = y'$。完整证明由 Lean 内核检查。
 :::
+
+第 3 款的反向同样成立：双侧平移 $z \mapsto pzq$ 总保持 $\kappa$（[`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)）。因此 $\kappa(x, y) = \kappa(x', y')$ 当且仅当某个双侧平移同时把 $x$ 映至 $x'$、把 $y$ 映至 $y'$，$\kappa$ 的值完全分类了点对在双侧平移下的轨道。
 
 读者可以在下方交互实验卡中亲手拨动球极—凯莱提升 $\Phi(a, b, c, d)$ 的整数输入并逐拍推进 `g120_spin = (1, 1, 1, 1; 2)` 的六拍 $720^\circ$ 双覆叠轨道（[@thm-ch04-g120-spin-six-beat-orbit]）：实时核验每枚提升旋量均严丝合缝地满足毕达哥拉斯模方方程 $w^2 + x^2 + y^2 + z^2 = r^2$，并在第 $3$ 拍（空间旋转满 $360^\circ$）直观看到有号旋量核跌至 $\kappa_{\mathrm{spin}} = 0$ 而二次核桥 $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ 已折回 $1$，直至第 $6$ 拍（$720^\circ$）才真正闭环回归 $+1$。
 

@@ -2,7 +2,7 @@
 
 > *“既然宇宙与观察者的全部状态、保真度读数与射流演化都是纯有理数，观察者内部的自指推演就不必借用外置字节数组与程序计数器——它以素数绕数为正交寄存器，以整四元数旋子为非对易因果栈。”*
 
-前五卷从纯归纳构造演算（CIC）与齐次射影闭环出发，历经三维本原三元流形、无原点流群、无极限射流微积分、无 $\pi$ 球面调和分析，直至阿代尔乘积归元与模方 $5$ 的有理赫克—拉马努金谱隙，始终不曾向实数连续统 $\mathbb{R}$ 或超越常数赊借半分。跨入第六卷，一个直指计算论底层的问题水落石出：**在一个全有理、零外部背景的几何宇宙里，计算机器的原生指令集（ISA）究竟长什么样？**
+前五卷从纯归纳构造演算（CIC）与齐次射影闭环出发，历经三维本原三元流形、无原点流群、无极限射流微积分、无 $\pi$ 球面调和分析，直至阿代尔乘积归元与模方 $5$ 的有理赫克—拉马努金谱隙；其中严格端零公理的原生骨架，始终不曾向实数连续统 $\mathbb{R}$ 或超越常数赊借半分，在实数上陈述的经典定理只作为另立一侧的锚点与它对表。跨入第六卷，一个直指计算论底层的问题水落石出：**在一个全有理、零外部背景的几何宇宙里，计算机器的原生指令集（ISA）究竟长什么样？**
 
 本章分三节回答这一问题。第 16.1 节由康威（John H. Conway）的标量有理机器 FRACTRAN 切入，以冻结 **`LEAN ✓`** 定理锚定正交素数寄存器、显式步数可计算性以及使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中的标量 FRACTRAN 精确语义、确定性、正态保持、停机稳定性与四门有理程序 $P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次跃迁首次精确停机于 $22$ 的完整轨迹（配以五素数指数手算账本）；第 16.2 节揭示标量乘法可交换性所带来的“阿贝尔词序税”，将状态载体升维至整四元数旋子晶格 $\mathbb{Z}^4 \subset \mathcal{H}(\mathbb{Z})$，建立基于精确整除闸门（`Output(1) ≡ Input(0')`）的非阿贝尔 $\Omega$-FRACTRAN 旋子机（架构诠释标为 **`MODEL`**），在逐分量手算核验 `psiXY` 与 `psiYX` 的模 $5$ 分离之后，以零公理冻结 **`LEAN ✓`** 定理（`strict_omega.axioms: []`，`OmegaInit` $+$ `OmegaMath`）锚定一般整除跃迁确定性与该模 $5$ 词序分离；第 16.3 节构造零公理二维整数矩阵环 `Mat2`，先以显式多项式展开呈现四条核心矩阵算术律，再以零公理冻结 **`LEAN ✓`** 定理完整锚定迹循环性、行列式乘性 $\det(AB) = \det(A)\det(B)$、伴随阵双侧恒等式与普适凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = 0$，将非阿贝尔旋子计算与矩阵代数严密贯通。
 
@@ -14,7 +14,7 @@
 - **机器程序**：一列有序的既约正有理数表 $P = \bigl(\frac{a_1}{b_1}, \frac{a_2}{b_2}, \dots, \frac{a_k}{b_k}\bigr) \in (\mathbb{Q}_{>0})^k$；
 - **单拍执行规则**：从左至右依次扫描分数表，选取**第一枚**使 $N' = N \cdot \frac{a_i}{b_i}$ 仍为正整数的分数（即满足整除守卫 $b_i \mid N$），令 $N \leftarrow N'$ 并回到表头；若表中无一分母整除 $N$，机器立即幂等停机。
 
-这台只有一条规则的算术机器之所以拥有无界多寄存器计算能力，根植于算术基本定理在正有理数乘法群上的精确群同构，以及可计算步骤对显式资源上界的构造性控制。下面两条冻结声明从底层的素指数账本与显式步数比较机两个维度给出严格锚定。
+这台只有一条规则的算术机器之所以拥有无界多寄存器计算能力，根植于唯一分解：正有理数的乘法与有限支集带符号素指数的加法精确同构，整除守卫则逐拍核对寄存器余额，由此足以模拟任意双计数器机器（`文献结果`，见章末注记）。下面第一条冻结声明给出这一素指数账本同构；第二条换到另一台有限控制的多栈机（并非 FRACTRAN），示范如何为一段具体程序证出显式的线性停机步数上界。
 
 ::: {.theorem #thm-om-ch16-signed-prime-ledger title="有限支集带符号素数账本与正有理数乘法群同构" lean="D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals"}
 设有限支集带符号素数指数函数空间为 $\mathrm{SignedPrimeLedger} := (\mathrm{Nat.Primes} \to_0 \mathbb{Z})$，正有理数乘法群为 $\mathrm{PositiveRational} := \mathbb{Q}_{\ge 0}^\times$。则规范加法群同态 `primeExponentEquivPositiveRational : (Nat.Primes →₀ Int) ≃+ Additive NNRatˣ` 为双射（`Function.Bijective`），将带符号素数账本的逐素数加法严格同构于正有理数的乘法。
@@ -106,12 +106,12 @@ $$
 
 ## 16.2 非阿贝尔 $\Omega$-FRACTRAN 旋子机与精确整除闸门 {#sec-om-ch16-omega-fractran-spinor-gate}
 
-标量 FRACTRAN 虽然图灵完备，却背负着一笔根本性的代数代价：**标量有理数乘法满足交换律** $\frac{a}{b}\cdot\frac{c}{d} = \frac{c}{d}\cdot\frac{a}{b}$。因此，单个正整数 $N$ 只能记录每根素数轴上累积了多少份绕数，却彻底抹除了“先施加哪条操作、后施加哪条操作”的因果词序。要在标量 FRACTRAN 中模拟调用栈或分支时序，程序不得不额外开辟大量人工“标志素数”充当红绿灯。
+标量 FRACTRAN 虽然图灵完备，却背负着一笔根本性的代数代价：**标量有理数乘法满足交换律** $\frac{a}{b}\cdot\frac{c}{d} = \frac{c}{d}\cdot\frac{a}{b}$。因此，单个正整数 $N$ 只能记录每根素数轴上累积了多少份绕数，却彻底抹除了“先施加哪条操作、后施加哪条操作”的因果词序。要在标量 FRACTRAN 中模拟调用栈或分支时序，程序通常要额外开辟人工“标志素数”充当红绿灯。
 
 在 $\mathbf{Math}_\Omega$ 的三维球面几何下，解除这笔阿贝尔交换税只需一次极其自然的升维：将标量正整数 $N \in \mathbb{Z}_+$ 替换为四元整旋子 $\mathbf{\Psi} = (w, x, y, z) \in \mathbb{Z}^4 \subset \mathcal{H}(\mathbb{Z})$（其中利普希茨整环 $\mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}] \cong \mathbb{Z}^4$ 嵌入在极大赫维茨整环 $\mathcal{H}(\mathbb{Z}) = \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}, \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}]$ 内）。这一载体天生具备**双重编码能力**（`MODEL`）：
 
 1. **径向标量模方编码正交素数寄存器**：由四平方乘性恒等式 $\|\mathbf{\Psi}_1\mathbf{\Psi}_2\|^2 = \|\mathbf{\Psi}_1\|^2 \|\mathbf{\Psi}_2\|^2$，标量模方 $\|\mathbf{\Psi}\|^2 = w^2 + x^2 + y^2 + z^2 = \prod_p p^{v_p}$ 完整保留了经典 FRACTRAN 的全部正交素数寄存器账本；
-2. **球面非对易取向编码原生因果词序栈**：四元数乘法不满足交换律，同一标量模方下不同乘积次序对应三维球面上的不同方向，令操作历史直接刻进状态本身的几何取向之中，无需任何外置堆栈指针或辅助标志素数。
+2. **球面非对易取向编码原生因果词序栈**：四元数乘法不满足交换律。$pq - qp$ 恰为两因子虚部叉积的二倍，所以虚部共线时次序无关，虚部不共线时两种次序在同一标量模方下必落在三维球面上的不同方向（`手工推导`）。对六枚模方 $5$ 生成元组成的既约词，不同的词连伴随旋转都不同（[@thm-ch14-reduced-words-adjoint-injective]），状态随之不同：操作历史直接刻进状态本身的几何取向之中，无需任何外置堆栈指针或辅助标志素数。
 
 ::: {.definition #def-om-ch16-omega-fractran-machine title="非阿贝尔 Ω-FRACTRAN 旋子机与精确整除闸门"}
 在整四元数晶格 $\mathbb{Z}^4 \subset \mathcal{H}(\mathbb{Z})$ 上，定义一台**非阿贝尔 $\Omega$-FRACTRAN 旋子机**（`MODEL`）由非零初态 $\mathbf{\Psi}_0 \in \mathbb{Z}^4 \setminus \{0\}$ 与有序旋子闸门表 $\mathcal{G} = \bigl((A_1, p_1), (A_2, p_2), \dots, (A_k, p_k)\bigr)$（其中 $A_i \in \mathbb{Z}^4 \setminus \{0\}$，$p_i \in \mathbb{Z}_{>0}$ 为正整数除数，典型取为 $A_i$ 的素模方）组成。单拍步进算子按顺序扫描 $\mathcal{G}$，选取第一枚满足**四分量精确整除闸门条件**
@@ -164,12 +164,14 @@ $$
    $$
 
    由于 $-6 \equiv 4 \pmod 5$、$-8 \equiv 2 \pmod 5$，其模 $5$ 非负余数向量为 $(0, 4, 0, 2) \neq (0, 0, 0, 0)$，分数撕裂立即关闭闸门！反之，若将 `psiYX` 送入次序靠后的 `gateUnwindX` $= (1, -2, 0, 0)$，则 $(1 + 2\mathbf{i} + 2\mathbf{j} - 4\mathbf{k})(1 - 2\mathbf{i}) = (5, 0, 10, 0)$ 整除 $5$ 得 $(1, 0, 2, 0) = Y$。两枚闸门不耗费半颗标志素数，原生执行严格的后进先出（LIFO）非阿贝尔栈！
+
+   一般地，设 $w$ 是六枚模方 $5$ 生成元 $(1, \pm 2, 0, 0)$、$(1, 0, \pm 2, 0)$、$(1, 0, 0, \pm 2)$ 的既约词（相邻两枚不互为共轭），则退栈闸门 $(\bar{g}, 5)$ 对 $w$ 的乘积开启，当且仅当 $w$ 非空且末字母为 $g$，此时恰好弹出 $g$。若 $w = w'g$，则 $w'g\bar{g} = 5w'$；否则 $w\bar{g}$ 仍是既约词，由 [`reduced_word_not_div_five`](lean:D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.reduced_word_not_div_five) 知其四个坐标不能同时被 $5$ 整除。既约条件不可去掉：$X\overline{X} = Y\overline{Y} = (5, 0, 0, 0)$，两段历史已无从分辨。
 :::
 
 上述手算不仅是一次直观验算：整四元数旋子闸门的一般转移确定性（对任意态、任意旋子与任意非零整数分母，合法整除跃迁唯一确定后继态），以及等模方异词序双态 `psiXY` 与 `psiYX` 在模 $5$ 退栈闸门 `gateUnwindY` 下的严格分离，均由冻结的 D5 模块 `OmegaBargmannHaarHecke` 给出，所引声明的严格端记录为 `strict_omega.axioms: []`。
 
 ::: {.theorem #thm-ch16-quaternion-fractran-gate title="非阿贝尔四元数 Ω-FRACTRAN 闸门的确定性与模 5 词序分离" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic, D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"}
-在所引 D5 声明（`strict_omega.axioms: []`）使用的整四元数类型 `Quad4` 上，记整除跃迁关系 `Step psi A p q`（刻画态 `psi` 经旋子 `A` 与非零整数分母 `p` 精确整除转移至后继态 `q`）及启用谓词 `Enabled psi A p`（存在后继态 `q : Quad4` 使该跃迁成立）。则以下两项结论同时成立：
+在所引 D5 声明（`strict_omega.axioms: []`）使用的整四元数类型 `Quad4` 上，记整除跃迁关系 `Step psi A p q`（刻画态 `psi` 经旋子 `A` 与非零自然数分母 `p` 精确整除转移至后继态 `q`）及启用谓词 `Enabled psi A p`（存在后继态 `q : Quad4` 使该跃迁成立）。则以下两项结论同时成立：
 
 1. **单步整除跃迁的确定性**（`quaternion_fractran_deterministic`）：对任意 `psi, A, q₁, q₂ : Quad4` 与整数 `p : Int`，若 `p ≠ 0` 且同时满足 `psi * A = p • q₁` 与 `psi * A = p • q₂`，则必有 `q₁ = q₂`。
 2. **等模方异词序双态的模 5 精确分离**（`quaternion_fractran_order_separation`）：取 `psiX = (1, 2, 0, 0)`、`psiXY = (1, 2, 2, 4)`、`psiYX = (1, 2, 2, -4)` 与 $Y$ 轴退栈闸门 `gateUnwindY = (1, 0, -2, 0)` 及分母 $5$，则有
@@ -230,7 +232,7 @@ $$
    A^2 - \operatorname{tr}(A)\,A + \det(A)\,I \;=\; A\bigl(A + \operatorname{adj}(A) - \operatorname{tr}(A)\,I\bigr) \;=\; \mathbf{0}.
    $$
 
-这条两行证毕的纯多项式恒等式，恰恰是四元数旋子与二维矩阵计算之间的黄金桥梁。一方面，任意整四元数 $q = w + x\mathbf{i} + y\mathbf{j} + z\mathbf{k}$ 与其共轭 $\bar{q} = w - x\mathbf{i} - y\mathbf{j} - z\mathbf{k}$ 满足 $q + \bar{q} = 2w$ 且 $q\bar{q} = \|q\|^2$，因而满足完全同构的二次特征方程 $q^2 - 2w\,q + \|q\|^2 = 0$——伴随阵 $\operatorname{adj}(A)$ 正是四元数共轭 $\bar{q}$ 在 $\mathrm{Mat}_2$ 中的孪生化身！另一方面，正如第十四章 [@thm-ch14-hurwitz-mod5-splitting] 在模 $5$ 有限域 $\mathbb{F}_5$（$2^2 \equiv -1 \pmod 5$）中所冻结的分裂映射 $\mathbf{i} \mapsto \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix}$、$\mathbf{j} \mapsto \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$，整四元数环精确同态映入 $\mathrm{Mat}_2(\mathbb{F}_5)$，使标量模方对应行列式、实部二倍对应矩阵迹，并将 `psiXY` 与 `psiYX` 的模 $5$ 整除闸门直接化为 $2\times 2$ 矩阵的零矩阵检验。
+这条两行证毕的纯多项式恒等式，恰恰是四元数旋子与二维矩阵计算之间的黄金桥梁。一方面，任意整四元数 $q = w + x\mathbf{i} + y\mathbf{j} + z\mathbf{k}$ 与其共轭 $\bar{q} = w - x\mathbf{i} - y\mathbf{j} - z\mathbf{k}$ 满足 $q + \bar{q} = 2w$ 且 $q\bar{q} = \|q\|^2$，因而满足完全同构的二次特征方程 $q^2 - 2w\,q + \|q\|^2 = 0$——伴随阵 $\operatorname{adj}(A)$ 正是四元数共轭 $\bar{q}$ 在 $\mathrm{Mat}_2$ 中的孪生化身！另一方面，第十四章在模 $5$ 有限域 $\mathbb{F}_5$（$2^2 \equiv -1 \pmod 5$）中使用分裂映射 $\mathbf{i} \mapsto \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix}$、$\mathbf{j} \mapsto \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$，[@thm-ch14-hurwitz-mod5-splitting] 冻结了六枚生成元之像的非零秩一外积形式与两两零乘积的判据。逐项展开还可看出（`手工推导`）：该映射保持加法与乘法，又因 $2$ 在 $\mathbb{F}_5$ 中可逆而给出环同构 $\mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}]/(5) \cong \mathrm{Mat}_2(\mathbb{F}_5)$，使标量模方对应行列式、实部二倍对应矩阵迹、共轭对应伴随阵。因此四个坐标皆被 $5$ 整除当且仅当像为零矩阵，`psiXY` 与 `psiYX` 的模 $5$ 整除闸门就此直接化为 $2\times 2$ 矩阵的零矩阵检验。
 
 上述全部四条二维整数矩阵算术律——迹循环不变性、行列式乘性、伴随阵双侧恒等式与普适凯莱—哈密顿恒等式——均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中正式冻结：
 
@@ -278,7 +280,7 @@ $$
 :::
 
 ::: {.remark #rem-om-ch16-literature-boundaries title="文献结果与证据分层说明"}
-**文献结果，未在本书形式化。** 经典标量语言 FRACTRAN 及其通过模拟双计数器机器确立的图灵完备性见 J. H. Conway（“FRACTRAN: A Simple Universal Programming Language for Arithmetic,” in *Open Problems in Communication and Computation*, Springer, 1987, pp. 4–26）与 M. L. Minsky（*Ann. of Math.* **74**, 437–455, 1961）；极大整四元数环 $\mathcal{H}(\mathbb{Z})$ 的算术分解见 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896）。本章中 [@thm-om-ch16-signed-prime-ledger] 与 [@thm-om-ch16-binary-name-compare] 对应所钉 `trureturing` 冻结 **`LEAN ✓`** 声明，[@thm-ch16-scalar-fractran-semantics]、[@thm-ch16-p-omega-halts-at-22]、[@thm-ch16-quaternion-fractran-gate] 与 [@thm-ch16-mat2-cayley-hamilton] 则在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中以冻结 **`LEAN ✓`** 声明分别锚定标量 FRACTRAN 精确语义与停机稳定性、四门程序 $P_\Omega$ 从 $2^{17}$ 经 $15$ 次跃迁首次停机于 $22$ 的完整轨迹、非阿贝尔四元数闸门确定性与 `psiXY`/`psiYX` 模 $5$ 词序分离，以及 `Mat2` 的迹循环、行列式乘性、双侧伴随恒等式与凯莱—哈密顿恒等式；[@ex-om-ch16-sixteen-state-fractran-trace] 中的五素数指数分解、[@ex-om-ch16-nonabelian-stack-proof] 中的逐分量展开与 `gateUnwindX` 伴随核验，以及具体数值示例 [@ex-om-ch16-mat2-numeric-audit] 为精确整数 **`手工推导`**；将非阿贝尔 $\Omega$-FRACTRAN 阐释为观察者原生机器语言属 **`MODEL`**。
+**文献结果，未在本书形式化。** 经典标量语言 FRACTRAN 及其通过模拟双计数器机器确立的图灵完备性见 J. H. Conway（“FRACTRAN: A Simple Universal Programming Language for Arithmetic,” in *Open Problems in Communication and Computation*, Springer, 1987, pp. 4–26）与 M. L. Minsky（*Ann. of Math.* **74**, 437–455, 1961）；极大整四元数环 $\mathcal{H}(\mathbb{Z})$ 的算术分解见 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896）。本章中 [@thm-om-ch16-signed-prime-ledger] 与 [@thm-om-ch16-binary-name-compare] 对应所钉 `trureturing` 冻结 **`LEAN ✓`** 声明，[@thm-ch16-scalar-fractran-semantics]、[@thm-ch16-p-omega-halts-at-22]、[@thm-ch16-quaternion-fractran-gate] 与 [@thm-ch16-mat2-cayley-hamilton] 则在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中以冻结 **`LEAN ✓`** 声明分别锚定标量 FRACTRAN 精确语义与停机稳定性、四门程序 $P_\Omega$ 从 $2^{17}$ 经 $15$ 次跃迁首次停机于 $22$ 的完整轨迹、非阿贝尔四元数闸门确定性与 `psiXY`/`psiYX` 模 $5$ 词序分离，以及 `Mat2` 的迹循环、行列式乘性、双侧伴随恒等式与凯莱—哈密顿恒等式；[@ex-om-ch16-sixteen-state-fractran-trace] 中的五素数指数分解、[@ex-om-ch16-nonabelian-stack-proof] 中的逐分量展开、`gateUnwindX` 伴随核验与一般既约词的退栈判据，第 16.3 节的模 $5$ 环同构，以及具体数值示例 [@ex-om-ch16-mat2-numeric-audit] 为精确整数 **`手工推导`**；将非阿贝尔 $\Omega$-FRACTRAN 阐释为观察者原生机器语言属 **`MODEL`**。
 :::
 
 下面的短片把本章的三台机器依次跑一遍：标量 FRACTRAN、非阿贝尔整除闸门与二维整数矩阵环。
@@ -287,7 +289,7 @@ $$
 **一个数只记得“有多少”，一枚整四元数旋子还记得“谁先谁后”（2 分 49 秒）。** 标量 FRACTRAN 只保存一个正整数，每拍乘上第一枚使其保持整数的分数；分解质因数后，五座素数寄存器 $2, 3, 5, 7, 11$ 画成青色格柱，$\frac{3}{4}$ 的更新向量 $(-2, +1, 0, 0, 0)$ 从 2 号柱取走两格、给 3 号柱添上一格，整除守卫即任何寄存器不得低于零（品红虚线格）。右侧十六行账本随寄存器逐拍步进：$P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次跃迁停于 $22 = 2 \cdot 11$，$17 = 16 + 1$（屏幕计算，与 [@ex-om-ch16-sixteen-state-fractran-trace] 逐行一致）；绿色标签指向 [@thm-ch16-p-omega-halts-at-22] 与 [@thm-ch16-scalar-fractran-semantics] 中的停机稳定性。$3 \cdot 5 = 5 \cdot 3$ 抹去次序，标志素数为示意，整四元数状态的双重编码属 `MODEL`（紫色）。$X = 1 + 2\mathbf{i}$、$Y = 1 + 2\mathbf{j}$ 给出 $XY = (1, 2, 2, 4)$ 与 $YX = (1, 2, 2, -4)$，两枚虚部箭头一青一品红，模方同为 $25$；闸门右乘 $1 - 2\mathbf{j}$ 再除以 $5$：青色一列得 $(5, 10, 0, 0)$、余数全零而放行还原 $X$，品红一列得 $(5, -6, 0, -8)$、余数 $(0, 4, 0, 2)$ 而盖上 BLOCKED 印章，闸门 $1 - 2\mathbf{i}$ 把 $YX$ 退回 $Y$（[@ex-om-ch16-nonabelian-stack-proof]，后进先出的读法属 `MODEL`）；绿色标签指向 [@thm-ch16-quaternion-fractran-gate]。最后 $A = \begin{pmatrix} 2 & 3 \\ 1 & 4 \end{pmatrix}$、$B = \begin{pmatrix} 1 & -2 \\ 5 & 3 \end{pmatrix}$ 的 $AB$ 与 $BA$ 迹同为 $27$、$\det(AB) = 65 = 5 \times 13$、$A^2 - 6A + 5I$ 为琥珀色零矩阵（[@ex-om-ch16-mat2-numeric-audit]，屏幕计算），绿色标签指向 [@thm-ch16-mat2-cayley-hamilton]。
 :::
 
-读者可在下方的交互实验卡中把本章的标量有理计算与二维整数矩阵环并排跑通：逐拍回放康威四门程序 $P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次整除跃迁精准停机于 $22$ 的完整素指数账本，并实时改动整数矩阵 $A, B \in \mathrm{Mat}_2(\mathbb{Z})$ 的元素，逐分量核验迹循环、行列式乘性、双侧伴随阵与凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = 0$。
+读者可在下方的交互实验卡中把本章的标量有理计算与二维整数矩阵环并排跑通：逐拍回放四门 FRACTRAN 程序 $P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次整除跃迁精准停机于 $22$ 的完整素指数账本，并实时改动整数矩阵 $A, B \in \mathrm{Mat}_2(\mathbb{Z})$ 的元素，逐分量核验迹循环、行列式乘性、双侧伴随阵与凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = 0$。
 
 ::: {.viz src="adelic-arithmetic-observer-lab" preset="scalar-fractran-and-mat2" height="520"}
 **标量 FRACTRAN 轨迹与 `Mat2` 凯莱—哈密顿实验卡（`scalar-fractran-and-mat2`）。** 逐拍步进四门有理程序 $P_\Omega = [\frac{11}{49}, \frac{7}{25}, \frac{5}{9}, \frac{3}{4}]$ 从初态 $131{,}072 = 2^{17}$ 经 $15$ 次有效整除跃迁首次收敛至幂等停机态 $22 = 2 \cdot 11$ 的五素数指数演化（[@thm-ch16-scalar-fractran-semantics]、[@thm-ch16-p-omega-halts-at-22]、[@ex-om-ch16-sixteen-state-fractran-trace]），并同步调节二维整数矩阵 $A, B \in \mathrm{Mat}_2(\mathbb{Z})$ 的整数分量，现场核对迹循环性 $\operatorname{tr}(AB) = \operatorname{tr}(BA)$、行列式乘性 $\det(AB) = \det(A)\det(B)$、双侧伴随恒等式 $A\operatorname{adj}(A) = \det(A)I$ 与普适凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = \mathbf{0}$（[@thm-ch16-mat2-cayley-hamilton]、[@ex-om-ch16-mat2-numeric-audit]）。
