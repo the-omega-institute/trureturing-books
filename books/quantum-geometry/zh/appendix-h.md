@@ -6,6 +6,8 @@
 
 遵循与[附录 E](appendix-e.md) 一致的三层认识论诚实契约（验证边界见[附录 C](appendix-c.md)）：以下五条核心定理全部对应所钉提交中经 Lean 4 内核检查的定理声明；各节配套的有限状态手算例与 H.6 节在同一泛螺线管上串联五条定理的综合算例均明确标定为**手工推导**，绝不将跨模块的实例化联系冒充为单条自动导出的总定理，亦不将代数核包含关系夸大为热力学时间箭头或有效重构算法。
 
+H.7 至 H.11 另收五节手工推导的技术证明，依次服务于[第 38.5 节](ch39-s13-single-cosmic-field-and-indra-net.md)、[第 38.13 节](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)、[第 39.20 节](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)、[第 38.2 节](ch39-s02-relations-as-entities.md)与[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)；它们不在上述五条 Lean 定理之列。
+
 ---
 
 ## H.1 完整未来轨迹的首坐标与当前读出恢复 {#sec-appendix-h-1}
@@ -331,3 +333,130 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 :::
 
 纵览从首坐标提取（[@thm-apph-current-readout]）、有限状态视界稳定化（[@thm-apph-finite-horizon-stability]）、极小预测商泛分解（[@thm-apph-predictive-minimal-quotient]）到螺线管隐藏纤维余循环（[@thm-apph-hidden-fiber-cocycle]）与历史账本核判据（[@thm-apph-ledger-recovery-kernel]）的五级代数阶梯，“有限观察者认识世界”的精确数学骨架已清晰呈现：在可见预测一侧，商化把一切同未来轨迹的状态无损压缩到极小记忆核上；在隐藏纤维一侧，每一本新增的历史账本都通过子群核交集把盲区向内挤压，而未被账本覆盖的高阶纤维相位则以余循环差的形式诚实地标记着已知与未知的边界。
+
+---
+
+## H.7 任意倾角余弦迭代的最优界、数据连续性与指数收敛判据 {#sec-appendix-h-7}
+
+本节为[§38.5.2](ch39-s13-single-cosmic-field-and-indra-net.md#sec-ch39-13-2) 的重珠互映方程证明三件事：统一误差界不能改进，不动点对数据的连续模最优，以及有限网上指数收敛的充要条件（手工推导）。
+
+记 $C(\mathrm{Net}, \mathbb{R})$ 为网 $\mathrm{Net}$ 上有界连续实函数的空间，配上确界范数；倾角 $\eta$ 取自其中，映射 $\mathcal{K} : C(\mathrm{Net}, \mathbb{R}) \to C(\mathrm{Net}, \mathbb{R})$ 不增大距离，$\mathcal{T}_\eta\Psi := \cos(\mathcal{K}\Psi + \eta)$。令 $D_1 = 2$、$D_{n+1} = 2\sin\frac{D_n}{2}$。若 $\lvert u - v\rvert \le d$，则 $\lvert\cos u - \cos v\rvert \le \varphi(d) := 2\sin\bigl(\tfrac12\min(d, \pi)\bigr)$；§38.5.2 由此得出 $\mathcal{T}_\eta$ 恰有一个不动点 $\Psi^*_\eta$，且对一切初态与一切 $n \ge 1$ 有 $\lVert\mathcal{T}_\eta^n\Psi - \Psi^*_\eta\rVert_\infty \le D_n \le \sqrt{12/(n+2)}$。以下的误差均指左端。
+
+界 $D_n$ 不能改进：在有限网 $\{0, 1, \dots, n\}$ 上取移位核 $(\mathcal{K}\Psi)(0) = \Psi(0)$、$(\mathcal{K}\Psi)(j) = \Psi(j-1)$，令 $\eta_1 = 0$ 而其余 $\eta_j = -\tfrac{\pi}{2}$，不动点为 $p_0 = 0$、$p_1 = 1$、$p_{j+1} = \sin p_j$（$j \ge 1$）。从 $\Psi(0) = \pi$、$\Psi(j) = p_j$（$j \ge 1$）出发，$n$ 步后第 $n$ 站的读数恰为 $-p_n$，误差正是 $2p_n = D_n$。因 $D_n \sim \sqrt{12/n}$，对一切倾角通用的指数速率并不存在；零倾角且 $\mathcal{K}$ 为平均算子时，[§38.5.2](ch39-s13-single-cosmic-field-and-indra-net.md#sec-ch39-13-2) 的压缩率 $\sin 1$ 要强得多。
+
+不动点对数据连续。设两组数据 $(\mathcal{K}, \eta)$、$(\mathcal{K}', \eta')$ 的不动点 $\Psi^*, \Psi'^*$ 相距 $d$，记 $\delta = \lVert(\mathcal{K}\Psi'^* + \eta) - (\mathcal{K}'\Psi'^* + \eta')\rVert_\infty$（同核时 $\delta = \lVert\eta - \eta'\rVert_\infty$）。上述余弦不等式给出 $d \le \varphi(d + \delta)$，即 $\delta \ge 2\arcsin\frac d2 - d$，因而 $d \le (24\delta)^{1/3}$。单点网上取恒等核即达到前一个不等式，所以指数 $\tfrac13$ 与常数 $24$ 都不能改进。
+
+何时仍是指数收敛？设网有限、$\mathcal{K}$ 为行随机矩阵，$\mathcal{K}_{xy} > 0$ 时连边 $x \to y$；闭连通类指其中各站沿边互相可达、又没有边通向类外的一组站。称一个闭连通类 $C$ 为**相干的**，若 $\cos\eta$ 在 $C$ 上处处为零，且取 $\sigma = -\sin\eta \in \{\pm1\}$ 后，沿 $C$ 内任一条路把除末站外各站的 $\sigma$ 相乘，乘积只依赖起点、终点与步数。**存在与初态无关的 $c$ 与 $q < 1$ 使误差对一切 $n \ge 1$ 不超过 $c\,q^n$，当且仅当没有相干的闭连通类。** 特别地，$\lVert\eta\rVert_\infty < \tfrac{\pi}{2}$ 时必为指数收敛；若 $\mathcal{K}$ 的矩阵元全为正，唯一的例外是 $\eta$ 模 $2\pi$ 恒等于 $\tfrac{\pi}{2}$ 或恒等于 $-\tfrac{\pi}{2}$（此时全网是唯一的类，两步路 $x \to z \to y$ 的符号积 $\sigma_x\sigma_z$ 须与 $z$ 无关，故 $\sigma$ 为常数）。
+
+先设无相干类。不动点处的导数为 $A = \operatorname{diag}(s)\mathcal{K}$，$s = -\sin(\mathcal{K}\Psi^*_\eta + \eta)$，故 $s_x^2 = 1 - \Psi^*_\eta(x)^2$。若 $Af = \lambda f$ 而 $\lvert\lambda\rvert = 1$，在 $\lvert f\rvert$ 取最大值的站上三角不等式处处取等，故 $\lvert s_x\rvert = 1$，且 $f$ 沿每条边 $x \to y$ 满足 $f(y) = \lambda s_x f(x)$。这些站含一个闭连通类，其上 $\Psi^*_\eta = \cos\eta = 0$、$s = \sigma$，于是符号积只依赖端点与步数，即该类相干，矛盾。故 $A$ 的谱半径小于 $1$，再由统一界 $D_n \to 0$，一切初态在同一步数内进入不动点的一个固定邻域，于是得到指数速率。反之设 $C$ 相干，则在 $C$ 上为零的函数经 $\mathcal{T}_\eta$ 仍在 $C$ 上为零，故 $\Psi^*_\eta|_C = 0$。在 $C$ 的每个循环类中取一个代表，令 $f_N(y)$ 为从代表走 $N$ 步到 $y$ 的符号积（$N$ 充分大时处处有定义，起点所在的循环类由 $y$ 与 $N$ 定出）。对每条边 $x \to y$ 有 $f_N(y) = \sigma_x f_{N-1}(x)$，而 $C$ 上 $\cos(u + \eta_x) = \sigma_x\sin u$，所以 $\Psi|_C = r f_N$ 一步变为 $(\sin r) f_{N-1}$，其中 $0 < r \le 1$。对给定的 $n$ 取 $N$ 足够大，$n$ 步后的误差便至少是 $r$ 的 $n$ 次迭代正弦，约为 $\sqrt{3/n}$，慢于任何指数。有限性不可去掉：网取正整数集 $\{1, 2, 3, \dots\}$、$\mathcal{K}$ 取恒等、$\eta_j = -\tfrac{\pi}{2} + \tfrac1j$ 时没有相干类，各站速率却趋于 $1$。
+
+---
+
+## H.8 有限封闭射线集的大小与成对读数判据 {#sec-appendix-h-8}
+
+本节为[§38.13.1](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md#sec-ch38-13-1) 证明有限观察者全集的尺寸定理与成对读数判据（手工推导）。
+
+对非零有理四元数的射线 $x, y, z \in \mathbb{QP}^3$，取 $[x, y, z] = x y^{-1} z$ 与射线读数 $\kappa_{\mathrm{ray}}(x, y) = \dfrac{\langle x, y\rangle^2}{\lVert x\rVert^2\lVert y\rVert^2}$，在 $(\mathbb{QP}^3)^K$ 上逐坐标运算与读数；集合**封闭**，指它对 $[\cdot, \cdot, \cdot]$ 封闭。要证的是：
+
+- 非空有限封闭集 $\mathcal{S} \subset (\mathbb{QP}^3)^K$ 的元素个数整除 $24^K$，各坐标读数只能取 $0, \tfrac14, \tfrac12, \tfrac34, 1$；$24^K$ 的每个正因子都会出现；
+- 任给非空 $F \subset (\mathbb{QP}^3)^K$，由它生成的封闭集有限，**当且仅当** $F$ 中任意两态的各坐标读数都属于这五个值。
+
+先看 $K = 1$。取 $o \in \mathcal{S}$，$H = o^{-1}\mathcal{S}$ 含 $1$、对乘法封闭且有限，因而是射影四元数群的子群，且 $\kappa_{\mathrm{ray}}(ox, oy) = \kappa_{\mathrm{ray}}(x, y)$。元素 $g$ 在三维纯四元数上的共轭作用以 $\chi(g) = 4\kappa_{\mathrm{ray}}(1, g) - 1$ 为迹；有限阶使 $\chi(g)$ 既是有理数又是代数整数，故 $g \ne 1$ 时 $\chi(g) \in \{-1, 0, 1, 2\}$，读数由此只剩五值。对每个 $k$，$\sum_{g \in H}\chi(g)^k$ 是 $\lvert H\rvert$ 的倍数（张量幂中不变量维数乘以 $\lvert H\rvert$），所以 $\sum_{g \in H}(\chi + 1)\chi(\chi - 1)(\chi - 2)$ 也是；此和只剩 $g = 1$ 一项，等于 $4\cdot3\cdot2\cdot1 = 24$。一般的 $K$ 逐坐标投影，$H$ 落在各投影的直积内。射线组 $\{i\}$、$\{1{+}i{+}j{+}k\}$、$\{1{+}i\}$、$\{3{+}i{+}j{+}k\}$、$\{1{+}i, j\}$、$\{1{+}i{+}j{+}k, i\}$、$\{1{+}i, 1{+}j\}$ 依次生成 $2, 3, 4, 6, 8, 12, 24$ 阶群，连同平凡群并取直积，即得 $24^K$ 的全部因子。
+
+成对判据的必要性已含在其中：生成的封闭集若有限，其中任意两态的读数都取这五值。再看充分性，同样逐坐标讨论，先设 $F$ 有限。为每条射线固定一个有理代表，记 $a_{xy} = 2\langle x, y\rangle/\lVert y\rVert^2$，则 $a_{xy}a_{yx} = 4\kappa_{\mathrm{ray}}(x, y) \in \mathbb{Z}$。循环乘积 $a_{x_1x_2}a_{x_2x_3}\cdots a_{x_lx_1}$ 与反向的乘积相等，故它是平方为整数的有理数，因而是整数。于是从固定的 $x_0$ 出发，全体向量 $a_{x_0x_1}\cdots a_{x_{l-1}x_l}\,x_l$ 在每个连通块（以 $\langle x, y\rangle \ne 0$ 连边）内生成一个格（系数乘上一条固定返程的非零乘积便成整数，故分母有界），关于 $F$ 中各射线的反射 $s_x$ 保持它；保持格与正定长度的群有限，这就是晶体学反射群的判据。而 $s_xs_y(z) = \dfrac{\lVert y\rVert^2}{\lVert x\rVert^2}\,(xy^{-1})\,z\,(y^{-1}x)$，故全体左因子 $xy^{-1}$ 在射影四元数群中生成有限群，由 $F$ 生成的封闭集正是它的一个陪集，至多 $24$ 个元素。$F$ 无限时对其有限子集用这一结论，得 $\lvert F\rvert \le 24$，矛盾。
+
+---
+
+## H.9 线性双帧映射的最长周期与环上移位的双带拆分 {#sec-appendix-h-9}
+
+本节证明[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)中关于双帧线性演化的两条结论：$d$ 根轴时周期上限 $2^{d+1}-1$ 何时取到，以及环上的双帧移位何时拆成两条互不相干的传送带。
+
+两部分都在 $\mathbb F_2$ 上进行，$\oplus$ 是逐位异或，也用于映射逐点相加。对二元 $d\times d$ 矩阵 $A$，$T_A(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus A\mathbf n)$ 是 $\mathbb F_2^{2d}$ 上的可逆线性映射，$T_A^{-1}(\mathbf p,\mathbf n)=(\mathbf n\oplus A\mathbf p,\mathbf p)$。
+
+**周期上限。** 每个方阵都有可逆对称矩阵 $B$ 使 $BA=A^{\mathsf T}B$（O. Taussky 与 H. Zassenhaus, "On the similarity transformation between a matrix and its transpose", *Pacific J. Math.* **9** (1959), 893–896，定理 1，[DOI](https://doi.org/10.2140/pjm.1959.9.893)，`文献结果`）；$T_A$ 于是保持 $\mathbb F_2^{2d}$ 上的非退化交错形式 $\omega\bigl((\mathbf p,\mathbf n),(\mathbf p',\mathbf n')\bigr)=\mathbf p^{\mathsf T}B\mathbf n'+\mathbf n^{\mathsf T}B\mathbf p'$。由 P. Spiga 对特征 $2$ 有限辛群最大元素阶的确定，$T_A$ 的阶不超过 $2^{d+1}-1$（`文献结果`，未在本书形式化；*Comm. Algebra* **43**，1417–1434，2015，[arXiv:1302.0359](https://arxiv.org/abs/1302.0359)，定理 1.1 与引理 2.3）。要证的是：存在 $A$ 使某态的周期为 $2^{d+1}-1$，当且仅当 $d+1$ 是 $2$ 的幂（`手工推导`，其中只用到上述文献结果）。
+
+先证充分性。$d+1=2^k$ 时，对 $m=1,2,4,\dots,2^{k-1}$ 各取一个阶为 $2^m+1$ 的 $\lambda$，则 $\zeta=\lambda+\lambda^{-1}$ 在 $\mathbb F_2$ 上的次数为 $m$。令 $A$ 为这些 $\zeta$ 的极小多项式的友矩阵的直和，它的阶数为 $1+2+\cdots+2^{k-1}=d$。各个 $2^m+1$ 两两互素，乘积是 $2^{2^k}-1=2^{d+1}-1$，次数为 $m$ 的块上，$\lambda$ 在 $\mathbb F_2$ 上的次数是 $2m$，等于该块的维数，所以该块没有真不变子空间，每个非零态的周期都是 $2^m+1$；每个分量都不为零的态便以这个乘积为周期。
+
+再证必要性。若某态的周期为 $2^{d+1}-1$，它就是映射 $T_A$ 的阶。阶为奇数使 $T_A$ 半单，$T_A\oplus T_A^{-1}$ 也半单，它把 $A$ 同时作用于两帧，所以 $A$ 半单。$A$ 的一个 $m$ 次不可约分量给出 $T_A$ 的特征值 $\lambda$，满足 $\lambda+\lambda^{-1}=\zeta\in\mathbb F_{2^m}^\times$，$\lambda$ 的阶整除 $2^m-1$ 或 $2^m+1$。$A$ 没有零分量，因为 $T_A$ 在零分量上只是对调两帧，阶为 $2$。所以 $T_A$ 的阶是各个 $\lambda$ 的阶的最小公倍数，前一种 $\lambda$ 的阶小于 $2^m$。
+
+把后一种 $m$ 按所含 $2$ 的幂次 $v$ 分类，同类的各个 $2^m+1$ 有不小于 $3$ 的公因子，所以阶至多为 $2^d\prod_v(1+2^{-m_v})$，$m_v$ 是第 $v$ 类中最小的次数。令 $k$ 为使 $m_k=2^k$ 不成立的最小指标，$u=2^{-2^k}$，前 $k$ 个因子之积是 $2(1-u)$，且 $d\ge2^k-1$。
+
+若没有别的类，则 $2^{d+1}u\le1$，$d+1=2^k$。若还有别的类，第 $k$ 类若出现则 $m_k\ge3\cdot2^k$，因子至多 $1+u^3$；更高各类的因子之积小于 $1/(1-u^2)$。乘积因此不超过 $2(1-u)(1+u^3)/(1-u^2)=2(1-u+u^2)$，于是 $2^{d+1}u(1-u)\le1$，$d\le2^k$；但别的类中次数至少为 $2^{k+1}$，$d\ge2^k-1+2^{k+1}$，矛盾。
+
+**环上的双带拆分（`手工推导`）。** 取 $N$ 格的环，$S$ 为单向循环移位 $(S\mathbf v)_i=v_{i+1}$，$T=T_S$，即 $T(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus S\mathbf n)$。要证的是：$T$ 经 $\mathbb F_2$ 线性坐标变换，等同于长度为 $N$ 与 $N+2$ 的偶重字上各转一格的两条带，当且仅当 $N=2^m-1$；这时每个单比特初态的最小周期恰为 $N(N+2)=4^m-1$。
+
+令 $S$ 同时作用于两帧，则 $S=T\oplus T^{-1}$，由 $S^N=1$ 得 $g_N(T)=0$，$g_N(x)=(x^2+1)^N+x^N$。单比特态的轨道张成的子空间对 $T$ 与 $T^{-1}$ 不变，因而对 $S$ 不变；$S$ 轮换同一帧里的单比特态，$T(\mathbf v,\mathbf 0)=(\mathbf 0,\mathbf v)$ 联系两帧，故它就是整个 $2N$ 维空间。所以 $g_N$ 是 $T$ 的最小多项式，也是特征多项式，单比特态的周期等于 $T$ 的阶。
+
+长为 $L$ 的偶重字上，旋转的最小多项式与特征多项式都是 $b_L=(x^L+1)/(x+1)$。在 $\mathbb F_2$ 上，$(x+1)^2g_N=(x^2+1)^{N+1}+x^{N+2}+x^N$ 等于 $(x^N+1)(x^{N+2}+1)$，当且仅当 $(x^2+1)^{N+1}=x^{2N+2}+1$，即 $N+1$ 是 $2$ 的幂。所以拆分要求 $N=2^m-1$。
+
+反过来，此时 $N$ 为奇数，$b_N$ 与 $b_{N+2}$ 互素，两条带的直和也由一个向量生成，最小多项式同为 $g_N$，故与 $T$ 共轭；它的阶是互素的 $N$ 与 $N+2$ 之积。
+
+---
+
+## H.10 黄金读数在第几级分开两数 {#sec-appendix-h-golden-readout-levels}
+
+第 $l$ 级读数 $\lfloor\varphi^l x\rfloor$ 只看得见 $x$ 落在哪一格 $[m/\varphi^l,(m+1)/\varphi^l)$。只有有限级读数的观察者，读到第几级才保证能把两数分开？本节证明[§38.2](ch39-s02-relations-as-entities.md)中黄金读数图之后的几句话（`手工推导`）。其中 $\varphi=(1+\sqrt5)/2$，$L_n$ 是卢卡斯数：$L_0=2$，$L_1=1$，$L_{n+1}=L_n+L_{n-1}$。要证的是：
+
+- 设 $0\le a<b$。若 $\varphi^l(b-a)\ge1$，第 $l$ 级分开两数；对任何 $l$，常数 $1$ 都不能再小，即使把前面各级一并用上；
+- 若还有 $b<1$、$b\ge\varphi^{-l}$，则 $\varphi^l(b-a)\ge\varphi^2/3$ 就保证第 $l$ 级或更早的某一级分开两数；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的；
+- $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种。
+
+把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便成为 $m\varphi^j$（$0\le j\le l$，$m\ge 1$），$[0,1)$ 成为 $[0,\varphi^l)$。小于 $\varphi^l$ 的 $m\varphi^j$ 必有 $j<l$，所以在这一段里可以允许一切 $j\ge 0$。不同 $j$ 的格界互不重合，因为 $\varphi$ 的非零整数次幂是无理数。若两数在第 $l$ 级及以前都不分开，它们就同在相邻两条格界之间的一个半开区间里。由取整即知，差至少为一格时第 $l$ 级必分开；取 $a=0$ 并让 $b$ 从下方趋于 $\varphi^{-l}$，可见常数 $1$ 不能再小。
+
+*上界。* 取 $n\ge 1$。Rayleigh（1894，§92a）指出：$0<x<1$ 为无理数时，任意两个相邻正整数之间恰有一个形如 $m/x$ 或 $m/(1-x)$ 的数。取 $x=1/\varphi$，则 $1-x=1/\varphi^2$，于是 $(n,n+1)$ 内恰有一个 $c=m\varphi^i$，$i\in\{1,2\}$。设 $c$ 到较近端点 $p\in\{n,n+1\}$ 的距离为 $t$，并记 $\beta=1/(3\varphi^2)$，则 $1-\beta=\varphi^2/3$。若 $t\ge\beta$，每一段至多长 $1-\beta$。若 $t<\beta$，记斐波那契数 $F_1=F_2=1$。对与 $i$ 同奇偶的 $j\ge i$，由 $\varphi^{-j}=(-1)^{j+1}(F_j\varphi-F_{j+1})$ 得 $\varphi^{-j}-F_j\varphi^{-i}\in\mathbb{Z}$，因此 $p+F_j\varphi^{j-i}(c-p)$ 是 $\varphi^j$ 的整数倍。这些点与 $c$ 在 $p$ 的同一侧，到 $p$ 的距离为 $r_jt$，$r_j=F_j\varphi^{j-i}$，相邻两个之比 $r_{j+2}/r_j=\varphi^2F_{j+2}/F_j$ 大于 $1$ 且不超过 $3\varphi^2$。取满足 $r_Jt<1$ 的最大 $J$，则 $r_Jt\ge\beta$。于是 $p$ 到 $c$ 的一段短于 $\beta$，相邻两点之间的一段短于 $1-\beta$，最后一段至多长 $1-\beta$。各段长都属于 $\mathbb{Z}[\varphi]$，而 $\varphi^2/3=(1+\varphi)/3$ 不属于它，所以每一段都严格短于 $\varphi^2/3$。条件 $b\ge\varphi^{-l}$ 排除了紧靠 $0$ 的第一格，结论得证。
+
+*常数最小。* 设 $M\equiv 6\pmod 8$。卢卡斯数模 $3$ 以 $8$ 为周期，依次为 $2,1,0,1,1,2,0,2$，故 $3\mid L_M$。取 $n+1=L_M/3$ 与 $l=M-2$，此时 $n+1<\varphi^l$。对 $0\le j<M$ 有 $L_M\varphi^{-j}=L_{M-j}-(-1)^j\varphi^{j-M}+\varphi^{-M-j}$。若 $j\ge 1$ 且某个 $m\varphi^j$ 落在 $(n,n+1)$ 内，则 $j\le M-3$，它到 $n+1$ 的距离 $s$ 等于 $\varphi^j$ 乘 $L_M\varphi^{-j}/3$ 的小数部分。当 $3\nmid L_{M-j}$ 时，小数部分至少为 $(1-\varphi^{-3})/3>0.254$，由 $s<1$ 得 $j\le 2$。当 $3\mid L_{M-j}$ 时，$j$ 是 $4$ 的倍数且 $M-j\ge 6$，小数部分大于 $0.98$，$s>1$，矛盾。取 $j=2$，由 $L_{M-2}\equiv 1\pmod 3$ 得 $s=\frac{\varphi^2}{3}(1-\sqrt5\,\varphi^{-M})$；由 $(n,n+1)$ 内只有一条 $j\in\{1,2\}$ 的格界，这就是其中唯一的格界。因此 $n+1$ 左侧有一段长为 $s$ 的空当，令 $M\to\infty$ 即知 $\varphi^2/3$ 不能再小。
+
+*读数串的个数。* 各级读数都随 $x$ 不减，不同的格给出不同的读数串。$[0,1)$ 内部没有第 $0$ 级的格界，第 $l\ge 1$ 级有 $\lfloor\varphi^l\rfloor$ 条，且彼此不重合，所以第 $0$ 至 $N$ 级共有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor$ 种读数串。由 $L_l=\varphi^l+(-1/\varphi)^l$，$l$ 为奇数时 $\lfloor\varphi^l\rfloor=L_l$，$l\ge 2$ 为偶数时 $\lfloor\varphi^l\rfloor=L_l-1$；再用 $\sum_{l=1}^{N}L_l=L_{N+2}-3$ 即得 $L_{N+2}-2-\lfloor N/2\rfloor$。这个数列收录于 OEIS A020956（下标为 $N+1$）。
+
+文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956).
+
+## H.11 旋转不变扩散的自主投影与平衡律分类 {#sec-appendix-h-autonomous-projection}
+
+本节证明[§39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-projected-diffusion-memory)中的分类：只看旋转不变扩散的一部分坐标，这些坐标何时能自行预测未来（手工推导）。
+
+**设定。** 取整数 $1\le k<d$，$Px=(x_1,\dots,x_k)$，$r=|x|$，扩散的生成元为
+
+$$
+Lf=c(r)\,x\cdot\nabla f+\tfrac12\sum_{i,j}\bigl[a(r)\delta_{ij}+b(r)x_ix_j\bigr]\partial_i\partial_jf .
+$$
+
+漂移 $c(r)x$ 与协方差 $\Sigma=a(r)I+b(r)xx^{\mathsf T}$ 在 $\mathbb R^d$ 上连续，$\Sigma$ 处处正定。设 $X$ 是以 $\pi$ 为平衡律的时齐平稳马尔可夫过程，路径连续，且对每个 $\varphi\in C_c^\infty(\mathbb R^d)$，$\varphi(X_t)-\varphi(X_0)-\int_0^tL\varphi(X_s)\,ds$ 是鞅。设 $\pi$ 旋转不变，或有几乎处处为正的密度。记 $T_tg(x)=\mathbb E[g(X_t)\mid X_0=x]$。要证下面两条等价：
+
+1. 对一切 $t>0$ 与有界可测的 $g$，$T_t(g\circ P)$ 几乎处处只依赖 $Px$；
+2. $a,b,c$ 都是常数，$a>0$，$b\ge0$，$2c<b$，且 $\pi$ 在 $b=0$ 时是高斯律 $N(0,\sigma^2I)$，$\sigma^2=a/(-2c)$，在 $b>0$ 时是密度正比于 $(a+br^2)^{-(n+d)/2}$ 的 Student 律，自由度 $n=1-2c/b$。
+
+满足 2 中不等式的每组常数都出现，条件 2 又不含 $k$，所以一个投影自主演化，每个秩的正交投影便都自主演化。$X$ 可逆时，第 1 条还等价于 $PX$ 在自身历史下是马尔可夫过程，这由 [@rem-ch39-projected-diffusion-memory] 的三时刻恒等式得到。
+
+**径向律。** 先设 $\pi$ 旋转不变，记 $m$ 为 $|x|$ 在 $(0,\infty)$ 上的分布，$A=a+br^2$，$\beta=cr+(d-1)a/(2r)$。对径向的 $\varphi$ 有 $L\varphi=\tfrac12A\varphi''+\beta\varphi'$。平稳性 $\int L\varphi\,d\pi=0$ 在分布意义下给出 $\tfrac12(Am)'-\beta m=C_0$，$C_0$ 为常数。于是 $Am$ 局部有界变差，$m$ 有局部有界的密度，$v=Am$ 局部利普希茨。取在原点附近恒为一的径向 $\varphi\in C_c^\infty(\mathbb R^d)$，得 $C_0=0$。所以 $v'=(2\beta/A)v$，$v$ 或恒为零，或处处为正。恒为零时 $\pi$ 集中于原点，而 $\int L\varphi\,d\pi=\tfrac12\Sigma(0):\nabla^2\varphi(0)$ 不恒为零，矛盾。故 $\pi$ 在原点以外有处处为正的密度 $p$，$v$ 正比于 $Ar^{d-1}p$。在 $\pi$ 的两种假设下，$\pi$ 零测集都是勒贝格零测集。
+
+**由第 1 条到常系数。** 对 $\pi$ 几乎每个起点 $x$，条件律 $\mathbb P_x$ 下上述过程对所有 $\varphi$ 同时是鞅，因为可取一族可数稠密的 $\varphi$。令 $\tau$ 为首次离 $x$ 达单位距离的时刻。取在该单位球上等于 $|w-x|^2$ 与 $|w-x|^4$ 的测试函数，球上有 $L|w-x|^2\le C$、$L|w-x|^4\le C|w-x|^2$，所以
+
+$$
+\mathbb E_x|X_{t\wedge\tau}-x|^2\le Ct,\qquad
+\mathbb P_x(\tau\le t)\le\mathbb E_x|X_{t\wedge\tau}-x|^4\le\tfrac12C^2t^2 .
+$$
+
+设 $f\in C_c^\infty(\mathbb R^k)$，$F=f\circ P$，$\widetilde F\in C_c^\infty(\mathbb R^d)$ 在该球上等于 $F$。两者沿路径只在 $\tau\le t$ 时可能不同，故 $T_tF(x)-F(x)-\mathbb E_x\int_0^tL\widetilde F(X_s)\,ds=O(t^2)$，除以 $t$ 并令 $t\to0$ 得极限 $LF(x)$。沿 $t=1/j$ 取极限，第 1 条使 $LF$ 几乎处处只依赖 $y=Px$。
+
+令 $f$ 在 $|y|<1$ 上依次等于 $y_1$ 与 $y_1^2$。前者给出 $c(r)y_1$，后者减去 $2c(r)y_1^2$ 后给出 $a(r)+b(r)y_1^2$，两者在 $|y|<1$ 时几乎处处只依赖 $y$。由富比尼定理，对几乎每个 $y$，隐藏坐标改变时 $r$ 取遍 $(|y|,\infty)$ 的几乎所有值，这里用到 $k<d$。取 $y_1\ne0$ 且 $y\to0$，知 $c$ 为常数。取 $y_1^2$ 不同的两个 $y$ 相减，知 $b$ 在 $r$ 大于两者长度时为常数，$a$ 随之为常数，再令两点都趋于零。正定性给出 $a>0$、$b\ge0$。这一步对 $k=1$ 同样有效。
+
+**解出平衡律。** 仍设 $\pi$ 旋转不变。系数为常数时，$v'=(2\beta/A)v$ 化为 $(a+br^2)p'=(2c-(d+1)b)\,r\,p$，解正比于 $e^{cr^2/a}$（$b=0$）或 $(a+br^2)^{-(n+d)/2}$（$b>0$，$n=1-2c/b$）。前者可积当且仅当 $c<0$，后者可积当且仅当 $n>0$，合起来就是 $2c<b$。同一方程说明概率流 $cxp-\tfrac12\operatorname{div}(\Sigma p)$ 处处为零，分部积分得 $\int L\varphi\,p\,dx=0$。若 $\pi$ 在原点另有质量 $m_0$，则 $\tfrac12m_0\,\Sigma(0):\nabla^2\varphi(0)=0$ 对一切 $\varphi$ 成立，故 $m_0=0$。
+
+**线性方程。** 设 $a>0$、$b\ge0$、$2c<b$ 为常数，取 Itô 方程 $dX=cX\,dt+\sqrt a\,dW+\sqrt b\,X\,dB$，$B$ 是独立于 $W$ 的一维布朗运动。它的生成元是 $L$，解为
+
+$$
+X_t=E_tx+M_t,\qquad E_t=e^{(c-b/2)t+\sqrt b\,B_t},\qquad M_t=\sqrt a\int_0^t\frac{E_t}{E_s}\,dW_s .
+$$
+
+给定 $B$ 时，$M_t$ 是协方差为 $a\int_0^t(E_t/E_s)^2ds\,I$ 的高斯向量，其中的积分与 $V_t=\int_0^tE_u^2du$ 同分布。因 $t^{-1}\log E_t\to c-b/2<0$，有 $E_t\to0$、$V_\infty<\infty$，所以从任意起点出发，$X_t$ 依分布收敛到 $\sqrt{aV_\infty}\,G$ 的律 $\nu$，$G$ 是独立的标准高斯向量。$\nu$ 旋转不变，且对该方程的半群 $S_t\varphi(x)=\mathbb E\,\varphi(E_tx+M_t)$ 不变，而 Itô 公式给出 $S_t\varphi-\varphi=\int_0^tS_sL\varphi\,ds$（$\varphi\in C_c^\infty$），对 $\nu$ 积分得 $\int L\varphi\,d\nu=0$，所以由上一段它就是第 2 条中的律。投影 $PX$ 满足同形的 $k$ 维方程，$S_t(g\circ P)(x)=\mathbb E\,g(E_tPx+PM_t)$ 只依赖 $Px$。
+
+**常系数时过程唯一。** 设 $\varphi\in C_c^\infty(\mathbb R^d)$ 的支撑在 $|x|\le K$ 内，$u_t=S_t\varphi$。在期望内求导，$\nabla u_t=\mathbb E[E_t\nabla\varphi(X_t)]$，二阶导数类似。$E_t$ 的各阶矩有限，而在 $\varphi(X_t)\ne0$ 处 $|E_tx|\le K+|M_t|$，所以 $u_t$、$\nabla u_t$、$\nabla^2u_t$、$x\cdot\nabla u_t$ 与 $\sum x_ix_j\partial_i\partial_ju_t$ 对 $x$ 有界，对有限时段内的 $t$ 一致；对 $u_t$ 用 Itô 公式，并注意 $S_hu_t=u_{t+h}$，得 $\partial_tu_t=Lu_t$。取截断 $\chi_R(x)=\chi(|x|/R)$，$\chi$ 光滑，在 $[0,1]$ 上为一、在 $2$ 以外为零，则 $L(u_t\chi_R)-\chi_RLu_t$ 对 $R$ 一致有界，且在 $|x|<R$ 上为零。
+
+由此得两个结论。其一，对以 $L$ 为生成元的鞅问题的任一从 $x$ 出发的解，$\mathbb E_x[u_{t-s}(X_s)]$ 对 $s\in[0,t]$ 的导数是 $\mathbb E_x[(\partial_su_{t-s}+Lu_{t-s})(X_s)]=0$，所以 $\mathbb E_x\varphi(X_t)=S_t\varphi(x)$，即 $T_t=S_t$。第 2 条因而推出第 1 条。其二，对任一平稳概率 $\pi$，令 $R\to\infty$ 得 $\int Lu_t\,d\pi=0$，故 $\int S_t\varphi\,d\pi$ 与 $t$ 无关，再令 $t\to\infty$ 得 $\int\varphi\,d\pi=\int\varphi\,d\nu$，平稳律唯一。
+
+以 $\nu$ 为平衡律的这个过程还是可逆的，所以满足 §39.2 的全部条件。概率流为零，故光滑的 $g,h$ 中只要有一个具紧支撑，就有 $\int g\,Lh\,d\nu=-\tfrac12\int\nabla g\cdot\Sigma\nabla h\,d\nu$。取 $\varphi,\psi\in C_c^\infty(\mathbb R^d)$，$0\le s\le t$，记 $u=S_s\varphi$、$w=S_{t-s}\psi$，则 $\int(w\,Lu-u\,Lw)\chi_R\,d\nu=-\tfrac12\int(w\,\Sigma\nabla u-u\,\Sigma\nabla w)\cdot\nabla\chi_R\,d\nu$。由上面的有界性，右端不超过 $\nu(|x|>R)$ 的常数倍，随 $R\to\infty$ 趋于零。于是 $\int S_s\varphi\,S_{t-s}\psi\,d\nu$ 不依赖 $s$，比较 $s=0$ 与 $s=t$ 得 $\int\varphi\,S_t\psi\,d\nu=\int\psi\,S_t\varphi\,d\nu$。
+
+最后处理 $\pi$ 只有几乎处处为正的密度、未假设旋转不变的情形。常系数已由上文得到，$L$ 与旋转对易，$\pi$ 对正交群的平均仍平稳且旋转不变，由此得 $2c<b$，再由平稳律唯一得 $\pi=\nu$。证毕。
+
+**矩。** Student 律的单个坐标在无穷远处的密度与 $|y|^{-n-1}$ 同阶，$q$ 阶绝对矩有限当且仅当 $q<n$。所以一个坐标的各阶矩都有限时，$b=0$，平衡律是高斯律。$n>4$ 时，$\mu_4/\mu_2^2=3(n-2)/(n-4)>3$。

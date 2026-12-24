@@ -56,6 +56,8 @@
 **两个不同的数，迟早在某一级黄金读数上分开。** 从上到下是读数级 $l = 0, \dots, 7$：每一行里青色的格子是 $[n/\varphi^l, (n+1)/\varphi^l)$，$n = \lfloor\varphi^l x\rfloor$，墨色竖线是 $a = 0.50$ 与 $b = 0.55$，右边两列是两数读数的齐肯多夫字。$l \le 4$ 时两数同在一格、字也相同；从 $l = 5$ 起一条品红的格界落在两数之间，两个字从此不同。证明里的保证是 $\varphi^l(b - a) \ge 2$ 的那一级（这里是 $l = 8$）一定分开，实际分得更早。这正是 [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] 第 2 款：读出线程相同的两个数必相等。
 :::
 
+分开的那一级还能估得更准（`手工推导`）。设 $0 \le a < b$。只要 $\varphi^l(b-a) \ge 1$，第 $l$ 级本身就分开两数。若把前面各级的读数一并用上，则当 $b < 1$、$b \ge \varphi^{-l}$ 且 $\varphi^l(b-a) \ge \varphi^2/3 \approx 0.873$ 时，两数在第 $l$ 级或更早已经分开；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的。关键在于 $1/\varphi + 1/\varphi^2 = 1$：按瑞利给出的命题（Rayleigh 1894，§92a；又见 Beatty 1926），第 $l \ge 2$ 级的每一格，除紧靠 $0$ 的第一格外，内部恰好落进前两级的一条格界；这条格界若离格的一端太近，更早各级的格界会接着向另一端铺开，使留下的每一段都短于 $\varphi^2/3$ 格。图中的两数由此保证在第 $6$ 级或更早分开，实际是第 $5$ 级。数一数格界还可知道，$[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor = L_{N+2}-2-\lfloor N/2\rfloor$ 种，其中 $L_n$ 是卢卡斯数（$L_0=2$，$L_1=1$，$L_{n+1}=L_n+L_{n-1}$）。完整证明见[附录 H.10](appendix-h.md#sec-appendix-h-golden-readout-levels)。
+
 现在，请把 [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] 的三束强光聚焦回我们的切投模型集宇宙（`MODEL`（模型诠释）），见证全书教学脚手架的一次彻底倒转！
 
 在前面几章里，为了照顾初学者的几何直觉，我们曾采用“先晶后刀”的叙述次序：仿佛虚空里先静静摆着一座六维整数母晶格 $\mathbb{Z}^6 \hookrightarrow \mathbb{R}^6 = E_\parallel^3 \oplus E_\perp^3$，然后观察者的黄金切投平面像一把锋利的钢刀切进去，切出满天 Delone 模型集星辰。此刻，站在 [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] 的峰顶回望，真相恰恰颠倒过来——**无刀则无晶，关系即实体！**
