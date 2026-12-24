@@ -55,7 +55,7 @@
    三轴轮换只是环的一个特例。取 $N$ 格的环，$S$ 为单向循环移位 $(S\mathbf v)_i=v_{i+1}$，仍令 $T(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus S\mathbf n)$。当 $N=2^m-1$ 时，每个单比特初态的最小周期恰为 $N(N+2)=4^m-1$，$N=3$ 给出 $3\cdot5=15$，$N=7$ 给出 $63$。这时 $T$ 经一次 $\mathbb F_2$ 线性坐标变换，等同于两条互不相干的传送带：长度为 $N$ 与 $N+2$ 的偶重字，每拍各转一格。能这样拆开的 $N$ 也只有 $2^m-1$（`手工推导`）。两条带是换坐标后的图像，不是三轴原胞里的槽位。关键是在 $\mathbb F_2$ 上 $(x+1)^2\bigl((x^2+1)^N+x^N\bigr)=(x^N+1)(x^{N+2}+1)$ 当且仅当 $N+1$ 是 $2$ 的幂；完整证明见[附录 H.9](appendix-h.md#sec-appendix-h-9)。
 
 3. **$2 + 1 = 3$ 正交分解下沿传播射线 $\mathbf{k} = (0,0,1)$ 的互补四分圆弧 $(\mathbf{E}, \mathbf{B})$ 横波步进与恒定坡印廷能流（`手工推导` / `NUM` + `MODEL`）**：
-   作为与 `15` 拍布尔状态空间波互补的独立离散矢量见证（二者若作直积同步推进则周期为 $\operatorname{lcm}(15,4) = 60$，并不主张存在从 `15` 环到 `4` 环的保相商投影），沿任意选定传播射线轴 $\mathbf{k} = (0, 0, 1) \in \mathbb{Z}^3$，按[§29.14](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)与[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)的三维霍奇—正交 $2 + 1 = 3$ 分解（`2` 维横偏振平面加 `1` 维纵传播轴），极小圆弧 $90^\circ$ 四分周互感步进 $\mathcal{Q}_{\perp}(\mathbf{E}, \mathbf{B}) := (-\mathbf{B}, \mathbf{E})$（右手约定下绕 $+\mathbf{k}$ 作 $-90^\circ$ 横截面空间旋转；反向 $+90^\circ$ 步进 $(\mathbf{B}, -\mathbf{E})$ 同样保持正向能流，此处固定选定手性分支 $\mathcal{Q}_{\perp}$）从整基矢量 $\mathbf{E}_0 = (1, 0, 0),\; \mathbf{B}_0 = (0, 1, 0)$ 出发生成精确四相横波循环：
+   作为与 `15` 拍布尔状态空间波互补的独立离散矢量见证（二者若作直积同步推进则周期为 $\operatorname{lcm}(15,4) = 60$；从 `15` 环到 `4` 环的保相商投影并不存在：每拍进一相的映射走完 `15` 拍须回到原相，这要求 $4\mid15$，`手工推导`），沿任意选定传播射线轴 $\mathbf{k} = (0, 0, 1) \in \mathbb{Z}^3$，按[§29.14](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)与[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)的三维霍奇—正交 $2 + 1 = 3$ 分解（`2` 维横偏振平面加 `1` 维纵传播轴），极小圆弧 $90^\circ$ 四分周互感步进 $\mathcal{Q}_{\perp}(\mathbf{E}, \mathbf{B}) := (-\mathbf{B}, \mathbf{E})$（右手约定下绕 $+\mathbf{k}$ 作 $-90^\circ$ 横截面空间旋转；反向 $+90^\circ$ 步进 $(\mathbf{B}, -\mathbf{E})$ 同样保持正向能流，此处固定选定手性分支 $\mathcal{Q}_{\perp}$）从整基矢量 $\mathbf{E}_0 = (1, 0, 0),\; \mathbf{B}_0 = (0, 1, 0)$ 出发生成精确四相横波循环：
 
    $$
    \begin{aligned}
@@ -66,6 +66,8 @@
    $$
 
    在全部 `4 / 4` 个四分圆弧相位上，电场与磁场严格正交横截于射线方向，能量模方和 $\lVert\mathbf{E}_m\rVert^2 + \lVert\mathbf{B}_m\rVert^2 \equiv \mathbf{2}$ 与自然单位（$c = \mu_0 = 1$）有向坡印廷通量 $\mathbf{E}_m \times \mathbf{B}_m \equiv (0, 0, 1) = +\mathbf{k}$ 分毫不差恒定守恒（`NUM`）：电场变化生磁、磁场变化生电，**光在模型本相上即为自维持正交横波**（`MODEL`）！
+
+   这种步进的余地很小：常系数混合 $(\mathbf{E},\mathbf{B})\mapsto(a\mathbf{E}+b\mathbf{B},\,c\mathbf{E}+d\mathbf{B})$ 对一切场都保持 $\mathbf{E}\times\mathbf{B}$ 与 $\lVert\mathbf{E}\rVert^2+\lVert\mathbf{B}\rVert^2$，当且仅当 $a=d=\cos\theta$、$c=-b=\sin\theta$（充分性见[@thm-ch34-maxwell-rainich-square-and-dec-4d]），而对这里等长且正交的初态，只要一步保持两者就已推出这一形式（`手工推导`）。这类旋转的系数若为有理数，能让非零场回到原处的只有恒等、整体反号与正反两个四分之一转，周期为 `1`、`2`、`4`，其余有理旋转下非零场永不复返：旋转为有限阶时，$2\cos\theta$ 是有理的代数整数，因而是整数，而 $\cos\theta=\pm\tfrac12$ 会使 $\sin\theta$ 成为无理数（`手工推导`）。只对个别场守恒则不够：$\mathbf{E}=(1,1,0)$、$\mathbf{B}=(0,1,1)$ 在 $(\mathbf{E},\mathbf{B})\mapsto(-\mathbf{B},\,\mathbf{E}-\mathbf{B})$ 下以 `3` 步为周期，两个量也始终不变（`手工推导`）。
 
 ::: {.viz src="omnipresent-light-wave-time-indras-net-sandbox" preset="minimal-arc-90deg-transverse-eb-poynting-wave" height="500"}
 互补四相四分之一转正交横波（`NUM` / `MODEL`）：沿竖直紫色“光线 k”箭头 $(0, 0, 1)$，青色“电场 E”与品红“磁场 B”正交箭头及横向双螺旋按 $(\mathbf{E}, \mathbf{B}) \mapsto (-\mathbf{B}, \mathbf{E})$ 循四分圆弧步进（静态帧停于第 `1 / 4` 步 $-90^\circ$ 相位，$\mathbf{E} = (0, -1, 0)$、$\mathbf{B} = (1, 0, 0)$，琥珀标记置于 $\mathbf{E}$ 矢端），沿时间轴 `0°`、`−90°`、`−180°`、`−270°` 四步相位（完整实验室另设直接相位比较按钮）恒保能流方向 $\mathbf{E} \times \mathbf{B} = (0, 0, 1)$。
