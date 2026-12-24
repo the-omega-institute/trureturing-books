@@ -12,7 +12,7 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
-G.7 至 G.10 另收四节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)；它们不在上述五条 Lean 定理之列。
+G.7 至 G.11 另收五节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -355,7 +355,7 @@ $$
 
 ## G.7 有限方向集上的链式最小值与限高复合的可达射线 {#sec-appendix-g-7}
 
-本节证明[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)的两条结论：每侧设置数固定时链式量 $I_n^{(1)}$ 的精确最小值，以及只限制每一步的高度时能到达的射线与它们的高度界。
+本节证明[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)的三条结论：每侧设置数固定时链式量 $I_n^{(1)}$ 的精确最小值，只限制每一步的高度时平面上能到达的射线与它们的高度界，以及 $\mathbb{QP}^3$ 上能到达的射线与步数律。
 
 **链式最小值（`手工推导`）。** 设同一平面内可用的偏振方向组成有限集 $D$，对取正交方向封闭；把相差 $90^\circ$ 的方向视为同一个，得到长 $\pi/2$ 的圆周上的 $N$ 个点。从中取 $k$ 个点，相邻间隔为 $g_1,\dots,g_k$，$\sum_jg_j=\pi/2$，以 $V(k)$ 记 $\sum_j\sin^2g_j$ 在所有取法下的最小值。每侧 $n$ 个设置的链是 $D$ 中允许重复的 $2n$ 个方向 $x_0,\dots,x_{2n-1}$，$I_n^{(1)}=\sum_{i=1}^{2n-1}\sin^2(x_i-x_{i-1})+\cos^2(x_{2n-1}-x_0)$，末项是收尾一对通过的比例。要证的是：$I_n^{(1)}$ 的最小值恰为 $V(\min(2n,N))$；并且 $V(1)=1$，$N\ge2$ 时 $V(2)=1$，此后 $V(2)>V(3)>\cdots>V(N)$。
 
@@ -372,6 +372,24 @@ $$
 反过来，互素的 $P+Qi$ 分解为单位、至多一个 $1+i$ 和若干 $a\pm bi$，每个因子都是一步。$(a+bi)(a-bi)=p$ 使两个共轭因子互为逆元，而 $(1+i)^4=-4$，所以由分解唯一，全部能到达的射线构成群 $\mathbb Z/4\times\mathbb Z^r$：$[1:1]$ 生成 $\mathbb Z/4$，每个 $p\in\mathcal P(M)$ 贡献一个无限阶生成元。
 
 高度的论证如下。既约的一步 $[s:t]$ 若 $\lvert s\rvert=\lvert t\rvert$ 则 $s^2+t^2=2$，否则 $s^2+t^2\le c_M$。$M+(M-1)i$ 既约，模方 $c_M$ 为奇数；奇素数在高斯整数中没有平方因子，所以整除它的 $n$ 次幂的有理素数必整除它自身。它的 $n$ 次幂因此仍既约，等号成立。
+
+**$\mathbb{QP}^3$ 上的限高复合（`手工推导`；其中两处引用 `文献结果`）。** 射线 $[w:x:y:z]$ 由坐标互素的整四元数 $q=w+xi+yj+zk$ 表示，差一个符号；记 $N(q)=w^2+x^2+y^2+z^2$，高度为坐标绝对值的最大值。复合是四元数相乘后约去坐标的最大公因子。这正是有理四元数乘法群模去非零有理数后的乘法，所以复合满足结合律，有限次复合与加括号的方式无关，$[\bar q]$ 是 $[q]$ 的逆。设 $M\ge1$，每一步是高度不超过 $M$ 的射线，$G_M$ 是有限个步的复合的集合，$\mathcal S_M$ 是步的范数的素因子的集合。要证的是：射线 $[q]$ 属于 $G_M$，当且仅当 $N(q)$ 的素因子都在 $\mathcal S_M$ 中；并且 $\mathcal S_M$ 由不超过 $M^2$ 的素数，以及满足 $M^2<p\le4M^2$、且 $p$、$2p$ 或 $3p$ 是四个绝对值不超过 $M$ 的整数的平方和的素数 $p$ 组成。
+
+若 $q_1\cdots q_n=c\,q$，$q$ 的坐标互素、$c$ 为整数，则 $c^2N(q)=\prod_kN(q_k)$，必要性由此得出。步的共轭仍是步，所以 $G_M$ 是群。由拉格朗日四平方定理（J. Voight，*Quaternion Algebras*，Springer GTM **288**，2021，定理 11.4.3，[10.1007/978-3-030-56694-4](https://doi.org/10.1007/978-3-030-56694-4)，`文献结果`），素数 $p\le M^2$ 是四个平方之和，每个平方不超过 $M^2$，坐标公因子的平方整除 $p$ 故为 $1$，这就是范数为 $p$ 的一步。若 $p>M^2$ 整除某一步的范数 $n$，则 $n\le4M^2<4p$，故 $n\in\{p,2p,3p\}$。反过来，$p\ge5$ 且 $p$、$2p$ 或 $3p$ 是四个绝对值不超过 $M$ 的整数的平方和时，这个数没有大于 $1$ 的平方因子，所以四个整数互素，给出一步，$p\in\mathcal S_M$。$2=1^2+1^2$ 与 $3=1^2+1^2+1^2$ 总在 $\mathcal S_M$ 中。于是每个 $p\in\mathcal S_M$、$p\ge5$ 都有一步，其范数恰为 $p$、$2p$ 或 $3p$。
+
+设 $p$ 为奇素数。$a^2$ 与 $-1-b^2$ 模 $p$ 各取 $(p+1)/2$ 个值，故有整数 $a,b$ 使 $a^2+b^2\equiv-1\pmod p$。令 $\varphi(i)=\begin{pmatrix}a&b\\b&-a\end{pmatrix}$、$\varphi(j)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$、$\varphi(k)=\varphi(i)\varphi(j)$。它们满足 $\varphi(i)^2=\varphi(j)^2=-1$、$\varphi(i)\varphi(j)=-\varphi(j)\varphi(i)$，与单位矩阵线性无关，所以 $\varphi$ 是从模 $p$ 的整四元数到 $\mathbb F_p$ 上二阶矩阵的环同构，$\det\varphi(q)\equiv N(q)$，而 $\varphi(\bar q)$ 是 $\varphi(q)$ 的伴随矩阵。$q$ 坐标互素且 $p\mid N(q)$ 时，$\varphi(q)$ 非零而行列式为零，秩为一；记它的像为 $\ell(q)\in\mathbb P^1(\mathbb F_p)$。秩一矩阵 $X$ 的伴随矩阵非零且 $\operatorname{adj}(X)X=0$，所以它的核恰是 $X$ 的像。因此若 $s$ 也坐标互素、$p\mid N(s)$ 且 $\ell(s)=\ell(q)$，则 $\bar sq$ 的坐标都被 $p$ 整除。记 $q'$ 为 $\bar sq$ 约去公因子所得，则 $[q]=[s][q']$，$N(q')=N(s)N(q)/c^2$ 且 $p\mid c$。$N(s)$ 恰含一个因子 $p$ 时，$N(q')$ 中 $p$ 的次数比 $N(q)$ 中少，不整除 $N(s)$ 的素数的次数不增。
+
+平方数模 $8$ 只取 $0$、$1$、$4$，四个平方之和被 $8$ 整除时四个数都是偶数，所以坐标互素时 $N(q)$ 不被 $8$ 整除。范数为 $2$ 的幂的射线因此只有范数为 $1$、$2$、$4$ 的二十四条，它们的高度都是一。
+
+十六条高度为一、范数为 $3$ 的射线取遍 $\mathbb P^1(\mathbb F_3)$ 的四个点，例如 $1+i+j$、$1-i+j$、$1+i-j$、$1+i+k$ 各对应一个点。设 $N(q)=2^a3^b$，$b\ge1$，取其中 $\ell(s)=\ell(q)$ 的一条 $s$，则 $[q]=[s][q']$，$N(q')$ 只含素因子 $2$、$3$，且 $3$ 的次数更小。至多 $b$ 次后余下范数为 $2$ 的幂的射线。所以 $N(q)$ 只含素因子 $2$、$3$ 的射线都属于 $G_1$。
+
+取 $R=\mathbb Z[1/3]$、$O=R+Ri+Rj+Rk$。哈密顿四元数代数只在 $2$ 与 $\infty$ 分歧（Voight，定理 14.3.8 的证明，`文献结果`），在 $3$ 不分歧，所以强逼近定理适用：对素数 $p\ge5$，$O$ 中范数为一的元素模 $p$ 取遍 $\mathrm{SL}_2(\mathbb F_p)$（Voight，推论 28.5.14，`文献结果`）。这样的元素是 $3^{-e}q$，$q$ 坐标互素且 $N(q)=3^{2e}$，所以 $[q]\in G_1$，而 $\varphi(q)$ 与该元素的矩阵只差一个非零常数。$\mathrm{SL}_2(\mathbb F_p)$ 在 $\mathbb P^1(\mathbb F_p)$ 上可迁，所以对 $\mathbb P^1(\mathbb F_p)$ 的任意两点，有 $[k]\in G_1$ 使 $\varphi(k)$ 把前一点送到后一点。
+
+设 $N(q)$ 的素因子都在 $\mathcal S_M$ 中，且某个素数 $p\ge5$ 整除 $N(q)$。取范数为 $pm$（$m\in\{1,2,3\}$）的一步 $s$，再取 $[k]\in G_1$ 使 $\varphi(k)\ell(s)=\ell(q)$，令 $t$ 为 $ks$ 约去公因子所得。$\varphi(k)$ 可逆、$\varphi(s)\ne0$，所以约去的公因子不含 $p$，$N(t)$ 恰含一个因子 $p$，其余素因子只有 $2$、$3$，并且 $\ell(t)=\ell(q)$。于是 $[q]=[k][s][q']$，$N(q')$ 的素因子仍在 $\mathcal S_M$ 中，而它的不小于 $5$ 的素因子的次数之和比 $N(q)$ 的小。重复下去，最后余下的射线的范数只含素因子 $2$、$3$，属于 $G_1\subseteq G_M$。所以 $[q]\in G_M$。
+
+**$\mathbb{QP}^3$ 上的步数律（`手工推导`；其中一处引用 `文献结果`）。** 对 $q=w+xi+yj+zk$ 记 $\kappa(q)=(x^2+y^2+z^2)/N(q)$。要证的是：$n$ 步复合的非零 $\kappa$ 不小于 $(4M^2)^{-n}$；对每个偶数 $n\ge2$，有 $n$ 个高度为一的步，其复合满足 $0<\kappa<2\cdot3^{-n/2}$。前一条由 $\kappa(q)\ge1/N(q)$ 和 $N(q)\le\prod_kN(q_k)\le(4M^2)^n$ 得出。
+
+再看后一条。设 $n=2m$，$w=3^m-1$，则 $3^n-w^2=2\cdot3^m-1$。$3^m$ 模 $8$ 余 $1$ 或 $3$，所以 $2\cdot3^m-1$ 模 $8$ 余 $1$ 或 $5$，由三平方和定理（Voight，定理 14.3.8，`文献结果`）它等于某个 $x^2+y^2+z^2$。令 $q=w+xi+yj+zk$，则 $N(q)=3^n$。坐标的公因子的平方整除 $3^n$，而 $w$ 不被 $3$ 整除，所以坐标互素，并且 $\kappa(q)=(2\cdot3^m-1)/3^{2m}<2\cdot3^{-m}$。按上文对范数 $2^a3^b$ 的论证，$[q]$ 是至多 $n$ 个范数为 $3$ 的高度为一的步与一条范数为 $1$ 的射线的复合；这条范数为 $1$ 的射线并入最后一步，高度仍是一。步数不足 $n$ 时用 $[1:0:0:0]$ 补足。
 
 ---
 
@@ -516,3 +534,83 @@ $$
 $M=2$ 时 $\theta_i\in\{0,\alpha,\frac\pi2,\pi-\alpha,\pi\}$，其中 $\cos\alpha=\frac35$，$\frac\pi4<\alpha<\frac\pi3$。若没有 $\theta_i$ 为 $0$，则 $S\le\frac{12}5$，等号只在四个角都是 $\alpha$ 时成立。若恰有一个为 $0$，由 $3\alpha<\pi$，另三个中至少有一个不小于 $\frac\pi2$，所以 $S\le1+0+\frac65=\frac{11}5$。若恰有两个为 $0$，另两个之和至少是 $\pi$，余弦之和不超过 $0$，$S\le2$。若三个为 $0$，第四个是 $\pi$，$S=2$。取 $a_0=(1,0,0)$、$a_1=(0,1,0)$、$b_0=\frac15(3,3,\sqrt7)$、$b_1=\frac15(3,-3,\sqrt7)$，得到 $\frac{12}5$。
 
 在平面内，沿 $a_0,b_0,a_1,b_1,a_0$ 绕一圈，可知对某组正负号，$\pm\theta_{00}\pm\theta_{10}\pm\theta_{11}\pm\theta_{01}$ 是 $2\pi$ 的整数倍。由上一段，$S>2$ 时不计次序只剩 $(\theta_i)=(\alpha,\alpha,\alpha,\alpha)$ 与 $(0,\frac\pi2,\alpha,\alpha)$。因为 $\theta_{11}=\pi-\theta_4$，这个带符号的和在前一情形是 $j\alpha$ 加 $\pi$ 的奇数倍，在后一情形是 $j\alpha$ 加 $\frac\pi2$ 的奇数倍，$j$ 为整数。$j=0$ 时它不是 $2\pi$ 的整数倍。$j\ne0$ 时，$j\alpha$ 须是 $\frac\pi2$ 的整数倍，于是 $(3+4i)^{4\lvert j\rvert}=5^{4\lvert j\rvert}$。但 $(3+4i)^2=-7+24i\equiv3+4i\pmod{5}$，所以 $3+4i$ 的每个正整数次幂都与 $3+4i$ 同余，不被 $5$ 整除，矛盾。所以平面内的最大值是 $2$，四个向量相同时取到。
+
+---
+
+## G.11 有理六阶射影设计：坐标变号对称下至少十三条线 {#sec-appendix-g-rational-six-designs}
+
+本节证明[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)的两条结论（`手工推导`）。设计指单位方向 $x_i\in\mathbb R^3$ 与权重 $w_i>0$，使 $\sum_iw_if(x_i)=\mathbb E f(x)$ 对每个六次齐次多项式 $f$ 成立，右端的 $x$ 在 $S^2$ 上均匀分布。
+
+**十一条线的判据。** 令 $K(z)=5z(7z^2-3)/2$。单位方向 $x_1,\dots,x_{11}$ 承载正权设计，当且仅当存在实数 $\beta_i$，使 $K(x_i\cdot x_j)=-\beta_i\beta_j$ 对所有 $i\ne j$ 成立。此时权重唯一，$w_i=1/(10+\beta_i^2)$。
+
+证明用三次齐次多项式在 $S^2$ 上张成的十维空间，其重生核为 $K(x\cdot y)$，$K(1)=10$。取它的标准正交基 $Y_1,\dots,Y_{10}$，令 $B=(\sqrt{w_i}\,Y_k(x_i))$，$G=B^{\mathsf T}B$，则 $G_{ij}=\sqrt{w_iw_j}\,K(x_i\cdot x_j)$。三次式两两相乘张成全部六次式，所以设计条件就是 $BB^{\mathsf T}=I_{10}$。
+
+若条件成立，$G$ 是十一维空间上秩为十的正交投影，$G=I_{11}-vv^{\mathsf T}$，$\lvert v\rvert=1$。取 $\beta_i=v_i/\sqrt{w_i}$，比较对角元与非对角元即得所求。反过来，由 $\beta_i$ 定义 $w_i=1/(10+\beta_i^2)$ 与 $v_i=\beta_i\sqrt{w_i}$，则 $G=I_{11}-vv^{\mathsf T}$。$G$ 的秩至多为十，故 $\lvert v\rvert=1$，$G$ 是秩为十的投影，$BB^{\mathsf T}=I_{10}$。若同一组线有两组权重，沿过它们的直线移动到第一次有权重变为零，便得到至多十条线的设计，与第 38.18 节的下界矛盾。同理，满足判据的十一条线必两两不同。
+
+**坐标变号对称的有理支持集。** 设正权设计的支持集在三个坐标各自变号下不变，且每条线都有有理方向向量，则它至少含十三条线。第 38.18 节的十三线设计达到此界。$T$ 含绕三根坐标轴的半周转动，它们在线上的作用就是坐标变号，所以 $T$ 不变的支持集满足这里的对称条件。
+
+**化为三角形上的求积。** 对变号群平均权重，支持集与目标矩都不变。把线 $\pm x$ 记为点 $p=(x_1^2,x_2^2,x_3^2)$，它落在三角形 $p_i\ge0$、$p_1+p_2+p_3=1$ 上。内部点、边内点、顶点的轨道分别含 $4$、$2$、$1$ 条线，个数依次记为 $I,E,V$，总线数为 $4I+2E+V$。含奇次幂的六次单项式在两端都为零，其余恰是 $p$ 的三次单项式。所以设计条件等价于正权求积对 $p$ 的三次式精确，目标矩为
+
+$$
+\mathbb E\,p_i^3=\frac17,\qquad \mathbb E\,p_i^2p_j=\frac1{35},\qquad \mathbb E\,p_1p_2p_3=\frac1{105}.
+$$
+
+方向有理时，$p$ 与某个 $(a^2,b^2,c^2)$ 成比例，$a,b,c$ 为有理数，因此 $p$ 的两个非零坐标之比总是有理平方。以下设线数至多为十二。$p_1p_2p_3$ 在边界上为零而矩为正，故 $1\le I\le3$。
+
+**$I=1$。** 设内部点为 $p$，其权重必为 $1/(105p_1p_2p_3)$。记 $\{i,j,k\}=\{1,2,3\}$。扣除内部点后，$p_i^2p_j$ 的矩只能由边 $p_k=0$ 上的点提供，须等于
+
+$$
+A_{ij}=\frac{3p_k-p_i}{105\,p_k}.
+$$
+
+若这条边内没有点，则 $A_{ij}=A_{ji}=0$，$p_i=p_j=3p_k$，比值 $3$ 不是有理平方。所以每条边内都有点。由 $2E+V\le8$，或者三边各一点且 $V\le2$，或者三边点数为 $2,1,1$ 且 $V=0$。两种情形都有一个不在支持集中的顶点，它的两条邻边各含一点。设它是 $p_1=1$ 的顶点。边 $p_k=0$ 上唯一的点对 $p_1^3$ 的矩贡献 $A_{1j}^2/A_{j1}$，所以
+
+$$
+0=\frac17-\frac{p_1^2}{105\,p_2p_3}-\frac{A_{12}^2}{A_{21}}-\frac{A_{13}^2}{A_{31}}
+=\frac{4\,\bigl(2p_1^2-3p_1(p_2+p_3)+9p_2^2-24p_2p_3+9p_3^2\bigr)}{105\,(p_2-3p_3)(3p_2-p_3)}.
+$$
+
+代入 $p\propto(a^2,b^2,c^2)$，$a,b,c$ 取为没有公因子的正整数，得到
+
+$$
+2a^4-3a^2(b^2+c^2)+9b^4-24b^2c^2+9c^4=0.
+$$
+
+模 $3$ 得 $3\mid a$。再模 $9$ 得 $3\mid b^2c^2$，由对称性设 $3\mid b$。再模 $27$ 得 $9c^4\equiv0$，故 $3\mid c$，与没有公因子矛盾。
+
+**一个线性泛函。** $I\ge2$ 时，取在两个内部点上为零的非零线性式 $\ell=xp_1+yp_2+zp_3$，对二次齐次式 $C$ 令 $F(C)=105\,\mathbb E[\ell C]$。若 $C$ 在其余节点上都为零，则 $\ell C$ 在全部节点上为零，$F(C)=0$。因此 $F$ 是其余节点处取值的线性组合。它的值为
+
+$$
+\begin{aligned}
+F(p_1^2)&=15x+3y+3z, & F(p_2^2)&=3x+15y+3z, & F(p_3^2)&=3x+3y+15z,\\
+F(p_1p_2)&=3x+3y+z, & F(p_1p_3)&=3x+y+3z, & F(p_2p_3)&=x+3y+3z.
+\end{aligned}
+$$
+
+后三个式子的系数行列式为 $-28$，所以它们不能同时为零。
+
+**$I=2$。** 此时 $2E+V\le4$，其余节点都在边界上。顶点处 $p_ip_j$（$i\ne j$）全为零，故 $E\ge1$。
+
+- 边内点都在同一条边上，设为 $p_3=0$。由 $F(p_1p_3)=F(p_2p_3)=0$ 得 $y=x$，$z=-4x/3$，且 $x\ne0$。取 $x=1$，则 $F(p_1^2)=F(p_2^2)=14$，$F(p_1p_2)=14/3$，$F(p_3^2)=-14$。最后一个值不为零，所以顶点 $p_3=1$ 在支持集中，从而 $E=1$，且顶点 $p_1=1$ 与 $p_2=1$ 至少缺一个。设边内点为 $(r,1-r,0)$，系数为 $\alpha$。若缺 $p_1=1$，则 $\alpha r^2=14$，$\alpha r(1-r)=14/3$，$r/(1-r)=3$。若缺 $p_2=1$，同理 $(1-r)/r=3$。$3$ 不是有理平方。
+- $E=2$，两点在不同的边上，$V=0$。设两点为 $(0,q_2,q_3)$ 与 $(r_1,0,r_3)$，系数为 $\alpha,\beta$。令 $d=x-y$，$e=x+y$。由 $F(p_1p_2)=0$ 得 $z=-3e$，其余各式为 $\beta r_1^2=6d$，$\alpha q_2^2=-6d$，$\beta r_1r_3=d-7e$，$\alpha q_2q_3=-d-7e$，$\alpha q_3^2+\beta r_3^2=-42e$。若 $d=0$，则 $\alpha=\beta=0$，$e=0$，$\ell=0$，矛盾。若 $d\ne0$，前四式给出 $\alpha q_3^2+\beta r_3^2=-14e/3$，与末式比较得 $e=0$，于是 $r_1/r_3=q_2/q_3=6$。$6$ 不是有理平方。
+
+**$I=3$。** 此时 $E=V=0$，设第三个内部点为 $(u,v,w)$，$F$ 是它处取值的 $\kappa$ 倍。由行列式不为零知 $\kappa\ne0$，缩放 $\ell$ 使 $\kappa=1$。记 $\sigma=3(x+y+z)$，则 $u^2=\sigma+12x$，$vw=\sigma-2x$，其余类推。于是
+
+$$
+u^2+6vw=v^2+6uw=w^2+6uv=7\sigma=3(uv+vw+wu).
+$$
+
+最后一个等号来自 $uv+vw+wu=3\sigma-2(x+y+z)=7\sigma/3$。两两相减得 $(u-v)(u+v-6w)=0$ 及其轮换。若三数相等，则 $7u^2=9u^2$。若恰有两数相等，设 $u=v\ne w$，则 $w=5u$，$31u^2=33u^2$。若三数互不相同，则 $v+w=6u$，$u+w=6v$，相减得 $u=v$。三种情形都与 $u,v,w>0$ 矛盾。证毕。
+
+**有理性不可去掉。** 每线权重取 $e_1,e_2$ 各 $1/10$，$e_3$ 为 $2/27$，$(\sqrt3,0,\pm2)$、$(0,\sqrt3,\pm2)$、$(\sqrt3,\pm\sqrt3,\pm1)$ 这八条线各 $49/540$，就得到坐标变号不变的十一线实设计。它来自 Reznick 的恒等式（`文献结果，未在本书形式化`）
+
+$$
+\begin{aligned}
+540(X^2+Y^2+Z^2)^3={}&378X^6+378Y^6+280Z^6+\sum_{\pm}(\sqrt3X\pm2Z)^6\\
+&+\sum_{\pm}(\sqrt3Y\pm2Z)^6+\sum_{\pm,\pm}(\sqrt3X\pm\sqrt3Y\pm Z)^6.
+\end{aligned}
+$$
+
+上面的论证依赖坐标变号对称。没有这种对称时，十一条或十二条有理方向能否承载正权设计，本书尚未判定。
+
+文献：Reznick, B. 1992. “Sums of Even Powers of Real Linear Forms.” *Memoirs of the American Mathematical Society* 96 (463). [doi:10.1090/memo/0463](https://doi.org/10.1090/memo/0463)。恒等式与权重转引自 Cheng, Z., and D. Yu. 2026. “Positive Cubature on $S^2$: Low-Degree Rigidity and Uniform Bounds.” 式 (4.1)、(4.2) 与命题 4.3，[arXiv:2609.40210](https://arxiv.org/abs/2609.40210)。
