@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "40389618f003c3cfec801b006786124c0eb0a1fc",
-  "pinned_at": "2026-12-24T16:02:20Z",
+  "commit": "ab4b782481a0bf874f2dfba268b6824c082f3602",
+  "pinned_at": "2026-12-24T17:09:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12514,6 +12514,32 @@
       "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
       "line": 251,
       "signature": "theorem prefix_staircase : let place",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores": {
+      "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
+      "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.compressed_rectangle_scores",
+      "kind": "theorem",
+      "statement_id": "sha256:12583c3066101ec288621edd9d9d5e2d1a80d5f62cd0845460a5b2032b913149",
+      "line": 276,
+      "signature": "theorem compressed_rectangle_scores {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (v : ℤ) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/MembershipParityFill.rectangle_signed_group_rounding": {
+      "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
+      "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.rectangle_signed_group_rounding",
+      "kind": "theorem",
+      "statement_id": "sha256:12583c3066101ec288621edd9d9d5e2d1a80d5f62cd0845460a5b2032b913149",
+      "line": 434,
+      "signature": "theorem rectangle_signed_group_rounding {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) : let T",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
