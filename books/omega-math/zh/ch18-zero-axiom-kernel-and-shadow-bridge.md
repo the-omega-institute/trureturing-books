@@ -83,7 +83,7 @@
 
 ## 18.2 六卷集成原型与诚实编译器公理审计 {#sec-om-ch18-six-volume-prototype-and-honest-audit}
 
-为使读者在一页内俯瞰全书六卷的统一代数骨架，下面展示一份紧凑可读的六卷集成 `OmegaMath.Core` 原型蓝图，依次涵盖齐次射影线 `QProj1`（卷 I）、原始整数四元组 `ProjTernion` 与球面格拉姆行列式 `detGram3`（卷 I–II）、二阶幂零射流 `Jet2`（卷 III）、无 $\pi$ 球面切比雪夫谐波 `SphericalFourier`（卷 IV）、模方 $5$ 归一化赫克迹 `heckeT5Chi1`（卷 V）与非阿贝尔旋子整除闸门 `omegaFractranStep?`（卷 VI），并以统一合取核验 `omega_math_grand_kernel_verified` 串起六卷算例。
+为使读者在一页内俯瞰六卷的统一代数骨架，下面展示一份紧凑可读的六卷集成 `OmegaMath.Core` 原型蓝图，依次涵盖齐次射影线 `QProj1`（卷 I）、原始整数四元组 `ProjTernion` 与球面格拉姆行列式 `detGram3`（卷 I–II）、二阶幂零射流 `Jet2`（卷 III）、无 $\pi$ 球面切比雪夫谐波 `SphericalFourier`（卷 IV）、模方 $5$ 归一化赫克迹 `heckeT5Chi1`（卷 V）与非阿贝尔旋子整除闸门 `omegaFractranStep?`（卷 VI），并以统一合取核验 `omega_math_grand_kernel_verified` 串起六卷算例。
 
 这是可读的教学示意，使用标准库 `Init.Rat` 以便直览六卷代数骨架，本身不是冻结声明。`Init.Rat` 原型与真零公理栈须严格区分，见下文“诚实编译器公理审计”注记。表中 $\mathbb Q$ 指 `Rat`，三个数据结构都派生 `Repr`，`ProjTernion` 另派生 `DecidableEq`。
 
@@ -155,7 +155,7 @@ $$
 
 ## 18.3 四模式六卷三维全息交互工作台导览 {#sec-om-ch18-workbench-walkthrough}
 
-为使全书六卷的每一个抽象构造都成为可拖动、可逐拍核验的几何与算术实体，全书配备了**四座交互三维实验室（`OMEGA//SPIN`、`OMEGA//LAB`、`OMEGA//JET`、`OMEGA//ARC`，合计 16 张独立实验卡）**、**19 幅双语定制静态图**与双语概览演示文稿 **`overview`**（完整索引见 [附录 B §B.3](appendix-b.md#sec-om-appb-media-map)）；而在全书收官处，压轴的**四模式六卷三维全息交互工作台 `OMEGA//LAB`** 将巴格曼—格拉姆三角、二阶射流、无 $\pi$ 哈尔积分与 $p = 5$ 赫克谱四座核心舞台收束于同一屏。建议读者按以下四步亲手走完六卷闭环：
+为使六卷的每一个抽象构造都成为可拖动、可逐拍核验的几何与算术实体，全书配备了**四座交互三维实验室（`OMEGA//SPIN`、`OMEGA//LAB`、`OMEGA//JET`、`OMEGA//ARC`，合计 16 张独立实验卡）**、**19 幅双语定制静态图**与双语概览演示文稿 **`overview`**（完整索引见 [附录 B §B.3](appendix-b.md#sec-om-appb-media-map)）；而在第六卷收官处，压轴的**四模式六卷三维全息交互工作台 `OMEGA//LAB`** 将巴格曼—格拉姆三角、二阶射流、无 $\pi$ 哈尔积分与 $p = 5$ 赫克谱四座核心舞台收束于同一屏。建议读者按以下四步亲手走完六卷闭环：
 
 1. **模式一 · 巴格曼—格拉姆三角与齐次射影几何（卷 I–II）**：在三维规范射影三元球 $\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$ 与齐次射影闭环 $\mathbb{QP}^1$ 上拖动整数射线与球面三元组，核对对径北极 $[1 : 0]$ 的有限闭合、无原点流群三元搬运 $[a, b, c]$ 与利雅三元恒常单位曲率 $K \equiv +1$，以及巴格曼—格拉姆 $3\times 3$ 球面三角行列式 $\det G_3 = 1 + 2c_{12}c_{23}c_{31} - c_{12}^2 - c_{23}^2 - c_{31}^2 \ge 0$（[@thm-ch06-detgram3-nonneg]）与有理球面正弦／勾股律如何无须三角表锁死球面闭合性。
 2. **模式二 · 无极限二阶射流微积分（卷 III）**：在二阶幂零商环 $\mathbb{Q}[\eta]/(\eta^3)$ 中沿有理切点滑动 $x_0 \in \mathbb{Q}$，比对无 $\lim$ 两项求逆直接吐出的精确三元组（如 $x_0 = 1$ 处精确输出 $(\frac{1}{2}, -\frac{1}{2}, \frac{1}{4})$）与经典平直割线逼近，直观检验对称中点凯莱驻球守恒、任意阶凯莱—三角复合统一与流群精确伸缩。
