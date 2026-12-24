@@ -104,6 +104,8 @@
    V(\mathcal{K}_{16}) \;=\; \underbrace{\bigl(\{0, 2\}_4 \times \mathbb{Z}_4\bigr)}_{\mathbf{8}\text{ 格 }360^\circ\text{ 归元玻色度规瓶脊（MODEL）}} \;\sqcup\; \underbrace{\bigl(\{1, 3\}_4 \times \mathbb{Z}_4\bigr)}_{\mathbf{8}\text{ 格 }720^\circ\text{ 归元费米旋量瓶壁（MODEL）}} \qquad \bigl(M_{360^\circ}^2 \equiv \mathrm{id}_{V(\mathcal{K}_{16})},\;\; \mathbf{8 + 8 = 16}\bigr). \tag{38.34.3}
    $$
 
+   把截面纬圆的 $4$ 个顶点换成任意 $n$ 个、纵向 $4$ 步换成任意 $m$ 步，仍按 $(u,m)\sim(-u,0)$ 粘合：单圈归元的顶点恰有 $\gcd(2,n)\,m$ 个，其余顶点都要两圈，因此两类各占一半当且仅当 $n=4$，与 $m$ 无关。式（38.34.1）的接缝论证对一切 $n,m$ 照样给出整系数定向数 $0$，所以 $8+8$ 的等分来自截面纬圆恰有四个顶点，单凭不可定向性得不到它（`手工推导`）。
+
    在四进制双侧球面上还被当作“背景几何舞台（玻色度规）”与“舞台上外加演员（费米物质）”分立看待的两类实体，在本节 `MODEL` 的十六进制单侧克莱因瓶顶点晶格 $V(\mathcal{K}_{16})$ 上还原为**同一张不可定向曲面的二阶反射不动脊线（$8$ 态）与翻转侧翼（$8$ 态）**！
 
 ::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" preset="throat-monodromy-boson-fermion" height="500"}

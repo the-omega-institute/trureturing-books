@@ -133,43 +133,51 @@ P^{[2]}:=\sum_{k\ge2}\binom k2c_kX^{k-2}\in R[X].
 $$
 :::
 
-::: {.remark #rem-om-appd-jet-taylor title="Jet substitution and a second-order chain rule free of 2 (manual derivation)"}
-Let $R$ be a commutative ring with identity, $P\in R[X]$, and let $v=(v_0,v_1,v_2)\in\mathcal{J}_2(R)$ be an arbitrary jet. Then
+Replace "choose two of the $m$ factors" by "choose $k$ of them" and the same bookkeeping still works. For a natural number $k$, let the **divided-power derivative of order $k$**, $P\mapsto P^{[k]}$, be the additive map that sends $cX^m$ to $\binom mk c\,X^{m-k}$, and to zero when $m<k$. Thus $P^{[0]}=P$ and $P^{[1]}=P'$, and $k=2$ is [@def-om-appd-second-divided-derivative]. Jets keep correspondingly more slots. Not even subtraction is needed here, so the coefficients may come from a commutative semiring $R$, which is like a commutative ring with identity except that negatives need not exist; the natural numbers $\mathbb{N}$ are an example. A **jet of order $n$** over $R$ is $a=(a_0,\dots,a_n)$. Addition is componentwise, and multiplication is the Cauchy product truncated at degree $n$:
+
+$$
+(ab)_k=\sum_{i=0}^{k}a_i\,b_{k-i}\qquad(0\le k\le n).
+$$
+
+A subscript on a jet always takes the coefficient in that degree. The set of all jets of order $n$ is denoted $\mathcal{J}_n(R)$. An element $r\in R$ is identified with the jet whose constant term is $r$ and whose other terms are zero, and $\eta$ is the jet with a $1$ in degree one and zeros elsewhere (for $n=0$ there is no degree one, and $\eta=0$). When $R$ is a ring and $n=2$, this is [@def-om-appd-second-order-jets].
+
+::: {.theorem #thm-om-appd-jet-taylor title="Jet substitution of any order reads the divided-power derivatives" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_increment D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_jet D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"}
+Let $R$ be a commutative semiring, $n\in\mathbb{N}$ and $P\in R[X]$. All evaluations below take place in $\mathcal{J}_n(R)$, and $k$ ranges over $0\le k\le n$.
+
+1. **At the increment**, the coefficient of $P$ in degree $k$ is read:
+
+   $$
+   P(\eta)_k=\operatorname{coeff}_k(P).
+   $$
+
+2. **At an arbitrary jet**: let $r\in R$ and $d\in\mathcal{J}_n(R)$ with $d_0=0$. Then
+
+   $$
+   P(r+d)_k=\sum_{j=0}^{k}P^{[j]}(r)\,(d^{\,j})_k .
+   $$
+
+3. **Taylor readout**: for every $x\in R$,
+
+   $$
+   P(x+\eta)_k=P^{[k]}(x).
+   $$
+:::
+
+::: {.proof}
+The map $R[X]\to\mathcal{J}_n(R)$ that keeps the first $n+1$ coefficients preserves addition, multiplication and constants, and sends $X$ to $\eta$. It is therefore evaluation at $\eta$, which is part 1. Translate $P$ to $P(X+r)$; by the binomial expansion, its coefficient in degree $j$ is exactly $P^{[j]}(r)$. Now evaluate at $d$. Since $d$ has no constant term, $d^{\,j}$ starts only in degree $j$, so the coefficient in degree $k$ receives contributions only from $j\le k$, which is part 2. Applying part 1 to the translated polynomial gives part 3. The full proof is checked by the Lean kernel.
+:::
+
+Part 2 in fact covers every jet: given $v$, take $r=v_0$ and let $d$ be $v$ with its constant term replaced by zero, so that $v=r+d$. The condition $d_0=0$ cannot be dropped: for $P=X$ and $k=0$ the left side is $r+d_0$ and the right side is $r$.
+
+Take $n=2$ to return to three slots. For $v=(v_0,v_1,v_2)$ we have $d=(0,v_1,v_2)$ and $d^2=(0,0,v_1^2)$, hence
 
 $$
 P(v)=\bigl(P(v_0),\;P'(v_0)\,v_1,\;P'(v_0)\,v_2+P^{[2]}(v_0)\,v_1^2\bigr),
+\qquad
+P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr).
 $$
 
-and $2P^{[2]}=P''$ in $R[X]$. In particular, for $x\in R$ and $v=x+\eta=(x,1,0)$,
-
-$$
-P(x+\eta)=\bigl(P(x),\;P'(x),\;P^{[2]}(x)\bigr);
-$$
-
-and for $P,Q\in R[X]$, in $R[X]$,
-
-$$
-(P\circ Q)^{[2]}=P^{[2]}(Q)\,(Q')^2+P'(Q)\,Q^{[2]} .
-$$
-
-The argument runs as follows. Write $v=v_0+\delta$ with $\delta=v_1\eta+v_2\eta^2$, so that $\delta^2=v_1^2\eta^2$ and $\delta^3=0$. Since $\mathcal{J}_2(R)$ is a commutative ring, the binomial theorem applies, and every term containing $\delta^3$ or a higher power vanishes. Hence for every $k\ge0$
-
-$$
-(v_0+\delta)^k=v_0^k+k\,v_0^{k-1}\delta+\binom k2v_0^{k-2}\delta^2,
-$$
-
-where a term whose coefficient $k$ or $\binom k2$ is zero is read as zero. Let $P=\sum_kc_kX^k$. Multiplying by $c_k$ and summing gives
-
-$$
-P(v)=P(v_0)+P'(v_0)\,\delta+P^{[2]}(v_0)\,\delta^2 .
-$$
-
-Substituting $\delta$ and $\delta^2$ and collecting the coefficients of $1,\eta,\eta^2$ gives the first formula. The identity $2P^{[2]}=P''$ follows term by term from the integer identity $2\binom k2=k(k-1)$.
-
-For compositions, apply the first formula over the coefficient ring $R[X]$, with the indeterminate $X$ itself as base point. This gives $Q(X+\eta)=(Q,Q',Q^{[2]})$. Now substitute that jet into $P$: the left side is $(P\circ Q)(X+\eta)$, whose third slot is $(P\circ Q)^{[2]}$, and the third slot on the right is $P'(Q)\,Q^{[2]}+P^{[2]}(Q)\,(Q')^2$.
-:::
-
-The identity $2P^{[2]}=P''$ holds over every commutative ring, but how much it tells us depends on the status of $2$ in $R$ (manual derivation).
+The identity $2P^{[2]}=P''$ holds over every commutative ring, term by term from the integer identity $2\binom k2=k(k-1)$, but how much it tells us depends on the status of $2$ in $R$ (manual derivation).
 
 - If $2$ is invertible, as in $R=\mathbb{Q}$, then $P^{[2]}=\frac12P''$, which is the Chapter 7 reading.
 - If $2$ is not invertible but is not a zero divisor, as in $R=\mathbb{Z}$, then $P''$ determines $P^{[2]}$ uniquely, although the relation cannot be written as a division in $R$.
@@ -177,7 +185,32 @@ The identity $2P^{[2]}=P''$ holds over every commutative ring, but how much it t
 
 The third component of the jet is therefore always $P^{[2]}$; "half the second derivative" is another name for it when $2$ is invertible.
 
-The chain rule likewise has a form free of factors of $2$: it is the last identity of [@rem-om-appd-jet-taylor]. Doubling both sides gives $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$, the familiar second-order chain rule. Part 3 of [@thm-ch07-jet2-algebra-and-chain] ([`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)) gives an equation of the same shape for rational coefficients, when the inner jet has zero constant term and the coefficients involved are finite.
+Compositions can be read in the same way. Substitute $X+\eta$ into $Q$ first, and then substitute the resulting jet into $P$. The higher part of the inner jet consists of the divided-power derivatives of $Q$, and the outer substitution collects coefficients from its powers.
+
+::: {.theorem #thm-om-appd-hasse-chain-rule title="Chain rule for divided-power derivatives of any order" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.hasseDeriv_comp_eq_sum"}
+Let $R$ be a commutative semiring, $P,Q\in R[X]$ and $k\in\mathbb{N}$. In $R[X]$,
+
+$$
+(P\circ Q)^{[k]}=\sum_{j=0}^{k}\bigl(P^{[j]}\circ Q\bigr)\cdot\operatorname{coeff}_k\Bigl(\Bigl(\sum_{i=1}^{k}Q^{[i]}\,T^i\Bigr)^{j}\Bigr).
+$$
+
+where $T$ is a new indeterminate over the coefficient ring $R[X]$ and $\operatorname{coeff}_k$ takes the coefficient of $T^k$.
+:::
+
+::: {.proof}
+Work with coefficients in $R[X]$ and substitute $X+\eta$ into $P\circ Q$ in the jets of order $k$. Substituting directly, part 3 of [@thm-om-appd-jet-taylor] shows that the coefficient in degree $k$ is $(P\circ Q)^{[k]}$. Substituting into $Q$ first gives a jet with constant term $Q$ and higher part $\sum_{i=1}^kQ^{[i]}\eta^i$; substituting that into $P$, part 2 reads off the right side. Both orders produce the same jet. The full proof is checked by the Lean kernel.
+:::
+
+No factorial appears in a denominator, so characteristic $2$ is no exception. For $k=2$ and $k=3$,
+
+$$
+\begin{aligned}
+(P\circ Q)^{[2]}&=P'(Q)\,Q^{[2]}+P^{[2]}(Q)\,(Q')^2,\\
+(P\circ Q)^{[3]}&=P'(Q)\,Q^{[3]}+2\,P^{[2]}(Q)\,Q'\,Q^{[2]}+P^{[3]}(Q)\,(Q')^3 .
+\end{aligned}
+$$
+
+Over a commutative ring, doubling both sides of the first line gives $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$, the familiar second-order chain rule (manual derivation). Part 3 of [@thm-ch07-jet2-algebra-and-chain] ([`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)) gives an equation of the same shape for rational coefficients, when the inner jet has zero constant term and the coefficients involved are finite.
 
 ## Characteristic $2$: $P''$ Goes Dark, $P^{[2]}$ Does Not {#sec-om-appd-jets-char-two}
 
@@ -214,7 +247,7 @@ The jets at the four points are
 No step divides by $2$, and no limit is available either: $\mathbb{F}_4$ has only four points, so there is no step size to send to zero.
 :::
 
-Finite fields also warn against two overstatements (manual derivation). First, a jet reads the **polynomial**, not its table of values on $R$. At all four points of $\mathbb{F}_4$ the polynomials $X^4$ and $X$ agree, yet their jets are $(x,0,0)$ and $(x,1,0)$. Second, truncation at order two has blind spots of its own: in characteristic $2$ we have $4=\binom42=0$, so the jet of $X^4$ is $(x^4,0,0)$, the same as that of a constant. To see $X^4$, the truncation must be raised so that $\eta^4\neq0$.
+Finite fields also warn against two overstatements (manual derivation). First, a jet reads the **polynomial**, not its table of values on $R$. At all four points of $\mathbb{F}_4$ the polynomials $X^4$ and $X$ agree, yet their jets are $(x,0,0)$ and $(x,1,0)$. Second, truncation at order two has blind spots of its own: in characteristic $2$ we have $4=\binom42=0$, so the jet of $X^4$ is $(x^4,0,0)$, the same as that of a constant. To see $X^4$, the truncation must be raised so that $\eta^4\neq0$: for $n=4$, by [@thm-om-appd-jet-taylor], the coefficient of $\eta^4$ reads $P^{[4]}=1$.
 
 ## Denominators: Invert Once {#sec-om-appd-jets-inverse}
 
@@ -293,13 +326,13 @@ For $R=\mathbb{F}_4$ the number is $3\cdot4^2=48$. There are $4^3=64$ jets in $\
 ## Where This Algebra Stops {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="Scope, computability and literature"}
-**What has been obtained.** For polynomials, and for rational functions whose denominator is invertible at the sample point, derivatives through order two are exact outputs of finitely many ring operations, plus one scalar inversion in the rational case, with no limit and no division by $2$. This is the algebraic part of calculus, not the whole of it.
+**What has been obtained.** For polynomials, the divided-power derivatives of every order are exact outputs of finitely many additions and multiplications. For rational functions whose denominator is invertible at the sample point, this page gives the readings through order two, at the cost of one scalar inversion. No limit is taken anywhere, and nothing is divided by a factorial. For polynomials, the readout by substitution and the chain rule are given by the Lean declarations cited in [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule], which build on Mathlib and depend on the three standard axioms. The isomorphism between second-order jets and truncated polynomials, the invertibility criterion, the counting formula and the readings of rational functions are manual derivations on this page. This is the algebraic part of calculus, not the whole of it.
 
 **What has not.** The exponential, trigonometric and arctangent functions are not polynomials. [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) writes their coefficients as D-finite jets over $\mathbb{Q}$: the exponential and trigonometric functions need $\frac1{n!}$, and the arctangent needs $\frac1{2k+1}$. The former cannot be carried over verbatim to $\mathbb{Z}$ or to $\mathbb{F}_4$, since the $\eta^2$ coefficient of $\exp(\eta)$ is already $\frac12$; the latter has $\eta^3$ coefficient $-\frac13$, which is not in $\mathbb{Z}$ either. Nor does a jet come with an error bound. It gives Taylor coefficients at a point, and the remainder at a finite step has to be estimated separately. Integration, completeness and convergence of solutions of differential equations do not follow from this page. Formal composition of jets of arbitrary order is already in Chapter 8, and the stability and convergence of linear difference schemes have the classical Lax–Richtmyer theory (literature result). What remains `OPEN` is to join formal jets to interval streams with error bounds in one closed calculus of derivatives, and to give explicit error bounds to the continuum solution for concrete schemes on jet grids. The [Appendix D overview](appendix-d.md#sec-om-appd-open) gives the reference and the precise statements.
 
-**Computability.** The ring structure, the readout by substitution and the invertibility criterion hold for every commutative ring with identity, and the counting formula additionally requires only that $R$ be finite; none of them requires $R$ to be effectively presented. Only when a machine is to carry out the computation must sums and products in $R$ be computable; reading a fraction also requires computing $b_0^{-1}$, and checking a result requires deciding equality. These are conditions for execution, not mathematical hypotheses.
+**Computability.** The readout by substitution and the chain rule hold for every commutative semiring, the ring structure and the invertibility criterion hold for every commutative ring with identity, and the counting formula additionally requires only that $R$ be finite; none of them requires $R$ to be effectively presented. Only when a machine is to carry out the computation must sums and products in $R$ be computable; reading a fraction also requires computing $b_0^{-1}$, and checking a result requires deciding equality. These are conditions for execution, not mathematical hypotheses.
 
-**Literature results.** For higher derivatives defined without division, see H. Hasse and F. K. Schmidt (*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)). The same construction gives $P^{[k]}$ for every $k$, with $k!\,P^{[k]}=P^{(k)}$, and reads through order $N$ at once in $R[\eta]/(\eta^{N+1})$. The description of infinitely near points by nilpotent algebras is due to A. Weil (*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953), and its development in synthetic differential geometry is presented by A. Kock (*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)).
+**Literature results.** For higher derivatives defined without division, see H. Hasse and F. K. Schmidt (*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)). The divided-power derivatives are related to the ordinary ones by $k!\,P^{[k]}=P^{(k)}$. The description of infinitely near points by nilpotent algebras is due to A. Weil (*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953), and its development in synthetic differential geometry is presented by A. Kock (*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)).
 :::
 
 Return to the opening question. After the coefficient ring is changed, the ring structure, the readout by substitution and the inverse formula all survive. Only two phrases need tightening: "nonzero" becomes "invertible," and "half the second derivative" becomes "the second divided-power derivative." What Chapter 7 sees over $\mathbb{Q}$ is the case in which the members of each pair coincide.
