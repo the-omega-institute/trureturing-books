@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6b52abd02e7f06d9f12011c44d5fbb03607709b6",
-  "pinned_at": "2026-12-24T13:13:22Z",
+  "commit": "0bf6a07cc067bdfdd71eb426d8c5c92fc9d77737",
+  "pinned_at": "2026-12-24T14:19:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12602,7 +12602,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/OrderedFillProbe",
       "name": "D5.S3.Combinatorics.Polycubes.OrderedFillProbe.ordered_fill_probe",
       "kind": "theorem",
-      "statement_id": "sha256:2a9593de6e903391a60260ee3d4e720de0c0ce571adab0f707fb40511ed5cc31",
+      "statement_id": "sha256:911c3e2ccfce13100c69d6b8a69238a2d0fc4d566e7900a2bf0c6090b7b71b24",
       "line": 381,
       "signature": "theorem ordered_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ≤ 2*n+(bilateralAxes left right).card*(r : ℤ)",
       "axioms": [
@@ -32943,8 +32943,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_least_feature_rank",
       "kind": "theorem",
-      "statement_id": "sha256:ffbd9cb4dfa7ca59035be8c119601de0fe0f0c75657ff7c3a813360bc92c13bf",
-      "line": 115,
+      "statement_id": "sha256:50a3609347dd668098416f9632963be1c6cd3f8fd8ffc14f848bcc6d919683c0",
+      "line": 134,
       "signature": "theorem exchangeableReading_least_feature_rank [IsProbabilityMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hm : ∫ q, q ∂μ = 0) (hN : 1 ≤ N) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, exchangeableReading μ N x y = ⟪φ x, φ y⟫_ℝ} (if μ (Set.Ioo (-1) 1) = 0 then 1 + 4 ^ N else 5 ^ N)",
       "axioms": [
         "Classical.choice",
@@ -32956,8 +32956,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_twoPointLaw",
       "kind": "theorem",
-      "statement_id": "sha256:ffbd9cb4dfa7ca59035be8c119601de0fe0f0c75657ff7c3a813360bc92c13bf",
-      "line": 234,
+      "statement_id": "sha256:50a3609347dd668098416f9632963be1c6cd3f8fd8ffc14f848bcc6d919683c0",
+      "line": 240,
       "signature": "theorem exchangeableReading_twoPointLaw (ε : ℝ≥0) (N : ℕ) : exchangeableReading (twoPointLaw ε) N = iteratedReading ε N",
       "axioms": [
         "Classical.choice",
@@ -33086,7 +33086,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.eq_sum_flip",
       "kind": "theorem",
-      "statement_id": "sha256:6fb100a11cd36ca80748f9ba485faf997e366962123ba30469ef93a9271a6ec6",
+      "statement_id": "sha256:b0baa0fb17b0d9c53c73e1c6f8e45c71776016afdd3ed8ddcdea8f2f172fee63",
       "line": 229,
       "signature": "theorem IsMarginalReading.eq_sum_flip (hκ : IsMarginalReading κ) (x y : Fin N → unitary ℍ[ℝ]) : κ x y = ∑ A : Finset (Fin N), κ 1 (signFlip A) * ∏ a, if a ∈ A then 1 - quaternionModel.kappa (x a) (y a) else quaternionModel.kappa (x a) (y a)",
       "axioms": [
@@ -33099,7 +33099,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.isLeast",
       "kind": "theorem",
-      "statement_id": "sha256:6fb100a11cd36ca80748f9ba485faf997e366962123ba30469ef93a9271a6ec6",
+      "statement_id": "sha256:b0baa0fb17b0d9c53c73e1c6f8e45c71776016afdd3ed8ddcdea8f2f172fee63",
       "line": 248,
       "signature": "theorem IsMarginalReading.isLeast (hκ : IsMarginalReading κ) : IsLeast (Set.range fun p : (Fin N → unitary ℍ[ℝ]) × (Fin N → unitary ℍ[ℝ]) => κ p.1 p.2) (Finset.univ.inf' Finset.univ_nonempty fun A : Finset (Fin N) => κ 1 (signFlip A))",
       "axioms": [
@@ -33307,7 +33307,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSimplexCodes",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingSimplexCodes.isLeast_feature_dim_iff",
       "kind": "theorem",
-      "statement_id": "sha256:cab0b945efe6ba913fd0f37ee9f2f507090706d8c2bf0f39a986ae95c0337fee",
+      "statement_id": "sha256:c12ee365b1e356ac6cf0a6999618e8ea76ebd91fb3a31149de367704dc7e45e3",
       "line": 367,
       "signature": "theorem isLeast_feature_dim_iff : IsLeast {r : ℕ | ∃ κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ, IsMarginalReading κ ∧ (∀ x y, 0 ≤ κ x y) ∧ ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ} (1 + 2 ^ (N - 1) * rankFactor N) ↔ ∃ k, 2 ≤ k ∧ 2 ^ k ≤ N + 3 ∧ N ≤ 2 ^ k",
       "axioms": [
@@ -35448,6 +35448,71 @@
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 31,
       "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shearConjugate": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shearConjugate",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 387,
+      "signature": "theorem card_shearConjugate [Fintype K] [Fintype ι] : Nat.card (shearConjugate (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shear_closure": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shear_closure",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 130,
+      "signature": "theorem card_shear_closure [Fintype K] [Fintype ι] [Fintype (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps))] : Fintype.card (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps)) = Fintype.card K ^ (5 + 2 * Fintype.card ι)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.ncard_exchange_closure": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.ncard_exchange_closure",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 292,
+      "signature": "theorem ncard_exchange_closure [Fintype K] [Fintype ι] : (↑(Submonoid.closure (insert (exchange : Function.End (State ι K)) diagonalMaps)) : Set (Function.End (State ι K))).ncard = (2 * Fintype.card K ^ 2 - 1) * Fintype.card K ^ (2 + 2 * Fintype.card ι)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.shearConjugate_has_cross_lane_map": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.shearConjugate_has_cross_lane_map",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 367,
+      "signature": "theorem shearConjugate_has_cross_lane_map : ∃ f ∈ shearConjugate (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence.card_mod_three_of_affine_supermonoid": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.card_mod_three_of_affine_supermonoid",
+      "kind": "theorem",
+      "statement_id": "sha256:e3067cd779b168ebd9dbd669de295b56cd02ea20300637e83c75603e7130d651",
+      "line": 55,
+      "signature": "theorem card_mod_three_of_affine_supermonoid {ι K : Type*} [Field K] [Fintype K] (hK : Fintype.card K = 4) (S : Submonoid (Function.End (ι → K))) [Fintype S] (hAffine : ∀ a b : ι → K, (fun x i => a i * x i + b i) ∈ S) : Fintype.card S ≡ 1 [MOD 3]",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
