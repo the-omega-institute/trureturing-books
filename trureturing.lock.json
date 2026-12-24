@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dcb4b9e81dbd060162af06166fc00ffb0a5f246a",
-  "pinned_at": "2026-12-24T10:30:55Z",
+  "commit": "826561a5fdcfbe689556bb1fef8c15c1dd3418da",
+  "pinned_at": "2026-12-24T10:43:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -16372,6 +16372,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.absolute_point_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints",
+      "name": "D5.S3.Geometry.FiniteGeometry.PolarityAbsolutePoints.absolute_point_count",
+      "kind": "theorem",
+      "statement_id": "sha256:9121ea67f9ced603e1e151ceee44ce7a329d410d33e198fcff08f94ac4b2a0a9",
+      "line": 380,
+      "signature": "theorem absolute_point_count [Finite P] (φ : P → L) (hφ : ∀ p q, p ∈ φ q → q ∈ φ p) : (¬ IsSquare (order P L) → Nat.card {p // p ∈ φ p} = order P L + 1) ∧ ∀ s, order P L = s ^ 2 → ∃ k, Nat.card {p // p ∈ φ p} = s ^ 2 + 1 + 2 * k * s ∧ 2 * k + s ≤ s ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.correlation_absolute_point_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints",
+      "name": "D5.S3.Geometry.FiniteGeometry.PolarityAbsolutePoints.correlation_absolute_point_count",
+      "kind": "theorem",
+      "statement_id": "sha256:9121ea67f9ced603e1e151ceee44ce7a329d410d33e198fcff08f94ac4b2a0a9",
+      "line": 465,
+      "signature": "theorem correlation_absolute_point_count [Finite P] (φ ψ : P → L) (h : ∀ p q, p ∈ φ q → q ∈ ψ p) : (order P L : ℤ) ∣ ((Nat.card {p // p ∈ φ p} : ℤ) - 1) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",
       "name": "D5.S3.Geometry.FiniteGeometry.SingerTracePlane.result",
@@ -16517,6 +16543,32 @@
       "statement_id": "sha256:49ed003505857ede252bdf1b1bca2669b65f9a49438f7b892c2d61a0252de100",
       "line": 54,
       "signature": "theorem self_polar_iff (b : Module.Basis ι ℝ E) (n : ι → E) (hb : ∀ i, ‖b i‖ = 1) (hn : ∀ i, ‖n i‖ = 1) (hz : ∀ i j, j ≠ i → ⟪n i, b j⟫_ℝ = 0) (hp : ∀ i, 0 < ⟪n i, b i⟫_ℝ) : polar (simplex n) = simplex n ↔ (∀ i, n i = b i) ∧ Orthonormal ℝ b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_orthocomplement_iff": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements",
+      "name": "D5.S3.Geometry.FiniteGeometry.SubspaceOrthocomplements.exists_orthocomplement_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0d5f8eb7f712826df017c9249258d537d3e61f38fcca70ba8dba6054eb95d8fd",
+      "line": 346,
+      "signature": "theorem exists_orthocomplement_iff : (∃ perp : Submodule K V → Submodule K V, Antitone perp ∧ Function.Involutive perp ∧ ∀ U, IsCompl U (perp U)) ↔ Module.rank K V ≤ 1 ∨ (Module.rank K V = 2 ∧ Odd (Nat.card K))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_self_orthogonal": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements",
+      "name": "D5.S3.Geometry.FiniteGeometry.SubspaceOrthocomplements.exists_self_orthogonal",
+      "kind": "theorem",
+      "statement_id": "sha256:0d5f8eb7f712826df017c9249258d537d3e61f38fcca70ba8dba6054eb95d8fd",
+      "line": 219,
+      "signature": "theorem exists_self_orthogonal (h3 : 2 < Module.rank K V) (perp inv : Submodule K V → Submodule K V) (hp : Antitone perp) (hi : Antitone inv) (hl : Function.LeftInverse inv perp) (hr : Function.RightInverse inv perp) : ∃ U : Submodule K V, finrank K U = 1 ∧ U ≤ perp U",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
