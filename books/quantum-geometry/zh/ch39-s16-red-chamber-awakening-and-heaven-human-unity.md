@@ -220,6 +220,15 @@ $$
    - **连续圆锥立体角与贝里相位（青埂峰铭文）**：$\Omega(\theta^*) = 2\pi(1 - \theta^*) \approx 1.63937646\;\mathrm{sr}$，$\gamma_{\mathrm{Berry}}(\theta^*) = -\pi(1 - \theta^*) \approx -0.81968823\;\mathrm{rad} \approx -46.96467602^\circ$（对照希尔伯特态矢角约定 $2\theta^* \approx 84.69291767^\circ$：$\Omega(2\theta^*) = 4\pi(1 - (\theta^*)^2) \approx 5.70203045\;\mathrm{sr}$，$\tilde{\gamma}_{\mathrm{Berry}}(2\theta^*) \approx -2.85101522\;\mathrm{rad} \approx -163.35113971^\circ$）；
    - **离散十二步 `bargmann_path_product` 核验**：由 [`latitude_dot`](lean:D5/S3/Quantum/Information/BargmannImaginaryMaximizers.Latitude.latitude_dot)，单步内积为 $w_1 = (1 - t^*) + t^* e^{i\pi/6} \approx 0.98252202 + 0.06522872\,i$（单步幅角 $\arg w_1 \approx +0.06629178\;\mathrm{rad} \approx +3.79823943^\circ$），十二步闭合巴格曼积 $\Pi_{12}(\theta^*) = w_1^{12}$ 给出离散几何相位 $-\arg\Pi_{12}(\theta^*) = -12\arg w_1 \approx -0.79550141\;\mathrm{rad} \approx -45.57887321^\circ$；
    - **离散三锚 `triple_bargmann_bloch`（$k = 0, 4, 8$，等距 $120^\circ$）核验**：代入 $\mathbf{r}_0\cdot\mathbf{r}_4 = \frac{3(\theta^*)^2 - 1}{2} \approx 0.31937025$ 与标量三重积 $\mathbf{r}_0\cdot(\mathbf{r}_4\times\mathbf{r}_8) = \frac{3\sqrt{3}}{2}\theta^*(1 - (\theta^*)^2) \approx 0.87129660$，由 [`triple_bargmann_bloch`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch) 得 $\operatorname{Tr}(P_0 P_4 P_8) = \frac{9(\theta^*)^2 - 1}{8} + i\frac{3\sqrt{3}}{8}\theta^*(1 - (\theta^*)^2) \approx 0.48952769 + 0.21782415\,i$，其迹幅角为 $\arg\operatorname{Tr}(P_0 P_4 P_8) \approx +0.41866143\;\mathrm{rad} \approx +23.98753304^\circ$（对应三站离散潘查拉特纳姆相位 $-\arg\operatorname{Tr}(P_0 P_4 P_8) \approx -23.98753304^\circ$，随站数 $N : 3 \to 12 \to \infty$ 单调收敛至连续贝里铭文 $-46.96467602^\circ$）。
+   - **任意站数的单调律与等距最优性（`手工推导`）**：对纬度参数 $0 < t < 1$，令 $g(x) = \arg(1 - t + t e^{ix})$（取主值）、$S_N = N g(2\pi/N)$，$N \ge 2$ 可取实数，$(t, N) \ne (\tfrac12, 2)$。直接求导得 $t - g'(u) = c\,h(u)$，其中 $c = t(1-t)(1-2t)$、$h(u) = \dfrac{1 - \cos u}{1 - 2t(1-t)(1 - \cos u)}$，积分即
+
+     $$
+     2\pi t - S_N \;=\; N c\int_0^{2\pi/N} h(u)\,du .
+     $$
+
+     $t \ne \tfrac12$ 时 $h$ 在 $[0, \pi]$ 上由 $0$ 严格递增，它在 $[0, 2\pi/N]$ 上的平均值随 $N$ 严格递减。因此 $S_N \to 2\pi t$，且 $t < \tfrac12$ 时严格递增、$t = \tfrac12$ 时恒为 $\pi$、$t > \tfrac12$ 时严格递减。再用 $\tfrac{u^2}2 - \tfrac{u^4}{24} \le 1 - \cos u \le \tfrac{u^2}2$，$t \ne \tfrac12$ 时差值 $2\pi t - S_N$ 与 $L = \dfrac{4\pi^3 t(1-t)(1-2t)}{3N^2}$ 之比落在 $1 - \dfrac{\pi^2}{5N^2}$ 与 $\dfrac{1}{1 - 4t(1-t)\sin^2(\pi/N)}$ 之间。本例 $t^* < \tfrac12$，故相位 $-S_N(t^*)$ 对一切 $N \ge 3$ 严格下降到 $-\pi(1 - \theta^*)$，与它相距 $\dfrac{\pi^3\theta^*(1 - (\theta^*)^2)}{3N^2}\bigl(1 + O(N^{-2})\bigr)$。
+
+     各站不等距时，设 $m \ge 3$ 个步长 $x_i > 0$ 之和为 $2\pi$。$t < \tfrac12$ 时 $g$ 在 $[0, \pi]$ 上严格凹，若各 $x_i \le \pi$，由琴生不等式 $\sum_i g(x_i) \le S_m$，仅在全部等距时取等；若有一步 $y > \pi$，记 $s = 2\pi - y$，则 $g(y) = -g(s)$，总和至多为 $(m-1)g\bigl(\tfrac{s}{m-1}\bigr) - g(s)$，它随 $s$ 递增，在 $s = \pi$ 处已严格小于 $S_m$。所以在这条纬圈上，一切十二边形中以等距者的几何相位最接近连续贝里相位。$t > \tfrac12$ 且各 $x_i \le \pi$ 时 $g$ 严格凸，不等号反向；$t = \tfrac12$ 且各 $x_i < \pi$ 时 $g(x) = x/2$，总和恒为 $\pi$。
 
 :::
 

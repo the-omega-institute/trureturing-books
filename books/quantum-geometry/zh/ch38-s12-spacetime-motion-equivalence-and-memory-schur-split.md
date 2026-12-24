@@ -87,12 +87,21 @@ $$
 | 记忆窗口容量 $M$ | 对应物理 / 认知系统（观察者模型） | 时间份额 $\kappa_{\mathrm{time}}$ | 空间份额 $\kappa_{\mathrm{space}}$ | 记忆分类下的时空体验 |
 | :--- | :--- | :---: | :---: | :--- |
 | **$M = 0$（零记忆极限）** | **光子 / 无质量纯规范零模** | **$0$**（固有时冻结 $\Delta\tau = 0$） | **$1$**（光速满载 $v = 1$） | **纯空间无时间**：无任何 $0$ 阶过去寄存器（$\mathcal{W}_0 = \{0\}$），出发与抵达缩为永恒当下 |
-| **$1 \le M < M_\Omega$（有限记忆）** | **有质量粒子 / 生命体 / 有限观察者** | **$\kappa \in [0, 1] \cap \mathbb{Q}$**（$\psi$ 既不在窗内也不与窗正交时严格居中） | **$1 - \kappa \in [0, 1] \cap \mathbb{Q}$** | **时空二元分立**：窗内留存化作固有时流逝，窗外正交溢出与遗忘凝结为广延空间 |
+| **$1 \le M < M_\Omega$（有限记忆）** | **有质量粒子 / 生命体 / 有限观察者** | **$\kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 当且仅当 $\psi \perp \mathcal{W}_M$，$1$ 当且仅当 $\psi \in \mathcal{W}_M$，其余严格介于两者之间） | **$1 - \kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 当且仅当 $\psi \in \mathcal{W}_M$） | **时空二元分立**：窗内留存化作固有时流逝，窗外正交溢出与遗忘凝结为广延空间 |
 | **$M = M_\Omega$（全载体记忆）** | **自包含三元场本体（无外宇宙）** | **$1$**（全内禀相位重排） | **$0$**（零窗外“他处”） | **纯内景无外部空间**：$\mathcal{W}_{M_\Omega}^\perp = \{0\}$，万物皆在内部核与视界之中，外部空间归零 |
 
 ::: {.viz src="spacetime-memory-schur-split-sandbox" preset="memory-capacity-three-regime-phase" height="540"}
 **记忆容量 $M$ 三态相变与静质量自刷新税实验卡（`memory-capacity-three-regime-phase`）。** 在 $M_\Omega = 8$ 维有理正交模态载体上连续拨动观察者记忆槽位容量 $M \in \{0, 1, \dots, 8\}$：$M = 0$ 时固有时归零（光子纯空间极限 $\kappa_{\mathrm{time}} = 0, \kappa_{\mathrm{space}} = 1$），$1 \le M \le 7$ 时窗内 $0$ 阶自循环结与窗外空间溢出并存，推满至 $M = 8 = M_\Omega$ 时外部空间彻底归零（$\kappa_{\mathrm{time}} = 1, \kappa_{\mathrm{space}} = 0$）。
 :::
+
+窗的维数 $M$ 一旦严格介于 $0$ 与载体维数 $d$ 之间，能读到哪些份额便与 $M$ 无关（`手工推导`）。设 $\psi \in \mathbb{Q}^d$ 非零，$N = \langle\psi, \psi\rangle$，$1 \le M \le d - 1$，$\kappa \in [0, 1] \cap \mathbb{Q}$。存在 $M$ 维有理子空间 $\mathcal{W}$ 使 $\kappa_{\mathrm{mem}}(\psi \mid \mathcal{W}) = \kappa$，当且仅当有 $z \in \mathbb{Q}^d$ 满足 $\langle z, \psi\rangle = 0$ 与 $\langle z, z\rangle = \kappa(1 - \kappa)N$。必要性取 $z = P_{\mathcal{W}}\psi - \kappa\psi$；反之当 $0 < \kappa < 1$ 时令 $w = \kappa\psi + z$，则 $\langle w, \psi\rangle = \langle w, w\rangle = \kappa N$，把 $\mathbb{Q}w$ 与 $\{\psi, w\}^\perp$ 中任一 $M - 1$ 维有理子空间相加即可。端点 $\kappa = 0$ 与 $1$ 分别对应 $\mathcal{W} \perp \psi$ 与 $\psi \in \mathcal{W}$。逐维写开便是：
+
+- $d = 2$：$\kappa(1 - \kappa)$ 是有理数的平方；
+- $d = 3$：取任一非零有理 $z_0 \perp \psi$，方程 $\kappa(1 - \kappa)\langle z_0, z_0\rangle = x^2 + N y^2$ 有有理解；
+- $d = 4$：$\kappa(1 - \kappa)$ 是三个有理数的平方和，即写 $\kappa = a/b$ 时整数 $a(b - a)$ 不形如 $4^k(8m + 7)$，与 $\psi$ 无关（$\psi^\perp$ 正是全体纯四元数右乘 $\psi$，长度平方乘以 $N$）；
+- $d \ge 5$：没有限制，因为 $\psi^\perp$ 上至少四元的正定有理二次型表示一切正有理数。实验卡的八维载体因此对每个 $1 \le M \le 7$ 与每个有理态都能读到 $[0, 1] \cap \mathbb{Q}$ 的全部份额。
+
+四维的限制最值得记住：既约分数 $a/b$ 只要 $8 \mid b$，就有 $a(b - a) \equiv -a^2 \equiv 7 \pmod 8$，任何有理窗都读不到它。所以 $\mathbb{Q}^4$ 上的二进份额恰为 $0, \tfrac14, \tfrac12, \tfrac34, 1$，且对每个非零 $\psi$ 与每个 $1 \le M \le 3$ 五个都出现；[§38.12.6](#sec-ch38-12-memory-window-composition) 中 $1/8$ 所遇的三平方障碍就是它的一例。窗须为有理子空间，实子空间没有这一限制。$M = 1$ 的情形问的是有理向量能张成哪些夹角，以 $\kappa = \cos^2\theta$ 对照 $\kappa(1 - \kappa) = \kappa^2\tan^2\theta$，各维格点夹角的全体由 M. Beeson 定出（*Triangles with vertices on lattice points*, Amer. Math. Monthly 99, 243–252, 1992，此处据 Yamamoto 的转述），固定一个向量的情形见 K. Yamamoto, *On exceptionality of dimension three in terms of lattice angles*, Int. J. Number Theory 21, 113–132 (2025), [arXiv:2304.02299](https://arxiv.org/abs/2304.02299)，定理 1.3、命题 2.3 与引理 2.4（`文献结果，未在本书形式化`）。
 
 审视上表与三态相变实验卡，并结合内核冻结的**富比尼—施图迪正交记录翻转最短时间下界** [`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound)（在能量速度界前提 $\theta_{\mathrm{FS}}(a, m_i) \le E\tau/\hbar$ 与 $E > 0,\; \hbar > 0$ 下，从单位初态 $a$ 区分正交单位记录对 $m_0 \perp m_1$ 必耗费 $\tau \ge \frac{\pi\hbar}{4E}$）、**幸存环境副本阻断局域相干逆转定理** [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal)（在有限副本集上其余副本 $l \neq k$ 满足单位模重叠 $\overline{o_l(i,j)}\,o_l(i,j) = 1$ 而幸存副本 $k$ 满足 $o_k(i,j) \neq 1$ 时阻断恢复 $\rho_{ij} \neq 0$）与**可观测克雷洛夫子空间一旦单步稳定即永久稳定定理** [`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)，三条贯通物理学与序列架构的推论水落石出：
 
@@ -161,6 +170,16 @@ $$
 把窗内和窗外接到两盏相同的灯，读出亮度，再拿掉灯的标签。实平面上，记忆窗的轴向为 $\alpha$，输入的方位为 $\phi$，较暗的灯给出 $m_\alpha(\phi)=\min\{\cos^2(\phi-\alpha),\sin^2(\phi-\alpha)\}$。转动输入 $90^\circ$ 只会交换两灯。即使转动 $45^\circ$，也有两扇不同的窗在两次观察中都给出相同结果。例如轴向分别取 $-\pi/16$ 和 $\pi/16$，在 $\phi=0$ 和 $\phi=\pi/4$ 都无法辨别它们。改在 $\phi=\pi/8$ 复测，这对窗给出的较小份额分别为 $\sin^2(3\pi/16)$ 和 $\sin^2(\pi/16)$。
 
 对平面的暗灯读数，这个 $22.5^\circ$ 间隔使两次观察的最坏分辨能力达到最大。设两扇窗在允许交换正交补后相差 $h\in[0,\pi/4]$，以 $s=\sin h$ 衡量距离。只要两次输入的相对方位是 $\pi/8$，两次较暗读数中至少有一次相差 $s\sin(\pi/8)$ 或更多。取窗轴 $-\pi/16$ 与 $3\pi/16$ 就能达到等号。若用第一个正零点纵坐标 $\gamma_1$ 的归一化相位驱动平面探针，$\phi=\gamma_1 t$，那么两次采样的最短最优对数时间间隔为 $\pi/(8\gamma_1)\approx0.02778257644$。这里的误差系数对应这个平面实验；把互补的读数命名为空间和时间仍属于本节的观察者模型。
+
+探针再多也有上限（`手工推导`）。事先固定 $n$ 个探针角 $\phi_1, \dots, \phi_n$，把它们在长 $\pi/4$ 的圆周 $\mathbb{R}/\tfrac{\pi}{4}\mathbb{Z}$ 上标出，记最长空弧的长度为 $G$（全部重合时 $G = \pi/4$）。对一切窗对，最大读数差与窗距 $s$ 之比的下确界恰为
+
+$$
+C \;=\; \sin\Bigl(\frac{\pi}{4} - G\Bigr) \;\le\; \sin\frac{(n-1)\pi}{4n},
+$$
+
+取等当且仅当各探针在该圆周上是 $n$ 个等距的不同点。最佳间隔于是为 $45^\circ/n$：两次 $22.5^\circ$，得 $\sin(\pi/8)$；三次 $15^\circ$，得 $1/2$。这个常数随 $n$ 严格递增趋于 $\sqrt2/2$，有限次探测永远达不到。两次读数能分开一切窗对，当且仅当两角之差不是 $45^\circ$ 的整数倍。
+
+证明只看一对窗。设两窗轴向相差 $0 < h \le \pi/4$、中点为 $c$，令 $x = \phi - c$，由 $m_\alpha(\phi) = \tfrac12\bigl(1 - \lvert\cos2(\phi - \alpha)\rvert\bigr)$ 得读数差为 $\min\{\sin h\,\lvert\sin2x\rvert,\ \cos h\,\lvert\cos2x\rvert\}$。因 $\cos h \ge \sin h$，它至少是 $\sin h\,\sin(2\operatorname{dist}(x, \tfrac{\pi}{4}\mathbb{Z}))$，$h = \pi/4$ 时取等。余下只需选 $c$，使它到最远探针的距离最小：这段最小距离是 $\tfrac12(\tfrac{\pi}{4} - G)$，在最长空弧中点的对径点取到，而 $G \ge \pi/(4n)$。把探针转 $45^\circ$，只是让相距 $45^\circ$ 的最难窗对互换读数，所以对最坏情形毫无增益。若各读数误差至多为 $\varepsilon$ 且 $C > 0$，与数据相容的两窗满足 $s \le 2\varepsilon/C$。以 $\phi = \omega t$ 驱动时，最优的 $n$ 次读数至少历时 $(n-1)\pi/(4n\omega)$，上面的 $\pi/(8\gamma_1)$ 即 $n = 2$ 的情形。把窗轴写成双倍角的单位向量，$C$ 就是平面实相位恢复限于单位信号、以最大读数差计量时的下利普希茨常数；平方和度量下的稳定性与等距框架见 Y. Xia, Z. Xu & Z. Xu, *Stability in Phase Retrieval: Characterizing Condition Numbers and the Optimal Vector Set*, [arXiv:2404.07515](https://arxiv.org/abs/2404.07515)（`文献结果，未在本书形式化`）。
 
 **保留安装标签的三臂实验（模型分析与手工推导）。** 沿[八分球](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-2)从 $e_1$ 直达 $e_3$ 或经 $e_2$ 折行。连同径向一起输运，向量 $(x,y,z)$ 分别变为 $(-z,y,x)$ 和 $(-y,-z,x)$。两路的记忆份额均为 $x^2$，横向两坐标的平方恰好交换。在静态球面与时间的直积度规中，设一段边的光行时间为 $b$，折行以 $3c/5$ 匀速走两段，直达先等待 $9b/4$ 再以 $12c/13$ 走一段。两路到达时间同为 $10b/3$，钟上固有时间同为 $8b/3$。
 

@@ -27,6 +27,10 @@ $$
 \end{aligned} \tag{38.58.1}
 $$
 
+::: {.theorem #thm-ch38-affine-pair-arrow-identity lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.identities_and_inverses" title="Identities and inverses of local pair arrows"}
+For a pair arrow $f=(y\leftarrow x)$, the identity at $y$ composes on its left and the identity at $x$ composes on its right, returning $f$ in each case. Composing the reversed arrow after $f$ returns the identity at $x$. Composing $f$ after its reverse returns the identity at $y$.
+:::
+
 In `(38.58.1)`, the `64` diagonal self-arrows $(x \leftarrow x) = 64x + x = 65x$ (spaced by the `×65` Cassini stride of [§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)) act as algebraically symmetric local idempotent identities (among which `MODEL` singles out the wormhole throat self-projector **`2730 = 64 × 42 + 42 = (42 ← 42) = 0xAAA`**, $2730 \circ 2730 = 2730$), while head-to-tail arrows $(63 \leftarrow 42) = 4074$ and $(42 \leftarrow 21) = 2709$ compose across throat `42` to $4074 \circ 2709 = 4053 = (63 \leftarrow 21)$ whereas reverse composition $2709 \circ 4074$ is blocked by endpoint mismatch ($21 \neq 63$). Local groupoid $\mathcal{G}_{4096}$ governs single-arrow path concatenation, yet its composition is partial. Turning to total composition, one-dimensional modular maps $x \mapsto ax + b \bmod 64$ also close at cardinality `4096` but introduce cross-axis carry crosstalk, whereas axis independence alone still permits $(4^4)^3 = 2^{24}$ separable self-maps; thus imposing **coordinatewise $\mathbb{F}_4$-affine linearity** atop **carry-free three-axis independence** (`MODEL` geometric selection rule) is what isolates the `4096`-element three-axis transformation family.
 
 ### 38.58.1.2 Global View: The Three-Axis $\mathbb{F}_4$-Affine Transformation Monoid $\mathcal{M}_{4096} \cong (\mathbb{F}_4 \rtimes_{\odot_4} \mathbb{F}_4)^3$ and Total Composition `⋆` {#sec-ch38-58-1-2}
@@ -62,6 +66,12 @@ T_{(a,b)}(0) \;=\; b, \qquad T_{(a,b)}(21) \oplus T_{(a,b)}(0) &\;=\; (a \oplus 
 \end{aligned} \tag{38.58.3}
 $$
 
+::: {.theorem #thm-ch38-affine-two-probes lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.two_probe_reconstruct" title="Two probes recover the affine parameters"}
+For any three-axis affine map $T_{a,b}$, the output at the zero cell gives $b$. Adding that output to the output at the all-ones cell gives $a$. The two probe codes are $0$ and $21$.
+:::
+
+[Affine composition acts by successive evaluation](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eval_comp), and [the two probe values determine equality](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eq_iff_two_probes).
+
 Equation `(38.58.3)` proves that $H \mapsto T_H$ embeds $(\{0,\dots,4095\}, \star, 1344)$ injectively into the full transformation monoid on `{0,…,63}`: two `12-bit` words are equal if and only if their state transformations agree everywhere on `{0,…,63}`, and indeed if and only if they agree on the probe pair `(0, 21)` (`NUM`).
 
 ::: {.viz src="closed-4096-transformation-monoid-homoiconicity-sandbox" preset="two-probe-0-and-21-zero-ghost-faithfulness" height="500"}
@@ -82,6 +92,12 @@ $$
 H \star x &\;=\; (a, b) \star (0, x) \;=\; \bigl(a \odot_4 0,\; (a \odot_4 x) \oplus b\bigr) \;=\; \bigl(0,\; T_H(x)\bigr) \;=\; T_H(x) \;\in\; \{0,\dots,63\} \qquad \bigl(\forall (H,x) \in \mathcal{M}_{4096}\times\mathcal{I}_0,\;\; \mathbf{262{,}144 / 262{,}144}\text{ exact}\bigr).
 \end{aligned} \tag{38.58.4}
 $$
+
+::: {.theorem #thm-ch38-affine-evaluation-as-composition lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.comp_constant" title="Evaluation by composition with a constant"}
+For every affine map $f$ and every cell $x$, composing $f$ after the constant at $x$ gives the constant at $f(x)$.
+:::
+
+The constants are exactly the [left-zero maps](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.left_zero_iff) and form the [smallest nonempty two-sided ideal](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.constant_ideal).
 
 Contrast this with von Neumann stored-program machines ([§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md), where instructions and data share undifferentiated memory words yet execution routes instruction words through an external fetch-decode-ALU control cycle rather than applying one closed algebraic binary product to arbitrary word pairs) and McCarthy's recursive symbolic list-evaluator model ([§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md), where program forms and data share linked pair lists yet evaluation dispatches through an external recursive evaluator specification): across all $4096 \times 64 = 262{,}144$ pairs, `(38.58.4)` proves that **inside $\mathcal{M}_{4096}$, evaluating operation $H$ on data $x$ and composing two transformations $H$ and $x$ are literally one and the same closed binary operation $\star$** (`NUM` + `MODEL`)!
 
@@ -143,6 +159,20 @@ r(H) &\;:=\; \sum_{i\in\{x,y,z\}} \bigl[a_i \neq 0\bigr] \in \{0,1,2,3\}, \qquad
 (3 + 1)^3 \times 64 &\;=\; \underbrace{27 \times 64}_{\mathbf{1728}\;(r=3)} \;+\; \underbrace{27 \times 64}_{\mathbf{1728}\;(r=2)} \;+\; \underbrace{9 \times 64}_{\mathbf{576}\;(r=1)} \;+\; \underbrace{1 \times 64}_{\mathbf{64}\;(r=0)} \;=\; \mathbf{4096} \;=\; 4032_{\text{non-constant ops}} + 64_{\text{data atoms}}.
 \end{aligned} \tag{38.58.7}
 $$
+
+::: {.theorem #thm-ch38-affine-rank-strata lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_stratum_card" title="Affine maps by rank"}
+The number of three-axis affine maps of rank $r$ is $64\binom{3}{r}3^r$ for every natural number $r$. Choose the active axes, a nonzero multiplier on each active axis, and an arbitrary shift. The counts for ranks $0,1,2,3$ are $64,576,1728,1728$.
+:::
+
+::: {.theorem #thm-ch38-affine-fiber-cardinality lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.fiber_card" title="Size of an affine fiber over the image"}
+If $y$ lies in the image of a three-axis affine map of rank $r$, exactly $4^{3-r}$ cells map to $y$.
+:::
+
+::: {.theorem #thm-ch38-affine-idempotents-by-rank lean="D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_by_rank" title="Affine idempotents by rank"}
+For $r\in\{0,1,2,3\}$, there are $\binom{3}{r}4^{3-r}$ affine idempotents of rank $r$. An active axis is left unchanged, and each inactive axis can be reset to any one of the four digits.
+:::
+
+Under composition, the [sets of active axes intersect](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.support_comp), so the [rank is bounded by both input ranks](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_comp_le). The [image has $4^r$ points](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.image_card), and [the units are exactly the rank-three maps](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.isUnit_iff_rank_three). The [axiswise idempotence criterion](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotent_iff) gives [125 idempotents in total](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_card).
 
 The table below shows how the four rank tiers (whose single-axis idempotents are `(1,0)` and the `4` constants `(0,b_i)`, giving $(1+4)^3 = 125$ total three-axis idempotent projectors distributed across $r \in \{3,2,1,0\}$ as $\bigl[\binom{3}{r}4^{3-r}\bigr]_{r=3,2,1,0} = [1, 12, 48, 64]$) unite reversible bijections ($r = 3$) with axis-collapsing affine maps and idempotent projectors ($r \in \{2, 1, 0\}$, `NUM` / `MODEL`):
 

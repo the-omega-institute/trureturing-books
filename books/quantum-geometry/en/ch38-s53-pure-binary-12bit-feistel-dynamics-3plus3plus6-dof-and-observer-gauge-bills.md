@@ -58,6 +58,14 @@ Observe why `(38.53.4)` never loses a single bit of history: running backward re
 Reverse the four gates: without ever inverting the many-to-one NAND gate, second-order Feistel leapfrog stepping uses XOR cancellation to embed free inertia (shown inline across timeline steps, with full-laboratory mode switches for self-inverting oscillation, orthogonal chiral wave coupling 42, and three-dimensional universal NAND 63) alongside twenty-one three-beat precession cycles around the unique fixed point 42 into an exact 4096-state bijection across all 512 parameter pairs and 2,097,152 lossless round-trips.
 :::
 
+The time reversal of Eq. (38.53.4) also yields an exact count. Suppose the gate word $u_6$ stays fixed (for each $u_6$ exactly one constant control, $\Delta = \mathcal{R}_{42}^2(u_6) \oplus u_6$, holds it, and free evolution $\Delta = 0$ freezes only `42`) and $E$ is constant. Then the two frames move by $T : (p, n) \mapsto (n,\, p \oplus F(n))$ with $F(n) = \mathbf{F}_3(n, u_6) \oplus E$. Exchanging the frames, $J : (p, n) \mapsto (n, p)$, satisfies $JTJ = T^{-1}$ and so reverses time. If $J$ maps a cycle of length $L$ to itself, take a state $y$ on it and write $Jy = T^c y$; then $JT^iy = T^{c-i}y$. The state $T^iy$ has $p = n$ if and only if $2i \equiv c$, and it has $F(n) = 0$ (that is, it is fixed by $JT$) if and only if $2i + 1 \equiv c \pmod L$, while exactly two of the numbers $0, 1, \dots, 2L-1$ are congruent to $c$. Every such cycle therefore contains exactly two marks, where a mark is of type $p = n$ or of type $F(n) = 0$ and a state of both types counts twice. Conversely, a cycle containing a mark is mapped to itself by $J$. There are $8$ marks of the first type and $8\,\lvert F^{-1}(0)\rvert$ of the second, so the number of such cycles is exactly
+
+$$
+4\,\bigl(1 + \lvert F^{-1}(0)\rvert\bigr)
+$$
+
+(`manual derivation`). The counting principle, that a composition of two involutions of a finite set has half as many symmetric cycles as the two involutions have fixed points in total, is a `literature result`: J. A. G. Roberts and F. Vivaldi ("Signature of time-reversal symmetry in polynomial automorphisms over finite fields", *Nonlinearity* 18, 2171–2192, 2005, Proposition 1; quoted and used in their 2009 paper `arXiv:0905.4135`). If $N$ cells are updated simultaneously with fixed gate words and controls, and the $E$ of each cell depends only on the current positions $n$ of its neighbors, the same argument gives at least $2^{3N-1}$ such cycles, so this motion never joins all states into a single cycle.
+
 ---
 
 ## 38.53.2 The Single-Tick `3 + 3 + 6 = 12-Bit` Permission Lock: `0` Free Historical Bits, `3` Public Boundary Bits, and `6` ($6K$) Private Gauge Bits {#sec-ch38-53-2}

@@ -319,6 +319,36 @@ The full proof is checked by the Lean kernel.
 
 Lean reverses both the sign vector and the probe coordinate, preserving each dot product and the even-integer condition. With left margin $2$, right margin $1$ and $D=2$ on one axis, the sole feasible direction is $-1$ and a maximizing probe is $y=-1$. The step $p=2$ is certified and the same $K=7$ applies.
 
+The explicit values of $q$ and $K$ give a finite range in which to determine the least shift and the first width at which it applies.
+
+::: {.theorem #thm-ch38-cooperative-fill-shift-certificate lean="D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.optimal_fill_shift_certificate" title="Finite certificate for every eventual fill-time shift"}
+Under the preceding hypotheses set $c=F_{K+q}-F_K$ and $H_b=qF_b-cb$. Extend the word $H_K,\ldots,H_{K+q-1}$ periodically to all positive widths, aligned at $K$, and call the extension $T_b$. Let $p$ be the least positive rotation preserving the word and set
+
+$$
+B_\ast=1+\max\bigl(\{b:1\le b<K,\ H_b\ne T_b\}\cup\{0\}\bigr).
+$$
+
+Then $p$ divides $q$. For positive integers $r,B$ and a nonnegative integer $a$,
+
+$$
+(\forall b\ge B,\ F_{b+r}=F_b+a)
+\quad\Longleftrightarrow\quad
+p\mid r\ \land\ B\ge B_\ast\ \land\ qa=cr .
+$$
+
+Every positive multiple $r$ of $p$ admits the integer gain $cr/q$. All such shifts share the earliest width $B_\ast$. The certificate uses ticks only through width $K+q$.
+:::
+
+::: {.proof}
+Comparing $q$ iterations of the proposed shift with $r$ iterations of the known recurrence gives $qa=cr$. With the linear term removed, the known recurrence makes $H_b=T_b$ for $b\ge K$. A proposed period starting at $B$ preserves the cyclic word, since every residue occurs at widths beyond both $K$ and $B$. Repeated shifts by $r$ then carry every $b\ge B$ into the tail and show that $H_b=T_b$ already at that width. Conversely, agreement with the tail and preservation of the cyclic word give the proposed recurrence. The shifts preserving the word are the multiples of $p$, and $q$ is one of them. At width $K$, equality of the corrected scores at distance $r$ gives $cr=q(F_{K+r}-F_K)$, so the gain is integral.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Any verified affine tail recurrence can supply $q,K,c$ to the same computation. For left margins $(1,1,1,1)$, right margins $(4,2,2,2)$ and $D=7$, a direction is feasible if its first sign is positive or the last three signs are all positive. Put $u=b-1$. The complementary feasible pair guarantees savings of at least $2u$ at every probe. If $u$ is even, the probe with every coordinate $u/2$ reaches this bound. If $u$ is odd and $u\ge3$, the probe with first coordinate $(u-3)/2$ and last three coordinates $(u-1)/2$ does so as well. At $b=2$, taking the first sign positive allows each of the last three signs to save one, and the all-zero probe bounds the savings by three. Thus the timing criterion gives $F_2=11$ and $F_b=5b+2$ at every other positive width, with $p=1$ and $B_\ast=3$.
+
+With right margins $(3,2,2,2)$ and the same left margins and distance, the parity-family theorem gives $F_b=5b+2+\lfloor(b-1)/4\rfloor$. The least shift is $4$ with gain $21$, and the recurrence starts at width $1$.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):

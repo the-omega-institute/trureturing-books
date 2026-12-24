@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "63feb089493ae2e60635b14e35848a9fec338999",
-  "pinned_at": "2026-12-23T22:40:09Z",
+  "commit": "5a7ca257b9e2907b107478209e5a5c1c0c282ca5",
+  "pinned_at": "2026-12-23T23:46:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11487,6 +11487,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.optimal_fill_shift_certificate": {
+      "module": "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate",
+      "name": "D5.S3.Combinatorics.Polycubes.OptimalFillShiftCertificate.optimal_fill_shift_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:2443ba6fa1f9eee1d95f238c8a4f697c35d7340ac92aa2bedc4008c9940fa299",
+      "line": 297,
+      "signature": "theorem optimal_fill_shift_certificate {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Probability/BinaryEndpointLaw.mass_eq_uniform_iff_span": {
       "module": "D5/S3/Combinatorics/Probability/BinaryEndpointLaw",
       "name": "D5.S3.Combinatorics.Probability.BinaryEndpointLaw.mass_eq_uniform_iff_span",
@@ -15612,6 +15625,14 @@
       "statement_id": "sha256:48b540216ce0c16cb4164f5c3666695c71cd35301c1eca2c2d24786906cdf8dd",
       "line": 443,
       "signature": "theorem bloch_ball_hyperbolic : (∃ Φ : {r : EuclideanSpace ℝ (Fin 3) // ‖r‖ < 1} ≃ HyperbolicThreeSpace, ∀ r s, Real.cosh (dist (Φ r) (Φ s)) = kleinCosh r s) ∧ (∀ r : EuclideanSpace ℝ (Fin 3), blochFilter 1 r = r) ∧ (∀ (g h : Matrix (Fin 2) (Fin 2) ℂ) (r : EuclideanSpace ℝ (Fin 3)), (Matrix.trace (g * blochMatrix 1 r * gᴴ)).re ≠ 0 → blochFilter h (blochFilter g r) = blochFilter (h * g) r) ∧ (∀ (g : Matrix (Fin 2) (Fin 2) ℂ) (r s : EuclideanSpace ℝ (Fin 3)), (Matrix.trace (g * blochMatrix 1 r * gᴴ)).re ≠ 0 → (Matrix.trace (g * blochMatrix 1 s * gᴴ)).re ≠ 0 → 1 - ⟪blochFilter g r, blochFilter g "
+    },
+    "D5/S3/Geometry/IsometricOrbitMetric.orbitMetricSpace": {
+      "module": "D5/S3/Geometry/IsometricOrbitMetric",
+      "name": "D5.S3.Geometry.IsometricOrbitMetric.orbitMetricSpace",
+      "kind": "def",
+      "statement_id": "sha256:ba424fede860739ad0b5cfc2e6d9332cca2240c54805f67a9fa52f16c6c4db3a",
+      "line": 46,
+      "signature": "@[instance_reducible] noncomputable def orbitMetricSpace (ρ : G →* (X ≃ᵢ X)) (hproper : ProperlyDiscontinuousRepresentation ρ) : MetricSpace (OrbitQuotient ρ)"
     },
     "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization": {
       "module": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D",
@@ -27443,6 +27464,14 @@
         "propext"
       ]
     },
+    "D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion": {
+      "module": "D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion",
+      "name": "D5.S3.ObserverMemory.CoherentReversal.PhaseRecordRecoveryCriterion.phase_record_recovery_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72783a6f1f2f76388fac8a5cd0e81edc58e3fec3863674e7a2bb1e4f018397",
+      "line": 32,
+      "signature": "theorem phase_record_recovery_criterion {Copy : Type*} [Fintype Copy] [DecidableEq Copy] (records : Copy -> EnvironmentRecord) (rho : QubitMatrix) (i j : Fin 2) : ((forall k, ‖recordOverlap (records k) i j‖ = 1) -> multiRecordChannel (reverseOn Finset.univ records) (multiRecordChannel records rho) i j = rho i j) ∧ ((exists k, ‖recordOverlap (records k) i j‖ < 1) -> exists k, ‖recordOverlap (records k) i j‖ < 1 ∧ ‖recordOverlap (records k) i j‖ ^ 2 < 1 ∧ recordChannel (reverseRecord (records k)) (recordChannel (records k) rho) i j = (‖recordOverlap (records k) i j‖ : ℂ) ^ 2 * rho i j ∧ (rho i j"
+    },
     "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound": {
       "module": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound",
       "name": "D5.S3.ObserverMemory.Dynamics.ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound",
@@ -33341,6 +33370,206 @@
       "signature": "theorem rational_rotation_affine_generates_dense : (∃ R : Matrix.specialOrthogonalGroup Cell ℚ, DenseAffineExtension R) ∧ ¬ DenseAffineExtension 1",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.comp_constant": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.comp_constant",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 142,
+      "signature": "theorem comp_constant (f : Affine) (x : Cell) : comp f (constant x) = constant (eval f x)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.constant_ideal": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.constant_ideal",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 157,
+      "signature": "theorem constant_ideal : (∀ f x, comp f (constant x) ∈ Set.range constant ∧ comp (constant x) f ∈ Set.range constant) ∧ ∀ I : Set Affine, I.Nonempty → (∀ f g, g ∈ I → comp f g ∈ I) → (∀ f g, f ∈ I → comp f g ∈ I) → Set.range constant ⊆ I",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eq_iff_two_probes": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.eq_iff_two_probes",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 103,
+      "signature": "theorem eq_iff_two_probes (g f : Affine) : g = f ↔ eval g (0, 0, 0) = eval f (0, 0, 0) ∧ eval g (1, 1, 1) = eval f (1, 1, 1)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.eval_comp": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.eval_comp",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 83,
+      "signature": "theorem eval_comp (g f : Affine) (x : Cell) : eval (comp g f) x = eval g (eval f x)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.fiber_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.fiber_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 221,
+      "signature": "theorem fiber_card (f : Affine) {y : Cell} (hy : y ∈ Set.range (eval f)) : Fintype.card {x : Cell // eval f x = y} = 4 ^ (3 - rank f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotent_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.idempotent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 416,
+      "signature": "theorem idempotent_iff (f : Affine) : comp f f = f ↔ ∀ i : Fin 3, digitAt f.scale i = 0 ∨ (digitAt f.scale i = 1 ∧ digitAt f.shift i = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_by_rank": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.idempotents_by_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 526,
+      "signature": "theorem idempotents_by_rank (r : Fin 4) : Fintype.card {f : {f : Affine // comp f f = f} // rank f.val = r.val} = Nat.choose 3 r.val * 4 ^ (3 - r.val)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.idempotents_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 474,
+      "signature": "theorem idempotents_card : Fintype.card {f : Affine // comp f f = f} = 125",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.identities_and_inverses": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.Arrow.identities_and_inverses",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 561,
+      "signature": "theorem identities_and_inverses (f : Arrow) : comp (id f.target) f = some f ∧ comp f (id f.source) = some f ∧ comp (inv f) f = some (id f.source) ∧ comp f (inv f) = some (id f.target)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.image_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.image_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 237,
+      "signature": "theorem image_card (f : Affine) : (Finset.univ.image (eval f)).card = 4 ^ rank f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.isUnit_iff_rank_three": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.isUnit_iff_rank_three",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 389,
+      "signature": "theorem isUnit_iff_rank_three (f : Affine) : IsUnit f ↔ rank f = 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.left_zero_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.left_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 148,
+      "signature": "theorem left_zero_iff (f : Affine) : (∀ g, comp f g = f) ↔ ∃ x, f = constant x",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_comp_le": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.rank_comp_le",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 187,
+      "signature": "theorem rank_comp_le (g f : Affine) : rank (comp g f) ≤ min (rank g) (rank f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.rank_stratum_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.rank_stratum_card",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 329,
+      "signature": "theorem rank_stratum_card (r : ℕ) : Fintype.card {f : Affine // rank f = r} = Nat.choose 3 r * 3 ^ r * 64",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.support_comp": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.support_comp",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 176,
+      "signature": "theorem support_comp (g f : Affine) : support (comp g f) = support g ∩ support f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.two_probe_reconstruct": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffine.two_probe_reconstruct",
+      "kind": "theorem",
+      "statement_id": "sha256:21d8566e2fecd107cf4d5f49b2785c3ce7c7fd090000b6691565c472d63b5d66",
+      "line": 98,
+      "signature": "theorem two_probe_reconstruct (f : Affine) : ⟨addCell (eval f (1, 1, 1)) (eval f (0, 0, 0)), eval f (0, 0, 0)⟩ = f",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
