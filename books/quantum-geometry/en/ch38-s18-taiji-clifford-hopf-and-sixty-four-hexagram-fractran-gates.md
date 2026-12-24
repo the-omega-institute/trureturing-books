@@ -300,7 +300,7 @@ Today, `OmegaMath` welds both lineages into one: **using *Taiji*'s exteriorless 
    \kappa_+(u_{\boldsymbol{\sigma}}) \;=\; \frac{1^2 + \sigma_1^2}{1^2 + \sigma_1^2 + \sigma_2^2 + \sigma_3^2} \;=\; \mathbf{\frac{1}{2}} \;=\; \kappa_-(u_{\boldsymbol{\sigma}}), \qquad \kappa(\mathbf{1}, u_{\boldsymbol{\sigma}}) \;=\; \frac{1^2}{4} \;=\; \mathbf{\frac{1}{4}}!
    $$
 
-   Every trigram spinor sits **simultaneously on the self-dual Clifford torus $\kappa_+ = \kappa_- = \frac{1}{2}$ AND on the $\kappa = \frac{1}{4}$ ($120^\circ$ six-beat spinor / three-beat projective, [`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)) fish-eye shell**!
+   Every trigram spinor sits **simultaneously on the self-dual Clifford torus $\kappa_+ = \kappa_- = \frac{1}{2}$ AND on the $\kappa = \frac{1}{4}$ ($120^\circ$ six-beat spinor / three-beat projective) fish-eye shell** (the six-beat orbit of the *Qian* spinor $\frac{1}{2}(1,1,1,1)$ is [`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit); all eight have real part $\frac{1}{2}$ and norm $1$, so $u^2 = u - 1$, hence $u^3 = -1$ and $u^6 = 1$, `manual derivation`)!
 2. **Pairwise Distinctness of All $8 \times 8 = 64$ Bilateral Rotors and Changing-*Yao* Hamming Stratification**: Pairing the inner (lower) trigram $\boldsymbol{\alpha} \in \{\pm 1\}^3$ on the left with the conjugated outer (upper) trigram $\boldsymbol{\beta} \in \{\pm 1\}^3$ on the right defines the **64 bilateral rational rotation operators** on $\mathbb{H}(\mathbb{Q}) \cong \mathbb{Q}^4$:
 
    $$
