@@ -765,7 +765,7 @@ $$
 
    当 $\sigma$ 降为秩一时，固定该自旋射线的非平凡零旋转也固定这一纯自旋态与任意附加态的直积。正定内积无法在该零旋转下保持不变。因此，对全部状态定义正定协变钟的障碍，在允许规则读取整个八维态时依然存在。沿 $\sigma_t=\operatorname{diag}(t^2,1)/(1+t^2)$ 接近秩一，满秩规则产生的条件数为 $t^2$。 [从约化态选钟的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f6f11959bacf9cac23c2dd6e34ae474445547755/experiments/quantum-geometry/state-selected-spin-clock)
 
-4. **物质与几何的关系。** 在克莱因喉道模型中，旋量绕行 $m$ 次得到符号 $(-1)^m$。把该振幅与初始振幅相加，奇数圈相消，偶数圈相长。 [圆周双覆叠](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
+4. **物质与几何的关系。** 在克莱因喉道模型中，旋量绕行 $m$ 次得到符号 $(-1)^m$（绕行一圈的提升把 $1$ 送到 $-1$，见[圆周双覆叠](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)；逐圈接续各乘一次 $-1$，`手工推导`）。把该振幅与初始振幅相加，奇数圈相消，偶数圈相长。
 
    $$
    K_{\mathrm{spin}}(\Psi_0,m):=\Psi_0+(-1)^m\Psi_0=\begin{cases}0&m\equiv1\pmod2,\\2\Psi_0&m\equiv0\pmod2.\end{cases}

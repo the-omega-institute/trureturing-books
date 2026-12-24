@@ -1,23 +1,27 @@
-.hierarchy { --muted: color-mix(in srgb, var(--dim) 65%, var(--ink)); }
-.hierarchy h1 { margin: 0; font: 700 24px/1.2 var(--font-display); overflow-wrap: anywhere; }
-.hierarchy .reference { color: var(--muted); font: 12px var(--font-data); }
-.hierarchy .tagline { margin: 0; color: var(--muted); }
-.hierarchy .deck, .hierarchy .side { min-height: 0; overflow: auto; }
-.hierarchy .deck h2 { font: 600 14px var(--font-display); margin: 6px 0 12px; color: var(--cyan); }
-.hierarchy .presets { grid-template-columns: minmax(0, 1fr); }
-.hierarchy .preset { display: grid; grid-template-columns: 20px 1fr; padding: 11px; column-gap: 8px; }
-.hierarchy .preset kbd { grid-row: span 2; color: var(--muted); font-family: var(--font-data); }
-.hierarchy .preset .cn { font-size: 14px; }
-.hierarchy .preset .code { font: 600 13px var(--font-data); letter-spacing: 0; }
-.hierarchy .note, .hierarchy .tour .what { color: var(--muted); }
-#presetNote { margin: 16px 2px; font-size: 14px; line-height: 1.6; }
-.hierarchy .stage { container-type: size; }
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2, .chip { text-transform: none; }
+.preset, dl.ro dt, .sheet, .lean, .strip .head { overflow-wrap: anywhere; }
+.col > .panel { flex: none; }
+#stage { container-type: size; isolation: isolate; }
+.hud-tl, .hud-tr, .hud-bl { z-index: 3; }
+.hud-tl .big { color: var(--sigma); }
+.stage.still .hud-tr, [data-thumb-mode] .hud-tr, [data-shot] .hud-tr { display: none; }
+dl.ro dd { white-space: pre-line; }
+dl.ro .key dd { color: var(--cyan); font-size: 16px; }
+.basis { display: grid; gap: 6px; }
+.lean[data-featured] { display: grid; gap: 3px; }
+.lean a { min-width: 0; }
+.lean .ok { flex: none; }
+.lean[data-axiom-free] .ok, .lean[data-featured] .ok { white-space: normal; }
+.sheet .row button { flex: none; }
+@container (max-width: 520px) {
+  .hud-tl .big { letter-spacing: 0.04em; }
+  .hud-bl { gap: 2px 8px; }
+}
+
 .hierarchy .stage canvas { clip-path: inset(var(--scene-top) 0 var(--scene-bottom)); }
-.hierarchy :focus-visible, .evidence-drawer :focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
-.hierarchy .hud-tl .big { color: var(--sigma); font-size: 18px; letter-spacing: 0; }
-#stageCaption { color: var(--muted); font: 13px/1.45 var(--font-body); overflow-wrap: anywhere; }
-.hierarchy .hud-bl { display: grid; gap: 6px; font-size: 13px; }
-#stageResult { color: var(--ink); font: 600 17px/1.4 var(--font-data); overflow-wrap: anywhere; }
+.hierarchy .hud-bl { display: grid; gap: 6px; }
+#stageResult { color: var(--ink); font: 600 13px/1.4 var(--font-data); overflow-wrap: anywhere; }
 #legend { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 #legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .hierarchy .tag {
@@ -31,22 +35,18 @@
 .hierarchy .tag.shift { color: var(--cyan); }
 .hierarchy .tag.fault { color: var(--magenta); }
 .hierarchy .tag.layer { color: var(--ink); font-family: var(--font-body); }
-.hierarchy .strip { height: 100px; order: 1; }
 :root[data-shot] .hierarchy .strip, :root[data-thumb-mode] .hierarchy .strip { display: none; }
-.hierarchy .strip .head h2 { letter-spacing: 0; }
-.hierarchy .strip canvas { height: 70px; }
-#trendValue { font: 12px var(--font-data); color: var(--ink); }
 .hierarchy .stage.still { cursor: pointer; }
 .hierarchy .tag.lane { padding: 2px 6px; border-bottom: 1px solid var(--line-hot); }
-.hierarchy .controls-panel label, .hierarchy .readouts-panel h2 {
+#ctlPanel label {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 6px;
 }
-.hierarchy .controls-panel label { margin: 9px 0 4px; }
-.hierarchy .controls-panel select, .hierarchy .controls-panel input[type="range"] { width: 100%; }
-.hierarchy .controls-panel select {
+#ctlPanel label { margin: 9px 0 4px; }
+#ctlPanel select, #ctlPanel input[type="range"] { width: 100%; }
+#ctlPanel select {
   min-height: 36px;
   border: 1px solid var(--panel-edge);
   border-radius: 4px;
@@ -55,7 +55,7 @@
   font: inherit;
   padding: 3px 5px;
 }
-.hierarchy .controls-panel output { color: var(--amber); font-family: var(--font-data); }
+#ctlPanel output { color: var(--amber); font-family: var(--font-data); }
 .hierarchy .octants {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -63,14 +63,6 @@
   margin: 8px 0 3px;
 }
 .hierarchy .octants button, #inject { min-height: 38px; }
-.hierarchy #readoutTier { display: inline-flex; padding: 2px 5px; min-height: 0; }
-.hierarchy #readoutTier .ok { margin: 0; }
-#readouts { margin: 6px 0 0; }
-#readouts .wide { padding-block: 4px; }
-#readouts dt, #words dt { color: var(--muted); font-size: 12px; }
-#readouts dd, #words dd { line-height: 1.4; }
-#readouts .key { border-color: var(--cyan); margin-bottom: 4px; }
-#readouts .key dd { font-size: 20px; color: var(--cyan); }
 #exact { margin-block: 12px; }
 #words dt { color: var(--ink); }
 #words dd { color: var(--cyan); }
@@ -82,57 +74,9 @@
   padding: 6px 4px;
 }
 #drawer .comparison [aria-current="true"] { color: var(--amber); }
-.hierarchy .jump { display: none; }
-.hierarchy .tour .what b { text-transform: none; letter-spacing: 0; font-size: 13px; }
-.hierarchy .tbtn { min-width: 38px; height: 36px; }
-#resetView { font-size: 20px; }
 #drawer .comparison { table-layout: fixed; overflow-wrap: anywhere; }
-.hierarchy .side { display: flex; flex-direction: column; gap: 10px; }
-.hierarchy .side > section { flex: none; }
-#evidence { order: 1; }
-#infoBtn { width: 100%; min-height: 36px; }
-#closeInfo { min-width: 40px; min-height: 40px; }
-#drawer { background: var(--sheet); overscroll-behavior: contain; overflow-y: auto; }
-#drawer .sheet-header { position: sticky; top: 0; background: var(--sheet); padding-block: 8px; z-index: 1; }
-#drawer .lean { display: grid; grid-template-columns: auto minmax(0, 1fr); }
-#drawer .sheet { overflow-wrap: anywhere; }
-#infoBtn kbd { margin-inline-start: 0.55em; }
-.evidence-drawer {
-  width: min(760px, calc(100% - 24px));
-  max-height: calc(100% - 28px);
-  padding: 0;
-  border: 1px solid var(--panel-edge);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--ink);
+@container (max-width: 480px) {
+  #legend { gap: 3px 7px; }
+  #stageResult { font-size: 11px; }
+  .hierarchy .tag { font-size: 11px; }
 }
-.evidence-drawer::backdrop { background: color-mix(in srgb, var(--void-deep) 80%, transparent); }
-.evidence-drawer .sheet { padding: clamp(13px, 3vw, 26px); }
-.evidence-drawer .sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.evidence-drawer .sheet-header h2 { margin: 0 0 9px; }
-.evidence-drawer .lean { margin-block: 5px; }
-.evidence-drawer .evidence-list a { min-width: 0; overflow-wrap: anywhere; }
-.evidence-drawer #axiomProvenance { color: var(--cyan); overflow-wrap: anywhere; }
-@container (max-width: 520px) {
-  .hierarchy .hud-tl .big { font-size: 16px; }
-  #stageResult, #stageCaption { font-size: 12px; }
-  .hierarchy .tag, .hierarchy .hud-bl { font-size: 11px; }
-  #legend { gap: 4px 10px; }
-}
-@media (max-width: 1080px) {
-  .hierarchy .jump { display: inline-flex; grid-column: 1 / -1; justify-self: start; }
-  .hierarchy .tbtn, .hierarchy .octants button, .hierarchy select { min-height: 40px; min-width: 40px; }
-  .app.lab.hierarchy > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
-}
-@media (max-width: 600px) {
-  .hierarchy h1 { font-size: 18px; }
-  .hierarchy .brand { gap: 5px 10px; }
-  .hierarchy .tagline { font-size: 12px; }
-  .hierarchy .langs button { min-width: 42px; min-height: 32px; }
-  .hierarchy .clock { gap: 6px; }
-  .hierarchy .clock .tau { font-size: 14px; }
-  .hierarchy .transport { gap: 3px; }
-}
-:root[data-embed] .hierarchy .jump, :root[data-shot] .hierarchy .jump { display: none; }
-:root[data-embed] .app.lab.hierarchy > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; }
-:root[data-figure] .lab.hierarchy .tour .tour-note { max-height: none; }
