@@ -545,7 +545,7 @@
     ['自指不动点', 'self-referential fixed point'],
     ['因果射流环 ℚ[η]/(η³)', 'causal jet ring ℚ[η]/(η³)'],
     ['时空记忆勾股', 'spacetime memory Pythagoras'],
-    ['临界线赫克正定界', 'critical-line Hecke PSD'],
+    ['临界线赫克半正定界', 'critical-line Hecke PSD'],
     ['球面切比雪夫谱', 'spherical Chebyshev spectrum']
   ];
 

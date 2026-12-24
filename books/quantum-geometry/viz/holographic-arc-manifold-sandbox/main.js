@@ -928,7 +928,7 @@
       T('x1', outward(M(PHI0 + d), compact ? 0.2 : 0.12), compact ? 'x₁' : `x₁ · κ ${arcRel(m)}`, 'raw backed c-cy', compact ? 0 : sn(PHI0 + d) > -0.2 ? 58 : -58);
       T('x2', outward(M(PHI0 + 2 * d), compact ? 0.18 : 0.1), compact ? 'x₂' : 'x₂ = [x₁, x₀, x₁]', 'raw backed c-cy', compact ? 0 : sn(PHI0 + 2 * d) > -0.2 ? 60 : -60);
       T('crease', outward(M(268 * deg), compact ? 0.14 : 0.1), `${compact ? '' : `${L('折痕', 'crease')} `}360°/${m.N} ${creaseRel(m)}`, 'raw backed c-mg', compact ? 0 : -76);
-      if (m.bump) T('bump', outward(M(37 * deg), 0.34), 'C<sup>∞</sup> · e<sup>−1/u²</sup>', 'raw backed c-mg');
+      if (m.bump) T('bump', outward(M(37 * deg), 0.34), 'C<sup>∞</sup> · B(u)', 'raw backed c-mg');
       if (g && !compact) T('gamma', off([0, 0, 0], -0.2, -0.2), L('T<sub>p</sub>M 之间要补 Γ', 'Γ patches between T<sub>p</sub>M'), 'raw backed c-mg');
     }
     if (w.meridian > 0.5) {

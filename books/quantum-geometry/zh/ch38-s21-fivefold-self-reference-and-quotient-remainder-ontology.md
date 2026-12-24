@@ -10,7 +10,7 @@
 
 ## 38.21.1 八项零公理冻结锚点与劳维尔五重自指棱镜：同一颗对角线核心穿过五道定义切面 {#sec-ch38-21-1}
 
-在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格支撑八分原胞正交三射线四分之一格拉姆余量、自对偶腰点二阶有理射流与三阶幂零理想截断、赫维茨十二射影核与模五反生成元乘积归零，以及有理分数自动机整除步进充要等价、单步唯一确定性与非整除余数停机幂等稳定的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的 `OmegaMath` 冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+在本版锁文件解析出的提交与官方声明公理测量后端下，我们首先定格支撑八分原胞正交半步三射线四分之一格拉姆余量、自对偶腰点二阶有理射流与三阶幂零理想截断、赫维茨十二射影核与模五反生成元乘积归零，以及有理分数自动机整除步进充要等价、单步唯一确定性与非整除余数停机幂等稳定的八条官方声明级公理列表为空（`declarations[<gid>].axioms = []`）的 `OmegaMath` 冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
 ::: {.theorem #thm-ch38-quotient-remainder-omega-axiom-free-anchors title="零公理正交三射线四分之一余量、自对偶腰点二阶射流与三阶幂零截断、赫维茨核与模五反生成元零积、以及 FRACTRAN 整除步进等价、确定性与余数停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
 在本版锁文件解析出的提交与官方声明公理测量后端下，横跨三个 `AURICOmega`（`OmegaMath`）模块，以下三组共八项冻结声明的官方声明级公理列表均为空（`declarations[<gid>].axioms = []`）并在各自精确绑定下严格成立：
