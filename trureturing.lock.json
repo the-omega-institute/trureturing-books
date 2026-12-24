@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "23e44b2dbafdd53518a5f69173b776b1ce0486c8",
-  "pinned_at": "2026-12-24T01:09:03Z",
+  "commit": "1457a6389f7ac67fd95bc0650ab251ff3f7fbcec",
+  "pinned_at": "2026-12-24T01:40:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1820,6 +1820,72 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real": {
+      "module": "D5/S3/Analysis/IntervalStreams/CommonReal",
+      "name": "D5.S3.Analysis.IntervalStreams.CommonReal.overlap_iff_common_real",
+      "kind": "theorem",
+      "statement_id": "sha256:0b42da0bc6c290d34f10e05d9b835b0d3547474506fbd20706496e412054ad27",
+      "line": 37,
+      "signature": "theorem overlap_iff_common_real {ι : Type*} {I : ι → Stream ℚ} (hI : ∀ i, Keeps (· ≤ ·) (I i)) : (∀ i j, Overlap (· ≤ ·) (I i) (I j)) ↔ ∃ r : ℝ, ∀ i, LiesIn r (I i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/CommonReal.shrinking_tfae": {
+      "module": "D5/S3/Analysis/IntervalStreams/CommonReal",
+      "name": "D5.S3.Analysis.IntervalStreams.CommonReal.shrinking_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:0b42da0bc6c290d34f10e05d9b835b0d3547474506fbd20706496e412054ad27",
+      "line": 61,
+      "signature": "theorem shrinking_tfae {J : Stream ℚ} (hJ : Keeps (· ≤ ·) J ∧ Ordered (· ≤ ·) J) : List.TFAE [ ∀ ε : ℚ, 0 < ε → ∃ m, J.upper m - J.lower m < ε, ∃! r : ℝ, LiesIn r J, ∀ I K : Stream ℚ, Nested (· ≤ ·) I ∧ Ordered (· ≤ ·) I → Nested (· ≤ ·) K ∧ Ordered (· ≤ ·) K → Overlap (· ≤ ·) I J → Overlap (· ≤ ·) J K → Overlap (· ≤ ·) I K]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.outer_hypothesis_not_removable": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.outer_hypothesis_not_removable",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 275,
+      "signature": "theorem outer_hypothesis_not_removable {le : α → α → Prop} (trans : ∀ {x y z}, le x y → le y z → le x z) (total : ∀ x y, Omega.Or (le x y) (le y x)) {x y : α} (hxy : Omega.Not (le y x)) : Omega.Exists (fun I => Omega.Exists (fun J => Omega.Exists (fun K => Omega.And (Omega.And (Ordered le I) (Omega.Not (Keeps le I))) (Omega.And (Omega.And (Nested le J) (Omega.And (Ordered le J) (∀ s t, Traps le J s t → le t s))) (Omega.And (Omega.And (Nested le K) (Ordered le K)) (Omega.And (Overlap le I J) (Omega.And (Overlap le J K) (Omega.Not (Overlap le I K)))))))))",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.rational_overlap_laws": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.rational_overlap_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 402,
+      "signature": "theorem rational_overlap_laws : Omega.And (∀ I : Stream FiniteRatio, Omega.Iff (Overlap Le I I) (Ordered Le I)) (Omega.And (∀ I J : Stream FiniteRatio, Overlap Le I J → Overlap Le J I) (∀ I J K : Stream FiniteRatio, Keeps Le I → Keeps Le K → (∀ e, Lt zero e → ∀ k, Omega.Not (∀ m, Omega.Nat.le k m → Le e ((J.upper m).sub (J.lower m)))) → Overlap Le I J → Overlap Le J K → Overlap Le I K))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.rational_shrinking_iff_transitive": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.rational_shrinking_iff_transitive",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 513,
+      "signature": "theorem rational_shrinking_iff_transitive {J : Stream FiniteRatio} (hJ : Keeps Le J) : Omega.Iff (∀ e, Lt zero e → Omega.Not (∀ m, Le e ((J.upper m).sub (J.lower m)))) (∀ I K, Omega.And (Nested Le I) (Ordered Le I) → Omega.And (Nested Le K) (Ordered Le K) → Overlap Le I J → Overlap Le J K → Overlap Le I K)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.transitive_middle_iff": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.transitive_middle_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 232,
+      "signature": "theorem transitive_middle_iff {le : α → α → Prop} (trans : ∀ {x y z}, le x y → le y z → le x z) (total : ∀ x y, Omega.Or (le x y) (le y x)) : Omega.And (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Omega.And (Nested le I) (Ordered le I) → Omega.And (Nested le K) (Ordered le K) → Overlap le I J → Overlap le J K → Overlap le I K)) (Omega.Iff (∀ x y, Omega.Not (Omega.Not (le x y)) → le x y) (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Keeps le I → Keeps le K → Overlap le I J → Overlap le J K → Overlap le I K)))",
+      "axioms": []
     },
     "D5/S3/Analysis/PeriodicRiccatiBarrier.positive_range": {
       "module": "D5/S3/Analysis/PeriodicRiccatiBarrier",
