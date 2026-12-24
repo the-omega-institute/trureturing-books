@@ -318,11 +318,10 @@ function mount() {
   const sc = kit.solid(stage, { ...camera, canvas: $('cv'), wheel: false, onChange: () => paint(), onPick: () => state.preset !== CFG });
   const plotCanvas = $('compilerPlot');
   const state = { preset: CFG, seed: seedWords[0], custom: false, sample: 0, horizon: 42, bug: false, register: 9, kernel: 0, work: [3, 64, 16, 42, 64] };
-  if (TRV.figure) $('inspector').prepend($('controls'));
+  if (TRV.figure) $('inspector').prepend($('ctlPanel'));
   let calc, transition;
   let reveal = 1;
   let displayed = -1;
-  let previousFocus;
   const viewRows = new Map();
   const controlIds = {
     [CFG]: ['fieldControls'], [POSIT]: ['sumControls'], [MATRIX]: ['matrixControls'],
@@ -377,6 +376,7 @@ function mount() {
     $('legend').replaceChildren(...legendItems[state.preset].map(([role, zh, en]) => {
       const span = document.createElement('span');
       const swatch = document.createElement('i');
+      swatch.className = 'sw box';
       swatch.style.backgroundColor = colors[role];
       span.append(swatch, L(zh, en));
       return span;
@@ -734,7 +734,9 @@ function mount() {
     stage.classList.toggle('still', !solid || TRV.still);
     const cv = solid ? overlay : $('cv');
     const w = cv.clientWidth, h = cv.clientHeight;
-    const top = TRV.thumbMode ? 0 : stage.querySelector('.hud-tl').offsetHeight + 28;
+    TRV.hudFit();
+    const title = stage.querySelector('.hud-tl');
+    const top = TRV.thumbMode ? 0 : title.offsetTop + title.offsetHeight + 14;
     const bottom = TRV.thumbMode ? 0 : Math.max(43, $('legend').offsetHeight + 25);
     const g = kit.plot(cv, { x: [0, w], y: [h, 0], pad: [0, 0, 0, 0] });
     const frame = Math.floor(clock.t);
@@ -781,7 +783,10 @@ function mount() {
         if (front[0] === key) {
           item.div.className = 'key';
           panel.prepend(item.div);
-        } else panel.append(item.div);
+        } else {
+          item.div.className = String(value).length > 12 ? 'wide' : '';
+          panel.append(item.div);
+        }
       }
       setText(item.dt, label);
       setText(item.dd, value);
@@ -998,7 +1003,6 @@ function mount() {
       $('details').replaceChildren();
       $('readouts').replaceChildren();
       $('equation').replaceChildren($('formula-' + preset).content.cloneNode(true));
-      $('readoutTier').className = preset === DISPATCH ? 'tier model' : 'tier num';
       setText($('readoutTier'), preset === DISPATCH ? 'MODEL' : 'NUM');
       stageLabels();
       updateControls();
@@ -1047,17 +1051,7 @@ function mount() {
   }
   $('step').addEventListener('click', () => clock.stepBy(1));
   $('rew').addEventListener('click', reset);
-  const handle = $('stageHandle');
-  function expand(on) {
-    stage.classList.toggle('is-expanded', on);
-    handle.setAttribute('aria-expanded', String(on));
-    handle.dataset.ariaZh = on ? '收起舞台' : '展开舞台';
-    handle.dataset.ariaEn = on ? 'Collapse stage' : 'Expand stage';
-    handle.setAttribute('aria-label', L(handle.dataset.ariaZh, handle.dataset.ariaEn));
-    handle.firstElementChild.textContent = on ? '↙' : '⛶';
-    sc.refresh();
-  }
-  handle.addEventListener('click', () => expand(!stage.classList.contains('is-expanded')));
+  $('resetView').addEventListener('click', () => sc.view([camera.yaw, camera.pitch, 1], 250));
 
   const drawer = $('drawer');
   // The publication renderer and local preview both resolve these links from the lock.
@@ -1066,25 +1060,49 @@ function mount() {
   if (pinnedCommit) {
     for (const el of drawer.querySelectorAll('[data-lock-commit]')) setText(el, pinnedCommit);
   }
-  function openDrawer() {
-    if (drawer.open) return;
-    clock.pause();
-    previousFocus = document.activeElement;
-    drawer.hidden = false;
-    drawer.showModal();
+  // Copy only the evidence boxes, preserving the publisher's pinned links.
+  function copyBox(box) {
+    const copy = box.cloneNode(true);
+    copy.removeAttribute('id');
+    for (const child of copy.querySelectorAll('[id]')) child.removeAttribute('id');
+    return copy;
   }
-  function closeDrawer() {
-    drawer.close();
-    drawer.hidden = true;
-    previousFocus?.focus({ preventScroll: true });
+  for (const box of $('evidence').querySelectorAll('.lean')) $('drawerBasis').append(copyBox(box));
+  for (const box of drawer.querySelectorAll('[data-featured]')) $('evidence').append(copyBox(box));
+
+  const theory = TRV.drawer({ drawer, open: $('infoBtn'), close: $('closeInfo') });
+  const appEl = $('app');
+  function syncDrawerModal() {
+    if (!drawer.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden', 'true');
+      clock.pause();
+    } else {
+      // TRV.drawer first tries to focus the opener while its parent is still inert.
+      const wasInert = appEl.inert;
+      appEl.inert = false;
+      appEl.removeAttribute('aria-hidden');
+      if (wasInert) $('infoBtn').focus({ preventScroll: true });
+    }
   }
-  $('infoBtn').addEventListener('click', openDrawer);
-  $('closeInfo').addEventListener('click', closeDrawer);
-  drawer.addEventListener('click', (event) => { if (event.target === drawer) closeDrawer(); });
-  drawer.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closeDrawer();
+  new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  drawer.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key.toLowerCase() === 'e') theory.close();
   });
+  document.addEventListener('keydown', event => {
+    if (drawer.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1), active = document.activeElement;
+    if (!targets.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+    if (!drawer.contains(active) || active === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
 
   function inspect(open) {
     $('inspector').classList.toggle('inspector-open', open);
@@ -1094,27 +1112,19 @@ function mount() {
 
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (drawer.open) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeDrawer();
-      }
-      return;
-    }
+    if (theory.isOpen()) return;
     if (e.key === 'Escape') {
       if ($('inspector').classList.contains('inspector-open')) {
         inspect(false);
         $('inspectBtn').focus({ preventScroll: true });
-      } else if (stage.classList.contains('is-expanded')) {
-        expand(false);
-        handle.focus({ preventScroll: true });
+
       }
       return;
     }
     if (e.target.closest('input, select, textarea, [contenteditable="true"]')) return;
     const key = e.key.toLowerCase();
     const space = e.code === 'Space' || key === ' ';
-    if (space && (e.target === handle || !e.target.closest('button, a'))) {
+    if (space && !e.target.closest('button, a')) {
       e.preventDefault();
       if (!e.repeat && !TRV.still) clock.toggle();
     } else if (/^[1-5]$/.test(key)) {
@@ -1128,7 +1138,7 @@ function mount() {
       reset();
     } else if (key === 'e') {
       e.preventDefault();
-      if (!e.repeat) openDrawer();
+      if (!e.repeat) theory.open();
     }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });

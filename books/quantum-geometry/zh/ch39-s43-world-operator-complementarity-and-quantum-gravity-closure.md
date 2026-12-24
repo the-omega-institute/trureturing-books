@@ -765,7 +765,7 @@ $$
 
    当 $\sigma$ 降为秩一时，固定该自旋射线的非平凡零旋转也固定这一纯自旋态与任意附加态的直积。正定内积无法在该零旋转下保持不变。因此，对全部状态定义正定协变钟的障碍，在允许规则读取整个八维态时依然存在。沿 $\sigma_t=\operatorname{diag}(t^2,1)/(1+t^2)$ 接近秩一，满秩规则产生的条件数为 $t^2$。 [从约化态选钟的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f6f11959bacf9cac23c2dd6e34ae474445547755/experiments/quantum-geometry/state-selected-spin-clock)
 
-4. **物质与几何的关系。** 在克莱因喉道模型中，旋量绕行 $m$ 次得到符号 $(-1)^m$。把该振幅与初始振幅相加，奇数圈相消，偶数圈相长。 [圆周双覆叠](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
+4. **物质与几何的关系。** 在克莱因喉道模型中，旋量绕行 $m$ 次得到符号 $(-1)^m$（绕行一圈的提升把 $1$ 送到 $-1$，见[圆周双覆叠](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)；逐圈接续各乘一次 $-1$，`手工推导`）。把该振幅与初始振幅相加，奇数圈相消，偶数圈相长。
 
    $$
    K_{\mathrm{spin}}(\Psi_0,m):=\Psi_0+(-1)^m\Psi_0=\begin{cases}0&m\equiv1\pmod2,\\2\Psi_0&m\equiv0\pmod2.\end{cases}
@@ -866,7 +866,7 @@ $$
 **有限结果。**
 
 - 固定基捏合保留对角元，把非对角元乘以 $1-\eta$，由此逐项得到平方迹公式。归一密度态的 $\mathcal P+S=1$ 是线性熵定义 $S=1-\mathcal P$ 的恒等式。贝尔种子的互补圆是关于捏合强度的恒等式。参见 [§39.13.1](#sec-ch39-43-1)。
-- 半捏合的对角读数和纯度不能决定部分转置是否为正，占据能级的布居至少取三个不同的值时，完全捏合的纯度亏损的一阶变化也不能决定模能量的一阶变化。见 [@prop-ch39-world-operator-cut-readout]、[@prop-ch39-world-operator-modular-response]。
+- 半捏合的对角读数和纯度不能决定部分转置是否为正，占据能级的布居至少取三个不同的值时，完全捏合的纯度亏损的一阶变化也不能决定模能量的一阶变化。前者见 [@prop-ch39-world-operator-cut-readout]，后者的一般判据见 [`purity_modular_response_criterion`](lean:D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion.purity_modular_response_criterion)，反例见 [@prop-ch39-world-operator-modular-response]。
 - 对八个等概率沃尔什态，固定计算基捏合后的最优单次判别率为 $1-7\eta/8$。在随机相位翻转模型中，从完全捏合精确恢复需要八种可区分的经典记录。允许量子寄存器和联合解码时，三维寄存器足以可逆实现 $0<\eta\le 1$ 的捏合，且维数三为下界。参见 [§39.13.2](#sec-ch39-43-2)。
 
 下表并列标准量子力学、经典广义相对论与世界算符模型（MODEL），用来定位有限构造仍需补上的物理关系。

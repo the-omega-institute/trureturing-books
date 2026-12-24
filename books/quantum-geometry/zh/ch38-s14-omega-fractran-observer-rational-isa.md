@@ -81,7 +81,7 @@ $$
 1. **素数字词占据下降充要判据与历史不可重构定理（[`order_descent_criterion`](lean:D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.order_descent_criterion)、[`no_prime_history_reconstruction`](lean:D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.no_prime_history_reconstruction)）**：按素数字词依次执行的状态更新能穿过可交换素数多重集（即标量整数 $N = \prod p^{v_p}$ 的素因数重数表）分解，**当且仅当**所有素数更新算子两两可交换；且不存在任何映射能从可交换素数多重集无损还原出原始有序素数序列！
 2. **双字编码单射等价于非交换定理（[`injective_iff_noncommuting`](lean:D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting)）**：将布尔序列逐位替换为字母表上两个有限字 $a, b$ 的拼接映射保持无损单射（零历史混淆），**当且仅当**两生成字互不交换 $a b \neq b a$！
 
-换言之，标量有理数乘法满足交换律 $\frac{a}{b}\cdot\frac{c}{d} = \frac{c}{d}\cdot\frac{a}{b}$，单一正整数 $N$ 只能记住每根素数轴转了多少圈，却天生对**先转哪根轴、后转哪根轴的非对易因果词序**彻底失明！一旦我们将状态载体从一维正整数 $\mathbb{Z}_+$ 升维至三元数四元整晶格——利普希茨整四元数环 $\mathcal{L}(\mathbb{Z}) := \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}] \cong \mathbb{Z}^4$ 或包含半整顶点的极大赫维茨整环 $\mathcal{H}(\mathbb{Z}) := \mathcal{L}(\mathbb{Z}) \cup (\mathbb{Z}+\frac{1}{2})^4$（锚定于内核验证的单位四元数同构 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv) 与非交换性定理 [`quaternionModel_noncommutative`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_noncommutative)），并将指令表升级为有序的**有理三元旋子右分式表**
+换言之，标量有理数乘法满足交换律 $\frac{a}{b}\cdot\frac{c}{d} = \frac{c}{d}\cdot\frac{a}{b}$，单一正整数 $N$ 只能记住每根素数轴转了多少圈，却天生对**先转哪根轴、后转哪根轴的非对易因果词序**彻底失明！一旦我们将状态载体从一维正整数 $\mathbb{Z}_+$ 升维至三元数四元整晶格——利普希茨整四元数环 $\mathcal{L}(\mathbb{Z}) := \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}] \cong \mathbb{Z}^4$ 或包含半整顶点的极大赫维茨整环 $\mathcal{H}(\mathbb{Z}) := \mathcal{L}(\mathbb{Z}) \cup (\mathbb{Z}+\frac{1}{2})^4$（两者都不交换：$(1+\mathbf{i})(1+\mathbf{j}) = 1+\mathbf{i}+\mathbf{j}+\mathbf{k}$ 与反序的 $1+\mathbf{i}+\mathbf{j}-\mathbf{k}$ 连射线都不同，见 [`phalf_qhalf_noncommutative`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative)；实单位四元数模型的非交换性另见 [`quaternionModel_noncommutative`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_noncommutative)），并将指令表升级为有序的**有理三元旋子右分式表**
 
 $$
 \mathcal{Q} \;=\; \Bigl(\mathbf{A}_1\mathbf{B}_1^{-1},\; \mathbf{A}_2\mathbf{B}_2^{-1},\; \dots,\; \mathbf{A}_k\mathbf{B}_k^{-1}\Bigr) \in \bigl(\mathbb{H}(\mathbb{Q})^\times\bigr)^k, \qquad \mathbf{B}_i^{-1} = \frac{\overline{\mathbf{B}_i}}{\lVert\mathbf{B}_i\rVert^2},
@@ -170,7 +170,7 @@ $$
 :::
 
 ::: proof
-第 1 组由算术基本定理在有限支集整数函数与正有理数乘法群之间的群同态互逆性及正负部拆分给出；第 2 组由既约分数素幂唯一分解、无穷位与有限位范数抵消、素数幂唯一性及欧几里得互素余一构造证得；第 3 组由鸽笼原理抽泵矛盾与欧几里得带余除法循环不变量给出；第 4 组由两元素字交换测试、自由幺半群精细长度归纳、秩五格拉姆四元数嵌入、通用部分递归对角自应用及正交幂等投影求和证得。完整证明由 Lean 内核检查。
+第 1 组由算术基本定理在有限支集整数函数与正有理数乘法群之间的群同态互逆性及正负部拆分给出；第 2 组由既约分数素幂唯一分解、无穷位与有限位范数抵消、素数幂唯一性及欧几里得互素余一构造证得；第 3 组由鸽笼原理抽泵矛盾与欧几里得带余除法循环不变量给出；第 4 组由两元素字交换测试、自由幺半群上对两字总长的强归纳、秩五格拉姆四元数嵌入、通用部分递归对角自应用及正交幂等投影求和证得。完整证明由 Lean 内核检查。
 :::
 
 ::: {.remark #rem-ch38-conway-fractran-hurwitz-lps-literature title="康威 FRACTRAN 图灵完备性、明斯基双计数器、赫维茨四元整数唯一分解与 LPS 拉马努金扩展图文献边界"}
