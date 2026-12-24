@@ -941,7 +941,7 @@ Thus linear multiplicity in a trace residue and squared multiplicity in an appro
 
 ## B.3 Interactive 3D Laboratories and Media Coverage Map {#sec-om-appb-media-map}
 
-The six volumes are paired with **3D interactive laboratories**, **bespoke static figures (one for the Prelude and one for each of Chapters 1–18)**, and the **bilingual `overview` presentation deck**. The Continuation proceeds through text, worked examples and tables. The table below summarizes the laboratories and the overview deck:
+The six volumes are paired with **3D interactive laboratories**, **bespoke static figures (one for the Prelude and one for each of Chapters 1–24)**, and the **bilingual `overview` presentation deck**. The Continuation proceeds through text, worked examples, tables and one static figure per chapter, and has no paired interactive laboratory. The first table below summarizes the laboratories and the overview deck, and the second maps the static figures chapter by chapter alongside their paired interactive laboratories:
 
 | Media Code and Directory ID | Format | Core Themes and Experimental Cards | Primary Chapters |
 | :--- | :--- | :--- | :--- |
@@ -950,8 +950,6 @@ The six volumes are paired with **3D interactive laboratories**, **bespoke stati
 | **`OMEGA//JET`** (`dfinite-algebraic-schur-lab`) | 3D interactive lab | D-finite Cayley unification and Machin brackets, coarse simplicial cone homotopy, Peter–Weyl even Chebyshev spin shells, zero-axiom quadratic fields and rational Schur complements | [Ch 8](ch08-dfinite-jets-and-cayley-unification.md), [Ch 9](ch09-telescoping-stokes-and-arc-manifold.md), [Ch 10](ch10-peter-weyl-rational-spin-shells.md), [Ch 12](ch12-algebraic-extensions-and-schur-positivity.md) |
 | **`OMEGA//ARC`** (`adelic-arithmetic-observer-lab`) | 3D interactive lab | Euclid prime escape and finite continued fractions, Adelic product closure and Hurwitz free group $F_3$, the halting scalar FRACTRAN trace and `Mat2` Cayley–Hamilton, observer static-canvas memory splits | [Ch 13](ch13-computable-arithmetic-horizon.md), [Ch 14](ch14-adelic-closure-and-hurwitz-primes.md), [Ch 16](ch16-omega-fractran-and-nonabelian-stack.md), [Ch 17](ch17-observer-universe-and-single-gradient.md) |
 | **`overview`** (`slides/overview`) | Bilingual slide deck (`zh` / `en`) | Executive panoramic briefing: three hidden bills, six-volume rational spine, empty-kernel audit and one-way shadow bridge, epistemic tiers, and reading paths | [Coda](coda.md) |
-
-The table below maps all **bespoke static figures** (one for the Prelude and one for each of Chapters 1–18) alongside their paired interactive laboratories:
 
 | Prelude / Chapter | Bespoke Static Figure Focus (One per Chapter) | Paired Lab / Deck |
 | :--- | :--- | :--- |
@@ -974,6 +972,12 @@ The table below maps all **bespoke static figures** (one for the Prelude and one
 | [Ch 16](ch16-omega-fractran-and-nonabelian-stack.md) | Non-Abelian $\Omega$-FRACTRAN spinor divisibility gate passing `XY` and blocking `YX` | `OMEGA//ARC`, `OMEGA//LAB` |
 | [Ch 17](ch17-observer-universe-and-single-gradient.md) | Self-contained static canvas, legless ternion sphere, and orthogonal memory split $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$ | `OMEGA//ARC` |
 | [Ch 18](ch18-zero-axiom-kernel-and-shadow-bridge.md) | Three-layer zero-axiom firewall, `OmegaInit`/`OmegaMath` empty-kernel replay, and one-way shadow functor $\Pi_{\mathbb{R}}$ | `OMEGA//LAB`, `overview` |
+| [Ch 19](ch19-closed-4096-and-throat42-coinduction.md) | One 12-bit word ($2^{12}=4096$ values) and one throat stream (`MODEL`), with the later Continuation chapters that each of them feeds | — |
+| [Ch 20](ch20-idempotent-projections-and-boolean-kernel.md) | Arrow diagrams of the sixteen affine maps $x\mapsto(a\odot_4 x)\oplus b$ on one axis, exactly five of which are idempotent | — |
+| [Ch 21](ch21-crt-2730-and-limb-streams.md) | The sum $777+2026$ split into the five channels modulo $2,3,5,7,13$, added channel by channel and reassembled as $73 \pmod{2730}$ | — |
+| [Ch 22](ch22-pell-interval-streams.md) | The Pell intervals $I_0$ to $I_3$ nested under successive magnification, each one trapping $\sqrt2$ | — |
+| [Ch 23](ch23-rational-circle-and-octahedral-cochains.md) | Facewise curl of two 1-cochains on the unfolded octahedron: the gradient $2313$ vanishes on every face, while $2113$ equals 1 on two faces | — |
+| [Ch 24](ch24-divided-power-jets.md) | The three components $21,25,21$ of a quartic at $2+\eta$, where the third component is half the second derivative $42$ | — |
 
 ## B.4 Live Monograph Formalization Statistics {#sec-om-appb-live-stats}
 
