@@ -637,7 +637,7 @@ The formula holds for every $N \ge 2$ by an exact integer identity (`NUM`): $a_N
 
 ## S.9 Linear Upper and Lower Bounds on Certificate Size for the Three-Dimensional Six-Neighbour Expansion {#sec-appendix-s-9}
 
-This section derives the two bounds of [§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3): $W(T) \ge 12T - 15$ for $T \ge 5$ and $W(T) \le 1660\,T$ for $T \ge 1$ (both `manual derivation`); for $T = 4$ a check of every cell gives $W(4) \ge 33$ (`NUM`). It ends with the two-dimensional comparison (`manual derivation`). $\lvert x \rvert$ is the $L^1$ norm on $\mathbb{Z}^3$, $B_T(c)$ the closed ball of radius $T$, $e_1, e_2, e_3$ the coordinate vectors, and $t^{+} = \max(t, 0)$. $D$ is the set of dark cells, which may be infinite; all other cells are lit. A cell that lies in no $B_T(z)$ with $z \in D$ is called a **hole**. A lit cell $v$ can be the centre of a certificate if and only if $B_T(v)$ contains no hole; a certificate centred at $v$ is then a subset of $D$ whose balls of radius $T$ cover $B_T(v)$. For the upper bound we must show: whenever $D$ has a certificate centre, some certificate centre has a certificate of at most $1660\,T$ cells; for $T \ge 35$, $1407\,T + 8802$ cells suffice.
+This section derives the bounds of [§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3): $W(T) \ge 12T - 15$ for $T \ge 5$, $W(T) \le 1660\,T$ for $T \ge 1$ and $W(T) \le 216\,T + 3600\,T^{3/4}$ for $T \ge 3 \cdot 10^{6}$, hence $12 \le \liminf_{T \to \infty} W(T)/T \le \limsup_{T \to \infty} W(T)/T \le 216$ (all `manual derivation`); for small radii, $24 \le W(3) \le 38$, $33 \le W(4) \le 70$ and $W(5) \le 134$ rest on finite exhaustive checks (`NUM`). It ends with the two-dimensional comparison (`manual derivation`). $\lvert x \rvert$ is the $L^1$ norm on $\mathbb{Z}^3$, $B_T(c)$ the closed ball of radius $T$, $e_1, e_2, e_3$ the coordinate vectors, and $t^{+} = \max(t, 0)$. $D$ is the set of dark cells, which may be infinite; all other cells are lit. A cell that lies in no $B_T(z)$ with $z \in D$ is called a **hole**. A lit cell $v$ can be the centre of a certificate if and only if $B_T(v)$ contains no hole; a certificate centred at $v$ is then a subset of $D$ whose balls of radius $T$ cover $B_T(v)$. For the upper bound we must show: whenever $D$ has a certificate centre, some certificate centre has a certificate of at most $1660\,T$ cells; for $T \ge 35$, $1407\,T + 8802$ cells suffice, and for $T \ge 3 \cdot 10^{6}$, $216\,T + 3600\,T^{3/4}$ cells suffice.
 
 **Greedy lemma.** Let $Q$ be a finite set of cells, and for each $q \in Q$ fix a dark cell $z(q)$ with $\lvert q - z(q) \rvert \le T$. Split $Q$ into classes and order each class. Go through each class in its order and select $q$ if it is not yet covered by the balls of the dark cells assigned to the cells already selected in that class. The dark cells assigned to the selected cells cover $Q$, and if $q_i$ is selected before $q_j$ in the same class, then $\lvert q_j - z(q_i) \rvert \ge T + 1$. So it is enough to split $Q$ into a bounded number of classes and to show that $O(T)$ cells are selected in each.
 
@@ -780,13 +780,125 @@ $$
 
 Since $8802/35 < 252$, the right side is less than $1659\,T$; together with the case $T \le 34$ this gives $W(T) \le 1660\,T$ for every $T \ge 1$. The constants are not optimized.
 
-**The bound $\limsup_{T \to \infty} W(T)/T \le 1194$ (`manual derivation`).** Fix $0 < \mu < 1/12$. Replace the threshold $5T/6$ between types I and II by $(1 - \mu)T$ and the threshold $T/12$ for $m_3$ by $\mu T$, and keep type III. Type I with balls of radius $\lfloor \mu T/2 \rfloor$, and the part of type II with $m_3 \ge \mu T$ with mesh $\lceil \mu T \rceil$, both have a number of selected cells bounded by a constant that depends on $\mu$ only. The remaining cells have $m_3 < \mu T$; then $m_2 > (\tfrac{1}{2} - 2\mu)T$ if $m_1 < T/2$, and $m_2 \ge T/2 - 1$ otherwise, so $m_1$ and $m_2$ are both at least $M = \lfloor (\tfrac{1}{2} - 2\mu)T \rfloor - 1$. Use the same mesh $M$ in both coordinates, so that only the $3$ unordered pairs $\{k, l\}$ have to be distinguished. With $g_k = iM$ and $g_l = jM$ we have $\lvert q_k \rvert \ge (\lvert i \rvert - 1)M + 1$ for $i \ne 0$, and likewise for $q_l$; since $3(\tfrac{1}{2} - 2\mu) > 1$, for large $T$ we have $\lvert i \rvert, \lvert j \rvert \le 3$, and
+**Leading coefficient $216$ (`manual derivation`).** For $T \ge 3 \cdot 10^{6}$
 
 $$
-\lvert g_m \rvert \le T - \bigl[(\lvert i \rvert - 1)^{+} + (\lvert j \rvert - 1)^{+}\bigr] M .
+W(T) \le 216\,T + 3600\,T^{3/4} .
 $$
 
-The bracket is $0$ for $9$ pairs $(i, j)$, $1$ for $12$ pairs and $2$ for $16$ pairs, and larger values do not occur for large $T$. So each unordered pair gives at most $2T\bigl[9 + 12(\tfrac{1}{2} + 2\mu) + 16 \cdot 4\mu\bigr] + O(1) = (30 + 176\mu)T + O(1)$ cells, where the $O(1)$ is bounded by an absolute constant. With the $1104\,T + 1032$ cells of type III, $\limsup W(T)/T \le 1194 + 528\mu$; certificate centres close to a dark cell need only $192\,T + 193$ cells and do not affect this bound. Let $\mu \to 0$.
+Hence $\limsup_{T \to \infty} W(T)/T \le 216$, and $W(T) \le 217\,T + 2 \cdot 10^{13}$ for every $T \ge 1$; for $T$ below about $1.38 \cdot 10^{10}$ the bound $1660\,T$ is still smaller than the latter. The proof is as follows. Let $T \ge 3 \cdot 10^{6}$ and $m = \lceil T^{3/4} \rceil$, so that $T \ge 40m$. If some certificate centre is at distance at most $2$ from $D$, it has a certificate of at most $192\,T + 193 < 216\,T$ cells; otherwise (A) holds. Take any certificate centre and translate it to the origin; $S = B_T(0)$ contains no hole.
+
+*The net.* Cut $[-2T, 2T]^3$ into at most $\bigl((4T+1)/m + 1\bigr)^3$ blocks of side at most $m$ cells. For every block that contains dark cells and every choice of signs $e \in \{\pm 1\}^3$, put into the certificate one dark cell of the block with the largest $e \cdot z$; these are at most $8\bigl((4T+1)/m + 1\bigr)^3$ cells. Let $Q$ be the set of cells of $S$ not covered by them. Let $q \in Q$, let $z$ be any dark cell with $\lvert q - z \rvert \le T$, and put $a = q - z$. Then
+
+$$
+\min_k \lvert a_k \rvert < m, \qquad \lvert a \rvert \ge T - 3m, \qquad \max_k \lvert a_k \rvert > T/2 - 2m . \tag{3}
+$$
+
+If every $\lvert a_k \rvert \ge m - 1$, take $e_k = \operatorname{sgn} a_k$ and the dark cell $z^{*}$ chosen for $e$ in the block of $z$. Since $\lvert z^{*}_k - z_k \rvert \le m - 1$, every coordinate of $q - z^{*}$ is $0$ or has the sign $e_k$, so $\lvert q - z^{*} \rvert = e \cdot (q - z^{*}) \le e \cdot (q - z) \le T$, contradicting $q \in Q$. Next, $T + 1 \le \lvert q - z^{*} \rvert \le \lvert a \rvert + 3(m-1)$ gives the second inequality; the largest coordinate is at least $(\lvert a \rvert - \min_k \lvert a_k \rvert)/2$, which gives the third.
+
+For each $q \in Q$ let $z(q)$ again be a dark cell of $B_T(q)$ at the least Euclidean distance from $q$, and $a = q - z(q)$. Take a coordinate with the largest $\lvert a_k \rvert$ and, after a permutation and reflections, let it be the third: $a = (a', -c)$, $c > T/2 - 2m$, $z(q) = (x, z_3)$; there are six such directions. In this proof $q$ is called **high** if $z_3 \ge \lvert x \rvert + 2$ and **low** if $z_3 \le \lvert x \rvert + 1$. A high $q$ is called exceptional if $a_1 \ne 0$, $x_1 \ne 0$, $\operatorname{sgn} a_1 = \operatorname{sgn} x_1$ and $\lvert a_1 \rvert \ge c - 1$; exceptional cells are treated later, together with the low ones.
+
+*High cells that are not exceptional: at most $16\,T - 8$ per direction.* For one direction these $q$ form one class, ordered by $z_3$, increasing. Let $H$ be the set of the $z(q)$ of the selected cells; different selected cells have different $z(q)$. Any two different dark cells $(x, z_3)$ and $(\bar x, \bar z_3)$ of $H$ satisfy
+
+$$
+\lvert \bar z_3 - z_3 \rvert \le \lvert \bar x - x \rvert - 1 . \tag{4}
+$$
+
+Let $q_i$ come before $q_j$ and $\delta = z_{j3} - z_{i3} \ge 0$. If $q_{j3} \ge z_{i3}$, then $\lvert q_j - z_i \rvert \le \lvert q_j \rvert - (z_{i3} - \lvert x_i \rvert) \le T - 2$, contradicting the greedy lemma. So $q_{j3} < z_{i3}$ and $T + 1 \le \lvert q_j - z_i \rvert \le (c_j - \delta) + \lvert a_j' \rvert + \lvert x_j - x_i \rvert \le T - \delta + \lvert x_j - x_i \rvert$, which is (4).
+
+For $z = (x, z_3) \in H$ put $s = -\operatorname{sgn} x_1$; if $x_1 = 0$, put $s = 1$ when $a_1 \ge 0$ and $s = -1$ when $a_1 < 0$. Let $v = z + s e_1 - e_3$. Then $\lvert q - v \rvert \le \lvert a \rvert \le T$, and the squared Euclidean distance from $q$ to $v$ exceeds that to $z$ by $2 - 2 s a_1 - 2c$. For $s a_1 \ge 0$ this is negative because $c \ge 2$; for $s a_1 < 0$ the signs of $a_1$ and $x_1$ agree and $q$ is not exceptional, so $\lvert a_1 \rvert \le c - 2$ and the number is negative again. So $v$ is lit, and by (A) the ball $B_T(v)$ contains a hole $g$. As in the preparation for type III, $b = g - z$ satisfies $s b_1 \ge 1$, $h = -b_3 \ge 1$ and $\lvert b \rvert = T + 1 + w$ with $w \in \{0, 1\}$, and $\lvert g \rvert \ge T + 1$. If $g_3 < 0$, then $\lvert g \rvert \le \lvert x \rvert + \lvert b' \rvert + h - z_3 = T + 1 + w + \lvert x \rvert - z_3 \le T$, a contradiction; so $g_3 \ge 0$. For $k = 1, 2$ put $\varepsilon_k = \operatorname{sgn} g_k$; if $g_k = 0$, put $\varepsilon_k = \operatorname{sgn} x_k$, and if $g_k = x_k = 0$, put $\varepsilon_k = 1$. Let $C = \{k : \varepsilon_k b_k > 0\}$ and $\beta = \sum_{k \in C} \lvert b_k \rvert$. From $\lvert g \rvert = z_3 - h + \varepsilon \cdot (x + b') \ge T + 1$ and $\varepsilon \cdot b' = 2\beta - \lvert b' \rvert$ we get
+
+$$
+\varphi_\varepsilon(z) \ge 2 + w - 2\beta . \tag{5}
+$$
+
+By (1), $\varphi_\varepsilon \le 0$ for every dark cell of $H$ and every $\varepsilon$, so $\beta \ge 1$ and $C$ is not empty. For $k \notin C$ the number $b_k$ is $0$ or has the sign opposite to $\varepsilon_k$, hence $\lvert b_k \rvert \le \lvert x_k \rvert$.
+
+*Two cells on one line.* In each of the following two cases, another dark cell $\bar z = z + (t \sigma e_l,\ \delta)$ of $H$ can only have the height difference $\delta = t - 1$:
+
+- case I: $1 \in C$, $l = 1$, $\sigma = s$, $1 \le t \le \lvert x_1 \rvert$;
+- case P: $C = \{l\}$, $\sigma = \operatorname{sgn} b_l = \varepsilon_l$, $t \ge 1$.
+
+Put $E = \lvert b_l \rvert$ and let $k$ be the other horizontal coordinate. By (4), $\lvert \delta \rvert \le t - 1$. The hole $g$ is not covered by $\bar z$, that is, $\lvert E - t \rvert - E + \lvert h + \delta \rvert - h \ge -w$. If $t \le E$ and $h + \delta \ge 0$, then $\delta \ge t - w \ge t - 1$, so $\delta = t - 1$. If $t \le E$ and $h + \delta < 0$, then $-\delta \ge t + 2h - w \ge t + 1$, which is impossible. In case I we have $\varepsilon_1 = s = -\operatorname{sgn} x_1$, so $g_1 = x_1 + b_1$ has the sign opposite to $x_1$, $E > \lvert x_1 \rvert \ge t$, and only these two possibilities occur. In case P there remains $t > E$, where $\beta = E$. If $h + \delta \ge 0$, then $\delta \ge 2E - t - w$, and by (5) $\varphi_\varepsilon(\bar z) = \varphi_\varepsilon(z) + t + \delta \ge (2 + w - 2E) + (2E - w) = 2$, contradicting (1). If $h + \delta < 0$, then $t - \delta \ge 2E + 2h - w = 2(T + 1 + w - \lvert b_k \rvert) - w \ge 2T + 2 - 2\lvert x_k \rvert$; on the other hand $z_3 \le 2T - \lvert x \rvert$ by (1), and with $\bar z_3 \ge \lvert \bar x \rvert + 2$ and $t \le \lvert x_l \rvert + \lvert \bar x_l \rvert$ this gives $t - \delta \le 2T - 2 - 2\lvert x_k \rvert$, a contradiction.
+
+If two dark cells of $H$ lay on this side of $z$ at distances $t' < t''$, their height difference would be $t'' - t'$, contradicting (4); so there is at most one. Hence every dark cell of $H$ is of at least one of the following two kinds.
+
+- First kind ($1 \in C$): among the dark cells of $H$ on its line $x_2 = \text{const}$ that lie on the side $x_1 \ge 0$, or on the side $x_1 \le 0$, it is one of the two nearest to $x_1 = 0$.
+- Second kind ($C = \{2\}$): on its line $x_1 = \text{const}$ it is one of the last two dark cells of $H$ in the positive or in the negative direction of $x_2$.
+
+Each line contains at most $4$ of each kind. From $\lvert x \rvert + 2 \le z_3 \le 2T - \lvert x \rvert$ we have $\lvert x \rvert \le T - 1$, so there are at most $2T - 1$ lines of either sort, and $\lvert H \rvert \le 8(2T - 1) = 16\,T - 8$.
+
+*Comparison lemma.* Now let $q_3 < z_3 \le \lvert x \rvert + 1$. The third coordinate of the difference need not be the largest, but we require a horizontal coordinate $r \in \{1, 2\}$ with $\lvert a_r \rvert < m$; fix it and let $l$ be the other horizontal coordinate. Split by the quadrant of $x$ (counting $x_k = 0$ with $x_k \ge 0$) and reflect so that $x_1, x_2 \ge 0$. Put $\Delta = T + q_3 - q_1 - q_2 \ge 0$ and $\kappa = (x_1 + x_2 - z_3)/2 \ge -\tfrac{1}{2}$. As in the derivation of (P), if $z_{j3} \ge q_{i3}$, then
+
+$$
+z_j \text{ covers } q_i \iff \sum_{k=1,2} (x_{jk} - q_{ik})^{+} \le \kappa_j + \Delta_i/2 . \tag{6}
+$$
+
+There are two parity classes. First class: $\kappa$ is an integer or $\Delta = 0$; put $K = \lfloor \kappa \rfloor$ and $N = \lfloor \Delta/2 \rfloor$. Second class: $\kappa$ is not an integer and $\Delta \ge 1$; put $K = \kappa + \tfrac{1}{2}$ and $N = \lceil \Delta/2 \rceil - 1$. Always $K, N \ge 0$: for $\Delta = 0$, (6) applied to $q$ itself gives $\kappa \ge 0$. Define an integer point $y$ by $y_k = q_k + \tau_k$ with $\tau_l = \min\bigl(N, (x_l - q_l)^{+}\bigr)$ and $\tau_r = \min\bigl(N - \tau_l, (x_r - q_r)^{+}\bigr)$.
+
+If $q_i, q_j$ are in the same quadrant and the same parity class, $y_j \le y_i$ in both coordinates and $z_{j3} \ge q_{i3}$, then $z_j$ covers $q_i$. Apply (6) to $q_j$ itself: the left side is an integer, so $\sum_k (x_{jk} - q_{jk})^{+} \le \lfloor \kappa_j + \Delta_j/2 \rfloor = K_j + N_j$, and hence $\sum_k (x_{jk} - y_{jk})^{+} \le K_j$. Therefore $\sum_k (x_{jk} - q_{ik})^{+} \le K_j + \sum_k (y_{ik} - q_{ik}) \le K_j + N_i \le \kappa_j + \Delta_i/2$; the last step is clear in the first class, and in the second it reads $\kappa_j + \tfrac{1}{2} + \lceil \Delta_i/2 \rceil - 1 \le \kappa_j + \Delta_i/2$.
+
+The range of $y$: $y_k \le q_k + \Delta/2 \le (2T + q_3 - \lvert q_3 \rvert)/2 = T - (-q_3)^{+}$. Next, $y_r \ge q_r > x_r - m \ge -m$; and $y_l$ is either at least $x_l \ge 0$ or equal to $q_l + N \ge q_l + \Delta/2 - 1 = (T + q_3 + q_l - q_r)/2 - 1 \ge -1$. So
+
+$$
+-m \le y_k \le T - (-q_3)^{+}, \qquad q_r \le y_r < q_r + m . \tag{7}
+$$
+
+Consequently, if the cells of a class all lie in one quadrant and one parity class, and
+
+(V) $z_{j3} \ge q_{i3}$ for any two cells $q_i, q_j$ of the class,
+
+order the class by $y_1 + y_2$, increasing. The $y$ of the selected cells are pairwise incomparable: the $y_i$ of an earlier selected cell cannot be at most the $y_j$ of a later one in both coordinates, and $y_j \le y_i$ forces $y_i = y_j$. So the $y_1$ are pairwise different, and so are the $y_2$, and the number of selected cells is at most the number of values that $y_1$ (or $y_r$) can take.
+
+*Low and exceptional cells: the classes.* An exceptional $q$ is treated in the direction of the first coordinate: $a_1$ and $x_1$ have the same sign, so after a reflection with $z_1 > q_1$ we have $z_1 \le -1$. It is therefore low in this direction, and the length of the difference is $\lvert a_1 \rvert \ge c - 1 > c_0 = T/2 - 2m - 1$; since $\lvert a_1 \rvert, \lvert a_3 \rvert \ge m$, (3) gives $\lvert a_2 \rvert < m$. Write the direction under consideration as the third coordinate again and the length as $c$. In the following table, classes 0 and 1 contain low and exceptional cells, with $c > c_0$; classes 2 and 3 contain low cells, with $c > T/2 - 2m$, and the cells transferred to them below.
+
+| Class | Condition | Why (V) holds | Number of possible values of $y_1$ |
+| :--- | :--- | :--- | :--- |
+| 0 | $z_3 \le -1$, $q_3 \le -T + 4m$ | $z_{j3} > -T + c_0 \ge -T + 4m$ | $5m + 1$ |
+| 1 | $z_3 \le -1$, $q_3 \ge -T + 4m + 1$ | $z_{j3} > -T + 4m + 1 + c_0 = -1 - c_0 > q_{i3}$ | $T/2 + 3m + 1$ |
+| 2 | $z_3 \ge 0 \ge q_3$ | clear | $T + m + 1$ |
+| 3 | $1 \le q_3 \le T/2 - 2m + 1$ | $z_{j3} > T/2 - 2m + 1$ | $T + m + 1$ |
+
+The numbers follow from (7); in class 1, $q_3 < -1 - c_0 = -T/2 + 2m$, so $y_1 < T/2 + 2m$. There remain the low cells with $q_3 > T/2 - 2m + 1$; let $\mathcal{E}$ be their set. In $\mathcal{E}$ we have $z_3 = q_3 + c > T - 4m + 1$, and $q_3 + c \le \lvert x \rvert + 1 \le (T - q_3) + (T - c) + 1$ gives $c < T/2 + 2m$ and $q_3 < T/2 + 2m + \tfrac{1}{2}$, so any two cells of $\mathcal{E}$ satisfy (V). Moreover $\lvert x \rvert > T - 4m$ and $\lvert q_1 \rvert + \lvert q_2 \rvert \le T - q_3 < T/2 + 2m - 1$. One horizontal coordinate has $\lvert a_r \rvert < m$, and the other has $\lvert a_l \rvert \ge T - 3m - c - \lvert a_r \rvert > T/2 - 6m$, so $r$ is unique. From $x_r < \lvert q_r \rvert + m$,
+
+$$
+x_l > T - 5m - \lvert q_r \rvert \ge q_3 - 5m + \lvert q_l \rvert > T/2 - 7m + 1 + \lvert q_l \rvert . \tag{8}
+$$
+
+If $a_l > 0$, then $q_l = x_l + a_l > T - 13m > T/2 + 2m$, which is impossible; so $a_l < 0$, and $z$ lies above $q$ in direction $l$ as well. For each of the two values of $r$ there are four cases; in the first two the cells are still counted in the third direction.
+
+- Class 4: $\lvert q_r \rvert < 5m$. By (7), $-5m < y_r < 6m$, at most $11m$ cells.
+- Class 5: $\lvert q_r \rvert \ge 5m$ and $1 \le q_l < 5m$. Here $x_l = q_l + \lvert a_l \rvert < 5m + (T - c) < T/2 + 7m$, so $x_r > T/2 - 11m$ and $y_r \ge q_r > T/2 - 12m$; also $y_r < q_r + m < T/2 + 3m$, at most $15m$ cells.
+- Transfer to class 2 of direction $l$: $\lvert q_r \rvert \ge 5m$ and $q_l \le 0$. By (8), $x_l > 0 \ge q_l$; and $x_l \le \lvert a_l \rvert \le T - c < T/2 + 2m < z_3$, so $q$ is low in direction $l$.
+- Transfer to class 3 of direction $l$: $\lvert q_r \rvert \ge 5m$ and $q_l \ge 5m$. Since $x_r \ge 0$ and $\lvert a_r \rvert < m$, we have $q_r \ge 5m$ and $x_r > 4m$. Now $x_l \le (T - q_3 - 5m) + (T - c) = 2T - 5m - z_3$, while $x_r + z_3 > 4m + z_3$ and $2z_3 > 2T - 8m$, so $x_l \le x_r + z_3 + 1$ and $q$ is low in direction $l$.
+
+After a transfer the horizontal coordinates of direction $l$ are $r$ and $3$, and $\lvert a_r \rvert < m$, so the comparison lemma applies. Condition (V) still holds. This is clear for class 2. In class 3, a transferred cell has $x_l > T/2 - 2m + 1$ by (8), and for the cells already there the coordinate of the dark cell in direction $l$ also exceeds $T/2 - 2m + 1$; the coordinate of $q$ is at most $T/2 - 2m + 1$ for the cells already there and at most $T - q_3 - 5m < T/2 - 3m$ for the transferred ones.
+
+*Total.* For each direction, quadrant and parity class at most $(5m + 1) + (T/2 + 3m + 1) + 2(T + m + 1) + 2(11m + 15m) = 5T/2 + 62m + 4$ cells are selected; six directions, four quadrants and two parity classes give $120\,T + 2976\,m + 192$. With $16\,T - 8$ cells for each of the six directions and the net,
+
+$$
+W(T) \le 216\,T + 2976\,m + 144 + 8\bigl((4T+1)/m + 1\bigr)^{3} .
+$$
+
+Put $X = T^{1/4} > 41$. Then $m \le X^3 + 1$ and $(4T+1)/m + 1 \le 4X + 2$, and the last term is less than $540\,X^3$; the terms after $216\,T$ add up to at most $3516\,X^3 + 3120 < 3600\,X^3$, which is the bound claimed. The maximum of $3600\,X^3 - X^4$ is attained at $X = 2700$ and equals $900 \cdot 2700^3 < 1.8 \cdot 10^{13}$, and for $T < 3 \cdot 10^{6}$ we have $1660\,T < 5 \cdot 10^{9}$. So $W(T) \le 217\,T + 2 \cdot 10^{13}$ for every $T \ge 1$.
+
+The lemmas were also checked by machine, and no counterexample was found (`NUM`): (4), the position of the hole and the height difference on one line exhaustively for $T = 3, \dots, 7$; the comparison lemma and (7) exhaustively for $T = 3, \dots, 6$; and, with $m$ treated as a parameter, the classification of the low and exceptional cells, the transfers, (V) and the numbers of values on all pairs of cells for $(T, m) = (40, 1)$ and $(41, 1)$ and on sampled pairs for $(80, 2)$, $(400, 10)$, $(4000, 100)$ and $(3000000, 73000)$. None of the derivations above is formalized, and none is counted as Lean-verified.
+
+**Small radii (`NUM`).** $W(3) \le 38$, $W(4) \le 70$ and $W(5) \le 134$. These three bounds come from a reduction by hand followed by an exhaustive check of finitely many cases. The reduction applies to every set of dark cells and every certificate centre: move the centre to the origin and, among the dark cells nearest to the origin, take one, $z_0$, whose absolute coordinates in decreasing order are lexicographically least; by symmetry $z_0 = (i, j, k)$ with $i \ge j \ge k \ge 0$ and $1 \le i + j + k \le T$, which leaves $6$, $10$ and $15$ possibilities for $T = 3, 4, 5$. Every other dark cell has norm at least $\lvert z_0 \rvert$, and if the norms are equal, its rearranged coordinates do not come before $(i, j, k)$; call such positions admissible. Take a minimal family of dark cells covering $S \setminus B_T(z_0)$; each of them has a cell covered by it alone. Split $S \setminus B_T(z_0)$ into groups $G$, and call a subset $P$ of $G$ good if for every $p \in P$ there is an admissible position $z$ with $B_T(z) \cap P = \{p\}$. The private cells of the family that lie in $G$ form a good set, so there is a certificate of at most $1 + \sum_G f(G)$ cells, where $f(G)$ is the size of a largest good subset of $G$. For every $z_0$ a grouping was fixed and $f$ computed exhaustively; the largest value always occurs at $z_0 = (T, 0, 0)$. For $T = 3$ one group gives $38$; for $T = 4$ two groups give $1 + 34 + 35 = 70$; for $T = 5$ five groups give $1 + 28 + 25 + 28 + 28 + 24 = 134$. The groupings and the values of $f$ were checked by two separately written programs.
+
+The $24$ dark cells of the following table give $W(3) \ge 24$: a check of every cell shows that the origin is the only certificate centre and that its smallest certificate uses all $24$ of them (`NUM`). Together with the configuration in the next part, $24 \le W(3) \le 38$, $33 \le W(4) \le 70$ and $45 \le W(5) \le 134$; the exact values are not determined.
+
+| $x$ | $(y, h)$ | Number |
+| :--- | :--- | :--- |
+| $-5$ | $(-1, 0)$, $(0, 0)$ | $2$ |
+| $-2$ | $(0, -4)$, $(3, 1)$ | $2$ |
+| $-1$ | $(-4, 0)$, $(-2, -3)$, $(-1, 4)$, $(0, -4)$, $(3, 0)$, $(3, 1)$ | $6$ |
+| $0$ | $(-4, 0)$, $(-3, 2)$, $(-1, -4)$, $(0, 4)$, $(3, -1)$, $(3, 0)$ | $6$ |
+| $1$ | $(0, 4)$, $(1, 4)$, $(3, -2)$, $(3, -1)$ | $4$ |
+| $2$ | $(-3, 1)$ | $1$ |
+| $4$ | $(-1, -1)$, $(-1, 0)$, $(0, 0)$ | $3$ |
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
 
 **The configuration for the lower bound.** Let $T \ge 4$. In this part cells are written $(x, y, h)$, the letters $\alpha, \beta, \gamma$ denote non-negative integers, and every "$\pm$" is on $y$. The set $D_T$ of dark cells consists of the cells in the following table, $12T - 11$ in all, and is symmetric under $y \mapsto -y$.
 
@@ -855,6 +967,8 @@ Now let $y \ge 2$ and $n \le \eta \le n + 2$. In $H_4$ take $q$ between $T - y$ 
 (3) $x \ge 1$ and $h = -\eta \le -1$. If $y \ge T - 1$ and $\eta \le 2$, use $J_{12}$: its distance is $\lvert u \rvert - T - 2 < T$ for $y \ge T$ and $x + \eta - 1 \le T$ for $y = T - 1$. Otherwise $y \le T - 2$ or $\eta \ge 3$, and in $H_5$ one can take $q$ between $T + 1 - y$ and $\eta$ with $3 \le q \le T + 1$; the distance is $\lvert x - 3 \rvert + \lvert T + 1 - y - \eta \rvert$. For $x \ge 3$ it is at most $T$ exactly when $x \le y + \eta + 2$. For $x \ge y + \eta + 3$ use $J_6$: if $x \le T$, the distance is at most $T - x + y + \eta + 1 < T$; if $x > T$, the distance is $x - T + y + \lvert \eta - 3 \rvert$, which is at most $\lvert u \rvert - T$ for $\eta \ge 2$ and equals $x + y + 2 - T$ for $\eta = 1$, sufficient for $x + y \le 2T - 2$; there remains $\eta = 1$ with $x + y = 2T - 1$, where $x - y$ is an odd number not smaller than $4$, so $x \ge y + 5$ and the distance to $J_5$ is at most $T$. For $x = 2$ it is at most $T$ exactly when $2 \le y + \eta \le 2T$; only $u = (2, 0, -1)$ remains, at distance $T$ from $J_6$. For $x = 1$ it is at most $T$ exactly when $3 \le y + \eta \le 2T - 1$; there remain $(1, 0, -1)$ and $(1, 1, -1)$, at distances $T$ and $T - 1$ from $J_{12}$, and $(1, 0, -2)$, at distance $T$ from the cell $q = T$ of $H_4$.
 
 Taken together, for $T \ge 5$ the ball of every lit cell other than the origin contains a hole. A separate check of every cell for $T = 4, \dots, 30$ gives the same result: the origin is the only certificate centre, and its smallest certificate has exactly $12T - 15$ cells (`NUM`); for $T = 4$ this check is the only evidence.
+
+**The smallest certificate of this configuration is unique (`manual derivation`).** Let $T \ge 5$. The origin is the only certificate centre of $D_T$, so every certificate of $D_T$ is centred at the origin. Each of the $12T - 15$ dark cells in the table under "Cells covered by one dark cell only" has a cell covered by it alone, so every certificate contains all of them; and they already cover $S$. Hence the certificates of $D_T$ are exactly the unions of these $12T - 15$ cells with a subset of the other four, $(-(T-1), 0, T+1)$, $(-(T-2), 0, T+1)$ and $(-(T-2), \pm 1, T+1)$. There are $16$ of them, and exactly one has the smallest size, $12T - 15$. For $T = 4$ the smallest size $33$ and the uniqueness come from a check of every cell (`NUM`). This only shows that $D_T$ gives no larger lower bound; whether another configuration needs more than $12T - 15$ cells is not decided. None of the derivations above is formalized, and none is counted as Lean-verified.
 
 **The two-dimensional comparison.** For the four-neighbour expansion on $\mathbb{Z}^2$, the maximum defined in the same way is exactly $4$ for every $T \ge 1$.
 

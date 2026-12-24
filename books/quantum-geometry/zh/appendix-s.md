@@ -637,7 +637,7 @@ $$
 
 ## S.9 三维六邻域扩张中证书格数的线性上下界 {#sec-appendix-s-9}
 
-本节推导[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)中的两个界：$T \ge 5$ 时 $W(T) \ge 12T - 15$，$T \ge 1$ 时 $W(T) \le 1660\,T$（均为 `手工推导`）；$T = 4$ 时的 $W(4) \ge 33$ 由逐格检验得到（`NUM`）。末尾是二维的对照（`手工推导`）。$\lvert x \rvert$ 记 $\mathbb{Z}^3$ 上的 $L^1$ 范数，$B_T(c)$ 记半径 $T$ 的闭球，$e_1, e_2, e_3$ 是坐标向量，$t^{+} = \max(t, 0)$。$D$ 是暗格集，可以是无限集，其余的格是亮格；不在任何 $B_T(z)$（$z \in D$）中的格叫**洞**。亮格 $v$ 可作证书中心，当且仅当 $B_T(v)$ 不含洞；这时以 $v$ 为中心的证书是 $D$ 的一个子集，它的各个半径 $T$ 球盖住 $B_T(v)$。上界要证的是：只要 $D$ 有证书中心，就有某个证书中心带着至多 $1660\,T$ 格的证书；$T \ge 35$ 时，$1407\,T + 8802$ 格已经够用。
+本节推导[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)中的界：$T \ge 5$ 时 $W(T) \ge 12T - 15$，$T \ge 1$ 时 $W(T) \le 1660\,T$，$T \ge 3 \cdot 10^{6}$ 时 $W(T) \le 216\,T + 3600\,T^{3/4}$，因而 $12 \le \liminf_{T \to \infty} W(T)/T \le \limsup_{T \to \infty} W(T)/T \le 216$（均为 `手工推导`）；小半径的 $24 \le W(3) \le 38$、$33 \le W(4) \le 70$ 与 $W(5) \le 134$ 用到有限的穷举（`NUM`）。末尾是二维的对照（`手工推导`）。$\lvert x \rvert$ 记 $\mathbb{Z}^3$ 上的 $L^1$ 范数，$B_T(c)$ 记半径 $T$ 的闭球，$e_1, e_2, e_3$ 是坐标向量，$t^{+} = \max(t, 0)$。$D$ 是暗格集，可以是无限集，其余的格是亮格；不在任何 $B_T(z)$（$z \in D$）中的格叫**洞**。亮格 $v$ 可作证书中心，当且仅当 $B_T(v)$ 不含洞；这时以 $v$ 为中心的证书是 $D$ 的一个子集，它的各个半径 $T$ 球盖住 $B_T(v)$。上界要证的是：只要 $D$ 有证书中心，就有某个证书中心带着至多 $1660\,T$ 格的证书；$T \ge 35$ 时，$1407\,T + 8802$ 格已经够用，$T \ge 3 \cdot 10^{6}$ 时，$216\,T + 3600\,T^{3/4}$ 格已经够用。
 
 **贪心引理。** 设 $Q$ 是有限格集，每个 $q \in Q$ 指定了一个暗格 $z(q)$，$\lvert q - z(q) \rvert \le T$。把 $Q$ 分成若干类，每类排定一个次序；在每一类中按次序扫过，$q$ 若还没有被本类已选出的各格所指定的暗格的球盖住，就选出它。这样选出的各格所指定的暗格盖住 $Q$，并且同一类中先选出的 $q_i$ 与后选出的 $q_j$ 满足 $\lvert q_j - z(q_i) \rvert \ge T + 1$。所以只需把 $Q$ 分成个数有界的类，并证明每类中选出的格数为 $O(T)$。
 
@@ -780,13 +780,125 @@ $$
 
 因 $8802/35 < 252$，右边小于 $1659\,T$；连同 $T \le 34$ 的情形，对每个 $T \ge 1$ 有 $W(T) \le 1660\,T$。这些常数未作优化。
 
-**极限上界 $\limsup_{T \to \infty} W(T)/T \le 1194$（`手工推导`）。** 固定 $0 < \mu < 1/12$，把类型 I 与 II 的分界 $5T/6$ 换成 $(1 - \mu)T$，把 $m_3$ 的分界 $T/12$ 换成 $\mu T$，类型 III 不变。类型 I 用半径 $\lfloor \mu T/2 \rfloor$ 的球，类型 II 中 $m_3 \ge \mu T$ 的部分用网格宽 $\lceil \mu T \rceil$，两处选出的格数都以只依赖 $\mu$ 的常数为界。其余的格有 $m_3 < \mu T$：$m_1 < T/2$ 时 $m_2 > (\tfrac{1}{2} - 2\mu)T$，否则 $m_2 \ge T/2 - 1$，所以 $m_1$ 与 $m_2$ 都不小于 $M = \lfloor (\tfrac{1}{2} - 2\mu)T \rfloor - 1$。两个坐标用同一网格宽 $M$，只需区分 $3$ 个无序对 $\{k, l\}$。记 $g_k = iM$，$g_l = jM$，则 $\lvert q_k \rvert \ge (\lvert i \rvert - 1)M + 1$（$i \ne 0$），对 $q_l$ 同理；因 $3(\tfrac{1}{2} - 2\mu) > 1$，$T$ 充分大时 $\lvert i \rvert, \lvert j \rvert \le 3$，并且
+**主系数 $216$（`手工推导`）。** $T \ge 3 \cdot 10^{6}$ 时
 
 $$
-\lvert g_m \rvert \le T - \bigl[(\lvert i \rvert - 1)^{+} + (\lvert j \rvert - 1)^{+}\bigr] M .
+W(T) \le 216\,T + 3600\,T^{3/4} .
 $$
 
-方括号的值为 $0$ 的有 $9$ 对 $(i, j)$，为 $1$ 的有 $12$ 对，为 $2$ 的有 $16$ 对，更大的在 $T$ 充分大时不出现，所以每个无序对给出至多 $2T\bigl[9 + 12(\tfrac{1}{2} + 2\mu) + 16 \cdot 4\mu\bigr] + O(1) = (30 + 176\mu)T + O(1)$ 格，其中 $O(1)$ 以绝对常数为界。加上类型 III 的 $1104\,T + 1032$ 格，$\limsup W(T)/T \le 1194 + 528\mu$；靠近暗格的证书中心只需 $192\,T + 193$ 格，不影响这个界。令 $\mu \to 0$ 即得。
+因此 $\limsup_{T \to \infty} W(T)/T \le 216$，并且对每个 $T \ge 1$ 有 $W(T) \le 217\,T + 2 \cdot 10^{13}$；$T$ 小于约 $1.38 \cdot 10^{10}$ 时，$1660\,T$ 仍比后一式小。证明如下。设 $T \ge 3 \cdot 10^{6}$，$m = \lceil T^{3/4} \rceil$，于是 $T \ge 40m$。若某个证书中心与 $D$ 的距离不超过 $2$，它有至多 $192\,T + 193 < 216\,T$ 格的证书；否则（A）成立。任取证书中心，平移到原点，$S = B_T(0)$ 不含洞。
+
+*网。* 把 $[-2T, 2T]^3$ 切成至多 $\bigl((4T+1)/m + 1\bigr)^3$ 个边长不超过 $m$ 格的方块。对每个含暗格的方块与每组符号 $e \in \{\pm 1\}^3$，把方块中使 $e \cdot z$ 最大的一个暗格放进证书，共至多 $8\bigl((4T+1)/m + 1\bigr)^3$ 格。记 $Q$ 为 $S$ 中没有被它们盖住的格的集合。设 $q \in Q$，$z$ 是满足 $\lvert q - z \rvert \le T$ 的任一暗格，$a = q - z$，则
+
+$$
+\min_k \lvert a_k \rvert < m, \qquad \lvert a \rvert \ge T - 3m, \qquad \max_k \lvert a_k \rvert > T/2 - 2m . \tag{3}
+$$
+
+若每个 $\lvert a_k \rvert \ge m - 1$，取 $e_k = \operatorname{sgn} a_k$ 与为 $e$ 在 $z$ 的方块中选出的暗格 $z^{*}$。$\lvert z^{*}_k - z_k \rvert \le m - 1$，所以 $q - z^{*}$ 的每个坐标为 $0$ 或与 $e_k$ 同号，$\lvert q - z^{*} \rvert = e \cdot (q - z^{*}) \le e \cdot (q - z) \le T$，与 $q \in Q$ 矛盾。又由 $T + 1 \le \lvert q - z^{*} \rvert \le \lvert a \rvert + 3(m-1)$ 得第二式；最大的坐标不小于 $(\lvert a \rvert - \min_k \lvert a_k \rvert)/2$，得第三式。
+
+对每个 $q \in Q$，仍取 $z(q)$ 为 $B_T(q)$ 中到 $q$ 的欧氏距离最小的一个暗格，$a = q - z(q)$。取 $\lvert a_k \rvert$ 最大的一个坐标，经置换与反射设它是第三个，$a = (a', -c)$，$c > T/2 - 2m$，$z(q) = (x, z_3)$；这样的方向有六种。在本证明中，$z_3 \ge \lvert x \rvert + 2$ 的 $q$ 称为**高的**，$z_3 \le \lvert x \rvert + 1$ 的称为**低的**。高的 $q$ 若满足 $a_1 \ne 0$、$x_1 \ne 0$、$\operatorname{sgn} a_1 = \operatorname{sgn} x_1$ 且 $\lvert a_1 \rvert \ge c - 1$，称为例外的，留到后面与低的一起处理。
+
+*高的、非例外的：每个方向至多 $16\,T - 8$ 格。* 一个方向的这些 $q$ 作为一类，按 $z_3$ 递增排序。记 $H$ 为选出的各格的 $z(q)$ 的集合；不同的选出格给出不同的 $z(q)$。$H$ 中任意两个不同的暗格 $(x, z_3)$、$(\bar x, \bar z_3)$ 满足
+
+$$
+\lvert \bar z_3 - z_3 \rvert \le \lvert \bar x - x \rvert - 1 . \tag{4}
+$$
+
+设 $q_i$ 先于 $q_j$，$\delta = z_{j3} - z_{i3} \ge 0$。若 $q_{j3} \ge z_{i3}$，则 $\lvert q_j - z_i \rvert \le \lvert q_j \rvert - (z_{i3} - \lvert x_i \rvert) \le T - 2$，与贪心引理矛盾。所以 $q_{j3} < z_{i3}$，$T + 1 \le \lvert q_j - z_i \rvert \le (c_j - \delta) + \lvert a_j' \rvert + \lvert x_j - x_i \rvert \le T - \delta + \lvert x_j - x_i \rvert$，即（4）。
+
+对 $z = (x, z_3) \in H$ 取 $s = -\operatorname{sgn} x_1$；$x_1 = 0$ 时，$a_1 \ge 0$ 取 $s = 1$，$a_1 < 0$ 取 $s = -1$。令 $v = z + s e_1 - e_3$，则 $\lvert q - v \rvert \le \lvert a \rvert \le T$，$v$ 到 $q$ 的平方欧氏距离比 $z$ 的多 $2 - 2 s a_1 - 2c$。$s a_1 \ge 0$ 时它小于 $0$，因为 $c \ge 2$；$s a_1 < 0$ 时 $a_1$ 与 $x_1$ 同号，$q$ 不是例外的，故 $\lvert a_1 \rvert \le c - 2$，它仍小于 $0$。所以 $v$ 是亮格，由（A），$B_T(v)$ 含洞 $g$。与类型 III 的准备中一样，$b = g - z$ 满足 $s b_1 \ge 1$，$h = -b_3 \ge 1$，$\lvert b \rvert = T + 1 + w$，$w \in \{0, 1\}$，并且 $\lvert g \rvert \ge T + 1$。若 $g_3 < 0$，则 $\lvert g \rvert \le \lvert x \rvert + \lvert b' \rvert + h - z_3 = T + 1 + w + \lvert x \rvert - z_3 \le T$，矛盾；所以 $g_3 \ge 0$。对 $k = 1, 2$ 取 $\varepsilon_k = \operatorname{sgn} g_k$，$g_k = 0$ 时取 $\varepsilon_k = \operatorname{sgn} x_k$，$g_k = x_k = 0$ 时取 $\varepsilon_k = 1$。记 $C = \{k : \varepsilon_k b_k > 0\}$，$\beta = \sum_{k \in C} \lvert b_k \rvert$。由 $\lvert g \rvert = z_3 - h + \varepsilon \cdot (x + b') \ge T + 1$ 与 $\varepsilon \cdot b' = 2\beta - \lvert b' \rvert$ 得
+
+$$
+\varphi_\varepsilon(z) \ge 2 + w - 2\beta . \tag{5}
+$$
+
+由（1），$H$ 中每个暗格对每个 $\varepsilon$ 都有 $\varphi_\varepsilon \le 0$，所以 $\beta \ge 1$，$C$ 不空。$k \notin C$ 时 $b_k$ 是 $0$ 或与 $\varepsilon_k$ 反号，于是 $\lvert b_k \rvert \le \lvert x_k \rvert$。
+
+*同一直线上的两格。* 在下面两种情形中，$H$ 中另一暗格 $\bar z = z + (t \sigma e_l,\ \delta)$ 的高度差只能是 $\delta = t - 1$：
+
+- 情形 I：$1 \in C$，$l = 1$，$\sigma = s$，$1 \le t \le \lvert x_1 \rvert$；
+- 情形 P：$C = \{l\}$，$\sigma = \operatorname{sgn} b_l = \varepsilon_l$，$t \ge 1$。
+
+记 $E = \lvert b_l \rvert$，$k$ 是另一个水平坐标。由（4），$\lvert \delta \rvert \le t - 1$。洞 $g$ 不被 $\bar z$ 盖住，即 $\lvert E - t \rvert - E + \lvert h + \delta \rvert - h \ge -w$。$t \le E$ 且 $h + \delta \ge 0$ 时，$\delta \ge t - w \ge t - 1$，故 $\delta = t - 1$。$t \le E$ 且 $h + \delta < 0$ 时，$-\delta \ge t + 2h - w \ge t + 1$，不可能。情形 I 中 $\varepsilon_1 = s = -\operatorname{sgn} x_1$，所以 $g_1 = x_1 + b_1$ 与 $x_1$ 反号，$E > \lvert x_1 \rvert \ge t$，只有这两种可能。情形 P 还有 $t > E$，这时 $\beta = E$。若 $h + \delta \ge 0$，则 $\delta \ge 2E - t - w$，由（5）$\varphi_\varepsilon(\bar z) = \varphi_\varepsilon(z) + t + \delta \ge (2 + w - 2E) + (2E - w) = 2$，与（1）矛盾。若 $h + \delta < 0$，则 $t - \delta \ge 2E + 2h - w = 2(T + 1 + w - \lvert b_k \rvert) - w \ge 2T + 2 - 2\lvert x_k \rvert$；另一方面，由（1）$z_3 \le 2T - \lvert x \rvert$，又 $\bar z_3 \ge \lvert \bar x \rvert + 2$，$t \le \lvert x_l \rvert + \lvert \bar x_l \rvert$，合起来 $t - \delta \le 2T - 2 - 2\lvert x_k \rvert$，矛盾。
+
+若在 $z$ 的这一侧有 $H$ 的两个暗格，距离为 $t' < t''$，它们的高度差为 $t'' - t'$，与（4）矛盾；所以至多有一个。于是 $H$ 的每个暗格至少属于下面两种之一。
+
+- 第一种（$1 \in C$）：在直线 $x_2 = \text{const}$ 上，$H$ 的位于 $x_1 \ge 0$ 一侧或 $x_1 \le 0$ 一侧的暗格中，它是最靠近 $x_1 = 0$ 的两个之一。
+- 第二种（$C = \{2\}$）：在直线 $x_1 = \text{const}$ 上，它是 $H$ 的暗格中沿 $x_2$ 的正向或负向的最后两个之一。
+
+每条直线上每一种至多 $4$ 个。由 $\lvert x \rvert + 2 \le z_3 \le 2T - \lvert x \rvert$ 有 $\lvert x \rvert \le T - 1$，两种直线各至多 $2T - 1$ 条，所以 $\lvert H \rvert \le 8(2T - 1) = 16\,T - 8$。
+
+*比较引理。* 现在设 $q_3 < z_3 \le \lvert x \rvert + 1$，不要求第三个坐标的差最大，但要求有水平坐标 $r \in \{1, 2\}$ 使 $\lvert a_r \rvert < m$；取定它，记另一个水平坐标为 $l$。按 $x$ 所在的象限分开（$x_k = 0$ 时归入 $x_k \ge 0$），反射后设 $x_1, x_2 \ge 0$。令 $\Delta = T + q_3 - q_1 - q_2 \ge 0$，$\kappa = (x_1 + x_2 - z_3)/2 \ge -\tfrac{1}{2}$。与（P）的推导相同，$z_{j3} \ge q_{i3}$ 时
+
+$$
+z_j \text{ 盖住 } q_i \iff \sum_{k=1,2} (x_{jk} - q_{ik})^{+} \le \kappa_j + \Delta_i/2 . \tag{6}
+$$
+
+分两个奇偶类。甲类：$\kappa$ 为整数或 $\Delta = 0$，令 $K = \lfloor \kappa \rfloor$，$N = \lfloor \Delta/2 \rfloor$。乙类：$\kappa$ 不是整数且 $\Delta \ge 1$，令 $K = \kappa + \tfrac{1}{2}$，$N = \lceil \Delta/2 \rceil - 1$。总有 $K, N \ge 0$：$\Delta = 0$ 时，（6）用于 $q$ 自己给出 $\kappa \ge 0$。取整点 $y$，$y_k = q_k + \tau_k$，其中 $\tau_l = \min\bigl(N, (x_l - q_l)^{+}\bigr)$，$\tau_r = \min\bigl(N - \tau_l, (x_r - q_r)^{+}\bigr)$。
+
+若 $q_i, q_j$ 在同一象限、同一奇偶类中，逐坐标有 $y_j \le y_i$，并且 $z_{j3} \ge q_{i3}$，则 $z_j$ 盖住 $q_i$。（6）用于 $q_j$ 自己，左边是整数，所以 $\sum_k (x_{jk} - q_{jk})^{+} \le \lfloor \kappa_j + \Delta_j/2 \rfloor = K_j + N_j$，从而 $\sum_k (x_{jk} - y_{jk})^{+} \le K_j$。于是 $\sum_k (x_{jk} - q_{ik})^{+} \le K_j + \sum_k (y_{ik} - q_{ik}) \le K_j + N_i \le \kappa_j + \Delta_i/2$；最后一步在甲类中显然，在乙类中是 $\kappa_j + \tfrac{1}{2} + \lceil \Delta_i/2 \rceil - 1 \le \kappa_j + \Delta_i/2$。
+
+$y$ 的范围：$y_k \le q_k + \Delta/2 \le (2T + q_3 - \lvert q_3 \rvert)/2 = T - (-q_3)^{+}$。$y_r \ge q_r > x_r - m \ge -m$；$y_l$ 或者不小于 $x_l \ge 0$，或者等于 $q_l + N \ge q_l + \Delta/2 - 1 = (T + q_3 + q_l - q_r)/2 - 1 \ge -1$。所以
+
+$$
+-m \le y_k \le T - (-q_3)^{+}, \qquad q_r \le y_r < q_r + m . \tag{7}
+$$
+
+因此，若一类中的格都在同一象限、同一奇偶类，并且
+
+（V）对类中任意两格 $q_i, q_j$ 都有 $z_{j3} \ge q_{i3}$，
+
+就按 $y_1 + y_2$ 递增排序。选出各格的 $y$ 两两不可比：先选出的 $y_i$ 不能逐坐标小于或等于后选出的 $y_j$，而 $y_j \le y_i$ 迫使 $y_i = y_j$。所以 $y_1$ 互不相同，$y_2$ 也互不相同，选出的格数不超过 $y_1$（或 $y_r$）可取的值的个数。
+
+*低的与例外的：分类。* 例外的 $q$ 改按第一个坐标处理：$a_1$ 与 $x_1$ 同号，反射使 $z_1 > q_1$ 后 $z_1 \le -1$，所以它在这个方向上是低的，差的长度 $\lvert a_1 \rvert \ge c - 1 > c_0 = T/2 - 2m - 1$；$\lvert a_1 \rvert, \lvert a_3 \rvert \ge m$，由（3）$\lvert a_2 \rvert < m$。把当前处理的方向仍记作第三个坐标，长度记作 $c$。下表的类 0 与类 1 含低的与例外的，$c > c_0$；类 2 与类 3 含低的，$c > T/2 - 2m$，以及后面转入的格。
+
+| 类 | 条件 | （V）成立的理由 | $y_1$ 可取的值的个数 |
+| :--- | :--- | :--- | :--- |
+| 0 | $z_3 \le -1$，$q_3 \le -T + 4m$ | $z_{j3} > -T + c_0 \ge -T + 4m$ | $5m + 1$ |
+| 1 | $z_3 \le -1$，$q_3 \ge -T + 4m + 1$ | $z_{j3} > -T + 4m + 1 + c_0 = -1 - c_0 > q_{i3}$ | $T/2 + 3m + 1$ |
+| 2 | $z_3 \ge 0 \ge q_3$ | 显然 | $T + m + 1$ |
+| 3 | $1 \le q_3 \le T/2 - 2m + 1$ | $z_{j3} > T/2 - 2m + 1$ | $T + m + 1$ |
+
+个数由（7）得到；类 1 中 $q_3 < -1 - c_0 = -T/2 + 2m$，故 $y_1 < T/2 + 2m$。剩下低的格中 $q_3 > T/2 - 2m + 1$ 的那些，记它们的集合为 $\mathcal{E}$。对 $\mathcal{E}$ 中的格，$z_3 = q_3 + c > T - 4m + 1$；又 $q_3 + c \le \lvert x \rvert + 1 \le (T - q_3) + (T - c) + 1$，所以 $c < T/2 + 2m$，$q_3 < T/2 + 2m + \tfrac{1}{2}$，于是 $\mathcal{E}$ 中任意两格满足（V）。还有 $\lvert x \rvert > T - 4m$，$\lvert q_1 \rvert + \lvert q_2 \rvert \le T - q_3 < T/2 + 2m - 1$。水平坐标中有一个 $\lvert a_r \rvert < m$，另一个 $\lvert a_l \rvert \ge T - 3m - c - \lvert a_r \rvert > T/2 - 6m$，所以 $r$ 唯一。由 $x_r < \lvert q_r \rvert + m$，
+
+$$
+x_l > T - 5m - \lvert q_r \rvert \ge q_3 - 5m + \lvert q_l \rvert > T/2 - 7m + 1 + \lvert q_l \rvert . \tag{8}
+$$
+
+若 $a_l > 0$，则 $q_l = x_l + a_l > T - 13m > T/2 + 2m$，不可能；所以 $a_l < 0$，在方向 $l$ 上 $z$ 也在 $q$ 的上方。对两个 $r$ 各分四种情形，前两种仍在第三个方向上计数。
+
+- 类 4：$\lvert q_r \rvert < 5m$。由（7）$-5m < y_r < 6m$，至多 $11m$ 格。
+- 类 5：$\lvert q_r \rvert \ge 5m$，$1 \le q_l < 5m$。$x_l = q_l + \lvert a_l \rvert < 5m + (T - c) < T/2 + 7m$，故 $x_r > T/2 - 11m$，$y_r \ge q_r > T/2 - 12m$；又 $y_r < q_r + m < T/2 + 3m$，至多 $15m$ 格。
+- 转入方向 $l$ 的类 2：$\lvert q_r \rvert \ge 5m$，$q_l \le 0$。由（8）$x_l > 0 \ge q_l$；$x_l \le \lvert a_l \rvert \le T - c < T/2 + 2m < z_3$，所以 $q$ 在方向 $l$ 上是低的。
+- 转入方向 $l$ 的类 3：$\lvert q_r \rvert \ge 5m$，$q_l \ge 5m$。因 $x_r \ge 0$ 且 $\lvert a_r \rvert < m$，有 $q_r \ge 5m$，$x_r > 4m$。$x_l \le (T - q_3 - 5m) + (T - c) = 2T - 5m - z_3$，而 $x_r + z_3 > 4m + z_3$，$2z_3 > 2T - 8m$，所以 $x_l \le x_r + z_3 + 1$，$q$ 在方向 $l$ 上是低的。
+
+转入以后，方向 $l$ 的水平坐标是 $r$ 与 $3$，$\lvert a_r \rvert < m$，比较引理适用。（V）仍然成立：对类 2 显然；在类 3 中，转入的格由（8）有 $x_l > T/2 - 2m + 1$，原有的格在方向 $l$ 上暗格的坐标也大于 $T/2 - 2m + 1$，而 $q$ 的坐标对原有的格不超过 $T/2 - 2m + 1$，对转入的格不超过 $T - q_3 - 5m < T/2 - 3m$。
+
+*合计。* 每个方向、每个象限、每个奇偶类至多选出 $(5m + 1) + (T/2 + 3m + 1) + 2(T + m + 1) + 2(11m + 15m) = 5T/2 + 62m + 4$ 格，六个方向、四个象限、两个奇偶类共 $120\,T + 2976\,m + 192$ 格。加上六个方向的 $16\,T - 8$ 格与网，
+
+$$
+W(T) \le 216\,T + 2976\,m + 144 + 8\bigl((4T+1)/m + 1\bigr)^{3} .
+$$
+
+记 $X = T^{1/4} > 41$，则 $m \le X^3 + 1$，$(4T+1)/m + 1 \le 4X + 2$，最后一项小于 $540\,X^3$；余项之和不超过 $3516\,X^3 + 3120 < 3600\,X^3$，即所要的界。$3600\,X^3 - X^4$ 的最大值在 $X = 2700$ 取到，为 $900 \cdot 2700^3 < 1.8 \cdot 10^{13}$；$T < 3 \cdot 10^{6}$ 时 $1660\,T < 5 \cdot 10^{9}$。所以对每个 $T \ge 1$ 有 $W(T) \le 217\,T + 2 \cdot 10^{13}$。
+
+各引理另作了机器核对，均未发现反例（`NUM`）：$T = 3, \dots, 7$ 时穷举核对（4）、洞的位置与同一直线上的高度差；$T = 3, \dots, 6$ 时穷举核对比较引理与（7）；把 $m$ 当作参数，对 $(T, m) = (40, 1)$、$(41, 1)$ 的全部格对，以及 $(80, 2)$、$(400, 10)$、$(4000, 100)$、$(3000000, 73000)$ 的抽样格对，核对低的与例外的格的分类、转入、（V）与值的个数。以上推导未形式化，不计入 Lean 验证。
+
+**小半径（`NUM`）。** $W(3) \le 38$，$W(4) \le 70$，$W(5) \le 134$。这三个界由手工化归加上对有限多种情形的穷举得到。化归适用于一切暗格集与一切证书中心：把证书中心移到原点，在离原点最近的暗格中，取坐标绝对值从大到小排列后字典序最小的一个 $z_0$，由对称设 $z_0 = (i, j, k)$，$i \ge j \ge k \ge 0$，$1 \le i + j + k \le T$；$T = 3, 4, 5$ 时分别有 $6$、$10$、$15$ 种。其余暗格的范数都不小于 $\lvert z_0 \rvert$，范数相等时排列后的坐标不先于 $(i, j, k)$；称这样的位置为允许的。取盖住 $S \setminus B_T(z_0)$ 的极小暗格族，其中每个暗格都有一个只由它盖住的格。把 $S \setminus B_T(z_0)$ 分成若干组 $G$；$G$ 的子集 $P$ 称为好的，若对每个 $p \in P$ 都有允许的位置 $z$ 使 $B_T(z) \cap P = \{p\}$。各暗格所独占的格落在 $G$ 中的部分是好的，所以证书至多有 $1 + \sum_G f(G)$ 格，$f(G)$ 是 $G$ 的好子集的最大格数。对每一种 $z_0$ 取定一个分组并穷举算出 $f$，最大的值都在 $z_0 = (T, 0, 0)$ 处取到：$T = 3$ 时取一个组，得 $38$；$T = 4$ 时取两个组，得 $1 + 34 + 35 = 70$；$T = 5$ 时取五个组，得 $1 + 28 + 25 + 28 + 28 + 24 = 134$。分组与 $f$ 的值由两份分别编写的程序核对。
+
+下表的 $24$ 个暗格给出 $W(3) \ge 24$：逐格检验表明，原点是唯一的证书中心，它的最小证书用到全部 $24$ 格（`NUM`）。连同下一段的构型，$24 \le W(3) \le 38$，$33 \le W(4) \le 70$，$45 \le W(5) \le 134$；准确值未确定。
+
+| $x$ | $(y, h)$ | 个数 |
+| :--- | :--- | :--- |
+| $-5$ | $(-1, 0)$、$(0, 0)$ | $2$ |
+| $-2$ | $(0, -4)$、$(3, 1)$ | $2$ |
+| $-1$ | $(-4, 0)$、$(-2, -3)$、$(-1, 4)$、$(0, -4)$、$(3, 0)$、$(3, 1)$ | $6$ |
+| $0$ | $(-4, 0)$、$(-3, 2)$、$(-1, -4)$、$(0, 4)$、$(3, -1)$、$(3, 0)$ | $6$ |
+| $1$ | $(0, 4)$、$(1, 4)$、$(3, -2)$、$(3, -1)$ | $4$ |
+| $2$ | $(-3, 1)$ | $1$ |
+| $4$ | $(-1, -1)$、$(-1, 0)$、$(0, 0)$ | $3$ |
+
+以上推导未形式化，不计入 Lean 验证。
 
 **下界的构型。** 设 $T \ge 4$。本段把格写作 $(x, y, h)$，$\alpha, \beta, \gamma$ 记非负整数，“$\pm$”都加在 $y$ 上。暗格集 $D_T$ 由下表各格组成，共 $12T - 11$ 格，关于 $y \mapsto -y$ 对称。
 
@@ -855,6 +967,8 @@ $h = -\eta \le -1$ 时 $\eta \ge n$。$\eta \ge n + 3$ 时 $J_8$ 的距离 $n + 
 （三）$x \ge 1$、$h = -\eta \le -1$。$y \ge T - 1$ 且 $\eta \le 2$ 时用 $J_{12}$：$y \ge T$ 时距离为 $\lvert u \rvert - T - 2 < T$，$y = T - 1$ 时距离为 $x + \eta - 1 \le T$。否则 $y \le T - 2$ 或 $\eta \ge 3$，在 $H_5$ 中可取 $q$ 在 $T + 1 - y$ 与 $\eta$ 之间且 $3 \le q \le T + 1$，距离是 $\lvert x - 3 \rvert + \lvert T + 1 - y - \eta \rvert$。$x \ge 3$ 时它不超过 $T$ 当且仅当 $x \le y + \eta + 2$。$x \ge y + \eta + 3$ 时用 $J_6$：$x \le T$ 则距离不超过 $T - x + y + \eta + 1 < T$；$x > T$ 则距离是 $x - T + y + \lvert \eta - 3 \rvert$，$\eta \ge 2$ 时不超过 $\lvert u \rvert - T$，$\eta = 1$ 时等于 $x + y + 2 - T$，$x + y \le 2T - 2$ 时够用；剩下 $\eta = 1$、$x + y = 2T - 1$，这时 $x - y$ 是不小于 $4$ 的奇数，$x \ge y + 5$，$J_5$ 的距离不超过 $T$。$x = 2$ 时它不超过 $T$ 当且仅当 $2 \le y + \eta \le 2T$，只剩 $u = (2, 0, -1)$，与 $J_6$ 相距 $T$。$x = 1$ 时它不超过 $T$ 当且仅当 $3 \le y + \eta \le 2T - 1$，只剩 $(1, 0, -1)$ 与 $(1, 1, -1)$，与 $J_{12}$ 相距 $T$ 与 $T - 1$，以及 $(1, 0, -2)$，与 $H_4$ 的 $q = T$ 相距 $T$。
 
 三种情形合起来，$T \ge 5$ 时原点以外的亮格的球内都有洞。对 $T = 4, \dots, 30$ 另作的逐格检验都得到同样的结果：原点是唯一的证书中心，最小证书恰有 $12T - 15$ 格（`NUM`）；其中 $T = 4$ 的情形只有这项检验。
+
+**这个构型的最小证书是唯一的（`手工推导`）。** 设 $T \ge 5$。原点是 $D_T$ 唯一的证书中心，所以 $D_T$ 的每份证书都以原点为中心。上面“只由一个暗格盖住的格”的表给出的 $12T - 15$ 个暗格各有一个只由自己盖住的格，每份证书都含有它们；它们本身已经盖住 $S$。因此 $D_T$ 的证书恰是这 $12T - 15$ 格与其余四格 $(-(T-1), 0, T+1)$、$(-(T-2), 0, T+1)$、$(-(T-2), \pm 1, T+1)$ 的任一子集之并，共 $16$ 份，其中只有一份取到最小格数 $12T - 15$。$T = 4$ 时，最小格数 $33$ 与唯一性由逐格检验得到（`NUM`）。这只说明 $D_T$ 不能给出更大的下界；别的构型能否超过 $12T - 15$ 格，没有结论。以上推导未形式化，不计入 Lean 验证。
 
 **二维的对照。** 在 $\mathbb{Z}^2$ 的四邻域扩张中，同样定义的最大值对每个 $T \ge 1$ 都恰为 $4$。
 
