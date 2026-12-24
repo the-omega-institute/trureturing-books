@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { openStill, playsAfter, session, solidPixels, stageFirstChecks, settle } from '../../../../tools/node/viz-testkit.mjs';
 
+const { screen } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const BOOK = 'quantum-geometry';
 const ID = 'ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox';
 const PRESETS = ['cons-vs-ortho64', 'klein-meta-eval', 'chirality-cross', 'let-posit-frame', 'multiscale-wavelet'];
@@ -143,19 +145,18 @@ async function ribbonInputChecks() {
   ], [true, 'true', '2']);
 
   const pointerTarget = fields.nth(9);
-  const bit = pointerTarget.locator('i').first();
-  const originalBit = await bit.elementHandle();
-  const { x, y, width, height } = await bit.boundingBox();
-  await page.mouse.move(x + width / 2, y + height / 2);
+  const originalField = await pointerTarget.elementHandle();
+  const { x, y, width } = await pointerTarget.boundingBox();
+  await page.mouse.move(x + width / 8, y + 7);
   await page.mouse.down();
   await seek(3);
   await page.mouse.up();
   equal('a click spanning a heap visit keeps the bit and selects its field', [
-    await bit.evaluate((el, before) => el === before, originalBit),
+    await pointerTarget.evaluate((el, before) => el === before, originalField),
     await pointerTarget.getAttribute('aria-pressed'), await keyTarget.getAttribute('aria-pressed'),
     await page.locator('#timeline').inputValue(),
   ], [true, 'true', 'false', '3']);
-  await originalBit.dispose();
+  await originalField.dispose();
 }
 
 async function geometryChecks() {
@@ -177,9 +178,21 @@ async function geometryChecks() {
     try { window.__VIZ_API__.renderNow(); }
     finally { Object.assign(sc, originals); }
     const get = name => calls.filter(([kind]) => kind === name);
-    const bitCells = [...document.querySelectorAll('#ribbon i')];
-    const binary = bitCells.map(bit => bit.dataset.value).reverse().join('');
-    const bitWord = BigInt('0b' + binary).toString(16).padStart(16, '0');
+    const canvas = document.querySelector('#wordBits');
+    const ctx = canvas.getContext('2d');
+    // A zero is a translucent fill. A transparent gap is never a bit.
+    const row = ctx.getImageData(0, Math.floor(canvas.height / 2), canvas.width, 1).data;
+    const cells = [];
+    for (let bit = 0; bit < 64; bit++) {
+      const left = Math.ceil((bit + 0.2) * canvas.width / 64);
+      const right = Math.floor((bit + 0.6) * canvas.width / 64);
+      const alpha = [];
+      for (let x = left; x < right; x++) alpha.push(row[4 * x + 3]);
+      if (alpha.length && alpha.every(a => a > 0)) cells.push(Math.min(...alpha));
+    }
+    const bitWord = cells.length === 64
+      ? BigInt('0b' + cells.reverse().map(a => Number(a > 150)).join('')).toString(16).padStart(16, '0')
+      : null;
     const arrows = get('arrow').map(([, a, b]) => ({
       origin: a, direction: b.map((x, i) => x - a[i]),
       visible: [0.25, 0.5, 0.75, 1].every(t => !sc.occluded(a.map((x, i) => x + t * (b[i] - x)))),
@@ -193,7 +206,7 @@ async function geometryChecks() {
       reversed = dist(f(a, 1), f(a, -1)) > .01 && [-1, 1].every(v => dist(f(a, v), f(b, -v)) < 1e-7);
     }
     return {
-      bitWord, count: bitCells.length, arrows, nodes, reversed,
+      bitWord, painted: cells.length, arrows, nodes, reversed,
       pillars: document.querySelectorAll('.pillar:not([hidden])').length,
       edges: get('tube').map(([, key]) => key),
       crystal: get('poly').some(([, key, mesh]) => key === 'crystal' && mesh.faces.length === 8),
@@ -204,8 +217,8 @@ async function geometryChecks() {
   await choose('preset', PRESETS[0]);
   await seek(16);
   const packed = await inspect();
-  equal('64 real bits reconstruct the register, including 12 frame bits',
-    [packed.count, packed.bitWord, packed.pillars], [64, '000307a201b2059c', 3]);
+  equal('All 64 bit cells have visible fill, including zero bits', packed.painted, 64);
+  equal('The painted register includes 12 frame bits', [packed.bitWord, packed.pillars], ['000307a201b2059c', 3]);
   equal('one root, three branches and nine leaves share the stage with all non-null heap links',
     [new Set(packed.nodes.map(([key]) => key)).size, packed.edges.filter(k => k.startsWith('branch-')).length,
       packed.edges.filter(k => k.startsWith('leaf-')).length, packed.edges.filter(k => k.startsWith('ptr-')).length],
@@ -274,7 +287,7 @@ async function geometryChecks() {
 
 async function interactionChecks(lang) {
   await T.goto(BOOK, ID, '?lang=' + lang);
-  await settle(page, 250);
+  await settle(page);
   equal(lang + ' opens in the requested language with five cards', [
     await page.locator('html').getAttribute('lang'), await page.locator('[data-preset]').count(), await activePreset(),
   ], [lang === 'zh' ? 'zh-CN' : 'en', 5, PRESETS[0]]);
@@ -301,14 +314,41 @@ async function interactionChecks(lang) {
   equal(lang + ' reset returns to zero', await page.locator('#timeline').inputValue(), '0');
   check(lang + ' play advances the clock', await playsAfter(page, () => page.locator('#play').click()));
   await page.locator('#reset').click();
-  await page.locator('#stageHandle').click();
-  equal(lang + ' expands the stage', await page.locator('#stageHandle').getAttribute('aria-expanded'), 'true');
-  await page.keyboard.press('Escape');
-  equal(lang + ' Escape collapses the stage', await page.locator('#stageHandle').getAttribute('aria-expanded'), 'false');
-  await page.locator('#stageHandle').focus();
-  await page.keyboard.press('Space');
-  equal(lang + ' Space activates the focused stage button', await page.locator('#stageHandle').getAttribute('aria-expanded'), 'true');
-  await page.keyboard.press('Escape');
+  const camera = () => page.evaluate(() => ({ ...TRV.solids[0].cam }));
+  const initial = await camera();
+  await page.evaluate(() => TRV.solids[0].view([1.4, 0.6, 1.3], 0));
+  await settle(page);
+  check(lang + ' rotates the camera', !isDeepStrictEqual(await camera(), initial));
+  await page.locator('#resetView').press('Space');
+  await settle(page);
+  const restored = await camera();
+  check(lang + ' resets the camera with the keyboard while keeping time at zero',
+    Object.keys(initial).every(axis => Math.abs(restored[axis] - initial[axis]) < 1e-10) &&
+    await page.locator('#timeline').inputValue() === '0', JSON.stringify(restored));
+  equal('The root uses the shared screen colors', await page.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    const keys = ['void', 'stage', 'panel-solid', 'sheet', 'ink', 'dim', 'cyan', 'magenta', 'amber', 'ok', 'warn', 'violet', 'sigma'];
+    return keys.filter(key => root.getPropertyValue('--tr-' + key).trim() !== tokens[key]);
+  }, screen), []);
+  equal('The lab has the required header, controls, stage and readouts', await page.evaluate(() => [
+    '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.langs [data-lang-set="zh"] .zh',
+    'aside.col.deck #presets', '#stage .scan', '#stage .vig', '#tour', 'aside.col.side dl.ro',
+  ].filter(selector => !document.querySelector(selector))), []);
+  equal('The stage has four corner brackets', await page.locator('#stage .bracket').count(), 4);
+  check('The sidebar shows evidence', await page.locator('aside.col.side .lean:visible').count() > 0);
+  check('The lab is in standalone mode', await page.evaluate(() => !TRV.embed));
+  equal('The standalone lab has exactly one #infoBtn', await page.locator('[id="infoBtn"]').count(), 1);
+  equal('The theory button is in the sidebar evidence panel', await page.locator('aside.col.side #evidence #infoBtn').count(), 1);
+  equal('No palette, paper theme or expanded stage', await page.locator('#palette, .tr-paper, #stage.is-expanded').count(), 0);
+  check('The sidebar exposes the evidence tiers and links also available in the theory sheet', await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    const links = [...document.querySelectorAll('.side #evidence [data-lean-gid]')];
+    const sheet = document.querySelector('#drawer[hidden] .sheet[role="dialog"]');
+    return new Set(ids).size === ids.length && links.length > 0 && links.every(a =>
+      a.checkVisibility() && [...sheet.querySelectorAll('[data-lean-gid]')].some(b =>
+        a.dataset.leanGid === b.dataset.leanGid && a.href === b.href)) &&
+      ['num', 'model', 'argued', 'open'].every(tier => document.querySelector('#evidence .lean.' + tier)?.checkVisibility());
+  }));
   await page.locator('#infoBtn').click();
   const drawer = page.locator('#drawer');
   const gids = await drawer.locator('[data-lean-gid]').evaluateAll(links => links.map(link => link.dataset.leanGid));
@@ -318,8 +358,25 @@ async function interactionChecks(lang) {
   ], [true, 22, 22, 8, 'OPEN']);
   check(lang + ' drawer names the pinned commit and axiom measurement',
     /^[0-9a-f]{40}$/.test(await drawer.locator('#lockCommit').textContent()) && (await drawer.textContent()).includes('declarations[gid].axioms = []'));
+  const appState = () => page.locator('#app').evaluate(el => [el.inert, el.getAttribute('aria-hidden')]);
+  equal(lang + ' makes the background inert and hidden', await appState(), [true, 'true']);
+  check(lang + ' opens a centered modal dialog', await page.evaluate(() => {
+    const sheet = document.querySelector('div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]');
+    if (!sheet?.checkVisibility()) return false;
+    const r = sheet.getBoundingClientRect();
+    return Math.abs(r.left + r.right - innerWidth) <= 2 && Math.abs(r.top + r.bottom - innerHeight) <= 2;
+  }));
+  const focused = element => element.evaluate(el => document.activeElement === el);
+  const close = page.locator('#drawer #closeInfo');
+  check(lang + ' focuses Close on opening', await focused(close));
+  await page.keyboard.press('Shift+Tab');
+  check(lang + ' Shift+Tab wraps to the last visible drawer link', await focused(page.locator('#drawer a[href]:visible').last()));
+  await page.keyboard.press('Tab');
+  check(lang + ' Tab wraps back to Close', await focused(close));
   await page.keyboard.press('Escape');
-  equal(lang + ' Escape closes the evidence drawer', await page.locator('#drawer').isVisible(), false);
+  equal(lang + ' Escape closes the drawer and restores the app and opener focus',
+    [await page.locator('#drawer').isHidden(), ...await appState(), await focused(page.locator('#infoBtn'))],
+    [true, false, null, true]);
 }
 
 async function citedFigureChecks() {
@@ -327,9 +384,11 @@ async function citedFigureChecks() {
   for (const lang of ['en', 'zh']) {
     await T.goto(BOOK, ID, '?embed=1&preset=klein-meta-eval&lang=' + lang);
     await settle(page);
-    const evidence = page.getByRole('button', { name: lang === 'zh' ? '依据' : 'Evidence', exact: true });
+    const evidence = page.getByRole('button', { name: lang === 'zh' ? '理论接口' : 'Theory interface', exact: true });
     const drawer = page.locator('#drawer');
     const formula = page.locator('#equation:visible [data-value]');
+    check(lang + ' leaves space to scrub beside the extra button in the narrow figure',
+      await page.locator('.clock input').evaluate(input => input.clientWidth >= 80));
     equal(lang + ' cited META_EVAL shows the example alongside one evidence button',
       [await formula.allTextContents(), await evidence.count()], [['3', '3', '0xB'], 1]);
     await evidence.click();
