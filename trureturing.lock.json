@@ -299,6 +299,30 @@
         "propext"
       ]
     },
+    "D5/S0/Conventions/WDigits.decode_wdigits": {
+      "module": "D5/S0/Conventions/WDigits",
+      "name": "D5.S0.Conventions.decode_wdigits",
+      "kind": "theorem",
+      "statement_id": "sha256:aa2180b1084af7cbefca6a68881fef42788c73bdfa5199bf42d3e0334fe883d6",
+      "line": 31,
+      "signature": "@[simp] theorem decode_wdigits (n : ℕ) : ((wdigits n).map Nat.fib).sum = n"
+    },
+    "D5/S0/Conventions/WDigits.wdigits_isCanonical": {
+      "module": "D5/S0/Conventions/WDigits",
+      "name": "D5.S0.Conventions.wdigits_isCanonical",
+      "kind": "theorem",
+      "statement_id": "sha256:aa2180b1084af7cbefca6a68881fef42788c73bdfa5199bf42d3e0334fe883d6",
+      "line": 27,
+      "signature": "theorem wdigits_isCanonical (n : ℕ) : (wdigits n).IsZeckendorfRep"
+    },
+    "D5/S0/Conventions/WDigits.wdigits_unique": {
+      "module": "D5/S0/Conventions/WDigits",
+      "name": "D5.S0.Conventions.wdigits_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:aa2180b1084af7cbefca6a68881fef42788c73bdfa5199bf42d3e0334fe883d6",
+      "line": 35,
+      "signature": "theorem wdigits_unique {n : ℕ} {digits : List ℕ} (canonical : digits.IsZeckendorfRep) (value : (digits.map Nat.fib).sum = n) : digits = wdigits n"
+    },
     "D5/S0/Diagonal/EscapeCount.IsEscaped": {
       "module": "D5/S0/Diagonal/EscapeCount",
       "name": "D5.S0.Diagonal.EscapeCount.IsEscaped",
@@ -4110,6 +4134,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/PrimeZeckendorf/PrimeZeckendorfCoordinates.prime_zeckendorf_readout_injective": {
+      "module": "D5/S3/Analytic/PrimeZeckendorf/PrimeZeckendorfCoordinates",
+      "name": "D5.S3.Analytic.PrimeZeckendorf.PrimeZeckendorfCoordinates.prime_zeckendorf_readout_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:095f6c402b32899aa1ad30aa10dad9186075908eb29929c4f4f2454039f70903",
+      "line": 46,
+      "signature": "theorem prime_zeckendorf_readout_injective : Function.Injective primeZeckendorfReadout"
     },
     "D5/S3/Analytic/Probability/BirkhoffPointwise.birkhoff_pointwise_ergodic": {
       "module": "D5/S3/Analytic/Probability/BirkhoffPointwise",
@@ -12780,6 +12812,14 @@
       "statement_id": "sha256:6bc7cd9f8b3ad4f0c5c16a87a79dde2dbcd49896ab1432362b22f45f3423c062",
       "line": 102,
       "signature": "theorem normal_closure_loss_gap_and_eq (H : Subgroup G) (a : S → ℝ) (nonneg : ∀ s, 0 ≤ a s) (invariant : ∀ (g : G) s, a (g • s) = a s) (d : ℕ) : let events"
+    },
+    "D5/S3/ConceptDynamics/Attribution/CoordinateColourOrbit.shifts_surjective": {
+      "module": "D5/S3/ConceptDynamics/Attribution/CoordinateColourOrbit",
+      "name": "D5.S3.ConceptDynamics.Attribution.CoordinateColourOrbit.shifts_surjective",
+      "kind": "theorem",
+      "statement_id": "sha256:3c557ab05954a7123acc0d2137934cfd5d29f055aac2032bfa706a6ae7c56413",
+      "line": 46,
+      "signature": "theorem shifts_surjective (p q : I → Bool) (different : p ≠ q) (someFalseP : ∃ j, p j = false) (someFalseQ : ∃ j, q j = false) : Function.Surjective (fun v : I → ZMod 2 => (shift p v, shift q v))"
     },
     "D5/S3/ConceptDynamics/Attribution/CoordinateColourOrbit.universally_four_dvd_iff": {
       "module": "D5/S3/ConceptDynamics/Attribution/CoordinateColourOrbit",
@@ -44506,6 +44546,14 @@
       "line": 669,
       "signature": "theorem result (A₁ A₂ : Matrix (Fin m₁) (Fin n₁) ℂ) (B₁ B₂ : Matrix (Fin m₂) (Fin n₂) ℂ) (hA : LinearIndependent ℂ ![A₁, A₂]) (hB : LinearIndependent ℂ ![B₁, B₂]) : (partialTranspose A₁ A₂ B₁ B₂).rank = 2 * (tensorSum A₁ A₂ B₁ B₂).rank ↔ (vRank A₁ A₂ = 2 * hRank A₁ A₂ ∧ vRank B₁ B₂ = 2 * hRank B₁ B₂) ∨ (hRank A₁ A₂ = 2 * vRank A₁ A₂ ∧ hRank B₁ B₂ = 2 * vRank B₁ B₂)"
     },
+    "D5/S3/Quantum/Entanglement/Witness/CorrelationMinorNormGeometry.density_purity_dimension_lower": {
+      "module": "D5/S3/Quantum/Entanglement/Witness/CorrelationMinorNormGeometry",
+      "name": "D5.S3.Quantum.Entanglement.Witness.CorrelationMinorNormGeometry.density_purity_dimension_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:77321791bbae1f7b1304d50b49feb832883c3c2c7585d28ab4dc37d2d4a28903",
+      "line": 150,
+      "signature": "theorem density_purity_dimension_lower (hn : 0 < n) (M : Matrix (Fin n) (Fin n) ℂ) (hM : IsDensity M) : 1 / (n : ℝ) ≤ (M * M).trace.re"
+    },
     "D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation.result": {
       "module": "D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation",
       "name": "D5.S3.Quantum.Entanglement.Witness.FlatSignPinchingReadoutRefutation.result",
@@ -54432,6 +54480,14 @@
       "statement_id": "sha256:1007e54a32b81432975d2a2398584ad4e7bd887f2b8bc12276738d1ecd71ac96",
       "line": 115,
       "signature": "theorem sum_sgn_mul_prod_one_add_eq {E P : Type*} [Fintype E] [DecidableEq E] [Fintype P] [DecidableEq P] (M : Matrix P E (ZMod 2)) (t : P → R) (c : E → ZMod 2) : ∑ σ : E → ZMod 2, sgn R (c ⬝ᵥ σ) * ∏ p, (1 + t p * sgn R ((M *ᵥ σ) p)) = 2 ^ Fintype.card E * ∑ S ∈ Finset.univ.filter (fun S : P → ZMod 2 => Mᵀ *ᵥ S = c), ∏ p ∈ Finset.univ.filter (fun p => S p ≠ 0), t p"
+    },
+    "D5/S3/Topology/LowDimensionalBorsukUlam.exists_eq_neg_of_le_two": {
+      "module": "D5/S3/Topology/LowDimensionalBorsukUlam",
+      "name": "D5.S3.Topology.LowDimensionalBorsukUlam.exists_eq_neg_of_le_two",
+      "kind": "theorem",
+      "statement_id": "sha256:1389502e9ce7d65490c98fe9a0dfc9466fcdb93db1b08abb2c0855122badabab",
+      "line": 85,
+      "signature": "theorem exists_eq_neg_of_le_two {d : ℕ} (hd : d ≤ 2) (f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin d)) (hf : ContinuousOn f (Metric.sphere 0 1)) : ∃ x ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1, f x = f (-x)"
     },
     "D5/S3/Topology/Measures/AtomicMomentRepair.exists_exact_moment_repair": {
       "module": "D5/S3/Topology/Measures/AtomicMomentRepair",
