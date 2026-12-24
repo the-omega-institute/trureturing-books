@@ -207,7 +207,7 @@ $$
 2\pi|N-k|\le E+D_k<p_-\le\pi,
 $$
 
-只能有 $N=k$。库中已有包含相同解析重数的[加权矩形辐角原理](trureturing:D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.lean)，取权函数为一即可提供该解析接口；有限包围、整数测试及下述单重性组装仍未在 Lean 中验证。
+只能有 $N=k$。库中已有包含相同解析重数的[加权矩形辐角原理](lean:D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.rectangleIntegral'_mul_logDeriv)，取权函数为一即可提供该解析接口；有限包围、整数测试及下述单重性组装仍未在 Lean 中验证。
 
 **每个圆盘的局部证书。** 对有理中心 $q$、半径 $r>0$，从点包围取得有理界 $u\ge|f(q)|$、$0<v\le|f'(q)|$：模长上界加值误差，导数模长下界减导数误差。要求
 
@@ -283,7 +283,7 @@ $$
 K=[A,B]+i[-1/2,1/2].
 $$
 
-映射 $s=1/2+iz$ 满足 $\operatorname{Re}z=\operatorname{Im}s$、$\operatorname{Im}z=1/2-\operatorname{Re}s$。ξ 零点与非平凡 ζ 零点的[现有对应](trureturing:D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.lean)不依赖 RH，故 $K$ 包含闭高度带 $[A,B]$ 内的全部非平凡零点。在开临界带内连接 ξ 与 ζ 的解析因子非零，仿射坐标导数 $i\ne0$，因而保留解析重数。于是证书存在，当且仅当该闭高度带内全部非平凡 ζ 零点单重；外矩形的严格包含保留了边界高度。
+映射 $s=1/2+iz$ 满足 $\operatorname{Re}z=\operatorname{Im}s$、$\operatorname{Im}z=1/2-\operatorname{Re}s$。ξ 零点与非平凡 ζ 零点的[现有对应](lean:D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial)不依赖 RH，故 $K$ 包含闭高度带 $[A,B]$ 内的全部非平凡零点。在开临界带内连接 ξ 与 ζ 的解析因子非零，仿射坐标导数 $i\ne0$，因而保留解析重数。于是证书存在，当且仅当该闭高度带内全部非平凡 ζ 零点单重；外矩形的严格包含保留了边界高度。
 
 该方法不用零点表、出现次数或间隙预言机，也不使用 RH；它用复函数包围、边界非零、总计数与局部隔离取代正实零点测度。它只认证单重性，没有证明零点位于临界线，因而不是独立 RH 证明。数学上的有限证书构造尚未经实现或 Lean 检查，没有认证任何实际高度带，也没有证明其证书更小、更快或给出全高度单重性判定。
 

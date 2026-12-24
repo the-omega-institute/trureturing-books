@@ -207,7 +207,7 @@ $$
 2\pi|N-k|\le E+D_k<p_-\le\pi,
 $$
 
-forcing $N=k$. The library already provides the [weighted rectangle argument principle](trureturing:D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.lean) with these analytic multiplicities; weight one supplies this analytic interface. The finite enclosures, integer test and simplicity assembly below remain unverified in Lean.
+forcing $N=k$. The library already provides the [weighted rectangle argument principle](lean:D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.rectangleIntegral'_mul_logDeriv) with these analytic multiplicities; weight one supplies this analytic interface. The finite enclosures, integer test and simplicity assembly below remain unverified in Lean.
 
 **The local certificate for each disk.** For a rational center $q$ and radius $r>0$, obtain rational bounds $u\ge|f(q)|$, $0<v\le|f'(q)|$ from point enclosures: add the value error to a norm upper bound and subtract the derivative error from a norm lower bound. Require
 
@@ -283,7 +283,7 @@ $$
 K=[A,B]+i[-1/2,1/2].
 $$
 
-The map $s=1/2+iz$ satisfies $\operatorname{Re}z=\operatorname{Im}s$, $\operatorname{Im}z=1/2-\operatorname{Re}s$. The [existing correspondence](trureturing:D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.lean) between xi zeros and nontrivial zeta zeros uses no RH, so $K$ contains all nontrivial zeros in the closed ordinate band $[A,B]$. In the open critical strip the analytic factor relating xi and zeta is nonvanishing, and the affine coordinate derivative is $i\ne0$, preserving analytic multiplicity. A certificate therefore exists exactly when every nontrivial zeta zero in that closed band is simple; strict outer containment retains the boundary ordinates.
+The map $s=1/2+iz$ satisfies $\operatorname{Re}z=\operatorname{Im}s$, $\operatorname{Im}z=1/2-\operatorname{Re}s$. The [existing correspondence](lean:D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial) between xi zeros and nontrivial zeta zeros uses no RH, so $K$ contains all nontrivial zeros in the closed ordinate band $[A,B]$. In the open critical strip the analytic factor relating xi and zeta is nonvanishing, and the affine coordinate derivative is $i\ne0$, preserving analytic multiplicity. A certificate therefore exists exactly when every nontrivial zeta zero in that closed band is simple; strict outer containment retains the boundary ordinates.
 
 The construction needs no zero list, occurrence-count or gap oracle, and uses no RH. It replaces the positive real-zero measure by complex function enclosures, boundary nonvanishing, a total count and local isolation. It certifies simplicity alone, without proving critical-line location, so it is not an independent RH proof. The finite mathematical certificate construction remains unimplemented and unchecked in Lean; no actual band has been certified, no smaller or faster certificate is claimed, and no all-height simplicity decision follows.
 
