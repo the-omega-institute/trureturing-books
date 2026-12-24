@@ -514,3 +514,4 @@
   - [S.10 Complete Proof of the Minimum-Round Rule for Three Write-Only Foci](appendix-s-s10-three-foci-round-rule.md)
   - [S.11 Proof of the Upper Bound for the Longest Transient of the Rule 134 Family](appendix-s-s11-rule-134-transient-upper-bound.md)
   - [S.12 Completeness of Window Propagation of Width 3](appendix-s-s12-width-three-propagation.md)
+  - [S.13 Completeness of Window Propagation of Widths 4 and 5](appendix-s-s13-width-four-five-propagation.md)
