@@ -118,12 +118,14 @@ const badges = await page.locator('#basis [data-lean-gid]').evaluateAll((links) 
   axiomFree: !!link.closest('.lean').querySelector('.ok .af'),
   href: link.href
 })));
-check('basis links to 20 distinct pinned Lean theorems with six blue and fourteen green badges',
+// Basis positions whose frozen declarations record no axioms: the first six and objective_claim_requires_invariant_common_factor.
+const BLUE = new Set([0, 1, 2, 3, 4, 5, 14]);
+check('basis links to 20 distinct pinned Lean theorems with seven blue and thirteen green badges',
   badges.length === 20 && new Set(badges.map(({ gid }) => gid)).size === 20 &&
   same(badges.map(({ gid }) => gid), entry.lean.map(({ gid }) => gid)) &&
   badges.every(({ gid, label, axiomFree, href }, i) =>
     lock.declarations[gid]?.kind === 'theorem' && label.startsWith('LEAN ✓') &&
-    axiomFree === (i < 6) && axiomFree === (lock.declarations[gid].axioms?.length === 0) &&
+    axiomFree === BLUE.has(i) && axiomFree === (lock.declarations[gid].axioms?.length === 0) &&
     /\/blob\/[a-f0-9]{40}\//.test(href) && (!lock.commit || href.includes('/blob/' + lock.commit + '/'))));
 check('basis includes the numerical evidence', await page.locator('#basis .lean.num').count() === 1);
 
