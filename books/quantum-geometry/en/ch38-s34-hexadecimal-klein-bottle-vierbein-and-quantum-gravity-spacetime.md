@@ -104,6 +104,8 @@ Interactive 3D view (`OMEGA//KLEIN16-QG`, Preset 4, `MODEL` / `NUM`): three side
    V(\mathcal{K}_{16}) \;=\; \underbrace{\bigl(\{0, 2\}_4 \times \mathbb{Z}_4\bigr)}_{\mathbf{8}\text{ bosonic }360^\circ\text{ spine states (MODEL)}} \;\sqcup\; \underbrace{\bigl(\{1, 3\}_4 \times \mathbb{Z}_4\bigr)}_{\mathbf{8}\text{ fermionic }720^\circ\text{ wall states (MODEL)}} \qquad \bigl(M_{360^\circ}^2 \equiv \mathrm{id}_{V(\mathcal{K}_{16})},\;\; \mathbf{8 + 8 = 16}\bigr). \tag{38.34.3}
    $$
 
+   Replace the $4$ vertices of the latitude circle by any number $n$ and the $4$ longitudinal steps by any number $m$, still gluing by $(u,m)\sim(-u,0)$: exactly $\gcd(2,n)\,m$ vertices return after one turn and all the others need two, so the two classes are equal in size if and only if $n=4$, whatever $m$ is. The seam argument of Eq. (38.34.1) gives $0$ global $\mathbb{Z}$-orientations for every $n$ and $m$, so the equal split $8+8$ comes from the latitude circle having exactly four vertices and does not follow from non-orientability alone (`manual derivation`).
+
    What appeared on the quaternary two-sided sphere as two separate ontologies—a passive "spacetime stage (bosonic metric)" versus externally placed "matter actors (fermionic spinors)"—reduces in our `MODEL` on the hexadecimal Klein-bottle vertex lattice $V(\mathcal{K}_{16})$ to **the reflection-fixed spine ($8$ states) and chiral-inverting flanks ($8$ states) of one and the same non-orientable surface**!
 
 ::: {.viz src="hexadecimal-klein-bottle-quantum-gravity-sandbox" preset="throat-monodromy-boson-fermion" height="500"}
