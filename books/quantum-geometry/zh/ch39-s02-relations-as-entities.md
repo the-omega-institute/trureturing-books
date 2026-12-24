@@ -24,7 +24,7 @@
 ::: {.theorem #thm-ch39-fiber-reconstruction-and-zeckendorf-thread title="概念读出依值纤维分解、齐肯多夫实数全线程单射重构与无相邻一自动机定理" lean="D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"}
 在 `trureturing` 冻结的概念纤维分解、观察者黄金实数线程与二元齐肯多夫自动机模块中，以下三项重构与语法刻画定理同时成立：
 
-1. **任意概念读出下的全源空间依值纤维无余项分解**（[`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)）：设 $X$ 为任意对象类型，$B$ 为任意读出坐标类型，$q_C : \operatorname{Concept}(X, B)$（即 $q_C : X \to B$）为任意概念读出映射，对每个坐标 $b \in B$ 记证明相关的读出纤维为 $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(x : X \mapsto q_C(x) = b)$。则源类型 $X$ 与其全体读出纤维的依值直和之间存在显式类型等价：
+1. **任意概念读出下的全源空间依值纤维无余项分解**（[`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)）：设 $X$ 为任意对象类型，$B$ 为任意读出坐标类型，$q_C : \operatorname{Concept}(X, B)$（即 $q_C : X \to B$）为任意概念读出映射，对每个坐标 $b \in B$ 记证明相关的读出纤维为 $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(x : X \mapsto q_C(x) = b)$。则源类型 $X$ 与其全体读出纤维的依值直和之间存在类型等价：
 
    $$
    \operatorname{Nonempty}\!\left(X \;\simeq\; \sum_{b : B} \operatorname{ConceptFiber}(q_C, b)\right);
