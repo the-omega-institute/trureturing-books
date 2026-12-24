@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f33e71dffcaeb5307babb4bf5f97bf0819b9cba3",
-  "pinned_at": "2026-12-24T06:09:09Z",
+  "commit": "89f4dfe5c5103f173d33075f8c95db2f96fb7a3f",
+  "pinned_at": "2026-12-24T07:37:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11909,6 +11909,19 @@
       "statement_id": "sha256:5c9c0caae5b5c753250728e204dae675f8d4035df724ae1f0a7ef22355193784",
       "line": 251,
       "signature": "theorem prefix_staircase : let place",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/MultiGapFill.multi_gap_fill": {
+      "module": "D5/S3/Combinatorics/Polycubes/MultiGapFill",
+      "name": "D5.S3.Combinatorics.Polycubes.MultiGapFill.multi_gap_fill",
+      "kind": "theorem",
+      "statement_id": "sha256:6737fb28bdc33c503eaf198fe91eb6afefdf5b485aad4205803d2a279852e368",
+      "line": 662,
+      "signature": "theorem multi_gap_fill {d k : ℕ} {left right : Fin d → ℕ} (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ n : ℕ, ∃ m g : Fin n → ℕ, ∃ b : (Σ j, Fin (m j)) ≃ Fin k, StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j, Monotone fun i : Fin (m j) => b ⟨j, i⟩) ∧ (∀ j i, marginGap left right (e (b ⟨j, i⟩)) = g j) ∧ ((∏ j, (m j+1)) ≤ 2^k ∧ ((∃ j, 2 ≤ m j) → (∏ j, (m j+1)) < 2^k)) ∧ let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
