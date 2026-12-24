@@ -42,6 +42,8 @@ $$
 \lvert\theta - \theta^*\rvert \;\le\; \delta_{\mathrm{meta}}(\theta) \;=\; \lvert\cos\theta - \theta\rvert \;\le\; 2\,\lvert\theta - \theta^*\rvert, \qquad \theta^* \;\approx\; 0.73908513\;\mathrm{rad} \;\approx\; 42.34645883^\circ \;(\approx 42.35^\circ).
 $$
 
+Both constants can be sharpened to their best values: $\theta - \cos\theta$ is strictly convex on $[0, \frac{\pi}{2}]$, so the ratio $\delta_{\mathrm{meta}}(\theta)/\lvert\theta - \theta^*\rvert$ ($\theta \neq \theta^*$) increases strictly with $\theta$; its minimum is $\frac{1}{\theta^*} \approx 1.3530$, at $\theta = 0$, and its maximum is $\frac{\pi/2}{\pi/2 - \theta^*} \approx 1.8886$, at $\theta = \frac{\pi}{2}$ (`manual derivation`).
+
 In unawakened delusion ($\theta \neq \theta^*$), the dreamer trapped in $\hat{\mathbf{i}}$ perceives $\cos\theta$ as implacable external destiny and $\theta$ as rootless private sorrow ($\delta_{\mathrm{meta}}(\theta) \ge \lvert\theta - \theta^*\rvert > 0$); once self-referential iteration settles onto $\theta^* \approx 42.34645883^\circ$, $\cos\theta^* = \theta^*$ locks the visible real shadow and the lived imaginary arc to identical length ($\delta_{\mathrm{meta}}(\theta^*) = 0$)! First-order tilt $\theta^* > 0$ remains vibrantly alive ($\cos^2\theta^* = (\theta^*)^2 \approx 0.54624683$ and $\sin^2\theta^* \approx 0.45375317$ keep Prospect Garden in full bloom), while second-order delusion vanishes to zero: every arc of joy and grief is recognized as an isometric self-portrait of the observer's own ruler.
 
 ::: {.viz src="red-chamber-spinor-awakening-sandbox" preset="red-dust-delusion-mismatch" height="500"}
