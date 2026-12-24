@@ -291,7 +291,7 @@ Now take the rows $h_a$ of the Hadamard matrix of order $N$ above and put $k=N$,
 | $15$ to $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ to $A_{18}=109395/32768$ |
 | $19$ to $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ to $A_{22}=969969/262144$ |
 
-Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table, and a gap at $p=1$ exists exactly when $\kappa_d<A_d$.
+Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table; for $d=5,6$ the end of this remark raises the lower bound to $35/23$ and $23/15$. A gap at $p=1$ exists exactly when $\kappa_d<A_d$.
 
 The lower bounds this path construction can give stop at twice the Jung constant. Write $J(E)$ for the supremum of the radii needed by clouds of diameter at most $1$ in $E$. On one side, for every $c\in E$ the identity $\sum_a\varphi_a=0$ gives $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$. The infimum of the right-hand side over $c\in E$ is $k$ times the radius of the cloud $\{c_a\}$, so $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$. On the other side, take any finite cloud in $\ell_1^d$ of diameter at most $1$ and radius $R>0$. The contact certificate of [E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) gives affinely independent signs $s_i$, contact sites $y_i$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$, $\sum_i\alpha_is_i=0$ and $s_i\cdot y_i=R$. The weights are the unique solution of a linear system with rational coefficients, hence rational. Let $k$ be their common denominator, repeat label $i$ exactly $k\alpha_i$ times, and for each copy put $\varphi_a=s_i$ and $c_a=y_i-\sum_j\alpha_jy_j$. Both sets of conditions hold, and $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$. Therefore
 
@@ -314,6 +314,48 @@ because $\|y_a-y_b\|_1\le1$. Up to permutations of the labels, the sign patterns
     python3 experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py
 
 Thus for $3\le d\le9$ and for $d=11,15,19$ the lower bound in the table is all that the path construction can give. For $d=10$ one has $7/8\le J(\ell_1^{10})\le385/438$, see [@prob-appe-l1-jung-ten-exact], so this construction gives at most $385/219$. Raising the lower bound for $\kappa_d$ above $3/2$ at $d=5,6$ requires a different chordal graph or gain.
+
+**Hand derivation.** Letting several strands advance at different speeds achieves this. Take points $x_0,\dots,x_{m-1}\in\ell_1^d$, positive integers $r_a$ and vectors $F_a\in\mathbb R^d$ with $\|x_a-x_b\|_1\le r_a+r_b$ and $\sum_aF_a=0$, and put $u_{ab}=(x_b-x_a)/(r_a+r_b)$, so that $\|u_{ab}\|_1\le1$. The chordal graph is built in three stages. First take $m$ pairwise adjacent start vertices; the $a$-th of them is the first end of strand $a$. Then repeat $T$ periods, each consisting of the same sequence of steps, in which strand $a$ takes exactly $r_a$ steps; a step of strand $a$ adds a new vertex $w$, joins it to all $m$ current ends, and lets $w$ replace the former end of that strand. Finally add a vertex $z$ joined to the $m$ ends. The $m$ current ends are pairwise adjacent at every moment, so the earlier neighbors of each vertex form a clique and the order in which the vertices are added is a perfect elimination order.
+
+The gain is chosen as follows. Between start vertices take antisymmetric initial values $C^0_{ab}$. At a step of strand $a$, the gain from the former end to $w$ is $0$, and the gain from $w$ to the end of strand $b$ is the gain from the former end to it plus $u_{ab}$. Write $t_a$ for the last end of strand $a$ and put $g(t_a,z)=-Tx_a$. Every step of strand $a$ or of strand $b$ increases the gain between the ends of these two strands by $u_{ab}$, which adds up to $x_b-x_a$ per period. Hence there are only three kinds of triangle defects: a triangle through a new vertex and the former end of its strand has defect $\pm u_{ab}$; a triangle through $z$ has defect $\pm C^0_{ab}$; every other triangle has as defect a cyclic sum of the gains between three strand ends. The increment $x_b-x_a$ of a period has cyclic sum zero, so the cyclic sums repeat from period to period. It therefore suffices to check that $\|C^0_{ab}\|_1\le1$ and that the cyclic sums have norm at most $1$ for the initial values and after every step of the first period.
+
+The lower bound comes from a closed flow. Give every directed edge $e=(x\to y)$ a vector $\varphi_e\in\mathbb R^d$ such that at every vertex the incoming and outgoing vectors have the same sum. For every potential $u$ one has $\sum_e\langle\varphi_e,u(x)-u(y)\rangle=0$, hence
+
+$$
+\sum_e\langle\varphi_e,g(x,y)\rangle=\sum_e\langle\varphi_e,R_u(x,y)\rangle\le\Bigl(\sum_e\|\varphi_e\|_\infty\Bigr)\max_e\|R_u(x,y)\|_1 .
+$$
+
+Write $N$ for the left side and $M$ for the sum in parentheses; then $\kappa_d\ge N/M$. Now put $F_a$ on the edge from the start vertex $0$ to each other start vertex $a$, on every edge of strand $a$, and on the edge from $t_a$ to $z$; since $\sum_aF_a=0$, this flow is closed. Gains vanish along the strands, so
+
+$$
+\begin{aligned}
+N&=-T\sum_a\langle F_a,x_a\rangle+\sum_{a\ge1}\langle F_a,C^0_{0a}\rangle,\\
+M&=T\sum_ar_a\|F_a\|_\infty+\sum_{a\ge1}\|F_a\|_\infty+\sum_a\|F_a\|_\infty .
+\end{aligned}
+$$
+
+For $d=5$ take six strands, $C^0=0$, and thirteen steps per period in the order $1,0,2,3,4,5,1,0,2,3,4,5,1$, with the following data.
+
+| $a$ | $x_a$ | $r_a$ | $F_a$ |
+|---|---|---|---|
+| $0$ | $(0,0,0,0,0)$ | $2$ | $2(1,-1,1,-1,1)$ |
+| $1$ | $(2,-1,1,0,1)$ | $3$ | $3(-1,1,-1,-1,-1)$ |
+| $2$ | $(0,-1,1,-2,0)$ | $2$ | $(1,1,-1,1,1)$ |
+| $3$ | $(0,0,1,-2,1)$ | $2$ | $(1,-1,-1,1,-1)$ |
+| $4$ | $(0,-1,0,-2,1)$ | $2$ | $(1,1,1,1,-1)$ |
+| $5$ | $(2,0,0,-2,0)$ | $2$ | $2(-1,-1,1,1,1)$ |
+
+The intersection condition and $\sum_aF_a=0$ can be checked directly, $-\sum_a\langle F_a,x_a\rangle=35$ and $\sum_ar_a\|F_a\|_\infty=23$. The cyclic sums of the first period have norm at most $1$, so the gain is admissible, with $N=35T$ and $M=23T+18$, that is, $\kappa_5\ge35T/(23T+18)$. At $T=55$ the graph has $722$ vertices and the ratio is $1925/1283>3/2$; letting $T\to\infty$ gives
+
+$$
+\kappa_5\ge\frac{35}{23}.
+$$
+
+For $d=6$ take seven strands with $r=(3,4,5,4,4,4,3)$, twenty-seven steps per period and initial values $C^0$ whose entries are integer multiples of $1/24$; then $N=115T+1$ and $M=75T+35$. At $T=22$ the ratio is $2531/1685>3/2$, and letting $T\to\infty$ gives $\kappa_6\ge23/15$. The points, flows, order and initial values of this case are written out in the replay program. The [proof](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound.md) gives the computation for each kind of triangle; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py) builds each graph with rational numbers, enumerates every triangle from the adjacency alone and checks the flow. Run it from the root of the experiments repository:
+
+    python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
+
+With equal radii and equal speeds the construction reduces to the path powers above. The upper bound for $\kappa_5$ and $\kappa_6$ is still $15/8$, and whether $\kappa_5<15/8$ remains undecided.
 :::
 
 ::: {.remark #rem-appe-lp-sign-average-projection-gap title="The optimal sign-average constant: projection constants and gaps near $p=1$"}

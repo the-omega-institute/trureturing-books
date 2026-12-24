@@ -291,7 +291,7 @@ $$
 | $15$ 至 $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ 至 $A_{18}=109395/32768$ |
 | $19$ 至 $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ 至 $A_{22}=969969/262144$ |
 
-所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里，$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立。
+所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里；$d=5,6$ 的下界在本条备注末尾改进为 $35/23$ 与 $23/15$。$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立。
 
 这个路径构造能给出的下界止于 Jung 常数的两倍。记 $J(E)$ 为 $E$ 中直径至多为 $1$ 的点云所需半径的上确界。一方面，对任意 $c\in E$，由 $\sum_a\varphi_a=0$ 得 $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$。让 $c$ 取遍 $E$，右端的下确界是 $k$ 乘以点云 $\{c_a\}$ 的半径，故 $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$。另一方面，在 $\ell_1^d$ 中任取直径至多为 $1$、半径为 $R>0$ 的有限点云。[E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) 的接触证书给出仿射无关的符号向量 $s_i$、接触点 $y_i$ 与正权重 $\alpha_i$，满足 $\sum_i\alpha_i=1$、$\sum_i\alpha_is_i=0$ 及 $s_i\cdot y_i=R$。权重是有理系数线性方程组的唯一解，因而是有理数。设 $k$ 为它们的公分母，把标签 $i$ 重复 $k\alpha_i$ 次，对每个副本令 $\varphi_a=s_i$、$c_a=y_i-\sum_j\alpha_jy_j$。两组条件都满足，且 $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$。于是
 
@@ -314,6 +314,48 @@ $$
     python3 experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py
 
 所以在 $3\le d\le9$ 以及 $d=11,15,19$，表中的下界就是路径构造所能给出的全部。$d=10$ 时 $7/8\le J(\ell_1^{10})\le385/438$，见 [@prob-appe-l1-jung-ten-exact]，这一构造至多给出 $385/219$。要在 $d=5,6$ 把 $\kappa_d$ 的下界抬过 $3/2$，须换用别的弦图或增益。
+
+**手工推导。** 让几条链以不同的速度前进，就能做到这一点。取点 $x_0,\dots,x_{m-1}\in\ell_1^d$、正整数 $r_a$ 与向量 $F_a\in\mathbb R^d$，满足 $\|x_a-x_b\|_1\le r_a+r_b$ 与 $\sum_aF_a=0$，并令 $u_{ab}=(x_b-x_a)/(r_a+r_b)$，于是 $\|u_{ab}\|_1\le1$。弦图分三步造出。先取 $m$ 个两两相连的起点，第 $a$ 个起点是第 $a$ 条链最初的末端。再重复 $T$ 个周期，每个周期按同一个次序走若干步，其中第 $a$ 条链恰好走 $r_a$ 步；第 $a$ 条链走一步，就是添一个新顶点 $w$，把它与当前全部 $m$ 个末端相连，再让 $w$ 取代这条链原来的末端。最后添一个终点 $z$，与 $m$ 个末端相连。当前的 $m$ 个末端始终两两相连，所以每个顶点的较早邻点组成团，添加顶点的次序是完美消去序。
+
+增益这样取。起点之间取一组反对称的初值 $C^0_{ab}$。第 $a$ 条链走一步时，旧末端到 $w$ 的增益为 $0$，$w$ 到第 $b$ 条链末端的增益等于旧末端到它的增益加 $u_{ab}$。记第 $a$ 条链最后的末端为 $t_a$，终点处取 $g(t_a,z)=-Tx_a$。第 $a$ 条或第 $b$ 条链每走一步，这两条链末端之间的增益都增加 $u_{ab}$，一个周期合计增加 $x_b-x_a$。三角形的缺陷因此只有三种：含新顶点与它所在链旧末端的，缺陷为 $\pm u_{ab}$；含终点的，缺陷为 $\pm C^0_{ab}$；其余的，缺陷是三条链末端之间增益的循环和。每个周期的增量 $x_b-x_a$ 循环和为零，所以循环和逐周期重复。于是只需检查各 $\|C^0_{ab}\|_1\le1$，以及初值与第一个周期每一步之后循环和的范数不超过 $1$。
+
+下界来自一个闭合的流。给每条有向边 $e=(x\to y)$ 配一个向量 $\varphi_e\in\mathbb R^d$，使每个顶点处流入之和等于流出之和。对任意势 $u$ 有 $\sum_e\langle\varphi_e,u(x)-u(y)\rangle=0$，所以
+
+$$
+\sum_e\langle\varphi_e,g(x,y)\rangle=\sum_e\langle\varphi_e,R_u(x,y)\rangle\le\Bigl(\sum_e\|\varphi_e\|_\infty\Bigr)\max_e\|R_u(x,y)\|_1 .
+$$
+
+记左端为 $N$，右端括号里的和为 $M$，则 $\kappa_d\ge N/M$。现在从第 $0$ 个起点到其余每个起点的边上放 $F_a$，第 $a$ 条链的每条边上放 $F_a$，$t_a$ 到 $z$ 的边上放 $F_a$；由 $\sum_aF_a=0$，这是闭合的流。链上的增益为零，故
+
+$$
+\begin{aligned}
+N&=-T\sum_a\langle F_a,x_a\rangle+\sum_{a\ge1}\langle F_a,C^0_{0a}\rangle,\\
+M&=T\sum_ar_a\|F_a\|_\infty+\sum_{a\ge1}\|F_a\|_\infty+\sum_a\|F_a\|_\infty .
+\end{aligned}
+$$
+
+$d=5$ 时取六条链，$C^0=0$，每个周期十三步，次序为 $1,0,2,3,4,5,1,0,2,3,4,5,1$，其余数据如下。
+
+| $a$ | $x_a$ | $r_a$ | $F_a$ |
+|---|---|---|---|
+| $0$ | $(0,0,0,0,0)$ | $2$ | $2(1,-1,1,-1,1)$ |
+| $1$ | $(2,-1,1,0,1)$ | $3$ | $3(-1,1,-1,-1,-1)$ |
+| $2$ | $(0,-1,1,-2,0)$ | $2$ | $(1,1,-1,1,1)$ |
+| $3$ | $(0,0,1,-2,1)$ | $2$ | $(1,-1,-1,1,-1)$ |
+| $4$ | $(0,-1,0,-2,1)$ | $2$ | $(1,1,1,1,-1)$ |
+| $5$ | $(2,0,0,-2,0)$ | $2$ | $2(-1,-1,1,1,1)$ |
+
+两两相交的条件与 $\sum_aF_a=0$ 可以直接验算，$-\sum_a\langle F_a,x_a\rangle=35$，$\sum_ar_a\|F_a\|_\infty=23$。第一个周期里循环和的范数都不超过 $1$，所以这是容许增益，并且 $N=35T$、$M=23T+18$，即 $\kappa_5\ge35T/(23T+18)$。$T=55$ 时这张图有 $722$ 个顶点，比值为 $1925/1283>3/2$；令 $T\to\infty$ 得
+
+$$
+\kappa_5\ge\frac{35}{23}.
+$$
+
+$d=6$ 时取七条链，$r=(3,4,5,4,4,4,3)$，每个周期二十七步，初值 $C^0$ 的各分量是 $1/24$ 的整数倍，得到 $N=115T+1$、$M=75T+35$；$T=22$ 时比值为 $2531/1685>3/2$，令 $T\to\infty$ 得 $\kappa_6\ge23/15$。这一组的点、流、次序与初值写在复算程序里。[证明](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound.md)写出各类三角形的算式；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py)用有理数逐个建图，直接从邻接关系枚举全部三角形并检查流，在实验仓库根目录运行：
+
+    python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
+
+半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_5$ 与 $\kappa_6$ 的上界仍是 $15/8$，$\kappa_5<15/8$ 是否成立仍未判定。
 :::
 
 ::: {.remark #rem-appe-lp-sign-average-projection-gap title="符号平均的最优常数：$p$ 靠近 $1$ 时的投影常数与间隙"}
