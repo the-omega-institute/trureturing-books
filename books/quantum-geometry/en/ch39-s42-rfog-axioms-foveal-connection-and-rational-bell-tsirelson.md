@@ -388,7 +388,7 @@ We close this section by sealing all `RFOG` claims under our four-tier epistemic
 4. **Tier 4 — Four Red Unclosed Open Problems (`OPEN`)**:
    - Deriving nonlocal Bell violations across space-like separated multi-prototile networks directly from comparison dynamics without presupposing the single-cell three-cut tensor product ([§30.12.4](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-4));
    - Zero-parameter calibration of $c_{\max}$, horizon prime capacity $M_\Omega$, fundamental constants $\hbar, G_N, \Lambda$, and three-generation couplings ([@prob-ch34-sm-generations-and-couplings], [@prob-ch34-past-hypothesis-and-cosmological-constant]);
-   - The macroscopic continuum Lorentzian spin-$2$ Einstein field-equation limit ([@prob-ch34-gravity-dynamics-and-coupling]);
+   - The macroscopic continuum Lorentz-covariant spin-$2$ and $3+1$-dimensional Einstein field-equation limits ([@prob-ch34-gravity-dynamics-and-coupling]);
    - Dynamical horizon unitarity under radiative backreaction ([@prob-appendix-d-time-horizon]) remain strictly red **`OPEN`**.
 :::
 
