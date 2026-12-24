@@ -300,7 +300,7 @@ $$
    \kappa_+(u_{\boldsymbol{\sigma}}) \;=\; \frac{1^2 + \sigma_1^2}{1^2 + \sigma_1^2 + \sigma_2^2 + \sigma_3^2} \;=\; \mathbf{\frac{1}{2}} \;=\; \kappa_-(u_{\boldsymbol{\sigma}}), \qquad \kappa(\mathbf{1}, u_{\boldsymbol{\sigma}}) \;=\; \frac{1^2}{4} \;=\; \mathbf{\frac{1}{4}}!
    $$
 
-   也就是说，**每一枚八卦旋量既严丝合缝嵌在 $\kappa_+ = \kappa_- = \frac{1}{2}$ 的自对偶克利福德太极环面上，又精准锁在 $\kappa = \frac{1}{4}$ 的 $120^\circ$ 六拍旋量／三拍射影鱼眼壳层上**（[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)）！
+   也就是说，**每一枚八卦旋量既严丝合缝嵌在 $\kappa_+ = \kappa_- = \frac{1}{2}$ 的自对偶克利福德太极环面上，又精准锁在 $\kappa = \frac{1}{4}$ 的 $120^\circ$ 六拍旋量／三拍射影鱼眼壳层上**（乾旋量 $\frac{1}{2}(1,1,1,1)$ 的六拍轨道见 [`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)；八枚的实部都是 $\frac{1}{2}$、模都是 $1$，故 $u^2 = u - 1$，从而 $u^3 = -1$、$u^6 = 1$，`手工推导`）！
 2. **$8 \times 8 = 64$ 卦双侧有理旋转两两互异定理与变爻汉明分层**：将内卦（下卦）$\boldsymbol{\alpha} \in \{\pm 1\}^3$ 赋给左侧旋量乘子 $u_{\boldsymbol{\alpha}}$、外卦（上卦）$\boldsymbol{\beta} \in \{\pm 1\}^3$ 赋给右侧共轭旋量乘子 $\overline{u_{\boldsymbol{\beta}}}$，定义作用在四维有理空间 $\mathbb{H}(\mathbb{Q}) \cong \mathbb{Q}^4$ 上的 **$64$ 卦双侧有理旋转算子**：
 
    $$

@@ -114,6 +114,7 @@ const darkRatio = survivors.length + ' / ' + dark.length;
 const { kit, L, palette: P } = window.TRV;
 const { add, sub, scale, len, unit } = kit.v3;
 const $ = id => document.getElementById(id);
+const stops = $('stops');
 const stage = $('stage'), handle = $('stageHandle');
 const ids = [...$('presets').querySelectorAll('[data-preset]')].map(b => b.dataset.preset);
 const [WAVE, ARC, CAVITY, WORD, NET] = ids;
@@ -187,7 +188,7 @@ const tube = (id, path, color, width, alpha = 1) =>
 // Express the geometry in a unit ball fitted between the two measured HUD bands.
 function frame() {
   const topHUD = stage.querySelector('.hud-tl'), lower = stage.querySelector('.hud-bl');
-  const top = TRV.thumbMode ? 0 : topHUD.offsetTop + topHUD.offsetHeight + 4;
+  const top = TRV.thumbMode ? 0 : Math.max(topHUD.offsetTop + topHUD.offsetHeight, stops.offsetTop + stops.offsetHeight) + 4;
   const bottom = TRV.thumbMode ? sc.H : lower.offsetTop - 4;
   stage.style.setProperty('--scene-top', top + 'px');
   stage.style.setProperty('--scene-bottom', sc.H - bottom + 'px');
@@ -329,7 +330,7 @@ function show(result, rows, detail, trend) {
 function update(t) {
   $('dial').value = $('lam').value = t;
   if (card === NET) $('node').value = t;
-  for (const button of $('stops').querySelectorAll('[data-compare]:not([hidden]) button')) {
+  for (const button of stops.querySelectorAll('[data-compare]:not([hidden]) button')) {
     const data = button.dataset;
     const pressed = data.seed != null ? +data.seed === bit : data.slice != null ? +data.slice === slice
       : +data.tick === (card === ARC ? t % 4 : t);
@@ -440,6 +441,7 @@ function strip(t) {
 
 function draw() {
   const t = tick();
+  TRV.hudFit();
   sc.begin();
   const area = frame();
   const active = spec().scene(area, t);
@@ -457,7 +459,7 @@ function draw() {
   handle.style.top = kit.clamp(y, area.top + margin, area.bottom - margin) + 'px';
   strip(t);
 }
-const paint = kit.painter(draw, [stage, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
+const paint = kit.painter(draw, [stage, stops, $('trend'), stage.querySelector('.hud-tl'), stage.querySelector('.hud-bl')]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
 let inView = true;
 let rendered;
@@ -573,8 +575,12 @@ const cards = kit.cards($('presets'), {
     card = id;
     source(1);
     slice = 6;
-    for (const group of $('stops').children) group.hidden = group.dataset.compare !== spec().comparison;
+    for (const group of stops.children) group.hidden = group.dataset.compare !== spec().comparison;
     $('source').hidden = id !== WAVE;
+    $('dial').hidden = id === NET;
+    $('node').hidden = id !== NET;
+    $('dialLabel').parentElement.htmlFor = id === NET ? 'node' : 'dial';
+    $('value').setAttribute('for', id === NET ? 'node' : 'dial');
     const p = spec();
     clock.rate = p.rate;
     clock.setMax(p.end, true);
@@ -604,7 +610,7 @@ const cards = kit.cards($('presets'), {
     }
   },
 });
-$('stops').onclick = event => {
+stops.onclick = event => {
   const button = event.target.closest('button');
   if (!button) return;
   const data = button.dataset;
@@ -660,7 +666,7 @@ stage.addEventListener('keydown', e => {
 let down;
 stage.addEventListener('pointerdown', e => {
   // A clock tick can move a different bead under a stationary pointer.
-  down = card === NET && e.target !== handle
+  down = card === NET && e.target !== handle && !e.target.closest('#stops')
     ? { x: e.clientX, y: e.clientY, bead: sc.nearest(e, nodes, 14), pointer: e.pointerId } : null;
 });
 stage.addEventListener('pointerup', e => {
@@ -671,40 +677,50 @@ stage.addEventListener('pointerup', e => {
 });
 
 const drawer = $('drawer');
-let returnFocus;
-function toggleDrawer() {
-  if (drawer.open) {
-    drawer.close();
-    drawer.hidden = true;
-    returnFocus?.focus({ preventScroll: true });
-  } else if (!TRV.figure) {
-    clock.pause();
-    returnFocus = document.activeElement;
-    drawer.hidden = false;
-    drawer.showModal();
+const info = $('infoBtn');
+info.addEventListener('click', () => clock.pause());
+const theory = TRV.drawer({ drawer, open: info, close: $('closeInfo') });
+// The open drawer is a modal dialog. The page behind it is inert and Tab stays inside the sheet.
+const appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  if (!drawer.hidden) { appEl.inert = true; appEl.setAttribute('aria-hidden', 'true'); return; }
+  appEl.inert = false;
+  appEl.removeAttribute('aria-hidden');
+  // The shell focuses #infoBtn while #app is still inert, which has no effect. Repeat it now.
+  const active = document.activeElement;
+  if (wasInert && (!active || active === document.body || drawer.contains(active))) info.focus();
+}
+new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', e => {
+  if (drawer.hidden || e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  // Links in the inactive language have no client rects.
+  const list = [...drawer.querySelectorAll(DRAWER_FOCUSABLE)]
+    .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  if (!list.length) { e.preventDefault(); $('closeInfo').focus(); return; }
+  const first = list[0], last = list[list.length - 1], active = document.activeElement;
+  if (e.shiftKey && (active === first || !drawer.contains(active))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (active === last || !drawer.contains(active))) { e.preventDefault(); first.focus(); }
+}, true);
+drawer.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'e') {
+    e.stopPropagation();
+    theory.close();
   }
+});
+function copyEvidence() {
+  const copy = drawer.querySelector('.drawer-evidence');
+  copy.replaceChildren(...Array.from($('evidence').querySelectorAll('.lean'), box => box.cloneNode(true)));
+  for (const el of copy.querySelectorAll('[id]')) el.removeAttribute('id');
 }
-$('infoBtn').onclick = $('closeInfo').onclick = toggleDrawer;
-drawer.oncancel = e => { e.preventDefault(); toggleDrawer(); };
-drawer.onclick = e => { if (e.target === drawer) toggleDrawer(); };
-drawer.onkeydown = e => {
-  e.stopPropagation();
-  if (e.key.toLowerCase() === 'e') toggleDrawer();
-};
-kit.keys(Object.fromEntries([...ids.map((id,i) => [String(i+1), () => cards.pick(id)]), ['e', toggleDrawer]]));
+kit.keys(Object.fromEntries([...ids.map((id,i) => [String(i+1), () => cards.pick(id)]),
+  ['e', () => { if (!TRV.figure) info.click(); }]]));
 TRV.onLang(localize);
-if (TRV.shot) {
-  // Keep a blue margin in the print frame, including the HUD and the dark
-  // background. JPEG chroma subsampling can otherwise turn edges green.
-  const tint = document.createElement('div');
-  tint.setAttribute('aria-hidden', 'true');
-  Object.assign(tint.style, {
-    position: 'absolute', inset: '0', zIndex: '10', pointerEvents: 'none',
-    background: 'color-mix(in srgb, var(--tr-magenta) 54%, var(--tr-blue))', opacity: '.22',
-  });
-  stage.append(tint);
-}
+TRV.onLang(copyEvidence);
 cards.pick(cards.initial(WAVE));
+copyEvidence();
 opening = false;
 window.TRV_THUMB = async () => { cards.pick(WAVE); await kit.ready(); paint.now(); };
 window.INDRA_LIGHT_64_DEBUG = Object.freeze({

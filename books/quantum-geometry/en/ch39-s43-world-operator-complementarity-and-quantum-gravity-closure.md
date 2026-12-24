@@ -764,7 +764,7 @@ The same world operator organizes finite examples for five problems. Each exampl
 
    At rank one, a nontrivial null rotation that fixes the spin ray fixes the product of that pure spin state with every spectator state. A positive clock form cannot be invariant under this rotation. The obstruction to a positive equivariant clock on all states therefore also applies to rules that can read the full eight-dimensional state. Along $\sigma_t=\operatorname{diag}(t^2,1)/(1+t^2)$, the condition number of the full-rank prescription grows as $t^2$. [State-selected clock replay](https://github.com/the-omega-institute/trureturing-experiments/tree/f6f11959bacf9cac23c2dd6e34ae474445547755/experiments/quantum-geometry/state-selected-spin-clock)
 
-4. **Matter and geometry.** In the Klein-throat model a spinor acquires the sign $(-1)^m$ after $m$ passes. Adding the transported amplitude to its starting value gives cancellation for odd $m$ and reinforcement for even $m$. [Double cover of the circle](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
+4. **Matter and geometry.** In the Klein-throat model a spinor acquires the sign $(-1)^m$ after $m$ passes (the lift of one turn takes $1$ to $-1$, see the [double cover of the circle](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift); concatenating turns contributes one factor $-1$ each, `manual derivation`). Adding the transported amplitude to its starting value gives cancellation for odd $m$ and reinforcement for even $m$.
 
    $$
    K_{\mathrm{spin}}(\Psi_0,m):=\Psi_0+(-1)^m\Psi_0=\begin{cases}0&m\equiv1\pmod2,\\2\Psi_0&m\equiv0\pmod2.\end{cases}
