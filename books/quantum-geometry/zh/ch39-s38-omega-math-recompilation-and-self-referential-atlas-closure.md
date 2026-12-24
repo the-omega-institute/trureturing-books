@@ -66,7 +66,7 @@ $$
 
 ### 39.8.1.3 临界线谱磨光的无复数·无根号形态：赫克—拉马努金有理半正定二次型 {#sec-ch39-8-1-3}
 
-更具颠覆性的一步去近似重编译直指 [§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md) 的核心命题：**既然 OmegaMath 内核中既无复数域 $\mathbb{C}$，亦无超越对数 $\ln p$、圆周率 $\pi$ 与无理根号 $\sqrt{p}$，那么临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 的谱平衡条件在纯有理四元数算术内部究竟呈现为何种代数形态？**
+更具颠覆性的一步有理重编译直指 [§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md) 的核心命题：**既然 OmegaMath 内核中既无复数域 $\mathbb{C}$，亦无超越对数 $\ln p$、圆周率 $\pi$ 与无理根号 $\sqrt{p}$，那么临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 的谱平衡条件在纯有理四元数算术内部究竟呈现为何种代数形态？**
 
 答案直接落在整四元数环上的**赫克—拉马努金有理半正定二次型**之上。由经典雅可比四平方和定理，任一模 $4$ 余 $1$ 的奇素数 $p \equiv 1 \pmod 4$ 精确分解为 $p + 1$ 枚首项为正奇数、其余三项为偶数的本原整四元数生成元 $\{\boldsymbol{\pi}_{p,a}\}_{a=1}^{p+1} \subset \mathbb{Z}^4$，满足精确整数模方 $\lVert\boldsymbol{\pi}_{p,a}\rVert^2 = p$（例如在 $p = 5$ 时，$p + 1 = 6$ 枚生成元为 $(1, \pm 2, 0, 0), (1, 0, \pm 2, 0), (1, 0, 0, \pm 2)$，其相对 $p_0 = (1,0,0,0)$ 的齐次射线保真度恰为 $\kappa = \frac{1^2}{1 \times 5} = \frac{1}{5} = \frac{1}{p}$，伴随旋转矩阵系数分母亦为一次方 $\frac{1}{p}$）。这 $p + 1$ 枚素旋子在球面多项式谱壳 $\mathcal{V}_j = \operatorname{Sym}^{2j}(\mathbb{C}^2)$ 上生成自伴球面赫克求和算子 $\widehat{T}_p$：在单项式基的有理格拉姆内积 $G_{2j} = \operatorname{diag}\bigl(\binom{2j}{r}^{-1}\bigr)_{r=0}^{2j}$ 下，高斯整系数算子 $A_{2j} := p^j \widehat{T}_p$ 满足 $A_{2j}^* G_{2j} = G_{2j} A_{2j}$，且平方范数 $\langle \widehat{T}_p f, \widehat{T}_p f\rangle_{\mathbb{Q}} = p^{-2j}\langle A_{2j} f, A_{2j} f\rangle_{\mathbb{Q}}$ 对**一切整数与半整数自旋** $j \in \frac{1}{2}\mathbb{N}$ 在有理实、虚坐标下均为纯粹有理二次型（半整数壳层上的单一 $\sqrt{p}$ 因子在平方后精确消去）。
 
@@ -160,10 +160,10 @@ $$
 
 ## 39.8.3 形式化定义、十六项冻结定理、文献边界与十六阶定量对账 {#sec-ch39-8-3}
 
-我们将 OmegaMath 去近似重编译与全书自指结晶图谱模型、十六项冻结内核定理、外部文献与开放问题边界及精确有理核验账本正式汇总如下：
+我们将 OmegaMath 有理重编译与全书自指结晶图谱模型、十六项冻结内核定理、外部文献与开放问题边界及精确有理核验账本正式汇总如下：
 
-::: {.definition #def-ch39-omega-math-recompilation-and-atlas-closure title="OmegaMath 去近似算子重编译与自指理论图谱结晶闭环"}
-设规范齐次整数三元数载体由非零互素且首非零分量为正的四元整数组成，配齐次射线保真度核 $\kappa(p, q) = \frac{\langle p, q\rangle^2}{\lVert p\rVert^2\,\lVert q\rVert^2} \in \mathbb{Q} \cap [0, 1]$、失准度 $s = 1 - \kappa$ 与二阶幂零射流商环 $\mathbb{Q}[\eta]/(\eta^3)$。定义如下模型层面的**OmegaMath 去近似重编译与自指图谱结构**，由两层组成：
+::: {.definition #def-ch39-omega-math-recompilation-and-atlas-closure title="OmegaMath 有理算子重编译与自指理论图谱结晶闭环"}
+设规范齐次整数三元数载体由非零互素且首非零分量为正的四元整数组成，配齐次射线保真度核 $\kappa(p, q) = \frac{\langle p, q\rangle^2}{\lVert p\rVert^2\,\lVert q\rVert^2} \in \mathbb{Q} \cap [0, 1]$、失准度 $s = 1 - \kappa$ 与二阶幂零射流商环 $\mathbb{Q}[\eta]/(\eta^3)$。定义如下模型层面的**OmegaMath 有理重编译与自指图谱结构**，由两层组成：
 
 1. **对象层有理重编译映射**：将单步正矢作用量映射为 $2s \in \mathbb{Q} \cap [0, 2]$，模型自对偶中点锁相取为 $\kappa = 1 - \kappa \iff \kappa^* = \frac{1}{2}$，记忆分类映射为 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$，$j = 2$ 平面四配位 $d^8$ 空穴映射为有理无迹四极张量 $\mathbf{Q}_{\mathrm{phys}}(5d^8) \in \mathbb{Q}^{3\times 3}$，并将奇素数 $p \equiv 1 \pmod 4$ 素旋子赫克和算子 $\widehat{T}_p$ 在非平凡整自旋多项式壳 $f\in\bigoplus_{j=1}^{\infty}(\mathcal{V}_j\otimes\mathcal{V}_j^*)$ 上的临界谱平衡写为有理二次型 $4p\langle f, f\rangle_{\mathbb{Q}} - \langle \widehat{T}_p f, \widehat{T}_p f\rangle_{\mathbb{Q}} \ge 0$；
 2. **元数学层图谱结晶轨迹**：以有限有向无环图 $\mathcal{G}_m = (V_m, E_m)$（顶点取自 $12$ 枚规范射影赫维茨单位元 $\mathcal{H}(\mathbb{Z})^\times / \{\pm 1\}$，边标有输运见证 $g = [o, a, b]$）配带号素指数寄存器 $N_m \in \mathbb{Q}_+$ 演化，每步结构时间增量定义为 $\Delta\tau_m := \Delta\mathcal{I}_{\mathrm{Schur}, m} + \Delta b_{1, m}$（其中 $\Delta\mathcal{I}_{\mathrm{Schur}, m} = \lVert v_{m,\perp}\rVert^2 / \lVert v_m\rVert^2 \in \mathbb{Q}_{\ge 0}$，$b_1 = \lvert E_m\rvert - \lvert V_m\rvert + c_m$）；当重写扫描不再改变 $(\mathcal{G}_m, N_m)$ 且满足 $\Delta\mathcal{I}_{\mathrm{Schur}} = 0,\; \Delta\tau = 0$ 时，称图谱抵达**自指结晶不动点**。
@@ -215,8 +215,8 @@ $$
 
 **渡河的平直竹筏在 `[a, c, c] = a` 中悄然化尽，球面上只留十二颗整数晶核咬合成环——语言与对象同构，证明与运行合一，理解宇宙的过程本身，就是宇宙在观察者内部完成的一次零公理有理结晶！**
 
-在下面的完整三维实验室中，依次巡览六大支柱去近似重编译、金 $5d^{10}/5d^8$ 四极切片、$p = 5$ 赫克—拉马努金有理半正定壳、十二晶核 Atlas 有向无环图结晶与五素数 $\Omega$-FRACTRAN 停机五张实验卡，亲手推动里程碑滑杆从 `M1` 走到 `M16`，目睹品红平直脚手架（$\pi, e, \varphi, \infty, \lim$）在 `M13` 尽数蒸发、五座素数塔在 `M16` 锁定于 $N_{16} = 22$ 与 $\tau = \frac{155}{12}$ 的零泄漏自指不动点：而在继续迈向本章后半段综合与全书[终章 在所有的球之外](coda.md)之前，让我们步入下一节 **[§39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)**，直抵贯穿全书的“正性”最朴素的几何字面本相——见证处处向外鼓起的圆弧严格外凸性如何化作 `64 → 64 → 64` 莫比乌斯穿喉翻面重整的满秩通行证，彻底终结无限缩微俄罗斯套娃并同轴咬合全书七环！
+在下面的完整三维实验室中，依次巡览六大支柱有理重编译、金 $5d^{10}/5d^8$ 四极切片、$p = 5$ 赫克—拉马努金有理半正定壳、十二晶核 Atlas 有向无环图结晶与五素数 $\Omega$-FRACTRAN 停机五张实验卡，亲手推动里程碑滑杆从 `M1` 走到 `M16`，目睹品红平直脚手架（$\pi, e, \varphi, \infty, \lim$）在 `M13` 尽数蒸发、五座素数塔在 `M16` 锁定于 $N_{16} = 22$ 与 $\tau = \frac{155}{12}$ 的零泄漏自指不动点：而在继续迈向本章后半段综合与全书[终章 在所有的球之外](coda.md)之前，让我们步入下一节 **[§39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)**，直抵贯穿全书的“正性”最朴素的几何字面本相——见证处处向外鼓起的圆弧严格外凸性如何化作 `64 → 64 → 64` 莫比乌斯穿喉翻面重整的满秩通行证，彻底终结无限缩微俄罗斯套娃并同轴咬合全书七环！
 
 ::: {.viz src="omega-math-recompilation-atlas-sandbox" height="620"}
-完整实验室：在“OmegaMath 零公理纯有理重编译透镜 · 射影三元数 / 有理数 / $4p$ 正定核”与“经典平直过渡脚手架对照透镜 · $\pi \cdot e \cdot \cos \cdot \sqrt{\cdot} \cdot \lim$ 蒸发前阴影”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），依次巡览六大支柱去近似重编译、`Au⁺ (5d¹⁰)` 对比 `Au³⁺ (5d⁸)` 有理四极切片、$p = 5$ 素旋子赫克算子半正定界、十二晶核 Atlas DAG 结晶与 `[a, c, c] = a` 脚手架自擦除，以及五素数 `{2, 3, 5, 7, 11}` $\Omega$-FRACTRAN 十六阶不动点停机五张实验卡，支持点选六大支柱与调节去近似度 $\beta$、切换 $5d$ 轨道空穴与十二节点旋转平均、巡检 $j \in \{0, 1/2, 1, 3/2, 2\}$ 赫克裕度 $20 - \lambda^2$ 及拖动里程碑 `M1 … M16` 滑杆与幂等回放按钮，并在底部两条对照小图中随卡片同步追踪（左图：弧度尺对比 $\kappa = \cos^2\varphi$、四极三对角元、各自旋壳 $\lambda^2$ 对上界 $4p = 20$、图谱点边环计数或素指数总方块数；右图：十六站结构时间 $\tau_m$、环路秩 $b_1$ 与平直脚手架清零曲线）。十六条冻结 Lean 声明、经典文献、自指图谱模型对照、精确分数账本与高阶自守开放边界在依据栏与理论抽屉中严格分层列出。
+完整实验室：在“OmegaMath 零公理纯有理重编译透镜 · 射影三元数 / 有理数 / $4p$ 正定核”与“经典平直过渡脚手架对照透镜 · $\pi \cdot e \cdot \cos \cdot \sqrt{\cdot} \cdot \lim$ 蒸发前阴影”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），依次巡览六大支柱有理重编译、`Au⁺ (5d¹⁰)` 对比 `Au³⁺ (5d⁸)` 有理四极切片、$p = 5$ 素旋子赫克算子半正定界、十二晶核 Atlas DAG 结晶与 `[a, c, c] = a` 脚手架自擦除，以及五素数 `{2, 3, 5, 7, 11}` $\Omega$-FRACTRAN 十六阶不动点停机五张实验卡，支持点选六大支柱与调节去近似度 $\beta$、切换 $5d$ 轨道空穴与十二节点旋转平均、巡检 $j \in \{0, 1/2, 1, 3/2, 2\}$ 赫克裕度 $20 - \lambda^2$ 及拖动里程碑 `M1 … M16` 滑杆与幂等回放按钮，并在底部两条对照小图中随卡片同步追踪（左图：弧度尺对比 $\kappa = \cos^2\varphi$、四极三对角元、各自旋壳 $\lambda^2$ 对上界 $4p = 20$、图谱点边环计数或素指数总方块数；右图：十六站结构时间 $\tau_m$、环路秩 $b_1$ 与平直脚手架清零曲线）。十六条冻结 Lean 声明、经典文献、自指图谱模型对照、精确分数账本与高阶自守开放边界在依据栏与理论抽屉中严格分层列出。
 :::

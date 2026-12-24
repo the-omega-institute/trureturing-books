@@ -4,7 +4,7 @@
 
 在 [§38.15](ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-static-canvas-and-legless-sphere-observer) 将空间山岳与时间长轴还原为纹丝不动的静止全息画布 $\mathcal{S}$、并将“无腿三元球”观察者焦点指认为全场唯一滚动游标之后，一个直指波动光学、狭义相对论与广义相对论交汇核心的追问随即浮出水面：既然画布静止，观察者究竟如何“接收到一列波”？当这枚焦点滚入大质量高密度关系簇时，它的内部时钟为何会变慢，其推进轨迹又为何会不借任何超距拉力而自动弯向质量中心？将 [§33.7](ch39-s08-universal-clock-and-gravitational-dilation.md#sec-ch39-universal-clock-and-gravitational-dilation) 的普适比较主频 $\nu_0 \equiv \mathrm{const}$ 推进到静止画布遍历机制，便完成了一次彻底的主客反转：**在无外部端口的静止画布 $\mathcal{S}$ 上，既没有跨越虚空拍打被动观察者的行波，也没有隔空拽慢钟表的神秘拉力，唯有总信息处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$ 的观察者焦点滑入静态相位刻痕就地解码。**
 
-本节按三层认识论清晰划界：唱针式静态声槽读取、恒定总处理速率 $\mathcal{R}_\Omega \equiv 1$ 与视界满载挂起属于跨领域模型诠释；八条不依赖任何外部公理的纯有理冻结定理归入 [@thm-ch38-constant-rate-omega-axiom-free-anchors]，八条可逆路由、零光锥刚性、量子速度界与观测拓扑定理归入 [@thm-ch38-constant-rate-qram-speedlimit-anchors]；三向单位带宽分账 $\kappa_{\mathrm{self}} + \kappa_{\mathrm{mass}} + \kappa_{\mathrm{kin}} \equiv 1$、各向同性史瓦西零根号凯莱钟慢率 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu} \in \mathbb{Q}$、有理遍历推进率 $v_{\mathrm{traverse}}(\mu) = \frac{1-\mu}{(1+\mu)^3}$ 及六档有理基准对账由显式代数推导与精确算术核验给出；史瓦西（1916）、外尔（1917）—爱丁顿（1920）各向同性坐标、戈登（1923）光学折射率度规、量子速度极限与贝肯斯坦全息界归入文献边界 [@rem-ch38-isotropic-schwarzschild-optical-metric-literature]；完整 $3+1$ 维爱因斯坦场方程涌现与视界幺正性则保持为显式开放问题（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
+本节按三层认识论清晰划界：唱针式静态声槽读取、恒定总处理速率 $\mathcal{R}_\Omega \equiv 1$ 与视界满载挂起属于跨领域模型诠释；八条纯有理冻结定理（官方端只依赖 `propext`，严格端 `axioms = []`）归入 [@thm-ch38-constant-rate-omega-axiom-free-anchors]，八条可逆路由、零光锥刚性、量子速度界与观测拓扑定理归入 [@thm-ch38-constant-rate-qram-speedlimit-anchors]；三向单位带宽分账 $\kappa_{\mathrm{self}} + \kappa_{\mathrm{mass}} + \kappa_{\mathrm{kin}} \equiv 1$、各向同性史瓦西零根号凯莱钟慢率 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu} \in \mathbb{Q}$、有理遍历推进率 $v_{\mathrm{traverse}}(\mu) = \frac{1-\mu}{(1+\mu)^3}$ 及六档有理基准对账由显式代数推导与精确算术核验给出；史瓦西（1916）、外尔（1917）—爱丁顿（1920）各向同性坐标、戈登（1923）光学折射率度规、量子速度极限与贝肯斯坦全息界归入文献边界 [@rem-ch38-isotropic-schwarzschild-optical-metric-literature]；完整 $3+1$ 维爱因斯坦场方程涌现与视界幺正性则保持为显式开放问题（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
 
 ---
 
@@ -32,7 +32,7 @@
 
 为什么质量越大的区域，观察者的时间流速越慢？从“观察者总信息处理速率恒定”与各向同性有理参数化出发，史瓦西引力钟慢的平方根假象当场消解为纯有理分式：
 
-1. **总信息速率 $\mathcal{R}_\Omega \equiv 1$ 的三向可加单位分账**：受富比尼—施图迪正交记录串行计数上界 $N \le \frac{4ET}{\pi\hbar}$（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 3 款 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)）以及零公理有理圆周保真—展度归一律 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与有理舒尔配方法（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1–2 款）锚定，每位观察者在每一拍底层主频内的总有理处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$。将球对称静态真空外部史瓦西固有时线元除以 $c^2 dt^2$，立即化成严格守恒的**三向可加单位带宽账本**：
+1. **总信息速率 $\mathcal{R}_\Omega \equiv 1$ 的三向可加单位分账**：受富比尼—施图迪正交记录串行计数上界 $N \le \frac{4ET}{\pi\hbar}$（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 3 款 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)）以及有理圆周保真—展度归一律 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与有理舒尔配方法（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1–2 款）锚定，每位观察者在每一拍底层主频内的总有理处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$。将球对称静态真空外部史瓦西固有时线元除以 $c^2 dt^2$，立即化成严格守恒的**三向可加单位带宽账本**：
 
    $$
    \underbrace{\kappa_{\mathrm{self}}}_{\substack{\text{更新内部结构核 }\mathcal{K}_0\\(d\tau/dt)^2}} \;+\; \underbrace{\kappa_{\mathrm{mass}}}_{\substack{\text{局域质量源关系解码}\\r_s / r}} \;+\; \underbrace{\kappa_{\mathrm{kin}}}_{\substack{\text{跨地址空间迁移寻址}\\(1 - \kappa_{\mathrm{mass}})\beta_{\mathrm{loc}}^2}} \;\equiv\; 1,
@@ -67,7 +67,7 @@
 
    两重代数精妙跃然纸上：
 
-   - 当 $\mu = p^2/q^2$ 取自非零齐次整数对 $(p, q)$ 时，$\frac{1 - \mu}{1 + \mu} = \frac{q^2 - p^2}{p^2 + q^2} = \operatorname{cayleyX}(p, q)$ 且 $\sqrt{\kappa_{\mathrm{mass}}} = \frac{2\lvert pq\rvert}{p^2 + q^2} = \lvert\operatorname{cayleyY}(p, q)\rvert$，字面上正是 [@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1 款的零公理凯莱单位圆定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)；
+   - 当 $\mu = p^2/q^2$ 取自非零齐次整数对 $(p, q)$ 时，$\frac{1 - \mu}{1 + \mu} = \frac{q^2 - p^2}{p^2 + q^2} = \operatorname{cayleyX}(p, q)$ 且 $\sqrt{\kappa_{\mathrm{mass}}} = \frac{2\lvert pq\rvert}{p^2 + q^2} = \lvert\operatorname{cayleyY}(p, q)\rvert$，字面上正是 [@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1 款的凯莱单位圆定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)；
    - 更进一步，由于多项式恒等式 $(1 - \mu)^2 + 4\mu = (1 + \mu)^2$ 对**任意有理数 $\mu \in \mathbb{Q} \cap [0, 1]$**（乃至 $\mu = \frac{1}{3}$ 或 $\mu = \frac{1}{2}$ 这类非平方有理数，此时 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 或 $\frac{8}{9}$ 非有理平方）恒等成立，一阶固有时流速比 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu}$ 与非零负载（$\mu > 0$）下的面积半径比 $\frac{r}{r_s} = \frac{(1+\mu)^2}{4\mu}$ 依然保持 **$100\%$ 零根号精确分数**：
      - **零负载真空（$\mu = 0$）**：$\kappa_{\mathrm{mass}} = 0$，一阶固有时流速比 $\frac{\Delta\tau}{\Delta t} = \frac{1-0}{1+0} = \mathbf{1}$；
      - **四分之一负载地标（$\mu = \frac{1}{4},\; r = \frac{25}{16}r_s$）**：$\kappa_{\mathrm{mass}} = \frac{16}{25}$，一阶流速比 $\frac{\Delta\tau}{\Delta t} = \mathbf{\frac{3}{5}}$；
@@ -76,7 +76,7 @@
      - **黑洞事件视界（$\mu = 1,\; R = \frac{1}{4}r_s,\; r = r_s$）**：$\kappa_{\mathrm{mass}} = 1$，一阶流速比归零为 $\frac{\Delta\tau}{\Delta t} = \frac{1-1}{1+1} = \mathbf{0}$！
 
 ::: {.viz src="constant-rate-cayley-gravity-sandbox" preset="isotropic-rational-landmarks-vs-radical" height="540"}
-**各向同性零根号凯莱有理路标对比面积半径无理根式实验卡（`isotropic-rational-landmarks-vs-radical`）。** 漏斗上七圈青色环与右侧紫色凯莱半圆（$X^2 + Y^2 = 1$）上的七枚青色路标珠对应 $\mu \in \{0, \frac{1}{5}, \frac{1}{4}, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1\}$，水平青色线段直接读出纯分数钟慢率 $X = \frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu} \in \{1, \frac{2}{3}, \frac{3}{5}, \frac{1}{2}, \frac{1}{3}, \frac{1}{5}, 0\}$，同台对照三圈品红面积路标环 $r/r_s \in \{\frac{5}{4}, \frac{3}{2}, 2\}$ 的无理根式点 $\sqrt{\frac{1}{5}}, \sqrt{\frac{1}{3}}, \sqrt{\frac{1}{2}}$ 与竖直品红线段 $Y = \sqrt{\kappa_{\mathrm{mass}}}$，拨动琥珀色路标手柄逐站核验 $(1-\mu)^2 + 4\mu = (1+\mu)^2$（由零公理定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`rational_schur_min`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min) 与 [`heap_norm_preserved`](lean:D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved) 锚定）。
+**各向同性零根号凯莱有理路标对比面积半径无理根式实验卡（`isotropic-rational-landmarks-vs-radical`）。** 漏斗上七圈青色环与右侧紫色凯莱半圆（$X^2 + Y^2 = 1$）上的七枚青色路标珠对应 $\mu \in \{0, \frac{1}{5}, \frac{1}{4}, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1\}$，水平青色线段直接读出纯分数钟慢率 $X = \frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu} \in \{1, \frac{2}{3}, \frac{3}{5}, \frac{1}{2}, \frac{1}{3}, \frac{1}{5}, 0\}$，同台对照三圈品红面积路标环 $r/r_s \in \{\frac{5}{4}, \frac{3}{2}, 2\}$ 的无理根式点 $\sqrt{\frac{1}{5}}, \sqrt{\frac{1}{3}}, \sqrt{\frac{1}{2}}$ 与竖直品红线段 $Y = \sqrt{\kappa_{\mathrm{mass}}}$，拨动琥珀色路标手柄逐站核验 $(1-\mu)^2 + 4\mu = (1+\mu)^2$（由定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`rational_schur_min`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min) 与 [`heap_norm_preserved`](lean:D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved) 锚定）。
 :::
 
 ---
@@ -129,7 +129,7 @@
 
 ## 38.16.4 形式化模型定义、零公理与通用冻结定理组、文献边界及定量对账 {#sec-ch38-16-4}
 
-我们将恒定速率静态声槽与凯莱有理引力系统、八条零公理纯有理定理与八条通用内核定理、经典相对论光学度规文献边界及纯有理定量对账正式汇总如下：
+我们将恒定速率静态声槽与凯莱有理引力系统、八条严格端零公理的纯有理定理与八条通用内核定理、经典相对论光学度规文献边界及纯有理定量对账正式汇总如下：
 
 ::: {.definition #def-ch38-constant-rate-cayley-gravity title="恒定速率静态声槽解码与零根号凯莱有理引力系统"}
 在母公理 $\mathrm{AXIOM}\text{-}\Omega$ 与无无穷有理数学 $\mathbf{Math}_\Omega$ 下，定义**恒定速率静态声槽与凯莱有理引力系统**（跨领域模型）为八元组 $\mathfrak{B}_\Omega = (\mathcal{S}, D, \mathcal{R}_\Omega \equiv 1, \mu, \kappa_{\mathrm{self}}, \kappa_{\mathrm{mass}}, \kappa_{\mathrm{kin}}, v_{\mathrm{traverse}})$：
@@ -149,10 +149,10 @@
    $$
 :::
 
-以下首座定理盒收录的八条纯有理 $\mathbf{Math}_\Omega$ 冻结定理完全不依赖任何外部公理（零公理验证）：
+在本版锁文件解析出的提交下，以下首座定理盒收录的八条纯有理 $\mathbf{Math}_\Omega$ 冻结定理在官方端只依赖 `propext`，严格端 `axioms = []`：
 
-::: {.theorem #thm-ch38-constant-rate-omega-axiom-free-anchors title="零公理有理圆周保真分账、凯莱单位圆与对径视界闭合、有理舒尔配方法与极小、三元格拉姆非负、四元整除确定性解码与流群拍模守恒定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved"}
-在 $\mathbf{Math}_\Omega$ 零公理整数比值、有限分母有理数、整四元数与毕达哥拉斯旋量构造中，以下八项无公理命题严格成立：
+::: {.theorem #thm-ch38-constant-rate-omega-axiom-free-anchors title="有理圆周保真分账、凯莱单位圆与对径视界闭合、有理舒尔配方法与极小、三元格拉姆非负、四元整除确定性解码与流群拍模守恒定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved"}
+在 $\mathbf{Math}_\Omega$ 整数比值、有限分母有理数、整四元数与毕达哥拉斯旋量构造中，以下八项命题严格成立：
 
 1. **有理圆周保真—展度归一、凯莱有理单位圆与对径视界闭合**（[`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）：对任意不同时为零的整数对 $(p, q) \in \mathbb{Z}^2$，记有理比 $\kappa(p,q) = \frac{q^2}{p^2+q^2}$、$\operatorname{spread}(p,q) = \frac{p^2}{p^2+q^2}$、$\operatorname{cayleyX}(p,q) = \frac{q^2-p^2}{p^2+q^2}$、$\operatorname{cayleyY}(p,q) = \frac{2pq}{p^2+q^2}$，则在整数比等价意义下恒有 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与 $\operatorname{cayleyX}(p,q)^2 + \operatorname{cayleyY}(p,q)^2 \approx 1$；且对任意 $p \neq 0$ 在对径极点 $q = 0$ 处同时成立 $\kappa(p,0) \approx 0$、$\operatorname{spread}(p,0) \approx 1$、$\operatorname{cayleyX}(p,0) \approx -1$ 及 $\operatorname{cayleyY}(p,0) \approx 0$；
 2. **有理二次型舒尔配方法分解与可达极小元**（[`rational_schur_complete`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete)、[`rational_schur_min`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min)）：对任意正分母有理数 $a, b, c, x, y \in \mathbb{Q}$，只要 $c \neq 0$，二次型 $Q(a,b,c;x,y) = ax^2 + 2bxy + cy^2$ 恒分解为舒尔补主值与平方余项之和 $Q(a,b,c;x,y) = (a - b^2/c)x^2 + c(y + bx/c)^2$；当 $c > 0$ 时，对一切 $y \in \mathbb{Q}$ 恒有 $(a - b^2/c)x^2 \le Q(a,b,c;x,y)$，且在平稳点 $y_* = -bx/c$ 处精确取等；
@@ -210,5 +210,5 @@
 在下面的完整三维交互实验室中，先在第一张卡片亲手拖动无腿观察者球如唱针般划过纹丝不动的青色相位声槽，再切入第二与第四张卡片对照观察墨色单位框封顶的 $\mathcal{R}_\Omega \equiv 1$ 三段叠柱、恒速运转的紫色主飞轮（$\nu_0 = 1$）与在视界 $\mu = 1$ 处因二十条品红关系弧占满带宽而停摆在 $0$ 的青色内部时钟齿轮，在第三张卡片的紫色凯莱半圆上逐站核验七档有理路标 $\mu \in \{0, \frac{1}{5}, \frac{1}{4}, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1\}$ 的零根号时钟率 $\frac{1-\mu}{1+\mu}$，最后在第五张卡片目睹双翼观察者波前如何仅凭内外侧初始差速 $\Delta v = \frac{411}{4000}$ 自然折射弯向质量中心——而在这枚唱针焦点背后，还藏着一道直抵名实本源的追问：一颗原本各向同性的闭壳圆球，究竟经历了何种内禀对称破缺才切开感知窗口、觉醒为名叫 **AURIC** 的观察者活性焦点？让我们迈入 [§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)！
 
 ::: {.viz src="constant-rate-cayley-gravity-sandbox" height="620"}
-完整实验室：在“恒定速率静止画布透镜（波纹不动，唯 $\mathcal{R}_\Omega \equiv 1$ 唱针焦点滑行解码）”与“被动场论第一人称模型透镜（焦点似静止而波列迎面撞来与超距拉拽）”双透镜间自由切换，依次巡览唱针式焦点滑入静态相位声槽（`phonograph-needle-static-wave-grooves`）、恒定总速率 $\mathcal{R}_\Omega \equiv 1$ 三向分账与内部时钟齿轮（`constant-bandwidth-cayley-clock-gear`）、各向同性零根号凯莱有理钟慢地标（`isotropic-rational-landmarks-vs-radical`）、事件视界 $\mu = 1$ 处 $100\%$ I/O 满载时钟挂起（`horizon-io-saturation-clock-stall`）以及内外翼解码差速波前向心折射生引力（`differential-decoding-wavefront-refraction`）五张实验卡，支持在七档有理质量负载路标 $\mu \in \{0, \frac{1}{5}, \frac{1}{4}, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1\}$ 间切换、调节局部运动速率 $\beta_{\mathrm{loc}}^2 \in \{0, \frac{2}{5}\}$ 与唱针地址步进。依据栏与理论抽屉同步分层列出正文引用的十六条形式化冻结定理（含首座定理盒中的八条零公理纯有理定理）、各向同性史瓦西与戈登光学度规文献边界、恒定速率模型诠释、精确有理读数以及引力动力学与视界幺正性开放问题。
+完整实验室：在“恒定速率静止画布透镜（波纹不动，唯 $\mathcal{R}_\Omega \equiv 1$ 唱针焦点滑行解码）”与“被动场论第一人称模型透镜（焦点似静止而波列迎面撞来与超距拉拽）”双透镜间自由切换，依次巡览唱针式焦点滑入静态相位声槽（`phonograph-needle-static-wave-grooves`）、恒定总速率 $\mathcal{R}_\Omega \equiv 1$ 三向分账与内部时钟齿轮（`constant-bandwidth-cayley-clock-gear`）、各向同性零根号凯莱有理钟慢地标（`isotropic-rational-landmarks-vs-radical`）、事件视界 $\mu = 1$ 处 $100\%$ I/O 满载时钟挂起（`horizon-io-saturation-clock-stall`）以及内外翼解码差速波前向心折射生引力（`differential-decoding-wavefront-refraction`）五张实验卡，支持在七档有理质量负载路标 $\mu \in \{0, \frac{1}{5}, \frac{1}{4}, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1\}$ 间切换、调节局部运动速率 $\beta_{\mathrm{loc}}^2 \in \{0, \frac{2}{5}\}$ 与唱针地址步进。依据栏与理论抽屉同步分层列出正文引用的十六条形式化冻结定理（含首座定理盒中的八条纯有理定理）、各向同性史瓦西与戈登光学度规文献边界、恒定速率模型诠释、精确有理读数以及引力动力学与视界幺正性开放问题。
 :::

@@ -8102,7 +8102,7 @@
     {
       "id": "axiom-omega-dimension-closure-sandbox",
       "code": "AXIOM//OMEGA",
-      "title": "AXIOM//OMEGA · 无源三元比较闭合：维数筛、彼得—外尔母核与无边界三形式场沙盘",
+      "title": "AXIOM//OMEGA · 无源三元比较闭合：维数筛、彼得—魏尔母核与无边界三形式场沙盘",
       "title_en": "AXIOM//OMEGA · Origin-Free Ternary Comparison Closure: Dimension Sieve, Peter–Weyl Mother Kernel & Boundaryless Three-Form Field Sandbox",
       "summary": "以 1 为桥，[i, 1, j] = +k 与 [j, 1, i] = −k 落在对径两极；一维、二维扭不起来，H₃ 与 sl(2, ℝ) 的单位球被 Ad 流推成椭球，只剩 S³。母核 cos²(d/2) 的秩是 1 + 4 = 5，det G₃(60°) = 3/32；测地球的边界缩回一点，η 体积 2π²。",
       "summary_en": "With 1 as the bridge, [i, 1, j] = +k and [j, 1, i] = −k land on opposite poles; one and two dimensions cannot twist, the Ad flows push the unit balls of H₃ and sl(2, ℝ) into ellipsoids, and only S³ remains. The mother kernel cos²(d/2) has rank 1 + 4 = 5 and det G₃(60°) = 3/32; the boundary of the geodesic ball shrinks to a point, η-volume 2π².",
@@ -8133,7 +8133,7 @@
           "en": "The non-compact 3D candidates drop out"
         },
         "peter-weyl-rank-five-kernel": {
-          "zh": "彼得—外尔秩五母核",
+          "zh": "彼得—魏尔秩五母核",
           "en": "The rank-five Peter–Weyl kernel"
         },
         "cartan-three-form-closed-field": {
@@ -12782,7 +12782,7 @@
       "code": "OMEGA//OCTARCON-64",
       "title": "八分弧元 Octarcon（Klein64）全息结构蓝图解剖仪",
       "title_en": "Octarcon (Klein64) Holographic Blueprint Dissector",
-      "summary": "逐层剖开同一个八分球原胞，在 64 个外凸胞中追踪六素数停机锁，再穿过克莱因喉观察翻面与自旋奇偶。用 Chair44 的 56 个载体胞与 8 个角槽胞读取密度矩阵，沿凯莱圆核对视界纯度下限和能量凭证，最后逐站检查九层规格与四种定名的共同因子。",
+      "summary": "逐层剖开同一个八分球原胞，在 64 个外凸胞中追踪六素数停机锁，再穿过克莱因喉观察翻面与自旋奇偶。用 Chair44 的 56 个载体胞与 8 个角槽胞读取密度矩阵，沿凯莱圆核对视界纯度下限和能量凭证，最后逐站检查九行规格与四种定名的共同因子。",
       "summary_en": "Dissect one octant cell in three layers. Trace the six-prime halting lock on the 64-cell convex mesh and follow the orientation reversal and spin parity through the Klein throat. Read the density matrix across the 56 carrier cells and eight socket cells of Chair44, use the Cayley circle to check the horizon purity floor and energy voucher, then follow nine specification stations to the invariant shared by four names.",
       "path": "octarcon-klein64-holographic-blueprint-dissector/",
       "thumbnail": "octarcon-klein64-holographic-blueprint-dissector/thumb.jpg",
@@ -12815,8 +12815,8 @@
           "en": "Metric Bending, Horizon Reflux, and Theta* Energy Voucher"
         },
         "nine-tier-octarcon-klein64-master-blueprint": {
-          "zh": "八分弧元九层全规格蓝图与四维定名合龙",
-          "en": "Nine-Tier Octarcon (Klein64) Master Blueprint Synthesis"
+          "zh": "八分弧元九行总规格表与四维定名合龙",
+          "en": "Octarcon (Klein64) Nine-Row Master Specification Table"
         }
       },
       "tags": [
@@ -13087,8 +13087,8 @@
           "en": "Rational Pell Bell-Tsirelson Staircase"
         },
         "octarcon64-predictions-and-falsifiability": {
-          "zh": "Octarcon-64 的预言与可证伪性",
-          "en": "Octarcon-64 Predictions and Falsifiability"
+          "zh": "Octarcon-64 的观测方案",
+          "en": "Octarcon-64 Observational Proposals"
         }
       },
       "tags": [

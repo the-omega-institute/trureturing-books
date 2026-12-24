@@ -709,7 +709,7 @@ $$
 
 ---
 
-## 39.11.3 三大闭合动力学方程与九层全规格蓝图总表 {#sec-ch39-11-3}
+## 39.11.3 三大闭合动力学方程与九行总规格表 {#sec-ch39-11-3}
 
 **哪些四维正交换标架保留门群？** 把二十四个 Hurwitz 单位看作 24 胞体的顶点。在顶点 $1$ 处，六个正交顶点恰好给出三条虚轴。把这组邻接关系搬到任意顶点，就能从内积认出三组四轴标架。例如交换 $i,j$ 保留这三组标架，却翻转四维定向。允许这类换标架，竖直生成元 $a$ 与水平生成元 $b$ 的标记仍各自固定。原生门换标架的计数见 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits]。
 
@@ -967,7 +967,7 @@ $$
 | **8. 热力引力** | 纯度—曲率主方程 | $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv \mathbf{1},\; S_{\max}=\mathbf{\frac{7}{8}}$ | 去相干记相对熵账压慢时钟，锁底 $\mathcal{P}_{\min}=\frac{1}{8}$ 消奇点 |
 | **9. 本源引擎** | 角度与腰环读数 | $\kappa^* = 1 - \kappa^* = \mathbf{\frac{1}{2}}$。另有余弦不动点 $\theta^* \approx 42.35^\circ$ | 签发跨层能量借用凭证抗局部重力，单向锁定时间箭 |
 
-九层规格的核心守恒常数浓缩于一行无根号有理总纲式，并沿五道啮合锁扣首尾闭合：
+九行规格的核心守恒常数浓缩于一行无根号有理总纲式，并沿五道啮合锁扣首尾闭合：
 
 $$
 \det\mathbf{G}_3 \in \mathbb{Q} \cap (0, 1], \quad M_6 = 30{,}030, \quad \mathbf{64} = \mathbf{56} + \mathbf{8}, \quad \operatorname{Tr}\mathbf{M} = 8,\; \det\mathbf{M} = 1, \quad \mathcal{P}_{\min} = \frac{1}{8} = \varepsilon_{\mathrm{self}}, \quad \kappa^* = \frac{1}{2}.
@@ -976,7 +976,7 @@ $$
 五道锁扣可以连着读，每一道后面注明它从上表的哪一层接到哪一层。外凸原胞 $\mathcal{E}_{1/8}$ 在选定深度 $L_{\max}=3$ 有 $64$ 个不同的凸胞，给出无缺口素数前缀 `{2,3,5,7,11,13}`（第 1、2 层到第 3 层）。凸胞的整顶点矩阵满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），穿过 $\mathcal{K}_\Omega$ 的 $\frac{1}{2}$ 腰环执行 `64 → 64` 翻面重整，模型再把奇偶定向符号读作波包的相对相位（第 3 层到第 4、5 层）。同一个 $8 \times 8 = 64$ 算符按 `Chair44` 的 `7 + 1 = 8` 拆为 $56$ 相干壳与 $8$ 事件槽，由幺模矩阵 $\mathbf{M}$ 驱动永不重播的非周期结构时间（第 5 层到第 6、7 层）。注意力捏合 $\eta$ 将相干权重沉淀为曲率熵 $S_\Omega(\eta)$，压慢局域固有时钟，并在视界硬底线 $\mathcal{P}_{\min} = \frac{1}{8}$ 处阻断奇点（第 7 层到第 8 层）。最后，模型在本源分别采用余弦不动点 $\theta^*$ 与补值不动点 $\kappa^* = \frac{1}{2}$，统筹跨层能量凭证与正穿喉税，牵引饱和视界经克莱因喉道回流为下一拍新生八分弧元 $\mathcal{Q}_\Omega$（第 8 层经第 9 层回到第 1 层）！密度态这一层何时逐拍闭合，见上文第 2 式后的闭合帧。
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="nine-tier-octarcon-klein64-master-blueprint" height="540"}
-**八分弧元（`Octarcon` / `Klein64`）九层全规格蓝图与四维定名合龙实验卡（`nine-tier-octarcon-klein64-master-blueprint`）。** 三维舞台同步点亮全部三大全息解剖图层——外凸 `64` 胞球面网、太极克莱因单侧腰环与喉道、`Superchair44`（`56 + 8`）骨架与 $8\times 8$ 密度场——环绕排布九大规格站位 `1..9`（`底层流形 QP³` 至 `本源引擎 θ*`）及四维定名读数（`Octarcon Q_Ω`、`Klein64 K_64`、`Kleinoplex Δ_Ω`、`Taiji Prototile T_Ω`）；拨动舞台琥珀色手柄逐站巡检九层精确不变量并停驻于第 `9` 站，分别读取余弦不动点 $\theta^*$ 和射影读数的补值不动点 $\kappa^* = 1/2$（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十六项冻结声明）。
+**八分弧元（`Octarcon` / `Klein64`）九行总规格表与四维定名合龙实验卡（`nine-tier-octarcon-klein64-master-blueprint`）。** 三维舞台同步点亮全部三大全息解剖图层——外凸 `64` 胞球面网、太极克莱因单侧腰环与喉道、`Superchair44`（`56 + 8`）骨架与 $8\times 8$ 密度场——环绕排布九大规格站位 `1..9`（`底层流形 QP³` 至 `本源引擎 θ*`）及四维定名读数（`Octarcon Q_Ω`、`Klein64 K_64`、`Kleinoplex Δ_Ω`、`Taiji Prototile T_Ω`）；拨动舞台琥珀色手柄逐站巡检九行精确不变量并停驻于第 `9` 站，分别读取余弦不动点 $\theta^*$ 和射影读数的补值不动点 $\kappa^* = 1/2$（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十六项冻结声明）。
 :::
 
 ::: {.remark #rem-ch39-octarcon-epistemic-boundary title="四层认识论边界审计：十项无公理锚点、十六项通用冻结定理、经典文献与有限算账及三大开放前沿（文献结果 / OPEN）"}
