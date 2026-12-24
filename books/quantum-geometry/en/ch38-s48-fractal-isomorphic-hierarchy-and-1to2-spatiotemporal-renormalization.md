@@ -301,7 +301,21 @@ A manual derivation of the first tick uses width three. Substituting the unrestr
 
 For example, take $L=(1,3,0)$, $R=(3,1,4)$ and $D=9$. The first two axes are bilateral and each has gap two. The third has one-sided capacity four. The feasible bilateral direction must choose the larger margin on both axes, since choosing a smaller one lowers total capacity to at most eight. At radius one the aligned score probe $(1,1)$ gives $M=2$. The exact inequality at width two is $38\le 2n+2$, so the first full-coverage tick is 18.
 
-The exact parity formula illustrates the width dependence in one family. For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
+When every bilateral axis has the same absolute margin gap, the grid score only depends on the least number of axes that must point toward their larger margins in a feasible direction. Here $q$ denotes the minimum number of positive signs in one feasible aligned direction. A positive sign still chooses the larger margin, with ties oriented as before. Let $g$ be the common gap and $H$ twice the nearest distance minus the baseline capacity. The baseline sums both margins on bilateral axes and twice the available margin on one-sided axes. Then $q$ is the least $j$ from zero to $k$ with $g(2j-k)\ge H$.
+
+::: {.theorem #thm-ch38-cooperative-fill-uniform-margin lean="D5/S3/Combinatorics/Polycubes/UniformMarginFill.uniform_margin_profile" title="Exact fill times at a uniform margin gap"}
+In the same rectangular whole-block model, suppose $D\ge k$, a feasible direction exists, and the $k$ bilateral axes have a common absolute margin gap. Put $r=b-1$, $p=r\bmod 2$ and $c=2q-k$. The exact grid score is $P(r)=cr$ if $c\ge0$ and $P(r)=cp$ if $c<0$. The first tick at width $b$ is $bD-(k-q)r$ in the first case and $bD-k\lfloor r/2\rfloor-(k-q)p$ in the second. At any starting width $B\ge1$, a natural-number shift $s$ gives the same tick gain at every width $b\ge B$ exactly when the gain is $(D-k+q)s$ for $c\ge0$, or $s$ is even and the gain is $(2D-k)s/2$ for $c<0$. In particular, shift zero gives gain zero.
+:::
+
+::: {.proof}
+An aligned direction is feasible by a threshold on its number of positive signs. At a nonnegative ordered optimal probe, take the feasible direction positive on just the first $q$ coordinates. Use the first suffix coordinate as a separating value, or use $r$ when the suffix is empty. At that value, its score is at most $c$ times that value, which lies between $p$ and $r$. The upper bound is attained by taking every aligned score coordinate equal to $r$ for $c\ge0$ or $p$ for $c<0$. The corresponding aligned fine indices are $r$ and $\lfloor(r+1)/2\rfloor$. The exact timing inequality then gives the first tick. For $c<0$ the two successive increments alternate between $D-k+q$ and $D-q$, so odd shifts give different gains at the two parities.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For an empty bilateral set the grid has only the empty probe, $q=0$ and $F_b=bD$. For zero gap on a nonempty bilateral set, reachability implies that all aligned directions are feasible and $q=0$. The constant-probe conclusion uses the single-gap hypothesis. With several gap classes, the four-axis example above shows that imposing equality even within each class can lose the maximum.
+
+For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
 There is a positive even integer $q$ such that $F_{b+q}\ge F_b+q\rho$ for every positive integer width $b$. There is also an integer threshold $K$ such that

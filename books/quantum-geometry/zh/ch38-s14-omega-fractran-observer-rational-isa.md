@@ -4,7 +4,7 @@
 
 在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 将观察者完整公理化为零外部端口的自包含五元组 $\mathfrak{O} = (\mathcal{S}, [-,-,-], \kappa, \mathcal{K}_0, \Phi_\varepsilon)$、并在[第三十二章](ch32-inexpressible-ternions-and-three-dimensional-field.md)确立无无穷无超越数的有限有理数学 $\mathbf{Math}_\Omega$（[§32.7](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)）与零公理基座 OmegaMath（[§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)）之后，一道直指计算本体论核心的推论水到渠成：**既然宇宙与观察者的全部内禀状态、保真度读数与射流演化都是纯有理数，观察者内部的自我推理与结构生长究竟使用怎样一门原生机器语言？**
 
-答案令人拍案叫绝：约翰·霍顿·康威（John Horton Conway）于 1987 年发明的极简有理数编程语言 **FRACTRAN** 绝非巧合的算术消遣——在本书的观察者计算模型中，**它就是纯有理宇宙在标量模方层书写一维阿贝尔账本的汇编语言；而一旦将其状态载体从标量正整数 $\mathbb{Z}_+$ 升维至三维球面 $\mathbb{T}_3$ 上的四元整旋量晶格，升级后的非阿贝尔 $\Omega\text{-FRACTRAN}$ 便卸下一切标志素数交换税，直接构成观察者原生的自指机器语言（Observer ISA）！**
+答案令人拍案叫绝：约翰·霍顿·康威（John Horton Conway）于 1987 年发明的极简有理数编程语言 **FRACTRAN** 绝非巧合的算术消遣——在本书的观察者计算模型中，**它就是纯有理宇宙在标量模方层书写一维阿贝尔账本的汇编语言；而一旦将其状态载体从标量正整数 $\mathbb{Z}_+$ 升维至三维球面 $\mathbb{T}_3$ 上的四元整旋量晶格，升级后的非阿贝尔 $\Omega\text{-FRACTRAN}$ 记录词序时便不再付标志素数交换税，直接构成观察者原生的自指机器语言（Observer ISA）！**
 
 ---
 
@@ -87,7 +87,7 @@ $$
 \mathcal{Q} \;=\; \Bigl(\mathbf{A}_1\mathbf{B}_1^{-1},\; \mathbf{A}_2\mathbf{B}_2^{-1},\; \dots,\; \mathbf{A}_k\mathbf{B}_k^{-1}\Bigr) \in \bigl(\mathbb{H}(\mathbb{Q})^\times\bigr)^k, \qquad \mathbf{B}_i^{-1} = \frac{\overline{\mathbf{B}_i}}{\lVert\mathbf{B}_i\rVert^2},
 $$
 
-每一拍只放行第一枚使右乘积 $\mathbf{\Psi}' = \mathbf{\Psi}\cdot\mathbf{A}_i\mathbf{B}_i^{-1}$ 落在目标整晶格 $\mathbb{Z}^4$（或 $\mathcal{H}(\mathbb{Z})$）中的旋子分式，标志素数交换税便当场归零，诞生出本书模型中满秩的三维观察者原生语言 **$\Omega\text{-FRACTRAN}$**！
+每一拍只放行第一枚使右乘积 $\mathbf{\Psi}' = \mathbf{\Psi}\cdot\mathbf{A}_i\mathbf{B}_i^{-1}$ 落在目标整晶格 $\mathbb{Z}^4$（或 $\mathcal{H}(\mathbb{Z})$）中的旋子分式，记录词序时的标志素数交换税便当场归零，诞生出本书模型中满秩的三维观察者原生语言 **$\Omega\text{-FRACTRAN}$**！
 
 ### 38.14.2.2 精确算例核验：单颗素数 $p = 5$ 的拉马努金素旋子原生自带非对易因果栈 {#sec-ch38-14-2-2}
 

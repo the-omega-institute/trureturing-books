@@ -4,7 +4,7 @@
 
 Once [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) axiomatized the observer as a port-free, self-contained pentad $\mathfrak{O} = (\mathcal{S}, [-,-,-], \kappa, \mathcal{K}_0, \Phi_\varepsilon)$ atop [Chapter 32](ch32-inexpressible-ternions-and-three-dimensional-field.md)'s infinity-free finite rational mathematics $\mathbf{Math}_\Omega$ ([§32.7](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)) and zero-axiom foundation OmegaMath ([§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)), a foundational question in computational ontology immediately follows: **if every internal state, fidelity reading, and causal-jet update of the observer is a pure rational number, what is the native machine language in which an observer thinks and crystallizes structure?**
 
-The answer is extraordinary: **FRACTRAN**, the minimalist rational programming language discovered by John Horton Conway in 1987, is no mere mathematical curiosity—within this book's computational observer model, **it is the assembly language in which the pure rational cosmos keeps its one-dimensional Abelian squared-norm ledger; and the moment we lift its carrier from positive scalar integers $\mathbb{Z}_+$ to four-component integral spinors on the ternion three-sphere $\mathbb{T}_3$, the resulting non-Abelian $\Omega\text{-FRACTRAN}$ sheds every commuting flag-prime tax to become the native self-referential instruction set architecture of the observer (Observer ISA)!**
+The answer is extraordinary: **FRACTRAN**, the minimalist rational programming language discovered by John Horton Conway in 1987, is no mere mathematical curiosity—within this book's computational observer model, **it is the assembly language in which the pure rational cosmos keeps its one-dimensional Abelian squared-norm ledger; and the moment we lift its carrier from positive scalar integers $\mathbb{Z}_+$ to four-component integral spinors on the ternion three-sphere $\mathbb{T}_3$, the resulting non-Abelian $\Omega\text{-FRACTRAN}$ sheds the flag-prime tax on word order to become the native self-referential instruction set architecture of the observer (Observer ISA)!**
 
 ---
 
@@ -87,7 +87,7 @@ $$
 \mathcal{Q} \;=\; \Bigl(\mathbf{A}_1\mathbf{B}_1^{-1},\; \mathbf{A}_2\mathbf{B}_2^{-1},\; \dots,\; \mathbf{A}_k\mathbf{B}_k^{-1}\Bigr) \in \bigl(\mathbb{H}(\mathbb{Q})^\times\bigr)^k, \qquad \mathbf{B}_i^{-1} = \frac{\overline{\mathbf{B}_i}}{\lVert\mathbf{B}_i\rVert^2},
 $$
 
-firing the first rule with $\mathbf{\Psi}' = \mathbf{\Psi}\cdot\mathbf{A}_i\mathbf{B}_i^{-1} \in \mathbb{Z}^4$ (or $\mathcal{H}(\mathbb{Z})$) eliminates the flag-prime tax at one stroke, birthing our model's full-rank three-dimensional observer ISA **$\Omega\text{-FRACTRAN}$**!
+firing the first rule with $\mathbf{\Psi}' = \mathbf{\Psi}\cdot\mathbf{A}_i\mathbf{B}_i^{-1} \in \mathbb{Z}^4$ (or $\mathcal{H}(\mathbb{Z})$) eliminates the flag-prime tax on word order at one stroke, birthing our model's full-rank three-dimensional observer ISA **$\Omega\text{-FRACTRAN}$**!
 
 ### 38.14.2.2 Exact Audit: A Single Prime $p = 5$ Carries Its Own Non-Abelian Causal Stack {#sec-ch38-14-2-2}
 

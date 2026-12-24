@@ -30,7 +30,7 @@
 
 ## 38.16.2 恒定信息速率 $\mathcal{R}_\Omega \equiv 1$ 与各向同性零根号凯莱有理引力钟慢 {#sec-ch38-16-2}
 
-为什么质量越大的区域，观察者的时间流速越慢？从“观察者总信息处理速率恒定”与各向同性有理参数化出发，史瓦西引力钟慢的平方根当场化为一个参数的纯有理分式：
+为什么质量越大的区域，观察者的时间流速越慢？从“观察者总信息处理速率恒定”与各向同性有理参数化出发，史瓦西引力钟慢的平方根当场被坐标吸收，钟慢率化为坐标参数的纯有理分式：
 
 1. **总信息速率 $\mathcal{R}_\Omega \equiv 1$ 的三向可加单位分账**：受富比尼—施图迪正交记录串行计数上界 $N \le \frac{4ET}{\pi\hbar}$（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 3 款 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)）以及有理圆周保真—展度归一律 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与有理舒尔配方法（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1–2 款）锚定，每位观察者在每一拍底层主频内的总有理处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$。将球对称静态真空外部史瓦西固有时线元除以 $c^2 dt^2$，立即化成严格守恒的**三向可加单位带宽账本**：
 
@@ -53,7 +53,7 @@
 **恒定总速率 $\mathcal{R}_\Omega \equiv 1$ 三向分账与内部时钟齿轮减速实验卡（`constant-bandwidth-cayley-clock-gear`）。** 在复合态 $(\mu = \frac{1}{3},\; \beta_{\mathrm{loc}}^2 = \frac{2}{5})$ 下，品红关系弧自中央团簇连向无腿球，右侧三段叠柱将青色 $\kappa_{\mathrm{self}} = \frac{3}{20}$、紫色 $\kappa_{\mathrm{kin}} = \frac{1}{10}$ 与品红 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 封顶于墨色单位框 $\mathcal{R}_\Omega \equiv 1$；拖动琥珀色辐条手柄转动外圈紫色主飞轮（$\nu_0 = 1$），内圈青色固有时齿轮按 $\Delta\tau/\Delta t = \sqrt{3/20} \approx 0.3873$ 同步放缓（文末完整实验室可自由切换四档 $\mu$ 与悬停／运动模式；由 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`rational_schur_complete`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete)、[`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) 与 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound) 锁定）。
 :::
 
-3. **外尔—爱丁顿各向同性坐标下的零根号凯莱有理钟慢**：在面积半径 $r$ 下，从二次带宽 $1 - r_s/r$ 回到一阶线性钟慢比 $\Delta\tau/\Delta t = \sqrt{1 - r_s/r}$，对多数有理 $r_s/r$ 会出现无理平方根。然而只要换用消除径向与横向切板畸变的**外尔—爱丁顿各向同性史瓦西半径 $R$**（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条），引入有理各向同性质量负载参数
+3. **外尔—爱丁顿各向同性坐标下的零根号凯莱有理钟慢**：在面积半径 $r$ 下，从二次带宽 $1 - r_s/r$ 回到一阶线性钟慢比 $\Delta\tau/\Delta t = \sqrt{1 - r_s/r}$ 在一般的有理 $r_s/r$ 处会引入无理平方根。然而只要换用消除径向与横向切板畸变的**外尔—爱丁顿各向同性史瓦西半径 $R$**（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条），引入有理各向同性质量负载参数
 
    $$
    \mu \;:=\; \frac{r_s}{4R} \;=\; \frac{GM}{2Rc^2} \;\in\; \mathbb{Q} \cap [0, 1] \qquad \left(R \ge \frac{r_s}{4},\quad r = R(1 + \mu)^2\right),
@@ -65,7 +65,7 @@
    \kappa_{\mathrm{self}}(\mu) \;=\; 1 - \frac{4\mu}{(1 + \mu)^2} \;=\; \frac{(1 + \mu)^2 - 4\mu}{(1 + \mu)^2} \;=\; \left(\frac{1 - \mu}{1 + \mu}\right)^2 \quad \Longrightarrow \quad \frac{\Delta\tau}{\Delta t}\bigg|_{\kappa_{\mathrm{kin}}=0} \;=\; \frac{1 - \mu}{1 + \mu} \;\in\; \mathbb{Q} \cap [0, 1]!
    $$
 
-   两重代数精妙跃然纸上：
+   根号并未消失，而是收进了 $\mu$：在有理的 $\frac{r}{r_s} > 1$ 处，$\mu$ 有理当且仅当悬停钟慢率有理，也即 $\frac{r}{r_s} = \frac{1}{1 - X^2}$，其中 $X \in \mathbb{Q} \cap (0, 1)$ 正是该钟慢率；而 $\frac{r}{r_s} = \frac{3}{2}$ 处 $\mu = 2 - \sqrt{3}$，钟慢率为 $\frac{1}{\sqrt{3}}$（`手工推导`）。两重代数精妙跃然纸上：
 
    - 当 $\mu = p^2/q^2$ 取自非零齐次整数对 $(p, q)$ 时，$\frac{1 - \mu}{1 + \mu} = \frac{q^2 - p^2}{p^2 + q^2} = \operatorname{cayleyX}(p, q)$ 且 $\sqrt{\kappa_{\mathrm{mass}}} = \frac{2\lvert pq\rvert}{p^2 + q^2} = \lvert\operatorname{cayleyY}(p, q)\rvert$，字面上正是 [@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1 款的凯莱单位圆定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)；
    - 更进一步，由于多项式恒等式 $(1 - \mu)^2 + 4\mu = (1 + \mu)^2$ 对**任意有理数 $\mu \in \mathbb{Q} \cap [0, 1]$**（乃至 $\mu = \frac{1}{3}$ 或 $\mu = \frac{1}{2}$ 这类非平方有理数，此时 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 或 $\frac{8}{9}$ 非有理平方）恒等成立，一阶固有时流速比 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu}$ 与非零负载（$\mu > 0$）下的面积半径比 $\frac{r}{r_s} = \frac{(1+\mu)^2}{4\mu}$ 依然保持 **$100\%$ 零根号精确分数**：
@@ -197,7 +197,7 @@
 ::: {.remark #rem-ch38-isotropic-schwarzschild-optical-metric-literature title="各向同性史瓦西坐标、戈登有效光学折射率度规、量子速度界、贝肯斯坦全息界与开放边界"}
 **文献结果，未在本书形式化（兼列开放问题边界）。** 本节恒定信息速率与凯莱有理引力模型对接的经典文献及未决物理问题划界如下：
 
-1. **史瓦西外部解与外尔—爱丁顿各向同性坐标**：球对称真空外解由 K. Schwarzschild（*Sitzungsber. Preuss. Akad. Wiss. Berlin*, 189–196, 1916）导出；将径向坐标经 $r = R\bigl(1 + \frac{r_s}{4R}\bigr)^2$ 化为空间共形平直并消除时间分量平方根的各向同性坐标由 H. Weyl（*Ann. Phys.* **359**, 117–145, 1917）与 A. S. Eddington（*Space, Time and Gravitation*, Cambridge Univ. Press, 1920；*The Mathematical Theory of Relativity*, 1923）确立；
+1. **史瓦西外部解与外尔—爱丁顿各向同性坐标**：球对称真空外解由 K. Schwarzschild（*Sitzungsber. Preuss. Akad. Wiss. Berlin*, 189–196, 1916）导出；将径向坐标经 $r = R\bigl(1 + \frac{r_s}{4R}\bigr)^2$ 化为空间共形平直并使悬停钟慢率成为有理分式 $\frac{1-\mu}{1+\mu}$ 的各向同性坐标由 H. Weyl（*Ann. Phys.* **359**, 117–145, 1917）与 A. S. Eddington（*Space, Time and Gravitation*, Cambridge Univ. Press, 1920；*The Mathematical Theory of Relativity*, 1923）确立；
 2. **戈登光学度规与引力有效折射率光线偏折**：将弯曲时空中的零测地传播等价映射为有效折射率介质光学的框架源于 A. S. Eddington（1920）与 W. Gordon（*Ann. Phys.* **377**, 421–456, 1923），其各向同性折射率 $n(R) = \frac{(1 + \mu)^3}{1 - \mu} = 1 + \frac{2GM}{Rc^2} + O(R^{-2})$ 经费马—惠更斯波前原理导出广义相对论的一阶光线偏折角 $\Delta\varphi_{\mathrm{GR}} = \frac{4GM}{bc^2}$；保留完整的 $n(R)$ 时，下一项是 $+\frac{15\pi}{4}\bigl(\frac{GM}{bc^2}\bigr)^2$（C. R. Keeton & A. O. Petters，*Phys. Rev. D* **72**, 104006, 2005，arXiv:gr-qc/0511019，式 (24)–(25)），而且对每个有限的 $b > \frac{3\sqrt{3}\,GM}{c^2}$，偏折角都严格大于 $\frac{4GM}{bc^2}$（`手工推导`：记 $\varepsilon = \frac{r_s}{b}$，令 $Y$ 为 $z = y\sqrt{1-y}$ 在 $0 \le y < \frac{2}{3}$ 上的反函数，其中 $y = \frac{r_s}{r}$，光线从 $y = 0$ 到转折点再返回，共扫过 $2\int \frac{dy}{\sqrt{\varepsilon^2 - y^2 + y^3}}$，代入 $y\sqrt{1-y} = \varepsilon\sin\theta$，便知偏折角等于 $2\int_0^{\pi/2} Y^{\prime}(\varepsilon\sin\theta)\,d\theta - \pi$；拉格朗日反演给出 $Y^{\prime}(z) = 1 + z + \frac{15}{8}z^2 + \cdots$，它在 $0 \le z < \frac{2}{3\sqrt{3}}$ 上收敛且各项系数均为正，代入前两项恰得 $\frac{4GM}{bc^2}$）；
 3. **量子速度极限与全息熵饱和上限**：正交态演化速率上界见 L. Mandelstam & I. Tamm（*J. Phys. USSR* **9**, 249–254, 1945）与 N. Margolus & L. B. Levitin（*Physica D* **120**, 188–195, 1998）；边界面积信道饱和上限见 J. D. Bekenstein（*Phys. Rev. D* **7**, 2333, 1973；**23**, 287, 1981）、G. 't Hooft（1993）与 L. Susskind（*J. Math. Phys.* **36**, 6377, 1995）；
 4. **显式开放边界**：从离散三元比较与恒定信息速率公设不借连续流形输入而严格导出完整 $3+1$ 维洛伦兹爱因斯坦场方程及黑洞视界量子信息幺正性，仍属本书正式立案的开放问题（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
