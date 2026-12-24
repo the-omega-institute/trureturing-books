@@ -367,7 +367,7 @@ $$
 D\cap(X+Y)=D,\qquad (D\cap X)+(D\cap Y)=\{0\}.
 $$
 
-Once the oblique line is admitted, intersection and sum no longer distribute, and the Boolean calculus breaks down. Linear subspaces still form a modular lattice, but one with no orthocomplement, so the orthomodular structure of quantum logic does not carry over either; the reason is given in [Section 19.7](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open) (`manual derivation`). The eight-element kernel obeys classical logic precisely because it uses only independent coordinate switches.
+Once the oblique line is admitted, intersection and sum no longer distribute, and the Boolean calculus breaks down. Linear subspaces still form a modular lattice, but one with no orthocomplement: by [@thm-om-appd-orthocomplement-classification], no space of dimension above $2$ over a finite field has one, and here the dimension is $3$ (the modular law and this substitution are `manual derivation`). The orthomodular structure of quantum logic therefore does not carry over either; see [Section 19.7](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open). The eight-element kernel obeys classical logic precisely because it uses only independent coordinate switches.
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="Attribution and Layers of Evidence"}
