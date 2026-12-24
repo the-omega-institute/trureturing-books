@@ -865,7 +865,7 @@ The table places the five problems alongside the readings from the finite models
 **Finite results.**
 
 - Pinching in a fixed basis preserves diagonal entries and multiplies off-diagonal entries by $1-\eta$. The squared trace follows entry by entry. For a normalized density operator, $\mathcal P+S=1$ follows from the definition of linear entropy $S=1-\mathcal P$. The Bell-seed complementarity circle is an identity in the pinching strength. See [§39.13.1](#sec-ch39-43-1).
-- At half pinching, the diagonal readings and purity do not determine positivity of the partial transpose. At full pinching, the first-order change in purity loss does not determine the first-order change in modular energy. See [@prop-ch39-world-operator-cut-readout] and [@prop-ch39-world-operator-modular-response].
+- At half pinching, the diagonal readings and purity do not determine positivity of the partial transpose. At full pinching, once the occupied populations take at least three distinct values, the first-order change in purity loss does not determine the first-order change in modular energy. See [@prop-ch39-world-operator-cut-readout] and [@prop-ch39-world-operator-modular-response].
 - For eight equally likely Walsh states pinched in the computational basis, the optimal single-shot discrimination probability is $1-7\eta/8$. With random phase flips, exact recovery from full pinching requires eight distinguishable classical records. With a quantum register and joint decoding, dimension three is necessary and sufficient for reversible pinching at $0<\eta\le 1$. See [§39.13.2](#sec-ch39-43-2).
 
 The table compares standard quantum mechanics, classical general relativity, and the world-operator model (MODEL) to identify the remaining physical assumptions.
