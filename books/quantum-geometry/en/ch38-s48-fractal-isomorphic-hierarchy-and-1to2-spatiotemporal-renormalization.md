@@ -524,7 +524,29 @@ In the oriented coordinates, feasibility means that the dot product of the margi
 The full proof is checked by the Lean kernel.
 :::
 
-The restriction applies to reachable rectangles with or without complementary directions. Equal margin gaps allow distinct probe coordinates.
+The ordering result applies to reachable rectangles with or without complementary directions. Within a class of equal gaps, the next question is how close the optimal coordinates can be.
+
+::: {.theorem #thm-ch38-cooperative-fill-balanced-probe lean="D5/S3/Combinatorics/Polycubes/BalancedFillProbe.balanced_fill_probe" title="Optimal probes balance axes with equal margin gaps"}
+In the wall-free rectangular model above with whole source blocks, a feasible direction, and $D\ge k$, fix any nondecreasing order of the bilateral margin gaps. At each natural radius $r$, there is a nonnegative nondecreasing probe attaining $P(r)$ with $|y_i-y_j|\le 2$ whenever $w_i=w_j$. Its minimum score $M$ gives the same exact threshold $2(r+1)D+M\le 2n+kr$ for the existence of an admissible source family at nearest coarse distance exactly $D$ that fills by tick $n$.
+:::
+
+::: {.proof}
+Among nonnegative, nondecreasing probes that maximize the score, choose one with the least sum of squared indices in the aligned coordinates. On equal-gap axes whose score coordinates differ by more than two, add two to the smaller and subtract two from the larger. Choose the last occurrence of the smaller level and the first occurrence of the larger level, so neither move breaks the order. Swapping the two aligned direction signs preserves feasibility. Any sign whose score decreases under the move has an exchanged sign with a score at the original probe at most the new score. Thus the minimum cannot fall, while the sum of squares strictly decreases.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-balanced-sharp lean="D5/S3/Combinatorics/Polycubes/BalancedFillProbe.result" title="Equality on tied axes can miss the optimum"}
+For a reachable rectangle with $D\ge k$, requiring equal coordinates within every margin-gap class can reduce the maximum score over the full parity grid.
+:::
+
+::: {.proof}
+Take the radius-two rectangle with left margins $(1,1,1,1)$, right margins $(2,2,3,3)$, and nearest distance $D=8$. The direction with just the two heavier signs positive bounds the score by $4-y_0-y_1$. The two directions with both lighter signs and exactly one heavier sign positive have average dot product $y_0+y_1$, another upper bound. Their minimum is at most two, and the probe $(0,2,2,2)$ has minimum dot product exactly two. If the two lighter coordinates agree, their sum is a multiple of four and the bound drops to at most zero. The zero probe attains that restricted score.
+
+The full proof is checked by the Lean kernel.
+:::
+
+A manual derivation of the first tick uses width three. Substituting the unrestricted score into the exact timing inequality gives $50\le 2n+8$. Thus some admissible whole-source configuration with nearest distance eight fills by tick $n$ exactly when $n\ge 21$. Inserting the restricted score zero instead would give twenty.
 
 For example, take $L=(1,3,0)$, $R=(3,1,4)$ and $D=9$. The first two axes are bilateral and each has gap two. The third has one-sided capacity four. The feasible bilateral direction must choose the larger margin on both axes, since choosing a smaller one lowers total capacity to at most eight. At radius one the aligned score probe $(1,1)$ gives $M=2$. The exact inequality at width two is $38\le 2n+2$, so the first full-coverage tick is 18.
 

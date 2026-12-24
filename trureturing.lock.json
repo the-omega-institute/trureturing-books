@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a53284bcfbe1796713bd87b116d5c4f85b72d1a4",
-  "pinned_at": "2026-12-24T04:04:55Z",
+  "commit": "1590d03294793a9d482e37f543c1dd3b0af0b4e4",
+  "pinned_at": "2026-12-24T05:06:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11553,6 +11553,32 @@
       "line": 539,
       "signature": "theorem rooted_reconstruction (q : {q : Perm X // (∀ x, q x ≠ x) ∧ ∀ c ∈ q.cycleFactorsFinset, Even c.support.card}) : forward (recover q) = q ∧ ∀ x, (recover q).1.val x = (if cyclePhase q.val x then q.val x else q.val⁻¹ x) ∧ (recover q).2.val x = (if cyclePhase q.val x then q.val⁻¹ x else q.val x)"
     },
+    "D5/S3/Combinatorics/Polycubes/BalancedFillProbe.balanced_fill_probe": {
+      "module": "D5/S3/Combinatorics/Polycubes/BalancedFillProbe",
+      "name": "D5.S3.Combinatorics.Polycubes.BalancedFillProbe.balanced_fill_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:5010553a6f273aac4e0ed574c69f1b0a7dcc8fc0a02156fa9fd41bca573cfb3f",
+      "line": 242,
+      "signature": "theorem balanced_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ (∀ i j, marginGap left right i = marginGap left right j → alignedCoordinate t j ≤ alignedCoordinate t i + 2) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/BalancedFillProbe.result": {
+      "module": "D5/S3/Combinatorics/Polycubes/BalancedFillProbe",
+      "name": "D5.S3.Combinatorics.Polycubes.BalancedFillProbe.result",
+      "kind": "theorem",
+      "statement_id": "sha256:5010553a6f273aac4e0ed574c69f1b0a7dcc8fc0a02156fa9fd41bca573cfb3f",
+      "line": 441,
+      "signature": "theorem result : Not claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.lattice_tiling": {
       "module": "D5/S3/Combinatorics/Polycubes/BareChair",
       "name": "BareChair.lattice_tiling",
@@ -11971,7 +11997,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/OrderedFillProbe",
       "name": "D5.S3.Combinatorics.Polycubes.OrderedFillProbe.ordered_fill_probe",
       "kind": "theorem",
-      "statement_id": "sha256:cf5d19b6e887f73d15499e3cfe058545c323d42c8b20d9c70c57dbe58770d6bd",
+      "statement_id": "sha256:2a9593de6e903391a60260ee3d4e720de0c0ce571adab0f707fb40511ed5cc31",
       "line": 381,
       "signature": "theorem ordered_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ≤ 2*n+(bilateralAxes left right).card*(r : ℤ)",
       "axioms": [
