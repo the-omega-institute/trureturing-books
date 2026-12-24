@@ -13552,6 +13552,19 @@
         "propext"
       ]
     },
+    "D5/S3/Factorization/PowerTwoDifferenceSquare.isSquare_two_pow_pow_sub_iff": {
+      "module": "D5/S3/Factorization/PowerTwoDifferenceSquare",
+      "name": "D5.S3.Factorization.PowerTwoDifferenceSquare.isSquare_two_pow_pow_sub_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d0061a250510791f9765ede84fda8ada41269be6ac2428b23083f8ca57e85d5e",
+      "line": 376,
+      "signature": "theorem isSquare_two_pow_pow_sub_iff (d L : ℕ) (hd : 1 ≤ d) : IsSquare ((2 ^ d : ℤ) ^ L - (2 ^ d - 1) ^ L) ↔ L ≤ 1 ∨ (d = 3 ∧ L = 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Factorization/PrimeLogIndependence.prime_log_indep": {
       "module": "D5/S3/Factorization/PrimeLogIndependence",
       "name": "D5.S3.Factorization.PrimeLogIndependence.prime_log_indep",
