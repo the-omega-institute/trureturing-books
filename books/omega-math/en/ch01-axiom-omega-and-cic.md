@@ -607,28 +607,22 @@ First, **a raw `axiom` provides zero guarantee of consistency and explodes to `F
 
 Second, **an axiom that supplies data without an implementation can block computation**. With `axiom n : Nat`, a `match` on `n` has no constructor to inspect, so the kernel's $\iota$-reduction gets stuck at that match and the code generator has no value for `n`. The compiler can erase proofs in `Prop`. The subtype value below pairs `42` with an axiomatic proof `h`. Its `.val` projection yields `42` under both kernel reduction and compiled evaluation.
 
-```lean
-axiom n : Nat
-#reduce (match n with | 0 => 0 | Nat.succ k => k)
+| Axiom declaration | Term evaluated | Result |
+| :--- | :--- | :--- |
+| `axiom n : Nat` | Match on $n$ with $0\mapsto 0$ and $\operatorname{succ}k\mapsto k$ | `#reduce` stops at the match on $n$ and yields no numeral |
+| `axiom h : 42 = 42` | The `.val` projection of $\langle 42,h\rangle:\{k:\mathbb N\mid k=42\}$ | `#eval` yields $42$ |
 
-axiom h : 42 = 42
-#eval (⟨42, h⟩ : {k : Nat // k = 42}).val
-```
+A structure can collect the operations and their individual certificates, so that each theorem depends explicitly on the certificates it takes as input. The schematic `class OmegaSpace` tabulated below takes a type $M$ as its parameter and illustrates Law I and some of the reading conditions in Law II. Write $[x,y,z]$ for `triad x y z` and $\kappa(x,y)$ for `kappa x y`. Each condition holds for all points of $M$.
 
-A structure can collect the operations and their individual certificates, so that each theorem depends explicitly on the certificates it takes as input. The schematic `class OmegaSpace` below illustrates Law I and some of the reading conditions in Law II.
-
-```lean
-class OmegaSpace (M : Type) where
-  triad       : M → M → M → M
-  kappa       : M → M → QRat
-  idemp_left  : ∀ x z, triad x x z = z
-  idemp_right : ∀ x z, triad x z z = x
-  assoc_triad : ∀ x y z u v, triad (triad x y z) u v = triad x y (triad z u v)
-  kappa_refl  : ∀ x, kappa x x = QRat.one
-  kappa_symm  : ∀ x y, kappa x y = kappa y x
-  kappa_inv_r : ∀ x y u v, kappa (triad x u v) (triad y u v) = kappa x y
-  kappa_inv_l : ∀ x y u v, kappa (triad u v x) (triad u v y) = kappa x y
-```
+| Field | Content |
+| :--- | :--- |
+| `triad` | Ternary operation $M\to M\to M\to M$ |
+| `kappa` | Rational reading $M\to M\to$ `QRat` |
+| `idemp_left`, `idemp_right` | $[x,x,z]=z$, $[x,z,z]=x$ |
+| `assoc_triad` | $[[x,y,z],u,v]=[x,y,[z,u,v]]$ |
+| `kappa_refl`, `kappa_symm` | $\kappa(x,x)=1$ (that is, `QRat.one`), $\kappa(x,y)=\kappa(y,x)$ |
+| `kappa_inv_r` | $\kappa([x,u,v],[y,u,v])=\kappa(x,y)$ |
+| `kappa_inv_l` | $\kappa([u,v,x],[u,v,y])=\kappa(x,y)$ |
 
 This interface guarantees exactly the fields it lists. Take the eight-element quaternion group $Q_8 = \{\pm 1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$ with transfer $[x,y,z]=xy^{-1}z$ and constant reading $\kappa(x,y)=1$. The group identities give cancellation and associativity. The constant reading meets the remaining fields and even gives the nonnegative Gram form $(\sum_i c_i)^2 \ge 0$, while $\mathbf{i}\mathbf{j}\neq\mathbf{j}\mathbf{i}$. Yet $\kappa(1,-1)=1$ and the reading cannot approach zero. A full model needs separate evidence for separation, nonnegativity, Gram positivity, zero-reaching, and noncommutativity, together with a specified class of structures for the minimality claim.
 

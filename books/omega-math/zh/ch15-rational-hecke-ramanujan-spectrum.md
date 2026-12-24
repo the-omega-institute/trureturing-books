@@ -163,7 +163,7 @@ s_k+c_1s_{k-1}+\cdots+c_{k-1}s_1+kc_k=0,
 \qquad 1\le k\le d
 $$
 
-递归恢复各系数；$k=1$ 时中间的和为空。源码中的 [`power_sums_determine_split_characteristic_polynomial`](trureturing:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean)（[冻结状态片](trureturing:Golden/Frozen/state/D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean.json)） 已证明：特征零域上，两个各含 $d$ 项、按重数枚举的谱若前 $d$ 个正阶幂和相同，其首一分裂多项式便相同；同模块的 [`matrix_charpoly_eq_of_spectral_power_sums_eq`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.matrix_charpoly_eq_of_spectral_power_sums_eq) 对特征多项式各按这样的谱分裂的两个 $d$ 阶矩阵，直接推出两个特征多项式相同。此处另由自伴谱定理把迹化为这些幂和，再手工用 $\gcd(P,P')=1$ 判定单重性；这两步不属于所引声明。
+递归恢复各系数；$k=1$ 时中间的和为空。源码中的 [`power_sums_determine_split_characteristic_polynomial`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.power_sums_determine_split_characteristic_polynomial) 已证明：特征零域上，两个各含 $d$ 项、按重数枚举的谱若前 $d$ 个正阶幂和相同，其首一分裂多项式便相同；同模块的 [`matrix_charpoly_eq_of_spectral_power_sums_eq`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.matrix_charpoly_eq_of_spectral_power_sums_eq) 对特征多项式各按这样的谱分裂的两个 $d$ 阶矩阵，直接推出两个特征多项式相同。此处另由自伴谱定理把迹化为这些幂和，再手工用 $\gcd(P,P')=1$ 判定单重性；这两步不属于所引声明。
 
 对每个 $d\ge2$，少一阶则不能对所有这样的矩阵统一判定，甚至把谱限制在 $[1,3]$ 也不行。最小算例是 $C=\operatorname{diag}(2+1/\sqrt2,2-1/\sqrt2)$ 与 $D=2I_2$：二者迹都为 $4$，但只有 $C$ 单重。一般情形令 $0\le j<d$，取
 
