@@ -21,7 +21,7 @@
 
 3. **单纯上边缘一阶与二阶复合幂零及恰当一上链闭合回路零和定律**（[`d1_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0)、[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）：在任意顶点域 $V$ 与满足交换群定律的 $(A, +)$ 上，恒有 $(d_1(d_0 f))(x, y, z) = 0_A$、$(d_2(d_1 e))(x, y, z, w) = 0_A$，且 $d_0 f$ 沿任意共享基点 $\mathrm{base} \in V$ 的闭合顶点链求和恒等于 $0_A$；
 
-4. **正交半步三射线四分之一正曲率格拉姆余量**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：在有理比等价关系下，整四元数三元组 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$。
+4. **正交半步三射线四分之一格拉姆余量**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：在有理比等价关系下，整四元数三元组 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$、$q_{1/2} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$。
 :::
 
 ::: proof
