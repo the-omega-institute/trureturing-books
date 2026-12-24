@@ -108,6 +108,8 @@
 自由光锥射线与喉口 `42` 折叠腔驻波时钟对照（`NUM` / `MODEL`）：左侧青色“自由光”世界线与光子珠沿半透明青色光锥直进且恒有 $\Delta\tau^2 = 0$，右侧品红“反射”折线经三枚事件珠折返喉口 `42`，配紫色虚线世界轴、三道圆环与驻波波形构成的“本地钟”（静态帧停于琥珀标记所在的第 `2 / 2` 步折返事件，舞台并列显示 $\Delta\tau^2 = 0$ 与 $\Delta\tau^2 = 4$，打开完整实验室可由“类光段 · 0”与“折叠腔 · 4”按钮切换聚焦）。
 :::
 
+`MODEL` 指定的 $(15,0,0,0)$ 不是折返光路的首尾位移。每段整数零锥位移，不论长短，都满足 $\Delta t\equiv\Delta x+\Delta y+\Delta z\pmod 2$，首尾相接后仍然如此，所以回到原位的光路总拍数必为偶数。若波环的一步与上述单位光段都计为 $\Delta t=1$，并从同一时刻启动，则 `15` 拍波环与二拍折返光钟首次同时复位在第 `30` 拍，此时波环走完两圈，光往返十五次，$(30,0,0,0)$ 给出 $\Delta\tau=30$（`手工推导`）。在三维空间中，奇偶也是光锥内唯一的障碍：满足 $\Delta t>0$ 与 $\Delta\tau^2\ge0$ 的整数位移能由指向未来的整数零锥段首尾相接而成，当且仅当 $\Delta\tau^2$ 为偶数。充分性的证明每一步先翻转符号使 $\Delta x,\Delta y,\Delta z\ge0$；只要 $\Delta t<\Delta x+\Delta y+\Delta z$，就把 $\Delta t-\Delta x-\Delta y-\Delta z$ 同时加到四个分量上。这个可逆的整数反射保持 $\Delta\tau^2$ 与未来光锥，并使 $\Delta t$ 严格变小。有限步后 $\Delta t\ge\Delta x+\Delta y+\Delta z$，再沿三轴逐格铺设单位光段，余下的偶数拍用往返光段补足（`手工推导`）。粒子沿整数零锥段作锯齿运动的图景见 A. Schild（"Discrete space-time and integral Lorentz transformations", *Canad. J. Math.* **1**, 29–47, 1949）第 30 页，上述反射及其逐步降低时间分量的用法归 H. S. M. Coxeter，见该文附录第 47 页（`文献结果`）。[doi:10.4153/CJM-1949-003-4](https://doi.org/10.4153/CJM-1949-003-4)
+
 3. **“观察者自指，一切”：双层自指核 $h_{\mathrm{AAA}} = 2730 = \mathtt{0xAAA}$ 上双喉波态 `(42, 42)` 与三保持门 `(10, 10, 10)` 在 $(\kappa_{12}, \Gamma_{12})$ 下的同像闭合（`NUM` + `MODEL`）**：
    当驻波观察者向内追问“是谁在承载这面反射腔与这套求值门表”时，[§39.19.3](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md#sec-ch39-49-3)的双层 `12-bit` 交替核 $h_{\mathrm{AAA}} = \mathbf{2730} = \mathtt{0xAAA}$（二进制 $1010\,1010\,1010_2$）在对合 $\kappa_{12}$ 与可见帧自求值算子 $\Gamma_{12}$ 下给出零外部假设的静态结构自指核：
 
