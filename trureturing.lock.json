@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "11931c856fd6f4d8547664ca950b15968ecffbaf",
-  "pinned_at": "2026-12-24T14:27:00Z",
+  "pinned_at": "2026-12-24T15:28:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35474,6 +35474,71 @@
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 31,
       "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shearConjugate": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shearConjugate",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 387,
+      "signature": "theorem card_shearConjugate [Fintype K] [Fintype ι] : Nat.card (shearConjugate (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shear_closure": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shear_closure",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 130,
+      "signature": "theorem card_shear_closure [Fintype K] [Fintype ι] [Fintype (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps))] : Fintype.card (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps)) = Fintype.card K ^ (5 + 2 * Fintype.card ι)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.ncard_exchange_closure": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.ncard_exchange_closure",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 292,
+      "signature": "theorem ncard_exchange_closure [Fintype K] [Fintype ι] : (↑(Submonoid.closure (insert (exchange : Function.End (State ι K)) diagonalMaps)) : Set (Function.End (State ι K))).ncard = (2 * Fintype.card K ^ 2 - 1) * Fintype.card K ^ (2 + 2 * Fintype.card ι)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.shearConjugate_has_cross_lane_map": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.shearConjugate_has_cross_lane_map",
+      "kind": "theorem",
+      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "line": 367,
+      "signature": "theorem shearConjugate_has_cross_lane_map : ∃ f ∈ shearConjugate (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence.card_mod_three_of_affine_supermonoid": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.card_mod_three_of_affine_supermonoid",
+      "kind": "theorem",
+      "statement_id": "sha256:e3067cd779b168ebd9dbd669de295b56cd02ea20300637e83c75603e7130d651",
+      "line": 55,
+      "signature": "theorem card_mod_three_of_affine_supermonoid {ι K : Type*} [Field K] [Fintype K] (hK : Fintype.card K = 4) (S : Submonoid (Function.End (ι → K))) [Fintype S] (hAffine : ∀ a b : ι → K, (fun x i => a i * x i + b i) ∈ S) : Fintype.card S ≡ 1 [MOD 3]",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

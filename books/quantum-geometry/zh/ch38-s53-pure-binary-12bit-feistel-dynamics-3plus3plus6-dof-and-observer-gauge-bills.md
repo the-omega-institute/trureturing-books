@@ -144,7 +144,7 @@ $$
 :::
 
 2. **第二道账单——翻转带宽与固有时引力帧率税（想什么对外规范隐身，翻多猛对外引力显影，`NUM` + `MODEL`）**：
-   即便观察者严格遵守双射异或改位 $\Delta \in \{0,\dots,63\}$，不同改位掩码需要同时扳动的物理开关数目——即 `6-bit` 汉明权重 $\operatorname{wt}_{\mathrm{H}}(\Delta) \in \{0,\dots,6\}$——也截然不同。如[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)与[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)所建立，恒定总信息处理速率的观察者每窗口拥有有限总翻转预算 $B$（取双 `Chair7` 基准窗口预算 $B = 14$）：每拍除了维持 `1` 单位基础因果步进外，内部每多翻转 `1` 个自指比特就要分走 `1` 份翻转带宽，导致对外可刷新的固有时帧数 $\Delta\tau(B,\Delta) := \lfloor B / (1 + \operatorname{wt}_{\mathrm{H}}(\Delta))\rfloor$ 随改位强度阶梯式跌落（`NUM`）：
+   即便观察者严格遵守双射异或改位 $\Delta \in \{0,\dots,63\}$，不同改位掩码需要同时扳动的物理开关数目——即 `6-bit` 汉明权重 $\operatorname{wt}_{\mathrm{H}}(\Delta) \in \{0,\dots,6\}$——也截然不同。沿用[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)与[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)的恒定总信息处理速率前提，本节设观察者每窗口拥有有限总翻转预算 $B$（取双 `Chair7` 基准窗口预算 $B = 14$）：每拍除了维持 `1` 单位基础因果步进外，内部每多翻转 `1` 个自指比特就要分走 `1` 份翻转带宽，导致对外可刷新的固有时帧数 $\Delta\tau(B,\Delta) := \lfloor B / (1 + \operatorname{wt}_{\mathrm{H}}(\Delta))\rfloor$ 随改位强度阶梯式跌落（预算与计价约定属 `MODEL`，取整数值属 `NUM`）：
 
    $$
    \begin{aligned}
