@@ -331,6 +331,16 @@ $$
 
 [^weighted-voting-capacity-update]: Jochen Staudacher, Felix Wagner, and Jan Filipp. 2022. “Dynamic Programming for Computing Power Indices for Weighted Voting Games with Precoalitions.” *Games* 13 (1), article 6. [10.3390/g13010006](https://doi.org/10.3390/g13010006).
 
+固定探点配置后，递推可以复用相邻的容量状态。每组的成本在低位轴数的两侧分别为仿射式。间隙为正时，按需求值除以该间隙的余数分行。扣除仿射项后，尚未填满需求的各项化为同一行上的滑动最小值。已经填满需求的各项共用需求为零时的尾部成本，取最小允许计数即可。
+
+::: {.theorem #thm-ch38-cooperative-fill-cost-table lean="D5/S3/Combinatorics/Polycubes/RemainderFillCost.fastCosts_spec" title="滑动最小值给出的固定探点成本表"}
+设有 $n$ 组，最低坐标非负，低位轴数不超过该组的轴数。每条余数行的两次分块扫描，对 $0\le t\le T$ 的每个需求都有一项，保存与逐组递推相同的最小成本或不可达结果。整张表各趟扫描与合并的位置访问次数至多为 $(9n+1)(T+1)$。
+:::
+
+裁剪后的窗口需要末块的前缀最小值。窗口跨过分块边界时，再取前一块的后缀最小值。扫描与合并在每个位置只做有限个固定的算术操作。零间隙时需求不变，取零个正符号即可。这个上界计数一个固定探点配置的需求位置。每组的余数行索引另用至多 $T+1$ 项。寻找最优探点配置和整数位复杂度仍是开放问题。[Lemire，第 2 节](https://arxiv.org/pdf/cs/0610046v5#page=3) 介绍了 van Herk 与 Gil–Werman 的普通窗口分块扫描。[^running-minimum-literature]
+
+[^running-minimum-literature]: Daniel Lemire. 2006. “Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element.” [arXiv:cs/0610046v5](https://arxiv.org/abs/cs/0610046v5)。
+
 对任意固定的无墙粗粒矩形、目标块及可达的最近距离 $D\ge k$，整块源模型的有界边长修正都有最终周期。沿用凸包速率 $\rho=D-k/2+\delta/2$ 和最优首次满铺时刻 $F_b$。
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="边长修正的最终周期性"}

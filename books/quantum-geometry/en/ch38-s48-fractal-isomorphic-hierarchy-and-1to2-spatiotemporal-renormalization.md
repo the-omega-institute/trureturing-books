@@ -331,6 +331,16 @@ Swapping signs within a group preserves capacity. Assigning positive signs to th
 
 [^weighted-voting-capacity-update]: Jochen Staudacher, Felix Wagner, and Jan Filipp. 2022. “Dynamic Programming for Computing Power Indices for Weighted Voting Games with Precoalitions.” *Games* 13 (1), article 6. [10.3390/g13010006](https://doi.org/10.3390/g13010006).
 
+The recurrence for a fixed probe can reuse neighboring capacity states. Its group cost has two affine ranges, separated by the lower-level count. For a positive gap, group the remaining demands by their residues modulo that gap. After subtracting an affine term, the nonsaturated counts ask for the minimum over a moving window of the tail row. The saturated counts share the tail at zero demand, so their least permitted count suffices.
+
+::: {.theorem #thm-ch38-cooperative-fill-cost-table lean="D5/S3/Combinatorics/Polycubes/RemainderFillCost.fastCosts_spec" title="Exact fixed-probe cost table by sliding minima"}
+For $n$ classes with nonnegative lower coordinates and lower counts at most the class sizes, the two block scans in each residue row store the same minimum cost or unreachable result as the class recurrence in a slot for each demand $0\le t\le T$. The evaluation count for the table passes is at most $(9n+1)(T+1)$.
+:::
+
+A clipped window takes a prefix minimum from its last block and, when the window crosses a block boundary, a suffix minimum from the preceding block. The two scans and combination passes use a bounded number of arithmetic operations per position visit. Zero gap keeps the same demand and chooses count zero. The bound counts demand positions for one fixed probe profile. The index of residue rows uses at most $T+1$ additional entries per class. The estimate leaves the search over probe profiles and integer bit complexity open. [Lemire, §2](https://arxiv.org/pdf/cs/0610046v5#page=3) describes the ordinary-window block scans due to van Herk and Gil–Werman.[^running-minimum-literature]
+
+[^running-minimum-literature]: Daniel Lemire. 2006. “Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element.” [arXiv:cs/0610046v5](https://arxiv.org/abs/cs/0610046v5).
+
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
