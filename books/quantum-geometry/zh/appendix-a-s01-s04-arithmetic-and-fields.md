@@ -103,7 +103,7 @@ $\lVert\mathcal{F}_{\mathbf{I}}(x_{k-1}) - x_{k-1}\rVert \le \varepsilon_{\mathr
 **普适比较主频 $\nu_0$、光速推理精度下界与引力全息信息密度钟慢**（Universal Comparison Clock Frequency $\nu_0$, Light-Speed Halting-Precision Floor & Gravitational Holographic Information-Density Clock Dilation）
 
 **本书几何直觉语言 (Geometric Intuition Term)：**
-**恒定普适比较主频 $\nu_0$ 与光速步幅 $c\equiv\ell_P\nu_0$：在线性记录容量假设下以离散节拍锁定停机容差下界 $\varepsilon_{\mathrm{self}}\ge\frac{\ell_P}{c\Delta\tau}$，并将空间寻址与全息信息密度负载正交复合为级联钟慢 $d\tau/dt=\sqrt{(1-\eta_{\mathrm{info}})(1-\beta_{\mathrm{loc}}^2)}$（完整自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 标 `OPEN`）**
+**恒定普适比较主频 $\nu_0$ 与光速步幅 $c\equiv\ell_P\nu_0$：以离散节拍在线性记录容量假设下给出停机容差下界 $\varepsilon_{\mathrm{self}}\ge\frac{\ell_P}{c\Delta\tau}$，并将空间寻址与全息信息密度负载正交复合为级联钟慢 $d\tau/dt=\sqrt{(1-\eta_{\mathrm{info}})(1-\beta_{\mathrm{loc}}^2)}$（完整自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 标 `OPEN`）**
 
 **Lean 4 形式对象 / 锁定声明 GID：**
 [`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null), [`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound), [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound), [`lagrange_gram_identity`](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity), [`bogoliubov_norm_conservation`](lean:D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation)
