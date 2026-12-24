@@ -732,14 +732,14 @@ section: "第九部与第十部 · 定理"
 ---
 
 <div class="body">
-  <p class="kicker">定理36.15 · 定理38.7</p>
+  <p class="kicker">定理36.15 · 定理38.8</p>
   <h2 class="t">非正交的态<em>不能深拷贝</em>；平方双覆叠<em>没有连续截面</em></h2>
 <TheoremCard class="compact mt-s" label="定理36.15" title="禁通用深拷贝的内积判据（第 2 款）" gid="D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion" cite="thm-ch38-pointer-width-and-no-deep-copy">
 
 设 $U$ 是 $H \otimes H$ 上的复线性等距同构。若单位向量 $\psi, \phi$ 与同一个单位空白态满足 $U(\psi \otimes \mathrm{blank}) = \psi \otimes \psi$、$U(\phi \otimes \mathrm{blank}) = \phi \otimes \phi$，则 $\langle\phi, \psi\rangle = \langle\phi, \psi\rangle^2$，且 $\phi = \psi$ 或 $\langle\phi, \psi\rangle = 0$。
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="定理38.7" title="平方双覆叠无连续全局截面（第 1 款）" gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" cite="thm-ch39-double-cover-no-section-and-720-lift">
+<TheoremCard class="compact mt-s" label="定理38.8" title="平方双覆叠无连续全局截面（第 1 款）" gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" cite="thm-ch39-double-cover-no-section-and-720-lift">
 
 不存在连续映射 $s$ 把单位圆周映到单位圆周，使得对其上每个 $z$ 都有 $s(z)^2 = z$。
 

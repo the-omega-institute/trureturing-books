@@ -73,7 +73,9 @@ Four physical firewalls and signal-contact test: step along the timeline to insp
    \end{aligned} \tag{38.54.4}
    $$
 
-   Every lattice hop consumes `1` causal tick, so crossing Manhattan distance `3` to antipodal Observer B at Node `7` (after Tick-`1` gauge preparation and Tick-`2` local emergence) arrives strictly at Tick `5`! Comparing Observer A's solo Tick-`1` impulse $\mathbf{c}_A = (2,0,0,0,0,0,0,0)$ against a concurrent impulse $\mathbf{c}_{AB} = (2,2,0,0,0,0,0,0)$ with neighboring Observer B at Node `1` (`0` thereafter) further reveals:
+   This impulse advances one axis step per tick. After Tick-`1` gauge preparation and Tick-`2` local emergence, it crosses Manhattan distance `3` and reaches antipodal Observer B at Node `7` exactly on Tick `5`! Each axis step costs at least one tick, so Tick `5` is the earliest possible arrival for a single impulse at Node `0`, but not every impulse makes it. Write $\Delta^{(0)}$ as three base-`4` digits. The `48` codes that mix digits from $\{0,1\}$ with digits from $\{2,3\}$ all arrive on Tick `5`. Among codes whose digits are not all equal, the `6` that use only $\{0,1\}$ arrive on Tick `6`, and the `6` that use only $\{2,3\}$ arrive on Tick `7` (`NUM`). The codes $0, 21, 42, 63$, with three equal digits, never arrive. The public position of Node `0` then takes only the values $0$ and $7$, all three permutations fix $7$, and the two waves entering each distance-`2` cell cancel on every tick (`manual derivation`).
+
+   Comparing Observer A's solo Tick-`1` impulse $\mathbf{c}_A = (2,0,0,0,0,0,0,0)$ against a concurrent impulse $\mathbf{c}_{AB} = (2,2,0,0,0,0,0,0)$ with neighboring Observer B at Node `1` (`0` thereafter) further reveals:
 
    $$
    \begin{aligned}
@@ -85,7 +87,7 @@ Four physical firewalls and signal-contact test: step along the timeline to insp
    At Tick `2`, Observer A's trajectory is completely blind to whether Observer B acted; at light-cone contact on Tick `3`, B's wave enters through $\sigma_{XY}(1) = 2$ and, with all later inputs zero, deflects Node `0` by the XOR difference $2$. With its Tick-`1` command fixed, A's private control can still cancel this deflection, but only through a command injected on Tick `2` (for example $\Delta = 8$; `12` commands work), when the public frame of Tick `1` that A sees is identical with and without B; a command issued after the deflection appears can change A's position no earlier than Tick `5` -- witnessing the **irreducible physical presence of the "Other"** inside a shared reversible world (`NUM` + `MODEL`)!
 
 ::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="dual-observer-96bit-lightcone-and-rewind" height="500"}
-Dual-observer five-tick light cone and lossless step-by-step rewind: a single private impulse at vertex zero propagates from uniform vacuum across Manhattan shells to reach antipodal vertex seven on the fifth tick, and reconstructing pre-step fields from each cell's archived historical slot rewinds the entire trajectory back to vacuum without loss.
+Dual-observer five-tick light cone and lossless step-by-step rewind: a single private impulse (code twenty-two) at vertex zero propagates from uniform vacuum across Manhattan shells to reach antipodal vertex seven on the fifth tick, and reconstructing pre-step fields from each cell's archived historical slot rewinds the entire trajectory back to vacuum without loss.
 :::
 
 3. **Firewall IV -- Initial-Vacuum Zero-Field Minimum-Tax Target Inverse Compilation and Emergent Kinematic Flip-Bandwidth Dilation (`NUM` + `MODEL`)**:
