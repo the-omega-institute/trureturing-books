@@ -40,7 +40,7 @@ $$
 **正交素数绕数寄存器与 $0 \cdot 1/2 \cdot 1$ 有理分数门实验卡（`prime-orthogonal-register-adder`）。** 三维舞台将正整数 $N = 2^3 \cdot 3^2 = 72$ 展开为青色正交素数绕数晶柱，琥珀色注意力扫描光束锁定单分数加法器 $\mathcal{P}_{\mathrm{add}} = (\frac{3}{2})$，经 $72 \to 108 \to 162 \to 243 = 3^5$ 三拍零余数整除闭合后因 $2 \nmid 243$（品红分数裂口 $\frac{729}{2} \notin \mathbb{Z}$）原地幂等停机。
 :::
 
-考察康威仅用 **6 枚正有理数**写成的经典乘法器程序：
+考察用康威的 FRACTRAN 语言、仅以 **6 枚正有理数**写成的一个经典乘法器程序（分数表的出处见 [§38.39.2](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md#sec-ch38-39-2)）：
 
 $$
 \mathcal{P}_{\mathrm{mul}} \;=\; \left(\frac{455}{33},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right) \;=\; \left(\frac{5\cdot 7\cdot 13}{3\cdot 11},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right).

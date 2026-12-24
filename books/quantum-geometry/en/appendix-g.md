@@ -12,7 +12,7 @@ Once we step **beyond the boundary of the stabilizer polytope and local hidden-s
 
 This appendix answers all five questions through explicit finite-dimensional hand calculations paired with five frozen Lean 4 kernel-verified theorems (verification boundaries in [Appendix C](appendix-c.md)). All five come from the published literature: question 1 from M. B. Hastings (*Quantum Inf. Comput.* **17**, 2017); question 2 is Conjecture 5.6 in S. Dutta and Tushar, *A Phase-Space Geometric Measure of Magic in Qubit Systems*, and question 3 tests the factorization clause of their Conjecture 5.5 in the strictly positive octant ([arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)); question 4 is the pointwise clause of Conjecture 2 in H. Zhu, C. Mao, and C. Yi, *Third moments of qudit Clifford orbits and 3-designs based on magic orbits* ([arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)); question 5 comes from A. F. Ducuara, C. E. Susa, and P. Skrzypczyk (*Phys. Rev. A* **110**, 022435, 2024). At the outset, we state an explicit epistemic boundary: the unifying mathematical thread across Sections G.1–G.5 is **where finite algebraic and polyhedral characterizations close cleanly and where naive extrapolations break down on explicit counterexamples**; this book **does not claim** that binary Hamming code weight, single- and two-qubit Wigner $\ell^1$ distances, odd-prime Clifford third moments, and the three-setting steering parameter are mutually equivalent resource measures.
 
-Sections G.7–G.10 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), and G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md). They are not among the five Lean theorems above.
+Sections G.7–G.13 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md), G.11 serves [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments), G.12 serves [Section 39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md), and G.13 serves [Section 39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md). They are not among the five Lean theorems above.
 
 ---
 
@@ -355,7 +355,7 @@ The table below audits the exact hypotheses, verified conclusions, and non-negot
 
 ## G.7 Chained Minima on Finite Direction Sets and Rays Reachable by Height-Bounded Steps {#sec-appendix-g-7}
 
-This section proves two results of [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md): the exact minimum of the chained quantity $I_n^{(1)}$ for a fixed number of settings on each side, and the reachable rays with their height bound when only the height of each single step is limited.
+This section proves three results of [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md): the exact minimum of the chained quantity $I_n^{(1)}$ for a fixed number of settings on each side, the reachable rays in the plane with their height bound when only the height of each single step is limited, and the reachable rays on $\mathbb{QP}^3$ with their step law.
 
 **The chained minimum (`manual derivation`).** Let the available polarization directions in one plane form a finite set $D$ closed under passing to the orthogonal direction. Identify directions that differ by $90^\circ$, which leaves $N$ points on a circle of length $\pi/2$. Choose $k$ of them, write $g_1,\dots,g_k$ for the gaps between neighbors, so $\sum_jg_j=\pi/2$, and let $V(k)$ be the least value of $\sum_j\sin^2g_j$ over all choices. A chain with $n$ settings on each side is a list of $2n$ directions $x_0,\dots,x_{2n-1}$ in $D$, repetitions allowed, with $I_n^{(1)}=\sum_{i=1}^{2n-1}\sin^2(x_i-x_{i-1})+\cos^2(x_{2n-1}-x_0)$; the last term is the passed fraction of the closing pair. The claim is that the minimum of $I_n^{(1)}$ is exactly $V(\min(2n,N))$, that $V(1)=1$, that $V(2)=1$ when $N\ge2$, and that $V(2)>V(3)>\cdots>V(N)$ from there on.
 
@@ -372,6 +372,24 @@ Let $s,t$ be coprime with absolute values at most $M$, and let an odd prime $p$ 
 Conversely, $P+Qi$ with $P,Q$ coprime factors into a unit, at most one $1+i$ and factors $a\pm bi$, each of which is a step. Because $(a+bi)(a-bi)=p$, conjugate factors are inverse to each other, and $(1+i)^4=-4$. By unique factorization the reachable rays therefore form the group $\mathbb Z/4\times\mathbb Z^r$: $[1:1]$ generates $\mathbb Z/4$, and each $p\in\mathcal P(M)$ contributes one generator of infinite order.
 
 The height bound is proved as follows. A reduced step $[s:t]$ has $s^2+t^2=2$ if $\lvert s\rvert=\lvert t\rvert$ and $s^2+t^2\le c_M$ otherwise. The number $M+(M-1)i$ is reduced with odd norm $c_M$. Odd rational primes are squarefree in the Gaussian integers, so a rational prime that divides its $n$th power divides the number itself. The $n$th power is therefore still reduced, and equality holds.
+
+**Height-bounded composition on $\mathbb{QP}^3$ (`manual derivation`; two steps cite a `literature result`).** A ray $[w:x:y:z]$ is represented, up to sign, by the integer quaternion $q=w+xi+yj+zk$ with coprime coordinates. Write $N(q)=w^2+x^2+y^2+z^2$; the height is the largest absolute value of a coordinate. Composition is quaternion multiplication followed by removal of the greatest common divisor of the coordinates. This is the multiplication of the group of rational quaternions modulo nonzero rationals, so composition is associative, a finite composite does not depend on the bracketing, and $[\bar q]$ is the inverse of $[q]$. Let $M\ge1$. A step is a ray of height at most $M$, $G_M$ is the set of finite composites of steps, and $\mathcal S_M$ is the set of prime factors of the norms of steps. We prove that a ray $[q]$ lies in $G_M$ if and only if every prime factor of $N(q)$ lies in $\mathcal S_M$. We also prove that $\mathcal S_M$ consists of the primes up to $M^2$ together with the primes $p$ with $M^2<p\le4M^2$ for which $p$, $2p$ or $3p$ is a sum of four squares of integers of absolute value at most $M$.
+
+If $q_1\cdots q_n=c\,q$ with $q$ having coprime coordinates and $c$ an integer, then $c^2N(q)=\prod_kN(q_k)$, which gives necessity. The conjugate of a step is a step, so $G_M$ is a group. By Lagrange's four-square theorem (J. Voight, *Quaternion Algebras*, Springer GTM **288**, 2021, Theorem 11.4.3, [10.1007/978-3-030-56694-4](https://doi.org/10.1007/978-3-030-56694-4), `literature result`), a prime $p\le M^2$ is a sum of four squares. Each square is at most $M^2$, and the square of a common factor of the coordinates divides $p$, so that factor is $1$. This is a step of norm $p$. If $p>M^2$ divides the norm $n$ of a step, then $n\le4M^2<4p$, so $n\in\{p,2p,3p\}$. Conversely, let $p\ge5$ and let $p$, $2p$ or $3p$ be a sum of four squares of integers of absolute value at most $M$. This number has no square factor greater than $1$, so the four integers are coprime and give a step, and $p\in\mathcal S_M$. The primes $2=1^2+1^2$ and $3=1^2+1^2+1^2$ always lie in $\mathcal S_M$. Hence every $p\in\mathcal S_M$ with $p\ge5$ has a step whose norm is exactly $p$, $2p$ or $3p$.
+
+Let $p$ be an odd prime. Modulo $p$, $a^2$ and $-1-b^2$ each take $(p+1)/2$ values, so there are integers $a,b$ with $a^2+b^2\equiv-1\pmod p$. Put $\varphi(i)=\begin{pmatrix}a&b\\b&-a\end{pmatrix}$, $\varphi(j)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and $\varphi(k)=\varphi(i)\varphi(j)$. These satisfy $\varphi(i)^2=\varphi(j)^2=-1$ and $\varphi(i)\varphi(j)=-\varphi(j)\varphi(i)$, and together with the identity matrix they are linearly independent. So $\varphi$ is a ring isomorphism from integer quaternions modulo $p$ to $2\times2$ matrices over $\mathbb F_p$, with $\det\varphi(q)\equiv N(q)$, and $\varphi(\bar q)$ is the adjugate of $\varphi(q)$. When $q$ has coprime coordinates and $p\mid N(q)$, the matrix $\varphi(q)$ is nonzero with determinant zero, so it has rank one; write $\ell(q)\in\mathbb P^1(\mathbb F_p)$ for its image. For a rank-one matrix $X$ the adjugate is nonzero and $\operatorname{adj}(X)X=0$, so its kernel is exactly the image of $X$. Hence if $s$ also has coprime coordinates, $p\mid N(s)$ and $\ell(s)=\ell(q)$, then every coordinate of $\bar sq$ is divisible by $p$. Let $q'$ be $\bar sq$ with its common factor removed. Then $[q]=[s][q']$ and $N(q')=N(s)N(q)/c^2$ with $p\mid c$. When $N(s)$ contains exactly one factor $p$, the exponent of $p$ in $N(q')$ is smaller than in $N(q)$, and the exponents of the primes not dividing $N(s)$ do not increase.
+
+Squares modulo $8$ take only the values $0$, $1$ and $4$, and a sum of four squares divisible by $8$ has all four numbers even. So $N(q)$ is not divisible by $8$ when the coordinates are coprime. The rays whose norm is a power of $2$ are therefore the twenty-four rays of norm $1$, $2$ or $4$, all of height one.
+
+The sixteen rays of height one and norm $3$ cover all four points of $\mathbb P^1(\mathbb F_3)$; for example $1+i+j$, $1-i+j$, $1+i-j$ and $1+i+k$ give one point each. Let $N(q)=2^a3^b$ with $b\ge1$, and take one of them, $s$, with $\ell(s)=\ell(q)$. Then $[q]=[s][q']$, where $N(q')$ has no prime factors other than $2$ and $3$ and a smaller exponent of $3$. After at most $b$ such steps a ray whose norm is a power of $2$ remains. So every ray whose $N(q)$ has no prime factors other than $2$ and $3$ lies in $G_1$.
+
+Let $R=\mathbb Z[1/3]$ and $O=R+Ri+Rj+Rk$. The Hamilton quaternion algebra is ramified only at $2$ and $\infty$ (Voight, proof of Theorem 14.3.8, `literature result`). It is unramified at $3$, so strong approximation applies: for every prime $p\ge5$, the elements of $O$ of norm one reduce modulo $p$ onto all of $\mathrm{SL}_2(\mathbb F_p)$ (Voight, Corollary 28.5.14, `literature result`). Such an element is $3^{-e}q$ with $q$ having coprime coordinates and $N(q)=3^{2e}$, so $[q]\in G_1$, and $\varphi(q)$ differs from the matrix of the element by a nonzero constant. The group $\mathrm{SL}_2(\mathbb F_p)$ acts transitively on $\mathbb P^1(\mathbb F_p)$. So for any two points of $\mathbb P^1(\mathbb F_p)$ there is $[k]\in G_1$ such that $\varphi(k)$ sends the first point to the second.
+
+Suppose every prime factor of $N(q)$ lies in $\mathcal S_M$ and some prime $p\ge5$ divides $N(q)$. Take a step $s$ of norm $pm$ with $m\in\{1,2,3\}$, take $[k]\in G_1$ with $\varphi(k)\ell(s)=\ell(q)$, and let $t$ be $ks$ with its common factor removed. Since $\varphi(k)$ is invertible and $\varphi(s)\ne0$, the removed factor is prime to $p$. So $N(t)$ contains exactly one factor $p$, its other prime factors are only $2$ and $3$, and $\ell(t)=\ell(q)$. Then $[q]=[k][s][q']$, the prime factors of $N(q')$ still lie in $\mathcal S_M$, and the sum of the exponents of its prime factors of size at least $5$ is smaller than for $N(q)$. Repeating, the ray that finally remains has a norm whose only prime factors are $2$ and $3$, and it lies in $G_1\subseteq G_M$. Hence $[q]\in G_M$.
+
+**The step law on $\mathbb{QP}^3$ (`manual derivation`; one step cites a `literature result`).** For $q=w+xi+yj+zk$ put $\kappa(q)=(x^2+y^2+z^2)/N(q)$. We prove that a nonzero $\kappa$ of a composite of $n$ steps is at least $(4M^2)^{-n}$, and that for every even $n\ge2$ there are $n$ steps of height one whose composite satisfies $0<\kappa<2\cdot3^{-n/2}$. The first claim follows from $\kappa(q)\ge1/N(q)$ and $N(q)\le\prod_kN(q_k)\le(4M^2)^n$.
+
+Now the second claim. Let $n=2m$ and $w=3^m-1$, so $3^n-w^2=2\cdot3^m-1$. Modulo $8$, $3^m$ is $1$ or $3$, so $2\cdot3^m-1$ is $1$ or $5$, and by the three-square theorem (Voight, Theorem 14.3.8, `literature result`) it equals some $x^2+y^2+z^2$. Put $q=w+xi+yj+zk$, so $N(q)=3^n$. The square of a common factor of the coordinates divides $3^n$, and $w$ is not divisible by $3$, so the coordinates are coprime, and $\kappa(q)=(2\cdot3^m-1)/3^{2m}<2\cdot3^{-m}$. By the argument above for norms $2^a3^b$, $[q]$ is a composite of at most $n$ steps of height one and norm $3$ and one ray of norm $1$. That ray can be merged into the last step, whose height stays one. If fewer than $n$ steps are used, add copies of $[1:0:0:0]$.
 
 ---
 
@@ -516,3 +534,200 @@ because on $[\frac25,\frac12]$ the left fraction increases with $r$ and the righ
 For $M=2$ we have $\theta_i\in\{0,\alpha,\frac\pi2,\pi-\alpha,\pi\}$ with $\cos\alpha=\frac35$ and $\frac\pi4<\alpha<\frac\pi3$. If no $\theta_i$ is $0$, then $S\le\frac{12}5$, with equality only if all four equal $\alpha$. If exactly one is $0$, then $3\alpha<\pi$ forces another to be at least $\frac\pi2$, so $S\le1+0+\frac65=\frac{11}5$. If exactly two are $0$, the other two add up to at least $\pi$, their cosines add up to at most $0$, and $S\le2$. If three are $0$, the fourth is $\pi$ and $S=2$. The vectors $a_0=(1,0,0)$, $a_1=(0,1,0)$, $b_0=\frac15(3,3,\sqrt7)$ and $b_1=\frac15(3,-3,\sqrt7)$ attain $\frac{12}5$.
 
 In the plane, going once around $a_0,b_0,a_1,b_1,a_0$ shows that $\pm\theta_{00}\pm\theta_{10}\pm\theta_{11}\pm\theta_{01}$ is a multiple of $2\pi$ for some choice of signs. By the previous paragraph $S>2$ leaves, up to order, only $(\theta_i)=(\alpha,\alpha,\alpha,\alpha)$ and $(0,\frac\pi2,\alpha,\alpha)$. As $\theta_{11}=\pi-\theta_4$, the signed sum is $j\alpha$ plus an odd multiple of $\pi$ in the first case and $j\alpha$ plus an odd multiple of $\frac\pi2$ in the second, with an integer $j$. For $j=0$ this is not a multiple of $2\pi$. For $j\ne0$, $j\alpha$ would be a multiple of $\frac\pi2$, so $(3+4i)^{4\lvert j\rvert}=5^{4\lvert j\rvert}$. But $(3+4i)^2=-7+24i\equiv3+4i\pmod{5}$, so every positive power of $3+4i$ is congruent to $3+4i$ and is not divisible by $5$, a contradiction. So the planar maximum is $2$. The example of equal vectors attains it.
+
+---
+
+## G.11 Rational Projective Six-Designs: At Least Thirteen Lines under Coordinate Sign Symmetry {#sec-appendix-g-rational-six-designs}
+
+This section proves two results of [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments) (`manual derivation`). A design consists of unit directions $x_i\in\mathbb R^3$ and weights $w_i>0$ with $\sum_iw_if(x_i)=\mathbb E f(x)$ for every homogeneous sextic polynomial $f$, where $x$ on the right is uniform on $S^2$.
+
+**A criterion for eleven lines.** Let $K(z)=5z(7z^2-3)/2$. Unit directions $x_1,\dots,x_{11}$ carry a positive-weight design if and only if there are real numbers $\beta_i$ with $K(x_i\cdot x_j)=-\beta_i\beta_j$ for all $i\ne j$. The weights are then unique, $w_i=1/(10+\beta_i^2)$.
+
+The proof uses the ten-dimensional space spanned on $S^2$ by the homogeneous cubic polynomials. Its reproducing kernel is $K(x\cdot y)$, with $K(1)=10$. Take an orthonormal basis $Y_1,\dots,Y_{10}$ and put $B=(\sqrt{w_i}\,Y_k(x_i))$, $G=B^{\mathsf T}B$, so that $G_{ij}=\sqrt{w_iw_j}\,K(x_i\cdot x_j)$. Products of two cubic forms span all sextic forms, so the design condition is exactly $BB^{\mathsf T}=I_{10}$.
+
+If it holds, $G$ is an orthogonal projection of rank ten on an eleven-dimensional space, so $G=I_{11}-vv^{\mathsf T}$ with $\lvert v\rvert=1$. Put $\beta_i=v_i/\sqrt{w_i}$ and compare diagonal and off-diagonal entries. Conversely, define $w_i=1/(10+\beta_i^2)$ and $v_i=\beta_i\sqrt{w_i}$ from the $\beta_i$. Then $G=I_{11}-vv^{\mathsf T}$. The rank of $G$ is at most ten, so $\lvert v\rvert=1$, $G$ is a projection of rank ten, and $BB^{\mathsf T}=I_{10}$. If the same lines had two weight vectors, moving along the line through them until a weight first vanishes would give a design with at most ten lines, contradicting the lower bound in Section 38.18. For the same reason eleven lines that satisfy the criterion are pairwise distinct.
+
+**Rational supports with coordinate sign symmetry.** Suppose the support of a positive-weight design is invariant under sign changes of the individual coordinates and every line has a rational direction vector. Then it contains at least thirteen lines. The thirteen-line design of Section 38.18 attains the bound. The group $T$ contains the half-turns about the coordinate axes, which act on lines as coordinate sign changes, so a $T$-invariant support has the symmetry required here.
+
+**Reduction to cubature on a triangle.** Averaging the weights over the sign group changes neither the support nor the target moments. Record the line $\pm x$ by the point $p=(x_1^2,x_2^2,x_3^2)$ of the triangle $p_i\ge0$, $p_1+p_2+p_3=1$. The orbit of an interior point, a point inside an edge, or a vertex contains $4$, $2$ or $1$ lines. Write $I,E,V$ for the numbers of such points, so the number of lines is $4I+2E+V$. Sextic monomials with an odd exponent vanish on both sides, and the others are exactly the cubic monomials in $p$. The design condition is therefore that a positive cubature be exact on cubic forms in $p$, with target moments
+
+$$
+\mathbb E\,p_i^3=\frac17,\qquad \mathbb E\,p_i^2p_j=\frac1{35},\qquad \mathbb E\,p_1p_2p_3=\frac1{105}.
+$$
+
+For a rational direction, $p$ is proportional to some $(a^2,b^2,c^2)$ with $a,b,c$ rational, so the ratio of two nonzero coordinates of $p$ is always a rational square. Assume from now on that there are at most twelve lines. The form $p_1p_2p_3$ vanishes on the boundary while its moment is positive, so $1\le I\le3$.
+
+**$I=1$.** Let $p$ be the interior point. Its weight must be $1/(105p_1p_2p_3)$. Write $\{i,j,k\}=\{1,2,3\}$. After the interior point is subtracted, only points on the edge $p_k=0$ can supply the moment of $p_i^2p_j$, which must equal
+
+$$
+A_{ij}=\frac{3p_k-p_i}{105\,p_k}.
+$$
+
+If there is no point inside this edge, then $A_{ij}=A_{ji}=0$ and $p_i=p_j=3p_k$, but the ratio $3$ is not a rational square. So every edge has a point inside it. Since $2E+V\le8$, either each edge has one point and $V\le2$, or the edges have $2,1,1$ points and $V=0$. In both cases some vertex is absent from the support while each of its two edges contains exactly one point. Let it be the vertex $p_1=1$. The only point inside the edge $p_k=0$ contributes $A_{1j}^2/A_{j1}$ to the moment of $p_1^3$, so
+
+$$
+0=\frac17-\frac{p_1^2}{105\,p_2p_3}-\frac{A_{12}^2}{A_{21}}-\frac{A_{13}^2}{A_{31}}
+=\frac{4\,\bigl(2p_1^2-3p_1(p_2+p_3)+9p_2^2-24p_2p_3+9p_3^2\bigr)}{105\,(p_2-3p_3)(3p_2-p_3)}.
+$$
+
+Substituting $p\propto(a^2,b^2,c^2)$, with $a,b,c$ positive integers without a common factor, gives
+
+$$
+2a^4-3a^2(b^2+c^2)+9b^4-24b^2c^2+9c^4=0.
+$$
+
+Modulo $3$ this gives $3\mid a$. Modulo $9$ it then gives $3\mid b^2c^2$, and by symmetry we may take $3\mid b$. Modulo $27$ it then gives $9c^4\equiv0$, so $3\mid c$, contradicting the absence of a common factor.
+
+**A linear functional.** For $I\ge2$ take a nonzero linear form $\ell=xp_1+yp_2+zp_3$ that vanishes at two interior points, and put $F(C)=105\,\mathbb E[\ell C]$ for quadratic forms $C$. If $C$ vanishes at all the other nodes, then $\ell C$ vanishes at every node and $F(C)=0$. Hence $F$ is a linear combination of evaluations at the other nodes. Its values are
+
+$$
+\begin{aligned}
+F(p_1^2)&=15x+3y+3z, & F(p_2^2)&=3x+15y+3z, & F(p_3^2)&=3x+3y+15z,\\
+F(p_1p_2)&=3x+3y+z, & F(p_1p_3)&=3x+y+3z, & F(p_2p_3)&=x+3y+3z.
+\end{aligned}
+$$
+
+The coefficient determinant of the last three is $-28$, so they cannot all vanish.
+
+**$I=2$.** Now $2E+V\le4$ and the other nodes lie on the boundary. Every product $p_ip_j$ with $i\ne j$ vanishes at the vertices, so $E\ge1$.
+
+- All points inside edges lie on one edge, say $p_3=0$. From $F(p_1p_3)=F(p_2p_3)=0$ we get $y=x$ and $z=-4x/3$, with $x\ne0$. Take $x=1$. Then $F(p_1^2)=F(p_2^2)=14$, $F(p_1p_2)=14/3$ and $F(p_3^2)=-14$. The last value is nonzero, so the vertex $p_3=1$ is in the support. Hence $E=1$, and at least one of the vertices $p_1=1$ and $p_2=1$ is absent. Let the edge point be $(r,1-r,0)$ with coefficient $\alpha$. If $p_1=1$ is absent, then $\alpha r^2=14$ and $\alpha r(1-r)=14/3$, so $r/(1-r)=3$. If $p_2=1$ is absent, then $(1-r)/r=3$ in the same way. But $3$ is not a rational square.
+- $E=2$ with the two points on different edges, and $V=0$. Let the points be $(0,q_2,q_3)$ and $(r_1,0,r_3)$ with coefficients $\alpha,\beta$. Put $d=x-y$ and $e=x+y$. From $F(p_1p_2)=0$ we get $z=-3e$, and the remaining equations are $\beta r_1^2=6d$, $\alpha q_2^2=-6d$, $\beta r_1r_3=d-7e$, $\alpha q_2q_3=-d-7e$ and $\alpha q_3^2+\beta r_3^2=-42e$. If $d=0$, then $\alpha=\beta=0$, so $e=0$ and $\ell=0$, a contradiction. If $d\ne0$, the first four equations give $\alpha q_3^2+\beta r_3^2=-14e/3$. Comparison with the last gives $e=0$, and then $r_1/r_3=q_2/q_3=6$. But $6$ is not a rational square.
+
+**$I=3$.** Now $E=V=0$. Let $(u,v,w)$ be the third interior point, so $F$ is $\kappa$ times evaluation there. The nonzero determinant gives $\kappa\ne0$, and we rescale $\ell$ so that $\kappa=1$. Put $\sigma=3(x+y+z)$. Then $u^2=\sigma+12x$ and $vw=\sigma-2x$, and similarly for the other coordinates. Hence
+
+$$
+u^2+6vw=v^2+6uw=w^2+6uv=7\sigma=3(uv+vw+wu).
+$$
+
+The last equality comes from $uv+vw+wu=3\sigma-2(x+y+z)=7\sigma/3$. Subtracting in pairs gives $(u-v)(u+v-6w)=0$ and its cyclic versions. If all three numbers are equal, then $7u^2=9u^2$. If exactly two are equal, say $u=v\ne w$, then $w=5u$ and $31u^2=33u^2$. If all three are distinct, then $v+w=6u$ and $u+w=6v$, and subtraction gives $u=v$. Each case contradicts $u,v,w>0$. This completes the proof.
+
+**Rationality cannot be dropped.** Give the lines $e_1$ and $e_2$ weight $1/10$ each, $e_3$ weight $2/27$, and each of the eight lines $(\sqrt3,0,\pm2)$, $(0,\sqrt3,\pm2)$ and $(\sqrt3,\pm\sqrt3,\pm1)$ weight $49/540$. This is a real eleven-line design invariant under coordinate sign changes. It comes from Reznick's identity (`literature result, not formalized in this book`)
+
+$$
+\begin{aligned}
+540(X^2+Y^2+Z^2)^3={}&378X^6+378Y^6+280Z^6+\sum_{\pm}(\sqrt3X\pm2Z)^6\\
+&+\sum_{\pm}(\sqrt3Y\pm2Z)^6+\sum_{\pm,\pm}(\sqrt3X\pm\sqrt3Y\pm Z)^6.
+\end{aligned}
+$$
+
+The argument above depends on the coordinate sign symmetry. Without it, whether eleven or twelve rational directions can carry a positive-weight design has not been determined in this book.
+
+References: Reznick, B. 1992. “Sums of Even Powers of Real Linear Forms.” *Memoirs of the American Mathematical Society* 96 (463). [doi:10.1090/memo/0463](https://doi.org/10.1090/memo/0463). The identity and weights are quoted from Cheng, Z., and D. Yu. 2026. “Positive Cubature on $S^2$: Low-Degree Rigidity and Uniform Bounds.” Equations (4.1) and (4.2) and Proposition 4.3, [arXiv:2609.40210](https://arxiv.org/abs/2609.40210).
+
+## G.12 Fidelity Thresholds for Certifying Volume-Law Entanglement {#sec-appendix-g-fidelity-thresholds}
+
+This section proves the two fidelity thresholds used in [Section 39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md) (`manual derivation`). Logarithms are to base $2$. Split $N$ qubits into $A$ with $aN$ qubits and $B$ with $(1-a)N$, where $0<a<1$ and $aN$ is an integer, and put $m=\min(a,1-a)$. The pure target $\Psi$ satisfies $S(\Psi_A)\ge c_0N$ with $c_0>0$, so $c_0\le m$. The actual state $\rho$ satisfies $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge1-\varepsilon$ with $0\le\varepsilon<1$. Fix $a,c_0,\varepsilon$. An entanglement quantity is said to have a guaranteed linear lower bound if there are $\kappa>0$ and $N_0$ such that, for $N\ge N_0$, it is at least $\kappa N$ for all such $\Psi$ and $\rho$.
+
+**Result.** The coherent information $I_c(A\rangle B)=S(\rho_B)-S(\rho_{AB})$ has a guaranteed linear lower bound if and only if $\varepsilon<c_0/(a+m)$. The two-way distillable entanglement $E_D$ has one if and only if $\varepsilon<c_0/m$, and the same holds for the entanglement of formation $E_F$. Since $a+m\le1$ and $m\le1/2$, for every cut $\varepsilon<c_0$ suffices for the first and $\varepsilon<2c_0$ for the second. For $a=1/2$ these two numbers are the exact thresholds.
+
+**Grouping the Schmidt coefficients.** Write $\Psi=\sum_i\sqrt{\lambda_i}\,\lvert ii\rangle$ with at most $2^{mN}$ nonzero terms, and let $N\ge2$. Put $i$ into group $s$, $0\le s<2N^3$, if $2^{-(s+1)/N^2}<\lambda_i\le2^{-s/N^2}$. The remaining indices, with $\lambda_i\le2^{-2N}$, form the tail group. For a nonempty group let $P_s$ be the sum of its $\lambda_i$, let $\Psi_s=P_s^{-1/2}\sum_{i\in s}\sqrt{\lambda_i}\,\lvert ii\rangle$, and let $y_s=\log(P_s/\max_{i\in s}\lambda_i)$, except that $y_s=0$ for the tail group. Then $0\le y_s\le mN$. Within group $s$ the entropy of $\lambda_i/P_s$ is at most $y_s+N^{-2}$, the tail group has total weight at most $2^{-3N/2}$, and there are at most $2N^3+1$ groups. Hence
+
+$$
+\bar y:=\sum_sP_sy_s\ \ge\ S(\Psi_A)-3\log N-2 .
+$$
+
+Let $p_s=\langle\Psi_s\rvert\rho\lvert\Psi_s\rangle$, so that $\sum_sp_s\le1$. From $\lvert\langle\Psi_s\rvert\rho\lvert\Psi_t\rangle\rvert\le\sqrt{p_sp_t}$ we get
+
+$$
+\sqrt{1-\varepsilon}\ \le\ \sum_s\sqrt{P_sp_s}.\qquad(1)
+$$
+
+**Lower bound for the coherent information.** If $T>0$ and $\operatorname{Tr}_AT\le I_B$, then $I_c(A\rangle B)\ge\operatorname{Tr}\rho\log T$. By continuity we may assume $\rho_B>0$. With $K=\log(I\otimes\rho_B)+\log T$, the Gibbs variational principle gives $I_c-\operatorname{Tr}\rho\log T=-S(\rho)-\operatorname{Tr}\rho K\ge-\log\operatorname{Tr}2^K$, and the Golden–Thompson inequality gives $\operatorname{Tr}2^K\le\operatorname{Tr}(I\otimes\rho_B)T\le1$. Now take
+
+$$
+T=\tfrac12\Bigl(\sum_s2^{y_s}\lvert\Psi_s\rangle\langle\Psi_s\rvert+2^{-aN}\bigl(I-\sum_s\lvert\Psi_s\rangle\langle\Psi_s\rvert\bigr)\Bigr).
+$$
+
+The operator $2^{y_s}\operatorname{Tr}_A\lvert\Psi_s\rangle\langle\Psi_s\rvert$ is diagonal with entries at most $1$, and different groups have orthogonal supports. The partial trace of the second term is also at most $I_B$. So $\operatorname{Tr}_AT\le I_B$, and therefore
+
+$$
+I_c(A\rangle B)\ \ge\ \sum_sp_s(y_s+aN)-aN-1 .
+$$
+
+Applying the Cauchy–Schwarz inequality to (1) gives $1-\varepsilon\le h\sum_sp_s(y_s+aN)$ with $h=\sum_sP_s/(y_s+aN)$. On $[0,mN]$ the function $1/(y+aN)$ lies below its chord, so $h\le\bigl((a+m)N-\bar y\bigr)/\bigl(a(a+m)N^2\bigr)$. Inserting $\bar y\ge c_0N-O(\log N)$ yields
+
+$$
+I_c(A\rangle B)\ \ge\ \frac{a\,\bigl(c_0-(a+m)\varepsilon\bigr)}{a+m-c_0}\,N-O(\log N).
+$$
+
+**The threshold for the coherent information cannot be raised.** Put $q=c_0/m$ and $w=a+m-c_0$. Take $\Psi=\sqrt{1-q}\,\lvert00\rangle+\sqrt q\,\lvert\Phi\rangle$, where $\Phi$ is a maximally entangled state of dimension $2^{mN}-1$ orthogonal to $\lvert00\rangle$ on both sides; for $q=1$ let $\Phi$ have the full dimension $2^{mN}$. For large $N$ we have $S(\Psi_A)\ge c_0N$. Let
+
+$$
+\rho=\lvert\varphi\rangle\langle\varphi\rvert+\mu\,2^{-N}I,\quad
+\varphi=\sqrt{p_0}\,\lvert00\rangle+\sqrt{p_1}\,\lvert\Phi\rangle,\quad
+p_0=\frac{(1-q)(a+m)}w,\quad p_1=\frac{qa^2}{(a+m)w},\quad \mu=\frac{mp_1}a .
+$$
+
+A direct computation gives $p_0+p_1+\mu=1$ and $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge\bigl(\sqrt{(1-q)p_0}+\sqrt{qp_1}\bigr)^2=1-c_0/(a+m)$. The upper bound on the entropy of a mixture gives $S(\rho_B)\le2+p_1mN+\mu(1-a)N$, and concavity gives $S(\rho_{AB})\ge\mu N$, so $I_c\le2+(p_1m-\mu a)N=2$. At $\varepsilon=c_0/(a+m)$ there is no longer a linear lower bound. For larger $\varepsilon$, mix in $2^{-N}I$ with a further weight $t>0$ that keeps the fidelity at least $1-\varepsilon$. Since $I_c$ is convex in the state and equals $-aN$ on $2^{-N}I$, we get $I_c\le2-taN$, which tends to minus infinity linearly in $N$.
+
+**Lower bound for the distillable entanglement.** Both sides measure the group label and compare, discarding disagreements and the tail group. Let $w_s$ be the probability that both obtain $s$, $\sigma_s$ the remaining state, $D_s$ the size of the group, $\Phi_s$ the maximally entangled state on it, and $f_s=\langle\Phi_s\rvert\sigma_s\lvert\Phi_s\rangle$. Coefficients within a group have ratio below $2^{1/N^2}$, so $\lvert\langle\Phi_s\vert\Psi_s\rangle\rvert^2\ge2^{-1/(2N^2)}$, the two states are within trace distance $0.6/N$, and $w_sf_s\ge p_s-0.6\,w_s/N$. Moreover $\log D_s\ge y_s$.
+
+Discard the groups with $D_s<N^2$, which contribute at most $2\log N$ to $\sum_sp_sy_s$. For the others, both sides apply a shared random $U\otimes\bar U$. This turns $\sigma_s$ into $\alpha\Phi_s+(1-\alpha)D_s^{-2}I$ with the same $f_s$, and $\alpha\ge f_s-1/(D_s^2-1)$. If $\alpha<0$, then $f_s<D_s^{-2}$ and discarding the group loses only $O(1)$. If $\alpha\ge0$, divide the basis vectors into $N$ blocks of $d=\lfloor D_s/N\rfloor$ each. Both sides measure the block label and compare, discarding disagreements and leftover vectors. Each block label retains a maximally entangled state of weight $\alpha d/D_s$ and noise of weight $(1-\alpha)d^2/D_s^2$, so the weighted sum of the coherent informations of the blocks is at least
+
+$$
+\alpha\frac{Nd}{D_s}\log d-(1-\alpha)\frac{Nd^2}{D_s^2}\log d-1\ \ge\ f_s\log D_s-O(\log N).
+$$
+
+Here we used $Nd/D_s\ge1-N/D_s$, $Nd^2/D_s^2\le1/N$ and $D_s\ge N^2$. Comparing block labels reduces the weight of the noise to about $1/N$ at a cost of only $O(\log N)$. Applying the hashing inequality $E_D\ge I_c$ (Devetak and Winter 2005, `Literature result, not formalized in this book`) to the state that carries the group and block labels gives
+
+$$
+E_D(\rho)\ \ge\ \sum_sp_sy_s-O(\log N).
+$$
+
+Let $\bar q=\bar y/(mN)$ and $r=\sum_sp_sy_s/(mN)$. Split every term of (1) in the proportions $y_s/(mN)$ and $1-y_s/(mN)$ and apply the Cauchy–Schwarz inequality to each part. This gives $\sqrt{1-\varepsilon}\le\sqrt{\bar qr}+\sqrt{(1-\bar q)(1-r)}$. Hence, when $\bar q>\varepsilon$,
+
+$$
+r\ \ge\ \Bigl(\sqrt{\bar q(1-\varepsilon)}-\sqrt{(1-\bar q)\varepsilon}\Bigr)^2 .
+$$
+
+The right-hand side is positive and non-decreasing in $\bar q$. If $\varepsilon<c_0/m$, fix $q'$ with $\varepsilon<q'<c_0/m$. For large $N$ we have $\bar q\ge q'$, so $r$ has a positive lower bound independent of $N$ and $E_D$ has a linear lower bound. Since $E_F\ge E_D$, so does $E_F$.
+
+**The threshold for the distillable entanglement cannot be raised.** If $\varepsilon\ge c_0/m$, then $q<1$ because $\varepsilon<1$. For the target $\Psi$ above, the product state $\lvert00\rangle$ has fidelity $1-q\ge1-\varepsilon$, while $E_D=E_F=0$. This completes the proof.
+
+When the target is maximally entangled ($c_0=m$), the problem reduces to isotropic states. Bounds on their entanglement of formation are given in Rains 1999, Lemma 1, and the exact value in Terhal and Vollbrecht 2000, Theorem 1 (`Literature result, not formalized in this book`).
+
+References: Devetak, I., and A. Winter. 2005. “Distillation of Secret Key and Entanglement from Quantum States.” *Proceedings of the Royal Society A* 461: 207–235. [doi:10.1098/rspa.2004.1372](https://doi.org/10.1098/rspa.2004.1372); used here are Theorems 10 and 15 of [arXiv:quant-ph/0306078](https://arxiv.org/abs/quant-ph/0306078). Rains, E. M. 1999. “Rigorous Treatment of Distillable Entanglement.” *Physical Review A* 60: 173–178. [doi:10.1103/PhysRevA.60.173](https://doi.org/10.1103/PhysRevA.60.173). Terhal, B. M., and K. G. H. Vollbrecht. 2000. “Entanglement of Formation for Isotropic States.” *Physical Review Letters* 85: 2625–2628. [doi:10.1103/PhysRevLett.85.2625](https://doi.org/10.1103/PhysRevLett.85.2625).
+
+## G.13 The Center of Scale Inversion and the Circle-Mode Weights It Selects {#sec-appendix-g-scale-inversion}
+
+This section proves the statements of [Section 39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md) on the center of inversion (`manual derivation`). Let $w_n=w_{-n}\in\mathbb C$ with $\sum_n\lvert w_n\rvert e^{-\pi tn^2}<\infty$ for every $t>0$. Write $\Theta_w(t)=\sum_nw_ne^{-\pi tn^2}$, take $\lambda>0$ and $\varepsilon=\pm1$, and consider the condition
+
+$$
+\Theta_w(t)=\varepsilon(\lambda t)^{-1/2}\,\Theta_w\!\left(\frac1{\lambda^2t}\right)\qquad(t>0).
+$$
+
+Evenness cannot be dropped, because $\Theta_w$ vanishes identically for an odd sequence.
+
+**Classification.** If $\lambda$ is not an integer, then $w=0$. If $\lambda=N$ is a positive integer, the condition holds if and only if $w$ has period $N$ and
+
+$$
+w_j=\frac{\varepsilon}{\sqrt N}\sum_{k\bmod N}w_k\cos\frac{2\pi jk}N\qquad(j\in\mathbb Z).
+$$
+
+The complex dimension of the solution space is $\lfloor N/4\rfloor+1$ for $\varepsilon=1$ and $\lfloor(N+2)/4\rfloor$ for $\varepsilon=-1$.
+
+**Shifting by one period.** Put
+
+$$
+U(t,x)=\frac{\varepsilon}{\sqrt{\lambda t}}\sum_nw_ne^{-\pi(x-n/\lambda)^2/t},\qquad
+V(t,x)=\sum_nw_ne^{-\pi tn^2}\cos(2\pi nx).
+$$
+
+On any compact set with $\operatorname{Re}t>0$ and $x\in\mathbb C$, the $n$-th term of either series is at most $C\lvert w_n\rvert e^{-\pi\delta n^2}$, where $C,\delta>0$ depend only on the compact set and $\lambda$. Both functions are therefore holomorphic, may be differentiated term by term, and satisfy $\partial_x^2u=4\pi\partial_tu$. The condition says $U(t,0)=V(t,0)$. Successive $t$-derivatives make all even spatial derivatives at $x=0$ equal, the odd ones vanish because $w$ is even, and both functions are entire in $x$, so $U=V$. Since $V$ has period one in $x$, $U(t,x+1)=U(t,x)$.
+
+Multiply both sides by $\varepsilon\sqrt{\lambda t}$ and let $t\downarrow0$. For $t\le1$ each term is at most its absolute value at $t=1$, so the limit may be taken term by term. The left side keeps only the term with $n=\lambda(x+1)$, the right side only the term with $n=\lambda x$. Take $x=j/\lambda$, so that the right side is $w_j$. If $\lambda$ is not an integer, neither is $j+\lambda$, the left side is zero, and every $w_j=0$. If $\lambda=N$, the result is $w_{j+N}=w_j$.
+
+**The criterion for periodic weights.** Let $w$ be even with period $N$ and write $\widehat w_m=\sum_{k\bmod N}w_k\cos(2\pi mk/N)$. Poisson summation over each residue class modulo $N$ gives
+
+$$
+\Theta_w(t)=\frac1{N\sqrt t}\sum_m\widehat w_m\,e^{-\pi m^2/(N^2t)}.
+$$
+
+With $s=1/(N^2t)$ the condition becomes $\sum_mc_me^{-\pi m^2s}=0$ for all $s>0$, where $c_m=N^{-1/2}\widehat w_m-\varepsilon w_m$ is a bounded even sequence. If $c$ is not zero, take a nonzero $c_m$ with $\lvert m\rvert$ least, multiply by $e^{\pi m^2s}$ and let $s\to\infty$ to reach a contradiction. The condition is therefore equivalent to $c_m=0$ for all $m$, which is the equation in the classification.
+
+**Dimensions.** The even sequences of period $N$ form a space of dimension $\lfloor N/2\rfloor+1$. On it the map $F:w\mapsto N^{-1/2}\widehat w$ satisfies $F^2=1$, and its trace is $N^{-1/2}\operatorname{Re}\sum_{j\bmod N}e^{2\pi ij^2/N}$. By the values of the Gauss sum this trace is $1,1,0,0$ for $N\equiv0,1,2,3\pmod4$ respectively. The sum and the difference of the dimensions of the two eigenspaces are thus known, which gives the stated formulas.
+
+**Calibrating the zero mode.** Let $\delta_n$ be $1$ for $N\mid n$ and $0$ otherwise. Since $F\delta=N^{-1/2}\cdot1$ and $F1=N^{1/2}\delta$, the sequence $\delta+\varepsilon N^{-1/2}\cdot1$ is an eigenvector for $\varepsilon$. Except for $N=1$, $\varepsilon=-1$, it is nonzero at $0$, and after calibration $w_0=1$ every weight with $N\nmid n$ equals $\varepsilon/(\sqrt N+\varepsilon)$. The calibrated solutions form an affine space of dimension one less than the eigenspace. For $\varepsilon=1$ the solution is unique if and only if $N\le3$. For $\varepsilon=-1$ there is no solution at $N=1$, and the solution is unique if and only if $2\le N\le5$. For $\varepsilon=1$ and $N\ge4$ the particular solution above is strictly positive and stays so under small perturbations along real eigenvectors, so restricting to nonnegative weights does not restore uniqueness.
+
+**Consequences.** If $w\ge0$ and $w\ne0$, then $\lvert w_j\rvert\le N^{-1/2}\sum_{k\bmod N}w_k=\varepsilon w_0$, hence $\varepsilon=1$ and every $w_j\le w_0$. For $\lambda=1$ the solutions with $\varepsilon=1$ are exactly the constant sequences, and $\varepsilon=-1$ leaves only zero. Nonzero weights that tend to zero satisfy the condition for no $\lambda$, because solutions are periodic. Finally, if $w\ne0$ satisfies $\Theta_w(t)=\kappa t^{-1/2}\Theta_w(c/t)$ with $c>0$, applying the relation twice gives $\kappa^2=c^{1/2}$, so such an inversion always has the form above with $\lambda=c^{-1/2}$ and $\varepsilon=\pm1$.

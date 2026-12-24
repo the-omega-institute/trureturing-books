@@ -44,27 +44,37 @@ The five idempotent maps match the two kinds of assertion one can make about an 
 
 The table uses only one fact: $a\odot_4 a=a$ forces $a=0$ or $a=1$. Every integral domain has this property, since $a(a-1)=0$ has no other solutions. The classification therefore owes nothing to the three axes or the twelve bits, and it is not confined to the four-element field. This one property is exactly the condition under which it holds.
 
-::: {.remark #rem-om-appd-idempotent-classification title="Idempotents of the Axiswise Affine Monoid (Manual Derivation)"}
-Let $K$ be a nonzero commutative ring and $n\ge1$. On $K^n\times K^n$ define $(a,b)\star(c,d)=(ac,\;ad+b)$ coordinatewise.
+First widen the stage. Let $K$ be any ring with $1$, not necessarily commutative, and let $\mathcal I$ be an index set with one axis for each index. For $a,b\in K^{\mathcal I}$ the operation $P=(a,b)$ acts axis by axis as $T_P(x)=ax+b$, and composition is $(a,b)\star(c,d)=(ac,\;ad+b)$, so that again $T_{P\star Q}=T_P\circ T_Q$ ([`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)). Call $P$ an idempotent operation if $P\star P=P$, and call the elements of $K$ with $e^2=e$ **idempotent scalars**. The twelve-bit words of this page are the case $K=\mathbb F_4$ with three axes.
 
-1. $(a,b)\star(a,b)=(a,b)$ if and only if $a_i^2=a_i$ and $a_ib_i=0$ for every coordinate $i$.
-2. If $0$ and $1$ are the only elements of $K$ with $e^2=e$, the idempotents are exactly the pairs $(a,b)$ in which every coordinate has $(a_i,b_i)=(1,0)$ or $a_i=0$. Conversely, if every idempotent has this shape, then $0$ and $1$ are the only elements of $K$ with $e^2=e$.
-3. Under the condition of part 2, if $K$ is also finite, then $\binom nr\lvert K\rvert^{\,n-r}$ idempotents have exactly $r$ coordinates with $a_i=1$, and there are $(1+\lvert K\rvert)^n$ in all.
+::: {.theorem #thm-om-appd-idempotent-classification title="A Criterion for Idempotent Axiswise Affine Operations" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff"}
+1. $P=(a,b)$ satisfies $P\star P=P$ if and only if $a_i^2=a_i$ and $a_ib_i=0$ for every $i\in\mathcal I$.
+2. Let $\mathcal I$ be nonempty. The classification “for every $P=(a,b)$, $P\star P=P$ if and only if every axis has $(a_i,b_i)=(1,0)$ or $a_i=0$” holds if and only if $0$ and $1$ are the only idempotent scalars of $K$.
+:::
 
-**Argument.** We have $(a,b)\star(a,b)=(a^2,\;ab+b)$. Compare this with $(a,b)$ and cancel $b$ in the second component to obtain part 1.
+::: {.proof}
+Expanding $(a,b)\star(a,b)=(a^2,\;ab+b)$ and cancelling $b$ gives part 1. If $0$ and $1$ are the only idempotent scalars, then $a_i=1$ forces $b_i=0$, while $a_i=0$ leaves $b_i$ free. Conversely, any other idempotent scalar $e$ gives an idempotent operation equal to $(e,0)$ on every axis, which neither keeps an axis nor collapses it to a point. The full proof is checked by the Lean kernel.
+:::
 
-Suppose $0$ and $1$ are the only elements of $K$ with $e^2=e$. By part 1, each $a_i$ is $0$ or $1$. If $a_i=1$, then $a_ib_i=0$ forces $b_i=0$; if $a_i=0$, there is no restriction on $b_i$. Every such pair clearly satisfies both equations of part 1. Conversely, suppose some $e\ne0,1$ satisfies $e^2=e$. Take $a=(e,0,\dots,0)$ and $b=0$. This pair is idempotent by part 1, but its first coordinate is not $(1,0)$ and does not have $a_1=0$. This proves part 2.
+With only two choices per axis, keep or pin, the idempotents can be counted: choose the $r$ axes to keep, then a pinned value for each of the others.
 
-To count, choose $r$ of the $n$ axes and set $(a_i,b_i)=(1,0)$ there, then choose some $b_i\in K$ for each of the other $n-r$ axes. Since $1\ne0$, different choices give different idempotents. Summing over $r$, the binomial theorem gives $\sum_r\binom nr\lvert K\rvert^{\,n-r}=(1+\lvert K\rvert)^n$.
+::: {.theorem #thm-om-appd-idempotent-count title="Counting Idempotent Operations" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff"}
+Let $K$ be a finite ring and let $\lvert\mathcal I\rvert=n$ be finite.
 
-**Three four-element axes.** In a field $e(e-1)=0$ has only the solutions $0$ and $1$, so parts 2 and 3 apply to $K=\mathbb F_4$ and $n=3$. Thus $\mathcal M_{4096}$ has $5^3=125$ idempotents, and the numbers of ranks $0,1,2,3$ are
+1. If $K$ is nonzero and $0$ and $1$ are its only idempotent scalars, then for every natural number $r$ there are $\binom nr\lvert K\rvert^{\,n-r}$ idempotent operations with exactly $r$ axes where $a_i=1$.
+2. If $n\ge1$, the total number of idempotent operations equals $(1+\lvert K\rvert)^n$ if and only if $K$ is nonzero and $0$ and $1$ are its only idempotent scalars.
+:::
+
+::: {.proof}
+Part 1 matches each idempotent operation with a set of axes to keep and a value for every other axis. Part 2 counts one axis at a time: over a nonzero ring the $1+\lvert K\rvert$ operations $(1,0)$ and $(0,b)$ are all different, and any further idempotent scalar $e$ adds $(e,0)$ and raises the total, while the zero ring has just one operation. The full proof is checked by the Lean kernel.
+:::
+
+In a field $e(e-1)=0$ has only the solutions $0$ and $1$. Taking $K=\mathbb F_4$ and $n=3$, we find that $\mathcal M_{4096}$ has $(1+4)^3=125$ idempotents, and the numbers of ranks $0,1,2,3$ are
 
 $$
 4^3=64,\qquad 3\cdot4^2=48,\qquad 3\cdot4=12,\qquad 1.
 $$
-:::
 
-The condition is weaker than being an integral domain. The ring $\mathbb Z/4\mathbb Z$ has the zero divisor $2$, but the squares of $0,1,2,3$ are $0,1,0,1$, so only $0$ and $1$ equal their own squares and the axiswise classification still holds. It fails for $\mathbb Z/6\mathbb Z$. Over $\mathbb Z/6\mathbb Z$ take $a=3$ and $b=2$. Then $a^2=9=3$ and $ab=6=0$, so $x\mapsto3x+2$ is an idempotent map that neither keeps the axis nor collapses it to a point; its image is the pair $\{2,5\}$ (`manual derivation`).
+Having only the idempotent scalars $0$ and $1$ is weaker than being an integral domain. The ring $\mathbb Z/4\mathbb Z$ has the zero divisor $2$, but the squares of $0,1,2,3$ are $0,1,0,1$, so only $0$ and $1$ equal their own squares and the axiswise classification still holds. It fails for $\mathbb Z/6\mathbb Z$. Over $\mathbb Z/6\mathbb Z$ take $a=3$ and $b=2$. Then $a^2=9=3$ and $ab=6=0$, so $x\mapsto3x+2$ is an idempotent map that neither keeps the axis nor collapses it to a point; its image is the pair $\{2,5\}$ (`manual derivation`).
 
 ## Taking Four Words Apart {#sec-om-appd-four-words}
 
@@ -98,45 +108,71 @@ Composition is not always “and,” however. Take the parallel planes $1280=(20
 
 The extension of an assertion is its image. Can two different twelve-bit words have the same extension? In ordinary linear algebra they could: a plane can be projected onto its horizontal axis vertically or along a $45^\circ$ line, with the same image but different operations. The axiswise structure removes that freedom, because the directions that get crushed can only be coordinate axes.
 
-::: {.remark #rem-om-appd-idempotent-images title="Images Determine Idempotent Assertions, and Composition Is a Left Regular Band (Manual Derivation)"}
-Keep the notation of [@rem-om-appd-idempotent-classification] and let $T_{(a,b)}(x)=ax+b$. Let $P=(a,b)$ and $Q=(a',b')$ be idempotent.
+::: {.theorem #thm-om-appd-idempotent-images title="Images, Inclusion, and Subsets with Prescribed Coordinates" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.mem_range_act_iff D5/S3/Algebra/AxiswiseAffineIdempotents.range_subset_iff D5/S3/Algebra/AxiswiseAffineIdempotents.range_bijOn_axis_flats_iff"}
+Let $K$ be a ring, and let $P$ and $Q$ be axiswise affine operations on $K^{\mathcal I}$.
 
-1. $\operatorname{im}P=\{x:T_P(x)=x\}=b+aK^n$, and $\operatorname{im}P=\operatorname{im}Q$ implies $P=Q$.
-2. $P\star Q$ is again idempotent, $P\star Q\star P=P\star Q$, and $P\star Q=P$ if and only if $aa'=a$.
-3. If $0$ and $1$ are the only elements of $K$ with $e^2=e$, then $\operatorname{im}P=\{x:x_i=b_i\text{ whenever }a_i=0\}$, and $P\mapsto\operatorname{im}P$ is a bijection from the idempotents onto the subsets of the form $A_1\times\dots\times A_n$ in which each $A_i$ is either $K$ or a singleton. In this case $P\star Q=P$ if and only if $Q$ keeps every axis that $P$ keeps, that is, $\{i:a_i=1\}\subseteq\{i:a'_i=1\}$.
-
-**Argument.** The opening of this page showed that the image equals the fixed-point set for every map with $T\circ T=T$, and writing the image as $b+aK^n$ is just the definition. Suppose $b+aK^n=b'+a'K^n$. Equal sets have equal sets of differences, so $aK^n=a'K^n$. Hence $a=a'c$ for some $c$, and $a'a=a'^2c=a'c=a$; by symmetry $aa'=a'$, so $a=a'$. Moreover $b-b'\in aK^n$, and $a$ acts as the identity on $aK^n$, so $b-b'=a(b-b')=ab-a'b'=0$.
-
-Part 2 is a direct calculation from $a^2=a$, $ab=0$, $a'^2=a'$, and $a'b'=0$. The product $P\star Q=(aa',\;ab'+b)$ satisfies $(aa')^2=aa'$ and $aa'(ab'+b)=a(a'b')+a'(ab)=0$, so it is idempotent. Composing with $P$ once more gives
-
-$$
-P\star Q\star P=\bigl(aa'a,\;aa'b+ab'+b\bigr)=(aa',\;ab'+b)=P\star Q.
-$$
-
-The equation $P\star Q=P$ amounts to $aa'=a$ and $ab'=0$. When the first holds, $ab'=aa'b'=0$, so the second follows.
-
-Under the condition of part 3, an axis with $a_i=1$ carries the identity and has image $K$, while an axis with $a_i=0$ carries a constant and has image $\{b_i\}$. Since $K$ has at least two elements, the two kinds of set never coincide, and each set arises from exactly one pair $(a_i,b_i)$. Multiplying over the axes gives the bijection. Finally, for $a_i,a'_i\in\{0,1\}$ the equation $a_ia'_i=a_i$ says precisely that $a_i=1$ implies $a'_i=1$.
-
-**Three four-element axes.** Call the subsets of $\mathbb F_4^3$ of this form, $A_1\times A_2\times A_3$, **axis-parallel affine subspaces**. There are $(1+4)^3=125$ of them, in bijection with the assertions in $\mathcal E_{125}$. Two assertions with the same multiplier always satisfy $(a,b)\star(a,c)=(a,b)$.
+1. If $P$ is idempotent, then $x\in\operatorname{im}P$ if and only if $T_P(x)=x$.
+2. If $Q$ is idempotent, then $\operatorname{im}P\subseteq\operatorname{im}Q$ if and only if $Q\star P=P$; here $P$ may be any operation.
+3. Let $\mathcal I$ be nonempty. The map $P\mapsto\operatorname{im}P$ is a bijection from the idempotent operations onto the subsets of the form $\{x:x_i=c_i\text{ for all }i\in J\}$, with $J\subseteq\mathcal I$ and $c\in K^{\mathcal I}$, if and only if $0$ and $1$ are the only idempotent scalars of $K$.
 :::
 
-This gives the [decidable equality of Chapter 1](ch01-axiom-omega-and-cic.md#def-ch01-zero-axiom-core) a concrete face. Deciding whether two assertions have the same extension would ordinarily mean comparing them at all $64$ points; the bijection reduces the task to comparing two twelve-bit words. That assertions with the same extension are equal follows here from a few lines of calculation in [@rem-om-appd-idempotent-images], with no need to add it as an axiom. The comparison concerns only the assertions of this model and leaves the status of `propext` for general propositions unchanged.
+::: {.proof}
+Part 1 is the floor argument that opened this page. Part 2 says that $Q$ already fixes every image point of $P$ exactly when doing $P$ and then $Q$ is the same as doing $P$ alone. In part 3 the pinned axes form $J$ and the pinned values are the $c_i$; if there is another idempotent scalar $e$, the operation equal to $(e,0)$ on every axis has an image that is neither the whole space nor obtainable by fixing some coordinates. The full proof is checked by the Lean kernel.
+:::
+
+For $K=\mathbb F_4$ and three axes, the subsets in part 3 are the products $A_1\times A_2\times A_3$ in which each $A_i$ is either $\mathbb F_4$ or a singleton. Call them **axis-parallel affine subspaces**. There are $(1+4)^3=125$ of them, in bijection with the assertions in $\mathcal E_{125}$.
+
+This gives the [decidable equality of Chapter 1](ch01-axiom-omega-and-cic.md#def-ch01-zero-axiom-core) a concrete face. Deciding whether two assertions have the same extension would ordinarily mean comparing them at all $64$ points; the bijection reduces the task to comparing two twelve-bit words. That assertions with the same extension are equal is here the content of part 3 of [@thm-om-appd-idempotent-images], not an extra convention. The comparison concerns only the assertions of this model and leaves the status of `propext` for general propositions unchanged.
 
 The bijection also tells us exactly what composition does. Since $T_{P\star Q}=T_P\circ T_Q$, we always have $\operatorname{im}(P\star Q)=T_P(\operatorname{im}Q)$: take the points satisfying $Q$, then press them into the image of $P$.
 
-::: {.example #ex-om-appd-commuting-idempotents title="When Composition Is Conjunction (Manual Derivation / NUM)"}
-By [@rem-om-appd-idempotent-images], $\mathcal E_{125}$ is closed under $\star$. For $P,Q\in\mathcal E_{125}$, the following are equivalent:
+::: {.theorem #thm-om-appd-commuting-ranges title="When Composition Is Conjunction" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.commute_tfae"}
+Let $P=(a,b)$ and $Q=(a',b')$ be idempotent operations over a ring $K$, with $a_ia'_i=a'_ia_i$ on every axis. The following are equivalent:
 
 1. $P\star Q=Q\star P$;
 2. $\operatorname{im}P\cap\operatorname{im}Q\ne\varnothing$;
 3. $\operatorname{im}(P\star Q)=\operatorname{im}P\cap\operatorname{im}Q$.
-
-Check one axis at a time. If either map on an axis is the identity, all three hold there. If both are constants $b_i$ and $c_i$, the two composites are $b_i$ and $c_i$. When $b_i=c_i$ all three hold; when $b_i\ne c_i$ the intersection is empty while the image of the composite is not, and all three fail.
-
-Of the $25$ pairs on one axis, $9+4=13$ commute, so $13^3=2197$ of the $125^2=15625$ pairs commute. Whether or not a pair commutes, $P\star P=P$ and $P\star Q\star P=P\star Q$ always hold. Semigroup theory calls a semigroup with these two properties a left regular band (`Literature`; K. S. Brown, “Semigroups, Rings, and Markov Chains,” *J. Theoret. Probab.* **13**(3), 871–938, 2000, [10.1023/A:1007822931408](https://doi.org/10.1023/A:1007822931408)).
 :::
 
-The puzzle of the parallel planes is now solved. The empty set is not among the $125$ images, so no word can stand for the conjunction of two contradictory assertions. Composition then gives priority to the left, axis by axis: the left assertion decides every axis it pins, and the right one is heard only on the axes the left leaves free. Hence $P\star Q=P$ exactly when $Q$ keeps every axis that $P$ keeps, as happens for the parallel planes. If the right assertion pins some further axis, the result is a third assertion: $1030=(16,6)$ asserts $x_1=2$ and $x_2=1$, while $1280\star1030=1028=(16,4)$ asserts $x_1=0$ and $x_2=1$. For full Boolean operations, all the assertions involved should share at least one point.
+::: {.proof}
+If the two commute, their composite fixes exactly the points common to both images, so part 1 gives part 3. The image of a composite is never empty, so part 3 gives part 2. Given a common fixed point $c$, the translations can be written $b=c-ac$ and $b'=c-a'c$, and then commuting multipliers make the two composites equal. The full proof is checked by the Lean kernel.
+:::
+
+Multiplication in the four-element field is commutative, so the hypothesis holds for any two assertions in $\mathcal E_{125}$: if they share a point, composition is “and”; if they do not, the two orders give different results.
+
+A general ring is less generous. The next theorem shows that images determining operations, a common point forcing commutation, and composition preserving idempotence are all one and the same property.
+
+::: {.theorem #thm-om-appd-central-idempotents title="Five Ways to Say That Idempotent Scalars Are Central" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.central_idempotents_tfae"}
+Let $K$ be a ring and $\mathcal I$ nonempty. The following are equivalent:
+
+1. every idempotent scalar of $K$ commutes with every element of $K$;
+2. for idempotent operations $P,Q$, $\operatorname{im}P=\operatorname{im}Q$ implies $P=Q$;
+3. for idempotent operations $P,Q$, $\operatorname{im}P\cap\operatorname{im}Q\ne\varnothing$ implies $P\star Q=Q\star P$;
+4. the composite of two idempotent operations is always idempotent;
+5. $P\star Q\star P=P\star Q$ for all idempotent operations $P,Q$.
+:::
+
+::: {.proof}
+When part 1 holds, multipliers may be moved freely within products, and the other parts follow by calculation. Conversely, if an idempotent scalar $e$ fails to commute with some $x$, idempotent scalars such as $e+ex(1-e)$ supply operations that violate each of the other parts. The full proof is checked by the Lean kernel.
+:::
+
+A commutative ring satisfies part 1 automatically, so all five statements hold for $\mathcal E_{125}$. Part 1 can fail (`manual derivation`). Take the ring of $2\times2$ matrices over the two-element field, a single axis, and
+
+$$
+p=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+p'=\begin{pmatrix}1&1\\0&0\end{pmatrix},\qquad
+pp'=p',\quad p'p=p.
+$$
+
+Then $(p,0)$ and $(p',0)$ are different idempotent operations. By $pp'=p'$ and $p'p=p$ they have the same image, yet they do not commute. These are precisely the two projections onto one horizontal axis, vertically and along a $45^\circ$ line.
+
+::: {.example #ex-om-appd-commuting-idempotents title="The 2197 Commuting Pairs and the Left Regular Band (Manual Derivation / NUM)"}
+On one four-element axis, two idempotent assertions fail to share a point only when both are constants with different values. Of the $25$ pairs on one axis, $9$ include the identity and $4$ consist of equal constants, so $9+4=13$ commute. The three axes are independent, hence $13^3=2197$ of the $125^2=15625$ pairs commute.
+
+Whether or not a pair commutes, $P\star P=P$ and $P\star Q\star P=P\star Q$ always hold in $\mathcal E_{125}$. Semigroup theory calls a semigroup with these two properties a left regular band (`Literature`; K. S. Brown, “Semigroups, Rings, and Markov Chains,” *J. Theoret. Probab.* **13**(3), 871–938, 2000, [10.1023/A:1007822931408](https://doi.org/10.1023/A:1007822931408)).
+:::
+
+The puzzle of the parallel planes is now solved. The empty set is not among the $125$ images, so no word can stand for the conjunction of two contradictory assertions. Composition then gives priority to the left, axis by axis: the left assertion decides every axis it pins, and the right one is heard only on the axes the left leaves free. Hence $P\star Q=P$ exactly when $Q$ keeps every axis that $P$ keeps (`manual derivation`: for $P=(a,b)$ and $Q=(a',b')$, $P\star Q=P$ amounts to $aa'=a$ and $ab'=0$, and the first gives $ab'=aa'b'=0$ automatically). Two assertions with the same multiplier always meet this condition, as the parallel planes do. If the right assertion pins some further axis, the result is a third assertion: $1030=(16,6)$ asserts $x_1=2$ and $x_2=1$, while $1280\star1030=1028=(16,4)$ asserts $x_1=0$ and $x_2=1$. For full Boolean operations, all the assertions involved should share at least one point.
 
 ## The Eight Assertions Through the Origin {#sec-om-appd-boolean-kernel}
 
@@ -154,35 +190,35 @@ $$
 
 Since $21=(1,1,1)$, the operation $a\oplus21$ flips all three switches at once.
 
-::: {.remark #rem-om-appd-boolean-kernel title="The Boolean Algebra of Coordinate Switches and the Three-Axis Kernel (Manual Derivation)"}
-Let $K$ be a nonzero commutative ring and $\mathcal I$ any index set, with $\star$ defined coordinatewise on $K^{\mathcal I}\times K^{\mathcal I}$. For $S\subseteq\mathcal I$ let $1_S$ be $1$ on $S$ and $0$ elsewhere, and write $\beta(S)=(1_S,0)$. For elements of the form $(a,0)$ put $\neg(a,0)=(1-a,0)$. Then $\beta$ is injective, $\beta(\mathcal I)$ is the identity for $\star$, and for all $S,T\subseteq\mathcal I$,
+A general fact lies behind these three switches. The idempotent scalars of a commutative ring $K$ form a Boolean algebra $E(K)$ under
 
 $$
-\beta(S)\star\beta(T)=\beta(S\cap T),\qquad
-\neg\beta(S)=\beta(\mathcal I\setminus S),\qquad
-\neg\bigl(\neg\beta(S)\star\neg\beta(T)\bigr)=\beta(S\cup T).
+e\wedge f=ef,\qquad e\vee f=e+f-ef,\qquad e^{\mathsf c}=1-e,
 $$
 
-Under these three operations the range of $\beta$ is therefore a Boolean algebra isomorphic to the power set of $\mathcal I$, with bottom $\beta(\varnothing)$ and top $\beta(\mathcal I)$. The images of its elements satisfy
+and, taken axis by axis, so does $E(K)^{\mathcal I}$. Given a point $c$, each $e\in E(K)^{\mathcal I}$ yields an operation that fixes $c$: keep the part singled out by $e$ and press the rest onto $c$.
 
-$$
-\operatorname{im}\beta(S\cap T)=\operatorname{im}\beta(S)\cap\operatorname{im}\beta(T),\qquad
-\operatorname{im}\beta(S\cup T)=\operatorname{im}\beta(S)+\operatorname{im}\beta(T),
-$$
+::: {.theorem #thm-om-appd-boolean-kernel title="Idempotent Operations Through a Point Form a Boolean Algebra" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.through_boolean"}
+Let $K$ be a commutative ring and $c\in K^{\mathcal I}$. For $e\in E(K)^{\mathcal I}$ put $P_c(e)=(e,\;(1-e)c)$. Then $e\mapsto P_c(e)$ is a bijection from $E(K)^{\mathcal I}$ onto $\{P:P\star P=P,\;T_P(c)=c\}$, and for all $e,f\in E(K)^{\mathcal I}$:
 
-where $+$ is the sum of submodules of $K^{\mathcal I}$. The union $\operatorname{im}\beta(S)\cup\operatorname{im}\beta(T)$ equals this sum if and only if $S\subseteq T$ or $T\subseteq S$.
+1. $P_c(e\wedge f)=P_c(e)\star P_c(f)$ and $P_c(e^{\mathsf c})=(1-e,\;ec)$;
+2. $e\le f$ if and only if $\operatorname{im}P_c(e)\subseteq\operatorname{im}P_c(f)$;
+3. $\operatorname{im}P_c(e\wedge f)=\operatorname{im}P_c(e)\cap\operatorname{im}P_c(f)$;
+4. $\operatorname{im}P_c(e\vee f)=\{x+y-c:x\in\operatorname{im}P_c(e),\;y\in\operatorname{im}P_c(f)\}$.
+:::
 
-**Argument.** Since $1\ne0$, the set $S$ can be read back from $1_S$, so $\beta$ is injective. Coordinate by coordinate, $1_S1_T$ is $1$ only where both factors are $1$, and $1-1_S$ exchanges $0$ and $1$; the translation part is always $0$. This gives the first two equations, and the third is De Morgan's law for sets. As $1_{\mathcal I}$ is $1$ everywhere, $\beta(\mathcal I)$ is the identity.
+::: {.proof}
+The equation $T_P(c)=c$ just says $b=(1-a)c$, so the multiplier determines the operation. A point $x$ lies in the image exactly when $(1-e)(x-c)=0$. Measure displacements from $c$ and split $x-c$ into $e(x-c)$ and $(1-e)(x-c)$; the statements about intersection, inclusion, and sums then follow axis by axis. The full proof is checked by the Lean kernel.
+:::
 
-We have $\operatorname{im}\beta(S)=\{x:x_i=0\text{ for all }i\notin S\}$. Imposing the vanishing conditions for both $S$ and $T$ means vanishing outside $S\cap T$, which is the equation for intersections. A sum of elements of the two images vanishes outside $S\cup T$. Conversely, if $x$ vanishes outside $S\cup T$, then $x=1_Sx+1_{T\setminus S}x$ splits it into one element of each image, which is the equation for sums. If $S\subseteq T$ or $T\subseteq S$, the sum is simply the larger image. If neither holds, choose $i\in S\setminus T$ and $j\in T\setminus S$; the vector with $1$ in these two coordinates and $0$ elsewhere lies in the sum but in neither image.
-
-**The three-axis kernel.** Take $K=\mathbb F_4$ and let $\mathcal I$ be the three coordinate axes. Then $1-a=a\oplus21$, the range of $\beta$ is $\mathcal B_8$, and $\operatorname{supp}$ is the inverse of $\beta$. The bottom is $0$ and the top is $1344$, with $P\land\neg P=0$ and $P\lor\neg P=1344$ for every $P\in\mathcal B_8$. For all $P,Q\in\mathcal B_8$,
+Take $K=\mathbb F_4$, three axes, and $c=0$. The only idempotent scalars are $0$ and $1$, so $E(\mathbb F_4)^3$ consists of the eight positions of the three switches, and $P_0(e)=(e,0)$ runs through $\mathcal B_8$. The meet and complement of the theorem are the $\land$ and $\neg$ defined above, and by De Morgan's law the join is $\lor$; $\operatorname{supp}$ maps $\mathcal B_8$ isomorphically onto the power set of a three-element set. The bottom is $0$ and the top is $1344$. For all $P,Q\in\mathcal B_8$ we have $P\land\neg P=0$, $P\lor\neg P=1344$, and
 
 $$
 \operatorname{im}(P\land Q)=\operatorname{im}P\cap\operatorname{im}Q,\qquad
-\operatorname{im}(P\lor Q)=\operatorname{im}P+\operatorname{im}Q.
+\operatorname{im}(P\lor Q)=\operatorname{im}P+\operatorname{im}Q,
 $$
-:::
+
+where $+$ is the sum of subspaces of $\mathbb F_4^3$.
 
 ::: {.example #ex-om-appd-boolean-hand-check title="Two Axes: The Plane They Span and Their Union (Manual Derivation / NUM)"}
 Take $P=64=(1,0)$ and $Q=256=(4,0)$, whose images are the first and second coordinate axes:
@@ -195,21 +231,25 @@ The conjunction is $64\star256=0$, with image $\{0\}$. For the disjunction, foll
 
 Supports with an axis in common behave the same way. $320\star1088=(5\odot_4 17,0)=64$, so the two coordinate planes meet in the first axis; $320\lor1088=1344$, so together they span the whole space.
 
-Of the $64$ ordered pairs, $27$ have disjoint supports, and for these the sum is direct. The union of the images equals $\operatorname{im}(P\lor Q)$ for $46$ pairs, exactly those with comparable supports, counted by $2\cdot27-8$.
+Of the $64$ ordered pairs, $27$ have disjoint supports, and for these the sum is direct. The union of the images equals $\operatorname{im}(P\lor Q)$ for $46$ pairs, exactly those with comparable supports, counted by $2\cdot27-8$. When the supports are not comparable, take from each an axis the other lacks; the point with $1$ on these two axes and $0$ elsewhere lies in the sum but in neither image.
 :::
 
 Excluded middle therefore needs a careful reading. $P\lor\neg P=1344$ says that the two sets of axes together span the space. It does not say that every point lies in one image or the other. With $P=64$, $\operatorname{im}P$ has $4$ points and $\operatorname{im}\neg P$ has $16$; they share the origin, so their union has only $19$, and the point $5$ is in neither. If the question is whether a point $x$ belongs to $\operatorname{im}P$, a single step decides it for all $125$ assertions, but the points that fail the test never form the image of an assertion: images have $1$, $4$, $16$, or $64$ points, their complements $63$, $60$, $48$, or $0$. The bottom element is also worth noting: “false” in $\mathcal B_8$ is the assertion satisfied only by the origin, and its image is not empty.
 
+The origin is not special: [@thm-om-appd-boolean-kernel] gives a Boolean algebra for every point $c$. Do these algebras already account for every family of assertions that get along with one another?
+
+::: {.theorem #thm-om-appd-maximal-commuting title="Points and Maximal Commuting Families" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.maximal_commuting_bijOn_iff"}
+Let $K$ be a ring with finitely many idempotent scalars and let $\mathcal I$ be nonempty. For $c\in K^{\mathcal I}$ put $\mathcal B(c)=\{P:P\star P=P,\;T_P(c)=c\}$. Then $c\mapsto\mathcal B(c)$ is a bijection from $K^{\mathcal I}$ onto the maximal families of pairwise commuting idempotent operations if and only if every idempotent scalar of $K$ commutes with every element of $K$.
+:::
+
+::: {.proof}
+When idempotent scalars are central, idempotent operations with a common fixed point commute. A pairwise commuting family involves only finitely many idempotent scalars on each axis; applying them one after another produces a common fixed point $c$, so the whole family lies in $\mathcal B(c)$. The constant operation that presses everything onto $c$ belongs to $\mathcal B(c)$, so $\mathcal B(c)$ determines $c$ and cannot be enlarged. If some idempotent scalar is not central, then by [@thm-om-appd-central-idempotents] two idempotent operations through a common point $c$ fail to commute, and $\mathcal B(c)$ is not a commuting family. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.example #ex-om-appd-sixty-four-kernels title="Every Point Has Its Own Eight-Element Kernel (Manual Derivation)"}
-The origin is not special. For any $c\in\mathbb F_4^3$ let
+For $K=\mathbb F_4$ and three axes, the maximal commuting subsets of $\mathcal E_{125}$ are therefore exactly the $64$ families $\mathcal B(c)$, one for each point. Each axis can carry only the identity or the constant $c_i$, so each family has eight elements; its bottom is $c$, its top is still $1344$, and $\mathcal B(0)=\mathcal B_8$.
 
-$$
-\mathcal B(c)=\{P\in\mathcal E_{125}:c\in\operatorname{im}P\}.
-$$
-
-Each axis can carry only the identity or the constant $c_i$, so $\mathcal B(c)$ also has eight elements, and they commute pairwise. Conjugation by the shift $x\mapsto x\oplus c$ makes it isomorphic to $\mathcal B_8=\mathcal B(0)$, with bottom $c$ and the same top $1344$. For example, $42,104,1282,1344$ all lie in $\mathcal B(42)$, where $104$ and $1282$ are complements of each other.
-
-Every family of pairwise commuting assertions is contained in some $\mathcal B(c)$: the constants appearing on any one axis must agree, so take that value as $c_i$, and choose $c_i$ freely on an axis with no constants. The maximal commuting subsets of $\mathcal E_{125}$ are therefore exactly these $64$ eight-element Boolean algebras. Outside a single kernel there is no common “false”: $42$ and $21$ are two different single points, and no assertion has an image contained in both $\{42\}$ and $\{21\}$.
+For example, $42,104,1282,1344$ all lie in $\mathcal B(42)$, where $104$ and $1282$ are complements of each other: the multiplier $e=(1,0,0)$ of $104=(1,40)$ gives $(1-e,\;ec)=(20,2)=1282$. Outside a single kernel there is no common “false”: $42$ and $21$ are two different single points, and no assertion has an image contained in both $\{42\}$ and $\{21\}$.
 :::
 
 This gives an accurate picture of classical logic inside the model. The $125$ assertions taken together do not form a Boolean algebra: the size of a finite Boolean algebra is a power of $2$, which $125$ is not, and, ordered by inclusion of images, these assertions have no least element. Fix a point, and the eight assertions passing through it obey the full Boolean calculus, with complements, distributivity, and $P\lor\neg P=1344$. $\mathcal B_8$ is the copy obtained by fixing the origin.
@@ -224,22 +264,49 @@ $$
 
 It flips both bits and then swaps them. So `00` and `11` are exchanged; `01` flips to `10` and swaps back to `01`; and `10` stays put in the same way.
 
-::: {.remark #rem-om-appd-kappa-fixed-points title="The Axiswise De Morgan Involution and Its Fixed Points (Manual Derivation)"}
-Let $\mathcal I$ be any index set. On $(\{0,1\}^2)^{\mathcal I}$ define $\kappa(g,p)=(1-p,\;1-g)$ on each axis, and let $\sqcap$, $\sqcup$, and $\le$ be bitwise AND, bitwise OR, and the bitwise order. Then:
+Regard the six bit positions as a six-element set, so that a six-bit word is the subset of positions holding a $1$. Then $\kappa_6$ has two steps: exchange the two positions on every axis, then take the complement. Every inclusion-reversing involution has to be built this way.
 
-1. $\kappa\circ\kappa$ is the identity, and $x\le y$ if and only if $\kappa(y)\le\kappa(x)$;
-2. $\kappa(x\sqcap y)=\kappa(x)\sqcup\kappa(y)$ and $\kappa(x\sqcup y)=\kappa(x)\sqcap\kappa(y)$;
-3. $\kappa(x)=x$ if and only if $g_i\ne p_i$ on every axis, and every bit of $x\sqcup\kappa(x)$ is $1$ if and only if $g_i=p_i$ on every axis. If $\mathcal I$ is finite, there are $2^{\lvert\mathcal I\rvert}$ elements of each kind.
+::: {.theorem #thm-om-appd-demorgan-involution title="The Shape of Order-Reversing Involutions of a Power Set" lean="D5/S3/Algebra/DeMorganInvolutions.antitone_involutive_iff"}
+Let $X$ be any set and $\kappa$ a map from the power set of $X$ to itself. The following are equivalent:
 
-**Argument.** One axis is enough. First, $\kappa(\kappa(g,p))=(1-(1-g),\;1-(1-p))=(g,p)$. Flipping bits reverses the order and exchanges AND with OR; swapping the two bits of an axis in the same way on both sides preserves the order and both operations. As $\kappa$ is the composite of the two, we get $x\le y\Rightarrow\kappa(y)\le\kappa(x)$ and part 2. Applying $\kappa$ once more gives the reverse implication.
+1. $\kappa$ reverses inclusion ($S\subseteq T$ implies $\kappa(T)\subseteq\kappa(S)$), and $\kappa\circ\kappa$ is the identity;
+2. there is an involution $\sigma$ of $X$ with $\kappa(S)=X\setminus\sigma^{-1}(S)$ for all $S\subseteq X$, and it is the only map $\sigma\colon X\to X$ satisfying this formula.
+:::
 
-Both components of $(g,p)=(1-p,1-g)$ are equivalent to $g+p=1$, which in $\{0,1\}$ means $g\ne p$; the solutions are `01` and `10`. On the other hand, both bits of $(g,p)\sqcup(1-p,1-g)$ are $1$ exactly when “$g=1$ or $p=0$” and “$p=1$ or $g=0$” hold together, that is, when $g=p$; the solutions are `00` and `11`. Each case has two solutions per axis, chosen independently, and the counts follow.
+::: {.proof}
+An order-reversing involution sends a subset missing just one point to a singleton, so $\kappa(X\setminus\{x\})=\{\sigma(x)\}$ defines $\sigma$. Order reversal then shows that $\sigma(x)\in S$ is equivalent to $x\notin\kappa(S)$, which is the formula. The other direction is a substitution. The full proof is checked by the Lean kernel.
+:::
 
-**Three axes.** $\kappa_6$ is the case $\lvert\mathcal I\rvert=3$. Letting each axis take the value $1$ or $2$ gives all $2^3=8$ of its fixed points:
+The point involution $\sigma$ of $\kappa_6$ exchanges the two positions on each axis. It has no fixed points, and that determines how many words $\kappa_6$ fixes.
+
+::: {.theorem #thm-om-appd-kappa-fixed-points title="Fixed Sets of an Order-Reversing Involution" lean="D5/S3/Algebra/DeMorganInvolutions.exists_fixed_iff D5/S3/Algebra/DeMorganInvolutions.card_fixed_sq_iff"}
+Let $\kappa$ be an inclusion-reversing involution of the power set of $X$.
+
+1. There is some $S\subseteq X$ with $\kappa(S)=S$ if and only if $\kappa(\{x\})\ne X\setminus\{x\}$ for every $x\in X$.
+2. If $X$ is finite, then $\bigl\lvert\{S:\kappa(S)=S\}\bigr\rvert^2=2^{\lvert X\rvert}$ if and only if $\kappa(\{x\})\ne X\setminus\{x\}$ for every $x\in X$.
+:::
+
+::: {.proof}
+The condition $\kappa(\{x\})\ne X\setminus\{x\}$ says precisely that $\sigma(x)\ne x$. A fixed set takes exactly one point from each pair $\{x,\sigma(x)\}$; a point fixed by $\sigma$ could be neither inside nor outside such a set. When $X$ is finite, each of the $\lvert X\rvert/2$ pairs offers two choices. The full proof is checked by the Lean kernel.
+:::
+
+With $\lvert X\rvert=6$ this gives exactly $\sqrt{2^6}=8$ fixed points of $\kappa_6$.
+
+::: {.remark #rem-om-appd-kappa-fixed-points title="De Morgan's Laws for $\kappa_6$ and the List of Fixed Points (Manual Derivation)"}
+Let $\sqcap$ and $\sqcup$ be bitwise AND and bitwise OR, that is, intersection and union of subsets. Preimages preserve both and complements exchange them, so for all six-bit words $x,y$,
+
+$$
+\kappa_6(x\sqcap y)=\kappa_6(x)\sqcup\kappa_6(y),\qquad
+\kappa_6(x\sqcup y)=\kappa_6(x)\sqcap\kappa_6(y).
+$$
+
+Both components of $(g,p)=(1-p,1-g)$ are equivalent to $g+p=1$, with solutions `01` and `10`. Letting each axis take the value $1$ or $2$ lists all eight fixed points:
 
 $$
 \operatorname{Fix}(\kappa_6)=\{21,22,25,26,37,38,41,42\}.
 $$
+
+On the other hand, both bits of $(g,p)\sqcup(1-p,1-g)$ are $1$ exactly when “$g=1$ or $p=0$” and “$p=1$ or $g=0$” hold together, that is, when $g=p$; the solutions are `00` and `11`.
 :::
 
 All three axes of $42=(2,2,2)$ are `10`, and all three of $21=(1,1,1)$ are `01`. Both are fixed points; the other six words mix the two states. Choosing $42$ as the throat is a modeling convention of Appendix D, and $\kappa_6$ itself does not single out any of the eight.
@@ -256,14 +323,7 @@ Why swap after flipping? Belnap's four-valued logic offers a natural reading. Re
 Negation should exchange the “told true” and “told false” columns. In terms of $(g,p)$, the new $g$ is the old “told false,” which is $1-p$, and the new $p$ is “not told that the original is true,” which is $1-g$. This is exactly the single-axis formula for $\kappa_6$.
 
 ::: {.example #ex-om-appd-demorgan-words title="De Morgan's Laws on Six-Bit Words and the Failure of Noncontradiction (Manual Derivation / NUM)"}
-Use $\sqcap$ and $\sqcup$ for bitwise AND and bitwise OR on six-bit words. Part 2 of [@rem-om-appd-kappa-fixed-points] then gives, for all six-bit words $x,y$,
-
-$$
-\kappa_6(x\sqcap y)=\kappa_6(x)\sqcup \kappa_6(y),\qquad
-\kappa_6(x\sqcup y)=\kappa_6(x)\sqcap \kappa_6(y).
-$$
-
-Six-bit words thus form the product of three copies of the four-valued lattice, with $\kappa_6$ as its De Morgan negation. It is not a Boolean complement:
+By the two De Morgan laws in [@rem-om-appd-kappa-fixed-points], six-bit words form the product of three copies of the four-valued lattice, with $\kappa_6$ as its De Morgan negation. It is not a Boolean complement:
 
 $$
 42\sqcap \kappa_6(42)=42\ne0,\qquad 42\sqcup \kappa_6(42)=42\ne63.
@@ -284,8 +344,18 @@ What is missing is a single system containing both negations. $\neg$ acts on pro
 
 $\mathbb F_4^3$ has far more lines and planes than the coordinate directions supply. There are $(64-1)/(4-1)=21$ lines through the origin, each with $16$ parallel translates, for $336$ lines in all; there are also $21$ planes through the origin, each with $4$ parallel translates, for $84$.
 
+Could the operations of $\mathcal M_{4096}$ that are not idempotent contribute new images? Here is the criterion over a general ring.
+
+::: {.proposition #prop-om-appd-regular-ranges title="Which Images Are Images of Idempotents" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.exists_idempotent_range_iff"}
+Let $K$ be a ring and $P=(a,b)$ an axiswise affine operation on $K^{\mathcal I}$. There is an idempotent operation $E$ with $\operatorname{im}E=\operatorname{im}P$ if and only if for every axis $i$ there is some $x\in K$ with $a_ixa_i=a_i$.
+:::
+
+::: {.proof}
+If $a_ixa_i=a_i$, then $a_ix$ is an idempotent scalar; use it as the multiplier and remove the redundant part of the translation to obtain an idempotent operation with the same image. Conversely, $E$ fixes every image point of $P$, and comparing values at $0$ and $1$ yields the required $x$. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.example #ex-om-appd-oblique-flats title="Oblique Subspaces and the Failure of Distributivity (Manual Derivation / NUM)"}
-Lines in coordinate directions number $3\times16=48$, and planes in coordinate-plane directions $3\times4=12$. The remaining $288$ lines and $72$ planes are not images of assertions in $\mathcal E_{125}$. Allowing all $4096$ operations of $\mathcal M_{4096}$ does not help: on each axis a nonzero multiplier has the whole axis as image and the zero multiplier has a single point, so every operation has an axis-parallel image, and the same $125$ sets result.
+Lines in coordinate directions number $3\times16=48$, and planes in coordinate-plane directions $3\times4=12$. The remaining $288$ lines and $72$ planes are not images of assertions in $\mathcal E_{125}$. Allowing all $4096$ operations of $\mathcal M_{4096}$ does not help: in a field, $x=a_i^{-1}$ or $x=0$ always satisfies the condition of [@prop-om-appd-regular-ranges], so the image of any operation is already the image of an assertion, and the same $125$ sets result.
 
 The oblique line $D=\{(t,t,0):t\in\mathbb F_4\}=\{0,5,10,15\}$ shows what is lost. Let $X=\operatorname{im}64$ and $Y=\operatorname{im}256$ be the first two coordinate axes. Then
 
@@ -297,7 +367,7 @@ Once the oblique line is admitted, intersection and sum no longer distribute, an
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="Attribution and Layers of Evidence"}
-The statements on this page about idempotents, images, the Boolean kernel, and the involution, together with the counts and equivalences throughout, are `manual derivation`; the finite cases can also be checked exhaustively as `NUM`. For logic as an algebraic calculus of classes, see G. Boole (*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)). The representation of Boolean algebras by fields of sets is due to M. H. Stone (“The Theory of Representations for Boolean Algebras,” *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)). That $\mathcal B_8$ is isomorphic to the power set of a three-element set is a direct finite computation and does not need Stone's theorem. The separation axiom, which restricts comprehension and so avoids Russell's paradox, is due to E. Zermelo (“Untersuchungen über die Grundlagen der Mengenlehre. I,” *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)).
+The theorem and proposition boxes on this page state what their linked frozen Lean declarations state. Those declarations are formulated over Mathlib and use no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`. The counterexamples, the absorption criterion, De Morgan's laws, and the lists outside the boxes are `manual derivation`; the finite cases can also be checked exhaustively as `NUM`. For logic as an algebraic calculus of classes, see G. Boole (*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)). The representation of Boolean algebras by fields of sets is due to M. H. Stone (“The Theory of Representations for Boolean Algebras,” *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)). That $\mathcal B_8$ is isomorphic to the power set of a three-element set is a direct finite computation and does not need Stone's theorem. The separation axiom, which restricts comprehension and so avoids Russell's paradox, is due to E. Zermelo (“Untersuchungen über die Grundlagen der Mengenlehre. I,” *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)).
 
 “Replacing set containers by idempotent operations” is a `MODEL` reading. Its mathematical content on this page is the bijection between $125$ axis-parallel subspaces and $125$ operations. It provides no representation of arbitrary subsets, power sets, or infinite sets of ZFC.
 :::
