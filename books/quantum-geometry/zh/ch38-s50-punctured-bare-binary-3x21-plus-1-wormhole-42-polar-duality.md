@@ -112,6 +112,8 @@ $$
      64^K \;=\; 3 \cdot \Biggl(21 \sum_{m=0}^{K-1} 64^m\Biggr) + 1, \qquad W_{42}^{(K)} \;:=\; \sum_{m=0}^{K-1} 42 \cdot 64^m \;=\; \frac{2}{3}\bigl(64^K - 1\bigr). \tag{38.50.5}
      $$
 
+     在 [`bernoulli_den_dvd_twice_mersenne`](lean:D5/S3/Arith/Mersenne/BernoulliDenominator.bernoulli_den_dvd_twice_mersenne) 中取 $n = 6K$，得：对每个 $K \ge 1$，伯努利数 $B_{6K}$ 的既约分母 $\operatorname{den}(B_{6K})$ 整除 $W_{42}^{(K)}$，且恰在 $K = 1$（$42$）与 $K = 2$（$2730$）时两者相等。
+
      在一枚原生 `u64` 寄存器中，保留高 `4 bits`（`bits 60..63`）作顶层手性／帧头，低 `60 bits`（`bits 0..59`）恰好无损打包 **$K = 10$ 层连续 `6-bit` 单孔虫洞层级**（$10 \times 6 = 60$），其唯一十层全 `42` 贯通虫洞脊（Through-Wormhole Spine）为
 
      $$

@@ -112,6 +112,8 @@ The epigraph immediately asks: *"That is the largest level, and inside it keeps 
      64^K \;=\; 3 \cdot \Biggl(21 \sum_{m=0}^{K-1} 64^m\Biggr) + 1, \qquad W_{42}^{(K)} \;:=\; \sum_{m=0}^{K-1} 42 \cdot 64^m \;=\; \frac{2}{3}\bigl(64^K - 1\bigr). \tag{38.50.5}
      $$
 
+     Taking $n = 6K$ in [`bernoulli_den_dvd_twice_mersenne`](lean:D5/S3/Arith/Mersenne/BernoulliDenominator.bernoulli_den_dvd_twice_mersenne) gives: for every $K \ge 1$, the reduced denominator $\operatorname{den}(B_{6K})$ of the Bernoulli number $B_{6K}$ divides $W_{42}^{(K)}$, with equality exactly for $K = 1$ ($42$) and $K = 2$ ($2730$).
+
      In a single native `u64` word, reserving the upper `4 bits` (`bits 60..63`) as the top chirality/frame header leaves the lower `60 bits` (`bits 0..59`) to pack **$K = 10$ consecutive `6-bit` pinhole wormhole levels** ($10 \times 6 = 60$), whose unique all-`42` through-wormhole spine is
 
      $$
