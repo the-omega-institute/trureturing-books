@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "826561a5fdcfbe689556bb1fef8c15c1dd3418da",
-  "pinned_at": "2026-12-24T11:30:39Z",
+  "commit": "1234f2070439376e86c130158aa5973d980bbf88",
+  "pinned_at": "2026-12-24T12:08:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12244,6 +12244,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/CommonSuffixFill.common_suffix_fill": {
+      "module": "D5/S3/Combinatorics/Polycubes/CommonSuffixFill",
+      "name": "D5.S3.Combinatorics.Polycubes.CommonSuffixFill.common_suffix_fill",
+      "kind": "theorem",
+      "statement_id": "sha256:26489b5bcef6eea06702dad6ee81094d506dc6f744bdc4d9a86c0553d4ab37d7",
+      "line": 873,
+      "signature": "theorem common_suffix_fill {d k : ℕ} {L R : Fin d → ℕ} (e : Fin k ≃ Axis L R) (he : Monotone (marginGap L R ∘ e)) (D : ℕ) (hA : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) : ∃ (n : ℕ) (m g : Fin n → ℕ) (b : (Σ j : Fin n, Fin (m j)) ≃ Fin k) (u : ℕ → ℕ), StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j i, marginGap L R (e (b ⟨j,i⟩)) = g j) ∧ let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier": {
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
@@ -12430,7 +12443,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/MultiGapFill",
       "name": "D5.S3.Combinatorics.Polycubes.MultiGapFill.multi_gap_fill",
       "kind": "theorem",
-      "statement_id": "sha256:6737fb28bdc33c503eaf198fe91eb6afefdf5b485aad4205803d2a279852e368",
+      "statement_id": "sha256:52b1aa5d89610e8a87680f73f6086d065e80517cbb832960d7a5a21add53c83c",
       "line": 662,
       "signature": "theorem multi_gap_fill {d k : ℕ} {left right : Fin d → ℕ} (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ n : ℕ, ∃ m g : Fin n → ℕ, ∃ b : (Σ j, Fin (m j)) ≃ Fin k, StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j, Monotone fun i : Fin (m j) => b ⟨j, i⟩) ∧ (∀ j i, marginGap left right (e (b ⟨j, i⟩)) = g j) ∧ ((∏ j, (m j+1)) ≤ 2^k ∧ ((∃ j, 2 ≤ m j) → (∏ j, (m j+1)) < 2^k)) ∧ let H",
       "axioms": [
