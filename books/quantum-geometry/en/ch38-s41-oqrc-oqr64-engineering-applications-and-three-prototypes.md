@@ -57,6 +57,8 @@ The first two engineering domains turn $\mathbf{OQRC}$'s proof-carrying calculus
    \end{aligned} \tag{38.41.2}
    $$
 
+   Starting from $f_0,\dots,f_5$ and using only two-input bitwise operations, five is the minimum (`manual derivation`): $\mathrm{pred}_{64}$ depends on all six feature boards, so in a computation with $g$ operations and no unused result, the six inputs and the first $g-1$ intermediate results must each be used at least once, while $g$ operations have only $2g$ input slots; hence $2g\ge 6+(g-1)$, that is, $g\ge5$.
+
    Direct float-free verification confirms every single output bit:
    - **Exact active set (`popcount = 8`)**: $\mathrm{pred}_{64}$ fires on the exact $8$ pure three-axis active transition indices $\{21, 22, 25, 26, 37, 38, 41, 42\}$—precisely the $8$ states where every quaternary axis lies in $\{1_4, 2_4\}$ (including both the active present `42 = 222₄` and its antipode `21 = 111₄`);
    - **Zero false positives on the classical static core**: The $8$-bitmask of the classical static diagonal $\Delta = \{0, 3, 12, 15, 48, 51, 60, 63\}$ is $M_{\mathrm{static}} = \mathtt{0x9009000000009009}$, satisfying $\mathrm{pred}_{64} \mathbin{\&} M_{\mathrm{static}} = \mathtt{0x0000000000000000}$ (`0` false triggers);
