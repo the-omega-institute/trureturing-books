@@ -23,6 +23,8 @@ $$
 
 式（38.59.1）清晰划定了逻辑重构的几何本相（`NUM` + `MODEL`）：在 `8` 元齐次线性核 $\mathcal{B}_8 \cong \mathcal{P}(\{x,y,z\})$ 内，底元 `0 = (0,0)` 投影至原点零维线性子空间 $\{0\} \subset \mathbb{F}_4^3$（坐标轴空支撑 $\varnothing$），顶元 `1344` 投影至全空间 $\mathbb{F}_4^3$，$P \land Q$ 与 $P \lor Q$ 在全部 `64 / 64` 对上分别精确实现坐标线性子空间的交集 $\operatorname{im}(P) \cap \operatorname{im}(Q)$ 与和空间 $\operatorname{im}(P) + \operatorname{im}(Q)$（其中在支撑不相交 $P \land Q = 0$ 的 `27 / 64` 对上特化为内直和），因而在 `4096` 内部原位承载一个同构于三元集幂集的八元布尔代数，经典二值代数 $\{0,1344\}$ 是它的子代数（$P\lor\neg P=1344$ 说的是两组坐标轴张成全空间，而非两个像集的并覆盖全空间：$P=64$ 时 $\operatorname{im}(P)\cup\operatorname{im}(\neg P)$ 只有 `19` 个点）；而在布尔核之外，[§38.56](ch38-s56-layerless-timeless-coinductive-ontology-and-finite-window-projections.md)作用在秩 `0` 基底理想 $\mathcal{I}_0 = \{0,\dots,63\}$ 上的双端克莱因翻转 $\kappa_6(g_i,p_i) = (1-p_i,1-g_i)$ 恰有 `8` 个不动点 $\{21,22,25,26,37,38,41,42\}$，虫洞点 `42` 是其中之一（`NUM`；选它作喉口属 `MODEL`），在显式赋值 `00 ↦ 假、11 ↦ 真、{01,10} ↦ {既非、亦真亦假}` 下，其单轴对合（`00 ↔ 11` 互换、`01` 与 `10` 不动）与贝尔纳普四值格的德摩根否定同构。以“真”与“亦真亦假”为指定值的单轴四值非爆炸后承已由邓恩与贝尔纳普给出（`文献结果`）；仍属 `OPEN` 的是一个同时尊重高六位上的布尔否定 $\neg$、复合 $\star$ 与低六位上的 $\kappa_6$ 的后承关系。
 
+逐轴仿射模型的[分秩计数](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempotents_by_rank)给出秩 $r$ 的幂等元数 $\binom{3}{r}4^{3-r}$。[过定点的布尔结构](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.through_boolean)把在同一点取定值的逐轴幂等投影与相应的布尔坐标逐轴对应。取定点为原点、系数域为 $\mathbb{F}_4$，每轴有保留或归零两种选择。交对应复合，并对应像的交。并对应像的子空间和。
+
 ::: {.viz src="closed-4096-math-pillars-reconstruction-sandbox" preset="idempotent-125-flats-and-boolean-8-lattice" height="500"}
 $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM` / `MODEL`）：在紫色 $\mathbb{F}_4^3$ 晶格上，青色“像集”标出再投一次仍不动的点（静帧 $P = 1282$ 含 $16 / 64$ 点），品红“投影”箭头把外围角压向像面（切入 $\mathcal{B}_8$ 时切换标示第二投影 $Q$ 及公共交集环），琥珀色“选点”锚定 $42$ 的投影落点（$\kappa_6(42) = 42$）；可切换 $42, 104, 1282, 1344$ 与 $\mathcal{B}_8 \cdot 320$。
 :::
@@ -39,6 +41,8 @@ $$
 $$
 
 在 $[0, 2730)$ 量程内的全部 $2730^2 = 7{,}452{,}900$ 对整数上，模加法、模减法与模乘法皆在五个互素余数通道上各自完成，通道之间互不通信、没有进位（`NUM`）。这一“零跨道进位”只就单个肢节而言：肢节之间仍有进位，且越界与否不能从五个余数读出（$1365+1999=3364$ 与 $634$ 的余数组相同），须另作大小比较或另存标志（标志可以只多占一位：把模 $2$ 通道换成模 $4$ 通道，则 $[0,2730)$ 中两数之和 $s$ 越界，当且仅当 $s\bmod4\ne(s\bmod2730)\bmod4$，只是右边仍须先由五个余数换算出来；一般地，对模数 $M$ 与 $2\le j\le M$，$j$ 个 $[0,M)$ 中的数相加，$s\bmod M$ 与 $s\bmod m$ 合起来总能定出进位 $\lfloor s/M\rfloor$，当且仅当 $m/\gcd(m,M)\ge j$，`手工推导`）；当无界整数 $N \in \mathbb{Z}_{\ge 0}$ 的表示与多肢节进位越出单层量程时，模型层在自函子 $F_{2730}(X) := (\mathbb{Z}/2730\mathbb{Z}) \times (\mathbf{1} \sqcup X_{42})$ 上以输入整数 $N$ 为指定初态种子运行带终止分支的肢节表示余代数 $(\mathbb{Z}_{\ge 0}, N, \gamma_{\mathrm{limb}})$（$\gamma_{\mathrm{limb}} \colon \mathbb{Z}_{\ge 0} \to F_{2730}(\mathbb{Z}_{\ge 0})$），在 $\lfloor N/2730\rfloor = 0$ 时输出 $(N\bmod 2730,\; \mathrm{inl}(*))$ 终止，在 $\lfloor N/2730\rfloor > 0$ 时输出 $(N\bmod 2730,\; \mathrm{inr}(\lfloor N/2730\rfloor))$ 配合越界进位标志经 **`42` 喉口**按需唤醒下一枚 `2730`-肢节子胞，$N>0$ 时恰用 $\lfloor\log_{2730}N\rfloor+1$ 节、$N=0$ 时用 `1` 节，活跃位宽为 $O(\log N)$。在 `MODEL` 读法下，这一按需展开对应高斯所说的**潜无穷（无上界的可扩展有限构造过程）**；余代数的状态集本身就是 $\mathbb{Z}_{\ge 0}$，展开的终止性在 `ZFC` 中同样成立，因此它既不消去 $\mathbb{N}$，也不否证已完成的实无穷。
+
+[二模数中国剩余双射](lean:D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective)适用于任意一对互素模数。这里合并的部分乘积依次为 $2,6,30,210,2730$，每次都与下一个素数互素。逐次合并给出这五道剩余读出的双射。各道的读出是环同态，因此加法、减法与乘法可逐道进行。
 
 ::: {.viz src="closed-4096-math-pillars-reconstruction-sandbox" preset="crt-2730-five-prime-carryfree-gears" height="500"}
 模 $2730 = \mathtt{0xAAA}$ 五素数并行齿轮（`NUM` / `MODEL`）：五枚紫色齿轮（$\mathbb{Z}_2, \mathbb{Z}_3, \mathbb{Z}_5, \mathbb{Z}_7, \mathbb{Z}_{13}$）各自回绕而不跨轴进位，青色“和”外针与品红“积”内针同步指向各模余数并输出模和与模积（静帧 $(777, 2026) \to (73, 1722)$，越过 $2729$ 时中心喉环点亮品红进位标记，琥珀色标“A 模 13”齿位，完整实验室右侧读数另列正交重构基）；可对比 $(42, 65)$ 与 $(1365, 1999)$。
@@ -61,6 +65,8 @@ $$
 
 未展开时，带点可计算生成元 $(S_{\sqrt{2}},(1,1),\gamma_{\sqrt{2}})$ 具固定有限程序描述，而当观察者沿 `42` 喉口投入 $k$ 步注意力时，状态 $(p_k,q_k)$ 的工作存储按 $O(k)$ 位跨多肢节子胞生长并按需吐出零浮点有理嵌套区间（`NUM` + `MODEL`）。“嵌套包含 $I_{k+1} \subseteq I_k$ $+$ 宽度模 $b_k - a_k \le 2^{-k}$”保证逐级非空相交关系 $\forall k,\,[a_k,b_k]\cap[c_k,d_k]\neq\varnothing$ 在纯有理算术上自反、对称且传递（若某级 $I_k \cap K_k = \varnothing$ 具正有理间隙 $\delta > 0$，取 $2^{-m} < \delta$ 且 $m \ge k$ 即与中间嵌套区间宽度 $\le 2^{-m}$ 矛盾）；而“指定初态 $s_0$ $+$ 统一可计算转移 $\gamma$”则保证端点序列 $k \mapsto (a_k, b_k)$ 全程由有限算法统一生成，使带点统一可计算嵌套闭区间流族 $\mathcal{S}_{42}^{\mathrm{real}}$ 按该相交等价关系精确建模可计算实数 $\mathbb{R}_{\mathrm{comp}}$（区间流的加、乘与带远离零证据的求逆在构造性分析中已有，见 Bishop 1967，`文献结果`；归入 `OPEN` 的是在本模型内部对商域的内生形式化），从而排除蔡廷停机概率 $\Omega_{\mathrm{Chaitin}}$（[§37.4](ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.md)）等不可计算实数。起作用的是收敛模条件：$\Omega_{\mathrm{Chaitin}}$ 有可计算的单调有理下逼近 $\Omega_s\uparrow\Omega_{\mathrm{Chaitin}}$，$[\Omega_s,1]$ 也是可计算的嵌套闭区间流，只是宽度不趋于零；若有宽度趋零的可计算嵌套有理区间流收缩到它，它便可计算。同理，模型不接受仅凭单调有界就断言极限存在却不给收敛模的论断：施佩克尔构造的有界单调可计算有理序列，其极限就是不可计算的实数（`MODEL` + `文献结果`）。
 
+佩尔递推的两条等式是[二次幂交替范数](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.norm_alternates)与[相邻项交叉行列式](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.cross_determinant_alternates)在 $D=2$、初值 $(1,1)$、范数差绝对值 $1$ 时的特例。对端点有序、逐级嵌套的中间有理区间流，[逐级相交的传递判据](lean:D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.rational_shrinking_iff_transitive)给出精确边界。只要区间宽度没有正的统一下界，任意两个同样有序、嵌套的外侧区间流都可以经它传递相交。反过来，若对所有这样的外侧流均可传递，中间流的区间宽度就没有正的统一下界。
+
 ::: {.viz src="closed-4096-math-pillars-reconstruction-sandbox" preset="throat42-pell-sqrt2-contraction-stream" height="500"}
 驻留 $42$ 喉口的佩尔 $\sqrt{2}$ 嵌套区间收缩隧道（`NUM` / `MODEL`）：在对数尺度紫色喉道内，$k = 0,\dots,7$ 各层由青色“下界”半环与品红“上界”半环组成逐层严格嵌套的有理闭区间 $I_{k+1} \subset I_k$（恒守 $p_k^2 - 2q_k^2 = (-1)^{k+1}$，静帧 $k = 5$ 为 $\tfrac{239}{169} < \sqrt{2} < \tfrac{99}{70}$、宽 $\tfrac{1}{11{,}830}$，琥珀色标“当前项”端点）。
 :::
@@ -78,6 +84,8 @@ $$
 
 在式（38.59.4）中，梯度算子 $d_0$ 在全部 `64 / 64` 枚极点标量势上以常值核 $\ker d_0 = \{0,63\}$（$\lvert\ker d_0\rvert = 2$）张成 $\lvert\operatorname{im} d_0\rvert = \mathbf{32}$ 枚恰当梯度场；在完整 `8` 面闭合球壳 $\mathcal{O}$（上边缘 $d_1 \colon C^1(4096)\to C^2(256)$）上，无旋场恰有 $\lvert\ker d_1\rvert = \mathbf{32}$ 枚（$\ker d_1 = \operatorname{im} d_0$，一阶 $\mathbb{F}_2$ 上同调平凡 $\lvert H^1(\mathcal{O};\mathbb{F}_2)\rvert = 1$），故 $\lvert\operatorname{im}d_1\rvert = 4096/32 = 128$，只占 $\lvert C^2\rvert = 256$ 的一半，$H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$；而挖去 `(-,-,-)` 与 `(+,+,+)` 两块对径面打通 `6` 面赤道虫洞环筒 $\mathcal{O}_{\mathrm{wh}}$（限制上边缘 $d_1^{\mathrm{wh}} := \pi_{\mathrm{wh}} \circ d_1 \colon C^1(4096)\to C^2_{\mathrm{wh}}(64)$，$V - E + F_{\mathrm{wh}} = 0$）后，$d_1^{\mathrm{wh}}$ 满射到 `64` 元的 $C^2_{\mathrm{wh}}$，无旋联络数翻倍至 $\lvert\ker d_1^{\mathrm{wh}}\rvert = \mathbf{64}$（翻倍来自删去两个面，与两面是否对径无关：删任意一面核仍为 `32`，删任意两面核皆为 `64`）——在 `XY / YZ / XZ` 三大圆按 `(+,+),(-,+),(-,-),(+,-)` 象限轮巡编号 `0..11` 下，激活第 `0, 6, 11` 号圆弧 `{(+X,+Y), (-Y,-Z), (+X,-Z)}` 的非梯度闭上链 **`2113 = 0x841`**（若第三圆改按 `ZX` 坐标次序轮巡，即[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)交互实验所用的棱编号，则同一组圆弧为第 `0, 6, 9` 号，记作 `577 = 0x241`）在 `6` 块保留虫洞壁上旋度全为 `0`，在两块删去面上环量各为 `1`，给出两陪集分解 $\ker d_1^{\mathrm{wh}} = \operatorname{im} d_0 \sqcup (2113 \oplus \operatorname{im} d_0)$ 并由上同调类 $[2113]$ 生成商群 $H^1(\mathcal{O}_{\mathrm{wh}};\mathbb{F}_2) \cong \mathbb{F}_2$（$\lvert H^1\rvert = 64/32 = \mathbf{2}$，`NUM` + `MODEL`）！
 
+取二次代数 $\mathbb{Q}(i)$，[凯莱商群同构](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_quotient_equiv)把非零元素按非零有理倍数取商后，映到范数为一的有理点。代表元 $z=v+ui$ 的像为 $z^2/\operatorname{N}(z)$。对上链模型，取双锥的赤道边数为四、系数为 $\mathbb{F}_2$ 的加法群。[闭合双锥的正合性](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact)给出零旋度场恰为梯度场。[删面同构](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces)表明，删去非空面集后，在其中先指定一面，其余删面上的旋度便是商群的自由坐标。删去两面时只余一个自由坐标，所以商群有两个元素。
+
 ::: {.viz src="closed-4096-math-pillars-reconstruction-sandbox" preset="octahedral-4096-cochain-and-wormhole-h1" height="500"}
 无 $\pi$ 有理凯莱圆与十二圆弧外微分一阶模 $2$ 上同调（`NUM` / `MODEL`）：左侧圆盘由 $[1:2] \boxplus [2:3]$ 合成琥珀色所选“圆点” $[7:4]$（完整实验室读数另列勾股三元组 $(-33, 56, 65)$）；右侧九段青色“圆弧”与三段品红“置 1 的弧”（共十二段弧，静帧为闭上链 $2113 \leftrightarrow \{0, 6, 11\}$）在六面穿孔带上给出零旋度与 $\lvert H^1\rvert = 2$，补回两对径面切换闭合球面则变为 $\lvert H^1\rvert = 1$（亦可切换顶点势梯度 $d_0\phi$）。
 :::
@@ -92,6 +100,8 @@ $$
 P(x) = x^4 - 3x^2 + 5x + 7 \implies P(x + \eta) &\;=\; (x^4 - 3x^2 + 5x + 7) + (4x^3 - 6x + 5)\eta + (6x^2 - 3)\eta^2 \quad \bigl(2P^{[2]}(x) = 12x^2 - 6 = P''(x)\bigr).
 \end{aligned} \tag{38.59.5}
 $$
+
+[射流代入的系数公式](lean:D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment)适用于任意交换半环、任意截断阶数 $n$ 与 $0\le k\le n$。在 $x+\eta$ 处代入多项式，所得射流的第 $k$ 个系数就是该多项式在 $x$ 处的第 $k$ 个哈斯导数。这里取 $n=2$，因此一次代入同时读出三项。
 
 ::: {.viz src="closed-4096-math-pillars-reconstruction-sandbox" preset="nilpotent-jet3-limitfree-quartic-calculus" height="500"}
 三阶幂零射流环 $\mathbb{Z}[\eta]/(\eta^3)$ 零极限求导（`NUM`）：在选点 $x \in \{-4,\dots,4\}$ 处（琥珀色标记锚定静帧 $x = 2$），一次多项式射流求值令中性浅白“切线”（一阶斜率 $P'(2) = 25$）与品红“二次近似”曲面带同步贴合青色“四次曲线” $P(x) = x^4 - 3x^2 + 5x + 7$，结果行读出 $(P, P', P'') = (21, 25, 42)$（完整实验室读数另列除幂系数 $P^{[2]}(2) = 21$）。
