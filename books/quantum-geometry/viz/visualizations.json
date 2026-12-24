@@ -10932,8 +10932,8 @@
       "code": "OMEGA//PATH-VOLUME",
       "title": "极小圆弧体上的有理路径积分与体积—时钟互易",
       "title_en": "Rational Path Integrals and Volume–Clock Reciprocity on the Minimal Arc Body",
-      "summary": "比较同一跨度内五条抛物弧的固有时，以三射线凯莱旋子核对驻点的保真度。调节纺锤开口和施瓦西负载，观察体积、钟速与月牙相位，再用 FRACTRAN 门和记忆窗切口比较相干态与捏合态。",
-      "summary_en": "Compare proper clocks on five parabolic arcs with the same span, then use three Cayley rotors to check the fidelity at the stationary point. Vary the spindle aperture and Schwarzschild load to examine volume, clock rate, and lune phase. Use a FRACTRAN gate and a memory-window cut to compare coherent and pinched states.",
+      "summary": "比较同一跨度内五条抛物弧的固有时，以三射线凯莱旋子核对驻点的保真度。调节纺锤开口和施瓦西负载，观察体积、钟速与月牙格拉姆余量，再用 FRACTRAN 门和记忆窗切口比较相干态与捏合态。",
+      "summary_en": "Compare proper clocks on five parabolic arcs with the same span, then use three Cayley rotors to check the fidelity at the stationary point. Vary the spindle aperture and Schwarzschild load to examine volume, clock rate, and the lune Gram excess. Use a FRACTRAN gate and a memory-window cut to compare coherent and pinched states.",
       "path": "minimal-arc-path-integral-volume-clock-sandbox/",
       "thumbnail": "minimal-arc-path-integral-volume-clock-sandbox/thumb.jpg",
       "status": "live",
@@ -10961,8 +10961,8 @@
           "en": "Spindle aperture: space volume and clock rate trade on a Pythagorean circle"
         },
         "schwarzschild-excess-volume-and-lune-phase": {
-          "zh": "施瓦西喉部的体积膨胀与月牙相位",
-          "en": "Schwarzschild throat swelling and the lune phase"
+          "zh": "施瓦西喉部的体积膨胀与月牙格拉姆余量",
+          "en": "Schwarzschild throat swelling and the lune Gram excess"
         },
         "observer-delayed-choice-and-memory-cut": {
           "zh": "观察者的延迟选择与记忆窗正交切口",

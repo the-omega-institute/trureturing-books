@@ -18,7 +18,7 @@
    在平直实数流形 $\mathbb{R}$ 与正半轴 $\mathbb{R}_{>0}$ 上，加法平移依赖欧氏平直度规 $dx^2$，乘法缩放依赖双曲对数度规 $\frac{dx^2}{x^2}$ 并在 $x = 0$ 处炸出度规奇点；自然对数 $\ln x$ 在 $x \to 0^+$ 与 $x \to +\infty$ 两端双双断裂发散；而素数 $\mathbb{P}$ 要么在实轴上硬化为处处不可微的分段常值切比雪夫锯齿阶梯 $\psi(x) = \sum_{p^m \le x}\ln p$，要么在非阿基米德位上碎裂为完全不连通（连一条非常值连续实曲线都不存在）的 $p$-进康托尔尘埃 $\mathbb{Q}_p$（同余闭球纤维分解见 [`congruenceFiber_eq_closedBall_inter_range`](lean:D5/S3/Arith/Congruence/PadicBallFiberCorrespondence.congruenceFiber_eq_closedBall_inter_range)）。
 
 ::: {.viz src="holographic-arc-manifold-sandbox" preset="tangent-scales-vs-chartfree-arc" height="500"}
-切板鳞片对比无切板圆弧闭合卡（`tangent-scales-vs-chartfree-arc`）：默认停在 `N = 18`，紫色三元球左半球贴着互不相连的品红平直切板（标 `折痕 360°/18 = 20.00°`，合计 `360.00°`）且右下弧外隆起由平坦函数 `e^{-1/u²}` 拼成的品红非解析鼓包（标 `C^∞ · e^{-1/u²}`）；右侧银白 `x₀` 与琥珀手柄 `x₁ · κ ≈ 0.9698` 仅用乘法定出青色 `x₂ = [x₁, x₀, x₁]` 并续接 `18` 步零折痕闭合回 `x₀`（浮点偏差 `< 10⁻¹⁴`）。
+切板鳞片对比无切板圆弧闭合卡（`tangent-scales-vs-chartfree-arc`）：默认停在 `N = 18`，紫色三元球左半球贴着互不相连的品红平直切板（标 `折痕 360°/18 = 20.00°`，合计 `360.00°`）且右下弧外隆起由平坦函数 `e^{-1/u²}` 拼成的品红非解析鼓包（标 `C^∞ · B(u)`）；右侧银白 `x₀` 与琥珀手柄 `x₁ · κ ≈ 0.9698` 仅用乘法定出青色 `x₂ = [x₁, x₀, x₁]` 并续接 `18` 步零折痕闭合回 `x₀`（浮点偏差 `< 10⁻¹⁴`）。
 :::
 
 ## 31.5.2 构建更光滑的“全息圆弧流形”（$\mathcal{M}_\Omega$）：无切板流群闭合、$0 \cdot 1 \cdot \infty$ 紧致缝合与阿代尔螺线管编织 {#sec-ch39-32-2}
