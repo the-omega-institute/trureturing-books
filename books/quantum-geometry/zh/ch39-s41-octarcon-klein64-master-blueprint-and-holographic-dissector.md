@@ -768,7 +768,7 @@ $$
    \mathcal{P}(\eta) \;+\; \underbrace{\eta(2 - \eta)\,\frac{N^4 - D_4}{N^4}}_{S_\Omega(\eta)\;\in\;\mathbb{Q}\,\cap\,[0,\,7/8]} \;\equiv\; \mathbf{1}.
    $$
 
-   在等权叠加态视界极限 $\eta = 1$ 处，$S_\Omega(1)$ 饱和于 $S_{\max} = \frac{56}{64} = \mathbf{\frac{7}{8}}$，残余纯度永不跌入奇点 $0$，而是停靠在硬底线 **$\mathcal{P}_{\min} = \mathbf{\frac{1}{8}} \equiv \varepsilon_{\mathrm{self}}$** 触发穿喉回流，消解黑洞 $r = 0$ 奇点；同时时间与熵严格相对于观察者投影基（如零 $\sqrt{2}$ 整沃尔什—阿达马共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$，对照二阶原型 [`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff) 与有限指标沃尔什矩 [`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)）及维格纳朋友嵌套包络（对照 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)）——面对同一本体态，基对齐或外层包络观察者读出 $(S = 0, \Delta\tau = 0)$，正交旋转切面观察者读出满额 $(S = \frac{7}{8}, \Delta\tau = \frac{7}{8})$；
+   在等权叠加态视界极限 $\eta = 1$ 处，$S_\Omega(1)$ 饱和于 $S_{\max} = \frac{56}{64} = \mathbf{\frac{7}{8}}$，残余纯度永不跌入奇点 $0$，而是停靠在硬底线 **$\mathcal{P}_{\min} = \mathbf{\frac{1}{8}} \equiv \varepsilon_{\mathrm{self}}$**，在模型图像中读作触发穿喉回流、不落入黑洞 $r = 0$ 奇点（`MODEL`；下界 $\frac{1}{8}$ 来自八维密度矩阵的柯西–施瓦茨不等式，不含关于 $r$ 的陈述）；同时时间与熵严格相对于观察者投影基（如零 $\sqrt{2}$ 整沃尔什—阿达马共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$，对照二阶原型 [`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff) 与有限指标沃尔什矩 [`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)）及维格纳朋友嵌套包络（对照 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)）——面对同一本体态，基对齐或外层包络观察者读出 $(S = 0, \Delta\tau = 0)$，正交旋转切面观察者读出满额 $(S = \frac{7}{8}, \Delta\tau = \frac{7}{8})$；
 
    视界态 $I_8/8$ 在给定的行列坐标中达到这个纯度。若要求同一张 $64$ 胞表在三面镜的六种行列读法下都表示实密度态，最低纯度升到约 $0.31093$。用两个这样的寄存器在计算基上检验标签是否相等，还能区分制备方式：独立输入时相等概率至少为 $2/17$，允许相关时，相等概率低于临界值 $q_*$（约 $0.00957309$）就能检出负部分转置纠缠。[单寄存器纯度、两端取等制备与精确阈值](appendix-j-s02-klein64-path-sampling.md#klein64-common-readout-probabilities)
 
@@ -964,7 +964,7 @@ $$
 | **5. 自旋统计** | 克莱因喉道奇偶门 | 奇次 $360^\circ$（$-1$）对比偶次 $720^\circ$（$+1$） | 模型把定向符号用作两路波包的相对相位 |
 | **6. 代数分账** | `Chair44` 密度算符 | $\mathbf{64} = \mathbf{56}\,\text{非对角}(\frac{7}{8}) + \mathbf{8}\,\text{对角}(\frac{1}{8})$ | $\frac{7}{8}$ 量子叠加干涉壳 $\oplus$ $\frac{1}{8}$ 引力去相干事件槽 |
 | **7. 跨级生时** | 手性非周期替换核 | $\mathbf{M}=\begin{pmatrix}7&6\\1&1\end{pmatrix},\; \operatorname{Tr}=\mathbf{8},\; \det=\mathbf{1}$ | $7$ 外胞抱 $1$ 鱼眼核跨级翻面，有限视界内斩断死循环 |
-| **8. 热力引力** | 纯度—曲率主方程 | $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv \mathbf{1},\; S_{\max}=\mathbf{\frac{7}{8}}$ | 去相干记相对熵账压慢时钟，锁底 $\mathcal{P}_{\min}=\frac{1}{8}$ 消奇点 |
+| **8. 热力引力** | 纯度—曲率主方程 | $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv \mathbf{1},\; S_{\max}=\mathbf{\frac{7}{8}}$ | 去相干记相对熵账压慢时钟，锁底 $\mathcal{P}_{\min}=\frac{1}{8}$，模型中读作避开奇点 |
 | **9. 本源引擎** | 角度与腰环读数 | $\kappa^* = 1 - \kappa^* = \mathbf{\frac{1}{2}}$。另有余弦不动点 $\theta^* \approx 42.35^\circ$ | 签发跨层能量借用凭证抗局部重力，单向锁定时间箭 |
 
 九行规格的核心守恒常数浓缩于一行无根号有理总纲式，并沿五道啮合锁扣首尾闭合：
