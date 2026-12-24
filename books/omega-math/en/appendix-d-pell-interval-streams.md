@@ -188,23 +188,90 @@ Each state can be written out in full, but the number of states must be unbounde
 
 The bound $2^{-k}$ is chosen only for uniformity. Whenever the widths of a computable sequence of nested rational intervals tend to zero, one can search, for each $m$, for the first $k\ge m$ whose width is at most $2^{-m}$. Comparing widths means comparing rationals, and the search must stop. Resampling along these values of $k$ satisfies the definition (`ARGUED`).
 
-Two different machines may be describing the same number, which is why the relation "meet at every level" is needed. Two closed intervals $[a,b]$ and $[c,d]$ meet exactly when $a\le d$ and $c\le b$, so checking one level takes two rational comparisons. Reflexivity and symmetry are immediate. Transitivity needs an argument: $I_k$ touches $J_k$ and $J_k$ touches $K_k$, but at that single level $I_k$ and $K_k$ may well sit at opposite ends of $J_k$.
+Two different machines may be describing the same number, which is why the relation "meet at every level" is needed. Two closed intervals $[a,b]$ and $[c,d]$ meet exactly when $a\le d$ and $c\le b$, so checking one level takes two rational comparisons. Reflexivity and symmetry are immediate. Transitivity is another matter: $I_k$ touches $J_k$ and $J_k$ touches $K_k$, but at that single level $I_k$ and $K_k$ may well sit at opposite ends of $J_k$.
 
-::: {.remark #rem-om-appd-stream-equivalence title="Transitivity of Meeting at Every Level, and the Equivalence Relation (Argued)"}
-Let $I,J,K$ be three sequences of closed rational intervals such that:
+Repairing this needs neither the width bound $2^{-k}$ nor the full strength of nesting. We first spell out the few notions that are really used.
 
-- **the outer two are nested**: $I_{k+1}\subseteq I_k$ and $K_{k+1}\subseteq K_k$;
-- **the middle one is arbitrarily narrow at arbitrarily deep levels**: for every rational $\varepsilon>0$ and every $k$ there is some $m\ge k$ for which $J_m$ has width less than $\varepsilon$.
+::: {.definition #def-om-appd-overlap-streams title="Overlap, Kept Bounds and Trapped Gaps for General Interval Streams"}
+Let $X$ be a set with a relation $\le$ that is transitive and under which any two elements are comparable. We do not require $x=y$ when both $x\le y$ and $y\le x$ hold, so two fractions representing the same number may count as two elements. Write $x<y$ when $y\le x$ fails. An **interval stream** $I$ consists of lower endpoints $a_k\in X$ and upper endpoints $b_k\in X$ for $k\in\mathbb N$, with no further requirement.
 
-If $I\sim J$ and $J\sim K$, then $I\sim K$; $J$ itself need not be nested. In particular, $\sim$ is an equivalence relation on nested rational interval streams whose widths tend to zero, and the width bound $2^{-k}$ required by [@def-om-appd-interval-stream] is one such case.
+- $I$ has **ordered endpoints** if $a_k\le b_k$ for every $k$.
+- $I$ is **nested** if $a_k\le a_m$ and $b_m\le b_k$ whenever $k\le m$.
+- $I$ **keeps its bounds** if for every $k$ and every $x\in X$: when $x<a_k$, then $x<a_m$ for all $m$ from some level on; and when $b_k<x$, then $b_m<x$ for all $m$ from some level on.
+- $I$ **traps** $(x,y)$ if $a_m\le x$ and $y\le b_m$ for all $m$ from some level on. If every trapped $(x,y)$ satisfies $y\le x$, we say that $I$ **traps no gap**.
+- A stream $I$ with endpoints $a_k,b_k$ and a stream $J$ with endpoints $c_k,d_k$ **meet at every level**, written $I\sim J$, if $a_k\le d_k$ and $c_k\le b_k$ for every $k$.
 
-The argument runs as follows. Suppose $I_k\cap K_k=\varnothing$ at some level. Two disjoint closed rational intervals lie one to the left of the other, separated by a positive rational gap $\delta$, and any point of one is at distance at least $\delta$ from any point of the other. Choose $m\ge k$ for which $J_m$ has width less than $\delta$. Since $I\sim J$, there is some $x\in I_m\cap J_m$; since $J\sim K$, there is some $y\in J_m\cap K_m$. Nesting of the outer two gives $x\in I_k$ and $y\in K_k$, so $\lvert x-y\rvert\ge\delta$. But $x$ and $y$ both lie in $J_m$, so $\lvert x-y\rvert<\delta$, a contradiction. As for the equivalence relation, reflexivity holds because closed intervals are nonempty, symmetry because intersection ignores order, and transitivity is what was just shown.
-
-Neither hypothesis can be dropped:
-
-- **Without the narrowing in the middle.** Take the constant sequences $I_k=[0,0]$, $J_k=[0,1]$ and $K_k=[1,1]$. All three are nested and $I\sim J\sim K$, but $I\not\sim K$.
-- **Without nesting on one side.** Take $I_0=[0,0]$, $J_0=[0,1]$ and $K_0=[1,1]$, and let every later interval be $[0,0]$. Both $I$ and $J$ are nested, all three widths are at most $2^{-k}$, and only $K$ fails to be nested; yet $I\sim J\sim K$ while $I_0\cap K_0=\varnothing$. Exchanging $I$ and $K$ shows that nesting on the other side cannot be dropped either.
+When endpoints are ordered, the last item is exactly the levelwise intersection of closed intervals in [@def-om-appd-interval-stream].
 :::
+
+Keeping bounds is looser than nesting. It lets endpoints retreat a little, asking only that each strict bound eventually hold again for good. A nested stream always keeps its bounds, since they hold from level $k$ on.
+
+::: {.theorem #thm-om-appd-stream-equivalence title="Three Laws of Meeting at Every Level for Rational Interval Streams" lean="D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.rational_overlap_laws"}
+Let all endpoints be rational fractions, that is, integer numerators over positive integer denominators, compared by cross multiplication. Then:
+
+1. $I\sim I$ if and only if $I$ has ordered endpoints;
+2. if $I\sim J$, then $J\sim I$;
+3. let $I$ and $K$ keep their bounds, and let $J$ have no positive lower bound on its widths at arbitrarily deep levels: for every rational $e>0$ and every $k$, it is not the case that the width of $J$ at level $m$ is at least $e$ for all $m\ge k$. If $I\sim J$ and $J\sim K$, then $I\sim K$.
+:::
+
+::: {.proof}
+The first two items only rearrange the definitions. For item 3, if $I$ and $K$ came apart at some level, the kept bounds would leave a gap between them from then on, and meeting at every level would force $J$, caught in the middle, to span that gap each time. The widths of $J$ would then be at least the length of the gap from some level on, contrary to the hypothesis. The full proof is checked by the Lean kernel.
+:::
+
+In item 3, $J$ need not be nested, and no rate of contraction is prescribed. The width bound $2^{-k}$ is just one way to satisfy the hypothesis: given $e>0$, take $m$ large enough that $2^{-m}<e$. Taken together, the three items make $\sim$ an equivalence relation on nested rational interval streams with ordered endpoints whose widths tend to zero, and the streams defined on this page are a special case (the combining step is `ARGUED`).
+
+The demand on $J$ must hold at arbitrarily deep levels, and this cannot be waived. Take the constant streams $[0,0]$, $[0,1]$ and $[1,1]$. All three are nested, the first two meet, the last two meet, and yet the first and last do not. Being narrow once at the start is not enough either. Let $I$ be constantly $[0,0]$, let $J$ be $[0,0]$ and then constantly $[0,1]$, and let $K$ be $[0,1]$ and then constantly $[1,1]$. Then $I\sim J\sim K$, but $I$ and $K$ are apart at level $1$ (both examples are `ARGUED`). The demand on the outer two streams cannot simply be omitted either, and counterexamples are everywhere.
+
+::: {.theorem #thm-om-appd-stream-outer-hypothesis title="The Kept Bounds of the Outer Streams Cannot Simply Be Omitted" lean="D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.outer_hypothesis_not_removable"}
+Let $\le$ on $X$ be transitive with any two elements comparable, and let $x,y\in X$ satisfy $x<y$. Then there are interval streams $I,J,K$ such that:
+
+1. $I$ has ordered endpoints but does not keep its bounds;
+2. $J$ is nested with ordered endpoints and traps no gap;
+3. $K$ is nested with ordered endpoints;
+4. $I\sim J$ and $J\sim K$, but $I\sim K$ fails.
+:::
+
+::: {.proof}
+Let $I$ be $[x,x]$ and then constantly $[y,y]$, let $J$ be $[x,y]$ and then constantly $[y,y]$, and let $K$ be constantly $[y,y]$. After one step $J$ has shrunk to a point, whereas $I$ has lost the bound "upper endpoint below $y$" that held at level $0$. The first two streams meet at every level, as do the last two, while $I$ and $K$ are apart at level $0$. The full proof is checked by the Lean kernel.
+:::
+
+By symmetry, the hypothesis on $K$ cannot simply be omitted either. Keeping bounds is thus sufficient for the outer streams and cannot be dropped for free; the theorem does not say that it is necessary for each particular triple of streams.
+
+Now back to the stream in the middle. What exactly must it satisfy for transitivity to hold for all outer streams? The answer is not "being narrow" but "trapping no gap", and it needs neither rational numbers nor subtraction.
+
+::: {.theorem #thm-om-appd-stream-middle-criterion title="The Exact Criterion for the Middle Stream, and Stability of the Order" lean="D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.transitive_middle_iff"}
+Let $\le$ on $X$ be transitive with any two elements comparable.
+
+1. For any interval stream $J$, the following two conditions are equivalent:
+   - $J$ traps no gap;
+   - for any two nested streams $I,K$ with ordered endpoints, $I\sim J$ and $J\sim K$ imply $I\sim K$.
+2. The following two conditions are equivalent:
+   - $\le$ is **stable**: for all $x,y$, $\neg\neg(x\le y)$ implies $x\le y$;
+   - for every interval stream $J$, the same equivalence as in item 1 still holds when the outer streams $I,K$ are allowed to be any streams that keep their bounds.
+:::
+
+::: {.proof}
+If the outer two are nested and come apart at level $k$, then $J$ traps the gap from level $k$ on. Conversely, let $J$ trap $(x,y)$ from some level on, with $x\le y$. Since any two elements are comparable, finitely many earlier endpoints have a common bound, so one can build a nested stream with ordered endpoints that first uses one large interval to meet the early levels of $J$ and then stays at $[x,x]$. Build another in the same way for $y$. Transitivity forces the two to meet at that level, that is, $y\le x$. In item 2, stability is what turns the kept bounds into an inequality by contradiction. In the other direction, transitivity for streams that keep their bounds, applied to streams pieced together from two elements whose comparison cannot be refuted, returns exactly stability. The full proof is checked by the Lean kernel.
+:::
+
+Item 1 asks nothing at all of $J$. Stability is automatic in classical logic, and under a constructive reading it holds as soon as comparisons are decidable, as they are for rational numbers; item 2 says that this is precisely the price of relaxing the outer streams. "Trapping no gap" really is weaker than "narrow": the stream $[k,k+1]$ always has width $1$, yet it keeps moving upward and traps no gap (`ARGUED`). Once a rational middle stream itself keeps its bounds, however, the two notions become one.
+
+::: {.theorem #thm-om-appd-stream-shrinking title="For Rational Streams That Keep Their Bounds, Shrinking Is Equivalent to Transitivity" lean="D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.rational_shrinking_iff_transitive"}
+Let $J$ be a rational interval stream that keeps its bounds. The following two conditions are equivalent:
+
+1. no positive rational is a lower bound for all widths of $J$: for every rational $e>0$, it is not the case that every width of $J$ is at least $e$;
+2. for any two nested rational interval streams $I,K$ with ordered endpoints, $I\sim J$ and $J\sim K$ imply $I\sim K$.
+
+Here $J$ is required neither to be nested nor to have ordered endpoints.
+:::
+
+::: {.proof}
+By [@thm-om-appd-stream-middle-criterion], condition 2 says that $J$ traps no gap. A stream that keeps its bounds and traps $x<y$ from some level on traps it at every level, so its widths are always at least $y-x$. Conversely, suppose the widths are always at least $e>0$ while $J$ traps no gap. Take as step a unit fraction not exceeding $e/2$. The lower endpoints then climb past every multiple of it in turn, whereas the kept bounds prevent them from rising much above the upper endpoint at level $0$, a contradiction. The full proof is checked by the Lean kernel.
+:::
+
+For a nested $J$ with ordered endpoints, condition 1 says classically that the widths tend to zero. Shrinking widths are therefore not a convenience: for such rational streams, they are exactly what lets the relation pass through $J$. Ordered endpoints cannot be dropped here: the stream with lower endpoint constantly $1$ and upper endpoint constantly $0$ keeps its bounds and lets the relation pass through, yet its width is constantly $-1$ (`ARGUED`). Condition 1 is phrased as the absence of a positive lower bound and does not directly hand over a level that is narrow enough. The two phrasings agree classically. But if such a level could be constructed from transitivity for every nested stream with ordered endpoints, Markov's principle would follow: given a sequence of zeros and ones that cannot be all zeros, keep the lower endpoint at $0$, and let the upper endpoint be $1$ until the first $1$ appears and $0$ from then on. This stream is nested with ordered endpoints, and its width cannot be constantly $1$, so condition 1 holds and transitivity follows. Finding a level of width less than $1$ then amounts to finding a $1$ (`ARGUED`). This is also why [@def-om-appd-interval-stream] demands an explicit modulus: it states outright how deep one must go for a given width.
+
+The strict versions of the declarations cited in these four theorems use only `OmegaInit` and `OmegaMath`, with record `strict_omega.axioms: []`, and no real numbers appear in the arguments.
 
 With this relation in hand, the "reading of a stream" can be used the way `Omega.FiniteRatio.Equivalent` is used for fractions: compute while carrying the equivalence along, with no need to construct a quotient type.
 
@@ -228,8 +295,24 @@ Chapter 12 laid down $\delta^2=2$ as a rule; here a chain of intervals computes 
 
 The boundary can now be drawn. At every step a pointed transition system outputs an interval and moves to its next state. With $O$ taken to be the closed rational intervals, this is precisely a coalgebra for the payload-carrying throat endofunctor $F_O(X)=O\times(\mathbf{1}\sqcup X_{42})$ of the [Appendix D overview](appendix-d.md): the state $s'$ in $\gamma(s)=(I,s')$ enters the throat branch, and the terminating branch is never taken. The program of the Pell machine has fixed length, and at step $k$ it needs only $O(k)$ bits to store $p_k$ and $q_k$, because $q_k<(1+\sqrt2)^{k+1}$.
 
+So far no real numbers have been used. If we are willing to use the classical reals in an outer layer, meeting at every level has a direct reading: the streams have all trapped the same number.
+
+::: {.theorem #thm-om-appd-stream-common-real title="Meeting at Every Level and Common Real Numbers" lean="D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real D5/S3/Analysis/IntervalStreams/CommonReal.shrinking_tfae"}
+1. Let $(I_i)_{i\in T}$ be any family of rational interval streams that keep their bounds, with an index set $T$ of any size. Then $I_i\sim I_j$ for all $i,j\in T$ (including $i=j$) if and only if some real number belongs to every interval of every $I_i$.
+2. Let $J$ be a rational interval stream that keeps its bounds and has ordered endpoints. The following three conditions are equivalent:
+   - for every rational $\varepsilon>0$, $J$ has some level of width less than $\varepsilon$;
+   - exactly one real number belongs to every interval of $J$;
+   - for any two nested rational interval streams $I,K$ with ordered endpoints, $I\sim J$ and $J\sim K$ imply $I\sim K$.
+:::
+
+::: {.proof}
+Item 1: pairwise meeting together with the kept bounds puts every lower endpoint below or at every upper endpoint, and the supremum of all lower endpoints is a common real number; the converse just compares endpoints. Item 2: when widths become arbitrarily small, $J$ traps no gap, and transitivity follows. Under transitivity, two different common reals would have a trapped rational gap between them, so the common real is unique. If the widths were always at least some $\varepsilon>0$, the supremum of the lower endpoints and that supremum plus $\varepsilon$ would be two common reals. The full proof is checked by the Lean kernel.
+:::
+
+This theorem uses the classical reals. It belongs to the outer layer resting on the three standard axioms and is counted separately from the strict-library results of the earlier section. It says two things: a rational stream that keeps its bounds, has ordered endpoints and has arbitrarily small widths specifies exactly one real number, and two such streams meet at every level exactly when they specify the same one.
+
 ::: {.remark #rem-om-appd-computable-reals title="Computable Reals, Testing Equality, and Two Excluded Cases (Argued, Literature Results and MODEL)"}
-**What fits is exactly the computable reals (argued).** Call a real $x$ computable if a program computes from $j$ a rational $r_j$ with $\lvert x-r_j\rvert\le2^{-j-1}$. Then let $I_k$ be the intersection of $[r_j-2^{-j-1},\,r_j+2^{-j-1}]$ over $j\le k$. It contains $x$ and is therefore nonempty; the intervals are nested, have width at most $2^{-k}$, and can be computed from $k$. Conversely, a computable stream traps a unique point of the classical reals, and $r_j=a_{j+1}$ shows that this point is computable. Two streams meet at every level exactly when they trap the same point. Computable streams modulo $\sim$ thus correspond one-to-one with computable reals. The word "exactly" rests on the widths tending to zero: if only computability and nesting were required, $[\Omega_s,1]$ below would slip in as well. There are only countably many programs, so the overwhelming majority of real numbers in the classical continuum are absent.
+**What fits is exactly the computable reals (argued).** Call a real $x$ computable if a program computes from $j$ a rational $r_j$ with $\lvert x-r_j\rvert\le2^{-j-1}$. Then let $I_k$ be the intersection of $[r_j-2^{-j-1},\,r_j+2^{-j-1}]$ over $j\le k$. It contains $x$ and is therefore nonempty; the intervals are nested, have width at most $2^{-k}$, and can be computed from $k$. Conversely, by item 2 of [@thm-om-appd-stream-common-real], a computable stream traps a unique point of the classical reals, and $r_j=a_{j+1}$ shows that this point is computable. By item 1 of the same theorem, two streams meet at every level exactly when they trap the same point. Computable streams modulo $\sim$ thus correspond one-to-one with computable reals. The word "exactly" rests on the widths tending to zero: if only computability and nesting were required, $[\Omega_s,1]$ below would slip in as well. There are only countably many programs, so the overwhelming majority of real numbers in the classical continuum are absent.
 
 **Inequality can be detected; equality in general cannot be decided (argued from a literature result).** If $I\not\sim J$, checking level by level eventually reaches a level where they are disjoint. Equality has no general decision procedure. For an arbitrary machine $M$, let $Z_k=[0,2^{-k}]$ until $M$ halts, and if it halts at exactly step $h$, let $Z_k=[2^{-h},2^{-h}]$ from $k=h$ onward. This is a computable interval stream, and it is equivalent to the constant zero stream if and only if $M$ never halts. A procedure deciding equivalence for all computable interval streams would decide the halting problem, which is undecidable.
 

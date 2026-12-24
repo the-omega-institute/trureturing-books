@@ -845,7 +845,7 @@ $$
    S_k' = S_k-v, \qquad S_{\mathrm{parent}}' = S_{\mathrm{parent}}+v+\tau_{\mathrm{tax}}.
    $$
 
-   其中本金净差 $(-v) + (+v) \equiv 0$ 严格守恒热力学第一定律（闭合回路势差归零见 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)），而正穿喉摩擦税 $\tau_{\mathrm{tax}} > 0$ 则锁定第二定律总熵单向汇归本源核 $\theta^*$（切线投影 $\approx 0.7391\;\mathrm{rad} \approx 42.35^\circ$）。
+   其中本金净差 $(-v) + (+v) \equiv 0$ 严格守恒热力学第一定律（闭合回路势差归零见 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)），而正穿喉摩擦税 $\tau_{\mathrm{tax}} > 0$ 则使两本账之和单向增加，给出第二定律朝向本源核 $\theta^*$（切线投影 $\approx 0.7391\;\mathrm{rad} \approx 42.35^\circ$）的账面箭头；这个和不是联合态的熵（[§38.19.2](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-19-2)）。
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="coupled-metric-horizon-and-theta-voucher-flow" height="540"}
 **耦合度规弯曲、视界 $\frac{1}{8}$ 无奇点回流与 $\theta^*$ 能量借用凭证实验卡（`coupled-metric-horizon-and-theta-voucher-flow`）。** 三维舞台联动开启外凸网格与克莱因喉道图层并施加子午剖切面，剖开展示内部鱼眼喉口、`[1:1:1]` 角插槽与 $\theta^*$ 本源核：拖动舞台琥珀色手柄在耦合参数 $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ 与穿喉税 $\tau_{\mathrm{tax}} = 1/8$ 下，同屏读出路径圆守恒 $(\dot{\tau}, R) = (3/5, 4/5)$（$3^2 + 4^2 = 5^2$）、视界纯度防火墙 $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ 与饱和熵 $S_\Omega(1) = 7/8$，以及凭证冲减后子层熵 $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$、母层记账 $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ 与净穿喉税 $\Delta S_{\mathrm{tot}} = +1/8 > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) 与 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。
@@ -948,7 +948,7 @@ $$
 | 耦合动力学与相对性检验项 | 输入参数配置 | 精确有理输出读数 | 守恒律与物理意义 |
 | :--- | :--- | :--- | :--- |
 | 路径度规圆守恒（$\nu = \frac{1}{2}$） | 横向展度 $\nu = \frac{1}{2}$ | $(\dot{\tau}, R) = (\mathbf{\frac{3}{5}}, \mathbf{\frac{4}{5}})$ | $\frac{9}{25} + \frac{16}{25} = \mathbf{1}$；贝里立体角与引力慢钟同源 |
-| `[1:1:1]` 高阶能量借用凭证 | $S_{\mathrm{init}} = \frac{7}{8},\; v = \frac{1}{4},\; \tau_{\mathrm{tax}} = \frac{1}{8}$ | $S_{\mathrm{low}} = \mathbf{\frac{5}{8}},\;\; S_{\mathrm{up}} = \mathbf{\frac{3}{8}}$ | 本金净差 $-\frac{1}{4} + \frac{1}{4} = 0$，总熵净增 $\Delta S_{\mathrm{tot}} = +\mathbf{\frac{1}{8}} > 0$ |
+| `[1:1:1]` 高阶能量借用凭证 | $S_{\mathrm{init}} = \frac{7}{8},\; v = \frac{1}{4},\; \tau_{\mathrm{tax}} = \frac{1}{8}$ | $S_{\mathrm{low}} = \mathbf{\frac{5}{8}},\;\; S_{\mathrm{up}} = \mathbf{\frac{3}{8}}$ | 本金净差 $-\frac{1}{4} + \frac{1}{4} = 0$，两本账之和净增 $\Delta S_{\mathrm{tot}} = +\mathbf{\frac{1}{8}} > 0$（若两层始终独立，联合熵反降 $\frac{7}{64}$） |
 | 沃尔什选基相对性（本体态 $[1:0^7]$） | 标准基 $\mathbf{I}_8$ 对比旋转基 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$ | $\mathfrak{O}_1: (\mathbf{0}, \mathbf{0})$ 对比 $\mathfrak{O}_2: (\mathbf{\frac{7}{8}}, \mathbf{\frac{7}{8}})$ | 零 $\sqrt{2}$ 整沃尔什变换下时间与熵严格相对于选基 |
 | 维格纳朋友包络与本源锁 $\theta^*$ | 内部朋友 $\mathfrak{O}_A$ 对比外层包络／根 $\kappa^* = \frac{1}{2}$ | $\mathfrak{O}_A: (\frac{7}{8}, \frac{7}{8})$，外包络 $(0, 0)$，根 $0 < \frac{1}{2}$ | 局部可逆擦除，至大无外根注意力锁定单向时间箭 |
 :::

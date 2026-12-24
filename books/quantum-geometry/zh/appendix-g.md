@@ -12,7 +12,7 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
-G.7 至 G.11 另收五节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)；它们不在上述五条 Lean 定理之列。
+G.7 至 G.14 另收八节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)，G.12 服务于[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)，G.13 服务于[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)，G.14 服务于[第 39.3 节](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -614,3 +614,247 @@ $$
 上面的论证依赖坐标变号对称。没有这种对称时，十一条或十二条有理方向能否承载正权设计，本书尚未判定。
 
 文献：Reznick, B. 1992. “Sums of Even Powers of Real Linear Forms.” *Memoirs of the American Mathematical Society* 96 (463). [doi:10.1090/memo/0463](https://doi.org/10.1090/memo/0463)。恒等式与权重转引自 Cheng, Z., and D. Yu. 2026. “Positive Cubature on $S^2$: Low-Degree Rigidity and Uniform Bounds.” 式 (4.1)、(4.2) 与命题 4.3，[arXiv:2609.40210](https://arxiv.org/abs/2609.40210)。
+
+## G.12 保真度认证体积律纠缠的门槛 {#sec-appendix-g-fidelity-thresholds}
+
+本节证明[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)所用的两个保真度门槛（`手工推导`）。对数以 $2$ 为底。$N$ 个量子比特分成两侧，$A$ 有 $aN$ 个，$B$ 有 $(1-a)N$ 个，$0<a<1$，$aN$ 为整数，$m=\min(a,1-a)$。目标纯态 $\Psi$ 满足 $S(\Psi_A)\ge c_0N$，其中 $c_0>0$，所以 $c_0\le m$。实际态 $\rho$ 满足 $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge1-\varepsilon$，$0\le\varepsilon<1$。固定 $a,c_0,\varepsilon$。说某个纠缠量必有线性下界，指存在 $\kappa>0$ 与 $N_0$，使它在 $N\ge N_0$ 时对所有这样的 $\Psi,\rho$ 都至少为 $\kappa N$。
+
+**结论。** 相干信息 $I_c(A\rangle B)=S(\rho_B)-S(\rho_{AB})$ 必有线性下界，当且仅当 $\varepsilon<c_0/(a+m)$。双向可蒸馏纠缠 $E_D$ 必有线性下界，当且仅当 $\varepsilon<c_0/m$，生成纠缠 $E_F$ 也是如此。由 $a+m\le1$ 与 $m\le1/2$，对任何切分，$\varepsilon<c_0$ 足以保证前者，$\varepsilon<2c_0$ 足以保证后者。$a=1/2$ 时这两个数就是精确门槛。
+
+**按施密特系数分组。** 写 $\Psi=\sum_i\sqrt{\lambda_i}\,\lvert ii\rangle$，至多 $2^{mN}$ 项非零。设 $N\ge2$。把满足 $2^{-(s+1)/N^2}<\lambda_i\le2^{-s/N^2}$ 的 $i$ 归入第 $s$ 组，$0\le s<2N^3$。其余 $\lambda_i\le2^{-2N}$ 归入尾组。对非空的组，记 $P_s$ 为组内 $\lambda_i$ 之和，$\Psi_s=P_s^{-1/2}\sum_{i\in s}\sqrt{\lambda_i}\,\lvert ii\rangle$，$y_s=\log(P_s/\max_{i\in s}\lambda_i)$，尾组改取 $y_s=0$。于是 $0\le y_s\le mN$。第 $s$ 组内 $\lambda_i/P_s$ 的熵至多为 $y_s+N^{-2}$，尾组总重至多为 $2^{-3N/2}$，组数至多为 $2N^3+1$，所以
+
+$$
+\bar y:=\sum_sP_sy_s\ \ge\ S(\Psi_A)-3\log N-2 .
+$$
+
+令 $p_s=\langle\Psi_s\rvert\rho\lvert\Psi_s\rangle$，则 $\sum_sp_s\le1$。由 $\lvert\langle\Psi_s\rvert\rho\lvert\Psi_t\rangle\rvert\le\sqrt{p_sp_t}$ 得
+
+$$
+\sqrt{1-\varepsilon}\ \le\ \sum_s\sqrt{P_sp_s}.\qquad(1)
+$$
+
+**相干信息的下界。** 若 $T>0$ 且 $\operatorname{Tr}_AT\le I_B$，则 $I_c(A\rangle B)\ge\operatorname{Tr}\rho\log T$。由连续性可设 $\rho_B>0$。取 $K=\log(I\otimes\rho_B)+\log T$，吉布斯变分原理给出 $I_c-\operatorname{Tr}\rho\log T=-S(\rho)-\operatorname{Tr}\rho K\ge-\log\operatorname{Tr}2^K$，戈尔登—汤普森不等式给出 $\operatorname{Tr}2^K\le\operatorname{Tr}(I\otimes\rho_B)T\le1$。现在取
+
+$$
+T=\tfrac12\Bigl(\sum_s2^{y_s}\lvert\Psi_s\rangle\langle\Psi_s\rvert+2^{-aN}\bigl(I-\sum_s\lvert\Psi_s\rangle\langle\Psi_s\rvert\bigr)\Bigr).
+$$
+
+$2^{y_s}\operatorname{Tr}_A\lvert\Psi_s\rangle\langle\Psi_s\rvert$ 是对角阵，元素不超过 $1$，不同组的支集正交；第二项的部分迹也不超过 $I_B$。所以 $\operatorname{Tr}_AT\le I_B$，从而
+
+$$
+I_c(A\rangle B)\ \ge\ \sum_sp_s(y_s+aN)-aN-1 .
+$$
+
+对 (1) 用柯西—施瓦茨不等式，$1-\varepsilon\le h\sum_sp_s(y_s+aN)$，其中 $h=\sum_sP_s/(y_s+aN)$。函数 $1/(y+aN)$ 在 $[0,mN]$ 上位于弦的下方，故 $h\le\bigl((a+m)N-\bar y\bigr)/\bigl(a(a+m)N^2\bigr)$。代入 $\bar y\ge c_0N-O(\log N)$ 得
+
+$$
+I_c(A\rangle B)\ \ge\ \frac{a\,\bigl(c_0-(a+m)\varepsilon\bigr)}{a+m-c_0}\,N-O(\log N).
+$$
+
+**相干信息的门槛不能放宽。** 记 $q=c_0/m$，$w=a+m-c_0$。取 $\Psi=\sqrt{1-q}\,\lvert00\rangle+\sqrt q\,\lvert\Phi\rangle$，其中 $\Phi$ 是与 $\lvert00\rangle$ 两侧都正交的 $2^{mN}-1$ 维最大纠缠态；$q=1$ 时 $\Phi$ 改取满 $2^{mN}$ 维。$N$ 充分大时 $S(\Psi_A)\ge c_0N$。令
+
+$$
+\rho=\lvert\varphi\rangle\langle\varphi\rvert+\mu\,2^{-N}I,\quad
+\varphi=\sqrt{p_0}\,\lvert00\rangle+\sqrt{p_1}\,\lvert\Phi\rangle,\quad
+p_0=\frac{(1-q)(a+m)}w,\quad p_1=\frac{qa^2}{(a+m)w},\quad \mu=\frac{mp_1}a .
+$$
+
+直接计算得 $p_0+p_1+\mu=1$，且 $\langle\Psi\rvert\rho\lvert\Psi\rangle\ge\bigl(\sqrt{(1-q)p_0}+\sqrt{qp_1}\bigr)^2=1-c_0/(a+m)$。熵的上界给出 $S(\rho_B)\le2+p_1mN+\mu(1-a)N$，凹性给出 $S(\rho_{AB})\ge\mu N$，所以 $I_c\le2+(p_1m-\mu a)N=2$。在 $\varepsilon=c_0/(a+m)$ 处已没有线性下界。$\varepsilon$ 更大时，再按比例 $t>0$ 混入 $2^{-N}I$，使保真度仍至少为 $1-\varepsilon$。$I_c$ 是态的凸函数，$2^{-N}I$ 的相干信息是 $-aN$，故 $I_c\le2-taN$，它随 $N$ 线性趋于负无穷。
+
+**可蒸馏纠缠的下界。** 双方各自测量组号并比对，丢弃不一致的结果与尾组。设同得 $s$ 的概率为 $w_s$，余下的态为 $\sigma_s$，组的大小为 $D_s$，$\Phi_s$ 是该组上的最大纠缠态，$f_s=\langle\Phi_s\rvert\sigma_s\lvert\Phi_s\rangle$。组内系数之比小于 $2^{1/N^2}$，所以 $\lvert\langle\Phi_s\vert\Psi_s\rangle\rvert^2\ge2^{-1/(2N^2)}$，两态的迹距离小于 $0.6/N$，$w_sf_s\ge p_s-0.6\,w_s/N$。又 $\log D_s\ge y_s$。
+
+丢弃 $D_s<N^2$ 的组，它们对 $\sum_sp_sy_s$ 的贡献不超过 $2\log N$。对其余的组，双方施加共同的随机 $U\otimes\bar U$，$\sigma_s$ 化为 $\alpha\Phi_s+(1-\alpha)D_s^{-2}I$，$f_s$ 不变，$\alpha\ge f_s-1/(D_s^2-1)$。若 $\alpha<0$，则 $f_s<D_s^{-2}$，丢弃该组只损失 $O(1)$。若 $\alpha\ge0$，把基矢分成 $N$ 块，每块 $d=\lfloor D_s/N\rfloor$ 个，双方测量块号并比对，丢弃不一致的结果与剩余基矢。每个块号留下最大纠缠态的权重 $\alpha d/D_s$ 与噪声的权重 $(1-\alpha)d^2/D_s^2$，所以各块相干信息的加权和至少为
+
+$$
+\alpha\frac{Nd}{D_s}\log d-(1-\alpha)\frac{Nd^2}{D_s^2}\log d-1\ \ge\ f_s\log D_s-O(\log N).
+$$
+
+这里用到 $Nd/D_s\ge1-N/D_s$、$Nd^2/D_s^2\le1/N$ 与 $D_s\ge N^2$。比对块号把噪声的权重压低到约 $1/N$，代价只有 $O(\log N)$。对带有组号与块号的态使用哈希不等式 $E_D\ge I_c$（Devetak 与 Winter 2005，`文献结果，未在本书形式化`），得到
+
+$$
+E_D(\rho)\ \ge\ \sum_sp_sy_s-O(\log N).
+$$
+
+令 $\bar q=\bar y/(mN)$，$r=\sum_sp_sy_s/(mN)$。把 (1) 的每一项按 $y_s/(mN)$ 与 $1-y_s/(mN)$ 拆开，分别用柯西—施瓦茨不等式，得 $\sqrt{1-\varepsilon}\le\sqrt{\bar qr}+\sqrt{(1-\bar q)(1-r)}$。所以当 $\bar q>\varepsilon$ 时
+
+$$
+r\ \ge\ \Bigl(\sqrt{\bar q(1-\varepsilon)}-\sqrt{(1-\bar q)\varepsilon}\Bigr)^2 ,
+$$
+
+右端为正，且随 $\bar q$ 不减。若 $\varepsilon<c_0/m$，取定 $q'$ 使 $\varepsilon<q'<c_0/m$，则 $N$ 充分大时 $\bar q\ge q'$，$r$ 有与 $N$ 无关的正下界，$E_D$ 便有线性下界。$E_F\ge E_D$，所以 $E_F$ 也有。
+
+**可蒸馏纠缠的门槛不能放宽。** 若 $\varepsilon\ge c_0/m$，由 $\varepsilon<1$ 知 $q<1$。取上面的 $\Psi$，乘积态 $\lvert00\rangle$ 对它的保真度为 $1-q\ge1-\varepsilon$，而 $E_D=E_F=0$。证毕。
+
+目标态为最大纠缠态（$c_0=m$）时，问题归结到各向同性态。它的生成纠缠的上下界见 Rains 1999 引理 1，精确值见 Terhal 与 Vollbrecht 2000 定理 1（`文献结果，未在本书形式化`）。
+
+文献：Devetak, I., and A. Winter. 2005. “Distillation of Secret Key and Entanglement from Quantum States.” *Proceedings of the Royal Society A* 461: 207–235. [doi:10.1098/rspa.2004.1372](https://doi.org/10.1098/rspa.2004.1372)，所用为 [arXiv:quant-ph/0306078](https://arxiv.org/abs/quant-ph/0306078) 的定理 10 与定理 15。Rains, E. M. 1999. “Rigorous Treatment of Distillable Entanglement.” *Physical Review A* 60: 173–178. [doi:10.1103/PhysRevA.60.173](https://doi.org/10.1103/PhysRevA.60.173)。Terhal, B. M., and K. G. H. Vollbrecht. 2000. “Entanglement of Formation for Isotropic States.” *Physical Review Letters* 85: 2625–2628. [doi:10.1103/PhysRevLett.85.2625](https://doi.org/10.1103/PhysRevLett.85.2625)。
+
+## G.13 尺度倒置的中心与它选出的圆周模权 {#sec-appendix-g-scale-inversion}
+
+本节证明[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)关于倒置中心的结论（`手工推导`）。设 $w_n=w_{-n}\in\mathbb C$，且 $\sum_n\lvert w_n\rvert e^{-\pi tn^2}<\infty$ 对每个 $t>0$ 成立。记 $\Theta_w(t)=\sum_nw_ne^{-\pi tn^2}$，取 $\lambda>0$ 与 $\varepsilon=\pm1$，考虑条件
+
+$$
+\Theta_w(t)=\varepsilon(\lambda t)^{-1/2}\,\Theta_w\!\left(\frac1{\lambda^2t}\right)\qquad(t>0).
+$$
+
+偶性不可省去，因为奇序列的 $\Theta_w$ 恒为零。
+
+**分类。** 若 $\lambda$ 不是整数，则 $w=0$。若 $\lambda=N$ 是正整数，则条件成立当且仅当 $w$ 以 $N$ 为周期且
+
+$$
+w_j=\frac{\varepsilon}{\sqrt N}\sum_{k\bmod N}w_k\cos\frac{2\pi jk}N\qquad(j\in\mathbb Z).
+$$
+
+解空间的复维数在 $\varepsilon=1$ 时为 $\lfloor N/4\rfloor+1$，在 $\varepsilon=-1$ 时为 $\lfloor(N+2)/4\rfloor$。
+
+**平移一个周期。** 令
+
+$$
+U(t,x)=\frac{\varepsilon}{\sqrt{\lambda t}}\sum_nw_ne^{-\pi(x-n/\lambda)^2/t},\qquad
+V(t,x)=\sum_nw_ne^{-\pi tn^2}\cos(2\pi nx).
+$$
+
+在 $\operatorname{Re}t>0$、$x\in\mathbb C$ 的任一紧集上，两个级数的第 $n$ 项都不超过 $C\lvert w_n\rvert e^{-\pi\delta n^2}$，其中 $C,\delta>0$ 只依赖该紧集与 $\lambda$。因此两式全纯，可以逐项求导，并满足 $\partial_x^2u=4\pi\partial_tu$。条件就是 $U(t,0)=V(t,0)$。对 $t$ 逐次求导得到 $x=0$ 处全部偶数阶空间导数相等，奇数阶导数因 $w$ 为偶而为零，两式又都是 $x$ 的整函数，故 $U=V$。$V$ 对 $x$ 的周期为一，所以 $U(t,x+1)=U(t,x)$。
+
+两边乘 $\varepsilon\sqrt{\lambda t}$，再令 $t\downarrow0$。当 $t\le1$ 时各项不超过它在 $t=1$ 的绝对值，故可逐项取极限。左边只留下满足 $n=\lambda(x+1)$ 的项，右边只留下满足 $n=\lambda x$ 的项。取 $x=j/\lambda$，右边是 $w_j$。若 $\lambda$ 不是整数，则 $j+\lambda$ 不是整数，左边为零，故每个 $w_j=0$。若 $\lambda=N$，则得 $w_{j+N}=w_j$。
+
+**周期权重的判据。** 设 $w$ 为偶且以 $N$ 为周期，记 $\widehat w_m=\sum_{k\bmod N}w_k\cos(2\pi mk/N)$。对模 $N$ 的每个剩余类作泊松求和，得到
+
+$$
+\Theta_w(t)=\frac1{N\sqrt t}\sum_m\widehat w_m\,e^{-\pi m^2/(N^2t)}.
+$$
+
+令 $s=1/(N^2t)$，条件化为 $\sum_mc_me^{-\pi m^2s}=0$ 对所有 $s>0$ 成立，其中 $c_m=N^{-1/2}\widehat w_m-\varepsilon w_m$ 是有界偶序列。若 $c$ 不为零，取 $\lvert m\rvert$ 最小的非零 $c_m$，乘以 $e^{\pi m^2s}$ 并令 $s\to\infty$，即得矛盾。所以条件等价于全部 $c_m=0$，这就是分类中的等式。
+
+**维数。** 以 $N$ 为周期的偶序列构成 $\lfloor N/2\rfloor+1$ 维空间。映射 $F:w\mapsto N^{-1/2}\widehat w$ 在其上满足 $F^2=1$，它的迹是 $N^{-1/2}\operatorname{Re}\sum_{j\bmod N}e^{2\pi ij^2/N}$。由高斯和的取值，$N\equiv0,1,2,3\pmod4$ 时迹依次为 $1,1,0,0$。两个特征空间的维数之和与差由此确定，即得所述公式。
+
+**零模标定。** 令 $\delta_n$ 在 $N\mid n$ 时为 $1$，其余为 $0$。由 $F\delta=N^{-1/2}\cdot1$ 与 $F1=N^{1/2}\delta$，序列 $\delta+\varepsilon N^{-1/2}\cdot1$ 是 $\varepsilon$ 特征向量。除 $N=1$、$\varepsilon=-1$ 外，它在 $0$ 处非零，标定 $w_0=1$ 后，$N\nmid n$ 的权都是 $\varepsilon/(\sqrt N+\varepsilon)$。标定后的解构成仿射空间，维数比特征空间少一。$\varepsilon=1$ 时，解唯一当且仅当 $N\le3$。$\varepsilon=-1$ 时，$N=1$ 无解，解唯一当且仅当 $2\le N\le5$。$\varepsilon=1$ 且 $N\ge4$ 时，上述特解全部为正，沿实特征向量作小扰动仍保持为正，因此只考虑非负权重也不能恢复唯一性。
+
+**推论。** 若 $w\ge0$ 且 $w\ne0$，则 $\lvert w_j\rvert\le N^{-1/2}\sum_{k\bmod N}w_k=\varepsilon w_0$，故 $\varepsilon=1$，且每个 $w_j\le w_0$。$\lambda=1$ 时，$\varepsilon=1$ 的解恰为常数序列，$\varepsilon=-1$ 只有零解。趋于零的非零权重对任何 $\lambda$ 都不满足条件，因为解必有周期。最后，若 $w\ne0$ 满足 $\Theta_w(t)=\kappa t^{-1/2}\Theta_w(c/t)$，$c>0$，连用两次得 $\kappa^2=c^{1/2}$，所以这种倒置总可写成 $\lambda=c^{-1/2}$、$\varepsilon=\pm1$ 的上述形式。
+
+---
+
+## G.14 有误差的射线校准：失败概率与记录误差 {#sec-appendix-g-ray-calibration}
+
+本节证明 [@rem-ch39-luders-ray-calibration] 中三条带误差的结论：三条射线、两条射线各能把二维块控制到什么精度，以及记录概率的误差怎样累加。除注明的文献结果外，全部为 `手工推导`。
+
+**约定。** 设某个结果的效应恰为投影，其像空间 $H_P\subseteq H$ 是二维的，$e_1,e_2$ 是 $H_P$ 的正交归一基，$e_\pm=(e_1\pm e_2)/\sqrt2$。这一分支在 $H_P$ 上由等距映射 $V:H_P\to H\otimes E$ 给出，$\Phi(\rho)=\operatorname{Tr}_E V\rho V^\dagger$，输出可以离开 $H_P$。单位向量 $v\in H_P$ 的失败概率是
+
+$$
+D(v)=1-\langle v|\Phi(|v\rangle\langle v|)|v\rangle=\bigl\|\bigl((I-|v\rangle\langle v|)\otimes I\bigr)Vv\bigr\|^2 .
+$$
+
+下面 $0\le\delta\le1$，$s=\sqrt\delta$。
+
+**三条射线：$D(v)\le9\delta$。** 设 $D(e_1),D(e_2),D(e_+)\le\delta$，则块内每个单位向量 $v$ 都满足 $D(v)\le9\delta$。写 $Ve_j=e_1\otimes V_{1j}+e_2\otimes V_{2j}+l_j$，其中 $l_j\in H_P^\perp\otimes E$，再令 $g=(V_{21}-V_{12}+V_{22}-V_{11})/2$。$-g$ 是 $Ve_+$ 沿 $e_-$ 的分量，所以三次检验给出 $\|V_{21}\|^2+\|l_1\|^2\le\delta$、$\|V_{12}\|^2+\|l_2\|^2\le\delta$、$\|g\|^2\le\delta$。对 $v=\alpha e_1+\beta e_2$，$Vv$ 沿块内正交方向 $-\bar\beta e_1+\bar\alpha e_2$ 的分量是
+
+$$
+f=\alpha(\alpha-\beta)V_{21}+\beta(\alpha-\beta)V_{12}+2\alpha\beta\,g ,
+$$
+
+离开块的部分是 $\alpha l_1+\beta l_2$，$D(v)$ 是两者范数的平方和。对平面向量 $(\|f\|,\|\alpha l_1+\beta l_2\|)$ 用三角不等式，得
+
+$$
+\sqrt{D(v)}\le s\bigl[(|\alpha|+|\beta|)\max(1,|\alpha-\beta|)+2|\alpha\beta|\bigr].
+$$
+
+若 $|\alpha-\beta|\ge1$，由 $|\alpha-\beta|\le|\alpha|+|\beta|$ 知方括号不超过 $1+4|\alpha\beta|\le3$。否则它不超过 $\sqrt2+1<3$。两种情形都有 $D(v)\le9\delta$。
+
+常数 $9$ 不能再小。设 $\delta=\sin^2\theta\le1/4$，$\sigma_1,\sigma_2,\sigma_3$ 为泡利矩阵，取
+
+$$
+K_0=\cos\theta\,|e_+\rangle\langle e_+|+\cos3\theta\,|e_-\rangle\langle e_-|,\qquad
+K_1=\sin\theta\cos2\theta\,\sigma_2+2\mathrm{i}\sin\theta\cos^2\theta\,\sigma_3 .
+$$
+
+直接相乘得 $K_0^\dagger K_0+K_1^\dagger K_1=I$，$D(e_1)=D(e_2)=D(e_+)=\delta$，而 $D(e_-)=\sin^23\theta=\delta(3-4\delta)^2$。$\delta\to0$ 时它与 $9\delta$ 之比趋于 $1$。
+
+**泡利坐标。** 以下把 $V$ 写成 $Vv=v\otimes k+\sum_j\sigma_jv\otimes\kappa_j+Lv$，其中 $k,\kappa_j\in E$，$L$ 是离开块的部分。记 $T=\sum_j\|\kappa_j\|^2$，$L^\dagger L=\ell_0I+\sum_j\ell_j\sigma_j$，半正定性给出 $|\ell|\le\ell_0$。对实单位向量 $r$，令 $v_r$ 是布洛赫向量为 $r$ 的态，$(m,n,r)$ 是右手正交归一标架，$N=m+\mathrm{i}n$，并对 $u\in\mathbb C^3$ 写 $u\cdot\kappa=\sum_ju_j\kappa_j$。展开 $Vv_r$ 与 $V^\dagger V=I$ 得
+
+$$
+\begin{aligned}
+D(v_r)&=\|N\cdot\kappa\|^2+\ell_0+\ell\cdot r,\\
+D(v_r)+D(v_{-r})&=2\bigl(T+\ell_0-\|r\cdot\kappa\|^2\bigr),\\
+\|k\|^2+T+\ell_0&=1,\qquad 2\operatorname{Re}\langle k,\kappa_j\rangle=-w_j-\ell_j,
+\end{aligned}
+$$
+
+其中 $w_1=-2\operatorname{Im}\langle\kappa_2,\kappa_3\rangle$，$w_2,w_3$ 由下标轮换得到。特别地，$D(e_1)=\|\kappa_1+\mathrm{i}\kappa_2\|^2+\ell_0+\ell_3$，$D(e_2)=\|\kappa_1-\mathrm{i}\kappa_2\|^2+\ell_0-\ell_3$，$D(e_+)=\|\kappa_2+\mathrm{i}\kappa_3\|^2+\ell_0+\ell_1$。
+
+**四条射线：$D(v)\le4\delta$。** 再测 $e_-$，则
+
+$$
+D(v_r)+D(v_{-r})\le2(T+\ell_0)\le D(e_1)+D(e_2)+D(e_+)+D(e_-)\le4\delta .
+$$
+
+常数 $4$ 也不能再小：$K_0=(1-\delta)I-\delta\sigma_2$、$K_1=\sqrt{\delta(1-\delta)}\,(\sigma_1+\mathrm{i}\sigma_3)$ 在四条射线上的失败概率都是 $\delta$，在 $(e_1+\mathrm{i}e_2)/\sqrt2$ 上是 $4\delta(1-\delta)$。与此相近的文献结果是 van Dam 等人的引理 5：单量子比特信道若把两对对径纯态 $\pm u,\pm v$（$u\perp v$）各移动至多 $\varepsilon$（迹范数），则它与恒等信道之差的超算子范数不超过 $241\varepsilon$（`文献结果，未在本书形式化`）。
+
+**两条射线：误差从 $\delta$ 放大到 $\sqrt\delta$。** 只设 $D(e_1),D(e_+)\le\delta$，并令 $Y=\bigl(s+\sqrt{4s+3\delta}\bigr)/2$，则
+
+$$
+D(e_2)\le(2Y+s)^2+(3+2\sqrt2)\delta,\qquad
+D(v)\le\bigl((1+\sqrt2)Y+2s\bigr)^2+(4+2\sqrt2)\delta .
+$$
+
+$\delta\to0$ 时 $Y^2=\sqrt\delta\,(1+o(1))$，两个上界的首项是 $4\sqrt\delta$ 与 $(1+\sqrt2)^2\sqrt\delta$。证明如下。令 $g_1=\kappa_1+\mathrm{i}\kappa_2$，$g_2=\kappa_2+\mathrm{i}\kappa_3$，两者范数都不超过 $s$，且 $\kappa_1=g_1-\mathrm{i}\kappa_2$，$\kappa_3=\mathrm{i}\kappa_2-\mathrm{i}g_2$。把约束 $2\operatorname{Re}\langle k,\kappa_j\rangle=-w_j-\ell_j$ 的 $j=1,3$ 两式相加，代入后得
+
+$$
+2\|\kappa_2\|^2=\operatorname{Re}\langle k,g_1-\mathrm{i}g_2\rangle+\operatorname{Re}\langle\kappa_2,g_2\rangle-\operatorname{Im}\langle g_1,\kappa_2\rangle+\tfrac12(\ell_1+\ell_3).
+$$
+
+检验给出 $\ell_1,\ell_3\le\delta$，故 $\|\kappa_2\|^2\le s+s\|\kappa_2\|+\delta/2$，即 $\|\kappa_2\|\le Y$。对任意 $r$，
+
+$$
+N\cdot\kappa=N_1g_1-\mathrm{i}N_3g_2+(-\mathrm{i}N_1+N_2+\mathrm{i}N_3)\kappa_2,\qquad
+|-\mathrm{i}N_1+N_2+\mathrm{i}N_3|^2=2(1-r_1)(1-r_3)\le(1+\sqrt2)^2,
+$$
+
+且 $|N_1|,|N_3|\le1$，所以块内部分的范数不超过 $(1+\sqrt2)Y+2s$。对 $e_2$，这一部分是 $g_1-2\mathrm{i}\kappa_2$，范数不超过 $2Y+s$。离开块的部分由 $\|Le_1\|\le s$、$\|L(e_1+e_2)\|\le\sqrt2s$ 得 $\|Le_2\|\le(1+\sqrt2)s$，从而 $\|Lv\|^2\le\|Le_1\|^2+\|Le_2\|^2\le(4+2\sqrt2)\delta$。
+
+两个首项都能取到。设 $\delta\le1/2$，$K=\bigl(\sqrt{4+\delta}-3s\bigr)/2$，于是 $K^2+3Ks+2s^2=1$。取
+
+$$
+K_0=KI+s(\sigma_1+\sigma_3),\qquad K_1=\sqrt{Ks}\,(-\mathrm{i}\sigma_1+\sigma_2+\mathrm{i}\sigma_3).
+$$
+
+直接相乘得 $K_0^\dagger K_0+K_1^\dagger K_1=I$，$D(e_1)=D(e_+)=\delta$，$D(e_2)=4K\sqrt\delta+\delta$，并且在 $\cos\frac{3\pi}8e_1-\sin\frac{3\pi}8e_2$ 上 $D=(1+\sqrt2)^2K\sqrt\delta$，而 $K\to1$。
+
+**一次更新的迹距离。** 设三条射线 $e_1,e_2,e_+$ 的失败概率都不超过 $\delta$。对块内单位向量 $v$，令 $\tau$ 为 $\Phi(|v\rangle\langle v|)$ 与 $|v\rangle\langle v|$ 之差的迹范数的一半，则
+
+$$
+\tau\le3\sqrt\delta,\qquad \tau\le\sqrt{3\delta}+18\delta .
+$$
+
+第一式：把 $Vv$ 投影到 $v\otimes E$ 并归一化，得到的纯态与 $Vv$ 的迹距离是 $\sqrt{D(v)}$，对 $E$ 取偏迹不增加迹距离（$D(v)=1$ 时该式显然成立）。第二式：令 $M=\Phi(|v\rangle\langle v|)-|v\rangle\langle v|$，它的迹为零，$\langle v|M|v\rangle=-D$，在 $v^\perp$ 上半正定，所以至多有一个负特征值。记 $o$ 为 $Mv$ 在 $v^\perp$ 中的部分，则
+
+$$
+\tau=-\lambda_{\min}(M)\le\tfrac D2+\sqrt{\tfrac{D^2}4+\|o\|^2}\le D+\|o\| .
+$$
+
+写 $Vv=v\otimes A+R$，$R\in v^\perp\otimes E$，$\|R\|^2=D$，$A=k+a$，$a=r\cdot\kappa$，则 $o$ 由 $R$ 的 $E$ 分量与 $A$ 作内积得到。分三步估计。
+
+1. $D(e_1)+D(e_2)\le2\delta$ 即 $\|\kappa_1\|^2+\|\kappa_2\|^2+\ell_0\le\delta$。又 $\|\kappa_2+\mathrm{i}\kappa_3\|\le s$，故 $\|\kappa_3\|\le\|\kappa_2\|+s$，$T+\ell_0\le\delta+(2s)^2=5\delta$。
+2. $a$ 对 $\|o\|$ 的贡献不超过 $\|a\|\sqrt D$。由 $D\le2(T-\|a\|^2+\ell_0)\le2(5\delta-\|a\|^2)$ 得 $\|a\|\sqrt D\le\sqrt{25/2}\,\delta<3.54\,\delta$。
+3. 对 $k$ 的贡献，写 $\langle k,\kappa_j\rangle=\rho_j+\mathrm{i}t_j$，并令 $L_k$ 为 $L$ 的 $E$ 分量与 $k$ 作内积所得的算子，$L_k^\dagger L_k=\lambda_0I+\sum_j\lambda_j\sigma_j$，$|\lambda|\le\lambda_0$。对任意单位向量 $u$，柯西不等式给出 $|w\cdot u|\le T$，所以 $|\rho|\le(|w|+|\ell|)/2\le(T+\ell_0)/2\le5\delta/2$。因 $\|k\|\le1$，与 $k$ 作内积不增加检验中的失败振幅，于是 $t_1^2+t_2^2+\lambda_0\le\delta$，$t_2^2+t_3^2+\lambda_0+\lambda_1\le\bigl(s+\tfrac52\delta\bigr)^2$。两式相加，用 $|\lambda\cdot r-\lambda_1|\le2\lambda_0$ 与 $\lambda_0\le\delta$，得
+
+$$
+|t|^2-(t\cdot r)^2+\lambda_0+\lambda\cdot r\le2\delta+\bigl(s+\tfrac52\delta\bigr)^2\le\bigl(\sqrt{3\delta}+\tfrac52\delta\bigr)^2 .
+$$
+
+左边是 $k$ 的贡献去掉 $\rho$ 之后的范数平方，$\rho$ 的部分不超过 $5\delta/2$。所以 $k$ 的贡献不超过 $\sqrt{3\delta}+5\delta$。
+
+合计 $\tau\le9\delta+3.54\,\delta+\sqrt{3\delta}+5\delta<\sqrt{3\delta}+18\delta$。
+
+系数 $\sqrt3$ 不能再小。取与块正交的单位向量 $e_3\in H$，$H_s=s\bigl(|e_+\rangle\langle e_-|+|e_-\rangle\langle e_+|\bigr)-\mathrm{i}\sqrt2\,s\bigl(|e_3\rangle\langle e_-|-|e_-\rangle\langle e_3|\bigr)$，更新为酉变换 $e^{\mathrm{i}H_s}$。若 $\lambda,\lambda'$ 独立服从 $H_s$ 在态 $v$ 上的谱分布，则 $|\langle v|e^{\mathrm{i}H_s}|v\rangle|^2=\mathbb E\cos(\lambda-\lambda')\ge1-\operatorname{Var}_v(H_s)$，而 $H_s$ 在 $e_1,e_2,e_+$ 上的方差都是 $\delta$，三次检验都通过。另一方面 $H_se_-$ 与 $e_-$ 正交，$H_s^2e_-=3\delta e_-$，所以 $e_-$ 移动的迹距离是 $\sin\sqrt{3\delta}$（$\sqrt{3\delta}\le\pi/2$）。
+
+**$n$ 次测量的记录。** 设实际仪器与理想吕德斯仪器使用同一初态和同一组投影效应，每个结果块至多二维，二维块都满足上面的三射线条件，一维块的基态失败概率不超过 $\delta$。则任何 $n$ 次测量的记录事件，其概率差不超过
+
+$$
+(n-1)\min\bigl(3\sqrt\delta,\ \sqrt{3\delta}+18\delta\bigr).
+$$
+
+证明逐次把实际更新换成理想更新。给定此前的记录，状态先被投影到某个块上，是块内纯态的混合。由迹距离的联合凸性，换掉这一次更新时状态的迹距离至多改变上面的一次更新界（一维块为 $\sqrt\delta$）。其余步骤相同，迹距离不会再增大，而记录事件的概率差不超过迹距离。最后一次测量之后的更新不进入记录，所以只需换 $n-1$ 次。$\delta=10^{-5}$、$n=3$ 时上式等于 $0.01131\ldots$。
+
+对 $n$ 的线性增长也确实出现。在一个二维块上取更新 $U=e^{\mathrm{i}s(\sigma_1+\sigma_3)}$，三条射线上的方差都是 $\delta$。初态取 $(e_1+\mathrm{i}e_2)/\sqrt2$，重复同一测量 $n-1$ 次，再用区分两个末态的最佳投影作最后一次测量，概率差恰为 $\sin\bigl((n-1)\sqrt{2\delta}\bigr)$，只要 $(n-1)\sqrt{2\delta}\le\pi/2$。$n\ge3$ 时每次更新的最佳系数在 $\sqrt2$ 与 $\sqrt3$ 之间取什么值，本节没有确定。
+
+文献：van Dam, W., F. Magniez, M. Mosca, and M. Santha. 2007. “Self-Testing of Universal and Fault-Tolerant Sets of Quantum Gates.” *SIAM Journal on Computing* 37 (2): 611–629. [doi:10.1137/S0097539702404377](https://doi.org/10.1137/S0097539702404377)。引理 5 的编号与常数依预印本 [arXiv:quant-ph/9904108](https://arxiv.org/abs/quant-ph/9904108)。

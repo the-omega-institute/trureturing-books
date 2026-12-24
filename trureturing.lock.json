@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5a7ca257b9e2907b107478209e5a5c1c0c282ca5",
-  "pinned_at": "2026-12-24T00:37:34Z",
+  "commit": "1590d03294793a9d482e37f543c1dd3b0af0b4e4",
+  "pinned_at": "2026-12-24T05:06:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1665,6 +1665,71 @@
         "propext"
       ]
     },
+    "D5/S3/Algebra/QuadraticCayleyTorus.cayley_ker_eq_scalars_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.cayley_ker_eq_scalars_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 160,
+      "signature": "theorem cayley_ker_eq_scalars_iff (a b : K) : (cayley a b).ker = scalars a b ↔ ¬ ((2 : K) = 0 ∧ b = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.cayley_quotient_equiv": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.cayley_quotient_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 296,
+      "signature": "theorem cayley_quotient_equiv (hd : discr a b ≠ 0) : ∃ e : (QuadraticAlgebra K a b)ˣ ⧸ scalars a b ≃* unitary (QuadraticAlgebra K a b), (∀ z : (QuadraticAlgebra K a b)ˣ, e (QuotientGroup.mk z) = cayley a b z ∧ (e (QuotientGroup.mk z) : QuadraticAlgebra K a b) = (z : QuadraticAlgebra K a b).norm⁻¹ • ((z : QuadraticAlgebra K a b) * z)) ∧ (∀ w : unitary (QuadraticAlgebra K a b), (w : QuadraticAlgebra K a b) ≠ -1 → ∃ u : (QuadraticAlgebra K a b)ˣ, (u : QuadraticAlgebra K a b) = 1 + w ∧ e.symm w = QuotientGroup.mk u) ∧ ∃ u : (QuadraticAlgebra K a b)ˣ, (u : QuadraticAlgebra K a b) = ω - star ω ∧ e.s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.cayley_surjective_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.cayley_surjective_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 181,
+      "signature": "theorem cayley_surjective_iff (a b : K) : Function.Surjective (cayley a b) ↔ discr a b ≠ 0 ∨ ((2 : K) = 0 ∧ ¬ IsSquare a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.mem_ker_cayley_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.mem_ker_cayley_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 152,
+      "signature": "theorem mem_ker_cayley_iff (z : (QuadraticAlgebra K a b)ˣ) : z ∈ (cayley a b).ker ↔ z ∈ scalars a b ∨ ((2 : K) = 0 ∧ b = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticCayleyTorus.mem_range_cayley_iff": {
+      "module": "D5/S3/Algebra/QuadraticCayleyTorus",
+      "name": "D5.S3.Algebra.QuadraticCayleyTorus.mem_range_cayley_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:404e1a943c52c670fc3efae39c4a3d6458182b6e672731286249c063414b9063",
+      "line": 247,
+      "signature": "theorem mem_range_cayley_iff (a b : K) (w : unitary (QuadraticAlgebra K a b)) : w ∈ (cayley a b).range ↔ IsUnit (1 + (w : QuadraticAlgebra K a b)) ∨ (w = -1 ∧ (discr a b ≠ 0 ∨ (2 : K) = 0))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Algebra/ScalarLatticeJacobi.jacobiLaurent_eq_zero_iff": {
       "module": "D5/S3/Algebra/ScalarLatticeJacobi",
       "name": "D5.S3.Algebra.ScalarLatticeJacobi.jacobiLaurent_eq_zero_iff",
@@ -1755,6 +1820,72 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real": {
+      "module": "D5/S3/Analysis/IntervalStreams/CommonReal",
+      "name": "D5.S3.Analysis.IntervalStreams.CommonReal.overlap_iff_common_real",
+      "kind": "theorem",
+      "statement_id": "sha256:0b42da0bc6c290d34f10e05d9b835b0d3547474506fbd20706496e412054ad27",
+      "line": 37,
+      "signature": "theorem overlap_iff_common_real {ι : Type*} {I : ι → Stream ℚ} (hI : ∀ i, Keeps (· ≤ ·) (I i)) : (∀ i j, Overlap (· ≤ ·) (I i) (I j)) ↔ ∃ r : ℝ, ∀ i, LiesIn r (I i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/CommonReal.shrinking_tfae": {
+      "module": "D5/S3/Analysis/IntervalStreams/CommonReal",
+      "name": "D5.S3.Analysis.IntervalStreams.CommonReal.shrinking_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:0b42da0bc6c290d34f10e05d9b835b0d3547474506fbd20706496e412054ad27",
+      "line": 61,
+      "signature": "theorem shrinking_tfae {J : Stream ℚ} (hJ : Keeps (· ≤ ·) J ∧ Ordered (· ≤ ·) J) : List.TFAE [ ∀ ε : ℚ, 0 < ε → ∃ m, J.upper m - J.lower m < ε, ∃! r : ℝ, LiesIn r J, ∀ I K : Stream ℚ, Nested (· ≤ ·) I ∧ Ordered (· ≤ ·) I → Nested (· ≤ ·) K ∧ Ordered (· ≤ ·) K → Overlap (· ≤ ·) I J → Overlap (· ≤ ·) J K → Overlap (· ≤ ·) I K]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.outer_hypothesis_not_removable": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.outer_hypothesis_not_removable",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 275,
+      "signature": "theorem outer_hypothesis_not_removable {le : α → α → Prop} (trans : ∀ {x y z}, le x y → le y z → le x z) (total : ∀ x y, Omega.Or (le x y) (le y x)) {x y : α} (hxy : Omega.Not (le y x)) : Omega.Exists (fun I => Omega.Exists (fun J => Omega.Exists (fun K => Omega.And (Omega.And (Ordered le I) (Omega.Not (Keeps le I))) (Omega.And (Omega.And (Nested le J) (Omega.And (Ordered le J) (∀ s t, Traps le J s t → le t s))) (Omega.And (Omega.And (Nested le K) (Ordered le K)) (Omega.And (Overlap le I J) (Omega.And (Overlap le J K) (Omega.Not (Overlap le I K)))))))))",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.rational_overlap_laws": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.rational_overlap_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 402,
+      "signature": "theorem rational_overlap_laws : Omega.And (∀ I : Stream FiniteRatio, Omega.Iff (Overlap Le I I) (Ordered Le I)) (Omega.And (∀ I J : Stream FiniteRatio, Overlap Le I J → Overlap Le J I) (∀ I J K : Stream FiniteRatio, Keeps Le I → Keeps Le K → (∀ e, Lt zero e → ∀ k, Omega.Not (∀ m, Omega.Nat.le k m → Le e ((J.upper m).sub (J.lower m)))) → Overlap Le I J → Overlap Le J K → Overlap Le I K))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.rational_shrinking_iff_transitive": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.rational_shrinking_iff_transitive",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 513,
+      "signature": "theorem rational_shrinking_iff_transitive {J : Stream FiniteRatio} (hJ : Keeps Le J) : Omega.Iff (∀ e, Lt zero e → Omega.Not (∀ m, Le e ((J.upper m).sub (J.lower m)))) (∀ I K, Omega.And (Nested Le I) (Ordered Le I) → Omega.And (Nested Le K) (Ordered Le K) → Overlap Le I J → Overlap Le J K → Overlap Le I K)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.transitive_middle_iff": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.transitive_middle_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 232,
+      "signature": "theorem transitive_middle_iff {le : α → α → Prop} (trans : ∀ {x y z}, le x y → le y z → le x z) (total : ∀ x y, Omega.Or (le x y) (le y x)) : Omega.And (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Omega.And (Nested le I) (Ordered le I) → Omega.And (Nested le K) (Ordered le K) → Overlap le I J → Overlap le J K → Overlap le I K)) (Omega.Iff (∀ x y, Omega.Not (Omega.Not (le x y)) → le x y) (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Keeps le I → Keeps le K → Overlap le I J → Overlap le J K → Overlap le I K)))",
+      "axioms": []
     },
     "D5/S3/Analysis/PeriodicRiccatiBarrier.positive_range": {
       "module": "D5/S3/Analysis/PeriodicRiccatiBarrier",
@@ -11422,6 +11553,32 @@
       "line": 539,
       "signature": "theorem rooted_reconstruction (q : {q : Perm X // (∀ x, q x ≠ x) ∧ ∀ c ∈ q.cycleFactorsFinset, Even c.support.card}) : forward (recover q) = q ∧ ∀ x, (recover q).1.val x = (if cyclePhase q.val x then q.val x else q.val⁻¹ x) ∧ (recover q).2.val x = (if cyclePhase q.val x then q.val⁻¹ x else q.val x)"
     },
+    "D5/S3/Combinatorics/Polycubes/BalancedFillProbe.balanced_fill_probe": {
+      "module": "D5/S3/Combinatorics/Polycubes/BalancedFillProbe",
+      "name": "D5.S3.Combinatorics.Polycubes.BalancedFillProbe.balanced_fill_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:5010553a6f273aac4e0ed574c69f1b0a7dcc8fc0a02156fa9fd41bca573cfb3f",
+      "line": 242,
+      "signature": "theorem balanced_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ (∀ i j, marginGap left right i = marginGap left right j → alignedCoordinate t j ≤ alignedCoordinate t i + 2) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/BalancedFillProbe.result": {
+      "module": "D5/S3/Combinatorics/Polycubes/BalancedFillProbe",
+      "name": "D5.S3.Combinatorics.Polycubes.BalancedFillProbe.result",
+      "kind": "theorem",
+      "statement_id": "sha256:5010553a6f273aac4e0ed574c69f1b0a7dcc8fc0a02156fa9fd41bca573cfb3f",
+      "line": 441,
+      "signature": "theorem result : Not claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.lattice_tiling": {
       "module": "D5/S3/Combinatorics/Polycubes/BareChair",
       "name": "BareChair.lattice_tiling",
@@ -11576,6 +11733,32 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier": {
+      "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
+      "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
+      "kind": "theorem",
+      "statement_id": "sha256:535115d2c24f52cf837c7c8f6a1029b4d55febc875dbac036933631d83ba7677",
+      "line": 333,
+      "signature": "theorem complementary_fill_shift_classifier {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hOpp : ∃ σ : Fin d → Bool, feasible left right D σ ∧ feasible left right D (fun i => !(σ i))) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset.explicit_family_profile": {
+      "module": "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.ComplementaryMarginOnset.explicit_family_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:be4fc166c47c3b5727f8e6c5893617f935e5b84f196189cda0988761e1233508",
+      "line": 245,
+      "signature": "theorem explicit_family_profile {m : ℕ} (hm : 0 < m) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ConvexFillRate.complementary_iff_origin": {
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.complementary_iff_origin",
@@ -11645,7 +11828,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
       "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.effective_optimal_fill_period",
       "kind": "theorem",
-      "statement_id": "sha256:63c5c3b95c5d85522ecedfd6414d541972702ab815b7c1b59982605eb7f74d53",
+      "statement_id": "sha256:9817a6f5fd5b05b64b81c243dcd451e5d44a5e44140db36ede2fd0f98df88bae",
       "line": 660,
       "signature": "theorem effective_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
       "axioms": [
@@ -11658,7 +11841,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
       "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe",
       "kind": "theorem",
-      "statement_id": "sha256:63c5c3b95c5d85522ecedfd6414d541972702ab815b7c1b59982605eb7f74d53",
+      "statement_id": "sha256:9817a6f5fd5b05b64b81c243dcd451e5d44a5e44140db36ede2fd0f98df88bae",
       "line": 698,
       "signature": "theorem optimal_fill_period_of_even_optimal_probe (left right : Fin d → ℕ) (D p : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) (hp : 0 < p) (hpe : Even p) (x : Option (Axis left right) → ℝ) (hx : x ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card)) (hxmax : ∀ y ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card), y none ≤ x none) (hcert : ∀ i : Axis left right, ∃ z : ℤ, (p : ℝ)*x (some i) = 2*(z : ℝ)) : le",
       "axioms": [
@@ -11684,7 +11867,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/FillTimePeriodicity",
       "name": "D5.S3.Combinatorics.Polycubes.FillTimePeriodicity.eventual_optimal_fill_period",
       "kind": "theorem",
-      "statement_id": "sha256:578bd063dbf375802cf30522f05587c9e7be97c447a109431c32f4b2a080e652",
+      "statement_id": "sha256:a34be83a95bc7299165e07de799b1e4a6bd26d7a15ba1532b146510b7ea9c3fd",
       "line": 761,
       "signature": "theorem eventual_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ u ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm u) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ ∀ n, AttainableBy left right w D n → N w ≤ n) ∧ ∃ q : ℕ, 0 < q ∧ Even q ∧ (∀ w, 0 < w → (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(bilateralAxes left right).card/2+l1Norm v/2) ≤ (N (w+q) : ℝ)) ∧ ∃ K : ℕ, ∀ w ≥ K, (N (w+q) : ℝ) = (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(",
       "axioms": [
@@ -11804,6 +11987,19 @@
       "statement_id": "sha256:2443ba6fa1f9eee1d95f238c8a4f697c35d7340ac92aa2bedc4008c9940fa299",
       "line": 297,
       "signature": "theorem optimal_fill_shift_certificate {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OrderedFillProbe.ordered_fill_probe": {
+      "module": "D5/S3/Combinatorics/Polycubes/OrderedFillProbe",
+      "name": "D5.S3.Combinatorics.Polycubes.OrderedFillProbe.ordered_fill_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:2a9593de6e903391a60260ee3d4e720de0c0ce571adab0f707fb40511ed5cc31",
+      "line": 381,
+      "signature": "theorem ordered_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ≤ 2*n+(bilateralAxes left right).card*(r : ℤ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13481,6 +13677,19 @@
       "statement_id": "sha256:864bfa52de34e31a1cc1343d7bbb64749b522171957b97b933d5ed1820fc2acb",
       "line": 115,
       "signature": "theorem signed_prime_ledger_equiv_positive_rationals : Function.Bijective primeExponentEquivPositiveRational",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Factorization/PowerTwoDifferenceSquare.isSquare_two_pow_pow_sub_iff": {
+      "module": "D5/S3/Factorization/PowerTwoDifferenceSquare",
+      "name": "D5.S3.Factorization.PowerTwoDifferenceSquare.isSquare_two_pow_pow_sub_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d0061a250510791f9765ede84fda8ada41269be6ac2428b23083f8ca57e85d5e",
+      "line": 376,
+      "signature": "theorem isSquare_two_pow_pow_sub_iff (d L : ℕ) (hd : 1 ≤ d) : IsSquare ((2 ^ d : ℤ) ^ L - (2 ^ d - 1) ^ L) ↔ L ≤ 1 ∨ (d = 3 ∧ L = 3)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -26957,6 +27166,84 @@
       "line": 315,
       "signature": "theorem result : ¬ claim"
     },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.bipyramid_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 396,
+      "signature": "theorem bipyramid_exact : (∀ g : Vertex n → A, gradient n A g = 0 ↔ ∃ a, g = fun _ => a) ∧ (curl (leftFace n) (rightFace n) : (Edge n → A) →+ (Face n → A)).ker = (gradient n A).range ∧ ∀ v : Face n → A, v ∈ (curl (leftFace n) (rightFace n) : (Edge n → A) →+ (Face n → A)).range ↔ ∑ f, v f = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.bipyramid_removed_faces",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 416,
+      "signature": "theorem bipyramid_removed_faces (S : Set (Face n)) (f₀ : Face n) (hf₀ : f₀ ∈ S) : ∃ φ : (closedOff (leftFace n) (rightFace n) S : AddSubgroup (Edge n → A)) ⧸ (gradient n A).range.addSubgroupOf (closedOff (leftFace n) (rightFace n) S) ≃+ ({f // f ∈ S ∧ f ≠ f₀} → A), ∀ (c : (closedOff (leftFace n) (rightFace n) S : AddSubgroup (Edge n → A))) f, φ (QuotientAddGroup.mk c) f = curl (leftFace n) (rightFace n) (c : Edge n → A) f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl_relation_iff": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.curl_relation_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 135,
+      "signature": "theorem curl_relation_iff {B : Type*} [AddCommGroup B] [Fintype F] (left right : E → F) (a : F → A →+ B) : (∀ c : E → A, ∑ f, a f (curl left right c f) = 0) ↔ ∀ f g, linked left right f g → a f = a g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.mem_range_curl_iff": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.mem_range_curl_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 88,
+      "signature": "theorem mem_range_curl_iff [Fintype F] (left right : E → F) (v : F → A) : v ∈ (curl left right : (E → A) →+ (F → A)).range ↔ ∀ f, ∑ g with linked left right f g, v g = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_classification": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.removed_faces_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 176,
+      "signature": "theorem removed_faces_classification [Fintype F] (left right : E → F) (S : Set F) : ∃ φ : (closedOff left right S : AddSubgroup (E → A)) ⧸ (curl left right : (E → A) →+ (F → A)).ker.addSubgroupOf (closedOff left right S) ≃+ (balanced left right S : AddSubgroup (F → A)), ∀ c : (closedOff left right S : AddSubgroup (E → A)), (φ (QuotientAddGroup.mk c) : F → A) = curl left right (c : E → A)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_equiv": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.removed_faces_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 230,
+      "signature": "theorem removed_faces_equiv (left right : E → F) (conn : ∀ f g, linked left right f g) (S : Set F) (f₀ : F) (hf₀ : f₀ ∈ S) : ∃ φ : (closedOff left right S : AddSubgroup (E → A)) ⧸ (curl left right : (E → A) →+ (F → A)).ker.addSubgroupOf (closedOff left right S) ≃+ ({f // f ∈ S ∧ f ≠ f₀} → A), ∀ (c : (closedOff left right S : AddSubgroup (E → A))) f, φ (QuotientAddGroup.mk c) f = curl left right (c : E → A) f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.defect_bound": {
       "module": "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect",
       "name": "D5.S3.LinearAlgebra.Matrix.PhaseDualDefect.defect_bound",
@@ -31847,6 +32134,83 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_compose": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.cayley_compose",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 40,
+      "signature": "public theorem cayley_compose (p₁ q₁ p₂ q₂ : Omega.Int) : let a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_equivalent_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.cayley_equivalent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 51,
+      "signature": "public theorem cayley_equivalent_iff (p q r s : Omega.Int) (h₁ : Nonzero p q) (h₂ : Nonzero r s) : Omega.Iff (Omega.And (IntRatio.Equivalent (cayleyX p q) (cayleyX r s)) (IntRatio.Equivalent (cayleyY p q) (cayleyY r s))) (ProjectivelyEquivalent p q r s)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_surjective": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.cayley_surjective",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 57,
+      "signature": "public theorem cayley_surjective (x y : IntRatio) (unit : IntRatio.Equivalent ((x.mul x).add (y.mul y)) (IntRatio.ofInt Omega.Int.one)) : Omega.Exists fun (p : Omega.Int) => Omega.Exists fun (q : Omega.Int) => Omega.And (Nonzero p q) (Omega.And (IntRatio.Equivalent (cayleyX p q) x) (IntRatio.Equivalent (cayleyY p q) y))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_assoc": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_assoc",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 29,
+      "signature": "public theorem projective_mul_assoc (a b c : Coordinates) : Omega.Eq ((a.mul b).mul c) (a.mul (b.mul c))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_comm": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_comm",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 25,
+      "signature": "public theorem projective_mul_comm (a b : Coordinates) : Omega.Eq (a.mul b) (b.mul a)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_nonzero": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_nonzero",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 19,
+      "signature": "public theorem projective_mul_nonzero (p₁ q₁ p₂ q₂ : Omega.Int) (h₁ : Nonzero p₁ q₁) (h₂ : Nonzero p₂ q₂) : Nonzero (projectiveMul p₁ q₁ p₂ q₂).p (projectiveMul p₁ q₁ p₂ q₂).q",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.projective_mul_square": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.CayleyGroupLaw.projective_mul_square",
+      "kind": "theorem",
+      "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
+      "line": 35,
+      "signature": "public theorem projective_mul_square (a b : Coordinates) : Omega.Eq ((a.mul b).mul (a.mul b)) ((a.mul a).mul (b.mul b))",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum.shared_word_full_endpoint_optimum": {
       "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum",
       "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.FullEndpointOptimum.shared_word_full_endpoint_optimum",
@@ -33036,7 +33400,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralDenominatorUpper.gaussian_density_error_upper",
       "kind": "theorem",
-      "statement_id": "sha256:f67c4d245c5647b472248a705b14350dec38c39e99bf94d2c3c5bd62090c54df",
+      "statement_id": "sha256:72d6c67e33c7f417075a6a6f70877af0452b814df45478b3d5776f23a1c97e69",
       "line": 492,
       "signature": "theorem gaussian_density_error_upper : ∃ C : ℝ, 0 < C ∧ ∃ D₀ : ℕ, ∀ D ≥ D₀, ∃ (Y : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) ℂ) (G : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) GaussianInt) (d : ℕ), Y.PosSemidef ∧ Y.trace = 1 ∧ 0 < d ∧ d ≤ D ∧ Y = (1 / (d : ℝ) : ℝ) • G.map GaussianInt.toComplex ∧ totalVariation (parameterTable 0) (densityReading Y) ≤ C / (D : ℝ)^2",
       "axioms": [
@@ -33049,7 +33413,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralDenominatorUpper.real_density_error_upper",
       "kind": "theorem",
-      "statement_id": "sha256:f67c4d245c5647b472248a705b14350dec38c39e99bf94d2c3c5bd62090c54df",
+      "statement_id": "sha256:72d6c67e33c7f417075a6a6f70877af0452b814df45478b3d5776f23a1c97e69",
       "line": 563,
       "signature": "theorem real_density_error_upper : ∃ C : ℝ, 0 < C ∧ ∃ D₀ : ℕ, ∀ D ≥ D₀, ∃ (Y : Matrix (CellLabel × (Fin 1 × Bool)) (CellLabel × (Fin 1 × Bool)) ℝ) (G : Matrix (CellLabel × (Fin 1 × Bool)) (CellLabel × (Fin 1 × Bool)) ℤ) (d : ℕ), Y.PosSemidef ∧ Y.trace = 1 ∧ 0 < d ∧ d ≤ D ∧ Y = (1 / (d : ℝ) : ℝ) • G.map (Int.cast : ℤ → ℝ) ∧ totalVariation (parameterTable 0) (realDensityReading Y) ≤ C / (D : ℝ)^2",
       "axioms": [
@@ -41270,6 +41634,19 @@
       "statement_id": "sha256:01a0e7e8ac0de71132a6312437fa94eb65a1a80f8863ddcaa594cad61bb80991",
       "line": 244,
       "signature": "theorem actual_matrix_spectral_ceiling_strong_klein {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) (M : ℝ) (hM : 0 < M) (ceilingA : A ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (ceilingB : B ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (support : ∀ v, B *ᵥ v = 0 → A *ᵥ v = 0) : ((A - B)ᴴ * (A - B)).trace.re / (2 * M) ≤ (A * (cfc Real.log A - cfc Real.log B)).trace.re - A.trace.re + B.trace.re"
+    },
+    "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion.purity_modular_response_criterion": {
+      "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion",
+      "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseCriterion.purity_modular_response_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:30bca335d8dce0d60a824edf250cb7d083ea3a2bf1d8b891df7030e95e04068b",
+      "line": 133,
+      "signature": "theorem purity_modular_response_criterion (m K : ι → ℝ) (hm : m ≠ 0) (hK : ∀ i, m i ≠ 0 → K i = -Real.log (population m i)) : ((∃ c : ℝ, ∀ v : ι → ℝ, modularResponse m K v = c * purityResponse m v) ↔ (occupiedValues m).encard ≤ 2) ∧ ((∀ v : ι → ℝ, purityResponse m v = 0 → modularResponse m K v = 0) ↔ (occupiedValues m).encard ≤ 2) ∧ (∀ x y : ℝ, x ≠ y → occupiedValues m = {x, y} → 0 < (Real.log x - Real.log y) / (2 * (x - y)) ∧ ∀ c : ℝ, (∀ v : ι → ℝ, modularResponse m K v = c * purityResponse m v) ↔ c = (Real.log x - Real.log y) / (2 * (x - y))) ∧ ((∀ v : ι → ℝ, purityResponse m v = 0) ↔ (occup",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result": {
       "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation",
@@ -52303,6 +52680,42 @@
       "signature": "theorem eigenvalue_lt_of_pos (a : E) (hB : B.IsPositive) (hBa : B a ≠ 0) (hn : finrank ℂ E = n) (k : Fin n) {s t : ℝ} (hst : s < t) (hpos : 0 < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k) : ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (s : ℂ) = (s : ℂ)))).eigenvalues hn k < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice.balanced_bit_flip": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.DeepChoice.balanced_bit_flip",
+      "kind": "theorem",
+      "statement_id": "sha256:5deec4d79616c5d02a213da7cc39209f4cdf303ea4e4da3c8ec034ae4b2a2565",
+      "line": 43,
+      "signature": "theorem balanced_bit_flip (shell environment : BitVec 3) (balanced : parity shell = parity environment) (before after : List (BitVec 9)) (u : BitVec 9) (i : Fin 9) : choose shell environment (before ++ (u ^^^ ((1 : BitVec 9) <<< i.val)) :: after) ≠ choose shell environment (before ++ u :: after)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice.every_positive_depth_boundary_sensitivity": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.DeepChoice.every_positive_depth_boundary_sensitivity",
+      "kind": "theorem",
+      "statement_id": "sha256:5deec4d79616c5d02a213da7cc39209f4cdf303ea4e4da3c8ec034ae4b2a2565",
+      "line": 88,
+      "signature": "theorem every_positive_depth_boundary_sensitivity (n : Nat) : (∀ i : Fin 3, choose (5 ^^^ ((1 : BitVec 3) <<< i.val)) 5 (42 :: List.replicate n 0) ≠ choose 5 5 (42 :: List.replicate n 0)) ∧ (∀ i : Fin 3, choose 5 (5 ^^^ ((1 : BitVec 3) <<< i.val)) (43 :: List.replicate n 0) ≠ choose 5 5 (43 :: List.replicate n 0))",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice.unbalanced_independence": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.DeepChoice.unbalanced_independence",
+      "kind": "theorem",
+      "statement_id": "sha256:5deec4d79616c5d02a213da7cc39209f4cdf303ea4e4da3c8ec034ae4b2a2565",
+      "line": 52,
+      "signature": "theorem unbalanced_independence (shell environment : BitVec 3) (unbalanced : parity shell ≠ parity environment) (xs ys : List (BitVec 9)) : choose shell environment xs = choose shell environment ys",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
