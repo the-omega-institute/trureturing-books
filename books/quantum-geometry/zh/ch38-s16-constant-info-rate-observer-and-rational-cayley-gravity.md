@@ -30,7 +30,7 @@
 
 ## 38.16.2 恒定信息速率 $\mathcal{R}_\Omega \equiv 1$ 与各向同性零根号凯莱有理引力钟慢 {#sec-ch38-16-2}
 
-为什么质量越大的区域，观察者的时间流速越慢？从“观察者总信息处理速率恒定”与各向同性有理参数化出发，史瓦西引力钟慢的平方根假象当场消解为纯有理分式：
+为什么质量越大的区域，观察者的时间流速越慢？从“观察者总信息处理速率恒定”与各向同性有理参数化出发，史瓦西引力钟慢的平方根当场被坐标吸收，钟慢率化为坐标参数的纯有理分式：
 
 1. **总信息速率 $\mathcal{R}_\Omega \equiv 1$ 的三向可加单位分账**：受富比尼—施图迪正交记录串行计数上界 $N \le \frac{4ET}{\pi\hbar}$（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 3 款 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)）以及零公理有理圆周保真—展度归一律 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与有理舒尔配方法（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1–2 款）锚定，每位观察者在每一拍底层主频内的总有理处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$。将球对称静态真空外部史瓦西固有时线元除以 $c^2 dt^2$，立即化成严格守恒的**三向可加单位带宽账本**：
 
@@ -53,7 +53,7 @@
 **恒定总速率 $\mathcal{R}_\Omega \equiv 1$ 三向分账与内部时钟齿轮减速实验卡（`constant-bandwidth-cayley-clock-gear`）。** 在复合态 $(\mu = \frac{1}{3},\; \beta_{\mathrm{loc}}^2 = \frac{2}{5})$ 下，品红关系弧自中央团簇连向无腿球，右侧三段叠柱将青色 $\kappa_{\mathrm{self}} = \frac{3}{20}$、紫色 $\kappa_{\mathrm{kin}} = \frac{1}{10}$ 与品红 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 封顶于墨色单位框 $\mathcal{R}_\Omega \equiv 1$；拖动琥珀色辐条手柄转动外圈紫色主飞轮（$\nu_0 = 1$），内圈青色固有时齿轮按 $\Delta\tau/\Delta t = \sqrt{3/20} \approx 0.3873$ 同步放缓（文末完整实验室可自由切换四档 $\mu$ 与悬停／运动模式；由 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`rational_schur_complete`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete)、[`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) 与 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound) 锁定）。
 :::
 
-3. **外尔—爱丁顿各向同性坐标下的零根号凯莱有理钟慢**：在面积半径 $r$ 下，从二次带宽 $1 - r_s/r$ 回到一阶线性钟慢比 $\Delta\tau/\Delta t = \sqrt{1 - r_s/r}$ 看似会引入无理平方根。然而只要换用消除径向与横向切板畸变的**外尔—爱丁顿各向同性史瓦西半径 $R$**（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条），引入有理各向同性质量负载参数
+3. **外尔—爱丁顿各向同性坐标下的零根号凯莱有理钟慢**：在面积半径 $r$ 下，从二次带宽 $1 - r_s/r$ 回到一阶线性钟慢比 $\Delta\tau/\Delta t = \sqrt{1 - r_s/r}$ 在一般的有理 $r_s/r$ 处会引入无理平方根。然而只要换用消除径向与横向切板畸变的**外尔—爱丁顿各向同性史瓦西半径 $R$**（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条），引入有理各向同性质量负载参数
 
    $$
    \mu \;:=\; \frac{r_s}{4R} \;=\; \frac{GM}{2Rc^2} \;\in\; \mathbb{Q} \cap [0, 1] \qquad \left(R \ge \frac{r_s}{4},\quad r = R(1 + \mu)^2\right),
@@ -65,7 +65,7 @@
    \kappa_{\mathrm{self}}(\mu) \;=\; 1 - \frac{4\mu}{(1 + \mu)^2} \;=\; \frac{(1 + \mu)^2 - 4\mu}{(1 + \mu)^2} \;=\; \left(\frac{1 - \mu}{1 + \mu}\right)^2 \quad \Longrightarrow \quad \frac{\Delta\tau}{\Delta t}\bigg|_{\kappa_{\mathrm{kin}}=0} \;=\; \frac{1 - \mu}{1 + \mu} \;\in\; \mathbb{Q} \cap [0, 1]!
    $$
 
-   两重代数精妙跃然纸上：
+   根号并未消失，而是收进了 $\mu$：在有理的 $\frac{r}{r_s} > 1$ 处，$\mu$ 有理当且仅当悬停钟慢率有理，也即 $\frac{r}{r_s} = \frac{1}{1 - q^2}$，其中 $q \in \mathbb{Q} \cap (0, 1)$ 正是该钟慢率；而 $\frac{r}{r_s} = \frac{3}{2}$ 处 $\mu = 2 - \sqrt{3}$，钟慢率为 $\frac{1}{\sqrt{3}}$（`手工推导`）。两重代数精妙跃然纸上：
 
    - 当 $\mu = p^2/q^2$ 取自非零齐次整数对 $(p, q)$ 时，$\frac{1 - \mu}{1 + \mu} = \frac{q^2 - p^2}{p^2 + q^2} = \operatorname{cayleyX}(p, q)$ 且 $\sqrt{\kappa_{\mathrm{mass}}} = \frac{2\lvert pq\rvert}{p^2 + q^2} = \lvert\operatorname{cayleyY}(p, q)\rvert$，字面上正是 [@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1 款的零公理凯莱单位圆定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)；
    - 更进一步，由于多项式恒等式 $(1 - \mu)^2 + 4\mu = (1 + \mu)^2$ 对**任意有理数 $\mu \in \mathbb{Q} \cap [0, 1]$**（乃至 $\mu = \frac{1}{3}$ 或 $\mu = \frac{1}{2}$ 这类非平方有理数，此时 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 或 $\frac{8}{9}$ 非有理平方）恒等成立，一阶固有时流速比 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu}$ 与非零负载（$\mu > 0$）下的面积半径比 $\frac{r}{r_s} = \frac{(1+\mu)^2}{4\mu}$ 依然保持 **$100\%$ 零根号精确分数**：
