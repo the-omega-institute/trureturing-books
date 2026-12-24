@@ -354,7 +354,7 @@ function content(s) {
         [L('可逆编码', 'Round trips'), roundTrips + ' = 8 × ' + census[s.pixel].reduce((a, b) => a + b), 'wide']],
       detail: L('每个像素背后有 512 种隐藏的 9-bit 腹内循环微态，按二项式分布落在 10 档汉明负载（0 到 9）上。中央每帧用掉 ',
         'Each pixel has 512 hidden 9-bit circulation microstates distributed across 10 Hamming load levels (0 to 9) with binomial counts. The centre spends ') +
-        (1 + s.load) + L(' 次翻转。', ' flips per frame.'),
+        (1 + s.load) + L(' 单位开销。', ' cost units per frame.'),
       num: '⌊10 / (1 + ' + s.load + ')⌋ = ' + s.frames + ' · ' + bits(s.hidden, 9),
       model: L('中央与外缘像两条履带，慢侧落后，波前向内弯。', 'The centre and rim act like two tracks. The slower side turns the front inward.')
     },

@@ -732,7 +732,7 @@
     const big = (k) => (focus === k ? 10 : 7);
     at(v3.add(c1, [0, 0, arm + 0.12]), geo ? L('二进制：一点两线的场截面', 'binary: the one-point, two-line field') : `X₂ · χ = ${T.x2.chi} · ∂₁ ≠ 0 ×${T.x2.nonzeroBoundaries}`, 'raw c-cy backed small', big('x2'), [-0.3, -1]);
     at(v3.add(c2, [0, 0, R + 0.08]), geo ? L('四进制：双侧球，8 | 56 被球壁隔开', 'quaternary: a two-sided sphere, 8 | 56 split by its wall') : `${SOCT} · χ = ${T.soct.chi} · ${L('定向', 'orient.')} ${T.soct.zeroBoundary}`, 'raw c-cy backed small', big('soct'), [0, -1]);
-    at(kbCell(c3, s3, 0, 2), geo ? L('十六进制：单侧穿喉，无内外', 'hexadecimal: one-sided, no inside or outside') : `${K16} · χ = ${T.k16.chi} · ${L('定向', 'orient.')} ${T.k16.orientations}`, 'raw c-mg backed small', big('k16'), [0.3, -1]);
+    at(kbCell(c3, s3, 0, 2), geo ? L('十六进制：单侧穿喉，自交瓶壁仍分内外', 'hexadecimal: one-sided; its wall still divides in/out') : `${K16} · χ = ${T.k16.chi} · ${L('定向', 'orient.')} ${T.k16.orientations}`, 'raw c-mg backed small', big('k16'), [0.3, -1]);
     if (focus === 'x2') at([c1[0] + 0.6, 0, zt], L('沿 z 看：1 点 + 2 线 = 3', 'down z: 1 point + 2 lines = 3'), 'raw c-ik backed small', 6, [1, 0.6]);
     if (focus === 'soct') at(v3.add(c2, [R, -R * 0.3, -R * 0.55]), L(`球外 ${T.soct.lattice.outside} 格`, `${T.soct.lattice.outside} cells outside`), 'raw c-mg backed small', 6, [1, 0.6]);
     if (focus === 'soct') at(v3.add(c2, [-R / 3, -R / 3, -R / 3]), L(`球内 ${T.soct.lattice.inside} 格`, `${T.soct.lattice.inside} cells inside`), 'raw c-cy backed small', 6, [-1, 0.6]);
@@ -992,7 +992,7 @@
     } else if (S.scene === 'klein') {
       const N = Mx.kNow, klein = S.twist === 'klein', G = klein ? Mx.kl.klein : Mx.kl.torus;
       big = klein ? `∂₂(ε₀₀ Σ f) = −2ε₀₀ Σ e${IX('', 'H')}<span class="ix">u,0</span> ≠ 0 · ${L('定向数 0', 'orientations 0')}` : `∂₂(ε₀₀ Σ f) = 0 · ${L('定向数 2', 'orientations 2')}`;
-      sub2 = geo ? (klein ? L('穿喉翻转让每条缝边的两侧同向叠加：没有全局一致的内外', 'the throat flip makes both sides of every seam edge add up: no global inside and outside') : L('未扭转：缝上两侧相消，留下双侧的里和外', 'no twist: the two sides cancel on the seam, leaving a two-sided inside and outside'))
+      sub2 = geo ? (klein ? L('穿喉翻转让每条缝边的两侧同向叠加：没有全局一致的正反两面', 'the throat flip makes both sides of every seam edge add up: no consistent front and back') : L('未扭转：缝上两侧相消，留下双侧的里和外', 'no twist: the two sides cancel on the seam, leaving a two-sided inside and outside'))
         : L(`2¹⁶ = 65,536 种符号赋值中 ∂ = 0 的有 ${G.zeroBoundary} 种；全部 ${G.mod2Closed} 种在模 2 下闭合 · 当前 ${N.n}/16 面，非零边 ${N.nonzero}`, `${G.zeroBoundary} of the 2¹⁶ = 65,536 sign assignments have ∂ = 0; all ${G.mod2Closed} close mod 2 · now ${N.n}/16 faces, ${N.nonzero} nonzero edges`);
       sub2 += lamNote(lam);
     } else if (S.scene === 'monodromy') {
@@ -1316,7 +1316,7 @@
   };
   // A cited figure has a fixed frame: one short sentence per card, no sub- or superscripts.
   const FIGURE_NOTES = {
-    'three-tier-boundary-trilogy': ['MODEL：终态时三级并排，开十字 χ = 1 且端点外露，双侧球 χ = 2 把 8 个青格与 56 个品红格隔开，克莱因瓶 χ = 0、没有内外之分。', 'MODEL: at the end the three tiers stand side by side; the open cross has χ = 1 and exposed poles, the two-sided sphere has χ = 2 and separates 8 cyan cells from 56 magenta ones, and the Klein bottle has χ = 0 with no inside or outside.'],
+    'three-tier-boundary-trilogy': ['MODEL：终态时三级并排，开十字 χ = 1 且端点外露，双侧球 χ = 2 把 8 个青格与 56 个品红格隔开，克莱因瓶 χ = 0、是单侧的，自交的瓶壁仍分内外。', 'MODEL: at the end the three tiers stand side by side; the open cross has χ = 1 and exposed poles, the two-sided sphere has χ = 2 and separates 8 cyan cells from 56 magenta ones, and the Klein bottle has χ = 0 and is one-sided, while its self-crossing wall still divides inside from outside.'],
     'klein16-orientation-obstruction': ['MODEL：终态时 16 个青面都取 +1，内部边全部相消，交叉的紫弧把上边翻转粘到下边，4 条缝边留下品红高柱 −2。', 'MODEL: at the end all 16 cyan faces carry +1, every inner edge cancels, the crossed violet arcs glue the top edge to the bottom one flipped, and the 4 seam edges keep tall magenta bars of −2.'],
     'throat-monodromy-boson-fermion': ['MODEL：绕瓶一圈 360° 后，从品红顶点 (1, 0) 出发的紫色探针落在 (3, 0)，8 个青色顶点在这一圈下不动。', 'MODEL: after one 360° turn the violet probe that left the magenta vertex (1, 0) is at (3, 0), while the 8 cyan vertices stay fixed under that turn.'],
     'vierbein-clifford-spin10-16': ['MODEL：终态时左板青 10 留下、紫 6 抬起，中板偶 8 与奇 8 分成两层，右板 16 个费米子停在各自的电荷高度。', 'MODEL: at the end the left slab keeps its cyan 10 and lifts its violet 6, the middle slab splits into two layers of 8 even and 8 odd, and the 16 fermions of the right slab rest at the heights of their charges.'],
