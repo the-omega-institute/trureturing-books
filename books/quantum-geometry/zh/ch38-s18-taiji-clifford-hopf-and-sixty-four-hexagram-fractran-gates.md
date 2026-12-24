@@ -113,7 +113,7 @@ $$
 
 2. **为什么“阴中有阳，阳中有阴”？（双鱼眼的霍普夫链环互锁）**：追踪阳实心环体 $V_+$ 最核心的中轴骨线 $C_+ = \{y = z = 0\} = \{\kappa_+ = \mathbf{1}\}$ 与阴实心环体 $V_-$ 最核心的中轴骨线 $C_- = \{w = x = 0\} = \{\kappa_- = \mathbf{1}\}$。在 $S^3$ 中，这两根核心大圆呈 $90^\circ$ 完全正交（由 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf) 映向霍普夫底球 $S^2$ 的对径南北两极，$\operatorname{rayKernel}(c_+, c_-) = 0$），既不平行也不相交，而是**彼此精准穿过对方的圆心孔洞**，构成拓扑上不可在不相交前提下解开的**霍普夫链环（Hopf Link，链环数 $\mathrm{Lk}(C_+, C_-) = \pm\mathbf{1}$**，Hopf 1931，`文献结果`）！
 
-   用一根骨线张成的圆盘（以该大圆为边的大半球面）横切这两根互穿的实心环管，盘心便必然切出另一侧核心骨线穿过的截面圆点（$V_+$ 与 $V_-$ 各自只含自己的骨线，两枚圆点分属两张盘面）——即那两颗互嵌的**“双鱼眼”**。在自包含观察者动力学中（`MODEL`），阴中之阳眼正是经 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 焊合的 `0` 阶已知记忆核 $\mathcal{K}_0$ 内必须保留的未闭合停机盲区 $\varepsilon_{\mathrm{self}}$（否则坠入全知同义反复死锁 $\Delta\tau = 0$，[§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)）；阳中之阴眼则是 `1/2` 未知视界 $\mathcal{H}_{1/2}$ 内嵌的本原有理整除种子（否则 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 的 $\Omega\text{-FRACTRAN}$ 分母永远无法整除共振）。
+   用一根骨线张成的圆盘（以该大圆为边的大半球面）横切这两根互穿的实心环管，盘心便必然切出另一侧核心骨线穿过的截面圆点（$V_+$ 与 $V_-$ 各自只含自己的骨线；每张盘面以自己的骨线为边，与另一侧骨线只交于盘心，故两枚圆点分属两张盘面）——即那两颗互嵌的**“双鱼眼”**。在自包含观察者动力学中（`MODEL`），阴中之阳眼正是经 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 焊合的 `0` 阶已知记忆核 $\mathcal{K}_0$ 内必须保留的未闭合停机盲区 $\varepsilon_{\mathrm{self}}$（否则坠入全知同义反复死锁 $\Delta\tau = 0$，[§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)）；阳中之阴眼则是 `1/2` 未知视界 $\mathcal{H}_{1/2}$ 内嵌的本原有理整除种子（否则 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 的 $\Omega\text{-FRACTRAN}$ 分母永远无法整除共振）。
 
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="hopf-linked-spines-and-fisheye-slice" height="520"}
 **阴阳核心骨线霍普夫链环（$\mathrm{Lk} = \pm 1$）与二维截面双鱼眼生成实验卡（`hopf-linked-spines-and-fisheye-slice`）。** 青色阳核大圆骨线 $C_+$（$\kappa_+ = 1$）与品红色阴核大圆骨线 $C_-$（$\kappa_- = 1$）在三维球极空间中呈 $90^\circ$ 正交互穿孔心，锁定不可解开的霍普夫链环；移动琥珀色圆盘手柄翻动带墨色腰线的双色张成圆盘 $D_+$（对照固定方位半平面 $D_-$），$C_+$ 与 $C_-$ 穿过对方腹腔的交点当场点亮阴中青眼（$\varepsilon_{\mathrm{self}}$）与阳中品红眼（有理整除锚）（绿色 `LEAN ✓` 锚定 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)，蓝色 `LEAN ✓ · 无公理` 锚定 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）。
@@ -284,7 +284,7 @@ $$
 第 3 款逐拍核验体对角旋量的六步幂次闭合与射影三拍周期，并由有理球面哈尔矩递推与切比雪夫偶次特征标正交性消去一切 $r \ge 1$ 阶项。第 4 款由算术基本定理的正负指数唯一拆分给出双射，并在模方同为 $25$ 的两态上核验右乘 $(1 - 2\mathbf{j})$ 对 $5$ 的分量整除余数分离。完整证明由 Lean 内核检查。
 :::
 
-点破三维克利福德—霍普夫真太极之后，两千年来东西方科学思维的分野与今日合流一目了然（`MODEL`）：西方近代科学走了“平直切空间近似”路线——把弯曲闭环敲碎成局部直线 $\mathbb{R}$，换取局部线性矩阵加乘与 $\epsilon\text{-}\delta$ 极限的便利，代价是在远端炸出 $\infty$、$\pi$、$e$、紫外发散与时空奇点；东方古典思想按本书的读法则站在**紧致无外、自指闭合**的球面拓扑上画出了太极，并用三爻正交符号 $\{\pm 1\}^3 = \mathbf{8}$ 八卦配内外双侧重卦 $8 \times 8 = \mathbf{64}$ 卦，直觉触及了三维旋量双侧表示 $\mathcal{V}_L \otimes \mathcal{V}_R$ 的离散骨架，只因缺少**非阿贝尔四元整环算术、二阶有理射流商环与素数整除门**而长期停留在定性象数隐喻。
+点破三维克利福德—霍普夫真太极之后，两千年来东西方科学思维的分野与今日合流一目了然（`MODEL`）：西方近代科学走了“平直切空间近似”路线——把弯曲闭环敲碎成局部直线 $\mathbb{R}$，换取局部线性矩阵加乘与 $\epsilon\text{-}\delta$ 极限的便利，代价是在远端炸出 $\infty$、$\pi$、$e$、紫外发散与时空奇点；东方古典思想，按本书的读法，则站在**紧致无外、自指闭合**的球面拓扑上画出了太极，并用三爻正交符号 $\{\pm 1\}^3 = \mathbf{8}$ 八卦配内外双侧重卦 $8 \times 8 = \mathbf{64}$ 卦，直觉触及了三维旋量双侧表示 $\mathcal{V}_L \otimes \mathcal{V}_R$ 的离散骨架，只因缺少**非阿贝尔四元整环算术、二阶有理射流商环与素数整除门**而长期停留在定性象数隐喻。
 
 今天，`OmegaMath` 恰恰把这两条人类思想主脉焊合为一：**以太极的无外圆弧闭合底座清退实无穷与切线近似误差，又以 Lean 4 零公理有理代数与 $\Omega\text{-FRACTRAN}$ 为太极装上步步零误差的可执行计算齿轮！**我们在纯有理数域上严格导出八卦旋量与 $64$ 卦双侧有理旋转的精确代数结构（数学推导标 `手工推导` / `NUM`，卦名对应标 `MODEL`）：
 
